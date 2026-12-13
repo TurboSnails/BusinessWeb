@@ -1,0 +1,211 @@
+import React, { useMemo, useState } from 'react'
+import {
+  BOGLE_PRESETS,
+  bogleReturn,
+  bogleScenarios,
+  clampInput,
+  fmtPct,
+  type BogleInput,
+  type BoglePresetId,
+} from './model'
+import './bogle.css'
+
+const FIELDS: { key: keyof BogleInput; label: string; min: number; max: number; step: number; unit: string }[] = [
+  { key: 'dividendYield', label: '初始股息率 DY', min: 0, max: 8, step: 0.01, unit: '%' },
+  { key: 'earningsGrowth', label: '长期盈利增速 g', min: -5, max: 15, step: 0.1, unit: '%' },
+  { key: 'peStart', label: '起点估值', min: 5, max: 50, step: 0.1, unit: '×' },
+  { key: 'peEnd', label: '终点估值', min: 5, max: 50, step: 0.1, unit: '×' },
+  { key: 'years', label: '持有年数 N', min: 1, max: 30, step: 1, unit: '年' },
+]
+
+function Field({
+  label, value, min, max, step, unit, onChange,
+}: {
+  label: string
+  value: number
+  min: number
+  max: number
+  step: number
+  unit: string
+  onChange: (v: number) => void
+}): JSX.Element {
+  return (
+    <div className="bogle__field">
+      <label>{label}</label>
+      <div className="bogle__field-row">
+        <input
+          type="range"
+          min={min}
+          max={max}
+          step={step}
+          value={value}
+          aria-label={label}
+          onChange={e => onChange(Number(e.target.value))}
+        />
+        <input
+          type="number"
+          min={min}
+          max={max}
+          step={step}
+          value={Number.isInteger(step) ? value : Number(value.toFixed(2))}
+          aria-label={`${label}数值`}
+          onChange={e => onChange(Number(e.target.value))}
+        />
+      </div>
+      <span className="visually-hidden">{unit}</span>
+    </div>
+  )
+}
+
+export default function BogleView(): JSX.Element {
+  const [presetId, setPresetId] = useState<BoglePresetId | 'custom'>('spx-cape')
+  const preset = BOGLE_PRESETS.find(p => p.id === presetId) ?? BOGLE_PRESETS[0]
+  const [input, setInput] = useState<BogleInput>(preset.input)
+
+  const applyPreset = (id: BoglePresetId): void => {
+    const next = BOGLE_PRESETS.find(p => p.id === id)!
+    setPresetId(id)
+    setInput(next.input)
+  }
+
+  const patch = (partial: Partial<BogleInput>): void => {
+    setPresetId('custom')
+    setInput(prev => clampInput(partial, prev))
+  }
+
+  const result = useMemo(() => bogleReturn(input), [input])
+  const peLabel = presetId === 'custom' ? '估值' : preset.peLabel
+  const scenarios = useMemo(() => {
+    const mid = input.peEnd
+    const richer = Math.min(80, mid * 1.25)
+    const cheaper = Math.max(1, mid * 0.8)
+    return bogleScenarios(
+      {
+        dividendYield: input.dividendYield,
+        earningsGrowth: input.earningsGrowth,
+        peStart: input.peStart,
+        years: input.years,
+      },
+      [
+        { label: '估值不变', peEnd: input.peStart },
+        { label: `当前终点（${mid.toFixed(1)}）`, peEnd: mid },
+        { label: '再便宜约 20%', peEnd: cheaper },
+        { label: '再贵约 25%', peEnd: richer },
+      ],
+    )
+  }, [input])
+
+  const inv = result?.investmentReturn ?? 0
+  const spec = result?.speculativeReturn ?? 0
+  const absInv = Math.abs(inv)
+  const absSpec = Math.abs(spec)
+  const denom = absInv + absSpec || 1
+  const invShare = (absInv / denom) * 100
+  const specShare = (absSpec / denom) * 100
+
+  return (
+    <section className="bogle" aria-labelledby="bogle-title">
+      <h2 id="bogle-title" className="visually-hidden">伯格预期收益</h2>
+      <p className="bogle__formula" aria-hidden="true">
+        <strong>R</strong> = DY + g + s ｜ s = (PE<sub>end</sub> / PE<sub>start</sub>)<sup>1/N</sup> − 1
+      </p>
+      <p className="bogle__lead">
+        约翰·伯格把长期股票名义收益拆成两块：公司替你赚的（股息 + 盈利增长），和市场情绪替你加减的（估值倍数年化变化）。
+        改终点估值，看投机项怎么吃掉或放大投资收益。
+      </p>
+
+      <div className="bogle__presets" role="group" aria-label="市场预设">
+        {BOGLE_PRESETS.map(p => (
+          <button
+            key={p.id}
+            type="button"
+            className="bogle__preset"
+            aria-pressed={presetId === p.id}
+            onClick={() => applyPreset(p.id)}
+          >
+            {p.label}
+          </button>
+        ))}
+      </div>
+      <p className="bogle__note">
+        {presetId === 'custom' ? '已改成自定义输入。' : `${preset.note} 数据约 ${preset.asOf}。`}
+      </p>
+
+      <div className="bogle__grid">
+        <div className="bogle__inputs">
+          {FIELDS.map(f => (
+            <Field
+              key={f.key}
+              label={f.key === 'peStart' || f.key === 'peEnd' ? `${f.label}（${peLabel}）` : f.label}
+              value={input[f.key]}
+              min={f.min}
+              max={f.max}
+              step={f.step}
+              unit={f.unit}
+              onChange={v => patch({ [f.key]: v })}
+            />
+          ))}
+        </div>
+
+        <div className="bogle__out" aria-live="polite">
+          {result ? (
+            <>
+              <div className="bogle__hero">
+                <span className="bogle__hero-label">预期年化名义收益 R</span>
+                <span className="bogle__hero-num">{fmtPct(result.expectedReturn)}</span>
+                <p className="bogle__hero-sub">
+                  {input.years} 年累计约 {fmtPct(result.cumulative, 0)}（复利）
+                </p>
+              </div>
+              <div className="bogle__stack">
+                <div className="bogle__bar" aria-hidden="true">
+                  <span className="bogle__bar-inv" style={{ width: `${invShare}%` }} />
+                  <span className={`bogle__bar-spec${spec < 0 ? ' is-neg' : ''}`} style={{ width: `${specShare}%` }} />
+                </div>
+                <ul className="bogle__legend">
+                  <li className="bogle__legend-inv">
+                    <i aria-hidden="true" />投资收益 DY+g = {fmtPct(result.investmentReturn)}
+                  </li>
+                  <li className={`bogle__legend-spec${spec < 0 ? ' is-neg' : ''}`}>
+                    <i aria-hidden="true" />投机收益 s = {fmtPct(result.speculativeReturn)}
+                  </li>
+                </ul>
+              </div>
+            </>
+          ) : (
+            <p>输入无效：估值与年数须为正。</p>
+          )}
+        </div>
+      </div>
+
+      <div className="bogle__table-wrap">
+        <table className="bogle__table">
+          <caption className="visually-hidden">不同终点估值下的伯格预期收益</caption>
+          <thead>
+            <tr>
+              <th scope="col">终点假设</th>
+              <th scope="col">终点倍数</th>
+              <th scope="col">投机 s</th>
+              <th scope="col">预期 R</th>
+            </tr>
+          </thead>
+          <tbody>
+            {scenarios.map(row => (
+              <tr key={row.label}>
+                <th scope="row">{row.label}</th>
+                <td>{row.peEnd.toFixed(1)}</td>
+                <td>{row.result ? fmtPct(row.result.speculativeReturn) : '—'}</td>
+                <td>{row.result ? fmtPct(row.result.expectedReturn) : '—'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <p className="bogle__warn">
+        这是名义长期框架，不是明年收益预测；也不处理回购、稀释、税、汇率与费用。
+        g 请用长期名义增速，别把明年一致预期直接塞进来。不构成买卖建议。
+      </p>
+    </section>
+  )
+}

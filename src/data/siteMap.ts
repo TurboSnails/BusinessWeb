@@ -139,7 +139,7 @@ export const INVEST_GROUPS: HubGroup[] = [
       { path: '/dcf', label: 'DCF 计算器', tab: 'DCF', short: '输入股票一键估算', family: { label: '公司估值', short: 'DCF、估值工作台、综合估值' }, desc: '输入名称或代码自动取财报估算合理价、三情景与买入参考价，可逐项调整假设并保存记录' },
       { path: '/valuation', label: '估值工作台', short: '自动取财报，六法三情景', tabOf: '/dcf', desc: '连接本机估值服务，自动采集财报，六方法三情景估值与报告导出；公司估值的模式页签' },
       { path: '/invest/comprehensive-valuation', label: '综合估值', short: '四维方法、情景测算与研究卡', tabOf: '/dcf', desc: '资产质量、交叉估值、预期差与风险预算；三情景收益及赔率测算，导出研究卡；公司估值的模式页签' },
-      { path: '/invest/index-valuation', label: '指数估值', short: '主要宽基分位与股债息差', family: { label: '指数估值', short: '宽基分位，行业主题看全景' }, desc: '只看美股、A 股、港股的主要宽基指数：离高点多远、价格与市盈率的历史分位、估值热力图，以及沪深300与标普500的股债息差；要看行业与主题指数用「指数全景」页签' },
+      { path: '/invest/index-valuation', label: '指数估值', short: '宽基分位、股债息差与伯格预期', family: { label: '指数估值', short: '宽基分位，行业主题看全景' }, desc: '只看美股、A 股、港股的主要宽基指数：离高点多远、价格与市盈率的历史分位、估值热力图、沪深300与标普500的股债息差，以及伯格公式拆解的长期预期收益；要看行业与主题指数用「指数全景」页签' },
       { path: '/index-panorama/', label: '指数全景', short: '宽基加行业主题，附 ETF', tabOf: '/invest/index-valuation', desc: '覆盖 103 只 A 股、港股、美股宽基与行业主题指数，含点位、估值分位与位置全景，详情可查看多时间段位置象限和已核实的相关 ETF' },
       { path: '/invest/etf', label: 'ETF 类型与风险', tab: '类型与风险', short: '各类 ETF 与主要风险', family: { label: 'ETF 选品', short: '类型、清单、美股科技、债基' }, desc: '宽基、因子、主题、债券、商品等流派的主要 ETF 与风险；ETF 选品的第一个页签' },
       { path: '/industry-etf', label: 'A 股 ETF 清单', tab: 'A 股 ETF 清单', short: 'A 股宽基行业与债基', tabOf: '/invest/etf', desc: '宽基首选与 7 个行业组共 59 只 ETF，附趋势备注与独立分析笔记' },

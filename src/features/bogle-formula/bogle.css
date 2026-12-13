@@ -1,0 +1,229 @@
+.bogle {
+  --bogle-ink: #1a2332;
+  --bogle-muted: #5c6b7a;
+  --bogle-line: #d5dde6;
+  --bogle-inv: #1f6f5b;
+  --bogle-spec-pos: #2a6f97;
+  --bogle-spec-neg: #b45309;
+  --bogle-total: #1a2332;
+  display: grid;
+  gap: 1.25rem;
+  color: var(--bogle-ink);
+}
+
+.bogle__formula {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  padding: 0.85rem 1rem;
+  border-left: 3px solid var(--bogle-ink);
+  background: color-mix(in srgb, var(--bogle-ink) 4%, transparent);
+}
+
+.bogle__formula strong {
+  font-weight: 650;
+}
+
+.bogle__lead {
+  margin: 0;
+  color: var(--bogle-muted);
+  max-width: 42rem;
+  line-height: 1.55;
+}
+
+.bogle__presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.bogle__preset {
+  appearance: none;
+  border: 1px solid var(--bogle-line);
+  background: #fff;
+  color: var(--bogle-ink);
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.bogle__preset[aria-pressed='true'] {
+  border-color: var(--bogle-ink);
+  background: var(--bogle-ink);
+  color: #fff;
+}
+
+.bogle__note {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--bogle-muted);
+  max-width: 46rem;
+  line-height: 1.5;
+}
+
+.bogle__grid {
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (min-width: 900px) {
+  .bogle__grid {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: start;
+  }
+}
+
+.bogle__inputs {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.bogle__field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.bogle__field label {
+  font-size: 0.9rem;
+  color: var(--bogle-muted);
+}
+
+.bogle__field-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.bogle__field input[type='range'] {
+  width: 100%;
+  accent-color: var(--bogle-ink);
+}
+
+.bogle__field input[type='number'] {
+  width: 5.5rem;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--bogle-line);
+  border-radius: 6px;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+.bogle__out {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--bogle-line);
+  border-radius: 10px;
+  background: #fafbfc;
+}
+
+.bogle__hero {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.bogle__hero-label {
+  font-size: 0.85rem;
+  color: var(--bogle-muted);
+}
+
+.bogle__hero-num {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.bogle__hero-sub {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--bogle-muted);
+}
+
+.bogle__stack {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.bogle__bar {
+  display: flex;
+  height: 14px;
+  border-radius: 7px;
+  overflow: hidden;
+  background: #e8eef3;
+}
+
+.bogle__bar > span {
+  display: block;
+  min-width: 0;
+}
+
+.bogle__bar-inv {
+  background: var(--bogle-inv);
+}
+
+.bogle__bar-spec {
+  background: var(--bogle-spec-pos);
+}
+
+.bogle__bar-spec.is-neg {
+  background: var(--bogle-spec-neg);
+}
+
+.bogle__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.bogle__legend i {
+  display: inline-block;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 2px;
+  margin-right: 0.4rem;
+  vertical-align: 0.05rem;
+}
+
+.bogle__legend-inv i { background: var(--bogle-inv); }
+.bogle__legend-spec i { background: var(--bogle-spec-pos); }
+.bogle__legend-spec.is-neg i { background: var(--bogle-spec-neg); }
+
+.bogle__table-wrap {
+  overflow-x: auto;
+}
+
+.bogle__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.95rem;
+}
+
+.bogle__table th,
+.bogle__table td {
+  text-align: left;
+  padding: 0.55rem 0.65rem;
+  border-bottom: 1px solid var(--bogle-line);
+}
+
+.bogle__table th {
+  color: var(--bogle-muted);
+  font-weight: 550;
+}
+
+.bogle__warn {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--bogle-muted);
+  max-width: 46rem;
+  line-height: 1.5;
+}

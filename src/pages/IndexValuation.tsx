@@ -11,6 +11,7 @@ import { SpreadView } from '../features/macro/SpreadView'
 import type { SpreadSnapshot } from '../features/macro/spread'
 import { UsSpreadView } from '../features/macro/UsSpreadView'
 import type { UsSpreadSnapshot } from '../features/macro/usSpread'
+import BogleView from '../features/bogle-formula/BogleView'
 import '../styles/monitor.css'
 import { loadDataJson } from '../utils/dataJson'
 
@@ -36,7 +37,7 @@ export function resetIndexValuationCaches(): void {
 }
 
 export const INDEX_VALUATION_LEAD =
-  '各大指数现在站在自己历史的什么位置，以及股票相对债券贵不贵。分位高说明相对过去偏贵，不是卖出信号。'
+  '各大指数现在站在自己历史的什么位置，股票相对债券贵不贵，以及用伯格公式把长期预期收益拆成「公司赚的」和「估值加减」。分位高说明相对过去偏贵，不是卖出信号。'
 
 export default function IndexValuation(): JSX.Element {
   const [params, setParams] = useSearchParams()
@@ -163,6 +164,7 @@ export default function IndexValuation(): JSX.Element {
             )}
           </>
         )}
+        {tab === 'bogle' && <BogleView />}
       </div>
     </Page>
   )

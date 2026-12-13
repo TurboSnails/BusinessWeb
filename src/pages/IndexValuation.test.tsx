@@ -77,6 +77,10 @@ describe('指数估值页', () => {
     fireEvent.click(screen.getByRole('button', { name: '美股 · 标普500' }))
     expect(screen.getByRole('button', { name: '美股 · 标普500' }).getAttribute('aria-pressed')).toBe('true')
     expect(await screen.findByTestId('us-spread-view')).toBeTruthy()
+    fireEvent.click(screen.getByRole('tab', { name: '伯格预期收益' }))
+    expect(screen.getByRole('tab', { name: '伯格预期收益' }).getAttribute('aria-selected')).toBe('true')
+    expect(screen.getByRole('group', { name: '市场预设' })).toBeTruthy()
+    expect(screen.getByText(/预期年化名义收益/)).toBeTruthy()
   })
 
   it('深链 ?tab=spread&mkt=us 直接打开美股息差', async () => {
