@@ -93,14 +93,46 @@
 .invest-hub .invest-tasks a:hover { background: var(--accent-soft); }
 
 @media (max-width: 767px) {
-  .hub-page .page-head.hub-cover { display: block; padding: 24px 20px; }
-  .hub-page .hub-cover .hand-note {
-    margin: 18px 0 0;
+  .hub-page .page-head.hub-cover { display: block; padding: 20px 16px; margin-bottom: 16px; }
+  .hub-page .page-head.hub-cover h1 { margin: 0 0 10px; font-size: 2rem; }
+  .hub-page .page-head.hub-cover .hand-note {
+    margin: 14px 0 0;
     padding: 12px 0 0;
+    font-size: .9375rem;
+    line-height: 1.6;
     border: 0;
     border-top: 1px solid #ffffff50;
   }
-  .invest-hub .invest-tasks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .invest-hub .hub-cover .invest-tasks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 16px;
+    padding: 0;
+    background: transparent;
+  }
+  .invest-hub .invest-tasks a {
+    padding: 6px 10px;
+    border-radius: var(--radius-sm);
+    font-size: .9375rem;
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+  .lab-hub > .hub-jump-nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2px;
+    padding: 6px 0;
+  }
+  .lab-hub > .hub-jump-nav a {
+    justify-content: center;
+    background: var(--bg-card);
+    font-size: .9375rem;
+  }
+  .lab-hub > .hub-jump-nav + .lab-section {
+    margin-top: 16px;
+    padding-top: 0;
+    border-top: 0;
+  }
 }
 
 .hub-page .hub-card__desc,
