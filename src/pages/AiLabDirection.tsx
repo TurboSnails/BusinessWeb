@@ -44,6 +44,22 @@ export default function AiLabDirection(): JSX.Element {
 
       {d.slug === 'ai-skills' && <SkillCatalog />}
 
+      {d.slug === 'free-tools' && (
+        <section className="lab-section" aria-labelledby="free-tools-download-title">
+          <h2 id="free-tools-download-title">可下载</h2>
+          <article className="skill-card">
+            <span className="tag">Chrome 扩展</span>
+            <h3>Suno 音乐下载器</h3>
+            <p>捕获 suno.com 播放器已解密的音频分片，按歌曲名显示捕获完整度，导出原始 M4A 或转成 MP3。解压 ZIP 后，在 <code>chrome://extensions</code> 开启开发者模式，选「加载已解压的扩展程序」指向解压目录。</p>
+            <div className="skill-download-actions">
+              <a className="skill-download" href={`${import.meta.env.BASE_URL}downloads/suno-music-downloader.zip`} download="suno-music-downloader.zip" aria-label="下载 Suno 音乐下载器完整 ZIP">
+                下载扩展 ZIP
+              </a>
+            </div>
+          </article>
+        </section>
+      )}
+
       <section id={d.slug === 'ai-skills' ? 'skill-experiment' : undefined} className="lab-section">
         <h2>{avoid ? '为什么不做' : '为什么做'}</h2>
         <p>{d.why}</p>

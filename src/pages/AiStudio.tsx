@@ -23,7 +23,7 @@ export default function AiStudio(): JSX.Element {
 
       <nav className="hub-jump-nav" aria-label="AI实验室页内目录">
         {import.meta.env.VITE_SUPABASE_URL && import.meta.env.VITE_SUPABASE_ANON_KEY && <a href="#lab-ask">试问 AI</a>}
-        <a href="#lab-skills">Skills</a>
+        <a href="#lab-skills">Skills 与工具</a>
         <a href="#lab-principle">商业原理</a>
         <a href="#lab-works">作品</a>
         <a href="#lab-learning">学习计划</a>
@@ -34,7 +34,7 @@ export default function AiStudio(): JSX.Element {
       <AskLab />
 
       <section id="lab-skills" className="lab-section" aria-labelledby="lab-skills-title">
-        <h2 id="lab-skills-title">可下载的 Skills</h2>
+        <h2 id="lab-skills-title">可下载的 Skills 与工具</h2>
         <article className="skill-card">
           <span className="tag">开发协作 Skill</span>
           <h3>Orca 开发团队 dev-team</h3>
@@ -47,6 +47,18 @@ export default function AiStudio(): JSX.Element {
             </a>
             <Link className="skill-guide" to="/ai/dev-team">使用说明 README</Link>
             <Link className="skill-guide" to="/ai/ai-skills">全部 Skills</Link>
+          </div>
+        </article>
+        <article className="skill-card">
+          <span className="tag">Chrome 扩展</span>
+          <h3>Suno 音乐下载器</h3>
+          <p className="skill-card__focus">suno.com · 当前歌曲导出台 · M4A / MP3</p>
+          <p>Suno 现在播的是加密流，普通抓包只能拿到密文。这个扩展挂在播放器已解密的分片上，弹窗以当前歌名为舞台、大号完整度，攒满后导出 M4A / MP3。解压后在 <code>chrome://extensions</code> 用「加载已解压的扩展程序」安装。</p>
+          <div className="skill-download-actions">
+            <a className="skill-download" href={`${import.meta.env.BASE_URL}downloads/suno-music-downloader.zip`} download="suno-music-downloader.zip" aria-label="下载 Suno 音乐下载器完整 ZIP">
+              <Download size={16} aria-hidden="true" /> 下载扩展 ZIP
+            </a>
+            <Link className="skill-guide" to="/ai/free-tools">免费工具方向</Link>
           </div>
         </article>
       </section>

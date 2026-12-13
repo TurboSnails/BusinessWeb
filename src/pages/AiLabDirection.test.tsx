@@ -50,6 +50,14 @@ describe('AiLabDirection', () => {
     expect(screen.getByText('2026-10-04')).toBeTruthy()
   })
 
+  it('免费工具方向提供 Suno 扩展下载', () => {
+    at('/ai/free-tools')
+    const link = screen.getByRole('link', { name: '下载 Suno 音乐下载器完整 ZIP' })
+    expect(link.getAttribute('href')).toContain('downloads/suno-music-downloader.zip')
+    expect(link.getAttribute('download')).toBe('suno-music-downloader.zip')
+    expect(screen.getByText('2026-12-13')).toBeTruthy()
+  })
+
   it('无日志的方向显示“还没开始”', () => {
     at('/ai/blog')
     expect(screen.getByText('还没开始。开始后会在这里公开记录。')).toBeTruthy()

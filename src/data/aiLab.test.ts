@@ -43,7 +43,7 @@ describe('aiLab 数据', () => {
       running: LAB_DIRECTIONS.filter(d => d.status === '进行中').length,
       stopped: LAB_DIRECTIONS.filter(d => d.status === '已停止').length,
     })
-    expect(labStats()).toEqual({ works: 4, running: 2, stopped: 0 })
+    expect(labStats()).toEqual({ works: 4, running: 3, stopped: 0 })
   })
 
   it('无货源电商带预算、期限与停止条件', () => {
@@ -58,8 +58,15 @@ describe('aiLab 数据', () => {
 
   it('只有已发生的事才有日志', () => {
     const withLogs = LAB_DIRECTIONS.filter(d => d.logs.length > 0).map(d => d.slug)
-    expect(withLogs.sort()).toEqual(['ai-skills', 'indie-dev'])
+    expect(withLogs.sort()).toEqual(['ai-skills', 'free-tools', 'indie-dev'])
     for (const d of LAB_DIRECTIONS) for (const l of d.logs) expect(l.date).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+  })
+
+  it('免费工具方向已上线 Suno 扩展', () => {
+    const d = findDirection('free-tools')!
+    expect(d.status).toBe('进行中')
+    expect(d.logs[0]?.date).toBe('2026-12-13')
+    expect(d.logs[0]?.did).toContain('Suno')
   })
 
   it('作品橱窗 4 个站内链接', () => {

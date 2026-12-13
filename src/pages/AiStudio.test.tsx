@@ -17,7 +17,14 @@ describe('AiStudio', () => {
   it('页头：标题与统计', () => {
     wrap()
     expect(screen.getByRole('heading', { level: 1, name: 'AI实验室' })).toBeTruthy()
-    expect(screen.getByText('作品 4 · 进行中 2 · 已停止 0')).toBeTruthy()
+    expect(screen.getByText('作品 4 · 进行中 3 · 已停止 0')).toBeTruthy()
+  })
+
+  it('可下载区提供 Suno 扩展 ZIP', () => {
+    wrap()
+    const link = screen.getByRole('link', { name: '下载 Suno 音乐下载器完整 ZIP' })
+    expect(link.getAttribute('href')).toContain('downloads/suno-music-downloader.zip')
+    expect(link.getAttribute('download')).toBe('suno-music-downloader.zip')
   })
 
   it('作品橱窗 4 个链接，放在可横向滑动的容器里', () => {

@@ -100,13 +100,15 @@ export const LAB_DIRECTIONS: LabDirection[] = [
     title: '免费在线工具',
     verdict: 'recommend',
     fit: 4,
-    status: '未开始',
+    status: '进行中',
     reason: '做一次长期获客，和书互相引流',
     why: '比如 FIRE / 400 万倒计时计算器、家庭财务体检、定投回测。工具解决一个具体问题，用的人会顺着找到书和其他作品。',
     hoursPerWeek: 2,
     startCost: '¥0',
     firstStep: '先做一个 FIRE 倒计时计算器：输入资产、储蓄率、预期收益，算出离目标还有几年。',
-    logs: [],
+    logs: [
+      { date: '2026-12-13', did: '发布 Chrome 扩展「Suno 音乐下载器」：拦截 MSE 已解密分片，导出 M4A / MP3', result: 'AI 实验室提供完整 ZIP；解压后用「加载已解压的扩展程序」安装' },
+    ],
   },
   {
     slug: 'digital-goods',
