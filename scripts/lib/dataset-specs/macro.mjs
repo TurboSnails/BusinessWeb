@@ -249,10 +249,13 @@ const polymarketSentimentSpec = {
   shape: 'inline', schemaVersion: 1, frequency: 'intraday', calendar: 'days', expectedLagDays: 2,
   currency: 'USD', indent: 2,
   units: {
-    'groups[].events[].price': 'ratio（Yes 隐含概率 0–1）',
-    'groups[].events[].change1d|change1w|change1m': 'ratio（概率点变化）',
+    'groups[].events[].price': 'ratio（Yes 隐含概率 0–1；ladder/deadline 事件级为 null）',
+    'groups[].events[].change1d|change1w|change1m': 'ratio（概率点变化；仅 binary/exclusive）',
+    'groups[].events[].shape': 'binary|exclusive|ladder|deadline',
+    'groups[].events[].yesSum': 'ratio（分档 Yes 之和，约 1 多为互斥）',
     'groups[].events[].volume|volume24hr|liquidity': 'USD',
     'movers[].price|change1d': 'ratio',
+    'movers[].volume24hr|liquidity': 'USD',
   },
   derive(body) {
     const fetchedAt = typeof body?.fetchedAt === 'string' ? body.fetchedAt : null

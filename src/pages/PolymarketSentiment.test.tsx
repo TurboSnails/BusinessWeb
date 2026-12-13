@@ -29,6 +29,8 @@ const fixture = {
         group: 'macro',
         url: 'https://polymarket.com/event/us-recession-by-end-of-2026',
         kind: 'binary',
+        shape: 'binary',
+        leadLabel: null,
         price: 0.12,
         change1d: 0.02,
         change1w: -0.01,
@@ -37,6 +39,7 @@ const fixture = {
         volume24hr: 9_000,
         liquidity: 100_000,
         endDate: '2027-01-01',
+        nearResolved: false,
         markets: [{
           id: '1', slug: 'us-recession-by-end-of-2026', question: 'US recession by end of 2026?',
           groupItemTitle: null, outcomes: [{ label: 'Yes', price: 0.12 }, { label: 'No', price: 0.88 }],
@@ -54,8 +57,10 @@ const fixture = {
     label: null,
     url: 'https://polymarket.com/event/us-recession-by-end-of-2026',
     group: 'macro',
+    shape: 'binary',
     price: 0.12,
     change1d: 0.02,
+    volume24hr: 9_000,
   }],
   missing: [],
   counts: { events: 1, markets: 1, missing: 0 },
@@ -74,13 +79,18 @@ describe('PolymarketSentiment', () => {
     resetDataJsonCache()
   })
 
-  it('渲染宏观事件、隐含概率与今日变动', async () => {
+  it('渲染人话标题、此刻读数、宏观事件与今日变动', async () => {
     render(<MemoryRouter><PolymarketSentiment /></MemoryRouter>)
-    await waitFor(() => expect(screen.getByRole('heading', { name: /Polymarket/ })).toBeTruthy())
+    await waitFor(() => expect(screen.getByRole('heading', { name: '下注的人现在怎么想' })).toBeTruthy())
+    expect(screen.getByText(/往上抬了/)).toBeTruthy()
     expect(screen.getAllByText('2026 年底前美国衰退').length).toBeGreaterThanOrEqual(1)
     expect(screen.getAllByText('12.0%').length).toBeGreaterThanOrEqual(1)
+    expect(screen.getByText('多数人觉得不太会发生')).toBeTruthy()
     const movers = screen.getByRole('list', { name: '日变动最大的合约' })
     expect(within(movers).getByText('+2.0pt')).toBeTruthy()
+    expect(screen.getByRole('heading', { name: '今天漂得够狠、盘也够厚' })).toBeTruthy()
+    expect(screen.getByText(/是否：Yes 价/)).toBeTruthy()
     expect(screen.getByRole('heading', { name: '宏观' })).toBeTruthy()
   })
 })
+

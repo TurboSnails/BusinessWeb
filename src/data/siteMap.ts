@@ -94,7 +94,7 @@ export const INVEST_GROUPS: HubGroup[] = [
       { path: '/invest/macro-posture', label: '宏观攻守', short: '现在该进攻还是防守', tabOf: '/invest/strategy', desc: '参考九位宏观投资人公开方法提炼的美股综合攻守指标：五档仓位、置信度、距离改判，拿不准的指标分级放外圈；规则公开，附 1973 年以来回测；综合策略的页签' },
       { path: '/invest/market-radar', label: '市场雷达', short: '自建：估值、拥挤度与宽度', tabOf: '/invest/strategy', desc: '自建的指标体系，只从股市自身看冷热：流动性、估值、仓位与拥挤度、交易结构、盈利五个维度，每项给出读数、历史百分位与冷热；冷热的历史表现与综合分检验；综合策略的页签' },
       { path: '/monitor', label: '宏观温度', short: '中美港宏观读数与牛熊周期', tabOf: '/invest/strategy', desc: '中美港经济温度、牛熊周期六维证据、周月趋势与复盘记录；综合策略的页签' },
-      { path: '/invest/polymarket', label: '预测市场', short: '宏观股市隐含概率', tab: '预测市场', tabOf: '/invest/strategy', desc: 'Polymarket 上利率、衰退、通胀、标普 / 巨头与 AI 泡沫等合约的隐含概率与日周月变动，用来对照趋势情绪与环境；不是本站仓位规则，不构成买卖建议；综合策略的页签' },
+      { path: '/invest/polymarket', label: '预测市场', short: '下注的人现在怎么想', tab: '预测市场', tabOf: '/invest/strategy', desc: 'Polymarket 上利率、衰退、通胀、巨头与 AI 泡沫的赌资共识：此刻一句读数、今天漂得最狠的，再扫宏观与股市；对照环境，不是仓位规则，不构成买卖建议；综合策略的页签' },
       { path: '/pulse', label: '全球行情', short: '指数热力图与 A 股走势', tabOf: '/invest/strategy', desc: '全球指数热力图、A 股指数 K 线与成交；综合策略的页签，按《从这里开始》的建议先别开' },
       { path: '/invest/macro-masters', label: '宏观大师', short: '偏攻还是偏守，九位怎么看', tabOf: '/invest/strategy', desc: '先给本站按公开数据归纳的当前位置：短线偏攻还是偏守、处在什么阶段、什么情况会改判；再对照德鲁肯米勒、达利欧、马克斯、都铎·琼斯、茨威格、格兰瑟姆、索罗斯、邓普顿、科斯托拉尼各自的方法、指标与可靠性；「六位精简版」（原顶级投资人页）按可核对的长期业绩选出六位。大师读数是本站映射，未经回测证实；综合攻守结论见宏观攻守页，不构成买卖建议' },
       { path: '/train/', label: 'Train 策略', short: 'ETF 观察池、复盘与网格', desc: '同步自朋友项目的 ETF 复盘：分组观察池、日 / 周 / 月均线与 MACD 筛选、择时持仓、债基档案与分析报告、每日笔记，并连着网格列表与盈亏；数据源可在我们的与朋友的后端之间切换' },

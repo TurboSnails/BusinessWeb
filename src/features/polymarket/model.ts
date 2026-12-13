@@ -1,5 +1,7 @@
 /** Polymarket 预测市场情绪（public/data/polymarket-sentiment.json） */
 
+export type PolyShape = 'binary' | 'exclusive' | 'ladder' | 'deadline'
+
 export type PolyOutcome = { label: string; price: number | null }
 
 export type PolyMarket = {
@@ -26,6 +28,10 @@ export type PolyEvent = {
   group: string
   url: string
   kind: 'binary' | 'multi'
+  /** 合约形态：决定能不能把「最高 Yes」当成结论 */
+  shape: PolyShape
+  /** exclusive 的众数档标签；ladder/deadline 为 null */
+  leadLabel: string | null
   price: number | null
   change1d: number | null
   change1w: number | null
@@ -34,6 +40,11 @@ export type PolyEvent = {
   volume24hr: number
   liquidity: number
   endDate: string | null
+  yesSum?: number | null
+  nearResolved?: boolean
+  busyLabel?: string | null
+  busyPrice?: number | null
+  busyChange1d?: number | null
   markets: PolyMarket[]
 }
 
@@ -50,8 +61,11 @@ export type PolyMover = {
   label: string | null
   url: string
   group: string
+  shape?: PolyShape
   price: number
   change1d: number
+  volume24hr?: number
+  liquidity?: number
 }
 
 export type PolymarketSentiment = {
@@ -68,6 +82,10 @@ const num = (v: unknown): number | null => {
   return Number.isFinite(n) ? n : null
 }
 const str = (v: unknown): string | null => (typeof v === 'string' && v ? v : null)
+
+function asShape(v: unknown): PolyShape {
+  return v === 'exclusive' || v === 'ladder' || v === 'deadline' || v === 'binary' ? v : 'binary'
+}
 
 function asMarket(raw: unknown): PolyMarket | null {
   if (!isRecord(raw)) return null
@@ -109,6 +127,7 @@ function asEvent(raw: unknown): PolyEvent | null {
   if (!slug || !title || !url || !kind) return null
   const markets = (Array.isArray(raw.markets) ? raw.markets : []).map(asMarket).filter((m): m is PolyMarket => Boolean(m))
   if (!markets.length) return null
+  const shape = asShape(raw.shape ?? (kind === 'binary' ? 'binary' : 'exclusive'))
   return {
     slug,
     title,
@@ -116,6 +135,8 @@ function asEvent(raw: unknown): PolyEvent | null {
     group: str(raw.group) ?? 'macro',
     url,
     kind,
+    shape,
+    leadLabel: str(raw.leadLabel),
     price: num(raw.price),
     change1d: num(raw.change1d),
     change1w: num(raw.change1w),
@@ -124,6 +145,11 @@ function asEvent(raw: unknown): PolyEvent | null {
     volume24hr: num(raw.volume24hr) ?? 0,
     liquidity: num(raw.liquidity) ?? 0,
     endDate: str(raw.endDate),
+    yesSum: num(raw.yesSum),
+    nearResolved: Boolean(raw.nearResolved),
+    busyLabel: str(raw.busyLabel),
+    busyPrice: num(raw.busyPrice),
+    busyChange1d: num(raw.busyChange1d),
     markets,
   }
 }
@@ -152,7 +178,18 @@ export function parsePolymarketSentiment(raw: unknown): PolymarketSentiment {
     const price = num(m.price)
     const change1d = num(m.change1d)
     if (!slug || !title || !url || price == null || change1d == null) return []
-    return [{ slug, title, label: str(m.label), url, group: str(m.group) ?? '', price, change1d }]
+    return [{
+      slug,
+      title,
+      label: str(m.label),
+      url,
+      group: str(m.group) ?? '',
+      shape: m.shape ? asShape(m.shape) : undefined,
+      price,
+      change1d,
+      volume24hr: num(m.volume24hr) ?? undefined,
+      liquidity: num(m.liquidity) ?? undefined,
+    }]
   })
   const missing = (Array.isArray(raw.missing) ? raw.missing : []).flatMap(m => {
     if (!isRecord(m)) return []
