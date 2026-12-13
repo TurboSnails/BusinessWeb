@@ -42,42 +42,6 @@ export type BoglePreset = {
   input: BogleInput
 }
 
-/** 预设：数字可改；asOf 与口径写在 note 里，避免和「点位实时」混为一谈 */
-export const BOGLE_PRESETS: BoglePreset[] = [
-  {
-    id: 'spx-cape',
-    label: '标普 500 · CAPE',
-    peLabel: 'CAPE',
-    asOf: '2026-11',
-    note: '股息率用 multpl 月表；起点 CAPE≈36.4；终点取长期常见中枢 17；盈利增速用长期名义约 5.5%，不是明年一致预期。',
-    input: { dividendYield: 1.17, earningsGrowth: 5.5, peStart: 36.44, peEnd: 17, years: 10 },
-  },
-  {
-    id: 'spx-fwd',
-    label: '标普 500 · 前瞻 PE',
-    peLabel: '前瞻 PE',
-    asOf: '2026-12',
-    note: '股息率同左；起点用站内成分汇总前瞻 PE≈16.2；终点取近十年中位附近 18（可改）；增速仍用长期名义。',
-    input: { dividendYield: 1.17, earningsGrowth: 5.5, peStart: 16.2, peEnd: 18, years: 10 },
-  },
-  {
-    id: 'csi300',
-    label: '沪深 300',
-    peLabel: '滚动 PE',
-    asOf: '2026-12',
-    note: '起点用站内沪深 300 滚动 PE≈13.0；终点取近年中位附近 12；股息率按宽基常见 2.3% 起手（可改）；增速按名义 GDP+一点溢价约 6%。',
-    input: { dividendYield: 2.3, earningsGrowth: 6, peStart: 13.02, peEnd: 12, years: 10 },
-  },
-  {
-    id: 'hsi',
-    label: '恒生指数',
-    peLabel: 'PE',
-    asOf: '2026-09',
-    note: '起点用站内参考 PE≈10.5；终点取 12；股息率按恒指常见 3.5% 起手（可改）；增速按名义约 5%。',
-    input: { dividendYield: 3.5, earningsGrowth: 5, peStart: 10.48, peEnd: 12, years: 10 },
-  },
-]
-
 export function speculativeReturn(peStart: number, peEnd: number, years: number): number | null {
   if (!(peStart > 0) || !(peEnd > 0) || !(years > 0)) return null
   return (Math.pow(peEnd / peStart, 1 / years) - 1) * 100
