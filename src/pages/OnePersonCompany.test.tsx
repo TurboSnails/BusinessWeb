@@ -31,12 +31,19 @@ describe('OnePersonCompany 页面', () => {
     expect(screen.getByText(/这周在学「视觉设计与审美」/)).toBeTruthy()
   })
 
-  it('三样东西、四件事、六道关、五个证据标签都在', () => {
+  it('三样东西、六个方向、商机雷达、六道关、五个证据标签都在', () => {
     wrap()
     for (const r of ['学会当导演', '学会当商人', '学会当老板']) expect(screen.getByRole('heading', { name: r })).toBeTruthy()
-    for (const b of ['投资研究媒体', 'AI 创意媒体', 'FDE 商业服务', '商业产品孵化']) expect(screen.getByRole('heading', { level: 3, name: b })).toBeTruthy()
+    for (const b of [
+      'AI 垂直行业软件 / SaaS', 'AI 企业自动化服务', '投资数据与研究工具',
+      'AI 教育与技术自媒体', '小众电商与供需挖掘', 'AI 音乐、MV 与短剧',
+    ]) expect(screen.getByRole('heading', { level: 3, name: b })).toBeTruthy()
+    expect(screen.getByRole('heading', { level: 2, name: /建立个人商机雷达/ })).toBeTruthy()
+    expect(screen.getByRole('heading', { level: 3, name: '2027—2029' })).toBeTruthy()
     expect(document.querySelectorAll('.opc-gates li')).toHaveLength(6)
     expect(document.querySelectorAll('.opc-evidence > div')).toHaveLength(5)
+    expect(document.querySelectorAll('.opc-score > div')).toHaveLength(7)
+    expect(document.querySelectorAll('.opc-years li')).toHaveLength(3)
   })
 
   it('需求挖掘实验：标为计划，写明三个上限、五道关和事先写下的猜想', () => {
@@ -60,10 +67,10 @@ describe('OnePersonCompany 页面', () => {
     expect(stages.filter(s => s.querySelector('details')?.open)).toHaveLength(1)
   })
 
-  it('不放作业点评与分数；明说还没有客户、目标不是收益承诺', () => {
+  it('不放作业点评与百分制分数；明说还没有客户、目标不是收益承诺', () => {
     const { container } = wrap()
     const text = container.textContent ?? ''
-    expect(text).not.toMatch(/作业点评|82|76|\/ 100|Hassan/)
+    expect(text).not.toMatch(/作业点评|Hassan|\d+\s*\/\s*100/)
     expect(text).toMatch('一个客户都还没有')
     expect(text).toMatch('不是收益承诺')
   })

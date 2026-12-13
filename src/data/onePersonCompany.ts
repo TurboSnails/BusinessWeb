@@ -1,8 +1,9 @@
-// 「AI 时代的一人公司」24 周课程、我的战略 V1.0 与第一条生产线。
-// 来源：课程大纲 AI_one_person_company.pdf，第一至第四课学习档案（2026-12-07、12-08）。
+// 「AI 时代的一人公司」24 周课程、个人公司战略 V1.0 与第一条生产线。
+// 来源：课程大纲 AI_one_person_company.pdf；个人公司战略规划_2027-2029.pdf（2026-12-13）；第一至第四课学习档案。
 // 只记已经发生的事；没做的事标「计划」，不写成已完成。
 
-export const OPC_AS_OF = '2026-12-08'
+export const OPC_AS_OF = '2026-12-13'
+export const STRATEGY_VERSION = 'V1.0'
 /** 已上完的课对应到第几周；第一阶段（第 1–4 周）已上完，下一课是第 5 周「视觉设计与审美」 */
 export const OPC_WEEKS_DONE = 4
 export const OPC_TOTAL_WEEKS = 24
@@ -101,7 +102,13 @@ export const DESK_NOTES: readonly string[] = [
   '别把「可能互相带客户」当成已经验证的事。',
   '自动化是为了价值，不为自动化而自动化。',
   '经营不是把所有事都做起来，而是决定哪些扩大、哪些调整、哪些停下。',
+  '优先验证付费客户，避免把开发完成误认为商业成功。',
+  '第一笔自己产品或服务的 100 元，金额不大，却是独立创造并兑现商业价值的验证。',
 ]
+
+/** 战略一句话 */
+export const STRATEGY_CREED =
+  '以投资者的思维寻找商机，以工程师的能力实现商机，以企业家的方式经营商机，以 AI 放大个人生产力。'
 
 export interface StrategyItem {
   key: string
@@ -109,46 +116,108 @@ export interface StrategyItem {
 }
 
 export const STRATEGY_V1: readonly StrategyItem[] = [
+  { key: '定位', value: '低固定成本、多项目探索、由 AI 驱动的个人商业公司。目标不是押注某个行业一定成功，而是持续发现商机、低成本验证、建立相对竞争优势，并转化为利润与可积累的商业资产。' },
   { key: '使命', value: '用 AI 降低专业知识、数字内容和商业解决方案的生产成本，为个人和企业创造实际价值。' },
-  { key: '经营模式', value: '垂直媒体建立品牌与信任；独立网站展示作品和方案；商业服务验证需求；逐步孵化标准化产品。' },
-  { key: '竞争优势', value: '跨领域学习、组织 AI 的能力、专业判断，以及一直在积累的数据、生产体系和验证过的案例。' },
-  { key: '经营原则', value: '轻资产、低固定成本、多方向小规模试错，按真实数据加投入，不盲目扩张。' },
-  { key: '长期目标', value: '有独立品牌、用户渠道、数据资产、原创 IP 和可持续收入的一人公司。' },
+  { key: '经营模式', value: '先服务再产品：用自动化服务验证现金流；垂直软件争取订阅；内容建立获客；投资工具长期服务自己；创意实验不硬压盈利。' },
+  { key: '竞争优势', value: '技术交付、AI 应用、投资判断、团队管理经验，加上跨领域兴趣；最大缺口在市场需求、营销获客、销售转化与消费者心理——要用真实经营补。' },
+  { key: '经营原则', value: '轻资产、低固定成本、多方向小规模试错；按付费验证加投入；家庭生活储备与经营试错资金分开。' },
+  { key: '长期目标', value: '有独立品牌、用户渠道、数据资产、原创 IP 和可持续收入的一人公司；从技术人员变成能独立发现、创造并兑现商业价值的经营者。' },
 ]
+
+export interface Advantage {
+  dim: string
+  base: string
+  value: string
+}
+
+/** 个人竞争优势（主观自评，不是对外成绩单） */
+export const ADVANTAGES: readonly Advantage[] = [
+  { dim: '技术能力', base: 'Android、Flutter，向全栈发展', value: '独立完成产品交付' },
+  { dim: 'AI 应用', base: 'Agent、RAG、自动化开发', value: '降低研发和运营成本' },
+  { dim: '资金条件', base: '有资产积累，家庭收入相对稳定', value: '具备一定试错空间' },
+  { dim: '投资经验', base: '行业研究、周期判断、风险控制', value: '评估机会与分配资源' },
+  { dim: '管理经验', base: '技术团队管理', value: '建立标准化生产流程' },
+  { dim: '兴趣广度', base: '投资、音乐、视频、软件、电商', value: '探索多个市场' },
+]
+
+export const CAPABILITY_GAP =
+  '市场需求挖掘、营销获客、销售转化、视觉审美、消费者心理尚需真实经营验证。最大的提升空间可能不是编程本身，而是找到值得解决的问题，并让客户愿意付钱。'
 
 export interface BusinessLine {
   name: string
-  customer: string
-  value: string
-  income: string
   role: string
+  detail: string
+  match: number
 }
 
+/**
+ * 六个值得探索的商业方向。
+ * match 为主观战略匹配分（能力、启动成本、变现路径、积累价值），不是盈利概率。
+ */
 export const BUSINESS_LINES: readonly BusinessLine[] = [
   {
-    name: '投资研究媒体', role: '建立专业影响力',
-    customer: '有独立投资能力、缺研究时间的个人投资者',
-    value: '降低研究成本，辅助独立决策',
-    income: '订阅、数据工具、合规的知识服务',
+    name: 'AI 垂直行业软件 / SaaS', role: '重点发展', match: 95,
+    detail: '找细分行业反复出现的痛点：小型跨境电商利润分析、教育评估、研发自动化测试与发布、小企业经营分析。独立研发，争取持续订阅。',
   },
   {
-    name: 'AI 创意媒体', role: '建立流量与原创 IP',
-    customer: '娱乐观众、音乐听众；内容创作者、商家（学制作方法）',
-    value: '娱乐和情绪体验；掌握生产能力、少走弯路',
-    income: '内容收入、合法授权、教程、制作服务',
+    name: 'AI 企业自动化服务', role: '优先验证现金流', match: 92,
+    detail: '给小企业做经营日报、订单处理、销售分析、客户资料整理、营销内容生成。先服务，多个付费客户出现相同需求再产品化。',
   },
   {
-    name: 'FDE 商业服务', role: '接触真实商业需求',
-    customer: '想用 AI 提效的中小企业和创业者',
-    value: '把重复的资料整理、客户跟进、报告制作自动化，算清省了多少时间和钱',
-    income: '定制项目、长期服务',
+    name: '投资数据与研究工具', role: '长期积累', match: 90,
+    detail: '继续发展 BusinessWeb：财报与估值、产业链、策略回测与仓位、研究报告与图表、投资内容生产。没有外部收入，也先服务自己的投资研究。',
   },
   {
-    name: '商业产品孵化', role: '把重复需求变成产品',
-    customer: '前三条线里反复出现的同一类需求',
-    value: '标准化之后更便宜、更快拿到结果',
-    income: '可扩展的产品收入',
+    name: 'AI 教育与技术自媒体', role: '建立获客渠道', match: 82,
+    detail: '记录真实用 AI 开发软件、研究行业、经营个人事业的过程。内容可独立变现，也可为软件、咨询和其他业务带客户。',
   },
+  {
+    name: '小众电商与供需挖掘', role: '训练商业嗅觉', match: 78,
+    detail: '看搜索量、差评、竞争数量、售价、供应链成本与未满足需求，找需求大于供给的小市场。初期不大量囤货，先验证付费需求。',
+  },
+  {
+    name: 'AI 音乐、MV 与短剧', role: '长期创意实验', match: 70,
+    detail: '积累原创歌曲、音乐视频和短剧，探索个人内容 IP。收入确定性低，不必过早施加盈利压力。',
+  },
+]
+
+export interface ScoreCriterion {
+  name: string
+  weight: number
+  question: string
+}
+
+/** 商机评分模型：权重随真实经营经验调整 */
+export const OPPORTUNITY_SCORE: readonly ScoreCriterion[] = [
+  { name: '真实需求与付费意愿', weight: 25, question: '客户是否真的愿意付款？' },
+  { name: '供需不平衡程度', weight: 20, question: '现有供给是否不足或体验欠佳？' },
+  { name: '自身相对竞争优势', weight: 20, question: '为什么客户会选择我？' },
+  { name: '利润空间', weight: 10, question: '扣除全部成本后能否盈利？' },
+  { name: '获客难度', weight: 10, question: '能否以合理成本接触客户？' },
+  { name: '启动成本', weight: 5, question: '是否能够低成本试错？' },
+  { name: '优势可持续性', weight: 10, question: '竞争出现后还能维持优势吗？' },
+]
+
+export const OPPORTUNITY_FLOW: readonly string[] = [
+  '数据采集', '需求与竞争分析', '评分排序', '人工决策', 'MVP 与市场验证', '加大投入或淘汰',
+]
+
+export const OPPORTUNITY_NOTE =
+  '数据来源：搜索趋势、用户差评、行业论坛、招聘需求、电商数据与行业新闻。AI 负责收集、整理和初步分析；人负责判断、战略、资源分配与风险控制。竞争少也可能意味着需求不足；AI 的判断不能替代客户行为和付款。'
+
+export interface ProjectLayer {
+  stage: string
+  count: string
+  rule: string
+}
+
+/** 像管理投资组合一样分层 */
+export const PROJECT_LAYERS: readonly ProjectLayer[] = [
+  { stage: '商机观察池', count: '20–50 个', rule: '持续收集信息' },
+  { stage: '商机研究池', count: '5–10 个', rule: '分析商业可行性' },
+  { stage: 'MVP 验证池', count: '2–3 个', rule: '小成本试错' },
+  { stage: '重点经营池', count: '1–2 个', rule: '集中资源实现盈利' },
+  { stage: '成熟项目', count: '按维护能力', rule: '尽量自动化运营' },
 ]
 
 export interface TimeShare {
@@ -156,14 +225,58 @@ export interface TimeShare {
   pct: number
 }
 
-/** 前两个月的试验性时间配置，按每周 15 小时示例 */
+/**
+ * 将来每天有 6 小时经营时间时的示例分配。
+ * 现在仍是不辞职、每周挤 8–10 小时，比例先照这个练；允许多项目并行，避免多个同时重投入。
+ */
 export const TIME_SHARES: readonly TimeShare[] = [
-  { area: '投资研究与媒体', pct: 35 },
-  { area: 'AI 音乐与影视', pct: 30 },
-  { area: 'FDE 与商业需求验证', pct: 20 },
-  { area: '营销、销售与新方向探索', pct: 15 },
+  { area: '商业项目开发与交付', pct: 30 },
+  { area: '商机挖掘与市场验证', pct: 25 },
+  { area: '投资研究', pct: 20 },
+  { area: '内容创作与获客', pct: 15 },
+  { area: '学习与经营复盘', pct: 10 },
 ]
+/** 示例口径：每天 6 小时；页面上按此折算展示 */
+export const DAILY_HOURS = 6
+/** 兼容旧引用：按每天 6 小时 × 约 2.5 天 ≈ 一周示例时长 */
 export const WEEKLY_HOURS = 15
+
+export interface YearGoal {
+  year: string
+  title: string
+  detail: string
+}
+
+export const YEAR_GOALS: readonly YearGoal[] = [
+  {
+    year: '2027', title: '商业能力建设',
+    detail: '完善全栈与 AI，学营销、设计、销售和经营管理。建立商机雷达，完成至少 10 次真实市场验证，拿到第一笔非工资、非投资的商业收入。',
+  },
+  {
+    year: '2028', title: '商业模式验证',
+    detail: '从探索项目里筛一至两个能持续盈利的方向，尝试每月 5,000–10,000 元商业收入。',
+  },
+  {
+    year: '2029', title: '商业系统化',
+    detail: '成熟业务逐步自动化，积累用户、品牌、软件、数据和渠道；争取每月 1–3 万元商业收入，同时降低对个人时间的依赖。',
+  },
+]
+
+export const YEAR_GOALS_NOTE =
+  '以上是经营目标，不是收入预测或保证，应根据付费验证结果和家庭实际情况调整。'
+
+export interface PrinciplePair {
+  pursue: string
+  avoid: string
+}
+
+export const PRINCIPLES: readonly PrinciplePair[] = [
+  { pursue: '低固定成本', avoid: '盲目扩大经营规模' },
+  { pursue: '高人均产出', avoid: '过早大量招聘' },
+  { pursue: '多元收入来源', avoid: '依赖单一业务' },
+  { pursue: '可积累的商业资产', avoid: '只出售个人时间' },
+  { pursue: '持续发现新机会', avoid: '固守逐渐衰退的行业' },
+]
 
 export const PIPELINE_STEPS: readonly { name: string; detail: string }[] = [
   { name: '选题', detail: '数据更新 + 热点 / 人工选题 / 系统信号' },
