@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import {
   BOGLE_PRESETS,
   bogleReturn,
@@ -102,6 +102,13 @@ export default function BogleView(): JSX.Element {
   const denom = absInv + absSpec || 1
   const invShare = (absInv / denom) * 100
   const specShare = (absSpec / denom) * 100
+  const barRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const el = barRef.current
+    if (!el) return
+    el.style.setProperty('--bogle-inv-w', `${invShare}%`)
+    el.style.setProperty('--bogle-spec-w', `${specShare}%`)
+  }, [invShare, specShare])
 
   return (
     <section className="bogle" aria-labelledby="bogle-title">
@@ -158,9 +165,9 @@ export default function BogleView(): JSX.Element {
                 </p>
               </div>
               <div className="bogle__stack">
-                <div className="bogle__bar" aria-hidden="true">
-                  <span className="bogle__bar-inv" style={{ width: `${invShare}%` }} />
-                  <span className={`bogle__bar-spec${spec < 0 ? ' is-neg' : ''}`} style={{ width: `${specShare}%` }} />
+                <div className="bogle__bar" ref={barRef} aria-hidden="true">
+                  <span className="bogle__bar-inv" />
+                  <span className={`bogle__bar-spec${spec < 0 ? ' is-neg' : ''}`} />
                 </div>
                 <ul className="bogle__legend">
                   <li className="bogle__legend-inv">

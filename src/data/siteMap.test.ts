@@ -49,7 +49,7 @@ describe('INVEST_GROUPS', () => {
       '/investment-strategy', '/investment-targets', '/limit-up-analysis', '/daily-analysis',
       '/mainland-investment-targets',
       '/money-freedom', '/monitor', '/invest/macro-posture', '/invest/market-radar', '/invest/polymarket', '/invest/strategy', '/invest/macro-masters', '/pulse', '/research-notes', '/earnings',
-      '/sector-rotation', '/trading-philosophy', '/valuation', '/invest/index-valuation', '/market-mood', '/ths-mood', '/jixing',
+      '/sector-rotation', '/trading-philosophy', '/valuation', '/invest/index-valuation', '/invest/index-valuation?tab=bogle', '/market-mood', '/ths-mood', '/jixing',
       '/index-panorama/', '/invest/blogger-views',
       '/lab/etf-flow', '/lab/etf-uptrend', '/lab/etf-watch-pool', '/lab/portfolio-rebalance', '/lab/etf-macd-good', '/lab/etf-hs300-timing', '/lab/etf-signal-plans', '/lab/etf-timing',
       '/invest/strategy/spec', '/invest/strategy-lab', '/invest/verified', '/invest/us-data', '/invest/bear-market-options', '/invest/cbond-double-low-guide',
@@ -120,7 +120,7 @@ describe('INVEST_GROUPS', () => {
   it('估值与工具：DCF / 估值工作台 / 综合估值是模式页签，指数全景是指数估值的页签，ETF 五页合成一个选品页', () => {
     expect(top('tools')).toEqual(['/dcf', '/invest/index-valuation', '/invest/etf', '/grid-trading', '/invest/blogger-views'])
     expect(tabsOf('/valuation')).toEqual(['/dcf', '/valuation', '/invest/comprehensive-valuation'])
-    expect(tabsOf('/index-panorama/')).toEqual(['/invest/index-valuation', '/index-panorama/'])
+    expect(tabsOf('/index-panorama/')).toEqual(['/invest/index-valuation', '/invest/index-valuation?tab=bogle', '/index-panorama/'])
     expect(tabsOf('/notes')).toEqual(['/invest/etf', '/industry-etf', '/invest/tech-etf-compare', '/notes', '/invest/bond-fund-report'])
     expect(topLevelLinks(groupOf('tools')).map(entryLabel)).toEqual(['公司估值', '指数估值', 'ETF 选品', '网格交易', '博主观点整理'])
     expect(INVEST_GROUPS.find(g => g.id === 'third-party')!.links.map(l => [l.path, l.label])).toEqual([['/market-mood', '开盘啦'], ['/ths-mood', '同花顺'], ['/jixing', '今天几星']])

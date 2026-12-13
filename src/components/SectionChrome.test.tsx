@@ -75,6 +75,18 @@ describe('SectionChrome', () => {
     expect(again.filter(a => a.getAttribute('aria-current') === 'page').map(a => a.textContent)).toEqual(['研究筛出'])
   })
 
+  it('指数估值：估值位置、伯格预期、指数全景一组页签；伯格按查询串高亮', () => {
+    renderAt('/invest/index-valuation')
+    const links = within(screen.getByRole('navigation', { name: '页签' })).getAllByRole('link')
+    expect(links.map(a => a.getAttribute('href'))).toEqual(['/invest/index-valuation', '/invest/index-valuation?tab=bogle', '/index-panorama/'])
+    expect(links.map(a => a.textContent)).toEqual(['指数估值', '伯格预期', '指数全景'])
+    expect(links[0].getAttribute('aria-current')).toBe('page')
+    cleanup()
+    renderAt('/invest/index-valuation?tab=bogle')
+    const again = within(screen.getByRole('navigation', { name: '页签' })).getAllByRole('link')
+    expect(again.filter(a => a.getAttribute('aria-current') === 'page').map(a => a.textContent)).toEqual(['伯格预期'])
+  })
+
   it('今天做什么：观察盘与宏观攻守等都是综合策略的页签，第一个是综合策略', () => {
     renderAt('/invest/macro-posture')
     const links = within(screen.getByRole('navigation', { name: '页签' })).getAllByRole('link')

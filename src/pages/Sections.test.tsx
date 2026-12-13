@@ -79,6 +79,7 @@ describe('InvestHub', () => {
     const titles = [...tools.querySelectorAll('.inv-card__title')].map(t => t.textContent)
     expect(titles).toEqual(topLevelLinks(g).map(entryLabel))
     expect(within(within(tools).getByRole('list', { name: '公司估值的页签' })).getAllByRole('link').map(a => a.textContent)).toEqual(['DCF', '估值工作台', '综合估值'])
+    expect(within(within(tools).getByRole('list', { name: '指数估值的页签' })).getAllByRole('link').map(a => a.textContent)).toEqual(['指数估值', '伯格预期', '指数全景'])
     const etf = within(tools).getByRole('list', { name: 'ETF 选品的页签' })
     expect(within(etf).getAllByRole('link').map(a => a.textContent)).toEqual(g.links.filter(l => l.path === '/invest/etf' || l.tabOf === '/invest/etf').map(tabLabel))
   })

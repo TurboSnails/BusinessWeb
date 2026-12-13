@@ -162,10 +162,12 @@
 }
 
 .bogle__bar-inv {
+  width: var(--bogle-inv-w, 50%);
   background: var(--bogle-inv);
 }
 
 .bogle__bar-spec {
+  width: var(--bogle-spec-w, 50%);
   background: var(--bogle-spec-pos);
 }
 
