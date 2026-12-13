@@ -1171,15 +1171,29 @@
 }
 
 /* 候选池：主入口卡 + 研究筛出 */
+/* 主卡是一条横幅，下面一排小卡（候选池的页签、计划的次要入口）；主卡不再被右侧小卡撑高、留出大片空白 */
 .inv-pool {
   display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
-  gap: var(--space-3);
+  gap: var(--space-2);
 }
 
-/* 右侧小卡（候选池的页签、计划的次要入口）上下排列，主卡占满这几行（行数由 --inv-pool-rows 传入） */
-.invest-hub .inv-pool__main {
-  grid-row: span var(--inv-pool-rows, 2);
+.inv-pool__sides {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.inv-pool__sides > li {
+  display: flex;
+  min-width: 0;
+}
+
+.inv-pool__sides .inv-pool__side {
+  flex: 1;
+  min-width: 0;
 }
 
 /* 规则只剩书一条横幅 */
@@ -1308,12 +1322,8 @@
   }
 
   .inv-rules,
-  .inv-pool {
-    grid-template-columns: 1fr;
-  }
-
-  .invest-hub .inv-pool__main {
-    grid-row: auto;
+  .inv-pool__sides {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .inv-book__icon {

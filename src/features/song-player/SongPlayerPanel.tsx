@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { ChevronDown, ChevronUp, Loader2, Pause, Play, Repeat, RotateCcw, X } from 'lucide-react'
+import { ChevronDown, ChevronUp, Loader2, Pause, Play, Repeat, RotateCcw, SkipBack, SkipForward, X } from 'lucide-react'
 import { LYRICS } from './lyrics'
 import { cueIndexAt, formatTime, type LyricCue } from './lyricTime'
 import { PLAYLIST, type Track } from './song'
@@ -176,6 +176,7 @@ export default function SongPlayerPanel({ audio, state, onStateChange, onClose }
         : <Pause size={18} aria-hidden="true" />
 
   const regionLabel = `歌曲《${track.title}》`
+  const n = PLAYLIST.length
 
   if (!expanded) {
     return (
@@ -205,7 +206,7 @@ export default function SongPlayerPanel({ audio, state, onStateChange, onClose }
         <div className="song-player__meta">
           <div className="song-player__title">{track.title}</div>
           <div className="song-player__status" aria-live="polite">
-            {status}{current.section && !clock.failed ? ` · ${current.section}` : ''}
+            {`${status} · ${state.track + 1}/${n}${current.section && !clock.failed ? ` · ${current.section}` : ''}`}
           </div>
         </div>
         <button type="button" className="song-player__icon" aria-label="收起成小条" title="收起" onClick={() => setExpanded(false)}>
@@ -216,28 +217,19 @@ export default function SongPlayerPanel({ audio, state, onStateChange, onClose }
         </button>
       </header>
 
-      <div className="song-player__tracks" role="group" aria-label="选择歌曲（按顺序连播）">
-        {PLAYLIST.map((t, i) => (
-          <button
-            key={t.id}
-            type="button"
-            className={`song-player__track${i === state.track ? ' is-on' : ''}`}
-            aria-pressed={i === state.track}
-            aria-label={`第 ${i + 1} 首：${t.title}，${formatTime(t.duration)}`}
-            title={`第 ${i + 1} 首：《${t.title}》`}
-            onClick={() => goTo(i)}
-          >
-            {t.title}
-            <span className="song-player__track-time">{formatTime(t.duration)}</span>
-          </button>
-        ))}
-      </div>
+      <TrackStrip current={state.track} onPick={goTo} />
 
       <LyricsView key={track.id} lyrics={lyrics} active={active} onSeek={seek} />
 
       <div className="song-player__controls">
+        <button type="button" className="song-player__icon song-player__skip" aria-label="上一首" title="上一首" onClick={() => goTo((state.track - 1 + n) % n)}>
+          <SkipBack size={16} aria-hidden="true" />
+        </button>
         <button type="button" className="song-player__play" aria-label={playLabel} onClick={togglePlay}>
           {playIcon}
+        </button>
+        <button type="button" className="song-player__icon song-player__skip" aria-label="下一首" title="下一首" onClick={() => goTo((state.track + 1) % n)}>
+          <SkipForward size={16} aria-hidden="true" />
         </button>
         <div className="song-player__progress">
           <input
@@ -269,6 +261,74 @@ export default function SongPlayerPanel({ audio, state, onStateChange, onClose }
         </button>
       </div>
     </section>
+  )
+}
+
+/**
+ * 歌单：一行横向滑动的胶囊，歌名不折行；当前曲目自动滚进可见区。
+ * 只滚这一行自己（不用 scrollIntoView，免得带着整页一起滚）。
+ */
+function TrackStrip({ current, onPick }: { current: number; onPick: (index: number) => void }): JSX.Element {
+  const stripRef = useRef<HTMLDivElement>(null)
+  // 哪一侧还有没露出来的歌，只在那一侧渐隐
+  const [more, setMore] = useState({ left: false, right: false })
+  useEffect(() => {
+    const strip = stripRef.current
+    if (!strip) return
+    const update = (): void => {
+      const left = strip.scrollLeft > 1
+      const right = strip.scrollLeft + strip.clientWidth < strip.scrollWidth - 1
+      setMore(prev => (prev.left === left && prev.right === right ? prev : { left, right }))
+    }
+    update()
+    strip.addEventListener('scroll', update, { passive: true })
+    const ro = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(update)
+    ro?.observe(strip)
+    return () => {
+      strip.removeEventListener('scroll', update)
+      ro?.disconnect()
+    }
+  }, [])
+
+  useLayoutEffect(() => {
+    const strip = stripRef.current
+    const chip = strip?.children[current] as HTMLElement | undefined
+    if (!strip || !chip) return
+    const pad = 12
+    const left = chip.offsetLeft - pad
+    const right = chip.offsetLeft + chip.offsetWidth + pad - strip.clientWidth
+    const target = strip.scrollLeft > left ? left : strip.scrollLeft < right ? right : strip.scrollLeft
+    if (target === strip.scrollLeft) return
+    if (typeof strip.scrollTo === 'function') {
+      strip.scrollTo({ left: target, behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
+    } else {
+      strip.scrollLeft = target
+    }
+  }, [current])
+
+  return (
+    <div
+      className={`song-player__tracks${more.left ? ' more-left' : ''}${more.right ? ' more-right' : ''}`}
+      ref={stripRef}
+      role="group"
+      aria-label="选择歌曲（按顺序连播）"
+    >
+      {PLAYLIST.map((t, i) => (
+        <button
+          key={t.id}
+          type="button"
+          className={`song-player__track${i === current ? ' is-on' : ''}`}
+          aria-pressed={i === current}
+          aria-label={`第 ${i + 1} 首：${t.title}，${formatTime(t.duration)}`}
+          title={`第 ${i + 1} 首：《${t.title}》`}
+          onClick={() => onPick(i)}
+        >
+          <span className="song-player__track-no" aria-hidden="true">{i + 1}</span>
+          {t.title}
+          <span className="song-player__track-time">{formatTime(t.duration)}</span>
+        </button>
+      ))}
+    </div>
   )
 }
 

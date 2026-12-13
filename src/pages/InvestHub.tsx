@@ -117,7 +117,7 @@ function CardGroup({ g, foldTitle, children }: { g: HubGroup; foldTitle?: string
   )
 }
 
-/** 一个主入口 + 右侧几张小卡（我的组合、候选与决策）：小卡是主入口的页签或组内次要入口 */
+/** 一个主入口横条 + 下面一排小卡（我的组合、候选与决策）：小卡是主入口的页签或组内次要入口 */
 function PoolGroup({ g, title, count, desc }: { g: HubGroup; title: string; count?: string; desc: string }): JSX.Element {
   const titleId = `invest-${g.id}-title`
   const [head, ...rest] = g.links
@@ -126,7 +126,7 @@ function PoolGroup({ g, title, count, desc }: { g: HubGroup; title: string; coun
   return (
     <section className="inv-group" id={`invest-${g.id}`} aria-labelledby={titleId}>
       <GroupHead g={g} titleId={titleId} />
-      <div className="inv-pool" style={{ '--inv-pool-rows': Math.max(sides.length, 1) } as React.CSSProperties}>
+      <div className="inv-pool">
         <Link to={head.path} className="inv-pool__main">
           <span className="inv-card__icon" aria-hidden="true"><Icon size={22} /></span>
           <span className="inv-pool__text">
@@ -136,12 +136,18 @@ function PoolGroup({ g, title, count, desc }: { g: HubGroup; title: string; coun
           </span>
           <ArrowRight size={18} className="inv-book__arrow" aria-hidden="true" />
         </Link>
-        {sides.map(l => (
-          <SmartLink key={l.path} to={l.path} className="inv-pool__side">
-            <span className="inv-pool__title">{tabLabel(l)}</span>
-            <span className="inv-card__desc">{l.short ?? l.desc}</span>
-          </SmartLink>
-        ))}
+        {sides.length > 0 && (
+          <ul className="inv-pool__sides">
+            {sides.map(l => (
+              <li key={l.path}>
+                <SmartLink to={l.path} className="inv-pool__side">
+                  <span className="inv-pool__title">{tabLabel(l)}</span>
+                  <span className="inv-card__desc">{l.short ?? l.desc}</span>
+                </SmartLink>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </section>
   )

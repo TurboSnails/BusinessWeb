@@ -36,8 +36,8 @@ describe('歌单与歌词时间轴', () => {
     expect(cues.at(-1)?.text).toBe('♪ 尾奏')
   })
 
-  it('顺序：半生风雨 → 半杯 → 且让花开 → 又是星期一；歌词句数与原文一致', () => {
-    expect(PLAYLIST.map(t => t.title)).toEqual(['半生风雨', '半杯', '且让花开', '又是星期一'])
+  it('顺序：半生风雨 → 半杯 → 且让花开 → 又是星期一 → 偷得浮生半日闲 → 我自有我的调；歌词句数与演唱一致', () => {
+    expect(PLAYLIST.map(t => t.title)).toEqual(['半生风雨', '半杯', '且让花开', '又是星期一', '偷得浮生半日闲', '我自有我的调'])
     const lines = (id: (typeof PLAYLIST)[number]['id']) => LYRICS[id].filter(c => !c.interlude)
     expect(lines('ban-sheng-feng-yu-1')).toHaveLength(44)
     expect(lines('ban-sheng-feng-yu-1').at(-4)?.text).toBe('土丘之上，山风悠悠')
@@ -47,5 +47,11 @@ describe('歌单与歌词时间轴', () => {
     expect(lines('qie-rang-hua-kai').at(-1)?.text).toBe('且让花开')
     expect(lines('you-shi-xing-qi-yi')).toHaveLength(56)
     expect(lines('you-shi-xing-qi-yi').at(-1)?.text).toBe('我先去吃饭。')
+    expect(lines('tou-de-fu-sheng')).toHaveLength(50)
+    expect(lines('tou-de-fu-sheng').at(-1)?.text).toBe('明日再说吧')
+    // 桥段比 Suno 原文多唱一遍「花落不欠春 / 云散不欠山」「一身烟火在人间 / 半身逍遥天地间」
+    expect(lines('wo-zi-you-wo-de-diao')).toHaveLength(57)
+    expect(lines('wo-zi-you-wo-de-diao').filter(c => c.text === '花落不欠春')).toHaveLength(3)
+    expect(lines('wo-zi-you-wo-de-diao').at(-1)?.text).toBe('半身逍遥……')
   })
 })
