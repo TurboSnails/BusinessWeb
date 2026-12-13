@@ -36,11 +36,15 @@ describe('歌单与歌词时间轴', () => {
     expect(cues.at(-1)?.text).toBe('♪ 尾奏')
   })
 
-  it('顺序：半生风雨（原先的第一版）→ 又是星期一；歌词句数与原文一致', () => {
-    expect(PLAYLIST.map(t => t.title)).toEqual(['半生风雨', '又是星期一'])
+  it('顺序：半生风雨 → 半杯 → 且让花开 → 又是星期一；歌词句数与原文一致', () => {
+    expect(PLAYLIST.map(t => t.title)).toEqual(['半生风雨', '半杯', '且让花开', '又是星期一'])
     const lines = (id: (typeof PLAYLIST)[number]['id']) => LYRICS[id].filter(c => !c.interlude)
     expect(lines('ban-sheng-feng-yu-1')).toHaveLength(44)
     expect(lines('ban-sheng-feng-yu-1').at(-4)?.text).toBe('土丘之上，山风悠悠')
+    expect(lines('ban-bei')).toHaveLength(66)
+    expect(lines('ban-bei').at(-1)?.text).toBe('好装明天')
+    expect(lines('qie-rang-hua-kai')).toHaveLength(74)
+    expect(lines('qie-rang-hua-kai').at(-1)?.text).toBe('且让花开')
     expect(lines('you-shi-xing-qi-yi')).toHaveLength(56)
     expect(lines('you-shi-xing-qi-yi').at(-1)?.text).toBe('我先去吃饭。')
   })

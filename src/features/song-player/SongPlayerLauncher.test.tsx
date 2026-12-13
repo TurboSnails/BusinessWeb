@@ -28,7 +28,7 @@ describe('SongPlayerLauncher', () => {
 
   async function openPlayer(): Promise<HTMLAudioElement> {
     render(<SongPlayerLauncher />)
-    fireEvent.click(screen.getByRole('button', { name: '播放歌曲《半生风雨》《又是星期一》' }))
+    fireEvent.click(screen.getByRole('button', { name: '播放歌曲《半生风雨》《半杯》《且让花开》《又是星期一》' }))
     await screen.findByRole('region', { name: '歌曲《半生风雨》' })
     return play.mock.instances[0] as HTMLAudioElement
   }
@@ -36,14 +36,14 @@ describe('SongPlayerLauncher', () => {
   it('默认只渲染按钮，不创建音频、不播放', () => {
     const AudioSpy = vi.spyOn(window, 'Audio')
     render(<SongPlayerLauncher />)
-    expect(screen.getByRole('button', { name: '播放歌曲《半生风雨》《又是星期一》' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: '播放歌曲《半生风雨》《半杯》《且让花开》《又是星期一》' })).toBeTruthy()
     expect(AudioSpy).not.toHaveBeenCalled()
     expect(play).not.toHaveBeenCalled()
   })
 
   it('点击后在同一手势里从第一首开始播，并懒加载出歌词面板', async () => {
     render(<SongPlayerLauncher />)
-    fireEvent.click(screen.getByRole('button', { name: '播放歌曲《半生风雨》《又是星期一》' }))
+    fireEvent.click(screen.getByRole('button', { name: '播放歌曲《半生风雨》《半杯》《且让花开》《又是星期一》' }))
     expect(play).toHaveBeenCalledTimes(1)
     const audio = play.mock.instances[0] as HTMLAudioElement
     expect(audio.src).toContain('audio/ban-sheng-feng-yu-1.m4a')
@@ -56,12 +56,21 @@ describe('SongPlayerLauncher', () => {
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: '停止并关闭' }))
     })
-    fireEvent.click(screen.getByRole('button', { name: '播放歌曲《半生风雨》《又是星期一》' }))
+    fireEvent.click(screen.getByRole('button', { name: '播放歌曲《半生风雨》《半杯》《且让花开》《又是星期一》' }))
     expect(play.mock.instances[1]).toBe(audio)
   })
 
-  it('顺序连播：半生风雨 → 又是星期一，放完停回第一首开头', async () => {
+  it('顺序连播：半生风雨 → 半杯 → 且让花开 → 又是星期一，放完停回第一首开头', async () => {
     const audio = await openPlayer()
+
+    await act(async () => { audio.dispatchEvent(new Event('ended')) })
+    expect(audio.src).toContain('ban-bei.m4a')
+    expect(screen.getByRole('region', { name: '歌曲《半杯》' })).toBeTruthy()
+    expect(screen.getByText('满堂客，都在谈明天')).toBeTruthy()
+
+    await act(async () => { audio.dispatchEvent(new Event('ended')) })
+    expect(audio.src).toContain('qie-rang-hua-kai.m4a')
+    expect(screen.getByRole('region', { name: '歌曲《且让花开》' })).toBeTruthy()
 
     await act(async () => { audio.dispatchEvent(new Event('ended')) })
     expect(audio.src).toContain('you-shi-xing-qi-yi.m4a')
@@ -76,7 +85,7 @@ describe('SongPlayerLauncher', () => {
 
   it('开列表循环后最后一首放完接第一首；点歌名按钮可直接切换', async () => {
     const audio = await openPlayer()
-    fireEvent.click(screen.getByRole('button', { name: '第 2 首：又是星期一，3:09' }))
+    fireEvent.click(screen.getByRole('button', { name: '第 4 首：又是星期一，3:09' }))
     expect(audio.src).toContain('you-shi-xing-qi-yi.m4a')
 
     fireEvent.click(screen.getByRole('button', { name: '列表循环' }))
