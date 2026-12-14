@@ -12,8 +12,8 @@
       "fetchedAt": null
     }
   ],
-  "asOf": "2026-12-11",
-  "generatedAt": "2026-12-12T12:08:51.414Z",
+  "asOf": "2026-12-13",
+  "generatedAt": "2026-12-14T08:55:17.913Z",
   "frequency": "daily",
   "expectedLagDays": 5,
   "calendar": "days",
@@ -168,7 +168,7 @@
       "last": "2026-12-11",
       "asOf": "2026-12-11",
       "status": "ok",
-      "crossCheck": "unavailable",
+      "crossCheck": "ok",
       "dividendStatus": "ok"
     },
     {
@@ -179,7 +179,7 @@
       "last": "2026-12-11",
       "asOf": "2026-12-11",
       "status": "ok",
-      "crossCheck": "unavailable",
+      "crossCheck": "ok",
       "dividendStatus": "ok",
       "holders": [
         {
@@ -197,7 +197,7 @@
       "last": "2026-12-11",
       "asOf": "2026-12-11",
       "status": "ok",
-      "crossCheck": "unavailable",
+      "crossCheck": "ok",
       "dividendStatus": "ok"
     },
     {
@@ -208,7 +208,7 @@
       "last": "2026-12-11",
       "asOf": "2026-12-11",
       "status": "ok",
-      "crossCheck": "unavailable",
+      "crossCheck": "ok",
       "dividendStatus": "ok"
     },
     {
@@ -219,7 +219,7 @@
       "last": "2026-12-11",
       "asOf": "2026-12-11",
       "status": "ok",
-      "crossCheck": "unavailable",
+      "crossCheck": "ok",
       "dividendStatus": "ok"
     },
     {
@@ -230,7 +230,7 @@
       "last": "2026-12-11",
       "asOf": "2026-12-11",
       "status": "ok",
-      "crossCheck": "unavailable",
+      "crossCheck": "ok",
       "dividendStatus": "ok"
     },
     {
@@ -241,7 +241,7 @@
       "last": "2026-12-11",
       "asOf": "2026-12-11",
       "status": "ok",
-      "crossCheck": "unavailable",
+      "crossCheck": "ok",
       "dividendStatus": "none"
     },
     {
@@ -252,7 +252,7 @@
       "last": "2026-12-11",
       "asOf": "2026-12-11",
       "status": "ok",
-      "crossCheck": "unavailable",
+      "crossCheck": "ok",
       "dividendStatus": "ok",
       "holders": [
         {
@@ -281,7 +281,7 @@
       "last": "2026-12-11",
       "asOf": "2026-12-11",
       "status": "ok",
-      "crossCheck": "unavailable",
+      "crossCheck": "ok",
       "dividendStatus": "ok"
     },
     {
@@ -292,7 +292,7 @@
       "last": "2026-12-11",
       "asOf": "2026-12-11",
       "status": "ok",
-      "crossCheck": "unavailable",
+      "crossCheck": "ok",
       "dividendStatus": "ok"
     },
     {
@@ -493,7 +493,7 @@
       "last": "2026-12-11",
       "asOf": "2026-12-11",
       "status": "ok",
-      "crossCheck": "unavailable",
+      "crossCheck": "ok",
       "dividendStatus": "none",
       "holders": [
         {
@@ -516,7 +516,7 @@
       "last": "2026-12-11",
       "asOf": "2026-12-11",
       "status": "ok",
-      "crossCheck": "unavailable",
+      "crossCheck": "ok",
       "dividendStatus": "ok",
       "holders": [
         {
@@ -534,7 +534,7 @@
       "last": "2026-12-11",
       "asOf": "2026-12-11",
       "status": "ok",
-      "crossCheck": "unavailable",
+      "crossCheck": "ok",
       "dividendStatus": "ok",
       "holders": [
         {
@@ -570,7 +570,7 @@
       "last": "2026-12-11",
       "asOf": "2026-12-11",
       "status": "ok",
-      "crossCheck": "unavailable",
+      "crossCheck": "ok",
       "dividendStatus": "ok"
     },
     {
@@ -581,7 +581,7 @@
       "last": "2026-12-11",
       "asOf": "2026-12-11",
       "status": "ok",
-      "crossCheck": "unavailable",
+      "crossCheck": "ok",
       "dividendStatus": "ok"
     },
     {
@@ -625,7 +625,7 @@
       "last": "2026-12-11",
       "asOf": "2026-12-11",
       "status": "ok",
-      "crossCheck": "unavailable",
+      "crossCheck": "ok",
       "dividendStatus": "ok"
     },
     {
@@ -633,8 +633,8 @@
       "name": "比特币（美元计价）",
       "group": "highVol",
       "first": "2014-09-17",
-      "last": "2026-12-11",
-      "asOf": "2026-12-11",
+      "last": "2026-12-13",
+      "asOf": "2026-12-13",
       "status": "ok",
       "crossCheck": "unavailable",
       "dividendStatus": "none"
@@ -647,7 +647,7 @@
       "last": "2026-12-11",
       "asOf": "2026-12-11",
       "status": "ok",
-      "crossCheck": "unavailable",
+      "crossCheck": "ok",
       "dividendStatus": "none"
     },
     {
@@ -693,6 +693,28 @@
       "status": "ok",
       "crossCheck": "ok",
       "dividendStatus": "none"
+    },
+    {
+      "symbol": "TCEHY",
+      "name": "腾讯控股（ADR）",
+      "group": "growth",
+      "first": "2010-01-05",
+      "last": "2026-12-11",
+      "asOf": "2026-12-11",
+      "status": "ok",
+      "crossCheck": "ok",
+      "dividendStatus": "ok"
+    },
+    {
+      "symbol": "SOTGY",
+      "name": "舜宇光学（ADR）",
+      "group": "growth",
+      "first": "2018-07-23",
+      "last": "2026-12-11",
+      "asOf": "2026-12-11",
+      "status": "ok",
+      "crossCheck": "ok",
+      "dividendStatus": "ok"
     }
   ]
 }
