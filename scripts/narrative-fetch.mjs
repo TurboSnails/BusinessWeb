@@ -66,6 +66,8 @@ async function fetchCatalog(today) {
   return concepts.filter(c => c.code)
 }
 
+const daysBehind = (a, b) => (Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86400_000
+
 async function fetchWeekly(concepts) {
   const thisYear = new Date().getUTCFullYear()
   const benchBody = await fetchJson('https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000985,week,2014-01-01,2099-12-31,1200,qfq', { timeoutMs: 30_000, retries: 2 })
@@ -110,6 +112,8 @@ async function fetchWeekly(concepts) {
   concepts.forEach((c, k) => {
     const s = raw[k]
     if (!s || s.error || !s.dates?.length) { failed.push(c.code); return }
+    // 同花顺 CDN 偶尔给出旧缓存（序列停在几周前）：落后基准超过 28 天当作没取到，沿用上次的序列
+    if (daysBehind(s.dates[s.dates.length - 1], bench.dates[bench.dates.length - 1]) > 28 && !c.delisted) { failed.push(c.code); return }
     s.dates.forEach((d, i) => {
       if (d < bench.dates[0]) return // 基准（中证全指周线）之前的数据回放用不上
       const p = put(Number(d.slice(0, 4)))
