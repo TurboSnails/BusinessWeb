@@ -5,3 +5,4 @@
 {"date":"2026-12-09","checkedAt":"2026-12-09T07:50:14.188Z","primary":"sina","skipped":"primary-is-sina","secondary":"eastmoney-dtpool","sina":{"down":8,"eligible":5355},"dtpool":{"down":7},"diff":-1,"onlySina":["000536"],"onlyPool":[],"alert":false}
 {"date":"2026-12-10","checkedAt":"2026-12-10T11:27:03.390Z","em":{"down":1,"eligible":5357},"sina":{"down":1,"covered":5356},"coverage":0.9998,"diff":0,"onlyEm":[],"onlySina":[],"alert":false}
 {"date":"2026-12-11","checkedAt":"2026-12-11T12:14:35.285Z","primary":"sina","skipped":"primary-is-sina","secondary":"eastmoney-dtpool","sina":{"down":6,"eligible":5358},"dtpool":{"down":6},"diff":0,"onlySina":[],"onlyPool":[],"alert":false}
+{"date":"2026-12-14","checkedAt":"2026-12-14T10:56:59.588Z","em":{"down":7,"eligible":5357},"sina":{"down":7,"covered":5356},"coverage":0.9998,"diff":0,"onlyEm":[],"onlySina":[],"alert":false}
