@@ -33,6 +33,7 @@ const STRESS = '如果历史重演：这些持仓放回过去的危机'
 const SIZING = '仓位控制建议'
 const OBJECTIVE = '按新目标看这组持仓'
 const VALUATION = '估值与财报：每只的市盈率、组合对比标普 500'
+const BOOKS = '两本账：长线与波段'
 const row = (id: string, label: string, code: string | null, shares: string, usd: string, tag: string): ResearchPosition => ({
   id,
   label,
@@ -85,7 +86,7 @@ afterEach(() => {
 describe('MyPlan 首页布局（作者持仓在上）', () => {
   it('没有本机计划：照样显示作者持仓、关键数字和仓位分布；新建计划在页尾折叠栏里；没有「添加 / 调整持仓」', async () => {
     renderPage()
-    expect(outline()).toEqual(['我的持仓与收益', '我的策略', '仓位分布与风险', VALUATION, OBJECTIVE, STRESS, SIZING, TOOLS])
+    expect(outline()).toEqual(['我的持仓与收益', '我的策略', '仓位分布与风险', VALUATION, BOOKS, OBJECTIVE, STRESS, SIZING, TOOLS])
     // 2026-12-06 起不再对照 25% 回撤线：压力测试不标超线，改为按新目标评估（两种算法都不过线）
     expect(within(screen.getByRole('region', { name: STRESS })).queryByTestId('ip-stress-line')).toBeNull()
     expect(screen.queryByText(/超过 25% 回撤线/)).toBeNull()
@@ -111,7 +112,7 @@ describe('MyPlan 首页布局（作者持仓在上）', () => {
   it('有本机计划：顶部仍是作者持仓，本机计划的研究持仓不在顶部显示；计划工具折叠', async () => {
     seed({ research: [row('a', 'ZZZ 本机样例', 'MSFT', '10', '4000.00', '本机主题')] })
     renderPage()
-    expect(outline()).toEqual(['我的持仓与收益', '我的策略', '仓位分布与风险', VALUATION, OBJECTIVE, STRESS, SIZING, TOOLS])
+    expect(outline()).toEqual(['我的持仓与收益', '我的策略', '仓位分布与风险', VALUATION, BOOKS, OBJECTIVE, STRESS, SIZING, TOOLS])
     await waitFor(() => expect(bodyRows()).toHaveLength(4))
     expect(holdingsTable().textContent).not.toContain('ZZZ 本机样例')
     expect(screen.getByRole('table', { name: /^按主题/ }).textContent).not.toContain('本机主题')

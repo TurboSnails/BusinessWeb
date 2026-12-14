@@ -1,11 +1,11 @@
 // /invest/my-plan「估值与财报」：作者每只持仓的市盈率、远期市盈率、相对标普 500，下次财报日；底部是按市值的组合综合读数。
 // 数据：public/data/owner-valuation.json（scripts/owner-valuation.mjs 每个交易日收盘后更新），算法见 ownerValuation.ts。
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { TableWrap } from '../../../components/ui'
-import { loadDataJson } from '../../../utils/dataJson'
 import { OWNER_LINES } from '../ownerPortfolio'
-import { buildValuationRows, compositePe, daysUntil, parseOwnerValuation, premiumVs, type OwnerValuationFile, type PeValue, type ValuationRow } from '../ownerValuation'
+import { buildValuationRows, compositePe, daysUntil, premiumVs, type PeValue, type ValuationRow } from '../ownerValuation'
+import { localToday, useOwnerValuation } from './useOwnerValuation'
 
 type Link_ = { href: string; title: string } | null
 type SortKey = 'weight' | 'trailing' | 'forward' | 'earnings'
@@ -19,11 +19,6 @@ const signed = (v: number | null): string => (v === null ? '—' : `${v > 0 ? '+
 // 相对标普只分「贵 / 便宜」两档（±10% 以外），不用页面的涨红跌绿
 const premTone = (v: number | null): string | undefined => (v === null ? undefined : v > 0.1 ? 'ip-val-rich' : v < -0.1 ? 'ip-val-cheap' : undefined)
 
-const localToday = (): string => {
-  const d = new Date()
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
-}
-
 function sortValue(r: ValuationRow, key: SortKey): number | null {
   if (key === 'weight') return r.weight
   if (key === 'trailing') return peNum(r.trailing) ?? (r.trailing?.kind === 'loss' ? Number.POSITIVE_INFINITY : null)
@@ -32,21 +27,9 @@ function sortValue(r: ValuationRow, key: SortKey): number | null {
 }
 
 export function OwnerValuationSection({ linkFor, today: todayProp }: { linkFor?: (code: string) => Link_; today?: string }): JSX.Element {
-  const [state, setState] = useState<{ status: 'loading' } | { status: 'error' } | { status: 'done'; file: OwnerValuationFile }>({ status: 'loading' })
+  const state = useOwnerValuation()
   const [sort, setSort] = useState<{ key: SortKey; dir: 1 | -1 }>({ key: 'weight', dir: -1 })
   const today = todayProp ?? localToday()
-
-  useEffect(() => {
-    let alive = true
-    loadDataJson<unknown>('owner-valuation.json').then(
-      raw => {
-        const file = parseOwnerValuation(raw)
-        if (alive) setState(file ? { status: 'done', file } : { status: 'error' })
-      },
-      () => { if (alive) setState({ status: 'error' }) },
-    )
-    return () => { alive = false }
-  }, [])
 
   const view = useMemo(() => {
     if (state.status !== 'done') return null

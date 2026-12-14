@@ -47,8 +47,18 @@ describe('我的策略页', () => {
     render(<MemoryRouter><MyRules /></MemoryRouter>)
     expect(screen.getByRole('heading', { level: 1, name: '我的策略' })).toBeTruthy()
     const headings = screen.getAllByRole('heading', { level: 2 }).map(h => h.textContent)
-    expect(headings).toEqual(['这个月要做什么', '每条规则怎么用'])
+    expect(headings).toEqual(['这个月要做什么', '加仓前检查清单', '每条规则怎么用'])
     expect(within(screen.getByRole('region', { name: '这个月要做什么' })).getAllByRole('listitem')).toHaveLength(4)
     expect(screen.getByRole('link', { name: '我的计划与持仓' }).getAttribute('href')).toBe('/invest/my-plan')
+  })
+
+  it('加仓前检查清单：六条，现在的波段合计和超主题上限的读数', () => {
+    render(<MemoryRouter><MyRules /></MemoryRouter>)
+    const card = screen.getByTestId('ip-buy-checklist')
+    expect(within(card).getAllByRole('listitem')).toHaveLength(6)
+    expect(card.textContent).toContain('不加杠杆')
+    const now = within(card).getByTestId('ip-checklist-now').textContent ?? ''
+    expect(now).toMatch(/波段合计 \d+%（上限 15%）/)
+    expect(now).toContain('AI趋势·芯片 25%')
   })
 })
