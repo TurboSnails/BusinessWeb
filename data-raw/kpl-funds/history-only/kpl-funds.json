@@ -4,11 +4,11 @@
     {
       "id": "eastmoney-market-funds",
       "url": "https://push2his.eastmoney.com/api/qt/stock/fflow/daykline/get?lmt=0&klt=101&secid=1.000001&secid2=0.399001&fields1=f1%2Cf2%2Cf3%2Cf7&fields2=f51%2Cf52%2Cf53%2Cf54%2Cf55%2Cf56%2Cf57",
-      "fetchedAt": "2026-12-11T10:12:40.630Z"
+      "fetchedAt": "2026-12-14T08:49:09.179Z"
     }
   ],
-  "asOf": "2026-12-11",
-  "generatedAt": "2026-12-11T10:12:40.630Z",
+  "asOf": "2026-12-14",
+  "generatedAt": "2026-12-14T08:49:09.179Z",
   "frequency": "daily",
   "expectedLagDays": 3,
   "calendar": "cn",
@@ -21,14 +21,6 @@
   "status": "complete",
   "version": 1,
   "history": [
-    {
-      "date": "2026-06-17",
-      "main": -21557907456,
-      "small": 34030145536,
-      "medium": -12472233984,
-      "large": -23852113920,
-      "superLarge": 2294206464
-    },
     {
       "date": "2026-06-18",
       "main": -44894674944,
@@ -988,6 +980,14 @@
       "medium": -6955335680,
       "large": -9100582912,
       "superLarge": -13818126336
+    },
+    {
+      "date": "2026-12-14",
+      "main": -3580256256,
+      "small": 6313639936,
+      "medium": -2733379584,
+      "large": -7858130944,
+      "superLarge": 4277874688
     }
   ],
   "stocks": {
