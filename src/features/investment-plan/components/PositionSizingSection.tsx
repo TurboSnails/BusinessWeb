@@ -333,9 +333,7 @@ export function PositionSizingSection({
       <h2 id="ip-sizing-title" className="ip-h2">
         仓位控制建议
       </h2>
-      <p className="ip-muted">
-        两部分：一、用半凯利算每只的参考上限，再套上档位、主题和组合三道硬上限；二、彼得·林奇实际怎么配仓位。这里只给参考上限，不是买卖指令；仓位由作者自己决定。
-      </p>
+      <p className="ip-muted">用半凯利算每只的参考上限，再套档位、主题、组合三道硬上限；另对照彼得·林奇怎么配仓位。只是参考，不是买卖指令。</p>
 
       <div className="ip-kpis ip-sizing-kpis" data-testid="ip-sizing-kpis">
         <div className="ip-kpi">
@@ -356,7 +354,14 @@ export function PositionSizingSection({
         </div>
       </div>
 
-      <h3 className="ip-h3">一、半凯利 + 仓位硬上限</h3>
+      <p className="ip-muted" data-testid="ip-sizing-summary">
+        按当前输入，{sized.rows.length} 只里有 {overCount} 只的当前占比高于建议上限。
+        {weights.asOf ? `当前占比按 ${weights.asOf} 收盘价计` : '当前占比在价格载入前按成本计'}
+        {weights.costOnly.length ? `，${weights.costOnly.join('、')} 没有价格数据、按成本计` : ''}。
+        胜率 50% 时，赔率低于 1 的持仓全凯利为 0；这说明研究页的悲观情景离现价比基准情景更远，不等于必须卖出。
+      </p>
+      <details className="ip-details ip-sizing-fold ip-sizing-section" data-testid="ip-sizing-kelly">
+        <summary>逐只看：半凯利 + 硬上限的建议上限（{overCount} / {sized.rows.length} 只高于上限）</summary>
       <details className="ip-details ip-sizing-fold">
         <summary>计算步骤：赔率、胜率、半凯利与三道硬上限怎么来的</summary>
         <ul className="ip-sizing-steps">
@@ -565,12 +570,6 @@ export function PositionSizingSection({
         </ul>
       )}
 
-      <p className="ip-muted" data-testid="ip-sizing-summary">
-        按当前输入，{sized.rows.length} 只里有 {overCount} 只的当前占比高于建议上限。
-        {weights.asOf ? `当前占比按 ${weights.asOf} 收盘价计` : '当前占比在价格载入前按成本计'}
-        {weights.costOnly.length ? `，${weights.costOnly.join('、')} 没有价格数据、按成本计` : ''}。
-        胜率 50% 时，赔率低于 1 的持仓全凯利为 0；这说明研究页的悲观情景离现价比基准情景更远，不等于必须卖出。
-      </p>
 
       <details className="ip-details ip-sizing-fold ip-sizing-why">
         <summary>为什么用半凯利，为什么还要硬上限</summary>
@@ -593,8 +592,10 @@ export function PositionSizingSection({
           </li>
         </ul>
       </details>
+      </details>
 
-      <h3 className="ip-h3">二、彼得·林奇真实的仓位配置</h3>
+      <details className="ip-details ip-sizing-fold ip-sizing-section" data-testid="ip-sizing-lynch">
+        <summary>彼得·林奇怎么配仓位：对照表与出处</summary>
       <p className="ip-muted" data-testid="ip-sizing-lynch-lead">
         他 1977–1990 年管理麦哲伦基金，年化回报常被引用为约 29.2%（不同来源约 26%–29%）。下面是他管基金时的做法，以及给个人投资者的建议——两组不是同一回事。
       </p>
@@ -686,7 +687,6 @@ export function PositionSizingSection({
           </tbody>
         </table>
       </TableWrap>
-      <p className="ip-muted">上表是他管理基金时的配置习惯，不是给个人的配方。</p>
       {research === undefined && (
         <p className="ip-muted" role="status">
           正在载入林奇分类…
@@ -731,6 +731,7 @@ export function PositionSizingSection({
         来源：OUWS = Lynch《One Up on Wall Street》（按章）；BTS = Lynch《Beating the Street》（1994 Fireside 平装本页码）；Thorp 2006 =《The Kelly Criterion in Blackjack, Sports Betting, and the Stock Market》，
         Handbook of Asset and Liability Management 第 1 卷第 9 章；Pabrai《The Dhandho Investor》（2007）。
       </p>
+      </details>
     </section>
   )
 }

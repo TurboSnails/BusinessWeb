@@ -193,8 +193,12 @@ describe('MyPlan 首页布局（作者持仓在上）', () => {
     const tools = document.querySelector('details.ip-tools')!
     expect(stress.compareDocumentPosition(region) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(region.compareDocumentPosition(tools) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
-    expect(within(region).getByRole('heading', { name: '一、半凯利 + 仓位硬上限' })).toBeTruthy()
-    expect(within(region).getByRole('heading', { name: '二、彼得·林奇真实的仓位配置' })).toBeTruthy()
+    // 逐只表和林奇对照默认折叠，摘要和关键数字常显
+    expect(within(region).getByTestId('ip-sizing-kpis')).toBeTruthy()
+    expect(within(region).getByTestId('ip-sizing-summary').closest('details')).toBeNull()
+    expect(within(region).getByTestId('ip-sizing-kelly').hasAttribute('open')).toBe(false)
+    expect(within(region).getByTestId('ip-sizing-lynch').hasAttribute('open')).toBe(false)
+    expect(within(region).getByTestId('ip-sizing-kelly').querySelector('summary')!.textContent).toContain('半凯利')
     expect(region.textContent).toContain('你的主观判断，不是统计结果')
     expect(region.textContent).toContain('他管理基金时的配置习惯，不是给个人的配方')
     expect(region.textContent).toContain('Thorp 2006')

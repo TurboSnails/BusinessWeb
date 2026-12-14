@@ -59,11 +59,14 @@ describe('PortfolioView', () => {
     const doc = { ...createEmptyPlan(NOW, 'p'), core: [row('a', '债券类', '5000.00')], research: [research] }
     render(<PortfolioView doc={doc} />)
     const table = screen.getByText(/如果历史重演/).closest('.ip-stress') as HTMLElement
+    // 表里只给短的覆盖读数；逐只的近似明细在表下「说明与近似明细」里
     const gfc = within(table).getByText('2008 全球金融危机').closest('tr') as HTMLElement
-    expect(gfc.textContent).toContain('没有当时的价格、按宽基近似：博通→标普500')
+    expect(gfc.textContent).toContain('1 只按宽基近似')
     const hike = within(table).getByText(/2022 美联储加息/).closest('tr') as HTMLElement
-    expect(hike.textContent).toContain('1 只用自身价格')
     expect(hike.textContent).not.toContain('按宽基近似')
+    const notes = within(table).getByTestId('ip-stress-proxied')
+    expect(notes.textContent).toContain('2008 全球金融危机：0 只用自身价格；没有当时的价格、按宽基近似：博通→标普500')
+    expect(notes.textContent).not.toContain('2022')
     expect(within(table).queryByText(/全程近似/)).toBeNull()
   })
 })

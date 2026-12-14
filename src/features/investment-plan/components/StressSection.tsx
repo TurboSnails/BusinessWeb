@@ -11,10 +11,18 @@ import { TableWrap } from '../../../components/ui'
 
 const signed = (n: number | null): string => (n == null ? '—' : `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n * 100).toFixed(1)}%`)
 
-/** 有自己价格、但价格覆盖不到这个窗口而按宽基近似的个股（全程近似的另在表下说明） */
-const stockProxied = (r: StressResult, alwaysProxied: ReadonlySet<string>): string => {
-  const list = r.proxied.filter(([name]) => !alwaysProxied.has(name)).map(([name, proxy]) => `${name}→${proxy}`)
-  return list.length ? `；没有当时的价格、按宽基近似：${list.join('、')}` : ''
+/** 有自己价格、但价格覆盖不到这个窗口而按宽基近似的个股（全程近似的另在说明里列） */
+const stockProxied = (r: StressResult, alwaysProxied: ReadonlySet<string>): string[] =>
+  r.proxied.filter(([name]) => !alwaysProxied.has(name)).map(([name, proxy]) => `${name}→${proxy}`)
+
+/** 表里的「数据覆盖」只给一句短的；逐只的近似明细放在表下「说明」里 */
+function coverageText(r: StressResult): string {
+  if (r.portfolioReturn == null) return '无数据'
+  const parts = [`${Math.round(r.coverage * 100)}%`]
+  if (r.proxied.length) parts.push(`${r.proxied.length} 只按宽基近似`)
+  if (r.unmatched.length) parts.push(`认不出：${r.unmatched.join('、')}`)
+  if (r.noData.length) parts.push(`${r.noData.join('、')}当时无数据`)
+  return parts.join('，')
 }
 
 const pct0 = (n: number): string => `${Math.round(n * 100)}%`
@@ -43,9 +51,7 @@ export function StressSection({ doc, title, drawdownLine }: { doc: PlanDocument;
   return (
     <div className="ip-stress">
       {title}
-      <p className="ip-muted">
-        期初按金额买入、窗口内不再平衡；窗口事先固定，不按结果挑选。研究持仓用它自己的复权收盘价；价格覆盖不到那段时间的（当时还没上市，或价格数据不够早；价格文件自 2007 年起），按所在市场的宽基近似并在「数据覆盖」里注明。其他资产在窗口开始时还没有数据就不替代，只算有数据的部分。
-      </p>
+      <p className="ip-muted">期初按金额买入、窗口内不再平衡；当时还没有价格的个股按所在市场的宽基近似。历史回放不是预测，也不是最坏情形。</p>
       {prices.status === 'loading' && <p className="ip-muted" role="status">正在载入个股历史价格，载入前先按宽基近似显示…</p>}
       <TableWrap label="危机回放模拟" className="ip-table-wrap">
         <table className="ip-table ip-stress-table">
@@ -72,11 +78,7 @@ export function StressSection({ doc, title, drawdownLine }: { doc: PlanDocument;
                     {r.maxDrawdown == null ? '—' : `−${(r.maxDrawdown * 100).toFixed(1)}%`}
                     {line && r.maxDrawdown != null && r.maxDrawdown > line.line && <small>超 {pct0(line.line)} 线</small>}
                   </td>
-                <td className="ip-muted">
-                  {r.portfolioReturn == null
-                    ? '无数据'
-                    : `${Math.round(r.coverage * 100)}%${r.own.length ? `；${r.own.length} 只用自身价格` : ''}${stockProxied(r, alwaysProxied)}${r.unmatched.length ? `；认不出：${r.unmatched.join('、')}` : ''}${r.noData.length ? `；${r.noData.join('、')}当时无数据` : ''}`}
-                </td>
+                <td className="ip-muted">{coverageText(r)}</td>
               </tr>
             ))}
           </tbody>
@@ -93,14 +95,29 @@ export function StressSection({ doc, title, drawdownLine }: { doc: PlanDocument;
           {line.breached.length > 0 && ' 粗算假设现金不涨不跌、各持仓按同比例缩小；只是对照历史的检查，不是买卖指令。'}
         </p>
       )}
-      {stress.proxied.length > 0 && (
-        <p className="ip-muted">
-          没有自己历史价格、全程近似：{stress.proxied.map(p => `${p.name}→${p.proxy}`).join('、')}。个股波动通常大于宽基，实际回撤可能更深；港股用恒生科技近似会偏重。
+      <details className="ip-note" data-testid="ip-stress-notes">
+        <summary>说明与近似明细</summary>
+        <p>
+          窗口事先固定，不按结果挑选。研究持仓用它自己的复权收盘价（价格文件自 2007 年起）；价格覆盖不到那段时间的按所在市场的宽基近似。其他资产在窗口开始时还没有数据就不替代，只算有数据的部分。
+          个股波动通常大于宽基，近似的部分实际回撤可能更深。
         </p>
-      )}
-      <p className="ip-muted">
-        这是已发生的历史，不是预测，也不是最坏情形。个股为复权收盘价（含分红），红利、标普500、沪深300为全收益，国债指数含利息，黄金为 ETF 收盘价，恒生科技为价格指数；均未计汇率与交易成本；回撤按周采样，会略低估日内回撤。
-      </p>
+        {stress.proxied.length > 0 && <p>没有自己历史价格、全程近似：{stress.proxied.map(p => `${p.name}→${p.proxy}`).join('、')}。</p>}
+        {stress.results.some(r => stockProxied(r, alwaysProxied).length > 0) && (
+          <ul data-testid="ip-stress-proxied">
+            {stress.results.map(r => {
+              const list = stockProxied(r, alwaysProxied)
+              return list.length ? (
+                <li key={r.scenario.id}>
+                  {r.scenario.name}：{r.own.length} 只用自身价格；没有当时的价格、按宽基近似：{list.join('、')}
+                </li>
+              ) : null
+            })}
+          </ul>
+        )}
+        <p>
+          个股为复权收盘价（含分红），红利、标普500、沪深300为全收益，国债指数含利息，黄金为 ETF 收盘价，恒生科技为价格指数；均未计汇率与交易成本；回撤按周采样，会略低估日内回撤。
+        </p>
+      </details>
     </div>
   )
 }
