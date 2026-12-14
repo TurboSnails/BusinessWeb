@@ -165,7 +165,7 @@ describe('AI 降价与利润页', () => {
     const total = rows()
     expect(total).toBeGreaterThanOrEqual(35)
     fireEvent.click(screen.getByRole('button', { name: '只看作者持有' }))
-    expect(rows()).toBe(6)
+    expect(rows()).toBe(4)
     expect(container.querySelector('.ate-inv-table')?.textContent).toContain('作者持有 13%')
     fireEvent.click(screen.getByRole('button', { name: '只看作者持有' }))
     fireEvent.click(screen.getByRole('button', { name: '芯片设计 / IP' }))

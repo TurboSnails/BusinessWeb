@@ -8,14 +8,14 @@ import { priceSymbolOf } from './volatility'
 describe('ownerPortfolio', () => {
   const rows = ownerResearchRows()
 
-  it('15 条持仓 + 1 条现金，成本加现金等于本金 160,000 美元', () => {
-    expect(rows).toHaveLength(16)
+  it('11 条持仓 + 1 条现金，成本加现金等于本金 160,000 美元', () => {
+    expect(rows).toHaveLength(12)
     const cash = rows.filter(isCashRow)
     expect(cash).toHaveLength(1)
-    expect(cash[0].holding).toMatchObject({ currency: 'USD', amount: '32206.05', shares: null })
+    expect(cash[0].holding).toMatchObject({ currency: 'USD', amount: '57827.21', shares: null })
     const stockCents = rows.filter(r => !isCashRow(r)).reduce((a, r) => a + Math.round(Number(r.holding!.amount) * 100), 0)
-    expect(stockCents).toBe(12779395)
-    for (const gone of ['owner-btc', 'owner-meta', 'owner-googl']) expect(rows.find(r => r.id === gone)).toBeUndefined()
+    expect(stockCents).toBe(10217279)
+    for (const gone of ['owner-btc', 'owner-meta', 'owner-googl', 'owner-panw', 'owner-pltr', 'owner-jbht', 'owner-pdd']) expect(rows.find(r => r.id === gone)).toBeUndefined()
     const totalCents = rows.reduce((a, r) => a + Math.round(Number(r.holding!.amount) * 100), 0)
     expect(totalCents).toBe(OWNER_CAPITAL_USD * 100)
   })
@@ -31,9 +31,9 @@ describe('ownerPortfolio', () => {
     expect(rows.find(r => r.id === 'owner-goog')!.instrument).toEqual({ market: 'us', code: 'GOOG' })
     expect(priceSymbolOf(rows.find(r => r.id === 'owner-cai')!)).toBe('CAI')
     const t = trackInputs(rows)
-    expect(t.positions).toHaveLength(15)
+    expect(t.positions).toHaveLength(11)
     expect(t.noShares).toEqual([])
-    expect(t.cashUsd).toBeCloseTo(32206.05, 2)
+    expect(t.cashUsd).toBeCloseTo(57827.21, 2)
   })
 
   it('文档通过计划校验；每个主题上限 20%，现金不设', () => {
@@ -41,20 +41,20 @@ describe('ownerPortfolio', () => {
     const caps = ownerThemeCaps()
     expect(caps['精准医疗']).toBe(2000)
     expect(caps['现金']).toBeUndefined()
-    expect(Object.keys(caps)).toHaveLength(11)
+    expect(Object.keys(caps)).toHaveLength(7)
     expect(rows.find(r => r.id === 'owner-cbrs')!.riskTags).toEqual(['AI趋势·芯片'])
   })
 
-  it('V3.0 目标：股票合计 80%，单只最高 13%，AI 细分合计 38%；实际占比和目标差不到 0.5 个百分点', () => {
-    expect(OWNER_LINES.reduce((a, l) => a + l.target, 0)).toBe(80)
+  it('12-14 去掉四只后：股票合计 64%，单只最高 13%，AI 细分合计 29%；实际占比和目标差不到 0.5 个百分点', () => {
+    expect(OWNER_LINES.reduce((a, l) => a + l.target, 0)).toBe(64)
     expect(Math.max(...OWNER_LINES.map(l => l.target))).toBe(13)
-    expect(OWNER_LINES.filter(l => l.theme.startsWith('AI趋势')).reduce((a, l) => a + l.target, 0)).toBe(38)
+    expect(OWNER_LINES.filter(l => l.theme.startsWith('AI趋势')).reduce((a, l) => a + l.target, 0)).toBe(29)
     for (const l of OWNER_LINES) expect(Math.abs((Number(l.costUsd) / OWNER_CAPITAL_USD) * 100 - l.target)).toBeLessThan(0.5)
   })
 
   it('档位按目标大小分组：12–13% / 8% / 5–6% / 4% / 2–3%', () => {
     const tiers = ownerTiers()
-    expect(Object.keys(tiers)).toHaveLength(15)
+    expect(Object.keys(tiers)).toHaveLength(11)
     expect(tiers['owner-avgo']).toEqual({ tier: 1, label: '第一档', target: 13 })
     expect(tiers['owner-goog']).toEqual({ tier: 1, label: '第一档', target: 12 })
     expect(tiers['owner-ntra'].tier).toBe(2)
