@@ -1,0 +1,53 @@
+name: Update narrative engine
+
+# 市场叙事引擎（/invest/narrative）：同花顺概念指数周 K + 跨资产担忧 → 主题、担忧、预期差、预测与回测。
+# 交易日盘后跑一次（UTC 09:10 ≈ 北京 17:10）刷新读数；周六 UTC 01:00 再跑一次，把刚收完的一周预测冻结进台账（只写一次）。
+# 部署预算：data-commit-gate 拦住纯时间戳提交；只改数据时 deploy 分支仍按 60 分钟间隔。
+on:
+  schedule:
+    - cron: '10 9 * * 1-5'
+    - cron: '0 1 * * 6'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: narrative-engine
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Fetch THS concept indices
+        run: node scripts/narrative-fetch.mjs
+      - name: Build narrative engine
+        run: node scripts/narrative-engine.mjs
+      - name: Commit if changed
+        id: commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add data-raw/narrative public/data/narrative-engine.json
+          if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          gate=0; node scripts/data-commit-gate.mjs || gate=$?
+          if [ "$gate" = 10 ]; then git reset -q; echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "data(narrative): 市场叙事引擎 $(TZ=Asia/Shanghai date +%Y-%m-%d)"
+          bash scripts/git-push-retry.sh
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Deploy GitHub Pages
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main

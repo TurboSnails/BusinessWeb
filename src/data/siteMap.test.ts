@@ -48,7 +48,7 @@ describe('INVEST_GROUPS', () => {
       '/invest/comprehensive-valuation', '/invest/ai-token-economics', '/invest/fundamental-quant', '/invest/factor-lab', '/candidates', '/candidates?tab=research', '/radar', '/watch', '/dcf', '/first-book', '/future-trends', '/grid-trading', '/train/', '/invest/train-backtests', '/ai/ai-skills', '/invest/etf', '/industry-etf', '/invest/tech-etf-compare', '/notes', '/invest/bond-fund-report', '/invest/national-team', '/industry-landscape', '/invest/my-plan', '/invest/my-rules', '/invest/review', '/investment-plan-2026',
       '/investment-strategy', '/investment-targets', '/limit-up-analysis', '/daily-analysis',
       '/mainland-investment-targets',
-      '/money-freedom', '/monitor', '/invest/macro-posture', '/invest/market-radar', '/invest/polymarket', '/invest/strategy', '/invest/macro-masters', '/pulse', '/research-notes', '/earnings',
+      '/money-freedom', '/monitor', '/invest/macro-posture', '/invest/market-radar', '/invest/polymarket', '/invest/narrative', '/invest/strategy', '/invest/macro-masters', '/pulse', '/research-notes', '/earnings',
       '/sector-rotation', '/trading-philosophy', '/valuation', '/invest/index-valuation', '/invest/index-valuation?tab=bogle', '/market-mood', '/ths-mood', '/jixing',
       '/index-panorama/', '/invest/blogger-views',
       '/lab/etf-flow', '/lab/etf-uptrend', '/lab/etf-watch-pool', '/lab/portfolio-rebalance', '/lab/etf-macd-good', '/lab/etf-hs300-timing', '/lab/etf-signal-plans', '/lab/etf-timing',
@@ -105,7 +105,7 @@ describe('INVEST_GROUPS', () => {
   })
 
   it('研究一家公司从公司库查起，不放带具体买卖建议的观察池', () => {
-    expect(paths('research')).toEqual(['/research-notes', '/industry-landscape', '/future-trends', '/invest/ai-token-economics', '/invest/us-data', '/invest/national-team'])
+    expect(paths('research')).toEqual(['/research-notes', '/industry-landscape', '/future-trends', '/invest/narrative', '/invest/ai-token-economics', '/invest/us-data', '/invest/national-team'])
     expect(groupOf('research').links.filter(l => l.minor)).toHaveLength(0)
     expect(groupOf('research').links.find(l => l.path === '/future-trends')!.label).toBe('主题研究')
   })

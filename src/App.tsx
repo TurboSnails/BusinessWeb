@@ -90,6 +90,7 @@ const MacroMasters = lazy(() => import('./pages/MacroMasters'))
 const MacroPosture = lazy(() => import('./pages/MacroPosture'))
 const MarketRadar = lazy(() => import('./pages/MarketRadar'))
 const PolymarketSentiment = lazy(() => import('./pages/PolymarketSentiment'))
+const NarrativeEngine = lazy(() => import('./pages/NarrativeEngine'))
 const CombinedStrategy = lazy(() => import('./pages/CombinedStrategy'))
 const StrategySpec = lazy(() => import('./pages/StrategySpec'))
 const StrategyLab = lazy(() => import('./pages/StrategyLab'))
@@ -202,6 +203,7 @@ export default function App(): JSX.Element {
           <Route path="/invest/macro-posture" element={<MacroPosture />} />
           <Route path="/invest/market-radar" element={<MarketRadar />} />
           <Route path="/invest/polymarket" element={<PolymarketSentiment />} />
+          <Route path="/invest/narrative" element={<NarrativeEngine />} />
           <Route path="/invest/strategy" element={<CombinedStrategy />} />
           <Route path="/invest/strategy/spec" element={<StrategySpec />} />
           <Route path="/invest/strategy-lab" element={<StrategyLab />} />
