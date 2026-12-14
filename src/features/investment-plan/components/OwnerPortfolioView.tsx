@@ -19,7 +19,12 @@ export function OwnerPortfolioView(): JSX.Element {
   const [theme, setTheme] = useState<string | null>(null)
   // 公司名 → 站内公司页（公司库有的去研究页，没有的美股代码去个股分析）
   const companyIndex = useCompanyRefIndex()
-  const linkFor = useCallback((code: string) => holdingLink({ ticker: code }, companyIndex), [companyIndex])
+  const linkFor = useCallback((code: string) => {
+    // 港股 ADR（TCEHY、SOTGY）直接去公司库里的港股条目
+    const ref = OWNER_LINES.find(l => l.code === code)?.research
+    if (ref) return { href: `/research-notes/${ref.market}/${ref.code}`, title: '打开站内研究页' }
+    return holdingLink({ ticker: code }, companyIndex)
+  }, [companyIndex])
   const sizingLines = useMemo<SizingLine[]>(
     () => OWNER_LINES.map(l => ({ code: l.code, name: l.name, theme: l.theme, label: `${l.code} ${l.name}`, target: l.target, ...(l.kind ? { kind: l.kind } : {}) })),
     [],

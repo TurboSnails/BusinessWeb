@@ -1,9 +1,9 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-14T08:07:37.213Z",
+ "generatedAt": "2026-12-14T08:47:26.463Z",
  "asOf": "2026-12-14",
  "sources": {
-  "stocks": "Yahoo Finance（yfinance 1.8.0）：trailingEps、forwardEps、earningsTimestampStart",
+  "stocks": "Yahoo Finance（yfinance 1.8.0）：trailingEps、forwardEps、earningsTimestampStart；港股 ADR（TCEHY、SOTGY）的盈利与财报日取港股本身，按 HKD=X 换成每份 ADR 的美元",
   "spx": "History of Market（historyofmarket.com，CC BY 4.0）：https://historyofmarket.com/api/sp500/forward-pe.json"
  },
  "items": {
@@ -23,6 +23,14 @@
    "nextEarnings": "2027-02-03",
    "nextEarningsEstimate": true
   },
+  "CBRS": {
+   "status": "ok",
+   "price": 105.31,
+   "trailingEps": -5.17,
+   "forwardEps": 1.8685,
+   "nextEarnings": "2027-03-18",
+   "nextEarningsEstimate": true
+  },
   "NTRA": {
    "status": "ok",
    "price": 284.15,
@@ -39,20 +47,20 @@
    "nextEarnings": "2027-02-02",
    "nextEarningsEstimate": true
   },
+  "TCEHY": {
+   "status": "ok",
+   "price": 44.77,
+   "trailingEps": 3.6272,
+   "forwardEps": 4.2603,
+   "nextEarnings": "2027-03-17",
+   "nextEarningsEstimate": true
+  },
   "CAI": {
    "status": "ok",
    "price": 16.25,
    "trailingEps": 1.66,
    "forwardEps": 0.2623,
    "nextEarnings": "2027-02-25",
-   "nextEarningsEstimate": true
-  },
-  "CBRS": {
-   "status": "ok",
-   "price": 105.31,
-   "trailingEps": -5.17,
-   "forwardEps": 1.8685,
-   "nextEarnings": "2027-03-18",
    "nextEarningsEstimate": true
   },
   "INTC": {
@@ -85,6 +93,14 @@
    "trailingEps": 0.55,
    "forwardEps": 0.8975,
    "nextEarnings": "2027-01-29",
+   "nextEarningsEstimate": true
+  },
+  "SOTGY": {
+   "status": "ok",
+   "price": 79.985,
+   "trailingEps": 6.2944,
+   "forwardEps": 6.3486,
+   "nextEarnings": "2027-04-01",
    "nextEarningsEstimate": true
   },
   "RKLB": {

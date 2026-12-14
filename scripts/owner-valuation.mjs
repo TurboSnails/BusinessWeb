@@ -12,6 +12,16 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const OWNER_FILE = resolve(ROOT, 'src/features/investment-plan/ownerPortfolio.ts')
 const OUT_FILE = resolve(ROOT, 'public/data/owner-valuation.json')
 const SPX_URL = 'https://historyofmarket.com/api/sp500/forward-pe.json'
+const FX_SYMBOL = 'HKD=X'
+
+/**
+ * 港股 ADR：Yahoo 的 ADR 行没有远期盈利、财报日也常过期，改用港股本身的每股盈利和财报日，
+ * 换算成每份 ADR 的美元：EPS(ADR) = EPS(港股，港元) × 每份 ADR 对应股数 ÷ 美元兑港元。价格仍用 ADR 自己的。
+ */
+export const ADR_PROXY = {
+  TCEHY: { hk: '0700.HK', ratio: 1 },
+  SOTGY: { hk: '2382.HK', ratio: 10 },
+}
 
 /** 从 ownerPortfolio.ts 的 OWNER_LINES 里读代码（只认 `code: 'XXX'`，加密资产不取估值） */
 export function ownerCodes(source) {
@@ -38,6 +48,19 @@ export function buildItem(raw, previous, today) {
     nextEarnings: next,
     nextEarningsEstimate: next ? Boolean(raw.earningsEstimate) : null,
   }
+}
+
+/** ADR 行：价格用 ADR 的，盈利与财报日换成港股本身的（港元 → 美元）；港股或汇率缺了就保持 ADR 原样 */
+export function applyAdrProxy(raw, proxy = ADR_PROXY, fxSymbol = FX_SYMBOL) {
+  const fx = num(raw?.[fxSymbol]?.price)
+  const out = { ...raw }
+  for (const [code, { hk, ratio }] of Object.entries(proxy)) {
+    const adr = raw?.[code], base = raw?.[hk]
+    if (!adr || adr.error || !base || base.error || fx === null || fx <= 0) continue
+    const conv = v => (num(v) === null ? null : (v * ratio) / fx)
+    out[code] = { ...adr, trailingEps: conv(base.trailingEps), forwardEps: conv(base.forwardEps), earningsStart: base.earningsStart ?? null, earningsEstimate: Boolean(base.earningsEstimate) }
+  }
+  return out
 }
 
 /** History of Market 的标普 500 文件 → { trailing, forward, asOf }；读不到返回 null */
@@ -72,7 +95,9 @@ export async function main({ fetchImpl = fetch, now = () => new Date() } = {}) {
   const yfCommand = process.env.OWNER_VALUATION_YF_CMD || 'uv run --python 3.12 --with yfinance==1.8.0 python scripts/owner-valuation-yf.py'
   let raw = {}
   let failures = 0
-  try { raw = JSON.parse(await runCommand(yfCommand, { symbols: codes })) } catch (e) { console.error(String(e?.message ?? e)); failures++ }
+  const extra = [...new Set(codes.filter(c => ADR_PROXY[c]).map(c => ADR_PROXY[c].hk))]
+  const symbols = extra.length ? [...codes, ...extra, FX_SYMBOL] : codes
+  try { raw = applyAdrProxy(JSON.parse(await runCommand(yfCommand, { symbols }))) } catch (e) { console.error(String(e?.message ?? e)); failures++ }
   const items = {}
   for (const code of codes) {
     items[code] = buildItem(raw[code], previous.items?.[code], today)
@@ -90,7 +115,7 @@ export async function main({ fetchImpl = fetch, now = () => new Date() } = {}) {
     generatedAt: now().toISOString(),
     asOf: today,
     sources: {
-      stocks: 'Yahoo Finance（yfinance 1.8.0）：trailingEps、forwardEps、earningsTimestampStart',
+      stocks: 'Yahoo Finance（yfinance 1.8.0）：trailingEps、forwardEps、earningsTimestampStart；港股 ADR（TCEHY、SOTGY）的盈利与财报日取港股本身，按 HKD=X 换成每份 ADR 的美元',
       spx: `History of Market（historyofmarket.com，CC BY 4.0）：${SPX_URL}`,
     },
     items,

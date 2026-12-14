@@ -47,5 +47,7 @@
   {"symbol":"QQQ","name":"Invesco 纳指 100 ETF","type":"etf","group":"benchmark","tencent":"usQQQ.OQ"},
   {"symbol":"SPY","name":"SPDR 标普 500 ETF","type":"etf","group":"benchmark","tencent":"usSPY.AM"},
   {"symbol":"QQEW","name":"First Trust 纳指 100 精选等权 ETF","type":"etf","group":"benchmark","tencent":"usQQEW.OQ"},
-  {"symbol":"QQQE","name":"Direxion 纳指 100 等权 ETF","type":"etf","group":"benchmark","tencent":"usQQQE.OQ"}
+  {"symbol":"QQQE","name":"Direxion 纳指 100 等权 ETF","type":"etf","group":"benchmark","tencent":"usQQQE.OQ"},
+  {"symbol":"TCEHY","name":"腾讯控股（ADR）","type":"stock","group":"growth","tencent":"usTCEHY.PS"},
+  {"symbol":"SOTGY","name":"舜宇光学（ADR）","type":"stock","group":"growth","tencent":"usSOTGY.PS"}
 ]
