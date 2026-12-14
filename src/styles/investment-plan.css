@@ -854,7 +854,28 @@
 }
 
 /* 作者持仓 · 按新目标评估（2026-12-06） */
+.investment-plan .ip-holdings + .ip-owner-valuation,
+.investment-plan .ip-owner-valuation + .ip-owner-rules { margin-top: 24px; }
 .investment-plan .ip-holdings + .ip-owner-rules { margin-top: 24px; }
+/* 持仓表、估值表的公司名链到站内公司页 */
+.investment-plan a.ip-holding-link { color: inherit; text-decoration: none; }
+.investment-plan a.ip-holding-link .ip-code { color: var(--accent); }
+.investment-plan a.ip-holding-link:hover .ip-code,
+.investment-plan a.ip-holding-link:focus-visible .ip-code { text-decoration: underline; text-underline-offset: 3px; }
+/* 估值与财报 */
+.investment-plan .ip-valuation-table th.ip-num,
+.investment-plan .ip-valuation-table td.ip-num { text-align: right; font-variant-numeric: tabular-nums; }
+.investment-plan .ip-valuation-table th.ip-num .ip-sort { text-align: right; }
+.investment-plan .ip-valuation-table th[scope='row'] { white-space: nowrap; }
+.investment-plan .ip-valuation-table .ip-code { font-weight: 700; margin-right: 6px; }
+.investment-plan .ip-valuation-table tbody tr:hover { background: var(--accent-soft); }
+.investment-plan .ip-valuation-table tfoot th,
+.investment-plan .ip-valuation-table tfoot td { border-bottom: 0; }
+.investment-plan .ip-valuation-table tr.ip-valuation-total th,
+.investment-plan .ip-valuation-table tr.ip-valuation-total td { font-weight: 650; border-top: 2px solid var(--border-subtle); }
+.investment-plan .ip-valuation-table .ip-val-rich { font-weight: 650; }
+.investment-plan .ip-valuation-table .ip-val-cheap { color: var(--accent); font-weight: 650; }
+.investment-plan .ip-valuation-table td.ip-val-soon { font-weight: 650; }
 .investment-plan .ip-owner-rules + .ip-themes { margin-top: 24px; }
 .investment-plan .ip-rules { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; }
 .investment-plan .ip-rules > li { border-top: 1px solid var(--border-subtle); padding-top: 4px; }
@@ -873,3 +894,7 @@
 .investment-plan .ip-todo-rule { margin: 0; font-size: .9rem; color: var(--text-secondary); }
 .investment-plan .ip-todo p { margin: 4px 0 0; line-height: 1.6; }
 .investment-plan .ip-todo-do strong { color: var(--text-primary); font-size: 1rem; }
+@media (max-width: 640px) {
+  /* 估值表卡片：财报日占一整行，不和读数挤在一格 */
+  .investment-plan .ip-valuation-table.ip-compact-cards td[data-label='下次财报'] { grid-column: 1 / -1; justify-content: flex-start; text-align: left; }
+}

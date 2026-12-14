@@ -1,0 +1,106 @@
+{
+ "schemaVersion": 1,
+ "generatedAt": "2026-12-14T08:07:37.213Z",
+ "asOf": "2026-12-14",
+ "sources": {
+  "stocks": "Yahoo Finance（yfinance 1.8.0）：trailingEps、forwardEps、earningsTimestampStart",
+  "spx": "History of Market（historyofmarket.com，CC BY 4.0）：https://historyofmarket.com/api/sp500/forward-pe.json"
+ },
+ "items": {
+  "AVGO": {
+   "status": "ok",
+   "price": 350.8,
+   "trailingEps": 9.31,
+   "forwardEps": 30.6867,
+   "nextEarnings": "2027-03-03",
+   "nextEarningsEstimate": false
+  },
+  "GOOG": {
+   "status": "ok",
+   "price": 264.8,
+   "trailingEps": 19.15,
+   "forwardEps": 15.4072,
+   "nextEarnings": "2027-02-03",
+   "nextEarningsEstimate": true
+  },
+  "NTRA": {
+   "status": "ok",
+   "price": 284.15,
+   "trailingEps": -1.12,
+   "forwardEps": -0.5444,
+   "nextEarnings": "2027-02-25",
+   "nextEarningsEstimate": true
+  },
+  "CB": {
+   "status": "ok",
+   "price": 356.23,
+   "trailingEps": 28.53,
+   "forwardEps": 29.4625,
+   "nextEarnings": "2027-02-02",
+   "nextEarningsEstimate": true
+  },
+  "CAI": {
+   "status": "ok",
+   "price": 16.25,
+   "trailingEps": 1.66,
+   "forwardEps": 0.2623,
+   "nextEarnings": "2027-02-25",
+   "nextEarningsEstimate": true
+  },
+  "CBRS": {
+   "status": "ok",
+   "price": 105.31,
+   "trailingEps": -5.17,
+   "forwardEps": 1.8685,
+   "nextEarnings": "2027-03-18",
+   "nextEarningsEstimate": true
+  },
+  "INTC": {
+   "status": "ok",
+   "price": 54.65,
+   "trailingEps": -2.35,
+   "forwardEps": 1.7913,
+   "nextEarnings": "2027-01-28",
+   "nextEarningsEstimate": true
+  },
+  "AXP": {
+   "status": "ok",
+   "price": 300.52,
+   "trailingEps": 17.75,
+   "forwardEps": 20.205,
+   "nextEarnings": "2027-01-29",
+   "nextEarningsEstimate": true
+  },
+  "LEN": {
+   "status": "ok",
+   "price": 75.91,
+   "trailingEps": 5.28,
+   "forwardEps": 5.0631,
+   "nextEarnings": "2026-12-16",
+   "nextEarningsEstimate": false
+  },
+  "SOFI": {
+   "status": "ok",
+   "price": 12.74,
+   "trailingEps": 0.55,
+   "forwardEps": 0.8975,
+   "nextEarnings": "2027-01-29",
+   "nextEarningsEstimate": true
+  },
+  "RKLB": {
+   "status": "ok",
+   "price": 55.84,
+   "trailingEps": -0.37,
+   "forwardEps": 0.0716,
+   "nextEarnings": "2027-02-25",
+   "nextEarningsEstimate": true
+  }
+ },
+ "spx": {
+  "trailing": 24.31,
+  "forward": 16.57,
+  "trailingAsOf": "2026-12-13",
+  "forwardAsOf": "2026-12-13",
+  "updated": "2026-12-13"
+ }
+}

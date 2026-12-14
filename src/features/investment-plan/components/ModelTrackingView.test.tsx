@@ -1,5 +1,6 @@
 import React from 'react'
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { CASH_LABEL } from '../tracking'
 import { createEmptyPlan, type PlanDocument, type ResearchPosition } from '../types'
@@ -69,6 +70,19 @@ describe('ModelTrackingView', () => {
     fireEvent.click(screen.getByRole('button', { name: /^云/ }))
     expect(first.getAttribute('aria-pressed')).toBe('false')
     expect(within(table).getAllByRole('rowheader').map(h => h.textContent).join()).toContain('MSFT')
+  })
+
+  it('给了 linkFor：持仓的代码和名称链到站内公司页，现金不链', async () => {
+    render(
+      <MemoryRouter>
+        <ModelTrackingView doc={doc()} linkFor={code => (code === 'MSFT' ? { href: '/research-notes/us/MSFT', title: '打开站内研究页' } : null)} />
+      </MemoryRouter>,
+    )
+    await screen.findByTestId('ip-track-summary')
+    const table = screen.getByTestId('ip-holdings-table')
+    const link = within(table).getByRole('link', { name: /MSFT/ })
+    expect(link.getAttribute('href')).toBe('/research-notes/us/MSFT')
+    expect(within(table).getAllByRole('link')).toHaveLength(1)
   })
 
   it('没有记份额的研究持仓时给出指引', () => {

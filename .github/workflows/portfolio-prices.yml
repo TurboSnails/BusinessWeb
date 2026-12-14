@@ -30,16 +30,20 @@ jobs:
         id: collect
         continue-on-error: true
         run: node scripts/portfolio-prices.mjs
+      - name: Collect owner valuation (P/E, forward P/E, next earnings)
+        id: valuation
+        continue-on-error: true
+        run: node scripts/owner-valuation.mjs
       - name: Commit updated prices
         shell: bash
         run: |
           set -euo pipefail
-          git add public/data/portfolio-prices/
+          git add public/data/portfolio-prices/ public/data/owner-valuation.json
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m "data(portfolio-prices): 更新组合回测价格 $(TZ=Asia/Shanghai date +%Y-%m-%d)"
           GIT_PUSH_RETRY_STRATEGY=theirs bash scripts/git-push-retry.sh
       - name: Report collection failure
-        if: always() && steps.collect.outcome == 'failure'
+        if: always() && (steps.collect.outcome == 'failure' || steps.valuation.outcome == 'failure')
         run: exit 1

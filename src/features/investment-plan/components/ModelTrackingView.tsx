@@ -1,6 +1,7 @@
 // 「我的持仓与收益」：顶部一排关键数字（市值、收益、对比 QQQ / SPY、现金占比、持仓数），走势图，再是一张可排序、可按主题筛选的持仓表。
 // 按研究持仓记录的份额从建仓日起买入持有，和同样本金买 QQQ、SPY 比。只读计划文档。
 import React, { useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { BENCHMARKS, buildHoldingRows, computeTracking, trackInputs, type HoldingRow } from '../tracking'
 import type { PlanDocument } from '../types'
 import { TrackingChart, type ChartLine } from './TrackingChart'
@@ -67,6 +68,7 @@ export function ModelTrackingView({
   themeFilter,
   onThemeFilter,
   tiers: tiersProp,
+  linkFor,
 }: {
   doc: PlanDocument
   active?: boolean
@@ -75,6 +77,8 @@ export function ModelTrackingView({
   onThemeFilter?: (theme: string | null) => void
   /** 仓位档位（作者持仓）：给了就多一列「档位」、一排档位概览，默认按档位排序 */
   tiers?: Record<string, TierInfo>
+  /** 持仓行 → 站内公司页（代码 → 链接）；给了就把代码和名称做成链接 */
+  linkFor?: (code: string) => { href: string; title: string } | null
 }): JSX.Element {
   // 空的档位表当作没有档位
   const tiers = tiersProp && Object.keys(tiersProp).length > 0 ? tiersProp : undefined
@@ -442,8 +446,7 @@ export function ModelTrackingView({
             {sorted.map(r => (
               <tr key={r.id} className={r.cash ? 'is-cash' : undefined}>
                 <th scope="row">
-                  {r.code ? <span className="ip-code">{r.code}</span> : null}
-                  <span className="ip-holding-name">{r.cash ? '现金' : r.name}</span>
+                  <HoldingName code={r.code} name={r.cash ? '现金' : r.name} link={!r.cash && r.code && linkFor ? linkFor(r.code) : null} />
                 </th>
                 {tiers && (
                   <td data-label="档位" className="ip-holding-tier">
@@ -530,6 +533,16 @@ export function ModelTrackingView({
 }
 
 /** 占比格下的小字：目标占比；偏离超过 DRIFT_ALERT_PTS 个百分点时标出来（价格涨跌带来的偏离，提示是否需要再平衡） */
+function HoldingName({ code, name, link }: { code: string | null; name: string; link: { href: string; title: string } | null }): JSX.Element {
+  const body = (
+    <>
+      {code ? <span className="ip-code">{code}</span> : null}
+      <span className="ip-holding-name">{name}</span>
+    </>
+  )
+  return link ? <Link className="ip-holding-link" to={link.href} title={link.title}>{body}</Link> : body
+}
+
 function TargetNote({ actual, target }: { actual: number; target: number }): JSX.Element {
   const drift = actual - target
   const alert = Math.abs(drift) >= DRIFT_ALERT_PTS
