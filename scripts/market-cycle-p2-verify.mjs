@@ -34,7 +34,8 @@ export function breadthWeekEndings(report, market) {
 }
 
 /**
- * 落盘 universes：沪深300=300；恒指/恒科须官方白名单 URL、状态 ok、成分数落在合理区间（以官方 count 为准，恒科固定 30）。
+ * 落盘 universes：沪深300=300；恒指/恒科须官方白名单 URL、状态 ok、成分数落在合理区间。
+ * 恒科自 2026-12-07 起按新方法论固定 50（此前 30；见恒生 2026-10-07 咨询结论与 2026-11-20 检讨公告）。
  */
 export function verifyPublishedUniverses(universes) {
   const u = universes?.universes ?? universes ?? {}
@@ -52,7 +53,7 @@ export function verifyPublishedUniverses(universes) {
       continue
     }
     if (!isOfficialHkSource(list, market)) problems.push(`${market} 来源不在恒生官方白名单：${list.source}`)
-    if (market === 'hstech' && list.codes.length !== 30) problems.push(`hstech 成分数 ${list.codes.length}≠30`)
+    if (market === 'hstech' && list.codes.length !== 50) problems.push(`hstech 成分数 ${list.codes.length}≠50`)
     if (market === 'hsi' && (list.codes.length < 80 || list.codes.length > 120)) problems.push(`hsi 成分数异常 ${list.codes.length}`)
   }
   return { ok: problems.length === 0, problems, counts: { csi300: csi?.codes?.length, hsi: u.hsi?.codes?.length, hstech: u.hstech?.codes?.length } }

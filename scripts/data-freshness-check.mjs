@@ -79,6 +79,8 @@ export const ALLOWLIST = [
   { id: 'tabs.kpl-tabs.kpl-funds', observedDate: '2026-11-27', until: '2026-12-31', reason: '主力资金四个排行的源（东财 push2）境外 502，2026-12-04 起有意降级（91e2581f1）：资金历史照常更新到 data-raw/kpl-funds/history-only，页面保留 11-27 完整排行并注明' },
   { id: 'envelope.kpl-funds', observedDate: '2026-11-27', until: '2026-12-31', reason: '同上：kpl-funds.json 外壳数据日即页面保留的 11-27 排行快照' },
   { id: 'macro.hk.hkd', observedDate: '2026-11-23', until: '2026-12-15', reason: 'FRED DEXHKUS（美联储 H.10）源本身最新观测即 2026-11-23（2026-12-06 核对 fredgraph.csv），不是抓取失败' },
+  // L-139 首个排序日 2026-12-31；在此之前空壳 asOf 停在建档日，不算采集停更
+  { id: 'envelope.cbond-bsdl-forward/l139', observedDate: '2026-12-06', until: '2027-01-07', reason: 'L-139 第一个排序日是 2026-12-31，此前 rankings/prices 为空，外壳 asOf 停在 2026-12-06 建档日；12-31 收盘后开始逐日更新' },
 ]
 
 const ALARM_STATUSES = new Set(['stale', 'error'])

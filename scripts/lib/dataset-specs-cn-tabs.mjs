@@ -4,9 +4,9 @@
 // 这些文件原本都是对象：外壳并列在顶层（inline），原有键（version、asOf、date、sources、series…）不动，旧读法照常可用。
 // - asOf：载荷里的真实观测日（多数是 asOf，异动 / 时间线 / 互动问答是 date，涨停历史是 to）；
 // - source：载荷 sources[] 逐条映射（没有 id 的用 label），取数时间写本次生成时间；东财日 K 改走腾讯备用时追加一条 tencent-kline；
-// - status：只在载荷自己声明了整块失败时写 partial（板块页 sectionErrors、海外 overseasError、黄金 goldError、
+// - status：只在载荷自己声明了整块失败时写 partial（板块页 sectionErrors 里除 etf 外的键、海外 overseasError、黄金 goldError、
 //   信号 errors、公告 reportsError、港股通四块缺块、指数切片落后），工作流产物检查（scripts/lib/workflow-outputs.mjs）
-//   把 partial 判为失败；深交所境外 IP 被拒这类已知长期降级不算 partial（产物检查里另有 degraded 提示）；
+//   把 partial 判为失败；板块关联 ETF 与深交所境外 IP 被拒这类已知长期降级不算 partial（产物检查里另有 degraded 提示）；
 // - units：只声明主要数值字段的现状口径；3.6 本轮改了三处（见下方 schemaVersion 2 的三个文件），其余换算成原值的工作见 TODO 3.6。
 // 允许滞后：日更页签 3 个交易日（与巡检 dailyQuote、kpl-stock 一致）；按周几轮换的互动问答分片 8 个自然日；逐日归档的几星日报不再更新。
 import { META_KEYS, isDatasetEnvelope, maxIsoDate } from './dataset-envelope.mjs'
@@ -117,7 +117,12 @@ const kpl = {
     units: { 'latest.stocks[].amount|buy|sell|net|instNet': 'CNY', 'latest.stocks[].pct|turnover|dealRatio|netRatio': '%', 'history[].net|instNet|hkNet': 'CNY' },
   }),
   'kpl-plates.json': tab({
-    partial: p => nonEmpty(p?.sectionErrors),
+    // 关联 ETF 是附加块：脚本失败时只记 sectionErrors.etf 并沿用同日上一份，主板块仍完整，不因此标 partial（否则 kpl-tabs 整任务失败）
+    partial: p => {
+      const errs = p?.sectionErrors
+      if (!errs || typeof errs !== 'object') return false
+      return Object.keys(errs).some(k => k !== 'etf')
+    },
     units: {
       'industry|concept|region[].amount|mainNet': '亿元（CNY）', 'industry|concept|region[].mainNetPct|pct|upRatio': '%',
       'industry|concept[].strength': '0–100 分', 'trend[].r5|r20': '%', 'etf.boards[].amount': '亿元（CNY）',

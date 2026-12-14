@@ -17,12 +17,12 @@ test('连续周：相邻 weekEnding 恰好差 7 天才算连续', () => {
   assert.deepEqual(consecutiveWeekGaps(['2026-10-31', '2026-10-17', '2026-10-24']).weeks, ['2026-10-17', '2026-10-24', '2026-10-31'])
 })
 
-test('名单核对：官方来源与成分数；恒科必须 30', () => {
+test('名单核对：官方来源与成分数；恒科必须 50（2026-12-07 起）', () => {
   const good = {
     universes: {
       csi300: { status: 'ok', codes: Array.from({ length: 300 }, (_, i) => String(i).padStart(6, '0')), source: 'https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/000300cons.xls' },
       hsi: { status: 'ok', codes: Array.from({ length: 95 }, (_, i) => String(i).padStart(5, '0')), source: hkSourceUrl('hsi') },
-      hstech: { status: 'ok', codes: Array.from({ length: 30 }, (_, i) => String(i).padStart(5, '0')), source: hkSourceUrl('hstech') },
+      hstech: { status: 'ok', codes: Array.from({ length: 50 }, (_, i) => String(i).padStart(5, '0')), source: hkSourceUrl('hstech') },
     },
   }
   assert.equal(verifyPublishedUniverses(good).ok, true)
@@ -30,7 +30,7 @@ test('名单核对：官方来源与成分数；恒科必须 30', () => {
   badSrc.universes.hsi.source = 'https://example.com/hsi.csv'
   assert.ok(verifyPublishedUniverses(badSrc).problems.some(p => p.includes('白名单')))
   const badTech = structuredClone(good)
-  badTech.universes.hstech.codes = badTech.universes.hstech.codes.slice(0, 27)
+  badTech.universes.hstech.codes = badTech.universes.hstech.codes.slice(0, 30)
   assert.ok(verifyPublishedUniverses(badTech).problems.some(p => p.includes('hstech')))
 })
 
@@ -68,7 +68,7 @@ test('落盘验收：universes / 深市 ETF / 沪深300 近四周连续周报宽
   assert.equal(r.weeks.ok, true, `连续周缺口 ${JSON.stringify(r.weeks.gaps)} weeks=${r.weeks.weeks}`)
   assert.ok(r.weeks.weekCount >= 4)
   assert.equal(r.universe.counts.csi300, 300)
-  assert.equal(r.universe.counts.hstech, 30)
+  assert.equal(r.universe.counts.hstech, 50)
   assert.ok(r.universe.counts.hsi >= 80 && r.universe.counts.hsi <= 120)
   assert.equal(r.ok, true)
 })
