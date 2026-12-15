@@ -83,6 +83,7 @@ import CalendarUsStudy from '../features/strategy-lab/CalendarUsStudy'
 import OptionSentimentUsStudy from '../features/strategy-lab/OptionSentimentUsStudy'
 import FactorSleeveUsStudy from '../features/strategy-lab/FactorSleeveUsStudy'
 import MoneyCreditCnStudy from '../features/strategy-lab/MoneyCreditCnStudy'
+import ShiborRotationCnStudy from '../features/strategy-lab/ShiborRotationCnStudy'
 import HkTimingStudy from '../features/strategy-lab/HkTimingStudy'
 import OffenseDefenseRerankStudy from '../features/strategy-lab/OffenseDefenseRerankStudy'
 import DefensiveSleeveStudy from '../features/strategy-lab/DefensiveSleeveStudy'
@@ -223,6 +224,7 @@ const studyComponents = {
   'lab-divergent-cn-timing': DivergentCnTimingStudy,
   'lab-money-credit-cn': MoneyCreditCnStudy,
   'lab-cn-timing-frontier': CnTimingFrontierStudy,
+  'lab-shibor-rotation-cn': ShiborRotationCnStudy,
   'lab-hk-timing': HkTimingStudy,
   'lab-ah-rotation': AhRotationStudy,
   'lab-cn-us-allocation': CnUsAllocationStudy,
