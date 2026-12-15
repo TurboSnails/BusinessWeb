@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-14T08:55:27.302Z",
- "asOf": "2026-12-14",
+ "generatedAt": "2026-12-15T16:27:40.939Z",
+ "asOf": "2026-12-15",
  "sources": {
   "stocks": "Yahoo Finance（yfinance 1.8.0）：trailingEps、forwardEps、earningsTimestampStart；港股 ADR（TCEHY、SOTGY）的盈利与财报日取港股本身，按 HKD=X 换成每份 ADR 的美元",
   "spx": "History of Market（historyofmarket.com，CC BY 4.0）：https://historyofmarket.com/api/sp500/forward-pe.json"
@@ -9,7 +9,7 @@
  "items": {
   "AVGO": {
    "status": "ok",
-   "price": 350.8,
+   "price": 354.575,
    "trailingEps": 9.31,
    "forwardEps": 30.7274,
    "nextEarnings": "2027-03-03",
@@ -17,7 +17,7 @@
   },
   "GOOG": {
    "status": "ok",
-   "price": 264.8,
+   "price": 262.892,
    "trailingEps": 19.15,
    "forwardEps": 15.4072,
    "nextEarnings": "2027-02-03",
@@ -25,7 +25,7 @@
   },
   "CBRS": {
    "status": "ok",
-   "price": 105.31,
+   "price": 110.7523,
    "trailingEps": -5.17,
    "forwardEps": 1.8685,
    "nextEarnings": "2027-03-18",
@@ -33,7 +33,7 @@
   },
   "NTRA": {
    "status": "ok",
-   "price": 284.15,
+   "price": 297.59,
    "trailingEps": -1.12,
    "forwardEps": -0.4753,
    "nextEarnings": "2027-02-25",
@@ -41,7 +41,7 @@
   },
   "CB": {
    "status": "ok",
-   "price": 356.23,
+   "price": 349.14,
    "trailingEps": 28.05,
    "forwardEps": 29.465,
    "nextEarnings": "2027-02-02",
@@ -49,15 +49,15 @@
   },
   "TCEHY": {
    "status": "ok",
-   "price": 44.77,
-   "trailingEps": 3.6272,
-   "forwardEps": 4.2602,
+   "price": 43.82,
+   "trailingEps": 3.6268,
+   "forwardEps": 4.2598,
    "nextEarnings": "2027-03-17",
    "nextEarningsEstimate": true
   },
   "CAI": {
    "status": "ok",
-   "price": 16.25,
+   "price": 16.58,
    "trailingEps": 1.66,
    "forwardEps": 0.2623,
    "nextEarnings": "2027-02-25",
@@ -65,7 +65,7 @@
   },
   "INTC": {
    "status": "ok",
-   "price": 54.65,
+   "price": 52.5001,
    "trailingEps": -2.35,
    "forwardEps": 1.7913,
    "nextEarnings": "2027-01-28",
@@ -73,7 +73,7 @@
   },
   "AXP": {
    "status": "ok",
-   "price": 300.52,
+   "price": 293.505,
    "trailingEps": 17.75,
    "forwardEps": 20.205,
    "nextEarnings": "2027-01-29",
@@ -81,7 +81,7 @@
   },
   "LEN": {
    "status": "ok",
-   "price": 75.91,
+   "price": 71.45,
    "trailingEps": 5.24,
    "forwardEps": 5.0631,
    "nextEarnings": "2026-12-16",
@@ -89,7 +89,7 @@
   },
   "SOFI": {
    "status": "ok",
-   "price": 12.74,
+   "price": 12.2399,
    "trailingEps": 0.55,
    "forwardEps": 0.8975,
    "nextEarnings": "2027-01-29",
@@ -97,15 +97,15 @@
   },
   "SOTGY": {
    "status": "ok",
-   "price": 79.985,
-   "trailingEps": 6.2942,
-   "forwardEps": 6.3484,
+   "price": 80.57,
+   "trailingEps": 6.2936,
+   "forwardEps": 6.3478,
    "nextEarnings": "2027-04-01",
    "nextEarningsEstimate": true
   },
   "RKLB": {
    "status": "ok",
-   "price": 55.84,
+   "price": 59.93,
    "trailingEps": -0.37,
    "forwardEps": 0.0716,
    "nextEarnings": "2027-02-25",
@@ -113,10 +113,10 @@
   }
  },
  "spx": {
-  "trailing": 24.31,
-  "forward": 16.57,
-  "trailingAsOf": "2026-12-13",
-  "forwardAsOf": "2026-12-13",
-  "updated": "2026-12-13"
+  "trailing": 23.52,
+  "forward": 16.3,
+  "trailingAsOf": "2026-12-15",
+  "forwardAsOf": "2026-12-14",
+  "updated": "2026-12-15"
  }
 }
