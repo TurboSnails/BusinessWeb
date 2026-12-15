@@ -1,10 +1,10 @@
 {
- "asOf": "2026-12-11",
- "builtAt": "2026-12-12T06:19:15Z",
+ "asOf": "2026-12-15",
+ "builtAt": "2026-12-15T10:33:36Z",
  "errors": [],
  "mode": "online",
  "provider": "constituent_fin",
- "retrievedAt": "2026-12-12T06:19:15Z",
+ "retrievedAt": "2026-12-15T10:33:36Z",
  "series": {
   "931719.CSI": {
    "fields": {
