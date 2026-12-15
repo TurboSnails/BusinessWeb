@@ -53,7 +53,7 @@ function describe(path) {
   const seo = resolveSeo(path)
   if (path === '/blog') return {
     title: seo.title, description: seo.description,
-    body: blogByPath.size ? `<p>${esc(seo.description)}</p><ul>${[...blogByPath.entries()].map(([url, entry]) => `<li><a href="${esc(blogHref(url, BASE_URL))}">${esc(entry.title)}</a> — ${esc(entry.summary)}</li>`).join('')}</ul>` : `<p>新的文章正在整理中。先读《正念投资》，或探索 AI 实验室。</p><p><a href="${esc(blogHref('/first-book', BASE_URL))}">我的书</a> · <a href="${esc(blogHref('/ai', BASE_URL))}">AI 实验室</a></p>`,
+    body: blogByPath.size ? `<p>${esc(seo.description)}</p><ul>${[...blogByPath.entries()].map(([url, entry]) => `<li><a href="${esc(blogHref(url, BASE_URL))}">${esc(entry.title)}</a> — ${esc(entry.summary)}</li>`).join('')}</ul>` : `<p>新的文章还在写。先读书，或看看正在实践的 AI 项目。</p><p><a href="${esc(blogHref('/first-book', BASE_URL))}">读我的书</a> · <a href="${esc(blogHref('/ai', BASE_URL))}">看看 AI 实验室</a></p>`,
   }
   const blogPost = blogByPath.get(path)
   if (blogPost) {

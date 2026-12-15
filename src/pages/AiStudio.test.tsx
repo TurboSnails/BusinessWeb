@@ -27,37 +27,32 @@ describe('AiStudio', () => {
     expect(link.getAttribute('download')).toBe('suno-music-downloader.zip')
   })
 
-  it('作品橱窗 4 个链接，放在可横向滑动的容器里', () => {
+  it('作品在版框里，4 个链接按目录行排列', () => {
     const { container } = wrap()
-    const shelf = container.querySelector('.lab-showcase') as HTMLElement
-    expect(shelf).toBeTruthy()
-    expect(within(shelf).getAllByRole('link').map(a => a.getAttribute('href'))).toEqual(LAB_SHOWCASE.map(s => s.path))
+    const lead = container.querySelector('.wen-lead.ai-works') as HTMLElement
+    expect(lead).toBeTruthy()
+    expect(within(lead).getAllByRole('link').map(a => a.getAttribute('href'))).toEqual(LAB_SHOWCASE.map(s => s.path))
     expect(container.querySelector('main')?.classList.contains('lab-page')).toBe(true)
   })
 
-  it('推荐组卡片顺序与数据排序一致，每张卡带标记、星级、状态', () => {
+  it('推荐方向排成目录行，顺序与数据排序一致', () => {
     wrap()
-    const section = screen.getByRole('heading', { level: 2, name: '推荐方向' }).closest('section') as HTMLElement
-    const links = within(section).getAllByRole('link')
+    const section = screen.getByRole('heading', { level: 2, name: /推荐方向/ }).closest('section') as HTMLElement
+    // 只看折叠外的第一个 wen-toc（推荐），不含折叠内的不推荐
+    const mainList = section.querySelector(':scope > .wen-toc') as HTMLElement
+    const links = within(mainList).getAllByRole('link')
     expect(links.map(a => a.getAttribute('href'))).toEqual(recommendedDirections().map(d => `/ai/${d.slug}`))
-    const first = links[0]
-    expect(within(first).getByText('强烈推荐')).toBeTruthy()
-    expect(within(first).getByLabelText('匹配度 5/5')).toBeTruthy()
-    expect(within(first).getByText('进行中')).toBeTruthy()
+    // 第一行带匹配度信息
+    expect(within(links[0]).getByLabelText('匹配度 5/5')).toBeTruthy()
   })
 
-  it('无货源电商卡片标为“实验”', () => {
-    wrap()
-    const card = screen.getByRole('link', { name: /无货源电商/ })
-    expect(within(card).getByText('实验')).toBeTruthy()
-    expect(within(card).getByLabelText('匹配度 2/5')).toBeTruthy()
-  })
-
-  it('不推荐组在默认收起的 details 里，写明数量', () => {
+  it('不推荐组在折叠里，写明数量', () => {
     const { container } = wrap()
-    const fold = container.querySelector('details') as HTMLDetailsElement
+    const fold = container.querySelector('details.wen-fold') as HTMLDetailsElement
+    expect(fold).toBeTruthy()
     expect(fold.open).toBe(false)
-    expect(fold.querySelector('summary')?.textContent).toBe(`不推荐（${avoidedDirections().length}）`)
+    const summary = fold.querySelector('summary') as HTMLElement
+    expect(summary.textContent).toContain(`不推荐（${avoidedDirections().length}）`)
     expect(within(fold).getAllByRole('link').map(a => a.getAttribute('href'))).toEqual(
       avoidedDirections().map(d => `/ai/${d.slug}`)
     )
@@ -65,17 +60,31 @@ describe('AiStudio', () => {
 
   it('最后是实验规则', () => {
     wrap()
-    expect(screen.getByRole('heading', { level: 2, name: '实验规则' })).toBeTruthy()
+    expect(screen.getByRole('heading', { level: 2, name: /实验规则/ })).toBeTruthy()
   })
 
-  it('商业原理：放在作品之前，层级链接都指向真实方向，并声明是假设', () => {
-    const { container } = wrap()
-    const h = screen.getByRole('heading', { level: 2, name: '商业原理' })
-    const shelf = container.querySelector('.lab-showcase') as HTMLElement
-    expect(h.compareDocumentPosition(shelf) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
-    const section = h.closest('section') as HTMLElement
-    const slugs = LAB_PRINCIPLE.layers.flatMap(l => l.directions)
-    expect(within(section).getAllByRole('link').map(a => a.getAttribute('href'))).toEqual(slugs.map(s => `/ai/${s}`))
+  it('商业原理：主张和只盯一个数在外，五小块在折叠里，层级链接指向真实方向', () => {
+    wrap()
+    const section = screen.getByRole('heading', { level: 2, name: /商业原理/ }).closest('section') as HTMLElement
+    // statement 和 northStar 在折叠外
+    expect(within(section).getByText(LAB_PRINCIPLE.statement)).toBeTruthy()
     expect(within(section).getByText(LAB_PRINCIPLE.caveat)).toBeTruthy()
+    // 层级链接在折叠内
+    const fold = section.querySelector('details.wen-fold') as HTMLDetailsElement
+    expect(fold).toBeTruthy()
+    const slugs = LAB_PRINCIPLE.layers.flatMap(l => l.directions)
+    expect(within(fold).getAllByRole('link').map(a => a.getAttribute('href'))).toEqual(slugs.map(s => `/ai/${s}`))
+  })
+
+  it('作品排在推荐方向之前', () => {
+    wrap()
+    const works = screen.getByRole('heading', { level: 2, name: /作品/ })
+    const dirs = screen.getByRole('heading', { level: 2, name: /推荐方向/ })
+    expect(works.compareDocumentPosition(dirs) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  })
+
+  it('整页只有一个 .wen-lead', () => {
+    const { container } = wrap()
+    expect(container.querySelectorAll('.wen-lead').length).toBe(1)
   })
 })

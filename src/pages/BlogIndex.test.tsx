@@ -87,7 +87,7 @@ describe('BlogIndex', () => {
   })
   it('tapping the eyebrow five times quickly opens the unlock page on a new device', async () => {
     renderAt('/blog', entries)
-    const eyebrow = screen.getByText('LIVE / JOURNAL')
+    const eyebrow = screen.getAllByText('手记').find(el => el.getAttribute('aria-hidden') !== 'true')!
     for (let i = 0; i < 4; i++) fireEvent.click(eyebrow)
     expect(screen.getByTestId('where').textContent).toBe('/blog')
     fireEvent.click(eyebrow)

@@ -121,14 +121,14 @@ describe('中线题材', () => {
     }
   })
 
-  it('投资首页「中线题材」按顺序显示六张卡', () => {
-    render(
+  it('投资首页「中线题材」按顺序显示六个链接', () => {
+    const { container } = render(
       <MemoryRouter>
         <InvestHub />
       </MemoryRouter>,
     )
-    const group = screen.getByRole('region', { name: '中线题材' })
-    const hrefs = within(group).getAllByRole('link').map((a) => a.getAttribute('href'))
+    const group = container.querySelector('#invest-midterm')!
+    const hrefs = within(group as HTMLElement).getAllByRole('link').map((a) => a.getAttribute('href'))
     expect(hrefs).toEqual([
       '/invest/mid-term/ai',
       '/invest/mid-term/oncology',

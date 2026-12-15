@@ -140,10 +140,9 @@ export default function AskLab(): JSX.Element | null {
   const stepIndex = phase ? STEPS.findIndex(step => step.phase === phase) : -1
 
   return (
-    <section id="lab-ask" className="lab-section ask-lab" aria-labelledby="lab-ask-title">
+    <div className="ask-lab">
       <div className="ask-lab__card">
         <div className="ask-lab__head">
-          <h2 id="lab-ask-title">试问 AI</h2>
           {token && <span className="ask-lab__account">
             {remaining !== null && <span className={exhausted ? 'ask-lab__quota is-empty' : 'ask-lab__quota'} aria-live="polite">今日剩余 {remaining} / {DAILY_LIMIT}</span>}
             <button type="button" className="ask-lab__logout" onClick={logout}>退出登录</button>
@@ -186,6 +185,6 @@ export default function AskLab(): JSX.Element | null {
           {busy && elapsed >= 15 && !answer && <p className="ask-lab__hint">模型在认真想，通常 10–30 秒，请稍等。</p>}
         </article>}
       </div>
-    </section>
+    </div>
   )
 }

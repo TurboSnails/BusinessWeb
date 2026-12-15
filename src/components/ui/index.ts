@@ -8,3 +8,4 @@ export { PageDataFreshness, type DatasetFreshnessItem } from './PageDataFreshnes
 export { default as AnchorNav, type AnchorNavItem } from './AnchorNav'
 export { default as LeadText } from './LeadText'
 export { Seal, Note, Signature, type SealTone } from './Hand'
+export { Masthead } from './Masthead'

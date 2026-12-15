@@ -1,7 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import '../styles/hub-pages.css'
-import { Note, Page } from '../components/ui'
+import { Masthead, Note, Page } from '../components/ui'
 import { COURSE_STAGES, DESK_NOTES, OPC_TOTAL_WEEKS, OPC_WEEKS_DONE, THIS_WEEK, THREE_ROLES, currentStage } from '../data/onePersonCompany'
 
 interface LifeItem {
@@ -115,13 +115,12 @@ function CompanyCard(): JSX.Element {
 export default function LifeLab(): JSX.Element {
   return (
     <Page className="hub-page life-hub">
-      <header className="page-head hub-cover">
-        <h1>自由之路</h1>
-        <p>一个普通程序员关于钱、技术与自由生活的长期实验。钱不是终点，是选择权；一人公司是选择以后，时间要去的地方。</p>
-        <Note>
-          <p>这一栏走得最慢，也最真实：每一步走到哪、卡在哪，我都照实写。</p>
-        </Note>
-      </header>
+      <Masthead
+        title="自由之路"
+        stamp="行路"
+        lead="一个普通程序员关于钱、技术与自由生活的长期实验。钱不是终点，是选择权；一人公司是选择以后，时间要去的地方。"
+        note={<p>这一栏走得最慢，也最真实：每一步走到哪、卡在哪，我都照实写。</p>}
+      />
       <ol className="life-route" aria-label="整条路">
         {ROUTE.map(r => (
           <li key={r.name} className={r.now ? 'is-now' : undefined} aria-current={r.now ? 'step' : undefined}>

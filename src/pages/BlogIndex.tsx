@@ -1,6 +1,6 @@
 import React, { useRef } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { ArrowRight, Lock, PenLine, Search } from 'lucide-react'
+import { Lock, PenLine, Search } from 'lucide-react'
 import { Page } from '../components/ui'
 import { publishedPosts, type BlogEntry } from '../features/blog/catalog'
 import { blogCloudApi, useBlogOwner, type BlogCloudApi } from '../features/blog/cloud'
@@ -16,7 +16,7 @@ export default function BlogIndex({ entries = publishedPosts(), cloudApi = blogC
   const [search, setSearch] = useSearchParams()
   const auth = useBlogOwner(cloudApi)
   const navigate = useNavigate()
-  // 换新设备时的隐藏入口：1.5 秒内连点 5 下「LIVE / JOURNAL」进入口令页
+  // 换新设备时的隐藏入口：1.5 秒内连点 5 下「手记」进入口令页
   const taps = useRef<number[]>([])
   function tapEyebrow() {
     const now = Date.now()
@@ -37,14 +37,12 @@ export default function BlogIndex({ entries = publishedPosts(), cloudApi = blogC
   }
 
   return <Page className="blog-index">
-    <header className="blog-hero">
-      <p className="blog-eyebrow" onClick={tapEyebrow}>LIVE / JOURNAL</p>
-      <div className="blog-hero__layout">
-        <div>
-          <h1>把思考写下来，<br /><em>把日子过明白。</em></h1>
-          <p className="blog-hero__intro">关于投资的耐心、AI 的实践，和通往自由生活的每一步。</p>
-        </div>
-        <div className="blog-hero__aside"><span>慢一点，走得更远。</span><span className="blog-hero__rule" /></div>
+    <header className="wen-masthead blog-masthead">
+      <div>
+        <p className="blog-masthead__eyebrow wen-hand" onClick={tapEyebrow}>手记</p>
+        <h1>把思考写下来，<br /><em>把日子过明白。</em><span className="wen-stamp" aria-hidden="true">手记</span></h1>
+        <p className="wen-masthead__lead">关于投资的耐心、AI 的实践，和通往自由生活的每一步。</p>
+        <p className="blog-masthead__slow wen-hand">慢一点，走得更远。</p>
       </div>
     </header>
 
@@ -52,10 +50,9 @@ export default function BlogIndex({ entries = publishedPosts(), cloudApi = blogC
       : auth.ownerDevice && <div className="blog-owner"><Link to="/blog/write#unlock" className="blog-owner__unlock"><Lock size={14} aria-hidden="true" /> 解锁编辑</Link></div>}
 
     {posts.length === 0 && loading ? <p className="blog-loading" role="status">文章加载中…</p> : posts.length === 0 ? <section className="blog-empty" aria-label="博客文章">
-      <p className="blog-eyebrow">COMING SOON</p>
-      <h2>新的文章正在整理中</h2>
-      <p>在下一篇文章发布前，可以先读完整的投资方法，或看看正在实践的 AI 项目。</p>
-      <div className="blog-empty__links"><Link to="/first-book">读我的书 <ArrowRight size={18} /></Link><Link to="/ai">探索 AI 实验室 <ArrowRight size={18} /></Link></div>
+      <p className="wen-hand blog-empty__hand">新的文章还在写。</p>
+      <p>在下一篇文章发布前，可以先读书，或看看正在实践的 AI 项目。</p>
+      <div className="blog-empty__links"><Link to="/first-book">读我的书</Link><Link to="/ai">看看 AI 实验室</Link></div>
     </section> : <>
       <div className="blog-filterbar">
         <div className="blog-categories" role="group" aria-label="按栏目筛选">
@@ -69,15 +66,18 @@ export default function BlogIndex({ entries = publishedPosts(), cloudApi = blogC
         <div className="blog-results__heading"><span>文章 / {String(filtered.length).padStart(2, '0')}</span><span>按发布日期排序</span></div>
         <div className="blog-articles">
           {filtered.map((post, index) => <article key={post.slug} className={`blog-card${index === 0 ? ' blog-card--lead' : ''}`}>
-            <div className="blog-card__meta"><span>{post.category}</span><time dateTime={post.publishedAt}>{dateLabel(post.publishedAt)}</time>{post.visibility === 'private' && <em className="blog-private-badge"><Lock size={12} aria-hidden="true" /> 私密</em>}{auth.owner && post.source === 'cloud' && <Link to={`/blog/${post.slug}/edit`} className="blog-card__edit" aria-label={`编辑「${post.title}」`}><PenLine size={13} aria-hidden="true" /> 编辑</Link>}</div>
-            <Link to={`/blog/${post.slug}`} className="blog-card__link"><h2>{post.title}</h2><ArrowRight aria-hidden="true" size={24} /></Link>
-            <p>{post.summary}</p>
-            {post.tags.length > 0 && <div className="blog-card__tags">{post.tags.map(tag => <span key={tag}>#{tag}</span>)}</div>}
+            <time className="blog-card__date" dateTime={post.publishedAt}>{dateLabel(post.publishedAt)}</time>
+            <div className="blog-card__body">
+              <div className="blog-card__meta">{post.visibility === 'private' && <em className="blog-private-badge"><Lock size={12} aria-hidden="true" /> 私密</em>}{auth.owner && post.source === 'cloud' && <Link to={`/blog/${post.slug}/edit`} className="blog-card__edit" aria-label={`编辑「${post.title}」`}><PenLine size={13} aria-hidden="true" /> 编辑</Link>}</div>
+              <Link to={`/blog/${post.slug}`} className="blog-card__link"><h2>{post.title}</h2></Link>
+              <p>{post.summary}</p>
+              {post.tags.length > 0 && <div className="blog-card__tags">{post.tags.map(tag => <span key={tag}>#{tag}</span>)}</div>}
+            </div>
           </article>)}
         </div>
       </section>}
     </>}
 
-    <aside className="blog-endnote"><span>继续阅读</span><p>一套慢下来也能向前的投资方法。</p><Link to="/first-book">走进《正念投资》 <ArrowRight size={18} aria-hidden="true" /></Link></aside>
+    <aside className="blog-endnote"><span>继续阅读</span><p>一套慢下来也能向前的投资方法。</p><Link to="/first-book">走进《正念投资》 →</Link></aside>
   </Page>
 }

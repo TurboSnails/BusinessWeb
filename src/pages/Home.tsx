@@ -1,9 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import {
-  ArrowRight, BookMarked, Building2, Calculator, ChartLine, Flower2, Grid3x3, ListChecks, Network, Search, Thermometer,
-  type LucideIcon,
-} from 'lucide-react'
+import { ArrowRight, Search } from 'lucide-react'
 import { WORKBENCH_TOOLS, findSearchablePage, type SearchablePage } from '../data/siteMap'
 import { readRecent } from '../features/recent-pages/store'
 import { summarizeLocalRecords } from '../features/workbench/localRecords'
@@ -30,19 +27,6 @@ import { loadDataJson } from '../utils/dataJson'
 
 const SHORTCUT = paletteShortcut()
 
-const TOOL_ICONS: Record<string, LucideIcon> = {
-  '/invest/strategy': ChartLine,
-  '/candidates': ListChecks,
-  '/research-notes': Building2,
-  '/valuation': Calculator,
-  '/dcf': ChartLine,
-  '/grid-trading': Grid3x3,
-  '/watch': Thermometer,
-  '/knowledge': Network,
-  '/explore': Flower2,
-  '/first-book': BookMarked,
-}
-
 const COLUMNS = [
   { to: '/invest', title: '投资', desc: '规则、观察盘、分析筛选、候选池与工具。普通人用规则代替盯盘。' },
   { to: '/ai', title: 'AI实验室', desc: '把书里的框架做成小产品，边学边做。' },
@@ -66,12 +50,13 @@ const mmdd = (iso: string): string => `${Number(iso.slice(5, 7))} 月 ${Number(i
 function MonthRules(): JSX.Element {
   const rows = useMonthTodo()
   return (
-    <section className="home-block home-rules" aria-labelledby="home-rules-title">
+    <section className="home-rules wen-lead" aria-labelledby="home-rules-title">
       <h2 id="home-rules-title" className="home-h2">这个月，规则这样说</h2>
       <p className="home-aside">我自己选用的四条规则，每个月照读数做一次，其余时间不看盘。</p>
       <ol className="home-rules__list">
         {rows.map(row => (
           <li key={row.rule} className="home-rule">
+            <span className="home-rule__no" aria-hidden="true">{['一', '二', '三', '四', '五'][rows.indexOf(row)]}</span>
             <span className="home-rule__name">{ruleName(row.rule)}</span>
             <span className="home-rule__todo">{row.todo}</span>
           </li>
@@ -200,6 +185,7 @@ export default function Home(): JSX.Element {
 
   return (
     <Page className="home">
+      {/* 1. 信笺头 */}
       <header className="home-letter">
         <p className="home-letter__date">{cnDate(now)} · {termLabel(solarTerm(now))}</p>
         <div className="home-letter__body">
@@ -220,12 +206,9 @@ export default function Home(): JSX.Element {
             <kbd className="home-jump__kbd">{SHORTCUT.keys}</kbd>
           </button>
         </div>
-        <a className="home-letter__continue" href="#home-rules-title">
-          看本月规则
-          <span aria-hidden="true">↓</span>
-        </a>
       </header>
 
+      {/* 2. 我的计划、今日待办 */}
       {hasPlan && (
         <section className="home-block home-plan" aria-label="我的计划">
           <PlanSummaryCard snapshot={planSnap} today={today} />
@@ -234,11 +217,16 @@ export default function Home(): JSX.Element {
 
       <TodayStrip />
 
+      {/* 3. 版框：这个月，规则这样说 */}
+      <MonthRules />
+
+      {/* 4. 两栏：研究 + 路上所写 */}
       <div className="home-journal">
-        <MonthRules />
         <RecentStudies />
+        <RecentPosts />
       </div>
 
+      {/* 5. 最近访问、我的记录 */}
       {(recent.length > 0 || records.length > 0) && (
         <div className="home-personal">
           {recent.length > 0 && (
@@ -278,32 +266,36 @@ export default function Home(): JSX.Element {
         </div>
       )}
 
-      <section className="home-block" aria-labelledby="home-tools-title">
-        <h2 id="home-tools-title" className="home-block__title">常用工具</h2>
-        <ul className="home-tools">
-          {WORKBENCH_TOOLS.map(tool => {
-            const Icon = TOOL_ICONS[tool.path] ?? ArrowRight
-            return (
-              <li key={tool.path}>
-                <Link to={tool.path} className="home-tool">
-                  <span className="home-tool__icon" aria-hidden="true"><Icon size={18} /></span>
-                  <span className="home-tool__text">
-                    <span className="home-tool__label">{tool.label}</span>
-                    <span className="home-tool__desc">{tool.desc}</span>
-                  </span>
-                </Link>
-              </li>
-            )
-          })}
+      {/* 6. 常用工具 */}
+      <section className="home-block home-tools-section" aria-labelledby="home-tools-title">
+        <h2 id="home-tools-title" className="wen-h"><span className="wen-h__aside">常用工具</span></h2>
+        <ul className="home-tools wen-toc wen-toc--2">
+          {WORKBENCH_TOOLS.map(tool => (
+            <li key={tool.path}>
+              <Link to={tool.path} className="wen-toc__row home-tool-row">
+                <span className="wen-toc__title">{tool.label}</span>
+                <span className="wen-toc__desc">{tool.desc}</span>
+                <span className="wen-toc__arrow" aria-hidden="true">→</span>
+              </Link>
+            </li>
+          ))}
         </ul>
       </section>
       <nav className="home-tools__more" aria-label="最新评级复盘">
-        <Link to={RATING_REVIEW_HREF} className="home-review-link">
+        <Link to={RATING_REVIEW_HREF} className="home-more">
           看最新评级复盘<ArrowRight size={14} aria-hidden="true" />
         </Link>
       </nav>
 
+      {/* 7. 书 */}
       <section className="home-book-band" aria-labelledby="home-book-title">
+        <Link to="/first-book" className="home-book" aria-hidden="true" tabIndex={-1}>
+          <span className="home-book__cover">
+            <span className="home-book__brand">Live</span>
+            <span className="home-book__title">正念投资</span>
+            <span className="home-book__note">不盯盘 · 不预测</span>
+          </span>
+        </Link>
         <div className="home-book-band__copy">
           <p className="home-book-band__kicker">我写的一本书</p>
           <h2 id="home-book-title">《正念投资》</h2>
@@ -315,34 +307,25 @@ export default function Home(): JSX.Element {
             <Link to="/invest/start" className="home-contents">不懂投资？从这里开始<ArrowRight size={16} aria-hidden="true" /></Link>
           </div>
         </div>
-        <Link to="/first-book" className="home-book" aria-hidden="true" tabIndex={-1}>
-          <span className="home-book__cover">
-            <span className="home-book__brand">Live</span>
-            <span className="home-book__title">正念投资</span>
-            <span className="home-book__note">不盯盘 · 不预测</span>
-          </span>
-        </Link>
       </section>
 
-      <div className="home-closing">
-        <RecentPosts />
+      {/* 8. 三个栏目 */}
+      <section className="home-columns" aria-labelledby="home-columns-title">
+        <h2 id="home-columns-title" className="wen-h">三个栏目</h2>
+        <div className="home-columns__grid">
+          {COLUMNS.map(c => (
+            <Link key={c.to} to={c.to} className="home-column">
+              <span className="home-column__heading">
+                <span className="home-column__title">{c.title}</span>
+                <ArrowRight size={20} aria-hidden="true" />
+              </span>
+              <span className="home-column__desc">{c.desc}</span>
+            </Link>
+          ))}
+        </div>
+      </section>
 
-        <section className="home-columns" aria-labelledby="home-columns-title">
-          <h2 id="home-columns-title" className="home-h2">三个栏目</h2>
-          <div className="home-columns__grid">
-            {COLUMNS.map(c => (
-              <Link key={c.to} to={c.to} className="home-column">
-                <span className="home-column__heading">
-                  <span className="home-column__title">{c.title}</span>
-                  <ArrowRight size={20} aria-hidden="true" />
-                </span>
-                <span className="home-column__desc">{c.desc}</span>
-              </Link>
-            ))}
-          </div>
-        </section>
-      </div>
-
+      {/* 9. 落款 */}
       <Signature>{mmdd(today)}</Signature>
     </Page>
   )
