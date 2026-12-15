@@ -31,7 +31,7 @@ describe('InvestHub', () => {
     const five = ['我的组合', '今天做什么', '研究一家公司', '候选与决策', '估值与工具']
     const titles = screen.getAllByRole('heading', { level: 2 }).map(h => h.textContent)
     expect(titles.filter(t => five.some(f => t?.includes(f)))).toHaveLength(5)
-    expect([...container.querySelectorAll('.wen-h__no')].map(s => s.textContent)).toEqual(['一、', '二、', '三、', '四、', '五、'])
+    expect([...container.querySelectorAll('.ss-h__no')].map(s => s.textContent)).toEqual(['一', '二', '三', '四', '五'])
     // 每组有锚点，子页面面包屑的组名链接到这里
     for (const id of ['portfolio', 'today', 'research', 'candidates', 'tools']) expect(container.querySelector(`#invest-${id}`), id).toBeTruthy()
   })
@@ -39,20 +39,24 @@ describe('InvestHub', () => {
   it('今天做什么：综合策略条目下挂一行页签，盘面细节收起并注明先别开', () => {
     const { container } = wrap(<InvestHub />)
     const today = container.querySelector('#invest-today') as HTMLElement
-    const tabs = within(today).getByRole('list', { name: '综合策略的页签' })
-    expect(within(tabs).getAllByRole('link').map(a => a.textContent)).toEqual(['观察盘', '宏观攻守', '市场雷达', '宏观温度', '预测市场', '全球行情', '宏观大师'])
+    // 综合策略主入口卡片内的页签链接
+    const strategyCard = within(today).getByRole('link', { name: /综合策略/ }).closest('.ss-entry')! as HTMLElement
+    const tabLinks = [...strategyCard.querySelectorAll('.ss-entry__tabs a')]
+    expect(tabLinks.map(a => a.textContent)).toEqual(['观察盘', '宏观攻守', '市场雷达', '宏观温度', '预测市场', '全球行情', '宏观大师'])
     const fold = today.querySelector('details')!
     expect(fold.open).toBe(false)
     expect(fold.querySelector('summary')?.textContent).toMatch(/盘面细节.*先别开/)
     expect(hrefs(within(fold).getAllByRole('link'))).toEqual(['/daily-analysis', '/sector-rotation', '/limit-up-analysis'])
-    expect(within(today).getByRole('list', { name: 'Train 策略的页签' })).toBeTruthy()
+    // Train 也有页签
+    const trainCard = within(today).getByRole('link', { name: /Train/ }).closest('.ss-entry')! as HTMLElement
+    expect([...trainCard.querySelectorAll('.ss-entry__tabs a')].map(a => a.textContent)).toEqual(['长历史回测'])
   })
 
   it('研究一家公司的条目显示短说明', () => {
     const { container } = wrap(<InvestHub />)
     const research = container.querySelector('#invest-research') as HTMLElement
-    const card = within(research).getByRole('link', { name: /产业格局/ })
-    expect(card.textContent).toContain('行业结构、龙头与格局')
+    const entry = within(research).getByRole('link', { name: /产业格局/ }).closest('.ss-entry')! as HTMLElement
+    expect(entry.textContent).toContain('行业结构、龙头与格局')
   })
 
   it('候选与决策显示本机候选数量', () => {
@@ -66,26 +70,28 @@ describe('InvestHub', () => {
       const main = within(pool).getByRole('link', { name: /我的候选池/ })
       expect(main.getAttribute('href')).toBe('/candidates')
       expect(main.textContent).toContain('2 家')
-      // TocRow 的 /candidates + SubTabs 的 research/radar/earnings
+      // 标题链接 + 页签链接：/candidates, research, radar, earnings
       expect(hrefs(within(pool).getAllByRole('link'))).toEqual(['/candidates', '/candidates?tab=research', '/radar', '/earnings'])
     } finally {
       localStorage.removeItem('rn-candidates')
     }
   })
 
-  it('估值与工具：公司估值、指数估值、ETF 选品各一行条目，模式页签挂在条目下', () => {
+  it('估值与工具：公司估值、指数估值、ETF 选品各一条目，模式页签挂在条目下', () => {
     const { container } = wrap(<InvestHub />)
     const tools = container.querySelector('#invest-tools') as HTMLElement
     const g = INVEST_GROUPS.find(x => x.id === 'tools')!
     // 主目录的非 minor 条目标题（minor 在折叠里）
-    const mainToc = tools.querySelector(':scope > .wen-toc')!
-    const titles = [...mainToc.querySelectorAll(':scope > li > .wen-toc__row > .wen-toc__title')].map(t => t.textContent)
+    const grid = tools.querySelector(':scope > .ss-grid')!
+    const titles = [...grid.querySelectorAll(':scope > li .ss-entry__title')].map(t => t.textContent)
     expect(titles).toEqual(topLevelLinks(g).filter(l => !l.minor).map(entryLabel))
-    // 页签行不含组长（组长已是 TocRow）
-    expect(within(within(tools).getByRole('list', { name: '公司估值的页签' })).getAllByRole('link').map(a => a.textContent)).toEqual(['估值工作台', '综合估值'])
-    expect(within(within(tools).getByRole('list', { name: '指数估值的页签' })).getAllByRole('link').map(a => a.textContent)).toEqual(['伯格预期', '指数全景'])
-    const etf = within(tools).getByRole('list', { name: 'ETF 选品的页签' })
-    expect(within(etf).getAllByRole('link').map(a => a.textContent)).toEqual(g.links.filter(l => l.tabOf === '/invest/etf').map(tabLabel))
+    // 页签行不含组长（组长已是 EntryCard 标题）
+    const dcfCard = within(tools).getByRole('link', { name: /公司估值/ }).closest('.ss-entry')! as HTMLElement
+    expect([...dcfCard.querySelectorAll('.ss-entry__tabs a')].map(a => a.textContent)).toEqual(['估值工作台', '综合估值'])
+    const idxCard = within(tools).getByRole('link', { name: /指数估值/ }).closest('.ss-entry')! as HTMLElement
+    expect([...idxCard.querySelectorAll('.ss-entry__tabs a')].map(a => a.textContent)).toEqual(['伯格预期', '指数全景'])
+    const etfCard = within(tools).getByRole('link', { name: /ETF 选品/ }).closest('.ss-entry')! as HTMLElement
+    expect([...etfCard.querySelectorAll('.ss-entry__tabs a')].map(a => a.textContent)).toEqual(g.links.filter(l => l.tabOf === '/invest/etf').map(tabLabel))
   })
 
   it('我的组合：我的计划是主入口，策略和复盘在列表里', () => {
@@ -94,13 +100,13 @@ describe('InvestHub', () => {
     expect(hrefs(within(portfolio).getAllByRole('link'))).toEqual(['/invest/my-plan', '/invest/my-rules', '/invest/review', '/investment-plan-2026', '/money-freedom'])
   })
 
-  it('已舍弃组默认折叠，展开后为目录行样式，放在页面最后', () => {
+  it('已舍弃组默认折叠，展开后为胶囊样式，放在页面最后', () => {
     const { container } = wrap(<InvestHub />)
     const fold = container.querySelector('#invest-archived') as HTMLDetailsElement
     expect(fold.tagName).toBe('DETAILS')
     expect(fold.open).toBe(false)
-    expect(fold.querySelector('summary')?.textContent).toBe('已舍弃')
-    expect(fold.querySelectorAll('.wen-toc__row')).toHaveLength(4)
+    expect(fold.querySelector('summary')?.textContent).toContain('已舍弃')
+    expect(fold.querySelectorAll('.ss-chip')).toHaveLength(4)
   })
 
   it('顶部有书条：先读书', () => {

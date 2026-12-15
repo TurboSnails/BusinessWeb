@@ -39,7 +39,8 @@ describe('Home', () => {
     expect(screen.getByRole('heading', { level: 1, name: /好。$|夜深了。/ })).toBeTruthy()
     expect(screen.getByText(/\d+ 月 \d+ 日 · 星期. · /)).toBeTruthy()
     expect(screen.getByRole('button', { name: /搜索全站/ })).toBeTruthy()
-    const tools = within(screen.getByRole('region', { name: '常用工具' })).getAllByRole('link')
+    const toolRegion = within(screen.getByRole('region', { name: '常用工具' }))
+    const tools = toolRegion.getAllByRole('link').filter(a => WORKBENCH_TOOLS.some(t => t.path === a.getAttribute('href')))
     expect(tools.map(a => a.getAttribute('href'))).toEqual(WORKBENCH_TOOLS.map(t => t.path))
   })
 

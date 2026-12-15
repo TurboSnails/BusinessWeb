@@ -24,7 +24,7 @@ describe('/invest/start 的入口', () => {
 
   it('投资页版框有「第一次来？从这里开始 →」', () => {
     render(<MemoryRouter><InvestHub /></MemoryRouter>)
-    expect(screen.getByRole('link', { name: '第一次来？从这里开始 →' }).getAttribute('href')).toBe('/invest/start')
+    expect(screen.getByRole('link', { name: '第一次来？从这里开始' }).getAttribute('href')).toBe('/invest/start')
   })
 
   it('进 ⌘K 搜索（开始 / 新手 / 入门 / 定投都能找到），但不进 INVEST_GROUPS 与导航', () => {

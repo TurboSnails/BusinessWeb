@@ -26,20 +26,12 @@
 .kb-offline-icon { width: 66px; height: 66px; display: grid; place-items: center; margin: 0 auto 24px; background: #57794c0d; border: 1px solid #57794c1a; border-radius: 50%; color: var(--accent, #42694f); }
 .kb-offline h2 { font-family: var(--font-serif, serif); font-size: 26px; font-weight: 600; margin: 12px 0; }
 .kb-offline > p { font-size: 13px; line-height: 1.9; color: var(--text-secondary, #6e7b70); }
-/* —— 解锁页（版框样式） —— */
-.kb-unlock-box { max-width: 560px; margin: clamp(3rem, 10vh, 6rem) auto; text-align: center; }
-.kb-unlock-head { display: flex; align-items: center; justify-content: center; gap: 16px; }
-.kb-unlock-head h1 { font-family: var(--font-serif, serif); font-size: clamp(1.75rem, 4vw, 2.25rem); font-weight: 600; margin: 0; }
-.kb-unlock-box > p { color: var(--text-secondary); font-size: 0.9375rem; line-height: 1.8; margin: 12px 0 0; }
-.kb-unlock-form { display: flex; flex-direction: column; gap: 12px; max-width: 380px; margin: 24px auto 0; text-align: left; }
-.kb-unlock-form label { font-size: 0.8125rem; color: var(--text-secondary); }
-.kb-unlock-form input { padding: 12px; border: 1px solid var(--border-subtle); border-radius: 2px; background: var(--bg-card, #fff); color: inherit; font: inherit; }
-.kb-unlock-form input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
-.kb-unlock-form button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 20px; border: 1px solid var(--accent-ink); border-radius: 2px; background: var(--accent-ink); color: var(--bg-card); font: inherit; cursor: pointer; }
-.kb-unlock-form button:hover:not(:disabled) { filter: brightness(1.1); }
-.kb-unlock-form button:disabled { opacity: 0.5; cursor: default; }
-.kb-unlock-switch { display: inline-flex; align-items: center; min-height: 44px; margin-top: 12px; padding: 8px 16px; border: 1px solid var(--accent-ink); border-radius: 2px; background: none; color: var(--accent-ink); font: inherit; font-size: 0.875rem; cursor: pointer; }
-.kb-unlock-switch:hover { color: var(--accent-ink); border-color: var(--accent); }
+/* 解锁页：.kb-page button 基样式优先级高于 .ss-btn，这里补回 */
+.kb-page .ss-unlock button.ss-btn { background: var(--pine); color: var(--pine-ink); border-color: var(--pine); border-radius: 12px; min-height: 46px; padding: 0 24px; font-size: .97rem; font-weight: 600; width: 100%; margin-top: 12px }
+.kb-page .ss-unlock button.ss-btn:hover:not(:disabled) { background: #243A2E; border-color: #243A2E }
+.kb-page .ss-unlock button.ss-btn--ghost { background: rgba(255,253,248,.88); border-color: var(--border-subtle); color: var(--text-primary) }
+.kb-page .ss-unlock button.ss-btn--ghost:hover:not(:disabled) { border-color: var(--accent); background: rgba(255,253,248,.88) }
+.kb-page .ss-unlock button.ss-btn--sm { width: auto; min-height: 40px; padding: 0 18px; font-size: .9rem; margin-top: 16px }
 .kb-command { display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 18px; width: fit-content; margin: 26px auto; padding: 14px 20px; border-radius: 8px; background: var(--bg-secondary, #f4f5ef); border: 1px solid var(--border-subtle, #dfe6dc); }
 .kb-command code { font-size: 14px; }
 .kb-command span { font-size: 10px; color: var(--text-secondary, #6e7b70); }

@@ -21,7 +21,7 @@ describe('BlogIndex', () => {
     renderAt()
     expect(screen.getByRole('link', { name: /投资规则/ }).getAttribute('href')).toBe('/blog/invest')
     expect(screen.getByText('慢慢投资')).toBeTruthy()
-    expect(screen.getByText(/2026.*10.*13/)).toBeTruthy()
+    expect(screen.getByText('13')).toBeTruthy()
   })
   it('restores combined search and category filters from the URL, and can reset no-match state', () => {
     renderAt('/blog?category=AI&q=不存在')
@@ -87,7 +87,7 @@ describe('BlogIndex', () => {
   })
   it('tapping the eyebrow five times quickly opens the unlock page on a new device', async () => {
     renderAt('/blog', entries)
-    const eyebrow = screen.getAllByText('手记').find(el => el.getAttribute('aria-hidden') !== 'true')!
+    const eyebrow = screen.getAllByText('手记').find(el => el.closest('[aria-hidden="true"]') === null)!
     for (let i = 0; i < 4; i++) fireEvent.click(eyebrow)
     expect(screen.getByTestId('where').textContent).toBe('/blog')
     fireEvent.click(eyebrow)

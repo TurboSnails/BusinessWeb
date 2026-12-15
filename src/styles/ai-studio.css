@@ -1,190 +1,10 @@
-/* AI 实验室页（/ai）改版样式。只用 index.css 已有变量。 */
-
-/* ── 页内目录：一行小字锚点链接 ── */
-.ai-toc-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 16px;
-  padding: 10px 0;
-  font-size: 0.8125rem;
-}
-
-.ai-toc-nav a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 4px 2px;
-  color: var(--accent-ink);
-  text-decoration: none;
-}
-
-.ai-toc-nav a:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-/* ── 作品版框内目录 ── */
-.ai-works .wen-toc__row {
-  min-height: 52px;
-}
-
-/* ── 推荐方向：三列固定版式 ── */
-.ai-dir-row {
-  display: grid;
-  grid-template-columns: 13em 1fr auto;
-  align-items: baseline;
-  gap: 8px 16px;
-  min-height: 48px;
-  padding: 10px 0;
-  border-bottom: 1px dotted var(--system-gray3);
-  color: var(--text-primary);
-  text-decoration: none;
-  transition: color var(--dur-1) ease;
-}
-
-.ai-dir-row:hover .ai-dir-row__name {
-  color: var(--accent-ink);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.ai-dir-row:hover .wen-toc__arrow {
-  transform: translateX(3px);
-}
-
-.ai-dir-row__name {
-  font-family: var(--font-serif);
-  font-size: 1.0625rem;
-  font-weight: 600;
-  line-height: 1.5;
-  transition: color var(--dur-1) ease;
-}
-
-.ai-dir-row__desc {
-  color: var(--text-secondary);
-  font-size: 0.875rem;
-  line-height: 1.6;
-}
-
-.ai-dir-row__info {
-  display: flex;
-  flex-wrap: nowrap;
-  align-items: center;
-  gap: 8px;
-  white-space: nowrap;
-  font-size: 0.8125rem;
-  justify-self: end;
-}
-
-.ai-dir-row__status-stamp {
-  display: inline-flex;
-  align-items: center;
-  padding: 1px 6px;
-  border: 1px solid var(--seal);
-  border-radius: 2px;
-  color: var(--seal);
-  font-family: var(--font-hand);
-  font-size: 0.75rem;
-  line-height: 1.6;
-}
-
-.ai-dir-row__status {
-  color: var(--text-tertiary);
-}
-
-.ai-dir-row__stars {
-  color: var(--warm-ink);
-  letter-spacing: 1px;
-}
-
-.ai-dir-row__time {
-  color: var(--text-tertiary);
-  font-variant-numeric: tabular-nums;
-}
-
-/* ── Skills 与工具 ── */
-.ai-skill {
-  padding-bottom: 24px;
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-.ai-skill + .ai-skill {
-  padding-top: 24px;
-  border-bottom: none;
-}
-
-.ai-skill h3 {
-  margin: 0 0 4px;
-  font-family: var(--font-serif);
-  font-size: 1.125rem;
-  font-weight: 600;
-}
-
-.ai-skill__focus {
-  margin: 0 0 8px;
-  color: var(--text-secondary);
-  font-size: 0.875rem;
-}
-
-.ai-skill__desc {
-  margin: 0 0 12px;
-  max-width: 60ch;
-  line-height: 1.8;
-}
-
-.ai-skill__actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 16px;
-}
-
-.ai-skill__download {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  padding: 8px 16px;
-  border: 1px solid var(--accent-ink);
-  border-radius: 2px;
-  color: var(--accent-ink);
-  font-weight: 600;
-  font-size: 0.9375rem;
-  text-decoration: none;
-  transition: background var(--dur-1) ease, color var(--dur-1) ease;
-}
-
-.ai-skill__download:hover {
-  background: var(--accent-ink);
-  color: var(--bg-card);
-}
-
-.ai-skill__link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 4px 0;
-  color: var(--accent-ink);
-  text-decoration: none;
-  font-size: 0.9375rem;
-}
-
-.ai-skill__link:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
+/* AI 实验室页（/ai）山水册页版样式。
+   只放 shanshui.css 里没有的补充规则。 */
 
 /* ── 商业原理 ── */
-.ai-principle__statement {
-  max-width: 60ch;
-  margin: 0 0 8px;
-  font-size: 1.125rem;
-  line-height: 1.9;
-}
-
 .ai-principle__north {
-  max-width: 60ch;
-  margin: 0 0 4px;
+  max-width: 40em;
+  margin: 16px 0 4px;
   line-height: 1.8;
 }
 
@@ -297,13 +117,11 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  counter-reset: ai-loop-counter;
 }
 
 .ai-loop li {
   display: flex;
   gap: 8px;
-  counter-increment: ai-loop-counter;
 }
 
 .ai-loop strong {
@@ -316,49 +134,75 @@
   color: var(--text-secondary);
 }
 
-/* ── 试问 AI：去卡片框 ── */
+/* ── 试问 AI：横幅卡片风格（登录态也保持，提问态才展开） ── */
 .ai-ask .ask-lab__card {
-  border: none;
-  border-radius: 0;
-  background: transparent;
-  padding: 0;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  padding: 20px 24px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  box-shadow: 0 1px 0 rgba(58, 58, 52, 0.03), 0 12px 28px -20px rgba(58, 58, 52, 0.28);
   max-width: none;
 }
 
-/* 登录按钮：方角，主按钮墨绿底，次按钮墨绿描边 */
+.ai-ask .ask-lab__head:empty {
+  display: none;
+}
+
+.ai-ask .ask-lab__head {
+  width: 100%;
+}
+
+.ai-ask .ask-lab__intro {
+  flex: 1 1 0;
+  min-width: 14em;
+}
+
+.ai-ask .ask-lab__actions--login {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.ai-ask .ask-lab__form {
+  width: 100%;
+}
+
 .ai-ask .tool-btn {
-  border-radius: 2px;
+  border-radius: 99px;
 }
 
 .ai-ask .tool-btn--primary {
-  background: var(--accent-ink);
-  border-color: var(--accent-ink);
-  color: var(--bg-card);
+  background: var(--pine);
+  border-color: var(--pine);
+  color: var(--pine-ink);
 }
 
 .ai-ask .tool-btn:not(.tool-btn--primary) {
-  border: 1px solid var(--accent-ink);
-  color: var(--accent-ink);
-  background: none;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  background: rgba(255, 253, 248, 0.88);
 }
 
 .ai-ask .ask-lab__form textarea {
-  border-radius: 2px;
+  border-radius: 12px;
 }
 
 .ai-ask .ask-lab__answer-card {
-  border-radius: 2px;
+  border-radius: 12px;
+  width: 100%;
 }
 
-/* ── 实验规则 ── */
-.ai-rules {
-  max-width: 60ch;
-  font-family: var(--font-hand);
-  color: var(--warm-ink);
-  line-height: 1.9;
+.ai-ask .ask-lab__error {
+  width: 100%;
 }
 
-/* ── 学习计划：一行目录条目 ── */
+/* ── Fold 里的说明文字 ── */
+.ss-note--fold {
+  margin: 0 0 12px;
+}
 
 /* ── 响应式 ── */
 @media (max-width: 900px) {
@@ -378,28 +222,24 @@
   }
 }
 
-@media (max-width: 767px) {
-  .ai-toc-nav {
-    gap: 2px 12px;
+@media (max-width: 639px) {
+  .ai-ask .ask-lab__card {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
-  .ai-dir-row {
-    grid-template-columns: 1fr;
-    gap: 2px;
+  .ai-ask .ask-lab__actions--login {
+    margin-left: 0;
+    display: flex;
+    gap: 8px;
   }
 
-  .ai-dir-row__info {
-    flex-wrap: wrap;
-    justify-self: start;
+  /* 覆盖 ask-lab.css 在手机上强制换行的规则，保持按钮并排 */
+  .ai-ask .ask-lab__actions--login .tool-btn {
+    flex: 0 1 auto;
   }
 
   .ai-limits {
     grid-template-columns: minmax(0, 6em) minmax(0, 1fr);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ai-dir-row:hover .wen-toc__arrow {
-    transform: none;
   }
 }

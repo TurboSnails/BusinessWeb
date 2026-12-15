@@ -5,7 +5,7 @@ import { reloadOnce } from './components/ErrorBoundary'
 import './index.css'
 import './styles/shell.css'
 import './styles/ui.css'
-import './styles/literati.css'
+import './styles/shanshui.css'
 
 // Vite 预加载 chunk 失败（通常是部署后旧文件被删）：刷新一次拿新版本
 window.addEventListener('vite:preloadError', (e) => {

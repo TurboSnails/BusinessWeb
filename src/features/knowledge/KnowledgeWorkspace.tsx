@@ -9,6 +9,7 @@ import KnowledgeGarden from './KnowledgeGarden'
 import { cachedKnowledgeApi } from './cache'
 import './knowledge.css'
 import { Page } from '../../components/ui'
+import { InkScene } from '../../components/ui/InkScene'
 
 const FOLDERS = [
   ['00-Inbox', '收集箱'], ['01-Investment', '投资研究'], ['02-AI', 'AI 与模型'],
@@ -218,11 +219,20 @@ export default function KnowledgeWorkspace(props: { api?: KnowledgeApi; initialT
     finally { setBusy(false) }
   }
   if (probing) return null
-  if (!unlocked) return <Page className="kb-page"><section className="wen-lead kb-unlock-box">
-    <div className="kb-unlock-head"><h1>解锁知识图谱</h1><span className="wen-stamp" aria-hidden="true">藏书</span></div>
-    <p>输入访问码，打开笔记与蒲公英网络。</p>
-    <form onSubmit={e => void unlock(e)} className="kb-unlock-form"><label htmlFor="knowledge-token">资料库访问码</label><input id="knowledge-token" type="password" autoComplete="off" value={token} onChange={e => setToken(e.target.value)} required /><button type="submit" disabled={busy}>{busy ? '正在连接…' : '解锁资料库'}</button></form>
-    {error && <p className="kb-alert" role="alert">{error}</p>}<p className="kb-muted">访问码只保留在当前浏览器会话。原始 Markdown 保存在你的本机。</p>{['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname) && <button className="kb-unlock-switch" onClick={() => { preferCloudOnLocal(false); window.location.reload() }}>切回本地 Vault</button>}
-  </section></Page>
+  if (!unlocked) return <Page className="kb-page"><div className="ss-card ss-unlock">
+    <div className="ss-unlock__scene"><InkScene birds={false} inlineSun /></div>
+    <div className="ss-unlock__body">
+      <h1>知识图谱<span className="ss-stamp" aria-hidden="true">藏书</span></h1>
+      <p>输入访问码，打开笔记与蒲公英网络。</p>
+      <form onSubmit={e => void unlock(e)}>
+        <label htmlFor="knowledge-token">资料库访问码</label>
+        <input id="knowledge-token" type="password" autoComplete="off" value={token} onChange={e => setToken(e.target.value)} required />
+        <button type="submit" className="ss-btn ss-btn--primary" disabled={busy}>{busy ? '正在连接…' : '解锁资料库'}</button>
+      </form>
+      {error && <p className="kb-alert" role="alert">{error}</p>}
+      <small>访问码只保留在当前浏览器会话。原始 Markdown 保存在你的本机。</small>
+      {['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname) && <button className="ss-btn ss-btn--ghost ss-btn--sm" onClick={() => { preferCloudOnLocal(false); window.location.reload() }}>切回本地 Vault</button>}
+    </div>
+  </div></Page>
   return <>{cloud && <div className="kb-cloud-session"><span>私人云端副本 · 只读</span><button onClick={() => { sessionStorage.removeItem(cloudTokenKey); setHasToken(false) }}>锁定资料库</button>{['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname) && <button onClick={() => { preferCloudOnLocal(false); window.location.reload() }}>切回本地 Vault</button>}</div>}<Workspace {...props} /></>
 }

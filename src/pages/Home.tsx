@@ -1,6 +1,9 @@
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Search } from 'lucide-react'
+import {
+  ArrowRight, BookMarked, Building2, Calculator, ChartLine, Flower2, Grid3x3, ListChecks, Network, Search, Thermometer,
+  type LucideIcon,
+} from 'lucide-react'
 import { WORKBENCH_TOOLS, findSearchablePage, type SearchablePage } from '../data/siteMap'
 import { readRecent } from '../features/recent-pages/store'
 import { summarizeLocalRecords } from '../features/workbench/localRecords'
@@ -17,7 +20,7 @@ import { PlanSummaryCard } from '../features/investment-plan/components/PlanSumm
 import { usePlan } from '../features/investment-plan/usePlan'
 import '../styles/home.css'
 import '../styles/investment-plan.css'
-import { Page, Seal, Signature } from '../components/ui'
+import { Page, Signature, InkHero, SectionHead } from '../components/ui'
 import { useMonthTodo } from '../features/investment-plan/components/OwnerRulesCard'
 import { LAB_STUDIES, labSearch, routeOfStudyTab, type LabStudy } from './StrategyLab.data'
 import { publishedPosts } from '../features/blog/catalog'
@@ -27,14 +30,30 @@ import { loadDataJson } from '../utils/dataJson'
 
 const SHORTCUT = paletteShortcut()
 
-const COLUMNS = [
-  { to: '/invest', title: '投资', desc: '规则、观察盘、分析筛选、候选池与工具。普通人用规则代替盯盘。' },
-  { to: '/ai', title: 'AI实验室', desc: '把书里的框架做成小产品，边学边做。' },
-  { to: '/life', title: '自由之路', desc: '从 *** 到目标 400 万；不辞职经营一人公司，在路上修身践行，向着远方的自由生活前行。' },
+const TOOL_ICONS: Record<string, LucideIcon> = {
+  '/invest/strategy': ChartLine,
+  '/candidates': ListChecks,
+  '/research-notes': Building2,
+  '/valuation': Calculator,
+  '/dcf': ChartLine,
+  '/grid-trading': Grid3x3,
+  '/watch': Thermometer,
+  '/knowledge': Network,
+  '/explore': Flower2,
+  '/first-book': BookMarked,
+}
+
+const DOORS: Array<{ to: string; title: string; desc: string; mark: string }> = [
+  { to: '/invest', title: '投资', desc: '规则、观察盘、候选池与工具。普通人用规则代替盯盘。', mark: '守' },
+  { to: '/ai', title: 'AI实验室', desc: '把书里的框架做成小产品，边学边做。', mark: '试' },
+  { to: '/life', title: '自由之路', desc: '从 *** 到目标 400 万；不辞职经营一人公司，向着远方的自由生活前行。', mark: '行' },
+  { to: '/blog', title: '博客', desc: '投资、AI 与自由生活的实践笔记。把思考写下来。', mark: '记' },
 ]
 
 /** 「这个月，规则这样说」只放规则名和要做的事；规则名去掉序号圈 */
 const ruleName = (rule: string): string => rule.replace(/^[①②③④⑤]\s*/, '')
+
+const CN_NO = ['一', '二', '三', '四', '五']
 
 const studyHref = (s: LabStudy): string => `/invest/strategy-lab${labSearch(routeOfStudyTab(s.tab))}#${s.id}`
 
@@ -44,68 +63,92 @@ const RECENT_STUDIES: LabStudy[] = [...(LAB_STUDIES as readonly LabStudy[])]
   .slice(0, 3)
 
 const SEAL_TEXT: Record<LabStudy['status'], string> = { pass: '通过', partial: '部分成立', fail: '不通过', note: '记录' }
+const SEAL_CLASS: Record<LabStudy['status'], string> = { pass: 'ss-seal--pass', partial: 'ss-seal--partial', fail: '', note: '' }
+
+const cnMonth = (iso: string): string => {
+  const m = Number(iso.slice(5, 7))
+  return `${['', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二'][m]}月`
+}
 
 const mmdd = (iso: string): string => `${Number(iso.slice(5, 7))} 月 ${Number(iso.slice(8, 10))} 日`
 
 function MonthRules(): JSX.Element {
   const rows = useMonthTodo()
   return (
-    <section className="home-rules wen-lead" aria-labelledby="home-rules-title">
-      <h2 id="home-rules-title" className="home-h2">这个月，规则这样说</h2>
-      <p className="home-aside">我自己选用的四条规则，每个月照读数做一次，其余时间不看盘。</p>
-      <ol className="home-rules__list">
-        {rows.map(row => (
-          <li key={row.rule} className="home-rule">
-            <span className="home-rule__no" aria-hidden="true">{['一', '二', '三', '四', '五'][rows.indexOf(row)]}</span>
-            <span className="home-rule__name">{ruleName(row.rule)}</span>
-            <span className="home-rule__todo">{row.todo}</span>
-          </li>
-        ))}
+    <section className="ss-focus ss-section ss-focus--home" aria-labelledby="home-rules-title">
+      <div className="ss-focus__head">
+        <h2 id="home-rules-title">这个月，规则这样说</h2>
+        <p>每个月照读数做一次，其余时间不看盘。</p>
+        <Link to="/invest/my-rules" className="ss-focus__more">每条规则的读数和代价 →</Link>
+      </div>
+      <ol className="ss-rules">
+        {rows.map((row, i) => {
+          const isRest = row.todo.startsWith('不用动')
+          return (
+            <li key={row.rule} className={isRest ? 'ss-rule ss-rule--rest' : 'ss-rule'}>
+              <span className="ss-rule__no">{CN_NO[i]}</span>
+              <span className="ss-rule__name">{ruleName(row.rule)}</span>
+              <p className="ss-rule__todo">{row.todo}</p>
+            </li>
+          )
+        })}
       </ol>
-      <Link to="/invest/my-rules" className="home-more">每条规则的读数和代价<ArrowRight size={14} aria-hidden="true" /></Link>
     </section>
   )
 }
 
 function RecentStudies(): JSX.Element {
   return (
-    <section className="home-block" aria-labelledby="home-study-title">
-      <h2 id="home-study-title" className="home-h2">我最近在研究</h2>
-      <p className="home-aside">每条都先写好规则再看结果，不通过的也照实留着。</p>
-      <ul className="home-studies">
+    <section className="ss-section" aria-labelledby="home-study-title">
+      <SectionHead
+        title="我最近在研究"
+        titleId="home-study-title"
+        aside="每条都先写好规则再看结果，不通过的也照实留着。"
+        more={<Link to="/invest/strategy-lab">全部研究 →</Link>}
+      />
+      <ul className="ss-grid ss-grid--3">
         {RECENT_STUDIES.map(s => (
           <li key={s.id}>
-            <Link to={studyHref(s)} className="home-study">
-              <time className="home-study__date" dateTime={s.date}>{mmdd(s.date)}</time>
-              <span className="home-study__title">{s.title}</span>
-              <Seal tone={s.status} className="home-study__seal">{SEAL_TEXT[s.status]}</Seal>
+            <Link to={studyHref(s)} className="ss-card ss-studycard">
+              <span className="ss-studycard__top">
+                <time className="ss-day" dateTime={s.date}>
+                  <b>{String(Number(s.date.slice(8, 10))).padStart(2, '0')}</b>
+                  {cnMonth(s.date)}
+                </time>
+                <span className={`seal ss-seal ${SEAL_CLASS[s.status]}`}>{SEAL_TEXT[s.status]}</span>
+              </span>
+              <span className="ss-study__title">{s.title}</span>
             </Link>
           </li>
         ))}
       </ul>
-      <Link to="/invest/strategy-lab" className="home-more">全部研究<ArrowRight size={14} aria-hidden="true" /></Link>
     </section>
   )
 }
 
 /** 构建时打包的文章（在线文章要登录后在博客页读取，首页不等它） */
-function RecentPosts(): JSX.Element {
+function RecentPosts(): JSX.Element | null {
   const posts = publishedPosts().slice(0, 3)
+  if (posts.length === 0) return null
   return (
-    <section className="home-block" aria-labelledby="home-blog-title">
-      <h2 id="home-blog-title" className="home-h2">写在路上</h2>
-      <p className="home-aside">投资、AI 与自由生活的实践笔记。把思考写下来，把日子过明白。</p>
-      {posts.length > 0 && <ul className="home-posts">
-        {posts.map(p => (
-          <li key={p.slug}>
-            <Link to={`/blog/${p.slug}`} className="home-post">
-              <time className="home-post__date" dateTime={p.publishedAt.slice(0, 10)}>{mmdd(p.publishedAt)}</time>
-              <span className="home-post__title">{p.title}</span>
-            </Link>
-          </li>
+    <section className="ss-section" aria-labelledby="home-blog-title">
+      <SectionHead
+        title="写在路上"
+        more={<Link to="/blog">走进博客 →</Link>}
+      />
+      <div className="ss-card">
+        {posts.map((p, i) => (
+          <Link key={p.slug} to={`/blog/${p.slug}`} className={`ss-post${i === 0 ? ' ss-post--lead' : ''}`}>
+            <time className="ss-day" dateTime={p.publishedAt.slice(0, 10)}>
+              <b>{String(Number(p.publishedAt.slice(8, 10))).padStart(2, '0')}</b>
+              {cnMonth(p.publishedAt)}
+            </time>
+            <span>
+              <h3>{p.title}</h3>
+            </span>
+          </Link>
         ))}
-      </ul>}
-      <Link to="/blog" className="home-more">走进博客<ArrowRight size={14} aria-hidden="true" /></Link>
+      </div>
     </section>
   )
 }
@@ -152,15 +195,14 @@ function TodayStrip(): JSX.Element | null {
     : undefined
   const counts = countAlerts(candidateAlerts(items, tools, localDay(), undefined, undefined, reliability))
   const kinds = (Object.keys(counts) as AlertKind[])
-  // 本机到期复查随时可判；依赖外部摘要的当前命中在覆盖不足时暂停，并不断言没有待办
   const dcfGap = !tools.auto ? '自动 DCF 读取中，进入买入区稍后核对' : !tools.auto.size ? '自动 DCF 暂无可用数据，进入买入区只按本机 DCF 核对' : ''
   const researchGap = refs.status === 'loading' ? '研究条件价依据读取中，相关命中暂停，请到候选池核对'
     : refs.status === 'error' ? '研究条件价依据读取失败，相关命中暂停，请到候选池核对'
     : researchItems.length && !refs.complete ? '研究条件价依据不完整，相关命中暂停，请到候选池核对' : ''
   const coverageGap = [dcfGap, researchGap].filter(Boolean).join('；')
   return (
-    <section className="home-block" aria-labelledby="home-today-title">
-      <h2 id="home-today-title" className="home-block__title">今日待办</h2>
+    <section className="home-today-section" aria-labelledby="home-today-title">
+      <h2 id="home-today-title" className="home-today__heading">今日待办</h2>
       <Link to="/candidates" className="home-today">
         {kinds.length
           ? <span className="home-today__items">{kinds.map(k => <span key={k} className="home-today__item">{ALERT_LABEL[k]} <strong>{counts[k]}</strong></span>)}{coverageGap && <span className="home-today__item">{coverageGap}</span>}</span>
@@ -173,7 +215,6 @@ function TodayStrip(): JSX.Element | null {
 
 export default function Home(): JSX.Element {
   const palette = useCommandPalette()
-  // 首页不预渲染、不水合，首次渲染直接同步读本机数据，避免闪烁
   const [recent] = useState(() => readRecent().map(findSearchablePage).filter((p): p is SearchablePage => p !== null))
   const [records] = useState(() => summarizeLocalRecords())
   const [now] = useState(() => new Date())
@@ -185,147 +226,129 @@ export default function Home(): JSX.Element {
 
   return (
     <Page className="home">
-      {/* 1. 信笺头 */}
-      <header className="home-letter">
-        <p className="home-letter__date">{cnDate(now)} · {termLabel(solarTerm(now))}</p>
-        <div className="home-letter__body">
-          <h1 className="home-letter__hello">{hi.hello}</h1>
-          <p className="home-letter__line">{hi.line}</p>
-          <p className="home-letter__intro">
-            这里是我用规则做投资的笔记本：不盯盘，不预测，研究写在明处，结论好坏都留着。
-            {!hasPlan && (
-              <Link to="/invest/start" className="home-orient__start">
-                第一次来？从这里开始
-                <ArrowRight size={16} aria-hidden="true" />
-              </Link>
-            )}
-          </p>
-          <button type="button" className="home-jump" aria-label="搜索全站" onClick={palette.open}>
-            <Search size={18} aria-hidden="true" />
-            <span className="home-jump__text">想找什么？页面、文章、正文和公司都能搜</span>
-            <kbd className="home-jump__kbd">{SHORTCUT.keys}</kbd>
+      {/* 1. 卷首 */}
+      <InkHero
+        title={<>{hi.hello}</>}
+        date={<>{cnDate(now)} · {termLabel(solarTerm(now))}</>}
+        line={hi.line}
+        intro={<>这里是我用规则做投资的笔记本：研究写在明处，结论好坏都留着。</>}
+        couplet={['不盯盘', '不预测']}
+        stamp="正念投资"
+        acts={<>
+          {!hasPlan && (
+            <Link to="/invest/start" className="ss-btn ss-btn--primary">
+              第一次来？从这里开始 <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          )}
+          <button type="button" className="ss-search" aria-label="搜索全站" onClick={palette.open}>
+            <Search size={16} aria-hidden="true" />
+            <span>想找什么？页面、文章、公司都能搜</span>
+            <kbd>{SHORTCUT.keys}</kbd>
           </button>
-        </div>
-      </header>
+        </>}
+      />
 
-      {/* 2. 我的计划、今日待办 */}
+      {/* 2. 主角：这个月，规则这样说 */}
+      <MonthRules />
+
+      {/* 3. 我的计划、今日待办 */}
       {hasPlan && (
-        <section className="home-block home-plan" aria-label="我的计划">
+        <section className="home-plan ss-section" aria-label="我的计划">
           <PlanSummaryCard snapshot={planSnap} today={today} />
         </section>
       )}
 
       <TodayStrip />
 
-      {/* 3. 版框：这个月，规则这样说 */}
-      <MonthRules />
+      {/* 4. 我最近在研究 */}
+      <RecentStudies />
 
-      {/* 4. 两栏：研究 + 路上所写 */}
-      <div className="home-journal">
-        <RecentStudies />
-        <RecentPosts />
-      </div>
+      {/* 5. 写在路上 */}
+      <RecentPosts />
 
-      {/* 5. 最近访问、我的记录 */}
-      {(recent.length > 0 || records.length > 0) && (
-        <div className="home-personal">
-          {recent.length > 0 && (
-            <section className="home-block" aria-labelledby="home-recent-title">
-              <h2 id="home-recent-title" className="home-block__title">最近访问</h2>
-              <ul className="home-recent">
-                {recent.map(page => (
-                  <li key={page.path}>
-                    <Link to={page.path} className="home-recent__link">{page.label}</Link>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
-
-          {records.length > 0 && (
-            <section className="home-block" aria-labelledby="home-records-title">
-              <h2 id="home-records-title" className="home-block__title">我的记录</h2>
-              <ul className="home-records">
-                {records.map(r => (
-                  <li key={r.kind}>
-                    <Link to={r.path} className="home-record">
-                      <span className="home-record__head">
-                        <span className="home-record__label">{r.label}</span>
-                        <span className="home-record__count">{r.count} 条</span>
-                      </span>
-                      <span className="home-record__latest">
-                        最近：{r.latestName}
-                        {r.latestDate && <> · <time dateTime={r.latestDate}>{r.latestDate}</time></>}
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
-        </div>
+      {/* 6. 最近访问、我的记录 */}
+      {recent.length > 0 && (
+        <section className="ss-section" aria-labelledby="home-recent-title">
+          <h2 id="home-recent-title" className="home-section-label">最近访问</h2>
+          <div className="ss-chips">
+            {recent.map(page => (
+              <Link key={page.path} to={page.path} className="ss-chip">{page.label}</Link>
+            ))}
+          </div>
+        </section>
       )}
 
-      {/* 6. 常用工具 */}
-      <section className="home-block home-tools-section" aria-labelledby="home-tools-title">
-        <h2 id="home-tools-title" className="wen-h"><span className="wen-h__aside">常用工具</span></h2>
-        <ul className="home-tools wen-toc wen-toc--2">
-          {WORKBENCH_TOOLS.map(tool => (
-            <li key={tool.path}>
-              <Link to={tool.path} className="wen-toc__row home-tool-row">
-                <span className="wen-toc__title">{tool.label}</span>
-                <span className="wen-toc__desc">{tool.desc}</span>
-                <span className="wen-toc__arrow" aria-hidden="true">→</span>
-              </Link>
-            </li>
-          ))}
+      {records.length > 0 && (
+        <section className="ss-section" aria-labelledby="home-records-title">
+          <h2 id="home-records-title" className="home-section-label">我的记录</h2>
+          <ul className="ss-grid ss-grid--3">
+            {records.map(r => (
+              <li key={r.kind}>
+                <Link to={r.path} className="ss-card ss-entry home-record-entry">
+                  <span>
+                    <span className="ss-entry__title">{r.label} <span className="ss-entry__count">{r.count} 条</span></span>
+                    <span className="ss-entry__desc">最近：{r.latestName}{r.latestDate && <> · <time dateTime={r.latestDate}>{r.latestDate}</time></>}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {/* 7. 常用工具 */}
+      <section className="ss-section" aria-labelledby="home-tools-title">
+        <SectionHead title="常用工具" titleId="home-tools-title" more={<Link to={RATING_REVIEW_HREF}>看最新评级复盘 →</Link>} />
+        <ul className="ss-grid ss-grid--5 ss-home-tools">
+          {WORKBENCH_TOOLS.map(tool => {
+            const Icon = TOOL_ICONS[tool.path] ?? ArrowRight
+            return (
+              <li key={tool.path}>
+                <div className="ss-entry">
+                  <span className="ss-entry__icon" aria-hidden="true"><Icon size={19} /></span>
+                  <span>
+                    <Link to={tool.path} className="ss-entry__title">{tool.label}</Link>
+                    <span className="ss-entry__desc">{tool.desc}</span>
+                  </span>
+                </div>
+              </li>
+            )
+          })}
         </ul>
       </section>
-      <nav className="home-tools__more" aria-label="最新评级复盘">
-        <Link to={RATING_REVIEW_HREF} className="home-more">
-          看最新评级复盘<ArrowRight size={14} aria-hidden="true" />
-        </Link>
-      </nav>
 
-      {/* 7. 书 */}
-      <section className="home-book-band" aria-labelledby="home-book-title">
-        <Link to="/first-book" className="home-book" aria-hidden="true" tabIndex={-1}>
-          <span className="home-book__cover">
-            <span className="home-book__brand">Live</span>
-            <span className="home-book__title">正念投资</span>
-            <span className="home-book__note">不盯盘 · 不预测</span>
-          </span>
+      {/* 8. 书 */}
+      <section className="ss-book ss-section" aria-labelledby="home-book-title">
+        <Link to="/first-book" className="ss-book__cover" aria-hidden="true" tabIndex={-1}>
+          <span>正念投资</span>
         </Link>
-        <div className="home-book-band__copy">
-          <p className="home-book-band__kicker">我写的一本书</p>
+        <div>
+          <small>我写的一本书</small>
           <h2 id="home-book-title">《正念投资》</h2>
-          <p className="home-book-band__subtitle">不盯盘、不预测的普通人投资方法</p>
-          <p className="home-book-band__why">这个站上的规则、工具和研究，都是从这本书里长出来的。</p>
-          <div className="home-book-band__actions">
-            <Link to="/first-book" className="home-read">开始阅读<ArrowRight size={18} aria-hidden="true" /></Link>
-            <Link to="/first-book/slow-is-fast" className="home-contents">看目录<ArrowRight size={16} aria-hidden="true" /></Link>
-            <Link to="/invest/start" className="home-contents">不懂投资？从这里开始<ArrowRight size={16} aria-hidden="true" /></Link>
+          <p>不盯盘、不预测的普通人投资方法。这个站上的规则、工具和研究，都是从这本书里长出来的。</p>
+          <div className="ss-hero__acts">
+            <Link to="/first-book" className="ss-btn ss-btn--primary">开始阅读 <ArrowRight size={16} aria-hidden="true" /></Link>
+            <Link to="/first-book/slow-is-fast" className="ss-btn ss-btn--ghost">看目录</Link>
+            <Link to="/invest/start" className="ss-btn ss-btn--ghost">不懂投资？从这里开始</Link>
           </div>
         </div>
       </section>
 
-      {/* 8. 三个栏目 */}
-      <section className="home-columns" aria-labelledby="home-columns-title">
-        <h2 id="home-columns-title" className="wen-h">三个栏目</h2>
-        <div className="home-columns__grid">
-          {COLUMNS.map(c => (
-            <Link key={c.to} to={c.to} className="home-column">
-              <span className="home-column__heading">
-                <span className="home-column__title">{c.title}</span>
-                <ArrowRight size={20} aria-hidden="true" />
-              </span>
-              <span className="home-column__desc">{c.desc}</span>
+      {/* 9. 四个去处 */}
+      <section className="ss-section" aria-labelledby="home-doors-title">
+        <SectionHead title="四个去处" titleId="home-doors-title" />
+        <div className="ss-grid">
+          {DOORS.map(d => (
+            <Link key={d.to} to={d.to} className="ss-card ss-door">
+              <h3>{d.title} <ArrowRight size={20} aria-hidden="true" /></h3>
+              <p>{d.desc}</p>
+              <span className="ss-door__mark" aria-hidden="true">{d.mark}</span>
             </Link>
           ))}
         </div>
       </section>
 
-      {/* 9. 落款 */}
+      {/* 10. 落款 */}
       <Signature>{mmdd(today)}</Signature>
     </Page>
   )

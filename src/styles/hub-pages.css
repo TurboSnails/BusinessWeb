@@ -39,26 +39,7 @@
   text-wrap: pretty;
 }
 
-/* .hub-cover 深色封面已移除，改用 .wen-masthead（见 literati.css） */
 
-@media (max-width: 767px) {
-  .lab-hub > .hub-jump-nav {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 2px;
-    padding: 6px 0;
-  }
-  .lab-hub > .hub-jump-nav a {
-    justify-content: center;
-    background: var(--bg-card);
-    font-size: .9375rem;
-  }
-  .lab-hub > .hub-jump-nav + .lab-section {
-    margin-top: 16px;
-    padding-top: 0;
-    border-top: 0;
-  }
-}
 
 .hub-page .hub-card__desc,
 .hub-page .hub-group__hint {
@@ -71,16 +52,6 @@
   color: var(--warm-ink);
 }
 
-/* AI 实验室：保留原内容顺序，用页内目录直达作品与学习计划。 */
-.lab-hub .page-head {
-  margin-bottom: 0;
-}
-
-.lab-hub .page-head .lab-stats {
-  margin-top: 20px;
-  font-size: 0.875rem;
-  font-variant-numeric: tabular-nums;
-}
 
 .hub-jump-nav {
   display: flex;
@@ -109,57 +80,6 @@
   text-decoration-color: currentColor;
 }
 
-.lab-hub .lab-section {
-  margin-top: 40px;
-  padding-top: 32px;
-  border-top: 1px solid var(--hub-rule);
-}
-
-.lab-hub .lab-section > h2 {
-  margin-bottom: 24px;
-  font-size: 1.5rem;
-}
-
-.lab-hub .lab-limits {
-  grid-template-columns: minmax(0, 7em) minmax(0, 1fr);
-  gap: 16px;
-  margin: 0;
-}
-
-.lab-hub .lab-limits dd {
-  min-width: 0;
-  line-height: 1.85;
-}
-
-.lab-hub .lab-card:not(.lab-layer) {
-  gap: 14px;
-  padding: 24px;
-}
-
-.lab-hub .lab-card__title {
-  font-size: 1.25rem;
-  line-height: 1.6;
-}
-
-.lab-hub .lab-card__reason {
-  font-size: 1rem;
-  line-height: 1.85;
-}
-
-.lab-hub .lab-card__cost {
-  margin-top: auto;
-  padding-top: 8px;
-  font-size: 0.875rem;
-}
-
-.lab-hub .lab-stars {
-  color: var(--warm-ink);
-}
-
-.lab-hub .lab-badge--strong,
-.lab-hub .lab-badge--recommend {
-  color: var(--hub-link);
-}
 
 /* 自由之路：按真实阶段呈现路线，路上与远方分组展示，当前阶段同时用标记与文字说明。 */
 .life-hub .life-section {
@@ -434,11 +354,6 @@
   }
 }
 
-@media (max-width: 900px) {
-  .lab-hub .lab-limits {
-    grid-template-columns: minmax(0, 8em) minmax(0, 1fr);
-  }
-}
 
 @media (max-width: 640px) {
   .hub-page .page-head {
@@ -454,40 +369,9 @@
     font-size: 1rem;
   }
 
-  .lab-hub .page-head {
-    margin-bottom: 0;
-  }
-
   .hub-jump-nav {
     gap: 0 24px;
     padding: 8px 0;
-  }
-
-  .lab-hub .lab-section {
-    margin-top: 32px;
-    padding-top: 24px;
-  }
-
-  .lab-hub .lab-section > h2 {
-    font-size: 1.25rem;
-    margin-bottom: 20px;
-  }
-
-  .lab-hub .lab-limits {
-    grid-template-columns: minmax(0, 6em) minmax(0, 1fr);
-    gap: 14px;
-  }
-
-  .lab-hub .lab-card:not(.lab-layer) {
-    padding: 20px;
-  }
-
-  .lab-hub .lab-card__meta {
-    gap: 8px 6px;
-  }
-
-  .lab-hub .lab-card__title {
-    font-size: 1.125rem;
   }
 
   .life-hub .life-stage {
@@ -542,3 +426,6 @@
     transform: none;
   }
 }
+
+/* 自由之路：卷首和下面的路线图之间留出间距 */
+.life-hub .ss-hero { margin-bottom: 28px; }

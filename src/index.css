@@ -29,6 +29,10 @@
   --seal: #B23A2B;
   --seal-ochre: #A86A2C;
   --seal-ink: #6B675C;
+  /* 山水册页：松墨色块、泥金序号 */
+  --pine: #2C4236;
+  --pine-ink: #F4EFE2;
+  --gold: #E0B56A;
   /* 动效：短、往外收，尊重「减少动态效果」 */
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
   --dur-1: 160ms;
