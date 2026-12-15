@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "../../.."))
 R = json.load(open(os.path.join(HERE, "results.json")))
 P = json.load(open(os.path.join(HERE, "replication.json")))
-PREREG = "63d30f09e"
+PREREG = "6a9a7115c"
 
 # ---------- 核对 ----------
 pairs = []
