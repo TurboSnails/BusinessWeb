@@ -10,6 +10,13 @@ export interface SiteUpdate {
 // 使用中文描述结果和使用方式，不从 Git 提交、构建或日常数据刷新自动生成。
 export const SITE_UPDATES: readonly SiteUpdate[] = [
   {
+    id: 'life-ai-video-studio-2026-12-15',
+    date: '2026-12-15',
+    title: '自由之路新增「AI 视频工作室」：全自动视频生产系统的工程蓝图',
+    description: '把 13 页的工程蓝图整理成网页：本地 / 商业 / 混合三种模式，导演、素材、时间轴、质量四个引擎，理解配音字幕与图像视频音乐两组模型选型（本地首选与商业候选并列），自动配乐与混音参数，项目 JSON 协议和时间轴示意，Mac / Intel B60 / NVIDIA 三类硬件的跑法，离线验收、质检和成本示例，M1–M5 里程碑，18 条参考资料都能点开。还只是设计，没有装机实测或出样片；原版 PDF 可下载。',
+    href: '/life/ai-video-studio',
+  },
+  {
     id: 'lab-shibor-rotation-cn-2026-12-14',
     date: '2026-12-14',
     title: '研究中新增「Shibor 看方向成长 / 红利轮动」：视频的十年四倍能复现，拉长看不可靠',

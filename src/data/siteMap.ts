@@ -308,6 +308,7 @@ const EXTRA_PAGES: SearchablePage[] = [
   { path: '/invest/macro-masters?view=holdings', label: '大师持仓', group: '投资 · 今天做什么', desc: '宏观大师页的「大师持仓」页签：12 位投资人（价值组 6 位、宏观组 6 位）的 13F 季度持仓，点开每一位看各自的仓位分布（行业、资产类型、集中度）、完整持仓与季度变化；跨大师汇总；价值组持仓与公司库对接筛出可研究买入名单。每处标持仓真实日（报告期末）、申报日与下一期截止日；持仓只代表报告期末那一天，不是当前仓位，不构成买卖建议' },
   { path: '/invest/start', label: '从这里开始', group: '投资 · 规则', desc: '新手入门：5 分钟自测该不该投、走哪条路线（先打底 / 省心 / 结合 / 研究），了解定投与检查日；答案只存在本机' },
   { path: '/life/one-person-company', label: '我的一人公司', group: '自由之路', desc: 'AI 时代个人公司战略 2027—2029：只学三样东西（导演、商人、老板）、六个探索方向（SaaS、自动化服务、投资工具、自媒体、小众电商、AI 创意）、商机雷达与评分模型、项目分层经营、24 周课程、投资研究生产线、需求挖掘实验 #1、时间分配与三年目标' },
+  { path: '/life/ai-video-studio', label: 'AI 视频工作室', group: '自由之路', desc: 'AI 全自动视频生产系统工程蓝图 V1.0：LOCAL / PRO / HYBRID 三种模式、导演 · 素材 · 时间轴 · 质量四个引擎、理解配音字幕与图像视频音乐的模型选型、自动配乐与混音参数、项目 JSON 协议、Mac / Intel B60 / NVIDIA 硬件、离线验收与质检、M1–M5 里程碑；原版 PDF 可下载。只是设计，还没实测' },
   { path: '/life/human-3', label: 'Human 3.0 人生规划', group: '自由之路', desc: '心智、身体、精神、事业四象限访谈与90天行动计划' },
   { path: '/daily-analysis/legacy', label: '每日分析 · 历史旧版', group: '投资 · 历史旧版', desc: '原有手工复盘、导入导出与云同步', archived: true },
   { path: '/first-book/slow-is-fast', label: '书的目录', group: '投资 · 规则', desc: '《正念投资》目录与章节' },

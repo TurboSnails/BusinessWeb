@@ -1,0 +1,330 @@
+/* AI 视频工作室（/life/ai-video-studio）：沿用一人公司笔记的版式（opc-*），这里只补工程蓝图特有的块。 */
+
+.avs-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.avs-actions .tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.avs-p {
+  max-width: 44em;
+  margin: 12px 0;
+  line-height: 1.85;
+  color: var(--text-primary);
+}
+
+/* 三种模式 / 两套组合：并排卡片 */
+.avs-modes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin: 8px 0 20px;
+}
+
+.avs-mode {
+  padding: 18px 18px 14px;
+  border: 1px solid var(--hub-rule);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+}
+
+.avs-mode h3 {
+  margin: 0 0 6px;
+  font-size: 1.0625rem;
+  color: var(--text-primary);
+}
+
+.avs-mode__id {
+  margin-right: 8px;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.9375rem;
+  letter-spacing: 0.04em;
+  color: var(--accent-warm);
+}
+
+.avs-mode__use {
+  margin: 0 0 8px;
+  font-size: 0.875rem;
+  color: var(--text-tertiary);
+}
+
+.avs-mode p {
+  margin: 0;
+  line-height: 1.75;
+  color: var(--text-secondary);
+}
+
+/* 名称 — 说明 两栏清单 */
+.avs-dl {
+  margin: 8px 0 16px;
+  border-top: 1px solid var(--hub-rule);
+}
+
+.avs-dl > div {
+  display: grid;
+  grid-template-columns: 8.5em 1fr;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--hub-rule);
+}
+
+.avs-dl dt {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.avs-dl dd {
+  margin: 0;
+  line-height: 1.75;
+  color: var(--text-secondary);
+}
+
+/* 端到端流程：编号竖线 */
+.avs-flow {
+  margin: 8px 0 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.avs-flow__step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.6em 1fr;
+  gap: 12px;
+  padding: 0 0 18px;
+}
+
+.avs-flow__step:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: 2.2em;
+  bottom: 4px;
+  left: 1.25em;
+  border-left: 1px dashed var(--hub-rule);
+}
+
+.avs-flow__no {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4em;
+  height: 2.4em;
+  border: 1px solid var(--accent-warm);
+  border-radius: 50%;
+  font-size: 0.8125rem;
+  color: var(--accent-warm);
+}
+
+.avs-flow__step strong {
+  color: var(--text-primary);
+}
+
+.avs-flow__detail {
+  display: block;
+  margin-top: 2px;
+  color: var(--text-secondary);
+}
+
+.avs-flow__parts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.avs-flow__parts li {
+  padding: 8px 10px;
+  border: 1px solid var(--hub-rule);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+}
+
+.avs-flow__parts span {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+/* 表格 */
+.avs-table th[scope='row'] {
+  white-space: nowrap;
+}
+
+.avs-table td,
+.avs-table th {
+  vertical-align: top;
+  line-height: 1.65;
+}
+
+.avs-refs-inline {
+  margin-left: 4px;
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+.avs-refs-inline a {
+  margin-left: 2px;
+  color: var(--hub-link);
+  text-decoration: none;
+}
+
+/* 代码块 */
+.avs-code {
+  margin: 12px 0 16px;
+  padding: 14px 16px;
+  overflow-x: auto;
+  border: 1px solid var(--hub-rule);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+  white-space: pre;
+}
+
+.avs-steps,
+.avs-list {
+  max-width: 44em;
+  margin: 8px 0 16px;
+  padding-left: 1.4em;
+  line-height: 1.85;
+  color: var(--text-primary);
+}
+
+.avs-steps li,
+.avs-list li {
+  margin-bottom: 6px;
+}
+
+/* 时间轴示意 */
+.avs-tl {
+  margin: 8px 0 16px;
+  padding: 14px 16px 10px;
+  border: 1px solid var(--hub-rule);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+}
+
+.avs-tl__svg {
+  display: block;
+  width: 100%;
+  height: 110px;
+}
+
+.avs-tl__blk--0 { fill: #4e7690; }
+.avs-tl__blk--1 { fill: #3b8678; }
+.avs-tl__blk--2 { fill: #9a7440; }
+
+.avs-tl__labels {
+  margin-top: 8px;
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+
+.avs-tl__row {
+  display: grid;
+  grid-template-columns: 3em 1fr;
+  gap: 8px;
+  padding: 2px 0;
+}
+
+.avs-tl__track {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.avs-tl__ticks {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  color: var(--text-tertiary);
+}
+
+.avs-tl figcaption {
+  margin-top: 8px;
+  font-size: 0.875rem;
+  color: var(--text-tertiary);
+}
+
+/* 里程碑 */
+.avs-ms {
+  margin: 8px 0 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.avs-ms__item {
+  display: grid;
+  grid-template-columns: 3em 1fr;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--hub-rule);
+}
+
+.avs-ms__id {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: var(--accent-warm);
+}
+
+.avs-ms__item h3 {
+  margin: 0 0 4px;
+  font-size: 1.0625rem;
+  color: var(--text-primary);
+}
+
+.avs-ms__item p {
+  margin: 0;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.avs-ms__done {
+  margin-top: 4px;
+  color: var(--text-primary);
+}
+
+/* 参考资料 */
+.avs-reflist {
+  margin: 8px 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.avs-reflist li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--hub-rule);
+  color: var(--text-primary);
+  scroll-margin-top: 80px;
+}
+
+.avs-reflist__no {
+  margin-right: 6px;
+  color: var(--text-tertiary);
+}
+
+.avs-reflist a {
+  margin-left: 12px;
+  color: var(--hub-link);
+}
+
+@media (max-width: 640px) {
+  .avs-dl > div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .avs-table th[scope='row'] {
+    white-space: normal;
+  }
+}

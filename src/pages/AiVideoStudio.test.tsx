@@ -1,0 +1,44 @@
+import React from 'react'
+import { render, screen, within } from '@testing-library/react'
+import { MemoryRouter } from 'react-router-dom'
+import { describe, expect, it } from 'vitest'
+import AiVideoStudio from './AiVideoStudio'
+import { MILESTONES, MODELS_A, MODELS_B, MODES, REFERENCES } from '../data/aiVideoStudio'
+
+function renderPage(): void {
+  render(<MemoryRouter><AiVideoStudio /></MemoryRouter>)
+}
+
+describe('自由之路 · AI 视频工作室', () => {
+  it('标明只是设计方案，给出原版 PDF 下载与返回入口', () => {
+    renderPage()
+    expect(screen.getByRole('heading', { level: 1, name: 'AI 视频工作室' })).toBeTruthy()
+    expect(document.body.textContent).toContain('还没有在任何设备上安装')
+    const pdf = screen.getByRole('link', { name: /下载原版 PDF/ })
+    expect(pdf.getAttribute('href')).toBe('/downloads/AI_Video_Studio_Local_and_Pro.pdf')
+    expect(screen.getByRole('link', { name: /自由之路/ }).getAttribute('href')).toBe('/life')
+    expect(screen.getByTestId('avs-core').textContent).toContain('不把全部工作交给一个视频模型')
+  })
+
+  it('三种模式、两张选型表、五个里程碑完整列出', () => {
+    renderPage()
+    expect(within(screen.getByTestId('avs-modes')).getAllByRole('article')).toHaveLength(MODES.length)
+    expect(within(screen.getByTestId('avs-models-a')).getAllByRole('row')).toHaveLength(MODELS_A.length + 1)
+    expect(within(screen.getByTestId('avs-models-b')).getAllByRole('row')).toHaveLength(MODELS_B.length + 1)
+    expect(within(screen.getByTestId('avs-milestones')).getAllByRole('listitem')).toHaveLength(MILESTONES.length)
+    expect(MILESTONES.map(m => m.id)).toEqual(['M1', 'M2', 'M3', 'M4', 'M5'])
+  })
+
+  it('18 条参考资料全是外链，选型表里的引用编号都能跳到对应条目', () => {
+    renderPage()
+    expect(REFERENCES.map(r => r.no)).toEqual(Array.from({ length: 18 }, (_, i) => i + 1))
+    const links = within(screen.getByTestId('avs-refs')).getAllByRole('link')
+    expect(links).toHaveLength(REFERENCES.reduce((n, r) => n + r.urls.length, 0))
+    for (const a of links) {
+      expect(a.getAttribute('href')).toMatch(/^https:\/\//)
+      expect(a.getAttribute('rel')).toContain('noopener')
+    }
+    const cited = new Set([...MODELS_A, ...MODELS_B].flatMap(r => r.refs))
+    for (const n of cited) expect(document.getElementById(`avs-ref-${n}`)).toBeTruthy()
+  })
+})

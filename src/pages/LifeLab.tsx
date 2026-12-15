@@ -154,6 +154,15 @@ export default function LifeLab(): JSX.Element {
           </ol>
         </section>
       ))}
+      <section className="life-section" aria-labelledby="life-tools-title">
+        <div className="life-section__head">
+          <h2 id="life-tools-title">一人公司的生产工具</h2>
+          <p className="life-section__desc">AI 视频工作室：从一篇文档自动做出完整视频，本地优先、商业模型补充。现在是工程蓝图，还没装机实测。</p>
+        </div>
+        <p className="life-actions">
+          <Link className="tool-btn" to="/life/ai-video-studio">打开 AI 视频工作室蓝图</Link>
+        </p>
+      </section>
       <section className="life-section" aria-labelledby="life-planning-title">
         <div className="life-section__head">
           <h2 id="life-planning-title">人生规划</h2>
