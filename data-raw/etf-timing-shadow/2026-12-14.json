@@ -1,24 +1,24 @@
 {
  "asOf": "2026-12-14",
- "generatedAt": "2026-12-15T06:07:24.144Z",
+ "generatedAt": "2026-12-15T08:27:57.073Z",
  "universeVersion": "2026-11-15",
  "timing": {
   "hs300Bull": false,
   "cybBull": false
  },
  "summary": {
-  "n": 18,
-  "hsHolding": 12,
-  "cybHolding": 12,
-  "missing": 58
+  "n": 24,
+  "hsHolding": 14,
+  "cybHolding": 14,
+  "missing": 52
  },
  "sources": {
   "benchmarks": {
    "159915": "tencent",
-   "510300": "tencent",
+   "510300": "em",
    "510880": "tencent"
   },
-  "tencent": 18,
+  "tencent": 24,
   "em": 0,
   "adjust": {
    "benchmarks": {
@@ -26,8 +26,8 @@
     "510300": "tr",
     "510880": "tr"
    },
-   "tr": 3,
-   "qfq": 15
+   "tr": 4,
+   "qfq": 20
   }
  },
  "items": [
@@ -462,84 +462,204 @@
      "side": "buy"
     }
    }
+  },
+  {
+   "code": "159865",
+   "name": "养殖ETF国泰",
+   "close": 0.552,
+   "date": "2026-12-14",
+   "src": "tencent",
+   "adjust": "qfq",
+   "hs": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-08-19",
+     "side": "sell"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-08-19",
+     "side": "sell"
+    }
+   }
+  },
+  {
+   "code": "159869",
+   "name": "游戏ETF华夏",
+   "close": 0.94,
+   "date": "2026-12-14",
+   "src": "tencent",
+   "adjust": "qfq",
+   "hs": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-07",
+     "side": "sell"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-07",
+     "side": "sell"
+    }
+   }
+  },
+  {
+   "code": "159870",
+   "name": "化工ETF鹏华",
+   "close": 0.661,
+   "date": "2026-12-14",
+   "src": "tencent",
+   "adjust": "qfq",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   }
+  },
+  {
+   "code": "159883",
+   "name": "医疗器械ETF永赢",
+   "close": 0.438,
+   "date": "2026-12-14",
+   "src": "tencent",
+   "adjust": "qfq",
+   "hs": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-10-14",
+     "side": "sell"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-10-14",
+     "side": "sell"
+    }
+   }
+  },
+  {
+   "code": "159892",
+   "name": "恒生医药ETF华夏",
+   "close": 0.746,
+   "date": "2026-12-14",
+   "src": "tencent",
+   "adjust": "qfq",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   }
+  },
+  {
+   "code": "159901",
+   "name": "深证100ETF易方达",
+   "close": 2.715,
+   "date": "2026-12-14",
+   "src": "tencent",
+   "adjust": "tr",
+   "hs": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-09-28",
+     "side": "sell"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-09-28",
+     "side": "sell"
+    }
+   }
   }
  ],
  "missing": [
   {
-   "code": "159865",
-   "error": "time budget exceeded"
-  },
-  {
-   "code": "159869",
-   "error": "time budget exceeded"
-  },
-  {
-   "code": "159870",
-   "error": "time budget exceeded"
-  },
-  {
-   "code": "159883",
-   "error": "time budget exceeded"
-  },
-  {
-   "code": "159892",
-   "error": "time budget exceeded"
-  },
-  {
-   "code": "159901",
-   "error": "time budget exceeded"
-  },
-  {
    "code": "159928",
-   "error": "time budget exceeded"
+   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
   },
   {
    "code": "159939",
-   "error": "time budget exceeded"
+   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
   },
   {
    "code": "159967",
-   "error": "time budget exceeded"
+   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
   },
   {
    "code": "159992",
-   "error": "time budget exceeded"
+   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
   },
   {
    "code": "161716",
-   "error": "time budget exceeded"
+   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
   },
   {
    "code": "512010",
-   "error": "time budget exceeded"
+   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
   },
   {
    "code": "512070",
-   "error": "time budget exceeded"
+   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
   },
   {
    "code": "512170",
-   "error": "time budget exceeded"
+   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
   },
   {
    "code": "512200",
-   "error": "time budget exceeded"
+   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
   },
   {
    "code": "512400",
-   "error": "time budget exceeded"
+   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
   },
   {
    "code": "512480",
-   "error": "time budget exceeded"
+   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
   },
   {
    "code": "512660",
-   "error": "time budget exceeded"
+   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
   },
   {
    "code": "512670",
-   "error": "time budget exceeded"
+   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
   },
   {
    "code": "512690",

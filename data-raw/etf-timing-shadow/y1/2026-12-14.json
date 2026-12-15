@@ -18,6 +18,11 @@
    "at": "2026-12-15T06:07:24.145Z",
    "runAsOf": "2026-12-14",
    "added": 18
+  },
+  {
+   "at": "2026-12-15T08:27:57.075Z",
+   "runAsOf": "2026-12-14",
+   "added": 6
   }
  ],
  "items": [
@@ -459,15 +464,153 @@
    "name": "软件ETF嘉实",
    "src": "tencent",
    "run": 0
+  },
+  {
+   "code": "159865",
+   "prevDate": "2026-12-11",
+   "prevClose": 0.545,
+   "open": 0.545,
+   "close": 0.552,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": false,
+    "signal": null,
+    "r": 1
+   },
+   "hold": 1.0128440367,
+   "name": "养殖ETF国泰",
+   "src": "tencent",
+   "run": 1
+  },
+  {
+   "code": "159869",
+   "prevDate": "2026-12-11",
+   "prevClose": 0.933,
+   "open": 0.947,
+   "close": 0.94,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": false,
+    "signal": null,
+    "r": 1
+   },
+   "hold": 1.0075026795,
+   "name": "游戏ETF华夏",
+   "src": "tencent",
+   "run": 1
+  },
+  {
+   "code": "159870",
+   "prevDate": "2026-12-11",
+   "prevClose": 0.652,
+   "open": 0.653,
+   "close": 0.661,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 1.013803681
+   },
+   "hold": 1.013803681,
+   "name": "化工ETF鹏华",
+   "src": "tencent",
+   "run": 1
+  },
+  {
+   "code": "159883",
+   "prevDate": "2026-12-11",
+   "prevClose": 0.437,
+   "open": 0.437,
+   "close": 0.438,
+   "y1": {
+    "heldPrev": true,
+    "held": true,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1.0022883295
+   },
+   "l": {
+    "held": false,
+    "signal": null,
+    "r": 1
+   },
+   "hold": 1.0022883295,
+   "name": "医疗器械ETF永赢",
+   "src": "tencent",
+   "run": 1
+  },
+  {
+   "code": "159892",
+   "prevDate": "2026-12-11",
+   "prevClose": 0.739,
+   "open": 0.743,
+   "close": 0.746,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 1.0094722598
+   },
+   "hold": 1.0094722598,
+   "name": "恒生医药ETF华夏",
+   "src": "tencent",
+   "run": 1
+  },
+  {
+   "code": "159901",
+   "prevDate": "2026-12-11",
+   "prevClose": 2.701,
+   "open": 2.709,
+   "close": 2.715,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": false,
+    "signal": null,
+    "r": 1
+   },
+   "hold": 1.0051832655,
+   "name": "深证100ETF易方达",
+   "src": "tencent",
+   "run": 1
   }
  ],
  "missing": [
-  "159865",
-  "159869",
-  "159870",
-  "159883",
-  "159892",
-  "159901",
   "159928",
   "159939",
   "159967",
@@ -522,7 +665,7 @@
   "588800"
  ],
  "lCheck": {
-  "compared": 18,
+  "compared": 24,
   "mismatched": [],
   "snapshot": true
  },
