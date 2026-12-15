@@ -1,14 +1,16 @@
 {
-  "auditDate": "2026-11-30",
-  "normalizedAt": "2026-11-30T22:40:34.223590+00:00",
+  "auditDate": "2026-12-15",
+  "normalizedAt": "2026-12-15T22:31:02.627730+00:00",
   "mcpInfoSuccess": 0,
   "mcpInfoErrors": 0,
-  "quoteSymbols": 1878,
-  "companyRecordsCovered": 1555,
-  "companyRecordsRequested": 1555,
+  "quoteSymbols": 1882,
+  "companyRecordsCovered": 1560,
+  "companyRecordsRequested": 1560,
   "macroUpdatedFields": {
     "us": [
       "curve",
+      "hy",
+      "dd",
       "tenYear",
       "dxy",
       "gold",
@@ -16,14 +18,12 @@
       "wti"
     ],
     "cn": [],
-    "hk": [
-      "hkd"
-    ]
+    "hk": []
   },
   "futureUpdated": 625,
   "solidListingsUpdated": 68,
   "solidReviewFinancialAbstractsUpdated": 0,
-  "lynchPeUpdated": 1555,
+  "lynchPeUpdated": 1551,
   "unresolvedMcpSymbols": [],
   "rejected": [
     {
