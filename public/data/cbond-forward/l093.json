@@ -4,21 +4,21 @@
     {
       "id": "eastmoney-datacenter",
       "url": "https://datacenter-web.eastmoney.com/api/data",
-      "fetchedAt": "2026-12-15T11:21:12.647Z"
+      "fetchedAt": "2026-12-15T19:46:10.671Z"
     },
     {
       "id": "eastmoney-push2his-kline",
       "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get",
-      "fetchedAt": "2026-12-15T11:21:12.647Z"
+      "fetchedAt": "2026-12-15T19:46:10.671Z"
     },
     {
       "id": "csindex-000832",
       "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf",
-      "fetchedAt": "2026-12-15T11:21:12.647Z"
+      "fetchedAt": "2026-12-15T19:46:10.671Z"
     }
   ],
   "asOf": "2026-12-15",
-  "generatedAt": "2026-12-15T11:21:12.647Z",
+  "generatedAt": "2026-12-15T19:46:10.671Z",
   "frequency": "daily",
   "expectedLagDays": 3,
   "calendar": "cn",
@@ -817,6 +817,10 @@
     [
       "2026-12-14",
       430.65
+    ],
+    [
+      "2026-12-15",
+      428.22
     ]
   ],
   "ended": [],
@@ -983,8 +987,8 @@
       "rankClose": 84.794,
       "premium": 2.1649930556,
       "score": 86.959,
-      "last": 89.3,
-      "ret": 0.059312,
+      "last": 88.844,
+      "ret": 0.053903,
       "ended": null
     },
     {
@@ -993,8 +997,8 @@
       "rankClose": 109.1,
       "premium": 6.6475698663,
       "score": 115.7476,
-      "last": 110.611,
-      "ret": 0.014929,
+      "last": 110.1,
+      "ret": 0.01024,
       "ended": null
     },
     {
@@ -1003,8 +1007,8 @@
       "rankClose": 112.595,
       "premium": 7.2650591716,
       "score": 119.8601,
-      "last": 112.597,
-      "ret": 0.000124,
+      "last": 112.602,
+      "ret": 0.000169,
       "ended": null
     },
     {
@@ -1013,8 +1017,8 @@
       "rankClose": 80.905,
       "premium": 39.6251198466,
       "score": 120.5301,
-      "last": 78.184,
-      "ret": -0.007943,
+      "last": 77.677,
+      "ret": -0.014376,
       "ended": null
     },
     {
@@ -1023,8 +1027,8 @@
       "rankClose": 119.176,
       "premium": 2.6918429907,
       "score": 121.8678,
-      "last": 119.009,
-      "ret": -0.002264,
+      "last": 118.574,
+      "ret": -0.005911,
       "ended": null
     },
     {
@@ -1033,8 +1037,8 @@
       "rankClose": 93.083,
       "premium": 29.9912219451,
       "score": 123.0742,
-      "last": 90.89,
-      "ret": -0.012988,
+      "last": 90.017,
+      "ret": -0.022468,
       "ended": null
     },
     {
@@ -1043,8 +1047,8 @@
       "rankClose": 122.947,
       "premium": 0.7181824,
       "score": 123.6652,
-      "last": 123.673,
-      "ret": -0.001219,
+      "last": 123.232,
+      "ret": -0.004781,
       "ended": null
     },
     {
@@ -1053,8 +1057,8 @@
       "rankClose": 113.731,
       "premium": 10.4859578804,
       "score": 124.217,
-      "last": 112.697,
-      "ret": -0.005085,
+      "last": 111.694,
+      "ret": -0.01394,
       "ended": null
     },
     {
@@ -1063,8 +1067,8 @@
       "rankClose": 110.916,
       "premium": 13.8058057793,
       "score": 124.7218,
-      "last": 111.3,
-      "ret": 0.005057,
+      "last": 110.2,
+      "ret": -0.004876,
       "ended": null
     },
     {
@@ -1073,8 +1077,8 @@
       "rankClose": 111.13,
       "premium": 14.1397708333,
       "score": 125.2698,
-      "last": 110.851,
-      "ret": -0.000397,
+      "last": 110.845,
+      "ret": -0.000451,
       "ended": null
     },
     {
@@ -1083,8 +1087,8 @@
       "rankClose": 111.268,
       "premium": 14.393505618,
       "score": 125.6615,
-      "last": 111.131,
-      "ret": -0.001545,
+      "last": 111.094,
+      "ret": -0.001878,
       "ended": null
     },
     {
@@ -1093,8 +1097,8 @@
       "rankClose": 103.923,
       "premium": 24.3364464286,
       "score": 128.2594,
-      "last": 98.113,
-      "ret": -0.039614,
+      "last": 96.89,
+      "ret": -0.051586,
       "ended": null
     },
     {
@@ -1103,8 +1107,8 @@
       "rankClose": 122.431,
       "premium": 6.447410498,
       "score": 128.8784,
-      "last": 124.593,
-      "ret": 0.012597,
+      "last": 125.119,
+      "ret": 0.016872,
       "ended": null
     },
     {
@@ -1113,8 +1117,8 @@
       "rankClose": 129.6,
       "premium": -0.2219354839,
       "score": 129.3781,
-      "last": 133.92,
-      "ret": 0.009955,
+      "last": 136.685,
+      "ret": 0.030807,
       "ended": null
     },
     {
@@ -1123,8 +1127,8 @@
       "rankClose": 108.949,
       "premium": 24.4312263158,
       "score": 133.3802,
-      "last": 101.423,
-      "ret": -0.055573,
+      "last": 99.2,
+      "ret": -0.076273,
       "ended": null
     },
     {
@@ -1133,8 +1137,8 @@
       "rankClose": 112.937,
       "premium": 20.7896507812,
       "score": 133.7267,
-      "last": 110.5,
-      "ret": -0.015239,
+      "last": 110.415,
+      "ret": -0.015997,
       "ended": null
     },
     {
@@ -1143,8 +1147,8 @@
       "rankClose": 116.298,
       "premium": 17.6106185102,
       "score": 133.9086,
-      "last": 114.523,
-      "ret": -0.006067,
+      "last": 113.811,
+      "ret": -0.012246,
       "ended": null
     },
     {
@@ -1153,8 +1157,8 @@
       "rankClose": 125.774,
       "premium": 8.8949654482,
       "score": 134.669,
-      "last": 125.62,
-      "ret": 0.008874,
+      "last": 125.156,
+      "ret": 0.005148,
       "ended": null
     },
     {
@@ -1173,8 +1177,8 @@
       "rankClose": 110.865,
       "premium": 26.4851546392,
       "score": 137.3502,
-      "last": 110.543,
-      "ret": -0.000289,
+      "last": 110.134,
+      "ret": -0.003988,
       "ended": null
     }
   ],
@@ -1183,38 +1187,38 @@
     {
       "rankDate": "2026-11-30",
       "execDate": "2026-12-01",
-      "until": "2026-12-14",
+      "until": "2026-12-15",
       "closed": false,
       "picks": 20,
       "turnover": 1,
       "stuck": [],
-      "strategyReturn": -0.002374,
-      "holdReturn": -0.013944
+      "strategyReturn": -0.006086,
+      "holdReturn": -0.019508
     }
   ],
   "summary": {
     "from": "2026-12-01",
-    "through": "2026-12-14",
-    "days": 9,
+    "through": "2026-12-15",
+    "days": 10,
     "months": 1,
     "strategy": {
       "from": "2026-12-01",
-      "through": "2026-12-14",
-      "days": 9,
-      "annual": -0.06459,
+      "through": "2026-12-15",
+      "days": 10,
+      "annual": -0.14724,
       "maxDrawdown": -0.010903,
       "sharpe": null,
-      "total": -0.002374,
+      "total": -0.006086,
       "months": 1
     },
     "hold": {
       "from": "2026-12-01",
-      "through": "2026-12-14",
-      "days": 9,
-      "annual": -0.326007,
-      "maxDrawdown": -0.022398,
+      "through": "2026-12-15",
+      "days": 10,
+      "annual": -0.401892,
+      "maxDrawdown": -0.024289,
       "sharpe": null,
-      "total": -0.013944,
+      "total": -0.019508,
       "months": 1
     },
     "closedPeriods": 0
@@ -1223,8 +1227,8 @@
     "O1": true,
     "O2": true,
     "O3": false,
-    "excess": 0.261417,
-    "ddDiff": 0.011495,
+    "excess": 0.254652,
+    "ddDiff": 0.013387,
     "sharpeDiff": null
   },
   "decision": null,
@@ -1278,6 +1282,11 @@
       "2026-12-14",
       0.99613,
       0.986056
+    ],
+    [
+      "2026-12-15",
+      0.992423,
+      0.980492
     ]
   ]
 }
