@@ -1,14 +1,14 @@
 {
  "ths_code": "20:560950",
- "fetched_at": "2026-12-03T02:06:55+08:00",
+ "fetched_at": "2026-12-15T20:09:34+08:00",
  "periods": [
   {
    "start_day": "2026-11-27",
-   "end_day": "2026-12-02",
-   "period_rise": 11.02,
-   "period_change": 0.116,
-   "main_amount_in": 0,
-   "duration": 4,
+   "end_day": "2026-12-14",
+   "period_rise": 10.16,
+   "period_change": 0.107,
+   "main_amount_in": 407352,
+   "duration": 12,
    "has_step_signal": false,
    "step_signal_count": 0,
    "step_signal_dates": [],
@@ -77,10 +77,8 @@
    "main_amount_in": -1238243,
    "duration": 30,
    "has_step_signal": true,
-   "step_signal_count": 4,
+   "step_signal_count": 2,
    "step_signal_dates": [
-    "2025-12-29",
-    "2025-12-31",
     "2026-01-15",
     "2026-01-29"
    ],

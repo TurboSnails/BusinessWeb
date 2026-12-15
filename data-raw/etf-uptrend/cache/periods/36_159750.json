@@ -1,0 +1,101 @@
+{
+ "ths_code": "36:159750",
+ "fetched_at": "2026-12-15T20:08:23+08:00",
+ "periods": [
+  {
+   "start_day": "2026-11-27",
+   "end_day": "2026-12-14",
+   "period_rise": 5.38,
+   "period_change": 0.035,
+   "main_amount_in": 35951694,
+   "duration": 12,
+   "has_step_signal": true,
+   "step_signal_count": 2,
+   "step_signal_dates": [
+    "2026-12-02",
+    "2026-12-03"
+   ],
+   "up_down_flag": null
+  },
+  {
+   "start_day": "2026-11-02",
+   "end_day": "2026-11-10",
+   "period_rise": 8.45,
+   "period_change": 0.06,
+   "main_amount_in": -9119464,
+   "duration": 7,
+   "has_step_signal": false,
+   "step_signal_count": 0,
+   "step_signal_dates": [],
+   "up_down_flag": null
+  },
+  {
+   "start_day": "2026-07-27",
+   "end_day": "2026-08-05",
+   "period_rise": 7.14,
+   "period_change": 0.061,
+   "main_amount_in": -3589343,
+   "duration": 8,
+   "has_step_signal": false,
+   "step_signal_count": 0,
+   "step_signal_dates": [],
+   "up_down_flag": null
+  },
+  {
+   "start_day": "2026-06-29",
+   "end_day": "2026-07-16",
+   "period_rise": 15.0,
+   "period_change": 0.117,
+   "main_amount_in": 7514278,
+   "duration": 14,
+   "has_step_signal": true,
+   "step_signal_count": 2,
+   "step_signal_dates": [
+    "2026-07-13",
+    "2026-07-14"
+   ],
+   "up_down_flag": null
+  },
+  {
+   "start_day": "2026-04-07",
+   "end_day": "2026-04-21",
+   "period_rise": 7.0,
+   "period_change": 0.062,
+   "main_amount_in": 199535,
+   "duration": 11,
+   "has_step_signal": true,
+   "step_signal_count": 2,
+   "step_signal_dates": [
+    "2026-04-13",
+    "2026-04-14"
+   ],
+   "up_down_flag": null
+  },
+  {
+   "start_day": "2026-03-06",
+   "end_day": "2026-03-18",
+   "period_rise": 8.11,
+   "period_change": 0.071,
+   "main_amount_in": 3156956,
+   "duration": 9,
+   "has_step_signal": false,
+   "step_signal_count": 0,
+   "step_signal_dates": [],
+   "up_down_flag": null
+  },
+  {
+   "start_day": "2026-01-05",
+   "end_day": "2026-01-16",
+   "period_rise": 5.9,
+   "period_change": 0.06,
+   "main_amount_in": 11131543,
+   "duration": 10,
+   "has_step_signal": true,
+   "step_signal_count": 1,
+   "step_signal_dates": [
+    "2026-01-16"
+   ],
+   "up_down_flag": null
+  }
+ ]
+}
