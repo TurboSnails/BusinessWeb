@@ -1,0 +1,1866 @@
+{
+ "version": 1,
+ "rule": "Y1",
+ "asOf": "2026-12-15",
+ "prevDate": "2026-12-14",
+ "baseline": false,
+ "start": "2026-11-30",
+ "forwardFrom": "2026-12-01",
+ "cost": 0.001,
+ "timing": {
+  "cybBull": false,
+  "cybRatioBull": false,
+  "hsBull": false
+ },
+ "generatedAt": "2026-12-15T10:18:48.071Z",
+ "runs": [
+  {
+   "at": "2026-12-15T10:18:48.071Z",
+   "runAsOf": "2026-12-15",
+   "added": 76
+  }
+ ],
+ "items": [
+  {
+   "code": "159206",
+   "prevDate": "2026-12-14",
+   "prevClose": 1.075,
+   "open": 1.063,
+   "close": 1.079,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 1.0037209302
+   },
+   "hold": 1.0037209302,
+   "name": "卫星ETF永赢",
+   "src": "tencent",
+   "run": 0
+  },
+  {
+   "code": "159326",
+   "prevDate": "2026-12-14",
+   "prevClose": 1.378,
+   "open": 1.375,
+   "close": 1.369,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 0.9934687954
+   },
+   "hold": 0.9934687954,
+   "name": "电网设备ETF华夏",
+   "src": "tencent",
+   "run": 0
+  },
+  {
+   "code": "159509",
+   "prevDate": "2026-12-14",
+   "prevClose": 2.619,
+   "open": 2.577,
+   "close": 2.588,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": false,
+    "signal": null,
+    "r": 1
+   },
+   "hold": 0.9881634212,
+   "name": "纳指科技ETF景顺",
+   "src": "tencent",
+   "run": 0
+  },
+  {
+   "code": "159518",
+   "prevDate": "2026-12-14",
+   "prevClose": 1.085,
+   "open": 1.069,
+   "close": 1.067,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": false,
+    "signal": null,
+    "r": 1
+   },
+   "hold": 0.9834101382,
+   "name": "标普油气ETF嘉实",
+   "src": "tencent",
+   "run": 0
+  },
+  {
+   "code": "159529",
+   "prevDate": "2026-12-14",
+   "prevClose": 1.317,
+   "open": 1.308,
+   "close": 1.315,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": false,
+    "signal": null,
+    "r": 1
+   },
+   "hold": 0.9984813971,
+   "name": "标普消费ETF景顺",
+   "src": "tencent",
+   "run": 0
+  },
+  {
+   "code": "159566",
+   "prevDate": "2026-12-14",
+   "prevClose": 1.313,
+   "open": 1.303,
+   "close": 1.312,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 0.9992383854
+   },
+   "hold": 0.9992383854,
+   "name": "储能电池ETF易方达",
+   "src": "tencent",
+   "run": 0
+  },
+  {
+   "code": "159611",
+   "prevDate": "2026-12-14",
+   "prevClose": 1.035,
+   "open": 1.036,
+   "close": 1.032,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": false,
+    "signal": null,
+    "r": 1
+   },
+   "hold": 0.9971014493,
+   "name": "电力ETF广发",
+   "src": "tencent",
+   "run": 0
+  },
+  {
+   "code": "159636",
+   "prevDate": "2026-12-14",
+   "prevClose": 0.421,
+   "open": 0.416,
+   "close": 0.417,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 0.9904988124
+   },
+   "hold": 0.9904988124,
+   "name": "港股通科技30ETF工银",
+   "src": "em",
+   "run": 0
+  },
+  {
+   "code": "159667",
+   "prevDate": "2026-12-14",
+   "prevClose": 0.491,
+   "open": 0.487,
+   "close": 0.496,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 1.0101832994
+   },
+   "hold": 1.0101832994,
+   "name": "工业母机ETF国泰",
+   "src": "em",
+   "run": 0
+  },
+  {
+   "code": "159687",
+   "prevDate": "2026-12-14",
+   "prevClose": 1.542,
+   "open": 1.524,
+   "close": 1.519,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": false,
+    "signal": {
+     "side": "sell",
+     "at": "close"
+    },
+    "r": 0.9840992218
+   },
+   "hold": 0.9850843061,
+   "name": "亚太精选ETF南方",
+   "src": "tencent",
+   "run": 0
+  },
+  {
+   "code": "159698",
+   "prevDate": "2026-12-14",
+   "prevClose": 0.823,
+   "open": 0.822,
+   "close": 0.819,
+   "y1": {
+    "heldPrev": true,
+    "held": true,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 0.9951397327
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 0.9951397327
+   },
+   "hold": 0.9951397327,
+   "name": "粮食ETF鹏华",
+   "src": "tencent",
+   "run": 0
+  },
+  {
+   "code": "159732",
+   "prevDate": "2026-12-14",
+   "prevClose": 0.96,
+   "open": 0.946,
+   "close": 0.97,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 1.0104166667
+   },
+   "hold": 1.0104166667,
+   "name": "消费电子ETF华夏",
+   "src": "tencent",
+   "run": 0
+  },
+  {
+   "code": "159755",
+   "prevDate": "2026-12-14",
+   "prevClose": 0.694,
+   "open": 0.688,
+   "close": 0.695,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 1.0014409222
+   },
+   "hold": 1.0014409222,
+   "name": "电池ETF广发",
+   "src": "tencent",
+   "run": 0
+  },
+  {
+   "code": "159766",
+   "prevDate": "2026-12-14",
+   "prevClose": 0.567,
+   "open": 0.564,
+   "close": 0.559,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": false,
+    "signal": null,
+    "r": 1
+   },
+   "hold": 0.9858906526,
+   "name": "旅游ETF富国",
+   "src": "tencent",
+   "run": 0
+  },
+  {
+   "code": "159792",
+   "prevDate": "2026-12-14",
+   "prevClose": 0.468,
+   "open": 0.463,
+   "close": 0.463,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": false,
+    "signal": null,
+    "r": 1
+   },
+   "hold": 0.9893162393,
+   "name": "港股通互联网ETF富国",
+   "src": "tencent",
+   "run": 0
+  },
+  {
+   "code": "159819",
+   "prevDate": "2026-12-14",
+   "prevClose": 1.355,
+   "open": 1.338,
+   "close": 1.362,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 1.0051660517
+   },
+   "hold": 1.0051660517,
+   "name": "人工智能ETF易方达",
+   "src": "tencent",
+   "run": 0
+  },
+  {
+   "code": "159851",
+   "prevDate": "2026-12-14",
+   "prevClose": 0.574,
+   "open": 0.572,
+   "close": 0.561,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 0.9773519164
+   },
+   "hold": 0.9773519164,
+   "name": "金融科技ETF华宝",
+   "src": "tencent",
+   "run": 0
+  },
+  {
+   "code": "159852",
+   "prevDate": "2026-12-14",
+   "prevClose": 0.618,
+   "open": 0.613,
+   "close": 0.61,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 0.9870550162
+   },
+   "hold": 0.9870550162,
+   "name": "软件ETF嘉实",
+   "src": "em",
+   "run": 0
+  },
+  {
+   "code": "159865",
+   "prevDate": "2026-12-14",
+   "prevClose": 0.552,
+   "open": 0.552,
+   "close": 0.546,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": false,
+    "signal": null,
+    "r": 1
+   },
+   "hold": 0.9891304348,
+   "name": "养殖ETF国泰",
+   "src": "em",
+   "run": 0
+  },
+  {
+   "code": "159869",
+   "prevDate": "2026-12-14",
+   "prevClose": 0.94,
+   "open": 0.93,
+   "close": 0.922,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": false,
+    "signal": null,
+    "r": 1
+   },
+   "hold": 0.9808510638,
+   "name": "游戏ETF华夏",
+   "src": "em",
+   "run": 0
+  },
+  {
+   "code": "159870",
+   "prevDate": "2026-12-14",
+   "prevClose": 0.661,
+   "open": 0.657,
+   "close": 0.663,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 1.0030257186
+   },
+   "hold": 1.0030257186,
+   "name": "化工ETF鹏华",
+   "src": "em",
+   "run": 0
+  },
+  {
+   "code": "159883",
+   "prevDate": "2026-12-14",
+   "prevClose": 0.438,
+   "open": 0.436,
+   "close": 0.438,
+   "y1": {
+    "heldPrev": true,
+    "held": true,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": false,
+    "signal": null,
+    "r": 1
+   },
+   "hold": 1,
+   "name": "医疗器械ETF永赢",
+   "src": "em",
+   "run": 0
+  },
+  {
+   "code": "159892",
+   "prevDate": "2026-12-14",
+   "prevClose": 0.746,
+   "open": 0.739,
+   "close": 0.73,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 0.9785522788
+   },
+   "hold": 0.9785522788,
+   "name": "恒生医药ETF华夏",
+   "src": "em",
+   "run": 0
+  },
+  {
+   "code": "159901",
+   "prevDate": "2026-12-14",
+   "prevClose": 2.715,
+   "open": 2.7,
+   "close": 2.742,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": false,
+    "signal": null,
+    "r": 1
+   },
+   "hold": 1.0099447514,
+   "name": "深证100ETF易方达",
+   "src": "em",
+   "run": 0
+  },
+  {
+   "code": "159928",
+   "prevDate": "2026-12-14",
+   "prevClose": 0.75,
+   "open": 0.747,
+   "close": 0.744,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": false,
+    "signal": null,
+    "r": 1
+   },
+   "hold": 0.992,
+   "name": "消费ETF汇添富",
+   "src": "em",
+   "run": 0
+  },
+  {
+   "code": "159939",
+   "prevDate": "2026-12-14",
+   "prevClose": 0.827,
+   "open": 0.817,
+   "close": 0.836,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 1.0108827086
+   },
+   "hold": 1.0108827086,
+   "name": "信息技术ETF广发",
+   "src": "em",
+   "run": 0
+  },
+  {
+   "code": "159967",
+   "prevDate": "2026-12-14",
+   "prevClose": 0.463,
+   "open": 0.457,
+   "close": 0.465,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": false,
+    "signal": null,
+    "r": 1
+   },
+   "hold": 1.0043196544,
+   "name": "创业板成长ETF华夏",
+   "src": "em",
+   "run": 0
+  },
+  {
+   "code": "159992",
+   "prevDate": "2026-12-14",
+   "prevClose": 0.795,
+   "open": 0.792,
+   "close": 0.789,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 0.9924528302
+   },
+   "hold": 0.9924528302,
+   "name": "创新药ETF银华",
+   "src": "em",
+   "run": 0
+  },
+  {
+   "code": "161716",
+   "prevDate": "2026-12-14",
+   "prevClose": 1.644,
+   "open": 1.642,
+   "close": 1.643,
+   "y1": {
+    "heldPrev": true,
+    "held": true,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 0.9993917275
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 0.9993917275
+   },
+   "hold": 0.9993917275,
+   "name": "招商双债增强债券（LOF）C",
+   "src": "em",
+   "run": 0
+  },
+  {
+   "code": "512010",
+   "prevDate": "2026-12-14",
+   "prevClose": 0.389,
+   "open": 0.387,
+   "close": 0.385,
+   "y1": {
+    "heldPrev": true,
+    "held": false,
+    "fill": "sell-close",
+    "fillReason": "熊市破10日线",
+    "signal": {
+     "side": "sell",
+     "reason": "熊市破10日线",
+     "at": "close"
+    },
+    "r": 0.9887275064
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 0.9897172237
+   },
+   "hold": 0.9897172237,
+   "name": "医药ETF易方达",
+   "src": "em",
+   "run": 0
+  },
+  {
+   "code": "512070",
+   "prevDate": "2026-12-14",
+   "prevClose": 0.749,
+   "open": 0.747,
+   "close": 0.738,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": false,
+    "signal": null,
+    "r": 1
+   },
+   "hold": 0.9853137517,
+   "name": "证券保险ETF易方达",
+   "src": "em",
+   "run": 0
+  },
+  {
+   "code": "512170",
+   "prevDate": "2026-12-14",
+   "prevClose": 0.337,
+   "open": 0.336,
+   "close": 0.335,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": false,
+    "signal": null,
+    "r": 1
+   },
+   "hold": 0.9940652819,
+   "name": "医疗ETF华宝",
+   "src": "em",
+   "run": 0
+  },
+  {
+   "code": "512200",
+   "prevDate": "2026-12-14",
+   "prevClose": 1.088,
+   "open": 1.084,
+   "close": 1.076,
+   "y1": {
+    "heldPrev": true,
+    "held": true,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 0.9889705882
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 0.9889705882
+   },
+   "hold": 0.9889705882,
+   "name": "房地产ETF南方",
+   "src": "em",
+   "run": 0
+  },
+  {
+   "code": "512400",
+   "prevDate": "2026-12-14",
+   "prevClose": 1.328,
+   "open": 1.318,
+   "close": 1.325,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 0.9977409639
+   },
+   "hold": 0.9977409639,
+   "name": "有色金属ETF南方",
+   "src": "em",
+   "run": 0
+  },
+  {
+   "code": "512480",
+   "prevDate": "2026-12-14",
+   "prevClose": 0.794,
+   "open": 0.783,
+   "close": 0.808,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 1.0176322418
+   },
+   "hold": 1.0176322418,
+   "name": "半导体ETF国联安",
+   "src": "em",
+   "run": 0
+  },
+  {
+   "code": "512660",
+   "prevDate": "2026-12-14",
+   "prevClose": 0.961,
+   "open": 0.954,
+   "close": 0.955,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 0.9937565036
+   },
+   "hold": 0.9937565036,
+   "name": "军工ETF国泰",
+   "src": "em",
+   "run": 0
+  },
+  {
+   "code": "512670",
+   "prevDate": "2026-12-14",
+   "prevClose": 0.642,
+   "open": 0.639,
+   "close": 0.643,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 1.0015576324
+   },
+   "hold": 1.0015576324,
+   "name": "国防ETF鹏华",
+   "src": "em",
+   "run": 0
+  },
+  {
+   "code": "512690",
+   "prevDate": "2026-12-14",
+   "prevClose": 0.484,
+   "open": 0.483,
+   "close": 0.476,
+   "y1": {
+    "heldPrev": true,
+    "held": true,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 0.9834710744
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 0.9834710744
+   },
+   "hold": 0.9834710744,
+   "name": "酒ETF鹏华",
+   "src": "em",
+   "run": 0
+  },
+  {
+   "code": "512720",
+   "prevDate": "2026-12-14",
+   "prevClose": 0.988,
+   "open": 0.975,
+   "close": 0.985,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 0.9969635628
+   },
+   "hold": 0.9969635628,
+   "name": "计算机ETF国泰",
+   "src": "em",
+   "run": 0
+  },
+  {
+   "code": "512760",
+   "prevDate": "2026-12-14",
+   "prevClose": 0.855,
+   "open": 0.846,
+   "close": 0.868,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 1.0152046784
+   },
+   "hold": 1.0152046784,
+   "name": "芯片ETF国泰",
+   "src": "em",
+   "run": 0
+  },
+  {
+   "code": "512800",
+   "prevDate": "2026-12-14",
+   "prevClose": 0.896,
+   "open": 0.895,
+   "close": 0.892,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": false,
+    "signal": null,
+    "r": 1
+   },
+   "hold": 0.9955357143,
+   "name": "银行ETF华宝",
+   "src": "em",
+   "run": 0
+  },
+  {
+   "code": "512880",
+   "prevDate": "2026-12-14",
+   "prevClose": 0.969,
+   "open": 0.966,
+   "close": 0.964,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 0.9948400413
+   },
+   "hold": 0.9948400413,
+   "name": "证券ETF国泰",
+   "src": "em",
+   "run": 0
+  },
+  {
+   "code": "512890",
+   "prevDate": "2026-12-14",
+   "prevClose": 1.251,
+   "open": 1.252,
+   "close": 1.25,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": false,
+    "signal": null,
+    "r": 1
+   },
+   "hold": 0.9992006395,
+   "name": "红利低波ETF华泰柏瑞",
+   "src": "em",
+   "run": 0
+  },
+  {
+   "code": "512950",
+   "prevDate": "2026-12-14",
+   "prevClose": 1.429,
+   "open": 1.422,
+   "close": 1.431,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 1.0013995801
+   },
+   "hold": 1.0013995801,
+   "name": "央企改革ETF华夏",
+   "src": "em",
+   "run": 0
+  },
+  {
+   "code": "512980",
+   "prevDate": "2026-12-14",
+   "prevClose": 0.76,
+   "open": 0.753,
+   "close": 0.752,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 0.9894736842
+   },
+   "hold": 0.9894736842,
+   "name": "传媒ETF广发",
+   "src": "em",
+   "run": 0
+  },
+  {
+   "code": "513050",
+   "prevDate": "2026-12-14",
+   "prevClose": 0.889,
+   "open": 0.876,
+   "close": 0.875,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": false,
+    "signal": null,
+    "r": 1
+   },
+   "hold": 0.9842519685,
+   "name": "中概互联网ETF易方达",
+   "src": "em",
+   "run": 0
+  },
+  {
+   "code": "513090",
+   "prevDate": "2026-12-14",
+   "prevClose": 1.5,
+   "open": 1.495,
+   "close": 1.486,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 0.9906666667
+   },
+   "hold": 0.9906666667,
+   "name": "香港证券ETF易方达",
+   "src": "em",
+   "run": 0
+  },
+  {
+   "code": "513120",
+   "prevDate": "2026-12-14",
+   "prevClose": 1.229,
+   "open": 1.223,
+   "close": 1.203,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 0.9788445891
+   },
+   "hold": 0.9788445891,
+   "name": "港股创新药ETF广发",
+   "src": "em",
+   "run": 0
+  },
+  {
+   "code": "513130",
+   "prevDate": "2026-12-14",
+   "prevClose": 0.448,
+   "open": 0.443,
+   "close": 0.444,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 0.9910714286
+   },
+   "hold": 0.9910714286,
+   "name": "恒生科技ETF华泰柏瑞",
+   "src": "em",
+   "run": 0
+  },
+  {
+   "code": "513180",
+   "prevDate": "2026-12-14",
+   "prevClose": 0.453,
+   "open": 0.447,
+   "close": 0.448,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 0.9889624724
+   },
+   "hold": 0.9889624724,
+   "name": "恒生科技ETF华夏",
+   "src": "em",
+   "run": 0
+  },
+  {
+   "code": "513190",
+   "prevDate": "2026-12-14",
+   "prevClose": 1.757,
+   "open": 1.747,
+   "close": 1.75,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": false,
+    "signal": null,
+    "r": 1
+   },
+   "hold": 0.9960159363,
+   "name": "港股通金融ETF华夏",
+   "src": "em",
+   "run": 0
+  },
+  {
+   "code": "513290",
+   "prevDate": "2026-12-14",
+   "prevClose": 1.948,
+   "open": 1.925,
+   "close": 1.932,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": false,
+    "signal": null,
+    "r": 1
+   },
+   "hold": 0.9917864476,
+   "name": "纳指生物科技ETF汇添富",
+   "src": "em",
+   "run": 0
+  },
+  {
+   "code": "513310",
+   "prevDate": "2026-12-14",
+   "prevClose": 3.663,
+   "open": 3.645,
+   "close": 3.68,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 1.0046410046
+   },
+   "hold": 1.0046410046,
+   "name": "中韩半导体ETF华泰柏瑞",
+   "src": "em",
+   "run": 0
+  },
+  {
+   "code": "513630",
+   "prevDate": "2026-12-14",
+   "prevClose": 1.571,
+   "open": 1.568,
+   "close": 1.567,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": false,
+    "signal": null,
+    "r": 1
+   },
+   "hold": 0.9974538511,
+   "name": "港股低波红利ETF摩根",
+   "src": "em",
+   "run": 0
+  },
+  {
+   "code": "513750",
+   "prevDate": "2026-12-14",
+   "prevClose": 1.332,
+   "open": 1.325,
+   "close": 1.309,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": false,
+    "signal": {
+     "side": "sell",
+     "at": "close"
+    },
+    "r": 0.98175
+   },
+   "hold": 0.9827327327,
+   "name": "港股通非银ETF广发",
+   "src": "em",
+   "run": 0
+  },
+  {
+   "code": "515000",
+   "prevDate": "2026-12-14",
+   "prevClose": 0.924,
+   "open": 0.914,
+   "close": 0.93,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": false,
+    "signal": null,
+    "r": 1
+   },
+   "hold": 1.0064935065,
+   "name": "科技ETF华宝",
+   "src": "em",
+   "run": 0
+  },
+  {
+   "code": "515030",
+   "prevDate": "2026-12-14",
+   "prevClose": 1.237,
+   "open": 1.228,
+   "close": 1.239,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 1.0016168149
+   },
+   "hold": 1.0016168149,
+   "name": "新能源车ETF华夏",
+   "src": "em",
+   "run": 0
+  },
+  {
+   "code": "515170",
+   "prevDate": "2026-12-14",
+   "prevClose": 0.526,
+   "open": 0.525,
+   "close": 0.519,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 0.9866920152
+   },
+   "hold": 0.9866920152,
+   "name": "食品饮料ETF华夏",
+   "src": "em",
+   "run": 0
+  },
+  {
+   "code": "515210",
+   "prevDate": "2026-12-14",
+   "prevClose": 1.03,
+   "open": 1.024,
+   "close": 1.025,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 0.9951456311
+   },
+   "hold": 0.9951456311,
+   "name": "钢铁ETF国泰",
+   "src": "em",
+   "run": 0
+  },
+  {
+   "code": "515220",
+   "prevDate": "2026-12-14",
+   "prevClose": 1.193,
+   "open": 1.195,
+   "close": 1.2,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 1.0058675608
+   },
+   "hold": 1.0058675608,
+   "name": "煤炭ETF国泰",
+   "src": "em",
+   "run": 0
+  },
+  {
+   "code": "515790",
+   "prevDate": "2026-12-14",
+   "prevClose": 0.656,
+   "open": 0.651,
+   "close": 0.651,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 0.9923780488
+   },
+   "hold": 0.9923780488,
+   "name": "光伏ETF华泰柏瑞",
+   "src": "em",
+   "run": 0
+  },
+  {
+   "code": "515880",
+   "prevDate": "2026-12-14",
+   "prevClose": 0.406,
+   "open": 0.399,
+   "close": 0.409,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 1.0073891626
+   },
+   "hold": 1.0073891626,
+   "name": "通信ETF国泰",
+   "src": "em",
+   "run": 0
+  },
+  {
+   "code": "516150",
+   "prevDate": "2026-12-14",
+   "prevClose": 1.348,
+   "open": 1.34,
+   "close": 1.356,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 1.0059347181
+   },
+   "hold": 1.0059347181,
+   "name": "稀土ETF嘉实",
+   "src": "em",
+   "run": 0
+  },
+  {
+   "code": "516160",
+   "prevDate": "2026-12-14",
+   "prevClose": 1.842,
+   "open": 1.835,
+   "close": 1.845,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 1.0016286645
+   },
+   "hold": 1.0016286645,
+   "name": "新能源ETF南方",
+   "src": "em",
+   "run": 0
+  },
+  {
+   "code": "516510",
+   "prevDate": "2026-12-14",
+   "prevClose": 1.401,
+   "open": 1.384,
+   "close": 1.386,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 0.9892933619
+   },
+   "hold": 0.9892933619,
+   "name": "云计算ETF易方达",
+   "src": "em",
+   "run": 0
+  },
+  {
+   "code": "516650",
+   "prevDate": "2026-12-14",
+   "prevClose": 1.367,
+   "open": 1.351,
+   "close": 1.365,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 0.9985369422
+   },
+   "hold": 0.9985369422,
+   "name": "有色金属ETF华夏",
+   "src": "em",
+   "run": 0
+  },
+  {
+   "code": "516750",
+   "prevDate": "2026-12-14",
+   "prevClose": 0.536,
+   "open": 0.534,
+   "close": 0.529,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": false,
+    "signal": null,
+    "r": 1
+   },
+   "hold": 0.9869402985,
+   "name": "建材ETF富国",
+   "src": "em",
+   "run": 0
+  },
+  {
+   "code": "517520",
+   "prevDate": "2026-12-14",
+   "prevClose": 1.636,
+   "open": 1.615,
+   "close": 1.633,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 0.9981662592
+   },
+   "hold": 0.9981662592,
+   "name": "黄金股ETF永赢",
+   "src": "em",
+   "run": 0
+  },
+  {
+   "code": "518880",
+   "prevDate": "2026-12-14",
+   "prevClose": 7.574,
+   "open": 7.513,
+   "close": 7.563,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 0.9985476631
+   },
+   "hold": 0.9985476631,
+   "name": "黄金ETF华安",
+   "src": "em",
+   "run": 0
+  },
+  {
+   "code": "560080",
+   "prevDate": "2026-12-14",
+   "prevClose": 0.999,
+   "open": 0.998,
+   "close": 0.997,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": false,
+    "signal": null,
+    "r": 1
+   },
+   "hold": 0.997997998,
+   "name": "中药ETF汇添富",
+   "src": "em",
+   "run": 0
+  },
+  {
+   "code": "560860",
+   "prevDate": "2026-12-14",
+   "prevClose": 1.176,
+   "open": 1.16,
+   "close": 1.172,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 0.9965986395
+   },
+   "hold": 0.9965986395,
+   "name": "工业有色ETF万家",
+   "src": "em",
+   "run": 0
+  },
+  {
+   "code": "562500",
+   "prevDate": "2026-12-14",
+   "prevClose": 0.868,
+   "open": 0.861,
+   "close": 0.878,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 1.0115207373
+   },
+   "hold": 1.0115207373,
+   "name": "机器人ETF华夏",
+   "src": "em",
+   "run": 0
+  },
+  {
+   "code": "588000",
+   "prevDate": "2026-12-14",
+   "prevClose": 1.411,
+   "open": 1.395,
+   "close": 1.42,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 1.006378455
+   },
+   "hold": 1.006378455,
+   "name": "科创50ETF华夏",
+   "src": "em",
+   "run": 0
+  },
+  {
+   "code": "588170",
+   "prevDate": "2026-12-14",
+   "prevClose": 0.797,
+   "open": 0.785,
+   "close": 0.818,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 1.026348808
+   },
+   "hold": 1.026348808,
+   "name": "科创半导体ETF华夏",
+   "src": "em",
+   "run": 0
+  },
+  {
+   "code": "588200",
+   "prevDate": "2026-12-14",
+   "prevClose": 0.902,
+   "open": 0.888,
+   "close": 0.913,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 1.012195122
+   },
+   "hold": 1.012195122,
+   "name": "科创芯片ETF嘉实",
+   "src": "em",
+   "run": 0
+  },
+  {
+   "code": "588800",
+   "prevDate": "2026-12-14",
+   "prevClose": 1.303,
+   "open": 1.29,
+   "close": 1.323,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 1.0153491942
+   },
+   "hold": 1.0153491942,
+   "name": "科创100ETF华夏",
+   "src": "em",
+   "run": 0
+  }
+ ],
+ "missing": [],
+ "lCheck": {
+  "compared": 76,
+  "mismatched": [],
+  "snapshot": true
+ },
+ "note": "L-123 并行记录：朋友规则 Y1（创业板÷红利择时 + KD10）在影子运行同一名单、同一份日线上的逐日状态与净值倍数；只记录、不判定，不作买卖依据。"
+}
