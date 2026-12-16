@@ -3,6 +3,7 @@ import { render, screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { PLAN, RANKING, RANKING_AS_OF, REVIEW_NOTES, TIER_RULE, WEIGHTS } from './data/strategy-ranking'
 import { findCandidate, pp } from './data/objective-rescore'
+import { gradeLabel, hasMinus, letterOf } from './data/grade'
 import sizing from '../../../docs/research/portfolio-sizing-2026-11-30/results.json'
 import StrategyRanking from './StrategyRanking'
 
@@ -16,9 +17,10 @@ describe('策略实验室 · 综合排名', () => {
     }
   })
 
-  it('可执行「弱」的不进 A 档（2026-12-07 起买不买得到不影响分档，B 档不再限制）；每行都有关键数字和出处', () => {
+  it('字母只看回测：每行手写的档位都等于按复算读数算出的字母（hardD 优先）；每行都有关键数字和出处', () => {
     for (const r of RANKING) {
-      if (r.tier === 'A') expect(r.exec).not.toBe('弱')
+      expect(r.tier, r.id).toBe(letterOf(r))
+      if (r.hardD) expect(r.tier, r.id).toBe('D')
       expect(r.numbers.length).toBeGreaterThan(10)
       expect(r.source.length).toBeGreaterThan(0)
     }
@@ -61,7 +63,7 @@ describe('策略实验室 · 综合排名', () => {
   })
 
   it('按新目标分档：每行都有一句话理由；引用复算的行写出 Δ年化 / Δ回撤；分档守规则', () => {
-    expect(RANKING_AS_OF).toBe('2026-12-06')
+    expect(RANKING_AS_OF).toBe('2026-12-16')
     for (const r of RANKING) {
       expect(r.objective.length, r.id).toBeGreaterThan(15)
       if (!r.objRef) continue
@@ -73,9 +75,13 @@ describe('策略实验室 · 综合排名', () => {
       if (r.tier === 'A' || r.tier === 'B') expect(c.status, r.id).toBe('pass')
     }
     const tier = (id: string) => RANKING.find(r => r.id === id)!.tier
-    expect(RANKING.filter(r => r.tier === 'A').map(r => r.id)).toEqual(['l098'])
-    expect([tier('cap80'), tier('sellmay'), tier('v22'), tier('l141'), tier('l039'), tier('l092')]).toEqual(['D', 'B', 'B', 'C', 'C', 'D'])
-    expect(RANKING.filter(r => r.prevTier).map(r => `${r.id}:${r.prevTier}→${r.tier}`)).toEqual(['cap80:A→D', 'l078:C→B', 'sellmay:C→B', 'l141:new→C', 'l039:new→C'])
+    expect(RANKING.filter(r => r.tier === 'A').map(gradeLabel)).toEqual(['A', 'A', 'A−', 'A', 'A−', 'A−', 'A−', 'A−'])
+    expect(RANKING.filter(r => r.tier === 'A' && !hasMinus(r)).map(r => r.id)).toEqual(['l098', 'l093', 'sellmay'])
+    expect([tier('cap80'), tier('v22'), tier('l004'), tier('l092'), tier('spread')]).toEqual(['D', 'B', 'C', 'D', 'D'])
+    expect(gradeLabel(RANKING.find(r => r.id === 'v22')!)).toBe('B−')
+    expect(RANKING.filter(r => r.prevTier16).map(r => `${r.id}:${r.prevTier16}→${gradeLabel(r)}`)).toEqual([
+      'l093:B→A', 'l078:B→A−', 'l004:B→C', 'sellmay:B→A', 'l117:C→A−', 'l141:C→A−', 'l039:C→A−', 'cny:C→A−',
+    ])
     expect(REVIEW_NOTES.some(n => n.includes('L-142'))).toBe(true)
   })
 
@@ -84,7 +90,12 @@ describe('策略实验室 · 综合排名', () => {
     expect(screen.getByTestId('lab-ranking-rule').textContent).toBe(TIER_RULE)
     expect(TIER_RULE).toContain('年化最多少 1 个百分点')
     expect(screen.getByTestId('lab-ranking-obj-cap80').textContent).toContain('由 A 档调到 D 档')
-    expect(screen.getByTestId('lab-ranking-obj-l141').textContent).toContain('2026-12-06 新加')
-    expect(screen.getByTestId('lab-ranking-answer').textContent).toContain('A 档只剩港股用高股息代替恒指')
+    expect(screen.getByTestId('lab-ranking-obj-l141').textContent).toContain('由 C 档调到 A− 档')
+    expect(screen.getByTestId('lab-ranking-answer').textContent).toContain('不带减号的 A 有港股高股息、可转债双低、五月卖出半仓')
+    // 带减号的写出缺什么；直接进 D 的写出原因
+    expect(screen.getByTestId('lab-ranking-grade-l078').textContent).toBe('A−')
+    expect(screen.getByTestId('lab-ranking-gap-l078').textContent).toContain('证据不足')
+    expect(screen.queryByTestId('lab-ranking-gap-l098')).toBeNull()
+    expect(screen.getByTestId('lab-ranking-hardd-l092').textContent).toContain('直接进 D')
   })
 })

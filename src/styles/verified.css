@@ -92,3 +92,6 @@
 .vf-objcard__label { font-size: 0.95rem; }
 .vf-objcard__group { font-size: 0.82rem; color: var(--text-secondary); }
 .vf-objcard__nums, .vf-objcard__reason { margin: 0 0 6px; font-size: 0.9rem; line-height: 1.65; }
+/* 2026-12-16 减号＝回测好但证据不足：虚线框，和不带减号的同档区分开 */
+.vf-tier[data-minus] { box-shadow: none; border: 1px dashed currentColor; line-height: 1.5; }
+.vf-objcard__gap { margin: 0 0 6px; font-size: 0.85rem; line-height: 1.6; color: var(--warm-ink, var(--text-secondary)); }

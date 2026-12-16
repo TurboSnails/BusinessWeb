@@ -45,7 +45,7 @@ export const DEFAULT_TAB: VerifiedTab = VERIFIED[0].id
 const groupCount = (g: VfGroup): number => VERIFIED.filter(x => x.obj.group === g).length
 /** 页头导语：先讲按现在的标准这几项怎么看（数字按档位数出来），再讲每个页签怎么读 */
 export const VERIFIED_LEAD =
-  `这 ${VERIFIED.length} 项当初按各自的门槛通过了检验。按现在的标准，${groupCount('keep')} 项仍值得看、${groupCount('watch')} 项只观察、${groupCount('skip')} 项不建议照做。` +
+  `这 ${VERIFIED.length} 项当初按各自的门槛通过了检验。按现在的标准，${groupCount('keep')} 项仍值得看、${groupCount('watch')} 项证据待补、${groupCount('skip')} 项不建议照做。` +
   '通过检验不等于写进仓位：它们都没有加入综合策略。每个页签先给按新标准的读数，再讲这是什么、优缺点、当时的建议和回测，完整研究放在最后。'
 
 const isTab = (v: string | null): v is VerifiedTab => VERIFIED.some(x => x.id === v)
@@ -132,7 +132,7 @@ export default function VerifiedStrategies(): JSX.Element {
                     <VfObjPill status={x.obj.status} />
                     <span className="vf-muted-inline"> {shortDelta(x.obj)}</span>
                   </td>
-                  <td><VfTierPill tier={x.obj.tier} /></td>
+                  <td><VfTierPill rank={x.obj.rank} /></td>
                   <td>{x.role}</td>
                   <td><span className={`vf-tag vf-tag--${x.id === 'refill' ? 'go' : x.id === 'mf' || x.id === 'etf-rotation' ? 'no' : 'wait'}`}>{x.adviceTag}</span></td>
                 </tr>

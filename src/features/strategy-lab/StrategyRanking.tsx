@@ -1,9 +1,14 @@
 import React from 'react'
 import { TableWrap } from '../../components/ui'
 import { BET_INFO, PLAN, RANKING, RANKING_AS_OF, REVIEW_NOTES, TIER_INFO, TIER_RULE, WEIGHTS, placeText, type RankEntry, type Tier } from './data/strategy-ranking'
+import { gapText, gradeLabel, gradeRank, hasMinus } from './data/grade'
 
 const TIER_SHORT: Record<Tier, string> = { base: '基准', A: 'A', B: 'B', C: 'C', D: 'D' }
-const moved = (r: RankEntry): string | null => (r.prevTier == null ? null : r.prevTier === 'new' ? '2026-12-06 新加' : `2026-12-06 由 ${TIER_SHORT[r.prevTier]} 档调到 ${TIER_SHORT[r.tier]} 档`)
+const moved = (r: RankEntry): string | null => {
+  if (r.prevTier16 != null) return `2026-12-16 改为「字母看回测、减号看证据」后由 ${TIER_SHORT[r.prevTier16]} 档调到 ${gradeLabel(r)} 档`
+  if (r.prevTier == null) return null
+  return r.prevTier === 'new' ? '2026-12-06 新加' : `2026-12-06 由 ${TIER_SHORT[r.prevTier]} 档调到 ${TIER_SHORT[r.tier]} 档`
+}
 
 const TIERS: Tier[] = ['base', 'A', 'B', 'C', 'D']
 
@@ -20,8 +25,13 @@ function RankCard({ r }: { r: RankEntry }): JSX.Element {
           <strong>{r.name}</strong>
           <span className="lab-th-sub">{r.ledger}{r.bet ? ` · ${BET_INFO[r.bet].label}` : ''}</span>
         </div>
-        <span className="lab-card__status">{r.status}</span>
+        <span className="lab-card__status">
+          {isBase ? null : <span className="lab-grade" data-minus={hasMinus(r) ? 'true' : undefined} data-testid={`lab-ranking-grade-${r.id}`}>{gradeLabel(r)}</span>}
+          {r.status}
+        </span>
       </div>
+      {gapText(r) ? <p className="lab-grade__gap" data-testid={`lab-ranking-gap-${r.id}`}>证据不足：{gapText(r)}</p> : null}
+      {r.hardD ? <p className="lab-grade__gap" data-testid={`lab-ranking-hardd-${r.id}`}>直接进 D：{r.hardD}</p> : null}
       <div className="lab-card__meta">
         <span className="lab-card__place" data-testid={`lab-ranking-place-${r.id}`}>
           <b>{placeText(r)}</b>
@@ -54,11 +64,11 @@ function RankCard({ r }: { r: RankEntry }): JSX.Element {
 export default function StrategyRanking(): JSX.Element {
   return (
     <section id="lab-ranking" className="ss-section lab-ranking" aria-labelledby="lab-ranking-title" data-testid="lab-ranking">
-      <p className="lab-status">{RANKING_AS_OF} · 综合排名（按新目标重新分档）· 不改任何研究的原判定</p>
+      <p className="lab-status">{RANKING_AS_OF} · 综合排名（字母看回测、减号看证据）· 不改任何研究的原判定</p>
       <h2 id="lab-ranking-title">全部策略综合排名：先看新目标，再看证据</h2>
       <div className="ss-cover lab-answer">
         <p className="ss-cover__summary" data-testid="lab-ranking-answer">
-          按新目标（和一直满仓持有比，年化多出的大于回撤加深的，年化最多少 1 个百分点）重新分档后：<strong>A 档只剩港股用高股息代替恒指</strong>；现行 v2.2 压在护栏上，留在 B；美股上限 80% 被年化护栏挡住，降到 D（说明书已改为不设上限）；五月卖出半仓过线但证据弱，升到 B；板块轮动 + 管理期货（L-141）和比特币均线（L-039）字面过线，但都在前推，放 C。回测年化越高的往往越不可靠，大部分资金仍应被动持有、只留一层降仓，前推确认前不投钱。
+          2026-12-16 起分档改成<strong>字母看回测、减号看证据</strong>：A 是回测跑赢一直持有，B 是少赚但少跌得多，C 是没法这样打分，D 是不过线或已知有毛病；带「−」的回测好看但证据不足，卡片上写着缺什么、什么时候能补上。现在不带减号的 A 有港股高股息、可转债双低、五月卖出半仓；你在用的谷底回补 + 管理期货是 A−（跑赢持有在统计上还不成立），现行宏观攻守 v2.2 是 B−。回测年化越高的往往越不可靠，带减号的先小仓位、等前推。
         </p>
       </div>
 
@@ -75,7 +85,7 @@ export default function StrategyRanking(): JSX.Element {
       </TableWrap>
 
       {TIERS.map(tier => {
-        const rows = RANKING.filter(r => r.tier === tier)
+        const rows = RANKING.filter(r => r.tier === tier).sort((a, b) => gradeRank(a) - gradeRank(b))
         return (
           <div key={tier} className="lab-tier" data-tier={tier} data-testid={`lab-ranking-tier-${tier}`}>
             <h3 className="ss-h3 lab-tier__title">

@@ -12,6 +12,7 @@ import {
   type ObjStatus,
 } from '../features/strategy-lab/data/objective-rescore'
 import { RANKING, TIER_INFO, type RankEntry, type Tier } from '../features/strategy-lab/data/strategy-ranking'
+import { gapText, gradeLabel, gradeRank, hasMinus } from '../features/strategy-lab/data/grade'
 import type { VerifiedItem } from './VerifiedStrategies.data'
 
 export type VfObjStatus = ObjStatus | 'none'
@@ -20,11 +21,12 @@ export const VF_OBJ_LABEL: Record<VfObjStatus, string> = { ...OBJ_STATUS_LABEL, 
 export type VfGroup = 'keep' | 'watch' | 'skip'
 export const VF_GROUP_LABEL: Record<VfGroup, string> = {
   keep: '按新目标仍值得看',
-  watch: '只观察，等前推',
+  watch: '证据待补，等前推',
   skip: '按新目标不建议照做',
 }
 const GROUP_OF: Record<Tier, VfGroup> = { base: 'keep', A: 'keep', B: 'keep', C: 'watch', D: 'skip' }
-const TIER_ORDER: Tier[] = ['base', 'A', 'B', 'C', 'D']
+/** 带减号（回测好、证据不足）的 A / B 不算「仍值得看」，归到「证据待补，等前推」 */
+const groupOf = (r: RankEntry): VfGroup => (hasMinus(r) ? 'watch' : GROUP_OF[r.tier])
 
 export interface VfObjective {
   rank: RankEntry
@@ -42,18 +44,18 @@ export function verifiedObjective(item: Pick<VerifiedItem, 'ledger' | 'rank' | '
   return {
     rank,
     tier: rank.tier,
-    group: GROUP_OF[rank.tier],
+    group: groupOf(rank),
     obj,
     status: obj ? obj.best.status : 'none',
     reason: item.objNote ?? rank.objective,
   }
 }
 
-/** 按综合排名排序：档位 A → D，同档按排名表里的先后；同一行合并的几项保持原顺序 */
+/** 按综合排名排序：A → A− → B → B− → C → D，同档按排名表里的先后；同一行合并的几项保持原顺序 */
 export function byTier<T extends Pick<VerifiedItem, 'ledger' | 'rank' | 'objNote'>>(items: readonly T[]): T[] {
   const key = (x: T): [number, number] => {
     const o = verifiedObjective(x)
-    return [TIER_ORDER.indexOf(o.tier), RANKING.indexOf(o.rank)]
+    return [o.tier === 'base' ? -1 : gradeRank(o.rank), RANKING.indexOf(o.rank)]
   }
   return [...items].sort((a, b) => {
     const [ta, ra] = key(a)
@@ -63,14 +65,19 @@ export function byTier<T extends Pick<VerifiedItem, 'ledger' | 'rank' | 'objNote
 }
 
 const PILL: Record<VfObjStatus, string> = { pass: 'pass', guard: 'partial', fail: 'fail', none: 'none' }
-const TIER_SHORT: Record<Tier, string> = { base: '基准', A: 'A 档', B: 'B 档', C: 'C 档', D: 'D 档' }
+const gradeShort = (r: RankEntry): string => (r.tier === 'base' ? '基准' : `${gradeLabel(r)} 档`)
 
 export function VfObjPill({ status }: { status: VfObjStatus }): JSX.Element {
   return <span className="vf-obj-pill" data-s={PILL[status]}>{VF_OBJ_LABEL[status]}</span>
 }
 
-export function VfTierPill({ tier }: { tier: Tier }): JSX.Element {
-  return <span className="vf-tier" data-tier={tier} title={TIER_INFO[tier].label}>{TIER_SHORT[tier]}</span>
+export function VfTierPill({ rank }: { rank: RankEntry }): JSX.Element {
+  const minus = hasMinus(rank)
+  return (
+    <span className="vf-tier" data-tier={rank.tier} data-minus={minus ? '' : undefined} title={minus ? `${TIER_INFO[rank.tier].label}；证据不足` : TIER_INFO[rank.tier].label}>
+      {gradeShort(rank)}
+    </span>
+  )
 }
 
 /** 一览表里的短读数：Δ年化 / Δ回撤 */
@@ -97,7 +104,7 @@ export function VerifiedObjectiveLead({ items, onPick }: {
               <React.Fragment key={x.id}>
                 {i > 0 ? '、' : ''}
                 <button type="button" className="vf-link" onClick={() => onPick(x.id)}>{x.label}</button>
-                <span className="vf-muted-inline">（{TIER_SHORT[x.obj.tier]}）</span>
+                <span className="vf-muted-inline">（{gradeShort(x.obj.rank)}）</span>
               </React.Fragment>
             )) : '无'}
           </li>
@@ -108,7 +115,7 @@ export function VerifiedObjectiveLead({ items, onPick }: {
       </p>
       <p className="vf-muted" data-testid="verified-objective-discipline">
         <strong>和原来的检验是什么关系：</strong>下面每一项都通过了当初事先写定的门槛，这个结论不改。按新目标的读数是拿已经看过的数据复算的描述（{OBJECTIVE.counts.scorable} 个能比的写法里 {OBJECTIVE.counts.pass} 个过线），档位沿用
-        <Link to="/invest/strategy-lab?tab=all#lab-ranking">综合排名</Link>；新过线的写法要另写预注册、用没见过的数据检验后才算数。页签按档位排，A 档在前、D 档在后。
+        <Link to="/invest/strategy-lab?tab=all#lab-ranking">综合排名</Link>（字母看回测，带「−」的是回测好但证据不足，归到证据待补）；新过线的写法要另写预注册、用没见过的数据检验后才算数。页签按档位排，A 档在前、D 档在后。
       </p>
     </section>
   )
@@ -122,7 +129,7 @@ export function VerifiedObjectiveCard({ o }: { o: VfObjective }): JSX.Element {
       <p className="vf-objcard__head">
         <strong className="vf-objcard__label">按新目标</strong>
         <VfObjPill status={o.status} />
-        <VfTierPill tier={o.tier} />
+        <VfTierPill rank={o.rank} />
         <span className="vf-objcard__group">{VF_GROUP_LABEL[o.group]}</span>
       </p>
       {c ? (
@@ -133,6 +140,7 @@ export function VerifiedObjectiveCard({ o }: { o: VfObjective }): JSX.Element {
       ) : (
         <p className="vf-objcard__nums" data-testid="verified-objcard-nums">原研究只报夏普或月超额，没有年化与回撤对持有的读数，没法按新目标打分。</p>
       )}
+      {gapText(o.rank) ? <p className="vf-objcard__gap" data-testid="verified-objcard-gap">证据不足：{gapText(o.rank)}</p> : null}
       <p className="vf-objcard__reason" data-testid="verified-objcard-reason">{o.reason}</p>
       <p className="vf-muted">档位说明：{TIER_INFO[o.tier].text} 当初的检验结论不变。</p>
     </section>

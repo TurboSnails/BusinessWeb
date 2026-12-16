@@ -218,3 +218,11 @@ summary.lab-fails__summary:focus-visible { outline: 2px solid var(--accent-ink, 
 .lab-pick__slot { font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); letter-spacing: 0.02em; }
 .lab-pick__name { text-align: left; font-weight: 650; font-size: 0.98rem; line-height: 1.4; }
 .lab-pick__mine { font-size: 0.82rem; line-height: 1.5; color: var(--text-secondary); }
+/* 2026-12-16 档位徽记：字母看回测，带「−」＝证据不足（虚线框 + 下方「证据不足」一行） */
+.lab-grade {
+  display: inline-block; margin-right: 6px; padding: 0 7px; border-radius: 999px;
+  font-size: 0.76rem; font-weight: 700; line-height: 1.6; white-space: nowrap; vertical-align: 1px;
+  color: var(--accent-ink, var(--text-primary)); box-shadow: inset 0 0 0 1px currentColor;
+}
+.lab-grade[data-minus] { box-shadow: none; border: 1px dashed var(--warm-ink, currentColor); color: var(--warm-ink, var(--text-primary)); line-height: 1.45; }
+.lab-grade__gap { display: block; margin: 2px 0 4px; font-size: 0.8rem; line-height: 1.5; color: var(--warm-ink, var(--text-secondary)); }

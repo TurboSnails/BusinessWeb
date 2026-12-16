@@ -5,6 +5,7 @@ import { BASKET_INFO, BASKET_ORDER, BASKET_ENTRIES, BASKET_PLAIN, basketEntries,
 import { SLOT_LABEL, SLOT_ORDER, placeText, type Slot } from './data/strategy-ranking'
 import { OBJECTIVE, pp, worst2008Text } from './data/objective-rescore'
 import { MARKET_PICKS, comboText } from './data/market-picks'
+import { gapText, gradeLabel, hasMinus } from './data/grade'
 
 /** 卡片小字：Δ年化 / Δ回撤 / 2008 最差回撤 / 编号 */
 export function basketNumbers(e: BasketEntry): string {
@@ -27,7 +28,7 @@ export default function LibraryOverview({ onOpen, onAll, onForward }: {
       <section className="lab-overview lab-intro" aria-labelledby="lab-intro-title" data-testid="lab-intro">
         <h2 id="lab-intro-title" className="lab-overview__title">做过的研究，现在哪些能用</h2>
         <p className="lab-intro__p">
-          这里收着做过的每一项研究。按 {OBJECTIVE.asOf} 定的标准，分成三篮：可以用、在验证、不用了。
+          这里收着做过的每一项研究。按新标准分成四篮：可以用、回测好但证据还不够、在验证、不用了。字母看回测，带「−」的是证据不足。
         </p>
         <p className="lab-intro__p">
           标准只有一条：和一直满仓持有比，年化多出的要大于回撤加深的，年化最多少 1 个百分点（按整段平均年化算，不要求每一年）。不设回撤上限，但每项都要说清 2008 年那种危机里最深跌多少。
@@ -39,7 +40,7 @@ export default function LibraryOverview({ onOpen, onAll, onForward }: {
 
       <section className="lab-overview lab-picks" aria-labelledby="lab-picks-title" data-testid="lab-picks">
         <h2 id="lab-picks-title" className="lab-basket__title">各市场首选</h2>
-        <p className="lab-overview__hint">每个部分取「可以用」里档位最高的一项（同档按排名表顺序），再对照你在用的规则和三维组合回测。</p>
+        <p className="lab-overview__hint">每个部分取 A / B 档里排最前的一项：先比字母，同字母不带「−」的在前。再对照你在用的规则和三维组合回测。</p>
         <ol className="lab-rcards lab-picks__list">
           {MARKET_PICKS.map(p => (
             <li key={p.slot} className="lab-rcard lab-pick" data-testid={`lab-pick-${p.slot}`}>
@@ -47,10 +48,11 @@ export default function LibraryOverview({ onOpen, onAll, onForward }: {
                 <span className="lab-pick__slot">{SLOT_LABEL[p.slot]}</span>
                 {p.top ? (
                   <button type="button" className="lab-textbtn lab-pick__name" onClick={() => onOpen(p.top!.id)} data-testid={`lab-pick-top-${p.slot}`}>
-                    {p.top.tier} 档 · {p.top.name}
+                    {gradeLabel(p.top)} 档 · {p.top.name}
                   </button>
                 ) : <span className="lab-pick__name">还没有可用的研究</span>}
                 {p.top ? <span className="lab-bcard__plain">{BASKET_PLAIN[p.top.id]}</span> : null}
+                {p.top && gapText(p.top) ? <span className="lab-grade__gap">证据不足：{gapText(p.top)}</span> : null}
                 <span className="lab-pick__mine" data-testid={`lab-pick-mine-${p.slot}`}>你在用：{p.mine}</span>
                 {p.combo ? <span className="lab-bcard__nums" data-testid={`lab-pick-combo-${p.slot}`}>{comboText(p.combo)}</span> : null}
               </div>
@@ -87,10 +89,11 @@ export default function LibraryOverview({ onOpen, onAll, onForward }: {
               {list.map(e => (
                 <li key={e.rank.id} className="lab-rcard lab-bcard" data-basket={b}>
                   <button type="button" className="lab-rcard__btn" onClick={() => onOpen(e.rank.id)} data-testid={`lab-bcard-${e.rank.id}`}>
-                    <span className="lab-rcard__title">{e.rank.name}</span>
+                    <span className="lab-rcard__title"><span className="lab-grade" data-minus={hasMinus(e.rank) ? 'true' : undefined} data-testid={`lab-bcard-grade-${e.rank.id}`}>{gradeLabel(e.rank)}</span>{e.rank.name}</span>
                     <span className="lab-bcard__place" data-testid={`lab-bcard-place-${e.rank.id}`}>{placeText(e.rank)}<span className="lab-bcard__use">：{e.rank.use}</span></span>
                     <span className="lab-bcard__plain">{e.plain}</span>
                     <span className="lab-bcard__nums" data-testid={`lab-bcard-nums-${e.rank.id}`}>{basketNumbers(e)}</span>
+                    {gapText(e.rank) ? <span className="lab-grade__gap" data-testid={`lab-bcard-gap-${e.rank.id}`}>缺：{gapText(e.rank)}</span> : null}
                     <span className="lab-rcard__go" aria-hidden="true">分档理由 →</span>
                   </button>
                 </li>

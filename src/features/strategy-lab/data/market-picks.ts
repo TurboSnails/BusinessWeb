@@ -1,7 +1,8 @@
-// 研究库总览「各市场首选」（2026-12-16 用户要求）：每个组合部分挑综合排名里档位最高的一项（同档取排名表里靠前的），
+// 研究库总览「各市场首选」（2026-12-16 用户要求）：每个组合部分挑 A / B 里排最前的一项（先比字母，同字母不带减号的在前，再按排名表顺序），
 // 并列出作者在用的规则和三维组合回测（L-146 美股 / L-147 A 股）的结论。
 // 首选由 strategy-ranking.ts 自动算出，不手写；组合回测数字读 export_ui.py 导出的 JSON，不手抄。
-import { RANKING, type RankEntry, type Slot, type Tier } from './strategy-ranking'
+import { RANKING, type RankEntry, type Slot } from './strategy-ranking'
+import { gradeRank } from './grade'
 import usCombo from './multi-factor-combo-us.json'
 import cnCombo from './multi-factor-combo-cn.json'
 
@@ -27,20 +28,15 @@ export interface MarketPick {
 
 export const PICK_SLOTS: Slot[] = ['us', 'cn', 'hk', 'satellite']
 
-const TIER_ORDER: Tier[] = ['A', 'B', 'C', 'D']
-
-/** 这一部分档位最高的一项（只在 A / B 里挑；同档按排名表顺序） */
+/** 这一部分排在最前的一项：只在 A / B 里挑，先比字母，同字母不带减号的在前，再按排名表顺序 */
 export function topFor(slot: Slot): RankEntry | null {
-  for (const t of TIER_ORDER.slice(0, 2)) {
-    const hit = RANKING.find(r => r.tier === t && r.slot.includes(slot))
-    if (hit) return hit
-  }
-  return null
+  const list = RANKING.filter(r => (r.tier === 'A' || r.tier === 'B') && r.slot.includes(slot))
+  return [...list].sort((a, b) => gradeRank(a) - gradeRank(b))[0] ?? null
 }
 
 const MINE: Record<Slot, string> = {
-  us: '规则 ①（v2.2 定股票比例）+ ③（谷底回补 + 管理期货补位，就是上面这项）',
-  cn: '规则 ④（宽基 ETF「择时 + 只认金叉」）',
+  us: '规则 ①（v2.2 定股票比例，B−）+ ③（谷底回补 + 管理期货补位，就是上面这项）',
+  cn: '规则 ④（宽基 ETF「择时 + 只认金叉」；原研究只报各指数中位数，没法按新标准打分，在 C 档）',
   hk: '没有在用（2026-12-07 选规则时换成了 ③）',
   satellite: '规则 ②（可转债双低，总资金 5%–10%）',
   all: '',

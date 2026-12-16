@@ -24,6 +24,7 @@ import { OBJECTIVE, findCandidate, pp } from '../features/strategy-lab/data/obje
 import StrategyLab, { CARD_OBJECTIVE, LAB_GROUPS, LAB_STUDIES, STRATEGY_LAB_LEAD, groupedStudies, isFailed, routeOf } from './StrategyLab'
 import { resolveLabTab } from './StrategyLab.data'
 import { RANKING } from '../features/strategy-lab/data/strategy-ranking'
+import { gradeRank, hasMinus } from '../features/strategy-lab/data/grade'
 import { MARKET_PICKS } from '../features/strategy-lab/data/market-picks'
 import usCombo from '../features/strategy-lab/data/multi-factor-combo-us.json'
 import { BASKET_ENTRIES, BASKET_PLAIN, basketEntries } from '../features/strategy-lab/data/library-baskets'
@@ -112,22 +113,28 @@ describe('研究中页签', () => {
     expect(screen.queryByTestId('lab-cards')).toBeNull()
   })
 
-  it('总览：开头一段人话，三个篮子按综合排名档位分（A/B 可以用、C 在验证、D 不用了），卡片小字读复算数据', () => {
+  it('总览：开头一段人话，四个篮子按档位和减号分（A/B 可以用、A−/B− 证据还不够、C 在验证、D 不用了），卡片小字读复算数据', () => {
     renderPage()
     const intro = screen.getByTestId('lab-intro').textContent ?? ''
     for (const kw of ['每一项研究', '可以用', '在验证', '不用了', '年化最多少 1 个百分点', '2008']) expect(intro, kw).toContain(kw)
     const ids = (b: string): string[] => within(screen.getByTestId(`lab-basket-${b}`)).getAllByRole('button').map(x => x.dataset.testid!.replace('lab-bcard-', ''))
-    const tierIds = (tiers: string[]): string[] => RANKING.filter(r => tiers.includes(r.tier)).map(r => r.id)
-    expect(ids('use')).toEqual(tierIds(['A', 'B']))
+    const tierIds = (tiers: string[], minus?: boolean): string[] =>
+      RANKING.filter(r => tiers.includes(r.tier) && (minus == null || hasMinus(r) === minus)).sort((a, b) => gradeRank(a) - gradeRank(b)).map(r => r.id)
+    expect(ids('use')).toEqual(tierIds(['A', 'B'], false))
+    expect(ids('weak')).toEqual(tierIds(['A', 'B'], true))
     expect(ids('verify')).toEqual(tierIds(['C']))
     expect(ids('drop')).toEqual(tierIds(['D']))
     // 基准不进篮子；每一项都在且只在一个篮子里
-    expect([...ids('use'), ...ids('verify'), ...ids('drop')].sort()).toEqual(RANKING.filter(r => r.tier !== 'base').map(r => r.id).sort())
-    // 今天的内容：港股高股息在「可以用」，板块轮动 + 管理期货在「在验证」，美股上限 80% 在「不用了」
-    expect(ids('use')).toContain('l098')
-    expect(ids('verify')).toContain('l141')
+    expect([...ids('use'), ...ids('weak'), ...ids('verify'), ...ids('drop')].sort()).toEqual(RANKING.filter(r => r.tier !== 'base').map(r => r.id).sort())
+    // 今天的内容：港股高股息、可转债双低、五月卖出在「可以用」；谷底回补 A−、v2.2 B− 在「证据还不够」，并写出缺什么
+    expect(ids('use')).toEqual(['l098', 'l093', 'sellmay'])
+    expect(ids('weak')).toEqual(['l078', 'l117', 'l141', 'l039', 'cny', 'v22'])
+    expect(screen.getByTestId('lab-bcard-grade-l078').textContent).toBe('A−')
+    expect(screen.getByTestId('lab-bcard-gap-l078').textContent).toContain('缺：')
+    expect(screen.queryByTestId('lab-bcard-gap-l098')).toBeNull()
+    expect(ids('verify')).toContain('l004')
     expect(ids('drop')).toContain('cap80')
-    for (const b of ['use', 'verify', 'drop']) {
+    for (const b of ['use', 'weak', 'verify', 'drop']) {
       expect(within(screen.getByTestId(`lab-basket-${b}`)).getByRole('heading', { level: 2 }).textContent).toContain(`${basketEntries(b as 'use').length} 项`)
     }
     const hk = findCandidate('L-098', 'C2')
@@ -146,7 +153,7 @@ describe('研究中页签', () => {
 
   it('总览：各市场首选取「可以用」里档位最高的一项，写明在用的规则与三维组合回测；点名字跳到排名那一行', () => {
     renderPage()
-    expect(MARKET_PICKS.map(p => `${p.slot}:${p.top?.id}`)).toEqual(['us:l078', 'cn:l004', 'hk:l098', 'satellite:l093'])
+    expect(MARKET_PICKS.map(p => `${p.slot}:${p.top?.id}`)).toEqual(['us:l078', 'cn:sellmay', 'hk:l098', 'satellite:l093'])
     for (const p of MARKET_PICKS) {
       expect(['A', 'B']).toContain(p.top!.tier)
       // 同一部分里没有比它档位更高、或同档排在它前面的

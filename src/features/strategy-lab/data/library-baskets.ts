@@ -1,17 +1,22 @@
-// 研究库总览的三个篮子（2026-12-06）：按综合排名的档位分——A/B 可以用、C 在验证、D 不用了。
-// 档位来自 strategy-ranking.ts，读数来自 objective-rescore.json（L-142）；这里只多写一句人话，不另判、不写数字。
-import { RANKING, type RankEntry, type Tier } from './strategy-ranking'
+// 研究库总览的四个篮子（2026-12-16 起）：字母看回测、减号看证据——A / B 可以用，A− / B− 回测好但证据不足，C 在验证，D 不用了。
+// 档位来自 strategy-ranking.ts + grade.ts，读数来自 objective-rescore.json（L-142）；这里只多写一句人话，不另判、不写数字。
+import { RANKING, type RankEntry } from './strategy-ranking'
 import { findCandidate, type ObjCandidate } from './objective-rescore'
+import { gradeRank, hasMinus } from './grade'
 
-export type Basket = 'use' | 'verify' | 'drop'
-export const BASKET_ORDER: Basket[] = ['use', 'verify', 'drop']
+export type Basket = 'use' | 'weak' | 'verify' | 'drop'
+export const BASKET_ORDER: Basket[] = ['use', 'weak', 'verify', 'drop']
 
-export const BASKET_OF: Record<Exclude<Tier, 'base'>, Basket> = { A: 'use', B: 'use', C: 'verify', D: 'drop' }
+export function basketOf(r: RankEntry): Basket {
+  if (r.tier === 'A' || r.tier === 'B') return hasMinus(r) ? 'weak' : 'use'
+  return r.tier === 'C' ? 'verify' : 'drop'
+}
 
 export const BASKET_INFO: Record<Basket, { label: string; tiers: string; hint: string }> = {
-  use: { label: '可以用', tiers: 'A / B 档', hint: '按新标准过线，近几年没失效。B 档证据弱一些：小仓位、知道代价再用。' },
-  verify: { label: '在验证', tiers: 'C 档', hint: '前推或锁箱还没判、过线余量很薄、证据几乎为零，或者没法按新标准打分。等结果，先别投钱。' },
-  drop: { label: '不用了', tiers: 'D 档', hint: '没过线、近几年失效、事后挑出来的，或者要借钱。原来的研究记录都还在。' },
+  use: { label: '可以用', tiers: 'A / B 档', hint: '回测按新标准过线，证据也够：扣掉「试了很多次」的折扣后仍站得住，或在没看过的数据上确认过。' },
+  weak: { label: '回测好，证据还不够', tiers: 'A− / B− 档', hint: '回测按新标准过线，但还不能当真：每张卡写着缺什么、什么时候能补上。要用就小仓位、知道代价。' },
+  verify: { label: '在验证', tiers: 'C 档', hint: '原研究只报夏普、超额或逐笔事件，没法按新标准打分；多数在前推或锁箱里等结果，先别投钱。' },
+  drop: { label: '不用了', tiers: 'D 档', hint: '没过线，或已知有毛病：事后挑出来的、近几年失效、要借钱、原研究不通过又没建前推。原来的研究记录都还在。' },
 }
 
 /** 每张卡的一句话：先结论后原因，不写数字（数字在卡片小字里，从数据文件读） */
@@ -51,10 +56,10 @@ export const BASKET_ENTRIES: BasketEntry[] = RANKING.filter(r => r.tier !== 'bas
   if (!plain) throw new Error(`研究库篮子：${r.id} 缺一句话`)
   return {
     rank: r,
-    basket: BASKET_OF[r.tier as Exclude<Tier, 'base'>],
+    basket: basketOf(r),
     plain,
     obj: r.objRef ? findCandidate(r.objRef.study, r.objRef.key) : null,
   }
 })
 
-export const basketEntries = (b: Basket): BasketEntry[] => BASKET_ENTRIES.filter(e => e.basket === b)
+export const basketEntries = (b: Basket): BasketEntry[] => BASKET_ENTRIES.filter(e => e.basket === b).sort((x, y) => gradeRank(x.rank) - gradeRank(y.rank))
