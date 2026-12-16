@@ -306,9 +306,15 @@ summary.lab-fails__summary:focus-visible { outline: 2px solid var(--accent-ink, 
   color: var(--text-secondary);
   font-variant-numeric: tabular-nums;
 }
-.lab-choice__results dl { display: flex; gap: 24px; margin: 0 0 6px; }
+.lab-choice__results { container-type: inline-size; }
+.lab-choice__results dl { display: grid; grid-template-columns: 46fr 54fr; gap: 6px; margin: 0 0 6px; }
 .lab-choice__results dt, .lab-choice__results small { font-size: .78rem; }
-.lab-choice__results dd { margin: 2px 0 0; font-size: 1.25rem; color: var(--text-primary); font-weight: 650; }
+.lab-choice__results dd { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 4px; margin: 2px 0 0; font-size: 1rem; color: var(--text-primary); font-weight: 650; }
+.lab-choice__results dd small { color: var(--text-secondary); font-size: .75rem; font-weight: 400; white-space: nowrap; }
+.lab-choice__results dl[data-wide] dd small { flex-basis: 100%; }
+@container (max-width: 17rem) {
+  .lab-choice__results dd small { flex-basis: 100%; }
+}
 .lab-choice > .lab-choice__reason { color: var(--text-primary); margin-bottom: 12px; }
 .lab-choice > details { margin-top: auto; padding: 0; }
 .lab-choice > details > summary, .lab-decisions__extra > summary { cursor: pointer; padding: 6px 0; scroll-margin-top: 130px; }

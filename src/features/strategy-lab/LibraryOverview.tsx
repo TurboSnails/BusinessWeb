@@ -13,9 +13,24 @@ const groups: Basket[] = ['use', 'weak', 'drop', 'verify']
 const featured = ['l098', 'l152', 'l092']
 const pct = (v: number): string => v.toFixed(2).replace('-', '−') + '%'
 
+// 按原研究的基准名称缩写，保留全收益、ETF 和组合等口径差异。
+const benchmarks: Record<string, string> = {
+  '盈富2800(H2)': '恒指 ETF 2800',
+  '持有中证转债指数': '中证转债指数',
+  'S&P 500 持有 (H)': '标普500',
+  '一直持有沪深 300 全收益': '沪深300全收益',
+  '被动三地组合 (B)': '被动三地组合',
+  '持有四宽基': '四宽基持有',
+  '持有 BTC（M）': '持有 BTC',
+  '沪深300持有(H)': '沪深300',
+  '市场大盘 (mkt)': '美股大盘',
+  '三指数等权（B）': '三指数等权',
+}
+
 function StrategyCard({ entry, onOpen }: { entry: BasketEntry; onOpen(id: string): void }): JSX.Element {
   const { rank, obj, basket } = entry
   const [title, rule, reason] = overviewCopy[rank.id] ?? [rank.name, rank.use, entry.plain]
+  const benchmark = obj && (benchmarks[obj.hold.label] ?? obj.hold.label)
   const { metrics } = evaluation(entry)
   return (
     <li className="lab-choice" data-basket={basket} data-testid={`lab-bcard-${rank.id}`}>
@@ -27,11 +42,11 @@ function StrategyCard({ entry, onOpen }: { entry: BasketEntry; onOpen(id: string
       <p>{rule}</p>
       {obj ? (
         <div className="lab-choice__results">
-          <dl>
-            <div><dt>年化收益</dt><dd>{pct(obj.cagr)}</dd></div>
-            <div><dt>最大回撤</dt><dd>{pct(obj.mdd)}</dd></div>
+          <dl data-wide={Math.max(Math.abs(obj.cagr), Math.abs(obj.hold.cagr)) >= 100 || undefined}>
+            <div><dt>年化收益</dt><dd>{pct(obj.cagr)}<small aria-label={`${benchmark} ${pct(obj.hold.cagr)}`}>({pct(obj.hold.cagr)})</small></dd></div>
+            <div><dt>最大回撤</dt><dd>{pct(obj.mdd)}<small aria-label={`${benchmark} ${pct(obj.hold.mdd)}`}>({pct(obj.hold.mdd)})</small></dd></div>
           </dl>
-          <small>{obj.window.map(d => d.slice(0, 7)).join(' 至 ')}</small>
+          <small>{obj.window.map(d => d.slice(0, 7)).join(' 至 ')} · 基准 {benchmark}</small>
         </div>
       ) : <p className="lab-choice__results">暂无同口径年化和回撤</p>}
       <p className="lab-choice__reason">{reason}</p>

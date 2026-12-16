@@ -13,7 +13,7 @@ export const SITE_UPDATES: readonly SiteUpdate[] = [
     id: 'lab-overview-picks-2026-12-16',
     date: '2026-12-16',
     title: '研究中总览按推荐、回测表现和疑点筛选策略',
-    description: '默认展示三项精选，可直接比较策略做法、年化收益、最大回撤与回测区间。展开回测详情可查看对照、五维评价与研究依据。',
+    description: '默认展示三项精选，可直接比较策略做法、年化收益、最大回撤与回测区间，括号内显示同期基准。展开回测详情可查看对照、五维评价与研究依据。',
     href: '/invest/strategy-lab',
   },
   {

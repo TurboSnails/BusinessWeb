@@ -118,8 +118,8 @@ describe('研究中页签', () => {
     for (const id of ['l098', 'l152', 'l092']) {
       const card = screen.getByTestId('lab-bcard-' + id)
       const obj = BASKET_ENTRIES.find(e => e.rank.id === id)!.obj!
-      expect(card.querySelector('dd')?.textContent).toBe(obj.cagr.toFixed(2) + '%')
-      expect(card.querySelectorAll('dd')[1].textContent).toBe('−' + Math.abs(obj.mdd).toFixed(2) + '%')
+      expect(card.querySelector('dd')?.firstChild?.textContent).toBe(obj.cagr.toFixed(2) + '%')
+      expect(card.querySelectorAll('dd')[1].firstChild?.textContent).toBe('−' + Math.abs(obj.mdd).toFixed(2) + '%')
       expect(card.querySelector('details')?.open).toBe(false)
     }
     expect(screen.getByTestId('lab-bcard-l098').textContent).toContain('优先推荐')
@@ -129,6 +129,19 @@ describe('研究中页签', () => {
     expect(assessment.hasAttribute('open')).toBe(true)
     expect(within(assessment).getByTestId('lab-lowvol-broad')).toBeTruthy()
     expect(screen.getByTestId('evaluation-l098').textContent).toContain('0.667')
+  })
+
+  it('总览括号内显示同一窗口的基准年化和回撤，缺失时不填数字', () => {
+    renderPage()
+    fireEvent.click(screen.getByRole('button', { name: '全部 ' + BASKET_ENTRIES.length }))
+    for (const { rank, obj } of BASKET_ENTRIES) {
+      const results = screen.getByTestId('lab-bcard-' + rank.id).querySelector('.lab-choice__results')!
+      const values = Array.from(results.querySelectorAll('dd small'), node => node.textContent)
+      expect(values, rank.id).toEqual(obj ? [obj.hold.cagr, obj.hold.mdd].map(n => '(' + n.toFixed(2).replace('-', '−') + '%)') : [])
+    }
+    for (const [id, label] of [['l098', '恒指 ETF 2800'], ['l152', '四宽基持有'], ['l092', '沪深300'], ['l117', '被动三地组合']]) {
+      expect(screen.getByTestId('lab-bcard-' + id).querySelector('.lab-choice__results')?.textContent).toContain('基准 ' + label)
+    }
   })
 
   it('总览按判断分组覆盖所有非基准策略，详细评价保留', () => {
