@@ -1,0 +1,37 @@
+PASS  信号日 = 成交日前一交易日
+PASS  扰动信号日之后的价格，三种信号均不变
+PASS  2000-04 信号手算复核
+PASS  提前起点 2000-01：200 日够、250 日不够  | 信号日 1999-12-30 前共 206 个交易日
+PASS  全期 2000-04 起 250 日够
+PASS  GLD 首交易日/首月末
+PASS  GLD 上市前价格为空（不拼接）
+PASS  E 早于 2004-12 起算会报错
+PASS  E 首个收益月 = 2004-12
+PASS  monthly.csv 中 2004-12 前 E/GLD 为空
+PASS  summary 中起点早于 2004-12 的区间无 E 数值
+PASS  每次交易 费用 = c×买卖额（含 ETF 与 RF）  | max rel err 3.1e-16
+PASS  建仓净值 = 1/(1+c)
+PASS  各区间独立建仓（首月 Vpre=1）
+PASS  QQQ 基准 = adj 比值/(1+c)，期中零换手
+PASS  独立重算全期 A 期末净值  | 8.4526158937 vs 8.4526158937
+PASS  独立重算全期 B 期末净值  | 8.4877611606 vs 8.4877611606
+PASS  独立重算全期 C 期末净值  | 8.0938902199 vs 8.0938902199
+PASS  独立重算全期 D 期末净值  | 8.5781987959 vs 8.5781987959
+PASS  独立重算共同期 E 期末净值
+PASS  c=0 时净值 = 月度 w·r 连乘
+PASS  期末不清仓（末月之后无交易）
+PASS  日线净值在每个月末 = 月度净值  | max abs diff 0.0e+00
+PASS  日线覆盖区间全部交易日、起点=1
+PASS  日线最大回撤不浅于月末回撤
+PASS  全 RF 月内日净值按交易日等比增长  | 2000-08
+PASS  RF 2026-10 = French 0.36%
+PASS  RF 2026-11 = BIL adj 比值-1  | 0.003042
+PASS  prices.csv ff_rf 与 ff.zip 一致（仅核对）  | max diff 8.7e-19
+INFO  prices.csv qqq_adj 月收益与 QQQ.json 最大差 1.29e-06（仅参考，回测只用 json）
+PASS  事件贡献连乘闭合 A  | 1.184955
+PASS  事件贡献连乘闭合 B  | 1.189882
+PASS  事件贡献连乘闭合 C  | 1.134666
+PASS  事件贡献连乘闭合 D  | 1.202560
+PASS  全期 2000-04 首月为全仓 QQQ
+PASS  C 全期平均目标仓位 = 减仓月占比  | RF=0.2750
+0 FAIL

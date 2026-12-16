@@ -1,0 +1,10 @@
+period,group,n_signals,n_complete_12m,spy_fwd12_mean,spy_fwd12_median,loss_rate
+all,below_and_dual_high,0,0,,,
+all,below_not_dual_high,53,52,0.1323456898,0.1640753581,0.1923076923
+all,below_all,53,52,0.1323456898,0.1640753581,0.1923076923
+pre2017,below_and_dual_high,0,0,,,
+pre2017,below_not_dual_high,32,29,0.0673994237,0.1530418115,0.3103448276
+pre2017,below_all,32,29,0.0673994237,0.1530418115,0.3103448276
+from2017,below_and_dual_high,0,0,,,
+from2017,below_not_dual_high,21,20,0.2154492641,0.2001140996,0.0500000000
+from2017,below_all,21,20,0.2154492641,0.2001140996,0.0500000000

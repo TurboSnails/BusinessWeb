@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>双因子估值审核 | QQQ 与 SPY</title>
+<style>body{max-width:820px;padding:3% 5%;margin:auto;background:#fafaf7;color:#19313b;font:16px/1.75 system-ui}h1,h2{line-height:1.35}h2{margin-top:1.7em}b,header,a,summary{color:#12685e}aside{background:#e7f2ee;padding:1em}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:.45em;text-align:right;border-bottom:1px solid #d8e0dc}td:first-child,th:first-child{text-align:left}tr.focus{background:#fbe9da}summary{cursor:pointer;font-weight:bold}small,footer{color:#52636b}footer{margin:2em 0}.bars{display:grid;grid-template-columns:9em 1fr;gap:6px;align-items:center}.bars span{display:flex;align-items:center;gap:6px}.bars i{background:#21796f;height:20px}.bars i.hot{background:#b74913}@media(max-width:600px){table,.bars{font-size:12px}body{padding:3%}}</style>
+<header>策略审核　/　2006.12 — 2026.11　/　240 个月</header>
+<h1>SPY 已经偏贵时，QQQ 溢价能否预警下跌？</h1>
+<aside><b>暂不采用双高减仓规则。</b> 加入 PE 差距后，观察到的一年亏损率升高，但双高组全部亏损集中在一段连续信号中。扣费后，择时收益低于保持同等平均仓位的组合。</aside>
+<h2>在 SPY 自身 PE 处于高位的月份中比较</h2>
+<p>每月取 SPY 的 PE、QQQ 与 SPY 的 PE 差值，分别与此前 120 个月比较。达到第 80 百分位即为高位。两者同时达标称为双高。信号出现后的下一个月末成交，再计算含分红收益。</p>
+<table><tr><th>未来 12 个月</th><th>双高</th><th>仅 SPY 高</th></tr>
+<tr><td>完整窗口</td><td>33</td><td>77</td></tr><tr><td>SPY 平均收益</td><td>13.29%</td><td>14.53%</td></tr><tr><td>SPY 亏损频率</td><td>9 / 33（27.27%）</td><td>7 / 77（9.09%）</td></tr><tr><td>QQQ 跑赢 SPY 的平均幅度</td><td>0.79 个百分点</td><td>5.52 个百分点</td></tr></table>
+<p>双高组的 SPY 收益低 1.24 个百分点，95% 区间为 −13.89 至 +10.90 个百分点。亏损率高 18.18 个百分点，区间为 −11.63 至 +51.05 个百分点。两项区间均覆盖零。按月历连续抽取 12 个月为一个区块，重复 10,000 次。</p>
+<details><summary>改变窗口或门槛后，收益差反向</summary><p>两项分位同时改为过去 5 年计算，双高组一年平均收益高出 2.54 个百分点，亏损率低 4.43 个百分点。保留 10 年窗口、门槛改为第 90 百分位，收益高出 2.32 个百分点，亏损率高出 9.86 个百分点。对照组均为相同参数下仅 SPY 高位的月份。原规则看未来 36 个月，双高组年化 11.83%，对照组 12.98%。</p></details>
+<details><summary>查看九组未来一年 SPY 平均收益（窗口数）</summary><table><tr><th>SPY 自身 PE</th><th>差距低</th><th>差距中</th><th>差距高</th></tr><tr><td>低</td><td>4.82%（60）</td><td>9.12%（8）</td><td>无样本</td></tr><tr><td>中</td><td>18.49%（18）</td><td>14.71%（20）</td><td>17.20%（13）</td></tr><tr><td>高</td><td>4.64%（13）</td><td>16.54%（64）</td><td>13.29%（33）</td></tr></table><p>低位为不超过第 20 百分位，中间为大于第 20 且低于第 80 百分位。双低全部发生在 2012 年底及以前，双高最早见于 2018 年。直接比较两组会混入市场时期的影响。</p></details><h2>33 个双高月份集中在 8 段</h2>
+<small>每个横条代表一段连续信号，绿色对应其后一年盈利的窗口，橙色对应亏损窗口。日期为信号月。</small>
+<div class="bars">
+2018.01 – 03<span><i style="width:12%"></i>3</span>
+2018.09<span><i style="width:4%"></i>1</span>
+2019.10 – 2020.01<span><i style="width:16%"></i>4</span>
+2020.05 – 2021.12<span><i style="width:44%"></i><i class="hot" style="width:36%"></i>11 + 9</span>
+2023.05<span><i style="width:4%"></i>1</span>
+2023.11 – 12<span><i style="width:8%"></i>2</span>
+2024.11<span><i style="width:4%"></i>1</span>
+2025.07<span><i style="width:4%"></i>1</span></div>
+<p>每次入选后跳过随后 11 个起始月，双高组仅剩 6 个不重叠窗口，其中 1 个亏损。原来 9 个亏损窗口的买入时点从 2021 年 5 月末到 2022 年 1 月末。剔除最长的一整段信号做敏感性检查，其余 13 个双高窗口全部盈利，平均收益 18.37%。这说明结果高度依赖单段行情。此项检查属于事后诊断。</p>
+<h2>触发时将一半 SPY 换成短债</h2>
+<table><tr><th>每月再平衡</th><th>年化收益</th><th>月末最大回撤</th></tr>
+<tr><td>持有 SPY</td><td>10.61%</td><td>−50.78%</td></tr>
+<tr><td>仅看 SPY 自身 PE</td><td>7.27%</td><td>−50.78%</td></tr>
+<tr><td>仅看 PE 差距</td><td>9.39%</td><td>−50.78%</td></tr>
+<tr class="focus"><td>双高减半</td><td>9.66%</td><td>−50.78%</td></tr>
+<tr><td>固定 93.125% SPY，余下短债</td><td>10.04%</td><td>−48.11%</td></tr></table>
+<p>双高首次出现于 2018 年，未覆盖金融危机。2017 年以来，双高策略年化 12.48%，最大回撤 −20.70%。按该段平均仓位固定配置，年化 12.86%，最大回撤 −20.74%。回撤几乎相同，择时没有增加收益。</p>
+<details open><summary>口径与局限</summary><p>每买入或卖出 1 美元扣 0.001 美元，含建仓，不计税。固定仓位使用对应期间的事后平均权重，仅作收益归因。前期数据已被上一轮研究使用，2017 年切分属于历史复盘。没有验证真正未见过的样本。</p>
+<p>World PE Ratio 在<a href="https://worldperatio.com/index/nasdaq-100/">纳斯达克 100</a>及<a href="https://worldperatio.com/index/sp-500/">标普 500</a>页明确说明 PE 基于 QQQ 和 SPY 计算，但历史盈利处理、修订和发布日期无法确认。采用上一轮冻结的估值、Yahoo Finance 复权价格及 Kenneth French RF，最后一个月短债使用 BIL。<a href="../REPRODUCE.md">查看数据说明</a>。</p></details>
+<footer>2026-12-16　·　本分析由 AI 基于公开信息整理生成，仅供参考，不构成任何投资建议或个股推荐。</footer></html>
