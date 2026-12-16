@@ -952,24 +952,4 @@
   .investment-plan .ip-valuation-table.ip-compact-cards td[data-label='下次财报'] { grid-column: 1 / -1; justify-content: flex-start; text-align: left; }
 }
 
-.ip-views {
-  display: inline-flex;
-  gap: 4px;
-  padding: 4px;
-  margin-bottom: 10px;
-  background: var(--bg-secondary);
-  border-radius: var(--radius-md);
-}
-.ip-views a {
-  display: inline-flex;
-  align-items: center;
-  padding: 0 16px;
-  min-height: 40px;
-  border-radius: 10px;
-  font-size: .9rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-  text-decoration: none;
-}
-.ip-views a:hover { color: var(--accent-ink); }
-.ip-views a[aria-current] { background: var(--bg-card); color: var(--accent-ink); box-shadow: var(--shadow-sm); }
+.investment-plan .ip-local-link { font-size: .86rem; margin-block: 12px; }

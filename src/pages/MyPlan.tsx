@@ -30,7 +30,7 @@ const OwnerSyncLazy = lazy(async () => {
   return { default: m.OwnerSyncPanel }
 })
 
-/** /invest/my-plan「我的计划与持仓」：顶部是作者写死的持仓（ownerPortfolio.ts，收益对比 QQQ / SPY、仓位分布），对所有访客一样；
+/** /invest/my-plan「我的持仓」：顶部是作者写死的持仓（ownerPortfolio.ts，收益对比 QQQ / SPY、仓位分布），对所有访客一样；
  * 访客自己的计划（预算 / 配置类别 / 检查日 / 复盘 / 备份）可通过 ?view=local 直接打开，原入口仍在页面最下方，本机计划里的研究持仓不在顶部显示。
  * 顶部会读本站价格与基金持仓等静态数据；本机计划不发业务网络请求。 */
 export default function MyPlan(): JSX.Element {
@@ -165,11 +165,8 @@ export default function MyPlan(): JSX.Element {
   return (
     <Page className="investment-plan">
       <header className="page-head ip-head">
-        <h1 className="visually-hidden">我的计划与持仓</h1>
-        <nav className="ip-views" aria-label="选择计划视图">
-          <Link to="/invest/my-plan" aria-current={!localView ? 'page' : undefined}>作者持仓</Link>
-          <Link to="/invest/my-plan?view=local" aria-current={localView ? 'page' : undefined}>本机计划</Link>
-        </nav>
+        <h1 className="visually-hidden">{localView ? '本机计划' : '我的持仓'}</h1>
+        {localView && <Link to="/invest/my-plan">返回我的持仓</Link>}
         {localView
           ? <p>在这里管理自己的预算、配置和检查日。换设备前请先备份。</p>
           : <p>模拟本金 {OWNER_CAPITAL_USD.toLocaleString('en-US')} 美元，按美东时间 {OWNER_ENTRY?.asOf ?? OWNER_START} 的报价模拟建仓。未执行真实交易。</p>}
@@ -455,6 +452,7 @@ export default function MyPlan(): JSX.Element {
         )}
 
         {showBackup && !backupInTools && backup}
+        {!localView && <p className="ip-muted ip-local-link">单独管理个人预算和检查日，可打开<Link to="/invest/my-plan?view=local">本机计划</Link>。</p>}
       </div>
 
       {showOwner && (

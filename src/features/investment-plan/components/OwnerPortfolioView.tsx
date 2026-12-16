@@ -60,7 +60,7 @@ export function OwnerPortfolioView(): JSX.Element {
           我的持仓与收益
         </h2>
         <ModelTrackingView marks={marks} doc={doc} themeFilter={theme} onThemeFilter={setTheme} tiers={tiers} pendingSlot={CHINA_RESERVE} linkFor={linkFor}>
-          <OwnerSeats marks={marks} linkFor={linkFor} />
+          {rows => <OwnerSeats marks={marks} holdings={rows} linkFor={linkFor} />}
         </ModelTrackingView>
       </section>
       <ThemeRiskView marks={marks} doc={doc} allowThemeCaps={false} currency="USD" activeTheme={theme} onThemePick={pickFromBelow} />

@@ -52,7 +52,7 @@ describe('我的策略页', () => {
     ])
     expect(headings).toEqual(['这个月要做什么', '加仓前检查清单', '每条规则怎么用'])
     expect(within(screen.getByRole('region', { name: '这个月要做什么' })).getAllByRole('listitem')).toHaveLength(4)
-    expect(screen.getByRole('link', { name: '我的计划与持仓' }).getAttribute('href')).toBe('/invest/my-plan')
+    expect(screen.getByRole('link', { name: '我的持仓' }).getAttribute('href')).toBe('/invest/my-plan')
   })
 
   it('按首页链接标明当前规则，月度摘要也能跳到对应说明', () => {

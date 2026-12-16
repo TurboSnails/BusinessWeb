@@ -30,7 +30,7 @@ export const MACRO_MASTER_NAMES: Record<string, string> = {
 // 精确路径优先；其次按前缀匹配（最长前缀胜出）
 const EXACT: Record<string, RouteSeo> = {
   '/': { title: 'Live｜投资 · AI · 独立开发 · 自由生活', description: DEFAULT_DESCRIPTION },
-  '/invest': { title: '投资｜组合风险、公司研究与估值', description: '制定个人计划，查看公开组合与市场环境，研究公司和基金，比较估值、记录候选并检验策略。' },
+  '/invest': { title: '投资｜组合风险、公司研究与估值', description: '查看我的持仓、组合盈亏与市场环境，研究公司和基金，比较估值、记录候选并检验策略。' },
   '/invest/us-data': { title: '美股数据中心｜公司、行情与资金', noindex: true },
   '/notes': { title: 'ETF 与行业研究笔记', description: '宽基和行业基金的估值与趋势、行业报告、个股研究和交易方案。' },
   '/lab/portfolio-rebalance': { title: '组合再平衡回测｜历史风险与收益比较', noindex: true },
@@ -56,7 +56,7 @@ const EXACT: Record<string, RouteSeo> = {
   '/ai/ai-skills': { title: 'AI Skills 工具库｜AI实验室', description: '可下载的 AI Skills：Orca 开发团队、投资分析、视频创作与小说写作，含安装方法和提示词示例。' },
   '/industry-etf': { title: 'ETF 与债券基金清单', description: '宽基、策略、商品、货币 ETF、场外债基与 7 个行业组 59 只行业 ETF，附日周月均线、MACD、RSI 技术面与研究备注。' },
   '/invest/start': { title: '从这里开始｜普通人投资入门自测', description: '5 分钟自测：先确认该不该投，再看适合先打底、省心、结合还是研究路线；定下检查日。答案只存在你的浏览器，不构成投资建议、不承诺收益。' },
-  '/invest/my-plan': { title: '我的计划与持仓｜作者持仓与本机计划', description: '查看作者公开持仓、收益与风险，或在本机维护自己的预算、配置、检查日和复盘。', noindex: true },
+  '/invest/my-plan': { title: '我的持仓｜今日盈亏、累计盈亏与组合风险', description: '查看作者模拟组合的持仓明细、各仓盈亏、收益对比与风险分布。', noindex: true },
   '/invest/etf': { title: 'ETF 投资指南', description: 'ETF 的选择、定投与网格交易思路。' },
   '/invest/tech-etf-compare': { title: '美股科技 ETF 对比｜XLK、VGT、SMH 等能长期跑赢 QQQ 吗', description: '16 只美股科技与成长 ETF 对比纳指 100（QQQ）：各期年化收益与超额、最大回撤（含 2000、2008、2020、2022 年）、波动、夏普、滚动 5 年跑赢比例、起点不同结论怎么变，官方持仓前十大与和 QQQ 的重合度；收盘后自动更新，不构成买卖建议。' },
   '/invest/bear-market-options': { title: '熊市期权策略对比｜正股定投、卖 Put、LEAPS 杠铃、PMCC 怎么选', description: 'QQQ 上四套熊市方案在 V 型快反、2022 式漫长熊市、死猫跳三种行情下的模型推演成绩单，三条铁律与按市场阶段、账户体量的对照表；附核对：名次主要由股票暴露决定。不构成投资建议。' },

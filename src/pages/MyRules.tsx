@@ -10,7 +10,7 @@ export default function MyRules(): JSX.Element {
   return (
     <Page className="investment-plan ip-rules-page" title="我的策略">
       <p className="ip-muted">
-        从<Link to="/invest/strategy-lab">研究中</Link>挑出的四条：宏观攻守 v2.2、可转债双低、谷底回补 + 管理期货补位、A 股宽基 ETF「择时 + 只认金叉」。持仓本身见<Link to="/invest/my-plan">我的计划与持仓</Link>。
+        从<Link to="/invest/strategy-lab">研究中</Link>挑出的四条：宏观攻守 v2.2、可转债双低、谷底回补 + 管理期货补位、A 股宽基 ETF「择时 + 只认金叉」。持仓本身见<Link to="/invest/my-plan">我的持仓</Link>。
         不是投资建议，只是把这几条规则每个月的读数摆出来。
       </p>
       <OwnerRulesTodo />

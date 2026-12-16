@@ -58,23 +58,14 @@ export interface InvestDesk {
 
 export const INVEST_DESKS: InvestDesk[] = [
   {
-    id: 'plan', title: '组合与风险', compact: '组合', question: '资金目标是什么，当前组合承担了哪些风险？',
+    id: 'plan', title: '组合与风险', compact: '组合', question: '今天哪些仓位影响最大，组合风险集中在哪里？',
     groups: [
       {
-        id: 'personal', title: '个人计划',
-        hint: '只有本机计划会保存你填写的预算和检查日。',
+        id: 'portfolio', title: '我的组合',
         links: [
-          { path: '/invest/my-plan?view=local', label: '本机计划', short: '预算、配置与检查日', desc: '新建或查看自己的预算、配置、检查日、复盘与备份' },
-          { path: '/money-freedom', label: '财富自由计算器', short: '估算生活开支所需本金', desc: '480X + K×n + M + H 估算一生所需，结合储蓄与收益率推算自由年龄，并对照 4% 法则' },
-        ],
-      },
-      {
-        id: 'portfolio', title: '作者公开组合',
-        hint: '以下是作者的持仓、目标和约束，供复盘时参考。',
-        links: [
-          { path: '/invest/my-plan', label: '我的计划与持仓', short: '作者持仓、收益与风险', desc: '作者公开组合的收益对比、持仓明细、仓位分布与风险。个人预算和检查日请打开本机计划。' },
+          { path: '/invest/my-plan', label: '我的持仓', short: '今日盈亏、累计盈亏与仓位分布', desc: '查看作者公开模拟组合的持仓明细、各仓盈亏、收益对比和风险集中度。' },
           { path: '/invest/my-rules', label: '我的策略', short: '作者每月检查的四条规则', desc: '作者选用的四条规则：宏观攻守 v2.2 定美股股票比例、可转债双低放卫星、谷底回补 + 管理期货补位、A 股宽基 ETF「择时 + 只认金叉」；先给这个月要做什么，再是每条的读数、做法和代价；不构成投资建议' },
-          { path: '/investment-plan-2026', label: '2026 投资计划（作者示例）', short: '作者示例配置与红线', desc: '作者示例：三笔钱、再平衡、红线与回撤补仓，以及 AI 算力链等产业趋势判断；只读示例，不保存填写，自己的记录用「我的计划与持仓」' },
+          { path: '/investment-plan-2026', label: '2026 投资计划（作者示例）', short: '作者示例配置与红线', desc: '作者示例：三笔钱、再平衡、红线与回撤补仓，以及 AI 算力链等产业趋势判断；只读示例，不保存填写，自己的记录用「本机计划」' },
         ],
       },
       {
@@ -85,6 +76,14 @@ export const INVEST_DESKS: InvestDesk[] = [
           { path: '/invest/strategy/spec', label: '策略说明书', short: '现行规则的完整说明与依据', tabOf: '/invest/strategy', desc: '综合策略的完整规则：五档仓位怎么定、上限与按收益目标的配置、每条规则的检验依据、限制与版本记录' },
           { path: '/invest/macro-posture', label: '宏观攻守', short: '宏观指标与风险状态', tabOf: '/invest/strategy', desc: '参考九位宏观投资人公开方法提炼的美股综合攻守指标：五档仓位、置信度、距离改判，拿不准的指标分级放外圈；规则公开，附 1973 年以来回测；综合策略的页签' },
           { path: '/invest/market-radar', label: '市场雷达', short: '自建：估值、拥挤度与宽度', tabOf: '/invest/strategy', desc: '自建的指标体系，只从股市自身看冷热：流动性、估值、仓位与拥挤度、交易结构、盈利五个维度，每项给出读数、历史百分位与冷热；冷热的历史表现与综合分检验；综合策略的页签' },
+        ],
+      },
+      {
+        id: 'personal', title: '个人规划工具', collapsed: true,
+        hint: '只有本机计划会保存你填写的预算和检查日。',
+        links: [
+          { path: '/invest/my-plan?view=local', label: '本机计划', short: '预算、配置与检查日', desc: '新建或查看自己的预算、配置、检查日、复盘与备份' },
+          { path: '/money-freedom', label: '财富自由计算器', short: '估算生活开支所需本金', desc: '480X + K×n + M + H 估算一生所需，结合储蓄与收益率推算自由年龄，并对照 4% 法则' },
         ],
       },
     ],
@@ -363,7 +362,7 @@ export interface WorkbenchTool {
 // 页面名拼音首字母（与 ⌘K 公司索引同口径；手写维护，覆盖中文标签）
 const PAGE_PINYIN: Record<string, string> = {
   首页: 'sy', 全站目录: 'qzml', 全站蒲公英: 'qzpgy', 投资: 'tz', AI实验室: 'aisys', 博客: 'bk', 知识图谱: 'zstp', 自由之路: 'zyzl', 关于: 'gy',
-  本机计划: 'bjjh', 我的书: 'wds', 我的计划与持仓: 'wdjhycc', '2026 投资计划（作者示例）': '2026tzjhzzsl',
+  本机计划: 'bjjh', 我的书: 'wds', 我的持仓: 'wdcc', '2026 投资计划（作者示例）': '2026tzjhzzsl',
   观察盘: 'gcp', 综合策略: 'zhcl', 宏观攻守: 'hggs', 市场雷达: 'scld', 宏观温度: 'hgwd', 预测市场: 'ycsc', 全球行情: 'qqhq',
   'A股每日复盘': 'agmrfp', 'A 股板块轮动': 'agbkld', 涨停板块: 'ztbk', 产业格局: 'cygj', 主题研究: 'ztyj',
   公司研究: 'gsyj', 财报前瞻: 'cbqz', 国家队持仓: 'gjdcc', 候选池: 'hxc', 机会雷达: 'jhld',

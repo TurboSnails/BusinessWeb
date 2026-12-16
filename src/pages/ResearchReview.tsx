@@ -38,7 +38,7 @@ export default function ResearchReview(): JSX.Element {
 
       <Callout tone="info" title="一句话">
         研究方法已经接近机构水平，缺的是研究结论到真实账户之间的那一段：税、持仓纪律、风险汇总，以及让研究重心跟着真钱走。
-        本页不改任何规则、持仓或研究结论；持仓见<Link to="/invest/my-plan">我的计划与持仓</Link>，规则见<Link to="/invest/my-rules">我的策略</Link>，研究见<Link to="/invest/strategy-lab">研究中</Link>。
+        本页不改任何规则、持仓或研究结论；持仓见<Link to="/invest/my-plan">我的持仓</Link>，规则见<Link to="/invest/my-rules">我的策略</Link>，研究见<Link to="/invest/strategy-lab">研究中</Link>。
       </Callout>
 
       <section className="rr-section" aria-labelledby="rr-now">

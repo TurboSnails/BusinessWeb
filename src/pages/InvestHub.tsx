@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight, BookOpen, Building2, Calculator, ChartLine, C
 import SmartLink from '../components/SmartLink'
 import { InkHero, Page } from '../components/ui'
 import { INVEST_DESKS, SEARCHABLE_PAGES, searchPages } from '../data/siteMap'
+import { OWNER_LINES, OWNER_SLOTS } from '../features/investment-plan/ownerPortfolio'
 import { loadLocal } from '../features/candidates/store'
 import '../styles/hub-pages.css'
 import '../styles/invest-hub.css'
@@ -50,10 +51,10 @@ export default function InvestHub(): JSX.Element {
   return (
     <Page className="hub-page invest-hub">
       <InkHero variant="sub" artwork="invest" title="投资"
-        line="先想清楚能承担多少风险。"
-        hand="记下自己的计划，研究一家公司，再回头核对当初的判断。"
+        line="从我的持仓开始复盘。"
+        hand="看看今天的盈亏来自哪里，再对照持仓理由和仓位规则。"
         acts={<>
-          <Link to="/invest/my-plan?view=local" className="ss-btn ss-btn--primary">本机计划 <ArrowRight size={16} aria-hidden="true" /></Link>
+          <Link to="/invest/my-plan" className="ss-btn ss-btn--primary">我的持仓 <ArrowRight size={16} aria-hidden="true" /></Link>
           <Link to="/invest/strategy" className="ss-btn ss-btn--ghost">综合策略</Link>
         </>}
       />
@@ -92,7 +93,14 @@ export default function InvestHub(): JSX.Element {
               const body = <>
                 {group.hint && <p>{group.hint}</p>}
                 <div className="inv-list">
-                  {group.links.map(l => <Entry key={l.path} path={l.path} title={l.label} detail={l.short} />)}
+                  {group.links.map(l => l.path === '/invest/my-plan' ? (
+                    <Link key={l.path} to={l.path} className="inv-entry inv-holdings">
+                      <PieChart size={24} aria-hidden="true" />
+                      <span><strong>{l.label}</strong><small>{l.short}</small></span>
+                      <span className="inv-holdings__count">模拟组合 · {OWNER_SLOTS.length} 个已配置仓位 · {OWNER_LINES.length} 只证券</span>
+                      <ArrowRight size={19} aria-hidden="true" />
+                    </Link>
+                  ) : <Entry key={l.path} path={l.path} title={l.label} detail={l.short} />)}
                 </div>
               </>
               return <section key={group.id} id={'invest-' + group.id} className="inv-group">

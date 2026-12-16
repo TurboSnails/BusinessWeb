@@ -9,11 +9,18 @@ afterEach(cleanup)
 const open = (url = '/invest') => render(<MemoryRouter initialEntries={[url]}><InvestHub /></MemoryRouter>)
 
 describe('InvestHub', () => {
-  it('默认展示计划与组合，个人计划和作者持仓分开标明', () => {
+  it('默认先看我的持仓，个人规划工具收在最后', () => {
     const { container } = open()
-    expect([...container.querySelectorAll('.ss-hero a')].map(a => a.getAttribute('href'))).toEqual(['/invest/my-plan?view=local', '/invest/strategy'])
-    expect(screen.getByText('个人计划')).toBeTruthy()
-    expect(screen.getByText('作者公开组合')).toBeTruthy()
+    expect([...container.querySelectorAll('.ss-hero a')].map(a => a.getAttribute('href'))).toEqual(['/invest/my-plan', '/invest/strategy'])
+    expect(container.querySelector('.ss-hero .ss-btn--primary')?.textContent).toContain('我的持仓')
+    expect(container.querySelector('.inv-group a')?.getAttribute('href')).toBe('/invest/my-plan')
+    expect(container.querySelector('.inv-group:last-child')?.id).toBe('invest-personal')
+    const tools = container.querySelector('#invest-personal details') as HTMLDetailsElement
+    expect(tools.open).toBe(false)
+    fireEvent.click(tools.querySelector('summary')!)
+    expect(tools.open).toBe(true)
+    expect(within(tools).getByText('本机计划')).toBeTruthy()
+    expect(within(tools).getByText('财富自由计算器')).toBeTruthy()
     expect(screen.queryByText('因子实验室')).toBeNull()
   })
 
@@ -40,4 +47,11 @@ describe('InvestHub', () => {
     fireEvent.click(screen.getByRole('button', { name: '清空搜索' }))
     expect(container.querySelector('#invest-verify')).toBeTruthy()
   })
+})
+
+it('个人规划的旧锚点会展开工具，搜索仍能直达本机计划', () => {
+  const { container } = open('/invest#invest-personal')
+  expect(container.querySelector('#invest-personal details[open]')).toBeTruthy()
+  fireEvent.change(screen.getByRole('searchbox'), { target: { value: '本机计划' } })
+  expect(screen.getByText('本机计划').closest('a')?.getAttribute('href')).toBe('/invest/my-plan?view=local')
 })

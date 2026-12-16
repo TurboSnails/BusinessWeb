@@ -69,3 +69,21 @@
   .inv-entry { padding: 11px 14px; }
   .inv-group { margin-top: 20px; }
 }
+
+.inv-entry.inv-holdings {
+  grid-column: 1 / -1;
+  justify-content: flex-start;
+  gap: 16px;
+  padding: 18px 20px;
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 24%, var(--bg-card));
+}
+.inv-holdings strong { color: var(--accent-ink); font-size: 1.14rem; font-weight: 700; }
+.inv-holdings__count { margin-left: auto; color: var(--text-secondary); font-size: .85rem; }
+.inv-holdings:hover { border-color: var(--accent); }
+#invest-personal summary { font-weight: 500; color: var(--text-secondary); font-size: .92rem; }
+@media (max-width: 740px) {
+  .inv-entry.inv-holdings { gap: 12px; padding: 14px; }
+  .inv-holdings__count { display: none; }
+  .inv-holdings svg:last-child { margin-left: auto; }
+}

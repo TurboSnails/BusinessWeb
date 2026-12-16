@@ -1,3 +1,6 @@
+import { sumProfit, type ProfitRow } from '../ownerProfit'
+import { ProfitValue } from './ProfitValue'
+import { tone } from './profitFormat'
 import type { OwnerMarks } from '../ownerMarks'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, Binoculars } from 'lucide-react'
@@ -9,7 +12,20 @@ const money = (n: number) => '$' + n.toLocaleString('en-US', { minimumFractionDi
 const pct = (n: number) => (n * 100).toFixed(1) + '%'
 type Lookup = (code: string) => { href: string; title: string } | null
 
-export function OwnerSeats({ linkFor, marks }: { linkFor: Lookup; marks?: OwnerMarks }) {
+function SeatProfit({ slot, holdings }: { slot: typeof OWNER_SLOTS[number]; holdings: ProfitRow[] }) {
+  const rows = holdings.filter(row => slot.lines.some(line => line.code === row.code))
+  const complete = rows.length === slot.lines.length
+  const daily = complete ? sumProfit(rows, 'daily') : null
+  const cumulative = complete ? sumProfit(rows, 'cumulative') : null
+  return (
+    <dl className="owner-seats__profit" aria-label={slot.label + '盈亏'}>
+      <div><dt>今日盈亏</dt><dd className={tone(daily?.amount)}><ProfitValue profit={daily} /></dd></div>
+      <div><dt>累计盈亏</dt><dd className={tone(cumulative?.amount)}><ProfitValue profit={cumulative} /></dd></div>
+    </dl>
+  )
+}
+
+export function OwnerSeats({ linkFor, marks, holdings }: { linkFor: Lookup; marks?: OwnerMarks; holdings: ProfitRow[] }) {
   function asset(code: string, label: string) {
     if (code === 'SLV') return <a href="https://www.ishares.com/us/products/239855/ishares-silver-trust-fund" target="_blank" rel="noopener noreferrer" title="查看 iShares 白银信托">{label}</a>
     const link = linkFor(code)
@@ -53,6 +69,7 @@ export function OwnerSeats({ linkFor, marks }: { linkFor: Lookup; marks?: OwnerM
             ))}
             {s.manualTier != null && s.halfKelly === 0 && <p>手动保留{OWNER_TIER_LABEL[s.tier]} · 模型值 {pct(s.halfKelly)}</p>}
             {s.label === '白银' && <p>观察金银比反转，提前布局降息周期。</p>}
+            <SeatProfit slot={s} holdings={holdings} />
           </li>
         ))}
         <li className="owner-seats__china" data-tier={CHINA_RESERVE.tier}>
@@ -61,6 +78,7 @@ export function OwnerSeats({ linkFor, marks }: { linkFor: Lookup; marks?: OwnerM
             {CHINA_OPTIONS.map(c => <Link key={c.code} to={'/research-notes/' + c.market + '/' + c.code}>{c.name}</Link>)}
           </div>
           <p>四选一 · 待选，预留 {money(CHINA_RESERVE.budgetUsd)} 计入现金。</p>
+          <p className="owner-seats__pending">未建仓，暂不计算盈亏</p>
         </li>
       </ol>
       <p className="owner-seats__note">同档每仓预算相同，代码旁的比例为组内分配。整股取整后实际占比可能略有差异。模拟持仓成本 <b>{money(OWNER_CAPITAL_USD - cash)}</b>，现金 <b>{money(cash)}</b>。扣除中概股预留后，可用现金 <b>{money(freeCash)}</b>，占本金 {(freeCash / OWNER_CAPITAL_USD * 100).toFixed(2)}%。</p>

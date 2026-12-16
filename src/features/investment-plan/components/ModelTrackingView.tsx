@@ -1,4 +1,6 @@
-import { sumProfit, withProfit, type Profit, type ProfitRow } from '../ownerProfit'
+import { sumProfit, withProfit, type ProfitRow } from '../ownerProfit'
+import { ProfitValue } from './ProfitValue'
+import { pct, tone, usd } from './profitFormat'
 import type { OwnerMarks } from '../ownerMarks'
 // 「我的持仓与收益」：顶部一排关键数字（市值、收益、对比 QQQ / SPY、现金占比、持仓数），走势图，再是一张可排序、可按主题筛选的持仓表。
 // 按研究持仓记录的份额从建仓日起买入持有，和同样本金买 QQQ、SPY 比。只读计划文档。
@@ -10,14 +12,9 @@ import { TrackingChart, type ChartLine } from './TrackingChart'
 import { usePriceData } from './usePriceData'
 import { TableWrap } from '../../../components/ui'
 
-const pct = (v: number | null | undefined, digits = 1): string =>
-  v === null || v === undefined || !Number.isFinite(v) ? '—' : `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v * 100).toFixed(digits)}%`
 const share = (v: number | null | undefined, digits = 1): string => (v === null || v === undefined || !Number.isFinite(v) ? '—' : `${(v * 100).toFixed(digits)}%`)
 const pts = (v: number): string => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v * 100).toFixed(2)}`
-const usd = (v: number, digits = 0): string =>
-  `${v < 0 ? '−' : ''}$${Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits })}`
 const signedUsd = (v: number): string => (Math.abs(v) < 0.5 ? '$0' : `${v > 0 ? '+' : ''}${usd(v)}`)
-const tone = (v: number | null | undefined): string | undefined => (v === null || v === undefined || Math.abs(v) < 1e-9 ? undefined : v > 0 ? 'is-up' : 'is-down')
 
 type SortKey = 'label' | 'tier' | 'theme' | 'shares' | 'costPrice' | 'price' | 'value' | 'weight' | 'daily' | 'cumulative' | 'ret' | 'contrib'
 const COLUMNS: { key: SortKey; label: string; full: string; num: boolean }[] = [
@@ -69,11 +66,6 @@ function compareRows(a: ProfitRow, b: ProfitRow, key: SortKey, dir: 1 | -1, tier
   return (x - y) * dir
 }
 
-function ProfitValue({ profit }: { profit: Profit | null }) {
-  if (!profit) return <>—</>
-  return <>{profit.amount > 0 ? '+' : ''}{usd(profit.amount, 2)} <em>{pct(profit.rate, 2)}</em></>
-}
-
 function ProfitCells({ daily, cumulative }: Pick<ProfitRow, 'daily' | 'cumulative'>) {
   return (
     <>
@@ -118,7 +110,7 @@ export function ModelTrackingView({
   pendingSlot,
   linkFor,
 }: {
-  children?: React.ReactNode
+  children?: (holdings: ProfitRow[]) => React.ReactNode
   doc: PlanDocument
   marks?: OwnerMarks
   active?: boolean
@@ -342,7 +334,7 @@ export function ModelTrackingView({
     <section className="ip-track" aria-labelledby="ip-track-title">
       <h3 id="ip-track-title" className="ip-sr-only">收益：对比 QQQ / SPY</h3>
       {marks && <ProfitSummary holdings={holdings} marks={marks} value={navEnd} />}
-      {children}
+      {children?.(holdings)}
       <div className="ip-kpis" data-testid="ip-kpis" data-waiting={waiting ? 'true' : undefined}>
         {!marks && <div className="ip-kpi ip-kpi--lead">
           <span>当前市值</span>

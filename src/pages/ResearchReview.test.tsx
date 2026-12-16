@@ -33,7 +33,7 @@ describe('复盘页', () => {
     }
     expect(screen.getAllByRole('row')).toHaveLength(ROADMAP.length + 1)
     for (const d of DECISIONS) expect(screen.getByText(d.q)).toBeTruthy()
-    expect(screen.getByRole('link', { name: '我的计划与持仓' }).getAttribute('href')).toBe('/invest/my-plan')
+    expect(screen.getByRole('link', { name: '我的持仓' }).getAttribute('href')).toBe('/invest/my-plan')
     expect(screen.getByRole('link', { name: '我的策略' }).getAttribute('href')).toBe('/invest/my-rules')
   })
 })
