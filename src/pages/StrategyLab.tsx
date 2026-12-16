@@ -477,7 +477,7 @@ export default function StrategyLab(): JSX.Element {
   return (
     <Page className="cs-page ss-page lab-page">
       <header className="page-head cs-head">
-        <h1>研究中</h1>
+        <h1 className="visually-hidden">研究中</h1>
         <LeadText className="cs-head__lead" data-testid="lab-lead">{STRATEGY_LAB_LEAD}</LeadText>
         <TrioNav />
       </header>

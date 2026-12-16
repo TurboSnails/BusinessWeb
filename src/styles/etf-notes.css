@@ -7,6 +7,21 @@
 .notes-head p { max-width: 70ch; font-size: 0.9rem; }
 .notes-head a { text-underline-offset: 3px; }
 
+.notes-search {
+  display: block;
+  width: min(100%, 32rem);
+  min-height: var(--tap);
+  margin: 16px 0;
+  padding: 0 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--system-gray3);
+  font: inherit;
+  background: var(--bg-card);
+  color: var(--text-primary);
+}
+.notes-search:focus-visible { outline: 2px solid var(--accent); }
+.notes-page .notes-expand { display: block; margin: 16px auto; }
+
 .notes-filters {
   padding: var(--space-4) 0;
   border-top: 1px solid var(--border-subtle);

@@ -1,10 +1,12 @@
-// /invest/my-plan 顶部八块：作者写死的持仓（ownerPortfolio.ts）——「我的持仓与收益」（公司名链到站内公司页）、「我的策略」入口、「仓位分布与风险」、「估值与财报」、「两本账」（长线 / 波段、理由与证伪条件）、按新目标的评估、历史情景压力测试和「仓位控制建议」。
+// 作者公开组合按收益、风险承受能力、持仓依据与复盘规则阅读。
 // 2026-12-06 起不再用 25% 回撤线：压力测试不标超线，组合层不另设上限，改为按新目标报告（OwnerObjectiveCard）。
 // 对所有访客一样显示，不读本机计划；两块共用一个主题筛选：在主题表或「按主题」环形图点主题，上面的持仓表只看这个主题。
 import React, { useCallback, useMemo, useState } from 'react'
+import InvestmentOutline from '../../../components/InvestmentOutline'
 import { Link } from 'react-router-dom'
 import { holdingLink, useCompanyRefIndex } from '../../master-holdings/links'
-import { OWNER_LINES, OWNER_THEME_CAP_BPS, ownerPlanDocument, ownerThemeCaps, ownerTiers } from '../ownerPortfolio'
+import { CHINA_RESERVE, OWNER_LINES, ownerPlanDocument, ownerTiers } from '../ownerPortfolio'
+import { OwnerSeats } from './OwnerSeats'
 import { ModelTrackingView } from './ModelTrackingView'
 import { OwnerBooksSection } from './OwnerBooksSection'
 import { OwnerObjectiveCard } from './OwnerObjectiveCard'
@@ -15,15 +17,12 @@ import { ThemeRiskView } from './ThemeRiskView'
 
 export function OwnerPortfolioView(): JSX.Element {
   const doc = useMemo(() => ownerPlanDocument(), [])
-  const caps = useMemo(() => ownerThemeCaps(doc.research), [doc])
   const tiers = useMemo(() => ownerTiers(), [])
   const [theme, setTheme] = useState<string | null>(null)
   // 公司名 → 站内公司页（公司库有的去研究页，没有的美股代码去个股分析）
   const companyIndex = useCompanyRefIndex()
   const linkFor = useCallback((code: string) => {
-    // 港股 ADR（TCEHY、SOTGY）直接去公司库里的港股条目
-    const ref = OWNER_LINES.find(l => l.code === code)?.research
-    if (ref) return { href: `/research-notes/${ref.market}/${ref.code}`, title: '打开站内研究页' }
+    if (code === 'SLV') return null
     return holdingLink({ ticker: code }, companyIndex)
   }, [companyIndex])
   const sizingLines = useMemo<SizingLine[]>(
@@ -44,20 +43,24 @@ export function OwnerPortfolioView(): JSX.Element {
 
   return (
     <>
+      <InvestmentOutline label="组合复盘目录" items={[
+        { id: 'ip-holdings-title', label: '持仓收益' },
+        { id: 'ip-themes-title', label: '集中度' },
+        { id: 'ip-owner-stress-title', label: '压力测试' },
+        { id: 'ip-sizing-title', label: '仓位控制' },
+        { id: 'ip-owner-valuation-title', label: '估值财报' },
+        { id: 'ip-owner-books-title', label: '持仓依据' },
+        { id: 'ip-owner-objective-title', label: '目标评估' },
+        { id: 'ip-owner-rules-title', label: '策略规则' },
+      ]} />
       <section className="ip-holdings" aria-labelledby="ip-holdings-title">
         <h2 id="ip-holdings-title" className="ip-h2">
           我的持仓与收益
         </h2>
-        <ModelTrackingView doc={doc} themeFilter={theme} onThemeFilter={setTheme} tiers={tiers} linkFor={linkFor} />
+        <OwnerSeats linkFor={linkFor} />
+        <ModelTrackingView doc={doc} themeFilter={theme} onThemeFilter={setTheme} tiers={tiers} pendingSlot={CHINA_RESERVE} linkFor={linkFor} />
       </section>
-      <section className="ip-owner-rules" aria-labelledby="ip-owner-rules-title">
-        <h2 id="ip-owner-rules-title" className="ip-h2">我的策略</h2>
-        <p>宏观攻守 v2.2、可转债双低、谷底回补 + 管理期货补位、A 股 ETF 择时：这个月要做什么、每条的读数和代价，放在单独一页。<Link to="/invest/my-rules">打开「我的策略」</Link></p>
-      </section>
-      <ThemeRiskView doc={doc} fixedCaps={caps} currency="USD" activeTheme={theme} onThemePick={pickFromBelow} />
-      <OwnerValuationSection linkFor={linkFor} />
-      <OwnerBooksSection linkFor={linkFor} />
-      <OwnerObjectiveCard />
+      <ThemeRiskView doc={doc} allowThemeCaps={false} currency="USD" activeTheme={theme} onThemePick={pickFromBelow} />
       <section className="ip-owner-stress" aria-labelledby="ip-owner-stress-title">
         <StressSection
           doc={doc}
@@ -68,7 +71,14 @@ export function OwnerPortfolioView(): JSX.Element {
           }
         />
       </section>
-      <PositionSizingSection doc={doc} lines={sizingLines} themeCap={OWNER_THEME_CAP_BPS / 10000} />
+      <PositionSizingSection doc={doc} lines={sizingLines} />
+      <OwnerValuationSection linkFor={linkFor} />
+      <OwnerBooksSection linkFor={linkFor} />
+      <OwnerObjectiveCard />
+      <section className="ip-owner-rules" aria-labelledby="ip-owner-rules-title">
+        <h2 id="ip-owner-rules-title" className="ip-h2">我的策略</h2>
+        <p>宏观攻守 v2.2、可转债双低、谷底回补 + 管理期货补位、A 股 ETF 择时：这个月要做什么、每条的读数和代价，放在单独一页。<Link to="/invest/my-rules">打开「我的策略」</Link></p>
+      </section>
     </>
   )
 }

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { BookOpen, Bot, ChartLine, ChevronRight, Compass, House, Info, Menu, Network, Search, X, type LucideIcon } from 'lucide-react'
+import { BookOpen, Bot, ChartLine, ChevronRight, Compass, House, Info, Menu, LayoutGrid, Search, X, type LucideIcon } from 'lucide-react'
 import { NAV_ITEMS, isNavActive } from '../data/siteMap'
 import { useCommandPalette } from './CommandPalette'
 import { paletteShortcut } from '../utils/shortcut'
@@ -10,7 +10,7 @@ const NAV_ICONS: Record<string, LucideIcon> = {
   '/invest': ChartLine,
   '/ai': Bot,
   '/blog': BookOpen,
-  '/knowledge': Network,
+  '/directory': LayoutGrid,
   '/life': Compass,
   '/about': Info,
 }

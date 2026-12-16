@@ -1,0 +1,35 @@
+import React from 'react'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { MemoryRouter } from 'react-router-dom'
+import { afterEach, describe, expect, it } from 'vitest'
+import { SEARCHABLE_PAGES } from '../data/siteMap'
+import Directory from './Directory'
+
+afterEach(cleanup)
+function openDirectory(url = '/directory') {
+  render(<MemoryRouter initialEntries={[url]}><Directory /></MemoryRouter>)
+  return within(screen.getByRole('navigation', { name: '目录结果' }))
+}
+
+describe('全站目录', () => {
+  it('每个登记入口只列一次，保留独立工具和查询串，标出访问条件', () => {
+    const list = openDirectory()
+    const paths = list.getAllByRole('link').map(a => a.getAttribute('href'))
+    expect(paths.sort()).toEqual(SEARCHABLE_PAGES.map(p => p.path).filter(p => p !== '/directory').sort())
+    expect(list.getByRole('link', { name: /知识图谱.*访问码/ })).toBeTruthy()
+    expect(list.getByRole('link', { name: /全站蒲公英.*地图/ })).toBeTruthy()
+  })
+  it('可以按分类、关键词和拼音筛选，保留深链并可清空', () => {
+    const list = openDirectory('/directory?section=tools')
+    expect(list.queryByText('公司研究')).toBeNull()
+    expect(list.getByText('伯格预期收益').closest('a')?.getAttribute('href')).toBe('/invest/index-valuation?tab=bogle')
+    const box = screen.getByRole('searchbox')
+    fireEvent.change(box, { target: { value: '不存在的页面' } })
+    expect(list.queryAllByRole('link')).toHaveLength(0)
+    fireEvent.click(screen.getByRole('button', { name: '清空筛选' }))
+    fireEvent.change(box, { target: { value: 'gsyj' } })
+    expect(list.getByText('公司研究').closest('a')?.getAttribute('href')).toBe('/research-notes')
+    fireEvent.click(screen.getByRole('button', { name: 'AI实验室' }))
+    expect(list.queryByText('公司研究')).toBeNull()
+  })
+})

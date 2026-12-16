@@ -61,7 +61,7 @@ export default function MacroPosture(): JSX.Element {
   return (
     <Page className="mp-page">
       <header className="page-head mp-head">
-        <h1>宏观攻守</h1>
+        <h1 className="visually-hidden">宏观攻守</h1>
         <LeadText className="mp-head__lead" data-testid="mp-head-lead">
           {market === 'us' ? MACRO_POSTURE_LEAD : MACRO_POSTURE_LEAD_LEGACY}
         </LeadText>

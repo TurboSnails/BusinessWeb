@@ -24,7 +24,7 @@ export default function DevTeamGuide(): JSX.Element {
     <Page variant="reading" className="lab-page learning-page skill-guide-page">
       <Link to="/ai#lab-skills" className="lab-back">← 返回 AI 实验室</Link>
       <header className="page-head">
-        <h1>dev-team 使用说明</h1>
+        <h1 data-scene="studio">dev-team 使用说明</h1>
         <p>从安装、自检和项目配置开始，了解派工、审查、交接与验证范围。</p>
         <div className="skill-download-actions">
           <a className="skill-download" href={`${import.meta.env.BASE_URL}ai-skills/dev-team.zip`} download="dev-team.zip">下载 dev-team ZIP</a>

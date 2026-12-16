@@ -50,9 +50,10 @@
 
 .cand-flow li {
   position: relative;
-  padding: 10px 12px 10px 40px;
-  border-radius: var(--radius-md);
-  background: var(--accent-soft);
+  padding: 15px 16px 15px 48px;
+  border: 1px solid var(--panel-tint);
+  border-radius: var(--radius-lg);
+  background: var(--panel-wash);
   color: var(--text-secondary);
   font-size: 0.82rem;
   line-height: 1.6;
@@ -62,22 +63,24 @@
 .cand-flow li::before {
   content: counter(cand-step);
   position: absolute;
-  top: 10px;
-  left: 12px;
+  top: 13px;
+  left: 14px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: var(--accent-ink);
-  color: var(--bg-card);
+  width: 25px;
+  height: 25px;
+  border-radius: 9px;
+  background: var(--panel-tint);
+  color: var(--panel-ink);
   font-size: 0.75rem;
   font-weight: 600;
 }
 
 .cand-flow strong {
   display: block;
+  font-size: .93rem;
+  margin-bottom: 4px;
   color: var(--text-primary);
 }
 
@@ -1009,3 +1012,6 @@
     display: none;
   }
 }
+
+.cand-guide { margin: 16px 0; }
+.cand-guide summary { font-size: .92rem; font-weight: 600; color: var(--accent-ink); cursor: pointer; padding: 8px 0; }

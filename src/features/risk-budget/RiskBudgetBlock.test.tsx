@@ -183,7 +183,7 @@ describe('风险预算读数 · 渲染', () => {
   it('没有现金数据时给出填写计划的链接', () => {
     view({ cash: cashReading(null, '2026-11-29') })
     const card = screen.getByTestId('rb-cash')
-    expect(within(card).getByRole('link', { name: /去填写「我的计划与持仓」/ }).getAttribute('href')).toBe('/invest/my-plan')
+    expect(within(card).getByRole('link', { name: /去填写「我的计划与持仓」/ }).getAttribute('href')).toBe('/invest/my-plan?view=local')
     expect(card.textContent).not.toMatch(/个月必要开支/)
   })
 

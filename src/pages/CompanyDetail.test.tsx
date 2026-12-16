@@ -140,6 +140,80 @@ it('沪深详情先呈现研究内容，估值加载后目录与卡片一致', a
   })
 }, 20_000)
 
+describe('按投研问题分组', () => {
+  const GROUPS = ['研究结论', '业务与财务', '估值与情景', '风险与反证', '决策与跟踪']
+  const groupSections = () => [...document.querySelectorAll<HTMLElement>('.cd-main > [data-cd-group]')]
+  const idsIn = (g: HTMLElement) => [...g.querySelectorAll<HTMLElement>('[id]')].map(e => e.id)
+  const pos = (g: HTMLElement, id: string) => idsIn(g).indexOf(id)
+
+  it('600519：五个分组按固定顺序，卡片落在对应分组并保持原 id 与顺序', async () => {
+    await renderAt('/research-notes/cn/600519')
+    await h1('贵州茅台')
+    await waitFor(() => expect(document.querySelector('#company-valuation')).toBeTruthy())
+    const gs = groupSections()
+    expect(gs.map(g => g.getAttribute('data-cd-title'))).toEqual(GROUPS)
+    expect(gs.map(g => g.querySelector(':scope > h2')?.textContent)).toEqual(GROUPS)
+    const [concl, biz, val, risk, decision] = gs
+    const before = (g: HTMLElement, ids: string[]) => {
+      const p = ids.map(id => pos(g, id))
+      expect(p.every(i => i >= 0), `${ids.join(',')} 都应在 ${g.id}`).toBe(true)
+      expect([...p].sort((a, b) => a - b)).toEqual(p)
+    }
+    before(concl, ['cd-signals', 'cd-headline'])
+    before(biz, ['cd-profile', 'cd-proscons', 'cd-industry', 'cd-lynch', 'cd-metrics', 'cd-thesis'])
+    before(val, ['company-scenarios', 'company-valuation', 'cd-quick-dcf'])
+    before(risk, ['cd-risk', 'cd-bullbear'])
+    before(decision, ['cd-discipline', 'cd-next', 'cd-asof'])
+    // 研究来源/时效提示在结论组，旧估值不得混进结论组
+    expect(concl.querySelector('[role="note"].section-archived')).toBeTruthy()
+    expect(concl.querySelector('#company-valuation, #company-scenarios')).toBeNull()
+    // 行情图锚点链接仍指向三情景
+    expect(document.querySelector('#company-scenarios')).toBeTruthy()
+  }, 20_000)
+
+  it('目录与正文同层级：分组为一级，子项只含存在的卡片，无死链接', async () => {
+    await renderAt('/research-notes/cn/600519')
+    await h1('贵州茅台')
+    await waitFor(() => expect(document.querySelector('.cd-toc--desktop .cd-toc__group')).toBeTruthy())
+    const desktop = document.querySelector('.cd-toc--desktop') as HTMLElement
+    const groupLinks = [...desktop.querySelectorAll<HTMLAnchorElement>('.cd-toc__group > a')]
+    expect(groupLinks.map(a => a.textContent)).toEqual(GROUPS)
+    const hrefs = [...desktop.querySelectorAll<HTMLAnchorElement>('a')].map(a => a.getAttribute('href')!.slice(1))
+    for (const id of hrefs) expect(document.getElementById(id), `目录项 #${id} 必须存在`).toBeTruthy()
+    // 每个分组的子项都在对应正文分组内
+    for (const g of groupSections()) {
+      const sub = [...desktop.querySelectorAll<HTMLAnchorElement>(`.cd-toc__group > a[href="#${g.id}"] ~ .cd-toc__sub a`)]
+      expect(sub.length).toBeGreaterThan(0)
+      for (const a of sub) expect(g.contains(document.getElementById(a.getAttribute('href')!.slice(1)))).toBe(true)
+    }
+    // 条件块缺失时不出现目录项：沪深没有 AI 之外的 hk 研究报告卡
+    if (!document.getElementById('cd-pitfalls')) expect(desktop.querySelector('a[href="#cd-pitfalls"]')).toBeNull()
+    if (!document.getElementById('cd-auto')) expect(desktop.querySelector('a[href="#cd-auto"]')).toBeNull()
+    // 点击分组目录滚动到分组标题
+    const scroll = vi.fn()
+    Element.prototype.scrollIntoView = scroll
+    fireEvent.click(groupLinks[3])
+    expect(scroll).toHaveBeenCalled()
+  }, 20_000)
+
+  it('条件块：程序化页警告在结论组，口径与陷阱在决策组，缺失时无目录项', async () => {
+    await renderAt('/research-notes/us/WEC')
+    await h1('WEC能源')
+    const concl = document.getElementById('cd-group-conclusion')!
+    const decision = document.getElementById('cd-group-decision')!
+    expect(concl.contains(document.getElementById('cd-headline'))).toBe(true)
+    const auto = document.getElementById('cd-auto')
+    if (auto) expect(concl.contains(auto)).toBe(true)
+    const pit = document.getElementById('cd-pitfalls')
+    if (pit) expect(decision.contains(pit)).toBe(true)
+    await waitFor(() => {
+      const toc = document.querySelector('.cd-toc--desktop')!
+      expect(!!toc.querySelector('a[href="#cd-pitfalls"]')).toBe(!!document.getElementById('cd-pitfalls'))
+      expect(!!toc.querySelector('a[href="#cd-auto"]')).toBe(!!document.getElementById('cd-auto'))
+    })
+  }, 20_000)
+})
+
 describe('无效地址', () => {
   it('未知市场不回退美股，不打开苹果', async () => {
     await renderAt('/research-notes/invalid/AAPL')

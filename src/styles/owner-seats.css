@@ -1,0 +1,55 @@
+.owner-seats { margin: 14px 0 26px; }
+.owner-seats__head, .owner-seats__row, .owner-seats__watch > div, .owner-seats__watch span {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+.owner-seats__head { margin-bottom: 12px; color: var(--text-secondary); font-size: .9rem; }
+.owner-seats__head h3 { margin: 0; font-size: 1.1rem; color: var(--text-primary); }
+.owner-seats .owner-seats__guide { margin: 0 0 12px; font-variant-numeric: tabular-nums; }
+.owner-seats__grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.owner-seats__grid > li {
+  padding: 14px 17px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  min-width: 0;
+}
+.owner-seats__grid > li[data-tier="1"] { background: var(--accent-soft); }
+.owner-seats__grid .owner-seats__china { border-style: dashed; }
+.owner-seats__row { gap: 5px 9px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.owner-seats__row + .owner-seats__row { margin-top: 8px; font-size: .86rem; }
+.owner-seats__row small, .owner-seats__watch small { font-size: .78rem; color: var(--text-secondary); }
+.owner-seats__row b, .owner-seats__budget { margin-left: auto; }
+.owner-seats__row b { color: var(--accent-ink); font-size: 1.06rem; }
+.owner-seats__budget { font-weight: 550; }
+.owner-seats a { color: var(--accent-ink); font-weight: 550; text-underline-offset: 3px; }
+.owner-seats p { color: var(--text-secondary); margin: 9px 0 0; font-size: .86rem; line-height: 1.65; }
+.owner-seats .owner-seats__grid p { font-size: .8rem; }
+.owner-seats .owner-seats__note { margin-top: 13px; }
+.owner-seats__method { margin: 4px 0 12px; font-size: .87rem; }
+.owner-seats__method summary { padding: 9px 0; color: var(--accent-ink); cursor: pointer; font-weight: 600; }
+.owner-seats__scroll { overflow-x: auto; margin: 14px 0; }
+.owner-seats__scroll table { min-width: 640px; font-variant-numeric: tabular-nums; }
+.owner-seats__watch { padding: 14px 18px; background: color-mix(in srgb, var(--accent-warm) 8%, transparent); border-radius: var(--radius-md); }
+.owner-seats__watch > div + div { margin-top: 9px; gap: 8px 20px; }
+.owner-seats__watch span { gap: 3px; font-size: .85rem; }
+.owner-seats__watch svg { color: var(--warm-ink); }
+@media (max-width: 1023px) {
+  .owner-seats__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .owner-seats__china { grid-column: 1 / -1; }
+}
+@media (max-width: 639px) {
+  .owner-seats__grid { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .owner-seats__grid > li { padding: 10px 13px; }
+  .owner-seats__row + .owner-seats__row { margin-top: 3px; }
+  .owner-seats__watch span { min-height: 34px; }
+}

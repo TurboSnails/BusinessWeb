@@ -125,8 +125,10 @@ describe('候选池页', () => {
     expect(added.getAttribute('aria-pressed')).toBe('true')
     expect(screen.getByRole('tab', { name: /我的候选 · 1/ })).toBeTruthy()
     expect(JSON.parse(localStorage.getItem('rn-candidates')!)).toHaveLength(1)
+    expect(screen.queryByLabelText('候选池概况')).toBeNull()
 
     fireEvent.click(screen.getByRole('tab', { name: /我的候选/ }))
+    expect(screen.getByLabelText('候选池概况')).toBeTruthy()
     await waitFor(() => expect(screen.getAllByRole('row')).toHaveLength(2))
     fireEvent.click(screen.getByRole('tab', { name: '研究筛出' }))
     fireEvent.click(screen.getByRole('button', { name: label.replace('加入我的池', '移出我的池') }))

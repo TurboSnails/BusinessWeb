@@ -104,7 +104,6 @@ export default function IndexValuation(): JSX.Element {
     <Page>
       <PageTitle>指数估值</PageTitle>
       <header className="page-head">
-        <h1>指数估值</h1>
         <p data-testid="iv-head-lead">{INDEX_VALUATION_LEAD}</p>
         <p className="page-related" role="navigation" aria-label="相关页面">
           <SmartLink to="/index-panorama/">指数全景</SmartLink>

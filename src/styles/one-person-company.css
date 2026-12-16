@@ -24,7 +24,7 @@
 }
 
 .opc-hero > p {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 1.125rem;
   line-height: 2;
   color: var(--text-primary);
@@ -50,7 +50,7 @@
 }
 
 .opc-journey__now strong {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 1.375rem;
   color: var(--warm-ink);
 }
@@ -164,7 +164,7 @@
 
 .opc-head h2 {
   margin-bottom: 10px;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 1.625rem;
   font-weight: 600;
   line-height: 1.4;
@@ -180,7 +180,7 @@
 
 .opc-sub {
   margin: 40px 0 14px;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 1.1875rem;
   font-weight: 600;
   color: var(--text-primary);
@@ -345,7 +345,7 @@
   position: absolute;
   top: 16px;
   right: 20px;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 1.75rem;
   color: var(--border-primary);
 }
@@ -450,7 +450,7 @@
 }
 
 .opc-years__y {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 1.25rem;
   font-weight: 600;
   color: var(--accent-warm);
@@ -594,7 +594,7 @@
 }
 
 .opc-stage__title {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 1.125rem;
   font-weight: 600;
   color: var(--text-primary);
@@ -755,7 +755,7 @@
   height: 30px;
   border: 1px solid var(--hub-link);
   border-radius: 50%;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 0.9375rem;
   color: var(--hub-link);
   background: var(--bg-primary);
@@ -791,7 +791,7 @@
 
 .opc-gates__id {
   margin-right: 8px;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   color: var(--accent-warm);
 }
 
@@ -816,7 +816,7 @@
 }
 
 .opc-evidence dt {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-weight: 600;
   color: var(--hub-link);
 }
@@ -959,7 +959,7 @@
 
 .opc-targets strong {
   display: block;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 1.375rem;
   font-weight: 600;
   color: var(--text-primary);
@@ -1006,7 +1006,7 @@
 
 .opc-sunday h3 {
   margin: 0 0 14px;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 1.1875rem;
 }
 

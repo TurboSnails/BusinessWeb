@@ -272,7 +272,7 @@
 }
 
 .avs-ms__id {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 1.25rem;
   color: var(--accent-warm);
 }

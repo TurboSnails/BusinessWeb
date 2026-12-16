@@ -1,4 +1,4 @@
-// 作者持仓区的「仓位控制建议」：一、半凯利 + 仓位硬上限（逐只算，套档位、主题、组合三道上限）；二、彼得·林奇真实的仓位配置。
+// 作者持仓区的「仓位控制建议」：一、半凯利 + 仓位硬上限（逐只试算，以档位目标为准）；二、彼得·林奇真实的仓位配置。
 // 只给参考上限，不是买卖指令。事实与引文只用 docs/research/position-sizing-2026-12-02/SOURCES.md 核对过的内容。
 // 胜率是访客的主观输入，连同手填的赔率只存在组件状态和本机浏览器（localStorage，读写失败就只在本次有效）。
 import React, { useEffect, useMemo, useState } from 'react'
@@ -23,7 +23,7 @@ import {
 import { useStressCheck } from './StressSection'
 import { TableWrap } from '../../../components/ui'
 
-export type SizingLine = { code: string; name: string; theme: string; label: string; target: number; kind?: 'crypto' }
+export type SizingLine = { code: string; name: string; theme: string; label: string; target: number; kind?: 'crypto' | 'silver' }
 
 const STORE_KEY = 'ip-position-sizing-v1'
 type Stored = { p: Record<string, number>; b: Record<string, number> }
@@ -189,7 +189,7 @@ export function PositionSizingSection({
   doc: PlanDocument
   lines: readonly SizingLine[]
   /** 主题上限（占组合，0~1） */
-  themeCap: number
+  themeCap?: number
   /** 回撤线（如 0.25）：给了就按压力测试最深一次粗算组合层上限；不给（作者持仓 2026-12-06 起）组合层不另设 */
   drawdownLine?: number
   loadResearch?: (codes: readonly string[]) => Promise<Record<string, HoldingResearch>>
@@ -264,7 +264,7 @@ export function PositionSizingSection({
   const odds: Record<string, Odds> = {}
   for (const l of lines) {
     const sc = research?.[l.code]?.scenario
-    odds[l.code] = l.kind === 'crypto'
+    odds[l.code] = l.kind
       ? { ok: false, reason: '不是公司，没有研究页情景' }
       : !sc
         ? { ok: false, reason: research === undefined ? '研究数据载入中' : '站内没有这家公司的研究页情景' }
@@ -333,7 +333,7 @@ export function PositionSizingSection({
       <h2 id="ip-sizing-title" className="ip-h2">
         仓位控制建议
       </h2>
-      <p className="ip-muted">用半凯利算每只的参考上限，再套档位、主题、组合三道硬上限；另对照彼得·林奇怎么配仓位。只是参考，不是买卖指令。</p>
+      <p className="ip-muted">逐只用半凯利试算，结果以各自的目标比例为限。下方另列彼得·林奇的配置作对照。</p>
 
       <div className="ip-kpis ip-sizing-kpis" data-testid="ip-sizing-kpis">
         <div className="ip-kpi">
@@ -355,7 +355,7 @@ export function PositionSizingSection({
       </div>
 
       <p className="ip-muted" data-testid="ip-sizing-summary">
-        按当前输入，{sized.rows.length} 只里有 {overCount} 只的当前占比高于建议上限。
+        这里用研究情景和自填胜率做独立试算，不改动上方的周收益模型。按当前输入，{sized.rows.length} 只里有 {overCount} 只的当前占比高于建议上限。
         {weights.asOf ? `当前占比按 ${weights.asOf} 收盘价计` : '当前占比在价格载入前按成本计'}
         {weights.costOnly.length ? `，${weights.costOnly.join('、')} 没有价格数据、按成本计` : ''}。
         胜率 50% 时，赔率低于 1 的持仓全凯利为 0；这说明研究页的悲观情景离现价比基准情景更远，不等于必须卖出。
@@ -363,7 +363,7 @@ export function PositionSizingSection({
       <details className="ip-details ip-sizing-fold ip-sizing-section" data-testid="ip-sizing-kelly">
         <summary>逐只看：半凯利 + 硬上限的建议上限（{overCount} / {sized.rows.length} 只高于上限）</summary>
       <details className="ip-details ip-sizing-fold">
-        <summary>计算步骤：赔率、胜率、半凯利与三道硬上限怎么来的</summary>
+        <summary>计算步骤：赔率、胜率、半凯利与{themeCap == null ? '' : '三道'}硬上限怎么来的</summary>
         <ul className="ip-sizing-steps">
           <li>
             赔率 b =（基准情景价 − 现价）÷（现价 − 悲观情景价），取自本站公司研究页
@@ -374,7 +374,7 @@ export function PositionSizingSection({
           </li>
           <li>全凯利 f* = p − (1 − p) ÷ b，算出负数记为 0（不下注）；半凯利 = f* ÷ 2。</li>
           <li>
-            硬上限取最小：每只的目标比例（如 AVGO 13%）；主题上限 {pct0(themeCap)}（同主题的持仓合计）；组合上限
+            每只的硬上限以目标比例为准。{themeCap != null && <>同一主题合计上限为 {pct0(themeCap)}。</>}组合上限
             {drawdownLine == null
               ? '不另设——不设回撤上限，股票和加密合计对应的 2008 级别回撤见上面的读数表'
               : portfolioCap != null
@@ -388,7 +388,7 @@ export function PositionSizingSection({
       </details>
       {sized.scale < 1 && sized.portfolioCap != null && (
         <p className="ip-stress-line is-breached" data-testid="ip-sizing-scale">
-          {lines.length} 只的档位目标与主题上限合计 {pct(sized.capSum)}，超过组合上限 {pct0(sized.portfolioCap)}，所以每只的硬上限都按同一比例缩到原来的 {sized.scale.toFixed(2)} 倍；建议上限加起来不会超过 {pct0(sized.portfolioCap)}。
+          {lines.length} 只的参考上限合计 {pct(sized.capSum)}，超过组合上限 {pct0(sized.portfolioCap)}，所以每只的硬上限都按同一比例缩到原来的 {sized.scale.toFixed(2)} 倍；建议上限加起来不会超过 {pct0(sized.portfolioCap)}。
         </p>
       )}
       {research === null && (
@@ -489,7 +489,7 @@ export function PositionSizingSection({
                       <td className="ip-sizing-col-detail">
                         {pct(r.hardCap)}
                         <small>
-                          档位 {pct0(r.tierCap)}
+                          目标 {Number((r.tierCap * 100).toFixed(2))}%
                           {r.themeCap < r.tierCap ? `，主题分摊 ${pct(r.themeCap)}` : ''}
                         </small>
                       </td>
@@ -556,7 +556,7 @@ export function PositionSizingSection({
                         <dd>
                           {pct(r.hardCap)}
                           <small>
-                            档位 {pct0(r.tierCap)}
+                            目标 {Number((r.tierCap * 100).toFixed(2))}%
                             {r.themeCap < r.tierCap ? `，主题分摊 ${pct(r.themeCap)}` : ''}
                           </small>
                         </dd>
@@ -583,7 +583,7 @@ export function PositionSizingSection({
             <cite>Thorp 2006，pp.402、409、411</cite>
           </li>
           <li>
-            逐只算的凯利不考虑相关性：多资产时 F* = C⁻¹(M − R)，相关性通过协方差矩阵进入，不能每只单独算完再相加。同主题的持仓常常一起涨跌，所以另设主题上限和组合上限。
+            逐只算的凯利不考虑相关性：多资产时 F* = C⁻¹(M − R)，相关性通过协方差矩阵进入，不能每只单独算完再相加。同主题的持仓可能一起涨跌，可在集中度和压力测试中查看共同风险。
             <cite>Thorp 2006，p.418</cite>
           </li>
           <li>
@@ -706,7 +706,7 @@ export function PositionSizingSection({
       )}
       {unclassified && (
         <p className="ip-muted">
-          未分类：{unclassified.codes.join('、')}——本站没有它们的林奇分类{lines.some(l => l.kind === 'crypto') ? '；比特币不是公司，六类不适用' : ''}。
+          未分类：{unclassified.codes.join('、')}——本站没有它们的林奇分类{lines.some(l => l.kind === 'silver') ? '。白银不适用公司分类' : ''}{lines.some(l => l.kind === 'crypto') ? '；比特币不是公司，六类不适用' : ''}。
         </p>
       )}
 

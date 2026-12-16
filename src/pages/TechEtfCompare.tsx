@@ -1,3 +1,4 @@
+import InvestmentOutline from '../components/InvestmentOutline'
 import React, { useEffect, useState } from 'react'
 import { LoadError, Page, PageDataFreshness, TableWrap, type DatasetFreshnessItem } from '../components/ui'
 import { datasetErrorText, isAbortError, loadDataset } from '../utils/dataJson'
@@ -154,7 +155,22 @@ export default function TechEtfCompare(): JSX.Element {
     {load.state === 'ok' && <>
       <PageDataFreshness datasets={[{ label: '价格截至', freshness: load.freshness }]}
         note={load.data.priceFailures.length ? `本次未取到：${load.data.priceFailures.join('；')}（沿用上次）` : undefined} />
+      <InvestmentOutline label="科技基金比较目录" items={[
+        { id: 'tec-glance-title', label: '结论' },
+        { id: 'tec-hold-title', label: '持仓敞口' },
+        { id: 'tec-table-title', label: '收益对比' },
+        { id: 'tec-chart-title', label: '走势回撤' },
+        { id: 'tec-crisis-title', label: '压力时期' },
+        { id: 'tec-since-title', label: '起点影响' },
+        { id: 'tec-howto-title', label: '选择标准' },
+        { id: 'tec-notes-title', label: '基金资料' },
+      ]} />
       <Glance data={load.data} />
+
+      <section className="tec-section" aria-labelledby="tec-hold-title">
+        <h2 id="tec-hold-title">持仓</h2>
+        <HoldingsSection data={load.data} />
+      </section>
 
       <section className="tec-section" aria-labelledby="tec-table-title">
         <h2 id="tec-table-title">对比表</h2>
@@ -168,30 +184,25 @@ export default function TechEtfCompare(): JSX.Element {
         <GrowthPanel data={load.data} />
       </section>
 
-      <section className="tec-section" aria-labelledby="tec-since-title">
-        <h2 id="tec-since-title">起点不同，结论不同</h2>
-        <p className="tec-lead">从表里这些日子买入、一直拿到 {load.data.asOf}，每年比 QQQ 多（+）或少（−）几个百分点。从泡沫顶部买和从底部买，得出的「谁更好」可能相反。</p>
-        <SinceStartTable data={load.data} />
-      </section>
-
       <section className="tec-section" aria-labelledby="tec-crisis-title">
         <h2 id="tec-crisis-title">历次大跌跌了多少</h2>
         <p className="tec-lead">逐日收盘计算的最大回撤，红色 = 超过 25%。<sup>*</sup> 表示基金在这轮下跌中途才成立，只算了它经历的那一段。</p>
         <CrisisTable data={load.data} />
       </section>
 
-      <section className="tec-section" aria-labelledby="tec-hold-title">
-        <h2 id="tec-hold-title">持仓</h2>
-        <HoldingsSection data={load.data} />
+      <section className="tec-section" aria-labelledby="tec-since-title">
+        <h2 id="tec-since-title">起点不同，结论不同</h2>
+        <p className="tec-lead">从表里这些日子买入、一直拿到 {load.data.asOf}，每年比 QQQ 多（+）或少（−）几个百分点。从泡沫顶部买和从底部买，得出的「谁更好」可能相反。</p>
+        <SinceStartTable data={load.data} />
       </section>
 
       <section className="tec-section tec-howto" aria-labelledby="tec-howto-title">
         <h2 id="tec-howto-title">怎么选</h2>
         <ol>
-          <li><strong>先看回撤能不能扛。</strong>{summarize(load.data).within25.length === 0 ? '表里每只基金的历史最大回撤都超过 25%。' : `表里只有 ${summarize(load.data).within25.map(f => f.symbol).join('、')} 的历史最大回撤没超过 25%。`}如果你的上限是 25%，单只科技基金都不该占满仓位，要和债券、现金或更稳的资产搭配，用整个组合的回撤去对上限。</li>
-          <li><strong>再看和 QQQ 重合多少。</strong>重合度高（XLK、VGT、FTEC、MGK 一类）的基金，和已有的 QQQ 一起买几乎不增加分散，只是换了个集中方式；重合低的（半导体、软件、等权）才是真正不同的押注，波动也更大。</li>
+          <li><strong>先看回撤能不能扛。</strong>{summarize(load.data).within25.length === 0 ? '表里每只基金的历史最大回撤都超过 25%。' : `表里只有 ${summarize(load.data).within25.map(f => f.symbol).join('、')} 的历史最大回撤没超过 25%。`}25% 是本页的比较刻度。组合层面的回撤还取决于各类资产的权重及其相关性。</li>
+          <li><strong>再看和 QQQ 重合多少。</strong>比较共同持仓及其权重。即使基金名称不同，也可能集中在同一批公司。</li>
           <li><strong>看超额是不是稳定。</strong>滚动 5 年胜率接近 50%、中位超额接近 0，说明「跑赢」主要取决于你从哪天开始；只在最近几年领先的，多半是赶上了某几只股票的行情。</li>
-          <li><strong>同一指数挑便宜的。</strong>跟踪同一个指数时（QQQ 与 QQQM、VGT 与 FTEC），费率低、规模够大、买卖价差小的更划算，长期每年差几个基点也会累积。</li>
+          <li><strong>核对跟踪指数和成本。</strong>只有跟踪标的一致时，费率、跟踪偏差和买卖价差才适合直接比较。</li>
           <li><strong>别用过去的收益排名挑基金。</strong>半导体近几年最好，但 2000–02 年也跌得最深；规则上先定好仓位上限和再平衡方式，再决定放哪只。</li>
         </ol>
         <p className="tec-disclaimer">本页只整理公开数据，不推荐买入或卖出任何一只基金。</p>

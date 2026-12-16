@@ -18,16 +18,15 @@ export const LEDGER_SNAPSHOT = {
   objectiveChanges: 4,
 } as const
 
-export type Exposure = { aiTagged: number; aiWithIntc: number; crypto: number; topTwo: number }
+export type Exposure = { aiTagged: number; crypto: number; topTwo: number }
 
-/** 按建仓成本算的集中度（%，占本金）：AI 标签 = 主题以「AI趋势」开头；英特尔单列主题「美国半导体制造」 */
+/** 按建仓成本算的集中度（%，占本金）：AI 包含芯片、云和医疗应用 */
 export function ownerExposure(lines = OWNER_LINES, capital = OWNER_CAPITAL_USD): Exposure {
   const pct = (xs: readonly { costUsd: string }[]): number => Math.round(xs.reduce((s, l) => s + Number(l.costUsd), 0) / capital * 1000) / 10
-  const ai = lines.filter(l => l.theme.startsWith('AI趋势'))
+  const ai = lines.filter(l => l.theme.startsWith('AI趋势') || l.theme === 'AI 医疗应用')
   const top = [...lines].sort((a, b) => Number(b.costUsd) - Number(a.costUsd)).slice(0, 2)
   return {
     aiTagged: pct(ai),
-    aiWithIntc: pct([...ai, ...lines.filter(l => l.code === 'INTC')]),
     crypto: pct(lines.filter(l => l.kind === 'crypto')),
     topTwo: pct(top),
   }
@@ -66,8 +65,8 @@ export const INVESTOR_FINDINGS: Finding[] = [
     title: '每只持仓缺「为什么买、什么情况卖」',
     tone: 'warn',
     facts: [
-      '站内 2026 计划写着「买入前写好证伪条件」，但 ownerPortfolio.ts 的 13 只只有主题、档位和目标比例，没有买入理由、证伪条件和复查日。',
-      'CBRS、RKLB、PLTR、SOFI 这类高波动股跌 40% 时，现在没有事先写好的判断依据。',
+      '原组合评估时，站内 2026 计划写着「买入前写好证伪条件」，但 ownerPortfolio.ts 的 13 只只有主题、档位和目标比例，没有买入理由、证伪条件和复查日。',
+      'CBRS、RKLB、PLTR、SOFI 这类高波动股跌 40% 时，当时没有事先写好的判断依据。',
       'CBRS 若为近期上市新股，限售股解禁日没有跟踪。',
     ],
     actions: [
@@ -77,15 +76,15 @@ export const INVESTOR_FINDINGS: Finding[] = [
   },
   {
     id: 'theme-cap',
-    title: '20% 主题上限按细分主题算，等于没起作用',
+    title: '旧组合复盘中，细分标签掩盖了共同风险',
     tone: 'warn',
     facts: [
-      'AVGO、CBRS、META、PANW、PLTR 分属「AI趋势·芯片 / 应用 / 安全」几个细分主题，每个都可以各占 20%；合起来的 AI 暴露没有上限（实际数字见上方读数）。',
+      '当时 AVGO、CBRS、META、PANW、PLTR 分属芯片、应用、安全等细分主题，仍可能受同一因素影响。当前模拟组合按仓位独立分配，分类只做汇总。',
       'BTC 在风险偏好下降时通常和纳指一起跌，分散效果有限。',
       '已有目标比例，但没写偏离多少才调：CBRS 一度漂到约 16.3%（目标 14%，见 ownerPortfolio.ts 注释）。',
     ],
     actions: [
-      '加一层大类汇总：AI 合计、高波动合计（年化波动 > 50% 的持仓）、加密，各自设上限。',
+      '对照 AI 相关持仓、高波动持仓和加密资产各自的合计占比。',
       '按风险贡献看仓位，而不只看资金占比（项目里已有协方差，可直接复用）。',
       '写再平衡区间：例如偏离目标 1/3 以上，或每季度末，才调。',
     ],
@@ -114,7 +113,7 @@ export const RESEARCH_FINDINGS: Finding[] = [
     tone: 'danger',
     facts: [
       '143 条登记里约八成是指数层面的择时、轮动、防守与多资产配置；自己的结论已说明收益递减：v2.2 相对基准 p 约 0.05（L-010），按 86 次挑选校正后 DSR 0.40（L-028），估值、情绪、日历、期权读数几乎全不通过。',
-      '真钱约 98% 在 13 只美股和 BTC 上，而「挑主题、挑个股、什么时候卖」几乎没检验过：只有 L-006 五只股票再平衡和一份仓位来源整理（position-sizing-2026-12-02）。',
+      '当时的账户约 98% 在 13 只美股和 BTC 上，而「挑主题、挑个股、什么时候卖」几乎没检验过：只有 L-006 五只股票再平衡和一份仓位来源整理（position-sizing-2026-12-02）。',
     ],
     actions: [
       '持仓对照报告（描述性，不占试验预算）：拿下面「文献」里四组证据逐只对照现有持仓。',
@@ -179,7 +178,7 @@ export type RoadmapItem = {
 export const ROADMAP: RoadmapItem[] = [
   { rank: 1, title: '研究章程 + 目标锁定 12 个月', why: '后面所有研究都按它判，先定规矩', effort: '半天', needsYou: '确认目标和章程条款' },
   { rank: 2, title: '税后、人民币口径视图 + 遗产税提示', why: '金额影响最大，现在完全空白', effort: '1 天', needsYou: '告诉我券商 / 开户地、是否已申报' },
-  { rank: 3, title: '持仓三栏：买入理由、证伪条件、复查日；大类主题上限、再平衡区间', why: '集中持仓的配套纪律，工作量小', effort: '半天到 1 天', needsYou: '改我起草的理由和证伪条件' },
+  { rank: 3, title: '持仓三栏：买入理由、证伪条件、复查日；大类主题汇总、再平衡区间', why: '集中持仓的配套纪律，工作量小', effort: '半天到 1 天', needsYou: '改我起草的理由和证伪条件' },
   { rank: 4, title: '持仓对照报告（主题 / 新股 / 高波动 / 少数股贡献全部收益）', why: '唯一直接对着主要资金的研究空白', effort: '1–2 天', needsYou: '不用' },
   { rank: 5, title: '四条采用规则的失效手册 + 落地核对', why: '用之前知道它什么时候会坏', effort: '1–2 天', needsYou: '不用' },
   { rank: 6, title: '前推记录分主次 + 统一记分板', why: '不让 2029 年的偶然通过被当成证据', effort: '半天', needsYou: '同意主记录名单' },

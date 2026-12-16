@@ -242,7 +242,7 @@ describe('StartHere', () => {
     expect(card.textContent).not.toContain('38')
     expect(card.textContent).not.toContain('万元')
     expect(screen.queryByText(/投资计划页里的旧记录/)).toBeNull()
-    expect(within(card).getByRole('link', { name: /去我的计划/ }).getAttribute('href')).toBe('/invest/my-plan')
+    expect(within(card).getByRole('link', { name: /去我的计划/ }).getAttribute('href')).toBe('/invest/my-plan?view=local')
   })
 
   it('检查日：日号限 1—28；保存后可下载 .ics（无网络请求），并显示提醒说明', async () => {

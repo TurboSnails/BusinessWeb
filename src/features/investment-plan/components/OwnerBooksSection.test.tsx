@@ -41,7 +41,7 @@ describe('OwnerBooksSection', () => {
     expect(heads).toEqual(['LLL长线乙', 'SSS波段甲'])
     const summary = screen.getByTestId('ip-books-summary').textContent ?? ''
     expect(summary).toContain('长线 1 只、目标合计 12%')
-    expect(summary).toContain('波段 1 只、合计 3%（上限 15%）')
+    expect(summary).toContain('波段 1 只、合计 3%')
     const long = within(table).getAllByRole('row')[1]
     expect(long.textContent).toContain('营收下滑说明我错了')
     expect(long.textContent).toContain('2026-12-24 财报后 · 10 天')

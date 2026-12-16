@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { Search, Plus, RefreshCw, Save, FileText, FolderOpen, Network, ArrowUpRight, BookOpen, HardDrive } from 'lucide-react'
 import { errorText, knowledgeApi, cloudTokenKey, isCloudKnowledge, preferCloudOnLocal } from './api'
 import type { KnowledgeApi, Note, NoteInfo, Relations, VaultStatus } from './api'
@@ -158,7 +159,7 @@ function Workspace({ api: rawApi = knowledgeApi, initialTab = 'workspace' }: { a
   const connected = connection === 'ready'
   return <Page className="kb-page animate-fade-in">
     <header className="kb-page-head">
-      <div><span className="kb-eyebrow">PERSONAL BRAIN</span><h1>知识图谱<span className="kb-head-dot">.</span></h1><p>让知识慢慢连成一片。每一条记录，都是下一次思考的起点。</p></div>
+      <h1 data-scene="journal">知识图谱</h1>
       <span className={`kb-connection ${connected ? 'is-connected' : ''}`}><i />{connected ? status?.source === 'cloud' ? '已连接云端资料库' : '已连接本地 Vault' : connection === 'loading' ? '正在连接…' : isCloudKnowledge() ? '云端资料库未连接' : '本地 Vault 未连接'}</span>
     </header>
     <nav className="kb-tabs" aria-label="知识中心栏目"><button className={tab === 'garden' ? 'is-active' : ''} onClick={() => setTab('garden')}><Network size={16} />蒲公英网络</button><button className={tab === 'workspace' ? 'is-active' : ''} onClick={() => setTab('workspace')}><BookOpen size={16} />知识工作台</button><button className={tab === 'setup' ? 'is-active' : ''} onClick={() => setTab('setup')}><Network size={16} />连接与扩展</button><span><HardDrive size={14} />Markdown 是唯一真实数据</span></nav>
@@ -221,8 +222,8 @@ export default function KnowledgeWorkspace(props: { api?: KnowledgeApi; initialT
   if (!unlocked) return <Page className="kb-page"><div className="ss-card ss-unlock">
     <div className="ss-unlock__scene" aria-hidden="true" />
     <div className="ss-unlock__body">
-      <h1>知识图谱<span className="ss-stamp" aria-hidden="true">藏书</span></h1>
-      <p>输入访问码，打开笔记与蒲公英网络。</p>
+      <h1>知识图谱</h1>
+      <p>这里是私人资料库。想浏览公开内容，可以打开<Link to="/explore">全站互动地图</Link>。</p>
       <form onSubmit={e => void unlock(e)}>
         <label htmlFor="knowledge-token">资料库访问码</label>
         <input id="knowledge-token" type="password" autoComplete="off" value={token} onChange={e => setToken(e.target.value)} required />

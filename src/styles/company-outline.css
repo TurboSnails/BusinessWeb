@@ -1,0 +1,74 @@
+/* 公司详情：按投研问题分组的正文标题与分组目录（松绿 / 暖橙，细线，无新增卡片） */
+
+.cd-group {
+  margin: 0 0 var(--space-6, 32px);
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  scroll-margin-top: 72px;
+}
+
+.cd-group__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 var(--space-3, 12px);
+  padding: 0 0 6px;
+  border-bottom: 1px solid color-mix(in srgb, var(--accent, #457462) 35%, transparent);
+  color: var(--accent-ink, var(--accent, #457462));
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+}
+
+.cd-group__title::before {
+  content: '';
+  flex: none;
+  width: 4px;
+  height: 1em;
+  border-radius: 2px;
+  background: var(--accent, #457462);
+}
+
+/* 风险与反证用暖橙，和「结论 / 估值」的松绿区分 */
+.cd-group--risk > .cd-group__title {
+  border-bottom-color: color-mix(in srgb, var(--accent-warm, #db713f) 40%, transparent);
+  color: var(--accent-warm, #db713f);
+}
+
+.cd-group--risk > .cd-group__title::before {
+  background: var(--accent-warm, #db713f);
+}
+
+/* 目录：分组为小标题，子项缩进 */
+.cd-toc__group + .cd-toc__group {
+  margin-top: 6px;
+}
+
+.cd-toc__link--group {
+  min-height: 28px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  color: var(--text-primary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.cd-toc__sub {
+  margin: 0 0 0 8px;
+  padding: 0 0 0 6px;
+  list-style: none;
+  border-left: 1px solid var(--border-subtle, rgba(0, 0, 0, 0.12));
+}
+
+@media (max-width: 720px) {
+  .cd-group {
+    margin-bottom: var(--space-5, 24px);
+  }
+
+  .cd-toc--mobile .cd-toc__link {
+    min-height: 40px;
+  }
+}

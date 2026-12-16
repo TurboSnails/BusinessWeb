@@ -21,6 +21,9 @@ describe('中线题材', () => {
   it('AI 主题的分层观点、日历和公司评级直接取自 AI Token 页的投资建议数据', () => {
     renderTheme('ai')
     expect(screen.getByRole('heading', { level: 1, name: 'AI 主题' })).toBeTruthy()
+    const headings = screen.getAllByRole('heading', { level: 2 }).map(h => h.textContent)
+    expect(headings.slice(0, 3)).toEqual(['核心逻辑', '跟踪指标', '失效条件'])
+    expect(headings.indexOf('相关公司')).toBeGreaterThan(headings.indexOf('催化剂时间表'))
     const layers = screen.getByRole('region', { name: 'AI 主题分层观点' })
     expect(within(layers).getAllByRole('row')).toHaveLength(LAYERS.length + 1)
     const calendar = screen.getByRole('region', { name: 'AI 主题催化剂时间表' })
@@ -31,18 +34,18 @@ describe('中线题材', () => {
     expect(screen.getByRole('link', { name: /分层观点与公司评级/ }).getAttribute('href')).toBe('/invest/ai-token-economics?tab=invest')
   })
 
-  it('相关公司按评级分组上色：持有在「可以拿着」、回避单列，开头的计数与卡片数一致', () => {
+  it('相关公司按评级分组上色：持有在「持有逻辑跟踪」、回避单列，开头的计数与卡片数一致', () => {
     renderTheme('ai')
     const board = screen.getByRole('region', { name: 'AI 主题相关公司' })
     const holds = COMPANIES.filter((x) => x.rating === '持有')
-    const holdGroup = within(board).getByRole('region', { name: `可以拿着（${holds.length} 家）` })
+    const holdGroup = within(board).getByRole('region', { name: `持有逻辑跟踪（${holds.length} 家）` })
     for (const c of holds) expect(within(holdGroup).getByText(c.name)).toBeTruthy()
     const avoids = COMPANIES.filter((x) => x.rating === '回避')
     const avoidGroup = within(board).getByRole('region', { name: `回避（${avoids.length} 家）` })
     for (const c of avoids) expect(within(avoidGroup).getByText(c.name).closest('li')?.getAttribute('data-group')).toBe('avoid')
-    // 优先重估的几家归到「到条件再考虑」
+    // 优先重估的几家归到「等待条件兑现」
     const recheck = COMPANIES.filter((x) => x.note === '优先重估')
-    expect(within(board).getByRole('region', { name: `到条件再考虑（${recheck.length} 家）` })).toBeTruthy()
+    expect(within(board).getByRole('region', { name: `等待条件兑现（${recheck.length} 家）` })).toBeTruthy()
     const counted = within(board).getAllByRole('link', { name: /\d+ 家$/ }).reduce((sum, a) => sum + Number(a.textContent?.match(/(\d+) 家/)?.[1] ?? 0), 0)
     expect(counted).toBe(within(board).getAllByRole('listitem').length)
   })
@@ -123,7 +126,7 @@ describe('中线题材', () => {
 
   it('投资首页「中线题材」按顺序显示六个链接', () => {
     const { container } = render(
-      <MemoryRouter>
+      <MemoryRouter initialEntries={['/invest#invest-midterm']}>
         <InvestHub />
       </MemoryRouter>,
     )

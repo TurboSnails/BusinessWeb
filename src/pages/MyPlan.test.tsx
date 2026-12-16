@@ -82,6 +82,17 @@ const renderWithChrome = (path = '/invest/my-plan') =>
   )
 
 describe('MyPlan', () => {
+  it('本机入口直接展开计划工具，与作者公开持仓分开，切换时保留原链接', async () => {
+    const user = userEvent.setup()
+    renderPage('/invest/my-plan?view=local')
+    expect((document.querySelector('details.ip-tools') as HTMLDetailsElement).open).toBe(true)
+    expect(screen.queryByRole('heading', { name: '我的持仓与收益' })).toBeNull()
+    expect(screen.getByRole('button', { name: '新建我的计划' })).toBeTruthy()
+    await user.click(screen.getByRole('link', { name: '作者持仓' }))
+    expect(screen.getByRole('heading', { name: '我的持仓与收益' })).toBeTruthy()
+    expect(screen.getByRole('link', { name: '本机计划' }).getAttribute('href')).toBe('/invest/my-plan?view=local')
+  })
+
   it('空状态：顶部照样是作者持仓；新建计划的按钮收在页尾「计划工具」里；免责声明只出现一次；零网络', () => {
     renderPage()
     expect(screen.getByRole('heading', { level: 2, name: '我的持仓与收益' })).toBeTruthy()
@@ -111,9 +122,7 @@ describe('MyPlan', () => {
     expect(within(tabs).getAllByRole('link').map(a => [a.getAttribute('href'), a.textContent])).toEqual([
       ['/invest/my-plan', '我的计划与持仓'],
       ['/invest/my-rules', '我的策略'],
-      ['/invest/review', '复盘：还要补什么'],
       ['/investment-plan-2026', '2026 投资计划（作者示例）'],
-      ['/money-freedom', '财富自由计算器'],
     ])
     expect(within(tabs).getByRole('link', { name: '我的计划与持仓' }).getAttribute('aria-current')).toBe('page')
   })

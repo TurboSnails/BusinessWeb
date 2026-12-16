@@ -3,14 +3,14 @@ import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { applyAdrProxy, buildItem, ownerCodes, spxFromHom } from './owner-valuation.mjs'
 
-test('ownerCodes 读 OWNER_LINES 的全部代码，和真实文件一致', async () => {
-  const src = await readFile(new URL('../src/features/investment-plan/ownerPortfolio.ts', import.meta.url), 'utf8')
+test('ownerCodes 读取所有已启用的公司，和真实文件一致', async () => {
+  const src = await readFile(new URL('../src/features/investment-plan/ownerAllocation.json', import.meta.url), 'utf8')
   const codes = ownerCodes(src)
   assert.ok(codes.includes('AVGO'))
   assert.ok(codes.includes('RKLB'))
   assert.equal(new Set(codes).size, codes.length)
-  const fake = "x\nexport const OWNER_LINES = [\n  { code: 'AAA', kind: 'crypto' },\n  { code: 'BRK.B', name: 'b' },\n]\nconst y = { code: 'ZZZ' }"
-  assert.deepEqual(ownerCodes(fake), ['BRK.B'])
+  assert.deepEqual(codes.sort(), ['AVGO', 'AXP', 'CBRS', 'GOOG', 'MRVL', 'MSFT', 'NTRA', 'RKLB', 'TSM'])
+
 })
 
 test('buildItem：正常、财报日已过、Yahoo 失败时保留上次', () => {

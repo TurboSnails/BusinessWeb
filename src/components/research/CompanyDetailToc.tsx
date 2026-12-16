@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 
-export type TocItem = { id: string; label: string }
+/** `level: 'group'` 为分组标题；`group` 为所属分组 id。不带这两项时就是平铺目录。 */
+export type TocItem = { id: string; label: string; level?: 'group'; group?: string }
 
 function preferReducedMotion(): boolean {
   try {
@@ -17,11 +18,13 @@ function scrollToId(id: string): void {
 }
 
 export function CompanyDetailToc({ items, root }: { items: TocItem[]; root?: HTMLElement | null }): JSX.Element | null {
-  const [active, setActive] = useState<string>(items[0]?.id ?? '')
+  const leaves = items.filter(i => i.level !== 'group')
+  const [active, setActive] = useState<string>(leaves[0]?.id ?? '')
 
   useEffect(() => {
     if (!items.length) return
-    const nodes = items.map(i => document.getElementById(i.id)).filter((n): n is HTMLElement => !!n)
+    // 分组容器包着所有子项，观察它会抢走高亮；只观察子项，分组高亮由子项推出
+    const nodes = items.filter(i => i.level !== 'group').map(i => document.getElementById(i.id)).filter((n): n is HTMLElement => !!n)
     if (!nodes.length) return
     if (typeof IntersectionObserver === 'undefined') return
     const obs = new IntersectionObserver(
@@ -39,23 +42,37 @@ export function CompanyDetailToc({ items, root }: { items: TocItem[]; root?: HTM
 
   if (!items.length) return null
 
+  const activeGroup = items.find(i => i.id === active)?.group
+  const link = (item: TocItem, on: boolean): JSX.Element => (
+    <a
+      href={`#${item.id}`}
+      className={`${item.level === 'group' ? 'cd-toc__link cd-toc__link--group' : 'cd-toc__link'}${on ? ' is-active' : ''}`}
+      aria-current={on && item.level !== 'group' ? 'location' : undefined}
+      onClick={e => {
+        e.preventDefault()
+        scrollToId(item.id)
+        setActive(item.level === 'group' ? (leaves.find(l => l.group === item.id)?.id ?? active) : item.id)
+        // 窄屏目录是折叠面板：跳转后收起，避免挡住正文
+        e.currentTarget.closest('details')?.removeAttribute('open')
+      }}
+    >
+      {item.label}
+    </a>
+  )
+  const groups = items.filter(i => i.level === 'group')
+  const groupIds = new Set(groups.map(g => g.id))
+  const loose = leaves.filter(i => !i.group || !groupIds.has(i.group))
   const list = (
     <ul className="cd-toc__list">
-      {items.map(item => (
-        <li key={item.id}>
-          <a
-            href={`#${item.id}`}
-            className={active === item.id ? 'cd-toc__link is-active' : 'cd-toc__link'}
-            onClick={e => {
-              e.preventDefault()
-              scrollToId(item.id)
-              setActive(item.id)
-            }}
-          >
-            {item.label}
-          </a>
+      {groups.map(g => (
+        <li key={g.id} className="cd-toc__group">
+          {link(g, activeGroup === g.id)}
+          <ul className="cd-toc__sub">
+            {leaves.filter(i => i.group === g.id).map(i => <li key={i.id}>{link(i, active === i.id)}</li>)}
+          </ul>
         </li>
       ))}
+      {loose.map(i => <li key={i.id}>{link(i, active === i.id)}</li>)}
     </ul>
   )
 
@@ -73,7 +90,7 @@ export function CompanyDetailToc({ items, root }: { items: TocItem[]; root?: HTM
   )
 }
 
-/** 从内容根节点收集带 id 的卡片标题，供目录使用。 */
+/** 从内容根节点收集带 id 的卡片标题，供目录使用；`[data-cd-group]` 为分组，其下卡片归入该分组。 */
 export function collectTocItems(root: HTMLElement | null): TocItem[] {
   if (!root) return []
   const cards = [...root.querySelectorAll<HTMLElement>('.ui-card[id], section[id], article[id], [data-cd-title][id]')]
@@ -82,12 +99,20 @@ export function collectTocItems(root: HTMLElement | null): TocItem[] {
   for (const card of cards) {
     const id = card.id
     if (!id || seen.has(id)) continue
+    const isGroup = card.hasAttribute('data-cd-group')
     const title = card.getAttribute('data-cd-title')?.trim()
       || card.querySelector(':scope > .ui-card__head h2, :scope > h2, h2')?.textContent?.trim()
       || card.getAttribute('aria-label')?.trim()
     if (!title) continue
     seen.add(id)
-    out.push({ id, label: title })
+    if (isGroup) {
+      out.push({ id, label: title, level: 'group' })
+      continue
+    }
+    const group = card.parentElement?.closest<HTMLElement>('[data-cd-group][id]')?.id
+    out.push(group ? { id, label: title, group } : { id, label: title })
   }
-  return out
+  // 没有任何子项的分组不进目录（避免死链接）
+  const used = new Set(out.map(i => i.group).filter(Boolean))
+  return out.filter(i => i.level !== 'group' || used.has(i.id))
 }

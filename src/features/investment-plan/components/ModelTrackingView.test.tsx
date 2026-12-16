@@ -50,7 +50,7 @@ describe('ModelTrackingView', () => {
   it('给了档位：多一列「档位」并默认按档排序，占比下写目标、偏离大的标出；点档位卡片只看这一档，选主题会清掉档位筛选', async () => {
     // MSFT 目标 20%（实际约 28%，偏离大）、BTC 目标 65%
     const tiers = { m: { tier: 2, label: '第二档', target: 20 }, b: { tier: 1, label: '第一档', target: 65 } }
-    render(<ModelTrackingView doc={doc()} tiers={tiers} />)
+    render(<ModelTrackingView doc={doc()} tiers={tiers} pendingSlot={{ label: '中概股', tier: 2, target: 8 }} />)
     await screen.findByTestId('ip-track-summary')
     const table = screen.getByTestId('ip-holdings-table')
     expect(within(table).getByRole('columnheader', { name: /档位/ }).getAttribute('aria-sort')).toBe('ascending')
@@ -61,6 +61,8 @@ describe('ModelTrackingView', () => {
     expect(msftRow.querySelector('.ip-target.is-drift')?.textContent).toMatch(/目标 20% ↑/)
 
     const strip = screen.getByTestId('ip-tiers')
+    expect(within(strip).getByRole('button', { name: /第二档/ }).textContent).toContain('中概股待选 · 预留 8%')
+    expect(table.textContent).not.toContain('中概股')
     const first = within(strip).getByRole('button', { name: /第一档/ })
     fireEvent.click(first)
     expect(first.getAttribute('aria-pressed')).toBe('true')

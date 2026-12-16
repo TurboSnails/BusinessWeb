@@ -503,14 +503,17 @@
 
 /* 作者持仓：关键数字、主题筛选、持仓表、折叠的「说明」 */
 .investment-plan .ip-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5em, 1fr)); gap: 8px; margin: 4px 0 6px; }
-.investment-plan .ip-kpi { display: grid; align-content: start; gap: 2px; padding: 10px 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--bg-card); min-width: 0; }
+.investment-plan .ip-kpi { display: grid; align-content: start; gap: 5px; padding: 14px; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--bg-card); min-width: 0; }
 .investment-plan .ip-kpi span { color: var(--text-secondary); font-size: 0.8rem; }
 .investment-plan .ip-kpi strong { font-size: 1.12rem; font-variant-numeric: tabular-nums; line-height: 1.35; overflow-wrap: normal; }
 .investment-plan .ip-kpi strong em { font-style: normal; font-size: 0.9rem; font-weight: 650; }
 .investment-plan .ip-kpi small { color: var(--text-secondary); font-size: 0.76rem; line-height: 1.5; font-variant-numeric: tabular-nums; }
 .investment-plan .ip-kpi .is-up { color: var(--up-ink); }
 .investment-plan .ip-kpi .is-down { color: var(--down-ink); }
-.investment-plan .ip-kpi--lead { border-color: var(--accent); }
+.investment-plan .ip-kpi--lead {
+  background: color-mix(in srgb, var(--accent-soft) 50%, var(--bg-card));
+  border-color: color-mix(in srgb, var(--accent) 26%, var(--bg-card));
+}
 .investment-plan .ip-kpi--lead strong { font-size: 1.45rem; }
 .investment-plan .ip-kpis[data-waiting='true'] .ip-kpi:not(.ip-kpi--lead):not(:nth-last-child(-n + 2)) strong { color: var(--text-secondary); }
 .investment-plan .ip-track-meta { margin: 0 0 4px; font-size: 0.82rem; font-variant-numeric: tabular-nums; }
@@ -933,3 +936,25 @@
   /* 估值表卡片：财报日占一整行，不和读数挤在一格 */
   .investment-plan .ip-valuation-table.ip-compact-cards td[data-label='下次财报'] { grid-column: 1 / -1; justify-content: flex-start; text-align: left; }
 }
+
+.ip-views {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 10px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-md);
+}
+.ip-views a {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 16px;
+  min-height: 40px;
+  border-radius: 10px;
+  font-size: .9rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+.ip-views a:hover { color: var(--accent-ink); }
+.ip-views a[aria-current] { background: var(--bg-card); color: var(--accent-ink); box-shadow: var(--shadow-sm); }

@@ -1,5 +1,7 @@
 [
   {"symbol":"AVGO","name":"博通","type":"stock","group":"growth","tencent":"usAVGO.OQ"},
+  {"symbol":"MRVL","name":"迈威尔","type":"stock","group":"growth","tencent":"usMRVL.OQ"},
+  {"symbol":"TSM","name":"台积电","type":"stock","group":"growth","tencent":"usTSM.N"},
   {"symbol":"META","name":"Meta","type":"stock","group":"growth","tencent":"usMETA.OQ"},
   {"symbol":"MSFT","name":"微软","type":"stock","group":"growth","tencent":"usMSFT.OQ"},
   {"symbol":"NVDA","name":"英伟达","type":"stock","group":"growth","tencent":"usNVDA.OQ"},

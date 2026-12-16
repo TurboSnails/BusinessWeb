@@ -291,12 +291,12 @@
   color: var(--accent-ink);
 }
 
-.breadcrumb {
+.breadcrumb, .breadcrumb__trail {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
-  font-size: 0.9rem;
+  font-size: .86rem;
   color: var(--text-secondary);
 }
 
@@ -304,26 +304,75 @@
   display: inline-flex;
   align-items: center;
   min-height: 32px;
-  color: var(--text-secondary);
+  color: inherit;
   text-decoration: none;
 }
+.breadcrumb a:hover { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 4px; }
+.breadcrumb__current { color: var(--text-primary); }
 
-.breadcrumb a:hover {
-  color: var(--accent);
+/* 面包屑与页名合并为一块。分组页换插画，正文中的 h1 仍保留页面语义。 */
+.page h1[data-scene] {
+  display: flex;
+  align-items: center;
+  font: 680 clamp(1.6rem, 2.45vw, 2rem) / 1.35 var(--font-sans);
+  letter-spacing: -.02em;
+  padding: 20px 46% 20px 30px;
+  margin: 0 0 18px;
+  text-wrap: balance;
 }
-
-.breadcrumb__current {
-  color: var(--text-primary);
+.page h1[data-scene], .breadcrumb[data-scene] {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 114px;
+  border-radius: var(--radius-lg);
+  background: var(--paper-cream);
 }
+.breadcrumb[data-scene] {
+  flex-direction: column;
+  align-items: start;
+  justify-content: center;
+  gap: 0;
+  padding: 14px 46% 21px 30px;
+}
+.page h1[data-scene]::before, .breadcrumb[data-scene]::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 48%;
+  z-index: -1;
+  background: var(--scene) var(--scene-x, 85%) center / cover no-repeat;
+  mask-image: linear-gradient(90deg, transparent, #000 34%);
+}
+[data-scene="journal"] { --scene: url('../assets/journal.webp'); --scene-x: 73%; }
+[data-scene="studio"] { --scene: url('../assets/studio.webp'); }
+[data-scene="journey"] { --scene: url('../assets/journey.webp'); }
+[data-scene="portfolio"] { --scene: url('../assets/portfolio.webp'); }
+.breadcrumb[data-scene="markets"] { --scene: url('../assets/markets.webp'); --scene-x: 98%; }
+.breadcrumb[data-scene="research"] { --scene: url('../assets/research.webp'); --scene-x: 66%; }
+.breadcrumb[data-scene] .breadcrumb__trail { color: var(--warm-ink); }
+.breadcrumb[data-scene] .breadcrumb__separator:last-child { display: none; }
+.breadcrumb[data-scene] .breadcrumb__current {
+  font-weight: 680;
+  font-size: clamp(1.6rem, 2.45vw, 2rem);
+  line-height: 1.35;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+.breadcrumb[data-scene] + .section-archived { margin-top: 12px; }
 
 .section-tabs {
   display: flex;
-  gap: 8px;
-  margin-top: 8px;
+  gap: 5px;
+  margin-top: 14px;
+  padding: 5px;
   overflow-x: auto;
   white-space: nowrap;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  background: var(--bg-card);
+  box-shadow: var(--shadow-subtle);
 }
 
 .section-tabs::-webkit-scrollbar {
@@ -354,35 +403,43 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 0 16px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-card);
+  padding: 0 15px;
+  border-radius: 11px;
   color: var(--text-secondary);
   text-decoration: none;
-  font-size: 0.95rem;
+  font-weight: 550;
+  font-size: .92rem;
+  transition: background var(--dur-1), color var(--dur-1);
 }
 
-.section-tabs__link:hover {
-  color: var(--text-primary);
-  border-color: var(--accent);
-}
-
+.section-tabs__link:hover { background: var(--accent-soft); color: var(--accent-ink); }
 .section-tabs__link.is-active {
   background: var(--accent);
   border-color: var(--accent);
   color: #fff;
 }
 
-/* 窄屏：同组药丸已高亮当前页，面包屑重复且占首屏一行，收起（DOM 保留，宽屏照常显示） */
-@media (max-width: 640px) {
-  .section-chrome--tabs .breadcrumb {
-    display: none;
+@media (max-width: 639px) {
+  .page h1[data-scene] {
+    font-size: 1.35rem;
+    padding: 16px 42% 16px 16px;
+    min-height: 84px;
+    margin-bottom: 14px;
   }
-
-  .section-chrome--tabs .section-tabs {
-    margin-top: 0;
+  .breadcrumb[data-scene] {
+    padding: 8px 39% 14px 16px;
+    min-height: 84px;
+    border-radius: 15px;
   }
+  .page h1[data-scene]::before, .breadcrumb[data-scene]::before { left: 55%; }
+  [data-scene="portfolio"] { --scene-x: 78%; }
+  .breadcrumb[data-scene="markets"] { --scene-x: 95%; }
+  .breadcrumb[data-scene] .breadcrumb__trail { font-size: .78rem; gap: 4px; }
+  .breadcrumb[data-scene] .breadcrumb__trail > :nth-child(-n+2) { display: none; }
+  .breadcrumb[data-scene] .breadcrumb__current { font-size: 1.32rem; }
+  .section-chrome--tabs .breadcrumb:not([data-scene]) { display: none; }
+  .section-tabs { margin-top: 10px; gap: 2px; padding: 3px; border-radius: 14px; }
+  .section-tabs__link { padding: 0 12px; font-size: .86rem; }
 }
 
 @media (min-width: 768px) {
@@ -762,14 +819,26 @@
   padding: 24px 20px;
   color: inherit;
   text-decoration: none;
-  background: #FFF4E6;
+  background: var(--paper-cream);
 }
 
 .book-card__main .book-card__art { width: min(78%, 256px); margin: auto; }
-.book-card__title { margin: 0; font-size: 1.35rem; line-height: 1.5; }
+.book-card__title { margin: 0; font-size: clamp(1.35rem, 2.1vw, 1.75rem); text-wrap: balance; line-height: 1.5; }
 .book-card__desc { margin: 0; color: var(--text-secondary); line-height: 1.8; }
-.book-card__cta { display: flex; align-items: center; gap: var(--space-2); color: var(--accent-ink); }
-.book-card__main:hover .book-card__cta { text-decoration: underline; text-underline-offset: 4px; }
+.book-card__cta {
+  display: inline-flex;
+  width: fit-content;
+  min-height: var(--tap);
+  padding: 0 20px;
+  align-items: center;
+  gap: var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--pine);
+  color: var(--pine-ink);
+  font-weight: 550;
+  font-size: .92rem;
+}
+.book-card__main:hover .book-card__cta { background: var(--accent-ink); }
 
 .book-card__pdf {
   display: flex;
@@ -814,6 +883,7 @@
     flex: 1 1 auto;
     display: grid;
     grid-template-columns: minmax(150px, 29%) 1fr;
+    align-items: center;
     align-content: center;
     column-gap: 32px;
     padding: 36px;
@@ -822,6 +892,7 @@
   .book-card__main .book-card__art {
     grid-row: 1 / 4;
     width: 100%;
+    align-self: center;
   }
 
   .book-card__pdf {
@@ -1099,13 +1170,14 @@ a.chapter-nav__item:hover {
 }
 
 .page-tab:hover {
+  background: var(--accent-warm-soft);
   color: var(--text-primary);
 }
 
 .page-tab.is-active {
   color: var(--accent-ink);
-  border-bottom-color: var(--accent);
-  font-weight: 600;
+  border-bottom-color: var(--accent-warm);
+  font-weight: 650;
 }
 
 .seg {
@@ -1193,15 +1265,16 @@ a.chapter-nav__item:hover {
 .tool-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  min-height: 36px;
+  gap: 7px;
+  min-height: 40px;
   padding: 0 14px;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   background: var(--bg-card);
   color: var(--text-primary);
   font: inherit;
-  font-size: 0.85rem;
+  font-size: .88rem;
+  font-weight: 550;
   text-decoration: none;
   cursor: pointer;
   transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
@@ -1219,8 +1292,8 @@ a.chapter-nav__item:hover {
 
 .tool-btn--primary {
   border-color: var(--accent);
-  background: var(--accent);
-  color: #fff;
+  background: var(--pine);
+  color: var(--pine-ink);
 }
 
 .tool-btn--primary:not(:disabled):hover {

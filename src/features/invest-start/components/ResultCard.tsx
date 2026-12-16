@@ -90,7 +90,7 @@ export const ResultCard = forwardRef<HTMLHeadingElement, {
                       ? `计划中记录 ${pct(userCapBps)}（${planCapConfirmed ? '已确认' : '待确认'}）`
                       : '未在计划中填写'}
                     。已有本页计划时，请到「我的计划」编辑额度，不再写入本页自测记录。
-                    {' '}<Link to="/invest/my-plan">去我的计划编辑 →</Link>
+                    {' '}<Link to="/invest/my-plan?view=local">去我的计划编辑 →</Link>
                   </p>
                 ) : (
                   <ResearchCap userCapBps={userCapBps} onUserCap={onUserCap} />

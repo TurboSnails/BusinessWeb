@@ -19,7 +19,7 @@ export function PlanSummaryCard({
         <h2 className="ip-h2">还没有本页计划</h2>
         <p>去建立或导入本机记录。旧投资计划页现在是作者示例，不保存填写。</p>
         <p className="ip-actions">
-          <Link className="tool-btn ip-btn" to="/invest/my-plan">去我的计划与持仓 →</Link>
+          <Link className="tool-btn ip-btn" to="/invest/my-plan?view=local">去我的计划与持仓 →</Link>
         </p>
       </Card>
     )
@@ -30,7 +30,7 @@ export function PlanSummaryCard({
         <h2 className="ip-h2">本机计划无法识别</h2>
         <p>请先下载原文再恢复，不会自动覆盖。</p>
         <p className="ip-actions">
-          <Link className="tool-btn ip-btn" to="/invest/my-plan">去恢复 →</Link>
+          <Link className="tool-btn ip-btn" to="/invest/my-plan?view=local">去恢复 →</Link>
         </p>
       </Card>
     )
@@ -41,7 +41,7 @@ export function PlanSummaryCard({
         <h2 className="ip-h2">这次尚未保存</h2>
         <p>关页会丢失，请先备份。编辑计算仍可用。</p>
         <p className="ip-actions">
-          <Link className="tool-btn ip-btn" to="/invest/my-plan">去我的计划 →</Link>
+          <Link className="tool-btn ip-btn" to="/invest/my-plan?view=local">去我的计划 →</Link>
         </p>
       </Card>
     )
@@ -59,7 +59,7 @@ export function PlanSummaryCard({
       <p aria-live="polite">{reviewLine} · 待办 {status.todos.length} 项{status.dataState !== 'ok' ? ' · 数据待核' : ''}</p>
       <p className="ip-muted">本卡不显示个人金额。去计划页核对规则与事项。</p>
       <p className="ip-actions ip-actions--gap">
-        <Link className="tool-btn ip-btn" to="/invest/my-plan">去我的计划检查 →</Link>
+        <Link className="tool-btn ip-btn" to="/invest/my-plan?view=local">去我的计划检查 →</Link>
         <Link className="ip-inline" to="/investment-plan-2026">看作者示例</Link>
       </p>
     </Card>

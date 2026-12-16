@@ -36,7 +36,7 @@ export default function DualTrackCareer(): JSX.Element {
     <Page className="hub-page opc-page avs-page">
       <Link className="opc-back" to="/life"><ArrowLeft size={16} aria-hidden="true" />自由之路</Link>
       <header className="page-head opc-hero">
-        <h1>回国后的双线发展</h1>
+        <h1 data-scene="journey">回国后的双线发展</h1>
         <p>AI 远程就业与个人事业：12 个月学习路径、作品集与求职执行方案。主线找一份远程 AI 内容工程岗位拿现金流和行业经验，副线经营自己的内容、代码和产品。</p>
         <Note>
           <p>这是 {DT_VERSION} 写下的个人规划（市场信息检索于 {DT_CHECKED}），还没开始执行。岗位和收入数字都是规划值，不是预测；每月复盘一次，按实际情况改。</p>

@@ -66,13 +66,13 @@ describe('我的策略页', () => {
     ])
   })
 
-  it('加仓前检查清单：六条，现在的波段合计和超主题上限的读数', () => {
+  it('加仓前检查清单：六条，按账本展示目标合计', () => {
     render(<MemoryRouter><MyRules /></MemoryRouter>)
     const card = screen.getByTestId('ip-buy-checklist')
     expect(within(card).getAllByRole('listitem')).toHaveLength(6)
     expect(card.textContent).toContain('不加杠杆')
     const now = within(card).getByTestId('ip-checklist-now').textContent ?? ''
-    expect(now).toMatch(/波段合计 \d+%（上限 15%）/)
-    expect(now).toContain('AI趋势·芯片 25%')
+    expect(now).toContain('长线合计 60%，波段合计 6%')
+    expect(now).not.toContain('上限')
   })
 })

@@ -6,8 +6,9 @@ declare const __BUILD_TIME__: string
 const LINKS = [
   { to: '/about', label: '关于我' },
   { to: '/first-book', label: '我的书' },
-  { to: '/blog', label: '博客' },
-  { to: '/explore', label: '全站蒲公英' },
+  { to: '/directory', label: '全站目录' },
+  { to: '/explore', label: '互动地图' },
+  { to: '/knowledge', label: '知识图谱' },
 ]
 
 /** 页脚：像信末的落款——一句座右铭、署名、几个常去的地方，再是免责与更新时间 */
@@ -25,7 +26,7 @@ export default function Footer(): JSX.Element {
         </nav>
         <div className="site-footer__meta">
           <p className="site-footer__note">本站内容仅为个人研究与方法讨论，不构成任何投资建议。</p>
-          <p className="site-footer__build">最近一次更新：{built}</p>
+          <p className="site-footer__build">网站构建于 {built}</p>
         </div>
       </div>
     </footer>

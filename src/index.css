@@ -1,5 +1,6 @@
 :root {
   /* 暖白底、深棕文字、松绿控件和暖橙强调色 */
+  --paper-cream: #FFF2DE;
   --bg-primary: #FCFAF7;
   --bg-card: #FFFFFF;
   --text-primary: #352F2B;

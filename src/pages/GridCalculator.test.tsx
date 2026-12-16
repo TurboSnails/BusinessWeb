@@ -55,7 +55,7 @@ const staleText = '参数已修改，请重新回测'
 
 describe('grid trading calculator entry', () => {
   it('keeps a grid trading entry reachable from the 投资 hub', () => {
-    render(<MemoryRouter><InvestHub /></MemoryRouter>)
+    render(<MemoryRouter initialEntries={['/invest?section=funds']}><InvestHub /></MemoryRouter>)
 
     const link = screen.getAllByRole('link', { name: /网格交易/ })[0]
     expect(link.getAttribute('href')).toBe('/grid-trading')

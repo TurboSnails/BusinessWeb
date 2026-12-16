@@ -1,9 +1,71 @@
-/* 投资栏目页：山水册页版式补充样式。
-   主样式在 shanshui.css（ss-* 类），这里只放投资页独有的少量规则。 */
-
-/* 卷首作者的话里的链接：加下划线让用户知道可以点 */
-.invest-hub .ss-hero__hand a {
-  text-decoration: underline;
-  text-decoration-color: rgba(135, 110, 76, 0.4);
-  text-underline-offset: 3px;
+.inv-desk {
+  display: grid;
+  grid-template-columns: 195px minmax(0, 1fr);
+  gap: clamp(22px, 4vw, 54px);
+  align-items: start;
+  margin: 36px 0;
+}
+.inv-rail { display: grid; gap: 5px; position: sticky; top: calc(var(--header-height) + 18px); }
+.inv-rail a, .inv-entry, .inv-search, .inv-head { display: flex; align-items: center; gap: 10px; }
+.inv-rail a {
+  padding: 0 14px;
+  min-height: 46px;
+  border-radius: var(--radius-md);
+  font-weight: 550;
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+.inv-rail b { display: none; }
+.inv-rail a svg:last-child { margin-left: auto; opacity: 0; }
+.inv-rail a:hover { background: var(--bg-card); color: var(--accent-ink); }
+.inv-rail a[aria-current] { background: var(--accent); color: white; }
+.inv-rail a[aria-current] svg { opacity: 1; }
+.inv-head { justify-content: space-between; flex-wrap: wrap; }
+.inv-head h2, .inv-group h3 { margin: 0; color: var(--text-primary); }
+.inv-head h2 { font-size: 1.42rem; }
+.inv-search {
+  padding: 0 12px;
+  border-radius: var(--radius-full);
+  color: var(--text-secondary);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+}
+.inv-search:focus-within { outline: 2px solid var(--accent); }
+.inv-search input { width: 175px; min-width: 0; flex: 1; font: inherit; font-size: .89rem; color: var(--text-primary); background: none; border: 0; outline: none; height: 40px; }
+.inv-search input::-webkit-search-cancel-button { display: none; }
+.inv-search button { display: grid; place-items: center; background: none; border: 0; color: inherit; cursor: pointer; padding: 8px; }
+.inv-body p { margin: 5px 0 12px; font-size: .88rem; line-height: 1.65; color: var(--text-secondary); }
+.inv-body > p { font-size: .98rem; }
+.inv-group { margin-top: 24px; }
+.inv-group h3, .inv-group summary { font-size: 1.03rem; font-weight: 650; margin-bottom: 6px; }
+.inv-group summary { cursor: pointer; }
+.inv-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.inv-entry {
+  justify-content: space-between;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  padding: 14px 16px;
+  color: var(--text-primary);
+  text-decoration: none;
+}
+.inv-entry:hover { border-color: var(--accent); color: var(--accent-ink); box-shadow: var(--shadow-sm); }
+.inv-entry strong { font-size: .97rem; font-weight: 600; }
+.inv-entry small { display: block; font-size: .84rem; color: var(--text-secondary); margin-top: 4px; }
+.inv-entry svg { flex-shrink: 0; color: var(--accent-ink); }
+@media (max-width: 899px) {
+  .inv-desk { grid-template-columns: minmax(0, 1fr); gap: 22px; margin-top: 22px; }
+  .inv-rail { position: static; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .inv-rail a { padding: 0; justify-content: center; font-size: .9rem; gap: 6px; }
+  .inv-rail a svg:last-child { display: none; }
+}
+@media (max-width: 639px) {
+  .inv-rail span { display: none; }
+  .inv-rail b { display: block; font-weight: 550; }
+  .inv-head h2 { font-size: 1.13rem; }
+  .inv-search { width: 57%; padding: 0 9px; gap: 5px; }
+  .inv-search input { width: 0; font-size: .85rem; }
+  .inv-list { grid-template-columns: minmax(0, 1fr); gap: 7px; }
+  .inv-entry { padding: 11px 14px; }
+  .inv-group { margin-top: 20px; }
 }

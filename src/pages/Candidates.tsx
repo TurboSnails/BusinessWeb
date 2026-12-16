@@ -151,21 +151,23 @@ export default function Candidates(): JSX.Element {
       ))}
       <PageTitle>候选池</PageTitle>
       <PageDataFreshness datasets={freshnessItems} />
-      <p className="cand-lead">分析筛选之后的落脚点：研究筛出的公司和你自己挑的公司都在这里。逐家估值、写下等待的条件，价格到了再按<Link to="/invest/my-plan">我的计划</Link>执行。筛选顺序见<Link to="/investment-plan-2026?tab=screening">作者示例 · 选股流程</Link>。</p>
-
-      {cand.items.length > 0 ? (
-        <dl className="cand-stats" aria-label="候选池概况">
-          <div><dt>我的候选</dt><dd>{cand.items.length}<small> 家</small></dd></div>
-          <div><dt>已做估值</dt><dd>{valued}<small> / {cand.items.length}</small></dd></div>
-          <div><dt>有决策记录</dt><dd>{recorded}<small> / {cand.items.length}</small></dd></div>
-          <div className={due ? 'is-due' : undefined}><dt>到期待复查</dt><dd>{due}<small> 家</small></dd></div>
-        </dl>
-      ) : null}
+      <p className="cand-lead">{tab === 'mine'
+        ? <>把研究判断写成可以复查的条件。价格或财报有变化时，先核实假设，再对照<Link to="/invest/my-plan?view=local">我的计划</Link>。</>
+        : <>筛选结果只提供研究线索，加入后才会出现在你的候选池。查看<Link to="/investment-plan-2026?tab=screening">作者示例 · 选股流程</Link>。</>}</p>
 
       <PageTabs label="候选池视图" value={tab} onChange={setTab} items={[
         { id: 'mine', label: `我的候选 · ${cand.items.length}`, icon: <ListChecks size={14} /> },
         { id: 'research', label: '研究筛出', icon: <Microscope size={14} /> },
       ]} />
+
+      {tab === 'mine' && cand.items.length > 0 ? (
+        <dl className="cand-stats" aria-label="候选池概况">
+          <div><dt>我的候选</dt><dd>{tab === 'mine' && cand.items.length}<small> 家</small></dd></div>
+          <div><dt>已做估值</dt><dd>{valued}<small> / {tab === 'mine' && cand.items.length}</small></dd></div>
+          <div><dt>有决策记录</dt><dd>{recorded}<small> / {tab === 'mine' && cand.items.length}</small></dd></div>
+          <div className={due ? 'is-due' : undefined}><dt>到期待复查</dt><dd>{due}<small> 家</small></dd></div>
+        </dl>
+      ) : null}
 
       {tab === 'mine' ? (
         <>
@@ -180,19 +182,22 @@ export default function Candidates(): JSX.Element {
               </div>
             </section>
           ))}
-          <ol className="cand-flow" aria-label="使用流程">
-            <li><strong>挑公司</strong>在<Link to="/research-notes">公司研究</Link>点「加入候选」，或在「研究筛出」里加入</li>
-            <li><strong>写记录</strong>点「写决策记录」：为什么买、什么情况说明错了、下次检查日；到期会标出「待复查」</li>
-            <li><strong>算价格</strong>点「估值」「DCF」，代码和市场自动带入；结果回到这里显示</li>
-            <li><strong>管节奏</strong>A 股和 ETF 可以直接进「网格」回测</li>
-          </ol>
+          <details open={cand.items.length === 0} className="cand-guide">
+            <summary>从研究到复查</summary>
+            <ol className="cand-flow ui-tones" aria-label="使用流程">
+              <li><strong>查证据</strong>从<Link to="/research-notes">公司研究</Link>或「研究筛出」加入候选，核对财报和业务变化。</li>
+              <li><strong>估价值</strong>打开「估值」或「DCF」比较情景，代码和市场会自动带入。</li>
+              <li><strong>写判断</strong>在决策记录里写下理由、失效条件和下次检查日。</li>
+              <li><strong>做复查</strong>结合<Link to="/earnings">财报日历</Link>核对到期记录，说明判断为何保留或改变。</li>
+            </ol>
+          </details>
           {cand.items.length > 0 && pendingLibraries.length > 0 && (
             <p className="cand-buyable" role="status">正在加载公司资料…</p>
           )}
-          {cand.items.length > 0 && <WeeklyChanges items={cand.items} companies={companies} observations={weeklyObservations} />}
           {cand.items.length > 0 && <EarningsSoonList items={cand.items} cal={earningsCal} today={today} />}
           {cand.items.length > 0 && <CandidateAlerts alerts={alerts} companies={companies} paused={pausedAlerts} coverage={alertCoverage}
             onSeen={a => cand.markAlertSeen(a.market, a.code)} onSnooze={a => cand.snoozeAlert(a.market, a.code, addDays(today, SNOOZE_DAYS))} />}
+          {cand.items.length > 0 && <WeeklyChanges items={cand.items} companies={companies} observations={weeklyObservations} />}
           <CandidatePool items={cand.items} companies={companies} companiesLoading={pendingLibraries.length > 0} tools={tools} state={cand.state} message={cand.message} localError={cand.localError} onRetryLocal={cand.retryLocal}
             onMove={cand.move} onRemove={i => cand.remove(i.market, i.code)} onDecision={(i, r) => cand.addDecision(i.market, i.code, r)} onNote={(i, t) => cand.setNote(i.market, i.code, t)}
             onClear={cand.clear} onConnect={cand.connect} onRetry={cand.retry}

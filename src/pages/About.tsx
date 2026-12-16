@@ -2,9 +2,12 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 import ChapterComments from '../components/ChapterComments'
 import RecentUpdates from '../components/RecentUpdates'
-import { ExternalLink, AlertCircle } from 'lucide-react'
+import { ExternalLink, AlertCircle, Compass, BookOpen, MessageCircle, ArrowRight, ChartPie, Bot, Map, NotebookPen } from 'lucide-react'
+import { SECTIONS } from '../data/siteMap'
 import { QUOTES } from '../data/quotes'
 import { Callout, InkHero, Page } from '../components/ui'
+
+const SECTION_ICONS = { invest: ChartPie, ai: Bot, life: Map, blog: NotebookPen }
 
 export default function About(): JSX.Element {
   return (
@@ -16,15 +19,20 @@ export default function About(): JSX.Element {
         title="关于「Live」"
         line="这是《正念投资》作者的个人站。"
         hand="一个普通程序员关于钱、技术与自由生活的长期实验。"
+        acts={<>
+          <Link to="/first-book" className="ss-btn ss-btn--primary">读我的书 <ArrowRight size={16} aria-hidden="true" /></Link>
+          <a className="ss-btn ss-btn--ghost" href="#about-comments"><MessageCircle size={16} aria-hidden="true" />留言</a>
+        </>}
       />
       <section className="about-intro">
-        <h2 className="about-subhead">三个栏目</h2>
-        <ul className="about-list">
-          <li><Link to="/invest" className="about-link">投资</Link>书稿全文与 PDF、方法与框架、估值与网格工具、公司与产业研究</li>
-          <li><Link to="/ai" className="about-link">AI实验室</Link>用技术放大创造力，第一个作品从《正念投资》长出来</li>
-          <li><Link to="/life" className="about-link">自由之路</Link>记录从积累本金到自由生活的过程</li>
+        <h2 className="about-subhead"><Compass aria-hidden="true" />从这里逛逛</h2>
+        <ul className="about-list ui-tones">
+          {SECTIONS.map(section => {
+            const Icon = SECTION_ICONS[section.art]
+            return <li key={section.path}><Link to={section.path} className="about-link"><Icon aria-hidden="true" />{section.label}</Link>{section.desc}</li>
+          })}
         </ul>
-        <h2 className="about-subhead">方法论</h2>
+        <h2 className="about-subhead"><BookOpen aria-hidden="true" />方法论</h2>
         <p className="about-lead">
           详见<Link to="/first-book/slow-is-fast" className="about-link">《正念投资》</Link>：以彼得·林奇的分类选股为主，借鉴巴菲特的能力圈与安全边际，重视买入价格的性价比，用规则代替盯盘。
         </p>
@@ -33,7 +41,7 @@ export default function About(): JSX.Element {
         </Callout>
         <a href="https://businessweb-c0u.pages.dev/" target="_blank" rel="noopener noreferrer" className="tool-btn about-ext">
           <ExternalLink size={16} aria-hidden="true" />
-          Train 的网页
+          Train 策略独立站
         </a>
       </section>
 

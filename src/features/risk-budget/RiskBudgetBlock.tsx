@@ -101,7 +101,7 @@ function CashCard({ cash }: { cash: CashReading }): JSX.Element {
       {cash.kind === 'empty' ? (
         <>
           <p className="rb-muted">{cash.reason}</p>
-          <p className="rb-action"><Link to="/invest/my-plan">去填写「我的计划与持仓」<ArrowRight size={14} aria-hidden="true" /></Link></p>
+          <p className="rb-action"><Link to="/invest/my-plan?view=local">去填写「我的计划与持仓」<ArrowRight size={14} aria-hidden="true" /></Link></p>
         </>
       ) : (
         <>
@@ -124,7 +124,7 @@ function EquityShareCard({ view }: { view: EquityShareView | null }): JSX.Elemen
       {view == null || view.state === 'unknown' ? (
         <>
           <p className="rb-muted">{view?.state === 'unknown' ? `暂时算不出：${view.reason}。` : '本机还没有计划。'}</p>
-          <p className="rb-action"><Link to="/invest/my-plan">去记录各类持仓金额<ArrowRight size={14} aria-hidden="true" /></Link></p>
+          <p className="rb-action"><Link to="/invest/my-plan?view=local">去记录各类持仓金额<ArrowRight size={14} aria-hidden="true" /></Link></p>
         </>
       ) : (
         <>

@@ -1,3 +1,4 @@
+import InvestmentOutline from '../components/InvestmentOutline'
 import React, { useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { SearchX } from 'lucide-react'
@@ -95,7 +96,13 @@ export default function IndustryEtf(): JSX.Element {
       <EtfOverview summary={summary} status={status} onRetry={retry} onPickGroup={pickGroup} />
       <EtfHowToRead />
 
-      <div ref={listRef} className="etf-list-anchor">
+      <InvestmentOutline label="基金清单目录" items={[
+        { id: 'etf-filter', label: '筛选' },
+        ...TOP_SECTIONS.filter(def => bySection(def.id).length).map(def => ({ id: def.id, label: def.title })),
+        ...(groupViews.length ? [{ id: 'industry-etf', label: '行业 ETF' }] : []),
+        { id: 'etf-method', label: '指标依据' },
+      ]} />
+      <div id="etf-filter" ref={listRef} className="etf-list-anchor">
         <EtfListToolbar
           filters={filters}
           onChange={setFilters}

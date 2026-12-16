@@ -62,9 +62,10 @@ export function InkHero({
   children?: React.ReactNode
 }): JSX.Element {
   const isSub = variant === 'sub'
+  const panorama = artwork === 'invest' || artwork === 'ai' || artwork === 'life' || artwork === 'blog' || artwork === 'about'
   const defaultBirds = birds ?? !isSub
   return (
-    <header className={cx('ss-hero', isSub && 'ss-hero--sub', className)}>
+    <header className={cx('ss-hero', isSub && 'ss-hero--sub', panorama && 'ss-hero--panorama', className)}>
       {artwork
         ? <span className={`ss-hero__art ss-hero__art--${artwork}`} aria-hidden="true" />
         : <InkScene sun={sun} birds={defaultBirds} />}
@@ -84,8 +85,8 @@ export function InkHero({
       </h1>
       {line && <p className="ss-hero__line">{line}</p>}
       {intro && <p className="ss-hero__intro">{intro}</p>}
-      {acts && <div className="ss-hero__acts">{acts}</div>}
       {hand && <p className="ss-hero__hand">{hand}</p>}
+      {acts && <div className="ss-hero__acts">{acts}</div>}
       {children}
     </header>
   )

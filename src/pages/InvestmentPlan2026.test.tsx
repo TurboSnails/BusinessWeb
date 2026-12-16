@@ -389,7 +389,7 @@ describe('作者示例页首提示与旧记录复制（6.4）', () => {
   it('总是说明不保存，并指向「我的计划」', () => {
     renderPage()
     const note = screen.getByText(/作者示例，不保存/).closest('[role="note"]') as HTMLElement
-    expect(within(note).getByRole('link', { name: /我的计划/ }).getAttribute('href')).toBe('/invest/my-plan')
+    expect(within(note).getByRole('link', { name: /我的计划/ }).getAttribute('href')).toBe('/invest/my-plan?view=local')
     expect(screen.queryByText(/还有你以前在本页存下的记录/)).toBeNull()
   })
 

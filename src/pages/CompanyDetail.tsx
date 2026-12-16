@@ -41,6 +41,7 @@ import { TIME_LABEL } from '../features/earnings/model'
 import { nextCompanyEvent } from '../features/earnings/nextCompanyEvent'
 import '../styles/research.css'
 import '../styles/company-detail.css'
+import '../styles/company-outline.css'
 
 const MARKETS: readonly Market[] = ['us', 'cn', 'hk', 'adr', 'ndx']
 const isMarket = (m: string | undefined): m is Market => !!m && (MARKETS as readonly string[]).includes(m)
@@ -351,35 +352,65 @@ export default function CompanyDetail(): JSX.Element {
       <div className="cd-layout">
         <CompanyDetailToc items={tocItems} root={mainRef.current} />
         <div className="cd-main" ref={mainRef}>
+          <section id="cd-group-conclusion" className="cd-group cd-group--conclusion" data-cd-group data-cd-title="研究结论" aria-labelledby="cd-group-conclusion-title">
+          <h2 id="cd-group-conclusion-title" className="cd-group__title">研究结论</h2>
           <div id="cd-signals" data-cd-title="决策信号汇总">
             <SignalSummary summary={signals} sources={{ rating: `评级依据：${note?.rating ? noteSourceLabel(note) : researchLabel}`, scenario: pageScen.label }} disclosures={pageScen.originalLine ? [pageScen.originalLine] : undefined} extraConflicts={[modelConflict, reconcileConflict, ratingConflict(rating, themeRating)?.message].filter((x): x is string => !!x)} stage={researchStage(company)} own={ownStage(!!lastDecision, !!(progress.dcf || progress.valuation))} />
           </div>
-          <CompanyChartSection
-            market={company.market}
-            code={company.code}
-            name={company.name}
-            priceDate={company.marketRefresh?.priceDate}
-            scenariosHref="#company-scenarios"
-            levels={{
-              market: company.market,
-              anchor: { price, date: priceAge?.date, days: priceAge?.days, stale: priceAge?.stale, currency: company.marketRefresh?.currency },
-              scenarios: pageScen.scenarios,
-              scenarioSource: pageScen.label,
-              dcf: dcfSummary,
-            }}
-          />
           <ResearchNotice />
-          <ReconcileCard rec={valuationReconcile} />
-          <CompanyValuationDetail company={company} note={note} />
-          <div id="cd-quick-dcf" data-cd-title="快速 DCF（简版）">
-            <QuickDcf market={company.market} code={company.code} name={company.name} price={dcfPrice} priceDate={priceAge?.date} />
-          </div>
           {(company.market === 'us' || company.market === 'cn' || company.market === 'hk' || company.market === 'adr') && (company.researchReport || company.metrics.some(([key]) => key === '圆桌复核日期')) && (
             <Card id="cd-research-report" title={company.researchReport ? '公司研究 · 本轮事实复核与估值初稿' : '腾讯自选股投研专家团 · 本轮公告复核'}>
               <p className="rn-text">{(company.market === 'hk' || company.market === 'adr') && company.researchReport ? '已逐家核读公司业绩原件并补充新行情，报告列明来源、旧结论修正及待补证据。部分公司有数值敏感性草案；两种独立估值、现金与股本桥接仍待补，旧评级和价位不作为当前结论。' : company.researchReport ? '已按公司核对财报与现金流，完整报告列明来源、旧结论调整及待补证据。估值假设尚未认证；林奇分类仍为此前的程序化筛选结果。' : '本轮已补充公司公告；证据分为公告原件、公告转载及待核实；旧情景价值的认证状态以本轮结论为准。“上轮”指标保留历史口径，林奇分类仍为此前的程序化筛选结果。'}</p>
               <a href={`${import.meta.env.BASE_URL}${company.researchReport ?? (company.market === 'cn' ? CN_REPORT : SP500_REPORT)}`} target="_blank" rel="noreferrer" className="rn-link">查看本轮完整报告与一手来源</a>
             </Card>
           )}
+          {company.auto && (
+            <Card id="cd-auto" className="rn-card--warn" title={company.reviewed ? '程序化研究页（已人工复核）' : '程序化研究页'}>
+              <p className="rn-text">{company.metrics.some(([key]) => key === '圆桌复核日期') ? '本页源自程序化补全；本轮圆桌已另行核实公告并更正结论，旧模型已暂停认证。旧数值存档不等于逐项一手财务验证，分部占比、正常化估值与完整现金流仍需补齐。' : <>本页的财务数值、估值、三情景与买入区由脚本按统一规则计算（规则见「研究笔记 → 研究标准」），业务描述与行业判断为简述；{company.reviewed ? '已用最新半年报/指引人工复核评级与关键风险（见指标表「人工复核」行），但情景数值仍是脚本结果；' : ''}不含公司特有催化与风险，一手公告、分部占比、一致预期、自由现金流均未取到。结论用于筛选与排序，深度判断需回到公司公告。</>}</p>
+            </Card>
+          )}
+          <Card id="cd-headline" className="rn-card--lead" title="一句话结论" label="一句话结论">
+            <p className="rn-lead">{displayMissing(company.headline)}</p>
+            {(company.certainty || company.duration || company.ratioNote) && (
+              <div className="rn-facts">
+                {company.certainty && <div><strong className="rn-strong">确定性：</strong>{company.certainty}</div>}
+                {company.duration && <div><strong className="rn-strong">增长可持续期限：</strong>{company.duration}</div>}
+                {company.ratioNote && <div><strong className="rn-strong">盈亏比：</strong>{displayMissing(company.ratioNote)}</div>}
+              </div>
+            )}
+            <div className="rn-badges" aria-label={`最终返回标准完整度 ${done}/${completeness.length}`}>
+              <span className="rn-inline-label">最终返回标准完整度 {done}/{completeness.length}</span>
+              {completeness.map(([n, ok]) => (
+                <span key={n} className={ok ? 'rn-pill is-done' : 'rn-pill'}>{ok ? '✓' : '○'} {n}</span>
+              ))}
+            </div>
+          </Card>
+          </section>
+
+          <section id="cd-group-business" className="cd-group cd-group--business" data-cd-group data-cd-title="业务与财务" aria-labelledby="cd-group-business-title">
+          <h2 id="cd-group-business-title" className="cd-group__title">业务与财务</h2>
+          <Card id="cd-profile" title="公司简介与业务分布">
+            {company.profile ? <p className="rn-text">{displayMissing(company.profile)}</p> : <p className="rn-text">{pending('公司简介')}</p>}
+            {company.segments
+              ? <DataTable label="业务分布" heads={['业务 / 分部', '占比', '说明']} rows={company.segments.map(r => [r.name, <span className="rn-nowrap">{r.share || '—'}</span>, r.note || ''])} />
+              : pending('业务分布')}
+          </Card>
+
+          <Card id="cd-proscons" title="优势与缺点">
+            {company.pros || company.cons ? (
+              <>
+                <p className="rn-eyebrow">优势</p>
+                {(company.pros || []).map((t, i) => row(t, 'var(--down)', i))}
+                <p className="rn-eyebrow rn-gap">缺点</p>
+                {(company.cons || []).map((t, i) => row(t, 'var(--up)', i, true))}
+              </>
+            ) : pending('优缺点')}
+          </Card>
+
+          <Card id="cd-industry" title="行业趋势">
+            {company.industry ? company.industry.map((t, i) => row(t, 'var(--accent)', i)) : pending('行业趋势')}
+            {company.industry && <p className="rn-footnote">行业趋势含研究者判断，需随最新数据更新。</p>}
+          </Card>
           {(() => {
             const ly = lynchFor(lynchAll, company)
             if ((company.market === 'hk' || company.market === 'adr') && company.researchReport) return null
@@ -418,51 +449,6 @@ export default function CompanyDetail(): JSX.Element {
               </Card>
             )
           })()}
-          {company.auto && (
-            <Card id="cd-auto" className="rn-card--warn" title={company.reviewed ? '程序化研究页（已人工复核）' : '程序化研究页'}>
-              <p className="rn-text">{company.metrics.some(([key]) => key === '圆桌复核日期') ? '本页源自程序化补全；本轮圆桌已另行核实公告并更正结论，旧模型已暂停认证。旧数值存档不等于逐项一手财务验证，分部占比、正常化估值与完整现金流仍需补齐。' : <>本页的财务数值、估值、三情景与买入区由脚本按统一规则计算（规则见「研究笔记 → 研究标准」），业务描述与行业判断为简述；{company.reviewed ? '已用最新半年报/指引人工复核评级与关键风险（见指标表「人工复核」行），但情景数值仍是脚本结果；' : ''}不含公司特有催化与风险，一手公告、分部占比、一致预期、自由现金流均未取到。结论用于筛选与排序，深度判断需回到公司公告。</>}</p>
-            </Card>
-          )}
-          <Card id="cd-profile" title="公司简介与业务分布">
-            {company.profile ? <p className="rn-text">{displayMissing(company.profile)}</p> : <p className="rn-text">{pending('公司简介')}</p>}
-            {company.segments
-              ? <DataTable label="业务分布" heads={['业务 / 分部', '占比', '说明']} rows={company.segments.map(r => [r.name, <span className="rn-nowrap">{r.share || '—'}</span>, r.note || ''])} />
-              : pending('业务分布')}
-          </Card>
-
-          <Card id="cd-proscons" title="优势与缺点">
-            {company.pros || company.cons ? (
-              <>
-                <p className="rn-eyebrow">优势</p>
-                {(company.pros || []).map((t, i) => row(t, 'var(--down)', i))}
-                <p className="rn-eyebrow rn-gap">缺点</p>
-                {(company.cons || []).map((t, i) => row(t, 'var(--up)', i, true))}
-              </>
-            ) : pending('优缺点')}
-          </Card>
-
-          <Card id="cd-industry" title="行业趋势">
-            {company.industry ? company.industry.map((t, i) => row(t, 'var(--accent)', i)) : pending('行业趋势')}
-            {company.industry && <p className="rn-footnote">行业趋势含研究者判断，需随最新数据更新。</p>}
-          </Card>
-
-          <Card id="cd-headline" className="rn-card--lead" title="一句话结论" label="一句话结论">
-            <p className="rn-lead">{displayMissing(company.headline)}</p>
-            {(company.certainty || company.duration || company.ratioNote) && (
-              <div className="rn-facts">
-                {company.certainty && <div><strong className="rn-strong">确定性：</strong>{company.certainty}</div>}
-                {company.duration && <div><strong className="rn-strong">增长可持续期限：</strong>{company.duration}</div>}
-                {company.ratioNote && <div><strong className="rn-strong">盈亏比：</strong>{displayMissing(company.ratioNote)}</div>}
-              </div>
-            )}
-            <div className="rn-badges" aria-label={`最终返回标准完整度 ${done}/${completeness.length}`}>
-              <span className="rn-inline-label">最终返回标准完整度 {done}/{completeness.length}</span>
-              {completeness.map(([n, ok]) => (
-                <span key={n} className={ok ? 'rn-pill is-done' : 'rn-pill'}>{ok ? '✓' : '○'} {n}</span>
-              ))}
-            </div>
-          </Card>
-
           {company.metrics.length > 0 && (
             <section id="cd-metrics" className="rn-card" aria-label="关键指标" data-cd-title="关键指标">
               <p className="rn-eyebrow">关键指标</p>
@@ -486,6 +472,11 @@ export default function CompanyDetail(): JSX.Element {
             )}
           </Card>
 
+          </section>
+
+          <section id="cd-group-valuation" className="cd-group cd-group--valuation" data-cd-group data-cd-title="估值与情景" aria-labelledby="cd-group-valuation-title">
+          <h2 id="cd-group-valuation-title" className="cd-group__title">估值与情景</h2>
+          <ReconcileCard rec={valuationReconcile} />
           <Card title="三情景估值" id="company-scenarios">
             {pageScen.source === 'note' && !pageScen.researchMatches ? (
               <>
@@ -516,11 +507,28 @@ export default function CompanyDetail(): JSX.Element {
             <p className="rn-footnote">情景价 = 正常化 EPS × 合理倍数，为研究假设，不是目标价；概率与期望收益如有，也不是历史回测胜率。</p>
           </Card>
 
-          <Card id="cd-discipline" title="结论与买入纪律">
-            <DataTable label="买入纪律" rows={discipline.map(([label, text]) => [<span className="rn-nowrap">{label}</span>, text || pending('')])} />
-            <p className="rn-footnote">价位均为条件化研究区间，不是交易指令；未列出的项按“最终返回标准”尚待补充。</p>
-          </Card>
+          <CompanyValuationDetail company={company} note={note} />
+          <div id="cd-quick-dcf" data-cd-title="快速 DCF（简版）">
+            <QuickDcf market={company.market} code={company.code} name={company.name} price={dcfPrice} priceDate={priceAge?.date} />
+          </div>
+          <CompanyChartSection
+            market={company.market}
+            code={company.code}
+            name={company.name}
+            priceDate={company.marketRefresh?.priceDate}
+            scenariosHref="#company-scenarios"
+            levels={{
+              market: company.market,
+              anchor: { price, date: priceAge?.date, days: priceAge?.days, stale: priceAge?.stale, currency: company.marketRefresh?.currency },
+              scenarios: pageScen.scenarios,
+              scenarioSource: pageScen.label,
+              dcf: dcfSummary,
+            }}
+          />
+          </section>
 
+          <section id="cd-group-risk" className="cd-group cd-group--risk" data-cd-group data-cd-title="风险与反证" aria-labelledby="cd-group-risk-title">
+          <h2 id="cd-group-risk-title" className="cd-group__title">风险与反证</h2>
           <Card id="cd-risk" title="风险与证伪">
             {company.risk.length > 0 ? company.risk.map((t, i) => row(t, 'var(--accent-warm)', i, true)) : pending('')}
           </Card>
@@ -543,6 +551,15 @@ export default function CompanyDetail(): JSX.Element {
                 <p className="rn-footnote">整理自研究页内容，不是独立的多空对抗检验。</p>
               </>
             ) : pending('（本页未做多空对抗检验）')}
+          </Card>
+
+          </section>
+
+          <section id="cd-group-decision" className="cd-group cd-group--decision" data-cd-group data-cd-title="决策与跟踪" aria-labelledby="cd-group-decision-title">
+          <h2 id="cd-group-decision-title" className="cd-group__title">决策与跟踪</h2>
+          <Card id="cd-discipline" title="结论与买入纪律">
+            <DataTable label="买入纪律" rows={discipline.map(([label, text]) => [<span className="rn-nowrap">{label}</span>, text || pending('')])} />
+            <p className="rn-footnote">价位均为条件化研究区间，不是交易指令；未列出的项按“最终返回标准”尚待补充。</p>
           </Card>
 
           <Card id="cd-next" title="后续验证 / 操作参考">
@@ -569,6 +586,7 @@ export default function CompanyDetail(): JSX.Element {
               </a>
             )}
           </Card>
+          </section>
 
           <p className="rn-disclaimer">
             内容整理自 Notion 个人研究笔记，仅为研究记录，不构成投资建议。情景价值与价位为研究假设，非目标价。

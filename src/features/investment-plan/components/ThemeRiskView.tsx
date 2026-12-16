@@ -1,5 +1,5 @@
 // 「仓位分布与风险」：构成环形图 → 按主题（条数、金额、占比、上限）→ 和 QQQ / SPY 的重合与相关 → 每条的历史波动分档。只读计划文档。
-// 默认人民币口径、主题上限存本机；作者持仓传 fixedCaps（写死的上限，只读）和 currency="USD"（按现价美元市值汇总主题）。
+// 默认人民币口径、主题上限存本机；作者持仓传 allowThemeCaps={false}和 currency="USD"（按现价美元市值汇总主题）。
 // 传 onThemePick 时，主题表的主题名和「按主题」环形图的图例可点，用来筛选上面的持仓表。
 import React, { useMemo, useState } from 'react'
 import { cnyPer } from '../../../utils/fx'
@@ -40,22 +40,22 @@ type ThemeLine = {
 export function ThemeRiskView({
   doc,
   active = true,
-  fixedCaps,
+  allowThemeCaps = true,
   currency = 'CNY',
   activeTheme = null,
   onThemePick,
 }: {
   doc: PlanDocument
   active?: boolean
-  /** 写死的主题上限（基点）：传了就只读显示，不读写本机 */
-  fixedCaps?: Readonly<Record<string, number>>
+  /** 关闭时只汇总主题，不读取或写入本机限额 */
+  allowThemeCaps?: boolean
   /** USD：主题表按现价美元市值汇总（占组合），和构成图同一口径 */
   currency?: 'CNY' | 'USD'
   activeTheme?: string | null
   onThemePick?: (theme: string | null) => void
 }): JSX.Element {
-  const [localCaps, setCaps] = useState<Record<string, number>>(() => (fixedCaps ? {} : readThemeCaps()))
-  const caps = fixedCaps ?? localCaps
+  const [localCaps, setCaps] = useState<Record<string, number>>(() => allowThemeCaps ? readThemeCaps() : {})
+  const caps = useMemo(() => allowThemeCaps ? localCaps : {}, [allowThemeCaps, localCaps])
   const usdMode = currency === 'USD'
   const [drafts, setDrafts] = useState<Record<string, string>>({})
   const [capError, setCapError] = useState('')
@@ -173,9 +173,7 @@ export function ThemeRiskView({
     <>
       {overLines.length > 0 && (
         <p className="ip-warn" role="status">
-          {fixedCaps
-            ? `有 ${overLines.length} 个主题超过建议上限：`
-            : `有 ${overLines.length} 个主题超过你设的上限（按占投资资产比较）：`}
+          有 {overLines.length} 个主题超过你设的上限（按占投资资产比较）：
           {overLines.map(t => `${themeName(t.tag)} ${shareText(t.bpsOfInvest)}（上限 ${t.capBps !== null ? bpsToPercent(t.capBps) : '—'}%）`).join('、')}。
         </p>
       )}
@@ -198,7 +196,7 @@ export function ThemeRiskView({
                   <th scope="col">占投资资产</th>
                 </>
               )}
-              <th scope="col">{fixedCaps ? '建议上限' : '上限（占投资资产 %）'}</th>
+              {allowThemeCaps && <th scope="col">上限（占投资资产 %）</th>}
             </tr>
           </thead>
           <tbody>
@@ -237,11 +235,9 @@ export function ThemeRiskView({
                     <td className="ip-num" data-label="占投资资产">{pctText(t.bpsOfInvest)}</td>
                   </>
                 )}
-                <td data-label={fixedCaps ? '建议上限' : '上限（%）'} className={fixedCaps ? 'ip-num' : undefined}>
-                  {t.tag === UNTAGGED || (fixedCaps && t.capBps === null) ? (
+                {allowThemeCaps && <td data-label="上限（%）">
+                  {t.tag === UNTAGGED ? (
                     <span className="ip-muted">—</span>
-                  ) : fixedCaps ? (
-                    `${bpsToPercent(t.capBps!)}%`
                   ) : (
                     <input
                       className="ip-cap-input"
@@ -253,7 +249,7 @@ export function ThemeRiskView({
                       onBlur={e => commitCap(t.tag, e.target.value)}
                     />
                   )}
-                </td>
+                </td>}
               </tr>
             ))}
           </tbody>
@@ -284,11 +280,7 @@ export function ThemeRiskView({
             {view.multiTagged ? ' 有持仓同时标了多个主题，它的金额在每个主题里都算一次，所以各主题占比相加会超过 100%。' : ''}
           </p>
         )}
-        <p>
-          {fixedCaps
-            ? '建议上限是作者给每个主题定的提醒线（按占组合比较），超过的标出来，提醒下次调仓时留意；不是买卖指令。'
-            : '主题上限是你给自己定的提醒线，只存在这台设备的浏览器里：不写进计划文档，不随云同步、不进备份文件，换设备需要重填。'}
-        </p>
+        {allowThemeCaps && <p>主题上限只在这台设备的浏览器里提醒，不随计划同步或备份。</p>}
       </details>
     </>
   )

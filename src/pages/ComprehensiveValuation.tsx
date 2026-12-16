@@ -139,7 +139,7 @@ export default function ComprehensiveValuation(): JSX.Element {
   return (
     <Page className="cv-page">
       <header className="cv-header">
-        <h1>综合估值</h1>
+        <h1 className="visually-hidden">综合估值</h1>
         <p className="cv-lead">先看生意，再看价格。把预期差和能承受的损失，一起放进决策。</p>
         <p>四个问题，贯穿一次公司研究。用多种适用方法约束判断，再用情景测算核对赔率。</p>
         <div className="cv-links"><a href="#multiples">PE / PEG / PB 分析 ↓</a><a href="#scenario">情景收益测算 ↓</a><Link to="/valuation">估值工作台 <ArrowUpRight size={15} aria-hidden="true" /></Link><Link to="/dcf">DCF 计算器 <ArrowUpRight size={15} aria-hidden="true" /></Link></div>

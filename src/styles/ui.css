@@ -48,6 +48,38 @@
   border-radius: var(--radius-lg);
 }
 
+/* 首页、栏目和工具页共用的辅助色，仅用于入口和图标，不表示行情。 */
+.ui-tones > * {
+  --panel-tint: #e1efe4;
+  --panel-ink: #39775b;
+  --panel-wash: color-mix(in srgb, var(--panel-tint) 32%, var(--bg-card));
+}
+.ui-tones > *:nth-child(4n + 2) {
+  --panel-tint: #fce8cb;
+  --panel-ink: #aa621e;
+}
+.ui-tones > *:nth-child(4n + 3) {
+  --panel-tint: #e2ecfa;
+  --panel-ink: #4b72a4;
+}
+.ui-tones > *:nth-child(4n) {
+  --panel-tint: #efe5f6;
+  --panel-ink: #8858a3;
+}
+
+.hub-shortcuts svg:first-child, .hub-works svg:first-child, .about-list svg {
+  color: var(--panel-ink);
+  background: var(--panel-tint);
+  padding: 9px;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+}
+
+@media (max-width: 639px) {
+  .hub-shortcuts svg:first-child, .hub-works svg:first-child { width: 32px; height: 32px; padding: 7px; }
+}
+
 /* ---------- 卡片 ---------- */
 .ui-card {
   min-width: 0;
@@ -81,9 +113,14 @@
 }
 
 .ui-card__icon {
-  display: inline-flex;
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
   flex: 0 0 auto;
-  color: var(--accent);
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+  border-radius: 11px;
 }
 
 .ui-card__title {
@@ -345,8 +382,9 @@
   width: 100%;
   border-collapse: separate;
   border-spacing: 0;
-  font-size: 0.875rem;
-  line-height: 1.6;
+  font-size: .9rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.65;
 }
 
 .ui-table th,
@@ -362,8 +400,8 @@
   top: 0;
   z-index: 1;
   background: var(--bg-secondary);
-  color: var(--text-secondary);
-  font-size: 0.8rem;
+  color: var(--text-primary);
+  font-size: .83rem;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -372,7 +410,7 @@
   border-bottom: 0;
 }
 
-.ui-table tbody tr:hover > * {
+.ui-table tbody tr:is(:hover, :focus-within) > * {
   background: color-mix(in srgb, var(--accent) 4%, var(--bg-card));
 }
 
@@ -517,6 +555,13 @@
   color: var(--text-primary);
   font: inherit;
   font-size: 0.9rem;
+}
+
+:is(.ui-input, .ui-field > :is(input, select, textarea), .grid-form input, .dcf-field :is(input, select), .valuation-page :is(input, select, textarea)):focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 22%, transparent);
+  outline-offset: 1px;
+  border-color: var(--accent);
+  background: var(--bg-card);
 }
 
 .ui-field > textarea {
@@ -824,10 +869,12 @@
 /* 关于页 */
 .about-intro { margin: var(--space-7) 0; }
 .about-lead { margin: 0 0 var(--space-5); color: var(--text-secondary); line-height: 1.75; }
-.about-subhead { margin: 0 0 var(--space-3); font-size: 1.2rem; }
+.about-subhead { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; font-size: 1.36rem; }
+.about-subhead svg { color: var(--accent-warm); width: 23px; height: 23px; }
+.about-comments { scroll-margin-top: calc(var(--header-offset) + 16px); }
 .about-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(255px, 100%), 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
   list-style: none;
   margin: 0 0 var(--space-7);
@@ -836,17 +883,18 @@
   line-height: 1.8;
   font-size: .94rem;
 }
+@media (max-width: 639px) { .about-list { grid-template-columns: 1fr; } }
 .about-list li {
   position: relative;
   padding: 20px;
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
+  background: var(--panel-wash);
+  border: 1px solid var(--panel-tint);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
 }
-.about-list li:hover { border-color: var(--accent); }
-.about-list .about-link { display: block; margin-bottom: 6px; font-size: 1.05rem; font-weight: 650; }
-.about-list .about-link::before { content: "→"; float: right; }
+.about-list li:hover { border-color: var(--panel-ink); }
+.about-list .about-link { display: flex; align-items: center; gap: 10px; color: var(--text-primary); margin-bottom: 12px; font-size: 1.05rem; font-weight: 650; }
+.about-list .about-link::before { content: "↗"; order: 1; margin-left: auto; color: var(--panel-ink); }
 .about-list .about-link::after { content: ""; position: absolute; inset: 0; }
 .about-link { color: var(--accent-ink); font-weight: 500; text-decoration: none; }
 .about-link:hover { text-decoration: underline; text-underline-offset: 3px; }

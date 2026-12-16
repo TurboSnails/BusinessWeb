@@ -2,13 +2,13 @@
   color: var(--text-primary);
 }
 .dcf-page h1 {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
 }
 .dcf-card {
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow-sm);
   padding: 22px 24px;
   margin-bottom: 18px;
 }
@@ -54,19 +54,14 @@
 .dcf-field select {
   width: 100%;
   box-sizing: border-box;
-  padding: 9px 10px;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  background: #fff;
+  padding: 9px 12px;
+  min-height: var(--tap);
+  border: 1px solid var(--system-gray3);
+  border-radius: var(--radius-md);
+  background: var(--bg-primary);
   color: inherit;
   font: inherit;
   font-weight: 450;
-}
-.dcf-field input:focus-visible,
-.dcf-field select:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 1px;
-  border-color: var(--accent);
 }
 .dcf-field small {
   color: var(--text-tertiary);
@@ -303,7 +298,7 @@
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   background: var(--bg-card);
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow-sm);
 }
 .dcf-search__list li.dcf-muted {
   padding: 8px 10px;

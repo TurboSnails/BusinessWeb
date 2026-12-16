@@ -6,12 +6,13 @@
   align-items: start;
 }
 
-.watch-ashare { grid-column: 1 / -1; }
+.watch-grid > .rb-wrap { grid-column: auto; }
 
 .watch-block {
   padding: var(--space-4) var(--space-5);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
   background: var(--bg-card);
 }
 
@@ -24,7 +25,7 @@
 }
 
 .watch-block__head h2 { margin: 0; font-family: var(--font-sans); font-size: 1.1rem; }
-.watch-block__head p { margin: 2px 0 0; color: var(--text-secondary); font-size: 0.78rem; }
+.watch-block__head p { margin: 4px 0 0; color: var(--text-secondary); font-size: .82rem; overflow-wrap: anywhere; }
 
 .watch-more {
   display: inline-flex;

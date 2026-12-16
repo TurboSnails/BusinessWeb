@@ -112,10 +112,10 @@ describe('Home', () => {
     expect(screen.queryByRole('heading', { name: '最近更新' })).toBeNull()
   })
 
-  it('三个栏目入口', () => {
+  it('四个栏目入口', () => {
     stubFetch(() => new Promise(() => {}))
     render(<MemoryRouter><Home /></MemoryRouter>)
-    for (const h of ['/invest', '/ai', '/life']) {
+    for (const h of ['/invest', '/ai', '/life', '/blog']) {
       expect(screen.getAllByRole('link').some(a => a.getAttribute('href') === h), h).toBe(true)
     }
   })
@@ -134,23 +134,26 @@ describe('Home', () => {
     render(<MemoryRouter><Home /></MemoryRouter>)
     expect(screen.getByText('今日待办')).toBeTruthy()
     expect(screen.getByRole('link', { name: /看最新评级复盘/ })).toBeTruthy()
-    for (const h of ['/invest', '/ai', '/life']) {
+    for (const h of ['/invest', '/ai', '/life', '/blog']) {
       expect(screen.getAllByRole('link').some(a => a.getAttribute('href') === h), h).toBe(true)
     }
   })
 
-  it('首页不出现起始金额 300，栏目卡片用 *** 与目标 400 万', () => {
+  it('首页不出现个人金额和占位符，栏目先于投资规则', () => {
     stubFetch(() => new Promise(() => {}))
     const { container } = render(<MemoryRouter><Home /></MemoryRouter>)
     expect(container.textContent).not.toMatch(/300/)
-    expect(container.textContent).toContain('从 *** 到目标 400 万')
+    expect(container.textContent).not.toContain('***')
+    const doors = screen.getByRole('navigation', { name: '浏览栏目' })
+    expect(within(doors).getAllByRole('link').map(a => a.getAttribute('href'))).toEqual(['/invest', '/ai', '/life', '/blog'])
+    expect(doors.compareDocumentPosition(screen.getByRole('region', { name: '这个月，规则这样说' })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 
   it('无计划首访：一行定位 + 明显「从这里开始」；不显示私人计划卡', () => {
     stubFetch(() => new Promise(() => {}))
     render(<MemoryRouter><Home /></MemoryRouter>)
     expect(screen.getByText(/用规则做投资的笔记本/)).toBeTruthy()
-    const start = screen.getByRole('link', { name: /第一次来？从这里开始/ })
+    const start = screen.getByRole('link', { name: /投资入门/ })
     expect(start.getAttribute('href')).toBe('/invest/start')
     expect(screen.queryByLabelText('我的计划')).toBeNull()
     expect(screen.queryByText(/万元|预算|应急金/)).toBeNull()
@@ -176,10 +179,11 @@ describe('Home', () => {
     localStorage.setItem(PLAN_KEYS.document, JSON.stringify(doc))
     stubFetch(() => new Promise(() => {}))
     render(<MemoryRouter><Home /></MemoryRouter>)
+    expect(screen.getByRole('link', { name: /查看我的计划/ }).getAttribute('href')).toBe('/invest/my-plan?view=local')
     expect(screen.getByText(/下次检查日 2026-12-15|检查日 2026-12-15/)).toBeTruthy()
     expect(screen.getByText(/待办/)).toBeTruthy()
     expect(document.body.textContent).not.toMatch(/100000|20000|30000|万元/)
-    expect(screen.queryByRole('link', { name: /第一次来？从这里开始/ })).toBeNull()
+    expect(screen.queryByRole('link', { name: /投资入门/ })).toBeNull()
   })
 
   it('「这个月，规则这样说」列四条规则，链接到我的策略页', () => {

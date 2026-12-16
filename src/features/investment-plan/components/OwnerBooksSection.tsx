@@ -4,7 +4,7 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 import { TableWrap } from '../../../components/ui'
 import { OWNER_LINES } from '../ownerPortfolio'
-import { OWNER_BOOK_LABEL, OWNER_SWING_CAP_PCT, OWNER_THESES, bookTotals } from '../ownerTheses'
+import { OWNER_BOOK_LABEL, OWNER_THESES, bookTotals } from '../ownerTheses'
 import { daysUntil } from '../ownerValuation'
 import { localToday, useOwnerValuation } from './useOwnerValuation'
 
@@ -21,14 +21,13 @@ export function OwnerBooksSection({ linkFor, today: todayProp }: { linkFor?: (co
     return ba === bb ? b.target - a.target : ba === 'long' ? -1 : 1
   })
   const missing = OWNER_LINES.filter(l => !OWNER_THESES[l.code]).map(l => l.code)
-  const overSwing = totals.swing > OWNER_SWING_CAP_PCT
 
   return (
     <section className="ip-owner-books" aria-labelledby="ip-owner-books-title" data-testid="ip-owner-books">
       <h2 id="ip-owner-books-title" className="ip-h2">两本账：长线与波段</h2>
       <p data-testid="ip-books-summary">
         长线 {count('long')} 只、目标合计 <strong>{totals.long}%</strong>：不设卖出价，只在偏离目标太多时再平衡，出现「说明我错了」的情况才卖。
-        波段 {count('swing')} 只、合计 <strong className={overSwing ? 'ip-books-over' : undefined}>{totals.swing}%</strong>（上限 {OWNER_SWING_CAP_PCT}%{overSwing ? '，已超' : ''}）：可以设买卖价，到退出规则就走。
+        波段 {count('swing')} 只、合计 <strong>{totals.swing}%</strong>：可以设买卖价，到退出规则就走。
         每只先定好属于哪本账，不中途换。
       </p>
       <TableWrap label="两本账" className="ip-table-wrap">
@@ -63,7 +62,7 @@ export function OwnerBooksSection({ linkFor, today: todayProp }: { linkFor?: (co
                   <td data-label="买入理由">{t.thesis}</td>
                   <td data-label={t.book === 'long' ? '什么情况说明我错了' : '退出规则'}>{t.check}</td>
                   <td data-label="下次复查">
-                    {next ? (
+                    {l.kind === 'silver' ? '按组合检查日复核' : next ? (
                       <>
                         <span className="ip-books-date">{next}</span>
                         <span className="ip-muted"> 财报后 · {daysUntil(next, today)} 天</span>

@@ -1,5 +1,6 @@
 import React, { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
+import { OWNER_CAPITAL_USD, OWNER_START } from '../features/investment-plan/ownerPortfolio'
 import { Callout, Page } from '../components/ui'
 import { localToday } from '../features/invest-start/checks'
 import { BackupControls } from '../features/investment-plan/components/BackupControls'
@@ -30,7 +31,7 @@ const OwnerSyncLazy = lazy(async () => {
 })
 
 /** /invest/my-plan「我的计划与持仓」：顶部是作者写死的持仓（ownerPortfolio.ts，收益对比 QQQ / SPY、仓位分布），对所有访客一样；
- * 访客自己的计划（预算 / 配置类别 / 检查日 / 复盘 / 备份）只存本机，收在页面最下方的折叠栏，本机计划里的研究持仓不在顶部显示。
+ * 访客自己的计划（预算 / 配置类别 / 检查日 / 复盘 / 备份）可通过 ?view=local 直接打开，原入口仍在页面最下方，本机计划里的研究持仓不在顶部显示。
  * 顶部会读本站价格与基金持仓等静态数据；本机计划不发业务网络请求。 */
 export default function MyPlan(): JSX.Element {
   const repo = useMemo(() => getPlanRepository(), [])
@@ -62,7 +63,9 @@ export default function MyPlan(): JSX.Element {
   const startReview = peekStartReview(storage)
 
   // 旧投资计划页「复制到我的计划」入口：/invest/my-plan?from=plan2026。空计划走建计划预览，已有计划走只填空项的复制
-  const fromLegacy = new URLSearchParams(location.search).get('from') === 'plan2026'
+  const params = new URLSearchParams(location.search)
+  const fromLegacy = params.get('from') === 'plan2026'
+  const localView = params.get('view') === 'local' || fromLegacy
   useEffect(() => {
     if (!fromLegacy) return
     if (snapshot.mode === 'empty') setMode('migrate')
@@ -149,7 +152,7 @@ export default function MyPlan(): JSX.Element {
   const showBackup = (snapshot.mode === 'ready' || snapshot.mode === 'corrupt' || snapshot.unsaved) && mode !== 'import-review'
   // 正常保存的首页把备份收进「计划工具」；未保存、损坏或在向导等其他流程里时照旧放在页尾，随时能下载
   const backupInTools = homeReady && snapshot.mode === 'ready' && !snapshot.unsaved
-  const toolsSummary = '计划工具（可选）：预算、配置类别、检查日、复盘、备份'
+  const toolsSummary = localView ? '我的计划工具' : '计划工具（可选）：预算、配置类别、检查日、复盘、备份'
   const backup = (
     <BackupControls
       repository={repo}
@@ -162,22 +165,25 @@ export default function MyPlan(): JSX.Element {
   return (
     <Page className="investment-plan">
       <header className="page-head ip-head">
-        <h1>我的计划与持仓</h1>
-        <p>
-          下面是作者的持仓（2026-12-11 按投资组合 V3.0 重配，按 2026-12-10 收盘价起算，本金 160,000 美元；12-14 去掉 PANW、PLTR、JBHT、PDD，加腾讯、舜宇光学，CBRS 提到第一档，现为 13 只股票目标 81%、现金 19%；调仓时更新）：收益对比 QQQ / SPY、仓位分布与风险、历史压力测试和仓位控制建议。
-          你自己的预算、检查日与复盘在页面最下方。
-        </p>
+        <h1 className="visually-hidden">我的计划与持仓</h1>
+        <nav className="ip-views" aria-label="选择计划视图">
+          <Link to="/invest/my-plan" aria-current={!localView ? 'page' : undefined}>作者持仓</Link>
+          <Link to="/invest/my-plan?view=local" aria-current={localView ? 'page' : undefined}>本机计划</Link>
+        </nav>
+        {localView
+          ? <p>在这里管理自己的预算、配置和检查日。换设备前请先备份。</p>
+          : <p>模拟本金 {OWNER_CAPITAL_USD.toLocaleString('en-US')} 美元，按 {OWNER_START} 收盘价建仓。未执行真实交易。</p>}
       </header>
 
       <p className="ip-muted ip-disclaimer-line" data-testid="ip-disclaimer">
-        不构成投资建议，不承诺收益；作者持仓只是公开记录，不是推荐。
+        不构成投资建议，不承诺收益。
       </p>
 
       <p className="ip-sr-only" aria-live="polite">
         {live}
       </p>
 
-      <OwnerPortfolioView />
+      {!localView && <OwnerPortfolioView />}
 
       <div className="ip-local">
         {saveError && (
@@ -204,7 +210,7 @@ export default function MyPlan(): JSX.Element {
         )}
 
         {snapshot.mode === 'empty' && mode === 'home' && (
-          <details className="ip-details ip-tools">
+          <details className="ip-details ip-tools" open={localView}>
             <summary>{toolsSummary}</summary>
             <section className="ip-empty" aria-labelledby="ip-empty-title">
               <h2 id="ip-empty-title" className="ip-h2">
@@ -368,11 +374,11 @@ export default function MyPlan(): JSX.Element {
                 </div>
               </Callout>
             )}
-            {/* 计划工具一律默认折叠（作者持仓与仓位建议在上）；向导没走完时在折叠栏标题上提示，展开后点「继续向导」 */}
-            <details className="ip-details ip-tools">
+            {/* 从本机入口直接展开计划工具，公开组合页仍默认折叠；向导没走完时在折叠栏标题上提示，展开后点「继续向导」 */}
+            <details className="ip-details ip-tools" open={localView}>
               <summary>
                 {toolsSummary}
-                {!snapshot.document.wizard.completed && <span className="ip-tools-hint">（向导未走完，展开后可继续）</span>}
+                {!localView && !snapshot.document.wizard.completed && <span className="ip-tools-hint">（向导未走完，展开后可继续）</span>}
               </summary>
               <p className="ip-muted">{privacy}</p>
               <section className="ip-home-first" aria-labelledby="ip-home-title">

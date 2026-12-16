@@ -20,6 +20,10 @@ describe('科技 ETF 对比页', () => {
     mount()
     expect(await screen.findByRole('heading', { name: '一眼看懂' })).toBeTruthy()
     expect(screen.getByText(/近 5 年跑赢 QQQ 的/)).toBeTruthy()
+    const nav = screen.getByRole('navigation', { name: '科技基金比较目录' })
+    const anchors = within(nav).getAllByRole('link').map(a => a.getAttribute('href')!.slice(1))
+    expect(anchors).toEqual(screen.getAllByRole('heading', { level: 2 }).map(h => h.id).filter(Boolean))
+    expect(anchors.indexOf('tec-hold-title')).toBeLessThan(anchors.indexOf('tec-table-title'))
     const table = screen.getByRole('table', { name: '科技与成长 ETF 对比表' })
     // QQQ 固定在第一行
     expect(within(within(table).getAllByRole('row')[1]!).getByText('QQQ')).toBeTruthy()

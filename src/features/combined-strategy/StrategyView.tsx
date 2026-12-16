@@ -4,7 +4,6 @@ import AnchorNav, { DETAIL_SECTIONS } from './AnchorNav'
 import ChangePanel from './ChangePanel'
 import DiagnosticsPanel from './DiagnosticsPanel'
 import EvidencePanel from './EvidencePanel'
-import InputDates from './InputDates'
 import MatrixPanel from './MatrixPanel'
 import NowPanel from './NowPanel'
 import ObjectivePanel from './ObjectivePanel'
@@ -69,7 +68,7 @@ export default function StrategyView({ state, onRetry }: {
       <section className="cs-details" id="cs-details" aria-labelledby="cs-details-title">
         <details className="cs-details__box" data-testid="cs-details">
           <summary className="cs-details__summary" data-testid="cs-details-summary">
-            <span id="cs-details-title" className="cs-details__title">细节</span>
+            <span id="cs-details-title" className="cs-details__title">规则与依据</span>
             <span className="cs-details__list">{DETAIL_SECTIONS.map(s => s.label).join(' · ')}</span>
             <span className="cs-details__hint" aria-hidden="true" />
           </summary>
@@ -81,10 +80,6 @@ export default function StrategyView({ state, onRetry }: {
             <MatrixPanel data={data} />
             <ReturnObjectivePanel data={data} />
             <ResearchPanel data={data} />
-            <section className="cs-input-dates" id="cs-input-dates" aria-labelledby="cs-input-dates-title">
-              <h2 id="cs-input-dates-title">数据日期</h2>
-              <InputDates current={data.current} />
-            </section>
           </div>
         </details>
       </section>

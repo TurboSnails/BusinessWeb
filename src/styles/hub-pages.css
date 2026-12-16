@@ -83,11 +83,12 @@
 
 /* 自由之路：按真实阶段呈现路线，路上与远方分组展示，当前阶段同时用标记与文字说明。 */
 .life-hub .life-section {
-  margin-top: 48px;
-}
-
-.life-hub .life-section:first-of-type {
   margin-top: 24px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: clamp(18px, 3vw, 30px);
+  box-shadow: var(--shadow-sm);
 }
 
 .life-hub .life-section__head {
@@ -95,88 +96,30 @@
 }
 
 .life-hub .life-section__head h2 {
-  font-size: 1.5rem;
-  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.36rem;
+  scroll-margin-top: calc(var(--header-offset) + 18px);
+  font-weight: 650;
   line-height: 1.4;
   margin-bottom: 8px;
   color: var(--text-primary);
 }
 
 .life-hub .life-section__desc {
+  margin: 0;
   font-size: 1rem;
   line-height: 1.7;
   color: var(--text-secondary);
   max-width: 46em;
 }
 
-.life-hub .road {
-  max-width: 900px;
-  gap: 0;
-  margin-left: 8px;
-  border-left: 1px solid var(--hub-rule);
-}
-
-.life-hub .life-stage {
-  position: relative;
-  margin: 0;
-  padding: 32px 0 36px 40px;
-  border: 0;
-  border-bottom: 1px solid var(--hub-rule);
-  border-radius: 0;
-  background: transparent;
-}
-
-.life-stage::before {
-  content: '';
-  position: absolute;
-  top: 42px;
-  left: -7px;
-  width: 13px;
-  height: 13px;
-  border: 1px solid var(--accent);
-  border-radius: 50%;
-  background: var(--bg-primary);
-}
-
-.life-stage.is-current::before {
-  border-color: var(--hub-link);
-  background: var(--hub-link);
-}
-
-.life-hub .road__head {
-  gap: 16px;
-  margin-bottom: 18px;
-}
-
-.life-hub .road__head h2,
-.life-hub .road__head h3 {
-  font-size: 1.375rem;
-  line-height: 1.6;
-  margin: 0;
-}
-
-.life-hub .road__head .tag {
-  padding: 4px 12px;
-  font-size: 0.875rem;
-}
-
-.life-hub .is-current .tag {
-  background: var(--accent-soft);
-  color: var(--hub-link);
-}
-
-.life-hub .road__item p {
-  max-width: 38em;
-  font-size: 1.0625rem;
-  line-height: 1.9;
-}
-
 /* 自由之路 · 整条路：现在所在的站点实心，后面的站点空心 */
 .life-route {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: 1.6fr repeat(3, minmax(0, 1fr));
   gap: 0;
-  max-width: 1000px;
   margin: 0 0 8px;
   padding: 0;
   list-style: none;
@@ -225,15 +168,6 @@
 }
 
 /* 自由之路 · 一人公司卡片 */
-.life-hub .life-company {
-  max-width: 900px;
-  margin-top: 40px;
-  padding: 28px 28px 8px;
-  border: 1px solid var(--hub-rule);
-  border-radius: var(--radius-lg);
-  background: var(--bg-card);
-}
-
 .life-company__roles {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -340,10 +274,6 @@
     left: -8px;
   }
 
-  .life-hub .life-company {
-    padding: 20px 16px 4px;
-  }
-
   .life-company__roles {
     grid-template-columns: 1fr;
     gap: 12px;
@@ -374,29 +304,6 @@
     padding: 8px 0;
   }
 
-  .life-hub .life-stage {
-    padding: 24px 0 28px 24px;
-  }
-
-  .life-stage::before {
-    top: 33px;
-  }
-
-  .life-hub .road__head {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 12px;
-    margin-bottom: 16px;
-  }
-
-  .life-hub .road__head h2,
-  .life-hub .road__head h3 {
-    font-size: 1.25rem;
-  }
-
-  .life-hub .road__item p {
-    font-size: 1rem;
-  }
 }
 
 .lab-hub-links--center { align-items: center; }
@@ -429,3 +336,83 @@
 
 /* 自由之路：卷首和下面的路线图之间留出间距 */
 .life-hub .ss-hero { margin-bottom: 28px; }
+
+/* 首页的四色图标也用于栏目中的快捷入口。 */
+.hub-shortcuts, .hub-works {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.hub-shortcuts { margin-top: 20px; }
+.hub-shortcuts > a, .hub-works a {
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto 1fr auto;
+  gap: 10px;
+  padding: 16px;
+  border-radius: var(--radius-lg);
+  background: var(--panel-wash);
+  border: 1px solid var(--panel-tint);
+  text-decoration: none;
+  font-size: .96rem;
+  color: var(--text-primary);
+  font-weight: 600;
+  height: 100%;
+  transition: border-color var(--dur-1), box-shadow var(--dur-1);
+}
+
+.hub-shortcuts > a:hover, .hub-works a:hover {
+  border-color: var(--panel-ink);
+  box-shadow: var(--shadow-sm);
+}
+
+.hub-shortcuts svg:last-child, .hub-works svg:last-of-type {
+  width: 16px;
+  color: var(--panel-ink);
+}
+.hub-works small {
+  grid-column: 1 / -1;
+  font-size: .86rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+.hub-works a { align-content: start; padding: 18px 20px; }
+.hub-works b { font-size: 1rem; font-weight: 650; text-wrap: balance; }
+.life-section__head svg { color: var(--accent-warm); width: 23px; height: 23px; }
+.life-hub .life-section > :last-child { margin-bottom: 0; }
+
+@media (max-width: 1023px) {
+  .hub-shortcuts, .hub-works { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+}
+
+@media (max-width: 639px) {
+  .hub-shortcuts { margin-top: 14px; }
+  .hub-shortcuts > a, .hub-works a {
+    grid-template-columns: auto 1fr;
+    padding: 12px;
+    gap: 8px;
+    border-radius: 14px;
+    font-size: .86rem;
+    line-height: 1.45;
+  }
+  .hub-shortcuts svg:last-child { display: none; }
+  .hub-works svg:last-of-type { grid-area: 1 / 2; justify-self: end; }
+  .hub-works b { grid-column: 1 / -1; font-size: .9rem; }
+  .hub-works small { font-size: .8rem; }
+  .life-hub .life-section__head h2 { font-size: 1.16rem; }
+  .life-hub .life-section__head { margin-bottom: 16px; }
+}
+
+.invest-reference { border-top: 1px solid var(--border-subtle); }
+.invest-reference summary { display: flex; align-items: center; gap: 12px; min-height: 52px; font-weight: 600; cursor: pointer; }
+.invest-reference summary small { margin-left: auto; font-size: .82rem; font-weight: 400; color: var(--text-secondary); }
+.invest-reference .ss-chips { padding-bottom: 16px; }
+.invest-reference, #invest-rules, #invest-annex-title { scroll-margin-top: calc(var(--header-offset) + 18px); }
+@media (max-width: 639px) {
+  .lab-page .lab-toc a { flex-basis: 28%; }
+}

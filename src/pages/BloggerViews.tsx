@@ -10,7 +10,7 @@ export default function BloggerViews(): JSX.Element {
   return (
     <Page className="blogger-views-page">
       <header className="page-head">
-        <h1>博主观点整理</h1>
+        <h1 className="visually-hidden">博主观点整理</h1>
         <p>把财经博主的公开视频逐条转成文字，再按主题整理成一页：他讲了什么、给了哪些具体规则、哪些地方前后不一致或无法核实。</p>
       </header>
       <Callout tone="muted">{BLOGGER_VIEWS_NOTICE}</Callout>

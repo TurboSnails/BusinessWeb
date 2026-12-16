@@ -1,4 +1,4 @@
-// 作者持仓（src/features/investment-plan/ownerPortfolio.ts）每只的市盈率、远期市盈率、下次财报日，加标普 500 的对照，
+// 作者持仓（src/features/investment-plan/ownerAllocation.json）每只的市盈率、远期市盈率、下次财报日，加标普 500 的对照，
 // 写到 public/data/owner-valuation.json，给 /invest/my-plan 的「估值与财报」表用。
 // 个股：Yahoo Finance（yfinance 1.8.0）的 trailingEps / forwardEps / earningsTimestampStart；某只取不到就保留上一次的值并标 stale。
 // 标普 500：History of Market（CC BY 4.0）——过去 12 个月市盈率按成分股市值加权逐日自算，远期市盈率是它自算的 FY1/FY2 混合口径。
@@ -9,7 +9,7 @@ import { dirname, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-const OWNER_FILE = resolve(ROOT, 'src/features/investment-plan/ownerPortfolio.ts')
+const OWNER_FILE = resolve(ROOT, 'src/features/investment-plan/ownerAllocation.json')
 const OUT_FILE = resolve(ROOT, 'public/data/owner-valuation.json')
 const SPX_URL = 'https://historyofmarket.com/api/sp500/forward-pe.json'
 const FX_SYMBOL = 'HKD=X'
@@ -23,12 +23,9 @@ export const ADR_PROXY = {
   SOTGY: { hk: '2382.HK', ratio: 10 },
 }
 
-/** 从 ownerPortfolio.ts 的 OWNER_LINES 里读代码（只认 `code: 'XXX'`，加密资产不取估值） */
+// 只抓取启用的公司，白银信托没有企业市盈率和财报。
 export function ownerCodes(source) {
-  const block = source.slice(source.indexOf('export const OWNER_LINES'))
-  const end = block.indexOf('\n]')
-  const lines = (end >= 0 ? block.slice(0, end) : block).split('\n')
-  return lines.filter(l => !l.includes("kind: 'crypto'")).map(l => /code: '([A-Z0-9.-]+)'/.exec(l)?.[1]).filter(Boolean)
+  return JSON.parse(source).groups.flatMap(group => group.members.filter(m => !m.kind).map(m => m.code))
 }
 
 const num = v => (typeof v === 'number' && Number.isFinite(v) ? v : null)
@@ -115,7 +112,7 @@ export async function main({ fetchImpl = fetch, now = () => new Date() } = {}) {
     generatedAt: now().toISOString(),
     asOf: today,
     sources: {
-      stocks: 'Yahoo Finance（yfinance 1.8.0）：trailingEps、forwardEps、earningsTimestampStart；港股 ADR（TCEHY、SOTGY）的盈利与财报日取港股本身，按 HKD=X 换成每份 ADR 的美元',
+      stocks: 'Yahoo Finance（yfinance 1.8.0）：trailingEps、forwardEps、earningsTimestampStart',
       spx: `History of Market（historyofmarket.com，CC BY 4.0）：${SPX_URL}`,
     },
     items,

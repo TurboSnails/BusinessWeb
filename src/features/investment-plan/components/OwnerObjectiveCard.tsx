@@ -45,7 +45,7 @@ export function OwnerObjectiveCard({ owner = OBJECTIVE.owner }: { owner?: Owner 
         按新目标看这组持仓
       </h2>
       <p className="ip-muted">
-        新目标（2026-12-06）：比一直持有标普 500（SPY），年化多出的要大于回撤加深的，年化最多少 1 个百分点。按 {owner.pricesAsOf} 收盘的持仓快照计算，之后调过仓，数字待重算。
+        以下为旧组合评估，未包含本次模拟调仓。新目标（2026-12-06）：比一直持有标普 500（SPY），年化多出的要大于回撤加深的，年化最多少 1 个百分点。按 {owner.pricesAsOf} 收盘的持仓快照计算，之后调过仓，数字待重算。
       </p>
       <p className={both ? 'ip-stress-line is-breached' : 'ip-stress-line'} data-testid="ip-objective-verdict">
         {both

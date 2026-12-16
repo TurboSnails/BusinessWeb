@@ -134,15 +134,16 @@ describe('PositionSizingSection', () => {
     expect(screen.queryByText(/他自己基金的类别分布/)).toBeNull()
   })
 
-  it('不给回撤线（作者持仓 2026-12-06 起）：组合层不另设上限，不按回撤线缩放', async () => {
+  it('作者组合各仓独立计算，不按主题或回撤线缩放', async () => {
     render(
       <MemoryRouter>
-        <PositionSizingSection doc={doc} lines={LINES} themeCap={0.2} loadResearch={async () => RESEARCH} />
+        <PositionSizingSection doc={doc} lines={LINES} loadResearch={async () => RESEARCH} />
       </MemoryRouter>,
     )
     await waitFor(() => expect(rowOf('MSFT').textContent).toContain('2.00'))
     expect(screen.getByTestId('ip-sizing-kpi-cap').textContent).toContain('不另设')
     expect(screen.queryByTestId('ip-sizing-scale')).toBeNull()
-    expect(document.body.textContent).not.toContain('回撤线')
+    expect(document.body.textContent).not.toMatch(/回撤线|主题分摊|同一主题合计上限/)
+    expect(rowOf('MSFT').textContent).toContain('14.0%')
   })
 })

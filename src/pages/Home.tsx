@@ -5,7 +5,7 @@ import {
   Building2, Calculator, ChartLine, ChartColumnDecreasing, Flower2, Grid3x3, ListChecks, Network, Search, Thermometer,
   type LucideIcon,
 } from 'lucide-react'
-import { WORKBENCH_TOOLS, findSearchablePage, type SearchablePage } from '../data/siteMap'
+import { SECTIONS, WORKBENCH_TOOLS, findSearchablePage, type SearchablePage } from '../data/siteMap'
 import { readRecent } from '../features/recent-pages/store'
 import { summarizeLocalRecords } from '../features/workbench/localRecords'
 import { loadLocal } from '../features/candidates/store'
@@ -41,13 +41,6 @@ const TOOL_ICONS: Record<string, LucideIcon> = {
   '/first-book': BookMarked,
 }
 
-const DOORS: Array<{ to: string; title: string; desc: string; art: string }> = [
-  { to: '/invest', title: '投资', desc: '规则、观察盘、候选池与工具。普通人用规则代替盯盘。', art: 'invest' },
-  { to: '/ai', title: 'AI实验室', desc: '把书里的框架做成小产品，边学边做。', art: 'ai' },
-  { to: '/life', title: '自由之路', desc: '从 *** 到目标 400 万；不辞职经营一人公司，向着远方的自由生活前行。', art: 'life' },
-  { to: '/blog', title: '博客', desc: '投资、AI 与自由生活的实践笔记。把思考写下来。', art: 'blog' },
-]
-
 /** 「这个月，规则这样说」只放规则名和要做的事；规则名去掉序号圈 */
 const ruleName = (rule: string): string => rule.replace(/^[①②③④⑤]\s*/, '')
 
@@ -81,10 +74,10 @@ function MonthRules(): JSX.Element {
       <SectionHead
         title={<><CalendarDays aria-hidden="true" />这个月，规则这样说</>}
         titleId="home-rules-title"
-        aside="每月看一次，其余时间不盯盘。"
+        aside="这是我自己的月度检查清单。"
         more={<Link to="/invest/my-rules" aria-label="查看规则，了解每条规则的读数和代价">查看规则 <ArrowRight size={16} aria-hidden="true" /></Link>}
       />
-      <ol className="home-rules__list">
+      <ol className="home-rules__list ui-tones">
         {rows.map(row => {
           const Icon = RULE_ICONS[row.id]
           return (
@@ -125,6 +118,7 @@ function RecentStudies(): JSX.Element {
             </Link>
           </li>
         ))}
+        <li className="home-study-review"><Link to={RATING_REVIEW_HREF}>看最新评级复盘 <ArrowRight size={15} aria-hidden="true" /></Link></li>
       </ul>
     </section>
   )
@@ -136,9 +130,9 @@ function HomeTools(): JSX.Element {
       <SectionHead
         title={<><LayoutGrid aria-hidden="true" />常用工具</>}
         titleId="home-tools-title"
-        more={<Link to={RATING_REVIEW_HREF}>看最新评级复盘 <ArrowRight size={16} aria-hidden="true" /></Link>}
+        more={<Link to="/directory">全站目录 <ArrowRight size={16} aria-hidden="true" /></Link>}
       />
-      <ul className="home-tools__list">
+      <ul className="home-tools__list ui-tones">
         {WORKBENCH_TOOLS.map(tool => {
           const Icon = TOOL_ICONS[tool.path] ?? ArrowRight
           return (
@@ -277,10 +271,10 @@ export default function Home(): JSX.Element {
         title={hi.hello}
         date={<><DateIcon size={16} aria-hidden="true" />{cnDate(now)} · {termLabel(solarTerm(now))}</>}
         line={hi.line}
-        intro="这是我用规则做投资的笔记本。"
+        intro="这是我用规则做投资的笔记本，也记录 AI 项目和工作之外的生活。"
         acts={<>
-          <Link to={hasPlan ? '/invest/my-plan' : '/invest/start'} className="ss-btn ss-btn--primary">
-            {hasPlan ? '查看我的计划' : '第一次来？从这里开始'} <ArrowRight size={16} aria-hidden="true" />
+          <Link to={hasPlan ? '/invest/my-plan?view=local' : '/invest/start'} className="ss-btn ss-btn--primary">
+            {hasPlan ? '查看我的计划' : '投资入门'} <ArrowRight size={16} aria-hidden="true" />
           </Link>
           <button type="button" className="ss-search" aria-label="搜索全站" onClick={palette.open}>
             <Search size={16} aria-hidden="true" />
@@ -289,8 +283,15 @@ export default function Home(): JSX.Element {
         </>}
       />
 
-      {/* 主角：这个月，规则这样说 */}
-      <MonthRules />
+      <nav aria-label="浏览栏目" className="home-doors">
+        {SECTIONS.map(d => (
+          <Link key={d.path} to={d.path} className="ss-card ss-door">
+            <span className={`ss-door__art ss-door__art--${d.art}`} aria-hidden="true" />
+            <span><b>{d.label}</b><small>{d.short}</small></span>
+            <ChevronRight size={17} aria-hidden="true" />
+          </Link>
+        ))}
+      </nav>
 
       {/* 我的计划、今日待办 */}
       {hasPlan && (
@@ -300,6 +301,7 @@ export default function Home(): JSX.Element {
       )}
 
       <TodayStrip />
+      <MonthRules />
 
       <div className="ss-section home-workbench">
         <RecentStudies />
@@ -349,22 +351,7 @@ export default function Home(): JSX.Element {
           <div className="ss-hero__acts">
             <Link to="/first-book" className="ss-btn ss-btn--primary">开始阅读 <ArrowRight size={16} aria-hidden="true" /></Link>
             <Link to="/first-book/slow-is-fast" className="ss-btn ss-btn--ghost">看目录</Link>
-            <Link to="/invest/start" className="ss-btn ss-btn--ghost">不懂投资？从这里开始</Link>
           </div>
-        </div>
-      </section>
-
-      {/* 四个去处 */}
-      <section className="ss-section" aria-labelledby="home-doors-title">
-        <SectionHead title={<><Compass aria-hidden="true" />四个去处</>} titleId="home-doors-title" />
-        <div className="ss-grid">
-          {DOORS.map(d => (
-            <Link key={d.to} to={d.to} className="ss-card ss-door">
-              <span className={`ss-door__art ss-hero__art--${d.art}`} aria-hidden="true" />
-              <h3>{d.title} <ArrowRight size={20} aria-hidden="true" /></h3>
-              <p>{d.desc}</p>
-            </Link>
-          ))}
         </div>
       </section>
 

@@ -32,7 +32,7 @@ export default function AiLabDirection(): JSX.Element {
     <Page variant={d.slug === 'dropshipping' ? 'reading' : 'default'} className="animate-fade-in lab-page">
       <Link to="/ai" className="lab-back">← AI实验室</Link>
       <header className="page-head">
-        <h1>{d.title}</h1>
+        <h1 data-scene="studio">{d.title}</h1>
         {d.slug === 'ai-skills' && <p>思考与提问、开发协作、投资分析、视频创作与小说写作 Skills，按任务挑选。下载包包含 SKILL.md，部分附配套参考资料。</p>}
         {d.slug === 'dropshipping' && <p>供应商一件代发 · 30 天低成本试验</p>}
         <div className="lab-detail__meta">

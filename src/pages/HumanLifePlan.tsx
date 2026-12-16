@@ -145,7 +145,7 @@ export default function HumanLifePlan(): JSX.Element {
   return <Page className="human-life">
     <Link className="human-life__back" to="/life"><ArrowLeft size={16} aria-hidden="true" /> 自由之路</Link>
     <header className="human-life__header">
-      <h1>你想怎样度过这一生？</h1>
+      <h1 data-scene="journey">你想怎样度过这一生？</h1>
       <p>借助 Human 3.0，从真实的一天开始，理清想要的生活、正在付出的代价，以及接下来90天值得做的事。</p>
     </header>
     <HumanInterviewPrompt />

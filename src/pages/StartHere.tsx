@@ -122,12 +122,12 @@ export default function StartHere(): JSX.Element {
   } else if (planDoc) {
     if (!planDoc.review) {
       nextLine = orphanStartReview
-        ? <>自测页曾保存检查日 {orphanStartReview.anchor}，尚未带入我的计划。<Link to="/invest/my-plan">去我的计划带入 →</Link></>
-        : <>已有本页计划，但还没设检查日。<Link to="/invest/my-plan">去我的计划设检查日 →</Link></>
+        ? <>自测页曾保存检查日 {orphanStartReview.anchor}，尚未带入我的计划。<Link to="/invest/my-plan?view=local">去我的计划带入 →</Link></>
+        : <>已有本页计划，但还没设检查日。<Link to="/invest/my-plan?view=local">去我的计划设检查日 →</Link></>
     } else if (planReview?.due) {
-      nextLine = <>检查日 {planReview.due} 已到：先核对用途与记录，再看事先约定条件。<Link to="/invest/my-plan">去我的计划检查 →</Link></>
+      nextLine = <>检查日 {planReview.due} 已到：先核对用途与记录，再看事先约定条件。<Link to="/invest/my-plan?view=local">去我的计划检查 →</Link></>
     } else {
-      nextLine = <>下次检查日 {planReview!.next}，还有 {planReview!.daysToNext} 天。{BETWEEN_CHECKS} <Link to="/invest/my-plan">去我的计划 →</Link></>
+      nextLine = <>下次检查日 {planReview!.next}，还有 {planReview!.daysToNext} 天。{BETWEEN_CHECKS} <Link to="/invest/my-plan?view=local">去我的计划 →</Link></>
     }
   } else if (startReviewActive) {
     nextLine = startReviewActive.due
@@ -150,7 +150,7 @@ export default function StartHere(): JSX.Element {
       </nav>
 
       <header className="page-head is-head">
-        <h1>从这里开始</h1>
+        <h1 data-scene="portfolio">从这里开始</h1>
         <p>先确认该不该投，再决定投什么、投多少、什么时候检查。</p>
       </header>
 
@@ -262,10 +262,10 @@ export default function StartHere(): JSX.Element {
               {planReview?.due
                 ? `：${planReview.due} 已到`
                 : `：下次 ${planReview?.next}，还有 ${planReview?.daysToNext} 天`}
-              。<Link to="/invest/my-plan">去我的计划检查 →</Link>
+              。<Link to="/invest/my-plan?view=local">去我的计划检查 →</Link>
             </p>
           ) : planSnap.mode === 'corrupt' ? (
-            <p>本机计划无法识别；不能回退到本页旧检查日。<Link to="/invest/my-plan">去我的计划处理 →</Link></p>
+            <p>本机计划无法识别；不能回退到本页旧检查日。<Link to="/invest/my-plan?view=local">去我的计划处理 →</Link></p>
           ) : orphanStartReview ? (
             <p>
               自测页曾保存检查日 {orphanStartReview.anchor}
@@ -275,10 +275,10 @@ export default function StartHere(): JSX.Element {
                   ? `（下次还有 ${orphanStartStatus.daysToNext} 天）`
                   : ''}
               ，尚未带入我的计划；本页不再改这份检查日。
-              <Link to="/invest/my-plan">去我的计划带入 →</Link>
+              <Link to="/invest/my-plan?view=local">去我的计划带入 →</Link>
             </p>
           ) : (
-            <p>已有本页计划，但还没设检查日。<Link to="/invest/my-plan">去设检查日 →</Link></p>
+            <p>已有本页计划，但还没设检查日。<Link to="/invest/my-plan?view=local">去设检查日 →</Link></p>
           )
         ) : (
           <ReviewPanel review={state.review} today={today} onChange={r => update(s => {

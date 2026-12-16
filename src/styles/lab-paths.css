@@ -1,0 +1,82 @@
+/* AI实验室目录 + 自由之路路线入口：延续暖白松绿，少用大卡，靠分栏与留白分层。 */
+
+.lab-page .lab-toc { margin-bottom: 8px; }
+
+/* 自由之路 · 四站时间线 */
+.life-route li.is-plan strong { color: var(--text-secondary); font-weight: 600; }
+
+/* 一人公司进度条 */
+.lab-bar {
+  display: block;
+  width: 100%;
+  height: 8px;
+  margin: 0 0 6px;
+  appearance: none;
+  border: none;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  background: var(--border-subtle);
+  accent-color: var(--accent-warm);
+}
+.lab-bar::-webkit-progress-bar { background: var(--border-subtle); }
+.lab-bar::-webkit-progress-value { background: var(--accent-warm); border-radius: var(--radius-full); }
+.lab-bar::-moz-progress-bar { background: var(--accent-warm); border-radius: var(--radius-full); }
+.life-hub .life-company__progress p.lab-bar__cap {
+  margin: 0 0 18px;
+  font-size: 0.8125rem;
+  color: var(--text-tertiary);
+}
+.lab-here { font-style: normal; font-weight: 600; }
+.life-hub .life-company .ss-fold { margin: 6px 0 20px; }
+
+/* 三条路线入口：无卡片，顶部细线分栏 */
+.lab-paths {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 36px);
+  margin-top: 36px;
+}
+.lab-path { min-width: 0; padding-top: 16px; border-top: 2px solid var(--border-subtle); }
+.lab-path h2,
+.lab-block h2 {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 1.16rem;
+  font-weight: 650;
+  line-height: 1.4;
+  color: var(--text-primary);
+  scroll-margin-top: calc(var(--header-offset) + 18px);
+}
+.lab-path h2 svg,
+.lab-block h2 svg { flex: none; width: 20px; height: 20px; color: var(--accent-warm); }
+.lab-path p { margin: 0 0 14px; font-size: 0.95rem; line-height: 1.75; color: var(--text-secondary); overflow-wrap: anywhere; }
+.lab-path .life-actions { gap: 8px; margin-bottom: 0; }
+
+/* 日常 + 长期方向：两栏 */
+.lab-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: clamp(24px, 4vw, 48px);
+  margin-top: 40px;
+}
+.lab-block { min-width: 0; }
+.lab-block h2 .tag { font-size: 0.75rem; font-weight: 500; }
+.lab-daily { margin: 0; }
+.lab-daily dt { float: left; clear: left; width: 6.5em; margin: 0; padding: 8px 0; font-weight: 600; color: var(--text-primary); }
+.lab-daily dd { margin: 0 0 0 6.5em; padding: 8px 0; border-bottom: 1px solid var(--border-subtle); line-height: 1.7; color: var(--text-secondary); }
+.lab-future { margin: 0; padding: 0; list-style: none; }
+.lab-future li { padding: 0 0 16px 16px; border-left: 2px dashed var(--border-subtle); }
+.lab-future h3 { margin: 0 0 4px; font-size: 1rem; }
+.lab-future p { margin: 0; line-height: 1.75; color: var(--text-secondary); overflow-wrap: anywhere; }
+
+@media (max-width: 900px) {
+  .lab-paths, .lab-split { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .lab-daily dt { float: none; width: auto; padding-bottom: 0; }
+  .lab-daily dd { margin-left: 0; padding-top: 2px; }
+}

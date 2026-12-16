@@ -35,7 +35,7 @@ export default function AiLearningPlan(): JSX.Element {
     <Page className="animate-fade-in lab-page learning-page">
       <Link to="/ai" className="lab-back">← AI实验室</Link>
       <header className="page-head">
-        <h1>AI 全栈 8 周实战学习路线</h1>
+        <h1 data-scene="studio">AI 全栈 8 周实战学习路线</h1>
         <p>20% 学习，80% 实践。围绕一个真实产品，从 Web 基础走到 AI SaaS 上线。</p>
         <a className="learning-download" href={`${import.meta.env.BASE_URL}ai-learning/${encodeURIComponent('AI全栈8周学习路线.md')}`} download="AI全栈8周学习路线.md">下载学习计划（Markdown）</a>
       </header>
@@ -47,7 +47,7 @@ export default function AiLearningPlan(): JSX.Element {
         <progress aria-label="总体学习进度" value={daysDone} max={56} />
         <p>验收项 {checksDone} / {checks.length} · 勾选后自动保存在当前浏览器。</p>
         {saveError && <p role="alert">当前浏览器无法保存进度，离开页面后本次更改可能丢失。</p>}
-        <nav className="learning-weeks" aria-label="每周学习进度">
+        <nav className="learning-weeks ui-tones" aria-label="每周学习进度">
           {weeks.map(w => {
             const count = tasks.filter(task => task.week === w.number && task.day && done.has(task.id)).length
             return <a key={w.number} href={`#${w.anchor}`} aria-label={`Week ${w.number} 学习进度`}>

@@ -1,11 +1,11 @@
 .bogle {
-  --bogle-ink: #1a2332;
-  --bogle-muted: #5c6b7a;
-  --bogle-line: #d5dde6;
-  --bogle-inv: #1f6f5b;
+  --bogle-ink: var(--text-primary);
+  --bogle-muted: var(--text-secondary);
+  --bogle-line: var(--border-subtle);
+  --bogle-inv: var(--accent-ink);
   --bogle-spec-pos: #2a6f97;
   --bogle-spec-neg: #b45309;
-  --bogle-total: #1a2332;
+  --bogle-total: var(--text-primary);
   display: grid;
   gap: 1.25rem;
   color: var(--bogle-ink);
@@ -16,8 +16,9 @@
   font-size: 0.95rem;
   line-height: 1.5;
   padding: 0.85rem 1rem;
-  border-left: 3px solid var(--bogle-ink);
-  background: color-mix(in srgb, var(--bogle-ink) 4%, transparent);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-md);
+  background: var(--accent-soft);
 }
 
 .bogle__formula strong {
@@ -40,7 +41,7 @@
 .bogle__preset {
   appearance: none;
   border: 1px solid var(--bogle-line);
-  background: #fff;
+  background: var(--bg-card);
   color: var(--bogle-ink);
   padding: 0.4rem 0.75rem;
   border-radius: 999px;
@@ -49,9 +50,9 @@
 }
 
 .bogle__preset[aria-pressed='true'] {
-  border-color: var(--bogle-ink);
-  background: var(--bogle-ink);
-  color: #fff;
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
 }
 
 .bogle__note {
@@ -98,7 +99,7 @@
 
 .bogle__field input[type='range'] {
   width: 100%;
-  accent-color: var(--bogle-ink);
+  accent-color: var(--accent);
 }
 
 .bogle__field input[type='number'] {
@@ -116,7 +117,7 @@
   padding: 1rem 1.1rem;
   border: 1px solid var(--bogle-line);
   border-radius: 10px;
-  background: #fafbfc;
+  background: var(--bg-card);
 }
 
 .bogle__hero {
@@ -153,7 +154,7 @@
   height: 14px;
   border-radius: 7px;
   overflow: hidden;
-  background: #e8eef3;
+  background: var(--bg-secondary);
 }
 
 .bogle__bar > span {

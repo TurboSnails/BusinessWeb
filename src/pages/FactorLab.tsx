@@ -426,7 +426,7 @@ export default function FactorLab(): JSX.Element {
   return (
     <Page className="cs-page ss-page lab-page fl-page">
       <header className="page-head cs-head">
-        <h1>因子实验室</h1>
+        <h1 className="visually-hidden">因子实验室</h1>
         <LeadText className="cs-head__lead" data-testid="fl-lead">{FACTOR_LAB_LEAD}</LeadText>
       </header>
 

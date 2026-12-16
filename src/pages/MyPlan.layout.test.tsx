@@ -86,7 +86,10 @@ afterEach(() => {
 describe('MyPlan 首页布局（作者持仓在上）', () => {
   it('没有本机计划：照样显示作者持仓、关键数字和仓位分布；新建计划在页尾折叠栏里；没有「添加 / 调整持仓」', async () => {
     renderPage()
-    expect(outline()).toEqual(['我的持仓与收益', '我的策略', '仓位分布与风险', VALUATION, BOOKS, OBJECTIVE, STRESS, SIZING, TOOLS])
+    const jumps = within(screen.getByRole('navigation', { name: '组合复盘目录' })).getAllByRole('link')
+    expect(jumps).toHaveLength(8)
+    for (const jump of jumps) expect(document.getElementById(jump.getAttribute('href')!.slice(1))).toBeTruthy()
+    expect(outline()).toEqual(['我的持仓与收益', '仓位分布与风险', STRESS, SIZING, VALUATION, BOOKS, OBJECTIVE, '我的策略', TOOLS])
     // 2026-12-06 起不再对照 25% 回撤线：压力测试不标超线，改为按新目标评估（两种算法都不过线）
     expect(within(screen.getByRole('region', { name: STRESS })).queryByTestId('ip-stress-line')).toBeNull()
     expect(screen.queryByText(/超过 25% 回撤线/)).toBeNull()
@@ -112,7 +115,7 @@ describe('MyPlan 首页布局（作者持仓在上）', () => {
   it('有本机计划：顶部仍是作者持仓，本机计划的研究持仓不在顶部显示；计划工具折叠', async () => {
     seed({ research: [row('a', 'ZZZ 本机样例', 'MSFT', '10', '4000.00', '本机主题')] })
     renderPage()
-    expect(outline()).toEqual(['我的持仓与收益', '我的策略', '仓位分布与风险', VALUATION, BOOKS, OBJECTIVE, STRESS, SIZING, TOOLS])
+    expect(outline()).toEqual(['我的持仓与收益', '仓位分布与风险', STRESS, SIZING, VALUATION, BOOKS, OBJECTIVE, '我的策略', TOOLS])
     await waitFor(() => expect(bodyRows()).toHaveLength(4))
     expect(holdingsTable().textContent).not.toContain('ZZZ 本机样例')
     expect(screen.getByRole('table', { name: /^按主题/ }).textContent).not.toContain('本机主题')
@@ -126,7 +129,7 @@ describe('MyPlan 首页布局（作者持仓在上）', () => {
     await waitFor(() => expect(screen.getByTestId('ip-composition').textContent).not.toContain('正在载入'))
   })
 
-  it('持仓表点表头排序；主题筛选（筛选栏、主题表、表内主题）可用「全部」复位；超上限的主题标出', async () => {
+  it('持仓表点表头排序；主题筛选（筛选栏、主题表、表内主题）可用「全部」复位；分类只汇总展示', async () => {
     renderPage()
     await waitFor(() => expect(screen.getByTestId('ip-kpis').textContent).toContain('$18,246'))
     const firstCode = () => bodyRows()[0].querySelector('th')!.textContent
@@ -167,11 +170,12 @@ describe('MyPlan 首页布局（作者持仓在上）', () => {
     fireEvent.click(within(filter).getByRole('button', { name: /^全部/ }))
     expect(legend.getAttribute('aria-pressed')).toBe('false')
 
-    // 主题按美元现价市值汇总，写死的上限只读显示；加密 9600 / 18333.5 ≈ 52% > 20%
-    expect(within(themeTable).getByTestId('ip-theme-加密').className).toContain('is-over')
+    // 主题按美元现价市值汇总，不应用主题限额
+    expect(within(themeTable).getByTestId('ip-theme-加密').className).not.toContain('is-over')
     expect(themeTable.textContent).toContain('市值（美元）')
     expect(within(themeTable).queryByRole('textbox')).toBeNull()
-    expect(screen.getByText(/有 1 个主题超过建议上限/)).toBeTruthy()
+    expect(themeTable.textContent).not.toContain('上限')
+    expect(document.body.textContent).not.toMatch(/主题分摊|主题上限|超过建议上限/)
   })
 
   it('向导没走完：计划工具照样默认折叠，标题提示向导未走完，展开后能点「继续向导」', () => {

@@ -1,0 +1,29 @@
+.invest-outline {
+  position: sticky;
+  top: var(--header-offset);
+  z-index: 5;
+  margin: 12px 0 20px;
+  padding: 4px 0;
+  background: var(--bg-card);
+  border-block: 1px solid var(--border-subtle);
+  min-width: 0;
+}
+.invest-outline__scroll { display: flex; overflow-x: auto; gap: 4px; scrollbar-width: thin; }
+.invest-outline__link {
+  display: flex;
+  flex: none;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 13px;
+  color: var(--text-secondary);
+  font-weight: 550;
+  font-size: .9rem;
+  text-decoration: none;
+  border-radius: var(--radius-md);
+}
+.invest-outline__link:hover, .invest-outline__link.is-active {
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--accent-ink);
+}
+.invest-outline ~ :is(section, div, details)[id],
+.invest-outline ~ * :is(h2, section)[id] { scroll-margin-top: calc(var(--header-offset) + 68px); }

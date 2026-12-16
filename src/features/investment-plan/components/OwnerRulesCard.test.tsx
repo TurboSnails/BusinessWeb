@@ -22,8 +22,8 @@ const BROAD = { asOf: '2026-12-04', hs300Bull: true, items: [
 ] }
 
 describe('我的策略卡片', () => {
-  it('建仓目标：股票 81%（12-14 调整后）、不持比特币', () => {
-    expect(ownerTargetShares()).toEqual({ stocks: 81, crypto: 0 })
+  it('建仓目标：股票 60%（另计白银）、不持比特币', () => {
+    expect(ownerTargetShares()).toEqual({ stocks: 60, crypto: 0 })
   })
 
   it('股票比例和 v2.2 建议差 5 个百分点以内算一致，超出就说该降到多少', () => {
@@ -50,8 +50,8 @@ describe('我的策略卡片', () => {
     render(<MemoryRouter><OwnerRulesCard fetcher={fetcher} /></MemoryRouter>)
     const card = screen.getByRole('region', { name: '我的策略' })
     expect(await within(card).findByText(/偏进攻/)).toBeTruthy()
-    expect(within(card).getByTestId('ip-rule-posture').textContent).toContain('建议股票放 85%')
-    expect(within(card).getByTestId('ip-rule-posture').textContent).toContain('基本一致，不用动')
+    expect(within(card).getByTestId('ip-rule-posture').textContent).toContain('规则中的股票比例为 85%')
+    expect(within(card).getByTestId('ip-rule-posture').textContent).toContain('模拟股票目标为 60%')
     expect((await within(card).findByTestId('ip-rule-cbond')).textContent).toContain('65.2%')
     expect(within(card).getByRole('link', { name: '可转债双低' }).getAttribute('href')).toBe('/invest/cbond-double-low-guide')
     expect((await within(card).findByText(/管理期货 15%/)).getAttribute('data-testid')).toBe('ip-rule-refill')

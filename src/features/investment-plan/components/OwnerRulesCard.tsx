@@ -13,14 +13,14 @@ export function ownerTargetShares(lines = OWNER_LINES): { stocks: number; crypto
   let stocks = 0, crypto = 0
   for (const line of lines) {
     if (line.kind === 'crypto') crypto += line.target
-    else stocks += line.target
+    else if (!line.kind) stocks += line.target
   }
-  return { stocks, crypto }
+  return { stocks: Number(stocks.toFixed(2)), crypto }
 }
 
 /** v2.2 建议股票比例 vs 实际：差 5 个百分点以内算一致 */
 export function postureAdvice(stocksPct: number, suggestedPct: number): string {
-  const gap = stocksPct - suggestedPct
+  const gap = Number((stocksPct - suggestedPct).toFixed(2))
   if (Math.abs(gap) <= 5) return `你的股票约 ${stocksPct}%，和建议基本一致，不用动。`
   if (gap > 0) return `你的股票约 ${stocksPct}%，比建议多 ${gap} 个百分点；按规则该把股票降到约 ${suggestedPct}%，多出来的放管理期货和现金（见③）。`
   return `你的股票约 ${stocksPct}%，比建议少 ${-gap} 个百分点；按规则可以加回到约 ${suggestedPct}%。`
@@ -159,7 +159,11 @@ export function useMonthTodo(fetcher?: typeof fetch): TodoRow[] {
   const ready = posture.status === 'ready' ? posture.data : null
   const tier = ready ? tierDef(ready, ready.current.final.tier) : undefined
   const share = ready?.current.final.equityShare
-  return monthTodo({ suggested: share == null ? null : Math.round(share * 100), tierLabel: tier?.label ?? null, stocks: ownerTargetShares().stocks, refill, broad })
+  const rows = monthTodo({ suggested: share == null ? null : Math.round(share * 100), tierLabel: tier?.label ?? null, stocks: ownerTargetShares().stocks, refill, broad })
+  // 策略信号和模拟持仓采用不同的配置方法，不据此推算实际交易金额。
+  rows[0].todo = '对照宏观档位与模拟股票比例，白银单列'
+  rows[2].todo = '单独核对策略配置，模拟组合保留现金'
+  return rows
 }
 
 export function OwnerRulesTodo({ fetcher }: { fetcher?: typeof fetch }): JSX.Element {
@@ -167,7 +171,7 @@ export function OwnerRulesTodo({ fetcher }: { fetcher?: typeof fetch }): JSX.Ele
   return (
     <section className="ip-rules-todo" aria-labelledby="ip-rules-todo-title" data-testid="ip-rules-todo">
       <h2 id="ip-rules-todo-title" className="ip-h2">这个月要做什么</h2>
-      <p className="ip-muted">按四条规则的最新读数，对照你现在的持仓（本金约 {usd0(OWNER_CAPITAL_USD)}，股票占比按建仓目标算）。</p>
+      <p className="ip-muted">按四条规则的最新读数，对照模拟组合（本金约 {usd0(OWNER_CAPITAL_USD)}，股票占比按建仓目标算，SLV 单列）。</p>
       <ol className="ip-todo-list" aria-label="四条规则这个月的事">
         {rows.map(row => (
           <li key={row.rule} className="ip-todo">
@@ -205,7 +209,7 @@ export function OwnerRulesCard({ fetcher, title = '我的策略' }: { fetcher?: 
             {posture.status === 'loading' && '正在读现在的档位…'}
             {posture.status === 'error' && '现在的档位暂时读不到，去宏观攻守页看。'}
             {tier && suggested !== null && <>
-              现在是 <strong>{tier.label}</strong>（{ready?.current.asOf}），建议股票放 <strong>{suggested}%</strong>，其余按③放管理期货和现金。{postureAdvice(stocks, suggested)}
+              现在是 <strong>{tier.label}</strong>（{ready?.current.asOf}），规则中的股票比例为 <strong>{suggested}%</strong>。模拟股票目标为 {stocks}%，单列白银，差额不代表实际调仓金额。
             </>}
           </p>
           <p className="ip-muted">只管股票放多少，不管选哪只。{crypto > 0 ? `比特币（${crypto}%）不在这条规则里，算额外的风险。` : ''}这条规则的好处在大熊市：2008 那种跌法里最深 −33%，一直满仓 −55%；代价是每年少赚约 0.8 个百分点。</p>

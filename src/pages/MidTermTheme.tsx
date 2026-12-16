@@ -1,3 +1,4 @@
+import InvestmentOutline from '../components/InvestmentOutline'
 import type { ReactNode } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
@@ -50,9 +51,9 @@ function Table({ label, head, rows }: { label: string; head: string[]; rows: Rea
   )
 }
 
-function Section({ title, children }: { title: string; children: ReactNode }): JSX.Element {
+function Section({ id, title, children }: { id?: string; title: string; children: ReactNode }): JSX.Element {
   return (
-    <section className="mt-section" aria-label={title}>
+    <section id={id} className="mt-section" aria-label={title}>
       <h2>{title}</h2>
       {children}
     </section>
@@ -61,14 +62,14 @@ function Section({ title, children }: { title: string; children: ReactNode }): J
 
 /** 每组的颜色、记号和大白话：颜色只是辅助，记号与文字也能区分（色弱、黑白打印都能读） */
 const GROUP_INFO: Record<RatingGroup, { name: string; mark: string; hint: string }> = {
-  priority: { name: '优先关注', mark: '★', hint: '研究认为现在就值得重点看。' },
-  hold: { name: '可以拿着', mark: '✓', hint: '已经有的可以继续拿，但不急着加仓。' },
-  conditional: { name: '到条件再考虑', mark: '◎', hint: '价格或经营数据到了研究写的门槛，才考虑动手；没到就等。' },
-  pricey: { name: '好公司，现在太贵', mark: '◐', hint: '生意不错，但现价已经把好消息算进去了，等回调。' },
-  watch: { name: '先看着', mark: '○', hint: '还缺证据或估值不划算，放进观察清单跟踪就好。' },
-  risky: { name: '风险大，只当彩票', mark: '△', hint: '可能大涨也可能归零，要买就小到亏光也不心疼。' },
-  avoid: { name: '回避', mark: '✕', hint: '研究不建议碰，原因写在每家的要点里。' },
-  unrated: { name: '未估值', mark: '·', hint: '还没有估值结论。' },
+  priority: { name: '重点研究', mark: '★', hint: '优先核对增长假设与估值。' },
+  hold: { name: '持有逻辑跟踪', mark: '✓', hint: '对照原有判断，检查基本面和风险是否变化。' },
+  conditional: { name: '等待条件兑现', mark: '◎', hint: '核对研究设定的价格或经营门槛。' },
+  pricey: { name: '估值偏高', mark: '◐', hint: '检查价格中已经计入了多少增长预期。' },
+  watch: { name: '继续观察', mark: '○', hint: '关键证据或估值依据仍需补充。' },
+  risky: { name: '高不确定性', mark: '△', hint: '结果分布很宽，需评估本金全部损失的可能性。' },
+  avoid: { name: '回避', mark: '✕', hint: '原研究列出的风险尚未解除。' },
+  unrated: { name: '暂无评级', mark: '—', hint: '仅列出产业关联，尚无独立研究评级。' },
 }
 
 function CompanyBoard({ theme }: { theme: Theme }): JSX.Element {
@@ -122,22 +123,46 @@ export function MidTermThemeView({ theme }: { theme: Theme }): JSX.Element {
   return (
     <Page className="mt-page" variant="reading">
       <header className="mt-head">
-        <span className="mt-kicker">中线题材</span>
-        <h1>{theme.title}</h1>
+        <h1 className="visually-hidden">{theme.title}</h1>
         <p className="mt-subtitle">{theme.subtitle}</p>
         <p className="mt-meta">
-          持有窗口 {theme.window} · 截至 {theme.asOf}
+          研究窗口 {theme.window} · 研究截至 {theme.asOf}
         </p>
       </header>
       <p className="mt-note" role="note">
-        中线题材是跟踪清单和入口：看催化剂何时出现、指标是否兑现、价格是否到研究门槛。不是买入清单；评级与情景价以各公司研究页为准，主题仓位只放主动额度。
+        先看哪些事实会推翻主题判断，再查催化剂和相关公司。名单与评级反映研究时点的观点，最新假设和情景价请核对各公司研究页。
       </p>
 
-      <Section title="核心逻辑">
+      <InvestmentOutline label="题材研究目录" items={[
+        { id: 'mt-thesis', label: '核心逻辑' },
+        { id: 'mt-check', label: '跟踪与反证' },
+        { id: 'mt-sectors', label: '产业细分' },
+        { id: 'mt-calendar', label: '催化日历' },
+        { id: 'mt-companies', label: '公司研究' },
+        { id: 'mt-more', label: '资料来源' },
+      ]} />
+      <Section id="mt-thesis" title="核心逻辑">
         <p className="mt-thesis">{theme.thesis}</p>
       </Section>
 
-      <Section title="细分方向">
+      <div id="mt-check" className="mt-two">
+        <Section title="跟踪指标">
+          <ul className="mt-list">
+            {theme.indicators.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+        </Section>
+        <Section title="失效条件">
+          <ul className="mt-list">
+            {theme.invalidation.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+        </Section>
+      </div>
+
+      <Section id="mt-sectors" title="细分方向">
         <LinkGrid items={theme.directions} label={`${theme.title}细分方向`} />
       </Section>
 
@@ -158,7 +183,7 @@ export function MidTermThemeView({ theme }: { theme: Theme }): JSX.Element {
         </Section>
       )}
 
-      <Section title="催化剂时间表">
+      <Section id="mt-calendar" title="催化剂时间表">
         <Table
           label={`${theme.title}催化剂时间表`}
           head={['时间', '事件', '看什么']}
@@ -166,32 +191,15 @@ export function MidTermThemeView({ theme }: { theme: Theme }): JSX.Element {
         />
       </Section>
 
-      <div className="mt-two">
-        <Section title="跟踪指标">
-          <ul className="mt-list">
-            {theme.indicators.map((t) => (
-              <li key={t}>{t}</li>
-            ))}
-          </ul>
-        </Section>
-        <Section title="失效条件">
-          <ul className="mt-list">
-            {theme.invalidation.map((t) => (
-              <li key={t}>{t}</li>
-            ))}
-          </ul>
-        </Section>
-      </div>
-
-      <Section title="相关公司">
+      <Section id="mt-companies" title="相关公司">
         <CompanyBoard theme={theme} />
         <p className="mt-valuation">
-          <strong>估值现状：</strong>
+          <strong>研究时点估值　</strong>
           {theme.valuation}
         </p>
       </Section>
 
-      <Section title="其它入口">
+      <Section id="mt-more" title="其它入口">
         <LinkGrid items={theme.entries} label={`${theme.title}其它入口`} />
       </Section>
 

@@ -16,9 +16,9 @@
   padding: clamp(18px, 3vw, 28px);
   margin: 0 0 18px;
   border: 1px solid var(--border-subtle);
-  border-radius: 22px;
-  background: rgba(255,255,255,.78);
-  box-shadow: 0 8px 28px rgba(35,48,73,.07);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-sm);
 }
 .grid-section-heading { margin-bottom: 22px; }
 .grid-section-heading > div:nth-child(2) { flex: 1; }
@@ -28,7 +28,7 @@
 .grid-form { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; }
 .grid-form label, .grid-cloud-config label { display: flex; flex-direction: column; gap: 7px; font-size: .85rem; font-weight: 600; }
 .grid-form input, .grid-cloud-config input, .grid-list-actions input, .grid-sort-label select, .grid-import-row select {
-  min-width: 0; padding: 10px 12px; border: 1px solid var(--border-subtle); border-radius: 11px; background: rgba(255,255,255,.9); color: inherit; font: inherit;
+  min-width: 0; min-height: var(--tap); padding: 9px 12px; border: 1px solid var(--system-gray3); border-radius: var(--radius-md); background: var(--bg-primary); color: inherit; font: inherit; font-weight: 450;
 }
 .grid-form input:focus, .grid-cloud-config input:focus, .grid-list-actions input:focus { outline: 3px solid color-mix(in srgb, var(--system-blue) 18%, transparent); border-color: var(--accent); }
 .grid-form small { color: var(--text-secondary); font-size: .75rem; font-weight: 450; }
@@ -37,8 +37,8 @@
 .grid-suggest-note { grid-column: 1 / -1; margin: 0; color: var(--text-secondary); font-size: 0.82rem; line-height: 1.7; }
 .grid-button {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px;
-  padding: 9px 16px; border: 0; border-radius: 12px; background: var(--accent); color: #fff; font: inherit; font-size: .88rem; font-weight: 650;
-  box-shadow: 0 3px 9px rgba(22,114,219,.16); transition: transform .15s, background .15s; cursor: pointer;
+  padding: 9px 16px; border: 0; border-radius: var(--radius-md); background: var(--pine); color: var(--pine-ink); font: inherit; font-size: .88rem; font-weight: 650;
+  box-shadow: var(--shadow-sm); transition: transform .15s, background .15s; cursor: pointer;
 }
 .grid-button:hover:not(:disabled) { transform: translateY(-1px); background: var(--accent); }
 .grid-button:disabled, .grid-icon-button:disabled { opacity: .48; cursor: not-allowed; }

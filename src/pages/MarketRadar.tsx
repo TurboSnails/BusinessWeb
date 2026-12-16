@@ -48,7 +48,7 @@ export default function MarketRadar(): JSX.Element {
   return (
     <Page className="mr-page">
       <header className="page-head mr-head">
-        <h1>市场雷达</h1>
+        <h1 className="visually-hidden">市场雷达</h1>
         <LeadText className="mr-head__lead" data-testid="mr-head-lead">
           {market === 'us' ? MARKET_RADAR_LEAD : MARKET_RADAR_LEAD_AH}
         </LeadText>

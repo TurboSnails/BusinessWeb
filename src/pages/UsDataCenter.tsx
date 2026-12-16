@@ -49,7 +49,7 @@ export default function UsDataCenter(): JSX.Element {
   return <Page className="usdc-page">
     <header className="usdc-hero">
       <p className="usdc-eyebrow">美股 · 公开数据中心</p>
-      <h1>美股数据中心</h1>
+      <h1 className="visually-hidden">美股数据中心</h1>
       <p>个股分析、当日异动、板块轮动、期权与资金、公司事件和资讯放在一处，全部用公开数据。点击股票代码可以继续查个股。</p>
       <div className="usdc-start" role="group" aria-label="新手先看">
         <span className="usdc-start__label">新手先看</span>

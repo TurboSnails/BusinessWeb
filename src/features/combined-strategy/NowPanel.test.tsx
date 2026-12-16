@@ -30,7 +30,7 @@ describe('NowPanel', () => {
     expect(screen.getByTestId('mp-equity-cap')).toBeTruthy()
     expect(screen.queryByTestId('cs-macro-chip')).toBeNull()
     expect(screen.queryByTestId('cs-now-cell')).toBeNull()
-    expect(screen.queryByTestId('cs-dates')).toBeNull()
+    expect(document.getElementById('cs-input-dates')?.contains(screen.getByTestId('cs-dates'))).toBe(true)
   })
 
   it('偏热时显示纪律与损失预期，不偏热时不显示', () => {

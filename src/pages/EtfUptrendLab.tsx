@@ -1,3 +1,4 @@
+import InvestmentOutline from '../components/InvestmentOutline'
 import React, { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Callout, TableWrap, LoadError, Page, PageToolbar } from '../components/ui'
@@ -193,7 +194,14 @@ export default function EtfUptrendLab(): JSX.Element {
       </div>
 
       {day && (
-        <section className="up-card" aria-label="名单">
+        <InvestmentOutline label="趋势观察目录" items={[
+          { id: 'up-snapshot', label: '当日快照' },
+          { id: 'recon-title', label: '历史倒推' },
+          { id: 'up-limit', label: '口径与限制' },
+        ]} />
+      )}
+      {day && (
+        <section id="up-snapshot" className="up-card" aria-label="名单">
           <div
             className="up-tabs"
             role="tablist"
@@ -432,7 +440,7 @@ export default function EtfUptrendLab(): JSX.Element {
         </details>
       </section>
 
-      <section className="up-notes">
+      <section id="up-limit" className="up-notes">
         <h2>口径与限制</h2>
         <ul>
           <li>「来源截止日」取在池 ETF 当前上涨区间截止日的最大值；快照按它命名（行情日）。周末再采只覆盖同一行情日。</li>

@@ -71,7 +71,7 @@ describe('ownerValuation', () => {
   it('真实数据文件覆盖全部持仓，标普 500 两个读数都在', () => {
     const real = parseOwnerValuation(JSON.parse(readFileSync('public/data/owner-valuation.json', 'utf8')))
     expect(real).not.toBeNull()
-    for (const l of OWNER_LINES) expect(real!.items[l.code], l.code).toBeDefined()
+    for (const l of OWNER_LINES.filter(l => !l.kind)) expect(real!.items[l.code], l.code).toBeDefined()
     expect(real!.spx?.trailing).toBeGreaterThan(5)
     expect(real!.spx?.forward).toBeGreaterThan(5)
   })

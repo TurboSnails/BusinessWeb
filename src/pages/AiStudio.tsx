@@ -1,72 +1,67 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Download, GraduationCap } from 'lucide-react'
+import { ArrowRight, Blocks, Calculator, Compass, Download, GraduationCap, Grid3x3, Lightbulb, ListChecks, MessagesSquare, PanelsTopLeft, Sparkles, type LucideIcon } from 'lucide-react'
 import AskLab from '../components/lab/AskLab'
 import LabDirectionTile from '../components/lab/LabDirectionTile'
-import { LAB_PRINCIPLE, LAB_SHOWCASE, avoidedDirections, findDirection, labStats, recommendedDirections } from '../data/aiLab'
+import { LAB_DIRECTIONS, LAB_PRINCIPLE, LAB_SHOWCASE, avoidedDirections, findDirection, recommendedDirections } from '../data/aiLab'
 import '../styles/hub-pages.css'
 import '../styles/ai-studio.css'
+import '../styles/lab-paths.css'
 import { Fold, InkHero, Page, SectionHead } from '../components/ui'
 
+const WORK_ICONS: Record<string, LucideIcon> = {
+  '/ai/ai-skills': Blocks, '/valuation': Calculator, '/grid-trading': Grid3x3, '/about': PanelsTopLeft,
+}
+
 export default function AiStudio(): JSX.Element {
-  const stats = labStats()
   const avoided = avoidedDirections()
   const hasAsk = !!(import.meta.env.VITE_SUPABASE_URL && import.meta.env.VITE_SUPABASE_ANON_KEY)
   return (
     <Page className="hub-page lab-page">
-      {/* 1. ss-top 两栏：卷首 + 作品 */}
-      <div className="ss-top">
-        <InkHero
-          variant="sub" artwork="ai"
-          title="AI实验室"
-          stamp="试作"
-          line="一个程序员的第二曲线：每个方向都当成一次公开实验。"
-          hand={<>作品 {stats.works} · 进行中 {stats.running} · 已停止 {stats.stopped}。停掉的我也留着，写明为什么停。</>}
-        />
-        <section id="lab-works" className="ss-focus ss-focus--side" aria-labelledby="lab-works-title">
-          <h2 id="lab-works-title" className="visually-hidden">作品</h2>
-          <p className="ss-focus__kicker">已经做出来的</p>
-          <ul className="ss-works">
-            {LAB_SHOWCASE.map(s => (
-              <li key={s.path}>
-                <Link to={s.path} className="ss-work">
-                  <b>{s.title}</b>
-                  <small>{s.desc}</small>
-                  <ArrowRight size={18} aria-hidden="true" />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      </div>
+      <InkHero
+        variant="sub" artwork="ai"
+        title="AI实验室"
+        line="从一个日常问题出发，把想法做成能用的小工具。"
+        hand={<>{LAB_SHOWCASE.length} 个作品 · {LAB_DIRECTIONS.length} 个实验方向</>}
+        acts={<>
+          <a className="ss-btn ss-btn--primary" href="#lab-skills">Skills 与工具 <ArrowRight size={16} aria-hidden="true" /></a>
+          <a className="ss-btn ss-btn--ghost" href="#lab-learning">学习计划</a>
+        </>}
+      />
 
-      {/* 2. 页内目录 */}
-      <nav className="ss-steps" aria-label="AI实验室页内目录">
-        <a href="#lab-directions">推荐方向</a>
-        <a href="#lab-skills">Skills 与工具</a>
-        <a href="#lab-learning">学习计划</a>
-        <a href="#lab-principle">商业原理</a>
-        {hasAsk && <a href="#lab-ask">试问 AI</a>}
-        <a href="#lab-rules">实验规则</a>
+      <nav className="ss-steps lab-toc" aria-label="AI实验室页内目录">
+        <a href="#lab-works">作品</a>
+        <a href="#lab-skills">下载</a>
+        <a href="#lab-learning">学习</a>
+        <a href="#lab-directions">方向</a>
+        <a href="#lab-principle">原理</a>
+        {hasAsk && <a href="#lab-ask">试问</a>}
+        <a href="#lab-rules">规则</a>
       </nav>
 
-      {/* 3. 推荐方向 */}
-      <section id="lab-directions" className="ss-section" aria-labelledby="lab-directions-title">
-        <SectionHead title="推荐方向" titleId="lab-directions-title" aside="按匹配度排列，点开看假设与日志。" />
-        <ul className="ss-grid ss-grid--3">
-          {recommendedDirections().map(d => <LabDirectionTile key={d.slug} direction={d} />)}
+      {/* 1. 作品 */}
+      <section id="lab-works" className="ss-section" aria-labelledby="lab-works-title">
+        <SectionHead title={<><Sparkles aria-hidden="true" />作品</>} titleId="lab-works-title" />
+        <ul className="hub-works ui-tones">
+          {LAB_SHOWCASE.map(s => {
+            const Icon = WORK_ICONS[s.path] ?? Blocks
+            return (
+              <li key={s.path}>
+                <Link to={s.path}>
+                  <Icon aria-hidden="true" />
+                  <b>{s.title}</b>
+                  <ArrowRight aria-hidden="true" />
+                  <small>{s.desc}</small>
+                </Link>
+              </li>
+            )
+          })}
         </ul>
-        <Fold summary={`不推荐（${avoided.length}）`}>
-          <p className="ss-note ss-note--fold">这些方向我不做，原因写在每一项里，给想做的人提个醒。</p>
-          <ul className="ss-grid ss-grid--3">
-            {avoided.map(d => <LabDirectionTile key={d.slug} direction={d} />)}
-          </ul>
-        </Fold>
       </section>
 
-      {/* 4. 可下载的 Skills 与工具 */}
+      {/* 2. 可下载的 Skills 与工具 */}
       <section id="lab-skills" className="ss-section" aria-labelledby="lab-skills-title">
-        <SectionHead title="可下载的 Skills 与工具" titleId="lab-skills-title" />
+        <SectionHead title={<><Download aria-hidden="true" />可下载的 Skills 与工具</>} titleId="lab-skills-title" />
         <div className="ss-grid ss-grid--2">
           <article className="ss-card ss-tool">
             <span className="ss-tool__tag">开发协作 Skill</span>
@@ -104,9 +99,9 @@ export default function AiStudio(): JSX.Element {
         </div>
       </section>
 
-      {/* 5. 学习计划 */}
+      {/* 3. 学习计划 */}
       <section id="lab-learning" className="ss-section" aria-labelledby="lab-learning-title">
-        <SectionHead title="学习计划" titleId="lab-learning-title" />
+        <SectionHead title={<><GraduationCap aria-hidden="true" />学习计划</>} titleId="lab-learning-title" />
         <Link to="/ai/fullstack-roadmap" className="ss-card ss-banner">
           <span className="ss-entry__icon" aria-hidden="true"><GraduationCap size={19} /></span>
           <span>
@@ -117,9 +112,27 @@ export default function AiStudio(): JSX.Element {
         </Link>
       </section>
 
-      {/* 6. 商业原理 */}
+      {/* 4. 实验方向：作者个人选择 */}
+      <section id="lab-directions" className="ss-section" aria-labelledby="lab-directions-title">
+        <SectionHead
+          title={<><Compass aria-hidden="true" />实验方向</>}
+          titleId="lab-directions-title"
+          aside="按我的技能和时间排序，点开可看每个方向的假设与日志。"
+        />
+        <ul className="ss-grid ss-grid--3 ui-tones">
+          {recommendedDirections().map(d => <LabDirectionTile key={d.slug} direction={d} />)}
+        </ul>
+        <Fold summary={`不推荐（${avoided.length}）`}>
+          <p className="ss-note ss-note--fold">这些方向我自己不做，原因写在每一项里。</p>
+          <ul className="ss-grid ss-grid--3 ui-tones">
+            {avoided.map(d => <LabDirectionTile key={d.slug} direction={d} />)}
+          </ul>
+        </Fold>
+      </section>
+
+      {/* 5. 商业原理 */}
       <section id="lab-principle" className="ss-section" aria-labelledby="lab-principle-title">
-        <SectionHead title="商业原理" titleId="lab-principle-title" aside="我为什么这样做" />
+        <SectionHead title={<><Lightbulb aria-hidden="true" />商业原理</>} titleId="lab-principle-title" aside="我为什么这样做" />
         <blockquote className="ss-quote">{LAB_PRINCIPLE.statement}</blockquote>
         <p className="ai-principle__north"><strong>只盯一个数：</strong>{LAB_PRINCIPLE.northStar}</p>
         <p className="ai-principle__caveat">{LAB_PRINCIPLE.caveat}</p>
@@ -175,15 +188,17 @@ export default function AiStudio(): JSX.Element {
         </Fold>
       </section>
 
-      {/* 7. 试问 AI */}
-      <section id="lab-ask" className="ss-section ai-ask" aria-labelledby="lab-ask-title">
-        <SectionHead title="试问 AI" titleId="lab-ask-title" />
-        <AskLab />
-      </section>
+      {/* 6. 试问 AI：仅在配置可用时显示 */}
+      {hasAsk && (
+        <section id="lab-ask" className="ss-section ai-ask" aria-labelledby="lab-ask-title">
+          <SectionHead title={<><MessagesSquare aria-hidden="true" />试问 AI</>} titleId="lab-ask-title" />
+          <AskLab />
+        </section>
+      )}
 
-      {/* 8. 实验规则 */}
+      {/* 7. 实验规则 */}
       <section id="lab-rules" className="ss-section" aria-labelledby="lab-rules-title">
-        <SectionHead title="实验规则" titleId="lab-rules-title" />
+        <SectionHead title={<><ListChecks aria-hidden="true" />实验规则</>} titleId="lab-rules-title" />
         <p className="ss-note">一次只启动一个新实验。每个实验开始前先定好每周时间、预算上限和截止日期；到期看数据，决定继续还是停止。过程和结果都公开记录，没开始的就写"还没开始"。</p>
       </section>
     </Page>

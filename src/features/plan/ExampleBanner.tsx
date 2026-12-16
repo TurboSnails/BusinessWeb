@@ -63,7 +63,7 @@ export function ExampleBanner(): JSX.Element {
         <div>
           <strong>作者示例，不保存。</strong>
           本页的金额、比例、勾选和登记都是作者的示例，可以改着试算，刷新就恢复，不会存到这台设备。记录你自己的计划与持仓，请用
-          <Link to="/invest/my-plan">「我的计划」</Link>。
+          <Link to="/invest/my-plan?view=local">「我的计划」</Link>。
         </div>
       </div>
       {legacy && (

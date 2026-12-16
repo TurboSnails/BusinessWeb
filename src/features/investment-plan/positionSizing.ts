@@ -86,8 +86,8 @@ function themeShares(inputs: readonly SizingInput[], themeCap: number): number[]
  * 逐只算全凯利、半凯利，取硬上限的最小值：
  * (a) 档位目标；(b) 主题上限（同主题共享）；(c) 组合层上限——各只 min(a, b) 合计超过它时同比例缩小。
  */
-export function sizePositions(inputs: readonly SizingInput[], opts: { themeCap: number; portfolioCap: number | null }): SizingResult {
-  const shares = themeShares(inputs, opts.themeCap)
+export function sizePositions(inputs: readonly SizingInput[], opts: { themeCap?: number; portfolioCap: number | null }): SizingResult {
+  const shares = opts.themeCap == null ? inputs.map(r => r.tierCap) : themeShares(inputs, opts.themeCap)
   const pre = inputs.map((r, i) => Math.min(r.tierCap, shares[i]))
   const capSum = pre.reduce((s, v) => s + v, 0)
   const scale = opts.portfolioCap != null && capSum > opts.portfolioCap && capSum > 0 ? opts.portfolioCap / capSum : 1

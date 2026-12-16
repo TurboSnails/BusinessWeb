@@ -31,7 +31,7 @@ const COLUMNS: { key: SortKey; label: string; full: string; num: boolean }[] = [
   { key: 'contrib', label: '贡献', full: '贡献（百分点）', num: true },
 ]
 /** 仓位档位（作者持仓才有）：行 id → 第几档、档名、目标占比（%） */
-export type TierInfo = { tier: number; label: string; target: number }
+export type TierInfo = { tier: number; label: string; target: number; slot?: string }
 /** 实际占比离目标超过这么多个百分点就提示 */
 const DRIFT_ALERT_PTS = 1.5
 const SERIES_LABEL: Record<string, string> = { portfolio: '我的组合', QQQ: 'QQQ', SPY: 'SPY' }
@@ -68,6 +68,7 @@ export function ModelTrackingView({
   themeFilter,
   onThemeFilter,
   tiers: tiersProp,
+  pendingSlot,
   linkFor,
 }: {
   doc: PlanDocument
@@ -77,6 +78,8 @@ export function ModelTrackingView({
   onThemeFilter?: (theme: string | null) => void
   /** 仓位档位（作者持仓）：给了就多一列「档位」、一排档位概览，默认按档位排序 */
   tiers?: Record<string, TierInfo>
+  /** 待选仓位仅在对应档位做备注，现金仍在原行。 */
+  pendingSlot?: Pick<TierInfo, 'tier' | 'label' | 'target'>
   /** 持仓行 → 站内公司页（代码 → 链接）；给了就把代码和名称做成链接 */
   linkFor?: (code: string) => { href: string; title: string } | null
 }): JSX.Element {
@@ -236,12 +239,12 @@ export function ModelTrackingView({
   // 档位概览：按档汇总目标与实际占比
   const tierGroups = tiers
     ? (() => {
-        const m = new Map<number, { tier: number; label: string; rows: { code: string; target: number; weight: number | null }[]; target: number; weight: number }>()
+        const m = new Map<number, { tier: number; label: string; rows: { code: string; slot: string }[]; target: number; weight: number }>()
         for (const r of holdings) {
           const t = tiers[r.id]
           if (!t) continue
           const g = m.get(t.tier) ?? { tier: t.tier, label: t.label, rows: [], target: 0, weight: 0 }
-          g.rows.push({ code: r.code ?? r.name, target: t.target, weight: r.weight })
+          g.rows.push({ code: r.code ?? r.name, slot: t.slot ?? r.id })
           g.target += t.target
           g.weight += (r.weight ?? 0) * 100
           m.set(t.tier, g)
@@ -312,7 +315,7 @@ export function ModelTrackingView({
           <small>{usd(cashValue)}</small>
         </div>
         <div className="ip-kpi">
-          <span>持仓数</span>
+          <span>{tiers ? '证券数' : '持仓数'}</span>
           <strong>{positionCount} 只</strong>
           <small>{themeList.filter(([, g]) => !g.cash).length} 个主题{cashValue > 0 ? ' + 现金' : ''}</small>
         </div>
@@ -366,7 +369,7 @@ export function ModelTrackingView({
         <div className="ip-tiers" role="group" aria-label="按仓位档位筛选持仓" data-testid="ip-tiers">
           {tierGroups.map(g => {
             const drift = g.weight - g.target
-            const targets = [...new Set(g.rows.map(r => r.target))]
+            const slots = new Set(g.rows.map(r => r.slot)).size
             return (
               <button
                 key={g.tier}
@@ -378,7 +381,7 @@ export function ModelTrackingView({
               >
                 <span className="ip-tier-card__head">
                   <strong>{g.label}</strong>
-                  <span className="ip-tier-card__target">每只 {targets.map(t => `${t}%`).join(' / ')}</span>
+                  <span className="ip-tier-card__target">{slots} 仓 · {g.rows.length} 只证券</span>
                 </span>
                 <span className="ip-tier-card__codes">{g.rows.map(r => r.code).join(' · ')}</span>
                 {/* 进度条：满格 = 30%（最高一档合计约 28%） */}
@@ -390,9 +393,12 @@ export function ModelTrackingView({
                   合计 <b>{g.weight.toFixed(1)}%</b>
                   <span className={Math.abs(drift) >= DRIFT_ALERT_PTS ? 'is-drift' : undefined}>
                     {' '}
-                    目标 {g.target}%{Math.abs(drift) >= 0.5 ? `（${drift > 0 ? '+' : '−'}${Math.abs(drift).toFixed(1)}）` : ''}
+                    目标 {Number(g.target.toFixed(2))}%{Math.abs(drift) >= 0.5 ? `（${drift > 0 ? '+' : '−'}${Math.abs(drift).toFixed(1)}）` : ''}
                   </span>
                 </span>
+                {pendingSlot?.tier === g.tier && (
+                  <span className="ip-tier-card__sum">{pendingSlot.label}待选 · 预留 {pendingSlot.target}%</span>
+                )}
               </button>
             )
           })}

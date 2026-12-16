@@ -11,7 +11,7 @@ import {
   type CompanyView, type Evidence, type LayerId, type Rating, type Stance, type Valuation,
 } from '../investView'
 import { useCompanyQuotes, type CompanyQuote, type CompanyQuotes } from '../companyQuotes'
-import { OWNER_LINES, OWNER_THEME_CAP_BPS } from '../../investment-plan/ownerPortfolio'
+import { OWNER_LINES } from '../../investment-plan/ownerPortfolio'
 import { TableWrap } from '../../../components/ui'
 
 const STANCE_TONE: Record<Stance, string> = { 偏多: 'up', 中性: 'flat', 偏空: 'warn' }
@@ -89,7 +89,7 @@ function CompanyTable({ quotes }: { quotes: CompanyQuotes | null }): JSX.Element
         <div role="group" aria-label="按评级筛选">
           {chip(rating === 'all', '全部评级', () => setRating('all'))}
           {RATINGS.map(r => chip(rating === r, `${r}（${COMPANIES.filter(c => c.rating === r).length}）`, () => setRating(r), r))}
-          {chip(mine, '只看作者持有', () => setMine(v => !v))}
+          {chip(mine, '只看模拟持仓', () => setMine(v => !v))}
           {chip(split, '只看三方有分歧', () => setSplit(v => !v))}
         </div>
       </div>
@@ -116,7 +116,7 @@ function Row({ c, live }: { c: CompanyView; live: Live }): JSX.Element {
         {href ? <Link to={href} className="ate-inv__company" aria-label={`${c.code} ${c.name} 个股详情`}>{label}</Link> : label}
         <small className="ate-inv__lyr">{layerName(c.layer)}{!href && c.code !== 'OpenAI' && ' · 站内暂无个股页'}</small>
         {live.quote?.rating && <small className="ate-inv__lib" title="站内公司研究库的评级（多数为 9 月底的旧页）">研究库：{live.quote.rating}</small>}
-        {target !== undefined && <span className="ate-tag">作者持有 {target}%</span>}
+        {target !== undefined && <span className="ate-tag">模拟目标 {target}%</span>}
       </th>
       <td>
         <span className={`ate-dir ate-dir--${RATING_TONE[c.rating]}`}>{c.rating}</span>
@@ -143,10 +143,7 @@ export default function InvestTab({ snapshot }: { snapshot: Snapshot }): JSX.Ele
   const stale = snapshot.weekEnding > INVEST_AS_OF.rampWeek
   const implied = impliedPriceChange(snapshot.tokenSpend, snapshot.tokenUsage)
   const held = COMPANIES.filter(c => OWNER_CODES.has(c.code))
-  const semi = held.filter(c => c.layer === 'chip' || c.layer === 'fab')
-  const semiSum = semi.reduce((s, c) => s + (ownerTarget(c.code) ?? 0), 0)
   const heldSum = held.reduce((s, c) => s + (ownerTarget(c.code) ?? 0), 0)
-  const cap = OWNER_THEME_CAP_BPS / 100
   const chipTheme = OWNER_LINES.filter(l => l.theme === 'AI趋势·芯片')
   const chipSum = chipTheme.reduce((s, l) => s + l.target, 0)
   const splits = disputed()
@@ -230,7 +227,7 @@ export default function InvestTab({ snapshot }: { snapshot: Snapshot }): JSX.Ele
 
       <section className="ate-section" aria-labelledby="ate-inv-owner">
         <h2 id="ate-inv-owner">对照作者持仓</h2>
-        <p>作者实盘里与本页相关的 {held.length} 只：{held.map(c => `${c.name} ${ownerTarget(c.code)}%（${c.rating}）`).join('、')}，目标仓位合计 {heldSum}%。其中{chipTheme.map(l => l.name).join('、')}同属「AI趋势·芯片」主题，合计 {chipSum}%{chipSum > cap ? `，超过作者自己定的单一主题上限 ${cap}%` : `，在作者自己定的单一主题上限 ${cap}% 以内`}；再算上其他半导体，{semi.map(c => c.name).join('、')}合计 {semiSum}%。它们共同暴露于云资本开支和模型公司融资，不是几笔独立的押注。假设这一簇同时下跌 40%，组合要少约 {(semiSum * 0.4).toFixed(1)} 个百分点。三方都把 Cerebras 列为证据最弱的一只。仓位与股数见 <Link to="/invest/my-plan">我的计划与持仓</Link>。</p>
+        <p>作者模拟组合中有 {held.length} 只与本页相关，目标合计 {Number(heldSum.toFixed(2))}%。其中{chipTheme.map(l => l.name).join('、')}同属半导体，目标合计 {Number(chipSum.toFixed(2))}%。如果这三个仓位同时下跌 40%，按目标比例估算，组合将损失约 {(chipSum * 0.4).toFixed(1)} 个百分点。详见<Link to="/invest/my-plan">我的计划与持仓</Link>。</p>
       </section>
 
       <section className="ate-section" aria-labelledby="ate-inv-method">

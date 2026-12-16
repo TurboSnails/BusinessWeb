@@ -8,20 +8,20 @@ import { DECISIONS, ROADMAP, ownerExposure } from '../features/research-review/r
 afterEach(() => cleanup())
 
 describe('复盘页', () => {
-  it('集中度按持仓成本现算：AI 标签只算「AI趋势」主题，英特尔单独加', () => {
+  it('集中度按持仓成本现算：AI 标签包含芯片和 AI 医疗应用', () => {
     const lines = [
       { code: 'A', theme: 'AI趋势·芯片', costUsd: '30' },
-      { code: 'B', theme: 'AI趋势·应用', costUsd: '10' },
+      { code: 'B', theme: 'AI 医疗应用', costUsd: '10' },
       { code: 'INTC', theme: '美国半导体制造', costUsd: '5' },
       { code: 'BTC', theme: '加密', costUsd: '15', kind: 'crypto' as const },
       { code: 'C', theme: '防守', costUsd: '40' },
     ]
     // ownerExposure 只读 code / theme / costUsd / kind
     const ex = ownerExposure(lines as never, 100)
-    expect(ex).toEqual({ aiTagged: 40, aiWithIntc: 45, crypto: 15, topTwo: 70 })
+    expect(ex).toEqual({ aiTagged: 40, crypto: 15, topTwo: 70 })
   })
 
-  it('真实持仓的 AI 合计不低于任一细分主题的 20% 上限（这正是页面要指出的问题）', () => {
+  it('模拟组合的 AI 总敞口涵盖多个风险主题', () => {
     expect(ownerExposure().aiTagged).toBeGreaterThan(20)
   })
 

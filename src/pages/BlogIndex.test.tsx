@@ -39,9 +39,16 @@ describe('BlogIndex', () => {
   it('points to existing book and AI pages when there are no public posts', async () => {
     renderAt('/blog', [])
     expect((await screen.findByRole('link', { name: /我的书/ })).getAttribute('href')).toBe('/first-book')
+    expect(screen.getByRole('heading', { name: '还没有公开文章' })).toBeTruthy()
+    expect(screen.getByRole('link', { name: '一人公司笔记' }).getAttribute('href')).toBe('/life/one-person-company')
     expect(screen.getByRole('link', { name: /AI 实验室/ }).getAttribute('href')).toBe('/ai')
   })
 
+  it('在线服务不可用时不把加载失败写成没有文章', async () => {
+    renderAt('/blog', [], { ...emptyCloud, list: async () => { throw new Error('offline') } })
+    expect(await screen.findByRole('heading', { name: '暂时无法加载在线文章' })).toBeTruthy()
+    expect(screen.queryByText('还没有公开文章')).toBeNull()
+  })
   it('merges public online posts; private ones stay hidden from visitors', async () => {
     const { api } = fakeCloudApi([cloudPost(), cloudPost({ id: '33333333-3333-4333-8333-333333333333', slug: 'secret', title: '私密笔记', visibility: 'private', publishedAt: null })])
     renderAt('/blog', entries, api)

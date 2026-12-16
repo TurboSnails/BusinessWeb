@@ -42,7 +42,7 @@ export default function PersonalLifeAnalysis(): JSX.Element {
 
   return <Page variant="reading" className="personal-life">
     <Link to="/life" className="personal-life__back"><ArrowLeft size={16} aria-hidden="true" />自由之路</Link>
-    <header className="personal-life__header"><h1>我的人生解析</h1><p>Human 3.0 四象限评估与90天行动方向 · 2026年10月21日</p></header>
+    <header className="personal-life__header"><h1 data-scene="journey">我的人生解析</h1><p>Human 3.0 四象限评估与90天行动方向 · 2026年10月21日</p></header>
     {report ? <>
       <div className="personal-life__toolbar"><span>已解锁，仅本页临时显示</span><button className="tool-btn" onClick={() => { setReport(''); setPassword(''); setError(''); window.setTimeout(() => passwordRef.current?.focus(), 0) }}><LockKeyhole size={16} aria-hidden="true" />重新锁定</button></div>
       <article ref={contentRef} tabIndex={-1} className="personal-life__document" aria-label="个人解析正文">{renderMarkdown(report)}</article>

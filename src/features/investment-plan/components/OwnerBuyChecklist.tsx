@@ -1,14 +1,14 @@
 // /invest/my-rules「加仓前检查清单」：作者发现自己「在股市低位重仓便宜股、甚至加点杠杆，像用短线玩长线」（2026-12-14），
-// 认可分开两本账后加的。清单是固定的，底下两条读数（波段合计、超主题上限）按 ownerPortfolio / ownerTheses 现算。
+// 认可分开两本账后加的。清单是固定的，长线和波段合计按 ownerPortfolio / ownerTheses 现算。
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { OWNER_LINES, OWNER_THEME_CAP_BPS } from '../ownerPortfolio'
-import { OWNER_SWING_CAP_PCT, bookTotals, themesOverCap } from '../ownerTheses'
+import { OWNER_LINES } from '../ownerPortfolio'
+import { bookTotals } from '../ownerTheses'
 
 const ITEMS: { title: string; body: React.ReactNode }[] = [
   {
     title: '先定是哪本账',
-    body: <>长线不设卖出价；波段合计不超过 {OWNER_SWING_CAP_PCT}%，买之前写好卖出价或时间止损。定了就不中途换：跌了不把波段改成长线，涨了不把长线当波段卖。</>,
+    body: <>长线不设卖出价。波段仓买之前写好卖出价或时间止损。定了就不中途换：跌了不把波段改成长线，涨了不把长线当波段卖。</>,
   },
   {
     title: '「便宜」要看估值，不看跌了多少',
@@ -19,8 +19,8 @@ const ITEMS: { title: string; body: React.ReactNode }[] = [
     body: <>一两句理由，加一条下次财报能核对的事实。写不出来就先不买。</>,
   },
   {
-    title: '加完不超上限',
-    body: <>单只不超过所在档位的目标（第一档 12–13%）；同一主题合计不超过 {OWNER_THEME_CAP_BPS / 100}%，超了要在理由里写为什么。</>,
+    title: '核对仓位与组内比例',
+    body: <>同档每仓目标比例一致，单个仓位最多占 12%。同一仓位有多只证券时，按组内比例拆分预算。</>,
   },
   {
     title: '市场低位加仓只走第③条',
@@ -34,8 +34,6 @@ const ITEMS: { title: string; body: React.ReactNode }[] = [
 
 export function OwnerBuyChecklist(): JSX.Element {
   const totals = bookTotals(OWNER_LINES)
-  const cap = OWNER_THEME_CAP_BPS / 100
-  const over = themesOverCap(OWNER_LINES, cap)
   return (
     <section className="ip-buy-checklist" aria-labelledby="ip-buy-checklist-title" data-testid="ip-buy-checklist">
       <h2 id="ip-buy-checklist-title" className="ip-h2">加仓前检查清单</h2>
@@ -49,8 +47,7 @@ export function OwnerBuyChecklist(): JSX.Element {
         ))}
       </ol>
       <p data-testid="ip-checklist-now">
-        现在：波段合计 {totals.swing}%（上限 {OWNER_SWING_CAP_PCT}%{totals.swing > OWNER_SWING_CAP_PCT ? '，已超' : ''}）；
-        {over.length ? `超过 ${cap}% 主题上限的：${over.map(o => `${o.theme} ${o.total}%`).join('、')}。` : `没有主题超过 ${cap}% 上限。`}
+        当前目标中，长线合计 {totals.long}%，波段合计 {totals.swing}%。
       </p>
     </section>
   )

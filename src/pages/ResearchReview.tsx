@@ -44,19 +44,19 @@ export default function ResearchReview(): JSX.Element {
       <section className="rr-section" aria-labelledby="rr-now">
         <h2 id="rr-now" className="rr-h2">几个读数</h2>
         <StatGrid>
-          <Stat label="AI 标签合计（按成本）" value={`${ex.aiTagged}%`} sub={`加英特尔约 ${ex.aiWithIntc}%；主题上限却是每个细分主题 20%`} />
+          <Stat label="AI 标签合计（按成本）" value={`${ex.aiTagged}%`} sub="按持仓成本汇总芯片、云与 AI 医疗应用" />
           <Stat label="最大两只合计" value={`${ex.topTwo}%`} sub={`BTC ${ex.crypto}%`} />
           <Stat label="研究登记" value={`${LEDGER_SNAPSHOT.entries} 条`} sub={`${LEDGER_SNAPSHOT.firstDate} 至 ${LEDGER_SNAPSHOT.lastDate}，约 24 天`} />
           <Stat label="前推 / 影子记录" value={`约 ${LEDGER_SNAPSHOT.forwardRecords} 条`} sub="碰巧通过一两条很正常" />
           <Stat label="研究目标改过" value={`${LEDGER_SNAPSHOT.objectiveChanges} 次`} sub="两周内" />
           <Stat label="采用的规则" value="4 条" sub="3 条还没建仓" />
         </StatGrid>
-        <p className="rr-note">持仓比例按 ownerPortfolio.ts 的建仓成本现算；台账类数字是 {REVIEW_AS_OF} 的快照（docs/research/LEDGER.md）。</p>
+        <p className="rr-note">持仓比例按模拟建仓成本计算。下方复盘与台账为 {REVIEW_AS_OF} 的快照（docs/research/LEDGER.md）。</p>
       </section>
 
       <section className="rr-section" aria-labelledby="rr-investor">
         <h2 id="rr-investor" className="rr-h2">一、投资人视角：真钱这一侧</h2>
-        <p className="rr-lead">按影响从大到小。这些不是劝你调仓——12-06 你选了保持现状；这里说的是集中持仓该配的工具。</p>
+        <p className="rr-lead">以下保留当时的评估与建议。当前仓位与判断依据见模拟组合。</p>
         {INVESTOR_FINDINGS.map(f => <FindingCard key={f.id} f={f} />)}
       </section>
 

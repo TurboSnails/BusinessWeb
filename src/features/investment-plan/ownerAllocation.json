@@ -1,0 +1,149 @@
+{
+  "start": "2026-12-15",
+  "cutoff": "2026-12-11",
+  "groups": [
+    {
+      "label": "定制芯片",
+      "theme": "AI趋势·芯片",
+      "manualTier": 2,
+      "members": [
+        {
+          "code": "AVGO",
+          "name": "博通",
+          "portion": 60,
+          "price": 349.95
+        },
+        {
+          "code": "MRVL",
+          "name": "迈威尔科技",
+          "portion": 40,
+          "price": 149.16
+        }
+      ],
+      "wins": 88,
+      "losses": 68,
+      "gain": 0.054279723902769715,
+      "loss": 0.04740740077031315
+    },
+    {
+      "label": "加速芯片",
+      "theme": "AI趋势·芯片",
+      "manualTier": 1,
+      "members": [
+        {
+          "code": "CBRS",
+          "name": "Cerebras",
+          "portion": 100,
+          "price": 108.97
+        }
+      ],
+      "wins": 12,
+      "losses": 18,
+      "gain": 0.11261299944191089,
+      "loss": 0.11352018347797409
+    },
+    {
+      "label": "半导体制造",
+      "theme": "AI趋势·芯片",
+      "members": [
+        {
+          "code": "TSM",
+          "name": "台积电",
+          "portion": 100,
+          "price": 317.41
+        }
+      ],
+      "wins": 91,
+      "losses": 65,
+      "gain": 0.04291914625960934,
+      "loss": 0.03802346010793789
+    },
+    {
+      "label": "AI 医疗应用",
+      "theme": "AI 医疗应用",
+      "members": [
+        {
+          "code": "NTRA",
+          "name": "Natera",
+          "portion": 100,
+          "price": 297.44
+        }
+      ],
+      "wins": 92,
+      "losses": 63,
+      "gain": 0.050705356798419594,
+      "loss": 0.043809096154666514
+    },
+    {
+      "label": "金融",
+      "theme": "金融",
+      "members": [
+        {
+          "code": "AXP",
+          "name": "美国运通",
+          "portion": 100,
+          "price": 289.59
+        }
+      ],
+      "wins": 90,
+      "losses": 66,
+      "gain": 0.02746878813845693,
+      "loss": 0.02772622860591232
+    },
+    {
+      "label": "AI 云",
+      "theme": "AI趋势·云",
+      "members": [
+        {
+          "code": "GOOG",
+          "name": "谷歌",
+          "portion": 55,
+          "price": 258.92
+        },
+        {
+          "code": "MSFT",
+          "name": "微软",
+          "portion": 45,
+          "price": 422.28
+        }
+      ],
+      "wins": 83,
+      "losses": 73,
+      "gain": 0.029253666863917883,
+      "loss": 0.024978342746922722
+    },
+    {
+      "label": "航天",
+      "theme": "商业航天",
+      "members": [
+        {
+          "code": "RKLB",
+          "name": "Rocket Lab",
+          "portion": 100,
+          "price": 57.02
+        }
+      ],
+      "wins": 84,
+      "losses": 72,
+      "gain": 0.10761757298558028,
+      "loss": 0.0751960153426779
+    },
+    {
+      "label": "白银",
+      "theme": "贵金属",
+      "members": [
+        {
+          "code": "SLV",
+          "name": "白银",
+          "portion": 100,
+          "kind": "silver",
+          "price": 38.58
+        }
+      ],
+      "wins": 82,
+      "losses": 73,
+      "gain": 0.044697007533434314,
+      "loss": 0.03879213700128924
+    }
+  ]
+}

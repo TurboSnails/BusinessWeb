@@ -28,11 +28,11 @@
 }
 .valuation-card {
   background: var(--bg-card, #fff);
-  border: 1px solid rgba(120, 140, 170, 0.16);
-  border-radius: 20px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
   padding: 26px;
   margin-bottom: 20px;
-  box-shadow: 0 6px 24px rgba(40, 60, 100, 0.04);
+  box-shadow: var(--shadow-sm);
 }
 .valuation-card h2 {
   font-size: 20px;
@@ -71,10 +71,11 @@
 .valuation-page textarea {
   width: 100%;
   box-sizing: border-box;
-  border: 1px solid var(--border-subtle);
-  border-radius: 10px;
-  padding: 11px 12px;
-  background: var(--bg-secondary);
+  min-height: var(--tap);
+  border: 1px solid var(--system-gray3);
+  border-radius: var(--radius-md);
+  padding: 9px 12px;
+  background: var(--bg-primary);
   color: var(--text-primary);
   font: inherit;
 }

@@ -29,11 +29,11 @@ describe('Header', () => {
     expect(brand.getAttribute('href')).toBe('/')
   })
 
-  it('主导航含博客与知识图谱', () => {
+  it('主导航含四个内容栏目与目录', () => {
     renderAt('/')
     const nav = screen.getByRole('navigation', { name: '主导航' })
     expect(within(nav).getAllByRole('link').map(a => a.textContent)).toEqual([
-      '首页', '投资', 'AI实验室', '博客', '知识图谱', '自由之路', '关于',
+      '首页', '投资', 'AI实验室', '自由之路', '博客', '全站目录', '关于',
     ])
   })
 
@@ -148,10 +148,10 @@ describe('Header', () => {
   })
 })
 
-it('知识中心点亮桌面与移动导航', () => {
-  renderAt('/knowledge')
-  expect(screen.getByRole('link', { name: '知识图谱' }).getAttribute('aria-current')).toBe('page')
+it.each(['/knowledge', '/explore', '/directory'])('%s 点亮桌面与移动导航中的全站目录', path => {
+  renderAt(path)
+  expect(screen.getByRole('link', { name: '全站目录' }).getAttribute('aria-current')).toBe('page')
   fireEvent.click(screen.getByRole('button', { name: '打开菜单' }))
   const drawer = screen.getByRole('navigation', { name: '移动导航' })
-  expect(within(drawer).getByRole('link', { name: '知识图谱' }).getAttribute('aria-current')).toBe('page')
+  expect(within(drawer).getByRole('link', { name: '全站目录' }).getAttribute('aria-current')).toBe('page')
 })

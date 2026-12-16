@@ -2,16 +2,16 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { isStaticToolPath } from './notesLinks'
-import { INVEST_GROUPS, NAV_ITEMS, SEARCHABLE_PAGES, WORKBENCH_TOOLS, entryLabel, findInvestEntry, findSearchablePage, isNavActive, searchPages, tabFamily, tabLabel, topLevelLinks, type HubGroup, type HubLink } from './siteMap'
+import { INVEST_DESKS, INVEST_GROUPS, NAV_ITEMS, SEARCHABLE_PAGES, WORKBENCH_TOOLS, entryLabel, findInvestEntry, findSearchablePage, isNavActive, searchPages, tabFamily, tabLabel, topLevelLinks, type HubGroup, type HubLink } from './siteMap'
 
 const appSource = readFileSync(resolve(__dirname, '../App.tsx'), 'utf8')
 
 describe('NAV_ITEMS', () => {
-  it('包含博客与知识图谱，顺序固定', () => {
+  it('包含四个内容栏目与目录，顺序固定', () => {
     expect(NAV_ITEMS.map(i => i.label)).toEqual([
-      '首页', '投资', 'AI实验室', '博客', '知识图谱', '自由之路', '关于',
+      '首页', '投资', 'AI实验室', '自由之路', '博客', '全站目录', '关于',
     ])
-    expect(NAV_ITEMS.map(i => i.path)).toEqual(['/', '/invest', '/ai', '/blog', '/knowledge', '/life', '/about'])
+    expect(NAV_ITEMS.map(i => i.path)).toEqual(['/', '/invest', '/ai', '/life', '/blog', '/directory', '/about'])
   })
 })
 
@@ -46,7 +46,7 @@ describe('INVEST_GROUPS', () => {
     const all = allLinks.map(l => l.path).sort()
     expect(all).toEqual([
       '/invest/comprehensive-valuation', '/invest/ai-token-economics', '/invest/fundamental-quant', '/invest/factor-lab', '/candidates', '/candidates?tab=research', '/radar', '/watch', '/dcf', '/first-book', '/future-trends', '/grid-trading', '/train/', '/invest/train-backtests', '/ai/ai-skills', '/invest/etf', '/industry-etf', '/invest/tech-etf-compare', '/notes', '/invest/bond-fund-report', '/invest/national-team', '/industry-landscape', '/invest/my-plan', '/invest/my-rules', '/invest/review', '/investment-plan-2026',
-      '/investment-strategy', '/investment-targets', '/limit-up-analysis', '/daily-analysis',
+      '/invest/my-plan?view=local', '/monitor?tab=market-cycle', '/investment-strategy', '/investment-targets', '/limit-up-analysis', '/daily-analysis',
       '/mainland-investment-targets',
       '/money-freedom', '/monitor', '/invest/macro-posture', '/invest/market-radar', '/invest/polymarket', '/invest/narrative', '/invest/strategy', '/invest/macro-masters', '/pulse', '/research-notes', '/earnings',
       '/sector-rotation', '/trading-philosophy', '/valuation', '/invest/index-valuation', '/invest/index-valuation?tab=bogle', '/market-mood', '/ths-mood', '/jixing',
@@ -67,7 +67,7 @@ describe('INVEST_GROUPS', () => {
     }
   })
 
-  it('中线题材紧跟在书后面、不编号，六个题材按顺序排列，每张卡都有 14 字以内的短说明', () => {
+  it('中线题材归入公司与产业，六个题材按顺序排列，每张卡都有 14 字以内的短说明', () => {
     const g = INVEST_GROUPS.find(x => x.id === 'midterm')!
     expect(g.step).toBeUndefined()
     expect(g.links.map(l => l.label)).toEqual(['AI 主题', '定制抗癌', '智能驾驶', '智能机器人', '中国半导体突破', '创新药出海'])
@@ -79,35 +79,30 @@ describe('INVEST_GROUPS', () => {
     }
   })
 
-  it('五件主任务按顺序编号 1–5，书在最前面，之后是不编号的研究与检验、实验观察、三方平台、相关，已舍弃垫底', () => {
-    expect(INVEST_GROUPS.map(g => g.id)).toEqual(['rules', 'midterm', 'portfolio', 'today', 'research', 'candidates', 'tools', 'verify', 'lab-observe', 'third-party', 'related', 'archived'])
-    const numbered = INVEST_GROUPS.filter(g => g.step)
-    expect(numbered.map(g => [g.step, g.title])).toEqual([['1', '我的组合'], ['2', '今天做什么'], ['3', '研究一家公司'], ['4', '候选与决策'], ['5', '估值与工具']])
+  it('任务、组和入口各有唯一归属，个人信息和公开持仓分开', () => {
+    expect(INVEST_DESKS.map(d => d.id)).toEqual(['plan', 'market', 'company', 'tools', 'follow', 'funds', 'lab', 'library'])
+    expect(new Set(INVEST_GROUPS.map(g => g.id)).size).toBe(INVEST_GROUPS.length)
+    expect(paths('personal')).toEqual(['/invest/my-plan?view=local', '/money-freedom'])
+    expect(paths('portfolio')).toEqual(['/invest/my-plan', '/invest/my-rules', '/investment-plan-2026'])
     expect(paths('rules')).toEqual(['/first-book'])
-    expect(paths('verify')).toEqual(['/invest/strategy/spec', '/invest/strategy-lab', '/invest/verified', '/invest/factor-lab', '/invest/fundamental-quant', '/invest/bear-market-options', '/invest/cbond-double-low-guide'])
+    expect(INVEST_DESKS.find(d => d.id === 'company')?.groups.map(g => g.id)).toEqual(['research', 'industry', 'midterm'])
   })
 
-  it('我的组合：我的计划是主入口，复盘清单、作者示例与财富自由计算器是次要入口', () => {
-    expect(paths('portfolio')).toEqual(['/invest/my-plan', '/invest/my-rules', '/invest/review', '/investment-plan-2026', '/money-freedom'])
-    const g = groupOf('portfolio')
-    expect(g.links.find(l => l.path === '/invest/my-plan')?.label).toBe('我的计划与持仓')
-    expect(g.links.find(l => l.path === '/investment-plan-2026')?.label).toMatch(/2026 投资计划.*作者示例/)
-    expect(g.links.filter(l => l.minor).map(l => l.path)).toEqual(['/invest/review', '/investment-plan-2026', '/money-freedom'])
-  })
-
-  it('今天做什么：综合策略打头，观察盘、宏观攻守、市场雷达、宏观温度、预测市场、全球行情、宏观大师都是它的页签（「该攻还是该守」只在这一组页签里回答）', () => {
-    expect(tabsOf('/invest/strategy')).toEqual(['/invest/strategy', '/watch', '/invest/macro-posture', '/invest/market-radar', '/monitor', '/invest/polymarket', '/pulse', '/invest/macro-masters'])
+  it('现行规则、市场观察与回测验证分开', () => {
+    expect(tabsOf('/invest/strategy')).toEqual(['/invest/strategy', '/invest/strategy/spec', '/invest/macro-posture', '/invest/market-radar'])
+    expect(paths('verify')).toEqual(['/invest/strategy-lab', '/invest/verified', '/invest/factor-lab', '/invest/fundamental-quant', '/lab/portfolio-rebalance'])
+    expect(paths('today')).toContain('/watch')
+    expect(paths('third-party')).toContain('/daily-analysis')
     expect(tabsOf('/invest/train-backtests')).toEqual(['/train/', '/invest/train-backtests'])
-    expect(top('today')).toEqual(['/invest/strategy', '/train/', '/daily-analysis', '/sector-rotation', '/limit-up-analysis'])
-    expect(groupOf('today').links.filter(l => l.minor).map(l => l.path)).toEqual(['/daily-analysis', '/sector-rotation', '/limit-up-analysis'])
-    // 回答攻守的页面不再散在别组
-    for (const p of ['/invest/macro-posture', '/invest/market-radar', '/invest/macro-masters', '/watch']) expect(findInvestEntry(p)?.group.id, p).toBe('today')
   })
 
-  it('研究一家公司从公司库查起，不放带具体买卖建议的观察池', () => {
-    expect(paths('research')).toEqual(['/research-notes', '/industry-landscape', '/future-trends', '/invest/narrative', '/invest/ai-token-economics', '/invest/us-data', '/invest/national-team'])
-    expect(groupOf('research').links.filter(l => l.minor)).toHaveLength(0)
-    expect(groupOf('research').links.find(l => l.path === '/future-trends')!.label).toBe('主题研究')
+  it('估值、交易、选品、外部观点各自归类', () => {
+    expect(topLevelLinks(groupOf('tools')).map(entryLabel)).toEqual(['公司估值'])
+    expect(tabsOf('/valuation')).toEqual(['/dcf', '/invest/comprehensive-valuation', '/valuation'])
+    expect(tabsOf('/notes')).toEqual(['/invest/etf', '/industry-etf', '/invest/tech-etf-compare', '/notes'])
+    expect(paths('execution')).toContain('/grid-trading')
+    expect(paths('index')).toContain('/jixing')
+    expect(paths('related')).toContain('/invest/blogger-views')
   })
 
   it('候选与决策：候选池一个入口，研究筛出、机会雷达、财报日历作页签', () => {
@@ -117,18 +112,7 @@ describe('INVEST_GROUPS', () => {
     expect(tabLabel(groupOf('candidates').links.find(l => l.path === '/earnings')!)).toBe('财报日历')
   })
 
-  it('估值与工具：DCF / 估值工作台 / 综合估值是模式页签，指数全景是指数估值的页签，ETF 五页合成一个选品页', () => {
-    expect(top('tools')).toEqual(['/dcf', '/invest/index-valuation', '/invest/etf', '/grid-trading', '/invest/blogger-views'])
-    expect(tabsOf('/valuation')).toEqual(['/dcf', '/valuation', '/invest/comprehensive-valuation'])
-    expect(tabsOf('/index-panorama/')).toEqual(['/invest/index-valuation', '/invest/index-valuation?tab=bogle', '/index-panorama/'])
-    expect(tabsOf('/notes')).toEqual(['/invest/etf', '/industry-etf', '/invest/tech-etf-compare', '/notes', '/invest/bond-fund-report'])
-    expect(topLevelLinks(groupOf('tools')).map(entryLabel)).toEqual(['公司估值', '指数估值', 'ETF 选品', '网格交易', '博主观点整理'])
-    expect(INVEST_GROUPS.find(g => g.id === 'third-party')!.links.map(l => [l.path, l.label])).toEqual([['/market-mood', '开盘啦'], ['/ths-mood', '同花顺'], ['/jixing', '今天几星']])
-    const related = INVEST_GROUPS.find(g => g.id === 'related')!
-    expect(related.links.map(l => [l.path, l.label])).toEqual([['/ai/ai-skills', 'AI 投研 Skills']])
-  })
-
-  it('页签只挂在同组的组长下，组长自己不是页签；五件主任务的主卡片不超过 15 张', () => {
+  it('页签只挂在同组的组长下，组长自己不是页签；每组最多六个入口', () => {
     for (const g of INVEST_GROUPS) {
       for (const l of g.links.filter(x => x.tabOf)) {
         const head = g.links.find(x => x.path === l.tabOf)
@@ -136,12 +120,11 @@ describe('INVEST_GROUPS', () => {
         expect(head!.tabOf, l.tabOf).toBeUndefined()
       }
     }
-    const mainCards = INVEST_GROUPS.filter(g => g.step).flatMap(g => topLevelLinks(g).filter(l => !l.minor))
-    expect(mainCards.length).toBeLessThanOrEqual(15)
+    for (const g of INVEST_GROUPS) expect(g.links.length, g.id).toBeLessThanOrEqual(6)
   })
 
   it('栏目页上的每个入口都有 14 字以内的短说明，组长的组短说明也一样', () => {
-    for (const g of INVEST_GROUPS.filter(g => ['rules', 'portfolio', 'today', 'research', 'candidates', 'verify', 'tools'].includes(g.id))) {
+    for (const g of INVEST_GROUPS) {
       for (const l of g.links) {
         expect(l.short, l.path).toBeTruthy()
         expect(l.short!.length, `${l.path}: ${l.short}`).toBeLessThanOrEqual(14)

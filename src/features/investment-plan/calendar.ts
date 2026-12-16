@@ -19,7 +19,7 @@ export function planPageUrl(
   baseUrl: string = typeof import.meta !== 'undefined' ? (import.meta.env.BASE_URL ?? '/') : '/',
   siteOrigin: string = SITE_ORIGIN,
 ): string {
-  return publicPageUrl(locationOrigin, baseUrl, siteOrigin, 'invest/my-plan')
+  return publicPageUrl(locationOrigin, baseUrl, siteOrigin, 'invest/my-plan') + '?view=local'
 }
 
 /** 导出 .ics：丢弃 mode（不在 ics 带比例）；无金额/答案/标的 */

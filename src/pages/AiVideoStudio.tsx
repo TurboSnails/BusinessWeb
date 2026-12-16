@@ -93,7 +93,7 @@ export default function AiVideoStudio(): JSX.Element {
     <Page className="hub-page opc-page avs-page">
       <Link className="opc-back" to="/life"><ArrowLeft size={16} aria-hidden="true" />自由之路</Link>
       <header className="page-head opc-hero">
-        <h1>AI 视频工作室</h1>
+        <h1 data-scene="studio">AI 视频工作室</h1>
         <p>从一篇文档到一部完整视频：自动导演、分镜、画面、配音、配乐、混音、字幕、渲染与质检。本地优先，商业旗舰做补充，模型都能替换。适用于财经研究、技术教学、知识解说、音乐 MV 与短剧，是一人公司里「AI 创意」和「投资内容」两条线共用的生产工具。</p>
         <Note>
           <p>这是一份工程设计方案（{AVS_VERSION}，资料核查 {AVS_CHECKED}），还没有在任何设备上安装、跑性能测试或生成样片。先做 M1、M2，不用等更贵的电脑到位。</p>

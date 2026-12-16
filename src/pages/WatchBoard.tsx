@@ -55,7 +55,7 @@ function MacroBlock({ snap, error, tick, onRetry }: {
   const { values, stage, score, entered } = stageFromSnapshot(snap)
   return (
     <section className={`watch-block watch-macro is-${stage?.tone ?? 'gray'}`} aria-label="风险预算阶段">
-      <BlockHead title="风险预算阶段" note={`美国六项风险信号 · 快照 ${snap.generatedAt}`} to="/monitor" link="宏观温度" />
+      <BlockHead title="风险预算阶段" note={`美国六项风险信号 · 快照 ${snap.generatedAt.slice(0, 10)}`} to="/monitor" link="宏观温度" />
       <p className="watch-stage__scope">管主动额度和备用金，不改配置目标权重。美股总仓位看上面的结论。</p>
       <div className="watch-stage">
         <strong className="watch-stage__name">{stage?.name ?? '信号待补全'}</strong>
@@ -281,7 +281,7 @@ export default function WatchBoard(): JSX.Element {
   return (
     <Page className="watch-page">
       <PageTitle>观察盘</PageTitle>
-      <PageToolbar note={`一页看完宏观、全球和 A 股。看环境，不据此下单。美股仓位看综合策略，主动额度看风险预算阶段。${updatedAt ? ` 行情更新于 ${updatedAt}` : ''}`}>
+      <PageToolbar note={`先核对风险预算和信号完整度，再看全球市场与 A 股情绪。仓位规则见综合策略。${updatedAt ? ` 行情更新于 ${updatedAt}` : ''}`}>
         <button type="button" className="tool-btn tool-btn--primary" disabled={busy} onClick={() => setTick(n => n + 1)}>
           <RefreshCw size={15} aria-hidden="true" className={busy ? 'animate-spin' : undefined} />{busy ? '正在更新…' : '刷新'}
         </button>
@@ -289,8 +289,8 @@ export default function WatchBoard(): JSX.Element {
       <VerdictBar hideStage />
       <div className="watch-grid">
         <MacroBlock snap={macro} error={macroError} tick={tick} onRetry={retryMacro} />
-        <MarketsBlock groups={groups} loading={quotesLoading} />
         <RiskBudgetBlock macro={macro} />
+        <MarketsBlock groups={groups} loading={quotesLoading} />
         <AShareBlock
           data={daily[0]}
           loading={dailyLoading}

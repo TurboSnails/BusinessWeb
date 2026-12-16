@@ -33,10 +33,10 @@ describe('About 页面：站点介绍', () => {
     expect(screen.getByRole('link', { name: latest.title }).getAttribute('href')).toBe(latest.href)
   })
 
-  it('介绍里列出三个栏目，并链接到对应页面', () => {
+  it('介绍里列出四个栏目，并链接到对应页面', () => {
     mockFetchOnce(() => new Promise(() => {}))
     render(<MemoryRouter><About /></MemoryRouter>)
-    const hrefs = ['/invest', '/ai', '/life']
+    const hrefs = ['/invest', '/ai', '/life', '/blog']
     for (const h of hrefs) {
       expect(screen.getAllByRole('link').some(a => a.getAttribute('href') === h), h).toBe(true)
     }

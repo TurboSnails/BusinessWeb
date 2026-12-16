@@ -52,9 +52,9 @@ export default function BlogIndex({ entries = publishedPosts(), cloudApi = blogC
       : auth.ownerDevice && <div className="blog-owner"><Link to="/blog/write#unlock" className="blog-owner__unlock"><Lock size={14} aria-hidden="true" /> 解锁编辑</Link></div>}
 
     {posts.length === 0 && loading ? <p className="blog-loading" role="status">文章加载中…</p> : posts.length === 0 ? <section className="ss-card ss-empty" aria-label="博客文章">
-      <h2>新的文章还在写。</h2>
-      <p>在下一篇发布前，可以先读书，或看看正在实践的 AI 项目。</p>
-      <div className="ss-hero__acts"><Link to="/first-book" className="ss-btn ss-btn--primary">读我的书 <ArrowRight size={16} aria-hidden="true" /></Link><Link to="/ai" className="ss-btn ss-btn--ghost">看看 AI 实验室</Link></div>
+      <h2>{cloudError ? '暂时无法加载在线文章' : '还没有公开文章'}</h2>
+      <p>可以先读《正念投资》，看看正在做的 AI 项目，或翻一翻我的一人公司笔记。</p>
+      <div className="ss-hero__acts"><Link to="/first-book" className="ss-btn ss-btn--primary">读我的书 <ArrowRight size={16} aria-hidden="true" /></Link><Link to="/ai" className="ss-btn ss-btn--ghost">看看 AI 实验室</Link><Link to="/life/one-person-company" className="ss-btn ss-btn--ghost">一人公司笔记</Link></div>
     </section> : <>
       <div className="ss-filter">
         <div role="group" aria-label="按栏目筛选">
@@ -87,6 +87,6 @@ export default function BlogIndex({ entries = publishedPosts(), cloudApi = blogC
       </section>}
     </>}
 
-    <Link to="/first-book" className="ss-strip"><BookOpen size={18} aria-hidden="true" /><span className="ss-strip__label">继续阅读</span><b>一套慢下来也能向前的投资方法</b><span className="ss-strip__go">走进《正念投资》 →</span></Link>
+    {posts.length > 0 && <Link to="/first-book" className="ss-strip"><BookOpen size={18} aria-hidden="true" /><span className="ss-strip__label">继续阅读</span><b>一套慢下来也能向前的投资方法</b><span className="ss-strip__go">走进《正念投资》 →</span></Link>}
   </Page>
 }

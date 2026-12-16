@@ -1,3 +1,5 @@
+import { INVEST_GROUPS } from '../data/siteMap'
+import { isStaticToolPath } from '../data/notesLinks'
 import { describe, expect, it } from 'vitest'
 import { MACRO_MASTER_NAMES, resolveSeo } from './seo'
 import type { BlogEntry } from '../features/blog/catalog'
@@ -58,3 +60,13 @@ describe('blog route SEO', () => {
   })
 })
 
+
+it('全部投资入口都有有效页面标题，静态工具使用各自的 HTML 标题', () => {
+  const paths = [...INVEST_GROUPS.flatMap(g => g.links.map(l => l.path)), '/invest/start']
+  for (const path of paths.filter(p => !isStaticToolPath(p))) {
+    const meta = resolveSeo(path.split('?')[0])
+    expect(meta.known, path).toBe(true)
+    expect(meta.title, path).not.toContain('页面不存在')
+  }
+  expect(resolveSeo('/invest/mid-term/missing').known).toBe(false)
+})

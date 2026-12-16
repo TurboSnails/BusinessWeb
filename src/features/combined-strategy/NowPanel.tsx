@@ -1,3 +1,4 @@
+import InputDates from './InputDates'
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { useEquityCapInput } from '../macro-posture/composite/useEquityCapInput'
@@ -47,7 +48,7 @@ export default function NowPanel({
       data-tier={tier ?? 'none'}
     >
       <div className="cs-hero__top">
-        <h2 id="cs-now-title" className="cs-hero__eyebrow">现在怎么做</h2>
+        <h2 id="cs-now-title" className="cs-hero__eyebrow">作者策略 · 当前规则</h2>
         <span className="cs-hero__chips">
           <span className="cs-chip cs-chip--tier" data-testid="cs-now-tier">
             {tierLabel(tier)}{share ? ` · ${share}` : ''}
@@ -56,6 +57,9 @@ export default function NowPanel({
         </span>
       </div>
 
+      <div id="cs-input-dates" className="cs-input-dates">
+        <InputDates current={current} />
+      </div>
       <ol className="cs-now__plan" data-testid="cs-now-plan">
         <li data-testid="cs-now-plan-us">
           <strong>美股：</strong>按宏观攻守的档位放股票：现在{tierLabel(tier)}{share ? `，股票占 ${share}` : ''}。不另设上限，月底定档后下个月调到位。
@@ -67,7 +71,7 @@ export default function NowPanel({
           <strong>卫星：</strong>合计不超过 {SATELLITE_MAX_PCT}%，可以不放。前推还没判的，不投钱。
         </li>
         <li data-testid="cs-now-plan-owner">
-          <strong>你自己的持仓：</strong>按这个标准{ownerFails ? '不过线' : '要另看'}{gfc ? `，2008 那样的危机里可能跌 ${Math.abs(gfc.mdd).toFixed(0)}%` : ''}。
+          <strong>旧组合快照（{owner.pricesAsOf}）</strong>按这个标准{ownerFails ? '不过线' : '要另看'}{gfc ? `，2008 那样的危机里可能跌 ${Math.abs(gfc.mdd).toFixed(0)}%` : ''}。
           {' '}<Link to="/invest/my-plan#ip-owner-objective-title">看评估</Link>
         </li>
       </ol>

@@ -34,8 +34,8 @@ export function OwnerValuationSection({ linkFor, today: todayProp }: { linkFor?:
   const view = useMemo(() => {
     if (state.status !== 'done') return null
     const { file } = state
-    // 加密资产没有市盈率，不进这张表
-    const lines = OWNER_LINES.filter(l => !('kind' in l && l.kind === 'crypto'))
+    // 白银和加密资产没有市盈率，不进这张表
+    const lines = OWNER_LINES.filter(l => !l.kind)
     const rows = buildValuationRows(lines, file)
     const trailing = compositePe(lines, file, 'trailingEps')
     const forward = compositePe(lines, file, 'forwardEps')
@@ -84,7 +84,7 @@ export function OwnerValuationSection({ linkFor, today: todayProp }: { linkFor?:
     <section className="ip-owner-valuation" aria-labelledby="ip-owner-valuation-title">
       {title}
       <p data-testid="ip-valuation-summary">
-        按现价市值算，股票部分的综合市盈率 <strong>{times(trailing.all)}</strong>
+        股票部分按现价市值计算，白银不计入。综合市盈率 <strong>{times(trailing.all)}</strong>
         {spx ? <>，标普 500 是 {times(spx.trailing)}，{premiumText(premiumVs(trailing.all, spx.trailing))}</> : null}；
         远期市盈率 <strong>{times(forward.all)}</strong>
         {spx ? <>，标普 500 是 {times(spx.forward)}，{premiumText(premiumVs(forward.all, spx.forward))}</> : null}。

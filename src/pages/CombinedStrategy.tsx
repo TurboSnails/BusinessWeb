@@ -9,7 +9,7 @@ import '../styles/combined-strategy.css'
 import '../styles/market-radar.css'
 
 export const COMBINED_STRATEGY_LEAD =
-  '先说现在怎么做，再说凭什么、证据有多硬、什么时候会变，最后是我的看法。仓位只按宏观攻守的档位定；其余细节收在最下面。'
+  '作者按宏观攻守确定仓位档位。研究中或仅通过检验的方案，尚未纳入现行规则。'
 
 export const COMBINED_STRATEGY_FOOTER =
   '规则先验设定并公开回测；验证期只作报告、不参与挑选。读数来自公开数据源。描述风险状态与仓位档位，不构成买卖建议。'
@@ -37,16 +37,16 @@ export default function CombinedStrategy(): JSX.Element {
   return (
     <Page className="cs-page">
       <header className="page-head cs-head">
-        <h1>综合策略</h1>
+        <h1 className="visually-hidden">综合策略</h1>
         <LeadText className="cs-head__lead" data-testid="cs-head-lead">
           {COMBINED_STRATEGY_LEAD}
         </LeadText>
-        <TrioNav />
-        <SpecEntry />
       </header>
 
       <StrategyView state={state} onRetry={retry} />
 
+      <SpecEntry />
+      <TrioNav />
       <footer className="cs-footer" role="note">
         <p>
           {state.status === 'ready' ? `规则版本 ${state.data.ruleVersion}` : '规则版本 fusion-v1'}

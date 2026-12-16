@@ -63,9 +63,12 @@ export const fakeOwnerModule = async () => {
   const { createEmptyPlan } = await import('../types')
   return {
     ownerPlanDocument: () => ({ ...createEmptyPlan('2026-11-25T21:00:00.000Z', 'owner-fake'), research: FAKE_OWNER_ROWS.map(r => ({ ...r })) }),
-    ownerThemeCaps: () => ({ 科技: 5000, 加密: 2000 }),
     ownerTiers: () => ({}),
-    OWNER_THEME_CAP_BPS: 2000,
+    CHINA_RESERVE: { label: '中概股', tier: 2, target: 0, budgetUsd: 0 },
+    OWNER_SLOTS: [], CHINA_OPTIONS: [], OBSERVATION_ROOM: [], OWNER_CUTOFF: DAY0,
+    OWNER_CASH_USD: '1000.00', OWNER_TIER_LABEL: {},
+    OWNER_START: DAY0,
+    OWNER_CAPITAL_USD: 17400,
     OWNER_LINES: FAKE_OWNER_LINES,
   }
 }

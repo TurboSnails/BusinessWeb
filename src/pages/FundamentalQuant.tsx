@@ -43,7 +43,7 @@ export default function FundamentalQuant(): JSX.Element {
     <Page className="fq-page">
       <header className="fq-header">
         <div>
-          <h1>基本面量化</h1>
+          <h1 className="visually-hidden">基本面量化</h1>
           <p className="fq-lead">用事先写定的规则给全 A 股打分，并公开每条规则的历史证据。</p>
         </div>
         <aside className="fq-status" aria-label="数据与使用说明">

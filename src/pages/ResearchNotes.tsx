@@ -586,7 +586,10 @@ export default function ResearchNotes(): JSX.Element {
     <Page className="rn-page">
       <PageTitle>公司研究</PageTitle>
       <PageTabs<TabId> label="公司研究栏目" value={activeTab} onChange={setActiveTab}
-        items={tabs.map(t => ({ id: t.id, label: t.label, icon: <t.icon size={14} /> }))} />
+        items={tabs.map(t => ({
+          id: t.id, label: t.label, icon: <t.icon size={14} />,
+          group: t.id === 'watch' || t.id === 'notes' ? '笔记与存档' : '研究',
+        }))} />
       {activeTab === 'lookup' && (
         <Suspense fallback={<div className="rn-hint" role="status">正在加载个股查询…</div>}>
           <StockLookup />
@@ -607,11 +610,11 @@ export default function ResearchNotes(): JSX.Element {
           <details className="rn-info-bar__note">
             <summary className="rn-info-bar__note-sum summary-plain">
               <Info size={15} aria-hidden="true" />
-              <span>数据说明</span>
+              <span>评级沿用原研究，行情日期仅代表价格更新</span>
               <span className="rn-fold-hint">展开说明</span>
               <ChevronDown size={14} className="rn-chev" aria-hidden="true" />
             </summary>
-            <p>行情已更新到上述日期；评级与一句话结论来自原研究，模型待逐家复核。具体公司行情日期见公司详情。我的候选池可进估值、DCF、网格；财报前瞻列未来六周公司库财报日与这次要验证的事。</p>
+            <p>打开公司详情，分别核对财报、行情和研究日期。模型假设需逐家复核。我的候选池可进估值、DCF、网格；财报前瞻列未来六周公司库财报日与这次要验证的事。</p>
           </details>
         </div>
       )}
@@ -629,7 +632,7 @@ export default function ResearchNotes(): JSX.Element {
         {/* ── 配置笔记：投资框架 + 家庭组合 ── */}
         {activeTab === 'notes' && (
           <div>
-            {hint(<>资产配置相关的 Notion 笔记，和 <Link to="/investment-plan-2026" className="rn-link">投资计划</Link> 配合阅读。</>)}
+            {hint(<>资产配置相关的 Notion 笔记，可对照<Link to="/investment-plan-2026" className="rn-link">作者计划示例</Link>阅读。个人预算请在<Link to="/invest/my-plan?view=local" className="rn-link">本机计划</Link>记录。</>)}
             <Segmented label="配置笔记" value={notesView} onChange={v => updateParams({ n: v === 'framework' ? null : v })}
               items={[...NOTE_VIEWS]} />
           </div>

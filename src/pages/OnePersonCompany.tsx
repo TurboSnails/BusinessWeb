@@ -49,7 +49,7 @@ export default function OnePersonCompany(): JSX.Element {
     <Page className="hub-page opc-page">
       <Link className="opc-back" to="/life"><ArrowLeft size={16} aria-hidden="true" />自由之路</Link>
       <header className="page-head opc-hero">
-        <h1>我的一人公司</h1>
+        <h1 data-scene="journey">我的一人公司</h1>
         <p>建立一家低固定成本、多项目探索、由 AI 驱动的个人商业公司。上班是为了有一天不上班；真到了那一天，时间要去哪儿？我不想等攒够钱才想——不辞职，每周挤出 8–10 小时，花 24 周学三样东西，把自己会的事慢慢变成品牌、产品和一点点收入。</p>
         <Note>
           <p>现在是第 {OPC_WEEKS_DONE + 1} 周，一个客户都还没有。战略 {STRATEGY_VERSION}（2026-12-13）写的是打算，不是成绩；走到哪、卡在哪，我会回来照实改。</p>

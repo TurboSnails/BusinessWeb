@@ -104,7 +104,7 @@ export default function VerifiedStrategies(): JSX.Element {
   return (
     <Page className="cs-page ss-page lab-page vf-page">
       <header className="page-head cs-head">
-        <h1>通过检验</h1>
+        <h1 className="visually-hidden">通过检验</h1>
         <LeadText className="cs-head__lead" data-testid="verified-lead">
           {VERIFIED_LEAD}{' '}
           <Link to="/invest/strategy-lab" data-testid="verified-lead-library">三篮怎么分，看研究库总览</Link>

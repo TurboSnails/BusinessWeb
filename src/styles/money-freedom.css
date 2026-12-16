@@ -1,4 +1,4 @@
-.mf-card { padding: clamp(18px, 3vw, 28px); margin: 0 0 18px; border: 1px solid var(--border-subtle); border-radius: 22px; background: rgba(255,255,255,.78); box-shadow: 0 8px 28px rgba(35,48,73,.07); }
+.mf-card { padding: clamp(18px, 3vw, 28px); margin: 0 0 18px; border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); background: var(--bg-card); box-shadow: var(--shadow-sm); }
 .mf-card h2 { margin: 0 0 4px; font-size: 1.15rem; }
 .mf-heading { display: flex; align-items: center; gap: 9px; margin-bottom: 18px; }
 .mf-heading p, .mf-note { margin: 0; color: var(--text-secondary); font-size: .88rem; }
@@ -6,7 +6,7 @@
 .mf-templates { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
 .mf-form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .mf-form label { display: flex; flex-direction: column; gap: 7px; font-size: .85rem; font-weight: 600; }
-.mf-form input { min-height: 40px; padding: 0 12px; border: 1px solid var(--border-subtle); border-radius: 12px; background: var(--bg-card, #fff); color: inherit; font: inherit; }
+.mf-form input { min-height: var(--tap); padding: 0 12px; border: 1px solid var(--system-gray3); border-radius: var(--radius-md); background: var(--bg-primary); color: inherit; font: inherit; }
 .mf-form small { color: var(--text-secondary); font-weight: 400; }
 .mf-total { margin-top: 22px; padding: 18px 20px; border-radius: 16px; background: color-mix(in srgb, var(--system-blue) 7%, transparent); }
 .mf-total small { color: var(--text-secondary); }

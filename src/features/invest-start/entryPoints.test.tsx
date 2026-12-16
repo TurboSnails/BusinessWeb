@@ -1,4 +1,4 @@
-// 入口页的发现入口：只允许白名单内的改动（首页书籍区、投资页页头各一个文字链接；EXTRA_PAGES、SEO、sitemap 各一条）。
+// 入门自测在首页首屏、投资快捷入口和全站搜索中可达。
 import React from 'react'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
@@ -16,15 +16,16 @@ afterEach(() => {
 })
 
 describe('/invest/start 的入口', () => {
-  it('首页书籍区有「不懂投资？从这里开始」', () => {
+  it('首次访问时从首页首屏直达投资入门，书籍区不再重复', () => {
     render(<MemoryRouter><Home /></MemoryRouter>)
     const band = screen.getByRole('region', { name: '《正念投资》' })
-    expect(within(band).getByRole('link', { name: /不懂投资？从这里开始/ }).getAttribute('href')).toBe('/invest/start')
+    expect(screen.getByRole('link', { name: '投资入门' }).getAttribute('href')).toBe('/invest/start')
+    expect(within(band).getAllByRole('link').every(a => a.getAttribute('href') !== '/invest/start')).toBe(true)
   })
 
-  it('投资页版框有「第一次来？从这里开始 →」', () => {
+  it('投资快捷入口有入门自测', () => {
     render(<MemoryRouter><InvestHub /></MemoryRouter>)
-    expect(screen.getByRole('link', { name: '第一次来？从这里开始' }).getAttribute('href')).toBe('/invest/start')
+    expect(screen.getByRole('link', { name: '入门自测' }).getAttribute('href')).toBe('/invest/start')
   })
 
   it('进 ⌘K 搜索（开始 / 新手 / 入门 / 定投都能找到），但不进 INVEST_GROUPS 与导航', () => {
