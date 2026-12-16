@@ -1,6 +1,6 @@
 # L-150 结果：A 股「盈利下行」择时（PPI 方向 × 沪深 300 盈利同比）
 
-日期：2026-12-16。预注册 `SPEC.md`（冻结提交 5bfc3d726）。主实现 `run.py` → `results.json`；独立第二实现 `replicate.py`（只用标准库，不读主实现）→ `replicate-results.json`，核对结果见第 6 节。
+日期：2026-12-16。预注册 `SPEC.md`（冻结提交 4807a15b5，作者时间 2026-12-16 14:41，早于任何收益计算；本地原哈希 5bfc3d726，推送前 rebase 改写，SPEC / fetch.py / inputs.json 内容不变）。主实现 `run.py` → `results.json`；独立第二实现 `replicate.py`（只用标准库，不读主实现）→ `replicate-results.json`，核对结果见第 6 节。
 
 ## 一句话结论
 

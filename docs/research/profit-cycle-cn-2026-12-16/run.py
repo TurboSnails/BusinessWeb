@@ -1,6 +1,6 @@
 """L-150 主实现：A 股「盈利下行」择时（C1）+ 探索网格 → 同目录 results.json（确定性）。
 
-口径见 SPEC.md（预注册冻结 5bfc3d726）；记账引擎照 L-082 run.py。
+口径见 SPEC.md（预注册冻结 4807a15b5）；记账引擎照 L-082 run.py。
 用法（仓库根目录）：research-py/.venv/bin/python -I docs/research/profit-cycle-cn-2026-12-16/run.py
 """
 import hashlib
@@ -350,7 +350,7 @@ def clean(o):
 
 
 if __name__ == "__main__":
-    out = {"spec": "SPEC.md（冻结 5bfc3d726）", "inputs_sha256": INPUT_SHA}
+    out = {"spec": "SPEC.md（冻结 4807a15b5）", "inputs_sha256": INPUT_SHA}
     C1 = evaluate(sig_c1)
     names = list(HOLM_OTHERS) + ["L-150 C1"]
     adj = holm(list(HOLM_OTHERS.values()) + [C1["R3_placebo"]["p_raw"]])
