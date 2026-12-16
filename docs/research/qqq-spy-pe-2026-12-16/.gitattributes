@@ -1,0 +1,2 @@
+# 按原字节存 CSV：SHA256SUMS 校验的是带 CRLF 的原文件
+*.csv -text
