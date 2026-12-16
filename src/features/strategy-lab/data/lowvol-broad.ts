@@ -16,7 +16,7 @@ export const LB = raw as unknown as {
   exStrong: { cut: string[]; days: number; rows: Record<string, LbRow> }
   years: Record<string, Record<string, number>>
   diagnostics: { baseAvgExposure: number; corrLvTiming: number; lvCash: { ann: number; dd: number }; baseVsLvCash: LbCmp }
-  current: { asOf: string; bull: boolean; positions: Record<string, number> }
+  current: { asOf: string; bull: boolean; lvWeight: number; positions: Record<string, number> }
   screen: Record<string, LbScreen>
   qualified: string[]
 }
@@ -24,7 +24,7 @@ export const LB = raw as unknown as {
 export const LB_NAMES: Record<string, string> = {
   hold: '持有四宽基', timing: '规则④', lv: '单持 512890', lvHold: '512890 与四宽基持有各半',
   base: '原方案：512890 与规则④各半', w33: '红利 1/3', w67: '红利 2/3', yearly: '每年恢复各半',
-  band: '偏离 10 点才恢复', cash15: '空仓资金年化 1.5%', idleLv: '空仓改持 512890',
+  yearCash: '每年恢复各半＋空仓计息', band: '偏离 10 点才恢复', cash15: '空仓资金年化 1.5%', idleLv: '空仓改持 512890',
 }
 export const LB_VARIANTS = ['w33', 'w67', 'yearly', 'band', 'cash15', 'idleLv'] as const
 
@@ -61,11 +61,11 @@ export const LOWVOL_CANDIDATE: ObjCandidate = {
 /** 剔除红利强势期后，原方案对规则④的年化差（负数表示落后） */
 export const LB_EX_STRONG_VS_TIMING = LB.exStrong.rows.base.vs.timing
 
-/** 数据末日四只宽基规则④的持仓：全部空仓时组合是一半红利低波一半现金 */
+/** 数据末日四只宽基规则④的持仓：按原方案净值计算漂移后的权重 */
 export function currentText(): string {
   const pos = Object.entries(LB.current.positions)
   const held = pos.filter(([, p]) => p > 0).map(([c]) => c)
-  const state = held.length === 0 ? '四只宽基的规则④全部空仓，组合此刻是一半 512890、一半现金'
+  const state = held.length === 0 ? `四只宽基的规则④全部空仓，2020 年起的原方案持有 512890 占 ${(LB.current.lvWeight * 100).toFixed(2)}%，现金占 ${((1 - LB.current.lvWeight) * 100).toFixed(2)}%`
     : held.length === pos.length ? '四只宽基的规则④全部持仓'
     : `规则④持有 ${held.join('、')}，其余空仓`
   return `截至 ${LB.current.asOf}，${state}。`

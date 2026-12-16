@@ -30,6 +30,7 @@ VARIANTS = {
     'yearly': dict(w=.5, rebal='yearly', idle='cash'),
     'band': dict(w=.5, rebal='band', idle='cash'),
     'cash15': dict(w=.5, rebal=None, idle='cash15'),
+    'yearCash': dict(w=.5, rebal='yearly', idle='cash15'),
     'idleLv': dict(w=.5, rebal=None, idle='lv'),
 }
 REFS = ('hold', 'timing', 'lv', 'lvHold')
@@ -230,8 +231,14 @@ def main():
     navs, expo = paths[.001]
     keep = ~((navs['base'].index >= STRONG[0]) & (navs['base'].index <= STRONG[1]))
     chained = {k: (1 + s.pct_change().fillna(0)[keep]).cumprod() for k, s in navs.items()}
+    # 剔除的日收益对应 (前收盘, 当日收盘]，年化分母也要扣除这段日历时间。
+    idx = navs['base'].index
+    removed = idx[~keep][-1] - idx[idx < STRONG[0]][-1]
+    for path in chained.values():
+        path.index = path.index.where(path.index < STRONG[0], path.index - removed)
+        assert path.index.is_monotonic_increasing and path.index.is_unique
     ex_rows, _ = table(chained, [*REFS, 'base'])
-    out['exStrong'] = dict(cut=list(STRONG), days=int(keep.sum()), rows=ex_rows)
+    out['exStrong'] = dict(cut=list(STRONG), calendarDays=(chained['base'].index[-1] - idx[0]).days, days=int(keep.sum()), rows=ex_rows)
 
     # 逐年收益（2020 年起的路径，普通成本）。
     years = {}
@@ -259,6 +266,7 @@ def main():
     )
     last = timing_pos.iloc[-1]
     out['current'] = dict(asOf=str(f.index[-1].date()), bull=bool(BULL.get(str(f.index[-1].date()))),
+                          lvWeight=round(float(.5 * navs['lv'].iloc[-1] / navs['base'].iloc[-1]), 6),
                           positions={c: int(last[f'p{k}']) for k, c in enumerate(CODES)})
 
     # 按 SPEC 四条筛选。
@@ -274,7 +282,8 @@ def main():
         c4 = ex_rows[k]['vs']['base']['passed']
         screen[k] = dict(vsBase=c1, vsRefs=c2, rolling=c3, exStrong=c4, qualified=c1 and c2 and c3 and c4)
     out['screen'] = screen
-    out['qualified'] = [k for k, v in screen.items() if v['qualified']]
+    out['qualified'] = [k for k, v in screen.items() if k != 'yearCash' and v['qualified']]
+    assert out['qualified'] == ['yearly', 'cash15'], '组合仅适用于这两项单项合格时'
     (HERE / 'results.json').write_text(json.dumps(out, indent=2, ensure_ascii=False, allow_nan=False) + '\n')
     print(json.dumps(dict(reproduce=out['reproduce'], screen=screen, diagnostics=out['diagnostics'],
                           current=out['current']), ensure_ascii=False, indent=1))

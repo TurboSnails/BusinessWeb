@@ -33,6 +33,11 @@
       "rebal": null,
       "idle": "cash15"
     },
+    "yearCash": {
+      "w": 0.5,
+      "rebal": "yearly",
+      "idle": "cash15"
+    },
     "idleLv": {
       "w": 0.5,
       "rebal": null,
@@ -332,6 +337,37 @@
             "base": {
               "dR": 0.517,
               "dD": -0.144,
+              "passed": true
+            }
+          }
+        },
+        "yearCash": {
+          "ann": 10.644,
+          "dd": -12.127,
+          "vs": {
+            "hold": {
+              "dR": 7.775,
+              "dD": -33.856,
+              "passed": true
+            },
+            "timing": {
+              "dR": 1.944,
+              "dD": -7.332,
+              "passed": true
+            },
+            "lv": {
+              "dR": -0.167,
+              "dD": -4.399,
+              "passed": true
+            },
+            "lvHold": {
+              "dR": 3.373,
+              "dD": -8.422,
+              "passed": true
+            },
+            "base": {
+              "dR": 0.859,
+              "dD": -0.176,
               "passed": true
             }
           }
@@ -660,6 +696,37 @@
             }
           }
         },
+        "yearCash": {
+          "ann": 9.745,
+          "dd": -12.149,
+          "vs": {
+            "hold": {
+              "dR": 11.795,
+              "dD": -33.118,
+              "passed": true
+            },
+            "timing": {
+              "dR": 3.398,
+              "dD": -7.092,
+              "passed": true
+            },
+            "lv": {
+              "dR": -1.653,
+              "dD": -4.376,
+              "passed": false
+            },
+            "lvHold": {
+              "dR": 4.036,
+              "dD": -7.28,
+              "passed": true
+            },
+            "base": {
+              "dR": 0.73,
+              "dD": -0.221,
+              "passed": true
+            }
+          }
+        },
         "idleLv": {
           "ann": 12.64,
           "dd": -16.569,
@@ -980,6 +1047,37 @@
             "base": {
               "dR": 0.569,
               "dD": -0.147,
+              "passed": true
+            }
+          }
+        },
+        "yearCash": {
+          "ann": 10.289,
+          "dd": -12.125,
+          "vs": {
+            "hold": {
+              "dR": 14.406,
+              "dD": -31.449,
+              "passed": true
+            },
+            "timing": {
+              "dR": 0.453,
+              "dD": -7.099,
+              "passed": true
+            },
+            "lv": {
+              "dR": 1.047,
+              "dD": -2.035,
+              "passed": true
+            },
+            "lvHold": {
+              "dR": 6.891,
+              "dD": -3.665,
+              "passed": true
+            },
+            "base": {
+              "dR": 0.749,
+              "dD": -0.11,
               "passed": true
             }
           }
@@ -1308,6 +1406,37 @@
             }
           }
         },
+        "yearCash": {
+          "ann": 9.839,
+          "dd": -12.152,
+          "vs": {
+            "hold": {
+              "dR": 8.212,
+              "dD": -24.829,
+              "passed": true
+            },
+            "timing": {
+              "dR": 2.718,
+              "dD": -7.102,
+              "passed": true
+            },
+            "lv": {
+              "dR": -1.443,
+              "dD": -2.007,
+              "passed": false
+            },
+            "lvHold": {
+              "dR": 3.069,
+              "dD": -4.437,
+              "passed": true
+            },
+            "base": {
+              "dR": 0.58,
+              "dD": -0.176,
+              "passed": true
+            }
+          }
+        },
         "idleLv": {
           "ann": 13.234,
           "dd": -16.485,
@@ -1627,6 +1756,37 @@
             },
             "base": {
               "dR": 0.535,
+              "dD": -0.134,
+              "passed": true
+            }
+          }
+        },
+        "yearCash": {
+          "ann": 10.84,
+          "dd": -12.131,
+          "vs": {
+            "hold": {
+              "dR": 3.815,
+              "dD": -25.341,
+              "passed": true
+            },
+            "timing": {
+              "dR": 1.317,
+              "dD": -6.138,
+              "passed": true
+            },
+            "lv": {
+              "dR": -0.0,
+              "dD": -2.029,
+              "passed": true
+            },
+            "lvHold": {
+              "dR": 1.876,
+              "dD": -5.653,
+              "passed": true
+            },
+            "base": {
+              "dR": 0.655,
               "dD": -0.134,
               "passed": true
             }
@@ -1956,6 +2116,37 @@
             }
           }
         },
+        "yearCash": {
+          "ann": 8.032,
+          "dd": -6.796,
+          "vs": {
+            "hold": {
+              "dR": 1.348,
+              "dD": -30.729,
+              "passed": true
+            },
+            "timing": {
+              "dR": 0.066,
+              "dD": -11.301,
+              "passed": true
+            },
+            "lv": {
+              "dR": 1.258,
+              "dD": -7.364,
+              "passed": true
+            },
+            "lvHold": {
+              "dR": 1.303,
+              "dD": -12.098,
+              "passed": true
+            },
+            "base": {
+              "dR": 0.661,
+              "dD": -0.942,
+              "passed": true
+            }
+          }
+        },
         "idleLv": {
           "ann": 12.728,
           "dd": -8.278,
@@ -2276,6 +2467,37 @@
             "base": {
               "dR": 0.493,
               "dD": -0.135,
+              "passed": true
+            }
+          }
+        },
+        "yearCash": {
+          "ann": 10.031,
+          "dd": -12.354,
+          "vs": {
+            "hold": {
+              "dR": 7.163,
+              "dD": -33.629,
+              "passed": true
+            },
+            "timing": {
+              "dR": 2.536,
+              "dD": -8.364,
+              "passed": true
+            },
+            "lv": {
+              "dR": -0.779,
+              "dD": -4.172,
+              "passed": true
+            },
+            "lvHold": {
+              "dR": 2.761,
+              "dD": -8.195,
+              "passed": true
+            },
+            "base": {
+              "dR": 0.804,
+              "dD": -0.174,
               "passed": true
             }
           }
@@ -2604,6 +2826,37 @@
             }
           }
         },
+        "yearCash": {
+          "ann": 9.171,
+          "dd": -12.372,
+          "vs": {
+            "hold": {
+              "dR": 11.221,
+              "dD": -32.895,
+              "passed": true
+            },
+            "timing": {
+              "dR": 3.958,
+              "dD": -8.123,
+              "passed": true
+            },
+            "lv": {
+              "dR": -2.226,
+              "dD": -4.153,
+              "passed": false
+            },
+            "lvHold": {
+              "dR": 3.462,
+              "dD": -7.057,
+              "passed": true
+            },
+            "base": {
+              "dR": 0.651,
+              "dD": -0.199,
+              "passed": true
+            }
+          }
+        },
         "idleLv": {
           "ann": 11.4,
           "dd": -16.946,
@@ -2924,6 +3177,37 @@
             "base": {
               "dR": 0.552,
               "dD": -0.142,
+              "passed": true
+            }
+          }
+        },
+        "yearCash": {
+          "ann": 9.722,
+          "dd": -12.345,
+          "vs": {
+            "hold": {
+              "dR": 13.839,
+              "dD": -31.229,
+              "passed": true
+            },
+            "timing": {
+              "dR": 1.005,
+              "dD": -8.126,
+              "passed": true
+            },
+            "lv": {
+              "dR": 0.48,
+              "dD": -1.814,
+              "passed": true
+            },
+            "lvHold": {
+              "dR": 6.324,
+              "dD": -3.445,
+              "passed": true
+            },
+            "base": {
+              "dR": 0.741,
+              "dD": -0.119,
               "passed": true
             }
           }
@@ -3252,6 +3536,37 @@
             }
           }
         },
+        "yearCash": {
+          "ann": 9.205,
+          "dd": -12.372,
+          "vs": {
+            "hold": {
+              "dR": 7.579,
+              "dD": -24.609,
+              "passed": true
+            },
+            "timing": {
+              "dR": 3.323,
+              "dD": -8.134,
+              "passed": true
+            },
+            "lv": {
+              "dR": -2.077,
+              "dD": -1.787,
+              "passed": false
+            },
+            "lvHold": {
+              "dR": 2.435,
+              "dD": -4.218,
+              "passed": true
+            },
+            "base": {
+              "dR": 0.526,
+              "dD": -0.164,
+              "passed": true
+            }
+          }
+        },
         "idleLv": {
           "ann": 11.872,
           "dd": -16.936,
@@ -3571,6 +3886,37 @@
             },
             "base": {
               "dR": 0.523,
+              "dD": -0.132,
+              "passed": true
+            }
+          }
+        },
+        "yearCash": {
+          "ann": 10.158,
+          "dd": -12.352,
+          "vs": {
+            "hold": {
+              "dR": 3.132,
+              "dD": -25.12,
+              "passed": true
+            },
+            "timing": {
+              "dR": 1.971,
+              "dD": -6.512,
+              "passed": true
+            },
+            "lv": {
+              "dR": -0.683,
+              "dD": -1.807,
+              "passed": true
+            },
+            "lvHold": {
+              "dR": 1.193,
+              "dD": -5.432,
+              "passed": true
+            },
+            "base": {
+              "dR": 0.629,
               "dD": -0.132,
               "passed": true
             }
@@ -3900,6 +4246,37 @@
             }
           }
         },
+        "yearCash": {
+          "ann": 7.35,
+          "dd": -7.107,
+          "vs": {
+            "hold": {
+              "dR": 0.667,
+              "dD": -30.418,
+              "passed": true
+            },
+            "timing": {
+              "dR": 0.713,
+              "dD": -11.583,
+              "passed": true
+            },
+            "lv": {
+              "dR": 0.577,
+              "dD": -7.052,
+              "passed": true
+            },
+            "lvHold": {
+              "dR": 0.622,
+              "dD": -11.787,
+              "passed": true
+            },
+            "base": {
+              "dR": 0.645,
+              "dD": -0.87,
+              "passed": true
+            }
+          }
+        },
         "idleLv": {
           "ann": 11.223,
           "dd": -8.602,
@@ -3980,6 +4357,13 @@
           "lvHold": 47,
           "base": 47
         },
+        "yearCash": {
+          "hold": 44,
+          "timing": 41,
+          "lv": 25,
+          "lvHold": 47,
+          "base": 47
+        },
         "idleLv": {
           "hold": 46,
           "timing": 44,
@@ -4034,6 +4418,13 @@
           "lvHold": 47,
           "base": 47
         },
+        "yearCash": {
+          "hold": 44,
+          "timing": 42,
+          "lv": 21,
+          "lvHold": 47,
+          "base": 47
+        },
         "idleLv": {
           "hold": 45,
           "timing": 45,
@@ -4049,254 +4440,255 @@
       "2021-02-01",
       "2024-02-29"
     ],
+    "calendarDays": 1395,
     "days": 929,
     "rows": {
       "hold": {
-        "ann": 7.945,
+        "ann": 14.817,
         "dd": -38.027,
         "vs": {
           "timing": {
-            "dR": 0.646,
+            "dR": 1.238,
             "dD": 18.826,
             "passed": false
           },
           "lv": {
-            "dR": 4.098,
+            "dR": 7.756,
             "dD": 21.858,
             "passed": false
           },
           "lvHold": {
-            "dR": 1.933,
+            "dR": 3.689,
             "dD": 23.517,
             "passed": false
           },
           "base": {
-            "dR": 2.402,
+            "dR": 4.576,
             "dD": 24.183,
             "passed": false
           }
         }
       },
       "timing": {
-        "ann": 7.3,
+        "ann": 13.579,
         "dd": -19.201,
         "vs": {
           "hold": {
-            "dR": -0.646,
+            "dR": -1.238,
             "dD": -18.826,
-            "passed": true
+            "passed": false
           },
           "lv": {
-            "dR": 3.452,
+            "dR": 6.518,
             "dD": 3.032,
             "passed": true
           },
           "lvHold": {
-            "dR": 1.288,
+            "dR": 2.451,
             "dD": 4.691,
             "passed": false
           },
           "base": {
-            "dR": 1.757,
+            "dR": 3.338,
             "dD": 5.357,
             "passed": false
           }
         }
       },
       "lv": {
-        "ann": 3.847,
+        "ann": 7.06,
         "dd": -16.169,
         "vs": {
           "hold": {
-            "dR": -4.098,
+            "dR": -7.756,
             "dD": -21.858,
             "passed": false
           },
           "timing": {
-            "dR": -3.452,
+            "dR": -6.518,
             "dD": -3.032,
             "passed": false
           },
           "lvHold": {
-            "dR": -2.165,
+            "dR": -4.067,
             "dD": 1.66,
             "passed": false
           },
           "base": {
-            "dR": -1.696,
+            "dR": -3.18,
             "dD": 2.325,
             "passed": false
           }
         }
       },
       "lvHold": {
-        "ann": 6.012,
+        "ann": 11.127,
         "dd": -14.51,
         "vs": {
           "hold": {
-            "dR": -1.933,
+            "dR": -3.689,
             "dD": -23.517,
             "passed": false
           },
           "timing": {
-            "dR": -1.288,
+            "dR": -2.451,
             "dD": -4.691,
             "passed": false
           },
           "lv": {
-            "dR": 2.165,
+            "dR": 4.067,
             "dD": -1.66,
             "passed": true
           },
           "base": {
-            "dR": 0.469,
+            "dR": 0.887,
             "dD": 0.665,
-            "passed": false
+            "passed": true
           }
         }
       },
       "base": {
-        "ann": 5.543,
+        "ann": 10.24,
         "dd": -13.844,
         "vs": {
           "hold": {
-            "dR": -2.402,
+            "dR": -4.576,
             "dD": -24.183,
             "passed": false
           },
           "timing": {
-            "dR": -1.757,
+            "dR": -3.338,
             "dD": -5.357,
             "passed": false
           },
           "lv": {
-            "dR": 1.696,
+            "dR": 3.18,
             "dD": -2.325,
             "passed": true
           },
           "lvHold": {
-            "dR": -0.469,
+            "dR": -0.887,
             "dD": -0.665,
-            "passed": true
+            "passed": false
           }
         }
       },
       "w33": {
-        "ann": 6.12,
+        "ann": 11.331,
         "dd": -15.561,
         "vs": {
           "hold": {
-            "dR": -1.826,
+            "dR": -3.485,
             "dD": -22.466,
             "passed": false
           },
           "timing": {
-            "dR": -1.18,
+            "dR": -2.247,
             "dD": -3.64,
             "passed": false
           },
           "lv": {
-            "dR": 2.272,
+            "dR": 4.271,
             "dD": -0.608,
             "passed": true
           },
           "lvHold": {
-            "dR": 0.108,
+            "dR": 0.204,
             "dD": 1.051,
             "passed": false
           },
           "base": {
-            "dR": 0.577,
+            "dR": 1.091,
             "dD": 1.717,
             "passed": false
           }
         }
       },
       "w67": {
-        "ann": 4.973,
+        "ann": 9.167,
         "dd": -13.191,
         "vs": {
           "hold": {
-            "dR": -2.972,
+            "dR": -5.65,
             "dD": -24.836,
             "passed": false
           },
           "timing": {
-            "dR": -2.327,
+            "dR": -4.412,
             "dD": -6.01,
             "passed": false
           },
           "lv": {
-            "dR": 1.126,
+            "dR": 2.107,
             "dD": -2.978,
             "passed": true
           },
           "lvHold": {
-            "dR": -1.039,
+            "dR": -1.96,
             "dD": -1.318,
             "passed": false
           },
           "base": {
-            "dR": -0.57,
+            "dR": -1.074,
             "dD": -0.653,
-            "passed": true
+            "passed": false
           }
         }
       },
       "yearly": {
-        "ann": 5.623,
+        "ann": 10.392,
         "dd": -13.971,
         "vs": {
           "hold": {
-            "dR": -2.322,
+            "dR": -4.425,
             "dD": -24.056,
             "passed": false
           },
           "timing": {
-            "dR": -1.676,
+            "dR": -3.187,
             "dD": -5.23,
             "passed": false
           },
           "lv": {
-            "dR": 1.776,
+            "dR": 3.332,
             "dD": -2.198,
             "passed": true
           },
           "lvHold": {
-            "dR": -0.389,
+            "dR": -0.735,
             "dD": -0.539,
-            "passed": true
+            "passed": false
           },
           "base": {
-            "dR": 0.08,
+            "dR": 0.152,
             "dD": 0.126,
-            "passed": false
+            "passed": true
           }
         }
       },
       "band": {
-        "ann": 5.543,
+        "ann": 10.24,
         "dd": -13.844,
         "vs": {
           "hold": {
-            "dR": -2.402,
+            "dR": -4.576,
             "dD": -24.183,
             "passed": false
           },
           "timing": {
-            "dR": -1.757,
+            "dR": -3.338,
             "dD": -5.357,
             "passed": false
           },
           "lv": {
-            "dR": 1.696,
+            "dR": 3.18,
             "dD": -2.325,
             "passed": true
           },
           "lvHold": {
-            "dR": -0.469,
+            "dR": -0.887,
             "dD": -0.665,
-            "passed": true
+            "passed": false
           },
           "base": {
             "dR": 0.0,
@@ -4306,62 +4698,93 @@
         }
       },
       "cash15": {
-        "ann": 5.817,
+        "ann": 10.758,
         "dd": -13.428,
         "vs": {
           "hold": {
-            "dR": -2.128,
+            "dR": -4.059,
             "dD": -24.599,
             "passed": false
           },
           "timing": {
-            "dR": -1.483,
+            "dR": -2.821,
             "dD": -5.773,
             "passed": false
           },
           "lv": {
-            "dR": 1.97,
+            "dR": 3.698,
             "dD": -2.741,
             "passed": true
           },
           "lvHold": {
-            "dR": -0.195,
+            "dR": -0.369,
             "dD": -1.081,
             "passed": true
           },
           "base": {
-            "dR": 0.274,
+            "dR": 0.517,
             "dD": -0.416,
             "passed": true
           }
         }
       },
+      "yearCash": {
+        "ann": 10.899,
+        "dd": -13.51,
+        "vs": {
+          "hold": {
+            "dR": -3.918,
+            "dD": -24.517,
+            "passed": false
+          },
+          "timing": {
+            "dR": -2.68,
+            "dD": -5.691,
+            "passed": false
+          },
+          "lv": {
+            "dR": 3.838,
+            "dD": -2.659,
+            "passed": true
+          },
+          "lvHold": {
+            "dR": -0.229,
+            "dD": -0.999,
+            "passed": true
+          },
+          "base": {
+            "dR": 0.658,
+            "dD": -0.334,
+            "passed": true
+          }
+        }
+      },
       "idleLv": {
-        "ann": 6.54,
+        "ann": 12.13,
         "dd": -17.518,
         "vs": {
           "hold": {
-            "dR": -1.405,
+            "dR": -2.686,
             "dD": -20.509,
             "passed": false
           },
           "timing": {
-            "dR": -0.759,
+            "dR": -1.448,
             "dD": -1.683,
-            "passed": true
+            "passed": false
           },
           "lv": {
-            "dR": 2.693,
+            "dR": 5.07,
             "dD": 1.348,
             "passed": true
           },
           "lvHold": {
-            "dR": 0.529,
+            "dR": 1.003,
             "dD": 3.008,
             "passed": false
           },
           "base": {
-            "dR": 0.997,
+            "dR": 1.89,
             "dD": 3.673,
             "passed": false
           }
@@ -4460,6 +4883,15 @@
       "2025": 11.26,
       "2026": 2.7
     },
+    "yearCash": {
+      "2020": 14.92,
+      "2021": 6.98,
+      "2022": 12.73,
+      "2023": 6.95,
+      "2024": 18.16,
+      "2025": 11.61,
+      "2026": 2.83
+    },
     "idleLv": {
       "2020": 11.81,
       "2021": 12.16,
@@ -4493,6 +4925,7 @@
   "current": {
     "asOf": "2026-11-27",
     "bull": true,
+    "lvWeight": 0.53313,
     "positions": {
       "510300": 0,
       "510500": 0,
@@ -4512,15 +4945,15 @@
       "vsBase": true,
       "vsRefs": true,
       "rolling": false,
-      "exStrong": true,
+      "exStrong": false,
       "qualified": false
     },
     "yearly": {
       "vsBase": true,
       "vsRefs": true,
       "rolling": true,
-      "exStrong": false,
-      "qualified": false
+      "exStrong": true,
+      "qualified": true
     },
     "band": {
       "vsBase": false,
@@ -4536,6 +4969,13 @@
       "exStrong": true,
       "qualified": true
     },
+    "yearCash": {
+      "vsBase": true,
+      "vsRefs": true,
+      "rolling": true,
+      "exStrong": true,
+      "qualified": true
+    },
     "idleLv": {
       "vsBase": false,
       "vsRefs": true,
@@ -4545,6 +4985,7 @@
     }
   },
   "qualified": [
+    "yearly",
     "cash15"
   ]
 }
