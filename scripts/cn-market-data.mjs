@@ -12,6 +12,8 @@ import { writeDatasetFile } from './lib/dataset-specs.mjs'
 
 const OUTPUT = fileURLToPath(new URL('../public/data/cn-market-data.json', import.meta.url))
 const CAPACITY_FILE = fileURLToPath(new URL('../data-raw/cn-capacity-utilization.json', import.meta.url))
+const NBS_LIST = 'https://www.stats.gov.cn/sj/zxfb/'
+const NBS_MAX_PAGES = 40 // 每页约 15 条发布，40 页约两年：落后多个季度时也能一次补齐
 const LEGU_PAGE = 'https://legulegu.com/stockdata/sz50-ttm-lyr'
 const LEGU_API = 'https://legulegu.com/api/stockdata'
 
@@ -52,7 +54,7 @@ const specs = {
   cnPpiChange6: meta('PPI 同比近 6 个月变化', '个百分点', 'https://data.eastmoney.com/cjsj/ppi.html', 'PPI 同比减 6 个月前的 PPI 同比（同月对齐）；正数表示工业品价格在回升', '月频'),
   cnCsi300EpsYoy: meta('沪深300 每股盈利同比', '%', 'https://legulegu.com/stockdata/hs300-ttm-lyr', '沪深300 指数点位 ÷ 滚动市盈率（乐咕乐股）反推过去 12 个月每股盈利，各月最后一个读数与 12 个月前同月相比；成分调整会带来跳动', '月频'),
   cnCsi300Roe: meta('沪深300 净资产收益率（ROE）', '%', 'https://legulegu.com/stockdata/hs300-pb', '市净率 ÷ 滚动市盈率（乐咕乐股）= 过去 12 个月盈利 ÷ 净资产，各月最后一个读数；银行权重大', '月频'),
-  cnCapacityUtil: meta('全国工业产能利用率', '%', 'https://www.stats.gov.cn/sj/', '国家统计局规模以上工业产能利用率，季度，2013 年起；官方接口取不到，按季度发布录入 data-raw/cn-capacity-utilization.json（每行附来源链接，2017 年以前多取自引用国家统计局的汇总表）', '季频'),
+  cnCapacityUtil: meta('全国工业产能利用率', '%', 'https://www.stats.gov.cn/sj/', '国家统计局规模以上工业产能利用率，季度，2013 年起；每次运行从国家统计局「最新发布」列表的标题自动抓取新季度，2026 年三季度及以前的历史取自 data-raw/cn-capacity-utilization.json（每行附来源链接，2017 年以前多取自引用国家统计局的汇总表）', '季频'),
   cnLimitUp: meta('涨停家数', '家', 'https://quote.eastmoney.com/ztb/', '东财涨停池（ZTPool）当日收录家数，逐日积累（东财仅保留近约 1 个月，更早日期无法回补）', '日频'),
   cnLimitDown: meta('跌停家数', '家', 'https://quote.eastmoney.com/ztb/', '东财跌停池（DTPool）当日收录家数，逐日积累', '日频'),
   cnBrokenBoards: meta('炸板家数', '家', 'https://quote.eastmoney.com/ztb/', '东财炸板池（ZBPool）当日收录家数，逐日积累', '日频'),
@@ -378,6 +380,39 @@ async function fetchProfit(legu, now) {
   const peRows = parseLeguRows(pe, 'addTtmPe')
   const pbRows = parseLeguRows(pb, 'addPb')
   return { cnCsi300EpsYoy: record(epsYoySeries(peRows)), cnCsi300Roe: record(roeSeries(peRows, pbRows)) }
+}
+
+const CN_QUARTER = { 一: 1, 二: 2, 三: 3, 四: 4 }
+const quarterEnd = (year, q) => monthEndOf(`${year}-${String(q * 3).padStart(2, '0')}-01`)
+
+/**
+ * 国家统计局「最新发布」列表页 → 产能利用率读数与本页最早的发布日期。
+ * 标题形如「2026年三季度全国规模以上工业产能利用率为73.1%」；列表里同一条会出现几次（有的被截断），取能解析出数值的那次。
+ */
+export function parseNbsCapacityList(html) {
+  const rows = new Map()
+  const re = /(\d{4})年([一二三四])季度全国(?:规模以上)?工业产能利用率为(\d+(?:\.\d+)?)%/g
+  for (const m of String(html).matchAll(re)) rows.set(quarterEnd(Number(m[1]), CN_QUARTER[m[2]]), Number(m[3]))
+  const dates = [...String(html).matchAll(/href="\.\/\d{6}\/t(\d{4})(\d{2})(\d{2})_\d+\.html"/g)].map((m) => `${m[1]}-${m[2]}-${m[3]}`).sort()
+  return { rows: sorted([...rows.entries()]), oldest: dates[0] ?? null }
+}
+
+/**
+ * 产能利用率：冻结历史表 + 国家统计局列表页抓到的新季度（同季度以抓到的为准）。
+ * 从第 1 页往后翻，直到找到「历史之后的下一个季度」或翻到该季度结束之前发布的内容（不可能更早发布）；最多 NBS_MAX_PAGES 页。
+ */
+async function fetchCapacity(read, seedLoader) {
+  const seed = parseCapacity(await seedLoader())
+  const merged = new Map(seed)
+  const nextEnd = () => { const [y, m] = sorted([...merged.entries()]).at(-1)[0].split('-').map(Number); return m === 12 ? quarterEnd(y + 1, 1) : quarterEnd(y, m / 3 + 1) }
+  const want = nextEnd()
+  for (let page = 0; page < NBS_MAX_PAGES; page++) {
+    const { rows, oldest } = parseNbsCapacityList(await read(page ? `${NBS_LIST}index_${page}.html` : NBS_LIST))
+    for (const [d, v] of rows) merged.set(d, v)
+    if (merged.has(want) || !oldest || oldest <= want) break
+    await new Promise((r) => setTimeout(r, 300))
+  }
+  return sorted([...merged.entries()])
 }
 
 async function readCapacity() {
@@ -779,7 +814,7 @@ export async function collectCnMarketData(previous, { read = fetchText, now = ne
     '制造业 PMI': [['cnPmi'], () => fetchPmi(read)],
     'PPI': [['cnPpi', 'cnPpiChange6'], () => fetchPpi(read)],
     '沪深300 盈利与 ROE': [['cnCsi300EpsYoy', 'cnCsi300Roe'], () => fetchProfit(legu, now)],
-    '产能利用率': [['cnCapacityUtil'], async () => ({ cnCapacityUtil: record(parseCapacity(await capacity())) })],
+    '产能利用率': [['cnCapacityUtil'], async () => ({ cnCapacityUtil: record(await fetchCapacity(read, capacity)) })],
     '涨跌停池': [['cnLimitUp', 'cnLimitDown', 'cnBrokenBoards', 'cnSealRate', 'cnMaxBoard'],
       () => fetchPools(read, missingDays(previous, tradingDays, Math.min(backfill, POOL_BACKFILL_MAX), ['cnLimitUp', 'cnLimitDown', 'cnBrokenBoards', 'cnMaxBoard']), poolRoot)],
     '中金所': [['cnIfBasis', 'cnImBasis', 'cnOptionPcr'], () => fetchCffex(read, missingDays(previous, tradingDays, backfill, ['cnIfBasis', 'cnImBasis', 'cnOptionPcr']), before)],

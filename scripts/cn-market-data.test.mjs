@@ -3,7 +3,7 @@ import test from 'node:test'
 import {
   annualizedBasis, collectCnMarketData, marginSeries, parseChinabondTenYear, parseChinamoneyRecords,
   parseCffexDay, parseCnindexRows, parseCsiPerfRows, parseEmLpr, parseEmMonthly, parseHkexNorth, parseKline, parseRzrq, poolDay,
-  spreadSeries, sumAmounts, thirdFriday, volumeRatioFromAmount, changeOver, parseLeguRows, epsYoySeries, roeSeries, parseCapacity,
+  spreadSeries, sumAmounts, thirdFriday, volumeRatioFromAmount, changeOver, parseLeguRows, epsYoySeries, roeSeries, parseCapacity, parseNbsCapacityList,
 } from './cn-market-data.mjs'
 
 const klineBody = (code, entries) => ({ rc: 0, data: { code, klines: entries.map(([d, v]) => `${d},${v}`) } })
@@ -206,6 +206,7 @@ function stubRead(overrides = {}) {
     if (url.includes('getTopicZTPool')) return JSON.stringify(pool(3, [{ lbc: 2 }, { lbc: 5 }, { zttj: { days: 4 } }]))
     if (url.includes('getTopicDTPool')) return JSON.stringify(pool(1, []))
     if (url.includes('getTopicZBPool')) return JSON.stringify(pool(4, []))
+    if (url.includes('stats.gov.cn/sj/zxfb')) return NBS_PAGE0
     if (url.includes('cffex.com.cn')) return CFFEX_CSV
     if (url.includes('hkex.com.hk')) return HKEX_JS
     throw new Error('未知 URL：' + url.slice(0, 80))
@@ -230,6 +231,33 @@ const LEGU = {
 }
 const CAPACITY = { rows: [{ q: '2026Q2', value: 74.2 }, { q: '2026Q3', value: 74.5 }] }
 const PROFIT = { legu: async () => LEGU, capacity: async () => CAPACITY }
+// 国家统计局「最新发布」列表：第 1 页没有新季度、最早一条已早于下一季度末 → 只请求 1 页
+const nbsItem = (date, title) => `<li><a href="./${date.slice(0, 6)}/t${date}_1966084.html" target="_blank">${title}</a></li>`
+const NBS_PAGE0 = `<a href="/sj/zxfb/202302/t20230217_1.html">侧栏</a>${nbsItem('20261215', '11月份经济运行总体平稳')}${nbsItem('20261130', '2026年11月份制造业采购经理指数')}`
+
+test('parseNbsCapacityList 从标题取季度读数，最早日期只看列表条目（不看侧栏）', () => {
+  const html = nbsItem('20261019', '2026年三季度全国规模以上工业产能利用率为73.1%') + nbsItem('20261019', '2026年三季度全国规模以上工业产能利...')
+    + nbsItem('20261016', '2026年9月份能源生产情况') + '<a href="/sj/zxfb/202302/t20230217_1.html">侧栏</a>'
+  assert.deepEqual(parseNbsCapacityList(html), { rows: [['2026-09-30', 73.1]], oldest: '2026-10-16' })
+  assert.deepEqual(parseNbsCapacityList(nbsItem('20260119', '2025年四季度全国规模以上工业产能利用率为74.9%')).rows, [['2025-12-31', 74.9]])
+  assert.deepEqual(parseNbsCapacityList('<html></html>'), { rows: [], oldest: null })
+})
+
+test('产能利用率自动抓取：历史落后时往后翻页补齐，找到下一季度就停', async () => {
+  const urls = []
+  const pages = {
+    [`https://www.stats.gov.cn/sj/zxfb/`]: nbsItem('20261215', '11月份经济运行') + nbsItem('20261120', '10月份能源生产情况'),
+    [`https://www.stats.gov.cn/sj/zxfb/index_1.html`]: nbsItem('20261019', '2026年三季度全国规模以上工业产能利用率为73.1%') + nbsItem('20261010', '9月份 CPI'),
+  }
+  const read = stubRead({ 'stats.gov.cn/sj/zxfb': (url) => { urls.push(url); return pages[url] ?? '' } })
+  const { snapshot, warnings } = await collectCnMarketData({ series: {} }, {
+    read, now: new Date('2026-11-20T12:00:00Z'), backfill: 15, legu: PROFIT.legu,
+    capacity: async () => ({ rows: [{ q: '2026Q1', value: 73.6 }, { q: '2026Q2', value: 73.0 }] }),
+  })
+  assert.deepEqual(warnings, [])
+  assert.deepEqual(urls, ['https://www.stats.gov.cn/sj/zxfb/', 'https://www.stats.gov.cn/sj/zxfb/index_1.html'])
+  assert.deepEqual(snapshot.series.cnCapacityUtil.history, [['2026-03-31', 73.6], ['2026-06-30', 73], ['2026-09-30', 73.1]])
+})
 
 test('盈利周期：changeOver 同月对齐、乐咕盈利同比与 ROE、产能利用率表', () => {
   assert.deepEqual(changeOver([['2026-04-30', 2.5], ['2026-09-30', 5], ['2026-10-31', 5.7]], 6), [['2026-10-31', 3.2]])
