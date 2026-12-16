@@ -1,17 +1,19 @@
 {
  "ths_code": "36:159188",
- "fetched_at": "2026-12-15T20:08:10+08:00",
+ "fetched_at": "2026-12-17T06:42:50+08:00",
  "periods": [
   {
    "start_day": "2026-11-27",
-   "end_day": "2026-12-14",
-   "period_rise": 6.28,
-   "period_change": 0.059,
+   "end_day": "2026-12-16",
+   "period_rise": 5.32,
+   "period_change": 0.05,
    "main_amount_in": 106609,
-   "duration": 12,
-   "has_step_signal": false,
-   "step_signal_count": 0,
-   "step_signal_dates": [],
+   "duration": 14,
+   "has_step_signal": true,
+   "step_signal_count": 1,
+   "step_signal_dates": [
+    "2026-12-16"
+   ],
    "up_down_flag": null
   },
   {
