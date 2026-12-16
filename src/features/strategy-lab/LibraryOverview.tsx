@@ -1,3 +1,4 @@
+import balance from '../../../docs/research/annual-rebalance-2026-12-16/overview.json'
 import React, { useState } from 'react'
 import { BASKET_PLAIN, basketEntries, type Basket, type BasketEntry } from './data/library-baskets'
 import { MARKET_LABEL, SLOT_LABEL, SLOT_ORDER, type Slot } from './data/strategy-ranking'
@@ -50,6 +51,15 @@ function StrategyCard({ entry, onOpen, cn }: { entry: BasketEntry; cn: boolean; 
             <div><dt>年化收益</dt><dd>{pct(obj.cagr)}<small aria-label={`${benchmark} ${pct(obj.hold.cagr)}`}>({pct(obj.hold.cagr)})</small></dd></div>
             <div><dt>最大回撤</dt><dd>{pct(obj.mdd)}<small aria-label={`${benchmark} ${pct(obj.hold.mdd)}`}>({pct(obj.hold.mdd)})</small></dd></div>
           </dl>
+          {rank.id === 'l152' && (
+            <table className="lab-rebalance" aria-label="同一时期再平衡方案对比" data-testid="lab-rebalance">
+              <thead><tr><th scope="col">再平衡</th><th scope="col">年化收益</th><th scope="col">最大回撤</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">每年</th><td>{pct(balance.jan.ann)}</td><td>{pct(balance.jan.dd)}</td></tr>
+                <tr data-testid="lab-l155-semi"><th scope="row">每半年</th><td>{pct(balance.semi.ann)}</td><td>{pct(balance.semi.dd)}</td></tr>
+              </tbody>
+            </table>
+          )}
           <small>{obj.window.map(d => d.slice(0, 7)).join(' 至 ')} · 基准 {benchmark}</small>
         </div>
       ) : <p className="lab-choice__results">暂无同口径年化和回撤</p>}

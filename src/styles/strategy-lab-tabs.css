@@ -311,6 +311,12 @@ summary.lab-fails__summary:focus-visible { outline: 2px solid var(--accent-ink, 
 .lab-choice__results dt, .lab-choice__results small { font-size: .78rem; }
 .lab-choice__results dd { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 4px; margin: 2px 0 0; font-size: 1rem; color: var(--text-primary); font-weight: 650; }
 .lab-choice__results dd small { color: var(--text-secondary); font-size: .75rem; font-weight: 400; white-space: nowrap; }
+.lab-rebalance { width: 100%; margin: 8px 0; border-collapse: collapse; font-size: .82rem; }
+.lab-rebalance th, .lab-rebalance td { text-align: right; padding: 3px 6px; font-weight: 400; }
+.lab-rebalance th:first-child { text-align: left; }
+.lab-rebalance thead { font-size: .76rem; }
+.lab-rebalance tbody tr:last-child { color: var(--text-primary); background: color-mix(in srgb, var(--decision) 9%, transparent); }
+.lab-rebalance tbody tr:last-child > * { font-weight: 650; }
 .lab-choice__results dl[data-wide] dd small { flex-basis: 100%; }
 @container (max-width: 17rem) {
   .lab-choice__results dd small { flex-basis: 100%; }

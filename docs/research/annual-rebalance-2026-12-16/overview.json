@@ -1,0 +1,25 @@
+{
+  "end": "2026-11-27",
+  "jan": {
+    "ann": 10.167628,
+    "dd": -12.352003,
+    "dR": 0.0,
+    "dD": 0.0,
+    "passed": false,
+    "trades": 6,
+    "turnoverPct": 31.1698
+  },
+  "semi": {
+    "ann": 10.508497,
+    "dd": -12.252077,
+    "dR": 0.340869,
+    "dD": -0.099926,
+    "passed": true,
+    "trades": 13,
+    "turnoverPct": 63.4509
+  },
+  "wins": 26,
+  "windows": 47,
+  "through2025": 0.036604,
+  "delayed": 0.055154
+}

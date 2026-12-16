@@ -10,6 +10,13 @@ export interface SiteUpdate {
 // 使用中文描述结果和使用方式，不从 Git 提交、构建或日常数据刷新自动生成。
 export const SITE_UPDATES: readonly SiteUpdate[] = [
   {
+    id: 'lab-rebalance-2026-12-16',
+    date: '2026-12-16',
+    title: '研究中总览新增半年再平衡对比',
+    description: '红利低波＋四宽基择时可直接比较不调仓、年度和半年再平衡。半年方案年化 10.51%，最大回撤 −12.25%，优势主要来自 2026 年，仍待验证。',
+    href: '/invest/strategy-lab',
+  },
+  {
     id: 'lab-correction-2026-12-16',
     date: '2026-12-16',
     title: '修正研究中总览的成交时点与 ETF 复权',

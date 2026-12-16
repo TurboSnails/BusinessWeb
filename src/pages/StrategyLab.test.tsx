@@ -125,6 +125,10 @@ describe('研究中页签', () => {
     }
     expect(screen.getByTestId('lab-bcard-l098').textContent).toContain('优先推荐')
     expect(screen.getByTestId('lab-bcard-l092').textContent).toContain('可疑，不推荐')
+    const comparison = screen.getByTestId('lab-rebalance')
+    expect(comparison.closest('details')).toBeNull()
+    expect(comparison.textContent).toContain('每年10.17%−12.35%')
+    expect(screen.getByTestId('lab-l155-semi').textContent).toBe('每半年10.51%−12.25%')
     const assessment = screen.getByTestId('evaluation-l152')
     fireEvent.click(assessment.querySelector('summary')!)
     expect(assessment.hasAttribute('open')).toBe(true)

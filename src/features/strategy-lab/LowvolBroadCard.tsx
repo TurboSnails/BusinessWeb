@@ -1,4 +1,5 @@
-// 总览首屏：红利低波＋四宽基择时（L-151 → L-152 深入研究）。数字全部读 L-152 results.json。
+// 总览首屏：红利低波＋四宽基择时（L-151 → L-152 深入研究）。L-155 单列再平衡复核。
+import balance from '../../../docs/research/annual-rebalance-2026-12-16/overview.json'
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { TableWrap } from '../../components/ui'
@@ -35,6 +36,13 @@ export default function LowvolBroadCard({ onOpen }: { onOpen(rankId: string): vo
         规则④ {pair(s2020.rows.timing)}。六个预设改动里，「{LB.qualified.map(k => LB_NAMES[k]).join('、')}」四条筛选全过，
         两项合用，年化 {pct(combined.ann)}，较原方案多 {combined.vs.base.dR.toFixed(2)} 个百分点，最大回撤 {pct(combined.dd)}。空仓收益为固定假设。
         但去掉 {LB.exStrong.cut[0].slice(0, 7)}～{LB.exStrong.cut[1].slice(0, 7)} 红利强势期后，原方案对规则④年化少 {Math.abs(LB_EX_STRONG_VS_TIMING.dR).toFixed(2)} 个百分点，被护栏挡住。
+      </p>
+
+      <p className="lab-overview__hint" data-testid="lab-rebalance-details">
+        <strong>半年再平衡 · L-155 待验证</strong>　每年 1 月和 7 月首个交易日收盘恢复各半，四只宽基内部比例随持仓变化。
+        在 {balance.windows} 个滚动三年窗口中，半年方案有 {balance.wins} 个年化跑赢年度方案。空仓不计息，单边成本 0.1%。半年调仓 {balance.semi.trades} 次，较每年 1 月调仓年化多 {balance.semi.dR.toFixed(2)} 个百分点。
+        截至 2025 年底只多 {balance.through2025.toFixed(3)} 个百分点。两种方案都推迟 5 个交易日执行，全期年化差缩至 {balance.delayed.toFixed(3)} 个百分点。
+        原组合的评级和持仓仍按原方案计算。
       </p>
 
       <TableWrap label="红利低波＋四宽基择时的主要对照">
