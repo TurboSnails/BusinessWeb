@@ -9,7 +9,7 @@
 // 日期对齐：asOf = 三只基准最后日期中最早的一个；每只 ETF 截到 asOf，最后一根不是 asOf 的算缺失（不把别的日子的状态记成这一天）。
 // 完整性：已完整的快照冻结不改；最终快照不完整时退出码 3（工作流照常提交，最后一步失败，数据巡检告警）。
 import fs from 'node:fs'
-import { ratioTiming, timingGold } from './strategies.mjs'
+import { ratioTiming, frozenTimingGold as timingGold } from './strategies.mjs'
 import { publish } from './publish.mjs'
 import {
   EM_KLINE_HOSTS, alignBars, archiveCloses, assertContinuous, assertSegmentComplete, commonAsOf, eastmoneyUrl, isComplete, needsProportional,

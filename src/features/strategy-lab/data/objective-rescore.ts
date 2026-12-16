@@ -18,6 +18,7 @@ export interface ObjCandidate {
   dR: number
   dD: number
   status: ObjStatus
+  comparison?: { label: string; cagr: number; mdd: number; dR: number; dD: number; pass: boolean }
   verdict: string
   /** 2008 级别危机里的最深回撤（%）：crisis = 研究单列的 2008 段；window = 含 2008 的整段最深（不浅于 2008 那次）；replay = 按指数回放 */
   worstDd2008?: number
@@ -71,11 +72,8 @@ export const pp = (n: number): string => `${n > 0 ? '+' : n < 0 ? '−' : ''}${M
 /** 回撤百分比（输入为负数，如 −22.26） */
 export const ddPct = (n: number): string => `−${Math.abs(n).toFixed(1)}%`
 
-/** 研究登记号里的编号（「L-023/L-024/L-025」拆成三个） */
-const studyIds = (study: string): string[] => study.split('/').map(s => s.trim())
-
 export function candidatesFor(entryId: string): ObjCandidate[] {
-  return OBJECTIVE.candidates.filter(c => studyIds(c.study).includes(entryId))
+  return OBJECTIVE.candidates.filter(c => c.study === entryId)
 }
 
 export function findCandidate(study: string, key: string): ObjCandidate {

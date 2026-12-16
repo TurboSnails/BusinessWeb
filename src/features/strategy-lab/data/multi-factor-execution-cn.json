@@ -1,0 +1,25 @@
+{
+  "window": [
+    "2006-02-06",
+    "2026-11-27"
+  ],
+  "rows": [
+    {
+      "key": "R4",
+      "cagr": 10.15,
+      "mdd": -30.58
+    },
+    {
+      "key": "C1",
+      "cagr": 11.73,
+      "mdd": -52.43,
+      "beatsCurrent": false
+    },
+    {
+      "key": "C2",
+      "cagr": 13.14,
+      "mdd": -52.99,
+      "beatsCurrent": false
+    }
+  ]
+}

@@ -28,6 +28,7 @@ def verdict_text(v):
 
 
 cands = []
+seen = set()
 for o in scored:
     if o.get('status') is None:
         continue
@@ -46,6 +47,15 @@ for o in scored:
         'status': o['status'],
         'verdict': verdict_text(o.get('original_verdict')),
     }
+    ref = (row['study'], row['key'])
+    if '/' in ref[0] or ref in seen:
+        raise ValueError(f'每个候选必须唯一归属一项研究: {ref}')
+    seen.add(ref)
+    if o.get('pass_inc') is not None:
+        row['comparison'] = {
+            'label': o['incumbent_label'], 'cagr': num(o['incumbent_cagr']), 'mdd': num(o['incumbent_mdd']),
+            'dR': o['dR_inc'], 'dD': o['dD_inc'], 'pass': o['pass_inc'],
+        }
     wc = num(o.get('worst_crisis_mdd'))
     if wc is not None:
         row['worstDd2008'] = round(wc, 2)

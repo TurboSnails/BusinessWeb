@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import { COST, macdCross, timingGold } from './research/etf-strategy-oos/strategies.mjs'
+import { COST, macdCross, frozenTimingGold as timingGold } from './research/etf-strategy-oos/strategies.mjs'
 import {
   BACKFILL_DAYS, LOWVOL_CODE, PARALLEL_START, buildRecord, datesToRecord, dayEntry, parallelStatus, readRecords, recordParallel,
 } from './research/etf-strategy-oos/lowvol-parallel.mjs'

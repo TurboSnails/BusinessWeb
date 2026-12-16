@@ -2,7 +2,7 @@
 // 字母只看「按新目标对一直持有」的复算读数（objective-rescore.json，L-142）：
 //   A 过线且年化不低于持有；B 过线但年化比持有低（最多 1 个百分点）；C 原研究没法按这个标准打分；D 不过线或被护栏挡。
 //   已知有毛病（事后挑池、近期失效、要借钱、原研究不通过又没按新目标建前推）直接 D，不看回测（hardD）；hardD 优先于回测字母。
-// 减号「−」：只加在 A / B 上，表示「回测好，但证据不足」——可靠度复核（L-128）的 DSR < 0.5，且没在没看过的数据上确认过。
+// 减号「−」：只加在 A / B 上，表示「回测好，但证据不足」——反证优先，其次看独立确认与 DSR。
 // 排名表里每行仍手写 tier（字母），测试核对它与这里算出的一致；减号不手写，一律由 evidence 算出。
 import { findCandidate } from './objective-rescore'
 import type { RankEntry, Tier } from './strategy-ranking'
@@ -28,11 +28,12 @@ export function letterOf(r: RankEntry): Tier {
   return b.dR >= 0 ? 'A' : 'B'
 }
 
-/** 是否带减号：A / B 档里，DSR 没到 0.5 且没在没看过的数据上确认过 */
+/** 是否带减号：A / B 档里，先查反证，再看独立确认与 DSR */
 export function hasMinus(r: RankEntry): boolean {
   if (r.tier !== 'A' && r.tier !== 'B') return false
   const e = r.evidence
-  if (!e) return true
+  if (!e || !r.objRef || e.candidate !== `${r.objRef.study}/${r.objRef.key}`) return true
+  if (e.conflict) return true
   if (e.confirmed) return false
   return e.dsr == null || e.dsr < DSR_BAR
 }
@@ -46,7 +47,8 @@ export function gradeLabel(r: RankEntry): string {
 /** 减号后面那句：缺什么、什么时候能补上 */
 export function gapText(r: RankEntry): string | null {
   if (!hasMinus(r)) return null
-  return r.evidence?.gap ?? '缺少证据'
+  if (r.objRef && r.evidence?.candidate !== `${r.objRef.study}/${r.objRef.key}`) return '缺少该候选的同口径证据'
+  return r.evidence?.conflict ?? r.evidence?.gap ?? '缺少证据'
 }
 
 /** 同一部分里谁更靠前：先比字母，同字母不带减号的在前，再按排名表顺序 */

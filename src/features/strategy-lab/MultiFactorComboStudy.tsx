@@ -1,6 +1,7 @@
 import React from 'react'
 import { TableWrap } from '../../components/ui'
 import us from './data/multi-factor-combo-us.json'
+import execution from './data/multi-factor-execution-cn.json'
 import cn from './data/multi-factor-combo-cn.json'
 
 /**
@@ -272,7 +273,18 @@ export function MultiFactorComboCnStudy(): JSX.Element {
         {d.window[0]} 至 {d.window[1]}，按日计算，空仓现金按 3 个月 Shibor。本季度 A 股确认名额已用完，按规则只算探索。
       </p>
 
-      <h4 className="ss-h3">主要数字（{d.window[0]} 至 {d.window[1]}）</h4>
+      <h4 className="ss-h3">执行对照（{execution.window.join(' 至 ')}）</h4>
+      <p className="ss-p">指数只有收盘价。死叉确认后推迟到下一交易日收盘卖出，每日调仓计入资产涨跌导致的权重漂移。实际 ETF 计划使用次日开盘价。</p>
+      <TableWrap label="A 股执行对照">
+        <table className="cs-table" data-testid="cn-execution">
+          <thead><tr><th>写法</th><th>年化</th><th>最大回撤</th><th>对规则④</th></tr></thead>
+          <tbody>{execution.rows.map(r => <tr key={r.key}>
+            <th>{COL_LABEL[r.key]}</th><td>{pct(r.cagr)}</td><td>{pct(r.mdd)}</td>
+            <td>{r.beatsCurrent == null ? '对照' : r.beatsCurrent ? '过线' : '不过线'}</td>
+          </tr>)}</tbody>
+        </table>
+      </TableWrap>
+      <h4 className="ss-h3">预注册原口径（死叉当日收盘卖，仅对目标权重变化计费）</h4>
       <MainTable d={d} id={id} benchName="持有沪深 300" />
       <p className="ss-p">④ 只用沪深 300 近似，实际还看多只宽基 ETF；这里只为和组合同口径比较。</p>
 

@@ -1,7 +1,7 @@
 // R1（创业板50÷红利低波）与择时+KD10 补充检验，按 docs/TODO-投资工具优化.md「补充检验」事先写定的标准。历史统计，不构成投资建议。
 // 先运行 fetch-r1.mjs 取数。输出：docs/research/etf-timing-r1-kd10.md（表格部分）与 data-raw/etf-timing-research/r1-kd10.json。
 import fs from 'node:fs'
-import { ratioTiming, timingGold, kd10, windowStats } from './strategies.mjs'
+import { ratioTiming, frozenTimingGold as timingGold, kd10, windowStats } from './strategies.mjs'
 
 const dir = (process.env.R1_DIR || process.env.HOME + '/.businessweb-etf-oos/r1') + '/'
 const load = (c) => JSON.parse(fs.readFileSync(dir + c + '.json', 'utf8'))

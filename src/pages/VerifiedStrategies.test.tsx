@@ -201,8 +201,8 @@ describe('通过检验页', () => {
     vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new Error('offline'))))
     expect(VERIFIED.map(v => `${v.id}:${v.obj.tier}:${v.obj.status}`)).toEqual([
       'hk-dividend:A:pass',
-      'calendar-cn:A:pass',
       'refill:A:pass',
+      'calendar-cn:A:pass',
       'three-market:A:pass',
       'style:C:none',
       'etf-rotation:D:pass',
@@ -213,8 +213,8 @@ describe('通过检验页', () => {
     // 档位与理由来自综合排名，不在本页另判
     for (const v of VERIFIED) expect(v.obj.tier).toBe(RANKING.find(r => r.id === v.rank)!.tier)
     // 同字母里不带减号的在前：谷底回补、三地四票是 A−（回测好、证据不足），归到「证据待补」
-    expect(VERIFIED.map(v => gradeLabel(v.obj.rank)).slice(0, 4)).toEqual(['A', 'A', 'A−', 'A−'])
-    expect(VERIFIED.filter(v => v.obj.group === 'watch').map(v => v.id)).toEqual(['refill', 'three-market', 'style'])
+    expect(VERIFIED.map(v => gradeLabel(v.obj.rank)).slice(0, 4)).toEqual(['A', 'A−', 'A−', 'A−'])
+    expect(VERIFIED.filter(v => v.obj.group === 'watch').map(v => v.id)).toEqual(['refill', 'calendar-cn', 'three-market', 'style'])
     expect(DEFAULT_TAB).toBe('hk-dividend')
     renderAt('/invest/verified')
     expect(screen.getByTestId('verified-panel-hk-dividend')).toBeTruthy()
@@ -230,16 +230,16 @@ describe('通过检验页', () => {
     expect(lead.textContent).toContain('2008')
     expect(screen.getByTestId('verified-objective-discipline').textContent).toContain('这个结论不改')
     const groups = within(screen.getByTestId('verified-objective-groups')).getAllByRole('listitem')
-    expect(groups.map(g => g.textContent?.split('：')[0])).toEqual(['按新目标仍值得看（2 项）', '证据待补，等前推（3 项）', '按新目标不建议照做（4 项）'])
+    expect(groups.map(g => g.textContent?.split('：')[0])).toEqual(['按新目标仍值得看（1 项）', '证据待补，等前推（4 项）', '按新目标不建议照做（4 项）'])
     fireEvent.click(within(groups[2]).getByRole('button', { name: 'A 股 ETF 动量轮动' }))
     expect(screen.getByTestId('verified-panel-etf-rotation')).toBeTruthy()
   })
 
-  it('导语先讲按现在的标准怎么看：2 项仍值得看、3 项证据待补、4 项不建议照做（按档位和减号数出来），并链接回研究库总览', () => {
+  it('导语先讲按现在的标准怎么看：1 项仍值得看、4 项证据待补、4 项不建议照做（按档位和减号数出来），并链接回研究库总览', () => {
     vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new Error('offline'))))
     const n = (g: string): number => VERIFIED.filter(v => v.obj.group === g).length
-    expect([n('keep'), n('watch'), n('skip')]).toEqual([2, 3, 4])
-    expect(VERIFIED_LEAD).toContain(`这 ${VERIFIED.length} 项当初按各自的门槛通过了检验。按现在的标准，2 项仍值得看、3 项证据待补、4 项不建议照做。`)
+    expect([n('keep'), n('watch'), n('skip')]).toEqual([1, 4, 4])
+    expect(VERIFIED_LEAD).toContain(`这 ${VERIFIED.length} 项当初按各自的门槛通过了检验。按现在的标准，1 项仍值得看、4 项证据待补、4 项不建议照做。`)
     renderAt('/invest/verified')
     const link = within(screen.getByTestId('verified-lead')).getByTestId('verified-lead-library')
     expect(link.getAttribute('href')).toBe('/invest/strategy-lab')

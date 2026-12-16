@@ -230,3 +230,14 @@ summary.lab-fails__summary:focus-visible { outline: 2px solid var(--accent-ink, 
 .lab-qqq-parts { margin: 0; padding: 0; list-style: none; }
 .lab-qqq-parts > li { margin: 0 0 18px; }
 .lab-qqq-parts .lab-th-sub { margin-left: 8px; }
+
+.lab-bcard { display: flex; flex-direction: column; }
+.lab-bcard .lab-rcard__btn { height: auto; flex: 1; }
+.lab-evaluation, .lab-candidates { font-size: .82rem; line-height: 1.6; overflow-wrap: anywhere; }
+.lab-evaluation { padding: 8px 12px; color: var(--text-secondary); }
+.lab-evaluation summary, .lab-candidates summary { cursor: pointer; color: var(--accent-ink); font-weight: 600; }
+.lab-evaluation dl, .lab-evaluation p { margin: 8px 0 0; }
+.lab-evaluation dl > div { display: grid; grid-template-columns: 5em 1fr; padding: 5px 0; border-top: 1px solid var(--cs-line); }
+.lab-evaluation dt { font-weight: 600; }
+.lab-evaluation dd { margin: 0; font-variant-numeric: tabular-nums; }
+.lab-candidates > span { display: block; margin-top: 6px; }

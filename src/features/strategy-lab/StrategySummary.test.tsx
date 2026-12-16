@@ -8,6 +8,23 @@ import { LAB_STUDIES } from '../../pages/StrategyLab'
 import { NOT_SERIOUS, NOTABLE_PASSES, OBJECTIVE, entryObjective, findCandidate, pp } from './data/objective-rescore'
 
 const renderIt = () => render(<MemoryRouter><StrategySummary /></MemoryRouter>)
+it('按同一写法比较第二对照，未知不算失败，清除后复原', () => {
+  renderIt()
+  const select = screen.getByTestId('sm-comparison')
+  const filter = (value: string) => fireEvent.change(select, { target: { value } })
+  filter('holdOnly')
+  expect(document.getElementById('sm-L-080')?.textContent).toContain('对现行v2.2(B)')
+  expect(document.getElementById('sm-L-098')).toBeNull()
+  filter('unknown')
+  expect(document.getElementById('sm-L-098')?.textContent).toContain('缺少第二对照')
+  expect(document.getElementById('sm-L-080')).toBeNull()
+  filter('both')
+  expect(document.getElementById('sm-L-078')).toBeTruthy()
+  expect(document.getElementById('sm-L-080')).toBeNull()
+  filter('all')
+  expect(document.getElementById('sm-L-025')).toBeTruthy()
+})
+
 const renderDetail = () => {
   const r = renderIt()
   fireEvent.click(screen.getByTestId('sm-view-detail'))

@@ -1,5 +1,5 @@
 // 作者「我用的规则」第④条（2026-12-07 作者：「我的策略里面加一个 A 股 ETF『择时 + 只认金叉』」）：
-// 4 只宽基 ETF 按影子运行同一套规则（沪深 300ETF ÷ 红利 ETF 高于 20 日线为牛；牛市 MACD 金叉次日开盘买，熊市不开新仓；死叉当日收盘卖）的当前状态。
+// 4 只宽基 ETF 按可执行口径（沪深 300ETF ÷ 红利 ETF 高于 20 日线为牛；牛市 MACD 金叉次日开盘买，熊市不开新仓；死叉次日开盘卖）的当前状态。
 // 由 shadow.mjs 在取完基准后调用，日线取法（腾讯 / 东财、按分红比例复权）与影子运行完全相同；
 // 不进冻结名单（universe.json）、不写存档快照，只写 public/data/etf-timing-broad.json，每次覆盖。历史统计，不构成投资建议。
 import { timingGold } from './strategies.mjs'
@@ -36,7 +36,7 @@ export async function writeBroad({ asOf, bull, hsBull, have, fetchBars }) {
   const generatedAt = new Date().toISOString()
   writeDatasetFile(BROAD_OUT, {
     asOf, generatedAt, hs300Bull: hsBull,
-    rule: '沪深 300ETF ÷ 红利 ETF 高于 20 日均线为牛；牛市 MACD(12/26/9) 金叉次日开盘买，熊市不开新仓；死叉当日收盘卖。与影子运行同一规则、同一取数。',
+    rule: '沪深 300ETF ÷ 红利 ETF 高于 20 日均线为牛；牛市 MACD(12/26/9) 金叉次日开盘买，熊市不开新仓；死叉次日开盘卖。与冻结影子实验取数相同，卖出推迟到次日开盘。',
     sources: [{ id: 'etf-strategy-oos', url: 'scripts/research/etf-strategy-oos/broad.mjs' }],
     items, missing,
   })

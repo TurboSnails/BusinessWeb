@@ -4,7 +4,7 @@ import { macdCloseSignals, windowBounds } from './macd-signals'
 export type PlanKey = 'cyb' | 'hs' | 'macd'
 export type PlanBar = { date: string; open: number; high: number; low: number; close: number }
 export type PlanSignal = { date: string; side: 'buy' | 'sell'; price: number; signalDate: string; reason: string; ret?: number; forced?: boolean }
-export type PlanResult = { key: PlanKey; name: string; signals: PlanSignal[]; pendingBuy?: { signalDate: string; reason: string }; holding: boolean }
+export type PlanResult = { key: PlanKey; name: string; signals: PlanSignal[]; pendingBuy?: { signalDate: string; reason: string }; pendingSell?: { signalDate: string; reason: string }; holding: boolean }
 type BullPoint = { date: string; bull: boolean | null }
 
 export const PLAN_NAMES: Record<PlanKey, string> = { cyb: '创业板择时', hs: '沪深300择时', macd: '纯MACD' }
@@ -19,6 +19,7 @@ export function hsPlan(bars: PlanBar[], h1: BullPoint[]): PlanResult {
   return {
     key: 'hs', name: PLAN_NAMES.hs, holding: result.holding,
     signals: result.signals.map(signal => ({ ...signal, reason: signal.side === 'buy' ? '金叉' : '死叉' })),
+    ...(result.pendingSell ? { pendingSell: { ...result.pendingSell, reason: '死叉' } } : {}),
     ...(result.pendingBuy ? { pendingBuy: { signalDate: result.pendingBuy.signalDate, reason: '金叉' } } : {}),
   }
 }
@@ -28,6 +29,7 @@ export function macdPlan(bars: PlanBar[]): PlanResult {
   return {
     key: 'macd', name: PLAN_NAMES.macd, holding: result.holding,
     signals: result.signals.map(signal => ({ ...signal, reason: signal.side === 'buy' ? '金叉' : '死叉' })),
+    ...(result.pendingSell ? { pendingSell: { ...result.pendingSell, reason: '死叉' } } : {}),
     ...(result.pendingBuy ? { pendingBuy: { signalDate: result.pendingBuy.signalDate, reason: '金叉' } } : {}),
   }
 }
@@ -70,7 +72,7 @@ export function backtestPlan(
     while (k < signals.length && signals[k].date < bar.date) k++
     for (; k < signals.length && signals[k].date === bar.date; k++) {
       const signal = signals[k]
-      if (signal.side === 'buy' && !q) { q = cash / (signal.price * (1 + f)); entryCash = cash; cash = 0 }
+      if (signal.side === 'buy' && !q) { q = cash * (1 - f) / signal.price; entryCash = cash; cash = 0 }
       else if (signal.side === 'sell' && q) { cash = q * signal.price * (1 - f); q = 0; if (!signal.forced) rets.push(cash / entryCash - 1) }
     }
     const value = cash + q * bar.close
@@ -81,7 +83,7 @@ export function backtestPlan(
   const wins = rets.filter(ret => ret > 0), losses = rets.filter(ret => ret <= 0)
   const mean = (values: number[]) => values.length ? values.reduce((a, b) => a + b, 0) / values.length : undefined
   const avgWin = mean(wins), avgLoss = mean(losses)
-  const hold = start + 1 <= end ? bars[end].close * (1 - f) / (bars[start + 1].open * (1 + f)) - 1 : undefined
+  const hold = start + 1 <= end ? bars[end].close * (1 - f) ** 2 / bars[start + 1].open - 1 : undefined
   return {
     first: bars[start].date, last: bars[end].date, sessions: end - start + 1, years,
     total: cash - 1, cagr, mdd, calmar: cagr !== undefined && mdd < 0 ? cagr / -mdd : undefined,

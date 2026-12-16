@@ -268,7 +268,7 @@ export default function EtfTimingLab({ now }: { now?: Date } = {}): JSX.Element 
       <header className="et-intro">
         <p className="et-tag">实验 · 观察中</p>
         <h2>择时＋只认金叉</h2>
-        <p>「沪深300÷红利」比值在 20 日均线上方时，MACD 金叉次日进场；在下方时不开新仓；持有中出现死叉当日收盘离场。目标是<strong>降低回撤</strong>，正在按事先写定的标准逐步检验。</p>
+        <p>「沪深300÷红利」比值在 20 日均线上方时，MACD 金叉次日进场；在下方时不开新仓；本页冻结实验按死叉当日收盘离场。规则④的宽基执行版在死叉确认后次日开盘离场。目标是<strong>降低回撤</strong>，正在按事先写定的标准逐步检验。</p>
       </header>
       <Callout tone="danger" title="观察中，未验证，不是买卖指令">历史统计不代表未来；页面只记录规则的机械状态，供事后检验。不构成投资建议。</Callout>
       <nav className="et-toc" aria-label="本页目录">

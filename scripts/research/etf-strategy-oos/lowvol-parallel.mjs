@@ -5,7 +5,7 @@
 // 汇总：public/data/etf-timing.json 新增的 lowvolParallel 字段（publish.mjs 写入；原有字段不变）。
 // 口径见 docs/research/etf-timing-lowvol-2026-11-29/SPEC.md 与 CLARIFY-1.md 第 21–27 条。历史统计，不构成投资建议。
 import fs from 'node:fs'
-import { timingGold, COST } from './strategies.mjs'
+import { frozenTimingGold as timingGold, COST } from './strategies.mjs'
 
 export const LOWVOL_CODE = '512890'
 export const PARALLEL_START = '2026-12-01'

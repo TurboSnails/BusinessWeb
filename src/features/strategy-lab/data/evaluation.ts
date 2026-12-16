@@ -1,0 +1,45 @@
+import { gapText } from './grade'
+import { OBJECTIVE, pp, type ObjCandidate } from './objective-rescore'
+import type { BasketEntry } from './library-baskets'
+
+export function comparisonText(c: ObjCandidate): string {
+  const b = c.comparison
+  if (!b) return '缺少第二对照，无法判断替换价值'
+  return `对${b.label}，年化 ${pp(b.dR)}、回撤 ${pp(b.dD)} 个百分点，${b.pass ? '过线' : '不过线'}`
+}
+
+const passed = OBJECTIVE.candidates.filter(c => c.status === 'pass')
+export const comparisons = {
+  both: passed.filter(c => c.comparison?.pass === true).length,
+  holdOnly: passed.filter(c => c.comparison?.pass === false).length,
+  unknown: passed.filter(c => !c.comparison).length,
+}
+
+const executionNotes: Record<string, string> = {
+  l004: 'ETF 次日开盘成交，指数代理用次日收盘，见 L-147 执行对照',
+  l098: '3110 对盈富的实盘价格含基金自身摩擦，换境内产品需另算跟踪差异',
+  l093: '每月轮换 20 只，停牌需顺延，资金规模和最低佣金会影响净收益',
+  l078: '管理期货指数与可交易 ETF 有差异，需同时复核费用和替代产品',
+  sellmay: '核对半年调仓时点、ETF 费用和闲置现金利率',
+  l117: '每月冻结四票，缺数据时沿用上月权重，缺月不计入验证期',
+  v22: '按月末正式档执行，盘中读数不视为已成交',
+}
+
+export function evaluation({ rank, obj }: BasketEntry) {
+  const gap = gapText(rank)
+  const evidence = rank.evidence
+  const decision = rank.hardD || (obj && obj.status !== 'pass') ? '未通过筛选'
+    : !obj ? '缺少可比回测'
+    : obj.comparison?.pass === false ? '未胜过第二对照'
+    : gap ? '等待证据'
+    : !obj.comparison ? '替换价值待核实'
+    : '两项历史比较过线，需复核执行条件'
+  const metrics = [
+    ['收益', obj ? `年化 ${obj.cagr}% 对 ${obj.hold.cagr}%（${pp(obj.dR)} 个百分点）` : '无同口径年化'],
+    ['风险', obj ? `最大回撤 ${obj.mdd}% 对 ${obj.hold.mdd}%（${pp(obj.dD)} 个百分点）` : '无同口径最大回撤'],
+    ['增量价值', obj ? comparisonText(obj) : '无法比较'],
+    ['可靠性', rank.hardD ?? gap ?? evidence?.confirmed ?? (evidence?.dsr != null ? `DSR 近似 ${evidence.dsr}，${rank.status}` : rank.status)],
+    ['可执行性', `${rank.exec} · ${executionNotes[rank.id] ?? rank.use}`],
+  ]
+  return { decision, metrics }
+}

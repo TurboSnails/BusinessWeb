@@ -113,10 +113,10 @@ describe('研究中页签', () => {
     expect(screen.queryByTestId('lab-cards')).toBeNull()
   })
 
-  it('总览：开头一段人话，四个篮子按档位和减号分（A/B 可以用、A−/B− 证据还不够、C 在验证、D 不用了），卡片小字读复算数据', () => {
+  it('总览：开头一段人话，四个篮子按档位和减号分（A/B 历史证据较足、A−/B− 证据还不够、C 在验证、D 不用了），卡片小字读复算数据', () => {
     renderPage()
     const intro = screen.getByTestId('lab-intro').textContent ?? ''
-    for (const kw of ['每一项研究', '可以用', '在验证', '不用了', '年化最多少 1 个百分点', '2008']) expect(intro, kw).toContain(kw)
+    for (const kw of ['每一项研究', '历史证据较足', '在验证', '不用了', '年化最多少 1 个百分点', '2008']) expect(intro, kw).toContain(kw)
     const ids = (b: string): string[] => within(screen.getByTestId(`lab-basket-${b}`)).getAllByRole('button').map(x => x.dataset.testid!.replace('lab-bcard-', ''))
     const tierIds = (tiers: string[], minus?: boolean): string[] =>
       RANKING.filter(r => tiers.includes(r.tier) && (minus == null || hasMinus(r) === minus)).sort((a, b) => gradeRank(a) - gradeRank(b)).map(r => r.id)
@@ -126,9 +126,15 @@ describe('研究中页签', () => {
     expect(ids('drop')).toEqual(tierIds(['D']))
     // 基准不进篮子；每一项都在且只在一个篮子里
     expect([...ids('use'), ...ids('weak'), ...ids('verify'), ...ids('drop')].sort()).toEqual(RANKING.filter(r => r.tier !== 'base').map(r => r.id).sort())
-    // 今天的内容：港股高股息、可转债双低、五月卖出在「可以用」；谷底回补 A−、v2.2 B− 在「证据还不够」，并写出缺什么
-    expect(ids('use')).toEqual(['l098', 'l093', 'sellmay'])
-    expect(ids('weak')).toEqual(['l078', 'l117', 'l141', 'l039', 'cny', 'v22'])
+    // 今天的内容：港股高股息在「历史证据较足」；谷底回补 A−、v2.2 B− 在「证据还不够」，并写出缺什么
+    expect(ids('use')).toEqual(['l098'])
+    const assessment = screen.getByTestId('evaluation-l093')
+    expect([...assessment.querySelectorAll('dt')].map(e => e.textContent)).toEqual(['收益', '风险', '增量价值', '可靠性', '可执行性'])
+    expect(assessment.textContent).toContain('8.42')
+    expect(screen.getByTestId('evaluation-sellmay').textContent).toContain('4/10')
+    expect(screen.getByTestId('evaluation-l098').textContent).toContain('0.667')
+    expect(screen.getByTestId('evaluation-l098').textContent).toContain('替换价值待核实')
+    expect(ids('weak')).toEqual(['l093', 'l078', 'sellmay', 'l117', 'l141', 'l039', 'cny', 'v22'])
     expect(screen.getByTestId('lab-bcard-grade-l078').textContent).toBe('A−')
     expect(screen.getByTestId('lab-bcard-gap-l078').textContent).toContain('缺：')
     expect(screen.queryByTestId('lab-bcard-gap-l098')).toBeNull()
@@ -151,7 +157,7 @@ describe('研究中页签', () => {
     for (const plain of Object.values(BASKET_PLAIN)) expect(plain).not.toMatch(/^L-\d/)
   })
 
-  it('总览：各市场首选取「可以用」里档位最高的一项，写明在用的规则与三维组合回测；点名字跳到排名那一行', () => {
+  it('总览：各市场首选取「历史证据较足」里档位最高的一项，写明在用的规则与三维组合回测；点名字跳到排名那一行', () => {
     renderPage()
     expect(MARKET_PICKS.map(p => `${p.slot}:${p.top?.id}`)).toEqual(['us:l078', 'cn:sellmay', 'hk:l098', 'satellite:l093'])
     for (const p of MARKET_PICKS) {
@@ -191,7 +197,7 @@ describe('研究中页签', () => {
     expect(shown).toEqual(BASKET_ENTRIES.filter(e => e.rank.slot.includes('us')).map(e => e.rank.id).sort())
     expect(shown).toContain('v22')
     expect(shown).not.toContain('l098')
-    // 美股部分在「可以用」里只有 v22；港股部分在「不用了」里没有研究
+    // 美股部分在「历史证据较足」里只有 v22；港股部分在「不用了」里没有研究
     fireEvent.click(screen.getByTestId('lab-slot-hk'))
     expect(screen.getByTestId('lab-basket-drop-empty')).toBeTruthy()
   })

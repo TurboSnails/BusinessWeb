@@ -38,8 +38,9 @@ describe('我的策略卡片', () => {
   })
 
   it('④每只宽基 ETF 一句话：金叉次日买、当天死叉卖、持有中、空仓等金叉', () => {
+    expect(broadLine(item({ pending: 'sell', holding: true }), '2026-12-04')).toContain('下一个交易日开盘卖出')
     expect(broadLine(item({ pending: 'buy' }), '2026-12-04')).toBe('沪深 300（510300）：12 月 4 日出现金叉，下一个交易日开盘买入')
-    expect(broadLine(item({ lastSignal: { date: '2026-12-04', side: 'sell' } }), '2026-12-04')).toBe('沪深 300（510300）：12 月 4 日死叉，当天收盘卖出')
+    expect(broadLine(item({ lastSignal: { date: '2026-12-04', side: 'sell' } }), '2026-12-04')).toBe('沪深 300（510300）：12 月 4 日死叉（旧快照按当天收盘卖出）')
     expect(broadLine(BROAD.items[0], '2026-12-04')).toBe('沪深 300（510300）：持有中（11 月 27 日金叉买入）')
     expect(broadLine(BROAD.items[1], '2026-12-04')).toBe('创业板指（159915）：空仓，等牛市里的下一个金叉（11 月 20 日死叉卖出）')
   })

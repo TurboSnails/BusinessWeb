@@ -6,14 +6,14 @@ import fs from 'node:fs'
 import zlib from 'node:zlib'
 import { fileURLToPath } from 'node:url'
 import { bullFromTiming, bullLookup, equityFromSignals, kd10Signals } from './research/etf-strategy-oos/kd10.mjs'
-import { ratioTiming, timingGold } from './research/etf-strategy-oos/strategies.mjs'
+import { ratioTiming, frozenTimingGold, timingGold } from './research/etf-strategy-oos/strategies.mjs'
 import { proportionalFromPair } from './lib/proportional-adjust.mjs'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 let TS = null, why = ''
 try {
   const { build } = await import('esbuild')
-  const entry = `export { kd10Signals, bullLookup } from '${root}train/notes-site/src/lib/kd10-signals'\nexport { macdCloseSignals } from '${root}train/notes-site/src/lib/macd-signals'\n`
+  const entry = `export { kd10Signals, bullLookup } from '${root}train/notes-site/src/lib/kd10-signals'\nexport { macdCloseSignals as executableSignals } from '${root}src/features/etf-signal-plans/macd-signals'\nexport { macdCloseSignals } from '${root}train/notes-site/src/lib/macd-signals'\n`
   const { outputFiles } = await build({ stdin: { contents: entry, resolveDir: root, loader: 'ts' }, bundle: true, platform: 'node', format: 'esm', write: false, logLevel: 'silent' })
   TS = await import(`data:text/javascript;base64,${Buffer.from(outputFiles[0].contents).toString('base64')}`)
 } catch (e) { why = `esbuild 或 Train 源码不可用：${e.message}` }
@@ -91,8 +91,14 @@ test('真实日线（76 只冻结名单，影子运行同一种比例复权）�
     const js = kd10Signals(bars, bullFromTiming(tCyb)), ts = TS.kd10Signals(bars, TS.bullLookup(pts))
     same(js, ts, code)
     // 统一记账：L 的信号按同一套记账得到的权益与 timingGold 逐日一致（L-122 CLARIFY-1 第 4 条的核对，在影子日线上重做）
-    const g = timingGold(bars, tHs), e = equityFromSignals(bars, TS.macdCloseSignals(bars, { bull: TS.bullLookup([...tHs].map(([date, bull]) => ({ date, bull }))) }).signals)
+    const g = frozenTimingGold(bars, tHs), e = equityFromSignals(bars, TS.macdCloseSignals(bars, { bull: TS.bullLookup([...tHs].map(([date, bull]) => ({ date, bull }))) }).signals)
     for (let i = 0; i < bars.length; i++) assert.ok(Math.abs(g.eq[i] / e.eq[i] - 1) < 1e-12 && g.pos[i] === e.pos[i], `${code} ${bars[i].date} 记账`)
+    const current = timingGold(bars, tHs)
+    const plan = TS.executableSignals(bars, { bull: TS.bullLookup([...tHs].map(([date, bull]) => ({ date, bull }))) })
+    const actual = equityFromSignals(bars, plan.signals)
+    for (const signal of plan.signals) assert.ok(signal.date > signal.signalDate)
+    assert.deepEqual(actual.pos, current.pos)
+    assert.deepEqual(actual.eq, current.eq)
     n++; total += js.signals.length; kdBuys += js.signals.filter((x) => x.reason === '站上10日线').length
   }
   assert.ok(n >= 70, `只比到 ${n} 只`)

@@ -1,10 +1,11 @@
-// 研究库 · 总览（2026-12-06）：按新标准把综合排名里的每一项放进三个篮子。
+// 研究库 · 总览（2026-12-06）：按新标准把综合排名里的每一项放进四个篮子。
 // 档位读 strategy-ranking.ts，Δ 读数读 objective-rescore.json，不手抄数字。
 import React, { useState } from 'react'
 import { BASKET_INFO, BASKET_ORDER, BASKET_ENTRIES, BASKET_PLAIN, basketEntries, type BasketEntry } from './data/library-baskets'
 import { SLOT_LABEL, SLOT_ORDER, placeText, type Slot } from './data/strategy-ranking'
 import { OBJECTIVE, pp, worst2008Text } from './data/objective-rescore'
 import { MARKET_PICKS, comboText } from './data/market-picks'
+import { evaluation, comparisons } from './data/evaluation'
 import { gapText, gradeLabel, hasMinus } from './data/grade'
 
 /** 卡片小字：Δ年化 / Δ回撤 / 2008 最差回撤 / 编号 */
@@ -12,6 +13,17 @@ export function basketNumbers(e: BasketEntry): string {
   const c = e.obj
   if (!c) return `没法按新标准打分 · ${e.rank.ledger}`
   return `对${c.hold.label} Δ年化 ${pp(c.dR)} · Δ回撤 ${pp(c.dD)} · ${worst2008Text(c)} · ${e.rank.ledger}`
+}
+
+function Evaluation({ entry }: { entry: BasketEntry }): JSX.Element {
+  const { decision, metrics } = evaluation(entry)
+  return (
+    <details className="lab-evaluation" data-testid={`evaluation-${entry.rank.id}`}>
+      <summary>五维评价 · {decision}</summary>
+      {entry.obj && <p>{entry.obj.study} {entry.obj.key} · {entry.obj.window.join(' 至 ')} · 对{entry.obj.hold.label}</p>}
+      <dl>{metrics.map(([title, text]) => <div key={title}><dt>{title}</dt><dd>{text}</dd></div>)}</dl>
+    </details>
+  )
 }
 
 export default function LibraryOverview({ onOpen, onAll, onForward }: {
@@ -26,20 +38,20 @@ export default function LibraryOverview({ onOpen, onAll, onForward }: {
   return (
     <>
       <section className="lab-overview lab-intro" aria-labelledby="lab-intro-title" data-testid="lab-intro">
-        <h2 id="lab-intro-title" className="lab-overview__title">做过的研究，现在哪些能用</h2>
+        <h2 id="lab-intro-title" className="lab-overview__title">策略评价与证据</h2>
         <p className="lab-intro__p">
-          这里收着做过的每一项研究。按新标准分成四篮：可以用、回测好但证据还不够、在验证、不用了。字母看回测，带「−」的是证据不足。
+          总览精选 {BASKET_ENTRIES.length} 项，分为历史证据较足、回测好但证据还不够、在验证、不用了。每一项研究的原判定见「全部研究」。展开五维评价可查看收益、风险、增量价值、可靠性和可执行性。
         </p>
         <p className="lab-intro__p">
-          标准只有一条：和一直满仓持有比，年化多出的要大于回撤加深的，年化最多少 1 个百分点（按整段平均年化算，不要求每一年）。不设回撤上限，但每项都要说清 2008 年那种危机里最深跌多少。
+          历史回测标准为和一直满仓持有比，年化多出的要大于回撤加深的，年化最多少 1 个百分点（按整段平均年化算，不要求每一年）。不设回撤上限，但每项都要说清 2008 年那种危机里最深跌多少。
         </p>
         <p className="lab-intro__p lab-intro__small">
-          每张卡都标了研究用的是哪个市场、放在组合哪一部分用；下面可以按部分筛选。分篮只看是否通过验收，不看国内买不买得到；只是重新排序，每项研究原来的结论一条不改。你的仓位以综合策略为准。
+          {OBJECTIVE.asOf} 复算中，对持有过线的 {n.pass} 个写法里，{comparisons.both} 个对第二对照也过线，{comparisons.holdOnly} 个不过线，{comparisons.unknown} 个缺数据。第二对照可能是原规则或固定仓位。分档不自动改变仓位。
         </p>
       </section>
 
       <section className="lab-overview lab-picks" aria-labelledby="lab-picks-title" data-testid="lab-picks">
-        <h2 id="lab-picks-title" className="lab-basket__title">各市场首选</h2>
+        <h2 id="lab-picks-title" className="lab-basket__title">各市场历史回测排名第一</h2>
         <p className="lab-overview__hint">每个部分取 A / B 档里排最前的一项：先比字母，同字母不带「−」的在前。再对照你在用的规则和三维组合回测。</p>
         <ol className="lab-rcards lab-picks__list">
           {MARKET_PICKS.map(p => (
@@ -50,7 +62,7 @@ export default function LibraryOverview({ onOpen, onAll, onForward }: {
                   <button type="button" className="lab-textbtn lab-pick__name" onClick={() => onOpen(p.top!.id)} data-testid={`lab-pick-top-${p.slot}`}>
                     {gradeLabel(p.top)} 档 · {p.top.name}
                   </button>
-                ) : <span className="lab-pick__name">还没有可用的研究</span>}
+                ) : <span className="lab-pick__name">暂无 A / B 档研究</span>}
                 {p.top ? <span className="lab-bcard__plain">{BASKET_PLAIN[p.top.id]}</span> : null}
                 {p.top && gapText(p.top) ? <span className="lab-grade__gap">证据不足：{gapText(p.top)}</span> : null}
                 <span className="lab-pick__mine" data-testid={`lab-pick-mine-${p.slot}`}>你在用：{p.mine}</span>
@@ -96,6 +108,7 @@ export default function LibraryOverview({ onOpen, onAll, onForward }: {
                     {gapText(e.rank) ? <span className="lab-grade__gap" data-testid={`lab-bcard-gap-${e.rank.id}`}>缺：{gapText(e.rank)}</span> : null}
                     <span className="lab-rcard__go" aria-hidden="true">分档理由 →</span>
                   </button>
+                  <Evaluation entry={e} />
                 </li>
               ))}
             </ol>

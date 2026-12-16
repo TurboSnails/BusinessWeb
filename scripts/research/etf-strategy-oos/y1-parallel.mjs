@@ -6,7 +6,7 @@
 // 存档：data-raw/etf-timing-shadow/y1/<YYYY-MM-DD>.json（shadow.mjs 写入，工作流随快照一起提交）；
 // 汇总：public/data/etf-timing.json 的 y1Parallel 字段（publish.mjs 写入；原有字段不变）。历史统计，不构成投资建议。
 import fs from 'node:fs'
-import { timingGold, COST } from './strategies.mjs'
+import { frozenTimingGold as timingGold, COST } from './strategies.mjs'
 import { bullFromTiming, equityFromSignals, kd10Signals } from './kd10.mjs'
 
 export const Y1_START = '2026-11-30'

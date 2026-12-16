@@ -4,6 +4,7 @@
 import { RANKING, type RankEntry, type Slot } from './strategy-ranking'
 import { gradeRank } from './grade'
 import usCombo from './multi-factor-combo-us.json'
+import execution from './multi-factor-execution-cn.json'
 import cnCombo from './multi-factor-combo-cn.json'
 
 export interface ComboPoint { label: string; cagr: number; mdd: number }
@@ -54,6 +55,12 @@ const pct = (x: number): string => `${x.toFixed(1)}%`.replace('-', '−')
 export function comboText(c: ComboResult): string {
   const best = [...c.cands].sort((a, b) => b.cagr - a.cagr)[0]
   const verdict = c.beatsCurrent ? '有写法比现行更好' : '两个写法都没有比现行更好'
+  if (c.ledger === 'L-147') {
+    const current = execution.rows.find(r => r.key === 'R4')!
+    const candidate = execution.rows.find(r => r.key === best.key)!
+    const result = execution.rows.some(r => r.beatsCurrent) ? '有写法对④过线' : '两个写法对④均不过线'
+    return `三维组合回测（L-147 执行对照，次日收盘卖，计入再平衡成本）：${best.label} ${pct(candidate.cagr)} / ${pct(candidate.mdd)}，规则④ ${pct(current.cagr)} / ${pct(current.mdd)}，${result}。`
+  }
   return `三维组合回测（${c.ledger}，${c.window[0].slice(0, 4)}–${c.window[1].slice(0, 4)}）：${best.label} ${pct(best.cagr)} / ${pct(best.mdd)}，`
     + `现行 ${pct(c.current.cagr)} / ${pct(c.current.mdd)}，${c.benchmark.label} ${pct(c.benchmark.cagr)} / ${pct(c.benchmark.mdd)}——${verdict}，现行不改。`
 }

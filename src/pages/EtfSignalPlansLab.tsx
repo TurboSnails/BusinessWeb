@@ -90,7 +90,7 @@ export default function EtfSignalPlansLab(): JSX.Element {
     return bundle.plans.map(p => ({
       key: p.key, name: p.name, holding: p.holding,
       last: [...p.signals].reverse().find(s => !s.forced),
-      pending: p.pendingBuy,
+      pending: p.pendingSell ? `待卖 ${p.pendingSell.signalDate}` : p.pendingBuy ? `待买 ${p.pendingBuy.signalDate}` : null,
       n: p.signals.filter(s => !s.forced).length,
     }))
   }, [bundle])
@@ -144,7 +144,7 @@ export default function EtfSignalPlansLab(): JSX.Element {
                     </p>
                   )}
                   <StatGrid>
-                    <Stat label="状态" value={plan.holding ? '规则持有中' : '空仓'} sub={plan.pendingBuy ? `待买 ${plan.pendingBuy.signalDate}` : undefined} />
+                    <Stat label="状态" value={plan.holding ? '规则持有中' : '空仓'} sub={plan.pendingSell ? `待卖 ${plan.pendingSell.signalDate}` : plan.pendingBuy ? `待买 ${plan.pendingBuy.signalDate}` : undefined} />
                     <Stat className={tone(full?.total)} label="累计收益" value={pct(full?.total, true)} />
                     <Stat className={tone(full?.cagr)} label="年化" value={pct(full?.cagr, true)} />
                     <Stat className={tone(full?.mdd)} label="最大回撤" value={pct(full?.mdd)} />
@@ -235,7 +235,7 @@ export default function EtfSignalPlansLab(): JSX.Element {
                       <th scope="row">{r.name}</th>
                       <td>{r.holding ? '持有' : '空仓'}</td>
                       <td className="num">{r.n}</td>
-                      <td>{r.last ? `${r.last.date} ${r.last.side === 'buy' ? '买' : '卖'}` : (r.pending ? `待买 ${r.pending.signalDate}` : '—')}</td>
+                      <td>{r.pending ?? (r.last ? `${r.last.date} ${r.last.side === 'buy' ? '买' : '卖'}` : '—')}</td>
                     </tr>
                   ))}
                 </tbody>

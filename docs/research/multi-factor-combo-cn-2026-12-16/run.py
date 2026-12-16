@@ -2,7 +2,7 @@
 """L-147 主实现：按 SPEC.md 计算 A 股三维多因子组合 C1 / C2 的门槛、30 格网格与报告项。
 
 用法：research-py/.venv/bin/python -I docs/research/multi-factor-combo-cn-2026-12-16/run.py
-输出：同目录 results.json（只含汇总统计）。
+输出：同目录 results.json（原预注册口径）。加 --execution 单独生成延后卖出并计漂移成本的执行对照。
 """
 import datetime as dt
 import gzip
@@ -15,6 +15,9 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 R = HERE.parent
+EXECUTION = sys.argv[1:] == ["--execution"]
+if sys.argv[1:] and not EXECUTION:
+    raise SystemExit("usage: run.py [--execution]")
 END = "2026-11-27"
 SPEC_SHA = "f97413f47f2e50432f683dda528cc2e909cbcceeb063e1c35bdd1e30bf469967"
 
@@ -121,7 +124,7 @@ def timing_pos(closes, bull, warmup=120):
             if not units and gold[i] and is_bull:
                 pend = "buy"
             elif units and dead[i]:
-                if buy_idx == i:
+                if EXECUTION or buy_idx == i:
                     pend = "sell"
                 else:
                     units = 0
@@ -178,7 +181,12 @@ def simulate(exp, eq, ne, a, b, lag=0, mult=1.0, fees=True):
         keys = set(w) | set(prev)
         r -= sum(KAPPA[k] * mult * abs(w.get(k, 0) - prev.get(k, 0)) for k in keys)
         out[CAL[i]] = r
-        prev = w
+        if EXECUTION:
+            # 成交前的实际权重随各腿毛收益漂移，费用从组合净值扣除。
+            gross = sum(w[k] * (1 + RT[k][i]) for k in w)
+            prev = {k: v * (1 + RT[k][i]) / gross for k, v in w.items()}
+        else:
+            prev = w
     return out
 
 
@@ -244,6 +252,20 @@ CANDS = {"C1": ("G50", "MIX", "GB"), "C2": ("M", "MIX", "GB")}
 REF = {"R4": ("G", "MKT", "CASH")}
 H = hold(A0, B0)
 ser = {"H": H, **{k: simulate(*v, A0, B0) for k, v in {**CANDS, **REF}.items()}}
+if EXECUTION:
+    snapshot = {k: st(v) for k, v in ser.items()}
+    reference = snapshot["R4"]
+    rows = []
+    for k in ("R4", "C1", "C2"):
+        stat = snapshot[k]
+        row = {"key": k, "cagr": round(stat["cagr"] * 100, 2), "mdd": round(stat["mdd"] * 100, 2)}
+        if k != "R4":
+            row["beatsCurrent"] = obj(stat, reference)["pass"] and guard(stat, reference)
+        rows.append(row)
+    target = HERE.parents[2] / "src/features/strategy-lab/data/multi-factor-execution-cn.json"
+    target.write_text(json.dumps({"window": [A0, B0], "rows": rows}, indent=2) + "\n")
+    sys.exit(0)
+
 ser["MIXHOLD"] = simulate("FULL", "MIX", "CASH", A0, B0)
 ser["LVHOLD"] = simulate("FULL", "LV", "CASH", A0, B0)
 main = {k: st(v) for k, v in ser.items()}

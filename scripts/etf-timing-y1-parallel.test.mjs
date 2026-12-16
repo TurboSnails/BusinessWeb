@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import { ratioTiming, timingGold } from './research/etf-strategy-oos/strategies.mjs'
+import { ratioTiming, frozenTimingGold as timingGold } from './research/etf-strategy-oos/strategies.mjs'
 import { bullFromTiming, equityFromSignals, kd10Signals } from './research/etf-strategy-oos/kd10.mjs'
 import {
   Y1_BACKFILL_DAYS, Y1_FORWARD_FROM, Y1_START, buildY1Record, lCheck, readY1Records, recordY1, y1DatesToRecord, y1Entry, y1Status,

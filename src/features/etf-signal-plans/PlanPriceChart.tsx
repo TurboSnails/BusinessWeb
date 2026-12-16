@@ -16,7 +16,7 @@ export function PlanPriceChart({ bars, plans, name }: { bars: PlanBar[]; plans: 
   const start = useMemo(() => rangeStart(bars, range), [bars, range])
   const rows = useMemo(() => bars.filter(b => b.date >= start), [bars, start])
   const segments = useMemo(() => holdSegments(plan?.signals ?? []), [plan])
-  const trades = (plan?.signals ?? []).filter(s => !s.forced && s.date >= start)
+  const trades = useMemo(() => (plan?.signals ?? []).filter(s => !s.forced && s.date >= start), [plan, start])
 
   useEffect(() => {
     if (!host.current || !rows.length || !plan) return
@@ -52,7 +52,7 @@ export function PlanPriceChart({ bars, plans, name }: { bars: PlanBar[]; plans: 
       chart.timeScale().fitContent()
     }).catch(() => { if (live) setFailed('图表暂时无法绘制，可刷新重试；下方表格数据不受影响。') })
     return () => { live = false; chart?.remove() }
-  }, [rows, segments, trades.length, plan])
+  }, [rows, segments, trades, plan])
 
   const holding = segments.at(-1)?.to === null
   return (
@@ -71,7 +71,7 @@ export function PlanPriceChart({ bars, plans, name }: { bars: PlanBar[]; plans: 
         <li><i className="plan-chart__key plan-chart__key--buy">▲</i>买入 <i className="plan-chart__key plan-chart__key--sell">▼</i>卖出（均为信号次日成交价）</li>
       </ul>
       {failed ? <p role="alert" className="plan-chart__note">{failed}</p> : <div ref={host} className="plan-chart__canvas" role="img" aria-label={`${plan?.name}：区间内 ${trades.length} 个买卖信号，当前${holding ? '规则持有中' : '空仓'}`} />}
-      <p className="plan-chart__note">粗线 = 规则认为该持有的时段；没有粗线 = 规则认为不该出手。{plan?.pendingBuy ? `当前有待买信号（${plan.pendingBuy.signalDate} 金叉，下一交易日进场）。` : ''}历史信号不代表未来，不是买卖指令。</p>
+      <p className="plan-chart__note">粗线 = 规则认为该持有的时段；没有粗线 = 规则认为不该出手。{plan?.pendingSell ? `当前有待卖信号（${plan.pendingSell.signalDate}，下一交易日开盘离场）。` : plan?.pendingBuy ? `当前有待买信号（${plan.pendingBuy.signalDate} 金叉，下一交易日进场）。` : ''}历史信号不代表未来，不是买卖指令。</p>
     </section>
   )
 }

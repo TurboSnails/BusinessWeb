@@ -3,13 +3,13 @@ L-100,C1,C1 A/H 篮子级轮动（HSAHP 分位信号）,multi,2008-01,2026-10,4.
 L-100,C2,C2 公司级 AH 精明指数（HSCAHSI）,multi,2013-08,2026-10,10.37,-37.78,A 篮子（AH 股 A 指数）,9.75,-35.45,0.62,2.33,fail,N,,不通过,,,,,,,ah-rotation.json,C2 window starts 2013-08 (after index launch); benchmark B=A basket; no 2008 crisis data
 L-119,,,us,,,,,,,,,,,,,,,,,,,,bofa-css.json,Signal replication/event study (BofA Cash Stress Signal); no NAV backtest with cagr/mdd; F1=0.59 replication score only
 L-096,C1,C1 五月卖出：5–10 月只拿一半,cn,2005-01-04,2026-11-27,9.76,-55.24,一直持有沪深 300 全收益,8.62,-72.04,1.14,-16.8,pass,Y,-55.24,历史未证伪,,,,,,,calendar-cn.json,Sell-in-May for A-shares; crisis mdd from 2007-10-16/2008-11-04 drawdown
-L-096,C2,C2 五月卖出加强：5–10 月满仓债/货币,cn,2005-01-04,2026-11-27,11.06,-71.85,一直持有沪深 300 全收益,8.62,-72.04,2.44,-0.19,pass,Y,,部分成立（历史）,,,,,,,calendar-cn.json,Offensive variant (full bond in off-season); no separate 2008 crisis mdd for C2 in file
-L-079,C1,C1 Sell-in-May 防守型,us,1973-02,2026-09,9.64,-19.17,持有标普 500（总回报）,11.21,-50.31,-1.57,-31.14,guard,Y,,不通过,现行 60/40 规则 (B),9.99,-20.06,-0.35,-0.89,True,calendar-us.json,No per-crisis breakdown in file
-L-079,C2,C2 Sell-in-May 进攻型,us,1973-02,2026-09,10.74,-24.23,持有标普 500（总回报）,11.21,-50.31,-0.47,-26.08,pass,Y,,不通过,现行 60/40 规则 (B),9.99,-20.06,0.75,4.17,False,calendar-us.json,No per-crisis breakdown in file
-L-089,C1,C1 Canary TAA 防守型,us,1995-06,2026-09,9.28,-11.29,持有标普 500（总回报）,10.94,-50.31,-1.66,-39.02,guard,Y,-7.48,"{'verdict': '不通过', 'failed': ['D2', 'R1', 'R2', 'R5', 'R6']}",现行 60/40 规则 (B),10.26,-19.17,-0.98,-7.88,True,canary-taa.json,
-L-089,C2,C2 Canary TAA 进攻型,us,1995-06,2026-09,11.51,-30.33,持有标普 500（总回报）,10.94,-50.31,0.57,-19.98,pass,Y,-23.62,"{'verdict': '不通过', 'failed': ['O2', 'R1', 'R2', 'R5']}",现行 60/40 规则 (B),10.26,-19.17,1.25,11.16,False,canary-taa.json,
-L-093,C1,C1 双低转债策略（低价 + 低溢价）,cn,2018-01-02,2026-11-27,12.4,-22.53,持有中证转债指数,4.78,-21.85,7.62,0.68,pass,N,,部分成立（历史）,,,,,,,cbond-double-low.json,"Cbond market; EW (equal-weight pool) also shown: cagr=8.56, mdd=-21.99"
-L-093,C2,C2 双低转债策略（大池子宽松版）,cn,2018-01-02,2026-11-27,10.66,-21.6,持有中证转债指数,4.78,-21.85,5.88,-0.25,pass,N,,部分成立（历史）,,,,,,,cbond-double-low.json,Cbond market; R1 fails (front-half MDD much deeper)
+L-096,C2,C2 春节前后各 3 个交易日换成中证 1000,cn,2005-01-04,2026-11-27,11.06,-71.85,一直持有沪深 300 全收益,8.62,-72.04,2.44,-0.19,pass,Y,,部分成立（历史）,,,,,,,calendar-cn.json,春节换中证 1000; no separate 2008 crisis mdd for C2 in file
+L-079,C1,C1 夏季降一档,us,1973-02,2026-09,9.64,-19.17,持有标普 500（总回报）,11.21,-50.31,-1.57,-31.14,guard,Y,,不通过,现行 v2.2 (B),9.99,-20.06,-0.35,-0.89,True,calendar-us.json,No per-crisis breakdown in file
+L-079,C2,C2 冬季升一档,us,1973-02,2026-09,10.74,-24.23,持有标普 500（总回报）,11.21,-50.31,-0.47,-26.08,pass,Y,,不通过,现行 v2.2 (B),9.99,-20.06,0.75,4.17,False,calendar-us.json,No per-crisis breakdown in file
+L-089,C1,C1 Canary TAA 防守型,us,1995-06,2026-09,9.28,-11.29,持有标普 500（总回报）,10.94,-50.31,-1.66,-39.02,guard,Y,-7.48,"{'verdict': '不通过', 'failed': ['D2', 'R1', 'R2', 'R5', 'R6']}",现行 v2.2 (B),10.26,-19.17,-0.98,-7.88,True,canary-taa.json,
+L-089,C2,C2 Canary TAA 进攻型,us,1995-06,2026-09,11.51,-30.33,持有标普 500（总回报）,10.94,-50.31,0.57,-19.98,pass,Y,-23.62,"{'verdict': '不通过', 'failed': ['O2', 'R1', 'R2', 'R5']}",现行 v2.2 (B),10.26,-19.17,1.25,11.16,False,canary-taa.json,
+L-093,C1,C1 双低原样，等权 20 只,cn,2018-01-02,2026-11-27,12.4,-22.53,持有中证转债指数,4.78,-21.85,7.62,0.68,pass,N,,部分成立（历史）,,,,,,,cbond-double-low.json,"Cbond market; EW (equal-weight pool) also shown: cagr=8.56, mdd=-21.99"
+L-093,C2,C2 双低 + 信用 / 退市风险过滤,cn,2018-01-02,2026-11-27,10.66,-21.6,持有中证转债指数,4.78,-21.85,5.88,-0.25,pass,N,,部分成立（历史）,,,,,,,cbond-double-low.json,Cbond market; R1 fails (front-half MDD much deeper)
 L-101,C1,C1：70% 沪深 300 + 30% 商品趋势多空,cn,2005-07,2026-11-27,8.42,-55.39,一直持有沪深 300 全收益,9.49,-72.04,-1.07,-16.65,guard,Y,-55.39,不通过,70% 沪深 300 + 30% 国债（B）,8.56,-56.55,-0.14,-1.16,True,cn-cta.json,
 L-101,C2,C2：70% 沪深 300 + 30% 商品趋势只做多,cn,2005-07,2026-11-27,9.12,-58.46,一直持有沪深 300 全收益,9.49,-72.04,-0.37,-13.58,pass,Y,-58.46,不通过,70% 沪深 300 + 30% 国债（B）,8.56,-56.55,0.56,1.91,False,cn-cta.json,
 L-103,C1,C1：股 60 / 国债 25 / 黄金 15,cn,2005-01,2026-11-27,8.5,-52.19,一直持有沪深 300（含分红）,8.62,-72.04,-0.12,-19.85,pass,Y,-51.57,部分成立（历史）,70% 沪深 300 + 30% 国债（B）,8.07,-56.55,0.43,-4.36,True,cn-gold-leg.json,
@@ -27,8 +27,8 @@ L-039,K1,K1 BTC 单币择时（200日均线信号）,crypto,2012-03-05,2018-01-0
 ,,,us,,,,,,,,,,,,,,,,,,,,daily-recheck.json,Verification/recheck study for existing sectors S1/S2; confirms verdicts maintained on daily close basis; no new cagr/mdd candidates
 ,,,us,,,,,,,,,,,,,,,,,,,,dead-cat-bounce-us.json,"Dead-cat-bounce US study; both C1/C2 eligible=False; explore='不支持', validate='不支持'; no cagr/mdd backtest"
 ,,,cn,,,,,,,,,,,,,,,,,,,,dead-cat-bounce.json,Dead-cat-bounce CN study; C1/C2 both eligible=False; explore='不支持'; no cagr/mdd backtest
-L-085,C1,C1 股债相关度择期（非股部分选债）,us,1987-01,2026-05,10.81,-19.22,持有标普 500（总回报）,11.41,-50.31,-0.6,-31.09,pass,Y,,不通过,现行 60/40 规则 (B),10.26,-20.06,0.55,-0.84,True,defensive-sleeve.json,R2 (L-078) and E1 (L-055) also shown in main table as references; no per-crisis cagr/mdd breakdown
-L-085,C2,C2 通胀择期（CPI ≤3% → 债，否则期货+金）,us,1987-01,2026-05,11.01,-19.22,持有标普 500（总回报）,11.41,-50.31,-0.4,-31.09,pass,Y,,不通过,现行 60/40 规则 (B),10.26,-20.06,0.75,-0.84,True,defensive-sleeve.json,R2 (L-078) and E1 (L-055) also shown in main table as references
+L-085,C1,C1 股债相关度择期（非股部分选债）,us,1987-01,2026-05,10.81,-19.22,持有标普 500（总回报）,11.41,-50.31,-0.6,-31.09,pass,Y,,不通过,现行 v2.2 (B),10.26,-20.06,0.55,-0.84,True,defensive-sleeve.json,R2 (L-078) and E1 (L-055) also shown in main table as references; no per-crisis cagr/mdd breakdown
+L-085,C2,C2 通胀择期（CPI ≤3% → 债，否则期货+金）,us,1987-01,2026-05,11.01,-19.22,持有标普 500（总回报）,11.41,-50.31,-0.4,-31.09,pass,Y,,不通过,现行 v2.2 (B),10.26,-20.06,0.75,-0.84,True,defensive-sleeve.json,R2 (L-078) and E1 (L-055) also shown in main table as references
 L-026,P2,P2 低波十行业 30% 防守倾斜,us,,,11.6736,-46.5448,市场组合（Ken French）,11.4459,-49.6334,0.23,-3.09,pass,Y,,已采纳（pick=P2）,,,,,,,defensive-tilt.json,Numbers stored as decimal fractions multiplied ×100; 468 months of French sector data; window start/end not stored in file (events include 1937); pick=P2 is the confirmatory result; P2.S is the main strategy vs Mstar market-weight reference
 L-030,C1,C1 趋势跟随多国防守倾斜,global,,,,,,,,,,,,,不通过,,,,,,,defensive-trend.json,"Only Sharpe-difference (dS) metrics stored, no standalone cagr or mdd; 14 countries; G3 failed; C2 verdict: 长期更好但利率上行期吃亏"
 L-076,C1,C1 全市场董监高净买入广度,cn,2009-06-02,2023-10-31,2.8305,-36.1345,一直持有沪深 300（全收益）,3.432,-46.1272,-0.6,-9.99,pass,N,,不通过,,,,,,,divergent-cn-select.json,"Numbers stored as decimal fractions multiplied ×100; S=strategy, hold=buy-and-hold; Holm p=1.0 (all 7 gates failed)"
@@ -43,14 +43,14 @@ L-073,C2,C2 行业轮动保守型,us,1927-07,2023-10,10.13,-73.92,市场组合�
 L-074,,,us,,,,,,,,,,,,,"C1=不通过, C2=不通过",,,,,,,divergent-vol.json,Main is empty; results stored as pairwise vs-v2.2 returns in bull-market episodes (windows list); no standalone cagr/mdd for candidates
 L-064,,,cn,,,,,,,,,,,,,探索，不判定,,,,,,,dividend-spread-cycle.json,Exploration study only (status=探索，不判定); has strategies.cycle with annual/mdd but no C1/C2 confirmatory candidates
 L-109,,,cn,,,,,,,,,,,,,,,,,,,,dividend-spread-variants.json,"Variant exploration study (forward=L-110); TIMING strategy full: annual=3.51%, mdd=-24.4% (decimal ×100); no explicit C1/C2 verdict; serves as input to L-110 confirmation"
-L-105,C1,C1 回撤触发减仓（固定阈值）,us,1973-02,2026-09,8.15,-20.56,持有标普 500（总回报）,11.21,-50.31,-3.06,-29.75,guard,Y,,不通过,现行 60/40 规则 (B),9.99,-20.06,-1.84,0.5,False,drawdown-control.json,All 9 robustness gates failed; no crisis breakdown
-L-105,C2,C2 回撤触发减仓（动态阈值）,us,1973-02,2026-09,8.95,-18.06,持有标普 500（总回报）,11.21,-50.31,-2.26,-32.25,guard,Y,,不通过,现行 60/40 规则 (B),9.99,-20.06,-1.04,-2.0,False,drawdown-control.json,6 of 8 robustness gates failed; no crisis breakdown
+L-105,C1,C1 回撤触发减仓（固定阈值）,us,1973-02,2026-09,8.15,-20.56,持有标普 500（总回报）,11.21,-50.31,-3.06,-29.75,guard,Y,,不通过,现行 v2.2 (B),9.99,-20.06,-1.84,0.5,False,drawdown-control.json,All 9 robustness gates failed; no crisis breakdown
+L-105,C2,C2 棘轮 CPPI,us,1973-02,2026-09,8.95,-18.06,持有标普 500（总回报）,11.21,-50.31,-2.26,-32.25,guard,Y,,不通过,现行 v2.2 (B),9.99,-20.06,-1.04,-2.0,False,drawdown-control.json,6 of 8 robustness gates failed; no crisis breakdown
 ,,,us,,,,,,,,,,,,,只对了一半,,,,,,,druckenmiller.json,Opinion/event study manually transcribed from research note; no backtest with cagr/mdd; tracks Druckenmiller 13F moves vs S&P 500
 ,,,cn,,,,,,,,,,,,,不稳定,,,,,,,erp-timing-cn.json,ERP timing for CN market; C has sigma/mdd/sharpe but no cagr field; verdict=不稳定; all 6 gates failed; window 2010-04-02 to 2023-10-31
 L-095,,,,,,,,,,,,,,,,,,,,,,,etf-adjust-audit.json,审计/数据质量研究：比较不同ETF分组在五年内的规则与持有收益（规则中位8.73%，持有0.27%）。无标准回测候选，无CAGR/MDD。
 L-136,C1,人民币五类资产趋势过滤（GTAA Faber 2007）,multi,2005-10,2026-10,8.07,-9.49,等权持有五类资产(B),7.85,-39.95,0.22,-30.46,pass,Y,,历史未证伪（超预算·只按探索）,同平均仓位恒定持有(K),6.74,-29.84,1.33,-20.35,True,etf-hk-cross-frontier.json,超预算探索；2026-12跨市场名额已由L-117用满。门槛读数历史未证伪：D1浅30.47，R3 p=0.004。好处集中在2008年；2015年起与同仓位恒定持有打平。
-L-092,C1,A股ETF动量轮动（五类资产，每月择最强）,cn,2006-02-06,2026-11-27,25.7,-38.34,沪深300持有(H),9.03,-72.04,16.67,-33.7,pass,Y,,历史未证伪,,,,,,,etf-rotation-cn.json,EW5等权持有五类资产cagr=11.12% mdd=-44.84%。C1动量轮动vs等权：+14.58个百分点年化但集中度高，回撤较浅。
-L-092,C2,A股ETF动量轮动（持前两强各半）,cn,2006-02-06,2026-11-27,15.49,-51.3,沪深300持有(H),9.03,-72.04,6.46,-20.74,pass,Y,,部分成立（历史）,,,,,,,etf-rotation-cn.json,EW5 cagr=11.12% mdd=-44.84%。C2回撤-51.3%深于等权五类-44.84%。
+L-092,C1,C1 四选一，25 日斜率 × R²，每日择强，负分转国债,cn,2006-02-06,2026-11-27,25.7,-38.34,沪深300持有(H),9.03,-72.04,16.67,-33.7,pass,Y,,历史未证伪,,,,,,,etf-rotation-cn.json,EW5等权持有五类资产cagr=11.12% mdd=-44.84%。C1动量轮动vs等权：+14.58个百分点年化但集中度高，回撤较浅。
+L-092,C2,C2 12−1 月双动量，月度轮动,cn,2006-02-06,2026-11-27,15.49,-51.3,沪深300持有(H),9.03,-72.04,6.46,-20.74,pass,Y,,部分成立（历史）,,,,,,,etf-rotation-cn.json,EW5 cagr=11.12% mdd=-44.84%。C2回撤-51.3%深于等权五类-44.84%。
 L-004（跨指数确认）,,,,,,,,,,,,,,,,,,,,,,,etf-timing-confirm.json,A股ETF择时规则跨15个中证全收益指数的确认检验。公布段汇总：规则年化26.1%、持有4.7%、M 3.4%；规则MDD -15.6%、持有-57.7%。无单一标准confirmatory候选，无独立CAGR/MDD。
 L-062,,,,,,,,,,,,,,,,,,,,,,,etf-timing-lowvol.json,探索性低波动叠加研究，未设判定门槛。两个窗口下R0/RLV/hold/lowvol/S的中位数比较，无确认候选。
 L-063,,,,,,,,,,,,,,,,,,,,,,,etf-timing-periods.json,描述性分期分析：4个时间段×15指数×84只ETF的规则与持有对比。无标准候选，无CAGR/MDD。
@@ -68,31 +68,31 @@ L-083,C1,港股趋势择时（恒指10月均线，主口径）,hk,1988-01,2026-1
 L-083,C2,港股趋势择时（恒指10月均线，含AH溢价辅助）,hk,1988-01,2026-10,6.62,-39.06,恒指含息持有(H),9.56,-57.48,-2.94,-18.42,guard,Y,,不通过,同平均仓位恒定(B1),7.72,-38.58,-1.1,0.48,False,hk-timing.json,年化低于同仓位恒定和C1。
 L-054,E1,高管集体买入事件组合(S20等权),cn,2010-01,2023-09,7.79,-59.99,市场等权(M),3.16,-51.49,4.63,8.5,fail,N,,不通过,,,,,,,insider-buyback-cn.json,事件研究，S20等权组合。窗口2010-01起，不含2008危机。值为原始十进制×100后的百分比。
 L-054,E2,回购完成事件组合(S20等权),cn,2019-01,2023-09,10.69,-27.95,市场等权(M2),8.61,-25.14,2.08,2.81,fail,N,,不通过,,,,,,,insider-buyback-cn.json,事件研究，S20等权组合，窗口极短(4.75年)。值为原始十进制×100后的百分比。
-L-130,C1,美股晚周期防守（制造业PMI衰退信号降档）,us,1973-02,2026-09,9.7,-19.73,标普500持有(H),11.21,-50.31,-1.51,-30.58,guard,Y,,超预算探索（门槛读数不通过）,现行v2.2(B),9.99,-20.06,-0.29,-0.33,True,late-cycle-frontier.json,门槛读数未通过（D1/R系列部分不过）；超前沿探索预算按规则7。
-L-130,C2,美股晚周期防守（制造业PMI+信用利差双信号）,us,1973-02,2026-09,10.32,-19.84,标普500持有(H),11.21,-50.31,-0.89,-30.47,pass,Y,,超预算探索（门槛读数不通过）,现行v2.2(B),9.99,-20.06,0.33,-0.22,True,late-cycle-frontier.json,超前沿探索预算按规则7。
+L-130,C1,C1 信贷过热 R 区降一档,us,1973-02,2026-09,9.7,-19.73,标普500持有(H),11.21,-50.31,-1.51,-30.58,guard,Y,,超预算探索（门槛读数不通过）,现行v2.2(B),9.99,-20.06,-0.29,-0.33,True,late-cycle-frontier.json,门槛读数未通过（D1/R系列部分不过）；超前沿探索预算按规则7。
+L-130,C2,C2 行业泡沫转现金,us,1973-02,2026-09,10.32,-19.84,标普500持有(H),11.21,-50.31,-0.89,-30.47,pass,Y,,超预算探索（门槛读数不通过）,现行v2.2(B),9.99,-20.06,0.33,-0.22,True,late-cycle-frontier.json,超前沿探索预算按规则7。
 L-016,K1,晚周期防守变体K1,us,1973-02,2026-10,10.0,-29.99,标普500买入持有,11.12,-55.25,-1.12,-25.26,guard,Y,,不通过,base规则,10.32,-32.98,-0.32,-2.99,True,late-cycle.json,夏普改善不足（门槛+0.02）。generatedFrom: late-cycle-2026-11-25。base cagr=10.32% mdd=-32.98%。
 L-016,K2,晚周期防守变体K2,us,1973-02,2026-10,9.91,-29.99,标普500买入持有,11.12,-55.25,-1.21,-25.26,guard,Y,,不通过,base规则,10.32,-32.98,-0.41,-2.99,True,late-cycle.json,夏普改善不足（门槛+0.02）。
 L-016,K3,晚周期防守变体K3,us,1973-02,2026-10,10.29,-26.79,标普500买入持有,11.12,-55.25,-0.83,-28.46,pass,Y,,不通过,base规则,10.32,-32.98,-0.03,-6.19,True,late-cycle.json,夏普改善不足（门槛+0.02）。
 L-016,K4,晚周期防守变体K4,us,1973-02,2026-10,10.23,-29.99,标普500买入持有,11.12,-55.25,-0.89,-25.26,pass,Y,,不通过,base规则,10.32,-32.98,-0.09,-2.99,True,late-cycle.json,夏普改善不足（门槛+0.02）。
-L-023/L-024/L-025,W1,美股晚周期预警W1,us,1973-02,2026-10,10.14,-32.98,标普500买入持有,11.21,-50.31,-1.07,-17.33,guard,Y,,不通过,base规则,10.32,-32.98,-0.18,0.0,False,late-warning.json,pass=False。base cagr=10.32% mdd=-32.98%。
-L-023/L-024/L-025,W2,美股晚周期预警W2,us,1973-02,2026-10,10.09,-32.98,标普500买入持有,11.21,-50.31,-1.12,-17.33,guard,Y,,不通过,base规则,10.32,-32.98,-0.23,0.0,False,late-warning.json,pass=False。
-L-023/L-024/L-025,VA,美股晚周期预警VA,us,1973-02,2026-10,10.22,-32.98,标普500买入持有,11.21,-50.31,-0.99,-17.33,pass,Y,,不通过,base规则,10.32,-32.98,-0.1,0.0,False,late-warning.json,pass=False。
-L-023/L-024/L-025,VB,美股晚周期预警VB,us,1973-02,2026-10,10.15,-32.98,标普500买入持有,11.21,-50.31,-1.06,-17.33,guard,Y,,不通过,base规则,10.32,-32.98,-0.17,0.0,False,late-warning.json,pass=False。
+L-023,W1,美股晚周期预警W1,us,1973-02,2026-10,10.14,-32.98,标普500买入持有,11.21,-50.31,-1.07,-17.33,guard,Y,,不通过,base规则,10.32,-32.98,-0.18,0.0,False,late-warning.json,pass=False。base cagr=10.32% mdd=-32.98%。
+L-023,W2,美股晚周期预警W2,us,1973-02,2026-10,10.09,-32.98,标普500买入持有,11.21,-50.31,-1.12,-17.33,guard,Y,,不通过,base规则,10.32,-32.98,-0.23,0.0,False,late-warning.json,pass=False。
+L-024,VA,美股晚周期预警VA,us,1973-02,2026-10,10.22,-32.98,标普500买入持有,11.21,-50.31,-0.99,-17.33,pass,Y,,不通过,base规则,10.32,-32.98,-0.1,0.0,False,late-warning.json,pass=False。
+L-024,VB,美股晚周期预警VB,us,1973-02,2026-10,10.15,-32.98,标普500买入持有,11.21,-50.31,-1.06,-17.33,guard,Y,,不通过,base规则,10.32,-32.98,-0.17,0.0,False,late-warning.json,pass=False。
 L-047,C1,A股流动性防守C1（关键期间降仓）,cn,2006-04,2023-10,,-58.93,沪深300持有(Bc),,-66.45,,,,Y,-58.9,部分成立,,,,,,,liquidity-defense.json,文件无CAGR字段，只有sharpe=0.5495和maxdd=-58.93%。2008危机(2008-01-14至2008-11-04)C1 mdd约-58.9%。值为原始十进制×100后的百分比。
 L-047,C2,A股流动性防守C2（关键期间降仓，宽触发）,cn,2006-04,2023-10,,-57.57,沪深300持有(Bc),,-66.75,,,,Y,,不稳定,,,,,,,liquidity-defense.json,文件无CAGR字段，sharpe=0.5412。值为原始十进制×100后的百分比。
 L-053,C1,A股红利低波替代（H20269 100%）,cn,2014-01-02,2023-10-31,12.46,-42.62,沪深300全收益(B),6.67,-46.16,5.79,-3.54,pass,N,,不稳定（归不通过）,,,,,,,lowvol-core-cn.json,2015年起超额集中在2021–2022；2023年跑输。
 L-053,C2,A股红利低波倾斜30%（70%沪深300+30%H20269）,cn,2014-01-02,2023-10-31,8.53,-44.98,沪深300全收益(B),6.67,-46.16,1.86,-1.18,pass,N,,不稳定（归不通过）,,,,,,,lowvol-core-cn.json,
 L-055,C1,美股管理期货叠加（v2.2×1.3杠杆+时序动量）,us,1987-01,2026-10,13.37,-26.60,标普500持有(H),11.41,-50.31,1.96,-23.71,pass,Y,,通过（历史）,v2.2×1.3杠杆(M13),12.24,-26.06,1.13,0.54,True,managed-futures.json,现行v2.2无杠杆B0: cagr=10.35% mdd=-20.03%。C1使用1.3×杠杆。
-L-082,C1,A股货币信用择时C1（M1同比）,cn,2005-02,2023-10,8.02,-59.92,沪深300持有(H),9.19,-72.04,-1.17,-12.12,guard,Y,,不通过,,,,,,,money-credit-cn.json,C1avg: cagr=8.24% mdd=-59.46%。
-L-082,C2,A股货币信用择时C2（M1+信贷双信号）,cn,2005-02,2023-10,9.12,-72.04,沪深300持有(H),9.19,-72.04,-0.07,0.0,fail,Y,,不通过,,,,,,,money-credit-cn.json,C2avg: cagr=8.65% mdd=-64.57%。
+L-082,C1,C1 货币环境：M2 增速近 6 个月下降就半仓,cn,2005-02,2023-10,8.02,-59.92,沪深300持有(H),9.19,-72.04,-1.17,-12.12,guard,Y,,不通过,,,,,,,money-credit-cn.json,C1avg: cagr=8.24% mdd=-59.46%。
+L-082,C2,C2 信用过热：BIS 信贷缺口 > 10 就半仓,cn,2005-02,2023-10,9.12,-72.04,沪深300持有(H),9.19,-72.04,-0.07,0.0,fail,Y,,不通过,,,,,,,money-credit-cn.json,C2avg: cagr=8.65% mdd=-64.57%。
 （无显式ID；generatedFrom: multi-asset-2026-11-25）,C1,美国多资产叠加C1（股债金动态配置）,us,（训练/验证分段，无统一窗口）,,9.37（验证段）,-32.70（验证段）,,,,,,,,,不通过,REF基准,13.63（训练段）,,,,,multi-asset.json,pass=False。训练cagr=13.11% mdd=-24.39%，验证cagr=9.37% mdd=-32.70%。有train/valid分段和压力测试，无统一主窗口CAGR/MDD。
 （无显式ID；generatedFrom: multi-asset-2026-11-25）,C2,美国多资产叠加C2,us,（训练/验证分段）,,8.77（训练段）,,,,,,,,,,不通过,REF基准,13.63（训练段）,,,,,multi-asset.json,pass=False。有train/valid分段，验证段数据未完整记录。
 L-084,,,,,,,,,,,,,,,,,,,,,,,offense-defense-rerank.json,描述性排名/重分类研究：0个候选，0个试验。只对现有研究重新排序整理，无新回测。
-L-029,PPUT,美股保护性看跌期权对冲（PPUT指数）,us,1986-07,2026-10,7.113,-34.49,标普500持有(H，折算),9.75,-46.34,-2.64,-11.85,guard,Y,,部分成立,v2.2约73%仓位(M),8.20,-35.66,-1.09,-1.17,False,option-hedge.json,值为原始十进制×100后的百分比（cagr=0.07113→7.113%，mdd=-0.3449→-34.49%）。H为B80(60/40参考)，B80 cagr=9.75% mdd=-46.34%。
+L-029,PPUT,80% PPUT + 20% 现金,us,1986-07,2026-10,7.113,-34.49,80% 标普 + 20% 现金,9.75,-46.34,-2.64,-11.85,guard,Y,,部分成立,同波动对照（59% 标普）,8.20,-35.66,-1.09,-1.17,False,option-hedge.json,值为原始十进制×100后的百分比（cagr=0.07113→7.113%，mdd=-0.3449→-34.49%）。H为B80（80% 标普），B80 cagr=9.75% mdd=-46.34%。
 L-091,C1,美股期权增收C1（卖出备兑看涨）,us,1986-07,2026-09,7.97,-19.99,标普500持有(H),11.06,-50.31,-3.09,-30.32,guard,Y,,不通过,现行v2.2(B),10.02,-20.06,-2.05,-0.07,False,option-income-us.json,K1直接降险版: cagr=7.45% mdd=-12.1%。
 L-091,C2,美股期权增收C2（卖出现金担保看跌）,us,1986-07,2026-09,9.22,-32.87,标普500持有(H),11.06,-50.31,-1.84,-17.44,guard,Y,,不通过,现行v2.2(B),10.02,-20.06,-0.8,12.81,False,option-income-us.json,K2直接降险版: cagr=8.43% mdd=-34.98%。
-L-080,C1,美股期权情绪择时C1（P/C比率信号）,us,1990-02,2026-09,12.2,-22.9,标普500持有(H),11.25,-50.31,0.95,-27.41,pass,Y,,不通过,现行v2.2(B),10.1,-19.17,2.1,3.73,False,option-sentiment-us.json,
-L-080,C2,美股期权情绪择时C2（P/C+波动率综合信号）,us,1990-02,2026-09,11.38,-24.35,标普500持有(H),11.25,-50.31,0.13,-25.96,pass,Y,,不通过,现行v2.2(B),10.1,-19.17,1.28,5.18,False,option-sentiment-us.json,
+L-080,C1,C1 方差风险溢价（VRP）高位补满,us,1990-02,2026-09,12.2,-22.9,标普500持有(H),11.25,-50.31,0.95,-27.41,pass,Y,,不通过,现行v2.2(B),10.1,-19.17,2.1,3.73,False,option-sentiment-us.json,
+L-080,C2,C2 VRP 双向调整,us,1990-02,2026-09,11.38,-24.35,标普500持有(H),11.25,-50.31,0.13,-25.96,pass,Y,,不通过,现行v2.2(B),10.1,-19.17,1.28,5.18,False,option-sentiment-us.json,
 L-133,C1,全球期权日历效应C1（10国，只做部分市场）,global,2001-01,2026-10,,,10国等权持有(H),13.6,-57.96,,,,Y,,不通过,,,,,,,options-calendar-frontier.json,仅计数结果：K=4/N=10市场通过，无汇总CAGR/MDD。门槛为多数市场通过。
 L-133,C2,全球期权日历效应C2（10国，全部市场）,global,2001-01,2026-10,11.74,-40.48,10国等权持有(H),13.6,-57.96,-1.86,-17.48,guard,Y,,不通过,同平均仓位恒定Bavg,10.92,-46.8,0.82,-6.32,True,options-calendar-frontier.json,
 L-028,,,,,,,,,,,,,,,,,,,,,,,overfit-audit.json,统计过拟合审计，0个候选。T1–T4测试，只对现有规则做统计检验，无新回测。
@@ -140,8 +140,8 @@ L-131,C1,C1 BTC · GHM 动态快慢趋势,crypto,2012-09-01,2026-11-26,90.07,-80
 L-131,C2,C2 ETH · GHM 动态快慢趋势,crypto,2016-09-01,2026-11-26,62.15,-85.53,ETH 持有 (hold),61.97,-94.0,0.18,-8.47,pass,N,,不通过,,,,,,,trend-frontier.json,crypto; ETH GHM动态快慢趋势; covers_2008=N (BTC data starts 2012)
 L-036,T1,T1 趋势+动量多资产轮动,multi,1991-11,2023-10,12.3098,-23.3269,多资产等权 (bench),9.6552,-26.107,2.65,-2.78,pass,Y,,不稳定,,,,,,,trend-momentum.json,cagr/mdd fractions converted to %; window approximate (DXUS starts 1991-11); T1 and T2 both verdict 不稳定
 L-036,T2,T2 趋势+动量多资产轮动,multi,1991-11,2023-10,9.3362,-12.7198,多资产等权 (bench),9.6552,-26.107,-0.32,-13.39,pass,Y,,不稳定,,,,,,,trend-momentum.json,cagr/mdd fractions converted to %; window approximate (DXUS starts 1991-11); T1 and T2 both verdict 不稳定
-L-088,C1,C1 进攻型趋势A股,cn,2011-01,2026-11,6.21,-45.69,创业板持有 (holdCyb),5.66,-69.23,0.55,-23.54,pass,N,,部分成立（历史）,现行 rule300 (v2.2 on 沪深300),2.2,-24.31,4.01,21.38,False,trend-offense-cn.json,covers_2008=N (data starts 2011-01-04); unsure which hold is primary for C2 — used 沪深300 H
-L-088,C2,C2 进攻型趋势A股,cn,2011-01,2026-11,1.94,-27.27,沪深 300 持有 (H),3.95,-46.06,-2.01,-18.79,guard,N,,不通过,现行 rule300 (v2.2 on 沪深300),2.2,-24.31,-0.26,2.96,False,trend-offense-cn.json,covers_2008=N (data starts 2011-01-04); unsure which hold is primary for C2 — used 沪深300 H
+L-088,C1,C1 进攻型趋势A股,cn,2011-01,2026-11,6.21,-45.69,创业板持有 (holdCyb),5.66,-69.23,0.55,-23.54,pass,N,,部分成立（历史）,择时规则 × 沪深 300（rule300）,2.2,-24.31,4.01,21.38,False,trend-offense-cn.json,covers_2008=N (data starts 2011-01-04); unsure which hold is primary for C2 — used 沪深300 H
+L-088,C2,C2 进攻型趋势A股,cn,2011-01,2026-11,1.94,-27.27,沪深 300 持有 (H),3.95,-46.06,-2.01,-18.79,guard,N,,不通过,择时规则 × 沪深 300（rule300）,2.2,-24.31,-0.26,2.96,False,trend-offense-cn.json,covers_2008=N (data starts 2011-01-04); unsure which hold is primary for C2 — used 沪深300 H
 L-027,C1,C1 趋势防下跌 1872-1934,us,1872-01,1934-12,,,,,,,,,N,,部分成立,,,,,,,trend.json,event study (L-statistic over 1872-1934 bear markets); no portfolio cagr/mdd stored; verdict from LEDGER: 部分成立; covers_2008=N (window ends 1934)
 L-027,C2,C2 趋势防下跌 1872-1934,us,1872-01,1934-12,,,,,,,,,N,,部分成立,,,,,,,trend.json,event study (L-statistic over 1872-1934 bear markets); no portfolio cagr/mdd stored; verdict from LEDGER: 部分成立; covers_2008=N (window ends 1934)
 L-020,VT3,VT3 波动率目标确认检验,us,1959-09,2026-09,,,,,,,,,Y,,部分成立,,,,,,,vol-confirm.json,"cross-market confirmation study; U1 (US 1959-72) passes vol/dd/sharpe=F,F,F; overseas 9 markets mixed; no single portfolio cagr/mdd; verdict 部分成立"

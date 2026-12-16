@@ -26,10 +26,20 @@ describe('按新目标复算 · 数据文件', () => {
     }
   })
 
-  it('late-cycle 的变体归 L-016（不是 L-130）；L-023/L-024/L-025 的候选三条都能找到', () => {
+  it('late-cycle 的变体归 L-016（不是 L-130）；预警候选只归属实际研究', () => {
     expect(OBJECTIVE.candidates.some(x => x.study.includes('（'))).toBe(false)
     expect(candidatesFor('L-016').map(x => x.key).sort()).toEqual(['K1', 'K2', 'K3', 'K4'])
-    expect(candidatesFor('L-024')).toHaveLength(candidatesFor('L-023').length)
+    expect(candidatesFor('L-023').map(x => x.key)).toEqual(['W1', 'W2'])
+    expect(entryObjective('L-023')?.passCount).toBe(0)
+    expect(candidatesFor('L-024').map(x => x.key)).toEqual(['VA', 'VB'])
+    expect(entryObjective('L-025')).toBeNull()
+    expect(findCandidate('L-096', 'C2').label).toContain('春节')
+    expect(findCandidate('L-082', 'C2').label).toContain('BIS')
+    expect(findCandidate('L-092', 'C1').label).toContain('每日')
+    expect(findCandidate('L-093', 'C2').label).toContain('信用')
+    expect(findCandidate('L-130', 'C2').label).toContain('行业泡沫')
+    expect(findCandidate('L-079', 'C1').comparison?.label).toContain('v2.2')
+    expect(new Set(OBJECTIVE.candidates.map(c => c.study + '/' + c.key)).size).toBe(103)
   })
 
   it('最好的写法：先看状态，再看「年化多出 − 回撤加深」', () => {

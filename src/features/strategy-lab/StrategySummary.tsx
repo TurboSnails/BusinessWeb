@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react'
+import { comparisonText } from './data/evaluation'
 import { Link } from 'react-router-dom'
 import {
   IDEAS,
@@ -18,6 +19,8 @@ import {
   OBJ_STATUS_LABEL,
   OBJ_STATUS_ORDER,
   OBJECTIVE,
+  candidatesFor,
+  bestOf,
   entryObjective,
   findCandidate,
   pp,
@@ -97,18 +100,31 @@ const OBJ_ATTR: Record<ObjStatus, string> = { pass: 'pass', guard: 'partial', fa
 type ObjFilter = ObjStatus | 'none' | 'all'
 const objOf = (e: StrategyEntry): ObjStatus | 'none' => OBJ_BY_ID.get(e.id)?.best.status ?? 'none'
 
-function ObjectiveMark({ o }: { o: EntryObjective }): JSX.Element {
-  const c = o.best
+type ComparisonFilter = 'all' | 'both' | 'holdOnly' | 'unknown'
+
+function matchingCandidate(id: string, filter: ComparisonFilter) {
+  if (filter === 'all') return OBJ_BY_ID.get(id)?.best
+  return bestOf(candidatesFor(id).filter(c => c.status === 'pass' &&
+    (filter === 'unknown' ? !c.comparison : c.comparison?.pass === (filter === 'both'))))
+}
+
+function ObjectiveMark({ o, filter }: { o: EntryObjective; filter: ComparisonFilter }): JSX.Element {
+  const c = matchingCandidate(o.best.study, filter) ?? o.best
   const several = o.total > 1
   return (
-    <p className="sm-obj" data-obj={c.status} data-testid="sm-obj">
+    <div className="sm-obj" data-obj={c.status} data-testid="sm-obj">
       <span className="sm-obj__label">按新目标</span>
       <span className="sm-pill" data-s={OBJ_ATTR[c.status]}>{OBJ_STATUS_LABEL[c.status]}</span>
-      <span>
-        {several ? `最好的 ${c.key}：` : ''}对{c.hold.label} Δ年化 {pp(c.dR)}、Δ回撤 {pp(c.dD)} 个百分点（{c.window[0]} 至 {c.window[1]}）；{worst2008Text(c)}
+      <div>
+        {several ? `${filter === 'all' ? '最好的' : '符合筛选的'} ${c.key}：` : ''}对{c.hold.label} Δ年化 {pp(c.dR)}、Δ回撤 {pp(c.dD)} 个百分点（{c.window[0]} 至 {c.window[1]}）；{worst2008Text(c)}
         {several ? `；共 ${o.total} 个写法，${o.passCount} 个过线` : ''}。
-      </span>
-    </p>
+        <br />增量价值 · {comparisonText(c)}。
+        {several && <details className="lab-candidates">
+          <summary>逐个比较 {o.total} 个写法</summary>
+          {candidatesFor(c.study).map(x => <span key={x.key}>{x.key} · 对持有{OBJ_STATUS_LABEL[x.status]}（年化 {pp(x.dR)}、回撤 {pp(x.dD)}） · {comparisonText(x)}</span>)}
+        </details>}
+      </div>
+    </div>
   )
 }
 
@@ -123,7 +139,7 @@ function matches(e: StrategyEntry, q: string): boolean {
   return q.toLowerCase().split(/\s+/).filter(Boolean).every(w => text.includes(w))
 }
 
-function EntryRow({ e, simple = false }: { e: StrategyEntry; simple?: boolean }): JSX.Element {
+function EntryRow({ e, simple = false, filter }: { e: StrategyEntry; simple?: boolean; filter: ComparisonFilter }): JSX.Element {
   const href = hrefOf(e)
   return (
     <li className="sm-entry" data-verdict={e.verdict} id={`sm-${e.id}`} tabIndex={-1}>
@@ -137,7 +153,7 @@ function EntryRow({ e, simple = false }: { e: StrategyEntry; simple?: boolean })
         <span className="sm-tag">{e.family}</span>
         <span className="sm-entry__date">{e.date}</span>
       </div>
-      {OBJ_BY_ID.get(e.id) ? <ObjectiveMark o={OBJ_BY_ID.get(e.id)!} /> : null}
+      {OBJ_BY_ID.get(e.id) ? <ObjectiveMark filter={filter} o={OBJ_BY_ID.get(e.id)!} /> : null}
       <h4 className="sm-entry__title">
         {href ? <Link to={href}>{e.title}</Link> : e.title}
       </h4>
@@ -267,6 +283,7 @@ export default function StrategySummary(): JSX.Element {
   const [tier, setTier] = useState<Tier | 'all'>('all')
   const [verdict, setVerdict] = useState<Verdict | 'all'>('all')
   const [market, setMarket] = useState<Market | 'all'>('all')
+  const [comparison, setComparison] = useState<ComparisonFilter>('all')
   const [obj, setObj] = useState<ObjFilter>('all')
   const [query, setQuery] = useState('')
 
@@ -294,8 +311,9 @@ export default function StrategySummary(): JSX.Element {
   }
   const filtered = STRATEGY_SUMMARY.filter(e =>
     (simple ? tier === 'all' || TIER_OF[e.verdict] === tier : verdict === 'all' || e.verdict === verdict)
+    && (comparison === 'all' || matchingCandidate(e.id, comparison))
     && (market === 'all' || e.market === market) && (obj === 'all' || objOf(e) === obj) && matches(e, query.trim()))
-  const filtering = (simple ? tier !== 'all' : verdict !== 'all') || market !== 'all' || obj !== 'all' || query.trim() !== ''
+  const filtering = comparison !== 'all' || (simple ? tier !== 'all' : verdict !== 'all') || market !== 'all' || obj !== 'all' || query.trim() !== ''
   const byVerdictOrder = (a: StrategyEntry, b: StrategyEntry): number => VERDICT_ORDER.indexOf(a.verdict) - VERDICT_ORDER.indexOf(b.verdict)
 
   return (
@@ -348,13 +366,13 @@ export default function StrategySummary(): JSX.Element {
           )}
           <div className="lab-chips" role="group" aria-label="按新目标" data-testid="sm-obj-filter">
             <span className="sm-chips__label">按新目标</span>
-            <button type="button" className="lab-chip" aria-pressed={obj === 'all'} onClick={() => setObj('all')} data-testid="sm-obj-all">不限</button>
+            <button type="button" className="lab-chip" aria-pressed={obj === 'all'} onClick={() => { setComparison('all'); setObj('all') }} data-testid="sm-obj-all">不限</button>
             {OBJ_STATUS_ORDER.map(s => (
-              <button key={s} type="button" className="lab-chip" aria-pressed={obj === s} onClick={() => setObj(s)} title={OBJ_STATUS_HINT[s]} data-testid={`sm-obj-${s}`}>
+              <button key={s} type="button" className="lab-chip" aria-pressed={obj === s} onClick={() => { setComparison('all'); setObj(s) }} title={OBJ_STATUS_HINT[s]} data-testid={`sm-obj-${s}`}>
                 {OBJ_STATUS_LABEL[s]} <span className="lab-chip__count">{objCounts[s]}</span>
               </button>
             ))}
-            <button type="button" className="lab-chip sm-chip--aside" aria-pressed={obj === 'none'} onClick={() => setObj('none')} data-testid="sm-obj-none">
+            <button type="button" className="lab-chip sm-chip--aside" aria-pressed={obj === 'none'} onClick={() => { setComparison('all'); setObj('none') }} data-testid="sm-obj-none">
               没法打分 <span className="lab-chip__count">{objCounts.none}</span>
             </button>
           </div>
@@ -364,6 +382,19 @@ export default function StrategySummary(): JSX.Element {
               <select value={market} onChange={e => setMarket(e.target.value as Market | 'all')} data-testid="sm-market">
                 <option value="all">全部</option>
                 {markets.map(m => <option key={m} value={m}>{MARKET_LABEL[m]}</option>)}
+              </select>
+            </label>
+            <label className="sm-select">
+              <span>增量价值</span>
+              <select value={comparison} data-testid="sm-comparison" onChange={e => {
+                const next = e.target.value as ComparisonFilter
+                setComparison(next)
+                setObj(next === 'all' ? 'all' : 'pass')
+              }}>
+                <option value="all">全部写法</option>
+                <option value="both">持有和第二对照都过线</option>
+                <option value="holdOnly">仅对持有过线</option>
+                <option value="unknown">对持有过线，缺第二对照</option>
               </select>
             </label>
             <label className="sm-search">
@@ -377,7 +408,7 @@ export default function StrategySummary(): JSX.Element {
         {simple ? TIER_ORDER.map(t => {
           const list = filtered.filter(e => TIER_OF[e.verdict] === t).sort(byVerdictOrder)
           if (!list.length) return null
-          const body = <ol className="sm-list">{list.map(e => <EntryRow key={e.id} e={e} simple />)}</ol>
+          const body = <ol className="sm-list">{list.map(e => <EntryRow filter={comparison} key={e.id} e={e} simple />)}</ol>
           const head = (
             <>
               <span className="sm-pill" data-s={TIER_ATTR[t]}>{TIER_LABEL[t]}</span>
@@ -402,7 +433,7 @@ export default function StrategySummary(): JSX.Element {
         }) : VERDICT_ORDER.map(v => {
           const list = filtered.filter(e => e.verdict === v)
           if (!list.length) return null
-          const body = <ol className="sm-list">{list.map(e => <EntryRow key={e.id} e={e} />)}</ol>
+          const body = <ol className="sm-list">{list.map(e => <EntryRow filter={comparison} key={e.id} e={e} />)}</ol>
           const head = (
             <>
               <span className="sm-pill" data-s={STATUS_ATTR[v]}>{VERDICT_LABEL[v]}</span>

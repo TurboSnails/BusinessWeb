@@ -87,11 +87,11 @@ function useBroadTiming(fetcher?: typeof fetch): BroadFile | null {
 
 const md = (date: string) => `${Number(date.slice(5, 7))} 月 ${Number(date.slice(8, 10))} 日`
 
-/** ④每只宽基 ETF 一句话：明天要买 / 今天该卖 / 持有中 / 空仓等金叉 */
+/** ④每只宽基 ETF 一句话：明天要买 / 明天要卖 / 持有中 / 空仓等金叉 */
 export function broadLine(item: BroadItem, asOf: string): string {
   if (item.pending === 'buy') return `${item.index}（${item.code}）：${md(asOf)}出现金叉，下一个交易日开盘买入`
-  if (item.pending === 'sell') return `${item.index}（${item.code}）：买入当天就死叉，下一个交易日卖出`
-  if (!item.holding && item.lastSignal?.side === 'sell' && item.lastSignal.date === asOf) return `${item.index}（${item.code}）：${md(asOf)}死叉，当天收盘卖出`
+  if (item.pending === 'sell') return `${item.index}（${item.code}）：收盘确认死叉，下一个交易日开盘卖出`
+  if (!item.holding && item.lastSignal?.side === 'sell' && item.lastSignal.date === asOf) return `${item.index}（${item.code}）：${md(asOf)}死叉（旧快照按当天收盘卖出）`
   if (item.holding) return `${item.index}（${item.code}）：持有中（${item.lastSignal ? `${md(item.lastSignal.date)}金叉买入` : '已持有'}）`
   return `${item.index}（${item.code}）：空仓，等牛市里的下一个金叉${item.lastSignal?.side === 'sell' ? `（${md(item.lastSignal.date)}死叉卖出）` : ''}`
 }
@@ -127,10 +127,10 @@ export function monthTodo(input: {
     })
   if (!broad) rows.push({ rule: '④ A 股 ETF 择时', reading: '读取中', mine: '还没建仓', todo: '等信号读出来再看' })
   else {
-    const held = broad.items.filter(i => i.holding || i.pending === 'buy')
+    const held = broad.items.filter(i => (i.holding && i.pending !== 'sell') || i.pending === 'buy')
     const buys = broad.items.filter(i => i.pending === 'buy')
     const sells = broad.items.filter(i => i.pending === 'sell' || (!i.holding && i.lastSignal?.side === 'sell' && i.lastSignal.date === broad.asOf))
-    const action = [buys.length ? `下一个交易日开盘买 ${buys.map(i => i.index).join('、')}` : '', sells.length ? `卖出 ${sells.map(i => i.index).join('、')}` : ''].filter(Boolean).join('；')
+    const action = [buys.length ? `下一个交易日开盘买 ${buys.map(i => i.index).join('、')}` : '', sells.length ? `下一个交易日开盘卖出 ${sells.map(i => i.index).join('、')}` : ''].filter(Boolean).join('；')
     rows.push({
       rule: '④ A 股 ETF 择时',
       reading: `${broad.hs300Bull === false ? '熊市（不开新仓）' : '牛市'}；4 只里该持有 ${held.length} 只${held.length ? `（${held.map(i => i.index).join('、')}）` : ''}`,
@@ -217,7 +217,7 @@ export function OwnerRulesCard({ fetcher, title = '我的策略' }: { fetcher?: 
         </li>
         <li>
           <h3 className="ip-h3">④ A 股：<Link to="/lab/etf-timing">宽基 ETF「择时 + 只认金叉」</Link></h3>
-          <p>沪深 300ETF 和红利 ETF 的比值站在 20 日均线上算牛市：牛市里 MACD 金叉，下一个交易日开盘买；熊市不开新仓；死叉当天收盘卖。用在 4 只宽基 ETF 上，每只等额，空仓的钱放货币基金。还没建仓。</p>
+          <p>沪深 300ETF 和红利 ETF 的比值站在 20 日均线上算牛市：牛市里 MACD 金叉，下一个交易日开盘买；熊市不开新仓；死叉确认后下一个交易日开盘卖。用在 4 只宽基 ETF 上，每只等额，空仓的钱放货币基金。还没建仓。</p>
           <div data-testid="ip-rule-broad">
             {broad ? <>
               <p>{broad.asOf} 收盘：{broad.hs300Bull === false ? '熊市：不开新仓，已持有的拿到死叉再卖' : '牛市：金叉就买'}。</p>

@@ -3,7 +3,7 @@
 // 全收益指数只有收盘价 → 信号次日收盘成交。规则来自 2019 年后的 ETF 数据，2011—2018 对它是真正的样本外。
 // 输出：docs/research/etf-timing-long-history.md 与 data-raw/etf-timing-research/long-history.json。
 import fs from 'node:fs'
-import { ratioTiming, timingGold, macdOnly, ma20, windowStats } from './strategies.mjs'
+import { ratioTiming, frozenTimingGold as timingGold, macdOnly, ma20, windowStats } from './strategies.mjs'
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 const TARGETS = ['H00300', 'H00905', 'H00852', 'H00016', 'H00922', 'H00986', 'H00987', 'H00988', 'H00989', 'H00990', 'H00991', 'H00992', 'H00993', 'H00994', 'H00995']

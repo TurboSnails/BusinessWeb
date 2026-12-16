@@ -1241,7 +1241,7 @@ const erpRsrs: MonitorRecord = {
 const THREE_MARKET_START = '2026-12'
 const THREE_MARKET_MONTHS = 36
 const THREE_MARKET_FINAL_MONTHS = 60
-const threeMarket: MonitorRecord = {
+export const threeMarket: MonitorRecord = {
   id: 'three-market-l117',
   name: '三地分仓位前推（A 股 / 港股四票）',
   ledger: 'L-117',

@@ -112,7 +112,7 @@ import '../styles/strategy-lab-tabs.css'
 export type { LabTab, TopicTab } from './StrategyLab.data'
 
 export const STRATEGY_LAB_LEAD =
-  '做过的每一项研究都在这里。先看「总览」：按 2026-12-06 的标准，哪些可以用、哪些在验证、哪些不用了。想看细节，去「全部研究」或「按主题」。这一页不动你的仓位，仓位以综合策略为准。'
+  '做过的每一项研究都在这里。先看「总览」：看历史表现、第二对照、证据和执行条件。想看细节，去「全部研究」或「按主题」。这一页不动你的仓位，仓位以综合策略为准。'
 
 /** 已移到「通过检验」页的研究：旧锚点跳过去。板块轮动已同时放回「研究中 · 轮动」，不再从这里跳走。 */
 const MOVED: Record<string, string> = {

@@ -10,6 +10,14 @@ import { CN_COMBO, MultiFactorComboCnStudy, MultiFactorComboUsStudy, US_COMBO, g
 const p2 = (v: number): string => pct(Math.round(v * 10000) / 100)
 
 describe('研究中 · L-146 / L-147 三维组合', () => {
+  it('执行对照与原预注册结果分列，延后卖出并补漂移成本后两个候选仍不过线', () => {
+    render(<MultiFactorComboCnStudy />)
+    const table = screen.getByTestId('cn-execution')
+    expect(table.textContent).toContain('10.15%')
+    expect(table.textContent).toContain('−30.58%')
+    expect(within(table).getAllByText('不过线')).toHaveLength(2)
+  })
+
   it('导出的数字与 results.json 一致；两个候选都「不比现行好」，beatsCurrent 为假', () => {
     for (const [d, raw] of [[US_COMBO, usRaw], [CN_COMBO, cnRaw]] as const) {
       for (const r of d.main) {

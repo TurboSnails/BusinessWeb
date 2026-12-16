@@ -19,8 +19,8 @@ export function ratioTiming(aBars, bBars) {
   return out
 }
 
-/** 择时＋只认金叉：牛市金叉 → 次日买；熊市不开仓；死叉当日收盘卖（买入当日触发则次日卖）。返回 {eq, pos, lastSignal}。 */
-export function timingGold(bars, bull, { warmup = 120, fill = 'open' } = {}) {
+/** 择时＋只认金叉：牛市金叉 → 次日买；熊市不开仓；死叉次日卖。仅冻结实验复现允许同收盘卖出。返回 {eq, pos, lastSignal}。 */
+export function timingGold(bars, bull, { warmup = 120, fill = 'open', legacyClose = false } = {}) {
   const { gold, dead } = macdCross(bars); const eq = [], pos = []
   let cash = 1, units = 0, pend, buyIdx = -1, lastBull, lastSignal
   for (let i = 0; i < bars.length; i++) {
@@ -30,11 +30,16 @@ export function timingGold(bars, bull, { warmup = 120, fill = 'open' } = {}) {
     pend = undefined
     if (i >= warmup) {
       if (!units && gold[i] && isBull) { pend = 'buy'; lastSignal = { date: b.date, side: 'buy' } }
-      else if (units && dead[i]) { lastSignal = { date: b.date, side: 'sell' }; if (buyIdx === i) pend = 'sell'; else { cash = units * b.close * (1 - COST); units = 0 } }
+      else if (units && dead[i]) { lastSignal = { date: b.date, side: 'sell' }; if (!legacyClose || buyIdx === i) pend = 'sell'; else { cash = units * b.close * (1 - COST); units = 0 } }
     }
     eq.push(units ? units * b.close : cash); pos.push(units ? 1 : 0)
   }
   return { eq, pos, pending: pend, lastSignal, bull: lastBull !== false }
+}
+
+/** 只供已冻结的研究及并行账本复现，防止中途更改试验条件。 */
+export function frozenTimingGold(bars, bull, options) {
+  return timingGold(bars, bull, { ...options, legacyClose: true })
 }
 
 /** MACD 金叉次日买、死叉次日卖 */

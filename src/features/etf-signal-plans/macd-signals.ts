@@ -1,4 +1,4 @@
-/** MACD(12,26,9) 收盘卖策略买卖点（观察用，不参与网格回测）。 */
+/** MACD(12,26,9) 收盘确认，次日开盘成交的买卖点（观察用，不参与网格回测）。 */
 
 export type MacdBar = { date: string; open: number; close: number }
 export type MacdSignal = {
@@ -11,6 +11,7 @@ export type MacdSignal = {
 }
 export type MacdCloseResult = {
   signals: MacdSignal[]
+  pendingSell?: { signalDate: string }
   pendingBuy?: { signalDate: string }
   holding: boolean
 }
@@ -52,9 +53,8 @@ export function macdCloseSignals(bars: MacdBar[], {
       holding = false; pendingSell = false
       signals.push({ date: bar.date, side: 'sell', price: bar.open, signalDate: bars[i - 1].date, ret: entry > 0 ? bar.open / entry - 1 : undefined })
     }
-    let boughtToday = false
     if (pending) {
-      holding = true; pending = false; entry = bar.open; boughtToday = true
+      holding = true; pending = false; entry = bar.open
       signals.push({ date: bar.date, side: 'buy', price: bar.open, signalDate: bars[i - 1].date })
     }
     if (i < lo) continue
@@ -65,13 +65,14 @@ export function macdCloseSignals(bars: MacdBar[], {
       }
       break
     }
-    if (holding && dead && boughtToday) pendingSell = true
-    else if (holding && dead) {
-      holding = false
-      signals.push({ date: bar.date, side: 'sell', price: bar.close, signalDate: bar.date, ret: entry > 0 ? bar.close / entry - 1 : undefined })
-    } else if (!holding && gold && bull?.(bar.date) !== false) {
+    if (holding && dead) pendingSell = true
+    else if (!holding && gold && bull?.(bar.date) !== false) {
       pending = true
     }
   }
-  return { signals, holding, pendingBuy: !window && pending ? { signalDate: bars.at(-1)!.date } : undefined }
+  return {
+    signals, holding,
+    pendingBuy: !window && pending ? { signalDate: bars.at(-1)!.date } : undefined,
+    pendingSell: !window && pendingSell ? { signalDate: bars.at(-1)!.date } : undefined,
+  }
 }

@@ -192,7 +192,7 @@ export default function ThreeMarketSizingStudy(): JSX.Element {
       <h4 className="ss-h3">保留</h4>
       <ul className="ss-list">
         <li>余量很薄：年化只比对照多 {(m.C1.cagr - m.B.cagr).toFixed(2)}、比平均仓位恒定多 {(m.C1.cagr - m.K1.cagr).toFixed(2)} 个百分点；去掉 2008 年那段下跌后回撤只浅约 3 个百分点。</li>
-        <li>数据都被站内看过，只能算「历史上没被推翻」，不是样本外确认；不改综合策略、不改说明书，要不要开始前推记录由你决定。</li>
+        <li>数据都被站内看过，只能算「历史上没被推翻」，不是样本外确认；不改综合策略、不改说明书，月度前推已登记，满 36 个有效冻结月才判定。</li>
         <li>A 股估值用乐咕 PE，换中证官网 PE 以前的研究结论会变；港股 PE 来自亿牛，计算方法未公开；按月末算，月内真实回撤更深。</li>
         <li>港股通红利税、场内基金折溢价都没扣（对照与候选同受影响）。第二实现独立重算 {data.replication.n} 个数字完全一致。</li>
       </ul>
