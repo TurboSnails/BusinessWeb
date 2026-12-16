@@ -1,3 +1,4 @@
+import type { OwnerMarks } from '../ownerMarks'
 // 「我的持仓与收益」：顶部一排关键数字（市值、收益、对比 QQQ / SPY、现金占比、持仓数），走势图，再是一张可排序、可按主题筛选的持仓表。
 // 按研究持仓记录的份额从建仓日起买入持有，和同样本金买 QQQ、SPY 比。只读计划文档。
 import React, { useMemo, useState } from 'react'
@@ -64,6 +65,7 @@ function compareRows(a: HoldingRow, b: HoldingRow, key: SortKey, dir: 1 | -1, ti
 
 export function ModelTrackingView({
   doc,
+  marks,
   active = true,
   themeFilter,
   onThemeFilter,
@@ -72,6 +74,7 @@ export function ModelTrackingView({
   linkFor,
 }: {
   doc: PlanDocument
+  marks?: OwnerMarks
   active?: boolean
   /** 受控的主题筛选（null = 全部）；不传则组件自己管 */
   themeFilter?: string | null
@@ -90,7 +93,7 @@ export function ModelTrackingView({
     () => (inputs.positions.length ? [...inputs.positions.map(p => p.symbol).filter((s): s is string => !!s), ...BENCHMARKS] : []),
     [inputs.positions],
   )
-  const prices = usePriceData(symbols, active)
+  const prices = usePriceData(symbols, active && !marks)
   const [startInput, setStartInput] = useState('')
   const [mode, setMode] = useState<'usd' | 'index'>('index')
   const [sort, setSort] = useState<{ key: SortKey; dir: 1 | -1 }>(tiers ? { key: 'tier', dir: 1 } : { key: 'value', dir: -1 })
@@ -110,14 +113,15 @@ export function ModelTrackingView({
   const columns = tiers ? COLUMNS : COLUMNS.filter(c => c.key !== 'tier')
 
   const result = useMemo(
-    () => (prices.status === 'done' ? computeTracking({ positions: inputs.positions, cashUsd: inputs.cashUsd, book: prices.book, start: startInput || null }) : null),
-    [prices.status, prices.book, inputs, startInput],
+    () => (marks || prices.status === 'done' ? computeTracking({ positions: inputs.positions, cashUsd: inputs.cashUsd, book: marks?.book ?? prices.book, opening: marks?.opening, start: startInput || null }) : null),
+    [marks, prices.status, prices.book, inputs, startInput],
   )
   const holdings = useMemo(() => buildHoldingRows(doc.research, result), [doc.research, result])
 
   const method = (
     <details className="ip-note">
       <summary>说明</summary>
+      {marks ? <p>按模拟建仓的整股数跟踪，市值等于股数乘以报价。QQQ 和 SPY 按同期报价投入相同本金。收益只计算价格变化，不含分红、税费和交易成本。</p> : <>
       <p>
         这是按记录份额算的模型组合（纸面组合）：从建仓日起一直持有，不加减仓；价格用本站复权收盘价，分红按再投资算，不算交易费用和税。
         QQQ、SPY 用同一天、同样本金（起点组合市值，含记录的现金）买入作对比。
@@ -125,7 +129,7 @@ export function ModelTrackingView({
       <p>
         市值 = 股数 × 最新收盘价；占比 = 占本表合计市值；收益按复权价算（含分红），所以和「现价 ÷ 成本价」可能差一点；贡献 = 这条持仓的盈亏 ÷ 起点本金（百分点），各条相加等于组合收益。
         涨跌颜色沿用本页：涨红跌绿。
-      </p>
+      </p></>}
     </details>
   )
 
@@ -195,7 +199,7 @@ export function ModelTrackingView({
   } else if (!s) {
     chartArea = (
       <p className="ip-muted ip-track-wait" role="status" data-testid="ip-track-waiting">
-        {startInput ? `${ok.start} 之后还没有新的收盘价。` : `建仓日 ${ok.start} 之后还没有新的收盘价。`}下一个美股交易日收盘、价格更新后开始跟踪并画走势；上面先显示建仓时的数字。
+        {marks ? '等待下一批完整报价后显示收益走势。' : <>{startInput ? `${ok.start} 之后还没有新的收盘价。` : `建仓日 ${ok.start} 之后还没有新的收盘价。`}下一个美股交易日收盘、价格更新后开始跟踪并画走势；上面先显示建仓时的数字。</>}
       </p>
     )
   } else {
@@ -207,13 +211,15 @@ export function ModelTrackingView({
       <>
         <TrackingChart
           dates={ok.dates}
+          dateLabel={marks ? i => i === 0 && ok.start === ok.defaultStart ? ok.start + ' 建仓'
+            : i === ok.dates.length - 1 ? marks.asOf : ok.dates[i] + ' 收盘' : undefined}
           lines={lines}
-          tickFormat={v => (mode === 'index' ? v.toFixed(0) : v >= 1000 ? `$${(v / 1000).toFixed(0)}k` : `$${v.toFixed(0)}`)}
+          tickFormat={v => (mode === 'index' ? v.toFixed(marks && ok.start === ok.end ? 2 : 0) : v >= 1000 ? `$${(v / 1000).toFixed(0)}k` : `$${v.toFixed(0)}`)}
           format={(v, l) => {
             const base = l.values[0]
             return `${mode === 'index' ? v.toFixed(1) : usd(v)}（${pct(base > 0 ? v / base - 1 : 0)}）`
           }}
-          label={`组合与 QQQ、SPY 的${mode === 'index' ? '起点 = 100 指数' : '美元市值'}走势：${ok.start} 至 ${ok.end}，共 ${ok.dates.length} 个交易日。组合 ${pct(s.portfolio.totalReturn, 2)}，QQQ ${pct(s.bench.QQQ.totalReturn, 2)}，SPY ${pct(s.bench.SPY.totalReturn, 2)}。`}
+          label={`组合与 QQQ、SPY 的${mode === 'index' ? '起点 = 100 指数' : '美元市值'}走势：${ok.start} 至 ${ok.end}，共 ${new Set(ok.dates).size} 个交易日。组合 ${pct(s.portfolio.totalReturn, 2)}，QQQ ${pct(s.bench.QQQ.totalReturn, 2)}，SPY ${pct(s.bench.SPY.totalReturn, 2)}。`}
         />
         <ul className="ip-track-legend" aria-hidden="true">
           {lines.map(l => (
@@ -286,18 +292,18 @@ export function ModelTrackingView({
       <div className="ip-kpis" data-testid="ip-kpis" data-waiting={waiting ? 'true' : undefined}>
         <div className="ip-kpi ip-kpi--lead">
           <span>当前市值</span>
-          <strong>{usd(navEnd)}</strong>
+          <strong>{usd(navEnd, marks ? 2 : 0)}</strong>
           <small>本金 {usd(capital)}</small>
         </div>
         <div className="ip-kpi ip-kpi--lead" data-testid="ip-track-summary">
           <span>累计收益</span>
           <strong className={tone(totalReturn)}>
-            {signedUsd(gain)} <em>{pct(totalReturn, 2)}</em>
+            {marks ? (gain > 0 ? '+' : '') + usd(gain, 2) : signedUsd(gain)} <em>{pct(totalReturn, 2)}</em>
           </strong>
           <small>
             {s
               ? `${s.portfolio.annualized !== null ? `年化 ${pct(s.portfolio.annualized)}` : '满一年后显示年化'} · 最大回撤 ${pct(s.portfolio.drawdown.depth)}`
-              : '下一个收盘后开始计算'}
+              : marks ? '等待下一批报价' : '下一个收盘后开始计算'}
           </small>
         </div>
         {BENCHMARKS.map(b => {
@@ -311,9 +317,9 @@ export function ModelTrackingView({
           )
         })}
         <div className="ip-kpi">
-          <span>{pendingSlot?.budgetUsd ? '可用现金占比' : '现金占比'}</span>
+          <span>{marks ? '可用现金占当前市值' : pendingSlot?.budgetUsd ? '可用现金占比' : '现金占比'}</span>
           <strong>{share(navEnd > 0 ? availableCash / navEnd : null, pendingSlot?.budgetUsd ? 2 : 1)}</strong>
-          <small>{usd(availableCash)}{pendingSlot?.budgetUsd ? ` · 已扣除${pendingSlot.label}预留` : ''}</small>
+          <small>{usd(availableCash, marks ? 2 : 0)}{pendingSlot?.budgetUsd ? ` · 已扣除${pendingSlot.label}预留` : ''}</small>
         </div>
         <div className="ip-kpi">
           <span>{tiers ? '证券数' : '持仓数'}</span>
@@ -324,7 +330,7 @@ export function ModelTrackingView({
       <p className="ip-muted ip-track-meta">
         {ok ? (
           <>
-            起点 {ok.start}（{startInput ? '你选的日期' : '建仓日'}{startInput && ok.start !== startInput ? '，顺延到下一个交易日' : ''}）· 截至 {ok.end} · 本金{' '}
+            起点 {ok.start}（{startInput ? '你选的日期' : '建仓日'}{startInput && ok.start !== startInput ? '，顺延到下一个交易日' : ''}）· 截至 {marks?.asOf ?? ok.end}{marks && marks.asOf.length > 10 && ' 美东时间'} · 本金{' '}
             {usd(ok.capital, 2)}
             {ok.cashUsd > 0 ? `（含现金 ${usd(ok.cashUsd, 2)}）` : ''}。
             {ok.cappedBy ? ` 有持仓的价格只更新到 ${ok.cappedBy}，整体截至这天。` : ''}
@@ -343,6 +349,7 @@ export function ModelTrackingView({
             <input
               type="date"
               value={startInput || ok.defaultStart || ok.start}
+              min={marks ? ok.defaultStart ?? undefined : undefined}
               max={ok.end}
               onChange={e => setStartInput(e.target.value === ok.defaultStart ? '' : e.target.value)}
             />
@@ -490,7 +497,7 @@ export function ModelTrackingView({
                 <td className="ip-num" data-label="股数">{r.sharesText ?? '—'}</td>
                 <td className="ip-num" data-label="成本价">{r.costPrice !== null ? usd(r.costPrice, 2) : '—'}</td>
                 <td className="ip-num" data-label="现价">{r.price !== null ? usd(r.price, 2) : '—'}</td>
-                <td className="ip-num" data-label="市值">{r.value !== null ? usd(r.value) : '—'}</td>
+                <td className="ip-num" data-label="市值">{r.value !== null ? usd(r.value, marks ? 2 : 0) : '—'}</td>
                 <td className="ip-num" data-label="占比">
                   {share(r.weight)}
                   {tiers?.[r.id] && r.weight !== null ? <TargetNote actual={r.weight * 100} target={tiers[r.id].target} /> : null}
@@ -509,7 +516,7 @@ export function ModelTrackingView({
                 <td className="ip-num" data-label="股数" />
                 <td className="ip-num" data-label="成本价" />
                 <td className="ip-num" data-label="现价" />
-                <td className="ip-num" data-label="市值">{usd(sub.value)}</td>
+                <td className="ip-num" data-label="市值">{usd(sub.value, marks ? 2 : 0)}</td>
                 <td className="ip-num" data-label="占比">{share(sub.weight)}</td>
                 <td className={`ip-num ${tone(sub.ret) ?? ''}`} data-label="收益">{pct(sub.ret, 2)}</td>
                 <td className={`ip-num ${tone(sub.contrib) ?? ''}`} data-label="贡献（百分点）">{sub.contrib === null ? '—' : pts(sub.contrib)}</td>

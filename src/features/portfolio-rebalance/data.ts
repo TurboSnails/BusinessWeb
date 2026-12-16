@@ -53,7 +53,7 @@ export async function loadPriceBook(symbols: string[], fetcher?: Fetcher): Promi
   const unique = [...new Set(symbols)]
   const entries = await Promise.all(unique.map(async symbol => {
     const body = await readJson(`${ROOT}/${encodeURIComponent(symbol)}.json`, symbol, fetcher) as {
-      symbol?: unknown; dates?: unknown; adjClose?: unknown
+      symbol?: unknown; dates?: unknown; adjClose?: unknown; close?: unknown
     }
     if (body.symbol !== symbol || !Array.isArray(body.dates) || !Array.isArray(body.adjClose)
       || body.dates.length === 0 || body.dates.length !== body.adjClose.length
@@ -64,7 +64,9 @@ export async function loadPriceBook(symbols: string[], fetcher?: Fetcher): Promi
     for (let i = 1; i < body.dates.length; i += 1) {
       if (body.dates[i] <= body.dates[i - 1]) throw new Error(`${symbol} 价格日期未按升序排列`)
     }
-    return [symbol, { dates: body.dates, adjClose: body.adjClose }] as const
+    const close = Array.isArray(body.close) && body.close.length === body.dates.length &&
+      body.close.every(v => Number.isFinite(v) && v > 0) ? body.close : undefined
+    return [symbol, { dates: body.dates, adjClose: body.adjClose, ...(close && { close }) }] as const
   }))
   return Object.fromEntries(entries)
 }

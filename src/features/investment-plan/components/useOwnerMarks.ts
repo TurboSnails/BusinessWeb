@@ -1,0 +1,42 @@
+import { useEffect, useMemo, useState } from 'react'
+import { OWNER_ENTRY } from '../ownerPortfolio'
+import { isCompleteQuote, ownerMarks, type Quotes } from '../ownerMarks'
+import { usePriceData } from './usePriceData'
+
+const codes = OWNER_ENTRY ? Object.keys(OWNER_ENTRY.prices) : []
+const endpoint = (import.meta.env.VITE_API_BASE || '').replace(/\/$/, '') + '/api/market-data/owner-quotes'
+
+export function useOwnerMarks() {
+  const { book } = usePriceData(codes, !!OWNER_ENTRY)
+  const [latest, setLatest] = useState<Quotes | null>(null)
+  useEffect(() => {
+    if (!OWNER_ENTRY) return
+    let active = true
+    let pending = false
+    async function refresh() {
+      if (document.hidden || pending) return
+      pending = true
+      try {
+        const response = await fetch(endpoint, { signal: AbortSignal.timeout(10000) })
+        if (!response.ok) return
+        const batch: unknown = await response.json()
+        if (active && isCompleteQuote(batch, codes)) {
+          setLatest(old => old && old.asOf >= batch.asOf ? old : batch)
+        }
+      } catch {
+        // 保留最近一批完整行情及其时间，首次失败则显示收盘价或建仓价。
+      } finally {
+        pending = false
+      }
+    }
+    void refresh()
+    const timer = window.setInterval(refresh, 60000)
+    document.addEventListener('visibilitychange', refresh)
+    return () => {
+      active = false
+      window.clearInterval(timer)
+      document.removeEventListener('visibilitychange', refresh)
+    }
+  }, [])
+  return useMemo(() => OWNER_ENTRY ? ownerMarks(OWNER_ENTRY, book, latest) : undefined, [book, latest])
+}

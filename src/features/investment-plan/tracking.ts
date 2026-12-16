@@ -151,6 +151,8 @@ export function computeTracking(input: {
   cashUsd: number
   book: Readonly<Record<string, PriceSeries | undefined>>
   start?: string | null
+  /** 盘中模拟建仓的成交价和同期基准价，在当日第一笔后续估值之前单列。 */
+  opening?: Record<string, number>
 }): TrackingResult {
   const missing = BENCHMARKS.filter(b => !input.book[b]?.dates.length)
   if (missing.length) return { state: 'no-benchmark', missing }
@@ -189,11 +191,18 @@ export function computeTracking(input: {
   if (!calendar.length) return { state: 'no-dates', start, excluded }
 
   const aligned = included.map(p => alignToCalendar(input.book[p.symbol!]!, calendar))
+  const opening = start === defaultStart ? input.opening : undefined
+  const benchmarkValues = BENCHMARKS.map(b => alignToCalendar(input.book[b]!, calendar) as number[])
+  if (opening) {
+    calendar.unshift(start)
+    included.forEach((p, i) => aligned[i].unshift(opening[p.symbol!]))
+    BENCHMARKS.forEach((b, i) => benchmarkValues[i].unshift(opening[b]))
+  }
   const nav = calendar.map((_, i) => input.cashUsd + included.reduce((sum, p, k) => sum + p.shares * (aligned[k][i] as number), 0))
   const capital = nav[0]
   const bench = {} as Record<Benchmark, number[]>
-  for (const b of BENCHMARKS) {
-    const vals = alignToCalendar(input.book[b]!, calendar) as number[]
+  for (const [i, b] of BENCHMARKS.entries()) {
+    const vals = benchmarkValues[i]
     bench[b] = vals.map(v => (capital * v) / vals[0])
   }
   const last = calendar.length - 1

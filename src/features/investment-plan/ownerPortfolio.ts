@@ -1,4 +1,4 @@
-// 公开的模拟持仓。周样本与建仓收盘价在调仓时冻结，日常行情只改变跟踪净值。
+// 公开的模拟持仓。周样本与建仓报价在调仓时冻结，日常行情只改变跟踪净值。
 import snapshot from './ownerAllocation.json'
 import { allocateTargets, TIER_TARGET_PCT, type OwnerTier } from './ownerKelly'
 import { NON_SECURITY_EXPOSURE } from './researchImport'
@@ -8,8 +8,8 @@ import { createEmptyPlan, type HoldingFx, type PlanDocument, type ResearchPositi
 
 export const OWNER_START = snapshot.start
 export const OWNER_CAPITAL_USD = 160000
-export const OWNER_FX: HoldingFx = { rate: '6.7066', asOf: OWNER_START, source: 'cfets-ccpr' }
-const VERIFIED_AT = OWNER_START + 'T21:00:00.000Z'
+export const OWNER_FX: HoldingFx = { rate: snapshot.fx, asOf: OWNER_START, source: 'cfets-ccpr' }
+const VERIFIED_AT = snapshot.verifiedAt
 export type { OwnerTier } from './ownerKelly'
 export const OWNER_TIER_LABEL: Record<OwnerTier, string> = { 1: '第一档', 2: '第二档', 3: '第三档', 4: '第四档', 5: '第五档' }
 
@@ -46,6 +46,10 @@ export const OWNER_SLOTS = snapshot.groups.flatMap((group, i) => {
   return [{ ...group, ...estimate, tier, lines }]
 })
 export const OWNER_LINES: readonly OwnerLine[] = OWNER_SLOTS.flatMap(s => s.lines).filter(l => Number(l.shares) > 0)
+export const OWNER_ENTRY = {
+  asOf: snapshot.asOf,
+  prices: { ...snapshot.benchmarks, ...Object.fromEntries(OWNER_LINES.map(l => [l.code, Number(l.price)])) },
+}
 export const OWNER_CASH_USD = ((OWNER_CAPITAL_USD * 100 - OWNER_LINES.reduce((sum, l) => sum + Math.round(Number(l.costUsd) * 100), 0)) / 100).toFixed(2)
 
 // 未选定标的前按第二档标准预留，仍属于现金，不生成持仓、交易或收益。

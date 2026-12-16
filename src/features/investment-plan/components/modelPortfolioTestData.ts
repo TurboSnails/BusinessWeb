@@ -67,7 +67,7 @@ export const fakeOwnerModule = async () => {
     CHINA_RESERVE: { label: '中概股', tier: 2, target: 0, budgetUsd: 0 },
     OWNER_SLOTS: [], CHINA_OPTIONS: [], OBSERVATION_ROOM: [], OWNER_CUTOFF: DAY0,
     OWNER_CASH_USD: '1000.00', OWNER_TIER_LABEL: {},
-    OWNER_START: DAY0,
+    OWNER_START: DAY0, OWNER_ENTRY: null,
     OWNER_CAPITAL_USD: 17400,
     OWNER_LINES: FAKE_OWNER_LINES,
   }

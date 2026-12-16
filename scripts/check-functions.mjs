@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { copyFile, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { copyFile, cp, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 
@@ -13,6 +13,8 @@ try {
   await mkdir(join(directory, 'server/knowledge'), { recursive: true })
   // 函数引用的共享纯 JS 模块（server/market.mjs → proportional-adjust、候选池身份 → security-id）：tsc 只读 .d.mts，不输出 .mjs
   await mkdir(join(directory, 'scripts/lib'), { recursive: true })
+  // market-data 聚合器加载行情路由时也会导入 GPU 报价模块及其嵌套依赖。
+  await cp('scripts/lib/gpu-rent', join(directory, 'scripts/lib/gpu-rent'), { recursive: true })
   for (const name of await readdir('scripts/lib')) if (name.endsWith('.mjs') && !name.includes('.test.')) await copyFile(resolve(`scripts/lib/${name}`), join(directory, 'scripts/lib', name))
   for (const file of ['api/china-stock.js', 'api/grid-market.js', 'server/market.mjs', 'api/cls-plate.js', 'server/sectorHistory.js', 'server/knowledge/links.mjs']) await copyFile(resolve(file), join(directory, file))
   await mkdir(join(directory, 'server/functions'), { recursive: true })
@@ -48,6 +50,7 @@ for (const [request, code] of [[{method:'POST',headers:{}},405],[{method:'GET',h
 console.log('Candidate alerts digest + weekly mode (TS from src, native ESM) load and reject unconfigured requests: passed');
 const planRes=res(); await planSync({method:'GET',headers:{}},planRes); assert.equal(planRes.code,503);
 const planPost=res(); await planSync({method:'POST',headers:{}},planPost); assert.equal(planPost.code,405);
+const quoteRes=res(); await marketData({method:'POST',query:{marketRoute:'owner-quotes'}},quoteRes); assert.equal(quoteRes.code,405);
 const agg=res(); await marketData({method:'GET',headers:{},query:{marketRoute:'plan-sync'}},agg); assert.equal(agg.code,503);
 console.log('Plan-sync wrapper + aggregator lazy route reject unconfigured requests: passed');
 for (const [request, code] of [[{method:'GET',headers:{},query:{marketRoute:'blog',action:'list'}},503],[{method:'POST',headers:{},query:{marketRoute:'blog',action:'unlock'}},503],[{method:'GET',headers:{},query:{marketRoute:'blog',action:'create'}},405],[{method:'POST',headers:{},query:{marketRoute:'blog',action:'image'},body:{contentType:'image/png',size:1}},503],[{method:'GET',headers:{},query:{marketRoute:'blog',action:'sitemap'}},503]]) { const response=res(); await marketData(request,response); assert.equal(response.code,code); }

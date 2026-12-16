@@ -1,3 +1,4 @@
+import type { OwnerMarks } from '../ownerMarks'
 // 作者持仓区的「仓位控制建议」：一、半凯利 + 仓位硬上限（逐只试算，以档位目标为准）；二、彼得·林奇真实的仓位配置。
 // 只给参考上限，不是买卖指令。事实与引文只用 docs/research/position-sizing-2026-12-02/SOURCES.md 核对过的内容。
 // 胜率是访客的主观输入，连同手填的赔率只存在组件状态和本机浏览器（localStorage，读写失败就只在本次有效）。
@@ -181,12 +182,14 @@ function WinRateInput({ code, p, onP }: { code: string; p: number; onP: (raw: st
 
 export function PositionSizingSection({
   doc,
+  marks,
   lines,
   themeCap,
   drawdownLine,
   loadResearch = loadHoldingResearch,
 }: {
   doc: PlanDocument
+  marks?: OwnerMarks
   lines: readonly SizingLine[]
   /** 主题上限（占组合，0~1） */
   themeCap?: number
@@ -195,7 +198,7 @@ export function PositionSizingSection({
   loadResearch?: (codes: readonly string[]) => Promise<Record<string, HoldingResearch>>
 }): JSX.Element {
   const { line, prices } = useStressCheck(doc, drawdownLine)
-  const [research, setResearch] = useState<Record<string, HoldingResearch> | null | undefined>(undefined)
+  const [rawResearch, setResearch] = useState<Record<string, HoldingResearch> | null | undefined>(undefined)
   const [stored, setStored] = useState<Stored>(readStored)
   const [bDraft, setBDraft] = useState<Record<string, string>>(() => {
     const s = readStored()
@@ -258,7 +261,17 @@ export function PositionSizingSection({
     setBatchP('50')
   }
 
-  const weights = currentWeights(doc, prices.book)
+  const research = useMemo(() => {
+    if (!rawResearch || !marks) return rawResearch
+    const updated = { ...rawResearch }
+    for (const [code, item] of Object.entries(rawResearch)) {
+      if (item.scenario && marks.prices[code]) updated[code] = {
+        ...item, scenario: { ...item.scenario, price: marks.prices[code], priceDate: marks.asOf },
+      }
+    }
+    return updated
+  }, [rawResearch, marks])
+  const weights = currentWeights(doc, marks?.book ?? prices.book)
   // 组合层上限：最深一次历史情景要守住回撤线时，股票 + 加密合计约需不超过的比例；已在线内则不另设
   const portfolioCap = line ? line.riskyShareForLine : null
   const odds: Record<string, Odds> = {}
@@ -356,7 +369,7 @@ export function PositionSizingSection({
 
       <p className="ip-muted" data-testid="ip-sizing-summary">
         这里用研究情景和自填胜率做独立试算，不改动上方的周收益模型。按当前输入，{sized.rows.length} 只里有 {overCount} 只的当前占比高于建议上限。
-        {weights.asOf ? `当前占比按 ${weights.asOf} 收盘价计` : '当前占比在价格载入前按成本计'}
+        {marks ? `当前占比与持仓表同步（${marks.label}）` : weights.asOf ? `当前占比按 ${weights.asOf} 收盘价计` : '当前占比在价格载入前按成本计'}
         {weights.costOnly.length ? `，${weights.costOnly.join('、')} 没有价格数据、按成本计` : ''}。
         胜率 50% 时，赔率低于 1 的持仓全凯利为 0；这说明研究页的悲观情景离现价比基准情景更远，不等于必须卖出。
       </p>
@@ -366,7 +379,7 @@ export function PositionSizingSection({
         <summary>计算步骤：赔率、胜率、半凯利与{themeCap == null ? '' : '三道'}硬上限怎么来的</summary>
         <ul className="ip-sizing-steps">
           <li>
-            赔率 b =（基准情景价 − 现价）÷（现价 − 悲观情景价），取自本站公司研究页
+            赔率 b =（基准情景价 − 现价）÷（现价 − 悲观情景价），悲观与基准情景取自本站公司研究页
             {priceDate ? `（现价为 ${priceDate} 行情）` : ''}。这是把三情景压成「涨到基准」「跌到悲观」两种结果的粗算。
           </li>
           <li>

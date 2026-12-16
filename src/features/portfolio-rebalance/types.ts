@@ -3,7 +3,7 @@
 // 计划：docs/superpowers/plans/2026-11-22-portfolio-rebalance-lab.md
 
 /** 单个代码的复权收盘价序列，dates 升序 YYYY-MM-DD，与 adjClose 等长 */
-export type Series = { dates: string[]; adjClose: number[] }
+export type Series = { dates: string[]; adjClose: number[]; close?: number[] }
 export type PriceBook = Record<string, Series>
 
 export type Rule =

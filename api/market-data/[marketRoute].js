@@ -1,4 +1,5 @@
-// 五个只读数据接口、Vercel Cron 派发与候选池提醒邮件共用一个函数部署（Hobby 函数数量有限），保留原有公开 URL。
+// 多个只读数据接口、Vercel Cron 派发与候选池提醒邮件共用一个函数部署（Hobby 函数数量有限），保留原有公开 URL。
+import ownerQuotes from '../../server/functions/owner-quotes.js'
 import macro from '../../server/functions/macro.js'
 import indexes from '../../server/functions/indexes.js'
 import sentiment from '../../server/functions/sentiment.js'
@@ -7,6 +8,7 @@ import aiTokenEconomics from '../../server/functions/ai-token-economics.js'
 import cronDispatch from '../../server/functions/cron-dispatch.js'
 
 const handlers = new Map([
+  ['owner-quotes', ownerQuotes],
   ['macro', macro], ['indexes', indexes],
   ['sentiment', sentiment], ['daily-analysis', dailyAnalysis],
   ['ai-token-economics', aiTokenEconomics],

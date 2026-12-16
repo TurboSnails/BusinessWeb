@@ -42,7 +42,7 @@ export function OwnerObjectiveCard({ owner = OBJECTIVE.owner }: { owner?: Owner 
   return (
     <section className="ip-owner-objective" aria-labelledby="ip-owner-objective-title" data-testid="ip-owner-objective">
       <h2 id="ip-owner-objective-title" className="ip-h2">
-        按新目标看这组持仓
+        旧组合回顾（12 月 4 日）
       </h2>
       <p className="ip-muted">
         以下为旧组合评估，未包含本次模拟调仓。新目标（2026-12-06）：比一直持有标普 500（SPY），年化多出的要大于回撤加深的，年化最多少 1 个百分点。按 {owner.pricesAsOf} 收盘的持仓快照计算，之后调过仓，数字待重算。

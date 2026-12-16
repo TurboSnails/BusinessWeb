@@ -1,5 +1,12 @@
 {
-  "start": "2026-12-15",
+  "start": "2026-12-16",
+  "asOf": "2026-12-16 15:17:40",
+  "verifiedAt": "2026-12-16T20:17:40.000Z",
+  "fx": "6.7061",
+  "benchmarks": {
+    "QQQ": 641.15,
+    "SPY": 698.04
+  },
   "cutoff": "2026-12-11",
   "groups": [
     {
@@ -11,13 +18,13 @@
           "code": "AVGO",
           "name": "博通",
           "portion": 60,
-          "price": 349.95
+          "price": 364.02
         },
         {
           "code": "MRVL",
           "name": "迈威尔科技",
           "portion": 40,
-          "price": 149.16
+          "price": 160.13
         }
       ],
       "wins": 88,
@@ -34,7 +41,7 @@
           "code": "CBRS",
           "name": "Cerebras",
           "portion": 100,
-          "price": 108.97
+          "price": 127.04
         }
       ],
       "wins": 12,
@@ -50,7 +57,7 @@
           "code": "TSM",
           "name": "台积电",
           "portion": 100,
-          "price": 317.41
+          "price": 334.14
         }
       ],
       "wins": 91,
@@ -66,7 +73,7 @@
           "code": "NTRA",
           "name": "Natera",
           "portion": 100,
-          "price": 297.44
+          "price": 324.05
         }
       ],
       "wins": 92,
@@ -82,7 +89,7 @@
           "code": "AXP",
           "name": "美国运通",
           "portion": 100,
-          "price": 289.59
+          "price": 288.88
         }
       ],
       "wins": 90,
@@ -98,13 +105,13 @@
           "code": "GOOG",
           "name": "谷歌",
           "portion": 55,
-          "price": 258.92
+          "price": 262.2
         },
         {
           "code": "MSFT",
           "name": "微软",
           "portion": 45,
-          "price": 422.28
+          "price": 424.99
         }
       ],
       "wins": 83,
@@ -120,7 +127,7 @@
           "code": "RKLB",
           "name": "Rocket Lab",
           "portion": 100,
-          "price": 57.02
+          "price": 54.51
         }
       ],
       "wins": 84,
@@ -137,7 +144,7 @@
           "name": "白银",
           "portion": 100,
           "kind": "silver",
-          "price": 38.58
+          "price": 38.08
         }
       ],
       "wins": 82,

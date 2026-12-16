@@ -69,3 +69,12 @@
   .owner-seats__row + .owner-seats__row { margin-top: 3px; }
   .owner-seats__watch span { min-height: 34px; }
 }
+.owner-seats .owner-seats__quotes { margin: 0 0 10px; font-size: .85rem; color: var(--text-secondary); }
+.owner-seats__grid .owner-seats__mark {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 8px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}

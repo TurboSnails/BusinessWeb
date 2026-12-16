@@ -31,7 +31,7 @@ const NOW = '2026-11-28T12:00:00.000Z'
 const TOOLS = '计划工具（可选）：预算、配置类别、检查日、复盘、备份'
 const STRESS = '如果历史重演：这些持仓放回过去的危机'
 const SIZING = '仓位控制建议'
-const OBJECTIVE = '按新目标看这组持仓'
+const OBJECTIVE = '旧组合回顾（12 月 4 日）'
 const VALUATION = '估值与财报：每只的市盈率、组合对比标普 500'
 const BOOKS = '两本账：长线与波段'
 const row = (id: string, label: string, code: string | null, shares: string, usd: string, tag: string): ResearchPosition => ({

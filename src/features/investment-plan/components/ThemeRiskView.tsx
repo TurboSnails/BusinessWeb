@@ -1,3 +1,4 @@
+import type { OwnerMarks } from '../ownerMarks'
 // 「仓位分布与风险」：构成环形图 → 按主题（条数、金额、占比、上限）→ 和 QQQ / SPY 的重合与相关 → 每条的历史波动分档。只读计划文档。
 // 默认人民币口径、主题上限存本机；作者持仓传 allowThemeCaps={false}和 currency="USD"（按现价美元市值汇总主题）。
 // 传 onThemePick 时，主题表的主题名和「按主题」环形图的图例可点，用来筛选上面的持仓表。
@@ -39,6 +40,7 @@ type ThemeLine = {
 
 export function ThemeRiskView({
   doc,
+  marks,
   active = true,
   allowThemeCaps = true,
   currency = 'CNY',
@@ -46,6 +48,7 @@ export function ThemeRiskView({
   onThemePick,
 }: {
   doc: PlanDocument
+  marks?: OwnerMarks
   active?: boolean
   /** 关闭时只汇总主题，不读取或写入本机限额 */
   allowThemeCaps?: boolean
@@ -84,8 +87,9 @@ export function ThemeRiskView({
     const out: Record<string, PriceInfo> = {}
     for (const [sym, ser] of Object.entries(prices.book)) out[sym] = { last: ser.adjClose[ser.adjClose.length - 1], name: prices.names[sym] }
     for (const [sym, name] of Object.entries(prices.names)) if (!out[sym]) out[sym] = { last: NaN, name }
+    if (marks) for (const [code, last] of Object.entries(marks.prices)) out[code] = { last, name: prices.names[code] }
     return out
-  }, [prices.book, prices.names])
+  }, [prices.book, prices.names, marks])
   const rowFxUsd = doc.research.find(r => r.holding?.currency === 'USD' && r.holding.fx)?.holding?.fx?.rate
   const needFx = active && !rowFxUsd && doc.research.some(r => r.mark.value && !(r.holding?.currency === 'USD' && r.holding.amount))
   const fxTable = useFxTable(needFx)
@@ -271,7 +275,7 @@ export function ThemeRiskView({
         <summary>说明</summary>
         {usdMode ? (
           <p>
-            按每条持仓的「主题标签」分组，市值和上面的构成图同一口径（份额 × 最新收盘价，现金按记录金额），占组合 = 本主题市值 ÷ 全部持仓市值（含现金）。
+            按每条持仓的「主题标签」分组，市值和上面的构成图同一口径（份额 × 最新报价，现金按记录金额），占组合 = 本主题市值 ÷ 全部持仓市值（含现金）。
             {view.multiTagged ? ' 有持仓同时标了多个主题，它的市值在每个主题里都算一次，所以各主题占比相加会超过 100%。' : ''}
           </p>
         ) : (
@@ -305,7 +309,7 @@ export function ThemeRiskView({
               <summary>说明</summary>
               <p>
                 口径：
-                {composition.basis.market ? `${composition.basis.market} 条按现价市值（份额 × 最新收盘价，和组合跟踪同一份价格）` : ''}
+                {composition.basis.market ? `${composition.basis.market} 条按现价市值（份额 × 最新报价，和组合跟踪同一份价格）` : ''}
                 {composition.basis.market && composition.basis.recorded ? '，' : ''}
                 {composition.basis.recorded ? `${composition.basis.recorded} 条按记录的金额（美元原币，或人民币市值按 1 美元 = ${usdCny ? usdCny.toFixed(4) : '—'} 元折算）` : ''}
                 。占比都是占持仓合计；低于 2% 的几类并成「其他」（现金单列）。

@@ -1,3 +1,4 @@
+import type { OwnerMarks } from '../ownerMarks'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, Binoculars } from 'lucide-react'
 import { CHINA_RESERVE, CHINA_OPTIONS, OBSERVATION_ROOM, OWNER_CAPITAL_USD, OWNER_CASH_USD, OWNER_CUTOFF, OWNER_LINES, OWNER_SLOTS, OWNER_TIER_LABEL } from '../ownerPortfolio'
@@ -8,7 +9,7 @@ const money = (n: number) => '$' + n.toLocaleString('en-US', { minimumFractionDi
 const pct = (n: number) => (n * 100).toFixed(1) + '%'
 type Lookup = (code: string) => { href: string; title: string } | null
 
-export function OwnerSeats({ linkFor }: { linkFor: Lookup }) {
+export function OwnerSeats({ linkFor, marks }: { linkFor: Lookup; marks?: OwnerMarks }) {
   function asset(code: string, label: string) {
     if (code === 'SLV') return <a href="https://www.ishares.com/us/products/239855/ishares-silver-trust-fund" target="_blank" rel="noopener noreferrer" title="查看 iShares 白银信托">{label}</a>
     const link = linkFor(code)
@@ -30,6 +31,7 @@ export function OwnerSeats({ linkFor }: { linkFor: Lookup }) {
         <span>中概股预留 <b>{CHINA_RESERVE.target}%</b></span>
         <span>剩余现金 <b>{freeTarget}%</b></span>
       </div>
+      {marks && <p className="owner-seats__quotes">{marks.label} · 美元报价可能延迟，页面打开时每分钟检查更新</p>}
       <ol className="owner-seats__grid">
         {OWNER_SLOTS.map(s => (
           <li key={s.label} data-tier={s.tier}>
@@ -40,9 +42,15 @@ export function OwnerSeats({ linkFor }: { linkFor: Lookup }) {
             </div>
             <div className="owner-seats__row">
               {s.members.map(m => <span key={m.code}>{asset(m.code, m.code)}{m.portion < 100 && ' ' + m.portion + '%'}</span>)}
-              <span className="owner-seats__budget">{money(OWNER_CAPITAL_USD * s.target / 100)}</span>
+              <span className="owner-seats__budget">预算 {money(OWNER_CAPITAL_USD * s.target / 100)}</span>
             </div>
             {s.lines.length > 1 && <p>{s.lines.map(l => l.code + ' ' + money(OWNER_CAPITAL_USD * l.target / 100)).join(' · ')}</p>}
+            {marks && s.lines.map(l => (
+              <p className="owner-seats__mark" key={l.code}>
+                <span>{s.lines.length > 1 && l.code + ' · '}{l.shares} {l.kind === 'silver' ? '份' : '股'}</span>
+                <span>报价 ${marks.prices[l.code].toFixed(2)}</span>
+              </p>
+            ))}
             {s.manualTier != null && s.halfKelly === 0 && <p>手动保留{OWNER_TIER_LABEL[s.tier]} · 模型值 {pct(s.halfKelly)}</p>}
             {s.label === '白银' && <p>观察金银比反转，提前布局降息周期。</p>}
           </li>

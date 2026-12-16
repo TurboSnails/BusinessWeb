@@ -13,19 +13,19 @@ describe('ownerPortfolio', () => {
     expect(rows).toHaveLength(11)
     const cash = rows.filter(isCashRow)
     expect(cash).toHaveLength(1)
-    expect(cash[0].holding).toMatchObject({ currency: 'USD', amount: '31889.07', shares: null })
+    expect(cash[0].holding).toMatchObject({ currency: 'USD', amount: '31872.73', shares: null })
     const stockCents = rows.filter(r => !isCashRow(r)).reduce((a, r) => a + Math.round(Number(r.holding!.amount) * 100), 0)
-    expect(stockCents).toBe(12811093)
+    expect(stockCents).toBe(12812727)
     for (const gone of ['owner-btc', 'owner-meta', 'owner-googl', 'owner-panw', 'owner-pltr', 'owner-jbht', 'owner-pdd']) expect(rows.find(r => r.id === gone)).toBeUndefined()
     const totalCents = rows.reduce((a, r) => a + Math.round(Number(r.holding!.amount) * 100), 0)
     expect(totalCents).toBe(OWNER_CAPITAL_USD * 100)
   })
 
-  it('股数 × 成交价 ≈ 成本；人民币市值按 6.7066 折算到分', () => {
+  it('股数 × 成交价 ≈ 成本；人民币市值按 6.7061 折算到分', () => {
     for (const l of OWNER_LINES) expect(Math.abs(Number(l.shares) * Number(l.price) - Number(l.costUsd))).toBeLessThan(0.01)
     const cb = rows.find(r => r.id === 'owner-cbrs')!
-    expect(cb.mark.value).toEqual({ currency: 'CNY', amount: '160780.00' })
-    expect(cb.mark.asOf).toBe('2026-12-15')
+    expect(cb.mark.value).toEqual({ currency: 'CNY', amount: '160165.27' })
+    expect(cb.mark.asOf).toBe('2026-12-16')
   })
 
   it('形状和批量导入一致：美股都带 instrument，全部可跟踪', () => {
@@ -34,9 +34,12 @@ describe('ownerPortfolio', () => {
     const t = trackInputs(rows)
     expect(t.positions).toHaveLength(10)
     expect(t.noShares).toEqual([])
-    expect(t.cashUsd).toBeCloseTo(31889.07, 2)
+    expect(Object.fromEntries(t.positions.map(p => [p.symbol, p.shares]))).toEqual({
+      AVGO: 26, MRVL: 39, CBRS: 188, TSM: 47, NTRA: 74, AXP: 38, GOOG: 23, MSFT: 11, RKLB: 293, SLV: 294,
+    })
+    expect(t.cashUsd).toBeCloseTo(31872.73, 2)
     const freeCash = t.cashUsd - CHINA_RESERVE.budgetUsd
-    expect(freeCash).toBeCloseTo(15889.07, 2)
+    expect(freeCash).toBeCloseTo(15872.73, 2)
     expect(freeCash / OWNER_CAPITAL_USD).toBeLessThan(.10)
   })
 

@@ -6,6 +6,7 @@ import InvestmentOutline from '../../../components/InvestmentOutline'
 import { Link } from 'react-router-dom'
 import { holdingLink, useCompanyRefIndex } from '../../master-holdings/links'
 import { CHINA_RESERVE, OWNER_LINES, ownerPlanDocument, ownerTiers } from '../ownerPortfolio'
+import { useOwnerMarks } from './useOwnerMarks'
 import { OwnerSeats } from './OwnerSeats'
 import { ModelTrackingView } from './ModelTrackingView'
 import { OwnerBooksSection } from './OwnerBooksSection'
@@ -16,6 +17,7 @@ import { StressSection } from './StressSection'
 import { ThemeRiskView } from './ThemeRiskView'
 
 export function OwnerPortfolioView(): JSX.Element {
+  const marks = useOwnerMarks()
   const doc = useMemo(() => ownerPlanDocument(), [])
   const tiers = useMemo(() => ownerTiers(), [])
   const [theme, setTheme] = useState<string | null>(null)
@@ -50,17 +52,17 @@ export function OwnerPortfolioView(): JSX.Element {
         { id: 'ip-sizing-title', label: '仓位控制' },
         { id: 'ip-owner-valuation-title', label: '估值财报' },
         { id: 'ip-owner-books-title', label: '持仓依据' },
-        { id: 'ip-owner-objective-title', label: '目标评估' },
+        { id: 'ip-owner-objective-title', label: '旧组合回顾' },
         { id: 'ip-owner-rules-title', label: '策略规则' },
       ]} />
       <section className="ip-holdings" aria-labelledby="ip-holdings-title">
         <h2 id="ip-holdings-title" className="ip-h2">
           我的持仓与收益
         </h2>
-        <OwnerSeats linkFor={linkFor} />
-        <ModelTrackingView doc={doc} themeFilter={theme} onThemeFilter={setTheme} tiers={tiers} pendingSlot={CHINA_RESERVE} linkFor={linkFor} />
+        <OwnerSeats marks={marks} linkFor={linkFor} />
+        <ModelTrackingView marks={marks} doc={doc} themeFilter={theme} onThemeFilter={setTheme} tiers={tiers} pendingSlot={CHINA_RESERVE} linkFor={linkFor} />
       </section>
-      <ThemeRiskView doc={doc} allowThemeCaps={false} currency="USD" activeTheme={theme} onThemePick={pickFromBelow} />
+      <ThemeRiskView marks={marks} doc={doc} allowThemeCaps={false} currency="USD" activeTheme={theme} onThemePick={pickFromBelow} />
       <section className="ip-owner-stress" aria-labelledby="ip-owner-stress-title">
         <StressSection
           doc={doc}
@@ -71,8 +73,8 @@ export function OwnerPortfolioView(): JSX.Element {
           }
         />
       </section>
-      <PositionSizingSection doc={doc} lines={sizingLines} />
-      <OwnerValuationSection linkFor={linkFor} />
+      <PositionSizingSection marks={marks} doc={doc} lines={sizingLines} />
+      <OwnerValuationSection marks={marks} linkFor={linkFor} />
       <OwnerBooksSection linkFor={linkFor} />
       <OwnerObjectiveCard />
       <section className="ip-owner-rules" aria-labelledby="ip-owner-rules-title">

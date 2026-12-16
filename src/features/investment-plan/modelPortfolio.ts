@@ -5,7 +5,7 @@ import { fenToYuan, normalizeYuanInput, type Yuan } from './money'
 import type { ImportAlloc } from './researchImport'
 import { isCalendarDaySymbol } from './volatility'
 
-export type PriceSeries = { dates: readonly string[]; adjClose: readonly number[] }
+export type PriceSeries = { dates: readonly string[]; adjClose: readonly number[]; close?: readonly number[] }
 
 /** 份额的小数位上限（与计划文档 SHARES_RE 一致） */
 export const SHARE_DECIMALS = 4

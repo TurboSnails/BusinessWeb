@@ -23,12 +23,14 @@ function niceTicks(lo: number, hi: number, count = 4): number[] {
 
 export function TrackingChart({
   dates,
+  dateLabel,
   lines,
   format,
   tickFormat,
   label,
 }: {
   dates: string[]
+  dateLabel?: (i: number) => string
   lines: ChartLine[]
   /** 读数框里的数值写法 */
   format: (v: number, line: ChartLine, i: number) => string
@@ -124,7 +126,7 @@ export function TrackingChart({
   const shown = active ?? last
   const readout = (
     <>
-      <time dateTime={dates[shown]}>{dates[shown]}</time>
+      <time dateTime={dates[shown]}>{dateLabel?.(shown) ?? dates[shown]}</time>
       {lines.map(l => (
         <span key={l.key} className="ip-track-read" data-series={l.key}>
           {l.label} <strong>{format(l.values[shown], l, shown)}</strong>

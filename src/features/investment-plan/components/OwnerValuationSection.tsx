@@ -1,3 +1,4 @@
+import type { OwnerMarks } from '../ownerMarks'
 // /invest/my-plan「估值与财报」：作者每只持仓的市盈率、远期市盈率、相对标普 500，下次财报日；底部是按市值的组合综合读数。
 // 数据：public/data/owner-valuation.json（scripts/owner-valuation.mjs 每个交易日收盘后更新），算法见 ownerValuation.ts。
 import React, { useMemo, useState } from 'react'
@@ -26,21 +27,24 @@ function sortValue(r: ValuationRow, key: SortKey): number | null {
   return r.nextEarnings ? Date.parse(r.nextEarnings) : null
 }
 
-export function OwnerValuationSection({ linkFor, today: todayProp }: { linkFor?: (code: string) => Link_; today?: string }): JSX.Element {
+export function OwnerValuationSection({ linkFor, today: todayProp, marks }: { marks?: OwnerMarks; linkFor?: (code: string) => Link_; today?: string }): JSX.Element {
   const state = useOwnerValuation()
   const [sort, setSort] = useState<{ key: SortKey; dir: 1 | -1 }>({ key: 'weight', dir: -1 })
   const today = todayProp ?? localToday()
 
   const view = useMemo(() => {
     if (state.status !== 'done') return null
-    const { file } = state
+    const file = { ...state.file, items: { ...state.file.items } }
+    if (marks) for (const [code, item] of Object.entries(file.items)) {
+      if (marks.prices[code]) file.items[code] = { ...item, price: marks.prices[code] }
+    }
     // 白银和加密资产没有市盈率，不进这张表
     const lines = OWNER_LINES.filter(l => !l.kind)
     const rows = buildValuationRows(lines, file)
     const trailing = compositePe(lines, file, 'trailingEps')
     const forward = compositePe(lines, file, 'forwardEps')
     return { file, rows, trailing, forward }
-  }, [state])
+  }, [state, marks])
 
   const title = (
     <h2 id="ip-owner-valuation-title" className="ip-h2">
@@ -84,7 +88,7 @@ export function OwnerValuationSection({ linkFor, today: todayProp }: { linkFor?:
     <section className="ip-owner-valuation" aria-labelledby="ip-owner-valuation-title">
       {title}
       <p data-testid="ip-valuation-summary">
-        股票部分按现价市值计算，白银不计入。综合市盈率 <strong>{times(trailing.all)}</strong>
+        股票部分按现价市值计算，白银不计入。{marks && `股价与持仓表同步（${marks.label}）。`}综合市盈率 <strong>{times(trailing.all)}</strong>
         {spx ? <>，标普 500 是 {times(spx.trailing)}，{premiumText(premiumVs(trailing.all, spx.trailing))}</> : null}；
         远期市盈率 <strong>{times(forward.all)}</strong>
         {spx ? <>，标普 500 是 {times(spx.forward)}，{premiumText(premiumVs(forward.all, spx.forward))}</> : null}。
@@ -177,7 +181,7 @@ export function OwnerValuationSection({ linkFor, today: todayProp }: { linkFor?:
       <details className="ip-note">
         <summary>口径与来源</summary>
         <p>
-          市盈率 = 现价 ÷ 过去 12 个月每股盈利；远期市盈率 = 现价 ÷ 下一财年一致预期每股盈利；盈利为负记「亏损」。个股数据和下次财报日来自 Yahoo Finance，
+          市盈率 = 现价 ÷ 过去 12 个月每股盈利；远期市盈率 = 现价 ÷ 下一财年一致预期每股盈利；盈利为负记「亏损」。每股盈利和下次财报日来自 Yahoo Finance，
           标「预计」的是 Yahoo 按往年推算、公司还没正式公告的日期。数据 {file.asOf} 更新（每个交易日收盘后）。
         </p>
         <p>

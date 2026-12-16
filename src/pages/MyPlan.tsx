@@ -1,6 +1,6 @@
 import React, { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { OWNER_CAPITAL_USD, OWNER_START } from '../features/investment-plan/ownerPortfolio'
+import { OWNER_CAPITAL_USD, OWNER_START, OWNER_ENTRY } from '../features/investment-plan/ownerPortfolio'
 import { Callout, Page } from '../components/ui'
 import { localToday } from '../features/invest-start/checks'
 import { BackupControls } from '../features/investment-plan/components/BackupControls'
@@ -172,7 +172,7 @@ export default function MyPlan(): JSX.Element {
         </nav>
         {localView
           ? <p>在这里管理自己的预算、配置和检查日。换设备前请先备份。</p>
-          : <p>模拟本金 {OWNER_CAPITAL_USD.toLocaleString('en-US')} 美元，按 {OWNER_START} 收盘价建仓。未执行真实交易。</p>}
+          : <p>模拟本金 {OWNER_CAPITAL_USD.toLocaleString('en-US')} 美元，按美东时间 {OWNER_ENTRY?.asOf ?? OWNER_START} 的报价模拟建仓。未执行真实交易。</p>}
       </header>
 
       <p className="ip-muted ip-disclaimer-line" data-testid="ip-disclaimer">
