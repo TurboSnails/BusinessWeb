@@ -241,3 +241,9 @@ summary.lab-fails__summary:focus-visible { outline: 2px solid var(--accent-ink, 
 .lab-evaluation dt { font-weight: 600; }
 .lab-evaluation dd { margin: 0; font-variant-numeric: tabular-nums; }
 .lab-candidates > span { display: block; margin-top: 6px; }
+
+/* 总览首屏：红利低波＋四宽基择时（L-152） */
+.lab-lowvol .lab-basket__title { border-left-color: var(--accent-ink, var(--accent)); }
+.lab-lowvol .lab-basket__title .lab-grade { margin-left: 8px; }
+.lab-lowvol .lab-table { margin-bottom: 12px; }
+.lab-lowvol__notes { margin: 12px 0; padding-left: 1.2em; display: grid; gap: 4px; line-height: 1.6; }

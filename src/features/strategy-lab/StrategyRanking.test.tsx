@@ -75,7 +75,7 @@ describe('策略实验室 · 综合排名', () => {
       if (r.tier === 'A' || r.tier === 'B') expect(c.status, r.id).toBe('pass')
     }
     const tier = (id: string) => RANKING.find(r => r.id === id)!.tier
-    expect(RANKING.filter(r => r.tier === 'A').map(gradeLabel)).toEqual(['A', 'A−', 'A−', 'A−', 'A−', 'A−', 'A−', 'A−'])
+    expect(RANKING.filter(r => r.tier === 'A').map(gradeLabel)).toEqual(['A', 'A−', 'A−', 'A−', 'A−', 'A−', 'A−', 'A−', 'A−'])
     expect(RANKING.filter(r => r.tier === 'A' && !hasMinus(r)).map(r => r.id)).toEqual(['l098'])
     expect([tier('cap80'), tier('v22'), tier('l004'), tier('l092'), tier('spread')]).toEqual(['D', 'B', 'C', 'D', 'D'])
     expect(gradeLabel(RANKING.find(r => r.id === 'v22')!)).toBe('B−')

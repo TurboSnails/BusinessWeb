@@ -10,6 +10,13 @@ export interface SiteUpdate {
 // 使用中文描述结果和使用方式，不从 Git 提交、构建或日常数据刷新自动生成。
 export const SITE_UPDATES: readonly SiteUpdate[] = [
   {
+    id: 'lab-lowvol-broad-2026-12-16',
+    date: '2026-12-16',
+    title: '研究中总览新增「红利低波＋四宽基择时」卡片，附六个优化改动的筛选',
+    description: '一半 512890、一半规则④，2020 年起年化 9.79%、回撤 −12.30%。六个改动里只有择时空仓资金放货币基金经得住四条筛选；剔除红利强势期后组合落后规则④，暂不改仓位。',
+    href: '/invest/strategy-lab',
+  },
+  {
     id: 'lab-optimization-2026-12-16',
     date: '2026-12-16',
     title: '研究中新增第三阶段策略优化，五组改动可切换查看',

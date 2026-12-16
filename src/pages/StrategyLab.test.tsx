@@ -134,7 +134,7 @@ describe('研究中页签', () => {
     expect(screen.getByTestId('evaluation-sellmay').textContent).toContain('4/10')
     expect(screen.getByTestId('evaluation-l098').textContent).toContain('0.667')
     expect(screen.getByTestId('evaluation-l098').textContent).toContain('替换价值待核实')
-    expect(ids('weak')).toEqual(['l093', 'l078', 'sellmay', 'l117', 'l141', 'l039', 'cny', 'v22'])
+    expect(ids('weak')).toEqual(['l093', 'l078', 'sellmay', 'l117', 'l152', 'l141', 'l039', 'cny', 'v22'])
     expect(screen.getByTestId('lab-bcard-grade-l078').textContent).toBe('A−')
     expect(screen.getByTestId('lab-bcard-gap-l078').textContent).toContain('缺：')
     expect(screen.queryByTestId('lab-bcard-gap-l098')).toBeNull()

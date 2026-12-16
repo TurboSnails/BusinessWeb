@@ -3,6 +3,7 @@
 // 新目标：和基准（一直满仓持有：美股标普 500、A / 港股本地指数，单项研究用它替代的指数）比，
 // 年化多出的百分点 > 最大回撤加深的百分点（回撤取正值，变浅记负），且年化不低于基准 − 1 个百分点；不设回撤上限，但报告 2008 级别危机的最深回撤。
 import raw from './objective-rescore.json'
+import { LOWVOL_CANDIDATE } from './lowvol-broad'
 
 export type ObjStatus = 'pass' | 'guard' | 'fail'
 
@@ -76,8 +77,11 @@ export function candidatesFor(entryId: string): ObjCandidate[] {
   return OBJECTIVE.candidates.filter(c => c.study === entryId)
 }
 
+/** L-142 之后按同一标准补算的研究（不计入上面的计数和候选列表） */
+export const LATER_CANDIDATES: ObjCandidate[] = [LOWVOL_CANDIDATE]
+
 export function findCandidate(study: string, key: string): ObjCandidate {
-  const c = OBJECTIVE.candidates.find(x => x.study === study && x.key === key)
+  const c = [...OBJECTIVE.candidates, ...LATER_CANDIDATES].find(x => x.study === study && x.key === key)
   if (!c) throw new Error(`objective-rescore: 找不到 ${study} ${key}`)
   return c
 }

@@ -1,13 +1,13 @@
 // 研究库 · 总览（2026-12-06）：按新标准把综合排名里的每一项放进四个篮子。
 // 档位读 strategy-ranking.ts，Δ 读数读 objective-rescore.json，不手抄数字。
 import React, { useState } from 'react'
-import { Link } from 'react-router-dom'
 import { BASKET_INFO, BASKET_ORDER, BASKET_ENTRIES, BASKET_PLAIN, basketEntries, type BasketEntry } from './data/library-baskets'
 import { SLOT_LABEL, SLOT_ORDER, placeText, type Slot } from './data/strategy-ranking'
 import { OBJECTIVE, pp, worst2008Text } from './data/objective-rescore'
 import { MARKET_PICKS, comboText } from './data/market-picks'
 import { evaluation, comparisons } from './data/evaluation'
 import { gapText, gradeLabel, hasMinus } from './data/grade'
+import LowvolBroadCard from './LowvolBroadCard'
 
 /** 卡片小字：Δ年化 / Δ回撤 / 2008 最差回撤 / 编号 */
 export function basketNumbers(e: BasketEntry): string {
@@ -51,11 +51,7 @@ export default function LibraryOverview({ onOpen, onAll, onForward }: {
         </p>
       </section>
 
-      <section className="lab-overview" aria-label="最新策略研究">
-        <h2 className="lab-basket__title">第三阶段策略优化 · L-151</h2>
-        <p className="lab-overview__hint">红利低波与四宽基择时各半，在四个主场景均过线，但 2025 年起年化落后规则④ 1.028 个百分点。暂不改仓位。</p>
-        <Link className="lab-textbtn" to="?tab=vol#lab-optimization">查看五组改动和 26 个回测场景 →</Link>
-      </section>
+      <LowvolBroadCard onOpen={onOpen} />
 
       <section className="lab-overview lab-picks" aria-labelledby="lab-picks-title" data-testid="lab-picks">
         <h2 id="lab-picks-title" className="lab-basket__title">各市场历史回测排名第一</h2>
