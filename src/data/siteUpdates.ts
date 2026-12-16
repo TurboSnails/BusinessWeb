@@ -10,6 +10,13 @@ export interface SiteUpdate {
 // 使用中文描述结果和使用方式，不从 Git 提交、构建或日常数据刷新自动生成。
 export const SITE_UPDATES: readonly SiteUpdate[] = [
   {
+    id: 'lab-overview-picks-2026-12-16',
+    date: '2026-12-16',
+    title: '研究中总览按推荐、回测表现和疑点筛选策略',
+    description: '默认展示三项精选，可直接比较策略做法、年化收益、最大回撤与回测区间。展开回测详情可查看对照、五维评价与研究依据。',
+    href: '/invest/strategy-lab',
+  },
+  {
     id: 'lab-lowvol-broad-2026-12-16',
     date: '2026-12-16',
     title: '研究中总览新增「红利低波＋四宽基择时」卡片，附六个优化改动的筛选',

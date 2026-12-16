@@ -20,14 +20,13 @@ import liq from '../features/strategy-lab/data/liquidity-defense.json'
 import rangeComp from '../features/strategy-lab/data/range-compression.json'
 import { pct } from '../features/strategy-lab/LateCycleStudy'
 import { FORWARD_JUDGE } from '../features/strategy-lab/ObjectiveOverview'
-import { OBJECTIVE, findCandidate, pp } from '../features/strategy-lab/data/objective-rescore'
+import { findCandidate } from '../features/strategy-lab/data/objective-rescore'
 import StrategyLab, { CARD_OBJECTIVE, LAB_GROUPS, LAB_STUDIES, STRATEGY_LAB_LEAD, groupedStudies, isFailed, routeOf } from './StrategyLab'
 import { resolveLabTab } from './StrategyLab.data'
 import { RANKING } from '../features/strategy-lab/data/strategy-ranking'
-import { gradeRank, hasMinus } from '../features/strategy-lab/data/grade'
 import { MARKET_PICKS } from '../features/strategy-lab/data/market-picks'
 import usCombo from '../features/strategy-lab/data/multi-factor-combo-us.json'
-import { BASKET_ENTRIES, BASKET_PLAIN, basketEntries } from '../features/strategy-lab/data/library-baskets'
+import { BASKET_ENTRIES, basketEntries } from '../features/strategy-lab/data/library-baskets'
 import { MONITOR_RECORDS } from '../features/strategy-lab/monitor/records'
 
 vi.mock('../features/combined-strategy/load', () => ({
@@ -113,48 +112,40 @@ describe('研究中页签', () => {
     expect(screen.queryByTestId('lab-cards')).toBeNull()
   })
 
-  it('总览：开头一段人话，四个篮子按档位和减号分（A/B 历史证据较足、A−/B− 证据还不够、C 在验证、D 不用了），卡片小字读复算数据', () => {
+  it('总览默认只展示三个判断，主指标读对应回测，研究细则默认收起', () => {
     renderPage()
-    const intro = screen.getByTestId('lab-intro').textContent ?? ''
-    for (const kw of ['每一项研究', '历史证据较足', '在验证', '不用了', '年化最多少 1 个百分点', '2008']) expect(intro, kw).toContain(kw)
-    const ids = (b: string): string[] => within(screen.getByTestId(`lab-basket-${b}`)).getAllByRole('button').map(x => x.dataset.testid!.replace('lab-bcard-', ''))
-    const tierIds = (tiers: string[], minus?: boolean): string[] =>
-      RANKING.filter(r => tiers.includes(r.tier) && (minus == null || hasMinus(r) === minus)).sort((a, b) => gradeRank(a) - gradeRank(b)).map(r => r.id)
-    expect(ids('use')).toEqual(tierIds(['A', 'B'], false))
-    expect(ids('weak')).toEqual(tierIds(['A', 'B'], true))
-    expect(ids('verify')).toEqual(tierIds(['C']))
-    expect(ids('drop')).toEqual(tierIds(['D']))
-    // 基准不进篮子；每一项都在且只在一个篮子里
-    expect([...ids('use'), ...ids('weak'), ...ids('verify'), ...ids('drop')].sort()).toEqual(RANKING.filter(r => r.tier !== 'base').map(r => r.id).sort())
-    // 今天的内容：港股高股息在「历史证据较足」；谷底回补 A−、v2.2 B− 在「证据还不够」，并写出缺什么
-    expect(ids('use')).toEqual(['l098'])
-    const assessment = screen.getByTestId('evaluation-l093')
-    expect([...assessment.querySelectorAll('dt')].map(e => e.textContent)).toEqual(['收益', '风险', '增量价值', '可靠性', '可执行性'])
-    expect(assessment.textContent).toContain('8.42')
-    expect(screen.getByTestId('evaluation-sellmay').textContent).toContain('4/10')
-    expect(screen.getByTestId('evaluation-l098').textContent).toContain('0.667')
-    expect(screen.getByTestId('evaluation-l098').textContent).toContain('替换价值待核实')
-    expect(ids('weak')).toEqual(['l093', 'l078', 'sellmay', 'l117', 'l152', 'l141', 'l039', 'cny', 'v22'])
-    expect(screen.getByTestId('lab-bcard-grade-l078').textContent).toBe('A−')
-    expect(screen.getByTestId('lab-bcard-gap-l078').textContent).toContain('缺：')
-    expect(screen.queryByTestId('lab-bcard-gap-l098')).toBeNull()
-    expect(ids('verify')).toContain('l004')
-    expect(ids('drop')).toContain('cap80')
-    for (const b of ['use', 'weak', 'verify', 'drop']) {
-      expect(within(screen.getByTestId(`lab-basket-${b}`)).getByRole('heading', { level: 2 }).textContent).toContain(`${basketEntries(b as 'use').length} 项`)
+    expect(screen.getAllByTestId(/^lab-bcard-/).map(x => x.dataset.testid)).toEqual(['lab-bcard-l098', 'lab-bcard-l152', 'lab-bcard-l092'])
+    for (const id of ['l098', 'l152', 'l092']) {
+      const card = screen.getByTestId('lab-bcard-' + id)
+      const obj = BASKET_ENTRIES.find(e => e.rank.id === id)!.obj!
+      expect(card.querySelector('dd')?.textContent).toBe(obj.cagr.toFixed(2) + '%')
+      expect(card.querySelectorAll('dd')[1].textContent).toBe('−' + Math.abs(obj.mdd).toFixed(2) + '%')
+      expect(card.querySelector('details')?.open).toBe(false)
     }
-    const hk = findCandidate('L-098', 'C2')
-    const nums = screen.getByTestId('lab-bcard-nums-l098').textContent ?? ''
-    expect(nums).toContain(`Δ年化 ${pp(hk.dR)}`)
-    expect(nums).toContain(`Δ回撤 ${pp(hk.dD)}`)
-    expect(nums).toContain('窗口不含 2008')
-    expect(nums).toContain('L-098')
-    const v22 = findCandidate('L-007', 'v22')
-    expect(screen.getByTestId('lab-bcard-nums-v22').textContent).toContain(`含 2008 的整段最深 −${Math.abs(v22.worstDd2008!).toFixed(1)}%`)
-    expect(screen.getByTestId('lab-bcard-nums-l042').textContent).toContain('没法按新标准打分')
-    // 一句人话：每张卡都有，不写数字以外的编号开头
-    for (const e of BASKET_ENTRIES) expect(screen.getByTestId(`lab-bcard-${e.rank.id}`).textContent).toContain(e.plain)
-    for (const plain of Object.values(BASKET_PLAIN)) expect(plain).not.toMatch(/^L-\d/)
+    expect(screen.getByTestId('lab-bcard-l098').textContent).toContain('优先推荐')
+    expect(screen.getByTestId('lab-bcard-l092').textContent).toContain('可疑，不推荐')
+    const assessment = screen.getByTestId('evaluation-l152')
+    fireEvent.click(assessment.querySelector('summary')!)
+    expect(assessment.hasAttribute('open')).toBe(true)
+    expect(within(assessment).getByTestId('lab-lowvol-broad')).toBeTruthy()
+    expect(screen.getByTestId('evaluation-l098').textContent).toContain('0.667')
+  })
+
+  it('总览按判断分组覆盖所有非基准策略，详细评价保留', () => {
+    renderPage()
+    const ids: string[] = []
+    for (const b of ['use', 'weak', 'verify', 'drop'] as const) {
+      fireEvent.click(screen.getByTestId('lab-basket-' + b))
+      const shown = screen.getAllByTestId(/^lab-bcard-/).map(x => x.dataset.testid!.slice('lab-bcard-'.length))
+      expect(shown).toEqual(basketEntries(b).map(e => e.rank.id))
+      ids.push(...shown)
+      if (b === 'weak') {
+        expect(screen.getByTestId('evaluation-l093').textContent).toContain('8.42')
+        expect(screen.getByTestId('evaluation-sellmay').textContent).toContain('4/10')
+      }
+      if (b === 'verify') expect(screen.getByTestId('lab-bcard-l042').textContent).toContain('暂无同口径')
+    }
+    expect(ids.sort()).toEqual(RANKING.filter(r => r.tier !== 'base').map(r => r.id).sort())
   })
 
   it('总览：各市场首选取「历史证据较足」里档位最高的一项，写明在用的规则与三维组合回测；点名字跳到排名那一行', () => {
@@ -175,31 +166,22 @@ describe('研究中页签', () => {
     expect(us).toContain('没有比现行更好')
     expect(screen.getByTestId('lab-pick-combo-cn').textContent).toContain('L-147')
     expect(screen.queryByTestId('lab-pick-combo-hk')).toBeNull()
-    // 首选在篮子前
-    expect(screen.getByTestId('lab-picks').compareDocumentPosition(screen.getByTestId('lab-basket-use')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(screen.getByTestId('lab-picks').closest('details')?.open).toBe(false)
+    fireEvent.click(screen.getByText('各市场排名与现行策略对比'))
     fireEvent.click(screen.getByTestId('lab-pick-top-us'))
     expect(screen.getByRole('tab', { name: '全部研究' }).getAttribute('aria-selected')).toBe('true')
   })
 
-  it('总览：每张卡标出市场与用在组合哪一部分；按部分筛选只留这一部分的研究', () => {
+  it('按组合部分筛选，空分类可以恢复', () => {
     renderPage()
-    expect(screen.getByTestId('lab-bcard-place-l098').textContent).toContain('港股 · 用在港股部分')
-    expect(screen.getByTestId('lab-bcard-place-v22').textContent).toContain('美股 · 用在美股部分')
-    expect(screen.getByTestId('lab-bcard-place-l093').textContent).toContain('A 股 · 用在卫星')
-    expect(screen.getByTestId('lab-bcard-place-l117').textContent).toContain('A 股 + 港股 · 用在 A 股部分、港股部分')
-    for (const e of BASKET_ENTRIES) {
-      expect(e.rank.market.length, e.rank.id).toBeGreaterThan(0)
-      expect(e.rank.slot.length, e.rank.id).toBeGreaterThan(0)
-      expect(e.rank.use, e.rank.id).not.toBe('')
-    }
-    fireEvent.click(screen.getByTestId('lab-slot-us'))
-    const shown = BASKET_ENTRIES.filter(e => screen.queryByTestId(`lab-bcard-${e.rank.id}`)).map(e => e.rank.id).sort()
-    expect(shown).toEqual(BASKET_ENTRIES.filter(e => e.rank.slot.includes('us')).map(e => e.rank.id).sort())
-    expect(shown).toContain('v22')
-    expect(shown).not.toContain('l098')
-    // 美股部分在「历史证据较足」里只有 v22；港股部分在「不用了」里没有研究
-    fireEvent.click(screen.getByTestId('lab-slot-hk'))
-    expect(screen.getByTestId('lab-basket-drop-empty')).toBeTruthy()
+    const filter = screen.getByLabelText('按组合部分筛选')
+    fireEvent.change(filter, { target: { value: 'us' } })
+    const shown = BASKET_ENTRIES.filter(e => screen.queryByTestId('lab-bcard-' + e.rank.id))
+    expect(shown).toEqual(BASKET_ENTRIES.filter(e => e.rank.slot.includes('us')))
+    fireEvent.change(filter, { target: { value: 'hk' } })
+    fireEvent.click(screen.getByTestId('lab-basket-drop'))
+    fireEvent.click(screen.getByText('查看本部分全部策略'))
+    expect(screen.getByTestId('lab-bcard-l098')).toBeTruthy()
   })
 
   it('综合排名：每一行有「市场 · 用在」一格', () => {
@@ -208,17 +190,11 @@ describe('研究中页签', () => {
     for (const r of RANKING) expect(screen.getByTestId(`lab-ranking-place-${r.id}`).textContent, r.id).toContain(r.use)
   })
 
-  it('总览：篮子下面一行复算统计，链接到全部研究；点卡片落到排名表里那一行', () => {
+  it('总览从回测详情跳到对应排名', () => {
     renderPage()
-    const n = OBJECTIVE.counts
-    const line = screen.getByTestId('lab-recount').textContent ?? ''
-    expect(line).toContain(`${n.scorable} 个能比的候选里，${n.pass} 个过线、${n.guard} 个被年化护栏挡住、${n.fail} 个不过线`)
-    expect(line).toContain(OBJECTIVE.ledger)
-    fireEvent.click(within(screen.getByTestId('lab-recount')).getByRole('button', { name: /全部研究/ }))
-    expect(screen.getByRole('tab', { name: '全部研究' }).getAttribute('aria-selected')).toBe('true')
-    cleanup()
-    renderPage()
-    fireEvent.click(screen.getByTestId('lab-bcard-l098'))
+    const panel = screen.getByTestId('evaluation-l098')
+    fireEvent.click(panel.querySelector('summary')!)
+    fireEvent.click(within(panel).getByText('查看综合排名 →'))
     expect(screen.getByRole('tab', { name: '全部研究' }).getAttribute('aria-selected')).toBe('true')
     expect(document.getElementById('lab-rank-l098')).not.toBeNull()
   })
