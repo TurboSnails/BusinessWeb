@@ -130,6 +130,15 @@ export default function LifeLab(): JSX.Element {
           </li>
         ))}
       </ol>
+      <section className="life-section" aria-labelledby="life-dual-track-title">
+        <div className="life-section__head">
+          <h2 id="life-dual-track-title">回国后的双线发展</h2>
+          <p className="life-section__desc">主线先拿一份合法、可持续的远程 AI 内容工程岗位，换现金流和真实产业经验；副线经营自己的财经内容、原创音乐 MV、AI 漫剧和内容自动化系统。不先辞职再找方向，也不丢掉软件工程的底子。</p>
+        </div>
+        <p className="life-actions">
+          <Link className="tool-btn tool-btn--primary" to="/life/dual-track">看 12 个月路线 →</Link>
+        </p>
+      </section>
       <CompanyCard />
       {SECTIONS.map(sec => (
         <section key={sec.id} className="life-section" aria-labelledby={`sec-${sec.id}`}>

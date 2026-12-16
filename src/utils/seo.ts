@@ -64,6 +64,7 @@ const EXACT: Record<string, RouteSeo> = {
   '/ai/fullstack-roadmap': { title: 'AI 全栈学习路线', description: '从零到独立开发者的 AI 全栈学习计划。' },
   '/ai/dev-team': { title: 'dev-team 使用说明｜Orca 开发团队', description: 'Orca 开发团队 dev-team 的完整使用说明：安装、自检、项目配置、日常派工、交接与验证范围，含完整 ZIP 和原文下载。' },
   '/life/my-analysis': { title: '我的人生解析', description: '个人访谈结论，需密码解锁阅读。', noindex: true },
+  '/life/dual-track': { title: '回国后的双线发展｜AI 远程就业与个人事业', description: '12 个月路线：先拿一份远程 AI 内容工程岗位，同时经营自己的内容、代码和产品；岗位选择、求职前 12 周、作品集、经营目标与退出关卡。' },
   '/life/ai-video-studio': { title: 'AI 视频工作室', description: 'AI 全自动视频生产系统工程蓝图：本地优先、商业旗舰双引擎，从文档到导演、配音、配乐、混音、字幕、渲染与质检；模型选型、硬件、里程碑与参考资料。' },
   '/life/one-person-company': { title: '我的一人公司', description: 'AI 时代个人公司战略 2027—2029：六个探索方向、商机雷达、24 周课程、投资研究生产线与需求挖掘实验。' },
   '/life/human-3': { title: 'Human 3.0 人生规划', description: '逐题访谈，梳理心智、身体、精神、事业与90天行动。', noindex: true },

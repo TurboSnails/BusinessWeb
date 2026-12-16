@@ -10,6 +10,13 @@ export interface SiteUpdate {
 // 使用中文描述结果和使用方式，不从 Git 提交、构建或日常数据刷新自动生成。
 export const SITE_UPDATES: readonly SiteUpdate[] = [
   {
+    id: 'life-dual-track-2026-12-16',
+    date: '2026-12-16',
+    title: '自由之路新增「回国后的双线发展」：AI 远程就业与个人事业 12 个月路线',
+    description: '主线先拿一份合法、可持续的远程 AI 内容工程岗位（AI 短剧、AI 视频内容、AIGC 工作流工程师，进阶 AI 视频生成组长），副线经营财经内容、原创音乐 MV、AI 漫剧和内容自动化系统。页面列出岗位优先级与挑工作的六个条件、求职前 12 周的学习与验收成果、四个作品集项目、12 个月两条线的安排、在职每周时间、个人经营收入目标（不是预测）、每月复盘指标、退出全职的五个条件和必须守住的边界。还没开始执行。',
+    href: '/life/dual-track',
+  },
+  {
     id: 'life-ai-video-studio-2026-12-15',
     date: '2026-12-15',
     title: '自由之路新增「AI 视频工作室」：全自动视频生产系统的工程蓝图',
