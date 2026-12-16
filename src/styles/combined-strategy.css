@@ -1025,3 +1025,62 @@
 .cs-details__box[open] > summary .cs-details__hint::before { content: '收起'; }
 .cs-details__body { padding: 12px 14px 4px; border-top: 1px solid var(--border-subtle, #e5e5e0); min-width: 0; }
 .cs-details__body > section[id] { scroll-margin-top: 128px; }
+
+/* QQQ 回撤风险提醒：独立辅助观察卡 */
+.cs-qqq {
+  min-width: 0;
+  max-width: 52rem;
+  margin: 0 0 28px;
+  padding: 12px 16px;
+  border: 1px solid var(--border-subtle, #e5e5e0);
+  border-radius: 10px;
+  background: var(--bg-elevated, var(--bg-surface, transparent));
+}
+.cs-qqq__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0 0 8px; }
+.cs-qqq__head h2 { margin: 0; font-size: 1.05rem; }
+.cs-qqq__tag { font-size: 0.8rem; color: var(--text-tertiary, var(--text-secondary)); }
+.cs-qqq__status {
+  margin: 0 0 10px;
+  padding: 6px 10px;
+  border-left: 3px solid var(--cs-tier-neutral);
+  border-radius: 0 6px 6px 0;
+  line-height: 1.6;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+.cs-qqq__status strong { margin-right: 6px; }
+.cs-qqq__status--warn {
+  border-left-color: var(--cs-tier-lean-defense);
+  background: color-mix(in srgb, var(--cs-tier-lean-defense) 12%, transparent);
+}
+.cs-qqq__status--clear { background: color-mix(in srgb, var(--cs-tier-neutral) 10%, transparent); }
+.cs-qqq__facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px 14px;
+  margin: 0 0 6px;
+}
+.cs-qqq__facts > div { min-width: 0; }
+.cs-qqq__facts dt { font-size: 0.8rem; color: var(--text-secondary); }
+.cs-qqq__facts dd { margin: 2px 0 0; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--text-primary); }
+.cs-qqq__dev, .cs-qqq__date { font-weight: 400; font-size: 0.82rem; color: var(--text-secondary); white-space: nowrap; }
+.cs-qqq__more { margin: 8px 0 0; min-width: 0; }
+.cs-qqq__more > summary {
+  display: list-item;
+  min-height: 32px;
+  line-height: 32px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+.cs-qqq__more > summary:focus-visible { outline: 2px solid var(--accent, currentColor); outline-offset: 2px; border-radius: 4px; }
+.cs-qqq__more p, .cs-qqq__list { margin: 6px 0; font-size: 0.88rem; line-height: 1.7; }
+.cs-qqq__list { padding-left: 1.2em; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+.cs-qqq__error { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 0 0 6px; }
+.cs-qqq__error p { margin: 0; flex: 1 1 16rem; min-width: 0; font-size: 0.92rem; line-height: 1.6; color: var(--text-primary); }
+.cs-qqq__error p.cs-small { flex-basis: 100%; order: 2; color: var(--text-tertiary, var(--text-secondary)); font-size: 0.8rem; }
+.cs-qqq__error .tool-btn { min-height: 36px; }
+@media (max-width: 640px) {
+  .cs-qqq { padding: 10px 12px; }
+  .cs-qqq__facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

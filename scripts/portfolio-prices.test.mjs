@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { spawnSync } from 'node:child_process'
 import test from 'node:test'
-import { PRICE_HISTORY_START, assessSeries, buildSeries, crossCheck, dividendState, fetchTencentWithFallback, mergeIndex, tencentRows } from './portfolio-prices.mjs'
+import { PRICE_HISTORY_START, assessSeries, buildSeries, crossCheck, dividendState, fetchTencentWithFallback, mergeIndex, shouldDropClose, tencentRows } from './portfolio-prices.mjs'
 
 test('crossCheck 通过：最近 2 年日期一致且收盘差异 ≤0.5%', () => {
   const rows = [['2025-01-02', 100, 100], ['2025-01-03', 101, 101]]
@@ -258,3 +258,10 @@ test('价格起点早于所有压力测试窗口（个股才能按自己的价�
   for (const start of starts) assert.ok(PRICE_HISTORY_START < start, `${PRICE_HISTORY_START} 应早于 ${start}`)
 })
 
+
+test('超过 150KB 时 SPY 与 QQQ 保留不复权 close（QQQ 均线要用），其他品种照旧删除', () => {
+  for (const symbol of ['SPY', 'QQQ']) assert.equal(shouldDropClose(symbol, 400_000), false, symbol)
+  for (const symbol of ['VOO', 'TLT', 'BTC-USD']) assert.equal(shouldDropClose(symbol, 400_000), true, symbol)
+  assert.equal(shouldDropClose('VOO', 150_000), false)
+  assert.equal(shouldDropClose('VOO', 150_001), true)
+})

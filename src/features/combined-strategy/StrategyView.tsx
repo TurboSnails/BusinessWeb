@@ -9,6 +9,7 @@ import MatrixPanel from './MatrixPanel'
 import NowPanel from './NowPanel'
 import ObjectivePanel from './ObjectivePanel'
 import PositionPanel from './PositionPanel'
+import QqqRiskCard from './QqqRiskCard'
 import ResearchPanel from './ResearchPanel'
 import ReturnObjectivePanel from './ReturnObjectivePanel'
 import RulesPanel from './RulesPanel'
@@ -22,6 +23,7 @@ import type { CombinedStrategyState } from './load'
 /**
  * 决定页（2026-12-06 重排）：五块——现在怎么做 / 标准 / 证据有多硬 / 什么时候会变 / 我的看法，
  * 原有分区收进默认折叠的「细节」；旧锚点指向细节里的一节时自动展开（useHashReveal）。
+ * 「QQQ 回撤风险提醒」是独立加载的辅助观察，放在现在怎么做之后；综合策略读数加载中或失败时也照常显示。
  */
 export default function StrategyView({ state, onRetry }: {
   state: CombinedStrategyState
@@ -32,16 +34,24 @@ export default function StrategyView({ state, onRetry }: {
   useHashReveal(state.status === 'ready')
 
   if (state.status === 'loading') {
-    return <p className="cs-status" role="status">综合策略加载中…</p>
+    return (
+      <>
+        <p className="cs-status" role="status">综合策略加载中…</p>
+        <QqqRiskCard />
+      </>
+    )
   }
   if (state.status === 'error') {
     return (
-      <LoadError
-        testId="cs-error"
-        reason="综合策略这份读数现在拿不到。"
-        detail={state.message}
-        onRetry={onRetry ?? (() => window.location.reload())}
-      />
+      <>
+        <LoadError
+          testId="cs-error"
+          reason="综合策略这份读数现在拿不到。"
+          detail={state.message}
+          onRetry={onRetry ?? (() => window.location.reload())}
+        />
+        <QqqRiskCard />
+      </>
     )
   }
 
@@ -50,6 +60,7 @@ export default function StrategyView({ state, onRetry }: {
     <div className="cs-body">
       <AnchorNav />
       <NowPanel data={data} watch={watch} />
+      <QqqRiskCard />
       <ObjectivePanel />
       <EvidencePanel data={data} />
       <ChangePanel data={data} />
