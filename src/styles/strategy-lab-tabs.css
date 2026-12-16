@@ -226,3 +226,7 @@ summary.lab-fails__summary:focus-visible { outline: 2px solid var(--accent-ink, 
 }
 .lab-grade[data-minus] { box-shadow: none; border: 1px dashed var(--warm-ink, currentColor); color: var(--warm-ink, var(--text-primary)); line-height: 1.45; }
 .lab-grade__gap { display: block; margin: 2px 0 4px; font-size: 0.8rem; line-height: 1.5; color: var(--warm-ink, var(--text-secondary)); }
+/* L-148 七组检验：编号列表，每组一张小表 */
+.lab-qqq-parts { margin: 0; padding: 0; list-style: none; }
+.lab-qqq-parts > li { margin: 0 0 18px; }
+.lab-qqq-parts .lab-th-sub { margin-left: 8px; }

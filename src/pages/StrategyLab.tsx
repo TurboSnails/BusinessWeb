@@ -84,6 +84,8 @@ import OptionSentimentUsStudy from '../features/strategy-lab/OptionSentimentUsSt
 import FactorSleeveUsStudy from '../features/strategy-lab/FactorSleeveUsStudy'
 import MoneyCreditCnStudy from '../features/strategy-lab/MoneyCreditCnStudy'
 import ShiborRotationCnStudy from '../features/strategy-lab/ShiborRotationCnStudy'
+import { MultiFactorComboCnStudy, MultiFactorComboUsStudy } from '../features/strategy-lab/MultiFactorComboStudy'
+import QqqSpyPeStudy from '../features/strategy-lab/QqqSpyPeStudy'
 import HkTimingStudy from '../features/strategy-lab/HkTimingStudy'
 import OffenseDefenseRerankStudy from '../features/strategy-lab/OffenseDefenseRerankStudy'
 import DefensiveSleeveStudy from '../features/strategy-lab/DefensiveSleeveStudy'
@@ -225,6 +227,9 @@ const studyComponents = {
   'lab-money-credit-cn': MoneyCreditCnStudy,
   'lab-cn-timing-frontier': CnTimingFrontierStudy,
   'lab-shibor-rotation-cn': ShiborRotationCnStudy,
+  'lab-multi-factor-combo-us': MultiFactorComboUsStudy,
+  'lab-multi-factor-combo-cn': MultiFactorComboCnStudy,
+  'lab-qqq-spy-pe': QqqSpyPeStudy,
   'lab-hk-timing': HkTimingStudy,
   'lab-ah-rotation': AhRotationStudy,
   'lab-cn-us-allocation': CnUsAllocationStudy,
