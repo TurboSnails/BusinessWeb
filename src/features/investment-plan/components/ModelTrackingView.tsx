@@ -1,9 +1,10 @@
+import { sumProfit, withProfit, type Profit, type ProfitRow } from '../ownerProfit'
 import type { OwnerMarks } from '../ownerMarks'
 // 「我的持仓与收益」：顶部一排关键数字（市值、收益、对比 QQQ / SPY、现金占比、持仓数），走势图，再是一张可排序、可按主题筛选的持仓表。
 // 按研究持仓记录的份额从建仓日起买入持有，和同样本金买 QQQ、SPY 比。只读计划文档。
 import React, { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { BENCHMARKS, buildHoldingRows, computeTracking, trackInputs, type HoldingRow } from '../tracking'
+import { BENCHMARKS, buildHoldingRows, computeTracking, trackInputs } from '../tracking'
 import type { PlanDocument } from '../types'
 import { TrackingChart, type ChartLine } from './TrackingChart'
 import { usePriceData } from './usePriceData'
@@ -18,7 +19,7 @@ const usd = (v: number, digits = 0): string =>
 const signedUsd = (v: number): string => (Math.abs(v) < 0.5 ? '$0' : `${v > 0 ? '+' : ''}${usd(v)}`)
 const tone = (v: number | null | undefined): string | undefined => (v === null || v === undefined || Math.abs(v) < 1e-9 ? undefined : v > 0 ? 'is-up' : 'is-down')
 
-type SortKey = 'label' | 'tier' | 'theme' | 'shares' | 'costPrice' | 'price' | 'value' | 'weight' | 'ret' | 'contrib'
+type SortKey = 'label' | 'tier' | 'theme' | 'shares' | 'costPrice' | 'price' | 'value' | 'weight' | 'daily' | 'cumulative' | 'ret' | 'contrib'
 const COLUMNS: { key: SortKey; label: string; full: string; num: boolean }[] = [
   { key: 'label', label: '持仓', full: '持仓', num: false },
   { key: 'tier', label: '档位', full: '档位（目标占比）', num: false },
@@ -28,6 +29,8 @@ const COLUMNS: { key: SortKey; label: string; full: string; num: boolean }[] = [
   { key: 'price', label: '现价', full: '现价', num: true },
   { key: 'value', label: '市值', full: '市值', num: true },
   { key: 'weight', label: '占比', full: '占比', num: true },
+  { key: 'daily', label: '今日盈亏', full: '今日盈亏（按金额排序）', num: true },
+  { key: 'cumulative', label: '累计盈亏', full: '累计盈亏（按金额排序）', num: true },
   { key: 'ret', label: '收益', full: '收益', num: true },
   { key: 'contrib', label: '贡献', full: '贡献（百分点）', num: true },
 ]
@@ -37,8 +40,11 @@ export type TierInfo = { tier: number; label: string; target: number; slot?: str
 const DRIFT_ALERT_PTS = 1.5
 const SERIES_LABEL: Record<string, string> = { portfolio: '我的组合', QQQ: 'QQQ', SPY: 'SPY' }
 
-function sortValue(r: HoldingRow, key: SortKey, tiers?: Record<string, TierInfo>): number | string | null {
+function sortValue(r: ProfitRow, key: SortKey, tiers?: Record<string, TierInfo>): number | string | null {
   switch (key) {
+    case 'daily':
+    case 'cumulative':
+      return r[key]?.amount ?? null
     case 'tier':
       return tiers?.[r.id] ? tiers[r.id].tier : null
     case 'label':
@@ -52,7 +58,7 @@ function sortValue(r: HoldingRow, key: SortKey, tiers?: Record<string, TierInfo>
   }
 }
 
-function compareRows(a: HoldingRow, b: HoldingRow, key: SortKey, dir: 1 | -1, tiers?: Record<string, TierInfo>): number {
+function compareRows(a: ProfitRow, b: ProfitRow, key: SortKey, dir: 1 | -1, tiers?: Record<string, TierInfo>): number {
   const x = sortValue(a, key, tiers)
   const y = sortValue(b, key, tiers)
   // 空值总在最后
@@ -63,7 +69,46 @@ function compareRows(a: HoldingRow, b: HoldingRow, key: SortKey, dir: 1 | -1, ti
   return (x - y) * dir
 }
 
+function ProfitValue({ profit }: { profit: Profit | null }) {
+  if (!profit) return <>—</>
+  return <>{profit.amount > 0 ? '+' : ''}{usd(profit.amount, 2)} <em>{pct(profit.rate, 2)}</em></>
+}
+
+function ProfitCells({ daily, cumulative }: Pick<ProfitRow, 'daily' | 'cumulative'>) {
+  return (
+    <>
+      <td className={`ip-num ip-profit ${tone(daily?.amount) ?? ''}`} data-label="今日盈亏"><span><ProfitValue profit={daily} /></span></td>
+      <td className={`ip-num ip-profit ${tone(cumulative?.amount) ?? ''}`} data-label="累计盈亏"><span><ProfitValue profit={cumulative} /></span></td>
+    </>
+  )
+}
+
+function ProfitSummary({ holdings, marks, value }: { holdings: ProfitRow[]; marks: OwnerMarks; value: number }) {
+  const daily = sumProfit(holdings, 'daily')
+  const cumulative = sumProfit(holdings, 'cumulative')
+  return (
+    <div className="ip-kpis ip-profit-summary" role="group" aria-label="持仓盈亏">
+      <div className="ip-kpi ip-kpi--lead">
+        <span>当前市值</span>
+        <strong>{usd(value, 2)}</strong>
+        <small>{marks.label}</small>
+      </div>
+      <div className="ip-kpi ip-kpi--lead">
+        <span>今日盈亏</span>
+        <strong className={tone(daily?.amount)}><ProfitValue profit={daily} /></strong>
+        <small>{!marks.hasMark ? '等待建仓后首次报价' : !daily ? '缺少昨收价' : marks.asOf.slice(0, 10) + (marks.entryDay ? ' · 从建仓起算' : ' · 较上一交易日收盘')}</small>
+      </div>
+      <div className="ip-kpi ip-kpi--lead" data-testid="ip-track-summary">
+        <span>累计盈亏</span>
+        <strong className={tone(cumulative?.amount)}><ProfitValue profit={cumulative} /></strong>
+        <small>自 {marks.start} 建仓以来</small>
+      </div>
+    </div>
+  )
+}
+
 export function ModelTrackingView({
+  children,
   doc,
   marks,
   active = true,
@@ -73,6 +118,7 @@ export function ModelTrackingView({
   pendingSlot,
   linkFor,
 }: {
+  children?: React.ReactNode
   doc: PlanDocument
   marks?: OwnerMarks
   active?: boolean
@@ -110,18 +156,22 @@ export function ModelTrackingView({
     setTierFilter(t)
     if (t !== null) setThemeOnly(null)
   }
-  const columns = tiers ? COLUMNS : COLUMNS.filter(c => c.key !== 'tier')
+  const columns = COLUMNS.filter(c => {
+    if (c.key === 'tier') return !!tiers
+    if (c.key === 'daily' || c.key === 'cumulative') return !!marks
+    return c.key !== 'ret' || !marks
+  })
 
   const result = useMemo(
     () => (marks || prices.status === 'done' ? computeTracking({ positions: inputs.positions, cashUsd: inputs.cashUsd, book: marks?.book ?? prices.book, opening: marks?.opening, start: startInput || null }) : null),
     [marks, prices.status, prices.book, inputs, startInput],
   )
-  const holdings = useMemo(() => buildHoldingRows(doc.research, result), [doc.research, result])
+  const holdings = useMemo(() => buildHoldingRows(doc.research, result).map(r => withProfit(r, marks)), [doc.research, result, marks])
 
   const method = (
     <details className="ip-note">
       <summary>说明</summary>
-      {marks ? <p>按模拟建仓的整股数跟踪，市值等于股数乘以报价。QQQ 和 SPY 按同期报价投入相同本金。收益只计算价格变化，不含分红、税费和交易成本。</p> : <>
+      {marks ? <p>按模拟建仓的整股数跟踪，市值等于股数乘以报价。QQQ 和 SPY 按同期报价投入相同本金。今日盈亏按报价所属的美东交易日计算，建仓当天从建仓价算起，此后与上一交易日收盘价比较。累计盈亏始终按建仓成本计算。组合收益率的分母包含现金。图表起点只影响区间收益、基准对比和贡献。盈亏不含分红、税费和交易成本。</p> : <>
       <p>
         这是按记录份额算的模型组合（纸面组合）：从建仓日起一直持有，不加减仓；价格用本站复权收盘价，分红按再投资算，不算交易费用和税。
         QQQ、SPY 用同一天、同样本金（起点组合市值，含记录的现金）买入作对比。
@@ -279,6 +329,8 @@ export function ModelTrackingView({
         const t1 = tracked.reduce((a, r) => a + (r.value ?? 0), 0)
         return {
           value: v1,
+          daily: sumProfit(visible, 'daily'),
+          cumulative: sumProfit(visible, 'cumulative'),
           weight: tableTotal > 0 ? v1 / tableTotal : null,
           ret: v0 > 0 ? t1 / v0 - 1 : null,
           contrib: visible.some(r => r.contrib !== null) ? visible.reduce((a, r) => a + (r.contrib ?? 0), 0) : null,
@@ -289,14 +341,16 @@ export function ModelTrackingView({
   return (
     <section className="ip-track" aria-labelledby="ip-track-title">
       <h3 id="ip-track-title" className="ip-sr-only">收益：对比 QQQ / SPY</h3>
+      {marks && <ProfitSummary holdings={holdings} marks={marks} value={navEnd} />}
+      {children}
       <div className="ip-kpis" data-testid="ip-kpis" data-waiting={waiting ? 'true' : undefined}>
-        <div className="ip-kpi ip-kpi--lead">
+        {!marks && <div className="ip-kpi ip-kpi--lead">
           <span>当前市值</span>
-          <strong>{usd(navEnd, marks ? 2 : 0)}</strong>
+          <strong>{usd(navEnd)}</strong>
           <small>本金 {usd(capital)}</small>
-        </div>
-        <div className="ip-kpi ip-kpi--lead" data-testid="ip-track-summary">
-          <span>累计收益</span>
+        </div>}
+        {(!marks || startInput) && <div className="ip-kpi ip-kpi--lead" data-testid={marks ? 'ip-period-summary' : 'ip-track-summary'}>
+          <span>{marks ? '区间盈亏' : '累计收益'}</span>
           <strong className={tone(totalReturn)}>
             {marks ? (gain > 0 ? '+' : '') + usd(gain, 2) : signedUsd(gain)} <em>{pct(totalReturn, 2)}</em>
           </strong>
@@ -305,7 +359,12 @@ export function ModelTrackingView({
               ? `${s.portfolio.annualized !== null ? `年化 ${pct(s.portfolio.annualized)}` : '满一年后显示年化'} · 最大回撤 ${pct(s.portfolio.drawdown.depth)}`
               : marks ? '等待下一批报价' : '下一个收盘后开始计算'}
           </small>
-        </div>
+        </div>}
+        {marks && !startInput && <div className="ip-kpi">
+          <span>最大回撤</span>
+          <strong>{s ? pct(s.portfolio.drawdown.depth, 2) : '—'}</strong>
+          <small>{s?.portfolio.annualized != null ? `年化 ${pct(s.portfolio.annualized)}` : '满一年后显示年化'}</small>
+        </div>}
         {BENCHMARKS.map(b => {
           const ex = s ? s.portfolio.totalReturn - s.bench[b].totalReturn : null
           return (
@@ -334,7 +393,7 @@ export function ModelTrackingView({
             {usd(ok.capital, 2)}
             {ok.cashUsd > 0 ? `（含现金 ${usd(ok.cashUsd, 2)}）` : ''}。
             {ok.cappedBy ? ` 有持仓的价格只更新到 ${ok.cappedBy}，整体截至这天。` : ''}
-            {startInput ? ' 换了起点就是假设同样的份额从那天起持有，和实际建仓不同。' : ''}
+            {startInput && (marks ? ' 切换区间不影响今日盈亏和建仓以来的累计盈亏。' : ' 换了起点就是假设同样的份额从那天起持有，和实际建仓不同。')}
           </>
         ) : (
           `按建仓时记录的金额：本金 ${usd(recordedTotal, 2)}。`
@@ -351,7 +410,10 @@ export function ModelTrackingView({
               value={startInput || ok.defaultStart || ok.start}
               min={marks ? ok.defaultStart ?? undefined : undefined}
               max={ok.end}
-              onChange={e => setStartInput(e.target.value === ok.defaultStart ? '' : e.target.value)}
+              onChange={e => {
+                if (marks && !e.target.validity.valid) return
+                setStartInput(e.target.value === ok.defaultStart ? '' : e.target.value)
+              }}
             />
           </label>
           {startInput && (
@@ -439,7 +501,7 @@ export function ModelTrackingView({
       </p>
 
       <TableWrap label="持仓明细" className="ip-table-wrap">
-        <table className="ip-table ip-track-table ip-holdings-table ip-stack-table ip-compact-cards" data-testid="ip-holdings-table">
+        <table className="ip-table ip-track-table ip-holdings-table ip-stack-table ip-compact-cards" data-profit={marks ? true : undefined} data-testid="ip-holdings-table">
           <caption>
             持仓明细{filterName ? `：${filterName}` : ''}
             <span className="ip-caption-note">点表头排序</span>
@@ -502,7 +564,7 @@ export function ModelTrackingView({
                   {share(r.weight)}
                   {tiers?.[r.id] && r.weight !== null ? <TargetNote actual={r.weight * 100} target={tiers[r.id].target} /> : null}
                 </td>
-                <td className={`ip-num ${tone(r.ret) ?? ''}`} data-label="收益">{pct(r.ret, 2)}</td>
+                {marks ? <ProfitCells daily={r.daily} cumulative={r.cumulative} /> : <td className={`ip-num ${tone(r.ret) ?? ''}`} data-label="收益">{pct(r.ret, 2)}</td>}
                 <td className={`ip-num ${tone(r.contrib) ?? ''}`} data-label="贡献（百分点）">{r.contrib === null ? '—' : pts(r.contrib)}</td>
               </tr>
             ))}
@@ -518,7 +580,7 @@ export function ModelTrackingView({
                 <td className="ip-num" data-label="现价" />
                 <td className="ip-num" data-label="市值">{usd(sub.value, marks ? 2 : 0)}</td>
                 <td className="ip-num" data-label="占比">{share(sub.weight)}</td>
-                <td className={`ip-num ${tone(sub.ret) ?? ''}`} data-label="收益">{pct(sub.ret, 2)}</td>
+                {marks ? <ProfitCells daily={sub.daily} cumulative={sub.cumulative} /> : <td className={`ip-num ${tone(sub.ret) ?? ''}`} data-label="收益">{pct(sub.ret, 2)}</td>}
                 <td className={`ip-num ${tone(sub.contrib) ?? ''}`} data-label="贡献（百分点）">{sub.contrib === null ? '—' : pts(sub.contrib)}</td>
               </tr>
             </tfoot>

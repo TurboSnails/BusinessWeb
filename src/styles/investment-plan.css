@@ -515,6 +515,18 @@
   border-color: color-mix(in srgb, var(--accent) 26%, var(--bg-card));
 }
 .investment-plan .ip-kpi--lead strong { font-size: 1.45rem; }
+.investment-plan .ip-profit-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 12px 0 22px; gap: 10px; }
+.investment-plan .ip-profit-summary .ip-kpi { padding: 16px 18px; gap: 6px; }
+.investment-plan .ip-profit-summary strong { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+.investment-plan .ip-holdings-table .ip-profit span { display: inline-grid; white-space: nowrap; font-weight: 600; font-variant-numeric: tabular-nums; }
+.investment-plan .ip-holdings-table .ip-profit em { font-size: .77rem; line-height: 1.35; font-style: normal; font-weight: 450; }
+@media (max-width: 740px) {
+  .investment-plan .ip-profit-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px; }
+  .investment-plan .ip-profit-summary .ip-kpi { padding: 12px; }
+  .investment-plan .ip-profit-summary .ip-kpi:first-child { grid-column: 1 / -1; }
+  .investment-plan .ip-profit-summary .ip-kpi:not(:first-child) strong { flex-direction: column; font-size: clamp(1rem, 5vw, 1.25rem); }
+  .investment-plan .ip-profit-summary .ip-kpi small { font-size: .72rem; }
+}
 .investment-plan .ip-kpis[data-waiting='true'] .ip-kpi:not(.ip-kpi--lead):not(:nth-last-child(-n + 2)) strong { color: var(--text-secondary); }
 .investment-plan .ip-track-meta { margin: 0 0 4px; font-size: 0.82rem; font-variant-numeric: tabular-nums; }
 .investment-plan .ip-track-wait { margin: 6px 0 4px; padding: 10px 12px; border: 1px dashed var(--border-subtle); border-radius: var(--radius-md); }
@@ -685,10 +697,13 @@
   .investment-plan .ip-compact-cards.ip-holdings-table tbody th[scope='row'] { grid-column: 1; }
   .investment-plan .ip-compact-cards.ip-holdings-table tbody td.ip-holding-tier { grid-column: 2; grid-row: 1; justify-content: flex-end; }
   .investment-plan .ip-compact-cards.ip-holdings-table tbody td.ip-holding-tier::before { display: none; }
-  .investment-plan .ip-compact-cards.ip-holdings-table tbody td[data-label='成本价'],
+  .investment-plan .ip-compact-cards.ip-holdings-table:not([data-profit]) tbody td[data-label='成本价'],
   .investment-plan .ip-compact-cards.ip-holdings-table tbody td[data-label='贡献（百分点）'] { display: none; }
   .investment-plan .ip-compact-cards.ip-holdings-table tfoot td[data-label='档位'] { display: none; }
   .investment-plan .ip-holdings-table td[data-label='占比'] { flex-wrap: wrap; }
+  .investment-plan .ip-compact-cards.ip-holdings-table td.ip-profit { flex-wrap: wrap; gap: 2px 6px; align-items: baseline; border-top: 1px solid var(--border-subtle); padding-top: 7px; }
+  .investment-plan .ip-compact-cards.ip-holdings-table td[data-label='今日盈亏'] { grid-column: 1; }
+  .investment-plan .ip-compact-cards.ip-holdings-table td.ip-profit span { margin-left: auto; }
   .investment-plan .ip-holdings-table td[data-label='占比'] .ip-target { flex-basis: 100%; text-align: right; }
 }
 /* 压力测试对照回撤线 */

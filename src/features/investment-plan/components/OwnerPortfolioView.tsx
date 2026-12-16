@@ -59,8 +59,9 @@ export function OwnerPortfolioView(): JSX.Element {
         <h2 id="ip-holdings-title" className="ip-h2">
           我的持仓与收益
         </h2>
-        <OwnerSeats marks={marks} linkFor={linkFor} />
-        <ModelTrackingView marks={marks} doc={doc} themeFilter={theme} onThemeFilter={setTheme} tiers={tiers} pendingSlot={CHINA_RESERVE} linkFor={linkFor} />
+        <ModelTrackingView marks={marks} doc={doc} themeFilter={theme} onThemeFilter={setTheme} tiers={tiers} pendingSlot={CHINA_RESERVE} linkFor={linkFor}>
+          <OwnerSeats marks={marks} linkFor={linkFor} />
+        </ModelTrackingView>
       </section>
       <ThemeRiskView marks={marks} doc={doc} allowThemeCaps={false} currency="USD" activeTheme={theme} onThemePick={pickFromBelow} />
       <section className="ip-owner-stress" aria-labelledby="ip-owner-stress-title">

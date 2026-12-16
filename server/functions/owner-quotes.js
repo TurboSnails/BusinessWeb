@@ -3,6 +3,7 @@ const symbols = ['AVGO', 'MRVL', 'CBRS', 'TSM', 'NTRA', 'AXP', 'GOOG', 'MSFT', '
 
 export function parseQuotes(text, expected = symbols) {
   const prices = {}
+  const previousClose = {}
   const times = []
   for (const [, code, row] of text.matchAll(/v_us([A-Z]+)="([^"]+)"/g)) {
     const fields = row.split('~')
@@ -12,6 +13,8 @@ export function parseQuotes(text, expected = symbols) {
         fields[35] !== 'USD' || !Number.isFinite(price) || price <= 0 ||
         !/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(stamp)) throw new Error('Invalid ' + code)
     prices[code] = Math.round(price * 100) / 100
+    const previous = Number(fields[4])
+    if (Number.isFinite(previous) && previous > 0) previousClose[code] = Math.round(previous * 100) / 100
     times.push(stamp)
   }
   times.sort()
@@ -19,7 +22,7 @@ export function parseQuotes(text, expected = symbols) {
   const seconds = stamp => Date.parse(stamp.replace(' ', 'T') + 'Z') / 1000
   if (times.length !== expected.length || !(seconds(asOf) - seconds(times[0]) <= 300) ||
       times[0].slice(0, 10) !== asOf.slice(0, 10)) throw new Error('Incomplete quote batch')
-  return { asOf, prices }
+  return { asOf, prices, previousClose }
 }
 
 export async function loadQuotes() {

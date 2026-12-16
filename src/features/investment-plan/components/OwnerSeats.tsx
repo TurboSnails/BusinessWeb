@@ -31,7 +31,7 @@ export function OwnerSeats({ linkFor, marks }: { linkFor: Lookup; marks?: OwnerM
         <span>中概股预留 <b>{CHINA_RESERVE.target}%</b></span>
         <span>剩余现金 <b>{freeTarget}%</b></span>
       </div>
-      {marks && <p className="owner-seats__quotes">{marks.label} · 美元报价可能延迟，页面打开时每分钟检查更新</p>}
+      {marks && <p className="owner-seats__quotes">美元报价可能延迟，页面打开时每分钟检查更新。</p>}
       <ol className="owner-seats__grid">
         {OWNER_SLOTS.map(s => (
           <li key={s.label} data-tier={s.tier}>

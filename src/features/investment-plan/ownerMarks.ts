@@ -1,6 +1,6 @@
 import type { PriceSeries } from './modelPortfolio'
 
-export type Quotes = { asOf: string; prices: Record<string, number> }
+export type Quotes = { asOf: string; prices: Record<string, number>; previousClose?: Record<string, number> }
 export type OwnerMarks = ReturnType<typeof ownerMarks>
 
 export function isCompleteQuote(value: unknown, codes: string[]): value is Quotes {
@@ -43,5 +43,13 @@ export function ownerMarks(entry: Quotes, history: Record<string, PriceSeries>, 
   if (quote) append(quote.asOf.slice(0, 10), quote.prices)
   const prices = quote?.prices ?? (lastClose ? byDay.get(lastClose)! : entry.prices)
   const label = quote ? '腾讯行情 · 美东 ' + quote.asOf : lastClose ? '美股收盘 · ' + lastClose : '暂按建仓价 · 美东 ' + entry.asOf
-  return { book, opening, prices, label, asOf: quote?.asOf ?? lastClose ?? entry.asOf }
+  const asOf = quote?.asOf ?? lastClose ?? entry.asOf
+  const hasMark = !!(quote || lastClose)
+  const entryDay = asOf.startsWith(start)
+  // 盘中用同批行情的昨收，不能拿可能已过期的日线冒充昨收。收盘后用相邻交易日，
+  // 中间有缺项时仅返回上一交易日实际取得的价格，不把多日盈亏算成一天。
+  const previousDay = lastClose && [...byDay.keys()].filter(day => day < lastClose).sort().at(-1)
+  const previous = quote ? quote.previousClose : previousDay ? byDay.get(previousDay) : null
+  const dayBase = !hasMark ? null : entryDay ? entry.prices : previous ?? null
+  return { book, opening, prices, label, asOf, hasMark, entryDay, dayBase, start }
 }

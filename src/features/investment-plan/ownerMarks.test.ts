@@ -24,3 +24,12 @@ it('收盘覆盖同日盘中价，历史保留未复权收盘价，缺报价时�
     expect(track(ownerMarks(entry, {}, q))).toMatchObject({ nav: [3000], summary: null })
   }
 })
+
+it('建仓日从建仓时点算，下一交易日用随行情返回的昨收，收盘后用日线前收', () => {
+  const quote = { ...live, previousClose: { GOOG: 255, QQQ: 620, SPY: 670 } }
+  expect(ownerMarks(entry, {}, quote).dayBase).toEqual(entry.prices)
+  expect(ownerMarks(entry, {}, { ...quote, asOf: '2026-12-21 11:00:00' }).dayBase).toEqual(quote.previousClose)
+  expect(ownerMarks(entry, history, null).dayBase?.GOOG).toBe(270)
+  expect(ownerMarks(entry, {}, null).dayBase).toBeNull()
+  expect(ownerMarks(entry, {}, { ...live, asOf: '2026-12-21 11:00:00' }).dayBase).toBeNull()
+})

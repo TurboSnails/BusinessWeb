@@ -2,6 +2,7 @@ import React from 'react'
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { ownerMarks } from '../ownerMarks'
 import { CASH_LABEL } from '../tracking'
 import { createEmptyPlan, type PlanDocument, type ResearchPosition } from '../types'
 import { DAY, DAY0 } from './modelPortfolioTestData'
@@ -184,4 +185,40 @@ describe('研究持仓构成（主题与波动顶部）', () => {
     fireEvent.blur(item)
     expect(theme.getAttribute('data-hot')).toBeNull()
   })
+})
+
+it('总览与明细按美元计盈亏，含现金算组合比例，筛选和改图表日期不会重置累计盈亏', () => {
+  const plan = doc()
+  plan.research = [r('m', 'MSFT 微软', 'MSFT', '10', '4000.00', ['云']), r('g', 'GOOG 谷歌', 'GOOG', '5', '1000.00', ['云']), r('c', CASH_LABEL, null, null, '1000.00', ['现金'])]
+  const entry = { asOf: DAY0 + ' 14:00:00', prices: { MSFT: 400, GOOG: 200, SPY: 600, QQQ: 500 } }
+  const marks = ownerMarks(entry, {}, {
+    asOf: DAY + ' 11:20:00', prices: { MSFT: 410, GOOG: 190, SPY: 610, QQQ: 510 },
+    previousClose: { MSFT: 420, GOOG: 185, SPY: 610, QQQ: 510 },
+  })
+  render(<ModelTrackingView marks={marks} doc={plan} />)
+  const summary = screen.getByRole('group', { name: '持仓盈亏' })
+  expect(summary.textContent).toMatch(/今日盈亏.*−\$75.00.*−1.22%/)
+  expect(summary.textContent).toMatch(/累计盈亏.*\+\$50.00.*\+0.83%/)
+  const table = screen.getByTestId('ip-holdings-table')
+  fireEvent.click(within(table).getByRole('button', { name: '今日盈亏' }))
+  expect(table.querySelector('tbody tr')?.textContent).toMatch(/GOOG.*\+\$25.00.*−\$50.00/)
+  fireEvent.click(within(table).getByRole('button', { name: '累计盈亏' }))
+  expect(table.querySelector('tbody tr')?.textContent).toMatch(/MSFT.*−\$100.00.*\+\$100.00/)
+  fireEvent.click(screen.getByRole('button', { name: /^云/ }))
+  expect(table.querySelector('tfoot')?.textContent).toMatch(/−\$75.00.*−1.46%.*\+\$50.00.*\+1.00%/)
+  fireEvent.change(screen.getByLabelText('起点'), { target: { value: DAY } })
+  expect(summary.textContent).toContain('+$50.00')
+  expect(table.querySelector('tfoot')?.textContent).toContain('−$75.00')
+})
+
+it('没有行情时不报零盈亏，只有现价时仍能算累计盈亏', () => {
+  const plan = doc()
+  plan.research = [r('m', 'MSFT 微软', 'MSFT', '10', '4000.00', ['云'])]
+  const entry = { asOf: DAY0 + ' 14:00:00', prices: { MSFT: 400, SPY: 600, QQQ: 500 } }
+  const { rerender } = render(<ModelTrackingView doc={plan} marks={ownerMarks(entry, {}, null)} />)
+  const metrics = () => [...screen.getByRole('group', { name: '持仓盈亏' }).querySelectorAll('strong')].map(s => s.textContent)
+  expect(metrics()).toEqual(['$4,000.00', '—', '—'])
+  const latest = { asOf: DAY + ' 14:00:00', prices: { ...entry.prices, MSFT: 405.5 } }
+  rerender(<ModelTrackingView doc={plan} marks={ownerMarks(entry, {}, latest)} />)
+  expect(metrics()).toEqual(['$4,055.00', '—', '+$55.00 +1.38%'])
 })
