@@ -1,0 +1,228 @@
+{
+  "asOf": "2026-12-16",
+  "source": "HKEX 證券價格報價頁（恒生行業分類，恒生指數有限公司提供）",
+  "method": "scripts/lib/hkex.mjs getequityquote lang=chn（与 scripts/hk-hsics-sync.mjs 同源），只取 2026-12-16 补入研究池的 17 只恒生科技新成分；用 hk-hsics-sync.mjs --input 回放写入",
+  "rows": [
+    {
+      "code": "00148",
+      "name": "建滔集团",
+      "hkexName": "建滔集团有限公司",
+      "hsics": {
+        "industry": "工业",
+        "sector": "工业工程",
+        "subSector": "工业零件及器材",
+        "label": "工业 - 工业工程 - 工业零件及器材"
+      },
+      "updateTime": "2026年12月16日15:59",
+      "source": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Equities/Equities-Quote?sym=148&sc_lang=zh-HK"
+    },
+    {
+      "code": "01729",
+      "name": "汇聚科技",
+      "hkexName": "汇聚科技有限公司",
+      "hsics": {
+        "industry": "资讯科技业",
+        "sector": "资讯科技器材",
+        "subSector": "电讯网路基建设施",
+        "label": "资讯科技业 - 资讯科技器材 - 电讯网路基建设施"
+      },
+      "updateTime": "2026年12月16日15:59",
+      "source": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Equities/Equities-Quote?sym=1729&sc_lang=zh-HK"
+    },
+    {
+      "code": "01888",
+      "name": "建滔积层板",
+      "hkexName": "建滔积层板控股有限公司",
+      "hsics": {
+        "industry": "工业",
+        "sector": "工业工程",
+        "subSector": "工业零件及器材",
+        "label": "工业 - 工业工程 - 工业零件及器材"
+      },
+      "updateTime": "2026年12月16日15:59",
+      "source": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Equities/Equities-Quote?sym=1888&sc_lang=zh-HK"
+    },
+    {
+      "code": "02018",
+      "name": "瑞声科技",
+      "hkexName": "瑞声科技控股有限公司",
+      "hsics": {
+        "industry": "资讯科技业",
+        "sector": "资讯科技器材",
+        "subSector": "消费性电讯设备及零件",
+        "label": "资讯科技业 - 资讯科技器材 - 消费性电讯设备及零件"
+      },
+      "updateTime": "2026年12月16日15:59",
+      "source": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Equities/Equities-Quote?sym=2018&sc_lang=zh-HK"
+    },
+    {
+      "code": "02475",
+      "name": "立讯精密",
+      "hkexName": "立讯精密工业股份有限公司 - H股",
+      "hsics": {
+        "industry": "资讯科技业",
+        "sector": "资讯科技器材",
+        "subSector": "消费性电讯设备及零件",
+        "label": "资讯科技业 - 资讯科技器材 - 消费性电讯设备及零件"
+      },
+      "updateTime": "2026年12月16日15:59",
+      "source": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Equities/Equities-Quote?sym=2475&sc_lang=zh-HK"
+    },
+    {
+      "code": "02476",
+      "name": "胜宏科技",
+      "hkexName": "胜宏科技(惠州)股份有限公司 - H股",
+      "hsics": {
+        "industry": "工业",
+        "sector": "工业工程",
+        "subSector": "电气及电子零件",
+        "label": "工业 - 工业工程 - 电气及电子零件"
+      },
+      "updateTime": "2026年12月16日15:59",
+      "source": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Equities/Equities-Quote?sym=2476&sc_lang=zh-HK"
+    },
+    {
+      "code": "02525",
+      "name": "禾赛-W",
+      "hkexName": "禾赛科技 - W",
+      "hsics": {
+        "industry": "资讯科技业",
+        "sector": "软件服务",
+        "subSector": "数码解决方案服务",
+        "label": "资讯科技业 - 软件服务 - 数码解决方案服务"
+      },
+      "updateTime": "2026年12月16日15:59",
+      "source": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Equities/Equities-Quote?sym=2525&sc_lang=zh-HK"
+    },
+    {
+      "code": "02577",
+      "name": "英诺赛科",
+      "hkexName": "英诺赛科（苏州）科技股份有限公司 - H股",
+      "hsics": {
+        "industry": "资讯科技业",
+        "sector": "半导体",
+        "subSector": "半导体",
+        "label": "资讯科技业 - 半导体 - 半导体"
+      },
+      "updateTime": "2026年12月16日15:59",
+      "source": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Equities/Equities-Quote?sym=2577&sc_lang=zh-HK"
+    },
+    {
+      "code": "02706",
+      "name": "海致科技集团",
+      "hkexName": "北京海致科技集团股份有限公司 - H股",
+      "hsics": {
+        "industry": "资讯科技业",
+        "sector": "软件服务",
+        "subSector": "数码解决方案服务",
+        "label": "资讯科技业 - 软件服务 - 数码解决方案服务"
+      },
+      "updateTime": "2026年12月16日15:59",
+      "source": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Equities/Equities-Quote?sym=2706&sc_lang=zh-HK"
+    },
+    {
+      "code": "03308",
+      "name": "中际旭创",
+      "hkexName": "中际旭创股份有限公司 - H股",
+      "hsics": {
+        "industry": "资讯科技业",
+        "sector": "资讯科技器材",
+        "subSector": "电讯网路基建设施",
+        "label": "资讯科技业 - 资讯科技器材 - 电讯网路基建设施"
+      },
+      "updateTime": "2026年12月16日15:59",
+      "source": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Equities/Equities-Quote?sym=3308&sc_lang=zh-HK"
+    },
+    {
+      "code": "03317",
+      "name": "迅策",
+      "hkexName": "深圳迅策科技股份有限公司 - H股",
+      "hsics": {
+        "industry": "资讯科技业",
+        "sector": "软件服务",
+        "subSector": "数码解决方案服务",
+        "label": "资讯科技业 - 软件服务 - 数码解决方案服务"
+      },
+      "updateTime": "2026年12月16日15:59",
+      "source": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Equities/Equities-Quote?sym=3317&sc_lang=zh-HK"
+    },
+    {
+      "code": "03896",
+      "name": "金山云",
+      "hkexName": "金山云控股有限公司",
+      "hsics": {
+        "industry": "资讯科技业",
+        "sector": "软件服务",
+        "subSector": "互联网服务及基础设施",
+        "label": "资讯科技业 - 软件服务 - 互联网服务及基础设施"
+      },
+      "updateTime": "2026年12月16日15:59",
+      "source": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Equities/Equities-Quote?sym=3896&sc_lang=zh-HK"
+    },
+    {
+      "code": "06082",
+      "name": "壁仞科技",
+      "hkexName": "上海壁仞科技股份有限公司 - H股",
+      "hsics": {
+        "industry": "资讯科技业",
+        "sector": "半导体",
+        "subSector": "半导体",
+        "label": "资讯科技业 - 半导体 - 半导体"
+      },
+      "updateTime": "2026年12月16日15:59",
+      "source": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Equities/Equities-Quote?sym=6082&sc_lang=zh-HK"
+    },
+    {
+      "code": "06809",
+      "name": "澜起科技",
+      "hkexName": "澜起科技股份有限公司 - H股",
+      "hsics": {
+        "industry": "资讯科技业",
+        "sector": "半导体",
+        "subSector": "半导体",
+        "label": "资讯科技业 - 半导体 - 半导体"
+      },
+      "updateTime": "2026年12月16日15:59",
+      "source": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Equities/Equities-Quote?sym=6809&sc_lang=zh-HK"
+    },
+    {
+      "code": "06869",
+      "name": "长飞光纤光缆",
+      "hkexName": "长飞光纤光缆股份有限公司 - H股",
+      "hsics": {
+        "industry": "资讯科技业",
+        "sector": "资讯科技器材",
+        "subSector": "电讯网路基建设施",
+        "label": "资讯科技业 - 资讯科技器材 - 电讯网路基建设施"
+      },
+      "updateTime": "2026年12月16日15:59",
+      "source": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Equities/Equities-Quote?sym=6869&sc_lang=zh-HK"
+    },
+    {
+      "code": "09678",
+      "name": "云知声",
+      "hkexName": "云知声智能科技股份有限公司 - H股",
+      "hsics": {
+        "industry": "资讯科技业",
+        "sector": "软件服务",
+        "subSector": "应用软件",
+        "label": "资讯科技业 - 软件服务 - 应用软件"
+      },
+      "updateTime": "2026年12月16日15:59",
+      "source": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Equities/Equities-Quote?sym=9678&sc_lang=zh-HK"
+    },
+    {
+      "code": "09880",
+      "name": "优必选",
+      "hkexName": "深圳市优必选科技股份有限公司 - H股",
+      "hsics": {
+        "industry": "资讯科技业",
+        "sector": "资讯科技器材",
+        "subSector": "机器人系统及解决方案",
+        "label": "资讯科技业 - 资讯科技器材 - 机器人系统及解决方案"
+      },
+      "updateTime": "2026年12月16日15:59",
+      "source": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Equities/Equities-Quote?sym=9880&sc_lang=zh-HK"
+    }
+  ]
+}

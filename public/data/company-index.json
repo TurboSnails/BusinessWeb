@@ -1,4 +1,4 @@
-{"schemaVersion":1,"source":[{"id":"company-archive-cn","url":"data/cn.json","fetchedAt":null},{"id":"company-archive-hk","url":"data/hk.json","fetchedAt":null},{"id":"company-archive-us","url":"data/us.json","fetchedAt":null},{"id":"company-archive-adr","url":"data/adr.json","fetchedAt":null}],"asOf":"2026-12-15","asOfByMarket":{"cn":"2026-12-15","hk":"2026-12-15","us":"2026-12-15"},"generatedAt":"2026-12-16T07:58:50.607Z","frequency":"daily","expectedLagDays":3,"calendar":"us","units":{},"currency":null,"status":"complete","version":1,"count":1577,"items":[
+{"schemaVersion":1,"source":[{"id":"company-archive-cn","url":"data/cn.json","fetchedAt":null},{"id":"company-archive-hk","url":"data/hk.json","fetchedAt":null},{"id":"company-archive-us","url":"data/us.json","fetchedAt":null},{"id":"company-archive-adr","url":"data/adr.json","fetchedAt":null}],"asOf":"2026-12-15","asOfByMarket":{"cn":"2026-12-15","hk":"2026-12-15","us":"2026-12-15"},"generatedAt":"2026-12-16T08:15:39.102Z","frequency":"daily","expectedLagDays":3,"calendar":"us","units":{},"currency":null,"status":"complete","version":1,"count":1577,"items":[
 {"c":"MSFT","n":"微软","m":"us","s":"信息技术","p":"wr","q":"weiruan"},
 {"c":"NVDA","n":"英伟达","m":"us","s":"信息技术","p":"ywd","q":"yingweida"},
 {"c":"AVGO","n":"博通","m":"us","s":"信息技术","p":"bt","q":"botong"},
@@ -726,13 +726,13 @@
 {"c":"09863","n":"零跑汽车","m":"hk","s":"汽车","p":"lpqc","q":"lingpaoqiche"},
 {"c":"09901","n":"新东方","m":"hk","s":"支援服务","p":"xdf","q":"xindongfang"},
 {"c":"09903","n":"天数智芯","m":"hk","s":"半导体","p":"tszx","q":"tianshuzhixin"},
-{"c":"00148","n":"建滔集团","m":"hk","s":"资讯科技器材","p":"jtjt","q":"jiantaojituan"},
+{"c":"00148","n":"建滔集团","m":"hk","s":"工业工程","p":"jtjt","q":"jiantaojituan"},
 {"c":"01729","n":"汇聚科技","m":"hk","s":"资讯科技器材","p":"hjkj","q":"huijukeji"},
-{"c":"01888","n":"建滔积层板","m":"hk","s":"资讯科技器材","p":"jtjcb","q":"jiantaojicengban"},
+{"c":"01888","n":"建滔积层板","m":"hk","s":"工业工程","p":"jtjcb","q":"jiantaojicengban"},
 {"c":"02018","n":"瑞声科技","m":"hk","s":"资讯科技器材","p":"rskj","q":"ruishengkeji"},
 {"c":"02475","n":"立讯精密","m":"hk","s":"资讯科技器材","p":"lxjm","q":"lixunjingmi"},
-{"c":"02476","n":"胜宏科技","m":"hk","s":"资讯科技器材","p":"shkj","q":"shenghongkeji"},
-{"c":"02525","n":"禾赛-W","m":"hk","s":"资讯科技器材","p":"hsw","q":"hesaiw"},
+{"c":"02476","n":"胜宏科技","m":"hk","s":"工业工程","p":"shkj","q":"shenghongkeji"},
+{"c":"02525","n":"禾赛-W","m":"hk","s":"软件服务","p":"hsw","q":"hesaiw"},
 {"c":"02577","n":"英诺赛科","m":"hk","s":"半导体","p":"ynsk","q":"yingnuosaike"},
 {"c":"02706","n":"海致科技集团","m":"hk","s":"软件服务","p":"hzkjjt","q":"haizhikejijituan"},
 {"c":"03308","n":"中际旭创","m":"hk","s":"资讯科技器材","p":"zjxc","q":"zhongjixuchuang"},
