@@ -254,6 +254,32 @@ describe('ChartWorkbench', () => {
     await waitFor(() => expect(t().pocY).toBeCloseTo(200 - poc))
   })
 
+  it('筹码区刚排完版、纵向缩放跟随还没跑下一帧时就缩放，也会重排（不把缩放后的映射当基线）', async () => {
+    // 手动逐帧推进 requestAnimationFrame：回调里新排的帧放到下一帧，顺序与浏览器一致
+    let queue: FrameRequestCallback[] = []
+    vi.stubGlobal('requestAnimationFrame', (cb: FrameRequestCallback) => { queue.push(cb); return queue.length })
+    vi.stubGlobal('cancelAnimationFrame', () => undefined)
+    const frame = () => act(() => { const q = queue; queue = []; for (const cb of q) cb(0) })
+    try {
+      const bars = vi.fn(async () => makeFakeBars({ count: 60 }))
+      renderChart({ bars })
+      await waitFor(() => expect(calls.charts.length).toBe(1))
+      // 逐帧推进到筹码区第一次排版那一帧为止（排版回调排在跟随循环之后）
+      for (let i = 0; i < 20 && !screen.queryByTestId('volume-profile'); i++) await frame()
+      expect(screen.getByTestId('volume-profile')).toBeTruthy()
+      type TestApi = { pocPrice: number | null; pocY: number | null }
+      const t = () => (window as unknown as { __slChartTest: TestApi }).__slChartTest
+      const poc = t().pocPrice!
+      expect(t().pocY).toBeCloseTo(200 - poc)
+      calls.scale = 1.8 // 跟随循环还没见过这次排版就缩放
+      await frame()
+      await frame()
+      expect(t().pocY).toBeCloseTo((200 - poc) * 1.8)
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
+
   describe('价位成交量开关', () => {
     const stubMobile = (mobile: boolean) => {
       vi.stubGlobal('matchMedia', (q: string) => ({

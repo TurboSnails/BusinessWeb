@@ -184,6 +184,8 @@ export default function ChartWorkbench(props: {
   const timezoneRef = useRef(timezone)
   const tfRef = useRef(tf)
   const vpProfileRef = useRef<VolumeProfileResult | null>(null)
+  /** 当前筹码区布局是按哪一个「价格 → 像素」映射排的（scaleSig）；纵向缩放跟随拿现值和它比 */
+  const vpSigRef = useRef('')
 
   barsRef.current = bars
   hasMoreRef.current = hasMore
@@ -388,6 +390,14 @@ export default function ChartWorkbench(props: {
     }
   }
 
+  /** 剖面最高、最低价的 y 与主图高度：任一变了，筹码区就得按新映射重排 */
+  function scaleSig(chart: IChartApi, candles: ISeriesApi<'Candlestick'>, profile: VolumeProfileResult): string {
+    if (!profile.bins.length) return ''
+    const top = candles.priceToCoordinate(profile.bins[profile.bins.length - 1].high)
+    const bottom = candles.priceToCoordinate(profile.bins[0].low)
+    return `${top}|${bottom}|${chart.paneSize(0)?.height ?? 0}`
+  }
+
   function recalcVp(chart: IChartApi, all: Bar[], enabled: boolean) {
     const candles = handlesRef.current?.candles
     if (!enabled || !all.length || !candles) {
@@ -415,6 +425,7 @@ export default function ChartWorkbench(props: {
       vpCacheRef.current = { bars: all, from, to, binCount, profile }
     }
     vpProfileRef.current = profile
+    vpSigRef.current = scaleSig(chart, candles, profile)
     const layout = layoutVpPixels(chart, candles, profile)
     setVpLayout(layout)
     publishTestApi(layout)
@@ -608,20 +619,15 @@ export default function ChartWorkbench(props: {
     // 纵向缩放跟随：库没有价格轴变化的订阅。筹码区开着时每帧比一次「价格 → 像素」映射
     // （剖面最高、最低价的 y 与主图高度），变了就立刻重排，拖价格轴、双击复位、双指缩放、自动缩放都能同步。
     // 只读坐标，不变时不触发渲染；剖面本身有缓存，重排不重算成交量。
+    // 比的是「排版时记下的映射」（vpSigRef，recalcVp 写入），不是本循环上一帧看到的：
+    // 排完版到下一帧之间若刚好缩放，也不会被当成基线漏掉。
     let watchFrame = 0
-    let lastSig = ''
     const watchScale = () => {
       watchFrame = requestAnimationFrame(watchScale)
       if (!settingsRef.current.volumeProfile || document.hidden) return
       const profile = vpProfileRef.current
       if (!profile || !profile.bins.length) return
-      const top = candles.priceToCoordinate(profile.bins[profile.bins.length - 1].high)
-      const bottom = candles.priceToCoordinate(profile.bins[0].low)
-      const sig = `${top}|${bottom}|${chart.paneSize(0)?.height ?? 0}`
-      if (sig === lastSig) return
-      const first = lastSig === ''
-      lastSig = sig
-      if (!first) recalcVp(chart, barsRef.current, true)
+      if (scaleSig(chart, candles, profile) !== vpSigRef.current) recalcVp(chart, barsRef.current, true)
     }
     watchFrame = requestAnimationFrame(watchScale)
 
