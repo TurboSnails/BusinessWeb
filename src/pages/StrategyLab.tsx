@@ -87,6 +87,7 @@ import ShiborRotationCnStudy from '../features/strategy-lab/ShiborRotationCnStud
 import { MultiFactorComboCnStudy, MultiFactorComboUsStudy } from '../features/strategy-lab/MultiFactorComboStudy'
 import QqqSpyPeStudy from '../features/strategy-lab/QqqSpyPeStudy'
 import DividendLowvolStudy from '../features/strategy-lab/DividendLowvolStudy'
+import ProfitCycleCnStudy from '../features/strategy-lab/ProfitCycleCnStudy'
 import HkTimingStudy from '../features/strategy-lab/HkTimingStudy'
 import OffenseDefenseRerankStudy from '../features/strategy-lab/OffenseDefenseRerankStudy'
 import DefensiveSleeveStudy from '../features/strategy-lab/DefensiveSleeveStudy'
@@ -232,6 +233,7 @@ const studyComponents = {
   'lab-multi-factor-combo-cn': MultiFactorComboCnStudy,
   'lab-qqq-spy-pe': QqqSpyPeStudy,
   'lab-dividend-lowvol': DividendLowvolStudy,
+  'lab-profit-cycle-cn': ProfitCycleCnStudy,
   'lab-hk-timing': HkTimingStudy,
   'lab-ah-rotation': AhRotationStudy,
   'lab-cn-us-allocation': CnUsAllocationStudy,

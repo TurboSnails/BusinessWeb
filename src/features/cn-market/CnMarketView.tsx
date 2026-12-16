@@ -13,6 +13,7 @@ import '../us-market/us-market.css'
 import { CN_FAMILY, CN_GUIDES } from './explain'
 import { asEtfFlow } from '../etf-flow/model'
 import { loadDataJson } from '../../utils/dataJson'
+import ProfitCycleNote from './ProfitCycleNote'
 
 type CnGroup = 'broad' | 'style' | 'sector' | 'participants'
 const GROUPS: { id: CnGroup; label: string }[] = [
@@ -165,6 +166,7 @@ export default function CnMarketView() {
   const inflow = [r.etfFlow, r.funds, r.accounts]
   const leverage = [p('cnMarginRatio', '融资余额 ÷ 流通市值'), p('cnMarginYoy', '融资余额同比'), p('cnMarginBuyShare', '融资买入占成交额'), p('cnIfBasis', '沪深300 期指年化基差'), p('cnImBasis', '中证1000 期指年化基差'), p('cnMarginBalance', '两融余额')]
   const environment = [p('cnM1M2', 'M1 − M2 剪刀差'), p('cnTenYear', '10 年期国债收益率'), p('cnShibor3m', 'Shibor 3 个月'), p('cnLpr1y', '1 年期 LPR'), p('cnPmi', '制造业 PMI'), p('cnPpi', 'PPI 同比'), p('cnM1Yoy', 'M1 同比'), p('cnM2Yoy', 'M2 同比')]
+  const profit = [p('cnPpiChange6', 'PPI 同比近 6 个月变化'), p('cnCsi300EpsYoy', '沪深300 每股盈利同比'), p('cnCsi300Roe', '沪深300 ROE'), p('cnCapacityUtil', '工业产能利用率'), p('cnPpi', 'PPI 同比'), p('cnM1M2', 'M1 − M2 剪刀差')]
   const questions: Question[] = [
     { title: 'A 股贵不贵？', items: valuation, offense: '估值不贵', defense: '估值偏贵', neutral: '估值适中' },
     { title: '大家的情绪如何？', items: [...mood.slice(0, 6), p('cnTurnover', '两市换手率')], offense: '偏冷（逆向看是机会）', defense: '偏热（要防回调）', neutral: '情绪中性' },
@@ -172,6 +174,7 @@ export default function CnMarketView() {
     { title: 'ETF申赎与参与意愿如何？', items: inflow, offense: '申购与开户偏热', defense: '申购与开户偏冷', neutral: '参与意愿一般' },
     { title: '杠杆和对冲情绪？', items: leverage.slice(0, 5), offense: '杠杆不高、对冲盘悲观', defense: '杠杆偏高、情绪乐观', neutral: '高低互见（看下方各项）' },
     { title: '利率、流动性和经济？', items: environment.slice(0, 7), offense: '环境友好', defense: '环境偏紧', neutral: '环境中性' },
+    { title: '企业盈利周期？', items: profit.slice(0, 4), offense: '盈利在改善', defense: '盈利在走弱', neutral: '盈利方向不一' },
   ]
   const weeklySignals: BriefSignal[] = [
     { item: r.above60, label: '高于 60 日线的股票占比', polarity: 1, min: 2 },
@@ -230,6 +233,8 @@ export default function CnMarketView() {
           <MarketCard title="ETF 申赎与参与意愿" items={inflow} asOf={asOf} years={years} />
           <MarketCard title="杠杆与期指" items={leverage} asOf={asOf} years={years} />
           <MarketCard title="利率、流动性与经济" items={environment} asOf={asOf} years={years} />
+          <MarketCard title="盈利周期" items={profit} asOf={asOf} years={years} />
+          <ProfitCycleNote ppiChange6={snap.data?.series?.cnPpiChange6?.history} epsYoy={snap.data?.series?.cnCsi300EpsYoy?.history} />
         </>}
         {group === 'participants' && <>
           <MarketCard title="杠杆资金（两融）" items={[p('cnMarginRatio', '融资余额 ÷ 流通市值'), p('cnMarginBuyShare', '融资买入占成交额'), p('cnMarginYoy', '融资余额同比'), p('cnMarginBalance', '两融余额')]} asOf={asOf} years={years} />

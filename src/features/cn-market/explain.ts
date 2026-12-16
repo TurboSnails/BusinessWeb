@@ -130,6 +130,22 @@ export const CN_GUIDES: Record<string, Guide> = {
     what: '工业生产者出厂价格同比，PPI 回升通常意味着工业企业利润改善。', high: 'offense', bands: [-3, -1, 1, 4], preferBands: true,
     highText: '出厂价格上涨，工业企业利润改善。', lowText: '出厂价格下跌（通缩），工业企业利润承压。',
   },
+  cnPpiChange6: {
+    what: 'PPI 同比和 6 个月前相比变了多少，看工业品价格是在回升还是回落；方向往往比水平更早反映企业利润的拐点。', high: 'offense', bands: [-4, -1, 1, 4], preferBands: true,
+    highText: '工业品价格在加速回升，企业利润通常随后改善。', lowText: '工业品价格在回落，企业利润通常随后承压。',
+  },
+  cnCsi300EpsYoy: {
+    what: '沪深300 过去 12 个月每股盈利比一年前多了多少（用指数点位 ÷ 滚动市盈率反推）。财报公布才更新，往往晚于股价；成分股调整也会让它跳一下。', high: 'offense', bands: [-10, -3, 3, 10], preferBands: true,
+    highText: '大公司盈利在增长。', lowText: '大公司盈利在下滑（股价通常已先反映）。',
+  },
+  cnCsi300Roe: {
+    what: '沪深300 的净资产收益率（市净率 ÷ 滚动市盈率），即每 100 元净资产一年赚多少；银行占比大，长期在 10%–14% 之间。', high: 'offense',
+    highText: '大公司赚钱效率处在自身历史偏高的位置。', lowText: '大公司赚钱效率处在自身历史偏低的位置。',
+  },
+  cnCapacityUtil: {
+    what: '国家统计局公布的全国规模以上工业产能利用率（季度），反映工厂开工是否饱满、供需是否平衡。2013 年起有数，历史较短。', high: 'offense', bands: [72, 74, 76, 78],
+    highText: '开工饱满，供给偏紧，利润率通常较好。', lowText: '产能过剩，价格和利润率承压。',
+  },
   cnNorthTurnover: nominal('北向资金（通过沪深股通买卖 A 股的境外资金）当天的成交额。2024 年 8 月起官方不再每日公布净买入，只能看成交活跃度。'),
   cnNationalTeam: nominal('中央汇金、证金公司等“国家队”持有 A 股的市值（季度，来自上市公司前十大股东披露）。'),
 }
@@ -143,4 +159,5 @@ export const CN_FAMILY: Record<string, string> = {
   cnMarginRatio: 'margin', cnMarginYoy: 'margin', cnMarginBuyShare: 'margin', cnMarginBalance: 'margin',
   cnIfBasis: 'cffex-fut', cnImBasis: 'cffex-fut', cnTenYear: 'bond', cnShibor3m: 'rates', cnLpr1y: 'rates',
   cnPmi: 'activity', cnPpi: 'prices', cnNorthTurnover: 'north', cnNationalTeam: 'national',
+  cnPpiChange6: 'prices', cnCsi300EpsYoy: 'earnings', cnCsi300Roe: 'earnings', cnCapacityUtil: 'capacity',
 }

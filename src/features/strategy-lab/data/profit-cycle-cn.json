@@ -1,0 +1,347 @@
+{
+ "ledger": "L-150",
+ "asOf": "2026-12-16",
+ "window": [
+  "2006-09-01",
+  "2023-10-31"
+ ],
+ "verdict": "不通过",
+ "main": {
+  "C": {
+   "cagr": 6.14,
+   "mdd": -72.04,
+   "sharpe": 0.239
+  },
+  "H": {
+   "cagr": 7.82,
+   "mdd": -72.04,
+   "sharpe": 0.301
+  },
+  "B": {
+   "cagr": 7.74,
+   "mdd": -69.29
+  },
+  "avgPos": 0.934,
+  "halfMonths": 27,
+  "months": 206,
+  "switches": 15,
+  "score": -1.68,
+  "scoreB": 2.66
+ },
+ "gates": [
+  {
+   "id": "O1",
+   "label": "用户目标：年化多出 > 回撤加深",
+   "pass": false,
+   "value": "−1.68"
+  },
+  {
+   "id": "O2",
+   "label": "护栏：年化不比持有少 1 个百分点以上",
+   "pass": false,
+   "value": "−1.68"
+  },
+  {
+   "id": "O3",
+   "label": "胜过同平均仓位一直持有",
+   "pass": false,
+   "value": "−1.68 对 +2.66"
+  },
+  {
+   "id": "R1",
+   "label": "前后两半都成立",
+   "pass": false,
+   "value": "−4.05 / −0.73"
+  },
+  {
+   "id": "R2",
+   "label": "晚一个月仍成立",
+   "pass": true,
+   "value": "+0.17"
+  },
+  {
+   "id": "R3",
+   "label": "时机胜过随机平移（Holm）",
+   "pass": false,
+   "value": "p 0.90 → 1.00"
+  },
+  {
+   "id": "R4",
+   "label": "去掉最好一段仍成立",
+   "pass": false,
+   "value": "−2.46"
+  },
+  {
+   "id": "R5",
+   "label": "成本翻倍仍成立",
+   "pass": false,
+   "value": "−1.73"
+  }
+ ],
+ "halfRuns": [
+  [
+   "2007-01",
+   "2007-03"
+  ],
+  [
+   "2009-05",
+   "2009-07"
+  ],
+  [
+   "2012-09",
+   "2012-09"
+  ],
+  [
+   "2012-11",
+   "2012-12"
+  ],
+  [
+   "2015-11",
+   "2015-11"
+  ],
+  [
+   "2017-08",
+   "2017-08"
+  ],
+  [
+   "2022-05",
+   "2023-01"
+  ],
+  [
+   "2023-03",
+   "2023-09"
+  ]
+ ],
+ "episodes": [
+  {
+   "peak": "2007-10-16",
+   "trough": "2008-11-04",
+   "H": -72.04,
+   "C": -72.04,
+   "E1": -71.55,
+   "E2": -72.04
+  },
+  {
+   "peak": "2015-06-08",
+   "trough": "2016-01-28",
+   "H": -46.06,
+   "C": -47.21,
+   "E1": -24.57,
+   "E2": -47.21
+  },
+  {
+   "peak": "2021-02-10",
+   "trough": "2022-10-31",
+   "H": -37.21,
+   "C": -32.5,
+   "E1": -31.33,
+   "E2": -30.1
+  }
+ ],
+ "explore": [
+  {
+   "name": "只看 PPI 6 个月下降",
+   "cagr": 2.69,
+   "mdd": -72.75,
+   "hCagr": 7.82,
+   "hMdd": -72.04,
+   "avgPos": 0.724,
+   "halfMonths": 114,
+   "score": -5.84,
+   "scoreB": 12.64,
+   "p": 0.995,
+   "note": ""
+  },
+  {
+   "name": "只看盈利同比为负",
+   "cagr": 4.89,
+   "mdd": -72.04,
+   "hCagr": 7.82,
+   "hMdd": -72.04,
+   "avgPos": 0.886,
+   "halfMonths": 47,
+   "score": -2.93,
+   "scoreB": 4.76,
+   "p": 0.94,
+   "note": ""
+  },
+  {
+   "name": "PPI 同比为负",
+   "cagr": 5.22,
+   "mdd": -72.04,
+   "hCagr": 7.82,
+   "hMdd": -72.04,
+   "avgPos": 0.772,
+   "halfMonths": 94,
+   "score": -2.6,
+   "scoreB": 10.14,
+   "p": 0.875,
+   "note": ""
+  },
+  {
+   "name": "两项任一",
+   "cagr": 1.48,
+   "mdd": -73.0,
+   "hCagr": 7.82,
+   "hMdd": -72.04,
+   "avgPos": 0.675,
+   "halfMonths": 134,
+   "score": -7.3,
+   "scoreB": 15.3,
+   "p": 0.995,
+   "note": ""
+  },
+  {
+   "name": "盈利不再晚一个月",
+   "cagr": 6.05,
+   "mdd": -72.04,
+   "hCagr": 7.82,
+   "hMdd": -72.04,
+   "avgPos": 0.937,
+   "halfMonths": 26,
+   "score": -1.77,
+   "scoreB": 2.56,
+   "p": 0.924,
+   "note": ""
+  },
+  {
+   "name": "全清版",
+   "cagr": 4.31,
+   "mdd": -72.04,
+   "hCagr": 7.82,
+   "hMdd": -72.04,
+   "avgPos": 0.868,
+   "halfMonths": 27,
+   "score": -3.51,
+   "scoreB": 5.53,
+   "p": 0.864,
+   "note": ""
+  },
+  {
+   "name": "再叠加 M1−M2 剪刀差下降",
+   "cagr": 8.03,
+   "mdd": -72.04,
+   "hCagr": 7.82,
+   "hMdd": -72.04,
+   "avgPos": 0.964,
+   "halfMonths": 15,
+   "score": 0.21,
+   "scoreB": 1.43,
+   "p": 0.397,
+   "note": ""
+  },
+  {
+   "name": "ROE 比一年前低",
+   "cagr": 2.47,
+   "mdd": -72.04,
+   "hCagr": 7.82,
+   "hMdd": -72.04,
+   "avgPos": 0.714,
+   "halfMonths": 118,
+   "score": -5.35,
+   "scoreB": 13.17,
+   "p": 0.973,
+   "note": ""
+  },
+  {
+   "name": "用于中证 800",
+   "cagr": 6.14,
+   "mdd": -71.51,
+   "hCagr": 7.98,
+   "hMdd": -71.51,
+   "avgPos": 0.934,
+   "halfMonths": 27,
+   "score": -1.84,
+   "scoreB": 2.67,
+   "p": null,
+   "note": ""
+  },
+  {
+   "name": "PPI 改 3 个月变化",
+   "cagr": 6.2,
+   "mdd": -72.04,
+   "hCagr": 7.82,
+   "hMdd": -72.04,
+   "avgPos": 0.933,
+   "halfMonths": 27,
+   "score": -1.62,
+   "scoreB": 2.7,
+   "p": 0.886,
+   "note": ""
+  }
+ ],
+ "report": {
+  "V1_csindex_pe": {
+   "name": "V1_csindex_pe",
+   "cagr": 6.05,
+   "mdd": -46.06,
+   "hCagr": 6.13,
+   "hMdd": -46.06,
+   "avgPos": 0.933,
+   "halfMonths": 18,
+   "score": -0.07,
+   "scoreB": 2.55,
+   "p": null,
+   "note": ""
+  },
+  "V1_lg_same_window": {
+   "name": "V1_lg_same_window",
+   "cagr": 5.51,
+   "mdd": -47.21,
+   "hCagr": 6.13,
+   "hMdd": -46.06,
+   "avgPos": 0.922,
+   "halfMonths": 21,
+   "score": -1.77,
+   "scoreB": 2.97,
+   "p": null,
+   "note": ""
+  },
+  "C1_report": {
+   "name": "C1_report",
+   "cagr": 7.25,
+   "mdd": -21.89,
+   "hCagr": 7.06,
+   "hMdd": -21.89,
+   "avgPos": 0.948,
+   "halfMonths": 4,
+   "score": 0.19,
+   "scoreB": 0.87,
+   "p": null,
+   "note": ""
+  },
+  "E1_report": {
+   "name": "E1_report",
+   "cagr": 4.89,
+   "mdd": -21.89,
+   "hCagr": 7.06,
+   "hMdd": -21.89,
+   "avgPos": 0.864,
+   "halfMonths": 10,
+   "score": -2.17,
+   "scoreB": 2.27,
+   "p": null,
+   "note": ""
+  },
+  "E2_report": {
+   "name": "E2_report",
+   "cagr": 5.62,
+   "mdd": -21.89,
+   "hCagr": 7.06,
+   "hMdd": -21.89,
+   "avgPos": 0.785,
+   "halfMonths": 16,
+   "score": -1.44,
+   "scoreB": 3.6,
+   "p": null,
+   "note": ""
+  }
+ },
+ "current": {
+  "ppiMonth": "2026-11",
+  "ppi": 5.3,
+  "dPPI6": 1.4,
+  "g": -8.91,
+  "c1": 1.0
+ }
+}

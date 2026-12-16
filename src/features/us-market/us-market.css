@@ -560,3 +560,11 @@
 .us-stress__dbar-zero { fill: var(--text-secondary); }
 .us-stress__dbar-mark { fill: var(--lean-defense); }
 .us-stress__map-group .us-stress__count-list { display: grid; gap: .3rem; margin: 0; padding-left: 1.1rem; list-style: disc; font-size: .82rem; line-height: 1.5; }
+
+/* 中国市场「盈利周期读数」（cn-market/ProfitCycleNote） */
+.cn-profit p { margin: .45rem 0 0; font-size: .86rem; }
+.cn-profit__phase { display: flex; flex-direction: column; gap: .15rem; }
+.cn-profit__phase strong { font-size: 1.15rem; }
+.cn-profit__phase[data-phase='盈利下行'] strong { color: var(--lean-defense); }
+.cn-profit__phase[data-phase='盈利扩张'] strong { color: var(--lean-offense); }
+.cn-profit__verdict { padding: .5rem .65rem; border-radius: var(--radius-sm, 8px); border: 1px solid var(--border-subtle); color: var(--text-secondary); }

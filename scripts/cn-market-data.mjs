@@ -2,6 +2,7 @@
 // 结构对齐 scripts/us-market-data.mjs：读取已有 JSON 作为 previous；每个来源一个 job（Promise.allSettled）；
 // 失败保留旧序列并写 refreshError，成功合并历史；经统一外壳原子落盘（内容没变不写）。纯解析函数全部导出供单元测试。
 import { readFile } from 'node:fs/promises'
+import { createHash } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 import { validDate, num, emUrl, emPaginate } from './ths-market-lib.mjs'
 import { compactHistory, mergeSeries } from './us-market-data.mjs'
@@ -10,6 +11,9 @@ import { archivedBody, readPoolArchive } from './lib/em-pools.mjs'
 import { writeDatasetFile } from './lib/dataset-specs.mjs'
 
 const OUTPUT = fileURLToPath(new URL('../public/data/cn-market-data.json', import.meta.url))
+const CAPACITY_FILE = fileURLToPath(new URL('../data-raw/cn-capacity-utilization.json', import.meta.url))
+const LEGU_PAGE = 'https://legulegu.com/stockdata/sz50-ttm-lyr'
+const LEGU_API = 'https://legulegu.com/api/stockdata'
 
 const KLINE = 'https://push2his.eastmoney.com/api/qt/stock/kline/get'
 const CSIPERF = 'https://www.csindex.com.cn/csindex-home/perf/index-perf'
@@ -45,6 +49,10 @@ const specs = {
   cnM1M2: meta('M1 同比 − M2 同比（剪刀差）', '个百分点', 'https://data.eastmoney.com/cjsj/moneysupply.html', 'M1 同比 − M2 同比；回升代表活钱增多', '月频'),
   cnPmi: meta('制造业 PMI', '点', 'https://data.eastmoney.com/cjsj/pmi.html', '国家统计局制造业采购经理指数（东财数据中心镜像），月末值', '月频'),
   cnPpi: meta('PPI 同比', '%', 'https://data.eastmoney.com/cjsj/ppi.html', '工业生产者出厂价格指数同比（东财数据中心镜像），月末值', '月频'),
+  cnPpiChange6: meta('PPI 同比近 6 个月变化', '个百分点', 'https://data.eastmoney.com/cjsj/ppi.html', 'PPI 同比减 6 个月前的 PPI 同比（同月对齐）；正数表示工业品价格在回升', '月频'),
+  cnCsi300EpsYoy: meta('沪深300 每股盈利同比', '%', 'https://legulegu.com/stockdata/hs300-ttm-lyr', '沪深300 指数点位 ÷ 滚动市盈率（乐咕乐股）反推过去 12 个月每股盈利，各月最后一个读数与 12 个月前同月相比；成分调整会带来跳动', '月频'),
+  cnCsi300Roe: meta('沪深300 净资产收益率（ROE）', '%', 'https://legulegu.com/stockdata/hs300-pb', '市净率 ÷ 滚动市盈率（乐咕乐股）= 过去 12 个月盈利 ÷ 净资产，各月最后一个读数；银行权重大', '月频'),
+  cnCapacityUtil: meta('全国工业产能利用率', '%', 'https://www.stats.gov.cn/sj/', '国家统计局规模以上工业产能利用率，季度，2013 年起；官方接口取不到，按季度发布录入 data-raw/cn-capacity-utilization.json（每行附来源链接，2017 年以前多取自引用国家统计局的汇总表）', '季频'),
   cnLimitUp: meta('涨停家数', '家', 'https://quote.eastmoney.com/ztb/', '东财涨停池（ZTPool）当日收录家数，逐日积累（东财仅保留近约 1 个月，更早日期无法回补）', '日频'),
   cnLimitDown: meta('跌停家数', '家', 'https://quote.eastmoney.com/ztb/', '东财跌停池（DTPool）当日收录家数，逐日积累', '日频'),
   cnBrokenBoards: meta('炸板家数', '家', 'https://quote.eastmoney.com/ztb/', '东财炸板池（ZBPool）当日收录家数，逐日积累', '日频'),
@@ -285,6 +293,95 @@ export function parseEmMonthly(rows, field) {
 export function spreadSeries(a, b) {
   const bm = new Map(b.map(([d, v]) => [d.slice(0, 7), v]))
   return a.flatMap(([d, v]) => (bm.has(d.slice(0, 7)) ? [[d, rounded(v - bm.get(d.slice(0, 7)))]] : []))
+}
+
+/** 同月对齐的 n 个月变化（PPI 同比近 6 个月变化），缺月不错位。 */
+export function changeOver(history, months) {
+  const key = (d) => d.slice(0, 7)
+  const byMonth = new Map(history.map(([d, v]) => [key(d), v]))
+  const back = (d) => { const [y, m] = key(d).split('-').map(Number); const t = y * 12 + (m - 1) - months; return `${Math.floor(t / 12)}-${String(t % 12 + 1).padStart(2, '0')}` }
+  return history.flatMap(([d, v]) => (byMonth.has(back(d)) ? [[d, rounded(v - byMonth.get(back(d)))]] : []))
+}
+
+const leguDate = (raw) => {
+  if (typeof raw === 'string' && /^\d{4}-\d{2}-\d{2}/.test(raw)) return raw.slice(0, 10)
+  const ms = Number(raw)
+  return Number.isFinite(ms) ? new Date(ms + 8 * 3600_000).toISOString().slice(0, 10) : null
+}
+
+/** 乐咕 index-basic-pe / index-basic-pb 的 data 数组 → [{ date, close, value }]（field：addTtmPe = 滚动市盈率，addPb = 市净率）。 */
+export function parseLeguRows(body, field) {
+  if (!Array.isArray(body?.data) || !body.data.length) throw new Error('乐咕数据为空')
+  const out = []
+  for (const r of body.data) {
+    const date = leguDate(r?.date)
+    const value = num(r?.[field])
+    const close = num(r?.close)
+    if (!date || !validDate(date) || value === null || value <= 0) continue
+    out.push({ date, close, value })
+  }
+  if (!out.length) throw new Error('乐咕数据没有有效行')
+  return out.sort((a, b) => a.date.localeCompare(b.date))
+}
+
+/** 每月最后一个读数。 */
+const monthLast = (rows) => [...new Map(rows.map((r) => [r.date.slice(0, 7), r])).values()]
+
+/** 沪深300 每股盈利同比：点位 ÷ 滚动市盈率，各月最后一个读数与 12 个月前同月相比（%）。 */
+export function epsYoySeries(peRows) {
+  const eps = monthLast(peRows).filter((r) => r.close > 0).map((r) => [r.date, r.close / r.value])
+  const prior = new Map(eps.map(([d, v]) => [d.slice(0, 7), v]))
+  return eps.flatMap(([d, v]) => {
+    const back = `${Number(d.slice(0, 4)) - 1}${d.slice(4, 7)}`
+    return prior.has(back) ? [[d, rounded((v / prior.get(back) - 1) * 100)]] : []
+  })
+}
+
+/** 沪深300 ROE = 市净率 ÷ 滚动市盈率（同一天），各月最后一个读数（%）。 */
+export function roeSeries(peRows, pbRows) {
+  const pb = new Map(pbRows.map((r) => [r.date, r.value]))
+  return monthLast(peRows.filter((r) => pb.has(r.date))).map((r) => [r.date, rounded(pb.get(r.date) / r.value * 100)])
+}
+
+/** data-raw/cn-capacity-utilization.json → [[季末日, 值]]；季度写作 2026Q3。 */
+export function parseCapacity(json) {
+  const rows = Array.isArray(json?.rows) ? json.rows : []
+  const out = rows.flatMap((r) => {
+    const m = String(r?.q ?? '').match(/^(\d{4})Q([1-4])$/)
+    const v = num(r?.value)
+    return m && v !== null ? [[monthEndOf(`${m[1]}-${String(Number(m[2]) * 3).padStart(2, '0')}-01`), v]] : []
+  })
+  if (!out.length) throw new Error('产能利用率表为空')
+  return sorted(out)
+}
+
+/** 乐咕沪深 300 滚动市盈率与市净率全历史（当日 token = md5(北京日期)，并带页面 csrf / cookie，不走 read）。 */
+export async function fetchLeguValuation(now = new Date()) {
+  const page = await fetch(LEGU_PAGE, { headers: { 'user-agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(30000) })
+  if (!page.ok) throw new Error(`乐咕页面 HTTP ${page.status}`)
+  const csrf = (await page.text()).match(/name="_csrf"\s+content="([^"]+)"/)?.[1]
+  if (!csrf) throw new Error('乐咕页面没有 _csrf')
+  const cookie = (page.headers.getSetCookie?.() ?? []).map((c) => c.split(';')[0]).join('; ')
+  const token = createHash('md5').update(bjDate(now)).digest('hex')
+  const get = async (path) => {
+    const res = await fetch(`${LEGU_API}/${path}?token=${token}&indexCode=000300.SH`, {
+      headers: { 'user-agent': 'Mozilla/5.0', 'X-CSRF-Token': csrf, cookie, referer: LEGU_PAGE }, signal: AbortSignal.timeout(30000),
+    })
+    if (!res.ok) throw new Error(`乐咕 ${path} HTTP ${res.status}`)
+    return res.json()
+  }
+  return { pe: await get('index-basic-pe'), pb: await get('index-basic-pb') }
+}
+
+async function fetchProfit(legu, now) {
+  const { pe, pb } = await legu(now)
+  const peRows = parseLeguRows(pe, 'addTtmPe')
+  const pbRows = parseLeguRows(pb, 'addPb')
+  return { cnCsi300EpsYoy: record(epsYoySeries(peRows)), cnCsi300Roe: record(roeSeries(peRows, pbRows)) }
+}
+
+async function readCapacity() {
+  return JSON.parse(await readFile(CAPACITY_FILE, 'utf8'))
 }
 
 /** 东财股池（涨停/跌停/炸板）单日三池汇总：三个池都空视为无数据（超出保留期）；否则计数齐全，连板高度取 lbc（缺省用 zttj.days）。 */
@@ -538,7 +635,8 @@ async function fetchPmi(read) {
 }
 
 async function fetchPpi(read) {
-  return { cnPpi: record(parseEmMonthly(await emReport(read, 'RPT_ECONOMY_PPI', 'REPORT_DATE'), 'BASE_SAME')) }
+  const ppi = parseEmMonthly(await emReport(read, 'RPT_ECONOMY_PPI', 'REPORT_DATE'), 'BASE_SAME')
+  return { cnPpi: record(ppi), cnPpiChange6: record(changeOver(ppi, 6)) }
 }
 
 /**
@@ -631,7 +729,7 @@ function missingDays(previous, history, backfill, keys) {
  * 汇总：先取两市成交额（逐日来源的交易日列表来自它），再并行其余来源；失败保留旧序列并写 refreshError。
  * 测试注入 read（url → text）；backfill 为每次运行回补的交易日数（默认 15）。
  */
-export async function collectCnMarketData(previous, { read = fetchText, now = new Date(), backfill = 15, poolRoot = null } = {}) {
+export async function collectCnMarketData(previous, { read = fetchText, now = new Date(), backfill = 15, poolRoot = null, legu = fetchLeguValuation, capacity = readCapacity } = {}) {
   const before = bjDate(now)
   const series = { ...previous?.series }
   const warnings = []
@@ -679,7 +777,9 @@ export async function collectCnMarketData(previous, { read = fetchText, now = ne
     'LPR': [['cnLpr1y'], () => fetchLpr(read)],
     'M1/M2': [['cnM1Yoy', 'cnM2Yoy', 'cnM1M2'], () => fetchCurrencySupply(read)],
     '制造业 PMI': [['cnPmi'], () => fetchPmi(read)],
-    'PPI': [['cnPpi'], () => fetchPpi(read)],
+    'PPI': [['cnPpi', 'cnPpiChange6'], () => fetchPpi(read)],
+    '沪深300 盈利与 ROE': [['cnCsi300EpsYoy', 'cnCsi300Roe'], () => fetchProfit(legu, now)],
+    '产能利用率': [['cnCapacityUtil'], async () => ({ cnCapacityUtil: record(parseCapacity(await capacity())) })],
     '涨跌停池': [['cnLimitUp', 'cnLimitDown', 'cnBrokenBoards', 'cnSealRate', 'cnMaxBoard'],
       () => fetchPools(read, missingDays(previous, tradingDays, Math.min(backfill, POOL_BACKFILL_MAX), ['cnLimitUp', 'cnLimitDown', 'cnBrokenBoards', 'cnMaxBoard']), poolRoot)],
     '中金所': [['cnIfBasis', 'cnImBasis', 'cnOptionPcr'], () => fetchCffex(read, missingDays(previous, tradingDays, backfill, ['cnIfBasis', 'cnImBasis', 'cnOptionPcr']), before)],

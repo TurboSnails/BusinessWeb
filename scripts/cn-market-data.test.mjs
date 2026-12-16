@@ -3,7 +3,7 @@ import test from 'node:test'
 import {
   annualizedBasis, collectCnMarketData, marginSeries, parseChinabondTenYear, parseChinamoneyRecords,
   parseCffexDay, parseCnindexRows, parseCsiPerfRows, parseEmLpr, parseEmMonthly, parseHkexNorth, parseKline, parseRzrq, poolDay,
-  spreadSeries, sumAmounts, thirdFriday, volumeRatioFromAmount,
+  spreadSeries, sumAmounts, thirdFriday, volumeRatioFromAmount, changeOver, parseLeguRows, epsYoySeries, roeSeries, parseCapacity,
 } from './cn-market-data.mjs'
 
 const klineBody = (code, entries) => ({ rc: 0, data: { code, klines: entries.map(([d, v]) => `${d},${v}`) } })
@@ -202,7 +202,7 @@ function stubRead(overrides = {}) {
     if (url.includes('RPTA_WEB_TREASURYYIELD')) return emBody([{ SOLAR_DATE: '2026-11-17 00:00:00', EMM00166466: 1.5892 }, { SOLAR_DATE: '2002-01-04 00:00:00', EMM00166466: 3.2 }])
     if (url.includes('RPT_ECONOMY_CURRENCY_SUPPLY')) return emBody([{ REPORT_DATE: '2026-10-01 00:00:00', CURRENCY_SAME: 4.4, BASIC_CURRENCY_SAME: 7.1 }, { REPORT_DATE: '2026-09-01 00:00:00', CURRENCY_SAME: 3.2, BASIC_CURRENCY_SAME: 7.2 }])
     if (url.includes('RPT_ECONOMY_PMI')) return emBody([{ REPORT_DATE: '2026-10-01 00:00:00', MAKE_INDEX: 49.3 }])
-    if (url.includes('RPT_ECONOMY_PPI')) return emBody([{ REPORT_DATE: '2026-10-01 00:00:00', BASE_SAME: 5.7 }])
+    if (url.includes('RPT_ECONOMY_PPI')) return emBody([{ REPORT_DATE: '2026-10-01 00:00:00', BASE_SAME: 5.7 }, { REPORT_DATE: '2026-04-01 00:00:00', BASE_SAME: 2.5 }])
     if (url.includes('getTopicZTPool')) return JSON.stringify(pool(3, [{ lbc: 2 }, { lbc: 5 }, { zttj: { days: 4 } }]))
     if (url.includes('getTopicDTPool')) return JSON.stringify(pool(1, []))
     if (url.includes('getTopicZBPool')) return JSON.stringify(pool(4, []))
@@ -222,20 +222,41 @@ function stubRead(overrides = {}) {
   }
 }
 
+// 乐咕（沪深300 滚动市盈率 addTtmPe、市净率 addPb）与产能利用率表：不走 read，按注入的函数取
+const leguDay = (d) => Date.parse(d + 'T00:00:00+08:00')
+const LEGU = {
+  pe: { data: [{ date: leguDay('2025-10-31'), close: 4000, addTtmPe: 12.5 }, { date: leguDay('2026-10-30'), close: 3800, addTtmPe: 12.5 }] },
+  pb: { data: [{ date: leguDay('2025-10-31'), close: 4000, addPb: 1.5 }, { date: leguDay('2026-10-30'), close: 3800, addPb: 1.25 }] },
+}
+const CAPACITY = { rows: [{ q: '2026Q2', value: 74.2 }, { q: '2026Q3', value: 74.5 }] }
+const PROFIT = { legu: async () => LEGU, capacity: async () => CAPACITY }
+
+test('盈利周期：changeOver 同月对齐、乐咕盈利同比与 ROE、产能利用率表', () => {
+  assert.deepEqual(changeOver([['2026-04-30', 2.5], ['2026-09-30', 5], ['2026-10-31', 5.7]], 6), [['2026-10-31', 3.2]])
+  assert.deepEqual(changeOver([['2026-05-31', 1], ['2026-10-31', 2]], 6), []) // 缺 4 月：不拿 5 月顶替
+  const pe = parseLeguRows(LEGU.pe, 'addTtmPe')
+  assert.deepEqual(pe[0], { date: '2025-10-31', close: 4000, value: 12.5 })
+  assert.deepEqual(epsYoySeries(pe), [['2026-10-30', -5]])
+  assert.deepEqual(roeSeries(pe, parseLeguRows(LEGU.pb, 'addPb')), [['2025-10-31', 12], ['2026-10-30', 10]])
+  assert.deepEqual(parseCapacity(CAPACITY), [['2026-06-30', 74.2], ['2026-09-30', 74.5]])
+  assert.throws(() => parseLeguRows({ data: [] }, 'addTtmPe'), /为空/)
+  assert.throws(() => parseCapacity({ rows: [{ q: '2026-3', value: 1 }] }), /为空/)
+})
+
 const KEYS = ['cnAmount', 'cnVolumeRatio', 'cnTurnover', 'cnMarginBalance', 'cnMarginRatio', 'cnMarginYoy', 'cnMarginBuyShare',
-  'cnTenYear', 'cnShibor3m', 'cnLpr1y', 'cnM1Yoy', 'cnM2Yoy', 'cnM1M2', 'cnPmi', 'cnPpi',
+  'cnTenYear', 'cnShibor3m', 'cnLpr1y', 'cnM1Yoy', 'cnM2Yoy', 'cnM1M2', 'cnPmi', 'cnPpi', 'cnPpiChange6', 'cnCsi300EpsYoy', 'cnCsi300Roe', 'cnCapacityUtil',
   'cnLimitUp', 'cnLimitDown', 'cnBrokenBoards', 'cnSealRate', 'cnMaxBoard',
   'cnIfBasis', 'cnImBasis', 'cnOptionPcr', 'cnNorthTurnover']
 
-test('collectCnMarketData 全来源走通：21 项序列齐全、数值与派生序列正确', async () => {
+test('collectCnMarketData 全来源走通：序列齐全、数值与派生序列正确', async () => {
   const cffexUrls = []
   const read = stubRead({ 'cffex.com.cn': (url) => { cffexUrls.push(url); return CFFEX_CSV } })
   const { snapshot, warnings, sourcesUpdated } = await collectCnMarketData({ series: {} }, {
-    read, now: new Date('2026-11-20T12:00:00Z'), backfill: 15,
+    read, now: new Date('2026-11-20T12:00:00Z'), backfill: 15, ...PROFIT,
   })
   assert.deepEqual(cffexUrls[0], 'http://www.cffex.com.cn/sj/hqsj/rtj/202610/30/20261030_1.csv')
   assert.deepEqual(warnings, [])
-  assert.equal(sourcesUpdated, 11)
+  assert.equal(sourcesUpdated, 13)
   const { series } = snapshot
   for (const key of KEYS) assert.ok(series[key], key + ' 缺失')
   assert.deepEqual(series.cnAmount.history.at(-1), [LAST, 16000])
@@ -253,6 +274,10 @@ test('collectCnMarketData 全来源走通：21 项序列齐全、数值与派生
   assert.deepEqual(series.cnM1M2.history.at(-1), ['2026-10-31', -2.7])
   assert.deepEqual(series.cnPmi.history.at(-1), ['2026-10-31', 49.3])
   assert.deepEqual(series.cnPpi.history.at(-1), ['2026-10-31', 5.7])
+  assert.deepEqual(series.cnPpiChange6.history, [['2026-10-31', 3.2]])
+  assert.deepEqual(series.cnCsi300EpsYoy.history, [['2026-10-30', -5]])
+  assert.deepEqual(series.cnCapacityUtil.history.at(-1), ['2026-09-30', 74.5])
+  assert.equal(series.cnCapacityUtil.frequency, '季频')
   for (const day of WEEKDAYS.slice(-15)) {
     assert.deepEqual(series.cnLimitUp.history.find(([d]) => d === day), [day, 3])
     assert.deepEqual(series.cnSealRate.history.find(([d]) => d === day), [day, 42.86])
@@ -280,7 +305,7 @@ test('collectCnMarketData 失败保留旧序列并写 refreshError，成功来�
   const netErr = Object.assign(new Error('fetch failed'), { name: 'TypeError' })
   const { snapshot, warnings } = await collectCnMarketData(previous, {
     read: stubRead({ RPTA_RZRQ_LSHJ: netErr, getTopicZTPool: netErr, getTopicDTPool: netErr, getTopicZBPool: netErr }),
-    now: new Date('2026-11-20T12:00:00Z'), backfill: 15,
+    now: new Date('2026-11-20T12:00:00Z'), backfill: 15, ...PROFIT,
   })
   const { series } = snapshot
   assert.equal(series.cnAmount.refreshError, undefined) // 成功来源清除旧错误
@@ -310,7 +335,7 @@ test('collectCnMarketData 官方兜底：push2his 被限流时成交额与中基
     },
     'hq.cnindex.com.cn': JSON.stringify({ data: { data: WEEKDAYS.map((d) => [d, 1, 2, 3, 4, 5, 6, '0%', 9800, 1, null]) } }),
   })
-  const { snapshot, warnings } = await collectCnMarketData({ series: {} }, { read, now: new Date('2026-11-20T12:00:00Z'), backfill: 15 })
+  const { snapshot, warnings } = await collectCnMarketData({ series: {} }, { read, now: new Date('2026-11-20T12:00:00Z'), backfill: 15, ...PROFIT })
   assert.ok(csiRequests > 0)
   assert.deepEqual(warnings, [])
   assert.deepEqual(snapshot.series.cnAmount.history.at(-1), [LAST, 19400])
@@ -322,7 +347,7 @@ test('collectCnMarketData 10 年期国债：中债主源在、东财补缺失败
   const netErr = Object.assign(new Error('fetch failed'), { name: 'TypeError' })
   const { snapshot, warnings } = await collectCnMarketData({ series: {} }, {
     read: stubRead({ RPTA_WEB_TREASURYYIELD: netErr }),
-    now: new Date('2026-11-20T12:00:00Z'), backfill: 15,
+    now: new Date('2026-11-20T12:00:00Z'), backfill: 15, ...PROFIT,
   })
   assert.deepEqual(snapshot.series.cnTenYear.history.at(-1), ['2026-11-18', 1.58])
   assert.deepEqual(warnings, [])
@@ -346,7 +371,7 @@ test('collectCnMarketData 逐日来源跳过已存在日期，无需回补时不
     getTopicZTPool: () => { poolRequests++; return JSON.stringify(pool(3, [{ lbc: 2 }])) },
     'hkex.com.hk': () => { hkexRequests++; return HKEX_JS },
   })
-  const { snapshot } = await collectCnMarketData(previous, { read, now: new Date('2026-11-20T12:00:00Z'), backfill: 15 })
+  const { snapshot } = await collectCnMarketData(previous, { read, now: new Date('2026-11-20T12:00:00Z'), backfill: 15, ...PROFIT })
   assert.equal(poolRequests, 0)
   assert.equal(hkexRequests, 0)
   assert.deepEqual(snapshot.series.cnLimitUp.history.at(-1), [LAST, 7])
