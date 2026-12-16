@@ -79,7 +79,7 @@ export function ModelTrackingView({
   /** 仓位档位（作者持仓）：给了就多一列「档位」、一排档位概览，默认按档位排序 */
   tiers?: Record<string, TierInfo>
   /** 待选仓位仅在对应档位做备注，现金仍在原行。 */
-  pendingSlot?: Pick<TierInfo, 'tier' | 'label' | 'target'>
+  pendingSlot?: Pick<TierInfo, 'tier' | 'label' | 'target'> & { budgetUsd?: number }
   /** 持仓行 → 站内公司页（代码 → 链接）；给了就把代码和名称做成链接 */
   linkFor?: (code: string) => { href: string; title: string } | null
 }): JSX.Element {
@@ -149,6 +149,7 @@ export function ModelTrackingView({
   const gain = s ? navEnd - capital : 0
   const totalReturn = s ? s.portfolio.totalReturn : 0
   const cashValue = holdings.filter(r => r.cash).reduce((a, r) => a + (r.value ?? 0), 0)
+  const availableCash = cashValue - (pendingSlot?.budgetUsd ?? 0)
   const tableTotal = holdings.reduce((a, r) => a + (r.value ?? 0), 0)
   const positionCount = holdings.filter(r => !r.cash).length
   const waiting = !s
@@ -310,9 +311,9 @@ export function ModelTrackingView({
           )
         })}
         <div className="ip-kpi">
-          <span>现金占比</span>
-          <strong>{share(navEnd > 0 ? cashValue / navEnd : null)}</strong>
-          <small>{usd(cashValue)}</small>
+          <span>{pendingSlot?.budgetUsd ? '可用现金占比' : '现金占比'}</span>
+          <strong>{share(navEnd > 0 ? availableCash / navEnd : null, pendingSlot?.budgetUsd ? 2 : 1)}</strong>
+          <small>{usd(availableCash)}{pendingSlot?.budgetUsd ? ` · 已扣除${pendingSlot.label}预留` : ''}</small>
         </div>
         <div className="ip-kpi">
           <span>{tiers ? '证券数' : '持仓数'}</span>
@@ -384,7 +385,7 @@ export function ModelTrackingView({
                   <span className="ip-tier-card__target">{slots} 仓 · {g.rows.length} 只证券</span>
                 </span>
                 <span className="ip-tier-card__codes">{g.rows.map(r => r.code).join(' · ')}</span>
-                {/* 进度条：满格 = 30%（最高一档合计约 28%） */}
+                {/* 进度条满格为 30% */}
                 <svg className="ip-tier-card__bar" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true" focusable="false">
                   <rect className="ip-tier-card__track" width="100" height="4" rx="2" />
                   <rect className="ip-tier-card__fill" width={Math.min(100, (g.weight / 30) * 100)} height="4" rx="2" />

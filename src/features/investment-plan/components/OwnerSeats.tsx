@@ -15,6 +15,9 @@ export function OwnerSeats({ linkFor }: { linkFor: Lookup }) {
     return link ? <Link to={link.href} title={link.title}>{label}</Link> : <span>{label}</span>
   }
   const cash = Number(OWNER_CASH_USD)
+  const invested = OWNER_SLOTS.reduce((sum, s) => sum + s.target, 0)
+  const freeTarget = 100 - invested - CHINA_RESERVE.target
+  const freeCash = cash - CHINA_RESERVE.budgetUsd
   return (
     <section className="owner-seats" aria-label="模拟持仓分组">
       <div className="owner-seats__head">
@@ -22,6 +25,11 @@ export function OwnerSeats({ linkFor }: { linkFor: Lookup }) {
         <span>{OWNER_SLOTS.length} 个已配置 · {OWNER_LINES.length} 只证券 · 1 个待选</span>
       </div>
       <p className="owner-seats__guide">每仓目标 · {Array.from(new Set([...OWNER_SLOTS.map(s => s.tier), CHINA_RESERVE.tier])).sort().map(t => OWNER_TIER_LABEL[t] + ' ' + TIER_TARGET_PCT[t] + '%').join('　')}</p>
+      <div className="owner-seats__allocation" aria-label="目标分配" role="group">
+        <span>已配置 <b>{invested}%</b></span>
+        <span>中概股预留 <b>{CHINA_RESERVE.target}%</b></span>
+        <span>剩余现金 <b>{freeTarget}%</b></span>
+      </div>
       <ol className="owner-seats__grid">
         {OWNER_SLOTS.map(s => (
           <li key={s.label} data-tier={s.tier}>
@@ -47,7 +55,7 @@ export function OwnerSeats({ linkFor }: { linkFor: Lookup }) {
           <p>四选一 · 待选，预留 {money(CHINA_RESERVE.budgetUsd)} 计入现金。</p>
         </li>
       </ol>
-      <p className="owner-seats__note">同档每仓预算相同，代码旁的比例为组内分配。整股取整后实际占比可能略有差异。模拟持仓成本 <b>{money(OWNER_CAPITAL_USD - cash)}</b>，现金 <b>{money(cash)}</b>。扣除中概股预留后，可用现金 <b>{money(cash - CHINA_RESERVE.budgetUsd)}</b>。</p>
+      <p className="owner-seats__note">同档每仓预算相同，代码旁的比例为组内分配。整股取整后实际占比可能略有差异。模拟持仓成本 <b>{money(OWNER_CAPITAL_USD - cash)}</b>，现金 <b>{money(cash)}</b>。扣除中概股预留后，可用现金 <b>{money(freeCash)}</b>，占本金 {(freeCash / OWNER_CAPITAL_USD * 100).toFixed(2)}%。</p>
       <details className="owner-seats__method">
         <summary>查看各仓胜率、盈亏比与半凯利计算</summary>
         <p>截至 {OWNER_CUTOFF}，最多取 156 个完整周。按复权收盘价计算周收益，排除平周。定制芯片和 AI 云按组内目标比例合成每周收益，每组只算一次。</p>
@@ -61,7 +69,7 @@ export function OwnerSeats({ linkFor }: { linkFor: Lookup }) {
           </table>
         </div>
         <p>盈亏比 b = 平均涨幅 ÷ 平均跌幅。周胜率 p = 上涨周数 ÷ 有涨跌的周数。半凯利按 max(0, p − (1 − p) ÷ b) ÷ 2 估算。历史周频统计仅用于模拟，未来胜率未知，未计交易费用及税费。</p>
-        <p>半凯利用于分档，同档采用统一目标比例。CBRS 的 30 周样本对应模型值为零，按指定第一档配置。定制芯片和中概股指定为第二档，中概股选定前只预留现金。</p>
+        <p>半凯利用于分档。每档目标按资金计划统一设定，可能高于或低于半凯利测算值。CBRS 的 30 周样本对应模型值为零，按指定第一档配置。定制芯片和中概股指定为第二档，中概股选定前只预留现金。</p>
         <p>数据来自 Yahoo Finance 复权日线。CBRS、MRVL 本次未取得腾讯交叉核对数据。下方的情景试算独立于本次模拟。</p>
       </details>
       <aside className="owner-seats__watch" aria-label="观察室">

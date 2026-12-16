@@ -6,7 +6,7 @@ import React, { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { tierDef, useCompositePosture } from '../../macro-posture/composite/load'
 import { loadDataJson } from '../../../utils/dataJson'
-import { OWNER_CAPITAL_USD, OWNER_CASH_USD, OWNER_LINES } from '../ownerPortfolio'
+import { CHINA_RESERVE, OWNER_CAPITAL_USD, OWNER_CASH_USD, OWNER_LINES } from '../ownerPortfolio'
 
 /** 建仓目标里股票（不含比特币）和比特币各占多少（%） */
 export function ownerTargetShares(lines = OWNER_LINES): { stocks: number; crypto: number } {
@@ -162,6 +162,8 @@ export function useMonthTodo(fetcher?: typeof fetch): TodoRow[] {
   const rows = monthTodo({ suggested: share == null ? null : Math.round(share * 100), tierLabel: tier?.label ?? null, stocks: ownerTargetShares().stocks, refill, broad })
   // 策略信号和模拟持仓采用不同的配置方法，不据此推算实际交易金额。
   rows[0].todo = '对照宏观档位与模拟股票比例，白银单列'
+  const freePct = (Number(OWNER_CASH_USD) - CHINA_RESERVE.budgetUsd) / OWNER_CAPITAL_USD * 100
+  rows[2].mine = `管理期货 0%，中概股预留 ${CHINA_RESERVE.target}%，可用现金 ${freePct.toFixed(2)}%`
   rows[2].todo = '单独核对策略配置，模拟组合保留现金'
   return rows
 }

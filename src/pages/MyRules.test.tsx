@@ -72,7 +72,7 @@ describe('我的策略页', () => {
     expect(within(card).getAllByRole('listitem')).toHaveLength(6)
     expect(card.textContent).toContain('不加杠杆')
     const now = within(card).getByTestId('ip-checklist-now').textContent ?? ''
-    expect(now).toContain('长线合计 60%，波段合计 6%')
+    expect(now).toContain('长线合计 74%，波段合计 7%')
     expect(now).not.toContain('上限')
   })
 })

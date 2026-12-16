@@ -17,7 +17,7 @@ describe('ownerTheses', () => {
 
   it('两本账加起来等于已配置目标', () => {
     const t = bookTotals(OWNER_LINES)
-    expect(t.swing).toBe(6)
+    expect(t.swing).toBe(7)
     expect(t.long + t.swing).toBeCloseTo(OWNER_LINES.reduce((a, l) => a + l.target, 0))
   })
 

@@ -166,7 +166,7 @@ describe('AI 降价与利润页', () => {
     expect(total).toBeGreaterThanOrEqual(35)
     fireEvent.click(screen.getByRole('button', { name: '只看模拟持仓' }))
     expect(rows()).toBe(6)
-    expect(container.querySelector('.ate-inv-table')?.textContent).toContain('模拟目标 4.8%')
+    expect(container.querySelector('.ate-inv-table')?.textContent).toContain('模拟目标 6%')
     fireEvent.click(screen.getByRole('button', { name: '只看模拟持仓' }))
     fireEvent.click(screen.getByRole('button', { name: '芯片设计 / IP' }))
     expect([...container.querySelectorAll('.ate-inv-table tbody th')].map(th => th.querySelector('.ate-inv__code')?.textContent)).toEqual(['NVDA', 'AMD', 'AVGO', 'MRVL', 'ARM', 'QCOM', 'CBRS'])
@@ -174,7 +174,7 @@ describe('AI 降价与利润页', () => {
     expect(screen.getByText('没有符合条件的公司，换一个筛选。')).toBeTruthy()
     expect(screen.getByRole('link', { name: 'SEC 原件' }).getAttribute('href')).toContain('sec.gov')
     expect(screen.getByRole('heading', { name: /三方分歧与裁决/ })).toBeTruthy()
-    expect(container.querySelector('#ate-inv-owner')?.parentElement?.textContent).toContain('同属半导体，目标合计 28%')
+    expect(container.querySelector('#ate-inv-owner')?.parentElement?.textContent).toContain('同属半导体，目标合计 35%')
   })
 
   it('投资建议：Ramp 出了比观点日更新的一期时，提示观点未复核并显示新读数', () => {

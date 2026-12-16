@@ -13,9 +13,9 @@ describe('ownerPortfolio', () => {
     expect(rows).toHaveLength(11)
     const cash = rows.filter(isCashRow)
     expect(cash).toHaveLength(1)
-    expect(cash[0].holding).toMatchObject({ currency: 'USD', amount: '55370.34', shares: null })
+    expect(cash[0].holding).toMatchObject({ currency: 'USD', amount: '31889.07', shares: null })
     const stockCents = rows.filter(r => !isCashRow(r)).reduce((a, r) => a + Math.round(Number(r.holding!.amount) * 100), 0)
-    expect(stockCents).toBe(10462966)
+    expect(stockCents).toBe(12811093)
     for (const gone of ['owner-btc', 'owner-meta', 'owner-googl', 'owner-panw', 'owner-pltr', 'owner-jbht', 'owner-pdd']) expect(rows.find(r => r.id === gone)).toBeUndefined()
     const totalCents = rows.reduce((a, r) => a + Math.round(Number(r.holding!.amount) * 100), 0)
     expect(totalCents).toBe(OWNER_CAPITAL_USD * 100)
@@ -24,7 +24,7 @@ describe('ownerPortfolio', () => {
   it('股数 × 成交价 ≈ 成本；人民币市值按 6.7066 折算到分', () => {
     for (const l of OWNER_LINES) expect(Math.abs(Number(l.shares) * Number(l.price) - Number(l.costUsd))).toBeLessThan(0.01)
     const cb = rows.find(r => r.id === 'owner-cbrs')!
-    expect(cb.mark.value).toEqual({ currency: 'CNY', amount: '128624.00' })
+    expect(cb.mark.value).toEqual({ currency: 'CNY', amount: '160780.00' })
     expect(cb.mark.asOf).toBe('2026-12-15')
   })
 
@@ -34,7 +34,10 @@ describe('ownerPortfolio', () => {
     const t = trackInputs(rows)
     expect(t.positions).toHaveLength(10)
     expect(t.noShares).toEqual([])
-    expect(t.cashUsd).toBeCloseTo(55370.34, 2)
+    expect(t.cashUsd).toBeCloseTo(31889.07, 2)
+    const freeCash = t.cashUsd - CHINA_RESERVE.budgetUsd
+    expect(freeCash).toBeCloseTo(15889.07, 2)
+    expect(freeCash / OWNER_CAPITAL_USD).toBeLessThan(.10)
   })
 
   it('白银有行情时用 SLV，上市前不拿美股宽基代替', () => {
@@ -51,12 +54,12 @@ describe('ownerPortfolio', () => {
   it('八个已配置仓位合计十只证券，另一个中概股仓位待选，观察室不进入收益', () => {
     expect(OWNER_SLOTS.map(s => s.label)).toEqual(['定制芯片', '加速芯片', '半导体制造', 'AI 医疗应用', '金融', 'AI 云', '航天', '白银'])
     expect(OWNER_LINES.map(l => l.code)).toEqual(['AVGO', 'MRVL', 'CBRS', 'TSM', 'NTRA', 'AXP', 'GOOG', 'MSFT', 'RKLB', 'SLV'])
-    expect(CHINA_RESERVE).toMatchObject({ tier: 2, target: 8, budgetUsd: 12800 })
-    expect(OWNER_SLOTS.reduce<number>((sum, s) => sum + s.target, CHINA_RESERVE.target)).toBeCloseTo(74)
+    expect(CHINA_RESERVE).toMatchObject({ tier: 2, target: 10, budgetUsd: 16000 })
+    expect(OWNER_SLOTS.reduce<number>((sum, s) => sum + s.target, CHINA_RESERVE.target)).toBeCloseTo(91)
     expect(CHINA_OPTIONS.map(l => l.code)).toEqual(['00700', '00981', '02382', 'PDD'])
     expect(OBSERVATION_ROOM.map(l => l.code)).toEqual(['CB', 'CAI', 'INTC', 'LEN', 'SOFI'])
-    expect(OWNER_LINES.reduce((a, l) => a + l.target, 0)).toBeCloseTo(66)
-    expect(OWNER_LINES.filter(l => l.theme === 'AI趋势·芯片').reduce((a, l) => a + l.target, 0)).toBeCloseTo(28)
+    expect(OWNER_LINES.reduce((a, l) => a + l.target, 0)).toBeCloseTo(81)
+    expect(OWNER_LINES.filter(l => l.theme === 'AI趋势·芯片').reduce((a, l) => a + l.target, 0)).toBeCloseTo(35)
     for (const l of OWNER_LINES) {
       const remainder = OWNER_CAPITAL_USD * l.target / 100 - Number(l.costUsd)
       expect(remainder).toBeGreaterThanOrEqual(0)
@@ -64,27 +67,27 @@ describe('ownerPortfolio', () => {
     }
   })
 
-  it('同档整仓等权，中概股按第二档预留，第三档每仓 9,600 美元', () => {
+  it('同档整仓等权，中概股按第二档预留，第三档每仓 11,200 美元', () => {
     const slots = [...OWNER_SLOTS, CHINA_RESERVE]
-    for (const [tier, count, target] of [[1, 2, 12], [2, 4, 8], [3, 3, 6]]) {
+    for (const [tier, count, target] of [[1, 2, 15], [2, 4, 10], [3, 3, 7]]) {
       const peers = slots.filter(s => s.tier === tier)
       expect(peers).toHaveLength(count)
       expect(peers.map(s => s.target)).toEqual(Array(count).fill(target))
     }
-    expect(slots.filter(s => s.tier === 3).map(s => OWNER_CAPITAL_USD * s.target / 100)).toEqual([9600, 9600, 9600])
+    expect(slots.filter(s => s.tier === 3).map(s => OWNER_CAPITAL_USD * s.target / 100)).toEqual([11200, 11200, 11200])
   })
 
   it('先对整仓定档，再拆分定制芯片与 AI 云的预算，CBRS 只按手动目标入账', () => {
     const tiers = ownerTiers()
     expect(Object.keys(tiers)).toHaveLength(10)
-    expect(tiers['owner-cbrs']).toEqual({ tier: 1, label: '第一档', target: 12, slot: '加速芯片' })
+    expect(tiers['owner-cbrs']).toEqual({ tier: 1, label: '第一档', target: 15, slot: '加速芯片' })
     expect(OWNER_SLOTS.find(s => s.label === '加速芯片')).toMatchObject({ halfKelly: 0, manualTier: 1 })
-    expect(OWNER_SLOTS[0]).toMatchObject({ tier: 2, target: 8, manualTier: 2 })
-    expect(tiers['owner-tsm']).toMatchObject({ tier: 2, target: 8 })
-    expect(tiers['owner-avgo']).toMatchObject({ tier: 2, target: 4.8 })
-    expect(tiers['owner-mrvl']).toMatchObject({ tier: 2, target: 3.2 })
-    expect(tiers['owner-goog']).toMatchObject({ tier: 3, target: 3.3 })
-    expect(tiers['owner-msft']).toMatchObject({ tier: 3, target: 2.7 })
+    expect(OWNER_SLOTS[0]).toMatchObject({ tier: 2, target: 10, manualTier: 2 })
+    expect(tiers['owner-tsm']).toMatchObject({ tier: 2, target: 10 })
+    expect(tiers['owner-avgo']).toMatchObject({ tier: 2, target: 6 })
+    expect(tiers['owner-mrvl']).toMatchObject({ tier: 2, target: 4 })
+    expect(tiers['owner-goog']).toMatchObject({ tier: 3, target: 3.85 })
+    expect(tiers['owner-msft']).toMatchObject({ tier: 3, target: 3.15 })
     expect(tiers['owner-ntra'].tier).toBe(1)
     expect(tiers['owner-rklb'].tier).toBe(2)
     expect(tiers['owner-cash']).toBeUndefined()

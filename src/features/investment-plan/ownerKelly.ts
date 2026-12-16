@@ -38,7 +38,7 @@ export function weeklyStats(first: Series, cutoff: string, second?: { series: Se
 }
 
 export type OwnerTier = 1 | 2 | 3 | 4 | 5
-export const TIER_TARGET_PCT: Readonly<Record<OwnerTier, number>> = { 1: 12, 2: 8, 3: 6, 4: 4, 5: 3 }
+export const TIER_TARGET_PCT: Readonly<Record<OwnerTier, number>> = { 1: 15, 2: 10, 3: 7, 4: 4, 5: 3 }
 type Input = WeeklySample & { manualTier?: number }
 
 // 保留原有分档区间。半凯利只决定档位，预算由整仓的档位统一确定。

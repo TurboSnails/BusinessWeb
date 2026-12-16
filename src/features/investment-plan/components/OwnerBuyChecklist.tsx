@@ -3,6 +3,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { OWNER_LINES } from '../ownerPortfolio'
+import { TIER_TARGET_PCT } from '../ownerKelly'
 import { bookTotals } from '../ownerTheses'
 
 const ITEMS: { title: string; body: React.ReactNode }[] = [
@@ -20,7 +21,7 @@ const ITEMS: { title: string; body: React.ReactNode }[] = [
   },
   {
     title: '核对仓位与组内比例',
-    body: <>同档每仓目标比例一致，单个仓位最多占 12%。同一仓位有多只证券时，按组内比例拆分预算。</>,
+    body: <>同档每仓目标比例一致，单个仓位最多占 {TIER_TARGET_PCT[1]}%。同一仓位有多只证券时，按组内比例拆分预算。</>,
   },
   {
     title: '市场低位加仓只走第③条',

@@ -8,6 +8,22 @@
 .owner-seats__head { margin-bottom: 12px; color: var(--text-secondary); font-size: .9rem; }
 .owner-seats__head h3 { margin: 0; font-size: 1.1rem; color: var(--text-primary); }
 .owner-seats .owner-seats__guide { margin: 0 0 12px; font-variant-numeric: tabular-nums; }
+.owner-seats__allocation {
+  display: flex;
+  gap: 6px 22px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  margin: 0 0 12px;
+  background: var(--accent-soft);
+  border-radius: var(--radius-md);
+  font-size: .88rem;
+  font-variant-numeric: tabular-nums;
+}
+.owner-seats__allocation b { color: var(--accent-ink); }
+@media (max-width: 480px) {
+  .owner-seats__allocation { justify-content: space-between; gap: 5px; padding: 10px; font-size: .8rem; }
+  .owner-seats__allocation b { display: block; font-size: 1rem; }
+}
 .owner-seats__grid {
   list-style: none;
   padding: 0;

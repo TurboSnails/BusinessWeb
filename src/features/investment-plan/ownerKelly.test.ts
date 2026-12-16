@@ -26,7 +26,7 @@ describe('模拟组合的冻结周样本', () => {
       { ...sample, wins: 56, losses: 44 }, { ...sample, wins: 57, losses: 43 },
       { ...sample, wins: 60, losses: 40 }, { ...sample, wins: 56, losses: 44, manualTier: 2 },
     ])
-    expect(sizes.map(s => s.target)).toEqual([6, 6, 8, 8])
+    expect(sizes.map(s => s.target)).toEqual([7, 7, 10, 10])
     expect(sizes[0].halfKelly).not.toBe(sizes[1].halfKelly)
   })
 
@@ -34,7 +34,7 @@ describe('模拟组合的冻结周样本', () => {
     const stats = { wins: 3, losses: 2, gain: .03, loss: .02, theme: '芯片' }
     const bad = { ...stats, wins: 1, losses: 9 }
     const sizes = allocateTargets([{ ...bad, manualTier: 1 }, stats, stats, bad])
-    expect(sizes.map(s => s.target)).toEqual([12, 12, 12, 0])
+    expect(sizes.map(s => s.target)).toEqual([15, 15, 15, 0])
     expect(sizes[0].halfKelly).toBe(0)
     expect(sizes[1].halfKelly).toBeCloseTo(1/6)
     expect(() => allocateTargets([{ ...bad, manualTier: 6 }])).toThrow('档位')
