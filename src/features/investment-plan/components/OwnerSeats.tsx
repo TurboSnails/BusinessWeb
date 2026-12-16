@@ -1,6 +1,6 @@
 import { sumProfit, type ProfitRow } from '../ownerProfit'
 import { ProfitValue } from './ProfitValue'
-import { tone } from './profitFormat'
+import { tone, usd } from './profitFormat'
 import type { OwnerMarks } from '../ownerMarks'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, Binoculars } from 'lucide-react'
@@ -12,16 +12,28 @@ const money = (n: number) => '$' + n.toLocaleString('en-US', { minimumFractionDi
 const pct = (n: number) => (n * 100).toFixed(1) + '%'
 type Lookup = (code: string) => { href: string; title: string } | null
 
-function SeatProfit({ slot, holdings }: { slot: typeof OWNER_SLOTS[number]; holdings: ProfitRow[] }) {
-  const rows = holdings.filter(row => slot.lines.some(line => line.code === row.code))
-  const complete = rows.length === slot.lines.length
+function SeatMetrics({ label, codes, holdings }: { label: string; codes: string[]; holdings: ProfitRow[] }) {
+  const rows = holdings.filter(row => row.code && codes.includes(row.code))
+  const pending = codes.length === 0
+  const complete = rows.length === codes.length
+  // 明细行的权重都以含现金的组合总市值为分母，先合并未舍入的权重，再显示百分比。
+  const value = complete && rows.every(r => r.value !== null) ? rows.reduce((sum, r) => sum + Math.round(r.value! * 100), 0) / 100 : null
+  const weight = complete && rows.every(r => r.weight !== null) ? rows.reduce((sum, r) => sum + r.weight!, 0) : null
   const daily = complete ? sumProfit(rows, 'daily') : null
   const cumulative = complete ? sumProfit(rows, 'cumulative') : null
   return (
-    <dl className="owner-seats__profit" aria-label={slot.label + '盈亏'}>
-      <div><dt>今日盈亏</dt><dd className={tone(daily?.amount)}><ProfitValue profit={daily} /></dd></div>
-      <div><dt>累计盈亏</dt><dd className={tone(cumulative?.amount)}><ProfitValue profit={cumulative} /></dd></div>
-    </dl>
+    <div className="owner-seats__metrics">
+      <dl aria-label={label + '市值与占比'}>
+        <div><dt>当前市值</dt><dd>{value === null ? '—' : usd(value, 2)}</dd></div>
+        <div><dt>实际占比</dt><dd>{weight === null ? '—' : (weight * 100).toFixed(2) + '%'}</dd></div>
+      </dl>
+      {pending ? <p className="owner-seats__pending">未建仓，暂不计算盈亏</p> : (
+        <dl className="owner-seats__profit" aria-label={label + '盈亏'}>
+          <div><dt>今日盈亏</dt><dd className={tone(daily?.amount)}><ProfitValue profit={daily} /></dd></div>
+          <div><dt>累计盈亏</dt><dd className={tone(cumulative?.amount)}><ProfitValue profit={cumulative} /></dd></div>
+        </dl>
+      )}
+    </div>
   )
 }
 
@@ -54,7 +66,7 @@ export function OwnerSeats({ linkFor, marks, holdings }: { linkFor: Lookup; mark
             <div className="owner-seats__row">
               <strong>{s.label}</strong>
               <small>{OWNER_TIER_LABEL[s.tier]}</small>
-              <b>{s.target}%</b>
+              <b>目标 {s.target}%</b>
             </div>
             <div className="owner-seats__row">
               {s.members.map(m => <span key={m.code}>{asset(m.code, m.code)}{m.portion < 100 && ' ' + m.portion + '%'}</span>)}
@@ -69,7 +81,7 @@ export function OwnerSeats({ linkFor, marks, holdings }: { linkFor: Lookup; mark
             ))}
             {s.manualTier != null && s.halfKelly === 0 && <p>手动保留{OWNER_TIER_LABEL[s.tier]} · 模型值 {pct(s.halfKelly)}</p>}
             {s.label === '白银' && <p>观察金银比反转，提前布局降息周期。</p>}
-            <SeatProfit slot={s} holdings={holdings} />
+            <SeatMetrics label={s.label} codes={s.lines.map(l => l.code)} holdings={holdings} />
           </li>
         ))}
         <li className="owner-seats__china" data-tier={CHINA_RESERVE.tier}>
@@ -78,10 +90,10 @@ export function OwnerSeats({ linkFor, marks, holdings }: { linkFor: Lookup; mark
             {CHINA_OPTIONS.map(c => <Link key={c.code} to={'/research-notes/' + c.market + '/' + c.code}>{c.name}</Link>)}
           </div>
           <p>四选一 · 待选，预留 {money(CHINA_RESERVE.budgetUsd)} 计入现金。</p>
-          <p className="owner-seats__pending">未建仓，暂不计算盈亏</p>
+          <SeatMetrics label={CHINA_RESERVE.label} codes={[]} holdings={holdings} />
         </li>
       </ol>
-      <p className="owner-seats__note">同档每仓预算相同，代码旁的比例为组内分配。整股取整后实际占比可能略有差异。模拟持仓成本 <b>{money(OWNER_CAPITAL_USD - cash)}</b>，现金 <b>{money(cash)}</b>。扣除中概股预留后，可用现金 <b>{money(freeCash)}</b>，占本金 {(freeCash / OWNER_CAPITAL_USD * 100).toFixed(2)}%。</p>
+      <p className="owner-seats__note">同档每仓预算相同，代码旁的比例为组内分配。实际占比按各仓当前市值除以组合总市值计算，组合总市值含全部现金。模拟持仓成本 <b>{money(OWNER_CAPITAL_USD - cash)}</b>，现金 <b>{money(cash)}</b>。扣除中概股预留后，可用现金 <b>{money(freeCash)}</b>，占本金 {(freeCash / OWNER_CAPITAL_USD * 100).toFixed(2)}%。</p>
       <details className="owner-seats__method">
         <summary>查看各仓胜率、盈亏比与半凯利计算</summary>
         <p>截至 {OWNER_CUTOFF}，最多取 156 个完整周。按复权收盘价计算周收益，排除平周。定制芯片和 AI 云按组内目标比例合成每周收益，每组只算一次。</p>

@@ -47,7 +47,7 @@
 .owner-seats__row + .owner-seats__row { margin-top: 8px; font-size: .86rem; }
 .owner-seats__row small, .owner-seats__watch small { font-size: .78rem; color: var(--text-secondary); }
 .owner-seats__row b, .owner-seats__budget { margin-left: auto; }
-.owner-seats__row b { color: var(--accent-ink); font-size: 1.06rem; }
+.owner-seats__row b { color: var(--accent-ink); font-size: .9rem; }
 .owner-seats__budget { font-weight: 550; }
 .owner-seats a { color: var(--accent-ink); font-weight: 550; text-underline-offset: 3px; }
 .owner-seats p { color: var(--text-secondary); margin: 9px 0 0; font-size: .86rem; line-height: 1.65; }
@@ -81,19 +81,19 @@
   color: var(--text-primary);
 }
 
-.owner-seats__profit, .owner-seats .owner-seats__grid .owner-seats__pending {
-  margin: auto 0 0;
-  padding-top: 14px;
-}
-.owner-seats__profit {
+.owner-seats__metrics { margin-top: auto; padding-top: 12px; font-variant-numeric: tabular-nums; }
+.owner-seats__metrics dl {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  font-variant-numeric: tabular-nums;
+  margin: 0;
+  padding-top: 9px;
 }
-.owner-seats__profit > div { border-top: 1px solid var(--border-subtle); padding-top: 10px; }
-.owner-seats__profit > div:last-child { text-align: right; }
-.owner-seats__profit dt { font-size: .77rem; color: var(--text-secondary); }
-.owner-seats__profit dd { margin: 3px 0 0; font-weight: 650; font-size: .98rem; }
+.owner-seats__metrics dl:first-child { border-top: 1px solid var(--border-subtle); }
+.owner-seats__metrics dl > div:last-child { text-align: right; }
+.owner-seats__metrics dt { font-size: .77rem; color: var(--text-secondary); }
+.owner-seats__metrics dd { margin: 2px 0 0; font-weight: 650; font-size: .98rem; }
+.owner-seats__metrics dl:first-child dd { font-size: 1.08rem; color: var(--text-primary); }
+.owner-seats__metrics .owner-seats__pending { padding-block: 10px; }
 .owner-seats__profit em { display: inline-block; font-style: normal; font-size: .78rem; font-weight: 500; }
 .owner-seats__profit .is-up { color: var(--up-ink); }
 .owner-seats__profit .is-down { color: var(--down-ink); }
