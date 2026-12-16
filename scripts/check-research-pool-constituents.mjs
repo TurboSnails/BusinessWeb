@@ -20,6 +20,9 @@ export const NDX_QQQ_NOTE = 'Invesco QQQ 持仓公开 JSON（发行人代理；�
 export const CSI300_XLS = 'https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/000300cons.xls'
 export const CSI300_NOTE = '中证官网 000300cons.xls（与 market-cycle-breadth 同源；优先复用落盘 universes）'
 
+/** 告警只打一次：有 warn 用 warn，没有才退回 log（旧写法 `log.warn?.(m) ?? log.log(m)` 会两次都打）。 */
+const warnLine = (log, msg) => (log.warn ?? log.log).call(log, msg)
+
 const UA = 'BusinessWeb/research-pool-constituents-check'
 const EQ_TYPES = new Set(['COM', 'ADR', 'DRNY'])
 
@@ -223,7 +226,7 @@ export function diffFromSampleBodies({
 function logDiff(log, tag, label, result, sourceNote) {
   // 一律走 warn/log 的 stderr 友好路径：CLI 主输出 stdout 留给 JSON
   const emit = (msg, level = 'log') => {
-    if (level === 'warn') log.warn?.(msg) ?? log.log(msg)
+    if (level === 'warn') warnLine(log, msg)
     else log.log(msg)
   }
   const date = result.dates?.asOf ?? result.dates?.hsi ?? '?'
@@ -266,7 +269,7 @@ export async function checkResearchPoolConstituents({
     const csi = officialCsi300FromUniverses(universes)
     if (!csi) {
       const msg = '[research-pool-constituents] 沪深300 跳过：universes.csi300 未落盘或状态非 ok'
-      log.warn?.(msg) ?? log.log(msg)
+      warnLine(log, msg)
       out.csi300 = { ok: true, skipped: true, missing: [], extra: [], officialCount: 0, researchCount: researchCnCodes({ companyIndex, cnJson }).length, dates: {} }
     } else {
       const result = {
@@ -290,7 +293,7 @@ export async function checkResearchPoolConstituents({
     }
   } catch (error) {
     const msg = `[research-pool-constituents] 沪深300 检查失败（仅告警）：${error instanceof Error ? error.message : String(error)}`
-    log.warn?.(msg) ?? log.log(msg)
+    warnLine(log, msg)
     out.errors.push(msg)
     out.csi300 = { ok: false, skipped: true, missing: [], extra: [], officialCount: 0, researchCount: 0, dates: {}, error: String(error) }
   }
@@ -317,7 +320,7 @@ export async function checkResearchPoolConstituents({
     }
   } catch (error) {
     const msg = `[research-pool-constituents] 标普500 检查失败（仅告警）：${error instanceof Error ? error.message : String(error)}`
-    log.warn?.(msg) ?? log.log(msg)
+    warnLine(log, msg)
     out.errors.push(msg)
     out.sp500 = { ok: false, skipped: true, missing: [], extra: [], officialCount: 0, researchCount: 0, dates: {}, error: String(error) }
   }
@@ -363,7 +366,7 @@ export async function checkResearchPoolConstituents({
     }
   } catch (error) {
     const msg = `[research-pool-constituents] 纳指100 检查失败（仅告警）：${error instanceof Error ? error.message : String(error)}`
-    log.warn?.(msg) ?? log.log(msg)
+    warnLine(log, msg)
     out.errors.push(msg)
     out.ndx = { ok: false, skipped: true, missing: [], extra: [], officialCount: 0, researchCount: 0, dates: {}, error: String(error) }
   }

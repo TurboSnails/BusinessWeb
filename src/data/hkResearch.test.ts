@@ -49,7 +49,8 @@ describe('港股本轮研究不会被历史手工页和筛选数据覆盖', () =
     }
     for (const c of screened) {
       expect(c.scenarios?.some(s => /\d/.test(scenarioPriceText(s.price)) && !/MISSING/.test(scenarioPriceText(s.price))) ?? false).toBe(false)
-      expect(c.rating).toMatch(/^未估值/)
+      // 程序化初筛自己不给评级；专题笔记有评级的（如 09880 优必选）显示笔记评级，库内评级留在 libraryRating
+      expect(c.libraryRating ?? c.rating, c.code).toMatch(/^未估值/)
     }
   })
 

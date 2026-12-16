@@ -8,6 +8,9 @@ import { parseHkUniverse, HK_INDEX_CODES } from './market-cycle-hk-universe.mjs'
 export const UNIVERSE_FILE = fileURLToPath(new URL('../public/data/market-cycle-universes.json', import.meta.url))
 export const HK_JSON = fileURLToPath(new URL('../public/data/hk.json', import.meta.url))
 
+/** 告警只打一次：有 warn 用 warn，没有才退回 log（旧写法 `log.warn?.(m) ?? log.log(m)` 会两次都打）。 */
+const warnLine = (log, msg) => (log.warn ?? log.log).call(log, msg)
+
 const pad = code => String(code).replace(/\D/g, '').padStart(5, '0')
 
 /** 从官方接口解析结果或已落盘的 universes 快照取出恒指∪恒科代码（去重）。 */
@@ -61,7 +64,7 @@ export function checkHkResearchConstituents({ universeFile = UNIVERSE_FILE, hkJs
     const hstech = universes.hstech?.status === 'ok' ? universes.hstech : null
     if (!hsi && !hstech) {
       const msg = '[hk-research-constituents] 跳过：官方恒指/恒科名单尚未落盘或状态非 ok'
-      log.warn?.(msg) ?? log.log(msg)
+      warnLine(log, msg)
       return { ok: true, skipped: true, missing: [], officialCount: 0, researchCount: researchHkCodes(research).length, dates: {} }
     }
     const result = diffHkResearchVsOfficial({
@@ -71,7 +74,7 @@ export function checkHkResearchConstituents({ universeFile = UNIVERSE_FILE, hkJs
     })
     if (result.missing.length) {
       const msg = `[hk-research-constituents] 研究池缺少 ${result.missing.length} 只当期成分（官方 ${result.dates.hsi ?? '?'} / ${result.dates.hstech ?? '?'}，官方∪ ${result.officialCount}，池内 ${result.researchCount}）：${result.missing.join(', ')}`
-      log.warn?.(msg) ?? log.log(msg)
+      warnLine(log, msg)
     } else {
       const msg = `[hk-research-constituents] 研究池已覆盖官方恒指∪恒科 ${result.officialCount} 只（池内 ${result.researchCount}）`
       log.log(msg)
@@ -79,7 +82,7 @@ export function checkHkResearchConstituents({ universeFile = UNIVERSE_FILE, hkJs
     return { ...result, skipped: false }
   } catch (error) {
     const msg = `[hk-research-constituents] 检查失败（仅告警）：${error instanceof Error ? error.message : String(error)}`
-    log.warn?.(msg) ?? log.log(msg)
+    warnLine(log, msg)
     return { ok: false, skipped: true, missing: [], officialCount: 0, researchCount: 0, dates: {}, error: String(error) }
   }
 }

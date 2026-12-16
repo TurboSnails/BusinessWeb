@@ -1,5 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { HK_INDEX_CODES } from './market-cycle-hk-universe.mjs'
 import {
   officialHkConstituentCodes,
@@ -76,13 +79,69 @@ test('研究池已齐时 missing 为空', () => {
   assert.equal(researchHkCodes(research).includes('00001'), true)
 })
 
-test('checkHkResearchConstituents 读落盘文件只告警不抛错', () => {
+/** 在临时目录写一份 universes 快照与 hk.json（旧版无外壳数组，datasetPayload 原样返回），不依赖仓库里随官方名单变化的数据。 */
+function writeFixture({ hsi, hstech, research }) {
+  const dir = mkdtempSync(join(tmpdir(), 'hk-constituents-'))
+  const universeFile = join(dir, 'universes.json')
+  const hkJson = join(dir, 'hk.json')
+  const u = (codes, date) => (codes ? { status: 'ok', date, codes } : { status: 'missing' })
+  writeFileSync(universeFile, JSON.stringify({ universes: { hsi: u(hsi, '2026-12-14'), hstech: u(hstech, '2026-12-14') } }))
+  writeFileSync(hkJson, JSON.stringify(research.map(code => ({ code }))))
+  return { dir, universeFile, hkJson }
+}
+
+function capture() {
   const lines = []
-  const log = { log: m => lines.push(['log', m]), warn: m => lines.push(['warn', m]) }
+  return { lines, log: { log: m => lines.push(['log', m]), warn: m => lines.push(['warn', m]) } }
+}
+
+test('checkHkResearchConstituents：研究池覆盖恒指∪恒科时报告已覆盖', () => {
+  const f = writeFixture({ hsi: ['5', '00700'], hstech: ['00700', '9988'], research: ['00005', '00700', '09988', '00001'] })
+  try {
+    const { lines, log } = capture()
+    const result = checkHkResearchConstituents({ universeFile: f.universeFile, hkJson: f.hkJson, log })
+    assert.equal(result.ok, true)
+    assert.equal(result.skipped, false)
+    assert.deepEqual(result.missing, [])
+    assert.equal(result.officialCount, 3)
+    assert.deepEqual(lines.map(([level]) => level), ['log'])
+  } finally { rmSync(f.dir, { recursive: true, force: true }) }
+})
+
+test('checkHkResearchConstituents：官方名单新增成分只告警列出缺漏，不抛错', () => {
+  const f = writeFixture({ hsi: ['00005'], hstech: ['00700', '02525', '6809'], research: ['00005', '00700'] })
+  try {
+    const { lines, log } = capture()
+    const result = checkHkResearchConstituents({ universeFile: f.universeFile, hkJson: f.hkJson, log })
+    assert.equal(result.ok, false)
+    assert.equal(result.skipped, false)
+    assert.deepEqual(result.missing, ['02525', '06809'])
+    assert.deepEqual(lines.map(([level]) => level), ['warn'])
+    assert.match(lines[0][1], /缺少 2 只当期成分.*02525, 06809/)
+  } finally { rmSync(f.dir, { recursive: true, force: true }) }
+})
+
+test('checkHkResearchConstituents：名单未落盘时跳过，文件坏了也只告警', () => {
+  const f = writeFixture({ research: ['00700'] })
+  try {
+    const skipped = checkHkResearchConstituents({ universeFile: f.universeFile, hkJson: f.hkJson, log: capture().log })
+    assert.equal(skipped.skipped, true)
+    assert.equal(skipped.ok, true)
+    writeFileSync(f.hkJson, '{not json')
+    writeFileSync(f.universeFile, JSON.stringify({ universes: { hsi: { status: 'ok', date: '2026-12-14', codes: ['00700'] } } }))
+    const broken = checkHkResearchConstituents({ universeFile: f.universeFile, hkJson: f.hkJson, log: capture().log })
+    assert.equal(broken.skipped, true)
+    assert.equal(broken.ok, false)
+    assert.ok(broken.error)
+  } finally { rmSync(f.dir, { recursive: true, force: true }) }
+})
+
+// 读仓库里的真实文件：只验证「只告警不抛错」的契约。缺漏由 market-cycle-update 每周告警提示，
+// 不在 CI 断言为 0——恒指 / 恒科调样（例如 2026-12-07 恒科扩至 50 只）不该挡住整站发布。
+test('checkHkResearchConstituents 读落盘文件只告警不抛错', () => {
+  const { lines, log } = capture()
   const result = checkHkResearchConstituents({ log })
   assert.equal(typeof result.ok, 'boolean')
   assert.ok(Array.isArray(result.missing))
   assert.ok(lines.length >= 1)
-  // 当前仓库已补齐 13 只后，缺漏应为 0（若 universes 可用）
-  if (!result.skipped) assert.deepEqual(result.missing, [])
 })
