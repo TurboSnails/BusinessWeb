@@ -1,9 +1,10 @@
 // 研究库 · 总览（2026-12-06）：按新标准把综合排名里的每一项放进三个篮子。
 // 档位读 strategy-ranking.ts，Δ 读数读 objective-rescore.json，不手抄数字。
 import React, { useState } from 'react'
-import { BASKET_INFO, BASKET_ORDER, BASKET_ENTRIES, basketEntries, type BasketEntry } from './data/library-baskets'
+import { BASKET_INFO, BASKET_ORDER, BASKET_ENTRIES, BASKET_PLAIN, basketEntries, type BasketEntry } from './data/library-baskets'
 import { SLOT_LABEL, SLOT_ORDER, placeText, type Slot } from './data/strategy-ranking'
 import { OBJECTIVE, pp, worst2008Text } from './data/objective-rescore'
+import { MARKET_PICKS, comboText } from './data/market-picks'
 
 /** 卡片小字：Δ年化 / Δ回撤 / 2008 最差回撤 / 编号 */
 export function basketNumbers(e: BasketEntry): string {
@@ -34,6 +35,28 @@ export default function LibraryOverview({ onOpen, onAll, onForward }: {
         <p className="lab-intro__p lab-intro__small">
           每张卡都标了研究用的是哪个市场、放在组合哪一部分用；下面可以按部分筛选。分篮只看是否通过验收，不看国内买不买得到；只是重新排序，每项研究原来的结论一条不改。你的仓位以综合策略为准。
         </p>
+      </section>
+
+      <section className="lab-overview lab-picks" aria-labelledby="lab-picks-title" data-testid="lab-picks">
+        <h2 id="lab-picks-title" className="lab-basket__title">各市场首选</h2>
+        <p className="lab-overview__hint">每个部分取「可以用」里档位最高的一项（同档按排名表顺序），再对照你在用的规则和三维组合回测。</p>
+        <ol className="lab-rcards lab-picks__list">
+          {MARKET_PICKS.map(p => (
+            <li key={p.slot} className="lab-rcard lab-pick" data-testid={`lab-pick-${p.slot}`}>
+              <div className="lab-pick__body">
+                <span className="lab-pick__slot">{SLOT_LABEL[p.slot]}</span>
+                {p.top ? (
+                  <button type="button" className="lab-textbtn lab-pick__name" onClick={() => onOpen(p.top!.id)} data-testid={`lab-pick-top-${p.slot}`}>
+                    {p.top.tier} 档 · {p.top.name}
+                  </button>
+                ) : <span className="lab-pick__name">还没有可用的研究</span>}
+                {p.top ? <span className="lab-bcard__plain">{BASKET_PLAIN[p.top.id]}</span> : null}
+                <span className="lab-pick__mine" data-testid={`lab-pick-mine-${p.slot}`}>你在用：{p.mine}</span>
+                {p.combo ? <span className="lab-bcard__nums" data-testid={`lab-pick-combo-${p.slot}`}>{comboText(p.combo)}</span> : null}
+              </div>
+            </li>
+          ))}
+        </ol>
       </section>
 
       <div className="lab-chips lab-slot-filter" role="group" aria-label="按组合部分筛选" data-testid="lab-slot-filter">

@@ -207,3 +207,14 @@ summary.lab-fails__summary:focus-visible { outline: 2px solid var(--accent-ink, 
 .lab-discipline__list { margin: 0; padding-left: 1.4em; display: grid; gap: 8px; max-width: 46em; }
 .lab-discipline__list li { font-size: 0.92rem; line-height: 1.7; }
 .lab-history { margin-top: 48px; }
+
+/* 研究库总览 · 各市场首选（2026-12-16） */
+.lab-picks { padding-top: 4px; }
+.lab-picks .lab-basket__title { border-left-color: var(--accent-ink, var(--accent)); }
+.lab-pick__body {
+  display: flex; flex-direction: column; gap: 6px; height: 100%;
+  padding: 12px 14px; border: 1px solid var(--cs-line); border-radius: 10px; background: var(--cs-card-bg);
+}
+.lab-pick__slot { font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); letter-spacing: 0.02em; }
+.lab-pick__name { text-align: left; font-weight: 650; font-size: 0.98rem; line-height: 1.4; }
+.lab-pick__mine { font-size: 0.82rem; line-height: 1.5; color: var(--text-secondary); }

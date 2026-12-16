@@ -200,9 +200,9 @@ describe('通过检验页', () => {
     vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new Error('offline'))))
     expect(VERIFIED.map(v => `${v.id}:${v.obj.tier}:${v.obj.status}`)).toEqual([
       'hk-dividend:A:pass',
+      'refill:B:pass',
       'calendar-cn:B:pass',
       'three-market:C:pass',
-      'refill:C:pass',
       'style:C:none',
       'etf-rotation:D:pass',
       'sector:D:pass',
@@ -226,16 +226,16 @@ describe('通过检验页', () => {
     expect(lead.textContent).toContain('2008')
     expect(screen.getByTestId('verified-objective-discipline').textContent).toContain('这个结论不改')
     const groups = within(screen.getByTestId('verified-objective-groups')).getAllByRole('listitem')
-    expect(groups.map(g => g.textContent?.split('：')[0])).toEqual(['按新目标仍值得看（2 项）', '只观察，等前推（3 项）', '按新目标不建议照做（4 项）'])
+    expect(groups.map(g => g.textContent?.split('：')[0])).toEqual(['按新目标仍值得看（3 项）', '只观察，等前推（2 项）', '按新目标不建议照做（4 项）'])
     fireEvent.click(within(groups[2]).getByRole('button', { name: 'A 股 ETF 动量轮动' }))
     expect(screen.getByTestId('verified-panel-etf-rotation')).toBeTruthy()
   })
 
-  it('导语先讲按现在的标准怎么看：2 项仍值得看、3 项只观察、4 项不建议照做（按档位数出来），并链接回研究库总览', () => {
+  it('导语先讲按现在的标准怎么看：3 项仍值得看、2 项只观察、4 项不建议照做（按档位数出来），并链接回研究库总览', () => {
     vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new Error('offline'))))
     const n = (tiers: string[]): number => VERIFIED.filter(v => tiers.includes(v.obj.tier)).length
-    expect([n(['base', 'A', 'B']), n(['C']), n(['D'])]).toEqual([2, 3, 4])
-    expect(VERIFIED_LEAD).toContain(`这 ${VERIFIED.length} 项当初按各自的门槛通过了检验。按现在的标准，2 项仍值得看、3 项只观察、4 项不建议照做。`)
+    expect([n(['base', 'A', 'B']), n(['C']), n(['D'])]).toEqual([3, 2, 4])
+    expect(VERIFIED_LEAD).toContain(`这 ${VERIFIED.length} 项当初按各自的门槛通过了检验。按现在的标准，3 项仍值得看、2 项只观察、4 项不建议照做。`)
     renderAt('/invest/verified')
     const link = within(screen.getByTestId('verified-lead')).getByTestId('verified-lead-library')
     expect(link.getAttribute('href')).toBe('/invest/strategy-lab')

@@ -16,9 +16,9 @@ describe('策略实验室 · 综合排名', () => {
     }
   })
 
-  it('可执行「弱」的不进 A、B 档；每行都有关键数字和出处', () => {
+  it('可执行「弱」的不进 A 档（2026-12-07 起买不买得到不影响分档，B 档不再限制）；每行都有关键数字和出处', () => {
     for (const r of RANKING) {
-      if (r.tier === 'A' || r.tier === 'B') expect(r.exec).not.toBe('弱')
+      if (r.tier === 'A') expect(r.exec).not.toBe('弱')
       expect(r.numbers.length).toBeGreaterThan(10)
       expect(r.source.length).toBeGreaterThan(0)
     }
@@ -75,7 +75,7 @@ describe('策略实验室 · 综合排名', () => {
     const tier = (id: string) => RANKING.find(r => r.id === id)!.tier
     expect(RANKING.filter(r => r.tier === 'A').map(r => r.id)).toEqual(['l098'])
     expect([tier('cap80'), tier('sellmay'), tier('v22'), tier('l141'), tier('l039'), tier('l092')]).toEqual(['D', 'B', 'B', 'C', 'C', 'D'])
-    expect(RANKING.filter(r => r.prevTier).map(r => `${r.id}:${r.prevTier}→${r.tier}`)).toEqual(['cap80:A→D', 'sellmay:C→B', 'l141:new→C', 'l039:new→C'])
+    expect(RANKING.filter(r => r.prevTier).map(r => `${r.id}:${r.prevTier}→${r.tier}`)).toEqual(['cap80:A→D', 'l078:C→B', 'sellmay:C→B', 'l141:new→C', 'l039:new→C'])
     expect(REVIEW_NOTES.some(n => n.includes('L-142'))).toBe(true)
   })
 

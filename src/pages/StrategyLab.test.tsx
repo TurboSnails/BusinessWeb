@@ -24,6 +24,8 @@ import { OBJECTIVE, findCandidate, pp } from '../features/strategy-lab/data/obje
 import StrategyLab, { CARD_OBJECTIVE, LAB_GROUPS, LAB_STUDIES, STRATEGY_LAB_LEAD, groupedStudies, isFailed, routeOf } from './StrategyLab'
 import { resolveLabTab } from './StrategyLab.data'
 import { RANKING } from '../features/strategy-lab/data/strategy-ranking'
+import { MARKET_PICKS } from '../features/strategy-lab/data/market-picks'
+import usCombo from '../features/strategy-lab/data/multi-factor-combo-us.json'
 import { BASKET_ENTRIES, BASKET_PLAIN, basketEntries } from '../features/strategy-lab/data/library-baskets'
 import { MONITOR_RECORDS } from '../features/strategy-lab/monitor/records'
 
@@ -140,6 +142,30 @@ describe('研究中页签', () => {
     // 一句人话：每张卡都有，不写数字以外的编号开头
     for (const e of BASKET_ENTRIES) expect(screen.getByTestId(`lab-bcard-${e.rank.id}`).textContent).toContain(e.plain)
     for (const plain of Object.values(BASKET_PLAIN)) expect(plain).not.toMatch(/^L-\d/)
+  })
+
+  it('总览：各市场首选取「可以用」里档位最高的一项，写明在用的规则与三维组合回测；点名字跳到排名那一行', () => {
+    renderPage()
+    expect(MARKET_PICKS.map(p => `${p.slot}:${p.top?.id}`)).toEqual(['us:l078', 'cn:l004', 'hk:l098', 'satellite:l093'])
+    for (const p of MARKET_PICKS) {
+      expect(['A', 'B']).toContain(p.top!.tier)
+      // 同一部分里没有比它档位更高、或同档排在它前面的
+      const better = RANKING.filter(r => r.slot.includes(p.slot) && r.tier !== 'base' && (r.tier < p.top!.tier || (r.tier === p.top!.tier && RANKING.indexOf(r) < RANKING.indexOf(p.top!))))
+      expect(better, p.slot).toEqual([])
+      expect(screen.getByTestId(`lab-pick-top-${p.slot}`).textContent).toContain(p.top!.name)
+    }
+    expect(screen.getByTestId('lab-pick-mine-us').textContent).toContain('③')
+    expect(screen.getByTestId('lab-pick-mine-cn').textContent).toContain('④')
+    const us = screen.getByTestId('lab-pick-combo-us').textContent ?? ''
+    expect(us).toContain('L-146')
+    expect(us).toContain(`${usCombo.current.cagr.toFixed(1)}%`)
+    expect(us).toContain('没有比现行更好')
+    expect(screen.getByTestId('lab-pick-combo-cn').textContent).toContain('L-147')
+    expect(screen.queryByTestId('lab-pick-combo-hk')).toBeNull()
+    // 首选在篮子前
+    expect(screen.getByTestId('lab-picks').compareDocumentPosition(screen.getByTestId('lab-basket-use')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    fireEvent.click(screen.getByTestId('lab-pick-top-us'))
+    expect(screen.getByRole('tab', { name: '全部研究' }).getAttribute('aria-selected')).toBe('true')
   })
 
   it('总览：每张卡标出市场与用在组合哪一部分；按部分筛选只留这一部分的研究', () => {
