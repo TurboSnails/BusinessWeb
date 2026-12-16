@@ -1,0 +1,2521 @@
+{
+  "spec": "47f0b7cf826e28fb010303bb06712fcfe992aa1d634f679230ea8f186664d4a2",
+  "lv": {
+    "normal": {
+      "2013-12-31": {
+        "legacy": {
+          "ann": 9.087514,
+          "dd": -20.233407,
+          "base": true,
+          "hold": true
+        },
+        "delayed": {
+          "ann": 9.228592,
+          "dd": -22.533971,
+          "base": true,
+          "hold": true
+        },
+        "base": {
+          "ann": 9.175195,
+          "dd": -22.563672,
+          "base": false,
+          "hold": true
+        },
+        "changes": {
+          "ann": 9.211731,
+          "dd": -22.673527,
+          "base": false,
+          "hold": true
+        },
+        "monthly": {
+          "ann": 8.691754,
+          "dd": -22.499173,
+          "base": false,
+          "hold": true
+        },
+        "fixed": {
+          "ann": 8.694023,
+          "dd": -25.897117,
+          "base": false,
+          "hold": true
+        },
+        "hold": {
+          "ann": 6.618304,
+          "dd": -46.127174,
+          "base": false,
+          "hold": false
+        },
+        "lv": {
+          "ann": 11.984171,
+          "dd": -42.565082,
+          "base": false,
+          "hold": true
+        },
+        "cashHalf": {
+          "ann": 7.037292,
+          "dd": -22.714697,
+          "base": false,
+          "hold": true
+        }
+      },
+      "2019-12-31": {
+        "legacy": {
+          "ann": 8.790685,
+          "dd": -10.508502,
+          "base": true,
+          "hold": true
+        },
+        "delayed": {
+          "ann": 8.396035,
+          "dd": -10.830218,
+          "base": true,
+          "hold": true
+        },
+        "base": {
+          "ann": 8.339779,
+          "dd": -10.833752,
+          "base": false,
+          "hold": true
+        },
+        "changes": {
+          "ann": 8.343254,
+          "dd": -10.754902,
+          "base": true,
+          "hold": true
+        },
+        "monthly": {
+          "ann": 7.700076,
+          "dd": -11.464472,
+          "base": false,
+          "hold": true
+        },
+        "fixed": {
+          "ann": 8.052725,
+          "dd": -9.456827,
+          "base": true,
+          "hold": true
+        },
+        "hold": {
+          "ann": 2.112028,
+          "dd": -41.895645,
+          "base": false,
+          "hold": false
+        },
+        "lv": {
+          "ann": 9.770626,
+          "dd": -17.571733,
+          "base": false,
+          "hold": true
+        },
+        "cashHalf": {
+          "ann": 5.845318,
+          "dd": -8.900314,
+          "base": false,
+          "hold": true
+        }
+      },
+      "2022-12-30": {
+        "legacy": {
+          "ann": 9.524329,
+          "dd": -9.294905,
+          "base": true,
+          "hold": true
+        },
+        "delayed": {
+          "ann": 9.18724,
+          "dd": -9.520262,
+          "base": true,
+          "hold": true
+        },
+        "base": {
+          "ann": 9.135974,
+          "dd": -9.534112,
+          "base": false,
+          "hold": true
+        },
+        "changes": {
+          "ann": 9.140455,
+          "dd": -9.554624,
+          "base": false,
+          "hold": true
+        },
+        "monthly": {
+          "ann": 8.410091,
+          "dd": -9.546928,
+          "base": false,
+          "hold": true
+        },
+        "fixed": {
+          "ann": 7.885816,
+          "dd": -9.224618,
+          "base": false,
+          "hold": true
+        },
+        "hold": {
+          "ann": 3.792296,
+          "dd": -22.563845,
+          "base": false,
+          "hold": false
+        },
+        "lv": {
+          "ann": 12.046903,
+          "dd": -14.107691,
+          "base": false,
+          "hold": true
+        },
+        "cashHalf": {
+          "ann": 6.849363,
+          "dd": -6.819798,
+          "base": false,
+          "hold": true
+        }
+      },
+      "worstExcess": {
+        "legacy": -2.695,
+        "delayed": 0.036,
+        "base": 0.0,
+        "changes": -0.209,
+        "monthly": -1.385,
+        "fixed": -2.723,
+        "hold": -19.273,
+        "lv": -5.766,
+        "cashHalf": -6.86
+      },
+      "rolling": {
+        "n": 119,
+        "legacy": {
+          "base": 99,
+          "hold": 70
+        },
+        "delayed": {
+          "base": 119,
+          "hold": 80
+        },
+        "base": {
+          "base": 0,
+          "hold": 80
+        },
+        "changes": {
+          "base": 22,
+          "hold": 80
+        },
+        "monthly": {
+          "base": 26,
+          "hold": 76
+        },
+        "fixed": {
+          "base": 40,
+          "hold": 76
+        },
+        "hold": {
+          "base": 12,
+          "hold": 0
+        },
+        "lv": {
+          "base": 8,
+          "hold": 87
+        },
+        "cashHalf": {
+          "base": 49,
+          "hold": 58
+        }
+      },
+      "early": {
+        "legacy": {
+          "ann": 8.745238,
+          "dd": -20.233407,
+          "base": true,
+          "hold": false
+        },
+        "delayed": {
+          "ann": 9.245485,
+          "dd": -22.533971,
+          "base": true,
+          "hold": false
+        },
+        "base": {
+          "ann": 9.195608,
+          "dd": -22.563672,
+          "base": false,
+          "hold": false
+        },
+        "changes": {
+          "ann": 9.280854,
+          "dd": -22.673527,
+          "base": false,
+          "hold": false
+        },
+        "monthly": {
+          "ann": 8.656264,
+          "dd": -22.499173,
+          "base": false,
+          "hold": false
+        },
+        "fixed": {
+          "ann": 8.622273,
+          "dd": -25.897117,
+          "base": false,
+          "hold": false
+        },
+        "hold": {
+          "ann": 11.525384,
+          "dd": -46.127174,
+          "base": false,
+          "hold": false
+        },
+        "lv": {
+          "ann": 11.708952,
+          "dd": -42.565082,
+          "base": false,
+          "hold": true
+        },
+        "cashHalf": {
+          "ann": 7.04761,
+          "dd": -22.714697,
+          "base": false,
+          "hold": false
+        }
+      },
+      "late": {
+        "legacy": {
+          "ann": 9.435567,
+          "dd": -9.765534,
+          "base": true,
+          "hold": true
+        },
+        "delayed": {
+          "ann": 9.211471,
+          "dd": -9.611056,
+          "base": true,
+          "hold": true
+        },
+        "base": {
+          "ann": 9.154508,
+          "dd": -9.616144,
+          "base": false,
+          "hold": true
+        },
+        "changes": {
+          "ann": 9.141708,
+          "dd": -9.699248,
+          "base": false,
+          "hold": true
+        },
+        "monthly": {
+          "ann": 8.72774,
+          "dd": -9.616144,
+          "base": false,
+          "hold": true
+        },
+        "fixed": {
+          "ann": 8.766803,
+          "dd": -9.370794,
+          "base": false,
+          "hold": true
+        },
+        "hold": {
+          "ann": 1.864459,
+          "dd": -41.895645,
+          "base": false,
+          "hold": false
+        },
+        "lv": {
+          "ann": 12.263844,
+          "dd": -16.945618,
+          "base": false,
+          "hold": true
+        },
+        "cashHalf": {
+          "ann": 7.026834,
+          "dd": -8.664406,
+          "base": false,
+          "hold": true
+        }
+      },
+      "turnYear": {
+        "legacy": 8.353,
+        "delayed": 8.353,
+        "base": 8.842,
+        "changes": 8.417,
+        "monthly": 6.893,
+        "fixed": 6.138,
+        "hold": 0.0,
+        "lv": 0.0,
+        "cashHalf": 0.503
+      },
+      "exStrong": {
+        "legacy": {
+          "ann": 9.54839,
+          "dd": -20.233407,
+          "base": true,
+          "hold": false
+        },
+        "delayed": {
+          "ann": 10.12832,
+          "dd": -22.533971,
+          "base": true,
+          "hold": false
+        },
+        "base": {
+          "ann": 10.076113,
+          "dd": -22.563672,
+          "base": false,
+          "hold": false
+        },
+        "changes": {
+          "ann": 10.13569,
+          "dd": -22.673527,
+          "base": false,
+          "hold": false
+        },
+        "monthly": {
+          "ann": 9.600549,
+          "dd": -22.499173,
+          "base": false,
+          "hold": false
+        },
+        "fixed": {
+          "ann": 9.295199,
+          "dd": -25.897117,
+          "base": false,
+          "hold": false
+        },
+        "hold": {
+          "ann": 12.853874,
+          "dd": -46.127174,
+          "base": false,
+          "hold": false
+        },
+        "lv": {
+          "ann": 11.104714,
+          "dd": -42.565082,
+          "base": false,
+          "hold": false
+        },
+        "cashHalf": {
+          "ann": 6.653644,
+          "dd": -22.714697,
+          "base": false,
+          "hold": false
+        }
+      }
+    },
+    "stress": {
+      "2013-12-31": {
+        "legacy": {
+          "ann": 7.971507,
+          "dd": -21.122542,
+          "base": true,
+          "hold": true
+        },
+        "delayed": {
+          "ann": 8.111138,
+          "dd": -23.397479,
+          "base": true,
+          "hold": true
+        },
+        "base": {
+          "ann": 8.005461,
+          "dd": -23.4562,
+          "base": false,
+          "hold": true
+        },
+        "changes": {
+          "ann": 8.085271,
+          "dd": -23.539491,
+          "base": false,
+          "hold": true
+        },
+        "monthly": {
+          "ann": 7.736571,
+          "dd": -23.359015,
+          "base": false,
+          "hold": true
+        },
+        "fixed": {
+          "ann": 7.820276,
+          "dd": -26.077534,
+          "base": false,
+          "hold": true
+        },
+        "hold": {
+          "ann": 6.618304,
+          "dd": -46.127174,
+          "base": false,
+          "hold": false
+        },
+        "lv": {
+          "ann": 11.55312,
+          "dd": -42.70678,
+          "base": false,
+          "hold": true
+        },
+        "cashHalf": {
+          "ann": 6.777302,
+          "dd": -22.871031,
+          "base": false,
+          "hold": true
+        }
+      },
+      "2019-12-31": {
+        "legacy": {
+          "ann": 7.589907,
+          "dd": -10.805056,
+          "base": true,
+          "hold": true
+        },
+        "delayed": {
+          "ann": 7.199586,
+          "dd": -10.903786,
+          "base": true,
+          "hold": true
+        },
+        "base": {
+          "ann": 7.088339,
+          "dd": -10.910849,
+          "base": false,
+          "hold": true
+        },
+        "changes": {
+          "ann": 7.141439,
+          "dd": -10.828729,
+          "base": true,
+          "hold": true
+        },
+        "monthly": {
+          "ann": 6.686955,
+          "dd": -11.662967,
+          "base": false,
+          "hold": true
+        },
+        "fixed": {
+          "ann": 7.134481,
+          "dd": -9.6385,
+          "base": true,
+          "hold": true
+        },
+        "hold": {
+          "ann": 2.112028,
+          "dd": -41.895645,
+          "base": false,
+          "hold": false
+        },
+        "lv": {
+          "ann": 9.349569,
+          "dd": -17.634776,
+          "base": false,
+          "hold": true
+        },
+        "cashHalf": {
+          "ann": 5.593787,
+          "dd": -8.949189,
+          "base": false,
+          "hold": true
+        }
+      },
+      "2022-12-30": {
+        "legacy": {
+          "ann": 8.369177,
+          "dd": -9.765831,
+          "base": true,
+          "hold": true
+        },
+        "delayed": {
+          "ann": 8.035632,
+          "dd": -9.99002,
+          "base": true,
+          "hold": true
+        },
+        "base": {
+          "ann": 7.934207,
+          "dd": -10.017568,
+          "base": false,
+          "hold": true
+        },
+        "changes": {
+          "ann": 7.984679,
+          "dd": -10.022317,
+          "base": true,
+          "hold": true
+        },
+        "monthly": {
+          "ann": 7.421655,
+          "dd": -9.829071,
+          "base": false,
+          "hold": true
+        },
+        "fixed": {
+          "ann": 6.987848,
+          "dd": -9.567231,
+          "base": false,
+          "hold": true
+        },
+        "hold": {
+          "ann": 3.792296,
+          "dd": -22.563845,
+          "base": false,
+          "hold": false
+        },
+        "lv": {
+          "ann": 11.61802,
+          "dd": -14.313527,
+          "base": false,
+          "hold": true
+        },
+        "cashHalf": {
+          "ann": 6.602737,
+          "dd": -6.951249,
+          "base": false,
+          "hold": true
+        }
+      },
+      "worstExcess": {
+        "legacy": -2.611,
+        "delayed": 0.071,
+        "base": 0.0,
+        "changes": -0.173,
+        "monthly": -1.152,
+        "fixed": -2.358,
+        "hold": -18.302,
+        "lv": -5.123,
+        "cashHalf": -6.208
+      },
+      "rolling": {
+        "n": 119,
+        "legacy": {
+          "base": 100,
+          "hold": 67
+        },
+        "delayed": {
+          "base": 119,
+          "hold": 74
+        },
+        "base": {
+          "base": 0,
+          "hold": 73
+        },
+        "changes": {
+          "base": 40,
+          "hold": 74
+        },
+        "monthly": {
+          "base": 44,
+          "hold": 70
+        },
+        "fixed": {
+          "base": 50,
+          "hold": 68
+        },
+        "hold": {
+          "base": 19,
+          "hold": 0
+        },
+        "lv": {
+          "base": 17,
+          "hold": 87
+        },
+        "cashHalf": {
+          "base": 62,
+          "hold": 58
+        }
+      },
+      "early": {
+        "legacy": {
+          "ann": 7.696149,
+          "dd": -21.122542,
+          "base": true,
+          "hold": false
+        },
+        "delayed": {
+          "ann": 8.191589,
+          "dd": -23.397479,
+          "base": true,
+          "hold": false
+        },
+        "base": {
+          "ann": 8.092817,
+          "dd": -23.4562,
+          "base": false,
+          "hold": false
+        },
+        "changes": {
+          "ann": 8.213881,
+          "dd": -23.539491,
+          "base": true,
+          "hold": false
+        },
+        "monthly": {
+          "ann": 7.778828,
+          "dd": -23.359015,
+          "base": false,
+          "hold": false
+        },
+        "fixed": {
+          "ann": 7.798885,
+          "dd": -26.077534,
+          "base": false,
+          "hold": false
+        },
+        "hold": {
+          "ann": 11.525384,
+          "dd": -46.127174,
+          "base": false,
+          "hold": false
+        },
+        "lv": {
+          "ann": 11.278443,
+          "dd": -42.70678,
+          "base": false,
+          "hold": true
+        },
+        "cashHalf": {
+          "ann": 6.781988,
+          "dd": -22.871031,
+          "base": false,
+          "hold": false
+        }
+      },
+      "late": {
+        "legacy": {
+          "ann": 8.251348,
+          "dd": -9.930273,
+          "base": true,
+          "hold": true
+        },
+        "delayed": {
+          "ann": 8.029648,
+          "dd": -9.99002,
+          "base": true,
+          "hold": true
+        },
+        "base": {
+          "ann": 7.916984,
+          "dd": -10.017568,
+          "base": false,
+          "hold": true
+        },
+        "changes": {
+          "ann": 7.955058,
+          "dd": -10.026419,
+          "base": true,
+          "hold": true
+        },
+        "monthly": {
+          "ann": 7.693752,
+          "dd": -9.829071,
+          "base": false,
+          "hold": true
+        },
+        "fixed": {
+          "ann": 7.841965,
+          "dd": -9.567231,
+          "base": true,
+          "hold": true
+        },
+        "hold": {
+          "ann": 1.864459,
+          "dd": -41.895645,
+          "base": false,
+          "hold": false
+        },
+        "lv": {
+          "ann": 11.832244,
+          "dd": -16.991999,
+          "base": false,
+          "hold": true
+        },
+        "cashHalf": {
+          "ann": 6.772552,
+          "dd": -8.701194,
+          "base": false,
+          "hold": true
+        }
+      },
+      "turnYear": {
+        "legacy": 8.353,
+        "delayed": 8.353,
+        "base": 8.842,
+        "changes": 8.417,
+        "monthly": 6.893,
+        "fixed": 6.138,
+        "hold": 0.0,
+        "lv": 0.0,
+        "cashHalf": 0.503
+      },
+      "exStrong": {
+        "legacy": {
+          "ann": 8.380601,
+          "dd": -21.122542,
+          "base": true,
+          "hold": false
+        },
+        "delayed": {
+          "ann": 8.954353,
+          "dd": -23.397479,
+          "base": true,
+          "hold": false
+        },
+        "base": {
+          "ann": 8.851075,
+          "dd": -23.4562,
+          "base": false,
+          "hold": false
+        },
+        "changes": {
+          "ann": 8.951655,
+          "dd": -23.539491,
+          "base": true,
+          "hold": false
+        },
+        "monthly": {
+          "ann": 8.608705,
+          "dd": -23.359015,
+          "base": false,
+          "hold": false
+        },
+        "fixed": {
+          "ann": 8.393675,
+          "dd": -26.077534,
+          "base": false,
+          "hold": false
+        },
+        "hold": {
+          "ann": 12.853874,
+          "dd": -46.127174,
+          "base": false,
+          "hold": false
+        },
+        "lv": {
+          "ann": 10.676082,
+          "dd": -42.70678,
+          "base": false,
+          "hold": false
+        },
+        "cashHalf": {
+          "ann": 6.3937,
+          "dd": -22.871031,
+          "base": false,
+          "hold": false
+        }
+      }
+    },
+    "passes": {
+      "changes": 2,
+      "monthly": 0,
+      "fixed": 2
+    }
+  },
+  "originalEtf": {
+    "normal": {
+      "2018": {
+        "hold": {
+          "ann": 1.841937,
+          "dd": -46.093906,
+          "base": false,
+          "hold": false
+        },
+        "base": {
+          "ann": 6.726613,
+          "dd": -20.112881,
+          "base": false,
+          "hold": true
+        },
+        "annual": {
+          "ann": 6.465905,
+          "dd": -19.191122,
+          "base": true,
+          "hold": true
+        },
+        "delay": {
+          "ann": 6.047487,
+          "dd": -16.599788,
+          "base": true,
+          "hold": true
+        },
+        "cash": {
+          "ann": 7.799125,
+          "dd": -19.118746,
+          "base": true,
+          "hold": true
+        }
+      },
+      "2023": {
+        "hold": {
+          "ann": 1.590639,
+          "dd": -38.236648,
+          "base": false,
+          "hold": false
+        },
+        "base": {
+          "ann": 7.559239,
+          "dd": -20.112881,
+          "base": false,
+          "hold": true
+        },
+        "annual": {
+          "ann": 7.301392,
+          "dd": -19.191122,
+          "base": true,
+          "hold": true
+        },
+        "delay": {
+          "ann": 6.977685,
+          "dd": -15.038094,
+          "base": true,
+          "hold": true
+        },
+        "cash": {
+          "ann": 8.605731,
+          "dd": -19.118746,
+          "base": true,
+          "hold": true
+        }
+      },
+      "2025": {
+        "hold": {
+          "ann": 6.864558,
+          "dd": -38.236648,
+          "base": false,
+          "hold": false
+        },
+        "base": {
+          "ann": 8.698342,
+          "dd": -19.614639,
+          "base": false,
+          "hold": true
+        },
+        "annual": {
+          "ann": 8.265637,
+          "dd": -17.417697,
+          "base": true,
+          "hold": true
+        },
+        "delay": {
+          "ann": 11.699033,
+          "dd": -14.02844,
+          "base": true,
+          "hold": true
+        },
+        "cash": {
+          "ann": 9.720942,
+          "dd": -19.118746,
+          "base": true,
+          "hold": true
+        }
+      },
+      "worstExcess": {
+        "hold": -21.1,
+        "base": 0.0,
+        "annual": -1.156,
+        "delay": -4.098,
+        "cash": 1.0
+      },
+      "rolling": {
+        "n": 70,
+        "hold": {
+          "base": 10,
+          "hold": 0
+        },
+        "base": {
+          "base": 0,
+          "hold": 51
+        },
+        "annual": {
+          "base": 36,
+          "hold": 48
+        },
+        "delay": {
+          "base": 16,
+          "hold": 42
+        },
+        "cash": {
+          "base": 70,
+          "hold": 52
+        }
+      },
+      "before2025": {
+        "hold": {
+          "ann": 0.981655,
+          "dd": -46.093906,
+          "base": false,
+          "hold": false
+        },
+        "base": {
+          "ann": 6.20266,
+          "dd": -20.112881,
+          "base": false,
+          "hold": true
+        },
+        "annual": {
+          "ann": 5.98744,
+          "dd": -19.191122,
+          "base": true,
+          "hold": true
+        },
+        "delay": {
+          "ann": 4.5672,
+          "dd": -16.599788,
+          "base": false,
+          "hold": true
+        },
+        "cash": {
+          "ann": 7.288008,
+          "dd": -18.840455,
+          "base": true,
+          "hold": true
+        }
+      },
+      "exclude": {
+        "510300": {
+          "2018": {
+            "base": {
+              "ann": 7.974193,
+              "dd": -22.826308,
+              "base": false,
+              "hold": true
+            },
+            "hold": {
+              "ann": 1.836667,
+              "dd": -49.42529,
+              "base": false,
+              "hold": false
+            }
+          },
+          "2023": {
+            "base": {
+              "ann": 8.309207,
+              "dd": -22.826308,
+              "base": false,
+              "hold": true
+            },
+            "hold": {
+              "ann": 0.970056,
+              "dd": -42.578985,
+              "base": false,
+              "hold": false
+            }
+          },
+          "2025": {
+            "base": {
+              "ann": 10.701581,
+              "dd": -21.167436,
+              "base": false,
+              "hold": true
+            },
+            "hold": {
+              "ann": 7.159419,
+              "dd": -42.578985,
+              "base": false,
+              "hold": false
+            }
+          }
+        },
+        "510500": {
+          "2018": {
+            "base": {
+              "ann": 7.25073,
+              "dd": -20.847341,
+              "base": false,
+              "hold": true
+            },
+            "hold": {
+              "ann": 2.52785,
+              "dd": -46.389208,
+              "base": false,
+              "hold": false
+            }
+          },
+          "2023": {
+            "base": {
+              "ann": 8.357867,
+              "dd": -20.847341,
+              "base": false,
+              "hold": true
+            },
+            "hold": {
+              "ann": 1.533267,
+              "dd": -39.141981,
+              "base": false,
+              "hold": false
+            }
+          },
+          "2025": {
+            "base": {
+              "ann": 8.998052,
+              "dd": -20.847341,
+              "base": false,
+              "hold": true
+            },
+            "hold": {
+              "ann": 6.844113,
+              "dd": -39.141981,
+              "base": false,
+              "hold": false
+            }
+          }
+        },
+        "512100": {
+          "2018": {
+            "base": {
+              "ann": 6.947926,
+              "dd": -20.484163,
+              "base": false,
+              "hold": true
+            },
+            "hold": {
+              "ann": 2.136918,
+              "dd": -46.528597,
+              "base": false,
+              "hold": false
+            }
+          },
+          "2023": {
+            "base": {
+              "ann": 7.143725,
+              "dd": -20.484163,
+              "base": false,
+              "hold": true
+            },
+            "hold": {
+              "ann": 2.439664,
+              "dd": -38.639241,
+              "base": false,
+              "hold": false
+            }
+          },
+          "2025": {
+            "base": {
+              "ann": 7.76454,
+              "dd": -20.484163,
+              "base": false,
+              "hold": true
+            },
+            "hold": {
+              "ann": 8.311674,
+              "dd": -38.639241,
+              "base": false,
+              "hold": false
+            }
+          }
+        },
+        "159915": {
+          "2018": {
+            "base": {
+              "ann": 4.485042,
+              "dd": -19.132963,
+              "base": false,
+              "hold": true
+            },
+            "hold": {
+              "ann": 0.80352,
+              "dd": -41.894249,
+              "base": false,
+              "hold": false
+            }
+          },
+          "2023": {
+            "base": {
+              "ann": 6.144767,
+              "dd": -18.705504,
+              "base": false,
+              "hold": true
+            },
+            "hold": {
+              "ann": 1.4129,
+              "dd": -31.557005,
+              "base": false,
+              "hold": false
+            }
+          },
+          "2025": {
+            "base": {
+              "ann": 6.914972,
+              "dd": -14.529778,
+              "base": false,
+              "hold": true
+            },
+            "hold": {
+              "ann": 5.018759,
+              "dd": -31.557005,
+              "base": false,
+              "hold": false
+            }
+          }
+        }
+      }
+    },
+    "stress": {
+      "2018": {
+        "hold": {
+          "ann": 1.841937,
+          "dd": -46.093906,
+          "base": false,
+          "hold": false
+        },
+        "base": {
+          "ann": 5.491737,
+          "dd": -21.383164,
+          "base": false,
+          "hold": true
+        },
+        "annual": {
+          "ann": 5.236082,
+          "dd": -20.444816,
+          "base": true,
+          "hold": true
+        },
+        "delay": {
+          "ann": 5.029356,
+          "dd": -17.966129,
+          "base": true,
+          "hold": true
+        },
+        "cash": {
+          "ann": 6.551872,
+          "dd": -20.130849,
+          "base": true,
+          "hold": true
+        }
+      },
+      "2023": {
+        "hold": {
+          "ann": 1.590639,
+          "dd": -38.236648,
+          "base": false,
+          "hold": false
+        },
+        "base": {
+          "ann": 6.314041,
+          "dd": -21.383164,
+          "base": false,
+          "hold": true
+        },
+        "annual": {
+          "ann": 6.069404,
+          "dd": -20.444816,
+          "base": true,
+          "hold": true
+        },
+        "delay": {
+          "ann": 5.999782,
+          "dd": -15.990967,
+          "base": true,
+          "hold": true
+        },
+        "cash": {
+          "ann": 7.348367,
+          "dd": -20.130849,
+          "base": true,
+          "hold": true
+        }
+      },
+      "2025": {
+        "hold": {
+          "ann": 6.864558,
+          "dd": -38.236648,
+          "base": false,
+          "hold": false
+        },
+        "base": {
+          "ann": 7.364635,
+          "dd": -20.222262,
+          "base": false,
+          "hold": true
+        },
+        "annual": {
+          "ann": 6.944578,
+          "dd": -17.990238,
+          "base": true,
+          "hold": true
+        },
+        "delay": {
+          "ann": 10.643737,
+          "dd": -14.458424,
+          "base": true,
+          "hold": true
+        },
+        "cash": {
+          "ann": 8.37455,
+          "dd": -19.729912,
+          "base": true,
+          "hold": true
+        }
+      },
+      "worstExcess": {
+        "hold": -20.104,
+        "base": 0.0,
+        "annual": -1.139,
+        "delay": -3.871,
+        "cash": 0.986
+      },
+      "rolling": {
+        "n": 70,
+        "hold": {
+          "base": 10,
+          "hold": 0
+        },
+        "base": {
+          "base": 0,
+          "hold": 47
+        },
+        "annual": {
+          "base": 34,
+          "hold": 46
+        },
+        "delay": {
+          "base": 19,
+          "hold": 40
+        },
+        "cash": {
+          "base": 70,
+          "hold": 51
+        }
+      },
+      "before2025": {
+        "hold": {
+          "ann": 0.981655,
+          "dd": -46.093906,
+          "base": false,
+          "hold": false
+        },
+        "base": {
+          "ann": 4.993073,
+          "dd": -21.383164,
+          "base": false,
+          "hold": true
+        },
+        "annual": {
+          "ann": 4.780931,
+          "dd": -20.444816,
+          "base": true,
+          "hold": true
+        },
+        "delay": {
+          "ann": 3.558153,
+          "dd": -17.966129,
+          "base": false,
+          "hold": true
+        },
+        "cash": {
+          "ann": 6.066137,
+          "dd": -20.130849,
+          "base": true,
+          "hold": true
+        }
+      },
+      "exclude": {
+        "510300": {
+          "2018": {
+            "base": {
+              "ann": 6.721402,
+              "dd": -24.141671,
+              "base": false,
+              "hold": true
+            },
+            "hold": {
+              "ann": 1.836667,
+              "dd": -49.42529,
+              "base": false,
+              "hold": false
+            }
+          },
+          "2023": {
+            "base": {
+              "ann": 7.022193,
+              "dd": -24.141671,
+              "base": false,
+              "hold": true
+            },
+            "hold": {
+              "ann": 0.970056,
+              "dd": -42.578985,
+              "base": false,
+              "hold": false
+            }
+          },
+          "2025": {
+            "base": {
+              "ann": 9.326716,
+              "dd": -21.802074,
+              "base": false,
+              "hold": true
+            },
+            "hold": {
+              "ann": 7.159419,
+              "dd": -42.578985,
+              "base": false,
+              "hold": false
+            }
+          }
+        },
+        "510500": {
+          "2018": {
+            "base": {
+              "ann": 6.001762,
+              "dd": -21.461072,
+              "base": false,
+              "hold": true
+            },
+            "hold": {
+              "ann": 2.52785,
+              "dd": -46.389208,
+              "base": false,
+              "hold": false
+            }
+          },
+          "2023": {
+            "base": {
+              "ann": 7.146508,
+              "dd": -21.461072,
+              "base": false,
+              "hold": true
+            },
+            "hold": {
+              "ann": 1.533267,
+              "dd": -39.141981,
+              "base": false,
+              "hold": false
+            }
+          },
+          "2025": {
+            "base": {
+              "ann": 7.735614,
+              "dd": -21.461072,
+              "base": false,
+              "hold": true
+            },
+            "hold": {
+              "ann": 6.844113,
+              "dd": -39.141981,
+              "base": false,
+              "hold": false
+            }
+          }
+        },
+        "512100": {
+          "2018": {
+            "base": {
+              "ann": 5.730884,
+              "dd": -21.092334,
+              "base": false,
+              "hold": true
+            },
+            "hold": {
+              "ann": 2.136918,
+              "dd": -46.528597,
+              "base": false,
+              "hold": false
+            }
+          },
+          "2023": {
+            "base": {
+              "ann": 5.927203,
+              "dd": -21.092334,
+              "base": false,
+              "hold": true
+            },
+            "hold": {
+              "ann": 2.439664,
+              "dd": -38.639241,
+              "base": false,
+              "hold": false
+            }
+          },
+          "2025": {
+            "base": {
+              "ann": 6.426138,
+              "dd": -21.092334,
+              "base": false,
+              "hold": false
+            },
+            "hold": {
+              "ann": 8.311674,
+              "dd": -38.639241,
+              "base": false,
+              "hold": false
+            }
+          }
+        },
+        "159915": {
+          "2018": {
+            "base": {
+              "ann": 3.265938,
+              "dd": -20.509238,
+              "base": false,
+              "hold": true
+            },
+            "hold": {
+              "ann": 0.80352,
+              "dd": -41.894249,
+              "base": false,
+              "hold": false
+            }
+          },
+          "2023": {
+            "base": {
+              "ann": 4.879553,
+              "dd": -19.998156,
+              "base": false,
+              "hold": true
+            },
+            "hold": {
+              "ann": 1.4129,
+              "dd": -31.557005,
+              "base": false,
+              "hold": false
+            }
+          },
+          "2025": {
+            "base": {
+              "ann": 5.55473,
+              "dd": -15.07688,
+              "base": false,
+              "hold": true
+            },
+            "hold": {
+              "ann": 5.018759,
+              "dd": -31.557005,
+              "base": false,
+              "hold": false
+            }
+          }
+        }
+      }
+    }
+  },
+  "etf": {
+    "normal": {
+      "2018": {
+        "hold": {
+          "ann": 2.401646,
+          "dd": -44.447625,
+          "base": false,
+          "hold": false
+        },
+        "base": {
+          "ann": 6.813943,
+          "dd": -19.923816,
+          "base": false,
+          "hold": true
+        },
+        "annual": {
+          "ann": 6.559594,
+          "dd": -18.994131,
+          "base": true,
+          "hold": true
+        },
+        "delay": {
+          "ann": 5.993109,
+          "dd": -16.599788,
+          "base": true,
+          "hold": true
+        },
+        "cash": {
+          "ann": 7.889429,
+          "dd": -19.074935,
+          "base": true,
+          "hold": true
+        }
+      },
+      "2023": {
+        "hold": {
+          "ann": 2.110487,
+          "dd": -37.851893,
+          "base": false,
+          "hold": false
+        },
+        "base": {
+          "ann": 7.743214,
+          "dd": -19.923816,
+          "base": false,
+          "hold": true
+        },
+        "annual": {
+          "ann": 7.499798,
+          "dd": -18.994131,
+          "base": true,
+          "hold": true
+        },
+        "delay": {
+          "ann": 6.842872,
+          "dd": -14.825307,
+          "base": true,
+          "hold": true
+        },
+        "cash": {
+          "ann": 8.794916,
+          "dd": -19.074935,
+          "base": true,
+          "hold": true
+        }
+      },
+      "2025": {
+        "hold": {
+          "ann": 7.77491,
+          "dd": -37.851893,
+          "base": false,
+          "hold": false
+        },
+        "base": {
+          "ann": 8.94803,
+          "dd": -19.571622,
+          "base": false,
+          "hold": true
+        },
+        "annual": {
+          "ann": 8.538961,
+          "dd": -17.412312,
+          "base": true,
+          "hold": true
+        },
+        "delay": {
+          "ann": 11.250196,
+          "dd": -14.021312,
+          "base": true,
+          "hold": true
+        },
+        "cash": {
+          "ann": 9.981005,
+          "dd": -19.074935,
+          "base": true,
+          "hold": true
+        }
+      },
+      "worstExcess": {
+        "hold": -20.224,
+        "base": 0.0,
+        "annual": -1.121,
+        "delay": -4.525,
+        "cash": 1.0
+      },
+      "rolling": {
+        "n": 70,
+        "hold": {
+          "base": 10,
+          "hold": 0
+        },
+        "base": {
+          "base": 0,
+          "hold": 51
+        },
+        "annual": {
+          "base": 36,
+          "hold": 48
+        },
+        "delay": {
+          "base": 16,
+          "hold": 40
+        },
+        "cash": {
+          "base": 70,
+          "hold": 52
+        }
+      },
+      "before2025": {
+        "hold": {
+          "ann": 1.45356,
+          "dd": -44.447625,
+          "base": false,
+          "hold": false
+        },
+        "base": {
+          "ann": 6.24701,
+          "dd": -19.923816,
+          "base": false,
+          "hold": true
+        },
+        "annual": {
+          "ann": 6.033485,
+          "dd": -18.994131,
+          "base": true,
+          "hold": true
+        },
+        "delay": {
+          "ann": 4.613329,
+          "dd": -16.599788,
+          "base": false,
+          "hold": true
+        },
+        "cash": {
+          "ann": 7.333337,
+          "dd": -18.649561,
+          "base": true,
+          "hold": true
+        }
+      },
+      "exclude": {
+        "510300": {
+          "2018": {
+            "base": {
+              "ann": 8.080349,
+              "dd": -22.592521,
+              "base": false,
+              "hold": true
+            },
+            "hold": {
+              "ann": 2.577987,
+              "dd": -47.314475,
+              "base": false,
+              "hold": false
+            }
+          },
+          "2023": {
+            "base": {
+              "ann": 8.531237,
+              "dd": -22.592521,
+              "base": false,
+              "hold": true
+            },
+            "hold": {
+              "ann": 1.674338,
+              "dd": -41.894656,
+              "base": false,
+              "hold": false
+            }
+          },
+          "2025": {
+            "base": {
+              "ann": 10.999843,
+              "dd": -21.104484,
+              "base": false,
+              "hold": true
+            },
+            "hold": {
+              "ann": 8.350044,
+              "dd": -41.894656,
+              "base": false,
+              "hold": false
+            }
+          }
+        },
+        "510500": {
+          "2018": {
+            "base": {
+              "ann": 7.15705,
+              "dd": -20.878345,
+              "base": false,
+              "hold": true
+            },
+            "hold": {
+              "ann": 2.621953,
+              "dd": -46.393969,
+              "base": false,
+              "hold": false
+            }
+          },
+          "2023": {
+            "base": {
+              "ann": 8.141908,
+              "dd": -20.878345,
+              "base": false,
+              "hold": true
+            },
+            "hold": {
+              "ann": 1.748616,
+              "dd": -39.12549,
+              "base": false,
+              "hold": false
+            }
+          },
+          "2025": {
+            "base": {
+              "ann": 8.552781,
+              "dd": -20.878345,
+              "base": false,
+              "hold": true
+            },
+            "hold": {
+              "ann": 7.309515,
+              "dd": -39.12549,
+              "base": false,
+              "hold": false
+            }
+          }
+        },
+        "512100": {
+          "2018": {
+            "base": {
+              "ann": 7.156696,
+              "dd": -20.393006,
+              "base": false,
+              "hold": true
+            },
+            "hold": {
+              "ann": 2.769343,
+              "dd": -44.216799,
+              "base": false,
+              "hold": false
+            }
+          },
+          "2023": {
+            "base": {
+              "ann": 7.599851,
+              "dd": -20.393006,
+              "base": false,
+              "hold": true
+            },
+            "hold": {
+              "ann": 2.867866,
+              "dd": -38.124646,
+              "base": false,
+              "hold": false
+            }
+          },
+          "2025": {
+            "base": {
+              "ann": 8.538577,
+              "dd": -20.393006,
+              "base": false,
+              "hold": true
+            },
+            "hold": {
+              "ann": 8.97122,
+              "dd": -38.124646,
+              "base": false,
+              "hold": false
+            }
+          }
+        },
+        "159915": {
+          "2018": {
+            "base": {
+              "ann": 4.622473,
+              "dd": -19.132963,
+              "base": false,
+              "hold": true
+            },
+            "hold": {
+              "ann": 1.6049,
+              "dd": -39.414918,
+              "base": false,
+              "hold": false
+            }
+          },
+          "2023": {
+            "base": {
+              "ann": 6.437997,
+              "dd": -18.414159,
+              "base": false,
+              "hold": true
+            },
+            "hold": {
+              "ann": 2.165992,
+              "dd": -31.447616,
+              "base": false,
+              "hold": false
+            }
+          },
+          "2025": {
+            "base": {
+              "ann": 7.317769,
+              "dd": -14.514722,
+              "base": false,
+              "hold": true
+            },
+            "hold": {
+              "ann": 6.388688,
+              "dd": -31.447616,
+              "base": false,
+              "hold": false
+            }
+          }
+        }
+      },
+      "halfLowvol": {
+        "2018": [
+          10.004299121419603,
+          -12.490294879614172
+        ],
+        "2020": [
+          9.8446741582777,
+          -12.385954107766494
+        ]
+      }
+    },
+    "stress": {
+      "2018": {
+        "hold": {
+          "ann": 2.401646,
+          "dd": -44.447625,
+          "base": false,
+          "hold": false
+        },
+        "base": {
+          "ann": 5.589729,
+          "dd": -21.195844,
+          "base": false,
+          "hold": true
+        },
+        "annual": {
+          "ann": 5.339677,
+          "dd": -20.251298,
+          "base": true,
+          "hold": true
+        },
+        "delay": {
+          "ann": 4.976083,
+          "dd": -17.966129,
+          "base": true,
+          "hold": true
+        },
+        "cash": {
+          "ann": 6.652945,
+          "dd": -19.941718,
+          "base": true,
+          "hold": true
+        }
+      },
+      "2023": {
+        "hold": {
+          "ann": 2.110487,
+          "dd": -37.851893,
+          "base": false,
+          "hold": false
+        },
+        "base": {
+          "ann": 6.522647,
+          "dd": -21.195844,
+          "base": false,
+          "hold": true
+        },
+        "annual": {
+          "ann": 6.290824,
+          "dd": -20.251298,
+          "base": true,
+          "hold": true
+        },
+        "delay": {
+          "ann": 5.867513,
+          "dd": -15.779871,
+          "base": true,
+          "hold": true
+        },
+        "cash": {
+          "ann": 7.562429,
+          "dd": -19.941718,
+          "base": true,
+          "hold": true
+        }
+      },
+      "2025": {
+        "hold": {
+          "ann": 7.77491,
+          "dd": -37.851893,
+          "base": false,
+          "hold": false
+        },
+        "base": {
+          "ann": 7.665837,
+          "dd": -20.174891,
+          "base": false,
+          "hold": true
+        },
+        "annual": {
+          "ann": 7.267184,
+          "dd": -17.984902,
+          "base": true,
+          "hold": true
+        },
+        "delay": {
+          "ann": 10.201516,
+          "dd": -14.451305,
+          "base": true,
+          "hold": true
+        },
+        "cash": {
+          "ann": 8.686617,
+          "dd": -19.68173,
+          "base": true,
+          "hold": true
+        }
+      },
+      "worstExcess": {
+        "hold": -19.227,
+        "base": 0.0,
+        "annual": -1.105,
+        "delay": -4.3,
+        "cash": 0.986
+      },
+      "rolling": {
+        "n": 70,
+        "hold": {
+          "base": 10,
+          "hold": 0
+        },
+        "base": {
+          "base": 0,
+          "hold": 47
+        },
+        "annual": {
+          "base": 34,
+          "hold": 44
+        },
+        "delay": {
+          "base": 19,
+          "hold": 39
+        },
+        "cash": {
+          "base": 70,
+          "hold": 50
+        }
+      },
+      "before2025": {
+        "hold": {
+          "ann": 1.45356,
+          "dd": -44.447625,
+          "base": false,
+          "hold": false
+        },
+        "base": {
+          "ann": 5.037226,
+          "dd": -21.195844,
+          "base": false,
+          "hold": true
+        },
+        "annual": {
+          "ann": 4.826396,
+          "dd": -20.251298,
+          "base": true,
+          "hold": true
+        },
+        "delay": {
+          "ann": 3.603961,
+          "dd": -17.966129,
+          "base": false,
+          "hold": true
+        },
+        "cash": {
+          "ann": 6.111265,
+          "dd": -19.941718,
+          "base": true,
+          "hold": true
+        }
+      },
+      "exclude": {
+        "510300": {
+          "2018": {
+            "base": {
+              "ann": 6.840538,
+              "dd": -23.910197,
+              "base": false,
+              "hold": true
+            },
+            "hold": {
+              "ann": 2.577987,
+              "dd": -47.314475,
+              "base": false,
+              "hold": false
+            }
+          },
+          "2023": {
+            "base": {
+              "ann": 7.274029,
+              "dd": -23.910197,
+              "base": false,
+              "hold": true
+            },
+            "hold": {
+              "ann": 1.674338,
+              "dd": -41.894656,
+              "base": false,
+              "hold": false
+            }
+          },
+          "2025": {
+            "base": {
+              "ann": 9.688131,
+              "dd": -21.732097,
+              "base": false,
+              "hold": true
+            },
+            "hold": {
+              "ann": 8.350044,
+              "dd": -41.894656,
+              "base": false,
+              "hold": false
+            }
+          }
+        },
+        "510500": {
+          "2018": {
+            "base": {
+              "ann": 5.909627,
+              "dd": -21.492131,
+              "base": false,
+              "hold": true
+            },
+            "hold": {
+              "ann": 2.621953,
+              "dd": -46.393969,
+              "base": false,
+              "hold": false
+            }
+          },
+          "2023": {
+            "base": {
+              "ann": 6.934011,
+              "dd": -21.492131,
+              "base": false,
+              "hold": true
+            },
+            "hold": {
+              "ann": 1.748616,
+              "dd": -39.12549,
+              "base": false,
+              "hold": false
+            }
+          },
+          "2025": {
+            "base": {
+              "ann": 7.297658,
+              "dd": -21.492131,
+              "base": false,
+              "hold": true
+            },
+            "hold": {
+              "ann": 7.309515,
+              "dd": -39.12549,
+              "base": false,
+              "hold": false
+            }
+          }
+        },
+        "512100": {
+          "2018": {
+            "base": {
+              "ann": 5.951561,
+              "dd": -20.994765,
+              "base": false,
+              "hold": true
+            },
+            "hold": {
+              "ann": 2.769343,
+              "dd": -44.216799,
+              "base": false,
+              "hold": false
+            }
+          },
+          "2023": {
+            "base": {
+              "ann": 6.410759,
+              "dd": -20.994765,
+              "base": false,
+              "hold": true
+            },
+            "hold": {
+              "ann": 2.867866,
+              "dd": -38.124646,
+              "base": false,
+              "hold": false
+            }
+          },
+          "2025": {
+            "base": {
+              "ann": 7.25721,
+              "dd": -20.994765,
+              "base": false,
+              "hold": false
+            },
+            "hold": {
+              "ann": 8.97122,
+              "dd": -38.124646,
+              "base": false,
+              "hold": false
+            }
+          }
+        },
+        "159915": {
+          "2018": {
+            "base": {
+              "ann": 3.420226,
+              "dd": -20.509238,
+              "base": false,
+              "hold": true
+            },
+            "hold": {
+              "ann": 1.6049,
+              "dd": -39.414918,
+              "base": false,
+              "hold": false
+            }
+          },
+          "2023": {
+            "base": {
+              "ann": 5.211988,
+              "dd": -19.70954,
+              "base": false,
+              "hold": true
+            },
+            "hold": {
+              "ann": 2.165992,
+              "dd": -31.447616,
+              "base": false,
+              "hold": false
+            }
+          },
+          "2025": {
+            "base": {
+              "ann": 6.039253,
+              "dd": -15.063134,
+              "base": false,
+              "hold": true
+            },
+            "hold": {
+              "ann": 6.388688,
+              "dd": -31.447616,
+              "base": false,
+              "hold": false
+            }
+          }
+        }
+      },
+      "halfLowvol": {
+        "2018": [
+          9.444647861865496,
+          -12.719564948267658
+        ],
+        "2020": [
+          9.29136553106311,
+          -12.617730951924367
+        ]
+      }
+    },
+    "passes": {
+      "annual": 4,
+      "delay": 4
+    }
+  },
+  "hk": {
+    "aligned": [
+      11.619583432307824,
+      -68.9236151131044
+    ],
+    "start": "2005-01-31",
+    "end": "2023-10-03",
+    "snapshot": "fc3f3dfb3d5390f0+5cb68a96316430f0",
+    "execution": {
+      "base": {
+        "grossAnnual": 15.965,
+        "turnYear": 3.249,
+        "costPct": 3.707,
+        "capacity": {
+          "aum": 100000000.0,
+          "median": 0.0531837861994776,
+          "p95": 1.0037141167243442,
+          "max": 72.39089200260463
+        }
+      },
+      "hold": {
+        "grossAnnual": 8.186,
+        "turnYear": 1.567,
+        "costPct": 1.988,
+        "capacity": {
+          "aum": 100000000.0,
+          "median": 0.016105509170547077,
+          "p95": 0.21707420266028488,
+          "max": 20.663404082217898
+        }
+      },
+      "wider": {
+        "grossAnnual": 14.123,
+        "turnYear": 2.957,
+        "costPct": 3.417,
+        "capacity": {
+          "aum": 100000000.0,
+          "median": 0.03678024955466909,
+          "p95": 0.6770219429623825,
+          "max": 49.14576861898646
+        }
+      },
+      "quarter": {
+        "grossAnnual": 12.069,
+        "turnYear": 1.871,
+        "costPct": 2.126,
+        "capacity": {
+          "aum": 100000000.0,
+          "median": 0.05206345160275253,
+          "p95": 0.9895890491583339,
+          "max": 12.85148820233383
+        }
+      },
+      "buffer": {
+        "grossAnnual": 15.534,
+        "turnYear": 2.341,
+        "costPct": 2.708,
+        "capacity": {
+          "aum": 100000000.0,
+          "median": 0.049569789961871245,
+          "p95": 0.9451502823307756,
+          "max": 72.90324298338506
+        }
+      }
+    },
+    "archived": {
+      "snapshot": "6d7f3722fe4447ef+a3abd15d32046e46",
+      "start": "2005-06-30",
+      "cagr": 0.11538909241118378,
+      "dd": -0.6892819495396549
+    },
+    "normal": {
+      "2005": {
+        "base": {
+          "ann": 11.735621,
+          "dd": -68.923615,
+          "base": false,
+          "hold": true
+        },
+        "hold": {
+          "ann": 6.054656,
+          "dd": -74.709026,
+          "base": false,
+          "hold": false
+        },
+        "wider": {
+          "ann": 10.282131,
+          "dd": -70.407221,
+          "base": false,
+          "hold": true
+        },
+        "quarter": {
+          "ann": 9.704211,
+          "dd": -71.53863,
+          "base": false,
+          "hold": true
+        },
+        "buffer": {
+          "ann": 12.44168,
+          "dd": -69.353579,
+          "base": true,
+          "hold": true
+        }
+      },
+      "2015": {
+        "base": {
+          "ann": 3.345016,
+          "dd": -42.626321,
+          "base": false,
+          "hold": true
+        },
+        "hold": {
+          "ann": -0.543037,
+          "dd": -45.216149,
+          "base": false,
+          "hold": false
+        },
+        "wider": {
+          "ann": 4.048295,
+          "dd": -41.145405,
+          "base": true,
+          "hold": true
+        },
+        "quarter": {
+          "ann": 2.390843,
+          "dd": -45.192666,
+          "base": false,
+          "hold": true
+        },
+        "buffer": {
+          "ann": 5.106622,
+          "dd": -44.753915,
+          "base": false,
+          "hold": true
+        }
+      },
+      "early": {
+        "base": {
+          "ann": 19.683524,
+          "dd": -68.923615,
+          "base": false,
+          "hold": true
+        },
+        "hold": {
+          "ann": 12.22361,
+          "dd": -74.709026,
+          "base": false,
+          "hold": false
+        },
+        "wider": {
+          "ann": 16.077893,
+          "dd": -70.407221,
+          "base": false,
+          "hold": true
+        },
+        "quarter": {
+          "ann": 16.572967,
+          "dd": -71.53863,
+          "base": false,
+          "hold": true
+        },
+        "buffer": {
+          "ann": 19.320912,
+          "dd": -69.353579,
+          "base": false,
+          "hold": true
+        }
+      },
+      "worstExcess": {
+        "base": 0.0,
+        "hold": -13.528,
+        "wider": -8.724,
+        "quarter": -10.717,
+        "buffer": -2.851
+      },
+      "rolling": {
+        "n": 189,
+        "base": {
+          "base": 0,
+          "hold": 184
+        },
+        "hold": {
+          "base": 1,
+          "hold": 0
+        },
+        "wider": {
+          "base": 51,
+          "hold": 186
+        },
+        "quarter": {
+          "base": 90,
+          "hold": 143
+        },
+        "buffer": {
+          "base": 120,
+          "hold": 181
+        }
+      }
+    },
+    "stress": {
+      "2005": {
+        "base": {
+          "ann": 7.644381,
+          "dd": -70.139373,
+          "base": false,
+          "hold": true
+        },
+        "hold": {
+          "ann": 3.960854,
+          "dd": -75.395159,
+          "base": false,
+          "hold": false
+        },
+        "wider": {
+          "ann": 6.556834,
+          "dd": -71.535648,
+          "base": false,
+          "hold": true
+        },
+        "quarter": {
+          "ann": 7.374583,
+          "dd": -72.133273,
+          "base": false,
+          "hold": true
+        },
+        "buffer": {
+          "ann": 9.421456,
+          "dd": -70.273738,
+          "base": true,
+          "hold": true
+        }
+      },
+      "2015": {
+        "base": {
+          "ann": 0.175214,
+          "dd": -45.207089,
+          "base": false,
+          "hold": true
+        },
+        "hold": {
+          "ann": -2.2183,
+          "dd": -48.311766,
+          "base": false,
+          "hold": false
+        },
+        "wider": {
+          "ann": 1.150881,
+          "dd": -43.34712,
+          "base": true,
+          "hold": true
+        },
+        "quarter": {
+          "ann": 0.524378,
+          "dd": -46.687521,
+          "base": false,
+          "hold": true
+        },
+        "buffer": {
+          "ann": 2.925814,
+          "dd": -46.287369,
+          "base": true,
+          "hold": true
+        }
+      },
+      "early": {
+        "base": {
+          "ann": 14.678734,
+          "dd": -70.139373,
+          "base": false,
+          "hold": true
+        },
+        "hold": {
+          "ann": 9.722472,
+          "dd": -75.395159,
+          "base": false,
+          "hold": false
+        },
+        "wider": {
+          "ann": 11.554082,
+          "dd": -71.535648,
+          "base": false,
+          "hold": true
+        },
+        "quarter": {
+          "ann": 13.789834,
+          "dd": -72.133273,
+          "base": false,
+          "hold": true
+        },
+        "buffer": {
+          "ann": 15.47773,
+          "dd": -70.273738,
+          "base": true,
+          "hold": true
+        }
+      },
+      "worstExcess": {
+        "base": 0.0,
+        "hold": -11.541,
+        "wider": -7.861,
+        "quarter": -7.244,
+        "buffer": -1.488
+      },
+      "rolling": {
+        "n": 189,
+        "base": {
+          "base": 0,
+          "hold": 175
+        },
+        "hold": {
+          "base": 13,
+          "hold": 0
+        },
+        "wider": {
+          "base": 69,
+          "hold": 178
+        },
+        "quarter": {
+          "base": 100,
+          "hold": 142
+        },
+        "buffer": {
+          "base": 148,
+          "hold": 174
+        }
+      }
+    },
+    "passes": {
+      "wider": 2,
+      "quarter": 0,
+      "buffer": 3
+    }
+  }
+}

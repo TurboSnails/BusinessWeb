@@ -65,7 +65,7 @@ for (const d of CAL) {
 const lvNotInCal = [...lvRaw.keys()].filter((d) => d >= '2008-01-02' && !PX.has(d))
 
 // ---------- ① 全历史回放 ----------
-const ctx = prepare({ calendar: CAL, h00300: TR, px300: PX, px922: DIV, erpRows: ERP_ROWS })
+const ctx = prepare({ calendar: CAL, h00300: TR, px300: PX, px922: DIV, erpRows: ERP_ROWS, frozen: true })
 const diff = (a, b) => a.reduce((n, x, i) => n + (Number(x) !== Number(b[i]) ? 1 : 0), 0)
 const full = {
   T: diff(ctx.position, ref.T), bull: diff(ctx.bull, ref.bull), gold: diff(ctx.gold, ref.gold), dead: diff(ctx.dead, ref.dead),
@@ -77,7 +77,7 @@ function windowed(startIdx) {
   const closes = ctx.closes.slice(startIdx)
   const { gold, dead } = macdCross(closes)
   const bull = bullFlags(CAL.slice(startIdx).map((d) => PX.get(d)), CAL.slice(startIdx).map((d) => DIV.get(d)))
-  return runShadow(gold, dead, bull, WARMUP)
+  return runShadow(gold, dead, bull, WARMUP, { frozen: true })
 }
 const agreeFrom = (startIdx, w) => { // 从哪一天起与全历史回放持续一致到数据末（持仓与挂起指令都一致）
   let k = CAL.length - 1
@@ -120,7 +120,7 @@ days.forEach((r, j) => {
 })
 const navCheck = {}
 for (const [key, refKey] of [['LVF2', 'navLVF2'], ['LVMIX50', 'navLVMIX50']]) {
-  const nav = ledger(days, spans, WEIGHTS[key])
+  const nav = ledger(days, spans, WEIGHTS[key], { frozen: true })
   // 前推口径基点净值 = 1（建仓成本记入第一个收益日）；lv_fuse.py 的 nav[FIRST] 已扣建仓成本，之后两者逐日相同
   const w0 = WEIGHTS[key](days[0])
   const base = 1 - 0.001 * (Math.abs(w0[0]) + Math.abs(w0[1]))

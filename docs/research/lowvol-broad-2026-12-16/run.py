@@ -1,6 +1,6 @@
 """L-152 红利低波＋四宽基择时优化空间。从仓库根目录运行：
 research-py/.venv/bin/python -I docs/research/lowvol-broad-2026-12-16/run.py
-只输出汇总到 results.json，不写原始行情。方案见 SPEC.md。"""
+只输出汇总到 corrected.json，不写原始行情。方案见 SPEC.md。"""
 import gzip
 import hashlib
 import json
@@ -14,6 +14,7 @@ sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 R = HERE.parent
 sys.path.insert(0, str(R / 'execution-audit-cn-2026-11-30'))
+from etf_prices import prices
 import run as E  # L-108：512890 复权价、MACD 金叉死叉、比值牛熊
 
 SPEC = hashlib.sha256((HERE / 'SPEC.md').read_bytes()).hexdigest()
@@ -34,21 +35,6 @@ VARIANTS = {
     'idleLv': dict(w=.5, rebal=None, idle='lv'),
 }
 REFS = ('hold', 'timing', 'lv', 'lvHold')
-
-
-def prices(raw, code):
-    # 与 L-151 相同：L-088 现金分红以两套价格的差值还原，拆分日使用复权比值。
-    a, b = raw[code + '_fqt0'], raw[code + '_fqt1']
-    dates = [r[0] for r in a]
-    assert dates == [r[0] for r in b]
-    o, c = np.array([r[1:] for r in a]).T
-    ao, ac = np.array([r[1:] for r in b]).T
-    div = -np.diff(c - ac)
-    div = np.where((div > .0015) & (code in ('510300', '510880', '159915')), div, 0)
-    split = abs(c[1:] / c[:-1] - 1) > .25
-    close = np.r_[1, np.cumprod(np.where(split, ac[1:] / ac[:-1], (c[1:] + div) / c[:-1]))]
-    op = np.r_[o[0] / c[0], close[:-1] * np.where(split, ao[1:] / ac[:-1], (o[1:] + div) / c[:-1])]
-    return dates, op, close
 
 
 source = R / 'trend-offense-cn-2026-11-30/inputs-etf.json.gz'
@@ -164,12 +150,12 @@ def series(start, end, cost):
 
 def judge(x, y):
     dr, dd = x[0] - y[0], abs(x[1]) - abs(y[1])
-    return dict(dR=round(dr, 3), dD=round(dd, 3), passed=bool(dr > dd and dr >= -1))
+    return dict(dR=round(dr, 6), dD=round(dd, 6), passed=bool(dr > dd and dr >= -1))
 
 
 def table(navs, refs):
     st = {k: stats(s) for k, s in navs.items()}
-    return {k: dict(ann=round(v[0], 3), dd=round(v[1], 3),
+    return {k: dict(ann=round(v[0], 6), dd=round(v[1], 6),
                     vs={r: judge(v, st[r]) for r in refs if r != k}) for k, v in st.items()}, st
 
 
@@ -186,7 +172,9 @@ def reproduce():
     mix = pd.DataFrame({'t': t, 'lv': LV}).ffill().loc['2020-01':]
     mix = mix / mix.iloc[0]
     ann, dd = stats(((mix.lv + mix.t) / 2).loc['2020-01-01':])
-    assert abs(ann - 9.95) < .01 and abs(dd + 12.42) < .01, (ann, dd)
+    prior = json.loads((R / 'strategy-optimization-2026-12-16/corrected.json').read_text())
+    check = next(c['rows']['lvTiming'] for c in prior['cases'] if c['group']=='lowvol' and c['start'].startswith('2020') and not c['stress'])
+    np.testing.assert_allclose([ann, dd], [check['ann'], check['dd']], atol=.00051)
     return dict(ann=round(ann, 3), dd=round(dd, 3), note='L-151 口径（子账户 2018 年起等分）')
 
 
@@ -284,7 +272,7 @@ def main():
     out['screen'] = screen
     out['qualified'] = [k for k, v in screen.items() if k != 'yearCash' and v['qualified']]
     assert out['qualified'] == ['yearly', 'cash15'], '组合仅适用于这两项单项合格时'
-    (HERE / 'results.json').write_text(json.dumps(out, indent=2, ensure_ascii=False, allow_nan=False) + '\n')
+    (HERE / 'corrected.json').write_text(json.dumps(out, indent=2, ensure_ascii=False, allow_nan=False) + '\n')
     print(json.dumps(dict(reproduce=out['reproduce'], screen=screen, diagnostics=out['diagnostics'],
                           current=out['current']), ensure_ascii=False, indent=1))
 

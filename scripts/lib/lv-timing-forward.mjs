@@ -3,6 +3,7 @@
 //   影子择时 T：000300 ÷ 000922 日收盘比值 > 其 20 日算术平均为「牛」；H00300 日收盘 MACD(12, 26, 9)（EMA 初值首个收盘、DEA 初值 0），
 //     前日 DIF ≤ DEA 且当日 DIF > DEA 为金叉，前日 DIF ≥ DEA 且当日 DIF < DEA 为死叉；前 120 根只算指标不发信号。
 //     空仓时「牛 + 金叉」→ 下一交易日收盘买入（执行时不复查牛熊）；持仓遇死叉当日收盘卖出，买入当天就死叉则下一交易日收盘卖出。
+//   以上为冻结 L-110。L-154 execution 独立重放，买卖都等次日收盘，按漂移后仓位差收费。
 //   股债息差 z：equity-bond-spread.json 的 ERP 按行算，最近 750 行均值与总体标准差（至少 375 行），与页面 buildChannel 同口径；
 //     t 日用日期 ≤ t 的最新一行。
 //   仓位（t 日收盘目标）：红利低波腿 wLV = b_t，沪深 300 腿 wHS = (1 − b_t) × T_t，其余现金；
@@ -81,10 +82,10 @@ export function bullFlags(px, div) {
 }
 
 /**
- * 影子择时状态机，与 _base.run_timing(style=True) 逐步相同。
+ * 默认次日成交。仅冻结 L-110 使用原始同日卖出规则。
  * 返回逐日收盘后的持仓 position（0/1）与挂起指令 pending（'buy' | 'sell' | null，下一交易日收盘执行）。
  */
-export function runShadow(gold, dead, bull, warmup = WARMUP) {
+export function runShadow(gold, dead, bull, warmup = WARMUP, { frozen = false } = {}) {
   const n = gold.length
   const position = new Array(n).fill(0)
   const pending = new Array(n).fill(null)
@@ -95,7 +96,7 @@ export function runShadow(gold, dead, bull, warmup = WARMUP) {
     if (i >= warmup) {
       if (!held && gold[i] && bull[i]) pend = 'buy'
       else if (held && dead[i]) {
-        if (buyIdx === i) pend = 'sell'
+        if (!frozen || buyIdx === i) pend = 'sell'
         else held = false
       }
     }
@@ -105,7 +106,7 @@ export function runShadow(gold, dead, bull, warmup = WARMUP) {
   return { position, pending }
 }
 
-/** 一行记录收盘后的挂起指令（前推区间都在预热期之后）：空仓且牛 + 金叉 → 买；持仓且死叉（只可能是当天买入）→ 卖 */
+/** 一行记录收盘后的挂起指令（前推区间都在预热期之后）：空仓且牛 + 金叉 → 买；持仓且死叉→ 卖 */
 export function pendingOf(row) {
   if (!col(row, 'shadow') && col(row, 'gold') && col(row, 'bull')) return 'buy'
   if (col(row, 'shadow') && col(row, 'dead')) return 'sell'
@@ -166,7 +167,7 @@ export function tradingGap(cal, from, to) {
  * 回放上下文：calendar 为升序交易日（000300 日期），h00300 / px300 / px922 为 Map(date → close)；
  * overrides：已记录日的 H00300 收盘（冻结值优先于官网重取值）。日历上任何一天缺数据就抛错。
  */
-export function prepare({ calendar, h00300, px300, px922, erpRows, overrides = new Map(), warmup = WARMUP }) {
+export function prepare({ calendar, h00300, px300, px922, erpRows, overrides = new Map(), warmup = WARMUP, frozen = false }) {
   const cal = [...calendar]
   const closes = [], px = [], div = []
   for (const d of cal) {
@@ -176,7 +177,7 @@ export function prepare({ calendar, h00300, px300, px922, erpRows, overrides = n
   }
   const { gold, dead } = macdCross(closes)
   const bull = bullFlags(px, div)
-  const { position, pending } = runShadow(gold, dead, bull, warmup)
+  const { position, pending } = runShadow(gold, dead, bull, warmup, { frozen })
   return { cal, pos: new Map(cal.map((d, i) => [d, i])), closes, gold, dead, bull, position, pending, erp: erpIndex(erpRows) }
 }
 
@@ -230,7 +231,7 @@ export function spansOf(days, missing) {
  * 逐行净值，基点 = 1。基点收盘建仓的成本记入第一个收益日；两行之间隔 k 个交易日（有漏记）时，
  * 仓位沿用前一行，收益按两端收盘算，年费与现金按 k 天计。weightsOf(row) → [wLV, wHS]。
  */
-export function ledger(days, spans, weightsOf, { cost = COST } = {}) {
+export function ledger(days, spans, weightsOf, { cost = COST, frozen = false } = {}) {
   if (!days.length) return []
   const w = days.map(weightsOf)
   let v = 1 - cost * (Math.abs(w[0][0]) + Math.abs(w[0][1]))
@@ -239,8 +240,11 @@ export function ledger(days, spans, weightsOf, { cost = COST } = {}) {
     const [a, h] = w[j - 1], [a2, h2] = w[j], k = spans[j]
     const rl = col(days[j], 'h20269') / col(days[j - 1], 'h20269') - 1
     const rh = col(days[j], 'h00300') / col(days[j - 1], 'h00300') - 1
-    v = v * (1 + a * (rl - k * FEE) + h * (rh - k * FEE) + (1 - a - h) * k * CASH)
-    v *= 1 - (Math.abs(a2 - a) + Math.abs(h2 - h)) * cost
+    const gross = 1 + a * (rl - k * FEE) + h * (rh - k * FEE) + (1 - a - h) * k * CASH
+    const actualLv = frozen ? a : a * (1 + rl - k * FEE) / gross
+    const actualHs = frozen ? h : h * (1 + rh - k * FEE) / gross
+    v *= gross
+    v *= 1 - (Math.abs(a2 - actualLv) + Math.abs(h2 - actualHs)) * cost
     nav.push(v)
   }
   return nav
@@ -289,12 +293,12 @@ export function fullMonths(from, through) {
 const r8 = (x) => round(x, 8)
 
 /** 由 days + missing 推出 nav、summary、state */
-export function derive({ days, missing, since = SINCE }) {
+export function derive({ days, missing, since = SINCE, frozen = false }) {
   const rows = [...days].sort((a, b) => a[0].localeCompare(b[0]))
   if (!rows.length) return { nav: { dates: [], ...Object.fromEntries(STRATEGIES.map((k) => [k, []])) }, summary: null, state: null }
   const spans = spansOf(rows, missing)
   const dates = rows.map((r) => r[0])
-  const navs = Object.fromEntries(STRATEGIES.map((k) => [k, ledger(rows, spans, WEIGHTS[k])]))
+  const navs = Object.fromEntries(STRATEGIES.map((k) => [k, ledger(rows, spans, WEIGHTS[k], { frozen })]))
   const nav = { dates, ...Object.fromEntries(STRATEGIES.map((k) => [k, navs[k].map(r8)])) }
 
   let summary = null
@@ -380,7 +384,7 @@ export function buildRecord({ previous, calendar, h00300, h20269, px300, px922, 
   while (n < cal.length && (overrides.has(cal[n]) || h00300.has(cal[n])) && px300.has(cal[n]) && px922.has(cal[n])) n += 1
   const replay = cal.slice(0, n)
   if (replay.length < MIN_REPLAY_BARS) throw new Error(`回放只有 ${replay.length} 个交易日（至少 ${MIN_REPLAY_BARS}）`)
-  const ctx = prepare({ calendar: replay, h00300, px300, px922, erpRows, overrides })
+  const ctx = prepare({ calendar: replay, h00300, px300, px922, erpRows, overrides, frozen: true })
 
   // 已记录行复算核对（牛熊、金叉、死叉、T 由收盘确定，可复算）
   for (const r of days) {
@@ -416,7 +420,20 @@ export function buildRecord({ previous, calendar, h00300, h20269, px300, px922, 
   days.sort((a, b) => a[0].localeCompare(b[0]))
   missing.sort()
 
-  const record = { ...emptyRecord(generatedAt), days, missing, ...derive({ days, missing }) }
+  // 冻结行与判定仍按 L-110。并行模拟只更新派生数据，不补造漏记日。
+  const record = { ...emptyRecord(generatedAt), days, missing, ...derive({ days, missing, frozen: true }) }
+  if (!conflicts.length && days.length && days.every(row => ctx.pos.has(row[0]))) {
+    const { position } = runShadow(ctx.gold, ctx.dead, ctx.bull)
+    const adjusted = days.map(row => {
+      const copy = row.slice()
+      const shadow = position[ctx.pos.get(row[0])]
+      copy[COLUMNS.indexOf('shadow')] = shadow
+      copy[COLUMNS.indexOf('wHsF2')] = round((1 - col(row, 'wLvF2')) * shadow, 10)
+      copy[COLUMNS.indexOf('wHsMix')] = round((1 - col(row, 'wLvMix')) * shadow, 10)
+      return copy
+    })
+    record.execution = { study: 'L-154', ...derive({ days: adjusted, missing }) }
+  }
   return { record, added, newlyMissing, conflicts, deferred }
 }
 

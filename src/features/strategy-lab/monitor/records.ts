@@ -992,7 +992,7 @@ const lvTiming: MonitorRecord = {
   id: 'lv-timing-l110',
   name: '红利低波底仓 + 沪深 300 影子择时前推',
   ledger: 'L-110（规则来自 L-109 附录 3）',
-  verdict: { kind: 'pending', text: 'L-109 探索：2014 年起 LV-F2 年化 9.09%、最大回撤 −20.2%，持有沪深 300 6.62% / −46.1%；但 2014-01～2020-06 前半段年化低 2.8 个百分点，优势来自 2020 年下半年后的红利低波行情，写法在已见数据上多轮挑出。2026-12-01 起前推确认。不改仓位规则。' },
+  verdict: { kind: 'pending', text: 'L-154 次日成交复核：2014 年起 LV-F2 年化 9.18%、最大回撤 −22.56%，持有沪深 300 6.62% / −46.1%；但 2014-01～2020-06 前半段年化低 2.3 个百分点，优势来自 2020 年下半年后的红利低波行情，写法在已见数据上多轮挑出。2026-12-01 起仍按冻结的 L-110 规则前推。' },
   market: 'A 股',
   start: '2026-12-01 起，每个 A 股交易日一行（2026-11-30 收盘建仓）',
   cadence: '收盘后取中证官网 H00300 / H20269 / 000300 / 000922 收盘与站内股债息差；C1 红利低波底仓按息差 z 取 30 / 50 / 70%，C2 恒 50%，其余跟沪深 300「择时 + 只认金叉」影子；只追加',
@@ -1024,13 +1024,16 @@ const lvTiming: MonitorRecord = {
     const months = num(summary?.months) ?? 0
     const next = obj(state?.weightsNext)
     const nextF2 = obj(next?.LVF2)
+    const execution = obj(obj(d?.execution)?.summary)
+    const corrected = num(obj(obj(execution?.strategies)?.LVF2)?.total)
+    const comparison = corrected == null ? '' : `。L-154 次日成交模拟累计 ${signedPct(corrected, 2)}`
     const stateText = state
       ? `影子${num(state.shadow) ? '持有沪深 300' : '空仓'}，息差 z ${num(state.z)?.toFixed(2) ?? '—'}，C1 下一交易日红利低波 ${pct(num(nextF2?.lv))}、沪深 300 ${pct(num(nextF2?.hs))}（不含当天可能的死叉）`
       : ''
     return combine(checks, {
       accumulated: days.length ? `${days.length} 个交易日记账${missing.length ? `，漏记 ${missing.length} 天` : ''}` : '尚无记录',
       latest: summary
-        ? `${str(summary.from)} 至 ${str(summary.through)}：C1 ${signedPct(num(s1?.total), 2)}、C2 ${signedPct(num(s2?.total), 2)}、沪深 300 ${signedPct(num(h?.total), 2)}；回撤 ${pct(num(s1?.maxDrawdown), 1)} / ${pct(num(s2?.maxDrawdown), 1)} / ${pct(num(h?.maxDrawdown), 1)}。${stateText}`
+        ? `${str(summary.from)} 至 ${str(summary.through)}（冻结 L-110）：C1 ${signedPct(num(s1?.total), 2)}、C2 ${signedPct(num(s2?.total), 2)}、沪深 300 ${signedPct(num(h?.total), 2)}；回撤 ${pct(num(s1?.maxDrawdown), 1)} / ${pct(num(s2?.maxDrawdown), 1)} / ${pct(num(h?.maxDrawdown), 1)}。${stateText}${comparison}`
         : `尚无记录（${LV_START} 起每个交易日一行）${stateText ? `；建仓：${stateText}` : ''}`,
       gauges: [
         {

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import {
   BASE, CASH, COST, FEE, SINCE, bF2Of, buildRecord, bullFlags, col, derive, erpAt, erpIndex, frozenViolations, fullMonths, macdCross,
-  parseCsindex, pendingOf, prepare, runShadow, spansOf, tradingGap, zSeries,
+  ledger, parseCsindex, pendingOf, prepare, runShadow, spansOf, tradingGap, zSeries,
 } from './lib/lv-timing-forward.mjs'
 
 const close = (a, b, eps = 1e-12) => assert.ok(Math.abs(a - b) < eps, `${a} ≠ ${b}`)
@@ -45,7 +45,7 @@ test('bullFlags：比值 > 含当日的 20 日平均为牛，前 19 天为 false
   assert.ok(flat.every((x) => !x)) // 等于平均不算牛
 })
 
-test('runShadow：金叉 + 牛次日买，死叉当日卖，买入当天死叉次日卖，预热期不发信号', () => {
+test('冻结 L-110：金叉 + 牛次日买，死叉当日卖，买入当天死叉次日卖，预热期不发信号', () => {
   const n = 16
   const gold = Array(n).fill(false), dead = Array(n).fill(false), bull = Array(n).fill(true)
   gold[1] = true // 预热期（warmup = 2）内，忽略
@@ -55,7 +55,7 @@ test('runShadow：金叉 + 牛次日买，死叉当日卖，买入当天死叉�
   gold[9] = true; bull[9] = false // 熊市金叉，不买
   gold[10] = true // → 11 日买
   dead[11] = true // 买入当天死叉 → 12 日卖
-  const { position, pending } = runShadow(gold, dead, bull, 2)
+  const { position, pending } = runShadow(gold, dead, bull, 2, { frozen: true })
   assert.deepEqual(position, [0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0])
   assert.deepEqual(pending.map((p, i) => [i, p]).filter(([, p]) => p), [[3, 'buy'], [10, 'buy'], [11, 'sell']])
   // 记录行的 pendingOf 与状态机一致
@@ -133,10 +133,14 @@ test('buildRecord：起点之前只写基点行，净值从下一交易日起计
   assert.deepEqual(rec.nav.LVF2, [1])
   assert.equal(rec.summary, null)
   assert.equal(rec.state.asOf, BASE)
+  assert.equal(rec.execution.state.asOf, BASE)
+  assert.equal(rec.execution.study, 'L-154')
   // 基点的 b 由前一交易日的 z 决定；仓位与 T 对应
   const ctx = prepare({ calendar: CAL.filter((d) => d <= BASE), ...market(), erpRows: erpRows(BASE) })
   assert.equal(col(base, 'bF2'), bF2Of(erpAt(ctx.erp, '2026-11-27').z))
-  assert.equal(col(base, 'shadow'), ctx.position.at(-1))
+  assert.equal(rec.execution.state.shadow, ctx.position.at(-1))
+  const frozen = runShadow(ctx.gold, ctx.dead, ctx.bull, undefined, { frozen: true })
+  assert.equal(col(base, 'shadow'), frozen.position.at(-1))
   close(col(base, 'wHsF2'), (1 - col(base, 'bF2')) * col(base, 'shadow'))
   assert.equal(col(base, 'wLvMix'), 0.5)
   assert.equal(col(base, 'wHsMix'), 0.5 * col(base, 'shadow'))
@@ -297,4 +301,20 @@ test('parseCsindex：丢掉 startDate 补行、周末行与缺收盘，指数代
   assert.deepEqual([...parseCsindex(body, 'H20269', '2026-11-27')], [['2026-11-30', 25042.02]])
   assert.throws(() => parseCsindex(body, 'H00300', '2026-11-27'), /不符/)
   assert.throws(() => parseCsindex({ code: '500', data: null }, 'H00300', '2026-11-27'), /返回异常/)
+})
+
+test('L-154：死叉日保持仓位，次日才卖出，连续反向信号也不提前成交', () => {
+  const { position, pending } = runShadow([1, 0, 0, 1, 0, 0], [0, 0, 1, 0, 1, 0], Array(6).fill(true), 0)
+  assert.deepEqual(position, [0, 1, 1, 0, 1, 0])
+  assert.deepEqual(pending, ['buy', null, 'sell', 'buy', 'sell', null])
+})
+
+test('L-154：目标各半不变也要按实际漂移扣费，冻结 L-110 保持原结果', () => {
+  const rows = [['a', 100, 100], ['b', 90, 110]]
+  const gross = 1 - FEE
+  const fixed = (1 - COST) * gross
+  const half = () => [0.5, 0.5]
+  close(ledger(rows, [0, 1], half, { frozen: true })[1], fixed)
+  close(ledger(rows, [0, 1], half)[1], fixed * (1 - COST * 0.1 / gross))
+  close(ledger(rows, [0, 1], () => [0, 1])[1], (1 - COST) * (0.9 - FEE))
 })

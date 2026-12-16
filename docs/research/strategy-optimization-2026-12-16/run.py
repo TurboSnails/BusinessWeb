@@ -13,6 +13,7 @@ sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 R = HERE.parent
 sys.path.insert(0, str(R / 'execution-audit-cn-2026-11-30'))
+from etf_prices import prices
 import run as E  # L-108
 sys.path.insert(0, str(R / 'strategy-optimize-r2-2026-11-30'))
 import r2common as C
@@ -124,21 +125,6 @@ def bonds():
         for k, seq in [('original', E.SELS), ('buffer', buffer)]}
 
 
-def prices(raw, code):
-    # L-088 现金分红以两套价格的差值变动还原，拆分日使用复权比值。
-    a, b = raw[code + '_fqt0'], raw[code + '_fqt1']
-    dates = [r[0] for r in a]
-    assert dates == [r[0] for r in b]
-    o, c = np.array([r[1:] for r in a]).T
-    ao, ac = np.array([r[1:] for r in b]).T
-    div = -np.diff(c - ac)
-    div = np.where((div > .0015) & (code in ('510300', '510880', '159915')), div, 0)
-    split = abs(c[1:] / c[:-1] - 1) > .25
-    close = np.r_[1, np.cumprod(np.where(split, ac[1:] / ac[:-1], (c[1:] + div) / c[:-1]))]
-    op = np.r_[o[0] / c[0], close[:-1] * np.where(split, ao[1:] / ac[:-1], (o[1:] + div) / c[:-1])]
-    return dates, op, close
-
-
 def funds():
     source = R / 'trend-offense-cn-2026-11-30/inputs-etf.json.gz'
     raw = json.loads(gzip.decompress(source.read_bytes()))
@@ -204,4 +190,4 @@ if __name__ == '__main__':
                  if c['group'] == group and not c['start'].startswith('2025')]
         out['screen'][group] = dict(key=key, refs=refs, cases=len(tests),
                                     passes=sum(all(t[r]['passed'] for r in refs) for t in tests))
-    (HERE / 'results.json').write_text(json.dumps(out, indent=2, allow_nan=False) + '\n')
+    (HERE / 'corrected.json').write_text(json.dumps(out, indent=2, allow_nan=False) + '\n')

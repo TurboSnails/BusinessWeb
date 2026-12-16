@@ -2,6 +2,7 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 import { TableWrap } from '../../components/ui'
 import { fmtPct } from './LabTable'
+import audit from '../../../docs/research/three-strategies-2026-12-16/results.json'
 import data from './data/dividend-spread-variants.json'
 
 type Pair = { annual: number; mdd: number }
@@ -49,16 +50,36 @@ const LV_HOLD = '一直持有沪深300'
 const LV_ROWS: [string, string][] = [
   [LV_HOLD, '一直持有沪深 300'],
   ['一直持有红利低波', '一直持有红利低波'],
-  ['原 F2（底仓沪深300）', '原 F2（底仓沪深 300）'],
+  ['legacy', 'LV-F2 原记录（当日卖出）'],
   ['LV-MIX50：50% 红利低波 + 50% 影子做沪深300', 'LV-MIX50：50% 红利低波 + 50% 影子做沪深 300'],
   ['LV-F2：红利低波 30/50/70% + 其余影子', 'LV-F2：红利低波底仓按息差 30 / 50 / 70%'],
   ['对照 50% 红利低波 + 50% 现金', '对照：50% 红利低波 + 50% 现金'],
 ]
 const LV_COLS: [string, string][] = [['2014 起', '2014 起'], ['2020 起', '2020 起'], ['2023 起', '2023 起'], ['前半 2014-01～2020-06', '前半 2014-01～2020-06'], ['后半 2020-07 起', '后半 2020-07 起']]
 
+function lvGrid(key: 'base' | 'hold' | 'lv' | 'fixed' | 'cashHalf' | 'legacy'): Record<string, Pair> {
+  const a = audit.lv.normal
+  const windows = {
+    '2014 起': a['2013-12-31'],
+    '2020 起': a['2019-12-31'],
+    '2023 起': a['2022-12-30'],
+    '前半 2014-01～2020-06': a.early,
+    '后半 2020-07 起': a.late,
+  }
+  return Object.fromEntries(Object.entries(windows).map(([title, rows]) =>
+    [title, { annual: rows[key].ann / 100, mdd: rows[key].dd / 100 }]))
+}
+
 export default function DividendSpreadVariantsStudy(): JSX.Element {
   const ds = data.ds as Grid
-  const lv = data.lv as Grid
+  const lv: Grid = {
+    [LV_HOLD]: lvGrid('hold'),
+    '一直持有红利低波': lvGrid('lv'),
+    legacy: lvGrid('legacy'),
+    'LV-MIX50：50% 红利低波 + 50% 影子做沪深300': lvGrid('fixed'),
+    'LV-F2：红利低波 30/50/70% + 其余影子': lvGrid('base'),
+    '对照 50% 红利低波 + 50% 现金': lvGrid('cashHalf'),
+  }
   const lvF2 = lv['LV-F2：红利低波 30/50/70% + 其余影子']
   const hold = lv[LV_HOLD]
   const replay = data.replay as Record<string, Record<string, number> | number>
@@ -73,7 +94,7 @@ export default function DividendSpreadVariantsStudy(): JSX.Element {
       <div className="ss-cover lab-answer">
         <p className="ss-cover__summary" data-testid="lab-dividend-spread-variants-scope">全部在已经看过的数据上挑选得出，只是探索，不是样本外确认，不能据此采用。</p>
         <p className="ss-p" data-testid="lab-dividend-spread-variants-answer">
-          用股息差或站内股债息差决定底仓、其余交给「择时 + 只认金叉」影子账户，2011 年以后都<strong>打不过不看息差的 MIX50</strong>（一直 50% 底仓 + 50% 影子择时）：息差这一层没有稳定增量。把底仓从沪深 300 换成红利低波后，LV-F2 在 2014 年起年化 {fmtPct(lvF2['2014 起'].annual, 2)}、最大回撤 {fmtPct(lvF2['2014 起'].mdd)}，一直持有沪深 300 为 {fmtPct(hold['2014 起'].annual, 2)} / {fmtPct(hold['2014 起'].mdd)}；但前半段（2014-01～2020-06）年化反而低 {fmtPct(hold['前半 2014-01～2020-06'].annual - lvF2['前半 2014-01～2020-06'].annual, 1)}，优势来自 2020 年下半年以后红利低波的行情。<strong>2026-12-01 起作为 L-110 前推，满 36 个月判定。</strong>
+          用股息差或站内股债息差决定底仓、其余交给「择时 + 只认金叉」影子账户，2011 年以后都<strong>打不过不看息差的 MIX50</strong>（一直 50% 底仓 + 50% 影子择时）：息差这一层没有稳定增量。把底仓从沪深 300 换成红利低波后，LV-F2 在 2014 年起年化 {fmtPct(lvF2['2014 起'].annual, 2)}、最大回撤 {fmtPct(lvF2['2014 起'].mdd, 2)}，一直持有沪深 300 为 {fmtPct(hold['2014 起'].annual, 2)} / {fmtPct(hold['2014 起'].mdd)}；但前半段（2014-01～2020-06）年化反而低 {fmtPct(hold['前半 2014-01～2020-06'].annual - lvF2['前半 2014-01～2020-06'].annual, 1)}，优势来自 2020 年下半年以后红利低波的行情。<strong>L-110 自 2026-12-01 起按原规则前推，满 36 个月判定。</strong>
         </p>
       </div>
 
@@ -94,7 +115,7 @@ export default function DividendSpreadVariantsStudy(): JSX.Element {
 
       <h3 className="ss-h3">三、底仓换成红利低波（H20269）</h3>
       <PairTable id="lab-dsv-lv" label="红利低波底仓写法" grid={lv} rows={LV_ROWS} cols={LV_COLS} />
-      <p className="ss-p">红利低波 2013-12 才发布，之前为回填，所以从 2014 年看。影子择时腿相对「50% 红利低波 + 50% 现金」多赚约 1.6 个百分点、回撤深约 3 个百分点。这本质上是押红利风格：L-053 已判红利低波「不稳定」，2014–2020 年上半年大盘成长强时它跑输。</p>
+      <p className="ss-p">红利低波 2013-12 才发布，之前为回填，所以从 2014 年看。L-154 复核中，除原记录外，买卖均在次日收盘执行，按调仓前实际仓位计费。LV-F2 相对「50% 红利低波 + 50% 现金」年化多 2.14 个百分点、回撤浅 0.15 个百分点。这本质上是押红利风格：L-053 已判红利低波「不稳定」，2014–2020 年上半年大盘成长强时它跑输。</p>
 
       <h3 className="ss-h3" id="lab-lv-timing-forward-title">四、L-110 前推（2026-12-01 起，逐日自动记录）</h3>
       <ol className="ss-list" data-testid="lab-dsv-forward">

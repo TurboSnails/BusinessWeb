@@ -1,7 +1,7 @@
 import React from 'react'
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import { expect, it } from 'vitest'
-import raw from '../../../docs/research/strategy-optimization-2026-12-16/results.json'
+import raw from '../../../docs/research/strategy-optimization-2026-12-16/corrected.json'
 import { LAB_STUDIES } from '../../pages/StrategyLab.data'
 import { STRATEGY_SUMMARY } from './data/strategy-summary'
 import OptimizationStudy, { optimizationCases } from './OptimizationStudy'
@@ -13,7 +13,7 @@ it('L-151 的主题和全部研究指向同一张卡，探索结果不算确认'
 
 it('逐项核对 24 个主场景和两个追加诊断，切换方向时回到主窗口', () => {
   render(<OptimizationStudy />)
-  expect(screen.getByTestId('lab-optimization').textContent).toContain('1.028')
+  expect(screen.getByTestId('lab-optimization').textContent).toContain('1.160')
   expect(within(screen.getByTestId('optimization-main')).getAllByRole('row')).toHaveLength(6)
   const buttons = within(screen.getByRole('group', { name: '选择优化方向' })).getAllByRole('button')
   const select = screen.getByRole('combobox') as HTMLSelectElement

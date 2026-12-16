@@ -3,7 +3,7 @@ import React from 'react'
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { expect, it, vi } from 'vitest'
-import raw from '../../../docs/research/lowvol-broad-2026-12-16/results.json'
+import raw from '../../../docs/research/lowvol-broad-2026-12-16/corrected.json'
 import LowvolBroadCard from './LowvolBroadCard'
 import { LB, LB_VARIANTS, LOWVOL_CANDIDATE, lbCase } from './data/lowvol-broad'
 import { findCandidate } from './data/objective-rescore'
@@ -17,7 +17,7 @@ const judge = (a: { ann: number; dd: number }, b: { ann: number; dd: number }): 
 }
 
 it('研究输出自洽：复现 L-151，筛选四条可从读数重算，年度再平衡与空仓计息合格', () => {
-  expect(LB.reproduce).toMatchObject({ ann: 9.949, dd: -12.42 })
+  expect(LB.reproduce).toMatchObject({ ann: 10.004, dd: -12.49 })
   const mains = LB.cases.filter(c => c.role === 'main')
   expect(mains.map(c => `${c.start.slice(0, 4)}@${c.cost}`).sort()).toEqual(['2020@0.001', '2020@0.002', '2023@0.001', '2023@0.002'])
   for (const k of [...LB_VARIANTS, 'yearCash']) {
@@ -29,8 +29,8 @@ it('研究输出自洽：复现 L-151，筛选四条可从读数重算，年度�
   expect(LB.qualified).toEqual(['yearly', 'cash15'])
   expect(LB.screen.yearCash.qualified).toBe(true)
   expect(raw.exStrong.calendarDays).toBe(1395)
-  expect(raw.exStrong.rows.base.ann).toBeCloseTo(10.24, 2)
-  expect(raw.current.lvWeight).toBeCloseTo(0.53313, 5)
+  expect(raw.exStrong.rows.base.ann).toBeCloseTo(10.34, 2)
+  expect(raw.current.lvWeight).toBeCloseTo(0.531137, 5)
   expect(raw.spec).toMatch(/^[0-9a-f]{64}$/)
 })
 
@@ -56,7 +56,7 @@ it('卡片展示主对照、筛选、当前持仓，按钮打开分档理由并�
   expect(within(screen.getByTestId('lab-lowvol-screen')).getAllByRole('row')).toHaveLength(LB_VARIANTS.length + 1)
   expect(screen.getByTestId('lab-lowvol-variant-cash15').textContent).not.toContain('✗')
   expect(screen.getByTestId('lab-lowvol-current').textContent).toContain(LB.current.asOf)
-  expect(screen.getByTestId('lab-lowvol-current').textContent).toContain('53.31%')
+  expect(screen.getByTestId('lab-lowvol-current').textContent).toContain('53.11%')
   expect(card.textContent).toContain('不含 2008')
   fireEvent.click(screen.getByTestId('lab-lowvol-open'))
   expect(onOpen).toHaveBeenCalledWith('l152')

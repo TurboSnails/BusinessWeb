@@ -1,6 +1,6 @@
 // L-152 红利低波＋四宽基择时深入研究（2026-12-16，探索）：数字全部读 results.json，不手抄。
 // 同时按新目标给出一条复算候选（L-152 base），供综合排名与总览分档使用；不计入 L-142 的 103 个候选。
-import raw from '../../../../docs/research/lowvol-broad-2026-12-16/results.json'
+import raw from '../../../../docs/research/lowvol-broad-2026-12-16/corrected.json'
 import type { ObjCandidate } from './objective-rescore'
 
 export interface LbCmp { dR: number; dD: number; passed: boolean }

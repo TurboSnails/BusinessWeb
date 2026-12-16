@@ -98,11 +98,11 @@ def build():
     out = {}
     audit = read('execution-audit-cn-2026-11-30/results.json')
     old = audit['rules']['A1b']['windows']['full']['S1']
-    cases = read('strategy-optimization-2026-12-16/results.json')['cases']
+    cases = read('strategy-optimization-2026-12-16/corrected.json')['cases']
     etf = next(c for c in cases if c['group'] == 'etf' and not c['stress'] and c['start'] == '2018-01-02')
     out['l004'] = row([etf['start'], etf['end']], '四宽基持有',
                       *(metrics(etf['rows'][k]['ann'], etf['rows'][k]['dd'], 1) for k in ['timing', 'hold']),
-                      'L-151 规则④', '510300、510500、512100、159915 初始等分，次日开盘成交，单边成本 0.1%。'
+                      'L-151 / L-154 规则④', '按分红、份额折算事件复权，含 510500 在 2022 年的分拆。510300、510500、512100、159915 初始等分，次日开盘成交，单边成本 0.1%。'
                       f"另据 L-108，2012 年 7 月起仅用 510300、收盘调仓时年化 {old['ann']:.2f}%，低于持有的 {old['ctrlAnn']:.2f}%。")
     panic = audit['rules']['A3']['windows']['full']['S1']
     out['l087'] = row(['2012-07-02', '2023-10-31'], '沪深300 ETF 510300',
@@ -110,14 +110,13 @@ def build():
                       'L-108 A3 S1', '采用 510300 的实际交易价格和成交成本模拟，与同期持有同一 ETF 比较。')
     path = R / 'dividend-spread-variants-2026-11-30'
     ds = read(path / 'results.json')
-    lv = read(path / 'lv-fuse-results.json')['windows']
-    for key, table, period, window, rule, hold, source, note in [
-        ('l110', lv, '2014 起', ['2014-01-02', ds['end']], 'LV-F2：红利低波 30/50/70% + 其余影子', '一直持有沪深300',
-         'L-110 / L-109 LV-F2', '从红利低波指数发布后开始，红利权重按股债息差在 30%、50%、70% 间调整。'),
-        ('spread', ds['strategies'], 'full', ds['windows']['full'], 'S0', 'HOLD',
-         'L-109 S0', '沿用 L-064 股息差原规则和全期窗口，不按回测收益挑选变体。')]:
-        a, b = table[rule][period], table[hold][period]
-        out[key] = row(window, '沪深300全收益', metrics(a['annual'], a['mdd']), metrics(b['annual'], b['mdd']), source, note)
+    lv = read('three-strategies-2026-12-16/results.json')['lv']['normal']['2013-12-31']
+    out['l110'] = row(['2014-01-02', ds['end']], '沪深300全收益',
+                      *(metrics(lv[k]['ann'], lv[k]['dd'], 1) for k in ['base', 'hold']),
+                      'L-154 LV-F2', '金叉买入与死叉卖出均在下一交易日收盘执行。按涨跌后实际仓位与目标仓位的差额计费。原 L-110 前推单独保留。')
+    out['spread'] = row(ds['windows']['full'], '沪深300全收益',
+                        *(metrics(ds['strategies'][k]['full']['annual'], ds['strategies'][k]['full']['mdd']) for k in ['S0', 'HOLD']),
+                        'L-109 S0', '沿用 L-064 股息差原规则和全期窗口，不按回测收益挑选变体。')
     style = read('style-rotation-2026-11-28/results.json')
     m = style['markets']['dxus']
     out['l042'] = row(style['windows']['dxus'], '发达市场（除美）', metrics(m['R2']['cagr'], m['R2']['maxDd']),

@@ -89,8 +89,8 @@ export default function LowvolBroadCard({ onOpen }: { onOpen(rankId: string): vo
       </details>
 
       <ul className="lab-overview__hint lab-lowvol__notes" data-testid="lab-lowvol-notes">
-        <li>同期对照中，同平均仓位（{Math.round(d.baseAvgExposure * 100)}%）的「512890 + 现金」为 {pct(d.lvCash.ann)} / {pct(d.lvCash.dd)}，组合多 {d.baseVsLvCash.dR.toFixed(2)} 个百分点；两条腿日收益相关 {d.corrLvTiming.toFixed(2)}。</li>
-        <li>2025 年起重新等分起步：{pair(recent.rows.base)}，规则④ {pair(recent.rows.timing)}，年化少 {Math.abs(recent.rows.base.vs.timing.dR).toFixed(1)} 个百分点，在护栏内（L-151 的 −1.028 来自沿用漂移后的权重）。</li>
+        <li>已按分红及份额折算事件复权。同期同平均仓位（{Math.round(d.baseAvgExposure * 100)}%）的「512890 + 现金」为 {pct(d.lvCash.ann)} / {pct(d.lvCash.dd)}，组合多 {d.baseVsLvCash.dR.toFixed(2)} 个百分点；两条腿日收益相关 {d.corrLvTiming.toFixed(2)}。</li>
+        <li>2025 年起重新等分起步：{pair(recent.rows.base)}，规则④ {pair(recent.rows.timing)}，年化少 {Math.abs(recent.rows.base.vs.timing.dR).toFixed(1)} 个百分点，在护栏内（L-151 的 −1.160 来自沿用漂移后的权重）。</li>
         <li>滚动 36 个月共 {LB_ROLLING.windows} 段：对规则④过线 {baseRoll.timing} 段，对单持 512890 只有 {baseRoll.lv} 段。窗口重叠，不是独立样本。</li>
         <li>每年恢复各半单独使用时，剔除强势期后年化仅多 {ex.yearly.vs.base.dR.toFixed(2)} 个百分点，回撤加深 {ex.yearly.vs.base.dD.toFixed(2)} 个百分点。不把空仓资金改持红利低波（收益高但回撤深 {s2020.rows.idleLv.vs.base.dD.toFixed(1)} 个百分点）。窗口不含 2008，红利低波指数长史最深约 −66%。</li>
         <li data-testid="lab-lowvol-current">{currentText()}</li>

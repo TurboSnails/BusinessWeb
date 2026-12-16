@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { TableWrap } from '../../components/ui'
-import raw from '../../../docs/research/strategy-optimization-2026-12-16/results.json'
+import raw from '../../../docs/research/strategy-optimization-2026-12-16/corrected.json'
 
 type Group = keyof typeof raw.screen
 type Row = { ann: number; dd: number; vs: Record<string, { dR: number; dD: number; passed: boolean }> }
@@ -12,7 +12,7 @@ const options: Record<Group, { title: string; base: string; stress: string; note
   lowvol: { title: '红利低波与宽基择时各半', base: 'timing', stress: '择时成本翻倍',
     note: '初始资金一半持有红利低波 ETF（512890），另一半按规则④择时。之后各自运行，权重随净值变化。用红利配被动宽基作对照，可以单独看择时的贡献。' },
   etf: { title: '四宽基只用一半资金择时', base: 'timing', stress: '择时成本翻倍',
-    note: '规则④将资金等分给 510300、510500、512100、159915，分别按牛市金叉买入、死叉卖出。改成一半资金一直持有后，四个场景均未同时过线。' },
+    note: '已核对 510500 的 2022 年分拆。规则④将资金等分给 510300、510500、512100、159915，分别按牛市金叉买入、死叉卖出。改成一半资金一直持有后，四个场景均未同时过线。' },
   macro: { title: '宏观仓位向七成靠拢', base: 'base', stress: '信号延迟一月',
     note: '将 v2.2 仓位与固定七成取平均。2020 年起有所改善，但拉长窗口后最大回撤加深。为让延迟场景有可用信号，两组都从 1973 年 3 月起算。' },
   bonds: { title: '转债双低减少换券', base: 'original', stress: '千万元及较高价差',
