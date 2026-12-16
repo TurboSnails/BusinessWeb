@@ -1,32 +1,34 @@
 {
-  "auditDate": "2026-12-01",
-  "normalizedAt": "2026-12-01T22:30:39.772761+00:00",
+  "auditDate": "2026-12-16",
+  "normalizedAt": "2026-12-16T22:31:02.273955+00:00",
   "mcpInfoSuccess": 0,
   "mcpInfoErrors": 0,
-  "quoteSymbols": 1878,
-  "companyRecordsCovered": 1555,
-  "companyRecordsRequested": 1555,
+  "quoteSymbols": 1897,
+  "companyRecordsCovered": 1577,
+  "companyRecordsRequested": 1577,
   "macroUpdatedFields": {
     "us": [
+      "curve",
       "hy",
+      "nfci",
       "vix",
-      "ccDelinq",
+      "debtService",
       "tenYear",
       "dxy",
       "gold",
       "silver",
-      "wti",
-      "kre"
+      "wti"
     ],
     "cn": [],
     "hk": [
-      "fed"
+      "hsiDd",
+      "hsi12m"
     ]
   },
   "futureUpdated": 625,
   "solidListingsUpdated": 68,
   "solidReviewFinancialAbstractsUpdated": 0,
-  "lynchPeUpdated": 1555,
+  "lynchPeUpdated": 1551,
   "unresolvedMcpSymbols": [],
   "rejected": [
     {

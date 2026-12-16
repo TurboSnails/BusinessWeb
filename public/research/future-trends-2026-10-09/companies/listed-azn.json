@@ -7,17 +7,17 @@
   "depth": "公司证据摘录＋情景草稿",
   "rating": "观察／等待估值证据",
   "headline": "2026H1 Core EPS 和 Core 经营利润同比增长约 11%；需对 Core 与 IFRS 逐项桥接。公司确认 2026-02-02 起在 NYSE 交易普通股，旧 Nasdaq ADS 上市终止。",
-  "price": 177.31,
-  "priceText": "USD 177.31",
-  "priceDate": "2026-12-15T16:09:26-05:00",
+  "price": 173.58,
+  "priceText": "USD 173.58",
+  "priceDate": "2026-12-16T16:04:26-05:00",
   "currency": "USD",
-  "ratio": 0.3651457385315459,
-  "up": 0.167446844509616,
-  "down": 0.45857537645930857,
+  "ratio": 0.430781129156999,
+  "up": 0.19253370203940534,
+  "down": 0.44694089180781205,
   "threshold": 133.0,
-  "breakEven": 0.7325225225225225,
+  "breakEven": 0.698918918918919,
   "winRate": "假设胜率 75%（原研究主观情景概率按新报价复算；非历史回测，模型未重新认证）",
-  "expected": 0.17308668433816488,
+  "expected": 0.19829473441640744,
   "valuationStatus": "正常化 EPS 情景草稿；第二独立方法缺失，未认证；行情刷新不等于重估，旧情景未重新认证",
   "primaryTrend": "创新药",
   "riskGroup": "全球药品专利与研发",
@@ -26,6 +26,11 @@
   "concern": "临床失败、药价、专利悬崖和中国合规；Core 盈利不能替代现金流，旧 ADR 换股口径可能令历史 PE 失真。",
   "certainty": "证据中等／估值低，非综合高确定性",
   "sources": [
+    {
+      "title": "本轮行情原始证据",
+      "url": "/research/data-refresh-2026-12-16/tencent-quotes.json",
+      "status": "行情 2026-12-16T16:04:26-05:00；核验 2026-12-16T22:30:55.169240+00:00；腾讯延迟行情，不代表财报或模型已重估"
+    },
     {
       "title": "本轮行情原始证据",
       "url": "/research/data-refresh-2026-12-15/tencent-quotes.json",
@@ -259,15 +264,15 @@
   "metrics": [
     [
       "本次价格",
-      "USD 177.31"
+      "USD 173.58"
     ],
     [
       "价格时间",
-      "2026-12-15T16:09:26-05:00"
+      "2026-12-16T16:04:26-05:00"
     ],
     [
       "行情核验时间",
-      "2026-12-15T22:30:55.710247+00:00；来源 research/data-refresh-2026-12-15/tencent-quotes.json；研究与模型仍为 2026-10-09"
+      "2026-12-16T22:30:55.169240+00:00；来源 research/data-refresh-2026-12-16/tencent-quotes.json；研究与模型仍为 2026-10-09"
     ],
     [
       "一手事实摘录",
@@ -442,8 +447,8 @@
     "旧资料只作审计轨迹，不沿用旧买入评级：观察：事实已复核；core EPS不能替代reported EPS；每美股单位比例另核；浏览器已核读公司网页，直接下载403不代表业务恶化。估值未认证",
     "旧程序化输入：public/research/future-trends-2026-10-09/input-pool.json；其中旧赔率与固定胜率已撤回。"
   ],
-  "priceCheckedAt": "2026-12-15T22:30:55.710247+00:00",
-  "priceSource": "research/data-refresh-2026-12-15/tencent-quotes.json",
+  "priceCheckedAt": "2026-12-16T22:30:55.169240+00:00",
+  "priceSource": "research/data-refresh-2026-12-16/tencent-quotes.json",
   "modelAsOf": "2026-10-09",
   "marketRefreshStatus": "行情已刷新；原研究模型未重估，不认证买入或胜率"
 }
