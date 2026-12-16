@@ -37,7 +37,7 @@ export interface StrategyEntry {
 export interface Lesson { text: string; evidence: string[] }
 export interface Idea { text: string; basis: string[] }
 
-export const SUMMARY_AS_OF = '2026-12-06'
+export const SUMMARY_AS_OF = '2026-12-16'
 
 export const VERDICT_LABEL: Record<Verdict, string> = {
   adopted: '已采用',
@@ -1353,6 +1353,19 @@ next: '综合策略不改。已移到「通过检验」页，2026-12 起建前�
     next: '不进综合策略；触发时加到 1.3 倍（L-120）也不行：全期回撤深 5.7 个百分点，1990 年代输给同平均倍数。只定前推口径：每日按复刻规则计算，满 8 次再看 21 日超额是否仍为正；美银自己的信号同样记录作对照。',
     link: lab('lab-bofa-css'),
     date: '2026-12-01',
+  },
+  {
+    id: 'L-151',
+    title: '第三阶段策略优化：四宽基择时、宏观仓位、双低换券、谷底回补、红利低波',
+    market: 'multi',
+    family: '仓位与杠杆',
+    verdict: 'audit',
+    verdictText: '探索性回测',
+    when: '—',
+    why: '红利低波与规则④初始各半，2020 年起年化 9.95%、最大回撤 −12.42%，规则④为 9.05% / −20.11%。四个主场景均过线，但 2025 年起年化少 1.028 个百分点。其余四组没有一组在所有主场景过线。',
+    next: '等待独立验证，不改仓位，不沿用 L-110 的前推记录。',
+    link: lab('lab-optimization'),
+    date: '2026-12-16',
   },
   {
     id: 'L-150',

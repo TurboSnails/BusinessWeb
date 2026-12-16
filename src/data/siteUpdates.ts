@@ -10,6 +10,13 @@ export interface SiteUpdate {
 // 使用中文描述结果和使用方式，不从 Git 提交、构建或日常数据刷新自动生成。
 export const SITE_UPDATES: readonly SiteUpdate[] = [
   {
+    id: 'lab-optimization-2026-12-16',
+    date: '2026-12-16',
+    title: '研究中新增第三阶段策略优化，五组改动可切换查看',
+    description: '红利低波与四宽基择时各半在四个主场景均过线，但 2025 年起年化落后规则④ 1.028 个百分点。新增 24 个主场景和 2 个追加场景，仅作探索，不改仓位。',
+    href: '/invest/strategy-lab?tab=vol#lab-optimization',
+  },
+  {
     id: 'cn-profit-cycle-2026-12-16',
     date: '2026-12-16',
     title: '中国市场页新增「盈利周期」，并回测「盈利下行就减仓」：不通过',

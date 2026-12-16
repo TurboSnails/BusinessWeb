@@ -1,6 +1,7 @@
 // 研究库 · 总览（2026-12-06）：按新标准把综合排名里的每一项放进四个篮子。
 // 档位读 strategy-ranking.ts，Δ 读数读 objective-rescore.json，不手抄数字。
 import React, { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { BASKET_INFO, BASKET_ORDER, BASKET_ENTRIES, BASKET_PLAIN, basketEntries, type BasketEntry } from './data/library-baskets'
 import { SLOT_LABEL, SLOT_ORDER, placeText, type Slot } from './data/strategy-ranking'
 import { OBJECTIVE, pp, worst2008Text } from './data/objective-rescore'
@@ -48,6 +49,12 @@ export default function LibraryOverview({ onOpen, onAll, onForward }: {
         <p className="lab-intro__p lab-intro__small">
           {OBJECTIVE.asOf} 复算中，对持有过线的 {n.pass} 个写法里，{comparisons.both} 个对第二对照也过线，{comparisons.holdOnly} 个不过线，{comparisons.unknown} 个缺数据。第二对照可能是原规则或固定仓位。分档不自动改变仓位。
         </p>
+      </section>
+
+      <section className="lab-overview" aria-label="最新策略研究">
+        <h2 className="lab-basket__title">第三阶段策略优化 · L-151</h2>
+        <p className="lab-overview__hint">红利低波与四宽基择时各半，在四个主场景均过线，但 2025 年起年化落后规则④ 1.028 个百分点。暂不改仓位。</p>
+        <Link className="lab-textbtn" to="?tab=vol#lab-optimization">查看五组改动和 26 个回测场景 →</Link>
       </section>
 
       <section className="lab-overview lab-picks" aria-labelledby="lab-picks-title" data-testid="lab-picks">
