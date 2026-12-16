@@ -238,9 +238,6 @@ a.book-row:hover {
 }
 
 /* 我的书 */
-.book-card__title { margin: 0; font-size: 1.3rem; line-height: 1.5; }
-.book-card__desc { margin: 0; color: var(--text-secondary); line-height: 1.8; }
-.book-card__cta { display: flex; align-items: center; gap: var(--space-2); margin-top: auto; color: var(--accent-ink); }
 .book-card__pdf .btn-primary svg,
 .book-card__pdf .btn-ghost svg { margin-right: 6px; }
 

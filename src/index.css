@@ -1,23 +1,22 @@
 :root {
-  /* 纸书茶室色板 */
-  --bg-primary: #FAF6EE;
-  --bg-card: #FFFDF8;
-  --text-primary: #3A3A34;
-  --text-secondary: #6B675C;
-  --accent: #5B7B65;
-  --accent-soft: rgba(91, 123, 101, 0.12);
-  --accent-warm: #C9794F;
-  --accent-warm-soft: rgba(201, 121, 79, 0.12);
-  --border-subtle: #E6DFD0;
+  /* 暖白底、深棕文字、松绿控件和暖橙强调色 */
+  --bg-primary: #FCFAF7;
+  --bg-card: #FFFFFF;
+  --text-primary: #352F2B;
+  --text-secondary: #706861;
+  --accent: #457462;
+  --accent-soft: rgba(69, 116, 98, 0.10);
+  --accent-warm: #DB713F;
+  --accent-warm-soft: rgba(219, 113, 63, 0.11);
+  --border-subtle: #EDE7E0;
   --up: #C4503F;
   --down: #3F9A62;
   /* 浅色底上的深色文字 */
-  --accent-ink: #3F5A49;
-  /* 正文链接：比 --accent 略深，奶油底上对比度 5.0（--accent 只有 4.36） */
-  --accent-text: #52715C;
+  --accent-ink: #315F4F;
+  --accent-text: #3D6D5A;
   --up-ink: #8E3426;
   --down-ink: #2A6B45;
-  --warm-ink: #8A4A28;
+  --warm-ink: #9C4D25;
 
   /* 先用系统自带的宋体（苹果「宋体-简」、安卓 / Linux 的 Noto Serif CJK、装了思源宋体的电脑），
      都没有时才下载网页字体 Noto Serif SC（主要是 Windows）；SimSun 放在网页字体之后，避免 Windows 用点阵宋体 */
@@ -28,10 +27,10 @@
   /* 印章朱砂红、赭石、墨灰；朱砂与 A 股「涨」的红分开，避免读成行情 */
   --seal: #B23A2B;
   --seal-ochre: #A86A2C;
-  --seal-ink: #6B675C;
+  --seal-ink: #706861;
   /* 山水册页：松墨色块、泥金序号 */
-  --pine: #2C4236;
-  --pine-ink: #F4EFE2;
+  --pine: #355D50;
+  --pine-ink: #FFFFFF;
   --gold: #E0B56A;
   /* 动效：短、往外收，尊重「减少动态效果」 */
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -52,20 +51,19 @@
   --system-green-light: rgba(63, 154, 98, 0.1);
   --system-teal: #6E9C94;
   --system-cyan: #7BA3A8;
-  --system-gray: #9A9588;
-  --system-gray2: #B5B0A3;
-  --system-gray3: #CFC9BB;
-  --system-gray4: #DDD6C6;
-  --system-gray5: #E6DFD0;
-  --system-gray6: #F1EBDD;
+  --system-gray: #968E86;
+  --system-gray2: #B5AEA6;
+  --system-gray3: #D7D1C9;
+  --system-gray4: #E3DED7;
+  --system-gray5: #EDE7E0;
+  --system-gray6: #F6F3EE;
 
   /* 老页面引用但此前从未定义的变量，统一指向新色板 */
   --border-primary: var(--border-subtle);
   --border-light: var(--border-subtle);
   --bg-secondary: var(--system-gray6);
-  /* 表头底 #F1EBDD 上对比度 4.54（原 #757065 为 4.15） */
-  --text-tertiary: #6E6A5F;
-  --shadow-subtle: none;
+  --text-tertiary: #756D65;
+  --shadow-subtle: 0 2px 5px rgb(91 64 37 / 4%);
   --font-family: var(--font-sans);
 
   --accent-color: var(--accent);
@@ -73,14 +71,16 @@
   --glass-border: var(--border-subtle);
   --glass-blur: none;
 
-  --shadow-sm: none;
-  --shadow-md: none;
+  --shadow-sm: 0 3px 14px rgb(91 64 37 / 5%);
+  --shadow-md: 0 8px 26px rgb(91 64 37 / 8%);
   --shadow-lg: 0 6px 18px rgba(58, 58, 52, 0.06);
   --shadow-glass: none;
 
   --radius-sm: 8px;
   --radius-md: 12px;
-  --radius-lg: 14px;
+  --radius-lg: 18px;
+  --header-height: 64px;
+  --header-offset: calc(var(--header-height) + var(--safe-top) + 1px);
   --radius-full: 9999px;
 
   --safe-top: env(safe-area-inset-top, 0px);
@@ -126,10 +126,10 @@ h4,
 h5,
 h6 {
   margin: 0 0 0.5em 0;
-  font-family: var(--font-serif);
-  font-weight: 600;
+  font-family: var(--font-sans);
+  font-weight: 650;
   color: var(--text-primary);
-  letter-spacing: 0.01em;
+  letter-spacing: -0.015em;
   line-height: 1.4;
 }
 
@@ -145,13 +145,14 @@ a {
 .container {
   display: block;
   padding: 24px 16px 40px;
-  max-width: 1100px;
+  max-width: var(--page-max);
   margin: 0 auto;
 }
 
 .card {
   background: var(--bg-card);
   padding: 24px;
+  box-shadow: var(--shadow-sm);
   border-radius: var(--radius-lg);
   margin-bottom: 16px;
   border: 1px solid var(--border-subtle);
@@ -181,7 +182,7 @@ button {
   color: #fff;
   border: none;
   padding: 10px 22px;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-md);
   font-weight: 500;
   font-size: 1rem;
   text-decoration: none;
@@ -198,7 +199,7 @@ button {
   justify-content: center;
   min-height: 44px;
   padding: 10px 22px;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-md);
   border: 1px solid var(--accent);
   color: var(--accent);
   background: transparent;
@@ -209,6 +210,10 @@ button {
 
 .btn-ghost:hover {
   background: var(--accent-soft);
+}
+
+@media (max-width: 767px) {
+  :root { --header-height: 56px; }
 }
 
 @media (min-width: 768px) {

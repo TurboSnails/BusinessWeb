@@ -1,26 +1,26 @@
-/* 【本站新增】Train 策略换成主站「纸书茶室」样式。朋友页面原样同步，这里只做覆盖，最后加载。
+/* 【本站新增】Train 策略换成主站「暖白与松绿」样式。朋友页面原样同步，这里只做覆盖，最后加载。
  * 颜色分两层：写死的十六进制由 theme/palette.mjs 在构建时替换；Tailwind 工具类引用的 --color-* 变量在这里覆盖。
  * 色值与主站 src/index.css :root 保持一致；改主站色板时同步改 palette.mjs 的 OUR_RAMPS 并重跑生成。 */
 
 :root {
-  --bg-primary: #FAF6EE;
-  --bg-card: #FFFDF8;
-  --bg-secondary: #F1EBDD;
-  --text-primary: #3A3A34;
-  --text-secondary: #6B675C;
-  --text-tertiary: #757065;
-  --accent: #5B7B65;
-  --accent-soft: rgba(91, 123, 101, 0.12);
-  --accent-ink: #3F5A49;
-  --accent-warm: #C9794F;
-  --border-subtle: #E6DFD0;
+  --bg-primary: #FCFAF7;
+  --bg-card: #FFFFFF;
+  --bg-secondary: #F6F3EE;
+  --text-primary: #352F2B;
+  --text-secondary: #706861;
+  --text-tertiary: #756D65;
+  --accent: #457462;
+  --accent-soft: rgba(69, 116, 98, 0.10);
+  --accent-ink: #315F4F;
+  --accent-warm: #DB713F;
+  --border-subtle: #EDE7E0;
   --up: #C4503F;
   --down: #3F9A62;
   --font-serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
   --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
   --radius-sm: 8px;
   --radius-md: 12px;
-  --radius-lg: 14px;
+  --radius-lg: 18px;
   --radius-full: 9999px;
 
   /* 朋友旧 scoped 样式用的变量名，指向主站色板 */
@@ -36,79 +36,79 @@
   --serif: var(--font-serif);
   --color-brand: var(--accent);
   --color-brand-fg: var(--accent-ink);
-  --shadow-sm: none;
-  --shadow-md: none;
+  --shadow-sm: 0 3px 14px rgb(91 64 37 / 5%);
+  --shadow-md: 0 8px 26px rgb(91 64 37 / 8%);
   --shadow-lg: 0 6px 18px rgba(58, 58, 52, 0.06);
 }
 
 /* Tailwind 色板变量 → 主站色阶（由 theme/palette.mjs 的 tailwindVarOverrides() 生成） */
 :root {
-  --color-white: #FFFDF8;
+  --color-white: #FFFFFF;
   --color-black: #22221E;
-  --color-slate-50: #FAF6EE;
-  --color-slate-100: #F1EBDD;
-  --color-slate-200: #E6DFD0;
-  --color-slate-300: #DDD6C6;
-  --color-slate-400: #9A9588;
-  --color-slate-500: #757065;
-  --color-slate-600: #6B675C;
-  --color-slate-700: #4E4B43;
-  --color-slate-800: #3A3A34;
-  --color-slate-900: #2E2E29;
+  --color-slate-50: #FCFAF7;
+  --color-slate-100: #F6F3EE;
+  --color-slate-200: #EDE7E0;
+  --color-slate-300: #E3DED7;
+  --color-slate-400: #968E86;
+  --color-slate-500: #756D65;
+  --color-slate-600: #706861;
+  --color-slate-700: #524A44;
+  --color-slate-800: #352F2B;
+  --color-slate-900: #2E2925;
   --color-slate-950: #22221E;
-  --color-gray-50: #FAF6EE;
-  --color-gray-100: #F1EBDD;
-  --color-gray-200: #E6DFD0;
-  --color-gray-300: #DDD6C6;
-  --color-gray-400: #9A9588;
-  --color-gray-500: #757065;
-  --color-gray-600: #6B675C;
-  --color-gray-700: #4E4B43;
-  --color-gray-800: #3A3A34;
-  --color-gray-900: #2E2E29;
+  --color-gray-50: #FCFAF7;
+  --color-gray-100: #F6F3EE;
+  --color-gray-200: #EDE7E0;
+  --color-gray-300: #E3DED7;
+  --color-gray-400: #968E86;
+  --color-gray-500: #756D65;
+  --color-gray-600: #706861;
+  --color-gray-700: #524A44;
+  --color-gray-800: #352F2B;
+  --color-gray-900: #2E2925;
   --color-gray-950: #22221E;
-  --color-sky-50: #EEF3EE;
-  --color-sky-100: #E3EBE4;
-  --color-sky-200: #CFDCD2;
-  --color-sky-300: #A9C0AF;
-  --color-sky-400: #7E9C86;
-  --color-sky-500: #6B8A74;
-  --color-sky-600: #5B7B65;
-  --color-sky-700: #4B6A55;
-  --color-sky-800: #3F5A49;
+  --color-sky-50: #EFF6F2;
+  --color-sky-100: #E2EEE8;
+  --color-sky-200: #CADDD4;
+  --color-sky-300: #A2BFB2;
+  --color-sky-400: #749C8C;
+  --color-sky-500: #598575;
+  --color-sky-600: #457462;
+  --color-sky-700: #3D6D5A;
+  --color-sky-800: #315F4F;
   --color-sky-900: #2F4537;
   --color-sky-950: #22322A;
-  --color-blue-50: #EEF3EE;
-  --color-blue-100: #E3EBE4;
-  --color-blue-200: #CFDCD2;
-  --color-blue-300: #A9C0AF;
-  --color-blue-400: #7E9C86;
-  --color-blue-500: #6B8A74;
-  --color-blue-600: #5B7B65;
-  --color-blue-700: #4B6A55;
-  --color-blue-800: #3F5A49;
+  --color-blue-50: #EFF6F2;
+  --color-blue-100: #E2EEE8;
+  --color-blue-200: #CADDD4;
+  --color-blue-300: #A2BFB2;
+  --color-blue-400: #749C8C;
+  --color-blue-500: #598575;
+  --color-blue-600: #457462;
+  --color-blue-700: #3D6D5A;
+  --color-blue-800: #315F4F;
   --color-blue-900: #2F4537;
   --color-blue-950: #22322A;
-  --color-indigo-50: #EEF3EE;
-  --color-indigo-100: #E3EBE4;
-  --color-indigo-200: #CFDCD2;
-  --color-indigo-300: #A9C0AF;
-  --color-indigo-400: #7E9C86;
-  --color-indigo-500: #6B8A74;
-  --color-indigo-600: #5B7B65;
-  --color-indigo-700: #4B6A55;
-  --color-indigo-800: #3F5A49;
+  --color-indigo-50: #EFF6F2;
+  --color-indigo-100: #E2EEE8;
+  --color-indigo-200: #CADDD4;
+  --color-indigo-300: #A2BFB2;
+  --color-indigo-400: #749C8C;
+  --color-indigo-500: #598575;
+  --color-indigo-600: #457462;
+  --color-indigo-700: #3D6D5A;
+  --color-indigo-800: #315F4F;
   --color-indigo-900: #2F4537;
   --color-indigo-950: #22322A;
-  --color-cyan-50: #EEF3EE;
-  --color-cyan-100: #E3EBE4;
-  --color-cyan-200: #CFDCD2;
-  --color-cyan-300: #A9C0AF;
-  --color-cyan-400: #7E9C86;
-  --color-cyan-500: #6B8A74;
-  --color-cyan-600: #5B7B65;
-  --color-cyan-700: #4B6A55;
-  --color-cyan-800: #3F5A49;
+  --color-cyan-50: #EFF6F2;
+  --color-cyan-100: #E2EEE8;
+  --color-cyan-200: #CADDD4;
+  --color-cyan-300: #A2BFB2;
+  --color-cyan-400: #749C8C;
+  --color-cyan-500: #598575;
+  --color-cyan-600: #457462;
+  --color-cyan-700: #3D6D5A;
+  --color-cyan-800: #315F4F;
   --color-cyan-900: #2F4537;
   --color-cyan-950: #22322A;
   --color-red-50: #F8EAE6;
@@ -160,9 +160,9 @@
   --color-amber-200: #EDD3A8;
   --color-amber-300: #E8C77A;
   --color-amber-400: #D9A441;
-  --color-amber-500: #C9794F;
-  --color-amber-600: #C9794F;
-  --color-amber-700: #8A4A28;
+  --color-amber-500: #DB713F;
+  --color-amber-600: #DB713F;
+  --color-amber-700: #9C4D25;
   --color-amber-800: #723C20;
   --color-amber-900: #5A2F19;
   --color-amber-950: #472514;
@@ -171,9 +171,9 @@
   --color-orange-200: #EDD3A8;
   --color-orange-300: #E8C77A;
   --color-orange-400: #D9A441;
-  --color-orange-500: #C9794F;
-  --color-orange-600: #C9794F;
-  --color-orange-700: #8A4A28;
+  --color-orange-500: #DB713F;
+  --color-orange-600: #DB713F;
+  --color-orange-700: #9C4D25;
   --color-orange-800: #723C20;
   --color-orange-900: #5A2F19;
   --color-orange-950: #472514;
@@ -182,9 +182,9 @@
   --color-yellow-200: #EDD3A8;
   --color-yellow-300: #E8C77A;
   --color-yellow-400: #D9A441;
-  --color-yellow-500: #C9794F;
-  --color-yellow-600: #C9794F;
-  --color-yellow-700: #8A4A28;
+  --color-yellow-500: #DB713F;
+  --color-yellow-600: #DB713F;
+  --color-yellow-700: #9C4D25;
   --color-yellow-800: #723C20;
   --color-yellow-900: #5A2F19;
   --color-yellow-950: #472514;
@@ -235,7 +235,7 @@ html body {
 main h1,
 main h2,
 main .hero h1 {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   color: var(--text-primary);
   letter-spacing: 0.01em;
 }
@@ -259,14 +259,14 @@ main :is(button, a, input, select, summary):focus-visible {
   position: sticky;
   top: 0;
   z-index: 1000;
-  background: var(--bg-primary);
+  background: var(--bg-card);
   border-bottom: 1px solid var(--border-subtle);
 }
 
 .live-header__bar {
-  max-width: 1100px;
+  max-width: 1200px;
   margin: 0 auto;
-  min-height: 56px;
+  min-height: 64px;
   padding: 0 16px;
   display: flex;
   align-items: center;
@@ -284,15 +284,21 @@ main :is(button, a, input, select, summary):focus-visible {
 }
 
 .live-brand__name {
-  font-family: var(--font-serif);
-  font-size: 1.15rem;
-  font-weight: 700;
+  font: 750 1.65rem/1 ui-rounded, "Avenir Next", var(--font-sans);
   color: var(--text-primary);
-  letter-spacing: 0.04em;
+  letter-spacing: -.045em;
 }
 
 .live-nav {
-  display: none;
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  white-space: nowrap;
+  overflow-x: auto;
+}
+@media (max-width: 767px) {
+  .live-header__bar { min-height: 56px; }
+  .live-brand { flex-shrink: 0; }
 }
 
 .live-nav__link {
@@ -312,14 +318,14 @@ main :is(button, a, input, select, summary):focus-visible {
 }
 
 .live-nav__link.is-active {
-  color: var(--accent-ink);
-  border-bottom-color: var(--accent);
+  color: #B55122;
+  border-bottom-color: var(--accent-warm);
   font-weight: 600;
 }
 
 @media (min-width: 768px) {
   .live-header__bar { padding: 0 24px; }
-  .live-nav { display: flex; align-items: center; margin-left: auto; }
+  .live-nav__link { min-height: 56px; }
 }
 
 /* ---------- 面包屑与同组切换条（复刻主站 .section-chrome） ---------- */
@@ -382,7 +388,7 @@ main :is(button, a, input, select, summary):focus-visible {
   align-items: center;
   min-height: 44px;
   padding: 0 16px;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-md);
   border: 1px solid var(--border-subtle);
   background: var(--bg-card);
   color: var(--text-secondary);
@@ -431,7 +437,7 @@ main :is(button, a, input, select, summary):focus-visible {
 }
 
 .live-footer__name {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 1.05rem;
   color: var(--text-primary);
   margin-bottom: 4px;

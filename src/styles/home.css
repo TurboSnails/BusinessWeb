@@ -1,11 +1,203 @@
-/* 首页「山水册页」：shanshui.css 里的 ss-* 通用样式 + 首页专属补充 */
-.home {
-  padding-top: 0;
+.home-rules__list, .home-tools__list, .home-studies__list {
+  display: grid;
+  padding: 0;
+  margin: 0;
+  list-style: none;
 }
 
-/* 首页卷首的松墨规则区上间距 */
-.home .ss-focus--home {
-  margin-top: 20px;
+.home-rules__list {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.home-rule {
+  --tint: #e1efe4;
+  --ink: #39775b;
+  position: relative;
+  padding: 18px 20px;
+  background: color-mix(in srgb, var(--tint) 32%, var(--bg-card));
+  border: 1px solid var(--tint);
+  border-radius: var(--radius-lg);
+  transition: border-color .18s, box-shadow .18s;
+}
+
+.home-rule:nth-child(2) { --tint: #fce8cb; --ink: #aa621e; }
+.home-rule:nth-child(3) { --tint: #e2ecfa; --ink: #4b72a4; }
+.home-rule:nth-child(4) { --tint: #efe5f6; --ink: #8858a3; }
+
+.home-rule:is(:hover, :focus-within) {
+  border-color: color-mix(in srgb, var(--ink) 50%, var(--tint));
+  box-shadow: var(--shadow-sm);
+}
+
+.home-rule h3, .home-rule h3 a {
+  display: flex;
+  align-items: center;
+}
+
+.home-rule h3 {
+  gap: 10px;
+  font-size: 1rem;
+  margin: 0 0 12px;
+  font-weight: 650;
+}
+
+.home-rule h3 a {
+  justify-content: space-between;
+  gap: 4px;
+  flex: 1;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* 让整张卡片可点，同时保持简短明确的链接名称。 */
+.home-rule h3 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-lg);
+}
+
+.home-rule h3 a svg { flex: none; color: var(--ink); }
+
+.home-rule__icon, .home-tool > svg {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--tint);
+  color: var(--ink);
+}
+
+.home-rule p {
+  font-size: .93rem;
+  color: #524b44;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.home-rule small {
+  display: block;
+  margin-top: 3px;
+  color: var(--text-secondary);
+  font-size: .82rem;
+}
+
+.home-workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: 24px;
+}
+
+.home-workbench > section { display: flex; flex-direction: column; min-width: 0; }
+.home-tools__list, .home-studies__list {
+  flex: 1;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.home-studies__list { padding: 0 20px; }
+.home-studies__list li + li { border-top: 1px solid var(--border-subtle); }
+
+.home-study {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 5px 12px;
+  height: 100%;
+  align-content: center;
+  align-items: center;
+  justify-items: start;
+  padding: 14px 0;
+  color: var(--text-primary);
+  text-decoration: none;
+  font-weight: 550;
+  font-size: .95rem;
+}
+
+.home-study time { font-size: .8rem; color: var(--text-secondary); font-weight: 400; }
+.home-study span:last-of-type { grid-column: 1 / 3; text-wrap: balance; }
+.home-study svg { grid-column: 3; grid-row: 1 / 3; color: var(--text-tertiary); }
+.home-study:is(:hover, :focus-visible), .home-study:hover svg { color: var(--accent-ink); }
+
+.home-tools__list {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  padding: 12px;
+}
+
+.home-tool {
+  --tint: #e8f3eb;
+  --ink: #38725b;
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 2px;
+  gap: 9px;
+  border-radius: 12px;
+  color: var(--text-primary);
+  text-decoration: none;
+  font-size: .86rem;
+  font-weight: 500;
+}
+
+.home-tools__list li { display: grid; }
+.home-tools__list li:nth-child(4n + 2) .home-tool { --tint: #fff0dd; --ink: #b76a2f; }
+.home-tools__list li:nth-child(4n + 3) .home-tool { --tint: #e9f1fb; --ink: #5179a7; }
+.home-tools__list li:nth-child(4n) .home-tool { --tint: #f3ecf8; --ink: #8760a2; }
+.home-tool > svg { padding: 9px; width: 42px; height: 42px; }
+.home-tool:is(:hover, :focus-visible) { background: var(--bg-primary); color: var(--accent-ink); }
+.home-tool small {
+  display: none;
+  position: absolute;
+  z-index: 1;
+  bottom: calc(100% - 6px);
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--text-primary);
+  color: var(--bg-card);
+  font-weight: 400;
+  font-size: .8rem;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.home-tools__list li:nth-child(5n) small { right: 0; }
+.home-tools__list li:nth-child(5n + 1) small { left: 0; }
+@media (hover: hover) {
+  .home-tool:hover small { display: block; }
+}
+.home-tool:focus-visible small { display: block; }
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .home-rule { padding: 16px 13px; }
+  .home-rule h3 { gap: 7px; font-size: .92rem; }
+  .home-rule__icon { width: 34px; height: 34px; }
+}
+
+@media (max-width: 1023px) {
+  .home-rules__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-workbench { grid-template-columns: 1fr; gap: 28px; }
+}
+
+@media (max-width: 639px) {
+  .home-rules__list { grid-template-columns: 1fr; gap: 10px; }
+  .home-rule { padding: 14px 16px; }
+  .home-rule h3 { margin-bottom: 4px; }
+  .home-rule__icon { width: 34px; height: 34px; border-radius: 11px; }
+  .home-rule p, .home-rule small { padding-left: 44px; }
+  .home-rule p { font-size: .88rem; }
+  .home-study { font-size: .9rem; gap: 5px 8px; }
+  .home-studies__list { padding: 0 16px; }
+  .home-tools__list { grid-template-columns: 1fr 1fr; gap: 6px; padding: 10px; }
+  .home-tool { flex-direction: row; justify-content: start; gap: 8px; padding: 6px; }
+  .home-tools__list li:nth-child(even) small { left: auto; right: 0; }
+  .home-tools__list li:nth-child(odd) small { left: 0; right: auto; }
+  .home-tool > svg { width: 34px; height: 34px; padding: 7px; }
 }
 
 /* 我的计划卡片 */
@@ -89,21 +281,10 @@
   text-decoration: none;
 }
 
-/* 研究卡的 .seal 保持旧组件兼容 */
-.home .seal {
-  font-family: var(--font-hand);
-  font-size: 0.875rem;
-  border: 1.5px solid currentColor;
-  border-radius: 4px;
-  padding: 1px 8px;
-  transform: rotate(-4deg);
-  white-space: nowrap;
-}
-
 /* 落款 */
 .home .hand-sign {
   margin-top: 36px;
-  margin-bottom: 64px;
+  margin-bottom: 0;
 }
 
 /* 视觉隐藏（辅助标题） */

@@ -47,9 +47,23 @@ describe('我的策略页', () => {
     render(<MemoryRouter><MyRules /></MemoryRouter>)
     expect(screen.getByRole('heading', { level: 1, name: '我的策略' })).toBeTruthy()
     const headings = screen.getAllByRole('heading', { level: 2 }).map(h => h.textContent)
+    expect(Array.from(document.querySelectorAll('.ip-rules > li'), li => li.id)).toEqual([
+      'rule-posture', 'rule-cbond', 'rule-refill', 'rule-broad',
+    ])
     expect(headings).toEqual(['这个月要做什么', '加仓前检查清单', '每条规则怎么用'])
     expect(within(screen.getByRole('region', { name: '这个月要做什么' })).getAllByRole('listitem')).toHaveLength(4)
     expect(screen.getByRole('link', { name: '我的计划与持仓' }).getAttribute('href')).toBe('/invest/my-plan')
+  })
+
+  it('按首页链接标明当前规则，月度摘要也能跳到对应说明', () => {
+    render(<MemoryRouter initialEntries={['/invest/my-rules#rule-cbond']}><MyRules /></MemoryRouter>)
+    const current = document.querySelectorAll('.ip-rules [aria-current="location"]')
+    expect(Array.from(current, li => li.id)).toEqual(['rule-cbond'])
+    const links = within(screen.getByRole('region', { name: '这个月要做什么' })).getAllByRole('link')
+    expect(links.map(link => link.getAttribute('href'))).toEqual([
+      '/invest/my-rules#rule-posture', '/invest/my-rules#rule-cbond',
+      '/invest/my-rules#rule-refill', '/invest/my-rules#rule-broad',
+    ])
   })
 
   it('加仓前检查清单：六条，现在的波段合计和超主题上限的读数', () => {

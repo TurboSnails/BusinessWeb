@@ -1,5 +1,5 @@
 import React from 'react'
-import { cleanup, render, screen, waitFor, within } from '@testing-library/react'
+import { act, cleanup, render, screen, waitFor, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import Home from './Home'
@@ -42,6 +42,34 @@ describe('Home', () => {
     const toolRegion = within(screen.getByRole('region', { name: '常用工具' }))
     const tools = toolRegion.getAllByRole('link').filter(a => WORKBENCH_TOOLS.some(t => t.path === a.getAttribute('href')))
     expect(tools.map(a => a.getAttribute('href'))).toEqual(WORKBENCH_TOOLS.map(t => t.path))
+  })
+
+  it.each([[4, 'night'], [5, 'desk'], [18, 'desk'], [19, 'night']])('本地 %i 点的插画与问候同步', (hour, art) => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    try {
+      vi.setSystemTime(new Date(2026, 11, 8, hour))
+      stubFetch(() => new Promise(() => {}))
+      const { container } = render(<MemoryRouter><Home /></MemoryRouter>)
+      expect(container.querySelector('.ss-hero__art')?.classList.contains(`ss-hero__art--${art}`)).toBe(true)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('停留在首页跨过整点时切换插画和问候', () => {
+    vi.useFakeTimers()
+    try {
+      vi.setSystemTime(new Date(2026, 11, 8, 18, 59, 59))
+      stubFetch(() => new Promise(() => {}))
+      const { container, unmount } = render(<MemoryRouter><Home /></MemoryRouter>)
+      expect(screen.getByText('傍晚好。')).toBeTruthy()
+      act(() => { vi.advanceTimersByTime(1000) })
+      expect(screen.getByText('晚上好。')).toBeTruthy()
+      expect(container.querySelector('.ss-hero__art--night')).toBeTruthy()
+      unmount()
+    } finally {
+      vi.useRealTimers()
+    }
   })
 
   it('本机没有数据时不显示最近访问和我的记录', () => {
@@ -158,7 +186,11 @@ describe('Home', () => {
     stubFetch(() => new Promise(() => {}))
     render(<MemoryRouter><Home /></MemoryRouter>)
     const box = screen.getByRole('region', { name: '这个月，规则这样说' })
-    expect(within(box).getAllByRole('listitem')).toHaveLength(4)
+    const rules = within(box).getAllByRole('listitem')
+    expect(rules.map(item => within(item).getByRole('link').getAttribute('href'))).toEqual([
+      '/invest/my-rules#rule-posture', '/invest/my-rules#rule-cbond',
+      '/invest/my-rules#rule-refill', '/invest/my-rules#rule-broad',
+    ])
     expect(within(box).getByRole('link', { name: /每条规则的读数和代价/ }).getAttribute('href')).toBe('/invest/my-rules')
   })
 

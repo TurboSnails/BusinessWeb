@@ -52,7 +52,7 @@
 
 .mr-toc {
   position: sticky;
-  top: 56px;
+  top: var(--header-offset);
   z-index: 5;
   margin: 0 0 18px;
   padding: 8px 0;

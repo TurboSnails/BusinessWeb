@@ -110,7 +110,7 @@
 /* 页内目录：吸顶横条 */
 .opc-toc {
   position: sticky;
-  top: 56px;
+  top: var(--header-offset);
   z-index: 5;
   margin: 0 0 8px;
   border-bottom: 1px solid var(--hub-rule);

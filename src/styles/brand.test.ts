@@ -5,22 +5,22 @@ import { describe, expect, it } from 'vitest'
 const read = (p: string): string => readFileSync(resolve(__dirname, '../../', p), 'utf8')
 
 describe('品牌文件', () => {
-  it('manifest 名称、描述、主题色都是Live / 纸色', () => {
+  it('manifest 名称、描述、主题色都是Live / 暖白色', () => {
     const m = JSON.parse(read('public/manifest.webmanifest'))
     expect(m.name).toBe('Live')
     expect(m.short_name).toBe('Live')
     expect(m.description).toContain('投资')
-    expect(m.theme_color).toBe('#FAF6EE')
-    expect(m.background_color).toBe('#FAF6EE')
+    expect(m.theme_color).toBe('#FCFAF7')
+    expect(m.background_color).toBe('#FCFAF7')
   })
 
-  it('图标改为纸底暗绿叶片，不再是黑底绿折线', () => {
+  it('图标改为使用和顶栏相同的暖橙太阳', () => {
     for (const f of ['public/favicon.svg', 'public/favicon-32.svg']) {
       const svg = read(f)
       expect(svg, f).not.toContain('#0A0A0A')
       expect(svg, f).not.toContain('#3DDC84')
-      expect(svg, f).toContain('#FAF6EE')
-      expect(svg, f).toContain('#5B7B65')
+      expect(svg, f).toContain('#FFAE4F')
+      expect(svg, f).toContain('#F59B45')
     }
   })
 

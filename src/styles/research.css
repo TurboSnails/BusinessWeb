@@ -21,7 +21,7 @@
 
 .rn-card-title {
   margin: 0 0 var(--space-3);
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 1.05rem;
   font-weight: 600;
   line-height: 1.5;

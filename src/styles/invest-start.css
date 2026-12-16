@@ -7,7 +7,7 @@
 .invest-start .is-breadcrumb { margin: 4px 0 8px; }
 
 .invest-start .is-head { margin: 8px 0 16px; }
-.invest-start .is-head h1 { font-family: var(--font-serif); }
+.invest-start .is-head h1 { font-family: var(--font-sans); }
 .invest-start .is-head p { line-height: 1.75; }
 
 .invest-start .is-disclaimer { margin: 0 0 16px; border-width: 2px; }
@@ -40,7 +40,7 @@
 .invest-start .is-section,
 .invest-start .is-result { scroll-margin-top: 72px; }
 
-.invest-start .is-h2 { margin: 0 0 8px; font-size: 1.2rem; font-family: var(--font-serif); }
+.invest-start .is-h2 { margin: 0 0 8px; font-size: 1.2rem; font-family: var(--font-sans); }
 .invest-start .is-h2:focus { outline: none; }
 .invest-start .is-h2:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .invest-start .is-h3 { margin: 16px 0 6px; font-size: 1rem; }

@@ -7,7 +7,7 @@
 .investment-plan > :not(.ip-holdings):not(.ip-themes) { max-width: 46em; }
 
 .investment-plan .ip-head { margin: 8px 0 16px; }
-.investment-plan .ip-head h1 { font-family: var(--font-serif); }
+.investment-plan .ip-head h1 { font-family: var(--font-sans); }
 .investment-plan .ip-head p { line-height: 1.75; }
 
 .investment-plan .ip-disclaimer { margin: 0 0 16px; border-width: 2px; }
@@ -17,7 +17,7 @@
 .investment-plan .ip-h2 {
   margin: 0 0 8px;
   font-size: 1.2rem;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
 }
 .investment-plan .ip-h2:focus { outline: none; }
 .investment-plan .ip-h2:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
@@ -898,6 +898,20 @@
 .investment-plan .ip-owner-rules + .ip-themes { margin-top: 24px; }
 .investment-plan .ip-rules { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; }
 .investment-plan .ip-rules > li { border-top: 1px solid var(--border-subtle); padding-top: 4px; }
+.investment-plan.ip-rules-page .ip-rules { gap: 16px; }
+.ip-rules-page .ip-rules > li {
+  scroll-margin-top: calc(var(--header-offset) + 16px);
+  padding: clamp(16px, 3vw, 24px);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+}
+.ip-rules-page .ip-rules > li[aria-current="location"] {
+  background: color-mix(in srgb, var(--accent-warm-soft) 48%, var(--bg-card));
+  border-color: color-mix(in srgb, var(--accent-warm) 62%, var(--bg-card));
+  box-shadow: var(--shadow-sm);
+}
+.ip-rules-page .ip-rules .ip-h3 { margin-top: 0; }
 .investment-plan .ip-rules p { margin: 4px 0; line-height: 1.7; }
 .investment-plan .ip-themes + .ip-owner-objective,
 .investment-plan .ip-owner-objective + .ip-owner-stress { margin-top: 24px; }
@@ -905,13 +919,15 @@
 
 /* /invest/my-rules「我的策略」：这个月要做什么 + 每条规则 */
 .investment-plan .ip-broad-list { margin: 4px 0; padding-left: 1.2em; line-height: 1.7; }
-.investment-plan.ip-rules-page .ip-rules-todo { margin-top: 12px; }
+.container.page.ip-rules-page { max-width: 56rem; }
+.investment-plan.ip-rules-page > :not(.ip-holdings):not(.ip-themes) { max-width: 100%; }
+.investment-plan.ip-rules-page .ip-rules-todo { margin-top: 24px; }
 .investment-plan.ip-rules-page .ip-rules-todo + .ip-owner-rules { margin-top: 28px; }
 .investment-plan .ip-rules-todo td:last-child { min-width: 12em; }
-.investment-plan .ip-todo-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
-.investment-plan .ip-todo { border: 1px solid var(--border-subtle); border-left: 3px solid var(--accent); border-radius: 8px; padding: 10px 12px; background: var(--bg-card); }
+.investment-plan .ip-todo-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
+.investment-plan .ip-todo { border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 16px 18px; background: var(--bg-card); }
 .investment-plan .ip-todo-rule { margin: 0; font-size: .9rem; color: var(--text-secondary); }
-.investment-plan .ip-todo p { margin: 4px 0 0; line-height: 1.6; }
+.investment-plan .ip-todo p { margin: 8px 0 0; line-height: 1.6; }
 .investment-plan .ip-todo-do strong { color: var(--text-primary); font-size: 1rem; }
 @media (max-width: 640px) {
   /* 估值表卡片：财报日占一整行，不和读数挤在一格 */

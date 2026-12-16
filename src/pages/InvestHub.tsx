@@ -172,12 +172,11 @@ export default function InvestHub(): JSX.Element {
       {/* 1. 卷首两栏：InkHero + 主角卡 */}
       <div className="ss-top">
         <InkHero
-          variant="sub"
+          variant="sub" artwork="invest"
           title="投资"
           stamp="守正"
           line="按五件事用：管组合、看今天、研究公司、定候选、核估值。"
           hand={<>我自己每个月只打开<Link to="/invest/my-rules">「我的策略」</Link>那一页，照四条规则做一次。其余的不用急着看完。</>}
-          birds={false}
         />
         <section className="ss-focus ss-focus--side" aria-label="今天做什么">
           <p className="ss-focus__kicker">今天做什么</p>

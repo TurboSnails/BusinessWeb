@@ -4,7 +4,7 @@ const cx = (...names: Array<string | false | undefined>): string => names.filter
 
 export type SealTone = 'pass' | 'partial' | 'fail' | 'note'
 
-/** 研究结论印章：通过盖朱砂红，部分成立赭石，不通过墨灰，记录类淡墨。只是外观，文字照原样传进来 */
+/** 研究结论标签，颜色仅作辅助，保留文字结论 */
 export function Seal({ tone, children, className }: { tone: SealTone; children: React.ReactNode; className?: string }): JSX.Element {
   return <span className={cx('seal', `seal--${tone}`, className)}>{children}</span>
 }

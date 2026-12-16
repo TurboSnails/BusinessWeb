@@ -17,7 +17,7 @@ export default function AiStudio(): JSX.Element {
       {/* 1. ss-top 两栏：卷首 + 作品 */}
       <div className="ss-top">
         <InkHero
-          variant="sub"
+          variant="sub" artwork="ai"
           title="AI实验室"
           stamp="试作"
           line="一个程序员的第二曲线：每个方向都当成一次公开实验。"

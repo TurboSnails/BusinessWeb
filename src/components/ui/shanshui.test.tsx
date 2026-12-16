@@ -48,7 +48,14 @@ describe('InkHero', () => {
     expect(screen.getByText('正念投资')).toBeTruthy()
   })
 
-  it('sub 变体标题带朱印', () => {
+  it('栏目插画仅作装饰，不遮盖标题或重复加载旧场景', () => {
+    const { container } = render(<InkHero variant="sub" title="投资" artwork="invest" />)
+    expect(screen.getByRole('heading', { name: '投资' })).toBeTruthy()
+    expect(container.querySelector('.ss-hero__art--invest')?.getAttribute('aria-hidden')).toBe('true')
+    expect(container.querySelector('.ss-hero__scene')).toBeNull()
+  })
+
+  it('sub 变体标题带印记', () => {
     const { container } = render(<InkHero variant="sub" title="投资" stamp="守正" />)
     expect(screen.getByRole('heading', { level: 1 })).toBeTruthy()
     expect(container.querySelector('.ss-hero--sub')).toBeTruthy()

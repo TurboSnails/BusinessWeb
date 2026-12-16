@@ -9,7 +9,6 @@ import KnowledgeGarden from './KnowledgeGarden'
 import { cachedKnowledgeApi } from './cache'
 import './knowledge.css'
 import { Page } from '../../components/ui'
-import { InkScene } from '../../components/ui/InkScene'
 
 const FOLDERS = [
   ['00-Inbox', '收集箱'], ['01-Investment', '投资研究'], ['02-AI', 'AI 与模型'],
@@ -220,7 +219,7 @@ export default function KnowledgeWorkspace(props: { api?: KnowledgeApi; initialT
   }
   if (probing) return null
   if (!unlocked) return <Page className="kb-page"><div className="ss-card ss-unlock">
-    <div className="ss-unlock__scene"><InkScene birds={false} inlineSun /></div>
+    <div className="ss-unlock__scene" aria-hidden="true" />
     <div className="ss-unlock__body">
       <h1>知识图谱<span className="ss-stamp" aria-hidden="true">藏书</span></h1>
       <p>输入访问码，打开笔记与蒲公英网络。</p>

@@ -51,7 +51,7 @@
 /* —— 吸顶导航 —— */
 .tm-toc {
   position: sticky;
-  top: 56px;
+  top: var(--header-offset);
   z-index: 40;
   margin: 0 0 20px;
   padding: 6px 0;

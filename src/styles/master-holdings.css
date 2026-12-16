@@ -589,7 +589,7 @@
 }
 
 .mh-summary {
-  --mh-sticky-top: 57px;
+  --mh-sticky-top: var(--header-offset);
 }
 
 .mh-act--new { --mh-fill: var(--mh-act-new); }

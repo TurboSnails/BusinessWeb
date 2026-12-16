@@ -4,20 +4,25 @@ import ChapterComments from '../components/ChapterComments'
 import RecentUpdates from '../components/RecentUpdates'
 import { ExternalLink, AlertCircle } from 'lucide-react'
 import { QUOTES } from '../data/quotes'
-import { Callout, Page } from '../components/ui'
+import { Callout, InkHero, Page } from '../components/ui'
 
 export default function About(): JSX.Element {
   return (
     <Page className="about-page">
       {/* 站点介绍 */}
-      <section className="ui-card about-intro">
-        <h1 className="about-title">关于「Live」</h1>
-        <p className="about-lead">这是《正念投资》作者的个人站：一个普通程序员关于钱、技术与自由生活的长期实验。</p>
+      <InkHero
+        variant="sub"
+        artwork="about"
+        title="关于「Live」"
+        line="这是《正念投资》作者的个人站。"
+        hand="一个普通程序员关于钱、技术与自由生活的长期实验。"
+      />
+      <section className="about-intro">
         <h2 className="about-subhead">三个栏目</h2>
         <ul className="about-list">
-          <li><Link to="/invest" className="about-link">投资</Link>：书稿全文与 PDF、方法与框架、估值与网格工具、公司与产业研究</li>
-          <li><Link to="/ai" className="about-link">AI实验室</Link>：用技术放大创造力，第一个作品从《正念投资》长出来</li>
-          <li><Link to="/life" className="about-link">自由之路</Link>：记录从积累本金到自由生活的过程</li>
+          <li><Link to="/invest" className="about-link">投资</Link>书稿全文与 PDF、方法与框架、估值与网格工具、公司与产业研究</li>
+          <li><Link to="/ai" className="about-link">AI实验室</Link>用技术放大创造力，第一个作品从《正念投资》长出来</li>
+          <li><Link to="/life" className="about-link">自由之路</Link>记录从积累本金到自由生活的过程</li>
         </ul>
         <h2 className="about-subhead">方法论</h2>
         <p className="about-lead">

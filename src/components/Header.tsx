@@ -1,27 +1,22 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { Menu, Search, X } from 'lucide-react'
+import { BookOpen, Bot, ChartLine, ChevronRight, Compass, House, Info, Menu, Network, Search, X, type LucideIcon } from 'lucide-react'
 import { NAV_ITEMS, isNavActive } from '../data/siteMap'
 import { useCommandPalette } from './CommandPalette'
 import { paletteShortcut } from '../utils/shortcut'
 
+const NAV_ICONS: Record<string, LucideIcon> = {
+  '/': House,
+  '/invest': ChartLine,
+  '/ai': Bot,
+  '/blog': BookOpen,
+  '/knowledge': Network,
+  '/life': Compass,
+  '/about': Info,
+}
+
 const SHORTCUT = paletteShortcut()
 const NARROW_MQ = '(max-width: 767px)'
-
-function Leaf(): JSX.Element {
-  return (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path
-        d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path d="M5 19c3-4 6-7 10-9" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-    </svg>
-  )
-}
 
 function setInert(el: Element | null, on: boolean): void {
   if (!el) return
@@ -134,9 +129,8 @@ export default function Header(): JSX.Element {
     <header className="site-header">
       <div className="site-header__bar">
         <Link to="/" className="site-brand" onClick={() => setOpen(false)}>
-          <Leaf />
+          <img src={`${import.meta.env.BASE_URL}favicon.svg`} width="34" height="34" alt="" />
           <span className="site-brand__name">Live</span>
-          <span className="site-brand__motto" aria-hidden="true">不盯盘 · 不预测</span>
         </Link>
 
         <nav className="site-nav" aria-label="主导航">
@@ -166,7 +160,7 @@ export default function Header(): JSX.Element {
           }}
         >
           <Search size={18} aria-hidden="true" />
-          <span className="site-search-btn__text">搜索</span>
+          <span className="site-search-btn__text">搜索全站</span>
           <kbd className="site-search-btn__kbd">{SHORTCUT.keys}</kbd>
         </button>
 
@@ -186,6 +180,7 @@ export default function Header(): JSX.Element {
         <nav ref={drawerRef} className="site-drawer" aria-label="移动导航">
           {NAV_ITEMS.map(item => {
             const active = isNavActive(item.path, pathname)
+            const Icon = NAV_ICONS[item.path] ?? Compass
             return (
               <Link
                 key={item.path}
@@ -194,7 +189,9 @@ export default function Header(): JSX.Element {
                 aria-current={active ? 'page' : undefined}
                 onClick={() => setOpen(false)}
               >
+                <Icon size={20} aria-hidden="true" />
                 {item.label}
+                <ChevronRight size={17} aria-hidden="true" />
               </Link>
             )
           })}

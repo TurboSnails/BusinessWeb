@@ -79,8 +79,8 @@
 
 .ss-toc {
   position: sticky;
-  top: calc(57px + 16px);
-  max-height: calc(100vh - 57px - 32px);
+  top: calc(var(--header-offset) + 16px);
+  max-height: calc(100vh - var(--header-offset) - 32px);
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 2px 4px 2px 0;
@@ -154,8 +154,8 @@
   .app:has(.ss-toc-fab) .site-footer { padding-bottom: calc(96px + var(--safe-bottom, 0px)); }
 }
 
-.ss-section { margin: 0 0 28px; scroll-margin-top: 90px; }
-.ss-section h2 {
+.ss-body .ss-section { margin: 0 0 28px; scroll-margin-top: 90px; }
+.ss-body .ss-section h2 {
   margin: 0 0 10px;
   padding-bottom: 6px;
   border-bottom: 1px solid var(--border-subtle, #e5e5e0);
@@ -166,7 +166,7 @@
 .ss-muted { color: var(--text-secondary); }
 .ss-list { margin: 0 0 12px; padding-left: 1.3em; font-size: 0.95rem; line-height: 1.75; color: var(--text-primary); }
 .ss-list li { margin: 0 0 4px; }
-.ss-note {
+.ss-body .ss-note {
   margin: 0 0 12px;
   padding: 8px 12px;
   border-left: 3px solid var(--accent-warm, #b45309);

@@ -3,7 +3,7 @@
 // 底部加仓只用③里不借钱的谷底回补（补满到 100%）；借钱加到 1.3 倍的三次检验（L-049 K2、L-060 C1、L-074）都没通过。
 // v2.2 档位读 macro-posture.json，转债位置读 cbond-guide/market.json，③读 L-086 前推记录 refill-shadow/l086.json；股票占比按 ownerPortfolio.ts 的建仓目标算。
 import React, { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { tierDef, useCompositePosture } from '../../macro-posture/composite/load'
 import { loadDataJson } from '../../../utils/dataJson'
 import { OWNER_CAPITAL_USD, OWNER_CASH_USD, OWNER_LINES } from '../ownerPortfolio'
@@ -100,7 +100,15 @@ const fmt1 = (n: number) => n.toLocaleString('zh-CN', { maximumFractionDigits: 1
 
 const usd0 = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`
 
-export type TodoRow = { rule: string; reading: string; mine: string; todo: string }
+const RULES = {
+  posture: { id: 'rule-posture', rule: '① 美股股票比例' },
+  cbond: { id: 'rule-cbond', rule: '② 可转债双低' },
+  refill: { id: 'rule-refill', rule: '③ 管理期货 / 谷底回补' },
+  broad: { id: 'rule-broad', rule: '④ A 股 ETF 择时' },
+} as const
+
+type Rule = typeof RULES[keyof typeof RULES]
+export type TodoRow = Rule & { reading: string; mine: string; todo: string }
 
 /** 这个月要做什么：每条规则一张卡片（读数没到时写「读取中」） */
 export function monthTodo(input: {
@@ -111,28 +119,28 @@ export function monthTodo(input: {
   const cashPct = Math.round((cashUsd / capital) * 100)
   const rows: TodoRow[] = []
   rows.push(suggested === null
-    ? { rule: '① 美股股票比例', reading: '读取中', mine: `股票约 ${stocks}%`, todo: '等档位读出来再看' }
+    ? { ...RULES.posture, reading: '读取中', mine: `股票约 ${stocks}%`, todo: '等档位读出来再看' }
     : {
-      rule: '① 美股股票比例', reading: `${tierLabel ?? ''}：股票 ${suggested}%`, mine: `股票约 ${stocks}%`,
+      ...RULES.posture, reading: `${tierLabel ?? ''}：股票 ${suggested}%`, mine: `股票约 ${stocks}%`,
       todo: Math.abs(stocks - suggested) <= 5 ? '不用动' : stocks > suggested ? `股票减到约 ${suggested}%（约卖 ${usd0(((stocks - suggested) / 100) * capital)}）` : `股票加到约 ${suggested}%`,
     })
-  rows.push({ rule: '② 可转债双低', reading: '每月最便宜的 20 只', mine: '还没建仓', todo: '想开始就分两三个月买进，总额不超过总资金 5%–10%；每月按操作指南换仓' })
+  rows.push({ ...RULES.cbond, reading: '每月最便宜的 20 只', mine: '还没建仓', todo: '想开始就分两三个月买进，总额不超过总资金 5%–10%；每月按操作指南换仓' })
   const mf = refill?.next?.R2.mf ?? null
   rows.push(mf === null
-    ? { rule: '③ 管理期货 / 谷底回补', reading: '读取中', mine: '管理期货 0%', todo: '等本月配置读出来再看' }
+    ? { ...RULES.refill, reading: '读取中', mine: '管理期货 0%', todo: '等本月配置读出来再看' }
     : {
-      rule: '③ 管理期货 / 谷底回补', reading: refill?.next?.refill ? '谷底回补生效：股票补满 100%' : `管理期货 ${pct0(mf)}，回补没触发`,
+      ...RULES.refill, reading: refill?.next?.refill ? '谷底回补生效：股票补满 100%' : `管理期货 ${pct0(mf)}，回补没触发`,
       mine: `管理期货 0%，现金约 ${cashPct}%`,
       todo: refill?.next?.refill ? '股票补到 100%（不借钱）' : mf > 0 ? `买管理期货约 ${usd0(mf * capital)}：DBMF、KMLM 各一半（现金不够，钱从哪来要你定）` : '不用动',
     })
-  if (!broad) rows.push({ rule: '④ A 股 ETF 择时', reading: '读取中', mine: '还没建仓', todo: '等信号读出来再看' })
+  if (!broad) rows.push({ ...RULES.broad, reading: '读取中', mine: '还没建仓', todo: '等信号读出来再看' })
   else {
     const held = broad.items.filter(i => (i.holding && i.pending !== 'sell') || i.pending === 'buy')
     const buys = broad.items.filter(i => i.pending === 'buy')
     const sells = broad.items.filter(i => i.pending === 'sell' || (!i.holding && i.lastSignal?.side === 'sell' && i.lastSignal.date === broad.asOf))
     const action = [buys.length ? `下一个交易日开盘买 ${buys.map(i => i.index).join('、')}` : '', sells.length ? `下一个交易日开盘卖出 ${sells.map(i => i.index).join('、')}` : ''].filter(Boolean).join('；')
     rows.push({
-      rule: '④ A 股 ETF 择时',
+      ...RULES.broad,
       reading: `${broad.hs300Bull === false ? '熊市（不开新仓）' : '牛市'}；4 只里该持有 ${held.length} 只${held.length ? `（${held.map(i => i.index).join('、')}）` : ''}`,
       mine: '还没建仓',
       todo: action || (broad.hs300Bull === false
@@ -163,7 +171,7 @@ export function OwnerRulesTodo({ fetcher }: { fetcher?: typeof fetch }): JSX.Ele
       <ol className="ip-todo-list" aria-label="四条规则这个月的事">
         {rows.map(row => (
           <li key={row.rule} className="ip-todo">
-            <h3 className="ip-todo-rule">{row.rule}</h3>
+            <h3 className="ip-todo-rule"><Link to={`#${row.id}`}>{row.rule}</Link></h3>
             <p className="ip-todo-do"><strong>{row.todo}</strong></p>
             <p className="ip-muted">规则现在：{row.reading} · 你现在：{row.mine}</p>
           </li>
@@ -175,6 +183,8 @@ export function OwnerRulesTodo({ fetcher }: { fetcher?: typeof fetch }): JSX.Ele
 
 export function OwnerRulesCard({ fetcher, title = '我的策略' }: { fetcher?: typeof fetch; title?: string }): JSX.Element {
   const posture = useCompositePosture(fetcher)
+  const { hash } = useLocation()
+  const ruleProps = ({ id }: Rule) => ({ id, 'aria-current': hash === `#${id}` ? 'location' as const : undefined })
   const premium = useCbondPremium(fetcher)
   const refill = useRefillReading(fetcher)
   const broad = useBroadTiming(fetcher)
@@ -189,7 +199,7 @@ export function OwnerRulesCard({ fetcher, title = '我的策略' }: { fetcher?: 
       <h2 id="ip-owner-rules-title" className="ip-h2">{title}</h2>
       <p className="ip-muted">从「研究中」里挑出的四条（2026-12-07 定）。①和③是一套：①定美股股票放多少，③管不放股票的那部分和大跌后的谷底；②和④用人民币，放 A 股这块。</p>
       <ol className="ip-rules">
-        <li>
+        <li {...ruleProps(RULES.posture)}>
           <h3 className="ip-h3">① 美股：用<Link to="/invest/macro-posture">宏观攻守 v2.2</Link>定股票放多少</h3>
           <p data-testid="ip-rule-posture">
             {posture.status === 'loading' && '正在读现在的档位…'}
@@ -200,7 +210,7 @@ export function OwnerRulesCard({ fetcher, title = '我的策略' }: { fetcher?: 
           </p>
           <p className="ip-muted">只管股票放多少，不管选哪只。{crypto > 0 ? `比特币（${crypto}%）不在这条规则里，算额外的风险。` : ''}这条规则的好处在大熊市：2008 那种跌法里最深 −33%，一直满仓 −55%；代价是每年少赚约 0.8 个百分点。</p>
         </li>
-        <li>
+        <li {...ruleProps(RULES.cbond)}>
           <h3 className="ip-h3">② 卫星：<Link to="/invest/cbond-double-low-guide">可转债双低</Link>，每月最便宜的 20 只</h3>
           <p>还没建仓。计划用人民币闲钱，占总资金 5%–10% 以内，分两三个月买进，之后每月按名单换仓、强赎公告出来及时卖。按年化比转债指数多 4–7 个百分点来预期，前几年那种 20% 不要指望。</p>
           {premium?.medPremium != null && premium.pctPremium != null && (
@@ -209,13 +219,13 @@ export function OwnerRulesCard({ fetcher, title = '我的策略' }: { fetcher?: 
             </p>
           )}
         </li>
-        <li>
+        <li {...ruleProps(RULES.refill)}>
           <h3 className="ip-h3">③ 美股：<Link to="/invest/strategy-lab?tab=forward">谷底回补 + 管理期货补位</Link></h3>
           <p>①定下股票比例后，不放股票的部分最多拿 15% 买管理期货（趋势跟踪基金，危机里常常赚钱），其余放现金；大跌后出现谷底信号的 6 个月内，股票补满到 100%（不借钱）。</p>
           <p data-testid="ip-rule-refill">{refill ? refillSentence(refill) : '本月配置暂时读不到，去研究中的前推日历看。'}</p>
           <p className="ip-muted">要知道的代价：这条还在验证。1987 年以来年化 12.4%、回撤 −20.6%，比①单独用（10.3%）多赚、回撤差不多；但 2010 年以后跑输一直持有标普（12.8% 对 14.4%），「站在均线上才续持」这个条件是看过 2002 年假底后加的，去掉它回撤会到 −33%。管理期货那一半 2029 年 11 月判，谷底回补要等攒够三次大跌。</p>
         </li>
-        <li>
+        <li {...ruleProps(RULES.broad)}>
           <h3 className="ip-h3">④ A 股：<Link to="/lab/etf-timing">宽基 ETF「择时 + 只认金叉」</Link></h3>
           <p>沪深 300ETF 和红利 ETF 的比值站在 20 日均线上算牛市：牛市里 MACD 金叉，下一个交易日开盘买；熊市不开新仓；死叉确认后下一个交易日开盘卖。用在 4 只宽基 ETF 上，每只等额，空仓的钱放货币基金。还没建仓。</p>
           <div data-testid="ip-rule-broad">

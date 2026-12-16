@@ -7,8 +7,8 @@ const cx = (...names: Array<string | false | undefined>): string => names.filter
  * InkHero -- 卷首区块。
  *
  * 两种变体：
- * - **full**（首页）：日期行、h1、一句话、简介、操作区、右上竖排对联和朱印。
- * - **sub** （栏目页）：h1 + 朱印、引言、楷体作者的话。
+ * - **full**（首页）：日期行、h1、一句话、简介、操作区、可选题字。
+ * - **sub** （栏目页）：h1 + 标签、引言、作者的话。
  *
  * 博客页在 sub 基础上加 `className="ss-hero--blog"` 和 `kicker`。
  *
@@ -20,15 +20,17 @@ const cx = (...names: Array<string | false | undefined>): string => names.filter
  * @param line       副标题
  * @param intro      简介段落（full 用）
  * @param acts       操作区（按钮、搜索框）
- * @param couplet    竖排对联 [上联, 下联]
- * @param stamp      朱印文字
- * @param hand       楷体作者的话（sub 用）
+ * @param couplet    题字 [上联, 下联]
+ * @param stamp      标签文字
+ * @param hand       作者的话（sub 用）
+ * @param artwork 首页与各栏目的装饰插画，省略时使用山水背景
  * @param sun        显示朱日
  * @param birds      显示飞鸟
  * @param children   额外子节点
  */
 export function InkHero({
   variant = 'full',
+  artwork,
   className,
   date,
   title,
@@ -44,6 +46,7 @@ export function InkHero({
   children,
 }: {
   variant?: 'full' | 'sub'
+  artwork?: 'desk' | 'night' | 'invest' | 'ai' | 'blog' | 'life' | 'about' | 'lost'
   className?: string
   date?: React.ReactNode
   title: React.ReactNode
@@ -62,7 +65,9 @@ export function InkHero({
   const defaultBirds = birds ?? !isSub
   return (
     <header className={cx('ss-hero', isSub && 'ss-hero--sub', className)}>
-      <InkScene sun={sun} birds={defaultBirds} />
+      {artwork
+        ? <span className={`ss-hero__art ss-hero__art--${artwork}`} aria-hidden="true" />
+        : <InkScene sun={sun} birds={defaultBirds} />}
       {couplet && (
         <div className="ss-hero__couplet" aria-hidden="true">
           <span>{couplet[0]}</span>

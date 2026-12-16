@@ -17,13 +17,13 @@ export interface Greeting {
 /** 按钟点问好；深夜那句劝人去睡觉 */
 export function greeting(d: Date): Greeting {
   const h = d.getHours()
-  if (h < 5) return { hello: '夜深了。', line: '市场早收盘了，规则也不会半夜变。看完这一页就去睡吧。' }
-  if (h < 9) return { hello: '早上好。', line: '开盘前不用急着做决定，先看看规则这个月怎么说。' }
-  if (h < 11) return { hello: '上午好。', line: '盘中涨跌是噪音，月底的读数才算数。' }
-  if (h < 13) return { hello: '中午好。', line: '吃饭的时候不看盘，是这个站最想帮你养成的习惯。' }
-  if (h < 17) return { hello: '下午好。', line: '收盘后再看数字，比盘中看安心得多。' }
-  if (h < 19) return { hello: '傍晚好。', line: '收工了。今天的数据大多已经更新。' }
-  return { hello: '晚上好。', line: '今天的数据都更新完了，慢慢看。' }
+  if (h < 5) return { hello: '夜深了。', line: '合上笔记，安心去睡吧。' }
+  if (h < 9) return { hello: '早上好。', line: '泡杯茶，看看这个月的计划。' }
+  if (h < 11) return { hello: '上午好。', line: '今天想读一篇研究，还是看看计划？' }
+  if (h < 13) return { hello: '中午好。', line: '午饭时间，先把行情放一放。' }
+  if (h < 17) return { hello: '下午好。', line: '留一点时间，记下今天的想法。' }
+  if (h < 19) return { hello: '傍晚好。', line: '忙了一天，慢下来看看笔记。' }
+  return { hello: '晚上好。', line: '夜里安静，适合读一篇研究。' }
 }
 
 // 二十四节气：按太阳视黄经每 15° 一个节气（Meeus《天文算法》第 25 章低精度式，误差约 0.01°，即十几分钟），

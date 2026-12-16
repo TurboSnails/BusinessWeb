@@ -1,7 +1,7 @@
 import React from 'react'
 import { PageTitle } from '../components/ui/PageTabs'
 import { Link } from 'react-router-dom'
-import { ArrowRight, BookOpen, Download, FileText } from 'lucide-react'
+import { ArrowRight, Download, FileText } from 'lucide-react'
 import { Page } from '../components/ui'
 
 // PDF 与书稿同源：book-慢即是快/正念投资.pdf（build_pdf.py 生成），发布时复制到 public/first-book/。
@@ -32,7 +32,7 @@ export default function MyBooks({ showPdf = PDF_ENTRY_ENABLED }: { showPdf?: boo
         {BOOKS.map(book => (
           <article key={book.id} className="book-card">
             <Link to={book.path} className="book-card__main">
-              <BookOpen size={32} color="var(--accent)" />
+              <span className="book-card__art" aria-hidden="true" />
               <h2 className="book-card__title">{book.title}</h2>
               <p className="book-card__desc">{book.description}</p>
               <span className="book-card__cta">

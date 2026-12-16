@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
-  ArrowRight, BookMarked, Building2, Calculator, ChartLine, Flower2, Grid3x3, ListChecks, Network, Search, Thermometer,
+  ArrowRight, ArrowUpRight, ChevronRight, MoonStar, BookMarked, CalendarDays, ChartPie, Coins, Compass, NotebookPen, BookOpen, LayoutGrid, ChartSpline,
+  Building2, Calculator, ChartLine, ChartColumnDecreasing, Flower2, Grid3x3, ListChecks, Network, Search, Thermometer,
   type LucideIcon,
 } from 'lucide-react'
 import { WORKBENCH_TOOLS, findSearchablePage, type SearchablePage } from '../data/siteMap'
@@ -20,22 +21,19 @@ import { PlanSummaryCard } from '../features/investment-plan/components/PlanSumm
 import { usePlan } from '../features/investment-plan/usePlan'
 import '../styles/home.css'
 import '../styles/investment-plan.css'
-import { Page, Signature, InkHero, SectionHead } from '../components/ui'
+import { Page, Seal, Signature, InkHero, SectionHead } from '../components/ui'
 import { useMonthTodo } from '../features/investment-plan/components/OwnerRulesCard'
 import { LAB_STUDIES, labSearch, routeOfStudyTab, type LabStudy } from './StrategyLab.data'
 import { publishedPosts } from '../features/blog/catalog'
 import { cnDate, greeting, solarTerm, termLabel } from '../utils/almanac'
-import { paletteShortcut } from '../utils/shortcut'
 import { loadDataJson } from '../utils/dataJson'
-
-const SHORTCUT = paletteShortcut()
 
 const TOOL_ICONS: Record<string, LucideIcon> = {
   '/invest/strategy': ChartLine,
   '/candidates': ListChecks,
   '/research-notes': Building2,
   '/valuation': Calculator,
-  '/dcf': ChartLine,
+  '/dcf': ChartColumnDecreasing,
   '/grid-trading': Grid3x3,
   '/watch': Thermometer,
   '/knowledge': Network,
@@ -43,17 +41,22 @@ const TOOL_ICONS: Record<string, LucideIcon> = {
   '/first-book': BookMarked,
 }
 
-const DOORS: Array<{ to: string; title: string; desc: string; mark: string }> = [
-  { to: '/invest', title: '投资', desc: '规则、观察盘、候选池与工具。普通人用规则代替盯盘。', mark: '守' },
-  { to: '/ai', title: 'AI实验室', desc: '把书里的框架做成小产品，边学边做。', mark: '试' },
-  { to: '/life', title: '自由之路', desc: '从 *** 到目标 400 万；不辞职经营一人公司，向着远方的自由生活前行。', mark: '行' },
-  { to: '/blog', title: '博客', desc: '投资、AI 与自由生活的实践笔记。把思考写下来。', mark: '记' },
+const DOORS: Array<{ to: string; title: string; desc: string; art: string }> = [
+  { to: '/invest', title: '投资', desc: '规则、观察盘、候选池与工具。普通人用规则代替盯盘。', art: 'invest' },
+  { to: '/ai', title: 'AI实验室', desc: '把书里的框架做成小产品，边学边做。', art: 'ai' },
+  { to: '/life', title: '自由之路', desc: '从 *** 到目标 400 万；不辞职经营一人公司，向着远方的自由生活前行。', art: 'life' },
+  { to: '/blog', title: '博客', desc: '投资、AI 与自由生活的实践笔记。把思考写下来。', art: 'blog' },
 ]
 
 /** 「这个月，规则这样说」只放规则名和要做的事；规则名去掉序号圈 */
 const ruleName = (rule: string): string => rule.replace(/^[①②③④⑤]\s*/, '')
 
-const CN_NO = ['一', '二', '三', '四', '五']
+const RULE_ICONS = {
+  'rule-posture': ChartPie,
+  'rule-cbond': Coins,
+  'rule-refill': ChartSpline,
+  'rule-broad': Compass,
+}
 
 const studyHref = (s: LabStudy): string => `/invest/strategy-lab${labSearch(routeOfStudyTab(s.tab))}#${s.id}`
 
@@ -63,7 +66,6 @@ const RECENT_STUDIES: LabStudy[] = [...(LAB_STUDIES as readonly LabStudy[])]
   .slice(0, 3)
 
 const SEAL_TEXT: Record<LabStudy['status'], string> = { pass: '通过', partial: '部分成立', fail: '不通过', note: '记录' }
-const SEAL_CLASS: Record<LabStudy['status'], string> = { pass: 'ss-seal--pass', partial: 'ss-seal--partial', fail: '', note: '' }
 
 const cnMonth = (iso: string): string => {
   const m = Number(iso.slice(5, 7))
@@ -75,20 +77,27 @@ const mmdd = (iso: string): string => `${Number(iso.slice(5, 7))} 月 ${Number(i
 function MonthRules(): JSX.Element {
   const rows = useMonthTodo()
   return (
-    <section className="ss-focus ss-section ss-focus--home" aria-labelledby="home-rules-title">
-      <div className="ss-focus__head">
-        <h2 id="home-rules-title">这个月，规则这样说</h2>
-        <p>每个月照读数做一次，其余时间不看盘。</p>
-        <Link to="/invest/my-rules" className="ss-focus__more">每条规则的读数和代价 →</Link>
-      </div>
-      <ol className="ss-rules">
-        {rows.map((row, i) => {
-          const isRest = row.todo.startsWith('不用动')
+    <section className="ss-section home-rules" aria-labelledby="home-rules-title">
+      <SectionHead
+        title={<><CalendarDays aria-hidden="true" />这个月，规则这样说</>}
+        titleId="home-rules-title"
+        aside="每月看一次，其余时间不盯盘。"
+        more={<Link to="/invest/my-rules" aria-label="查看规则，了解每条规则的读数和代价">查看规则 <ArrowRight size={16} aria-hidden="true" /></Link>}
+      />
+      <ol className="home-rules__list">
+        {rows.map(row => {
+          const Icon = RULE_ICONS[row.id]
           return (
-            <li key={row.rule} className={isRest ? 'ss-rule ss-rule--rest' : 'ss-rule'}>
-              <span className="ss-rule__no">{CN_NO[i]}</span>
-              <span className="ss-rule__name">{ruleName(row.rule)}</span>
-              <p className="ss-rule__todo">{row.todo}</p>
+            <li key={row.id} className="home-rule">
+              <h3>
+                <span className="home-rule__icon" aria-hidden="true"><Icon size={21} /></span>
+                <Link to={`/invest/my-rules#${row.id}`}>
+                  {ruleName(row.rule)}
+                  <ArrowUpRight size={16} aria-hidden="true" />
+                </Link>
+              </h3>
+              <p>{row.todo}</p>
+              {row.todo === '不用动' && <small>{row.reading}</small>}
             </li>
           )
         })}
@@ -99,28 +108,49 @@ function MonthRules(): JSX.Element {
 
 function RecentStudies(): JSX.Element {
   return (
-    <section className="ss-section" aria-labelledby="home-study-title">
+    <section className="home-studies" aria-labelledby="home-study-title">
       <SectionHead
-        title="我最近在研究"
+        title={<><BookOpen aria-hidden="true" />我最近在研究</>}
         titleId="home-study-title"
-        aside="每条都先写好规则再看结果，不通过的也照实留着。"
-        more={<Link to="/invest/strategy-lab">全部研究 →</Link>}
+        more={<Link to="/invest/strategy-lab">全部研究 <ArrowRight size={16} aria-hidden="true" /></Link>}
       />
-      <ul className="ss-grid ss-grid--3">
+      <ul className="home-studies__list">
         {RECENT_STUDIES.map(s => (
           <li key={s.id}>
-            <Link to={studyHref(s)} className="ss-card ss-studycard">
-              <span className="ss-studycard__top">
-                <time className="ss-day" dateTime={s.date}>
-                  <b>{String(Number(s.date.slice(8, 10))).padStart(2, '0')}</b>
-                  {cnMonth(s.date)}
-                </time>
-                <span className={`seal ss-seal ${SEAL_CLASS[s.status]}`}>{SEAL_TEXT[s.status]}</span>
-              </span>
-              <span className="ss-study__title">{s.title}</span>
+            <Link to={studyHref(s)} className="home-study">
+              <time dateTime={s.date}>{mmdd(s.date)}</time>
+              <Seal tone={s.status}>{SEAL_TEXT[s.status]}</Seal>
+              <span>{s.title}</span>
+              <ChevronRight size={17} aria-hidden="true" />
             </Link>
           </li>
         ))}
+      </ul>
+    </section>
+  )
+}
+
+function HomeTools(): JSX.Element {
+  return (
+    <section className="home-tools" aria-labelledby="home-tools-title">
+      <SectionHead
+        title={<><LayoutGrid aria-hidden="true" />常用工具</>}
+        titleId="home-tools-title"
+        more={<Link to={RATING_REVIEW_HREF}>看最新评级复盘 <ArrowRight size={16} aria-hidden="true" /></Link>}
+      />
+      <ul className="home-tools__list">
+        {WORKBENCH_TOOLS.map(tool => {
+          const Icon = TOOL_ICONS[tool.path] ?? ArrowRight
+          return (
+            <li key={tool.path}>
+              <Link to={tool.path} aria-description={tool.desc} className="home-tool">
+                <Icon size={20} aria-hidden="true" />
+                <span>{tool.label}</span>
+                <small aria-hidden="true">{tool.desc}</small>
+              </Link>
+            </li>
+          )
+        })}
       </ul>
     </section>
   )
@@ -133,7 +163,8 @@ function RecentPosts(): JSX.Element | null {
   return (
     <section className="ss-section" aria-labelledby="home-blog-title">
       <SectionHead
-        title="写在路上"
+        title={<><NotebookPen aria-hidden="true" />写在路上</>}
+        titleId="home-blog-title"
         more={<Link to="/blog">走进博客 →</Link>}
       />
       <div className="ss-card">
@@ -217,7 +248,21 @@ export default function Home(): JSX.Element {
   const palette = useCommandPalette()
   const [recent] = useState(() => readRecent().map(findSearchablePage).filter((p): p is SearchablePage => p !== null))
   const [records] = useState(() => summarizeLocalRecords())
-  const [now] = useState(() => new Date())
+  const [now, setNow] = useState(() => new Date())
+  useEffect(() => {
+    // 问候、日期和插画共用本地时间，标签页重新可见时立即校准。
+    const refresh = () => setNow(new Date())
+    const next = new Date(now)
+    next.setHours(now.getHours() + 1, 0, 0, 0)
+    const timer = window.setTimeout(refresh, next.getTime() - Date.now())
+    document.addEventListener('visibilitychange', refresh)
+    return () => {
+      window.clearTimeout(timer)
+      document.removeEventListener('visibilitychange', refresh)
+    }
+  }, [now])
+  const night = now.getHours() < 5 || now.getHours() >= 19
+  const DateIcon = night ? MoonStar : CalendarDays
   const { snapshot: planSnap } = usePlan()
   const today = localToday()
   const hasPlan =
@@ -226,32 +271,28 @@ export default function Home(): JSX.Element {
 
   return (
     <Page className="home">
-      {/* 1. 卷首 */}
+      {/* 卷首 */}
       <InkHero
-        title={<>{hi.hello}</>}
-        date={<>{cnDate(now)} · {termLabel(solarTerm(now))}</>}
+        artwork={night ? 'night' : 'desk'}
+        title={hi.hello}
+        date={<><DateIcon size={16} aria-hidden="true" />{cnDate(now)} · {termLabel(solarTerm(now))}</>}
         line={hi.line}
-        intro={<>这里是我用规则做投资的笔记本：研究写在明处，结论好坏都留着。</>}
-        couplet={['不盯盘', '不预测']}
-        stamp="正念投资"
+        intro="这是我用规则做投资的笔记本。"
         acts={<>
-          {!hasPlan && (
-            <Link to="/invest/start" className="ss-btn ss-btn--primary">
-              第一次来？从这里开始 <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-          )}
+          <Link to={hasPlan ? '/invest/my-plan' : '/invest/start'} className="ss-btn ss-btn--primary">
+            {hasPlan ? '查看我的计划' : '第一次来？从这里开始'} <ArrowRight size={16} aria-hidden="true" />
+          </Link>
           <button type="button" className="ss-search" aria-label="搜索全站" onClick={palette.open}>
             <Search size={16} aria-hidden="true" />
-            <span>想找什么？页面、文章、公司都能搜</span>
-            <kbd>{SHORTCUT.keys}</kbd>
+            <span>搜索全站</span>
           </button>
         </>}
       />
 
-      {/* 2. 主角：这个月，规则这样说 */}
+      {/* 主角：这个月，规则这样说 */}
       <MonthRules />
 
-      {/* 3. 我的计划、今日待办 */}
+      {/* 我的计划、今日待办 */}
       {hasPlan && (
         <section className="home-plan ss-section" aria-label="我的计划">
           <PlanSummaryCard snapshot={planSnap} today={today} />
@@ -260,13 +301,15 @@ export default function Home(): JSX.Element {
 
       <TodayStrip />
 
-      {/* 4. 我最近在研究 */}
-      <RecentStudies />
+      <div className="ss-section home-workbench">
+        <RecentStudies />
+        <HomeTools />
+      </div>
 
-      {/* 5. 写在路上 */}
+      {/* 写在路上 */}
       <RecentPosts />
 
-      {/* 6. 最近访问、我的记录 */}
+      {/* 最近访问、我的记录 */}
       {recent.length > 0 && (
         <section className="ss-section" aria-labelledby="home-recent-title">
           <h2 id="home-recent-title" className="home-section-label">最近访问</h2>
@@ -296,32 +339,9 @@ export default function Home(): JSX.Element {
         </section>
       )}
 
-      {/* 7. 常用工具 */}
-      <section className="ss-section" aria-labelledby="home-tools-title">
-        <SectionHead title="常用工具" titleId="home-tools-title" more={<Link to={RATING_REVIEW_HREF}>看最新评级复盘 →</Link>} />
-        <ul className="ss-grid ss-grid--5 ss-home-tools">
-          {WORKBENCH_TOOLS.map(tool => {
-            const Icon = TOOL_ICONS[tool.path] ?? ArrowRight
-            return (
-              <li key={tool.path}>
-                <div className="ss-entry">
-                  <span className="ss-entry__icon" aria-hidden="true"><Icon size={19} /></span>
-                  <span>
-                    <Link to={tool.path} className="ss-entry__title">{tool.label}</Link>
-                    <span className="ss-entry__desc">{tool.desc}</span>
-                  </span>
-                </div>
-              </li>
-            )
-          })}
-        </ul>
-      </section>
-
-      {/* 8. 书 */}
+      {/* 书 */}
       <section className="ss-book ss-section" aria-labelledby="home-book-title">
-        <Link to="/first-book" className="ss-book__cover" aria-hidden="true" tabIndex={-1}>
-          <span>正念投资</span>
-        </Link>
+        <Link to="/first-book" className="ss-book__cover" aria-label="《正念投资》书籍介绍" />
         <div>
           <small>我写的一本书</small>
           <h2 id="home-book-title">《正念投资》</h2>
@@ -334,21 +354,21 @@ export default function Home(): JSX.Element {
         </div>
       </section>
 
-      {/* 9. 四个去处 */}
+      {/* 四个去处 */}
       <section className="ss-section" aria-labelledby="home-doors-title">
-        <SectionHead title="四个去处" titleId="home-doors-title" />
+        <SectionHead title={<><Compass aria-hidden="true" />四个去处</>} titleId="home-doors-title" />
         <div className="ss-grid">
           {DOORS.map(d => (
             <Link key={d.to} to={d.to} className="ss-card ss-door">
+              <span className={`ss-door__art ss-hero__art--${d.art}`} aria-hidden="true" />
               <h3>{d.title} <ArrowRight size={20} aria-hidden="true" /></h3>
               <p>{d.desc}</p>
-              <span className="ss-door__mark" aria-hidden="true">{d.mark}</span>
             </Link>
           ))}
         </div>
       </section>
 
-      {/* 10. 落款 */}
+      {/* 落款 */}
       <Signature>{mmdd(today)}</Signature>
     </Page>
   )

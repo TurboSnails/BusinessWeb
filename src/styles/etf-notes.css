@@ -548,7 +548,7 @@ th[aria-sort='descending'] .etf-sort__icon { color: var(--accent-ink); }
 @media (min-width: 1024px) {
   .etf-table-wrap.ui-table-wrap { overflow: visible; background: var(--bg-card); }
   .etf-table { min-width: 0; }
-  .etf-table thead th { top: 56px; }
+  .etf-table thead th { top: var(--header-offset); }
   .etf-table-wrap.ui-table-wrap--sticky .etf-table tbody th:first-child { position: static; box-shadow: none; }
   .etf-table-wrap.ui-table-wrap--sticky .etf-table thead th:first-child { left: auto; box-shadow: none; }
 }

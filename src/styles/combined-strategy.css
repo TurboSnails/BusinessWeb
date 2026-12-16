@@ -20,7 +20,7 @@
 .cs-head { margin-bottom: var(--space-4, 20px); }
 .cs-head h1 {
   margin: 0 0 var(--space-2, 10px);
-  font: 600 clamp(1.65rem, 2.8vw, 2.2rem) / 1.3 var(--font-serif, Georgia, serif);
+  font: 600 clamp(1.65rem, 2.8vw, 2.2rem) / 1.3 var(--font-sans);
   color: var(--text-primary);
 }
 .cs-head__lead {
@@ -68,7 +68,7 @@
 
 .cs-toc {
   position: sticky;
-  top: 56px;
+  top: var(--header-offset);
   z-index: 5;
   margin: 0 0 20px;
   background: color-mix(in srgb, var(--bg-page, #fff) 92%, transparent);

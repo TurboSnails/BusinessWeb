@@ -116,7 +116,7 @@ export default function LifeLab(): JSX.Element {
   return (
     <Page className="hub-page life-hub">
       <InkHero
-        variant="sub"
+        variant="sub" artwork="life"
         title="自由之路"
         stamp="行路"
         line="一个普通程序员关于钱、技术与自由生活的长期实验。钱不是终点，是选择权；一人公司是选择以后，时间要去的地方。"

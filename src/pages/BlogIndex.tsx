@@ -41,14 +41,11 @@ export default function BlogIndex({ entries = publishedPosts(), cloudApi = blogC
 
   return <Page className="blog-index">
     <InkHero
-      variant="sub"
+      variant="sub" artwork="blog"
       className="ss-hero--blog"
       kicker={<p className="ss-hero__date blog-eyebrow-tap" onClick={tapEyebrow}>手记</p>}
       title={<>把思考写下来，<br /><em>把日子过明白。</em></>}
       line="关于投资的耐心、AI 的实践，和通往自由生活的每一步。"
-      couplet={['', '']}
-      stamp="手记"
-      birds
     />
 
     {auth.owner ? <OwnerBar onLock={auth.forget} notice={cloudError} />
