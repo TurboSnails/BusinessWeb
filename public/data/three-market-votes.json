@@ -33,7 +33,7 @@
     }
   ],
   "asOf": "2026-11-30",
-  "generatedAt": "2026-12-15T16:09:03.035Z",
+  "generatedAt": "2026-12-16T09:56:32.849Z",
   "frequency": "monthly",
   "expectedLagDays": 45,
   "calendar": "cn",
@@ -74,19 +74,19 @@
         "share": 0.75,
         "inputs": {
           "pe": {
-            "value": 12.72,
-            "date": "2026-12-15",
+            "value": 12.71,
+            "date": "2026-12-16",
             "source": "legulegu:index-basic-pe addTtmPe（沪深300 滚动市盈率）",
             "percentile": 0.6375
           },
           "price": {
-            "value": 3991.33,
-            "date": "2026-12-15",
+            "value": 3995.2,
+            "date": "2026-12-16",
             "source": "index-history.json indexes.csi300.monthly"
           },
           "rate": {
             "value": 1.38,
-            "date": "2026-12-15",
+            "date": "2026-12-16",
             "source": "cn-market-data.json series.cnShibor3m（3M Shibor 月末结算值；研究用 FRED，见 CLARIFY-2）"
           },
           "ratePrev3": {
@@ -118,8 +118,8 @@
             "percentile": null
           },
           "price": {
-            "value": 22332.37,
-            "date": "2026-12-14",
+            "value": 21956.81,
+            "date": "2026-12-16",
             "source": "index-history.json indexes.hsi.daily → lastByMonth（不用 hsi.monthly，见 CLARIFY-2 / TODO parseMonthly）"
           },
           "rate": {
