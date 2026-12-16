@@ -1,0 +1,3786 @@
+{
+  "0.001": {
+    "0-freeze": {
+      "rows": {
+        "semi": {
+          "ann": 10.527931,
+          "dd": -12.333221,
+          "dR": 0.0,
+          "dD": 0.0,
+          "passed": false,
+          "trades": 13
+        },
+        "band2": {
+          "ann": 10.554729,
+          "dd": -12.345923,
+          "dR": 0.026798,
+          "dD": 0.012702,
+          "passed": true,
+          "trades": 9
+        },
+        "band3": {
+          "ann": 10.642852,
+          "dd": -12.345923,
+          "dR": 0.114921,
+          "dD": 0.012702,
+          "passed": true,
+          "trades": 7
+        }
+      },
+      "history": {
+        "semi": [
+          {
+            "signal": "2020-06-30",
+            "execution": "2020-07-01",
+            "weight": 45.18485,
+            "trade": true
+          },
+          {
+            "signal": "2020-12-31",
+            "execution": "2021-01-04",
+            "weight": 52.06527,
+            "trade": true
+          },
+          {
+            "signal": "2021-06-30",
+            "execution": "2021-07-01",
+            "weight": 53.24493,
+            "trade": true
+          },
+          {
+            "signal": "2021-12-31",
+            "execution": "2022-01-04",
+            "weight": 53.14135,
+            "trade": true
+          },
+          {
+            "signal": "2022-06-30",
+            "execution": "2022-07-01",
+            "weight": 46.87884,
+            "trade": true
+          },
+          {
+            "signal": "2022-12-30",
+            "execution": "2023-01-03",
+            "weight": 49.10593,
+            "trade": true
+          },
+          {
+            "signal": "2023-06-30",
+            "execution": "2023-07-03",
+            "weight": 51.60048,
+            "trade": true
+          },
+          {
+            "signal": "2023-12-29",
+            "execution": "2024-01-02",
+            "weight": 50.87017,
+            "trade": true
+          },
+          {
+            "signal": "2024-06-28",
+            "execution": "2024-07-01",
+            "weight": 54.57133,
+            "trade": true
+          },
+          {
+            "signal": "2024-12-31",
+            "execution": "2025-01-02",
+            "weight": 47.65947,
+            "trade": true
+          },
+          {
+            "signal": "2025-06-30",
+            "execution": "2025-07-01",
+            "weight": 50.60068,
+            "trade": true
+          },
+          {
+            "signal": "2025-12-31",
+            "execution": "2026-01-05",
+            "weight": 46.39748,
+            "trade": true
+          },
+          {
+            "signal": "2026-06-30",
+            "execution": "2026-07-01",
+            "weight": 43.06551,
+            "trade": true
+          }
+        ],
+        "band2": [
+          {
+            "signal": "2020-06-30",
+            "execution": "2020-07-01",
+            "weight": 45.18485,
+            "trade": true
+          },
+          {
+            "signal": "2020-12-31",
+            "execution": "2021-01-04",
+            "weight": 52.06527,
+            "trade": true
+          },
+          {
+            "signal": "2021-06-30",
+            "execution": "2021-07-01",
+            "weight": 53.24493,
+            "trade": true
+          },
+          {
+            "signal": "2021-12-31",
+            "execution": "2022-01-04",
+            "weight": 53.14135,
+            "trade": true
+          },
+          {
+            "signal": "2022-06-30",
+            "execution": "2022-07-01",
+            "weight": 46.87884,
+            "trade": true
+          },
+          {
+            "signal": "2022-12-30",
+            "execution": "2023-01-03",
+            "weight": 49.10593,
+            "trade": false
+          },
+          {
+            "signal": "2023-06-30",
+            "execution": "2023-07-03",
+            "weight": 50.70722,
+            "trade": false
+          },
+          {
+            "signal": "2023-12-29",
+            "execution": "2024-01-02",
+            "weight": 51.57586,
+            "trade": false
+          },
+          {
+            "signal": "2024-06-28",
+            "execution": "2024-07-01",
+            "weight": 56.13,
+            "trade": true
+          },
+          {
+            "signal": "2024-12-31",
+            "execution": "2025-01-02",
+            "weight": 47.65874,
+            "trade": true
+          },
+          {
+            "signal": "2025-06-30",
+            "execution": "2025-07-01",
+            "weight": 50.60068,
+            "trade": false
+          },
+          {
+            "signal": "2025-12-31",
+            "execution": "2026-01-05",
+            "weight": 46.99546,
+            "trade": true
+          },
+          {
+            "signal": "2026-06-30",
+            "execution": "2026-07-01",
+            "weight": 43.06751,
+            "trade": true
+          }
+        ],
+        "band3": [
+          {
+            "signal": "2020-06-30",
+            "execution": "2020-07-01",
+            "weight": 45.18485,
+            "trade": true
+          },
+          {
+            "signal": "2020-12-31",
+            "execution": "2021-01-04",
+            "weight": 52.06527,
+            "trade": false
+          },
+          {
+            "signal": "2021-06-30",
+            "execution": "2021-07-01",
+            "weight": 55.29471,
+            "trade": true
+          },
+          {
+            "signal": "2021-12-31",
+            "execution": "2022-01-04",
+            "weight": 53.14288,
+            "trade": true
+          },
+          {
+            "signal": "2022-06-30",
+            "execution": "2022-07-01",
+            "weight": 46.87884,
+            "trade": true
+          },
+          {
+            "signal": "2022-12-30",
+            "execution": "2023-01-03",
+            "weight": 49.10593,
+            "trade": false
+          },
+          {
+            "signal": "2023-06-30",
+            "execution": "2023-07-03",
+            "weight": 50.70722,
+            "trade": false
+          },
+          {
+            "signal": "2023-12-29",
+            "execution": "2024-01-02",
+            "weight": 51.57586,
+            "trade": false
+          },
+          {
+            "signal": "2024-06-28",
+            "execution": "2024-07-01",
+            "weight": 56.13,
+            "trade": true
+          },
+          {
+            "signal": "2024-12-31",
+            "execution": "2025-01-02",
+            "weight": 47.65874,
+            "trade": false
+          },
+          {
+            "signal": "2025-06-30",
+            "execution": "2025-07-01",
+            "weight": 48.25531,
+            "trade": false
+          },
+          {
+            "signal": "2025-12-31",
+            "execution": "2026-01-05",
+            "weight": 44.6661,
+            "trade": true
+          },
+          {
+            "signal": "2026-06-30",
+            "execution": "2026-07-01",
+            "weight": 43.05972,
+            "trade": true
+          }
+        ]
+      }
+    },
+    "1-freeze": {
+      "rows": {
+        "semi": {
+          "ann": 10.521214,
+          "dd": -12.26269,
+          "dR": 0.0,
+          "dD": 0.0,
+          "passed": false,
+          "trades": 13
+        },
+        "band2": {
+          "ann": 10.544274,
+          "dd": -12.251287,
+          "dR": 0.02306,
+          "dD": -0.011403,
+          "passed": true,
+          "trades": 9
+        },
+        "band3": {
+          "ann": 10.645493,
+          "dd": -12.251287,
+          "dR": 0.124279,
+          "dD": -0.011403,
+          "passed": true,
+          "trades": 7
+        }
+      },
+      "history": {
+        "semi": [
+          {
+            "signal": "2020-06-30",
+            "execution": "2020-07-02",
+            "weight": 45.18485,
+            "trade": true
+          },
+          {
+            "signal": "2020-12-31",
+            "execution": "2021-01-05",
+            "weight": 52.00106,
+            "trade": true
+          },
+          {
+            "signal": "2021-06-30",
+            "execution": "2021-07-02",
+            "weight": 53.25077,
+            "trade": true
+          },
+          {
+            "signal": "2021-12-31",
+            "execution": "2022-01-05",
+            "weight": 53.14511,
+            "trade": true
+          },
+          {
+            "signal": "2022-06-30",
+            "execution": "2022-07-04",
+            "weight": 46.90593,
+            "trade": true
+          },
+          {
+            "signal": "2022-12-30",
+            "execution": "2023-01-04",
+            "weight": 49.11713,
+            "trade": true
+          },
+          {
+            "signal": "2023-06-30",
+            "execution": "2023-07-04",
+            "weight": 51.59815,
+            "trade": true
+          },
+          {
+            "signal": "2023-12-29",
+            "execution": "2024-01-03",
+            "weight": 50.87789,
+            "trade": true
+          },
+          {
+            "signal": "2024-06-28",
+            "execution": "2024-07-02",
+            "weight": 54.57263,
+            "trade": true
+          },
+          {
+            "signal": "2024-12-31",
+            "execution": "2025-01-03",
+            "weight": 47.69973,
+            "trade": true
+          },
+          {
+            "signal": "2025-06-30",
+            "execution": "2025-07-02",
+            "weight": 50.62156,
+            "trade": true
+          },
+          {
+            "signal": "2025-12-31",
+            "execution": "2026-01-06",
+            "weight": 46.39958,
+            "trade": true
+          },
+          {
+            "signal": "2026-06-30",
+            "execution": "2026-07-02",
+            "weight": 43.03732,
+            "trade": true
+          }
+        ],
+        "band2": [
+          {
+            "signal": "2020-06-30",
+            "execution": "2020-07-02",
+            "weight": 45.18485,
+            "trade": true
+          },
+          {
+            "signal": "2020-12-31",
+            "execution": "2021-01-05",
+            "weight": 52.00106,
+            "trade": true
+          },
+          {
+            "signal": "2021-06-30",
+            "execution": "2021-07-02",
+            "weight": 53.25077,
+            "trade": true
+          },
+          {
+            "signal": "2021-12-31",
+            "execution": "2022-01-05",
+            "weight": 53.14511,
+            "trade": true
+          },
+          {
+            "signal": "2022-06-30",
+            "execution": "2022-07-04",
+            "weight": 46.90593,
+            "trade": true
+          },
+          {
+            "signal": "2022-12-30",
+            "execution": "2023-01-04",
+            "weight": 49.11713,
+            "trade": false
+          },
+          {
+            "signal": "2023-06-30",
+            "execution": "2023-07-04",
+            "weight": 50.71843,
+            "trade": false
+          },
+          {
+            "signal": "2023-12-29",
+            "execution": "2024-01-03",
+            "weight": 51.58706,
+            "trade": false
+          },
+          {
+            "signal": "2024-06-28",
+            "execution": "2024-07-02",
+            "weight": 56.14103,
+            "trade": true
+          },
+          {
+            "signal": "2024-12-31",
+            "execution": "2025-01-03",
+            "weight": 47.71278,
+            "trade": true
+          },
+          {
+            "signal": "2025-06-30",
+            "execution": "2025-07-02",
+            "weight": 50.62142,
+            "trade": false
+          },
+          {
+            "signal": "2025-12-31",
+            "execution": "2026-01-06",
+            "weight": 47.01613,
+            "trade": true
+          },
+          {
+            "signal": "2026-06-30",
+            "execution": "2026-07-02",
+            "weight": 43.0442,
+            "trade": true
+          }
+        ],
+        "band3": [
+          {
+            "signal": "2020-06-30",
+            "execution": "2020-07-02",
+            "weight": 45.18485,
+            "trade": true
+          },
+          {
+            "signal": "2020-12-31",
+            "execution": "2021-01-05",
+            "weight": 52.00106,
+            "trade": false
+          },
+          {
+            "signal": "2021-06-30",
+            "execution": "2021-07-02",
+            "weight": 55.23111,
+            "trade": true
+          },
+          {
+            "signal": "2021-12-31",
+            "execution": "2022-01-05",
+            "weight": 53.14887,
+            "trade": true
+          },
+          {
+            "signal": "2022-06-30",
+            "execution": "2022-07-04",
+            "weight": 46.90597,
+            "trade": true
+          },
+          {
+            "signal": "2022-12-30",
+            "execution": "2023-01-04",
+            "weight": 49.11713,
+            "trade": false
+          },
+          {
+            "signal": "2023-06-30",
+            "execution": "2023-07-04",
+            "weight": 50.71842,
+            "trade": false
+          },
+          {
+            "signal": "2023-12-29",
+            "execution": "2024-01-03",
+            "weight": 51.58705,
+            "trade": false
+          },
+          {
+            "signal": "2024-06-28",
+            "execution": "2024-07-02",
+            "weight": 56.14103,
+            "trade": true
+          },
+          {
+            "signal": "2024-12-31",
+            "execution": "2025-01-03",
+            "weight": 47.71278,
+            "trade": false
+          },
+          {
+            "signal": "2025-06-30",
+            "execution": "2025-07-02",
+            "weight": 48.3094,
+            "trade": false
+          },
+          {
+            "signal": "2025-12-31",
+            "execution": "2026-01-06",
+            "weight": 44.71965,
+            "trade": true
+          },
+          {
+            "signal": "2026-06-30",
+            "execution": "2026-07-02",
+            "weight": 43.01857,
+            "trade": true
+          }
+        ]
+      }
+    },
+    "1-refresh": {
+      "rows": {
+        "semi": {
+          "ann": 10.495367,
+          "dd": -12.255775,
+          "dR": 0.0,
+          "dD": 0.0,
+          "passed": false,
+          "trades": 13
+        },
+        "band2": {
+          "ann": 10.533894,
+          "dd": -12.241556,
+          "dR": 0.038526,
+          "dD": -0.01422,
+          "passed": true,
+          "trades": 8
+        },
+        "band3": {
+          "ann": 10.533894,
+          "dd": -12.241556,
+          "dR": 0.038526,
+          "dD": -0.01422,
+          "passed": true,
+          "trades": 8
+        }
+      },
+      "history": {
+        "semi": [
+          {
+            "signal": "2020-07-01",
+            "execution": "2020-07-02",
+            "weight": 45.70156,
+            "trade": true
+          },
+          {
+            "signal": "2021-01-04",
+            "execution": "2021-01-05",
+            "weight": 50.91061,
+            "trade": true
+          },
+          {
+            "signal": "2021-07-01",
+            "execution": "2021-07-02",
+            "weight": 54.19454,
+            "trade": true
+          },
+          {
+            "signal": "2022-01-04",
+            "execution": "2022-01-05",
+            "weight": 53.25918,
+            "trade": true
+          },
+          {
+            "signal": "2022-07-01",
+            "execution": "2022-07-04",
+            "weight": 46.54119,
+            "trade": true
+          },
+          {
+            "signal": "2023-01-03",
+            "execution": "2023-01-04",
+            "weight": 49.07346,
+            "trade": true
+          },
+          {
+            "signal": "2023-07-03",
+            "execution": "2023-07-04",
+            "weight": 51.83728,
+            "trade": true
+          },
+          {
+            "signal": "2024-01-02",
+            "execution": "2024-01-03",
+            "weight": 51.01289,
+            "trade": true
+          },
+          {
+            "signal": "2024-07-01",
+            "execution": "2024-07-02",
+            "weight": 54.57376,
+            "trade": true
+          },
+          {
+            "signal": "2025-01-02",
+            "execution": "2025-01-03",
+            "weight": 46.70116,
+            "trade": true
+          },
+          {
+            "signal": "2025-07-01",
+            "execution": "2025-07-02",
+            "weight": 51.32703,
+            "trade": true
+          },
+          {
+            "signal": "2026-01-05",
+            "execution": "2026-01-06",
+            "weight": 45.49637,
+            "trade": true
+          },
+          {
+            "signal": "2026-07-01",
+            "execution": "2026-07-02",
+            "weight": 44.22605,
+            "trade": true
+          }
+        ],
+        "band2": [
+          {
+            "signal": "2020-07-01",
+            "execution": "2020-07-02",
+            "weight": 45.70156,
+            "trade": true
+          },
+          {
+            "signal": "2021-01-04",
+            "execution": "2021-01-05",
+            "weight": 50.91061,
+            "trade": false
+          },
+          {
+            "signal": "2021-07-01",
+            "execution": "2021-07-02",
+            "weight": 55.10031,
+            "trade": true
+          },
+          {
+            "signal": "2022-01-04",
+            "execution": "2022-01-05",
+            "weight": 53.25815,
+            "trade": true
+          },
+          {
+            "signal": "2022-07-01",
+            "execution": "2022-07-04",
+            "weight": 46.54119,
+            "trade": true
+          },
+          {
+            "signal": "2023-01-03",
+            "execution": "2023-01-04",
+            "weight": 49.07346,
+            "trade": false
+          },
+          {
+            "signal": "2023-07-03",
+            "execution": "2023-07-04",
+            "weight": 50.91083,
+            "trade": false
+          },
+          {
+            "signal": "2024-01-02",
+            "execution": "2024-01-03",
+            "weight": 51.92394,
+            "trade": false
+          },
+          {
+            "signal": "2024-07-01",
+            "execution": "2024-07-02",
+            "weight": 56.47708,
+            "trade": true
+          },
+          {
+            "signal": "2025-01-02",
+            "execution": "2025-01-03",
+            "weight": 46.70028,
+            "trade": true
+          },
+          {
+            "signal": "2025-07-01",
+            "execution": "2025-07-02",
+            "weight": 51.32703,
+            "trade": false
+          },
+          {
+            "signal": "2026-01-05",
+            "execution": "2026-01-06",
+            "weight": 46.81764,
+            "trade": true
+          },
+          {
+            "signal": "2026-07-01",
+            "execution": "2026-07-02",
+            "weight": 44.22642,
+            "trade": true
+          }
+        ],
+        "band3": [
+          {
+            "signal": "2020-07-01",
+            "execution": "2020-07-02",
+            "weight": 45.70156,
+            "trade": true
+          },
+          {
+            "signal": "2021-01-04",
+            "execution": "2021-01-05",
+            "weight": 50.91061,
+            "trade": false
+          },
+          {
+            "signal": "2021-07-01",
+            "execution": "2021-07-02",
+            "weight": 55.10031,
+            "trade": true
+          },
+          {
+            "signal": "2022-01-04",
+            "execution": "2022-01-05",
+            "weight": 53.25815,
+            "trade": true
+          },
+          {
+            "signal": "2022-07-01",
+            "execution": "2022-07-04",
+            "weight": 46.54119,
+            "trade": true
+          },
+          {
+            "signal": "2023-01-03",
+            "execution": "2023-01-04",
+            "weight": 49.07346,
+            "trade": false
+          },
+          {
+            "signal": "2023-07-03",
+            "execution": "2023-07-04",
+            "weight": 50.91083,
+            "trade": false
+          },
+          {
+            "signal": "2024-01-02",
+            "execution": "2024-01-03",
+            "weight": 51.92394,
+            "trade": false
+          },
+          {
+            "signal": "2024-07-01",
+            "execution": "2024-07-02",
+            "weight": 56.47708,
+            "trade": true
+          },
+          {
+            "signal": "2025-01-02",
+            "execution": "2025-01-03",
+            "weight": 46.70028,
+            "trade": true
+          },
+          {
+            "signal": "2025-07-01",
+            "execution": "2025-07-02",
+            "weight": 51.32703,
+            "trade": false
+          },
+          {
+            "signal": "2026-01-05",
+            "execution": "2026-01-06",
+            "weight": 46.81764,
+            "trade": true
+          },
+          {
+            "signal": "2026-07-01",
+            "execution": "2026-07-02",
+            "weight": 44.22642,
+            "trade": true
+          }
+        ]
+      }
+    },
+    "5-freeze": {
+      "rows": {
+        "semi": {
+          "ann": 10.479723,
+          "dd": -12.336947,
+          "dR": 0.0,
+          "dD": 0.0,
+          "passed": false,
+          "trades": 13
+        },
+        "band2": {
+          "ann": 10.525043,
+          "dd": -12.35116,
+          "dR": 0.04532,
+          "dD": 0.014214,
+          "passed": true,
+          "trades": 8
+        },
+        "band3": {
+          "ann": 10.586349,
+          "dd": -12.35116,
+          "dR": 0.106626,
+          "dD": 0.014214,
+          "passed": true,
+          "trades": 7
+        }
+      },
+      "history": {
+        "semi": [
+          {
+            "signal": "2020-06-30",
+            "execution": "2020-07-08",
+            "weight": 45.18485,
+            "trade": true
+          },
+          {
+            "signal": "2020-12-31",
+            "execution": "2021-01-11",
+            "weight": 51.54798,
+            "trade": true
+          },
+          {
+            "signal": "2021-06-30",
+            "execution": "2021-07-08",
+            "weight": 53.27329,
+            "trade": true
+          },
+          {
+            "signal": "2021-12-31",
+            "execution": "2022-01-11",
+            "weight": 53.08645,
+            "trade": true
+          },
+          {
+            "signal": "2022-06-30",
+            "execution": "2022-07-08",
+            "weight": 46.94711,
+            "trade": true
+          },
+          {
+            "signal": "2022-12-30",
+            "execution": "2023-01-10",
+            "weight": 49.12474,
+            "trade": true
+          },
+          {
+            "signal": "2023-06-30",
+            "execution": "2023-07-10",
+            "weight": 51.58883,
+            "trade": true
+          },
+          {
+            "signal": "2023-12-29",
+            "execution": "2024-01-09",
+            "weight": 50.87086,
+            "trade": true
+          },
+          {
+            "signal": "2024-06-28",
+            "execution": "2024-07-08",
+            "weight": 54.56504,
+            "trade": true
+          },
+          {
+            "signal": "2024-12-31",
+            "execution": "2025-01-09",
+            "weight": 47.65732,
+            "trade": true
+          },
+          {
+            "signal": "2025-06-30",
+            "execution": "2025-07-08",
+            "weight": 50.63074,
+            "trade": true
+          },
+          {
+            "signal": "2025-12-31",
+            "execution": "2026-01-12",
+            "weight": 46.40464,
+            "trade": true
+          },
+          {
+            "signal": "2026-06-30",
+            "execution": "2026-07-08",
+            "weight": 43.00302,
+            "trade": true
+          }
+        ],
+        "band2": [
+          {
+            "signal": "2020-06-30",
+            "execution": "2020-07-08",
+            "weight": 45.18485,
+            "trade": true
+          },
+          {
+            "signal": "2020-12-31",
+            "execution": "2021-01-11",
+            "weight": 51.54798,
+            "trade": false
+          },
+          {
+            "signal": "2021-06-30",
+            "execution": "2021-07-08",
+            "weight": 54.782,
+            "trade": true
+          },
+          {
+            "signal": "2021-12-31",
+            "execution": "2022-01-11",
+            "weight": 53.06229,
+            "trade": true
+          },
+          {
+            "signal": "2022-06-30",
+            "execution": "2022-07-08",
+            "weight": 46.94658,
+            "trade": true
+          },
+          {
+            "signal": "2022-12-30",
+            "execution": "2023-01-10",
+            "weight": 49.12474,
+            "trade": false
+          },
+          {
+            "signal": "2023-06-30",
+            "execution": "2023-07-10",
+            "weight": 50.72604,
+            "trade": false
+          },
+          {
+            "signal": "2023-12-29",
+            "execution": "2024-01-09",
+            "weight": 51.59467,
+            "trade": false
+          },
+          {
+            "signal": "2024-06-28",
+            "execution": "2024-07-08",
+            "weight": 56.14854,
+            "trade": true
+          },
+          {
+            "signal": "2024-12-31",
+            "execution": "2025-01-09",
+            "weight": 47.65582,
+            "trade": true
+          },
+          {
+            "signal": "2025-06-30",
+            "execution": "2025-07-08",
+            "weight": 50.63076,
+            "trade": false
+          },
+          {
+            "signal": "2025-12-31",
+            "execution": "2026-01-12",
+            "weight": 47.02544,
+            "trade": true
+          },
+          {
+            "signal": "2026-06-30",
+            "execution": "2026-07-08",
+            "weight": 43.01587,
+            "trade": true
+          }
+        ],
+        "band3": [
+          {
+            "signal": "2020-06-30",
+            "execution": "2020-07-08",
+            "weight": 45.18485,
+            "trade": true
+          },
+          {
+            "signal": "2020-12-31",
+            "execution": "2021-01-11",
+            "weight": 51.54798,
+            "trade": false
+          },
+          {
+            "signal": "2021-06-30",
+            "execution": "2021-07-08",
+            "weight": 54.782,
+            "trade": true
+          },
+          {
+            "signal": "2021-12-31",
+            "execution": "2022-01-11",
+            "weight": 53.06229,
+            "trade": true
+          },
+          {
+            "signal": "2022-06-30",
+            "execution": "2022-07-08",
+            "weight": 46.94658,
+            "trade": true
+          },
+          {
+            "signal": "2022-12-30",
+            "execution": "2023-01-10",
+            "weight": 49.12474,
+            "trade": false
+          },
+          {
+            "signal": "2023-06-30",
+            "execution": "2023-07-10",
+            "weight": 50.72604,
+            "trade": false
+          },
+          {
+            "signal": "2023-12-29",
+            "execution": "2024-01-09",
+            "weight": 51.59467,
+            "trade": false
+          },
+          {
+            "signal": "2024-06-28",
+            "execution": "2024-07-08",
+            "weight": 56.14854,
+            "trade": true
+          },
+          {
+            "signal": "2024-12-31",
+            "execution": "2025-01-09",
+            "weight": 47.65582,
+            "trade": false
+          },
+          {
+            "signal": "2025-06-30",
+            "execution": "2025-07-08",
+            "weight": 48.25239,
+            "trade": false
+          },
+          {
+            "signal": "2025-12-31",
+            "execution": "2026-01-12",
+            "weight": 44.66321,
+            "trade": true
+          },
+          {
+            "signal": "2026-06-30",
+            "execution": "2026-07-08",
+            "weight": 42.96706,
+            "trade": true
+          }
+        ]
+      }
+    },
+    "5-refresh": {
+      "rows": {
+        "semi": {
+          "ann": 10.389933,
+          "dd": -12.323602,
+          "dR": 0.0,
+          "dD": 0.0,
+          "passed": false,
+          "trades": 13
+        },
+        "band2": {
+          "ann": 10.332964,
+          "dd": -12.323593,
+          "dR": -0.056969,
+          "dD": -9e-06,
+          "passed": false,
+          "trades": 9
+        },
+        "band3": {
+          "ann": 10.289611,
+          "dd": -12.323593,
+          "dR": -0.100322,
+          "dD": -9e-06,
+          "passed": false,
+          "trades": 7
+        }
+      },
+      "history": {
+        "semi": [
+          {
+            "signal": "2020-07-07",
+            "execution": "2020-07-08",
+            "weight": 46.20101,
+            "trade": true
+          },
+          {
+            "signal": "2021-01-08",
+            "execution": "2021-01-11",
+            "weight": 50.35224,
+            "trade": true
+          },
+          {
+            "signal": "2021-07-07",
+            "execution": "2021-07-08",
+            "weight": 54.40875,
+            "trade": true
+          },
+          {
+            "signal": "2022-01-10",
+            "execution": "2022-01-11",
+            "weight": 53.6881,
+            "trade": true
+          },
+          {
+            "signal": "2022-07-07",
+            "execution": "2022-07-08",
+            "weight": 45.40371,
+            "trade": true
+          },
+          {
+            "signal": "2023-01-09",
+            "execution": "2023-01-10",
+            "weight": 49.29125,
+            "trade": true
+          },
+          {
+            "signal": "2023-07-07",
+            "execution": "2023-07-10",
+            "weight": 52.34891,
+            "trade": true
+          },
+          {
+            "signal": "2024-01-08",
+            "execution": "2024-01-09",
+            "weight": 51.90367,
+            "trade": true
+          },
+          {
+            "signal": "2024-07-05",
+            "execution": "2024-07-08",
+            "weight": 53.00615,
+            "trade": true
+          },
+          {
+            "signal": "2025-01-08",
+            "execution": "2025-01-09",
+            "weight": 47.0571,
+            "trade": true
+          },
+          {
+            "signal": "2025-07-07",
+            "execution": "2025-07-08",
+            "weight": 51.99336,
+            "trade": true
+          },
+          {
+            "signal": "2026-01-09",
+            "execution": "2026-01-12",
+            "weight": 44.05625,
+            "trade": true
+          },
+          {
+            "signal": "2026-07-07",
+            "execution": "2026-07-08",
+            "weight": 47.07588,
+            "trade": true
+          }
+        ],
+        "band2": [
+          {
+            "signal": "2020-07-07",
+            "execution": "2020-07-08",
+            "weight": 46.20101,
+            "trade": true
+          },
+          {
+            "signal": "2021-01-08",
+            "execution": "2021-01-11",
+            "weight": 50.35224,
+            "trade": false
+          },
+          {
+            "signal": "2021-07-07",
+            "execution": "2021-07-08",
+            "weight": 54.75804,
+            "trade": true
+          },
+          {
+            "signal": "2022-01-10",
+            "execution": "2022-01-11",
+            "weight": 53.6881,
+            "trade": true
+          },
+          {
+            "signal": "2022-07-07",
+            "execution": "2022-07-08",
+            "weight": 45.40371,
+            "trade": true
+          },
+          {
+            "signal": "2023-01-09",
+            "execution": "2023-01-10",
+            "weight": 49.29125,
+            "trade": false
+          },
+          {
+            "signal": "2023-07-07",
+            "execution": "2023-07-10",
+            "weight": 51.64068,
+            "trade": false
+          },
+          {
+            "signal": "2024-01-08",
+            "execution": "2024-01-09",
+            "weight": 53.53166,
+            "trade": true
+          },
+          {
+            "signal": "2024-07-05",
+            "execution": "2024-07-08",
+            "weight": 53.00515,
+            "trade": true
+          },
+          {
+            "signal": "2025-01-08",
+            "execution": "2025-01-09",
+            "weight": 47.0571,
+            "trade": true
+          },
+          {
+            "signal": "2025-07-07",
+            "execution": "2025-07-08",
+            "weight": 51.99336,
+            "trade": false
+          },
+          {
+            "signal": "2026-01-09",
+            "execution": "2026-01-12",
+            "weight": 46.03092,
+            "trade": true
+          },
+          {
+            "signal": "2026-07-07",
+            "execution": "2026-07-08",
+            "weight": 47.07887,
+            "trade": true
+          }
+        ],
+        "band3": [
+          {
+            "signal": "2020-07-07",
+            "execution": "2020-07-08",
+            "weight": 46.20101,
+            "trade": true
+          },
+          {
+            "signal": "2021-01-08",
+            "execution": "2021-01-11",
+            "weight": 50.35224,
+            "trade": false
+          },
+          {
+            "signal": "2021-07-07",
+            "execution": "2021-07-08",
+            "weight": 54.75804,
+            "trade": true
+          },
+          {
+            "signal": "2022-01-10",
+            "execution": "2022-01-11",
+            "weight": 53.6881,
+            "trade": true
+          },
+          {
+            "signal": "2022-07-07",
+            "execution": "2022-07-08",
+            "weight": 45.40371,
+            "trade": true
+          },
+          {
+            "signal": "2023-01-09",
+            "execution": "2023-01-10",
+            "weight": 49.29125,
+            "trade": false
+          },
+          {
+            "signal": "2023-07-07",
+            "execution": "2023-07-10",
+            "weight": 51.64068,
+            "trade": false
+          },
+          {
+            "signal": "2024-01-08",
+            "execution": "2024-01-09",
+            "weight": 53.53166,
+            "trade": true
+          },
+          {
+            "signal": "2024-07-05",
+            "execution": "2024-07-08",
+            "weight": 53.00515,
+            "trade": true
+          },
+          {
+            "signal": "2025-01-08",
+            "execution": "2025-01-09",
+            "weight": 47.0571,
+            "trade": false
+          },
+          {
+            "signal": "2025-07-07",
+            "execution": "2025-07-08",
+            "weight": 49.04554,
+            "trade": false
+          },
+          {
+            "signal": "2026-01-09",
+            "execution": "2026-01-12",
+            "weight": 43.11752,
+            "trade": true
+          },
+          {
+            "signal": "2026-07-07",
+            "execution": "2026-07-08",
+            "weight": 47.07446,
+            "trade": false
+          }
+        ]
+      }
+    },
+    "10-freeze": {
+      "rows": {
+        "semi": {
+          "ann": 10.502541,
+          "dd": -12.371601,
+          "dR": 0.0,
+          "dD": 0.0,
+          "passed": false,
+          "trades": 13
+        },
+        "band2": {
+          "ann": 10.533888,
+          "dd": -12.398289,
+          "dR": 0.031347,
+          "dD": 0.026688,
+          "passed": true,
+          "trades": 8
+        },
+        "band3": {
+          "ann": 10.598394,
+          "dd": -12.398289,
+          "dR": 0.095854,
+          "dD": 0.026688,
+          "passed": true,
+          "trades": 7
+        }
+      },
+      "history": {
+        "semi": [
+          {
+            "signal": "2020-06-30",
+            "execution": "2020-07-15",
+            "weight": 45.18485,
+            "trade": true
+          },
+          {
+            "signal": "2020-12-31",
+            "execution": "2021-01-18",
+            "weight": 51.41118,
+            "trade": true
+          },
+          {
+            "signal": "2021-06-30",
+            "execution": "2021-07-15",
+            "weight": 53.25745,
+            "trade": true
+          },
+          {
+            "signal": "2021-12-31",
+            "execution": "2022-01-18",
+            "weight": 53.06925,
+            "trade": true
+          },
+          {
+            "signal": "2022-06-30",
+            "execution": "2022-07-15",
+            "weight": 46.91266,
+            "trade": true
+          },
+          {
+            "signal": "2022-12-30",
+            "execution": "2023-01-17",
+            "weight": 49.15649,
+            "trade": true
+          },
+          {
+            "signal": "2023-06-30",
+            "execution": "2023-07-17",
+            "weight": 51.57461,
+            "trade": true
+          },
+          {
+            "signal": "2023-12-29",
+            "execution": "2024-01-16",
+            "weight": 50.88574,
+            "trade": true
+          },
+          {
+            "signal": "2024-06-28",
+            "execution": "2024-07-15",
+            "weight": 54.56766,
+            "trade": true
+          },
+          {
+            "signal": "2024-12-31",
+            "execution": "2025-01-16",
+            "weight": 47.6224,
+            "trade": true
+          },
+          {
+            "signal": "2025-06-30",
+            "execution": "2025-07-15",
+            "weight": 50.64592,
+            "trade": true
+          },
+          {
+            "signal": "2025-12-31",
+            "execution": "2026-01-19",
+            "weight": 46.41473,
+            "trade": true
+          },
+          {
+            "signal": "2026-06-30",
+            "execution": "2026-07-15",
+            "weight": 43.03062,
+            "trade": true
+          }
+        ],
+        "band2": [
+          {
+            "signal": "2020-06-30",
+            "execution": "2020-07-15",
+            "weight": 45.18485,
+            "trade": true
+          },
+          {
+            "signal": "2020-12-31",
+            "execution": "2021-01-18",
+            "weight": 51.41118,
+            "trade": false
+          },
+          {
+            "signal": "2021-06-30",
+            "execution": "2021-07-15",
+            "weight": 54.6463,
+            "trade": true
+          },
+          {
+            "signal": "2021-12-31",
+            "execution": "2022-01-18",
+            "weight": 53.03956,
+            "trade": true
+          },
+          {
+            "signal": "2022-06-30",
+            "execution": "2022-07-15",
+            "weight": 46.91234,
+            "trade": true
+          },
+          {
+            "signal": "2022-12-30",
+            "execution": "2023-01-17",
+            "weight": 49.15649,
+            "trade": false
+          },
+          {
+            "signal": "2023-06-30",
+            "execution": "2023-07-17",
+            "weight": 50.75779,
+            "trade": false
+          },
+          {
+            "signal": "2023-12-29",
+            "execution": "2024-01-16",
+            "weight": 51.62639,
+            "trade": false
+          },
+          {
+            "signal": "2024-06-28",
+            "execution": "2024-07-15",
+            "weight": 56.17982,
+            "trade": true
+          },
+          {
+            "signal": "2024-12-31",
+            "execution": "2025-01-16",
+            "weight": 47.60854,
+            "trade": true
+          },
+          {
+            "signal": "2025-06-30",
+            "execution": "2025-07-15",
+            "weight": 50.64621,
+            "trade": false
+          },
+          {
+            "signal": "2025-12-31",
+            "execution": "2026-01-19",
+            "weight": 47.04083,
+            "trade": true
+          },
+          {
+            "signal": "2026-06-30",
+            "execution": "2026-07-15",
+            "weight": 43.0388,
+            "trade": true
+          }
+        ],
+        "band3": [
+          {
+            "signal": "2020-06-30",
+            "execution": "2020-07-15",
+            "weight": 45.18485,
+            "trade": true
+          },
+          {
+            "signal": "2020-12-31",
+            "execution": "2021-01-18",
+            "weight": 51.41118,
+            "trade": false
+          },
+          {
+            "signal": "2021-06-30",
+            "execution": "2021-07-15",
+            "weight": 54.6463,
+            "trade": true
+          },
+          {
+            "signal": "2021-12-31",
+            "execution": "2022-01-18",
+            "weight": 53.03956,
+            "trade": true
+          },
+          {
+            "signal": "2022-06-30",
+            "execution": "2022-07-15",
+            "weight": 46.91234,
+            "trade": true
+          },
+          {
+            "signal": "2022-12-30",
+            "execution": "2023-01-17",
+            "weight": 49.15649,
+            "trade": false
+          },
+          {
+            "signal": "2023-06-30",
+            "execution": "2023-07-17",
+            "weight": 50.75779,
+            "trade": false
+          },
+          {
+            "signal": "2023-12-29",
+            "execution": "2024-01-16",
+            "weight": 51.62639,
+            "trade": false
+          },
+          {
+            "signal": "2024-06-28",
+            "execution": "2024-07-15",
+            "weight": 56.17982,
+            "trade": true
+          },
+          {
+            "signal": "2024-12-31",
+            "execution": "2025-01-16",
+            "weight": 47.60854,
+            "trade": false
+          },
+          {
+            "signal": "2025-06-30",
+            "execution": "2025-07-15",
+            "weight": 48.20506,
+            "trade": false
+          },
+          {
+            "signal": "2025-12-31",
+            "execution": "2026-01-19",
+            "weight": 44.61637,
+            "trade": true
+          },
+          {
+            "signal": "2026-06-30",
+            "execution": "2026-07-15",
+            "weight": 43.0072,
+            "trade": true
+          }
+        ]
+      }
+    },
+    "10-refresh": {
+      "rows": {
+        "semi": {
+          "ann": 10.382039,
+          "dd": -12.343489,
+          "dR": 0.0,
+          "dD": 0.0,
+          "passed": false,
+          "trades": 13
+        },
+        "band2": {
+          "ann": 10.264426,
+          "dd": -12.372152,
+          "dR": -0.117613,
+          "dD": 0.028664,
+          "passed": false,
+          "trades": 9
+        },
+        "band3": {
+          "ann": 10.274537,
+          "dd": -12.335509,
+          "dR": -0.107502,
+          "dD": -0.00798,
+          "passed": false,
+          "trades": 6
+        }
+      },
+      "history": {
+        "semi": [
+          {
+            "signal": "2020-07-14",
+            "execution": "2020-07-15",
+            "weight": 44.73348,
+            "trade": true
+          },
+          {
+            "signal": "2021-01-15",
+            "execution": "2021-01-18",
+            "weight": 52.14164,
+            "trade": true
+          },
+          {
+            "signal": "2021-07-14",
+            "execution": "2021-07-15",
+            "weight": 54.20286,
+            "trade": true
+          },
+          {
+            "signal": "2022-01-17",
+            "execution": "2022-01-18",
+            "weight": 53.10053,
+            "trade": true
+          },
+          {
+            "signal": "2022-07-14",
+            "execution": "2022-07-15",
+            "weight": 45.59459,
+            "trade": true
+          },
+          {
+            "signal": "2023-01-16",
+            "execution": "2023-01-17",
+            "weight": 49.1198,
+            "trade": true
+          },
+          {
+            "signal": "2023-07-14",
+            "execution": "2023-07-17",
+            "weight": 53.09822,
+            "trade": true
+          },
+          {
+            "signal": "2024-01-15",
+            "execution": "2024-01-16",
+            "weight": 51.74112,
+            "trade": true
+          },
+          {
+            "signal": "2024-07-12",
+            "execution": "2024-07-15",
+            "weight": 52.67208,
+            "trade": true
+          },
+          {
+            "signal": "2025-01-15",
+            "execution": "2025-01-16",
+            "weight": 46.8603,
+            "trade": true
+          },
+          {
+            "signal": "2025-07-14",
+            "execution": "2025-07-15",
+            "weight": 51.98178,
+            "trade": true
+          },
+          {
+            "signal": "2026-01-16",
+            "execution": "2026-01-19",
+            "weight": 43.83949,
+            "trade": true
+          },
+          {
+            "signal": "2026-07-14",
+            "execution": "2026-07-15",
+            "weight": 48.49534,
+            "trade": true
+          }
+        ],
+        "band2": [
+          {
+            "signal": "2020-07-14",
+            "execution": "2020-07-15",
+            "weight": 44.73348,
+            "trade": true
+          },
+          {
+            "signal": "2021-01-15",
+            "execution": "2021-01-18",
+            "weight": 52.14164,
+            "trade": true
+          },
+          {
+            "signal": "2021-07-14",
+            "execution": "2021-07-15",
+            "weight": 54.20286,
+            "trade": true
+          },
+          {
+            "signal": "2022-01-17",
+            "execution": "2022-01-18",
+            "weight": 53.10053,
+            "trade": true
+          },
+          {
+            "signal": "2022-07-14",
+            "execution": "2022-07-15",
+            "weight": 45.59459,
+            "trade": true
+          },
+          {
+            "signal": "2023-01-16",
+            "execution": "2023-01-17",
+            "weight": 49.1198,
+            "trade": false
+          },
+          {
+            "signal": "2023-07-14",
+            "execution": "2023-07-17",
+            "weight": 52.22089,
+            "trade": true
+          },
+          {
+            "signal": "2024-01-15",
+            "execution": "2024-01-16",
+            "weight": 51.74254,
+            "trade": false
+          },
+          {
+            "signal": "2024-07-12",
+            "execution": "2024-07-15",
+            "weight": 54.40641,
+            "trade": true
+          },
+          {
+            "signal": "2025-01-15",
+            "execution": "2025-01-16",
+            "weight": 46.85669,
+            "trade": true
+          },
+          {
+            "signal": "2025-07-14",
+            "execution": "2025-07-15",
+            "weight": 51.98177,
+            "trade": false
+          },
+          {
+            "signal": "2026-01-16",
+            "execution": "2026-01-19",
+            "weight": 45.80023,
+            "trade": true
+          },
+          {
+            "signal": "2026-07-14",
+            "execution": "2026-07-15",
+            "weight": 48.49152,
+            "trade": false
+          }
+        ],
+        "band3": [
+          {
+            "signal": "2020-07-14",
+            "execution": "2020-07-15",
+            "weight": 44.73348,
+            "trade": true
+          },
+          {
+            "signal": "2021-01-15",
+            "execution": "2021-01-18",
+            "weight": 52.14164,
+            "trade": false
+          },
+          {
+            "signal": "2021-07-14",
+            "execution": "2021-07-15",
+            "weight": 56.32185,
+            "trade": true
+          },
+          {
+            "signal": "2022-01-17",
+            "execution": "2022-01-18",
+            "weight": 53.09153,
+            "trade": true
+          },
+          {
+            "signal": "2022-07-14",
+            "execution": "2022-07-15",
+            "weight": 45.59459,
+            "trade": true
+          },
+          {
+            "signal": "2023-01-16",
+            "execution": "2023-01-17",
+            "weight": 49.1198,
+            "trade": false
+          },
+          {
+            "signal": "2023-07-14",
+            "execution": "2023-07-17",
+            "weight": 52.22089,
+            "trade": false
+          },
+          {
+            "signal": "2024-01-15",
+            "execution": "2024-01-16",
+            "weight": 53.96091,
+            "trade": true
+          },
+          {
+            "signal": "2024-07-12",
+            "execution": "2024-07-15",
+            "weight": 52.67208,
+            "trade": false
+          },
+          {
+            "signal": "2025-01-15",
+            "execution": "2025-01-16",
+            "weight": 49.53639,
+            "trade": false
+          },
+          {
+            "signal": "2025-07-14",
+            "execution": "2025-07-15",
+            "weight": 51.52163,
+            "trade": false
+          },
+          {
+            "signal": "2026-01-16",
+            "execution": "2026-01-19",
+            "weight": 45.34314,
+            "trade": true
+          },
+          {
+            "signal": "2026-07-14",
+            "execution": "2026-07-15",
+            "weight": 48.49241,
+            "trade": false
+          }
+        ]
+      }
+    }
+  },
+  "0.002": {
+    "0-freeze": {
+      "rows": {
+        "semi": {
+          "ann": 9.914043,
+          "dd": -12.590831,
+          "dR": 0.0,
+          "dD": 0.0,
+          "passed": false,
+          "trades": 13
+        },
+        "band2": {
+          "ann": 9.952718,
+          "dd": -12.606201,
+          "dR": 0.038675,
+          "dD": 0.01537,
+          "passed": true,
+          "trades": 9
+        },
+        "band3": {
+          "ann": 10.036959,
+          "dd": -12.606201,
+          "dR": 0.122917,
+          "dD": 0.01537,
+          "passed": true,
+          "trades": 7
+        }
+      },
+      "history": {
+        "semi": [
+          {
+            "signal": "2020-06-30",
+            "execution": "2020-07-01",
+            "weight": 45.33337,
+            "trade": true
+          },
+          {
+            "signal": "2020-12-31",
+            "execution": "2021-01-04",
+            "weight": 52.24123,
+            "trade": true
+          },
+          {
+            "signal": "2021-06-30",
+            "execution": "2021-07-01",
+            "weight": 53.4158,
+            "trade": true
+          },
+          {
+            "signal": "2021-12-31",
+            "execution": "2022-01-04",
+            "weight": 53.30581,
+            "trade": true
+          },
+          {
+            "signal": "2022-06-30",
+            "execution": "2022-07-01",
+            "weight": 46.90456,
+            "trade": true
+          },
+          {
+            "signal": "2022-12-30",
+            "execution": "2023-01-03",
+            "weight": 49.19654,
+            "trade": true
+          },
+          {
+            "signal": "2023-06-30",
+            "execution": "2023-07-03",
+            "weight": 51.73074,
+            "trade": true
+          },
+          {
+            "signal": "2023-12-29",
+            "execution": "2024-01-02",
+            "weight": 50.98307,
+            "trade": true
+          },
+          {
+            "signal": "2024-06-28",
+            "execution": "2024-07-01",
+            "weight": 54.65191,
+            "trade": true
+          },
+          {
+            "signal": "2024-12-31",
+            "execution": "2025-01-02",
+            "weight": 47.88777,
+            "trade": true
+          },
+          {
+            "signal": "2025-06-30",
+            "execution": "2025-07-01",
+            "weight": 50.71018,
+            "trade": true
+          },
+          {
+            "signal": "2025-12-31",
+            "execution": "2026-01-05",
+            "weight": 46.62265,
+            "trade": true
+          },
+          {
+            "signal": "2026-06-30",
+            "execution": "2026-07-01",
+            "weight": 43.17908,
+            "trade": true
+          }
+        ],
+        "band2": [
+          {
+            "signal": "2020-06-30",
+            "execution": "2020-07-01",
+            "weight": 45.33337,
+            "trade": true
+          },
+          {
+            "signal": "2020-12-31",
+            "execution": "2021-01-04",
+            "weight": 52.24123,
+            "trade": true
+          },
+          {
+            "signal": "2021-06-30",
+            "execution": "2021-07-01",
+            "weight": 53.4158,
+            "trade": true
+          },
+          {
+            "signal": "2021-12-31",
+            "execution": "2022-01-04",
+            "weight": 53.30581,
+            "trade": true
+          },
+          {
+            "signal": "2022-06-30",
+            "execution": "2022-07-01",
+            "weight": 46.90456,
+            "trade": true
+          },
+          {
+            "signal": "2022-12-30",
+            "execution": "2023-01-03",
+            "weight": 49.19654,
+            "trade": false
+          },
+          {
+            "signal": "2023-06-30",
+            "execution": "2023-07-03",
+            "weight": 50.92806,
+            "trade": false
+          },
+          {
+            "signal": "2023-12-29",
+            "execution": "2024-01-02",
+            "weight": 51.90939,
+            "trade": false
+          },
+          {
+            "signal": "2024-06-28",
+            "execution": "2024-07-01",
+            "weight": 56.5386,
+            "trade": true
+          },
+          {
+            "signal": "2024-12-31",
+            "execution": "2025-01-02",
+            "weight": 47.88688,
+            "trade": true
+          },
+          {
+            "signal": "2025-06-30",
+            "execution": "2025-07-01",
+            "weight": 50.71019,
+            "trade": false
+          },
+          {
+            "signal": "2025-12-31",
+            "execution": "2026-01-05",
+            "weight": 47.33015,
+            "trade": true
+          },
+          {
+            "signal": "2026-06-30",
+            "execution": "2026-07-01",
+            "weight": 43.18145,
+            "trade": true
+          }
+        ],
+        "band3": [
+          {
+            "signal": "2020-06-30",
+            "execution": "2020-07-01",
+            "weight": 45.33337,
+            "trade": true
+          },
+          {
+            "signal": "2020-12-31",
+            "execution": "2021-01-04",
+            "weight": 52.24123,
+            "trade": false
+          },
+          {
+            "signal": "2021-06-30",
+            "execution": "2021-07-01",
+            "weight": 55.63888,
+            "trade": true
+          },
+          {
+            "signal": "2021-12-31",
+            "execution": "2022-01-04",
+            "weight": 53.30747,
+            "trade": true
+          },
+          {
+            "signal": "2022-06-30",
+            "execution": "2022-07-01",
+            "weight": 46.90456,
+            "trade": true
+          },
+          {
+            "signal": "2022-12-30",
+            "execution": "2023-01-03",
+            "weight": 49.19654,
+            "trade": false
+          },
+          {
+            "signal": "2023-06-30",
+            "execution": "2023-07-03",
+            "weight": 50.92806,
+            "trade": false
+          },
+          {
+            "signal": "2023-12-29",
+            "execution": "2024-01-02",
+            "weight": 51.90939,
+            "trade": false
+          },
+          {
+            "signal": "2024-06-28",
+            "execution": "2024-07-01",
+            "weight": 56.5386,
+            "trade": true
+          },
+          {
+            "signal": "2024-12-31",
+            "execution": "2025-01-02",
+            "weight": 47.88688,
+            "trade": false
+          },
+          {
+            "signal": "2025-06-30",
+            "execution": "2025-07-01",
+            "weight": 48.5934,
+            "trade": false
+          },
+          {
+            "signal": "2025-12-31",
+            "execution": "2026-01-05",
+            "weight": 45.225,
+            "trade": true
+          },
+          {
+            "signal": "2026-06-30",
+            "execution": "2026-07-01",
+            "weight": 43.17441,
+            "trade": true
+          }
+        ]
+      }
+    },
+    "1-freeze": {
+      "rows": {
+        "semi": {
+          "ann": 9.908091,
+          "dd": -12.519054,
+          "dR": 0.0,
+          "dD": 0.0,
+          "passed": false,
+          "trades": 13
+        },
+        "band2": {
+          "ann": 9.942985,
+          "dd": -12.505259,
+          "dR": 0.034895,
+          "dD": -0.013795,
+          "passed": true,
+          "trades": 9
+        },
+        "band3": {
+          "ann": 10.041189,
+          "dd": -12.505259,
+          "dR": 0.133099,
+          "dD": -0.013795,
+          "passed": true,
+          "trades": 7
+        }
+      },
+      "history": {
+        "semi": [
+          {
+            "signal": "2020-06-30",
+            "execution": "2020-07-02",
+            "weight": 45.33337,
+            "trade": true
+          },
+          {
+            "signal": "2020-12-31",
+            "execution": "2021-01-05",
+            "weight": 52.17902,
+            "trade": true
+          },
+          {
+            "signal": "2021-06-30",
+            "execution": "2021-07-02",
+            "weight": 53.42218,
+            "trade": true
+          },
+          {
+            "signal": "2021-12-31",
+            "execution": "2022-01-05",
+            "weight": 53.30979,
+            "trade": true
+          },
+          {
+            "signal": "2022-06-30",
+            "execution": "2022-07-04",
+            "weight": 46.93308,
+            "trade": true
+          },
+          {
+            "signal": "2022-12-30",
+            "execution": "2023-01-04",
+            "weight": 49.20761,
+            "trade": true
+          },
+          {
+            "signal": "2023-06-30",
+            "execution": "2023-07-04",
+            "weight": 51.72865,
+            "trade": true
+          },
+          {
+            "signal": "2023-12-29",
+            "execution": "2024-01-03",
+            "weight": 50.9912,
+            "trade": true
+          },
+          {
+            "signal": "2024-06-28",
+            "execution": "2024-07-02",
+            "weight": 54.65315,
+            "trade": true
+          },
+          {
+            "signal": "2024-12-31",
+            "execution": "2025-01-03",
+            "weight": 47.92875,
+            "trade": true
+          },
+          {
+            "signal": "2025-06-30",
+            "execution": "2025-07-02",
+            "weight": 50.72898,
+            "trade": true
+          },
+          {
+            "signal": "2025-12-31",
+            "execution": "2026-01-06",
+            "weight": 46.62511,
+            "trade": true
+          },
+          {
+            "signal": "2026-06-30",
+            "execution": "2026-07-02",
+            "weight": 43.15264,
+            "trade": true
+          }
+        ],
+        "band2": [
+          {
+            "signal": "2020-06-30",
+            "execution": "2020-07-02",
+            "weight": 45.33337,
+            "trade": true
+          },
+          {
+            "signal": "2020-12-31",
+            "execution": "2021-01-05",
+            "weight": 52.17902,
+            "trade": true
+          },
+          {
+            "signal": "2021-06-30",
+            "execution": "2021-07-02",
+            "weight": 53.42218,
+            "trade": true
+          },
+          {
+            "signal": "2021-12-31",
+            "execution": "2022-01-05",
+            "weight": 53.30979,
+            "trade": true
+          },
+          {
+            "signal": "2022-06-30",
+            "execution": "2022-07-04",
+            "weight": 46.93308,
+            "trade": true
+          },
+          {
+            "signal": "2022-12-30",
+            "execution": "2023-01-04",
+            "weight": 49.20761,
+            "trade": false
+          },
+          {
+            "signal": "2023-06-30",
+            "execution": "2023-07-04",
+            "weight": 50.93913,
+            "trade": false
+          },
+          {
+            "signal": "2023-12-29",
+            "execution": "2024-01-03",
+            "weight": 51.92044,
+            "trade": false
+          },
+          {
+            "signal": "2024-06-28",
+            "execution": "2024-07-02",
+            "weight": 56.54948,
+            "trade": true
+          },
+          {
+            "signal": "2024-12-31",
+            "execution": "2025-01-03",
+            "weight": 47.94454,
+            "trade": true
+          },
+          {
+            "signal": "2025-06-30",
+            "execution": "2025-07-02",
+            "weight": 50.72881,
+            "trade": false
+          },
+          {
+            "signal": "2025-12-31",
+            "execution": "2026-01-06",
+            "weight": 47.34873,
+            "trade": true
+          },
+          {
+            "signal": "2026-06-30",
+            "execution": "2026-07-02",
+            "weight": 43.16073,
+            "trade": true
+          }
+        ],
+        "band3": [
+          {
+            "signal": "2020-06-30",
+            "execution": "2020-07-02",
+            "weight": 45.33337,
+            "trade": true
+          },
+          {
+            "signal": "2020-12-31",
+            "execution": "2021-01-05",
+            "weight": 52.17902,
+            "trade": false
+          },
+          {
+            "signal": "2021-06-30",
+            "execution": "2021-07-02",
+            "weight": 55.57734,
+            "trade": true
+          },
+          {
+            "signal": "2021-12-31",
+            "execution": "2022-01-05",
+            "weight": 53.31389,
+            "trade": true
+          },
+          {
+            "signal": "2022-06-30",
+            "execution": "2022-07-04",
+            "weight": 46.93311,
+            "trade": true
+          },
+          {
+            "signal": "2022-12-30",
+            "execution": "2023-01-04",
+            "weight": 49.20761,
+            "trade": false
+          },
+          {
+            "signal": "2023-06-30",
+            "execution": "2023-07-04",
+            "weight": 50.93913,
+            "trade": false
+          },
+          {
+            "signal": "2023-12-29",
+            "execution": "2024-01-03",
+            "weight": 51.92044,
+            "trade": false
+          },
+          {
+            "signal": "2024-06-28",
+            "execution": "2024-07-02",
+            "weight": 56.54948,
+            "trade": true
+          },
+          {
+            "signal": "2024-12-31",
+            "execution": "2025-01-03",
+            "weight": 47.94454,
+            "trade": false
+          },
+          {
+            "signal": "2025-06-30",
+            "execution": "2025-07-02",
+            "weight": 48.65112,
+            "trade": false
+          },
+          {
+            "signal": "2025-12-31",
+            "execution": "2026-01-06",
+            "weight": 45.28224,
+            "trade": true
+          },
+          {
+            "signal": "2026-06-30",
+            "execution": "2026-07-02",
+            "weight": 43.13764,
+            "trade": true
+          }
+        ]
+      }
+    },
+    "1-refresh": {
+      "rows": {
+        "semi": {
+          "ann": 9.88045,
+          "dd": -12.51463,
+          "dR": 0.0,
+          "dD": 0.0,
+          "passed": false,
+          "trades": 13
+        },
+        "band2": {
+          "ann": 9.871024,
+          "dd": -12.51465,
+          "dR": -0.009426,
+          "dD": 2e-05,
+          "passed": false,
+          "trades": 9
+        },
+        "band3": {
+          "ann": 10.0355,
+          "dd": -12.498059,
+          "dR": 0.15505,
+          "dD": -0.016571,
+          "passed": true,
+          "trades": 7
+        }
+      },
+      "history": {
+        "semi": [
+          {
+            "signal": "2020-07-01",
+            "execution": "2020-07-02",
+            "weight": 45.85037,
+            "trade": true
+          },
+          {
+            "signal": "2021-01-04",
+            "execution": "2021-01-05",
+            "weight": 51.09828,
+            "trade": true
+          },
+          {
+            "signal": "2021-07-01",
+            "execution": "2021-07-02",
+            "weight": 54.3529,
+            "trade": true
+          },
+          {
+            "signal": "2022-01-04",
+            "execution": "2022-01-05",
+            "weight": 53.42332,
+            "trade": true
+          },
+          {
+            "signal": "2022-07-01",
+            "execution": "2022-07-04",
+            "weight": 46.56666,
+            "trade": true
+          },
+          {
+            "signal": "2023-01-03",
+            "execution": "2023-01-04",
+            "weight": 49.17171,
+            "trade": true
+          },
+          {
+            "signal": "2023-07-03",
+            "execution": "2023-07-04",
+            "weight": 51.96527,
+            "trade": true
+          },
+          {
+            "signal": "2024-01-02",
+            "execution": "2024-01-03",
+            "weight": 51.11938,
+            "trade": true
+          },
+          {
+            "signal": "2024-07-01",
+            "execution": "2024-07-02",
+            "weight": 54.65463,
+            "trade": true
+          },
+          {
+            "signal": "2025-01-02",
+            "execution": "2025-01-03",
+            "weight": 46.92899,
+            "trade": true
+          },
+          {
+            "signal": "2025-07-01",
+            "execution": "2025-07-02",
+            "weight": 51.43663,
+            "trade": true
+          },
+          {
+            "signal": "2026-01-05",
+            "execution": "2026-01-06",
+            "weight": 45.7208,
+            "trade": true
+          },
+          {
+            "signal": "2026-07-01",
+            "execution": "2026-07-02",
+            "weight": 44.33925,
+            "trade": true
+          }
+        ],
+        "band2": [
+          {
+            "signal": "2020-07-01",
+            "execution": "2020-07-02",
+            "weight": 45.85037,
+            "trade": true
+          },
+          {
+            "signal": "2021-01-04",
+            "execution": "2021-01-05",
+            "weight": 51.09828,
+            "trade": false
+          },
+          {
+            "signal": "2021-07-01",
+            "execution": "2021-07-02",
+            "weight": 55.44433,
+            "trade": true
+          },
+          {
+            "signal": "2022-01-04",
+            "execution": "2022-01-05",
+            "weight": 53.42209,
+            "trade": true
+          },
+          {
+            "signal": "2022-07-01",
+            "execution": "2022-07-04",
+            "weight": 46.56666,
+            "trade": true
+          },
+          {
+            "signal": "2023-01-03",
+            "execution": "2023-01-04",
+            "weight": 49.17171,
+            "trade": false
+          },
+          {
+            "signal": "2023-07-03",
+            "execution": "2023-07-04",
+            "weight": 51.13725,
+            "trade": false
+          },
+          {
+            "signal": "2024-01-02",
+            "execution": "2024-01-03",
+            "weight": 52.25672,
+            "trade": true
+          },
+          {
+            "signal": "2024-07-01",
+            "execution": "2024-07-02",
+            "weight": 54.6519,
+            "trade": true
+          },
+          {
+            "signal": "2025-01-02",
+            "execution": "2025-01-03",
+            "weight": 46.92899,
+            "trade": true
+          },
+          {
+            "signal": "2025-07-01",
+            "execution": "2025-07-02",
+            "weight": 51.43663,
+            "trade": false
+          },
+          {
+            "signal": "2026-01-05",
+            "execution": "2026-01-06",
+            "weight": 47.15243,
+            "trade": true
+          },
+          {
+            "signal": "2026-07-01",
+            "execution": "2026-07-02",
+            "weight": 44.33965,
+            "trade": true
+          }
+        ],
+        "band3": [
+          {
+            "signal": "2020-07-01",
+            "execution": "2020-07-02",
+            "weight": 45.85037,
+            "trade": true
+          },
+          {
+            "signal": "2021-01-04",
+            "execution": "2021-01-05",
+            "weight": 51.09828,
+            "trade": false
+          },
+          {
+            "signal": "2021-07-01",
+            "execution": "2021-07-02",
+            "weight": 55.44433,
+            "trade": true
+          },
+          {
+            "signal": "2022-01-04",
+            "execution": "2022-01-05",
+            "weight": 53.42209,
+            "trade": true
+          },
+          {
+            "signal": "2022-07-01",
+            "execution": "2022-07-04",
+            "weight": 46.56666,
+            "trade": true
+          },
+          {
+            "signal": "2023-01-03",
+            "execution": "2023-01-04",
+            "weight": 49.17171,
+            "trade": false
+          },
+          {
+            "signal": "2023-07-03",
+            "execution": "2023-07-04",
+            "weight": 51.13725,
+            "trade": false
+          },
+          {
+            "signal": "2024-01-02",
+            "execution": "2024-01-03",
+            "weight": 52.25672,
+            "trade": false
+          },
+          {
+            "signal": "2024-07-01",
+            "execution": "2024-07-02",
+            "weight": 56.8851,
+            "trade": true
+          },
+          {
+            "signal": "2025-01-02",
+            "execution": "2025-01-03",
+            "weight": 46.92796,
+            "trade": true
+          },
+          {
+            "signal": "2025-07-01",
+            "execution": "2025-07-02",
+            "weight": 51.43663,
+            "trade": false
+          },
+          {
+            "signal": "2026-01-05",
+            "execution": "2026-01-06",
+            "weight": 47.15243,
+            "trade": false
+          },
+          {
+            "signal": "2026-07-01",
+            "execution": "2026-07-02",
+            "weight": 41.54737,
+            "trade": true
+          }
+        ]
+      }
+    },
+    "5-freeze": {
+      "rows": {
+        "semi": {
+          "ann": 9.868956,
+          "dd": -12.594611,
+          "dR": 0.0,
+          "dD": 0.0,
+          "passed": false,
+          "trades": 13
+        },
+        "band2": {
+          "ann": 9.930661,
+          "dd": -12.611784,
+          "dR": 0.061705,
+          "dD": 0.017174,
+          "passed": true,
+          "trades": 8
+        },
+        "band3": {
+          "ann": 9.980827,
+          "dd": -12.611784,
+          "dR": 0.11187,
+          "dD": 0.017174,
+          "passed": true,
+          "trades": 7
+        }
+      },
+      "history": {
+        "semi": [
+          {
+            "signal": "2020-06-30",
+            "execution": "2020-07-08",
+            "weight": 45.33337,
+            "trade": true
+          },
+          {
+            "signal": "2020-12-31",
+            "execution": "2021-01-11",
+            "weight": 51.74006,
+            "trade": true
+          },
+          {
+            "signal": "2021-06-30",
+            "execution": "2021-07-08",
+            "weight": 53.44784,
+            "trade": true
+          },
+          {
+            "signal": "2021-12-31",
+            "execution": "2022-01-11",
+            "weight": 53.24713,
+            "trade": true
+          },
+          {
+            "signal": "2022-06-30",
+            "execution": "2022-07-08",
+            "weight": 46.97639,
+            "trade": true
+          },
+          {
+            "signal": "2022-12-30",
+            "execution": "2023-01-10",
+            "weight": 49.21624,
+            "trade": true
+          },
+          {
+            "signal": "2023-06-30",
+            "execution": "2023-07-10",
+            "weight": 51.7206,
+            "trade": true
+          },
+          {
+            "signal": "2023-12-29",
+            "execution": "2024-01-09",
+            "weight": 50.98361,
+            "trade": true
+          },
+          {
+            "signal": "2024-06-28",
+            "execution": "2024-07-08",
+            "weight": 54.64419,
+            "trade": true
+          },
+          {
+            "signal": "2024-12-31",
+            "execution": "2025-01-09",
+            "weight": 47.88558,
+            "trade": true
+          },
+          {
+            "signal": "2025-06-30",
+            "execution": "2025-07-08",
+            "weight": 50.73732,
+            "trade": true
+          },
+          {
+            "signal": "2025-12-31",
+            "execution": "2026-01-12",
+            "weight": 46.63102,
+            "trade": true
+          },
+          {
+            "signal": "2026-06-30",
+            "execution": "2026-07-08",
+            "weight": 43.12043,
+            "trade": true
+          }
+        ],
+        "band2": [
+          {
+            "signal": "2020-06-30",
+            "execution": "2020-07-08",
+            "weight": 45.33337,
+            "trade": true
+          },
+          {
+            "signal": "2020-12-31",
+            "execution": "2021-01-11",
+            "weight": 51.74006,
+            "trade": false
+          },
+          {
+            "signal": "2021-06-30",
+            "execution": "2021-07-08",
+            "weight": 55.14276,
+            "trade": true
+          },
+          {
+            "signal": "2021-12-31",
+            "execution": "2022-01-11",
+            "weight": 53.21956,
+            "trade": true
+          },
+          {
+            "signal": "2022-06-30",
+            "execution": "2022-07-08",
+            "weight": 46.97578,
+            "trade": true
+          },
+          {
+            "signal": "2022-12-30",
+            "execution": "2023-01-10",
+            "weight": 49.21624,
+            "trade": false
+          },
+          {
+            "signal": "2023-06-30",
+            "execution": "2023-07-10",
+            "weight": 50.94775,
+            "trade": false
+          },
+          {
+            "signal": "2023-12-29",
+            "execution": "2024-01-09",
+            "weight": 51.92906,
+            "trade": false
+          },
+          {
+            "signal": "2024-06-28",
+            "execution": "2024-07-08",
+            "weight": 56.55797,
+            "trade": true
+          },
+          {
+            "signal": "2024-12-31",
+            "execution": "2025-01-09",
+            "weight": 47.88377,
+            "trade": true
+          },
+          {
+            "signal": "2025-06-30",
+            "execution": "2025-07-08",
+            "weight": 50.73735,
+            "trade": false
+          },
+          {
+            "signal": "2025-12-31",
+            "execution": "2026-01-12",
+            "weight": 47.35724,
+            "trade": true
+          },
+          {
+            "signal": "2026-06-30",
+            "execution": "2026-07-08",
+            "weight": 43.13548,
+            "trade": true
+          }
+        ],
+        "band3": [
+          {
+            "signal": "2020-06-30",
+            "execution": "2020-07-08",
+            "weight": 45.33337,
+            "trade": true
+          },
+          {
+            "signal": "2020-12-31",
+            "execution": "2021-01-11",
+            "weight": 51.74006,
+            "trade": false
+          },
+          {
+            "signal": "2021-06-30",
+            "execution": "2021-07-08",
+            "weight": 55.14276,
+            "trade": true
+          },
+          {
+            "signal": "2021-12-31",
+            "execution": "2022-01-11",
+            "weight": 53.21956,
+            "trade": true
+          },
+          {
+            "signal": "2022-06-30",
+            "execution": "2022-07-08",
+            "weight": 46.97578,
+            "trade": true
+          },
+          {
+            "signal": "2022-12-30",
+            "execution": "2023-01-10",
+            "weight": 49.21624,
+            "trade": false
+          },
+          {
+            "signal": "2023-06-30",
+            "execution": "2023-07-10",
+            "weight": 50.94775,
+            "trade": false
+          },
+          {
+            "signal": "2023-12-29",
+            "execution": "2024-01-09",
+            "weight": 51.92906,
+            "trade": false
+          },
+          {
+            "signal": "2024-06-28",
+            "execution": "2024-07-08",
+            "weight": 56.55797,
+            "trade": true
+          },
+          {
+            "signal": "2024-12-31",
+            "execution": "2025-01-09",
+            "weight": 47.88377,
+            "trade": false
+          },
+          {
+            "signal": "2025-06-30",
+            "execution": "2025-07-08",
+            "weight": 48.59029,
+            "trade": false
+          },
+          {
+            "signal": "2025-12-31",
+            "execution": "2026-01-12",
+            "weight": 45.22192,
+            "trade": true
+          },
+          {
+            "signal": "2026-06-30",
+            "execution": "2026-07-08",
+            "weight": 43.09127,
+            "trade": true
+          }
+        ]
+      }
+    },
+    "5-refresh": {
+      "rows": {
+        "semi": {
+          "ann": 9.775154,
+          "dd": -12.580807,
+          "dR": 0.0,
+          "dD": 0.0,
+          "passed": false,
+          "trades": 13
+        },
+        "band2": {
+          "ann": 9.805857,
+          "dd": -12.580795,
+          "dR": 0.030703,
+          "dD": -1.2e-05,
+          "passed": true,
+          "trades": 10
+        },
+        "band3": {
+          "ann": 9.679986,
+          "dd": -12.580795,
+          "dR": -0.095168,
+          "dD": -1.2e-05,
+          "passed": false,
+          "trades": 7
+        }
+      },
+      "history": {
+        "semi": [
+          {
+            "signal": "2020-07-07",
+            "execution": "2020-07-08",
+            "weight": 46.35,
+            "trade": true
+          },
+          {
+            "signal": "2021-01-08",
+            "execution": "2021-01-11",
+            "weight": 50.54118,
+            "trade": true
+          },
+          {
+            "signal": "2021-07-07",
+            "execution": "2021-07-08",
+            "weight": 54.58004,
+            "trade": true
+          },
+          {
+            "signal": "2022-01-10",
+            "execution": "2022-01-11",
+            "weight": 53.83964,
+            "trade": true
+          },
+          {
+            "signal": "2022-07-07",
+            "execution": "2022-07-08",
+            "weight": 45.43527,
+            "trade": true
+          },
+          {
+            "signal": "2023-01-09",
+            "execution": "2023-01-10",
+            "weight": 49.40315,
+            "trade": true
+          },
+          {
+            "signal": "2023-07-07",
+            "execution": "2023-07-10",
+            "weight": 52.46452,
+            "trade": true
+          },
+          {
+            "signal": "2024-01-08",
+            "execution": "2024-01-09",
+            "weight": 52.02982,
+            "trade": true
+          },
+          {
+            "signal": "2024-07-05",
+            "execution": "2024-07-08",
+            "weight": 53.06246,
+            "trade": true
+          },
+          {
+            "signal": "2025-01-08",
+            "execution": "2025-01-09",
+            "weight": 47.28516,
+            "trade": true
+          },
+          {
+            "signal": "2025-07-07",
+            "execution": "2025-07-08",
+            "weight": 52.10273,
+            "trade": true
+          },
+          {
+            "signal": "2026-01-09",
+            "execution": "2026-01-12",
+            "weight": 44.27854,
+            "trade": true
+          },
+          {
+            "signal": "2026-07-07",
+            "execution": "2026-07-08",
+            "weight": 47.21028,
+            "trade": true
+          }
+        ],
+        "band2": [
+          {
+            "signal": "2020-07-07",
+            "execution": "2020-07-08",
+            "weight": 46.35,
+            "trade": true
+          },
+          {
+            "signal": "2021-01-08",
+            "execution": "2021-01-11",
+            "weight": 50.54118,
+            "trade": false
+          },
+          {
+            "signal": "2021-07-07",
+            "execution": "2021-07-08",
+            "weight": 55.11616,
+            "trade": true
+          },
+          {
+            "signal": "2022-01-10",
+            "execution": "2022-01-11",
+            "weight": 53.83964,
+            "trade": true
+          },
+          {
+            "signal": "2022-07-07",
+            "execution": "2022-07-08",
+            "weight": 45.43527,
+            "trade": true
+          },
+          {
+            "signal": "2023-01-09",
+            "execution": "2023-01-10",
+            "weight": 49.40315,
+            "trade": false
+          },
+          {
+            "signal": "2023-07-07",
+            "execution": "2023-07-10",
+            "weight": 51.86829,
+            "trade": false
+          },
+          {
+            "signal": "2024-01-08",
+            "execution": "2024-01-09",
+            "weight": 53.88354,
+            "trade": true
+          },
+          {
+            "signal": "2024-07-05",
+            "execution": "2024-07-08",
+            "weight": 53.06109,
+            "trade": true
+          },
+          {
+            "signal": "2025-01-08",
+            "execution": "2025-01-09",
+            "weight": 47.28516,
+            "trade": true
+          },
+          {
+            "signal": "2025-07-07",
+            "execution": "2025-07-08",
+            "weight": 52.10273,
+            "trade": true
+          },
+          {
+            "signal": "2026-01-09",
+            "execution": "2026-01-12",
+            "weight": 44.27854,
+            "trade": true
+          },
+          {
+            "signal": "2026-07-07",
+            "execution": "2026-07-08",
+            "weight": 47.21028,
+            "trade": true
+          }
+        ],
+        "band3": [
+          {
+            "signal": "2020-07-07",
+            "execution": "2020-07-08",
+            "weight": 46.35,
+            "trade": true
+          },
+          {
+            "signal": "2021-01-08",
+            "execution": "2021-01-11",
+            "weight": 50.54118,
+            "trade": false
+          },
+          {
+            "signal": "2021-07-07",
+            "execution": "2021-07-08",
+            "weight": 55.11616,
+            "trade": true
+          },
+          {
+            "signal": "2022-01-10",
+            "execution": "2022-01-11",
+            "weight": 53.83964,
+            "trade": true
+          },
+          {
+            "signal": "2022-07-07",
+            "execution": "2022-07-08",
+            "weight": 45.43527,
+            "trade": true
+          },
+          {
+            "signal": "2023-01-09",
+            "execution": "2023-01-10",
+            "weight": 49.40315,
+            "trade": false
+          },
+          {
+            "signal": "2023-07-07",
+            "execution": "2023-07-10",
+            "weight": 51.86829,
+            "trade": false
+          },
+          {
+            "signal": "2024-01-08",
+            "execution": "2024-01-09",
+            "weight": 53.88354,
+            "trade": true
+          },
+          {
+            "signal": "2024-07-05",
+            "execution": "2024-07-08",
+            "weight": 53.06109,
+            "trade": true
+          },
+          {
+            "signal": "2025-01-08",
+            "execution": "2025-01-09",
+            "weight": 47.28516,
+            "trade": false
+          },
+          {
+            "signal": "2025-07-07",
+            "execution": "2025-07-08",
+            "weight": 49.384,
+            "trade": false
+          },
+          {
+            "signal": "2026-01-09",
+            "execution": "2026-01-12",
+            "weight": 43.67159,
+            "trade": true
+          },
+          {
+            "signal": "2026-07-07",
+            "execution": "2026-07-08",
+            "weight": 47.20936,
+            "trade": false
+          }
+        ]
+      }
+    },
+    "10-freeze": {
+      "rows": {
+        "semi": {
+          "ann": 9.889362,
+          "dd": -12.629926,
+          "dR": 0.0,
+          "dD": 0.0,
+          "passed": false,
+          "trades": 13
+        },
+        "band2": {
+          "ann": 9.93603,
+          "dd": -12.662098,
+          "dR": 0.046667,
+          "dD": 0.032171,
+          "passed": true,
+          "trades": 8
+        },
+        "band3": {
+          "ann": 9.989237,
+          "dd": -12.662098,
+          "dR": 0.099874,
+          "dD": 0.032171,
+          "passed": true,
+          "trades": 7
+        }
+      },
+      "history": {
+        "semi": [
+          {
+            "signal": "2020-06-30",
+            "execution": "2020-07-15",
+            "weight": 45.33337,
+            "trade": true
+          },
+          {
+            "signal": "2020-12-31",
+            "execution": "2021-01-18",
+            "weight": 51.60748,
+            "trade": true
+          },
+          {
+            "signal": "2021-06-30",
+            "execution": "2021-07-15",
+            "weight": 53.43009,
+            "trade": true
+          },
+          {
+            "signal": "2021-12-31",
+            "execution": "2022-01-18",
+            "weight": 53.22808,
+            "trade": true
+          },
+          {
+            "signal": "2022-06-30",
+            "execution": "2022-07-15",
+            "weight": 46.94014,
+            "trade": true
+          },
+          {
+            "signal": "2022-12-30",
+            "execution": "2023-01-17",
+            "weight": 49.24817,
+            "trade": true
+          },
+          {
+            "signal": "2023-06-30",
+            "execution": "2023-07-17",
+            "weight": 51.70797,
+            "trade": true
+          },
+          {
+            "signal": "2023-12-29",
+            "execution": "2024-01-16",
+            "weight": 50.99958,
+            "trade": true
+          },
+          {
+            "signal": "2024-06-28",
+            "execution": "2024-07-15",
+            "weight": 54.64714,
+            "trade": true
+          },
+          {
+            "signal": "2024-12-31",
+            "execution": "2025-01-16",
+            "weight": 47.84768,
+            "trade": true
+          },
+          {
+            "signal": "2025-06-30",
+            "execution": "2025-07-15",
+            "weight": 50.75115,
+            "trade": true
+          },
+          {
+            "signal": "2025-12-31",
+            "execution": "2026-01-19",
+            "weight": 46.64271,
+            "trade": true
+          },
+          {
+            "signal": "2026-06-30",
+            "execution": "2026-07-15",
+            "weight": 43.14632,
+            "trade": true
+          }
+        ],
+        "band2": [
+          {
+            "signal": "2020-06-30",
+            "execution": "2020-07-15",
+            "weight": 45.33337,
+            "trade": true
+          },
+          {
+            "signal": "2020-12-31",
+            "execution": "2021-01-18",
+            "weight": 51.60748,
+            "trade": false
+          },
+          {
+            "signal": "2021-06-30",
+            "execution": "2021-07-15",
+            "weight": 55.01139,
+            "trade": true
+          },
+          {
+            "signal": "2021-12-31",
+            "execution": "2022-01-18",
+            "weight": 53.19345,
+            "trade": true
+          },
+          {
+            "signal": "2022-06-30",
+            "execution": "2022-07-15",
+            "weight": 46.93976,
+            "trade": true
+          },
+          {
+            "signal": "2022-12-30",
+            "execution": "2023-01-17",
+            "weight": 49.24818,
+            "trade": false
+          },
+          {
+            "signal": "2023-06-30",
+            "execution": "2023-07-17",
+            "weight": 50.97969,
+            "trade": false
+          },
+          {
+            "signal": "2023-12-29",
+            "execution": "2024-01-16",
+            "weight": 51.96096,
+            "trade": false
+          },
+          {
+            "signal": "2024-06-28",
+            "execution": "2024-07-15",
+            "weight": 56.58936,
+            "trade": true
+          },
+          {
+            "signal": "2024-12-31",
+            "execution": "2025-01-16",
+            "weight": 47.83,
+            "trade": true
+          },
+          {
+            "signal": "2025-06-30",
+            "execution": "2025-07-15",
+            "weight": 50.75151,
+            "trade": false
+          },
+          {
+            "signal": "2025-12-31",
+            "execution": "2026-01-19",
+            "weight": 47.37138,
+            "trade": true
+          },
+          {
+            "signal": "2026-06-30",
+            "execution": "2026-07-15",
+            "weight": 43.15586,
+            "trade": true
+          }
+        ],
+        "band3": [
+          {
+            "signal": "2020-06-30",
+            "execution": "2020-07-15",
+            "weight": 45.33337,
+            "trade": true
+          },
+          {
+            "signal": "2020-12-31",
+            "execution": "2021-01-18",
+            "weight": 51.60748,
+            "trade": false
+          },
+          {
+            "signal": "2021-06-30",
+            "execution": "2021-07-15",
+            "weight": 55.01139,
+            "trade": true
+          },
+          {
+            "signal": "2021-12-31",
+            "execution": "2022-01-18",
+            "weight": 53.19345,
+            "trade": true
+          },
+          {
+            "signal": "2022-06-30",
+            "execution": "2022-07-15",
+            "weight": 46.93976,
+            "trade": true
+          },
+          {
+            "signal": "2022-12-30",
+            "execution": "2023-01-17",
+            "weight": 49.24818,
+            "trade": false
+          },
+          {
+            "signal": "2023-06-30",
+            "execution": "2023-07-17",
+            "weight": 50.97969,
+            "trade": false
+          },
+          {
+            "signal": "2023-12-29",
+            "execution": "2024-01-16",
+            "weight": 51.96096,
+            "trade": false
+          },
+          {
+            "signal": "2024-06-28",
+            "execution": "2024-07-15",
+            "weight": 56.58936,
+            "trade": true
+          },
+          {
+            "signal": "2024-12-31",
+            "execution": "2025-01-16",
+            "weight": 47.83,
+            "trade": false
+          },
+          {
+            "signal": "2025-06-30",
+            "execution": "2025-07-15",
+            "weight": 48.53646,
+            "trade": false
+          },
+          {
+            "signal": "2025-12-31",
+            "execution": "2026-01-19",
+            "weight": 45.16854,
+            "trade": true
+          },
+          {
+            "signal": "2026-06-30",
+            "execution": "2026-07-15",
+            "weight": 43.12706,
+            "trade": true
+          }
+        ]
+      }
+    },
+    "10-refresh": {
+      "rows": {
+        "semi": {
+          "ann": 9.766649,
+          "dd": -12.600089,
+          "dR": 0.0,
+          "dD": 0.0,
+          "passed": false,
+          "trades": 13
+        },
+        "band2": {
+          "ann": 9.733831,
+          "dd": -12.630775,
+          "dR": -0.032818,
+          "dD": 0.030686,
+          "passed": false,
+          "trades": 10
+        },
+        "band3": {
+          "ann": 9.673957,
+          "dd": -12.577839,
+          "dR": -0.092693,
+          "dD": -0.02225,
+          "passed": false,
+          "trades": 6
+        }
+      },
+      "history": {
+        "semi": [
+          {
+            "signal": "2020-07-14",
+            "execution": "2020-07-15",
+            "weight": 44.8818,
+            "trade": true
+          },
+          {
+            "signal": "2021-01-15",
+            "execution": "2021-01-18",
+            "weight": 52.3349,
+            "trade": true
+          },
+          {
+            "signal": "2021-07-14",
+            "execution": "2021-07-15",
+            "weight": 54.38226,
+            "trade": true
+          },
+          {
+            "signal": "2022-01-17",
+            "execution": "2022-01-18",
+            "weight": 53.23792,
+            "trade": true
+          },
+          {
+            "signal": "2022-07-14",
+            "execution": "2022-07-15",
+            "weight": 45.6448,
+            "trade": true
+          },
+          {
+            "signal": "2023-01-16",
+            "execution": "2023-01-17",
+            "weight": 49.21267,
+            "trade": true
+          },
+          {
+            "signal": "2023-07-14",
+            "execution": "2023-07-17",
+            "weight": 53.21789,
+            "trade": true
+          },
+          {
+            "signal": "2024-01-15",
+            "execution": "2024-01-16",
+            "weight": 51.86778,
+            "trade": true
+          },
+          {
+            "signal": "2024-07-12",
+            "execution": "2024-07-15",
+            "weight": 52.74049,
+            "trade": true
+          },
+          {
+            "signal": "2025-01-15",
+            "execution": "2025-01-16",
+            "weight": 47.06965,
+            "trade": true
+          },
+          {
+            "signal": "2025-07-14",
+            "execution": "2025-07-15",
+            "weight": 52.09167,
+            "trade": true
+          },
+          {
+            "signal": "2026-01-16",
+            "execution": "2026-01-19",
+            "weight": 44.06111,
+            "trade": true
+          },
+          {
+            "signal": "2026-07-14",
+            "execution": "2026-07-15",
+            "weight": 48.63569,
+            "trade": true
+          }
+        ],
+        "band2": [
+          {
+            "signal": "2020-07-14",
+            "execution": "2020-07-15",
+            "weight": 44.8818,
+            "trade": true
+          },
+          {
+            "signal": "2021-01-15",
+            "execution": "2021-01-18",
+            "weight": 52.3349,
+            "trade": true
+          },
+          {
+            "signal": "2021-07-14",
+            "execution": "2021-07-15",
+            "weight": 54.38226,
+            "trade": true
+          },
+          {
+            "signal": "2022-01-17",
+            "execution": "2022-01-18",
+            "weight": 53.23792,
+            "trade": true
+          },
+          {
+            "signal": "2022-07-14",
+            "execution": "2022-07-15",
+            "weight": 45.6448,
+            "trade": true
+          },
+          {
+            "signal": "2023-01-16",
+            "execution": "2023-01-17",
+            "weight": 49.21267,
+            "trade": false
+          },
+          {
+            "signal": "2023-07-14",
+            "execution": "2023-07-17",
+            "weight": 52.43344,
+            "trade": true
+          },
+          {
+            "signal": "2024-01-15",
+            "execution": "2024-01-16",
+            "weight": 51.86906,
+            "trade": false
+          },
+          {
+            "signal": "2024-07-12",
+            "execution": "2024-07-15",
+            "weight": 54.60012,
+            "trade": true
+          },
+          {
+            "signal": "2025-01-15",
+            "execution": "2025-01-16",
+            "weight": 47.06551,
+            "trade": true
+          },
+          {
+            "signal": "2025-07-14",
+            "execution": "2025-07-15",
+            "weight": 52.09166,
+            "trade": true
+          },
+          {
+            "signal": "2026-01-16",
+            "execution": "2026-01-19",
+            "weight": 44.06111,
+            "trade": true
+          },
+          {
+            "signal": "2026-07-14",
+            "execution": "2026-07-15",
+            "weight": 48.63569,
+            "trade": false
+          }
+        ],
+        "band3": [
+          {
+            "signal": "2020-07-14",
+            "execution": "2020-07-15",
+            "weight": 44.8818,
+            "trade": true
+          },
+          {
+            "signal": "2021-01-15",
+            "execution": "2021-01-18",
+            "weight": 52.3349,
+            "trade": false
+          },
+          {
+            "signal": "2021-07-14",
+            "execution": "2021-07-15",
+            "weight": 56.68991,
+            "trade": true
+          },
+          {
+            "signal": "2022-01-17",
+            "execution": "2022-01-18",
+            "weight": 53.22812,
+            "trade": true
+          },
+          {
+            "signal": "2022-07-14",
+            "execution": "2022-07-15",
+            "weight": 45.6448,
+            "trade": true
+          },
+          {
+            "signal": "2023-01-16",
+            "execution": "2023-01-17",
+            "weight": 49.21267,
+            "trade": false
+          },
+          {
+            "signal": "2023-07-14",
+            "execution": "2023-07-17",
+            "weight": 52.43344,
+            "trade": false
+          },
+          {
+            "signal": "2024-01-15",
+            "execution": "2024-01-16",
+            "weight": 54.29862,
+            "trade": true
+          },
+          {
+            "signal": "2024-07-12",
+            "execution": "2024-07-15",
+            "weight": 52.74049,
+            "trade": false
+          },
+          {
+            "signal": "2025-01-15",
+            "execution": "2025-01-16",
+            "weight": 49.81565,
+            "trade": false
+          },
+          {
+            "signal": "2025-07-14",
+            "execution": "2025-07-15",
+            "weight": 51.91032,
+            "trade": false
+          },
+          {
+            "signal": "2026-01-16",
+            "execution": "2026-01-19",
+            "weight": 45.95252,
+            "trade": true
+          },
+          {
+            "signal": "2026-07-14",
+            "execution": "2026-07-15",
+            "weight": 48.63201,
+            "trade": false
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,4 +1,5 @@
 // 总览首屏：红利低波＋四宽基择时（L-151 → L-152 深入研究）。L-155 单列再平衡复核。
+import threshold from '../../../docs/research/semiannual-2026-12-16/overview.json'
 import balance from '../../../docs/research/annual-rebalance-2026-12-16/overview.json'
 import React from 'react'
 import { Link } from 'react-router-dom'
@@ -36,6 +37,12 @@ export default function LowvolBroadCard({ onOpen }: { onOpen(rankId: string): vo
         规则④ {pair(s2020.rows.timing)}。六个预设改动里，「{LB.qualified.map(k => LB_NAMES[k]).join('、')}」四条筛选全过，
         两项合用，年化 {pct(combined.ann)}，较原方案多 {combined.vs.base.dR.toFixed(2)} 个百分点，最大回撤 {pct(combined.dd)}。空仓收益为固定假设。
         但去掉 {LB.exStrong.cut[0].slice(0, 7)}～{LB.exStrong.cut[1].slice(0, 7)} 红利强势期后，原方案对规则④年化少 {Math.abs(LB_EX_STRONG_VS_TIMING.dR).toFixed(2)} 个百分点，被护栏挡住。
+      </p>
+
+      <p className="lab-overview__hint" data-testid="lab-threshold-details">
+        <strong>半年再平衡＋3% 偏离阈值 · L-156 待验证</strong>　每年 6 月和 12 月末收盘检查红利低波占比，低于 47% 或高于 53% 才在下个交易日恢复各半。
+        总览按收盘成交，调仓从 {balance.semi.trades} 次降至 {threshold.close.count} 次。{balance.windows} 个滚动三年窗口中，{threshold.wins} 个年化收益高于固定半年方案。
+        若按前一日收盘确定金额、次日开盘成交，调仓 {threshold.opening.trades} 次，年化 {pct(threshold.opening.ann)}，最大回撤 {pct(threshold.opening.dd)}。
       </p>
 
       <p className="lab-overview__hint" data-testid="lab-rebalance-details">

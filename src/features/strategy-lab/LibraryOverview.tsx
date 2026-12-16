@@ -1,3 +1,4 @@
+import threshold from '../../../docs/research/semiannual-2026-12-16/overview.json'
 import balance from '../../../docs/research/annual-rebalance-2026-12-16/overview.json'
 import React, { useState } from 'react'
 import { BASKET_PLAIN, basketEntries, type Basket, type BasketEntry } from './data/library-baskets'
@@ -57,6 +58,7 @@ function StrategyCard({ entry, onOpen, cn }: { entry: BasketEntry; cn: boolean; 
               <tbody>
                 <tr><th scope="row">每年</th><td>{pct(balance.jan.ann)}</td><td>{pct(balance.jan.dd)}</td></tr>
                 <tr data-testid="lab-l155-semi"><th scope="row">每半年</th><td>{pct(balance.semi.ann)}</td><td>{pct(balance.semi.dd)}</td></tr>
+                <tr data-testid="lab-l156-band3"><th scope="row">半年＋3%阈值</th><td>{pct(threshold.close.ann)}</td><td>{pct(threshold.close.dd)}</td></tr>
               </tbody>
             </table>
           )}

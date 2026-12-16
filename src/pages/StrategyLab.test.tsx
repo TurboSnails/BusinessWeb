@@ -136,6 +136,18 @@ describe('研究中页签', () => {
     expect(screen.getByTestId('evaluation-l098').textContent).toContain('0.667')
   })
 
+  it('半年加阈值按收盘成交与固定半年对比，开盘复核仅在详情展示', () => {
+    renderPage()
+    const row = screen.getByTestId('lab-l156-band3')
+    expect(row.closest('details')).toBeNull()
+    expect(row.textContent).toBe('半年＋3%阈值10.53%−12.24%')
+    const detail = screen.getByTestId('lab-threshold-details')
+    expect(detail.closest('details')?.open).toBe(false)
+    expect(detail.textContent).toContain('低于 47% 或高于 53%')
+    expect(detail.textContent).toContain('13 次降至 5 次')
+    expect(detail.textContent).toContain('调仓 7 次，年化 10.64%，最大回撤 −12.35%')
+  })
+
   it('总览括号内显示同一窗口的基准年化和回撤，覆盖全部策略', () => {
     renderPage()
     fireEvent.click(screen.getByRole('button', { name: '全部 ' + BASKET_ENTRIES.length }))
