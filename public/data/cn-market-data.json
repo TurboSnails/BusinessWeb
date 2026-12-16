@@ -43,7 +43,7 @@
     }
   ],
   "asOf": "2026-12-16",
-  "generatedAt": "2026-12-16T11:25:45.772Z",
+  "generatedAt": "2026-12-16T11:33:53.278Z",
   "frequency": "daily",
   "expectedLagDays": 3,
   "calendar": "cn",
@@ -5411,8 +5411,7 @@
           "2026-12-16",
           14017.4
         ]
-      ],
-      "refreshError": "来源连接失败"
+      ]
     },
     "cnVolumeRatio": {
       "name": "两市成交额 20 日量比",
@@ -10729,8 +10728,7 @@
           "2026-12-16",
           0.86
         ]
-      ],
-      "refreshError": "来源连接失败"
+      ]
     },
     "cnMarginBalance": {
       "name": "两融余额（融资 + 融券）",
@@ -52417,7 +52415,7 @@
       "name": "全国工业产能利用率",
       "unit": "%",
       "source": "https://www.stats.gov.cn/sj/",
-      "scope": "国家统计局规模以上工业产能利用率，季度，2013 年起；官方接口取不到，按季度发布录入 data-raw/cn-capacity-utilization.json（每行附来源链接，2017 年以前多取自引用国家统计局的汇总表）",
+      "scope": "国家统计局规模以上工业产能利用率，季度，2013 年起；每次运行从国家统计局「最新发布」列表的标题自动抓取新季度，2026 年三季度及以前的历史取自 data-raw/cn-capacity-utilization.json（每行附来源链接，2017 年以前多取自引用国家统计局的汇总表）",
       "frequency": "季频",
       "history": [
         [
