@@ -20,6 +20,7 @@ import liq from '../features/strategy-lab/data/liquidity-defense.json'
 import rangeComp from '../features/strategy-lab/data/range-compression.json'
 import { pct } from '../features/strategy-lab/LateCycleStudy'
 import { FORWARD_JUDGE } from '../features/strategy-lab/ObjectiveOverview'
+import { additionalBacktest } from '../features/strategy-lab/data/overview-backtests'
 import { findCandidate } from '../features/strategy-lab/data/objective-rescore'
 import StrategyLab, { CARD_OBJECTIVE, LAB_GROUPS, LAB_STUDIES, STRATEGY_LAB_LEAD, groupedStudies, isFailed, routeOf } from './StrategyLab'
 import { resolveLabTab } from './StrategyLab.data'
@@ -131,17 +132,36 @@ describe('研究中页签', () => {
     expect(screen.getByTestId('evaluation-l098').textContent).toContain('0.667')
   })
 
-  it('总览括号内显示同一窗口的基准年化和回撤，缺失时不填数字', () => {
+  it('总览括号内显示同一窗口的基准年化和回撤，覆盖全部策略', () => {
     renderPage()
     fireEvent.click(screen.getByRole('button', { name: '全部 ' + BASKET_ENTRIES.length }))
     for (const { rank, obj } of BASKET_ENTRIES) {
       const results = screen.getByTestId('lab-bcard-' + rank.id).querySelector('.lab-choice__results')!
       const values = Array.from(results.querySelectorAll('dd small'), node => node.textContent)
-      expect(values, rank.id).toEqual(obj ? [obj.hold.cagr, obj.hold.mdd].map(n => '(' + n.toFixed(2).replace('-', '−') + '%)') : [])
+      const data = obj ?? additionalBacktest(rank.id)!
+      expect(values, rank.id).toEqual([data.hold.cagr, data.hold.mdd].map(n => '(' + n.toFixed(2).replace('-', '−') + '%)'))
     }
     for (const [id, label] of [['l098', '恒指 ETF 2800'], ['l152', '四宽基持有'], ['l092', '沪深300'], ['l117', '被动三地组合']]) {
       expect(screen.getByTestId('lab-bcard-' + id).querySelector('.lab-choice__results')?.textContent).toContain('基准 ' + label)
     }
+  })
+
+  it('补充回测与研究输出一致，多因子按筛选市场切换收益与基准', () => {
+    renderPage()
+    fireEvent.click(screen.getByRole('button', { name: '全部 ' + BASKET_ENTRIES.length }))
+    const numbers = (id: string) => Array.from(screen.getByTestId('lab-bcard-' + id).querySelectorAll('.lab-choice__results dd'), e => e.textContent)
+    expect(numbers('l004')).toEqual(['6.73%(1.84%)', '−20.11%(−46.09%)'])
+    expect(numbers('l087')).toEqual(['6.09%(4.96%)', '−39.35%(−45.44%)'])
+    expect(numbers('l110')).toEqual(['9.09%(6.62%)', '−20.23%(−46.13%)'])
+    expect(numbers('l042')).toEqual(['6.05%(5.49%)', '−53.11%(−55.94%)'])
+    expect(numbers('spread')).toEqual(['1.61%(0.40%)', '−65.77%(−71.37%)'])
+    expect(numbers('l069')).toEqual(['12.59%(10.74%)', '−48.68%(−55.19%)'])
+    expect(numbers('factors')).toEqual(['14.77%(7.00%)', '−24.51%(−29.22%)'])
+    fireEvent.change(screen.getByLabelText('按组合部分筛选'), { target: { value: 'cn' } })
+    expect(numbers('factors')).toEqual(['21.79%(12.81%)', '−64.13%(−68.65%)'])
+    expect(screen.getByTestId('evaluation-factors').textContent).toContain('未扣交易成本')
+    expect(screen.getByTestId('evaluation-factors').textContent).toContain('年化 21.79% 对 12.81%')
+    expect(screen.getByTestId('evaluation-factors').textContent).not.toContain('无同口径')
   })
 
   it('总览按判断分组覆盖所有非基准策略，详细评价保留', () => {
@@ -156,7 +176,7 @@ describe('研究中页签', () => {
         expect(screen.getByTestId('evaluation-l093').textContent).toContain('8.42')
         expect(screen.getByTestId('evaluation-sellmay').textContent).toContain('4/10')
       }
-      if (b === 'verify') expect(screen.getByTestId('lab-bcard-l042').textContent).toContain('暂无同口径')
+      if (b === 'verify') expect(screen.getByTestId('lab-bcard-l042').textContent).toContain('L-042 R2')
     }
     expect(ids.sort()).toEqual(RANKING.filter(r => r.tier !== 'base').map(r => r.id).sort())
   })

@@ -3,12 +3,13 @@ import { BASKET_PLAIN, basketEntries, type Basket, type BasketEntry } from './da
 import { MARKET_LABEL, SLOT_LABEL, SLOT_ORDER, type Slot } from './data/strategy-ranking'
 import { worst2008Text } from './data/objective-rescore'
 import { MARKET_PICKS, comboText } from './data/market-picks'
+import { additionalBacktest } from './data/overview-backtests'
 import { evaluation } from './data/evaluation'
 import { gapText, gradeLabel } from './data/grade'
 import { overviewCopy } from './data/overview-copy'
 import LowvolBroadCard from './LowvolBroadCard'
 
-const labels = { use: '优先推荐', weak: '回测好，待验证', drop: '可疑，不推荐', verify: '待补数据' }
+const labels = { use: '优先推荐', weak: '回测好，待验证', drop: '可疑，不推荐', verify: '继续验证' }
 const groups: Basket[] = ['use', 'weak', 'drop', 'verify']
 const featured = ['l098', 'l152', 'l092']
 const pct = (v: number): string => v.toFixed(2).replace('-', '−') + '%'
@@ -27,16 +28,19 @@ const benchmarks: Record<string, string> = {
   '三指数等权（B）': '三指数等权',
 }
 
-function StrategyCard({ entry, onOpen }: { entry: BasketEntry; onOpen(id: string): void }): JSX.Element {
-  const { rank, obj, basket } = entry
+function StrategyCard({ entry, onOpen, cn }: { entry: BasketEntry; cn: boolean; onOpen(id: string): void }): JSX.Element {
+  const { rank, basket } = entry
+  const extra = entry.obj ? undefined : additionalBacktest(rank.id, cn)
+  const obj = entry.obj ?? extra
+  const other = rank.id === 'factors' ? additionalBacktest(rank.id, !cn) : undefined
   const [title, rule, reason] = overviewCopy[rank.id] ?? [rank.name, rank.use, entry.plain]
   const benchmark = obj && (benchmarks[obj.hold.label] ?? obj.hold.label)
-  const { metrics } = evaluation(entry)
+  const { metrics } = evaluation(entry, cn)
   return (
     <li className="lab-choice" data-basket={basket} data-testid={`lab-bcard-${rank.id}`}>
       <div className="lab-choice__head">
         <strong>{labels[basket]}</strong>
-        <span>{rank.market.map(m => MARKET_LABEL[m]).join(' / ')}</span>
+        <span>{other ? (cn ? 'A 股 · 未扣费' : '港股 · 已扣费') : rank.market.map(m => MARKET_LABEL[m]).join(' / ')}</span>
       </div>
       <h3>{title}</h3>
       <p>{rule}</p>
@@ -59,7 +63,12 @@ function StrategyCard({ entry, onOpen }: { entry: BasketEntry; onOpen(id: string
         }
       }}>
         <summary>回测详情</summary>
-        {obj && <p>对照 · {obj.hold.label}　年化 {pct(obj.hold.cagr)}，最大回撤 {pct(obj.hold.mdd)}。{worst2008Text(obj)}</p>}
+        {obj && <p>对照 · {obj.hold.label}　年化 {pct(obj.hold.cagr)}，最大回撤 {pct(obj.hold.mdd)}。{entry.obj && worst2008Text(entry.obj)}</p>}
+        {extra && <p>{extra.source} · {extra.note}</p>}
+        {other && (
+          <p>{other.source} · {other.window.map(d => d.slice(0, 7)).join(' 至 ')}，基准为{other.hold.label}。
+            年化 {pct(other.cagr)}（{pct(other.hold.cagr)}），最大回撤 {pct(other.mdd)}（{pct(other.hold.mdd)}）。{other.note}</p>
+        )}
         {rank.id === 'l152' && <LowvolBroadCard onOpen={onOpen} />}
         <p>{gradeLabel(rank)} 档 · {rank.ledger} · {rank.name}</p>
         <dl>{metrics.map(([label, text]) => <div key={label}><dt>{label}</dt><dd>{text}</dd></div>)}</dl>
@@ -101,7 +110,7 @@ export default function LibraryOverview({ onOpen, onAll, onForward }: {
         </select>
       </div>
       <ul className="lab-choices" aria-live="polite">
-        {shown.map(entry => <StrategyCard key={entry.rank.id} entry={entry} onOpen={onOpen} />)}
+        {shown.map(entry => <StrategyCard key={entry.rank.id} entry={entry} cn={slot === 'cn'} onOpen={onOpen} />)}
       </ul>
       {shown.length === 0 && <p role="status">该组合部分暂无匹配策略。 <button type="button" className="lab-textbtn" onClick={() => setFilter('all')}>查看本部分全部策略</button></p>}
       <details className="lab-decisions__extra">

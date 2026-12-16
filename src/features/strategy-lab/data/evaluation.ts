@@ -1,3 +1,4 @@
+import { additionalBacktest } from './overview-backtests'
 import { gapText } from './grade'
 import { OBJECTIVE, pp, type ObjCandidate } from './objective-rescore'
 import type { BasketEntry } from './library-baskets'
@@ -16,7 +17,7 @@ export const comparisons = {
 }
 
 const executionNotes: Record<string, string> = {
-  l004: 'ETF 次日开盘成交，指数代理用次日收盘，见 L-147 执行对照',
+  l004: '四只宽基 ETF 独立择时，信号确认后次日开盘成交',
   l098: '3110 对盈富的实盘价格含基金自身摩擦，换境内产品需另算跟踪差异',
   l093: '每月轮换 20 只，停牌需顺延，资金规模和最低佣金会影响净收益',
   l078: '管理期货指数与可交易 ETF 有差异，需同时复核费用和替代产品',
@@ -26,19 +27,20 @@ const executionNotes: Record<string, string> = {
   v22: '按月末正式档执行，盘中读数不视为已成交',
 }
 
-export function evaluation({ rank, obj }: BasketEntry) {
+export function evaluation({ rank, obj }: BasketEntry, cn = false) {
+  const result = obj ?? additionalBacktest(rank.id, cn)
   const gap = gapText(rank)
   const evidence = rank.evidence
   const decision = rank.hardD || (obj && obj.status !== 'pass') ? '未通过筛选'
-    : !obj ? '缺少可比回测'
+    : !obj ? (result ? '补充回测，原评级不变' : '缺少可比回测')
     : obj.comparison?.pass === false ? '未胜过第二对照'
     : gap ? '等待证据'
     : !obj.comparison ? '替换价值待核实'
     : '两项历史比较过线，需复核执行条件'
   const metrics = [
-    ['收益', obj ? `年化 ${obj.cagr}% 对 ${obj.hold.cagr}%（${pp(obj.dR)} 个百分点）` : '无同口径年化'],
-    ['风险', obj ? `最大回撤 ${obj.mdd}% 对 ${obj.hold.mdd}%（${pp(obj.dD)} 个百分点）` : '无同口径最大回撤'],
-    ['增量价值', obj ? comparisonText(obj) : '无法比较'],
+    ['收益', result ? `年化 ${result.cagr}% 对 ${result.hold.cagr}%（${pp(obj?.dR ?? result.cagr - result.hold.cagr)} 个百分点）` : '无同口径年化'],
+    ['风险', result ? `最大回撤 ${result.mdd}% 对 ${result.hold.mdd}%（${pp(obj?.dD ?? Math.abs(result.mdd) - Math.abs(result.hold.mdd))} 个百分点）` : '无同口径最大回撤'],
+    ['增量价值', obj ? comparisonText(obj) : '未按统一标准检验第二对照'],
     ['可靠性', rank.hardD ?? gap ?? evidence?.confirmed ?? (evidence?.dsr != null ? `DSR 近似 ${evidence.dsr}，${rank.status}` : rank.status)],
     ['可执行性', `${rank.exec} · ${executionNotes[rank.id] ?? rank.use}`],
   ]

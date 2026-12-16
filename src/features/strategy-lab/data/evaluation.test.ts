@@ -23,6 +23,6 @@ it('反证优先于高 DSR 或此前确认，前推登记与判定分开', () =>
   const rank = entry('sellmay').rank
   expect(hasMinus({ ...rank, evidence: { ...rank.evidence!, dsr: 0.9, confirmed: '早期复核' } })).toBe(true)
   expect(entry('l117').rank.status).toContain('已登记，待判定')
-  expect(evaluation(entry('l004')).decision).toBe('缺少可比回测')
+  expect(evaluation(entry('l004')).decision).toBe('补充回测，原评级不变')
   expect(evaluation(entry('l092')).decision).toBe('未通过筛选')
 })
