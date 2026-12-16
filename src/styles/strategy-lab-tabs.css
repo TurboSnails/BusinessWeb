@@ -317,13 +317,13 @@ summary.lab-fails__summary:focus-visible { outline: 2px solid var(--accent-ink, 
 .lab-decisions__extra { font-size: .87rem; border-top: 1px solid var(--cs-line); padding: 10px 0; }
 .lab-decisions__extra .lab-picks { margin-top: 14px; }
 .lab-decisions footer { justify-content: flex-start; gap: 20px; font-size: .85rem; }
-@media (min-width: 901px) {
+@media (min-width: 1024px) {
   .lab-choice > h3 + p { min-height: 3.3em; }
 }
-@media (max-width: 900px) {
+@media (max-width: 1023px) {
   .lab-choices { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
 }
-@media (max-width: 600px) {
+@media (max-width: 640px) {
   .lab-choice { padding: 14px; }
   .lab-choice > h3 { margin-top: 10px; }
   .lab-choice > .lab-choice__results { margin-block: 10px; padding-block: 9px; }
