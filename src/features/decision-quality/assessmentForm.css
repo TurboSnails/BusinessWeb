@@ -17,7 +17,7 @@
 .dqf-actions { display: flex; justify-content: flex-end; gap: var(--space-3); flex-wrap: wrap; }
 .dqf-btn { min-height: var(--tap, 44px); padding: 0 var(--space-5); font: inherit; color: var(--text-primary); background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); cursor: pointer; }
 .dqf-btn-primary { background: var(--pine); border-color: var(--accent); color: var(--pine-ink); }
-@media (max-width: 520px) {
+@media (max-width: 640px) {
   .dqf-options { flex-direction: column; }
   .dqf-actions { flex-direction: column-reverse; }
   .dqf-btn { width: 100%; }

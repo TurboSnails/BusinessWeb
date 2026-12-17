@@ -28,7 +28,7 @@
 .iph-personal small { font-size: .8rem; color: var(--text-secondary); line-height: 1.7; }
 .iph-grid button { border: 0; background: none; font: inherit; cursor: pointer; text-decoration: underline; }
 .iph-results { gap: 0 14px; }
-@media (max-width: 650px) {
+@media (max-width: 640px) {
   .iph-grid { grid-template-columns: minmax(0,1fr); }
   .iph-tasks { gap: 0 10px; font-size: .82rem; }
 }

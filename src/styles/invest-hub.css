@@ -227,11 +227,11 @@
 .inv-guides, .iph-personal footer { display: flex; gap: 18px; flex-wrap: wrap; font-size: .85rem; }
 .inv-guides a, .iph-personal footer a { color: var(--accent-ink); padding: 9px 0; text-decoration: none; }
 .inv-guides a:hover, .iph-personal footer a:hover { text-decoration: underline; }
-@media (max-width: 760px) {
+@media (max-width: 767px) {
   .inv-mast { display: block; padding: 0; border: 0; }
   .inv-mast h1 { font-size: 1.35rem; margin-bottom: 8px; }
 }
 .inv-name { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
 .inv-name a { color: var(--accent-ink); font-weight: 550; text-decoration: none; font-size: .9rem; }
 .inv-name a:hover { text-decoration: underline; }
-@media (min-width: 761px) and (max-width: 860px) { .inv-mast { gap: 12px; } .inv-mast .inv-quick a { padding: 0 8px; } }
+@media (min-width: 768px) and (max-width: 860px) { .inv-mast { gap: 12px; } .inv-mast .inv-quick a { padding: 0 8px; } }
