@@ -403,6 +403,8 @@ export interface LynchInfo {
   t: string // 林奇类型
   r: string // 同类内关注度：高/中/低/待定（待定 = PE 等估值输入缺失）
   pe?: number | null; g?: number | null; c?: number | null; rg?: number | null; peg?: number | null
+  /** PE 供应商行情日（YYYY-MM-DD）；可与公司页价格锚点日不同，禁止用价格日冒充 */
+  peAsOf?: string | null
   ph?: string | null; dy?: number | null; pb?: number | null
   v?: string; w: string[]; f: string[]
   classificationNote?: string | null // 规则重算时的变更说明

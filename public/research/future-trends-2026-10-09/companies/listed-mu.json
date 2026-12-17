@@ -209,7 +209,17 @@
     {
       "title": "HBM 官方产品资料",
       "url": "https://www.micron.com/products/memory/hbm",
-      "status": "目录既有来源；仅支持所列业务关联，不认证财务及估值"
+      "status": "产业目录 · 已查阅 · 存储、光模块与网络。已查阅所列资料；仅支持资料明确披露的事项，非整家公司研究认证"
+    },
+    {
+      "title": "HBM 官方产品资料",
+      "url": "https://www.micron.com/products/memory/hbm",
+      "status": "产业目录 · 已查阅 · HBM、DRAM、NAND 与存储系统。已查阅所列资料；仅支持资料明确披露的事项，非整家公司研究认证"
+    },
+    {
+      "title": "HBM 官方产品资料",
+      "url": "https://www.micron.com/products/memory/hbm",
+      "status": "产业目录 · 已查阅 · 芯片设计与存储。已查阅所列资料；仅支持资料明确披露的事项，非整家公司研究认证"
     }
   ],
   "trends": [
@@ -217,7 +227,7 @@
     "半导体与先进制造"
   ],
   "period": "研究期限 2027-12-31；财年不同者按情景说明，非保本承诺",
-  "profile": "美光科技：DRAM 与高带宽内存（HBM）。。证券信息：MU；关联类型：直接业务。主体与业务边界以公司披露为准。",
+  "profile": "美光科技：DRAM 与高带宽内存（HBM）。证券信息：MU；关联类型：直接业务。主体与业务边界以公司披露为准。",
   "segments": [
     "人工智能（AI） / 存储、光模块与网络：DRAM 与高带宽内存（HBM）。（直接业务）",
     "人工智能（AI） / HBM、DRAM、NAND 与存储系统：DRAM、NAND 与 HBM。（直接业务）",

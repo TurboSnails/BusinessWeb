@@ -116,6 +116,13 @@ describe('中线题材', () => {
     expect(midTermTheme('biotech-global').entries.map((l) => l.to)).toContain('/invest/mid-term/oncology')
     expect(midTermTheme('adas').directions.map((l) => l.to)).toContain('/future-trends?tab=adas')
     expect(midTermTheme('robotics').directions.map((l) => l.to)).toContain('/future-trends?tab=robot')
+    for (const id of ['adas', 'robotics', 'cn-semis', 'biotech-global'] as const) {
+      const ft = midTermTheme(id).directions.find((l) => l.to.startsWith('/future-trends?tab='))!
+      expect(ft.desc, id).not.toContain('价格停在 10 月初')
+      expect(ft.desc, id).toMatch(/研究模型 10-09/)
+      expect(ft.desc, id).toMatch(/12-04～12-06/)
+      expect(ft.desc, id).toMatch(/研究索引/)
+    }
   })
 
   it('公司研究页链接都指向 /research-notes/市场/代码', () => {

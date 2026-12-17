@@ -62,3 +62,23 @@ test('按周取点的参考 PE 末尾点可滚动替换，更早的点仍受保�
   assert.doesNotThrow(() => assertIndexSnapshot(mk([['2026-11-13', 13.07], ['2026-11-17', 13.05]], '2026-11-17'), old, '2026-11-17'))
   assert.throws(() => assertIndexSnapshot(mk([['2026-11-13', 13.5], ['2026-11-17', 13.05]], '2026-11-17'), old, '2026-11-17'), /改写/)
 })
+
+test('发布目录与原始证据逐项一致，每个已登记指数都能查到直接跟踪产品', async () => {
+  const raw = JSON.parse(await readFile(new URL('../data-raw/index-catalog/etf-evidence.json', import.meta.url)))
+  const registry = JSON.parse(await readFile(new URL('../src/features/index-catalog/registry.json', import.meta.url)))
+  assert.deepEqual(data.relations, raw.relations.sort((a, b) => a.code.localeCompare(b.code)))
+  assert.equal(data.scope, raw.scope)
+  const direct = data.relations.filter(r => r.relationship === 'tracks')
+  assert.deepEqual(new Set(direct.map(r => r.indexKey)), new Set(Object.keys(registry)))
+  for (const code of ['510210', '510760']) {
+    assert.ok(direct.some(r => r.code === code && r.indexKey === 'sse' && r.indexCode === '000001' && r.indexProvider === 'SSE'))
+  }
+})
+
+test('同一产品不能同时直接跟踪两个指数，关联主题须另行说明', () => {
+  const first = data.relations.find(r => r.indexKey === 'csi300')
+  const other = { ...data.relations.find(r => r.indexKey === 'csi500'), code: first.code, exchange: first.exchange }
+  assert.match(validateCatalog({ ...data, relations: [first, other] }).join(','), /重复/)
+  const theme = { ...other, relationship: 'related_theme', benchmarkCode: first.indexCode, benchmarkName: first.indexName, relationNote: '同属宽基，样本不同' }
+  assert.deepEqual(validateCatalog({ ...data, relations: [first, theme] }), [])
+})

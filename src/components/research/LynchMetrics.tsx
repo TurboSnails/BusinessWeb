@@ -3,8 +3,9 @@ import type { LynchInfo } from '../../data/companies'
 import { signOf } from './keyMetrics'
 
 // 公司列表「关键指标」列：PE / PEG / 利润增速 / 两年年化（港股另有股息）排成两列小表，缺失统一显示 —。
+// PE 有 peAsOf 时单独标行情日，不与研究页价格锚点日混称「最新／同日」。
 
-type LynchNums = Pick<LynchInfo, 'pe' | 'g' | 'c' | 'peg' | 'ph' | 'dy'>
+type LynchNums = Pick<LynchInfo, 'pe' | 'g' | 'c' | 'peg' | 'ph' | 'dy' | 'peAsOf'>
 
 const fixed = (x: number, digits: number): string => {
   const t = x.toFixed(digits)
@@ -20,6 +21,13 @@ export const fmtLynch = (x: number | null | undefined, kind: 'pe' | 'peg' | 'pct
   return `${x > 0 ? '+' : ''}${fixed(x, 1)}%`
 }
 
+/** PE 行情日展示：只取 YYYY-MM-DD，缺日返回 null（不填补、不用价格日冒充） */
+export const lynchPeAsOfLabel = (peAsOf: string | null | undefined): string | null => {
+  if (!peAsOf) return null
+  const day = peAsOf.match(/^\d{4}-\d{2}-\d{2}/)?.[0]
+  return day ? `PE行情日 ${day}` : null
+}
+
 export default function LynchMetrics({ info, market }: { info: LynchNums; market: string }): JSX.Element {
   const items: [string, string, string, boolean][] = [
     ['PE', fmtLynch(info.pe, 'pe'), '市盈率', false],
@@ -28,6 +36,7 @@ export default function LynchMetrics({ info, market }: { info: LynchNums; market
     ['两年年化', fmtLynch(info.c, 'pct'), '两年年化利润增速', true],
   ]
   if (info.dy !== null && info.dy !== undefined) items.push(['股息', fmtLynch(info.dy, 'yield'), '股息率', false])
+  const peAsOf = lynchPeAsOfLabel(info.peAsOf)
   return (
     <div className="rn-lm" data-market={market}>
       <dl className="rn-lm__grid">
@@ -38,6 +47,7 @@ export default function LynchMetrics({ info, market }: { info: LynchNums; market
           </div>
         ))}
       </dl>
+      {peAsOf && <span className="rn-lm__asof">{peAsOf}</span>}
       {info.ph && <span className="rn-lm__phase">{info.ph}</span>}
     </div>
   )

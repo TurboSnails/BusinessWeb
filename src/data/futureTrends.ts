@@ -5,6 +5,7 @@
 import catalog from './futureTrends.catalog.json'
 
 export const FUTURE_TRENDS_ASOF = catalog.asOf
+export const CATALOG_UPDATED_AT = catalog.updatedAt
 
 export interface TrendCompany {
   name: string
@@ -13,6 +14,8 @@ export interface TrendCompany {
   role: string
   exposure: string
   evidence: string
+  /** 公司披露检索入口、供核对的具体资料、已查阅的原件。 */
+  sourceKind: 'filings' | 'reference' | 'reviewed'
   sourceUrl: string
   sourceTitle: string
 }
@@ -38,7 +41,8 @@ export interface Trend {
   book: string
 }
 
-export const TRENDS: Trend[] = catalog.trends
+// JSON 导入会将 sourceKind 推断为 string，目录测试逐项校验取值与链接。
+export const TRENDS = catalog.trends as Trend[]
 
 /** 跨赛道和同赛道多个环节的重复敞口不作为新增公司计数。 */
 export function companyIdentity(company: TrendCompany): string {

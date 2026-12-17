@@ -32,6 +32,22 @@ describe('本轮行情与旧研究模型分别标时',()=>{
     expect(updated.marketRefresh?.high52).toBe(150)
     expect(updated.metrics.find(([k])=>k==='本轮供应商 TTM PE')?.[1]).toBe('24.00×；供应商滚动口径，需核实原文')
   })
+  it('供应商估值时点与报价日不同时分开展示，不把估值日填成价格日',()=>{
+    // 对齐珂玛科技 cn:301611：腾讯价 12-16、Yahoo PE 时点 12-10
+    const updated=applyCompanyMarketRefresh(company(),{
+      ...quote,price:78.42,currency:'CNY',date:'2026-12-16',
+      marketTime:'2026-12-16T16:14:42+08:00',checkedAt:'2026-12-16T22:30:50.108407+00:00',
+      trailingPE:174.26666,forwardPE:46.958084,
+      valuationMarketTime:'2026-12-10T15:04:10+08:00',
+    })
+    expect(updated.marketRefresh?.priceDate).toBe('2026-12-16')
+    expect(updated.metrics.find(([k])=>k==='价格锚点')?.[1]).toContain('2026-12-16')
+    const valuationTime=updated.metrics.find(([k])=>k==='本轮供应商估值时间')?.[1]
+    expect(valuationTime).toContain('2026-12-10T15:04:10+08:00')
+    expect(valuationTime).toContain('与腾讯报价可能有时点差异')
+    expect(valuationTime).not.toContain('2026-12-16')
+    expect(updated.metrics.find(([k])=>k==='本轮供应商 TTM PE')?.[1]).toContain('174.27×')
+  })
   it('只重算旧情景相对新价的收益，明确模型未重估',()=>{
     const updated=applyCompanyMarketRefresh(company(),quote)
     expect(updated.scenarios?.[1].change).toContain('+16.7%')

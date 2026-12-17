@@ -13,6 +13,8 @@ export type BroadEtfCandidate = {
   turnoverYi: number
   quoteAsOf: string
   sourceUrl: string
+  quoteUrl: string
+  quoteTimestamp: string
 }
 
 export type BroadEtf = BroadEtfCandidate & {

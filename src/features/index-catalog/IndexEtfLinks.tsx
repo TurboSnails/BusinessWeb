@@ -37,7 +37,7 @@ export default function IndexEtfLinks({ indexKey }: { indexKey: string }): JSX.E
         <strong>{r.name} · {r.exchange}{r.code}</strong> — {r.relationship === 'tracks' ? '直接跟踪' : '相关主题，非直接跟踪'} {r.benchmarkName}（{r.benchmarkCode}）
         {r.relationNote && <p>{r.relationNote}</p>}
         <div><Link to={`/grid-trading?${new URLSearchParams({ code: r.code, name: r.name })}`}>查看网格工具</Link><a href={r.evidenceUrl} target="_blank" rel="noreferrer noopener">{r.evidenceLabel}</a></div>
-        <small className="macro-muted">资料日期 {r.disclosureDate} · 人工核验 {r.verifiedAt}</small>
+        <small className="macro-muted">资料日期 {r.disclosureDate} · 核验日期 {r.verifiedAt}</small>
       </li>)}</ul>}
     </>}
   </section>

@@ -37,5 +37,10 @@
     "provider": "CSI",
     "market": "CN",
     "name": "中证主要消费"
+  },
+  "sse": {
+    "code": "000001",
+    "provider": "SSE",
+    "market": "CN"
   }
 }

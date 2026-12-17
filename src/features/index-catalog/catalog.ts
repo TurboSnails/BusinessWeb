@@ -1,10 +1,10 @@
 import type { IndexData } from '../macro/valuation'
-import registry from './registry.json'
+import registry from './registry.json' with { type: 'json' }
 
 export type Point = [string, number]
 export const validDate = (value: unknown): value is string => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value
 export type IndexEtfRelation = {
-  indexKey: string; indexCode: string; indexName: string; indexProvider: 'CSI' | 'SZSE'
+  indexKey: string; indexCode: string; indexName: string; indexProvider: 'CSI' | 'SZSE' | 'SSE'
   code: string; exchange: 'SH' | 'SZ'; name: string
   relationship: 'tracks' | 'related_theme'; benchmarkCode: string; benchmarkName: string
   verifiedAt: string; disclosureDate: string; evidenceUrl: string; evidenceLabel: string; relationNote?: string
@@ -46,24 +46,61 @@ const OFFICIAL_HOSTS = new Set(['www.sse.com.cn', 'disc.static.szse.cn', 'www.gf
 
 
 /** JSON属于不可信输入；完整身份、公开官方域与披露日期一并校验。 */
-export function validRelation(value: unknown): value is IndexEtfRelation {
-  if (!value || typeof value !== 'object') return false
+function relationError(value: unknown): string | null {
+  if (!value || typeof value !== 'object') return '关系条目无效'
   const r = value as Record<string, unknown>
-  const expected = typeof r.indexKey === 'string' ? (registry as Record<string, { code: string; provider: string }>)[r.indexKey] : undefined
-  if (!expected || r.indexCode !== expected.code || r.indexProvider !== expected.provider) return false
-  if (typeof r.code !== 'string' || !/^\d{6}$/.test(r.code) || !['SH', 'SZ'].includes(String(r.exchange)) || (r.exchange === 'SH' ? !r.code.startsWith('5') : !r.code.startsWith('1'))) return false
-  if (![r.name, r.indexName, r.benchmarkName, r.evidenceLabel].every(v => typeof v === 'string' && v.trim())) return false
-  if (!validDate(r.verifiedAt) || !validDate(r.disclosureDate) || r.disclosureDate > r.verifiedAt) return false
-  try { const url = new URL(String(r.evidenceUrl)); if (url.protocol !== 'https:' || !OFFICIAL_HOSTS.has(url.hostname)) return false } catch { return false }
-  return r.relationship === 'tracks' ? r.benchmarkCode === expected.code : r.relationship === 'related_theme' && typeof r.benchmarkCode === 'string' && !!r.benchmarkCode && typeof r.relationNote === 'string' && !!r.relationNote.trim()
+  const key = `${r.indexKey}|${r.exchange}|${r.code}`
+  if (typeof r.indexKey !== 'string' || !Object.hasOwn(registry, r.indexKey)) return `指数注册身份不匹配：${key}`
+  const expected = registry[r.indexKey as keyof typeof registry]
+  if (r.indexCode !== expected.code || r.indexProvider !== expected.provider) return `指数注册身份不匹配：${key}`
+  if (typeof r.code !== 'string' || !/^\d{6}$/.test(r.code) || (r.exchange !== 'SH' && r.exchange !== 'SZ') || !r.code.startsWith(r.exchange === 'SH' ? '5' : '1')) return `证券标识无效：${key}`
+  if (![r.name, r.indexName, r.benchmarkName, r.evidenceLabel].every(v => typeof v === 'string' && v.trim())) return `缺少证据说明：${key}`
+  if (!validDate(r.verifiedAt) || !validDate(r.disclosureDate) || r.disclosureDate > r.verifiedAt) return `日期无效：${key}`
+  if (typeof r.evidenceUrl !== 'string' || !isOfficialUrl(r.evidenceUrl)) return `非已知官方证据：${key}`
+  if (r.relationship === 'tracks' && r.benchmarkCode === expected.code) return null
+  if (r.relationship === 'related_theme' && typeof r.benchmarkCode === 'string' && r.benchmarkCode.trim() && typeof r.relationNote === 'string' && r.relationNote.trim()) return null
+  return `跟踪关系不匹配：${key}`
 }
-export function validCatalog(value: unknown): value is EtfCatalog {
-  if (!value || typeof value !== 'object') return false
+
+function isOfficialUrl(value: string): boolean {
+  try {
+    const url = new URL(value)
+    return url.protocol === 'https:' && !url.username && !url.password && !url.port && OFFICIAL_HOSTS.has(url.hostname)
+  } catch { return false }
+}
+
+export function validRelation(value: unknown): value is IndexEtfRelation {
+  return relationError(value) === null
+}
+
+/** 发布脚本与页面共用，避免同一份证据入库后又被页面拒绝。 */
+export function validateCatalog(value: unknown): string[] {
+  if (!value || typeof value !== 'object') return ['目录结构无效']
   const raw = value as Record<string, unknown>
-  if (raw.schemaVersion !== 1 || typeof raw.scope !== 'string' || !Array.isArray(raw.relations)) return false
+  if (raw.schemaVersion !== 1 || !Array.isArray(raw.relations)) return ['目录结构无效']
+  const errors: string[] = typeof raw.scope === 'string' ? [] : ['目录范围无效']
   const seen = new Set<string>()
-  return raw.relations.every(value => { if (!validRelation(value)) return false; const key = `${value.indexKey}|${value.exchange}|${value.code}`; if (seen.has(key)) return false; seen.add(key); return true })
+  const direct = new Set<string>()
+  for (const row of raw.relations) {
+    const error = relationError(row)
+    if (error) { errors.push(error); continue }
+    const product = `${row.exchange}${row.code}`
+    const key = `${row.indexKey}|${product}`
+    if (seen.has(key)) errors.push(`关系重复：${key}`)
+    seen.add(key)
+    if (row.relationship === 'tracks') {
+      if (direct.has(product)) errors.push(`直接跟踪标的重复：${product}`)
+      direct.add(product)
+    }
+  }
+  return errors
 }
+
+export function validCatalog(value: unknown): value is EtfCatalog {
+  return validateCatalog(value).length === 0
+}
+
+
 export function relationsFor(catalog: EtfCatalog | null, indexKey: string): IndexEtfRelation[] {
   return (Array.isArray(catalog?.relations) ? catalog.relations : []).filter(validRelation).filter(r => r.indexKey === indexKey)
 }

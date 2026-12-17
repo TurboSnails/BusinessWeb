@@ -2,7 +2,7 @@ import React from 'react'
 import { cleanup, render, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import KeyMetricsTable from './KeyMetricsTable'
-import LynchMetrics, { fmtLynch } from './LynchMetrics'
+import LynchMetrics, { fmtLynch, lynchPeAsOfLabel } from './LynchMetrics'
 
 afterEach(cleanup)
 
@@ -80,10 +80,24 @@ describe('LynchMetrics：列表关键指标小表', () => {
     expect(values.map(d => d.textContent)).toEqual(['46.2×', '—', '—', '+40%'])
     expect(values[1].className).toBe('is-missing')
     expect(values[3].getAttribute('data-tone')).toBe('up')
+    expect(container.querySelector('.rn-lm__asof')).toBeNull()
     rerender(<LynchMetrics info={{ pe: 12.39, g: -50, c: 2, peg: 0.93, ph: '盈利下行', dy: 1.2 }} market="hk" />)
     expect([...container.querySelectorAll('dt')].map(d => d.textContent)).toContain('股息')
     expect(container.querySelector('.rn-lm__phase')!.textContent).toBe('盈利下行')
     expect(container.querySelector('.rn-lm')!.getAttribute('data-market')).toBe('hk')
     expect([...container.querySelectorAll('dd')][2].getAttribute('data-tone')).toBe('down')
+  })
+
+  it('有 peAsOf 时标 PE行情日，缺日不填补、不用价格日冒充', () => {
+    expect(lynchPeAsOfLabel('2026-12-10')).toBe('PE行情日 2026-12-10')
+    expect(lynchPeAsOfLabel('2026-12-10T15:04:10+08:00')).toBe('PE行情日 2026-12-10')
+    expect(lynchPeAsOfLabel(null)).toBeNull()
+    expect(lynchPeAsOfLabel(undefined)).toBeNull()
+    expect(lynchPeAsOfLabel('待核')).toBeNull()
+    const { container } = render(
+      <LynchMetrics info={{ pe: 174.26666, g: -41, c: -12, peg: null, ph: '盈利下行', dy: null, peAsOf: '2026-12-10' }} market="cn" />,
+    )
+    expect(container.querySelector('.rn-lm__asof')!.textContent).toBe('PE行情日 2026-12-10')
+    expect(container.textContent).not.toContain('2026-12-16')
   })
 })

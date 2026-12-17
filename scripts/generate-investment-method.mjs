@@ -1,16 +1,15 @@
-import { readFile, writeFile } from 'node:fs/promises'
+import { writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
-import ts from 'typescript'
+import { build } from 'esbuild'
 
 // Export the same research standard used by the website into the portable skill.
 const root = new URL('../', import.meta.url)
-const source = await readFile(new URL('src/data/notionNotes.ts', root), 'utf8')
-const compiled = ts.transpileModule(source, {
-  compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
-}).outputText
-const exports = {}
-new Function('exports', compiled)(exports)
-const standard = exports.researchStandard
+// notionNotes imports the site's rating definitions. Bundle them with the exported standard.
+const { outputFiles } = await build({
+  stdin: { contents: "export { researchStandard } from './src/data/notionNotes'", resolveDir: fileURLToPath(root) },
+  bundle: true, platform: 'node', format: 'esm', write: false,
+})
+const { researchStandard: standard } = await import(`data:text/javascript;base64,${Buffer.from(outputFiles[0].contents).toString('base64')}`)
 const labels = {
   goal: '核心投资目标', applies: '适用范围与项目研究页约定', flow: '研究流程（五步）',
   skills: '统一股票分析与交易分析的分工', pmQuestions: '资深 PM 七问', dataRules: '数据纪律',

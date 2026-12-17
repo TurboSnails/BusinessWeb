@@ -8,6 +8,7 @@ import { useThemeResearchRating } from '../features/research/companyRatings'
 import ResearchNotice from '../components/research/ResearchNotice'
 import CompanyDetailHeader from '../components/research/CompanyDetailHeader'
 import KeyMetricsTable from '../components/research/KeyMetricsTable'
+import { lynchPeAsOfLabel } from '../components/research/LynchMetrics'
 import { noteSourceLabel, pickScenarioTriple, researchSourceLabel, resolveHeaderScenarioBundle, resolvePageScenarios, scenarioModelConflict } from '../components/research/scenarioPrices'
 import { noteMethodLabel, noteOverrideFor } from '../data/noteOverrides'
 import { collectTocItems, CompanyDetailToc, type TocItem } from '../components/research/CompanyDetailToc'
@@ -438,11 +439,12 @@ export default function CompanyDetail(): JSX.Element {
               return <Card id="cd-lynch" title="林奇分类"><p className="rn-text" role="status">{detail}</p></Card>
             }
             const cls = ly.r === '高' ? 'rn-card--good' : ly.r === '中' ? 'rn-card--lead' : undefined
+            const peDay = lynchPeAsOfLabel(ly.peAsOf)
             return (
               <Card id="cd-lynch" className={cls} title={<>林奇分类：{ly.t}（同类关注度 {ly.r}）{ly.m ? ` · ${ly.m.l}` : ''}</>}>
                 <p className="rn-text">{displayMissing([...ly.w, ly.v].filter(Boolean).join('；'))}</p>
                 <p className="rn-footnote rn-footnote--top">
-                  {ly.pe ? `PE ${ly.pe}×` : 'PE 不适用'}{ly.g !== null && ly.g !== undefined ? ` · 利润近一年 ${ly.g > 0 ? '+' : ''}${ly.g}%` : ''}{ly.c !== null && ly.c !== undefined ? `（两年年化 ${ly.c > 0 ? '+' : ''}${ly.c}%）` : ''}{ly.peg ? ` · PEG ${ly.peg}` : ''}{ly.ph ? ` · 周期位置：${ly.ph}` : ''}{ly.dy !== null && ly.dy !== undefined ? ` · 股息率 ${ly.dy}%` : ''}
+                  {ly.pe ? `PE ${ly.pe}×` : 'PE 不适用'}{peDay ? `（${peDay}）` : ''}{ly.g !== null && ly.g !== undefined ? ` · 利润近一年 ${ly.g > 0 ? '+' : ''}${ly.g}%` : ''}{ly.c !== null && ly.c !== undefined ? `（两年年化 ${ly.c > 0 ? '+' : ''}${ly.c}%）` : ''}{ly.peg ? ` · PEG ${ly.peg}` : ''}{ly.ph ? ` · 周期位置：${ly.ph}` : ''}{ly.dy !== null && ly.dy !== undefined ? ` · 股息率 ${ly.dy}%` : ''}
                 </p>
                 {ly.f.map(x => <p key={x} className="rn-warn-text">⚠ {x}</p>)}
                 {ly.m && (

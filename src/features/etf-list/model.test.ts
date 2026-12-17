@@ -1,9 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import type { EtfTechRecord, TechPeriod } from '../../data/etfTechnical'
 import {
-  BOND_FUNDS, DEFAULT_FILTERS, OTHER_ETFS, ariaSort, buildRows, daysBetween, filterRows, joinTech, nextSort,
-  parseRemark, sessionOf, shortDate, sortRows, splitSubTheme, summarize, trendOf, type EtfView,
+  BOND_FUNDS, DEFAULT_FILTERS, OTHER_ETFS, ariaSort, broadMetricsOf, buildRows, daysBetween, filterRows,
+  industryLinks, joinTech, nextSort, parseRemark, sessionOf, shortDate, sortRows, splitSubTheme, summarize,
+  trendOf, type EtfView,
 } from './model'
+import { BROAD_ETFS } from '../../data/broadEtf'
+import { INDUSTRY_GROUPS } from '../../data/industryEtf'
 
 type Ma = TechPeriod['ma']
 const period = (ma: Ma, complete = true): TechPeriod => ({
@@ -69,6 +72,64 @@ describe('buildRows / joinTech', () => {
   it('行业持仓分布拆成一项一项', () => {
     expect(splitSubTheme('芯片设计 30.81%、半导体设备 18.92%')).toEqual(['芯片设计 30.81%', '半导体设备 18.92%'])
     expect(splitSubTheme('白酒、食品')).toEqual(['白酒', '食品'])
+  })
+  it('宽基行带规模/成交快照，入选日与规模日、成交日分开', () => {
+    const broad = rows.filter(r => r.category === 'broad')
+    expect(broad).toHaveLength(10)
+    for (const row of broad) {
+      const m = row.broadMetrics!
+      expect(m).toBeDefined()
+      expect(m.selectedAsOf).toBe('2026-10-13')
+      expect(m.aumAsOf).toBe('2026-09-30')
+      expect(m.quoteAsOf).toBe('2026-12-17')
+      expect(m.aumYi).toBeGreaterThan(0)
+      expect(m.turnoverYi).toBeGreaterThan(0)
+      expect(m.peers.some(p => p.code === row.code && p.selected)).toBe(true)
+      expect(m.peers.every(p => p.aumAsOf === m.aumAsOf && p.quoteAsOf === m.quoteAsOf)).toBe(true)
+    }
+    const hs300 = broadMetricsOf(BROAD_ETFS.find(x => x.code === '510300')!)
+    expect(hs300.aumYi).toBe(1068.79)
+    expect(hs300.turnoverYi).toBe(66.9098)
+    expect(hs300.peers).toHaveLength(4)
+  })
+})
+
+describe('industryLinks：本产品笔记优先，去重后附行业笔记，外链保留', () => {
+  const itemOf = (code: string) => {
+    for (const g of INDUSTRY_GROUPS) {
+      const hit = g.items.find(i => i.code === code)
+      if (hit) return hit
+    }
+    throw new Error(`missing ${code}`)
+  }
+
+  it('562500 / 159865：产品分析与行业研报并存，产品优先', () => {
+    const robot = industryLinks(itemOf('562500'))
+    expect(robot.map(l => l.to)).toEqual([
+      '/notes/562500-robot-etf-analysis',
+      '/notes/robotics-industry-research',
+    ])
+    expect(robot[1].label).toContain('机器人')
+
+    const livestock = industryLinks(itemOf('159865'))
+    expect(livestock.map(l => l.to)).toEqual([
+      '/notes/159865-livestock-etf-analysis',
+      '/notes/swine-poultry-research',
+    ])
+    expect(livestock[1].label).toContain('猪肉')
+  })
+
+  it('参考笔记就是本产品分析时只留一条，短标题来自清单', () => {
+    const chip = industryLinks(itemOf('588200'))
+    expect(chip).toEqual([{ label: '科创芯片ETF', to: '/notes/588200-star-chip-etf-analysis', title: '科创芯片ETF' }])
+  })
+
+  it('外链不被吞：无本产品笔记时仍保留 http 参考', () => {
+    const links = industryLinks({
+      code: '999999', name: '测试', market: 'sz', subTheme: 'x', remark: '',
+      referenceUrl: 'https://example.com/report', referenceTitle: '外部研报',
+    })
+    expect(links).toEqual([{ label: '外部研报 ↗', href: 'https://example.com/report', title: '外部研报' }])
   })
 })
 

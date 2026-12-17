@@ -209,14 +209,19 @@
     {
       "title": "2026 Q2 股东信（管理层口径）",
       "url": "https://ir.aurora.tech/sec-filings/all-sec-filings/content/0001828108-26-000075/aurora26q2shareholderlet.htm",
-      "status": "目录既有来源；仅支持所列业务关联，不认证财务及估值"
+      "status": "产业目录 · 已查阅 · 无人出行运营（Robotaxi 与干线物流）。已查阅所列资料；仅支持资料明确披露的事项，非整家公司研究认证"
+    },
+    {
+      "title": "2026 Q2 股东信（管理层口径）",
+      "url": "https://ir.aurora.tech/sec-filings/all-sec-filings/content/0001828108-26-000075/aurora26q2shareholderlet.htm",
+      "status": "产业目录 · 已查阅 · 干线物流、末端配送与商业化验证。已查阅所列资料；仅支持资料明确披露的事项，非整家公司研究认证"
     }
   ],
   "trends": [
     "智能驾驶"
   ],
   "period": "研究期限 2027-12-31；财年不同者按情景说明，非保本承诺",
-  "profile": "Aurora Innovation：自动驾驶卡车干线运输。。证券信息：AUR；关联类型：直接业务。主体与业务边界以公司披露为准。",
+  "profile": "Aurora Innovation：自动驾驶卡车干线运输。证券信息：AUR；关联类型：直接业务。主体与业务边界以公司披露为准。",
   "segments": [
     "智能驾驶 / 无人出行运营（Robotaxi 与干线物流）：自动驾驶卡车干线运输。（直接业务）",
     "智能驾驶 / 干线物流、末端配送与商业化验证：自动驾驶卡车系统与运输商业化。（直接业务）"

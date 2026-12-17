@@ -1,4 +1,6 @@
+import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
+import { type CompanyResearch, researchForCompany } from './futureTrendsResearch'
 import { TRENDS, companyIdentity, trendCoverage } from './futureTrends'
 import { SECTOR_PICKS, US_PICKS } from './futureTrendsSectorPicks'
 import { POOL, parseGap, parseGrowth } from './futureTrendsPool'
@@ -6,13 +8,23 @@ import { CORE } from './futureTrendsCore'
 
 const companies = TRENDS.flatMap(t => t.chain.flatMap(l => [...l.cn, ...l.us]))
 
-describe('九赛道研究池', () => {
+describe('十赛道研究池', () => {
   it('每条业务关联说明敞口与证据边界，来源链接仅使用 HTTPS', () => {
     for (const company of companies) {
       expect(['直接业务', '多元业务', '研发验证', '间接配套']).toContain(company.exposure)
-      expect(company.evidence, company.name).toMatch(/候选待核|已查阅/)
+      expect(company.evidence, company.name).not.toContain('本轮未逐家公司复核')
+      expect(company.evidence.trim().length, company.name).toBeGreaterThan(10)
+      expect(['filings', 'reference', 'reviewed']).toContain(company.sourceKind)
       expect(company.sourceTitle, company.name).toBeTruthy()
-      if (company.sourceUrl) expect(new URL(company.sourceUrl).protocol).toBe('https:')
+      const url = new URL(company.sourceUrl)
+      expect(url.protocol).toBe('https:')
+      expect(url.username + url.password).toBe('')
+      expect(company.sourceTitle).not.toMatch(/需定位公司官网|须按公司名/)
+      if (company.sourceKind === 'filings') {
+        const param = { 'www.cninfo.com.cn': 'stockCode', 'www.sec.gov': 'CIK', 'www.hkex.com.hk': 'sym' }[url.hostname]
+        expect(param, company.name).toBeTruthy()
+        expect(url.searchParams.get(param!), company.name).toMatch(/^\d+$/)
+      }
     }
     for (const t of TRENDS) {
       expect(new Set(t.chain.map(l => l.link)).size).toBe(t.chain.length)
@@ -22,6 +34,38 @@ describe('九赛道研究池', () => {
         expect(new Set(rows.map(companyIdentity)).size, `${t.id}/${link.link}`).toBe(rows.length)
       }
     }
+  })
+
+  it('新增核查问题按业务环节编写，并保留本源量子两款产品的独立出处', () => {
+    const checks = companies.filter(c => c.sourceKind !== 'reviewed')
+    expect(new Set(checks.map(c => c.role)).size).toBe(checks.length)
+    expect(new Set(checks.map(c => c.evidence)).size).toBe(checks.length)
+    expect(trendCoverage().entries).toBeGreaterThanOrEqual(783)
+    const quantum = companies.filter(c => c.name === '本源量子')
+    expect(new Set(quantum.map(c => c.sourceUrl)).size).toBeGreaterThanOrEqual(2)
+    expect(quantum.every(c => c.sourceKind === 'reviewed')).toBe(true)
+    expect(quantum.map(c => c.evidence).join(' ')).toMatch(/悟空.*天机|天机.*悟空/)
+  })
+
+  it('每个环节的业务描述和对应来源都能在该公司的研究页找到', () => {
+    const reports = new Map<string, CompanyResearch>()
+    for (const trend of TRENDS) {
+      for (const link of trend.chain) {
+        for (const c of [...link.cn, ...link.us]) {
+          const id = researchForCompany(c.name, c.code)?.id
+          if (!id) throw new Error(`未找到公司研究页 ${c.name}`)
+          const report: CompanyResearch = reports.get(id) ?? JSON.parse(readFileSync(
+            `public/research/future-trends-2026-10-09/companies/${id}.json`, 'utf8',
+          ))
+          reports.set(id, report)
+          const segment = `${trend.name} / ${link.link}：${c.role}（${c.exposure}）`
+          expect(report.segments, id).toContain(segment)
+          expect(report.sources.some(s => s.url === c.sourceUrl && s.title === c.sourceTitle
+            && s.status.includes(c.evidence)), `${id} / ${link.link}`).toBe(true)
+        }
+      }
+    }
+    expect(reports.size).toBe(trendCoverage().companies)
   })
 
   it('纠正不同公司代码混淆，保留更名与分拆后的证券主体', () => {

@@ -46,7 +46,6 @@ for block in re.split(r'(?m)^@', details)[1:]:
     old[key] = {x.split(':',1)[0]: x.split(':',1)[1].strip() for x in lines[1:] if ':' in x and x.split(':',1)[0] in ('rt','h')}
 quote_by_code = {str(q.get('symbol','')).split('.')[0].zfill(5):q for q in data['quotes'].values()}
 review_by_code = {r['code']: r for r in reviewed['companies']}
-fx = data['fx']['CNYHKD=X']['regularMarketPrice']
 CYCLICAL = ('资源','煤炭','石油','油气','航运','钢铁','化工','地产开发','有色','铝业','金属','矿业','造纸','水泥','建材','航空','汽车','周期')
 FINANCE = ('银行','保险','券商','证券','金融')
 REIT = ('REIT','房托','房地产信托','领展')
@@ -86,7 +85,6 @@ SECTOR_BANDS = {
 }
 # 2026-12-06 专题笔记对冻结输入的修正（docs/research/china-semiconductor-2026-12-06.md、
 # china-biotech-global-2026-12-06.md 第 7 节及 .verify.md「必须改的」）。每日重跑时仍按这里的口径生成。
-# - perShareDivisor：供应商 forwardEps 是每 ADS 口径，H 股要除以 ADS 换股比。
 # - scenarios：供应商 EPS 不可用（币种/每股基数错，或含一次性授权收入）时，改用笔记的三情景价（HKD）。
 # - rating：笔记给出、与价格规则结果不同的评级；保留规则结果写进封顶说明。
 NOTE_DATE = '2026-12-06'
@@ -165,6 +163,14 @@ def parse_price(v):
     m = re.search(r'[-+]?\d+(?:\.\d+)?', v or '')
     return float(m.group()) if m else None
 
+def matches_hkd_quote(quote):
+    """只用同一条冻结报价校验 EPS 单位，不能用后续行情或财报币种推断。"""
+    price, pe, eps = (quote.get(k) for k in ('regularMarketPrice', 'forwardPE', 'forwardEps'))
+    return (quote.get('currency') == 'HKD'
+            and all(isinstance(x, (int, float)) and math.isfinite(x) and x > 0 for x in (price, pe, eps))
+            and math.isclose(eps * pe, price, rel_tol=1e-5))
+
+
 rows=[]; rendered=[]
 for c in companies:
     code=c['code']; key=f'hk:{code}'; q=quote_by_code.get(code,{})
@@ -176,12 +182,9 @@ for c in companies:
         price=float(model.get('price') or q.get('regularMarketPrice') or 0); pdate=str(model.get('quoteTime') or '2026-10-07')[:10]; psource='input.json/models.json 旧报价'
     note=input_note(pdate, not price_obj)
     cur=q.get('currency','HKD'); fcur=q.get('financialCurrency',cur)
-    fx_mult=fx if cur=='HKD' and fcur=='CNY' else (data['fx']['USDHKD=X']['regularMarketPrice'] if cur=='HKD' and fcur=='USD' else 1.0)
     ttm=q.get('trailingEps'); forward=q.get('forwardEps')
     override=NOTE_OVERRIDES.get(code,{})
     vendor_forward=forward
-    if forward is not None and override.get('perShareDivisor'):
-        forward=float(forward)/override['perShareDivisor']
     sector=c.get('sector',''); is_fin=any(x in sector for x in FINANCE); is_reit=any(x.lower() in sector.lower() for x in REIT) or code=='00823'
     cyc=any(x in sector for x in CYCLICAL)
     ocf=q.get('operatingCashflow')
@@ -203,18 +206,17 @@ for c in companies:
     elif not is_fin and not is_reit and forward is not None and float(forward)>0 and ttm is not None and float(ttm)>0:
         # Analyst-set broad sector PE bands; always a single-multiple method, so priority ratings cap at conditional.
         band=SECTOR_BANDS[sector]
-        eps=float(forward)*fx_mult
-        method=f'前瞻 EPS × 行业 PE（单一倍数法；倍数为研究假设 {band[0]}/{band[1]}/{band[2]}×）'
-        # 汇率说明按实际所用的币种对写（旧版对美元财报公司也写成 CNYHKD 1.1698，与计算所用 USDHKD 不符）
-        fx_label=f"换算至 HKD 汇率 {fx_mult:g}（{fcur}HKD=X，快照2026-10-07）"
-        eps_label=(f"input.json quotes.forwardEps={vendor_forward:g} {fcur}/ADS ÷ {override['perShareDivisor']}（1 ADS = {override['perShareDivisor']} 股 H 股）= 每股 {forward:.5f} {fcur}"
-                   if override.get('perShareDivisor') else f'input.json quotes.forwardEps={forward:g} {fcur}')
-        for name,growth,mult in zip(('悲观','基准','乐观'),(.8,1.0,1.15),band):
-            e=eps*growth; val=e*mult
-            scenarios.append((name,f'{eps_label}（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 {growth:g}；{fx_label}' if fx_mult!=1 else f'input.json quotes.forwardEps={forward:g} HKD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 {growth:g}',f'{mult}× PE；{sector}行业假设，单一倍数方法',val))
-        calc={'forwardEps':forward,'financialCurrency':fcur,'currency':cur,'fx':fx_mult,'multiples':band,'scenarioFactors':[.8,1.0,1.15]}
-        if override.get('perShareDivisor'):
-            calc.update({'vendorForwardEpsPerAds':vendor_forward,'adsToShares':override['perShareDivisor'],'noteOverride':override['note'],'noteDate':NOTE_DATE})
+        if not matches_hkd_quote(q):
+            missing='同一报价的前瞻 EPS、PE 与港元股价无法相互核对，暂停每股估值'
+        else:
+            method=f'前瞻 EPS × 行业 PE（单一倍数法；倍数为研究假设 {band[0]}/{band[1]}/{band[2]}×）'
+            calc={'forwardEps':forward,'financialCurrency':fcur,'currency':cur,'fx':1,'multiples':band,'scenarioFactors':[.8,1.0,1.15]}
+            if fcur != cur:
+                calc['quoteCheck']={'price':q['regularMarketPrice'],'forwardPE':q['forwardPE'],'epsCurrency':cur}
+            unit_note='；按同一港元报价核对，未另乘财报汇率' if fcur != cur else ''
+            for name,growth,mult in zip(('悲观','基准','乐观'),calc['scenarioFactors'],band):
+                assumption=f'input.json quotes.forwardEps={forward:g} HKD（2026-10-07 Yahoo 供应商共识，非公司指引{unit_note}）×情景系数 {growth:g}'
+                scenarios.append((name,assumption,f'{mult}× PE；{sector}行业假设，单一倍数方法',forward*growth*mult))
     elif is_fin:
         calc,missing=dividend_inputs(code,price)
         method='股息率法（单一方法；目标股息率7/5/4%，未校准历史分位）'
@@ -259,7 +261,8 @@ for c in companies:
     lines=[f"# {code} {c['name']}：估值初稿（未认证）",'', '研究假设，仅供研究，不构成买卖建议。',f"- 现价：HK${money(price)}（{pdate}，{psource}；{price_obj.get('session','') if price_obj else '旧供应商报价'}）",f"- 输入追溯：public/research/hk-2026-10-07/input.json quotes[{q.get('symbol','')}], models.json[{code}]；公司事实复核截至2026-10-07。",f"- 盈利字段：trailingEps={ttm if ttm is not None else '[MISSING]'}；forwardEps={forward if forward is not None else '[MISSING]'}（2026-10-07 Yahoo供应商共识，非公司指引）；交易/财报币种={cur}/{fcur}" ]
     lines.append('- '+note)
     if override: lines.append(f"- {NOTE_DATE} 修正（{override['note']}）：{override['epsFix']}。研究门槛：{override.get('zone','[MISSING]')}")
-    if fx_mult!=1: lines.append(f'- 币种折算：1 {fcur} = {fx_mult:g} HKD，input.json fx 快照（2026-10-07）。')
+    if calc.get('quoteCheck'):
+        lines.append(f"- 每股口径核对（2026-12-17 修正）：同一份 10 月 7 日快照中，港元报价 {q['regularMarketPrice']} ÷ 前瞻市盈率 {q['forwardPE']} ≈ 每股 {forward:g} 港元。撤销按财报币种 {fcur} 的二次折算。此项仅检查供应商字段是否一致，盈利预测及每股换算仍待独立核实。")
     if is_fin:
         lines.append('- 金融股经营现金流口径不具可比性，不以供应商 operatingCashflow 为负封顶；仍受单一方法、ratio及复核规则约束。')
     if calc.get('method')=='div':

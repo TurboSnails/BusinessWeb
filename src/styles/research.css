@@ -1408,7 +1408,8 @@ details[open] > summary .rn-chev {
   color: var(--rn-lm-fall);
 }
 
-.rn-lm__phase {
+.rn-lm__phase,
+.rn-lm__asof {
   display: inline-block;
   margin-top: 4px;
   padding: 0 6px;
@@ -1417,4 +1418,8 @@ details[open] > summary .rn-chev {
   color: var(--text-secondary);
   font-size: 0.7rem;
   line-height: 1.6;
+}
+
+.rn-lm__asof + .rn-lm__phase {
+  margin-left: 4px;
 }

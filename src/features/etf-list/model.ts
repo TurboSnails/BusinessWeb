@@ -1,13 +1,41 @@
 // ETF 清单（/industry-etf）的数据模型：把宽基、策略/商品/货币、场外债基、7 个行业组统一成一种行，
 // 再和每日技术面快照（public/data/etf-technical-latest.json）拼起来，算出给普通人看的走势标签、
 // 页顶概览、筛选与排序。纯函数，页面组件只负责渲染。
-import { BROAD_ETFS } from '../../data/broadEtf'
+import { BROAD_ETFS, type BroadEtf, type BroadEtfCandidate } from '../../data/broadEtf'
 import { INDUSTRY_GROUPS, internalNoteSlug, type EtfItem } from '../../data/industryEtf'
 import type { EtfTechRecord, TechPeriod } from '../../data/etfTechnical'
 import { latestEtfNote } from '../../utils/etfJudgment'
 
 export type EtfCategory = 'broad' | 'other' | 'bond' | 'industry'
 export type EtfLink = { label: string; to?: string; href?: string; title?: string }
+
+/** 宽基规模/成交快照：入选日与规模日、成交日分开标，避免和技术面或笔记日期混读 */
+export type BroadMetricsPeer = {
+  code: string
+  name: string
+  annualFeePct: number
+  aumYi: number
+  aumAsOf: string
+  turnoverYi: number
+  quoteAsOf: string
+  sourceUrl: string
+  quoteUrl: string
+  selected: boolean
+}
+
+export type BroadMetrics = {
+  indexName: string
+  /** 当初写入清单的入选日（历史决策时点，不是本次规模/成交快照） */
+  selectedAsOf: string
+  annualFeePct: number
+  aumYi: number
+  aumAsOf: string
+  turnoverYi: number
+  quoteAsOf: string
+  sourceUrl: string
+  quoteUrl: string
+  peers: BroadMetricsPeer[]
+}
 
 export type EtfRow = {
   code: string
@@ -24,6 +52,8 @@ export type EtfRow = {
   noteSlug: string | null
   links: EtfLink[]
   gridHref: string | null
+  /** 仅宽基：规模、成交与同指数候选对照（只展示数据，不改选品） */
+  broadMetrics?: BroadMetrics
 }
 
 /** 策略 / 商品 / 货币 ETF 与场外债基的代码清单；名称与行情指标来自 etf-technical 数据 */
@@ -45,12 +75,63 @@ export function splitSubTheme(subTheme: string): string[] {
   return subTheme.includes('、') ? subTheme.split('、').map(s => s.trim()).filter(Boolean) : [subTheme]
 }
 
-function industryLinks(item: EtfItem): EtfLink[] {
+/**
+ * 研究链接：本产品笔记优先，去重后再附清单登记的行业/参考笔记；外链保留。
+ * F004：有 referenceUrl 时不能丢掉 latestEtfNote（如 562500 / 159865）。
+ */
+export function industryLinks(item: EtfItem): EtfLink[] {
+  const links: EtfLink[] = []
+  const seen = new Set<string>()
+  const push = (link: EtfLink) => {
+    const key = link.to ?? link.href
+    if (!key || seen.has(key)) return
+    seen.add(key)
+    links.push(link)
+  }
+
   const own = latestEtfNote(item.code)
-  if (!item.referenceUrl) return own ? [{ label: own.title, to: `/notes/${own.slug}`, title: own.title }] : []
-  const slug = internalNoteSlug(item.referenceUrl)
-  const label = item.referenceTitle || '参考'
-  return slug ? [{ label, to: `/notes/${slug}`, title: label }] : [{ label: `${label} ↗`, href: item.referenceUrl, title: label }]
+  const refSlug = internalNoteSlug(item.referenceUrl)
+  if (own) {
+    // 参考笔记就是本产品分析时，沿用清单里的短标题，避免把长 note.title 塞进链接列
+    const label = refSlug === own.slug && item.referenceTitle ? item.referenceTitle : own.title
+    push({ label, to: `/notes/${own.slug}`, title: label })
+  }
+  if (item.referenceUrl) {
+    const label = item.referenceTitle || '参考'
+    if (refSlug) push({ label, to: `/notes/${refSlug}`, title: label })
+    else push({ label: `${label} ↗`, href: item.referenceUrl, title: label })
+  }
+  return links
+}
+
+function peerOf(candidate: BroadEtfCandidate, selectedCode: string): BroadMetricsPeer {
+  return {
+    code: candidate.code,
+    name: candidate.name,
+    annualFeePct: candidate.annualFeePct,
+    aumYi: candidate.aumYi,
+    aumAsOf: candidate.aumAsOf,
+    turnoverYi: candidate.turnoverYi,
+    quoteAsOf: candidate.quoteAsOf,
+    sourceUrl: candidate.sourceUrl,
+    quoteUrl: candidate.quoteUrl,
+    selected: candidate.code === selectedCode,
+  }
+}
+
+export function broadMetricsOf(item: BroadEtf): BroadMetrics {
+  return {
+    indexName: item.indexName,
+    selectedAsOf: item.selectedAsOf,
+    annualFeePct: item.annualFeePct,
+    aumYi: item.aumYi,
+    aumAsOf: item.aumAsOf,
+    turnoverYi: item.turnoverYi,
+    quoteAsOf: item.quoteAsOf,
+    sourceUrl: item.sourceUrl,
+    quoteUrl: item.quoteUrl,
+    peers: item.candidates.map(c => peerOf(c, item.code)),
+  }
 }
 
 export const SECTION_BROAD = { id: 'broad-etf', name: '宽基 ETF' }
@@ -66,6 +147,7 @@ export function buildRows(): EtfRow[] {
       noteSlug: slug,
       links: [...(slug ? [{ label: '分析报告', to: `/notes/${slug}` }] : []), { label: '基金档案 ↗', href: item.sourceUrl }],
       gridHref: gridHref(item.code, item.name),
+      broadMetrics: broadMetricsOf(item),
     }
   })
   const other: EtfRow[] = OTHER_ETFS.map(item => ({

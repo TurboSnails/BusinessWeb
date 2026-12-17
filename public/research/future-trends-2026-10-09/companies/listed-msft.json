@@ -212,9 +212,19 @@
       "status": "时间 2026-10-08 16:00:01（市场当地时间；历史锚点与延迟价分别标注）"
     },
     {
-      "title": "公告检索入口（须按公司名/代码检索）",
-      "url": "https://www.sec.gov/edgar/search/",
-      "status": "目录既有来源；仅支持所列业务关联，不认证财务及估值"
+      "title": "MSFT · SEC 发行人文件",
+      "url": "https://www.sec.gov/edgar/browse/?CIK=789019",
+      "status": "产业目录 · 公司检索 · 云平台与大模型。Azure 指引能否拆出 AI 附加收入？资本开支升时自由现金流是否承压？Copilot 付费席位转化如何？"
+    },
+    {
+      "title": "MSFT · SEC 发行人文件",
+      "url": "https://www.sec.gov/edgar/browse/?CIK=789019",
+      "status": "产业目录 · 公司检索 · 办公、协同与企业软件。Copilot 付费席位与 Azure AI 附加收入能否从指引拆出？资本开支升时，办公订阅利润是否被云投入稀释？"
+    },
+    {
+      "title": "MSFT · SEC 发行人文件",
+      "url": "https://www.sec.gov/edgar/browse/?CIK=789019",
+      "status": "产业目录 · 公司检索 · 量子计算。Azure 分部收入能否拆出量子贡献？合作硬件与自研路线切换时，客户合同如何计价？"
     }
   ],
   "trends": [
@@ -223,11 +233,11 @@
     "脑机接口、量子计算与合成生物"
   ],
   "period": "研究期限 2027-12-31；财年不同者按情景说明，非保本承诺",
-  "profile": "微软：Azure 云与 OpenAI 合作，企业端 Copilot。。证券信息：MSFT；关联类型：直接业务。主体与业务边界以公司披露为准。",
+  "profile": "微软：Azure 云与 Copilot 企业套件，并与 OpenAI 有合作安排。证券信息：MSFT；关联类型：直接业务。主体与业务边界以公司披露为准。",
   "segments": [
-    "人工智能（AI） / 云平台与大模型：Azure 云与 OpenAI 合作，企业端 Copilot。（直接业务）",
-    "AI 应用 / 办公、协同与企业软件：Copilot 系列覆盖办公、开发与企业应用。（多元业务）",
-    "脑机接口、量子计算与合成生物 / 量子计算：量子研发与 Azure Quantum 平台，硬件路线与服务收入分开。（研发验证）"
+    "人工智能（AI） / 云平台与大模型：Azure 云与 Copilot 企业套件，并与 OpenAI 有合作安排。（直接业务）",
+    "AI 应用 / 办公、协同与企业软件：Office 与 Azure 上的 Copilot，覆盖办公、开发与企业套件。（多元业务）",
+    "脑机接口、量子计算与合成生物 / 量子计算：Azure Quantum 提供平台入口，硬件多来自合作路线而非自产。（研发验证）"
   ],
   "mechanism": "客户需求 → 销量/服务使用量 × 单价 → 收入 − 成本与费用 → 持续经营净利润 ÷ 摊薄股数 → EPS；再扣资本开支、营运资金并核对股东可得现金。",
   "drivers": [

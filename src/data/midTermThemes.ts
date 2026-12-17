@@ -177,7 +177,7 @@ const adasTheme: MidTermTheme = {
     { label: '智能驾驶', to: landscapeChapter('ev', '智能驾驶'), desc: '分级与现状、感知硬件、计算平台、算法与方案商：增量在 20 万元以下车型，头部车企把算法和芯片收回自研，第三方集中到一两家' },
     { label: '线控与制动', to: landscapeChapter('ev', '底盘与零部件'), desc: '底盘与零部件：伯特利赚的是线控底盘的钱，不押算法路线' },
     { label: '域控与座舱', to: landscapeChapter('ev', '智能座舱与车身电子'), desc: '座舱芯片、域控与软件：德赛西威的智驾域控与座舱，存储涨价压低毛利' },
-    { label: '主题研究 · 智驾公司', to: '/future-trends?tab=adas', desc: '站内 10 月的智驾中国与海外公司排序和逐家研究；价格停在 10 月初，评级与门槛以本页为准' },
+    { label: '主题研究 · 智驾公司', to: '/future-trends?tab=adas', desc: '主题研究表：研究模型 10-09；选股名单/笔记门槛 12-04～12-06；页面行情列以研究索引为准（约 12-16）。模型价/评级已撤回，表内非排序结论；评级与门槛以本页为准' },
   ],
   entries: [
     { label: '新能源车与智驾（8 章）', to: '/industry-landscape?tab=ev', desc: '电池材料、电驱电控、智能驾驶与整车出海的完整产业链' },
@@ -249,7 +249,7 @@ const roboticsTheme: MidTermTheme = {
     { label: '物流仓储与集成', to: landscapeChapter('robot', '下游：系统集成与应用'), desc: 'Symbotic 首个 GAAP 盈利财年，极智嘉经调整扭亏' },
     { label: '具身智能「大脑」与感知', to: landscapeChapter('robot', '具身智能「大脑」与感知'), desc: '一级市场估值快速抬升、商业收入很少，钱目前主要流向英伟达的算力与 Jetson Thor' },
     { label: '约束与风险', to: landscapeChapter('robot', '约束与风险'), desc: '投入产出比、成本与可靠性、数据不足、概念热度高于订单、部件路线未定型' },
-    { label: '主题研究 · 机器人公司', to: '/future-trends?tab=robot', desc: '站内 10 月的机器人中国与海外公司研究；价格停在 10 月初，评级与门槛以本页为准' },
+    { label: '主题研究 · 机器人公司', to: '/future-trends?tab=robot', desc: '主题研究表：研究模型 10-09；选股名单/笔记门槛 12-04～12-06；页面行情列以研究索引为准（约 12-16）。模型价/评级已撤回，表内非排序结论；评级与门槛以本页为准' },
   ],
   entries: [
     { label: '机器人产业链（6 章）', to: '/industry-landscape?tab=robot', desc: '减速器、伺服、传感器到工业、服务、特种和人形机器人' },
@@ -324,7 +324,7 @@ const cnSemisTheme: MidTermTheme = {
     { label: '设备、材料与 EDA', to: landscapeChapter('semi', '上游：基础与工具'), desc: '北方华创、中微、拓荆、华海清科、安集、沪硅、华大九天；上海微电子进博会只展出干式机模型，EUV 只有光源样机' },
     { label: '终端应用与 AI 数据中心', to: landscapeChapter('semi', '下游：终端应用'), desc: '2026 上半年中国加速卡出货：英伟达 67.8 万张（同比 −44%），华为 57.2 万张（IDC）' },
     { label: '「卡脖子」环节小结', to: landscapeChapter('semi', '附：文字版总览'), desc: '上中下游的文字大纲，以及中国短板的一页小结' },
-    { label: '主题研究 · 半导体公司', to: '/future-trends?tab=semi', desc: '站内 10 月的半导体公司研究；价格停在 10 月初，评级与门槛以本页为准' },
+    { label: '主题研究 · 半导体公司', to: '/future-trends?tab=semi', desc: '主题研究表：研究模型 10-09；选股名单/笔记门槛 12-04～12-06；页面行情列以研究索引为准（约 12-16）。模型价/评级已撤回，表内非排序结论；评级与门槛以本页为准' },
   ],
   entries: [
     { label: '半导体产业链', to: '/industry-landscape?tab=semi', desc: '从材料与工具到设计、制造和终端应用的完整链路' },
@@ -404,7 +404,7 @@ const biotechGlobalTheme: MidTermTheme = {
     { label: 'CXO 与 BIOSECURE', to: landscapeChapter('drug', 'CXO与研发服务'), desc: 'OMB 首批「受关注生物技术公司」名单须在 2026-12-18 前公布，是单一最大的政策节点' },
     { label: '代表公司', to: landscapeChapter('drug', '代表公司'), desc: '国内与海外创新药公司一览' },
     { label: '约束与风险', to: landscapeChapter('drug', '约束与风险'), desc: '临床失败、靶点同质化、医保降价、美国政策限制、里程碑不等于确定收入' },
-    { label: '主题研究 · 创新药公司', to: '/future-trends?tab=biotech', desc: '站内 10 月的创新药中国与海外公司研究；价格停在 10 月初，评级与门槛以本页为准' },
+    { label: '主题研究 · 创新药公司', to: '/future-trends?tab=biotech', desc: '主题研究表：研究模型 10-09；选股名单/笔记门槛 12-04～12-06；页面行情列以研究索引为准（约 12-16）。模型价/评级已撤回，表内非排序结论；评级与门槛以本页为准' },
   ],
   entries: [
     { label: '创新药产业链（6 章）', to: '/industry-landscape?tab=drug', desc: '研发流程、治疗领域、CXO 与对外授权' },

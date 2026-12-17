@@ -207,19 +207,19 @@
       "status": "时间 2026-10-08 16:04:38（市场当地时间；历史锚点与延迟价分别标注）"
     },
     {
-      "title": "公告检索入口（须按公司名/代码检索）",
-      "url": "https://www.sec.gov/edgar/search/",
-      "status": "目录既有来源；仅支持所列业务关联，不认证财务及估值"
-    },
-    {
-      "title": "需定位公司官网与所属交易所公告",
-      "url": "",
-      "status": "目录既有来源；仅支持所列业务关联，不认证财务及估值"
-    },
-    {
       "title": "既有公司研究原报告（历史分析）",
       "url": "/research/adr-2026-10-07/NVO.html",
       "status": "既有研究，非财报原件；本次未重新认证其中旧估值及评级"
+    },
+    {
+      "title": "NVO · SEC 发行人文件",
+      "url": "https://www.sec.gov/edgar/browse/?CIK=353278",
+      "status": "产业目录 · 公司检索 · 大型药企与已有现金流的平台。ADR 与哥本哈根普通股是否同一经济权益？份额流失时营收增速与库存回款是否同向？"
+    },
+    {
+      "title": "Novo Nordisk · Annual Report 2025 Commercial execution",
+      "url": "https://annualreport.novonordisk.com/2025/strategic-aspirations/commercial-execution.html",
+      "status": "产业目录 · 已查阅 · GLP-1、代谢与心血管。年报分别介绍 Ozempic 和 Wegovy 的市场表现。对照糖尿病与减重两类业务时，需拆分处方量增长和折扣后的实际售价。"
     }
   ],
   "trends": [
@@ -228,8 +228,8 @@
   "period": "研究期限 2027-12-31；财年不同者按情景说明，非保本承诺",
   "profile": "[既有简介，未重新认证] 诺和诺德：糖尿病、肥胖症及其他药物。Q2销售DKK78.488bn；reported营业利润DKK27.061bn，adjusted为DKK33.389bn；管线减值DKK6.3bn；2026调整后销售与营业利润增长指引0%至−6% CER",
   "segments": [
-    "创新药 / 大型药企与已有现金流的平台：丹麦公司，美股 ADR；GLP-1 药物的主要提供者。（直接业务）",
-    "创新药 / GLP-1、代谢与心血管：糖尿病和肥胖药物，ADR 与丹麦股票是同一公司。（直接业务）",
+    "创新药 / 大型药企与已有现金流的平台：丹麦母公司、美股 ADR。司美格鲁肽等 GLP-1 商业化主体。（直接业务）",
+    "创新药 / GLP-1、代谢与心血管：司美格鲁肽 GLP-1 组合覆盖糖尿病与肥胖代谢治疗。（直接业务）",
     "既有分部资料（原始口径，待复核）：name：糖尿病；share：[MISSING]；note：业务观察维度，可能交叉；不冒充可加总的财报分部",
     "既有分部资料（原始口径，待复核）：name：肥胖症；share：[MISSING]；note：业务观察维度，可能交叉；不冒充可加总的财报分部",
     "既有分部资料（原始口径，待复核）：name：罕见病；share：[MISSING]；note：业务观察维度，可能交叉；不冒充可加总的财报分部"

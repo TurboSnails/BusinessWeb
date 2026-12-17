@@ -21,6 +21,26 @@ const priceOf = (text?: string) => {
 }
 
 describe('HK 2026-10-20 valuation overlay', () => {
+  it('同一报价的前瞻 PE 已与港元每股盈利相符，不能再乘财报汇率', () => {
+    const seen = new Set<string>()
+    for (const row of valuation.companies) {
+      if (!row.calculation.multiples) continue
+      const q = input.quotes[row.code.slice(1) + '.HK']
+      expect(q.currency, row.code).toBe('HKD')
+      expect(q.forwardEps * q.forwardPE / q.regularMarketPrice, row.code).toBeCloseTo(1, 5)
+      expect(row.calculation.fx, row.code).toBe(1)
+      expect(row.calculation.forwardEps, row.code).toBe(q.forwardEps)
+      expect(row.scenarios[1].price, row.code).toBe(Number((q.forwardEps * row.sectorBand[1] + 1e-10).toFixed(2)))
+      if (q.financialCurrency !== q.currency) {
+        seen.add(row.code)
+        expect(row.scenarios[1].assumption, row.code).toContain('HKD')
+        expect(row.scenarios[1].assumption, row.code).not.toContain('换算至 HKD 汇率')
+      }
+    }
+    expect(seen.size).toBe(77)
+    for (const code of ['00992', '00316', '00700']) expect(seen.has(code), code).toBe(true)
+  })
+
   it('covers all 127 prior-review companies and ratings follow the stated rules', () => {
     const actual = parseDetails(hkValuationDetails)
     const expected = (previous as { companies: Array<{ code: string }> }).companies

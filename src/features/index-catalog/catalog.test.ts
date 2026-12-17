@@ -43,3 +43,13 @@ it('拒绝指数key伪造、非官方HTTPS、空行与非法日期', () => {
 it('月线排除虚构日期，不将11月99日当成观测', () => {
   expect(monthlySeries([['2026-11-99', 10], ['2026-02-30', 10]]).size).toBe(0)
 })
+
+it('上证综指可直接跟踪，拒绝跨指数重复绑定、冒用官方地址和无效标签', () => {
+  const r: IndexEtfRelation = { indexKey: 'sse', indexCode: '000001', indexName: '上证指数', indexProvider: 'SSE', code: '510210', exchange: 'SH', name: '上证指数ETF富国', relationship: 'tracks', benchmarkCode: '000001', benchmarkName: '上证综合指数', verifiedAt: '2026-12-17', disclosureDate: '2026-11-12', evidenceUrl: 'https://www.sse.com.cn/example', evidenceLabel: '资料概要' }
+  expect(validRelation(r)).toBe(true)
+  expect(validRelation({ ...r, evidenceUrl: 'https://other@example.org@www.sse.com.cn/example' })).toBe(false)
+  expect(validRelation({ ...r, evidenceLabel: '  ' })).toBe(false)
+  expect(validRelation({ ...r, indexKey: 'constructor', indexCode: undefined, indexProvider: undefined, benchmarkCode: undefined })).toBe(false)
+  const other = { ...r, indexKey: 'csi300', indexCode: '000300', benchmarkCode: '000300', indexProvider: 'CSI' }
+  expect(validCatalog({ schemaVersion: 1, scope: '', relations: [r, other] })).toBe(false)
+})

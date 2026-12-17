@@ -27,10 +27,12 @@ describe('主题研究（原未来趋势）', () => {
 
   it('页面可切换赛道，并带有非投资建议声明', () => {
     render(<MemoryRouter initialEntries={['/future-trends?tab=ai']}><FutureTrends /></MemoryRouter>)
-    expect(screen.getByText(/查看推荐顺序请进入核心/)).toBeTruthy()
+    expect(screen.getByText(/业务说明与来源更新于/)).toBeTruthy()
     expect(screen.getByRole('link', { name: '候选池' }).getAttribute('href')).toBe('/candidates?tab=research')
     expect(screen.getByRole('navigation', { name: '产业链环节索引' })).toBeTruthy()
-    expect(screen.getAllByText(/候选待核/).length).toBeGreaterThan(0)
+    expect(screen.getAllByText(/公司检索 ·/).length).toBeGreaterThan(0)
+    expect(screen.getAllByText(/核对资料 ·/).length).toBeGreaterThan(0)
+    expect(screen.queryByText(/本轮未逐家公司复核/)).toBeNull()
     expect(screen.getByRole('link', { name: '服务器、PCB、连接器与高速覆铜板' }).getAttribute('href')).toMatch(/^#ai-chain-/)
     expect(screen.getAllByRole('link', { name: 'HBM 官方产品资料' })[0].getAttribute('href')).toBe('https://www.micron.com/products/memory/hbm')
     fireEvent.click(screen.getByRole('tab', { name: '智能驾驶' }))
@@ -100,6 +102,8 @@ describe('主题研究（原未来趋势）', () => {
     expect(screen.getByRole('heading', { name: /^核心：先看这 6 家/ })).toBeTruthy()
     expect(screen.getAllByRole('table').reduce((n,t) => n+t.querySelectorAll('tbody tr').length,0)).toBe(8)
     expect(screen.getByText(/当前情景估值均为待复核草稿/)).toBeTruthy()
+    expect(screen.getByText(/最近核验行情的日期为/)).toBeTruthy()
+    expect(screen.queryByText(/行情核验于2026-10-13/)).toBeNull()
   })
 
   it('研究筛出与核心都能下载当前选择的公司 JSON', async () => {
@@ -120,11 +124,23 @@ describe('主题研究（原未来趋势）', () => {
       pooled.unmount()
       render(<MemoryRouter initialEntries={['/future-trends?tab=ai']}><FutureTrends /></MemoryRouter>)
       fireEvent.click(screen.getByRole('tab', { name: '核心' }))
-      fireEvent.click(screen.getByRole('button', { name: '导出核心 JSON' }))
+      const clicks: string[] = []
+      const origClick = HTMLAnchorElement.prototype.click
+      HTMLAnchorElement.prototype.click = function (this: HTMLAnchorElement) {
+        if (this.download) clicks.push(this.download)
+        return origClick.call(this)
+      }
+      try {
+        fireEvent.click(screen.getByRole('button', { name: '导出核心 JSON' }))
+      } finally {
+        HTMLAnchorElement.prototype.click = origClick
+      }
       const core = JSON.parse(await blobs[1].text())
       expect(core).toHaveLength(8)
       expect(core.every((x: { core: boolean }) => x.core)).toBe(true)
       expect(core[0]).toHaveProperty('moat')
+      expect(clicks[0]).toBe('未来趋势核心名单-研究模型-2026-10-09.json')
+      expect(clicks[0]).not.toMatch(/核心研究-2026-10-09/)
     } finally {
       vi.runOnlyPendingTimers()
       vi.useRealTimers()

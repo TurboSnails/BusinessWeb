@@ -8,13 +8,22 @@ import { clearEtfTechnicalCache, type EtfTechRecord, type TechPeriod } from '../
 beforeEach(() => clearEtfTechnicalCache())
 afterEach(() => { cleanup(); vi.unstubAllGlobals() })
 const renderPage = () => render(<MemoryRouter><IndustryEtf /></MemoryRouter>)
+/** 主清单行（排除宽基行内同指数候选对照表） */
+const mainRows = (root?: HTMLElement) =>
+  (root ? within(root) : screen).getAllByRole('row')
+    .filter(r => r.closest('table')?.classList.contains('etf-table') && r.parentElement?.tagName === 'TBODY' && !r.classList.contains('etf-comparison-row'))
 
 describe('IndustryEtf', () => {
   it('显示 7 个行业组与 59 只 ETF，总数与各组数量一致，且行业组为二级分类', () => {
     renderPage()
     expect(screen.getByRole('note').textContent).toMatch(/行业 59（7 组）/)
-    expect(screen.getAllByRole('table')).toHaveLength(10)
-    const rows = screen.getAllByRole('row').filter(r => !r.closest('#broad-etf') && !r.closest('#other-etf') && !r.closest('#bond-fund') && within(r).queryAllByRole('columnheader').length === 0)
+    // 主清单 10 张表；宽基行内另有同指数候选对照表，不计入
+    expect(screen.getAllByRole('table').filter(t => t.classList.contains('etf-table'))).toHaveLength(10)
+    const rows = screen.getAllByRole('row').filter(r => {
+      if (r.closest('#broad-etf') || r.closest('#other-etf') || r.closest('#bond-fund')) return false
+      if (within(r).queryAllByRole('columnheader').length > 0) return false
+      return r.closest('table')?.classList.contains('etf-table')
+    })
     expect(rows).toHaveLength(59)
     // 一级分类：行业 ETF
     expect(screen.getByRole('heading', { level: 2, name: '行业 ETF' })).toBeTruthy()
@@ -22,7 +31,7 @@ describe('IndustryEtf', () => {
     expect(screen.getByRole('heading', { level: 3, name: /TMT科技/ })).toBeTruthy()
   })
 
-  it('宽基只显示文档综合判断，不显示费用和原选择理由', async () => {
+  it('宽基显示规模/成交可展开对照，不显示原选择理由列，笔记综合判断仍在', async () => {
     vi.stubGlobal('fetch', vi.fn(async (url: string) => ({
       ok: true,
       text: async () => url.includes('510300-')
@@ -31,10 +40,10 @@ describe('IndustryEtf', () => {
     })))
     renderPage()
     const section = screen.getByRole('heading', { name: '宽基 ETF 清单' }).closest('section')!
-    const rows = within(section).getAllByRole('row').slice(1)
+    const rows = mainRows(section)
     expect(rows).toHaveLength(10)
     expect(within(section).queryByText('已精简的13类指数及原因')).toBeNull()
-    const row = within(section).getByText('510300').closest('tr')!
+    const row = rows.find(r => r.querySelector('.etf-code')?.textContent === '510300')!
     expect(within(row).getByText('沪深300')).toBeTruthy()
     expect(within(section).queryByRole('columnheader', { name: /费用/ })).toBeNull()
     expect(within(section).queryByRole('columnheader', { name: '选择理由' })).toBeNull()
@@ -42,14 +51,58 @@ describe('IndustryEtf', () => {
     // 笔记判断前面写清笔记日期和距今天数，避免当成今天的看法
     await waitFor(() => expect(row.textContent).toMatch(/10-14 笔记( · \d+ 天前)?短期震荡偏强；这是最新文档判断。/))
     expect(within(row).getByTitle(/数据基准是 2026-10-14 收盘/)).toBeTruthy()
-    expect(row.textContent).not.toContain('与510310')
+    expect(row.textContent).not.toContain('与510310、510330')
     expect(row.textContent).not.toContain('不应显示后续章节判断')
     expect(within(row).getByRole('link', { name: '分析报告' }).getAttribute('href')).toBe('/notes/510300-csi300-etf-analysis')
     expect(within(row).getByRole('link', { name: '510300' }).getAttribute('href')).toBe('/notes/510300-csi300-etf-analysis')
-    for (const row of rows) {
-      expect(within(row).getByRole('link', { name: '基金档案 ↗' }).getAttribute('href')).toMatch(/^https:\/\/fundf10.eastmoney.com/)
-      expect(within(row).getByRole('link', { name: '行情·网格' }).getAttribute('href')).toContain(`code=${row.querySelector('.etf-code')!.textContent}`)
+    // 规模/成交来自 broadEtf.json 真实快照；入选日与规模日、成交日分列
+    const toggle = within(row).getByRole('button', { name: '展开沪深300指数同指数对照' })
+    expect(toggle.textContent).toMatch(/规模 1068\.8 亿/)
+    expect(toggle.textContent).toMatch(/成交 66\.91 亿/)
+    fireEvent.click(toggle)
+    const fold = row.nextElementSibling as HTMLElement
+    expect(fold.querySelector('td')?.colSpan).toBe(8)
+    const clocks = fold.querySelector('.etf-broad-metrics__clocks')!
+    expect(clocks.textContent).toMatch(/入选日 2026-10-13/)
+    expect(clocks.textContent).toMatch(/规模日 2026-09-30/)
+    expect(clocks.textContent).toMatch(/成交日 2026-12-17/)
+    const peerTable = within(fold).getByRole('table')
+    expect(within(peerTable).getAllByRole('row').slice(1)).toHaveLength(4)
+    expect(within(peerTable).getByText('510310')).toBeTruthy()
+    expect(fold.textContent).toContain('不构成买卖建议')
+    expect(within(fold).getByRole('link', { name: '东财概况 ↗' }).getAttribute('href')).toMatch(/jbgk_510300/)
+    fireEvent.click(toggle)
+    expect(fold.isConnected).toBe(false)
+    for (const r of rows) {
+      expect(within(r).getByRole('link', { name: '基金档案 ↗' }).getAttribute('href')).toMatch(/^https:\/\/fundf10.eastmoney.com/)
+      expect(within(r).getByRole('link', { name: '行情·网格' }).getAttribute('href')).toContain(`code=${r.querySelector('.etf-code')!.textContent}`)
+      expect(within(r).getByText(/规模 .+ 亿/).closest('button')).toBeTruthy()
     }
+  })
+
+  it('F004：562500 / 159865 链接列同时保留产品分析与行业研报，产品优先', () => {
+    renderPage()
+    const robot = screen.getByText('562500').closest('tr')!
+    const robotNotes = within(robot).getAllByRole('link').filter(a => (a.getAttribute('href') ?? '').startsWith('/notes/'))
+    expect(robotNotes.map(a => a.getAttribute('href'))).toEqual([
+      '/notes/562500-robot-etf-analysis',
+      '/notes/562500-robot-etf-analysis',
+      '/notes/562500-robot-etf-analysis',
+      '/notes/robotics-industry-research',
+    ])
+    expect(within(robot).getByRole('link', { name: '机器人ETF对比研报：562500 vs 159530' }).getAttribute('href'))
+      .toBe('/notes/robotics-industry-research')
+
+    const livestock = screen.getByText('159865').closest('tr')!
+    const livestockNotes = within(livestock).getAllByRole('link').filter(a => (a.getAttribute('href') ?? '').startsWith('/notes/'))
+    expect(livestockNotes.map(a => a.getAttribute('href'))).toEqual([
+      '/notes/159865-livestock-etf-analysis',
+      '/notes/159865-livestock-etf-analysis',
+      '/notes/159865-livestock-etf-analysis',
+      '/notes/swine-poultry-research',
+    ])
+    expect(within(livestock).getByRole('link', { name: '猪肉价格周期与生猪养殖股价联动全景研报' }).getAttribute('href'))
+      .toBe('/notes/swine-poultry-research')
   })
 
   it('站内参考链接用 Link 指向 /notes/<slug>', () => {
@@ -202,7 +255,7 @@ describe('IndustryEtf 概览与交互', () => {
     await within(section).findByText('上升趋势')
     const header = within(section).getByRole('button', { name: /近 20 日/ }).closest('th')!
     expect(header.getAttribute('aria-sort')).toBe('none')
-    const codes = () => within(section).getAllByRole('row').slice(1).map(r => r.querySelector('.etf-code')!.textContent)
+    const codes = () => mainRows(section).map(r => r.querySelector('.etf-code')!.textContent)
     fireEvent.click(within(header).getByRole('button'))
     expect(header.getAttribute('aria-sort')).toBe('descending')
     expect(codes().slice(0, 3)).toEqual(['510300', '510500', '159593'])
@@ -225,23 +278,22 @@ describe('IndustryEtf 概览与交互', () => {
     await screen.findAllByText('上升趋势')
     const search = screen.getByRole('searchbox', { name: '搜索 ETF 代码、名称或行业' })
     fireEvent.change(search, { target: { value: '510300' } })
-    expect(screen.getAllByRole('row').filter(r => r.closest('tbody'))).toHaveLength(1)
+    expect(mainRows()).toHaveLength(1)
     expect(screen.getByText(/显示 1 \/ 79 只/)).toBeTruthy()
     fireEvent.change(search, { target: { value: '' } })
 
     fireEvent.click(screen.getByRole('button', { name: /^下降趋势/ }))
-    const rows = screen.getAllByRole('row').filter(r => r.closest('tbody'))
-    expect(rows.map(r => r.querySelector('.etf-code')!.textContent)).toEqual(['159593'])
+    expect(mainRows().map(r => r.querySelector('.etf-code')!.textContent)).toEqual(['159593'])
 
     fireEvent.click(screen.getByRole('button', { name: /^全部/ }))
     fireEvent.change(screen.getByRole('combobox', { name: '分类' }), { target: { value: 'ETF-01_TMT科技' } })
-    expect(screen.getAllByRole('row').filter(r => r.closest('tbody'))).toHaveLength(16)
+    expect(mainRows()).toHaveLength(16)
     expect(screen.queryByRole('heading', { name: '宽基 ETF 清单' })).toBeNull()
 
     fireEvent.change(search, { target: { value: '查无此基' } })
     expect(screen.getByText('没有符合条件的基金')).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: '清除筛选' }))
-    expect(screen.getAllByRole('row').filter(r => r.closest('tbody'))).toHaveLength(79)
+    expect(mainRows()).toHaveLength(79)
   })
 
   it('概览里点板块名，按该板块筛选', async () => {
@@ -250,6 +302,6 @@ describe('IndustryEtf 概览与交互', () => {
     const overview = await screen.findByRole('region', { name: '今天一眼看' })
     fireEvent.click(within(overview).getByRole('button', { name: '宽基' }))
     expect((screen.getByRole('combobox', { name: '分类' }) as HTMLSelectElement).value).toBe('broad-etf')
-    expect(screen.getAllByRole('row').filter(r => r.closest('tbody'))).toHaveLength(10)
+    expect(mainRows()).toHaveLength(10)
   })
 })
