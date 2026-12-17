@@ -3,7 +3,7 @@
   "source": [
     {
       "id": "yahoo-batch",
-      "url": "public/research/data-refresh-2026-12-16/yahoo-quote-batch.json",
+      "url": "public/research/data-refresh-2026-12-17/yahoo-quote-batch.json",
       "fetchedAt": null
     },
     {
@@ -17,8 +17,8 @@
       "fetchedAt": null
     }
   ],
-  "asOf": "2026-12-16",
-  "generatedAt": "2026-12-17T13:06:00.355Z",
+  "asOf": "2026-12-17",
+  "generatedAt": "2026-12-17T22:30:39.731Z",
   "frequency": "daily",
   "expectedLagDays": 3,
   "calendar": "us",
@@ -39,16 +39,16 @@
       "name": "Alnylam",
       "sector": "医疗保健",
       "currency": "USD",
-      "asOf": "2026-12-16",
+      "asOf": "2026-12-17",
       "price": {
-        "value": 170.12,
-        "date": "2026-12-16",
+        "value": 171.22,
+        "date": "2026-12-17",
         "currency": "USD",
         "source": "yahoo-batch"
       },
       "priceRef": {
         "key": "ndx:ALNY",
-        "closeDate": "2026-12-16"
+        "closeDate": "2026-12-17"
       },
       "status": "conditional",
       "value": {
@@ -61,22 +61,22 @@
       },
       "comparison": {
         "label": "敏感性价相对现价差额（估值 / 现价 − 1，未定期限）",
-        "priceValue": 170.12,
-        "priceDate": "2026-12-16",
+        "priceValue": 171.22,
+        "priceDate": "2026-12-17",
         "low": 0.36,
-        "base": 0.98,
-        "high": 1.23
+        "base": 0.97,
+        "high": 1.22
       },
       "methods": [
         {
           "name": "PE",
           "applicable": true,
-          "reason": "盈利为正（TTM 19.60、前瞻 10.55），可用 PE；倍数沿用原研究情景（悲观/基准/乐观 22×/32×/36×，未重估）",
+          "reason": "盈利为正（TTM 19.80、前瞻 10.55），可用 PE；倍数沿用原研究情景（悲观/基准/乐观 22×/32×/36×，未重估）",
           "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
           "inputs": {
             "quoteSymbol": "ALNY",
             "rawEpsForward": 10.54621,
-            "epsTrailingTwelveMonths": 19.6,
+            "epsTrailingTwelveMonths": 19.8,
             "epsForward": 10.54621,
             "researchMultiples": {
               "low": 22,
@@ -90,14 +90,14 @@
             },
             "forwardYearBound": false,
             "researchScenarioCount": 3,
-            "yahooTrailingPE": 8.679591,
-            "yahooForwardPE": 16.130913,
-            "priceUsed": 170.12,
+            "yahooTrailingPE": 8.647475,
+            "yahooForwardPE": 16.235216,
+            "priceUsed": 171.22,
             "dcfPrefillAnnualEPS": 2.34,
             "dcfPrefillFY": "2025-12-31",
             "researchBase": "原研究假设（未重估）：2026 指引兑现，2027 营收 +25%（约 US$61 亿）、净利率升至 19%：EPS US$8.50 × 32×",
             "researchMultiple": "32× PE",
-            "quoteAsOf": "2026-12-16",
+            "quoteAsOf": "2026-12-17",
             "forecastPeriod": null,
             "targetDate": null
           },
@@ -118,8 +118,8 @@
           "formula": "PE ÷ 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
           "inputs": {
             "growthPercent": null,
-            "yahooForwardPE": 16.130913,
-            "currentForwardPEComputed": 16.13
+            "yahooForwardPE": 16.235216,
+            "currentForwardPEComputed": 16.24
           },
           "values": null,
           "sourceIds": []
@@ -159,15 +159,15 @@
         }
       ],
       "quality": "原研究口径（未重核）：中：Amvuttra 放量确定，但指引下调说明需求正常化的节奏不确定；利润率仍在爬坡；单品放量快：TTR 营收 Q2 同比 +89%，总营收 TTM US$48.0 亿，较一年前翻倍以上；技术与专利：RNAi 平台专利与十余年商业化经验，Amvuttra 皮下给药每季度或每半年一次，转换成本较高",
-      "pricing": "2026-12-16 快照的前瞻每股收益为 10.54621 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 232.02 / 337.48 / 379.66 USD，不计算年化回报。",
+      "pricing": "2026-12-17 快照的前瞻每股收益为 10.54621 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 232.02 / 337.48 / 379.66 USD，不计算年化回报。",
       "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 一致预期 10.55（供应商口径）；验证节点：2026Q3 财报：待公告（按往年节奏约 10 月底至 11 月初）；验证 TTR 环比、指引、非 GAAP 营业利润率；持续期：Amvuttra 的 ATTR-CM 渗透可见度到 2027 年底；增速会从 +67% 回落，关键是回落到哪里",
-      "risk": "下一季 TTR 营收环比转负（验证：2026Q3 财报，约 2026-10 底至 11 月初，待公告）；全年指引再次下调或 2027 增速共识降到 +10% 以下（验证：Q3 财报指引与电话会）；单品集中：TTR 约占 Q2 营收的 80%，任何竞争或支付端变化直接冲击全公司；压力：悲观价 232.02 相对现价 +36.4%，倍数压缩情景而非下限，另需检融资与股权稀释",
+      "risk": "下一季 TTR 营收环比转负（验证：2026Q3 财报，约 2026-10 底至 11 月初，待公告）；全年指引再次下调或 2027 增速共识降到 +10% 以下（验证：Q3 财报指引与电话会）；单品集中：TTR 约占 Q2 营收的 80%，任何竞争或支付端变化直接冲击全公司；压力：悲观价 232.02 相对现价 +35.5%，倍数压缩情景而非下限，另需检融资与股权稀释",
       "assumptions": [
         "PE 倍数取原研究情景（22×/32×/36×，未重估，研究假设）",
         "分母为 Yahoo 前瞻 EPS（10.55，一致预期口径，待与公司披露核对），非价格÷PE 倒推",
         "悲观/乐观仅改变倍数，EPS 不变（不等于原研究的 EPS 与倍数同时下修/上修情景）",
         "方法分歧：原研究基准 EPS 假设 8.5（未重估）与前瞻一致预期 10.55 相差 +24.1%；本批次采用一致预期口径，原研究 EPS 口径未采用",
-        "价格 170.12（2026-12-16，供应商最后报价）",
+        "价格 171.22（2026-12-17，供应商最后报价）",
         "原研究资料日期：2026-10-09（原文：名单采用2026-10-09 Invesco官方QQQ持仓代理，2026-10-13核验：101只权益证券、100家公司）"
       ],
       "missing": [
@@ -180,8 +180,8 @@
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、前瞻 EPS 一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-16/yahoo-quote-batch.json",
-          "asOf": "2026-12-16"
+          "url": "public/research/data-refresh-2026-12-17/yahoo-quote-batch.json",
+          "asOf": "2026-12-17"
         },
         {
           "id": "research-ndx",
@@ -217,16 +217,16 @@
       "name": "Astera Labs",
       "sector": "信息技术",
       "currency": "USD",
-      "asOf": "2026-12-16",
+      "asOf": "2026-12-17",
       "price": {
-        "value": 207.41,
-        "date": "2026-12-16",
+        "value": 237.81,
+        "date": "2026-12-17",
         "currency": "USD",
         "source": "yahoo-batch"
       },
       "priceRef": {
         "key": "ndx:ALAB",
-        "closeDate": "2026-12-16"
+        "closeDate": "2026-12-17"
       },
       "status": "conditional",
       "value": {
@@ -239,11 +239,11 @@
       },
       "comparison": {
         "label": "敏感性价相对现价差额（估值 / 现价 − 1，未定期限）",
-        "priceValue": 207.41,
-        "priceDate": "2026-12-16",
-        "low": 0.22,
-        "base": 0.92,
-        "high": 1.27
+        "priceValue": 237.81,
+        "priceDate": "2026-12-17",
+        "low": 0.06,
+        "base": 0.67,
+        "high": 0.98
       },
       "methods": [
         {
@@ -268,14 +268,14 @@
             },
             "forwardYearBound": false,
             "researchScenarioCount": 3,
-            "yahooTrailingPE": 81.98024,
-            "yahooForwardPE": 28.672106,
-            "priceUsed": 207.41,
+            "yahooTrailingPE": 93.99605,
+            "yahooForwardPE": 32.874565,
+            "priceUsed": 237.81,
             "dcfPrefillAnnualEPS": 1.25,
             "dcfPrefillFY": "2025-12-31",
             "researchBase": "原研究假设（未重估）：Scorpio 放量，2027 营收约 US$27 亿、非 GAAP 净利率 38%：EPS US$5.60 × 55×",
             "researchMultiple": "55× PE",
-            "quoteAsOf": "2026-12-16",
+            "quoteAsOf": "2026-12-17",
             "forecastPeriod": null,
             "targetDate": null
           },
@@ -296,8 +296,8 @@
           "formula": "PE ÷ 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
           "inputs": {
             "growthPercent": null,
-            "yahooForwardPE": 28.672106,
-            "currentForwardPEComputed": 28.67
+            "yahooForwardPE": 32.874565,
+            "currentForwardPEComputed": 32.87
           },
           "values": null,
           "sourceIds": []
@@ -337,15 +337,15 @@
         }
       ],
       "quality": "原研究口径（未重核）：中：订单与指引强，但客户集中于少数云厂商与 GPU 平台，估值对增速容错极低；高毛利：Q2 GAAP 毛利率 73.3%、非 GAAP 73.7%，营收近四季环比持续抬升（US$2.71 亿 → 3.08 亿 → 3.92 亿）；技术与生态：重定时器与交换芯片已进入主流 AI 服务器参考设计，客户认证周期长、转换成本高",
-      "pricing": "2026-12-16 快照的前瞻每股收益为 7.23386 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 253.19 / 397.86 / 470.2 USD，不计算年化回报。",
+      "pricing": "2026-12-17 快照的前瞻每股收益为 7.23386 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 253.19 / 397.86 / 470.2 USD，不计算年化回报。",
       "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 一致预期 7.23（供应商口径）；验证节点：2026Q3 财报：待公告（按往年节奏约 11 月初）；验证营收是否 ≥ US$5.4 亿、毛利率、Q4 指引；持续期：Scorpio 放量可见度到 2027 年；增速从 +104% 回落是确定的，关键看回落后的基数",
-      "risk": "Q3 营收低于 US$5.4 亿（验证：2026Q3 财报，约 11 月初，待公告）；非 GAAP 毛利率跌破 70%（验证：Q3 财报）；估值透支：TTM GAAP PE 193×，按 Q3 指引中值年化非 GAAP EPS 约 4.74 的 PE 约 82×；压力：悲观价 253.19 相对现价 +22.1%，倍数压缩情景而非下限，另需检融资与股权稀释",
+      "risk": "Q3 营收低于 US$5.4 亿（验证：2026Q3 财报，约 11 月初，待公告）；非 GAAP 毛利率跌破 70%（验证：Q3 财报）；估值透支：TTM GAAP PE 193×，按 Q3 指引中值年化非 GAAP EPS 约 4.74 的 PE 约 82×；压力：悲观价 253.19 相对现价 +6.5%，倍数压缩情景而非下限，另需检融资与股权稀释",
       "assumptions": [
         "PE 倍数取原研究情景（35×/55×/65×，未重估，研究假设）",
         "分母为 Yahoo 前瞻 EPS（7.23，一致预期口径，待与公司披露核对），非价格÷PE 倒推",
         "悲观/乐观仅改变倍数，EPS 不变（不等于原研究的 EPS 与倍数同时下修/上修情景）",
         "方法分歧：原研究基准 EPS 假设 5.6（未重估）与前瞻一致预期 7.23 相差 +29.2%；本批次采用一致预期口径，原研究 EPS 口径未采用",
-        "价格 207.41（2026-12-16，供应商最后报价）",
+        "价格 237.81（2026-12-17，供应商最后报价）",
         "原研究资料日期：2026-10-09（原文：名单采用2026-10-09 Invesco官方QQQ持仓代理，2026-10-13核验：101只权益证券、100家公司）"
       ],
       "missing": [
@@ -358,8 +358,8 @@
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、前瞻 EPS 一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-16/yahoo-quote-batch.json",
-          "asOf": "2026-12-16"
+          "url": "public/research/data-refresh-2026-12-17/yahoo-quote-batch.json",
+          "asOf": "2026-12-17"
         },
         {
           "id": "research-ndx",
@@ -395,45 +395,45 @@
       "name": "可口可乐欧洲太平洋",
       "sector": "日常消费",
       "currency": "USD",
-      "asOf": "2026-12-16",
+      "asOf": "2026-12-17",
       "price": {
-        "value": 117.29,
-        "date": "2026-12-16",
+        "value": 116.86,
+        "date": "2026-12-17",
         "currency": "USD",
         "source": "yahoo-batch"
       },
       "priceRef": {
         "key": "ndx:CCEP",
-        "closeDate": "2026-12-16"
+        "closeDate": "2026-12-17"
       },
       "status": "conditional",
       "value": {
-        "low": 94.23,
-        "base": 110.85,
-        "high": 121.94,
+        "low": 94.52,
+        "base": 111.2,
+        "high": 122.32,
         "kind": "undated",
         "date": null,
         "primaryMethod": "PE"
       },
       "comparison": {
         "label": "敏感性价相对现价差额（估值 / 现价 − 1，未定期限）",
-        "priceValue": 117.29,
-        "priceDate": "2026-12-16",
-        "low": -0.2,
+        "priceValue": 116.86,
+        "priceDate": "2026-12-17",
+        "low": -0.19,
         "base": -0.05,
-        "high": 0.04
+        "high": 0.05
       },
       "methods": [
         {
           "name": "PE",
           "applicable": true,
-          "reason": "盈利为正（TTM 5.18、前瞻 5.54），可用 PE；倍数沿用原研究情景（悲观/基准/乐观 17×/20×/22×，未重估）",
+          "reason": "盈利为正（TTM 5.18、前瞻 5.56），可用 PE；倍数沿用原研究情景（悲观/基准/乐观 17×/20×/22×，未重估）",
           "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
           "inputs": {
             "quoteSymbol": "CCEP",
-            "rawEpsForward": 5.5426736,
+            "rawEpsForward": 5.5598617,
             "epsTrailingTwelveMonths": 5.18,
-            "epsForward": 5.5426736,
+            "epsForward": 5.5598617,
             "researchMultiples": {
               "low": 17,
               "base": 20,
@@ -446,19 +446,19 @@
             },
             "forwardYearBound": false,
             "researchScenarioCount": 3,
-            "yahooTrailingPE": 22.642859,
-            "yahooForwardPE": 21.161268,
-            "priceUsed": 117.29,
+            "yahooTrailingPE": 22.559847,
+            "yahooForwardPE": 21.018509,
+            "priceUsed": 116.86,
             "researchBase": "原研究假设（未重估）：2026 指引兑现，2027 可比 EPS €4.76（+7%）× 20×",
             "researchMultiple": "20× PE",
-            "quoteAsOf": "2026-12-16",
+            "quoteAsOf": "2026-12-17",
             "forecastPeriod": null,
             "targetDate": null
           },
           "values": [
-            94.23,
-            110.85,
-            121.94
+            94.52,
+            111.2,
+            122.32
           ],
           "sourceIds": [
             "yahoo-batch",
@@ -472,8 +472,8 @@
           "formula": "PE ÷ 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
           "inputs": {
             "growthPercent": null,
-            "yahooForwardPE": 21.161268,
-            "currentForwardPEComputed": 21.16
+            "yahooForwardPE": 21.018509,
+            "currentForwardPEComputed": 21.02
           },
           "values": null,
           "sourceIds": []
@@ -504,15 +504,15 @@
         }
       ],
       "quality": "原研究口径（未重核）：高（业务）/ 中（价格）：软饮需求稳定、现金流可预期，但历史倍数分位未取到 [MISSING]，且受汇率影响；业务稳：H1 日调整销量 +2.2%，FX 中性营收 +6.1%，可比营业利润 FX 中性 +8.1%；授权与规模：可口可乐系统的区域独家装瓶与分销权，规模优势使单位成本与渠道谈判占优",
-      "pricing": "2026-12-16 快照的前瞻每股收益为 5.5426736 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 94.23 / 110.85 / 121.94 USD，不计算年化回报。",
-      "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 一致预期 5.54（供应商口径）；验证节点：2026Q3 交易更新：待公告（按往年节奏约 10 月底至 11 月初）；验证销量、全年指引；持续期：现金流与回购可见度到 2027 年底；增速以中个位数为主，不是高增长",
-      "risk": "H2 日调整销量转负（验证：2026Q3 交易更新，约 10 月底至 11 月初，待公告）；全年营业利润增速指引由 ~7% 下调（验证：Q3 更新）；杠杆偏高：2026-07-03 净债务 €102.84 亿；2025 年底净债务/可比 EBITDA 为 2.7×（公司口径，年报日期）；半年 EBITDA 不能直接年化出杠杆；压力：悲观价 94.23 相对现价 -19.7%，倍数压缩情景而非下限，另需检融资与股权稀释",
+      "pricing": "2026-12-17 快照的前瞻每股收益为 5.5598617 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 94.52 / 111.2 / 122.32 USD，不计算年化回报。",
+      "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 一致预期 5.56（供应商口径）；验证节点：2026Q3 交易更新：待公告（按往年节奏约 10 月底至 11 月初）；验证销量、全年指引；持续期：现金流与回购可见度到 2027 年底；增速以中个位数为主，不是高增长",
+      "risk": "H2 日调整销量转负（验证：2026Q3 交易更新，约 10 月底至 11 月初，待公告）；全年营业利润增速指引由 ~7% 下调（验证：Q3 更新）；杠杆偏高：2026-07-03 净债务 €102.84 亿；2025 年底净债务/可比 EBITDA 为 2.7×（公司口径，年报日期）；半年 EBITDA 不能直接年化出杠杆；压力：悲观价 94.52 相对现价 -19.1%，倍数压缩情景而非下限，另需检融资与股权稀释",
       "assumptions": [
         "PE 倍数取原研究情景（17×/20×/22×，未重估，研究假设）",
-        "分母为 Yahoo 前瞻 EPS（5.54，一致预期口径，待与公司披露核对），非价格÷PE 倒推",
+        "分母为 Yahoo 前瞻 EPS（5.56，一致预期口径，待与公司披露核对），非价格÷PE 倒推",
         "悲观/乐观仅改变倍数，EPS 不变（不等于原研究的 EPS 与倍数同时下修/上修情景）",
         "方法分歧：原研究 EPS 假设为欧元口径，未换算，不与前瞻 EPS 比较",
-        "价格 117.29（2026-12-16，供应商最后报价）",
+        "价格 116.86（2026-12-17，供应商最后报价）",
         "原研究资料日期：2026-10-09（原文：名单采用2026-10-09 Invesco官方QQQ持仓代理，2026-10-13核验：101只权益证券、100家公司）"
       ],
       "missing": [
@@ -524,8 +524,8 @@
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、前瞻 EPS 一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-16/yahoo-quote-batch.json",
-          "asOf": "2026-12-16"
+          "url": "public/research/data-refresh-2026-12-17/yahoo-quote-batch.json",
+          "asOf": "2026-12-17"
         },
         {
           "id": "research-ndx",
@@ -555,16 +555,16 @@
       "name": "CoreWeave",
       "sector": "信息技术",
       "currency": "USD",
-      "asOf": "2026-12-16",
+      "asOf": "2026-12-17",
       "price": {
-        "value": 47.16,
-        "date": "2026-12-16",
+        "value": 51.61,
+        "date": "2026-12-17",
         "currency": "USD",
         "source": "yahoo-batch"
       },
       "priceRef": {
         "key": "ndx:CRWV",
-        "closeDate": "2026-12-16"
+        "closeDate": "2026-12-17"
       },
       "status": "insufficient",
       "value": null,
@@ -578,7 +578,7 @@
           "inputs": {
             "quoteSymbol": "CRWV",
             "rawEpsForward": -1.60518,
-            "epsTrailingTwelveMonths": -4.94,
+            "epsTrailingTwelveMonths": -4.74,
             "epsForward": -1.60518,
             "researchMultiples": {
               "low": null,
@@ -593,8 +593,8 @@
             "forwardYearBound": false,
             "researchScenarioCount": 3,
             "yahooTrailingPE": null,
-            "yahooForwardPE": -29.379883,
-            "priceUsed": 47.16,
+            "yahooForwardPE": -32.152157,
+            "priceUsed": 51.61,
             "dcfPrefillAnnualEPS": -2.68,
             "dcfPrefillFY": "2025-12-31"
           },
@@ -611,7 +611,7 @@
           "formula": "PE ÷ 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
           "inputs": {
             "growthPercent": null,
-            "yahooForwardPE": -29.379883,
+            "yahooForwardPE": -32.152157,
             "currentForwardPEComputed": null
           },
           "values": null,
@@ -652,11 +652,11 @@
         }
       ],
       "quality": "原研究口径（未重核）：低：订单可见度高，但盈利被利息吞噬，需外部融资持续到位；积压订单大：US$1,042 亿（同比 +246%），且 Q3 初新增超过 US$250 亿；规模与合同：多年期合同与已交付容量提供收入可见度",
-      "pricing": "现价 47.16（2026-12-16）；PE 不计数值：TTM EPS 或前瞻 EPS 不为正（供应商口径），PE 不适用；不以前瞻 EPS 替代正常化盈利；PEG：TTM EPS 为负，PEG 无意义；PB：轻资产，无形资产与商誉占比高，账面值对价值约束弱；不以PB定价",
+      "pricing": "现价 51.61（2026-12-17）；PE 不计数值：TTM EPS 或前瞻 EPS 不为正（供应商口径），PE 不适用；不以前瞻 EPS 替代正常化盈利；PEG：TTM EPS 为负，PEG 无意义；PB：轻资产，无形资产与商誉占比高，账面值对价值约束弱；不以PB定价",
       "expectations": "前瞻 EPS 一致预期 -1.61（供应商口径）；验证节点：2026Q3 财报：待公告（按往年节奏约 11 月中旬）；验证利息覆盖、2026 指引、新增融资；持续期：积压订单兑现可见度到 2027–2028 年，但利润取决于融资成本与客户履约",
       "risk": "调整后营业利润与净利息支出之比（验证：2026Q3 财报，约 11 月中旬，待公告）；新增债务融资成本与规模（验证：公司融资公告与 10-Q）；利息吞噬利润：Q2 净利息支出 US$6.4 亿，对比调整后营业利润 US$1.28 亿，GAAP 净利率 −24%",
       "assumptions": [
-        "价格 47.16（2026-12-16，供应商最后报价）",
+        "价格 51.61（2026-12-17，供应商最后报价）",
         "原研究资料日期：2026-10-09（原文：名单采用2026-10-09 Invesco官方QQQ持仓代理，2026-10-13核验：101只权益证券、100家公司）"
       ],
       "missing": [
@@ -669,8 +669,8 @@
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、前瞻 EPS 一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-16/yahoo-quote-batch.json",
-          "asOf": "2026-12-16"
+          "url": "public/research/data-refresh-2026-12-17/yahoo-quote-batch.json",
+          "asOf": "2026-12-17"
         },
         {
           "id": "research-ndx",
@@ -706,16 +706,16 @@
       "name": "Ferrovial",
       "sector": "工业",
       "currency": "USD",
-      "asOf": "2026-12-16",
+      "asOf": "2026-12-17",
       "price": {
-        "value": 61.58,
-        "date": "2026-12-16",
+        "value": 60.05,
+        "date": "2026-12-17",
         "currency": "USD",
         "source": "yahoo-batch"
       },
       "priceRef": {
         "key": "ndx:FER",
-        "closeDate": "2026-12-16"
+        "closeDate": "2026-12-17"
       },
       "status": "conditional",
       "value": {
@@ -728,11 +728,11 @@
       },
       "comparison": {
         "label": "敏感性价相对现价差额（估值 / 现价 − 1，未定期限）",
-        "priceValue": 61.58,
-        "priceDate": "2026-12-16",
-        "low": 0.04,
-        "base": 0.27,
-        "high": 0.39
+        "priceValue": 60.05,
+        "priceDate": "2026-12-17",
+        "low": 0.07,
+        "base": 0.3,
+        "high": 0.42
       },
       "methods": [
         {
@@ -757,12 +757,12 @@
             },
             "forwardYearBound": false,
             "researchScenarioCount": 3,
-            "yahooTrailingPE": 33.835163,
-            "yahooForwardPE": 43.252502,
-            "priceUsed": 61.58,
+            "yahooTrailingPE": 32.994503,
+            "yahooForwardPE": 42.177864,
+            "priceUsed": 60.05,
             "researchBase": "原研究假设（未重估）：美国管理车道增长兑现，EPS €0.95 × 55×",
             "researchMultiple": "55× PE",
-            "quoteAsOf": "2026-12-16",
+            "quoteAsOf": "2026-12-17",
             "forecastPeriod": null,
             "targetDate": null
           },
@@ -783,8 +783,8 @@
           "formula": "PE ÷ 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
           "inputs": {
             "growthPercent": null,
-            "yahooForwardPE": 43.252502,
-            "currentForwardPEComputed": 43.25
+            "yahooForwardPE": 42.177864,
+            "currentForwardPEComputed": 42.18
           },
           "values": null,
           "sourceIds": []
@@ -815,15 +815,15 @@
         }
       ],
       "quality": "原研究口径（未重核）：中：现金回报稳定、407 ETR 分红确定，但净利受资产出售时点扰动大，估值需分部 NAV 验证；现金回收强：H1 北美高速公路分红 €3.57 亿，407 ETR 批准 Q3 派息 CAD 5.5 亿；特许经营权：407 ETR 与美国管理车道为多年期特许经营，定价与经营权壁垒强",
-      "pricing": "2026-12-16 快照的前瞻每股收益为 1.4237326 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 64.07 / 78.31 / 85.42 USD，不计算年化回报。",
+      "pricing": "2026-12-17 快照的前瞻每股收益为 1.4237326 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 64.07 / 78.31 / 85.42 USD，不计算年化回报。",
       "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 一致预期 1.42（供应商口径）；验证节点：2026Q3 交易更新：待公告（按往年节奏约 11 月初）；验证建筑项目与 EBITDA 增速；持续期：美国管理车道与 407 ETR 现金流可见度到 2027 年底；净利是否扣除出售收益是主要口径问题",
-      "risk": "建筑板块出现项目减值（验证：2026Q3 交易更新，约 11 月初，待公告）；407 ETR 派息被削减（验证：公告与 407 ETR 季度披露）；净利波动大：H1 净利 €2.58 亿，对比上年 €5.40 亿（含资产轮动收益），TTM 净利难代表经常性盈利；压力：悲观价 64.07 相对现价 +4.0%，倍数压缩情景而非下限，另需检融资与股权稀释",
+      "risk": "建筑板块出现项目减值（验证：2026Q3 交易更新，约 11 月初，待公告）；407 ETR 派息被削减（验证：公告与 407 ETR 季度披露）；净利波动大：H1 净利 €2.58 亿，对比上年 €5.40 亿（含资产轮动收益），TTM 净利难代表经常性盈利；压力：悲观价 64.07 相对现价 +6.7%，倍数压缩情景而非下限，另需检融资与股权稀释",
       "assumptions": [
         "PE 倍数取原研究情景（45×/55×/60×，未重估，研究假设）",
         "分母为 Yahoo 前瞻 EPS（1.42，一致预期口径，待与公司披露核对），非价格÷PE 倒推",
         "悲观/乐观仅改变倍数，EPS 不变（不等于原研究的 EPS 与倍数同时下修/上修情景）",
         "方法分歧：原研究 EPS 假设为欧元口径，未换算，不与前瞻 EPS 比较",
-        "价格 61.58（2026-12-16，供应商最后报价）",
+        "价格 60.05（2026-12-17，供应商最后报价）",
         "原研究资料日期：2026-10-09（原文：名单采用2026-10-09 Invesco官方QQQ持仓代理，2026-10-13核验：101只权益证券、100家公司）"
       ],
       "missing": [
@@ -836,8 +836,8 @@
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、前瞻 EPS 一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-16/yahoo-quote-batch.json",
-          "asOf": "2026-12-16"
+          "url": "public/research/data-refresh-2026-12-17/yahoo-quote-batch.json",
+          "asOf": "2026-12-17"
         },
         {
           "id": "research-ndx",
@@ -867,16 +867,16 @@
       "name": "Strategy（MicroStrategy）",
       "sector": "信息技术",
       "currency": "USD",
-      "asOf": "2026-12-16",
+      "asOf": "2026-12-17",
       "price": {
-        "value": 53.63,
-        "date": "2026-12-16",
+        "value": 58.8,
+        "date": "2026-12-17",
         "currency": "USD",
         "source": "yahoo-batch"
       },
       "priceRef": {
         "key": "ndx:MSTR",
-        "closeDate": "2026-12-16"
+        "closeDate": "2026-12-17"
       },
       "status": "insufficient",
       "value": null,
@@ -890,7 +890,7 @@
           "inputs": {
             "quoteSymbol": "MSTR",
             "rawEpsForward": 17.24,
-            "epsTrailingTwelveMonths": -50.3,
+            "epsTrailingTwelveMonths": -52.33,
             "epsForward": 17.24,
             "researchMultiples": {
               "low": null,
@@ -905,8 +905,8 @@
             "forwardYearBound": false,
             "researchScenarioCount": 3,
             "yahooTrailingPE": null,
-            "yahooForwardPE": 3.110789,
-            "priceUsed": 53.63,
+            "yahooForwardPE": 3.410673,
+            "priceUsed": 58.8,
             "dcfPrefillAnnualEPS": -13.86,
             "dcfPrefillFY": "2025-12-31"
           },
@@ -923,7 +923,7 @@
           "formula": "PE ÷ 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
           "inputs": {
             "growthPercent": null,
-            "yahooForwardPE": 3.110789,
+            "yahooForwardPE": 3.410673,
             "currentForwardPEComputed": null
           },
           "values": null,
@@ -964,11 +964,11 @@
         }
       ],
       "quality": "原研究口径（未重核）：低：价值几乎完全由比特币价格与融资市场决定，不是经营盈利；比特币敞口大：843,775 枚，是全球最大企业持有者，相对 BTC 现价的净资产价值约 US$153/股（估算）；无传统护城河：不是经营型公司，没有竞争壁垒；融资能力与「持币」标签是它的优势，也是脆弱点",
-      "pricing": "现价 53.63（2026-12-16）；PE 不计数值：TTM EPS 或前瞻 EPS 不为正（供应商口径），PE 不适用；不以前瞻 EPS 替代正常化盈利；PEG：TTM EPS 为负，PEG 无意义；PB：轻资产，无形资产与商誉占比高，账面值对价值约束弱；不以PB定价",
+      "pricing": "现价 58.8（2026-12-17）；PE 不计数值：TTM EPS 或前瞻 EPS 不为正（供应商口径），PE 不适用；不以前瞻 EPS 替代正常化盈利；PEG：TTM EPS 为负，PEG 无意义；PB：轻资产，无形资产与商誉占比高，账面值对价值约束弱；不以PB定价",
       "expectations": "前瞻 EPS 一致预期 17.24（供应商口径）；验证节点：2026Q3 财报：待公告（约 11 月初）；验证比特币持仓、美元储备、优先股规模；持续期：无经营盈利增长可言；只取决于比特币与资本市场对优先股的需求",
       "risk": "比特币价格跌破 US$58,000（验证：比特币日线；52 周低点 US$58,559）；美元储备覆盖期低于 1 年（验证：2026Q3 财报，约 11 月初，待公告）；盈利无意义：GAAP 利润随比特币价格上下波动 ±US$80–120 亿，TTM 亏损，PE 不适用",
       "assumptions": [
-        "价格 53.63（2026-12-16，供应商最后报价）",
+        "价格 58.8（2026-12-17，供应商最后报价）",
         "原研究资料日期：2026-10-09（原文：名单采用2026-10-09 Invesco官方QQQ持仓代理，2026-10-13核验：101只权益证券、100家公司）"
       ],
       "missing": [
@@ -981,8 +981,8 @@
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、前瞻 EPS 一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-16/yahoo-quote-batch.json",
-          "asOf": "2026-12-16"
+          "url": "public/research/data-refresh-2026-12-17/yahoo-quote-batch.json",
+          "asOf": "2026-12-17"
         },
         {
           "id": "research-ndx",
@@ -1018,16 +1018,16 @@
       "name": "Nebius",
       "sector": "信息技术",
       "currency": "USD",
-      "asOf": "2026-12-16",
+      "asOf": "2026-12-17",
       "price": {
-        "value": 93.4,
-        "date": "2026-12-16",
+        "value": 102.34,
+        "date": "2026-12-17",
         "currency": "USD",
         "source": "yahoo-batch"
       },
       "priceRef": {
         "key": "ndx:NBIS",
-        "closeDate": "2026-12-16"
+        "closeDate": "2026-12-17"
       },
       "status": "insufficient",
       "value": null,
@@ -1056,8 +1056,8 @@
             "forwardYearBound": false,
             "researchScenarioCount": 3,
             "yahooTrailingPE": null,
-            "yahooForwardPE": -32.136642,
-            "priceUsed": 93.4,
+            "yahooForwardPE": -35.212673,
+            "priceUsed": 102.34,
             "dcfPrefillAnnualEPS": 0.96,
             "dcfPrefillFY": "2023-12-31"
           },
@@ -1074,7 +1074,7 @@
           "formula": "PE ÷ 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
           "inputs": {
             "growthPercent": null,
-            "yahooForwardPE": -32.136642,
+            "yahooForwardPE": -35.212673,
             "currentForwardPEComputed": null
           },
           "values": null,
@@ -1115,11 +1115,11 @@
         }
       ],
       "quality": "原研究口径（未重核）：低：增长与合同已有，但融资规模与兑现节奏仍在假设中；增长快：营收 Q2 +454%，ARR US$30 亿，年底目标 US$70–90 亿，Q2 签约 4 笔平均超 US$10 亿的大单；电力与先发：已获得的电力容量与站点需要数年建设，短期难复制",
-      "pricing": "现价 93.4（2026-12-16）；PE 不计数值：TTM EPS 或前瞻 EPS 不为正（供应商口径），PE 不适用；不以前瞻 EPS 替代正常化盈利；PEG：TTM EPS 为负，PEG 无意义；PB：轻资产，无形资产与商誉占比高，账面值对价值约束弱；不以PB定价",
+      "pricing": "现价 102.34（2026-12-17）；PE 不计数值：TTM EPS 或前瞻 EPS 不为正（供应商口径），PE 不适用；不以前瞻 EPS 替代正常化盈利；PEG：TTM EPS 为负，PEG 无意义；PB：轻资产，无形资产与商誉占比高，账面值对价值约束弱；不以PB定价",
       "expectations": "前瞻 EPS 一致预期 -2.91（供应商口径）；验证节点：2026Q3 财报：待公告（按往年节奏约 11 月中旬）；验证 ARR、预付款与资本开支进度；持续期：2026 年底 ARR 目标可见；2027 年需要新增合同与预付款继续到位",
       "risk": "2026 年底 ARR 低于 US$70 亿（验证：2026Q4 财报，约 2027-02，待公告）；客户预付款占资本开支比例低于 40%（验证：2026Q3 财报，约 11 月中旬）；资本开支巨大：2026 年 US$200–250 亿，对比 TTM 营收 US$13.6 亿，兑现完全依赖交付与融资",
       "assumptions": [
-        "价格 93.4（2026-12-16，供应商最后报价）",
+        "价格 102.34（2026-12-17，供应商最后报价）",
         "原研究资料日期：2026-10-09（原文：名单采用2026-10-09 Invesco官方QQQ持仓代理，2026-10-13核验：101只权益证券、100家公司）"
       ],
       "missing": [
@@ -1132,8 +1132,8 @@
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、前瞻 EPS 一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-16/yahoo-quote-batch.json",
-          "asOf": "2026-12-16"
+          "url": "public/research/data-refresh-2026-12-17/yahoo-quote-batch.json",
+          "asOf": "2026-12-17"
         },
         {
           "id": "research-ndx",
@@ -1169,16 +1169,16 @@
       "name": "Rocket Lab",
       "sector": "工业",
       "currency": "USD",
-      "asOf": "2026-12-16",
+      "asOf": "2026-12-17",
       "price": {
-        "value": 53.79,
-        "date": "2026-12-16",
+        "value": 56.75,
+        "date": "2026-12-17",
         "currency": "USD",
         "source": "yahoo-batch"
       },
       "priceRef": {
         "key": "ndx:RKLB",
-        "closeDate": "2026-12-16"
+        "closeDate": "2026-12-17"
       },
       "status": "insufficient",
       "value": null,
@@ -1207,8 +1207,8 @@
             "forwardYearBound": false,
             "researchScenarioCount": 3,
             "yahooTrailingPE": null,
-            "yahooForwardPE": 751.4669,
-            "priceUsed": 53.79,
+            "yahooForwardPE": 792.8192,
+            "priceUsed": 56.75,
             "dcfPrefillAnnualEPS": -0.31,
             "dcfPrefillFY": "2025-12-31"
           },
@@ -1225,7 +1225,7 @@
           "formula": "PE ÷ 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
           "inputs": {
             "growthPercent": null,
-            "yahooForwardPE": 751.4669,
+            "yahooForwardPE": 792.8192,
             "currentForwardPEComputed": null
           },
           "values": null,
@@ -1266,11 +1266,11 @@
         }
       ],
       "quality": "原研究口径（未重核）：低：订单与增长可见，但盈利尚未实现，且 Neutron 首飞与量产是估值的关键假设；增长快且稳：近五季营收同比 +36% → +48% → +36% → +63% → +62%（aktools 与公司公告）；技术与执行：已有高频次商业发射记录，从发射到卫星平台的垂直整合",
-      "pricing": "现价 53.79（2026-12-16）；PE 不计数值：TTM EPS 或前瞻 EPS 不为正（供应商口径），PE 不适用；不以前瞻 EPS 替代正常化盈利；PEG：TTM EPS 为负，PEG 无意义；PB：资产与产能型；目标PB需可持续ROE依据，原研究未给出，未计值",
+      "pricing": "现价 56.75（2026-12-17）；PE 不计数值：TTM EPS 或前瞻 EPS 不为正（供应商口径），PE 不适用；不以前瞻 EPS 替代正常化盈利；PEG：TTM EPS 为负，PEG 无意义；PB：资产与产能型；目标PB需可持续ROE依据，原研究未给出，未计值",
       "expectations": "前瞻 EPS 一致预期 0.07（供应商口径）；验证节点：2026Q3 财报：待公告（按往年节奏约 11 月初）；验证 Q3 营收 ≥ US$2.5 亿、积压、Neutron 进度；持续期：订单可见度到 2027–2028 年；Neutron 首飞（2026Q4 交付发射台）是 2027 增长与估值的前置条件",
       "risk": "Neutron 首飞推迟或失败（验证：公司发射公告，目标 2026Q4 交付发射台，待公告）；Q3 营收低于 US$2.5 亿（验证：2026Q3 财报，约 11 月初，待公告）；估值透支：市值约 US$460 亿（约 6.15 亿股，按净亏损 ÷ 每股亏损反推），TTM 营收约 US$7.7 亿，P/S 约 60×",
       "assumptions": [
-        "价格 53.79（2026-12-16，供应商最后报价）",
+        "价格 56.75（2026-12-17，供应商最后报价）",
         "原研究资料日期：2026-10-09（原文：名单采用2026-10-09 Invesco官方QQQ持仓代理，2026-10-13核验：101只权益证券、100家公司）"
       ],
       "missing": [
@@ -1283,8 +1283,8 @@
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、前瞻 EPS 一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-16/yahoo-quote-batch.json",
-          "asOf": "2026-12-16"
+          "url": "public/research/data-refresh-2026-12-17/yahoo-quote-batch.json",
+          "asOf": "2026-12-17"
         },
         {
           "id": "research-ndx",
@@ -1320,45 +1320,45 @@
       "name": "汤森路透",
       "sector": "工业",
       "currency": "USD",
-      "asOf": "2026-12-16",
+      "asOf": "2026-12-17",
       "price": {
-        "value": 98.95,
-        "date": "2026-12-16",
+        "value": 99.24,
+        "date": "2026-12-17",
         "currency": "USD",
         "source": "yahoo-batch"
       },
       "priceRef": {
         "key": "ndx:TRI",
-        "closeDate": "2026-12-16"
+        "closeDate": "2026-12-17"
       },
       "status": "conditional",
       "value": {
-        "low": 79.83,
-        "base": 117.4,
-        "high": 140.88,
+        "low": 79.81,
+        "base": 117.36,
+        "high": 140.83,
         "kind": "undated",
         "date": null,
         "primaryMethod": "PE"
       },
       "comparison": {
         "label": "敏感性价相对现价差额（估值 / 现价 − 1，未定期限）",
-        "priceValue": 98.95,
-        "priceDate": "2026-12-16",
-        "low": -0.19,
-        "base": 0.19,
+        "priceValue": 99.24,
+        "priceDate": "2026-12-17",
+        "low": -0.2,
+        "base": 0.18,
         "high": 0.42
       },
       "methods": [
         {
           "name": "PE",
           "applicable": true,
-          "reason": "盈利为正（TTM 3.12、前瞻 4.70），可用 PE；倍数沿用原研究情景（悲观/基准/乐观 17×/25×/30×，未重估）",
+          "reason": "盈利为正（TTM 3.26、前瞻 4.69），可用 PE；倍数沿用原研究情景（悲观/基准/乐观 17×/25×/30×，未重估）",
           "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
           "inputs": {
             "quoteSymbol": "TRI",
-            "rawEpsForward": 4.69612,
-            "epsTrailingTwelveMonths": 3.12,
-            "epsForward": 4.69612,
+            "rawEpsForward": 4.69446,
+            "epsTrailingTwelveMonths": 3.26,
+            "epsForward": 4.69446,
             "researchMultiples": {
               "low": 17,
               "base": 25,
@@ -1371,20 +1371,20 @@
             },
             "forwardYearBound": false,
             "researchScenarioCount": 3,
-            "yahooTrailingPE": 31.714745,
-            "yahooForwardPE": 21.070587,
-            "priceUsed": 98.95,
+            "yahooTrailingPE": 30.441717,
+            "yahooForwardPE": 21.139812,
+            "priceUsed": 99.24,
             "researchBase": "原研究假设（未重估）：指引兑现，2027 EPS US$4.50 × 25×（FCF 交叉：每股 FCF 约 US$5.3 × 21× ≈ US$111）",
             "researchMultiple": "25× PE",
-            "quoteAsOf": "2026-12-16",
+            "quoteAsOf": "2026-12-17",
             "forecastPeriod": null,
             "targetDate": null,
             "researchPeriodLabel": "2027 EPS"
           },
           "values": [
-            79.83,
-            117.4,
-            140.88
+            79.81,
+            117.36,
+            140.83
           ],
           "sourceIds": [
             "yahoo-batch",
@@ -1398,8 +1398,8 @@
           "formula": "PE ÷ 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
           "inputs": {
             "growthPercent": null,
-            "yahooForwardPE": 21.070587,
-            "currentForwardPEComputed": 21.07
+            "yahooForwardPE": 21.139812,
+            "currentForwardPEComputed": 21.14
           },
           "values": null,
           "sourceIds": []
@@ -1430,15 +1430,15 @@
         }
       ],
       "quality": "原研究口径（未重核）：中—高：订阅收入占比高、续约率稳，但 AI 替代的长期风险没有被财务数据排除；增长在加速：营收同比 +3.4% → +5.2% → +9.8% → +9.5%，三大业务有机增速升至 10%（公司 2026Q2 公告）；内容与数据：Westlaw 等权威法律内容库，积累数十年，对手难以复制",
-      "pricing": "2026-12-16 快照的前瞻每股收益为 4.69612 USD，未标明预测财年与财季范围。原稿写有 2027 EPS，只说明盈利期间。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 79.83 / 117.4 / 140.88 USD，不计算年化回报。",
-      "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 一致预期 4.70（供应商口径）；验证节点：2026Q3 财报：待公告（按往年节奏约 11 月初）；验证有机增速、调整后 EBITDA 利润率、2026 指引；持续期：订阅与合同收入可见度到 2027 年底；增长约 8–10%，不是高增长",
-      "risk": "三大业务有机增速降到 9% 以下（验证：2026Q3 财报，约 11 月初，待公告）；调整后 EBITDA 利润率低于 38%（验证：Q3 财报）；AI 替代风险：股价较高点 −40% 反映市场对生成式 AI 压低法律与研究信息定价的担忧，财务数据尚未显示恶化；压力：悲观价 79.83 相对现价 -19.3%，倍数压缩情景而非下限，另需检融资与股权稀释",
+      "pricing": "2026-12-17 快照的前瞻每股收益为 4.69446 USD，未标明预测财年与财季范围。原稿写有 2027 EPS，只说明盈利期间。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 79.81 / 117.36 / 140.83 USD，不计算年化回报。",
+      "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 一致预期 4.69（供应商口径）；验证节点：2026Q3 财报：待公告（按往年节奏约 11 月初）；验证有机增速、调整后 EBITDA 利润率、2026 指引；持续期：订阅与合同收入可见度到 2027 年底；增长约 8–10%，不是高增长",
+      "risk": "三大业务有机增速降到 9% 以下（验证：2026Q3 财报，约 11 月初，待公告）；调整后 EBITDA 利润率低于 38%（验证：Q3 财报）；AI 替代风险：股价较高点 −40% 反映市场对生成式 AI 压低法律与研究信息定价的担忧，财务数据尚未显示恶化；压力：悲观价 79.81 相对现价 -19.6%，倍数压缩情景而非下限，另需检融资与股权稀释",
       "assumptions": [
         "PE 倍数取原研究情景（17×/25×/30×，未重估，研究假设）",
-        "分母为 Yahoo 前瞻 EPS（4.70，一致预期口径，待与公司披露核对），非价格÷PE 倒推",
+        "分母为 Yahoo 前瞻 EPS（4.69，一致预期口径，待与公司披露核对），非价格÷PE 倒推",
         "悲观/乐观仅改变倍数，EPS 不变（不等于原研究的 EPS 与倍数同时下修/上修情景）",
-        "方法分歧：原研究基准 EPS 假设 4.5（未重估）与前瞻一致预期 4.70 相差 +4.4%；本批次采用一致预期口径，原研究 EPS 口径未采用",
-        "价格 98.95（2026-12-16，供应商最后报价）",
+        "方法分歧：原研究基准 EPS 假设 4.5（未重估）与前瞻一致预期 4.69 相差 +4.3%；本批次采用一致预期口径，原研究 EPS 口径未采用",
+        "价格 99.24（2026-12-17，供应商最后报价）",
         "原研究资料日期：2026-10-09（原文：名单采用2026-10-09 Invesco官方QQQ持仓代理，2026-10-13核验：101只权益证券、100家公司）"
       ],
       "missing": [
@@ -1451,8 +1451,8 @@
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、前瞻 EPS 一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-16/yahoo-quote-batch.json",
-          "asOf": "2026-12-16"
+          "url": "public/research/data-refresh-2026-12-17/yahoo-quote-batch.json",
+          "asOf": "2026-12-17"
         },
         {
           "id": "research-ndx",
