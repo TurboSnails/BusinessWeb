@@ -42,6 +42,27 @@ const STYLE_BODY = {
 afterEach(() => vi.unstubAllGlobals())
 
 describe('通过检验页', () => {
+  it.each(['verified-glance-title', 'vf-objective-title', 'verified-pc-title', 'lab-three-market-sizing'])('直达 #%s 时只展开目标所在的区域', id => {
+    vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new Error('offline'))))
+    renderAt('/invest/verified?tab=three-market#' + id)
+    expect(document.getElementById(id)).toBeTruthy()
+    expect(screen.getByTestId('verified-glance').hasAttribute('open')).toBe(id === 'verified-glance-title')
+    expect(screen.getByTestId('verified-details').hasAttribute('open')).toBe(id === 'lab-three-market-sizing')
+  })
+
+  it('页首可直接打开策略对照表，并保留当前策略', () => {
+    renderAt('/invest/verified?tab=sector')
+    const groups = within(screen.getByRole('group', { name: '通过检验的策略分组' })).getAllByRole('button')
+    expect(groups.map(button => button.textContent)).toEqual(['仍值得看', '证据待补', '不建议照做'])
+    for (const button of groups) {
+      expect(document.querySelectorAll(`[id="${button.getAttribute('aria-controls')}"]`)).toHaveLength(1)
+    }
+    const link = screen.getByRole('link', { name: '查看策略对照表' })
+    expect(link.getAttribute('href')).toBe('/invest/verified?tab=sector#verified-glance-title')
+    fireEvent.click(link)
+    expect(screen.getByTestId('verified-glance').hasAttribute('open')).toBe(true)
+    expect(screen.getByTestId('verified-panel-sector')).toBeTruthy()
+  })
   it('页头说明、导航当前页；板块轮动页签先写为什么没加入综合策略', () => {
     vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new Error('offline'))))
     renderAt('/invest/verified?tab=sector')

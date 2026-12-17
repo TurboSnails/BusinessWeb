@@ -1,4 +1,6 @@
-import React, { useEffect, useRef, useState, type RefObject } from 'react'
+import React, { useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react'
+import { ChevronDown, ListTree } from 'lucide-react'
+import { useStickyTabOffset } from './invest-trail/useStickyTabOffset'
 import { useActiveSection } from './ui/useActiveSection'
 import '../styles/investment-outline.css'
 
@@ -26,9 +28,13 @@ export function enoughSections(entries: readonly TocEntry[], min: number): boole
   return (h2 || entries.length) >= min
 }
 
-function TocList({ entries, onPick }: { entries: TocEntry[]; onPick: () => void }): JSX.Element {
+function TocList({ entries, active, onPick }: { entries: TocEntry[]; active: string; onPick: () => void }): JSX.Element {
   const ref = useRef<HTMLOListElement | null>(null)
-  const active = useActiveSection(entries.map(e => e.id))
+  useLayoutEffect(() => {
+    const list = ref.current
+    const current = list?.querySelector('[aria-current]')
+    if (list && current) list.scrollTop = current.getBoundingClientRect().top - list.getBoundingClientRect().top - list.clientHeight / 3
+  }, [])
   return (
     <ol className="invest-toc__list" ref={ref}>
       {entries.map(e => (
@@ -37,7 +43,15 @@ function TocList({ entries, onPick }: { entries: TocEntry[]; onPick: () => void 
             href={`#${e.id}`}
             aria-current={active === e.id ? 'location' : undefined}
             className={active === e.id ? 'is-active' : undefined}
-            onClick={onPick}
+            onClick={event => {
+              if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+              onPick()
+              const heading = document.getElementById(e.id)
+              if (heading) {
+                heading.tabIndex = -1
+                heading.focus({ preventScroll: true })
+              }
+            }}
           >
             {e.text}
           </a>
@@ -48,9 +62,7 @@ function TocList({ entries, onPick }: { entries: TocEntry[]; onPick: () => void 
 }
 
 /**
- * 长投资文档的轻量「本页目录」：折叠在正文开头，章节不足 min 节时不出现。
- * 只在 root 内容变化（watch）时读取一次标题，展开后才跟踪当前段；不浮动、不吸顶，
- * 所以不会和页签、InvestmentOutline 或书阅读器的目录叠在一起——这些页面不要挂它。
+ * 长文目录停在页面页签下方。目录浮层不改变正文布局，收起时保留当前章节和阅读位置。
  */
 export default function InvestmentPageToc({ root, watch, min = 4, label = '本页目录', prefix = 'sec' }: {
   root: RefObject<HTMLElement | null>
@@ -62,18 +74,49 @@ export default function InvestmentPageToc({ root, watch, min = 4, label = '本�
 }): JSX.Element | null {
   const [entries, setEntries] = useState<TocEntry[]>([])
   const [open, setOpen] = useState(false)
+  const details = useRef<HTMLDetailsElement>(null)
+  useStickyTabOffset(details, entries.length)
+  const active = useActiveSection(entries.map(e => e.id))
+  const at = Math.max(0, entries.findIndex(e => e.id === active))
 
+  // 正文是后面的兄弟节点，首次 layout effect 时它的 ref 尚未绑定。
   useEffect(() => {
     const el = root.current
+    setOpen(false)
     setEntries(el ? collectHeadings(el, prefix) : [])
   }, [root, watch, prefix])
 
+  useEffect(() => {
+    if (!open) return
+    const dismiss = (event: Event) => {
+      if (!details.current?.contains(event.target as Node)) setOpen(false)
+    }
+    document.addEventListener('pointerdown', dismiss)
+    document.addEventListener('focusin', dismiss)
+    return () => {
+      document.removeEventListener('pointerdown', dismiss)
+      document.removeEventListener('focusin', dismiss)
+    }
+  }, [open])
+
   if (!enoughSections(entries, min)) return null
   return (
-    <details className="invest-toc" open={open} onToggle={e => setOpen((e.currentTarget as HTMLDetailsElement).open)}>
-      <summary>{label}<span>{entries.filter(e => e.level === 2).length || entries.length} 节</span></summary>
+    <details ref={details} className="invest-toc" open={open} onToggle={e => setOpen(e.currentTarget.open)}
+      onKeyDown={e => {
+        if (e.key !== 'Escape' || !open) return
+        e.preventDefault()
+        setOpen(false)
+        details.current?.querySelector('summary')?.focus({ preventScroll: true })
+      }}>
+      <summary className="summary-plain">
+        <ListTree size={16} aria-hidden="true" />
+        <strong>{label}</strong>
+        <span className="invest-toc__section">{entries[at]?.text}</span>
+        <span className="invest-toc__pos">{at + 1} / {entries.length}</span>
+        <ChevronDown size={16} aria-hidden="true" />
+      </summary>
       <nav aria-label={label}>
-        {open && <TocList entries={entries} onPick={() => setOpen(false)} />}
+        {open && <TocList entries={entries} active={active} onPick={() => setOpen(false)} />}
       </nav>
     </details>
   )

@@ -1,7 +1,8 @@
-import React, { useState } from 'react'
+import React, { useLayoutEffect, useRef } from 'react'
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { LeadText, Page, TableWrap } from '../components/ui'
 import GroupedPageTabs from '../components/invest-trail/GroupedPageTabs'
+import { useStickyTabOffset } from '../components/invest-trail/useStickyTabOffset'
 import TrioNav from '../features/combined-strategy/TrioNav'
 import DailyRecheck from '../features/strategy-lab/DailyRecheck'
 import DefensiveTiltStudy from '../features/strategy-lab/DefensiveTiltStudy'
@@ -90,9 +91,19 @@ export default function VerifiedStrategies(): JSX.Element {
   const paramTab = params.get('tab')
   const tab: VerifiedTab = isTab(paramTab) ? paramTab : DEFAULT_TAB
   const item = VERIFIED.find(x => x.id === tab) ?? VERIFIED[0]
-  // 详情默认收起；带锚点进来（页内链接）时展开，方便定位
-  const [openTab, setOpenTab] = useState<VerifiedTab | null>(location.hash ? tab : null)
-  const detailsOpen = openTab === tab
+  const panel = useRef<HTMLDivElement>(null)
+  const glance = useRef<HTMLDetailsElement>(null)
+  useStickyTabOffset(panel)
+  // 在全站 ScrollToHash 定位前打开目标所在折叠区，避免旧书签展开无关的研究正文。
+  useLayoutEffect(() => {
+    const target = document.getElementById(location.hash.slice(1))
+    const details = panel.current?.querySelector<HTMLDetailsElement>('.vf-details')
+    if (details) details.open = details.contains(target)
+    if (glance.current) glance.current.open = glance.current.contains(target)
+    for (let fold = target?.closest('details'); fold; fold = fold.parentElement?.closest('details')) {
+      fold.open = true
+    }
+  }, [tab, location.hash, location.key])
 
   // 切页签新增历史条目（返回键回到上一个页签），并回到页首；挂载与返回时的滚动交给 ScrollManager
   const selectTab = (next: VerifiedTab): void => {
@@ -121,7 +132,11 @@ export default function VerifiedStrategies(): JSX.Element {
         items={VERIFIED.map(x => ({ id: x.id, label: x.label, group: VF_TAB_GROUP[x.obj.group] }))}
       />
 
-      <div className="ss-body lab-panel" role="tabpanel" aria-label={item.label} data-testid={`verified-panel-${tab}`}>
+      <div ref={panel} className="ss-body lab-panel" role="tabpanel" aria-label={item.label} data-testid={`verified-panel-${tab}`}>
+        <div className="vf-reading-head">
+          <strong>{item.label}</strong>
+          <Link to={{ search: location.search, hash: '#verified-glance-title' }}>查看策略对照表</Link>
+        </div>
         <VerifiedObjectiveCard o={item.obj} />
 
         <section className="ss-section vf-step" aria-labelledby="verified-advice-title" data-testid="verified-conclusion">
@@ -143,7 +158,7 @@ export default function VerifiedStrategies(): JSX.Element {
           </div>
         </section>
 
-        <section className="ss-section vf-step" aria-labelledby="verified-explain-title" data-testid="verified-explain">
+        <section id="verified-pc-title" className="ss-section vf-step" aria-labelledby="verified-explain-title" data-testid="verified-explain">
           <h2 id="verified-explain-title"><span className="vf-step__no">2</span>策略原理与优势</h2>
           <p className="ss-p">{item.explain}</p>
           <p className="vf-muted">登记编号 {item.ledger} · 解决：{item.role}</p>
@@ -155,12 +170,11 @@ export default function VerifiedStrategies(): JSX.Element {
 
         <Overview item={item} />
 
-        <details className="vf-details" open={detailsOpen} data-testid="verified-details"
-          onToggle={e => { const open = (e.currentTarget as HTMLDetailsElement).open; setOpenTab(open ? tab : null) }}>
+        <details className="vf-details" data-testid="verified-details">
           <summary>
             <span className="vf-step__no">4</span>
             <span className="vf-details__title">完整研究与各项检验</span>
-            <span className="vf-muted">{detailsOpen ? '收起' : '展开：每道门槛、分段、危机表与原始说明'}</span>
+            <span className="vf-muted">检验门槛、分段表现、危机表与原始说明</span>
           </summary>
           <div className="vf-details__body">
             {(item.id === 'sector' || item.id === 'tilt') && <DailyRecheck tab={item.id} />}
@@ -169,7 +183,7 @@ export default function VerifiedStrategies(): JSX.Element {
         </details>
       </div>
 
-      <details className="vf-glance" data-testid="verified-glance">
+      <details ref={glance} id="verified-glance-title" className="vf-glance" data-testid="verified-glance">
         <summary>
           <span className="vf-glance__title">完整对照表（{VERIFIED.length} 项）</span>
           <span className="vf-muted">用途、按新目标的读数、综合排名、原来的建议，逐项并排</span>

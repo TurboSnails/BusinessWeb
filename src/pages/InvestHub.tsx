@@ -97,7 +97,7 @@ export default function InvestHub(): JSX.Element {
   const anchor = hash === '#invest-annex-title' ? 'verify' : hash.replace(/^#invest-/, '')
   const { desk, groupId } = resolveInvestTarget(params.get('section'), anchor)
   const results = query.trim() ? searchPages(query, searchable) as HubItem[] : null
-  const deepIndex = useDeepIndex(!!results)
+  const { state: deepIndex, retry } = useDeepIndex(query.trim())
   const deep = useMemo(
     () => results && deepIndex.status === 'ready' ? deepInvestHits(query, deepIndex.index, HUB_PATHS) : [],
     [results, deepIndex, query],
@@ -182,7 +182,10 @@ export default function InvestHub(): JSX.Element {
             </div>
           </div>
           {results ? <>
-            <p className="inv-note" role="status">{status}</p>
+            <div className="inv-feedback">
+              <p className="inv-note" role="status">{status}</p>
+              {deepIndex.status === 'error' && <button type="button" className="btn-ghost" onClick={retry}>重试</button>}
+            </div>
             {strong.length > 0 && resultList(strong)}
             {deepFirst && deepSection}
             {weak.length > 0 && <>

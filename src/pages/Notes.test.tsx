@@ -10,6 +10,12 @@ const renderAt = (path = '/notes') => render(<MemoryRouter initialEntries={[path
 const titles = () => within(screen.getByRole('region', { name: '笔记列表' })).getAllByRole('heading', { level: 4 }).map(h => h.textContent)
 
 describe('Notes 列表', () => {
+  it('跨类筛选后按时间展示，展开所有匹配也保持最新在前', () => {
+    const { container } = renderAt('/notes?q=ETF&show=all')
+    const dates = [...container.querySelectorAll('.notes-entry time')].map(t => t.textContent)
+    expect(dates.length).toBeGreaterThan(12)
+    expect(dates).toEqual([...dates].sort().reverse())
+  })
   it('按日期倒序列出全部笔记，每篇有日期、摘要、标签，标题链接到详情', () => {
     renderAt()
     // 篇数与标题都从数据推导，新增笔记时不用再改这个测试

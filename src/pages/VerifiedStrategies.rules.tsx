@@ -18,7 +18,7 @@ export const adviceTone = (id: VerifiedItem['id']): 'go' | 'no' | 'wait' =>
 
 export function VerifiedRules({ items }: { items: readonly (VerifiedItem & { obj: VfObjective })[] }): JSX.Element {
   return (
-    <section className="vf-rules" aria-labelledby="vf-rules-title" data-testid="verified-objective">
+    <section id="vf-objective-title" className="vf-rules" aria-labelledby="vf-rules-title" data-testid="verified-objective">
       <h2 id="vf-rules-title" className="vf-rules__title">检验结果与采用情况</h2>
       <p className="vf-rules__status" data-testid="verified-objective-groups">
         <span>检验：{items.length} 项均通过原定检验</span>

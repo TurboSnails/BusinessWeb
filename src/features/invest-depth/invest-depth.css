@@ -37,7 +37,7 @@
 .ate-intro__more { margin: 0 0 var(--space-2, 8px); }
 .ate-intro__more > summary { display: inline-flex; align-items: center; min-height: 36px; color: var(--accent-ink); cursor: pointer; font-size: .9rem; font-weight: 600; }
 .ate-intro__more > summary:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .ate-page .ate-header { padding-top: var(--space-4, 16px); }
   .ate-intro .ate-lead { font-size: 1rem; line-height: 1.7; }
 }

@@ -1,7 +1,8 @@
-import React, { memo, useEffect, useMemo, useRef, useState } from 'react'
+import React, { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, BookOpen, ListTree } from 'lucide-react'
 import { CHAPTER_GROUPS, parseBloggerDocument, type Chapter } from './document'
+import { useActiveSection } from '../../components/ui/useActiveSection'
 
 // 分章阅读：不带锚点是目录；#blogger-view-section-N 打开第 N 章；?view=full 展开全文。
 // 全部章节始终在 DOM 里，旧深链可直接打开。使用浏览器查找全部正文时需先展开全文。
@@ -78,22 +79,39 @@ export default function BloggerReader({ name, markdown, preambleTitle = '稿件�
   const chapter = chapterIndex >= 0 ? doc.chapters[chapterIndex] : undefined
   const reading = !full && !!chapter
   const catalogRef = useRef<HTMLDivElement | null>(null)
-  const mounted = useRef(false)
+  const lastChapter = useRef<string | undefined>(chapter?.id)
+  const lastFull = useRef(full)
+  const visibleChapter = useActiveSection(full ? doc.chapters.map(c => c.id) : [])
+  const currentId = full ? visibleChapter || chapter?.id : chapter?.id
   const [itemsOpen, setItemsOpen] = useState(false)
   const [jumpOpen, setJumpOpen] = useState(false)
 
-  // 换章后把焦点交给章标题（键盘与读屏）；回到目录时回到目录顶部。首次进入不抢焦点。
+  // 只切换 view 时 hash 不变，通用锚点跳转不会重新定位展开后的正文。
+  useLayoutEffect(() => {
+    if (lastFull.current === full) return
+    lastFull.current = full
+    if (chapter) document.getElementById(target)?.scrollIntoView?.({ block: 'start', behavior: 'instant' })
+  }, [full, chapter, target])
+
+  // 返回目录时落在刚读过的章节上。
   useEffect(() => {
     setItemsOpen(false)
     setJumpOpen(false)
-    if (!mounted.current) { mounted.current = true; return }
-    if (reading && chapter) {
-      const h = document.getElementById(chapter.id)
-      if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }) }
-    } else if (!full && !chapter) {
-      catalogRef.current?.scrollIntoView?.({ block: 'start' })
+  }, [chapter, full])
+
+  useEffect(() => {
+    const previous = lastChapter.current
+    lastChapter.current = currentId
+    if (full) return
+    if (chapter && chapter.id !== previous) {
+      const heading = document.getElementById(chapter.id)
+      if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }) }
+    } else if (!chapter && previous) {
+      const link = catalogRef.current?.querySelector<HTMLAnchorElement>(`.bv-catalog a[href$="#${previous}"]`)
+      link?.focus({ preventScroll: true })
+      link?.scrollIntoView?.({ block: 'center' })
     }
-  }, [reading, chapter?.id, full]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [chapter, currentId, full])
 
   const keepSearch = full ? FULL : ''
   const total = doc.chapters.length
@@ -116,8 +134,12 @@ export default function BloggerReader({ name, markdown, preambleTitle = '稿件�
       {(reading || full) && (
         <div className="bv-bar">
           <Link to={{ search: '', hash: '' }} className="bv-bar__back"><ListTree size={15} aria-hidden="true" />目录</Link>
-          {reading && chapter && <span className="bv-bar__pos">第 {chapterIndex + 1} / {total} 章 · {CHAPTER_GROUPS.find(g => g.key === chapter.group)?.label}</span>}
-          {full && <Link to={{ search: '' }} className="bv-bar__back">收起为分章阅读</Link>}
+          {reading && chapter && <nav aria-label="章节翻页（上方）" className="bv-bar__turn">
+            {chapterIndex > 0 && <Link to={{ hash: '#' + doc.chapters[chapterIndex - 1].id }} rel="prev" aria-label={'上一章：' + doc.chapters[chapterIndex - 1].title}><ArrowLeft size={16} /></Link>}
+            <span className="bv-bar__pos">第 {chapterIndex + 1} / {total} 章</span>
+            {chapterIndex + 1 < total && <Link to={{ hash: '#' + doc.chapters[chapterIndex + 1].id }} rel="next" aria-label={'下一章：' + doc.chapters[chapterIndex + 1].title}><ArrowRight size={16} /></Link>}
+          </nav>}
+          {full && <Link to={{ search: '', hash: currentId ? '#' + currentId : '' }} className="bv-bar__back">收起为分章阅读</Link>}
           {!full && <Link to={{ search: FULL, hash: chapter ? `#${chapter.id}` : '' }} className="bv-bar__full">展开全文</Link>}
         </div>
       )}
@@ -126,7 +148,7 @@ export default function BloggerReader({ name, markdown, preambleTitle = '稿件�
         <details className="blogger-view-jump" open={jumpOpen} onToggle={e => setJumpOpen((e.currentTarget as HTMLDetailsElement).open)}>
           <summary>切换章节</summary>
           <nav className="blogger-view-toc" aria-label="本页目录">
-            {jumpOpen && <CatalogList chapters={doc.chapters} search={keepSearch} current={chapter?.id} onPick={() => setJumpOpen(false)} />}
+            {jumpOpen && <CatalogList chapters={doc.chapters} search={keepSearch} current={currentId} onPick={() => setJumpOpen(false)} />}
           </nav>
         </details>
       )}
@@ -137,8 +159,6 @@ export default function BloggerReader({ name, markdown, preambleTitle = '稿件�
           <div className="blogger-view-document"><Body html={doc.preamble} /></div>
         </details>
       )}
-
-      {reading && chapter && <Pager prev={doc.chapters[chapterIndex - 1]} next={doc.chapters[chapterIndex + 1]} label="章节翻页（上方）" />}
 
       <article className="blogger-view-document" aria-label={`${name}观点整理`}>
         {doc.chapters.map(c => (

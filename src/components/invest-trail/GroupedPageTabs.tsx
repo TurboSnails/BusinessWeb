@@ -1,5 +1,7 @@
-import React, { useEffect, useId, useState } from 'react'
+import React, { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
+import { useLocation, useNavigate, useNavigationType } from 'react-router-dom'
 import type { TabItem } from '../ui/PageTabs'
+import { MQ } from '../../styles/breakpoints'
 import './groupedPageTabs.css'
 
 /**
@@ -9,20 +11,25 @@ import './groupedPageTabs.css'
  * 宽屏：分组不多（≤4）时各组并排、组名在前，一条看全；分组多（>4，如产业格局 7 组）时
  *       保持「分组行 + 当前组页签」两层，不展开成多行吸顶条。
  * 页签文字用 shortLabel（没有则 label），全名放 aria-label / title，读屏与按名查找仍是全名。
- * 页签仍是 role="tab" 的按钮，按顺序可全部 Tab 到；组内 ← → Home End 移动焦点，回车或空格选中。
+ * 与 PageTabs 一致，Tab 只停一次，方向键 / Home / End 在可见页签内切换并选中。
  */
-export default function GroupedPageTabs<T extends string>({ items, value, onChange, label }: {
+export default function GroupedPageTabs<T extends string>({ items, value, onChange, label, restoreFocus }: {
   items: TabItem<NoInfer<T>>[]
   value: T
-  onChange(id: NoInfer<T>): void
+  onChange(id: NoInfer<T>, keyboard?: boolean): void
+  restoreFocus?: boolean
   label: string
 }): JSX.Element {
   const baseId = useId()
+  const selected = useRef<HTMLButtonElement>(null)
+  useLayoutEffect(() => {
+    if (restoreFocus) selected.current?.focus({ preventScroll: true })
+  }, [restoreFocus, value])
   const groups: { name: string; items: TabItem<T>[] }[] = []
   for (const item of items) {
     const name = item.group ?? ''
-    const last = groups[groups.length - 1]
-    if (last && last.name === name) last.items.push(item)
+    const group = groups.find(g => g.name === name)
+    if (group) group.items.push(item)
     else groups.push({ name, items: [item] })
   }
   const activeGroup = groups.find(g => g.items.some(i => i.id === value))?.name ?? groups[0]?.name ?? ''
@@ -31,14 +38,27 @@ export default function GroupedPageTabs<T extends string>({ items, value, onChan
   useEffect(() => setPicked(null), [value])
   const open = picked ?? activeGroup
   const compact = groups.length > 4
+  // 预览其他组时当前选项仍在隐藏组内，给可见组的第一项留一个键盘入口。
+  const tabStop = open === activeGroup ? value : groups.find(g => g.name === open)?.items[0]?.id
+  useEffect(() => {
+    if (!picked || compact) return
+    const wide = window.matchMedia?.(MQ.md)
+    const reset = () => setPicked(null)
+    wide?.addEventListener?.('change', reset)
+    return () => wide?.removeEventListener?.('change', reset)
+  }, [picked, compact])
 
   const onKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, group: TabItem<T>[]): void => {
     if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return
     e.preventDefault()
-    const at = group.findIndex(i => i.id === (e.currentTarget.dataset.id as T))
-    const next = e.key === 'Home' ? 0 : e.key === 'End' ? group.length - 1
-      : (at + (e.key === 'ArrowRight' ? 1 : -1) + group.length) % group.length
-    e.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('[role="tab"]')[next]?.focus({ preventScroll: true })
+    const all = !compact && window.matchMedia?.(MQ.md).matches
+    const visible = all ? groups.flatMap(g => g.items) : group
+    const at = visible.findIndex(i => i.id === e.currentTarget.dataset.id)
+    const next = e.key === 'Home' ? 0 : e.key === 'End' ? visible.length - 1
+      : (at + (e.key === 'ArrowRight' ? 1 : -1) + visible.length) % visible.length
+    const row = all ? e.currentTarget.closest('[role="tablist"]') : e.currentTarget.parentElement
+    row?.querySelectorAll<HTMLButtonElement>('[role="tab"]')[next]?.focus({ preventScroll: true })
+    if (visible[next].id !== value) onChange(visible[next].id, true)
   }
 
   return (
@@ -72,14 +92,16 @@ export default function GroupedPageTabs<T extends string>({ items, value, onChan
                 return (
                   <button
                     key={item.id}
+                    ref={active ? selected : undefined}
                     type="button"
                     role="tab"
                     data-id={item.id}
+                    tabIndex={item.id === tabStop ? 0 : -1}
                     aria-selected={active}
                     aria-label={fullName}
                     title={fullName}
                     className={active ? 'gtabs__tab is-active' : 'gtabs__tab'}
-                    onClick={() => onChange(item.id)}
+                    onClick={event => onChange(item.id, event.detail === 0)}
                     onKeyDown={e => onKeyDown(e, g.items)}
                   >
                     {text}
@@ -92,4 +114,18 @@ export default function GroupedPageTabs<T extends string>({ items, value, onChan
       </div>
     </div>
   )
+}
+
+/** 行情页签各自是独立路由。仅在键盘触发的新导航中，将焦点交给重新挂载的选中项。 */
+export function RoutedPageTabs<T extends string>({ label, items, value }: {
+  label: string
+  items: TabItem<T>[]
+  value: T
+}): JSX.Element {
+  const navigate = useNavigate()
+  const { state } = useLocation()
+  const action = useNavigationType()
+  return <GroupedPageTabs label={label} items={items} value={value}
+    restoreFocus={action === 'PUSH' && state?.focusMarketTab === value}
+    onChange={(id, keyboard) => navigate(id, { state: keyboard ? { focusMarketTab: id } : null })} />
 }

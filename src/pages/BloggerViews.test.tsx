@@ -1,7 +1,7 @@
 import React from 'react'
 import { render, screen, cleanup, fireEvent, within } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import BloggerViews from './BloggerViews'
 import BloggerViewDetail from './BloggerViewDetail'
 import { BLOGGER_VIEWS } from '../data/bloggerViews'
@@ -71,6 +71,7 @@ describe('博主观点整理', () => {
     expect(visible().map(el => el.querySelector('h2')!.id)).toEqual(['blogger-view-section-5'])
     fireEvent.click(screen.getAllByRole('link', { name: /返回目录/ })[0])
     expect(visible()).toHaveLength(0)
+    expect(document.activeElement?.getAttribute('href')).toContain('#blogger-view-section-5')
   })
 
   it('指向小节（h3）的锚点会打开它所在的章', () => {
@@ -84,6 +85,15 @@ describe('博主观点整理', () => {
     renderDetail(SLUG, '?view=full')
     expect(visible().length).toBe(document.querySelectorAll('.bv-chapter').length)
     expect(screen.getByRole('link', { name: '收起为分章阅读' })).toBeTruthy()
+  })
+
+  it('从第五章展开全文时重新定位原章，即使锚点没有改变', () => {
+    renderDetail(SLUG, '#blogger-view-section-5')
+    const heading = document.getElementById('blogger-view-section-5')!
+    heading.scrollIntoView = vi.fn()
+    fireEvent.click(screen.getByRole('link', { name: '展开全文' }))
+    expect(visible().length).toBeGreaterThan(5)
+    expect(heading.scrollIntoView).toHaveBeenCalledWith(expect.objectContaining({ block: 'start' }))
   })
 
   it('无效锚点退回目录', () => {

@@ -42,10 +42,9 @@ export default function Notes(): JSX.Element {
     return terms.every(term => text.includes(term))
   })
   const showAll = params.get('show') === 'all'
-  const byCategory = category.id === 'all'
-  const overview = byCategory && !active && !query.trim()
-  // 全部类别：按类分组（概览每类只露最近几篇）；单个类别：按日期分组。组内都是日期倒序。
-  const visible = overview && !showAll ? categories.slice(1).flatMap(c => matches.filter(n => categoryOf(n) === c.id).slice(0, perGroup)) : showAll ? matches : matches.slice(0, pageSize)
+  // 浏览全库时按用途分组，筛选后按日期排列，展开时前 12 篇的位置保持不变。
+  const byCategory = category.id === 'all' && !active && !query.trim()
+  const visible = byCategory && !showAll ? categories.slice(1).flatMap(c => matches.filter(n => categoryOf(n) === c.id).slice(0, perGroup)) : showAll ? matches : matches.slice(0, pageSize)
   const groups: NoteGroup[] = []
   for (const n of visible) {
     const key = byCategory ? categoryOf(n) : n.date

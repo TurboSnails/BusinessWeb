@@ -35,6 +35,17 @@ describe('InvestmentPageToc', () => {
     for (const a of links) expect(document.getElementById(a.getAttribute('href')!.slice(1))).toBeTruthy()
     fireEvent.click(links[2])
     expect(details.open).toBe(false)
+    expect(document.activeElement?.id).toBe('sec-2')
+  })
+
+  it('按 Escape 收起目录并回到目录按钮', () => {
+    render(<Doc headings={['一', '二', '三', '四']} />)
+    const details = screen.getByText('本页目录').closest('details')!
+    details.open = true
+    fireEvent(details, new Event('toggle'))
+    fireEvent.keyDown(screen.getAllByRole('link')[1], { key: 'Escape' })
+    expect(details.open).toBe(false)
+    expect(document.activeElement).toBe(details.querySelector('summary'))
   })
 
   it('collectHeadings 保留已有 id，跳过折叠区里的标题；h3 兜底计数', () => {

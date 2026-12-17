@@ -1,4 +1,15 @@
-/* 通过检验页：一览 → 这是什么 → 优缺点 → 建议 → 回测总览 → 可展开的完整研究 */
+/* 检验口径 → 逐项结论与证据 → 策略对照表 */
+.vf-page .trio-nav--redundant { display: none; }
+.vf-page .cs-head__lead { max-width: none; }
+.vf-page .cs-head__lead a { white-space: nowrap; }
+.vf-page .vf-rules, .vf-page #vf-rules-title { scroll-margin-top: calc(var(--header-offset) + 12px); }
+.vf-page .lab-panel :is([id], .lab-study), .vf-page .vf-glance {
+  scroll-margin-top: calc(var(--header-offset) + var(--invest-tab-offset, 0px) + 14px);
+}
+.vf-reading-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin-bottom: 10px; }
+.vf-reading-head strong { font-size: 1.12rem; color: var(--text-primary); }
+.vf-reading-head a { display: inline-flex; align-items: center; min-height: 40px; font-size: .88rem; color: var(--accent-ink); text-underline-offset: 4px; }
+.vf-reading-head a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .vf-glance { margin: 0 0 20px; }
 .vf-glance__title { margin: 0 0 8px; font-size: 1rem; }
 .vf-table { font-size: 0.88rem; }

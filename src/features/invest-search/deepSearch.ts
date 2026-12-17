@@ -1,6 +1,6 @@
 // 投资总览的深层搜索：在「页面入口」之外，按需从全站索引里找投资内的页签、章节、研究与产业公司。
 // 复用 ⌘K 的 loadSiteIndex / searchEntries；索引只在第一次输入时懒加载，失败时基础搜索照常。
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { INVEST_GROUPS, deskOfGroup } from '../../data/siteMap'
 import { loadSiteIndex } from '../site-search/load'
 import { searchEntries } from '../site-search/search'
@@ -56,7 +56,8 @@ export function deepInvestHits(query: string, index: SiteIndex, exclude: Readonl
   const hits = searchEntries(query, index, {
     limit: 80,
     filter: e => {
-      if (exclude.has(e.u) || e.k === 'page') return false
+      // 博主文章等二级页面也标为 page。只排除已有入口，其他条目沿父链判断归属。
+      if (exclude.has(e.u)) return false
       const group = investGroupOf(e, index.entries)
       if (!group) return false
       owner.set(e.id, group)
@@ -90,8 +91,8 @@ export function deepInvestHits(query: string, index: SiteIndex, exclude: Readonl
 
 export type DeepIndexState = { status: 'idle' | 'loading' | 'error' } | { status: 'ready'; index: SiteIndex }
 
-/** 有搜索词时才取全站索引；失败后下次再输入会重试 */
-export function useDeepIndex(enabled: boolean): DeepIndexState {
+/** 首次输入才请求。失败后可换词、恢复联网或手动重试，加载中始终复用同一请求。 */
+export function useDeepIndex(query: string) {
   const [state, setState] = useState<DeepIndexState>({ status: 'idle' })
   const status = useRef<DeepIndexState['status']>('idle')
   const mounted = useRef(true)
@@ -99,14 +100,22 @@ export function useDeepIndex(enabled: boolean): DeepIndexState {
     mounted.current = true
     return () => { mounted.current = false }
   }, [])
-  useEffect(() => {
-    if (!enabled || status.current === 'loading' || status.current === 'ready') return
+  const retry = useCallback(() => {
+    if (status.current === 'loading' || status.current === 'ready') return
     const set = (next: DeepIndexState) => {
       status.current = next.status
       if (mounted.current) setState(next)
     }
     set({ status: 'loading' })
     loadSiteIndex().then(index => set({ status: 'ready', index }), () => set({ status: 'error' }))
-  }, [enabled])
-  return state
+  }, [])
+  useEffect(() => {
+    if (query) retry()
+  }, [query, retry])
+  useEffect(() => {
+    if (!query || state.status !== 'error') return
+    window.addEventListener('online', retry)
+    return () => window.removeEventListener('online', retry)
+  }, [query, state.status, retry])
+  return { state, retry }
 }

@@ -14,12 +14,25 @@ function Where(): JSX.Element {
 const at = (path: string, ui: JSX.Element) => render(<MemoryRouter initialEntries={[path]}>{ui}<Where /></MemoryRouter>)
 
 describe('分组页签（开盘啦 / 同花顺 / 今天几星）', () => {
+  it('子路由替换整个页面后键盘焦点跟随新页签，可以连续切换', () => {
+    function RoutedTabs() {
+      return <KplTabs key={useLocation().pathname} />
+    }
+    at('/market-mood/lhb', <RoutedTabs />)
+    const first = screen.getByRole('tab', { name: '龙虎榜' })
+    first.focus()
+    fireEvent.keyDown(first, { key: 'ArrowRight' })
+    expect(document.activeElement).toBe(screen.getByRole('tab', { name: '持仓两融' }))
+    fireEvent.keyDown(document.activeElement!, { key: 'ArrowLeft' })
+    expect(document.activeElement).toBe(screen.getByRole('tab', { name: '龙虎榜' }))
+  })
   it('开盘啦：分组按钮直接列出四组，14 个页签都在，当前页签选中且所在分组带「当前」标记', () => {
     at('/market-mood/lhb', <KplTabs />)
     const groups = within(screen.getByRole('group', { name: '开盘啦页签分组' })).getAllByRole('button')
     expect(groups.map(b => b.textContent)).toEqual(['盘面', '资金', '板块', '个股事件'])
     expect(groups.find(b => b.dataset.current !== undefined)?.textContent).toBe('资金')
     expect(screen.getAllByRole('tab')).toHaveLength(14)
+    expect(screen.getAllByRole('tab').filter(t => t.tabIndex === 0).map(t => t.textContent)).toEqual(['龙虎榜'])
     expect(screen.getByRole('tab', { name: '龙虎榜' }).getAttribute('aria-selected')).toBe('true')
     expect(screen.getAllByRole('tab').filter(t => t.getAttribute('aria-selected') === 'true')).toHaveLength(1)
   })
@@ -33,6 +46,7 @@ describe('分组页签（开盘啦 / 同花顺 / 今天几星）', () => {
     expect(groups.getByRole('button', { name: '资金' }).dataset.current).toBeDefined()
     const open = screen.getByRole('tab', { name: '财报避雷' }).parentElement!
     expect(open.dataset.open).toBeDefined()
+    expect(screen.getAllByRole('tab').filter(t => t.tabIndex === 0).map(t => t.textContent)).toEqual(['个股'])
     fireEvent.click(screen.getByRole('tab', { name: '财报避雷' }))
     expect(screen.getByTestId('where').textContent).toBe('/market-mood/disclosure')
     expect(groups.getByRole('button', { name: '个股事件' }).dataset.current).toBeDefined()
@@ -45,6 +59,8 @@ describe('分组页签（开盘啦 / 同花顺 / 今天几星）', () => {
     funds.focus()
     fireEvent.keyDown(funds, { key: 'ArrowRight' })
     expect(document.activeElement).toBe(screen.getByRole('tab', { name: '龙虎榜' }))
+    expect(screen.getByTestId('where').textContent).toBe('/market-mood/lhb')
+    expect(document.activeElement?.getAttribute('aria-selected')).toBe('true')
     fireEvent.keyDown(document.activeElement!, { key: 'End' })
     expect(document.activeElement).toBe(screen.getByRole('tab', { name: '持仓两融' }))
     fireEvent.keyDown(document.activeElement!, { key: 'ArrowRight' })

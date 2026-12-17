@@ -22,6 +22,10 @@ const SITE: SiteIndex = {
     entry('/ai/dark', '暗池 AI 工具', 'ai', 'ai-lab'),
     entry('/life/dark', '暗池日记', 'tab', 'other'),
     entry('/watch', '观察盘 暗池', 'page', 'today'),
+    entry('/invest/blogger-views', '博主观点整理', 'page', 'related'),
+    entry('/invest/blogger-views/xinfa-sidao', '心法思道（虔诚版）', 'page', 'other', { up: 9 }),
+    entry('/invest/blogger-views/jinrongjie-xiaolongnv', '金融街小龙女', 'page', 'other', { up: 9 }),
+    entry('/life/other', '金融街小龙女', 'page', 'other'),
   ],
 }
 beforeEach(() => { vi.mocked(loadSiteIndex).mockResolvedValue(SITE) })
@@ -179,6 +183,23 @@ describe('投资内深层搜索', () => {
     await waitFor(() => expect(screen.getByRole('status').textContent).toContain('暂时没载入'))
     expect(container.querySelector('.inv-list--results a[href="/valuation"]')).toBeTruthy()
     expect(container.querySelector('.inv-deep')).toBeNull()
+  })
+
+  it.each([['心法思道', 'xinfa-sidao'], ['金融街小龙女', 'jinrongjie-xiaolongnv']])('按博主名直达 %s，不重复入口或混入站外页面', async (name, slug) => {
+    const { container } = open('/invest?q=' + name)
+    await waitFor(() => expect(container.querySelector('.inv-deep a')?.getAttribute('href')).toBe('/invest/blogger-views/' + slug))
+    expect(container.querySelectorAll('.inv-deep a')).toHaveLength(1)
+  })
+
+  it.each(['输入新词', '点击重试', '恢复联网'])('索引失败后无需清空搜索框，%s即可重试', async mode => {
+    vi.mocked(loadSiteIndex).mockRejectedValueOnce(new Error('offline'))
+    const { container } = open('/invest?q=龙虎')
+    await waitFor(() => expect(screen.getByRole('status').textContent).toContain('暂时没载入'))
+    if (mode === '输入新词') fireEvent.change(screen.getByRole('searchbox'), { target: { value: '龙虎榜' } })
+    if (mode === '点击重试') fireEvent.click(screen.getByRole('button', { name: '重试' }))
+    if (mode === '恢复联网') fireEvent(window, new Event('online'))
+    await waitFor(() => expect(container.querySelector('.inv-deep a')?.getAttribute('href')).toBe('/market-mood/lhb'))
+    expect(loadSiteIndex).toHaveBeenCalledTimes(2)
   })
 
   it('没有搜索词时不取全站索引', () => {
