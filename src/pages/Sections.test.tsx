@@ -8,6 +8,9 @@ import { loadSiteIndex } from '../features/site-search/load'
 import type { SiteIndex } from '../features/site-search/types'
 
 vi.mock('../features/site-search/load', () => ({ loadSiteIndex: vi.fn() }))
+vi.mock('../utils/dataJson', () => ({
+  loadDataJson: vi.fn(async () => ({ items: [{ c: 'TSM', n: '台积电', m: 'adr', p: 'tjd' }] })),
+}))
 
 const entry = (id: string, t: string, k: SiteIndex['entries'][number]['k'], c: string, extra: Partial<SiteIndex['entries'][number]> = {}) => ({ id, u: id, t, k, c, ...extra })
 const SITE: SiteIndex = {
@@ -200,6 +203,39 @@ describe('投资内深层搜索', () => {
     if (mode === '恢复联网') fireEvent(window, new Event('online'))
     await waitFor(() => expect(container.querySelector('.inv-deep a')?.getAttribute('href')).toBe('/market-mood/lhb'))
     expect(loadSiteIndex).toHaveBeenCalledTimes(2)
+  })
+
+  it('精确证券代码 TSM 直达公司研究页并排在拼音命中之前', async () => {
+    vi.mocked(loadSiteIndex).mockResolvedValue({ ...SITE, entries: [...SITE.entries, entry('/notes/tsm', '美股反弹回避', 'note', 'etf-notes', { p: 'tsmthb' })] })
+    const { container } = open('/invest?q=TSM')
+    await waitFor(() => expect(container.querySelectorAll('.inv-deep a').length).toBeGreaterThan(1))
+    const links = [...container.querySelectorAll('.inv-deep a')].map(a => a.getAttribute('href'))
+    expect(links[0]).toBe('/research-notes/adr/TSM')
+    expect(links).toContain('/notes/tsm')
+  })
+
+  it.each(['CBRS', 'SLV'])('持仓 %s 尚无公司档案也能直达行情', async code => {
+    vi.mocked(loadSiteIndex).mockResolvedValue(SITE)
+    const { container } = open('/invest?q=' + code)
+    await waitFor(() => expect(container.querySelector('.inv-deep a')?.getAttribute('href')).toBe('/invest/us-data?tab=stock&s=' + code))
+  })
+
+  it('深层结果超过 12 条时显示真实总数，可展开、收起，换词后重置', async () => {
+    const notes = Array.from({ length: 95 }, (_, i) => entry('/notes/n' + i, '暗池笔记 ' + i, 'note', 'etf-notes'))
+    vi.mocked(loadSiteIndex).mockResolvedValue({ ...SITE, entries: [...SITE.entries, ...notes] })
+    const { container } = open('/invest?q=暗池')
+    await waitFor(() => expect(container.querySelectorAll('.inv-deep a')).toHaveLength(12))
+    const total = 97
+    expect(container.querySelector('.inv-deep h3 span')?.textContent).toBe(String(total))
+    expect(screen.getByRole('status').textContent).toContain(`另有 ${total} 条`)
+    const more = screen.getByRole('button', { name: new RegExp(`共 ${total} 条`) })
+    fireEvent.click(more)
+    expect(container.querySelectorAll('.inv-deep a')).toHaveLength(total)
+    fireEvent.click(screen.getByRole('button', { name: /收起/ }))
+    expect(container.querySelectorAll('.inv-deep a')).toHaveLength(12)
+    fireEvent.click(screen.getByRole('button', { name: /查看更多/ }))
+    fireEvent.change(screen.getByRole('searchbox'), { target: { value: '暗池笔' } })
+    await waitFor(() => expect(container.querySelectorAll('.inv-deep a')).toHaveLength(12))
   })
 
   it('没有搜索词时不取全站索引', () => {

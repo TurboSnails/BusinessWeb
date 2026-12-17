@@ -1,6 +1,6 @@
 import React from 'react'
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
-import { MemoryRouter, useLocation } from 'react-router-dom'
+import { MemoryRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { afterEach, describe, expect, it } from 'vitest'
 import KplTabs from '../../features/market-mood/KplTabs'
 import ThsTabs from '../../features/ths-tabs/ThsTabs'
@@ -80,5 +80,45 @@ describe('分组页签（开盘啦 / 同花顺 / 今天几星）', () => {
     expect(screen.getByRole('tab', { name: '指数地图' }).getAttribute('aria-selected')).toBe('true')
     fireEvent.click(screen.getByRole('tab', { name: '牛熊信号板' }))
     expect(screen.getByTestId('where').textContent).toBe('/jixing/signals')
+  })
+})
+
+describe('行情页签：同址不重复写历史', () => {
+  function Probe(): JSX.Element {
+    const l = useLocation()
+    return <output data-testid="loc">{l.pathname}|{l.search}|{window.history.length}</output>
+  }
+  const mount = (entry: string) => render(
+    <MemoryRouter initialEntries={['/x', entry]} initialIndex={1}>
+      <Routes>
+        <Route path="/market-mood/*" element={<><KplTabs /><Probe /></>} />
+      </Routes>
+    </MemoryRouter>,
+  )
+  const idx = () => screen.getByTestId('loc').textContent
+  it('已选中项点击/回车（含尾部斜杠）不新增历史，返回仍回到上一条', () => {
+    function Nav(): JSX.Element {
+      const n = useNavigate()
+      return <button onClick={() => n(-1)}>back</button>
+    }
+    render(
+      <MemoryRouter initialEntries={['/x', '/market-mood/lhb/']} initialIndex={1}>
+        <Routes>
+          <Route path="/x" element={<output data-testid="x">x</output>} />
+          <Route path="/market-mood/*" element={<><KplTabs /><Nav /></>} />
+        </Routes>
+      </MemoryRouter>,
+    )
+    const tab = screen.getByRole('tab', { name: '龙虎榜' })
+    fireEvent.click(tab)
+    fireEvent.click(tab, { detail: 0 })
+    fireEvent.click(screen.getByText('back'))
+    expect(screen.getByTestId('x')).toBeTruthy()
+  })
+  it('切到别的页签仍正常导航', () => {
+    mount('/market-mood/lhb')
+    fireEvent.click(screen.getByRole('tab', { name: '持仓两融' }))
+    expect(idx()).toContain('/market-mood/')
+    expect(screen.getByRole('tab', { name: '持仓两融' }).getAttribute('aria-selected')).not.toBeNull()
   })
 })

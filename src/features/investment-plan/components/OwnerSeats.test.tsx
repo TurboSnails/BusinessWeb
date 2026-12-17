@@ -1,16 +1,26 @@
-import { render, screen, within } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { expect, it } from 'vitest'
 import { ownerMarks } from '../ownerMarks'
 import { OWNER_ENTRY, ownerPlanDocument } from '../ownerPortfolio'
 import { ModelTrackingView } from './ModelTrackingView'
-import { OwnerSeats } from './OwnerSeats'
+import { OwnerSeats, OwnerKellyDetails, ObservationRoom } from './OwnerSeats'
 
 it('九个仓位分组，候选与观察名单独立，披露手动覆盖和整股余款', () => {
-  render(<MemoryRouter><OwnerSeats marks={ownerMarks(OWNER_ENTRY, {}, null)} holdings={[]} linkFor={code => ({ href: '/stock/' + code, title: code })} /></MemoryRouter>)
+  const linkFor = (code: string) => ({ href: '/stock/' + code, title: code })
+  render(
+    <MemoryRouter>
+      <OwnerSeats marks={ownerMarks(OWNER_ENTRY, {}, null)} holdings={[]} linkFor={linkFor} />
+      <OwnerKellyDetails />
+      <ObservationRoom linkFor={linkFor} />
+    </MemoryRouter>,
+  )
   const seats = screen.getAllByRole('listitem')
   expect(seats).toHaveLength(9)
-  expect(screen.getByLabelText('目标分配').textContent).toContain('已配置 81%中概股预留 10%剩余现金 9%')
+  expect(screen.getByLabelText('资金分配').textContent).toMatch(/已投入.*81%.*中概股预留.*10%.*可用现金.*9%/)
+  expect(screen.getByLabelText('资金分配').textContent).not.toContain('NaN')
+  expect(screen.getByLabelText('今日盈亏贡献').textContent).not.toContain('+$0.00')
+  for (const seat of seats) fireEvent.click(seat.querySelector('summary')!)
   expect(screen.getByText(/9.92%/)).toBeTruthy()
   expect(seats[0].textContent).toContain('第二档目标 10%AVGO 60%MRVL 40%预算 $16,000')
   expect(seats[0].textContent).toContain('当前市值—实际占比—')
@@ -30,7 +40,7 @@ it('九个仓位分组，候选与观察名单独立，披露手动覆盖和整�
   expect(seats[8].textContent).toContain('中概股第二档预留 10%')
   expect(seats[8].textContent).toContain('四选一 · 待选')
   expect(seats[8].textContent).toContain('$16,000')
-  expect(screen.getByText('$15,872.73')).toBeTruthy()
+  expect(screen.getByLabelText('资金分配').textContent).toContain('$15,872.73')
   expect(within(seats[8]).getAllByRole('link').map(a => a.getAttribute('href'))).toEqual(
     ['hk/00700', 'hk/00981', 'hk/02382', 'adr/PDD'].map(k => '/research-notes/' + k),
   )
@@ -48,7 +58,18 @@ it('按实际持有股数合并两只股票的盈亏和分母，待选仓不产�
     {rows => <OwnerSeats marks={marks} holdings={rows} linkFor={() => null} />}
   </ModelTrackingView></MemoryRouter>
   const { rerender } = render(view(marks))
-  const seats = within(screen.getByLabelText('模拟持仓分组')).getAllByRole('listitem')
+  const list = screen.getByLabelText('今日盈亏贡献')
+  const labels = () => [...list.querySelectorAll('summary strong')].map(el => el.textContent)
+  expect(labels()[0]).toBe('AI 云')
+  expect(labels().slice(-2)).toEqual(['定制芯片', '中概股'])
+  expect(screen.getByLabelText('资金分配').textContent).toMatch(/可用现金.*9.92%.*9%.*[+]0.92/)
+  fireEvent.click(list.querySelector('summary')!)
+  fireEvent.click(screen.getByRole('button', { name: '按档位' }))
+  expect(labels().slice(0, 2)).toEqual(['加速芯片', 'AI 医疗应用'])
+  expect(list.querySelector('details[open] summary strong')?.textContent).toBe('AI 云')
+  fireEvent.click(screen.getByRole('button', { name: '按贡献' }))
+  const seats = ['定制芯片', '加速芯片', '半导体制造', 'AI 医疗应用', '金融', 'AI 云', '航天', '白银', '中概股'].map(name =>
+    within(list).getAllByRole('listitem').find(row => row.querySelector('summary strong')?.textContent === name)!)
   expect(seats[0].textContent).toMatch(/今日盈亏−\$13.00.*−0.08%.*累计盈亏\+\$13.00.*\+0.08%/)
   expect(seats[5].textContent).toMatch(/今日盈亏\+\$57.00.*\+0.54%.*累计盈亏−\$12.00.*−0.11%/)
   expect(seats[1].textContent).toMatch(/今日盈亏\$0.00.*累计盈亏\$0.00/)
@@ -66,6 +87,8 @@ it('按实际持有股数合并两只股票的盈亏和分母，待选仓不产�
   rerender(view(ownerMarks(OWNER_ENTRY, {}, {
     asOf: '2026-12-17 11:00:00', prices: { ...prices, CBRS: 177.04 }, previousClose,
   })))
+  expect(labels()[0]).toBe('加速芯片')
+  expect(screen.getByLabelText('资金分配').textContent).toMatch(/可用现金.*9.37%.*9%.*[+]0.37/)
   expect(seats[1].textContent).toContain('当前市值$33,283.52实际占比19.65%')
   expect(seats[0].textContent).toContain('当前市值$15,722.59实际占比9.28%')
   expect(seats[5].textContent).toContain('当前市值$10,693.49实际占比6.31%')

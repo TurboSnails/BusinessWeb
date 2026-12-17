@@ -9,7 +9,9 @@ import StrategyLab, { LAB_STUDIES } from './StrategyLab'
 import { findCandidate } from '../features/strategy-lab/data/objective-rescore'
 import { RANKING } from '../features/strategy-lab/data/strategy-ranking'
 import { gradeLabel } from '../features/strategy-lab/data/grade'
-import VerifiedStrategies, { DEFAULT_TAB, VERIFIED, VERIFIED_LEAD } from './VerifiedStrategies'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import VerifiedStrategies, { DEFAULT_TAB, VERIFIED, VERIFIED_LEAD, resolveTab } from './VerifiedStrategies'
 
 vi.mock('../features/combined-strategy/load', () => ({
   useCombinedStrategy: vi.fn(() => ({ status: 'ready', data: { current: { instruction: '股票仓位保持在你上限的 85%，本月不用调。' } } })),
@@ -42,6 +44,23 @@ const STYLE_BODY = {
 afterEach(() => vi.unstubAllGlobals())
 
 describe('通过检验页', () => {
+  it.each(VERIFIED.map(x => [x.id, x.anchor] as const))('缺 tab 时 #%s 按精确锚点选中所属策略并展开', (id, anchor) => {
+    vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new Error('offline'))))
+    renderAt('/invest/verified#' + anchor)
+    expect(screen.getByTestId(`verified-panel-${id}`)).toBeTruthy()
+    expect(document.getElementById(anchor)).toBeTruthy()
+  })
+  it('有效 tab 优先于锚点；无效 tab 才按锚点反查，未知锚点回默认', () => {
+    const [a, b] = VERIFIED
+    expect(resolveTab(b.id, '#' + a.anchor)).toBe(b.id)
+    expect(resolveTab('bogus', '#' + b.anchor)).toBe(b.id)
+    expect(resolveTab(null, '#' + b.anchor + '-x')).toBe(DEFAULT_TAB)
+  })
+  it('查看策略对照表链接触控高度不小于 44px', () => {
+    const css = readFileSync(resolve(__dirname, '../styles/verified.css'), 'utf8')
+    expect(css).toMatch(/\.vf-reading-head a \{[^}]*min-height: 44px/)
+  })
+
   it.each(['verified-glance-title', 'vf-objective-title', 'verified-pc-title', 'lab-three-market-sizing'])('直达 #%s 时只展开目标所在的区域', id => {
     vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new Error('offline'))))
     renderAt('/invest/verified?tab=three-market#' + id)
@@ -50,6 +69,12 @@ describe('通过检验页', () => {
     expect(screen.getByTestId('verified-details').hasAttribute('open')).toBe(id === 'lab-three-market-sizing')
   })
 
+  it('从无 tab 的锚点进入时，打开总表也保留锚点所属策略', () => {
+    renderAt('/invest/verified#lab-defensive-tilt')
+    fireEvent.click(screen.getByRole('link', { name: '查看策略对照表' }))
+    expect(screen.getByTestId('verified-panel-tilt')).toBeTruthy()
+    expect(screen.getByTestId('verified-glance').hasAttribute('open')).toBe(true)
+  })
   it('页首可直接打开策略对照表，并保留当前策略', () => {
     renderAt('/invest/verified?tab=sector')
     const groups = within(screen.getByRole('group', { name: '通过检验的策略分组' })).getAllByRole('button')

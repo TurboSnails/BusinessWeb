@@ -8,10 +8,12 @@ import { savedScroll } from './ScrollManager'
  * 返回 / 前进 / 刷新（POP）时若 ScrollManager 记有该条目的位置，以恢复位置为准，不再跳到锚点。
  */
 export default function ScrollToHash(): null {
-  const { pathname, search, hash, key } = useLocation()
+  const { pathname, search, hash, key, state } = useLocation()
   const navType = useNavigationType()
   useEffect(() => {
     if (!hash || hash === '#') return
+    // 分章 / 全文切换已按小节还原段落位置，避免再次跳到小节顶部。
+    if (navType === 'PUSH' && state?.keepReadingPosition) return
     if (navType === 'POP' && savedScroll(key, pathname + search) !== null) return
     let id = hash.slice(1)
     try {

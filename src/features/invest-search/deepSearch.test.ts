@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { deepInvestHits, investGroupOf, titleMatches } from './deepSearch'
+import { companyCodeHits, deepInvestHits, mergeDeepHits, investGroupOf, titleMatches } from './deepSearch'
 import type { SiteIndex, SiteIndexEntry } from '../site-search/types'
 
 const e = (id: string, t: string, k: SiteIndexEntry['k'], c: string, extra: Partial<SiteIndexEntry> = {}): SiteIndexEntry => ({ id, u: id, t, k, c, ...extra })
@@ -29,5 +29,27 @@ describe('投资内深层搜索', () => {
     const hits = deepInvestHits('龙虎榜', index, new Set(['/notes/a']))
     expect(hits.map(h => h.path)).toEqual(['/market-mood/lhb'])
     expect(hits[0]).toMatchObject({ parent: '开盘啦', strong: true, where: '市场观察 · A 股复盘' })
+  })
+
+  it('不再有 80 条隐含上限，去重后返回全部真实命中', () => {
+    const many: SiteIndex = { ...index, entries: Array.from({ length: 130 }, (_, i) => e('/notes/' + i, '龙虎榜 ' + i, 'note', 'etf-notes')) }
+    expect(deepInvestHits('龙虎榜', many, new Set())).toHaveLength(130)
+    expect(deepInvestHits('龙虎榜', many, new Set(), 5)).toHaveLength(5)
+  })
+
+  it('精确证券代码直达公司研究页，美股同代码只留一条，不认部分匹配', () => {
+    const companies = [
+      { c: 'TSM', n: '台积电', m: 'adr' as const, p: 'tjd' },
+      { c: 'AVGO', n: '博通', m: 'us' as const }, { c: 'AVGO', n: '博通', m: 'ndx' as const },
+      { c: 'TSMC', n: '别家', m: 'cn' as const },
+    ]
+    expect(companyCodeHits('tsm', companies).map(h => h.path)).toEqual(['/research-notes/adr/TSM'])
+    expect(companyCodeHits('AVGO', companies)).toHaveLength(1)
+    expect(companyCodeHits('ts', companies)).toEqual([])
+    expect(companyCodeHits('tsm', null)).toEqual([])
+    expect(companyCodeHits('700', [{ m: 'hk', c: '00700', n: '腾讯' }])[0].path).toBe('/research-notes/hk/00700')
+    const [code] = companyCodeHits('TSM', companies)
+    const merged = mergeDeepHits([code], [{ ...code, title: '重复' }, { path: '/x', title: 'x', kind: '页签', where: '', strong: false }])
+    expect(merged.map(h => h.path)).toEqual(['/research-notes/adr/TSM', '/x'])
   })
 })

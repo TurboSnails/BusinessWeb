@@ -1,7 +1,8 @@
 // 投资总览的深层搜索：在「页面入口」之外，按需从全站索引里找投资内的页签、章节、研究与产业公司。
 // 复用 ⌘K 的 loadSiteIndex / searchEntries；索引只在第一次输入时懒加载，失败时基础搜索照常。
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { INVEST_GROUPS, deskOfGroup } from '../../data/siteMap'
+import { COMPANY_MARKET_LABEL, INVEST_GROUPS, companyPath, deskOfGroup, type CompanyIndexEntry } from '../../data/siteMap'
+import { loadDataJson } from '../../utils/dataJson'
 import { loadSiteIndex } from '../site-search/load'
 import { searchEntries } from '../site-search/search'
 import { KIND_LABEL, type SiteIndex, type SiteIndexEntry } from '../site-search/types'
@@ -34,7 +35,10 @@ const EXTRA_CLUSTER_GROUP: Record<string, string> = { 'etf-notes': 'funds', 'tre
 
 const GROUP_IDS = new Set(INVEST_GROUPS.map(g => g.id))
 const MAX_DEPTH = 4
+/** 首屏先显示的条数；更多由「查看更多」展开，总数始终按去重后的真实条数计 */
 export const DEEP_LIMIT = 12
+const looksLikeCode = (q: string) => /^[a-z0-9][a-z0-9.-]{0,11}$/i.test(q)
+const MARKET_ORDER: CompanyIndexEntry['m'][] = ['us', 'ndx', 'adr', 'hk', 'cn']
 
 /** 条目归属的投资组：先看自己的簇，再沿父条目向上找；不属于投资返回 null */
 export function investGroupOf(entry: SiteIndexEntry, entries: SiteIndexEntry[]): string | null {
@@ -51,10 +55,10 @@ export function investGroupOf(entry: SiteIndexEntry, entries: SiteIndexEntry[]):
  * 深层结果：投资内的页签、章节、研究、产业与公司条目。
  * exclude：已在页面入口组出现的地址（含带 ?tab= 的）；按地址与「标题+上级」去重。
  */
-export function deepInvestHits(query: string, index: SiteIndex, exclude: ReadonlySet<string>, limit = DEEP_LIMIT): DeepHit[] {
+export function deepInvestHits(query: string, index: SiteIndex, exclude: ReadonlySet<string>, limit = Infinity): DeepHit[] {
   const owner = new Map<string, string>()
   const hits = searchEntries(query, index, {
-    limit: 80,
+    limit: Infinity,
     filter: e => {
       // 博主文章等二级页面也标为 page。只排除已有入口，其他条目沿父链判断归属。
       if (exclude.has(e.u)) return false
@@ -87,6 +91,49 @@ export function deepInvestHits(query: string, index: SiteIndex, exclude: Readonl
     if (out.length >= limit) break
   }
   return out
+}
+
+/**
+ * 精确证券代码（TSM、AVGO、700）直达公司研究页，排在拼音与全文命中之前。
+ * 只认完整代码；us / ndx / adr 同一代码只留一条，港股与 A 股各自保留。
+ */
+export function companyCodeHits(query: string, companies: readonly CompanyIndexEntry[] | null | undefined): DeepHit[] {
+  const q = query.trim().toLowerCase()
+  if (!companies || !looksLikeCode(q)) return []
+  const found = companies.filter(c => c.c.toLowerCase() === q || (c.m === 'hk' && /^\d{1,5}$/.test(q) && c.c === q.padStart(5, '0')))
+    .sort((a, b) => MARKET_ORDER.indexOf(a.m) - MARKET_ORDER.indexOf(b.m))
+  let usTaken = false
+  const out: DeepHit[] = []
+  for (const c of found) {
+    if (c.m === 'us' || c.m === 'ndx' || c.m === 'adr') { if (usTaken) continue; usTaken = true }
+    out.push({ path: companyPath(c), title: `${c.c} ${c.n}`, kind: '公司', where: `公司研究 · ${COMPANY_MARKET_LABEL[c.m]}`, strong: true })
+  }
+  return out
+}
+
+/** 合并：代码直达在前，其余按原顺序，同地址只留第一条 */
+export function mergeDeepHits(first: DeepHit[], rest: DeepHit[]): DeepHit[] {
+  const seen = new Set<string>()
+  return [...first, ...rest].filter(h => {
+    if (seen.has(h.path)) return false
+    seen.add(h.path)
+    return true
+  })
+}
+
+/** 公司库索引：只在输入形如证券代码时才请求（复用共享读取器与缓存），失败当作没有 */
+export function useCompanyCodes(query: string): readonly CompanyIndexEntry[] | null {
+  const [items, setItems] = useState<readonly CompanyIndexEntry[] | null>(null)
+  useEffect(() => {
+    if (!looksLikeCode(query) || items) return
+    let alive = true
+    loadDataJson<{ items?: CompanyIndexEntry[] }>('company-index.json').then(
+      d => { if (alive && Array.isArray(d.items)) setItems(d.items) },
+      () => {},
+    )
+    return () => { alive = false }
+  }, [query, items])
+  return items
 }
 
 export type DeepIndexState = { status: 'idle' | 'loading' | 'error' } | { status: 'ready'; index: SiteIndex }

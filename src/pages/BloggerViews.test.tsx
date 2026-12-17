@@ -87,13 +87,53 @@ describe('博主观点整理', () => {
     expect(screen.getByRole('link', { name: '收起为分章阅读' })).toBeTruthy()
   })
 
+  // jsdom 没有布局：用 mock 的 top 表示各标题相对视口顶部的位置
+  const placeTops = (tops: Record<string, number>) => {
+    for (const [id, top] of Object.entries(tops)) {
+      const el = document.getElementById(id)!
+      el.getBoundingClientRect = () => ({ top, bottom: top + 20, left: 0, right: 0, width: 0, height: 20, x: 0, y: top, toJSON: () => ({}) })
+    }
+  }
+
   it('从第五章展开全文时重新定位原章，即使锚点没有改变', () => {
     renderDetail(SLUG, '#blogger-view-section-5')
     const heading = document.getElementById('blogger-view-section-5')!
     heading.scrollIntoView = vi.fn()
+    placeTops({ 'blogger-view-section-5': 10 })
+    window.scrollBy = vi.fn() as unknown as typeof window.scrollBy
     fireEvent.click(screen.getByRole('link', { name: '展开全文' }))
     expect(visible().length).toBeGreaterThan(5)
-    expect(heading.scrollIntoView).toHaveBeenCalledWith(expect.objectContaining({ block: 'start' }))
+    expect(window.scrollBy).toHaveBeenCalled()
+  })
+
+  it('展开全文保留当前可见小节，不退回章头，收起后仍在该小节所在章', () => {
+    renderDetail(SLUG, '#blogger-view-item-17')
+    const item = document.getElementById('blogger-view-item-17')!
+    const chapterId = item.closest('.bv-chapter')!.querySelector('h2')!.id
+    document.querySelectorAll('[id^="blogger-view-"]').forEach(el => placeTops({ [el.id]: 9999 }))
+    placeTops({ 'blogger-view-item-17': 119 })
+    vi.spyOn(document.querySelector('.bv-bar')!, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 56, 375, 46))
+    window.scrollBy = vi.fn() as unknown as typeof window.scrollBy
+    const expand = screen.getByRole('link', { name: '展开全文' })
+    fireEvent.click(expand)
+    expect(screen.getByRole('link', { name: '收起为分章阅读' })).toBeTruthy()
+    expect(window.scrollBy).toHaveBeenCalledWith(expect.objectContaining({ top: 0 }))
+    // 键盘（detail=0）切换：焦点留在同位置的切换链接
+    fireEvent.click(screen.getByRole('link', { name: '收起为分章阅读' }), { detail: 0 })
+    expect(visible()).toHaveLength(1)
+    expect(visible()[0].querySelector('#' + chapterId)).not.toBeNull()
+    expect(document.activeElement?.textContent).toBe('展开全文')
+  })
+
+  it('重选当前章：地址不变也会重新定位', () => {
+    renderDetail(SLUG, '#blogger-view-section-5')
+    const heading = document.getElementById('blogger-view-section-5')!
+    heading.scrollIntoView = vi.fn()
+    fireEvent.click(screen.getByText('切换章节'))
+    fireEvent(screen.getByText('切换章节').closest('details')!, new Event('toggle'))
+    const link = document.querySelector('.bv-catalog a[href$="#blogger-view-section-5"]') as HTMLElement
+    fireEvent.click(link)
+    expect(heading.scrollIntoView).toHaveBeenCalled()
   })
 
   it('无效锚点退回目录', () => {

@@ -35,6 +35,16 @@ function TocList({ entries, active, onPick }: { entries: TocEntry[]; active: str
     const current = list?.querySelector('[aria-current]')
     if (list && current) list.scrollTop = current.getBoundingClientRect().top - list.getBoundingClientRect().top - list.clientHeight / 3
   }, [])
+  // 目录保持展开时，高亮项跟着正文变化：只改列表自身的 scrollTop，不触发页面滚动。
+  useEffect(() => {
+    const list = ref.current
+    const current = list?.querySelector('[aria-current]')
+    if (!list || !current) return
+    const lr = list.getBoundingClientRect()
+    const cr = current.getBoundingClientRect()
+    if (cr.top < lr.top) list.scrollTop -= lr.top - cr.top
+    else if (cr.bottom > lr.bottom) list.scrollTop += cr.bottom - lr.bottom
+  }, [active])
   return (
     <ol className="invest-toc__list" ref={ref}>
       {entries.map(e => (

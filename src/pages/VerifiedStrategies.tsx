@@ -51,6 +51,19 @@ export const VERIFIED_LEAD =
 
 const isTab = (v: string | null): v is VerifiedTab => VERIFIED.some(x => x.id === v)
 
+/** 有效 tab 优先；缺失或无效时，才按精确 anchor 反查旧短链接所属策略。 */
+function anchorId(hash: string): string {
+  let id = hash.replace(/^#/, '')
+  try { id = decodeURIComponent(id) } catch { /* 保留原文 */ }
+  return id
+}
+
+export function resolveTab(paramTab: string | null, hash: string): VerifiedTab {
+  if (isTab(paramTab)) return paramTab
+  const id = anchorId(hash)
+  return VERIFIED.find(x => x.anchor === id)?.id ?? DEFAULT_TAB
+}
+
 function Overview({ item }: { item: VerifiedItem }): JSX.Element {
   const o = VERIFIED_OVERVIEW[item.id]()
   return (
@@ -89,14 +102,17 @@ export default function VerifiedStrategies(): JSX.Element {
   const navigate = useNavigate()
   const location = useLocation()
   const paramTab = params.get('tab')
-  const tab: VerifiedTab = isTab(paramTab) ? paramTab : DEFAULT_TAB
+  const tab: VerifiedTab = resolveTab(paramTab, location.hash)
   const item = VERIFIED.find(x => x.id === tab) ?? VERIFIED[0]
+  // 切换到总表锚点后，仍保留从短链接反查出的策略。
+  const comparisonParams = new URLSearchParams(params)
+  if (!isTab(paramTab) && tab !== DEFAULT_TAB) comparisonParams.set('tab', tab)
   const panel = useRef<HTMLDivElement>(null)
   const glance = useRef<HTMLDetailsElement>(null)
   useStickyTabOffset(panel)
   // 在全站 ScrollToHash 定位前打开目标所在折叠区，避免旧书签展开无关的研究正文。
   useLayoutEffect(() => {
-    const target = document.getElementById(location.hash.slice(1))
+    const target = document.getElementById(anchorId(location.hash))
     const details = panel.current?.querySelector<HTMLDetailsElement>('.vf-details')
     if (details) details.open = details.contains(target)
     if (glance.current) glance.current.open = glance.current.contains(target)
@@ -135,7 +151,7 @@ export default function VerifiedStrategies(): JSX.Element {
       <div ref={panel} className="ss-body lab-panel" role="tabpanel" aria-label={item.label} data-testid={`verified-panel-${tab}`}>
         <div className="vf-reading-head">
           <strong>{item.label}</strong>
-          <Link to={{ search: location.search, hash: '#verified-glance-title' }}>查看策略对照表</Link>
+          <Link to={{ search: comparisonParams.toString(), hash: '#verified-glance-title' }}>查看策略对照表</Link>
         </div>
         <VerifiedObjectiveCard o={item.obj} />
 

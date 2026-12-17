@@ -123,9 +123,15 @@ export function RoutedPageTabs<T extends string>({ label, items, value }: {
   value: T
 }): JSX.Element {
   const navigate = useNavigate()
-  const { state } = useLocation()
+  const here = useLocation()
+  const { state } = here
   const action = useNavigationType()
+  const trim = (p: string): string => p.replace(/\/+$/, '') || '/'
   return <GroupedPageTabs label={label} items={items} value={value}
     restoreFocus={action === 'PUSH' && state?.focusMarketTab === value}
-    onChange={(id, keyboard) => navigate(id, { state: keyboard ? { focusMarketTab: id } : null })} />
+    onChange={(id, keyboard) => {
+      // 已在同一地址（忽略尾部斜杠；basename 由路由剥离）时不再写入历史
+      if (id === value && trim(here.pathname) === trim(id) && !here.search && !here.hash) return
+      navigate(id, { state: keyboard ? { focusMarketTab: id } : null })
+    }} />
 }

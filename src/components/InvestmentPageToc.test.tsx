@@ -1,6 +1,6 @@
 import React, { useRef } from 'react'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import InvestmentPageToc, { collectHeadings, enoughSections } from './InvestmentPageToc'
 
 function Doc({ headings, min }: { headings: string[]; min?: number }): JSX.Element {
@@ -55,5 +55,30 @@ describe('InvestmentPageToc', () => {
     expect(entries.map(e => [e.id, e.text, e.level])).toEqual([['keep', '甲', 2], ['sec-2', '乙', 3]])
     expect(enoughSections(entries, 3)).toBe(false)
     expect(enoughSections([{ id: 'a', text: 'a', level: 3 }, { id: 'b', text: 'b', level: 3 }], 2)).toBe(true)
+  })
+})
+
+describe('InvestmentPageToc 展开时跟随高亮', () => {
+  it('高亮项落在目录可视区外时只滚动目录列表，不滚页面', () => {
+    const rect = (top: number, bottom: number) => ({ top, bottom, left: 0, right: 0, width: 0, height: bottom - top, x: 0, y: top, toJSON: () => ({}) })
+    const orig = Element.prototype.getBoundingClientRect
+    Element.prototype.getBoundingClientRect = function (this: Element) {
+      if (this.classList.contains('invest-toc__list')) return rect(100, 200) as DOMRect
+      if (this.hasAttribute('aria-current')) return rect(250, 280) as DOMRect
+      return rect(0, 0) as DOMRect
+    }
+    const pageScroll = vi.fn()
+    window.scrollTo = pageScroll as unknown as typeof window.scrollTo
+    try {
+      render(<Doc headings={['一', '二', '三', '四']} />)
+      const details = screen.getByText('本页目录').closest('details') as HTMLDetailsElement
+      details.open = true
+      fireEvent(details, new Event('toggle'))
+      const list = document.querySelector('.invest-toc__list') as HTMLElement
+      expect(list.scrollTop).toBeGreaterThan(0)
+      expect(pageScroll).not.toHaveBeenCalled()
+    } finally {
+      Element.prototype.getBoundingClientRect = orig
+    }
   })
 })

@@ -7,7 +7,7 @@ import { INVEST_DESKS, INVEST_GROUPS, SEARCHABLE_PAGES, investSearchExtras, reso
 import { isAbsoluteUrl, withBase } from '../data/notesLinks'
 import { OWNER_LINES, OWNER_SLOTS } from '../features/investment-plan/ownerPortfolio'
 import { loadLocal } from '../features/candidates/store'
-import { deepInvestHits, titleMatches, useDeepIndex, type DeepHit } from '../features/invest-search/deepSearch'
+import { DEEP_LIMIT, companyCodeHits, deepInvestHits, mergeDeepHits, titleMatches, useCompanyCodes, useDeepIndex, type DeepHit } from '../features/invest-search/deepSearch'
 import '../styles/hub-pages.css'
 import '../styles/invest-hub.css'
 
@@ -96,12 +96,24 @@ export default function InvestHub(): JSX.Element {
   const [mine] = useState(() => { try { return loadLocal().length } catch { return 0 } })
   const anchor = hash === '#invest-annex-title' ? 'verify' : hash.replace(/^#invest-/, '')
   const { desk, groupId } = resolveInvestTarget(params.get('section'), anchor)
-  const results = query.trim() ? searchPages(query, searchable) as HubItem[] : null
+  const results = useMemo(() => query.trim() ? searchPages(query, searchable) as HubItem[] : null, [query])
   const { state: deepIndex, retry } = useDeepIndex(query.trim())
-  const deep = useMemo(
-    () => results && deepIndex.status === 'ready' ? deepInvestHits(query, deepIndex.index, HUB_PATHS) : [],
-    [results, deepIndex, query],
-  )
+  const companies = useCompanyCodes(query.trim())
+  const deep = useMemo(() => {
+    if (!results) return []
+    const codes = companyCodeHits(query, companies).filter(h => !HUB_PATHS.has(h.path))
+    // CBRS、SLV 等持仓可能还没有公司档案，给精确代码一个直接可用的行情入口。
+    const holding = OWNER_LINES.find(l => l.code === query.trim().toUpperCase())
+    if (!codes.length && holding) {
+      codes.push({ path: '/invest/us-data?tab=stock&s=' + encodeURIComponent(holding.code),
+        title: holding.code + ' ' + holding.name, kind: '持仓行情', where: '市场观察 · 美股数据中心', strong: true })
+    }
+    return mergeDeepHits(codes, deepIndex.status === 'ready' ? deepInvestHits(query, deepIndex.index, HUB_PATHS) : [])
+  }, [results, deepIndex, companies, query])
+  // 展开状态只属于当前搜索词：换词即收起
+  const [expanded, setExpanded] = useState(false)
+  useEffect(() => setExpanded(false), [query])
+  const shown = expanded ? deep : deep.slice(0, DEEP_LIMIT)
   const navigate = useNavigate()
   function filter(q: string) {
     const next = new URLSearchParams({ section: desk.id })
@@ -141,8 +153,16 @@ export default function InvestHub(): JSX.Element {
   const deepSection = deep.length > 0 && <section className="inv-group inv-deep" aria-label="页签、章节与研究">
     <h3>页签、章节与研究 <span>{deep.length}</span></h3>
     <ul className="inv-list inv-list--results">
-      {deep.map(h => <li key={h.path + h.title} className="inv-item"><DeepEntry hit={h} /></li>)}
+      {shown.map(h => <li key={h.path + h.title} className="inv-item"><DeepEntry hit={h} /></li>)}
     </ul>
+    {deep.length > DEEP_LIMIT && <button type="button" className="inv-more" aria-expanded={expanded}
+      onClick={e => {
+        const button = e.currentTarget
+        setExpanded(!expanded)
+        if (expanded) requestAnimationFrame(() => button.scrollIntoView?.({ block: 'nearest' }))
+      }}>
+      {expanded ? '收起，只看前 ' + DEEP_LIMIT + ' 条' : `查看更多（已显示 ${DEEP_LIMIT} / 共 ${deep.length} 条）`}
+    </button>}
   </section>
   let prevStage: string | undefined
 

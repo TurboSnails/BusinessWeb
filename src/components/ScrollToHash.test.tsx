@@ -29,6 +29,7 @@ function HashClicker(): JSX.Element {
   return (
     <div>
       <button type="button" onClick={() => nav('#cs-matrix')}>去矩阵</button>
+      <button type="button" onClick={() => nav('?view=full#cs-matrix', { state: { keepReadingPosition: true } })}>切换阅读</button>
       <section id="cs-matrix" style={{ marginTop: 2000 }}>九种状态</section>
     </div>
   )
@@ -53,6 +54,14 @@ describe('ScrollToHash', () => {
     await waitFor(() => expect(document.getElementById('cs-matrix')).toBeTruthy())
     await waitFor(() => expect(scrollIntoView).toHaveBeenCalled())
     Element.prototype.scrollIntoView = original
+  })
+
+  it('阅读切换已恢复段落位置时不重复跳到标题', () => {
+    render(<MemoryRouter initialEntries={['/article']}><ScrollToHash /><HashClicker /></MemoryRouter>)
+    const heading = document.getElementById('cs-matrix')!
+    heading.scrollIntoView = vi.fn()
+    act(() => document.querySelectorAll('button')[1].click())
+    expect(heading.scrollIntoView).not.toHaveBeenCalled()
   })
 
   it('同页点锚点时也会滚到目标（不挡返回键改 hash）', async () => {
