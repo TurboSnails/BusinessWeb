@@ -3,10 +3,10 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { ArrowRight, BookmarkPlus, RefreshCw } from 'lucide-react'
 import { Page } from '../components/ui'
 import { localToday } from '../features/invest-start/checks'
-import { headings, loadBoards, number, order, regions, type Board } from '../features/invest-desk/model'
+import { headings, loadBoards, number, order, statusOf, regions, type Board } from '../features/invest-desk/model'
 import { deskUrl, topics } from '../features/invest-desk/topics'
 import { indices, markets } from '../features/invest-desk/structure'
-import { Headline, Readings, statusOf } from '../features/invest-desk/Readings'
+import { Headline, Readings } from '../features/invest-desk/Readings'
 import { historyFor, removeReview, saveReview, type Saved } from '../features/invest-desk/archive'
 import { MacroPostureCard } from '../features/invest-desk/MacroPostureCard'
 import { useDeskPosture } from '../features/invest-desk/posture'
@@ -69,7 +69,7 @@ function Single({ current, market, posture, ...controls }: {current?: Board; mar
     </div>
     {writing && <div className="idk-block">
       <label>本周判断与下次要验证的事（选填）<textarea maxLength={240} rows={3} value={note} onChange={e=>setNote(e.target.value)}/></label>
-      <p>在本机保存当前市场的六维数据、全球压力读数{posture?.data && '、宏观攻守档位'}和笔记。不会保存持仓或情景假设。</p>
+      <p>在本机保存当前市场的六维数据、情绪与成交榜单、全球压力读数{posture?.data && '、宏观攻守档位'}和笔记。不会保存持仓或情景假设。</p>
       <div className="idk-group"><button className="idk-action" onClick={save} disabled={!canSave}>确认保存</button>
         <button onClick={()=>setWriting(false)}>取消</button></div>
     </div>}
@@ -83,7 +83,7 @@ function Single({ current, market, posture, ...controls }: {current?: Board; mar
       <Headline board={board} {...controls}/>
       <GlobalStress signal={board.stress} archived={!!view}/>
       {view ? view.posture && <MacroPostureCard saved={view.posture}/> : posture && <MacroPostureCard live={posture}/>}
-      <Readings board={board} previous={!view ? history.records[0] : undefined}/>
+      <Readings board={board} archived={!!view} previous={!view ? history.records[0] : undefined}/>
     </React.Fragment>}
     {!view && <><AccountRisk/><ScenarioLab/></>}
   </>

@@ -38,8 +38,20 @@ const FutureTrendsPool = lazy(() => import('./FutureTrendsPool'))
 export default function Candidates(): JSX.Element {
   const [params, setParams] = useSearchParams()
   const tab: TabId = params.get('tab') === 'research' ? 'research' : 'mine'
-  // 切页签时只保留各自的筛选参数，避免「研究筛出」的 view/market 残留在「我的候选」
-  const setTab = (next: TabId): void => setParams(next === 'mine' ? {} : { tab: 'research' }, { replace: true })
+  // /candidates?earnings=7：直达与首页相同的 7 日财报临近；其他值忽略，默认仍 14 日
+  const earningsDays = params.get('earnings') === '7' ? 7 : 14
+  const clearEarningsFilter = (): void => {
+    const next = new URLSearchParams(params)
+    next.delete('earnings')
+    setParams(next, { replace: true })
+  }
+  // 切页签时只保留各自的筛选参数，避免「研究筛出」的 view/market 残留在「我的候选」；我的候选保留 earnings=7
+  const setTab = (next: TabId): void => setParams(
+    next === 'mine'
+      ? (earningsDays === 7 ? { earnings: '7' } : {})
+      : { tab: 'research' },
+    { replace: true },
+  )
 
   const cand = useCandidates(true)
   const neededMarkets = useMemo(() => marketsForTab(tab, cand.items), [tab, cand.items])
@@ -115,7 +127,7 @@ export default function Candidates(): JSX.Element {
     return out
   }, [neededMarkets, slices, tools.auto])
   // 财报临近：与「本周变化」的下周财报共用一次 earnings-calendar.json 请求（模块级缓存）
-  const { cal: earningsCal } = useEarningsCalendar(tab === 'mine' && cand.items.length > 0)
+  const { cal: earningsCal, loading: earningsLoading } = useEarningsCalendar(tab === 'mine' && cand.items.length > 0)
 
   // 研究筛出按 DCF 筛选：对应不上四个市场的公司没有 DCF 记录，只在「全部」和「未算」里出现
   const dcfFilter = (r: ResearchSummary): boolean => {
@@ -152,7 +164,7 @@ export default function Candidates(): JSX.Element {
       <PageTitle>候选池</PageTitle>
       <PageDataFreshness datasets={freshnessItems} />
       <p className="cand-lead">{tab === 'mine'
-        ? <>把研究判断写成可以复查的条件。价格或财报有变化时，先核实假设，再对照<Link to="/invest/my-plan?view=local">我的计划</Link>。</>
+        ? <>把研究判断写成可以复查的条件。价格或财报有变化时，先核实假设，再对照<Link to="/invest/my-plan?view=local">我的计划</Link>。<Link to="/invest/decision-quality">评估决策质量</Link></>
         : <>筛选结果只提供研究线索，加入后才会出现在你的候选池。查看<Link to="/investment-plan-2026?tab=screening">作者示例 · 选股流程</Link>。</>}</p>
 
       <PageTabs label="候选池视图" value={tab} onChange={setTab} items={[
@@ -194,7 +206,15 @@ export default function Candidates(): JSX.Element {
           {cand.items.length > 0 && pendingLibraries.length > 0 && (
             <p className="cand-buyable" role="status">正在加载公司资料…</p>
           )}
-          {cand.items.length > 0 && <EarningsSoonList items={cand.items} cal={earningsCal} />}
+          {cand.items.length > 0 && (
+            <EarningsSoonList
+              items={cand.items}
+              cal={earningsCal}
+              days={earningsDays}
+              loading={earningsLoading}
+              onClearFilter={earningsDays === 7 ? clearEarningsFilter : undefined}
+            />
+          )}
           {cand.items.length > 0 && <CandidateAlerts alerts={alerts} companies={companies} paused={pausedAlerts} coverage={alertCoverage}
             onSeen={a => cand.markAlertSeen(a.market, a.code)} onSnooze={a => cand.snoozeAlert(a.market, a.code, addDays(today, SNOOZE_DAYS))} />}
           {cand.items.length > 0 && <WeeklyChanges items={cand.items} companies={companies} observations={weeklyObservations} />}

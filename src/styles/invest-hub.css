@@ -168,14 +168,14 @@
   justify-content: flex-start;
   gap: 16px;
   padding: 18px 20px;
-  background: var(--accent-soft);
-  border: 1px solid color-mix(in srgb, var(--accent) 24%, var(--bg-card));
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
   margin-top: 6px;
 }
 .inv-holdings strong { color: var(--accent-ink); font-size: 1.14rem; font-weight: 700; }
 .inv-holdings__count { margin-left: auto; color: var(--text-secondary); font-size: .85rem; }
 .inv-holdings:hover { border-color: var(--accent); }
-#invest-personal summary { font-weight: 500; color: var(--text-secondary); font-size: .92rem; }
+
 
 .inv-rail a:focus-visible, .inv-quick a:focus-visible, .inv-entry:focus-visible, .inv-sub:focus-visible,
 .inv-jump a:focus-visible, .inv-group summary:focus-visible, .inv-search button:focus-visible {
@@ -206,12 +206,6 @@
   .inv-holdings svg:last-child { margin-left: auto; }
 }
 @media (max-width: 639px) {
-  /* 手机：收紧扉页插画与上下空白，让六个工作区和正文第一个入口早点露出 */
-  .invest-hub .ss-hero.ss-hero--panorama { padding: 16px 6% clamp(76px, 22vw, 96px); }
-  .invest-hub .ss-hero.ss-hero--panorama .ss-hero__art { height: clamp(72px, 21vw, 92px); }
-  .invest-hub .ss-hero--sub .ss-hero__title { font-size: 1.7rem; margin-bottom: 4px; }
-  .invest-hub .ss-hero--panorama .ss-hero__hand { margin-top: 2px; font-size: .82rem; line-height: 1.5; }
-  .invest-hub .ss-hero--sub .ss-hero__acts, .invest-hub .ss-hero--panorama .ss-hero__acts { margin-top: 10px; }
   .inv-quick { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin-top: 10px; }
   .inv-quick a { justify-content: center; padding: 0 2px; font-size: .82rem; min-height: 40px; border-radius: var(--radius-md); }
   .inv-quick svg, .inv-quick__n { display: none; }
@@ -225,3 +219,19 @@
   .inv-jump a { flex: 1 1 0; justify-content: center; padding: 0 8px; font-size: .84rem; }
   .inv-stage { margin-top: 18px; }
 }
+.inv-mast { display: flex; gap: 28px; align-items: center; border-bottom: 1px solid var(--hub-rule); padding: 8px 0 18px; }
+.inv-mast h1 { margin: 0; font: 700 1.85rem/1.3 var(--font-serif); }
+.inv-mast .inv-quick { margin: 0; flex: 1; }
+.inv-body { min-width: 0; }
+#invest-mandate { margin-top: 14px; scroll-margin-top: 80px; }
+.inv-guides, .iph-personal footer { display: flex; gap: 18px; flex-wrap: wrap; font-size: .85rem; }
+.inv-guides a, .iph-personal footer a { color: var(--accent-ink); padding: 9px 0; text-decoration: none; }
+.inv-guides a:hover, .iph-personal footer a:hover { text-decoration: underline; }
+@media (max-width: 760px) {
+  .inv-mast { display: block; padding: 0; border: 0; }
+  .inv-mast h1 { font-size: 1.35rem; margin-bottom: 8px; }
+}
+.inv-name { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.inv-name a { color: var(--accent-ink); font-weight: 550; text-decoration: none; font-size: .9rem; }
+.inv-name a:hover { text-decoration: underline; }
+@media (min-width: 761px) and (max-width: 860px) { .inv-mast { gap: 12px; } .inv-mast .inv-quick a { padding: 0 8px; } }

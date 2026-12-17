@@ -1,5 +1,8 @@
 import { loadDataJson } from '../../utils/dataJson'
 import { isCalendarDate } from '../../utils/datasetEnvelope'
+import { sentiment } from './sentiment'
+import { tape, tapeInputs, type Tape } from './tape'
+import { techRotation } from './techRotation'
 import { parseStress, type StressSnapshot } from './stress'
 import { asiaReadings } from './asia'
 import { topics } from './topics'
@@ -23,6 +26,9 @@ export const inputs: Record<Market, string[]> = {
 }
 export type Board = {
   stress?: StressSnapshot | null
+  mood?: Metric[]
+  activity?: Tape[]
+  rotation?: Metric[]
   market: Market
   fund?: 'SPY' | 'QQQ'
   day: string
@@ -51,7 +57,7 @@ export function change(metric: Metric, day: string) {
 }
 export const number = (n: number) => n.toLocaleString('zh-CN', { maximumFractionDigits: 2 })
 export const signed = (n: number) => Math.abs(n) < 1e-10 ? '0' : (n > 0 ? '+' : '−') + (Math.abs(n) < 0.005 ? '<0.01' : number(Math.abs(n)))
-function safeRun(build: () => Reading[]): Reading[] {
+function safeRun<T>(build: () => T[]): T[] {
   try { return build() } catch { return [] }
 }
 export function makeBoard(market: Market, day: string, data: Datasets): Board {
@@ -71,12 +77,15 @@ export function makeBoard(market: Market, day: string, data: Datasets): Board {
     }
     return { ...r, to: links[id].to }
   })
-  return { market, fund: market === 'us' ? 'SPY' : market === 'qqq' ? 'QQQ' : undefined, day, daily, readings, unavailable: inputs[market].filter(key => !data[key]) }
+  const mood = safeRun(()=>sentiment(market,data,day))
+  const activity = safeRun(()=>tape(market,data,day))
+  const rotation = market==='qqq' ? safeRun(()=>techRotation(data['tech-etf-compare'],day)) : undefined
+  return { mood, activity, rotation, market, fund: market === 'us' ? 'SPY' : market === 'qqq' ? 'QQQ' : undefined, day, daily, readings, unavailable: [...inputs[market],...tapeInputs[market]].filter(key => !data[key]) }
 }
 export async function loadBoards(which: Market | 'global', day: string, signal: AbortSignal, fresh = false) {
   const selected = which === 'global' ? regions : [which]
   const data: Datasets = {}
-  await Promise.all([...new Set([...selected.flatMap(m => inputs[m]), 'stress-signal'])].map(async key => {
+  await Promise.all([...new Set([...selected.flatMap(m => [...inputs[m],...tapeInputs[m]]), 'stress-signal'])].map(async key => {
     try {
       const raw = await loadDataJson(key + '.json', { signal, fresh, timeoutMs: 14000 })
       const fields = object(raw)
@@ -93,11 +102,20 @@ export function summarize(board: Board) {
   const late = items.filter(m => stale(m, board.day))
   const moves = board.readings.flatMap(r => {
     // 每维最多取一条最新周变化。只在同一指标内比较，避免不同单位直接排名。
-    const matches = r.metrics.map(m => ({ metric: m, diff: change(m, board.day) }))
+    const matches = r.metrics.map((m,index) => ({ metric: m, index, diff: change(m, board.day) }))
       .filter(x => x.diff?.weekly && x.diff.delta !== 0 && age(board.day, x.metric.points.at(-1)![0]) <= 7)
       .sort((a,b) => b.metric.points.at(-1)![0].localeCompare(a.metric.points.at(-1)![0]))
     const first = matches[0]
-    return first?.diff ? [{ id: r.id, metric: first.metric, diff: first.diff }] : []
+    return first?.diff ? [{ id: r.id, metric: first.metric, index: first.index, diff: first.diff }] : []
   })
   return { missing, late, moves, items }
+}
+
+export function deltaText(m: Metric, day: string) {
+  const diff = change(m, day)
+  if (!diff) return stale(m, day) ? '等待更新' : '暂无同期对比'
+  return (diff.weekly ? '较上周 ' : '较上期 ') + signed(diff.delta) + diff.unit
+}
+export function statusOf(r: Reading, day: string) {
+  return !r.metrics.length || r.state === '资料不足' ? '资料不足' : stale(r.metrics[0], day) ? '待更新' : r.state
 }

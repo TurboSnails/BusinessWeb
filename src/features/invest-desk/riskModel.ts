@@ -1,3 +1,4 @@
+import type { ExternalFlow } from '../return-attribution/types'
 import { readBook } from '../return-attribution/book'
 import { calculate } from '../return-attribution/engine'
 import { performance } from '../return-attribution/performance'
@@ -19,6 +20,7 @@ export type RiskView =
     top: { symbol: string; value: bigint; share: number }[]
     topShare: number
     cashShare: number
+    flows: readonly ExternalFlow[]
     twr: number | null
     xirr: number | null
     shocks: { pct: number; loss: bigint; ofTotal: number }[]
@@ -48,6 +50,7 @@ export function buildRisk(today: string): RiskView {
     total: t.ending, securities: t.securities, cash: t.cash, top,
     topShare: top.reduce((s, h) => s + h.share, 0),
     cashShare: ratio(t.cash, t.ending),
+    flows: report.flows ?? [],
     twr: perf.linked.rate, xirr: perf.annual.rate,
     shocks: SHOCKS.map(pct => {
       const loss = t.securities * BigInt(pct) / 100n

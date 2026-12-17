@@ -58,7 +58,7 @@ export function Summary({ report, ledger, children }: React.PropsWithChildren<{ 
       <p>下方已列出可核对的余额和份额。破折号表示数据不足。</p>
     </section>}
     {!report.totals && children}
-    <section className="ra-box">
+    <section className="ra-box" id="positions">
       <h2>现金与证券明细</h2>
       <div className="ra-cash">{report.cash.map(c => <div key={c.currency}>
         <b>{c.currency} {money(c.balance)}</b>

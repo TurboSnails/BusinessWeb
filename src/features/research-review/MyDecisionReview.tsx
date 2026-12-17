@@ -53,6 +53,7 @@ export default function MyDecisionReview({ today = localDay(), read = readLocalC
   return (
     <section className="mr-section" aria-labelledby="mr-title">
       <h2 id="mr-title" className="rr-h2">我的决策复盘</h2>
+      <Link className="tool-btn" to="/invest/decision-quality">评估每一条决策，查看反复出现的错误</Link>
       <p className="mr-scope" role="note">
         <Badge tone="up">仅本机</Badge>
         <span>读取这台设备浏览器里的候选记录，不上传、不同步、不修改；换设备或清除浏览器数据后看到的会不同。只按你自己写下的复查日整理，不计算收益或胜率。</span>

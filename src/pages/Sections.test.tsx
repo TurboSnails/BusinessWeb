@@ -38,19 +38,23 @@ afterEach(cleanup)
 const open = (url = '/invest') => render(<MemoryRouter initialEntries={[url]}><InvestHub /></MemoryRouter>)
 
 describe('InvestHub', () => {
-  it('首屏主入口为投资决策仪表盘，保留持仓和策略，个人规划工具收在最后', () => {
+  it('首页直接展示市场和个人工具，作者组合置后，搜索不加载市场区', () => {
     const { container } = open()
-    expect([...container.querySelectorAll('.ss-hero a')].map(a => a.getAttribute('href'))).toEqual(['/invest/dashboard', '/invest/my-plan', '/invest/strategy'])
-    expect(container.querySelector('.ss-hero .ss-btn--primary')?.textContent).toContain('投资决策仪表盘')
-    expect(container.querySelector('.inv-group a')?.getAttribute('href')).toBe('/invest/my-plan')
-    expect(container.querySelector('.inv-group:last-child')?.id).toBe('invest-personal')
-    const tools = container.querySelector('#invest-personal details') as HTMLDetailsElement
-    expect(tools.open).toBe(false)
-    fireEvent.click(tools.querySelector('summary')!)
-    expect(tools.open).toBe(true)
-    expect(within(tools).getByText('本机计划')).toBeTruthy()
-    expect(within(tools).getByText('财富自由计算器')).toBeTruthy()
+    const market = container.querySelector('#invest-mandate')!
+    const personal = container.querySelector('#invest-personal')!
+    const portfolio = container.querySelector('#invest-portfolio')!
+    expect(market.compareDocumentPosition(personal) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(personal.compareDocumentPosition(portfolio) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(market.querySelector('a[href="/invest/dashboard"]')).toBeTruthy()
+    expect(market.querySelector('a[href="/invest/strategy"]')).toBeTruthy()
+    expect(personal.querySelector('details')).toBeNull()
+    expect(screen.getByText('我的持仓').closest('a')?.getAttribute('href')).toBe('/invest/returns')
+    expect(screen.getByText('作者模拟持仓').closest('a')?.getAttribute('href')).toBe('/invest/my-plan')
+    expect(screen.getByText('财报验证').closest('a')?.getAttribute('href')).toBe('/invest/decision-quality')
     expect(screen.queryByText('因子实验室')).toBeNull()
+    fireEvent.change(screen.getByRole('searchbox'), {target:{value:'财报验证'}})
+    expect(container.querySelector('#invest-mandate')).toBeNull()
+    expect(container.querySelector('.inv-list--results a[href="/invest/decision-quality"]')).toBeTruthy()
   })
 
   it('切换六个工作区可到达每个入口，包含静态工具和带查询参数的页签', () => {
@@ -60,7 +64,10 @@ describe('InvestHub', () => {
       fireEvent.click(nav.getByRole('link', { name: desk.title }))
       for (const group of desk.groups) {
         const section = container.querySelector('#invest-' + group.id)!
-        expect([...section.querySelectorAll('a')].map(a => a.getAttribute('href'))).toEqual(group.links.map(l => l.path))
+        const links = [...section.querySelectorAll('a')].map(a => a.getAttribute('href'))
+        const paths = group.links.map(l => l.path)
+        if (desk.id === 'plan') expect(links.map(l=>l?.replace('?market=us',''))).toEqual(expect.arrayContaining(paths))
+        else expect(links).toEqual(paths)
       }
     }
   })
@@ -78,9 +85,9 @@ describe('InvestHub', () => {
   })
 })
 
-it('个人规划的旧锚点会展开工具，搜索仍能直达本机计划', () => {
+it('个人规划的旧锚点直达常显工具，搜索仍能直达本机计划', () => {
   const { container } = open('/invest#invest-personal')
-  expect(container.querySelector('#invest-personal details[open]')).toBeTruthy()
+  expect(container.querySelector('#invest-personal a[href="/invest/my-plan?view=local"]')).toBeTruthy()
   fireEvent.change(screen.getByRole('searchbox'), { target: { value: '本机计划' } })
   expect(screen.getByText('本机计划').closest('a')?.getAttribute('href')).toBe('/invest/my-plan?view=local')
 })

@@ -45,7 +45,7 @@ export function PerformancePanel({ report, asOf, onEdit, meta, setMeta }: {
     ['年化 XIRR', percent(own.annual.rate), percent(index?.annual ?? null), gap(own.annual.rate, index?.annual ?? null)],
     ['净收益（元）', money(profit, true), money(other, true), profit !== null && other !== null ? money(profit - other, true) : '—'],
   ]
-  return <section className="ra-box ra-stack ra-performance">
+  return <section id="performance" className="ra-box ra-stack ra-performance">
     <div className="ra-line">
       <h2>收益率与基准</h2>
       <label>对比基准 <select value={meta.id} onChange={e => setMeta(BENCHMARKS.find(b => b.id === e.target.value) ?? BENCHMARKS[0])}>

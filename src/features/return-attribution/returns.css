@@ -97,3 +97,4 @@
   .ra-btn { padding-inline: 10px; }
   .ra-page .ra-head { flex-direction: column; align-items: start; gap: 4px; }
 }
+.ra-page section[id] { scroll-margin-top: calc(var(--header-height) + 16px); }

@@ -172,7 +172,7 @@ export default function DecisionDialog({ open, onClose, name, records, snapshot,
         <Field label="① 我为什么买（经营上的理由，不能是「在涨」）" wide>
           <textarea rows={2} maxLength={MAX_DECISION_TEXT} value={draft.why} onChange={e => set('why', e.target.value)} required />
         </Field>
-        <Field label="② 什么情况说明我错了（一个可核查的条件）" wide>
+        <Field label="② 什么情况说明我错了（一个可核查的条件）" wide hint="可单独写一行「2027年报营收同比低于10%」。个人决策质量页会按这条证伪条件核对年报，也支持净利润同比、净利率。">
           <textarea rows={2} maxLength={MAX_DECISION_TEXT} value={draft.wrong} onChange={e => set('wrong', e.target.value)} required />
         </Field>
         <Field label="这次的决定">

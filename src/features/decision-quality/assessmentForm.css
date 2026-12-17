@@ -1,0 +1,24 @@
+.dqf { display: grid; gap: var(--space-4); color: var(--text-primary); font-family: var(--font-sans); }
+.dqf-group { border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--bg-card); padding: var(--space-3) var(--space-4); margin: 0; min-width: 0; }
+.dqf-legend { font-weight: 600; padding: 0 var(--space-2); color: var(--text-primary); }
+.dqf-field > .dqf-legend { display: block; padding: 0 0 var(--space-2); }
+.dqf-hint { font-weight: 400; color: var(--text-secondary); font-size: 0.875em; }
+.dqf-options { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
+.dqf-choice { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap, 44px); cursor: pointer; color: var(--text-secondary); }
+.dqf-choice input { width: 18px; height: 18px; accent-color: var(--accent); }
+.dqf-choice:has(input:checked) { color: var(--text-primary); }
+.dqf-field { display: grid; gap: 0; min-width: 0; }
+.dqf-input { width: 100%; box-sizing: border-box; font: inherit; color: var(--text-primary); background: var(--bg-primary); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: var(--space-2) var(--space-3); resize: vertical; }
+.dqf-date { max-width: 14rem; min-height: var(--tap, 44px); }
+.dqf-input:focus-visible, .dqf-choice input:focus-visible, .dqf-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.dqf-input[aria-invalid='true'] { border-color: var(--up-ink); }
+.dqf-count { margin: var(--space-2) 0 0; text-align: right; font-size: 0.8125em; color: var(--text-secondary); }
+.dqf-error { margin: var(--space-2) 0 0; color: var(--up-ink); font-size: 0.875em; }
+.dqf-actions { display: flex; justify-content: flex-end; gap: var(--space-3); flex-wrap: wrap; }
+.dqf-btn { min-height: var(--tap, 44px); padding: 0 var(--space-5); font: inherit; color: var(--text-primary); background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); cursor: pointer; }
+.dqf-btn-primary { background: var(--pine); border-color: var(--accent); color: var(--pine-ink); }
+@media (max-width: 520px) {
+  .dqf-options { flex-direction: column; }
+  .dqf-actions { flex-direction: column-reverse; }
+  .dqf-btn { width: 100%; }
+}

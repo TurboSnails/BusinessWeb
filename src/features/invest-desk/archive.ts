@@ -10,18 +10,26 @@ const prefix = 'businessweb:decision-desk:v1:'
 const day = z.string().refine(isCalendarDate)
 const text = z.string().max(1500)
 const point = z.tuple([day, z.number().finite()])
+const metric = z.object({
+  label: text, source: text, unit: text, frequency: z.enum(['日','周','月','季']),
+  points: z.array(point).min(1).max(120), note: text, url: text.optional(), releasedAt: day.optional(),
+})
+const internal = text.regex(/^\/(?![/\\])[^\\\s]*$/)
 const snapshot = z.object({
+  mood: z.array(metric).max(4).optional(),
+  rotation: z.array(metric).max(4).optional(),
+  activity: z.array(z.object({
+    title:text, date:day, source:text, note:text, to:internal,
+    rows:z.array(z.object({name:text,value:text,detail:text})).max(5),
+  })).max(2).optional(),
   posture: postureSnapshot.optional(),
   stress: stressSnapshot.nullable().optional(),
   fund: z.enum(['SPY','QQQ']).optional(), market: z.enum(['cn', 'us', 'qqq', 'hk']), day, note: z.string().max(240), stamp: z.number().int().positive(),
   daily: z.array(point).max(540), unavailable: z.array(text).max(20),
   readings: z.array(z.object({
     id: z.enum(['valuation','macro','liquidity','earnings','trend','themes']),
-    state: text, observation: text, counter: text, to: text.regex(/^\/(?![/\\])[^\\\s]*$/),
-    metrics: z.array(z.object({
-      label: text, source: text, unit: text, frequency: z.enum(['日','周','月','季']),
-      points: z.array(point).min(1).max(120), note: text, url: text.optional(), releasedAt: day.optional(),
-    })).max(16),
+    state: text, observation: text, counter: text, to: internal,
+    metrics: z.array(metric).max(16),
   })).length(6).refine(rs => rs.every((r,i) => r.id === order[i])),
 })
 export type Saved = z.infer<typeof snapshot>

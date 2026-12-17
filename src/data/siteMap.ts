@@ -63,14 +63,6 @@ export const INVEST_DESKS: InvestDesk[] = [
     id: 'plan', title: '持仓与风控', compact: '持仓', question: '今天哪些仓位影响最大，组合风险集中在哪里？',
     groups: [
       {
-        id: 'portfolio', title: '我的组合',
-        links: [
-          { path: '/invest/my-plan', label: '我的持仓', short: '今日盈亏、累计盈亏与仓位分布', desc: '查看作者公开模拟组合的持仓明细、各仓盈亏、收益对比和风险集中度。' },
-          { path: '/invest/my-rules', label: '我的策略', short: '作者每月检查的四条规则', desc: '作者选用的四条规则：宏观攻守 v2.2 定美股股票比例、可转债双低放卫星、谷底回补 + 管理期货补位、A 股宽基 ETF「择时 + 只认金叉」；先给这个月要做什么，再是每条的读数、做法和代价；不构成投资建议' },
-          { path: '/investment-plan-2026', label: '2026 投资计划（作者示例）', short: '作者示例配置与红线', desc: '作者示例：三笔钱、再平衡、红线与回撤补仓，以及 AI 算力链等产业趋势判断；只读示例，不保存填写，自己的记录用「本机计划」' },
-        ],
-      },
-      {
         id: 'mandate', title: '仓位规则',
         hint: '从市场读数出发，核对现行规则和组合风险。',
         links: [
@@ -82,12 +74,21 @@ export const INVEST_DESKS: InvestDesk[] = [
         ],
       },
       {
-        id: 'personal', title: '个人规划工具', collapsed: true,
-        hint: '只有本机计划会保存你填写的预算和检查日。',
+        id: 'personal', title: '我的投资',
+        hint: '本机持仓、收益、决策复查与财报目标。',
         links: [
           { path: '/invest/my-plan?view=local', label: '本机计划', short: '预算、配置与检查日', desc: '新建或查看自己的预算、配置、检查日、复盘与备份' },
-          { path: '/invest/returns', label: '收益归因', short: '拆解投资盈亏，对比基准', desc: '从本机流水核对本金、价差、分红、汇兑与税费，比较资金加权收益率 XIRR、时间加权收益率 TWR 和基准指数。' },
+          { path: '/invest/returns', label: '收益归因', short: '我的持仓、现金与收益对比', desc: '从本机流水核对本金、价差、分红、汇兑与税费，比较资金加权收益率 XIRR、时间加权收益率 TWR 和基准指数。' },
+          { path: '/invest/decision-quality', label: '个人决策质量', short: '到期复查、财报验证和执行纪律', desc: '自动关联财报，验证营收、利润、现金流等投资假设。对照决策记录与证伪条件，追踪重复错误和改进办法。评估仅保存在本机。' },
           { path: '/money-freedom', label: '财富自由计算器', short: '估算生活开支所需本金', desc: '480X + K×n + M + H 估算一生所需，结合储蓄与收益率推算自由年龄，并对照 4% 法则' },
+        ],
+      },
+      {
+        id: 'portfolio', title: '作者模拟组合与示例',
+        links: [
+          { path: '/invest/my-plan', label: '我的持仓', short: '今日盈亏、累计盈亏与仓位分布', desc: '查看作者公开模拟组合的持仓明细、各仓盈亏、收益对比和风险集中度。' },
+          { path: '/invest/my-rules', label: '我的策略', short: '作者每月检查的四条规则', desc: '作者选用的四条规则：宏观攻守 v2.2 定美股股票比例、可转债双低放卫星、谷底回补 + 管理期货补位、A 股宽基 ETF「择时 + 只认金叉」；先给这个月要做什么，再是每条的读数、做法和代价；不构成投资建议' },
+          { path: '/investment-plan-2026', label: '2026 投资计划（作者示例）', short: '作者示例配置与红线', desc: '作者示例：三笔钱、再平衡、红线与回撤补仓，以及 AI 算力链等产业趋势判断；只读示例，不保存填写，自己的记录用「本机计划」' },
         ],
       },
     ],
@@ -349,6 +350,7 @@ const PAGE_ALIASES: Record<string, string[]> = {
   '/money-freedom': ['FIRE', '4% 法则', '财务自由'],
   '/first-book': ['正念投资', '书'],
   '/invest/review': ['改进清单', '待办', '决策复盘', '我的决策复盘', '证伪条件', '复查日', '下次复查'],
+  '/invest/decision-quality': ['财报验证', '投资假设', '财报目标', '决策质量评估', '决策日志', '证伪', '反复犯错', '执行纪律', '投资复盘'],
   '/lab/portfolio-rebalance': ['再平衡', '权重'],
   '/invest/cbond-double-low-guide': ['可转债', '双低'],
   '/invest/bear-market-options': ['期权', '熊市', 'PMCC'],

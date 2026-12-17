@@ -1,0 +1,132 @@
+// @vitest-environment jsdom
+import React from 'react'
+import { MemoryRouter } from 'react-router-dom'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import type { Board } from './model'
+
+const load = vi.hoisted(() => vi.fn())
+const posture = vi.hoisted(() => vi.fn())
+vi.mock('./model', async orig => ({ ...(await orig<typeof import('./model')>()), loadBoards: load }))
+vi.mock('./posture', () => ({ useDeskPosture: posture }))
+import { HomeMarket } from './HomeMarket'
+
+const ids = ['valuation', 'macro', 'liquidity', 'earnings', 'trend', 'themes'] as const
+const board = (market: Board['market'], label: string, date = '2026-12-17', opts: { stress?: Board['stress'] } = {}): Board => ({
+  market, day: '2026-12-18', daily: [], unavailable: [],
+  stress: opts.stress, readings: ids.map(id => ({ id, state: '正常', observation: '', counter: '', to: '/x',
+    metrics: [{ label: id === 'valuation' ? label : '指标', unit: '', source: 's', frequency: '日', note: '', points: [[date, 12.5]] }] })),
+})
+const tick = () => new Promise(r => setTimeout(r, 0))
+const mount = () => render(<MemoryRouter><HomeMarket /></MemoryRouter>)
+
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ['Date'] }); vi.setSystemTime(new Date(2026, 11, 18, 12))
+  load.mockImplementation(async (m: Board['market']) => [board(m, m + '估值')])
+  posture.mockReturnValue({ data: undefined, retry: vi.fn() })
+})
+afterEach(() => { cleanup(); vi.clearAllMocks(); vi.useRealTimers() })
+
+describe('HomeMarket', () => {
+  it('标题与固定入口', async () => {
+    mount()
+    expect(screen.getByRole('heading', { level: 2 }).textContent).toContain('投资决策仪表盘')
+    expect(screen.getByRole('link', { name: /投资决策仪表盘/ }).getAttribute('href')).toBe('/invest/dashboard')
+    fireEvent.click(screen.getByRole('button', { name: 'A股' }))
+    expect(screen.getByRole('link', { name: /投资决策仪表盘/ }).getAttribute('href')).toBe('/invest/dashboard?market=cn')
+    fireEvent.click(screen.getByRole('button', { name: 'QQQ' }))
+    expect(screen.getByRole('link', { name: /投资决策仪表盘/ }).getAttribute('href')).toBe('/invest/dashboard?market=us&etf=qqq')
+    fireEvent.click(screen.getByRole('button', { name: 'SPY' }))
+    expect(screen.getByRole('link', { name: /全球对照/ }).getAttribute('href')).toBe('/invest/dashboard?market=global')
+    expect(screen.getByRole('link', { name: /综合策略/ }).getAttribute('href')).toBe('/invest/strategy')
+    expect(screen.getByRole('link', { name: /宏观攻守 · 美国/ }).getAttribute('href')).toBe('/invest/macro-posture?market=us')
+    expect(screen.getByRole('link', { name: /美银临界压力信号（复刻）/ }).getAttribute('href')).toContain('view=stress')
+    await waitFor(() => expect(screen.getAllByRole('listitem')).toHaveLength(6))
+  })
+
+  it('六维读数带日期并可点进专题', async () => {
+    mount()
+    await waitFor(() => expect(screen.getAllByRole('listitem')).toHaveLength(6))
+    expect(screen.getByRole('link', { name: /估值水平专题/ }).getAttribute('href')).toContain('/invest/index-valuation')
+    expect(screen.getAllByText('2026-12-17')).toHaveLength(6)
+  })
+
+  it('从链接恢复市场，变化只按同一指标的有效比较日计算',async()=>{
+    const data = board('qqq','纳指估值')
+    data.readings[0].metrics[0].points.unshift(['2026-12-10',11])
+    load.mockResolvedValueOnce([data])
+    render(<MemoryRouter initialEntries={['/invest?market=qqq']}><HomeMarket/></MemoryRouter>)
+    expect(await screen.findByText(/较上周 \+1.5/)).toBeTruthy()
+    expect(screen.getByRole('button',{name:'QQQ'}).getAttribute('aria-pressed')).toBe('true')
+  })
+
+  it('过期读数标待更新', async () => {
+    load.mockImplementation(async (m: Board['market']) => [board(m, 'x', '2026-11-01')])
+    mount()
+    await waitFor(() => expect(screen.getAllByText('待更新')).toHaveLength(6))
+  })
+
+  it('加载失败给重试，重试后恢复', async () => {
+    load.mockRejectedValueOnce(new Error('x'))
+    mount()
+    const retry = await screen.findByRole('button', { name: '重试六维读数' })
+    fireEvent.click(retry)
+    await waitFor(() => expect(screen.getAllByRole('listitem')).toHaveLength(6))
+  })
+
+  it('快速切换时旧请求不覆盖新市场', async () => {
+    let slow!: (b: Board[]) => void
+    load.mockImplementationOnce(() => new Promise(r => { slow = r }))
+    mount()
+    fireEvent.click(screen.getByRole('button', { name: 'QQQ' }))
+    await waitFor(() => expect(screen.getByRole('list').getAttribute('aria-label')).toContain('QQQ'))
+    slow([board('us', '旧SPY估值')])
+    await tick()
+    expect(screen.queryByText(/旧SPY估值/)).toBeNull()
+    expect(screen.getByText(/qqq估值/)).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'QQQ' }).getAttribute('aria-pressed')).toBe('true')
+  })
+
+  it('宏观攻守失败可重试', async () => {
+    const retry = vi.fn()
+    posture.mockReturnValue({ data: null, retry })
+    mount()
+    fireEvent.click(await screen.findByRole('button', { name: '重试宏观攻守' }))
+    expect(retry).toHaveBeenCalled()
+  })
+
+  it('压力信号缺失给重试并重新请求；有数据时显示复刻名与日期', async () => {
+    mount()
+    const retry = await screen.findByRole('button', { name: '重试压力信号' })
+    const calls = load.mock.calls.length
+    fireEvent.click(retry)
+    await waitFor(() => expect(load.mock.calls.length).toBeGreaterThan(calls))
+    expect(load.mock.calls.at(-1)?.[3]).toBe(true)
+    cleanup()
+    const latest = { date: '2026-12-16', n: 20, hits: 4, hitNames: [], missingNames: [], share: 0.2, triggered: false, on: false }
+    load.mockImplementation(async (m: Board['market']) => [board(m, 'x', '2026-12-17', { stress: { latest, lastHit: null, stale: false, partial: false, recent: [] } })])
+    mount()
+    await waitFor(() => expect(screen.getByText('2026-12-16')).toBeTruthy())
+    expect(screen.getByRole('link', { name: /美银临界压力信号（复刻）/ })).toBeTruthy()
+  })
+
+  it('六张卡片原地打开，关闭后可以继续选其他维度',async()=>{
+    mount()
+    const buttons = await screen.findAllByRole('button',{name:/^查看.+详情$/})
+    expect(buttons).toHaveLength(6)
+    for(const button of buttons) {
+      fireEvent.click(button)
+      const dialog = screen.getByRole('dialog')
+      expect(dialog.textContent).toContain(button.getAttribute('aria-label')!.slice(2,-2))
+      expect(dialog.textContent).toContain('样本不足')
+      fireEvent.click(screen.getByRole('button',{name:'关闭'}))
+      expect(screen.queryByRole('dialog')).toBeNull()
+    }
+  })
+
+  it('不出现金额与账户字样', async () => {
+    mount()
+    await waitFor(() => expect(screen.getAllByRole('listitem')).toHaveLength(6))
+    expect(document.body.textContent).not.toMatch(/账户|示例|复盘历史|历史快照|¥/)
+  })
+})

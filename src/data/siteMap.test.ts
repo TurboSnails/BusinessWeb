@@ -46,7 +46,7 @@ describe('INVEST_GROUPS', () => {
     const all = allLinks.map(l => l.path).sort()
     expect(all).toEqual([
       '/invest/comprehensive-valuation', '/invest/ai-token-economics', '/invest/fundamental-quant', '/invest/factor-lab', '/candidates', '/candidates?tab=research', '/radar', '/watch', '/dcf', '/first-book', '/future-trends', '/grid-trading', '/train/', '/invest/train-backtests', '/ai/ai-skills', '/invest/etf', '/industry-etf', '/invest/tech-etf-compare', '/notes', '/invest/bond-fund-report', '/invest/national-team', '/industry-landscape', '/invest/my-plan', '/invest/my-rules', '/invest/review', '/investment-plan-2026',
-      '/invest/my-plan?view=local', '/invest/returns', '/monitor?tab=market-cycle', '/investment-strategy', '/investment-targets', '/limit-up-analysis', '/daily-analysis',
+      '/invest/my-plan?view=local', '/invest/returns', '/invest/decision-quality', '/monitor?tab=market-cycle', '/investment-strategy', '/investment-targets', '/limit-up-analysis', '/daily-analysis',
       '/mainland-investment-targets', '/invest/dashboard',
       '/money-freedom', '/monitor', '/invest/macro-posture', '/invest/market-radar', '/invest/polymarket', '/invest/narrative', '/invest/strategy', '/invest/macro-masters', '/pulse', '/research-notes', '/earnings',
       '/sector-rotation', '/trading-philosophy', '/valuation', '/invest/index-valuation', '/invest/index-valuation?tab=bogle', '/market-mood', '/ths-mood', '/jixing',
@@ -82,11 +82,11 @@ describe('INVEST_GROUPS', () => {
   it('任务、组和入口各有唯一归属，个人信息和公开持仓分开', () => {
     expect(INVEST_DESKS.map(d => d.id)).toEqual(['plan', 'company', 'market', 'funds', 'lab', 'library'])
     expect(new Set(INVEST_GROUPS.map(g => g.id)).size).toBe(INVEST_GROUPS.length)
-    expect(paths('personal')).toEqual(['/invest/my-plan?view=local', '/invest/returns', '/money-freedom'])
+    expect(paths('personal')).toEqual(['/invest/my-plan?view=local', '/invest/returns', '/invest/decision-quality', '/money-freedom'])
     expect(paths('portfolio')).toEqual(['/invest/my-plan', '/invest/my-rules', '/investment-plan-2026'])
     expect(paths('rules')).toEqual(['/first-book'])
     const groupIds = (id: string) => INVEST_DESKS.find(d => d.id === id)?.groups.map(g => g.id)
-    expect(groupIds('plan')).toEqual(['portfolio', 'mandate', 'personal'])
+    expect(groupIds('plan')).toEqual(['mandate', 'personal', 'portfolio'])
     expect(groupIds('company')).toEqual(['research', 'industry', 'midterm', 'tools', 'candidates'])
     expect(groupIds('market')).toEqual(['today', 'third-party'])
     expect(groupIds('funds')).toEqual(['index', 'funds', 'execution', 'bond-option'])
@@ -94,10 +94,10 @@ describe('INVEST_GROUPS', () => {
     expect(groupIds('library')).toEqual(['rules', 'related', 'fixed-income', 'archived'])
   })
 
-  it('个人工具折叠在持仓与风控末位；模拟与债券、期权分组', () => {
+  it('个人工具在作者示例之前直接展开；模拟与债券、期权分组', () => {
     const plan = INVEST_DESKS[0].groups
-    expect(plan[plan.length - 1].id).toBe('personal')
-    expect(plan[plan.length - 1].collapsed).toBe(true)
+    expect(plan[1].id).toBe('personal')
+    expect(plan[1].collapsed).toBeFalsy()
     expect(paths('execution')).toEqual(['/grid-trading', '/train/', '/invest/train-backtests'])
     expect(paths('bond-option')).toEqual(['/invest/cbond-double-low-guide', '/invest/bear-market-options'])
   })

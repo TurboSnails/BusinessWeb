@@ -1,0 +1,75 @@
+.dq-page, .dq-records {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  align-content: start;
+  font: 15px/1.7 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.dq-page :is(h1,h2,h3,p) { margin: 0; }
+.dq-page h1 { font: 700 28px/1.45 var(--font-serif); }
+.dq-page h2 { font-size: 18px; }
+.dq-page h3 { font-size: 16px; }
+.dq-page :is(button,summary,select) { cursor: pointer; }
+.dq-page :is(button,input,select,summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.dq-page :is(small,header p), .dq-note { font-size: 13px; color: var(--text-secondary); }
+.dq-filters { display:flex; flex-wrap:wrap; gap:8px; }
+.dq-filters input { flex:1 1 8em; min-width:0; width:10em; }
+.dq-filters :is(input,select) { padding: 8px 14px; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); color: var(--text-primary); font: inherit; }
+.dq-box {
+  padding: clamp(16px,2.4vw,26px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+}
+.dq-line,.dq-actions,.dq-tags,.dq-pattern { display:flex; flex-wrap:wrap; align-items:center; gap: 10px; }
+.dq-line { justify-content:space-between; }
+.dq-actions,.dq-tags { margin-top: 14px; }
+.dq-page header .dq-actions { margin-top:0; }
+.dq-page .tool-btn { text-decoration: none; min-height: 40px; }
+.dq-page .tool-btn[aria-pressed=true] { color: var(--accent-ink); background: var(--accent-soft); border-color: var(--accent); }
+.dq-metrics,.dq-steps { display:grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 18px; margin: 20px 0; }
+.dq-metrics > div { display:grid; align-content:start; gap:3px; border-inline-start: 2px solid var(--border-subtle); padding-inline-start:14px; }
+.dq-metrics > div:first-child { border-color: var(--accent-warm); }
+.dq-metrics span { font-size:14px; }
+.dq-metrics strong { font: 650 clamp(22px,2.2vw,30px)/1.35 var(--font-sans); color: var(--accent-ink); }
+.dq-metrics > div:first-child strong,.dq-due { color:var(--warm-ink); }
+.dq-banner,.dq-assessed,.dq-steps > div { background:var(--accent-soft); border-radius:var(--radius-md); color:var(--accent-ink); padding:12px 16px; }
+.dq-page [role=alert] { color:var(--up-ink); }
+.dq-steps { grid-template-columns:repeat(3,minmax(0,1fr)); margin-bottom:0; }
+.dq-steps > div { padding:22px; }
+.dq-steps p,.dq-pattern p,.dq-assessed p { font-size:14px; color:var(--text-primary); }
+.dq-steps h3 { margin: 8px 0 4px; }
+.dq-pattern { margin-top:12px; padding-top:12px; border-top:1px solid var(--border-subtle); gap:16px; }
+.dq-pattern p { flex: 1 1 16rem; white-space:pre-wrap; }
+.dq-original { margin: 14px 0; }
+.dq-original b { color:var(--text-secondary); font-size:13px; margin-right:12px; }
+.dq-original p,.dq-assessed p { white-space:pre-wrap; margin-top:4px; }
+.dq-page summary { color:var(--accent-ink); padding-block:6px; font-size:14px; }
+.dq-page details .dq-assessed { margin-top:10px; }
+.dq-page .dqf { margin-top:18px; }
+.dq-report { margin:14px 0; padding:14px; border-radius:var(--radius-md); background:var(--bg-primary); font-size:14px; }
+.dq-report h4 { font-size:15px; margin:0; }
+.dq-check,.dq-fact { border-top:1px solid var(--border-subtle); margin-top:10px; padding-top:10px; }
+.dq-report .dq-actions { margin:6px 0; }
+.dq-report .tool-btn { background:var(--bg-card); }
+.dq-state { color:var(--text-secondary); }
+.dq-state--met { color:var(--accent-ink); }
+.dq-state--miss { color:var(--warm-ink); }
+.dq-goal { display:grid; gap:12px; }
+.dq-goal label { display:grid; gap:4px; flex:1 1 140px; min-width:0; }
+.dq-goal .dq-filters :is(input,select) { width:100%; min-width:0; min-height:44px; box-sizing:border-box; }
+@media (max-width: 800px) {
+  .dq-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 8px; }
+  .dq-metrics > div { padding-inline-start:9px; }
+  .dq-steps { grid-template-columns:minmax(0,1fr); gap:10px; }
+  .dq-steps > div { padding:14px; }
+  .dq-steps svg { float:left; margin-right:10px; }
+  .dq-steps h3 { margin-top:0; }
+  .dq-tags { gap:6px; }
+  .dq-filters input { flex-basis:100%; }
+  .dq-filters select { flex:1; min-width:0; }
+  .dq-page .tool-btn { min-height:44px; }
+}
+.dq-box { scroll-margin-top: calc(var(--header-height) + 16px); }
