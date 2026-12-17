@@ -97,14 +97,32 @@ test('GCP returns an error status when the table structure changes', async () =>
 })
 
 test('GCP TPU expands rowspans, selects fixed regions and preserves chip-hour units', async () => {
-  const result = tpu.parse(await fixture('gcp-tpu.html'), { now: NOW })
+  const oldHtml = await fixture('gcp-tpu.html')
+  const result = tpu.parse(oldHtml, { now: NOW })
   const items = byId(result)
   assert.equal(result.series.length, 4)
   assert.equal(items.get('gcp-tpu:TPU_v7:-:on_demand:us-central1').value, 12)
   assert.equal(items.get('gcp-tpu:TPU_v6e:-:on_demand:us-east5').value, 2.7)
   assert.equal(items.get('gcp-tpu:TPU_v5p:-:on_demand:us-east5').value, 4.2)
   assert.equal(items.get('gcp-tpu:TPU_v5e:-:on_demand:us-central1').value, 1.2)
-  assert.ok([...items.values()].every(item => item.unit === 'chip_hour' && item.acceleratorCount === 1))
-  const changed = (await fixture('gcp-tpu.html')).replace('(per chip-hour)', '(per core-hour)')
-  assert.throws(() => tpu.parse(changed, { now: NOW }), /target table/)
+  assert.ok([...items.values()].every(item => item.unit === 'chip_hour' && item.acceleratorCount === 1 && item.sourceUnit === 'chip_hour'))
+
+  // New official header: first column "Cloud TPU Version" → "TPU Version"
+  const newHtml = oldHtml.replaceAll('Cloud TPU Version', 'TPU Version')
+  assert.match(newHtml, /TPU Version<br>\(per chip-hour\)/)
+  assert.doesNotMatch(newHtml, /Cloud TPU Version/)
+  const newResult = tpu.parse(newHtml, { now: NOW })
+  assert.deepEqual(newResult, result)
+
+  // Reject wrong unit label even when the short "TPU Version" header is used
+  const wrongUnit = newHtml.replace('(per chip-hour)', '(per core-hour)')
+  assert.throws(() => tpu.parse(wrongUnit, { now: NOW }), /target table/)
+  assert.throws(() => tpu.parse(newHtml + oldHtml, { now: NOW }), /expected 1, got 2/)
+  assert.throws(
+    () => tpu.parse(oldHtml.replace('Cloud TPU Version', 'Google TPU Version'), { now: NOW }),
+    /target table/,
+  )
+  // Reject wrong on-demand unit / non-price text
+  const badPrice = oldHtml.replace('>$12.00</td>', '>$12.00 / chip</td>')
+  assert.throws(() => tpu.parse(badPrice, { now: NOW }), /Unexpected GCP TPU price or unit/)
 })

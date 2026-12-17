@@ -230,8 +230,21 @@ export function seriesMeta(s) {
 }
 
 /**
+ * 本轮真正采到的 live 点：仅非 skip 且 status=ok 的 series。
+ * 失败/cadence 沿用旧点只进 latest，不得进 history。
+ */
+export function liveSeriesForHistory(results = []) {
+  const out = []
+  for (const { result, skipped } of results) {
+    if (skipped || result?.status !== 'ok' || !Array.isArray(result.series)) continue
+    for (const s of result.series) out.push(s)
+  }
+  return out
+}
+
+/**
  * 追加 history：同日同 id 只留最后一次；不删旧行。
- * liveSeries：本轮最新点（含 index 全量历史点应另行喂 rows）
+ * liveSeries：本轮新观测（失败/cadence 沿用点勿传入；含 index 全量历史点应另行喂 rows）
  * indexAllPoints：每个手工观测都写成一行（date 用原日期）
  */
 export function appendHistory(previous, { liveSeries = [], indexAllPoints = [], awsRows = [], backfill = null, now = new Date() } = {}) {
@@ -260,9 +273,17 @@ export function appendHistory(previous, { liveSeries = [], indexAllPoints = [], 
     meta[s.id] = seriesMeta(s)
     // index 点不在这里按「今天」写入；走 indexAllPoints
     if (s.source === 'index') continue
+    const observedDay = /^\d{4}-\d{2}-\d{2}/.test(String(s.observedAt ?? ''))
+      ? String(s.observedAt).slice(0, 10)
+      : null
     // 指数类实时源（SemiAnalysis）的最新值有自己的发布日，按发布日落点，不冒充今天
-    const at = s.kind === 'index' && /^\d{4}-\d{2}-\d{2}/.test(String(s.observedAt ?? '')) ? String(s.observedAt).slice(0, 10) : day
-    push(at, s.id, s.value, s.n ?? null)
+    if (s.kind === 'index') {
+      if (observedDay) push(observedDay, s.id, s.value, s.n ?? null)
+      continue
+    }
+    // 旧观测（失败/cadence 沿用）不得写成今天；无 observedAt 的视为本轮新点
+    if (observedDay && observedDay !== day) continue
+    push(day, s.id, s.value, s.n ?? null)
   }
   for (const s of indexAllPoints) {
     if (!s?.id || !Number.isFinite(s.value)) continue

@@ -1,9 +1,12 @@
 import React, { useMemo, useState } from 'react'
 import { TableWrap } from '../../components/ui'
 import { Delta, GroupTag, Stat } from './parts'
+import HolderReports from './HolderReports'
 import LineChart from './LineChart'
 import { formatPct, formatShares, formatYuan } from './format'
 import type { EtfData, EtfRow } from './types'
+
+const formatUnits = (n: number) => formatShares(n, '份')
 
 type SortKey = 'mv' | 'ratio' | 'chg'
 
@@ -20,8 +23,8 @@ function EtfDetail({ etf }: { etf: EtfRow }): JSX.Element {
             {etf.hist.slice().reverse().flatMap(h => (h.nt.length ? h.nt : [null]).map((r, i) => (
               <tr key={`${h.d}-${i}`}>
                 <th scope="row">{i === 0 ? h.d : ''}</th>
-                {r ? (<><td className="nt-wrap"><GroupTag id={r.g} /> {r.h}</td><td className="num">{formatShares(r.shares)}</td><td className="num">{formatPct(r.ratio)}</td></>)
-                  : <td colSpan={3} className="nt-muted">不在十大持有人中</td>}
+                {r ? (<><td className="nt-wrap"><GroupTag id={r.g} /> {r.h}</td><td className="num">{formatUnits(r.shares)}</td><td className="num">{formatPct(r.ratio)}</td></>)
+                  : <td colSpan={3} className="nt-muted">未列入前十名，持有份额未知</td>}
               </tr>
             )))}
           </tbody>
@@ -48,11 +51,12 @@ export default function EtfView({ data }: { data: EtfData }): JSX.Element {
   const rows = useMemo(() => {
     const val = (e: EtfRow): number => sort === 'mv' ? (e.mv ?? -1) : sort === 'ratio' ? e.latest.ratio
       : e.prev?.shares ? (e.latest.shares - e.prev.shares) / e.prev.shares : -Infinity
-    return data.etfs.filter(e => e.status === status && (!theme || e.theme === theme)).sort((a, b) => val(b) - val(a))
+    const filtered = data.etfs.filter(e => e.status === status && (!theme || e.theme === theme))
+    return status === 'exited' ? filtered : filtered.sort((a, b) => val(b) - val(a))
   }, [data, status, theme, sort])
 
   const th = (key: SortKey, text: string): JSX.Element => (
-    <th scope="col" aria-sort={sort === key ? 'descending' : 'none'}>
+    status === 'exited' ? <th scope="col">{text}</th> : <th scope="col" aria-sort={sort === key ? 'descending' : 'none'}>
       <button type="button" className="nt-sortbtn" onClick={() => setSort(key)}>{text}{sort === key ? ' ↓' : ''}</button>
     </th>
   )
@@ -61,13 +65,14 @@ export default function EtfView({ data }: { data: EtfData }): JSX.Element {
     <div className="nt-stack">
       <p className="nt-note">
         国家队通过 <b>ETF</b> 间接持股，和前面「个股」里的直接持股<b>口径独立，不能相加</b>。本站取得的最新实名持有人记录为 <b>{meta.latestDate}</b>，不等于基金最新报告期。
-        下列金额按历史报告期持有份额 × 最近价格折算{meta.priceAsOf ? `（报价截至 ${meta.priceAsOf}，逐只日期见详情）` : ''}，不代表当前持仓未变。
-        {meta.checkedAt && ` 本轮核验 ${meta.checkedAt.slice(0, 10)}。`}{meta.holderFreshnessNote}
+        下列金额按历史报告期持有份额 × 最近价格折算{meta.priceAsOf ? `（报价截至 ${meta.priceAsOf}，逐只日期见详情）` : ''}，不代表当前持仓未变。未上榜时无法确认余额，表中不计算变动率。
+        {meta.checkedAt && ` 行情核验 ${meta.checkedAt.slice(0, 10)}。`}{meta.holderFreshnessNote}
       </p>
+      <HolderReports />
       <section aria-label="ETF 关键数字" className="nt-stats">
-        <Stat label="持有的 ETF" value={`${meta.numHolding} 只`} sub={`另有 ${meta.numExited} 只已退出十大持有人`} />
+        <Stat label="实名榜单内的 ETF" value={`${meta.numHolding} 只`} sub={`另有 ${meta.numExited} 只已退出十大持有人`} />
         <Stat label="历史份额按最新价折算" value={formatYuan(meta.totalMv)} sub="非当前持仓市值；历史份额 × 最新报价" />
-        <Stat label="扫描范围" value={`${meta.scanned} 只`} sub={`沪深 ETF 共 ${meta.universeCount} 只`} />
+        <Stat label="历史累计查询" value={`${meta.scanned} 只`} sub={`本次沪深 ETF 清单共 ${meta.universeCount} 只`} />
       </section>
 
       <section aria-labelledby="nt-etf-themes">
@@ -90,8 +95,8 @@ export default function EtfView({ data }: { data: EtfData }): JSX.Element {
         <div className="nt-filters">
           <label>状态
             <select value={status} onChange={e => setStatus(e.target.value as 'hold' | 'exited')}>
-              <option value="hold">仍在十大持有人中</option>
-              <option value="exited">已退出</option>
+              <option value="hold">最近实名榜单中列出</option>
+              <option value="exited">最近实名榜单中未再列出</option>
             </select>
           </label>
           <label>主题
@@ -107,7 +112,7 @@ export default function EtfView({ data }: { data: EtfData }): JSX.Element {
             <thead>
               <tr>
                 <th scope="col">ETF</th><th scope="col">主题</th><th scope="col">机构</th>
-                {th('mv', '估算持有市值')}{th('ratio', '合计占比')}{th('chg', '持有份额较上期')}
+                {th('mv', '历史份额折算市值')}{th('ratio', '合计占比')}{th('chg', '持有份额较上期')}
               </tr>
             </thead>
             <tbody>
@@ -118,14 +123,14 @@ export default function EtfView({ data }: { data: EtfData }): JSX.Element {
                     <tr className={expanded ? 'is-open' : ''}>
                       <th scope="row">
                         <button type="button" className="nt-linkish" aria-expanded={expanded} onClick={() => setOpen(expanded ? null : e.c)}>
-                          <b>{e.n}</b> <small>{e.c}</small>
+                          <b>{e.n}</b> <small>{e.c} · {e.latest.d}</small>
                         </button>
                       </th>
                       <td>{e.theme}</td>
                       <td>{e.groups.map(g => <GroupTag key={g} id={g} />)}</td>
-                      <td className="num">{formatYuan(e.mv)}</td>
-                      <td className="num">{formatPct(e.latest.ratio)}</td>
-                      <td className="num">{e.prev ? <Delta cur={e.latest.shares} prev={e.prev.shares} label={`${formatShares(e.prev.shares)} → ${formatShares(e.latest.shares)}（${e.prev.d} → ${e.latest.d}）`} /> : '—'}</td>
+                      <td className="num">{e.status === 'hold' ? formatYuan(e.mv) : '—'}</td>
+                      <td className="num">{e.status === 'hold' ? formatPct(e.latest.ratio) : '未上榜'}</td>
+                      <td className="num">{e.status === 'hold' && e.prev?.shares ? <Delta cur={e.latest.shares} prev={e.prev.shares} label={`${formatUnits(e.prev.shares)} → ${formatUnits(e.latest.shares)}（${e.prev.d} → ${e.latest.d}）`} /> : '—'}</td>
                     </tr>
                     {expanded && <tr className="nt-detailrow"><td colSpan={6}><EtfDetail etf={e} /></td></tr>}
                   </React.Fragment>

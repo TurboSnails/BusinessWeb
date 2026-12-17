@@ -215,6 +215,14 @@ def apply_lynch_quote(entry, q):
     return entry
 
 
+def national_team_note(name, meta):
+    """说明统计边界。行情核验不证明已重抓某期股东或核对了某份持有人报告。"""
+    if name == 'etf':
+        meta['holderFreshnessNote'] = '实名榜单的日期逐只列示。机构投资者合计份额无法用于推算特定持有人的份额。'
+    else:
+        meta['refreshNote'] = '各期持仓沿用同一行业映射。没有同口径行业资料的历史代码保留为未分类。'
+
+
 def main(argv=None):
     global args, AUDIT_DATE, RAW, PREFIX, changes
     parser = argparse.ArgumentParser()
@@ -524,7 +532,6 @@ def main(argv=None):
         meta = data['meta'] if name == 'etf' else data
         meta['checkedAt'] = dt.datetime.now(dt.timezone.utc).isoformat()
         if name == 'etf':
-            meta['holderFreshnessNote'] = '实名榜单源最新仍为2025-12-31。本轮已核510300、510500、510050的2026H1原件，仅披露匿名持有人结构；其他基金实名字段逐项原件仍待核。旧份额按现价折算只作历史持仓重估，不代表当前持仓市值，不能推断国家队清仓。'
             etf_path = RAW / 'etf-quotes.json'
             if etf_path.exists():
                 etf_payload = read(etf_path)
@@ -546,8 +553,7 @@ def main(argv=None):
                         theme['n'] += 1
                         theme['mv'] += etf['mv'] or 0
                 meta['themes'] = sorted(themes.values(), key=lambda t: -t['mv'])
-        else:
-            meta['refreshNote'] = '已重抓最近两成熟期；行业160条缺失补抓未取得，保留原行业映射与未分类。未强制切换未成熟报告期。'
+        national_team_note(name, meta)
         save(path, data)
 
     summary = {'auditDate': args.date, 'normalizedAt': dt.datetime.now(dt.timezone.utc).isoformat(),

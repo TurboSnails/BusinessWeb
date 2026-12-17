@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {
-  buildSnapshot, markClusters, observedDate, parseClusterRows, parseMoney, parseTradeRows, screenerUrl,
+  attachIssuerCiks, buildSnapshot, fetchSecCompanyTickersExchange, markClusters, normalizeIssuerName,
+  observedDate, parseClusterRows, parseMoney, parseTradeRows, positiveIssuerCik, screenerUrl,
 } from './us-insider-trades.mjs'
 import { libraryFromIndex } from './lib/us-daily-common.mjs'
 
@@ -112,4 +113,104 @@ test('screener URLs ask only for buys ≥ $100k (14 days) or sells ≥ $1M (7 da
   assert.equal(sells.searchParams.get('xs'), '1')
   assert.equal(sells.searchParams.get('xp'), null)
   assert.equal(sells.searchParams.get('vl'), '1000')
+})
+
+const secDoc = (rows) => ({
+  fields: ['cik', 'name', 'ticker', 'exchange'],
+  data: rows,
+})
+
+test('normalizeIssuerName: NFKC + casefold + punct/空白归一；positiveIssuerCik 只要正整数', () => {
+  assert.equal(normalizeIssuerName('  Celanese\u00A0Corp.  '), normalizeIssuerName('celanese corp.'))
+  assert.equal(normalizeIssuerName('Agomab Therapeutics Nv'), normalizeIssuerName('AgomAb Therapeutics NV'))
+  assert.equal(normalizeIssuerName('A\u2013B Inc'), normalizeIssuerName('A-B Inc'))
+  assert.equal(positiveIssuerCik(1306830), 1306830)
+  assert.equal(positiveIssuerCik('314489'), 314489)
+  assert.equal(positiveIssuerCik(0), null)
+  assert.equal(positiveIssuerCik(-1), null)
+  assert.equal(positiveIssuerCik(1.5), null)
+  for (const invalid of ['x', true, [1], '1e5', 1e10]) assert.equal(positiveIssuerCik(invalid), null)
+})
+
+test('attachIssuerCiks：同名（大小写/标点）严格命中；仅代码相同不连', () => {
+  const doc = secDoc([
+    [1306830, 'Celanese Corp', 'CE', 'NYSE'],
+    [2064307, 'ContextLogic Holdings Inc.', 'LOGC', 'OTC'],
+    [999001, 'Wrong Name Inc', 'ZZZ', 'NYSE'],
+  ])
+  const out = attachIssuerCiks([
+    { ticker: 'CE', company: 'celanese corp', tradeDate: '2026-12-16' },
+    { ticker: 'LOGC', company: 'Contextlogic Holdings Inc.', tradeDate: '2026-12-16' },
+    { ticker: 'ZZZ', company: 'Totally Different LLC', tradeDate: '2026-12-16', issuerCik: 999001 },
+    { ticker: 'MISS', company: 'Missing Corp', tradeDate: '2026-12-16' },
+  ], doc)
+  assert.equal(out[0].issuerCik, 1306830)
+  assert.equal(out[1].issuerCik, 2064307)
+  assert.equal(out[2].issuerCik, undefined)
+  assert.equal(out[3].issuerCik, undefined)
+})
+
+test('attachIssuerCiks：代码复用时只认全名；同 ticker 多名仅连规范名相等的那条', () => {
+  const doc = secDoc([
+    [1001, 'Alpha Holdings Inc.', 'FOO', 'NYSE'],
+    [1001, 'Alpha Holdings Inc.', 'FOO', 'NYSE'], // 重复行同 CIK → 去重后仍唯一
+    [2001, 'Beta Corp', 'BAR', 'Nasdaq'],
+    [2002, 'Beta Legacy Corp', 'BAR', 'OTC'], // 同代码不同名 → 名称不符者不连
+  ])
+  const out = attachIssuerCiks([
+    { ticker: 'FOO', company: 'ALPHA HOLDINGS INC.' },
+    { ticker: 'BAR', company: 'Beta Corp' },
+    { ticker: 'BAR', company: 'Other Name LLC' },
+  ], doc)
+  assert.equal(out[0].issuerCik, 1001)
+  assert.equal(out[1].issuerCik, 2001)
+  assert.equal(out[2].issuerCik, undefined)
+})
+
+test('attachIssuerCiks：同名多 CIK 冲突不连；缺源时同主体无冲突可延续、冲突/改名不延续', () => {
+  const conflictDoc = secDoc([
+    [11, 'Twin Co', 'TWN', 'NYSE'],
+    [22, 'Twin Co', 'TWN', 'Nasdaq'],
+  ])
+  assert.equal(attachIssuerCiks([{ ticker: 'TWN', company: 'Twin Co' }], conflictDoc)[0].issuerCik, undefined)
+
+  const previous = [
+    { ticker: 'CE', company: 'Celanese Corp', issuerCik: 1306830 },
+    { ticker: 'CE', company: 'Celanese Corp', issuerCik: 1306830 },
+    { ticker: 'BAD', company: 'Conflict Inc', issuerCik: 1 },
+    { ticker: 'BAD', company: 'Conflict Inc', issuerCik: 2 },
+    { ticker: 'OLD', company: 'Old Name Inc', issuerCik: 9 },
+  ]
+  const continued = attachIssuerCiks([
+    { ticker: 'CE', company: 'CELANESE CORP' },
+    { ticker: 'BAD', company: 'Conflict Inc' },
+    { ticker: 'OLD', company: 'Brand New Name Inc' },
+    { ticker: 'CE', company: 'Celanese Corp', issuerCik: 999 }, // 输入脏 CIK 不参与；缺源时按同主体延续
+  ], null, previous)
+  assert.equal(continued[0].issuerCik, 1306830)
+  assert.equal(continued[1].issuerCik, undefined)
+  assert.equal(continued[2].issuerCik, undefined)
+  assert.equal(continued[3].issuerCik, 1306830)
+
+  assert.deepEqual(attachIssuerCiks([{ ticker: 'CE', company: 'Celanese Corp' }], undefined, previous)[0].issuerCik, 1306830)
+  assert.equal(attachIssuerCiks([{ ticker: 'CE', company: 'Celanese Corp' }], { fields: ['cik'], data: [] }, previous)[0].issuerCik, undefined)
+})
+
+test('fetchSecCompanyTickersExchange 使用 SEC UA；HTTP 失败抛错（采集侧应吞掉并继续写交易）', async () => {
+  const calls = []
+  const doc = secDoc([[320193, 'Apple Inc.', 'AAPL', 'Nasdaq']])
+  const ok = await fetchSecCompanyTickersExchange({
+    fetchImpl: async (url, init) => {
+      calls.push({ url, ua: init.headers['User-Agent'] })
+      return { ok: true, json: async () => doc }
+    },
+  })
+  assert.equal(ok.data[0][2], 'AAPL')
+  assert.ok(calls[0].ua)
+  await assert.rejects(
+    () => fetchSecCompanyTickersExchange({
+      fetchImpl: async () => ({ ok: false, status: 503 }),
+    }),
+    /HTTP 503/,
+  )
 })

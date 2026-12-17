@@ -36,14 +36,14 @@ export default function OverviewView({ meta, industries, changes, onStock, onInd
     <div className="nt-stack">
       <section aria-label="关键数字" className="nt-stats">
         <Stat label="持仓总市值" value={formatYuan(meta.totalMv)}
-          sub={meta.totalMvPrev ? <>较上期 <Delta cur={meta.totalMv} prev={meta.totalMvPrev} /></> : undefined} />
-        <Stat label="持仓个股" value={`${meta.numStocks} 只`} sub={`全市场覆盖 ${meta.coverage} 只`} />
+          sub={meta.totalMvPrev != null ? <>较上期 <Delta cur={meta.totalMv} prev={meta.totalMvPrev} /></> : undefined} />
+        <Stat label="持仓个股" value={`${meta.numStocks} 只`} sub={`本期扫描十大流通股东 ${meta.coverage} 只`} />
         <Stat label="本期新进" value={changes ? `${changes.newEntries.length} 只` : '—'} sub="上期十大流通股东里没有" />
         <Stat label="本期退出" value={changes ? `${changes.exited.length} 只` : '—'} sub="本期不在十大流通股东里" />
       </section>
 
       <section aria-labelledby="nt-groups">
-        <h2 id="nt-groups" className="nt-h2">按机构 <span className="nt-muted">各机构持仓市值，同一只股被多家持有会各计一份</span></h2>
+        <h2 id="nt-groups" className="nt-h2">按机构 <span className="nt-muted">每家只计自己的持仓，合计约等于总市值</span></h2>
         <ul className="nt-bars">
           {meta.groups.map(g => (
             <li key={g.id}>
@@ -73,7 +73,7 @@ export default function OverviewView({ meta, industries, changes, onStock, onInd
       </section>
 
       <section aria-labelledby="nt-changes">
-        <h2 id="nt-changes" className="nt-h2">本期变动 <span className="nt-muted">增减持按持股数比较，不受股价涨跌影响</span></h2>
+        <h2 id="nt-changes" className="nt-h2">本期变动 <span className="nt-muted">增减持榜只列持股数变动超过 1% 的股票</span></h2>
         <Segmented<ChangeKind> label="变动类型" value={kind} onChange={setKind} items={[
           { id: 'new', label: `新进${changes ? ` ${changes.newEntries.length}` : ''}` },
           { id: 'up', label: `增持${changes ? ` ${changes.increased.length}` : ''}` },

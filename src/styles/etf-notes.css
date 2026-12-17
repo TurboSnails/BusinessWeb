@@ -770,3 +770,22 @@ th[aria-sort='descending'] .etf-sort__icon { color: var(--accent-ink); }
 .etf-method ul { margin: 8px 0 0; padding: 0 18px 0 calc(18px + 1.2em); font-size: .88rem; line-height: 1.8; color: var(--text-secondary); }
 .etf-method > .etf-other-note { padding: 0 18px; }
 .etf-method strong { color: var(--text-primary); }
+
+.etf-premium { padding: 0 18px; font-size: .86rem; line-height: 1.6; }
+.etf-premium summary { padding: 6px 0; cursor: pointer; }
+.etf-premium summary::after { content: '＋'; margin-left: auto; }
+.etf-premium[open] summary::after { content: '−'; }
+.etf-premium p { margin: 0 0 10px; color: var(--text-secondary); }
+.etf-premium ul { padding: 0; margin: 0 0 12px; list-style: none; }
+.etf-premium li {
+  display: grid; align-items: center; grid-template-columns: 1.1fr 1fr 1fr; gap: 6px 14px;
+  border-top: 1px solid var(--border-subtle); padding: 9px 0; font-variant-numeric: tabular-nums;
+}
+.etf-premium small, .etf-premium__label { font-size: .78rem; color: var(--text-secondary); }
+.etf-premium small { display: block; }
+.etf-premium__label { margin-right: 8px; }
+@media (max-width: 900px) {
+  .etf-premium li { grid-template-columns: 1fr 1fr; }
+  .etf-premium li > div:first-child { grid-column: 1 / -1; }
+  .etf-premium__label { display: block; }
+}

@@ -65,6 +65,22 @@ describe('已发布数据自洽', () => {
     expect([...meta.periods].sort()).toEqual(meta.periods)
     expect(meta.periods[meta.periods.length - 1]).toBe(meta.reportDate)
   })
+
+  it('增减榜仅含持股数变动超 1% 的个股；机构市值之和≈总市值', () => {
+    const changes = read<{ increased: { c: string }[]; decreased: { c: string }[] }>('changes.json')
+    const upSet = new Set(changes.increased.map(s => s.c))
+    const downSet = new Set(changes.decreased.map(s => s.c))
+    for (const s of stocks) {
+      if (s.numPrev == null || s.isNew) continue
+      const rate = (s.num - s.numPrev) / s.numPrev
+      if (rate > 0.01) expect(upSet.has(s.c), s.c).toBe(true)
+      else if (rate > 0) expect(upSet.has(s.c), s.c).toBe(false)
+      if (rate < -0.01) expect(downSet.has(s.c), s.c).toBe(true)
+      else if (rate < 0) expect(downSet.has(s.c), s.c).toBe(false)
+    }
+    const groupSum = meta.groups.reduce((a, g) => a + g.mv, 0)
+    expect(Math.abs(groupSum - meta.totalMv) / meta.totalMv).toBeLessThan(0.0001)
+  })
 })
 
 describe('国家队持仓页面', () => {
@@ -74,8 +90,10 @@ describe('国家队持仓页面', () => {
     const stats = await screen.findByRole('region', { name: '关键数字' })
     expect(within(stats).getByText('持仓个股')).toBeTruthy()
     expect(within(stats).getByText(`${meta.numStocks} 只`)).toBeTruthy()
+    expect(within(stats).getByText(`本期扫描十大流通股东 ${meta.coverage} 只`)).toBeTruthy()
     expect(await screen.findByRole('heading', { name: /按机构/ })).toBeTruthy()
     expect(screen.getByRole('heading', { name: /按行业/ })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: /本期变动/ }).textContent).toMatch(/超过 1%/)
   })
 
   it('个股页：搜索、按机构筛选、展开详情看到完整十大流通股东', async () => {
@@ -92,6 +110,31 @@ describe('国家队持仓页面', () => {
     // 筛选一个不存在的行业时给出空状态
     fireEvent.change(search, { target: { value: '不存在的公司名' } })
     expect(await screen.findByText('没有符合条件的个股。')).toBeTruthy()
+  })
+
+  it('并列名次的十大流通股东也能展开且条目数完整', async () => {
+    const top10 = datasetPayload<Record<string, { rank: number; holder: string }[]>>(read('top10.json'))
+    const tied = Object.entries(top10).find(([, list]) => new Set(list.map(x => x.rank)).size !== list.length)
+    expect(tied, 'fixture 应含并列名次样本').toBeTruthy()
+    const [code, list] = tied!
+    renderAt(`/invest/national-team?tab=stocks&q=${code}`)
+    expect(await screen.findByText('完整十大流通股东')).toBeTruthy()
+    await waitFor(() => expect(document.querySelectorAll('.nt-top10 li').length).toBe(list.length))
+    expect(screen.getByText(list[0].holder)).toBeTruthy()
+    expect(screen.getByText(list.find((x, i) => list.findIndex(y => y.rank === x.rank) !== i)!.holder)).toBeTruthy()
+  })
+
+  it('ETF 原件区分实名年报和中报结构，退出前十名不显示清仓或零持有', async () => {
+    renderAt('/invest/national-team?tab=etf')
+    const note = await screen.findByText(/为什么有了新中报/)
+    fireEvent.click(note)
+    const links = note.parentElement!.querySelectorAll('a[href*="#page="]')
+    expect(links.length).toBe(8)
+    expect(screen.getByRole('link', { name: '510300 2026 中报持有人结构' }).getAttribute('href')).toContain('#page=60')
+    fireEvent.change(screen.getByLabelText('状态'), { target: { value: 'exited' } })
+    const table = screen.getByRole('table')
+    expect(table.textContent).toContain('未上榜')
+    expect(table.textContent).not.toMatch(/0\.00%|100\.0%|0 万/)
   })
 
   it('按机构筛选只留下该机构持有的个股', async () => {
@@ -111,5 +154,7 @@ describe('国家队持仓页面', () => {
     renderAt('/invest/national-team?tab=guide')
     expect(await screen.findByText('怎么认出「国家队」')).toBeTruthy()
     expect(screen.getByText(/下限/)).toBeTruthy()
+    expect(screen.getByText(/约等于/)).toBeTruthy()
+    expect(screen.getByText(/超过 1%/)).toBeTruthy()
   })
 })

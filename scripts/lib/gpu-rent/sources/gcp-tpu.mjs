@@ -15,8 +15,13 @@ const TARGETS = [
   { sourceName: 'Trillium', model: 'TPU_v6e', region: 'us-east5', name: 'TPU v6e Trillium' },
   { sourceName: 'Ironwood', model: 'TPU_v7', region: 'us-central1', name: 'TPU v7 Ironwood' },
 ]
-const EXPECTED_HEADER = [
+// Official page renamed the first column from "Cloud TPU Version" to "TPU Version"
+// (observed 2026-12); keep both exact labels so old fixtures and live HTML parse.
+const VERSION_HEADERS = new Set([
   'Cloud TPU Version (per chip-hour)',
+  'TPU Version (per chip-hour)',
+])
+const EXPECTED_HEADER_TAIL = [
   'Region',
   'Location',
   'On Demand (USD) (per hour or per month)',
@@ -25,6 +30,13 @@ const EXPECTED_HEADER = [
   '1-year Commitment (USD) (per hour or per month)',
   '3-year Commitment (USD) (per hour or per month)',
 ]
+const EXPECTED_COLUMN_COUNT = 1 + EXPECTED_HEADER_TAIL.length
+
+function isTargetHeader(row) {
+  return row?.length === EXPECTED_COLUMN_COUNT
+    && VERSION_HEADERS.has(row[0])
+    && EXPECTED_HEADER_TAIL.every((cell, index) => row[index + 1] === cell)
+}
 
 const round4 = value => Math.round((value + Number.EPSILON) * 10000) / 10000
 const isoTime = now => new Date(now ?? Date.now()).toISOString()
@@ -80,8 +92,7 @@ function price(value) {
 
 export function parse(raw, { now } = {}) {
   if (typeof raw !== 'string') throw new Error('GCP TPU response must be HTML')
-  const candidates = tables(raw).map(expandRowspans).filter(rows =>
-    rows[0]?.length === EXPECTED_HEADER.length && EXPECTED_HEADER.every((cell, index) => rows[0][index] === cell))
+  const candidates = tables(raw).map(expandRowspans).filter(rows => isTargetHeader(rows[0]))
   if (candidates.length !== 1) throw new Error(`GCP TPU target table: expected 1, got ${candidates.length}`)
   const rows = candidates[0]
   const observedAt = isoTime(now)
@@ -89,7 +100,7 @@ export function parse(raw, { now } = {}) {
     const matches = rows.slice(1).filter(row => row[0] === target.sourceName && row[1] === target.region)
     if (matches.length !== 1) throw new Error(`GCP ${target.sourceName} ${target.region}: expected 1 row, got ${matches.length}`)
     const row = matches[0]
-    if (row.length !== EXPECTED_HEADER.length) throw new Error(`GCP ${target.sourceName}: column count changed`)
+    if (row.length !== EXPECTED_COLUMN_COUNT) throw new Error(`GCP ${target.sourceName}: column count changed`)
     const sourcePrice = price(row[3])
     return {
       id: `gcp-tpu:${target.model}:-:on_demand:${target.region}`,

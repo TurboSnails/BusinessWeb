@@ -6,10 +6,11 @@ export const timeText = (value: string) => new Date(value).toLocaleString('zh-CN
 const tone = (value: number) => value > 0 ? 'daily-up' : value < 0 ? 'daily-down' : ''
 
 export function MarketOverview({ data }: { data: DailySnapshot }): JSX.Element {
+  const indicesOk = data.sources.some(source => source.id === 'indices' && (source.status === 'ready' || source.status === 'partial'))
   return <Card as="section" title="市场概况" className="daily-market">
-    <div className="daily-market__amount"><span>沪深两市成交额</span><strong>{valueText(data.metrics.volume)}<small> 亿元</small></strong><span>沪深指数成交额合计，不重复叠加创业板</span></div>
+    <div className="daily-market__amount"><span>沪深两市成交额</span><strong>{valueText(indicesOk ? data.metrics.volume : null)}<small> 亿元</small></strong><span>沪深指数成交额合计，不重复叠加创业板</span></div>
     <div className="daily-indices">{['sh000001', 'sz399001', 'sz399006'].map(symbol => {
-      const row = data.indices.find(index => index.symbol === symbol)
+      const row = indicesOk ? data.indices.find(index => index.symbol === symbol && index.date === data.dataDate) : undefined
       const name = { sh000001: '上证指数', sz399001: '深证成指', sz399006: '创业板指' }[symbol]
       return <div key={symbol} className="daily-index"><span>{name}</span><strong>{row ? valueText(row.price) : '—'}</strong><span className={row ? tone(row.change) : ''}>{row ? `${row.change > 0 ? '+' : ''}${valueText(row.change, '%')}` : '—'}</span></div>
     })}</div>
@@ -36,9 +37,14 @@ export function MarketStats({ data }: { data: DailySnapshot }): JSX.Element {
 export function BoardLadder({ data }: { data: DailySnapshot }): JSX.Element {
   const available = data.sources.some(source => source.id === 'limitUp' && source.status === 'ready')
   return <Card as="section" title="连板梯队" description="只统计连续涨停；“3天2板”不计作“2连板”。">
-    {data.ladder.length ? <div className="daily-ladder">{data.ladder.map(level => <div key={level.boards} className="daily-ladder__row"><strong>{level.boards} 板<small>{level.stocks.length} 只</small></strong><div>{level.stocks.map(stock => <span className="daily-stock-chip" key={stock.code}>{stock.name}<small>{stock.code}</small></span>)}</div></div>)}</div>
+    {available && data.ladder.length ? <div className="daily-ladder">{data.ladder.map(level => <div key={level.boards} className="daily-ladder__row"><strong>{level.boards} 板<small>{level.stocks.length} 只</small></strong><div>{level.stocks.map(stock => <span className="daily-stock-chip" key={stock.code}>{stock.name}<small>{stock.code}</small></span>)}</div></div>)}</div>
       : <EmptyState title={available ? '当日暂无连板股票' : '连板数据暂不可用'}>{available ? '已取得涨停股池，未发现连续涨停两日以上的股票。' : '刷新后重试，或查看已归档的交易日。'}</EmptyState>}
   </Card>
+}
+
+function rankingRows(rows: RankedStock[], source: DailySource | undefined, dataDate: string): RankedStock[] {
+  if (source?.status !== 'ready' && source?.status !== 'partial') return []
+  return rows.filter(row => row.date === dataDate)
 }
 
 function StockRanking({ title, rows, kind, source }: { title: string; rows: RankedStock[]; kind: 'amount' | 'turnover'; source?: DailySource }): JSX.Element {
@@ -49,13 +55,16 @@ function StockRanking({ title, rows, kind, source }: { title: string; rows: Rank
 }
 
 export function Rankings({ data }: { data: DailySnapshot }): JSX.Element {
-  return <div className="daily-two-columns"><StockRanking title="成交金额前五" rows={data.rankings.amount} kind="amount" source={data.sources.find(source => source.id === 'amountRank')} /><StockRanking title="换手率前五" rows={data.rankings.turnover} kind="turnover" source={data.sources.find(source => source.id === 'turnoverRank')} /></div>
+  const amountSource = data.sources.find(source => source.id === 'amountRank')
+  const turnoverSource = data.sources.find(source => source.id === 'turnoverRank')
+  return <div className="daily-two-columns"><StockRanking title="成交金额前五" rows={rankingRows(data.rankings.amount, amountSource, data.dataDate)} kind="amount" source={amountSource} /><StockRanking title="换手率前五" rows={rankingRows(data.rankings.turnover, turnoverSource, data.dataDate)} kind="turnover" source={turnoverSource} /></div>
 }
 
 export function SectorFlows({ data }: { data: DailySnapshot }): JSX.Element {
-  const available = data.sources.some(source => source.id === 'flows' && source.status === 'undated')
+  // undated 资金流只在收盘/盘中快照展示；session=previous 表示采集日历日晚于 dataDate，不能当成该交易日有效资金流。
+  const available = data.session !== 'previous' && data.sources.some(source => source.id === 'flows' && source.status === 'undated')
   return <Card as="section" title="行业资金流" description={`新浪资金流口径，非主力净流入；来源未标注交易日期。采集时间：${timeText(data.fetchedAt)}（北京时间）。`}>
-    {available ? <div className="daily-two-columns">{(['inflow', 'outflow'] as const).map(key => <div key={key}><h3 className="daily-flow-title">{key === 'inflow' ? '净流入前五' : '净流出前五'}</h3>{data.flows[key].length ? <ol className="daily-flow-list">{data.flows[key].map(row => <li key={row.name}><span>{row.name}</span><strong className={key === 'inflow' ? 'daily-up' : 'daily-down'}>{valueText(row.amount, ' 亿')}</strong></li>)}</ol> : <p className="daily-note">当前快照暂无{key === 'inflow' ? '正' : '负'}净流入行业。</p>}</div>)}</div> : <EmptyState title="行业资金流暂不可用">请稍后刷新。</EmptyState>}
+    {available ? <div className="daily-two-columns">{(['inflow', 'outflow'] as const).map(key => <div key={key}><h3 className="daily-flow-title">{key === 'inflow' ? '净流入前五' : '净流出前五'}</h3>{data.flows[key].length ? <ol className="daily-flow-list">{data.flows[key].map(row => <li key={row.name}><span>{row.name}</span><strong className={key === 'inflow' ? 'daily-up' : 'daily-down'}>{valueText(row.amount, ' 亿')}</strong></li>)}</ol> : <p className="daily-note">当前快照暂无{key === 'inflow' ? '正' : '负'}净流入行业。</p>}</div>)}</div> : <EmptyState title="行业资金流暂不可用">{data.session === 'previous' ? '当前为最近交易日快照，资金流采集日与交易日不一致且源未标注日期，不展示以免误当成当日数据。' : '请稍后刷新。'}</EmptyState>}
   </Card>
 }
 

@@ -9,11 +9,11 @@ export function formatYuan(v: number | null | undefined): string {
 }
 
 /** 股 → 「x.xx 亿股」/「x 万股」 */
-export function formatShares(v: number | null | undefined): string {
+export function formatShares(v: number | null | undefined, unit: '股' | '份' = '股'): string {
   if (v === null || v === undefined || !Number.isFinite(v)) return '—'
-  if (Math.abs(v) >= 1e8) return `${(v / 1e8).toFixed(2)} 亿股`
-  if (Math.abs(v) >= 1e4) return `${(v / 1e4).toFixed(0)} 万股`
-  return `${Math.round(v)} 股`
+  if (Math.abs(v) >= 1e8) return `${(v / 1e8).toFixed(2)} 亿${unit}`
+  if (Math.abs(v) >= 1e4) return `${(v / 1e4).toFixed(0)} 万${unit}`
+  return `${Math.round(v)} ${unit}`
 }
 
 export function formatPct(v: number | null | undefined, digits = 2): string {

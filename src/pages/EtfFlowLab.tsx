@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { loadDataJson } from '../utils/dataJson'
 import { Callout, EmptyState, Page, PageToolbar, Stat, StatGrid } from '../components/ui'
 import { PageTabs } from '../components/ui/PageTabs'
@@ -24,7 +25,7 @@ export function EtfFlowView({ data, failed = false }: { data: EtfFlowData | null
 
   return (
     <Page title="ETF 资金净流入（实验）">
-      <PageToolbar note="全 A / 宽基 ETF 日度申购净流入（同花顺原口径）叠加上证指数。与「同花顺 · ETF资金」页入口分离：那里看个股份额推算，这里看全市场大周期。" />
+      <PageToolbar note={<>这里展示同花顺提供的全 A 和宽基 ETF 申购净流入金额。按份额变化推算的资金流见 <Link to="/ths-mood/etf">同花顺 · ETF资金</Link>。顶部固定统计近 60 个记录日，图内累计随所选区间变化。</>} />
       <Callout tone="warn" title="观察中，不是买卖指令">实验页；历史统计与展示口径仍可能调整。不构成投资建议。</Callout>
       <PageTabs<Scope>
         label="口径"
@@ -48,7 +49,12 @@ export function EtfFlowView({ data, failed = false }: { data: EtfFlowData | null
           </StatGrid>
           <EtfFlowChart series={data.series} scope={scope} />
           {data.note && <p className="etf-flow__note">{data.note}</p>}
-          {generated && Number.isFinite(generated.getTime()) && <p className="etf-flow__foot">快照生成于 {generated.toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false })}（北京时间）</p>}
+          <p className="etf-flow__foot">
+            数据截至 {lastDate}
+            {generated && Number.isFinite(generated.getTime())
+              ? ` · 快照生成于 ${generated.toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false })}（北京时间）`
+              : ''}
+          </p>
         </>
       )}
     </Page>

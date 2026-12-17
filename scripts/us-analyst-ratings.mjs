@@ -19,7 +19,6 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const OUT = resolve(ROOT, 'public/data/us-analyst-ratings.json')
 
 export const WINDOW_DAYS = 10
-export const MAX_ROWS = 800
 export const MAX_FAIL_SHARE = 0.2
 const ACTION_ORDER = { up: 0, down: 1, init: 2, main: 3, reit: 4, other: 5 }
 
@@ -70,11 +69,11 @@ export function summarize(rows) {
   return counts
 }
 
-export function buildSnapshot({ rows, library, universe, failed, fetchedAt, windowDays = WINDOW_DAYS }) {
+export function buildSnapshot({ rows, library, universe, failed, failedSymbols = [], fetchedAt, windowDays = WINDOW_DAYS }) {
   const sorted = sortRows(rows)
-  const kept = sorted.slice(0, MAX_ROWS)
+  // 已按时间筛选。保留窗口内全部明细，确保按券商或代码检索时可以复算顶部计数。
   const symbols = {}
-  for (const row of kept) {
+  for (const row of sorted) {
     const entry = library.get(row.symbol)
     if (entry) symbols[row.symbol] = { m: entry.m, n: entry.n || '' }
   }
@@ -85,11 +84,11 @@ export function buildSnapshot({ rows, library, universe, failed, fetchedAt, wind
     fetchedAt,
     asOf: sorted[0]?.date ?? null,
     windowDays,
-    universe: { label: '站内美股公司库（标普 500、纳指 100 补充、美股非标普）', count: universe, failed },
-    truncated: sorted.length > kept.length,
+    universe: { label: '站内美股公司库（标普 500、纳指 100 补充、美股非标普）', count: universe, failed, failedSymbols: [...failedSymbols].sort() },
+    truncated: false,
     counts: summarize(sorted),
     symbols,
-    rows: kept,
+    rows: sorted,
   }
 }
 
@@ -107,7 +106,7 @@ async function main() {
   const now = new Date()
   const since = new Date(Date.parse(`${nyDate(now)}T00:00:00Z`) - WINDOW_DAYS * 86_400_000).toISOString().slice(0, 10)
   const session = await yahooSession()
-  let failed = 0
+  const failedSymbols = []
   const failures = []
   const perTicker = await mapPool(library, 4, async ([code]) => {
     try {
@@ -116,11 +115,12 @@ async function main() {
       if (!result) throw new Error('无结果')
       return ratingRows(code, result, { since })
     } catch (error) {
-      failed++
-      if (failures.length < 10) failures.push(`${code}: ${error.message}`)
+      failedSymbols.push(code)
+      if (failures.length < 10) failures.push(`${code}: ${String(error.message).split('?')[0]}`)
       return []
     }
   })
+  const failed = failedSymbols.length
   const rows = perTicker.flat()
   console.log(`覆盖 ${library.length} 只，失败 ${failed} 只，窗口内 ${rows.length} 条（自 ${since}）`)
   if (failures.length) console.error(failures.join('\n'))
@@ -131,7 +131,7 @@ async function main() {
     if (process.env.ANALYST_RATINGS_EMPTY_OK === '1') { console.log('::warning::窗口内一条评级都没有（Yahoo 对云端 IP 返回空历史），保留原文件，等本机刷新'); return }
     console.error('窗口内一条评级都没有，疑似源站返回空历史，保留原文件'); process.exit(1)
   }
-  const snapshot = buildSnapshot({ rows, library: libraryMap, universe: library.length, failed, fetchedAt: now.toISOString() })
+  const snapshot = buildSnapshot({ rows, library: libraryMap, universe: library.length, failed, failedSymbols, fetchedAt: now.toISOString() })
   if (daysBetween(snapshot.asOf ?? since, nyDate(now)) > 7) console.error(`警告：最新评级日期 ${snapshot.asOf} 偏旧`)
   // 加统一外壳（规则见 scripts/lib/dataset-specs/us.mjs）；除时间戳外没变不写
   console.log(writeJsonIfChanged(out, envelopeFor('us-analyst-ratings.json', snapshot)) ? `已写入 ${out}（观测日 ${snapshot.asOf}）` : '内容未变')

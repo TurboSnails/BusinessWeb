@@ -14,6 +14,8 @@ export interface InsiderTrade {
   ticker: string
   company: string
   type: 'buy' | 'sell' | 'other'
+  /** OpenInsider 原文，如「P - Purchase」「S - Sale+OE」；用来区分含行权卖出 */
+  typeText: string | null
   price: number | null
   qty: number | null
   deltaOwn: string | null
@@ -30,6 +32,7 @@ export interface InsiderCluster {
   ticker: string
   company: string
   industry: string
+  issuerCik?: number
   insiders: number | null
   price: number | null
   deltaOwn: string | null
@@ -65,7 +68,7 @@ export interface RatingsData {
   fetchedAt: string
   asOf: string | null
   windowDays: number
-  universe: { label: string; count: number; failed: number }
+  universe: { label: string; count: number; failed: number; failedSymbols: string[] }
   truncated: boolean
   counts: { up: number; down: number; init: number; targetUp: number; targetDown: number }
   symbols: Record<string, { m: LibMarket; n: string }>
@@ -119,12 +122,37 @@ function section<T>(value: unknown, row: (item: Record<string, unknown>) => T): 
   return { ok: data.ok !== false, fetchedAt: optStr(data.fetchedAt), error: optStr(data.error) ?? undefined, rows: list(data.rows).map(item => row(record(item))) }
 }
 
+/** SEC / OpenInsider 常给 http://www.sec.gov；站在 https 页上会混内容，统一升成 https。 */
+export function secureFormUrl(value: string | null): string | null {
+  if (!value) return null
+  try {
+    const url = new URL(value)
+    if (url.protocol !== 'http:' && url.protocol !== 'https:') return null
+    if (url.hostname === 'www.sec.gov' || url.hostname === 'sec.gov' || url.hostname.endsWith('.sec.gov')) url.protocol = 'https:'
+    return url.href
+  } catch { return null }
+}
+
+/** 成交额排序键：OpenInsider 卖出 value/qty 为负，展示用绝对值，排序也按绝对值，否则「从高到低」会把最小卖出排最前。 */
+export function amountSortValue(value: number | null): number | null {
+  return value === null ? null : Math.abs(value)
+}
+
+/** 方向文案：Sale+OE = 卖出且含期权行权，不能写成纯「公开市场卖出」。 */
+export function insiderTradeLabel(row: Pick<InsiderTrade, 'type' | 'typeText'>): string {
+  const text = (row.typeText ?? '').toUpperCase()
+  if (row.type === 'buy') return '买入'
+  if (row.type === 'sell') return /\+\s*OE\b/.test(text) ? '卖出（含行权）' : '卖出'
+  if (row.typeText) return row.typeText
+  return '其他'
+}
+
 function trade(item: Record<string, unknown>): InsiderTrade {
   const type = item.type === 'buy' || item.type === 'sell' ? item.type : 'other'
   return {
     filed: optStr(item.filed), tradeDate: str(item.tradeDate), ticker: str(item.ticker), company: optStr(item.company) ?? '',
-    type, price: optNum(item.price), qty: optNum(item.qty), deltaOwn: optStr(item.deltaOwn), value: optNum(item.value),
-    lib: lib(item.lib), insider: optStr(item.insider) ?? '', title: optStr(item.title) ?? '', formUrl: optStr(item.formUrl),
+    type, typeText: optStr(item.typeText), price: optNum(item.price), qty: optNum(item.qty), deltaOwn: optStr(item.deltaOwn), value: optNum(item.value),
+    lib: lib(item.lib), insider: optStr(item.insider) ?? '', title: optStr(item.title) ?? '', formUrl: secureFormUrl(optStr(item.formUrl)),
     cluster: item.cluster === true,
   }
 }
@@ -141,6 +169,7 @@ export function parseInsider(value: unknown): InsiderData {
     sections: {
       clusters: section(sections.clusters, item => ({
         filed: optStr(item.filed), tradeDate: str(item.tradeDate), ticker: str(item.ticker), company: optStr(item.company) ?? '',
+        issuerCik: typeof item.issuerCik === 'number' && Number.isSafeInteger(item.issuerCik) && item.issuerCik > 0 && item.issuerCik < 1e10 ? item.issuerCik : undefined,
         industry: optStr(item.industry) ?? '', insiders: optNum(item.insiders), price: optNum(item.price),
         deltaOwn: optStr(item.deltaOwn), value: optNum(item.value), lib: lib(item.lib),
       })),
@@ -164,7 +193,7 @@ export function parseRatings(value: unknown): RatingsData {
   return {
     source: sourceNote(data), sourceUrl: str(data.sourceUrl), fetchedAt: str(data.fetchedAt), asOf: optStr(data.asOf),
     windowDays: num(data.windowDays),
-    universe: { label: str(universe.label), count: num(universe.count), failed: optNum(universe.failed) ?? 0 },
+    universe: { label: str(universe.label), count: num(universe.count), failed: optNum(universe.failed) ?? 0, failedSymbols: list(universe.failedSymbols ?? []).map(str) },
     truncated: data.truncated === true,
     counts: { up: num(counts.up), down: num(counts.down), init: num(counts.init), targetUp: num(counts.targetUp), targetDown: num(counts.targetDown) },
     symbols,
@@ -232,10 +261,13 @@ export function useDailySnapshot<T>(file: string, parse: (value: unknown) => T):
 const nyDateFormat = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' })
 export const nyToday = (now = new Date()): string => nyDateFormat.format(now)
 
-/** 观测日距纽约今天的自然日数；日期无效返回 null。 */
-export function lagDays(asOf: string | null, now = new Date()): number | null {
+export type ObservationZone = '纽约' | 'UTC'
+
+/** 以来源使用的日历比较观测日期。 */
+export function lagDays(asOf: string | null, now = new Date(), zone: ObservationZone = '纽约'): number | null {
   if (!asOf || !/^\d{4}-\d{2}-\d{2}$/.test(asOf)) return null
-  const diff = Date.parse(`${nyToday(now)}T00:00:00Z`) - Date.parse(`${asOf}T00:00:00Z`)
+  const today = zone === 'UTC' ? now.toISOString().slice(0, 10) : nyToday(now)
+  const diff = Date.parse(`${today}T00:00:00Z`) - Date.parse(`${asOf}T00:00:00Z`)
   return Number.isFinite(diff) ? Math.round(diff / 86_400_000) : null
 }
 
@@ -243,8 +275,8 @@ export function lagDays(asOf: string | null, now = new Date()): number | null {
  * 每日快照是否可能已停更：观测日距今超过 maxDays 个自然日（默认 4 天，覆盖周末加一个假日）。
  * 没有观测日也当作停更。
  */
-export function isStale(asOf: string | null, now = new Date(), maxDays = 4): boolean {
-  const lag = lagDays(asOf, now)
+export function isStale(asOf: string | null, now = new Date(), maxDays = 4, zone: ObservationZone = '纽约'): boolean {
+  const lag = lagDays(asOf, now, zone)
   return lag === null || lag > maxDays
 }
 
@@ -275,7 +307,7 @@ export function insiderTitleZh(title: string): string {
 }
 
 // ───────── 评级变动筛选 ─────────
-export type RatingFilter = 'rating' | 'init' | 'target' | 'all'
+export type RatingFilter = 'rating' | 'init' | 'target' | 'opposite' | 'all'
 export const RATING_ACTION_LABEL: Record<RatingAction, string> = { up: '上调', down: '下调', init: '首次覆盖', main: '维持', reit: '重申', other: '其他' }
 
 /** 目标价变化百分比；没有前值或前值为 0 时 null */
@@ -284,13 +316,17 @@ export function targetChangePct(row: Pick<RatingRow, 'priorTarget' | 'target'>):
   return (row.target / row.priorTarget - 1) * 100
 }
 
-/** rating = 评级上调 / 下调；init = 首次覆盖；target = 目标价有前值且变化；all = 全部。query 匹配代码、公司名、机构。 */
+/** rating = 评级上调 / 下调；init = 首次覆盖；target = 目标价有前值且变化；opposite = 评级与目标价反向；all = 全部。query 匹配代码、公司名、机构。 */
 export function filterRatings(data: Pick<RatingsData, 'rows' | 'symbols'>, filter: RatingFilter, query = ''): RatingRow[] {
   const q = query.trim().toLowerCase()
   return data.rows.filter(row => {
     if (filter === 'rating' && row.action !== 'up' && row.action !== 'down') return false
     if (filter === 'init' && row.action !== 'init') return false
     if (filter === 'target' && !targetChangePct(row)) return false
+    if (filter === 'opposite') {
+      const delta = targetChangePct(row)
+      if (delta === null || !((row.action === 'up' && delta < 0) || (row.action === 'down' && delta > 0))) return false
+    }
     if (!q) return true
     return row.symbol.toLowerCase().includes(q) || row.firm.toLowerCase().includes(q) || (data.symbols[row.symbol]?.n ?? '').toLowerCase().includes(q)
   })

@@ -51,4 +51,22 @@ describe('loadDailyAnalysis', () => {
     expect(result.snapshots).toHaveLength(2)
     expect(urls(fetchMock).some(url => url.endsWith('data/daily-analysis-latest.json'))).toBe(false)
   })
+
+  it('实时 previous 快照不能覆盖同日已收盘归档（含 undated 资金流）', async () => {
+    const closed = dailySnapshot('2026-12-17')
+    closed.session = 'closed'
+    closed.fetchedAt = '2026-12-17T07:15:00.000Z'
+    closed.flows = { inflow: [{ name: '收盘资金流', amount: 1 }], outflow: [] }
+    const live = dailySnapshot('2026-12-17')
+    live.session = 'previous'
+    live.fetchedAt = '2026-12-18T01:00:00.000Z'
+    live.flows = { inflow: [{ name: '休市误采', amount: 99 }], outflow: [] }
+    stubFetch({
+      '/api/daily-analysis': () => json(live),
+      'data/daily-analysis.json': () => json({ schemaVersion: 1, snapshots: [closed] }),
+    })
+    const result = await loadDailyAnalysis(new AbortController().signal)
+    expect(result.snapshots[0].session).toBe('closed')
+    expect(result.snapshots[0].flows.inflow[0]?.name).toBe('收盘资金流')
+  })
 })

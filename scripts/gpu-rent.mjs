@@ -6,7 +6,7 @@ import { join } from 'node:path'
 import { readDatasetPayload } from './lib/dataset-envelope.mjs'
 import { writeDatasetFile } from './lib/dataset-specs.mjs'
 import {
-  appendHistory, loadAwsHistoryRows, loadBackfill, loadIndexSeries, mergeLatest, shouldSkip,
+  appendHistory, liveSeriesForHistory, loadAwsHistoryRows, loadBackfill, loadIndexSeries, mergeLatest, shouldSkip,
 } from './lib/gpu-rent/history.mjs'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
@@ -73,8 +73,9 @@ export function buildOutputs({ previousLatest, previousHistory, results, now = n
   const latest = mergeLatest({ previous: previousLatest, results, indexLatest, now })
   // 带全量日线的源（SemiAnalysis）把 historyRows 一并交上来，和 AWS 回补一样并进 history
   const sourceRows = results.flatMap(({ result }) => (result?.status === 'ok' && Array.isArray(result.historyRows) ? result.historyRows : []))
+  // latest.series 含失败/cadence 沿用的旧点，不能整包进 history，否则会冒充今天
   const history = appendHistory(previousHistory, {
-    liveSeries: latest.series,
+    liveSeries: liveSeriesForHistory(results),
     indexAllPoints: allPoints,
     awsRows: [...loadAwsHistoryRows(), ...sourceRows],
     backfill: loadBackfill(),

@@ -13,15 +13,9 @@ export const CN_CALENDAR_FALLBACK_URLS = {
   sh000300: 'https://query1.finance.yahoo.com/v8/finance/chart/000300.SS?range=2y&interval=1d',
   sz399001: 'https://query1.finance.yahoo.com/v8/finance/chart/399001.SZ?range=2y&interval=1d',
 }
-/** 雅虎日线 → 交易日（按北京时间取日期；只收有收盘价的工作日，升序去重） */
-export function parseYahooCnCalendar(body,symbol,today) {
-  const r=body?.chart?.result?.[0], ts=r?.timestamp, close=r?.indicators?.quote?.[0]?.close
-  const want={sh000300:'000300.SS',sz399001:'399001.SZ'}[symbol]
-  if(!want||r?.meta?.symbol!==want||!Array.isArray(ts)||!Array.isArray(close)||!ts.length)throw new Error('雅虎沪深参考指数身份/日历无效')
-  const dates=[...new Set(ts.map((t,i)=>close[i]==null?null:new Date(t*1000+8*3600e3).toISOString().slice(0,10)).filter(Boolean))].sort()
-  if(dates.some(d=>![1,2,3,4,5].includes(new Date(d).getUTCDay())))throw new Error('雅虎交易日历含周末')
-  return dates.filter(d=>d<=today)
-}
+// 雅虎 000300.SS 偶发只返回 1 根日 K（历史实质截断）；仅在该情形下降级用上证综指 000001.SS 作沪市日历，不用于抹平两份完整日历冲突
+export const CN_CALENDAR_YAHOO_SH_COMPOSITE_URL = 'https://query1.finance.yahoo.com/v8/finance/chart/000001.SS?range=2y&interval=1d'
+const YAHOO_CN_SYMBOL = { sh000300: '000300.SS', sz399001: '399001.SZ', sh000001: '000001.SS' }
 export const CN_TURNOVER_CACHE = fileURLToPath(new URL('../.cache/market-cycle-cn-turnover', import.meta.url))
 const dateOK = d => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d) && Number.isFinite(Date.parse(d)) && new Date(d).toISOString().slice(0,10) === d
 const add = (d,n) => new Date(Date.parse(d)+n*864e5).toISOString().slice(0,10)
@@ -30,6 +24,22 @@ export function cnTurnoverWindow(today) {
   if (!dateOK(today)) throw new Error('观察日无效')
   const weekStart=add(monday(today),-7),weekEnd=add(weekStart,6)
   return {weekStart,weekEnd,baselineStart:add(weekStart,-364),baselineEnd:add(weekStart,-1)}
+}
+/** 用北京时间提取有收盘价的交易日。无有效交易日、身份错配和周末数据均不可当成短历史。 */
+export function parseYahooCnCalendar(body,symbol,today) {
+  const r=body?.chart?.result?.[0], ts=r?.timestamp, close=r?.indicators?.quote?.[0]?.close
+  const want=YAHOO_CN_SYMBOL[symbol]
+  if(!want||r?.meta?.symbol!==want||!Array.isArray(ts)||!Array.isArray(close)||!ts.length||close.length!==ts.length)throw new Error('雅虎沪深参考指数身份/日历无效')
+  const dates=new Set()
+  for(const [i,t] of ts.entries()){
+    if(close[i]==null)continue
+    if(!Number.isFinite(t)||!Number.isFinite(close[i])||close[i]<=0)throw new Error('雅虎交易日历时间或收盘价无效')
+    const d=new Date(t*1000+8*3600e3).toISOString().slice(0,10)
+    if(![1,2,3,4,5].includes(new Date(d).getUTCDay()))throw new Error('雅虎交易日历含周末')
+    if(d<=today)dates.add(d)
+  }
+  if(!dates.size)throw new Error('雅虎沪深参考指数身份/日历无效')
+  return [...dates].sort()
 }
 export function parseCnTradingCalendar(body,symbol,today) {
   const data=body?.data?.[symbol]
@@ -67,10 +77,26 @@ export async function collectCnTurnover(ctx,opts={}) {
   try {
     const calendars=[]
     const calendarSources=[]
+    const takeCalendarRequest=()=>{if(requests>=maxRequests)throw new Error('日历请求预算耗尽');requests++}
     for(const [symbol,url] of Object.entries(CN_CALENDAR_URLS)){
-      requests++
+      takeCalendarRequest()
       try{calendars.push(parseCnTradingCalendar(await ctx.get(url),symbol,today));calendarSources.push(url)}
-      catch(e){requests++;calendars.push(parseYahooCnCalendar(await ctx.get(CN_CALENDAR_FALLBACK_URLS[symbol]),symbol,today));calendarSources.push(CN_CALENDAR_FALLBACK_URLS[symbol]);ctx.issue?.(`cn-turnover: ${symbol} 腾讯日历不可用（${e instanceof Error?e.message:e}），改用雅虎日线核验交易日`)}
+      catch(e){
+        const why=e instanceof Error?e.message:e
+        takeCalendarRequest()
+        const fallback=CN_CALENDAR_FALLBACK_URLS[symbol]
+        const days=parseYahooCnCalendar(await ctx.get(fallback),symbol,today)
+        if(symbol==='sh000300'&&days[0]>cnTurnoverWindow(today).baselineStart){
+          takeCalendarRequest()
+          calendars.push(parseYahooCnCalendar(await ctx.get(CN_CALENDAR_YAHOO_SH_COMPOSITE_URL),'sh000001',today))
+          calendarSources.push(`${CN_CALENDAR_YAHOO_SH_COMPOSITE_URL}（降级：雅虎000300.SS历史截断→000001.SS沪市日历）`)
+          ctx.issue?.(`cn-turnover: sh000300 腾讯日历不可用（${why}）且雅虎000300.SS历史明显截断，降级用000001.SS作沪市交易日历`)
+        }else{
+          calendars.push(days)
+          calendarSources.push(fallback)
+          ctx.issue?.(`cn-turnover: ${symbol} 腾讯日历不可用（${why}），改用雅虎日线核验交易日`)
+        }
+      }
     }
     const w=cnTurnoverWindow(today),calendar=calendars[0]
     const inWindow=ds=>ds.filter(d=>d>=w.baselineStart&&d<=w.weekEnd)

@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { ExternalLink } from 'lucide-react'
 import { EmptyState, Segmented } from '../../components/ui'
-import { formatUsdAmount, insiderTitleZh, parseInsider, useDailySnapshot, type InsiderCluster, type InsiderData, type InsiderTrade } from './daily'
+import { amountSortValue, formatUsdAmount, insiderTitleZh, insiderTradeLabel, parseInsider, useDailySnapshot, type InsiderCluster, type InsiderData, type InsiderTrade } from './daily'
 import { Loading, RefreshButton } from './DataChrome'
 import { PartialNotice, SnapshotError, SnapshotMeta, SourceFooter, StaleNotice, SymbolLink } from './DailyChrome'
 import { DataTable, matchSymbol, type Col } from './DataTable'
@@ -49,7 +49,13 @@ const CLUSTER_COLS: Col<InsiderCluster>[] = [
   dateCol<InsiderCluster>(),
   { id: 'insiders', head: '买入人数', num: true, hint: '这次合并统计里有几名内部人买入。', sortValue: row => row.insiders, render: row => `${row.insiders ?? '—'} 人` },
   { id: 'price', head: '均价', num: true, hint: '这些买入的平均成交价。', sortValue: row => row.price, render: row => (row.price === null ? '—' : formatPrice(row.price)) },
-  { id: 'value', head: '合计金额', num: true, hint: HINTS.value, sortValue: row => row.value, render: row => formatUsdAmount(row.value), cellProps: () => ({ 'data-change': 'up' }) },
+  { id: 'value', head: '合计金额', num: true, hint: '多名内部人的买入金额合计，单位美元。可到 SEC 按公司核对各份申报。', sortValue: row => amountSortValue(row.value),
+    render: row => <>{formatUsdAmount(row.value)}{row.issuerCik && <small>
+      <a href={`https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${row.issuerCik}&type=4&owner=include&count=40`}
+        aria-label={`${row.ticker} 在 SEC 的 Form 4 申报列表`} target="_blank" rel="noreferrer">申报列表<ExternalLink size={11} aria-hidden="true" /></a>
+    </small>}</>,
+    cellProps: () => ({ 'data-change': 'up' }),
+  },
   { id: 'delta', head: '持股变化', num: true, hint: HINTS.delta, sortValue: row => deltaValue(row.deltaOwn), render: row => deltaText(row.deltaOwn) },
 ]
 
@@ -61,21 +67,25 @@ const TRADE_COLS: Col<InsiderTrade>[] = [
     render: row => <>{row.insider}<small title={row.title}>{insiderTitleZh(row.title)}</small></>,
   },
   {
-    id: 'type', head: '方向', sortValue: row => row.type, render: row => (row.type === 'buy' ? '买入' : row.type === 'sell' ? '卖出' : '其他'),
+    id: 'type', head: '方向', hint: 'P 和 S 分别表示买入和卖出，均可包含私下交易。Sale+OE 表示这份申报还涉及期权行权。',
+    sortValue: row => insiderTradeLabel(row), render: row => insiderTradeLabel(row),
     cellProps: row => ({ 'data-change': row.type === 'buy' ? 'up' : row.type === 'sell' ? 'down' : 'flat' }),
   },
   { id: 'price', head: '价格', num: true, sortValue: row => row.price, render: row => (row.price === null ? '—' : formatPrice(row.price)) },
   {
-    id: 'value', head: '金额', num: true, hint: `${HINTS.value}小字「Form 4」可打开 SEC 原始申报。`, sortValue: row => row.value,
+    id: 'value', head: '金额', num: true, hint: `${HINTS.value}小字「Form 4」可打开 SEC 原始申报。`, sortValue: row => amountSortValue(row.value),
     render: row => <>{formatUsdAmount(row.value)}{row.formUrl && <small><a href={row.formUrl} target="_blank" rel="noreferrer">Form 4<ExternalLink size={11} aria-hidden="true" /></a></small>}</>,
   },
   { id: 'delta', head: '持股变化', num: true, hint: HINTS.delta, sortValue: row => deltaValue(row.deltaOwn), render: row => deltaText(row.deltaOwn) },
 ]
 
 function modeHint(data: InsiderData, mode: InsiderMode): string {
-  if (mode === 'clusters') return `同一公司在短期内有多名内部人公开市场买入，已按公司合并；买入行里另标「聚集」= ${data.clusterWindowDays} 天内有 2 名以上内部人买入。`
+  if (mode === 'clusters') return `按公司汇总多人买入。「申报列表」列出该公司近期的 Form 4，可能包含卖出、授予等其他交易。大额买入表中的「聚集」表示 ${data.clusterWindowDays} 天内有 2 名以上内部人买入。`
   const screen = data.screens[mode]
-  return `近 ${screen.filedWithinDays} 天申报、单笔金额至少 ${formatUsdAmount(screen.minValueK * 1000)} 的公开市场${mode === 'buys' ? '买入' : '卖出'}（不含期权行权、赠与等），按申报时间从新到旧。`
+  if (mode === 'buys') {
+    return `近 ${screen.filedWithinDays} 天申报、单笔金额至少 ${formatUsdAmount(screen.minValueK * 1000)} 的买入（P - Purchase，不含期权行权、赠与等），按申报时间从新到旧。`
+  }
+  return `近 ${screen.filedWithinDays} 天申报、单笔金额至少 ${formatUsdAmount(screen.minValueK * 1000)} 的卖出申报（含「S - Sale」与「S - Sale+OE」，后者涉及期权行权），按申报时间从新到旧。`
 }
 
 export default function InsiderPanel(): JSX.Element {
@@ -83,18 +93,19 @@ export default function InsiderPanel(): JSX.Element {
   const { state, retry } = useDailySnapshot('us-insider-trades.json', parseInsider)
   return <section className="usdc-panel" aria-labelledby="usdc-insider-title">
     <div className="usdc-panel__head">
-      <div><h2 id="usdc-insider-title">公司内部交易（全市场）</h2><p>董事、高管和大股东在公开市场买卖自家股票的申报记录。</p></div>
+      <div><h2 id="usdc-insider-title">公司内部交易（全市场）</h2><p>董事、高管和大股东买卖自家公司证券的申报记录。</p></div>
       <RefreshButton onClick={retry} loading={state.status === 'loading'} />
     </div>
     <Segmented label="内部交易类型" items={MODES} value={mode} onChange={setMode} />
     <PanelGuide
-      what="公司董事、高管和持股 10% 以上的大股东（统称「内部人」）买卖自家股票后，必须向美国证监会（SEC）递交 Form 4 申报。这里汇总近期金额较大的申报。"
-      how="先看「聚集买入」：同一家公司短期内有多名内部人一起掏钱买入；再看大额买入、卖出。点表头「金额」可找出最大的几笔。"
-      watch="申报后公开数据，有 2 个工作日左右延迟。内部人卖出常出于纳税、分散持仓或预设计划，信息量通常小于买入；多人同时买入更值得留意，但都不代表股价方向。"
+      what="这里汇总董事、高管及大股东向美国证券交易委员会（SEC）申报的交易。买入和卖出都可能在公开市场成交，也可能是私下交易。"
+      how="「聚集买入」按公司合并。切换到大额买入或卖出，点「金额」按成交金额大小排序，点 Form 4 查原件。"
+      watch="交易日和申报日可能不同。卖出可能与纳税、分散持仓或预设计划有关，仅凭交易方向无法判断动机。"
       terms={[
-        ['内部人', '公司董事、高管，以及持股 10% 以上的股东。'],
-        ['Form 4', '内部人交易后 2 个工作日内必须递交的申报表，写明日期、股数、价格。'],
-        ['公开市场买入', '像普通投资者一样在市场上用自己的钱买入，不含期权行权、股权激励和赠与。'],
+        ['内部人', '公司董事、高管，以及持股超过 10% 的股东。'],
+        ['Form 4', '记录交易日期、股数和价格等信息，通常在交易后两个工作日内申报。'],
+        ['买入和卖出', 'Form 4 中 P 表示买入，S 表示卖出。代码本身不能区分公开市场和私下交易。'],
+        ['卖出（含行权）', 'OpenInsider 将同时涉及卖出和期权行权的记录标为 Sale+OE。具体股数和时间请核对原件。'],
         ['聚集买入', '同一公司在 10 天内有 2 名以上内部人买入。'],
       ]}
     />
@@ -116,7 +127,7 @@ export default function InsiderPanel(): JSX.Element {
               caption="聚集买入：同一公司多名内部人近期买入，按申报时间从新到旧" defaultOrder="按申报时间从新到旧" rowClassName={() => 'usdc-insider-row--cluster'} />
             : <DataTable key={mode} rows={data.sections[mode].rows} cols={TRADE_COLS} rowKey={(row, index) => `${row.ticker}-${row.filed}-${row.insider}-${index}`} search={searchInsider}
               caption={`${SECTION_LABEL[mode]}：单笔申报，按申报时间从新到旧`} defaultOrder="按申报时间从新到旧" rowClassName={row => (row.cluster ? 'usdc-insider-row--cluster' : undefined)} />}
-        <SourceFooter>来源：<a href={data.sourceUrl} target="_blank" rel="noreferrer">OpenInsider<ExternalLink size={11} aria-hidden="true" /></a>（整理自 SEC Form 4 申报）。代码标「研究页」的可打开站内公司研究，其余跳到个股查询。</SourceFooter>
+        <SourceFooter>来源：<a href={data.sourceUrl} target="_blank" rel="noreferrer">OpenInsider<ExternalLink size={11} aria-hidden="true" /></a>（整理自 SEC Form 4 申报）。<a href="https://www.sec.gov/files/form4.pdf#page=11" target="_blank" rel="noreferrer">SEC 交易代码说明</a>。代码标「研究页」的可打开站内公司研究，其余跳到个股查询。</SourceFooter>
       </>
     })()}
   </section>

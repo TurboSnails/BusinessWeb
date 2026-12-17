@@ -75,7 +75,7 @@ export const ALLOWLIST = [
   { id: 'nationalTeam.etfHolders', observedDate: '2025-12-31', until: '2027-04-30', reason: '实名持有人榜单源最新仍为 2025-12-31；2026H1 原件只披露匿名结构（etf.json holderFreshnessNote）' },
   { id: 'envelope.national-team/etf', observedDate: '2025-12-31', until: '2027-04-30', reason: '同上：etf.json 外壳数据日即实名持有人报告期，源最新仍为 2025-12-31' },
   // 2026-12-06 巡检登记
-  { id: 'tabs.kpl-tabs.kpl-funds', observedDate: '2026-11-27', until: '2026-12-31', reason: '主力资金四个排行的源（东财 push2）境外 502，2026-12-04 起有意降级（91e2581f1）：资金历史照常更新到 data-raw/kpl-funds/history-only，页面保留 11-27 完整排行并注明' },
+  { id: 'tabs.kpl-tabs.kpl-funds', observedDate: '2026-11-27', until: '2026-12-31', reason: '主力资金四个排行的源（东财 push2）境外 502，2026-12-04 起有意降级（91e2581f1）：资金历史单独发布到 kpl-funds-history.json，页面保留 11-27 的存档排行' },
   { id: 'envelope.kpl-funds', observedDate: '2026-11-27', until: '2026-12-31', reason: '同上：kpl-funds.json 外壳数据日即页面保留的 11-27 排行快照' },
   { id: 'macro.hk.hkd', observedDate: '2026-11-23', until: '2026-12-15', reason: 'FRED DEXHKUS（美联储 H.10）源本身最新观测即 2026-11-23（2026-12-06 核对 fredgraph.csv），不是抓取失败' },
   // L-139 首个排序日 2026-12-31；在此之前空壳 asOf 停在建档日，不算采集停更

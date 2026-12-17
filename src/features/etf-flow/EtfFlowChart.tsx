@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { clampWindow, extent, pointerToIndex } from './chart-geometry'
-import { fmtYi, type FlowPoint } from './model'
+import { fmtYi, windowFlowSum, type FlowPoint } from './model'
 import { useElementWidth } from '../../hooks/useElementWidth'
 import './etf-flow.css'
 
@@ -37,6 +37,7 @@ export function EtfFlowChart({ series, scope }: { series: FlowPoint[]; scope: 'a
   const [s, e] = clampWindow(win[0], win[1], n)
   const view = series.slice(s, e + 1)
   const m = view.length
+  const winSum = windowFlowSum(view, key)
 
   const magnitude = (rows: FlowPoint[]) => rows.reduce((max, row) => Math.max(max, Math.abs(row[key] ?? 0)), 1)
   const maxAbs = magnitude(view)
@@ -118,11 +119,16 @@ export function EtfFlowChart({ series, scope }: { series: FlowPoint[]; scope: 'a
           </button>
         })}
       </div>}
-      <div className="etf-flow__legend" aria-hidden>
+      <div className="etf-flow__legend">
         <span className="etf-flow__lg"><i className="etf-flow__lg-bar is-in" />净流入</span>
         <span className="etf-flow__lg"><i className="etf-flow__lg-bar is-out" />净流出</span>
         <span className="etf-flow__lg"><i className="etf-flow__lg-line" />上证指数</span>
         <span className="etf-flow__lg">{label} · 左轴 亿元 / 右轴 点</span>
+        <span className="etf-flow__lg etf-flow__lg--sum" data-testid="etf-flow-window-sum">
+          所选区间累计 {winSum.cum == null ? '暂无数据' : `${fmtYi(winSum.cum)} 亿元`}
+          {winSum.days > 0 ? ` · 有效 ${winSum.covered}/${winSum.days} 日` : ''}
+          {view[0] && view[m - 1] ? ` · ${view[0].date} 至 ${view[m - 1].date}` : ''}
+        </span>
       </div>
       <div className="etf-flow__plot">
         <svg ref={mainRef} className="etf-flow__chart" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${label} ETF 净流入与上证指数`}
@@ -161,7 +167,7 @@ export function EtfFlowChart({ series, scope }: { series: FlowPoint[]; scope: 'a
         {hp && (
           <div className="etf-flow__tip" style={tipStyle}>
             <div className="etf-flow__tip-date">{hp.date}</div>
-            <div className="etf-flow__tip-row"><span className="etf-flow__tip-k">{label}</span><span>{hp[key] == null ? '暂无数据' : `${fmtYi(hp[key])} 亿`}</span></div>
+            <div className="etf-flow__tip-row"><span className="etf-flow__tip-k">{label}</span><span>{hp[key] == null ? '暂无数据' : `${fmtYi(hp[key])} 亿元`}</span></div>
             <div className="etf-flow__tip-row"><span className="etf-flow__tip-k">上证</span><span>{hp.index?.toFixed(2) ?? '暂无数据'}</span></div>
           </div>
         )}

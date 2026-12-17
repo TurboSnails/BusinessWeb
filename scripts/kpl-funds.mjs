@@ -6,7 +6,7 @@ import { buildHistorySnapshot, collectionWindow, historyUrl } from './kpl-funds-
 import { writeDatasetFile } from './lib/dataset-specs.mjs'
 
 const RAW = 'data-raw/kpl-funds'
-// 现有页面要求四个排行都齐备。先保留它可读的历史版本，将新口径快照存档。
+// 资金历史独立发布，旧的四张排行只在取得同日完整数据后更新。
 const HISTORY_ONLY = resolve(RAW, 'history-only', 'kpl-funds.json')
 const window = collectionWindow()
 const force = process.env.FORCE === '1'
@@ -26,7 +26,8 @@ async function main() {
     fs.writeFileSync(`${RAW}/days/${data.asOf}.json`, JSON.stringify({ history, unavailable: data.unavailable, capturedAt: data.generatedAt }, null, 2) + '\n')
     fs.writeFileSync(`${RAW}/history.json`, JSON.stringify(data.history, null, 2) + '\n')
     writeDatasetFile(HISTORY_ONLY, data)
-    console.log(`资金历史已更新：${data.asOf}；主力资金排行暂不可用，保留页面可读的上一版`)
+    writeDatasetFile(resolve('public/data/kpl-funds-history.json'), data)
+    console.log(`资金历史已发布至 ${data.asOf}，保留上次完整排行`)
   } catch (e) {
     console.error(`资金采集失败，未更新历史：${e.message}`)
     process.exitCode = 1

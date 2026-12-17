@@ -7,6 +7,7 @@ import { EmptyState, Page } from '../components/ui'
 import { ETF_TECHNICAL_FILE, useEtfTechnicalState } from '../data/etfTechnical'
 import { INDUSTRY_GROUPS, TOTAL_ETF_COUNT } from '../data/industryEtf'
 import '../styles/etf-notes.css'
+import CrossBorderPremium from '../features/etf-list/CrossBorderPremium'
 import EtfListTable from '../features/etf-list/EtfListTable'
 import EtfListToolbar, { type SectionOption } from '../features/etf-list/EtfListToolbar'
 import EtfOverview, { EtfHowToRead } from '../features/etf-list/EtfOverview'
@@ -95,6 +96,7 @@ export default function IndustryEtf(): JSX.Element {
 
       <EtfOverview summary={summary} status={status} onRetry={retry} onPickGroup={pickGroup} />
       <EtfHowToRead />
+      <CrossBorderPremium />
 
       <InvestmentOutline label="基金清单目录" items={[
         { id: 'etf-filter', label: '筛选' },

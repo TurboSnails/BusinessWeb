@@ -50,10 +50,14 @@ export function checkKplFundsAvailability(report, root, now, failedScripts) {
     const snapshot = JSON.parse(readFileSync(path, 'utf8'))
     const today = new Date(now.getTime() + 8 * 3600_000).toISOString().slice(0, 10)
     if (snapshot.status !== 'complete' || snapshot.asOf < report.expected || snapshot.asOf > today || !snapshot.unavailable?.rankings) return
+    // 只在页面可读历史与采集档案、逐日原件三者一致时将旧榜单降为提示。
+    const published = JSON.parse(readFileSync(resolve(root, 'public/data/kpl-funds-history.json'), 'utf8'))
+    if (published.status !== 'complete' || published.asOf !== snapshot.asOf || !published.unavailable?.rankings ||
+        JSON.stringify(published.history) !== JSON.stringify(snapshot.history)) return
     const raw = JSON.parse(readFileSync(resolve(root, `data-raw/kpl-funds/days/${snapshot.asOf}.json`), 'utf8'))
     if (!raw.unavailable?.rankings || JSON.stringify(buildHistorySnapshot(raw.history, snapshot.asOf, raw.capturedAt).history) !== JSON.stringify(snapshot.history)) return
     item.status = 'warn'
-    item.detail = `资金历史已更新至 ${snapshot.asOf}；主力资金排行暂不可用，页面保留 ${item.observed} 的完整快照`
+    item.detail = `资金历史已更新至 ${snapshot.asOf}；主力资金排行暂不可用，页面单列 ${item.observed} 的存档排行`
     report.failed = report.items.some(it => FAIL_STATUSES.has(it.status))
   } catch { /* 缺新产物或校验失败时，保留原来的陈旧判定 */ }
 }

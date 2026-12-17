@@ -41,8 +41,8 @@ function StockDetail({ stock, meta }: { stock: StockRow; meta: NtMeta }): JSX.El
         <h4>完整十大流通股东</h4>
         {top10.error ? <p className="nt-muted">加载失败，请刷新重试。</p> : !list ? <p className="nt-muted">加载中…</p> : (
           <ol className="nt-top10">
-            {list.map(x => (
-              <li key={x.rank} className={x.group ? 'is-nt' : ''}>
+            {list.map((x, i) => (
+              <li key={`${x.rank}-${x.holder}-${i}`} value={x.rank} className={x.group ? 'is-nt' : ''}>
                 <span className="nt-wrap">{x.holder}</span>
                 <span className="num">{formatPct(x.ratio)}</span>
               </li>
@@ -143,7 +143,7 @@ export default function StocksView({ stocks, meta, filters, onFilters }: {
                     <td>{s.groups.map(g => <GroupTag key={g} id={g} />)}</td>
                     <td className="num">{formatYuan(s.mv)}</td>
                     <td className="num">{formatPct(s.ratio)}</td>
-                    <td className="num">{s.numPrev ? <Delta cur={s.num} prev={s.numPrev} label={`${formatShares(s.numPrev)} → ${formatShares(s.num)}`} /> : '—'}</td>
+                    <td className="num">{s.numPrev != null ? <Delta cur={s.num} prev={s.numPrev} label={`${formatShares(s.numPrev)} → ${formatShares(s.num)}`} /> : '—'}</td>
                   </tr>
                   {expanded && <tr className="nt-detailrow"><td colSpan={6}><StockDetail stock={s} meta={meta} /></td></tr>}
                 </React.Fragment>

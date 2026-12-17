@@ -11,9 +11,9 @@ import { parse as parseRunpod } from './lib/gpu-rent/sources/runpod.mjs'
 import { parse as parseShadeform } from './lib/gpu-rent/sources/shadeform.mjs'
 import { parse as parseNebius } from './lib/gpu-rent/sources/nebius.mjs'
 import {
-  appendHistory, loadBackfill, loadIndexSeries, mergeLatest, shouldSkip,
+  appendHistory, liveSeriesForHistory, loadBackfill, loadIndexSeries, mergeLatest, shouldSkip,
 } from './lib/gpu-rent/history.mjs'
-import { loadSources } from './gpu-rent.mjs'
+import { buildOutputs, loadSources } from './gpu-rent.mjs'
 
 const FIX = join(dirname(fileURLToPath(import.meta.url)), 'fixtures/gpu-rent')
 const readJson = (name) => JSON.parse(readFileSync(join(FIX, name), 'utf8'))
@@ -213,6 +213,86 @@ test('shouldSkip cadence；--all 强制', () => {
   assert.equal(shouldSkip(source, meta, { now: NOW, force: false }), true)
   assert.equal(shouldSkip(source, meta, { now: NOW, force: true }), false)
   assert.equal(shouldSkip(source, { fetchedAt: '2026-12-06T12:00:00.000Z' }, { now: NOW }), false)
+})
+
+test('liveSeriesForHistory：只收本轮 ok 非 skip；失败/跳过旧点不进 history', () => {
+  const oldTpu = {
+    id: 'gcp-tpu:TPU_v5e:-:on_demand:us-central1', source: 'gcp-tpu', model: 'TPU_v5e', variant: null,
+    kind: 'tpu', pricingModel: 'on_demand', region: 'us-central1', unit: 'chip_hour', label: 'tpu',
+    sourceUrl: 'u', value: 1.2, n: null, observedAt: '2026-12-14T14:02:51.315Z',
+  }
+  const freshVast = {
+    id: 'vast:H100:SXM:spot:-', source: 'vast', model: 'H100', variant: 'SXM', kind: 'market',
+    pricingModel: 'spot', region: null, unit: 'gpu_hour', label: 'v', sourceUrl: 'u',
+    value: 1.74, n: 6, observedAt: '2026-12-07T12:00:00.000Z',
+  }
+  const results = [
+    {
+      source: { id: 'gcp-tpu', label: 'TPU', kind: 'tpu', url: 'u', cadenceHours: 24 },
+      result: { status: 'error', fetchedAt: '2026-12-07T12:00:00.000Z', note: 'table missing', series: [] },
+      skipped: false,
+    },
+    {
+      source: { id: 'aws', label: 'AWS', kind: 'hyperscaler', url: 'u', cadenceHours: 24 },
+      result: {
+        status: 'ok', note: '距上次未满 24h', fetchedAt: '2026-12-06T12:00:00.000Z',
+        series: [{ ...oldTpu, id: 'aws:H100:SXM:on_demand:us-east-1', source: 'aws', observedAt: '2026-12-06T12:00:00.000Z' }],
+      },
+      skipped: true,
+    },
+    {
+      source: { id: 'vast', label: 'vast', kind: 'market', url: 'u', cadenceHours: 6 },
+      result: { status: 'ok', fetchedAt: '2026-12-07T12:00:00.000Z', series: [freshVast] },
+      skipped: false,
+    },
+  ]
+  assert.deepEqual(liveSeriesForHistory(results).map((s) => s.id), [freshVast.id])
+
+  const previous = {
+    sources: {
+      'gcp-tpu': { label: 'TPU', kind: 'tpu', url: 'u', status: 'ok', fetchedAt: '2026-12-14T14:02:51.315Z', sourceAsOf: null, note: null },
+      aws: { label: 'AWS', kind: 'hyperscaler', url: 'u', status: 'ok', fetchedAt: '2026-12-06T12:00:00.000Z', sourceAsOf: null, note: null },
+      vast: { label: 'vast', kind: 'market', url: 'u', status: 'ok', fetchedAt: '2026-12-06T12:00:00.000Z', sourceAsOf: null, note: null },
+    },
+    series: [
+      oldTpu,
+      { ...oldTpu, id: 'aws:H100:SXM:on_demand:us-east-1', source: 'aws', observedAt: '2026-12-06T12:00:00.000Z', value: 3.9 },
+      { ...freshVast, value: 1.5, observedAt: '2026-12-06T12:00:00.000Z' },
+    ],
+  }
+  const prevHist = {
+    schemaVersion: 1,
+    series: {},
+    rows: [
+      ['2026-12-14', oldTpu.id, 1.2, null],
+      ['2026-12-06', 'aws:H100:SXM:on_demand:us-east-1', 3.9, null],
+    ],
+  }
+  const { latest, history } = buildOutputs({
+    previousLatest: previous,
+    previousHistory: prevHist,
+    results,
+    now: NOW,
+  })
+  assert.equal(latest.sources['gcp-tpu'].status, 'stale')
+  assert.equal(latest.series.find((s) => s.id === oldTpu.id)?.value, 1.2)
+  assert.equal(history.rows.some((r) => r[0] === '2026-12-07' && r[1] === oldTpu.id), false)
+  assert.equal(history.rows.some((r) => r[0] === '2026-12-07' && r[1] === 'aws:H100:SXM:on_demand:us-east-1'), false)
+  assert.equal(history.rows.find((r) => r[0] === '2026-12-07' && r[1] === freshVast.id)?.[2], 1.74)
+  assert.equal(history.rows.find((r) => r[0] === '2026-12-14' && r[1] === oldTpu.id)?.[2], 1.2)
+})
+
+test('appendHistory：旧 observedAt 的 live 点不写成今天', () => {
+  const hist = appendHistory({ schemaVersion: 1, series: {}, rows: [] }, {
+    liveSeries: [{
+      id: 'gcp-tpu:TPU_v5e:-:on_demand:us-central1', source: 'gcp-tpu', model: 'TPU_v5e', variant: null,
+      kind: 'tpu', pricingModel: 'on_demand', region: 'us-central1', unit: 'chip_hour', label: 'tpu',
+      sourceUrl: 'u', value: 1.2, n: null, observedAt: '2026-12-14T14:02:51.315Z',
+    }],
+    now: NOW,
+  })
+  assert.equal(hist.rows.some((r) => r[0] === '2026-12-07'), false)
+  assert.equal(hist.rows.length, 0)
 })
 
 test('loadIndexSeries：读 industry.json 手工点', () => {

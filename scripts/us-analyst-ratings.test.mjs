@@ -53,11 +53,12 @@ test('buildSnapshot: asOf is the newest action date; symbols table only covers k
       { date: '2026-11-25', action: 'up', symbol: 'BBB', firm: 'f' },
       { date: '2026-11-27', action: 'down', symbol: 'AAA', firm: 'f' },
     ],
-    library, universe: 3, failed: 1, fetchedAt: '2026-11-27T22:00:00Z',
+    library, universe: 3, failed: 1, failedSymbols: ['ERIE'], fetchedAt: '2026-11-27T22:00:00Z',
   })
   assert.equal(snapshot.asOf, '2026-11-27')
   assert.deepEqual(snapshot.symbols, { AAA: { m: 'us', n: '甲公司' }, BBB: { m: 'adr', n: '' } })
   assert.equal(snapshot.universe.failed, 1)
+  assert.deepEqual(snapshot.universe.failedSymbols, ['ERIE'])
   assert.equal(snapshot.truncated, false)
   assert.equal(buildSnapshot({ rows: [], library, universe: 3, failed: 0, fetchedAt: 'x' }).asOf, null)
 })
@@ -74,4 +75,13 @@ test('覆盖很多只却 0 条评级视为异常，不覆盖原文件；小范�
   assert.equal(suspiciousEmpty(0, 582), true)
   assert.equal(suspiciousEmpty(3, 582), false)
   assert.equal(suspiciousEmpty(0, 10), false)
+})
+
+test('繁忙时段也能从明细复算全部评级和目标价计数', () => {
+  const rows = Array.from({ length: 837 }, (_, i) => ({
+    date: '2026-12-07', action: 'main', symbol: 'ABC', firm: String(i), priorTarget: 50, target: 52,
+  }))
+  const snapshot = buildSnapshot({ rows, library: new Map(), universe: 1, failed: 0, fetchedAt: '2026-12-17T11:00:00Z' })
+  assert.equal(snapshot.rows.length, rows.length)
+  assert.deepEqual(summarize(snapshot.rows), snapshot.counts)
 })

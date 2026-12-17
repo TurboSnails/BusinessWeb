@@ -105,6 +105,69 @@ export function parseClusterRows(html, library = new Map()) {
   })).filter(row => row.ticker && row.tradeDate)
 }
 
+// —— 聚集买入行 ↔ SEC 发行人 CIK（Form 4 可追溯）——
+// 只用官方 company_tickers_exchange.json；匹配必须同时满足代码与规范全名，禁止单靠 ticker。
+export const SEC_COMPANY_TICKERS_EXCHANGE_URL = 'https://www.sec.gov/files/company_tickers_exchange.json'
+const SEC_UA = process.env.SEC_USER_AGENT || 'BusinessWeb/1.0 (+https://github.com/TurboSnails/BusinessWeb)'
+
+/** NFKC + 大小写折叠 + 常见标点归一 + 空白折叠；全名相等才算同名。 */
+export function normalizeIssuerName(name) {
+  return String(name ?? '')
+    .normalize('NFKC')
+    .toLowerCase()
+    .replace(/[\u2010-\u2015\u2212]/g, '-')
+    .replace(/[\u2018\u2019\u2032]/g, "'")
+    .replace(/[\u201C\u201D\u2033]/g, '"')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+/** 正整数 CIK，否则 null（拒绝 0 / 负 / 小数 / 非数字）。 */
+export function positiveIssuerCik(value) {
+  if (typeof value !== 'number' && !(typeof value === 'string' && /^\d{1,10}$/.test(value))) return null
+  const n = Number(value)
+  return Number.isSafeInteger(n) && n > 0 && n < 1e10 ? n : null
+}
+
+/** 代码和全名共同定位，冲突不连。只有本次没取到 SEC 表时才沿用上次相同主体的编码。 */
+export function attachIssuerCiks(rows, secDoc, previousRows = []) {
+  const keyOf = (ticker, name) => normalizeTicker(ticker) + '\0' + normalizeIssuerName(name)
+  const matches = new Map()
+  function add(ticker, name, value) {
+    const cik = positiveIssuerCik(value)
+    if (!cik || !normalizeTicker(ticker) || !normalizeIssuerName(name)) return
+    const key = keyOf(ticker, name)
+    if (!matches.has(key)) matches.set(key, new Set())
+    matches.get(key).add(cik)
+  }
+  if (secDoc == null) {
+    for (const row of previousRows) add(row.ticker, row.company, row.issuerCik)
+  } else if (Array.isArray(secDoc.fields) && Array.isArray(secDoc.data)) {
+    const { ticker, name, cik } = Object.fromEntries(secDoc.fields.map((field, i) => [field, i]))
+    for (const row of secDoc.data) {
+      if (Array.isArray(row)) add(row[ticker], row[name], row[cik])
+    }
+  }
+  return rows.map(row => {
+    const next = { ...row }
+    delete next.issuerCik
+    const ids = matches.get(keyOf(row.ticker, row.company))
+    if (ids?.size === 1) next.issuerCik = ids.values().next().value
+    return next
+  })
+}
+
+/** 抓一次 SEC 官方代码表；超时/不可达抛错，调用方应继续写交易、仅跳过/沿用 CIK。 */
+export async function fetchSecCompanyTickersExchange({ fetchImpl = globalThis.fetch, timeoutMs = 30_000 } = {}) {
+  const response = await fetchImpl(SEC_COMPANY_TICKERS_EXCHANGE_URL, {
+    headers: { 'User-Agent': SEC_UA, Accept: 'application/json' },
+    signal: AbortSignal.timeout(timeoutMs),
+    redirect: 'follow',
+  })
+  if (!response.ok) throw new Error(`HTTP ${response.status} ${SEC_COMPANY_TICKERS_EXCHANGE_URL}`)
+  return response.json()
+}
+
 /**
  * 标记聚集买入：同一代码在 windowDays 天内（按交易日期）有 ≥2 名不同内部人买入，
  * 或该代码出现在 OpenInsider 聚集买入页且交易日期相差不超过 windowDays。
@@ -178,8 +241,18 @@ async function main() {
       console.error(`${key}: 失败 ${error.message}`)
     }
   }
-  const { snapshot, errors } = buildSnapshot({ results, previous: readJson(out, null), fetchedAt: new Date().toISOString() })
+  const previous = readJson(out, null)
+  const { snapshot, errors } = buildSnapshot({ results, previous, fetchedAt: new Date().toISOString() })
   if (errors.length === 3) { console.error('三个页面都没取到，保留原文件'); process.exit(1) }
+  if (snapshot.sections.clusters.ok) {
+    const secDoc = await fetchSecCompanyTickersExchange().catch(error => {
+      console.warn(`SEC 代码表不可用，沿用相同主体的历史编码：${error.message}`)
+      return null
+    })
+    snapshot.sections.clusters.rows = attachIssuerCiks(
+      snapshot.sections.clusters.rows, secDoc, previous?.sections?.clusters?.rows,
+    )
+  }
   if (args.includes('--dry-run')) console.log(JSON.stringify(snapshot, null, 2).slice(0, 2000))
   // 加统一外壳（规则见 scripts/lib/dataset-specs/us.mjs）；除时间戳外没变不写
   else console.log(writeJsonIfChanged(out, envelopeFor('us-insider-trades.json', snapshot)) ? `已写入 ${out}（观测日 ${snapshot.asOf}）` : '内容未变')

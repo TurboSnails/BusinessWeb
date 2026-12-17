@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import {
-  filterRatings, formatUsdAmount, insiderTitleZh, isStale, lagDays, parseInsider, parseRatings, parseTrending, symbolLink, targetChangePct,
+  amountSortValue, filterRatings, formatUsdAmount, insiderTitleZh, insiderTradeLabel, isStale, lagDays, parseInsider, parseRatings, parseTrending, secureFormUrl, symbolLink, targetChangePct,
   type RatingsData,
 } from './daily'
 
@@ -15,6 +15,11 @@ describe('每日快照文件能被前端解析', () => {
     expect(data.sections.buys.rows.every(row => row.type === 'buy')).toBe(true)
     expect(data.sections.sells.rows.every(row => row.type === 'sell')).toBe(true)
     expect(data.sections.buys.rows.some(row => typeof row.cluster === 'boolean')).toBe(true)
+    // 快照里 Form 4 全是 http://www.sec.gov；解析后必须升成 https，避免 https 页面混内容
+    const forms = [...data.sections.buys.rows, ...data.sections.sells.rows].map(row => row.formUrl).filter(Boolean)
+    expect(forms.length).toBeGreaterThan(0)
+    expect(forms.every(url => url!.startsWith('https://www.sec.gov/'))).toBe(true)
+    expect(data.sections.sells.rows.some(row => (row.typeText ?? '').includes('Sale+OE'))).toBe(true)
   })
 
   it('评级变动：行按日期新到旧，公司名表覆盖站内代码', () => {
@@ -49,7 +54,11 @@ describe('过期判断', () => {
     expect(lagDays('bad', now)).toBeNull()
   })
   it('纽约午夜前后：UTC 已到次日但纽约仍是当天', () => {
-    expect(lagDays('2026-11-27', new Date('2026-11-28T03:00:00Z'))).toBe(0)
+    const late = new Date('2026-11-28T03:00:00Z')
+    expect(lagDays('2026-11-27', late)).toBe(0)
+    expect(lagDays('2026-11-27', late, 'UTC')).toBe(1)
+    expect(isStale('2026-11-23', late, 4, 'UTC')).toBe(true)
+    expect(isStale('2026-11-23', late)).toBe(false)
   })
 })
 
@@ -58,12 +67,27 @@ describe('链接、金额与职务', () => {
     expect(symbolLink('BRK.B', 'us')).toEqual({ to: '/research-notes/us/BRK.B', inLibrary: true })
     expect(symbolLink('TMS', null)).toEqual({ to: '/research-notes?tab=lookup&s=TMS', inLibrary: false })
   })
-  it('金额去掉正负号并用万 / 亿', () => {
+  it('金额去掉正负号并用万 / 亿；排序键也用绝对值', () => {
     expect(formatUsdAmount(-9_865_788)).toBe('$987 万')
     expect(formatUsdAmount(345_638)).toBe('$34.6 万')
     expect(formatUsdAmount(250_000_000)).toBe('$2.50 亿')
     expect(formatUsdAmount(5_000)).toBe('$5,000')
     expect(formatUsdAmount(null)).toBe('—')
+    expect(amountSortValue(-319_239_416)).toBe(319_239_416)
+    expect(amountSortValue(174_369)).toBe(174_369)
+    expect(amountSortValue(null)).toBeNull()
+  })
+  it('SEC Form 4 链接升成 https；非法协议丢掉', () => {
+    expect(secureFormUrl('http://www.sec.gov/Archives/edgar/data/1/2/form4.xml')).toBe('https://www.sec.gov/Archives/edgar/data/1/2/form4.xml')
+    expect(secureFormUrl('https://www.sec.gov/x.xml')).toBe('https://www.sec.gov/x.xml')
+    expect(secureFormUrl('javascript:alert(1)')).toBeNull()
+    expect(secureFormUrl(null)).toBeNull()
+  })
+  it('Sale+OE 标成含行权卖出，普通 Sale 仍是卖出', () => {
+    expect(insiderTradeLabel({ type: 'buy', typeText: 'P - Purchase' })).toBe('买入')
+    expect(insiderTradeLabel({ type: 'sell', typeText: 'S - Sale' })).toBe('卖出')
+    expect(insiderTradeLabel({ type: 'sell', typeText: 'S - Sale+OE' })).toBe('卖出（含行权）')
+    expect(insiderTradeLabel({ type: 'other', typeText: 'A - Award' })).toBe('A - Award')
   })
   it('职务缩写翻成中文，不认识的保留', () => {
     expect(insiderTitleZh('Dir, 10%')).toBe('董事、持股 10% 以上')

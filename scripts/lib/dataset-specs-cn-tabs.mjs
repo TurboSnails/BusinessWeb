@@ -102,6 +102,9 @@ const kpl = {
       'block.amount': 'CNY', 'block.items[].amount': 'CNY', 'block.items[].premium|freeRatio': '%', 'holders.*[].change|cum': '%',
     },
   }),
+  'kpl-funds-history.json': tab({
+    units: { 'history[].main|small|medium|large|superLarge': 'CNY' },
+  }),
   'kpl-funds.json': tab({
     indent: 2,
     units: { 'history[].main|small|medium|large|superLarge': 'CNY', 'stocks.*[].main|superLarge|large|amount': 'CNY', '*.mainRatio|pct': '%' },
@@ -333,8 +336,10 @@ const etfUptrendDetail = {
     }
   },
 }
+// etf-uptrend.yml 每周六重建历史，允许滞后一个交易周，节假日休市不计入。
 const etfUptrendRecon = tab({
-  asOf: p => p?.source_as_of, fallbackSources: UPTREND_SRC, currency: null, frequency: 'irregular',
+  asOf: p => p?.source_as_of, fallbackSources: UPTREND_SRC, currency: null,
+  frequency: 'weekly', calendar: 'cn', expectedLagDays: 5,
   units: { 'periods.*[][2]': '%（period_rise）', 'checks[].real|recon|both': '只' },
 })
 

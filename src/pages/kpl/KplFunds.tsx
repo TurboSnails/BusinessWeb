@@ -1,15 +1,28 @@
 // 开盘啦 · 资金：公开行情的盘后统计，不接入开盘啦接口。
+// 完整榜 kpl-funds.json（旧排行归档）与曲线 kpl-funds-history.json 分源并行；任一失败仍展示另一侧。
 import React, { useEffect, useState } from 'react'
 import { Card, EmptyState, LoadError, Page, Segmented, TableWrap } from '../../components/ui'
 import { PageTitle } from '../../components/ui/PageTabs'
 import KplTabs, { KPL_DISCLAIMER } from '../../features/market-mood/KplTabs'
 import MoodChart from '../../features/market-mood/MoodChart'
-import { asKplFunds, money, percent, tone, type FlowRow, type KplFundsData } from '../../features/kpl-funds/model'
+import {
+  asKplFunds,
+  asKplFundsHistory,
+  money,
+  percent,
+  resolveFundsView,
+  tone,
+  type FlowRow,
+  type FundsResolved,
+} from '../../features/kpl-funds/model'
 import { loadDataJson } from '../../utils/dataJson'
 import '../../styles/market-mood.css'
 import '../../styles/kpl-funds.css'
 
 const ranges = [{ id: '20', label: '20 日' }, { id: '60', label: '60 日' }, { id: 'all', label: '全部' }]
+
+type SideError = { kind: 'full' | 'history'; message: string }
+
 function RankingTable({ rows, title, industry = false }: { rows: FlowRow[]; title: string; industry?: boolean }): JSX.Element {
   return <Card title={title} as="section" className="mm-card">
     <TableWrap label={title} stickyFirst>
@@ -29,55 +42,84 @@ function RankingTable({ rows, title, industry = false }: { rows: FlowRow[]; titl
     </TableWrap>
   </Card>
 }
+
+function loadSide<T>(name: string, parse: (body: unknown) => T | null, signal: AbortSignal, fresh: boolean): Promise<{ ok: true; data: T } | { ok: false; message: string }> {
+  return loadDataJson<unknown>(name, { signal, fresh })
+    .then((body: unknown) => {
+      const parsed = parse(body)
+      return parsed ? { ok: true as const, data: parsed } : { ok: false as const, message: `${name} 格式不对` }
+    })
+    .catch((e: unknown) => ({ ok: false as const, message: e instanceof Error ? e.message : '网络错误' }))
+}
+
 export default function KplFunds(): JSX.Element {
-  const [data, setData] = useState<KplFundsData | null>(null)
+  const [view, setView] = useState<FundsResolved | null>(null)
+  const [sideErrors, setSideErrors] = useState<SideError[]>([])
   const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
   const [attempt, setAttempt] = useState(0)
   const [range, setRange] = useState('60')
-  const retry = () => { setLoading(true); setError(null); setData(null); setAttempt(n => n + 1) }
+  const retry = () => { setLoading(true); setView(null); setSideErrors([]); setAttempt(n => n + 1) }
   useEffect(() => {
     const controller = new AbortController()
-    loadDataJson<unknown>('kpl-funds.json', { signal: controller.signal, fresh: attempt > 0 })
-      .then((body: unknown) => {
-        if (controller.signal.aborted) return
-        const parsed = asKplFunds(body)
-        if (!parsed) { setError('数据文件格式不对'); setData(null); return }
-        setData(parsed)
-        setError(null)
-      })
-      .catch((e: unknown) => {
-        if (controller.signal.aborted) return
-        setData(null)
-        setError(e instanceof Error ? e.message : '网络错误')
-      })
-      .finally(() => { if (!controller.signal.aborted) setLoading(false) })
+    const fresh = attempt > 0
+    void Promise.all([
+      loadSide('kpl-funds.json', asKplFunds, controller.signal, fresh),
+      loadSide('kpl-funds-history.json', asKplFundsHistory, controller.signal, fresh),
+    ]).then(([fullRes, histRes]) => {
+      if (controller.signal.aborted) return
+      const full = fullRes.ok ? fullRes.data : null
+      const hist = histRes.ok ? histRes.data : null
+      const errors: SideError[] = []
+      if (!fullRes.ok) errors.push({ kind: 'full', message: fullRes.message })
+      if (!histRes.ok) errors.push({ kind: 'history', message: histRes.message })
+      setSideErrors(errors)
+      setView(resolveFundsView(full, hist))
+    }).finally(() => { if (!controller.signal.aborted) setLoading(false) })
     return () => controller.abort()
   }, [attempt])
-  const latest = data?.history.at(-1)
-  const history = data ? range === 'all' ? data.history : data.history.slice(-Number(range)) : []
+
+  const bothFailed = !loading && !view
+  const latest = view?.history.at(-1)
+  const history = view ? range === 'all' ? view.history : view.history.slice(-Number(range)) : []
+  const rankings = view?.rankings
+
   return (
     <Page className="mm-page kf-page">
       <PageTitle>开盘啦 · 资金</PageTitle>
       <KplTabs />
       <p className="mm-disclaimer">{KPL_DISCLAIMER}</p>
       <p className="mm-method">仅展示盘后主力资金。主力资金是数据供应商按成交单规模划分的估算，不代表可识别的机构账户资金；主力净额为大单与超大单净额之和。异动、对倒、压单、托单需要盘中逐笔或委托簿数据，本页暂不提供。</p>
-      {loading ? <p role="status">正在读取盘后资金…</p> : error ? (
-        <LoadError reason="盘后资金这份读数现在拿不到。" detail={error} onRetry={retry} />
-      ) : !data || !latest ? <EmptyState title="暂无盘后资金数据">收盘后完整采集成功再更新；数据文件缺失、不可用或格式异常时不展示排行。</EmptyState> : <>
-        <p className="mm-method">数据日期：{data.asOf}（盘后） · 采集时间：{new Date(data.generatedAt).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false })}（北京）。无日期排行仅在交易日 15:10 后采集，行情可能延迟；此处不是实时资金。</p>
+      {loading ? <p role="status">正在读取盘后资金…</p> : bothFailed ? (
+        <LoadError reason="盘后资金这份读数现在拿不到。" detail={sideErrors.map(e => e.message).join('；') || '双源均失败'} onRetry={retry} />
+      ) : !view || !latest ? <EmptyState title="暂无盘后资金数据">收盘后完整采集成功再更新；数据文件缺失、不可用或格式异常时不展示排行。</EmptyState> : <>
+        <p className="mm-method kf-dates" role="status">
+          <span>曲线 / 当日摘要：{view.historyAsOf}{view.historyFrom === 'full' && '（沿用存档）'}</span>
+          <span>采集：{new Date(view.historyGeneratedAt).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false })}（北京）</span>
+          {rankings ? <span>个股与行业排行：{rankings.asOf}（盘后存档）</span> : <span>个股与行业排行暂不可用</span>}
+        </p>
+        {sideErrors.length > 0 && (
+          <p className="mm-method kf-partial" role="status">
+            {sideErrors.map(e => e.kind === 'full' ? `暂时无法读取排行，仍可查看沪深资金走势。` : `暂时无法读取最新资金走势，以下为存档数据。`).join(' ')}
+            {' '}<button type="button" className="tool-btn" onClick={retry}>重试</button>
+          </p>
+        )}
         <Card title="全市场主力资金净流入" as="section" className="mm-card" description="东方财富沪深汇总（上证与深证），不含北交所；金额单位：亿元。">
           <dl className="kf-summary">{([['主力净额', latest.main], ['超大单净额', latest.superLarge], ['大单净额', latest.large], ['中单净额', latest.medium], ['小单净额', latest.small]] as const).map(([label, value]) => <div key={label}><dt>{label}</dt><dd className={tone(value)}>{money(value)}</dd></div>)}</dl>
           <Segmented items={ranges} value={range} onChange={setRange} label="历史范围" />
           <MoodChart label="沪深主力资金净流入历史走势" points={history.map(d => ({ date: d.date, value: d.main === null ? null : d.main / 1e8 }))} format={v => `${v.toFixed(2)} 亿`} refs={[{ value: 0, label: '零净流入' }]} />
-          <p className="mm-method">每天净额，非累计值；缺失日期不补零。正值为净流入，负值为净流出。</p>
+          <p className="mm-method">曲线显示每日净额，缺失日期留空。正值为净流入，负值为净流出。</p>
         </Card>
-        <p className="mm-method">个股榜覆盖沪深京 A 股；行业榜为供应商行业分类。净占比为主力净额占成交额的百分比；超大单、大单列均为净额。两端排行按主力净额排序，不代表全市场加总。</p>
-        <RankingTable title="个股主力净流入 Top 30" rows={data.stocks.inflow} />
-        <RankingTable title="个股主力净流出 Top 30" rows={data.stocks.outflow} />
-        <RankingTable title="行业板块净流入 Top 15" rows={data.industries.inflow} industry />
-        <RankingTable title="行业板块净流出 Top 15" rows={data.industries.outflow} industry />
-        <p className="mm-method">公开来源：{data.sources.map(s => <React.Fragment key={s.url}><a href={s.url} target="_blank" rel="noreferrer">{s.label}</a>{' '}</React.Fragment>)}</p>
+        {rankings ? <>
+          {view.rankingsNote && <p className="mm-method kf-archive" role="note">{view.rankingsNote}</p>}
+          <p className="mm-method">个股榜覆盖沪深京 A 股；行业榜为供应商行业分类。净占比为主力净额占成交额的百分比；超大单、大单列均为净额。两端排行按主力净额排序，不代表全市场加总。</p>
+          <RankingTable title={`个股主力净流入 Top 30 · 归档 ${rankings.asOf}`} rows={rankings.stocks.inflow} />
+          <RankingTable title={`个股主力净流出 Top 30 · 归档 ${rankings.asOf}`} rows={rankings.stocks.outflow} />
+          <RankingTable title={`行业板块净流入 Top 15 · 归档 ${rankings.asOf}`} rows={rankings.industries.inflow} industry />
+          <RankingTable title={`行业板块净流出 Top 15 · 归档 ${rankings.asOf}`} rows={rankings.industries.outflow} industry />
+        </> : (
+          <EmptyState title="个股 / 行业排行暂不可用">{view.rankingsNote || '完整榜文件缺失或格式异常时不展示排行。'}</EmptyState>
+        )}
+        <p className="mm-method">公开来源：{view.sources.map(s => <React.Fragment key={s.url}><a href={s.url} target="_blank" rel="noreferrer">{s.label}</a>{' '}</React.Fragment>)}</p>
       </>}
     </Page>
   )

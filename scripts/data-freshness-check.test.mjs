@@ -751,6 +751,24 @@ test('index-history body.warnings（含 keepRewrittenRefOwn）立刻出 warn，�
   })
 })
 
+test('ETF 主升浪历史按周重建，周五收盘后正常，漏更至下周一告警', async () => {
+  const file = 'etf-uptrend/reconstructed.json'
+  const payload = { source_as_of: '2026-12-11', periods: {}, checks: [], built_at: '2026-12-13T00:44:21+08:00' }
+  const wrapped = envelopeFor(file, payload)
+  assert.equal(wrapped.asOf, payload.source_as_of)
+  assert.equal(wrapped.frequency, 'weekly')
+  assert.equal(wrapped.calendar, 'cn')
+  assert.equal(wrapped.expectedLagDays, 5)
+
+  await withRepo({ ['public/data/' + file]: wrapped }, async root => {
+    const check = date => checkEnvelopes(root, new Date(date + 'T12:00:00Z')).find(i => i.id === 'envelope.etf-uptrend/reconstructed')
+    for (const [date, lag, status] of [['2026-12-17', 4, 'ok'], ['2026-12-18', 5, 'ok'], ['2026-12-21', 6, 'stale']]) {
+      const item = check(date)
+      assert.deepEqual([item.status, item.lag, item.unit], [status, lag, 'trading'], date)
+    }
+  })
+})
+
 test('envelope discovery: every enveloped file is judged by its own asOf / calendar / expectedLagDays', async () => {
   const meta = over => ({
     schemaVersion: 1, source: [{ id: 's', url: null, fetchedAt: null }], generatedAt: '2026-11-14T00:00:00Z',

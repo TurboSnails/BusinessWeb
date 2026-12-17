@@ -63,11 +63,13 @@ function runScript({ force = false, fail = false, midnight = false } = {}) {
   const result = spawnSync(process.execPath, ['--import', `data:text/javascript,${encodeURIComponent(preload)}`, path.resolve('scripts/kpl-funds.mjs')], { cwd: dir, env: { ...process.env, FORCE: force ? '1' : '0' }, encoding: 'utf8' })
   return { dir, output, result }
 }
-test('历史快照落盘并保留现有页面文件；历史失败或 FORCE 或午夜均不落盘', () => {
+test('历史单独发布并保留旧排行；历史失败或 FORCE 或午夜均不落盘', () => {
   for (const options of [{}, { fail: true }, { force: true }, { midnight: true }]) {
     const { dir, output, result } = runScript(options)
     try {
+      const published = path.join(dir, 'public/data/kpl-funds-history.json')
       if (Object.keys(options).length) {
+        assert.equal(fs.existsSync(published), false)
         assert.equal(fs.readFileSync(output, 'utf8'), '上一份数据', result.stderr)
         assert.equal(fs.existsSync(path.join(dir, 'data-raw')), false)
         assert.equal(result.status, options.fail ? 1 : 0)
@@ -76,6 +78,11 @@ test('历史快照落盘并保留现有页面文件；历史失败或 FORCE 或�
         assert.equal(fs.readFileSync(output, 'utf8'), '上一份数据')
         const historyOnly = path.join(dir, 'data-raw/kpl-funds/history-only/kpl-funds.json')
         const snapshot = JSON.parse(fs.readFileSync(historyOnly))
+        const live = JSON.parse(fs.readFileSync(published))
+        assert.deepEqual(live.history, snapshot.history)
+        assert.equal(live.asOf, date)
+        assert.equal(live.status, 'complete')
+        assert.deepEqual(live.source, snapshot.source)
         assert.equal(snapshot.asOf, date)
         assert.equal(snapshot.history.length, 2)
         assert.deepEqual(snapshot.stocks, { inflow: [], outflow: [] })
@@ -92,6 +99,13 @@ test('历史快照落盘并保留现有页面文件；历史失败或 FORCE 或�
         assert.equal(fresh.failed, false)
         assert.equal(fresh.items[0].status, 'warn')
         assert.match(fresh.items[0].detail, /2026-11-17/)
+        live.history.at(-1).main++
+        fs.writeFileSync(published, JSON.stringify(live))
+        const corrupted = structuredClone(report)
+        checkKplFundsAvailability(corrupted, dir, now, new Map())
+        assert.equal(corrupted.failed, true)
+        live.history.at(-1).main--
+        fs.writeFileSync(published, JSON.stringify(live))
         snapshot.history.at(-1).main++
         fs.writeFileSync(historyOnly, JSON.stringify(snapshot))
         checkKplFundsAvailability(report, dir, now, new Map())

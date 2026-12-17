@@ -75,4 +75,111 @@ test('腾讯日历不可用时的雅虎兜底：身份校验、北京时间取�
   const body = { chart: { result: [{ meta: { symbol: '000300.SS' }, timestamp: [t('2026-11-11'), t('2026-11-12'), t('2026-11-13'), t('2026-11-16')], indicators: { quote: [{ close: [1, null, 3, 4] }] } }] } }
   assert.deepEqual(parseYahooCnCalendar(body, 'sh000300', '2026-11-14'), ['2026-11-11', '2026-11-13'])
   assert.throws(() => parseYahooCnCalendar(body, 'sz399001', '2026-11-14'), /身份/)
+  for (const [date, close] of [['2026-11-15', 1], ['2026-11-16', 1], ['2026-11-12', null], ['2026-11-12', 'N/A']]) {
+    const invalid = { chart: { result: [{ meta: { symbol: '000300.SS' }, timestamp: [t(date)], indicators: { quote: [{ close: [close] }] } }] } }
+    assert.throws(() => parseYahooCnCalendar(invalid, 'sh000300', '2026-11-14'), /周末|无效/)
+  }
+  assert.deepEqual(parseYahooCnCalendar({ chart: { result: [{ meta: { symbol: '000001.SS' }, timestamp: [t('2026-11-11'), t('2026-11-13')], indicators: { quote: [{ close: [1, 2] }] } }] } }, 'sh000001', '2026-11-14'), ['2026-11-11', '2026-11-13'])
+})
+
+const yahooBody = (symbol, calendar) => ({
+  chart: { result: [{ meta: { symbol }, timestamp: calendar.map(d => Date.parse(`${d}T01:30:00Z`) / 1000), indicators: { quote: [{ close: calendar.map(() => 1) }] } }] },
+})
+
+test('腾讯失败且000300.SS明显截断时降级000001.SS作沪市日历，来源标注降级', async () => {
+  const { cnTurnoverUrls } = await import('./market-cycle-cn-funding.mjs')
+  const { writeFile, mkdir } = await import('node:fs/promises')
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'cn-turnover-'))
+  // 预填窗内两所缓存，避免日历降级多耗的请求把 500 上限挤掉最后几日成交额
+  for (const date of dates.filter(d => d >= '2025-10-13' && d <= '2026-10-18')) {
+    const urls = cnTurnoverUrls(date)
+    for (const exchange of ['sse', 'szse']) {
+      await mkdir(path.join(dir, exchange), { recursive: true })
+      await writeFile(path.join(dir, exchange, `${date}.json`), JSON.stringify({
+        url: urls[exchange], fetchedAt: '2026-10-19T10:00:00Z', body: exchange === 'sse' ? sse(date) : szse(date),
+      }))
+    }
+  }
+  const issues = []
+  const seen = []
+  const ctx = {
+    now: '2026-10-19T10:00:00Z',
+    issue: s => issues.push(s),
+    get: async url => {
+      seen.push(url)
+      if (url.includes('gtimg')) throw new Error('HTTP 501')
+      if (url.includes('000300.SS')) return yahooBody('000300.SS', ['2026-10-16'])
+      if (url.includes('000001.SS')) return yahooBody('000001.SS', dates)
+      if (url.includes('399001.SZ')) return yahooBody('399001.SZ', dates)
+      throw new Error(`unexpected fetch ${url}`)
+    },
+  }
+  const r = await collectCnTurnover(ctx, { cacheDir: dir })
+  assert.ok(r[0], issues.join(';'))
+  assert.equal(r[0].value, 2)
+  assert.ok(seen.some(u => u.includes('000001.SS')))
+  assert.ok(issues.some(s => s.includes('000300.SS历史明显截断') && s.includes('000001.SS')))
+  assert.match(r[0].description, /000001\.SS.*降级|降级.*000001\.SS/)
+})
+
+test('两份完整雅虎日历冲突时不得改走000001.SS抹平', async () => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'cn-turnover-'))
+  const issues = []
+  const seen = []
+  const shFull = dates.filter(d => d !== '2026-10-14')
+  const ctx = {
+    now: '2026-10-19T10:00:00Z',
+    issue: s => issues.push(s),
+    get: async url => {
+      seen.push(url)
+      if (url.includes('gtimg')) throw new Error('HTTP 501')
+      if (url.includes('000300.SS')) return yahooBody('000300.SS', shFull)
+      if (url.includes('000001.SS')) throw new Error('000001.SS should not be requested')
+      if (url.includes('399001.SZ')) return yahooBody('399001.SZ', dates)
+      throw new Error(`unexpected ${url}`)
+    },
+  }
+  assert.deepEqual(await collectCnTurnover(ctx, { cacheDir: dir }), [])
+  assert.ok(issues.some(s => s.includes('日历不一致')))
+  assert.ok(!seen.some(u => u.includes('000001.SS')))
+})
+
+test('空或身份不明的雅虎000300不得降级000001，且日历请求前检查预算', async () => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'cn-turnover-'))
+  const issues = []
+  const seen = []
+  const ctxInvalid = {
+    now: '2026-10-19T10:00:00Z',
+    issue: s => issues.push(s),
+    get: async url => {
+      seen.push(url)
+      if (url.includes('gtimg')) throw new Error('HTTP 501')
+      if (url.includes('000300.SS')) return { chart: { result: [{ meta: { symbol: '000300.SS' } }] } }
+      if (url.includes('000001.SS')) throw new Error('000001.SS should not be requested for invalid')
+      if (url.includes('399001.SZ')) return yahooBody('399001.SZ', dates)
+      throw new Error(`unexpected ${url}`)
+    },
+  }
+  assert.deepEqual(await collectCnTurnover(ctxInvalid, { cacheDir: dir }), [])
+  assert.ok(issues.some(s => /身份\/日历无效/.test(s) && !s.includes('历史明显截断')))
+  assert.ok(!seen.some(u => u.includes('000001.SS')))
+
+  const seenBudget = []
+  const issuesBudget = []
+  const ctxBudget = {
+    now: '2026-10-19T10:00:00Z',
+    issue: s => issuesBudget.push(s),
+    get: async url => {
+      seenBudget.push(url)
+      if (url.includes('gtimg')) throw new Error('HTTP 501')
+      if (url.includes('000300.SS')) return yahooBody('000300.SS', ['2026-10-16'])
+      if (url.includes('000001.SS')) throw new Error('000001.SS should not be requested when budget exhausted')
+      throw new Error(`unexpected ${url}`)
+    },
+  }
+  // sh: 腾讯+雅虎000300 已用2；再取000001前预算耗尽，不得发起综指请求
+  assert.deepEqual(await collectCnTurnover(ctxBudget, { cacheDir: dir, maxRequests: 2 }), [])
+  assert.ok(issuesBudget.some(s => s.includes('日历请求预算耗尽')), issuesBudget.join(';'))
+  assert.ok(!seenBudget.some(u => u.includes('000001.SS')))
+  assert.equal(seenBudget.filter(u => u.includes('000300.SS')).length, 1)
 })
