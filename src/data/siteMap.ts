@@ -79,6 +79,7 @@ export const INVEST_DESKS: InvestDesk[] = [
         links: [
           { path: '/invest/my-plan?view=local', label: '本机计划', short: '预算、配置与检查日', desc: '新建或查看自己的预算、配置、检查日、复盘与备份' },
           { path: '/invest/returns', label: '收益归因', short: '我的持仓、现金与收益对比', desc: '从本机流水核对本金、价差、分红、汇兑与税费，比较资金加权收益率 XIRR、时间加权收益率 TWR 和基准指数。' },
+          { path: '/invest/portfolio-risk', label: '组合底层风险', short: '持仓穿透、行业集中与压力回放', desc: '按基金全持仓查看公司和行业集中度，比较跨市场重合与收益相关性，分解波动与回撤的风险贡献度，回放历史行情和汇率影响。' },
           { path: '/invest/decision-quality', label: '个人决策质量', short: '到期复查、财报验证和执行纪律', desc: '自动关联财报，验证营收、利润、现金流等投资假设。对照决策记录与证伪条件，追踪重复错误和改进办法。评估仅保存在本机。' },
           { path: '/money-freedom', label: '财富自由计算器', short: '估算生活开支所需本金', desc: '480X + K×n + M + H 估算一生所需，结合储蓄与收益率推算自由年龄，并对照 4% 法则' },
         ],
@@ -350,6 +351,7 @@ const PAGE_ALIASES: Record<string, string[]> = {
   '/money-freedom': ['FIRE', '4% 法则', '财务自由'],
   '/first-book': ['正念投资', '书'],
   '/invest/review': ['改进清单', '待办', '决策复盘', '我的决策复盘', '证伪条件', '复查日', '下次复查'],
+  '/invest/portfolio-risk': ['持仓穿透', '底层风险', 'ETF 重合', '公司敞口', '行业集中度', '重复持仓', '压力测试', '境内ETF穿透', '跨市场同一公司', '历史压力回放', '汇率压力回放', '相关性矩阵', '全持仓穿透'],
   '/invest/decision-quality': ['财报验证', '投资假设', '财报目标', '决策质量评估', '决策日志', '证伪', '反复犯错', '执行纪律', '投资复盘'],
   '/lab/portfolio-rebalance': ['再平衡', '权重'],
   '/invest/cbond-double-low-guide': ['可转债', '双低'],

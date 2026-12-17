@@ -1,0 +1,86 @@
+.pr-corr-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+}
+.pr-corr-matrix {
+  display: grid;
+  gap: 2px;
+  width: max-content;
+  min-width: 100%;
+  font-size: 12px;
+  line-height: 1.2;
+}
+.pr-corr-matrix > [role=row],
+.pr-corr-head {
+  display: grid;
+  grid-template-columns: 76px;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(58px, 1fr);
+  gap: 2px;
+  align-items: stretch;
+}
+.pr-corr-corner,
+.pr-corr-matrix [role=columnheader],
+.pr-corr-matrix [role=rowheader] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 2px;
+  color: var(--text-secondary);
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pr-corr-matrix [role=rowheader] {
+  justify-content: flex-start;
+  padding-left: 4px;
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--bg-card);
+}
+.pr-corr-cell {
+  min-height: 36px;
+  min-width: 44px;
+  border-radius: 6px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  text-decoration: none !important;
+}
+.pr-corr-cell[aria-selected=true] {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.pr-corr-detail {
+  background: var(--accent-soft);
+  border-radius: 10px;
+  padding: 10px 14px;
+  display: grid;
+  gap: 4px;
+}
+.pr-corr-detail p { margin: 0; font-size: 14px; }
+.pr-corr-warn { color: var(--up-ink); }
+@media (max-width: 480px) {
+  .pr-corr-matrix > [role=row],
+  .pr-corr-head {
+    grid-template-columns: 62px;
+    grid-auto-columns: minmax(54px, 1fr);
+  }
+  .pr-corr-cell { min-height: 32px; min-width: 40px; font-size: 11px; }
+}
+
+.pr-page .pr-corr-cell {
+  color: inherit;
+  background: color-mix(in srgb, var(--heat-color, var(--border-subtle)) var(--heat-strength, 38%), var(--bg-card));
+  min-height: 42px;
+}
+.pr-corr-cell[data-heat^=positive] { --heat-color: #d97645; }
+.pr-corr-cell[data-heat^=negative] { --heat-color: #4384c4; }
+.pr-corr-cell[data-heat$="0"] { --heat-strength: 6%; }
+.pr-corr-cell[data-heat$="1"] { --heat-strength: 14%; }
+.pr-corr-cell[data-heat$="2"] { --heat-strength: 22%; }
+.pr-corr-cell[data-heat$="3"] { --heat-strength: 31%; }
+.pr-corr-cell[data-heat$="4"] { --heat-strength: 44%; }
+.pr-corr-corner { position: sticky; left: 0; background: var(--bg-card); }

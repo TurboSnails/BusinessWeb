@@ -34,16 +34,38 @@ jobs:
         id: valuation
         continue-on-error: true
         run: node scripts/owner-valuation.mjs
+      - name: Refresh domestic ETF disclosures on Fridays
+        id: holdings
+        continue-on-error: true
+        run: |
+          if [ "$(date -u +%u)" = 5 ] || [ "${{ github.event_name }}" = workflow_dispatch ]; then
+            node scripts/portfolio-cn-funds.mjs
+            node scripts/portfolio-full-funds.mjs
+          fi
+      - name: Refresh correlation prices on Fridays
+        id: recent
+        continue-on-error: true
+        run: |
+          if [ "$(date -u +%u)" = 5 ] || [ "${{ github.event_name }}" = workflow_dispatch ]; then
+            node scripts/portfolio-replay-prices.mjs --recent
+          fi
+      - name: Refresh ECB exchange rates for risk contributions
+        id: riskfx
+        continue-on-error: true
+        run: |
+          curl -fsSL --retry 2 --max-time 60 https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip -o "$RUNNER_TEMP/ecb.zip"
+          unzip -p "$RUNNER_TEMP/ecb.zip" '*.csv' > "$RUNNER_TEMP/ecb.csv"
+          node scripts/portfolio-replay-fx.mjs "$RUNNER_TEMP/ecb.csv" --recent
       - name: Commit updated prices
         shell: bash
         run: |
           set -euo pipefail
-          git add public/data/portfolio-prices/ public/data/owner-valuation.json
+          git add data-raw/portfolio-risk/{domestic,full,recent,recent-fx}.json public/data/portfolio-prices/ public/data/owner-valuation.json
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m "data(portfolio-prices): 更新组合回测价格 $(TZ=Asia/Shanghai date +%Y-%m-%d)"
           GIT_PUSH_RETRY_STRATEGY=theirs bash scripts/git-push-retry.sh
       - name: Report collection failure
-        if: always() && (steps.collect.outcome == 'failure' || steps.valuation.outcome == 'failure')
+        if: always() && (steps.collect.outcome == 'failure' || steps.valuation.outcome == 'failure' || steps.holdings.outcome == 'failure' || steps.recent.outcome == 'failure' || steps.riskfx.outcome == 'failure')
         run: exit 1

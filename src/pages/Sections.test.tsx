@@ -50,6 +50,7 @@ describe('InvestHub', () => {
     expect(personal.querySelector('details')).toBeNull()
     expect(screen.getByText('我的持仓').closest('a')?.getAttribute('href')).toBe('/invest/returns')
     expect(screen.getByText('作者模拟持仓').closest('a')?.getAttribute('href')).toBe('/invest/my-plan')
+    expect(screen.getByText('组合底层风险 ↗').closest('a')?.getAttribute('href')).toBe('/invest/portfolio-risk')
     expect(screen.getByText('财报验证').closest('a')?.getAttribute('href')).toBe('/invest/decision-quality')
     expect(screen.queryByText('因子实验室')).toBeNull()
     fireEvent.change(screen.getByRole('searchbox'), {target:{value:'财报验证'}})

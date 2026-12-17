@@ -1,0 +1,1803 @@
+[
+ {
+  "name": "ST晨鸣",
+  "keys": [
+   "cn:000488",
+   "hk:01812"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 000488↔H 01812）"
+ },
+ {
+  "name": "浙江世宝",
+  "keys": [
+   "cn:002703",
+   "hk:01057"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 002703↔H 01057）"
+ },
+ {
+  "name": "凯盛新能",
+  "keys": [
+   "cn:600876",
+   "hk:01108"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 600876↔H 01108）"
+ },
+ {
+  "name": "弘业期货",
+  "keys": [
+   "cn:001236",
+   "hk:03678"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 001236↔H 03678）"
+ },
+ {
+  "name": "京城股份",
+  "keys": [
+   "cn:600860",
+   "hk:00187"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 600860↔H 00187）"
+ },
+ {
+  "name": "南京熊猫",
+  "keys": [
+   "cn:600775",
+   "hk:00553"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 600775↔H 00553）"
+ },
+ {
+  "name": "广和通",
+  "keys": [
+   "cn:300638",
+   "hk:00638"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 300638↔H 00638）"
+ },
+ {
+  "name": "复旦张江",
+  "keys": [
+   "cn:688505",
+   "hk:01349"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 688505↔H 01349）"
+ },
+ {
+  "name": "石化油服",
+  "keys": [
+   "cn:600871",
+   "hk:01033"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 600871↔H 01033）"
+ },
+ {
+  "name": "大族数控",
+  "keys": [
+   "cn:301200",
+   "hk:03200"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 301200↔H 03200）"
+ },
+ {
+  "name": "钧达股份",
+  "keys": [
+   "cn:002865",
+   "hk:02865"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 002865↔H 02865）"
+ },
+ {
+  "name": "星环科技-U",
+  "keys": [
+   "cn:688031",
+   "hk:06727"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 688031↔H 06727）"
+ },
+ {
+  "name": "上海电气",
+  "keys": [
+   "cn:601727",
+   "hk:02727"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601727↔H 02727）"
+ },
+ {
+  "name": "兆威机电",
+  "keys": [
+   "cn:003021",
+   "hk:02692"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 003021↔H 02692）"
+ },
+ {
+  "name": "美格智能",
+  "keys": [
+   "cn:002881",
+   "hk:03268"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 002881↔H 03268）"
+ },
+ {
+  "name": "长飞光纤",
+  "keys": [
+   "cn:601869",
+   "hk:06869"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601869↔H 06869）"
+ },
+ {
+  "name": "国民技术",
+  "keys": [
+   "cn:300077",
+   "hk:02701"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 300077↔H 02701）"
+ },
+ {
+  "name": "康希诺",
+  "keys": [
+   "cn:688185",
+   "hk:06185"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 688185↔H 06185）"
+ },
+ {
+  "name": "中原证券",
+  "keys": [
+   "cn:601375",
+   "hk:01375"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601375↔H 01375）"
+ },
+ {
+  "name": "龙源电力",
+  "keys": [
+   "cn:001289",
+   "hk:00916"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 001289↔H 00916）"
+ },
+ {
+  "name": "中远海发",
+  "keys": [
+   "cn:601866",
+   "hk:02866"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601866↔H 02866）"
+ },
+ {
+  "name": "中铝国际",
+  "keys": [
+   "cn:601068",
+   "hk:02068"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601068↔H 02068）"
+ },
+ {
+  "name": "南华期货",
+  "keys": [
+   "cn:603093",
+   "hk:02691"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 603093↔H 02691）"
+ },
+ {
+  "name": "国联民生",
+  "keys": [
+   "cn:601456",
+   "hk:01456"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601456↔H 01456）"
+ },
+ {
+  "name": "北辰实业",
+  "keys": [
+   "cn:601588",
+   "hk:00588"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601588↔H 00588）"
+ },
+ {
+  "name": "安德利",
+  "keys": [
+   "cn:605198",
+   "hk:02218"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 605198↔H 02218）"
+ },
+ {
+  "name": "华虹宏力",
+  "keys": [
+   "cn:688347",
+   "hk:01347"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 688347↔H 01347）"
+ },
+ {
+  "name": "领益智造",
+  "keys": [
+   "cn:002600",
+   "hk:01688"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 002600↔H 01688）"
+ },
+ {
+  "name": "新华制药",
+  "keys": [
+   "cn:000756",
+   "hk:00719"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 000756↔H 00719）"
+ },
+ {
+  "name": "中国能建",
+  "keys": [
+   "cn:601868",
+   "hk:03996"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601868↔H 03996）"
+ },
+ {
+  "name": "上海石化",
+  "keys": [
+   "cn:600688",
+   "hk:00338"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 600688↔H 00338）"
+ },
+ {
+  "name": "中芯国际",
+  "keys": [
+   "cn:688981",
+   "hk:00981"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 688981↔H 00981）"
+ },
+ {
+  "name": "龙蟠科技",
+  "keys": [
+   "cn:603906",
+   "hk:02465"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 603906↔H 02465）"
+ },
+ {
+  "name": "星源材质",
+  "keys": [
+   "cn:300568",
+   "hk:06067"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 300568↔H 06067）"
+ },
+ {
+  "name": "广汽集团",
+  "keys": [
+   "cn:601238",
+   "hk:02238"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601238↔H 02238）"
+ },
+ {
+  "name": "中信建投",
+  "keys": [
+   "cn:601066",
+   "hk:06066"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601066↔H 06066）"
+ },
+ {
+  "name": "复旦微电",
+  "keys": [
+   "cn:688385",
+   "hk:01385"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 688385↔H 01385）"
+ },
+ {
+  "name": "大众公用",
+  "keys": [
+   "cn:600635",
+   "hk:01635"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 600635↔H 01635）"
+ },
+ {
+  "name": "海普瑞",
+  "keys": [
+   "cn:002399",
+   "hk:09989"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 002399↔H 09989）"
+ },
+ {
+  "name": "诺诚健华",
+  "keys": [
+   "cn:688428",
+   "hk:09969"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 688428↔H 09969）"
+ },
+ {
+  "name": "光大证券",
+  "keys": [
+   "cn:601788",
+   "hk:06178"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601788↔H 06178）"
+ },
+ {
+  "name": "天岳先进",
+  "keys": [
+   "cn:688234",
+   "hk:02631"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 688234↔H 02631）"
+ },
+ {
+  "name": "埃斯顿",
+  "keys": [
+   "cn:002747",
+   "hk:02715"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 002747↔H 02715）"
+ },
+ {
+  "name": "普源精电",
+  "keys": [
+   "cn:688337",
+   "hk:00537"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 688337↔H 00537）"
+ },
+ {
+  "name": "山东墨龙",
+  "keys": [
+   "cn:002490",
+   "hk:00568"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 002490↔H 00568）"
+ },
+ {
+  "name": "中国交建",
+  "keys": [
+   "cn:601800",
+   "hk:01800"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601800↔H 01800）"
+ },
+ {
+  "name": "美凯龙",
+  "keys": [
+   "cn:601828",
+   "hk:01528"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601828↔H 01528）"
+ },
+ {
+  "name": "中船防务",
+  "keys": [
+   "cn:600685",
+   "hk:00317"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 600685↔H 00317）"
+ },
+ {
+  "name": "长城汽车",
+  "keys": [
+   "cn:601633",
+   "hk:02333"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601633↔H 02333）"
+ },
+ {
+  "name": "均胜电子",
+  "keys": [
+   "cn:600699",
+   "hk:00699"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 600699↔H 00699）"
+ },
+ {
+  "name": "金隅集团",
+  "keys": [
+   "cn:601992",
+   "hk:02009"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601992↔H 02009）"
+ },
+ {
+  "name": "辽港股份",
+  "keys": [
+   "cn:601880",
+   "hk:02880"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601880↔H 02880）"
+ },
+ {
+  "name": "申万宏源",
+  "keys": [
+   "cn:000166",
+   "hk:06806"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 000166↔H 06806）"
+ },
+ {
+  "name": "滨化股份",
+  "keys": [
+   "cn:601678",
+   "hk:06745"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601678↔H 06745）"
+ },
+ {
+  "name": "东江环保",
+  "keys": [
+   "cn:002672",
+   "hk:00895"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 002672↔H 00895）"
+ },
+ {
+  "name": "郑州银行",
+  "keys": [
+   "cn:002936",
+   "hk:06196"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 002936↔H 06196）"
+ },
+ {
+  "name": "金风科技",
+  "keys": [
+   "cn:002202",
+   "hk:02208"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 002202↔H 02208）"
+ },
+ {
+  "name": "中国中冶",
+  "keys": [
+   "cn:601618",
+   "hk:01618"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601618↔H 01618）"
+ },
+ {
+  "name": "君实生物-U",
+  "keys": [
+   "cn:688180",
+   "hk:01877"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 688180↔H 01877）"
+ },
+ {
+  "name": "沃尔核材",
+  "keys": [
+   "cn:002130",
+   "hk:09981"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 002130↔H 09981）"
+ },
+ {
+  "name": "中伟新材",
+  "keys": [
+   "cn:300919",
+   "hk:02579"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 300919↔H 02579）"
+ },
+ {
+  "name": "蓝思科技",
+  "keys": [
+   "cn:300433",
+   "hk:06613"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 300433↔H 06613）"
+ },
+ {
+  "name": "马钢股份",
+  "keys": [
+   "cn:600808",
+   "hk:00323"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 600808↔H 00323）"
+ },
+ {
+  "name": "昭衍新药",
+  "keys": [
+   "cn:603127",
+   "hk:06127"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 603127↔H 06127）"
+ },
+ {
+  "name": "鞍钢股份",
+  "keys": [
+   "cn:000898",
+   "hk:00347"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 000898↔H 00347）"
+ },
+ {
+  "name": "广合科技",
+  "keys": [
+   "cn:001389",
+   "hk:01989"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 001389↔H 01989）"
+ },
+ {
+  "name": "亿华通-U",
+  "keys": [
+   "cn:688339",
+   "hk:02402"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 688339↔H 02402）"
+ },
+ {
+  "name": "新天绿能",
+  "keys": [
+   "cn:600956",
+   "hk:00956"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 600956↔H 00956）"
+ },
+ {
+  "name": "南方航空",
+  "keys": [
+   "cn:600029",
+   "hk:01055"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 600029↔H 01055）"
+ },
+ {
+  "name": "中海油服",
+  "keys": [
+   "cn:601808",
+   "hk:02883"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601808↔H 02883）"
+ },
+ {
+  "name": "福莱特",
+  "keys": [
+   "cn:601865",
+   "hk:06865"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601865↔H 06865）"
+ },
+ {
+  "name": "昊海生科",
+  "keys": [
+   "cn:688366",
+   "hk:06826"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 688366↔H 06826）"
+ },
+ {
+  "name": "峰岹科技",
+  "keys": [
+   "cn:688279",
+   "hk:01304"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 688279↔H 01304）"
+ },
+ {
+  "name": "一拖股份",
+  "keys": [
+   "cn:601038",
+   "hk:00038"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601038↔H 00038）"
+ },
+ {
+  "name": "百奥赛图",
+  "keys": [
+   "cn:688796",
+   "hk:02315"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 688796↔H 02315）"
+ },
+ {
+  "name": "大唐发电",
+  "keys": [
+   "cn:601991",
+   "hk:00991"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601991↔H 00991）"
+ },
+ {
+  "name": "剑桥科技",
+  "keys": [
+   "cn:603083",
+   "hk:06166"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 603083↔H 06166）"
+ },
+ {
+  "name": "中国国航",
+  "keys": [
+   "cn:601111",
+   "hk:00753"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601111↔H 00753）"
+ },
+ {
+  "name": "中国通号",
+  "keys": [
+   "cn:688009",
+   "hk:03969"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 688009↔H 03969）"
+ },
+ {
+  "name": "中金公司",
+  "keys": [
+   "cn:601995",
+   "hk:03908"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601995↔H 03908）"
+ },
+ {
+  "name": "鼎泰高科",
+  "keys": [
+   "cn:301377",
+   "hk:01377"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 301377↔H 01377）"
+ },
+ {
+  "name": "金力永磁",
+  "keys": [
+   "cn:300748",
+   "hk:06680"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 300748↔H 06680）"
+ },
+ {
+  "name": "江波龙",
+  "keys": [
+   "cn:301308",
+   "hk:09976"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 301308↔H 09976）"
+ },
+ {
+  "name": "春立医疗",
+  "keys": [
+   "cn:688236",
+   "hk:01858"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 688236↔H 01858）"
+ },
+ {
+  "name": "赣锋锂业",
+  "keys": [
+   "cn:002460",
+   "hk:01772"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 002460↔H 01772）"
+ },
+ {
+  "name": "新华文轩",
+  "keys": [
+   "cn:601811",
+   "hk:00811"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601811↔H 00811）"
+ },
+ {
+  "name": "龙旗科技",
+  "keys": [
+   "cn:603341",
+   "hk:09611"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 603341↔H 09611）"
+ },
+ {
+  "name": "中国银河",
+  "keys": [
+   "cn:601881",
+   "hk:06881"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601881↔H 06881）"
+ },
+ {
+  "name": "纳芯微",
+  "keys": [
+   "cn:688052",
+   "hk:02676"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 688052↔H 02676）"
+ },
+ {
+  "name": "可孚医疗",
+  "keys": [
+   "cn:301087",
+   "hk:01187"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 301087↔H 01187）"
+ },
+ {
+  "name": "大金重工",
+  "keys": [
+   "cn:002487",
+   "hk:01081"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 002487↔H 01081）"
+ },
+ {
+  "name": "天齐锂业",
+  "keys": [
+   "cn:002466",
+   "hk:09696"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 002466↔H 09696）"
+ },
+ {
+  "name": "罗博特科",
+  "keys": [
+   "cn:300757",
+   "hk:03757"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 300757↔H 03757）"
+ },
+ {
+  "name": "万  科Ａ",
+  "keys": [
+   "cn:000002",
+   "hk:02202"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 000002↔H 02202）"
+ },
+ {
+  "name": "先导智能",
+  "keys": [
+   "cn:300450",
+   "hk:00470"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 300450↔H 00470）"
+ },
+ {
+  "name": "中国电信",
+  "keys": [
+   "cn:601728",
+   "hk:00728"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601728↔H 00728）"
+ },
+ {
+  "name": "三花智控",
+  "keys": [
+   "cn:002050",
+   "hk:02050"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 002050↔H 02050）"
+ },
+ {
+  "name": "时代电气",
+  "keys": [
+   "cn:688187",
+   "hk:03898"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 688187↔H 03898）"
+ },
+ {
+  "name": "中国人寿",
+  "keys": [
+   "cn:601628",
+   "hk:02628"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601628↔H 02628）"
+ },
+ {
+  "name": "赛力斯",
+  "keys": [
+   "cn:601127",
+   "hk:09927"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601127↔H 09927）"
+ },
+ {
+  "name": "东方证券",
+  "keys": [
+   "cn:600958",
+   "hk:03958"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 600958↔H 03958）"
+ },
+ {
+  "name": "中国铁建",
+  "keys": [
+   "cn:601186",
+   "hk:01186"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601186↔H 01186）"
+ },
+ {
+  "name": "白云山",
+  "keys": [
+   "cn:600332",
+   "hk:00874"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 600332↔H 00874）"
+ },
+ {
+  "name": "新华保险",
+  "keys": [
+   "cn:601336",
+   "hk:01336"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601336↔H 01336）"
+ },
+ {
+  "name": "重庆钢铁",
+  "keys": [
+   "cn:601005",
+   "hk:01053"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601005↔H 01053）"
+ },
+ {
+  "name": "荣昌生物",
+  "keys": [
+   "cn:688331",
+   "hk:09995"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 688331↔H 09995）"
+ },
+ {
+  "name": "江西铜业",
+  "keys": [
+   "cn:600362",
+   "hk:00358"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 600362↔H 00358）"
+ },
+ {
+  "name": "兖矿能源",
+  "keys": [
+   "cn:600188",
+   "hk:01171"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 600188↔H 01171）"
+ },
+ {
+  "name": "中国中铁",
+  "keys": [
+   "cn:601390",
+   "hk:00390"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601390↔H 00390）"
+ },
+ {
+  "name": "中国外运",
+  "keys": [
+   "cn:601598",
+   "hk:00598"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601598↔H 00598）"
+ },
+ {
+  "name": "国恩股份",
+  "keys": [
+   "cn:002768",
+   "hk:02768"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 002768↔H 02768）"
+ },
+ {
+  "name": "上海医药",
+  "keys": [
+   "cn:601607",
+   "hk:02607"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601607↔H 02607）"
+ },
+ {
+  "name": "吉宏股份",
+  "keys": [
+   "cn:002803",
+   "hk:02603"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 002803↔H 02603）"
+ },
+ {
+  "name": "广深铁路",
+  "keys": [
+   "cn:601333",
+   "hk:00525"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601333↔H 00525）"
+ },
+ {
+  "name": "华新建材",
+  "keys": [
+   "cn:600801",
+   "hk:06655"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 600801↔H 06655）"
+ },
+ {
+  "name": "迈威生物-U",
+  "keys": [
+   "cn:688062",
+   "hk:02493"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 688062↔H 02493）"
+ },
+ {
+  "name": "中国广核",
+  "keys": [
+   "cn:003816",
+   "hk:01816"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 003816↔H 01816）"
+ },
+ {
+  "name": "山东黄金",
+  "keys": [
+   "cn:600547",
+   "hk:01787"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 600547↔H 01787）"
+ },
+ {
+  "name": "力勤资源",
+  "keys": [
+   "cn:001246",
+   "hk:02245"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 001246↔H 02245）"
+ },
+ {
+  "name": "中兴通讯",
+  "keys": [
+   "cn:000063",
+   "hk:00763"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 000063↔H 00763）"
+ },
+ {
+  "name": "中国东航",
+  "keys": [
+   "cn:600115",
+   "hk:00670"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 600115↔H 00670）"
+ },
+ {
+  "name": "东方电气",
+  "keys": [
+   "cn:600875",
+   "hk:01072"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 600875↔H 01072）"
+ },
+ {
+  "name": "中国人保",
+  "keys": [
+   "cn:601319",
+   "hk:01339"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601319↔H 01339）"
+ },
+ {
+  "name": "创业环保",
+  "keys": [
+   "cn:600874",
+   "hk:01065"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 600874↔H 01065）"
+ },
+ {
+  "name": "传音控股",
+  "keys": [
+   "cn:688036",
+   "hk:02636"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 688036↔H 02636）"
+ },
+ {
+  "name": "中国海油",
+  "keys": [
+   "cn:600938",
+   "hk:00883"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 600938↔H 00883）"
+ },
+ {
+  "name": "泰格医药",
+  "keys": [
+   "cn:300347",
+   "hk:03347"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 300347↔H 03347）"
+ },
+ {
+  "name": "芯碁微装",
+  "keys": [
+   "cn:688630",
+   "hk:09630"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 688630↔H 09630）"
+ },
+ {
+  "name": "康龙化成",
+  "keys": [
+   "cn:300759",
+   "hk:03759"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 300759↔H 03759）"
+ },
+ {
+  "name": "复星医药",
+  "keys": [
+   "cn:600196",
+   "hk:02196"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 600196↔H 02196）"
+ },
+ {
+  "name": "豪威集团",
+  "keys": [
+   "cn:603501",
+   "hk:00501"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 603501↔H 00501）"
+ },
+ {
+  "name": "彤程新材",
+  "keys": [
+   "cn:603650",
+   "hk:09607"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 603650↔H 09607）"
+ },
+ {
+  "name": "招商证券",
+  "keys": [
+   "cn:600999",
+   "hk:06099"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 600999↔H 06099）"
+ },
+ {
+  "name": "比亚迪",
+  "keys": [
+   "cn:002594",
+   "hk:01211"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 002594↔H 01211）"
+ },
+ {
+  "name": "中煤能源",
+  "keys": [
+   "cn:601898",
+   "hk:01898"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601898↔H 01898）"
+ },
+ {
+  "name": "中国移动",
+  "keys": [
+   "cn:600941",
+   "hk:00941"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 600941↔H 00941）"
+ },
+ {
+  "name": "国泰海通",
+  "keys": [
+   "cn:601211",
+   "hk:02611"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601211↔H 02611）"
+ },
+ {
+  "name": "中国石油",
+  "keys": [
+   "cn:601857",
+   "hk:00857"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601857↔H 00857）"
+ },
+ {
+  "name": "中国铝业",
+  "keys": [
+   "cn:601600",
+   "hk:02600"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601600↔H 02600）"
+ },
+ {
+  "name": "青岛啤酒",
+  "keys": [
+   "cn:600600",
+   "hk:00168"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 600600↔H 00168）"
+ },
+ {
+  "name": "秦港股份",
+  "keys": [
+   "cn:601326",
+   "hk:03369"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601326↔H 03369）"
+ },
+ {
+  "name": "四川成渝",
+  "keys": [
+   "cn:601107",
+   "hk:00107"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601107↔H 00107）"
+ },
+ {
+  "name": "青岛港",
+  "keys": [
+   "cn:601298",
+   "hk:06198"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601298↔H 06198）"
+ },
+ {
+  "name": "宁沪高速",
+  "keys": [
+   "cn:600377",
+   "hk:00177"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 600377↔H 00177）"
+ },
+ {
+  "name": "丽珠集团",
+  "keys": [
+   "cn:000513",
+   "hk:01513"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 000513↔H 01513）"
+ },
+ {
+  "name": "绿色动力",
+  "keys": [
+   "cn:601330",
+   "hk:01330"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601330↔H 01330）"
+ },
+ {
+  "name": "重庆银行",
+  "keys": [
+   "cn:601963",
+   "hk:01963"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601963↔H 01963）"
+ },
+ {
+  "name": "中国中免",
+  "keys": [
+   "cn:601888",
+   "hk:01880"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601888↔H 01880）"
+ },
+ {
+  "name": "海信家电",
+  "keys": [
+   "cn:000921",
+   "hk:00921"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 000921↔H 00921）"
+ },
+ {
+  "name": "华勤技术",
+  "keys": [
+   "cn:603296",
+   "hk:03296"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 603296↔H 03296）"
+ },
+ {
+  "name": "凯莱英",
+  "keys": [
+   "cn:002821",
+   "hk:06821"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 002821↔H 06821）"
+ },
+ {
+  "name": "圣邦股份",
+  "keys": [
+   "cn:300661",
+   "hk:03661"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 300661↔H 03661）"
+ },
+ {
+  "name": "青岛银行",
+  "keys": [
+   "cn:002948",
+   "hk:03866"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 002948↔H 03866）"
+ },
+ {
+  "name": "皖通高速",
+  "keys": [
+   "cn:600012",
+   "hk:00995"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 600012↔H 00995）"
+ },
+ {
+  "name": "浙商银行",
+  "keys": [
+   "cn:601916",
+   "hk:02016"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601916↔H 02016）"
+ },
+ {
+  "name": "中国石化",
+  "keys": [
+   "cn:600028",
+   "hk:00386"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 600028↔H 00386）"
+ },
+ {
+  "name": "海天味业",
+  "keys": [
+   "cn:603288",
+   "hk:03288"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 603288↔H 03288）"
+ },
+ {
+  "name": "景旺电子",
+  "keys": [
+   "cn:603228",
+   "hk:03228"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 603228↔H 03228）"
+ },
+ {
+  "name": "中创智领",
+  "keys": [
+   "cn:601717",
+   "hk:00564"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601717↔H 00564）"
+ },
+ {
+  "name": "广发证券",
+  "keys": [
+   "cn:000776",
+   "hk:01776"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 000776↔H 01776）"
+ },
+ {
+  "name": "中信证券",
+  "keys": [
+   "cn:600030",
+   "hk:06030"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 600030↔H 06030）"
+ },
+ {
+  "name": "安井食品",
+  "keys": [
+   "cn:603345",
+   "hk:02648"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 603345↔H 02648）"
+ },
+ {
+  "name": "华能国际",
+  "keys": [
+   "cn:600011",
+   "hk:00902"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 600011↔H 00902）"
+ },
+ {
+  "name": "华泰证券",
+  "keys": [
+   "cn:601688",
+   "hk:06886"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601688↔H 06886）"
+ },
+ {
+  "name": "深高速",
+  "keys": [
+   "cn:600548",
+   "hk:00548"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 600548↔H 00548）"
+ },
+ {
+  "name": "中国神华",
+  "keys": [
+   "cn:601088",
+   "hk:01088"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601088↔H 01088）"
+ },
+ {
+  "name": "中国太保",
+  "keys": [
+   "cn:601601",
+   "hk:02601"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601601↔H 02601）"
+ },
+ {
+  "name": "安克创新",
+  "keys": [
+   "cn:300866",
+   "hk:00668"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 300866↔H 00668）"
+ },
+ {
+  "name": "胜宏科技",
+  "keys": [
+   "cn:300476",
+   "hk:02476"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 300476↔H 02476）"
+ },
+ {
+  "name": "中集集团",
+  "keys": [
+   "cn:000039",
+   "hk:02039"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 000039↔H 02039）"
+ },
+ {
+  "name": "华电国际",
+  "keys": [
+   "cn:600027",
+   "hk:01071"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 600027↔H 01071）"
+ },
+ {
+  "name": "中国银行",
+  "keys": [
+   "cn:601988",
+   "hk:03988"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601988↔H 03988）"
+ },
+ {
+  "name": "三一重工",
+  "keys": [
+   "cn:600031",
+   "hk:06031"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 600031↔H 06031）"
+ },
+ {
+  "name": "东鹏饮料",
+  "keys": [
+   "cn:605499",
+   "hk:09980"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 605499↔H 09980）"
+ },
+ {
+  "name": "中信银行",
+  "keys": [
+   "cn:601998",
+   "hk:00998"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601998↔H 00998）"
+ },
+ {
+  "name": "民生银行",
+  "keys": [
+   "cn:600016",
+   "hk:01988"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 600016↔H 01988）"
+ },
+ {
+  "name": "中国中车",
+  "keys": [
+   "cn:601766",
+   "hk:01766"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601766↔H 01766）"
+ },
+ {
+  "name": "建设银行",
+  "keys": [
+   "cn:601939",
+   "hk:00939"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601939↔H 00939）"
+ },
+ {
+  "name": "工商银行",
+  "keys": [
+   "cn:601398",
+   "hk:01398"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601398↔H 01398）"
+ },
+ {
+  "name": "洛阳钼业",
+  "keys": [
+   "cn:603993",
+   "hk:03993"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 603993↔H 03993）"
+ },
+ {
+  "name": "赤峰黄金",
+  "keys": [
+   "cn:600988",
+   "hk:06693"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 600988↔H 06693）"
+ },
+ {
+  "name": "三环集团",
+  "keys": [
+   "cn:300408",
+   "hk:06951"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 300408↔H 06951）"
+ },
+ {
+  "name": "中远海能",
+  "keys": [
+   "cn:600026",
+   "hk:01138"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 600026↔H 01138）"
+ },
+ {
+  "name": "中联重科",
+  "keys": [
+   "cn:000157",
+   "hk:01157"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 000157↔H 01157）"
+ },
+ {
+  "name": "牧原股份",
+  "keys": [
+   "cn:002714",
+   "hk:02714"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 002714↔H 02714）"
+ },
+ {
+  "name": "农业银行",
+  "keys": [
+   "cn:601288",
+   "hk:01288"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601288↔H 01288）"
+ },
+ {
+  "name": "晶合集成",
+  "keys": [
+   "cn:688249",
+   "hk:02249"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 688249↔H 02249）"
+ },
+ {
+  "name": "顺丰控股",
+  "keys": [
+   "cn:002352",
+   "hk:06936"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 002352↔H 06936）"
+ },
+ {
+  "name": "渝农商行",
+  "keys": [
+   "cn:601077",
+   "hk:03618"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601077↔H 03618）"
+ },
+ {
+  "name": "立讯精密",
+  "keys": [
+   "cn:002475",
+   "hk:02475"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 002475↔H 02475）"
+ },
+ {
+  "name": "东山精密",
+  "keys": [
+   "cn:002384",
+   "hk:02384"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 002384↔H 02384）"
+ },
+ {
+  "name": "福耀玻璃",
+  "keys": [
+   "cn:600660",
+   "hk:03606"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 600660↔H 03606）"
+ },
+ {
+  "name": "中国平安",
+  "keys": [
+   "cn:601318",
+   "hk:02318"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601318↔H 02318）"
+ },
+ {
+  "name": "君正股份",
+  "keys": [
+   "cn:300223",
+   "hk:03223"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 300223↔H 03223）"
+ },
+ {
+  "name": "光大银行",
+  "keys": [
+   "cn:601818",
+   "hk:06818"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601818↔H 06818）"
+ },
+ {
+  "name": "百济神州",
+  "keys": [
+   "cn:688235",
+   "hk:06160",
+   "us:ONC"
+  ],
+  "source": "三地：A 股与 H 股见 ths-tab-hk.json ah.rows（688235↔06160）；美股 ONC 与港股 06160 见 SEC https://www.sec.gov/Archives/edgar/data/1651308/000162828026070477/bgne-20260930.htm；public/data/security-master.json related；A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 688235↔H 06160）"
+ },
+ {
+  "name": "邮储银行",
+  "keys": [
+   "cn:601658",
+   "hk:01658"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601658↔H 01658）"
+ },
+ {
+  "name": "海尔智家",
+  "keys": [
+   "cn:600690",
+   "hk:06690"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 600690↔H 06690）"
+ },
+ {
+  "name": "中远海控",
+  "keys": [
+   "cn:601919",
+   "hk:01919"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601919↔H 01919）"
+ },
+ {
+  "name": "交通银行",
+  "keys": [
+   "cn:601328",
+   "hk:03328"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601328↔H 03328）"
+ },
+ {
+  "name": "海螺水泥",
+  "keys": [
+   "cn:600585",
+   "hk:00914"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 600585↔H 00914）"
+ },
+ {
+  "name": "恒瑞医药",
+  "keys": [
+   "cn:600276",
+   "hk:01276"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 600276↔H 01276）"
+ },
+ {
+  "name": "紫金矿业",
+  "keys": [
+   "cn:601899",
+   "hk:02899"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 601899↔H 02899）"
+ },
+ {
+  "name": "潍柴动力",
+  "keys": [
+   "cn:000338",
+   "hk:02338"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 000338↔H 02338）"
+ },
+ {
+  "name": "美的集团",
+  "keys": [
+   "cn:000333",
+   "hk:00300"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 000333↔H 00300）"
+ },
+ {
+  "name": "兆易创新",
+  "keys": [
+   "cn:603986",
+   "hk:03986"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 603986↔H 03986）"
+ },
+ {
+  "name": "澜起科技",
+  "keys": [
+   "cn:688008",
+   "hk:06809"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 688008↔H 06809）"
+ },
+ {
+  "name": "招商银行",
+  "keys": [
+   "cn:600036",
+   "hk:03968"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 600036↔H 03968）"
+ },
+ {
+  "name": "中际旭创",
+  "keys": [
+   "cn:300308",
+   "hk:03308"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 300308↔H 03308）"
+ },
+ {
+  "name": "药明康德",
+  "keys": [
+   "cn:603259",
+   "hk:02359"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 603259↔H 02359）"
+ },
+ {
+  "name": "宁德时代",
+  "keys": [
+   "cn:300750",
+   "hk:03750"
+  ],
+  "source": "A+H：public/data/ths-tab-hk.json ah.rows（东方财富 AH 股比价列表 asOf 2026-12-17，A 300750↔H 03750）"
+ },
+ {
+  "name": "汇丰控股",
+  "keys": [
+   "us:HSBC",
+   "hk:00005"
+  ],
+  "source": "美股与港股对应资料：https://www.sec.gov/Archives/edgar/data/1089113/000108911326000010/hsbc-20251231.htm（SEC 文件）；public/data/security-master.json related US+HK"
+ },
+ {
+  "name": "腾讯音乐",
+  "keys": [
+   "us:TME",
+   "hk:01698"
+  ],
+  "source": "美股与港股对应资料：https://www.sec.gov/Archives/edgar/data/1744676/000119312526160257/tme-20251231.htm（SEC 文件）；public/data/security-master.json related US+HK"
+ },
+ {
+  "name": "理想汽车",
+  "keys": [
+   "us:LI",
+   "hk:02015"
+  ],
+  "source": "美股与港股对应资料：https://www.sec.gov/Archives/edgar/data/1791706/000110465926041705/li-20251231x20f.htm（SEC 文件）；public/data/security-master.json related US+HK"
+ },
+ {
+  "name": "中通快递",
+  "keys": [
+   "us:ZTO",
+   "hk:02057"
+  ],
+  "source": "美股与港股对应资料：https://www.sec.gov/Archives/edgar/data/1677250/000110465926044613/zto-20251231x20f.htm（SEC 文件）；public/data/security-master.json related US+HK"
+ },
+ {
+  "name": "京东集团",
+  "keys": [
+   "us:JD",
+   "hk:09618"
+  ],
+  "source": "美股与港股对应资料：https://www.sec.gov/Archives/edgar/data/1549802/000119312526157870/d53690d20f.htm（SEC 文件）；public/data/security-master.json related US+HK"
+ },
+ {
+  "name": "哔哩哔哩",
+  "keys": [
+   "us:BILI",
+   "hk:09626"
+  ],
+  "source": "美股与港股对应资料：https://www.sec.gov/Archives/edgar/data/1723690/000119312526157842/d91984d20f.htm（SEC 文件）；public/data/security-master.json related US+HK"
+ },
+ {
+  "name": "蔚来",
+  "keys": [
+   "us:NIO",
+   "hk:09866"
+  ],
+  "source": "美股与港股对应资料：https://www.sec.gov/Archives/edgar/data/1736541/000110465926041765/nio-20251231x20f.htm（SEC 文件）；public/data/security-master.json related US+HK"
+ },
+ {
+  "name": "小鹏集团",
+  "keys": [
+   "us:XPEV",
+   "hk:09868"
+  ],
+  "source": "美股与港股对应资料：https://www.sec.gov/Archives/edgar/data/1810997/000119312526157849/d36361d20f.htm（SEC 文件）；public/data/security-master.json related US+HK"
+ },
+ {
+  "name": "百度集团",
+  "keys": [
+   "us:BIDU",
+   "hk:09888"
+  ],
+  "source": "美股与港股对应资料：https://www.sec.gov/Archives/edgar/data/1329099/000119312526109289/d38065d20f.htm（SEC 文件）；public/data/security-master.json related US+HK"
+ },
+ {
+  "name": "新东方",
+  "keys": [
+   "us:EDU",
+   "hk:09901"
+  ],
+  "source": "美股与港股对应资料：https://www.sec.gov/Archives/edgar/data/1372920/000119312526397192/d157159d20f.htm（SEC 文件）；public/data/security-master.json related US+HK"
+ },
+ {
+  "name": "携程集团",
+  "keys": [
+   "us:TCOM",
+   "hk:09961"
+  ],
+  "source": "美股与港股对应资料：https://www.sec.gov/Archives/edgar/data/1269238/000119312526183379/d27369d20f.htm（SEC 文件）；public/data/security-master.json related US+HK"
+ },
+ {
+  "name": "百胜中国",
+  "keys": [
+   "us:YUMC",
+   "hk:09987"
+  ],
+  "source": "美股与港股对应资料：https://www.sec.gov/Archives/edgar/data/1673358/000119312526448295/yumc-20260930.htm（SEC 文件）；public/data/security-master.json related US+HK"
+ },
+ {
+  "name": "阿里巴巴",
+  "keys": [
+   "us:BABA",
+   "hk:09988"
+  ],
+  "source": "美股与港股对应资料：https://www.sec.gov/Archives/edgar/data/1577552/000119312526231755/baba-20260331.htm（SEC 文件）；public/data/security-master.json related US+HK"
+ },
+ {
+  "name": "网易",
+  "keys": [
+   "us:NTES",
+   "hk:09999"
+  ],
+  "source": "美股与港股对应资料：https://www.sec.gov/Archives/edgar/data/1110646/000110465926043468/ntes-20251231x20f.htm（SEC 文件）；public/data/security-master.json related US+HK"
+ }
+]

@@ -54,6 +54,7 @@ export function AccountRisk() {
       <div><dt>累计 TWR</dt><dd>{percent(v.twr)}</dd></div>
       <div><dt>年化 XIRR</dt><dd>{percent(v.xirr)}</dd></div>
     </dl>
+    <Link className="idk-account-link" to="/invest/portfolio-risk">组合底层风险 ↗</Link>
     <button type="button" className="idk-account-toggle" aria-expanded={open} aria-controls={body}
       onClick={() => setOpen(o => !o)}>{open ? '收起明细' : '展开明细'}</button>
     <div id={body} hidden={!open} className="idk-account-body">

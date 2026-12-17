@@ -1,0 +1,3483 @@
+{
+  "funds": [
+    {
+      "symbol": "159131",
+      "name": "港股通信息技术ETF华宝",
+      "asOf": "2026-09-30",
+      "source": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx?type=jjcc&code=159131&topline=10&year=&month=",
+      "members": [
+        {
+          "symbol": "00992",
+          "currency": "HKD",
+          "name": "联想集团",
+          "weight": 0.185
+        },
+        {
+          "symbol": "01810",
+          "currency": "HKD",
+          "name": "小米集团-W",
+          "weight": 0.1437
+        },
+        {
+          "symbol": "00981",
+          "currency": "HKD",
+          "name": "中芯国际",
+          "weight": 0.1303
+        },
+        {
+          "symbol": "01347",
+          "currency": "HKD",
+          "name": "华虹宏力",
+          "weight": 0.061
+        },
+        {
+          "symbol": "00522",
+          "currency": "HKD",
+          "name": "ASMPT",
+          "weight": 0.0395
+        },
+        {
+          "symbol": "02382",
+          "currency": "HKD",
+          "name": "舜宇光学科技",
+          "weight": 0.0352
+        },
+        {
+          "symbol": "01888",
+          "currency": "HKD",
+          "name": "建滔积层板",
+          "weight": 0.0338
+        },
+        {
+          "symbol": "00020",
+          "currency": "HKD",
+          "name": "商汤-W",
+          "weight": 0.0306
+        },
+        {
+          "symbol": "00148",
+          "currency": "HKD",
+          "name": "建滔集团",
+          "weight": 0.0273
+        },
+        {
+          "symbol": "02018",
+          "currency": "HKD",
+          "name": "瑞声科技",
+          "weight": 0.0236
+        }
+      ]
+    },
+    {
+      "symbol": "159206",
+      "name": "卫星ETF永赢",
+      "asOf": "2026-09-30",
+      "source": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx?type=jjcc&code=159206&topline=10&year=&month=",
+      "members": [
+        {
+          "symbol": "688002",
+          "currency": "CNY",
+          "name": "睿创微纳",
+          "weight": 0.1376
+        },
+        {
+          "symbol": "600879",
+          "currency": "CNY",
+          "name": "航天电子",
+          "weight": 0.0736
+        },
+        {
+          "symbol": "600118",
+          "currency": "CNY",
+          "name": "中国卫星",
+          "weight": 0.0698
+        },
+        {
+          "symbol": "688385",
+          "currency": "CNY",
+          "name": "复旦微电",
+          "weight": 0.0411
+        },
+        {
+          "symbol": "603236",
+          "currency": "CNY",
+          "name": "移远通信",
+          "weight": 0.0372
+        },
+        {
+          "symbol": "002025",
+          "currency": "CNY",
+          "name": "航天电器",
+          "weight": 0.0334
+        },
+        {
+          "symbol": "688387",
+          "currency": "CNY",
+          "name": "信科移动",
+          "weight": 0.0286
+        },
+        {
+          "symbol": "300762",
+          "currency": "CNY",
+          "name": "上海瀚讯",
+          "weight": 0.0279
+        },
+        {
+          "symbol": "603678",
+          "currency": "CNY",
+          "name": "火炬电子",
+          "weight": 0.0268
+        },
+        {
+          "symbol": "601698",
+          "currency": "CNY",
+          "name": "中国卫通",
+          "weight": 0.0263
+        }
+      ]
+    },
+    {
+      "symbol": "159326",
+      "name": "电网设备ETF华夏",
+      "asOf": "2026-09-30",
+      "source": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx?type=jjcc&code=159326&topline=10&year=&month=",
+      "members": [
+        {
+          "symbol": "600487",
+          "currency": "CNY",
+          "name": "亨通光电",
+          "weight": 0.1018
+        },
+        {
+          "symbol": "600406",
+          "currency": "CNY",
+          "name": "国电南瑞",
+          "weight": 0.085
+        },
+        {
+          "symbol": "600089",
+          "currency": "CNY",
+          "name": "特变电工",
+          "weight": 0.0823
+        },
+        {
+          "symbol": "600522",
+          "currency": "CNY",
+          "name": "中天科技",
+          "weight": 0.0799
+        },
+        {
+          "symbol": "002028",
+          "currency": "CNY",
+          "name": "思源电气",
+          "weight": 0.0705
+        },
+        {
+          "symbol": "600885",
+          "currency": "CNY",
+          "name": "宏发股份",
+          "weight": 0.039
+        },
+        {
+          "symbol": "601208",
+          "currency": "CNY",
+          "name": "东材科技",
+          "weight": 0.0366
+        },
+        {
+          "symbol": "601179",
+          "currency": "CNY",
+          "name": "中国西电",
+          "weight": 0.028
+        },
+        {
+          "symbol": "601877",
+          "currency": "CNY",
+          "name": "正泰电器",
+          "weight": 0.0252
+        },
+        {
+          "symbol": "300001",
+          "currency": "CNY",
+          "name": "特锐德",
+          "weight": 0.0239
+        }
+      ]
+    },
+    {
+      "symbol": "159509",
+      "name": "纳指科技ETF景顺",
+      "asOf": "2026-09-30",
+      "source": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx?type=jjcc&code=159509&topline=10&year=&month=",
+      "members": [
+        {
+          "symbol": "AAPL",
+          "currency": "USD",
+          "name": "苹果",
+          "weight": 0.1305
+        },
+        {
+          "symbol": "NVDA",
+          "currency": "USD",
+          "name": "英伟达",
+          "weight": 0.127
+        },
+        {
+          "symbol": "MSFT",
+          "currency": "USD",
+          "name": "微软",
+          "weight": 0.1216
+        },
+        {
+          "symbol": "META",
+          "currency": "USD",
+          "name": "Meta Platforms Inc-A",
+          "weight": 0.0668
+        },
+        {
+          "symbol": "GOOGL",
+          "currency": "USD",
+          "name": "谷歌-A",
+          "weight": 0.0646
+        },
+        {
+          "symbol": "GOOG",
+          "currency": "USD",
+          "name": "谷歌-C",
+          "weight": 0.0603
+        },
+        {
+          "symbol": "AVGO",
+          "currency": "USD",
+          "name": "博通",
+          "weight": 0.0529
+        },
+        {
+          "symbol": "MU",
+          "currency": "USD",
+          "name": "美光科技",
+          "weight": 0.0482
+        },
+        {
+          "symbol": "AMD",
+          "currency": "USD",
+          "name": "超威半导体",
+          "weight": 0.0397
+        },
+        {
+          "symbol": "INTC",
+          "currency": "USD",
+          "name": "英特尔",
+          "weight": 0.0248
+        }
+      ]
+    },
+    {
+      "symbol": "159518",
+      "name": "标普油气ETF嘉实",
+      "asOf": "2026-09-30",
+      "source": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx?type=jjcc&code=159518&topline=10&year=&month=",
+      "members": [
+        {
+          "symbol": "PBF",
+          "currency": "USD",
+          "name": "PBF Energy Inc-A",
+          "weight": 0.0288
+        },
+        {
+          "symbol": "VLO",
+          "currency": "USD",
+          "name": "瓦莱罗能源",
+          "weight": 0.0286
+        },
+        {
+          "symbol": "DINO",
+          "currency": "USD",
+          "name": "HF Sinclair Corp",
+          "weight": 0.0284
+        },
+        {
+          "symbol": "XOM",
+          "currency": "USD",
+          "name": "埃克森美孚",
+          "weight": 0.0284
+        },
+        {
+          "symbol": "MPC",
+          "currency": "USD",
+          "name": "马拉松原油",
+          "weight": 0.0284
+        },
+        {
+          "symbol": "PARR",
+          "currency": "USD",
+          "name": "Par Pacific Holdings Inc",
+          "weight": 0.0281
+        },
+        {
+          "symbol": "PSX",
+          "currency": "USD",
+          "name": "Phillips 66",
+          "weight": 0.0281
+        },
+        {
+          "symbol": "MUR",
+          "currency": "USD",
+          "name": "墨菲石油",
+          "weight": 0.0276
+        },
+        {
+          "symbol": "CVX",
+          "currency": "USD",
+          "name": "雪佛龙",
+          "weight": 0.0274
+        },
+        {
+          "symbol": "DK",
+          "currency": "USD",
+          "name": "Delek US Holdings Inc",
+          "weight": 0.0272
+        }
+      ]
+    },
+    {
+      "symbol": "159529",
+      "name": "标普消费ETF景顺",
+      "asOf": "2026-09-30",
+      "source": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx?type=jjcc&code=159529&topline=10&year=&month=",
+      "members": [
+        {
+          "symbol": "AMZN",
+          "currency": "USD",
+          "name": "亚马逊",
+          "weight": 0.1405
+        },
+        {
+          "symbol": "TSLA",
+          "currency": "USD",
+          "name": "特斯拉",
+          "weight": 0.1373
+        },
+        {
+          "symbol": "WMT",
+          "currency": "USD",
+          "name": "沃尔玛",
+          "weight": 0.0706
+        },
+        {
+          "symbol": "COST",
+          "currency": "USD",
+          "name": "开市客",
+          "weight": 0.0616
+        },
+        {
+          "symbol": "PG",
+          "currency": "USD",
+          "name": "宝洁",
+          "weight": 0.0515
+        },
+        {
+          "symbol": "KO",
+          "currency": "USD",
+          "name": "可口可乐",
+          "weight": 0.0508
+        },
+        {
+          "symbol": "PM",
+          "currency": "USD",
+          "name": "菲利普莫里斯国际",
+          "weight": 0.0454
+        },
+        {
+          "symbol": "HD",
+          "currency": "USD",
+          "name": "家得宝",
+          "weight": 0.0432
+        },
+        {
+          "symbol": "PEP",
+          "currency": "USD",
+          "name": "百事",
+          "weight": 0.0264
+        },
+        {
+          "symbol": "MCD",
+          "currency": "USD",
+          "name": "麦当劳",
+          "weight": 0.0249
+        }
+      ]
+    },
+    {
+      "symbol": "159611",
+      "name": "电力ETF广发",
+      "asOf": "2026-09-30",
+      "source": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx?type=jjcc&code=159611&topline=10&year=&month=",
+      "members": [
+        {
+          "symbol": "600900",
+          "currency": "CNY",
+          "name": "长江电力",
+          "weight": 0.1174
+        },
+        {
+          "symbol": "601985",
+          "currency": "CNY",
+          "name": "中国核电",
+          "weight": 0.0828
+        },
+        {
+          "symbol": "600905",
+          "currency": "CNY",
+          "name": "三峡能源",
+          "weight": 0.0558
+        },
+        {
+          "symbol": "600795",
+          "currency": "CNY",
+          "name": "国电电力",
+          "weight": 0.0528
+        },
+        {
+          "symbol": "600886",
+          "currency": "CNY",
+          "name": "国投电力",
+          "weight": 0.0406
+        },
+        {
+          "symbol": "003816",
+          "currency": "CNY",
+          "name": "中国广核",
+          "weight": 0.0369
+        },
+        {
+          "symbol": "600674",
+          "currency": "CNY",
+          "name": "川投能源",
+          "weight": 0.036
+        },
+        {
+          "symbol": "600157",
+          "currency": "CNY",
+          "name": "永泰能源",
+          "weight": 0.0351
+        },
+        {
+          "symbol": "600011",
+          "currency": "CNY",
+          "name": "华能国际",
+          "weight": 0.0344
+        },
+        {
+          "symbol": "600023",
+          "currency": "CNY",
+          "name": "浙能电力",
+          "weight": 0.0233
+        }
+      ]
+    },
+    {
+      "symbol": "159636",
+      "name": "港股通科技30ETF工银",
+      "asOf": "2026-09-30",
+      "source": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx?type=jjcc&code=159636&topline=10&year=&month=",
+      "members": [
+        {
+          "symbol": "00700",
+          "currency": "HKD",
+          "name": "腾讯控股",
+          "weight": 0.1512
+        },
+        {
+          "symbol": "09988",
+          "currency": "HKD",
+          "name": "阿里巴巴-W",
+          "weight": 0.1496
+        },
+        {
+          "symbol": "01810",
+          "currency": "HKD",
+          "name": "小米集团-W",
+          "weight": 0.0924
+        },
+        {
+          "symbol": "03690",
+          "currency": "HKD",
+          "name": "美团-W",
+          "weight": 0.0787
+        },
+        {
+          "symbol": "09999",
+          "currency": "HKD",
+          "name": "网易",
+          "weight": 0.0579
+        },
+        {
+          "symbol": "00981",
+          "currency": "HKD",
+          "name": "中芯国际",
+          "weight": 0.0572
+        },
+        {
+          "symbol": "01211",
+          "currency": "HKD",
+          "name": "比亚迪股份",
+          "weight": 0.0541
+        },
+        {
+          "symbol": "06160",
+          "currency": "HKD",
+          "name": "百济神州",
+          "weight": 0.0501
+        },
+        {
+          "symbol": "00992",
+          "currency": "HKD",
+          "name": "联想集团",
+          "weight": 0.0467
+        },
+        {
+          "symbol": "02269",
+          "currency": "HKD",
+          "name": "药明生物",
+          "weight": 0.0442
+        }
+      ]
+    },
+    {
+      "symbol": "159667",
+      "name": "工业母机ETF国泰",
+      "asOf": "2026-09-30",
+      "source": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx?type=jjcc&code=159667&topline=10&year=&month=",
+      "members": [
+        {
+          "symbol": "000988",
+          "currency": "CNY",
+          "name": "华工科技",
+          "weight": 0.1239
+        },
+        {
+          "symbol": "002008",
+          "currency": "CNY",
+          "name": "大族激光",
+          "weight": 0.1078
+        },
+        {
+          "symbol": "000657",
+          "currency": "CNY",
+          "name": "中钨高新",
+          "weight": 0.0515
+        },
+        {
+          "symbol": "600549",
+          "currency": "CNY",
+          "name": "厦门钨业",
+          "weight": 0.0496
+        },
+        {
+          "symbol": "301377",
+          "currency": "CNY",
+          "name": "鼎泰高科",
+          "weight": 0.0465
+        },
+        {
+          "symbol": "300124",
+          "currency": "CNY",
+          "name": "汇川技术",
+          "weight": 0.0461
+        },
+        {
+          "symbol": "688017",
+          "currency": "CNY",
+          "name": "绿的谐波",
+          "weight": 0.0425
+        },
+        {
+          "symbol": "002595",
+          "currency": "CNY",
+          "name": "豪迈科技",
+          "weight": 0.0362
+        },
+        {
+          "symbol": "300083",
+          "currency": "CNY",
+          "name": "创世纪",
+          "weight": 0.0311
+        },
+        {
+          "symbol": "002046",
+          "currency": "CNY",
+          "name": "国机精工",
+          "weight": 0.026
+        }
+      ]
+    },
+    {
+      "symbol": "159698",
+      "name": "粮食ETF鹏华",
+      "asOf": "2026-09-30",
+      "source": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx?type=jjcc&code=159698&topline=10&year=&month=",
+      "members": [
+        {
+          "symbol": "000998",
+          "currency": "CNY",
+          "name": "隆平高科",
+          "weight": 0.0849
+        },
+        {
+          "symbol": "600598",
+          "currency": "CNY",
+          "name": "北大荒",
+          "weight": 0.0727
+        },
+        {
+          "symbol": "002215",
+          "currency": "CNY",
+          "name": "诺普信",
+          "weight": 0.0556
+        },
+        {
+          "symbol": "600108",
+          "currency": "CNY",
+          "name": "亚盛集团",
+          "weight": 0.0502
+        },
+        {
+          "symbol": "300189",
+          "currency": "CNY",
+          "name": "神农种业",
+          "weight": 0.0455
+        },
+        {
+          "symbol": "600313",
+          "currency": "CNY",
+          "name": "农发种业",
+          "weight": 0.0396
+        },
+        {
+          "symbol": "601952",
+          "currency": "CNY",
+          "name": "苏垦农发",
+          "weight": 0.0359
+        },
+        {
+          "symbol": "002041",
+          "currency": "CNY",
+          "name": "登海种业",
+          "weight": 0.032
+        },
+        {
+          "symbol": "600354",
+          "currency": "CNY",
+          "name": "敦煌种业",
+          "weight": 0.0317
+        },
+        {
+          "symbol": "000408",
+          "currency": "CNY",
+          "name": "藏格矿业",
+          "weight": 0.0289
+        }
+      ]
+    },
+    {
+      "symbol": "159755",
+      "name": "电池ETF广发",
+      "asOf": "2026-09-30",
+      "source": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx?type=jjcc&code=159755&topline=10&year=&month=",
+      "members": [
+        {
+          "symbol": "002594",
+          "currency": "CNY",
+          "name": "比亚迪",
+          "weight": 0.1664
+        },
+        {
+          "symbol": "300750",
+          "currency": "CNY",
+          "name": "宁德时代",
+          "weight": 0.1354
+        },
+        {
+          "symbol": "002050",
+          "currency": "CNY",
+          "name": "三花智控",
+          "weight": 0.0616
+        },
+        {
+          "symbol": "300014",
+          "currency": "CNY",
+          "name": "亿纬锂能",
+          "weight": 0.0571
+        },
+        {
+          "symbol": "603799",
+          "currency": "CNY",
+          "name": "华友钴业",
+          "weight": 0.0436
+        },
+        {
+          "symbol": "002460",
+          "currency": "CNY",
+          "name": "赣锋锂业",
+          "weight": 0.0389
+        },
+        {
+          "symbol": "600549",
+          "currency": "CNY",
+          "name": "厦门钨业",
+          "weight": 0.036
+        },
+        {
+          "symbol": "002709",
+          "currency": "CNY",
+          "name": "天赐材料",
+          "weight": 0.0345
+        },
+        {
+          "symbol": "300450",
+          "currency": "CNY",
+          "name": "先导智能",
+          "weight": 0.0308
+        },
+        {
+          "symbol": "002080",
+          "currency": "CNY",
+          "name": "中材科技",
+          "weight": 0.0299
+        }
+      ]
+    },
+    {
+      "symbol": "159766",
+      "name": "旅游ETF富国",
+      "asOf": "2026-09-30",
+      "source": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx?type=jjcc&code=159766&topline=10&year=&month=",
+      "members": [
+        {
+          "symbol": "601888",
+          "currency": "CNY",
+          "name": "中国中免",
+          "weight": 0.1411
+        },
+        {
+          "symbol": "600221",
+          "currency": "CNY",
+          "name": "海航控股",
+          "weight": 0.0586
+        },
+        {
+          "symbol": "600115",
+          "currency": "CNY",
+          "name": "中国东航",
+          "weight": 0.054
+        },
+        {
+          "symbol": "600009",
+          "currency": "CNY",
+          "name": "上海机场",
+          "weight": 0.0525
+        },
+        {
+          "symbol": "601111",
+          "currency": "CNY",
+          "name": "中国国航",
+          "weight": 0.0514
+        },
+        {
+          "symbol": "600029",
+          "currency": "CNY",
+          "name": "南方航空",
+          "weight": 0.0495
+        },
+        {
+          "symbol": "300144",
+          "currency": "CNY",
+          "name": "宋城演艺",
+          "weight": 0.044
+        },
+        {
+          "symbol": "600754",
+          "currency": "CNY",
+          "name": "锦江酒店",
+          "weight": 0.0408
+        },
+        {
+          "symbol": "000069",
+          "currency": "CNY",
+          "name": "华侨城A",
+          "weight": 0.0393
+        },
+        {
+          "symbol": "601021",
+          "currency": "CNY",
+          "name": "春秋航空",
+          "weight": 0.0371
+        }
+      ]
+    },
+    {
+      "symbol": "159792",
+      "name": "港股通互联网ETF富国",
+      "asOf": "2026-09-30",
+      "source": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx?type=jjcc&code=159792&topline=10&year=&month=",
+      "members": [
+        {
+          "symbol": "09988",
+          "currency": "HKD",
+          "name": "阿里巴巴-W",
+          "weight": 0.1374
+        },
+        {
+          "symbol": "00700",
+          "currency": "HKD",
+          "name": "腾讯控股",
+          "weight": 0.133
+        },
+        {
+          "symbol": "09888",
+          "currency": "HKD",
+          "name": "百度集团-W",
+          "weight": 0.1175
+        },
+        {
+          "symbol": "01810",
+          "currency": "HKD",
+          "name": "小米集团-W",
+          "weight": 0.0961
+        },
+        {
+          "symbol": "03690",
+          "currency": "HKD",
+          "name": "美团-W",
+          "weight": 0.0932
+        },
+        {
+          "symbol": "09999",
+          "currency": "HKD",
+          "name": "网易",
+          "weight": 0.0776
+        },
+        {
+          "symbol": "01024",
+          "currency": "HKD",
+          "name": "快手-W",
+          "weight": 0.0591
+        },
+        {
+          "symbol": "02423",
+          "currency": "HKD",
+          "name": "贝壳-W",
+          "weight": 0.0583
+        },
+        {
+          "symbol": "06618",
+          "currency": "HKD",
+          "name": "京东健康",
+          "weight": 0.0291
+        },
+        {
+          "symbol": "00020",
+          "currency": "HKD",
+          "name": "商汤-W",
+          "weight": 0.0261
+        }
+      ]
+    },
+    {
+      "symbol": "159851",
+      "name": "金融科技ETF华宝",
+      "asOf": "2026-09-30",
+      "source": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx?type=jjcc&code=159851&topline=10&year=&month=",
+      "members": [
+        {
+          "symbol": "300059",
+          "currency": "CNY",
+          "name": "东方财富",
+          "weight": 0.1083
+        },
+        {
+          "symbol": "300033",
+          "currency": "CNY",
+          "name": "同花顺",
+          "weight": 0.1073
+        },
+        {
+          "symbol": "600570",
+          "currency": "CNY",
+          "name": "恒生电子",
+          "weight": 0.0609
+        },
+        {
+          "symbol": "300803",
+          "currency": "CNY",
+          "name": "指南针",
+          "weight": 0.0582
+        },
+        {
+          "symbol": "300339",
+          "currency": "CNY",
+          "name": "润和软件",
+          "weight": 0.0558
+        },
+        {
+          "symbol": "002065",
+          "currency": "CNY",
+          "name": "东华软件",
+          "weight": 0.03
+        },
+        {
+          "symbol": "000997",
+          "currency": "CNY",
+          "name": "新大陆",
+          "weight": 0.0284
+        },
+        {
+          "symbol": "300085",
+          "currency": "CNY",
+          "name": "银之杰",
+          "weight": 0.0258
+        },
+        {
+          "symbol": "002152",
+          "currency": "CNY",
+          "name": "广电运通",
+          "weight": 0.0228
+        },
+        {
+          "symbol": "300468",
+          "currency": "CNY",
+          "name": "四方精创",
+          "weight": 0.0228
+        }
+      ]
+    },
+    {
+      "symbol": "159870",
+      "name": "化工ETF鹏华",
+      "asOf": "2026-09-30",
+      "source": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx?type=jjcc&code=159870&topline=10&year=&month=",
+      "members": [
+        {
+          "symbol": "600309",
+          "currency": "CNY",
+          "name": "万华化学",
+          "weight": 0.0976
+        },
+        {
+          "symbol": "000792",
+          "currency": "CNY",
+          "name": "盐湖股份",
+          "weight": 0.057
+        },
+        {
+          "symbol": "000408",
+          "currency": "CNY",
+          "name": "藏格矿业",
+          "weight": 0.0418
+        },
+        {
+          "symbol": "600989",
+          "currency": "CNY",
+          "name": "宝丰能源",
+          "weight": 0.0372
+        },
+        {
+          "symbol": "600160",
+          "currency": "CNY",
+          "name": "巨化股份",
+          "weight": 0.0337
+        },
+        {
+          "symbol": "002648",
+          "currency": "CNY",
+          "name": "卫星化学",
+          "weight": 0.0337
+        },
+        {
+          "symbol": "002709",
+          "currency": "CNY",
+          "name": "天赐材料",
+          "weight": 0.0336
+        },
+        {
+          "symbol": "002493",
+          "currency": "CNY",
+          "name": "荣盛石化",
+          "weight": 0.0301
+        },
+        {
+          "symbol": "601208",
+          "currency": "CNY",
+          "name": "东材科技",
+          "weight": 0.0294
+        },
+        {
+          "symbol": "600426",
+          "currency": "CNY",
+          "name": "华鲁恒升",
+          "weight": 0.0282
+        }
+      ]
+    },
+    {
+      "symbol": "159883",
+      "name": "医疗器械ETF永赢",
+      "asOf": "2026-09-30",
+      "source": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx?type=jjcc&code=159883&topline=10&year=&month=",
+      "members": [
+        {
+          "symbol": "300760",
+          "currency": "CNY",
+          "name": "迈瑞医疗",
+          "weight": 0.1469
+        },
+        {
+          "symbol": "688271",
+          "currency": "CNY",
+          "name": "联影医疗",
+          "weight": 0.0797
+        },
+        {
+          "symbol": "300677",
+          "currency": "CNY",
+          "name": "英科医疗",
+          "weight": 0.0351
+        },
+        {
+          "symbol": "688617",
+          "currency": "CNY",
+          "name": "惠泰医疗",
+          "weight": 0.0311
+        },
+        {
+          "symbol": "300832",
+          "currency": "CNY",
+          "name": "新产业",
+          "weight": 0.0297
+        },
+        {
+          "symbol": "002432",
+          "currency": "CNY",
+          "name": "九安医疗",
+          "weight": 0.0297
+        },
+        {
+          "symbol": "688301",
+          "currency": "CNY",
+          "name": "奕瑞科技",
+          "weight": 0.0273
+        },
+        {
+          "symbol": "002223",
+          "currency": "CNY",
+          "name": "鱼跃医疗",
+          "weight": 0.0237
+        },
+        {
+          "symbol": "300003",
+          "currency": "CNY",
+          "name": "乐普医疗",
+          "weight": 0.0226
+        },
+        {
+          "symbol": "300896",
+          "currency": "CNY",
+          "name": "爱美客",
+          "weight": 0.0216
+        }
+      ]
+    },
+    {
+      "symbol": "159892",
+      "name": "恒生医药ETF华夏",
+      "asOf": "2026-09-30",
+      "source": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx?type=jjcc&code=159892&topline=10&year=&month=",
+      "members": [
+        {
+          "symbol": "02269",
+          "currency": "HKD",
+          "name": "药明生物",
+          "weight": 0.1004
+        },
+        {
+          "symbol": "06160",
+          "currency": "HKD",
+          "name": "百济神州",
+          "weight": 0.0936
+        },
+        {
+          "symbol": "01801",
+          "currency": "HKD",
+          "name": "信达生物",
+          "weight": 0.0864
+        },
+        {
+          "symbol": "02359",
+          "currency": "HKD",
+          "name": "药明康德",
+          "weight": 0.0834
+        },
+        {
+          "symbol": "01093",
+          "currency": "HKD",
+          "name": "石药集团",
+          "weight": 0.0676
+        },
+        {
+          "symbol": "09926",
+          "currency": "HKD",
+          "name": "康方生物",
+          "weight": 0.0667
+        },
+        {
+          "symbol": "01548",
+          "currency": "HKD",
+          "name": "金斯瑞生物-一千",
+          "weight": 0.0531
+        },
+        {
+          "symbol": "01177",
+          "currency": "HKD",
+          "name": "中国生物制药",
+          "weight": 0.0489
+        },
+        {
+          "symbol": "03692",
+          "currency": "HKD",
+          "name": "翰森制药",
+          "weight": 0.0445
+        },
+        {
+          "symbol": "06990",
+          "currency": "HKD",
+          "name": "科伦博泰生物",
+          "weight": 0.0312
+        }
+      ]
+    },
+    {
+      "symbol": "159915",
+      "name": "创业板ETF易方达",
+      "asOf": "2026-09-30",
+      "source": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx?type=jjcc&code=159915&topline=10&year=&month=",
+      "members": [
+        {
+          "symbol": "300750",
+          "currency": "CNY",
+          "name": "宁德时代",
+          "weight": 0.1385
+        },
+        {
+          "symbol": "300308",
+          "currency": "CNY",
+          "name": "中际旭创",
+          "weight": 0.1278
+        },
+        {
+          "symbol": "300502",
+          "currency": "CNY",
+          "name": "新易盛",
+          "weight": 0.0885
+        },
+        {
+          "symbol": "300059",
+          "currency": "CNY",
+          "name": "东方财富",
+          "weight": 0.0417
+        },
+        {
+          "symbol": "300394",
+          "currency": "CNY",
+          "name": "天孚通信",
+          "weight": 0.0296
+        },
+        {
+          "symbol": "300408",
+          "currency": "CNY",
+          "name": "三环集团",
+          "weight": 0.0268
+        },
+        {
+          "symbol": "300476",
+          "currency": "CNY",
+          "name": "胜宏科技",
+          "weight": 0.0234
+        },
+        {
+          "symbol": "300274",
+          "currency": "CNY",
+          "name": "阳光电源",
+          "weight": 0.0223
+        },
+        {
+          "symbol": "300604",
+          "currency": "CNY",
+          "name": "长川科技",
+          "weight": 0.0198
+        },
+        {
+          "symbol": "300124",
+          "currency": "CNY",
+          "name": "汇川技术",
+          "weight": 0.019
+        }
+      ]
+    },
+    {
+      "symbol": "159919",
+      "name": "沪深300ETF嘉实",
+      "asOf": "2026-09-30",
+      "source": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx?type=jjcc&code=159919&topline=10&year=&month=",
+      "members": [
+        {
+          "symbol": "300308",
+          "currency": "CNY",
+          "name": "中际旭创",
+          "weight": 0.0358
+        },
+        {
+          "symbol": "600519",
+          "currency": "CNY",
+          "name": "贵州茅台",
+          "weight": 0.0311
+        },
+        {
+          "symbol": "300750",
+          "currency": "CNY",
+          "name": "宁德时代",
+          "weight": 0.0303
+        },
+        {
+          "symbol": "601318",
+          "currency": "CNY",
+          "name": "中国平安",
+          "weight": 0.0225
+        },
+        {
+          "symbol": "300502",
+          "currency": "CNY",
+          "name": "新易盛",
+          "weight": 0.0213
+        },
+        {
+          "symbol": "600036",
+          "currency": "CNY",
+          "name": "招商银行",
+          "weight": 0.0202
+        },
+        {
+          "symbol": "601899",
+          "currency": "CNY",
+          "name": "紫金矿业",
+          "weight": 0.0195
+        },
+        {
+          "symbol": "603259",
+          "currency": "CNY",
+          "name": "药明康德",
+          "weight": 0.0164
+        },
+        {
+          "symbol": "000333",
+          "currency": "CNY",
+          "name": "美的集团",
+          "weight": 0.0154
+        },
+        {
+          "symbol": "600900",
+          "currency": "CNY",
+          "name": "长江电力",
+          "weight": 0.0138
+        }
+      ]
+    },
+    {
+      "symbol": "159992",
+      "name": "创新药ETF银华",
+      "asOf": "2026-09-30",
+      "source": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx?type=jjcc&code=159992&topline=10&year=&month=",
+      "members": [
+        {
+          "symbol": "603259",
+          "currency": "CNY",
+          "name": "药明康德",
+          "weight": 0.1413
+        },
+        {
+          "symbol": "600276",
+          "currency": "CNY",
+          "name": "恒瑞医药",
+          "weight": 0.0829
+        },
+        {
+          "symbol": "300759",
+          "currency": "CNY",
+          "name": "康龙化成",
+          "weight": 0.0442
+        },
+        {
+          "symbol": "002422",
+          "currency": "CNY",
+          "name": "科伦药业",
+          "weight": 0.0431
+        },
+        {
+          "symbol": "002821",
+          "currency": "CNY",
+          "name": "凯莱英",
+          "weight": 0.0358
+        },
+        {
+          "symbol": "688235",
+          "currency": "CNY",
+          "name": "百济神州",
+          "weight": 0.0309
+        },
+        {
+          "symbol": "600196",
+          "currency": "CNY",
+          "name": "复星医药",
+          "weight": 0.0293
+        },
+        {
+          "symbol": "300347",
+          "currency": "CNY",
+          "name": "泰格医药",
+          "weight": 0.0285
+        },
+        {
+          "symbol": "688578",
+          "currency": "CNY",
+          "name": "艾力斯",
+          "weight": 0.0284
+        },
+        {
+          "symbol": "603087",
+          "currency": "CNY",
+          "name": "甘李药业",
+          "weight": 0.0264
+        }
+      ]
+    },
+    {
+      "symbol": "510050",
+      "name": "上证50ETF华夏",
+      "asOf": "2026-09-30",
+      "source": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx?type=jjcc&code=510050&topline=10&year=&month=",
+      "members": [
+        {
+          "symbol": "600519",
+          "currency": "CNY",
+          "name": "贵州茅台",
+          "weight": 0.0819
+        },
+        {
+          "symbol": "601318",
+          "currency": "CNY",
+          "name": "中国平安",
+          "weight": 0.0594
+        },
+        {
+          "symbol": "600036",
+          "currency": "CNY",
+          "name": "招商银行",
+          "weight": 0.0535
+        },
+        {
+          "symbol": "601899",
+          "currency": "CNY",
+          "name": "紫金矿业",
+          "weight": 0.0514
+        },
+        {
+          "symbol": "603259",
+          "currency": "CNY",
+          "name": "药明康德",
+          "weight": 0.0434
+        },
+        {
+          "symbol": "600900",
+          "currency": "CNY",
+          "name": "长江电力",
+          "weight": 0.0366
+        },
+        {
+          "symbol": "688256",
+          "currency": "CNY",
+          "name": "寒武纪",
+          "weight": 0.033
+        },
+        {
+          "symbol": "601166",
+          "currency": "CNY",
+          "name": "兴业银行",
+          "weight": 0.032
+        },
+        {
+          "symbol": "601398",
+          "currency": "CNY",
+          "name": "工商银行",
+          "weight": 0.028
+        },
+        {
+          "symbol": "600030",
+          "currency": "CNY",
+          "name": "中信证券",
+          "weight": 0.0264
+        }
+      ]
+    },
+    {
+      "symbol": "510300",
+      "name": "沪深300ETF华泰柏瑞",
+      "asOf": "2026-09-30",
+      "source": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx?type=jjcc&code=510300&topline=10&year=&month=",
+      "members": [
+        {
+          "symbol": "300308",
+          "currency": "CNY",
+          "name": "中际旭创",
+          "weight": 0.0356
+        },
+        {
+          "symbol": "600519",
+          "currency": "CNY",
+          "name": "贵州茅台",
+          "weight": 0.0309
+        },
+        {
+          "symbol": "300750",
+          "currency": "CNY",
+          "name": "宁德时代",
+          "weight": 0.0303
+        },
+        {
+          "symbol": "601318",
+          "currency": "CNY",
+          "name": "中国平安",
+          "weight": 0.0223
+        },
+        {
+          "symbol": "300502",
+          "currency": "CNY",
+          "name": "新易盛",
+          "weight": 0.0213
+        },
+        {
+          "symbol": "600036",
+          "currency": "CNY",
+          "name": "招商银行",
+          "weight": 0.0201
+        },
+        {
+          "symbol": "601899",
+          "currency": "CNY",
+          "name": "紫金矿业",
+          "weight": 0.0193
+        },
+        {
+          "symbol": "603259",
+          "currency": "CNY",
+          "name": "药明康德",
+          "weight": 0.0163
+        },
+        {
+          "symbol": "000333",
+          "currency": "CNY",
+          "name": "美的集团",
+          "weight": 0.0153
+        },
+        {
+          "symbol": "600900",
+          "currency": "CNY",
+          "name": "长江电力",
+          "weight": 0.0137
+        }
+      ]
+    },
+    {
+      "symbol": "510500",
+      "name": "中证500ETF南方",
+      "asOf": "2026-09-30",
+      "source": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx?type=jjcc&code=510500&topline=10&year=&month=",
+      "members": [
+        {
+          "symbol": "688498",
+          "currency": "CNY",
+          "name": "源杰科技",
+          "weight": 0.0166
+        },
+        {
+          "symbol": "300604",
+          "currency": "CNY",
+          "name": "长川科技",
+          "weight": 0.0109
+        },
+        {
+          "symbol": "688120",
+          "currency": "CNY",
+          "name": "华海清科",
+          "weight": 0.0092
+        },
+        {
+          "symbol": "688347",
+          "currency": "CNY",
+          "name": "华虹宏力",
+          "weight": 0.0089
+        },
+        {
+          "symbol": "300857",
+          "currency": "CNY",
+          "name": "协创数据",
+          "weight": 0.0088
+        },
+        {
+          "symbol": "688361",
+          "currency": "CNY",
+          "name": "中科飞测",
+          "weight": 0.0087
+        },
+        {
+          "symbol": "002281",
+          "currency": "CNY",
+          "name": "光迅科技",
+          "weight": 0.0083
+        },
+        {
+          "symbol": "002436",
+          "currency": "CNY",
+          "name": "兴森科技",
+          "weight": 0.0072
+        },
+        {
+          "symbol": "688002",
+          "currency": "CNY",
+          "name": "睿创微纳",
+          "weight": 0.0069
+        },
+        {
+          "symbol": "002008",
+          "currency": "CNY",
+          "name": "大族激光",
+          "weight": 0.0068
+        }
+      ]
+    },
+    {
+      "symbol": "512010",
+      "name": "医药ETF易方达",
+      "asOf": "2026-09-30",
+      "source": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx?type=jjcc&code=512010&topline=10&year=&month=",
+      "members": [
+        {
+          "symbol": "603259",
+          "currency": "CNY",
+          "name": "药明康德",
+          "weight": 0.3544
+        },
+        {
+          "symbol": "600276",
+          "currency": "CNY",
+          "name": "恒瑞医药",
+          "weight": 0.1802
+        },
+        {
+          "symbol": "300760",
+          "currency": "CNY",
+          "name": "迈瑞医疗",
+          "weight": 0.0837
+        },
+        {
+          "symbol": "688271",
+          "currency": "CNY",
+          "name": "联影医疗",
+          "weight": 0.0454
+        },
+        {
+          "symbol": "002422",
+          "currency": "CNY",
+          "name": "科伦药业",
+          "weight": 0.0389
+        },
+        {
+          "symbol": "000538",
+          "currency": "CNY",
+          "name": "云南白药",
+          "weight": 0.0385
+        },
+        {
+          "symbol": "002001",
+          "currency": "CNY",
+          "name": "新和成",
+          "weight": 0.0341
+        },
+        {
+          "symbol": "300015",
+          "currency": "CNY",
+          "name": "爱尔眼科",
+          "weight": 0.0318
+        },
+        {
+          "symbol": "600436",
+          "currency": "CNY",
+          "name": "片仔癀",
+          "weight": 0.0304
+        },
+        {
+          "symbol": "600196",
+          "currency": "CNY",
+          "name": "复星医药",
+          "weight": 0.0261
+        }
+      ]
+    },
+    {
+      "symbol": "512070",
+      "name": "证券保险ETF易方达",
+      "asOf": "2026-09-30",
+      "source": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx?type=jjcc&code=512070&topline=10&year=&month=",
+      "members": [
+        {
+          "symbol": "601318",
+          "currency": "CNY",
+          "name": "中国平安",
+          "weight": 0.2668
+        },
+        {
+          "symbol": "600030",
+          "currency": "CNY",
+          "name": "中信证券",
+          "weight": 0.1186
+        },
+        {
+          "symbol": "300059",
+          "currency": "CNY",
+          "name": "东方财富",
+          "weight": 0.1058
+        },
+        {
+          "symbol": "601211",
+          "currency": "CNY",
+          "name": "国泰海通",
+          "weight": 0.0894
+        },
+        {
+          "symbol": "601601",
+          "currency": "CNY",
+          "name": "中国太保",
+          "weight": 0.0499
+        },
+        {
+          "symbol": "601688",
+          "currency": "CNY",
+          "name": "华泰证券",
+          "weight": 0.0489
+        },
+        {
+          "symbol": "600999",
+          "currency": "CNY",
+          "name": "招商证券",
+          "weight": 0.0297
+        },
+        {
+          "symbol": "601628",
+          "currency": "CNY",
+          "name": "中国人寿",
+          "weight": 0.0287
+        },
+        {
+          "symbol": "000776",
+          "currency": "CNY",
+          "name": "广发证券",
+          "weight": 0.0276
+        },
+        {
+          "symbol": "601336",
+          "currency": "CNY",
+          "name": "新华保险",
+          "weight": 0.022
+        }
+      ]
+    },
+    {
+      "symbol": "512170",
+      "name": "医疗ETF华宝",
+      "asOf": "2026-09-30",
+      "source": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx?type=jjcc&code=512170&topline=10&year=&month=",
+      "members": [
+        {
+          "symbol": "603259",
+          "currency": "CNY",
+          "name": "药明康德",
+          "weight": 0.1445
+        },
+        {
+          "symbol": "300760",
+          "currency": "CNY",
+          "name": "迈瑞医疗",
+          "weight": 0.0939
+        },
+        {
+          "symbol": "688271",
+          "currency": "CNY",
+          "name": "联影医疗",
+          "weight": 0.062
+        },
+        {
+          "symbol": "300759",
+          "currency": "CNY",
+          "name": "康龙化成",
+          "weight": 0.0549
+        },
+        {
+          "symbol": "300015",
+          "currency": "CNY",
+          "name": "爱尔眼科",
+          "weight": 0.0432
+        },
+        {
+          "symbol": "002821",
+          "currency": "CNY",
+          "name": "凯莱英",
+          "weight": 0.0431
+        },
+        {
+          "symbol": "300347",
+          "currency": "CNY",
+          "name": "泰格医药",
+          "weight": 0.0345
+        },
+        {
+          "symbol": "300677",
+          "currency": "CNY",
+          "name": "英科医疗",
+          "weight": 0.0268
+        },
+        {
+          "symbol": "688617",
+          "currency": "CNY",
+          "name": "惠泰医疗",
+          "weight": 0.0254
+        },
+        {
+          "symbol": "603127",
+          "currency": "CNY",
+          "name": "昭衍新药",
+          "weight": 0.0249
+        }
+      ]
+    },
+    {
+      "symbol": "512200",
+      "name": "房地产ETF南方",
+      "asOf": "2026-09-30",
+      "source": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx?type=jjcc&code=512200&topline=10&year=&month=",
+      "members": [
+        {
+          "symbol": "600048",
+          "currency": "CNY",
+          "name": "保利发展",
+          "weight": 0.0943
+        },
+        {
+          "symbol": "000002",
+          "currency": "CNY",
+          "name": "万科A",
+          "weight": 0.0663
+        },
+        {
+          "symbol": "001979",
+          "currency": "CNY",
+          "name": "招商蛇口",
+          "weight": 0.0625
+        },
+        {
+          "symbol": "600895",
+          "currency": "CNY",
+          "name": "张江高科",
+          "weight": 0.0591
+        },
+        {
+          "symbol": "600246",
+          "currency": "CNY",
+          "name": "万通发展",
+          "weight": 0.0444
+        },
+        {
+          "symbol": "002244",
+          "currency": "CNY",
+          "name": "滨江集团",
+          "weight": 0.0286
+        },
+        {
+          "symbol": "600208",
+          "currency": "CNY",
+          "name": "衢州发展",
+          "weight": 0.0282
+        },
+        {
+          "symbol": "601155",
+          "currency": "CNY",
+          "name": "新城控股",
+          "weight": 0.0268
+        },
+        {
+          "symbol": "600663",
+          "currency": "CNY",
+          "name": "陆家嘴",
+          "weight": 0.0258
+        },
+        {
+          "symbol": "000620",
+          "currency": "CNY",
+          "name": "盈新发展",
+          "weight": 0.0245
+        }
+      ]
+    },
+    {
+      "symbol": "512400",
+      "name": "有色金属ETF南方",
+      "asOf": "2026-09-30",
+      "source": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx?type=jjcc&code=512400&topline=10&year=&month=",
+      "members": [
+        {
+          "symbol": "601899",
+          "currency": "CNY",
+          "name": "紫金矿业",
+          "weight": 0.1141
+        },
+        {
+          "symbol": "603993",
+          "currency": "CNY",
+          "name": "洛阳钼业",
+          "weight": 0.0755
+        },
+        {
+          "symbol": "600111",
+          "currency": "CNY",
+          "name": "北方稀土",
+          "weight": 0.0458
+        },
+        {
+          "symbol": "601600",
+          "currency": "CNY",
+          "name": "中国铝业",
+          "weight": 0.0363
+        },
+        {
+          "symbol": "600988",
+          "currency": "CNY",
+          "name": "赤峰黄金",
+          "weight": 0.0337
+        },
+        {
+          "symbol": "600489",
+          "currency": "CNY",
+          "name": "中金黄金",
+          "weight": 0.0326
+        },
+        {
+          "symbol": "601168",
+          "currency": "CNY",
+          "name": "西部矿业",
+          "weight": 0.0302
+        },
+        {
+          "symbol": "000408",
+          "currency": "CNY",
+          "name": "藏格矿业",
+          "weight": 0.0284
+        },
+        {
+          "symbol": "000807",
+          "currency": "CNY",
+          "name": "云铝股份",
+          "weight": 0.0279
+        },
+        {
+          "symbol": "603799",
+          "currency": "CNY",
+          "name": "华友钴业",
+          "weight": 0.0272
+        }
+      ]
+    },
+    {
+      "symbol": "512660",
+      "name": "军工ETF国泰",
+      "asOf": "2026-09-30",
+      "source": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx?type=jjcc&code=512660&topline=10&year=&month=",
+      "members": [
+        {
+          "symbol": "600150",
+          "currency": "CNY",
+          "name": "中国船舶",
+          "weight": 0.1242
+        },
+        {
+          "symbol": "688002",
+          "currency": "CNY",
+          "name": "睿创微纳",
+          "weight": 0.0472
+        },
+        {
+          "symbol": "600893",
+          "currency": "CNY",
+          "name": "航发动力",
+          "weight": 0.0376
+        },
+        {
+          "symbol": "600760",
+          "currency": "CNY",
+          "name": "中航沈飞",
+          "weight": 0.0358
+        },
+        {
+          "symbol": "002179",
+          "currency": "CNY",
+          "name": "中航光电",
+          "weight": 0.0306
+        },
+        {
+          "symbol": "002625",
+          "currency": "CNY",
+          "name": "光启技术",
+          "weight": 0.0294
+        },
+        {
+          "symbol": "300395",
+          "currency": "CNY",
+          "name": "菲利华",
+          "weight": 0.0285
+        },
+        {
+          "symbol": "600482",
+          "currency": "CNY",
+          "name": "中国动力",
+          "weight": 0.0275
+        },
+        {
+          "symbol": "600879",
+          "currency": "CNY",
+          "name": "航天电子",
+          "weight": 0.0259
+        },
+        {
+          "symbol": "600118",
+          "currency": "CNY",
+          "name": "中国卫星",
+          "weight": 0.0236
+        }
+      ]
+    },
+    {
+      "symbol": "512690",
+      "name": "酒ETF鹏华",
+      "asOf": "2026-09-30",
+      "source": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx?type=jjcc&code=512690&topline=10&year=&month=",
+      "members": [
+        {
+          "symbol": "600519",
+          "currency": "CNY",
+          "name": "贵州茅台",
+          "weight": 0.1619
+        },
+        {
+          "symbol": "600809",
+          "currency": "CNY",
+          "name": "山西汾酒",
+          "weight": 0.1224
+        },
+        {
+          "symbol": "000568",
+          "currency": "CNY",
+          "name": "泸州老窖",
+          "weight": 0.116
+        },
+        {
+          "symbol": "000858",
+          "currency": "CNY",
+          "name": "五粮液",
+          "weight": 0.1109
+        },
+        {
+          "symbol": "603369",
+          "currency": "CNY",
+          "name": "今世缘",
+          "weight": 0.0508
+        },
+        {
+          "symbol": "002304",
+          "currency": "CNY",
+          "name": "洋河股份",
+          "weight": 0.049
+        },
+        {
+          "symbol": "600600",
+          "currency": "CNY",
+          "name": "青岛啤酒",
+          "weight": 0.0432
+        },
+        {
+          "symbol": "000729",
+          "currency": "CNY",
+          "name": "燕京啤酒",
+          "weight": 0.0377
+        },
+        {
+          "symbol": "000596",
+          "currency": "CNY",
+          "name": "古井贡酒",
+          "weight": 0.0369
+        },
+        {
+          "symbol": "002568",
+          "currency": "CNY",
+          "name": "百润股份",
+          "weight": 0.0247
+        }
+      ]
+    },
+    {
+      "symbol": "512800",
+      "name": "银行ETF华宝",
+      "asOf": "2026-09-30",
+      "source": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx?type=jjcc&code=512800&topline=10&year=&month=",
+      "members": [
+        {
+          "symbol": "600036",
+          "currency": "CNY",
+          "name": "招商银行",
+          "weight": 0.1505
+        },
+        {
+          "symbol": "601166",
+          "currency": "CNY",
+          "name": "兴业银行",
+          "weight": 0.093
+        },
+        {
+          "symbol": "601398",
+          "currency": "CNY",
+          "name": "工商银行",
+          "weight": 0.0816
+        },
+        {
+          "symbol": "601328",
+          "currency": "CNY",
+          "name": "交通银行",
+          "weight": 0.0628
+        },
+        {
+          "symbol": "601288",
+          "currency": "CNY",
+          "name": "农业银行",
+          "weight": 0.0609
+        },
+        {
+          "symbol": "600919",
+          "currency": "CNY",
+          "name": "江苏银行",
+          "weight": 0.055
+        },
+        {
+          "symbol": "600000",
+          "currency": "CNY",
+          "name": "浦发银行",
+          "weight": 0.0384
+        },
+        {
+          "symbol": "002142",
+          "currency": "CNY",
+          "name": "宁波银行",
+          "weight": 0.0357
+        },
+        {
+          "symbol": "000001",
+          "currency": "CNY",
+          "name": "平安银行",
+          "weight": 0.0342
+        },
+        {
+          "symbol": "601229",
+          "currency": "CNY",
+          "name": "上海银行",
+          "weight": 0.0295
+        }
+      ]
+    },
+    {
+      "symbol": "512880",
+      "name": "证券ETF国泰",
+      "asOf": "2026-09-30",
+      "source": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx?type=jjcc&code=512880&topline=10&year=&month=",
+      "members": [
+        {
+          "symbol": "600030",
+          "currency": "CNY",
+          "name": "中信证券",
+          "weight": 0.1438
+        },
+        {
+          "symbol": "300059",
+          "currency": "CNY",
+          "name": "东方财富",
+          "weight": 0.1283
+        },
+        {
+          "symbol": "601211",
+          "currency": "CNY",
+          "name": "国泰海通",
+          "weight": 0.1086
+        },
+        {
+          "symbol": "601688",
+          "currency": "CNY",
+          "name": "华泰证券",
+          "weight": 0.0593
+        },
+        {
+          "symbol": "600999",
+          "currency": "CNY",
+          "name": "招商证券",
+          "weight": 0.0361
+        },
+        {
+          "symbol": "000776",
+          "currency": "CNY",
+          "name": "广发证券",
+          "weight": 0.0334
+        },
+        {
+          "symbol": "600958",
+          "currency": "CNY",
+          "name": "东方证券",
+          "weight": 0.0258
+        },
+        {
+          "symbol": "000166",
+          "currency": "CNY",
+          "name": "申万宏源",
+          "weight": 0.0225
+        },
+        {
+          "symbol": "601377",
+          "currency": "CNY",
+          "name": "兴业证券",
+          "weight": 0.0225
+        },
+        {
+          "symbol": "601995",
+          "currency": "CNY",
+          "name": "中金公司",
+          "weight": 0.0205
+        }
+      ]
+    },
+    {
+      "symbol": "512950",
+      "name": "央企改革ETF华夏",
+      "asOf": "2026-09-30",
+      "source": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx?type=jjcc&code=512950&topline=10&year=&month=",
+      "members": [
+        {
+          "symbol": "002415",
+          "currency": "CNY",
+          "name": "海康威视",
+          "weight": 0.0551
+        },
+        {
+          "symbol": "600406",
+          "currency": "CNY",
+          "name": "国电南瑞",
+          "weight": 0.0441
+        },
+        {
+          "symbol": "002916",
+          "currency": "CNY",
+          "name": "深南电路",
+          "weight": 0.0373
+        },
+        {
+          "symbol": "600584",
+          "currency": "CNY",
+          "name": "长电科技",
+          "weight": 0.0366
+        },
+        {
+          "symbol": "600150",
+          "currency": "CNY",
+          "name": "中国船舶",
+          "weight": 0.0347
+        },
+        {
+          "symbol": "600036",
+          "currency": "CNY",
+          "name": "招商银行",
+          "weight": 0.0331
+        },
+        {
+          "symbol": "600900",
+          "currency": "CNY",
+          "name": "长江电力",
+          "weight": 0.032
+        },
+        {
+          "symbol": "601857",
+          "currency": "CNY",
+          "name": "中国石油",
+          "weight": 0.0316
+        },
+        {
+          "symbol": "601088",
+          "currency": "CNY",
+          "name": "中国神华",
+          "weight": 0.0291
+        },
+        {
+          "symbol": "688981",
+          "currency": "CNY",
+          "name": "中芯国际",
+          "weight": 0.0287
+        }
+      ]
+    },
+    {
+      "symbol": "513050",
+      "name": "中概互联网ETF易方达",
+      "asOf": "2026-09-30",
+      "source": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx?type=jjcc&code=513050&topline=10&year=&month=",
+      "members": [
+        {
+          "symbol": "00700",
+          "currency": "HKD",
+          "name": "腾讯控股",
+          "weight": 0.3118
+        },
+        {
+          "symbol": "09988",
+          "currency": "HKD",
+          "name": "阿里巴巴-W",
+          "weight": 0.272
+        },
+        {
+          "symbol": "PDD",
+          "currency": "USD",
+          "name": "拼多多",
+          "weight": 0.0692
+        },
+        {
+          "symbol": "01810",
+          "currency": "HKD",
+          "name": "小米集团-W",
+          "weight": 0.0599
+        },
+        {
+          "symbol": "03690",
+          "currency": "HKD",
+          "name": "美团-W",
+          "weight": 0.0582
+        },
+        {
+          "symbol": "09999",
+          "currency": "HKD",
+          "name": "网易",
+          "weight": 0.0483
+        },
+        {
+          "symbol": "09618",
+          "currency": "HKD",
+          "name": "京东集团-SW",
+          "weight": 0.0339
+        },
+        {
+          "symbol": "09961",
+          "currency": "HKD",
+          "name": "携程集团-S",
+          "weight": 0.0261
+        },
+        {
+          "symbol": "09888",
+          "currency": "HKD",
+          "name": "百度集团-W",
+          "weight": 0.0244
+        },
+        {
+          "symbol": "02423",
+          "currency": "HKD",
+          "name": "贝壳-W",
+          "weight": 0.0123
+        }
+      ]
+    },
+    {
+      "symbol": "513090",
+      "name": "香港证券ETF易方达",
+      "asOf": "2026-09-30",
+      "source": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx?type=jjcc&code=513090&topline=10&year=&month=",
+      "members": [
+        {
+          "symbol": "06030",
+          "currency": "HKD",
+          "name": "中信证券",
+          "weight": 0.1649
+        },
+        {
+          "symbol": "00388",
+          "currency": "HKD",
+          "name": "香港交易所",
+          "weight": 0.14
+        },
+        {
+          "symbol": "02611",
+          "currency": "HKD",
+          "name": "国泰海通",
+          "weight": 0.119
+        },
+        {
+          "symbol": "03908",
+          "currency": "HKD",
+          "name": "中金公司",
+          "weight": 0.1051
+        },
+        {
+          "symbol": "01776",
+          "currency": "HKD",
+          "name": "广发证券",
+          "weight": 0.0824
+        },
+        {
+          "symbol": "06886",
+          "currency": "HKD",
+          "name": "华泰证券",
+          "weight": 0.08
+        },
+        {
+          "symbol": "06881",
+          "currency": "HKD",
+          "name": "中国银河",
+          "weight": 0.0747
+        },
+        {
+          "symbol": "06066",
+          "currency": "HKD",
+          "name": "中信建投证券",
+          "weight": 0.0418
+        },
+        {
+          "symbol": "01788",
+          "currency": "HKD",
+          "name": "国泰君安国际",
+          "weight": 0.0347
+        },
+        {
+          "symbol": "06099",
+          "currency": "HKD",
+          "name": "招商证券",
+          "weight": 0.031
+        }
+      ]
+    },
+    {
+      "symbol": "513120",
+      "name": "港股创新药ETF广发",
+      "asOf": "2026-09-30",
+      "source": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx?type=jjcc&code=513120&topline=10&year=&month=",
+      "members": [
+        {
+          "symbol": "02269",
+          "currency": "HKD",
+          "name": "药明生物",
+          "weight": 0.1035
+        },
+        {
+          "symbol": "06160",
+          "currency": "HKD",
+          "name": "百济神州",
+          "weight": 0.0969
+        },
+        {
+          "symbol": "01801",
+          "currency": "HKD",
+          "name": "信达生物",
+          "weight": 0.0939
+        },
+        {
+          "symbol": "02359",
+          "currency": "HKD",
+          "name": "药明康德",
+          "weight": 0.0898
+        },
+        {
+          "symbol": "01093",
+          "currency": "HKD",
+          "name": "石药集团",
+          "weight": 0.069
+        },
+        {
+          "symbol": "09926",
+          "currency": "HKD",
+          "name": "康方生物",
+          "weight": 0.0679
+        },
+        {
+          "symbol": "01548",
+          "currency": "HKD",
+          "name": "金斯瑞生物-一千",
+          "weight": 0.0574
+        },
+        {
+          "symbol": "03692",
+          "currency": "HKD",
+          "name": "翰森制药",
+          "weight": 0.0545
+        },
+        {
+          "symbol": "01177",
+          "currency": "HKD",
+          "name": "中国生物制药",
+          "weight": 0.0543
+        },
+        {
+          "symbol": "02268",
+          "currency": "HKD",
+          "name": "药明合联",
+          "weight": 0.0347
+        }
+      ]
+    },
+    {
+      "symbol": "513190",
+      "name": "港股通金融ETF华夏",
+      "asOf": "2026-09-30",
+      "source": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx?type=jjcc&code=513190&topline=10&year=&month=",
+      "members": [
+        {
+          "symbol": "00939",
+          "currency": "HKD",
+          "name": "建设银行",
+          "weight": 0.1568
+        },
+        {
+          "symbol": "01398",
+          "currency": "HKD",
+          "name": "工商银行",
+          "weight": 0.1556
+        },
+        {
+          "symbol": "03988",
+          "currency": "HKD",
+          "name": "中国银行",
+          "weight": 0.1109
+        },
+        {
+          "symbol": "02318",
+          "currency": "HKD",
+          "name": "中国平安",
+          "weight": 0.107
+        },
+        {
+          "symbol": "03968",
+          "currency": "HKD",
+          "name": "招商银行",
+          "weight": 0.0644
+        },
+        {
+          "symbol": "02628",
+          "currency": "HKD",
+          "name": "中国人寿",
+          "weight": 0.057
+        },
+        {
+          "symbol": "01288",
+          "currency": "HKD",
+          "name": "农业银行",
+          "weight": 0.0555
+        },
+        {
+          "symbol": "03328",
+          "currency": "HKD",
+          "name": "交通银行",
+          "weight": 0.0399
+        },
+        {
+          "symbol": "02328",
+          "currency": "HKD",
+          "name": "中国财险",
+          "weight": 0.031
+        },
+        {
+          "symbol": "02601",
+          "currency": "HKD",
+          "name": "中国太保",
+          "weight": 0.0213
+        }
+      ]
+    },
+    {
+      "symbol": "513290",
+      "name": "纳指生物科技ETF汇添富",
+      "asOf": "2026-09-30",
+      "source": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx?type=jjcc&code=513290&topline=10&year=&month=",
+      "members": [
+        {
+          "symbol": "GILD",
+          "currency": "USD",
+          "name": "吉利德科学",
+          "weight": 0.0832
+        },
+        {
+          "symbol": "AMGN",
+          "currency": "USD",
+          "name": "安进",
+          "weight": 0.0801
+        },
+        {
+          "symbol": "VRTX",
+          "currency": "USD",
+          "name": "福泰制药",
+          "weight": 0.0784
+        },
+        {
+          "symbol": "MRNA",
+          "currency": "USD",
+          "name": "Moderna Inc",
+          "weight": 0.0514
+        },
+        {
+          "symbol": "REGN",
+          "currency": "USD",
+          "name": "再生元制药",
+          "weight": 0.0513
+        },
+        {
+          "symbol": "RVMD",
+          "currency": "USD",
+          "name": "Revolution Medicines Inc",
+          "weight": 0.0294
+        },
+        {
+          "symbol": "BIIB",
+          "currency": "USD",
+          "name": "生化基因",
+          "weight": 0.0223
+        },
+        {
+          "symbol": "ALNY",
+          "currency": "USD",
+          "name": "Alnylam Pharmaceuticals Inc",
+          "weight": 0.0221
+        },
+        {
+          "symbol": "ROIV",
+          "currency": "USD",
+          "name": "Roivant Sciences Ltd",
+          "weight": 0.0177
+        },
+        {
+          "symbol": "ARGX",
+          "currency": "USD",
+          "name": "argenx SE ADR",
+          "weight": 0.0175
+        }
+      ]
+    },
+    {
+      "symbol": "513630",
+      "name": "港股低波红利ETF摩根",
+      "asOf": "2026-09-30",
+      "source": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx?type=jjcc&code=513630&topline=10&year=&month=",
+      "members": [
+        {
+          "symbol": "02688",
+          "currency": "HKD",
+          "name": "新奥能源",
+          "weight": 0.029
+        },
+        {
+          "symbol": "03360",
+          "currency": "HKD",
+          "name": "远东宏信",
+          "weight": 0.0285
+        },
+        {
+          "symbol": "00902",
+          "currency": "HKD",
+          "name": "华能国际电力股份",
+          "weight": 0.0285
+        },
+        {
+          "symbol": "00384",
+          "currency": "HKD",
+          "name": "中国燃气",
+          "weight": 0.0264
+        },
+        {
+          "symbol": "01997",
+          "currency": "HKD",
+          "name": "九龙仓置业",
+          "weight": 0.0263
+        },
+        {
+          "symbol": "00728",
+          "currency": "HKD",
+          "name": "中国电信",
+          "weight": 0.0251
+        },
+        {
+          "symbol": "00293",
+          "currency": "HKD",
+          "name": "国泰航空",
+          "weight": 0.0242
+        },
+        {
+          "symbol": "00144",
+          "currency": "HKD",
+          "name": "招商局港口",
+          "weight": 0.0239
+        },
+        {
+          "symbol": "00101",
+          "currency": "HKD",
+          "name": "恒隆地产",
+          "weight": 0.0236
+        },
+        {
+          "symbol": "00941",
+          "currency": "HKD",
+          "name": "中国移动",
+          "weight": 0.0236
+        }
+      ]
+    },
+    {
+      "symbol": "513750",
+      "name": "港股通非银ETF广发",
+      "asOf": "2026-09-30",
+      "source": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx?type=jjcc&code=513750&topline=10&year=&month=",
+      "members": [
+        {
+          "symbol": "01299",
+          "currency": "HKD",
+          "name": "友邦保险",
+          "weight": 0.1481
+        },
+        {
+          "symbol": "00388",
+          "currency": "HKD",
+          "name": "香港交易所",
+          "weight": 0.1467
+        },
+        {
+          "symbol": "02318",
+          "currency": "HKD",
+          "name": "中国平安",
+          "weight": 0.1357
+        },
+        {
+          "symbol": "02628",
+          "currency": "HKD",
+          "name": "中国人寿",
+          "weight": 0.1001
+        },
+        {
+          "symbol": "02328",
+          "currency": "HKD",
+          "name": "中国财险",
+          "weight": 0.0545
+        },
+        {
+          "symbol": "01339",
+          "currency": "HKD",
+          "name": "中国人民保险集团",
+          "weight": 0.0537
+        },
+        {
+          "symbol": "01336",
+          "currency": "HKD",
+          "name": "新华保险",
+          "weight": 0.0467
+        },
+        {
+          "symbol": "02601",
+          "currency": "HKD",
+          "name": "中国太保",
+          "weight": 0.0454
+        },
+        {
+          "symbol": "00966",
+          "currency": "HKD",
+          "name": "中国太平",
+          "weight": 0.0445
+        },
+        {
+          "symbol": "06030",
+          "currency": "HKD",
+          "name": "中信证券",
+          "weight": 0.0286
+        }
+      ]
+    },
+    {
+      "symbol": "515170",
+      "name": "食品饮料ETF华夏",
+      "asOf": "2026-09-30",
+      "source": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx?type=jjcc&code=515170&topline=10&year=&month=",
+      "members": [
+        {
+          "symbol": "600887",
+          "currency": "CNY",
+          "name": "伊利股份",
+          "weight": 0.1635
+        },
+        {
+          "symbol": "600519",
+          "currency": "CNY",
+          "name": "贵州茅台",
+          "weight": 0.1514
+        },
+        {
+          "symbol": "000858",
+          "currency": "CNY",
+          "name": "五粮液",
+          "weight": 0.1297
+        },
+        {
+          "symbol": "600809",
+          "currency": "CNY",
+          "name": "山西汾酒",
+          "weight": 0.0538
+        },
+        {
+          "symbol": "603288",
+          "currency": "CNY",
+          "name": "海天味业",
+          "weight": 0.0528
+        },
+        {
+          "symbol": "000568",
+          "currency": "CNY",
+          "name": "泸州老窖",
+          "weight": 0.0507
+        },
+        {
+          "symbol": "605499",
+          "currency": "CNY",
+          "name": "东鹏饮料",
+          "weight": 0.0289
+        },
+        {
+          "symbol": "600298",
+          "currency": "CNY",
+          "name": "安琪酵母",
+          "weight": 0.0217
+        },
+        {
+          "symbol": "002304",
+          "currency": "CNY",
+          "name": "洋河股份",
+          "weight": 0.0214
+        },
+        {
+          "symbol": "603156",
+          "currency": "CNY",
+          "name": "养元饮品",
+          "weight": 0.021
+        }
+      ]
+    },
+    {
+      "symbol": "515210",
+      "name": "钢铁ETF国泰",
+      "asOf": "2026-09-30",
+      "source": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx?type=jjcc&code=515210&topline=10&year=&month=",
+      "members": [
+        {
+          "symbol": "600019",
+          "currency": "CNY",
+          "name": "宝钢股份",
+          "weight": 0.1135
+        },
+        {
+          "symbol": "600010",
+          "currency": "CNY",
+          "name": "包钢股份",
+          "weight": 0.0972
+        },
+        {
+          "symbol": "002756",
+          "currency": "CNY",
+          "name": "永兴材料",
+          "weight": 0.0454
+        },
+        {
+          "symbol": "001203",
+          "currency": "CNY",
+          "name": "大中矿业",
+          "weight": 0.0421
+        },
+        {
+          "symbol": "000708",
+          "currency": "CNY",
+          "name": "中信特钢",
+          "weight": 0.0407
+        },
+        {
+          "symbol": "002318",
+          "currency": "CNY",
+          "name": "久立特材",
+          "weight": 0.0375
+        },
+        {
+          "symbol": "000932",
+          "currency": "CNY",
+          "name": "华菱钢铁",
+          "weight": 0.0373
+        },
+        {
+          "symbol": "600282",
+          "currency": "CNY",
+          "name": "南钢股份",
+          "weight": 0.0344
+        },
+        {
+          "symbol": "000778",
+          "currency": "CNY",
+          "name": "新兴铸管",
+          "weight": 0.026
+        },
+        {
+          "symbol": "000709",
+          "currency": "CNY",
+          "name": "河钢股份",
+          "weight": 0.0259
+        }
+      ]
+    },
+    {
+      "symbol": "515220",
+      "name": "煤炭ETF国泰",
+      "asOf": "2026-09-30",
+      "source": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx?type=jjcc&code=515220&topline=10&year=&month=",
+      "members": [
+        {
+          "symbol": "601088",
+          "currency": "CNY",
+          "name": "中国神华",
+          "weight": 0.1053
+        },
+        {
+          "symbol": "601225",
+          "currency": "CNY",
+          "name": "陕西煤业",
+          "weight": 0.1048
+        },
+        {
+          "symbol": "600188",
+          "currency": "CNY",
+          "name": "兖矿能源",
+          "weight": 0.0864
+        },
+        {
+          "symbol": "600256",
+          "currency": "CNY",
+          "name": "广汇能源",
+          "weight": 0.0776
+        },
+        {
+          "symbol": "601898",
+          "currency": "CNY",
+          "name": "中煤能源",
+          "weight": 0.0655
+        },
+        {
+          "symbol": "000983",
+          "currency": "CNY",
+          "name": "山西焦煤",
+          "weight": 0.0478
+        },
+        {
+          "symbol": "601699",
+          "currency": "CNY",
+          "name": "潞安环能",
+          "weight": 0.0467
+        },
+        {
+          "symbol": "601918",
+          "currency": "CNY",
+          "name": "新集能源",
+          "weight": 0.0456
+        },
+        {
+          "symbol": "600985",
+          "currency": "CNY",
+          "name": "淮北矿业",
+          "weight": 0.0442
+        },
+        {
+          "symbol": "600348",
+          "currency": "CNY",
+          "name": "华阳股份",
+          "weight": 0.0416
+        }
+      ]
+    },
+    {
+      "symbol": "515790",
+      "name": "光伏ETF华泰柏瑞",
+      "asOf": "2026-09-30",
+      "source": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx?type=jjcc&code=515790&topline=10&year=&month=",
+      "members": [
+        {
+          "symbol": "600089",
+          "currency": "CNY",
+          "name": "特变电工",
+          "weight": 0.0912
+        },
+        {
+          "symbol": "601012",
+          "currency": "CNY",
+          "name": "隆基绿能",
+          "weight": 0.0746
+        },
+        {
+          "symbol": "300274",
+          "currency": "CNY",
+          "name": "阳光电源",
+          "weight": 0.0708
+        },
+        {
+          "symbol": "300757",
+          "currency": "CNY",
+          "name": "罗博特科",
+          "weight": 0.0688
+        },
+        {
+          "symbol": "600905",
+          "currency": "CNY",
+          "name": "三峡能源",
+          "weight": 0.0553
+        },
+        {
+          "symbol": "600438",
+          "currency": "CNY",
+          "name": "通威股份",
+          "weight": 0.0341
+        },
+        {
+          "symbol": "002129",
+          "currency": "CNY",
+          "name": "TCL中环",
+          "weight": 0.0326
+        },
+        {
+          "symbol": "300751",
+          "currency": "CNY",
+          "name": "迈为股份",
+          "weight": 0.0325
+        },
+        {
+          "symbol": "601877",
+          "currency": "CNY",
+          "name": "正泰电器",
+          "weight": 0.0294
+        },
+        {
+          "symbol": "300316",
+          "currency": "CNY",
+          "name": "晶盛机电",
+          "weight": 0.0258
+        }
+      ]
+    },
+    {
+      "symbol": "516150",
+      "name": "稀土ETF嘉实",
+      "asOf": "2026-09-30",
+      "source": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx?type=jjcc&code=516150&topline=10&year=&month=",
+      "members": [
+        {
+          "symbol": "600111",
+          "currency": "CNY",
+          "name": "北方稀土",
+          "weight": 0.135
+        },
+        {
+          "symbol": "000831",
+          "currency": "CNY",
+          "name": "中国稀土",
+          "weight": 0.0626
+        },
+        {
+          "symbol": "600010",
+          "currency": "CNY",
+          "name": "包钢股份",
+          "weight": 0.0536
+        },
+        {
+          "symbol": "601600",
+          "currency": "CNY",
+          "name": "中国铝业",
+          "weight": 0.0532
+        },
+        {
+          "symbol": "002340",
+          "currency": "CNY",
+          "name": "格林美",
+          "weight": 0.0498
+        },
+        {
+          "symbol": "002600",
+          "currency": "CNY",
+          "name": "领益智造",
+          "weight": 0.0495
+        },
+        {
+          "symbol": "002202",
+          "currency": "CNY",
+          "name": "金风科技",
+          "weight": 0.0474
+        },
+        {
+          "symbol": "600392",
+          "currency": "CNY",
+          "name": "盛和资源",
+          "weight": 0.0452
+        },
+        {
+          "symbol": "600549",
+          "currency": "CNY",
+          "name": "厦门钨业",
+          "weight": 0.0447
+        },
+        {
+          "symbol": "600206",
+          "currency": "CNY",
+          "name": "有研新材",
+          "weight": 0.0441
+        }
+      ]
+    },
+    {
+      "symbol": "516160",
+      "name": "新能源ETF南方",
+      "asOf": "2026-09-30",
+      "source": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx?type=jjcc&code=516160&topline=10&year=&month=",
+      "members": [
+        {
+          "symbol": "300750",
+          "currency": "CNY",
+          "name": "宁德时代",
+          "weight": 0.0935
+        },
+        {
+          "symbol": "300274",
+          "currency": "CNY",
+          "name": "阳光电源",
+          "weight": 0.0534
+        },
+        {
+          "symbol": "600089",
+          "currency": "CNY",
+          "name": "特变电工",
+          "weight": 0.039
+        },
+        {
+          "symbol": "300014",
+          "currency": "CNY",
+          "name": "亿纬锂能",
+          "weight": 0.0338
+        },
+        {
+          "symbol": "601985",
+          "currency": "CNY",
+          "name": "中国核电",
+          "weight": 0.0333
+        },
+        {
+          "symbol": "601012",
+          "currency": "CNY",
+          "name": "隆基绿能",
+          "weight": 0.0303
+        },
+        {
+          "symbol": "300757",
+          "currency": "CNY",
+          "name": "罗博特科",
+          "weight": 0.0275
+        },
+        {
+          "symbol": "603799",
+          "currency": "CNY",
+          "name": "华友钴业",
+          "weight": 0.0237
+        },
+        {
+          "symbol": "600905",
+          "currency": "CNY",
+          "name": "三峡能源",
+          "weight": 0.0224
+        },
+        {
+          "symbol": "002460",
+          "currency": "CNY",
+          "name": "赣锋锂业",
+          "weight": 0.0219
+        }
+      ]
+    },
+    {
+      "symbol": "517520",
+      "name": "黄金股ETF永赢",
+      "asOf": "2026-09-30",
+      "source": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx?type=jjcc&code=517520&topline=10&year=&month=",
+      "members": [
+        {
+          "symbol": "601899",
+          "currency": "CNY",
+          "name": "紫金矿业",
+          "weight": 0.1096
+        },
+        {
+          "symbol": "600988",
+          "currency": "CNY",
+          "name": "赤峰黄金",
+          "weight": 0.0954
+        },
+        {
+          "symbol": "600489",
+          "currency": "CNY",
+          "name": "中金黄金",
+          "weight": 0.0922
+        },
+        {
+          "symbol": "600547",
+          "currency": "CNY",
+          "name": "山东黄金",
+          "weight": 0.0712
+        },
+        {
+          "symbol": "000975",
+          "currency": "CNY",
+          "name": "山金国际",
+          "weight": 0.0547
+        },
+        {
+          "symbol": "02099",
+          "currency": "HKD",
+          "name": "中国黄金国际",
+          "weight": 0.0439
+        },
+        {
+          "symbol": "01818",
+          "currency": "HKD",
+          "name": "招金矿业",
+          "weight": 0.0381
+        },
+        {
+          "symbol": "002155",
+          "currency": "CNY",
+          "name": "湖南黄金",
+          "weight": 0.0367
+        },
+        {
+          "symbol": "02899",
+          "currency": "HKD",
+          "name": "紫金矿业",
+          "weight": 0.0365
+        },
+        {
+          "symbol": "02259",
+          "currency": "HKD",
+          "name": "紫金黄金国际",
+          "weight": 0.0325
+        }
+      ]
+    },
+    {
+      "symbol": "560080",
+      "name": "中药ETF汇添富",
+      "asOf": "2026-09-30",
+      "source": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx?type=jjcc&code=560080&topline=10&year=&month=",
+      "members": [
+        {
+          "symbol": "000538",
+          "currency": "CNY",
+          "name": "云南白药",
+          "weight": 0.1012
+        },
+        {
+          "symbol": "600436",
+          "currency": "CNY",
+          "name": "片仔癀",
+          "weight": 0.0983
+        },
+        {
+          "symbol": "000423",
+          "currency": "CNY",
+          "name": "东阿阿胶",
+          "weight": 0.0606
+        },
+        {
+          "symbol": "000623",
+          "currency": "CNY",
+          "name": "吉林敖东",
+          "weight": 0.0487
+        },
+        {
+          "symbol": "002317",
+          "currency": "CNY",
+          "name": "众生药业",
+          "weight": 0.0478
+        },
+        {
+          "symbol": "600085",
+          "currency": "CNY",
+          "name": "同仁堂",
+          "weight": 0.0476
+        },
+        {
+          "symbol": "000999",
+          "currency": "CNY",
+          "name": "华润三九",
+          "weight": 0.0471
+        },
+        {
+          "symbol": "600332",
+          "currency": "CNY",
+          "name": "白云山",
+          "weight": 0.0405
+        },
+        {
+          "symbol": "002603",
+          "currency": "CNY",
+          "name": "以岭药业",
+          "weight": 0.0375
+        },
+        {
+          "symbol": "600535",
+          "currency": "CNY",
+          "name": "天士力",
+          "weight": 0.0306
+        }
+      ]
+    },
+    {
+      "symbol": "560860",
+      "name": "工业有色ETF万家",
+      "asOf": "2026-09-30",
+      "source": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx?type=jjcc&code=560860&topline=10&year=&month=",
+      "members": [
+        {
+          "symbol": "603993",
+          "currency": "CNY",
+          "name": "洛阳钼业",
+          "weight": 0.1163
+        },
+        {
+          "symbol": "600111",
+          "currency": "CNY",
+          "name": "北方稀土",
+          "weight": 0.0705
+        },
+        {
+          "symbol": "601600",
+          "currency": "CNY",
+          "name": "中国铝业",
+          "weight": 0.056
+        },
+        {
+          "symbol": "601168",
+          "currency": "CNY",
+          "name": "西部矿业",
+          "weight": 0.0466
+        },
+        {
+          "symbol": "000807",
+          "currency": "CNY",
+          "name": "云铝股份",
+          "weight": 0.0431
+        },
+        {
+          "symbol": "600549",
+          "currency": "CNY",
+          "name": "厦门钨业",
+          "weight": 0.0388
+        },
+        {
+          "symbol": "000657",
+          "currency": "CNY",
+          "name": "中钨高新",
+          "weight": 0.038
+        },
+        {
+          "symbol": "000630",
+          "currency": "CNY",
+          "name": "铜陵有色",
+          "weight": 0.0368
+        },
+        {
+          "symbol": "600673",
+          "currency": "CNY",
+          "name": "东阳光",
+          "weight": 0.0362
+        },
+        {
+          "symbol": "000426",
+          "currency": "CNY",
+          "name": "兴业银锡",
+          "weight": 0.0354
+        }
+      ]
+    },
+    {
+      "symbol": "588000",
+      "name": "科创50ETF华夏",
+      "asOf": "2026-09-30",
+      "source": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx?type=jjcc&code=588000&topline=10&year=&month=",
+      "members": [
+        {
+          "symbol": "688256",
+          "currency": "CNY",
+          "name": "寒武纪",
+          "weight": 0.0961
+        },
+        {
+          "symbol": "688012",
+          "currency": "CNY",
+          "name": "中微公司",
+          "weight": 0.0777
+        },
+        {
+          "symbol": "688008",
+          "currency": "CNY",
+          "name": "澜起科技",
+          "weight": 0.0756
+        },
+        {
+          "symbol": "688981",
+          "currency": "CNY",
+          "name": "中芯国际",
+          "weight": 0.0743
+        },
+        {
+          "symbol": "688041",
+          "currency": "CNY",
+          "name": "海光信息",
+          "weight": 0.0687
+        },
+        {
+          "symbol": "688498",
+          "currency": "CNY",
+          "name": "源杰科技",
+          "weight": 0.0581
+        },
+        {
+          "symbol": "688072",
+          "currency": "CNY",
+          "name": "拓荆科技",
+          "weight": 0.0457
+        },
+        {
+          "symbol": "688347",
+          "currency": "CNY",
+          "name": "华虹宏力",
+          "weight": 0.0312
+        },
+        {
+          "symbol": "688120",
+          "currency": "CNY",
+          "name": "华海清科",
+          "weight": 0.0309
+        },
+        {
+          "symbol": "688361",
+          "currency": "CNY",
+          "name": "中科飞测",
+          "weight": 0.0309
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "generatedAt": "2026-12-17T20:56:26.228Z",
+    "universeSize": 52,
+    "coverage": {
+      "live": 50,
+      "local": 0,
+      "failed": 2,
+      "liveSymbols": [
+        "510300",
+        "510500",
+        "159915",
+        "510050",
+        "588000",
+        "159919",
+        "159131",
+        "159206",
+        "159326",
+        "159509",
+        "159518",
+        "159529",
+        "159611",
+        "159636",
+        "159667",
+        "159698",
+        "159755",
+        "159766",
+        "159792",
+        "159851",
+        "159870",
+        "159883",
+        "159892",
+        "159992",
+        "512010",
+        "512070",
+        "512170",
+        "512200",
+        "512400",
+        "512660",
+        "512690",
+        "512800",
+        "512880",
+        "512950",
+        "513050",
+        "513090",
+        "513120",
+        "513190",
+        "513290",
+        "513630",
+        "513750",
+        "515170",
+        "515210",
+        "515220",
+        "515790",
+        "516150",
+        "516160",
+        "517520",
+        "560080",
+        "560860"
+      ],
+      "localSymbols": [],
+      "failedSymbols": [
+        "513130",
+        "513310"
+      ]
+    },
+    "gaps": [
+      {
+        "symbol": "513130",
+        "kind": "local-skip",
+        "detail": "parse-null"
+      },
+      {
+        "symbol": "513310",
+        "kind": "korea-fund",
+        "detail": "中韩半导体ETF华泰柏瑞"
+      }
+    ],
+    "note": "季报前十大，非指数成分；asOf 为持仓截止日，非公告发布日"
+  }
+}

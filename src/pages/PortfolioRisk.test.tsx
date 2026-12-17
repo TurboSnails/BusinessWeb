@@ -1,0 +1,185 @@
+// @vitest-environment jsdom
+import { MemoryRouter } from 'react-router-dom'
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+import { STORAGE_KEY, serializeBackup } from '../features/return-attribution/storage'
+import { emptyLedger, type Ledger } from '../features/return-attribution/types'
+import { resetPlanRepositoryForTests } from '../features/investment-plan/repository'
+import { loadDataJson } from '../utils/dataJson'
+import PortfolioRisk from './PortfolioRisk'
+
+vi.mock('../utils/dataJson',()=>({loadDataJson:vi.fn()}))
+const load = vi.mocked(loadDataJson)
+const date='2025-01-10'
+const funds = {holdings:{
+  QQQ:{asOf:date,all:[['NVDA',0.2],['GOOG',0.3],['GOOGL',0.5]]},
+  SPY:{asOf:date,top:[{ticker:'NVDA',weight:0.1},{ticker:'AAPL',weight:0.2}]},
+  SMH:{asOf:date,top:[{ticker:'NVDA',weight:0.4}]},
+}}
+const index={asOf:date,items:[
+  {m:'us',c:'NVDA',n:'英伟达',s:'信息技术'},
+  {m:'us',c:'AAPL',n:'苹果',s:'信息技术'},
+  {m:'us',c:'GOOGL',n:'谷歌',s:'通信服务'},
+]}
+function ledger():Ledger{
+  const base={date,fee:'0.00',tax:'0.00'}
+  const holdings=[['QQQ','50.00'],['SPY','20.00'],['NVDA','10.00']]
+  return {
+    ...emptyLedger(date),rates:{USD:'7'},
+    entries:[...holdings.map(([symbol,amount])=>({...base,id:symbol,kind:'opening' as const,currency:'USD' as const,rate:'7',shares:'1',symbol,amount})),
+      {...base,id:'cash',kind:'deposit',currency:'CNY',rate:'1',amount:'140.00'}],
+    marks: holdings.map(([symbol,amount])=>({currency:'USD',shares:'1',symbol,amount})),
+  }
+}
+const mount=(suffix='')=>render(<MemoryRouter initialEntries={['/invest/portfolio-risk'+suffix]}><PortfolioRisk/></MemoryRouter>)
+const button=(name:string)=>fireEvent.click(screen.getByRole('button',{name}))
+beforeEach(()=>{
+  load.mockImplementation(async(file)=>file==='tech-etf-compare.json'?funds:index)
+})
+afterEach(()=>{cleanup();localStorage.clear();load.mockReset();resetPlanRepositoryForTests()})
+
+it('无账本时不请求，不混入示例或研究持仓，体验后不写入',async()=>{
+  mount()
+  expect(screen.getByText(/还没有收益账本/)).toBeTruthy()
+  expect(load).not.toHaveBeenCalled()
+  button('查看示例')
+  expect(await screen.findByText('合并后的集中度')).toBeTruthy()
+  expect(screen.getByText(/虚拟权重/)).toBeTruthy()
+  button('本机计划')
+  expect(screen.getByText('本机还没有投资计划。')).toBeTruthy()
+  expect(screen.queryByText('合并后的集中度')).toBeNull()
+  expect(localStorage.getItem(STORAGE_KEY)).toBeNull()
+})
+
+it('只用汇率折算一次，合并同类股、直接与基金，逐项核对行业、重合和模拟跌幅',async()=>{
+  const original=serializeBackup(ledger())
+  localStorage.setItem(STORAGE_KEY,original)
+  const {container}=mount()
+  await screen.findByText('合并后的集中度')
+  expect(load.mock.calls.map(c=>c[0]).sort()).toEqual(['company-index.json','tech-etf-compare.json'])
+  expect(container.querySelector('.pr-weight')?.textContent).toMatch(/66.00%.*14.00%.*20.00%/)
+  const rects=Array.from(container.querySelectorAll('.pr-weight rect'))
+  expect(rects.reduce((s,r)=>s+Number(r.getAttribute('width')),0)).toBeCloseTo(1)
+  expect(container.querySelector('.pr-kpis')?.textContent).toMatch(/40.00%.*66.00%.*22.00%/)
+  expect(container.querySelectorAll('.pr-detail')).toHaveLength(3)
+  fireEvent.click(screen.getByRole('checkbox'))
+  const only=container.querySelector('.pr-detail')!
+  expect(only.textContent).toMatch(/英伟达.*3 个来源.*直接 10.00%.*基金 12.00%.*22.00%.*4.40%/)
+  fireEvent.change(screen.getByRole('combobox'),{target:{value:'30'}})
+  expect(only.textContent).toContain('6.60%')
+  button('行业集中')
+  expect(container.querySelectorAll('.pr-detail')[1].textContent).toMatch(/信息技术.*26.00%.*7.80%/)
+  button('两项重合')
+  expect(screen.getByText('已知重合占总资产 2.00%')).toBeTruthy()
+  fireEvent.change(screen.getByLabelText('持仓二'),{target:{value:'USD:NVDA'}})
+  expect(screen.getByText('已知重合占总资产 10.00%')).toBeTruthy()
+  button('穿透明细')
+  expect(screen.getByText('SPY · USD').closest('.pr-coverage')?.textContent).toContain('未穿透 14.00%')
+  expect(localStorage.getItem(STORAGE_KEY)).toBe(original)
+})
+
+it('损坏、缺估值与纯现金独立处理，跨标签页刷新后不保留旧分析',async()=>{
+  localStorage.setItem(STORAGE_KEY,serializeBackup(ledger()))
+  mount()
+  await screen.findByText('合并后的集中度')
+  const change=(raw:string)=>act(()=>{localStorage.setItem(STORAGE_KEY,raw);window.dispatchEvent(new Event('storage'))})
+  change('bad')
+  expect(screen.getByText(/校验未通过/)).toBeTruthy()
+  expect(screen.queryByText('合并后的集中度')).toBeNull()
+  change(serializeBackup({...ledger(),marks:[]}))
+  expect(screen.getByText(/还缺少期末估值/)).toBeTruthy()
+  change(serializeBackup({...emptyLedger(date),entries:ledger().entries.slice(-1)}))
+  expect(screen.getByText(/现金占总资产 100%/)).toBeTruthy()
+})
+
+it('资料失败时可重试，晚于估值日的基金清单不回填',async()=>{
+  localStorage.setItem(STORAGE_KEY,serializeBackup(ledger()))
+  load.mockRejectedValueOnce(Error()).mockRejectedValueOnce(Error())
+  mount()
+  await screen.findByRole('alert')
+  load.mockResolvedValueOnce({holdings:{...funds.holdings,QQQ:{...funds.holdings.QQQ,asOf:'2025-01-11'}}})
+  button('重新加载')
+  await waitFor(()=>expect(screen.getByText(/有基金清单晚于估值日/)).toBeTruthy())
+  button('穿透明细')
+  expect(screen.getByText(/晚于估值日，未采用/)).toBeTruthy()
+  expect(load.mock.calls[2][1]?.fresh).toBe(true)
+})
+
+it('单源失败时仅展示能识别的部分，不能把未知基金当直接持股',async()=>{
+  localStorage.setItem(STORAGE_KEY,serializeBackup(ledger()))
+  load.mockRejectedValueOnce(Error())
+  const {container}=mount()
+  expect((await screen.findByRole('alert')).textContent).toContain('ETF 成分')
+  expect(container.querySelector('.pr-weight')?.textContent).toMatch(/10.00%.*70.00%.*20.00%/)
+  button('两项重合')
+  expect(screen.getByText(/至少需要两项/)).toBeTruthy()
+})
+
+it('跨市场示例可分开复查，境内基金只纳入明确披露权重并提供来源',async()=>{
+  const {container}=mount('?source=cross')
+  await screen.findByText('按市场分开')
+  expect(container.querySelector('.pr-kpis')?.textContent).toContain('601318 / 02318')
+  expect(container.querySelector('.pr-detail')?.textContent).toContain('配对依据')
+  const allocation=container.querySelector('.pr-weight')?.textContent
+  button('按市场分开')
+  expect(container.querySelector('.pr-kpis')?.textContent).not.toContain('601318 / 02318')
+  expect(container.querySelector('.pr-weight')?.textContent).toBe(allocation)
+  button('穿透明细')
+  expect(screen.getAllByText('核对基金持仓 ↗').some(x=>x.closest('a')?.href.includes('510300'))).toBe(true)
+  expect(localStorage.getItem(STORAGE_KEY)).toBeNull()
+})
+
+it('回放按需取固定区间，换窗不沿用旧结果，缺行情时不报零收益',async()=>{
+  mount('?source=example')
+  await screen.findByText('合并后的集中度')
+  const dates=['2020-02-21','2020-02-28','2020-03-06','2020-03-13','2020-03-20']
+  load.mockResolvedValueOnce({id:'covid',start:dates[0],end:dates.at(-1),prices:{'USD:QQQ':{dates,values:[100,95,90,75,80],weekly:true}}})
+  fireEvent.click(screen.getByRole('button',{name:/历史压力回放/}))
+  expect(await screen.findByText('−8.75%')).toBeTruthy()
+  expect(screen.getAllByText('−7.00%').length).toBeGreaterThan(0)
+  expect(screen.getByText(/可能遗漏周内低点/)).toBeTruthy()
+  const slider=screen.getByRole('slider')
+  fireEvent.change(slider,{target:{value:'1'}})
+  expect(slider.getAttribute('aria-valuetext')).toContain('2020-02-28')
+  expect(load.mock.calls.at(-1)?.[0]).toBe('portfolio-replay-covid.json')
+  load.mockRejectedValueOnce(new Error('network'))
+  fireEvent.change(screen.getByLabelText(/历史区间/),{target:{value:'rates'}})
+  expect(await screen.findByText('重新读取')).toBeTruthy()
+  expect(screen.queryByText('−8.75%')).toBeNull()
+  load.mockResolvedValueOnce({id:'rates',start:'2022-01-07',end:'2022-10-14',prices:{'USD:OTHER':{dates,values:[1,2,3,4,5]}}})
+  button('重新读取')
+  expect(await screen.findByText(/暂不计算涨跌/)).toBeTruthy()
+})
+
+it('全持仓按基金替换，明确缺行和权重为零，回切时还原摘要',async()=>{
+  mount('?source=cross')
+  await screen.findByText('合并后的集中度')
+  const initial=document.querySelector('.pr-weight')?.textContent
+  const members=Array.from({length:12},(_,i)=>({currency:'CNY',symbol:String(600100+i),weight:i?0.08:0,name:'样本'+i}))
+  load.mockResolvedValueOnce({usd:{},domestic:{funds:[{
+    symbol:'510300',name:'样本基金',asOf:'2026-06-30',members,source:'eastmoney',
+    reportedCount:13,unparsedCount:1,tailRoundedCount:1,
+  }]}})
+  button('全持仓穿透')
+  await screen.findByText(/本次读入 1 份明细/)
+  expect(document.querySelector('.pr-weight')?.textContent).not.toBe(initial)
+  button('穿透明细')
+  expect(screen.getByText(/原表 13 项/).textContent).toContain('未识别 1 项')
+  expect(screen.getByText(/样本基金/).textContent).toContain('部分清单')
+  button('最新摘要')
+  expect(document.querySelector('.pr-weight')?.textContent).toBe(initial)
+  expect(load.mock.calls.filter(c=>c[0]==='portfolio-full.json')).toHaveLength(1)
+})
+
+it('外币现金可单独回放，缺少汇率不能借用固定结果',async()=>{
+  const cash={...emptyLedger('2025-01-11'),entries:[{...ledger().entries.at(-1)!,currency:'USD' as const,rate:'7'}],rates:{USD:'7'}}
+  localStorage.setItem(STORAGE_KEY,serializeBackup(cash))
+  mount()
+  const dates=['2020-02-21','2020-03-05','2020-03-20']
+  load.mockResolvedValueOnce({id:'covid',start:dates[0],end:dates[2],prices:{},fx:{USD:{dates,values:[7,6.9,7.7]}}})
+  fireEvent.click(screen.getByRole('button',{name:/历史压力回放/}))
+  expect(await screen.findByText(/汇率影响 \+10.00 个百分点/)).toBeTruthy()
+  load.mockResolvedValueOnce({id:'rates',start:'2022-01-07',end:'2022-10-14',prices:{}})
+  fireEvent.change(screen.getByLabelText(/历史区间/),{target:{value:'rates'}})
+  expect(await screen.findByText(/区间汇率暂不可用/)).toBeTruthy()
+})

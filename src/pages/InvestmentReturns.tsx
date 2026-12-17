@@ -80,6 +80,7 @@ export default function InvestmentReturns() {
         <p>{hasRows ? ledger.entries[0].date + ' 至 ' + ledger.asOf + ' · 人民币元' : '个人账本 · 人民币计价'}</p>
       </div>
       {demo ? <button className="ra-btn" onClick={cancel}>返回我的账本</button> : home && <div className="ra-actions">
+        <Link className="ra-text" to="/invest/portfolio-risk">组合底层风险 ↗</Link>
         <button className="ra-text" onClick={() => open('example')}>查看演示</button>
         {(!book.error || book.raw !== null) && <button className="ra-text" onClick={() => open('backup')}>备份与恢复</button>}
       </div>}

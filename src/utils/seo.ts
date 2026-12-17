@@ -58,6 +58,7 @@ const EXACT: Record<string, RouteSeo> = {
   '/invest/start': { title: '从这里开始｜普通人投资入门自测', description: '5 分钟自测：先确认该不该投，再看适合先打底、省心、结合还是研究路线；定下检查日。答案只存在你的浏览器，不构成投资建议、不承诺收益。' },
   '/invest/my-plan': { title: '我的持仓｜今日盈亏、累计盈亏与组合风险', description: '查看作者模拟组合的持仓明细、各仓盈亏、收益对比与风险分布。', noindex: true },
   '/invest/returns': { title: '收益归因｜个人投资流水与盈亏分解', description: '按本机流水核对本金、证券价差、分红、汇兑损益和交易税费。', noindex: true },
+  '/invest/portfolio-risk': { title: '组合底层风险｜持仓穿透与行业集中度', description: '查看个股和基金背后的跨市场公司敞口、行业分布与共同持仓，进行静态压力测试和历史压力回放。', noindex: true },
   '/invest/decision-quality': { title: '个人决策质量｜投资决策复盘', description: '核对投资依据、证伪条件和执行纪律，跟踪反复出现的错误。', noindex: true },
   '/invest/dashboard': { title: '投资决策仪表盘｜六维市场观察', description: '对照美股、A 股和港股的六维市场读数，检查本周变化、组合风险与历史判断。', noindex: true },
   '/invest/etf': { title: 'ETF 投资指南', description: 'ETF 的选择、定投与网格交易思路。' },

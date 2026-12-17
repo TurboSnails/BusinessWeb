@@ -427,6 +427,7 @@ export default function MyPlan(): JSX.Element {
               </details>
               <details className="ip-details">
                 <summary>组合视图：币种与市场敞口</summary>
+                <p className="ip-muted"><Link to="/invest/portfolio-risk?source=plan">分析研究持仓的底层公司和行业 ↗</Link></p>
                 <PortfolioView doc={snapshot.document} />
               </details>
               <details className="ip-details">

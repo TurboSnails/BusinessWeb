@@ -46,6 +46,7 @@ function Portfolio({risk}:{risk:RiskView}) {
         <p>前三大占比 <b>{share(risk.topShare)}</b>　现金 <b>{share(risk.cashShare)}</b></p>
         <small>估值日 {risk.asOf}{risk.stale && ' · 待更新'}</small>
       </> : <p>{risk.status==='empty'?'还没有本机账本。':risk.reason} <Link to={returns}>{risk.status==='empty'?'录入期初持仓':'查看账本'}</Link></p>}
+      <p><Link to="/invest/portfolio-risk">组合底层风险 ↗</Link> <small>公司重合与行业集中</small></p>
     </article>
     <article>
       <Heading icon={ChartNoAxesCombined} to={ok?returns+'#performance':returns}>收益归因</Heading>
