@@ -53,6 +53,33 @@ test('investment search preserves the parent page for tabs and nested platform s
   }
 })
 
+test('index panorama lists every packaged index as a direct full-page entry under its parent', async () => {
+  const { readIndexPanorama } = await import('./lib/index-panorama-catalog.mjs')
+  const rows = readIndexPanorama(resolve('.'))
+  const parentIndex = index.entries.findIndex(e => e.u === '/index-panorama/')
+  assert.ok(parentIndex >= 0 && rows.length > 0)
+  const parent = index.entries[parentIndex]
+  const entries = index.entries.filter(e => e.u.startsWith('/index-panorama/#/index/'))
+  assert.equal(entries.length, rows.length)
+  assert.equal(new Set(entries.map(e => e.u)).size, rows.length)
+  assert.equal(new Set(entries.map(e => e.t)).size, rows.length)
+  for (const row of rows) {
+    const entry = entries.find(e => e.u === `/index-panorama/#/index/${encodeURIComponent(row.code)}`)
+    assert.ok(entry, row.code)
+    assert.equal(entry.t, `${row.name}（${row.code}）`)
+    assert.deepEqual([entry.k, entry.c, entry.f, index.entries[entry.up]?.u], ['tab', parent.c, 1, '/index-panorama/'])
+  }
+  // 中证与申万的同名行业保留数据包里的真实名字，靠代码与说明区分
+  for (const [name, codes] of [['食品饮料', ['930653.CSI', '801120.SI']], ['有色金属', ['000819.SH', '801050.SI']]]) {
+    const same = entries.filter(e => e.t.startsWith(name + '（'))
+    assert.deepEqual(same.map(e => e.t).sort(), codes.map(c => `${name}（${c}）`).sort())
+    assert.ok(same.some(e => e.s.includes('申万一级行业')) && same.some(e => e.s.includes('中证')), name)
+  }
+  for (const code of ['000300.SH', '399006.SZ', 'HSI.HK', 'SPX.US', '801010.SI', 'H30184.CSI']) {
+    assert.ok(entries.some(e => e.t.includes(code)), code)
+  }
+})
+
 test('private routes and editorial book sources are absent from entries and shards', () => {
   const pattern = /^\/(?:knowledge(?:[/?#]|$)|life\/my-analysis|blog\/write|grid-trading\/records\/|research-notes\/company\/)|(?:#owner-sync|\/edit|\.zip)(?:[?#]|$)|审稿建议|修订记录/
   for (const path of [...index.entries.map(e => e.u), ...shards.flatMap(s => s.chunks.flatMap(c => [c.e, c.u ?? '']))]) {

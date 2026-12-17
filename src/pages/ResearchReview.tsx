@@ -6,9 +6,10 @@ import PageHero from '../components/PageHero'
 import InvestmentOutline from '../components/InvestmentOutline'
 import { Badge, Callout, Card, Page, Stat, StatGrid, TableWrap } from '../components/ui'
 import {
-  DECISIONS, DONT, INVESTOR_FINDINGS, LEDGER_SNAPSHOT, LITERATURE, RESEARCH_FINDINGS, REVIEW_AS_OF, ROADMAP,
+  DECISIONS, DONT, OWNER_EXPOSURE_AS_OF, INVESTOR_FINDINGS, LEDGER_SNAPSHOT, LITERATURE, RESEARCH_FINDINGS, REVIEW_AS_OF, ROADMAP,
   ownerExposure, type Finding,
 } from '../features/research-review/reviewData'
+import MyDecisionReview from '../features/research-review/MyDecisionReview'
 import '../styles/research-review.css'
 
 const TONE_LABEL: Record<Finding['tone'], string> = { danger: '影响最大', warn: '要补', info: '可以补' }
@@ -35,12 +36,14 @@ export default function ResearchReview(): JSX.Element {
   const ex = ownerExposure()
   return (
     <Page className="rr-page">
-      <PageHero icon={<ClipboardCheck size={22} />} title="复盘：还要补什么" subtitle={`${REVIEW_AS_OF} · 从投资人和研究者两个角度看这个项目。只是建议清单，做不做、先做哪个由你定。`} />
+      <PageHero icon={<ClipboardCheck size={22} />} title="复盘：还要补什么" subtitle={`上方是只读的「我的决策复盘」：本机候选记录里每家公司最近的理由、证伪条件和下次复查日；下方是 ${REVIEW_AS_OF} 作者存档的改进建议清单，做不做由你定。`} />
+
+      <MyDecisionReview />
 
       <p className="rr-archive" role="note">
         <Badge tone="warm">存档快照</Badge>
         <strong>{REVIEW_AS_OF}</strong>
-        <span>下方评估与台账停在这一天，不随持仓和研究进展更新；当前状态以模拟组合与研究台账为准。</span>
+        <span>下方评估与台账停在这一天，不随持仓和研究进展更新；当前状态以模拟组合与研究台账为准。唯一例外是「几个读数」里标注「现算」的两项。</span>
       </p>
 
       <InvestmentOutline label="复盘目录" items={[
@@ -61,14 +64,14 @@ export default function ResearchReview(): JSX.Element {
       <section className="rr-section" aria-labelledby="rr-now">
         <h2 id="rr-now" className="rr-h2">几个读数</h2>
         <StatGrid>
-          <Stat label="AI 标签合计（按成本）" value={`${ex.aiTagged}%`} sub="按持仓成本汇总芯片、云与 AI 医疗应用" />
-          <Stat label="最大两只合计" value={`${ex.topTwo}%`} sub={`BTC ${ex.crypto}%`} />
-          <Stat label="研究登记" value={`${LEDGER_SNAPSHOT.entries} 条`} sub={`${LEDGER_SNAPSHOT.firstDate} 至 ${LEDGER_SNAPSHOT.lastDate}，约 24 天`} />
-          <Stat label="前推 / 影子记录" value={`约 ${LEDGER_SNAPSHOT.forwardRecords} 条`} sub="碰巧通过一两条很正常" />
-          <Stat label="研究目标改过" value={`${LEDGER_SNAPSHOT.objectiveChanges} 次`} sub="两周内" />
-          <Stat label="采用的规则" value="4 条" sub="3 条还没建仓" />
+          <Stat label="AI 标签合计（按成本，现算）" value={`${ex.aiTagged}%`} sub={`按模拟组合 ${OWNER_EXPOSURE_AS_OF} 的建仓成本汇总芯片、云与 AI 医疗应用`} />
+          <Stat label="最大两只合计（现算）" value={`${ex.topTwo}%`} sub={`BTC ${ex.crypto}%`} />
+          <Stat label="研究登记（存档）" value={`${LEDGER_SNAPSHOT.entries} 条`} sub={`${LEDGER_SNAPSHOT.firstDate} 至 ${LEDGER_SNAPSHOT.lastDate}，约 24 天`} />
+          <Stat label="前推 / 影子记录（存档）" value={`约 ${LEDGER_SNAPSHOT.forwardRecords} 条`} sub="碰巧通过一两条很正常" />
+          <Stat label="研究目标改过（存档）" value={`${LEDGER_SNAPSHOT.objectiveChanges} 次`} sub="两周内" />
+          <Stat label="采用的规则（存档）" value="4 条" sub="3 条还没建仓" />
         </StatGrid>
-        <p className="rr-note">持仓比例按模拟建仓成本计算。下方复盘与台账为 {REVIEW_AS_OF} 的快照（docs/research/LEDGER.md）。</p>
+        <p className="rr-note">标「现算」的两项按当前模拟组合（数据时点 {OWNER_EXPOSURE_AS_OF}）的建仓成本计算，会随组合更新；标「存档」的四项和下方复盘、台账停在 {REVIEW_AS_OF}（docs/research/LEDGER.md），两个日期不是同一天。</p>
       </section>
 
       <section className="rr-section" aria-labelledby="rr-investor">

@@ -11,6 +11,7 @@ import {
   SAME_FUND,
   type DiversifyBenchmark,
   type DiversifyPosition,
+  type LookThroughCoverage,
   type OverlapResult,
 } from '../diversification'
 import type { PriceSeries } from '../modelPortfolio'
@@ -25,6 +26,22 @@ const corrText = (r: number | null | undefined): string => (r === null || r === 
 function listedNote(o: OverlapResult): string {
   const base = o.listedCount < o.totalCount ? `按前 ${o.listedCount} 大持仓（合计 ${pct0(o.listedWeight)}）计算，结果偏低` : `按全部 ${o.totalCount} 只持仓计算`
   return `${base}；持仓截至 ${o.asOf ?? '—'}`
+}
+
+/** 每只穿透基金一行（同代码合并）：持仓日、覆盖数 / 合计占基金权重、未展开占组合权重；再列出和每个基准基金持仓日的比较 */
+function coverageLine(c: LookThroughCoverage, vs: { benchmark: string; c: LookThroughCoverage }[]): string {
+  const head = `${c.symbol}（持仓日 ${c.asOf ?? '未知'}，占组合 ${pct1(c.heldWeight)}）`
+  const body = c.partial
+    ? `已展开 ${c.listedCount}/${c.totalCount} 只，合计占该基金权重 ${pct1(c.coveredWeight)}；未展开部分约占组合 ${pct1(c.unexpandedWeight)}`
+    : `已展开全部 ${c.totalCount} 只`
+  const dates = vs
+    .map(({ benchmark, c: x }) => {
+      const d = x.benchmarkAsOf ?? '未知'
+      const mark = x.differentDate === null ? '，日期未知不作比较' : x.differentDate ? `，和 ${c.symbol} 异日` : '，同日'
+      return `${benchmark} 持仓日 ${d}${mark}`
+    })
+    .join('；')
+  return `${head}：${body}${dates ? `；${dates}` : ''}`
 }
 
 export function DiversificationCheck({
@@ -75,14 +92,23 @@ export function DiversificationCheck({
       detail.set(p.key, d)
     }
   const detailRows = [...detail.values()].sort((a, b) => b.top - a.top).slice(0, 8)
-  const lookedThrough = [...new Set(DIVERSIFY_BENCHMARKS.flatMap(b => overlaps[b]?.lookedThrough ?? []))]
+  // 穿透覆盖：同一只基金在两个基准下数据相同，按代码合并只显示一条
+  const coverage = [
+    ...DIVERSIFY_BENCHMARKS.flatMap(b => (overlaps[b]?.coverage ?? []).map(c => ({ benchmark: b as string, c })))
+      .reduce((m, x) => m.set(x.c.symbol, [...(m.get(x.c.symbol) ?? []), x]), new Map<string, { benchmark: string; c: LookThroughCoverage }[]>())
+      .values(),
+  ]
+  const partialFunds = coverage.filter(g => g[0].c.partial).map(g => g[0].c.symbol)
+  const fullFunds = coverage.filter(g => !g[0].c.partial).map(g => g[0].c.symbol)
   // 口径说明（拼成一段，避免 JSX 换行在中文里插空格）
   const notes = [
-    '口径：持仓重合 = 每只共同股票取「占研究持仓」和「在基金里的权重」较小的那个再相加（0% 完全不同，100% 等于直接持有该基金）；',
+    '口径：持仓重合 = 每只共同股票取「占研究持仓」和「在基金里的权重」较小的那个再相加，只反映已能对上的范围内的重合；跟踪同一指数的基金按近似同一指数处理，并不逐只核对；',
+    '穿透基金只展开了一部分时，重合只是已知下限，0% 也不能说明和该基金完全不同；',
     `占比和上面的构成图同一口径（份额 × 最新收盘价）${cashShare > 0 ? `，现金（${pct1(cashShare)}）算不重合` : ''}；`,
-    '基金权重来自基金公司公布的持仓（本站「美股科技 ETF 对比」同一份数据）：QQQ、SPY 用全部持仓，持有的其他 ETF 穿透时只计入公布的前几大；谷歌两类股合并计算。',
+    '基金权重来自基金公司公布的持仓（本站「美股科技 ETF 对比」同一份数据）：有全部持仓的基金逐只穿透，只有前几大的基金只计入公布的部分；谷歌两类股合并计算。',
     `持有 ${SAME_FUND.QQQ.join(' / ')} 按和 QQQ 全部重合、${SAME_FUND.SPY.join(' / ')} 按和 SPY 全部重合算`,
-    lookedThrough.length ? `，${lookedThrough.join('、')} 按它的前几大持仓穿透` : '',
+    fullFunds.length ? `，${fullFunds.join('、')} 按全部持仓穿透` : '',
+    partialFunds.length ? `，${partialFunds.join('、')} 只按公布的前几大持仓穿透（未展开部分未计入）` : '',
     '；其他基金、港股、A 股、加密资产、黄金按一只单独的资产算。',
     `相关系数用近一年（约 252 个美股交易日${corrOk ? `，${corrOk.start} 至 ${corrOk.end}` : ''}）的日收益，组合按现在的权重回看，比特币等 7 天交易的取同一天收盘；`,
     '集中度和等效持仓数（1 ÷ 各条权重平方和）不含现金。',
@@ -123,7 +149,10 @@ export function DiversificationCheck({
                   <strong>
                     重合 {o ? pct0(o.overlap) : '暂无'} · 相关 {corrText(corrOk?.portfolio[b])}
                   </strong>
-                  <small>{o ? listedNote(o) : etf.status === 'error' ? '基金持仓数据暂时读不到' : `数据里没有 ${b} 的持仓`}</small>
+                  <small>
+                    {o ? listedNote(o) : etf.status === 'error' ? '基金持仓数据暂时读不到' : `数据里没有 ${b} 的持仓`}
+                    {o?.partial ? `；所持基金只展开了一部分，重合为已知下限（未展开约占组合 ${pct1(o.unexpanded)}）` : ''}
+                  </small>
                 </div>
               )
             })}
@@ -177,6 +206,13 @@ export function DiversificationCheck({
                 </tbody>
               </table>
             </TableWrap>
+          )}
+          {coverage.length > 0 && (
+            <ul className="ip-muted ip-diversify__coverage" data-testid="ip-diversify-coverage">
+              {coverage.map(g => (
+                <li key={g[0].c.symbol}>{coverageLine(g[0].c, g)}</li>
+              ))}
+            </ul>
           )}
           <details className="ip-note">
             <summary>说明</summary>

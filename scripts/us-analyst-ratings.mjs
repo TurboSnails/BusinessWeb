@@ -69,9 +69,10 @@ export function summarize(rows) {
   return counts
 }
 
-export function buildSnapshot({ rows, library, universe, failed, failedSymbols = [], fetchedAt, windowDays = WINDOW_DAYS }) {
+export function buildSnapshot({ rows, library, universe, failed, failedSymbols = [], requested, fetchedAt, windowDays = WINDOW_DAYS }) {
   const sorted = sortRows(rows)
   // 已按时间筛选。保留窗口内全部明细，确保按券商或代码检索时可以复算顶部计数。
+  // symbols 只含有评级行的代码，不能用来判断「某只股票有没有被采集」；要判断覆盖请用 universe.requestedSymbols（本次实际请求的代码）。
   const symbols = {}
   for (const row of sorted) {
     const entry = library.get(row.symbol)
@@ -84,7 +85,11 @@ export function buildSnapshot({ rows, library, universe, failed, failedSymbols =
     fetchedAt,
     asOf: sorted[0]?.date ?? null,
     windowDays,
-    universe: { label: '站内美股公司库（标普 500、纳指 100 补充、美股非标普）', count: universe, failed, failedSymbols: [...failedSymbols].sort() },
+    universe: {
+      label: '站内美股公司库（标普 500、纳指 100 补充、美股非标普）', count: universe, failed, failedSymbols: [...failedSymbols].sort(),
+      // 可选：本次实际请求的代码（含 --limit 截取后的、含失败的）。旧快照没有这一项，读取方只能如实说「无法判定是否已采集」
+      ...(Array.isArray(requested) ? { requestedSymbols: [...new Set(requested)].sort() } : {}),
+    },
     truncated: false,
     counts: summarize(sorted),
     symbols,
@@ -131,7 +136,7 @@ async function main() {
     if (process.env.ANALYST_RATINGS_EMPTY_OK === '1') { console.log('::warning::窗口内一条评级都没有（Yahoo 对云端 IP 返回空历史），保留原文件，等本机刷新'); return }
     console.error('窗口内一条评级都没有，疑似源站返回空历史，保留原文件'); process.exit(1)
   }
-  const snapshot = buildSnapshot({ rows, library: libraryMap, universe: library.length, failed, failedSymbols, fetchedAt: now.toISOString() })
+  const snapshot = buildSnapshot({ rows, library: libraryMap, universe: library.length, failed, failedSymbols, requested: library.map(([code]) => code), fetchedAt: now.toISOString() })
   if (daysBetween(snapshot.asOf ?? since, nyDate(now)) > 7) console.error(`警告：最新评级日期 ${snapshot.asOf} 偏旧`)
   // 加统一外壳（规则见 scripts/lib/dataset-specs/us.mjs）；除时间戳外没变不写
   console.log(writeJsonIfChanged(out, envelopeFor('us-analyst-ratings.json', snapshot)) ? `已写入 ${out}（观测日 ${snapshot.asOf}）` : '内容未变')

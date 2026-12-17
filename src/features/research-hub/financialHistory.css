@@ -1,0 +1,105 @@
+/* 公司页财务历史：克制表格，窄屏横滚，首列吸住 */
+
+.fh-section.ui-card {
+  margin-bottom: var(--space-4, 1rem);
+}
+
+.fh-meta {
+  margin: 0 0 var(--space-2, 0.5rem);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.fh-meta + .fh-meta {
+  margin-top: calc(-1 * var(--space-1, 0.25rem));
+}
+
+.fh-status {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.fh-table {
+  width: max-content;
+  min-width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.fh-table th,
+.fh-table td {
+  padding: 0.4rem 0.65rem;
+  vertical-align: baseline;
+  border-bottom: 1px solid var(--border-subtle, rgba(127, 127, 127, 0.22));
+}
+
+.fh-table thead th {
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.fh-table thead th:first-child,
+.fh-table tbody th {
+  text-align: left;
+  color: var(--text-primary);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.fh-table tbody td {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.fh-table .fh-ttm {
+  color: var(--text-primary);
+}
+
+.fh-table .fh-sub {
+  display: block;
+  margin-top: 0.1rem;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.fh-table .is-missing {
+  color: var(--text-secondary);
+}
+
+.fh-notes {
+  margin: var(--space-2, 0.5rem) 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.fh-notes li + li {
+  margin-top: 0.2rem;
+}
+
+.fh-notes a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .fh-table {
+    font-size: 0.82rem;
+  }
+
+  .fh-table th,
+  .fh-table td {
+    padding: 0.35rem 0.5rem;
+  }
+}
+.fh-status .tool-btn { margin-inline-start: 8px; }

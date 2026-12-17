@@ -43,7 +43,7 @@ import { useToolSources } from '../features/candidates/useToolSources'
 import { dcfOf } from '../features/candidates/links'
 import { DCF_FILTERS, matchDcfFilter, type DcfFilterId } from '../features/dcf/filter'
 import { CompanyValuationCell, CompanyValuationFilterChips } from '../features/company-valuation/CompanyValuation'
-import { matchValuationFilter, VALUATION_FILTERS, type ValuationFilter } from '../features/company-valuation/model'
+import { hasPresentValuation, matchValuationFilter, VALUATION_FILTERS, type ValuationFilter } from '../features/company-valuation/model'
 import { useCandidates } from '../features/candidates/useCandidates'
 import { hasCandidate } from '../features/candidates/store'
 import ResearchNotice from '../components/research/ResearchNotice'
@@ -118,7 +118,7 @@ export default function ResearchNotes(): JSX.Element {
   const lType = pickOne(params.get('ly'), ['全部', ...LYNCH_TYPES] as const, '全部')
   const dcfF = pickOne(params.get('dcf'), DCF_FILTERS.map(f => f.id), 'all')
   const valuationRaw = params.get('vf')
-  const valuationF: ValuationFilter = VALUATION_FILTERS.some(f => f.id === valuationRaw) || valuationRaw === 'numeric' || valuationRaw === 'undated'
+  const valuationF: ValuationFilter = VALUATION_FILTERS.some(f => f.id === valuationRaw) || valuationRaw === 'numeric'
     ? (valuationRaw as ValuationFilter) : 'all'
   const inCategory = activeTab === 'companies'
   // 只加载当前市场需要的数据：纳指页签由美股 + ADR + 纳指新增三部分拼成
@@ -461,7 +461,7 @@ export default function ResearchNotes(): JSX.Element {
               </div>
             )}
             <div className="ui-cluster rn-filters">
-              <CompanyValuationFilterChips value={valuationF} onChange={setValuationF} />
+              <CompanyValuationFilterChips value={valuationF} onChange={setValuationF} hasPresent={hasPresentValuation(progList)} />
             </div>
             <div className="ui-cluster rn-filters" role="group" aria-label="研究成熟度">
               <span className="rn-inline-label">成熟度</span>
@@ -520,7 +520,7 @@ export default function ResearchNotes(): JSX.Element {
         )}
         <details className="rn-legend">
           <summary className="rn-legend__sum summary-plain">口径</summary>
-          <p className="rn-hint">偏低 / 偏高按现价相对基准价的折溢价显示；区间内用淡色，区间外加强颜色。情景区间是模型敏感性，不认证为今日内在价值；未来情景单列，待核原因与完整推导可点击查看。原研究评级保留。</p>
+          <p className="rn-hint">偏低 / 偏高仅对基准日现值按现价相对基准价显示，区间筛选同理；未定期限与未来情景不作现值判断，可单独筛选。情景区间是模型敏感性，不认证为今日内在价值；待核原因与完整推导可点击查看。原研究评级保留。</p>
         </details>
         <p className="rn-footnote">
           点击公司名称进入该公司的分析页。成熟度：初筛＝程序化补全或没有可用情景价；情景草案＝有情景价但未逐家核读最新公告；事实已复核＝已核读公司原件，估值仍是未认证草案。能否据此决策，取决于你自己的估值与决策记录。{(usLoading || cnLoading || hkLoading || adrLoading || ndxNewLoading) ? ' 正在加载补全公司…' : ''}

@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Bell } from 'lucide-react'
 import type { ListCompany as Company } from '../data/companyList'
-import { valuationReliability } from '../features/company-valuation/model'
+import { researchAlertReliable } from '../features/company-valuation/model'
 import type { SyncState } from '../features/candidates/useCandidates'
 import { DECISION_ACTIONS, MAX_NOTE } from '../features/candidates/validation'
 import type { CandidateAlertRule, CandidateItem, DecisionRecord, DecisionSnapshot } from '../features/candidates/validation'
@@ -103,11 +103,11 @@ function snapshotOf(company: Company | undefined, rating: string, p: ToolProgres
 }
 
 /** 一家候选可用的收盘价与条件价来源（纯计算，供提醒对话框与决策记录预填） */
-function alertContext(item: CandidateItem, company: Company | undefined, tools: ToolSources, today: string): { anchors: AnchorOption[]; conflictNote?: string; price?: PriceObservation; currency: 'CNY' | 'HKD' | 'USD' } {
+function alertContext(item: CandidateItem, company: Company | undefined, tools: ToolSources, today: string): { anchors: AnchorOption[]; conflictNote?: string; timingNote?: string; price?: PriceObservation; currency: 'CNY' | 'HKD' | 'USD' } {
   const currency = VENUE_CURRENCY[venueOf(item.market)]
   const auto = autoDcfOf(item.market, item.code, tools)
   const refreshed = company?.marketRefresh?.tradability === 'unverified' ? undefined : company?.marketRefresh
-  const reliable = company?.valuation ? valuationReliability(company.valuation, refreshed).ok : undefined
+  const reliable = company?.valuation ? researchAlertReliable(company.valuation, refreshed) : undefined
   const observations = priceObservations({ venueCurrency: currency, autoDcf: auto, marketRefresh: company?.marketRefresh })
   const price = pickObservation(observations, currency, today) ?? pickObservation(observations, observations[0]?.currency ?? currency, today)
   const bundle = anchorOptions({
@@ -118,6 +118,7 @@ function alertContext(item: CandidateItem, company: Company | undefined, tools: 
   return {
     anchors: bundle.options,
     conflictNote: bundle.conflictNote,
+    timingNote: bundle.timingNote,
     currency,
     price: pickObservation(observations, wanted, today) ?? price,
   }
@@ -428,7 +429,7 @@ export default function CandidatePool({ items, companies, companiesLoading = fal
         const d = describe(item)
         const ctx = alertContext(item, companyOf(item), tools, today)
         return <CandidateAlertDialog key={alerting ?? ''} open onClose={() => setAlerting(null)} name={`${d.name || item.code} ${item.code}`} rule={item.alert}
-          anchors={ctx.anchors} conflictNote={ctx.conflictNote} price={ctx.price} currency={ctx.currency} cloud={state === 'synced' || state === 'syncing'} today={today} onSave={rule => onAlert(item, rule)} />
+          anchors={ctx.anchors} conflictNote={ctx.conflictNote} timingNote={ctx.timingNote} price={ctx.price} currency={ctx.currency} cloud={state === 'synced' || state === 'syncing'} today={today} onSave={rule => onAlert(item, rule)} />
       })()}
       {narrow
         ? <p className="cand-foot">点「展开」看备注、研究结论、估值与排序；备注 Enter 或点别处保存，Esc 放弃。仅为个人研究清单，不构成投资建议。</p>

@@ -269,7 +269,7 @@ export const INVEST_DESKS: InvestDesk[] = [
         links: [
           { path: '/invest/blogger-views', label: '博主观点整理', short: '公开视频逐条整理，仅作了解', desc: '财经博主公开视频的逐条整理：讲了什么、给了哪些规则、哪些无法核实。仅作了解，不是本站方法' },
           { path: '/ai/ai-skills', label: 'AI 投研 Skills', short: '投研流程与工具说明', desc: '任务深挖、开发协作、投资分析、视频创作与小说写作 Skills 的介绍和下载包' },
-          { path: '/invest/review', label: '复盘：还要补什么', short: '研究改进清单与待确认项', desc: '从投资人和研究者两个角度看本站：税与遗产税、持仓纪律、主题集中度、研究方向与前推记录的改进建议、建议顺序和待拍板问题；只是建议清单，不改任何规则或持仓' },
+          { path: '/invest/review', label: '复盘：还要补什么', short: '我的决策复盘与研究改进清单', desc: '上方是只读的「我的决策复盘」：读取本机候选记录，按下次复查日列出逾期 / 今天 / 以后，展开看上次理由和证伪条件；下方是 2026-12-08 作者存档，从投资人和研究者两个角度看本站：税与遗产税、持仓纪律、主题集中度、研究方向与前推记录的改进建议、建议顺序和待拍板问题；只是建议清单，不改任何规则或持仓' },
         ],
       },
       {
@@ -346,7 +346,7 @@ const PAGE_ALIASES: Record<string, string[]> = {
   '/invest/us-data': ['暗池', '期权资金', '美股'],
   '/money-freedom': ['FIRE', '4% 法则', '财务自由'],
   '/first-book': ['正念投资', '书'],
-  '/invest/review': ['改进清单', '待办'],
+  '/invest/review': ['改进清单', '待办', '决策复盘', '我的决策复盘', '证伪条件', '复查日', '下次复查'],
   '/lab/portfolio-rebalance': ['再平衡', '权重'],
   '/invest/cbond-double-low-guide': ['可转债', '双低'],
   '/invest/bear-market-options': ['期权', '熊市', 'PMCC'],

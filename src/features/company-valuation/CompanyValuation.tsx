@@ -4,7 +4,7 @@ import type { Company } from '../../data/companies'
 import type { NoteOverride } from '../../data/noteOverrides'
 import { Card, TableWrap } from '../../components/ui'
 import { scrubMissing } from '../../utils/scrubMissing'
-import { compareValuation, STATUS_LABEL, VALUATION_FILTERS, valuationReliability, type ValuationCore, type ValuationFilter, type ValuationQuote } from './model'
+import { compareValuation, STATUS_LABEL, valuationReliability, visibleValuationFilters, type ValuationCore, type ValuationFilter, type ValuationQuote } from './model'
 import { getValuationPresentation } from './presentation'
 import './company-valuation.css'
 const fmt = (v: number) => v.toLocaleString('zh-CN', { maximumFractionDigits: 2 })
@@ -25,7 +25,7 @@ export function CompanyValuationCell({ company }: { company: Pick<Company, 'mark
       `${r.value.primaryMethod}；基准 ${fmt(r.value.base)} ${r.currency}；区间 ${fmt(r.value.low)}–${fmt(r.value.high)} ${r.currency}`,
       p.timingLabel,
       STATUS_LABEL[r.status],
-      '情景参考不认证为今日内在价值。点击查看推导。',
+      '未定期限与未来情景不作现值判断；情景参考不认证为今日内在价值。点击查看推导。',
     ].filter(Boolean).join('；')
     return (
       <Link
@@ -48,7 +48,7 @@ export function CompanyValuationCell({ company }: { company: Pick<Company, 'mark
     p.timingLabel,
     STATUS_LABEL[r.status],
     r.missing.length > 0 ? `待补证据：${r.missing.join('；')}` : null,
-    '情景参考不认证为今日内在价值。点击查看推导。',
+    r.value?.kind === 'present' ? '情景参考不认证为今日内在价值。点击查看推导。' : '未定期限与未来情景不作现值判断；情景参考不认证为今日内在价值。点击查看推导。',
   ].filter(Boolean).join('；')
 
   return (
@@ -73,8 +73,9 @@ export function CompanyValuationCell({ company }: { company: Pick<Company, 'mark
     </Link>
   )
 }
-export function CompanyValuationFilterChips({ value, onChange }: { value: ValuationFilter; onChange(value: ValuationFilter): void }) {
-  return <span className="ui-cluster" role="group" aria-label="综合估值筛选">{VALUATION_FILTERS.map(f => <button key={f.id} type="button" aria-pressed={value === f.id} className={value === f.id ? 'tool-btn tool-btn--primary' : 'tool-btn'} onClick={() => onChange(f.id)}>{f.label}</button>)}</span>
+export function CompanyValuationFilterChips({ value, onChange, hasPresent = true }: { value: ValuationFilter; onChange(value: ValuationFilter): void; hasPresent?: boolean }) {
+  const filters = visibleValuationFilters(hasPresent, value)
+  return <span className="ui-cluster" role="group" aria-label="综合估值筛选">{filters.map(f => <button key={f.id} type="button" aria-pressed={value === f.id} className={value === f.id ? 'tool-btn tool-btn--primary' : 'tool-btn'} onClick={() => onChange(f.id)}>{f.label}</button>)}</span>
 }
 function sourceHref(url: string) {
   if (/^https?:\/\//i.test(url)) return url
@@ -111,7 +112,7 @@ export function CompanyValuationDetail({ company, note }: { company: Company; no
         <h3>研究假设与方法分歧</h3><ul>{r.assumptions.map((s, i) => <li key={i}>{s}</li>)}</ul>
         {r.missing.length > 0 && <><h3>待补证据</h3><ul>{r.missing.map((s, i) => <li key={i}>{s}</li>)}</ul></>}
         <details><summary>数据来源与复核范围</summary><p>{r.review.by} · {r.review.note}</p><ul>{r.sources.map(s => <li key={s.id}>{sourceHref(s.url) ? <a href={sourceHref(s.url)!} target="_blank" rel="noreferrer">{s.title}</a> : <span>{s.title}（{s.url}）</span>} · {s.asOf} · {s.id}</li>)}</ul></details>
-        <p className="rn-footnote">列表低估/情景偏低幅度分母为基准价（现价 / 基准价 − 1），详情相对现价空间分母为现价（估值 / 现价 − 1），两者分母不同。情景区间不代表价格托底，未定期限与未来情景不认证为今日内在价值；区间内弱色提示，区间外强色提示。历史资料日期与估值日期分别保留；具体待核事项见缺项与推导。</p>
+        <p className="rn-footnote">列表现值高低估分母为基准价（现价 / 基准价 − 1），详情相对现价空间分母为现价（估值 / 现价 − 1），两者分母不同。低于/高于区间筛选仅适用于基准日现值；未定期限与未来情景不作现值判断，只展示金额或目标空间，不认证为今日内在价值。现值区间内弱色、区间外强色；具体待核事项见缺项与推导。</p>
       </>}
       <p><Link to="/invest/comprehensive-valuation">按综合估值方法继续研究 →</Link></p>
     </Card>

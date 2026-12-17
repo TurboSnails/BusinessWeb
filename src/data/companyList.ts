@@ -5,7 +5,7 @@
 import type { Company, Market } from './companies'
 import type { CompanyValuation, ValuationCore } from '../features/company-valuation/model'
 import type { DatasetMeta } from '../utils/datasetEnvelope'
-import { isScenarioPrice, type ScenarioPrice } from './scenarioPrice'
+import { isScenarioPrice, scenarioPriceForCalc, type ScenarioPrice } from './scenarioPrice'
 
 /** 列表行情锚点：估值格子（price/priceDate/currency/tradability）、「行情日期」（checkedAt/priceDate）、候选池价位提醒（source） */
 export type ListMarketRefresh = Pick<NonNullable<Company['marketRefresh']>, 'checkedAt' | 'priceDate' | 'price' | 'currency' | 'tradability' | 'source'>
@@ -31,8 +31,9 @@ export type ListCompany = Pick<Company, 'code' | 'name' | 'market' | 'sector' | 
  * v2：情景价由展示文本改为结构化对象（3.6）。
  * v3：加 scenarios[].name、marketRefresh.source、valuation.asOf 与 datasetMeta，候选池与大师持仓改读列表载荷；
  *     旧版载荷校验不过，回退全量路径。
+ * v4：投影剥离暂停情景（change 为暂停标记）的价格，列表不带 change 也不泄漏；v3 旧载荷（可能带暂停价）校验不过。
  */
-export const LIST_SCHEMA_VERSION = 3
+export const LIST_SCHEMA_VERSION = 4
 
 export interface CompanyListPayload {
   schemaVersion: typeof LIST_SCHEMA_VERSION
@@ -44,8 +45,8 @@ export interface CompanyListPayload {
 
 const LIST_KEYS = ['code', 'name', 'market', 'sector', 'batch', 'theme', 'region', 'rating', 'headline', 'asOf', 'auto', 'reviewed', 'researchReport'] as const
 
-/** 列表格子与可信度判定只读 PE 法的两项盈利输入 */
-const PE_INPUTS = ['epsForward', 'epsTrailingTwelveMonths'] as const
+/** 只保留 PE 可信度判定需要的盈利输入和旧提醒锚点失效标记 */
+const PE_INPUTS = ['epsForward', 'epsTrailingTwelveMonths', 'retiredResearchAnchor'] as const
 
 export function toListValuation(v: CompanyValuation | ValuationCore): ValuationCore {
   return {
@@ -67,7 +68,7 @@ export function toListValuation(v: CompanyValuation | ValuationCore): ValuationC
 export function toListCompany(c: Company | ListCompany): ListCompany {
   const out: Record<string, unknown> = {}
   for (const k of LIST_KEYS) if (c[k] !== undefined) out[k] = c[k]
-  if (c.scenarios?.length) out.scenarios = c.scenarios.map(s => ({ name: s.name, price: s.price }))
+  if (c.scenarios?.length) out.scenarios = c.scenarios.map(s => ({ name: s.name, price: scenarioPriceForCalc(s) }))
   if (c.marketRefresh) {
     const { checkedAt, priceDate, price, currency, tradability, source } = c.marketRefresh
     const refresh: Record<string, unknown> = { checkedAt, priceDate, price, source }

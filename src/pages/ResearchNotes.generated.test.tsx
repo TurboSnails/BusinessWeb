@@ -46,36 +46,31 @@ const renderAt = (path: string): void => {
 }
 
 describe('补全公司：研究笔记列表与详情', () => {
-  it('情景区间筛选与列表方向一致，区间内记录不再被筛成空列表', async () => {
+  it('全库无 present：区间三钮隐藏；未定期限筛选命中真实 undated 记录', async () => {
     renderAt('/research-notes?tab=category&m=us')
-    const valuationLinks = () => screen.getAllByRole('link', { name: /^估值 / })
-    const pickIn = (position: 'below' | 'within' | 'above') => valuationLinks().find(link => {
-      const text = link.textContent ?? ''
-      if (position === 'below') return text.includes('低于区间')
-      if (position === 'above') return text.includes('高于区间')
-      return text.includes('区间内')
+    await waitFor(() => expect(screen.getAllByRole('link', { name: /^估值 / }).length).toBeGreaterThan(0))
+    expect(screen.queryByRole('button', { name: '低于情景区间' })).toBeNull()
+    expect(screen.queryByRole('button', { name: '区间内' })).toBeNull()
+    expect(screen.queryByRole('button', { name: '高于情景区间' })).toBeNull()
+    expect(screen.getByRole('button', { name: '未定期限' })).toBeTruthy()
+
+    fireEvent.click(screen.getByRole('button', { name: '未定期限' }))
+    await waitFor(() => {
+      const links = screen.getAllByRole('link', { name: /^估值 / })
+      expect(links.length).toBeGreaterThan(0)
+      expect(links.every(link => !/(低估|高估|低于区间|高于区间|接近基准)/.test(link.textContent ?? ''))).toBe(true)
+      expect(links.some(link => /未定期限敏感性|估值待核/.test(link.textContent ?? ''))).toBe(true)
     })
-    const hrefOf = (link: HTMLElement) => link.getAttribute('href') ?? ''
-    const linkByHref = (href: string) => screen.queryAllByRole('link').find(link => link.getAttribute('href') === href)
+  }, 20_000)
 
-    fireEvent.click(screen.getByRole('button', { name: '低于情景区间' }))
-    await waitFor(() => expect(pickIn('below')).toBeTruthy())
-    const belowHref = hrefOf(pickIn('below')!)
-    expect(pickIn('below')!.textContent).toContain('低于区间')
-
-    fireEvent.click(screen.getByRole('button', { name: '区间内' }))
-    await waitFor(() => expect(pickIn('within')).toBeTruthy())
-    const withinHref = hrefOf(pickIn('within')!)
-    expect(pickIn('within')!.textContent).toMatch(/\d+(\.\d+)?%/)
-    expect(linkByHref(belowHref)).toBeUndefined()
-
-    fireEvent.click(screen.getByRole('button', { name: '高于情景区间' }))
-    await waitFor(() => expect(pickIn('above')).toBeTruthy())
-    expect(linkByHref(withinHref)).toBeUndefined()
-    const links = valuationLinks()
-    expect(links.length).toBeGreaterThan(0)
-    expect(links.every(link => link.textContent?.includes('高于区间'))).toBe(true)
-  }, 20_000) // 整页集成渲染较重，CI 或高负载机器上可能超过默认 5 秒
+  it('URL 已选区间筛选时仍保留该钮与重置，即使当前市场无 present', async () => {
+    renderAt('/research-notes?tab=category&m=us&vf=below')
+    await waitFor(() => expect(screen.getByRole('button', { name: '低于情景区间' })).toBeTruthy())
+    expect(screen.getByRole('button', { name: '低于情景区间' }).getAttribute('aria-pressed')).toBe('true')
+    expect(screen.queryByRole('button', { name: '区间内' })).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: /移除估值筛选/ }))
+    await waitFor(() => expect(screen.queryByRole('button', { name: '低于情景区间' })).toBeNull())
+  }, 20_000)
 
   it('圆桌复核同时覆盖手工与异步补全，撤回未验证的达标标签', async () => {
     expect(findCompany('us', 'PEP')?.headline).toContain('2026Q3 已披露')

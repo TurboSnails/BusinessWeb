@@ -5,6 +5,7 @@ import { loadCompanyShard } from './companyShard'
 import { listPayloadDatasetMeta, parseCompanyListPayload, type ListCompany } from './companyList'
 import { DataJsonError, loadDataJson } from '../utils/dataJson'
 import { unwrapDataset, type DatasetMeta } from '../utils/datasetEnvelope'
+import { attachValuation } from './attachValuation'
 import { normalizeScenarioList, type ScenarioPrice } from './scenarioPrice'
 export type { ListCompany } from './companyList'
 // 数据来源：Notion「投资计划 / 标普500分类」及「沪深产业分类」下的公司研究页，汇总于 2026-09-29。
@@ -202,7 +203,7 @@ export const loadCompaniesResult = (market: Market): Promise<CompaniesResult> =>
   const cached = resultCache[market]
   if (cached) return cached
   const p: Promise<CompaniesResult> = Promise.all([coreOf(market), generatedResult(market), valuationsOf(market)]).then(([core, g, valuations]) => {
-    const list = core.merge(g.ok ? g.list : []).map(c => ({ ...c, valuation: valuations.get(c.code) }))
+    const list = core.merge(g.ok ? g.list : []).map(c => attachValuation(c, valuations.get(c.code)))
     if (g.ok) {
       resolved[market] = list
       delete partialResolved[market]
@@ -354,7 +355,7 @@ function useMarketCompanies(market: Market, enabled: boolean, focusCode?: string
         commit({ list, partial: !g.ok })
         if (!list.length) return
         valuationsOf(market).then(valuations => {
-          commit({ list: list.map(company => ({ ...company, valuation: valuations.get(company.code) })), partial: !g.ok })
+          commit({ list: list.map(company => attachValuation(company, valuations.get(company.code))), partial: !g.ok })
         }, fail)
       }).catch(fail)
     }
@@ -381,7 +382,7 @@ function useMarketCompanies(market: Market, enabled: boolean, focusCode?: string
             if (!alive) return
             commit({
               list: list.map(company => (
-                company.code === focusCode ? { ...company, valuation: shard.valuation } : company
+                company.code === focusCode ? attachValuation(company, shard.valuation) : company
               )),
               partial: false,
             })

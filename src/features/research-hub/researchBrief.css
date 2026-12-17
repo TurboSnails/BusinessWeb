@@ -1,0 +1,22 @@
+.cd-brief {
+  padding: 14px 16px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background: var(--bg-card);
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.cd-brief dl { display: grid; grid-template-columns: repeat(3, 1fr) 1.65fr; gap: 10px; margin: 0; }
+.cd-brief dt { color: var(--text-secondary); font-size: 12px; }
+.cd-brief dd { margin: 0; font-weight: 600; }
+.cd-brief nav { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 10px; border-top: 1px solid var(--border-subtle); padding-top: 6px; }
+.cd-brief nav button { color: var(--accent-ink); padding: 5px 2px; border: 0; background: none; font: inherit; font-weight: 600; cursor: pointer; }
+.cd-brief nav button:hover, .cd-brief nav button[aria-expanded=true] { text-decoration: underline; text-underline-offset: 4px; }
+.cd-brief__private { padding: 12px; border-radius: 8px; background: var(--accent-soft); margin-top: 6px; }
+.cd-brief__private p { white-space: pre-wrap; margin: 4px 0; }
+@media (max-width: 740px) {
+  .cd-brief dl { grid-template-columns: 1fr 1.4fr; }
+  .cd-brief nav button { min-height: 40px; }
+}

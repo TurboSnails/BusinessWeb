@@ -92,7 +92,7 @@ export interface AnchorOption extends AlertAnchor { currency: AlertCurrency; lab
 
 /** 研究估值区间（CompanyValuation.value）与自动 DCF 的必要字段，避免本模块依赖页面数据层 */
 export interface AnchorInputs {
-  valuation?: { currency: string; asOf: string; value: null | { low: number; base: number; high?: number; date: string | null; primaryMethod: string } }
+  valuation?: { currency: string; asOf: string; value: null | { low: number; base: number; high?: number; kind?: string; date: string | null; primaryMethod: string } }
   valuationReliable?: boolean
   autoDcf?: {
     buyBelow: number | null
@@ -115,6 +115,8 @@ export interface AnchorBundle {
   reconcile: Reconciliation | null
   /** 方向相反或分歧过大时的短提示（对话框顶部展示） */
   conflictNote?: string
+  /** 研究估值是未来未折现价或期限未定义时的说明：二者都不作预填锚点、不参与现值对账 */
+  timingNote?: string
 }
 
 const isCurrency = (c: string): c is AlertCurrency => c === 'CNY' || c === 'HKD' || c === 'USD'
@@ -125,7 +127,10 @@ export function anchorOptions(input: AnchorInputs): AnchorBundle {
   const { valuation, valuationReliable, autoDcf } = input
   const out: AnchorOption[] = []
   const v = valuation?.value
-  if (valuation && valuationReliable !== false && v && isCurrency(valuation.currency) && validDay(v.date ?? valuation.asOf)) {
+  const future = v?.kind === 'future'
+  const undated = v?.kind === 'undated'
+  // future / undated 研究估值只展示金额口径，不预填新提醒锚点；缺 kind 不当作 undated
+  if (valuation && valuationReliable !== false && v && !future && !undated && isCurrency(valuation.currency) && validDay(v.date ?? valuation.asOf)) {
     const asOf = v.date ?? valuation.asOf
     const researchVersion = `valuation:${valuation.asOf}:${v.primaryMethod}`.slice(0, 100)
     const add = (type: AlertAnchorType, value: number): void => { if (ok(value)) out.push({ type, value, asOf, researchVersion, currency: valuation.currency as AlertCurrency, label: ALERT_ANCHOR_LABEL[type] }) }
@@ -139,7 +144,7 @@ export function anchorOptions(input: AnchorInputs): AnchorBundle {
     })
   }
 
-  const researchBase = valuation && valuationReliable !== false && v && isCurrency(valuation.currency) && ok(v.base) ? v.base : null
+  const researchBase = valuation && valuationReliable !== false && v && !future && !undated && isCurrency(valuation.currency) && ok(v.base) ? v.base : null
   const dcfFair = autoDcf && isCurrency(autoDcf.currency) && ok(autoDcf.fair) ? autoDcf.fair
     : autoDcf && isCurrency(autoDcf.currency) && ok(autoDcf.buyBelow) ? autoDcf.buyBelow : null
   const ccy = (valuation && isCurrency(valuation.currency) ? valuation.currency : null)
@@ -161,6 +166,8 @@ export function anchorOptions(input: AnchorInputs): AnchorBundle {
     : reconcile && reconcile.grade === 'spread'
       ? `各方法有分歧（离散度 ${reconcile.dispersion!.toFixed(2)} 倍）：选条件价前先核对假设`
       : undefined
+  const timingNote = future ? `研究估值是 ${v!.date ?? '期限未标明'} 的未来情景价，未折现，不作当下条件价锚点，也不参与估值对账`
+    : undated ? '研究估值期限未定义，不可与现值直接比较；不作当下条件价锚点，也不参与估值对账' : undefined
   if (conflictNote) {
     for (const o of out) {
       if (o.type === 'dcf-buy-below' || o.type === 'research-bear' || o.type === 'research-base') {
@@ -168,7 +175,7 @@ export function anchorOptions(input: AnchorInputs): AnchorBundle {
       }
     }
   }
-  return { options: out, reconcile, ...(conflictNote ? { conflictNote } : {}) }
+  return { options: out, reconcile, ...(conflictNote ? { conflictNote } : {}), ...(timingNote ? { timingNote } : {}) }
 }
 
 /** 手动锚点：以当时现价作参照（用于合理性检查），日期为当天 */

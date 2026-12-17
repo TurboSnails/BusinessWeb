@@ -359,7 +359,7 @@ describe('决策记录', () => {
 })
 
 describe('价位提醒', () => {
-  const valued: Company[] = [{ ...company('A'), valuation: { currency: 'USD', asOf: '2026-11-13', status: 'reviewed', price: { value: 100, date: '2026-11-13', currency: 'USD' }, methods: [{ name: 'PE', inputs: { epsForward: 10, epsTrailingTwelveMonths: 10 } }], value: { low: 90, base: 120, high: 150, kind: 'undated', date: null, primaryMethod: 'PE' } } as never,
+  const valued: Company[] = [{ ...company('A'), valuation: { currency: 'USD', asOf: '2026-11-13', status: 'reviewed', price: { value: 100, date: '2026-11-13', currency: 'USD' }, methods: [{ name: 'PE', inputs: { epsForward: 10, epsTrailingTwelveMonths: 10 } }], value: { low: 90, base: 120, high: 150, kind: 'present', date: '2026-11-13', primaryMethod: 'PE' } } as never,
     marketRefresh: { checkedAt: '2026-11-14', priceDate: '2026-11-13', price: 100, currency: 'USD', source: 'snap-us', originalAsOf: '' } }]
   function AlertHarness({ records = valued }: { records?: Company[] }): JSX.Element {
     const c = useCandidates(true)
@@ -406,6 +406,26 @@ describe('价位提醒', () => {
     expect(screen.queryByText(/研究估值·悲观价/)).toBeNull()
     expect(screen.queryByText(/研究估值·基准价/)).toBeNull()
     expect(screen.getByRole('radio', { name: /手动填写/ })).toHaveProperty('checked', true)
+  })
+
+  it('研究估值是未来情景价时，对话框不预填研究锚点并说明期限', () => {
+    const future = [{ ...valued[0], valuation: { ...valued[0].valuation!, value: { low: 90, base: 120, high: 150, kind: 'future', date: '2027-12-31', primaryMethod: 'PE' } } }] as Company[]
+    render(<AlertHarness records={future} />)
+    fireEvent.click(screen.getByText('add-A'))
+    fireEvent.click(screen.getByRole('button', { name: '设置价位提醒 A' }))
+    expect(screen.queryByText(/研究估值·悲观价/)).toBeNull()
+    expect(screen.queryByText(/研究估值·基准价/)).toBeNull()
+    expect(screen.getByText(/估值期限：.*2027-12-31/)).toBeTruthy()
+  })
+
+  it('期限未定义的研究估值不预填研究锚点，并提示不可与现值直接比较', () => {
+    const undated = [{ ...valued[0], valuation: { ...valued[0].valuation!, value: { low: 90, base: 120, high: 150, kind: 'undated', date: null, primaryMethod: 'PE' } } }] as Company[]
+    render(<AlertHarness records={undated} />)
+    fireEvent.click(screen.getByText('add-A'))
+    fireEvent.click(screen.getByRole('button', { name: '设置价位提醒 A' }))
+    expect(screen.queryByText(/研究估值·悲观价/)).toBeNull()
+    expect(screen.queryByText(/研究估值·基准价/)).toBeNull()
+    expect(screen.getByText(/估值期限：.*期限未定义/).textContent).not.toContain('未折现')
   })
 
   it('决策记录完整版里可以勾选「把条件价设为提醒」', async () => {

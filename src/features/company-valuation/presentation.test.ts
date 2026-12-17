@@ -10,23 +10,24 @@ const undated = (low = 90, base = 100, high = 120) => {
 const quote = (price: number, extra: object = {}) => ({ price, priceDate: '2026-10-22', currency: 'USD', checkedAt: '', source: 'x', originalAsOf: '', ...extra }) as never
 
 describe('getValuationPresentation', () => {
-  it('未定期限：方向+百分比（分母为base）+区间位置，区间内弱色', () => {
+  it('未定期限：金额仅展示，不称情景偏高低、不高亮区间', () => {
     const p = getValuationPresentation(undated(), quote(95))
-    expect(p.headline).toBe('情景偏低 5.0%')
-    expect(p.positionLabel).toBe('区间内')
-    expect(p.tone).toBe('under')
+    expect(p.headline).toBe('未定期限敏感性')
+    expect(p.headline).not.toMatch(/情景偏低|情景偏高|低估|高估/)
+    expect(p.positionLabel).toBeNull()
+    expect(p.tone).toBe('fair')
     expect(p.emphasis).toBe('muted')
     expect(p.current).toBe(95)
     expect(p.priceDate).toBe('2026-10-22')
     expect(p.timingLabel).toBe('未定期限')
+    expect(p.basisLabel).toContain('基准 100')
+    expect(p.basisLabel).toContain('区间 90–120')
   })
-  it('区间外强色，偏高；等于low/high属区间内', () => {
+  it('未定期限区间外也不高亮、不标位置', () => {
     const below = getValuationPresentation(undated(), quote(80))
-    expect([below.headline, below.positionLabel, below.emphasis]).toEqual(['情景偏低 20.0%', '低于区间', 'strong'])
+    expect([below.headline, below.positionLabel, below.tone, below.emphasis]).toEqual(['未定期限敏感性', null, 'fair', 'muted'])
     const above = getValuationPresentation(undated(), quote(150))
-    expect([above.headline, above.positionLabel, above.tone, above.emphasis]).toEqual(['情景偏高 50.0%', '高于区间', 'over', 'strong'])
-    expect(getValuationPresentation(undated(), quote(90)).positionLabel).toBe('区间内')
-    expect(getValuationPresentation(undated(), quote(120)).positionLabel).toBe('区间内')
+    expect([above.headline, above.positionLabel, above.tone, above.emphasis]).toEqual(['未定期限敏感性', null, 'fair', 'muted'])
   })
   it('present可称低估/高估；精度内零值为接近基准', () => {
     expect(getValuationPresentation(exampleValuation(), quote(80)).headline).toBe('低估 20.0%')
@@ -34,6 +35,8 @@ describe('getValuationPresentation', () => {
     const fair = getValuationPresentation(exampleValuation(), quote(100.04))
     expect(fair.headline).toBe('接近基准')
     expect(fair.tone).toBe('fair')
+    expect(getValuationPresentation(exampleValuation(), quote(90)).positionLabel).toBe('区间内')
+    expect(getValuationPresentation(exampleValuation(), quote(80)).positionLabel).toBe('低于区间')
   })
   it('现价与基准相差过大时改为估值待核，不出现Infinity/NaN与倍数文案', () => {
     const p = getValuationPresentation(undated(1, 1, 2), quote(60))

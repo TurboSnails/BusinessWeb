@@ -1,0 +1,15 @@
+/* 公司页「近期机构评级」：沿用 ui-table / ui-card，只补间距与窄屏 */
+.cr-meta { display: flex; flex-wrap: wrap; gap: 2px 16px; margin: 0 0 var(--space-2); color: var(--text-primary); font-size: .8rem; }
+.cr-meta span { color: var(--text-secondary); }
+.cr-callout { margin: 0 0 var(--space-2); }
+.cr-empty, .cr-state { margin: var(--space-2) 0; color: var(--text-secondary); font-size: .88rem; line-height: 1.7; }
+.cr-table { font-variant-numeric: tabular-nums; font-size: .84rem; }
+.cr-table .cr-num { text-align: right; white-space: nowrap; }
+.cr-nowrap { white-space: nowrap; }
+.cr-more { margin-top: var(--space-2); }
+.cr-foot { margin: var(--space-2) 0 0; color: var(--text-tertiary); font-size: .78rem; line-height: 1.7; }
+.cr-foot a { text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .cr-table { font-size: .8rem; }
+  .cr-more { width: 100%; min-height: 44px; }
+}

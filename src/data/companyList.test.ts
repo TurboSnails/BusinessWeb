@@ -122,6 +122,10 @@ describe('候选池 / 大师持仓 / 持仓研究改读列表载荷后结果不�
     expect(payloads.ndx!.datasetMeta).toBeNull()
   })
 
+  it('v3 旧缓存（可能带暂停价）不当作列表', () => {
+    expect(parseCompanyListPayload({ ...payloads.us!, schemaVersion: 3 }, 'us')).toBeNull()
+  })
+
   it('v2 载荷与缺情景名称的情景都不当作列表（回退全量路径）', () => {
     const ok = payloads.us!
     expect(parseCompanyListPayload({ ...ok, schemaVersion: 2 }, 'us')).toBeNull()

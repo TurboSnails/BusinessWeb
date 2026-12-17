@@ -370,7 +370,7 @@ curl -s -H "Authorization: Bearer $CRON_SECRET" "https://business-web-black.verc
 
 **生成**：`node scripts/earnings-calendar.mjs`（约 12 分钟；需要 `uv`，yfinance 固定 `1.8.0`，由 `scripts/earnings-calendar-yf.py` 采集，可用 `EARNINGS_YF_CMD` 覆盖命令）。`--refresh-research` 只按当前公司库离线重建各条目的研究摘要（评级、情景带、验证事项），不重新抓取。单测：`node --test scripts/earnings-calendar.test.mjs`（fixtures 在 `scripts/fixtures/earnings/`）。
 
-**节奏**：工作流 `.github/workflows/earnings-calendar.yml`，只提交这一个文件（`data(earnings): …`）。准点触发是 Vercel Cron 每天 **23:00 UTC**（北京 07:00，美股盘后财报已公布、A 股 / 港股开盘前）经 `cron-dispatch` 调 `workflow_dispatch`；GitHub schedule **23:40 UTC** 只作兜底，20 小时内已有 `data(earnings)` 提交就跳过（`cron-dispatch` 见到 6 小时内由 `workflow_dispatch` 成功跑完的运行也不再派发；兜底排程的运行不算，见「Vercel Cron 准点触发」的 `ignoreScheduledRuns`）。数据新鲜度检查 `scripts/data-freshness-check.mjs` 的 `earnings.*` 按 `sources.yahoo / hkex / cnAppoint` 的 `fetchedAt` 日期判断，超过 3 个自然日算过期。
+**节奏**：工作流 `.github/workflows/earnings-calendar.yml`，同步提交日历与 `public/data/earnings-track.json`（`data(earnings): …`）。准点触发是 Vercel Cron 每天 **23:00 UTC**（北京 07:00，美股盘后财报已公布、A 股 / 港股开盘前）经 `cron-dispatch` 调 `workflow_dispatch`；GitHub schedule **23:40 UTC** 只作兜底，20 小时内已有 `data(earnings)` 提交就跳过（`cron-dispatch` 见到 6 小时内由 `workflow_dispatch` 成功跑完的运行也不再派发；兜底排程的运行不算，见「Vercel Cron 准点触发」的 `ignoreScheduledRuns`）。数据新鲜度检查 `scripts/data-freshness-check.mjs` 的 `earnings.*` 按 `sources.yahoo / hkex / cnAppoint` 的 `fetchedAt` 日期判断，超过 3 个自然日算过期。
 
 | 源（`sources` 键） | 提供什么 |
 | --- | --- |
@@ -379,6 +379,14 @@ curl -s -H "Authorization: Bearer $CRON_SECRET" "https://business-web-black.verc
 | 东方财富（`cnAppoint` 预约披露、`cnForecast` 业绩预告、`cnExpress` 业绩快报、`cnReport` 业绩报表、`cnConsensus` 机构盈利预测） | A 股预约披露日与变更、业绩预告 / 快报 / 报表；盈利预测只有年度口径，**没有 A 股季度一致预期** |
 
 **失败与空表**：每个源独立；某源失败时保留上次文件里该源的条目和**原来的日期**（条目标 `carried`，`sources[id].ok = false`、`fetchedAt` 保持上次成功时间，连续失败会在新鲜度检查里变成过期）。A 股非披露季（如 11–12 月）预约披露表为空属正常，不是故障。
+
+### 财报预期存档 earnings-track.json
+
+日历采集完成后运行 `node scripts/earnings-track.mjs` 追加记录，再运行 `node scripts/verify-earnings-track.mjs`。校验需要完整 Git 历史和 Node 24，逐条对照原始日历与上一版存档。采集或核验失败时不提交这批改动。
+
+事件按市场、证券代码和披露日匹配。预期必须在披露日之前的日历版本出现，观察日按北京时间核对。排除沿用条目、披露日当天新收的预测、实际结果自带的估计值和历史回列。连续未变的预期只存首尾，已观察到的变化和首次有效结果保持不变。改期记录分开保留，不跨日补配。EPS 按同币种比较，营收还要求有明确且相同的报告期末。披露日相同不能证明调整后利润、普通股和 ADS 的口径相同。
+
+需要独立重建时，执行 `node scripts/earnings-track.mjs --backfill --out /tmp/earnings-replay.json`，输出路径应为新文件。再用 `node scripts/verify-earnings-track.mjs /tmp/earnings-replay.json` 和 `cmp /tmp/earnings-replay.json public/data/earnings-track.json` 检查。出现差异时先查财期、币种和改期记录，保留原存档。
 
 ## 一次更新如何验收与留痕
 

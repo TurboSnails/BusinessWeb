@@ -285,7 +285,8 @@ export default function CompanyDetailHeader(props: CompanyDetailHeaderProps): JS
   // 专题笔记给了情景价时页面下方也改用笔记三档（resolvePageScenarios，同一条件），只剩一套，不再提示；
   // 笔记不估值（卡内无三档）而下方仍有原研究情景时照旧提示。
   const noteDrivesPage = bundle.source === 'note' && !!bundle.triple.base
-  const otherModelNote = (bundle.source.startsWith('valuation') || (bundle.source === 'note' && !noteDrivesPage && !sameAsResearch)) && researchDrawable
+  const timing = bundle.source.startsWith('valuation') ? valuation?.value : undefined
+  const otherModelNote = !sameAsResearch && (bundle.source.startsWith('valuation') || (bundle.source === 'note' && !noteDrivesPage)) && researchDrawable
     ? `下方决策信号汇总、K 线图例与研究价位刻度用${researchLabel}，数值与本卡不同，两套各自保留。`
     : undefined
   const noteEmpty = bundle.source === 'note' && !bundle.triple.base
@@ -322,6 +323,8 @@ export default function CompanyDetailHeader(props: CompanyDetailHeaderProps): JS
       </div>
 
       <MetaLine meta={metaDates} />
+      {timing?.kind === 'future' && <p className="cd-meta-line">情景日期 {timing.date} · 未折现，价差不代表当前折价。</p>}
+      {timing?.kind === 'undated' && <p className="cd-meta-line">兑现日未确定 · 仅展示参数变化对价格的影响，不参与现值判断。</p>}
 
       {bundle.source === 'valuation-unreliable' ? (
         <div

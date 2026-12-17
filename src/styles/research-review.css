@@ -41,3 +41,24 @@
 .rr-archive { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 12px 0; padding: 10px 14px; border: 1px solid color-mix(in srgb, var(--accent-warm) 30%, var(--border-subtle)); border-left: 3px solid var(--accent-warm); border-radius: var(--radius-md); background: var(--accent-warm-soft); color: var(--warm-ink); font-size: 0.875rem; }
 .rr-archive strong { font-size: 1rem; }
 .rr-section :is(h2)[id] { scroll-margin-top: calc(var(--header-offset, 64px) + 72px); }
+
+/* 我的决策复盘：个人只读区（窄屏下长文断行） */
+.mr-section { margin: 20px 0 32px; }
+.mr-scope { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0 0 12px; padding: 10px 14px; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--bg-secondary); color: var(--text-secondary); font-size: 0.875rem; }
+.mr-group { margin: 0 0 12px; }
+.mr-list { margin: 0; padding: 0; list-style: none; }
+.mr-row { border-bottom: 1px solid var(--border-subtle); }
+.mr-row:last-child { border-bottom: 0; }
+.mr-row__details > summary { display: flex; flex-wrap: wrap; gap: 2px 12px; padding: 8px 0; cursor: pointer; overflow-wrap: anywhere; }
+.mr-row__who { color: var(--text-primary); font-weight: 600; }
+.mr-row__meta { color: var(--text-secondary); font-size: 0.8125rem; }
+.mr-row__body { padding: 0 0 10px; }
+.mr-fields { margin: 0 0 8px; }
+.mr-fields dt { margin-top: 6px; color: var(--text-tertiary); font-size: 0.75rem; }
+.mr-fields dd { margin: 2px 0 0; color: var(--text-primary); font-size: 0.9rem; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; }
+.mr-caution,
+.mr-empty-row { margin: 0 0 8px; color: var(--text-secondary); font-size: 0.8125rem; overflow-wrap: anywhere; }
+.mr-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+@media (max-width: 720px) {
+  .mr-row__details > summary { flex-direction: column; }
+}

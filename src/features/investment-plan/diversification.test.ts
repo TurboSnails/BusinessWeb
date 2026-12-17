@@ -247,3 +247,57 @@ describe('parseEtfHoldings 全部持仓', () => {
   })
 })
 
+describe('穿透覆盖提示', () => {
+  const part: EtfHoldings = { symbol: 'ZZETF', asOf: '2026-10-31', count: 60, top: [{ ticker: 'ZZAA', name: 'A', weight: 0.5 }, { ticker: 'ZZYY', name: 'Y', weight: 0.2 }] }
+  const full: EtfHoldings = { symbol: 'ZZFULL', asOf: '2026-11-27', count: 2, top: [{ ticker: 'ZZAA', name: 'A', weight: 0.6 }, { ticker: 'ZZBB', name: 'B', weight: 0.4 }] }
+
+  it('部分穿透：同代码多条合并，覆盖 2/60 只、合计 70%，未展开 = 0.4 × 0.3 = 12%（手算）；跨期标记', () => {
+    const r = holdingsOverlap([pos('e1', 'ZZETF', 0.25), pos('e2', 'zzetf', 0.15), pos('c', null, 0.2, true)], 'QQQ', ETF, { ZZETF: part })
+    expect(r.coverage).toHaveLength(1)
+    const c = r.coverage[0]
+    expect(c).toMatchObject({ symbol: 'ZZETF', asOf: '2026-10-31', listedCount: 2, totalCount: 60, partial: true, differentDate: true })
+    expect(c.heldWeight).toBeCloseTo(0.4, 12)
+    expect(c.coveredWeight).toBeCloseTo(0.7, 12)
+    expect(c.unexpandedWeight).toBeCloseTo(0.12, 12)
+    expect(r.unexpanded).toBeCloseTo(0.12, 12)
+    expect(r.partial).toBe(true)
+    // 原数值不变：ZZAA 我 0.4×0.5 = 0.2，基金 0.1 → 重合 0.1
+    expect(r.overlap).toBeCloseTo(0.1, 12)
+  })
+
+  it('全部持仓、同日：未展开 0、不算部分；现金不进覆盖；两只基金各一条', () => {
+    const r = holdingsOverlap([pos('f', 'ZZFULL', 0.5), pos('e', 'ZZETF', 0.1), pos('c', null, 0.4, true)], 'QQQ', ETF, { ZZFULL: { ...full, asOf: ETF.asOf }, ZZETF: part })
+    const f = r.coverage.find(x => x.symbol === 'ZZFULL')!
+    expect(f).toMatchObject({ partial: false, unexpandedWeight: 0, differentDate: false })
+    expect(r.unexpanded).toBeCloseTo(0.1 * 0.3, 12)
+    expect(r.coverage.map(x => x.symbol)).toEqual(['ZZFULL', 'ZZETF'])
+  })
+
+  it('无数据：持有的代码不在基金数据里，不当成基金，没有覆盖提示', () => {
+    const r = holdingsOverlap([pos('x', 'ZZUNKNOWN', 0.5), pos('c', null, 0.5, true)], 'QQQ', ETF, {})
+    expect(r.coverage).toEqual([])
+    expect(r.partial).toBe(false)
+    expect(r.unexpanded).toBe(0)
+  })
+
+  it('日期未知不作断言：differentDate 为 null，并带出基准日期', () => {
+    const r = holdingsOverlap([pos('e', 'ZZETF', 0.4)], 'QQQ', { ...ETF, asOf: null }, { ZZETF: part })
+    expect(r.coverage[0].differentDate).toBeNull()
+    expect(r.coverage[0].benchmarkAsOf).toBeNull()
+    const r2 = holdingsOverlap([pos('e', 'ZZETF', 0.4)], 'QQQ', ETF, { ZZETF: part })
+    expect(r2.coverage[0].benchmarkAsOf).toBe('2026-11-27')
+  })
+
+  it('同指数代理不进覆盖（QQQM 按和 QQQ 全部重合），原数值不变', () => {
+    const r = holdingsOverlap([pos('q', 'QQQM', 1)], 'QQQ', ETF, { QQQM: part })
+    expect(r.coverage).toEqual([])
+    expect(r.overlap).toBeCloseTo(1, 12)
+  })
+
+  it('读数：部分穿透说「已知重合至少」，不说几乎没有相同', () => {
+    const r = holdingsOverlap([pos('e', 'ZZETF', 0.4)], 'QQQ', ETF, { ZZETF: { ...part, top: [{ ticker: 'ZZYY', name: 'Y', weight: 0.2 }] } })
+    const t = benchmarkReadout('QQQ', r, null)
+    expect(t).toContain('已知重合至少约 0%')
+    expect(t).toContain('未展开部分尚无法判断')
+  })
+})

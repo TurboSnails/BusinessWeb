@@ -5,6 +5,7 @@
 // 会话缓存、失败不缓存；读失败时该项为空，页面显示「没有可用情景」。
 import { loadCompanyListResult, loadLynch, lynchFor, type Market } from '../../data/companies'
 import type { ListCompany as Company } from '../../data/companyList'
+import { scenarioPriceForCalc } from '../../data/scenarioPrice'
 
 export type HoldingScenario = {
   market: Market
@@ -30,8 +31,10 @@ export type HoldingResearch = { scenario: HoldingScenario | null; lynch: Holding
 /** 情景价取单值；区间（high）不编中点，记为没有 */
 const pointOf = (c: Company, re: RegExp): number | null => {
   const s = c.scenarios?.find(x => re.test(x.name))
-  if (!s || s.price.status !== 'ok' || s.price.value == null || s.price.high != null) return null
-  return s.price.value
+  if (!s) return null
+  const price = scenarioPriceForCalc(s)
+  if (price.status !== 'ok' || price.value == null || price.high != null) return null
+  return price.value
 }
 
 export function scenarioOf(c: Company): HoldingScenario | null {

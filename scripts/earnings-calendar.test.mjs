@@ -4,6 +4,7 @@ import test from 'node:test'
 import { readFileSync } from 'node:fs'
 import {
   yahooSymbol, periodFromEvent, usTime, hkTime, usDateFromRow, confirmedOf, surpriseHistory, historyAt, revenueAt, yahooFields,
+  isReportRevenue, consensusOf, yahooRevenueCurrencyOk,
   parseHkPeriod, hkPeriodLabel, parseHkexBoardMeetings, cnPeriodsForWindow, nextCnWindow, cnAppointDate, pickForecasts, forecastNotice,
   expressNotice, cnReportResult, cnConsensus, researchSummary, carryForward, fillFromPrevious, sortItems, eastmoneyAll, zoned, addDays,
   extraCompany, stillReportingOn,
@@ -91,10 +92,51 @@ test('yahooFields upcoming: 0q consensus only when Yahoo next date matches the e
   assert.equal(done.result.surprisePct, 6.16)
   assert.equal(done.result.revenueActual, 96221000000)
   assert.equal(done.result.revenueYoY, 105.85)
+  assert.equal(done.result.revenuePeriodEnd, '2026-07-31', 'validated prior-quarter-end for the Aug report is kept')
   assert.equal(done.consensus, undefined, 'past entries never show the (moved-on) current-quarter estimate')
   const none = yahooFields({}, { date: '2026-08-26', today: '2026-09-01', asOf: '2026-09-01' })
   assert.equal(none.result, undefined, 'nothing reported yet → no result object')
   assert.deepEqual(none.history, [])
+})
+
+test('yahooFields: NVDA 11-17 仅见上季营收时不标已公布；有 EPS 仍拒滞后营收；新季营收保留', () => {
+  // 历史：11-17 当天 Yahoo 仍挂 periodEnd=07-31 营收、无 EPS；11-19 才补 EPS 2.68
+  const dayOf = yahooFields(NVDA, { date: '2026-11-17', today: '2026-11-17', asOf: '2026-11-17' })
+  assert.equal(dayOf.result, undefined, 'stale prior-quarter revenue alone must not mark reported')
+  assert.equal(isReportRevenue(revenueAt(NVDA.quarterlyRevenue, addDays('2026-11-17', 1)), '2026-11-17', NVDA.history), false)
+
+  const withEps = structuredClone(NVDA)
+  withEps.history = withEps.history.map(r => (String(r.date).startsWith('2026-11-17') ? { ...r, epsActual: 2.68, surprisePct: 8.5 } : r))
+  const lagged = yahooFields(withEps, { date: '2026-11-17', today: '2026-11-19', asOf: '2026-11-19' })
+  assert.equal(lagged.result.epsActual, 2.68)
+  assert.equal(lagged.result.revenueActual, null, 'reject revenue that ended on/before the prior reported earnings day')
+  assert.equal(lagged.result.revenuePeriodEnd, null)
+
+  withEps.quarterlyRevenue = [{ periodEnd: '2026-10-31', value: 57006000000 }, ...withEps.quarterlyRevenue]
+  const fresh = yahooFields(withEps, { date: '2026-11-17', today: '2026-11-19', asOf: '2026-11-19' })
+  assert.equal(fresh.result.revenueActual, 57006000000)
+  assert.equal(fresh.result.revenuePeriodEnd, '2026-10-31')
+  assert.equal(fresh.result.revenueYoY, 0)
+
+  const ccyClash = structuredClone(withEps)
+  ccyClash.rev0q = { ...ccyClash.rev0q, currency: 'CNY' }
+  assert.equal(yahooRevenueCurrencyOk(ccyClash), false)
+  const rejected = yahooFields(ccyClash, { date: '2026-11-17', today: '2026-11-19', asOf: '2026-11-19' })
+  assert.equal(rejected.result.epsActual, 2.68)
+  assert.equal(rejected.result.revenueActual, null, 'currency conflict drops revenue even when period is current')
+})
+
+test('consensusOf: 两侧币种冲突或仅一侧有币种时不把营收拼进同一对象', () => {
+  const base = { eps0q: { avg: 2.5, analysts: 10, currency: 'USD' }, rev0q: { avg: 1e9, analysts: 8, currency: 'USD' } }
+  assert.deepEqual(consensusOf(base, '2026-11-14'), {
+    eps: 2.5, revenue: 1e9, analysts: 10, revenueAnalysts: 8, currency: 'USD', asOf: '2026-11-14', source: 'yahoo',
+  })
+  assert.equal(consensusOf({ ...base, rev0q: { ...base.rev0q, currency: 'CNY' } }, '2026-11-14').revenue, null)
+  assert.equal(consensusOf({ ...base, rev0q: { ...base.rev0q, currency: 'CNY' } }, '2026-11-14').currency, 'USD')
+  assert.equal(consensusOf({ ...base, rev0q: { avg: 1e9, analysts: 8, currency: null } }, '2026-11-14').revenue, null, 'one-sided currency → drop revenue')
+  assert.equal(consensusOf({ eps0q: { avg: 2.5, analysts: 10, currency: null }, rev0q: { avg: 1e9, analysts: 8, currency: null } }, '2026-11-14').revenue, 1e9)
+  assert.equal(consensusOf({ eps0q: { avg: 2.5, analysts: 10, currency: null }, rev0q: { avg: 1e9, analysts: 8, currency: null } }, '2026-11-14').currency, null)
+  assert.equal(consensusOf({ eps0q: { avg: null, currency: 'USD' }, rev0q: { avg: 1e9, analysts: 3, currency: 'USD' } }, 'd').revenue, 1e9)
 })
 
 test('HKEX board meeting notifications: parse the consolidated table; purpose + period → results label', () => {

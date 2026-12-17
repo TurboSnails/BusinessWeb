@@ -25,11 +25,27 @@ export type ValuationCore = Pick<CompanyValuation, 'currency' | 'asOf' | 'status
 export type ValuationQuote = Pick<NonNullable<Company['marketRefresh']>, 'price' | 'priceDate' | 'currency' | 'tradability'>
 export const VALUATION_FILTERS = [
   { id: 'all', label: '估值：全部' }, { id: 'below', label: '低于情景区间' }, { id: 'within', label: '区间内' },
-  { id: 'above', label: '高于情景区间' }, { id: 'future', label: '未来情景' },
+  { id: 'above', label: '高于情景区间' }, { id: 'undated', label: '未定期限' }, { id: 'future', label: '未来情景' },
   { id: 'unreliable', label: '估值待核' }, { id: 'waiting', label: '等待证据' },
 ] as const
-// numeric/undated stay matchable for compatibility but are not visible buttons.
-export type ValuationFilter = typeof VALUATION_FILTERS[number]['id'] | 'numeric' | 'undated'
+/** 仅对 kind=present 有意义的区间位置筛选；无 present 时默认隐藏 */
+export const POSITION_FILTER_IDS = ['below', 'within', 'above'] as const
+export type PositionFilterId = typeof POSITION_FILTER_IDS[number]
+// numeric 仍可匹配（兼容旧 URL），不是可见按钮。
+export type ValuationFilter = typeof VALUATION_FILTERS[number]['id'] | 'numeric'
+
+export function hasPresentValuation(records: Iterable<{ valuation?: Pick<ValuationCore, 'value'> | null | undefined }>): boolean {
+  for (const r of records) if (r.valuation?.value?.kind === 'present') return true
+  return false
+}
+
+/** 当前市场无 present 时隐藏恒空区间钮；URL 已选的区间钮仍保留，便于重置 */
+export function visibleValuationFilters(hasPresent: boolean, current: ValuationFilter): typeof VALUATION_FILTERS[number][] {
+  return VALUATION_FILTERS.filter(f => {
+    if ((POSITION_FILTER_IDS as readonly string[]).includes(f.id)) return hasPresent || current === f.id
+    return true
+  })
+}
 export const STATUS_LABEL = { conditional: '条件初稿', reviewed: '已复核', insufficient: '等待证据' }
 
 /** 展示规则，不是投资阈值：前瞻市盈率超过此值则市盈率法不适用。 */
@@ -188,6 +204,12 @@ export function valuationReliability(
   return reasons.length ? { ok: false, reasons } : { ok: true }
 }
 
+/** 展示层跳过检查并不表示已被撤回或替换的旧研究价格可再次触发提醒。 */
+export function researchAlertReliable(record: ValuationCore, refreshed?: ValuationQuote): boolean {
+  if (record.methods.some(m => m.inputs.retiredResearchAnchor === true)) return false
+  return valuationReliability(record, refreshed).ok
+}
+
 export function matchValuationFilter(filter: ValuationFilter, record?: ValuationCore, refreshed?: ValuationQuote): boolean {
   if (filter === 'all') return true
   if (filter === 'waiting') return !record || record.status === 'insufficient' || !record.value
@@ -197,7 +219,8 @@ export function matchValuationFilter(filter: ValuationFilter, record?: Valuation
   const quote = refreshed?.tradability === 'unverified' ? undefined : refreshed
   const reliability = valuationReliability(record, quote)
   if (filter === 'unreliable') return !reliability.ok
-  if (record.value.kind === 'future') return false
+  // future / undated 不进区间高低筛选；纯 undated/numeric 筛选见上
+  if (record.value.kind === 'future' || record.value.kind === 'undated') return false
   if (!reliability.ok) return false
   return compareValuation(record, quote).position === filter
 }

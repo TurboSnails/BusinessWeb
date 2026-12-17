@@ -85,3 +85,16 @@ test('繁忙时段也能从明细复算全部评级和目标价计数', () => {
   assert.equal(snapshot.rows.length, rows.length)
   assert.deepEqual(summarize(snapshot.rows), snapshot.counts)
 })
+
+test('requestedSymbols 记录本次实际请求的代码（limit 后），含失败代码；不传则不写该字段', () => {
+  const full = new Map([['AAA', { m: 'us', n: 'a' }], ['BBB', { m: 'us', n: 'b' }], ['CCC', { m: 'us', n: 'c' }]])
+  const limited = [...full.entries()].slice(0, 2)
+  const snapshot = buildSnapshot({
+    rows: [{ date: '2026-11-27', action: 'up', symbol: 'AAA', firm: 'f' }],
+    library: full, universe: limited.length, failed: 1, failedSymbols: ['BBB'], requested: limited.map(([code]) => code), fetchedAt: 'x',
+  })
+  assert.deepEqual(snapshot.universe.requestedSymbols, ['AAA', 'BBB'])
+  assert.equal(snapshot.universe.requestedSymbols.includes('CCC'), false)
+  assert.deepEqual(Object.keys(snapshot.symbols), ['AAA'])
+  assert.equal('requestedSymbols' in buildSnapshot({ rows: [], library: full, universe: 3, failed: 0, fetchedAt: 'x' }).universe, false)
+})

@@ -88,6 +88,31 @@ export type OverlapResult = {
   sameFund: number
   /** 穿透了的 ETF 代码 */
   lookedThrough: string[]
+  /** 每只穿透基金的覆盖情况（同代码合并成一条；跟踪同一指数的基金不在内） */
+  coverage: LookThroughCoverage[]
+  /** 穿透基金里未展开部分占组合的权重合计（只有公布的前 N 大时 > 0） */
+  unexpanded: number
+  /** 有任何基金只展开了一部分：重合只是已知下限 */
+  partial: boolean
+}
+
+export type LookThroughCoverage = {
+  symbol: string
+  asOf: string | null
+  /** 展开的持仓只数 / 基金公布的总只数 */
+  listedCount: number
+  totalCount: number
+  /** 展开的持仓占基金权重的合计（0~1） */
+  coveredWeight: number
+  /** 这只基金占组合的权重（同代码多条合并） */
+  heldWeight: number
+  /** 未展开部分占组合的权重 = heldWeight × (1 − coveredWeight)；全部持仓时为 0 */
+  unexpandedWeight: number
+  partial: boolean
+  /** 对比的基准基金的持仓日（可能为 null） */
+  benchmarkAsOf: string | null
+  /** 持仓日和基准基金的持仓日是否不同（跨期）；任一方日期未知时为 null，不作断言 */
+  differentDate: boolean | null
 }
 
 /**
@@ -120,6 +145,7 @@ export function holdingsOverlap(
   }
   let sameFund = 0
   const lookedThrough: string[] = []
+  const held = new Map<string, number>()
   for (const p of positions) {
     if (p.cash || !p.symbol || !(p.weight > 0)) continue
     const sym = p.symbol.trim().toUpperCase()
@@ -130,6 +156,7 @@ export function holdingsOverlap(
     const inner = etfBook[sym]
     if (inner) {
       if (!lookedThrough.includes(sym)) lookedThrough.push(sym)
+      held.set(sym, (held.get(sym) ?? 0) + p.weight)
       for (const h of inner.top) add(issuerKey(h.ticker), p.weight * h.weight, sym)
       continue
     }
@@ -144,6 +171,25 @@ export function holdingsOverlap(
   }
   parts.sort((a, b) => b.overlap - a.overlap || a.key.localeCompare(b.key))
   const overlap = parts.reduce((a, p) => a + p.overlap, 0) + sameFund * (1 - listedWeight)
+  const coverage = lookedThrough.map((sym): LookThroughCoverage => {
+    const inner = etfBook[sym]!
+    const covered = Math.min(1, inner.top.reduce((a, h) => a + h.weight, 0))
+    const partial = inner.count > inner.top.length
+    const heldWeight = held.get(sym) ?? 0
+    return {
+      symbol: sym,
+      asOf: inner.asOf,
+      listedCount: inner.top.length,
+      totalCount: Math.max(inner.count, inner.top.length),
+      coveredWeight: covered,
+      heldWeight,
+      unexpandedWeight: partial ? heldWeight * (1 - covered) : 0,
+      partial,
+      benchmarkAsOf: etf.asOf,
+      differentDate: inner.asOf && etf.asOf ? inner.asOf !== etf.asOf : null,
+    }
+  })
+  const unexpanded = coverage.reduce((a, c) => a + c.unexpandedWeight, 0)
   return {
     benchmark,
     overlap: Math.min(1, overlap),
@@ -154,6 +200,9 @@ export function holdingsOverlap(
     asOf: etf.asOf,
     sameFund,
     lookedThrough,
+    coverage,
+    unexpanded,
+    partial: unexpanded > 0,
   }
 }
 
@@ -358,11 +407,13 @@ export function corrPhrase(r: number): string {
 /** 一句话读数：「和 QQQ 的持仓重合约 x%，近一年日涨跌的相关系数 0.80，说明……」 */
 export function benchmarkReadout(b: string, overlap: OverlapResult | null, corr: number | null): string {
   const bits: string[] = []
-  if (overlap) bits.push(`和 ${b} 的持仓重合约 ${pct0(overlap.overlap)}`)
+  const part = overlap?.partial === true
+  if (overlap) bits.push(part ? `和 ${b} 的持仓已知重合至少约 ${pct0(overlap.overlap)}（所持基金只展开了一部分，未展开的约占组合 ${pct0(overlap.unexpanded)}）` : `和 ${b} 的持仓重合约 ${pct0(overlap.overlap)}`)
   else bits.push(`和 ${b} 的持仓重合暂无`)
   bits.push(corr === null ? '近一年日涨跌的相关系数暂无' : `近一年日涨跌和 ${b} 的相关系数 ${corr.toFixed(2)}`)
   const why: string[] = []
-  if (overlap) why.push(overlapPhrase(overlap.overlap))
+  // 部分穿透时只描述已知部分，不下「完全不同」的结论
+  if (overlap) why.push(part ? `已知部分：${overlapPhrase(overlap.overlap)}，未展开部分尚无法判断` : overlapPhrase(overlap.overlap))
   if (corr !== null) why.push(corrPhrase(corr))
   return `${bits.join('，')}${why.length ? `，说明${why.join('；')}` : ''}。`
 }

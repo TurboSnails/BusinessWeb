@@ -135,7 +135,7 @@ export function EarningsCard({ item, inPool, sources, showDate = false, localTod
       </div>
       {res ? (
         <p className="ec-card__nums">
-          EPS {fmtEps(res.epsActual, ccy)}<span className="ec-muted"> vs 预期 {fmtEps(res.epsEstimate, ccy)}</span> <SurpriseBadge item={item} pct={res.surprisePct} />
+          EPS {fmtEps(res.epsActual, ccy)}<span className="ec-muted"> vs 预期 {fmtEps(res.epsEstimate, ccy)}（来源回列）</span> <SurpriseBadge item={item} pct={res.surprisePct} />
           <br />营收 {fmtAmount(res.revenueActual, ccy)}<span className="ec-muted"> · 同比 {fmtPct(res.revenueYoY)}{res.netProfitYoY != null ? ` · 净利同比 ${fmtPct(res.netProfitYoY)}` : ''}</span>
         </p>
       ) : (
@@ -144,6 +144,7 @@ export function EarningsCard({ item, inPool, sources, showDate = false, localTod
           <span className="ec-muted"> · 营收预期 {fmtAmount(c?.revenue, ccy)}</span>
         </p>
       )}
+      {isInLibrary(item) && <Link className="ec-sub" to={companyHref(item) + '#cd-earnings-track'}>查看事前预期存档</Link>}
       <details className="ec-more">
         <summary className="summary-plain">历史、情景与待验证</summary>
         <Details item={item} sources={sources} localToday={localToday} />

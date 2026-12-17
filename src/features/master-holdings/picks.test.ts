@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import type { Company } from '../../data/companies'
 import type { ScenarioPrice } from '../../data/scenarioPrice'
+import { PAUSED_SCENARIO_CHANGE } from '../../data/scenarioPrice'
+import { toListCompany } from '../../data/companyList'
 import { buildPicks } from './picks'
 import type { HoldingRow, MasterEntry } from './types'
 
@@ -203,5 +205,26 @@ describe('buildPicks', () => {
   it('现价带上公司库行情日', () => {
     const [pick] = buildPicks([buffett], [companyAAPL({ price: 150, bear: 120, base: 240 })], lists)
     expect(pick.priceDate).toBe('2026-12-04')
+  })
+
+  describe('暂停情景不进门槛', () => {
+    const paused = (c: Company): Company => ({ ...c, scenarios: c.scenarios!.map(x => ({ ...x, change: PAUSED_SCENARIO_CHANGE })) })
+    const aapl = companyAAPL({ price: 150, bear: 120, base: 240 })
+    it('全量回退：暂停价不算门槛、不进买入档', () => {
+      const [pick] = buildPicks([buffett], [paused(aapl)], lists)
+      expect(pick.threshold).toBeNull()
+      expect(pick.tier).not.toBe('buy')
+    })
+    it('精简投影：暂停价被剥离，同样没有门槛', () => {
+      const slim = toListCompany(paused(aapl))
+      expect(slim.scenarios!.every(x => x.price.status === 'missing')).toBe(true)
+      const [pick] = buildPicks([buffett], [slim], lists)
+      expect(pick.threshold).toBeNull()
+      expect(pick.tier).not.toBe('buy')
+    })
+    it('正常情景不受影响（全量与精简都照常给门槛）', () => {
+      expect(buildPicks([buffett], [aapl], lists)[0]).toMatchObject({ tier: 'buy', threshold: 160 })
+      expect(buildPicks([buffett], [toListCompany(aapl)], lists)[0]).toMatchObject({ tier: 'buy', threshold: 160 })
+    })
   })
 })

@@ -2,12 +2,13 @@
 import { act, renderHook, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { Company } from './companies'
-import { parseScenarioPriceText as sp } from './scenarioPrice'
+import { PAUSED_SCENARIO_CHANGE, parseScenarioPriceText as sp } from './scenarioPrice'
 
 // 模拟分包下载失败：懒加载 companyCore 时报错
 const resolveMarket = vi.fn((_m?: unknown): Promise<unknown> => Promise.reject(new Error('chunk failed')))
+const loadCompanyValuations = vi.fn(async () => new Map())
 vi.mock('./companyCore', () => ({ resolveMarket: (...args: unknown[]) => resolveMarket(...(args as [])) }))
-vi.mock('../features/company-valuation/model', () => ({ loadCompanyValuations: async () => new Map() }))
+vi.mock('../features/company-valuation/model', () => ({ loadCompanyValuations: (...args: unknown[]) => loadCompanyValuations(...(args as [])) }))
 
 const co = (code: string, extra: Partial<Company> = {}): Company => ({
   code, name: code, market: 'us', sector: '信息技术', batch: 't', rating: '观察', headline: '', metrics: [], thesis: [], risk: [], next: [], asOf: '', ...extra,
@@ -23,7 +24,13 @@ const okJson = (data: unknown) => ({ ok: true, status: 200, json: async () => da
 const htmlPage = () => ({ ok: true, status: 200, json: async () => { throw new SyntaxError('Unexpected token <') } }) as unknown as Response
 const status = (n: number) => ({ ok: false, status: n, json: async () => ({}) }) as unknown as Response
 
-beforeEach(() => { vi.resetModules(); resolveMarket.mockReset(); resolveMarket.mockImplementation(() => Promise.reject(new Error('chunk failed'))) })
+beforeEach(() => {
+  vi.resetModules()
+  resolveMarket.mockReset()
+  resolveMarket.mockImplementation(() => Promise.reject(new Error('chunk failed')))
+  loadCompanyValuations.mockReset()
+  loadCompanyValuations.mockImplementation(async () => new Map())
+})
 afterEach(() => vi.unstubAllGlobals())
 
 describe('公司数据懒加载失败', () => {
@@ -95,5 +102,20 @@ describe('程序化补全 JSON 失败：部分数据，不缓存为完整', () =
     act(() => result.current.retry())
     await waitFor(() => expect(result.current.partial).toBe(false))
     expect(result.current.list.map(c => c.code)).toEqual(['AAPL', 'WEC'])
+  })
+
+  it('全量挂估值：insufficient+PE.horizonHold 时原研究情景 change 暂停，原价仍可查', async () => {
+    fakeCore()
+    vi.stubGlobal('fetch', vi.fn(async () => okJson([])))
+    loadCompanyValuations.mockImplementation(async () => new Map([['AAPL', {
+      status: 'insufficient',
+      methods: [{ name: 'PE', inputs: { horizonHold: true } }],
+    }]]))
+    const { loadCompaniesResult } = await import('./companies')
+    const { list } = await loadCompaniesResult('us')
+    const aapl = list.find(c => c.code === 'AAPL')!
+    expect(aapl.scenarios?.[0].change).toBe(PAUSED_SCENARIO_CHANGE)
+    expect(aapl.scenarios?.[0].price).toEqual(sp('317'))
+    expect(aapl.rating).toBe('观察')
   })
 })

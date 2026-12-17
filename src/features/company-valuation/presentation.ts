@@ -53,6 +53,10 @@ export function getValuationPresentation(record: ValuationCore, refreshed?: Valu
   if (!reliability.ok) {
     return waiting('估值待核', reliability.reasons[0]?.short ?? null)
   }
+  // undated：金额仅展示，不称情景偏高低、不高亮区间位置
+  if (v.kind === 'undated') {
+    return { ...base, headline: '未定期限敏感性', positionLabel: null, tone: 'fair', emphasis: 'muted', basisLabel, timingLabel }
+  }
   // Discount/premium denominator is base: current / base - 1.
   const ratio = c.current / v.base
   const pct = Number(((ratio - 1) * 100).toFixed(1))
@@ -60,6 +64,6 @@ export function getValuationPresentation(record: ValuationCore, refreshed?: Valu
   const emphasis = c.position === 'within' || pct === 0 ? 'muted' : 'strong'
   if (pct === 0) return { ...base, headline: '接近基准', positionLabel, tone: 'fair', emphasis, basisLabel, timingLabel }
   const under = pct < 0
-  const word = v.kind === 'present' ? (under ? '低估' : '高估') : (under ? '情景偏低' : '情景偏高')
+  const word = under ? '低估' : '高估'
   return { ...base, headline: `${word} ${Math.abs(pct).toFixed(1)}%`, positionLabel, tone: under ? 'under' : 'over', emphasis, basisLabel, timingLabel }
 }

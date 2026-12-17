@@ -1,7 +1,8 @@
 import { expect, it } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
-import { CompanyValuationCell, CompanyValuationDetail } from './CompanyValuation'
+import { CompanyValuationCell, CompanyValuationDetail, CompanyValuationFilterChips } from './CompanyValuation'
+import { matchValuationFilter } from './model'
 import { exampleValuation, fixtureNvidia, fixtureQihoo360 } from './testFixture'
 import type { Company } from '../../data/companies'
 const company: Company = { market: 'us', code: 'TEST', name: '测试公司', sector: '软件', batch: '测试', rating: '观察', headline: '旧研究结论', metrics: [], thesis: [], risk: [], next: [], asOf: '2026-10-21' }
@@ -45,31 +46,30 @@ it('缺少价格时不产生高低估判断', () => {
   expect(screen.queryByText(/低估|高估/)).toBeNull()
 })
 
-it('undated未定期限：显示“情景偏低/偏高 XX% · 区间”，区间内弱色，区间外强色', () => {
+it('undated未定期限：金额仅展示，不称情景偏高低、不高亮', () => {
   const valuation = exampleValuation()
   valuation.value = { ...valuation.value!, kind: 'undated', low: 90, base: 100, high: 120, date: null }
 
-  // 区间内 (price=95, -5%): 情景偏低 5.0% · 区间内, is-under is-muted
   const { rerender } = render(<MemoryRouter><CompanyValuationCell company={{ ...company, valuation: { ...valuation, price: { ...valuation.price, value: 95 } } }} /></MemoryRouter>)
   const linkWithin = screen.getByRole('link', { name: /估值 TEST/ })
-  expect(linkWithin.textContent).toContain('情景偏低 5.0% · 区间内')
-  expect(linkWithin.classList.contains('is-under')).toBe(true)
+  expect(linkWithin.textContent).toContain('未定期限敏感性')
+  expect(linkWithin.textContent).not.toMatch(/情景偏低|情景偏高|低估|高估/)
+  expect(linkWithin.textContent).toContain('基准 100')
+  expect(linkWithin.classList.contains('is-fair')).toBe(true)
   expect(linkWithin.classList.contains('is-muted')).toBe(true)
   expect(linkWithin.classList.contains('is-strong')).toBe(false)
 
-  // 低于区间 (price=80, -20%): 情景偏低 20.0% · 低于区间, is-under is-strong
   rerender(<MemoryRouter><CompanyValuationCell company={{ ...company, valuation: { ...valuation, price: { ...valuation.price, value: 80 } } }} /></MemoryRouter>)
   const linkBelow = screen.getByRole('link', { name: /估值 TEST/ })
-  expect(linkBelow.textContent).toContain('情景偏低 20.0% · 低于区间')
-  expect(linkBelow.classList.contains('is-under')).toBe(true)
-  expect(linkBelow.classList.contains('is-strong')).toBe(true)
+  expect(linkBelow.textContent).toContain('未定期限敏感性')
+  expect(linkBelow.classList.contains('is-fair')).toBe(true)
+  expect(linkBelow.classList.contains('is-muted')).toBe(true)
 
-  // 高于区间 (price=130, +30%): 情景偏高 30.0% · 高于区间, is-over is-strong
   rerender(<MemoryRouter><CompanyValuationCell company={{ ...company, valuation: { ...valuation, price: { ...valuation.price, value: 130 } } }} /></MemoryRouter>)
   const linkAbove = screen.getByRole('link', { name: /估值 TEST/ })
-  expect(linkAbove.textContent).toContain('情景偏高 30.0% · 高于区间')
-  expect(linkAbove.classList.contains('is-over')).toBe(true)
-  expect(linkAbove.classList.contains('is-strong')).toBe(true)
+  expect(linkAbove.textContent).toContain('未定期限敏感性')
+  expect(linkAbove.classList.contains('is-fair')).toBe(true)
+  expect(linkAbove.classList.contains('is-muted')).toBe(true)
 })
 
 it('future未来情景：明确目标日期与相对现价空间，不称今日低估', () => {
@@ -109,13 +109,51 @@ it('零基准base 0安全处理，显示基准不可比且无NaN/Infinity', () =
   expect(link.classList.contains('is-waiting')).toBe(true)
 })
 
-it('详情脚注准确说明分母区别、情景含义及待核事项', () => {
+it('详情脚注准确说明分母区别、现值区间与未定期限不作现值判断', () => {
   const c = { ...company, valuation: exampleValuation() }
   render(<MemoryRouter><CompanyValuationDetail company={c} /></MemoryRouter>)
   const footnote = screen.getByText(/两者分母不同/)
   expect(footnote.textContent).toContain('基准价')
   expect(footnote.textContent).toContain('现价')
+  expect(footnote.textContent).toContain('仅适用于基准日现值')
+  expect(footnote.textContent).toContain('不作现值判断')
   expect(footnote.textContent).toMatch(/弱色.*强色/)
+})
+
+it('present 夹具三方向筛选与单元格文案一致', () => {
+  const at = (price: number) => {
+    const v = exampleValuation()
+    v.price.value = price
+    return v
+  }
+  const below = at(80), within = at(100), above = at(130)
+  expect(matchValuationFilter('below', below)).toBe(true)
+  expect(matchValuationFilter('within', within)).toBe(true)
+  expect(matchValuationFilter('above', above)).toBe(true)
+  expect(matchValuationFilter('below', within)).toBe(false)
+  const { rerender } = render(<MemoryRouter><CompanyValuationCell company={{ ...company, valuation: below }} /></MemoryRouter>)
+  expect(screen.getByRole('link', { name: /估值 TEST/ }).textContent).toContain('低估 20.0%')
+  expect(screen.getByRole('link', { name: /估值 TEST/ }).textContent).toContain('低于区间')
+  rerender(<MemoryRouter><CompanyValuationCell company={{ ...company, valuation: within }} /></MemoryRouter>)
+  expect(screen.getByRole('link', { name: /估值 TEST/ }).textContent).toContain('接近基准')
+  expect(screen.getByRole('link', { name: /估值 TEST/ }).textContent).toContain('区间内')
+  rerender(<MemoryRouter><CompanyValuationCell company={{ ...company, valuation: above }} /></MemoryRouter>)
+  expect(screen.getByRole('link', { name: /估值 TEST/ }).textContent).toContain('高估 30.0%')
+  expect(screen.getByRole('link', { name: /估值 TEST/ }).textContent).toContain('高于区间')
+})
+
+it('无 present 时筛选钮隐藏区间三项，URL 已选 below 仍保留；未定期限可见', () => {
+  const seen: string[] = []
+  const { rerender } = render(<CompanyValuationFilterChips value="all" onChange={() => {}} hasPresent={false} />)
+  expect(screen.queryByRole('button', { name: '低于情景区间' })).toBeNull()
+  expect(screen.queryByRole('button', { name: '区间内' })).toBeNull()
+  expect(screen.queryByRole('button', { name: '高于情景区间' })).toBeNull()
+  expect(screen.getByRole('button', { name: '未定期限' })).toBeTruthy()
+  rerender(<CompanyValuationFilterChips value="below" onChange={id => seen.push(id)} hasPresent={false} />)
+  expect(screen.getByRole('button', { name: '低于情景区间' }).getAttribute('aria-pressed')).toBe('true')
+  expect(screen.queryByRole('button', { name: '区间内' })).toBeNull()
+  fireEvent.click(screen.getByRole('button', { name: '估值：全部' }))
+  expect(seen).toContain('all')
 })
 
 it('不可信估值：单元格显示估值待核与原因 short，详情顶部有提示框', () => {

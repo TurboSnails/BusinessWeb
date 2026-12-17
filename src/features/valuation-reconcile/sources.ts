@@ -1,6 +1,6 @@
 // 把各处已有的估值整理成对账输入（纯函数）：公司页与候选池共用，服务端只用其中的研究估值 + 自动 DCF 两项。
 import { scenarioPoint, type ScenarioPrice } from '../../data/scenarioPrice'
-import type { ValuationSourceInput } from './reconcile'
+import { type ValuationSourceInput } from './reconcile'
 
 const isPos = (n: unknown): n is number => typeof n === 'number' && Number.isFinite(n) && n > 0
 const day = (v: string | null | undefined): string | null => v?.match(/\d{4}-\d{2}-\d{2}/)?.[0] ?? null
@@ -9,7 +9,7 @@ export interface ResearchValuationLike {
   currency: string
   asOf: string
   status: string
-  value: null | { low: number; base: number; high: number; kind?: string; primaryMethod?: string }
+  value: null | { low: number; base: number; high: number; kind?: string; date?: string | null; primaryMethod?: string }
 }
 export interface AutoDcfLike { status: string; fair: number | null; currency: string; credibility: 'high' | 'medium' | 'low' | null; priceDate?: string | null }
 export interface DcfRecordLike { price: number | null; currency: string; savedAt: string }
@@ -51,7 +51,8 @@ export function companyValuationSources(input: CompanySourceInputs): ValuationSo
     out.push({
       kind: 'research-valuation', base: v.value.base, low: v.value.low, high: v.value.high, currency: v.currency, asOf: day(v.asOf),
       unreliable: input.valuationUnreliable ? `待核（${input.valuationUnreliable}），不计权` : null,
-      detail: [v.value.primaryMethod && `方法 ${v.value.primaryMethod}`, v.value.kind === 'future' && '未来情景价'].filter(Boolean).join('，') || undefined,
+      detail: v.value.primaryMethod ? `方法 ${v.value.primaryMethod}` : undefined,
+      ...(v.value.kind === 'future' ? { timing: 'future' as const, horizon: v.value.date ?? null } : v.value.kind === 'undated' ? { timing: 'undated' as const } : {}),
     })
   }
   const scen = input.scenarios ?? []

@@ -1,6 +1,7 @@
 // 构建期生成公司库列表载荷（只给 vite-plugins/companyList.mjs 与测试用，前端不要引用：会把 companyCore 拉进包）。
 // 合并与估值挂载和 companies.ts 的 loadCompaniesResult 完全同一套：resolveMarket(m).merge(补全 JSON) + parseValuationDocument。
 import type { Market } from './companies'
+import { attachValuation } from './attachValuation'
 import { resolveMarket } from './companyCore'
 import { parseValuationDocument } from '../features/company-valuation/model'
 import { LIST_SCHEMA_VERSION, toListCompany, type CompanyListPayload } from './companyList'
@@ -27,6 +28,6 @@ export async function buildCompanyListPayload(market: Market, readJson: ReadPubl
   }
   const valuations = parseValuationDocument(await readJson(`company-valuations/${market}.json`), market)
   const companies = core.merge(generated as Parameters<typeof core.merge>[0])
-    .map(c => toListCompany({ ...c, valuation: valuations.get(c.code) }))
+    .map(c => toListCompany(attachValuation(c, valuations.get(c.code))))
   return { schemaVersion: LIST_SCHEMA_VERSION, market, datasetMeta, companies }
 }

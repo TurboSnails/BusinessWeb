@@ -1,7 +1,7 @@
 /** 情景价严格解析：不编中点、不吞无关数字。 */
 
 import type { Company } from '../../data/companies'
-import { PAUSED_SCENARIO_CHANGE, scenarioPriceText, type ScenarioPrice } from '../../data/scenarioPrice'
+import { isPausedScenarioChange, scenarioPriceForCalc, scenarioPriceText, type ScenarioPrice } from '../../data/scenarioPrice'
 import type { NoteOverride } from '../../data/noteOverrides'
 import {
   compareValuation,
@@ -75,9 +75,7 @@ export type ScenarioTriple = {
 }
 
 /** 行情刷新给程序化／撤回模型打的暂停标记（见 companyMarketRefresh）；数值可留作存档，不进信号/K线/头部刻度。 */
-export function isPausedScenarioChange(change?: string | null): boolean {
-  return change === PAUSED_SCENARIO_CHANGE
-}
+export { isPausedScenarioChange }
 
 type ResearchScenario = { name: string; price: ScenarioPrice; change?: string | null }
 
@@ -87,18 +85,7 @@ export function scenariosForCalc(
 ): ResearchScenario[] | undefined {
   if (!scenarios?.length) return scenarios ?? undefined
   if (!scenarios.some(s => isPausedScenarioChange(s.change) && s.price.status === 'ok')) return scenarios
-  return scenarios.map(s => {
-    if (!isPausedScenarioChange(s.change) || s.price.status !== 'ok') return s
-    return {
-      ...s,
-      price: {
-        status: 'missing',
-        value: null,
-        currency: s.price.currency ?? null,
-        note: s.price.note || '原模型已暂停，待重估',
-      },
-    }
-  })
+  return scenarios.map(s => (isPausedScenarioChange(s.change) && s.price.status === 'ok' ? { ...s, price: scenarioPriceForCalc(s) } : s))
 }
 
 const NAME_BEAR = /悲观|Bear|熊|低/i
@@ -272,6 +259,8 @@ const tripleValues = (t: ScenarioTriple): (number | undefined)[] => [pointOf(t.b
 /** 被笔记覆盖的原结果，一行披露（与港股 / ADR 覆盖层「规则结果为…」同一原则） */
 function overriddenDisclosure(original: HeaderScenarioBundle, note: NoteOverride): string | undefined {
   if (original.source === 'none' || original.source === 'note') return undefined
+  // 专题笔记覆盖原研究时，原三档已在情景表和信号披露中留档，页首不重复列价。
+  if (original.source === 'research' && note.scenarios) return undefined
   const vals = tripleValues(original.triple)
   if (note.scenarios && vals.every((v, i) => v !== undefined && Math.abs(v - note.scenarios![i]) < 0.005)) return undefined
   const names = original.source === 'research' ? '悲观 / 基准 / 乐观' : '低 / 基准 / 高'
@@ -279,7 +268,7 @@ function overriddenDisclosure(original: HeaderScenarioBundle, note: NoteOverride
   const label = original.source === 'valuation-unreliable'
     ? `综合估值（待核：${(original.unreliableReasons ?? []).map(r => r.short).join('、') || '估值输入待核'}）`
     : original.title.replace(/^情景价位 · /, '')
-  return `原${label}：${names} ${shown}，已由专题笔记覆盖，不用于本卡`
+  return `${label.startsWith('原') ? label : '原' + label}：${names} ${shown}，已由专题笔记覆盖，不用于本卡`
 }
 
 /**

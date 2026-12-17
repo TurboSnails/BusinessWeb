@@ -150,7 +150,7 @@ def short(items, n=2):
     return '；'.join(str(x) for x in (items or [])[:n] if x)
 
 
-def build_record(entry, asof, snapshot, yahoo, yahoo_checked, lynch, dcf):
+def build_record(entry, asof, snapshot, yahoo, yahoo_checked, yahoo_url, lynch, dcf):
     market, code = entry['market'], entry['code']
     name, sector = entry['name'], entry['sector']
     key = f'{market}:{code}'
@@ -168,7 +168,7 @@ def build_record(entry, asof, snapshot, yahoo, yahoo_checked, lynch, dcf):
                         'url': 'src/data/companyMarketSnapshot.json', 'asOf': snap.get('date') or '2026-10-20'})
     if quote:
         sources.append({'id': 'yahoo-batch', 'title': 'Yahoo 批量报价（原始 trailingEps/forwardEps/bookValue、前瞻一致预期、价格交叉核对）',
-                        'url': 'public/research/data-refresh-2026-10-20/yahoo-quote-batch.json',
+                        'url': yahoo_url,
                         'asOf': yahoo_checked})
     sources.append({'id': 'research-cn', 'title': '原研究公司导出（情景倍数、评级与四维证据，未重估；cn 口径；公开归档底稿）',
                     'url': 'research/comprehensive-valuation-2026-10-22/universe-cn.json', 'asOf': research_date(entry)})
@@ -222,6 +222,9 @@ def build_record(entry, asof, snapshot, yahoo, yahoo_checked, lynch, dcf):
     pe_values = None
     pe_refs = [i for i in ['yahoo-batch', 'research-cn'] if i in source_ids]
     pe_inputs = {
+        "quoteSymbol": yahoo_symbol(code),
+        'rawEpsForward': quote.get('epsForward'),
+        'quotedShares': quote.get('sharesOutstanding'),
         'epsTrailingTwelveMonths': eps_ttm,
         'epsForward': eps_fwd,
         'researchMultiples': pe_triplet,
@@ -600,13 +603,15 @@ def main():
     elif args.limit:
         universe = universe[:args.limit]
     snapshot = load_json(SNAPSHOT)
-    yahoo_doc = load_json(args.yahoo or latest_yahoo_batch())
+    yahoo_path = args.yahoo or latest_yahoo_batch()
+    yahoo_doc = load_json(yahoo_path)
+    yahoo_url = yahoo_path.resolve().relative_to(REPO).as_posix() if yahoo_path.resolve().is_relative_to(REPO) else yahoo_path.name
     yahoo = yahoo_doc['quotes']
     lynch = dataset_payload(load_json(LYNCH))  # 统一外壳：映射在 data 里
     dcf = {row['c']: row for row in load_json(DCF_PREFILL)['items'] if row.get('m') == 'cn'}
     yahoo_checked = yahoo_doc['checkedAt'][:10]
 
-    records = [build_record(e, args.as_of, snapshot, yahoo, yahoo_checked, lynch, dcf) for e in universe]
+    records = [build_record(e, args.as_of, snapshot, yahoo, yahoo_checked, yahoo_url, lynch, dcf) for e in universe]
     verify_errors = [err for rec in records for err in verify_record(rec, args.as_of)]
     if verify_errors:
         print('\n'.join(verify_errors[:50]))

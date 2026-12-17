@@ -6,6 +6,8 @@
 // 旧研究保留原价供查阅。刷新行情和页面计算共用同一个暂停标记。
 export const PAUSED_SCENARIO_CHANGE = '原模型未认证／已暂停，待重估'
 
+export const isPausedScenarioChange = (change?: string | null): boolean => change === PAUSED_SCENARIO_CHANGE
+
 export type ScenarioCurrency = 'CNY' | 'HKD' | 'USD'
 /**
  * - ok：有每股价（区间时 value 为下限、high 为上限）
@@ -138,4 +140,10 @@ export function scenarioAmount(value: number, currency: ScenarioCurrency, extra?
 export function normalizeScenarioList<T extends { price: unknown }>(list: readonly T[] | undefined, market?: MarketLike): (Omit<T, 'price'> & { price: ScenarioPrice })[] | undefined {
   if (!list) return undefined
   return list.map(s => ({ ...s, price: toScenarioPrice(s.price, market) }))
+}
+
+/** 暂停情景的价只留存档：计算与精简投影统一经此剥成 missing（保留币种与说明）；非暂停或本无价则原样返回 */
+export function scenarioPriceForCalc(s: { price: ScenarioPrice; change?: string | null }): ScenarioPrice {
+  if (!isPausedScenarioChange(s.change) || s.price.status !== 'ok') return s.price
+  return { status: 'missing', value: null, currency: s.price.currency ?? null, note: s.price.note || '原模型已暂停，待重估' }
 }

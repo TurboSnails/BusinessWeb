@@ -137,7 +137,7 @@ def short(items, n=2):
     return '；'.join(str(x) for x in (items or [])[:n] if x)
 
 
-def build_record(entry, asof, snapshot, yahoo, yahoo_checked, lynch, dcf, dcf_auto, dcf_checked):
+def build_record(entry, asof, snapshot, yahoo, yahoo_checked, yahoo_url, lynch, dcf, dcf_auto, dcf_checked):
     market, code = entry['market'], entry['code']
     name, sector = entry['name'], entry['sector']
     key = f'{market}:{code}'
@@ -168,7 +168,7 @@ def build_record(entry, asof, snapshot, yahoo, yahoo_checked, lynch, dcf, dcf_au
                         'url': 'src/data/companyMarketSnapshot.json', 'asOf': snap['checkedAt'][:10]})
     if quote:
         sources.append({'id': 'yahoo-batch', 'title': 'Yahoo 批量报价（EPS、BVPS、前瞻 EPS 一致预期、价格交叉核对）',
-                        'url': 'research/data-refresh-2026-10-20/yahoo-quote-batch.json',
+                        'url': yahoo_url,
                         'asOf': yahoo_checked})
     if research_date:
         sources.append({'id': research_id, 'title': f'原研究公司导出（情景倍数与评级，未重估；{market} 口径）',
@@ -210,6 +210,8 @@ def build_record(entry, asof, snapshot, yahoo, yahoo_checked, lynch, dcf, dcf_au
             eps_conflict = (f'一致预期前瞻 EPS {eps_fwd:.2f} 与{ref}相差 {ratio:.1f} 倍，口径冲突'
                             f'（财年、单位或一次性项目未核），不计 PE 数值')
     pe_inputs = {
+        "quoteSymbol": lookup,
+        "rawEpsForward": quote.get("epsForward"),
         'epsTrailingTwelveMonths': eps_ttm,
         'epsForward': eps_fwd,
         'researchMultiples': triplet,
@@ -464,6 +466,7 @@ def main():
     snapshot = load_json(SNAPSHOT)
     yahoo_path = args.yahoo or latest_yahoo_batch()
     yahoo_doc = load_json(yahoo_path)
+    yahoo_url = yahoo_path.resolve().relative_to(REPO).as_posix() if yahoo_path.resolve().is_relative_to(REPO) else yahoo_path.name
     yahoo = yahoo_doc['quotes']
     lynch = dataset_payload(load_json(LYNCH))  # 统一外壳：映射在 data 里
     dcf = {row['c']: row for row in load_json(DCF_PREFILL)['items'] if row.get('m') == 'us'}
@@ -471,7 +474,7 @@ def main():
     yahoo_checked = yahoo_doc['checkedAt'][:10]
     dcf_auto = load_json(DCF_AUTO)['items']
     dcf_checked = load_json(DCF_PREFILL)['generatedAt'][:10]
-    records = [build_record(entry, args.as_of, snapshot, yahoo, yahoo_checked, lynch, dcf, dcf_auto, dcf_checked)
+    records = [build_record(entry, args.as_of, snapshot, yahoo, yahoo_checked, yahoo_url, lynch, dcf, dcf_auto, dcf_checked)
                for entry in universe]
     document = {'schemaVersion': 1, 'asOf': args.as_of, 'generatedBy': 'scripts/build-company-valuations-us.py',
                 'records': records}

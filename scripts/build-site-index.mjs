@@ -7,6 +7,7 @@ import { build } from 'esbuild'
 import ts from 'typescript'
 import { namePinyin } from './build-company-index.mjs'
 import { datasetPayload, isCalendarDate } from './lib/dataset-envelope.mjs'
+import { indexPanoramaPath, readIndexPanorama } from './lib/index-panorama-catalog.mjs'
 import { markdownSections } from './lib/site-index-markdown.mjs'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
@@ -233,6 +234,13 @@ function addViews(source, add) {
   }
   for (const { id, label } of source.NOTE_VIEWS) {
     add({ u: `/research-notes?tab=notes&n=${id}`, t: label, k: 'tab', a: id === 'v6', parent: '/research-notes?tab=notes' })
+  }
+}
+
+// 指数全景是整页静态工具：每只指数直达页内路由，挂在「指数全景」入口下，f 标识由现有规则整页跳转。
+function addIndexPanorama(add) {
+  for (const row of readIndexPanorama(ROOT)) {
+    add({ u: indexPanoramaPath(row.code), t: `${row.name}（${row.code}）`, k: 'tab', s: [row.description, row.category].filter(Boolean).join(' · '), parent: '/index-panorama/' })
   }
 }
 
@@ -521,6 +529,7 @@ async function generate() {
   const catalog = buildCatalog(source)
   const content = contentCollector()
   addViews(source, catalog.add)
+  addIndexPanorama(catalog.add)
   const articleFiles = addArticles(source, catalog.add, content)
   addResearch(source, catalog.add, content)
   const companies = await addCompanyText(source, content)

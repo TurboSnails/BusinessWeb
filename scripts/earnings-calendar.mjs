@@ -146,14 +146,42 @@ export function revenueAt(quarters, reportDay) {
   return { periodEnd: cur.end, revenue: Math.round(cur.value), revenueYoY: prev && prev.value > 0 ? pct((cur.value / prev.value - 1) * 100) : null }
 }
 
-const consensusOf = (t, asOf) => {
+const ccy = v => (typeof v === 'string' && v ? v : null)
+
+/**
+ * 营收是否足以当作「本次财报」对应期：periodEnd 须晚于上一季已披露日。
+ * 否则只是 Yahoo 仍挂着的上季营收（NVDA 2026-11-17 仍见 07-31）。
+ */
+export function isReportRevenue(rev, reportDay, hist) {
+  if (!rev?.periodEnd) return false
+  const prev = historyRows(hist)
+    .filter(r => r.epsActual !== null && r.date < addDays(reportDay, -3))
+    .sort((a, b) => b.date.localeCompare(a.date))[0]
+  if (prev && rev.periodEnd <= prev.date) return false
+  return true
+}
+
+/** EPS / 营收估计两侧币种都有且冲突，或实际营收与 EPS 估计币种冲突 → 不可混用 */
+export function yahooRevenueCurrencyOk(t) {
+  const currencies = [t?.eps0q?.currency, t?.rev0q?.currency, t?.info?.financialCurrency].map(ccy).filter(Boolean)
+  return new Set(currencies).size === 1
+}
+
+/**
+ * Yahoo 0q 一致预期。两侧都有数值时：币种冲突或仅一侧有币种 → 丢掉营收，避免把不同口径/币种拼进同一对象。
+ */
+export function consensusOf(t, asOf) {
   const e = t?.eps0q, r = t?.rev0q
-  const epsAvg = eps(num(e?.avg)), rev = num(r?.avg)
+  const epsAvg = eps(num(e?.avg))
+  let rev = num(r?.avg)
   if (epsAvg === null && rev === null) return null
+  const ec = ccy(e?.currency), rc = ccy(r?.currency)
+  const currency = epsAvg !== null ? ec : rc
+  if (epsAvg !== null && ec !== rc) rev = null
   return {
     eps: epsAvg, revenue: rev === null ? null : Math.round(rev),
-    analysts: num(e?.analysts), revenueAnalysts: num(r?.analysts),
-    currency: e?.currency || r?.currency || null, asOf, source: 'yahoo',
+    analysts: num(e?.analysts), revenueAnalysts: rev === null ? null : num(r?.analysts),
+    currency, asOf, source: 'yahoo',
   }
 }
 const lastYearOf = t => {
@@ -184,14 +212,15 @@ export function yahooFields(t, { date, today, asOf, calendarRow }) {
   }
   const at = historyAt(hist, date)
   const epsActual = at?.epsActual ?? eps(num(calendarRow?.epsActual))
-  const rev = revenueAt(t?.quarterlyRevenue, addDays(date, 1))
-  if (epsActual !== null || rev) {
-    out.result = {
-      epsActual, epsEstimate: at?.epsEstimate ?? eps(num(calendarRow?.epsEstimate)),
-      surprisePct: epsActual !== null ? (at?.surprisePct ?? pct(num(calendarRow?.surprisePct))) : null,
-      revenueActual: rev?.revenue ?? null, revenueYoY: rev?.revenueYoY ?? null, revenuePeriodEnd: rev?.periodEnd ?? null,
-      currency: t?.eps0q?.currency || t?.info?.financialCurrency || null, asOf, source: 'yahoo',
-    }
+  // 仅有「不足以确认当季」的营收（常见：仍挂上一季 periodEnd）不能单独标成已公布
+  if (epsActual === null) return out
+  const rawRev = revenueAt(t?.quarterlyRevenue, addDays(date, 1))
+  const rev = rawRev && isReportRevenue(rawRev, date, hist) && yahooRevenueCurrencyOk(t) ? rawRev : null
+  out.result = {
+    epsActual, epsEstimate: at?.epsEstimate ?? eps(num(calendarRow?.epsEstimate)),
+    surprisePct: at?.surprisePct ?? pct(num(calendarRow?.surprisePct)),
+    revenueActual: rev?.revenue ?? null, revenueYoY: rev?.revenueYoY ?? null, revenuePeriodEnd: rev?.periodEnd ?? null,
+    currency: ccy(t?.eps0q?.currency) || ccy(t?.info?.financialCurrency) || null, asOf, source: 'yahoo',
   }
   return out
 }

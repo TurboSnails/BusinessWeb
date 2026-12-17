@@ -1,0 +1,92 @@
+.cd-cs {
+  scroll-margin-top: 100px;
+}
+
+.cd-cs__lead {
+  margin: 0 0 var(--space-3);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+.cd-cs__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.cd-cs__item {
+  min-width: 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+}
+
+.cd-cs__link {
+  display: inline-block;
+  overflow-wrap: anywhere;
+  font-weight: 650;
+  line-height: 1.5;
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.cd-cs__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 10px;
+  margin-top: 6px;
+}
+
+.cd-cs__tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 1px 8px;
+  border-radius: 6px;
+  color: var(--text-secondary);
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.cd-cs__item.is-filing .cd-cs__tag {
+  color: color-mix(in srgb, var(--accent) 80%, var(--text-primary));
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.cd-cs__item.is-issuer .cd-cs__tag {
+  color: color-mix(in srgb, var(--system-teal, #0f766e) 75%, var(--text-primary));
+  background: color-mix(in srgb, var(--system-teal, #0f766e) 12%, transparent);
+}
+
+.cd-cs__where {
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.cd-cs__status {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+
+.cd-cs__status.is-error {
+  color: var(--warm-ink);
+}
+
+.cd-cs__status button {
+  margin-left: 8px;
+  min-height: var(--tap, 36px);
+  padding: 0 12px;
+}
+
+@media (max-width: 480px) {
+  .cd-cs__item {
+    padding: var(--space-3);
+  }
+}

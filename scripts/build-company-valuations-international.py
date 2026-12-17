@@ -126,7 +126,7 @@ def parse_dividend_yields(scenarios):
     return yields if len(yields) == 3 else None
 
 
-def build_record(entry, asof, snapshot, yahoo, lynch, dcf, hk_audit_map, adr_val_map):
+def build_record(entry, asof, snapshot, yahoo, yahoo_checked, yahoo_url, lynch, dcf, hk_audit_map, adr_val_map):
     market, code = entry['market'], entry['code']
     name, sector = entry['name'], entry.get('sector') or ''
     key = f'{market}:{code}'
@@ -154,7 +154,7 @@ def build_record(entry, asof, snapshot, yahoo, lynch, dcf, hk_audit_map, adr_val
         {'id': 'snap-quote', 'title': f'companyMarketSnapshot 价格锚点（{snap.get("provider", "供应商延迟行情") if snap else "快照"}）',
          'url': 'src/data/companyMarketSnapshot.json', 'asOf': (snap.get('checkedAt') or '2026-10-20')[:10]},
         {'id': 'yahoo-batch', 'title': 'Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）',
-         'url': 'public/research/data-refresh-2026-10-20/yahoo-quote-batch.json', 'asOf': '2026-10-20'},
+         'url': yahoo_url, 'asOf': yahoo_checked},
         {'id': research_id, 'title': f'原研究公司导出（情景倍数、业务画像与评级；{market} 口径）',
          'url': research_path, 'asOf': research_date or '2026-10-07'},
     ]
@@ -232,6 +232,8 @@ def build_record(entry, asof, snapshot, yahoo, lynch, dcf, hk_audit_map, adr_val
     pe_reason = ''
     pe_values = None
     pe_inputs = {
+        "quoteSymbol": symbol,
+        "rawEpsForward": quote.get("epsForward"),
         'epsTrailingTwelveMonths': eps_ttm,
         'epsForward': eps_fwd,
         'quoteCurrency': currency,
@@ -345,7 +347,7 @@ def build_record(entry, asof, snapshot, yahoo, lynch, dcf, hk_audit_map, adr_val
     div_applicable = False
     div_values = None
     div_reason = ''
-    div_inputs = {'dividendRate': div_rate, 'dividendYield': div_yield, 'currency': currency}
+    div_inputs = {'quoteSymbol': symbol, 'dividendRate': div_rate, 'dividendYield': div_yield, 'currency': currency}
 
     # Extract target yields from the company's own research scenarios
     extracted_yields = parse_dividend_yields(scenarios)
@@ -649,7 +651,11 @@ def main():
         universe = universe[:args.limit]
 
     snapshot = load_json(SNAPSHOT_FILE)
-    yahoo = load_json(args.yahoo or latest_yahoo_batch())['quotes']
+    yahoo_path = args.yahoo or latest_yahoo_batch()
+    yahoo_doc = load_json(yahoo_path)
+    yahoo_url = yahoo_path.resolve().relative_to(REPO).as_posix() if yahoo_path.resolve().is_relative_to(REPO) else yahoo_path.name
+    yahoo_checked = yahoo_doc['checkedAt'][:10]
+    yahoo = yahoo_doc['quotes']
     lynch = dataset_payload(load_json(LYNCH_FILE))  # 统一外壳：映射在 data 里
     dcf = {row['c']: row for row in load_json(DCF_PREFILL_FILE)['items']}
 
@@ -657,7 +663,7 @@ def main():
     adr_val_map = {c['code']: c for c in load_json(ADR_VALUATION_FILE)['companies']} if ADR_VALUATION_FILE.exists() else {}
 
     records = [
-        build_record(entry, args.as_of, snapshot, yahoo, lynch, dcf, hk_audit_map, adr_val_map)
+        build_record(entry, args.as_of, snapshot, yahoo, yahoo_checked, yahoo_url, lynch, dcf, hk_audit_map, adr_val_map)
         for entry in universe
     ]
 

@@ -1,5 +1,6 @@
 // 研究结论的成熟度：网站研究只到「事实已复核」，能否据此决策取决于本人估值与决策记录。
 import type { Company } from '../../data/companies'
+import { scenarioPriceForCalc } from '../../data/scenarioPrice'
 
 export type ResearchStage = 'screen' | 'draft' | 'verified'
 export const RESEARCH_STAGE: Record<ResearchStage, { label: string; desc: string }> = {
@@ -12,8 +13,12 @@ export const RESEARCH_STAGE: Record<ResearchStage, { label: string; desc: string
 type Scenario = NonNullable<Company['scenarios']>[number]
 type StageInput = Pick<Company, 'auto' | 'reviewed' | 'researchReport'> & { scenarios?: (Pick<Scenario, 'price'> & Partial<Scenario>)[] }
 
+// 暂停情景（change 为暂停标记）的价只是存档，不算可用情景价；精简列表投影已剥离，全量在这里剥离，两条路径结果一致
 const hasNumericScenario = (c: Pick<StageInput, 'scenarios'>): boolean =>
-  !!c.scenarios?.some(s => s.price.status === 'ok' || (s.price.status === 'text' && /\d/.test(s.price.text ?? '')))
+  !!c.scenarios?.some(s => {
+    const price = scenarioPriceForCalc({ price: s.price, change: s.change })
+    return price.status === 'ok' || (price.status === 'text' && /\d/.test(price.text ?? ''))
+  })
 
 export function researchStage(c: StageInput): ResearchStage {
   if (c.reviewed || c.researchReport) return 'verified'

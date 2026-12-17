@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { compareValuation, parseValuationDocument, matchValuationFilter, valuationReliability, VALUATION_FILTERS } from './model'
+import { toListValuation } from '../../data/companyList'
+import { researchAlertReliable, compareValuation, hasPresentValuation, parseValuationDocument, matchValuationFilter, valuationReliability, VALUATION_FILTERS, visibleValuationFilters } from './model'
 import { exampleValuation, fixtureApple, fixtureNvidia, fixtureQihoo360 } from './testFixture'
 
 it('以基准价/现价−1对比，并使用有日期的更新报价', () => {
@@ -23,7 +24,10 @@ it('不把未来/未定期限情景说成今日低估，缺项不返回零价', 
   expect(matchValuationFilter('future', future)).toBe(true)
   future.value = { ...future.value!, kind: 'undated', date: null }
   expect(matchValuationFilter('undated', future)).toBe(true)
-  expect(matchValuationFilter('within', future)).toBe(true) // undated joins position filters
+  expect(matchValuationFilter('within', future)).toBe(false) // undated 排除区间筛选
+  expect(matchValuationFilter('below', future)).toBe(false)
+  expect(matchValuationFilter('above', future)).toBe(false)
+  expect(matchValuationFilter('numeric', future)).toBe(true)
   future.value = null
   future.status = 'insufficient'
   expect(compareValuation(future).baseGap).toBeNull()
@@ -40,28 +44,40 @@ it('解析记录时拒绝错币种、倒置价格和主锚与结果不一致', (
   expect(parseValuationDocument(doc({ ...record, value: { ...record.value, base: 110 } }), 'us').size).toBe(0)
 })
 
-it('位置筛选同时接受present与未定期限，future单列且不进位置筛选，边界属区间内', () => {
+it('位置筛选只接受 present；future/undated 单列且不进区间筛选，边界属区间内', () => {
   const r = exampleValuation()
   const at = (price: number) => ({ price, priceDate: '2026-10-22', currency: 'USD' }) as never
-  r.value = { ...r.value!, kind: 'undated', date: null }
   expect(matchValuationFilter('below', r, at(89.99))).toBe(true)
   expect(matchValuationFilter('within', r, at(90))).toBe(true)
   expect(matchValuationFilter('within', r, at(120))).toBe(true)
   expect(matchValuationFilter('above', r, at(120.01))).toBe(true)
   expect(matchValuationFilter('within', r)).toBe(true)
+  r.value = { ...r.value!, kind: 'undated', date: null }
+  for (const f of ['below', 'within', 'above'] as const) expect(matchValuationFilter(f, r, at(50))).toBe(false)
+  expect(matchValuationFilter('undated', r)).toBe(true)
+  expect(matchValuationFilter('numeric', r)).toBe(true)
   r.value = { ...r.value!, kind: 'future', date: '2028-10-22' }
   for (const f of ['below', 'within', 'above'] as const) expect(matchValuationFilter(f, r, at(50))).toBe(false)
   expect(matchValuationFilter('future', r)).toBe(true)
-  expect(VALUATION_FILTERS.map(f => f.id)).toEqual(['all', 'below', 'within', 'above', 'future', 'unreliable', 'waiting'])
+  expect(VALUATION_FILTERS.map(f => f.id)).toEqual(['all', 'below', 'within', 'above', 'undated', 'future', 'unreliable', 'waiting'])
+})
+
+it('无 present 时隐藏区间筛选，URL 已选的区间钮仍可见；undated 始终可见', () => {
+  expect(hasPresentValuation([{ valuation: exampleValuation() }])).toBe(true)
+  expect(hasPresentValuation([{ valuation: { ...exampleValuation(), value: { ...exampleValuation().value!, kind: 'undated', date: null } } }])).toBe(false)
+  expect(visibleValuationFilters(false, 'all').map(f => f.id)).toEqual(['all', 'undated', 'future', 'unreliable', 'waiting'])
+  expect(visibleValuationFilters(false, 'below').map(f => f.id)).toContain('below')
+  expect(visibleValuationFilters(false, 'below').map(f => f.id)).not.toContain('within')
+  expect(visibleValuationFilters(true, 'all').map(f => f.id)).toEqual(VALUATION_FILTERS.map(f => f.id))
 })
 
 it('筛选不被tradability=unverified的刷新价绕过，零base不产生位置', () => {
   const r = exampleValuation()
-  r.value = { ...r.value!, kind: 'undated', date: null }
   expect(matchValuationFilter('below', r, { price: 50, priceDate: '2026-10-22', currency: 'USD', tradability: 'unverified' } as never)).toBe(false)
   r.value = { low: 0, base: 0, high: 0, kind: 'undated', date: null, primaryMethod: 'PE' }
   expect(compareValuation(r).position).toBeNull()
   expect(matchValuationFilter('above', r)).toBe(false)
+  expect(matchValuationFilter('undated', r)).toBe(true)
 })
 
 it('记录自带的非正/非有限现价不产生比较或位置', () => {
@@ -135,13 +151,28 @@ describe('valuationReliability', () => {
     expect(valuationReliability(noPrice).ok).toBe(true)
   })
 
-  it('筛选：unreliable 命中不可信；below/within/above 排除不可信', () => {
+  it('筛选：unreliable 命中不可信；below/within/above 排除不可信；undated 可信也不进区间筛选', () => {
     const r = fixtureNvidia()
     expect(matchValuationFilter('unreliable', r)).toBe(true)
     expect(matchValuationFilter('below', r)).toBe(false)
     expect(matchValuationFilter('within', r)).toBe(false)
     expect(matchValuationFilter('above', r)).toBe(false)
     expect(matchValuationFilter('unreliable', fixtureApple())).toBe(false)
-    expect(matchValuationFilter('within', fixtureApple())).toBe(true)
+    expect(matchValuationFilter('within', fixtureApple())).toBe(false)
+    expect(matchValuationFilter('undated', fixtureApple())).toBe(true)
+    expect(matchValuationFilter('within', exampleValuation())).toBe(true)
   })
+})
+
+it('历史价格已撤回或替换时，不因展示跳过校验而重新触发旧研究提醒', () => {
+  const r = exampleValuation()
+  r.value = { ...r.value!, kind: 'future', date: '2027-12-31' }
+  expect(researchAlertReliable(r)).toBe(true)
+  r.methods.find(m => m.name === 'PE')!.inputs.retiredResearchAnchor = true
+  expect(valuationReliability(r).ok).toBe(true)
+  expect(researchAlertReliable(r)).toBe(false)
+  expect(researchAlertReliable(toListValuation(r))).toBe(false)
+  r.status = 'insufficient'
+  r.value = null
+  expect(researchAlertReliable(toListValuation(r))).toBe(false)
 })

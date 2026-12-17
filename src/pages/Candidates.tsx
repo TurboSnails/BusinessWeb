@@ -10,7 +10,7 @@ import { companyDatasetMeta, type Market } from '../data/companies'
 import type { ListCompany as Company } from '../data/companyList'
 import { autoDcfDatasetMeta } from '../features/dcf/autoDcf'
 import { datasetFreshness } from '../utils/datasetEnvelope'
-import { valuationReliability } from '../features/company-valuation/model'
+import { researchAlertReliable } from '../features/company-valuation/model'
 import { localDay } from '../components/DecisionDialog'
 import { isReviewDue } from '../features/candidates/store'
 import { candidateAlerts, priceAlertStates } from '../features/candidates/alerts'
@@ -84,7 +84,7 @@ export default function Candidates(): JSX.Element {
     priceObservations({ venueCurrency: VENUE_CURRENCY[venueOf(c.market)], marketRefresh: c.marketRefresh })])), [companies])
   const valuationReliabilityByCode = useMemo(() => new Map(companies.filter(c => c.valuation).map(c => {
     const refreshed = c.marketRefresh?.tradability === 'unverified' ? undefined : c.marketRefresh
-    return [`${c.market}:${c.code}`, valuationReliability(c.valuation!, refreshed).ok] as const
+    return [`${c.market}:${c.code}`, researchAlertReliable(c.valuation!, refreshed)] as const
   })), [companies])
   const alerts = useMemo(() => candidateAlerts(cand.items, tools, today, new Map(companies.map(c => [`${c.market}:${c.code}`, c.rating])), anchorPrices, valuationReliabilityByCode), [cand.items, tools, today, companies, anchorPrices, valuationReliabilityByCode])
   // 本周变化里的「本周触及条件价」：与今日待处理同一价格来源（自动 DCF 预填库收盘价 + 公司页价格锚点）

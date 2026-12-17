@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { INVEST_GROUPS } from '../../data/siteMap'
 import { companyCodeHits, deepInvestHits, mergeDeepHits, investGroupOf, titleMatches } from './deepSearch'
 import type { SiteIndex, SiteIndexEntry } from '../site-search/types'
 
@@ -51,5 +52,22 @@ describe('投资内深层搜索', () => {
     const [code] = companyCodeHits('TSM', companies)
     const merged = mergeDeepHits([code], [{ ...code, title: '重复' }, { path: '/x', title: 'x', kind: '页签', where: '', strong: false }])
     expect(merged.map(h => h.path)).toEqual(['/research-notes/adr/TSM', '/x'])
+  })
+
+  it('指数代码直达指数全景页内路由，整页跳转并保留上级', () => {
+    const group = INVEST_GROUPS.find(g => g.links.some(l => l.path === '/index-panorama/'))!.id
+    const panorama: SiteIndex = {
+      ...index,
+      entries: [
+        e('/index-panorama/', '指数全景', 'page', group),
+        e('/index-panorama/#/index/000300.SH', '沪深300（000300.SH）', 'tab', group, { up: 0, f: 1, p: 'hs300000300sh' }),
+        e('/index-panorama/#/index/000905.SH', '中证500（000905.SH）', 'tab', group, { up: 0, f: 1 }),
+      ],
+    }
+    for (const query of ['000300.SH', '000300.sh', '沪深300']) {
+      const hits = deepInvestHits(query, panorama, new Set(['/index-panorama/']))
+      expect(hits.map(h => h.path)).toEqual(['/index-panorama/#/index/000300.SH'])
+      expect(hits[0]).toMatchObject({ parent: '指数全景', full: true, strong: true })
+    }
   })
 })

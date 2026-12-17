@@ -1,10 +1,16 @@
 import type { Market } from '../../data/companies'
 import type { ListCompany as Company } from '../../data/companyList'
-import { scenarioPoint } from '../../data/scenarioPrice'
+import { scenarioPoint, scenarioPriceForCalc, type ScenarioPrice } from '../../data/scenarioPrice'
 import type { CandidateMarket } from '../candidates/validation'
 import { parseRating } from '../research/rating'
 import { actionLabel } from './freshness'
 import type { HoldingAction, HoldingRow, MasterEntry } from './types'
+
+/** 取某档情景价；全量公司回退时带 change，暂停情景在此剥离（精简列表投影已剥过） */
+function livePrice(company: Company | undefined, name: string): ScenarioPrice | undefined {
+  const s = company?.scenarios?.find(item => item.name === name)
+  return s ? scenarioPriceForCalc(s) : undefined
+}
 
 export type PickHolder = {
   slug: string
@@ -143,8 +149,8 @@ export function buildPicks(
       : null
 
     const price = finite(company?.marketRefresh?.price)
-    const bear = finite(scenarioPoint(company?.scenarios?.find(item => item.name === '悲观')?.price))
-    const base = finite(scenarioPoint(company?.scenarios?.find(item => item.name === '基准')?.price))
+    const bear = finite(scenarioPoint(livePrice(company, '悲观')))
+    const base = finite(scenarioPoint(livePrice(company, '基准')))
     const threshold = bear != null && base != null ? (base + 2 * bear) / 3 : null
     const ratio = price != null && bear != null && base != null && bear < price && price < base
       ? (base - price) / (price - bear)

@@ -43,6 +43,10 @@ export interface ValuationSourceInput {
   unreliable?: string | null
   /** 补充说明（方法名、保存时间等），原样展示 */
   detail?: string
+  /** 期限口径：future = 某个未来日期的未折现情景价；undated = 期限未定义。二者都只列出金额，不与当下估值混合；缺省 = 当下 */
+  timing?: 'future' | 'undated'
+  /** future 的目标日期（value.date），用于列出期限 */
+  horizon?: string | null
 }
 
 export interface ReconcileRules {
@@ -74,6 +78,11 @@ export interface ReconciledSource extends ValuationSourceInput {
   /** 与现价相差 10 倍以上：不计权，但方向照算 */
   outlier?: boolean
 }
+
+export const FUTURE_TEXT = (horizon: string | null | undefined): string => `未来情景价（期限 ${horizon || '未标明'}），未折现，不计现值权重、方向与离散度`
+/** 有 future/undated 覆盖时，原研究三情景只列示不计权，不按价格推断同源 */
+export const SCENARIO_WITH_FUTURE_TEXT = '期限待核，暂不计权'
+export const UNDATED_TEXT = '期限未定义，不可与现值直接比较；不计现值权重、方向与离散度'
 
 /**
  * - none：没有可比较的估值
@@ -124,9 +133,15 @@ export function reconcileValuations(inputs: ValuationSourceInput[], { price, cur
   const ccy = currency ?? null
   const sorted = [...inputs].filter(s => isPos(s.base)).sort((a, b) => FAMILY_RANK[a.kind] - FAMILY_RANK[b.kind])
   const taken = new Map<ValuationFamily, ValuationSourceKind>()
+  const hasFuture = sorted.some(s => s.timing === 'future')
+  const hasUndated = sorted.some(s => s.timing === 'undated')
   const raw: (ReconciledSource & { w: number })[] = sorted.map(s => {
     const family = FAMILY_OF[s.kind]
     const out: ReconciledSource & { w: number } = { ...s, label: SOURCE_LABEL[s.kind], family, weight: 0, w: 0 }
+    // future / undated：只列出金额，不占同族名额、不算方向、不进离散度；原研究三情景在有此类覆盖时另行保守列示（见下），不按价格推断同源
+    if (s.timing === 'future') { out.excluded = FUTURE_TEXT(s.horizon); return out }
+    if (s.timing === 'undated') { out.excluded = UNDATED_TEXT; return out }
+    if ((hasFuture || hasUndated) && s.kind === 'research-scenarios') { out.excluded = SCENARIO_WITH_FUTURE_TEXT; return out }
     if (px != null) {
       out.change = s.base / px - 1
       out.side = Math.abs(out.change) < 0.005 ? 'near' : out.change > 0 ? 'above' : 'below'
@@ -183,5 +198,11 @@ export function reconcileValuations(inputs: ValuationSourceInput[], { price, cur
     summary = `估值方向相反：${up.map(name).join('、')}高于现价，${down.map(name).join('、')}低于现价；相差 ${spreadAll.toFixed(1)} 倍，不合成单一估值，先核对各自假设再用作条件价`
   } else if (grade === 'wide') summary = `各方法分歧过大（最高 ÷ 最低 ${dispersion!.toFixed(1)} 倍）：${used.map(name).join('、')}；不合成单一估值`
   else summary = `${GRADE_LABEL[grade]}（最高 ÷ 最低 ${dispersion!.toFixed(2)} 倍）：加权合成 ${money(central!)}，区间 ${money(range!.low)}–${fmt(range!.high)}`
+  if (grade !== 'none') {
+    const fut = sources.filter(s => s.timing === 'future')
+    if (fut.length) summary += `；另列未来情景价 ${fut.map(s => `${s.label} ${s.currency ? `${s.currency} ` : ''}${fmt(s.base)}（${s.horizon || '期限未标明'}）`).join('、')}，未折现，不计入现值对账`
+    const und = sources.filter(s => s.timing === 'undated')
+    if (und.length) summary += `；另列期限未定义估值 ${und.map(s => `${s.label} ${s.currency ? `${s.currency} ` : ''}${fmt(s.base)}`).join('、')}，不可与现值直接比较，不计入现值对账`
+  }
   return { price: px, currency: ccy, sources, range, central, dispersion, straddle, grade, confidence, summary }
 }

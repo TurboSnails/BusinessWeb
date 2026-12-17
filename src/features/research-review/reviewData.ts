@@ -1,9 +1,12 @@
 // /invest/review「复盘：还要补什么」的内容（2026-12-08 会话里的两轮评估整理成页）。
 // 只是建议清单：不改任何规则、持仓或研究结论；做不做、先做哪个由作者定。
-// 台账类数字是 2026-12-08 的快照（LEDGER.md 登记 143 条）；持仓集中度在页面上按 ownerPortfolio 现算。
-import { OWNER_CAPITAL_USD, OWNER_LINES } from '../investment-plan/ownerPortfolio'
+// 台账类数字（LEDGER_SNAPSHOT）与下方评估是 2026-12-08 的作者存档（LEDGER.md 登记 143 条）；
+// 持仓集中度（ownerExposure）不是存档：它按 ownerPortfolio（ownerAllocation.json）的当前模拟建仓现算，时点见 OWNER_EXPOSURE_AS_OF。
+import { OWNER_CAPITAL_USD, OWNER_ENTRY, OWNER_LINES } from '../investment-plan/ownerPortfolio'
 
 export const REVIEW_AS_OF = '2026-12-08'
+/** 集中度读数所依据的模拟组合数据时点（ownerAllocation.json 的 asOf 日期），与 REVIEW_AS_OF 不是同一天 */
+export const OWNER_EXPOSURE_AS_OF = OWNER_ENTRY.asOf.slice(0, 10)
 
 /** 台账快照（docs/research/LEDGER.md「检验记录」表，2026-12-08） */
 export const LEDGER_SNAPSHOT = {

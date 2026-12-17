@@ -37,6 +37,19 @@ describe('CandidateAlertDialog', () => {
     expect(screen.getByRole('status').textContent).toContain('方向相反')
   })
 
+  it('研究估值是未来情景价或期限未定义时，展示期限说明', () => {
+    render(<CandidateAlertDialog {...props} timingNote="研究估值是 2027-12-31 的未来情景价，未折现，不作当下条件价锚点" onSave={vi.fn()} />)
+    expect(screen.getByText(/估值期限：.*2027-12-31/)).toBeTruthy()
+    expect(screen.queryByRole('status')).toBeNull()
+  })
+
+  it('期限未定义时展示期限说明，不依赖研究锚点预填', () => {
+    render(<CandidateAlertDialog {...props} anchors={[{ type: 'dcf-buy-below', value: 16.7, asOf: '2026-11-12', researchVersion: 'dcf-auto:2026-11-12', currency: 'CNY', label: '自动 DCF 买入参考价' }]} timingNote="研究估值期限未定义，不可与现值直接比较；不作当下条件价锚点，也不参与估值对账" onSave={vi.fn()} />)
+    expect(screen.getByText(/估值期限：.*期限未定义/)).toBeTruthy()
+    expect(screen.queryByText(/研究估值·悲观价/)).toBeNull()
+    expect(screen.getByLabelText(/自动 DCF 买入参考价：CNY 16\.7/)).toHaveProperty('checked', true)
+  })
+
   it('保存时带上来源与研究版本；保存中按钮禁用，完成后关闭', async () => {
     let resolve!: () => void
     const onSave = vi.fn(() => new Promise<void>(r => { resolve = r }))

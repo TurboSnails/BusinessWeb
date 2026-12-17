@@ -7,6 +7,11 @@ import { ratingConflict } from '../features/research/rating'
 import { useThemeResearchRating } from '../features/research/companyRatings'
 import ResearchNotice from '../components/research/ResearchNotice'
 import CompanyDetailHeader from '../components/research/CompanyDetailHeader'
+import CompanyRatings from '../components/research/CompanyRatings'
+import { ResearchBrief } from '../features/research-hub/ResearchBrief'
+import { FinancialHistory } from '../features/research-hub/FinancialHistory.tsx'
+import { EarningsTrack } from '../features/research-hub/EarningsTrack.tsx'
+import { CompanySources } from '../features/research-hub/CompanySources.tsx'
 import KeyMetricsTable from '../components/research/KeyMetricsTable'
 import SecurityUnit from '../components/research/SecurityUnit'
 import { lynchPeAsOfLabel } from '../components/research/LynchMetrics'
@@ -78,7 +83,9 @@ export default function CompanyDetail(): JSX.Element {
   const themeRating = useThemeResearchRating(company)
   const loadedCompanyCode = company?.code
   useEffect(() => {
-    if (hash === '#company-valuation' && loadedCompanyCode) document.getElementById('company-valuation')?.scrollIntoView?.()
+    if (loadedCompanyCode && ['#company-valuation', '#cd-earnings-track'].includes(hash)) {
+      document.getElementById(hash.slice(1))?.scrollIntoView?.()
+    }
   }, [hash, loadedCompanyCode, mk])
   const mainRef = useRef<HTMLDivElement>(null)
   const [tocItems, setTocItems] = useState<TocItem[]>([])
@@ -357,6 +364,10 @@ export default function CompanyDetail(): JSX.Element {
       <div className="cd-layout">
         <CompanyDetailToc items={tocItems} root={mainRef.current} />
         <div className="cd-main" ref={mainRef}>
+          <ResearchBrief key={company.market + ':' + company.code} market={company.market}
+            researchDate={scenarioAsOf} priceDate={priceAge?.date}
+            unverified={company.marketRefresh?.tradability === 'unverified'}
+            valuation={company.valuation} decision={lastDecision} localError={!!cand.localError} today={today} />
           <section id="cd-group-conclusion" className="cd-group cd-group--conclusion" data-cd-group data-cd-title="研究结论" aria-labelledby="cd-group-conclusion-title">
           <h2 id="cd-group-conclusion-title" className="cd-group__title">研究结论</h2>
           <div id="cd-signals" data-cd-title="决策信号汇总">
@@ -471,6 +482,9 @@ export default function CompanyDetail(): JSX.Element {
               </Card>
             )
           })()}
+          <EarningsTrack market={company.market} code={company.code} />
+          <FinancialHistory market={company.market} code={company.code} />
+          <CompanySources market={company.market} code={company.code} valuation={company.valuation} />
           {company.metrics.length > 0 && (
             <section id="cd-metrics" className="rn-card" aria-label="关键指标" data-cd-title="关键指标">
               <p className="rn-eyebrow">关键指标</p>
@@ -564,6 +578,7 @@ export default function CompanyDetail(): JSX.Element {
               dcf: dcfSummary,
             }}
           />
+          <CompanyRatings market={company.market} code={company.code} />
           </section>
 
           <section id="cd-group-risk" className="cd-group cd-group--risk" data-cd-group data-cd-title="风险与反证" aria-labelledby="cd-group-risk-title">

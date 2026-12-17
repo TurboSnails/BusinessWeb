@@ -25,7 +25,7 @@ async function collectCompanies() {
   const { build } = await import('esbuild')
   const entry = `
     import { resolveMarket } from './companyCore'
-    import { parseValuationDocument, valuationReliability } from '../features/company-valuation/model'
+    import { parseValuationDocument, researchAlertReliable } from '../features/company-valuation/model'
     export async function collect(markets, readJson) {
       const out = []
       for (const m of markets) {
@@ -34,7 +34,7 @@ async function collectCompanies() {
         for (const c of r.merge(await readJson(m + '.json') ?? [])) {
           const valuation = valuations.get(c.code)
           const refreshed = c.marketRefresh?.tradability === 'unverified' ? undefined : c.marketRefresh
-          const v = valuation ? valuationReliability(valuation, refreshed).ok : undefined
+          const v = valuation ? researchAlertReliable(valuation, refreshed) : undefined
           out.push({ c: c.code, n: c.name, m: c.market, s: c.sector || '', r: c.rating || '', q: c.marketRefresh, v })
         }
       }

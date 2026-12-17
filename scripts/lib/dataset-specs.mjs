@@ -202,7 +202,7 @@ const usMarketDataSpec = {
 const dcfPrefillSpec = {
   shape: 'inline', schemaVersion: 1, frequency: 'daily', calendar: 'us', expectedLagDays: 3, currency: null, indent: 0,
   units: {
-    'items[].px': '上市地币种（见 items[].ccy）', 'items[].years[][1..5]': '财报币种原值', 'items[].shares': '股',
+    'items[].px': '上市地币种（见 items[].ccy）', 'items[].years[][1..8]': '上市地币种原值（见 items[].ccy，跨币种已折算）', 'items[].shares': '股',
     'riskFree.*.value': '%', 'items[].beta': '倍',
   },
   derive(body) {
