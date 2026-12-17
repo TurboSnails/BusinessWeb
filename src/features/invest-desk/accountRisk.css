@@ -1,0 +1,45 @@
+.idk-account {
+  display: grid; gap: 10px; min-width: 0; box-sizing: border-box;
+  padding: 14px 16px; background: var(--bg-card);
+  border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);
+  color: var(--text-primary, inherit); font-size: 14px; line-height: 1.6;
+  font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
+}
+.idk-account :is(h3, h4, p, dl, dd, ul) { margin: 0; }
+.idk-account-title { font: 650 16px/1.4 var(--font-serif); }
+.idk-account-sub { font-size: 14px; font-weight: 650; }
+.idk-account-date, .idk-account-note, .idk-account-grid dt { color: var(--text-secondary); font-size: 13px; }
+.idk-account-stale { color: var(--warm-ink); font-weight: 600; }
+.idk-account-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
+.idk-account-grid > div { min-width: 0; padding: 8px 10px; background: var(--accent-soft); border-radius: var(--radius-md); }
+.idk-account-grid dd { font-size: 18px; font-weight: 650; }
+.idk-account-body { display: grid; gap: 10px; min-width: 0; }
+.idk-account-body[hidden] { display: none; }
+.idk-account-list { display: grid; gap: 4px; padding: 0; list-style: none; }
+.idk-account-list li {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.2fr);
+  gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--border-subtle);
+}
+.idk-account-list li > :last-child { text-align: right; color: var(--text-secondary); }
+.idk-account-table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: right; }
+.idk-account-table :is(th, td) { padding: 6px 4px; border-bottom: 1px solid var(--border-subtle); font-weight: 500; }
+.idk-account-table :is(th:first-child) { text-align: left; }
+.idk-account-table tbody td { color: var(--down-ink); font-weight: 600; }
+.idk-account-toggle, .idk-account-link {
+  justify-self: start; min-height: 44px; box-sizing: border-box; padding: 8px 12px;
+  display: inline-flex; align-items: center; max-width: 100%;
+  border: 1px solid var(--border-subtle); border-radius: var(--radius-md);
+  background: var(--bg-card); color: var(--accent-ink);
+  font: 600 14px/1.4 var(--font-sans); text-decoration: none; cursor: pointer;
+}
+.idk-account :is(button, a):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 640px) {
+  .idk-account { padding: 12px; }
+  .idk-account-grid { grid-template-columns: 1fr 1fr; }
+  .idk-account-list li { grid-template-columns: minmax(0, 1fr) auto; }
+  .idk-account-list li > :last-child { grid-column: 1 / -1; text-align: left; }
+  .idk-account-table :is(th, td) { font-size: 12px; }
+}
+@media (prefers-color-scheme: dark) {
+  .idk-account-grid > div { background: color-mix(in srgb, var(--accent-soft) 70%, transparent); }
+}

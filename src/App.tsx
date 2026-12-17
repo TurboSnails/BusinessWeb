@@ -116,6 +116,8 @@ const EtfGuide = lazy(() => import('./pages/EtfGuide'))
 const BondFundReport = lazy(() => import('./pages/BondFundReport'))
 const StartHere = lazy(() => import('./pages/StartHere'))
 const MyPlan = lazy(() => import('./pages/MyPlan'))
+const InvestmentReturns = lazy(() => import('./pages/InvestmentReturns'))
+const InvestmentDashboard = lazy(() => import('./pages/InvestmentDashboard'))
 const IndustryEtf = lazy(() => import('./pages/IndustryEtf'))
 const Notes = lazy(() => import('./pages/Notes'))
 const NoteDetail = lazy(() => import('./pages/NoteDetail'))
@@ -229,6 +231,8 @@ export default function App(): JSX.Element {
           <Route path="/invest/us-data" element={<UsDataCenter />} />
           <Route path="/invest/start" element={<StartHere />} />
           <Route path="/invest/my-plan" element={<MyPlan />} />
+          <Route path="/invest/returns" element={<InvestmentReturns />} />
+          <Route path="/invest/dashboard" element={<InvestmentDashboard />} />
           <Route path="/invest/ai-tools" element={<LegacyAiToolsRedirect />} />
           <Route path="/invest/etf" element={<EtfGuide />} />
           <Route path="/invest/tech-etf-compare" element={<TechEtfCompare />} />

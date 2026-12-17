@@ -38,10 +38,10 @@ afterEach(cleanup)
 const open = (url = '/invest') => render(<MemoryRouter initialEntries={[url]}><InvestHub /></MemoryRouter>)
 
 describe('InvestHub', () => {
-  it('默认先看我的持仓，个人规划工具收在最后', () => {
+  it('首屏主入口为投资决策仪表盘，保留持仓和策略，个人规划工具收在最后', () => {
     const { container } = open()
-    expect([...container.querySelectorAll('.ss-hero a')].map(a => a.getAttribute('href'))).toEqual(['/invest/my-plan', '/invest/strategy'])
-    expect(container.querySelector('.ss-hero .ss-btn--primary')?.textContent).toContain('我的持仓')
+    expect([...container.querySelectorAll('.ss-hero a')].map(a => a.getAttribute('href'))).toEqual(['/invest/dashboard', '/invest/my-plan', '/invest/strategy'])
+    expect(container.querySelector('.ss-hero .ss-btn--primary')?.textContent).toContain('投资决策仪表盘')
     expect(container.querySelector('.inv-group a')?.getAttribute('href')).toBe('/invest/my-plan')
     expect(container.querySelector('.inv-group:last-child')?.id).toBe('invest-personal')
     const tools = container.querySelector('#invest-personal details') as HTMLDetailsElement

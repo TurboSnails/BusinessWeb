@@ -57,6 +57,8 @@ const EXACT: Record<string, RouteSeo> = {
   '/industry-etf': { title: 'ETF 与债券基金清单', description: '宽基、策略、商品、货币 ETF、场外债基与 7 个行业组 59 只行业 ETF，附日周月均线、MACD、RSI 技术面与研究备注。' },
   '/invest/start': { title: '从这里开始｜普通人投资入门自测', description: '5 分钟自测：先确认该不该投，再看适合先打底、省心、结合还是研究路线；定下检查日。答案只存在你的浏览器，不构成投资建议、不承诺收益。' },
   '/invest/my-plan': { title: '我的持仓｜今日盈亏、累计盈亏与组合风险', description: '查看作者模拟组合的持仓明细、各仓盈亏、收益对比与风险分布。', noindex: true },
+  '/invest/returns': { title: '收益归因｜个人投资流水与盈亏分解', description: '按本机流水核对本金、证券价差、分红、汇兑损益和交易税费。', noindex: true },
+  '/invest/dashboard': { title: '投资决策仪表盘｜六维市场观察', description: '对照美股、A 股和港股的六维市场读数，检查本周变化、组合风险与历史判断。', noindex: true },
   '/invest/etf': { title: 'ETF 投资指南', description: 'ETF 的选择、定投与网格交易思路。' },
   '/invest/tech-etf-compare': { title: '美股科技 ETF 对比｜XLK、VGT、SMH 等能长期跑赢 QQQ 吗', description: '16 只美股科技与成长 ETF 对比纳指 100（QQQ）：各期年化收益与超额、最大回撤（含 2000、2008、2020、2022 年）、波动、夏普、滚动 5 年跑赢比例、起点不同结论怎么变，官方持仓前十大与和 QQQ 的重合度；收盘后自动更新，不构成买卖建议。' },
   '/invest/bear-market-options': { title: '熊市期权策略对比｜正股定投、卖 Put、LEAPS 杠铃、PMCC 怎么选', description: 'QQQ 上四套熊市方案在 V 型快反、2022 式漫长熊市、死猫跳三种行情下的模型推演成绩单，三条铁律与按市场阶段、账户体量的对照表；附核对：名次主要由股票暴露决定。不构成投资建议。' },

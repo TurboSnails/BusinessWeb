@@ -6,12 +6,15 @@
 // 前推记录（forward）只追加：已冻结内容被改写 → 退出码 2。
 // 扩充版 v2（L-124，参考读数）：同一次运行另抓隐含波动（CBOE / Yahoo / STOXX）、德国央行、ECB、ICI，写进 v2 字段；
 // v2 的任何来源失败只让对应分项缺失（隐含波动失败退回已实现），v2 整体出错也只把 v2 记为 null，v1 照常写。
+// evidence 只补充基金份额、信用和美元融资观察，保留分项日期，不计入两版触发比例与前推。
+// V3 用同次抓取的独立原件按两日滞后重算，冻结首次观察，仅供并行前推。
+// --evidence-only 只更新已有文件的补充观察，保留主信号抓取时间。用 --out 指向一份已存在的快照可隔离复核。
 // 用法：node scripts/stress-signal.mjs [--raw 原始文件夹] [--out 输出文件] [--save-raw 文件夹]
 //   --raw：不联网，读研究下载的原始文件（data-raw/bofa-css/raw/，格式与线上响应相同），用于本机生成初始文件或核对。
 //   --save-raw：联网抓取时顺便把原始响应存到该文件夹（文件名与 --raw 读取的一致），供本机研究复算。
 import { fileURLToPath } from 'node:url'
 import { join, resolve } from 'node:path'
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs'
 import { readJson } from './lib/json-io.mjs'
 import { writeDatasetFile } from './lib/dataset-specs.mjs'
 import {
@@ -19,6 +22,9 @@ import {
   computeStressSignalV2, forwardViolations, loadRawInputs, loadRawInputsV2, parseBundesbankCsv, parseCboeCsv, parseEcbCsv, parseFredCsv,
   parseIciRetail, parseOfrCsv, parseStoxxTxt, parseYahooChart, v2RawFileName, yahooFileName,
 } from './lib/stress-signal.mjs'
+import { META_KEYS, unwrapDataset } from './lib/dataset-envelope.mjs'
+import { buildEvidence, collectEvidence } from './lib/stress-evidence.mjs'
+import { updateV3, validateV3 } from './lib/stress-forward-v3.mjs'
 import { readXls } from './lib/xls-lite.mjs'
 
 const args = process.argv.slice(2)
@@ -172,14 +178,57 @@ function v2PayloadOrNull(src, res, v2Sources) {
   }
 }
 
+// 旁证与主采集并行。每个来源独立限时，工作流不需要新的密钥或依赖。
+function evidenceInputs() {
+  return collectEvidence(async (id,url) => {
+    const file = 'evidence-' + id + (url.includes('blackrock.com/') ? '.xls' : '.csv')
+    if (RAW) return readFileSync(join(RAW,file), 'utf8')
+    const response = await fetch(url, {headers:{'user-agent':UA},signal:AbortSignal.timeout(18_000)})
+    if (!response.ok) throw new Error('HTTP ' + response.status)
+    const text = await response.text()
+    saveRaw(file,text)
+    return text
+  })
+}
+
 async function main() {
   const now = new Date()
-  const { src, sources, v2Sources } = RAW ? rawInputs(resolve(RAW)) : await fetchInputs(now)
+  const previous = readJson(OUT, null)
+  try {
+    if (existsSync(OUT) && !previous?.latest?.date) throw Error('原快照无法读取，拒绝重建前推记录')
+    if (previous?.units?.['v3.rows[].close'] && !previous.v3) throw Error('V3 已有账本缺失')
+    validateV3(previous?.v3)
+  } catch (error) {
+    console.error(error.message)
+    process.exit(2)
+  }
+  // --evidence-only 为已有快照补充观察，不重跑历史、不改变原始信号观测日、采集时间及前推记录。
+  if (args.includes('--evidence-only')) {
+    const {meta} = unwrapDataset(previous)
+    if (!meta || meta.asOf !== previous.latest?.date) throw new Error('缺少日期一致的主版快照')
+    const evidence = buildEvidence(await evidenceInputs(),meta.asOf,previous.evidence)
+    if (!evidence.rows.some(row => row.value !== null && !row.carried)) throw new Error('未取得新观察，不改文件')
+    const payload = Object.fromEntries(Object.entries(previous).filter(([key]) => !META_KEYS.includes(key)))
+    writeDatasetFile(OUT,{...payload,evidence},{source:meta.source,generatedAt:meta.generatedAt,status:meta.status})
+    console.log('补充观察',evidence.rows.map(r=>[r.id,r.date,r.value,r.carried]))
+    return
+  }
+  const [{ src, sources, v2Sources }, supplemental] = await Promise.all([
+    RAW ? rawInputs(resolve(RAW)) : fetchInputs(now), evidenceInputs(),
+  ])
   const failed = sources.filter(s => !s.ok)
   const res = computeStressSignal(src)
-  const previous = readJson(OUT, null)
   const payload = buildPayload({ res, previous, sources, generatedAt: now.toISOString() })
   payload.v2 = v2PayloadOrNull(src, res, v2Sources)
+  payload.evidence = buildEvidence(supplemental,payload.latest.date,previous?.evidence)
+  payload.v3 = updateV3(previous?.v3, {
+    axis:res.axis, acwi:res.acwi, primary:payload.latest, latest:payload.v2?.latest, sources:supplemental,
+    live:!RAW, now:new Date(),
+  })
+  const lastV3 = payload.v3.rows.at(-1)
+  if (!RAW && payload.latest.date >= payload.v3.since && (lastV3?.date !== payload.latest.date || !lastV3?.tally || lastV3.gap)) {
+    console.warn('::warning::V3 快照未及时取得、覆盖不足或存在断档，请核对独立前推记录')
+  }
   if (payload.latest.n < MIN_COMPONENTS) {
     throw new Error(`${payload.latest.date} 只有 ${payload.latest.n} 个分项有读数（至少 ${MIN_COMPONENTS} 个），不写文件；失败来源：${failed.map(s => `${s.id}（${s.error}）`).join('、') || '无'}`)
   }

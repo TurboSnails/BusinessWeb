@@ -188,13 +188,14 @@ function AdvDecChart({ metrics, indexPoints, indexLabel }: {
 }
 
 export interface AdvanceDeclineProps {
+  initialUniverse?: AdvDecUniverse
   breadth: Partial<Record<AdvDecUniverse, Breadth | undefined>>
   indexes: Partial<Record<AdvDecUniverse, Point[] | undefined>>
   asOf: string
 }
 
-export default function AdvanceDecline({ breadth, indexes, asOf }: AdvanceDeclineProps): JSX.Element | null {
-  const [universe, setUniverse] = useState<AdvDecUniverse>('spx')
+export default function AdvanceDecline({ breadth, indexes, asOf, initialUniverse = 'spx' }: AdvanceDeclineProps): JSX.Element | null {
+  const [universe, setUniverse] = useState<AdvDecUniverse>(initialUniverse)
   const anyBreadth = UNIVERSES.some(({ id }) =>
     breadth[id]?.advDec?.length || buildAdvDecMetrics(breadth[id], indexes[id], asOf))
   const hasObservations = Boolean(breadth[universe]?.advDec?.length)

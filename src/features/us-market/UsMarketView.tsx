@@ -21,9 +21,9 @@ import CopperCard from './CopperCard'
 import StressSignalCard from './StressSignalCard'
 import './us-market.css'
 
-type View = MarketGroup | 'liquidity'
+type View = MarketGroup | 'liquidity' | 'stress'
 const GROUPS: { id: View; label: string }[] = [
-  { id: 'broad', label: '大盘' }, { id: 'liquidity', label: '流动性' }, { id: 'size', label: '规模' }, { id: 'style', label: '风格' },
+  { id: 'broad', label: '大盘' }, { id: 'liquidity', label: '流动性' }, { id: 'stress', label: '压力信号' }, { id: 'size', label: '规模' }, { id: 'style', label: '风格' },
   { id: 'sector', label: '行业' }, { id: 'participants', label: '参与者' },
 ]
 const availableSeries = (s: Snapshots, asOf: string) => {
@@ -127,11 +127,14 @@ function CycleReference({ s, id, asOf }: { s: Snapshots; id: string | undefined;
 
 export default function UsMarketView() {
   const [params, setParams] = useSearchParams()
+  const group = GROUPS.find(g => g.id === params.get('view'))?.id ?? 'broad'
+  const stressOnly = group === 'stress'
   const [snap, setSnap] = useState<Snapshots>({})
   const [failed, setFailed] = useState<Feed[]>([])
   const [attempt, setAttempt] = useState(0)
   const [loading, setLoading] = useState(true)
   useEffect(() => {
+    if (stressOnly) return
     const abort = new AbortController()
     const feeds = Object.entries(FILES) as [Feed, string][]
     Promise.allSettled(feeds.map(async ([key, file]) => {
@@ -147,9 +150,8 @@ export default function UsMarketView() {
       setLoading(false)
     })
     return () => abort.abort()
-  }, [attempt])
+  }, [attempt, stressOnly])
 
-  const group = GROUPS.find(g => g.id === params.get('view'))?.id ?? 'broad'
   const all = snap.slices?.slices ?? []
   const spx = all.find(s => s.id === 'spx')
   const slices = all.filter(s => s.group === group || (group === 'size' && s.id === 'spx'))
@@ -190,13 +192,18 @@ export default function UsMarketView() {
   const controls = <>
     <div className="us-market__top">
       <Segmented label="美股细分" items={GROUPS} value={group} onChange={next => go(next)} />
-      <div className="us-market__top-end">
+      {!stressOnly && <div className="us-market__top-end">
         <p className="us-market__legend">美股绿涨红跌</p>
         <button type="button" className="tool-btn" disabled={loading} onClick={() => { setLoading(true); setAttempt(n => n + 1) }}><RefreshCw size={15} aria-hidden="true" />刷新快照</button>
-      </div>
+      </div>}
     </div>
-    <p className="us-market__notice" role="status">{loading ? '正在核对数据快照…' : failed.length ? `部分数据暂时不可用（${failed.length} 个快照），保留可用读数。` : ''}</p>
+    {!stressOnly && <p className="us-market__notice" role="status">{loading ? '正在核对数据快照…' : failed.length ? `部分数据暂时不可用（${failed.length} 个快照），保留可用读数。` : ''}</p>}
   </>
+  if (stressOnly) return <section className="us-market" aria-label="美股市场仪表盘">
+    {controls}
+    <StressSignalCard />
+    <Link to="/invest/dashboard">返回投资决策仪表盘</Link>
+  </section>
   if (group === 'liquidity') return <section className="us-market" aria-label="美股市场仪表盘">
     {controls}{chartBar}<UsLiquidity series={snap.public?.series} asOf={asOf} years={years} />
   </section>
@@ -351,6 +358,8 @@ export default function UsMarketView() {
     <RelativePerformance market="us" slices={all} asOf={asOf} />
     {group !== 'participants' && (
       <AdvanceDecline
+        key={slice?.id === 'ndx' ? 'ndx' : 'spx'}
+        initialUniverse={slice?.id === 'ndx' ? 'ndx' : 'spx'}
         asOf={asOf}
         breadth={{ spx: snap.breadth?.breadth?.spx, ndx: snap.breadth?.breadth?.ndx }}
         indexes={{

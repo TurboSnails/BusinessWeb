@@ -13,11 +13,12 @@ import { knowledgePrivateDeny } from './server/knowledge/private-files.mjs'
 import { companyShardsPlugin } from './vite-plugins/companyShards.mjs'
 import { companyListPlugin } from './vite-plugins/companyList.mjs'
 import { publicSlicesPlugin } from './vite-plugins/publicSlices.mjs'
+import { returnBenchmarksPlugin } from './vite-plugins/returnBenchmarks.mjs'
 import { indexPanoramaDirPlugin } from './vite-plugins/indexPanoramaDir.mjs'
 import { slimJsonPlugin } from './vite-plugins/slimJson.mjs'
 
 export default defineConfig({
-  plugins: [react(), slimJsonPlugin(), companyShardsPlugin(), companyListPlugin(), publicSlicesPlugin(), indexPanoramaDirPlugin(), { name: 'businessweb-market-api', configureServer(server) { server.middlewares.use(marketMiddleware) } },
+  plugins: [react(), slimJsonPlugin(), companyShardsPlugin(), companyListPlugin(), publicSlicesPlugin(), returnBenchmarksPlugin(), indexPanoramaDirPlugin(), { name: 'businessweb-market-api', configureServer(server) { server.middlewares.use(marketMiddleware) } },
     { name: 'businessweb-macro-api', configureServer(server) { server.middlewares.use(macroMiddleware) } },
     { name: 'businessweb-ai-token-api', configureServer(server) { server.middlewares.use(rampMiddleware) } },
     { name: 'businessweb-indexes-api', configureServer(server) { server.middlewares.use(indexesMiddleware) } },

@@ -1,0 +1,74 @@
+{
+  "eem": {
+    "file": "evidence-eem.xls",
+    "url": "https://www.blackrock.com/varnish-api/blk-one01-product-data/product-data/api/v1/get-fund-document?appType=PRODUCT_PAGE&appSubType=ISHARES&targetSite=us-ishares&locale=en_US&portfolioId=239637&component=fundDownload&userType=individual",
+    "start": "2003-04-07",
+    "end": "2026-12-16",
+    "n": 5993,
+    "sha256": "0698eb2b665b2f6ac5f9784b534c586d588de286d486acc5dbfb455406d2c1df"
+  },
+  "hyg": {
+    "file": "evidence-hyg.xls",
+    "url": "https://www.blackrock.com/varnish-api/blk-one01-product-data/product-data/api/v1/get-fund-document?appType=PRODUCT_PAGE&appSubType=ISHARES&targetSite=us-ishares&locale=en_US&portfolioId=239565&component=fundDownload&userType=individual",
+    "start": "2007-04-04",
+    "end": "2026-12-16",
+    "n": 4958,
+    "sha256": "e8ebdc6e0ef43c85603947cc1d17b83c9a5cefd83885a9b5883da7995bc27b34"
+  },
+  "ieac": {
+    "file": "evidence-ieac.xls",
+    "url": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v1/get-fund-document?appType=PRODUCT_PAGE&appSubType=ISHARES&targetSite=ishares-uk&locale=en_GB&portfolioId=251726&component=fundDownloadV2&userType=individual",
+    "start": "2009-03-06",
+    "end": "2026-12-16",
+    "n": 4624,
+    "sha256": "31a266148fe97ba09fb266d923722e71be2d1a64d76469211d044418cf55266f"
+  },
+  "ihyg": {
+    "file": "evidence-ihyg.xls",
+    "url": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v1/get-fund-document?appType=PRODUCT_PAGE&appSubType=ISHARES&targetSite=ishares-uk&locale=en_GB&portfolioId=251843&component=fundDownloadV2&userType=individual",
+    "start": "2010-09-03",
+    "end": "2026-12-16",
+    "n": 4235,
+    "sha256": "7efcc57c75cb8bf0d10ae90c8b08d004f64b6df7d6ef57d906ad94fc801f9c16"
+  },
+  "ibgx": {
+    "file": "evidence-ibgx.xls",
+    "url": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v1/get-fund-document?appType=PRODUCT_PAGE&appSubType=ISHARES&targetSite=ishares-uk&locale=en_GB&portfolioId=251736&component=fundDownloadV2&userType=individual",
+    "start": "2006-12-08",
+    "end": "2026-12-16",
+    "n": 5208,
+    "sha256": "54f1c3e30308bf6fa5b5956fef7687e6afccc77c2909332a0732feb922ff6e0e"
+  },
+  "corp": {
+    "file": "evidence-corp.csv",
+    "url": "https://api.statistiken.bundesbank.de/rest/download/BBSIS/D.I.UMR.RD.EUR.X2000.B.A.A.R.A.A._Z._Z.A?format=csv&lang=en",
+    "start": "1979-01-02",
+    "end": "2026-12-16",
+    "n": 12100,
+    "sha256": "c145fcf22380f9f375a63b545f6950f6f3af99091d62e6ebf000f9e933272107"
+  },
+  "pub": {
+    "file": "evidence-pub.csv",
+    "url": "https://api.statistiken.bundesbank.de/rest/download/BBSIS/D.I.UMR.RD.EUR.S13.B.A.A.R.A.A._Z._Z.A?format=csv&lang=en",
+    "start": "1978-01-06",
+    "end": "2026-12-16",
+    "n": 12148,
+    "sha256": "4a2108808b2335a8c3fc1a918f7a811d35ee830dbf02eef7e289320cefcca5e4"
+  },
+  "cash": {
+    "file": "evidence-cash.csv",
+    "url": "https://data-api.ecb.europa.eu/service/data/CISS/D.U2.Z0Z.4F.EC.SS_MMN.CON?format=csvdata",
+    "start": "1999-01-01",
+    "end": "2026-12-16",
+    "n": 7294,
+    "sha256": "198f207ff31730356eb874f01f2541d44b3399bd4acf555b9d39e0bd480fbef3"
+  },
+  "swap": {
+    "file": "evidence-swap.csv",
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SWPT",
+    "start": "2002-12-18",
+    "end": "2026-12-09",
+    "n": 1252,
+    "sha256": "694fc3a702f03d41ec9d70f81c155e0b05427e49c6b48807745532506d94cf9e"
+  }
+}

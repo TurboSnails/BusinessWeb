@@ -186,10 +186,11 @@ export default function InvestHub(): JSX.Element {
   return (
     <Page className="hub-page invest-hub">
       <InkHero variant="sub" artwork="invest" title="投资"
-        line="从我的持仓开始复盘。"
-        hand="看看今天的盈亏来自哪里，再对照持仓理由和仓位规则。"
+        line="看看市场发生了什么变化。"
+        hand="对照六维市场读数，检查持仓风险，记下下次需要验证的判断。"
         acts={<>
-          <Link to="/invest/my-plan" className="ss-btn ss-btn--primary">我的持仓 <ArrowRight size={16} aria-hidden="true" /></Link>
+          <Link to="/invest/dashboard" className="ss-btn ss-btn--primary">投资决策仪表盘 <ArrowRight size={16} aria-hidden="true" /></Link>
+          <Link to="/invest/my-plan" className="ss-btn ss-btn--ghost">我的持仓</Link>
           <Link to="/invest/strategy" className="ss-btn ss-btn--ghost">综合策略</Link>
         </>}
       />

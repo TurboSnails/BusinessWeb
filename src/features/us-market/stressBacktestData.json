@@ -1,0 +1,319 @@
+{
+  "early": {
+    "from": "2013-01-02",
+    "to": "2019-12-31",
+    "hold": {
+      "cagr": 7.223,
+      "maxDD": -20.468
+    },
+    "unconditional": {
+      "21": 0.603,
+      "63": 1.683
+    },
+    "models": {
+      "v1": {
+        "cagr": 6.175,
+        "maxDD": -20.633,
+        "fixed": 7.091,
+        "exposure": 98.07,
+        "hits": 4,
+        "official": 7,
+        "extra": 0,
+        "n": 4,
+        "r21": 4.754,
+        "r63": 6.41
+      },
+      "v2": {
+        "cagr": 5.7,
+        "maxDD": -22.122,
+        "fixed": 6.918,
+        "exposure": 95.57,
+        "hits": 7,
+        "official": 7,
+        "extra": 5,
+        "n": 12,
+        "r21": 1.958,
+        "r63": 5.117
+      },
+      "four": {
+        "cagr": 4.936,
+        "maxDD": -24.21,
+        "fixed": 6.944,
+        "exposure": 95.94,
+        "hits": 7,
+        "official": 7,
+        "extra": 4,
+        "n": 11,
+        "r21": 2.764,
+        "r63": 6.021
+      },
+      "seven": {
+        "cagr": 5.645,
+        "maxDD": -23.582,
+        "fixed": 7.036,
+        "exposure": 97.28,
+        "hits": 5,
+        "official": 7,
+        "extra": 2,
+        "n": 7,
+        "r21": 1.595,
+        "r63": 5.478
+      },
+      "v1seven": {
+        "cagr": 6.536,
+        "maxDD": -20.633,
+        "fixed": 7.085,
+        "exposure": 97.99,
+        "hits": 4,
+        "official": 7,
+        "extra": 0,
+        "n": 4,
+        "r21": 3.348,
+        "r63": 5.83
+      }
+    }
+  },
+  "late": {
+    "from": "2020-01-02",
+    "to": "2026-11-30",
+    "hold": {
+      "cagr": 9.696,
+      "maxDD": -33.902
+    },
+    "unconditional": {
+      "21": 0.92,
+      "63": 3.2
+    },
+    "models": {
+      "v1": {
+        "cagr": 8.111,
+        "maxDD": -30.96,
+        "fixed": 9.377,
+        "exposure": 96.32,
+        "hits": 7,
+        "official": 9,
+        "extra": 0,
+        "n": 7,
+        "r21": 2.834,
+        "r63": 4.943
+      },
+      "v2": {
+        "cagr": 7.58,
+        "maxDD": -29.726,
+        "fixed": 9.198,
+        "exposure": 94.28,
+        "hits": 8,
+        "official": 9,
+        "extra": 3,
+        "n": 13,
+        "r21": 2.436,
+        "r63": 4.509
+      },
+      "four": {
+        "cagr": 7.895,
+        "maxDD": -30.249,
+        "fixed": 9.261,
+        "exposure": 95,
+        "hits": 8,
+        "official": 9,
+        "extra": 2,
+        "n": 10,
+        "r21": 2.147,
+        "r63": 2.954
+      },
+      "seven": {
+        "cagr": 8.87,
+        "maxDD": -26.664,
+        "fixed": 9.324,
+        "exposure": 95.72,
+        "hits": 8,
+        "official": 9,
+        "extra": 1,
+        "n": 9,
+        "r21": 2.363,
+        "r63": 3.993
+      },
+      "v1seven": {
+        "cagr": 8.368,
+        "maxDD": -29.757,
+        "fixed": 9.397,
+        "exposure": 96.55,
+        "hits": 6,
+        "official": 9,
+        "extra": 1,
+        "n": 7,
+        "r21": 2.147,
+        "r63": 3.087
+      }
+    }
+  },
+  "all": {
+    "from": "2013-01-02",
+    "to": "2026-11-30",
+    "hold": {
+      "cagr": 8.504,
+      "maxDD": -33.902
+    },
+    "unconditional": {
+      "21": 0.772,
+      "63": 2.34
+    },
+    "models": {
+      "v1": {
+        "cagr": 7.191,
+        "maxDD": -30.96,
+        "fixed": 8.285,
+        "exposure": 97.2,
+        "hits": 11,
+        "official": 16,
+        "extra": 0,
+        "n": 11,
+        "r21": 3.532,
+        "r63": 5.476
+      },
+      "v2": {
+        "cagr": 6.689,
+        "maxDD": -29.726,
+        "fixed": 8.107,
+        "exposure": 94.93,
+        "hits": 15,
+        "official": 16,
+        "extra": 8,
+        "n": 25,
+        "r21": 2.206,
+        "r63": 4.801
+      },
+      "four": {
+        "cagr": 6.455,
+        "maxDD": -30.249,
+        "fixed": 8.149,
+        "exposure": 95.48,
+        "hits": 15,
+        "official": 16,
+        "extra": 6,
+        "n": 21,
+        "r21": 2.47,
+        "r63": 4.56
+      },
+      "seven": {
+        "cagr": 7.294,
+        "maxDD": -26.664,
+        "fixed": 8.23,
+        "exposure": 96.5,
+        "hits": 13,
+        "official": 16,
+        "extra": 3,
+        "n": 16,
+        "r21": 2.027,
+        "r63": 4.643
+      },
+      "v1seven": {
+        "cagr": 7.501,
+        "maxDD": -29.757,
+        "fixed": 8.291,
+        "exposure": 97.27,
+        "hits": 10,
+        "official": 16,
+        "extra": 1,
+        "n": 11,
+        "r21": 2.583,
+        "r63": 4.085
+      }
+    }
+  },
+  "after2020": {
+    "from": "2021-01-04",
+    "to": "2026-11-30",
+    "hold": {
+      "cagr": 9.183,
+      "maxDD": -27.439
+    },
+    "unconditional": {
+      "21": 0.799,
+      "63": 2.502
+    },
+    "models": {
+      "v1": {
+        "cagr": 6.156,
+        "maxDD": -30.96,
+        "fixed": 8.918,
+        "exposure": 96.91,
+        "hits": 6,
+        "official": 7,
+        "extra": 0,
+        "n": 6,
+        "r21": 6.022,
+        "r63": 6.216
+      },
+      "v2": {
+        "cagr": 5.797,
+        "maxDD": -29.726,
+        "fixed": 8.703,
+        "exposure": 94.42,
+        "hits": 7,
+        "official": 7,
+        "extra": 3,
+        "n": 12,
+        "r21": 3.739,
+        "r63": 4.938
+      },
+      "four": {
+        "cagr": 5.891,
+        "maxDD": -30.249,
+        "fixed": 8.773,
+        "exposure": 95.23,
+        "hits": 7,
+        "official": 7,
+        "extra": 2,
+        "n": 9,
+        "r21": 4.196,
+        "r63": 3.582
+      },
+      "seven": {
+        "cagr": 7.012,
+        "maxDD": -26.664,
+        "fixed": 8.845,
+        "exposure": 96.07,
+        "hits": 7,
+        "official": 7,
+        "extra": 1,
+        "n": 8,
+        "r21": 4.695,
+        "r63": 4.83
+      },
+      "v1seven": {
+        "cagr": 6.451,
+        "maxDD": -29.757,
+        "fixed": 8.941,
+        "exposure": 97.18,
+        "hits": 5,
+        "official": 7,
+        "extra": 1,
+        "n": 6,
+        "r21": 5.22,
+        "r63": 4.052
+      }
+    }
+  },
+  "sensitivity": [
+    {
+      "lag": 1,
+      "cagr": 8.375,
+      "maxDD": -26.993
+    },
+    {
+      "lag": 2,
+      "cagr": 8.87,
+      "maxDD": -26.664
+    },
+    {
+      "lag": 5,
+      "cagr": 8.081,
+      "maxDD": -30.234
+    }
+  ],
+  "denominatorOnly": {
+    "cagr": 8.931,
+    "maxDD": -26.14
+  }
+}

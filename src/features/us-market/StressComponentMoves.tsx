@@ -1,3 +1,4 @@
+import { stressPercent, stressPhase } from './stressPhase'
 import React from 'react'
 import type { StressComponentState, StressSignalData } from './StressSignalCard'
 import { BOFA_COUNTS, COMPONENT_META, EXTRA_PROXIES, MOVE_GROUP_LABEL, type MoveGroup } from './stressComponents'
@@ -54,12 +55,12 @@ function Row({ c, delta, asOf }: { c: StressComponentState; delta: number; asOf:
       <span className="us-stress__map-name">{c.name}</span>
       <span className="us-stress__map-tags"><span className="us-stress__tag" data-status={move === 'hit' ? 'hit' : 'plain'}>{MOVE_LABEL[move]}</span></span>
       {move === 'missing' ? (
-        <span className="us-stress__map-detail">{c.lastObs ? `最后一笔读数在 ${c.lastObs}，太旧了，今天不计入。` : '本次没取到数据，今天不计入。'}</span>
+        <span className="us-stress__map-detail">{c.lastObs ? `最后一笔读数在 ${c.lastObs}，太旧了，观测日不计入。` : '本次没取到数据，观测日不计入。'}</span>
       ) : (
         <>
           {hasValues && (
             <span className="us-stress__move-value">
-              10 日前 {num(c.v10, digits)} → 现在 <strong>{num(c.v, digits)}</strong>{unit}
+              10 个交易日前 {num(c.v10, digits)} → 当日 <strong>{num(c.v, digits)}</strong>{unit}
               {stale && <span className="us-market__muted">（读数截至 {stale}）</span>}
             </span>
           )}
@@ -70,7 +71,7 @@ function Row({ c, delta, asOf }: { c: StressComponentState; delta: number; asOf:
                 标准化变化 <strong>{signed(c.dz)}</strong>
                 <span className="us-market__muted">
                   {c.dz > delta ? `，超过 +${delta} 算一票` : `，还差 ${(delta - c.dz).toFixed(2)} 才算一票`}
-                  {typeof c.z === 'number' && ` · 现在${levelText(c.z)}`}
+                  {typeof c.z === 'number' && ` · 当日${levelText(c.z)}`}
                 </span>
               </span>
             </span>
@@ -82,19 +83,19 @@ function Row({ c, delta, asOf }: { c: StressComponentState; delta: number; asOf:
   )
 }
 
-/** 今天上升的分项集中在哪些类别（一句话） */
+/** 观测日上升的分项集中在哪些类别（一句话） */
 function spreadText(components: StressComponentState[]): string {
   const byGroup = GROUPS.map(g => ({ g, hits: components.filter(c => c.hit && COMPONENT_META[c.id]?.group === g).length, n: components.filter(c => c.status === 'ok' && COMPONENT_META[c.id]?.group === g).length }))
   const hot = byGroup.filter(x => x.hits > 0)
   const cold = byGroup.filter(x => x.hits === 0 && x.n > 0)
-  if (!hot.length) return '今天没有分项明显上升。'
+  if (!hot.length) return '观测日没有分项明显上升。'
   const hotText = hot.map(x => `${MOVE_GROUP_LABEL[x.g].name} ${x.hits}/${x.n}`).join('、')
   const coldText = cold.length ? `；${cold.map(x => MOVE_GROUP_LABEL[x.g].name).join('、')}都没有上升` : ''
   const onlyPrice = hot.every(x => x.g === 'vol' || x.g === 'hedge') && cold.some(x => x.g === 'credit' || x.g === 'funding')
-  return `今天上升的分项集中在：${hotText}${coldText}。${onlyPrice ? '压力还停在价格波动和避险层面，没有传到借贷市场（信用、资金市场）。' : ''}`
+  return `观测日上升的分项集中在：${hotText}${coldText}。${onlyPrice ? '有读数的信用或资金分项中，暂未观察到同等幅度的急升。' : ''}`
 }
 
-/** 原版 23 项今天的读数与变化（默认折叠） */
+/** 原版 23 项观测日的读数与变化（默认折叠） */
 export default function StressComponentMoves({ data }: { data: StressSignalData }): JSX.Element | null {
   const components = data.components
   if (!components?.length) return null
@@ -110,7 +111,7 @@ export default function StressComponentMoves({ data }: { data: StressSignalData 
 
       <div className="us-copper__note us-stress__moves-how">
         <p><strong>怎么算一票：</strong>每个分项先换成「偏离 1988 年以来常态几个标准差」（标准化读数，方向都统一成越大压力越大），再看它比 10 个交易日前变了多少。变化超过 +{delta} 算这个分项「明显上升」，投一票。</p>
-        <p><strong>怎么影响信号：</strong>上升票数 ÷ 今天有读数的分项 = 占比，今天是 {latest.hits} ÷ {latest.n} = {latest.share === null ? '—' : `${Math.round(latest.share * 100)}%`}，到 {Math.round((data.rule?.threshold ?? 0.4) * 100)}% 算触发。它看的是「多少个市场同时在快速变紧」，不看绝对高低：水平很高但在回落的不算票，从低位快速抬头的也算票。美银把大面积同时上升当成恐慌扩散、可能接近低点的反向信号。</p>
+        <p><strong>怎么影响信号：</strong>上升票数 ÷ 观测日有读数的分项 = 占比，观测日是 {latest.hits} ÷ {latest.n} = {stressPhase(latest) === 'insufficient' ? '—' : stressPercent(latest.share)}，到 {Math.round((data.rule?.threshold ?? 0.4) * 100)}% 算触发。它看的是「多少个市场同时在快速变紧」，不看绝对高低：水平很高但在回落的不算票，从低位快速抬头的也算票。美银把大面积同时上升当成恐慌扩散、可能接近低点的反向信号。</p>
         <p>{spreadText(components)}</p>
       </div>
 
@@ -131,8 +132,8 @@ export default function StressComponentMoves({ data }: { data: StressSignalData 
         <ul className="us-stress__count-list">
           <li><strong>{BOFA_COUNTS.total}</strong>：美银自己的全球金融压力指数分项数（2024 年 42 个，后来去掉 Libor-OIS）。其中 {BOFA_COUNTS.unavailable} 个要付费终端或没有免费长序列，复刻不了。</li>
           <li><strong>{components.length}</strong>：本站复刻版用免费日线拼出的分项，{components.length - EXTRA_PROXIES.length} 项对应美银分项，另 {EXTRA_PROXIES.length} 项是替代（{EXTRA_PROXIES.map(x => x.label).join('、')}）。</li>
-          <li><strong>{latest.n}</strong>：今天有读数、参与计票的分项{latest.missingNames.length ? `（${latest.missingNames.join('、')}暂缺）` : ''}。</li>
-          {v2 && <li><strong>{v2.components.length}</strong>：扩充版 = 复刻版 + 欧元区与日元 {v2.components.length - components.length} 项，波动分项改用期权隐含波动；今天 {v2.latest.n} 项有读数、{v2.latest.hits} 项上升，只作参考。</li>}
+          <li><strong>{latest.n}</strong>：观测日有读数、参与计票的分项{latest.missingNames.length ? `（${latest.missingNames.join('、')}暂缺）` : ''}。</li>
+          {v2 && <li><strong>{v2.components.length}</strong>：扩充版 = 复刻版 + 欧元区与日元 {v2.components.length - components.length} 项，波动分项改用期权隐含波动；观测日 {v2.latest.n} 项有读数、{v2.latest.hits} 项上升，只作参考。</li>}
         </ul>
       </section>
     </details>

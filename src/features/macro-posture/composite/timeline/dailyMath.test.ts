@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { makeDailyFixture } from '../daily.fixture'
 import {
+  dailyTierChanges,
   currentMonthRange,
   dailyRecessionWindows,
   dailyXTicks,
@@ -204,5 +205,24 @@ describe('衰退窗口与最新标签', () => {
   it('「最新 · 11 月 20 日」', () => {
     expect(latestDayLabel('2026-11-20')).toBe('最新 · 11 月 20 日')
     expect(latestDayLabel('2026-01-05')).toBe('最新 · 1 月 5 日')
+  })
+})
+
+describe('历史换档标记',()=>{
+  it('按相邻行补全两层标记，已有原因须与当日实际变档一致，月末同档不增加标记',()=>{
+    const sample = makeDailyFixture({start:'2020-01-01',end:'2020-03-31'})
+    sample.rows=[
+      ['2020-01-29',100,1,2,0,0],['2020-01-30',101,2,1,0,0],
+      ['2020-01-31',102,2,1,1,0],['2020-02-03',103,2,0,0,0],
+    ]
+    sample.changes=[
+      {d:'2020-01-30',layer:'final',from:0,to:1,reason:'不匹配'},
+      {d:'2020-02-03',layer:'final',from:1,to:0,reason:'原始原因'},
+    ]
+    expect(dailyTierChanges(sample)).toEqual([
+      {d:'2020-01-30',layer:'regime',from:1,to:2,reason:''},
+      {d:'2020-01-30',layer:'final',from:2,to:1,reason:''},
+      sample.changes[1],
+    ])
   })
 })

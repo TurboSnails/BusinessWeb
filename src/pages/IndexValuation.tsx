@@ -132,7 +132,7 @@ export default function IndexValuation(): JSX.Element {
       <div>
         {tab === 'valuation' && (
           indexes
-            ? <ValuationView data={indexes} onData={d => { indexCache = d }} />
+            ? <ValuationView key={params.get('index')} initialIndex={params.get('index')} data={indexes} onData={d => { indexCache = d }} />
             : indexError
               ? <LoadError reason="指数估值这份读数现在拿不到。" onRetry={retryIndexes} />
               : <p role="status" className="macro-muted">正在加载指数数据…</p>

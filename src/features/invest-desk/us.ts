@@ -1,0 +1,499 @@
+import { valuationWindow } from './valuationWindow'
+import type { Datasets, Metric, Point, Reading } from './types'
+
+const MAX_POINTS = 120
+/** 月频估值分位：少于此只报读数、不下结论 */
+const MIN_PE_SAMPLE = 24
+const PE_HIGH = 0.8
+const PE_LOW = 0.2
+const SAHM_TRIGGER = 0.5
+
+const isRecord = (v: unknown): v is Record<string, unknown> =>
+  typeof v === 'object' && v !== null && !Array.isArray(v)
+
+function asFile(data: Datasets, key: string): Record<string, unknown> | null {
+  const v = data[key]
+  return isRecord(v) ? v : null
+}
+
+function seriesMap(file: Record<string, unknown> | null): Record<string, unknown> | null {
+  if (!file || !isRecord(file.series)) return null
+  return file.series
+}
+
+function seriesOf(file: Record<string, unknown> | null, key: string): Record<string, unknown> | null {
+  const map = seriesMap(file)
+  if (!map) return null
+  const s = map[key]
+  return isRecord(s) ? s : null
+}
+
+/** 严格日历日 YYYY-MM-DD，拒绝非法月日。 */
+export function normalizeDate(raw: unknown): string | null {
+  if (typeof raw !== 'string') return null
+  const date = raw.slice(0, 10)
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return null
+  const y = Number(date.slice(0, 4))
+  const m = Number(date.slice(5, 7))
+  const d = Number(date.slice(8, 10))
+  if (!Number.isInteger(y) || !Number.isInteger(m) || !Number.isInteger(d)) return null
+  if (m < 1 || m > 12 || d < 1 || d > 31) return null
+  const dt = new Date(Date.UTC(y, m - 1, d))
+  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) return null
+  return date
+}
+
+/** 严格解析 [date, value]；空/缺/非有限数丢弃，不把空转成 0。同日去重留最后，升序，最多 120 点。 */
+export function parsePoints(raw: unknown, limit = MAX_POINTS): Point[] {
+  if (!Array.isArray(raw)) return []
+  const byDate = new Map<string, number>()
+  for (const row of raw) {
+    if (!Array.isArray(row) || row.length < 2) continue
+    const date = normalizeDate(row[0])
+    if (!date) continue
+    const value = row[1]
+    if (typeof value !== 'number' || !Number.isFinite(value)) continue
+    byDate.set(date, value)
+  }
+  return [...byDate.entries()]
+    .sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0))
+    .slice(-limit)
+    .map(([d, v]) => [d, v] as Point)
+}
+
+function historyPoints(series: Record<string, unknown> | null, preferLong = false): Point[] {
+  if (!series) return []
+  const long = preferLong ? series.long : undefined
+  const hist = series.history
+  const raw = Array.isArray(long) && long.length > 0 ? long : hist
+  return parsePoints(raw)
+}
+
+function mapFreq(raw: unknown): Metric['frequency'] | null {
+  if (typeof raw !== 'string') return null
+  const s = raw.toLowerCase()
+  if (s.includes('日') || s === 'daily' || s === 'day') return '日'
+  if (s.includes('周') || s === 'weekly' || s === 'week') return '周'
+  if (s.includes('季') || s === 'quarterly' || s === 'quarter') return '季'
+  if (s.includes('月') || s === 'monthly' || s === 'month') return '月'
+  return null
+}
+
+function str(v: unknown): string | undefined {
+  return typeof v === 'string' && v.trim() ? v.trim() : undefined
+}
+
+/** macro-us 等源里的 pp → 百分点；其余原样。 */
+function displayUnit(raw: unknown, fallback: string): string {
+  const u = str(raw) || fallback
+  if (u === 'pp' || u === 'PP' || u === '百分点') return '百分点'
+  return u
+}
+
+function releasedAtOf(series: Record<string, unknown> | null): string | undefined {
+  if (!series) return undefined
+  return normalizeDate(str(series.releasedAt) ?? null) ?? undefined
+}
+
+function sourceNameAndUrl(series: Record<string, unknown> | null, fallbackName: string): { source: string; url?: string } {
+  const raw = str(series?.source)
+  if (!raw) return { source: fallbackName }
+  if (/^https?:\/\//i.test(raw)) {
+    let host = ''
+    try {
+      host = new URL(raw).hostname.replace(/^www\./, '')
+    } catch {
+      host = ''
+    }
+    const name =
+      /multpl/i.test(host) || /multpl/i.test(raw) ? 'multpl'
+      : /factset/i.test(host) || /factset/i.test(raw) ? 'FactSet'
+      : /finra/i.test(host) || /finra/i.test(raw) ? 'FINRA'
+      : /cftc/i.test(host) || /cftc/i.test(raw) ? 'CFTC'
+      : /stlouisfed|fred/i.test(host) || /fred/i.test(raw) ? 'FRED'
+      : /cboe/i.test(host) ? 'Cboe'
+      : /ici\.org/i.test(host) ? 'ICI'
+      : fallbackName
+    return { source: name, url: raw }
+  }
+  return { source: raw.length > 24 ? fallbackName : raw }
+}
+
+function metricFromUs(
+  series: Record<string, unknown> | null,
+  opts: { label: string; note: string; sourceFallback: string; unitFallback: string; freqFallback: Metric['frequency'] },
+): Metric | null {
+  const points = historyPoints(series, false)
+  if (!points.length) return null
+  const unit = displayUnit(series?.unit, opts.unitFallback)
+  const frequency = mapFreq(series?.frequency) ?? opts.freqFallback
+  const { source, url } = sourceNameAndUrl(series, opts.sourceFallback)
+  const releasedAt = releasedAtOf(series)
+  const m: Metric = {
+    label: opts.label,
+    unit,
+    points,
+    source,
+    frequency,
+    note: opts.note,
+  }
+  if (url) m.url = url
+  if (releasedAt) m.releasedAt = releasedAt
+  return m
+}
+
+function metricFromMacro(
+  series: Record<string, unknown> | null,
+  opts: { label: string; note: string; sourceFallback: string; unitFallback: string; freqFallback: Metric['frequency'] },
+): Metric | null {
+  const points = historyPoints(series, true)
+  if (!points.length) return null
+  const unit = displayUnit(series?.unit, opts.unitFallback)
+  const frequency = mapFreq(series?.frequency) ?? opts.freqFallback
+  const fred = str(series?.fred)
+  const sourceField = str(series?.source)
+  const source = fred ? 'FRED' : sourceField && sourceField.length <= 24 ? sourceField : opts.sourceFallback
+  const url = fred
+    ? `https://fred.stlouisfed.org/series/${fred}`
+    : sourceField && /^https?:\/\//i.test(sourceField) ? sourceField : undefined
+  const m: Metric = {
+    label: opts.label,
+    unit,
+    points,
+    source,
+    frequency,
+    note: opts.note,
+  }
+  if (url) m.url = url
+  return m
+}
+
+function lastOf(m: Metric | null): Point | null {
+  if (!m || !m.points.length) return null
+  return m.points[m.points.length - 1]!
+}
+
+/** 末值在样本中的分位（≤末值占比）。 */
+export function samplePercentile(points: Point[]): number | null {
+  if (points.length < 1) return null
+  const last = points[points.length - 1]![1]
+  let le = 0
+  for (const [, v] of points) if (v <= last) le += 1
+  return le / points.length
+}
+
+function ym(date: string): string {
+  return date.slice(0, 7)
+}
+
+function emptyReading(id: Reading['id'], to: string, observation: string, counter: string): Reading {
+  return {
+    id,
+    state: '资料不足',
+    observation,
+    counter,
+    to,
+    metrics: [],
+  }
+}
+
+function takeMetrics(...items: Array<Metric | null>): Metric[] {
+  return items.filter((m): m is Metric => m !== null).slice(0, 3)
+}
+
+function joinObs(parts: string[]): string {
+  return `${parts.filter(Boolean).join('。')}。`.replace(/。。+/g, '。')
+}
+
+/** 从 series.name 取季度用语，缺省用「当季」。 */
+export function quarterFromName(name: unknown): string {
+  const s = str(name) || ''
+  const m = s.match(/第?\s*([一二三四])\s*季度?/) || s.match(/\bQ([1-4])\b/i)
+  if (!m) return '当季'
+  if (m[1] && /[1-4]/.test(m[1])) {
+    return ({ 1: '一季度', 2: '二季度', 3: '三季度', 4: '四季度' } as Record<string, string>)[m[1]]!
+  }
+  return `${m[1]}季度`
+}
+
+function valuationReading(us: Record<string, unknown> | null): Reading {
+  const to = '/invest/index-valuation'
+  const peSeries = seriesOf(us, 'spxPe')
+  const window = valuationWindow(parsePoints(peSeries?.history, Infinity))
+  const pe = metricFromUs({ ...peSeries, history: window.points }, {
+    label: '标普500实际PE',
+    note: '价格除以过去 12 个月 GAAP 每股盈利，最新月为估算。' + window.note,
+    sourceFallback: 'multpl',
+    unitFallback: '倍',
+    freqFallback: '月',
+  })
+  const fpe = metricFromUs(seriesOf(us, 'spxFactSetFpe'), {
+    label: '标普500远期PE',
+    note: 'FactSet未来12个月预期盈利口径，时标独立于实际PE',
+    sourceFallback: 'FactSet',
+    unitFallback: '倍',
+    freqFallback: '周',
+  })
+  const cape = metricFromUs(seriesOf(us, 'shillerCape'), {
+    label: '标普500 CAPE',
+    note: '价格÷过去10年经通胀调整平均盈利（Shiller/multpl）',
+    sourceFallback: 'multpl',
+    unitFallback: '倍',
+    freqFallback: '月',
+  })
+
+  if (!pe) {
+    return {
+      id: 'valuation',
+      state: '资料不足',
+      observation: '缺实际市盈率主序列，不作估值判断。',
+      counter: '待实际市盈率恢复有效观测后再读。',
+      to,
+      metrics: [],
+    }
+  }
+
+  const peLast = lastOf(pe)!
+  const peVal = peLast[1]
+  const n = pe.points.length
+  const from = pe.points[0]![0]
+  const toDate = peLast[0]
+  const pct = samplePercentile(pe.points)
+  const fpeLast = lastOf(fpe)
+  const fpePart = fpeLast
+    ? `FactSet远期PE ${fpeLast[1].toFixed(1)}倍（${fpeLast[0]}）`
+    : ''
+
+  if (n < MIN_PE_SAMPLE || pct === null) {
+    return {
+      id: 'valuation',
+      state: '仅报读数',
+      observation: joinObs([
+        `标普500实际PE ${peVal.toFixed(2)}倍（${peLast[0]}）`,
+        `有效样本仅${n}点（${ym(from)}至${ym(toDate)}），不足${MIN_PE_SAMPLE}点，只报数不下分位结论`,
+        fpePart,
+      ]),
+      counter: '样本补到足够月数后再用近十年的月度分位复核。',
+      to,
+      metrics: takeMetrics(pe, fpe, cape),
+    }
+  }
+
+  let state: string
+  if (pct >= PE_HIGH) state = '估值偏高'
+  else if (pct <= PE_LOW) state = '估值偏低'
+  else state = '估值中性'
+
+  const pctPct = Math.round(pct * 100)
+  return {
+    id: 'valuation',
+    state,
+    observation: joinObs([
+      `标普500实际PE ${peVal.toFixed(2)}倍（${peLast[0]}）`,
+      `近${n}点有效样本（${ym(from)}至${ym(toDate)}）分位约${pctPct}%`,
+      `标准为分位≥${Math.round(PE_HIGH * 100)}%偏高、≤${Math.round(PE_LOW * 100)}%偏低、其余中性`,
+      fpePart,
+    ]),
+    counter: pct >= PE_HIGH
+      ? '若近十年的月度分位回落到80%以下，则偏高判断需复核。'
+      : pct <= PE_LOW
+        ? '若近十年的月度分位升到20%以上，则偏低判断需复核。'
+        : '若近十年的月度分位达到80%或降至20%及以下，则中性判断需复核。',
+    to,
+    metrics: takeMetrics(pe, fpe, cape),
+  }
+}
+
+function macroReading(macro: Record<string, unknown> | null): Reading {
+  const to = '/invest/macro-posture'
+  const sahm = metricFromMacro(seriesOf(macro, 'sahm'), {
+    label: '萨姆规则',
+    note: '失业率三月均值相对一年低点的升幅',
+    sourceFallback: 'FRED',
+    unitFallback: '百分点',
+    freqFallback: '月',
+  })
+  const unrate = metricFromMacro(seriesOf(macro, 'unrate'), {
+    label: '失业率',
+    note: '美国民用失业率',
+    sourceFallback: 'FRED',
+    unitFallback: '%',
+    freqFallback: '月',
+  })
+  const corePce = metricFromMacro(seriesOf(macro, 'corePce'), {
+    label: '核心PCE同比',
+    note: '剔除食品能源的PCE物价同比',
+    sourceFallback: 'FRED',
+    unitFallback: '%',
+    freqFallback: '月',
+  })
+
+  if (!sahm) {
+    return {
+      id: 'macro',
+      state: '资料不足',
+      observation: '缺萨姆规则主序列，不作触发判断。',
+      counter: '待萨姆规则恢复有效观测后再读。',
+      to,
+      metrics: [],
+    }
+  }
+
+  const sLast = lastOf(sahm)!
+  const sVal = sLast[1]
+  const state = sVal >= SAHM_TRIGGER ? '萨姆规则触发' : '萨姆规则未触发'
+
+  const uLast = lastOf(unrate)
+  const pLast = lastOf(corePce)
+  return {
+    id: 'macro',
+    state,
+    observation: joinObs([
+      `萨姆规则 ${sVal.toFixed(2)}（${sLast[0]}），触发线${SAHM_TRIGGER}`,
+      uLast ? `失业率 ${uLast[1].toFixed(1)}%（${uLast[0]}）` : '',
+      pLast ? `核心PCE同比 ${pLast[1].toFixed(2)}%（${pLast[0]}）` : '',
+    ]),
+    counter: state === '萨姆规则触发'
+      ? '若萨姆规则回落到0.5以下，则触发判断需复核。'
+      : '若萨姆规则达到或超过0.5，则未触发判断需复核。',
+    to,
+    metrics: takeMetrics(sahm, unrate, corePce),
+  }
+}
+
+function liquidityReading(us: Record<string, unknown> | null): Reading {
+  const to = '/monitor?tab=us-market&view=liquidity'
+  const yoy = metricFromUs(seriesOf(us, 'finraDebtYoy'), {
+    label: '融资余额同比',
+    note: 'FINRA保证金借方余额相对去年同月增速',
+    sourceFallback: 'FINRA',
+    unitFallback: '%',
+    freqFallback: '月',
+  })
+  const cftc = metricFromUs(seriesOf(us, 'cftcSpxLev'), {
+    label: 'CFTC杠杆净仓',
+    note: '杠杆基金标普500期货净仓占未平仓比重',
+    sourceFallback: 'CFTC',
+    unitFallback: '%',
+    freqFallback: '周',
+  })
+  const asset = metricFromUs(seriesOf(us, 'cftcSpxAsset'), {
+    label: 'CFTC资管净仓',
+    note: '资管机构标普500期货净仓占未平仓比重',
+    sourceFallback: 'CFTC',
+    unitFallback: '%',
+    freqFallback: '周',
+  })
+
+  if (!yoy) {
+    return {
+      id: 'liquidity',
+      state: '资料不足',
+      observation: '缺融资余额同比主序列，不作正负判断。',
+      counter: '待融资余额同比恢复有效观测后再读。',
+      to,
+      metrics: [],
+    }
+  }
+
+  const yLast = lastOf(yoy)!
+  const yVal = yLast[1]
+  const state = yVal > 0 ? '融资同比增加' : yVal < 0 ? '融资同比减少' : '融资同比持平'
+
+  const cLast = lastOf(cftc)
+  return {
+    id: 'liquidity',
+    state,
+    observation: joinObs([
+      `融资余额同比 ${yVal.toFixed(2)}%（${yLast[0]}）`,
+      cLast ? `CFTC杠杆基金净仓 ${cLast[1].toFixed(2)}%（${cLast[0]}）` : '',
+    ]),
+    counter: yVal > 0
+      ? '若融资同比转负或为零，则融资同比增加需复核。'
+      : yVal < 0
+        ? '若融资同比转正或为零，则融资同比减少需复核。'
+        : '若融资同比离开零，则融资同比持平需复核。',
+    to,
+    metrics: takeMetrics(yoy, cftc, asset),
+  }
+}
+
+function earningsReading(us: Record<string, unknown> | null): Reading {
+  const to = '/invest/market-radar'
+  const nowSeries = seriesOf(us, 'spxEarningsNow')
+  const q = quarterFromName(nowSeries?.name)
+  const now = metricFromUs(nowSeries, {
+    label: `标普${q}盈利同比（混合）`,
+    note: 'FactSet已报告与未报告预测的混合盈利同比，不是已实现盈利，也不等于上修家数',
+    sourceFallback: 'FactSet',
+    unitFallback: '%',
+    freqFallback: '周',
+  })
+  const fwd = metricFromUs(seriesOf(us, 'spxForwardEpsChange'), {
+    label: '预期EPS较季末变动',
+    note: '未来12个月预期EPS相对季末的变动幅度，不等于上修家数',
+    sourceFallback: 'FactSet',
+    unitFallback: '%',
+    freqFallback: '周',
+  })
+  const thisYear = metricFromUs(seriesOf(us, 'spxEarningsThisYear'), {
+    label: '本年盈利增长预期',
+    note: 'FactSet日历年盈利同比预测',
+    sourceFallback: 'FactSet',
+    unitFallback: '%',
+    freqFallback: '周',
+  })
+
+  if (!now) {
+    return {
+      id: 'earnings',
+      state: '资料不足',
+      observation: '缺季度混合盈利同比主序列，不作同比方向判断。',
+      counter: '待混合盈利同比恢复有效观测后再读。',
+      to,
+      metrics: [],
+    }
+  }
+
+  const nLast = lastOf(now)!
+  const nVal = nLast[1]
+  const state = nVal > 0 ? '同比为正' : nVal < 0 ? '同比为负' : '同比持平'
+
+  const fLast = lastOf(fwd)
+  return {
+    id: 'earnings',
+    state,
+    observation: joinObs([
+      `标普${q}盈利同比（混合） ${nVal.toFixed(1)}%（${nLast[0]}），已报与未报预测混合，非已实现盈利`,
+      fLast ? `预期EPS较季末变动 ${fLast[1].toFixed(1)}%（${fLast[0]}），不等于上修家数` : '',
+    ]),
+    counter: nVal > 0
+      ? '若混合同比转负或为零，则同比为正需复核。'
+      : nVal < 0
+        ? '若混合同比转正或为零，则同比为负需复核。'
+        : '若混合同比离开零，则同比持平需复核。',
+    to,
+    metrics: takeMetrics(now, fwd, thisYear),
+  }
+}
+
+/** 美股四维读数：估值 / 宏观 / 流动性 / 盈利。纯函数，不 throw。 */
+export function usReadings(data: Datasets): Reading[] {
+  try {
+    const us = asFile(data, 'us-market-data')
+    const macro = asFile(data, 'macro-us')
+    return [
+      valuationReading(us),
+      macroReading(macro),
+      liquidityReading(us),
+      earningsReading(us),
+    ]
+  } catch {
+    return [
+      emptyReading('valuation', '/invest/index-valuation', '美股估值数据解析失败。', '修复数据后再读。'),
+      emptyReading('macro', '/invest/macro-posture', '美股宏观数据解析失败。', '修复数据后再读。'),
+      emptyReading('liquidity', '/monitor?tab=us-market&view=liquidity', '美股流动性数据解析失败。', '修复数据后再读。'),
+      emptyReading('earnings', '/invest/market-radar', '美股盈利数据解析失败。', '修复数据后再读。'),
+    ]
+  }
+}

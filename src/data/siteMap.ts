@@ -72,8 +72,9 @@ export const INVEST_DESKS: InvestDesk[] = [
       },
       {
         id: 'mandate', title: '仓位规则',
-        hint: '先读现行规则，再核对宏观与市场信号。',
+        hint: '从市场读数出发，核对现行规则和组合风险。',
         links: [
+          { path: '/invest/dashboard', label: '投资决策仪表盘', short: '六维读数与本周变化', desc: '对照 SPY 标普 500、QQQ 纳指 100、沪深 300 和恒生指数，从估值、宏观、资金、盈利、市场宽度与行业轮动直达专题，查看美银临界压力信号（复刻）、组合风险与复盘。' },
           { path: '/invest/strategy', label: '综合策略', short: '查看现行仓位规则与信号', family: { label: '综合策略', short: '查看仓位规则和市场环境' }, desc: '把宏观攻守和市场雷达合在一起看，直接回答现在怎么做、处在什么位置、为什么、什么情况下要动；仓位按宏观档位定，雷达的冷热决定这个阶段具体怎么做；附九种状态的历史表现与研究记录' },
           { path: '/invest/strategy/spec', label: '策略说明书', short: '现行规则的完整说明与依据', tabOf: '/invest/strategy', desc: '综合策略的完整规则：五档仓位怎么定、上限与按收益目标的配置、每条规则的检验依据、限制与版本记录' },
           { path: '/invest/macro-posture', label: '宏观攻守', short: '宏观指标与风险状态', tabOf: '/invest/strategy', desc: '参考九位宏观投资人公开方法提炼的美股综合攻守指标：五档仓位、置信度、距离改判，拿不准的指标分级放外圈；规则公开，附 1973 年以来回测；综合策略的页签' },
@@ -85,6 +86,7 @@ export const INVEST_DESKS: InvestDesk[] = [
         hint: '只有本机计划会保存你填写的预算和检查日。',
         links: [
           { path: '/invest/my-plan?view=local', label: '本机计划', short: '预算、配置与检查日', desc: '新建或查看自己的预算、配置、检查日、复盘与备份' },
+          { path: '/invest/returns', label: '收益归因', short: '拆解投资盈亏，对比基准', desc: '从本机流水核对本金、价差、分红、汇兑与税费，比较资金加权收益率 XIRR、时间加权收益率 TWR 和基准指数。' },
           { path: '/money-freedom', label: '财富自由计算器', short: '估算生活开支所需本金', desc: '480X + K×n + M + H 估算一生所需，结合储蓄与收益率推算自由年龄，并对照 4% 法则' },
         ],
       },

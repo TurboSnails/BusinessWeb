@@ -1,0 +1,129 @@
+.ra-entry {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-sm);
+  color: var(--text-primary);
+}
+
+.ra-entry__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.ra-entry__title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.ra-entry__lead {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+  line-height: 1.65;
+}
+
+.ra-entry__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3) var(--space-4);
+}
+
+.ra-entry__field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.ra-entry__field--wide,
+.ra-entry__hint--wide {
+  grid-column: 1 / -1;
+}
+
+.ra-entry__field > input,
+.ra-entry__field > select {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: var(--tap);
+  padding: 9px 12px;
+  border: 1px solid var(--system-gray3);
+  border-radius: var(--radius-md);
+  background: var(--bg-primary);
+  color: inherit;
+  font: inherit;
+  font-weight: 450;
+}
+
+.ra-entry__field > input:disabled {
+  opacity: 0.72;
+  cursor: not-allowed;
+  background: var(--bg-secondary);
+}
+
+.ra-entry__field > input:focus-visible,
+.ra-entry__field > select:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 22%, transparent);
+  border-color: var(--accent);
+}
+
+.ra-entry__field > small,
+.ra-entry__hint {
+  margin: 0;
+  color: var(--text-tertiary);
+  font-size: 0.72rem;
+  font-weight: 450;
+  line-height: 1.55;
+}
+
+.ra-entry__error {
+  margin: 0;
+  color: var(--system-red);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.ra-entry__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.ra-entry__save,
+.ra-entry__cancel {
+  min-height: var(--tap);
+}
+
+.ra-entry__cancel {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+@media (max-width: 640px) {
+  .ra-entry {
+    padding: var(--space-4);
+  }
+
+  .ra-entry__grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+
+  .ra-entry__actions {
+    flex-direction: column;
+  }
+
+  .ra-entry__actions .tool-btn {
+    width: 100%;
+  }
+}

@@ -1,0 +1,145 @@
+.ra-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ra-flow__head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ra-flow__title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.ra-flow__lead {
+  margin: 0;
+  max-width: 42em;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.ra-flow__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ra-flow__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 14px 20px;
+  align-items: end;
+  padding: 14px 0;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.ra-flow__row:first-child {
+  border-top: none;
+  padding-top: 4px;
+}
+
+.ra-flow__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.ra-flow__meta .ra-line {
+  justify-content: flex-start;
+  gap: 8px 12px;
+}
+
+.ra-flow__meta .ra-muted {
+  margin: 0;
+}
+
+.ra-flow__field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.ra-flow__field > input {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-primary);
+  color: inherit;
+  font: inherit;
+  font-weight: 450;
+  font-size: 16px;
+}
+
+.ra-flow__field > input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.ra-flow__field > small,
+.ra-flow__empty,
+.ra-flow__soft,
+.ra-flow__fixed {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 450;
+  line-height: 1.55;
+}
+
+.ra-flow__fixed {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-size: 15px;
+  color: var(--text-primary);
+  padding-bottom: 8px;
+}
+
+.ra-flow__error {
+  margin: 0;
+  color: var(--up-ink);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.ra-flow__actions {
+  margin-top: 4px;
+}
+
+@media (max-width: 767px) {
+  .ra-flow__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .ra-flow__fixed {
+    text-align: left;
+    padding-bottom: 0;
+  }
+
+  .ra-flow__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ra-flow__actions .ra-btn {
+    width: 100%;
+  }
+}

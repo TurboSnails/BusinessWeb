@@ -1,7 +1,7 @@
 import React, { useMemo, useRef } from 'react'
 import { useDaily } from './daily'
 import TimelineView from './timeline/TimelineView'
-import { toDailyPoints } from './timeline/dailyMath'
+import { dailyTierChanges, toDailyPoints } from './timeline/dailyMath'
 import type { Backtest } from './types'
 
 export const DAILY_FALLBACK_NOTICE = '每日数据暂时无法读取，显示月度。'
@@ -15,6 +15,7 @@ export default function TimelineChart({ timeline, fetcher }: { timeline: Backtes
   const daily = useDaily(hostRef, { fetcher })
   const dailyData = daily.status === 'ready' ? daily.data : null
   const points = useMemo(() => (dailyData ? toDailyPoints(dailyData.rows) : null), [dailyData])
+  const changes = useMemo(() => dailyData ? dailyTierChanges(dailyData) : [], [dailyData])
   const usable = !!points && points.length >= 2
   const failed = daily.status === 'error' || (daily.status === 'ready' && !usable)
 
@@ -22,7 +23,7 @@ export default function TimelineChart({ timeline, fetcher }: { timeline: Backtes
     <div className="mp-timeline-host" ref={hostRef} data-daily-status={failed ? 'fallback' : daily.status}>
       {usable && dailyData ? (
         <>
-          <TimelineView key="day" mode="day" points={points} changes={dailyData.changes} />
+          <TimelineView key="day" mode="day" points={points} changes={changes} />
           {dailyData.disclosures.length ? (
             <ul className="mp-timeline__disclosures">
               {dailyData.disclosures.map(text => <li key={text}>{text}</li>)}

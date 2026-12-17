@@ -36,6 +36,7 @@ import {
   segmentsInRange,
   stepByMonths,
   tierFromCode,
+  tierLabel,
   type ChartPoint,
   type DailyChange,
   type Segment,
@@ -48,14 +49,6 @@ const BAND_AREA = 78
 const BAND_AREA_SINGLE = 46
 const BAND_HEIGHT = 24
 const OVERVIEW_HEIGHT = 96
-
-const TIER_LABEL: Record<TierId, string> = {
-  offense: '进攻',
-  'lean-offense': '偏进攻',
-  neutral: '中性',
-  'lean-defense': '偏防守',
-  defense: '防守',
-}
 
 const LEGEND_TIERS: TierId[] = ['defense', 'lean-defense', 'neutral', 'lean-offense', 'offense']
 
@@ -112,10 +105,6 @@ type OverviewDrag = {
   mode: 'move' | 'start' | 'end'
   startClientX: number
   startRange: VisibleRange
-}
-
-function tierLabel(tier: TierId | null): string {
-  return tier ? TIER_LABEL[tier] : '证据不足'
 }
 
 function changeTierLabel(code: number): string {
@@ -897,7 +886,7 @@ export default function TimelineView({
         {LEGEND_TIERS.map(id => (
           <li key={id}>
             <span className={`mp-timeline__swatch mp-timeline__swatch--${id}`} aria-hidden="true" />
-            {TIER_LABEL[id]}
+            {tierLabel(id)}
           </li>
         ))}
         {bottomBand && !singleBand ? bottomBand.legend.map(item => (

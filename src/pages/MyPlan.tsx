@@ -176,6 +176,8 @@ export default function MyPlan(): JSX.Element {
         不构成投资建议，不承诺收益。
       </p>
 
+      <p className="ip-muted ip-local-link">用自己的交易流水核对盈亏，打开<Link to="/invest/returns">我的收益归因</Link>。</p>
+
       <p className="ip-sr-only" aria-live="polite">
         {live}
       </p>

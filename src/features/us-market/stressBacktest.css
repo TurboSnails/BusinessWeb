@@ -1,0 +1,29 @@
+.us-stress-study__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .65rem;
+  padding: .8rem;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  line-height: 1.65;
+}
+.us-stress-study__body p { margin: 0; }
+.us-stress-study__tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  justify-content: space-between;
+}
+.us-stress-study__tools .seg { flex-wrap: wrap; }
+.us-stress-study .us-stress-study__candidate { background: var(--accent-soft); font-weight: 650; }
+.us-stress-study__body details summary { cursor: pointer; color: var(--accent-ink); }
+.us-stress-study__body details p { margin-top: .6rem; }
+.us-stress-study__body ul { padding-left: 1.2rem; }
+.us-stress-study table :is(td, th) { white-space: nowrap; }
+.us-stress-study table :is(td, th):not(:first-child) { text-align: right; }
+@media (max-width: 640px) {
+  .us-stress-study__body { padding: .55rem; }
+  .us-stress-study table :is(td, th) { padding: .35rem .25rem; font-size: .74rem; }
+  .us-stress-study table th { white-space: normal; }
+}

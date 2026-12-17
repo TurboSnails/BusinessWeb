@@ -36,6 +36,16 @@ function indexFrom(breadth: Breadth): Point[] {
 }
 
 describe('AdvanceDecline', () => {
+  it('从纳指专题进入时，涨跌家数先展示纳指，仍允许切回标普', () => {
+    const ndx = makeAdvDec(60, -40)
+    const spx = makeAdvDec(60, 20)
+    render(<AdvanceDecline initialUniverse="ndx" asOf={ndx.date}
+      breadth={{ spx, ndx }} indexes={{ spx: indexFrom(spx), ndx: indexFrom(ndx) }}/>)
+    expect(screen.getByRole('button', {name:'纳指 100'}).getAttribute('aria-pressed')).toBe('true')
+    fireEvent.click(screen.getByRole('button', {name:'标普 500'}))
+    expect(screen.getByRole('button', {name:'标普 500'}).getAttribute('aria-pressed')).toBe('true')
+  })
+
   it('defaults to 标普 500 and switches to 纳指 100', () => {
     const spx = makeAdvDec(60, 20)
     const ndx = makeAdvDec(60, -40)

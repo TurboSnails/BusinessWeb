@@ -1,0 +1,752 @@
+{
+  "1": {
+    "early": {
+      "half": {
+        "cagr": 5.328,
+        "maxDD": -23.684,
+        "exposure": 97.106,
+        "trades": 16,
+        "fixed": 7.024,
+        "fixedDD": -19.923,
+        "missedUp": 28.611,
+        "avoidedDown": 16.421,
+        "fees": [
+          5.448,
+          5.328,
+          5.207
+        ]
+      },
+      "dynamic": {
+        "cagr": 6.278,
+        "maxDD": -21.941,
+        "exposure": 98.553,
+        "trades": 16,
+        "fixed": 7.124,
+        "fixedDD": -20.196,
+        "missedUp": 14.306,
+        "avoidedDown": 8.21,
+        "fees": [
+          6.339,
+          6.278,
+          6.217
+        ]
+      },
+      "trend": {
+        "cagr": 6.225,
+        "maxDD": -22.973,
+        "exposure": 98.78,
+        "trades": 8,
+        "fixed": 7.139,
+        "fixedDD": -20.239,
+        "missedUp": 12.045,
+        "avoidedDown": 5.73,
+        "fees": [
+          6.286,
+          6.225,
+          6.164
+        ]
+      },
+      "both": {
+        "cagr": 6.725,
+        "maxDD": -21.582,
+        "exposure": 99.39,
+        "trades": 8,
+        "fixed": 7.181,
+        "fixedDD": -20.353,
+        "missedUp": 6.023,
+        "avoidedDown": 2.865,
+        "fees": [
+          6.756,
+          6.725,
+          6.694
+        ]
+      }
+    },
+    "late": {
+      "half": {
+        "cagr": 8.375,
+        "maxDD": -26.993,
+        "exposure": 95.52,
+        "trades": 18,
+        "fixed": 9.307,
+        "fixedDD": -32.606,
+        "missedUp": 61.759,
+        "avoidedDown": 51.499,
+        "fees": [
+          8.516,
+          8.375,
+          8.234
+        ]
+      },
+      "dynamic": {
+        "cagr": 8.762,
+        "maxDD": -26.865,
+        "exposure": 96.022,
+        "trades": 29,
+        "fixed": 9.351,
+        "fixedDD": -32.752,
+        "missedUp": 63.209,
+        "avoidedDown": 55.062,
+        "fees": [
+          8.888,
+          8.762,
+          8.636
+        ]
+      },
+      "trend": {
+        "cagr": 8.966,
+        "maxDD": -33.902,
+        "exposure": 98.076,
+        "trades": 10,
+        "fixed": 9.53,
+        "fixedDD": -33.348,
+        "missedUp": 24.11,
+        "avoidedDown": 19.333,
+        "fees": [
+          9.045,
+          8.966,
+          8.887
+        ]
+      },
+      "both": {
+        "cagr": 8.655,
+        "maxDD": -33.902,
+        "exposure": 98.722,
+        "trades": 13,
+        "fixed": 9.586,
+        "fixedDD": -33.535,
+        "missedUp": 18.327,
+        "avoidedDown": 11.631,
+        "fees": [
+          8.718,
+          8.655,
+          8.592
+        ]
+      }
+    },
+    "after2020": {
+      "half": {
+        "cagr": 6.713,
+        "maxDD": -26.993,
+        "exposure": 95.867,
+        "trades": 16,
+        "fixed": 8.828,
+        "fixedDD": -26.422,
+        "missedUp": 37.228,
+        "avoidedDown": 23.742,
+        "fees": [
+          6.858,
+          6.713,
+          6.569
+        ]
+      },
+      "dynamic": {
+        "cagr": 6.607,
+        "maxDD": -26.865,
+        "exposure": 96.825,
+        "trades": 23,
+        "fixed": 8.911,
+        "fixedDD": -26.658,
+        "missedUp": 29.292,
+        "avoidedDown": 15.266,
+        "fees": [
+          6.725,
+          6.607,
+          6.49
+        ]
+      },
+      "trend": {
+        "cagr": 9.094,
+        "maxDD": -26.796,
+        "exposure": 98.051,
+        "trades": 8,
+        "fixed": 9.016,
+        "fixedDD": -26.96,
+        "missedUp": 17.787,
+        "avoidedDown": 17.225,
+        "fees": [
+          9.168,
+          9.094,
+          9.02
+        ]
+      },
+      "both": {
+        "cagr": 9.227,
+        "maxDD": -26.769,
+        "exposure": 98.858,
+        "trades": 9,
+        "fixed": 9.085,
+        "fixedDD": -27.159,
+        "missedUp": 9.521,
+        "avoidedDown": 9.719,
+        "fees": [
+          9.274,
+          9.227,
+          9.181
+        ]
+      }
+    },
+    "all": {
+      "half": {
+        "cagr": 6.89,
+        "maxDD": -26.993,
+        "exposure": 96.318,
+        "trades": 34,
+        "fixed": 8.216,
+        "fixedDD": -32.838,
+        "missedUp": 90.37,
+        "avoidedDown": 67.92,
+        "fees": [
+          7.021,
+          6.89,
+          6.759
+        ]
+      },
+      "dynamic": {
+        "cagr": 7.564,
+        "maxDD": -26.865,
+        "exposure": 97.296,
+        "trades": 45,
+        "fixed": 8.292,
+        "fixedDD": -33.122,
+        "missedUp": 77.515,
+        "avoidedDown": 63.272,
+        "fees": [
+          7.657,
+          7.564,
+          7.471
+        ]
+      },
+      "trend": {
+        "cagr": 7.637,
+        "maxDD": -33.902,
+        "exposure": 98.43,
+        "trades": 18,
+        "fixed": 8.381,
+        "fixedDD": -33.45,
+        "missedUp": 36.155,
+        "avoidedDown": 25.062,
+        "fees": [
+          7.707,
+          7.637,
+          7.567
+        ]
+      },
+      "both": {
+        "cagr": 7.738,
+        "maxDD": -33.902,
+        "exposure": 99.058,
+        "trades": 21,
+        "fixed": 8.43,
+        "fixedDD": -33.632,
+        "missedUp": 24.35,
+        "avoidedDown": 14.496,
+        "fees": [
+          7.785,
+          7.738,
+          7.692
+        ]
+      }
+    }
+  },
+  "2": {
+    "early": {
+      "half": {
+        "cagr": 5.645,
+        "maxDD": -23.582,
+        "exposure": 97.276,
+        "trades": 14,
+        "fixed": 7.036,
+        "fixedDD": -19.955,
+        "missedUp": 26.875,
+        "avoidedDown": 16.693,
+        "fees": [
+          5.751,
+          5.645,
+          5.539
+        ]
+      },
+      "dynamic": {
+        "cagr": 6.438,
+        "maxDD": -21.889,
+        "exposure": 98.638,
+        "trades": 14,
+        "fixed": 7.13,
+        "fixedDD": -20.212,
+        "missedUp": 13.437,
+        "avoidedDown": 8.347,
+        "fees": [
+          6.491,
+          6.438,
+          6.384
+        ]
+      },
+      "trend": {
+        "cagr": 6.245,
+        "maxDD": -22.87,
+        "exposure": 98.751,
+        "trades": 8,
+        "fixed": 7.137,
+        "fixedDD": -20.233,
+        "missedUp": 12.045,
+        "avoidedDown": 5.863,
+        "fees": [
+          6.306,
+          6.245,
+          6.184
+        ]
+      },
+      "both": {
+        "cagr": 6.735,
+        "maxDD": -21.53,
+        "exposure": 99.376,
+        "trades": 8,
+        "fixed": 7.18,
+        "fixedDD": -20.351,
+        "missedUp": 6.023,
+        "avoidedDown": 2.931,
+        "fees": [
+          6.766,
+          6.735,
+          6.705
+        ]
+      }
+    },
+    "late": {
+      "half": {
+        "cagr": 8.87,
+        "maxDD": -26.664,
+        "exposure": 95.721,
+        "trades": 18,
+        "fixed": 9.324,
+        "fixedDD": -32.665,
+        "missedUp": 57.15,
+        "avoidedDown": 50.124,
+        "fees": [
+          9.012,
+          8.87,
+          8.728
+        ]
+      },
+      "dynamic": {
+        "cagr": 9.238,
+        "maxDD": -26.702,
+        "exposure": 96.152,
+        "trades": 28,
+        "fixed": 9.362,
+        "fixedDD": -32.79,
+        "missedUp": 59.975,
+        "avoidedDown": 54.904,
+        "fees": [
+          9.365,
+          9.238,
+          9.112
+        ]
+      },
+      "trend": {
+        "cagr": 9.281,
+        "maxDD": -33.902,
+        "exposure": 98.191,
+        "trades": 10,
+        "fixed": 9.54,
+        "fixedDD": -33.381,
+        "missedUp": 21.666,
+        "avoidedDown": 18.914,
+        "fees": [
+          9.36,
+          9.281,
+          9.201
+        ]
+      },
+      "both": {
+        "cagr": 8.897,
+        "maxDD": -33.902,
+        "exposure": 98.765,
+        "trades": 13,
+        "fixed": 9.589,
+        "fixedDD": -33.547,
+        "missedUp": 17.105,
+        "avoidedDown": 11.961,
+        "fees": [
+          8.96,
+          8.897,
+          8.834
+        ]
+      }
+    },
+    "after2020": {
+      "half": {
+        "cagr": 7.012,
+        "maxDD": -26.664,
+        "exposure": 96.069,
+        "trades": 16,
+        "fixed": 8.845,
+        "fixedDD": -26.471,
+        "missedUp": 34.15,
+        "avoidedDown": 22.367,
+        "fees": [
+          7.157,
+          7.012,
+          6.867
+        ]
+      },
+      "dynamic": {
+        "cagr": 6.801,
+        "maxDD": -26.702,
+        "exposure": 96.959,
+        "trades": 23,
+        "fixed": 8.922,
+        "fixedDD": -26.691,
+        "missedUp": 27.492,
+        "avoidedDown": 14.569,
+        "fees": [
+          6.919,
+          6.801,
+          6.683
+        ]
+      },
+      "trend": {
+        "cagr": 9.462,
+        "maxDD": -26.19,
+        "exposure": 98.185,
+        "trades": 8,
+        "fixed": 9.028,
+        "fixedDD": -26.993,
+        "missedUp": 15.343,
+        "avoidedDown": 16.807,
+        "fees": [
+          9.537,
+          9.462,
+          9.388
+        ]
+      },
+      "both": {
+        "cagr": 9.411,
+        "maxDD": -26.468,
+        "exposure": 98.925,
+        "trades": 9,
+        "fixed": 9.091,
+        "fixedDD": -27.175,
+        "missedUp": 8.299,
+        "avoidedDown": 9.51,
+        "fees": [
+          9.458,
+          9.411,
+          9.365
+        ]
+      }
+    },
+    "all": {
+      "half": {
+        "cagr": 7.294,
+        "maxDD": -26.664,
+        "exposure": 96.504,
+        "trades": 32,
+        "fixed": 8.23,
+        "fixedDD": -32.892,
+        "missedUp": 84.025,
+        "avoidedDown": 66.817,
+        "fees": [
+          7.417,
+          7.294,
+          7.171
+        ]
+      },
+      "dynamic": {
+        "cagr": 7.879,
+        "maxDD": -26.702,
+        "exposure": 97.403,
+        "trades": 42,
+        "fixed": 8.301,
+        "fixedDD": -33.153,
+        "missedUp": 73.413,
+        "avoidedDown": 63.25,
+        "fees": [
+          7.968,
+          7.879,
+          7.79
+        ]
+      },
+      "trend": {
+        "cagr": 7.802,
+        "maxDD": -33.902,
+        "exposure": 98.473,
+        "trades": 18,
+        "fixed": 8.385,
+        "fixedDD": -33.463,
+        "missedUp": 33.711,
+        "avoidedDown": 24.777,
+        "fees": [
+          7.871,
+          7.802,
+          7.732
+        ]
+      },
+      "both": {
+        "cagr": 7.863,
+        "maxDD": -33.902,
+        "exposure": 99.072,
+        "trades": 21,
+        "fixed": 8.431,
+        "fixedDD": -33.636,
+        "missedUp": 23.128,
+        "avoidedDown": 14.892,
+        "fees": [
+          7.909,
+          7.863,
+          7.816
+        ]
+      }
+    }
+  },
+  "5": {
+    "early": {
+      "half": {
+        "cagr": 5.419,
+        "maxDD": -23.582,
+        "exposure": 97.446,
+        "trades": 14,
+        "fixed": 7.048,
+        "fixedDD": -19.987,
+        "missedUp": 26.449,
+        "avoidedDown": 14.798,
+        "fees": [
+          5.524,
+          5.419,
+          5.313
+        ]
+      },
+      "dynamic": {
+        "cagr": 6.324,
+        "maxDD": -21.884,
+        "exposure": 98.553,
+        "trades": 16,
+        "fixed": 7.124,
+        "fixedDD": -20.196,
+        "missedUp": 14.588,
+        "avoidedDown": 8.792,
+        "fees": [
+          6.385,
+          6.324,
+          6.263
+        ]
+      },
+      "trend": {
+        "cagr": 6.245,
+        "maxDD": -22.87,
+        "exposure": 98.751,
+        "trades": 8,
+        "fixed": 7.137,
+        "fixedDD": -20.233,
+        "missedUp": 12.045,
+        "avoidedDown": 5.863,
+        "fees": [
+          6.306,
+          6.245,
+          6.184
+        ]
+      },
+      "both": {
+        "cagr": 6.636,
+        "maxDD": -22.04,
+        "exposure": 99.248,
+        "trades": 9,
+        "fixed": 7.171,
+        "fixedDD": -20.327,
+        "missedUp": 7.188,
+        "avoidedDown": 3.482,
+        "fees": [
+          6.674,
+          6.636,
+          6.598
+        ]
+      }
+    },
+    "late": {
+      "half": {
+        "cagr": 8.081,
+        "maxDD": -30.234,
+        "exposure": 95.175,
+        "trades": 20,
+        "fixed": 9.276,
+        "fixedDD": -32.505,
+        "missedUp": 65.077,
+        "avoidedDown": 53.011,
+        "fees": [
+          8.238,
+          8.081,
+          7.925
+        ]
+      },
+      "dynamic": {
+        "cagr": 9.103,
+        "maxDD": -28.502,
+        "exposure": 96.223,
+        "trades": 28,
+        "fixed": 9.368,
+        "fixedDD": -32.811,
+        "missedUp": 60.019,
+        "avoidedDown": 54.013,
+        "fees": [
+          9.221,
+          9.103,
+          8.984
+        ]
+      },
+      "trend": {
+        "cagr": 8.792,
+        "maxDD": -33.902,
+        "exposure": 97.961,
+        "trades": 10,
+        "fixed": 9.52,
+        "fixedDD": -33.315,
+        "missedUp": 25.594,
+        "avoidedDown": 19.693,
+        "fees": [
+          8.87,
+          8.792,
+          8.713
+        ]
+      },
+      "both": {
+        "cagr": 8.654,
+        "maxDD": -33.902,
+        "exposure": 98.65,
+        "trades": 13,
+        "fixed": 9.579,
+        "fixedDD": -33.514,
+        "missedUp": 19.069,
+        "avoidedDown": 12.35,
+        "fees": [
+          8.717,
+          8.654,
+          8.591
+        ]
+      }
+    },
+    "after2020": {
+      "half": {
+        "cagr": 6.105,
+        "maxDD": -30.234,
+        "exposure": 95.43,
+        "trades": 18,
+        "fixed": 8.79,
+        "fixedDD": -26.314,
+        "missedUp": 42.076,
+        "avoidedDown": 25.254,
+        "fees": [
+          6.267,
+          6.105,
+          5.943
+        ]
+      },
+      "dynamic": {
+        "cagr": 6.919,
+        "maxDD": -28.502,
+        "exposure": 96.993,
+        "trades": 22,
+        "fixed": 8.925,
+        "fixedDD": -26.7,
+        "missedUp": 27.536,
+        "avoidedDown": 15.174,
+        "fees": [
+          7.028,
+          6.919,
+          6.81
+        ]
+      },
+      "trend": {
+        "cagr": 8.889,
+        "maxDD": -28.442,
+        "exposure": 97.917,
+        "trades": 8,
+        "fixed": 9.005,
+        "fixedDD": -26.927,
+        "missedUp": 19.271,
+        "avoidedDown": 17.585,
+        "fees": [
+          8.963,
+          8.889,
+          8.815
+        ]
+      },
+      "both": {
+        "cagr": 9.125,
+        "maxDD": -27.595,
+        "exposure": 98.79,
+        "trades": 9,
+        "fixed": 9.08,
+        "fixedDD": -27.142,
+        "missedUp": 10.263,
+        "avoidedDown": 9.899,
+        "fees": [
+          9.171,
+          9.125,
+          9.079
+        ]
+      }
+    },
+    "all": {
+      "half": {
+        "cagr": 6.792,
+        "maxDD": -30.234,
+        "exposure": 96.318,
+        "trades": 34,
+        "fixed": 8.216,
+        "fixedDD": -32.838,
+        "missedUp": 91.526,
+        "avoidedDown": 67.81,
+        "fees": [
+          6.923,
+          6.792,
+          6.661
+        ]
+      },
+      "dynamic": {
+        "cagr": 7.755,
+        "maxDD": -28.502,
+        "exposure": 97.396,
+        "trades": 44,
+        "fixed": 8.3,
+        "fixedDD": -33.151,
+        "missedUp": 74.607,
+        "avoidedDown": 62.805,
+        "fees": [
+          7.844,
+          7.755,
+          7.666
+        ]
+      },
+      "trend": {
+        "cagr": 7.562,
+        "maxDD": -33.902,
+        "exposure": 98.359,
+        "trades": 18,
+        "fixed": 8.376,
+        "fixedDD": -33.43,
+        "missedUp": 37.639,
+        "avoidedDown": 25.556,
+        "fees": [
+          7.631,
+          7.562,
+          7.492
+        ]
+      },
+      "both": {
+        "cagr": 7.693,
+        "maxDD": -33.902,
+        "exposure": 98.951,
+        "trades": 22,
+        "fixed": 8.422,
+        "fixedDD": -33.601,
+        "missedUp": 26.257,
+        "avoidedDown": 15.832,
+        "fees": [
+          7.743,
+          7.693,
+          7.642
+        ]
+      }
+    }
+  }
+}

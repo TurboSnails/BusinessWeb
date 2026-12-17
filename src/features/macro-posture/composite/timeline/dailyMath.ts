@@ -17,6 +17,18 @@ export type DailyChange = DailyFile['changes'][number]
 /** 与 TierCode 顺序一致：0 进攻 … 4 防守 */
 export const TIER_BY_CODE: readonly TierId[] = ['offense', 'lean-offense', 'neutral', 'lean-defense', 'defense']
 
+const TIER_LABEL: Record<TierId, string> = {
+  offense: '进攻',
+  'lean-offense': '偏进攻',
+  neutral: '中性',
+  'lean-defense': '偏防守',
+  defense: '防守',
+}
+
+export function tierLabel(tier: TierId | null): string {
+  return tier ? TIER_LABEL[tier] : '证据不足'
+}
+
 export function tierFromCode(code: TierCode | number | null | undefined): TierId | null {
   if (code == null || code < 0) return null
   return TIER_BY_CODE[code] ?? null
@@ -37,6 +49,24 @@ export function toDailyPoints(rows: DailyFile['rows']): ChartPoint[] {
     })
   }
   return points
+}
+
+// changes 仅含最近 200 条原因。完整换档序列以每日两档为准，缺少说明时只展示变化。
+export function dailyTierChanges({rows, changes}: DailyFile): DailyChange[] {
+  const reasons = changesByDate(changes)
+  const result: DailyChange[] = []
+  for (let i = 1; i < rows.length; i++) {
+    const d = rows[i][0]
+    for (const column of [2, 3] as const) {
+      const from = rows[i - 1][column]
+      const to = rows[i][column]
+      if (from === to) continue
+      const layer = column === 2 ? 'regime' : 'final'
+      const match = reasons.get(d)?.find(c=>c.layer === layer && c.from === from && c.to === to)
+      result.push({d, layer, from, to, reason: match?.reason ?? ''})
+    }
+  }
+  return result
 }
 
 export function changesByDate(changes: DailyChange[]): Map<string, DailyChange[]> {

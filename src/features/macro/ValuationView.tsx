@@ -106,8 +106,8 @@ function Row({ id, ix, open, onToggle }: { id: string; ix: IndexData; open: bool
 const apiBase = (import.meta.env.VITE_API_BASE || '').replace(/\/$/, '')
 const timeText = (iso: string) => new Date(iso).toLocaleString('zh-CN', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
 
-export function ValuationView({ data: initial, onData }: { data: IndexSnapshot; onData?: (d: IndexSnapshot) => void }): JSX.Element {
-  const [open, setOpen] = useState<string | null>(null)
+export function ValuationView({ data: initial, onData, initialIndex }: { initialIndex?: string | null; data: IndexSnapshot; onData?: (d: IndexSnapshot) => void }): JSX.Element {
+  const [open, setOpen] = useState<string | null>(() => initialIndex && Object.hasOwn(initial.indexes, initialIndex) ? initialIndex : null)
   const [data, setData] = useState(initial)
   const [busy, setBusy] = useState(false)
   const [notice, setNotice] = useState('')
