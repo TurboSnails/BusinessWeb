@@ -1,0 +1,74 @@
+import type { Company, CompanyScenario, Market } from '../companies'
+import type { ScenarioCurrency } from '../scenarioPrice'
+
+type Case = { driver: number; multiple: number; assumption: string; trigger: string }
+type Narrative = Required<Pick<Company, 'profile' | 'segments' | 'pros' | 'cons' | 'industry' | 'headline' |
+  'certainty' | 'duration' | 'metrics' | 'thesis' | 'growth' | 'moat' | 'aiNote' | 'risk' | 'next' | 'bullBear' | 'pitfalls' | 'calendar'>>
+
+export interface Study extends Narrative {
+  key: string
+  evidenceReview?: Company['evidenceReview']
+  period: string
+  rating: '观察' | '回避' | '等待证据'
+  discipline: Required<Omit<NonNullable<Company['discipline']>, 'zone'>>
+  sources: { title: string; url: `https://${string}`; asOf: string; locator: string }[]
+  model: {
+    method: 'PE' | 'PS'
+    currency: ScenarioCurrency
+    unit: string
+    bridge: string
+    rationale: string
+    cases: [Case, Case, Case]
+  }
+}
+
+export const reportPath = 'research/coverage-2026-12-17/index.html'
+export const horizon = '2027-12-31'
+const names = ['悲观', '基准', '乐观']
+
+// 先用报表币计算每股价值，只在这里转换一次。汇率是研究假设，不能用来换算供应商已折算的倍数。
+export function priceStudy({ key, model }: Study) {
+  const currency = key.startsWith('hk:') ? 'HKD' : key.startsWith('cn:') ? 'CNY' : 'USD'
+  const fx = currency === model.currency ? 1 : currency === 'HKD' && model.currency === 'CNY' ? 1.10 : null
+  if (!fx) throw new Error(`缺少汇率假设 ${key} ${model.currency}/${currency}`)
+  const unit = model.method === 'PE' ? '每股盈利' : '每股收入'
+  const fxNote = fx === 1 ? `报表和报价均用 ${currency}。` : '按研究假设 1 元人民币折合 1.10 港元。汇率变动 5%，其余条件不变时情景价同比例变动。'
+  const values = model.cases.map(c => Math.round(c.driver * c.multiple * fx * 100) / 100)
+  if (values.length !== 3 || values.some((v, i) => !Number.isFinite(v) || v <= 0 || (i > 0 && v <= values[i - 1]))) {
+    throw new Error(`情景价或顺序有误 ${key}`)
+  }
+  return { currency, values, fx, fxNote, unit } as const
+}
+
+export function applyCoverage(company: Company, study?: Study): Company {
+  // 只接管该证券的名单占位行。后续写入的实质研究优先，不覆盖别的市场或人工模型。
+  if (!study || study.key !== `${company.market}:${company.code}` || company.thesis.length !== 1 ||
+      company.thesis[0] !== '程序化初筛占位，尚未形成投资论点' || company.scenarios?.length) return company
+  const { key, period, sources, model, discipline, metrics, pitfalls, ...body } = study
+  const { currency, values, fxNote, unit } = priceStudy(study)
+  const scenarios: CompanyScenario[] = model.cases.map((c, i) => ({
+    name: names[i], assumption: c.assumption, trigger: c.trigger,
+    multiple: `${unit} ${c.driver} ${model.currency} × ${c.multiple} 倍 ${model.method}`,
+    price: { status: 'ok', value: values[i], currency, note: '估值初稿' }, change: '等待同币种报价',
+  }))
+  const threshold = ((values[1] + 2 * values[0]) / 3).toFixed(2)
+  const source = sources[0]
+  return {
+    ...company, ...body, auto: false, scenarios,
+    asOf: `2026-12-17 首次深度研究，材料截至 2026-12-16。${period}`,
+    researchReport: `${reportPath}#${key.replace(':', '-')}`,
+    thesisSource: { title: source.title, url: source.url },
+    metrics: [...metrics, ['预测依据', model.bridge], ['股本及货币', model.unit + '。' + fxNote],
+      ['估值方法', model.rationale], ...company.metrics.filter(([k]) => /^(成分|板块)来源$/.test(k))],
+    discipline: { ...discipline, zone: `按（基准价 + 2 × 悲观价）÷ 3，未折现的 2∶1 研究门槛约为 ${currency} ${threshold}。仅在悲观价与基准价之间比较，另须验证经营条件。低于悲观价时应重做压力测试。` },
+    pitfalls: [...pitfalls, '情景价对应 2027 年底，未计股息、税费和交易成本。倍数和盈利预测属于研究假设，未分配情景概率。悲观情景仍可能高估实际回收价值。'],
+    ratioNote: '等待同币种行情，再用悲观价和基准价计算价差比。',
+  }
+}
+
+export async function loadStudies(market: Market): Promise<Map<string, Study>> {
+  const rows: Study[] = market === 'hk' ? (await import('./hk.ts')).default
+    : market === 'us' ? (await import('./us.ts')).default
+    : market === 'cn' ? (await import('./cn.ts')).default : []
+  return new Map(rows.map(s => [s.key, s]))
+}

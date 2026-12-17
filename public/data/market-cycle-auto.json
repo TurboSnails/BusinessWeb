@@ -44,7 +44,7 @@
   {
    "id": "www.hsi.com.hk",
    "url": "https://www.hsi.com.hk",
-   "fetchedAt": "2026-12-17T00:57:29.248Z"
+   "fetchedAt": "2026-12-17T02:17:55.632Z"
   },
   {
    "id": "www.szse.cn",
@@ -53,7 +53,7 @@
   }
  ],
  "asOf": "2026-12-17",
- "generatedAt": "2026-12-17T00:57:29.248Z",
+ "generatedAt": "2026-12-17T02:17:55.632Z",
  "frequency": "daily",
  "expectedLagDays": 7,
  "calendar": "days",
@@ -9346,6 +9346,20 @@
    "fetchedAt": "2026-12-07T01:14:12.017Z"
   },
   {
+   "metricId": "pe_history_5y_percentile",
+   "market": "hsi",
+   "value": 60.1,
+   "observationDate": "2026-12-16",
+   "source": "https://www.hsi.com.hk/en-hk/index-resources/index-reports/",
+   "unit": "%",
+   "kind": "observed",
+   "frequency": "daily",
+   "description": "亿牛 t/60 取数失败，已降级为研究存档 docs/research/three-market-sizing-2026-12-01/inputs.json.gz（同源 t/all，manifest 校验 sha256，抓取 2026-11-30T19:19:15Z，全历史 1973-05-31~2026-10-30 共 9410 行；近5年窗口按实际日期截取，样本数可能与 t/60 不同）。亿牛序列止于 2026-10-30，其后接恒生官方每日指数报表PE（https://www.hsi.com.hk/en-hk/index-resources/index-reports/，存档 data-raw/jixing-global/hk-daily.json；两源重叠 20 个交易日最大差 0.02 倍，每次运行复核，超过 0.1 倍即停止拼接）。恒指日频PE近5年中位秩分位；2021-12-16~2026-12-16共1138个日点，当前PE 12.34倍，分位60.1%。亿牛未公开PE加权与盈利口径，但与恒生官方月末PE多期吻合（2025-10-31 13.17、2026-09-30 13.79）、与官方重叠日数值接近；仍只作参考，不单独计估值票（计票用官方月末PE分位）。",
+   "availableAt": null,
+   "firstSeenAt": "2026-12-17T02:17:55.632Z",
+   "fetchedAt": "2026-12-17T02:17:55.632Z"
+  },
+  {
    "metricId": "pe_official_5y_percentile",
    "market": "hsi",
    "value": 84.166667,
@@ -10780,10 +10794,9 @@
   "cn-funding: 无有效事实，保留旧值及原日期(最新观测2026-12-14)",
   "cn-turnover: 53周246个真实交易日，两所均具备0日，缺246日（2025-12-08,2025-12-09,2025-12-10,2025-12-11,2025-12-12）；本轮请求7/500，szse连续5次网络失败已熔断（深交所拒绝境外数据中心IP，需在境内/住宅网络运行）；szse 2025-12-08: fetch failed(ETIMEDOUT)；szse 2025-12-09: fetch failed(ETIMEDOUT)；szse 2025-12-10: fetch failed(ETIMEDOUT)",
   "cn-turnover: 无有效事实，保留旧值及原日期(最新观测2026-12-11)",
-  "hsi-pe-history: fetch failed(UND_ERR_CONNECT_TIMEOUT: Connect Timeout Error (attempted address: eniu.com:443, timeout: 10000ms))",
-  "hsi-pe-history: 无有效事实，保留旧值及原日期(最新观测2026-12-04)",
   "sse-etf: fetch failed(ETIMEDOUT)，保留旧值及原日期(最新观测2026-12-16)",
-  "szse-etf: fetch failed(ETIMEDOUT)，保留旧值及原日期(最新观测2026-12-15)"
+  "szse-etf: fetch failed(ETIMEDOUT)，保留旧值及原日期(最新观测2026-12-15)",
+  "hsi-pe-history: 亿牛 t/60 取数失败（The operation was aborted due to timeout），改用已校验本地存档 docs/research/three-market-sizing-2026-12-01/inputs.json.gz（sha256 与 manifest 一致，抓取 2026-11-30T19:19:15Z，全历史 1973-05-31~2026-10-30 共 9410 行；近5年窗口按实际日期截取，样本数可能与 t/60 不同）"
  ],
  "erpWindow": {
   "windowStart": "2021-12-17",

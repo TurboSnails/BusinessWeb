@@ -52,6 +52,90 @@ export function shouldOverwrite(prev, next) {
 /** 本次运行的退出码：0 = 这一天的快照完整；3 = 已保存但不完整（工作流在提交后据此失败，数据巡检告警） */
 export const snapshotExitCode = (finalSnap) => (isComplete(finalSnap) ? 0 : 3)
 
+// ---------------------------------------------------------------- 同日不完整快照：只补 missing（PATCH_SHADOW_ASOF）
+const ADJUST_OK = new Set(['qfq', 'tr'])
+
+/**
+ * 修补前闸门：必须同日、不完整、冻结名单版本/代码对齐、原记录日期与复权字段合法、择时重算与快照一致。
+ * 通过才允许把 filled 并进副本；完整快照直接拒绝。
+ */
+export function assertShadowPatchable(prev, { asOf, universe, timing, events = {} } = {}) {
+  if (!prev) throw new Error('无基线快照，不能修补')
+  if (isComplete(prev)) throw new Error(`${prev.asOf ?? asOf} 已完整，拒绝修补`)
+  if (!asOf || prev.asOf !== asOf) throw new Error(`基准日不一致：快照 ${prev.asOf} vs 本次 ${asOf}`)
+  if (!universe?.version || prev.universeVersion !== universe.version) {
+    throw new Error(`冻结名单版本不一致：快照 ${prev.universeVersion} vs 当前 ${universe?.version}`)
+  }
+  const codes = new Set((universe.items ?? []).map((u) => u.code))
+  const missingCodes = (prev.missing ?? []).map((m) => m.code)
+  if (!missingCodes.length) throw new Error('missing 为空却判定不完整，拒绝修补')
+  const missSet = new Set(missingCodes)
+  if (missSet.size !== missingCodes.length) throw new Error('missing 代码重复')
+  for (const c of missSet) {
+    if (!codes.has(c)) throw new Error(`missing ${c} 不在冻结名单`)
+  }
+  const seen = new Set()
+  for (const it of prev.items ?? []) {
+    if (!it?.code || !codes.has(it.code)) throw new Error(`原记录 ${it?.code} 不在冻结名单`)
+    if (missSet.has(it.code)) throw new Error(`原记录与 missing 重叠 ${it.code}`)
+    if (seen.has(it.code)) throw new Error(`原记录重复 ${it.code}`)
+    seen.add(it.code)
+    if (it.date !== asOf) throw new Error(`原记录 ${it.code} 日期 ${it.date} ≠ ${asOf}`)
+    if (!ADJUST_OK.has(it.adjust)) throw new Error(`原记录 ${it.code} 复权规则异常：${it.adjust}`)
+    const mustTr = events.dividends?.[it.code]?.length || events.splits?.[it.code]?.length
+    if (mustTr && it.adjust !== 'tr') throw new Error(`原记录 ${it.code} 在分红送配表中但 adjust≠tr`)
+  }
+  if (seen.size + missSet.size !== codes.size) {
+    throw new Error(`条目 ${seen.size} + missing ${missSet.size} ≠ 冻结名单 ${codes.size}`)
+  }
+  if (timing?.hs300Bull !== prev.timing?.hs300Bull || timing?.cybBull !== prev.timing?.cybBull) {
+    throw new Error(`择时重算与快照不一致：本次 hs=${timing?.hs300Bull}/cyb=${timing?.cybBull}，快照 hs=${prev.timing?.hs300Bull}/cyb=${prev.timing?.cybBull}`)
+  }
+  return { missingCodes: [...missSet] }
+}
+
+/** 把新取到的 missing 条目并进原快照：保留成功条目与基准来源，按冻结名单排序，重算 summary / sources 计数 */
+export function mergeShadowPatch(prev, filled, stillMissing, universe) {
+  const byCode = new Map((prev.items ?? []).map((it) => [it.code, it]))
+  const pending = new Set(prev.missing.map(m => m.code))
+  for (const it of [...filled, ...stillMissing]) {
+    if (!pending.delete(it.code) || byCode.has(it.code)) throw new Error(`非缺失或重复代码 ${it.code}`)
+  }
+  if (pending.size) throw new Error('补抓结果未覆盖全部缺失代码')
+  for (const it of filled) {
+    if (it.date !== prev.asOf || !Number.isFinite(it.close) || it.close <= 0 ||
+        !ADJUST_OK.has(it.adjust) || !['em', 'tencent'].includes(it.src) ||
+        typeof it.hs?.holding !== 'boolean' || typeof it.cyb?.holding !== 'boolean') {
+      throw new Error(`补抓记录异常 ${it.code}`)
+    }
+    byCode.set(it.code, it)
+  }
+  const items = (universe.items ?? []).map((u) => byCode.get(u.code)).filter(Boolean)
+  const missing = (stillMissing ?? []).map((m) => ({ code: m.code, error: m.error }))
+  return {
+    ...prev,
+    generatedAt: new Date().toISOString(),
+    summary: {
+      n: items.length,
+      hsHolding: items.filter((x) => x.hs?.holding).length,
+      cybHolding: items.filter((x) => x.cyb?.holding).length,
+      missing: missing.length,
+    },
+    sources: {
+      benchmarks: prev.sources?.benchmarks ?? {},
+      tencent: items.filter((x) => x.src === 'tencent').length,
+      em: items.filter((x) => x.src === 'em').length,
+      adjust: {
+        benchmarks: prev.sources?.adjust?.benchmarks ?? {},
+        tr: items.filter((x) => x.adjust === 'tr').length,
+        qfq: items.filter((x) => x.adjust === 'qfq').length,
+      },
+    },
+    items,
+    missing,
+  }
+}
+
 // ---------------------------------------------------------------- 腾讯分段与连续性（L-095：每段最多只回最近 640 根）
 // 旧写法每 3 年一段（约 730 根），每段开头 1–5 个月被截掉：2013、2016、2019、2022 年 1–5 月整段缺失。
 export const TENCENT_MAX_ROWS = 640

@@ -1,16 +1,16 @@
 {
  "asOf": "2026-12-16",
- "generatedAt": "2026-12-16T21:29:16.915Z",
+ "generatedAt": "2026-12-17T02:21:04.753Z",
  "universeVersion": "2026-11-15",
  "timing": {
   "hs300Bull": false,
   "cybBull": false
  },
  "summary": {
-  "n": 69,
-  "hsHolding": 45,
-  "cybHolding": 43,
-  "missing": 7
+  "n": 76,
+  "hsHolding": 51,
+  "cybHolding": 46,
+  "missing": 0
  },
  "sources": {
   "benchmarks": {
@@ -18,7 +18,7 @@
    "510300": "tencent",
    "510880": "tencent"
   },
-  "tencent": 13,
+  "tencent": 20,
   "em": 56,
   "adjust": {
    "benchmarks": {
@@ -26,8 +26,8 @@
     "510300": "tr",
     "510880": "tr"
    },
-   "tr": 27,
-   "qfq": 42
+   "tr": 30,
+   "qfq": 46
   }
  },
  "items": [
@@ -1686,37 +1686,176 @@
      "side": "buy"
     }
    }
-  }
- ],
- "missing": [
+  },
   {
    "code": "560080",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
+   "name": "中药ETF汇添富",
+   "close": 0.976,
+   "date": "2026-12-16",
+   "src": "tencent",
+   "adjust": "qfq",
+   "hs": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-09-28",
+     "side": "sell"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-09-28",
+     "side": "sell"
+    }
+   }
   },
   {
    "code": "560860",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
+   "name": "工业有色ETF万家",
+   "close": 1.173,
+   "date": "2026-12-16",
+   "src": "tencent",
+   "adjust": "qfq",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   }
   },
   {
    "code": "562500",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
+   "name": "机器人ETF华夏",
+   "close": 0.902,
+   "date": "2026-12-16",
+   "src": "tencent",
+   "adjust": "qfq",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   }
   },
   {
    "code": "588000",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
+   "name": "科创50ETF华夏",
+   "close": 1.419,
+   "date": "2026-12-16",
+   "src": "tencent",
+   "adjust": "tr",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-05",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-07-07",
+     "side": "sell"
+    }
+   }
   },
   {
    "code": "588170",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
+   "name": "科创半导体ETF华夏",
+   "close": 0.815,
+   "date": "2026-12-16",
+   "src": "tencent",
+   "adjust": "tr",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-05",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-07-07",
+     "side": "sell"
+    }
+   }
   },
   {
    "code": "588200",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
+   "name": "科创芯片ETF嘉实",
+   "close": 0.913,
+   "date": "2026-12-16",
+   "src": "tencent",
+   "adjust": "tr",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-05",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-07-07",
+     "side": "sell"
+    }
+   }
   },
   {
    "code": "588800",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
+   "name": "科创100ETF华夏",
+   "close": 1.333,
+   "date": "2026-12-16",
+   "src": "tencent",
+   "adjust": "qfq",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-27",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-27",
+     "side": "buy"
+    }
+   }
   }
  ],
+ "missing": [],
  "note": "影子运行存档：用于事后检验规则，不是买卖指令。"
 }

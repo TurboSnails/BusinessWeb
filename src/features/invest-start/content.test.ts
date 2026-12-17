@@ -2,8 +2,8 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import {
-  ALL_STEP_IDS, COMBINED_STEPS, FOUNDATION_STEPS, QUESTIONS, REASONS, REF, RESEARCH_STEPS, ROUTE_STEPS, SIMPLE_STEPS,
-  chapterHref, type ChapterRef,
+  ALL_STEP_IDS, COMBINED_STEPS, FOUNDATION_STEPS, GLOSSARY, QUESTIONS, REASONS, REF, RESEARCH_STEPS,
+  ROUTE_STEPS, SIMPLE_STEPS, TERMS, chapterHref, type ChapterRef,
 } from './content'
 
 const ROOT = resolve(__dirname, '../../..')
@@ -77,6 +77,50 @@ describe('路线清单', () => {
   it('不链接到还不存在的「我的计划」页面', () => {
     const src = readFileSync(resolve(__dirname, 'content.ts'), 'utf8')
     expect(src).not.toContain('/invest/my-plan')
+  })
+})
+
+describe('术语表', () => {
+  const byTerm = (name: string) => GLOSSARY.find(g => g.term === name)?.text ?? ''
+
+  it('术语名唯一，且 TERMS 的每一项都收入 GLOSSARY', () => {
+    const names = GLOSSARY.map(g => g.term)
+    expect(new Set(names).size).toBe(names.length)
+    for (const t of Object.values(TERMS)) {
+      expect(names, t.term).toContain(t.term)
+      expect(GLOSSARY.find(g => g.term === t.term)!.text).toBe(t.text)
+    }
+  })
+
+  it('页面出现的核心词在术语表有条目；释义不做投资建议', () => {
+    const pageWords = ['应急金', '备用金', '参考总额', '底仓', '主动额度', '三问', '再平衡', '候选池', '能力圈', '护城河']
+    for (const word of pageWords) {
+      expect(GLOSSARY.some(g => g.term.includes(word)), `GLOSSARY 缺「${word}」`).toBe(true)
+    }
+    const bad = /推荐买入|值得买|赶紧|必买|代码\s*[A-Z0-9]{4,6}|净值昨日|今日涨跌/
+    for (const g of GLOSSARY) {
+      expect(g.text, g.term).not.toMatch(bad)
+      expect(g.text.length, g.term).toBeGreaterThan(12)
+      expect(g.text.length, g.term).toBeLessThan(280)
+    }
+  })
+
+  it('7.4 分母约束：应急储备计入参考总额备用金，禁止当成两笔重复扣除', () => {
+    const emergency = byTerm('应急金')
+    const reserve = byTerm('备用金')
+    const total = byTerm('参考总额')
+    // 禁止旧错法：两笔独立账 / 先留应急再另开参考总额
+    expect(emergency).not.toMatch(/不是同一笔账|先单独留够/)
+    expect(reserve).not.toMatch(/不能代替先单独留出的应急金/)
+    // 可维护约束：同一笔、计入分母、近期才排除、勿重复扣除
+    expect(emergency).toMatch(/备用金/)
+    expect(emergency).toMatch(/计入|同一/)
+    expect(reserve).toMatch(/应急金|收入中断储备/)
+    expect(reserve).toMatch(/同一/)
+    expect(total).toMatch(/近期/)
+    expect(total).toMatch(/排除/)
+    expect(total).toMatch(/应急储备|备用金/)
+    expect(total).toMatch(/重复扣除|再扣/)
   })
 })
 

@@ -330,6 +330,23 @@ curl -s -H "Authorization: Bearer $CRON_SECRET" "https://business-web-black.verc
 **关闭**：删掉 `vercel.json` 里 `?weekly=1` 那条 cron 并部署。单测：`npx vitest run src/features/weekly src/components/WeeklyChanges.test.tsx`。
 
 
+## 同日补齐 ETF 择时记录
+
+当最新快照仍有 `missing`，且三只基准共同交易日仍是该日，可在临时目录补抓缺失代码。日期使用待修复快照的交易日。
+
+```sh
+day=2026-12-16
+work=$(mktemp -d)
+cp "data-raw/etf-timing-shadow/$day.json" "$work/"
+SHADOW_DIR="$work" PATCH_SHADOW_ASOF="$day" node scripts/research/etf-strategy-oos/shadow.mjs
+```
+
+脚本核对冻结名单、复权标记和择时状态，拒绝修改完整快照。只在临时副本中合并成功补取的记录。确认原有记录不变、补抓收盘价与独立来源一致后，才可用复核过的结果替换同日不完整快照，并运行 `node scripts/research/etf-strategy-oos/publish.mjs` 更新站内汇总。平行实验保持原样。
+
+## 恒指市盈率历史降级
+
+实时五年序列请求失败时，采集器会核对研究存档的校验和，再用恒指官方日报续接。至少需有 10 个重叠观测日，市盈率最大差异不能超过 0.1 倍，且必须存在更新的日报。若验证失败，保留失败状态。降级时说明中会标记存档日期和样本口径差别。
+
 ## ETF 择时观察邮件（2026-11-17 新增）
 
 **做什么**：每个工作日收盘后记录「沪深300择时＋只认金叉」在冻结名单（76 只）上的状态；次日开盘前，如果出现新的买入/卖出信号或择时状态翻转，发一封观察邮件给本人。规则仍在验证（[TODO](TODO-投资工具优化.md) ①②），邮件写明不是买卖指令，也不推送盘中预估。

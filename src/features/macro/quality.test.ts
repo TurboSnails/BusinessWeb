@@ -21,6 +21,18 @@ describe('数据体检', () => {
     expect(checkSeries('corePce', series('2026-08-01', 3), { maxAge: 95, range: [-3, 15] }, today).quality).toBe('ok')
   })
 
+  it('个人储蓄率与 corePce 同批 BEA 发布：下一期前 10 月读数不算过期，错过一期或异常仍报', () => {
+    const rule = { maxAge: 95, range: [-5, 40] as [number, number] }
+    const dec17 = new Date('2026-12-17')
+    // 10 月数据 11-25 发布，11 月数据 12-23 才发布；12-17 停在 10-01（77 天）属正常
+    expect(checkSeries('saving', series('2026-10-01', 4.1), rule, dec17).quality).toBe('ok')
+    // 仍停在 9 月读数（107 天）或超过 95 天阈值 → 过期
+    expect(checkSeries('saving', series('2026-09-01', 4.1), rule, dec17).quality).toBe('stale')
+    expect(checkSeries('saving', series('2026-10-01', 4.1), rule, new Date('2027-01-06')).quality).toBe('stale')
+    // 异常值仍报，不因放宽龄限放过
+    expect(checkSeries('saving', series('2026-10-01', 99), rule, dec17).quality).toBe('invalid')
+  })
+
   it('中国 PMI 按统计局月末发布节奏判断：下一期发布前不算过期，错过一期才过期', () => {
     const at = (date: string, d: string) => checkQuality(us, { ...cn, series: { ...cn.series, pmi: { ...cn.series.pmi, latest: { date, value: 49.3 } }, nmpmi: { ...cn.series.nmpmi, latest: { date, value: 49.7 } } } }, new Date(d)).cn
     // 10 月读数（标 10-01，10-31 发布）：11 月读数 11-30 才发布，期间（含 11-28 的 58 天、12-02 的 62 天）都正常

@@ -48,6 +48,7 @@ export interface Company {
   headline: string // 一句话结论
   metrics: [string, string][] // 关键指标
   thesis: string[] // 核心逻辑
+  thesisSource?: { title: string; url: `https://${string}` } // 经营假设所依据的公司披露，与行情和估值时点独立
   risk: string[] // 风险 / 证伪
   next: string[] // 后续验证 / 操作参考
   asOf: string // 数据时点与口径
@@ -72,6 +73,14 @@ export interface Company {
   auto?: boolean // 程序化研究页：数值部分由脚本按统一规则计算，定性部分为简述
   reviewed?: boolean // 程序化页经人工用最新公告复核过（见指标表「人工复核」行）
   researchReport?: string // 当前复核报告，相对站点根路径
+  evidenceReview?: {
+    question: string
+    finding: string
+    reconciliation: string
+    stress: string
+    up: string
+    down: string
+  }
 }
 
 

@@ -1,7 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import {
-  ENIU_HSI_PE_STOPPED_ON, collectHsiPeHistory, hsiPe5yPercentile, isEniuHsiPeStopped, parseHsiPeHistory,
+  HSI_OFFICIAL_DAILY_SOURCE, ENIU_HSI_PE_STOPPED_ON, collectHsiPeHistory, eniuArchiveRowsToBody,
+  hsiPe5yPercentile, isEniuHsiPeStopped, loadVerifiedEniuArchive, parseHsiPeHistory,
   parseOfficialDaily, spliceOfficialDaily,
 } from './market-cycle-hk-pe-history.mjs'
 
@@ -101,9 +103,100 @@ test('官方日报解析：过滤无效、未来、重复行并按日期排序',
 })
 
 test('仓库里的恒生官方日报存档与亿牛冻结窗口能接上（真实数据：重叠 ≥ 10 天、差 ≤ 0.1）', async () => {
-  const { readFileSync } = await import('node:fs')
   const { HSI_OFFICIAL_DAILY_FILE } = await import('./market-cycle-hk-pe-history.mjs')
   const official = parseOfficialDaily(JSON.parse(readFileSync(HSI_OFFICIAL_DAILY_FILE, 'utf8')), '2099-12-31')
   assert.ok(official.some(r => r.date > ENIU_HSI_PE_STOPPED_ON), '官方日报应有停更日之后的数据')
   assert.ok(official.filter(r => r.date <= ENIU_HSI_PE_STOPPED_ON).length >= 10, '官方日报与亿牛窗口至少重叠 10 天')
+})
+
+test('loadVerifiedEniuArchive：sha256 与 manifest 首末日/行数一致', async () => {
+  const loaded = await loadVerifiedEniuArchive()
+  assert.equal(loaded.meta.last, ENIU_HSI_PE_STOPPED_ON)
+  assert.equal(loaded.body.date.at(-1), ENIU_HSI_PE_STOPPED_ON)
+  assert.equal(loaded.body.date.length, loaded.meta.rows)
+  assert.match(loaded.meta.sha256, /^[0-9a-f]{64}$/)
+  const parsed = parseHsiPeHistory(loaded.body, '2099-12-31')
+  assert.equal(parsed.at(-1).date, ENIU_HSI_PE_STOPPED_ON)
+})
+
+test('eniuArchiveRowsToBody 跳过空 PE 并拒绝空表', () => {
+  assert.deepEqual(eniuArchiveRowsToBody([['2026-10-29', 12.5, 1], ['2026-10-30', null, 2], ['2026-10-31', 13, 3]]), {
+    date: ['2026-10-29', '2026-10-31'], pe: [12.5, 13],
+  })
+  assert.throws(() => eniuArchiveRowsToBody([]), /无效/)
+})
+
+test('断网：真实本地存档 + 官方日报可拼到存档最新交易日；描述含降级与样本差异', async () => {
+  const { HSI_OFFICIAL_DAILY_FILE } = await import('./market-cycle-hk-pe-history.mjs')
+  const officialBody = JSON.parse(readFileSync(HSI_OFFICIAL_DAILY_FILE, 'utf8'))
+  const official = parseOfficialDaily(officialBody, '2099-12-31')
+  const expectedLast = official.at(-1).date
+  assert.ok(expectedLast > ENIU_HSI_PE_STOPPED_ON, '官方日报应新于亿牛停更日')
+  const issues = []
+  const out = await collectHsiPeHistory({
+    now: `${expectedLast}T12:00:00.000Z`,
+    issue: s => issues.push(s),
+    get: async () => { throw new Error('fetch failed(UND_ERR_CONNECT_TIMEOUT: Connect Timeout Error)') },
+    // undefined → 读仓库官方日报；存档走默认 loadVerifiedEniuArchive
+  })
+  assert.equal(out.length, 1)
+  assert.equal(out[0].observationDate, expectedLast)
+  assert.match(out[0].description, /降级为研究存档|改用已校验本地存档/)
+  assert.equal(out[0].source, HSI_OFFICIAL_DAILY_SOURCE)
+  assert.match(out[0].description, /样本数可能与 t\/60 不同/)
+  assert.match(out[0].description, /其后接恒生官方每日指数报表PE/)
+  assert.match(issues.join('\n'), /t\/60 取数失败/)
+  const rows = spliceOfficialDaily(
+    parseHsiPeHistory((await loadVerifiedEniuArchive()).body, expectedLast),
+    official,
+  ).rows
+  assert.equal(out[0].value, Number(hsiPe5yPercentile(rows).value.toFixed(1)))
+})
+
+test('取数失败后本地存档降级：拼不上或无官方日报时失败关闭，不发冻结读数', async () => {
+  const archiveBody = { date: stoppedDates, pe: stoppedDates.map(peOf) }
+  const readEniuArchive = async () => ({
+    body: archiveBody,
+    meta: {
+      url: 'https://eniu.com/chart/peindex/hkhsi/t/all',
+      fetchedAt: '2026-11-30T19:19:15Z',
+      rows: stoppedDates.length,
+      first: stoppedDates[0],
+      last: ENIU_HSI_PE_STOPPED_ON,
+      sha256: 'a'.repeat(64),
+      path: 'docs/research/three-market-sizing-2026-12-01/inputs.json.gz',
+    },
+  })
+  const fetchFail = async () => { throw new Error('fetch failed(UND_ERR_CONNECT_TIMEOUT)') }
+
+  const noOfficial = []
+  const outNoOfficial = await collectHsiPeHistory({
+    now: '2026-12-17T10:00:00.000Z', issue: s => noOfficial.push(s), get: fetchFail,
+    readEniuArchive, readOfficialDaily: null,
+  })
+  assert.deepEqual(outNoOfficial, [])
+  assert.match(noOfficial.join('\n'), /拒绝发布过旧冻结读数/)
+
+  const badOverlap = []
+  const outBad = await collectHsiPeHistory({
+    now: '2026-12-17T10:00:00.000Z', issue: s => badOverlap.push(s), get: fetchFail,
+    readEniuArchive,
+    readOfficialDaily: async () => officialArchive(officialDates, () => 30),
+  })
+  assert.deepEqual(outBad, [])
+  assert.match(badOverlap.join('\n'), /拒绝发布过旧冻结读数/)
+  assert.doesNotMatch(badOverlap.join('\n'), /沿用亿牛冻结窗口/)
+})
+
+test('本地存档校验失败时与取数失败一并失败关闭', async () => {
+  const issues = []
+  const out = await collectHsiPeHistory({
+    now: '2026-12-17T10:00:00.000Z',
+    issue: s => issues.push(s),
+    get: async () => { throw new Error('fetch failed(ETIMEDOUT)') },
+    readEniuArchive: async () => { throw new Error('亿牛本地存档 sha256 不符') },
+  })
+  assert.deepEqual(out, [])
+  assert.match(issues.at(-1), /本地存档不可用/)
+  assert.match(issues.at(-1), /sha256 不符/)
 })

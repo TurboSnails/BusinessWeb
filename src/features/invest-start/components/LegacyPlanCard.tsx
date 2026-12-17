@@ -54,8 +54,8 @@ export function LegacyPlanCard({ legacy, onConfirm, onRevoke }: {
             />
           </ul>
           <p className="is-muted">
-            旧页的「配置底仓 / 主动 / 备用金」沿用书 <Link to={chapterHref(REF.s9_1)}>9.1</Link> 案例，是参考总额内的投资预算分法，
-            不是书 <Link to={chapterHref(REF.s7_1)}>7.1</Link> 先单独留出的「近期用款 / 应急金 / 长期钱」。旧页的备用金在参考总额之内，不能代替应急金。
+            按书 <Link to={chapterHref(REF.s7_4)}>7.4</Link> 和 <Link to={chapterHref(REF.s9_1)}>9.1</Link> 的口径，近期用款先留出，应急金计入参考总额里的备用金。
+            请按实际生活开支核对旧记录，避免重复扣除。示例比例未必够用。
           </p>
           {show && calculatedDeviation && (
             <div className="is-legacy__dev">

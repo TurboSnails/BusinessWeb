@@ -12,6 +12,8 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { sameDatasetContent } from './lib/dataset-envelope.mjs'
 import { envelopeFor, serializeDataset } from './lib/dataset-specs.mjs'
+import { loadStudies } from '../src/data/coverage202612/model.ts'
+import { studyValuation } from '../src/data/coverage202612/valuation.ts'
 
 const args = process.argv.slice(2)
 const asOf = args.includes('--as-of') ? args[args.indexOf('--as-of') + 1] : ''
@@ -40,6 +42,17 @@ try {
   for (const { market, script, extra = [] } of MARKETS) {
     const summary = run('python3', ['-B', `scripts/${script}`, '--universe', join(universe, `${market}.json`), '--as-of', asOf, '--output', join(out, `${market}.json`), ...extra])
     console.log(`${market}: ${summary.trim().split('\n').at(-1)}`)
+    const studies = await loadStudies(market)
+    if (!studies.size) continue
+    const rows = JSON.parse(readFileSync(join(universe, market + '.json'), 'utf8'))
+    const byCode = new Map(rows.map(c => [c.code, c]))
+    const file = join(out, market + '.json')
+    const doc = JSON.parse(readFileSync(file, 'utf8'))
+    doc.records = doc.records.map(record => {
+      const study = studies.get(record.key)
+      return study ? studyValuation(byCode.get(record.code), study, asOf) ?? record : record
+    })
+    writeFileSync(file, JSON.stringify(doc))
   }
   // verify-company-valuations 读正式路径：先备份再替换，校验失败就还原
   for (const { market } of MARKETS) copyFileSync(target(market), join(backup, `${market}.json`))

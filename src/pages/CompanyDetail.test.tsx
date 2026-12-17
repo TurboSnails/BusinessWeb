@@ -290,3 +290,16 @@ describe('两套估值逐处标来源', () => {
     expect(text('.sig-source')).toContain(rating.replace('评级依据：', ''))
   }, 20_000)
 })
+
+it('首覆盖展示业务假设、原件、估值时点和报告', async () => {
+  await renderAt('/research-notes/us/OKTA')
+  await h1(/Okta/i)
+  expect(text('#cd-thesis')).toMatch(/身份|认证/)
+  expect(document.querySelector('#cd-auto')).toBeNull()
+  expect(text('#company-scenarios')).toContain('2027')
+  expect(document.querySelector('#cd-research-report a')?.getAttribute('href')).toContain('#us-OKTA')
+  const link = document.querySelector<HTMLAnchorElement>('#cd-thesis a')
+  expect(link?.protocol).toBe('https:')
+  expect(link?.textContent).toMatch(/Okta/i)
+  expect(link?.rel).toContain('noreferrer')
+}, 20_000)

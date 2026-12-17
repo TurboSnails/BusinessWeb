@@ -33,8 +33,27 @@ describe('全公司估值交付数据', () => {
         // Recalculate disclosed inputs independently of the generators. In
         // particular, an old scenario price must not acquire a new EPS label.
         for (const method of r.methods) {
-          if (!method.values || method.name !== 'PE') continue
+          if (!method.values) continue
           const inputs = method.inputs
+          // 逐家建模的每股数值仍用报表币，独立核对预测财年、报价换算和三档价。
+          if (Array.isArray(inputs.perShare)) {
+            expect(['PE', 'PS']).toContain(method.name)
+            expect(inputs.fiscalYear).toBe(r.key === 'us:OKTA' ? 'FY2028' : 'FY2027')
+            const fx = inputs.currency === r.currency ? 1 : 1.1
+            if (fx !== 1) expect([inputs.currency, r.currency]).toEqual(['CNY', 'HKD'])
+            expect(inputs.fx).toBe(fx)
+            const drivers = inputs.perShare
+            const multiples = inputs.multiples as number[]
+            expect(drivers).toHaveLength(3)
+            expect(multiples).toHaveLength(3)
+            method.values.forEach((v, i) => {
+              expect(drivers[i]).toBeGreaterThan(0)
+              expect(multiples[i]).toBeGreaterThan(0)
+              expect(Math.abs(v - drivers[i] * multiples[i] * fx), r.key).toBeLessThanOrEqual(.005001)
+            })
+            continue
+          }
+          if (method.name !== 'PE') continue
           if (r.value?.primaryMethod === 'PE' && inputs.epsForward && inputs.forwardYearBound !== true && !Array.isArray(inputs.eps2027)) {
             expect(r.value.kind, `${r.key}: 未绑定预测财年的forward EPS不能认证为今日价值`).toBe('undated')
           }

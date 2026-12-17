@@ -195,6 +195,7 @@ export default function CompanyDetail(): JSX.Element {
   const scenarioAsOf = dateOf(company.marketRefresh?.originalAsOf)
     || (company.asOf?.startsWith('行情 ') ? undefined : dateOf(company.asOf))
   const researchLabel = researchSourceLabel(scenarioAsOf)
+  const firstCoverage = company.researchReport?.startsWith('research/coverage-2026-12-17/')
   const researchScenarios = company.scenarios ?? scenRowScenarios
   // 页面下方唯一一套情景：专题笔记给了情景价时用笔记三档（与头部情景卡同一套），原研究情景只留一行披露
   const pageScen = resolvePageScenarios({ note, research: researchScenarios, researchAsOf: scenarioAsOf, currency: quoteCurrency || company.marketRefresh?.currency })
@@ -360,15 +361,31 @@ export default function CompanyDetail(): JSX.Element {
           <ResearchNotice />
           {(company.market === 'us' || company.market === 'cn' || company.market === 'hk' || company.market === 'adr') && (company.researchReport || company.metrics.some(([key]) => key === '圆桌复核日期')) && (
             <Card id="cd-research-report" title={company.researchReport ? '公司研究 · 本轮事实复核与估值初稿' : '腾讯自选股投研专家团 · 本轮公告复核'}>
-              <p className="rn-text">{(company.market === 'hk' || company.market === 'adr') && company.researchReport ? '已逐家核读公司业绩原件并补充新行情，报告列明来源、旧结论修正及待补证据。部分公司有数值敏感性草案；两种独立估值、现金与股本桥接仍待补，旧评级和价位不作为当前结论。' : company.researchReport ? '已按公司核对财报与现金流，完整报告列明来源、旧结论调整及待补证据。估值假设尚未认证；林奇分类仍为此前的程序化筛选结果。' : '本轮已补充公司公告；证据分为公告原件、公告转载及待核实；旧情景价值的认证状态以本轮结论为准。“上轮”指标保留历史口径，林奇分类仍为此前的程序化筛选结果。'}</p>
+              {company.evidenceReview ? <>
+                <p className="rn-text"><strong>{company.evidenceReview.question}</strong></p>
+                <p className="rn-text">{company.evidenceReview.finding}</p>
+                <details className="cd-evidence-review">
+                  <summary>查看复算过程与压力测试</summary>
+                  <p className="rn-text">{company.evidenceReview.reconciliation}</p>
+                  <p className="rn-text">{company.evidenceReview.stress}</p>
+                </details>
+                <p className="rn-text"><strong>支持改善　</strong>{company.evidenceReview.up}</p>
+                <p className="rn-text"><strong>主要反证　</strong>{company.evidenceReview.down}</p>
+              </> : <p className="rn-text">{firstCoverage
+                ? '本次深度研究核对了公司披露、股本和现金流。报告列出每股测算、三种情景、主要反证和原件位置。预测与估值仍待后续财报验证。'
+                : (company.market === 'hk' || company.market === 'adr') && company.researchReport ? '已逐家核读公司业绩原件并补充新行情，报告列明来源、旧结论修正及待补证据。部分公司有数值敏感性草案；两种独立估值、现金与股本桥接仍待补，旧评级和价位不作为当前结论。' : company.researchReport ? '已按公司核对财报与现金流，完整报告列明来源、旧结论调整及待补证据。估值假设尚未认证；林奇分类仍为此前的程序化筛选结果。' : '本轮已补充公司公告；证据分为公告原件、公告转载及待核实；旧情景价值的认证状态以本轮结论为准。“上轮”指标保留历史口径，林奇分类仍为此前的程序化筛选结果。'}</p>}
               <a href={`${import.meta.env.BASE_URL}${company.researchReport ?? (company.market === 'cn' ? CN_REPORT : SP500_REPORT)}`} target="_blank" rel="noreferrer" className="rn-link">查看本轮完整报告与一手来源</a>
             </Card>
           )}
-          {company.auto && (
+          {company.auto && (company.thesisSource && !company.reviewed ? (
+            <Card id="cd-auto" className="rn-card--warn" title="初筛研究">
+              <p className="rn-text">下方的经营假设依据公司披露整理，仍需跟踪验证。行情由程序更新，尚未完成独立估值和买入条件核验。</p>
+            </Card>
+          ) : (
             <Card id="cd-auto" className="rn-card--warn" title={company.reviewed ? '程序化研究页（已人工复核）' : '程序化研究页'}>
               <p className="rn-text">{company.metrics.some(([key]) => key === '圆桌复核日期') ? '本页源自程序化补全；本轮圆桌已另行核实公告并更正结论，旧模型已暂停认证。旧数值存档不等于逐项一手财务验证，分部占比、正常化估值与完整现金流仍需补齐。' : <>本页的财务数值、估值、三情景与买入区由脚本按统一规则计算（规则见「研究笔记 → 研究标准」），业务描述与行业判断为简述；{company.reviewed ? '已用最新半年报/指引人工复核评级与关键风险（见指标表「人工复核」行），但情景数值仍是脚本结果；' : ''}不含公司特有催化与风险，一手公告、分部占比、一致预期、自由现金流均未取到。结论用于筛选与排序，深度判断需回到公司公告。</>}</p>
             </Card>
-          )}
+          ))}
           <Card id="cd-headline" className="rn-card--lead" title="一句话结论" label="一句话结论">
             <p className="rn-lead">{displayMissing(company.headline)}</p>
             {(company.certainty || company.duration || company.ratioNote) && (
@@ -458,6 +475,13 @@ export default function CompanyDetail(): JSX.Element {
 
           <Card id="cd-thesis" title="增长与护城河 / 核心逻辑">
             {company.thesis.length > 0 ? company.thesis.map((t, i) => row(t, 'var(--down)', i)) : pending('')}
+            {company.thesisSource && (
+              <p className="rn-footnote">
+                经营假设依据 <a href={company.thesisSource.url} target="_blank" rel="noopener noreferrer" className="rn-link">
+                  {company.thesisSource.title} <ExternalLink size={14} aria-hidden="true" />
+                </a>
+              </p>
+            )}
             {company.growth && (
               <>
                 <p className="rn-eyebrow rn-gap">增长来源与持续性</p>
@@ -493,7 +517,9 @@ export default function CompanyDetail(): JSX.Element {
               <DataTable label="三情景估值" heads={['情景（概率）', '盈利与倍数假设', '隐含价', '相对现价', '触发 / 证伪']}
                 rows={company.scenarios.map(r => [
                   <span className="rn-nowrap">{r.name}{r.prob ? `（${r.prob}）` : ''}</span>,
-                  <span className="rn-cell-wide">{r.assumption}{r.multiple ? `；倍数 ${r.multiple}` : ''}</span>,
+                  <span className="rn-cell-wide">{r.assumption}{r.multiple && (firstCoverage
+                    ? <><br /><strong>{r.multiple}</strong></>
+                    : `；倍数 ${r.multiple}`)}</span>,
                   <strong className="rn-strong rn-nowrap">{scenarioPriceText(r.price)}</strong>,
                   <span className="rn-nowrap">{r.change}</span>,
                   <span className="rn-small-metrics">{r.trigger}</span>,
@@ -504,7 +530,9 @@ export default function CompanyDetail(): JSX.Element {
               scenText ? <p className="rn-text">{displayMissing(scenText)}</p> : pending('三情景估值表')
             )}
             {pageScen.source === 'note' && pageScen.researchMatches && <p className="rn-footnote cd-scenarios-source">三档情景价即{pageScen.label}，与页首情景卡、信号表、K 线价位和估值对账同一套。</p>}
-            <p className="rn-footnote">情景价 = 正常化 EPS × 合理倍数，为研究假设，不是目标价；概率与期望收益如有，也不是历史回测胜率。</p>
+            <p className="rn-footnote">{firstCoverage
+              ? '情景价对应 2027 年底，按每股盈利乘市盈率或每股收入乘市销率估算，并按股价币种列示。未计股息和交易费用，未折现至今日。'
+              : '情景价 = 正常化 EPS × 合理倍数，为研究假设，不是目标价；概率与期望收益如有，也不是历史回测胜率。'}</p>
           </Card>
 
           <CompanyValuationDetail company={company} note={note} />

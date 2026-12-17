@@ -39,7 +39,24 @@ const LAYERS: { id: string; label: string; hint: string; schools: string[]; link
 
 const shortTitle = (s: EtfSchool): string => s.title.replace(/^[^、]+、/, '').split('：')[0]
 
+function isSafeExternalUrl(url: string): boolean {
+  try {
+    const u = new URL(url)
+    return u.protocol === 'https:'
+  } catch {
+    return false
+  }
+}
+
+function hasVerificationSources(etf: EtfItem): boolean {
+  return Boolean(etf.verification?.sources.some(s => isSafeExternalUrl(s.url)))
+}
+
 function EtfCard({ etf }: { etf: EtfItem }): JSX.Element {
+  const v = etf.verification
+  const sources = v?.sources.filter(s => isSafeExternalUrl(s.url)) ?? []
+  const tickers = etf.ticker.split(' / ')
+
   return (
     <article className="etf-item">
       <header className="etf-item__head">
@@ -54,6 +71,33 @@ function EtfCard({ etf }: { etf: EtfItem }): JSX.Element {
         <div className="etf-item__risk"><dt>风险</dt><dd>{etf.risk}</dd></div>
       </dl>
       <p className="etf-item__intro">{etf.intro}</p>
+      {v && sources.length > 0 && (
+        <footer className="etf-item__verify">
+          <span className="etf-item__verify-checked">核验日 {v.checkedAt}</span>
+          <ul className="etf-item__verify-sources">
+            {sources.map((s, i) => {
+              const host = new URL(s.url).hostname.replace(/^www\./, '')
+              const ticker = tickers.length === sources.length ? tickers[i] : etf.ticker
+              const aria = s.asOf
+                ? `${ticker} 原件 ${host}，资料日期 ${s.asOf}`
+                : `${ticker} 原件 ${host}`
+              return (
+                <li key={s.url}>
+                  <a
+                    href={s.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={aria}
+                  >
+                    {ticker !== etf.ticker ? `${ticker} · ${host}` : host}
+                  </a>
+                  {s.asOf ? <span className="etf-item__verify-asof">资料日期 {s.asOf}</span> : null}
+                </li>
+              )
+            })}
+          </ul>
+        </footer>
+      )}
     </article>
   )
 }
@@ -66,11 +110,15 @@ export default function EtfGuide(): JSX.Element {
   const extra = ETF_SCHOOLS.filter(s => !placed.has(s.id))
   if (extra.length) layers[layers.length - 1].list.push(...extra)
 
+  const allEtfs = ETF_SCHOOLS.flatMap(s => s.etfs)
+  const sourcedCount = allEtfs.filter(hasVerificationSources).length
+
   return (
     <Page className="animate-fade-in etf-guide">
       <header className="page-head">
         <h1 className="visually-hidden">ETF 类型与风险</h1>
         <p>从宽基到因子、红利、主题、债券、商品，每个流派选出主要代表，说明它跟踪什么、适合谁、风险在哪。</p>
+        <p className="etf-guide__sourced">已附出处 {sourcedCount}/{allEtfs.length}</p>
         <p className="etf-guide__disclaimer">{ETF_DISCLAIMER}</p>
         <p className="etf-guide__related">
           <span>查具体产品：</span>

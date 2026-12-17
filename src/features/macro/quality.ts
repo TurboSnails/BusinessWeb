@@ -38,7 +38,10 @@ const US: Record<string, Rule> = {
   debtService: { maxAge: 220, range: [5, 20] },
   ccDelinq: { maxAge: 220, range: [0, 15] },
   tenYear: { maxAge: 7, range: [0, 20] },
-  saving: { maxAge: 70, range: [-5, 40] },
+  // PSAVERT 与 corePce 同属 BEA Personal Income and Outlays：观测日标统计月月初，
+  // 约次月末同批发布（如 10 月数据 11-25、11 月数据 12-23，见 bea.gov/news/schedule）。
+  // 下一期发布前上一期正常最老约 77–83 天（10-01→12-17/12-23），与 corePce 同用 95。
+  saving: { maxAge: 95, range: [-5, 40] },
   dxy: { maxAge: 7, range: [60, 160] },
   gold: { maxAge: 7, range: [300, 30000] },
   silver: { maxAge: 7, range: [3, 500] },

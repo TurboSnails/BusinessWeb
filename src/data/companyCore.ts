@@ -12,6 +12,8 @@ import { ndxBase } from './ndx100'
 import marketSnapshot from './companyMarketSnapshot.json'
 import { applyCompanyMarketRefresh, type MarketRefreshQuote } from './companyMarketRefresh'
 import { applyNoteRating } from './noteOverrides'
+import { applyInitialThesis } from './initialTheses'
+import { applyCoverage, loadStudies } from './coverage202612/model'
 
 const split = (s: string): string[] => (s ? s.split('；').map(x => x.trim()).filter(Boolean) : [])
 
@@ -128,19 +130,19 @@ ABT|雅培|第2批|中性观察|$102.98|$91 / $116.6 / $141.5|1.12×|Exact Scien
 BSX|波士顿科学|第2批|中性观察|$43.72|$35.4 / $52.8 / $69.4|1.10×|Q2 调整后 EPS beat 部分来自税项|全年已受网络攻击、WATCHMAN/美国 EP 放缓影响下调，不能把低估值定义为错杀|网络攻击影响、ICVT/EP/WATCHMAN、重组节省与税项
 DXCM|德康医疗|第2批|高位观察|$89.17|$58.8 / $87.8 / $113.4|不成立|经营质量突出|市场已为增长和利润率兑现支付较高价格|G7 迁移、Stelo、CMS 覆盖、毛利率、回购与 FCF 桥
 EW|爱德华生命科学|第2批|高位观察|$88.34|$61.6 / $84 / $108.8|不成立|经营质量突出|现价下未形成 Base 首次介入上行|TAVR 手术量/份额、TMTT、覆盖与临床、税率、FCF
-GEHC|GE医疗|第3批|条件关注|||订单强、PDx/AIS 高质量增长|PCS/现金流待验证|等待利润与现金流验证
-IDXX|爱德士|第3批|条件关注|||兽医诊断耗材复购，经营质量突出|估值容错有限|等待赔率改善
-MDT|美敦力|第3批|条件关注|||多品类增长与分拆催化|额外周影响需剔除；首笔赔率不足|等待赔率改善
-PODD|英斯鲁特|第3批|高风险观察|||无管泵 + 耗材复购|2 型用户留存是核心裂痕；估值已杀但质量风险未出清|等待留存数据改善
-RMD|瑞思迈|第3批|优先跟踪|||睡眠设备 + 云端管理|仍需验证 GLP-1/Astral 变量；现价严格赔率仍不足约 2:1|等待赔率改善
-RVTY|瑞维缇|第3批|高位观察|||诊断改善成立|生命科学软件弱；一次性退款须剔除；估值限制赔率|等待生命科学恢复与赔率改善
-STE|史帝瑞|第3批|条件关注|||服务/耗材复利，经营质地较优|设备、AST 与 FCF 待验证；首笔赔率不足约 2:1|等待赔率改善或 FY2027 兑现
-SYK|史赛克|第3批|中性观察|||骨科 + Mako 机器人，终端需求未破|供应链与执行修复待验证|等待 Inari 修复证据
-ZBH|齐默邦美|第3批|中性观察|||现金流强|核心膝关节、利润率与销售转型待证明|等待核心品类和利润率止跌
-ALGN|阿莱技术|第3批|中性观察||约 0.7:1|矫治器增长与系统业务企稳验证|Base/Bear 约 0.7:1|观察
-COO|库博医疗|第3批|条件关注||约 1.1:1|渠道去库存后增长与现金流验证|Base/Bear 约 1.1:1|渠道去库存后增长验证
-SOLV|Solventum|第3批|高风险观察||约 0.5:1|正常化利润、FCF、去杠杆与 HIS 分拆验证|Base/Bear 约 0.5:1|观察
-CRL|查尔斯河实验室|第3批|高位观察||约 0.0:1|DSA 订单转化与周期修复验证|Base/Bear 约 0.0:1|观察
+GEHC|GE医疗|第3批|条件关注||||AIS/PDx 订单与高利润率增长有质量，但低 PE 尚不足以构成买入|PCS 亏损、关税退款一次性、单季 FCF 偏弱|下半年调整后 EBIT 率、全年 FCF、PCS 战略选项与订单转收入连续验证
+IDXX|爱德士|第3批|条件关注||||兽医诊断耗材高复购网络，增长依赖渗透率与净价对冲就诊量|估值容错有限；美国同店就诊量走弱若扩大则渗透/净价难长期对冲|美国同店就诊量企稳、CAG 诊断经常性收入、净价与检测量拆分；或估值回落使 Base/Bear 趋近 2:1
+MDT|美敦力|第3批|条件关注||||多品类增长与 MiniMed 分拆可改善利润结构|额外周抬高表观增速；关税与结构性心脏偏弱；首笔赔率不足|剔除额外周后内生增长、MiniMed 换股要约、CAS/CRM 份额与关税实际影响
+PODD|英斯鲁特|第3批|高风险观察||||Omnipod 无管泵耗材复购与国际扩张仍有吸引力|美国 2 型前 90 天留存偏弱；FCF 回落；质量行动与诉讼悬顶|2 型 90 天留存改善、美国新客户启动、FCF 与质量/诉讼进展明朗后再评估
+RMD|瑞思迈|第3批|优先跟踪||||睡眠设备+面罩耗材复购与云端管理，利润增速快于收入|GLP-1 净影响与 Astral 暂停、飞利浦潜在回归未验证；现价未达约 2:1|GLP-1 相关 PAP 启动与耗材复购、Astral 逆风消化、FY2027 核心 EPS 兑现后重估赔率
+RVTY|瑞维缇|第3批|高位观察||||诊断增长与现金转化改善成立|生命科学软件弱；关税退款须剔除；估值已含复苏溢价|生命科学有机转正、Signals 恢复且剔除退款后利润率仍改善；或估值回落趋近 2:1
+STE|史帝瑞|第3批|条件关注||||服务/耗材经常性收入支撑灭菌感染防控复利|资本设备与 AST 去库存、高 Capex 后 FCF；首笔赔率不足约 2:1|Healthcare backlog/设备订单、AST 去库存、FCF/Capex 与全年指引兑现；或价格回落改善赔率
+SYK|史赛克|第3批|中性观察||||骨科+Mako 机器人终端需求与利润率未破|Inari 供应修复再延后；网络事件余波构成执行折价|Inari 供应恢复与美国血管增速转正、网络事件残余成本、髋关节份额与积压转收入
+ZBH|齐默邦美|第3批|中性观察||||技术业务与 FCF/回购是亮点，低前瞻 PE 已反映修复不确定|核心膝关节疲软、利润率承压、销售转型尚未兑现|膝关节恢复、调整后毛利/营业利润率止跌、销售转型转化为份额与盈利后再谈低估值
+ALGN|阿莱技术|第3批|中性观察|||约 0.97:1|Clear Aligner 恢复增长、净现金与 FCF 稳健|系统业务仍下滑；北美可选消费与中国竞争|系统收入企稳并连续转正；Clear Aligner 出货与收入高个位数且不以价格恶化换量
+COO|库博医疗|第3批|条件关注|||约 1.1:1|强 FCF 与估值折价有吸引力，增长重启尚未被验证|CooperVision 渠道去库存；税率抬升与诉讼现金|CooperVision 有机增长回正；CooperSurgical 生殖增长与诉讼现金同步观察
+SOLV|Solventum|第3批|高风险观察|||约 0.5:1|分拆后 MedTech 整合与 HIS 分拆有利润/现金流释放潜力|低 PE 受 ERP 前置订单与关税退款扭曲；杠杆高、现金转化待验|ERP 前置订单反转后收入利润率仍符合 Base；现金转化与 HIS 分拆条款兑现后再评估
+CRL|查尔斯河实验室|第3批|高位观察|||不成立|DSA 订单改善与周期修复信号存在|现价已计入较多改善；RMS 学术/政府预算仍弱|DSA 订单出货比连续转收入；RMS 北美企稳；NHP 成本改善进毛利率；或估值随验证回落
 BAX|百特国际|第4批|观察|$22.93|$13.95 / $24 / $31.5|0.12×|Q2 调整后 EPS 含 $0.11/股 IEEPA 关税退款，不可年化|Novum LVP 暂停解除、供应和毛利修复|Novum LVP 恢复、毛利率修复、去杠杆
 BDX|碧迪医疗|第4批|观察|$180.70|$135.6 / $195 / $238|0.32×|持续经营比较须穿透采购会计、重组|Alaris FY27 收入逆风|FY27 指引穿透 Alaris/关税逆风
 WST|西氏医药服务|第4批|高质量不追价|$361.78|$218.4 / $340.4 / $432.6|不适用|HVP 与净现金质量突出|高估值对一季减速缺乏容错|HVP 非 GLP-1 增长与估值压缩
@@ -570,7 +572,9 @@ export interface ResolvedMarket {
 export const resolveMarket = async (market: Market, opts?: { codes?: readonly string[] }): Promise<ResolvedMarket> => {
   const codes = opts?.codes
   const selectedCnBase = codes ? cnBase.filter(company => codes.includes(company.code)) : cnBase
-  const [details, applyCnSectorResearch] = await Promise.all([loadCompanyDetails(market), cnSectorOf(market, codes)])
+  const [details, applyCnSectorResearch, studies] = await Promise.all([
+    loadCompanyDetails(market), cnSectorOf(market, codes), loadStudies(market),
+  ])
   const withDetails = (list: Company[]): Company[] => list.map(c => (details[c.market + ':' + c.code] ? { ...c, ...details[c.market + ':' + c.code] } : c))
   const base =
     market === 'us' ? withDetails(usBase).map(applySp500Reassessment).map(applySectorFactReview).map(applySectorTaxonomy).map(refreshMarket).map(applyNoteRating)
@@ -584,9 +588,10 @@ export const resolveMarket = async (market: Market, opts?: { codes?: readonly st
       const b = map.get(g.code)
       if (b && b.scenarios && b.scenarios.length) continue // 已有手工研究页的不覆盖
       const d = details[g.market + ':' + g.code] // 手工研究页（details/*.ts）覆盖程序化页
-      map.set(g.code, d && d.scenarios && d.scenarios.length ? { ...g, ...d, auto: false } : { ...g, auto: g.auto === false ? false : true }) // auto:false = 已按公司复核重写的页（如 cn-itucd-2026-10-07）
+      const row = d?.scenarios?.length ? { ...g, ...d, auto: false } : { ...g, auto: g.auto !== false }
+      map.set(g.code, applyCoverage(row, studies.get(g.market + ':' + g.code)))
     }
-    return Array.from(map.values()).map(applySp500Reassessment).map(applySectorFactReview).map(applyCnReassessment).map(applyCnSectorResearch).map(applySectorTaxonomy).map(refreshMarket).map(applyNoteRating)
+    return Array.from(map.values()).map(applySp500Reassessment).map(applySectorFactReview).map(applyCnReassessment).map(applyCnSectorResearch).map(applySectorTaxonomy).map(refreshMarket).map(applyNoteRating).map(applyInitialThesis)
   }
   return { base, merge }
 }

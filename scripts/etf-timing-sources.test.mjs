@@ -3,8 +3,8 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import {
-  EM_KLINE_HOSTS, TENCENT_MAX_ROWS, alignBars, archiveCloses, assertContinuous, assertSegmentComplete, commonAsOf, eastmoneyUrl, emMarket,
-  isComplete, needsProportional, parseEastmoney, proportionalAdjust, proportionalFromPair, shouldOverwrite, snapshotExitCode, tencentSegments,
+  EM_KLINE_HOSTS, TENCENT_MAX_ROWS, alignBars, archiveCloses, assertContinuous, assertSegmentComplete, assertShadowPatchable, commonAsOf, eastmoneyUrl, emMarket,
+  isComplete, mergeShadowPatch, needsProportional, parseEastmoney, proportionalAdjust, proportionalFromPair, shouldOverwrite, snapshotExitCode, tencentSegments,
 } from './research/etf-strategy-oos/sources.mjs'
 
 test('交易所：5/6 开头上交所，其余深交所', () => {
@@ -230,4 +230,80 @@ test('影子运行用的分红送配表：三只基准都在，拆分比例为�
   assert.ok(ev.dividends['510300']?.length && ev.dividends['510880']?.length)
   assert.ok(ev.splits['159915']?.length)
   assert.ok(Object.values(ev.splits).flat().every((s) => s.k > 0 && /^\d{4}-\d{2}-\d{2}$/.test(s.date)))
+})
+
+// ---------------------------------------------------------------- 同日不完整快照修补（PATCH_SHADOW_ASOF）
+const uni = (codes, version = 'v1') => ({ version, items: codes.map((code) => ({ code, name: code })) })
+const item = (code, asOf, extra = {}) => ({
+  code, name: code, close: 1, date: asOf, src: 'tencent', adjust: 'qfq',
+  hs: { holding: false, pending: null, lastSignal: null },
+  cyb: { holding: true, pending: null, lastSignal: null },
+  ...extra,
+})
+
+test('修补闸门：完整快照 / 日期或版本不一致 / 择时重算不一致 → 拒绝；同日不完整且名单对齐才放行', () => {
+  const asOf = '2026-12-16'
+  const universe = uni(['A', 'B', 'C'])
+  const prev = {
+    asOf, universeVersion: 'v1', timing: { hs300Bull: false, cybBull: true },
+    items: [item('A', asOf), item('B', asOf)], missing: [{ code: 'C', error: 'x' }],
+  }
+  assert.deepEqual(assertShadowPatchable(prev, { asOf, universe, timing: prev.timing }), { missingCodes: ['C'] })
+  assert.throws(() => assertShadowPatchable({ ...prev, missing: [] }, { asOf, universe, timing: prev.timing }), /已完整/)
+  assert.throws(() => assertShadowPatchable(prev, { asOf: '2026-12-15', universe, timing: prev.timing }), /基准日不一致/)
+  assert.throws(() => assertShadowPatchable(prev, { asOf, universe: uni(['A', 'B', 'C'], 'other'), timing: prev.timing }), /版本不一致/)
+  assert.throws(() => assertShadowPatchable(prev, { asOf, universe, timing: { hs300Bull: true, cybBull: true } }), /择时重算/)
+  assert.throws(() => assertShadowPatchable({ ...prev, items: [item('A', '2026-12-15'), item('B', asOf)] }, { asOf, universe, timing: prev.timing }), /日期/)
+  assert.throws(() => assertShadowPatchable({ ...prev, items: [item('A', asOf, { adjust: 'raw' }), item('B', asOf)] }, { asOf, universe, timing: prev.timing }), /复权规则/)
+  const withEvent = { ...prev, items: [item('A', asOf, { adjust: 'qfq' }), item('B', asOf)] }
+  assert.throws(() => assertShadowPatchable(withEvent, {
+    asOf, universe, timing: prev.timing, events: { dividends: { A: ['2026-01-01'] } },
+  }), /分红送配表/)
+})
+
+test('合并修补：保留原成功条目，按冻结名单排序，更新 summary / sources 计数，不改基准来源', () => {
+  const asOf = '2026-12-16'
+  const universe = uni(['A', 'B', 'C'])
+  const prev = {
+    asOf, universeVersion: 'v1', generatedAt: 'old', note: 'keep',
+    timing: { hs300Bull: false, cybBull: true },
+    sources: {
+      benchmarks: { '510300': 'tencent' }, tencent: 1, em: 1,
+      adjust: { benchmarks: { '510300': 'tr' }, tr: 0, qfq: 2 },
+    },
+    items: [item('A', asOf, { src: 'tencent', adjust: 'qfq' }), item('B', asOf, { src: 'em', adjust: 'qfq', hs: { holding: true, pending: null, lastSignal: null } })],
+    missing: [{ code: 'C', error: 'old' }],
+  }
+  const filled = [item('C', asOf, { src: 'tencent', adjust: 'tr', hs: { holding: true, pending: null, lastSignal: null } })]
+  const merged = mergeShadowPatch(prev, filled, [], universe)
+  assert.equal(merged.note, 'keep')
+  assert.notEqual(merged.generatedAt, 'old')
+  assert.deepEqual(merged.sources.benchmarks, prev.sources.benchmarks)
+  assert.deepEqual(merged.sources.adjust.benchmarks, prev.sources.adjust.benchmarks)
+  assert.deepEqual(merged.items.map((x) => x.code), ['A', 'B', 'C'])
+  assert.equal(merged.items[0], prev.items[0])
+  assert.deepEqual(merged.summary, { n: 3, hsHolding: 2, cybHolding: 3, missing: 0 })
+  assert.deepEqual(merged.sources, {
+    benchmarks: { '510300': 'tencent' }, tencent: 2, em: 1,
+    adjust: { benchmarks: { '510300': 'tr' }, tr: 1, qfq: 2 },
+  })
+  assert.deepEqual(merged.missing, [])
+  const partial = mergeShadowPatch(prev, [], [{ code: 'C', error: 'still' }], universe)
+  assert.deepEqual(partial.summary, { n: 2, hsHolding: 1, cybHolding: 2, missing: 1 })
+  assert.deepEqual(partial.missing, [{ code: 'C', error: 'still' }])
+  assert.equal(shouldOverwrite(prev, merged), true)
+  assert.equal(shouldOverwrite({ ...prev, missing: [], summary: { n: 3 } }, merged), false)
+})
+
+test('补缺合并拒绝覆盖、重复、丢失、跨日或无效的记录', () => {
+  const asOf = '2026-12-16'
+  const prev = { asOf, items: [item('A', asOf)], missing: [{ code: 'B' }] }
+  const merge = (rows, failed = []) => mergeShadowPatch(prev, rows, failed, uni(['A', 'B']))
+  const good = item('B', asOf)
+  assert.throws(() => merge([item('A', asOf), good]), /非缺失/)
+  assert.throws(() => merge([good], prev.missing), /重复/)
+  assert.throws(() => merge([]), /未覆盖/)
+  for (const patch of [{ date: '2026-12-15' }, { close: 0 }, { close: NaN }, { src: '?' }, { adjust: '?' }, { hs: {} }]) {
+    assert.throws(() => merge([{ ...good, ...patch }]), /记录异常/)
+  }
 })

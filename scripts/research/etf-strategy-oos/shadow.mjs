@@ -12,7 +12,7 @@ import fs from 'node:fs'
 import { ratioTiming, frozenTimingGold as timingGold } from './strategies.mjs'
 import { publish } from './publish.mjs'
 import {
-  EM_KLINE_HOSTS, alignBars, archiveCloses, assertContinuous, assertSegmentComplete, commonAsOf, eastmoneyUrl, isComplete, needsProportional,
+  EM_KLINE_HOSTS, alignBars, archiveCloses, assertContinuous, assertSegmentComplete, assertShadowPatchable, commonAsOf, eastmoneyUrl, isComplete, mergeShadowPatch, needsProportional,
   parseEastmoney, proportionalFromPair, shouldOverwrite, snapshotExitCode, tencentSegments,
 } from './sources.mjs'
 import { recordParallel } from './lowvol-parallel.mjs'
@@ -24,10 +24,22 @@ const here = new URL('.', import.meta.url).pathname
 const universe = JSON.parse(fs.readFileSync(here + 'universe.json', 'utf8'))
 // 分红送配表（L-095 冻结，截至 2026-11-27）：决定哪些 ETF 要合成比例复权；拆分比例直接传给 proportionalFromPair
 const ADJUST_EVENTS = JSON.parse(fs.readFileSync(here + 'adjust-events.json', 'utf8'))
-const SHADOW_DIR = 'data-raw/etf-timing-shadow'
-// 存档快照记下的逐日收盘：与新取的前复权对不上，说明之后发生了新的分红 / 拆分（分红表之外的新事件靠它发现）
-const ARCHIVE = archiveCloses(fs.existsSync(SHADOW_DIR)
-  ? fs.readdirSync(SHADOW_DIR).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).map((f) => JSON.parse(fs.readFileSync(`${SHADOW_DIR}/${f}`, 'utf8')))
+// 默认写仓库 data-raw；PATCH_SHADOW_ASOF 时必须把 SHADOW_DIR 指到临时目录副本，禁止改仓库快照
+const DEFAULT_SHADOW_DIR = 'data-raw/etf-timing-shadow'
+const PATCH_ASOF = process.env.PATCH_SHADOW_ASOF || ''
+const SHADOW_DIR = PATCH_ASOF ? process.env.SHADOW_DIR : DEFAULT_SHADOW_DIR
+if (PATCH_ASOF) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(PATCH_ASOF)) throw new Error('PATCH_SHADOW_ASOF 应为 YYYY-MM-DD')
+  if (!SHADOW_DIR || fs.realpathSync(SHADOW_DIR) === fs.realpathSync(DEFAULT_SHADOW_DIR)) {
+    throw new Error('PATCH_SHADOW_ASOF 必须设置独立的临时目录 SHADOW_DIR')
+  }
+  const file = `${SHADOW_DIR}/${PATCH_ASOF}.json`
+  const stat = fs.lstatSync(file)
+  if (!stat.isFile() || stat.nlink !== 1) throw new Error('快照须为独立文件副本，不能使用链接')
+}
+// 存档快照记下的逐日收盘：始终读仓库默认目录（只读），避免临时副本缺历史时误判复权
+const ARCHIVE = archiveCloses(fs.existsSync(DEFAULT_SHADOW_DIR)
+  ? fs.readdirSync(DEFAULT_SHADOW_DIR).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).map((f) => JSON.parse(fs.readFileSync(`${DEFAULT_SHADOW_DIR}/${f}`, 'utf8')))
   : [])
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 // 整轮抓取的时间预算：GitHub 任务限时 45 分钟，超时被杀会连已取到的一起丢掉，所以到点就停下保存已有结果
@@ -141,16 +153,63 @@ async function benchWithRetry(code) {
 const bench = [await benchWithRetry('510300'), await benchWithRetry('510880'), await benchWithRetry('159915')]
 // 三只基准任何一只缺最新一天，整份记前一天：基准与单只 ETF 都截到同一天
 const asOf = commonAsOf(bench.map((x) => x.bars))
+if (PATCH_ASOF && asOf !== PATCH_ASOF) throw new Error(`仅可补齐基准共同交易日 ${asOf}，拒绝改写 ${PATCH_ASOF}`)
 const [hs300, div, cybEtf] = bench.map((x) => alignBars(x.bars, asOf))
 const tHs = ratioTiming(hs300, div), tCyb = ratioTiming(cybEtf, div)
-if (!beforeClose && isTradingDay('cn', bjToday) && asOf < bjToday) {
+const timing = { hs300Bull: [...tHs.values()].at(-1), cybBull: [...tCyb.values()].at(-1) }
+if (!beforeClose && isTradingDay('cn', bjToday) && asOf < bjToday && !PATCH_ASOF) {
   console.log(`::warning::基准日线只到 ${asOf}，今天（${bjToday}）的快照要等数据源更新后由下一次排程补跑`)
 }
+const pick = (r) => ({ holding: r.pos.at(-1) === 1, pending: r.pending ?? null, lastSignal: r.lastSignal ?? null })
+async function collect(list, into, keptMap) {
+  const failed = []
+  for (const { code, name } of list) {
+    if (overBudget()) { failed.push({ code, name, error: 'time budget exceeded' }); continue }
+    try {
+      const { bars: b, src, adjust } = await bars(code, asOf)
+      keptMap?.set(code, { bars: b, src })
+      into.push({ code, name, close: b.at(-1).close, date: b.at(-1).date, src, adjust, hs: pick(timingGold(b, tHs)), cyb: pick(timingGold(b, tCyb)) })
+    } catch (e) { failed.push({ code, name, error: e.message.slice(0, 160) }) }
+  }
+  return failed
+}
+
+// PATCH_SHADOW_ASOF：只补同日不完整快照的 missing；必须写临时目录副本，不动仓库、宽基、平行实验、publish
+if (PATCH_ASOF) {
+  const file = `${SHADOW_DIR}/${PATCH_ASOF}.json`
+  const prev = JSON.parse(fs.readFileSync(file, 'utf8'))
+  const { missingCodes } = assertShadowPatchable(prev, { asOf, universe, timing, events: ADJUST_EVENTS })
+  const nameOf = Object.fromEntries(universe.items.map((u) => [u.code, u.name]))
+  const filled = []
+  let failed = await collect(missingCodes.map((code) => ({ code, name: nameOf[code] ?? code })), filled, null)
+  for (const wait of [60000, 180000]) {
+    if (!failed.length || overBudget()) break
+    console.log(`PATCH ${failed.length} 只未取到，${wait / 1000} 秒后补抓`)
+    await sleep(wait)
+    failed = await collect(failed, filled, null)
+  }
+  const snap = mergeShadowPatch(prev, filled, failed.map(({ code, error }) => ({ code, error })), universe)
+  let final = prev
+  if (filled.length && shouldOverwrite(prev, snap)) {
+    fs.writeFileSync(file, JSON.stringify(snap, null, 1))
+    final = snap
+  } else {
+    console.log(`PATCH 未写入：已有 ${prev.summary?.n} 只，本次合并后 ${snap.summary?.n} 只`)
+  }
+  console.log(JSON.stringify({
+    patch: true, asOf, timing, summary: final.summary, filled: filled.map((x) => x.code),
+    stillMissing: final.missing, out: file,
+  }))
+  const exitCode = snapshotExitCode(final)
+  if (exitCode) console.log(`::error::${asOf} 快照仍不完整：${final.missing.length} 只 ETF 行情没取到（候选已保存于临时目录）`)
+  process.exit(exitCode)
+}
+
 // 作者「我用的规则」第④条：4 只宽基 ETF 的同一规则状态，单独写 etf-timing-broad.json（不进快照）；出错只告警。
 // BROAD_ONLY=1 时只做这一步（手动补数据用），不抓冻结名单、不动快照。
 try {
   console.log(JSON.stringify({ broad: await writeBroad({
-    asOf, bull: tHs, hsBull: [...tHs.values()].at(-1),
+    asOf, bull: tHs, hsBull: timing.hs300Bull,
     have: new Map([['510300', hs300], ['159915', cybEtf]]),
     fetchBars: async code => (await bars(code, asOf)).bars,
   }) }))
@@ -160,32 +219,19 @@ const items = []
 // 本次取到的日线（code → { bars, src }），只给 L-062 / L-123 并行记录用；快照内容不受影响
 const kept = new Map()
 let missing = []
-const pick = (r) => ({ holding: r.pos.at(-1) === 1, pending: r.pending ?? null, lastSignal: r.lastSignal ?? null })
-async function collect(list) {
-  const failed = []
-  for (const { code, name } of list) {
-    if (overBudget()) { failed.push({ code, name, error: 'time budget exceeded' }); continue }
-    try {
-      const { bars: b, src, adjust } = await bars(code, asOf)
-      kept.set(code, { bars: b, src })
-      items.push({ code, name, close: b.at(-1).close, date: b.at(-1).date, src, adjust, hs: pick(timingGold(b, tHs)), cyb: pick(timingGold(b, tCyb)) })
-    } catch (e) { failed.push({ code, name, error: e.message.slice(0, 160) }) }
-  }
-  return failed
-}
-let failed = await collect(universe.items)
+let failed = await collect(universe.items, items, kept)
 // 第二、三轮：歇一分钟、再歇三分钟补抓失败的（拦截通常是短时限流）
 for (const wait of [60000, 180000]) {
   if (!failed.length || overBudget()) break
   console.log(`${failed.length} 只未取到，${wait / 1000} 秒后补抓`)
   await sleep(wait)
-  failed = await collect(failed)
+  failed = await collect(failed, items, kept)
 }
 missing = failed.map(({ code, error }) => ({ code, error }))
 items.sort((a, b) => universe.items.findIndex((u) => u.code === a.code) - universe.items.findIndex((u) => u.code === b.code))
 const snap = {
   asOf, generatedAt: new Date().toISOString(), universeVersion: universe.version,
-  timing: { hs300Bull: [...tHs.values()].at(-1), cybBull: [...tCyb.values()].at(-1) },
+  timing,
   summary: { n: items.length, hsHolding: items.filter((x) => x.hs.holding).length, cybHolding: items.filter((x) => x.cyb.holding).length, missing: missing.length },
   // 数据来源：腾讯或东财；adjust = 'tr' 为「不复权 + 前复权」合成的按分红比例复权（2026-11-30 起），'qfq' 为没有分红 / 拆分、前复权即比例复权
   sources: {

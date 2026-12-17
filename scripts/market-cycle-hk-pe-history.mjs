@@ -5,19 +5,29 @@
 // 20 trading days both cover (2026-10-02 ~ 10-30) they differ by at most 0.02x, i.e. the same basis at 2-decimal
 // rounding. The splice is re-checked on every run; if the overlap stops agreeing the collector falls back to the
 // frozen Enniu window (official monthly PE percentile stays the voting source either way).
+// Live fetch uses t/60. On fetch failure only, a sha256-verified research archive of the same vendor's t/all series
+// (docs/research/three-market-sizing-2026-12-01/inputs.json.gz) supplies the Enniu leg; that full-history 5y window
+// may include more observations than t/60. Archive degradation that cannot splice to the official daily must fail
+// closed — never publish the frozen 2026-10-30 reading as a substitute for a newer observation.
+import { createHash } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
+import { gunzipSync } from 'node:zlib'
 
 export const HSI_PE_HISTORY_URL = 'https://eniu.com/chart/peindex/hkhsi/t/60'
+export const HSI_PE_HISTORY_ALL_URL = 'https://eniu.com/chart/peindex/hkhsi/t/all'
 export const ENIU_HSI_PE_STOPPED_ON = '2026-10-30'
 export const HSI_OFFICIAL_DAILY_SOURCE = 'https://www.hsi.com.hk/en-hk/index-resources/index-reports/'
 export const HSI_OFFICIAL_DAILY_FILE = fileURLToPath(new URL('../data-raw/jixing-global/hk-daily.json', import.meta.url))
+export const ENIU_HSI_PE_ARCHIVE_GZ = fileURLToPath(new URL('../docs/research/three-market-sizing-2026-12-01/inputs.json.gz', import.meta.url))
+export const ENIU_HSI_PE_ARCHIVE_MANIFEST = fileURLToPath(new URL('../docs/research/three-market-sizing-2026-12-01/inputs-manifest.json', import.meta.url))
 /** Largest PE gap (x) tolerated on overlapping days before the splice is refused. */
 export const SPLICE_MAX_GAP = 0.1
 /** Minimum overlapping days needed to vouch for the splice. */
 export const SPLICE_MIN_OVERLAP = 10
 
 const dateOK = s => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && Number.isFinite(Date.parse(s)) && new Date(s).toISOString().slice(0, 10) === s
+const errText = e => (e instanceof Error ? e.message : String(e)).slice(0, 200)
 
 export function parseHsiPeHistory(body, today) {
   if (!body || !Array.isArray(body.date) || !Array.isArray(body.pe) || body.date.length !== body.pe.length) throw new Error('恒指历史PE日期/value数组无效')
@@ -31,6 +41,59 @@ export function parseHsiPeHistory(body, today) {
   }
   if (!rows.length) throw new Error('恒指历史PE无有效行')
   return rows
+}
+
+/** Research archive rows `[date, pe, close?]` → `{ date, pe }` body for `parseHsiPeHistory`. */
+export function eniuArchiveRowsToBody(rows) {
+  if (!Array.isArray(rows) || !rows.length) throw new Error('亿牛本地存档 eniu_hsi_pe 无效')
+  const date = [], pe = []
+  for (const row of rows) {
+    if (!Array.isArray(row) || row.length < 2) throw new Error('亿牛本地存档行格式无效')
+    if (row[1] === null || row[1] === undefined) continue
+    date.push(row[0])
+    pe.push(row[1])
+  }
+  return { date, pe }
+}
+
+/**
+ * Load the committed Enniu t/all archive only after verifying uncompressed sha256 and
+ * manifest row/first/last against the plaintext inputs-manifest.json.
+ * @returns {{ body: { date: string[], pe: number[] }, meta: { url: string, fetchedAt: string, rows: number, first: string, last: string, sha256: string, path: string } }}
+ */
+export async function loadVerifiedEniuArchive({
+  archivePath = ENIU_HSI_PE_ARCHIVE_GZ,
+  manifestPath = ENIU_HSI_PE_ARCHIVE_MANIFEST,
+  read = readFile,
+} = {}) {
+  const [gz, manifestRaw] = await Promise.all([read(archivePath), read(manifestPath, 'utf8')])
+  const manifest = JSON.parse(manifestRaw)
+  const expectedSha = manifest?._file?.['inputs.json.gz_sha256_uncompressed']
+  const info = manifest?.eniu_hsi_pe
+  if (typeof expectedSha !== 'string' || !/^[0-9a-f]{64}$/.test(expectedSha)) throw new Error('亿牛本地存档 manifest 缺少有效 sha256')
+  if (!info || typeof info !== 'object') throw new Error('亿牛本地存档 manifest 缺少 eniu_hsi_pe')
+  const uncompressed = gunzipSync(gz)
+  const sha256 = createHash('sha256').update(uncompressed).digest('hex')
+  if (sha256 !== expectedSha) throw new Error(`亿牛本地存档 sha256 不符（got ${sha256.slice(0, 12)}… want ${expectedSha.slice(0, 12)}…）`)
+  const parsed = JSON.parse(uncompressed.toString('utf8'))
+  const body = eniuArchiveRowsToBody(parsed?.eniu_hsi_pe)
+  if (body.date.length !== info.rows) throw new Error(`亿牛本地存档行数不符（${body.date.length} ≠ manifest ${info.rows}）`)
+  if (body.date[0] !== info.first || body.date.at(-1) !== info.last) {
+    throw new Error(`亿牛本地存档首末日不符（${body.date[0]}~${body.date.at(-1)} ≠ manifest ${info.first}~${info.last}）`)
+  }
+  if (info.url !== HSI_PE_HISTORY_ALL_URL) throw new Error(`亿牛本地存档 URL 非预期：${info.url}`)
+  return {
+    body,
+    meta: {
+      url: HSI_PE_HISTORY_ALL_URL,
+      fetchedAt: String(info.fetched_at ?? ''),
+      rows: info.rows,
+      first: info.first,
+      last: info.last,
+      sha256,
+      path: 'docs/research/three-market-sizing-2026-12-01/inputs.json.gz',
+    },
+  }
 }
 
 function fiveYearStart(date) {
@@ -86,37 +149,66 @@ async function readOfficialDailyFile() {
   return JSON.parse(await readFile(HSI_OFFICIAL_DAILY_FILE, 'utf8'))
 }
 
+async function resolveEniuBody(ctx) {
+  try {
+    return { body: await ctx.get(HSI_PE_HISTORY_URL), fromArchive: false, archiveMeta: null }
+  } catch (e) {
+    const fetchError = errText(e)
+    const readArchive = ctx.readEniuArchive === undefined ? loadVerifiedEniuArchive : ctx.readEniuArchive
+    if (!readArchive) throw e
+    try {
+      const loaded = await readArchive()
+      ctx.issue(`hsi-pe-history: 亿牛 t/60 取数失败（${fetchError}），改用已校验本地存档 ${loaded.meta.path}（sha256 与 manifest 一致，抓取 ${loaded.meta.fetchedAt || '未知'}，全历史 ${loaded.meta.first}~${loaded.meta.last} 共 ${loaded.meta.rows} 行；近5年窗口按实际日期截取，样本数可能与 t/60 不同）`)
+      return { body: loaded.body, fromArchive: true, archiveMeta: loaded.meta }
+    } catch (archiveErr) {
+      throw new Error(`亿牛 t/60 取数失败（${fetchError}）；本地存档不可用（${errText(archiveErr)}）`)
+    }
+  }
+}
+
 export async function collectHsiPeHistory(ctx) {
   try {
     const today = ctx.now.slice(0, 10)
-    const eniuRows = parseHsiPeHistory(await ctx.get(HSI_PE_HISTORY_URL), today)
+    const { body, fromArchive, archiveMeta } = await resolveEniuBody(ctx)
+    const eniuRows = parseHsiPeHistory(body, today)
     const eniuLast = eniuRows.at(-1).date
     let splice = { rows: eniuRows, spliced: false }
     // ctx.readOfficialDaily: undefined → read the committed archive; null → no continuation (tests / offline)
     const readOfficial = ctx.readOfficialDaily === undefined ? readOfficialDailyFile : ctx.readOfficialDaily
-    if (readOfficial && isEniuHsiPeStopped(eniuLast, today)) {
-      try {
-        splice = spliceOfficialDaily(eniuRows, parseOfficialDaily(await readOfficial(), today))
-        if (!splice.spliced) ctx.issue(`hsi-pe-history: 未接恒生官方日报（${splice.reason}），沿用亿牛冻结窗口`)
-      } catch (e) {
-        ctx.issue(`hsi-pe-history: 读恒生官方日报存档失败（${e instanceof Error ? e.message : String(e)}），沿用亿牛冻结窗口`)
+    if (isEniuHsiPeStopped(eniuLast, today)) {
+      if (!readOfficial) {
+        if (fromArchive) throw new Error('本地存档降级后无官方日报可读，拒绝发布过旧冻结读数')
+      } else {
+        try {
+          splice = spliceOfficialDaily(eniuRows, parseOfficialDaily(await readOfficial(), today))
+          if (!splice.spliced) {
+            if (fromArchive) throw new Error(`本地存档降级后未能拼接官方日报（${splice.reason}），拒绝发布过旧冻结读数`)
+            ctx.issue(`hsi-pe-history: 未接恒生官方日报（${splice.reason}），沿用亿牛冻结窗口`)
+          }
+        } catch (e) {
+          if (fromArchive) throw e
+          ctx.issue(`hsi-pe-history: 读恒生官方日报存档失败（${errText(e)}），沿用亿牛冻结窗口`)
+        }
       }
     }
     const result = hsiPe5yPercentile(splice.rows)
     const age = (Date.parse(today) - Date.parse(result.observationDate)) / 864e5
     const stopped = !splice.spliced && isEniuHsiPeStopped(result.observationDate, today)
     if (!stopped && age > 14) throw new Error(`恒指历史PE最新观测${result.observationDate}超过14天`)
+    const archiveNote = fromArchive && archiveMeta
+      ? `亿牛 t/60 取数失败，已降级为研究存档 ${archiveMeta.path}（同源 t/all，manifest 校验 sha256，抓取 ${archiveMeta.fetchedAt || '未知'}，全历史 ${archiveMeta.first}~${archiveMeta.last} 共 ${archiveMeta.rows} 行；近5年窗口按实际日期截取，样本数可能与 t/60 不同）。`
+      : ''
     const head = splice.spliced
-      ? `亿牛序列止于 ${eniuLast}，其后接恒生官方每日指数报表PE（${HSI_OFFICIAL_DAILY_SOURCE}，存档 data-raw/jixing-global/hk-daily.json；两源重叠 ${splice.overlap} 个交易日最大差 ${splice.maxGap.toFixed(2)} 倍，每次运行复核，超过 ${SPLICE_MAX_GAP} 倍即停止拼接）。`
+      ? `${archiveNote}亿牛序列止于 ${eniuLast}，其后接恒生官方每日指数报表PE（${HSI_OFFICIAL_DAILY_SOURCE}，存档 data-raw/jixing-global/hk-daily.json；两源重叠 ${splice.overlap} 个交易日最大差 ${splice.maxGap.toFixed(2)} 倍，每次运行复核，超过 ${SPLICE_MAX_GAP} 倍即停止拼接）。`
       : stopped ? `来源已停更（截至 ${ENIU_HSI_PE_STOPPED_ON}）；本序列仅作第三方日频参考，估值计票使用恒生官方月末PE分位。` : ''
     const basis = splice.spliced
-      ? '亿牛未公开PE加权与盈利口径，但与恒生官方月末PE多期吻合（2025-10-31 13.17、2026-09-30 13.79）、与官方日值逐日一致；仍只作参考，不单独计估值票（计票用官方月末PE分位）。'
+      ? '亿牛未公开PE加权与盈利口径，但与恒生官方月末PE多期吻合（2025-10-31 13.17、2026-09-30 13.79）、与官方重叠日数值接近；仍只作参考，不单独计估值票（计票用官方月末PE分位）。'
       : '与恒生官方月末PE多期吻合（2025-10-31 13.17、2026-09-30 13.79），2026-10-16与官方日值13.53接近；网站未公开PE加权与盈利口径，不单独计估值票。'
     return [{ metricId: 'pe_history_5y_percentile', market: 'hsi', value: Number(result.value.toFixed(1)), observationDate: result.observationDate,
-      source: HSI_PE_HISTORY_URL, unit: '%', kind: 'observed', frequency: 'daily',
+      source: fromArchive ? HSI_OFFICIAL_DAILY_SOURCE : HSI_PE_HISTORY_URL, unit: '%', kind: 'observed', frequency: 'daily',
       description: `${head}恒指日频PE近5年中位秩分位；${result.windowStart}~${result.observationDate}共${result.samples}个日点，当前PE ${result.currentPe.toFixed(2)}倍，分位${result.value.toFixed(1)}%。${basis}`.trim() }]
   } catch (e) {
-    ctx.issue(`hsi-pe-history: ${e instanceof Error ? e.message : String(e)}`)
+    ctx.issue(`hsi-pe-history: ${errText(e)}`)
     return []
   }
 }

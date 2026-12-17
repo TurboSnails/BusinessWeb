@@ -2,7 +2,7 @@
 // 每个公司以 “@市场:代码” 开头，之后每行 “键: 值”，同键多行会累加。
 //   rt 评级 | h 结论 | cert 确定性 | dur 增长期限 | ratio 盈亏比说明 | ai AI 的位置
 //   m 指标（标签|值，出现则整体替换原指标）
-//   t 核心逻辑 | g 增长来源 | o 护城河 | rk 风险与证伪 | x 口径与陷阱 | c 验证日历
+//   t 核心逻辑（thesis，多行累积）| nx 后续核查（next，多行累积）| g 增长来源 | o 护城河 | rk 风险与证伪 | x 口径与陷阱 | c 验证日历
 //   s 情景（名称|概率|假设|倍数|隐含价|相对现价|触发）；隐含价按原文解析成数值 + 币种（parseScenarioPriceText），原文不写币种时按 @市场 理解
 //   z 合理买入区 | a 确认加仓 | r 减仓止盈 | i 失效条件 | p 仓位原则
 //   pf 公司简介 | seg 业务分布（名称|占比|说明）| pro 优势 | con 缺点 | ind 行业趋势
@@ -43,6 +43,8 @@ export const parseDetails = (text: string): Record<string, Partial<Company>> => 
         break
       }
       case 't': cur.thesis = push(cur.thesis, v); break
+      // nx：后续核查问题，多行按出现顺序累积进 next（与 t→thesis 同规则）
+      case 'nx': cur.next = push(cur.next, v); break
       case 'g': cur.growth = push(cur.growth, v); break
       case 'o': cur.moat = push(cur.moat, v); break
       case 'rk': cur.risk = push(cur.risk, v); break

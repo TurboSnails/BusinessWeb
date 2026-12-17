@@ -509,6 +509,29 @@ test('China PMI dated at month start is not stale before the next month-end NBS 
   assert.equal(missedRelease['macro.cn.nmpmi'], 'stale')
 })
 
+test('US saving (PSAVERT) matches corePce BEA cadence: Oct reading ok on Dec 17, truly stale/invalid still alarm; no allowlist', async () => {
+  // PSAVERT 与 corePce 同批；10 月数据 11-25 发布，11 月数据 12-23 才发布。阈值已对齐 95，不靠白名单。
+  assert.ok(!ALLOWLIST.some(a => a.id === 'macro.us.saving'), 'saving 不应再进白名单')
+  const at = async (date, value, now) => {
+    const files = healthyFiles()
+    files['public/data/macro-us.json'].series.saving.latest = { date, value }
+    let item
+    await withRepo(files, async root => {
+      const result = await runFreshnessCheck({ root, now: new Date(now), skipGh: true })
+      item = result.items.find(i => i.id === 'macro.us.saving')
+    })
+    return item
+  }
+  const okOct = await at('2026-10-01', 4.1, '2026-12-17T04:00:00Z')
+  assert.equal(okOct.status, 'ok')
+  const staleSep = await at('2026-09-01', 4.1, '2026-12-17T04:00:00Z')
+  assert.equal(staleSep.status, 'stale')
+  const stalePastMax = await at('2026-10-01', 4.1, '2027-01-06T04:00:00Z')
+  assert.equal(stalePastMax.status, 'stale')
+  const invalid = await at('2026-10-01', 99, '2026-12-17T04:00:00Z')
+  assert.equal(invalid.status, 'error')
+})
+
 test('shadow records: stale readings and frozen months alarm with the monitor panel rules; a missing file is an error', async () => {
   const files = healthyFiles()
   delete files['public/data/vol-target-shadow.json']

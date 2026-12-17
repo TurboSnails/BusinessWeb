@@ -5,8 +5,15 @@ import { describe, expect, it } from 'vitest'
 import EtfGuide from './EtfGuide'
 import { ETF_SCHOOLS } from '../data/etfGuide'
 
+function articleFor(ticker: string): HTMLElement {
+  const heading = screen.getByRole('heading', { level: 3, name: ticker })
+  const article = heading.closest('article')
+  if (!article) throw new Error(`no article for ${ticker}`)
+  return article
+}
+
 describe('EtfGuide', () => {
-  it('包含视频里提到的五个 ETF，并标记来源', () => {
+  it('包含视频里提到的六个 ETF，并标记来源', () => {
     render(<MemoryRouter><EtfGuide /></MemoryRouter>)
     for (const t of ['VOO', 'SPMO', 'MAGS', 'SOXX', 'SMH', 'DRAM']) {
       expect(screen.getByRole('heading', { name: t })).toBeTruthy()
@@ -36,5 +43,51 @@ describe('EtfGuide', () => {
     expect(screen.getAllByRole('group').length).toBe(4)
     const hrefs = screen.getAllByRole('link').map(a => a.getAttribute('href'))
     expect(hrefs).toEqual(expect.arrayContaining(['/industry-etf', '/invest/tech-etf-compare', '/notes', '/notes?kind=broad', '/notes?kind=sector']))
+  })
+
+  it('页头动态显示已附出处条目/总数；有 verification 的卡片标核验日与可点原件，无出处不误称已核验', () => {
+    render(<MemoryRouter><EtfGuide /></MemoryRouter>)
+    const all = ETF_SCHOOLS.flatMap(s => s.etfs)
+    const sourced = all.filter(e => e.verification && e.verification.sources.length > 0)
+    expect(screen.getByText(`已附出处 ${sourced.length}/${all.length}`)).toBeTruthy()
+
+    const voo = articleFor('VOO')
+    expect(within(voo).getByText('核验日 2026-10-13')).toBeTruthy()
+    expect(within(voo).getByText('资料日期 2026-04-28')).toBeTruthy()
+    const vooLink = within(voo).getByRole('link', { name: 'VOO 原件 sec.gov，资料日期 2026-04-28' })
+    expect(vooLink.getAttribute('href')).toBe(
+      'https://www.sec.gov/Archives/edgar/data/36405/000003640526000183/f44783d1.htm',
+    )
+    expect(vooLink.getAttribute('target')).toBe('_blank')
+    expect(vooLink.getAttribute('rel')).toMatch(/noopener/)
+    expect(vooLink.getAttribute('rel')).toMatch(/noreferrer/)
+    expect(vooLink.textContent).toBe('sec.gov')
+
+    for (const etf of all) {
+      const card = within(articleFor(etf.ticker))
+      const links = card.queryAllByRole('link', { name: /原件/ })
+      expect(links.map(a => a.getAttribute('href'))).toEqual(etf.verification?.sources.map(s => s.url) ?? [])
+      expect(Boolean(card.queryByText(/核验日 /))).toBe(Boolean(etf.verification))
+    }
+  })
+
+  it('两条来源均可点，域名可读，asOf 与核验日分清', () => {
+    render(<MemoryRouter><EtfGuide /></MemoryRouter>)
+    const qqq = articleFor('QQQ')
+    expect(within(qqq).getByText('核验日 2026-10-13')).toBeTruthy()
+    expect(within(qqq).getByText('资料日期 2025-12-22')).toBeTruthy()
+
+    const withAsOf = within(qqq).getByRole('link', {
+      name: 'QQQ 原件 invesco.com，资料日期 2025-12-22',
+    })
+    expect(withAsOf.getAttribute('href')).toBe(
+      'https://www.invesco.com/qqq-etf/en/market-outlook/whats-new-about-qqq.html',
+    )
+    expect(withAsOf.textContent).toBe('invesco.com')
+
+    const withoutAsOf = within(qqq).getByRole('link', { name: /^QQQ 原件 invesco\.com$/ })
+    expect(withoutAsOf.getAttribute('href')).toBe('https://www.invesco.com/qqq-etf/en/home.html')
+    expect(withoutAsOf.textContent).toBe('invesco.com')
+    expect(within(qqq).getAllByRole('link', { name: /原件/ })).toHaveLength(2)
   })
 })
