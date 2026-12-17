@@ -4,8 +4,21 @@ import {
   bandPosition, companyHref, fmtAmount, fmtEps, fmtPct, fmtPrice, isInLibrary, marketLabel, ratingTone, surpriseClass, TIME_LABEL, ZONE_LABEL,
   type EarningsItem, type ResearchSummary, type SourceStatus,
 } from './model'
+import { hasReported } from './nextCompanyEvent'
 
 const CONFIRM_TEXT = (c: boolean | null): string => (c === true ? '日期已确认' : c === false ? '日期为预估' : '确认状态未知')
+/** 当地日已过且尚无核实结果：提示待核，不当成「未来已确认」，也不断言没发布。 */
+const isPastUnverified = (item: EarningsItem, localToday?: string): boolean => (
+  !!localToday && item.date < localToday && !hasReported(item)
+)
+const dateStatusTag = (item: EarningsItem, localToday?: string): { label: string; className: string } => {
+  if (hasReported(item)) return { label: '已公布', className: 'ec-tag is-confirmed' }
+  if (isPastUnverified(item, localToday)) return { label: '日期已过，结果待核', className: 'ec-tag is-estimate' }
+  return {
+    label: item.confirmed === true ? '已确认' : item.confirmed === false ? '预估日期' : '确认未知',
+    className: `ec-tag ${item.confirmed === true ? 'is-confirmed' : 'is-estimate'}`,
+  }
+}
 
 export function RatingBadge({ rating }: { rating: string | null | undefined }): JSX.Element {
   if (!rating) return <span className="ec-rating is-none">无站内评级</span>
@@ -51,14 +64,19 @@ export function ScenarioBandView({ research }: { research: ResearchSummary }): J
   )
 }
 
-function Details({ item, sources }: { item: EarningsItem; sources: Record<string, SourceStatus> }): JSX.Element {
+function Details({ item, sources, localToday }: { item: EarningsItem; sources: Record<string, SourceStatus>; localToday?: string }): JSX.Element {
   const r = item.research
   const c = item.consensus
   const ccy = c?.currency ?? item.result?.currency ?? null
+  const dateNote = hasReported(item)
+    ? `已核实披露（${CONFIRM_TEXT(item.confirmed)}）`
+    : isPastUnverified(item, localToday)
+      ? '日期已过，结果待核'
+      : CONFIRM_TEXT(item.confirmed)
   return (
     <div className="ec-detail">
       <dl className="ec-kv">
-        <div><dt>日期</dt><dd>{item.date} · {TIME_LABEL[item.time]} · {CONFIRM_TEXT(item.confirmed)}{item.appoint?.changes ? `（预约变更 ${item.appoint.changes} 次，首次预约 ${item.appoint.first ?? '缺失'}）` : ''}</dd></div>
+        <div><dt>日期</dt><dd>{item.date} · {TIME_LABEL[item.time]} · {dateNote}{item.appoint?.changes ? `（预约变更 ${item.appoint.changes} 次，首次预约 ${item.appoint.first ?? '缺失'}）` : ''}</dd></div>
         {item.note && <div><dt>说明</dt><dd>{item.note}</dd></div>}
         <div><dt>一致预期</dt><dd>{c ? <>EPS {fmtEps(c.eps, ccy)}（{c.analysts ?? '缺失'} 家）· 营收 {fmtAmount(c.revenue, ccy)}（{c.revenueAnalysts ?? '缺失'} 家）<small>{sources[c.source]?.label ?? c.source}，{c.asOf}{c.note ? `；${c.note}` : ''}</small></> : item.market === 'cn' ? 'A 股季报没有可用的一致预期；年报条目使用机构年度 EPS 预测' : '缺失'}</dd></div>
         {item.lastYear && <div><dt>去年同期</dt><dd>EPS {fmtEps(item.lastYear.eps, ccy)} · 营收 {fmtAmount(item.lastYear.revenue, ccy)}</dd></div>}
@@ -92,10 +110,15 @@ function Details({ item, sources }: { item: EarningsItem; sources: Record<string
 }
 
 /** 一家公司一次财报：日历格子里的紧凑卡片，展开看历史、情景与待验证项 */
-export function EarningsCard({ item, inPool, sources, showDate = false }: { item: EarningsItem; inPool: boolean; sources: Record<string, SourceStatus>; showDate?: boolean }): JSX.Element {
+export function EarningsCard({ item, inPool, sources, showDate = false, localToday }: {
+  item: EarningsItem; inPool: boolean; sources: Record<string, SourceStatus>; showDate?: boolean
+  /** 该条交易所当地「今天」；传入后，过日无结果会标「日期已过，结果待核」 */
+  localToday?: string
+}): JSX.Element {
   const c = item.consensus
   const res = item.result
   const ccy = c?.currency ?? res?.currency ?? null
+  const status = dateStatusTag(item, localToday)
   return (
     <article className={`ec-card${inPool ? ' is-pool' : ''}`} aria-label={`${item.name} 财报`}>
       <div className="ec-card__head">
@@ -105,7 +128,7 @@ export function EarningsCard({ item, inPool, sources, showDate = false }: { item
       <div className="ec-card__tags">
         {showDate && <span className="ec-tag">{item.date.slice(5)} {TIME_LABEL[item.time]}</span>}
         {item.period && <span className="ec-tag">{item.period}</span>}
-        <span className={`ec-tag ${item.confirmed === true ? 'is-confirmed' : 'is-estimate'}`}>{item.confirmed === true ? '已确认' : item.confirmed === false ? '预估日期' : '确认未知'}</span>
+        <span className={status.className}>{status.label}</span>
         {inPool && <span className="ec-tag is-pool">候选池</span>}
         <LibraryBadge item={item} />
         {item.research?.lynch && <span className="ec-tag is-muted">{item.research.lynch}</span>}
@@ -123,7 +146,7 @@ export function EarningsCard({ item, inPool, sources, showDate = false }: { item
       )}
       <details className="ec-more">
         <summary className="summary-plain">历史、情景与待验证</summary>
-        <Details item={item} sources={sources} />
+        <Details item={item} sources={sources} localToday={localToday} />
       </details>
     </article>
   )

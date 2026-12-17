@@ -19,7 +19,7 @@ import { HK_NAMES_FILE } from './hk-short-names.mjs'
 
 export const MASTER_FILE = 'public/data/security-master.json'
 const ADR_UNIT_SOURCE = 'src/data/details/adr.ts「证券单位」（2026-10-07 原件复核）'
-/** 存托凭证单位的逐条一手来源（2026-12-01 补核的 20 只 + SOFI）：有条目的记录 depositary.source 写原件地址 */
+/** 存托凭证比例、直接上市股份和两地交易代码的逐条披露原件 */
 export const ADR_UNIT_SOURCES_FILE = 'src/data/details/adrUnitSources.json'
 /** SEC 官方代码表（scripts/fetch-sec-tickers.mjs 抓取，只留主数据里的美股）：美股交易所优先取它，其次 yfinance（usExchanges.json） */
 export const SEC_TICKERS_FILE = 'data-raw/sec-tickers/company-tickers-exchange.json'
@@ -227,6 +227,18 @@ export function buildSecurityMaster(input) {
     if (aName && hRec.name !== aName) hRec.aliases = uniqAliases(hRec.name ?? '', [...hRec.aliases, aName])
     related(a, h, 'A+H', 'ths-tab-hk.ah'); related(h, a, 'A+H', 'ths-tab-hk.ah')
   }
+  // 以申报文件的交易代码为准。不要靠删除「集团」「汽车」等字样猜发行人。
+  const disclosedHk = new Map()
+  for (const [code, unit] of Object.entries(input.adrUnitSources ?? {})) {
+    if (!unit.hkCode) continue
+    const us = securityId({ market: 'US', code })
+    const hk = securityId({ market: 'HK', code: unit.hkCode })
+    if (!us || !hk) throw new Error(`两地上市代码无效：${code} / ${unit.hkCode}`)
+    disclosedHk.set(us, hk)
+    if (![us, hk].every(id => records.has(id) && records.get(id).status !== 'inactive')) continue
+    related(us, hk, 'US+HK', unit.source)
+    related(hk, us, 'US+HK', unit.source)
+  }
   // 名称归并补充：同一发行人在 A/H、美股/港股两地都在研究池，但不在 A/H 溢价表（或美股 ADR 与港股二次上市）
   const byIssuer = new Map()
   for (const rec of records.values()) {
@@ -245,6 +257,7 @@ export function buildSecurityMaster(input) {
         continue
       }
       const pair = [x.market, y.market].sort().join('+')
+      if (pair === 'HK+US' && disclosedHk.has(x.market === 'US' ? x.id : y.id)) continue
       const rel = pair === 'CN+HK' ? 'A+H' : pair === 'HK+US' ? 'US+HK' : pair === 'CN+US' ? 'US+A' : pair
       if (!x.related?.some(r => r.id === y.id)) related(x.id, y.id, rel, 'name-match')
     }

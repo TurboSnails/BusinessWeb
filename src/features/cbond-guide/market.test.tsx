@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { breakdownSentence, rowYearAgo } from './market'
+import { breakdownSentence, metricNote, rowYearAgo } from './market'
 import type { Market } from './types'
 
 type Row = Market['history'][number]
@@ -29,5 +29,16 @@ describe('市场位置：拆开看双低值', () => {
     expect(text).toContain('主要来自价格')
     expect(text).not.toContain('正股跌得更多')
     expect(breakdownSentence([['2026-06-01', 110, 30, 140, 300], ['2026-12-07', 130, 31, 161, 300]])).toBeNull()
+  })
+
+  it('溢价率注释按 latest 分位比较，不写死「比价格高得多」', () => {
+    const base = {
+      date: '2026-12-07', medPrice: 123.68, medPremium: 65.19, medDoubleLow: 197.73, n: 312,
+      pctPrice: 40, pctPremium: 90, pctDoubleLow: 80,
+    }
+    expect(metricNote('premium', history, base)).toContain('比价格高得多')
+    expect(metricNote('premium', history, { ...base, pctPrice: 90, pctPremium: 40 })).toContain('比价格更靠低位')
+    expect(metricNote('premium', history, { ...base, pctPrice: 50, pctPremium: 55 })).toContain('差不多')
+    expect(metricNote('premium', history, base)).toContain('截至 2026-12-07 收盘')
   })
 })

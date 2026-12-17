@@ -1,10 +1,23 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import { readFileSync } from 'node:fs'
 import { bondAlert, buildAlerts, lastTradeDateFor, monitorCodes, normalizeRow, upcomingPeriods } from './lib/cbond-guide-alerts.mjs'
 import { unwrapDataset } from './lib/dataset-envelope.mjs'
 import { envelopeFor } from './lib/dataset-specs.mjs'
 
 const AS_OF = '2026-12-07'
+
+test('核对过的兑付日期和原件覆盖推算值，投资者到账日与登记日分开', () => {
+  const overrides = JSON.parse(readFileSync(new URL('../data-raw/cbond-guide/overrides.json', import.meta.url), 'utf8'))
+  for (const [code, payment, id] of [['113042', '2027-01-25', '1225721518'], ['123091', '2026-12-23', '1225730523'], ['127110', '2027-01-06', '1225729288']]) {
+    const row = normalizeRow({ ...guanghe, SECURITY_CODE: code, EXECUTE_REASON_SH: code === '127110' ? '4' : '5' })
+    const result = bondAlert(row, '', overrides[code], '2026-12-17')
+    assert.equal(result.dateSource, 'override')
+    assert.ok(result.officialUrl.endsWith('/' + id + '.PDF'))
+    assert.equal(result.paymentDate, payment)
+    assert.ok(result.lastTradeDate < result.lastConvertDate && result.recordDate < payment)
+  }
+})
 const CHECKED = '2026-12-06T16:40:00.000Z'
 const guanghe = {
   SECURITY_CODE: '127110', SECURITY_NAME_ABBR: '广核转债',

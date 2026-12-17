@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { loadDataJson } from '../../utils/dataJson'
 import { categoryOf } from './CrossSummary'
+import { classifyExits, isDisplayHolding, optionsNotRelisted, prevOptionNotional } from './exits'
 import { fmtUsd, fmtWeight } from './format'
 import HoldingsTable, { type GroupFilter } from './HoldingsTable'
 import { CONFIDENTIAL_HINT } from './MasterCards'
@@ -227,11 +228,24 @@ function TickerChip({ ticker, tickers, issuer, note, refs }: {
     : <span className="mh-tchip" title={issuer}>{text}</span>
 }
 
-/** 这一季动了哪些：新进按行业或主题归组，清仓注明上期占比；超过 12 个折叠 */
+function sideLeftNote(row: HoldingRow): string {
+  const bits = [
+    row.options.some(o => o.putCall === 'Call') ? '看涨' : null,
+    row.options.some(o => o.putCall === 'Put') ? '看跌' : null,
+    (row.other?.length ?? 0) > 0 ? '可转债等' : null,
+  ].filter(Boolean)
+  return bits.length ? `仍留${bits.join('·')}` : '仍有其他持仓'
+}
+
+/** 这一季动了哪些：新进按行业或主题归组；真正清仓与「清股票仍留期权/可转债」分开；上季期权本季未再列出单说；超过 12 个折叠 */
 function Changes({ master, groupOf, refs }: { master: MasterEntry; groupOf: GroupOf; refs: CompanyRefIndex | null | undefined }): JSX.Element {
   const [openNew, setOpenNew] = useState(false)
   const [openExit, setOpenExit] = useState(false)
+  const [openSide, setOpenSide] = useState(false)
+  const [openOpt, setOpenOpt] = useState(false)
   const added = useMemo(() => master.holdings.filter(row => row.shares > 0 && hasComparison(row) && row.action === 'new'), [master])
+  const { cleared, stockGoneSideLeft } = useMemo(() => classifyExits(master), [master])
+  const optionsGone = useMemo(() => optionsNotRelisted(master), [master])
   const groups = useMemo(() => {
     const map = new Map<string, HoldingRow[]>()
     for (const row of [...added].sort((a, b) => b.value - a.value)) {
@@ -243,7 +257,6 @@ function Changes({ master, groupOf, refs }: { master: MasterEntry; groupOf: Grou
       || b[1].length - a[1].length
       || b[1].reduce((s, r) => s + r.value, 0) - a[1].reduce((s, r) => s + r.value, 0))
   }, [added, groupOf])
-  const exits = [...master.exits].sort((a, b) => b.prevWeight - a.prevWeight)
 
   let budget = openNew ? Infinity : CHIP_LIMIT
   const shownGroups = groups.map(([g, rows]) => {
@@ -251,7 +264,9 @@ function Changes({ master, groupOf, refs }: { master: MasterEntry; groupOf: Grou
     budget -= take
     return { g, rows, shown: rows.slice(0, take) }
   }).filter(x => x.shown.length)
-  const shownExits = openExit ? exits : exits.slice(0, CHIP_LIMIT)
+  const shownExits = openExit ? cleared : cleared.slice(0, CHIP_LIMIT)
+  const shownSide = openSide ? stockGoneSideLeft : stockGoneSideLeft.slice(0, CHIP_LIMIT)
+  const shownOpt = openOpt ? optionsGone : optionsGone.slice(0, CHIP_LIMIT)
 
   return (
     <div className="mh-changes">
@@ -273,17 +288,67 @@ function Changes({ master, groupOf, refs }: { master: MasterEntry; groupOf: Grou
         )}
       </div>
       <div className="mh-changes__col">
-        <h4 className="mh-changes__title"><span className="mh-tag mh-act--exit"><span aria-hidden="true" className="mh-tag__glyph">✕</span>本季清仓</span> {exits.length} 家</h4>
-        {!exits.length && <p className="mh-empty">上季的持仓一家都没清掉。</p>}
-        {exits.length > 0 && (
+        <h4 className="mh-changes__title"><span className="mh-tag mh-act--exit"><span aria-hidden="true" className="mh-tag__glyph">✕</span>本季清仓</span> {cleared.length} 家</h4>
+        {!cleared.length && !stockGoneSideLeft.length && <p className="mh-empty">上季的持仓一家都没清掉。</p>}
+        {!cleared.length && stockGoneSideLeft.length > 0 && <p className="mh-empty">下列公司本季未列股票，但仍有期权或可转债。</p>}
+        {cleared.length > 0 && (
           <span className="mh-tchips">
             {shownExits.map(exit => <TickerChip key={exit.key} ticker={exit.ticker} issuer={exit.issuer} note={`上期 ${fmtWeight(exit.prevWeight)}`} refs={refs} />)}
           </span>
         )}
-        {exits.length > CHIP_LIMIT && (
+        {cleared.length > CHIP_LIMIT && (
           <button type="button" className="mh-more" aria-expanded={openExit} onClick={() => setOpenExit(v => !v)}>
-            {openExit ? '收起' : `再看 ${exits.length - CHIP_LIMIT} 家`}
+            {openExit ? '收起' : `再看 ${cleared.length - CHIP_LIMIT} 家`}
           </button>
+        )}
+        {stockGoneSideLeft.length > 0 && (
+          <>
+            <h4 className="mh-changes__title">
+              <span className="mh-tag mh-act--side"><span aria-hidden="true" className="mh-tag__glyph">◇</span>股票已清，仍有期权或可转债</span> {stockGoneSideLeft.length} 家
+            </h4>
+            <p className="mh-lead">这些发行人上季有股票、本季股数为 0，但 13F 里还留着期权或可转债，不算整笔清仓。</p>
+            <span className="mh-tchips">
+              {shownSide.map(exit => (
+                <TickerChip
+                  key={exit.key}
+                  ticker={exit.ticker}
+                  issuer={exit.issuer}
+                  note={`${sideLeftNote(exit.residual)} · 上期股票 ${fmtWeight(exit.prevWeight)}`}
+                  refs={refs}
+                />
+              ))}
+            </span>
+            {stockGoneSideLeft.length > CHIP_LIMIT && (
+              <button type="button" className="mh-more" aria-expanded={openSide} onClick={() => setOpenSide(v => !v)}>
+                {openSide ? '收起' : `再看 ${stockGoneSideLeft.length - CHIP_LIMIT} 家`}
+              </button>
+            )}
+          </>
+        )}
+        {optionsGone.length > 0 && (
+          <>
+            <h4 className="mh-changes__title">
+              <span className="mh-tag mh-act--side"><span aria-hidden="true" className="mh-tag__glyph">◇</span>上季有期权、本季未再列出</span> {optionsGone.length} 家
+            </h4>
+            <p className="mh-lead">上季申报的期权在本季公开持仓中没有列出。仅凭两期快照，无法判断是到期、平仓还是其他原因。</p>
+            <span className="mh-tchips">
+              {shownOpt.map(row => (
+                <TickerChip
+                  key={row.key}
+                  ticker={row.ticker}
+                  tickers={row.tickers}
+                  issuer={row.issuer}
+                  note={`上季期权名义金额 ${fmtUsd(prevOptionNotional(row))}`}
+                  refs={refs}
+                />
+              ))}
+            </span>
+            {optionsGone.length > CHIP_LIMIT && (
+              <button type="button" className="mh-more" aria-expanded={openOpt} onClick={() => setOpenOpt(v => !v)}>
+                {openOpt ? '收起' : `再看 ${optionsGone.length - CHIP_LIMIT} 家`}
+              </button>
+            )}
+          </>
         )}
         {master.confidentialOmitted && <p className="mh-warn" role="note">{CONFIDENTIAL_HINT}</p>}
       </div>
@@ -302,6 +367,7 @@ export default function MasterAllocation({ master, sectors }: { master: MasterEn
   const ratio = (value: number): string => allocation.stockTotal > 0 ? `，相当于股票合计的 ${fmtWeight(value / allocation.stockTotal)}` : ''
   const groupOf = useMemo(() => narrativeGroupOf(sectors), [sectors])
   const filterGroup = useCallback((row: HoldingRow, kind: GroupFilter['kind']) => rowGroup(row, kind, sectors), [sectors])
+  const displayCount = useMemo(() => master.holdings.filter(isDisplayHolding).length, [master])
 
   // 换一位大师时清掉筛选与展开
   useEffect(() => { setFilter(null); setShowAll(false) }, [master.slug])
@@ -368,7 +434,7 @@ export default function MasterAllocation({ master, sectors }: { master: MasterEn
       </section>
 
       <section className="mh-block mh-block--table" aria-label={`${master.name}完整持仓表`} ref={tableRef}>
-        <BlockTitle title="全部持仓" period={master.period} extra={`${master.holdings.length} 家发行人`} />
+        <BlockTitle title="全部持仓" period={master.period} extra={`${displayCount} 家发行人`} />
         <HoldingsTable
           master={master}
           groupFilter={filter}

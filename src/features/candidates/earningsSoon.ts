@@ -2,9 +2,10 @@
 // 纯函数，不读网络；只给事实（日期、时段、是否确认、来源），不提示买卖。
 import { codeKey, venueOf } from './markets.js'
 import type { CandidateItem, CandidateMarket } from './validation.js'
+import { exchangeDays, hasReported, type ReportedLike } from '../earnings/nextCompanyEvent'
 
 /** earnings-calendar.json 条目里这里用到的字段 */
-export interface EarningsEntryLike {
+export interface EarningsEntryLike extends ReportedLike {
   market: CandidateMarket
   code: string
   name: string
@@ -31,18 +32,22 @@ const utc = (day: string): number => Date.parse(`${day}T00:00:00Z`)
 const keyOf = (market: CandidateMarket, code: string): string => { const v = venueOf(market); return `${v}:${codeKey(v, code)}` }
 
 /**
- * @param today   北京日期 YYYY-MM-DD
- * @param days    今天起往后多少天（含今天）
+ * @param now   时钟；各市场用交易所当地日裁窗口（不用北京日）
+ * @param days  当地今天起往后多少天（含今天）
  * 返回按日期排序；同一家只取最近一次。候选记在 us / ndx / adr 任一市场都能对上同一家美股。
+ * 已核实披露的不进「临近」（与财报周历一致）。
  */
-export function earningsSoon(candidates: CandidateItem[], entries: EarningsEntryLike[], today: string, days = 14): EarningsSoon[] {
+export function earningsSoon(candidates: CandidateItem[], entries: EarningsEntryLike[], now: Date = new Date(), days = 14): EarningsSoon[] {
   const wanted = new Map(candidates.map(c => [keyOf(c.market, c.code), c]))
+  const todayByVenue = exchangeDays(now)
   const best = new Map<string, EarningsSoon>()
   for (const e of entries) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(e.date)) continue
+    if (hasReported(e)) continue
     const k = keyOf(e.market, e.code)
     const cand = wanted.get(k)
     if (!cand) continue
+    const today = todayByVenue[venueOf(e.market)]
     const daysUntil = Math.round((utc(e.date) - utc(today)) / DAY_MS)
     if (daysUntil < 0 || daysUntil >= days) continue
     const old = best.get(k)

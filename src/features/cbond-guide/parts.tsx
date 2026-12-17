@@ -42,28 +42,36 @@ export function urgentName(alert: BondAlert) {
 }
 
 export function RiskAlert({ code, alert, now }: { code: string; alert: BondAlert; now: Date }) {
-  const trade = alert.lastTradeDate
-  const convert = alert.lastConvertDate
-  const stopped = trade && now.getTime() >= beijingTime(trade, '15:00')
-  const convertible = convert && now.getTime() < beijingTime(convert, '15:00')
-  const redeem = alert.kind === 'redeem' || alert.kind === 'maturity'
+  const { lastTradeDate: trade, lastConvertDate: convert, dateSource, paymentDate, officialUrl } = alert
   const maturity = alert.kind === 'maturity'
+  const redeem = alert.kind === 'redeem' || maturity
+  const rule = dateSource === 'rule'
+  const knownTrade = trade && covered(trade) ? trade : null
+  const knownConvert = convert && covered(convert) ? convert : null
+  const passed = knownTrade && now.getTime() >= beijingTime(knownTrade, '15:00')
+  const lastSession = knownTrade === beijingDate(now) && !passed
+  const source = rule ? '规则推算' : dateSource === 'override' ? '公告' : ''
+  const search = officialUrl?.includes('/fulltextSearch?')
   return (
     <article className="cg-danger" data-kind={alert.kind} role={maturity ? 'note' : 'alert'}>
       <h3>如你持有 {alert.name}（{code}）：{urgentName(alert)}</h3>
-      {maturity && !stopped && <p>不用急：若到期兑付价和现价接近，可以拿到期，也可以在最后交易日收盘前卖出。按这只券的报价和公告判断。</p>}
-      <p>{!trade || !covered(trade) ? '最后交易日待确认，请查公告。'
-        : stopped ? `已停止交易（最后交易日 ${dateLabel(trade)}）。`
-          : `最后交易日 ${dateLabel(trade)}，15:00 前可卖出。`}
-      {' '}{convert && covered(convert) && `最后转股日 ${dateLabel(convert)}。`}
-      {' '}{stopped && redeem && (convertible && covered(convert)
-        ? `可在 ${dateLabel(convert)} 15:00 前转股，或等待兑付。` : '请按公告确认后续兑付。')}
-      {' '}{redeem && alert.redeemPrice != null && (maturity
-        ? `到期按 ${number.format(alert.redeemPrice)} 元/张（含税）兑付。`
-        : `不处理将按 ${number.format(alert.redeemPrice)} 元/张（含税）赎回，通常明显低于市价。`)}</p>
-      {alert.noticeDate && <p>公告日 {dateLabel(alert.noticeDate)}{alert.recordDate && `；登记日 ${dateLabel(alert.recordDate)}`}。</p>}
-      {alert.dateSource === 'rule' && <p>最后交易日按交易所规则推算，以公告为准。</p>}
-      {alert.officialUrl && <a href={alert.officialUrl} target="_blank" rel="noreferrer">查看公告</a>}
+      <p>
+        {!knownTrade ? '最后交易日待确认，请查公告。'
+          : lastSession
+            ? `${source ? '按' + source + '，' : ''}今天${rule ? '可能' : ''}是最后交易日（${dateLabel(knownTrade)}），能否交易以盘面与公告为准。`
+            : `${source}最后交易日 ${dateLabel(knownTrade)}${passed ? '（已过当日 15:00）' : ''}。`}
+        {rule && '推算日期以交易所和发行人公告为准。'}
+        {knownConvert ? `最后转股日 ${dateLabel(knownConvert)}。` : convert && '最后转股日待确认，请查公告。'}
+        {passed && knownConvert && now.getTime() < beijingTime(knownConvert, '15:00') &&
+          '交易与转股截止时间不同，能否转股请核对公告及券商安排。'}
+      </p>
+      {redeem && alert.redeemPrice != null && (
+        <p>{maturity ? '到期兑付' : '强制赎回'}价格 {number.format(alert.redeemPrice)} 元/张（含税）。
+          {paymentDate && `${maturity ? '兑付资金发放日' : '投资者赎回款到账日'} ${dateLabel(paymentDate)}。`}
+        </p>
+      )}
+      {alert.noticeDate && <p>公告日 {dateLabel(alert.noticeDate)}{alert.recordDate && `，登记日 ${dateLabel(alert.recordDate)}`}。</p>}
+      {officialUrl && <a href={officialUrl} target="_blank" rel="noreferrer">{search ? '检索公告' : '查看公告'}</a>}
     </article>
   )
 }

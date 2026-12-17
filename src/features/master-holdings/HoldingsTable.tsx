@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react'
 import { ACTION_GLYPH, actionKind, actionTagText, holdNote, quarterSpan, type ActionKind } from './actions'
+import { isDisplayHolding, optionsNotRelisted } from './exits'
 import { fmtShares, fmtUsd, fmtWeight } from './format'
 import HoldingName from './HoldingName'
 import { useCompanyRefIndex } from './links'
@@ -89,12 +90,15 @@ export default function HoldingsTable({ master, groupFilter, groupOf, onClearGro
   const span = quarterSpan(master.period ? previousQuarterEnd(master.period) : null, master.period)
   const q = query.trim().toUpperCase()
 
-  const base = useMemo(() => master.holdings.filter(row => {
+  const displayHoldings = useMemo(() => master.holdings.filter(isDisplayHolding), [master])
+  const optionsGone = useMemo(() => optionsNotRelisted(master), [master])
+
+  const base = useMemo(() => displayHoldings.filter(row => {
     if (groupFilter && (!(row.shares > 0) || groupOf(row, groupFilter.kind) !== groupFilter.label)) return false
     if (q && !(row.ticker ?? '').toUpperCase().includes(q) && !row.issuer.toUpperCase().includes(q)
       && !(row.tickers ?? []).some(t => t.toUpperCase().includes(q))) return false
     return true
-  }), [master, groupFilter, groupOf, q])
+  }), [displayHoldings, groupFilter, groupOf, q])
 
   const counts = useMemo(() => {
     const c: Record<ActionFilter, number> = { all: base.length, new: 0, add: 0, trim: 0, hold: 0 }
@@ -113,13 +117,22 @@ export default function HoldingsTable({ master, groupFilter, groupOf, onClearGro
   }, [base, action, sort])
 
   const visible = showAll ? rows : rows.slice(0, PAGE_ROWS)
-  const maxWeight = Math.max(0.0001, ...master.holdings.map(r => r.weight))
+  const maxWeight = Math.max(0.0001, ...displayHoldings.map(r => r.weight))
   const filters = [
     groupFilter ? `${groupFilter.kind === 'sector' ? '行业' : '资产类型'}「${groupFilter.label}」` : null,
     action !== 'all' ? `动作「${ACTION_FILTERS.find(f => f.key === action)?.label}」` : null,
     q ? `搜索“${query.trim()}”` : null,
   ].filter((t): t is string => !!t)
   const clearAll = (): void => { setQuery(''); setAction('all'); onClearGroup() }
+  const hidden = master.holdings.length - displayHoldings.length
+  const otherHidden = Math.max(0, hidden - optionsGone.length)
+  const hiddenBits = [
+    optionsGone.length ? `${optionsGone.length} 家上季有期权、本季未再列出` : null,
+    otherHidden ? `${otherHidden} 条本季无持仓的记录未列入表内` : null,
+  ].filter(Boolean)
+  const totalLabel = hidden > 0
+    ? `（本季共持有 ${displayHoldings.length} 家${hiddenBits.length ? `，另有 ${hiddenBits.join('、')}` : ''}）`
+    : rows.length !== displayHoldings.length ? `（共 ${displayHoldings.length} 家发行人）` : ''
 
   const sortHeader = (key: SortKey, className: string | undefined, text: React.ReactNode): JSX.Element => (
     <th scope="col" className={className} aria-sort={sort === key ? (key === 'action' ? 'other' : 'descending') : undefined}>
@@ -155,7 +168,7 @@ export default function HoldingsTable({ master, groupFilter, groupOf, onClearGro
       </div>
 
       <p className="mh-holdings__status" role="status">
-        <span>显示 {visible.length} / {rows.length} 家{rows.length !== master.holdings.length ? `（共 ${master.holdings.length} 家发行人）` : ''}</span>
+        <span>显示 {visible.length} / {rows.length} 家{totalLabel}</span>
         {filters.length > 0 && (
           <>
             <span className="mh-holdings__filters">筛选：{filters.join('、')}</span>

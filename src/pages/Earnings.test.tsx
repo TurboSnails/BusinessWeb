@@ -6,8 +6,8 @@ import Earnings from './Earnings'
 import { calendar, item } from '../features/earnings/fixtures'
 import { CANDIDATES_KEY } from '../features/candidates/store'
 
-// 2026-11-16（周一）北京时间上午：本周 = 11/16–11/20
-const NOW = new Date('2026-11-16T02:00:00Z')
+// 2026-11-16（周一）美东上午：本周 = 11/16–11/20（条目日期按交易所当地日，不再用北京凌晨误判成周日）
+const NOW = new Date('2026-11-16T15:00:00Z')
 const okFetch = (body: unknown) => vi.fn(async () => ({ ok: true, json: async () => body }))
 const renderPage = (now = NOW) => render(<MemoryRouter><Earnings now={now} /></MemoryRouter>)
 const Search = () => <output data-testid="search">{useLocation().search}</output>
@@ -92,6 +92,46 @@ describe('财报前瞻页', () => {
     expect(moutai.textContent).toContain('净利同比 −0.3%')
   })
 
+  it('周历剔除已核实披露：有结果的条目不进本周卡片，只出现在「近两周已公布」；筛选计数同步剔除', async () => {
+    const reportedInWeek = item({
+      code: 'NDSN', name: '诺信', date: '2026-11-17', time: 'unknown', confirmed: false,
+      result: { epsActual: 3.52, epsEstimate: 3.4, surprisePct: 3.5, revenueActual: 1e9, revenueYoY: 2, currency: 'USD', asOf: '2026-11-17', source: 'yahoo' },
+    })
+    vi.stubGlobal('fetch', okFetch(calendar({ items: [...calendar().items, reportedInWeek] })))
+    // 美东 11-17 下午：诺信日期已到且有结果 → 周历排除，已公布收录
+    renderPage(new Date('2026-11-17T18:00:00Z'))
+    await screen.findByRole('article', { name: '英伟达 财报' })
+    expect(screen.queryByRole('article', { name: '诺信 财报' })).toBeNull()
+    // fixture 本周未披露：NVDA/WMT/ZZZ/腾讯 = 4；诺信已剔除，芯片数与卡片一致
+    expect(screen.getByRole('button', { name: '全部 4' })).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: '近两周已公布' }))
+    expect(screen.getByRole('article', { name: '诺信 已公布' }).textContent).toContain('EPS $3.52')
+  })
+
+  it('过了交易所当地日且无结果：卡片提示「日期已过，结果待核」', async () => {
+    const overdue = item({ code: 'LEN', name: '莱纳', date: '2026-11-16', time: 'amc', confirmed: true, result: null })
+    vi.stubGlobal('fetch', okFetch(calendar({ items: [overdue] })))
+    renderPage(new Date('2026-11-17T18:00:00Z'))
+    const card = await screen.findByRole('article', { name: '莱纳 财报' })
+    expect(card.textContent).toContain('日期已过，结果待核')
+    expect(card.textContent).not.toContain('已确认')
+  })
+
+  it('北京已入周末、美东仍周五：周列按美东不跳到「下周」', async () => {
+    // 2026-11-14T02:00Z = 北京周六 10:00、美东周五 21:00（11-13）
+    const cal = calendar({ items: [
+      item({ code: 'FRI', name: '周五公司', date: '2026-11-13', time: 'amc', confirmed: true }),
+      item({ code: 'NXT', name: '下周一公司', date: '2026-11-16', time: 'bmo', confirmed: true }),
+    ] })
+    vi.stubGlobal('fetch', okFetch(cal))
+    renderPage(new Date('2026-11-14T02:00:00Z'))
+    expect(await screen.findByRole('button', { name: '本周 11/9–11/13' })).toBeTruthy()
+    expect(screen.getByRole('article', { name: '周五公司 财报' })).toBeTruthy()
+    expect(screen.queryByRole('article', { name: '下周一公司 财报' })).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: '下周 11/16–11/20' }))
+    expect(screen.getByRole('article', { name: '下周一公司 财报' })).toBeTruthy()
+  })
+
   it('A 股预告 / 快报视图', async () => {
     vi.stubGlobal('fetch', okFetch(calendar()))
     renderPage()
@@ -112,14 +152,15 @@ describe('财报前瞻页', () => {
     expect(screen.getByRole('note', { name: '数据更新时间' }).textContent).toContain('核验日期 2026-11-14')
   })
 
-  it('加载失败显示错误；周末时第一页签是下周', async () => {
+  it('加载失败显示错误；美东周末时第一页签是下周', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false, json: async () => ({}) })))
     renderPage(new Date('2026-11-14T02:00:00Z'))
     await waitFor(() => expect(screen.getByRole('alert').textContent).toContain('数据暂时取不到'))
     expect(screen.getByRole('button', { name: '重试' })).toBeTruthy()
     cleanup()
     vi.stubGlobal('fetch', okFetch(calendar()))
-    renderPage(new Date('2026-11-14T02:00:00Z'))
+    // 美东周六凌晨：周列跳到下一周（不再用北京周六误判）
+    renderPage(new Date('2026-11-15T08:00:00Z'))
     expect(await screen.findByRole('button', { name: '下周 11/16–11/20' })).toBeTruthy()
     expect(screen.getByRole('button', { name: '再下周 11/23–11/27' })).toBeTruthy()
   })

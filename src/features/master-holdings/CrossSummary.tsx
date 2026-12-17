@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react'
 import { Segmented, TableWrap } from '../../components/ui'
+import { classifyExits } from './exits'
 import { GroupDates, fmtUsd, fmtWeight, rowAction } from './MasterCards'
 import { issuerBuckets, normalizeTicker, representativeTicker } from './picks'
 import type { HoldingRow, MasterEntry } from './types'
@@ -99,7 +100,7 @@ function optionChange(row: HoldingRow, kind: 'Put' | 'Call'): string {
 
 type SignalRow = { master: MasterEntry; category: Exclude<Category, 'other'>; row: HoldingRow }
 type OtherOptions = { master: MasterEntry; puts: number; calls: number; prevPuts: number; prevCalls: number; count: number; comparable: boolean }
-type SignalExit = { master: MasterEntry; category: Exclude<Category, 'other'>; label: string; prevWeight: number }
+type SignalExit = { master: MasterEntry; category: Exclude<Category, 'other'>; label: string; prevWeight: number; sideLeft: boolean }
 type Principal = { master: MasterEntry; count: number; value: number; principal: number }
 
 function macroSignals(masters: MasterEntry[]): { rows: SignalRow[]; exits: SignalExit[]; others: OtherOptions[]; principals: Principal[] } {
@@ -132,9 +133,14 @@ function macroSignals(masters: MasterEntry[]): { rows: SignalRow[]; exits: Signa
         other.comparable = false
       }
     }
-    for (const exit of master.exits) {
+    const { cleared, stockGoneSideLeft } = classifyExits(master)
+    for (const exit of cleared) {
       const category = categoryOf(exit)
-      if (category !== 'other') exits.push({ master, category, label: exit.ticker ?? exit.issuer, prevWeight: exit.prevWeight })
+      if (category !== 'other') exits.push({ master, category, label: exit.ticker ?? exit.issuer, prevWeight: exit.prevWeight, sideLeft: false })
+    }
+    for (const exit of stockGoneSideLeft) {
+      const category = categoryOf(exit)
+      if (category !== 'other') exits.push({ master, category, label: exit.ticker ?? exit.issuer, prevWeight: exit.prevWeight, sideLeft: true })
     }
     if (other.count || other.prevPuts || other.prevCalls) others.push(other)
     if (principal.count) principals.push(principal)
@@ -187,8 +193,11 @@ function MacroSignals({ masters }: { masters: MasterEntry[] }): JSX.Element {
           </table>
         </TableWrap>
       ) : <p className="mh-empty">宏观组本期没有指数、黄金或国债类持仓。</p>}
-      {exits.length > 0 && (
-        <p className="mh-changes-line"><strong>本季清仓</strong> {exits.map(e => `${e.master.name}：${e.label}（${CATEGORY_LABEL[e.category]}，上期 ${fmtWeight(e.prevWeight)}）`).join('；')}</p>
+      {exits.filter(e => !e.sideLeft).length > 0 && (
+        <p className="mh-changes-line"><strong>本季清仓</strong> {exits.filter(e => !e.sideLeft).map(e => `${e.master.name}：${e.label}（${CATEGORY_LABEL[e.category]}，上期 ${fmtWeight(e.prevWeight)}）`).join('；')}</p>
+      )}
+      {exits.filter(e => e.sideLeft).length > 0 && (
+        <p className="mh-changes-line"><strong>股票已清，仍有期权或可转债</strong> {exits.filter(e => e.sideLeft).map(e => `${e.master.name}：${e.label}（${CATEGORY_LABEL[e.category]}，上期股票 ${fmtWeight(e.prevWeight)}）`).join('；')}</p>
       )}
       {others.length > 0 && (
         <p className="mh-changes-line"><strong>{CATEGORY_LABEL.other}</strong> {others.map(otherText).join('；')}</p>

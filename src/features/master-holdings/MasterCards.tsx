@@ -83,6 +83,15 @@ export function edgarFilingsUrl(cik: string): string {
   return `https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${cik}&type=13F-HR&dateb=&owner=include&count=40`
 }
 
+/**
+ * 查新申报用的 CIK：优先取原件 URL 路径里的申报主体；
+ * 数据里的 cik 偶发是旧实体（如潘兴广场、Oaktree），跟当前 edgarUrl 不一致。
+ */
+export function edgarBrowseCik(master: Pick<MasterEntry, 'cik' | 'edgarUrl'>): string {
+  const fromUrl = master.edgarUrl ? /\/data\/(\d+)\//.exec(master.edgarUrl) : null
+  return fromUrl?.[1] ?? master.cik
+}
+
 export function freshnessDetail(master: MasterEntry, level: MasterFreshness['level']): string {
   const deadline = master.nextDeadline ?? '未知'
   if (master.status === 'no-filing') return '本站没有找到这位的 13F 申报。'
@@ -160,7 +169,7 @@ function MasterStatus({ master, level }: { master: MasterEntry; level: MasterFre
       {notes.map(text => <p key={text} className="mh-note" role="note">{text}</p>)}
       <p className="mh-links">
         {master.edgarUrl && <a href={master.edgarUrl} target="_blank" rel="noopener noreferrer">EDGAR 原件</a>}
-        {level !== 'latest' && <a href={edgarFilingsUrl(master.cik)} target="_blank" rel="noopener noreferrer">去 EDGAR 查新申报</a>}
+        {level !== 'latest' && <a href={edgarFilingsUrl(edgarBrowseCik(master))} target="_blank" rel="noopener noreferrer">去 EDGAR 查新申报</a>}
       </p>
     </>
   )
@@ -214,7 +223,7 @@ export default function MasterCards({ masters, checkedAt, today, hrefFor, footer
                       warnings={masterWarnings(master)}
                     />
                     {stale && (
-                      <a className="mh-card__edgar" href={edgarFilingsUrl(master.cik)} target="_blank" rel="noopener noreferrer">已过期：去 EDGAR 查新申报</a>
+                      <a className="mh-card__edgar" href={edgarFilingsUrl(edgarBrowseCik(master))} target="_blank" rel="noopener noreferrer">已过期：去 EDGAR 查新申报</a>
                     )}
                   </li>
                 )

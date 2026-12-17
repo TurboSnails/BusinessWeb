@@ -176,6 +176,17 @@ test('全仓：所有数据文件的 market:code 键都能在主数据找到', (
   assert.deepEqual(master.unresolved.keys, [])
 })
 
+test('两地代码以发行人披露为准，不因简称相同误连另一家港股', () => {
+  const doc = buildSecurityMaster({
+    ...emptyInput(),
+    companyIndex: [{ m: 'adr', c: 'JD', n: '京东' }, { m: 'hk', c: '09618', n: '京东集团-SW' }, { m: 'hk', c: '09999', n: '京东' }],
+    adrUnitSources: { JD: { hkCode: '09618', source: 'https://www.sec.gov/example' } },
+  })
+  const idx = createMasterIndex(doc)
+  assert.deepEqual(idx.get('US.JD').related.map(r => r.id), ['HK.09618'])
+  assert.equal(idx.get('HK.09999').related, undefined)
+})
+
 test('全仓：研究池美股都有交易所，存托凭证都有证券单位且与一手来源表一致', () => {
   const pool = new Set(master.records.filter(r => r.legacyKeys.length).map(r => r.id))
   assert.deepEqual(master.unresolved.usExchangeUnknown.filter(id => pool.has(id)), [], '研究池美股交易所未知：运行 node scripts/fetch-sec-tickers.mjs 后再 node scripts/build-security-master.mjs；SEC 表也没有的写进 usExchanges.json 并注明来源')
@@ -183,6 +194,9 @@ test('全仓：研究池美股都有交易所，存托凭证都有证券单位�
   assert.deepEqual(master.unresolved.depositaryUnknown, [], 'adr 分组里有公司没写「证券单位」')
   assert.deepEqual(master.unresolved.unitSourceMismatch, [], '研究页「证券单位」与 adrUnitSources.json 不一致')
   const sources = JSON.parse(readFileSync(join(ROOT, 'src/data/details/adrUnitSources.json'), 'utf8')).units
+  for (const rec of master.records.filter(r => r.depositary)) {
+    assert.ok(sources[rec.code], `${rec.code} 尚缺美国交易单位的一手披露`)
+  }
   for (const [code, u] of Object.entries(sources)) {
     assert.match(u.source, /^https:\/\/www\.sec\.gov\/Archives\/edgar\/data\//, `${code} 来源应为 EDGAR 原件`)
     assert.match(u.sourceFiled, /^\d{4}-\d{2}-\d{2}$/, code)
@@ -191,6 +205,13 @@ test('全仓：研究池美股都有交易所，存托凭证都有证券单位�
     const rec = index.resolveKey(`adr:${code}`)
     assert.equal(rec?.depositary?.form, u.form, code)
     if (u.form === 'ADS') assert.equal(rec.depositary.ordinaryPerUnit, u.ordinaryPerUnit, code)
+    if (u.hkCode) {
+      const hk = index.resolveKey(`hk:${u.hkCode}`)
+      assert.ok(hk, code)
+      assert.ok(hk.related.some(x => x.id === rec.id && x.source === u.source && x.rel === 'US+HK'), code)
+      assert.ok(rec.related.some(x => x.id === hk.id && x.source === u.source && x.rel === 'US+HK'), code)
+      assert.equal(rec.depositary.underlying, u.form === 'ADS' ? hk.id : null, code)
+    }
   }
 })
 

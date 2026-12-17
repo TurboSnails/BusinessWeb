@@ -97,6 +97,34 @@ describe('buildNarrative', () => {
     expect(text).toContain('卖得最多的是 B，几乎全卖了，只剩 10.0%')
   })
 
+  it('清股票但仍留期权时不写成清仓', () => {
+    const s = buildNarrative(master(
+      [
+        row('A', 90),
+        row('TXN', 0, { key: '882508', shares: 0, options: [{ putCall: 'Call', value: 3e7 }, { putCall: 'Put', value: 6e6 }] }),
+      ],
+      { exits: [{ key: '882508', issuer: 'Texas Instruments', ticker: 'TXN', prevWeight: 0.003 }] },
+    ))
+    const text = s.join('')
+    expect(text).toContain('TXN 的股票已清，但仍留期权或可转债')
+    expect(text).not.toContain('清仓了 1 家')
+    expect(text).not.toContain('清仓 1 家')
+  })
+
+  it('上季有期权、本季未再列出：点名但不称全部平仓；保密时不写', () => {
+    const holdings = [
+      row('A', 90),
+      row('IWM', 0, { shares: 0, prevOptions: [{ putCall: 'Call', value: 99_149_000 }] }),
+      row('SPY', 0, { shares: 0, prevOptions: [{ putCall: 'Call', value: 67_209_000 }] }),
+      row('META', 0, { shares: 0, prevOptions: [{ putCall: 'Call', value: 28_165_000 }] }),
+    ]
+    const text = buildNarrative(master(holdings)).join('')
+    expect(text).toContain('另有 3 家上季有期权、本季未再列出（如 IWM、SPY、META）')
+    expect(text).not.toMatch(/全部平仓|已全部平|平掉期权/)
+    const confidential = buildNarrative(master(holdings, { confidentialOmitted: true })).join('')
+    expect(confidential).not.toContain('本季未再列出')
+  })
+
   it('分散的组合写只数；没有股票时返回空', () => {
     const many = Array.from({ length: 40 }, (_, i) => row(`T${i}`, 10))
     expect(buildNarrative(master(many))[0]).toContain('前 5 大合计 12.5%，一共 40 只，撒得很开。')
@@ -158,8 +186,16 @@ describe('headline', () => {
     expect(headline(m([row('Q', 0, { shares: 0 })]))).toBeNull()
   })
 
-  it('quarterCounts 只算有上季可比的股票行', () => {
-    expect(quarterCounts(m(base, { exits: exits(2) }))).toEqual({ compared: 11, added: 4, adds: 3, trims: 2, holds: 2, exits: 2 })
+  it('quarterCounts 只算有上季可比的股票行；清仓与仍有其他持仓分开', () => {
+    expect(quarterCounts(m(base, { exits: exits(2) }))).toEqual({
+      compared: 11, added: 4, adds: 3, trims: 2, holds: 2, exits: 2, sideLeft: 0,
+    })
+    const withSide = m(
+      [...base, row('SIDE', 0, { key: 'SIDE', shares: 0, options: [{ putCall: 'Call', value: 1e6 }] })],
+      { exits: [...exits(1), { key: 'SIDE', issuer: 'Side', ticker: 'SIDE', prevWeight: 0.02 }] },
+    )
+    expect(quarterCounts(withSide)).toMatchObject({ exits: 1, sideLeft: 1 })
+    expect(headline(withSide)).toContain('股票已清，仍有期权等 1 家')
   })
 })
 

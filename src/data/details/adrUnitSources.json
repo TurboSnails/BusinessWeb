@@ -1,7 +1,7 @@
 {
- "description": "美股存托凭证「证券单位」一手来源（docs/TODO-投资工具优化.md 3.1）。scripts/review-adr-2026-10-07.py 据此写 src/data/details/adr.ts「证券单位」，scripts/lib/security-master.mjs 据此给 depositary.source。只收逐条读过原件的条目；未核的不写，研究页保持 [MISSING]。",
- "method": "读 SEC EDGAR 最新年报（20-F）封面 Section 12(b) 表或 Item 9/10/12 的 ADS 说明原文；再查年报之后的 EDGAR 申报（8-A12B / 25-NSE / F-6 / F-4），确认至 checkedAt 没有新的股权类别登记或比例变更（年报后的 8-A12B / 25-NSE 均为债券）。form=direct 表示美国交易的已是普通股本身。",
- "checkedAt": "2026-12-01",
+ "description": "美股非标普研究分组的交易单位及申报来源。证券主数据和公司页共用此表。hkCode 只列站内已收录并由发行人披露的对应港股。",
+ "method": "按条目列出的 SEC 申报原件核对美国交易证券、股份类别及比例。direct 表示美国上市的股份本身。2026-12-17 补核的条目还比对了此后至核对日的 F-6、8-A、25、年报修订等申报。各条核对日以自身 checkedAt 为准。",
+ "checkedAt": "2026-12-17",
  "units": {
   "ARM": {
    "form": "ADS",
@@ -13,6 +13,14 @@
    "sourceFiled": "2026-05-26",
    "checkedAt": "2026-12-01"
   },
+  "ASML": {
+   "form": "direct",
+   "quote": "Ordinary Shares ASML The Nasdaq Stock Market LLC",
+   "source": "https://www.sec.gov/Archives/edgar/data/937966/000162828026011378/asml-20251231.htm",
+   "sourceForm": "20-F",
+   "sourceFiled": "2026-02-25",
+   "checkedAt": "2026-12-17"
+  },
   "AZN": {
    "form": "direct",
    "since": "2026-02-02",
@@ -21,6 +29,62 @@
    "sourceForm": "20-F",
    "sourceFiled": "2026-02-24",
    "checkedAt": "2026-12-01"
+  },
+  "BABA": {
+   "form": "ADS",
+   "ordinaryPerUnit": 8,
+   "underlying": "普通股",
+   "quote": "American Depositary Shares, each representing eight Ordinary Shares",
+   "source": "https://www.sec.gov/Archives/edgar/data/1577552/000119312526231755/baba-20260331.htm",
+   "sourceForm": "20-F",
+   "sourceFiled": "2026-05-20",
+   "checkedAt": "2026-12-17",
+   "hkCode": "09988"
+  },
+  "BEKE": {
+   "form": "ADS",
+   "ordinaryPerUnit": 3,
+   "underlying": "普通股",
+   "shareClass": "A类",
+   "quote": "one American depositary share representing three Class A ordinary shares",
+   "source": "https://www.sec.gov/Archives/edgar/data/1809587/000110465926048109/beke-20251231x20f.htm",
+   "sourceForm": "20-F",
+   "sourceFiled": "2026-04-24",
+   "checkedAt": "2026-12-17"
+  },
+  "BHP": {
+   "form": "ADS",
+   "ordinaryPerUnit": 2,
+   "underlying": "普通股",
+   "quote": "Each American Depositary Receipt represents two ordinary shares",
+   "source": "https://www.sec.gov/Archives/edgar/data/811809/000119312526354647/bhp-20260630.htm",
+   "sourceForm": "20-F",
+   "sourceFiled": "2026-08-18",
+   "checkedAt": "2026-12-17"
+  },
+  "BIDU": {
+   "form": "ADS",
+   "ordinaryPerUnit": 8,
+   "underlying": "普通股",
+   "shareClass": "A类",
+   "quote": "each American depositary share representing eight Class A ordinary shares",
+   "source": "https://www.sec.gov/Archives/edgar/data/1329099/000119312526109289/d38065d20f.htm",
+   "sourceForm": "20-F",
+   "sourceFiled": "2026-03-17",
+   "checkedAt": "2026-12-17",
+   "hkCode": "09888"
+  },
+  "BILI": {
+   "form": "ADS",
+   "ordinaryPerUnit": 1,
+   "underlying": "普通股",
+   "shareClass": "Z类",
+   "quote": "American depositary shares, each representing one Class Z ordinary share",
+   "source": "https://www.sec.gov/Archives/edgar/data/1723690/000119312526157842/d91984d20f.htm",
+   "sourceForm": "20-F",
+   "sourceFiled": "2026-04-16",
+   "checkedAt": "2026-12-17",
+   "hkCode": "09626"
   },
   "BP": {
    "form": "ADS",
@@ -42,6 +106,22 @@
    "sourceFiled": "2026-02-13",
    "checkedAt": "2026-12-01"
   },
+  "CNI": {
+   "form": "direct",
+   "quote": "Common shares CNI New York Stock Exchange",
+   "source": "https://www.sec.gov/Archives/edgar/data/16868/000110465926010352/tm261145d1_40f.htm",
+   "sourceForm": "40-F",
+   "sourceFiled": "2026-02-04",
+   "checkedAt": "2026-12-17"
+  },
+  "CPNG": {
+   "form": "direct",
+   "quote": "Class A Common Stock, par value $0.0001 per share CPNG",
+   "source": "https://www.sec.gov/Archives/edgar/data/1834584/000183458426000086/cpng-20260930.htm",
+   "sourceForm": "10-Q",
+   "sourceFiled": "2026-11-03",
+   "checkedAt": "2026-12-17"
+  },
   "DEO": {
    "form": "ADS",
    "ordinaryPerUnit": 4,
@@ -51,6 +131,46 @@
    "sourceForm": "20-F",
    "sourceFiled": "2026-08-18",
    "checkedAt": "2026-12-01"
+  },
+  "E": {
+   "form": "ADS",
+   "ordinaryPerUnit": 2,
+   "underlying": "普通股",
+   "quote": "American Depositary Shares New York Stock Exchange (Which represent the right to receive two Shares)",
+   "source": "https://www.sec.gov/Archives/edgar/data/1002242/000155485526000390/e-20251231.htm",
+   "sourceForm": "20-F",
+   "sourceFiled": "2026-03-23",
+   "checkedAt": "2026-12-17"
+  },
+  "EDU": {
+   "form": "ADS",
+   "ordinaryPerUnit": 10,
+   "underlying": "普通股",
+   "quote": "American depositary shares, each representing ten common shares",
+   "source": "https://www.sec.gov/Archives/edgar/data/1372920/000119312526397192/d157159d20f.htm",
+   "sourceForm": "20-F",
+   "sourceFiled": "2026-09-22",
+   "checkedAt": "2026-12-17",
+   "hkCode": "09901"
+  },
+  "FUTU": {
+   "form": "ADS",
+   "ordinaryPerUnit": 8,
+   "underlying": "普通股",
+   "shareClass": "A类",
+   "quote": "one American depositary share representing eight Class A ordinary shares",
+   "source": "https://www.sec.gov/Archives/edgar/data/1754581/000110465926043451/futu-20251231x20f.htm",
+   "sourceForm": "20-F",
+   "sourceFiled": "2026-04-15",
+   "checkedAt": "2026-12-17"
+  },
+  "GRAB": {
+   "form": "direct",
+   "quote": "Class A ordinary shares, par value $0.000001 per share GRAB",
+   "source": "https://www.sec.gov/Archives/edgar/data/1855612/000185561226000020/ck0001855612-20251231.htm",
+   "sourceForm": "20-F",
+   "sourceFiled": "2026-03-06",
+   "checkedAt": "2026-12-17"
   },
   "GSK": {
    "form": "ADS",
@@ -73,6 +193,93 @@
    "sourceFiled": "2026-07-29",
    "checkedAt": "2026-12-01"
   },
+  "HMC": {
+   "form": "ADS",
+   "ordinaryPerUnit": 3,
+   "underlying": "普通股",
+   "quote": "American Depositary Shares, each representing three shares of Common Stock",
+   "source": "https://www.sec.gov/Archives/edgar/data/715153/000119312526274991/d116494d20f.htm",
+   "sourceForm": "20-F",
+   "sourceFiled": "2026-06-18",
+   "checkedAt": "2026-12-17"
+  },
+  "HSBC": {
+   "form": "ADS",
+   "ordinaryPerUnit": 5,
+   "underlying": "普通股",
+   "quote": "American Depositary Shares, each representing 5 Ordinary Shares",
+   "source": "https://www.sec.gov/Archives/edgar/data/1089113/000108911326000010/hsbc-20251231.htm",
+   "sourceForm": "20-F",
+   "sourceFiled": "2026-02-26",
+   "checkedAt": "2026-12-17",
+   "hkCode": "00005"
+  },
+  "HTHT": {
+   "form": "ADS",
+   "ordinaryPerUnit": 10,
+   "underlying": "普通股",
+   "quote": "American Depositary Shares , each representing ten ordinary shares",
+   "source": "https://www.sec.gov/Archives/edgar/data/1483994/000110465926048058/htht-20251231x20f.htm",
+   "sourceForm": "20-F",
+   "sourceFiled": "2026-04-24",
+   "checkedAt": "2026-12-17"
+  },
+  "IBN": {
+   "form": "ADS",
+   "ordinaryPerUnit": 2,
+   "underlying": "普通股",
+   "shareClass": "equity shares",
+   "quote": "American Depositary Shares, each representing two Equity Shares",
+   "source": "https://www.sec.gov/Archives/edgar/data/1103838/000095010326010820/dp249803_20f.htm",
+   "sourceForm": "20-F",
+   "sourceFiled": "2026-07-20",
+   "checkedAt": "2026-12-17"
+  },
+  "INFY": {
+   "form": "ADS",
+   "ordinaryPerUnit": 1,
+   "underlying": "普通股",
+   "shareClass": "equity shares",
+   "quote": "Each ADS currently represents one equity share",
+   "source": "https://www.sec.gov/Archives/edgar/data/1067491/000119312526270520/infy-20260331.htm",
+   "sourceForm": "20-F",
+   "sourceFiled": "2026-06-15",
+   "checkedAt": "2026-12-17"
+  },
+  "ITUB": {
+   "form": "ADS",
+   "ordinaryPerUnit": 1,
+   "underlying": "优先股",
+   "quote": "each representing one Preferred Share",
+   "source": "https://www.sec.gov/Archives/edgar/data/1132597/000113259726000132/itub-20251231.htm",
+   "sourceForm": "20-F",
+   "sourceFiled": "2026-04-30",
+   "checkedAt": "2026-12-17"
+  },
+  "JD": {
+   "form": "ADS",
+   "ordinaryPerUnit": 2,
+   "underlying": "普通股",
+   "shareClass": "A类",
+   "quote": "one American depositary share representing two Class A ordinary shares",
+   "source": "https://www.sec.gov/Archives/edgar/data/1549802/000119312526157870/d53690d20f.htm",
+   "sourceForm": "20-F",
+   "sourceFiled": "2026-04-16",
+   "checkedAt": "2026-12-17",
+   "hkCode": "09618"
+  },
+  "LI": {
+   "form": "ADS",
+   "ordinaryPerUnit": 2,
+   "underlying": "普通股",
+   "shareClass": "A类",
+   "quote": "American depositary shares, each representing two Class A ordinary shares",
+   "source": "https://www.sec.gov/Archives/edgar/data/1791706/000110465926041705/li-20251231x20f.htm",
+   "sourceForm": "20-F",
+   "sourceFiled": "2026-04-10",
+   "checkedAt": "2026-12-17",
+   "hkCode": "02015"
+  },
   "LYG": {
    "form": "ADS",
    "ordinaryPerUnit": 4,
@@ -83,6 +290,24 @@
    "sourceFiled": "2026-02-13",
    "checkedAt": "2026-12-01"
   },
+  "MELI": {
+   "form": "direct",
+   "quote": "Common Stock, $0.001 par value per share MELI",
+   "source": "https://www.sec.gov/Archives/edgar/data/1099590/000109959026000029/meli-20260930.htm",
+   "sourceForm": "10-Q",
+   "sourceFiled": "2026-11-05",
+   "checkedAt": "2026-12-17"
+  },
+  "MNSO": {
+   "form": "ADS",
+   "ordinaryPerUnit": 4,
+   "underlying": "普通股",
+   "quote": "each American depositary share representing four ordinary shares",
+   "source": "https://www.sec.gov/Archives/edgar/data/1815846/000110465926078419/tm2618531d1_20fa.htm",
+   "sourceForm": "20-F/A",
+   "sourceFiled": "2026-06-29",
+   "checkedAt": "2026-12-17"
+  },
   "MUFG": {
    "form": "ADS",
    "ordinaryPerUnit": 1,
@@ -92,6 +317,37 @@
    "sourceForm": "20-F",
    "sourceFiled": "2026-07-06",
    "checkedAt": "2026-12-01"
+  },
+  "NIO": {
+   "form": "ADS",
+   "ordinaryPerUnit": 1,
+   "underlying": "普通股",
+   "shareClass": "A类",
+   "quote": "American depositary shares (each representing one Class A ordinary share)",
+   "source": "https://www.sec.gov/Archives/edgar/data/1736541/000110465926041765/nio-20251231x20f.htm",
+   "sourceForm": "20-F",
+   "sourceFiled": "2026-04-10",
+   "checkedAt": "2026-12-17",
+   "hkCode": "09866"
+  },
+  "NTES": {
+   "form": "ADS",
+   "ordinaryPerUnit": 5,
+   "underlying": "普通股",
+   "quote": "American Depositary Shares, each representing five ordinary shares",
+   "source": "https://www.sec.gov/Archives/edgar/data/1110646/000110465926043468/ntes-20251231x20f.htm",
+   "sourceForm": "20-F",
+   "sourceFiled": "2026-04-15",
+   "checkedAt": "2026-12-17",
+   "hkCode": "09999"
+  },
+  "NU": {
+   "form": "direct",
+   "quote": "Class A ordinary shares , par value US$0.000006666666667 per share NU",
+   "source": "https://www.sec.gov/Archives/edgar/data/1691493/000129281426002166/nuform20f_2025.htm",
+   "sourceForm": "20-F",
+   "sourceFiled": "2026-04-08",
+   "checkedAt": "2026-12-17"
   },
   "NVO": {
    "form": "ADS",
@@ -114,6 +370,25 @@
    "sourceFiled": "2026-02-04",
    "checkedAt": "2026-12-01"
   },
+  "ONC": {
+   "form": "ADS",
+   "ordinaryPerUnit": 13,
+   "underlying": "普通股",
+   "quote": "American Depositary Shares, each representing 13 Ordinary Shares",
+   "source": "https://www.sec.gov/Archives/edgar/data/1651308/000162828026070477/bgne-20260930.htm",
+   "sourceForm": "10-Q",
+   "sourceFiled": "2026-11-05",
+   "checkedAt": "2026-12-17",
+   "hkCode": "06160"
+  },
+  "PAGS": {
+   "form": "direct",
+   "quote": "Class A common shares, par value US$0.000025 PAGS",
+   "source": "https://www.sec.gov/Archives/edgar/data/1712807/000155485526001229/pags-20251231.htm",
+   "sourceForm": "20-F/A",
+   "sourceFiled": "2026-06-04",
+   "checkedAt": "2026-12-17"
+  },
   "PBR": {
    "form": "ADS",
    "ordinaryPerUnit": 2,
@@ -123,6 +398,17 @@
    "sourceForm": "20-F",
    "sourceFiled": "2026-04-09",
    "checkedAt": "2026-12-01"
+  },
+  "PDD": {
+   "form": "ADS",
+   "ordinaryPerUnit": 4,
+   "underlying": "普通股",
+   "shareClass": "A类",
+   "quote": "one American depositary share representing four Class A ordinary shares",
+   "source": "https://www.sec.gov/Archives/edgar/data/1737806/000110465926050727/pdd-20251231x20f.htm",
+   "sourceForm": "20-F",
+   "sourceFiled": "2026-04-29",
+   "checkedAt": "2026-12-17"
   },
   "RIO": {
    "form": "ADS",
@@ -135,6 +421,35 @@
    "sourceFiled": "2026-02-19",
    "checkedAt": "2026-12-01"
   },
+  "RY": {
+   "form": "direct",
+   "quote": "Common Shares RY New York Stock Exchange",
+   "source": "https://www.sec.gov/Archives/edgar/data/1000275/000119312526485878/d103274d40f.htm",
+   "sourceForm": "40-F",
+   "sourceFiled": "2026-12-03",
+   "checkedAt": "2026-12-17"
+  },
+  "SAP": {
+   "form": "ADS",
+   "ordinaryPerUnit": 1,
+   "underlying": "普通股",
+   "quote": "American Depositary Shares, each Representing one Ordinary Share",
+   "source": "https://www.sec.gov/Archives/edgar/data/1000184/000110465926020058/sap-20251231x20f.htm",
+   "sourceForm": "20-F",
+   "sourceFiled": "2026-02-26",
+   "checkedAt": "2026-12-17"
+  },
+  "SE": {
+   "form": "ADS",
+   "ordinaryPerUnit": 1,
+   "underlying": "普通股",
+   "shareClass": "A类",
+   "quote": "American Depositary Shares, each representing one Class A ordinary share",
+   "source": "https://www.sec.gov/Archives/edgar/data/1703399/000114036126015366/ef20067274_20f.htm",
+   "sourceForm": "20-F",
+   "sourceFiled": "2026-04-17",
+   "checkedAt": "2026-12-17"
+  },
   "SHEL": {
    "form": "ADS",
    "ordinaryPerUnit": 2,
@@ -144,6 +459,44 @@
    "sourceForm": "20-F",
    "sourceFiled": "2026-03-12",
    "checkedAt": "2026-12-01"
+  },
+  "SHOP": {
+   "form": "direct",
+   "quote": "Class A Subordinate Voting Shares SHOP",
+   "source": "https://www.sec.gov/Archives/edgar/data/1594805/000159480526000068/shop-20260930.htm",
+   "sourceForm": "10-Q",
+   "sourceFiled": "2026-11-03",
+   "checkedAt": "2026-12-17"
+  },
+  "SKHY": {
+   "form": "ADS",
+   "ordinaryPerUnit": 0.1,
+   "underlying": "普通股",
+   "quote": "Each ADS represents one-tenth of a share of our common stock",
+   "source": "https://www.sec.gov/Archives/edgar/data/2120882/000119312526299963/d32785d424b4.htm",
+   "sourceForm": "424B4",
+   "sourceFiled": "2026-07-10",
+   "checkedAt": "2026-12-17"
+  },
+  "SMFG": {
+   "form": "ADS",
+   "ordinaryPerUnit": 0.6,
+   "underlying": "普通股",
+   "quote": "each American Depositary Share representing 3/5 of one share",
+   "source": "https://www.sec.gov/Archives/edgar/data/1022837/000119312526283871/d118844d20f.htm",
+   "sourceForm": "20-F",
+   "sourceFiled": "2026-06-26",
+   "checkedAt": "2026-12-17"
+  },
+  "SNY": {
+   "form": "ADS",
+   "ordinaryPerUnit": 0.5,
+   "underlying": "普通股",
+   "quote": "American Depositary Shares, each representing one half of one ordinary share",
+   "source": "https://www.sec.gov/Archives/edgar/data/1121404/000162828026008403/sny-20251231.htm",
+   "sourceForm": "20-F",
+   "sourceFiled": "2026-02-17",
+   "checkedAt": "2026-12-17"
   },
   "SOFI": {
    "form": "direct",
@@ -165,6 +518,61 @@
    "sourceFiled": "2026-06-18",
    "checkedAt": "2026-12-01"
   },
+  "SPCX": {
+   "form": "direct",
+   "quote": "Class A Common Stock, $0.001 par value SPCX",
+   "source": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm",
+   "sourceForm": "10-Q",
+   "sourceFiled": "2026-10-22",
+   "checkedAt": "2026-12-17"
+  },
+  "SPOT": {
+   "form": "direct",
+   "quote": "Ordinary Shares (par value of €0.000625 per share) SPOT",
+   "source": "https://www.sec.gov/Archives/edgar/data/1639920/000162828026006874/ck0001639920-20251231.htm",
+   "sourceForm": "20-F",
+   "sourceFiled": "2026-02-10",
+   "checkedAt": "2026-12-17"
+  },
+  "STNE": {
+   "form": "direct",
+   "quote": "Class A common shares, par value US$0.000079365 per share Trading Symbol(s) STNE",
+   "source": "https://www.sec.gov/Archives/edgar/data/1745431/000207097926000170/stne-20251231.htm",
+   "sourceForm": "20-F",
+   "sourceFiled": "2026-04-23",
+   "checkedAt": "2026-12-17"
+  },
+  "TAL": {
+   "form": "ADS",
+   "adsPerShare": 3,
+   "ordinaryPerUnit": 0.333333,
+   "underlying": "普通股",
+   "shareClass": "A类",
+   "quote": "each three representing one Class A common share",
+   "source": "https://www.sec.gov/Archives/edgar/data/1499620/000110465926073410/tal-20260228x20f.htm",
+   "sourceForm": "20-F",
+   "sourceFiled": "2026-06-12",
+   "checkedAt": "2026-12-17"
+  },
+  "TCOM": {
+   "form": "ADS",
+   "ordinaryPerUnit": 1,
+   "underlying": "普通股",
+   "quote": "American depositary shares (each representing one ordinary share, par value US$0.00125 per share)",
+   "source": "https://www.sec.gov/Archives/edgar/data/1269238/000119312526183379/d27369d20f.htm",
+   "sourceForm": "20-F",
+   "sourceFiled": "2026-04-28",
+   "checkedAt": "2026-12-17",
+   "hkCode": "09961"
+  },
+  "TD": {
+   "form": "direct",
+   "quote": "Common Shares TD New York Stock Exchange",
+   "source": "https://www.sec.gov/Archives/edgar/data/947263/000094726326000100/40f20261031.htm",
+   "sourceForm": "40-F",
+   "sourceFiled": "2026-12-03",
+   "checkedAt": "2026-12-17"
+  },
   "TM": {
    "form": "ADS",
    "ordinaryPerUnit": 10,
@@ -174,6 +582,18 @@
    "sourceForm": "20-F",
    "sourceFiled": "2026-06-10",
    "checkedAt": "2026-12-01"
+  },
+  "TME": {
+   "form": "ADS",
+   "ordinaryPerUnit": 2,
+   "underlying": "普通股",
+   "shareClass": "A类",
+   "quote": "each ADS represents two Class A ordinary shares",
+   "source": "https://www.sec.gov/Archives/edgar/data/1744676/000119312526160257/tme-20251231.htm",
+   "sourceForm": "20-F",
+   "sourceFiled": "2026-04-17",
+   "checkedAt": "2026-12-17",
+   "hkCode": "01698"
   },
   "TSM": {
    "form": "ADS",
@@ -204,6 +624,48 @@
    "sourceFiled": "2026-03-12",
    "checkedAt": "2026-12-01"
   },
+  "VALE": {
+   "form": "ADS",
+   "ordinaryPerUnit": 1,
+   "underlying": "普通股",
+   "quote": "each representing one common share of Vale",
+   "source": "https://www.sec.gov/Archives/edgar/data/917851/000129281426001844/valeform20f_2025.htm",
+   "sourceForm": "20-F",
+   "sourceFiled": "2026-03-27",
+   "checkedAt": "2026-12-17"
+  },
+  "VIPS": {
+   "form": "ADS",
+   "ordinaryPerUnit": 0.2,
+   "underlying": "普通股",
+   "shareClass": "A类",
+   "quote": "each representing 0.2 Class A ordinary shares",
+   "source": "https://www.sec.gov/Archives/edgar/data/1529192/000110465926044015/vips-20251231x20f.htm",
+   "sourceForm": "20-F",
+   "sourceFiled": "2026-04-16",
+   "checkedAt": "2026-12-17"
+  },
+  "XPEV": {
+   "form": "ADS",
+   "ordinaryPerUnit": 2,
+   "underlying": "普通股",
+   "shareClass": "A类",
+   "quote": "American Depositary Shares, each representing two Class A ordinary shares",
+   "source": "https://www.sec.gov/Archives/edgar/data/1810997/000119312526157849/d36361d20f.htm",
+   "sourceForm": "20-F",
+   "sourceFiled": "2026-04-16",
+   "checkedAt": "2026-12-17",
+   "hkCode": "09868"
+  },
+  "YUMC": {
+   "form": "direct",
+   "quote": "Common Stock, par value $0.01 per share YUMC",
+   "source": "https://www.sec.gov/Archives/edgar/data/1673358/000119312526448295/yumc-20260930.htm",
+   "sourceForm": "10-Q",
+   "sourceFiled": "2026-11-05",
+   "checkedAt": "2026-12-17",
+   "hkCode": "09987"
+  },
   "ZTO": {
    "form": "ADS",
    "ordinaryPerUnit": 1,
@@ -213,7 +675,8 @@
    "source": "https://www.sec.gov/Archives/edgar/data/1677250/000110465926044613/zto-20251231x20f.htm",
    "sourceForm": "20-F",
    "sourceFiled": "2026-04-17",
-   "checkedAt": "2026-12-01"
+   "checkedAt": "2026-12-01",
+   "hkCode": "02057"
   }
  }
 }

@@ -7,6 +7,7 @@
 //   5. 期权名义值与上季同一批公司相比的方向（有 prevOptions 时）
 //   6. 核验失败、保密省略的提醒
 // 超过 5 句时把 2、3 合成一句；不足 3 句时补「钱最多的行业」。
+import { classifyExits, optionsNotRelisted } from './exits'
 import { fmtUsd, fmtWeight } from './format'
 import { hasComparison } from './picks'
 import type { HoldingRow, MasterEntry } from './types'
@@ -106,11 +107,29 @@ function sentenceNew(added: HoldingRow[], total: number, groupOf: GroupOf): stri
 }
 
 function sentenceExits(master: MasterEntry): string {
-  const exits = [...master.exits].sort((a, b) => b.prevWeight - a.prevWeight)
-  if (!exits.length) return '上季的持仓一家都没清掉。'
-  const named = exits.slice(0, 3).map(e => `${label(e)}（${fmtWeight(e.prevWeight)}）`)
-  if (exits.length === 1) return `清仓了 1 家：${named[0]}，括号里是它上季的占比。`
-  return `清仓 ${exits.length} 家，上季占比最大的是 ${named.join('、')}。`
+  const { cleared, stockGoneSideLeft } = classifyExits(master)
+  const optionsGone = optionsNotRelisted(master)
+  if (!cleared.length && !stockGoneSideLeft.length && !optionsGone.length) return '上季的持仓一家都没清掉。'
+  const parts: string[] = []
+  if (cleared.length) {
+    const named = cleared.slice(0, 3).map(e => `${label(e)}（${fmtWeight(e.prevWeight)}）`)
+    parts.push(cleared.length === 1
+      ? `清仓了 1 家：${named[0]}，括号里是它上季的占比`
+      : `清仓 ${cleared.length} 家，上季占比最大的是 ${named.join('、')}`)
+  }
+  if (stockGoneSideLeft.length) {
+    const named = stockGoneSideLeft.slice(0, 3).map(e => label(e))
+    parts.push(stockGoneSideLeft.length === 1
+      ? `${named[0]} 的股票已清，但仍留期权或可转债`
+      : `另有 ${stockGoneSideLeft.length} 家股票已清、仍留期权或可转债（如 ${named.join('、')}）`)
+  }
+  if (optionsGone.length) {
+    const named = optionsGone.slice(0, 3).map(e => label(e))
+    parts.push(optionsGone.length === 1
+      ? `${named[0]} 上季有期权、本季未再列出`
+      : `另有 ${optionsGone.length} 家上季有期权、本季未再列出（如 ${named.join('、')}）`)
+  }
+  return `${parts.join('；')}。`
 }
 
 function sentenceAddTrim(compared: HoldingRow[]): string | null {
@@ -227,19 +246,24 @@ export type QuarterCounts = {
   adds: number
   trims: number
   holds: number
+  /** 真正清仓（发行人不再留股票，也不留期权/可转债） */
   exits: number
+  /** 股票已清，但仍留期权或可转债 */
+  sideLeft: number
 }
 
-/** 卡片上的动作计数：新进 / 加仓 / 减仓 / 持平只算有上季可比的股票行，清仓取 exits */
+/** 卡片上的动作计数：新进 / 加仓 / 减仓 / 持平只算有上季可比的股票行；清仓与「清股票仍有其他持仓」分开 */
 export function quarterCounts(master: MasterEntry): QuarterCounts {
   const compared = master.holdings.filter(r => r.shares > 0 && hasComparison(r))
+  const { cleared, stockGoneSideLeft } = classifyExits(master)
   return {
     compared: compared.length,
     added: compared.filter(r => r.action === 'new').length,
     adds: compared.filter(r => r.action === 'add').length,
     trims: compared.filter(r => r.action === 'trim').length,
     holds: compared.filter(r => r.action === 'hold').length,
-    exits: master.exits.length,
+    exits: cleared.length,
+    sideLeft: stockGoneSideLeft.length,
   }
 }
 
@@ -264,9 +288,15 @@ export function headline(master: MasterEntry): string | null {
   const c = quarterCounts(master)
   if (!c.compared) return `${head}；没有上季可比`
   const showExits = !master.confidentialOmitted
-  const moves = [c.added ? `新进 ${c.added} 家` : null, showExits && c.exits ? `清仓 ${c.exits} 家` : null].filter(Boolean).join('、')
+  const exitBits = showExits
+    ? [
+      c.exits ? `清仓 ${c.exits} 家` : null,
+      c.sideLeft ? `股票已清，仍有期权等 ${c.sideLeft} 家` : null,
+    ].filter(Boolean)
+    : []
+  const moves = [c.added ? `新进 ${c.added} 家` : null, ...exitBits].filter(Boolean).join('、')
   const tweaks = [c.adds ? `加仓 ${c.adds} 家` : null, c.trims ? `减仓 ${c.trims} 家` : null].filter(Boolean).join('、')
-  const turnover = c.added + (showExits ? c.exits : 0)
+  const turnover = c.added + (showExits ? c.exits + c.sideLeft : 0)
   if (!moves && !tweaks) return `${head}；这一季股数几乎没动`
   if (!moves) return `${head}；没有新进${showExits ? '也没有清仓' : ''}，${tweaks}`
   return turnover < 3 && tweaks ? `${head}；${moves}，${tweaks}` : `${head}；${moves}`

@@ -8,6 +8,7 @@ import { useThemeResearchRating } from '../features/research/companyRatings'
 import ResearchNotice from '../components/research/ResearchNotice'
 import CompanyDetailHeader from '../components/research/CompanyDetailHeader'
 import KeyMetricsTable from '../components/research/KeyMetricsTable'
+import SecurityUnit from '../components/research/SecurityUnit'
 import { lynchPeAsOfLabel } from '../components/research/LynchMetrics'
 import { isPausedScenarioChange, noteSourceLabel, pickScenarioTriple, researchSourceLabel, resolveHeaderScenarioBundle, resolvePageScenarios, scenarioModelConflict } from '../components/research/scenarioPrices'
 import { noteMethodLabel, noteOverrideFor } from '../data/noteOverrides'
@@ -473,6 +474,7 @@ export default function CompanyDetail(): JSX.Element {
           {company.metrics.length > 0 && (
             <section id="cd-metrics" className="rn-card" aria-label="关键指标" data-cd-title="关键指标">
               <p className="rn-eyebrow">关键指标</p>
+              <SecurityUnit market={company.market} code={company.code} />
               <KeyMetricsTable metrics={company.metrics} market={company.market} />
             </section>
           )}

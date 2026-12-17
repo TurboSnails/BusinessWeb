@@ -108,7 +108,14 @@ export default function MasterCardMini({ master, freshness, href, notes, warning
             <span className="mh-tag mh-act--new"><span aria-hidden="true" className="mh-tag__glyph">★</span>新进 {counts.added}</span>
             <span className="mh-tag mh-act--add"><span aria-hidden="true" className="mh-tag__glyph">▲</span>加仓 {counts.adds}</span>
             <span className="mh-tag mh-act--trim"><span aria-hidden="true" className="mh-tag__glyph">▼</span>减仓 {counts.trims}</span>
-            {!master.confidentialOmitted && <span className="mh-tag mh-act--exit"><span aria-hidden="true" className="mh-tag__glyph">✕</span>清仓 {counts.exits}</span>}
+            {!master.confidentialOmitted && counts.exits > 0 && (
+              <span className="mh-tag mh-act--exit"><span aria-hidden="true" className="mh-tag__glyph">✕</span>清仓 {counts.exits}</span>
+            )}
+            {!master.confidentialOmitted && counts.sideLeft > 0 && (
+              <span className="mh-tag mh-act--side" title="股票已清，本季表里仍有期权或可转债">
+                <span aria-hidden="true" className="mh-tag__glyph">◇</span>股票已清，仍有期权等 {counts.sideLeft}
+              </span>
+            )}
           </span>
         )
         : stocks.length > 0 && <span className="mh-mini__moves"><span className="mh-tag mh-act--none">无上季对比</span></span>}

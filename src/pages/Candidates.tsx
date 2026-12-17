@@ -194,7 +194,7 @@ export default function Candidates(): JSX.Element {
           {cand.items.length > 0 && pendingLibraries.length > 0 && (
             <p className="cand-buyable" role="status">正在加载公司资料…</p>
           )}
-          {cand.items.length > 0 && <EarningsSoonList items={cand.items} cal={earningsCal} today={today} />}
+          {cand.items.length > 0 && <EarningsSoonList items={cand.items} cal={earningsCal} />}
           {cand.items.length > 0 && <CandidateAlerts alerts={alerts} companies={companies} paused={pausedAlerts} coverage={alertCoverage}
             onSeen={a => cand.markAlertSeen(a.market, a.code)} onSnooze={a => cand.snoozeAlert(a.market, a.code, addDays(today, SNOOZE_DAYS))} />}
           {cand.items.length > 0 && <WeeklyChanges items={cand.items} companies={companies} observations={weeklyObservations} />}

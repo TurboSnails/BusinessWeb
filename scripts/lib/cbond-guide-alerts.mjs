@@ -89,10 +89,12 @@ export function bondAlert(row, fallbackName, override, asOf) {
 
   const recordDate = day(override?.recordDate) ?? row.recordDate
   const manualTradeDate = day(override?.lastTradeDate)
-  const officialUrl = override?.officialUrl
+  const notice = override?.latestNotice ?? override
+  const officialUrl = notice?.officialUrl
     || `https://www.cninfo.com.cn/new/fulltextSearch?keyWord=${encodeURIComponent(`${name} 赎回`)}`
   const details = {
-    name, kind, noticeDate: day(override?.noticeDate) ?? row.noticeDate, recordDate,
+    name, kind, noticeDate: day(notice?.noticeDate) ?? row.noticeDate, recordDate,
+    ...(day(notice?.paymentDate) ? { paymentDate: day(notice.paymentDate) } : {}),
     lastConvertDate: day(override?.lastConvertDate) ?? row.lastConvertDate,
     redeemPrice: price(override?.redeemPrice) ?? row.redeemPrice, officialUrl,
   }

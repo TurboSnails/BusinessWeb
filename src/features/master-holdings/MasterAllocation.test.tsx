@@ -286,4 +286,28 @@ describe('单人视图改版', () => {
       window.matchMedia = original
     }
   })
+
+  it('标题家数与表可展示行一致；上季期权本季未再列出点名且不进表、不称平仓', () => {
+    const m = master('opt', [
+      row('AAPL', 100),
+      row('IWM', 0, { shares: 0, prevOptions: [{ putCall: 'Call', value: 99_149_000 }] }),
+      row('SPY', 0, { shares: 0, prevOptions: [{ putCall: 'Call', value: 67_209_000 }] }),
+      row('META', 0, { shares: 0, prevOptions: [{ putCall: 'Call', value: 28_165_000 }] }),
+      row('GHOST', 0, { shares: 0 }),
+    ])
+    renderR(<MasterAllocation master={m} sectors={sectors} />)
+    const tableBlock = screen.getByRole('region', { name: 'opt完整持仓表' })
+    expect(within(tableBlock).getByText(/1 家发行人/)).toBeTruthy()
+    expect(within(tableBlock).queryByText(/5 家发行人/)).toBeNull()
+    const table = within(tableBlock).getByRole('region', { name: 'opt完整持仓' })
+    expect(within(table).getAllByRole('row')).toHaveLength(2)
+    expect(within(table).queryByText('IWM')).toBeNull()
+    expect(screen.getByText(/本季共持有 1 家，另有 3 家上季有期权、本季未再列出、1 条本季无持仓的记录未列入表内/)).toBeTruthy()
+
+    const changes = screen.getByRole('region', { name: 'opt本季变化' })
+    expect(within(changes).getByText(/上季有期权、本季未再列出/)).toBeTruthy()
+    expect(within(changes).getByText('IWM').closest('.mh-tchip')!.textContent).toContain('上季期权')
+    expect(within(changes).getByText(/仅凭两期快照，无法判断是到期、平仓还是其他原因/)).toBeTruthy()
+    expect(within(changes).queryByText(/全部平仓|已全部平/)).toBeNull()
+  })
 })

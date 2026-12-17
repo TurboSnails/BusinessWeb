@@ -15,18 +15,18 @@ function valuation(pct: number) {
 }
 
 export function MarketConclusion({ latest }: { latest: Market['latest'] }) {
-  const { medDoubleLow, medPremium, pctDoubleLow, pctPremium, pctPrice } = latest
+  const { date, medDoubleLow, medPremium, pctDoubleLow, pctPremium, pctPrice } = latest
   const premiumLeads = pctDoubleLow >= 70 && pctPremium >= 70 && pctPremium >= pctPrice
   const driver = premiumLeads ? '贵主要贵在转股溢价。'
     : pctPrice >= 70 && pctPrice > pctPremium ? '价格在历史上更靠高位。' : ''
   return (
     <p className="cg-market-conclusion">
-      <strong>现在转债整体{valuation(pctDoubleLow).label}。</strong>
+      <strong>截至 {date} 收盘，转债整体{valuation(pctDoubleLow).label}。</strong>
       全市场双低值中位数是 {display(medDoubleLow)}，2018 年以来有 {percent(pctDoubleLow)} 的交易日处在这个水平或更低。
       {driver}
       {medPremium >= 0
-        ? `一半转债的买价，比现在换成股票能值的钱高出 ${percent(medPremium)} 或更多。${premiumLeads ? '这笔多付的钱，有一部分买的是以后股票可能上涨的机会。' : ''}`
-        : `一半转债的买价，比现在换成股票能值的钱低 ${percent(-medPremium)} 或更多。`}
+        ? `一半转债的买价，比当时换成股票能值的钱高出 ${percent(medPremium)} 或更多。${premiumLeads ? '这笔多付的钱，有一部分买的是以后股票可能上涨的机会。' : ''}`
+        : `一半转债的买价，比当时换成股票能值的钱低 ${percent(-medPremium)} 或更多。`}
     </p>
   )
 }
@@ -103,19 +103,25 @@ const METRICS: Record<Metric, { label: string; title: string; column: 1 | 2 | 3;
   doubleLow: { label: '双低值', title: '双低值中位数走势', column: 3, format: display },
 }
 
-function metricNote(metric: Metric, history: readonly Row[]) {
+/** 溢价率走势旁注：分位对比按 latest，不把某一期行情写死成永恒结论 */
+export function metricNote(metric: Metric, history: readonly Row[], latest: Market['latest']) {
   const first = history[0], last = history.at(-1)!
   if (metric === 'premium') {
-    return `溢价率越高，说明为了「以后股票可能涨」预付的钱越多。${first[0].slice(0, 4)} 年初它只有 ${percent(round1(first[2]))} 左右，现在是 ${percent(last[2])}，在 2018 年以来的位置比价格高得多。`
+    const vsPrice = latest.pctPremium - latest.pctPrice >= 10
+      ? '，在 2018 年以来的位置比价格高得多'
+      : latest.pctPrice - latest.pctPremium >= 10
+        ? '，在 2018 年以来的位置比价格更靠低位'
+        : '，和价格中位数的历史分位差不多'
+    return `溢价率越高，说明为了「以后股票可能涨」预付的钱越多。${first[0].slice(0, 4)} 年初它只有 ${percent(round1(first[2]))} 左右，截至 ${latest.date} 收盘是 ${percent(last[2])}${vsPrice}。`
   }
   if (metric === 'price') {
     const [low, high] = middleHalf(history.map(row => row[1]))
-    return `2018 年以来，价格中位数一半时间在 ${display(low)}–${display(high)} 元之间，并没有一路走高；现在 ${display(last[1])} 元。`
+    return `2018 年以来，价格中位数一半时间在 ${display(low)}–${display(high)} 元之间，并没有一路走高；截至 ${latest.date} 收盘是 ${display(last[1])} 元。`
   }
   return '双低值是每只转债的价格加溢价率，所以它涨，不一定是价格涨。点上面的「价格」「转股溢价率」分开看更清楚。'
 }
 
-function MarketChart({ history, date }: { history: readonly Row[]; date: string }) {
+function MarketChart({ history, latest }: { history: readonly Row[]; latest: Market['latest'] }) {
   const [metric, setMetric] = useState<Metric>('premium')
   const { title, label, column, format } = METRICS[metric]
   const series = useMemo<TsSeries[]>(() => [{
@@ -130,8 +136,8 @@ function MarketChart({ history, date }: { history: readonly Row[]; date: string 
         ))}
       </div>
       <TimeSeriesChart key={metric} title={title} series={series} format={format} showLatestDot
-        markers={[{ t: date, label: '最新' }]}>
-        <p className="cg-meta">{metricNote(metric, history)}</p>
+        markers={[{ t: latest.date, label: '最新' }]}>
+        <p className="cg-meta">{metricNote(metric, history, latest)}</p>
       </TimeSeriesChart>
     </div>
   )
@@ -152,11 +158,11 @@ function MarketReadings({ market: { latest, history } }: { market: Market }) {
         <MarketScale title="双低值中位数" value={latest.medDoubleLow} pct={latest.pctDoubleLow} history={history.map(row => row[3])} format={display} />
       </ul>
       {breakdown && <p className="cg-market-breakdown">{breakdown}</p>}
-      <MarketChart history={history} date={latest.date} />
+      <MarketChart history={history} latest={latest} />
       <div className="cg-market-meaning">
         <h3>对你意味着什么</h3>
         <p>溢价率比双低值更直接地回答「贵不贵」：它高，说明正股要先涨一大截，转债才会跟着涨；正股再跌时，转债有债底托着，通常跌得比股票少。所以溢价率高不等于马上要跌，更像是「涨起来会慢」。</p>
-        <p>能不能拿它决定什么时候买？研究里试过「双低值中位数高过历史 80% 分位就只投一半」，回测年化 12.7%、最大回撤 −19.7%，比照常满仓的 12.4%、−22.5% 好一点。但这是 15 种写法里挑出来最好看的之一，也没有用之后的新数据验证过，所以没写进规则。规则每月照常按名单换仓。担心现在太贵，更稳的办法是少投一点本金，或者分几次、隔几个月再买进（下面问答里有具体做法）。</p>
+        <p>能不能拿它决定什么时候买？研究里试过「双低值中位数高过历史 80% 分位就只投一半」，回测年化 12.7%、最大回撤 −19.7%，比照常满仓的 12.4%、−22.5% 好一点。但这是 15 种写法里挑出来最好看的之一，也没有用之后的新数据验证过，所以没写进规则。规则每月照常按名单换仓。担心市场偏贵，更稳的办法是少投一点本金，或者分几次、隔几个月再买进（下面问答里有具体做法）。</p>
       </div>
     </>
   )

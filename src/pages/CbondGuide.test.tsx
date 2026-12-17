@@ -110,8 +110,8 @@ describe('操作指南', () => {
   })
 
   it.each([
-    [true, '现在转债整体很贵', '191.7'],
-    [false, '现在转债整体便宜', '114'],
+    [true, '截至 2026-12-04 收盘，转债整体很贵', '191.7'],
+    [false, '截至 2026-12-04 收盘，转债整体便宜', '114'],
   ])('按当前数据判断市场位置（高位 %s）', async (expensive, conclusion, value) => {
     mockData({ market: () => marketResponse(expensive) })
     open()
@@ -193,11 +193,27 @@ describe('操作指南', () => {
     expect(urgent.textContent).toContain('2026-12-23（周三）')
     expect(urgent.textContent).toContain('2026-12-28（周一）')
     expect(urgent.textContent).toContain('100.19 元/张（含税）')
+    expect(urgent.textContent).toContain('公告最后交易日')
+    expect(urgent.textContent).toContain('最后转股日')
+    expect(urgent.textContent).not.toContain('15:00 前可卖出')
     expect(within(urgent).getByRole('link', { name: '查看公告' }).getAttribute('href')).toBe(ALERTS.bonds['127110'].officialUrl)
     const maturity = within(region).getByRole('note')
     expect(maturity.textContent).toContain('长海转债（123091）：到期赎回')
-    expect(maturity.textContent).toContain('不用急')
+    expect(maturity.textContent).toContain('到期兑付')
+    expect(maturity.textContent).not.toContain('不用急')
     expect(within(region).getAllByRole('alert')).toHaveLength(1)
+  })
+
+  it('到期最后交易日当天标明公告日口径，不保证仍可卖出', async () => {
+    vi.setSystemTime(new Date('2026-12-17T02:00:00Z'))
+    mockData()
+    open()
+    const maturity = within(await screen.findByRole('region', { name: '先看这里：有转债发了公告' })).getByRole('note')
+    expect(maturity.textContent).toContain('长海转债（123091）：到期赎回')
+    expect(maturity.textContent).toContain('按公告，今天是最后交易日')
+    expect(maturity.textContent).toContain('能否交易以盘面与公告为准')
+    expect(maturity.textContent).not.toContain('不用急')
+    expect(maturity.textContent).not.toContain('还可卖出')
   })
 
   it('局部未知只禁对应行；切换模式后给出退出、新入、续持预览', async () => {

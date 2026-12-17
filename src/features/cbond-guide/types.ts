@@ -45,6 +45,7 @@ export const alertsSchema = z.object({
     recordDate: date.nullish(),
     lastTradeDate: date.nullish(),
     lastConvertDate: date.nullish(),
+    paymentDate: date.nullish(),
     redeemPrice: price.optional(),
     dateSource: z.enum(['override', 'rule']).nullish(),
     officialUrl: z.string().regex(/^https:\/\//).nullish(),

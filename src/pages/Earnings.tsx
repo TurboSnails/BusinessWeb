@@ -9,7 +9,8 @@ import {
   MEGA_CAP, shortDay, SLOT_LABEL, staleDays, venueKey, VENUE_NAME, weekDays, weekdayLabel,
   type CnNotice, type EarningsCalendar, type EarningsItem, type Filters, type Slot, type VenueFilter,
 } from '../features/earnings/model'
-import { hasReported } from '../features/earnings/nextCompanyEvent'
+import { exchangeDay, exchangeDays, hasReported } from '../features/earnings/nextCompanyEvent'
+import { venueOf } from '../features/candidates/markets'
 import { useUrlTab } from '../hooks/useUrlTab'
 import { loadDataJson } from '../utils/dataJson'
 import '../styles/earnings.css'
@@ -17,7 +18,8 @@ import '../styles/earnings.css'
 type View = 'week0' | 'week1' | 'reported' | 'cn'
 type Load = { state: 'loading' } | { state: 'error'; message: string } | { state: 'ok'; data: EarningsCalendar }
 
-const beijingDay = (now: Date): string => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now)
+/** 周列与「今天」：按当前市场筛选用交易所时区；「全部」默认美东（条目日期是交易所当地日，本页美股为主）。 */
+const weekAnchorVenue = (venue: VenueFilter) => (venue === 'all' ? 'us' : venue)
 const SLOTS: Slot[] = ['bmo', 'amc', 'other']
 const VENUE_FILTERS: readonly VenueFilter[] = ['all', 'us', 'hk', 'cn']
 
@@ -81,8 +83,12 @@ function OffSeason({ data, venue }: { data: EarningsCalendar; venue: VenueFilter
   )
 }
 
-function WeekView({ data, days, filters, pool, title }: { data: EarningsCalendar; days: string[]; filters: Filters; pool: Set<string>; title: string }): JSX.Element {
-  const inWeek = data.items.filter(i => days.includes(i.date))
+function WeekView({ data, days, filters, pool, title, localByVenue }: {
+  data: EarningsCalendar; days: string[]; filters: Filters; pool: Set<string>; title: string
+  localByVenue: Record<'us' | 'hk' | 'cn', string>
+}): JSX.Element {
+  // 已核实披露的进「近两周已公布」，周历只留尚未披露的日程，避免「预估日期」标签盖住实际结果
+  const inWeek = data.items.filter(i => days.includes(i.date) && !hasReported(i))
   const shown = inWeek.filter(i => matches(i, filters, pool))
   const watched = mostWatched(inWeek.filter(i => matches(i, { ...filters, onlyCandidates: false, onlyRated: false }, pool)), pool)
   const byDay = groupByDay(shown, days)
@@ -117,7 +123,15 @@ function WeekView({ data, days, filters, pool, title }: { data: EarningsCalendar
                 {SLOTS.map(s => slots[s].length > 0 && (
                   <div key={s} className="ec-slot">
                     <h4 className="ec-slot__head">{SLOT_LABEL[s]}</h4>
-                    {slots[s].map(i => <EarningsCard key={`${i.market}:${i.code}`} item={i} inPool={pool.has(venueKey(i.market, i.code))} sources={data.sources} />)}
+                    {slots[s].map(i => (
+                      <EarningsCard
+                        key={`${i.market}:${i.code}`}
+                        item={i}
+                        inPool={pool.has(venueKey(i.market, i.code))}
+                        sources={data.sources}
+                        localToday={localByVenue[venueOf(i.market)]}
+                      />
+                    ))}
                   </div>
                 ))}
               </section>
@@ -248,19 +262,30 @@ export default function Earnings({ now }: { now?: Date } = {}): JSX.Element {
   }
   const [view, setView] = useState<View>('week0')
   const clock = useMemo(() => now ?? new Date(), [now])
-  const today = beijingDay(clock)
+  // 周列锚点随市场筛选；已公布窗口按每条自己的交易所当地日判断，避免北京日把美股周五盘后提前切到「下周」
+  const today = exchangeDay(weekAnchorVenue(venue), clock)
   const weekend = [0, 6].includes(new Date(`${today}T00:00:00Z`).getUTCDay())
   const week0 = useMemo(() => weekDays(today, 0), [today])
   const week1 = useMemo(() => weekDays(today, 1), [today])
 
   const data = load.state === 'ok' ? load.data : null
   const viewDays = view === 'week1' ? week1 : week0
-  const reported = useMemo(() => {
-    const start = addDays(today, -14)
-    return data?.items.filter(i => i.date <= today && i.date >= start && hasReported(i)) ?? []
-  }, [data, today])
+  // 三地当地日各算一次，周历标签 / 已公布窗 / 筛选计数共用
+  const localByVenue = useMemo(() => exchangeDays(clock), [clock])
+  const reported = useMemo(() => (
+    data?.items.filter(i => {
+      if (!hasReported(i)) return false
+      const local = localByVenue[venueOf(i.market)]
+      return i.date <= local && i.date >= addDays(local, -14)
+    }) ?? []
+  ), [data, localByVenue])
   const counts = useMemo(() => {
-    const base = data ? (view === 'cn' ? data.cnNotices : view === 'reported' ? reported : data.items.filter(i => viewDays.includes(i.date))) : []
+    // 周历筛选计数与 WeekView 同样剔除已核实披露，避免芯片数字比卡片多
+    const base = data ? (
+      view === 'cn' ? data.cnNotices
+        : view === 'reported' ? reported
+          : data.items.filter(i => viewDays.includes(i.date) && !hasReported(i))
+    ) : []
     const of = (v: VenueFilter): number => base.filter(i => matches(i, { ...filters, venue: v }, pool)).length
     return { all: of('all'), us: of('us'), hk: of('hk'), cn: of('cn') }
   }, [data, view, viewDays, filters, pool, reported])
@@ -311,7 +336,9 @@ export default function Earnings({ now }: { now?: Date } = {}): JSX.Element {
           />
           <FilterBar filters={filters} setFilters={setFilters} counts={counts} />
 
-          {(view === 'week0' || view === 'week1') && <WeekView data={data} days={viewDays} filters={filters} pool={pool} title={label(view === 'week1' ? 1 : 0, viewDays).split(' ')[0]} />}
+          {(view === 'week0' || view === 'week1') && (
+            <WeekView data={data} days={viewDays} filters={filters} pool={pool} title={label(view === 'week1' ? 1 : 0, viewDays).split(' ')[0]} localByVenue={localByVenue} />
+          )}
           {view === 'reported' && <ReportedView data={data} reported={reported} filters={filters} pool={pool} />}
           {view === 'cn' && <CnNoticesView data={data} filters={filters} pool={pool} />}
 
