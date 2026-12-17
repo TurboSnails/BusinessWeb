@@ -9,3 +9,9 @@ export const JIXING_TABS = [
   { id: '/jixing/signals', label: '牛熊信号板' },
 ] as const
 export type JixingTab = (typeof JIXING_TABS)[number]['id']
+
+// 七个页签分两组；平铺清单 JIXING_TABS 保持原顺序（搜索索引用）
+export const JIXING_TAB_GROUPS: { group: string; ids: readonly JixingTab[] }[] = [
+  { group: '估值', ids: ['/jixing', '/jixing/table', '/jixing/threshold', '/jixing/map'] },
+  { group: '跟踪', ids: ['/jixing/daily', '/jixing/global', '/jixing/signals'] },
+]

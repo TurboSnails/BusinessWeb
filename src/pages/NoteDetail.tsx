@@ -1,8 +1,9 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { loadSiteText } from '../utils/dataJson'
 import { ArrowLeft, NotebookText } from 'lucide-react'
 import PageHero from '../components/PageHero'
+import InvestmentPageToc from '../components/InvestmentPageToc'
 import { Page } from '../components/ui'
 import '../styles/etf-notes.css'
 import { renderMarkdown } from '../components/MarkdownView'
@@ -55,6 +56,7 @@ export default function NoteDetail(): JSX.Element {
   const gridHref = getEtfGridDetailHref(note)
   const [content, setContent] = useState<string | null>(null)
   const [error, setError] = useState(false)
+  const articleRef = useRef<HTMLElement | null>(null)
   usePageSeo(displayTitle, note?.summary)
 
   useEffect(() => {
@@ -86,7 +88,8 @@ export default function NoteDetail(): JSX.Element {
           <a className="btn-ghost" href={`${import.meta.env.BASE_URL}${note.report}`}>打开完整报告</a>
         )}
       </div>
-      <article className="report-card">
+      <InvestmentPageToc root={articleRef} watch={content} prefix="note" />
+      <article className="report-card" ref={articleRef}>
         {!content && !error && <p>加载中……</p>}
         {error && <p role="alert">笔记正文加载失败，请稍后重试。</p>}
         {content && renderMarkdown(content)}

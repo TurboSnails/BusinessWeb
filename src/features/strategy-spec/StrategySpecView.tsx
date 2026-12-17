@@ -43,9 +43,10 @@ function Block({ block }: { block: SpecBlock }): JSX.Element {
   )
 }
 
-function Section({ section }: { section: SpecSection }): JSX.Element {
+function Section({ section, groupLabel }: { section: SpecSection; groupLabel?: string }): JSX.Element {
   return (
     <section className="ss-section" id={`ss-${section.id}`} aria-labelledby={`ss-${section.id}-title`}>
+      {groupLabel ? <p className="ss-section__group" aria-hidden="true">{groupLabel}</p> : null}
       {/* tabIndex=-1：从手机目录跳转后把焦点移到章标题 */}
       <h2 id={`ss-${section.id}-title`} tabIndex={-1}>{section.title}</h2>
       {section.blocks.map((block, i) => <Block key={i} block={block} />)}
@@ -69,30 +70,65 @@ function VersionMeta({ spec }: { spec: StrategySpec }): JSX.Element {
 
 const sectionAnchor = (section: SpecSection): string => `ss-${section.id}`
 
+/** 目录分组：按章节 id 归类（所有版本通用）；版本里没有的章自动略过，没登记的章落到最后一组 */
+const SPEC_GROUPS: { id: string; label: string; ids: string[] }[] = [
+  { id: 'scope', label: '适用与配置', ids: ['overview', 'scope', 'tiers'] },
+  { id: 'signal', label: '信号与执行', ids: ['macro-score', 'breakers', 'tactical', 'repair', 'data-timing', 'radar-heat', 'matrix', 'execution', 'warnings'] },
+  { id: 'evidence', label: '历史检验与局限', ids: ['evidence', 'alternatives', 'return-objective', 'limits'] },
+  { id: 'appendix', label: '版本与附录', ids: ['versioning'] },
+]
+
+export interface SpecSectionGroup { id: string; label: string; sections: SpecSection[] }
+
+export function groupSections(sections: SpecSection[]): SpecSectionGroup[] {
+  const placed = new Set<string>()
+  const groups = SPEC_GROUPS.map(group => {
+    const list = group.ids.flatMap(id => sections.filter(section => section.id === id))
+    list.forEach(section => placed.add(section.id))
+    return { id: group.id, label: group.label, sections: list }
+  })
+  const rest = sections.filter(section => !placed.has(section.id))
+  if (rest.length) groups[groups.length - 1].sections.push(...rest)
+  return groups.filter(group => group.sections.length > 0)
+}
+
+const groupLabelOf = (sections: SpecSection[]): Map<string, string> => {
+  const map = new Map<string, string>()
+  for (const group of groupSections(sections)) for (const section of group.sections) map.set(section.id, group.label)
+  return map
+}
+
 function TocList({ spec, active, onPick }: {
   spec: StrategySpec
   active: string
   onPick?: (event: React.MouseEvent<HTMLAnchorElement>, id: string) => void
 }): JSX.Element {
   return (
-    <ol>
-      {spec.sections.map(section => {
-        const id = sectionAnchor(section)
-        const current = active === id
-        return (
-          <li key={section.id}>
-            <a
-              href={`#${id}`}
-              className={current ? 'is-active' : undefined}
-              aria-current={current ? 'location' : undefined}
-              onClick={onPick ? event => onPick(event, id) : undefined}
-            >
-              {section.title}
-            </a>
-          </li>
-        )
-      })}
-    </ol>
+    <>
+      {groupSections(spec.sections).map(group => (
+        <div key={group.id} className="ss-toc__group" role="group" aria-label={group.label}>
+          <p className="ss-toc__group-title" aria-hidden="true">{group.label}</p>
+          <ol>
+            {group.sections.map(section => {
+              const id = sectionAnchor(section)
+              const current = active === id
+              return (
+                <li key={section.id}>
+                  <a
+                    href={`#${id}`}
+                    className={current ? 'is-active' : undefined}
+                    aria-current={current ? 'location' : undefined}
+                    onClick={onPick ? event => onPick(event, id) : undefined}
+                  >
+                    {section.title}
+                  </a>
+                </li>
+              )
+            })}
+          </ol>
+        </div>
+      ))}
+    </>
   )
 }
 
@@ -358,6 +394,7 @@ export default function StrategySpecView({ specs }: { specs?: StrategySpec[] }):
   const active = requestedSpec ?? latest
   const missing = !loading && !library.error && ((requested && !requestedSpec) || (compareVersions && !comparePair))
   const reading = !loading && !comparePair
+  const groupLabels = useMemo(() => groupLabelOf(active.sections), [active])
   const activeSection = useActiveSection(reading ? active.sections.map(sectionAnchor) : [])
   // 手机上版本选择与「这一版的改动」默认收进一行，点开再看
   const [headOpen, setHeadOpen] = useState(false)
@@ -419,7 +456,11 @@ export default function StrategySpecView({ specs }: { specs?: StrategySpec[] }):
                 </div>
               </div>
             </header>
-            {active.sections.map(section => <Section key={section.id} section={section} />)}
+            {active.sections.map((section, i) => {
+              const label = groupLabels.get(section.id)
+              const prev = i > 0 ? groupLabels.get(active.sections[i - 1].id) : undefined
+              return <Section key={section.id} section={section} groupLabel={label !== prev ? label : undefined} />
+            })}
           </div>
           <aside className="ss-aside">
             <Toc spec={active} active={activeSection} />

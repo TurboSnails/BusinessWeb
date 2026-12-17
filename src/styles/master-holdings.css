@@ -1624,6 +1624,7 @@
   }
 
   .mh-hero__value {
+    max-width: 100%;
     flex-direction: row;
     flex-wrap: wrap;
     align-items: baseline;

@@ -3,7 +3,7 @@ import { MemoryRouter } from 'react-router-dom'
 import { cleanup, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import ResearchReview from './ResearchReview'
-import { DECISIONS, ROADMAP, ownerExposure } from '../features/research-review/reviewData'
+import { DECISIONS, REVIEW_AS_OF, ROADMAP, ownerExposure } from '../features/research-review/reviewData'
 
 afterEach(() => cleanup())
 
@@ -31,6 +31,10 @@ describe('复盘页', () => {
     for (const h of ['一、投资人视角：真钱这一侧', '二、研究者视角：方向、深度、广度、执行', '三、建议顺序', '四、需要你拍板的', '五、明确不建议做的']) {
       expect(screen.getByRole('heading', { level: 2, name: h })).toBeTruthy()
     }
+    // 存档日期醒目；目录按分组，每个锚点都能落到页内标题
+    expect(screen.getAllByRole('note').some(n => n.textContent?.includes('存档快照') && n.textContent.includes(REVIEW_AS_OF))).toBe(true)
+    const outline = screen.getByRole('navigation', { name: '复盘目录' })
+    for (const a of outline.querySelectorAll('a[href^="#"]')) expect(document.getElementById(a.getAttribute('href')!.slice(1))).not.toBeNull()
     expect(screen.getAllByRole('row')).toHaveLength(ROADMAP.length + 1)
     for (const d of DECISIONS) expect(screen.getByText(d.q)).toBeTruthy()
     expect(screen.getByRole('link', { name: '我的持仓' }).getAttribute('href')).toBe('/invest/my-plan')

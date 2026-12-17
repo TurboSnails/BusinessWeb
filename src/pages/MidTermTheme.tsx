@@ -134,12 +134,12 @@ export function MidTermThemeView({ theme }: { theme: Theme }): JSX.Element {
       </p>
 
       <InvestmentOutline label="题材研究目录" items={[
-        { id: 'mt-thesis', label: '核心逻辑' },
-        { id: 'mt-check', label: '跟踪与反证' },
-        { id: 'mt-sectors', label: '产业细分' },
-        { id: 'mt-calendar', label: '催化日历' },
-        { id: 'mt-companies', label: '公司研究' },
-        { id: 'mt-more', label: '资料来源' },
+        { id: 'mt-thesis', label: '核心逻辑', group: '判断' },
+        { id: 'mt-check', label: '跟踪与反证', group: '判断' },
+        { id: 'mt-sectors', label: '产业细分', group: '产业与催化' },
+        { id: 'mt-calendar', label: '催化日历', group: '产业与催化' },
+        { id: 'mt-companies', label: '公司研究', group: '公司与资料' },
+        { id: 'mt-more', label: '资料来源', group: '公司与资料' },
       ]} />
       <Section id="mt-thesis" title="核心逻辑">
         <p className="mt-thesis">{theme.thesis}</p>

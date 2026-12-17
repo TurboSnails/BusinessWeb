@@ -272,7 +272,15 @@ export default function EtfTimingLab({ now }: { now?: Date } = {}): JSX.Element 
       </header>
       <Callout tone="danger" title="观察中，未验证，不是买卖指令">历史统计不代表未来；页面只记录规则的机械状态，供事后检验。不构成投资建议。</Callout>
       <nav className="et-toc" aria-label="本页目录">
-        <a href="#et-shadow">本周名单</a><a href="#et-y1">并行观察 Y1</a><a href="#et-long">长历史检验</a><a href="#et-oos">样本外检验</a><a href="#et-more">相关</a>
+        <span className="et-toc__group" role="group" aria-label="当前观察">
+          <span className="et-toc__label" aria-hidden="true">当前观察</span>
+          <a href="#et-shadow">本周名单</a><a href="#et-y1">并行观察 Y1</a>
+        </span>
+        <span className="et-toc__group" role="group" aria-label="历史验证">
+          <span className="et-toc__label" aria-hidden="true">历史验证</span>
+          <a href="#et-long">长历史检验</a><a href="#et-oos">样本外检验</a>
+        </span>
+        <a href="#et-more">相关</a>
       </nav>
       <ol className="et-steps" aria-label="验证进度">
         <li className="is-partial"><strong>① 长历史检验</strong><span>部分通过</span></li>
@@ -283,7 +291,8 @@ export default function EtfTimingLab({ now }: { now?: Date } = {}): JSX.Element 
       {load.state === 'loading' && <p role="status" className="et-lead">正在加载实验数据…</p>}
       {load.state === 'error' && <Callout tone="danger" title="实验数据暂时无法加载">{load.message}。请稍后刷新；数据由每周六的定时任务生成。</Callout>}
       {data && (
-        <>
+        <div className="et-part et-part--now" role="group" aria-labelledby="et-part-now">
+          <p className="et-part__head"><strong id="et-part-now">当前观察</strong><span>影子记录，每周六按周五收盘更新；结果还在积累，不是定论</span></p>
           {data.latest && <Summary latest={data.latest} />}
           <PageDataFreshness checkedAt={data.generatedAt} dataLabel="影子记录截至" dataDates={[data.latest?.asOf]} researchAsOf={data.research?.generatedAt?.slice(0, 10)} />
           {data.latest ? <ShadowSection latest={data.latest} now={clock} /> : <p className="et-lead">还没有影子运行记录。</p>}
@@ -299,10 +308,13 @@ export default function EtfTimingLab({ now }: { now?: Date } = {}): JSX.Element 
             </section>
           )}
           <Y1ParallelSection y1={data.y1Parallel} />
-          {data.research ? <ResearchSection r={data.research} /> : <p className="et-lead">长历史检验结果暂缺。</p>}
-        </>
+        </div>
       )}
-      <OosSection />
+      <div className="et-part et-part--hist" role="group" aria-labelledby="et-part-hist">
+        <p className="et-part__head"><strong id="et-part-hist">历史验证</strong><span>历史回测与样本外检验，已定稿，不随每周记录变化</span></p>
+        {data ? (data.research ? <ResearchSection r={data.research} /> : <p className="et-lead">长历史检验结果暂缺。</p>) : null}
+        <OosSection />
+      </div>
       <section className="et-section" id="et-more" aria-labelledby="et-more-title">
         <h2 id="et-more-title">相关</h2>
         <ul className="et-links">

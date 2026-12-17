@@ -2,7 +2,11 @@ import React from 'react'
 import { Link, Navigate, useSearchParams } from 'react-router-dom'
 import FutureCompanyLink from '../components/FutureCompanyLink'
 import { RESEARCH_ASOF, RESEARCH_INDEX, researchForCompany, researchPercent } from '../data/futureTrendsResearch'
-import { PageTabs, PageTitle } from '../components/ui/PageTabs'
+import { PageTitle } from '../components/ui/PageTabs'
+import GroupedPageTabs from '../components/invest-trail/GroupedPageTabs'
+import { TREND_GROUP_OF, TREND_GROUP_ORDER, groupTabItems } from '../features/invest-depth/groups'
+import RelatedLinks from '../features/invest-depth/RelatedLinks'
+import { relatedForTrend } from '../features/invest-depth/relations'
 import { PageDataFreshness } from '../components/ui/PageDataFreshness'
 import { ADAS_LEVELS, ADAS_PICKS, ADAS_PICKS_ASOF, ADAS_RISK_RULES, ADAS_SUMMARY } from '../data/futureTrendsAdasPicks'
 import { AI_LEVELS, AI_PICKS, AI_PICKS_ASOF, AI_RISK_RULES, AI_PICKS_SUMMARY } from '../data/futureTrendsAiPicks'
@@ -13,6 +17,9 @@ import FutureTrendsSolidState from './FutureTrendsSolidState'
 import { ADAS_MODEL_MEDIAN, AI_MODEL_MEDIAN, NOTE_OVERRIDE_CODES, NOTE_OVERRIDES_ASOF, SECTOR_PICKS, SECTOR_PICKS_ASOF, SECTOR_PICKS_PERIOD, US_PICKS, US_PICKS_ASOF } from '../data/futureTrendsSectorPicks'
 import { Page, TableWrap } from '../components/ui'
 import { CORE_ID, SOLID_ID, TREND_TABS } from './FutureTrends.data'
+
+/** 12 个入口按产业方向分组：核心是总览；页签 id 即 ?tab= 的值，不随分组改变 */
+const GROUPED_TABS = groupTabItems(TREND_TABS, TREND_GROUP_OF, TREND_GROUP_ORDER)
 
 function Companies({ title, list }: { title: string; list: TrendCompany[] }): JSX.Element {
   return (
@@ -142,12 +149,12 @@ export default function FutureTrends(): JSX.Element {
   return (
     <Page>
       <PageTitle>主题研究</PageTitle>
-      <PageTabs label="主题研究赛道" value={id} onChange={setId} items={TREND_TABS} />
+      <GroupedPageTabs label="主题研究赛道" value={id} onChange={setId} items={GROUPED_TABS} />
       <PageDataFreshness checkedAt={RESEARCH_INDEX.map(r => r.priceCheckedAt).filter(Boolean).sort().at(-1)} dataLabel="行情日期" dataDates={RESEARCH_INDEX.map(r => r.priceDate)} researchAsOf={RESEARCH_ASOF} note="候选研究池汇总；不同公司行情日期可能不同。" />
       <div>
         {id !== CORE_ID && id !== SOLID_ID && <p role="note" className="ftx-note">产业目录截至 {FUTURE_TRENDS_ASOF}。点击公司名称查看详细研究；查看推荐顺序请进入核心，或到<Link to="/candidates?tab=research">候选池</Link>看研究筛出的公司。</p>}
 
-        {id === SOLID_ID ? <FutureTrendsSolidState /> : id === CORE_ID ? <FutureTrendsCore /> : (<>
+        {id === SOLID_ID ? <><RelatedLinks links={relatedForTrend(id)} /><FutureTrendsSolidState /></> : id === CORE_ID ? <FutureTrendsCore /> : (<>
         <p className="ftx-note">十个赛道 · {coverage.segments} 个细分环节 · {coverage.companies} 个公司或主体 · {coverage.entries} 条业务关联（跨环节可重复）</p>
         <section className="ui-card ftx-card" aria-labelledby="trend-name">
           <h2 id="trend-name" className="ftx-trend-title">{trend.name}</h2>
@@ -156,6 +163,7 @@ export default function FutureTrends(): JSX.Element {
           <p className="ftx-text"><strong>阶段：</strong>{trend.stage}</p>
           <p className="ftx-text"><strong>谁受益：</strong>{trend.why}</p>
           <p className="ftx-muted ftx-small">对应书中：{trend.book}</p>
+          <RelatedLinks links={relatedForTrend(trend.id)} />
         </section>
 
         <nav aria-label="产业链环节索引" className="ui-card ftx-card ui-link-chips">

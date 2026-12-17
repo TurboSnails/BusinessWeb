@@ -7,15 +7,10 @@ import { ForwardTab } from '../features/fundamental-quant/forward/ForwardTab'
 import { HandbookTab } from '../features/fundamental-quant/screen/HandbookTab'
 import { ScreenPanel } from '../features/fundamental-quant/screen/ScreenTab'
 import { StrategiesTab } from '../features/fundamental-quant/strategies/StrategiesTab'
+import { FQ_TAB_META } from '../features/fundamental-quant/tabMeta'
 import '../styles/fundamental-quant.css'
 
-const TABS = [
-  { id: 'screen', label: '选股器' },
-  { id: 'evidence', label: '因子证据' },
-  { id: 'strategies', label: '策略回测' },
-  { id: 'forward', label: '前推跟踪' },
-  { id: 'handbook', label: '方法手册' },
-] as const
+const TABS = FQ_TAB_META
 
 type TabId = typeof TABS[number]['id']
 const TAB_IDS: TabId[] = TABS.map(t => t.id)

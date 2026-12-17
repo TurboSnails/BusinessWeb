@@ -1,5 +1,5 @@
 import { COMPANY_VIEWS, MARKETS, NOTE_VIEWS, TABS as TAB_DATA, type TabId } from './ResearchNotes.data'
-import React, { lazy, Suspense, useState, useEffect } from 'react'
+import React, { lazy, Suspense, useState, useEffect, useRef } from 'react'
 import { Link, Navigate, useNavigationType, useSearchParams } from 'react-router-dom'
 import { PageTabs, PageTitle, Segmented } from '../components/ui/PageTabs'
 import {
@@ -48,6 +48,7 @@ import { useCandidates } from '../features/candidates/useCandidates'
 import { hasCandidate } from '../features/candidates/store'
 import ResearchNotice from '../components/research/ResearchNotice'
 import LynchMetrics from '../components/research/LynchMetrics'
+import InvestmentPageToc from '../components/InvestmentPageToc'
 import ResearchMethod from '../features/research-method/ResearchMethod'
 import { NDX_CODES, NDX_ASOF } from '../data/ndx100'
 import { Callout, Page, PageDataFreshness, Stat, TableWrap } from '../components/ui'
@@ -96,6 +97,7 @@ const listKeyOf = (sp: URLSearchParams): string =>
   FILTER_KEYS.map(k => `${k}=${sp.get(k) ?? ''}`).concat(`m=${sp.get('m') ?? ''}`, `v=${sp.get('v') ?? ''}`).join('&')
 
 export default function ResearchNotes(): JSX.Element {
+  const methodRef = useRef<HTMLDivElement | null>(null)
   // 页签/市场/板块/筛选都在 URL：从公司二级页返回时能回到同一份列表
   const navType = useNavigationType()
   const [params, setParams] = useSearchParams()
@@ -770,7 +772,8 @@ export default function ResearchNotes(): JSX.Element {
         {/* ── 研究方法：林奇两主线 + 巴菲特边界（features/research-method） ── */}
         {activeTab === 'method' && (
           <div>
-            <ResearchMethod />
+            <InvestmentPageToc root={methodRef} min={5} label="方法目录" prefix="rm" />
+            <div ref={methodRef}><ResearchMethod /></div>
             <p className="rn-disclaimer">主体摘自《正念投资》第15、18—24章，通用纪律整理自 Notion 个人笔记（{NOTION_SYNC_DATE}），仅为研究记录，不构成投资建议。</p>
           </div>
         )}

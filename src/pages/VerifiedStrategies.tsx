@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { LeadText, Page, TableWrap } from '../components/ui'
-import { PageTabs } from '../components/ui/PageTabs'
+import GroupedPageTabs from '../components/invest-trail/GroupedPageTabs'
 import TrioNav from '../features/combined-strategy/TrioNav'
 import DailyRecheck from '../features/strategy-lab/DailyRecheck'
 import DefensiveTiltStudy from '../features/strategy-lab/DefensiveTiltStudy'
@@ -16,7 +16,8 @@ import ThreeMarketSizingStudy from '../features/strategy-lab/ThreeMarketSizingSt
 import RefillShadowRecord from '../features/strategy-lab/RefillShadowRecord'
 import { VERIFIED_OVERVIEW } from '../features/strategy-lab/verified-overview'
 import { VERIFIED as verifiedItems, type VerifiedItem, type VerifiedTab } from './VerifiedStrategies.data'
-import { VerifiedObjectiveCard, VerifiedObjectiveLead, VfObjPill, VfTierPill, byTier, shortDelta, verifiedObjective, type VfGroup } from './VerifiedStrategies.objective'
+import { VerifiedObjectiveCard, VfObjPill, VfTierPill, byTier, shortDelta, verifiedObjective, type VfGroup } from './VerifiedStrategies.objective'
+import { VerifiedRules, VF_TAB_GROUP, adviceTone } from './VerifiedStrategies.rules'
 import '../styles/combined-strategy.css'
 import '../styles/strategy-spec.css'
 import '../styles/strategy-lab.css'
@@ -45,8 +46,7 @@ export const DEFAULT_TAB: VerifiedTab = VERIFIED[0].id
 const groupCount = (g: VfGroup): number => VERIFIED.filter(x => x.obj.group === g).length
 /** 页头导语：先讲按现在的标准这几项怎么看（数字按档位数出来），再讲每个页签怎么读 */
 export const VERIFIED_LEAD =
-  `这 ${VERIFIED.length} 项当初按各自的门槛通过了检验。按现在的标准，${groupCount('keep')} 项仍值得看、${groupCount('watch')} 项证据待补、${groupCount('skip')} 项不建议照做。` +
-  '通过检验不等于写进仓位：它们都没有加入综合策略。每个页签先给按新标准的读数，再讲这是什么、优缺点、当时的建议和回测，完整研究放在最后。'
+  `这 ${VERIFIED.length} 项当初按各自的门槛通过了检验。按现在的标准，${groupCount('keep')} 项仍值得看、${groupCount('watch')} 项证据待补、${groupCount('skip')} 项不建议照做。`
 
 const isTab = (v: string | null): v is VerifiedTab => VERIFIED.some(x => x.id === v)
 
@@ -54,7 +54,7 @@ function Overview({ item }: { item: VerifiedItem }): JSX.Element {
   const o = VERIFIED_OVERVIEW[item.id]()
   return (
     <section className="ss-section vf-step" aria-labelledby="verified-overview-title" data-testid="verified-overview">
-      <h2 id="verified-overview-title"><span className="vf-step__no">4</span>回测总览</h2>
+      <h2 id="verified-overview-title"><span className="vf-step__no">3</span>回测总览</h2>
       <p className="vf-muted">{o.window}</p>
       <TableWrap label={`${item.label}回测总览`}>
         <table className="cs-table vf-table">
@@ -107,15 +107,73 @@ export default function VerifiedStrategies(): JSX.Element {
         <h1 className="visually-hidden">通过检验</h1>
         <LeadText className="cs-head__lead" data-testid="verified-lead">
           {VERIFIED_LEAD}{' '}
-          <Link to="/invest/strategy-lab" data-testid="verified-lead-library">三篮怎么分，看研究库总览</Link>
+          <Link to="/invest/strategy-lab" data-testid="verified-lead-library">查看研究库总览</Link>
         </LeadText>
         <TrioNav />
       </header>
 
-      <VerifiedObjectiveLead items={VERIFIED} onPick={selectTab} />
+      <VerifiedRules items={VERIFIED} />
 
-      <section className="vf-glance" aria-labelledby="verified-glance-title" data-testid="verified-glance">
-        <h2 id="verified-glance-title" className="vf-glance__title">{VERIFIED.length} 项一览</h2>
+      <GroupedPageTabs<VerifiedTab>
+        label="通过检验的策略"
+        value={tab}
+        onChange={selectTab}
+        items={VERIFIED.map(x => ({ id: x.id, label: x.label, group: VF_TAB_GROUP[x.obj.group] }))}
+      />
+
+      <div className="ss-body lab-panel" role="tabpanel" aria-label={item.label} data-testid={`verified-panel-${tab}`}>
+        <VerifiedObjectiveCard o={item.obj} />
+
+        <section className="ss-section vf-step" aria-labelledby="verified-advice-title" data-testid="verified-conclusion">
+          <h2 id="verified-advice-title"><span className="vf-step__no">1</span>结论与未采用原因</h2>
+          <p className="vf-status" data-testid="verified-status">
+            <span className="vf-status__item" data-on="">检验：通过当初的门槛</span>
+            <span className="vf-status__item">未加入综合策略</span>
+          </p>
+          <div className="vf-advice" data-testid="verified-advice">
+            <p className="vf-advice__head"><span className={`vf-tag vf-tag--${adviceTone(item.id)}`}>{item.adviceTag}</span></p>
+            <p className="ss-p">{item.advice}</p>
+            <p className="ss-p"><strong>影子记录：</strong>{item.shadow}</p>
+            {item.id === 'refill' && <RefillShadowRecord />}
+            <p className="vf-muted">综合策略按宏观攻守的档位确定仓位，股票部分使用宽基指数。</p>
+          </div>
+          <div className="vf-pc__col vf-pc__col--con" data-testid="verified-why">
+            <h3>主要局限</h3>
+            <ul className="ss-list">{item.reasons.map(r => <li key={r}>{r}</li>)}</ul>
+          </div>
+        </section>
+
+        <section className="ss-section vf-step" aria-labelledby="verified-explain-title" data-testid="verified-explain">
+          <h2 id="verified-explain-title"><span className="vf-step__no">2</span>策略原理与优势</h2>
+          <p className="ss-p">{item.explain}</p>
+          <p className="vf-muted">登记编号 {item.ledger} · 解决：{item.role}</p>
+          <div className="vf-pc__col vf-pc__col--pro" data-testid="verified-pros">
+            <h3>优点</h3>
+            <ul className="ss-list">{item.pros.map(r => <li key={r}>{r}</li>)}</ul>
+          </div>
+        </section>
+
+        <Overview item={item} />
+
+        <details className="vf-details" open={detailsOpen} data-testid="verified-details"
+          onToggle={e => { const open = (e.currentTarget as HTMLDetailsElement).open; setOpenTab(open ? tab : null) }}>
+          <summary>
+            <span className="vf-step__no">4</span>
+            <span className="vf-details__title">完整研究与各项检验</span>
+            <span className="vf-muted">{detailsOpen ? '收起' : '展开：每道门槛、分段、危机表与原始说明'}</span>
+          </summary>
+          <div className="vf-details__body">
+            {(item.id === 'sector' || item.id === 'tilt') && <DailyRecheck tab={item.id} />}
+            <item.Component />
+          </div>
+        </details>
+      </div>
+
+      <details className="vf-glance" data-testid="verified-glance">
+        <summary>
+          <span className="vf-glance__title">完整对照表（{VERIFIED.length} 项）</span>
+          <span className="vf-muted">用途、按新目标的读数、综合排名、原来的建议，逐项并排</span>
+        </summary>
         <TableWrap label="通过检验的策略一览">
           <table className="cs-table vf-table">
             <thead>
@@ -134,70 +192,13 @@ export default function VerifiedStrategies(): JSX.Element {
                   </td>
                   <td><VfTierPill rank={x.obj.rank} /></td>
                   <td>{x.role}</td>
-                  <td><span className={`vf-tag vf-tag--${x.id === 'refill' ? 'go' : x.id === 'mf' || x.id === 'etf-rotation' ? 'no' : 'wait'}`}>{x.adviceTag}</span></td>
+                  <td><span className={`vf-tag vf-tag--${adviceTone(x.id)}`}>{x.adviceTag}</span></td>
                 </tr>
               ))}
             </tbody>
           </table>
         </TableWrap>
-      </section>
-
-      <PageTabs<VerifiedTab>
-        label="通过检验的策略"
-        value={tab}
-        onChange={selectTab}
-        items={VERIFIED.map(x => ({ id: x.id, label: x.label }))}
-      />
-
-      <div className="ss-body lab-panel" role="tabpanel" aria-label={item.label} data-testid={`verified-panel-${tab}`}>
-        <VerifiedObjectiveCard o={item.obj} />
-
-        <section className="ss-section vf-step" aria-labelledby="verified-explain-title" data-testid="verified-explain">
-          <h2 id="verified-explain-title"><span className="vf-step__no">1</span>这是什么</h2>
-          <p className="ss-p">{item.explain}</p>
-          <p className="vf-muted">登记编号 {item.ledger} · 解决：{item.role}</p>
-        </section>
-
-        <section className="ss-section vf-step" aria-labelledby="verified-pc-title">
-          <h2 id="verified-pc-title"><span className="vf-step__no">2</span>优点与缺点</h2>
-          <div className="vf-pc">
-            <div className="vf-pc__col vf-pc__col--pro" data-testid="verified-pros">
-              <h3>优点</h3>
-              <ul className="ss-list">{item.pros.map(r => <li key={r}>{r}</li>)}</ul>
-            </div>
-            <div className="vf-pc__col vf-pc__col--con" data-testid="verified-why">
-              <h3>缺点，也是没有加入综合策略的原因</h3>
-              <ul className="ss-list">{item.reasons.map(r => <li key={r}>{r}</li>)}</ul>
-            </div>
-          </div>
-        </section>
-
-        <section className="ss-section vf-step" aria-labelledby="verified-advice-title" data-testid="verified-advice">
-          <h2 id="verified-advice-title"><span className="vf-step__no">3</span>建议</h2>
-          <div className="vf-advice">
-            <p className="vf-advice__head"><span className={`vf-tag vf-tag--${item.id === 'refill' ? 'go' : item.id === 'mf' || item.id === 'etf-rotation' ? 'no' : 'wait'}`}>{item.adviceTag}</span></p>
-            <p className="ss-p">{item.advice}</p>
-            <p className="ss-p"><strong>影子记录：</strong>{item.shadow}</p>
-            {item.id === 'refill' && <RefillShadowRecord />}
-            <p className="vf-muted">现行仓位仍只按宏观攻守的档位定，股票部分仍买宽基。</p>
-          </div>
-        </section>
-
-        <Overview item={item} />
-
-        <details className="vf-details" open={detailsOpen} data-testid="verified-details"
-          onToggle={e => { const open = (e.currentTarget as HTMLDetailsElement).open; setOpenTab(open ? tab : null) }}>
-          <summary>
-            <span className="vf-step__no">5</span>
-            <span className="vf-details__title">完整研究与各项检验</span>
-            <span className="vf-muted">{detailsOpen ? '收起' : '展开：每道门槛、分段、危机表与原始说明'}</span>
-          </summary>
-          <div className="vf-details__body">
-            {(item.id === 'sector' || item.id === 'tilt') && <DailyRecheck tab={item.id} />}
-            <item.Component />
-          </div>
-        </details>
-      </div>
+      </details>
 
       <footer className="cs-footer" role="note">
         <p>

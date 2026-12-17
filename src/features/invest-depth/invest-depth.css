@@ -1,0 +1,43 @@
+/* 产业 / 主题深页：相关栏目链接与详情页语义目录。暖白底、松绿强调，沿用全站令牌 */
+.idp-related { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 var(--space-3, 12px); font-size: .85rem; }
+.idp-related__title { color: var(--text-secondary); font-size: .8rem; }
+.idp-related ul { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 0; padding: 0; list-style: none; }
+.idp-related a {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 3px 12px;
+  border: 1px solid var(--border-subtle); border-radius: 999px; background: var(--bg-card, #fffdf8);
+  color: var(--text-primary); text-decoration: none;
+}
+.idp-related a small { color: var(--text-secondary); font-size: .75rem; }
+.idp-related a:hover { border-color: var(--accent-ink); background: var(--accent-soft); color: var(--accent-ink); }
+.idp-related a:focus-visible, .idp-toc a:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+
+.idp-toc { display: grid; gap: 2px; margin: 14px 0 0; padding: 8px 0 0; border-top: 1px solid var(--border-subtle); }
+.ft-reader .idp-toc { display: grid; gap: 2px; font-size: inherit; }
+.idp-toc__row { display: grid; grid-template-columns: 5.5em minmax(0, 1fr); align-items: baseline; gap: 0 8px; }
+.idp-toc__name { color: var(--text-secondary); font-size: .78rem; font-weight: 600; padding: 6px 0; }
+.idp-toc ul { display: flex; flex-wrap: wrap; gap: 0 4px; margin: 0; padding: 0; list-style: none; }
+.idp-toc a {
+  display: inline-flex; align-items: center; min-height: 36px; padding: 0 10px; border-radius: 6px;
+  color: var(--text-primary); font-size: .88rem; text-decoration: none;
+}
+.idp-toc a:hover { background: var(--accent-soft); color: var(--accent-ink); }
+.idp-toc a[aria-current="location"] { color: var(--accent-ink); font-weight: 650; background: var(--accent-soft); }
+@media (max-width: 480px) {
+  .idp-toc__row { grid-template-columns: 4.5em minmax(0, 1fr); }
+  .idp-toc a { min-height: 44px; padding: 0 8px; }
+}
+.industry-intro .idp-related { margin: 10px 0 0; }
+.ftx-card .idp-related { margin: var(--space-3, 12px) 0 0; }
+
+/* AI Token：标题 → 维度导航 → 说明与提示；手机首屏先看到导航 */
+.ate-page .ate-header { padding-bottom: var(--space-3, 12px); }
+.ate-page .ate-header h1 { margin-bottom: 0; }
+.ate-intro { margin: 0 0 var(--space-4, 16px); }
+.ate-intro .ate-note { margin: 0 0 var(--space-3, 12px); }
+.ate-intro__more { margin: 0 0 var(--space-2, 8px); }
+.ate-intro__more > summary { display: inline-flex; align-items: center; min-height: 36px; color: var(--accent-ink); cursor: pointer; font-size: .9rem; font-weight: 600; }
+.ate-intro__more > summary:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+@media (max-width: 640px) {
+  .ate-page .ate-header { padding-top: var(--space-4, 16px); }
+  .ate-intro .ate-lead { font-size: 1rem; line-height: 1.7; }
+}

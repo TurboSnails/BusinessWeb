@@ -20,24 +20,48 @@ interface Props {
 const { title, description = 'Train 策略：ETF 观察、每日复盘与网格交易。', wide = false } = Astro.props;
 const pageTitle = title && title !== 'Train 策略' ? `${title} · Train 策略 · Live` : 'Train 策略 · Live';
 
-// 与主站 src/data/siteMap.ts 的 NAV_ITEMS 一致
+// 与主站 src/data/siteMap.ts 的 NAV_ITEMS 一致（首页、SECTIONS、全站目录、关于）
 const NAV = [
   { path: '', label: '首页' },
   { path: 'invest', label: '投资' },
   { path: 'ai', label: 'AI实验室' },
-  { path: 'blog', label: '博客' },
-  { path: 'knowledge', label: '知识图谱' },
   { path: 'life', label: '自由之路' },
+  { path: 'blog', label: '博客' },
+  { path: 'directory', label: '全站目录' },
   { path: 'about', label: '关于' },
 ];
 
 const path = Astro.url.pathname;
+const isGridDetail = /\/lab\/grid-trading\/detail/.test(path);
+const isGridMinute = /\/lab\/grid-trading\/minute/.test(path);
+const isGridSaved = /\/lab\/grid-trading\/saved/.test(path);
+const isGridCalc = /\/lab\/grid-trading\/?$/.test(path);
+const isTrainHome = path.includes('/lab/etf-review');
 const TABS = [
-  { href: href('lab/etf-review/'), label: 'Train 策略', active: path.includes('/lab/etf-review') },
-  { href: href('lab/grid-trading/saved/'), label: '网格列表', active: /\/lab\/grid-trading\/(saved|detail|minute)/.test(path) },
-  { href: href('lab/grid-trading/'), label: '网格计算器', active: /\/lab\/grid-trading\/?$/.test(path) },
+  { href: href('lab/etf-review/'), label: 'Train 策略', active: isTrainHome },
+  { href: href('lab/grid-trading/saved/'), label: '网格列表', active: isGridDetail || isGridMinute || isGridSaved },
+  { href: href('lab/grid-trading/'), label: '网格计算器', active: isGridCalc },
 ];
-const crumb = title && title !== 'Train 策略' ? title : null;
+
+// 层级与主站 SectionChrome 一致：投资 / 指数与基金 / 交易与模拟 / Train 策略 / 网格列表 / 明细或分钟线。
+// 没有 to 的是当前页；窄屏只显示直接上级与当前页，「完整路径」展开全部。
+type Crumb = { label: string; to?: string };
+const trunk: Crumb[] = [
+  { label: '投资', to: `${mainSite}invest` },
+  { label: '指数与基金', to: `${mainSite}invest?section=funds` },
+  { label: '交易与模拟', to: `${mainSite}invest?section=funds#invest-execution` },
+];
+const trainCrumb: Crumb = { label: 'Train 策略', to: href('lab/etf-review/') };
+const listCrumb: Crumb = { label: '网格列表', to: href('lab/grid-trading/saved/') };
+let tail: Crumb[];
+if (isTrainHome) tail = [{ label: 'Train 策略' }];
+else if (isGridSaved) tail = [trainCrumb, { label: '网格列表' }];
+else if (isGridDetail) tail = [trainCrumb, listCrumb, { label: '明细' }];
+else if (isGridMinute) tail = [trainCrumb, listCrumb, { label: '分钟线' }];
+else if (isGridCalc) tail = [trainCrumb, { label: '网格计算器' }];
+else tail = [trainCrumb, { label: title ?? '找不到' }];
+const crumbs: Crumb[] = [...trunk, ...tail];
+const lastIdx = crumbs.length - 1;
 ---
 
 <html lang="zh-CN">
@@ -61,7 +85,7 @@ const crumb = title && title !== 'Train 策略' ? title : null;
             <a
               class={item.path === 'invest' ? 'live-nav__link is-active' : 'live-nav__link'}
               href={`${mainSite}${item.path}`}
-              aria-current={item.path === 'invest' ? 'page' : undefined}
+              aria-current={item.path === 'invest' ? 'true' : undefined}
             >{item.label}</a>
           ))}
         </nav>
@@ -69,20 +93,17 @@ const crumb = title && title !== 'Train 策略' ? title : null;
     </header>
 
     <div class:list={['live-chrome', wide && 'live-chrome--wide']}>
-      <nav class="live-breadcrumb" aria-label="面包屑">
-        <a href={mainSite}>Live</a>
-        <span aria-hidden="true">›</span>
-        <a href={`${mainSite}invest`}>投资</a>
-        <span aria-hidden="true">›</span>
-        {crumb ? (
-          <>
-            <a href={href('lab/etf-review/')}>Train 策略</a>
-            <span aria-hidden="true">›</span>
-            <span class="live-breadcrumb__current">{crumb}</span>
-          </>
-        ) : (
-          <span class="live-breadcrumb__current">Train 策略</span>
-        )}
+      <nav class="live-breadcrumb" aria-label="面包屑" id="live-trail" data-expanded="false">
+        <ol class="live-breadcrumb__list" id="live-trail-list">
+          {crumbs.map((c, i) => (
+            <li class="live-breadcrumb__item" data-near={i === lastIdx - 1 ? 'first' : i === lastIdx ? 'last' : undefined}>
+              {c.to && i !== lastIdx
+                ? <a href={c.to}>{c.label}</a>
+                : <span class="live-breadcrumb__current" aria-current="page">{c.label}</span>}
+            </li>
+          ))}
+        </ol>
+        <button type="button" class="live-breadcrumb__more" id="live-trail-more" aria-expanded="false" aria-controls="live-trail-list">完整路径</button>
       </nav>
       <div class="live-chrome__row">
         <nav class="live-tabs" aria-label="Train 策略页面">
@@ -110,6 +131,16 @@ const crumb = title && title !== 'Train 策略' ? title : null;
       <div class="live-footer__note">本站内容仅为个人研究与方法讨论，不构成任何投资建议。</div>
     </footer>
 
+    <script>
+      const trail = document.getElementById('live-trail');
+      const more = document.getElementById('live-trail-more');
+      more?.addEventListener('click', () => {
+        const open = trail?.getAttribute('data-expanded') !== 'true';
+        trail?.setAttribute('data-expanded', String(open));
+        more.setAttribute('aria-expanded', String(open));
+        more.textContent = open ? '收起路径' : '完整路径';
+      });
+    </script>
     <script>
       import { currentDataSource, setDataSource, OUR_ENDPOINT_MISSING, type DataSource } from '../lib/endpoints';
       const select = document.getElementById('train-data-source') as HTMLSelectElement | null;

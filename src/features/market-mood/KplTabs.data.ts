@@ -16,3 +16,11 @@ export const KPL_TABS = [
   { id: '/market-mood/stock', label: '个股' },
 ] as const
 export type KplTab = (typeof KPL_TABS)[number]['id']
+
+// 十四个页签按看盘时要回答的问题分四组；平铺清单 KPL_TABS 保持原顺序（搜索索引用）
+export const KPL_TAB_GROUPS: { group: string; ids: readonly KplTab[] }[] = [
+  { group: '盘面', ids: ['/market-mood', '/market-mood/review', '/market-mood/rank', '/market-mood/auction', '/market-mood/timeline'] },
+  { group: '资金', ids: ['/market-mood/funds', '/market-mood/lhb', '/market-mood/holders'] },
+  { group: '板块', ids: ['/market-mood/plates', '/market-mood/daban'] },
+  { group: '个股事件', ids: ['/market-mood/stock', '/market-mood/abnormal', '/market-mood/disclosure', '/market-mood/irm'] },
+]

@@ -55,16 +55,16 @@ describe('通过检验页', () => {
     expect(screen.getByTestId('lab-sector-table').textContent).toContain(sector.main.S1.verdict)
   })
 
-  it('每个页签按「这是什么 → 优缺点 → 建议 → 回测总览 → 完整研究」排列，完整研究默认收起', () => {
+  it('每个页签按「结论与未纳入原因 → 这是什么与优点 → 回测总览 → 完整研究」排列，完整研究默认收起', () => {
     vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new Error('offline'))))
     renderAt('/invest/verified?tab=refill')
     const panel = screen.getByTestId('verified-panel-refill')
-    const order = ['verified-explain', 'verified-pros', 'verified-why', 'verified-advice', 'verified-overview', 'verified-details']
+    const order = ['verified-advice', 'verified-why', 'verified-explain', 'verified-pros', 'verified-overview', 'verified-details']
       .map(id => screen.getByTestId(id))
     for (let i = 1; i < order.length; i++) {
       expect(order[i - 1].compareDocumentPosition(order[i]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     }
-    expect(within(panel).getAllByRole('heading', { level: 2 }).slice(0, 4).map(h => h.textContent)).toEqual(['1这是什么', '2优点与缺点', '3建议', '4回测总览'])
+    expect(within(panel).getAllByRole('heading', { level: 2 }).slice(0, 3).map(h => h.textContent)).toEqual(['1结论与未采用原因', '2策略原理与优势', '3回测总览'])
     const overview = within(screen.getByTestId('verified-overview')).getAllByRole('row')
     expect(overview).toHaveLength(6)
     expect(overview[1].textContent).toContain('12.40%')
@@ -221,7 +221,7 @@ describe('通过检验页', () => {
     expect(screen.getAllByRole('tab').map(t => t.textContent)).toEqual(VERIFIED.map(v => v.label))
   })
 
-  it('按新目标：页首说明新目标、原结论不变，并分成三组', () => {
+  it('按新目标：页首说明新目标、原结论不变，并分成两道关与三组', () => {
     vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new Error('offline'))))
     renderAt('/invest/verified')
     const lead = screen.getByTestId('verified-objective')
@@ -229,9 +229,11 @@ describe('通过检验页', () => {
     expect(lead.textContent).toContain('年化最多少 1 个百分点')
     expect(lead.textContent).toContain('2008')
     expect(screen.getByTestId('verified-objective-discipline').textContent).toContain('这个结论不改')
-    const groups = within(screen.getByTestId('verified-objective-groups')).getAllByRole('listitem')
-    expect(groups.map(g => g.textContent?.split('：')[0])).toEqual(['按新目标仍值得看（1 项）', '证据待补，等前推（4 项）', '按新目标不建议照做（4 项）'])
-    fireEvent.click(within(groups[2]).getByRole('button', { name: 'A 股 ETF 动量轮动' }))
+    const groups = screen.getByTestId('verified-objective-groups')
+    expect(groups.textContent).toContain(`${VERIFIED.length} 项均通过原定检验`)
+    expect(screen.getByTestId('verified-objective').textContent).toContain('检验结果与采用情况')
+    expect(screen.getAllByRole('tab').map(t => t.getAttribute('aria-selected'))).toHaveLength(VERIFIED.length)
+    fireEvent.click(screen.getByRole('tab', { name: 'A 股 ETF 动量轮动' }))
     expect(screen.getByTestId('verified-panel-etf-rotation')).toBeTruthy()
   })
 

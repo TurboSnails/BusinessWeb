@@ -4,6 +4,20 @@ import { amount, primaryListing, rawUrl } from '../data/solidState/mcpResearch'
 import { solidCompanyById, solidCompanyPath, solidCompanyReport } from '../data/solidState/companyResearch'
 import '../styles/solid-state.css'
 import { Page } from '../components/ui'
+import ReportToc, { type TocGroup } from '../features/invest-depth/ReportToc'
+
+const CONCLUSION = new Set(['核心候选池竞选复核', '定价方法与三情景'])
+const RISK = new Set(['PM 七问与多空复核', '风险、证伪与验证日历', '数据口径与未决问题'])
+/** 目录按「结论 / 业务证据 / 风险反证 / 来源」分行；章节按标题归类，未登记的标题落在业务证据 */
+function tocGroups(sections: { title: string }[]): TocGroup[] {
+  const at = (pick: (t: string) => boolean) => sections.flatMap((s, i) => (pick(s.title) ? [{ id: `company-section-${i}`, label: s.title }] : []))
+  return [
+    { name: '结论', items: [{ id: 'company-conclusion', label: '研究结论' }, ...at(t => CONCLUSION.has(t))] },
+    { name: '业务证据', items: [...at(t => !CONCLUSION.has(t) && !RISK.has(t)), { id: 'company-financials', label: '财务数据' }, { id: 'company-peers', label: '同环节比较' }] },
+    { name: '风险反证', items: at(t => RISK.has(t)) },
+    { name: '来源', items: [{ id: 'company-sources', label: '来源原件' }] },
+  ].filter(g => g.items.length)
+}
 
 function Metrics({ caption, rows }: { caption: string; rows: string[][] }): JSX.Element {
   return <div className="solid-table solid-detail-metrics"><table><caption>{caption}</caption><tbody>{rows.map(([label, value]) => <tr key={label}><th scope="row">{label}</th><td>{value}</td></tr>)}</tbody></table></div>
@@ -24,8 +38,8 @@ export default function SolidStateCompany(): JSX.Element {
     setTimeout(() => URL.revokeObjectURL(url), 0)
   }
   return <Page className="solid-state solid-reader">
-    <nav className="solid-nav" aria-label="公司研究导航"><Link to="/future-trends?tab=solid-state">← 返回固态电池专题</Link><Link to="/industry-landscape">产业格局</Link></nav>
-    <header className="solid-section solid-hero">
+    <nav className="solid-nav" aria-label="公司研究导航"><Link to="/future-trends?tab=solid-state">← 返回固态电池专题</Link><Link to="/industry-landscape?tab=solid">产业格局 · 固态电池</Link></nav>
+    <header id="company-conclusion" className="solid-section solid-hero">
       <p className="solid-eyebrow">{report.origin} · {report.industry} · 更新 {report.asOf}</p>
       <h1>{report.name}</h1><p className="solid-lead">{report.conclusion}</p><p>{report.role}</p>
       <p className="solid-meta">{report.depth} · {report.period}。事实、公司声明与研究假设分列；当前未认证买入评级。</p>
@@ -36,7 +50,7 @@ export default function SolidStateCompany(): JSX.Element {
       </div>
       <button className="solid-download" onClick={exportReport}>下载本公司研究 JSON</button>
     </header>
-    <nav className="solid-nav" aria-label="公司报告目录">{report.sections.map((s, i) => <a href={`#company-section-${i}`} key={s.title}>{s.title}</a>)}<a href="#company-financials">财务数据</a><a href="#company-peers">同环节比较</a><a href="#company-sources">来源原件</a></nav>
+    <ReportToc groups={tocGroups(report.sections)} label="公司报告目录" />
     {report.sections.map((s, i) => <section id={`company-section-${i}`} className="solid-section" key={s.title} aria-labelledby={`company-section-title-${i}`}>
       <h2 id={`company-section-title-${i}`}>{s.title}</h2>{s.items.map((text, j) => <p key={j}>{text}</p>)}
       {i === 0 && report.businessSummary && <details><summary>数据源公司业务简介原文（第三方，需核实原文）</summary><p>{report.businessSummary}</p></details>}

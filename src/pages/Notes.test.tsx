@@ -7,16 +7,23 @@ import { NOTES } from '../data/notes'
 
 afterEach(cleanup)
 const renderAt = (path = '/notes') => render(<MemoryRouter initialEntries={[path]}><Notes /></MemoryRouter>)
-const titles = () => within(screen.getByRole('region', { name: '笔记列表' })).getAllByRole('heading', { level: 3 }).map(h => h.textContent)
+const titles = () => within(screen.getByRole('region', { name: '笔记列表' })).getAllByRole('heading', { level: 4 }).map(h => h.textContent)
 
 describe('Notes 列表', () => {
   it('按日期倒序列出全部笔记，每篇有日期、摘要、标签，标题链接到详情', () => {
     renderAt()
     // 篇数与标题都从数据推导，新增笔记时不用再改这个测试
     const expected = [...NOTES].sort((a, b) => b.date.localeCompare(a.date)).map(note => note.title)
-    expect(titles()).toEqual(expected.slice(0, 12))
+    // 默认按类分组，每类先列最近 3 篇，不再是一面 12 条的长墙
+    const region = screen.getByRole('region', { name: '笔记列表' })
+    const groupNames = within(region).getAllByRole('heading', { level: 3 }).map(h => h.firstChild?.textContent)
+    expect(groupNames[0]).toBe('宽基 ETF')
+    expect(titles().length).toBeLessThan(NOTES.length)
+    for (const section of region.querySelectorAll('section.notes-group')) expect(section.querySelectorAll('li').length).toBeLessThanOrEqual(3)
+    expect(screen.getByRole('button', { name: new RegExp(`显示全部笔记（另有 ${NOTES.length - titles().length} 篇）`) })).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: /显示全部笔记/ }))
-    expect(titles()).toEqual(expected)
+    expect([...titles()].sort()).toEqual([...expected].sort())
+    expect(screen.queryByRole('button', { name: /显示全部笔记/ })).toBeNull()
     const link = screen.getByRole('link', { name: /机器人行业研究/ })
     expect(link.getAttribute('href')).toBe('/notes/robotics-industry-research')
     expect(screen.getByText('2026-09-23')).toBeTruthy()
@@ -40,7 +47,8 @@ describe('Notes 列表', () => {
     expect(titles()).toHaveLength(2)
     expect(screen.getByRole('button', { name: /^行业研究 2$/ }).getAttribute('aria-pressed')).toBe('true')
     fireEvent.click(screen.getByRole('button', { name: new RegExp(`^全部 ${NOTES.length}$`) }))
-    expect(titles()).toHaveLength(12)
+    expect(titles().length).toBeLessThan(NOTES.length)
+    expect(screen.getByRole('button', { name: /^全部 \d+$/ }).getAttribute('aria-pressed')).toBe('true')
   })
 
   it('地址里的 ?tag= 直接生效；没有匹配时提示', () => {

@@ -9,6 +9,15 @@
 .et-toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
 .et-toc a { padding: 6px 12px; min-height: 36px; display: inline-flex; align-items: center; border: 1px solid var(--border-subtle); border-radius: 999px; background: var(--bg-card); color: var(--text-primary); font-size: 0.875rem; text-decoration: none; }
 .et-toc a:hover { border-color: var(--accent); }
+.et-toc a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.et-toc__group { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-right: 8px; margin-right: 4px; border-right: 1px solid var(--border-subtle); }
+.et-toc__label { font-size: 0.78rem; font-weight: 600; color: var(--accent-ink, var(--accent)); }
+.et-part { margin-top: 28px; }
+.et-part__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin: 0 0 8px; padding: 6px 0; border-bottom: 2px solid var(--accent); font-size: 0.85rem; color: var(--text-secondary); }
+.et-part__head strong { font-size: 1.05rem; color: var(--accent-ink, var(--accent)); }
+.et-part--hist .et-part__head { border-bottom-color: var(--text-tertiary, var(--border-subtle)); }
+.et-part--hist .et-part__head strong { color: var(--text-primary); }
+@media (max-width: 640px) { .et-toc__group { border-right: 0; padding-right: 0; margin-right: 0; } }
 
 .et-steps { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .et-steps li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--bg-card); font-size: 0.875rem; }

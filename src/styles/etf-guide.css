@@ -1,0 +1,39 @@
+/* ETF 类型与风险：分层目录 + 紧凑条目（跟踪 / 适合 / 风险三列并排，窄屏上下叠） */
+.etf-guide__related { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 8px 0 0; font-size: 0.9rem; }
+.etf-guide__related span { color: var(--text-secondary); }
+.etf-guide__related a { display: inline-flex; align-items: center; min-height: 32px; }
+.etf-guide__nav { display: grid; gap: 6px; margin-top: 12px; }
+.etf-guide__layer-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.etf-guide__layer-name { flex: 0 0 8.5em; font-size: 0.8rem; font-weight: 600; color: var(--accent-ink, var(--accent)); }
+.etf-guide__layer-links { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.etf-guide__layer-links a { min-height: 32px; display: inline-flex; align-items: center; }
+.etf-guide__layer-links a:focus-visible,
+.etf-guide__related a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.etf-layer { margin: 0 0 20px; }
+.etf-layer__head {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px;
+  margin: 0 0 12px; padding: 6px 0; border-bottom: 2px solid var(--accent);
+  font-size: 0.85rem; color: var(--text-secondary);
+}
+.etf-layer__head strong { font-size: 1rem; color: var(--accent-ink, var(--accent)); }
+.etf-layer__head a { margin-left: auto; }
+.etf-layer__head a + a { margin-left: 0; }
+.etf-school { scroll-margin-top: 90px; margin-bottom: 20px; }
+.etf-school h2 { margin-bottom: 4px; }
+.etf-school__list { display: grid; gap: 0; border-top: 1px solid var(--border-subtle, #e5e5e0); }
+
+.etf-item { padding: 12px 0; border-bottom: 1px solid var(--border-subtle, #e5e5e0); }
+.etf-item__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+.etf-item__head h3 { margin: 0; font-size: 1.05rem; }
+.etf-item__head .skill-card__alias { margin: 0; flex: 1 1 14rem; font-size: 0.84rem; color: var(--text-secondary); }
+.etf-item__focus { margin: 4px 0 8px; font-weight: 600; font-size: 0.92rem; }
+.etf-item__facts { display: grid; grid-template-columns: 1fr; gap: 6px; margin: 0 0 8px; }
+.etf-item__facts div { min-width: 0; }
+.etf-item__facts dt { font-size: 0.76rem; font-weight: 600; letter-spacing: 0.04em; color: var(--accent-ink, var(--accent)); }
+.etf-item__facts .etf-item__risk dt { color: var(--warm-ink, var(--text-secondary)); }
+.etf-item__facts dd { margin: 0; font-size: 0.88rem; line-height: 1.65; overflow-wrap: anywhere; }
+.etf-item__intro { margin: 0; font-size: 0.86rem; line-height: 1.7; color: var(--text-secondary); }
+@media (min-width: 900px) {
+  .etf-item__facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+}

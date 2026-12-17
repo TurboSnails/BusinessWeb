@@ -217,6 +217,14 @@ function addViews(source, add) {
   addTabs(add, '/invest/macro-masters', source.MASTER_VIEWS, { parameter: 'view' })
   addTabs(add, '/invest/index-valuation', source.INDEX_VALUATION_TABS)
   addTabs(add, '/research-notes', source.RESEARCH_TABS)
+  // AI Token 11 个选项与「推理与数据平台」的 2 个子选项；叙事引擎与基本面量化的页签
+  const ai = '/invest/ai-token-economics'
+  addTabs(add, ai, source.ATE_TAB_META ?? [])
+  for (const { id, label } of source.MIDDLE_SEG_META ?? []) {
+    add({ u: `${ai}?tab=middle&seg=${encodeURIComponent(id)}`, t: label, k: 'tab', parent: `${ai}?tab=middle` })
+  }
+  addTabs(add, '/invest/narrative', source.NARRATIVE_TAB_META ?? [])
+  addTabs(add, '/invest/fundamental-quant', source.FQ_TAB_META ?? [])
   for (const { id, label } of source.RESEARCH_MARKETS) {
     add({ u: `/research-notes?tab=companies&m=${id}`, t: `${label}公司库`, k: 'tab', parent: '/research-notes?tab=companies' })
   }

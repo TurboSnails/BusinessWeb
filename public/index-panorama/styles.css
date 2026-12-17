@@ -1,18 +1,18 @@
 /* 指数全景：全局主题、应用壳与首页样式。详情模块样式见 detail.css。
-   版式参照公开参考页结构独立实现：浅灰底、白卡片、紧凑字号、深蓝导航、金色区间强调。 */
+   暖白底、紧凑字号、松绿导航、金色区间强调。 */
 :root {
-  --bg: #f4f6f9;
+  --bg: #fcfaf7;
   --card: #ffffff;
-  --card2: #fbfcfe;
-  --line: #e2e8f0;
-  --line2: #f0f3f7;
-  --ink: #1f2d3d;
-  --mut: #64748b;
-  --hint: #94a3b8;
-  --brand: #123f6d;
-  --brand2: #1d5c9e;
-  --brandbg: #e8f1fa;
-  --brandline: #cfe0f2;
+  --card2: #f8f5f0;
+  --line: #ede7e0;
+  --line2: #f6f3ee;
+  --ink: #352f2b;
+  --mut: #706861;
+  --hint: #756d65;
+  --brand: #315f4f;
+  --brand2: #457462;
+  --brandbg: #eff6f2;
+  --brandline: #cadcd4;
   --gold: #a8741a;
   --goldbg: #fdf6e9;
   --goldline: #ecd9ac;
@@ -22,13 +22,13 @@
   --down: #0f6e56;    /* 绿跌 */
   --downbg: #e1f5ee;
   --flat: #94a3b8;
-  --focus: #2f6fd6;
+  --focus: #457462;
   /* 兼容旧变量名（模块内联样式仍可能引用） */
   --card-soft: var(--card2);
   --border: var(--line);
-  --border-strong: #cfd8e3;
+  --border-strong: #e3ded7;
   --text: var(--ink);
-  --text-2: #475569;
+  --text-2: #524a44;
   --muted: var(--mut);
   --primary: var(--brand);
   --primary-2: var(--brand2);
@@ -113,11 +113,11 @@ h1, h2, h3 { margin: 0; color: var(--ink); font-weight: 700; }
 .seg.seg-gold button { border-radius: 16px; }
 .seg.seg-gold button[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: #fff; }
 
-/* ---------- 顶栏（白色全站栏，品牌深蓝） ---------- */
+/* ---------- 顶栏（白色全站栏，品牌松绿） ---------- */
 .topbar {
   position: sticky; top: 0; z-index: 30; height: var(--topbar-h);
   display: flex; align-items: center; gap: 14px; padding: 0 20px 0 26px;
-  background: #fff; color: var(--ink); border-bottom: 1px solid var(--line); box-shadow: 0 1px 4px rgba(18, 63, 109, .04);
+  background: #fff; color: var(--ink); border-bottom: 1px solid var(--line); box-shadow: 0 1px 4px rgba(91, 64, 37, .05);
 }
 .topbar .btn-ghost { color: var(--mut); border-color: var(--line); background: #fff; }
 .topbar .btn-ghost:hover { border-color: var(--brandline); color: var(--brand); background: var(--brandbg); }
@@ -137,6 +137,13 @@ h1, h2, h3 { margin: 0; color: var(--ink); font-weight: 700; }
 .topbar-meta .pill { background: var(--brandbg); color: var(--brand); border: 1px solid var(--brandline); padding: 1px 8px; border-radius: 99px; margin-right: 6px; }
 .topbar-meta .pill-warn { background: var(--goldbg); color: var(--goldtx); border-color: var(--goldline); }
 .topbar-actions { display: flex; gap: 8px; }
+/* 返回投资目录：与主站面包屑同序（投资 / 指数与基金），窄屏只留直接上级 */
+.hub-trail { display: flex; align-items: center; flex: none; gap: 4px; font-size: 12.5px; color: var(--mut); padding-right: 14px; border-right: 1px solid var(--line); }
+.hub-trail a { display: inline-flex; align-items: center; min-height: 32px; padding: 0 4px; border-radius: 6px; color: var(--mut); }
+.hub-trail a:hover { color: var(--brand); background: var(--brandbg); text-decoration: none; }
+.hub-trail .hub-trail__back { color: var(--brand); font-weight: 600; }
+.hub-trail__sep { color: var(--hint); }
+.hub-trail__back span { display: none; }
 .link-btn { border: 0; background: none; padding: 0; font: inherit; color: var(--goldtx); cursor: pointer; }
 .link-btn:hover { text-decoration: underline; }
 .page-notes-host { margin-top: 14px; }
@@ -465,6 +472,7 @@ table.corr td .n { display: block; font-size: 9px; opacity: .75; font-weight: 40
   .nav-toggle { display: inline-block; }
   .brand-text small { display: none; }
   .topbar { gap: 8px; padding: 0 10px; }
+  .hub-trail { padding-right: 8px; }
   .topbar-meta { display: none; }
   .topbar-actions { margin-left: auto; }
   .topbar-actions .btn { padding: 4px 8px; font-size: 11.5px; }
@@ -485,6 +493,9 @@ table.corr td .n { display: block; font-size: 9px; opacity: .75; font-weight: 40
 @media (max-width: 560px) {
   .mainlines { grid-template-columns: minmax(0, 1fr); }
   .topbar-actions #exportBtn { display: none; }
+  .hub-trail .hub-trail__root, .hub-trail__sep { display: none; }
+  .hub-trail__back span { display: inline; }
+  .hub-trail a { min-height: 44px; }
   .brand-text strong { font-size: 14px; }
   .page-hd h1 { font-size: 19px; }
   .card-hd .tools { margin-left: 0; justify-content: flex-start; }

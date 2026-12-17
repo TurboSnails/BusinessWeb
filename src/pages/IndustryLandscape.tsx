@@ -25,7 +25,11 @@ import {
   X,
 } from 'lucide-react'
 import { Link, useInRouterContext, useSearchParams } from 'react-router-dom'
-import { PageTabs, PageTitle } from '../components/ui/PageTabs'
+import { PageTitle, type TabItem } from '../components/ui/PageTabs'
+import GroupedPageTabs from '../components/invest-trail/GroupedPageTabs'
+import { INDUSTRY_GROUP_OF, INDUSTRY_GROUP_ORDER, groupTabItems } from '../features/invest-depth/groups'
+import RelatedLinks from '../features/invest-depth/RelatedLinks'
+import { relatedForIndustry } from '../features/invest-depth/relations'
 import { companyNameOf, useCompanyLinks } from '../data/industryCompanyLinks'
 import { useUrlTab } from '../hooks/useUrlTab'
 import ThemeCards from './ThemeCards'
@@ -62,6 +66,12 @@ const sourceIcons = {
 type TabId = SourceId | 'cards'
 const TAB_IDS: readonly TabId[] = [...(Object.keys(SOURCES) as SourceId[]), 'cards']
 const isSource = (id: TabId): id is SourceId => id in SOURCES
+/** 18 份资料树 + 主题研究卡，按产业方向分组；页签 id 即 ?tab= 的值，不随分组改变 */
+const TAB_ITEMS: TabItem<TabId>[] = groupTabItems<TabId>(
+  [...(Object.keys(SOURCES) as SourceId[]).map((id) => ({ id: id as TabId, label: SOURCES[id].label })), CARDS_TAB],
+  INDUSTRY_GROUP_OF,
+  INDUSTRY_GROUP_ORDER,
+)
 const BENEFIT_TITLE = '受益公司'
 const title = (node: TreeNode) => node.t.split('\n')[0]
 function countNodes(node: TreeNode): number {
@@ -284,7 +294,7 @@ export default function IndustryLandscape(): JSX.Element {
     <CompanyLink.Provider value={linkOf}>
     <Page>
       <PageTitle>产业格局</PageTitle>
-      <PageTabs
+      <GroupedPageTabs
         label="产业格局栏目"
         value={tab}
         onChange={(id) => {
@@ -292,13 +302,7 @@ export default function IndustryLandscape(): JSX.Element {
           setQ('')
           resetExpansion()
         }}
-        items={[
-          ...(Object.keys(SOURCES) as SourceId[]).map((id) => ({
-            id: id as TabId,
-            label: SOURCES[id].label,
-          })),
-          CARDS_TAB,
-        ]}
+        items={TAB_ITEMS}
       />
       {!isSource(tab) ? (
         <ThemeCards />
@@ -311,6 +315,7 @@ export default function IndustryLandscape(): JSX.Element {
             <div>
               <h2>{source!.label}</h2>
               <p>{source!.description}</p>
+              <RelatedLinks links={relatedForIndustry(tab as SourceId)} />
             </div>
             {tree && (
               <div className="industry-overview">

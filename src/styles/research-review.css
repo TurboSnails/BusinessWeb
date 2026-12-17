@@ -37,3 +37,7 @@
 @media (max-width: 720px) {
   .rr-finding__cols { grid-template-columns: 1fr; gap: 10px; }
 }
+
+.rr-archive { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 12px 0; padding: 10px 14px; border: 1px solid color-mix(in srgb, var(--accent-warm) 30%, var(--border-subtle)); border-left: 3px solid var(--accent-warm); border-radius: var(--radius-md); background: var(--accent-warm-soft); color: var(--warm-ink); font-size: 0.875rem; }
+.rr-archive strong { font-size: 1rem; }
+.rr-section :is(h2)[id] { scroll-margin-top: calc(var(--header-offset, 64px) + 72px); }

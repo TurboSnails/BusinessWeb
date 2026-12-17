@@ -54,6 +54,20 @@ describe('择时实验页', () => {
     expect(within(screen.getByRole('region', { name: '长历史检验结果' })).getByText('MACD')).toBeTruthy()
   })
 
+  it('分成「当前观察」与「历史验证」两段，目录沿用并按两段标注', async () => {
+    okFetch()
+    renderPage()
+    await screen.findByRole('heading', { name: '本周：偏防守，规则不开新仓' })
+    const groups = screen.getAllByRole('group').filter(g => g.classList.contains('et-part'))
+    expect(groups.map(g => g.getAttribute('aria-labelledby'))).toEqual(['et-part-now', 'et-part-hist'])
+    const [cur, hist] = groups
+    expect(cur.querySelector('#et-shadow')).toBeTruthy()
+    expect(hist.querySelector('#et-long')).toBeTruthy()
+    expect(hist.querySelector('#et-oos')).toBeTruthy()
+    expect(cur.querySelector('#et-long')).toBeNull()
+    expect(screen.getAllByRole('navigation', { name: '本页目录' })).toHaveLength(1)
+  })
+
   it('加载失败给出说明；静态样本外结论照常显示', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false, status: 404, json: async () => ({}) })))
     renderPage()

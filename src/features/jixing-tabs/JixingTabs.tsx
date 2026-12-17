@@ -1,8 +1,9 @@
 import React from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { PageTabs } from '../../components/ui/PageTabs'
+import { groupTabItems } from '../../components/invest-trail/groupTabs'
+import GroupedPageTabs from '../../components/invest-trail/GroupedPageTabs'
 
-import { JIXING_TABS, type JixingTab } from './JixingTabs.data'
+import { JIXING_TABS, JIXING_TAB_GROUPS, type JixingTab } from './JixingTabs.data'
 
 export { JIXING_TABS } from './JixingTabs.data'
 export type { JixingTab } from './JixingTabs.data'
@@ -13,7 +14,7 @@ export default function JixingTabs(): JSX.Element {
   // 较长路径优先匹配（避免 /jixing 抢掉子路由）
   const value = ([...JIXING_TABS].reverse().find(t => pathname === t.id || pathname.startsWith(`${t.id}/`))?.id
     ?? '/jixing') as JixingTab
-  return <PageTabs label="今天几星页签" items={JIXING_TABS.map(t => ({ ...t }))} value={value} onChange={id => navigate(id)} />
+  return <GroupedPageTabs label="今天几星页签" items={groupTabItems(JIXING_TABS, JIXING_TAB_GROUPS)} value={value} onChange={id => navigate(id)} />
 }
 
 /** 子页面通用的免责说明 */

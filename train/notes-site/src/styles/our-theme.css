@@ -345,11 +345,33 @@ main :is(button, a, input, select, summary):focus-visible {
 
 .live-breadcrumb {
   display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 12px 2px 14px;
+  border: 1px solid var(--border-subtle);
+  border-left: 2px solid var(--accent-ink);
+  border-radius: 8px;
+  background: #fffdf8;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+.live-breadcrumb__list {
+  display: flex;
+  flex: 1 1 auto;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
-  font-size: 0.9rem;
-  color: var(--text-secondary);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.live-breadcrumb__item { display: inline-flex; align-items: center; min-width: 0; }
+.live-breadcrumb__item + .live-breadcrumb__item::before {
+  content: '/';
+  margin: 0 7px;
+  color: #d7d1c9;
 }
 
 .live-breadcrumb a {
@@ -360,8 +382,37 @@ main :is(button, a, input, select, summary):focus-visible {
   text-decoration: none;
 }
 
-.live-breadcrumb a:hover { color: var(--accent); }
-.live-breadcrumb__current { color: var(--text-primary); }
+.live-breadcrumb a:hover { color: var(--accent-ink); text-decoration: underline; }
+.live-breadcrumb__current { color: var(--text-primary); font-weight: 600; }
+
+.live-breadcrumb__more {
+  display: none;
+  flex: 0 0 auto;
+  min-height: 32px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--accent-ink);
+  font: inherit;
+  cursor: pointer;
+}
+.live-breadcrumb__more:hover { background: var(--accent-soft); }
+.live-breadcrumb__more:focus-visible,
+.live-breadcrumb a:focus-visible,
+.live-nav__link:focus-visible,
+.live-tabs__link:focus-visible,
+.live-brand:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* 窄屏：只留直接上级与当前页，其余在「完整路径」里 */
+@media (max-width: 639px) {
+  .live-breadcrumb__more { display: inline-flex; align-items: center; }
+  .live-breadcrumb[data-expanded="false"] .live-breadcrumb__item:not([data-near]) { display: none; }
+  .live-breadcrumb[data-expanded="false"] .live-breadcrumb__item[data-near="first"]::before { content: none; }
+}
 
 .live-chrome__row {
   display: flex;

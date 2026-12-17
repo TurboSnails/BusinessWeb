@@ -242,3 +242,10 @@
 @media (prefers-reduced-motion: reduce) {
   .ss-head-toggle__icon { transition: none; }
 }
+
+/* 目录分组：小号分组名 + 各组章节；章节正文里只在换组处露一行分组名 */
+.ss-toc__group { margin: 0 0 12px; }
+.ss-toc__group:last-child { margin-bottom: 0; }
+.ss-toc__group-title { margin: 0 0 4px; font-size: 0.76rem; font-weight: 600; letter-spacing: 0.04em; color: var(--accent-ink, var(--accent, #3b6d11)); }
+.ss-toc-sheet .ss-toc__group-title { margin: 8px 10px 2px; font-size: 0.8rem; }
+.ss-section__group { margin: 0 0 4px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; color: var(--accent-ink, var(--accent, #3b6d11)); }

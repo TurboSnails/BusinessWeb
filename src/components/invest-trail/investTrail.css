@@ -1,0 +1,129 @@
+/* 投资全层级外框：紧凑暖白底，墨绿细线只强调当前位置；不使用插画横幅和色块。 */
+.itrail-host { padding-bottom: 2px; }
+
+.itrail {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 12px 2px 14px;
+  border: 1px solid var(--border-subtle);
+  border-left: 2px solid var(--accent-ink);
+  border-radius: 8px;
+  background: #fffdf8;
+  font-size: .86rem;
+  color: var(--text-secondary);
+}
+
+.itrail__list {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.itrail__item {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+
+/* 分隔符放在条目前，不进文本节点 */
+.itrail__item + .itrail__item::before {
+  content: '/';
+  margin: 0 7px;
+  color: var(--system-gray3, #d7d1c9);
+}
+
+.itrail__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+.itrail__link:hover { color: var(--accent-ink); border-bottom-color: var(--accent-ink); }
+
+.itrail__current {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: var(--text-primary);
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.itrail__hint {
+  margin-left: 6px;
+  color: var(--text-secondary);
+  font-size: .78rem;
+}
+
+.itrail__more {
+  display: none;
+  flex: 0 0 auto;
+  min-height: 32px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--accent-ink);
+  font: inherit;
+  font-size: .8rem;
+  cursor: pointer;
+}
+.itrail__more:hover { background: var(--accent-soft); }
+
+.itrail__link:focus-visible,
+.itrail__more:focus-visible,
+.itrail-host .section-tabs__link:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* 同组切换条：贴着底线的文字页签，当前项用墨绿下划线，不再是带阴影的白色圆角卡 */
+.itrail-host .section-tabs {
+  margin-top: 6px;
+  gap: 2px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--border-subtle);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.itrail-host .section-tabs__link {
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  font-size: .9rem;
+}
+.itrail-host .section-tabs__link:hover { background: transparent; color: var(--accent-ink); border-bottom-color: var(--border-subtle); }
+.itrail-host .section-tabs__link.is-active {
+  background: transparent;
+  color: var(--accent-ink);
+  border-bottom-color: var(--accent-ink);
+}
+.itrail-host .section-archived { margin: 8px 0 0; }
+
+@media (pointer: coarse) {
+  .itrail__link, .itrail__current, .itrail__more { min-height: 44px; }
+  .itrail-host .section-tabs__link { min-height: 44px; }
+}
+
+/* 手机：只突出直接上级和当前项，前面的层级收起，点「完整路径」展开 */
+@media (max-width: 639px) {
+  .itrail { padding-left: 10px; }
+  .itrail__more { display: inline-flex; align-items: center; }
+  .itrail:not([data-expanded]) .itrail__item:not([data-near]) { display: none; }
+  .itrail:not([data-expanded]) .itrail__item[data-near]:nth-last-child(2)::before { content: none; }
+  .itrail-host .section-tabs__link { padding: 0 10px; font-size: .86rem; }
+}

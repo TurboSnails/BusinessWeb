@@ -585,7 +585,9 @@ describe('MacroPosture r4 风险预算与候选检验', () => {
 
   it('候选版块展示预注册、三种徽标、展开对照和合测结果', () => {
     renderPage()
-    expect(screen.getByRole('link', { name: '候选' }).getAttribute('href')).toBe('#mp-candidates')
+    // 分组目录：「证据与回测」组指向其中第一节，候选检验是该组的小节之一
+    expect(screen.getByRole('link', { name: '证据与回测' }).getAttribute('href')).toBe('#mp-masters')
+    expect(document.getElementById('mp-candidates')).toBeTruthy()
     const section = screen.getByRole('region', { name: '候选指标检验' })
     expect(section.textContent).toContain('2026-11-23 预注册')
     expect(section.textContent).toContain('v2.1（实时数据口径）')

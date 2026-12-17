@@ -3,6 +3,7 @@
 import { Link } from 'react-router-dom'
 import { ClipboardCheck } from 'lucide-react'
 import PageHero from '../components/PageHero'
+import InvestmentOutline from '../components/InvestmentOutline'
 import { Badge, Callout, Card, Page, Stat, StatGrid, TableWrap } from '../components/ui'
 import {
   DECISIONS, DONT, INVESTOR_FINDINGS, LEDGER_SNAPSHOT, LITERATURE, RESEARCH_FINDINGS, REVIEW_AS_OF, ROADMAP,
@@ -35,6 +36,22 @@ export default function ResearchReview(): JSX.Element {
   return (
     <Page className="rr-page">
       <PageHero icon={<ClipboardCheck size={22} />} title="复盘：还要补什么" subtitle={`${REVIEW_AS_OF} · 从投资人和研究者两个角度看这个项目。只是建议清单，做不做、先做哪个由你定。`} />
+
+      <p className="rr-archive" role="note">
+        <Badge tone="warm">存档快照</Badge>
+        <strong>{REVIEW_AS_OF}</strong>
+        <span>下方评估与台账停在这一天，不随持仓和研究进展更新；当前状态以模拟组合与研究台账为准。</span>
+      </p>
+
+      <InvestmentOutline label="复盘目录" items={[
+        { id: 'rr-now', label: '几个读数', group: '总览' },
+        { id: 'rr-investor', label: '一、投资人视角', group: '评估' },
+        { id: 'rr-research', label: '二、研究者视角', group: '评估' },
+        { id: 'rr-roadmap', label: '三、建议顺序', group: '行动' },
+        { id: 'rr-decide', label: '四、要拍板的', group: '行动' },
+        { id: 'rr-dont', label: '五、不建议做的', group: '行动' },
+        { id: 'rr-lit', label: '文献', group: '参考' },
+      ]} />
 
       <Callout tone="info" title="一句话">
         研究方法已经接近机构水平，缺的是研究结论到真实账户之间的那一段：税、持仓纪律、风险汇总，以及让研究重心跟着真钱走。

@@ -1,0 +1,68 @@
+import React from 'react'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { MemoryRouter, useLocation } from 'react-router-dom'
+import { afterEach, describe, expect, it } from 'vitest'
+import KplTabs from '../../features/market-mood/KplTabs'
+import ThsTabs from '../../features/ths-tabs/ThsTabs'
+import JixingTabs from '../../features/jixing-tabs/JixingTabs'
+
+afterEach(cleanup)
+
+function Where(): JSX.Element {
+  return <output data-testid="where">{useLocation().pathname}</output>
+}
+const at = (path: string, ui: JSX.Element) => render(<MemoryRouter initialEntries={[path]}>{ui}<Where /></MemoryRouter>)
+
+describe('分组页签（开盘啦 / 同花顺 / 今天几星）', () => {
+  it('开盘啦：分组按钮直接列出四组，14 个页签都在，当前页签选中且所在分组带「当前」标记', () => {
+    at('/market-mood/lhb', <KplTabs />)
+    const groups = within(screen.getByRole('group', { name: '开盘啦页签分组' })).getAllByRole('button')
+    expect(groups.map(b => b.textContent)).toEqual(['盘面', '资金', '板块', '个股事件'])
+    expect(groups.find(b => b.dataset.current !== undefined)?.textContent).toBe('资金')
+    expect(screen.getAllByRole('tab')).toHaveLength(14)
+    expect(screen.getByRole('tab', { name: '龙虎榜' }).getAttribute('aria-selected')).toBe('true')
+    expect(screen.getAllByRole('tab').filter(t => t.getAttribute('aria-selected') === 'true')).toHaveLength(1)
+  })
+
+  it('点另一组只翻看那一组，不跳页；当前分组的标记保留；换页后回到当前页所在分组', () => {
+    at('/market-mood/lhb', <KplTabs />)
+    const groups = within(screen.getByRole('group', { name: '开盘啦页签分组' }))
+    fireEvent.click(groups.getByRole('button', { name: '个股事件' }))
+    expect(screen.getByTestId('where').textContent).toBe('/market-mood/lhb')
+    expect(groups.getByRole('button', { name: '个股事件' }).getAttribute('aria-pressed')).toBe('true')
+    expect(groups.getByRole('button', { name: '资金' }).dataset.current).toBeDefined()
+    const open = screen.getByRole('tab', { name: '财报避雷' }).parentElement!
+    expect(open.dataset.open).toBeDefined()
+    fireEvent.click(screen.getByRole('tab', { name: '财报避雷' }))
+    expect(screen.getByTestId('where').textContent).toBe('/market-mood/disclosure')
+    expect(groups.getByRole('button', { name: '个股事件' }).dataset.current).toBeDefined()
+    expect(groups.getByRole('button', { name: '资金' }).dataset.current).toBeUndefined()
+  })
+
+  it('组内方向键移动焦点并循环，Home / End 到组首尾', () => {
+    at('/market-mood/funds', <KplTabs />)
+    const funds = screen.getByRole('tab', { name: '资金' })
+    funds.focus()
+    fireEvent.keyDown(funds, { key: 'ArrowRight' })
+    expect(document.activeElement).toBe(screen.getByRole('tab', { name: '龙虎榜' }))
+    fireEvent.keyDown(document.activeElement!, { key: 'End' })
+    expect(document.activeElement).toBe(screen.getByRole('tab', { name: '持仓两融' }))
+    fireEvent.keyDown(document.activeElement!, { key: 'ArrowRight' })
+    expect(document.activeElement).toBe(funds)
+    fireEvent.keyDown(funds, { key: 'ArrowLeft' })
+    expect(document.activeElement).toBe(screen.getByRole('tab', { name: '持仓两融' }))
+  })
+
+  it('同花顺 8 个、今天几星 7 个页签齐全，当前项选中', () => {
+    at('/ths-mood/etf', <ThsTabs />)
+    expect(screen.getAllByRole('tab')).toHaveLength(8)
+    expect(within(screen.getByRole('group', { name: '同花顺页签分组' })).getAllByRole('button').map(b => b.textContent)).toEqual(['盘面', '品种与资金', '选股'])
+    expect(screen.getByRole('tab', { name: 'ETF资金' }).getAttribute('aria-selected')).toBe('true')
+    cleanup()
+    at('/jixing/map', <JixingTabs />)
+    expect(screen.getAllByRole('tab')).toHaveLength(7)
+    expect(screen.getByRole('tab', { name: '指数地图' }).getAttribute('aria-selected')).toBe('true')
+    fireEvent.click(screen.getByRole('tab', { name: '牛熊信号板' }))
+    expect(screen.getByTestId('where').textContent).toBe('/jixing/signals')
+  })
+})

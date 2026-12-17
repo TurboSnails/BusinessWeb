@@ -2,13 +2,11 @@ import React from 'react'
 import { Segmented, type TabItem } from '../../../components/ui'
 import { useUrlTab } from '../../../hooks/useUrlTab'
 import { MIDDLE_SEGS, type MiddleSeg } from '../tabIds'
+import { MIDDLE_SEG_META } from '../tabMeta'
 import InferenceTab from './InferenceTab'
 import DataPlatformTab from './DataPlatformTab'
 
-const SEG_ITEMS: TabItem<MiddleSeg>[] = [
-  { id: 'inference', label: '推理平台' },
-  { id: 'data', label: '数据平台' },
-]
+const SEG_ITEMS: TabItem<MiddleSeg>[] = MIDDLE_SEG_META.map(({ id, label }) => ({ id, label }))
 
 /** 中间层：推理平台与数据平台。两者都在模型与云之间，收入在加速、毛利被过手成本摊薄 */
 export default function MiddleTab(): JSX.Element {

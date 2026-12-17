@@ -7,18 +7,11 @@ import { PageTabs, PageTitle, type TabItem } from '../components/ui/PageTabs'
 import { parseNarrative, type NarrativeData } from '../features/narrative-engine/model'
 import { BacktestPanel, ForecastPanel, GapsPanel, OverviewPanel, ThemesPanel, TimelinePanel, WorriesPanel } from '../features/narrative-engine/Panels'
 import { datasetErrorText, isAbortError, loadDataset } from '../utils/dataJson'
+import { NARRATIVE_TAB_META } from '../features/narrative-engine/tabMeta'
 import '../styles/narrative.css'
 
 type TabId = 'overview' | 'themes' | 'worries' | 'gaps' | 'forecast' | 'timeline' | 'backtest'
-const TABS: TabItem<TabId>[] = [
-  { id: 'overview', label: '市场总览' },
-  { id: 'themes', label: '主题中心' },
-  { id: 'worries', label: '担忧中心' },
-  { id: 'gaps', label: '预期差' },
-  { id: 'forecast', label: '未来预测' },
-  { id: 'timeline', label: '历史时间轴' },
-  { id: 'backtest', label: '回测中心' },
-]
+const TABS: TabItem<TabId>[] = NARRATIVE_TAB_META.map(({ id, label }) => ({ id, label }))
 const isTab = (v: string | null): v is TabId => TABS.some(t => t.id === v)
 
 type Load =

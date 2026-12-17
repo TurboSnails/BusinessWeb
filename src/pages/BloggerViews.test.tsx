@@ -1,5 +1,5 @@
 import React from 'react'
-import { render, screen, cleanup } from '@testing-library/react'
+import { render, screen, cleanup, fireEvent, within } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { afterEach, describe, expect, it } from 'vitest'
 import BloggerViews from './BloggerViews'
@@ -9,8 +9,8 @@ import { resolveSeo } from '../utils/seo'
 
 afterEach(cleanup)
 
-const renderDetail = (slug: string) => render(
-  <MemoryRouter initialEntries={[`/invest/blogger-views/${slug}`]}>
+const renderDetail = (slug: string, suffix = '') => render(
+  <MemoryRouter initialEntries={[`/invest/blogger-views/${slug}${suffix}`]}>
     <Routes><Route path="/invest/blogger-views/:slug" element={<BloggerViewDetail />} /></Routes>
   </MemoryRouter>,
 )
@@ -30,13 +30,65 @@ describe('博主观点整理', () => {
     expect(screen.getByRole('note').textContent).toContain('不构成投资建议')
     const toc = screen.getByRole('navigation', { name: '本页目录' })
     expect(toc.querySelectorAll('a').length).toBeGreaterThan(2)
-    for (const a of toc.querySelectorAll('a')) expect(document.querySelector(a.getAttribute('href')!)).not.toBeNull()
+    for (const a of toc.querySelectorAll('a')) expect(document.getElementById(a.getAttribute('href')!.split('#')[1])).not.toBeNull()
+    // 目录按总览 / 原文主题 / 反证与复盘分组
+    for (const g of ['总览', '原文主题', '反证与复盘']) expect(within(toc).getByRole('heading', { name: new RegExp(g) })).toBeTruthy()
     // 每条技术思路都标了出处：正文里有指向具体视频的链接，且在新窗口打开
     const videoLinks = document.querySelectorAll('article a[href^="https://www.douyin.com/video/"]')
     expect(videoLinks.length).toBeGreaterThan(50)
     expect(videoLinks[0].getAttribute('target')).toBe('_blank')
     // 正文里不出现只在整理者电脑上才有意义的路径
     expect(document.querySelector('article')!.textContent).not.toMatch(/transcripts\/|videos\/|\/Users\//)
+  })
+
+  const SLUG = 'xinfa-sidao'
+  const visible = () => [...document.querySelectorAll<HTMLElement>('.bv-chapter')].filter(el => !el.hidden)
+
+  it('不带锚点时只显示目录，所有章节原文仍在页面里（收起）', () => {
+    renderDetail(SLUG)
+    expect(visible()).toHaveLength(0)
+    expect(document.querySelectorAll('.bv-chapter').length).toBeGreaterThan(10)
+    expect(document.getElementById('blogger-view-section-1')).not.toBeNull()
+    expect(screen.getByRole('link', { name: /展开全文/ }).getAttribute('href')).toContain('view=full')
+    // 稿件说明（依据、核实范围、风险提醒）在目录页直接展开
+    expect(document.querySelector('.bv-preamble')?.hasAttribute('open')).toBe(true)
+  })
+
+  it('旧深链 #blogger-view-section-N 直接打开对应章，并提供上/下章与返回目录', () => {
+    renderDetail(SLUG, '#blogger-view-section-4')
+    const open = visible()
+    expect(open).toHaveLength(1)
+    expect(open[0].querySelector('h2')!.id).toBe('blogger-view-section-4')
+    expect(screen.getAllByText(/第 4 \/ \d+ 章/).length).toBe(1)
+    expect(screen.getAllByRole('link', { name: /上一章/ })[0].getAttribute('href')).toContain('#blogger-view-section-3')
+    expect(screen.getAllByRole('link', { name: /下一章/ })[0].getAttribute('href')).toContain('#blogger-view-section-5')
+    expect(screen.getAllByRole('link', { name: /返回目录/ }).length).toBeGreaterThan(0)
+  })
+
+  it('点上一章 / 下一章 / 返回目录切换内容', () => {
+    renderDetail(SLUG, '#blogger-view-section-4')
+    fireEvent.click(screen.getAllByRole('link', { name: /下一章/ })[0])
+    expect(visible().map(el => el.querySelector('h2')!.id)).toEqual(['blogger-view-section-5'])
+    fireEvent.click(screen.getAllByRole('link', { name: /返回目录/ })[0])
+    expect(visible()).toHaveLength(0)
+  })
+
+  it('指向小节（h3）的锚点会打开它所在的章', () => {
+    renderDetail(SLUG, '#blogger-view-item-1')
+    const open = visible()
+    expect(open).toHaveLength(1)
+    expect(open[0].querySelector('#blogger-view-item-1')).not.toBeNull()
+  })
+
+  it('?view=full 展开全文：每章都可见，正文不丢', () => {
+    renderDetail(SLUG, '?view=full')
+    expect(visible().length).toBe(document.querySelectorAll('.bv-chapter').length)
+    expect(screen.getByRole('link', { name: '收起为分章阅读' })).toBeTruthy()
+  })
+
+  it('无效锚点退回目录', () => {
+    renderDetail(SLUG, '#blogger-view-section-999')
+    expect(visible()).toHaveLength(0)
   })
 
   it('slug 互不重复，正文都以一级标题开头', () => {

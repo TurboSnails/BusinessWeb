@@ -1,0 +1,48 @@
+// 通过检验页 · 两道关：「检验通过」与「纳入综合策略」分开写；页签按新目标的证据分三组。
+import React from 'react'
+import { Link } from 'react-router-dom'
+import { OBJECTIVE } from '../features/strategy-lab/data/objective-rescore'
+import type { VerifiedItem } from './VerifiedStrategies.data'
+import type { VfGroup, VfObjective } from './VerifiedStrategies.objective'
+
+/** 页签分组名：短，放在页签行里 */
+export const VF_TAB_GROUP: Record<VfGroup, string> = {
+  keep: '仍值得看',
+  watch: '证据待补',
+  skip: '不建议照做',
+}
+
+/** 原来的建议标签的色调：谷底回补可跟，管理期货与 A 股 ETF 轮动不做，其余观察 */
+export const adviceTone = (id: VerifiedItem['id']): 'go' | 'no' | 'wait' =>
+  id === 'refill' ? 'go' : id === 'mf' || id === 'etf-rotation' ? 'no' : 'wait'
+
+export function VerifiedRules({ items }: { items: readonly (VerifiedItem & { obj: VfObjective })[] }): JSX.Element {
+  return (
+    <section className="vf-rules" aria-labelledby="vf-rules-title" data-testid="verified-objective">
+      <h2 id="vf-rules-title" className="vf-rules__title">检验结果与采用情况</h2>
+      <p className="vf-rules__status" data-testid="verified-objective-groups">
+        <span>检验：{items.length} 项均通过原定检验</span>
+        <span>采用：均未纳入综合策略</span>
+        <span>按证据分组 · {OBJECTIVE.asOf}</span>
+      </p>
+      <details className="vf-rules__more" data-testid="verified-objective-more">
+        <summary>检验标准与采用条件</summary>
+        <div className="vf-rules__grid">
+          <div className="vf-rules__col" data-testid="verified-objective-discipline">
+            <h3>① 检验通过</h3>
+            <p>
+              各项研究都达到了预先设定的门槛，这个结论不改。按新目标复算的读数（{OBJECTIVE.counts.scorable} 个能比的写法里 {OBJECTIVE.counts.pass} 个过线）是拿已经看过的数据算的描述，档位沿用
+              <Link to="/invest/strategy-lab?tab=all#lab-ranking">综合排名</Link>（字母看回测，带「−」的是回测好但证据不足，归到证据待补）。
+            </p>
+          </div>
+          <div className="vf-rules__col" data-testid="verified-objective-rule">
+            <h3>② 纳入综合策略</h3>
+            <p>
+              新过线的写法要另写预注册、用没见过的数据检验后才算数。新目标：和一直满仓持有的基准比（美股是标普 500，A 股、港股是本地指数，单项研究用它替代的那个指数），年化多出的百分点要大于最大回撤加深的百分点，而且年化最多少 1 个百分点；不设回撤上限，但每项都要说清 2008 级别的危机里最深跌多少。
+            </p>
+          </div>
+        </div>
+      </details>
+    </section>
+  )
+}

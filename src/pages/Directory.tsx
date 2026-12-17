@@ -1,15 +1,16 @@
 import React from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { ArrowUpRight, BookOpen, Bot, BriefcaseBusiness, Calculator, ChartLine, Layers, ListChecks, Compass, FlaskConical, History, Search, X } from 'lucide-react'
+import { ArrowUpRight, BookOpen, Bot, BriefcaseBusiness, Building2, ChartLine, Layers, Compass, FlaskConical, History, Search, X } from 'lucide-react'
 import { Page } from '../components/ui'
 import SmartLink from '../components/SmartLink'
-import { INVEST_DESKS, SEARCHABLE_PAGES, searchPages, type SearchablePage } from '../data/siteMap'
+import { INVEST_DESKS, SEARCHABLE_PAGES, investSearchExtras, searchPages, type SearchablePage } from '../data/siteMap'
 import '../styles/directory.css'
 
 const icons: Record<string, typeof Search> = {
-  plan: BriefcaseBusiness, market: ChartLine, company: Search, tools: Calculator,
-  follow: ListChecks, funds: Layers, lab: FlaskConical, library: BookOpen,
+  plan: BriefcaseBusiness, company: Building2, market: ChartLine, funds: Layers, lab: FlaskConical, library: BookOpen,
 }
+// 旧版 ?section= 参数：估值分析、候选与跟踪已并入公司研究
+const legacySection: Record<string, string> = { tools: 'company', follow: 'company' }
 const categories = [
   ...INVEST_DESKS.map(({ id, title }) => ({ id, title, icon: icons[id] })),
   { id: 'ai', title: 'AI实验室', icon: Bot },
@@ -19,6 +20,8 @@ const categories = [
 ]
 
 const sections = new Map(INVEST_DESKS.flatMap(d => d.groups.flatMap(g => g.links.map(l => [l.path, d.id] as const))))
+// 目录搜索也认旧页名、用途词和旧任务名
+const extras = new Map(INVEST_DESKS.flatMap(d => d.groups.flatMap(g => g.links.map(l => [l.path, investSearchExtras(l.path, g.id)] as const))))
 const hints: Record<string, string> = {
   '/explore': '互动地图', '/knowledge': '云端需访问码', '/valuation': '需本机服务',
   '/invest/my-rules': '作者规则', '/invest/my-plan': '作者持仓', '/life/ai-video-studio': '蓝图',
@@ -39,12 +42,13 @@ function categoryOf(page: SearchablePage): string {
 // 和全站搜索共用登记表，只补充目录中的分类名称和访问条件。
 const pages = SEARCHABLE_PAGES.filter(p => p.path !== '/directory').map(p => {
   const category = categoryOf(p)
-  return { ...p, category, group: [p.group, categories.find(c => c.id === category)?.title, hints[p.path]].join(' ') }
+  return { ...p, category, group: [p.group, categories.find(c => c.id === category)?.title, hints[p.path], extras.get(p.path)].join(' ') }
 })
 
 export default function Directory(): JSX.Element {
   const [params, setParams] = useSearchParams()
-  const selected = categories.find(c => c.id === params.get('section'))?.id
+  const section = params.get('section') ?? ''
+  const selected = categories.find(c => c.id === (legacySection[section] ?? section))?.id
   const query = params.get('q') ?? ''
   const matches = searchPages(query, pages.filter(p => !selected || p.category === selected))
   function change(key: 'section' | 'q', value: string) {

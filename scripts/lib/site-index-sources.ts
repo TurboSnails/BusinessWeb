@@ -26,3 +26,6 @@ export { TABS as RESEARCH_TABS, MARKETS as RESEARCH_MARKETS, COMPANY_VIEWS, NOTE
 export { TABS as MONITOR_TABS } from '../../src/pages/Monitor.data'
 export { TABS as INDEX_VALUATION_TABS } from '../../src/pages/IndexValuation.data'
 export { MASTER_VIEWS } from '../../src/pages/MacroMasters.data'
+export { ATE_TAB_META, MIDDLE_SEG_META } from '../../src/features/ai-token-economics/tabMeta'
+export { NARRATIVE_TAB_META } from '../../src/features/narrative-engine/tabMeta'
+export { FQ_TAB_META } from '../../src/features/fundamental-quant/tabMeta'

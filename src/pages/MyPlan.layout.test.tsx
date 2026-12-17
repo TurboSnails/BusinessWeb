@@ -87,8 +87,13 @@ describe('MyPlan 首页布局（作者持仓在上）', () => {
   it('没有本机计划：照样显示作者持仓、关键数字和仓位分布；新建计划在页尾折叠栏里；没有「添加 / 调整持仓」', async () => {
     renderPage()
     const jumps = within(screen.getByRole('navigation', { name: '组合复盘目录' })).getAllByRole('link')
-    expect(jumps).toHaveLength(8)
+    // 分组目录：第一行四组，第二行只列当前组的小节（jsdom 无布局，落在最后一组）
+    const groups = jumps.filter(j => j.classList.contains('invest-outline__group'))
+    expect(groups.map(j => j.textContent)).toEqual(['收益与持仓', '风险检查', '持仓依据', '规则复盘'])
     for (const jump of jumps) expect(document.getElementById(jump.getAttribute('href')!.slice(1))).toBeTruthy()
+    for (const id of ['ip-themes-title', 'ip-owner-stress-title', 'ip-sizing-title', 'ip-owner-valuation-title', 'ip-owner-books-title', 'ip-owner-objective-title', 'ip-owner-rules-title']) {
+      expect(document.getElementById(id)).toBeTruthy()
+    }
     expect(outline()).toEqual(['我的持仓与收益', '仓位分布与风险', STRESS, SIZING, VALUATION, BOOKS, OBJECTIVE, '我的策略', TOOLS])
     // 2026-12-06 起不再对照 25% 回撤线：压力测试不标超线，改为按新目标评估（两种算法都不过线）
     expect(within(screen.getByRole('region', { name: STRESS })).queryByTestId('ip-stress-line')).toBeNull()

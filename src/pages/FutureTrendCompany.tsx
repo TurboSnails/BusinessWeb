@@ -7,6 +7,15 @@ import { presentation, priorityNames, displayText, priceLabel } from '../data/fu
 import '../styles/future-trends.css'
 import { Page } from '../components/ui'
 import { researchSources, type SourceRecord } from '../features/future-trends/researchSources'
+import ReportToc, { type TocGroup } from '../features/invest-depth/ReportToc'
+
+/** 目录按读者要问的问题分组：先看结论，再核业务证据，最后找风险与反证；编号对应 titles / section-N */
+const TOC_GROUPS: TocGroup[] = [
+  { name: '结论', items: [{ id: 'ft-conclusion', label: '研究结论' }, { id: 'section-8', label: '估值与胜率' }, { id: 'section-9', label: '价格纪律' }] },
+  { name: '业务证据', items: [{ id: 'section-1', label: '业务' }, { id: 'section-2', label: '业务分布与驱动' }, { id: 'section-7', label: '护城河' }, { id: 'section-6', label: '财务' }, { id: 'section-3', label: '优势与缺点' }, { id: 'section-4', label: '行业与周期' }] },
+  { name: '风险反证', items: [{ id: 'section-10', label: '风险与证伪' }, { id: 'section-11', label: '多空交锋' }, { id: 'section-12', label: '口径陷阱' }, { id: 'section-13', label: '验证日历' }] },
+  { name: '来源', items: [{ id: 'section-14', label: '来源与说明' }, { id: 'section-0', label: '研究信息' }] },
+]
 
 const titles = ['研究信息', '公司与赚钱机制', '业务分布与驱动', '优势与缺点', '行业与周期', '综合结论卡', '关键指标及日期', '增长与护城河', '三情景、盈亏比与胜率', '价格与研究纪律', '风险与量化证伪', '多视角与多空交锋', '口径陷阱与缺失证据', '验证日历', '研究说明与来源']
 function List({ items }: { items: string[] }): JSX.Element { return <ul>{items.map((x, i) => <li key={i}>{displayText(x)}</li>)}</ul> }
@@ -65,9 +74,9 @@ export default function FutureTrendCompany(): JSX.Element {
       <span className={`ft-badge ft-badge--${p.priority}`}>{priorityNames[p.priority]}</span>
       <p><strong>原研究理由</strong>　{displayText(p.reason)}</p><p className="ft-wait"><strong>原研究跟踪条件</strong>　{displayText(p.watch)}</p>
       <div className="ft-reader-stats"><div><small>报价 · {displayText(summary.priceDate)}</small><strong>{money(summary.price)}</strong></div><div><small>2:1 情景条件价</small><strong>{money(summary.threshold)}</strong></div><div><small>按该报价计算的情景盈亏比</small><strong>{summary.ratio === null ? '暂不适用' : `${summary.ratio.toFixed(2)} : 1`}</strong></div></div>
-      <details className="ft-method"><summary>研究结论与完成程度</summary><p>{displayText(summary.headline)}</p><p>{summary.rating} · 证据确定性：{summary.certainty}</p><p>{summary.valuationStatus}</p></details>
+      <details id="ft-conclusion" className="ft-method"><summary>研究结论与完成程度</summary><p>{displayText(summary.headline)}</p><p>{summary.rating} · 证据确定性：{summary.certainty}</p><p>{summary.valuationStatus}</p></details>
       <p className="ft-method">研究日期 {summary.asOf} · {summary.depth}。情景价格与概率沿用原研究假设。报价变化会改变盈亏比，实际胜率尚未校准。</p>
-      <nav aria-label="报告目录">{[[1,'业务'],[7,'护城河'],[6,'财务'],[8,'估值与胜率'],[10,'风险'],[13,'验证日历'],[14,'来源']].map(([i,t]) => <a key={i} href={`#section-${i}`}>{t}</a>)}</nav>
+      <ReportToc groups={TOC_GROUPS} watch={d ? 'ready' : error ? 'error' : 'loading'} />
     </header>
     {error && <p role="alert">{error} <button className="ft-export" type="button" onClick={() => setAttempt(x => x+1)}>重新加载</button></p>}{!d && !error && <p role="status">正在加载公司分析…</p>}
     {d && [1,2,7,6,8,9,10,13,3,4,11,12,0,14].map(i => <ResearchSection key={i} index={i}>

@@ -23,6 +23,10 @@ function categoryOf({ tags }: NoteMeta) {
 }
 const ordered = [...NOTES].sort((a, b) => b.date.localeCompare(a.date))
 const pageSize = 12
+/** 全部类别、没筛选时，每类先露几篇；其余点「显示全部笔记」 */
+const perGroup = 3
+
+type NoteGroup = { key: string; label: string; notes: NoteMeta[]; total: number }
 
 export default function Notes(): JSX.Element {
   const [params, setParams] = useSearchParams()
@@ -37,7 +41,24 @@ export default function Notes(): JSX.Element {
     const text = [n.title, n.slug, n.summary, ...n.tags].join(' ').toLowerCase()
     return terms.every(term => text.includes(term))
   })
-  const shown = params.get('show') === 'all' ? matches : matches.slice(0, pageSize)
+  const showAll = params.get('show') === 'all'
+  const byCategory = category.id === 'all'
+  const overview = byCategory && !active && !query.trim()
+  // 全部类别：按类分组（概览每类只露最近几篇）；单个类别：按日期分组。组内都是日期倒序。
+  const visible = overview && !showAll ? categories.slice(1).flatMap(c => matches.filter(n => categoryOf(n) === c.id).slice(0, perGroup)) : showAll ? matches : matches.slice(0, pageSize)
+  const groups: NoteGroup[] = []
+  for (const n of visible) {
+    const key = byCategory ? categoryOf(n) : n.date
+    let g = groups.find(x => x.key === key)
+    if (!g) {
+      g = { key, label: byCategory ? categories.find(c => c.id === key)?.label ?? key : key, notes: [], total: 0 }
+      groups.push(g)
+    }
+    g.notes.push(n)
+  }
+  if (byCategory) groups.sort((x, y) => categories.findIndex(c => c.id === x.key) - categories.findIndex(c => c.id === y.key))
+  for (const g of groups) g.total = matches.filter(n => (byCategory ? categoryOf(n) : n.date) === g.key).length
+  const shownCount = visible.length
   function change(key: string, value: string) {
     const next = new URLSearchParams(params)
     next.delete('show')
@@ -58,7 +79,7 @@ export default function Notes(): JSX.Element {
     <Page className="notes-page">
       <header className="page-head notes-head">
         <PageTitle>ETF 与行业研究笔记</PageTitle>
-        <p>笔记保留撰写时的价格和观点。查最新持仓和行情，请看<Link to="/industry-etf">基金清单</Link>或<Link to="/research-notes">公司研究</Link>。</p>
+        <p>笔记保留撰写时的价格和观点。查最新持仓和行情，请看<Link to="/industry-etf">基金清单</Link>、<Link to="/invest/etf">ETF 类型与风险</Link>或<Link to="/research-notes">公司研究</Link>。</p>
       </header>
       <PageTabs label="研究笔记分类" value={category.id} onChange={id => change('kind', id)}
         items={categories.map(c => ({ ...c, label: c.label + ' · ' + (c.id === 'all' ? ordered.length : ordered.filter(n => categoryOf(n) === c.id).length) }))} />
@@ -81,32 +102,40 @@ export default function Notes(): JSX.Element {
       <section className="notes-results" aria-label="笔记列表">
         <div className="notes-results__head">
           <h2>{active || category.label} <span>{matches.length} 篇</span></h2>
-          <span>按日期倒序</span>
+          <span>{byCategory ? '按类分组，组内日期倒序' : '按日期分组，倒序'}</span>
         </div>
-        <div className="notes-list">
-          {shown.map(n => (
-            <article className="notes-entry" key={n.slug}>
-              <time className="notes-entry__date" dateTime={n.date}>{n.date}</time>
-              <div className="notes-entry__body">
-                <h3><Link to={`/notes/${n.slug}`}>{n.title}</Link></h3>
-                <p className="notes-entry__summary">{n.summary}</p>
-                <div className="notes-entry__meta">
-                  <span>{n.tags.join(' · ')}</span>
-                  {n.report && <span className="notes-entry__report"><FileText size={13} aria-hidden="true" />含完整报告</span>}
-                </div>
-              </div>
-              <ArrowRight className="notes-entry__arrow" size={18} aria-hidden="true" />
-            </article>
-          ))}
-          {shown.length === 0 && (
-            <div className="notes-empty">
-              <p>没有符合的笔记。</p>
-              <button type="button" className="btn-ghost" onClick={() => setParams({})}>查看全部笔记</button>
-            </div>
-          )}
-        </div>
-        {shown.length < matches.length && (
-          <button className="tool-btn notes-expand" type="button" onClick={() => change('show', 'all')}>显示全部笔记（另有 {matches.length - shown.length} 篇）</button>
+        {groups.map(g => (
+          <section key={g.key} className="notes-group" aria-labelledby={`notes-group-${g.key}`}>
+            <h3 id={`notes-group-${g.key}`} className="notes-group__head">
+              {g.label}
+              <span>{g.total} 篇{g.notes.length < g.total ? `，先列最近 ${g.notes.length} 篇` : ''}</span>
+            </h3>
+            <ul className="notes-list">
+              {g.notes.map(n => (
+                <li className="notes-entry" key={n.slug}>
+                  <time className="notes-entry__date" dateTime={n.date}>{n.date}</time>
+                  <div className="notes-entry__body">
+                    <h4><Link to={`/notes/${n.slug}`}>{n.title}</Link></h4>
+                    <p className="notes-entry__summary">{n.summary}</p>
+                    <div className="notes-entry__meta">
+                      <span className="notes-entry__tags">{n.tags.join(' · ')}</span>
+                      {n.report && <span className="notes-entry__report"><FileText size={13} aria-hidden="true" />含完整报告</span>}
+                    </div>
+                  </div>
+                  <ArrowRight className="notes-entry__arrow" size={18} aria-hidden="true" />
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+        {shownCount === 0 && (
+          <div className="notes-empty">
+            <p>没有符合的笔记。</p>
+            <button type="button" className="btn-ghost" onClick={() => setParams({})}>查看全部笔记</button>
+          </div>
+        )}
+        {shownCount < matches.length && (
+          <button className="tool-btn notes-expand" type="button" onClick={() => change('show', 'all')}>显示全部笔记（另有 {matches.length - shownCount} 篇）</button>
         )}
       </section>
     </Page>

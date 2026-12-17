@@ -95,3 +95,32 @@
 /* 2026-12-16 减号＝回测好但证据不足：虚线框，和不带减号的同档区分开 */
 .vf-tier[data-minus] { box-shadow: none; border: 1px dashed currentColor; line-height: 1.5; }
 .vf-objcard__gap { margin: 0 0 6px; font-size: 0.85rem; line-height: 1.6; color: var(--warm-ink, var(--text-secondary)); }
+
+/* 检验结果与采用情况：一行状态，口径收进「展开」 */
+.vf-rules { margin: 0 0 12px; padding: 10px 14px; border: 1px solid var(--border-subtle, #e5e5e0); border-radius: 8px; background: var(--bg-card); }
+.vf-rules__title { margin: 0 0 4px; font-size: 1rem; }
+.vf-rules__status { display: flex; flex-wrap: wrap; gap: 2px 16px; margin: 0; font-size: 0.86rem; color: var(--text-secondary); }
+.vf-rules__more { margin-top: 6px; }
+.vf-rules__more > summary { display: flex; align-items: center; min-height: 44px; font-size: 0.86rem; cursor: pointer; color: var(--accent-ink, var(--accent)); }
+.vf-rules__more > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.vf-rules__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 10px 20px; padding-bottom: 6px; }
+.vf-rules__col h3 { margin: 0 0 4px; font-size: 0.92rem; color: var(--accent-ink, var(--text-primary)); }
+.vf-rules__col p { margin: 0; font-size: 0.88rem; line-height: 1.7; }
+.vf-status { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 0 0 10px; }
+.vf-status__item { padding: 2px 10px; border-radius: 999px; font-size: 0.82rem; border: 1px dashed var(--text-tertiary, currentColor); color: var(--text-secondary); }
+.vf-status__item[data-on] { border-style: solid; border-color: var(--accent); color: var(--accent-ink, var(--accent)); background: var(--accent-soft); }
+.vf-step .vf-pc__col { margin-top: 10px; }
+/* 完整对照表：默认收起，仍可展开并排核对 */
+.vf-glance { margin: 8px 0 24px; border: 1px solid var(--border-subtle, #e5e5e0); border-radius: 8px; background: var(--bg-card); }
+.vf-glance > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; min-height: 44px; padding: 10px 14px; cursor: pointer; }
+.vf-glance > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 8px; }
+.vf-glance > summary .vf-muted { margin: 0; }
+.vf-glance[open] > summary { border-bottom: 1px solid var(--border-subtle, #e5e5e0); }
+.vf-glance > .table-wrap, .vf-glance > div { padding: 0 8px 8px; }
+.vf-glance > summary { list-style: none; }
+.vf-glance > summary::-webkit-details-marker { display: none; }
+.vf-glance > summary::before { content: none; }
+.vf-glance > summary::after { content: '›'; margin-left: auto; font-size: 1.2rem; color: var(--text-secondary); transition: transform 0.15s; }
+.vf-glance[open] > summary::after { transform: rotate(90deg); }
+.vf-glance > summary .vf-glance__title { margin: 0; font-size: 1rem; font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .vf-glance > summary::after { transition: none; } }

@@ -1,0 +1,94 @@
+/* 分组页签（开盘啦 / 同花顺 / 今天几星）：窄屏「分组 + 组内页签」两行，宽屏各组并排。 */
+.gtabs {
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.gtabs__inner { max-width: var(--page-max, 1100px); margin: 0 auto; padding: 0 16px; }
+
+.gtabs__groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 4px;
+  padding-top: 4px;
+}
+.gtabs__group-btn {
+  position: relative;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.gtabs__group-btn[aria-pressed="true"] { color: var(--accent-ink); border-bottom-color: var(--border-subtle); background: #fffdf8; }
+/* 当前页所在分组：墨绿细线 + 右上角小圆点（绝对定位，不占文字宽度），翻看别的分组时也能看出当前在哪 */
+.gtabs__group-btn[data-current] { color: var(--accent-ink); border-bottom-color: var(--accent-ink); }
+.gtabs__group-btn[data-current]::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  right: 3px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent-ink);
+}
+@media (pointer: coarse) {
+  .gtabs__group-btn { min-height: 44px; }
+}
+
+.gtabs__tabs { display: block; }
+.gtabs__set { display: none; flex-wrap: wrap; align-items: center; gap: 0 2px; padding: 2px 0; }
+.gtabs__set[data-open] { display: flex; }
+.gtabs__label { display: none; }
+
+.gtabs__tab {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: .9rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.gtabs__tab:hover { color: var(--accent-ink); background: var(--accent-soft); }
+.gtabs__tab.is-active { color: var(--accent-ink); border-bottom-color: var(--accent-ink); font-weight: 650; }
+.gtabs__tab:focus-visible,
+.gtabs__group-btn:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: -2px; }
+
+@media (max-width: 767px) {
+  .gtabs[data-compact] .gtabs__inner { padding-inline: 0; }
+  .gtabs[data-compact] .gtabs__group-btn { padding-inline: 8px; font-size: .86rem; }
+  .gtabs[data-compact] .gtabs__group-btn[data-current]::after { right: 0; }
+}
+
+@media (min-width: 768px) {
+  .gtabs { position: sticky; top: var(--header-offset); z-index: 20; background: var(--glass-bg); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); }
+  .gtabs__inner { padding: 0 24px; }
+  .gtabs:not([data-compact]) .gtabs__groups { display: none; }
+  .gtabs__tabs { display: flex; flex-wrap: wrap; align-items: stretch; column-gap: 14px; }
+  .gtabs__set { display: flex; padding: 0; }
+  .gtabs__set + .gtabs__set { padding-left: 14px; border-left: 1px solid var(--border-subtle); }
+  .gtabs__label { display: inline; margin-right: 4px; color: var(--text-secondary); font-size: .75rem; font-weight: 600; }
+  .gtabs__tab { min-height: 40px; padding: 0 10px; }
+}
+
+/* 分组多于 4 组（产业格局 7 组、主题研究 6 组）：宽屏也保持「分组行 + 当前组页签」，不展开成多行吸顶条 */
+@media (min-width: 768px) {
+  .gtabs[data-compact] .gtabs__tabs { display: block; }
+  .gtabs[data-compact] .gtabs__set { display: none; padding: 0; border: 0; }
+  .gtabs[data-compact] .gtabs__set[data-open] { display: flex; }
+  .gtabs[data-compact] .gtabs__label { display: none; }
+  .gtabs[data-compact] .gtabs__group-btn { min-height: 36px; }
+  .gtabs[data-compact] .gtabs__tab { min-height: 36px; }
+}

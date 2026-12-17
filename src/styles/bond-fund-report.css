@@ -9,6 +9,9 @@
   color: var(--warm-ink);
   font-size: 0.875rem;
 }
+.bond-report-notice__head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0 0 6px; font-size: 0.9375rem; }
+.bond-report-notice__age { color: var(--warm-ink); font-size: 0.8125rem; font-weight: 600; }
+.bond-report h2[id] { scroll-margin-top: calc(var(--header-offset, 64px) + 64px); }
 .bond-report {
   color: var(--text-primary);
   font-family: var(--font-sans);

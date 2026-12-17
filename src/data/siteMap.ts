@@ -47,18 +47,20 @@ export const NAV_ITEMS: NavItem[] = [
   { path: '/about', label: '关于' },
 ]
 
-// 一级任务用于投资总览和全站目录，二级组同时决定子页切换、面包屑与搜索范围。
+// 一级工作区用于投资总览和全站目录，二级组同时决定子页切换、面包屑与搜索范围。
+// stages：组 id → 研究步骤；相邻同名步骤在总览里合并成一段。
 export interface InvestDesk {
   id: string
   title: string
   compact: string
   question: string
+  stages?: Record<string, string>
   groups: HubGroup[]
 }
 
 export const INVEST_DESKS: InvestDesk[] = [
   {
-    id: 'plan', title: '组合与风险', compact: '组合', question: '今天哪些仓位影响最大，组合风险集中在哪里？',
+    id: 'plan', title: '持仓与风控', compact: '持仓', question: '今天哪些仓位影响最大，组合风险集中在哪里？',
     groups: [
       {
         id: 'portfolio', title: '我的组合',
@@ -89,35 +91,8 @@ export const INVEST_DESKS: InvestDesk[] = [
     ],
   },
   {
-    id: 'market', title: '市场环境', compact: '市场', question: '市场发生了什么，哪些变化值得进一步核实？',
-    groups: [
-      {
-        id: 'today', title: '市场与周期',
-        hint: '区分最新行情、宏观数据和参与者预期，注意各自的更新时间。',
-        links: [
-          { path: '/watch', label: '观察盘', short: '宏观、全球、A股一页看完', desc: '宏观阶段与关键读数、全球主要指数与商品汇率、A 股涨跌停与资金流向，一页看完；综合策略的页签' },
-          { path: '/monitor', label: '宏观温度', short: '中美港宏观读数与牛熊周期', desc: '中美港经济温度、牛熊周期六维证据、周月趋势与复盘记录；综合策略的页签' },
-          { path: '/monitor?tab=market-cycle', label: '市场周期', short: '对照历次牛熊阶段', desc: '宏观温度里的市场周期页签，按历史阶段对照当前读数' },
-          { path: '/pulse', label: '全球行情', short: '指数热力图与 A 股走势', desc: '全球指数热力图、A 股指数 K 线与成交；综合策略的页签，按《从这里开始》的建议先别开' },
-          { path: '/invest/polymarket', label: '预测市场', short: '事件合约与市场预期', tab: '预测市场', desc: 'Polymarket 上利率、衰退、通胀、巨头与 AI 泡沫的赌资共识：此刻一句读数、今天漂得最狠的，再扫宏观与股市；对照环境，不是仓位规则，不构成买卖建议；综合策略的页签' },
-          { path: '/invest/macro-masters', label: '宏观大师', short: '不同投资框架下的周期判断', desc: '先给本站按公开数据归纳的当前位置：短线偏攻还是偏守、处在什么阶段、什么情况会改判；再对照德鲁肯米勒、达利欧、马克斯、都铎·琼斯、茨威格、格兰瑟姆、索罗斯、邓普顿、科斯托拉尼各自的方法、指标与可靠性；「六位精简版」（原顶级投资人页）按可核对的长期业绩选出六位。大师读数是本站映射，未经回测证实；综合攻守结论见宏观攻守页，不构成买卖建议' },
-        ],
-      },
-      {
-        id: 'third-party', title: 'A 股复盘',
-        hint: '从市场宽度看到板块和情绪。两种情绪视图使用公开行情，与平台官方无关。',
-        links: [
-          { path: '/daily-analysis', label: 'A股每日复盘', short: '涨跌停、连板与资金', desc: '自动获取 A 股行情、涨跌停与连板复盘' },
-          { path: '/sector-rotation', label: 'A 股板块轮动', short: 'A 股板块强弱与轮动', desc: '行业板块的相对强弱与轮动阶段' },
-          { path: '/limit-up-analysis', label: '涨停板块', short: '每日涨停按概念归类', desc: '每日涨停股按概念板块归类，含连板与涨停原因' },
-          { path: '/market-mood', label: '开盘啦', short: '涨跌分布与短线情绪', desc: '收盘后的短线情绪：综合强度、涨跌分布、涨停与连板晋级、活跃股、大幅回撤、风向标、权重与融资余额' },
-          { path: '/ths-mood', label: '同花顺', short: '从连板与涨停观察情绪', desc: '收盘后的情绪指数与情绪状态、涨跌分布、盘面评分与强弱指数、短线风向标、涨停封成比、涨停分析与近 10 日涨停数' },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'company', title: '公司与产业', compact: '研究', question: '企业靠什么赚钱，哪些事实会改变判断？',
+    id: 'company', title: '公司研究', compact: '公司', question: '企业靠什么赚钱，估值隐含什么，下一份财报要核实什么？',
+    stages: { research: '发现', industry: '发现', midterm: '发现', tools: '估值', candidates: '验证与财报' },
     groups: [
       {
         id: 'research', title: '公司研究与数据',
@@ -150,11 +125,6 @@ export const INVEST_DESKS: InvestDesk[] = [
           { path: '/invest/mid-term/biotech-global', label: '创新药出海', short: '授权出海与美国政策', desc: '创新药出海中线题材：对外授权与自主出海、全球 III 期读出、BIOSECURE 与 COINS 等美国政策节点，催化剂时间表、跟踪指标、公司评级与 2:1 研究门槛、失效条件' },
         ],
       },
-    ],
-  },
-  {
-    id: 'tools', title: '估值分析', compact: '估值', question: '当前价格隐含了怎样的增长，假设变化会怎样？',
-    groups: [
       {
         id: 'tools', title: '公司估值',
         hint: '对照现金流、可比估值与不同情景，保留假设和估值日期。',
@@ -164,21 +134,6 @@ export const INVEST_DESKS: InvestDesk[] = [
           { path: '/valuation', label: '估值工作台', short: '六种方法估值，需本机服务', tabOf: '/dcf', desc: '连接本机估值服务，自动采集财报，六方法三情景估值与报告导出；公司估值的模式页签' },
         ],
       },
-      {
-        id: 'index', title: '指数估值',
-        hint: '区分历史分位与预期回报。星级仅用作估值参照。',
-        links: [
-          { path: '/invest/index-valuation', label: '指数估值', short: '宽基分位、股债息差与伯格预期', family: { label: '指数估值', short: '宽基分位、伯格预期与全景' }, desc: '只看美股、A 股、港股的主要宽基指数：离高点多远、价格与市盈率的历史分位、估值热力图、沪深300与标普500的股债息差，以及伯格公式拆解的长期预期收益；要看行业与主题指数用「指数全景」页签' },
-          { path: '/invest/index-valuation?tab=bogle', label: '伯格预期收益', tab: '伯格预期', short: '股息+增速+估值变化', tabOf: '/invest/index-valuation', desc: '伯格公式：长期名义预期收益 = 股息率 + 盈利增速 + 估值变化年化；预设标普 / 沪深300 / 恒生，可改终点估值看投机项怎么吃收益；指数估值的页签' },
-          { path: '/index-panorama/', label: '指数全景', short: '宽基加行业主题，附 ETF', tabOf: '/invest/index-valuation', desc: '覆盖 103 只 A 股、港股、美股宽基与行业主题指数，含点位、估值分位与位置全景，详情可查看多时间段位置象限和已核实的相关 ETF' },
-          { path: '/jixing', label: '今天几星', short: '按公开行情对照估值星级', tabOf: '/invest/index-valuation', desc: '参照银行螺丝钉小程序的「星级」口径：本站自算的市场星级与历史星级、A 股指数估值表、港股与全球指数估值、牛熊信号板；估值分位口径与「指数估值」「指数全景」不同' },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'follow', title: '候选与跟踪', compact: '跟踪', question: '哪些公司需要复查，下一份财报要核实什么？',
-    groups: [
       {
         id: 'candidates', title: '候选与决策',
         hint: '在候选池记录判断、失效条件和下次检查日。筛选结果只提供研究线索。',
@@ -192,8 +147,48 @@ export const INVEST_DESKS: InvestDesk[] = [
     ],
   },
   {
-    id: 'funds', title: '基金与交易', compact: '基金', question: '用什么工具获得目标敞口，如何评估执行成本？',
+    id: 'market', title: '市场观察', compact: '市场', question: '市场发生了什么，哪些变化值得进一步核实？',
+    stages: { today: '行情与宏观', 'third-party': 'A 股情绪' },
     groups: [
+      {
+        id: 'today', title: '市场与周期',
+        hint: '先看观察盘；宏观框架与事件预期排在后面，注意各自的更新时间。',
+        links: [
+          { path: '/watch', label: '观察盘', short: '宏观、全球、A股一页看完', desc: '宏观阶段与关键读数、全球主要指数与商品汇率、A 股涨跌停与资金流向，一页看完；综合策略的页签' },
+          { path: '/pulse', label: '全球行情', short: '指数热力图与 A 股走势', desc: '全球指数热力图、A 股指数 K 线与成交；综合策略的页签，按《从这里开始》的建议先别开' },
+          { path: '/monitor', label: '宏观温度', short: '中美港宏观读数与牛熊周期', desc: '中美港经济温度、牛熊周期六维证据、周月趋势与复盘记录；综合策略的页签' },
+          { path: '/monitor?tab=market-cycle', label: '市场周期', short: '对照历次牛熊阶段', desc: '宏观温度里的市场周期页签，按历史阶段对照当前读数' },
+          { path: '/invest/macro-masters', label: '宏观大师', short: '不同投资框架下的周期判断', desc: '先给本站按公开数据归纳的当前位置：短线偏攻还是偏守、处在什么阶段、什么情况会改判；再对照德鲁肯米勒、达利欧、马克斯、都铎·琼斯、茨威格、格兰瑟姆、索罗斯、邓普顿、科斯托拉尼各自的方法、指标与可靠性；「六位精简版」（原顶级投资人页）按可核对的长期业绩选出六位。大师读数是本站映射，未经回测证实；综合攻守结论见宏观攻守页，不构成买卖建议' },
+          { path: '/invest/polymarket', label: '预测市场', short: '事件合约与市场预期', tab: '预测市场', desc: 'Polymarket 上利率、衰退、通胀、巨头与 AI 泡沫的赌资共识：此刻一句读数、今天漂得最狠的，再扫宏观与股市；对照环境，不是仓位规则，不构成买卖建议；综合策略的页签' },
+        ],
+      },
+      {
+        id: 'third-party', title: 'A 股复盘',
+        hint: '从市场宽度看到板块和情绪。两种情绪视图使用公开行情，与平台官方无关。',
+        links: [
+          { path: '/daily-analysis', label: 'A股每日复盘', short: '涨跌停、连板与资金', desc: '自动获取 A 股行情、涨跌停与连板复盘' },
+          { path: '/sector-rotation', label: 'A 股板块轮动', short: 'A 股板块强弱与轮动', desc: '行业板块的相对强弱与轮动阶段' },
+          { path: '/limit-up-analysis', label: '涨停板块', short: '每日涨停按概念归类', desc: '每日涨停股按概念板块归类，含连板与涨停原因' },
+          { path: '/market-mood', label: '开盘啦', short: '涨跌分布与短线情绪', desc: '收盘后的短线情绪：综合强度、涨跌分布、涨停与连板晋级、活跃股、大幅回撤、风向标、权重与融资余额' },
+          { path: '/ths-mood', label: '同花顺', short: '从连板与涨停观察情绪', desc: '收盘后的情绪指数与情绪状态、涨跌分布、盘面评分与强弱指数、短线风向标、涨停封成比、涨停分析与近 10 日涨停数' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'funds', title: '指数与基金', compact: '基金', question: '用什么工具获得目标敞口，如何评估执行成本？',
+    stages: { index: '看估值', funds: '选工具', execution: '模拟与交易', 'bond-option': '模拟与交易' },
+    groups: [
+      {
+        id: 'index', title: '指数估值',
+        hint: '区分历史分位与预期回报。星级仅用作估值参照。',
+        links: [
+          { path: '/invest/index-valuation', label: '指数估值', short: '宽基分位、股债息差与伯格预期', family: { label: '指数估值', short: '宽基分位、伯格预期与全景' }, desc: '只看美股、A 股、港股的主要宽基指数：离高点多远、价格与市盈率的历史分位、估值热力图、沪深300与标普500的股债息差，以及伯格公式拆解的长期预期收益；要看行业与主题指数用「指数全景」页签' },
+          { path: '/invest/index-valuation?tab=bogle', label: '伯格预期收益', tab: '伯格预期', short: '股息+增速+估值变化', tabOf: '/invest/index-valuation', desc: '伯格公式：长期名义预期收益 = 股息率 + 盈利增速 + 估值变化年化；预设标普 / 沪深300 / 恒生，可改终点估值看投机项怎么吃收益；指数估值的页签' },
+          { path: '/index-panorama/', label: '指数全景', short: '宽基加行业主题，附 ETF', tabOf: '/invest/index-valuation', desc: '覆盖 103 只 A 股、港股、美股宽基与行业主题指数，含点位、估值分位与位置全景，详情可查看多时间段位置象限和已核实的相关 ETF' },
+          { path: '/jixing', label: '今天几星', short: '按公开行情对照估值星级', tabOf: '/invest/index-valuation', desc: '参照银行螺丝钉小程序的「星级」口径：本站自算的市场星级与历史星级、A 股指数估值表、港股与全球指数估值、牛熊信号板；估值分位口径与「指数估值」「指数全景」不同' },
+        ],
+      },
       {
         id: 'funds', title: 'ETF 研究',
         hint: '先看跟踪标的和集中度，再比较具体基金。',
@@ -206,11 +201,17 @@ export const INVEST_DESKS: InvestDesk[] = [
       },
       {
         id: 'execution', title: '交易与模拟',
-        hint: '核对交易规则、费用和历史回撤，模拟结果与实际成交有差异。',
+        hint: '网格与 Train 都是模拟：核对规则、费用和历史回撤，结果与实际成交有差异。',
         links: [
           { path: '/grid-trading', label: '网格交易', short: 'A 股 / ETF 网格回测', desc: 'A 股与 ETF 网格模拟、回测与记录' },
           { path: '/train/', label: 'Train 策略', short: 'ETF 观察池、复盘与网格', desc: '同步自朋友项目的 ETF 复盘：分组观察池、日 / 周 / 月均线与 MACD 筛选、择时持仓、债基档案与分析报告、每日笔记，并连着网格列表与盈亏；数据源可在我们的与朋友的后端之间切换' },
           { path: '/invest/train-backtests', label: 'Train 长历史回测', tab: '长历史回测', short: 'ETF、指数与网格的多年对照', tabOf: '/train/', desc: '三套 Train 波段方案与持有对照，提供长历史指数、上市以来 ETF 和独立网格模拟' },
+        ],
+      },
+      {
+        id: 'bond-option', title: '债券与期权',
+        hint: '与上面的网格、Train 模拟分开：这里是可转债规则和期权方案推演。',
+        links: [
           { path: '/invest/cbond-double-low-guide', label: '可转债双低 · 操作指南', short: '可转债双低操作指南', desc: 'L-093 规则的实操换算，不影响综合策略仓位' },
           { path: '/invest/bear-market-options', label: '熊市期权策略对比', short: '四种熊市期权方案对比', desc: '笔记整理：QQQ 上正股分批定投、现金担保卖 Put / 车轮、LEAPS + 现金杠铃、动态 PMCC 四套方案在 V 型快反、2022 式漫长熊市、死猫跳三种行情下的模型推演成绩单，三条铁律（Delta 0.8–0.85、杠杆换现金垫、卖 Put 与 PMCC 参数边界）和按市场阶段、账户体量的对照表；附本站核对：名次主要由股票暴露决定。模型推演，不构成投资建议' },
         ],
@@ -219,6 +220,7 @@ export const INVEST_DESKS: InvestDesk[] = [
   },
   {
     id: 'lab', title: '策略验证', compact: '验证', question: '哪些表现来自历史回测，哪些已经过独立验证？',
+    stages: { verify: '回测与采用', 'lab-observe': '观察中 · 未验证', signals: '观察中 · 未验证' },
     groups: [
       {
         id: 'verify', title: '研究与检验',
@@ -253,7 +255,7 @@ export const INVEST_DESKS: InvestDesk[] = [
     ],
   },
   {
-    id: 'library', title: '方法与存档', compact: '资料', question: '研究依据来自哪里，哪些资料已经停止更新？',
+    id: 'library', title: '方法与档案', compact: '档案', question: '研究依据来自哪里，哪些资料已经停止更新？',
     groups: [
       {
         id: 'rules', title: '投资方法',
@@ -293,6 +295,68 @@ export const INVEST_DESKS: InvestDesk[] = [
 ]
 
 export const INVEST_GROUPS: HubGroup[] = INVEST_DESKS.flatMap(desk => desk.groups)
+
+/** 组所在的工作区 */
+export const deskOfGroup = (groupId: string): InvestDesk | undefined => INVEST_DESKS.find(d => d.groups.some(g => g.id === groupId))
+
+/** 旧版 ?section= 参数：旧「估值分析」「候选与跟踪」两个任务已并入公司研究，要定位到对应的组 */
+const LEGACY_SECTION_GROUP: Record<string, string> = { tools: 'tools', follow: 'candidates' }
+
+/**
+ * 投资总览要显示哪个工作区、定位哪一组。
+ * 优先级：#invest-<组> 锚点 > ?section=<工作区或旧任务名> > 默认第一个工作区。
+ */
+export function resolveInvestTarget(section: string | null, groupId: string): { desk: InvestDesk; groupId: string | null } {
+  const byGroup = groupId ? deskOfGroup(groupId) : undefined
+  if (byGroup) return { desk: byGroup, groupId }
+  const bySection = INVEST_DESKS.find(d => d.id === section)
+  if (bySection) return { desk: bySection, groupId: null }
+  const legacy = section ? LEGACY_SECTION_GROUP[section] : undefined
+  const byLegacy = legacy ? deskOfGroup(legacy) : undefined
+  return byLegacy ? { desk: byLegacy, groupId: legacy ?? null } : { desk: INVEST_DESKS[0], groupId: null }
+}
+
+/** 重排前的任务名，按组记录：投资内搜索仍能用旧名找到 */
+const LEGACY_DESK_TITLE: Record<string, string> = {
+  portfolio: '组合与风险', mandate: '组合与风险', personal: '组合与风险',
+  today: '市场环境', 'third-party': '市场环境',
+  research: '公司与产业', industry: '公司与产业', midterm: '公司与产业',
+  tools: '估值分析', index: '估值分析', candidates: '候选与跟踪',
+  funds: '基金与交易', execution: '基金与交易', 'bond-option': '基金与交易 交易与模拟',
+}
+
+/** 并入别页、改过名或常被换个说法找的页面：旧页名与用途词 */
+const PAGE_ALIASES: Record<string, string[]> = {
+  '/invest/macro-masters': ['顶级投资人', '六位精简版', '大师持仓', '宏观框架'],
+  '/candidates': ['观察池', '自选'],
+  '/candidates?tab=research': ['情景盈亏比'],
+  '/earnings': ['财报日历', '业绩前瞻', '财报'],
+  '/dcf': ['公司估值', '现金流折现', '合理价'],
+  '/valuation': ['公司估值', '六方法'],
+  '/jixing': ['螺丝钉', '星级'],
+  '/invest/index-valuation': ['宽基估值', '股债息差'],
+  '/invest/index-valuation?tab=bogle': ['伯格', '预期收益'],
+  '/train/': ['ETF 复盘', '旧版复盘'],
+  '/daily-analysis': ['每日分析', '历史旧版', '每日复盘'],
+  '/notes': ['ETF 笔记', '行业笔记'],
+  '/invest/strategy': ['仓位规则', '现行规则'],
+  '/invest/strategy/spec': ['说明书', '规则全文'],
+  '/invest/bond-fund-report': ['债基研究报告', '债基'],
+  '/invest/strategy-lab': ['策略研究', '研究进度', '前推日历'],
+  '/invest/us-data': ['暗池', '期权资金', '美股'],
+  '/money-freedom': ['FIRE', '4% 法则', '财务自由'],
+  '/first-book': ['正念投资', '书'],
+  '/invest/review': ['改进清单', '待办'],
+  '/lab/portfolio-rebalance': ['再平衡', '权重'],
+  '/invest/cbond-double-low-guide': ['可转债', '双低'],
+  '/invest/bear-market-options': ['期权', '熊市', 'PMCC'],
+  '/investment-plan-2026': ['投资计划', '三笔钱'],
+}
+
+/** 投资内搜索附加的词：旧页名、用途词、旧任务名；不进全站登记表 */
+export function investSearchExtras(path: string, groupId: string): string {
+  return [...(PAGE_ALIASES[path] ?? []), LEGACY_DESK_TITLE[groupId] ?? ''].filter(Boolean).join(' ')
+}
 
 const ALL_LINKS: Array<{ group: HubGroup; link: HubLink }> = INVEST_GROUPS.flatMap(group =>
   group.links.map(link => ({ group, link }))
@@ -369,7 +433,10 @@ const PAGE_PINYIN: Record<string, string> = {
   综合估值: 'zhgz', 宏观大师: 'hgds', 顶级投资人: 'djtzr', 'AI 降价与利润': 'aijjylr', 基本面量化: 'jbmlh',
   因子实验室: 'yzsys', 估值工作台: 'gzgzt', 'DCF 计算器': 'dcfjsq', 指数估值: 'zsgz', 伯格预期收益: 'bgqyys', 指数全景: 'zsqj',
   网格交易: 'wgjy', 财富自由计算器: 'cfzyjsq', 'ETF 类型与风险': 'etflxyfx', 'A 股 ETF 清单': 'agetfqd',
-  'ETF 与行业研究笔记': 'etfyhyyjbj', 研究筛出: 'yjsc', 债基研究报告: 'zjyjbg', 博主观点整理: 'bzgdzl', 'ETF 资金流': 'etfzjl',
+  'ETF 与行业研究笔记': 'etfyhyyjbj',
+  我的策略: 'wdcl', 市场叙事引擎: 'scxsyq', 'AI Token 与产业链': 'aitokenycyl', 'AI 主题': 'aizt', 定制抗癌: 'dzka', 智能驾驶: 'znjs', 智能机器人: 'znjqr',
+  中国半导体突破: 'zgbdttp', 创新药出海: 'cxych', 市场周期: 'sczq', 'Train 长历史回测': 'trainclshc', '可转债双低 · 操作指南': 'kzzsdczzn',
+  熊市期权策略对比: 'xsqqcldb', '复盘：还要补什么': 'fphybsm', '债基研究报告（存档）': 'zjyjbgcd', 大师持仓: 'dscc', 研究筛出: 'yjsc', 债基研究报告: 'zjyjbg', 博主观点整理: 'bzgdzl', 'ETF 资金流': 'etfzjl',
   'ETF 主升浪': 'etfzsl', 行业观察池: 'hygcc', 创业板择时名单: 'cybzsmd', '沪深300择时名单': 'hs300zsmd', 策略说明书: 'clsms', 研究中: 'yjz', 通过检验: 'tgjy',
   三方案回测: 'sfahc', 择时实验: 'zssy', 组合再平衡回测: 'zhzphhc', 开盘啦: 'kpl', 同花顺: 'ths',
   今天几星: 'jtjx', 'AI 投研 Skills': 'aityskills', '道与术（短线策略）': 'dysdxcl',

@@ -16,6 +16,27 @@ import { PositionSizingSection, type SizingLine } from './PositionSizingSection'
 import { StressSection } from './StressSection'
 import { ThemeRiskView } from './ThemeRiskView'
 
+// 先看收益和各仓，再按「风险检查 → 持仓依据 → 规则复盘」往下读；每个小节仍保留原锚点
+const OUTLINE = [
+  { id: 'ip-holdings-title', label: '收益与各仓', group: '收益与持仓' },
+  { id: 'ip-themes-title', label: '集中度', group: '风险检查' },
+  { id: 'ip-owner-stress-title', label: '压力测试', group: '风险检查' },
+  { id: 'ip-sizing-title', label: '仓位控制', group: '风险检查' },
+  { id: 'ip-owner-valuation-title', label: '估值财报', group: '持仓依据' },
+  { id: 'ip-owner-books-title', label: '两本账', group: '持仓依据' },
+  { id: 'ip-owner-objective-title', label: '旧组合回顾', group: '规则复盘' },
+  { id: 'ip-owner-rules-title', label: '策略规则', group: '规则复盘' },
+] as const
+
+/** 一组相邻章节的起点：轻量标签，不是标题层级（页面 h2 的顺序不变） */
+function GroupLabel({ id, title, hint }: { id: string; title: string; hint: string }): JSX.Element {
+  return (
+    <div id={id} className="invest-group">
+      <p className="invest-group__label">{title}<span>{hint}</span></p>
+    </div>
+  )
+}
+
 export function OwnerPortfolioView(): JSX.Element {
   const marks = useOwnerMarks()
   const doc = useMemo(() => ownerPlanDocument(), [])
@@ -45,16 +66,7 @@ export function OwnerPortfolioView(): JSX.Element {
 
   return (
     <>
-      <InvestmentOutline label="组合复盘目录" items={[
-        { id: 'ip-holdings-title', label: '持仓收益' },
-        { id: 'ip-themes-title', label: '集中度' },
-        { id: 'ip-owner-stress-title', label: '压力测试' },
-        { id: 'ip-sizing-title', label: '仓位控制' },
-        { id: 'ip-owner-valuation-title', label: '估值财报' },
-        { id: 'ip-owner-books-title', label: '持仓依据' },
-        { id: 'ip-owner-objective-title', label: '旧组合回顾' },
-        { id: 'ip-owner-rules-title', label: '策略规则' },
-      ]} />
+      <InvestmentOutline label="组合复盘目录" items={OUTLINE} />
       <section className="ip-holdings" aria-labelledby="ip-holdings-title">
         <h2 id="ip-holdings-title" className="ip-h2">
           我的持仓与收益
@@ -63,6 +75,7 @@ export function OwnerPortfolioView(): JSX.Element {
           {rows => <OwnerSeats marks={marks} holdings={rows} linkFor={linkFor} />}
         </ModelTrackingView>
       </section>
+      <GroupLabel id="ip-group-risk" title="风险检查" hint="集中在哪、历史危机下会怎样、单只该多重" />
       <ThemeRiskView marks={marks} doc={doc} allowThemeCaps={false} currency="USD" activeTheme={theme} onThemePick={pickFromBelow} />
       <section className="ip-owner-stress" aria-labelledby="ip-owner-stress-title">
         <StressSection
@@ -75,8 +88,10 @@ export function OwnerPortfolioView(): JSX.Element {
         />
       </section>
       <PositionSizingSection marks={marks} doc={doc} lines={sizingLines} />
+      <GroupLabel id="ip-group-basis" title="持仓依据" hint="估值与财报、长线与波段两本账" />
       <OwnerValuationSection marks={marks} linkFor={linkFor} />
       <OwnerBooksSection linkFor={linkFor} />
+      <GroupLabel id="ip-group-review" title="规则复盘" hint="旧组合怎么看、现行策略规则" />
       <OwnerObjectiveCard />
       <section className="ip-owner-rules" aria-labelledby="ip-owner-rules-title">
         <h2 id="ip-owner-rules-title" className="ip-h2">我的策略</h2>

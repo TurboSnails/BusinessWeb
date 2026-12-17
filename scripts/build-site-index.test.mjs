@@ -40,6 +40,19 @@ test('public sources have coverage and canonical deep links', () => {
   assert.match(index.generatedAt, /^\d{4}-\d{2}-\d{2}$/)
 })
 
+test('investment search preserves the parent page for tabs and nested platform segments', () => {
+  const ai = '/invest/ai-token-economics'
+  for (const [parent, count] of [[ai, 11], ['/invest/narrative', 7], ['/invest/fundamental-quant', 5]]) {
+    const tabs = index.entries.filter(e => e.k === 'tab' && index.entries[e.up]?.u === parent)
+    assert.equal(tabs.length, count, parent)
+  }
+  for (const seg of ['inference', 'data']) {
+    const parent = ai + '?tab=middle'
+    const child = index.entries.find(e => e.u === parent + '&seg=' + seg)
+    assert.equal(index.entries[child?.up]?.u, parent, seg)
+  }
+})
+
 test('private routes and editorial book sources are absent from entries and shards', () => {
   const pattern = /^\/(?:knowledge(?:[/?#]|$)|life\/my-analysis|blog\/write|grid-trading\/records\/|research-notes\/company\/)|(?:#owner-sync|\/edit|\.zip)(?:[?#]|$)|审稿建议|修订记录/
   for (const path of [...index.entries.map(e => e.u), ...shards.flatMap(s => s.chunks.flatMap(c => [c.e, c.u ?? '']))]) {

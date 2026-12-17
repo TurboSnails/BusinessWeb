@@ -1,6 +1,10 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { Page, PageTabs, type TabItem } from '../components/ui'
+import { Page, type TabItem } from '../components/ui'
+import GroupedPageTabs from '../components/invest-trail/GroupedPageTabs'
+import { AI_TOKEN_GROUP_OF } from '../features/invest-depth/groups'
+import RelatedLinks from '../features/invest-depth/RelatedLinks'
+import { relatedForIndustry, relatedForTrend, type RelatedLink } from '../features/invest-depth/relations'
 import { useLatestSnapshot } from '../features/ai-token-economics/useLatestSnapshot'
 import OverviewTab from '../features/ai-token-economics/tabs/OverviewTab'
 import UsageTab from '../features/ai-token-economics/tabs/UsageTab'
@@ -16,21 +20,15 @@ import InvestTab from '../features/ai-token-economics/tabs/InvestTab'
 import MethodNotes from '../features/ai-token-economics/MethodNotes'
 import { AteNavProvider, type AteNavigate } from '../features/ai-token-economics/nav'
 import { ATE_TABS, LEGACY_TABS, type AteTab } from '../features/ai-token-economics/tabIds'
+import { ATE_TAB_META } from '../features/ai-token-economics/tabMeta'
 import '../styles/ai-token-economics.css'
 
-const TAB_ITEMS: TabItem<AteTab>[] = [
-  { id: 'overview', label: '总览' },
-  { id: 'usage', label: 'Token 用量', shortLabel: '用量', group: '需求' },
-  { id: 'openrouter', label: 'OpenRouter 开发者渠道', shortLabel: 'OpenRouter', group: '需求' },
-  { id: 'rivals', label: 'Claude 与 OpenAI 对比', shortLabel: 'Claude vs OpenAI', group: '需求' },
-  { id: 'price', label: '价格与成本', group: '需求' },
-  { id: 'middle', label: '推理与数据平台', shortLabel: '推理与数据平台', group: '产业链' },
-  { id: 'cloud', label: 'AI 云与资本开支', shortLabel: 'AI 云', group: '产业链' },
-  { id: 'gpu', label: 'GPU 租价', group: '产业链' },
-  { id: 'memory', label: '内存价格', group: '产业链' },
-  { id: 'labs', label: '前沿实验室', group: '产业链' },
-  { id: 'invest', label: '投资建议', group: '结论' },
-]
+/** 总览 / 需求与价格 / 产业链 / 研究结论四组，十一个页签 id 与 ?tab= 不变；窄屏先列出四组再展开组内页签 */
+const TAB_ITEMS: TabItem<AteTab>[] = ATE_TAB_META.map(({ id, label, shortLabel }) => ({ id, label, shortLabel, group: AI_TOKEN_GROUP_OF[id] }))
+
+/** 页头的相关栏目：AI 算力 / AI 应用的产业格局与主题研究，加 AI 中线题材（本页自己的链接去掉） */
+const HEADER_LINKS: RelatedLink[] = [...relatedForIndustry('ai'), ...relatedForIndustry('aiapp'), ...relatedForTrend('ai'), ...relatedForTrend('aiapp')]
+  .filter((l, i, all) => l.kind !== 'AI Token' && all.findIndex(o => o.to === l.to) === i)
 
 /** 吸顶的站点头与页签栏高度，滚动定位时留出 */
 const STICKY_OFFSET = 112
@@ -107,11 +105,18 @@ export default function AiTokenEconomics(): JSX.Element {
     <Page className="ate-page" variant="reading">
       <header className="ate-header">
         <h1>AI Token：价格、需求与产业链增速</h1>
-        <p className="ate-lead">Token 用量在各个公开窗口仍以每年数倍的速度增长，但企业样本最近几期明显减速；单价在跌，GPU 租价在涨。AI 云的增速与积压订单仍在上升，前沿实验室开始分化：Anthropic 增速回落，OpenAI 年化收入 9–11 月停在约 500 亿美元。</p>
-        <p className="ate-note" role="note">公司数字附出处，未上市公司多为媒体援引；Ramp 是美国企业样本，花费按标价估算。研究参考，不构成买卖建议；口径与来源见页底「数据与方法」。</p>
       </header>
 
-      <PageTabs label="分析维度" value={tab} onChange={t => navigate(t)} items={TAB_ITEMS} />
+      <GroupedPageTabs label="分析维度" value={tab} onChange={t => navigate(t)} items={TAB_ITEMS} />
+
+      <div className="ate-intro">
+        {/* 手机上维度导航先于长说明；离开总览后摘要折叠，日期与风险提示始终可见 */}
+        {tab === 'overview'
+          ? <p className="ate-lead">Token 用量在各个公开窗口仍以每年数倍的速度增长，但企业样本最近几期明显减速；单价在跌，GPU 租价在涨。AI 云的增速与积压订单仍在上升，前沿实验室开始分化：Anthropic 增速回落，OpenAI 年化收入 9–11 月停在约 500 亿美元。</p>
+          : <details className="ate-intro__more"><summary>总览摘要</summary><p className="ate-lead">Token 用量在各个公开窗口仍以每年数倍的速度增长，但企业样本最近几期明显减速；单价在跌，GPU 租价在涨。AI 云的增速与积压订单仍在上升，前沿实验室开始分化：Anthropic 增速回落，OpenAI 年化收入 9–11 月停在约 500 亿美元。</p></details>}
+        <p className="ate-note" role="note">公司数字附出处，未上市公司多为媒体援引；Ramp 是美国企业样本，花费按标价估算。研究参考，不构成买卖建议；口径与来源见页底「数据与方法」。</p>
+        <RelatedLinks links={HEADER_LINKS} />
+      </div>
 
       <AteNavProvider value={navigate}>
         <div ref={panelRef} className="ate-tabpanel" role="tabpanel" id="ate-tabpanel" aria-label={TAB_ITEMS.find(t => t.id === tab)?.label}>

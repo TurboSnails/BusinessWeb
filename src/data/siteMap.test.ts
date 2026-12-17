@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { isStaticToolPath } from './notesLinks'
-import { INVEST_DESKS, INVEST_GROUPS, NAV_ITEMS, SEARCHABLE_PAGES, WORKBENCH_TOOLS, entryLabel, findInvestEntry, findSearchablePage, isNavActive, searchPages, tabFamily, tabLabel, topLevelLinks, type HubGroup, type HubLink } from './siteMap'
+import { INVEST_DESKS, INVEST_GROUPS, NAV_ITEMS, SEARCHABLE_PAGES, WORKBENCH_TOOLS, deskOfGroup, entryLabel, findInvestEntry, findSearchablePage, investSearchExtras, isNavActive, resolveInvestTarget, searchPages, tabFamily, tabLabel, topLevelLinks, type HubGroup, type HubLink } from './siteMap'
 
 const appSource = readFileSync(resolve(__dirname, '../App.tsx'), 'utf8')
 
@@ -80,12 +80,36 @@ describe('INVEST_GROUPS', () => {
   })
 
   it('任务、组和入口各有唯一归属，个人信息和公开持仓分开', () => {
-    expect(INVEST_DESKS.map(d => d.id)).toEqual(['plan', 'market', 'company', 'tools', 'follow', 'funds', 'lab', 'library'])
+    expect(INVEST_DESKS.map(d => d.id)).toEqual(['plan', 'company', 'market', 'funds', 'lab', 'library'])
     expect(new Set(INVEST_GROUPS.map(g => g.id)).size).toBe(INVEST_GROUPS.length)
     expect(paths('personal')).toEqual(['/invest/my-plan?view=local', '/money-freedom'])
     expect(paths('portfolio')).toEqual(['/invest/my-plan', '/invest/my-rules', '/investment-plan-2026'])
     expect(paths('rules')).toEqual(['/first-book'])
-    expect(INVEST_DESKS.find(d => d.id === 'company')?.groups.map(g => g.id)).toEqual(['research', 'industry', 'midterm'])
+    const groupIds = (id: string) => INVEST_DESKS.find(d => d.id === id)?.groups.map(g => g.id)
+    expect(groupIds('plan')).toEqual(['portfolio', 'mandate', 'personal'])
+    expect(groupIds('company')).toEqual(['research', 'industry', 'midterm', 'tools', 'candidates'])
+    expect(groupIds('market')).toEqual(['today', 'third-party'])
+    expect(groupIds('funds')).toEqual(['index', 'funds', 'execution', 'bond-option'])
+    expect(groupIds('lab')).toEqual(['verify', 'lab-observe', 'signals'])
+    expect(groupIds('library')).toEqual(['rules', 'related', 'fixed-income', 'archived'])
+  })
+
+  it('个人工具折叠在持仓与风控末位；模拟与债券、期权分组', () => {
+    const plan = INVEST_DESKS[0].groups
+    expect(plan[plan.length - 1].id).toBe('personal')
+    expect(plan[plan.length - 1].collapsed).toBe(true)
+    expect(paths('execution')).toEqual(['/grid-trading', '/train/', '/invest/train-backtests'])
+    expect(paths('bond-option')).toEqual(['/invest/cbond-double-low-guide', '/invest/bear-market-options'])
+  })
+
+  it('观察盘排在宏观框架与事件之前；公司研究按发现、估值、验证与财报分步', () => {
+    expect(paths('today')[0]).toBe('/watch')
+    expect(paths('today').indexOf('/invest/macro-masters')).toBeGreaterThan(paths('today').indexOf('/watch'))
+    const company = INVEST_DESKS.find(d => d.id === 'company')!
+    expect(company.groups.map(g => company.stages?.[g.id])).toEqual(['发现', '发现', '发现', '估值', '验证与财报'])
+    for (const desk of INVEST_DESKS) {
+      for (const id of Object.keys(desk.stages ?? {})) expect(desk.groups.some(g => g.id === id), `${desk.id}.${id}`).toBe(true)
+    }
   })
 
   it('现行规则、市场观察与回测验证分开', () => {
@@ -275,5 +299,35 @@ describe('searchPages', () => {
     const hit = searchPages('zhcl')
     expect(hit.some(p => p.path === '/invest/strategy' && p.p === 'zhcl')).toBe(true)
     expect(searchPages('gsyj').some(p => p.path === '/research-notes')).toBe(true)
+  })
+})
+
+
+describe('投资总览定位与旧名搜索', () => {
+  it('#invest-<组> 锚点优先，其次是 ?section=，默认是持仓与风控', () => {
+    expect(resolveInvestTarget(null, '').desk.id).toBe('plan')
+    expect(resolveInvestTarget('lab', '').desk.id).toBe('lab')
+    expect(resolveInvestTarget('market', 'verify')).toMatchObject({ groupId: 'verify' })
+    expect(resolveInvestTarget('market', 'verify').desk.id).toBe('lab')
+    expect(resolveInvestTarget(null, 'not-a-group').desk.id).toBe('plan')
+  })
+
+  it('旧 ?section=tools / follow 定位到公司研究里对应的组', () => {
+    expect(resolveInvestTarget('tools', '')).toMatchObject({ groupId: 'tools' })
+    expect(resolveInvestTarget('tools', '').desk.id).toBe('company')
+    expect(resolveInvestTarget('follow', '')).toMatchObject({ groupId: 'candidates' })
+    expect(resolveInvestTarget('follow', '').desk.id).toBe('company')
+    expect(deskOfGroup('index')?.id).toBe('funds')
+  })
+
+  it('旧页名、用途词和旧任务名可以找回入口，且不改全站登记表', () => {
+    const rows = INVEST_GROUPS.flatMap(g => g.links.map(l => ({ path: l.path, label: l.label, group: g.title, desc: `${l.desc} ${investSearchExtras(l.path, g.id)}` })))
+    const find = (q: string) => searchPages(q, rows).map(p => p.path)
+    expect(find('顶级投资人')).toContain('/invest/macro-masters')
+    expect(find('估值分析')).toEqual(expect.arrayContaining(['/dcf', '/invest/index-valuation']))
+    expect(find('候选与跟踪')).toContain('/earnings')
+    expect(find('暗池')).toContain('/invest/us-data')
+    expect(find('龙虎榜')).not.toContain('/invest/us-data')
+    expect(investSearchExtras('/watch', 'today')).toBe('市场环境')
   })
 })

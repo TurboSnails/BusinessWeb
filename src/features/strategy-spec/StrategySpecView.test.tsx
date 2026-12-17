@@ -3,7 +3,7 @@ import { act, cleanup, fireEvent, render, screen, within } from '@testing-librar
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { compareSpecs, parseCompare } from './compare'
-import StrategySpecView from './StrategySpecView'
+import StrategySpecView, { groupSections } from './StrategySpecView'
 import { STRATEGY_SPECS } from './all'
 import type { StrategySpec } from './types'
 
@@ -207,6 +207,26 @@ describe('StrategySpecView 按需加载（不传 specs，与页面相同）', ()
     renderLazy('/invest/strategy/spec?v=3.0.0')
     expect(screen.queryByTestId('ss-loading')).toBeNull()
     expect(screen.getByTestId('ss-missing').textContent).toContain(`v${base.version}`)
+  })
+})
+
+describe('目录分组', () => {
+  it('所有版本的章节都进某一组、不重不漏；组名按章节含义', () => {
+    for (const spec of STRATEGY_SPECS) {
+      const groups = groupSections(spec.sections)
+      expect(groups.flatMap(g => g.sections.map(x => x.id)).sort()).toEqual(spec.sections.map(x => x.id).sort())
+      expect(groups.map(g => g.label)).toEqual(['适用与配置', '信号与执行', '历史检验与局限', '版本与附录'])
+    }
+    const current = groupSections(base.sections)
+    expect(current[0].sections.map(x => x.id)).toEqual(['overview', 'scope', 'tiers'])
+    expect(current[3].sections.map(x => x.id)).toEqual(['versioning'])
+  })
+
+  it('侧栏目录按组显示，链接数不变；没登记的章落到最后一组', () => {
+    renderAt('/invest/strategy/spec', [base])
+    const toc = screen.getByTestId('ss-toc')
+    expect(within(toc).getAllByRole('group').map(g => g.getAttribute('aria-label'))).toEqual(['适用与配置', '信号与执行', '历史检验与局限', '版本与附录'])
+    expect(groupSections([{ id: 'zzz', title: '新章', blocks: [] }])[0].label).toBe('版本与附录')
   })
 })
 

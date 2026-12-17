@@ -1,14 +1,14 @@
 import React from 'react'
-import SharedAnchorNav from '../../components/ui/AnchorNav'
+import InvestmentOutline from '../../components/InvestmentOutline'
 
 /** 决定页只导航五块 + 细节；细节里各节的旧锚点（#cs-rules 等）仍可直达，进页时自动展开 */
 export const STRATEGY_NAV = [
-  { id: 'cs-now', label: '当前规则' },
-  { id: 'cs-objective', label: '标准' },
-  { id: 'cs-evidence', label: '证据有多硬' },
-  { id: 'cs-change', label: '什么时候会变' },
-  { id: 'cs-view', label: '我的看法' },
-  { id: 'cs-details', label: '规则与依据' },
+  { id: 'cs-now', label: '当前规则', group: '现行读数' },
+  { id: 'cs-objective', label: '标准', group: '决策条件' },
+  { id: 'cs-change', label: '什么时候会变', group: '决策条件' },
+  { id: 'cs-evidence', label: '证据有多硬', group: '证据与回测' },
+  { id: 'cs-view', label: '我的看法', group: '证据与回测' },
+  { id: 'cs-details', label: '规则与依据', group: '证据与回测' },
 ] as const
 
 /** 收在「细节」里的旧分区（顺序即页面顺序） */
@@ -23,5 +23,5 @@ export const DETAIL_SECTIONS = [
 ] as const
 
 export default function AnchorNav(): JSX.Element {
-  return <SharedAnchorNav items={STRATEGY_NAV} classPrefix="cs-toc" />
+  return <InvestmentOutline label="综合策略目录" items={STRATEGY_NAV} />
 }
