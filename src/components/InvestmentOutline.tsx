@@ -60,6 +60,12 @@ export default function InvestmentOutline({ label, items, hideSingleChild = true
     <a
       key={item.id}
       href={`#${item.id}`}
+      onClick={event => {
+        if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+        // 同一个锚点再次点击不会触发 hashchange，定位前先展开目标。
+        const target = document.getElementById(item.id)
+        if (target instanceof HTMLDetailsElement) target.open = true
+      }}
       className={`invest-outline__link${on ? ' is-active' : ''}`}
       aria-current={on ? 'location' : undefined}
     >

@@ -1,6 +1,7 @@
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight, BookOpen, Building2, ChartLine, ChevronRight, Compass, FlaskConical, Layers, ListChecks, PieChart, Search, X, type LucideIcon } from 'lucide-react'
+import { useListReturn } from '../hooks/useListReturn'
 import SmartLink from '../components/SmartLink'
 import { InkHero, Page } from '../components/ui'
 import { INVEST_DESKS, INVEST_GROUPS, SEARCHABLE_PAGES, investSearchExtras, resolveInvestTarget, searchPages, type HubGroup, type HubLink, type SearchablePage } from '../data/siteMap'
@@ -98,9 +99,9 @@ export default function InvestHub(): JSX.Element {
   const { desk, groupId } = resolveInvestTarget(params.get('section'), anchor)
   const results = useMemo(() => query.trim() ? searchPages(query, searchable) as HubItem[] : null, [query])
   const { state: deepIndex, retry } = useDeepIndex(query.trim())
-  const companies = useCompanyCodes(query.trim())
-  const deep = useMemo(() => {
-    if (!results) return []
+  const company = useCompanyCodes(query.trim())
+  const companies = company.state.status === 'ready' ? company.state.index : null
+  const exact = useMemo(() => {
     const codes = companyCodeHits(query, companies).filter(h => !HUB_PATHS.has(h.path))
     // CBRS、SLV 等持仓可能还没有公司档案，给精确代码一个直接可用的行情入口。
     const holding = OWNER_LINES.find(l => l.code === query.trim().toUpperCase())
@@ -108,11 +109,17 @@ export default function InvestHub(): JSX.Element {
       codes.push({ path: '/invest/us-data?tab=stock&s=' + encodeURIComponent(holding.code),
         title: holding.code + ' ' + holding.name, kind: '持仓行情', where: '市场观察 · 美股数据中心', strong: true })
     }
-    return mergeDeepHits(codes, deepIndex.status === 'ready' ? deepInvestHits(query, deepIndex.index, HUB_PATHS) : [])
-  }, [results, deepIndex, companies, query])
-  // 展开状态只属于当前搜索词：换词即收起
-  const [expanded, setExpanded] = useState(false)
-  useEffect(() => setExpanded(false), [query])
+    return codes
+  }, [companies, query])
+  const deep = useMemo(() => {
+    if (!results || deepIndex.status !== 'ready') return []
+    const other = deepInvestHits(query, deepIndex.index, HUB_PATHS)
+    return mergeDeepHits(exact, other).slice(exact.length)
+  }, [results, deepIndex, exact, query])
+  const list = useListReturn<{ expanded: boolean }, HTMLDivElement>()
+  const [expanded, setExpanded] = useState(list.view?.expanded ?? false)
+  useEffect(() => setExpanded(list.view?.expanded ?? false), [query, list.view])
+  const firstAdded = useRef<HTMLLIElement>(null)
   const shown = expanded ? deep : deep.slice(0, DEEP_LIMIT)
   const navigate = useNavigate()
   function filter(q: string) {
@@ -137,14 +144,17 @@ export default function InvestHub(): JSX.Element {
   const weak = results?.filter(r => !strong.includes(r)) ?? []
   const deepFirst = deep.some(h => h.strong)
   const total = results?.length ?? 0
-  const deepNote = deepIndex.status === 'loading' ? '正在查找页签、章节与研究…'
-    : deepIndex.status === 'error' ? '页签与章节暂时没载入，先显示页面入口'
-    : ''
-  const status = total && deep.length ? `找到 ${total} 个入口，另有 ${deep.length} 条页签、章节与研究`
-    : total ? `找到 ${total} 个入口${deepNote && '，' + deepNote}`
-    : deep.length ? `找到 ${deep.length} 条页签、章节与研究`
-    : deepIndex.status === 'loading' ? deepNote
-    : '没有找到匹配的页面' + (deepNote ? '，' + deepNote : '，试试公司、估值或 ETF。')
+  const hitCount = deep.length + exact.length
+  const failed = deepIndex.status === 'error' || company.failed
+  const status = [
+    total && hitCount ? `找到 ${total} 个入口，另有 ${hitCount} 条页签、章节与研究`
+      : total ? `找到 ${total} 个入口`
+      : hitCount ? `找到 ${hitCount} 条页签、章节与研究`
+      : deepIndex.status === 'loading' || company.state.status === 'loading' ? '正在查找页签、章节与研究…'
+      : failed ? '' : '没有找到匹配的页面，试试公司、估值或 ETF。',
+    deepIndex.status === 'error' && '页签与章节暂时没载入',
+    company.failed && '公司索引暂时没载入',
+  ].filter(Boolean).join('，')
   const resultList = (items: HubItem[]) => <ul className="inv-list inv-list--results">
     {items.map(r => <li key={r.path} className="inv-item">
       <Entry path={r.path} title={r.label} detail={[r.group, r.short].filter(Boolean).join(' · ')} tag={r.archived ? '已舍弃' : undefined} />
@@ -153,13 +163,20 @@ export default function InvestHub(): JSX.Element {
   const deepSection = deep.length > 0 && <section className="inv-group inv-deep" aria-label="页签、章节与研究">
     <h3>页签、章节与研究 <span>{deep.length}</span></h3>
     <ul className="inv-list inv-list--results">
-      {shown.map(h => <li key={h.path + h.title} className="inv-item"><DeepEntry hit={h} /></li>)}
+      {shown.map((h, i) => <li key={h.path} ref={i === DEEP_LIMIT ? firstAdded : undefined} className="inv-item">
+        <DeepEntry hit={h} />
+      </li>)}
     </ul>
     {deep.length > DEEP_LIMIT && <button type="button" className="inv-more" aria-expanded={expanded}
       onClick={e => {
         const button = e.currentTarget
         setExpanded(!expanded)
-        if (expanded) requestAnimationFrame(() => button.scrollIntoView?.({ block: 'nearest' }))
+        const keyboard = e.detail === 0
+        if (expanded || keyboard) requestAnimationFrame(() => {
+          const target = expanded ? button : firstAdded.current?.querySelector('a')
+          if (keyboard) target?.focus({ preventScroll: true })
+          target?.scrollIntoView?.({ block: expanded ? 'center' : 'nearest', behavior: 'instant' })
+        })
       }}>
       {expanded ? '收起，只看前 ' + DEEP_LIMIT + ' 条' : `查看更多（已显示 ${DEEP_LIMIT} / 共 ${deep.length} 条）`}
     </button>}
@@ -192,7 +209,7 @@ export default function InvestHub(): JSX.Element {
             </Link>
           })}
         </nav>
-        <div className="inv-body">
+        <div className="inv-body" ref={list.root} onClickCapture={e => results && list.remember(e, { expanded })}>
           <div className="inv-head">
             <h2>{results ? '搜索结果' : desk.title}</h2>
             <div className="inv-search">
@@ -204,8 +221,17 @@ export default function InvestHub(): JSX.Element {
           {results ? <>
             <div className="inv-feedback">
               <p className="inv-note" role="status">{status}</p>
-              {deepIndex.status === 'error' && <button type="button" className="btn-ghost" onClick={retry}>重试</button>}
+              {failed && <button type="button" className="btn-ghost" onClick={() => {
+                if (deepIndex.status === 'error') retry()
+                if (company.failed) company.retry()
+              }}>重试</button>}
             </div>
+            {exact.length > 0 && <section className="inv-group inv-deep" aria-label="证券代码匹配">
+              <h3>证券代码匹配</h3>
+              <ul className="inv-list inv-list--results">
+                {exact.map(hit => <li key={hit.path} className="inv-item"><DeepEntry hit={hit} /></li>)}
+              </ul>
+            </section>}
             {strong.length > 0 && resultList(strong)}
             {deepFirst && deepSection}
             {weak.length > 0 && <>

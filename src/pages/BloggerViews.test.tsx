@@ -95,6 +95,14 @@ describe('博主观点整理', () => {
     }
   }
 
+  it.each(['', '#blogger-view-item-17'])('在全文说明区收起时进入第一章，忽略旧锚点 %s', hash => {
+    renderDetail(SLUG, '?view=full' + hash)
+    document.querySelectorAll('[id^="blogger-view-"]').forEach(el => placeTops({ [el.id]: 9999 }))
+    fireEvent.click(screen.getByRole('link', { name: '收起为分章阅读' }))
+    expect(visible()).toHaveLength(1)
+    expect(visible()[0].querySelector('#blogger-view-section-1')).toBeTruthy()
+  })
+
   it('从第五章展开全文时重新定位原章，即使锚点没有改变', () => {
     renderDetail(SLUG, '#blogger-view-section-5')
     const heading = document.getElementById('blogger-view-section-5')!

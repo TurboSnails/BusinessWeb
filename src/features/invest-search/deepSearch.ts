@@ -121,27 +121,30 @@ export function mergeDeepHits(first: DeepHit[], rest: DeepHit[]): DeepHit[] {
   })
 }
 
-/** 公司库索引：只在输入形如证券代码时才请求（复用共享读取器与缓存），失败当作没有 */
-export function useCompanyCodes(query: string): readonly CompanyIndexEntry[] | null {
-  const [items, setItems] = useState<readonly CompanyIndexEntry[] | null>(null)
-  useEffect(() => {
-    if (!looksLikeCode(query) || items) return
-    let alive = true
-    loadDataJson<{ items?: CompanyIndexEntry[] }>('company-index.json').then(
-      d => { if (alive && Array.isArray(d.items)) setItems(d.items) },
-      () => {},
-    )
-    return () => { alive = false }
-  }, [query, items])
-  return items
+async function loadCompanies(options: { fresh: boolean }) {
+  const data = await loadDataJson<{ items: CompanyIndexEntry[] }>('company-index.json', options)
+  if (!Array.isArray(data?.items) || !data.items.every(c => typeof c?.c === 'string' && MARKET_ORDER.includes(c.m))) {
+    throw new Error('公司索引格式不对')
+  }
+  return data.items
 }
 
-export type DeepIndexState = { status: 'idle' | 'loading' | 'error' } | { status: 'ready'; index: SiteIndex }
+export function useCompanyCodes(query: string) {
+  const enabled = looksLikeCode(query)
+  const index = useSearchIndex(enabled ? query : '', loadCompanies)
+  return { ...index, failed: enabled && index.state.status === 'error' }
+}
+
+export function useDeepIndex(query: string) {
+  return useSearchIndex(query, loadSiteIndex)
+}
+
+type IndexState<T> = { status: 'idle' | 'loading' | 'error' } | { status: 'ready'; index: T }
 
 /** 首次输入才请求。失败后可换词、恢复联网或手动重试，加载中始终复用同一请求。 */
-export function useDeepIndex(query: string) {
-  const [state, setState] = useState<DeepIndexState>({ status: 'idle' })
-  const status = useRef<DeepIndexState['status']>('idle')
+function useSearchIndex<T>(query: string, load: (options: { fresh: boolean }) => Promise<T>) {
+  const [state, setState] = useState<IndexState<T>>({ status: 'idle' })
+  const status = useRef<IndexState<T>['status']>('idle')
   const mounted = useRef(true)
   useEffect(() => {
     mounted.current = true
@@ -149,13 +152,14 @@ export function useDeepIndex(query: string) {
   }, [])
   const retry = useCallback(() => {
     if (status.current === 'loading' || status.current === 'ready') return
-    const set = (next: DeepIndexState) => {
+    const set = (next: IndexState<T>) => {
       status.current = next.status
       if (mounted.current) setState(next)
     }
+    const fresh = status.current === 'error'
     set({ status: 'loading' })
-    loadSiteIndex().then(index => set({ status: 'ready', index }), () => set({ status: 'error' }))
-  }, [])
+    load({ fresh }).then(index => set({ status: 'ready', index }), () => set({ status: 'error' }))
+  }, [load])
   useEffect(() => {
     if (query) retry()
   }, [query, retry])

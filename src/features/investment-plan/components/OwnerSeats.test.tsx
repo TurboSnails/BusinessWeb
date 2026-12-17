@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, within } from '@testing-library/react'
-import { MemoryRouter } from 'react-router-dom'
+import { MemoryRouter, Route, Routes, useNavigate } from 'react-router-dom'
 import { expect, it } from 'vitest'
 import { ownerMarks } from '../ownerMarks'
 import { OWNER_ENTRY, ownerPlanDocument } from '../ownerPortfolio'
@@ -96,4 +96,33 @@ it('按实际持有股数合并两只股票的盈亏和分母，待选仓不产�
   expect(seats[1].textContent).toContain('目标偏差超配 4.65 个百分点')
   expect(seats[0].textContent).toContain('目标偏差低配 0.72 个百分点')
   expect(seats[5].textContent).toContain('目标偏差低配 0.69 个百分点')
+})
+
+it('从公司页返回恢复按档位、多个展开仓位和原证券焦点', () => {
+  function Stock() {
+    const navigate = useNavigate()
+    return <button onClick={() => navigate(-1)}>返回</button>
+  }
+  const { container } = render(<MemoryRouter initialEntries={['/invest/my-plan']}>
+    <Routes>
+      <Route path="/invest/my-plan" element={<OwnerSeats holdings={[]} linkFor={code => ({ href: '/stock/' + code, title: code })} />} />
+      <Route path="/stock/:code" element={<Stock />} />
+    </Routes>
+  </MemoryRouter>)
+  fireEvent.click(screen.getByText('按档位'))
+  for (const label of ['AI 云', '中概股']) fireEvent.click(screen.getAllByText(label)[0].closest('summary')!)
+  fireEvent.click(screen.getByRole('link', { name: 'GOOG' }))
+  fireEvent.click(screen.getByText('返回'))
+  expect(screen.getByText('按档位').getAttribute('aria-pressed')).toBe('true')
+  expect([...container.querySelectorAll('details[open] summary strong')].map(el => el.textContent)).toEqual(['AI 云', '中概股'])
+  expect(document.activeElement?.textContent).toBe('GOOG')
+  window.history.replaceState(null, '')
+})
+
+it('直接进入半凯利锚点时展开，手动仍可收起', () => {
+  render(<MemoryRouter initialEntries={['/invest/my-plan#ip-kelly']}><OwnerKellyDetails /></MemoryRouter>)
+  const panel = document.querySelector<HTMLDetailsElement>('#ip-kelly')!
+  expect(panel.open).toBe(true)
+  fireEvent.click(panel.querySelector('summary')!)
+  expect(panel.open).toBe(false)
 })

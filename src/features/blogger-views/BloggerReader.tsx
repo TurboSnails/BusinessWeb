@@ -109,7 +109,8 @@ export default function BloggerReader({ name, markdown, preambleTitle = '稿件�
     if (!isPlainClick(e)) return
     e.preventDefault()
     const anchor = visibleAnchor()
-    const id = anchor?.id || target || chapter?.id || ''
+    // 全文说明区还没有读到正文，地址里的旧小节不代表当前阅读位置。
+    const id = anchor?.id || (full ? doc.chapters[0]?.id : target || chapter?.id) || ''
     pendingToggle.current = { id, top: anchor ? anchor.top : null, focus: e.detail === 0 }
     navigate({ search: toSearch, hash: id ? `#${id}` : '' }, { state: { keepReadingPosition: true } })
   }

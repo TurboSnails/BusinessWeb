@@ -1,9 +1,10 @@
 import React from 'react'
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
-import { MemoryRouter } from 'react-router-dom'
+import { MemoryRouter, Routes, Route, useNavigate } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import InvestHub from './InvestHub'
 import { INVEST_DESKS } from '../data/siteMap'
+import { loadDataJson } from '../utils/dataJson'
 import { loadSiteIndex } from '../features/site-search/load'
 import type { SiteIndex } from '../features/site-search/types'
 
@@ -205,6 +206,28 @@ describe('投资内深层搜索', () => {
     expect(loadSiteIndex).toHaveBeenCalledTimes(2)
   })
 
+  it('单字母证券代码排在标题命中的普通入口之前，且相同研究地址只保留一次', async () => {
+    vi.mocked(loadDataJson).mockResolvedValueOnce({ items: [{ c: 'T', n: 'AT&T', m: 'us' }] })
+    vi.mocked(loadSiteIndex).mockResolvedValueOnce({ ...SITE, entries: [entry('/research-notes/us/T', 'AT&T', 'page', 'research')] })
+    const { container } = open('/invest?q=T')
+    await waitFor(() => expect(container.querySelector('.inv-list--results a')?.getAttribute('href')).toBe('/research-notes/us/T'))
+    expect(container.querySelectorAll('.inv-list--results a[href="/research-notes/us/T"]')).toHaveLength(1)
+    expect(container.querySelectorAll('.inv-list--results a').length).toBeGreaterThan(1)
+  })
+
+  it.each(['点击重试', '恢复联网'])('公司索引失败保留行情，%s后同词恢复公司入口', async mode => {
+    vi.mocked(loadDataJson).mockRejectedValueOnce(new Error('offline'))
+    const { container } = open('/invest?q=TSM')
+    await waitFor(() => expect(screen.getByRole('status').textContent).toContain('公司索引暂时没载入'))
+    expect(container.querySelector('.inv-deep a')?.getAttribute('href')).toContain('s=TSM')
+    if (mode === '点击重试') fireEvent.click(screen.getByRole('button', { name: '重试' }))
+    else fireEvent(window, new Event('online'))
+    await waitFor(() => expect(container.querySelector('.inv-deep a')?.getAttribute('href')).toBe('/research-notes/adr/TSM'))
+    expect(screen.queryByRole('button', { name: '重试' })).toBeNull()
+    expect(loadSiteIndex).toHaveBeenCalledTimes(1)
+    expect(loadDataJson).toHaveBeenCalledTimes(2)
+  })
+
   it('精确证券代码 TSM 直达公司研究页并排在拼音命中之前', async () => {
     vi.mocked(loadSiteIndex).mockResolvedValue({ ...SITE, entries: [...SITE.entries, entry('/notes/tsm', '美股反弹回避', 'note', 'etf-notes', { p: 'tsmthb' })] })
     const { container } = open('/invest?q=TSM')
@@ -231,11 +254,37 @@ describe('投资内深层搜索', () => {
     const more = screen.getByRole('button', { name: new RegExp(`共 ${total} 条`) })
     fireEvent.click(more)
     expect(container.querySelectorAll('.inv-deep a')).toHaveLength(total)
+    await waitFor(() => expect(document.activeElement).toBe(container.querySelectorAll('.inv-deep a')[12]))
     fireEvent.click(screen.getByRole('button', { name: /收起/ }))
     expect(container.querySelectorAll('.inv-deep a')).toHaveLength(12)
+    await waitFor(() => expect(document.activeElement).toBe(more))
     fireEvent.click(screen.getByRole('button', { name: /查看更多/ }))
     fireEvent.change(screen.getByRole('searchbox'), { target: { value: '暗池笔' } })
     await waitFor(() => expect(container.querySelectorAll('.inv-deep a')).toHaveLength(12))
+  })
+
+  it('从第 24 条笔记返回时还原展开列表与焦点，新访问同词仍收起', async () => {
+    const notes = Array.from({ length: 26 }, (_, i) => entry('/notes/n' + i, 'ETF ' + i, 'note', 'etf-notes'))
+    vi.mocked(loadSiteIndex).mockResolvedValue({ ...SITE, entries: notes })
+    function Note() {
+      const navigate = useNavigate()
+      return <button onClick={() => navigate(-1)}>返回</button>
+    }
+    const { container } = render(<MemoryRouter initialEntries={['/invest?q=ETF']}>
+      <Routes><Route path="/invest" element={<InvestHub />} /><Route path="/notes/:id" element={<Note />} /></Routes>
+    </MemoryRouter>)
+    const links = () => container.querySelectorAll('.inv-deep a')
+    fireEvent.click(await screen.findByRole('button', { name: /查看更多/ }))
+    const href = links()[23].getAttribute('href')
+    fireEvent.click(links()[23])
+    fireEvent.click(screen.getByText('返回'))
+    await waitFor(() => expect(links()).toHaveLength(26))
+    expect(document.activeElement?.getAttribute('href')).toBe(href)
+    const input = screen.getByRole('searchbox')
+    fireEvent.change(input, { target: { value: 'ETF 1' } })
+    fireEvent.change(input, { target: { value: 'ETF' } })
+    expect(links()).toHaveLength(12)
+    window.history.replaceState(null, '')
   })
 
   it('没有搜索词时不取全站索引', () => {

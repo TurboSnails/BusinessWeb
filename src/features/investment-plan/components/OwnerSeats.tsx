@@ -1,9 +1,11 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { savedScroll } from '../../../components/ScrollManager'
+import { useListReturn } from '../../../hooks/useListReturn'
 import { sumProfit, type ProfitRow } from '../ownerProfit'
 import { ProfitValue } from './ProfitValue'
 import { tone, usd } from './profitFormat'
 import type { OwnerMarks } from '../ownerMarks'
-import { Link } from 'react-router-dom'
+import { Link, useLocation, useNavigationType } from 'react-router-dom'
 import { ArrowUpRight, Binoculars, ChevronDown } from 'lucide-react'
 import { CHINA_RESERVE, CHINA_OPTIONS, OBSERVATION_ROOM, OWNER_CAPITAL_USD, OWNER_CASH_USD, OWNER_CUTOFF, OWNER_LINES, OWNER_SLOTS, OWNER_TIER_LABEL } from '../ownerPortfolio'
 import { TIER_TARGET_PCT } from '../ownerKelly'
@@ -96,6 +98,7 @@ function Contribution({ metrics, peak }: { metrics: Metrics; peak: number }) {
   const amount = metrics.daily?.amount
   const width = amount && peak ? Math.abs(amount) / peak * 50 : 0
   return <span className={'owner-seats__amount ' + (tone(amount) ?? '')}>
+    <span className="owner-seats__period">今日</span>
     {amount == null ? '—' : (amount > 0 ? '+' : '') + usd(amount, 2)}
     <svg className="owner-seats__bar" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true">
       <rect x="0" y="2" width="100" height="4" rx="2" fill="var(--text-secondary)" opacity=".12" />
@@ -106,7 +109,8 @@ function Contribution({ metrics, peak }: { metrics: Metrics; peak: number }) {
 }
 
 export function OwnerSeats({ linkFor, marks, holdings }: { linkFor: Lookup; marks?: OwnerMarks; holdings: ProfitRow[] }) {
-  const [byTier, setByTier] = useState(false)
+  const list = useListReturn<{ byTier: boolean; open: string[] }, HTMLOListElement>()
+  const [byTier, setByTier] = useState(list.view?.byTier ?? false)
   const seats = OWNER_SLOTS.map(slot => ({
     slot, metrics: seatMetrics(slot.lines.map(l => l.code), slot.target, holdings),
   }))
@@ -131,17 +135,23 @@ export function OwnerSeats({ linkFor, marks, holdings }: { linkFor: Lookup; mark
       </div>
       <p className="owner-seats__guide">{OWNER_SLOTS.length + 1} 个仓位 · {OWNER_LINES.length} 只证券 · 1 个待选</p>
       <div className="owner-seats__columns" aria-hidden="true">
-        <span>仓位</span><span>{byTier ? '档位 / 目标' : '实际 / 目标'}</span><span>今日盈亏</span><span className="owner-seats__long">累计盈亏</span>
+        <span>仓位</span><span>{byTier ? '档位 / 目标' : '实际 / 目标'}</span><span className="owner-seats__wide">今日盈亏</span><span className="owner-seats__wide">累计盈亏</span>
+        <span className="owner-seats__compact">盈亏（美元）</span>
       </div>
-      <ol className="owner-seats__grid" aria-label="今日盈亏贡献">
+      <ol className="owner-seats__grid" aria-label="今日盈亏贡献" ref={list.root} onClickCapture={e => {
+        const open = [...e.currentTarget.querySelectorAll<HTMLDetailsElement>('details[open]')].map(el => el.dataset.seat!)
+        list.remember(e, { byTier, open })
+      }}>
         {seats.map(({ slot: s, metrics }) => (
           <li key={s.label} data-tier={s.tier}>
-            <details>
+            <details data-seat={s.label} open={list.view?.open.includes(s.label)}>
               <summary className="summary-plain">
                 <span><strong>{s.label}</strong><small>{s.members.map(m => m.code).join(' · ')}</small></span>
                 <span>{byTier ? OWNER_TIER_LABEL[s.tier] : metrics.actualPct === null ? '—' : metrics.actualPct + '%'} <small>目标 {s.target}%</small></span>
                 <Contribution metrics={metrics} peak={peak} />
-                <span className={'owner-seats__long ' + (tone(metrics.cumulative?.amount) ?? '')}><ProfitValue profit={metrics.cumulative} /></span>
+                <span className={'owner-seats__long ' + (tone(metrics.cumulative?.amount) ?? '')}>
+                  <span className="owner-seats__period">累计</span><ProfitValue profit={metrics.cumulative} />
+                </span>
                 <ChevronDown aria-hidden="true" size={16} />
               </summary>
               <div className="owner-seats__detail">
@@ -171,7 +181,7 @@ export function OwnerSeats({ linkFor, marks, holdings }: { linkFor: Lookup; mark
           </li>
         ))}
         <li className="owner-seats__china" data-tier={CHINA_RESERVE.tier}>
-          <details>
+          <details data-seat={CHINA_RESERVE.label} open={list.view?.open.includes(CHINA_RESERVE.label)}>
             <summary className="summary-plain">
               <span><strong>中概股</strong><small>四选一 · 待选</small></span>
               <span>{byTier ? OWNER_TIER_LABEL[CHINA_RESERVE.tier] : '0.00%'}<small>目标 {CHINA_RESERVE.target}%</small></span>
@@ -203,8 +213,31 @@ export function OwnerSeats({ linkFor, marks, holdings }: { linkFor: Lookup; mark
 }
 
 export function OwnerKellyDetails() {
+  const { hash, key, pathname, search } = useLocation()
+  const navigation = useNavigationType()
+  const panel = useRef<HTMLDetailsElement>(null)
+  const linked = hash === '#ip-kelly'
+  useEffect(() => {
+    const el = panel.current
+    if (!linked || !el || typeof ResizeObserver === 'undefined') return
+    if (navigation === 'POP' && savedScroll(key, pathname + search) !== null) return
+    // 上方的估值表、压力测试异步填入后，保持测算表在目录下方。用户接手即停止。
+    const observer = new ResizeObserver(() => {
+      if (el.open && window.location.hash === hash) el.scrollIntoView({ block: 'start', behavior: 'instant' })
+    })
+    const events = ['wheel', 'touchstart', 'keydown', 'pointerdown']
+    function stop() {
+      observer.disconnect()
+      window.clearTimeout(timer)
+      for (const event of events) window.removeEventListener(event, stop)
+    }
+    const timer = window.setTimeout(stop, 3000)
+    for (const event of events) window.addEventListener(event, stop, { passive: true })
+    observer.observe(document.body)
+    return stop
+  }, [linked, hash, key, pathname, search, navigation])
   return (
-    <details id="ip-kelly" className="owner-seats__method">
+    <details ref={panel} id="ip-kelly" open={linked || undefined} className="owner-seats__method">
       <summary>查看各仓胜率、盈亏比与半凯利计算</summary>
       <p>截至 {OWNER_CUTOFF}，最多取 156 个完整周。按复权收盘价计算周收益，排除平周。定制芯片和 AI 云按组内目标比例合成每周收益，每组只算一次。</p>
       <div className="owner-seats__scroll">
