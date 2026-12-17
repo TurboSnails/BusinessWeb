@@ -17,6 +17,11 @@
    "at": "2026-12-16T21:29:16.917Z",
    "runAsOf": "2026-12-16",
    "added": 69
+  },
+  {
+   "at": "2026-12-17T15:27:40.318Z",
+   "runAsOf": "2026-12-17",
+   "added": 7
   }
  ],
  "items": [
@@ -1054,16 +1059,113 @@
    "hold": 0.9977522147,
    "src": "em",
    "run": 0
+  },
+  {
+   "code": "560080",
+   "prevDate": "2026-12-15",
+   "heldPrev": false,
+   "held": false,
+   "fill": null,
+   "prevClose": 0.997,
+   "open": 0.997,
+   "close": 0.976,
+   "r0": 1,
+   "rlv": 0.9904,
+   "hold": 0.9789368104,
+   "src": "em",
+   "run": 1
+  },
+  {
+   "code": "560860",
+   "prevDate": "2026-12-15",
+   "heldPrev": true,
+   "held": true,
+   "fill": null,
+   "prevClose": 1.172,
+   "open": 1.168,
+   "close": 1.173,
+   "r0": 1.0008532423,
+   "rlv": 1.0008532423,
+   "hold": 1.0008532423,
+   "src": "em",
+   "run": 1
+  },
+  {
+   "code": "562500",
+   "prevDate": "2026-12-15",
+   "heldPrev": true,
+   "held": true,
+   "fill": null,
+   "prevClose": 0.878,
+   "open": 0.871,
+   "close": 0.902,
+   "r0": 1.0273348519,
+   "rlv": 1.0273348519,
+   "hold": 1.0273348519,
+   "src": "em",
+   "run": 1
+  },
+  {
+   "code": "588000",
+   "prevDate": "2026-12-15",
+   "heldPrev": true,
+   "held": true,
+   "fill": null,
+   "prevClose": 1.42,
+   "open": 1.41,
+   "close": 1.419,
+   "r0": 0.9992957746,
+   "rlv": 0.9992957746,
+   "hold": 0.9992957746,
+   "src": "em",
+   "run": 1
+  },
+  {
+   "code": "588170",
+   "prevDate": "2026-12-15",
+   "heldPrev": true,
+   "held": true,
+   "fill": null,
+   "prevClose": 0.818,
+   "open": 0.809,
+   "close": 0.815,
+   "r0": 0.9963325183,
+   "rlv": 0.9963325183,
+   "hold": 0.9963325183,
+   "src": "em",
+   "run": 1
+  },
+  {
+   "code": "588200",
+   "prevDate": "2026-12-15",
+   "heldPrev": true,
+   "held": true,
+   "fill": null,
+   "prevClose": 0.913,
+   "open": 0.907,
+   "close": 0.913,
+   "r0": 1,
+   "rlv": 1,
+   "hold": 1,
+   "src": "em",
+   "run": 1
+  },
+  {
+   "code": "588800",
+   "prevDate": "2026-12-15",
+   "heldPrev": true,
+   "held": true,
+   "fill": null,
+   "prevClose": 1.323,
+   "open": 1.307,
+   "close": 1.333,
+   "r0": 1.007558579,
+   "rlv": 1.007558579,
+   "hold": 1.007558579,
+   "src": "em",
+   "run": 1
   }
  ],
- "missing": [
-  "560080",
-  "560860",
-  "562500",
-  "588000",
-  "588170",
-  "588200",
-  "588800"
- ],
+ "missing": [],
  "note": "并行记录存档：同一套信号下「空仓时持 512890」与原版（空仓持现金）的逐日净值倍数；只记录、不判定，不是买卖指令。"
 }
