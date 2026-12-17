@@ -16,8 +16,8 @@
  * kind：etf = 场内交易（有溢价、IOPV）；lof = 上市型开放式基金（场内行情可能没有，没有时只记净值）；otc = 只能场外按净值申赎（只有净值与申购状态）。
  */
 export const QDII_UNIVERSE = [
-  { code: '513500', exchange: 'sh', kind: 'etf', tracks: '标普 500', market: 'us', refs: ['docs/research/qdii-premium-2026-11-30/SPEC.md', 'src/features/strategy-lab/data/strategy-ranking.ts', 'src/data/etfGuide.ts'] },
-  { code: '513100', exchange: 'sh', kind: 'etf', tracks: '纳斯达克 100', market: 'us', refs: ['docs/research/qdii-premium-2026-11-30/SPEC.md', 'src/features/strategy-lab/data/strategy-ranking.ts', 'src/features/strategy-lab/EtfRotationCnStudy.tsx'] },
+  { code: '513500', exchange: 'sh', kind: 'etf', tracks: '标普 500', market: 'us', refs: ['docs/research/qdii-premium-2026-11-30/SPEC.md', 'src/features/strategy-lab/data/strategy-ranking.ts', 'src/data/broadEtf.json'] },
+  { code: '513100', exchange: 'sh', kind: 'etf', tracks: '纳斯达克 100', market: 'us', refs: ['docs/research/qdii-premium-2026-11-30/SPEC.md', 'src/features/strategy-lab/data/strategy-ranking.ts', 'src/features/strategy-lab/EtfRotationCnStudy.tsx', 'src/data/etfGuide.ts'] },
   { code: '159655', exchange: 'sz', kind: 'etf', tracks: '标普 500', market: 'us', refs: ['src/data/broadEtf.json'] },
   { code: '159941', exchange: 'sz', kind: 'etf', tracks: '纳斯达克 100', market: 'us', refs: ['src/data/broadEtf.json', 'src/data/notes.ts'] },
   { code: '513300', exchange: 'sh', kind: 'etf', tracks: '纳斯达克 100', market: 'us', refs: ['src/data/broadEtf.json'] },
