@@ -16,16 +16,16 @@ export const MONITOR_DISCIPLINE =
   '监控只看这些记录是否按事先写定的规则运行与复核，不据此临时改规则；没有事先写定的门槛，这里不补。不构成买卖建议。'
 
 /** 读一个来源：json 解析失败或请求失败记为 error；逐行留档文件还不存在时（404 或站点回退成网页）当作空记录 */
-export async function loadSource(key: SourceKey, signal?: AbortSignal): Promise<{ data?: unknown; text?: string; error?: string }> {
+export async function loadSource(key: SourceKey, signal?: AbortSignal, fresh = false): Promise<{ data?: unknown; text?: string; error?: string }> {
   const { path, kind } = SOURCES[key]
   // 与策略实验室各影子读数、市场雷达等共享请求与会话缓存（失败不缓存，重试会重新请求）
   const name = path.replace(/^data\//, '')
   try {
     if (kind === 'jsonl') {
-      const text = await loadDataText(name, { signal })
+      const text = await loadDataText(name, { signal, fresh })
       return { text: text.trimStart().startsWith('<') ? '' : text }
     }
-    return { data: await loadDataJson<unknown>(name, { signal }) }
+    return { data: await loadDataJson<unknown>(name, { signal, fresh }) }
   } catch (error) {
     if (kind === 'jsonl' && error instanceof DataJsonError && error.status === 404) return { text: '' }
     // 站点回退成网页（200 + HTML）时 JSON 解析失败
@@ -44,7 +44,7 @@ function useMonitorData(): [LoadState, () => void] {
   useEffect(() => {
     const controller = new AbortController()
     setState({ status: 'loading' })
-    Promise.all(NEEDED.map(async key => [key, await loadSource(key, controller.signal)] as const)).then(entries => {
+    Promise.all(NEEDED.map(async key => [key, await loadSource(key, controller.signal, attempt > 0)] as const)).then(entries => {
       if (!controller.signal.aborted) setState({ status: 'ready', loaded: Object.fromEntries(entries) })
     })
     return () => controller.abort()

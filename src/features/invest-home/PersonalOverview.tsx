@@ -109,7 +109,7 @@ export function PersonalOverview({candidates,children}:{candidates:ReadResult; c
               <Link key={key} to={quality+'?check='+key}>{label} {count(key)} 项</Link>)}</div>}
         </article>
       </div>
-      <footer><Link to="/invest/my-plan?view=local">本机计划</Link><Link to="/money-freedom">财富自由计算器</Link></footer>
+      <footer><Link to="/invest/strategy-health">策略失效监测 ↗</Link><Link to="/invest/my-plan?view=local">本机计划</Link><Link to="/money-freedom">财富自由计算器</Link></footer>
     </section>
   </>
 }

@@ -52,7 +52,7 @@ describe('INVEST_GROUPS', () => {
       '/sector-rotation', '/trading-philosophy', '/valuation', '/invest/index-valuation', '/invest/index-valuation?tab=bogle', '/market-mood', '/ths-mood', '/jixing',
       '/index-panorama/', '/invest/blogger-views',
       '/lab/etf-flow', '/lab/etf-uptrend', '/lab/etf-watch-pool', '/lab/portfolio-rebalance', '/lab/etf-macd-good', '/lab/etf-hs300-timing', '/lab/etf-signal-plans', '/lab/etf-timing',
-      '/invest/strategy/spec', '/invest/strategy-lab', '/invest/verified', '/invest/us-data', '/invest/bear-market-options', '/invest/cbond-double-low-guide',
+      '/invest/strategy/spec', '/invest/strategy-lab', '/invest/strategy-health', '/invest/verified', '/invest/us-data', '/invest/bear-market-options', '/invest/cbond-double-low-guide',
       '/invest/mid-term/ai', '/invest/mid-term/oncology', '/invest/mid-term/adas', '/invest/mid-term/robotics', '/invest/mid-term/cn-semis', '/invest/mid-term/biotech-global',
     ].sort())
     expect(new Set(all).size).toBe(all.length)
@@ -114,7 +114,7 @@ describe('INVEST_GROUPS', () => {
 
   it('现行规则、市场观察与回测验证分开', () => {
     expect(tabsOf('/invest/strategy')).toEqual(['/invest/strategy', '/invest/strategy/spec', '/invest/macro-posture', '/invest/market-radar'])
-    expect(paths('verify')).toEqual(['/invest/strategy-lab', '/invest/verified', '/invest/factor-lab', '/invest/fundamental-quant', '/lab/portfolio-rebalance'])
+    expect(paths('verify')).toEqual(['/invest/strategy-lab', '/invest/strategy-health', '/invest/verified', '/invest/factor-lab', '/invest/fundamental-quant', '/lab/portfolio-rebalance'])
     expect(paths('today')).toContain('/watch')
     expect(paths('third-party')).toContain('/daily-analysis')
     expect(tabsOf('/invest/train-backtests')).toEqual(['/train/', '/invest/train-backtests'])
