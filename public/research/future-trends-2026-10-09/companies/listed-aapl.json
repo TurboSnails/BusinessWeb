@@ -207,14 +207,14 @@
       "status": "时间 2026-10-08 16:00:01（市场当地时间；历史锚点与延迟价分别标注）"
     },
     {
-      "title": "AAPL · SEC 发行人文件",
-      "url": "https://www.sec.gov/edgar/browse/?CIK=320193",
-      "status": "产业目录 · 公司检索 · 端侧 AI、AI PC 与智能终端。Apple Intelligence 上线后，支持该功能的机型换机率有何变化？硬件均价和服务订阅收入要分别看。"
+      "title": "AAPL · 10-K（财年截至 2026-09-26）· Item 1 业务介绍",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+      "status": "产业目录 · 一手报告 · 端侧 AI、AI PC 与智能终端。Apple Intelligence 上线后，支持该功能的机型换机率有何变化？硬件均价和服务订阅收入要分别看。"
     },
     {
-      "title": "AAPL · SEC 发行人文件",
-      "url": "https://www.sec.gov/edgar/browse/?CIK=320193",
-      "status": "产业目录 · 公司检索 · 端侧 AI、AI 眼镜与消费硬件。服务收入与硬件周期如何归因？AI 功能是否推迟换机或提升 ASP？云成本与隐私本地化边界要核对。"
+      "title": "AAPL · 10-K（财年截至 2026-09-26）· Item 1 业务介绍",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+      "status": "产业目录 · 一手报告 · 端侧 AI、AI 眼镜与消费硬件。服务收入与硬件周期如何归因？AI 功能是否推迟换机或提升 ASP？云成本与隐私本地化边界要核对。"
     }
   ],
   "trends": [

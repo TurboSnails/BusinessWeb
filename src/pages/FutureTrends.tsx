@@ -34,7 +34,7 @@ function Companies({ title, list }: { title: string; list: TrendCompany[] }): JS
               <div className="ftx-muted">{c.role}</div>
               <div className="ftx-muted ftx-xs"><strong>{c.exposure}</strong> · {c.evidence}</div>
               <div className="ftx-xs">
-                <span className="ftx-muted">{c.sourceKind === 'filings' ? '公司检索' : c.sourceKind === 'reference' ? '核对资料' : '已查阅'} · </span>
+                <span className="ftx-muted">{c.sourceKind === 'report' ? '一手报告' : c.sourceKind === 'reference' ? '核对资料' : '已查阅'} · </span>
                 <a href={c.sourceUrl} target="_blank" rel="noopener noreferrer">{c.sourceTitle}</a>
               </div>
             </li>
@@ -160,7 +160,7 @@ export default function FutureTrends(): JSX.Element {
       <GroupedPageTabs label="主题研究赛道" value={id} onChange={setId} items={GROUPED_TABS} />
       <PageDataFreshness checkedAt={RESEARCH_INDEX.map(r => r.priceCheckedAt).filter(Boolean).sort().at(-1)} dataLabel="行情日期" dataDates={RESEARCH_INDEX.map(r => r.priceDate)} researchAsOf={RESEARCH_ASOF} note="候选研究池汇总；不同公司行情日期可能不同。" />
       <div>
-        {id !== CORE_ID && id !== SOLID_ID && <p role="note" className="ftx-note">产业目录基于 {FUTURE_TRENDS_ASOF} 的名单，业务说明与来源更新于 {CATALOG_UPDATED_AT}。公司检索入口用来查公告，核对资料供进一步阅读，已查阅的原件仅支持其中披露的事项。点击公司名查看研究，或前往<Link to="/candidates?tab=research">候选池</Link>。</p>}
+        {id !== CORE_ID && id !== SOLID_ID && <p role="note" className="ftx-note">产业目录基于 {FUTURE_TRENDS_ASOF} 的名单，业务说明与来源更新于 {CATALOG_UPDATED_AT}。一手报告链接到发行人原件，页码按 PDF 文件计。核对资料供进一步阅读，已查阅的原件仅支持其中披露的事项。点击公司名查看研究，或前往<Link to="/candidates?tab=research">候选池</Link>。</p>}
 
         {id === SOLID_ID ? <><RelatedLinks links={relatedForTrend(id)} /><FutureTrendsSolidState /></> : id === CORE_ID ? <FutureTrendsCore /> : (<>
         <p className="ftx-note">十个赛道 · {coverage.segments} 个细分环节 · {coverage.companies} 个公司或主体 · {coverage.entries} 条业务关联（跨环节可重复）</p>

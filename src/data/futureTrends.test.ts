@@ -14,16 +14,22 @@ describe('十赛道研究池', () => {
       expect(['直接业务', '多元业务', '研发验证', '间接配套']).toContain(company.exposure)
       expect(company.evidence, company.name).not.toContain('本轮未逐家公司复核')
       expect(company.evidence.trim().length, company.name).toBeGreaterThan(10)
-      expect(['filings', 'reference', 'reviewed']).toContain(company.sourceKind)
+      expect(['report', 'reference', 'reviewed']).toContain(company.sourceKind)
       expect(company.sourceTitle, company.name).toBeTruthy()
       const url = new URL(company.sourceUrl)
       expect(url.protocol).toBe('https:')
       expect(url.username + url.password).toBe('')
       expect(company.sourceTitle).not.toMatch(/需定位公司官网|须按公司名/)
-      if (company.sourceKind === 'filings') {
-        const param = { 'www.cninfo.com.cn': 'stockCode', 'www.sec.gov': 'CIK', 'www.hkex.com.hk': 'sym' }[url.hostname]
-        expect(param, company.name).toBeTruthy()
-        expect(url.searchParams.get(param!), company.name).toMatch(/^\d+$/)
+      expect(url.pathname.toLowerCase(), company.name).not.toMatch(/\/edgar\/browse|\/disclosure\/stock|equities-quote/)
+      if (company.sourceKind === 'report') {
+        expect(company.sourceTitle, company.name).toMatch(/20\d{2}/)
+        if (url.hostname === 'www.sec.gov') {
+          expect(url.pathname).toMatch(/^\/Archives\/edgar\/data\/\d+\/\d{18}\/[^/]+\.html?$/i)
+          expect(company.sourceTitle).toMatch(/10-K|20-F|40-F/)
+        } else {
+          expect(url.href, company.name).toMatch(/^https:\/\/(?:static\.cninfo\.com\.cn\/finalpage\/\d{4}-\d{2}-\d{2}|www1\.hkexnews\.hk\/listedco\/listconews\/sehk\/\d{4}\/\d{4})\/\d+(?:_c)?\.pdf#page=[1-9]\d*$/i)
+          expect(company.sourceTitle).toContain('第 ' + url.hash.slice(6) + ' 页')
+        }
       }
     }
     for (const t of TRENDS) {
@@ -34,6 +40,16 @@ describe('十赛道研究池', () => {
         expect(new Set(rows.map(companyIdentity)).size, `${t.id}/${link.link}`).toBe(rows.length)
       }
     }
+  })
+
+  it('同一发行人跨环节引用可定位的原件，并保留独立的资料名称', () => {
+    const reports = companies.filter(c => c.sourceKind === 'report')
+    expect(reports.length).toBeGreaterThanOrEqual(476)
+    const amd = reports.find(c => c.code === 'AMD')
+    expect(amd?.sourceUrl).toContain('/Archives/edgar/data/2488/')
+    const hgtech = reports.filter(c => c.code === '000988')
+    expect(new Set(hgtech.map(c => c.sourceUrl)).size).toBeGreaterThan(1)
+    expect(reports.find(c => c.code.startsWith('9988.HK'))?.sourceUrl).toContain('hkexnews.hk/')
   })
 
   it('新增核查问题按业务环节编写，并保留本源量子两款产品的独立出处', () => {

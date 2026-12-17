@@ -38,7 +38,7 @@ def identity(c):
 def catalog_profile(c):
     return f"{c['name']}：{c['role'].rstrip('。')}。证券信息：{c['code']}；关联类型：{c['exposure']}。主体与业务边界以公司披露为准。"
 
-source_labels = {'filings': '公司检索', 'reference': '核对资料', 'reviewed': '已查阅'}
+source_labels = {'report': '一手报告', 'reference': '核对资料', 'reviewed': '已查阅'}
 members = {}
 for t in catalog:
     for link in t['chain']:

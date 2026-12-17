@@ -212,19 +212,19 @@
       "status": "时间 2026-10-08 16:00:01（市场当地时间；历史锚点与延迟价分别标注）"
     },
     {
-      "title": "MSFT · SEC 发行人文件",
-      "url": "https://www.sec.gov/edgar/browse/?CIK=789019",
-      "status": "产业目录 · 公司检索 · 云平台与大模型。Azure 指引能否拆出 AI 附加收入？资本开支升时自由现金流是否承压？Copilot 付费席位转化如何？"
+      "title": "MSFT · 10-K（财年截至 2026-06-30）· Item 1 业务介绍",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+      "status": "产业目录 · 一手报告 · 云平台与大模型。Azure 指引能否拆出 AI 附加收入？资本开支升时自由现金流是否承压？Copilot 付费席位转化如何？"
     },
     {
-      "title": "MSFT · SEC 发行人文件",
-      "url": "https://www.sec.gov/edgar/browse/?CIK=789019",
-      "status": "产业目录 · 公司检索 · 办公、协同与企业软件。Copilot 付费席位与 Azure AI 附加收入能否从指引拆出？资本开支升时，办公订阅利润是否被云投入稀释？"
+      "title": "MSFT · 10-K（财年截至 2026-06-30）· Item 1 业务介绍",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+      "status": "产业目录 · 一手报告 · 办公、协同与企业软件。Copilot 付费席位与 Azure AI 附加收入能否从指引拆出？资本开支升时，办公订阅利润是否被云投入稀释？"
     },
     {
-      "title": "MSFT · SEC 发行人文件",
-      "url": "https://www.sec.gov/edgar/browse/?CIK=789019",
-      "status": "产业目录 · 公司检索 · 量子计算。Azure 分部收入能否拆出量子贡献？合作硬件与自研路线切换时，客户合同如何计价？"
+      "title": "MSFT · 10-K（财年截至 2026-06-30）· Item 1 业务介绍",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+      "status": "产业目录 · 一手报告 · 量子计算。Azure 分部收入能否拆出量子贡献？合作硬件与自研路线切换时，客户合同如何计价？"
     }
   ],
   "trends": [

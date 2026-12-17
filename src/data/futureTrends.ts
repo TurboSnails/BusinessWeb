@@ -14,8 +14,8 @@ export interface TrendCompany {
   role: string
   exposure: string
   evidence: string
-  /** 公司披露检索入口、供核对的具体资料、已查阅的原件。 */
-  sourceKind: 'filings' | 'reference' | 'reviewed'
+  /** 发行人报告原件、供核对的具体资料、已查阅的原件。 */
+  sourceKind: 'report' | 'reference' | 'reviewed'
   sourceUrl: string
   sourceTitle: string
 }

@@ -207,14 +207,14 @@
       "status": "时间 2026-10-08 16:04:38（市场当地时间；历史锚点与延迟价分别标注）"
     },
     {
-      "title": "CRM · SEC 发行人文件",
-      "url": "https://www.sec.gov/edgar/browse/?CIK=1108524",
-      "status": "产业目录 · 公司检索 · 数据治理、安全、模型运维与应用变现。Agent 增量付费是否可从剩余履约义务看出？AI 功能成本上升时，营业利润率是否承压？"
+      "title": "CRM · 10-K（财年截至 2026-01-31）· Item 1 业务介绍",
+      "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/crm-20260131.htm",
+      "status": "产业目录 · 一手报告 · 数据治理、安全、模型运维与应用变现。Agent 增量付费是否可从剩余履约义务看出？AI 功能成本上升时，营业利润率是否承压？"
     },
     {
-      "title": "CRM · SEC 发行人文件",
-      "url": "https://www.sec.gov/edgar/browse/?CIK=1108524",
-      "status": "产业目录 · 公司检索 · 办公、协同与企业软件。Agent 相关 ARR 是否单列？席位扩张与折扣加深能否分开看？Data Cloud 消耗是否真带来增量，而非存量迁移？"
+      "title": "CRM · 10-K（财年截至 2026-01-31）· Item 1 业务介绍",
+      "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/crm-20260131.htm",
+      "status": "产业目录 · 一手报告 · 办公、协同与企业软件。Agent 相关 ARR 是否单列？席位扩张与折扣加深能否分开看？Data Cloud 消耗是否真带来增量，而非存量迁移？"
     }
   ],
   "trends": [
