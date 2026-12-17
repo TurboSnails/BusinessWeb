@@ -39,6 +39,7 @@ describe('HomeMarket', () => {
     fireEvent.click(screen.getByRole('button', { name: 'SPY' }))
     expect(screen.getByRole('link', { name: /全球对照/ }).getAttribute('href')).toBe('/invest/dashboard?market=global')
     expect(screen.getByRole('link', { name: /综合策略/ }).getAttribute('href')).toBe('/invest/strategy')
+    expect(screen.getByRole('link', { name: /策略监测/ }).getAttribute('href')).toBe('/invest/strategy-health')
     expect(screen.getByRole('link', { name: /宏观攻守 · 美国/ }).getAttribute('href')).toBe('/invest/macro-posture?market=us')
     expect(screen.getByRole('link', { name: /美银临界压力信号（复刻）/ }).getAttribute('href')).toContain('view=stress')
     await waitFor(() => expect(screen.getAllByRole('listitem')).toHaveLength(6))

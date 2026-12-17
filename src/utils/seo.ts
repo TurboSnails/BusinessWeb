@@ -61,7 +61,7 @@ const EXACT: Record<string, RouteSeo> = {
   '/invest/returns': { title: '收益归因｜个人投资流水与盈亏分解', description: '按本机流水核对本金、证券价差、分红、汇兑损益和交易税费。', noindex: true },
   '/invest/portfolio-risk': { title: '组合底层风险｜持仓穿透与行业集中度', description: '查看个股和基金背后的跨市场公司敞口、行业分布与共同持仓，进行静态压力测试和历史压力回放。', noindex: true },
   '/invest/decision-quality': { title: '个人决策质量｜投资决策复盘', description: '核对投资依据、证伪条件和执行纪律，跟踪反复出现的错误。', noindex: true },
-  '/invest/dashboard': { title: '投资决策仪表盘｜六维市场观察', description: '对照美股、A 股和港股的六维市场读数，检查本周变化、组合风险与历史判断。', noindex: true },
+  '/invest/dashboard': { title: '投资决策仪表盘｜六维市场观察', description: '对照美股、A 股和港股的六维市场读数，检查本周变化、策略失效监测、组合风险与历史判断。', noindex: true },
   '/invest/etf': { title: 'ETF 投资指南', description: 'ETF 的选择、定投与网格交易思路。' },
   '/invest/tech-etf-compare': { title: '美股科技 ETF 对比｜XLK、VGT、SMH 等能长期跑赢 QQQ 吗', description: '16 只美股科技与成长 ETF 对比纳指 100（QQQ）：各期年化收益与超额、最大回撤（含 2000、2008、2020、2022 年）、波动、夏普、滚动 5 年跑赢比例、起点不同结论怎么变，官方持仓前十大与和 QQQ 的重合度；收盘后自动更新，不构成买卖建议。' },
   '/invest/bear-market-options': { title: '熊市期权策略对比｜正股定投、卖 Put、LEAPS 杠铃、PMCC 怎么选', description: 'QQQ 上四套熊市方案在 V 型快反、2022 式漫长熊市、死猫跳三种行情下的模型推演成绩单，三条铁律与按市场阶段、账户体量的对照表；附核对：名次主要由股票暴露决定。不构成投资建议。' },

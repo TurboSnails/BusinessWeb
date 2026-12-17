@@ -11,6 +11,7 @@ import { historyFor, removeReview, saveReview, type Saved } from '../features/in
 import { MacroPostureCard } from '../features/invest-desk/MacroPostureCard'
 import { useDeskPosture } from '../features/invest-desk/posture'
 import { GlobalStress } from '../features/invest-desk/GlobalStress'
+import { DeskHealth } from '../features/strategy-health/DeskHealth'
 import { AccountRisk } from '../features/invest-desk/AccountRisk'
 import { ScenarioLab } from '../features/invest-desk/ScenarioLab'
 import type { Market } from '../features/invest-desk/types'
@@ -31,7 +32,7 @@ function GlobalTable({ boards }: {boards: Board[]}) {
     </tr>)}</tbody></table></div>
   </section>
 }
-function Single({ current, market, posture, ...controls }: {current?: Board; market: Market; posture?: ReturnType<typeof useDeskPosture>} & RangeControls) {
+function Single({ current, market, posture, refresh, ...controls }: {refresh:number; current?: Board; market: Market; posture?: ReturnType<typeof useDeskPosture>} & RangeControls) {
   const [history, setHistory] = useState(() => historyFor(market))
   const [view, setView] = useState<Saved>()
   const [writing, setWriting] = useState(false)
@@ -64,12 +65,13 @@ function Single({ current, market, posture, ...controls }: {current?: Board; mar
         <option value="">最新数据</option>
         {history.records.map(r=><option value={r.stamp} key={r.stamp}>{r.day} · {new Date(r.stamp).toLocaleTimeString('zh-CN',{ hour12:false })}</option>)}
       </select></label>
+      {!view && board && <a href="#strategy-health">策略监测 ↓</a>}
       {view ? <button className="idk-action" onClick={()=>{setView(undefined);setConfirm(false)}}>返回最新</button>
         : <button className="idk-action" aria-expanded={writing} disabled={!canSave} onClick={()=>{setWriting(!writing);setMessage('')}}><BookmarkPlus size={16} aria-hidden="true"/> 保存本次复盘</button>}
     </div>
     {writing && <div className="idk-block">
       <label>本周判断与下次要验证的事（选填）<textarea maxLength={240} rows={3} value={note} onChange={e=>setNote(e.target.value)}/></label>
-      <p>在本机保存当前市场的六维数据、情绪与成交榜单、全球压力读数{posture?.data && '、宏观攻守档位'}和笔记。不会保存持仓或情景假设。</p>
+      <p>在本机保存当前市场的六维数据、情绪与成交榜单、全球压力读数{posture?.data && '、宏观攻守档位'}和笔记。不会保存策略监测、持仓或情景假设。</p>
       <div className="idk-group"><button className="idk-action" onClick={save} disabled={!canSave}>确认保存</button>
         <button onClick={()=>setWriting(false)}>取消</button></div>
     </div>}
@@ -85,7 +87,7 @@ function Single({ current, market, posture, ...controls }: {current?: Board; mar
       {view ? view.posture && <MacroPostureCard saved={view.posture}/> : posture && <MacroPostureCard live={posture}/>}
       <Readings board={board} archived={!!view} previous={!view ? history.records[0] : undefined}/>
     </React.Fragment>}
-    {!view && <><AccountRisk/><ScenarioLab/></>}
+    {!view && <><DeskHealth refresh={refresh}/><AccountRisk/><ScenarioLab/></>}
   </>
 }
 function RegionView({ region, ...controls }: { region: Region } & RangeControls) {
@@ -120,8 +122,8 @@ function RegionView({ region, ...controls }: { region: Region } & RangeControls)
     {busy && <p className="idk-loading" role="status">正在读取市场数据…</p>}
     {empty ? <p role="alert">暂时无法读取市场数据，请重试。已保存的复盘仍可回看。</p>
       : missing > 0 && <p role="status">有 {missing} 份数据暂不可用。其余指标按各自日期展示。</p>}
-    {region === 'global' ? result && !empty && <><GlobalStress signal={result[0]?.stress}/><MacroPostureCard live={posture}/><GlobalTable boards={result}/></> :
-      <Single {...controls} posture={showPosture ? posture : undefined} market={region} current={!empty ? result?.[0] : undefined}/>}
+    {region === 'global' ? <>{result && !empty && <><GlobalStress signal={result[0]?.stress}/><MacroPostureCard live={posture}/><GlobalTable boards={result}/></>}<DeskHealth refresh={refresh}/></> :
+      <Single {...controls} refresh={refresh} posture={showPosture ? posture : undefined} market={region} current={!empty ? result?.[0] : undefined}/>}
   </>
 }
 export default function InvestmentDashboard() {

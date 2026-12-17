@@ -1,0 +1,46 @@
+// @vitest-environment node
+import { readFile } from 'node:fs/promises'
+import { it, expect } from 'vitest'
+import { generateHealthSummary } from './strategyHealth.mjs'
+import { etfArchive } from './forwardEtfs.mjs'
+import * as builder from '../src/features/strategy-health/deskBuild'
+import { parseSnapshot } from '../src/features/strategy-health/deskSnapshot'
+import { buildHealth } from '../src/features/strategy-health/health'
+import { MONITOR_RECORDS, SOURCES } from '../src/features/strategy-lab/monitor/records'
+
+it('发布的轻量摘要与监测页逐项核对，包含压力信号 V3',async()=>{
+  const now=new Date()
+  const json=await generateHealthSummary(builder,now)
+  const snapshot=parseSnapshot(JSON.parse(json),now.getTime())
+  expect(snapshot).toBeTruthy()
+  expect(Buffer.byteLength(json)).toBeLessThan(4096)
+  const read=path=>readFile('public/'+path,'utf8')
+  const keys=new Set(MONITOR_RECORDS.flatMap(r=>r.sources))
+  const entries=await Promise.all([...keys].map(async key=>{
+    const {kind,path}=SOURCES[key]
+    const text=await read(path)
+    return [key,kind==='jsonl'?{text}:{data:JSON.parse(text)}]
+  }))
+  const rows=buildHealth({...Object.fromEntries(entries),stress:JSON.parse(await read('data/stress-signal.json')),etfArchive:JSON.parse(etfArchive())},now)
+  const current=rows.filter(r=>r.metrics && !r.path?.reference && !r.problem)
+  expect(snapshot.total).toBe(MONITOR_RECORDS.length+1)
+  expect(snapshot.fresh).toBe(current.length)
+  expect(snapshot.failed).toBe(rows.filter(r=>r.failed).length)
+  expect(snapshot.counts).toEqual({
+    paired:rows.filter(r=>r.metrics && !r.path?.reference).length,
+    reference:rows.filter(r=>r.metrics && r.path?.reference).length,
+    waiting:rows.filter(r=>!r.problem && r.path?.mode==='waiting').length,
+    restricted:rows.filter(r=>!r.problem && r.path?.mode==='restricted').length,
+    review:rows.filter(r=>r.review).length, data:rows.filter(r=>r.problem).length,
+    behind:current.length?current.filter(r=>r.trailing).length:null,
+    recovery:current.length?current.filter(r=>r.metrics.drawdown.days>0).length:null,
+  })
+  for(const entry of snapshot.focus) expect(rows.some(r=>r.record.id===entry.id && r.record.name===entry.name)).toBe(true)
+})
+
+it('来源读取失败只标数据待核',async()=>{
+  const s=await builder.buildDeskHealth(async()=>{throw Error('offline')},null,new Date())
+  expect(s.counts.data).toBeGreaterThan(0)
+  expect(s.counts.recovery).toBeNull()
+  expect(s.failed).toBe(0)
+})

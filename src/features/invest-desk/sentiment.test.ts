@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { sentiment } from './sentiment'
-import type { Datasets, Market, Metric } from './types'
+import type { Datasets, Market, Metric, Point } from './types'
 
 const root = resolve(process.cwd(), 'public/data')
 const load = (name: string): unknown => JSON.parse(readFileSync(resolve(root, `${name}.json`), 'utf8'))
@@ -39,6 +39,15 @@ function assertMetric(m: Metric, dayCap: string) {
 
 describe('sentiment 真实库四市场', () => {
   const data = real()
+  // 每日发布会刷新行情，也可能修订同一天的记录。按本批次原始序列核对日期与数值。
+  const day = Object.values(data).map(file => (file as { asOf: string }).asOf).sort().at(-1)!
+  const series = (file: string, key: string) =>
+    (data[file] as { series: Record<string, { history: Point[]; latest?: { date: string; value: number } }> }).series[key]!
+  function latestDiff(file: string, left: string, right: string): Point {
+    const other = new Map(series(file, right).history)
+    const [date, value] = [...series(file, left).history].reverse().find(([d]) => other.has(d))!
+    return [date, value - other.get(date)!]
+  }
 
   it.each<[Market, number, string[]]>([
     ['us', 3, ['CNN 恐惧与贪婪指数', 'VIX（Cboe）', 'AAII 散户多空差']],
@@ -61,30 +70,30 @@ describe('sentiment 真实库四市场', () => {
     expect(us.map(m => [m.label, m.points.at(-1)])).toEqual(qqq.map(m => [m.label, m.points.at(-1)]))
     expect(us.every(m => /美国全市场/.test(m.note))).toBe(true)
     const fg = us.find(m => m.label.startsWith('CNN'))!
-    expect(fg.points.at(-1)).toEqual(['2026-12-17', 25])
+    expect(fg.points.at(-1)).toEqual(series('us-market-data', 'fearGreed').history.at(-1))
     expect(fg.unit).toBe('分')
     const vix = us.find(m => m.label.startsWith('VIX'))!
-    expect(vix.points.at(-1)![0]).toBe('2026-12-16')
-    expect(vix.points.at(-1)![1]).toBeCloseTo(23.77)
+    expect(vix.points.at(-1)).toEqual(series('us-market-data', 'vixDaily').history.at(-1))
     const spread = us.find(m => m.label.includes('多空差'))!
     expect(spread.unit).toBe('百分点')
-    expect(spread.points.at(-1)).toEqual(['2026-12-16', 39.2 - 40.2])
+    expect(spread.points.at(-1)).toEqual(latestDiff('us-market-data', 'retailBull', 'retailBear'))
   })
 
   it('cn 涨跌停差为同日相减且不把缺失当 0', () => {
     const rows = sentiment('cn', data, day)
     const diff = rows.find(m => m.label === '涨跌停家数差')!
-    expect(diff.points.at(-1)).toEqual(['2026-12-17', 48 - 8])
+    expect(diff.points.at(-1)).toEqual(latestDiff('cn-market-data', 'cnLimitUp', 'cnLimitDown'))
     const seal = rows.find(m => m.label === '封板率')!
-    expect(seal.points.at(-1)).toEqual(['2026-12-17', 64])
+    expect(seal.points.at(-1)).toEqual(series('cn-market-data', 'cnSealRate').history.at(-1))
     const pcr = rows.find(m => m.label === '股指期权成交量 PCR')!
-    expect(pcr.points.at(-1)![1]).toBeCloseTo(0.72)
+    expect(pcr.points.at(-1)).toEqual(series('cn-market-data', 'cnOptionPcr').history.at(-1))
   })
 
   it('hk 回撤末值与源一致，波动为正', () => {
     const rows = sentiment('hk', data, day)
     const dd = rows.find(m => m.label.includes('回撤'))!
-    expect(dd.points.at(-1)).toEqual(['2026-12-14', 33.77])
+    const latest = series('macro-hk', 'hsiDd').latest!
+    expect(dd.points.at(-1)).toEqual([latest.date, latest.value])
     const vol = rows.find(m => m.label.includes('波动'))!
     expect(vol.points.at(-1)![1]).toBeGreaterThan(0)
   })

@@ -22,7 +22,8 @@
 .hm-card small, .hm-grid small { color: var(--text-secondary); }
 .hm-card strong[data-tier^=offense], .hm-card strong[data-tier=lean-offense] { color: var(--accent-ink); }
 .hm-card strong[data-tier^=defense], .hm-card strong[data-tier=lean-defense], .hm-card[data-active=true] strong { color: var(--warm-ink); }
-.hm .hm-strategy { align-self: center; font-weight: 600; text-decoration: none; padding: 6px 4px; white-space: nowrap; }
+.hm .hm-strategy { align-self: center; display: grid; gap: 8px; }
+.hm .hm-strategy a { font-weight: 600; text-decoration: none; padding: 6px 4px; white-space: nowrap; }
 .hm-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .hm .hm-grid button { text-align: left; width: 100%; display: grid; gap: 1px; height: 100%; padding: 8px 10px; border: 1px solid var(--hm-line); border-radius: 10px; text-decoration: none; color: var(--text-primary); }
 .hm .hm-grid button:hover { border-color: var(--accent); background: var(--accent-soft); }
@@ -33,7 +34,7 @@
 @media (max-width: 640px) {
   .hm { padding: 12px; }
   .hm-side { grid-template-columns: 1fr 1fr; }
-  .hm-strategy { grid-column: 1 / -1; }
+  .hm-strategy { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; }
   .hm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 360px) { .hm-side, .hm-grid { grid-template-columns: minmax(0, 1fr); } }

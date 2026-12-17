@@ -6,6 +6,7 @@ import { loadDataJson } from '../utils/dataJson'
 import { loadSource } from '../features/strategy-lab/StrategyMonitor'
 import { MONITOR_RECORDS } from '../features/strategy-lab/monitor/records'
 import { buildHealth, type Health } from '../features/strategy-health/health'
+import { groups } from '../features/strategy-health/deskSummary'
 import { HealthRecord } from '../features/strategy-health/HealthRecord'
 import '../features/strategy-health/strategyHealth.css'
 
@@ -29,18 +30,6 @@ function useReadings() {
   },[attempt])
   return {rows,retry:()=>{setRows(undefined);refresh(n=>n+1)}}
 }
-
-const groups = [
-  ['all','全部记录',()=>true],
-  ['paired','可比净值',(r:Health)=>!!r.metrics && !r.path?.reference],
-  ['reference','参考对照',(r:Health)=>!!r.metrics && !!r.path?.reference],
-  ['waiting','等待结算',(r:Health)=>!r.problem && r.path?.mode==='waiting'],
-  ['restricted','暂不展示',(r:Health)=>!r.problem && r.path?.mode==='restricted'],
-  ['behind','累计落后',(r:Health)=>r.trailing],
-  ['recovery','回撤未恢复',(r:Health)=>!r.problem && !r.path?.reference && !!r.metrics?.drawdown.days],
-  ['review','需复核',(r:Health)=>r.review],
-  ['data','数据待核',(r:Health)=>r.problem],
-] as const
 
 function Board({rows}:{rows:Health[]}) {
   const [params,setParams]=useSearchParams()

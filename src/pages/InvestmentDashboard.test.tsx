@@ -168,3 +168,46 @@ it('宏观攻守缺源时保留六维卡片，独立重试不改变市场',async
   expect(load).toHaveBeenCalledWith('macro-posture-daily.json',expect.objectContaining({fresh:true}))
   expect(screen.getByRole('link',{name:'SPY'}).getAttribute('aria-current')).toBe('page')
 })
+
+const summaryName='strategy-health-summary.json'
+function summary(age=0) {
+  return {version:1,generatedAt:new Date(Date.now()-age).toISOString(),total:2,fresh:1,failed:0,
+    counts:{review:0,behind:0,recovery:1,data:0,paired:1,reference:1,waiting:0,restricted:0},
+    focus:[{id:'lv-timing-l110',name:'低波前推',reason:'recovery',value:-0.021,date:'2026-10-13',days:5}]}
+}
+it('跨市场摘要与全球视图共用筛选，历史回看不混入实时监测',async()=>{
+  load.mockImplementation(async name=>name===summaryName?summary():source(name))
+  show()
+  await screen.findByText('低波前推')
+  await screen.findByText('标普 500')
+  expect(screen.getByRole('link',{name:/低波前推/}).getAttribute('href')).toBe('/invest/strategy-health?strategy=lv-timing-l110#health-lv-timing-l110')
+  expect(load.mock.calls.filter(([name])=>name===summaryName)).toHaveLength(1)
+  expect(load.mock.calls.some(([name])=>name.includes('forward'))).toBe(false)
+  click('保存本次复盘');click('确认保存')
+  const item=historyFor('us').records[0]
+  expect(JSON.stringify(item)).not.toContain('低波前推')
+  fireEvent.change(screen.getByRole('combobox'),{target:{value:String(item.stamp)}})
+  expect(screen.queryByRole('region',{name:'策略失效监测'})).toBeNull()
+  click('返回最新')
+  await screen.findByText('低波前推')
+  load.mockImplementation(async name=>{if(name===summaryName)return summary();throw Error('offline')})
+  fireEvent.click(screen.getByRole('link',{name:'全球'}))
+  await screen.findByRole('alert')
+  expect((await screen.findByRole('link',{name:/回撤未恢复/})).getAttribute('href')).toBe('/invest/strategy-health?view=recovery')
+})
+it('异常摘要不阻塞市场，重试绕过缓存并标明陈旧读数',async()=>{
+  show()
+  await screen.findByText('标普 500')
+  expect(await screen.findByText(/暂时无法读取策略监测数据/)).toBeTruthy()
+  load.mockImplementation(async name=>name===summaryName?summary(86400001):source(name))
+  click('重试策略监测')
+  await screen.findByText(/快照已过期/)
+  expect(load).toHaveBeenCalledWith(summaryName,expect.objectContaining({fresh:true}))
+  load.mockImplementation(async name=>name===summaryName?summary():source(name))
+  click('重试策略监测')
+  await screen.findByText(/全部市场 · 2026-10-16 UTC/)
+  expect(screen.queryByText(/快照已过期/)).toBeNull()
+  vi.setSystemTime(Date.now()+86400001)
+  fireEvent.focus(window)
+  expect(await screen.findByText(/快照已过期/)).toBeTruthy()
+})

@@ -91,7 +91,10 @@ export function HomeMarket() {
             <button type="button" aria-label="重试压力信号" onClick={() => setAttempt(n => n + 1)}>重试</button></p>
         : <p role="status"><small>正在读取…</small></p>}
       </div>
-      <Link className="hm-strategy" to="/invest/strategy">综合策略 →</Link>
+      <div className="hm-strategy">
+        <Link to="/invest/strategy">综合策略 →</Link>
+        <Link to="/invest/strategy-health">策略监测 →</Link>
+      </div>
     </div>
 
     <div className="hm-dims" aria-busy={!slot}>
