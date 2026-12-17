@@ -3,12 +3,15 @@ import type { CompanyValuation } from '../../features/company-valuation/model'
 import { parseScenarioPriceText as sp } from '../../data/scenarioPrice'
 import {
   formatPremiumVsBase,
+  isPausedScenarioChange,
   parseScenarioPrice,
   pickScenarioTriple,
   premiumToBase,
   priceLabelAlign,
   resolveHeaderScenarioBundle,
+  resolvePageScenarios,
   scenarioExtent,
+  scenariosForCalc,
 } from './scenarioPrices'
 
 describe('parseScenarioPrice', () => {
@@ -191,5 +194,95 @@ describe('resolveHeaderScenarioBundle', () => {
     expect(b.baseValue).toBeUndefined()
     expect(b.triple.base?.parsed).toMatchObject({ kind: 'point', value: 464.95 })
     expect(b.unreliableReasons?.some(r => r.code === 'gap')).toBe(true)
+  })
+
+  it('paused research scenarios: header does not use archive numbers for premium', () => {
+    const paused = [
+      { name: '悲观', price: sp('$1018'), change: '原模型未认证／已暂停，待重估' },
+      { name: '基准', price: sp('$2311'), change: '原模型未认证／已暂停，待重估' },
+      { name: '乐观', price: sp('$3277'), change: '原模型未认证／已暂停，待重估' },
+    ]
+    const b = resolveHeaderScenarioBundle({ price: 92.01, scenarios: paused, researchAsOf: '2026-09-18' })
+    expect(b.source).toBe('none')
+    expect(b.baseValue).toBeUndefined()
+    expect(b.triple).toEqual({})
+  })
+
+  it('paused research does not replace usable valuation triple', () => {
+    const paused = [
+      { name: '悲观', price: sp('$15'), change: '原模型未认证／已暂停，待重估' },
+      { name: '基准', price: sp('$57'), change: '原模型未认证／已暂停，待重估' },
+      { name: '乐观', price: sp('$70'), change: '原模型未认证／已暂停，待重估' },
+    ]
+    const b = resolveHeaderScenarioBundle({
+      valuation,
+      price: 342.56,
+      currency: 'USD',
+      scenarios: paused,
+      marketRefresh: {
+        price: 342.56,
+        priceDate: '2026-11-20',
+        currency: 'USD',
+        checkedAt: '2026-11-21',
+        source: 't',
+        originalAsOf: '2026-09-18',
+        tradability: 'no-known-restriction',
+      },
+    })
+    expect(b.source).toBe('valuation')
+    expect(b.baseValue).toBe(348.9)
+    expect(b.triple.base?.parsed).toMatchObject({ kind: 'point', value: 348.9 })
+  })
+})
+
+describe('paused programmatic scenarios (calc vs archive)', () => {
+  const pausedChange = '原模型未认证／已暂停，待重估'
+  const sndk = [
+    { name: '悲观', price: sp('$1018'), change: pausedChange },
+    { name: '基准', price: sp('$2311'), change: pausedChange },
+    { name: '乐观', price: sp('$3277'), change: pausedChange },
+  ]
+  const live = [
+    { name: '悲观', price: sp('$180'), change: '+5.0%（旧情景／新报价）' },
+    { name: '基准', price: sp('$215'), change: '+10.0%（旧情景／新报价）' },
+    { name: '乐观', price: sp('$260'), change: '+20.0%（旧情景／新报价）' },
+  ]
+
+  it('detects pause marker without blanket-matching ordinary pct change', () => {
+    expect(isPausedScenarioChange(pausedChange)).toBe(true)
+    expect(isPausedScenarioChange('+2411.7%（旧情景／新报价）')).toBe(false)
+    expect(isPausedScenarioChange(undefined)).toBe(false)
+    expect(isPausedScenarioChange('待重估事项已核实，按新假设计算')).toBe(false)
+  })
+
+  it('scenariosForCalc blanks paused ok prices; live scenarios stay numeric', () => {
+    const calc = scenariosForCalc(sndk)!
+    expect(calc.map(s => s.price.status)).toEqual(['missing', 'missing', 'missing'])
+    expect(calc[1].price.note).toContain('已暂停')
+    expect(sndk[1].price.status).toBe('ok') // 原件不动，三情景表仍可展示存档
+    expect(scenariosForCalc(live)?.[1].price).toMatchObject({ status: 'ok', value: 215 })
+  })
+
+  it('有效专题笔记与暂停存档恰好同价时仍采用笔记', () => {
+    const result = resolvePageScenarios({
+      research: sndk,
+      note: {
+        market: 'us', code: 'SNDK', rating: '观察', scenarios: [1018, 2311, 3277], currency: 'USD',
+        bar: null, barText: null, barValue: null, method: null, reason: null, scope: null,
+        note: '', noteTitle: null, noteDate: '2026-12-17', sources: [],
+      },
+    })
+    expect(result.source).toBe('note')
+    expect(result.researchMatches).toBe(false)
+    expect(pickScenarioTriple(result.scenarios).base?.parsed).toMatchObject({ kind: 'point', value: 2311 })
+  })
+
+  it('resolvePageScenarios feeds signals/K-line without paused numbers', () => {
+    const page = resolvePageScenarios({ research: sndk, researchAsOf: '2026-09-18' })
+    expect(page.source).toBe('research')
+    expect(page.scenarios?.every(s => s.price.status === 'missing')).toBe(true)
+    const triple = pickScenarioTriple(page.scenarios, null, 'USD')
+    expect(triple.base?.parsed.kind).toBe('none')
+    expect(resolveHeaderScenarioBundle({ price: 92.01, scenarios: sndk }).baseValue).toBeUndefined()
   })
 })

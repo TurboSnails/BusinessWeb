@@ -23,6 +23,13 @@ describe('金融、房地产、工业复核的证据边界', () => {
     for (const row of audit.companies) {
       const company = list.find(c => c.code === row.code)!
       expect(company.sector).toBe(row.sector)
+      if (['300059', '600515', '601128'].includes(row.code)) {
+        expect(company.researchReport).toBe(`research/cn-valuation-2026-12-17/index.html#cn-${row.code}`)
+        expect(company.rating).toBe(cnFinancePropertyIndustrialResearch[row.code].rating)
+        expect(company.scenarios?.map(s => s.price.status)).toEqual(['ok', 'ok', 'ok'])
+        expect(company.discipline?.zone).toContain('2027 年底')
+        continue
+      }
       expect(company.headline).toContain(cnFinancePropertyIndustrialResearch[row.code].headline)
       expect(company.asOf).toContain('原研究')
       expect(company.researchReport).toBe(`research/cn-finance-property-industrial-2026-10-07/${row.code}.md`)

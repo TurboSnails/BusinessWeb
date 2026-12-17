@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { INDUSTRY_GROUPS, TOTAL_ETF_COUNT, internalNoteSlug } from './industryEtf'
 import { findNote, NOTES } from './notes'
@@ -35,6 +36,18 @@ describe('行业 ETF 数据', () => {
     for (const item of INDUSTRY_GROUPS.flatMap(group => group.items)) {
       const own = NOTES.find(note => note.slug.startsWith(`${item.code}-`))
       expect(own, item.code).toBeDefined()
+    }
+  })
+
+  it('分布权重注明口径和原始时点，每个百分比可回查本基金笔记', () => {
+    for (const item of INDUSTRY_GROUPS.flatMap(g => g.items)) {
+      expect(item.weightBasis, item.code).toBeTruthy()
+      expect(item.weightAsOf, item.code).toMatch(/^20\d{2}-(0[1-9]|1[0-2])(-\d{2})?$/)
+      const note = NOTES.find(n => n.slug.startsWith(item.code + '-'))!
+      const body = readFileSync(new URL('../../public/notes/' + note.slug + '.md', import.meta.url), 'utf8')
+      const weights = item.subTheme.match(/\d+(?:\.\d+)?%/g) ?? []
+      expect(weights.length, item.code).toBeGreaterThan(0)
+      for (const weight of weights) expect(body, item.code).toContain(weight)
     }
   })
 

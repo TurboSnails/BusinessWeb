@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { parseScenarioPriceText as sp } from '../../data/scenarioPrice'
+import { reconcileValuations } from './reconcile'
 import { companyValuationSources, draftMatches } from './sources'
 
 describe('companyValuationSources', () => {
@@ -35,6 +36,9 @@ describe('companyValuationSources', () => {
     })
     expect(sources).toHaveLength(1)
     expect(sources[0].unreliable).toContain('现价与基准相差过大')
+    const result = reconcileValuations(sources, { price: 150, currency: 'USD', today: '2026-11-30' })
+    expect(result.summary).toContain('研究估值待核（现价与基准相差过大）')
+    expect(result.summary).not.toContain('研究估值研究估值')
     expect(draftMatches({ company: '英伟达', currency: 'USD', inputs: { scenarios: [] as never } }, { name: '英伟达', code: 'NVDA' })).toBe(true)
   })
 })

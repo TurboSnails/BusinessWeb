@@ -49,6 +49,7 @@ export type EtfRow = {
   profileText?: string
   profileNote?: string
   holdings: string[]
+  weights?: Pick<EtfItem, 'weightAsOf' | 'weightBasis'>
   noteSlug: string | null
   links: EtfLink[]
   gridHref: string | null
@@ -163,6 +164,7 @@ export function buildRows(): EtfRow[] {
   const industry: EtfRow[] = INDUSTRY_GROUPS.flatMap(group => group.items.map(item => ({
     code: item.code, name: item.name, category: 'industry' as const, sectionId: group.id, sectionName: group.name,
     holdings: splitSubTheme(item.subTheme),
+    weights: { weightAsOf: item.weightAsOf, weightBasis: item.weightBasis },
     // 有研究笔记就点代码/名称直接跳转；优先该 ETF 自己的分析笔记，其次是清单里登记的站内参考。
     noteSlug: latestEtfNote(item.code)?.slug ?? internalNoteSlug(item.referenceUrl),
     links: industryLinks(item),

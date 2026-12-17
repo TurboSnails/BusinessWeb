@@ -31,6 +31,20 @@ describe('IndustryEtf', () => {
     expect(screen.getByRole('heading', { level: 3, name: /TMT科技/ })).toBeTruthy()
   })
 
+  it('明确区分指数分组、基金净值和资产配置，月报保留月份精度', () => {
+    renderPage()
+    const rows = mainRows()
+    const cell = (code: string) => rows.find(row => row.querySelector('.etf-code')?.textContent === code)!
+      .querySelector('.etf-c-profile')!
+    expect(cell('588200').textContent).toContain('指数前十分组 · 2026-09-30')
+    expect(cell('159792').textContent).toContain('基金前十分组 · 2026-06-30')
+    expect(cell('159206').querySelector('time')?.dateTime).toBe('2026-09')
+    expect(cell('513130').textContent).toContain('基金资产配置 · 2026-09-30')
+    expect(cell('513130').textContent).toContain('基金投资97.98%')
+    expect(cell('513130').textContent).not.toContain('40.1%')
+    expect(cell('159611').textContent).toContain('水电19.44%')
+  })
+
   it('宽基显示规模/成交可展开对照，不显示原选择理由列，笔记综合判断仍在', async () => {
     vi.stubGlobal('fetch', vi.fn(async (url: string) => ({
       ok: true,

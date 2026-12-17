@@ -14,6 +14,7 @@ import { sameDatasetContent } from './lib/dataset-envelope.mjs'
 import { envelopeFor, serializeDataset } from './lib/dataset-specs.mjs'
 import { loadStudies } from '../src/data/coverage202612/model.ts'
 import { studyValuation } from '../src/data/coverage202612/valuation.ts'
+import { reviewValuation } from '../src/data/cnValuation202612/model.ts'
 
 const args = process.argv.slice(2)
 const asOf = args.includes('--as-of') ? args[args.indexOf('--as-of') + 1] : ''
@@ -43,12 +44,16 @@ try {
     const summary = run('python3', ['-B', `scripts/${script}`, '--universe', join(universe, `${market}.json`), '--as-of', asOf, '--output', join(out, `${market}.json`), ...extra])
     console.log(`${market}: ${summary.trim().split('\n').at(-1)}`)
     const studies = await loadStudies(market)
-    if (!studies.size) continue
+    if (!studies.size && market !== 'cn') continue
     const rows = JSON.parse(readFileSync(join(universe, market + '.json'), 'utf8'))
     const byCode = new Map(rows.map(c => [c.code, c]))
     const file = join(out, market + '.json')
     const doc = JSON.parse(readFileSync(file, 'utf8'))
     doc.records = doc.records.map(record => {
+      if (market === 'cn') {
+        const updated = reviewValuation(byCode.get(record.code), asOf)
+        if (updated) return updated
+      }
       const study = studies.get(record.key)
       return study ? studyValuation(byCode.get(record.code), study, asOf) ?? record : record
     })

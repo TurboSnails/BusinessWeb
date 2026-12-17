@@ -126,7 +126,7 @@ describe('industryLinks：本产品笔记优先，去重后附行业笔记，外
 
   it('外链不被吞：无本产品笔记时仍保留 http 参考', () => {
     const links = industryLinks({
-      code: '999999', name: '测试', market: 'sz', subTheme: 'x', remark: '',
+      code: '999999', name: '测试', market: 'sz', subTheme: 'x', remark: '', weightBasis: '基金资产配置', weightAsOf: '2026-06-30',
       referenceUrl: 'https://example.com/report', referenceTitle: '外部研报',
     })
     expect(links).toEqual([{ label: '外部研报 ↗', href: 'https://example.com/report', title: '外部研报' }])

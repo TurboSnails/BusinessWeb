@@ -501,6 +501,8 @@ th[aria-sort='descending'] .etf-sort__icon { color: var(--accent-ink); }
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
 }
+.etf-weight-source { margin-bottom: 3px; color: var(--text-secondary); font-size: 0.76rem; line-height: 1.5; }
+.etf-weight-source time { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .etf-holdings { display: flex; flex-direction: column; gap: 1px; margin: 0; padding: 0; list-style: none; font-size: 0.78rem; line-height: 1.55; }
 .etf-holdings li { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
 .etf-holdings__label { flex: 1 1 auto; min-width: 0; overflow: hidden; color: var(--text-secondary); text-overflow: ellipsis; white-space: nowrap; }

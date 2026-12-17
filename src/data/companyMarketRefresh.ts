@@ -1,6 +1,6 @@
 import type { Company } from './companies'
 // 带扩展名：本文件也被 scripts/collect-market-refresh.mjs 在 Node 里直接加载
-import { scenarioPoint, type ScenarioPrice } from './scenarioPrice.ts'
+import { PAUSED_SCENARIO_CHANGE, scenarioPoint, type ScenarioPrice } from './scenarioPrice.ts'
 
 export interface MarketRefreshQuote {
   price: number
@@ -153,7 +153,7 @@ export function applyCompanyMarketRefresh(company: Company, quote?: MarketRefres
     return { ...s,
       // 估值初稿不是原研究：去掉旧版适配器写进静态数据的前缀；旧研究页仍保留或补上该前缀
       assumption: draft ? s.assumption.replace(/^原研究假设（未重估）：/, '') : s.assumption.startsWith('原研究假设（未重估）') ? s.assumption : `原研究假设（未重估）：${s.assumption}`,
-      change: company.auto || withdrawn ? '原模型未认证／已暂停，待重估' : target != null && target > 0
+      change: company.auto || withdrawn ? PAUSED_SCENARIO_CHANGE : target != null && target > 0
         ? `${target >= quote.price ? '+' : ''}${(100 * (target / quote.price - 1)).toFixed(1)}%（${draft ? '估值初稿／新报价' : '旧情景／新报价'}）` : '不适用／待核',
     }
   })

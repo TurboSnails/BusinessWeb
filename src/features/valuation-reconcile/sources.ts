@@ -50,7 +50,7 @@ export function companyValuationSources(input: CompanySourceInputs): ValuationSo
   if (v?.value && v.status !== 'insufficient' && isPos(v.value.base)) {
     out.push({
       kind: 'research-valuation', base: v.value.base, low: v.value.low, high: v.value.high, currency: v.currency, asOf: day(v.asOf),
-      unreliable: input.valuationUnreliable ? `研究估值待核（${input.valuationUnreliable}），不计权` : null,
+      unreliable: input.valuationUnreliable ? `待核（${input.valuationUnreliable}），不计权` : null,
       detail: [v.value.primaryMethod && `方法 ${v.value.primaryMethod}`, v.value.kind === 'future' && '未来情景价'].filter(Boolean).join('，') || undefined,
     })
   }

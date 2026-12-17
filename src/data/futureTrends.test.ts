@@ -44,7 +44,11 @@ describe('十赛道研究池', () => {
 
   it('同一发行人跨环节引用可定位的原件，并保留独立的资料名称', () => {
     const reports = companies.filter(c => c.sourceKind === 'report')
-    expect(reports.length).toBeGreaterThanOrEqual(476)
+    expect(reports.length).toBeGreaterThanOrEqual(590)
+    expect(companies.filter(c => c.sourceKind === 'reference' && c.sourceUrl.includes('www.cninfo.com.cn/new/disclosure/detail'))).toHaveLength(0)
+    const jiangfeng = reports.find(c => c.code === '300666')
+    expect(jiangfeng?.sourceUrl).toContain('/2026-09-30/1225591210.PDF#page=')
+    expect(jiangfeng?.sourceTitle).toContain('更正')
     const amd = reports.find(c => c.code === 'AMD')
     expect(amd?.sourceUrl).toContain('/Archives/edgar/data/2488/')
     const hgtech = reports.filter(c => c.code === '000988')

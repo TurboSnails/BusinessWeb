@@ -119,7 +119,7 @@ export const INDEXES = [
   { key: 'csi300', tencent: 'sh000300', symbol: '000300.SS', name: '沪深 300', group: 'A 股', note: '沪深两市最大的 300 家，A 股大盘基准；Forward PE 由成分股汇总，走势线是中证指数官网公布的滚动 PE（2011 年起）' },
   { key: 'csi500', tencent: 'sh000905', symbol: '000905.SS', name: '中证 500', group: 'A 股', note: '剔除沪深 300 后市值居前的 500 家，中盘代表；Forward PE 由成分股汇总，走势线是中证指数官网公布的滚动 PE（2011 年起）' },
   { key: 'chinext', tencent: 'sz399006', symbol: '399006.SZ', name: '创业板指', group: 'A 股', note: '创业板中市值最大、流动性最好的 100 家（新能源、医药、电子居多）；Forward PE 由成分股汇总，暂无长历史，随每月更新逐点积累' },
-  { key: 'csiMedicine', tencent: 'sh000991', symbol: '000991.SS', name: '全指医药卫生', group: 'A 股行业', note: '中证全指医药卫生指数（000991）；只比较真实指数价格，暂无同口径PE历史。' },
+  { key: 'csiMedicine', tencent: 'sh000991', symbol: '000991.SS', name: '全指医药', group: 'A 股行业', note: '中证全指医药卫生指数（000991）；只比较真实指数价格，暂无同口径PE历史。' },
   { key: 'csiBank', tencent: 'sz399986', symbol: '399986.SZ', name: '中证银行', group: 'A 股行业', note: '中证银行指数（399986）；非银行ETF净值。暂无同口径PE历史。' },
   { key: 'csiBroker', tencent: 'sz399975', symbol: '399975.SZ', name: '证券公司', group: 'A 股行业', note: '中证全指证券公司指数（399975）；只比较真实指数价格，暂无同口径PE历史。' },
   { key: 'csiConsumption', tencent: 'sh000932', symbol: '000932.SS', name: '中证主要消费', group: 'A 股行业', note: '中证主要消费指数（000932）；与全指可选消费、全指主要消费不同，不能互相代替。暂无同口径PE历史。' },

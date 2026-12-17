@@ -1020,30 +1020,30 @@
               "code": "688095",
               "role": "PDF 编辑与文档处理软件，向海外订阅与 AI 摘要延伸。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=688095&announcementId=1225522225&orgId=gfbj0832422&announcementTime=2026-08-28",
-              "sourceTitle": "福昕软件 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225522225.PDF#page=13",
+              "sourceTitle": "福昕软件 · 2026 年半年报 · 第 13 页（PDF）",
               "evidence": "海外订阅占比与续费率是否支撑高毛利？AI 功能是捆绑涨价，还是独立增值包可在披露中核验？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "泛微网络",
               "code": "603039",
               "role": "协同办公与流程引擎，为大企业提供 OA 并接入大模型。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=603039&announcementId=1225485065&orgId=9900029865&announcementTime=2026-08-21",
-              "sourceTitle": "泛微网络 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-21/1225485065.PDF#page=14",
+              "sourceTitle": "泛微网络 · 2026 年半年报 · 第 14 页（协同管理）",
               "evidence": "合同负债与回款季节性是否掩盖增速？大模型接入是标准化产品线收入，还是定制集成项目？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "万兴科技",
               "code": "300624",
               "role": "视频剪辑与文档类创意工具，面向消费者与中小团队的 AI 功能。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=300624&announcementId=1225490024&orgId=9900035179&announcementTime=2026-08-24",
-              "sourceTitle": "万兴科技 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-24/1225490024.PDF#page=10",
+              "sourceTitle": "万兴科技 · 2026 年半年报 · 第 10 页（视频）",
               "evidence": "视频生成工具的试用用户中有多少购买订阅或加购点数？新增付费能否覆盖每次生成的算力成本？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "金蝶国际",
@@ -1169,20 +1169,20 @@
               "code": "301236",
               "role": "IT 咨询与数字化实施，承接政企 AI 应用开发外包。",
               "exposure": "多元业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=301236&announcementId=1225506928&orgId=9900046983&announcementTime=2026-08-26",
-              "sourceTitle": "软通动力 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225506928.PDF#page=11",
+              "sourceTitle": "软通动力 · 2026 年半年报 · 第 11 页（数字化）",
               "evidence": "人天收入与自有产品许可如何拆分？大客户集中时应收账款是否拉长？AI 订单是否可复核至合同负债？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "三六零",
               "code": "601360",
               "role": "安全与搜索流量业务，自研大模型并尝试 AI 应用变现。",
               "exposure": "多元业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=601360&announcementId=1225483359&orgId=9900021962&announcementTime=2026-08-20",
-              "sourceTitle": "三六零 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-20/1225483359.PDF#page=12",
+              "sourceTitle": "三六零 · 2026 年半年报 · 第 12 页（大模型）",
               "evidence": "大模型示范项目交付后，有多少客户转为按年付费？查合同期限和续约金额，并与搜索广告收入分开。",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             }
           ],
           "verify": "核对付费开发者数、用量收入增速、云厂商竞争与大模型调用成本对毛利的影响。"
@@ -1288,30 +1288,30 @@
               "code": "300418",
               "role": "海外信息分发与娱乐应用，布局 AI 音乐、短剧等内容。",
               "exposure": "多元业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=300418&announcementId=1225483546&orgId=9900023869&announcementTime=2026-08-20",
-              "sourceTitle": "昆仑万维 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-20/1225483546.PDF#page=14",
+              "sourceTitle": "昆仑万维 · 2026 年半年报 · 第 14 页（大模型）",
               "evidence": "海外应用的用户增长带来了多少广告展示和应用内购买？核对内容工具收费是否在分产品收入中单列。",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "蓝色光标",
               "code": "300058",
               "role": "品牌营销与公关服务，用生成式工具提升内容生产效率。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=300058&announcementId=1225523931&orgId=9900010147&announcementTime=2026-08-29",
-              "sourceTitle": "蓝色光标 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225523931.PDF#page=9",
+              "sourceTitle": "蓝色光标 · 2026 年半年报 · 第 9 页（营销）",
               "evidence": "服务收入是项目制还是年框？AI 提效是否转化为毛利，还是被人力成本与获客费用抵消？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "视觉中国",
               "code": "000681",
               "role": "视觉内容版权交易与素材库，向训练数据与授权延伸。",
               "exposure": "多元业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=000681&announcementId=1225498474&orgId=gssz0000681&announcementTime=2026-08-25",
-              "sourceTitle": "视觉中国 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225498474.PDF#page=14",
+              "sourceTitle": "视觉中国 · 2026 年半年报 · 第 14 页（视觉内容）",
               "evidence": "训练数据授权按使用次数、年限还是一次性买断收费？计算可续约的版权收入时，需剔除侵权赔偿。",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "美图公司",
@@ -1338,20 +1338,20 @@
               "code": "002315",
               "role": "外贸 B2B 电商平台，为商家提供询盘与营销类 AI 工具。",
               "exposure": "多元业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=002315&announcementId=1225501362&orgId=9900009170&announcementTime=2026-08-26",
-              "sourceTitle": "焦点科技 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225501362.PDF#page=11",
+              "sourceTitle": "焦点科技 · 2026 年半年报 · 第 11 页（中国制造网）",
               "evidence": "会员费与增值服务如何拆分？AI 工具是留存手段还是独立付费？跨境贸易景气是否解释了大部分增长？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "光云科技",
               "code": "688365",
               "role": "电商卖家 SaaS，店铺运营工具嵌入生成与客服能力。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=688365&announcementId=1225493492&orgId=9900039491&announcementTime=2026-08-22",
-              "sourceTitle": "光云科技 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-22/1225493492.PDF#page=11",
+              "sourceTitle": "光云科技 · 2026 年半年报 · 第 11 页（电商）",
               "evidence": "SaaS 经常性收入与一次性实施如何划分？客户数增而 ARPU 降时，AI 功能是否只是防流失？回款季节性？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             }
           ],
           "verify": "核对广告收入增速、AI 带来的点击与转化提升、算力成本与利润率变化。"
@@ -1397,20 +1397,20 @@
               "code": "002517",
               "role": "手游研发与发行运营，AI 多停留在内容与运营工具试验。",
               "exposure": "多元业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=002517&announcementId=1225508573&orgId=9900016208&announcementTime=2026-08-27",
-              "sourceTitle": "恺英网络 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225508573.PDF#page=11",
+              "sourceTitle": "恺英网络 · 2026 年半年报 · 第 11 页（游戏）",
               "evidence": "流水波动时有无可核验的成本节约或付费率变化？概念合作稿有无进入收入确认？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "巨人网络",
               "code": "002558",
               "role": "端游与手游研发运营，探索 AI 玩法与内容生产。",
               "exposure": "多元业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=002558&announcementId=1225514014&orgId=9900018280&announcementTime=2026-08-27",
-              "sourceTitle": "巨人网络 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225514014.PDF#page=10",
+              "sourceTitle": "巨人网络 · 2026 年半年报 · 第 10 页（游戏）",
               "evidence": "老游戏生命周期与新游上线节奏是否解释业绩？AI 试水是否进入费用或资本化披露，而非口头布局？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "腾讯音乐",
@@ -1427,10 +1427,10 @@
               "code": "300418",
               "role": "AI 音乐、短剧与游戏等互动内容应用的同一上市主体。",
               "exposure": "多元业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=300418&announcementId=1225483546&orgId=9900023869&announcementTime=2026-08-20",
-              "sourceTitle": "昆仑万维 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-20/1225483546.PDF#page=15",
+              "sourceTitle": "昆仑万维 · 2026 年半年报 · 第 15 页（音乐）",
               "evidence": "短剧和音乐应用分别靠会员、单次购买还是广告收费？若没有产品明细，集团收入无法说明单款应用表现。",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             }
           ],
           "verify": "核对 AI 功能对留存、付费率和内容成本的实际影响；区分演示与规模化收入。"
@@ -1466,40 +1466,40 @@
               "code": "600570",
               "role": "证券交易与资管核心软件，向投研与智能分析延伸。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=600570&announcementId=1225505909&orgId=gssh0600570&announcementTime=2026-08-26",
-              "sourceTitle": "恒生电子 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225505909.PDF#page=10",
+              "sourceTitle": "恒生电子 · 2026 年半年报 · 第 10 页（证券）",
               "evidence": "牌照与项目制收入如何拆分？AI 投研是标准化产品还是定制？金融客户验收周期是否拉长应收？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "同花顺",
               "code": "300033",
               "role": "金融资讯终端与 C 端工具，提供 AI 问答与投顾辅助。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=300033&announcementId=1225491733&orgId=9900008416&announcementTime=2026-08-22",
-              "sourceTitle": "同花顺 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-22/1225491733.PDF#page=12",
+              "sourceTitle": "同花顺 · 2026 年半年报 · 第 12 页（人工智能）",
               "evidence": "增值信息服务与广告、佣金导流如何划分？AI 问答是否转化为付费渗透？监管口径变化风险要单独看。",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "东方财富",
               "code": "300059",
               "role": "互联网券商与金融信息门户，叠加内容与工具类 AI。",
               "exposure": "多元业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=300059&announcementId=1225491769&orgId=9900010488&announcementTime=2026-08-22",
-              "sourceTitle": "东方财富 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-22/1225491769.PDF#page=9",
+              "sourceTitle": "东方财富 · 2026 年半年报 · 第 9 页（证券）",
               "evidence": "行情活跃时，经纪佣金也可能自然增长。比较相近成交量下的付费工具订阅和续订，用户是否愿意另付费？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "税友股份",
               "code": "603171",
               "role": "企业与个人财税申报软件及服务，嵌入 AI 税务助手。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=603171&announcementId=1225484533&orgId=9900041900&announcementTime=2026-08-21",
-              "sourceTitle": "税友股份 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-21/1225484533.PDF#page=10",
+              "sourceTitle": "税友股份 · 2026 年半年报 · 第 10 页（财税）",
               "evidence": "软件许可与代理服务收入如何分拆？报税季季节性与经常性订阅？AI 功能是否减少人工交付成本？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "科大讯飞",
@@ -1605,20 +1605,20 @@
               "code": "300253",
               "role": "医院信息系统与医疗信息化，叠加临床与管理侧 AI。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=300253&announcementId=1225500912&orgId=9900012530&announcementTime=2026-08-26",
-              "sourceTitle": "卫宁健康 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225500912.PDF#page=9",
+              "sourceTitle": "卫宁健康 · 2026 年半年报 · 第 9 页（医疗）",
               "evidence": "软件实施与运维收入如何拆分？AI 模块是独立定价还是捆绑？医院回款周期与商誉减值风险要核对。",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "创业慧康",
               "code": "300451",
               "role": "区域医疗与健康档案信息化，探索数据与 AI 辅助应用。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=300451&announcementId=1225529280&orgId=9900023801&announcementTime=2026-08-29",
-              "sourceTitle": "创业慧康 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225529280.PDF#page=9",
+              "sourceTitle": "创业慧康 · 2026 年半年报 · 第 9 页（医疗）",
               "evidence": "区域健康档案系统何时完成验收？首期建设款到账以后，每年数据维护和系统升级还能收取多少费用？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "晶泰控股",
@@ -1694,10 +1694,10 @@
               "code": "002241",
               "role": "精密声学与 XR/AI 眼镜等消费电子代工组装。",
               "exposure": "多元业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=002241&announcementId=1225484419&orgId=9900004688&announcementTime=2026-08-21",
-              "sourceTitle": "歌尔股份 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-21/1225484419.PDF#page=10",
+              "sourceTitle": "歌尔股份 · 2026 年半年报 · 第 10 页（智能眼镜）",
               "evidence": "客户与产品线集中度？AI 眼镜相关收入能否从 VR/声学中拆出？存货与应收是否随新品备货上升？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "立讯精密",
@@ -1714,10 +1714,10 @@
               "code": "688036",
               "role": "新兴市场智能手机品牌，在本地化功能中嵌入 AI。",
               "exposure": "多元业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=688036&announcementId=1225476410&orgId=9900038988&announcementTime=2026-08-18",
-              "sourceTitle": "传音控股 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-18/1225476410.PDF#page=8",
+              "sourceTitle": "传音控股 · 2026 年半年报 · 第 8 页（智能手机）",
               "evidence": "在同一国家、相近配置下，带本地智能功能的新机能否卖出更高价格？比较销量时还需排除汇率变化。",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "联想集团",
@@ -1734,10 +1734,10 @@
               "code": "001314",
               "role": "平板与行业终端方案商，提供 AI PC/平板整机与ODM。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=001314&announcementId=1225495655&orgId=gfbj0837171&announcementTime=2026-08-25",
-              "sourceTitle": "亿道信息 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225495655.PDF#page=17",
+              "sourceTitle": "亿道信息 · 2026 年半年报 · 第 17 页（平板电脑）",
               "evidence": "自有品牌与 ODM 收入如何划分？大客户集中？AI 方案是规格升级加价，还是低毛利代工放量？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "出门问问",
@@ -1871,20 +1871,20 @@
               "code": "688561",
               "role": "网络安全产品与服务，叠加面向模型与数据的安全能力。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=688561&announcementId=1225520298&orgId=9900041361&announcementTime=2026-08-28",
-              "sourceTitle": "奇安信 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225520298.PDF#page=14",
+              "sourceTitle": "奇安信 · 2026 年半年报 · 第 14 页（网络安全）",
               "evidence": "产品与安全服务收入如何拆分？AI 安全是新 SKU 还是改名？政企招标节奏与回款是否解释增速？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "安恒信息",
               "code": "688023",
               "role": "网络安全与数据安全产品，服务政企合规与防护场景。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=688023&announcementId=1225507507&orgId=9900039124&announcementTime=2026-08-26",
-              "sourceTitle": "安恒信息 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225507507.PDF#page=17",
+              "sourceTitle": "安恒信息 · 2026 年半年报 · 第 17 页（数据安全）",
               "evidence": "数据安全与传统网安订单占比？项目制验收是否造成收入波动？AI 相关是否可复核至产品目录？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "深信服",
@@ -1901,10 +1901,10 @@
               "code": "300188",
               "role": "电子数据取证与分析（原美亚柏科），服务司法与合规取证。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=300188&announcementId=1225489056&orgId=9900017110&announcementTime=2026-08-22",
-              "sourceTitle": "国投智能 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-22/1225489056.PDF#page=20",
+              "sourceTitle": "国投智能 · 2026 年半年报 · 第 20 页（电子数据取证）",
               "evidence": "主体更名后历史财务是否可比？取证硬件与软件服务如何拆分？AI 分析是附加模块还是营销口径？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "海天瑞声",
@@ -6644,60 +6644,60 @@
               "code": "000970",
               "role": "钕铁硼永磁，覆盖电机、消费电子与新能源应用。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=000970&announcementId=1225488280&orgId=gssz0000970&announcementTime=2026-08-22",
-              "sourceTitle": "中科三环 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-22/1225488280.PDF#page=9",
+              "sourceTitle": "中科三环 · 2026 年半年报 · 第 9 页（钕铁硼）",
               "evidence": "新能源电机客户结构有没有可核对订单？磁材毛利和镨钕价差背离时，锁价与库存损益怎么处理？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "正海磁材",
               "code": "300224",
               "role": "钕铁硼磁材，重点供应新能源汽车驱动电机等。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=300224&announcementId=1225522344&orgId=9900019287&announcementTime=2026-08-28",
-              "sourceTitle": "正海磁材 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225522344.PDF#page=13",
+              "sourceTitle": "正海磁材 · 2026 年半年报 · 第 13 页（钕铁硼）",
               "evidence": "车用磁材收入能否与消费电子分开？装机配套量升时应收账款账期是否拉长，还是回款同步改善？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "英洛华",
               "code": "000795",
               "role": "钕铁硼磁材为主，并表电机与电子元件等业务。",
               "exposure": "多元业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=000795&announcementId=1225504710&orgId=gssz0000795&announcementTime=2026-08-26",
-              "sourceTitle": "英洛华 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225504710.PDF#page=10",
+              "sourceTitle": "英洛华 · 2026 年半年报 · 第 10 页（钕铁硼）",
               "evidence": "钕铁硼磁材分部营收占比高不高？电机和元件利润波动会不会盖住磁材景气？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "大地熊",
               "code": "688077",
               "role": "烧结钕铁硼，应用侧重风电、节能电机与新能源车。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=688077&announcementId=1225476830&orgId=9900035313&announcementTime=2026-08-18",
-              "sourceTitle": "大地熊 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-18/1225476830.PDF#page=11",
+              "sourceTitle": "大地熊 · 2026 年半年报 · 第 11 页（钕铁硼）",
               "evidence": "风电与车用出货节奏是否写进产品结构？产能利用率升而毛利不动时，查稀土成本与低端牌号占比。",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "盛和资源",
               "code": "600392",
               "role": "稀土精矿贸易、冶炼分离及海外矿山合作权益。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=600392&announcementId=1225525089&orgId=gssh0600392&announcementTime=2026-08-29",
-              "sourceTitle": "盛和资源 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225525089.PDF#page=9",
+              "sourceTitle": "盛和资源 · 2026 年半年报 · 第 9 页（稀土）",
               "evidence": "海外矿山权益是并表产量还是权益法投资收益？分离加工量升时，贸易业务毛利是否在稀释主业？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "中稀有色",
               "code": "600259",
               "role": "稀土分离与资源整合，偏重离子型重稀土方向（原广晟有色）。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=600259&announcementId=1225506251&orgId=gssh0600259&announcementTime=2026-08-26",
-              "sourceTitle": "中稀有色 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225506251.PDF#page=8",
+              "sourceTitle": "中稀有色 · 2026 年半年报 · 第 8 页（稀土）",
               "evidence": "更名前后纳入合并报表的矿山和分离厂有何变化？对照重稀土产品产量、分离指标和实际销量。",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             }
           ],
           "verify": "核对分部收入、订单转收入、毛利率、现金回款、资本开支和客户集中度；新技术另查认证与量产证据。"
@@ -6763,30 +6763,30 @@
               "code": "300777",
               "role": "高性能小丝束碳纤维及织物，面向航空航天高端用途。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=300777&announcementId=1225515429&orgId=9900034129&announcementTime=2026-08-27",
-              "sourceTitle": "中简科技 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225515429.pdf#page=10",
+              "sourceTitle": "中简科技 · 2026 年半年报 · 第 10 页（碳纤维）",
               "evidence": "型号定点进度有没有公告可核？产能爬坡时折旧有没有压毛利？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "吉林化纤",
               "code": "000420",
               "role": "粘胶等化纤为主业，并布局大丝束碳纤维产能。",
               "exposure": "多元业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=000420&announcementId=1225508966&orgId=gssz0000420&announcementTime=2026-08-27",
-              "sourceTitle": "吉林化纤 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225508966.PDF#page=9",
+              "sourceTitle": "吉林化纤 · 2026 年半年报 · 第 9 页（碳纤维）",
               "evidence": "碳纤维收入有没有单列且占比可核？化纤周期利润会不会盖住碳丝投产亏损？大丝束和小丝束用途有没有分开说？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "楚江新材",
               "code": "002171",
               "role": "铜合金材料为主，子公司顶立做碳基复材与热工装备。",
               "exposure": "多元业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=002171&announcementId=1225518604&orgId=9900003622&announcementTime=2026-08-28",
-              "sourceTitle": "楚江新材 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225518604.PDF#page=10",
+              "sourceTitle": "楚江新材 · 2026 年半年报 · 第 10 页（顶立科技）",
               "evidence": "顶立科技碳基复材收入能不能从合并报表拆出？铜加工景气是不是仍在主导集团业绩？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             }
           ],
           "verify": "核对分部收入、订单转收入、毛利率、现金回款、资本开支和客户集中度；新技术另查认证与量产证据。"
@@ -6862,10 +6862,10 @@
               "code": "605589",
               "role": "酚醛与电子树脂为主，并向光刻胶用树脂延伸。",
               "exposure": "多元业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=605589&announcementId=1225475121&orgId=9900028008&announcementTime=2026-08-15",
-              "sourceTitle": "圣泉集团 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-15/1225475121.PDF#page=11",
+              "sourceTitle": "圣泉集团 · 2026 年半年报 · 第 11 页（酚醛树脂）",
               "evidence": "电子树脂和生物质铸造树脂营收能不能分开？光刻胶树脂是样品还是批量供货？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             }
           ],
           "verify": "核对分部收入、订单转收入、毛利率、现金回款、资本开支和客户集中度；新技术另查认证与量产证据。"
@@ -6940,40 +6940,40 @@
               "code": "688146",
               "role": "电子级三氟化氮、六氟化钨等电子特种气体生产。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=688146&announcementId=1225429785&orgId=9900056077&announcementTime=2026-07-18",
-              "sourceTitle": "中船特气 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-07-18/1225429785.PDF#page=20",
+              "sourceTitle": "中船特气 · 2026 年半年报 · 第 20 页（三氟化氮）",
               "evidence": "NF3/WF6 销量与晶圆厂稼动是否同向？产品结构披露能否区分电子级与工业级？扩产折旧是否压短期毛利？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "凯美特气",
               "code": "002549",
               "role": "高纯气体、电子特气与氦气等气体产品组合。",
               "exposure": "多元业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=002549&announcementId=1225446033&orgId=9900017827&announcementTime=2026-07-30",
-              "sourceTitle": "凯美特气 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-07-30/1225446033.PDF#page=9",
+              "sourceTitle": "凯美特气 · 2026 年半年报 · 第 9 页（电子特气）",
               "evidence": "电子特气占比能不能从分部或产品说明核对？氦气贸易毛利波动会不会盖住特气？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "晶盛机电",
               "code": "300316",
               "role": "晶体生长与加工设备为主，并布局碳化硅衬底材料。",
               "exposure": "多元业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=300316&announcementId=1225491885&orgId=9900022122&announcementTime=2026-08-22",
-              "sourceTitle": "晶盛机电 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-22/1225491885.PDF#page=11",
+              "sourceTitle": "晶盛机电 · 2026 年半年报 · 第 11 页（碳化硅）",
               "evidence": "晶体设备订单和碳化硅材料收入有没有分部拆开？衬底是样品出货还是批售？设备周期下行时材料收入还站得住吗？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "露笑科技",
               "code": "002617",
               "role": "碳化硅衬底处于导入验证，主业仍含漆包线等传统业务。",
               "exposure": "研发验证",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=002617&announcementId=1225501877&orgId=9900021430&announcementTime=2026-08-26",
-              "sourceTitle": "露笑科技 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225501877.PDF#page=9",
+              "sourceTitle": "露笑科技 · 2026 年半年报 · 第 9 页（碳化硅）",
               "evidence": "SiC 收入若未单列，能否用项目公告区分研发验证与量产？漆包线利润是否主导报表？暴露按研发验证而非已放量处理。",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "英诺赛科",
@@ -7089,30 +7089,30 @@
               "code": "002324",
               "role": "汽车与家电改性塑料，并含特种工程塑料牌号。",
               "exposure": "多元业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=002324&announcementId=1225502407&orgId=9900009450&announcementTime=2026-08-26",
-              "sourceTitle": "普利特 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225502407.PDF#page=13",
+              "sourceTitle": "普利特 · 2026 年半年报 · 第 13 页（改性塑料）",
               "evidence": "特种工程塑料占比能不能核对？车用改性量增时毛利有没有被低端料稀释？和同行产品档次能不能直接比？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "道恩股份",
               "code": "002838",
               "role": "改性塑料与热塑性弹性体（TPE/TPV）材料。",
               "exposure": "多元业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=002838&announcementId=1225504486&orgId=9900022768&announcementTime=2026-08-26",
-              "sourceTitle": "道恩股份 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225504486.PDF#page=16",
+              "sourceTitle": "道恩股份 · 2026 年半年报 · 第 16 页（热塑性弹性体）",
               "evidence": "弹性体与改性塑料分部能否拆开？下游是汽车密封还是消费？原料价格波动对毛利的传导是否滞后于销量？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "时代新材",
               "code": "600458",
               "role": "轨道交通与风电减振高分子，并布局聚酰亚胺材料。",
               "exposure": "多元业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=600458&announcementId=1225482328&orgId=gssh0600458&announcementTime=2026-08-20",
-              "sourceTitle": "时代新材 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-20/1225482328.PDF#page=6",
+              "sourceTitle": "时代新材 · 2026 年半年报 · 第 6 页（减振）",
               "evidence": "减振制品与聚酰亚胺相关收入能否分开？风电/轨交订单周期与材料研发投入是否同向？PI 布局是中试还是销售？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             }
           ],
           "us": [
@@ -7218,50 +7218,50 @@
               "code": "300855",
               "role": "高温合金母合金与精密铸件，服务航空与燃机。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=300855&announcementId=1225479346&orgId=gfbj0832729&announcementTime=2026-08-19",
-              "sourceTitle": "图南股份 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-19/1225479346.PDF#page=9",
+              "sourceTitle": "图南股份 · 2026 年半年报 · 第 9 页（高温合金）",
               "evidence": "母合金外销和自用铸件比例如何？精密铸件良率对毛利影响多大？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "隆达股份",
               "code": "688231",
               "role": "变形与铸造高温合金及特种合金材料供应商。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=688231&announcementId=1225505163&orgId=9900048065&announcementTime=2026-08-26",
-              "sourceTitle": "隆达股份 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225505163.PDF#page=11",
+              "sourceTitle": "隆达股份 · 2026 年半年报 · 第 11 页（高温合金）",
               "evidence": "航空级牌号销量是否可核？与钢研高纳、图南的产品重叠如何区分？扩产期单位折旧是否抬高成本？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "应流股份",
               "code": "603308",
               "role": "高温合金叶片等精密铸造件，面向燃机与航空。",
               "exposure": "多元业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=603308&announcementId=1225524368&orgId=9900023247&announcementTime=2026-08-29",
-              "sourceTitle": "应流股份 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225524368.PDF#page=7",
+              "sourceTitle": "应流股份 · 2026 年半年报 · 第 7 页（叶片）",
               "evidence": "燃机叶片与航空件收入能否拆开？铸造件与材料销售口径不同。大型铸件验收周期拉长时应收是否同步上升？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "华曙高科",
               "code": "688433",
               "role": "金属与高分子增材制造设备，属打印装备环节。",
               "exposure": "间接配套",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=688433&announcementId=1225468733&orgId=9900056217&announcementTime=2026-08-12",
-              "sourceTitle": "华曙高科 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-12/1225468733.PDF#page=11",
+              "sourceTitle": "华曙高科 · 2026 年半年报 · 第 11 页（增材制造）",
               "evidence": "设备销售收入与金属粉末耗材要分开。间接配套暴露：打印机能出货不等于高温合金材料放量。服务/耗材经常性收入占比？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "悦安新材",
               "code": "688786",
               "role": "羰基铁粉、雾化合金粉等金属粉末材料。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=688786&announcementId=1225494478&orgId=9900041628&announcementTime=2026-08-25",
-              "sourceTitle": "悦安新材 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225494478.PDF#page=13",
+              "sourceTitle": "悦安新材 · 2026 年半年报 · 第 13 页（羰基铁粉）",
               "evidence": "羰基铁粉和雾化高温合金粉结构如何？磁性粉与增材粉用途有没有分开？出货增时看吨毛利，驱动是价格还是销量？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             }
           ],
           "us": [
@@ -7367,40 +7367,40 @@
               "code": "603256",
               "role": "电子级玻纤布，布局超薄与低介电基板布种。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=603256&announcementId=1225471942&orgId=9900035335&announcementTime=2026-08-14",
-              "sourceTitle": "宏和科技 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-14/1225471942.PDF#page=10",
+              "sourceTitle": "宏和科技 · 2026 年半年报 · 第 10 页（电子布）",
               "evidence": "超薄/低 Dk 布销量占比是否披露？与普通电子布价差能否传导？覆铜板客户稼动率是否解释出货波动？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "山东玻纤",
               "code": "605006",
               "role": "玻璃纤维纱及制品，偏建筑与工业增强用途。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=605006&announcementId=1225479528&orgId=9900033212&announcementTime=2026-08-19",
-              "sourceTitle": "山东玻纤 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-19/1225479528.PDF#page=7",
+              "sourceTitle": "山东玻纤 · 2026 年半年报 · 第 7 页（玻璃纤维）",
               "evidence": "产品是否偏粗纱而非电子布？与中国巨石比价差与开工？建材需求回落时吨毛利与库存如何变化？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "长海股份",
               "code": "300196",
               "role": "玻纤制品与复合材料加工，偏中下游制品环节。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=300196&announcementId=1225491673&orgId=9900017150&announcementTime=2026-08-22",
-              "sourceTitle": "长海股份 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-22/1225491673.PDF#page=11",
+              "sourceTitle": "长海股份 · 2026 年半年报 · 第 11 页（玻璃纤维）",
               "evidence": "制品和纱线自用比例如何？风电与汽车复合材料订单能不能核对？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "再升科技",
               "code": "603601",
               "role": "超细玻纤滤材为主，并布局气凝胶等保温材料。",
               "exposure": "多元业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=603601&announcementId=1225498073&orgId=9900023779&announcementTime=2026-08-25",
-              "sourceTitle": "再升科技 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225498073.PDF#page=17",
+              "sourceTitle": "再升科技 · 2026 年半年报 · 第 17 页（玻璃纤维）",
               "evidence": "滤材与气凝胶收入能否分开？气凝胶是中试还是销售？滤材出口景气会否掩盖新材料投入期亏损？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             }
           ],
           "us": [
@@ -7467,110 +7467,110 @@
               "code": "600549",
               "role": "钨钼冶炼与硬质合金，并含稀土磁材与电池材料。",
               "exposure": "多元业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=600549&announcementId=1225485968&orgId=gssh0600549&announcementTime=2026-08-21",
-              "sourceTitle": "厦门钨业 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-21/1225485968.PDF#page=12",
+              "sourceTitle": "厦门钨业 · 2026 年半年报 · 第 12 页（硬质合金）",
               "evidence": "钨钼、磁材和电池材料三块有没有分部核对？钨价上涨时硬质合金能不能提价？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "中钨高新",
               "code": "000657",
               "role": "钨精矿、钨粉至硬质合金刀具的钨产业链公司。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=000657&announcementId=1225490814&orgId=gssz0000657&announcementTime=2026-08-24",
-              "sourceTitle": "中钨高新 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-24/1225490814.PDF#page=9",
+              "sourceTitle": "中钨高新 · 2026 年半年报 · 第 9 页（硬质合金）",
               "evidence": "矿端自给率与外购钨精矿比例？合金刀具与钨粉毛利结构？出口管制或配额变化是否写进风险披露？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "章源钨业",
               "code": "002378",
               "role": "钨冶炼加工与硬质合金制品，偏钨中下游加工。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=002378&announcementId=1225494558&orgId=9900011447&announcementTime=2026-08-25",
-              "sourceTitle": "章源钨业 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225494558.PDF#page=11",
+              "sourceTitle": "章源钨业 · 2026 年半年报 · 第 11 页（硬质合金）",
               "evidence": "APT/钨粉与硬质合金收入占比？加工费模式还是吃金属涨价？与中钨高新产品重叠时用客户与牌号区分。",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "洛阳钼业",
               "code": "603993",
               "role": "钼、钴、铜等大宗矿产品，利润随海外矿山产量与金属价波动。",
               "exposure": "多元业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=603993&announcementId=1225482748&orgId=gshk0003993&announcementTime=2026-08-20",
-              "sourceTitle": "洛阳钼业 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-20/1225482748.PDF#page=17",
+              "sourceTitle": "洛阳钼业 · 2026 年半年报 · 第 17 页（钼）",
               "evidence": "钼、钴、铜与贸易分部能否拆开？海外矿山扰动时，经营现金流能否跟上报表上的金属价利润？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "云南锗业",
               "code": "002428",
               "role": "锗精矿到区熔锗、光纤级二氧化锗等锗系产品。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=002428&announcementId=1225520955&orgId=9900012834&announcementTime=2026-08-28",
-              "sourceTitle": "云南锗业 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225520955.PDF#page=10",
+              "sourceTitle": "云南锗业 · 2026 年半年报 · 第 10 页（光纤）",
               "evidence": "锗业务营收是否单列？红外与光纤级占比能否区分？价格上涨时存货与应收账款是否同步拉长？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "驰宏锌锗",
               "code": "600497",
               "role": "铅锌冶炼为主，副产回收锗等小金属。",
               "exposure": "多元业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=600497&announcementId=1225506007&orgId=gssh0600497&announcementTime=2026-08-26",
-              "sourceTitle": "驰宏锌锗 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225506007.PDF#page=15",
+              "sourceTitle": "驰宏锌锗 · 2026 年半年报 · 第 15 页（锗）",
               "evidence": "锗回收量与售价有没有单独披露？锌价回落时归母能不能靠小金属对冲？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "锡业股份",
               "code": "000960",
               "role": "锡冶炼与锡化工，并回收铟等伴生金属。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=000960&announcementId=1225483692&orgId=gssz0000960&announcementTime=2026-08-20",
-              "sourceTitle": "锡业股份 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-20/1225483692.PDF#page=9",
+              "sourceTitle": "锡业股份 · 2026 年半年报 · 第 9 页（铟）",
               "evidence": "锡锭与锡化工毛利要分开看。铟收入占比是否可核对？高营收低毛利是否来自贸易口径而非冶炼？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "华锡有色",
               "code": "600301",
               "role": "锡锑等有色矿采选与冶炼资源型业务。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=600301&announcementId=1225477147&orgId=gssh0600301&announcementTime=2026-08-18",
-              "sourceTitle": "华锡有色 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-18/1225477147.PDF#page=11",
+              "sourceTitle": "华锡有色 · 2026 年半年报 · 第 11 页（锑）",
               "evidence": "区分自产矿与外购矿贡献。锑与锡产量、品位是否披露？资源储量变化能否解释利润弹性？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "湖南黄金",
               "code": "002155",
               "role": "黄金采选冶炼为主，兼有锑钨等小金属。",
               "exposure": "多元业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=002155&announcementId=1225485722&orgId=9900003428&announcementTime=2026-08-21",
-              "sourceTitle": "湖南黄金 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-21/1225485722.PDF#page=9",
+              "sourceTitle": "湖南黄金 · 2026 年半年报 · 第 9 页（锑）",
               "evidence": "黄金和锑钨分部利润有没有拆开？毛利率极低时是不是贸易业务？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "东方钽业",
               "code": "000962",
               "role": "钽铌粉、丝、制品等稀有金属加工材料。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=000962&announcementId=1225495254&orgId=gssz0000962&announcementTime=2026-08-25",
-              "sourceTitle": "东方钽业 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225495254.PDF#page=9",
+              "sourceTitle": "东方钽业 · 2026 年半年报 · 第 9 页（钽）",
               "evidence": "钽电容器粉与铌制品收入能否分开？军工与民品结构是否披露？订单波动是否反映在合同负债？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "有研新材",
               "code": "600206",
               "role": "稀土功能材料、溅射靶材与高端金属材料平台。",
               "exposure": "多元业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=600206&announcementId=1225457439&orgId=gssh0600206&announcementTime=2026-08-05",
-              "sourceTitle": "有研新材 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-05/1225457439.PDF#page=12",
+              "sourceTitle": "有研新材 · 2026 年半年报 · 第 12 页（靶材）",
               "evidence": "靶材和稀土功能材料有没有分部核对？集团材料平台增速能不能等同半导靶材放量？高端占比升有没有抬毛利？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             }
           ],
           "verify": "核对自有矿比例、储量与品位、金属价格敏感性、出口许可与政策变化、冶炼产能与单位成本。"
@@ -7616,20 +7616,20 @@
               "code": "300666",
               "role": "超高纯铝、钛、钽等溅射靶材，面向集成电路制造工艺。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=300666&announcementId=1225591210&orgId=9900031914&announcementTime=2026-09-30 18:34:07",
-              "sourceTitle": "江丰电子 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-09-30/1225591210.PDF#page=11",
+              "sourceTitle": "江丰电子 · 2026 年半年报（更正版） · 第 11 页（溅射靶材）",
               "evidence": "先进制程靶材是否已写入收入结构说明？发出商品与存货上升时，是备货还是验收延期？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "阿石创",
               "code": "300706",
               "role": "面板与半导体用 PVD 镀膜材料及靶材。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=300706&announcementId=1225504051&orgId=9900032566&announcementTime=2026-08-26",
-              "sourceTitle": "阿石创 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225504051.PDF#page=10",
+              "sourceTitle": "阿石创 · 2026 年半年报 · 第 10 页（靶材）",
               "evidence": "显示靶材与半导靶材收入要拆开。半导认证进展能否用客户导入公告验证，而非只看总营收？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "南大光电",
@@ -7656,30 +7656,30 @@
               "code": "300655",
               "role": "i 线光刻胶与高纯湿电子化学品，面向晶圆制程。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=300655&announcementId=1225510304&orgId=9900031917&announcementTime=2026-08-27",
-              "sourceTitle": "晶瑞电材 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225510304.PDF#page=10",
+              "sourceTitle": "晶瑞电材 · 2026 年半年报 · 第 10 页（光刻胶）",
               "evidence": "i线光刻胶和湿电子化学品占比能不能拆开？低制程光刻胶放量有没有被说成先进节点替代已经完成？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "上海新阳",
               "code": "300236",
               "role": "晶圆制程化学品，并推进 KrF 光刻胶导入。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=300236&announcementId=1225484672&orgId=9900019391&announcementTime=2026-08-21",
-              "sourceTitle": "上海新阳 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-21/1225484672.PDF#page=14",
+              "sourceTitle": "上海新阳 · 2026 年半年报 · 第 14 页（光刻胶）",
               "evidence": "化学材料和光刻胶收入有没有分开？KrF若仍处认证，能不能用样销或小批量收入验证，而不是口头进展？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "容大感光",
               "code": "300576",
               "role": "PCB 感光油墨为主，并向半导体光刻胶延伸。",
               "exposure": "多元业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=300576&announcementId=1225503909&orgId=9900030080&announcementTime=2026-08-26",
-              "sourceTitle": "容大感光 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225503909.PDF#page=10",
+              "sourceTitle": "容大感光 · 2026 年半年报 · 第 10 页（光刻胶）",
               "evidence": "PCB 油墨与半导光刻胶必须分部。半导收入是否仍可忽略？研发与样销能否证明已跨过认证门槛？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "雅克科技",
@@ -7716,30 +7716,30 @@
               "code": "688545",
               "role": "生产晶圆清洗、湿法蚀刻等工序使用的高纯磷酸和硫酸。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=688545&announcementId=1225478626&orgId=9900058649&announcementTime=2026-08-18",
-              "sourceTitle": "兴福电子 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-18/1225478626.PDF#page=10",
+              "sourceTitle": "兴福电子 · 2026 年半年报 · 第 10 页（湿电子化学品）",
               "evidence": "电子级产品与工业级产品的销量和售价相差多少？新产线通过客户验证后，销量能否覆盖新增折旧？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "江化微",
               "code": "603078",
               "role": "湿电子化学品，服务面板与半导体清洗等工艺。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=603078&announcementId=1225503228&orgId=9900030584&announcementTime=2026-08-26",
-              "sourceTitle": "江化微 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225503228.PDF#page=8",
+              "sourceTitle": "江化微 · 2026 年半年报 · 第 8 页（湿电子化学品）",
               "evidence": "面板与半导客户结构是否披露？单价下行时营收增是否靠量？应收账款是否随出货恶化？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "华海诚科",
               "code": "688535",
               "role": "环氧塑封料等半导体后道封装材料。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=688535&announcementId=1225529572&orgId=9900032633&announcementTime=2026-08-29",
-              "sourceTitle": "华海诚科 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225529572.PDF#page=12",
+              "sourceTitle": "华海诚科 · 2026 年半年报 · 第 12 页（环氧塑封料）",
               "evidence": "封装材料认证客户有没有转成稳定出货？毛利波动是原料还是产品结构？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "飞凯材料",
@@ -7764,90 +7764,90 @@
               "code": "688378",
               "role": "OLED 有机发光材料，并销售配套蒸镀设备。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=688378&announcementId=1225483455&orgId=gfbj0871531&announcementTime=2026-08-20",
-              "sourceTitle": "奥来德 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-20/1225483455.PDF#page=11",
+              "sourceTitle": "奥来德 · 2026 年半年报 · 第 11 页（有机发光材料）",
               "evidence": "材料与蒸镀设备收入能否拆开？利润低基数大增时，非经常损益与设备确认节奏各贡献多少？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "莱特光电",
               "code": "688150",
               "role": "OLED 有机发光与功能层材料，面向显示面板制造。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=688150&announcementId=1225535079&orgId=gfbj0835249&announcementTime=2026-08-31",
-              "sourceTitle": "莱特光电 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-31/1225535079.PDF#page=14",
+              "sourceTitle": "莱特光电 · 2026 年半年报 · 第 14 页（OLED）",
               "evidence": "营收增而归母下滑时，是单价、良率还是导入阶段问题？红绿蓝材料结构变化能否解释毛利？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "瑞联新材",
               "code": "688550",
               "role": "液晶单体与 OLED 中间体、单体材料。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=688550&announcementId=1225487486&orgId=gfbj0835406&announcementTime=2026-08-21",
-              "sourceTitle": "瑞联新材 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-21/1225487486.PDF#page=13",
+              "sourceTitle": "瑞联新材 · 2026 年半年报 · 第 13 页（OLED）",
               "evidence": "液晶与 OLED 产品线收入要分开。OLED 中间体放量时毛利是否被液晶下行抵消？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "万润股份",
               "code": "002643",
               "role": "OLED/液晶材料与环保等多元化学品平台。",
               "exposure": "多元业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=002643&announcementId=1225489604&orgId=9900021848&announcementTime=2026-08-22",
-              "sourceTitle": "万润股份 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-22/1225489604.PDF#page=10",
+              "sourceTitle": "万润股份 · 2026 年半年报 · 第 10 页（OLED）",
               "evidence": "显示材料和环保等板块有没有分部？OLED相关升温时，该分部利润占比是不是真的上升？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "强力新材",
               "code": "300429",
               "role": "光引发剂等光刻胶原料，并布局 OLED 材料。",
               "exposure": "多元业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=300429&announcementId=1225524033&orgId=9900023915&announcementTime=2026-08-29",
-              "sourceTitle": "强力新材 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225524033.PDF#page=10",
+              "sourceTitle": "强力新材 · 2026 年半年报 · 第 10 页（光刻胶）",
               "evidence": "除光引发剂外，有哪些 OLED 材料已通过客户验证？区分小批送样与连续供货，核对相应的销售金额。",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "三利谱",
               "code": "002876",
               "role": "偏光片生产，服务液晶与部分显示模组客户。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=002876&announcementId=1225512190&orgId=9900030828&announcementTime=2026-08-27",
-              "sourceTitle": "三利谱 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225512190.PDF#page=9",
+              "sourceTitle": "三利谱 · 2026 年半年报 · 第 9 页（偏光片）",
               "evidence": "偏光片出货面积和单价能不能拆开？利润大涨是不是低基数？面板厂压价时毛利与经营现金有没有同步承压？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "杉杉股份",
               "code": "600884",
               "role": "偏光片与锂电负极材料双主业并行。",
               "exposure": "多元业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=600884&announcementId=1225521372&orgId=gssh0600884&announcementTime=2026-08-28",
-              "sourceTitle": "杉杉股份 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225521372.PDF#page=8",
+              "sourceTitle": "杉杉股份 · 2026 年半年报 · 第 8 页（偏光片）",
               "evidence": "偏光片和锂电负极有没有分部核对？归母大涨是不是某一侧周期共振？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "激智科技",
               "code": "300566",
               "role": "扩散膜、增亮膜等显示用光学薄膜。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=300566&announcementId=1225488691&orgId=9900029668&announcementTime=2026-08-22",
-              "sourceTitle": "激智科技 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-22/1225488691.PDF#page=10",
+              "sourceTitle": "激智科技 · 2026 年半年报 · 第 10 页（光学膜）",
               "evidence": "光学膜出货与面板稼动是否同向？新产品导入能否用客户结构验证，而非只看总营收增速？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "双星新材",
               "code": "002585",
               "role": "光学级聚酯基膜及各类功能聚酯薄膜。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=002585&announcementId=1225499470&orgId=9900019959&announcementTime=2026-08-25",
-              "sourceTitle": "双星新材 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225499470.PDF#page=11",
+              "sourceTitle": "双星新材 · 2026 年半年报 · 第 11 页（光学膜）",
               "evidence": "光学基膜与普通聚酯膜收入要拆开。光学占比升是否抬毛利？产能投放后折旧是否压利润？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "东材科技",
@@ -7864,10 +7864,10 @@
               "code": "688323",
               "role": "聚酰亚胺（PI）薄膜，面向电子与柔性显示。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=688323&announcementId=1225490709&orgId=9900041792&announcementTime=2026-08-22",
-              "sourceTitle": "瑞华泰 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-22/1225490709.PDF#page=10",
+              "sourceTitle": "瑞华泰 · 2026 年半年报 · 第 10 页（聚酰亚胺）",
               "evidence": "电子级与普通 PI 膜销量/售价能否分开？产能利用率升时毛利是否改善，还是价格战抵消？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             }
           ],
           "verify": "核对面板客户导入、材料代际、国产份额和价格压力；OLED 成品材料与中间体收入应分开看。"
@@ -7923,50 +7923,50 @@
               "code": "000636",
               "role": "MLCC 等被动元件制造，并涉材料配套。",
               "exposure": "多元业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=000636&announcementId=1225518982&orgId=gssz0000636&announcementTime=2026-08-28",
-              "sourceTitle": "风华高科 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225518982.PDF#page=9",
+              "sourceTitle": "风华高科 · 2026 年半年报 · 第 9 页（MLCC）",
               "evidence": "元件出货与ASP 周期要核对。利润弹性是否主要来自价格修复？材料自供占比是否披露？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "火炬电子",
               "code": "603678",
               "role": "高可靠 MLCC 与特种陶瓷，自产与贸易类收入需分开核。",
               "exposure": "多元业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=603678&announcementId=1225493592&orgId=9900023660&announcementTime=2026-08-22",
-              "sourceTitle": "火炬电子 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-22/1225493592.PDF#page=9",
+              "sourceTitle": "火炬电子 · 2026 年半年报 · 第 9 页（MLCC）",
               "evidence": "自产元件与贸易类收入能否拆开？营收大增而归母下滑时，是不是低毛利贸易在稀释自产业？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "鸿远电子",
               "code": "603267",
               "role": "高可靠多层瓷介电容器，偏军工与高端场景。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=603267&announcementId=1225526640&orgId=9900035340&announcementTime=2026-08-29",
-              "sourceTitle": "鸿远电子 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225526640.PDF#page=8",
+              "sourceTitle": "鸿远电子 · 2026 年半年报 · 第 8 页（瓷介电容器）",
               "evidence": "军品交付节奏能不能解释营收波动？民品拓展占比能不能验证？合同负债与存货能不能匹配订单说法？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "中瓷电子",
               "code": "003031",
               "role": "电子陶瓷外壳、基板等封装结构件材料。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=003031&announcementId=1225497769&orgId=9900040654&announcementTime=2026-08-25",
-              "sourceTitle": "中瓷电子 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225497769.PDF#page=12",
+              "sourceTitle": "中瓷电子 · 2026 年半年报 · 第 12 页（陶瓷外壳）",
               "evidence": "陶瓷外壳与基板产品结构是否披露？功率与光通信客户占比变化能否解释毛利波动？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "奥福科技",
               "code": "688021",
               "role": "蜂窝陶瓷载体等环保与工业用先进陶瓷。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=688021&announcementId=1225488604&orgId=9900039287&announcementTime=2026-08-22",
-              "sourceTitle": "奥福科技 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-22/1225488604.PDF#page=8",
+              "sourceTitle": "奥福科技 · 2026 年半年报 · 第 8 页（蜂窝陶瓷）",
               "evidence": "汽车排放法规与出口结构是不是驱动出货？和多层瓷介电容电子陶瓷是不是不同产品？毛利有没有受原料与能耗挤压？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             }
           ],
           "verify": "核对细分产品收入、下游景气（消费电子、车规、半导体设备）与产能利用率。"
@@ -7981,10 +7981,10 @@
               "code": "600160",
               "role": "氟化工产业链，制冷剂与含氟聚合物并重。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=600160&announcementId=1225505980&orgId=gssh0600160&announcementTime=2026-08-26",
-              "sourceTitle": "巨化股份 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225505980.PDF#page=19",
+              "sourceTitle": "巨化股份 · 2026 年半年报 · 第 19 页（制冷剂）",
               "evidence": "逐项比较制冷剂的配额、销量与售价，再看氟聚合物分部毛利。利润改善主要来自哪些产品？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "东岳集团",
@@ -8001,90 +8001,90 @@
               "code": "603379",
               "role": "三代制冷剂与含氟化学品生产销售。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=603379&announcementId=1225495168&orgId=GD061916&announcementTime=2026-08-25",
-              "sourceTitle": "三美股份 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225495168.PDF#page=11",
+              "sourceTitle": "三美股份 · 2026 年半年报 · 第 11 页（制冷剂）",
               "evidence": "配额执行后量价能否同时验证？出口与内销结构变化是否推高毛利？库存周期会否透支涨价利润？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "永和股份",
               "code": "605020",
               "role": "制冷剂与含氟聚合物等氟化工产品。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=605020&announcementId=1225476085&orgId=9900041940&announcementTime=2026-08-17",
-              "sourceTitle": "永和股份 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-17/1225476085.PDF#page=11",
+              "sourceTitle": "永和股份 · 2026 年半年报 · 第 11 页（制冷剂）",
               "evidence": "聚合物与制冷剂收入占比能否拆开？聚合物放量时毛利是否被制冷剂波动掩盖？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "永太科技",
               "code": "002326",
               "role": "氟精细化学品，并延伸锂电电解液等材料。",
               "exposure": "多元业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=002326&announcementId=1225503439&orgId=9900009510&announcementTime=2026-08-26",
-              "sourceTitle": "永太科技 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225503439.PDF#page=11",
+              "sourceTitle": "永太科技 · 2026 年半年报 · 第 11 页（含氟）",
               "evidence": "氟精细和锂电材料有没有分部？锂电景气回落时，氟中间体能不能撑住利润？锂电收入算不算氟硅相关业务？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "多氟多",
               "code": "002407",
               "role": "氟化盐、电子级氢氟酸与锂电相关氟材料。",
               "exposure": "多元业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=002407&announcementId=1225478600&orgId=9900012449&announcementTime=2026-08-18",
-              "sourceTitle": "多氟多 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-18/1225478600.PDF#page=11",
+              "sourceTitle": "多氟多 · 2026 年半年报 · 第 11 页（氢氟酸）",
               "evidence": "电子级氢氟酸有哪些纯度等级通过晶圆厂验证？按下游客户区分半导体化学品和锂电材料的销量。",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "中欣氟材",
               "code": "002915",
               "role": "含氟医药、农药中间体等氟精细化学品。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=002915&announcementId=1225494102&orgId=9900033856&announcementTime=2026-08-25",
-              "sourceTitle": "中欣氟材 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225494102.PDF#page=19",
+              "sourceTitle": "中欣氟材 · 2026 年半年报 · 第 19 页（氟精细化学品）",
               "evidence": "医药农药订单是否项目制？与含氟聚合物材料赛道相关度弱，核对收入是否真有电子或聚合物暴露。",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "合盛硅业",
               "code": "603260",
               "role": "工业硅到有机硅单体、中间体的硅基材料链。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=603260&announcementId=1225505925&orgId=9900031901&announcementTime=2026-08-26",
-              "sourceTitle": "合盛硅业 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225505925.PDF#page=8",
+              "sourceTitle": "合盛硅业 · 2026 年半年报 · 第 8 页（有机硅）",
               "evidence": "工业硅和有机硅分别有哪些原料与能源成本？比较各自的开工率、销售单价和吨毛利，定位利润变化的来源。",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "新安股份",
               "code": "600596",
               "role": "有机硅材料与农药等农化业务并行。",
               "exposure": "多元业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=600596&announcementId=1225497008&orgId=gssh0600596&announcementTime=2026-08-25",
-              "sourceTitle": "新安股份 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225497008.PDF#page=9",
+              "sourceTitle": "新安股份 · 2026 年半年报 · 第 9 页（有机硅）",
               "evidence": "有机硅与农化分部必须拆开。硅价下行时农化是否对冲？功能性硅产品占比升能否抬毛利？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "晨光新材",
               "code": "605399",
               "role": "功能性硅烷偶联剂等有机硅精细化学品。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=605399&announcementId=1225508344&orgId=9900039742&announcementTime=2026-08-27",
-              "sourceTitle": "晨光新材 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225508344.PDF#page=8",
+              "sourceTitle": "晨光新材 · 2026 年半年报 · 第 8 页（硅烷）",
               "evidence": "硅烷品种结构与出口占比是否披露？下游轮胎、涂料需求走弱时，单价与库存是否同步承压？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "回天新材",
               "code": "300041",
               "role": "工业胶粘剂与密封等功能材料，需核对是否确有含氟或氟硅相关收入。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=300041&announcementId=1225486150&orgId=9900009192&announcementTime=2026-08-21",
-              "sourceTitle": "回天新材 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-21/1225486150.PDF#page=9",
+              "sourceTitle": "回天新材 · 2026 年半年报 · 第 9 页（粘接）",
               "evidence": "产品结构里有没有可核对的含氟胶种或氟硅相关收入？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             }
           ],
           "verify": "核对产品价格与价差、配额与产能、高端牌号收入占比、环保投入及现金流。"
@@ -8099,40 +8099,40 @@
               "code": "002601",
               "role": "钛白粉全产业链，含钛矿与氯化法产能。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=002601&announcementId=1225513321&orgId=9900020849&announcementTime=2026-08-27",
-              "sourceTitle": "龙佰集团 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225513321.PDF#page=10",
+              "sourceTitle": "龙佰集团 · 2026 年半年报 · 第 10 页（钛白粉）",
               "evidence": "氯化法与硫酸法产量/毛利要分开。钛白价跌时自有矿能否对冲？归母下滑是否价格而非销量？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "钛能化学",
               "code": "002145",
               "role": "钛白粉及钛化工产品，主体曾用名中核钛白。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=002145&announcementId=1225456799&orgId=9900003342&announcementTime=2026-08-05",
-              "sourceTitle": "钛能化学 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-05/1225456799.PDF#page=9",
+              "sourceTitle": "钛能化学 · 2026 年半年报 · 第 9 页（钛白粉）",
               "evidence": "更名后业务边界是否仍以钛白为主？扩产达产与价格周期叠加时，经营现金流能否覆盖资本开支？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "安宁股份",
               "code": "002978",
               "role": "钛精矿采选，并向钛白粉加工延伸。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=002978&announcementId=1225523042&orgId=9900034946&announcementTime=2026-08-28",
-              "sourceTitle": "安宁股份 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225523042.PDF#page=11",
+              "sourceTitle": "安宁股份 · 2026 年半年报 · 第 11 页（钛精矿）",
               "evidence": "精矿外销与自用加工比例能否核对？钛精矿价涨时利润是否来自资源端，而非钛白加工费？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "惠云钛业",
               "code": "300891",
               "role": "钛白粉生产销售，规模偏中小型专业化。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=300891&announcementId=1225496590&orgId=gfbj0839598&announcementTime=2026-08-25",
-              "sourceTitle": "惠云钛业 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225496590.PDF#page=10",
+              "sourceTitle": "惠云钛业 · 2026 年半年报 · 第 10 页（钛白粉）",
               "evidence": "区域市场与产品牌号结构是否披露？龙头降价时毛利弹性是否更大？存货减值有无跟随跌价？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             }
           ],
           "verify": "核对钛矿自给率、氯化法产能与良率、价格价差、库存与现金流。"
@@ -8157,30 +8157,30 @@
               "code": "600105",
               "role": "高温超导带材，并保留光通信线缆等主业。",
               "exposure": "多元业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=600105&announcementId=1225482526&orgId=gssh0600105&announcementTime=2026-08-20",
-              "sourceTitle": "永鼎股份 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-20/1225482526.PDF#page=16",
+              "sourceTitle": "永鼎股份 · 2026 年半年报 · 第 16 页（超导）",
               "evidence": "高温超导和光缆分部有没有拆开？超导收入是不是仍很小？示范项目和商业出货有没有区分？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "精达股份",
               "code": "600577",
               "role": "漆包线主业，超导线材仍处验证阶段。",
               "exposure": "研发验证",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=600577&announcementId=1225496800&orgId=gssh0600577&announcementTime=2026-08-25",
-              "sourceTitle": "精达股份 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225496800.PDF#page=8",
+              "sourceTitle": "精达股份 · 2026 年半年报 · 第 8 页（超导）",
               "evidence": "超导线材从送样到客户验收走到了哪一步？对照漆包线的销量与加工费，核实超导产品是否已有独立收入。",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "云路股份",
               "code": "688190",
               "role": "非晶与纳米晶带材，用于配电与电力电子。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=688190&announcementId=1225527740&orgId=9900041682&announcementTime=2026-08-29",
-              "sourceTitle": "云路股份 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225527740.PDF#page=9",
+              "sourceTitle": "云路股份 · 2026 年半年报 · 第 9 页（非晶）",
               "evidence": "非晶变压器带材出货和电网招标是否同向？纳米晶占比升有没有抬毛利？和低温超导线材是不是不同产品？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             }
           ],
           "verify": "核对订单与产能、产品代际、验证项目进展；示范工程订单不等于商业化放量。"
@@ -8195,40 +8195,40 @@
               "code": "002318",
               "role": "不锈钢与镍基等特种合金无缝管、焊管。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=002318&announcementId=1225499949&orgId=9900009190&announcementTime=2026-08-25",
-              "sourceTitle": "久立特材 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225499949.PDF#page=8",
+              "sourceTitle": "久立特材 · 2026 年半年报 · 第 8 页（不锈钢管）",
               "evidence": "油气、化工、核电下游结构是否披露？高镍合金管占比升是否抬毛利？订单与合同负债能否验证景气？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "抚顺特钢",
               "code": "600399",
               "role": "高温合金与特种钢，服务航发与高端装备。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=600399&announcementId=1225481817&orgId=gssh0600399&announcementTime=2026-08-20",
-              "sourceTitle": "抚顺特钢 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-20/1225481817.PDF#page=7",
+              "sourceTitle": "抚顺特钢 · 2026 年半年报 · 第 7 页（高温合金）",
               "evidence": "航发定点说法要用品种产量或军品收入验证。民品特钢占比变化能不能解释毛利与现金流波动？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "图南股份",
               "code": "300855",
               "role": "高温合金母合金与精密铸件供应航发链。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=300855&announcementId=1225479346&orgId=gfbj0832729&announcementTime=2026-08-19",
-              "sourceTitle": "图南股份 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-19/1225479346.PDF#page=9",
+              "sourceTitle": "图南股份 · 2026 年半年报 · 第 9 页（航空发动机）",
               "evidence": "母合金与铸件收入要拆开。交付节奏与军品结算是否造成季度巨幅波动？回款是否滞后于出货？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "隆达股份",
               "code": "688231",
               "role": "变形与铸造高温合金及特种合金材料。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=688231&announcementId=1225505163&orgId=9900048065&announcementTime=2026-08-26",
-              "sourceTitle": "隆达股份 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225505163.PDF#page=23",
+              "sourceTitle": "隆达股份 · 2026 年半年报 · 第 23 页（航空发动机）",
               "evidence": "航空与燃气轮机客户结构能否核对？毛利率偏低时是产品结构还是成本？扩产折旧是否压制利润弹性？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             }
           ],
           "verify": "核对订单结构、产品附加值、核电与油气订单节奏、原材料价格传导。"
@@ -8243,40 +8243,40 @@
               "code": "600172",
               "role": "人造金刚石等超硬材料，并含培育钻石业务。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=600172&announcementId=1225511927&orgId=gssh0600172&announcementTime=2026-08-27",
-              "sourceTitle": "黄河旋风 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225511927.PDF#page=9",
+              "sourceTitle": "黄河旋风 · 2026 年半年报 · 第 9 页（金刚石）",
               "evidence": "工业超硬与消费培育钻收入必须拆开。培育钻价格下行时，工业砂利润能否托底？存货跌价有无计提？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "中兵红箭",
               "code": "000519",
               "role": "超硬材料与特种装备等军工多元业务并行。",
               "exposure": "多元业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=000519&announcementId=1225486606&orgId=gssz0000519&announcementTime=2026-08-21",
-              "sourceTitle": "中兵红箭 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-21/1225486606.PDF#page=9",
+              "sourceTitle": "中兵红箭 · 2026 年半年报 · 第 9 页（超硬材料）",
               "evidence": "超硬材料和弹药等装备分部有没有拆开？军工订单景气能不能直接等同培育钻或超硬材料放量？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "力量钻石",
               "code": "301071",
               "role": "培育金刚石毛坯与成品相关产品。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=301071&announcementId=1225444454&orgId=fzqy1028970&announcementTime=2026-07-29",
-              "sourceTitle": "力量钻石 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-07-29/1225444454.PDF#page=10",
+              "sourceTitle": "力量钻石 · 2026 年半年报 · 第 10 页（金刚石）",
               "evidence": "毛坯与成品、直销与经销结构是否披露？终端零售价跌时公司出厂价与毛利是否同步？海外销售占比？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "四方达",
               "code": "300179",
               "role": "金刚石复合片等超硬复合材料与刀具材料。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=300179&announcementId=1225507117&orgId=9900012352&announcementTime=2026-08-26",
-              "sourceTitle": "四方达 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225507117.PDF#page=10",
+              "sourceTitle": "四方达 · 2026 年半年报 · 第 10 页（金刚石）",
               "evidence": "油服与矿山工具需求能不能解释出货？复合片与刀具材料占比变化有没有影响毛利？和珠宝培育钻是不是不同产品？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             }
           ],
           "verify": "核对培育钻石价格、产能利用率、工业应用与消费应用占比。"
@@ -8291,30 +8291,30 @@
               "code": "300070",
               "role": "膜法水处理技术、工程与运营服务。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=300070&announcementId=1225497169&orgId=9900011168&announcementTime=2026-08-25",
-              "sourceTitle": "碧水源 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225497169.PDF#page=11",
+              "sourceTitle": "碧水源 · 2026 年半年报 · 第 11 页（膜技术）",
               "evidence": "膜产品销售与工程/运营收入要拆开。工程确认收入时经营现金是否匹配？市政项目回款周期多长？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "久吾高科",
               "code": "300631",
               "role": "陶瓷膜及膜集成系统，服务工业分离场景。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=300631&announcementId=1225494927&orgId=9900029008&announcementTime=2026-08-25",
-              "sourceTitle": "久吾高科 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225494927.PDF#page=11",
+              "sourceTitle": "久吾高科 · 2026 年半年报 · 第 11 页（陶瓷膜）",
               "evidence": "膜组件与系统集成收入能否分开？大项目验收节奏是否造成营收脉冲？应收账款是否随项目扩张？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "三达膜",
               "code": "688101",
               "role": "膜分离技术与工业、市政水处理应用。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=688101&announcementId=1225485083&orgId=9900026794&announcementTime=2026-08-21",
-              "sourceTitle": "三达膜 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-21/1225485083.PDF#page=12",
+              "sourceTitle": "三达膜 · 2026 年半年报 · 第 12 页（膜技术）",
               "evidence": "营收增而归母降时，工程毛利与费用怎么变？膜材料自产比例有没有披露？订单签约算不算已经落袋的利润？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             },
             {
               "name": "蓝晓科技",
@@ -8331,10 +8331,10 @@
               "code": "300829",
               "role": "乳酸及衍生物，作为 PLA 等可降解材料原料。",
               "exposure": "直接业务",
-              "sourceUrl": "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=300829&announcementId=1225494159&orgId=gfbj0832821&announcementTime=2026-08-25",
-              "sourceTitle": "金丹科技 · 巨潮资讯公告原件",
+              "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225494159.PDF#page=10",
+              "sourceTitle": "金丹科技 · 2026 年半年报 · 第 10 页（乳酸）",
               "evidence": "乳酸外销和PLA相关衍生物占比能不能核对？可降解政策相关要用实际销量验证，产能公告算不算利润？",
-              "sourceKind": "reference"
+              "sourceKind": "report"
             }
           ],
           "verify": "核对订单与项目回款、产能利用、原料成本与替代路线。"

@@ -25,7 +25,7 @@ describe('指数比较交互', () => {
   })
   it('已登记缺行情行业清楚标待采集，搜索无匹配有空态', () => {
     render(<IndexExplorer indexes={{ a: ix('甲指数', [['2020-01-01', 10]], '2020-01-01') }} />)
-    expect(screen.getByRole('button', { name: /全指医药卫生.*待采集/ })).toBeTruthy()
+    expect(screen.getByRole('button', { name: /全指医药.*待采集/ })).toBeTruthy()
     fireEvent.change(screen.getByRole('textbox', { name: '搜索指数' }), { target: { value: '不存在' } })
     expect(screen.getByText('没有匹配的指数。')).toBeTruthy()
     expect(screen.queryByRole('img', { name: /归一化/ })).toBeNull()

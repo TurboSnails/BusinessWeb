@@ -1,6 +1,7 @@
 import type { Company } from './companies'
 import { CN_SECTOR_BOOKLET_BY_CODE, type CnSectorBookletId } from './details/cnSectorBookletIndex'
 import { applyFinancialStrings } from './financialOverrides'
+import { applyReview } from './cnValuation202612/model'
 
 type ResearchMap = Record<string, Partial<Company>>
 type Apply = (company: Company) => Company
@@ -51,10 +52,11 @@ const applyFrom = (byId: Partial<Record<CnSectorBookletId, ResearchMap>>): Apply
     if (frozen) {
       // 分册是冻结生成器的输出：新财报数字在财务覆盖层里，读取时套用
       const research = applyFinancialStrings(`cn:${company.code}`, frozen)
-      return { ...company, ...research, researchReport: `research/${DIRECTORY[id]}/${company.code}.md` }
+      return applyReview({ ...company, ...research, researchReport: `research/${DIRECTORY[id]}/${company.code}.md` })
     }
   }
-  return company
+  // IT 等行业的旧研究直接来自公司详情，不在上面的四本分册中。
+  return applyReview(company)
 }
 
 /**
@@ -64,7 +66,7 @@ const applyFrom = (byId: Partial<Record<CnSectorBookletId, ResearchMap>>): Apply
  */
 export async function loadApplyCnSectorResearch(codes?: readonly string[]): Promise<Apply> {
   const ids = bookletsFor(codes)
-  if (!ids.length) return company => company
+  if (!ids.length) return applyReview
   const loaded = await Promise.all(ids.map(async id => [id, await loadBooklet(id)] as const))
   return applyFrom(Object.fromEntries(loaded))
 }

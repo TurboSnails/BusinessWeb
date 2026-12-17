@@ -3,6 +3,9 @@
 // 与深度研究页解析结果（detailParser）都是结构化对象，展示文本由 scenarioPriceText 按原写法复现，页面文字不变。
 // 本文件也被 Node 脚本经 companyMarketRefresh.ts 直接加载（类型剥离），只用可擦除的 TS 语法、不引运行时依赖。
 
+// 旧研究保留原价供查阅。刷新行情和页面计算共用同一个暂停标记。
+export const PAUSED_SCENARIO_CHANGE = '原模型未认证／已暂停，待重估'
+
 export type ScenarioCurrency = 'CNY' | 'HKD' | 'USD'
 /**
  * - ok：有每股价（区间时 value 为下限、high 为上限）

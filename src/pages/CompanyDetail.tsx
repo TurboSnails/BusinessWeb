@@ -9,7 +9,7 @@ import ResearchNotice from '../components/research/ResearchNotice'
 import CompanyDetailHeader from '../components/research/CompanyDetailHeader'
 import KeyMetricsTable from '../components/research/KeyMetricsTable'
 import { lynchPeAsOfLabel } from '../components/research/LynchMetrics'
-import { noteSourceLabel, pickScenarioTriple, researchSourceLabel, resolveHeaderScenarioBundle, resolvePageScenarios, scenarioModelConflict } from '../components/research/scenarioPrices'
+import { isPausedScenarioChange, noteSourceLabel, pickScenarioTriple, researchSourceLabel, resolveHeaderScenarioBundle, resolvePageScenarios, scenarioModelConflict } from '../components/research/scenarioPrices'
 import { noteMethodLabel, noteOverrideFor } from '../data/noteOverrides'
 import { collectTocItems, CompanyDetailToc, type TocItem } from '../components/research/CompanyDetailToc'
 import { toneOf } from '../data/notionNotes'
@@ -197,6 +197,7 @@ export default function CompanyDetail(): JSX.Element {
     || (company.asOf?.startsWith('行情 ') ? undefined : dateOf(company.asOf))
   const researchLabel = researchSourceLabel(scenarioAsOf)
   const firstCoverage = company.researchReport?.startsWith('research/coverage-2026-12-17/')
+  const cnRevalued = company.researchReport?.startsWith('research/cn-valuation-2026-12-17/')
   const researchScenarios = company.scenarios ?? scenRowScenarios
   // 页面下方唯一一套情景：专题笔记给了情景价时用笔记三档（与头部情景卡同一套），原研究情景只留一行披露
   const pageScen = resolvePageScenarios({ note, research: researchScenarios, researchAsOf: scenarioAsOf, currency: quoteCurrency || company.marketRefresh?.currency })
@@ -211,10 +212,12 @@ export default function CompanyDetail(): JSX.Element {
     ['仓位原则', dz?.position || pick(/仓位|建议仓位|不超过|上限/)],
   ]
   // 缺项时按研究标准补默认条款，并明确标注（不冒充公司专属结论）
-  const bullScenario = pageScen.source === 'note' ? pageScen.scenarios?.[2] : company.scenarios?.find(x => x.name === '乐观' || x.name === '牛市')
-  const bullPrice = (bullScenario && scenarioPriceText(bullScenario.price)) || (scenRows ? `${scenRows[2][1]}` : undefined)
+  // 用 pageScen（已剥离暂停存档），避免把「待重估」极端乐观价写进默认减仓条款
+  const bullScenario = pageScen.scenarios?.find(x => x.name === '乐观' || x.name === '牛市') ?? pageScen.scenarios?.[2]
+  const bullOk = bullScenario?.price.status === 'ok' ? scenarioPriceText(bullScenario.price) : undefined
+  const bullPrice = bullOk || (!pageScen.scenarios?.length && scenRows ? `${scenRows[2][1]}` : undefined)
   const std = '（按研究标准默认条款）'
-  if (!discipline[2][1]) discipline[2][1] = `${bullPrice ? `接近乐观情景价 ${bullPrice}，` : ''}或盈利预期不再改善、赔率变差时分批处理${std}`
+  if (!discipline[2][1]) discipline[2][1] = `${bullPrice ? `接近乐观情景价 ${bullPrice}，或` : ''}盈利预期不再改善、赔率变差时分批处理${std}`
   if (!discipline[4][1] && /观察|回避|暂不|等待|不追|谨慎/.test(rating)) discipline[4][1] = `赔率未达约 2:1，按研究标准只放候选池跟踪，不建仓${std}`
   const disciplineFilled = discipline.filter(d => d[1]).length
   const completeness: [string, boolean][] = [
@@ -269,9 +272,8 @@ export default function CompanyDetail(): JSX.Element {
   })
   const modelConflict = scenarioModelConflict({
     bundle: headerBundle,
-    research: pageScen.source === 'note'
-      ? pickScenarioTriple(pageScen.scenarios, null, quoteCurrency || company.marketRefresh?.currency)
-      : pickScenarioTriple(company.scenarios, scenRows, quoteCurrency || company.marketRefresh?.currency),
+    // 与信号表 / K 线同一套 pageScen（暂停情景已剥离），勿回读 company.scenarios 极端存档
+    research: pickScenarioTriple(pageScen.scenarios, null, quoteCurrency || company.marketRefresh?.currency),
     researchPrice: price,
     researchLabel: pageScen.label,
   })
@@ -504,6 +506,9 @@ export default function CompanyDetail(): JSX.Element {
           <h2 id="cd-group-valuation-title" className="cd-group__title">估值与情景</h2>
           <ReconcileCard rec={valuationReconcile} />
           <Card title="三情景估值" id="company-scenarios">
+            {pageScen.source === 'research' && company.scenarios?.some(s => isPausedScenarioChange(s.change)) && (
+              <p className="rn-footnote">标注「待重估」的价格仅供查阅历史假设，已从本页的估值信号、图表和估值对账中排除。</p>
+            )}
             {pageScen.source === 'note' && !pageScen.researchMatches ? (
               <>
                 <DataTable label="三情景估值" heads={['情景', '情景价', '相对价格锚点', '来源']}
@@ -519,7 +524,7 @@ export default function CompanyDetail(): JSX.Element {
               <DataTable label="三情景估值" heads={['情景（概率）', '盈利与倍数假设', '隐含价', '相对现价', '触发 / 证伪']}
                 rows={company.scenarios.map(r => [
                   <span className="rn-nowrap">{r.name}{r.prob ? `（${r.prob}）` : ''}</span>,
-                  <span className="rn-cell-wide">{r.assumption}{r.multiple && (firstCoverage
+                  <span className="rn-cell-wide">{r.assumption}{r.multiple && (firstCoverage || cnRevalued
                     ? <><br /><strong>{r.multiple}</strong></>
                     : `；倍数 ${r.multiple}`)}</span>,
                   <strong className="rn-strong rn-nowrap">{scenarioPriceText(r.price)}</strong>,
@@ -532,7 +537,9 @@ export default function CompanyDetail(): JSX.Element {
               scenText ? <p className="rn-text">{displayMissing(scenText)}</p> : pending('三情景估值表')
             )}
             {pageScen.source === 'note' && pageScen.researchMatches && <p className="rn-footnote cd-scenarios-source">三档情景价即{pageScen.label}，与页首情景卡、信号表、K 线价位和估值对账同一套。</p>}
-            <p className="rn-footnote">{firstCoverage
+            <p className="rn-footnote">{cnRevalued
+              ? '按 2027 年底的盈利、普通股权益或收入假设除以估值股本，再乘对应倍数。情景价未折现，不含股息和交易成本。'
+              : firstCoverage
               ? '情景价对应 2027 年底，按每股盈利乘市盈率或每股收入乘市销率估算，并按股价币种列示。未计股息和交易费用，未折现至今日。'
               : '情景价 = 正常化 EPS × 合理倍数，为研究假设，不是目标价；概率与期望收益如有，也不是历史回测胜率。'}</p>
           </Card>

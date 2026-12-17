@@ -35,6 +35,19 @@ describe('全公司估值交付数据', () => {
         for (const method of r.methods) {
           if (!method.values) continue
           const inputs = method.inputs
+          if (Array.isArray(inputs.totals)) {
+            expect(r.currency).toBe('CNY')
+            expect(inputs.fiscalYear).toBe(2027)
+            expect(inputs.shares).toBeGreaterThan(0)
+            const multiples = inputs.multiples as number[]
+            const totals = inputs.totals
+            expect(totals).toHaveLength(3)
+            expect(multiples).toHaveLength(3)
+            method.values.forEach((v, i) => {
+              expect(Math.abs(v - totals[i] / Number(inputs.shares) * multiples[i]), r.key).toBeLessThanOrEqual(.005001)
+            })
+            continue
+          }
           // 逐家建模的每股数值仍用报表币，独立核对预测财年、报价换算和三档价。
           if (Array.isArray(inputs.perShare)) {
             expect(['PE', 'PS']).toContain(method.name)

@@ -1,7 +1,7 @@
 /** 情景价严格解析：不编中点、不吞无关数字。 */
 
 import type { Company } from '../../data/companies'
-import { scenarioPriceText, type ScenarioPrice } from '../../data/scenarioPrice'
+import { PAUSED_SCENARIO_CHANGE, scenarioPriceText, type ScenarioPrice } from '../../data/scenarioPrice'
 import type { NoteOverride } from '../../data/noteOverrides'
 import {
   compareValuation,
@@ -74,6 +74,33 @@ export type ScenarioTriple = {
   bull?: ScenarioEntry
 }
 
+/** 行情刷新给程序化／撤回模型打的暂停标记（见 companyMarketRefresh）；数值可留作存档，不进信号/K线/头部刻度。 */
+export function isPausedScenarioChange(change?: string | null): boolean {
+  return change === PAUSED_SCENARIO_CHANGE
+}
+
+type ResearchScenario = { name: string; price: ScenarioPrice; change?: string | null }
+
+/** 计算入口用：暂停情景改成 missing，保留说明；三情景表仍应读原始 company.scenarios。 */
+export function scenariosForCalc(
+  scenarios?: ResearchScenario[] | null,
+): ResearchScenario[] | undefined {
+  if (!scenarios?.length) return scenarios ?? undefined
+  if (!scenarios.some(s => isPausedScenarioChange(s.change) && s.price.status === 'ok')) return scenarios
+  return scenarios.map(s => {
+    if (!isPausedScenarioChange(s.change) || s.price.status !== 'ok') return s
+    return {
+      ...s,
+      price: {
+        status: 'missing',
+        value: null,
+        currency: s.price.currency ?? null,
+        note: s.price.note || '原模型已暂停，待重估',
+      },
+    }
+  })
+}
+
 const NAME_BEAR = /悲观|Bear|熊|低/i
 const NAME_BASE = /基准|Base|基本/i
 const NAME_BULL = /乐观|Bull|牛|高/i
@@ -98,7 +125,7 @@ export function scenarioParsed(p: ScenarioPrice, currency?: string): ParsedScena
 }
 
 export function pickScenarioTriple(
-  scenarios?: { name: string; price: ScenarioPrice }[] | null,
+  scenarios?: ResearchScenario[] | null,
   rows?: [string, string, string, string][] | null,
   currency?: string,
 ): ScenarioTriple {
@@ -109,8 +136,9 @@ export function pickScenarioTriple(
     else if (NAME_BASE.test(name)) out.base = entry
     else if (NAME_BULL.test(name)) out.bull = entry
   }
-  if (scenarios?.length) scenarios.forEach(s => put(s.name, scenarioParsed(s.price, currency)))
-  else if (rows?.length) {
+  if (scenarios?.length) {
+    for (const s of scenariosForCalc(scenarios) ?? []) put(s.name, scenarioParsed(s.price, currency))
+  } else if (rows?.length) {
     rows.forEach(([name, price]) => {
       const parsed0 = parseScenarioPrice(price)
       // 指标「Bear / Base / Bull」拆出的文本：单值只显示币种+数字
@@ -225,7 +253,7 @@ type HeaderScenarioInput = {
   marketRefresh?: Company['marketRefresh']
   price?: number
   currency?: string
-  scenarios?: { name: string; price: ScenarioPrice }[] | null
+  scenarios?: ResearchScenario[] | null
   scenRows?: [string, string, string, string][] | null
   researchAsOf?: string
   /** 专题笔记覆盖（src/data/noteOverrides.json）；有评级时整卡改用笔记 */
@@ -353,13 +381,14 @@ function resolveModelBundle(input: HeaderScenarioInput): HeaderScenarioBundle {
     }
   }
 
+  // 暂停程序化／撤回情景只留存档，不进头部刻度与折溢价（pickScenarioTriple 内已剥离）
   const triple = pickScenarioTriple(scenarios, scenRows, currency)
   const baseValue = triple.base?.parsed.kind === 'point' ? triple.base.parsed.value : undefined
-  const hasAny = !!(triple.bear || triple.base || triple.bull)
+  const hasAny = [triple.bear, triple.base, triple.bull].some(e => e != null && e.parsed.kind !== 'none')
   return {
     source: hasAny ? 'research' : 'none',
     title: researchTitle(researchAsOf),
-    triple,
+    triple: hasAny ? triple : {},
     price,
     baseValue,
     premiumLabel: formatPremiumVsBase(premiumToBase(price, baseValue)),
@@ -433,18 +462,21 @@ const SCENARIO_NAMES = ['悲观', '基准', '乐观'] as const
  */
 export function resolvePageScenarios(input: {
   note?: NoteOverride
-  research?: { name: string; price: ScenarioPrice }[]
+  research?: ResearchScenario[]
   researchAsOf?: string
   currency?: string
 }): PageScenarioSet {
   const { note, research, researchAsOf, currency } = input
   const researchDate = dateOnlyOf(researchAsOf)
+  // 信号表 / K 线 / 估值对账用剥离后的情景；三情景表仍读 company.scenarios 原文（含「待重估」存档）
+  const researchForCalc = scenariosForCalc(research)
   if (!note?.rating || !note.scenarios) {
-    return { source: 'research', scenarios: research, label: researchSourceLabel(researchAsOf), asOf: researchDate }
+    return { source: 'research', scenarios: researchForCalc, label: researchSourceLabel(researchAsOf), asOf: researchDate }
   }
   const values = note.scenarios
   const ccy = (note.currency || currency || null) as ScenarioPrice['currency']
-  const t = pickScenarioTriple(research, null, currency)
+  // 存档即使与新笔记同价，也不能代替有效的笔记情景。
+  const t = pickScenarioTriple(researchForCalc, null, currency)
   const orig = [t.bear, t.base, t.bull]
   // 港股 / ADR 估值层已把笔记情景写进研究情景表（带假设与倍数）：数值相同即同一套，沿用原表条目（保留口径备注）
   const researchMatches = orig.every((e, i) => e?.parsed.kind === 'point' && Math.abs(e.parsed.value - values[i]) < 0.005)

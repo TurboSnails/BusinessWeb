@@ -28,7 +28,9 @@ describe('NOTES 索引', () => {
       expect(n.tags.length, n.slug).toBeGreaterThan(0)
       const file = publicFile(`notes/${n.slug}.md`)
       expect(existsSync(file), n.slug).toBe(true)
-      expect(readFileSync(file, 'utf8').startsWith('---'), n.slug).toBe(false)
+      const body = readFileSync(file, 'utf8')
+      expect(body.startsWith('---'), n.slug).toBe(false)
+      expect(n.summary + '\n' + body, n.slug).not.toMatch(/(短期|中期|长期)\1/)
     }
   })
 

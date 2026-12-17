@@ -28,7 +28,7 @@ const TOP_SECTIONS: SectionDef[] = [
     note: '净值为实际披露净值（分红再投资口径），按披露日计算，不用估算净值。债基净值走势平滑，RSI 常年偏高，「超买」不等于该卖出，技术指标对债基参考价值有限。',
   },
 ]
-const GROUP_SECTIONS: SectionDef[] = INDUSTRY_GROUPS.map(g => ({ id: g.id, title: g.name, level: 3, profileLabel: '主要持仓' }))
+const GROUP_SECTIONS: SectionDef[] = INDUSTRY_GROUPS.map(g => ({ id: g.id, title: g.name, level: 3, profileLabel: '权重分布' }))
 
 const SECTION_OPTIONS: SectionOption[] = [
   { value: 'all', label: '全部', count: ROWS.length },
@@ -142,6 +142,9 @@ export default function IndustryEtf(): JSX.Element {
                 : `显示 ${groupViews.length} 个行业组 · ${industryShown} / ${TOTAL_ETF_COUNT} 只 ETF`}
             </span>
           </div>
+          <p className="etf-other-note etf-section-note">
+            权重日期与行情日期分开标注。前十分组按主要业务归类，可能只覆盖部分成分。指数分组占指数总权重，基金分组占基金净值。计算依据见各只基金的研究笔记。
+          </p>
           {groupViews.map(({ def, rows }) => (
             <ListSection key={def.id} def={def} views={rows} sort={sort} onSort={onHeaderSort} asOf={summary.asOf} />
           ))}

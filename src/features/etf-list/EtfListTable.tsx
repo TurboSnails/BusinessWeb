@@ -156,7 +156,12 @@ function ProfileCell({ view, expanded, onToggle }: { view: EtfView; expanded: bo
     const shown = open ? view.holdings : view.holdings.slice(0, 3)
     const rest = view.holdings.length - 3
     return (
-      <td className="etf-c-profile" data-label="持仓">
+      <td className="etf-c-profile" data-label="权重分布">
+        {view.weights && (
+          <div className="etf-weight-source">
+            {view.weights.weightBasis} · <time dateTime={view.weights.weightAsOf}>{view.weights.weightAsOf}</time>
+          </div>
+        )}
         <ul className="etf-holdings" title={view.holdings.join('、')}>
           {shown.map((text, i) => {
             const h = splitHolding(text)
