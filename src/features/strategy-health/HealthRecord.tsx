@@ -1,3 +1,6 @@
+import { useState } from 'react'
+import { measure } from './metrics'
+import { behind } from './health'
 import { Link } from 'react-router-dom'
 import { ChevronDown } from 'lucide-react'
 import { VERDICT_TEXT } from '../strategy-lab/monitor/records'
@@ -13,15 +16,26 @@ const span = (n:number) => n+' 天'
 const pts = (x:number) => percent(x,' 个百分点')
 
 function Readings({row}:{row:Health}) {
-  const {metrics:m,path,under}=row
+  const [selection,select]=useState('')
+  const {path}=row
+  const choice=path?.choices?.find(c=>c.label===selection)
+  const m=choice ? measure(choice.points) : row.metrics
+  const under=choice && m ? behind(m) : row.under
   if (!m || !path || !under) return null
   const {lag,drawdown:d}=m
   return <>
+    {path.choices?.length ? <label className="sh-choose">切换对照
+      <select value={choice?.label??''} onChange={e=>select(e.target.value)}>
+        <option value="">{path.basis} · 默认</option>
+        {path.choices.map(c=><option key={c.label} value={c.label}>{c.label}</option>)}
+      </select>
+    </label> : null}
+    {choice && <p>{choice.label} · 策略 {percent(m.strategy)} · {choice.benchmark??path.benchmark} {percent(m.benchmark)}。上方摘要保留默认对照。</p>}
     <p className="sh-interpret">{m.excess===0?'累计与基准持平':m.excess>0?'累计领先基准 '+pts(m.excess).slice(1):
       '累计落后基准 '+pts(m.excess).slice(1)+'，上次不落后是 '+under.start+'，截至末次观测 '+span(under.days)}。
       {lag.days>0?'相对净值从 '+lag.peak+' 的高点回落 '+percent(lag.current).slice(1)+'，已有 '+span(lag.days)+' 未收复。':'相对净值位于区间高点。'}
     </p>
-    <HealthChart metrics={m} benchmark={path.benchmark}/>
+    <HealthChart key={selection} metrics={m} benchmark={choice?.benchmark??path.benchmark} daily={path.cadence==='daily'}/>
     <div className="sh-panes">
       <div><h3>策略回撤</h3>
         <dl>
@@ -49,7 +63,7 @@ function Readings({row}:{row:Health}) {
 export function HealthRecord({row,open,toggle}:{row:Health;open:boolean;toggle:()=>void}) {
   const {record:r,evaluation:e,metrics:m,path,problem,under}=row
   const titleId='health-'+r.id
-  const badge=row.failed?'前推不成立':problem?'数据待核':row.due?'复核日已到':row.trailing?'累计落后':m?'前推中':STATUS_TEXT[e.status]
+  const badge=row.failed?'前推不成立':problem?'数据待核':row.due?'复核日已到':row.trailing?'累计落后':m?(path?.reference?'参考对照':'前推中'):path?.mode==='restricted'?'暂不展示':path?.mode==='waiting'?'等待结算':STATUS_TEXT[e.status]
   return <article className="sh-record" aria-labelledby={titleId}>
     <h2 id={titleId}><button onClick={toggle} aria-expanded={open}>
       <span className="sh-name"><small>{r.ledger.split(/[（ ·]/)[0]} · {r.market}</small>{r.name}</span>
@@ -65,15 +79,23 @@ export function HealthRecord({row,open,toggle}:{row:Health;open:boolean;toggle:(
         <div>{problem?'末次回撤':'当前回撤'}<b>{percent(m.drawdown.current)}</b></div>
         <div>未收复<b>{span(m.drawdown.days)}</b></div>
       </div>
-      <small>{problem?'仅供回看 · ':''}{m.trail[0].date} 至 {m.trail.at(-1)?.date} · {m.trail.length-1} 段收益 · 对照 {path?.benchmark}</small>
-    </> : <p>{r.id==='crypto-l039'?'揭盲前仅看留档完整度和信号，不展示前推收益与回撤。':e.accumulated}</p>}
+      <small>{problem?'仅供回看 · ':''}{path?.reference?'参考对照 · ':''}{m.trail[0].date} 至 {m.trail.at(-1)?.date} · {m.trail.length-1} 段收益 · {path?.basis} · 对照 {path?.benchmark}</small>
+    </> : <>
+      {path?.benchmark && <small>{path.basis} · 对照 {path.benchmark}</small>}
+      {!row.issue && <p>{path?.error || e.accumulated}</p>}
+    </>}
     {row.results.map(f=><p key={f.label}><strong>前推记录 · {f.label}</strong>　{f.date}</p>)}
     {row.due && <p className="sh-warning">已到 {row.due.date} 复核节点 · {row.due.label}</p>}
     {problem && <p className="sh-warning">{row.issue || row.stale || e.checks.find(c=>c.status==='broken'||c.status==='lagging')?.detail || '数据读取异常'}。请先核对数据。</p>}
     {open && <div className="sh-detail">
       <Readings row={row}/>
+      {row.estimate && <div className="sh-interpret">
+        <strong>月中试算 · {row.estimate.period}</strong>
+        <p>以下收益未扣调仓成本，不计入前推净值。</p>
+        {row.estimate.pairs.map(pair=><p key={pair.label+pair.benchmark}>{pair.label} {percent(pair.nav)} · {pair.benchmark} {percent(pair.hold)}</p>)}
+      </div>}
       {!m && <p>{e.latest}</p>}
-      {!m && path && !row.issue && <small>{path.error}</small>}
+      {!m && path?.note && <small>{path.note}</small>}
       <div className="sh-checks">
         <h3>前推记录与复核条件</h3>
         <p>{r.start} · {e.accumulated}</p>

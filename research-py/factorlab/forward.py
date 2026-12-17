@@ -169,12 +169,34 @@ def month_key(ts) -> str:
     return f"{t.year:04d}-{t.month:02d}"
 
 
+# 与判定口径对应的两腿列（evaluate.quantile_analysis：tmu_x = top_x − univ_x）
+LEG_COLUMNS = {"tmu_cap": ("top_cap", "univ_cap"), "tmu_ew": ("top_ew", "univ_ew")}
+LEG_TOL = 1e-9
+
+
+def legs_for_metric(res, metric: str) -> pd.DataFrame | None:
+    """取判定口径对应的两腿真实月收益（top = 前 20% 组合，univ = 股票池）。
+
+    只读 EvalResult.series 里已有的 top_*/univ_* 列，不重算；缺列返回 None。
+    两腿之差须与判定口径 ret 一致（容差 1e-9），不一致的月份不返回。
+    """
+    cols = LEG_COLUMNS.get(metric)
+    s = getattr(res, "series", None)
+    if cols is None or s is None or any(c not in s.columns for c in cols) or metric not in s.columns:
+        return None
+    legs = pd.DataFrame({"top": s[cols[0]], "univ": s[cols[1]]})
+    ok = np.isfinite(legs["top"]) & np.isfinite(legs["univ"]) & ((legs["top"] - legs["univ"] - s[metric]).abs() <= LEG_TOL)
+    return legs[ok]
+
+
 def build_rows_from_series(rets: pd.Series, existing: list[dict] | None = None,
-                           now: datetime | None = None) -> list[dict]:
+                           now: datetime | None = None, legs: pd.DataFrame | None = None) -> list[dict]:
     """由判定口径月收益序列生成（或追加）冻结行。
 
     rets：索引为期末日期（与 EvalResult.series 一致），值为该月判定口径收益。
     已有行按 month 保留原样；只追加新月份。累计统计按截至该月的全部收益重算。
+    legs：可选，列 top / univ，索引同 rets；只给「本次新增」月份的行额外写
+    top_ret / univ_ret（两腿真实月收益，不是超额）。其余字段与旧行定义不变。
     """
     now = now or datetime.now(timezone.utc)
     frozen_at = now.isoformat(timespec="seconds")
@@ -204,6 +226,11 @@ def build_rows_from_series(rets: pd.Series, existing: list[dict] | None = None,
         }
         if m in by_month:
             continue  # 已冻结，不改写；违规由 frozen_violations 在合并后检测
+        if legs is not None and dt in legs.index:
+            top, univ = float(legs.at[dt, "top"]), float(legs.at[dt, "univ"])
+            if np.isfinite(top) and np.isfinite(univ) and abs(top - univ - float(ret)) <= LEG_TOL:
+                row["top_ret"] = top
+                row["univ_ret"] = univ
         by_month[m] = row
         out.append(row)
     out.sort(key=lambda r: r["month"])
@@ -401,10 +428,13 @@ def run_forward(market: str = "cn", *, prereg: str | None = None, out: Path | No
                 kw.update(panel=panel, securities=securities)
             res = evaluate_factor(market, name, **kw)
             rets = series_for_metric(res, metric)
+            legs = legs_for_metric(res, metric)
             # 防御：只保留锁箱 end 之后的期末
             if lockbox_end is not None:
                 rets = rets[rets.index > lockbox_end]
-            rows = build_rows_from_series(rets, prev_rows)
+                if legs is not None:
+                    legs = legs[legs.index > lockbox_end]
+            rows = build_rows_from_series(rets, prev_rows, legs=legs)
             if len(rets) == 0:
                 err = "前推区尚无已完成调仓期"
         except PermissionError as e:

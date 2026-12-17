@@ -31,7 +31,7 @@ export function givebackSeries(relative: number[]): number[] {
   })
 }
 
-export function HealthChart({ metrics, benchmark }: { metrics: Metrics; benchmark: string }) {
+export function HealthChart({ metrics, benchmark, daily=true }: { metrics: Metrics; benchmark: string; daily?: boolean }) {
   const uid = useId()
   const trail = metrics.trail
   const n = trail.length
@@ -128,7 +128,7 @@ export function HealthChart({ metrics, benchmark }: { metrics: Metrics; benchmar
       </svg>
 
       <div className="shc-scrub">
-        <button type="button" className="shc-step" aria-label="前一日" disabled={idx <= 0} onClick={() => move(-1)}>
+        <button type="button" className="shc-step" aria-label={daily?'前一日':'前一期'} disabled={idx <= 0} onClick={() => move(-1)}>
           ‹
         </button>
         <input
@@ -139,11 +139,11 @@ export function HealthChart({ metrics, benchmark }: { metrics: Metrics; benchmar
           max={n - 1}
           step={1}
           value={idx}
-          aria-label="逐日核对"
+          aria-label={daily?'逐日核对':'逐期核对'}
           aria-valuetext={`${cur.date}`}
           onChange={e => setPicked(Number(e.target.value))}
         />
-        <button type="button" className="shc-step" aria-label="后一日" disabled={idx >= n - 1} onClick={() => move(1)}>
+        <button type="button" className="shc-step" aria-label={daily?'后一日':'后一期'} disabled={idx >= n - 1} onClick={() => move(1)}>
           ›
         </button>
       </div>

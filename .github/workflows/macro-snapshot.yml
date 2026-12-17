@@ -125,11 +125,26 @@ jobs:
             echo "::error::Style-rotation shadow refresh failed (exit $code); other data is still committed, the job fails at the end"
             echo "SHADOW_FAILED=${SHADOW_FAILED:+$SHADOW_FAILED, }style-rotation" >> "$GITHUB_ENV"
           fi
+      - name: Append paired US ETF returns for strategy monitoring
+        shell: bash
+        run: |
+          if ! node scripts/strategy-health-prices.mjs; then
+            echo "::error::Missing paired adjusted closes, retained the previous series"
+            echo "SHADOW_FAILED=${SHADOW_FAILED:+$SHADOW_FAILED, }strategy-health-prices" >> "$GITHUB_ENV"
+          fi
+      - name: Append settled three-market returns
+        shell: bash
+        run: |
+          if ! timeout 180 node scripts/strategy-three-returns.mjs; then
+            echo "::error::Three-market returns could not be matched to frozen weights"
+            echo "SHADOW_FAILED=${SHADOW_FAILED:+$SHADOW_FAILED, }strategy-three-returns" >> "$GITHUB_ENV"
+          fi
       - name: Commit if changed
         id: commit
         shell: bash
         run: |
           set -euo pipefail
+          git add data-raw/strategy-health/us.json data-raw/strategy-health/three.json
           git add public/data/macro-us.json public/data/macro-cn.json public/data/macro-hk.json public/data/index-history.json public/data/macro-posture.json public/data/macro-posture-candidates.json data-raw/macro-posture-vintages/ data-raw/macro-posture-vintage-history/ public/data/macro-posture-market.json data-raw/macro-posture-market/ public/data/macro-posture-daily.json data-raw/macro-posture-daily/ public/data/market-radar.json public/data/market-radar-summary.json public/data/combined-strategy.json data-raw/market-radar/ public/data/vol-target-shadow.json public/data/late-cycle-shadow.json public/data/defensive-tilt-shadow.json data-raw/defensive-tilt-shadow/ public/data/sector-rotation-shadow.json data-raw/sector-rotation-shadow/ public/data/style-rotation-shadow.json data-raw/style-rotation-shadow/ public/data/three-market-votes.json public/data/ah-radar-forward/l125.json public/data/stress-signal.json
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"

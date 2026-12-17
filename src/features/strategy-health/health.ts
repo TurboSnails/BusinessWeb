@@ -1,3 +1,6 @@
+import { rotationEstimate } from './rotations'
+import { additional } from './extraPaths'
+import type { Forward } from './forward'
 import { isCalendarDate } from '../../utils/datasetEnvelope'
 import { MONITOR_RECORDS, type Evaluation, type LoadedMap, type MonitorRecord, type SourceKey } from '../strategy-lab/monitor/records'
 import { FRESHNESS, monthEnd, readingStatus, todayOf } from '../strategy-lab/monitor/freshness'
@@ -84,7 +87,7 @@ function stressStatus(raw:unknown,now:Date):Evaluation {
     latest:observed?'最后冻结日 '+observed:'等待首个可用收盘。历史回测不计入前推。',gauges:[]}
 }
 
-export type Inputs = LoadedMap & {stress?:unknown}
+export type Inputs = LoadedMap & {stress?:unknown;etfArchive?:unknown}
 export function assess(record:MonitorRecord, loaded:Inputs, now:Date) {
   const today=todayOf(now)
   const key=record.sources[0]
@@ -92,43 +95,49 @@ export function assess(record:MonitorRecord, loaded:Inputs, now:Date) {
   const raw=isV3 ? loaded.stress : loaded[key]?.data
   let evaluation:Evaluation
   try { evaluation=isV3 ? stressStatus(raw,now) : record.evaluate(loaded,now) } catch { evaluation=broken }
-  let path:ReturnType<typeof readPath>|undefined
+  let path:Forward|undefined
   let metrics:Metrics|null=null
   let issue=''
-  if (isV3 || paired.has(key)) {
-    try {
-      path=isV3 ? v3Path(raw,today) : readPath(key,raw,today)
+  try {
+    if (isV3 || paired.has(key)) {
+      const p=isV3 ? v3Path(raw,today) : readPath(key,raw,today)
+      path={...p,basis:record.name,cadence:'daily',mode:p.waiting?'waiting':p.error?'invalid':'ready'}
       const data=obj(raw)
       const asOf=str(data?.asOf)
       if (!raw || (!isV3 && loaded[key]?.error)) issue='前推账本读取失败'
-      else if (!isV3 && (data?.status!=='complete' || !asOf || !isCalendarDate(asOf) || asOf>today)) {
+      else if (!isV3 && (data?.status!=='complete' || !asOf || !isCalendarDate(asOf) || asOf>today))
         issue='前推账本未完整更新或日期异常'
-      } else if (!path.error) {
-        metrics=measure(path.points)
-        if (!metrics) issue='无法核对净值序列'
-      } else if (!path.waiting || (!isV3 && evaluation.status!=='pending')) issue=path.error
-    } catch {issue='无法核对净值序列'}
-  }
+      else if (p.waiting && !isV3 && evaluation.status!=='pending') issue=p.error??'前推账本缺失'
+    } else path=additional(record,loaded,today)
+    if (!issue && path.mode==='invalid') issue=path.error||'前推数据异常'
+    if (!issue && path.mode==='ready') {
+      metrics=measure(path.points)
+      if (!metrics) issue='无法核对净值序列'
+    }
+  } catch {issue='无法核对净值序列'}
   if (issue) evaluation={...broken, checks:evaluation.checks}
   const last=metrics?.trail.at(-1)?.date
-  const stale=last && readingStatus({observed:last,threshold:FRESHNESS.dailyQuote,now,market:isV3?'us':'cn'})
+  const us=isV3 || ['macro','vt3','refill','late'].includes(key)
+  const stale=last && path?.cadence!=='event' && readingStatus({observed:last,
+    threshold:path?.cadence==='monthly'?FRESHNESS.monthly:FRESHNESS.dailyQuote,now,market:us?'us':'cn'})
   const problem=missed(evaluation.status) || !!issue || (!!stale && missed(stale.status))
-  const results=!isV3 && (!paired.has(key) || metrics) ? findings(key,raw,last??today) : []
+  const results=!isV3 && !issue && (!paired.has(key) || metrics) ? findings(key,raw,paired.has(key)?last??today:today) : []
   const failed=results.some(r=>r.failed)
   const settled=paired.has(key) && results.some(r=>r.failed || r.label==='前推确认')
   const reviews=settled ? [] : record.reviews.filter(r=>!r.label.startsWith('已解封'))
   const due=reviews.find(r=>endOf(r.date)<=today && !results.some(s=>s.date>=endOf(r.date)))
   const next=reviews.find(r=>endOf(r.date)>today)
   const under=metrics ? behind(metrics) : null
-  return {record, evaluation, path, metrics, under, issue, problem, results, failed, due, next,
+  const estimate=!problem && path?.mode==='waiting' ? rotationEstimate(key,raw,today) : undefined
+  return {record, evaluation, path, estimate, metrics, under, issue, problem, results, failed, due, next,
     stale:stale && missed(stale.status) ? stale.detail : '',
     review:failed || !!due,
-    trailing: !problem && !!under && under.observations>0,
+    trailing: !path?.reference && !problem && !!under && under.observations>0,
   }
 }
 export type Health = ReturnType<typeof assess>
 export const buildHealth = (loaded:Inputs,now:Date) =>
   [...MONITOR_RECORDS,stress].map(r=>assess(r,loaded,now)).sort((a,b)=>
     Number(b.failed)-Number(a.failed) || Number(b.review)-Number(a.review) ||
-    Number(!!b.metrics)-Number(!!a.metrics) || Number(b.problem)-Number(a.problem) ||
+    Number(!!b.metrics)-Number(!!a.metrics) || Number(!!a.path?.reference)-Number(!!b.path?.reference) || Number(b.problem)-Number(a.problem) ||
     (b.under?.days??0)-(a.under?.days??0))

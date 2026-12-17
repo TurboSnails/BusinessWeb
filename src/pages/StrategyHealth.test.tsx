@@ -42,3 +42,24 @@ it('单源可用仍能看落后、切换回吐、搜索和打开记录',async()=
   fireEvent.change(screen.getByRole('searchbox'),{target:{value:'找不到'}})
   expect(screen.getByText(/没有符合搜索条件/)).toBeTruthy()
 })
+
+it('参考曲线不参与正式落后及回撤筛选，76 只 ETF 可独立核对',async()=>{
+  const {loadDataJson}=await import('../utils/dataJson')
+  const asOf='2026-12-01', base='2026-11-30'
+  const items=Array.from({length:76},(_,i)=>({code:String(510000+i),name:'测试基金'+i}))
+  vi.mocked(loadDataJson).mockImplementation(async file=>file==='forward-etfs.json'?{
+    version:1,rows:[[asOf,base,items.map((i,n)=>[i.code,base,n ? 0.99 : 0.95,1])]],
+  }:null)
+  vi.mocked(loadSource).mockImplementation(async key=>key==='etf'?{data:{
+    status:'complete',asOf,latest:{asOf,complete:true,items},
+  }}:{error:'断网'})
+  const nav=await show('?view=reference')
+  expect(within(nav).getByRole('button',{name:/参考对照/}).textContent).toContain('1')
+  expect(within(nav).getByRole('button',{name:/可比净值/}).textContent).toContain('0')
+  expect(within(nav).getByRole('button',{name:/回撤未恢复/}).textContent).toContain('—')
+  fireEvent.change(screen.getByRole('combobox'),{target:{value:'510000 测试基金0'}})
+  expect(screen.getByText(/策略 −5.00%/)).toBeTruthy()
+  expect(screen.getByText(/累计落后基准 5.00 个百分点/)).toBeTruthy()
+  fireEvent.click(within(nav).getByRole('button',{name:/等待结算/}))
+  expect(screen.queryByRole('combobox')).toBeNull()
+})

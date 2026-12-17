@@ -17,11 +17,12 @@ function useReadings() {
     const ctrl=new AbortController()
     const fresh=attempt>0
     const read=async()=>{
-      const [entries,stress]=await Promise.all([
+      const [entries,stress,etfArchive]=await Promise.all([
         Promise.all(sources.map(async key=>[key,await loadSource(key,ctrl.signal,fresh)] as const)),
         loadDataJson('stress-signal.json',{signal:ctrl.signal,fresh}).catch(()=>null),
+        loadDataJson('forward-etfs.json',{signal:ctrl.signal,fresh}).catch(()=>null),
       ])
-      if (!ctrl.signal.aborted) setRows(buildHealth({...Object.fromEntries(entries),stress},new Date()))
+      if (!ctrl.signal.aborted) setRows(buildHealth({...Object.fromEntries(entries),stress,etfArchive},new Date()))
     }
     void read()
     return ()=>ctrl.abort()
@@ -31,9 +32,12 @@ function useReadings() {
 
 const groups = [
   ['all','全部记录',()=>true],
-  ['paired','可比净值',(r:Health)=>!!r.metrics],
+  ['paired','可比净值',(r:Health)=>!!r.metrics && !r.path?.reference],
+  ['reference','参考对照',(r:Health)=>!!r.metrics && !!r.path?.reference],
+  ['waiting','等待结算',(r:Health)=>!r.problem && r.path?.mode==='waiting'],
+  ['restricted','暂不展示',(r:Health)=>!r.problem && r.path?.mode==='restricted'],
   ['behind','累计落后',(r:Health)=>r.trailing],
-  ['recovery','回撤未恢复',(r:Health)=>!r.problem && !!r.metrics?.drawdown.days],
+  ['recovery','回撤未恢复',(r:Health)=>!r.problem && !r.path?.reference && !!r.metrics?.drawdown.days],
   ['review','需复核',(r:Health)=>r.review],
   ['data','数据待核',(r:Health)=>r.problem],
 ] as const
@@ -46,7 +50,7 @@ function Board({rows}:{rows:Health[]}) {
   const matches=rows.filter(group[2]).filter(({record:r})=>[r.ledger,r.market,r.name,r.id].join(' ').toLowerCase().includes(search))
   const selected=params.get('strategy')
   const active=selected===null ? matches.find(r=>r.metrics)?.record.id : selected
-  const fresh=rows.filter(r=>r.metrics && !r.problem)
+  const fresh=rows.filter(r=>r.metrics && !r.path?.reference && !r.problem)
   const recovering=fresh.filter(r=>r.metrics?.drawdown.days)
   const failures=rows.filter(r=>r.failed)
   const invalid=rows.filter(r=>r.problem)
@@ -61,7 +65,7 @@ function Board({rows}:{rows:Health[]}) {
     <section className="sh-overview" aria-label="前推监测概况">
       <strong>{failures.length ? failures.map(r=>r.record.name).join('、')+' 已有前推不成立记录' :
         review.length ? '已有策略到达复核节点' : fresh.length ? '目前仍在积累前推样本' : '暂无可用于当前比较的净值'}</strong>
-      <p>{fresh.length ? `${fresh.length} 项净值可比，其中 ${recovering.length} 项尚未收复高点。` : '目前无法判断累计落后和回撤恢复情况。'}{invalid.length ? invalid.length+' 项数据待核。' : ''}短期落后不等于策略失效。</p>
+      <p>{fresh.length ? `${fresh.length} 项净值可比，其中 ${recovering.length} 项尚未收复高点。` : '目前无法判断累计落后和回撤恢复情况。'}{invalid.length ? invalid.length+' 项数据待核。' : ''}参考对照单列，不计入累计落后和回撤未恢复。短期落后不等于策略失效。</p>
       <nav aria-label="监测筛选">{groups.map(([key,label,test])=>
         <button key={key} aria-pressed={key===group[0]} onClick={()=>{setQuery('');change(key)}}>
           {label}<b>{!fresh.length && (key==='behind'||key==='recovery')?'—':rows.filter(test).length}</b>
@@ -90,7 +94,7 @@ export default function StrategyHealth() {
       <details><summary>如何判断策略是否失效</summary>
         <p>只有前推账本明确写下的否定结论才标为“前推不成立”。复核日期到达、短期回撤或数据中断都不会改变仓位。原研究是否通过单独列示。</p>
         <p>累计收益差为同期策略收益减基准收益。连续落后从最近一次累计收益不低于基准的观测日算起。未收复从策略最近高点算起。均按自然日计到最后一个共同观测日，最长等待包含尚未结束的一段。</p>
-        <p>比较仅使用可配对的前推账本，不补历史回测，不将短期收益年化。可比净值包含标明仅供回看的旧记录，累计落后和回撤未恢复筛选会排除这些记录。账户实际盈亏见收益归因。</p>
+        <p>可比净值以已结算的配对记录为准。参考对照包含月中估算、事后匹配基准或与正式检验不同的观察口径。等待结算和暂不展示的记录不计为零收益。可比净值包含标明仅供回看的旧记录，累计落后和回撤未恢复筛选会排除这些记录。账户实际盈亏见收益归因。</p>
       </details>
       <Link to="/invest/strategy-lab?tab=forward">前推日历与研究依据 ↗</Link>
     </div>

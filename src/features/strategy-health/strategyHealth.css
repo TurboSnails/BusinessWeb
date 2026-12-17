@@ -13,7 +13,7 @@
 .sh-overview,.sh-record { background:var(--bg-card); padding:20px; border:1px solid var(--border-subtle); border-radius:16px; }
 .sh-overview { background:var(--accent-soft); }
 .sh-overview strong { font-size:20px; color:var(--accent-ink); }
-.sh-overview nav { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px; margin-top:16px; }
+.sh-overview nav { display:grid; grid-template-columns:repeat(9,minmax(0,1fr)); gap:8px; margin-top:16px; }
 .sh-overview nav button { text-align:left; padding:10px 14px; border:1px solid var(--border-subtle); border-radius:10px; background:var(--bg-card); font-size:14px; }
 .sh-overview nav button[aria-pressed=true] { background:var(--pine); color:var(--pine-ink); }
 .sh-overview b,.sh-stats b { display:block; font-size:24px; }
@@ -33,7 +33,9 @@
 .sh-panes dd { font-weight:600; }
 .sh-checks { border-top:1px solid var(--border-subtle); padding-top:12px; }
 .sh-page details p { margin-top:8px; }
-@media(max-width: 1023px) {
+.sh-choose { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+.sh-choose select { max-width:100%; font:inherit; color:inherit; border:1px solid var(--border-subtle); background:var(--bg-card); padding:8px; border-radius:8px; }
+@media(max-width: 1200px) {
   .sh-overview nav,.sh-stats { grid-template-columns:repeat(3,minmax(0,1fr)); }
 }
 @media(max-width: 767px) {
