@@ -14,6 +14,7 @@ it('九个仓位分组，候选与观察名单独立，披露手动覆盖和整�
   expect(screen.getByText(/9.92%/)).toBeTruthy()
   expect(seats[0].textContent).toContain('第二档目标 10%AVGO 60%MRVL 40%预算 $16,000')
   expect(seats[0].textContent).toContain('当前市值—实际占比—')
+  expect(seats[0].textContent).toContain('目标偏差—')
   expect(seats[0].textContent).toContain('AVGO $9,600 · MRVL $6,400')
   expect(seats[2].textContent).toContain('第二档目标 10%TSM预算 $16,000')
   expect(document.body.textContent).not.toMatch(/主题参考上限|主题约束|主题限额/)
@@ -57,6 +58,10 @@ it('按实际持有股数合并两只股票的盈亏和分母，待选仓不产�
   expect(seats[0].textContent).toContain('当前市值$15,722.59实际占比9.83%')
   expect(seats[5].textContent).toContain('当前市值$10,693.49实际占比6.68%')
 
+  expect(seats[0].textContent).toContain('目标偏差低配 0.17 个百分点')
+  expect(seats[5].textContent).toContain('目标偏差低配 0.32 个百分点')
+  expect(seats[7].textContent).toContain('目标偏差持平 0.00 个百分点')
+  expect(seats[8].textContent).toContain('目标偏差−10.00 个百分点（已预留）')
   // CBRS 上涨 50 美元，组合总市值（含现金）从 160,001 变为 169,401。其他仓位市值不变，占比降低。
   rerender(view(ownerMarks(OWNER_ENTRY, {}, {
     asOf: '2026-12-17 11:00:00', prices: { ...prices, CBRS: 177.04 }, previousClose,
@@ -65,4 +70,7 @@ it('按实际持有股数合并两只股票的盈亏和分母，待选仓不产�
   expect(seats[0].textContent).toContain('当前市值$15,722.59实际占比9.28%')
   expect(seats[5].textContent).toContain('当前市值$10,693.49实际占比6.31%')
   expect(seats[7].textContent).toContain('当前市值$11,195.52实际占比6.61%')
+  expect(seats[1].textContent).toContain('目标偏差超配 4.65 个百分点')
+  expect(seats[0].textContent).toContain('目标偏差低配 0.72 个百分点')
+  expect(seats[5].textContent).toContain('目标偏差低配 0.69 个百分点')
 })
