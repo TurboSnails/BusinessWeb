@@ -33,7 +33,7 @@
     }
   ],
   "asOf": "2026-11-30",
-  "generatedAt": "2026-12-17T22:47:09.561Z",
+  "generatedAt": "2026-12-18T01:38:17.865Z",
   "frequency": "monthly",
   "expectedLagDays": 45,
   "calendar": "cn",
@@ -80,8 +80,8 @@
             "percentile": 0.633333
           },
           "price": {
-            "value": 3992.54,
-            "date": "2026-12-17",
+            "value": 4010.55,
+            "date": "2026-12-18",
             "source": "index-history.json indexes.csi300.monthly"
           },
           "rate": {
