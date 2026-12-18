@@ -43,7 +43,7 @@
     },
     {
       "id": "advantage.factset.com",
-      "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_121126.pdf",
+      "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_121826.pdf",
       "fetchedAt": null
     },
     {
@@ -103,7 +103,7 @@
     }
   ],
   "asOf": "2026-12-18",
-  "generatedAt": "2026-12-18T13:55:45.458Z",
+  "generatedAt": "2026-12-18T22:50:04.967Z",
   "frequency": "daily",
   "expectedLagDays": 5,
   "calendar": "us",
@@ -28682,6 +28682,10 @@
         [
           "2026-12-14",
           -5.55
+        ],
+        [
+          "2026-12-16",
+          -5.85
         ]
       ]
     },
@@ -32139,6 +32143,10 @@
         [
           "2026-12-14",
           35.19
+        ],
+        [
+          "2026-12-16",
+          33.17
         ]
       ]
     },
@@ -35596,6 +35604,10 @@
         [
           "2026-12-14",
           -0.92
+        ],
+        [
+          "2026-12-16",
+          2.3
         ]
       ]
     },
@@ -39053,6 +39065,10 @@
         [
           "2026-12-14",
           24.8
+        ],
+        [
+          "2026-12-16",
+          21.1
         ]
       ]
     },
@@ -42366,10 +42382,6 @@
           315
         ],
         [
-          "2025-11-10",
-          302
-        ],
-        [
           "2025-11-11",
           302
         ],
@@ -43524,6 +43536,10 @@
         [
           "2026-12-16",
           389
+        ],
+        [
+          "2026-12-17",
+          371
         ]
       ]
     },
@@ -52179,7 +52195,7 @@
       "unit": "倍",
       "scope": "标普 500 FactSet 预期盈利，5 年历史均值 19.8 倍，10 年历史均值 19.1 倍",
       "frequency": "周频",
-      "source": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_121126.pdf",
+      "source": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_121826.pdf",
       "history": [
         [
           "2016-12-23",
@@ -52668,9 +52684,13 @@
         [
           "2026-12-11",
           16.6
+        ],
+        [
+          "2026-12-18",
+          16.9
         ]
       ],
-      "releasedAt": "2026-12-11",
+      "releasedAt": "2026-12-18",
       "benchmark5y": 19.8,
       "benchmark10y": 19.1
     },
@@ -54347,8 +54367,8 @@
     "spxEarningsNow": {
       "name": "标普 500 四季度盈利同比（预估）",
       "unit": "%",
-      "source": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_121126.pdf",
-      "scope": "标普 500；FactSet 2026 年 12 月 11 日周报，2026 年四季度盈利同比预估（财报季开始前全部为分析师预估）。每期取周报头条季度，财报季结束后切换到下一季度。",
+      "source": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_121826.pdf",
+      "scope": "标普 500；FactSet 2026 年 12 月 18 日周报，2026 年四季度盈利同比预估（财报季开始前全部为分析师预估）。每期取周报头条季度，财报季结束后切换到下一季度。",
       "frequency": "周频",
       "history": [
         [
@@ -54702,15 +54722,19 @@
         [
           "2026-12-11",
           29.4
+        ],
+        [
+          "2026-12-18",
+          29.1
         ]
       ],
-      "releasedAt": "2026-12-11"
+      "releasedAt": "2026-12-18"
     },
     "spxEarningsNextQuarter": {
       "name": "标普 500 一季度盈利增长预期",
       "unit": "%",
-      "source": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_121126.pdf",
-      "scope": "标普 500；FactSet 2026 年 12 月 11 日周报，2027 年一季度盈利同比预测（头条季度的下一季）",
+      "source": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_121826.pdf",
+      "scope": "标普 500；FactSet 2026 年 12 月 18 日周报，2027 年一季度盈利同比预测（头条季度的下一季）",
       "frequency": "周频",
       "history": [
         [
@@ -55064,15 +55088,19 @@
         [
           "2026-12-11",
           20.5
+        ],
+        [
+          "2026-12-18",
+          20.5
         ]
       ],
-      "releasedAt": "2026-12-11"
+      "releasedAt": "2026-12-18"
     },
     "spxEarningsThisYear": {
       "name": "标普 500 2026 年盈利增长预期",
       "unit": "%",
-      "source": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_121126.pdf",
-      "scope": "标普 500；FactSet 2026 年 12 月 11 日周报，2026 年日历年盈利同比预测（每年 1 月起切换到新的一年）",
+      "source": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_121826.pdf",
+      "scope": "标普 500；FactSet 2026 年 12 月 18 日周报，2026 年日历年盈利同比预测（每年 1 月起切换到新的一年）",
       "frequency": "周频",
       "history": [
         [
@@ -55426,15 +55454,19 @@
         [
           "2026-12-11",
           34.4
+        ],
+        [
+          "2026-12-18",
+          34.3
         ]
       ],
-      "releasedAt": "2026-12-11"
+      "releasedAt": "2026-12-18"
     },
     "spxEarningsNextYear": {
       "name": "标普 500 2027 年盈利增长预期",
       "unit": "%",
-      "source": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_121126.pdf",
-      "scope": "标普 500；FactSet 2026 年 12 月 11 日周报，2027 年日历年盈利同比预测（每年 1 月起切换到新的一年）",
+      "source": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_121826.pdf",
+      "scope": "标普 500；FactSet 2026 年 12 月 18 日周报，2027 年日历年盈利同比预测（每年 1 月起切换到新的一年）",
       "frequency": "周频",
       "history": [
         [
@@ -55696,9 +55728,13 @@
         [
           "2026-12-11",
           16.3
+        ],
+        [
+          "2026-12-18",
+          16.4
         ]
       ],
-      "releasedAt": "2026-12-11"
+      "releasedAt": "2026-12-18"
     },
     "spxForwardEpsChange": {
       "name": "标普 500 预期 EPS 较三季度末变化",
@@ -65746,6 +65782,10 @@
         [
           "2026-12-16",
           4.9
+        ],
+        [
+          "2026-12-17",
+          4.99
         ]
       ]
     },
@@ -87675,15 +87715,15 @@
         ],
         [
           "2026-12-16",
-          33.77
+          37.4
         ],
         [
           "2026-12-17",
-          33.77
+          40.43
         ],
         [
           "2026-12-18",
-          33.77
+          40.43
         ]
       ]
     },
@@ -87773,6 +87813,10 @@
         [
           "2026-12-17",
           10
+        ],
+        [
+          "2026-12-18",
+          14
         ]
       ]
     },
@@ -87862,6 +87906,10 @@
         [
           "2026-12-17",
           36.4
+        ],
+        [
+          "2026-12-18",
+          41.8
         ]
       ]
     },
@@ -87951,6 +87999,10 @@
         [
           "2026-12-17",
           38.6
+        ],
+        [
+          "2026-12-18",
+          41.8
         ]
       ]
     },
@@ -88226,6 +88278,10 @@
         [
           "2026-12-17",
           56.4
+        ],
+        [
+          "2026-12-18",
+          93.6
         ]
       ]
     },
@@ -88315,6 +88371,10 @@
         [
           "2026-12-17",
           15.4
+        ],
+        [
+          "2026-12-18",
+          13.4
         ]
       ]
     },
@@ -121625,10 +121685,6 @@
           4.903
         ],
         [
-          "2025-11-10",
-          7.152
-        ],
-        [
           "2025-11-12",
           5.886
         ],
@@ -122723,6 +122779,10 @@
         [
           "2026-12-17",
           19.502
+        ],
+        [
+          "2026-12-18",
+          0.468
         ]
       ]
     },
@@ -135366,10 +135426,6 @@
           4.938
         ],
         [
-          "2025-11-11",
-          5.0485
-        ],
-        [
           "2025-11-12",
           5.0895
         ],
@@ -136472,6 +136528,10 @@
         [
           "2026-12-17",
           5.4115
+        ],
+        [
+          "2026-12-18",
+          5.4665
         ]
       ]
     },
@@ -138355,10 +138415,6 @@
           4009.8
         ],
         [
-          "2025-11-11",
-          4116.3
-        ],
-        [
           "2025-11-12",
           4213.6
         ],
@@ -139461,6 +139517,10 @@
         [
           "2026-12-17",
           3734.6
+        ],
+        [
+          "2026-12-18",
+          3675.1
         ]
       ]
     },
@@ -141344,10 +141404,6 @@
           0.001231
         ],
         [
-          "2025-11-11",
-          0.001226
-        ],
-        [
           "2025-11-12",
           0.001208
         ],
@@ -142450,6 +142506,10 @@
         [
           "2026-12-17",
           0.001449
+        ],
+        [
+          "2026-12-18",
+          0.001487
         ]
       ]
     }

@@ -1608,5 +1608,19 @@
    "2026": 34.4,
    "2027": 16.3
   }
+ },
+ {
+  "date": "2026-12-18",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_121826.pdf",
+  "quarter": "Q4 2026",
+  "kind": "estimated",
+  "growth": 29.1,
+  "nextQuarter": "Q1 2027",
+  "nextGrowth": 20.5,
+  "fpe": 16.9,
+  "cy": {
+   "2026": 34.3,
+   "2027": 16.4
+  }
  }
 ]
