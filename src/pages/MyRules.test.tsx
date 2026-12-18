@@ -1,6 +1,6 @@
 import React from 'react'
 import { MemoryRouter } from 'react-router-dom'
-import { cleanup, render, screen, within } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import MyRules from './MyRules'
 import { monthTodo } from '../features/investment-plan/components/OwnerRulesCard'
@@ -32,6 +32,8 @@ describe('我的策略页', () => {
     const bear = monthTodo({ suggested: 85, tierLabel: '偏进攻', stocks: 87, refill: READING, broad: { ...broad, hs300Bull: false } })[3]
     expect(bear.reading).toBe('熊市（不开新仓）；4 只里该持有 3 只（沪深 300、中证 500、中证 1000）')
     expect(bear.todo).toBe('现在是熊市，规则不开新仓：想开始就等牛市里的下一个金叉再买；已经在持有的 3 只拿到死叉再卖')
+    const unknown = monthTodo({ suggested: null, tierLabel: null, stocks: 74, refill: null, broad: { ...broad, hs300Bull: null } })[3]
+    expect(unknown).toMatchObject({ reading: '市场状态待核实', todo: '等待市场状态更新' })
     const fresh = { ...broad, items: [...broad.items.slice(0, 3), { ...broad.items[3], pending: 'buy' as const }] }
     expect(monthTodo({ suggested: 85, tierLabel: '偏进攻', stocks: 87, refill: READING, broad: fresh })[3].todo).toBe('下一个交易日开盘买 创业板指')
   })
@@ -74,5 +76,30 @@ describe('我的策略页', () => {
     const now = within(card).getByTestId('ip-checklist-now').textContent ?? ''
     expect(now).toContain('长线合计 74%，波段合计 7%')
     expect(now).not.toContain('上限')
+  })
+
+  it('按市场缩小本月概览，保留规则原有链接', () => {
+    render(<MemoryRouter initialEntries={['/invest/my-rules']}><MyRules /></MemoryRouter>)
+    const overview = within(screen.getByRole('region', { name: '这个月要做什么' }))
+    const links = () => overview.getAllByRole('link').map(link => link.getAttribute('href'))
+    fireEvent.click(overview.getByRole('button', { name: '美股' }))
+    expect(links()).toEqual(['/invest/my-rules#rule-posture', '/invest/my-rules#rule-refill'])
+    fireEvent.click(overview.getByRole('button', { name: 'A 股' }))
+    expect(links()).toEqual(['/invest/my-rules#rule-cbond', '/invest/my-rules#rule-broad'])
+    fireEvent.click(overview.getByRole('button', { name: '全部' }))
+    expect(links()).toHaveLength(4)
+  })
+
+  it('清单可以逐项核对、隐藏已核对项并重置', () => {
+    render(<MemoryRouter><MyRules /></MemoryRouter>)
+    const list = within(screen.getByTestId('ip-buy-checklist'))
+    fireEvent.click(list.getByRole('checkbox', { name: '不加杠杆' }))
+    expect(list.getByRole('progressbar').getAttribute('value')).toBe('1')
+    fireEvent.click(list.getByRole('button', { name: '只看未核对' }))
+    expect(list.getAllByRole('checkbox')).toHaveLength(5)
+    expect(list.queryByRole('checkbox', { name: '不加杠杆' })).toBeNull()
+    fireEvent.click(list.getByRole('button', { name: '重置' }))
+    expect(list.getAllByRole('checkbox', { checked: false })).toHaveLength(6)
+    expect(list.getByRole('progressbar').getAttribute('value')).toBe('0')
   })
 })

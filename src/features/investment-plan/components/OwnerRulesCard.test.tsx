@@ -1,6 +1,6 @@
 import React from 'react'
 import { MemoryRouter } from 'react-router-dom'
-import { cleanup, render, screen, within } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { broadLine, OwnerRulesCard, ownerTargetShares, postureAdvice, refillSentence, type BroadItem } from './OwnerRulesCard'
 
@@ -60,5 +60,19 @@ describe('我的策略卡片', () => {
     expect((await within(card).findByText(/持有中（11 月 27 日金叉买入）/))).toBeTruthy()
     expect(within(card).getByTestId('ip-rule-broad').textContent).toContain('牛市')
     expect(within(card).getByTestId('ip-rule-bottom').textContent).toContain('底部加仓只用③的谷底回补')
+  })
+
+  it('ETF 只筛出同日待执行项，异日快照标为待核实', async () => {
+    const items = [item({ pending: 'buy' }), item({ code: '159915', index: '创业板指', pending: 'sell', date: '2026-12-03' })]
+    const fetcher = async () => json({ ...BROAD, items })
+    render(<MemoryRouter><OwnerRulesCard fetcher={fetcher} /></MemoryRouter>)
+    const table = within(await screen.findByTestId('ip-rule-broad'))
+    expect(table.getByText('待核实')).toBeTruthy()
+    expect(table.queryByText('待卖出')).toBeNull()
+    fireEvent.click(table.getByRole('button', { name: '只看待执行（1）' }))
+    expect(table.getAllByRole('listitem')).toHaveLength(1)
+    expect(table.getByText('待买入')).toBeTruthy()
+    fireEvent.click(table.getByRole('button', { name: '显示全部' }))
+    expect(table.getAllByRole('listitem')).toHaveLength(2)
   })
 })

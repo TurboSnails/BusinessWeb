@@ -1,6 +1,6 @@
 // /invest/my-rules「加仓前检查清单」：作者发现自己「在股市低位重仓便宜股、甚至加点杠杆，像用短线玩长线」（2026-12-14），
 // 认可分开两本账后加的。清单是固定的，长线和波段合计按 ownerPortfolio / ownerTheses 现算。
-import React from 'react'
+import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { OWNER_LINES } from '../ownerPortfolio'
 import { TIER_TARGET_PCT } from '../ownerKelly'
@@ -25,7 +25,7 @@ const ITEMS: { title: string; body: React.ReactNode }[] = [
   },
   {
     title: '市场低位加仓只走第③条',
-    body: <>出现谷底信号才补，分几个月把股票补回 100%，用现金不借钱。看着便宜但没有信号，就按原来的目标比例，不额外加。</>,
+    body: <>按<Link to="#rule-refill">谷底回补规则</Link>核对信号、六个月窗口和十个月均线。回补生效时只用现金，股票最多补到 100%。</>,
   },
   {
     title: '不加杠杆',
@@ -35,21 +35,37 @@ const ITEMS: { title: string; body: React.ReactNode }[] = [
 
 export function OwnerBuyChecklist(): JSX.Element {
   const totals = bookTotals(OWNER_LINES)
+  const [done, setDone] = useState<number[]>([])
+  const [remaining, setRemaining] = useState(false)
+  const left = ITEMS.length - done.length
   return (
     <section className="ip-buy-checklist" aria-labelledby="ip-buy-checklist-title" data-testid="ip-buy-checklist">
-      <h2 id="ip-buy-checklist-title" className="ip-h2">加仓前检查清单</h2>
-      <p className="ip-muted">低位想重仓、想加杠杆的时候，先过一遍这六条。每只持仓的账本、理由和证伪条件见<Link to="/invest/my-plan#ip-owner-books-title">两本账</Link>。</p>
-      <ol className="ip-checklist">
-        {ITEMS.map(i => (
-          <li key={i.title}>
-            <strong>{i.title}</strong>
-            <span>{i.body}</span>
-          </li>
-        ))}
-      </ol>
-      <p data-testid="ip-checklist-now">
-        当前目标中，长线合计 {totals.long}%，波段合计 {totals.swing}%。
+      <div className="rules-head">
+        <h2 id="ip-buy-checklist-title" className="ip-h2">加仓前检查清单</h2>
+        <div className="rules-tools">
+          <span role="status">已核对 {done.length} / {ITEMS.length}</span>
+          <progress aria-label="检查进度" value={done.length} max={ITEMS.length} />
+          <button type="button" aria-pressed={remaining} onClick={() => setRemaining(!remaining)}>{remaining ? '显示全部' : '只看未核对'}</button>
+          <button type="button" disabled={!done.length} onClick={() => { setDone([]); setRemaining(false) }}>重置</button>
+        </div>
+      </div>
+      <p className="ip-muted" data-testid="ip-checklist-now">
+        模拟目标中，长线合计 {totals.long}%，波段合计 {totals.swing}%。<Link to="/invest/my-plan#ip-owner-books-title">查看两本账</Link> · 勾选仅本次有效
       </p>
+      <ol className="rules-checks">
+        {ITEMS.map((item, i) => {
+          const checked = done.includes(i)
+          if (remaining && checked) return null
+          return <li key={item.title} data-done={checked}>
+            <label><input type="checkbox" checked={checked} onChange={() => setDone(prev =>
+              prev.includes(i) ? prev.filter(n => n !== i) : [...prev,i])} />
+              <strong>{item.title}</strong>
+            </label>
+            <span>{item.body}</span>
+          </li>
+        })}
+      </ol>
+      {left === 0 && <p className="rules-complete">六项已核对。清单只记录检查进度，不生成交易指令。</p>}
     </section>
   )
 }

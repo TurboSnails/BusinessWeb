@@ -4,7 +4,9 @@
 // v2.2 档位读 macro-posture.json，转债位置读 cbond-guide/market.json，③读 L-086 前推记录 refill-shadow/l086.json；股票占比按 ownerPortfolio.ts 的建仓目标算。
 import React, { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { tierDef, useCompositePosture } from '../../macro-posture/composite/load'
+import { ArrowUp, ChevronRight, RefreshCw } from 'lucide-react'
+import { datasetFreshness, isCalendarDate, parseDatasetMeta } from '../../../utils/datasetEnvelope'
+import { tierDef, useCompositePosture, invalidateCompositeCache } from '../../macro-posture/composite/load'
 import { loadDataJson } from '../../../utils/dataJson'
 import { CHINA_RESERVE, OWNER_CAPITAL_USD, OWNER_CASH_USD, OWNER_LINES } from '../ownerPortfolio'
 
@@ -28,32 +30,38 @@ export function postureAdvice(stocksPct: number, suggestedPct: number): string {
 
 type CbondMarket = { latest?: { date?: string; medPremium?: number; pctPremium?: number } }
 
-function useCbondPremium(fetcher?: typeof fetch): CbondMarket['latest'] | null {
-  const [latest, setLatest] = useState<CbondMarket['latest'] | null>(null)
+// undefined 表示请求仍在进行，null 表示读取失败或关键字段不完整。
+function useRuleFile<T>(path: string, fetcher?: typeof fetch, attempt = 0) {
+  const [file, setFile] = useState<T | null>()
   useEffect(() => {
     let alive = true
-    loadDataJson<CbondMarket>('cbond-guide/market.json', { fetcher, timeoutMs: 15_000 })
-      .then(body => { if (alive && body?.latest) setLatest(body.latest) })
-      .catch(() => { /* 读不到就不显示这一句 */ })
+    setFile(undefined)
+    loadDataJson<T>(path, { fetcher, fresh: attempt > 0, timeoutMs: 15_000 })
+      .then(body => { if (alive) setFile(body ?? null) })
+      .catch(() => { if (alive) setFile(null) })
     return () => { alive = false }
-  }, [fetcher])
-  return latest
+  }, [path, fetcher, attempt])
+  return file
+}
+
+function quality(file: unknown) {
+  const result = parseDatasetMeta(file)
+  if (!result.success) return ''
+  const freshness = datasetFreshness(result.data)
+  return freshness.stale ? '待更新' : freshness.partial ? '部分缺失' : ''
 }
 
 type RefillWeights = { eq: number; mf: number; cash: number }
 type RefillReading = { m: string; P: 0 | 1; D: 0 | 1; F: 0 | 1; T: 0 | 1; S: 0 | 1; next?: { t: string; refill: 0 | 1; windowOpen?: 0 | 1; R2: RefillWeights } }
 type RefillFile = { readings?: RefillReading[] }
 
-function useRefillReading(fetcher?: typeof fetch): RefillReading | null {
-  const [reading, setReading] = useState<RefillReading | null>(null)
-  useEffect(() => {
-    let alive = true
-    loadDataJson<RefillFile>('refill-shadow/l086.json', { fetcher, timeoutMs: 15_000 })
-      .then(body => { const last = body?.readings?.at(-1); if (alive && last?.next) setReading(last) })
-      .catch(() => { /* 读不到就不显示本月配置 */ })
-    return () => { alive = false }
-  }, [fetcher])
-  return reading
+function lastReading(file?: RefillFile | null) {
+  const r = Array.isArray(file?.readings) ? file.readings.at(-1) : undefined
+  const w = r?.next?.R2
+  if (!r || !w || !r.next || !/^\d{4}-(0[1-9]|1[0-2])$/.test(r.next.t) ||
+    ![r.P,r.D,r.F,r.T,r.next.refill].every(flag => flag === 0 || flag === 1) ||
+    ![w.eq, w.mf, w.cash].every(n => Number.isFinite(n) && n >= 0 && n <= 1)) return null
+  return r
 }
 
 const pct0 = (n: number) => `${Math.round(n * 100)}%`
@@ -73,15 +81,11 @@ type BroadSignal = { date: string; side: 'buy' | 'sell' }
 export type BroadItem = { code: string; name: string; index: string; date: string; holding: boolean; pending: 'buy' | 'sell' | null; lastSignal: BroadSignal | null }
 export type BroadFile = { asOf: string; hs300Bull: boolean | null; items: BroadItem[] }
 
-function useBroadTiming(fetcher?: typeof fetch): BroadFile | null {
-  const [file, setFile] = useState<BroadFile | null>(null)
-  useEffect(() => {
-    let alive = true
-    loadDataJson<BroadFile>('etf-timing-broad.json', { fetcher, timeoutMs: 15_000 })
-      .then(body => { if (alive && Array.isArray(body?.items) && body.items.length) setFile(body) })
-      .catch(() => { /* 读不到就不显示信号 */ })
-    return () => { alive = false }
-  }, [fetcher])
+function broadReading(file?: BroadFile | null) {
+  if (!file || !isCalendarDate(file.asOf) || !Array.isArray(file.items) || !file.items.length ||
+    !file.items.every(i => i?.code && i.index && typeof i.holding === 'boolean' && isCalendarDate(i.date)
+      && (i.pending === null || i.pending === 'buy' || i.pending === 'sell')
+      && (!i.lastSignal || isCalendarDate(i.lastSignal.date)))) return null
   return file
 }
 
@@ -134,14 +138,16 @@ export function monthTodo(input: {
       todo: refill?.next?.refill ? '股票补到 100%（不借钱）' : mf > 0 ? `买管理期货约 ${usd0(mf * capital)}：DBMF、KMLM 各一半（现金不够，钱从哪来要你定）` : '不用动',
     })
   if (!broad) rows.push({ ...RULES.broad, reading: '读取中', mine: '还没建仓', todo: '等信号读出来再看' })
-  else {
+  else if (typeof broad.hs300Bull !== 'boolean') {
+    rows.push({ ...RULES.broad, reading: '市场状态待核实', mine: '还没建仓', todo: '等待市场状态更新' })
+  } else {
     const held = broad.items.filter(i => (i.holding && i.pending !== 'sell') || i.pending === 'buy')
     const buys = broad.items.filter(i => i.pending === 'buy')
-    const sells = broad.items.filter(i => i.pending === 'sell' || (!i.holding && i.lastSignal?.side === 'sell' && i.lastSignal.date === broad.asOf))
+    const sells = broad.items.filter(i => i.pending === 'sell')
     const action = [buys.length ? `下一个交易日开盘买 ${buys.map(i => i.index).join('、')}` : '', sells.length ? `下一个交易日开盘卖出 ${sells.map(i => i.index).join('、')}` : ''].filter(Boolean).join('；')
     rows.push({
       ...RULES.broad,
-      reading: `${broad.hs300Bull === false ? '熊市（不开新仓）' : '牛市'}；4 只里该持有 ${held.length} 只${held.length ? `（${held.map(i => i.index).join('、')}）` : ''}`,
+      reading: `${broad.hs300Bull === false ? '熊市（不开新仓）' : '牛市'}；${broad.items.length} 只里该持有 ${held.length} 只${held.length ? `（${held.map(i => i.index).join('、')}）` : ''}`,
       mine: '还没建仓',
       todo: action || (broad.hs300Bull === false
         ? `现在是熊市，规则不开新仓：想开始就等牛市里的下一个金叉再买；已经在持有的 ${held.length} 只拿到死叉再卖`
@@ -154,8 +160,8 @@ export function monthTodo(input: {
 /** 四条规则这个月的事（首页「这个月，规则这样说」与我的策略页共用） */
 export function useMonthTodo(fetcher?: typeof fetch): TodoRow[] {
   const posture = useCompositePosture(fetcher)
-  const refill = useRefillReading(fetcher)
-  const broad = useBroadTiming(fetcher)
+  const refill = lastReading(useRuleFile<RefillFile>('refill-shadow/l086.json', fetcher))
+  const broad = broadReading(useRuleFile<BroadFile>('etf-timing-broad.json', fetcher))
   const ready = posture.status === 'ready' ? posture.data : null
   const tier = ready ? tierDef(ready, ready.current.final.tier) : undefined
   const share = ready?.current.final.equityShare
@@ -168,84 +174,208 @@ export function useMonthTodo(fetcher?: typeof fetch): TodoRow[] {
   return rows
 }
 
-export function OwnerRulesTodo({ fetcher }: { fetcher?: typeof fetch }): JSX.Element {
-  const rows = useMonthTodo(fetcher)
-  return (
-    <section className="ip-rules-todo" aria-labelledby="ip-rules-todo-title" data-testid="ip-rules-todo">
-      <h2 id="ip-rules-todo-title" className="ip-h2">这个月要做什么</h2>
-      <p className="ip-muted">按四条规则的最新读数，对照模拟组合（本金约 {usd0(OWNER_CAPITAL_USD)}，股票占比按建仓目标算，SLV 单列）。</p>
-      <ol className="ip-todo-list" aria-label="四条规则这个月的事">
-        {rows.map(row => (
-          <li key={row.rule} className="ip-todo">
-            <h3 className="ip-todo-rule"><Link to={`#${row.id}`}>{row.rule}</Link></h3>
-            <p className="ip-todo-do"><strong>{row.todo}</strong></p>
-            <p className="ip-muted">规则现在：{row.reading} · 你现在：{row.mine}</p>
-          </li>
-        ))}
-      </ol>
-    </section>
-  )
+type Tone = 'risk' | 'watch' | 'support' | 'info' | 'muted' | 'mild'
+type Signal = Rule & {
+  tone: Tone; state: string; date: string; value: string; label: string; note: string; warning?: string
 }
 
-export function OwnerRulesCard({ fetcher, title = '我的策略' }: { fetcher?: typeof fetch; title?: string }): JSX.Element {
-  const posture = useCompositePosture(fetcher)
-  const { hash } = useLocation()
-  const ruleProps = ({ id }: Rule) => ({ id, 'aria-current': hash === `#${id}` ? 'location' as const : undefined })
-  const premium = useCbondPremium(fetcher)
-  const refill = useRefillReading(fetcher)
-  const broad = useBroadTiming(fetcher)
-  const { stocks, crypto } = ownerTargetShares()
-  const ready = posture.status === 'ready' ? posture.data : null
-  const tier = ready ? tierDef(ready, ready.current.final.tier) : undefined
-  const share = ready?.current.final.equityShare
-  const suggested = share == null ? null : Math.round(share * 100)
+function unavailable(rule: Rule, loading: boolean): Signal {
+  return { ...rule, date: '', tone: 'muted', state: loading ? '读取中' : '暂无数据',
+    value: '—', label: '等待读数', note: loading ? '正在读取规则数据…' : '暂时无法判断，可重新读取或打开原始专题。' }
+}
 
-  return (
-    <section className="ip-owner-rules" aria-labelledby="ip-owner-rules-title" data-testid="ip-owner-rules">
+function withQuality(signal: Signal, flag: string): Signal {
+  if (!flag) return signal
+  if (flag === '待更新') return { ...signal, tone: 'muted', state: flag, note: '仅供回看，更新数据后再核对。' }
+  return { ...signal, warning: signal.warning || flag }
+}
+
+export function useRuleReadings(fetcher?: typeof fetch) {
+  const [attempt, setAttempt] = useState(0)
+  const posture = useCompositePosture(fetcher, attempt)
+  const market = useRuleFile<CbondMarket>('cbond-guide/market.json', fetcher, attempt)
+  const record = useRuleFile<RefillFile>('refill-shadow/l086.json', fetcher, attempt)
+  const file = useRuleFile<BroadFile>('etf-timing-broad.json', fetcher, attempt)
+  const ready = posture.status === 'ready' ? posture.data : null
+  const tier = ready ? tierDef(ready, ready.current.final?.tier) : undefined
+  const share = ready?.current.final?.equityShare
+  const suggested = share != null && Number.isFinite(share) ? Math.round(share * 100) : null
+  const premium = market?.latest
+  const refill = lastReading(record)
+  const broad = broadReading(file)
+  const { stocks, crypto } = ownerTargetShares()
+  const confidence = ready?.current.confidence?.level
+  const confidenceText = confidence ? '置信度' + ({ high:'高', medium:'中', low:'低' })[confidence] : ''
+  const missing = ready?.failedSources?.join('、')
+  const signals: Signal[] = []
+  signals.push(ready && tier && suggested !== null && isCalendarDate(ready.current.asOf) ? withQuality({
+    ...RULES.posture, date:ready.current.asOf, value:suggested + '%', label:'占自设股票上限',
+    state:tier.label, tone:tier.id === 'defense' ? 'risk' :
+      tier.id === 'lean-defense' ? 'watch' : tier.id === 'neutral' ? 'info' : tier.id === 'lean-offense' ? 'mild' : 'support',
+    warning:confidence === 'low' ? confidenceText : undefined,
+    note:[missing && missing + '缺失', '核对模拟股票目标 ' + stocks + '%，白银单列'].filter(Boolean).join(' · '),
+  }, quality(ready)) : unavailable(RULES.posture, posture.status === 'loading'))
+  if (premium && isCalendarDate(premium.date) && premium.medPremium != null && Number.isFinite(premium.medPremium)
+    && premium.pctPremium != null && Number.isFinite(premium.pctPremium)) {
+    const high = premium.pctPremium >= 90
+    signals.push(withQuality({
+      ...RULES.cbond, date:premium.date, value:fmt1(premium.medPremium) + '%', label:'转股溢价率中位数',
+      state:high ? '溢价偏高' : '观察中', tone:high ? 'watch' : 'info',
+      note:'历史分位 ' + fmt1(premium.pctPremium) + '% · 尚未建仓，按月核对双低名单',
+    }, quality(market)))
+  } else signals.push(unavailable(RULES.cbond, market === undefined))
+  signals.push(refill?.next ? withQuality({
+    ...RULES.refill, date:refill.next.t + ' 配置', value:(refill.P + refill.D + refill.F + refill.T) + ' / 4', label:'满足回补条件',
+    state:refill.next.refill ? '回补生效' : '未回补', tone:refill.next.refill ? 'support' : 'info',
+    note:'规则配置管理期货 ' + pct0(refill.next.R2.mf) + ' · 模拟组合保留现金，未配置管理期货',
+  }, quality(record)) : unavailable(RULES.refill, record === undefined))
+  if (broad) {
+    const pending = broad.items.filter(i => i.date === broad.asOf && i.pending)
+    const count = broad.items.filter(i => i.holding).length
+    const known = typeof broad.hs300Bull === 'boolean'
+    const mixedDates = broad.items.some(item => item.date !== broad.asOf)
+    const selling = pending.some(i => i.pending === 'sell')
+    signals.push(withQuality({
+      ...RULES.broad, date:broad.asOf, value:count + ' / ' + broad.items.length, label:'规则持有 ETF',
+      state:!known || mixedDates ? '状态待核实' : selling ? '有卖出信号' : !broad.hs300Bull ? '不开新仓' : pending.length ? '有买入信号' : '等待信号',
+      tone:!known || mixedDates ? 'muted' : selling ? 'risk' : !broad.hs300Bull ? 'risk' : pending.length ? 'support' : 'info',
+      note:mixedDates ? 'ETF 快照日期不一致，核对各项日期后再判断' : !known ? '牛熊状态缺失，等待更新' : (broad.hs300Bull ? '牛市' : '熊市') +
+        (pending.length ? ' · ' + pending.length + ' 只待执行，查看明细' : ' · 无待执行信号') + ' · 模拟组合未建仓',
+    }, quality(file) || (mixedDates ? '部分缺失' : '')))
+  } else signals.push(unavailable(RULES.broad, file === undefined))
+  return { signals, ready, tier, suggested, stocks, crypto, premium, refill, broad, retry: () => { invalidateCompositeCache(); setAttempt(n => n + 1) } }
+}
+
+type Readings = ReturnType<typeof useRuleReadings>
+
+export function OwnerRulesTodo({ readings }: { readings: Readings }) {
+  const [market, setMarket] = useState('全部')
+  const loading = readings.signals.some(s => s.state === '读取中')
+  return <section className="ip-rules-todo" aria-labelledby="ip-rules-todo-title" data-testid="ip-rules-todo">
+    <div className="rules-head">
+      <h2 id="ip-rules-todo-title" className="ip-h2">这个月要做什么</h2>
+      <div className="rules-tools">
+        <div className="rules-market" role="group" aria-label="按市场筛选规则">
+          {['全部','美股','A 股'].map(name =>
+            <button type="button" key={name} aria-pressed={market === name} onClick={() => setMarket(name)}>{name}</button>)}
+        </div>
+        <button type="button" className="rules-refresh" disabled={loading} onClick={readings.retry}>
+          <RefreshCw size={15} aria-hidden="true" />{loading ? '读取中' : '刷新读数'}
+        </button>
+      </div>
+    </div>
+    <ol className="rules-list" aria-label="四条规则这个月的事" aria-busy={loading}>
+      {readings.signals.map(s => {
+        const us = s.id === 'rule-posture' || s.id === 'rule-refill'
+        if (market !== '全部' && us !== (market === '美股')) return null
+        return <li key={s.id} data-signal={s.tone}>
+          <Link to={'#' + s.id} className="rules-line">
+            <span className="rules-name"><strong>{s.rule}</strong><small>{s.date || '数据日期待确认'}</small></span>
+            <span className="rules-number"><b>{s.value}</b><small>{s.label}</small></span>
+            <span className="rules-action">
+              <span className="rules-tags"><b className="rules-tag">{s.state}</b>
+                {s.warning && <b className="rules-tag" data-signal="watch">{s.warning}</b>}
+              </span>
+              <span>{s.note}</span>
+            </span>
+            <ChevronRight aria-hidden="true" size={18} />
+          </Link>
+        </li>
+      })}
+    </ol>
+    <p className="ip-muted">模拟本金 {usd0(OWNER_CAPITAL_USD)}。模拟目标按建仓时的总本金计算，与规则采用的股票上限口径不同。</p>
+  </section>
+}
+
+function BroadTable({ file, stale }: { file: BroadFile; stale: boolean }) {
+  const [pendingOnly, setPendingOnly] = useState(false)
+  const pending = file.items.filter(i => i.pending && i.date === file.asOf && !stale && typeof file.hs300Bull === 'boolean')
+  const known = typeof file.hs300Bull === 'boolean'
+  return <div data-testid="ip-rule-broad">
+    <div className="rules-head">
+      <b>{file.asOf} 收盘 · {!known ? '牛熊状态待核实' : file.hs300Bull ? '牛市' : '熊市，规则不开新仓'}</b>
+      <button type="button" className="rules-pending" aria-pressed={pendingOnly} onClick={() => setPendingOnly(!pendingOnly)}>
+        {pendingOnly ? '显示全部' : '只看待执行（' + pending.length + '）'}
+      </button>
+    </div>
+    <ul className="rules-etfs">{(pendingOnly ? pending : file.items).map(item => {
+      const unknown = !known || stale || item.date !== file.asOf
+      const tone = unknown ? 'muted' : item.pending === 'sell' ? 'risk' : item.pending === 'buy' ? 'support' : item.holding ? 'info' : 'muted'
+      const status = unknown ? '待核实' : item.pending === 'sell' ? '待卖出' : item.pending === 'buy' ? '待买入' : item.holding ? '持有' : '空仓'
+      const detail = unknown ? '快照 ' + item.date + '，需核实后再看信号。' : broadLine(item, file.asOf).split('：').slice(1).join('：')
+      return <li key={item.code} data-signal={tone}>
+        <span>{item.index} <small>{item.code}</small></span>
+        <b className="rules-tag">{status}</b><span>{detail}</span>
+      </li>
+    })}</ul>
+    {pendingOnly && !pending.length && <p role="status">暂无可确认的待执行信号。</p>}
+  </div>
+}
+
+export function OwnerRulesCard({ fetcher, title = '我的策略' }: { fetcher?: typeof fetch; title?: string }) {
+  const readings = useRuleReadings(fetcher)
+  return <RuleDetails title={title} readings={readings} />
+}
+
+export function RuleDetails({ title, readings }: { title: string; readings: Readings }) {
+  const { hash } = useLocation()
+  const { signals, ready, tier, suggested, stocks, crypto, premium, refill, broad } = readings
+  const conditions = refill && [
+    ['恐慌', refill.P], ['深跌 ≥ 15%', refill.D], ['波动回落四成', refill.F], ['站回十个月均线', refill.T],
+  ] as const
+  const freePct = (Number(OWNER_CASH_USD) - CHINA_RESERVE.budgetUsd) / OWNER_CAPITAL_USD * 100
+  const body = {
+    'rule-posture': <>
+      {tier && suggested !== null && <p data-testid="ip-rule-posture">
+        {ready?.current.asOf} 规则中的股票比例为 <strong>{suggested}%</strong>（占自设股票上限）。模拟股票目标为 {stocks}%（占建仓本金），白银单列。两者的差额不能直接换算成交易金额。
+      </p>}
+      {ready?.current.confidence?.level === 'low' && <p className="rules-caution">宏观信号置信度低，需核对预警与数据来源。</p>}
+      {ready?.failedSources?.length ? <p className="rules-caution">缺失来源：{ready.failedSources.join('、')}</p> : null}
+      {ready?.current.confidence?.notes?.map(note => <p key={note} className="rules-caution">{note}</p>)}
+      <p>用<Link to="/invest/macro-posture">宏观攻守 v2.2</Link>核对美股仓位，选股单独判断。{crypto > 0 && '比特币另计。'}</p>
+      <details><summary>回测与局限</summary><p>2008 年熊市中，规则最大回撤约 −33%，一直满仓约 −55%。历史检验里，每年少赚约 0.8 个百分点。</p></details>
+    </>,
+    'rule-cbond': <>
+      {premium?.medPremium != null && premium.pctPremium != null && Number.isFinite(premium.medPremium) && Number.isFinite(premium.pctPremium) &&
+        <p data-testid="ip-rule-cbond">{premium.date} 转股溢价率中位数 <strong>{fmt1(premium.medPremium)}%</strong>，高于 2018 年以来 {fmt1(premium.pctPremium)}% 的交易日。</p>}
+      <p>模拟组合尚未建仓。作者计划用人民币闲钱，分两三个月配置，额度控制在总资金的 5%–10% 以内。</p>
+      <p>每月按<Link to="/invest/cbond-double-low-guide">可转债双低</Link>名单核对排名靠前的 20 只，遇到强赎公告及时处理。</p>
+      <details><summary>作者原计划的收益假设</summary><p>原计划按年化高于转债指数 4–7 个百分点估算。这个假设未经本页验证，过去的 20% 收益不能外推。</p></details>
+    </>,
+    'rule-refill': <>
+      {refill && <>
+        <p data-testid="ip-rule-refill">{refillSentence(refill)}</p>
+        <div className="rules-conditions">{conditions?.map(([label, met]) =>
+          <span key={label} data-met={met === 1}>{label} <b>{met ? '满足' : '未满足'}</b></span>)}</div>
+      </>}
+      <p>模拟组合未配置管理期货，中概股预留 {CHINA_RESERVE.target}%，可用现金占建仓本金 {freePct.toFixed(2)}%。</p>
+      <p><Link to="/invest/strategy-lab?tab=forward">谷底回补 + 管理期货补位</Link>仍在验证。按上月末档位配置股票后，管理期货最多占 15%，其余留现金。谷底信号出现后的六个月内，还需核对上月末是否站在十个月均线上。</p>
+      <details><summary>回测与局限</summary><p>1987 年以来，组合年化 12.4%、回撤 −20.6%，单用规则①年化 10.3%。2010 年以后，组合年化 12.8%，低于持有标普的 14.4%。均线续持条件在看到 2002 年假底后补入，去掉后回撤约 −33%。管理期货部分计划 2029 年 11 月评估，谷底回补要等三次大跌。</p></details>
+    </>,
+    'rule-broad': <>
+      {broad && <BroadTable file={broad} stale={quality(broad) === '待更新'} />}
+      <p>模拟组合尚未建仓。<Link to="/lab/etf-timing">宽基 ETF「择时 + 只认金叉」</Link>按四只等额分配，空仓资金放货币基金。</p>
+      <details><summary>买卖条件与历史局限</summary>
+        <p>沪深 300 ETF 与红利 ETF 的比值高于 20 日均线时判为牛市。牛市出现 MACD 金叉，规则在下一交易日开盘买入。熊市不开新仓。确认死叉后，规则在下一交易日开盘卖出。</p>
+        <p>2015 年以来，15 个指数的回撤中位数为 −30.9%，一直持有为 −60.0%，年化分别为 4.7% 和 3.5%。同等平均仓位下波动没有降低。510300 自 2012 年起年化 3.0%，一直持有为 5.4%。只选中证 500 和 1000 是事后筛选，影子运行仍在验证，资金规模也会影响表现。</p>
+      </details>
+    </>,
+  }
+  return <section className="ip-owner-rules" aria-labelledby="ip-owner-rules-title" data-testid="ip-owner-rules">
+    <div className="rules-head">
       <h2 id="ip-owner-rules-title" className="ip-h2">{title}</h2>
-      <p className="ip-muted">从「研究中」里挑出的四条（2026-12-07 定）。①和③是一套：①定美股股票放多少，③管不放股票的那部分和大跌后的谷底；②和④用人民币，放 A 股这块。</p>
-      <ol className="ip-rules">
-        <li {...ruleProps(RULES.posture)}>
-          <h3 className="ip-h3">① 美股：用<Link to="/invest/macro-posture">宏观攻守 v2.2</Link>定股票放多少</h3>
-          <p data-testid="ip-rule-posture">
-            {posture.status === 'loading' && '正在读现在的档位…'}
-            {posture.status === 'error' && '现在的档位暂时读不到，去宏观攻守页看。'}
-            {tier && suggested !== null && <>
-              现在是 <strong>{tier.label}</strong>（{ready?.current.asOf}），规则中的股票比例为 <strong>{suggested}%</strong>。模拟股票目标为 {stocks}%，单列白银，差额不代表实际调仓金额。
-            </>}
-          </p>
-          <p className="ip-muted">只管股票放多少，不管选哪只。{crypto > 0 ? `比特币（${crypto}%）不在这条规则里，算额外的风险。` : ''}这条规则的好处在大熊市：2008 那种跌法里最深 −33%，一直满仓 −55%；代价是每年少赚约 0.8 个百分点。</p>
-        </li>
-        <li {...ruleProps(RULES.cbond)}>
-          <h3 className="ip-h3">② 卫星：<Link to="/invest/cbond-double-low-guide">可转债双低</Link>，每月最便宜的 20 只</h3>
-          <p>还没建仓。计划用人民币闲钱，占总资金 5%–10% 以内，分两三个月买进，之后每月按名单换仓、强赎公告出来及时卖。按年化比转债指数多 4–7 个百分点来预期，前几年那种 20% 不要指望。</p>
-          {premium?.medPremium != null && premium.pctPremium != null && (
-            <p className="ip-muted" data-testid="ip-rule-cbond">
-              现在转股溢价率中位数 {fmt1(premium.medPremium)}%，比 2018 年以来 {fmt1(premium.pctPremium)}% 的交易日都高{premium.pctPremium >= 90 ? '：市场偏贵，更要慢慢买' : ''}。
-            </p>
-          )}
-        </li>
-        <li {...ruleProps(RULES.refill)}>
-          <h3 className="ip-h3">③ 美股：<Link to="/invest/strategy-lab?tab=forward">谷底回补 + 管理期货补位</Link></h3>
-          <p>①定下股票比例后，不放股票的部分最多拿 15% 买管理期货（趋势跟踪基金，危机里常常赚钱），其余放现金；大跌后出现谷底信号的 6 个月内，股票补满到 100%（不借钱）。</p>
-          <p data-testid="ip-rule-refill">{refill ? refillSentence(refill) : '本月配置暂时读不到，去研究中的前推日历看。'}</p>
-          <p className="ip-muted">要知道的代价：这条还在验证。1987 年以来年化 12.4%、回撤 −20.6%，比①单独用（10.3%）多赚、回撤差不多；但 2010 年以后跑输一直持有标普（12.8% 对 14.4%），「站在均线上才续持」这个条件是看过 2002 年假底后加的，去掉它回撤会到 −33%。管理期货那一半 2029 年 11 月判，谷底回补要等攒够三次大跌。</p>
-        </li>
-        <li {...ruleProps(RULES.broad)}>
-          <h3 className="ip-h3">④ A 股：<Link to="/lab/etf-timing">宽基 ETF「择时 + 只认金叉」</Link></h3>
-          <p>沪深 300ETF 和红利 ETF 的比值站在 20 日均线上算牛市：牛市里 MACD 金叉，下一个交易日开盘买；熊市不开新仓；死叉确认后下一个交易日开盘卖。用在 4 只宽基 ETF 上，每只等额，空仓的钱放货币基金。还没建仓。</p>
-          <div data-testid="ip-rule-broad">
-            {broad ? <>
-              <p>{broad.asOf} 收盘：{broad.hs300Bull === false ? '熊市：不开新仓，已持有的拿到死叉再卖' : '牛市：金叉就买'}。</p>
-              <ul className="ip-broad-list">{broad.items.map(item => <li key={item.code}>{broadLine(item, broad.asOf)}</li>)}</ul>
-            </> : <p>信号暂时读不到，去择时实验页看。</p>}
-          </div>
-          <p className="ip-muted">要知道的代价：好处是回撤约减半（15 个指数 2015 年起中位 −30.9%，一直持有 −60.0%），年化大致打平（4.7% 对 3.5%）；同样的平均仓位下波动没有更低。用在沪深 300 上明显吃亏（510300 实盘 2012 年起 3.0% 对一直持有 5.4%），「只用在中证 500 / 1000」是看过结果后挑的，所以这里 4 只都放。影子运行还没判；资金大了效果会变差。</p>
-        </li>
-      </ol>
-      <p className="ip-stress-line" data-testid="ip-rule-bottom">
-        <strong>底部加仓只用③的谷底回补：</strong>补满到 100% 为止，不借钱。借钱加到 1.3 倍站里测过三种信号都没通过，假底时（2002 年、2008 年 10 月）回撤反而更深，不做。
-      </p>
-    </section>
-  )
+      <Link to="#ip-rules-todo-title">回到本月概览 <ArrowUp size={14} aria-hidden="true" /></Link>
+    </div>
+    <ol className="ip-rules">
+      {signals.map(s => <li key={s.id} id={s.id} data-signal={s.tone} aria-current={hash === '#' + s.id ? 'location' : undefined}>
+        <div className="rules-head"><h3 className="ip-h3">{s.rule}</h3><b className="rules-tag">{s.state}</b></div>
+        {(s.value === '—' || s.state === '待更新') && <p className="rules-caution">{s.note}</p>}
+        {s.warning === '部分缺失' && <p className="rules-caution">部分数据缺失，需核对来源。</p>}
+        {body[s.id]}
+      </li>)}
+    </ol>
+    <p className="rules-limit" data-testid="ip-rule-bottom">
+      <strong>底部加仓只用③的谷底回补</strong>，股票最多补至 100%，不借钱。三种加到 1.3 倍的信号都没通过检验，2002 年和 2008 年 10 月假底时回撤更深。
+    </p>
+  </section>
 }
