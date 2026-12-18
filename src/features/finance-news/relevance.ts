@@ -3,11 +3,30 @@ import { OWNER_LINES } from '../investment-plan/ownerPortfolio'
 import type { NewsItem, ThemeId } from './types'
 
 const BASE_THEME_TERMS: Record<ThemeId, string[]> = {
-  ai: ['大模型', '算力', '数据中心', 'GPU', 'AI芯片', '推理', 'OpenAI', 'Anthropic', '英伟达', 'Token', '云计算'],
-  oncology: ['MRD', 'ctDNA', '肿瘤', '癌症疫苗', '个体化疫苗', '液体活检', '新抗原', '早筛', 'Signatera'],
-  adas: ['智驾', '智能驾驶', 'Robotaxi', 'NOA', '激光雷达', '自动驾驶', '无人驾驶', '萝卜快跑', 'Waymo'],
-  robotics: ['人形机器人', '机器人', '灵巧手', '减速器', 'Optimus', '具身智能', '工业机器人', '执行器'],
-  'cn-semis': ['中芯', '长江存储', '长鑫', '国产芯片', '光刻', '出口管制', '华为昇腾', '存储芯片', '晶圆代工'],
+  // 不放单独的「AI」：宏观、监管、消费新闻里到处是 AI 两个字，只收带产业含义的组合词。
+  ai: [
+    '大模型', '算力', '数据中心', 'GPU', 'AI芯片', '推理', 'OpenAI', 'Anthropic', '英伟达', 'Token', '云计算',
+    'AI模型', '生成模型', '视频模型', '前沿模型', '智能体', 'Agent', 'AI助手', 'AI应用',
+    'Gemini', 'Claude', 'ChatGPT', 'GPT', 'Grok', 'xAI', 'DeepSeek', '智谱', 'MiniMax', '月之暗面', 'Kimi', '豆包', '千问', '火山引擎',
+    'AI泡沫', 'AI交易', 'AI支出', 'AI基建', 'AI投资', 'AI资本开支', '超大规模云', 'AWS', '甲骨文', 'Oracle',
+    'HBM', '美光', 'SK海力士', 'AMD', 'TPU', 'ASIC', '光模块', '液冷', 'Colossus',
+  ],
+  oncology: [
+    'MRD', 'ctDNA', '肿瘤', '癌症疫苗', '个体化疫苗', '液体活检', '新抗原', '早筛', 'Signatera',
+    '癌症', '多癌', '癌种', '血检', 'CAR-T', '细胞疗法', 'TIL', 'BioNTech', 'intismeran', 'Galleri', 'Cologuard',
+  ],
+  adas: [
+    '智驾', '智能驾驶', 'Robotaxi', 'NOA', '激光雷达', '自动驾驶', '无人驾驶', '萝卜快跑', 'Waymo',
+    'FSD', '辅助驾驶', 'L2+', 'L3', 'L4', 'Cybercab', '无人车', '小鹏', '如祺', 'Zoox',
+  ],
+  robotics: [
+    '人形机器人', '机器人', '灵巧手', '减速器', 'Optimus', '具身智能', '工业机器人', '执行器',
+    '丝杠', '谐波', '智元', '傅利叶', 'Figure AI', '波士顿动力', 'Jetson Thor',
+  ],
+  'cn-semis': [
+    '中芯', '长江存储', '长鑫', '国产芯片', '光刻', '出口管制', '华为昇腾', '存储芯片', '晶圆代工',
+    '昇腾', '麒麟芯片', '国芯', '国产替代', '国产化替代', '输华芯片', '对华芯片', '芯片去向', '中昊芯英', '上海微电子', 'EDA',
+  ],
   // 只放中国药企出海语境里才出现的词。「FDA批准」「减肥药」这类海外药企新闻也常用的词不放，免得把诺和诺德、礼来的消息挂进来。
   'biotech-global': [
     '创新药', '对外授权', 'License-out', '授权交易', '海外授权', '授权引进', '全球BD', 'BD交易', 'BD之王', 'NewCo', '首付款', '里程碑付款',
@@ -107,6 +126,13 @@ const THEME_COMPANY_TERMS: Record<ThemeId, string[]> = Object.fromEntries(
 const BIG_PHARMA = ['辉瑞', '默沙东', '阿斯利康', '诺华', '罗氏', '赛诺菲', '葛兰素', 'GSK', '百时美施贵宝', 'BMS', '强生', '艾伯维', '礼来', '诺和诺德', '拜耳', '武田', '吉利德', '安进', '再生元', '渤健']
 const PHARMA_DEAL = ['收购', '并购', '授权', '许可', '引进', 'BD']
 
+// 中美芯片博弈的标题常写成「美国愿向中国出口更多芯片」，没有固定词组：标题里同时有「芯片」和中国指代才算。
+const CHINA_REF = ['中国', '中方', '对华', '输华', '国产']
+
+function chinaChip(title: string): boolean {
+  return title.includes('芯片') && CHINA_REF.some(term => title.includes(term))
+}
+
 function bigPharmaDeal(title: string): boolean {
   return BIG_PHARMA.some(term => containsTerm(title, term)) && PHARMA_DEAL.some(term => containsTerm(title, term))
 }
@@ -117,6 +143,7 @@ export function matchThemes(item: NewsItem): ThemeId[] {
   return MID_TERM_THEMES.filter(theme =>
     BASE_THEME_TERMS[theme.id].some(term => containsTerm(text, term))
     || (theme.id === 'biotech-global' && bigPharmaDeal(item.title))
+    || (theme.id === 'cn-semis' && chinaChip(item.title))
     || THEME_COMPANY_TERMS[theme.id].some(term => containsTerm(item.title, term))
     || [...symbols].some(symbol => THEME_SYMBOLS.get(symbol)?.includes(theme.id)),
   ).map(theme => theme.id)

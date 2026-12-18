@@ -52,6 +52,25 @@ describe('题材与作者组合匹配', () => {
     expect(matchThemes(item('礼来与英伟达合作建设AI超算'))).not.toContain('biotech-global')
   })
 
+  it('其他五个题材补的词：模型与存储、FSD 与 L4、多癌早筛、零部件、对华芯片', () => {
+    expect(matchThemes(item('谷歌发布新一代AI决策模型Gemini Decision 2'))).toContain('ai')
+    expect(matchThemes(item('大摩：美光HBM明年初涨价或近100%'))).toContain('ai')
+    expect(matchThemes(item('甲骨文财季云收入增长80%，上调全年收入指引'))).toContain('ai')
+    expect(matchThemes(item('特斯拉：欧盟国家已投票批准在全欧洲推广FSD。'))).toContain('adas')
+    expect(matchThemes(item('东风集团自研首款L4级产品定档2027年底'))).toContain('adas')
+    expect(matchThemes(item('一次抽血筛查100种癌症！全球首款获批FDA'))).toContain('oncology')
+    expect(matchThemes(item('恒立液压丝杠获海外大单'))).toContain('robotics')
+    expect(matchThemes(item('特朗普：美国愿向中国出口更多芯片'))).toContain('cn-semis')
+    expect(matchThemes(item('华为营收有望首破万亿，昇腾发货超百万'))).toContain('cn-semis')
+  })
+
+  it('补词不放宽到泛词：单独的 AI、资本开支、海外芯片新闻不挂题材', () => {
+    expect(matchThemes(item('央视新闻：既要AI跑得快，又要饭碗端得稳'))).not.toContain('ai')
+    expect(matchThemes(item('埃克森美孚下调明年资本开支'))).not.toContain('ai')
+    expect(matchThemes(item('小鹏分拆芯片业务，瞄准整车之外的生意'))).not.toContain('cn-semis')
+    expect(matchThemes(item('SpaceX联手博通研发AI芯片？马斯克否认'))).not.toContain('cn-semis')
+  })
+
   it('括号里是业务名的公司不拆成母公司名，避免「百度」把所有百度新闻挂到智能驾驶', () => {
     expect(THEME_TERMS.adas).not.toContain('百度')
     expect(matchThemes(item('百度发布文心大模型新版本'))).not.toContain('adas')
