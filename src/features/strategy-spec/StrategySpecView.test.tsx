@@ -1,6 +1,6 @@
 import React from 'react'
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
-import { MemoryRouter } from 'react-router-dom'
+import { MemoryRouter, useLocation } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { compareSpecs, parseCompare } from './compare'
 import StrategySpecView, { groupSections } from './StrategySpecView'
@@ -25,10 +25,16 @@ const next: StrategySpec = {
 }
 const specs: StrategySpec[] = [next, { ...base, status: 'archived' }]
 
+function LocationProbe() {
+  const { search, hash } = useLocation()
+  return <span hidden data-testid="spec-location">{search}{hash}</span>
+}
+
 function renderAt(url: string, list: StrategySpec[] = STRATEGY_SPECS) {
   return render(
     <MemoryRouter initialEntries={[url]}>
       <StrategySpecView specs={list} />
+      <LocationProbe />
     </MemoryRouter>,
   )
 }
@@ -298,7 +304,7 @@ describe('StrategySpecView 目录与手机首屏', () => {
     const target = base.sections[4]
     fireEvent.click(within(screen.getByRole('dialog')).getByRole('link', { name: target.title }))
     expect(screen.queryByRole('dialog')).toBeNull()
-    expect(window.location.hash).toBe(`#ss-${target.id}`)
+    expect(screen.getByTestId('spec-location').textContent).toBe(`#ss-${target.id}`)
     expect(document.activeElement).toBe(screen.getByRole('heading', { level: 2, name: target.title }))
   })
 
@@ -327,5 +333,49 @@ describe('StrategySpecView 目录与手机首屏', () => {
     expect(screen.queryByTestId('ss-head-toggle')).toBeNull()
     expect(screen.queryByTestId('ss-toc-fab')).toBeNull()
     expect(screen.getByTestId('ss-version-select')).toBeTruthy()
+  })
+})
+
+describe('说明书速查与检索', () => {
+  it('速查读取当前所选版本的表格，不套用现行版的值', () => {
+    const custom = structuredClone(base)
+    const table = custom.sections.find(s => s.id === 'tiers')?.blocks.find(b => b.type === 'table')
+    if (table?.type !== 'table') throw new Error('缺少档位表')
+    table.rows[0][2] = '92%'
+    renderAt('/invest/strategy/spec', [custom])
+    const button = within(screen.getByRole('group', { name: '五档仓位速查' })).getByRole('button', { name: /进攻 92%/ })
+    fireEvent.click(button)
+    expect(screen.getByRole('status').textContent).toContain(table.rows[0][1])
+    fireEvent.click(button)
+    expect(button.getAttribute('aria-expanded')).toBe('false')
+  })
+
+  it('搜索列表、表格和研究编号，跳转后保留版本参数', () => {
+    renderAt('/invest/strategy/spec?v=' + base.version)
+    const input = screen.getByRole('searchbox')
+    for (const text of ['l-035', 'R ≥ 0.50', '数据过期']) {
+      fireEvent.change(input, { target: { value: text } })
+      const result = within(screen.getByRole('search')).getAllByRole('link')[0]
+      const target = new URL(result.getAttribute('href')!, 'https://example.com').hash
+      expect(document.getElementById(target.slice(1))?.textContent?.toLowerCase()).toContain(text.toLowerCase())
+      fireEvent.click(result)
+      expect(screen.getByTestId('spec-location').textContent).toBe('?v=' + base.version + target)
+    }
+    fireEvent.change(input, { target: { value: 'no-such-rule' } })
+    expect(screen.getByRole('status').textContent).toContain('没有匹配')
+    fireEvent.click(screen.getByRole('button', { name: '清空搜索' }))
+    expect(screen.queryByRole('status')).toBeNull()
+  })
+
+  it('归档版与现行版对比，按需隐藏相同章节', () => {
+    renderAt('/invest/strategy/spec?v=1.0.0')
+    fireEvent.click(screen.getByRole('button', { name: '与现行版本对比' }))
+    expect(screen.getByTestId('ss-compare-summary').textContent).toContain('v1.0.0 → v' + base.version)
+    const toggle = screen.getByRole('button', { name: '只看不同章节' })
+    fireEvent.click(toggle)
+    expect(document.querySelector('.ss-diff--same')).toBeNull()
+    expect(document.querySelector('.ss-diff__mark')).toBeTruthy()
+    fireEvent.click(toggle)
+    expect(document.querySelector('.ss-diff--same')).toBeTruthy()
   })
 })

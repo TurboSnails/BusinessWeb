@@ -44,6 +44,8 @@ describe('SectionChrome 面包屑', () => {
   it('说明书挂在综合策略之下，上级可点', () => {
     renderAt('/invest/strategy/spec')
     expect(texts().slice(3)).toEqual(['综合策略', '策略说明书'])
+    const tabs = within(screen.getByRole('navigation', { name: '页签' }))
+    expect(tabs.getByRole('link', { current: 'page' }).textContent).toBe('策略说明书')
     expect(within(crumb()).getByRole('link', { name: '综合策略' }).getAttribute('href')).toBe('/invest/strategy')
   })
 

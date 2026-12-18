@@ -1,8 +1,9 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { ChevronDown, ListOrdered } from 'lucide-react'
 import { Dialog, TableWrap } from '../../components/ui'
 import { useActiveSection } from '../../components/ui/useActiveSection'
+import SpecGuide, { cellTone, sectionTone } from './SpecGuide'
 import { normalizeVersion } from './catalog'
 import { compareSpecs, parseCompare, type SectionDiff } from './compare'
 import { CURRENT_SPEC, SPEC_VERSIONS, currentSpec, findSpec, loadSpec, type SpecVersionInfo } from './index'
@@ -15,25 +16,43 @@ const DIFF_LABEL: Record<SectionDiff['status'], string> = {
   removed: '删除',
 }
 
-function Block({ block }: { block: SpecBlock }): JSX.Element {
-  if (block.type === 'p') return <p className="ss-p">{block.text}</p>
-  if (block.type === 'note') return <p className="ss-note" role="note">{block.text}</p>
+function Block({ block, id, otherItems }: { block: SpecBlock; id?: string; otherItems?: Set<string> }): JSX.Element {
+  const target = { id, tabIndex: id ? -1 : undefined }
+  if (block.type === 'p') return <p {...target} className="ss-p">{block.text}</p>
+  if (block.type === 'note') return <p {...target} className="ss-note" role="note">{block.text}</p>
   if (block.type === 'list') {
     const Tag = block.ordered ? 'ol' : 'ul'
-    return <Tag className="ss-list">{block.items.map(item => <li key={item}>{item}</li>)}</Tag>
+    return (
+      <Tag className="ss-list">
+        {block.items.map((item, i) => {
+          const colon = item.indexOf('：')
+          const label = colon > 0 && colon <= 12 ? item.slice(0, colon) : ''
+          const tone = label === '数据过期' ? 'risk' : label === '月中' ? 'watch' : undefined
+          return (
+            <li key={i} id={id && id + '-' + i} tabIndex={target.tabIndex} data-tone={tone}
+              className={otherItems && !otherItems.has(item) ? 'ss-diff__mark' : undefined}>
+              {label ? <><strong>{label}</strong>{item.slice(colon)}</> : item}
+            </li>
+          )
+        })}
+      </Tag>
+    )
   }
+  const layout = block.head[0] === '宏观' && block.head[1] === '冷热' ? 'matrix'
+    : block.head[0] === '档位' && block.head[1].includes('区间') ? 'tiers' : undefined
   return (
-    <figure className="ss-table">
+    <figure {...target} className="ss-table" data-layout={layout}>
       {block.caption ? <figcaption className="ss-table__caption">{block.caption}</figcaption> : null}
-      <TableWrap label={block.caption ?? block.head.join('、')}>
+      <TableWrap stickyFirst={block.head.length >= 4 && block.rows.every(row => row[0].length < 10)} label={block.caption ?? block.head.join('、')}>
         <table className="cs-table">
           <thead>
-            <tr>{block.head.map(cell => <th key={cell} scope="col">{cell}</th>)}</tr>
+            <tr>{block.head.map(cell => <th key={cell} scope="col" data-tone={cellTone(cell)}>{cell}</th>)}</tr>
           </thead>
           <tbody>
-            {block.rows.map(row => (
-              <tr key={row.join('|')}>
-                {row.map((cell, i) => (i === 0 ? <th key={i} scope="row">{cell}</th> : <td key={i}>{cell}</td>))}
+            {block.rows.map((row, index) => (
+              <tr key={index} id={id && id + '-' + index} tabIndex={target.tabIndex}>
+                {row.map((cell, i) => (i === 0 ? <th key={i} scope="row" data-tone={cellTone(cell)}>{cell}</th>
+                  : <td key={i} data-label={layout ? block.head[i] : undefined} data-tone={cellTone(cell)}>{cell}</td>))}
               </tr>
             ))}
           </tbody>
@@ -45,11 +64,11 @@ function Block({ block }: { block: SpecBlock }): JSX.Element {
 
 function Section({ section, groupLabel }: { section: SpecSection; groupLabel?: string }): JSX.Element {
   return (
-    <section className="ss-section" id={`ss-${section.id}`} aria-labelledby={`ss-${section.id}-title`}>
+    <section className="ss-section" data-tone={sectionTone(section.id)} id={`ss-${section.id}`} aria-labelledby={`ss-${section.id}-title`}>
       {groupLabel ? <p className="ss-section__group" aria-hidden="true">{groupLabel}</p> : null}
       {/* tabIndex=-1：从手机目录跳转后把焦点移到章标题 */}
       <h2 id={`ss-${section.id}-title`} tabIndex={-1}>{section.title}</h2>
-      {section.blocks.map((block, i) => <Block key={i} block={block} />)}
+      {section.blocks.map((block, i) => <Block key={i} id={`ss-${section.id}-${i}`} block={block} />)}
     </section>
   )
 }
@@ -116,6 +135,7 @@ function TocList({ spec, active, onPick }: {
                 <li key={section.id}>
                   <a
                     href={`#${id}`}
+                    data-tone={sectionTone(section.id)}
                     className={current ? 'is-active' : undefined}
                     aria-current={current ? 'location' : undefined}
                     onClick={onPick ? event => onPick(event, id) : undefined}
@@ -132,9 +152,22 @@ function TocList({ spec, active, onPick }: {
   )
 }
 
+/** 跳转走站内路由，避免浏览器的 hash 导航恢复到其他章节的旧滚动位置。 */
+function useChapterJump() {
+  const { search, hash } = useLocation()
+  const navigate = useNavigate()
+  return useCallback((id: string) => {
+    const target = document.getElementById(id)
+    if (hash === '#' + id) target?.scrollIntoView?.({ block: 'start' })
+    else navigate({ search, hash: '#' + id })
+    target?.querySelector<HTMLElement>('h2')?.focus({ preventScroll: true })
+  }, [hash, search, navigate])
+}
+
 /** 宽屏右侧吸顶目录：高亮当前章，并把高亮项滚进目录自身的可视区（不带动整页） */
 function Toc({ spec, active }: { spec: StrategySpec; active: string }): JSX.Element {
   const navRef = useRef<HTMLElement | null>(null)
+  const jump = useChapterJump()
   useEffect(() => {
     const box = navRef.current
     const link = box?.querySelector<HTMLElement>('[aria-current="location"]')
@@ -146,8 +179,15 @@ function Toc({ spec, active }: { spec: StrategySpec; active: string }): JSX.Elem
   }, [active])
   return (
     <nav className="ss-toc" aria-label="说明书目录" data-testid="ss-toc" ref={navRef}>
-      <p className="ss-toc__title" aria-hidden="true">目录</p>
-      <TocList spec={spec} active={active} />
+      <div className="ss-toc__title">
+        <strong>目录 · {spec.sections.length} 章</strong>
+        <button type="button" onClick={() => document.getElementById('ss-rule-search')?.focus()}>搜索正文</button>
+      </div>
+      <TocList spec={spec} active={active} onPick={(event, id) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+        event.preventDefault()
+        jump(id)
+      }} />
     </nav>
   )
 }
@@ -158,6 +198,7 @@ function Toc({ spec, active }: { spec: StrategySpec; active: string }): JSX.Elem
  */
 function TocSheet({ spec, active }: { spec: StrategySpec; active: string }): JSX.Element {
   const [open, setOpen] = useState(false)
+  const jump = useChapterJump()
   const buttonRef = useRef<HTMLButtonElement>(null)
   const pendingRef = useRef<string | null>(null)
   const current = spec.sections.find(section => sectionAnchor(section) === active) ?? spec.sections[0]
@@ -172,12 +213,8 @@ function TocSheet({ spec, active }: { spec: StrategySpec; active: string }): JSX
     if (!id) return
     pendingRef.current = null
     // 此时弹层已关、背景滚动已解锁、焦点已还给按钮：再跳转并把焦点交给章标题
-    const target = document.getElementById(id)
-    if (!target) return
-    if (window.location.hash === `#${id}`) target.scrollIntoView?.({ block: 'start' })
-    else window.location.hash = id
-    target.querySelector<HTMLElement>('h2')?.focus({ preventScroll: true })
-  }, [open])
+    jump(id)
+  }, [open, jump])
 
   return (
     <>
@@ -227,7 +264,7 @@ function VersionPicker({ versions, latest, active, comparing }: {
   comparing: boolean
 }): JSX.Element {
   const [, setParams] = useSearchParams()
-  const canCompare = versions.length >= 2
+  const canCompare = versions.length >= 2 && !comparing
   return (
     <div className="ss-picker" data-testid="ss-picker">
       <label className="ss-picker__field">
@@ -250,11 +287,11 @@ function VersionPicker({ versions, latest, active, comparing }: {
           type="button"
           className="ss-picker__compare"
           data-testid="ss-compare-start"
-          onClick={() => setParams({ compare: `${versions[1].version}..${versions[0].version}` })}
+          onClick={() => setParams({ compare: `${active === latest ? versions[1].version : active}..${latest}` })}
         >
-          对比最近两个版本
+          {active === latest ? '对比最近两个版本' : '与现行版本对比'}
         </button>
-      ) : (
+      ) : comparing ? null : (
         <p className="ss-picker__hint" data-testid="ss-compare-hint">
           目前只有一个版本。以后升级后，可以在这里逐章对比任意两个版本。
         </p>
@@ -263,9 +300,30 @@ function VersionPicker({ versions, latest, active, comparing }: {
   )
 }
 
+function DiffColumn({ version, section, other, side }: {
+  version: string
+  section: SpecSection | null
+  other: SpecSection | null
+  side: 'left' | 'right'
+}) {
+  const shared = new Set(other?.blocks.map(block => JSON.stringify(block)))
+  const otherItems = new Set(other?.blocks.flatMap(block => block.type === 'list' ? block.items : []))
+  return (
+    <div className="ss-diff__col" data-side={side}>
+      <p className="ss-diff__side">v{version}{section && other && section.title !== other.title ? ' · ' + section.title : ''}</p>
+      {section ? section.blocks.map((block, i) => (
+        <div key={i} className={block.type === 'list' || shared.has(JSON.stringify(block)) ? undefined : 'ss-diff__mark'}>
+          <Block block={block} otherItems={otherItems} />
+        </div>
+      )) : <p className="ss-p ss-muted">此版本没有这一章</p>}
+    </div>
+  )
+}
+
 function CompareView({ left, right, versions }: { left: StrategySpec; right: StrategySpec; versions: SpecVersionInfo[] }): JSX.Element {
   const [, setParams] = useSearchParams()
   const diffs = useMemo(() => compareSpecs(left, right), [left, right])
+  const [changesOnly, setChangesOnly] = useState(false)
   const changed = diffs.filter(diff => diff.status !== 'same').length
   const pick = (side: 'left' | 'right', version: string) => {
     const next = side === 'left' ? `${version}..${right.version}` : `${left.version}..${version}`
@@ -276,7 +334,7 @@ function CompareView({ left, right, versions }: { left: StrategySpec; right: Str
       <div className="ss-compare__pickers">
         {(['left', 'right'] as const).map(side => (
           <label key={side} className="ss-picker__field">
-            <span>{side === 'left' ? '旧版本' : '新版本'}</span>
+            <span>{side === 'left' ? '基准版本' : '对照版本'}</span>
             <select
               value={(side === 'left' ? left : right).version}
               onChange={event => pick(side, event.target.value)}
@@ -291,27 +349,26 @@ function CompareView({ left, right, versions }: { left: StrategySpec; right: Str
       <p className="ss-compare__summary" data-testid="ss-compare-summary">
         v{left.version} → v{right.version}：{diffs.length} 章里有 {changed} 章不同。
       </p>
+      <div className="ss-diff__tools">
+        <button type="button" aria-pressed={changesOnly} onClick={() => setChangesOnly(!changesOnly)}>只看不同章节</button>
+        <span>红底标出基准版独有内容，绿底标出对照版独有内容。按段落、列表项和整张表比较。</span>
+      </div>
       {right.changes.length ? (
-        <div className="ss-changes">
-          <h2>v{right.version} 的改动说明</h2>
+        <details className="ss-changes">
+          <summary>v{right.version} 发布时的改动说明</summary>
           <ul className="ss-list">{right.changes.map(change => <li key={change}>{change}</li>)}</ul>
-        </div>
+        </details>
       ) : null}
-      {diffs.map(diff => (
+      {changesOnly && !changed && <p role="status">两版的章节内容相同。</p>}
+      {diffs.filter(diff => !changesOnly || diff.status !== 'same').map(diff => (
         <details key={diff.id} className={`ss-diff ss-diff--${diff.status}`} open={diff.status !== 'same'} data-status={diff.status}>
           <summary>
             <span className="ss-diff__title">{diff.title}</span>
             <span className={`ss-diff__badge ss-diff__badge--${diff.status}`}>{DIFF_LABEL[diff.status]}</span>
           </summary>
           <div className="ss-diff__cols">
-            <div className="ss-diff__col">
-              <p className="ss-diff__side">v{left.version}</p>
-              {diff.left ? diff.left.blocks.map((block, i) => <Block key={i} block={block} />) : <p className="ss-p ss-muted">（这一版没有这一章）</p>}
-            </div>
-            <div className="ss-diff__col">
-              <p className="ss-diff__side">v{right.version}</p>
-              {diff.right ? diff.right.blocks.map((block, i) => <Block key={i} block={block} />) : <p className="ss-p ss-muted">（这一版删除了这一章）</p>}
-            </div>
+            <DiffColumn version={left.version} section={diff.left} other={diff.right} side="left" />
+            <DiffColumn version={right.version} section={diff.right} other={diff.left} side="right" />
           </div>
         </details>
       ))}
@@ -436,7 +493,7 @@ export default function StrategySpecView({ specs }: { specs?: StrategySpec[] }):
       {loading ? (
         <p className="ss-note" role="status" aria-live="polite" data-testid="ss-loading">正在载入所选版本…</p>
       ) : comparePair ? (
-        <CompareView left={comparePair[0]} right={comparePair[1]} versions={library.versions} />
+        <CompareView key={comparePair.map(s => s.version).join('..')} left={comparePair[0]} right={comparePair[1]} versions={library.versions} />
       ) : (
         <div className="ss-layout">
           <div className="ss-main">
@@ -445,15 +502,19 @@ export default function StrategySpecView({ specs }: { specs?: StrategySpec[] }):
                 这是已归档的 v{active.version}，现行版本是 <Link to={`?v=${latest.version}`}>v{latest.version}</Link>。
               </p>
             ) : null}
-            <header className="ss-cover" data-testid="ss-cover">
-              <p className="ss-cover__kicker">{active.title} · v{active.version}</p>
+            <header className="ss-cover" data-testid="ss-cover" key={active.version} data-status={active.status}>
+              <p className="ss-cover__kicker">
+                {active.status === 'current' ? '现行规则' : '归档规则'} · v{active.version}
+                <span>回测数据截至 {active.dataThrough}</span>
+              </p>
               <p className="ss-cover__summary">{active.summary}</p>
+              <SpecGuide spec={active} />
               <div id="ss-cover-details" className="ss-cover__details">
-                <VersionMeta spec={active} />
-                <div className="ss-changes">
-                  <h2>这一版的改动</h2>
+                <details className="ss-changes" open={headOpen}>
+                  <summary>版本信息与更新记录（{active.changes.length} 条）</summary>
+                  <VersionMeta spec={active} />
                   <ul className="ss-list">{active.changes.map(change => <li key={change}>{change}</li>)}</ul>
-                </div>
+                </details>
               </div>
             </header>
             {active.sections.map((section, i) => {

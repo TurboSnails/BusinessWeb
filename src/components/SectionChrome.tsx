@@ -17,7 +17,9 @@ export function activeTabPath(items: HubLink[], link: HubLink, pathname: string,
     if (!query || base !== pathname) continue
     if ([...new URLSearchParams(query)].every(([k, v]) => params.get(k) === v)) return l.path
   }
-  const hit = items.find(l => !l.path.includes('?') && (l.path === link.path || link.path.startsWith(l.path + '/')))
+  // 父入口和子页同时作为页签时，优先高亮精确匹配的子页。
+  const hit = items.find(l => l.path === link.path && !l.path.includes('?'))
+    ?? items.find(l => !l.path.includes('?') && link.path.startsWith(l.path + '/'))
   return hit?.path ?? null
 }
 

@@ -1,4 +1,5 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
 import { LeadText, Page } from '../components/ui'
 import StrategySpecView from '../features/strategy-spec/StrategySpecView'
 import '../styles/combined-strategy.css'
@@ -9,8 +10,9 @@ export default function StrategySpec(): JSX.Element {
     <Page className="cs-page ss-page">
       <header className="page-head cs-head">
         <h1>综合策略说明书</h1>
+        <Link className="cs-head__desk" to="/invest/strategy">查看当前策略 →</Link>
         <LeadText className="cs-head__lead" data-testid="ss-lead">
-          把当前的仓位规则完整写下来：怎么打分、怎么定档、怎么执行、历史证据和已知局限。每一版都有版本号，以后升级或比较不同写法时，可以逐章对比。文中「L-0xx」是本站研究登记簿的编号，同一编号在说明书、研究中、通过检验三页指同一次检验。
+          按版本查阅仓位规则、执行步骤与历史检验。文中 L- 编号对应「研究中」和「通过检验」的同一项研究。
         </LeadText>
       </header>
       <StrategySpecView />
