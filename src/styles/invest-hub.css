@@ -258,7 +258,7 @@
   .inv-holdings__count { display: none; }
   .inv-holdings svg:last-child { margin-left: auto; }
 }
-@media (max-width: 1040px) {
+@media (max-width: 1023px) {
   .inv-mast { flex-wrap: wrap; gap: 10px 16px; }
   .inv-quick { width: 100%; justify-content: space-between; }
 }
@@ -281,7 +281,7 @@
   .inv-panel .inv-entry { padding: 13px 14px; gap: 10px; }
   .inv-symbol { width: 34px; height: 34px; padding: 7px; }
 }
-@media (max-width: 380px) {
+@media (max-width: 480px) {
   .inv-rail a svg { display: none; }
   .inv-quick a { font-size: .75rem; }
 }

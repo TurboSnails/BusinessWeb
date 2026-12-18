@@ -1102,7 +1102,7 @@ details[open] > summary .rn-chev {
   }
 }
 
-@media (max-width: 380px) {
+@media (max-width: 480px) {
   .rn-views button {
     padding: 6px 3px;
     gap: 2px 4px;
