@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AlertTriangle, ChevronDown, Compass, Layers, ListChecks, Star, TrendingDown } from 'lucide-react'
 import { CHAIN, COMPANIES, MAIN_LINE, PLAYBOOK, SELLOFF, STAR_NOTE, THESES, TREND_ASOF, UNVERIFIED, type Certainty, type CompanyView, type Volatility } from '../../data/industryTrends'
@@ -63,6 +63,9 @@ function CompanyCard({ c, rank, open }: { c: CompanyView; rank: number; open: bo
 
 /** 投资计划 · 产业趋势：先给主线，再给判断、复盘、产业链对照、重点公司和应对纪律 */
 export default function IndustryTrend(): JSX.Element {
+  const [query, setQuery] = useState('')
+  const companies = COMPANIES.map((company, i) => ({ company, rank: i + 1 })).filter(({ company }) =>
+    [company.name, company.ticker, company.segment].some(text => text.toLowerCase().includes(query.trim().toLowerCase())))
   return (
     <div className="trend">
       <section className="trend-hero" aria-labelledby="trend-main">
@@ -130,15 +133,21 @@ export default function IndustryTrend(): JSX.Element {
 
       <Section id="trend-picks" icon={<Star size={18} aria-hidden="true" />} title="重点公司排序（按业务星级）">
         <p className="plan-body plan-muted">{STAR_NOTE}</p>
+        <div className="annual-search">
+          <input type="search" className="ui-input" placeholder="搜公司、代码或环节" aria-label="筛选重点公司"
+            value={query} onChange={e => setQuery(e.target.value)} />
+          <span role="status">{companies.length ? `显示 ${companies.length} / ${COMPANIES.length} 家` : '没有匹配的公司'}</span>
+          {query && <button type="button" className="annual-link" onClick={() => setQuery('')}>清除筛选</button>}
+        </div>
         <div className="ui-table-wrap">
           <table className="ui-table trend-rank">
             <caption className="visually-hidden">重点公司排序</caption>
             <thead><tr>{['#', '公司', '环节', '星级', '为什么排在这里'].map(h => <th key={h} scope="col">{h}</th>)}</tr></thead>
             <tbody>
-              {COMPANIES.map((c, i) => (
+              {companies.map(({ company: c, rank }) => (
                 <tr key={c.ticker}>
-                  <td className="plan-num">{i + 1}</td>
-                  <th scope="row"><a href={`#${slug(c)}`}>{c.name}</a><small>{c.ticker}</small></th>
+                  <td className="plan-num">{rank}</td>
+                  <th scope="row"><a href={`#${slug(c)}`} onClick={() => document.getElementById(slug(c))?.setAttribute('open', '')}>{c.name}</a><small>{c.ticker}</small></th>
                   <td>{c.segment}</td>
                   <td><Stars n={c.stars} /></td>
                   <td>{c.reason}</td>
@@ -149,7 +158,7 @@ export default function IndustryTrend(): JSX.Element {
         </div>
         <p className="trend-label">逐家分析（点开查看）</p>
         <div className="trend-cos">
-          {COMPANIES.map((c, i) => <CompanyCard key={c.ticker} c={c} rank={i + 1} open={i < 2} />)}
+          {companies.map(({ company: c, rank }) => <CompanyCard key={c.ticker} c={c} rank={rank} open={rank <= 2 || companies.length === 1} />)}
         </div>
       </Section>
 
@@ -161,7 +170,7 @@ export default function IndustryTrend(): JSX.Element {
         <p className="plan-body plan-muted plan-small">{PLAYBOOK.excluded}</p>
         <p className="trend-links">
           <Link to="/candidates">去候选池写条件 →</Link>
-          <Link to="/investment-plan-2026?tab=allocation">回撤补仓阶梯 →</Link>
+          <Link to="/investment-plan-2026?tab=dashboard#plan-drawdown">回撤补仓阶梯 →</Link>
           <Link to="/future-trends?tab=ai">AI 产业链公司目录 →</Link>
         </p>
       </Section>

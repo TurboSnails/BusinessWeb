@@ -102,15 +102,19 @@ export const Allocation: React.FC = () => {
     const amtErr = amountError(r.amount)
     const tgtErr = targetError(r.target)
     const tgt = tgtErr ? NaN : num(r.target)
-    const band = num(r.band)
+    const band = r.band.trim() ? Number(r.band) : NaN
     const amt = amtErr ? NaN : num(r.amount)
     const cur = total > 0 && Number.isFinite(amt) ? (amt / total) * 100 : NaN
     const dev = Number.isFinite(cur) && Number.isFinite(tgt) && tgt > 0 ? ((cur - tgt) / tgt) * 100 : NaN
     const hit = Number.isFinite(dev) && Number.isFinite(band) && Math.abs(dev) > band
     const gap = total > 0 && Number.isFinite(tgt) && Number.isFinite(amt) ? (tgt / 100) * total - amt : NaN
-    return { r, cur, dev, hit, gap, amtErr, tgtErr }
+    return { r, cur, dev, hit, gap, amtErr, tgtErr, band }
   })
-  const anyHit = computed.some(c => c.hit && !c.amtErr && !c.tgtErr)
+  const filled = computed.filter(c => !c.amtErr && c.r.amount.trim()).length
+  const validTargets = Math.abs(targetSum - 100) <= 0.01 && computed.every(c => !c.tgtErr && c.r.target.trim())
+  const validBands = computed.every(c => Number.isFinite(c.band) && c.band >= 0)
+  const ready = validBands && validTargets && total > 0 && filled === rows.length
+  const hits = computed.filter(c => c.hit).length
 
   // 小节记在 URL 里：可分享、可用浏览器返回；默认「再平衡检查」
   const [params, setParams] = useSearchParams()
@@ -121,7 +125,7 @@ export const Allocation: React.FC = () => {
       if (section.sec === 'rebalance') next.delete('sec')
       else next.set('sec', section.sec)
       return next
-    }, { replace: true })
+    })
 
   return (
     <div className="ui-stack ui-stack--lg">
@@ -144,8 +148,20 @@ export const Allocation: React.FC = () => {
           </div>
         }
       >
+        <div className="annual-stage" role="status">
+          <Pill tone={!validTargets || !validBands ? 'red' : !ready ? 'gray' : hits ? 'yellow' : 'green'}>
+            {!validTargets ? '核对目标占比' : !validBands ? '核对阈值' : !ready ? '待补全金额' :
+              hits ? `${hits} 项超出阈值` : '全部在区间内'}
+          </Pill>
+          <span>金额已填 {filled} / {rows.length} 项</span>
+          <span>底仓合计 {fmtMoney(total)} 万元</span>
+          <span>目标合计 {fmtMoney(targetSum)}%</span>
+        </div>
+        {!validBands && <Note tone="red">各项偏离阈值需为非负数字。</Note>}
+        {!validTargets && <Note tone="red">各项目标需大于零，合计应为 100%。</Note>}
         <p className="plan-lead">
-          只在配置底仓内部检查。填入各项当前金额，偏离按「相对目标」计算：目标20%、阈值±25%，则15%到25%之间不动。默认是书第9章9.10的宽基均衡档（权益50%），可换保守、积极档，或对照作者本人的五项案例；可以改着试算，但示例页不保存，刷新即恢复。记录你自己的配置请用「我的计划」。
+          {ready ? '仅在检查日核对偏离，只用底仓资金。' : '填齐底仓金额后再看调整方向，未持有填 0。'}
+          偏离按相对目标计算。目标 20%、阈值 ±25% 时，15% 到 25% 之间无需调整。
         </p>
         {undo && (
           <div className="plan-undo" role="status" data-testid="plan-holdings-undo">
@@ -211,7 +227,7 @@ export const Allocation: React.FC = () => {
                   <div className="plan-rebal-card__meta">
                     <span>占比 {fmtPct(cur)}</span>
                     <span>偏离 {Number.isFinite(dev) ? `${dev > 0 ? '+' : ''}${dev.toFixed(1)}%` : '—'}</span>
-                    <RebalanceStatus amtErr={amtErr} tgtErr={tgtErr} dev={dev} hit={hit} gap={gap} />
+                    <RebalanceStatus amtErr={amtErr} tgtErr={tgtErr} dev={ready ? dev : NaN} hit={hit} gap={gap} />
                   </div>
                 </article>
               )
@@ -247,7 +263,7 @@ export const Allocation: React.FC = () => {
                       />
                       {tgtErr ? <span id={tgtErrId} className="plan-field-error">{tgtErr}</span> : null}
                     </td>
-                    <td className="plan-w-80"><input className="ui-input" inputMode="decimal" value={r.band} onChange={e => patch(r.id, 'band', e.target.value)} /></td>
+                    <td className="plan-w-80"><input className="ui-input" inputMode="decimal" aria-label={`阈值 ${r.name}`} value={r.band} onChange={e => patch(r.id, 'band', e.target.value)} /></td>
                     <td className="plan-w-110">
                       <input
                         className="ui-input"
@@ -264,7 +280,7 @@ export const Allocation: React.FC = () => {
                     <td>{fmtPct(cur)}</td>
                     <td>{Number.isFinite(dev) ? `${dev > 0 ? '+' : ''}${dev.toFixed(1)}%` : '—'}</td>
                     <td>
-                      <RebalanceStatus amtErr={amtErr} tgtErr={tgtErr} dev={dev} hit={hit} gap={gap} />
+                      <RebalanceStatus amtErr={amtErr} tgtErr={tgtErr} dev={ready ? dev : NaN} hit={hit} gap={gap} />
                     </td>
                     <td className="plan-w-44">
                       <button aria-label="删除" className="tool-btn plan-icon-btn" onClick={() => removeRow(r.id)}>
@@ -279,12 +295,6 @@ export const Allocation: React.FC = () => {
           </div>
         )}
         <div className="ui-stack ui-stack--sm plan-mt">
-          {Math.abs(targetSum - 100) > 0.01 && <Note tone="red">目标占比合计 {targetSum}%，应为 100%。</Note>}
-          {total > 0 && (
-            <Note tone={anyHit ? 'yellow' : 'green'}>
-              {anyHit ? '有资产超出阈值：按“回到目标需…”的金额调整，且只在检查日、只用底仓内资金，不动备用金和主动额度。' : '全部在区间内，今天什么也不用做。'}
-            </Note>
-          )}
           <Note tone="gray">
             权重不等于风险：权益的波动远大于债券，底仓的波动几乎全部来自权益（书9.7的风险贡献表）。真正调风险的旋钮是权益占多少；主题指数（如恒生科技）放主动额度，不放底仓。
             <button className="tool-btn plan-ml" onClick={() => go({ sec: 'risk' })}>查看风险透视 →</button>

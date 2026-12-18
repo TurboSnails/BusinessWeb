@@ -58,13 +58,10 @@ export function ExampleBanner(): JSX.Element {
 
   return (
     <div className="plan-example-banner">
-      <div className="plan-note is-blue" role="note">
-        <Info size={16} aria-hidden="true" />
-        <div>
-          <strong>作者示例，不保存。</strong>
-          本页的金额、比例、勾选和登记都是作者的示例，可以改着试算，刷新就恢复，不会存到这台设备。记录你自己的计划与持仓，请用
-          <Link to="/invest/my-plan?view=local">「我的计划」</Link>。
-        </div>
+      <div className="annual-notice" role="note">
+        <strong>作者示例，不保存</strong>
+        <span>试算和勾选仅在本页有效，刷新后重置。</span>
+        <Link to="/invest/my-plan?view=local">去我的计划记录 →</Link>
       </div>
       {legacy && (
         <section className="plan-note is-yellow plan-legacy-card" aria-labelledby="plan-legacy-title">

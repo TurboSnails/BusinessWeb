@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { ClipboardCheck, Gauge, ShieldCheck } from 'lucide-react'
 import { Card, Note, Pill, grid, useExampleState } from './planUi'
 
@@ -27,24 +27,30 @@ export const Review: React.FC = () => {
   const [nums, setNums] = useExampleState<Record<string, string>>('review-nums', {})
   const [lessons, setLessons] = useExampleState<string>('review-lessons', '')
   const patch = (id: string, k: 'actual' | 'verdict', v: string) => setRows(rs => rs.map(r => (r.id === id ? { ...r, [k]: v } : r)))
+  const [pending, setPending] = useState(false)
   const judged = rows.filter(r => r.verdict)
   const right = judged.filter(r => r.verdict === '对').length
 
   return (
     <div className="ui-stack ui-stack--lg">
       <Card title="年初的判断，对照实际" icon={<ClipboardCheck size={18} />} accent="var(--system-purple)"
-        right={judged.length > 0 ? <Pill tone={right / judged.length >= 0.5 ? 'green' : 'red'}>已评 {judged.length} 项 · 完全判对 {right} 项</Pill> : undefined}
+        right={<div className="annual-filters" role="group" aria-label="筛选复盘记录">
+          <button type="button" aria-pressed={!pending} onClick={() => setPending(false)}>全部 {rows.length}</button>
+          <button type="button" aria-pressed={pending} onClick={() => setPending(true)}>未评 {rows.length - judged.length}</button>
+        </div>}
       >
-        <p className="plan-lead">
-          下面是旧版计划书里的七条核心判断。页面不替你填“实际发生了什么”：请对照真实行情逐条评分。无论结果如何，这张表的价值是：看清自己的预测命中率，决定下一年还要不要把仓位押在预测上。
-        </p>
+        <div className="annual-stage">
+          <Pill tone={judged.length === rows.length ? 'green' : 'blue'}>已评 {judged.length} / {rows.length} · 完全判对 {right} 项</Pill>
+          记录实际发生的情况，再对照旧计划逐条评分。
+        </div>
+        {pending && judged.length === rows.length && <p role="status">已全部评分，可切回「全部」核对。</p>}
         <div className="ui-stack plan-gap-12">
-          {rows.map(r => (
+          {rows.filter(r => !pending || !r.verdict).map(r => (
             <div key={r.id} className="plan-box">
               <div className="plan-strong plan-mb-sm">{r.call}</div>
               <div className="plan-review-grid">
-                <input className="ui-input" placeholder="实际发生了什么？" value={r.actual} onChange={e => patch(r.id, 'actual', e.target.value)} />
-                <select className="ui-input" value={r.verdict} onChange={e => patch(r.id, 'verdict', e.target.value)}>
+                <input className="ui-input" aria-label={r.call + '实际情况'} placeholder="实际发生了什么？" value={r.actual} onChange={e => patch(r.id, 'actual', e.target.value)} />
+                <select className="ui-input" data-verdict={r.verdict} aria-label={r.call + '评分'} value={r.verdict} onChange={e => patch(r.id, 'verdict', e.target.value)}>
                   {['', '对', '部分对', '错', '没发生'].map(v => <option key={v} value={v}>{v || '评分'}</option>)}
                 </select>
               </div>
@@ -65,7 +71,7 @@ export const Review: React.FC = () => {
           </div>
         </Card>
         <Card title="这一年学到什么" icon={<ShieldCheck size={18} />}>
-          <textarea
+          <textarea aria-label="这一年学到什么"
             className="ui-input plan-textarea"
             placeholder={'1. 哪些规则执行了？哪些没执行？为什么？\n2. 哪次决定最后悔，当时的记录怎么写的？\n3. 明年要改的一条规则是什么？'}
             value={lessons}

@@ -1,16 +1,22 @@
-import React, { useState } from 'react'
+import React, { createContext, useContext, useEffect, useState } from 'react'
 import { Info } from 'lucide-react'
 import { type Tone } from '../planFormat'
 
 // 投资计划 2026 页共用的展示小组件
 
-/**
- * 作者示例页：所有输入只在本次打开时有效，刷新即恢复作者示例，不读也不写本机存储（2026-12 起）。
- * 以前本页把填写存在 plan2026:*；那些原记录留在本机不动，由页首提示「复制到我的计划」一次性带走。
- * key 只用来标明是哪一块示例状态，便于对照旧键名。
- */
-export function useExampleState<T>(_key: string, initial: T): [T, React.Dispatch<React.SetStateAction<T>>] {
-  return useState<T>(initial)
+// 试算仅保留在当前计划页内，切换页签或配置小节时可恢复，退出页面即释放。
+const Drafts = createContext<Map<string, unknown> | null>(null)
+
+export function PlanDrafts({ children }: { children: React.ReactNode }) {
+  const [drafts] = useState(() => new Map<string, unknown>())
+  return <Drafts.Provider value={drafts}>{children}</Drafts.Provider>
+}
+
+export function useExampleState<T>(key: string, initial: T): [T, React.Dispatch<React.SetStateAction<T>>] {
+  const drafts = useContext(Drafts)
+  const [value, setValue] = useState<T>(() => drafts?.has(key) ? drafts.get(key) as T : initial)
+  useEffect(() => { drafts?.set(key, value) }, [drafts, key, value])
+  return [value, setValue]
 }
 
 export const TONE: Record<Tone, { fg: string; bg: string }> = {

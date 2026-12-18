@@ -1,116 +1,130 @@
 import React from 'react'
-import { type Stage } from '../../macro/stages'
-import { LayoutDashboard, PieChart, ShieldCheck, Target } from 'lucide-react'
-import { type Tone, dayDiff, fmtMoney, num } from '../planFormat'
-import { Card, Note, Pill, grid, useExampleState } from './planUi'
+import { CalendarDays, ChevronRight, ClipboardCheck, PieChart, RotateCcw } from 'lucide-react'
+import { SIGNALS, computeStage, signalTone } from '../../macro/stages'
+import { ageInDays } from '../../macro/indicators'
+import { type MacroLive } from '../../macro/useMacroSnapshot'
+import { dayDiff, fmtMoney } from '../planFormat'
 import { type CalEvent } from '../plan2026Data'
+import { Card, Pill, useExampleState } from './planUi'
 
-/* ───────────────────────── 页签：总览 ───────────────────────── */
+const parts = [
+  { key: 'base', label: '配置底仓', role: '长期配置，按规则再平衡' },
+  { key: 'active', label: '主动额度', role: '研究与验证，可以为零' },
+  { key: 'reserve', label: '备用金', role: '应急和生活支出，不投股票' },
+] as const
+const defaults = { base: '75', active: '20', reserve: '5', total: '100', cap: '5' }
 
-const PRINCIPLES = [
-  { title: '不预测，先划线', body: '年初写下“某月会衰退”的剧本，错一次就全盘作废。现在改成：写下什么信号出现、我做什么，没出现就什么也不做。', icon: <Target size={20} /> },
-  { title: '钱分三笔', body: '配置底仓管长期，主动额度管学习，备用金管生活。三笔钱互不借用，主动亏了不动底仓。', icon: <PieChart size={20} /> },
-  { title: '动作写在事前', body: '再平衡有阈值，危机有回撤梯度，卖出有证伪条件。事到临头只执行，不重新讨论。', icon: <ShieldCheck size={20} /> }
-]
+function Funding({ onOpen }: { onOpen: () => void }) {
+  const [fund, setFund] = useExampleState('fund-example', defaults)
+  const valid = (key: keyof typeof fund) => {
+    const n = Number(fund[key])
+    return fund[key].trim() !== '' && Number.isFinite(n) && (key === 'total' ? n > 0 : n >= 0 && n <= 100)
+  }
+  const total = valid('total') ? Number(fund.total) : NaN
+  const amount = (key: keyof typeof fund) => fmtMoney(valid(key) ? total * (Number(fund[key]) / 100) : NaN)
+  const sum = Number(parts.reduce((a, p) => a + Number(fund[p.key]), 0).toFixed(6))
+  const complete = parts.every(p => valid(p.key))
+  const balanced = complete && sum === 100
+  const field = (key: keyof typeof fund, label: string, unit: string) => (
+    <label className="annual-field">
+      <span>{label}</span>
+      <span><input inputMode="decimal" aria-label={label + '（' + unit + '）'} value={fund[key]} aria-invalid={!valid(key)}
+        onChange={e => setFund({ ...fund, [key]: e.target.value })} />{unit}</span>
+    </label>
+  )
+  return (
+    <Card title="资金分配试算" icon={<PieChart size={19} />} right={
+      <button type="button" className="annual-link" onClick={() => setFund(defaults)}><RotateCcw size={14} />恢复示例</button>
+    }>
+      <div className="annual-fund">
+        <div className="annual-inputs">
+          {field('total', '参考总额', '万元')}
+          {field('cap', '单一主动标的上限', '%')}
+          <div aria-live="polite">
+            <span>按总额折算的上限</span>
+            <strong>{amount('cap')} 万元</strong>
+            {!valid('total') && <p>参考总额需大于 0。</p>}
+            {!valid('cap') ? <p>上限应在 0% 到 100% 之间。</p> :
+              valid('active') && Number(fund.cap) > Number(fund.active) && <p>单一标的上限高于全部主动额度，请核对。</p>}
+          </div>
+        </div>
+        <div>
+          <div className="annual-sum" role="status">
+            {complete ? '分配合计 ' + sum + '%' : '请填写 0% 至 100% 的占比'}
+            <Pill tone={balanced ? 'green' : 'red'}>{balanced ? '已分配完' : complete ?
+              (sum > 100 ? '超出 ' : '剩余 ') + Number(Math.abs(sum - 100).toFixed(6)) + '%' : '占比有误'}</Pill>
+          </div>
+          <svg className="annual-strip" viewBox="0 0 100 1" preserveAspectRatio="none" aria-hidden="true">
+            {complete && parts.map((p, i) => <rect key={p.key} data-fund={p.key}
+              x={parts.slice(0, i).reduce((x, prev) => x + Number(fund[prev.key]), 0)}
+              width={Number(fund[p.key])} height={1} />)}
+          </svg>
+          {parts.map(p => <div key={p.key} className="annual-part" data-fund={p.key}>
+            <div><b>{p.label}</b><small>{p.role}</small></div>
+            {field(p.key, p.label + '占比', '%')}
+            <strong>{amount(p.key)} <small>万元</small></strong>
+          </div>)}
+        </div>
+      </div>
+      <div className="annual-footline">
+        <span>75 / 20 / 5 来自书中第 9 章示例。总额不含自住房与近期大额支出，三笔钱分开使用。</span>
+        <button type="button" className="annual-link" onClick={onOpen}>检查底仓配置 <ChevronRight size={16} /></button>
+      </div>
+    </Card>
+  )
+}
 
-export const Overview: React.FC<{ stage: Stage; entered: number; today: Date; nextEvent?: CalEvent }> = ({ stage, entered, today, nextEvent }) => {
-  const [total, setTotal] = useExampleState<string>('fund-total', '100')
-  const [split, setSplit] = useExampleState<{ base: string; active: string; reserve: string }>('fund-split', { base: '75', active: '20', reserve: '5' })
-  const [cap, setCap] = useExampleState<string>('fund-cap', '5')
-
-  const t = num(total)
-  const parts = [
-    { key: 'base' as const, label: '配置底仓', tone: 'blue' as Tone, role: '长期主体，靠规则管理' },
-    { key: 'active' as const, label: '主动额度', tone: 'yellow' as Tone, role: '研究与验证，可以为零' },
-    { key: 'reserve' as const, label: '备用金', tone: 'green' as Tone, role: '生活与意外，不投股票' }
-  ]
-  const sum = parts.reduce((a, p) => a + (num(split[p.key]) || 0), 0)
-  const quarter = Math.floor(today.getMonth() / 3) + 1
-  const daysLeft = dayDiff(new Date(today.getFullYear(), 11, 31), today)
-
+export function Overview({ values, today, nextEvent, generatedAt, live, onOpen }: {
+  values: Record<string, number>
+  today: Date
+  nextEvent?: CalEvent
+  generatedAt: string
+  live: MacroLive
+  onOpen: (id: 'review' | 'dashboard' | 'calendar' | 'allocation') => void
+}) {
+  const { stage, entered, score } = computeStage(values)
+  const daysLeft = dayDiff(new Date(2026, 11, 31), today)
+  const until = nextEvent && dayDiff(new Date(nextEvent.date + 'T00:00:00'), today)
+  const stale = !!generatedAt && ageInDays(generatedAt) > 35 && live !== 'live'
+  const usable = entered >= 3 && !stale
+  const tones = SIGNALS.map(s => signalTone(s, values[s.id]))
+  const status = usable ? stage.name : stale ? '快照待更新' : live === 'loading' ? '读取中' : '信号不足'
   return (
     <div className="ui-stack ui-stack--lg">
-      <Card title={`${today.getFullYear()} 年 Q${quarter} 收官：这一季只做三件事`} icon={<LayoutDashboard size={18} />} accent="var(--system-blue)">
-        <div className={grid(220)}>
-          {[
-            ['1', '更新信号，确认阶段', `当前阶段「${stage.name}」${entered < 3 ? '（信号不足3项，暂不可靠）' : ''}`],
-            ['2', '检查配置偏离与备用金', '到检查日再动，不因为单日涨跌动手'],
-            ['3', '为年度复盘收集材料', `距年末还有 ${daysLeft} 天；三季报10/31前披露完`]
-          ].map(([n, h, d]) => (
-            <div key={n} className="plan-row">
-              <div className="plan-step-num" aria-hidden="true">{n}</div>
-              <div>
-                <div className="plan-strong">{h}</div>
-                <div className="plan-small plan-muted">{d}</div>
-              </div>
-            </div>
-          ))}
+      <div className="annual-overview">
+        <button type="button" className="annual-risk" onClick={() => onOpen('dashboard')}>
+          <span className="annual-caption">风险阶段 · 美国市场 <ChevronRight size={17} /></span>
+          <span className="annual-heading">
+            <b className={'plan-tone is-' + (usable ? stage.tone : 'gray')}>{status}</b>
+            {usable && <span>风险分 {score} / {SIGNALS.length * 2}</span>}
+          </span>
+          <span className="annual-action">{usable ? `示例纪律 · ${stage.does[0]}` : '先核对数据日期与缺失项，暂不判断阶段。'}</span>
+          <span className="annual-counts">
+            {(['red', 'yellow', 'green', 'gray'] as const).map(tone => {
+              const n = tones.filter(t => t === tone).length
+              return n > 0 && <Pill key={tone} tone={tone}>{{ red: '危险', yellow: '预警', green: '正常', gray: '暂缺' }[tone]} {n}</Pill>
+            })}
+            <small>{generatedAt ? (live === 'live' ? '更新 ' : '快照 ') + generatedAt.slice(0, 10) : '暂无快照'}</small>
+          </span>
+        </button>
+        <div className="annual-tasks">
+          <button type="button" onClick={() => onOpen('calendar')}>
+            <CalendarDays size={20} />
+            <span><small>{nextEvent ? nextEvent.date + (nextEvent.firm ? '' : ' 预计') : '事件日历'} {until === 0 ? '今天' : until ? ' · ' + until + ' 天后' : ''}</small>
+              <b>{nextEvent?.label || '查看历史安排与例行检查'}</b></span><ChevronRight size={17} />
+          </button>
+          <button type="button" onClick={() => onOpen('review')}>
+            <ClipboardCheck size={20} />
+            <span><small>{daysLeft < 0 ? '2026 年已结束' : daysLeft === 0 ? '今天是年度最后一天' : '距 2026 年末 ' + daysLeft + ' 天'}</small>
+              <b>复盘年初的七项判断</b></span><ChevronRight size={17} />
+          </button>
         </div>
-        {nextEvent && (
-          <div className="plan-mt">
-            <Note>
-              下一个关键节点：<b>{nextEvent.date.slice(5).replace('-', '月')}日 {nextEvent.label}</b>
-              {nextEvent.firm ? '' : '（约）'}，还有 {dayDiff(new Date(nextEvent.date), today)} 天。{nextEvent.detail}。
-            </Note>
-          </div>
-        )}
-      </Card>
-
-      <div className={grid(260)}>
-        {PRINCIPLES.map(p => (
-          <Card key={p.title}>
-            <div className="plan-icon">{p.icon}</div>
-            <div className="plan-strong plan-mb-sm">{p.title}</div>
-            <div className="plan-small plan-muted plan-relaxed">{p.body}</div>
-          </Card>
-        ))}
       </div>
-
-      <Card title="资金三笔钱" icon={<PieChart size={18} />}>
-        <div className={`${grid(160)} plan-grid--end plan-mb`}>
-          <label className="plan-label">
-            参考总额（万元）
-            <input className="ui-input plan-input-gap" inputMode="decimal" value={total} onChange={e => setTotal(e.target.value)} />
-          </label>
-          <label className="plan-label">
-            单一主动标的上限（% 总额）
-            <input className="ui-input plan-input-gap" inputMode="decimal" value={cap} onChange={e => setCap(e.target.value)} />
-          </label>
-        </div>
-        <div className="ui-table-wrap plan-table-wrap">
-          <table className="ui-table plan-table">
-            <thead>
-              <tr>
-                {['用途', '占比 %', '金额（万元）', '任务'].map(h => (
-                  <th key={h}>{h}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {parts.map(p => (
-                <tr key={p.key}>
-                  <td><Pill tone={p.tone}>{p.label}</Pill></td>
-                  <td className="plan-w-110">
-                    <input className="ui-input" inputMode="decimal" value={split[p.key]} onChange={e => setSplit(s => ({ ...s, [p.key]: e.target.value }))} />
-                  </td>
-                  <td className="plan-strong">{fmtMoney((t * (num(split[p.key]) || 0)) / 100)}</td>
-                  <td className="plan-muted">{p.role}</td>
-                </tr>
-              ))}
-              <tr>
-                <td className="plan-strong">单一主动标的上限</td>
-                <td>{cap}</td>
-                <td className="plan-strong">{fmtMoney((t * (num(cap) || 0)) / 100)}</td>
-                <td className="plan-muted">上限而非目标，分母是参考总额</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <div className="ui-stack ui-stack--sm plan-mt">
-          {Math.abs(sum - 100) > 0.01 && <Note tone="red">三项占比合计 {sum}%，应为 100%。</Note>}
-          <Note tone="gray">75 / 20 / 5 是书中第9章的作者案例，不是通用比例。已知近期大额支出与自住房不计入参考总额；主动额度可以从零开始。底仓怎么搭，见第9章9.10的宽基三档模板（下方「再平衡检查器」可直接套用）。</Note>
-        </div>
-      </Card>
+      <Funding onOpen={() => onOpen('allocation')} />
+      <details className="annual-principles">
+        <summary>计划原则与执行纪律</summary>
+        <p>事先写好触发信号和应对动作。到检查日再看配置偏离，按回撤梯度分批执行。备用金独立，主动亏损不用底仓填补。</p>
+      </details>
     </div>
   )
 }

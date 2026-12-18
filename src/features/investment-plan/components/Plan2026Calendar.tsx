@@ -7,6 +7,9 @@ import { CALENDAR, FOCUS, MONTHLY_TASKS, YEAR_END_TASKS } from '../plan2026Data'
 
 export const CalendarTab: React.FC<{ today: Date }> = ({ today }) => {
   const [checked, setChecked] = useExampleState<Record<string, boolean>>('checks', {})
+  const [all, setAll] = useState(false)
+  const events = CALENDAR.map(e => ({ ...e, diff: dayDiff(new Date(e.date + 'T00:00:00'), today) }))
+  const upcoming = events.filter(e => e.diff >= 0)
   const [days, setDays] = useState<7 | 14>(7)
   const [earnings, setEarnings] = useState<EarningsCalendarItem[]>([])
   const [loading, setLoading] = useState(false)
@@ -40,8 +43,12 @@ export const CalendarTab: React.FC<{ today: Date }> = ({ today }) => {
     [earnings]
   )
 
-  const Task: React.FC<{ id: string; text: string }> = ({ id, text }) => (
-    <li>
+  const progress = (prefix: string, count: number) => {
+    const done = Object.keys(checked).filter(id => checked[id] && id.startsWith(prefix)).length
+    return <Pill tone={done === count ? 'green' : 'blue'}>已完成 {done} / {count}</Pill>
+  }
+  const task = (id: string, text: string) => (
+    <li key={id}>
       <button type="button" role="checkbox" aria-checked={!!checked[id]} className={checked[id] ? 'plan-task is-done' : 'plan-task'} onClick={() => toggle(id)}>
         {checked[id] ? <CheckCircle2 size={18} aria-hidden="true" /> : <Circle size={18} aria-hidden="true" />}
         <span>{text}</span>
@@ -51,22 +58,28 @@ export const CalendarTab: React.FC<{ today: Date }> = ({ today }) => {
 
   return (
     <div className="ui-stack ui-stack--lg">
-      <Card title="Q4 2026 – 2027 年初 事件日历" icon={<CalendarDays size={18} />}>
+      <Card title="2026 年第四季度至 2027 年初" icon={<CalendarDays size={18} />} right={
+        <div className="annual-filters" role="group" aria-label="筛选事件">
+          <button type="button" aria-pressed={!all} onClick={() => setAll(false)}>待办与预告 {upcoming.length}</button>
+          <button type="button" aria-pressed={all} onClick={() => setAll(true)}>全部 {events.length}</button>
+        </div>
+      }>
+        {!all && !upcoming.length && <p role="status">这期日历已结束，可切换到「全部」查看历史安排。</p>}
         <div className="plan-timeline">
           <div className="plan-timeline__line" />
-          {CALENDAR.map(e => {
-            const diff = dayDiff(new Date(e.date), today)
+          {(all ? events : upcoming).map(e => {
+            const diff = e.diff
             const past = diff < 0
             const soon = diff >= 0 && diff <= 14
-            const tone: Tone = past ? 'gray' : soon ? 'red' : e.region === '个人' ? 'green' : 'blue'
+            const tone: Tone = past ? 'gray' : soon ? 'yellow' : e.region === '个人' ? 'green' : 'blue'
             return (
               <div key={e.date + e.label} className={past ? 'plan-event is-past' : 'plan-event'}>
                 <span className={`plan-event__dot plan-tone-bg is-${tone}`} aria-hidden="true" />
                 <div className="ui-cluster">
-                  <span className="plan-strong plan-num">{e.date.slice(5).replace('-', '/')}{e.firm ? '' : ' 约'}</span>
+                  <span className="plan-strong plan-num">{e.date}{e.firm ? '' : ' 约'}</span>
                   <span className="plan-strong">{e.label}</span>
                   <Pill tone={e.region === '个人' ? 'green' : e.region === '中国' ? 'yellow' : 'blue'}>{e.region}</Pill>
-                  {soon && <Pill tone="red">{diff === 0 ? '今天' : `${diff} 天后`}</Pill>}
+                  {soon && <Pill tone="yellow">{diff === 0 ? '今天' : `${diff} 天后`}</Pill>}
                 </div>
                 <div className="plan-small plan-muted">{e.detail}</div>
                 {e.checkedAt && e.source && <div className="plan-small plan-muted">核验 {e.checkedAt} · <a href={e.source} target="_blank" rel="noreferrer">官方来源</a></div>}
@@ -78,14 +91,14 @@ export const CalendarTab: React.FC<{ today: Date }> = ({ today }) => {
       </Card>
 
       <div className={grid(320)}>
-        <Card title={`本月例行（${ym}）`} icon={<ClipboardCheck size={18} />} accent="var(--system-blue)">
+        <Card title={`本月例行（${ym}）`} icon={<ClipboardCheck size={18} />} accent="var(--system-blue)" right={progress(`m-${ym}-`, MONTHLY_TASKS.length)}>
           <ul className="plan-list">
-            {MONTHLY_TASKS.map((t, i) => <Task key={t} id={`m-${ym}-${i}`} text={t} />)}
+            {MONTHLY_TASKS.map((t, i) => task(`m-${ym}-${i}`, t))}
           </ul>
         </Card>
-        <Card title={`${today.getFullYear()} 年末例行`} icon={<ClipboardCheck size={18} />} accent="var(--system-green)">
+        <Card title={`${today.getFullYear()} 年末例行`} icon={<ClipboardCheck size={18} />} accent="var(--system-green)" right={progress(`y-${today.getFullYear()}-`, YEAR_END_TASKS.length)}>
           <ul className="plan-list">
-            {YEAR_END_TASKS.map((t, i) => <Task key={t} id={`y-${today.getFullYear()}-${i}`} text={t} />)}
+            {YEAR_END_TASKS.map((t, i) => task(`y-${today.getFullYear()}-${i}`, t))}
           </ul>
         </Card>
       </div>

@@ -1,9 +1,9 @@
 import { TABS as TAB_DATA, type TabId } from './InvestmentPlan2026.data'
-import React, { useMemo } from 'react'
-import { SIGNALS, computeStage } from '../features/macro/stages'
+import React, { useLayoutEffect, useMemo, useRef } from 'react'
+import { SIGNALS } from '../features/macro/stages'
 import { signalValues } from '../features/macro/indicators'
 import { useMacroSnapshot } from '../features/macro/useMacroSnapshot'
-import { useSearchParams } from 'react-router-dom'
+import { useLocation, useSearchParams } from 'react-router-dom'
 import { PageTabs, PageTitle } from '../components/ui/PageTabs'
 import { CalendarDays, ClipboardCheck, Factory, Filter, Gauge, LayoutDashboard, PieChart, Thermometer } from 'lucide-react'
 import { Page } from '../components/ui'
@@ -18,7 +18,9 @@ import { ScreeningFlow } from '../features/investment-plan/components/Plan2026Sc
 import { CalendarTab } from '../features/investment-plan/components/Plan2026Calendar'
 import { Sentiment } from '../features/investment-plan/components/Plan2026Sentiment'
 import { Review } from '../features/investment-plan/components/Plan2026Review'
+import { PlanDrafts } from '../features/investment-plan/components/planUi'
 import '../styles/plan.css'
+import '../styles/annual-plan.css'
 
 /* ───────────────────────── 页面 ───────────────────────── */
 
@@ -45,44 +47,48 @@ const InvestmentPlan2026 = () => {
       else next.set('tab', id)
       next.delete('sec')
       return next
-    }, { replace: true })
+    })
+  // 从长文中途点吸顶导航时，避免下一栏目停在原来的滚动深度。带锚点的链接交给站内定位。
+  const panel = useRef<HTMLDivElement>(null)
+  const { hash } = useLocation()
+  const section = urlParams.get('sec')
+  useLayoutEffect(() => {
+    const node = panel.current
+    if (!node || hash || node.getBoundingClientRect().top >= 0) return
+    node.scrollIntoView({ block: 'start', behavior: 'instant' })
+  }, [tab, section, hash])
   const today = useMemo(() => new Date(), [])
 
   const { snap, live, refresh } = useMacroSnapshot()
   const auto = useMemo(() => (snap ? signalValues(snap) : {}), [snap])
-  const dates = useMemo(() => (snap ? Object.fromEntries(SIGNALS.flatMap(sig => { const d = snap.series[sig.id as keyof typeof snap.series]?.latest.date; return d ? [[sig.id, d]] : [] })) : {}), [snap])
-  const { stage, entered } = computeStage(Object.fromEntries(Object.entries(auto).map(([k, v]) => [k, String(v)])))
-  const nextEvent = CALENDAR.find(e => dayDiff(new Date(e.date), today) >= 0)
+  const dates = useMemo(() => (snap ? Object.fromEntries(SIGNALS.flatMap(sig => { const d = snap.series[sig.id as keyof typeof snap.series]?.latest?.date; return d ? [[sig.id, d]] : [] })) : {}), [snap])
+  const nextEvent = CALENDAR.find(e => dayDiff(new Date(e.date + 'T00:00:00'), today) >= 0)
 
   return (
     <Page className="plan-page">
       <PageTitle>投资计划</PageTitle>
       <ExampleBanner />
       <PageTabs label="投资计划栏目" items={TABS} value={tab} onChange={setTab} />
-      <div>
-      <div className="page-toolbar">
-        <span className="page-toolbar__note">不预测，先划线：用事前写好的规则代替年初的剧本</span>
-        <span>风险阶段：<b className="plan-ink">{entered < 3 ? '待填写' : stage.name}</b></span>
-        <span>{snap ? `宏观快照：${snap.generatedAt}` : '宏观快照：未取到'} · 计划修订：2026-10-04</span>
-      </div>
-      <details className="plan-revisions">
-        <summary >修订说明</summary>
-        旧版是1月写成的“衰退预警 + 做空”月度剧本，多数日期与读数已过期，也与“不预测、不加杠杆”的原则冲突。本版保留有用的工具（财报日历、情绪解读），其余改为情景触发、风险预算和年度复盘。
-      </details>
+      <PlanDrafts>
+        <div ref={panel} className="annual-panel" data-view={tab}>
+          {tab === 'overview' && <Overview values={auto} generatedAt={snap?.generatedAt ?? ''} live={live} today={today} nextEvent={nextEvent} onOpen={setTab} />}
+          {tab === 'industry' && <IndustryTrend />}
+          {tab === 'screening' && <ScreeningFlow />}
+          {tab === 'allocation' && <Allocation />}
+          {tab === 'dashboard' && <Dashboard values={auto} dates={dates} generatedAt={snap?.generatedAt ?? ''} live={live} onRefresh={() => void refresh()} />}
+          {tab === 'calendar' && <CalendarTab today={today} />}
+          {tab === 'sentiment' && <Sentiment />}
+          {tab === 'review' && <Review />}
 
-      {tab === 'overview' && <Overview stage={stage} entered={entered} today={today} nextEvent={nextEvent} />}
-      {tab === 'industry' && <IndustryTrend />}
-      {tab === 'screening' && <ScreeningFlow />}
-      {tab === 'allocation' && <Allocation />}
-      {tab === 'dashboard' && <Dashboard values={auto} dates={dates} generatedAt={snap?.generatedAt ?? ''} live={live} onRefresh={() => void refresh()} />}
-      {tab === 'calendar' && <CalendarTab today={today} />}
-      {tab === 'sentiment' && <Sentiment />}
-      {tab === 'review' && <Review />}
-
-      <p className="plan-foot">
-        本页为个人投资纪律与学习工具，阈值与比例均为示例，不构成投资建议。投资有风险，决策请结合自身情况。
-      </p>
-      </div>
+          <details className="plan-revisions">
+            <summary>计划修订说明 · 2026-10-04</summary>
+            旧版按月份预测衰退并安排做空。本版保留财报日历与情绪解读，按信号检查风险预算，并在年末复盘原有判断。
+          </details>
+          <p className="plan-foot">
+            本页为个人投资纪律与学习工具，阈值与比例均为示例，不构成投资建议。投资有风险，决策请结合自身情况。
+          </p>
+        </div>
+      </PlanDrafts>
     </Page>
   )
 }

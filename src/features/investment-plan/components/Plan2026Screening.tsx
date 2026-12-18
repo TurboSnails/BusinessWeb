@@ -11,12 +11,12 @@ const LENS_TONE = { 周期: 'red', 巴菲特: 'blue', 林奇: 'yellow', 辅助: 
 const DIR_ARROW = { up: '↑', down: '↓', flat: '→' } as const
 
 const CycleCard: React.FC = () => {
-  const { snap } = useMacroSnapshot()
-  if (!snap) return <Card title="周期定位（自动）" icon={<Gauge size={18} />}><p className="plan-small plan-muted">正在读取宏观快照…</p></Card>
+  const { snap, error } = useMacroSnapshot()
+  if (!snap) return <Card title="周期定位（自动）" icon={<Gauge size={18} />}><p className="plan-small plan-muted">{error ? '快照暂不可用，请到风险仪表盘刷新。' : '正在读取宏观快照…'}</p></Card>
   const c = cycleReadout(snap)
   const cur = c.quadrant
   return (
-    <Card title="周期定位（自动）" icon={<Gauge size={18} />} right={<span className="plan-small plan-muted">快照 {snap.generatedAt}</span>}>
+    <Card title="周期定位（自动）" icon={<Gauge size={18} />} right={<span className="plan-small plan-muted">快照 {snap.generatedAt.slice(0, 10)}</span>}>
       <div className={grid(250)}>
         {([['增长', c.growth], ['通胀', c.inflation]] as const).map(([name, a]) => (
           <div key={name}>
@@ -68,12 +68,17 @@ export const ScreeningFlow: React.FC = () => (
   <div className="ui-stack ui-stack--lg">
     <Card title="从周期到持有：八道关" icon={<Filter size={18} />} accent="var(--system-blue)">
       <p className="plan-body">达利欧的周期定风向（先找哪一类），林奇定节奏（分类、主导变量、何时买卖），巴菲特定边界（能力圈、质地、价格）。标准只有一句：好公司，合理价格。每一关只回答一个问题，过不了就停在这一关，不往下走。</p>
+      <nav className="annual-gates" aria-label="跳到选股步骤">
+        {SCREENING_GATES.map(g => <a href={'#gate-' + g.id} key={g.id}>
+          <b>{g.step}</b>{g.title.split('：')[0]}
+        </a>)}
+      </nav>
       <Note tone="gray">不设盈亏比硬门槛；护城河通过率和主动额度单只上限沿用站内现有规则。本页是流程，不是荐股。</Note>
     </Card>
     <CycleCard />
     <ol className="plan-gates" aria-label="选股八道关">
       {SCREENING_GATES.map(g => (
-        <li key={g.id}>
+        <li key={g.id} id={'gate-' + g.id}>
           <Card>
             <div className="ui-cluster plan-mb-sm">
               <div className="plan-step-num" aria-hidden="true">{g.step}</div>

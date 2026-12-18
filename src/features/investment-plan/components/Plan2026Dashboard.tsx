@@ -1,12 +1,15 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { SIGNALS, computeStage, signalTone } from '../../macro/stages'
 import { ageInDays } from '../../macro/indicators'
 import { signalReadout } from '../../macro/readout'
 import { type MacroLive } from '../../macro/useMacroSnapshot'
-import { AlertTriangle, Gauge, Info, RefreshCw, ShieldCheck } from 'lucide-react'
+import { Gauge, RefreshCw, ShieldCheck } from 'lucide-react'
 import { Bullets, Card, Note, Pill, TONE, grid } from './planUi'
 import { DRAWDOWN_LADDER, SCENARIOS } from '../plan2026Data'
 
+const labels = { red: '危险', yellow: '预警', green: '正常', gray: '暂缺', blue: '参考' }
+const order = ['red', 'yellow', 'gray', 'green']
+const filters = ['全部', '越线', '暂缺'] as const
 const LIVE_TEXT: Record<MacroLive, string> = { idle: '静态快照', loading: '正在取实时数据…', live: '实时数据', fallback: '静态快照（实时数据暂不可用）' }
 
 export const Dashboard: React.FC<{
@@ -16,97 +19,69 @@ export const Dashboard: React.FC<{
   live: MacroLive
   onRefresh: () => void
 }> = ({ values, dates, generatedAt, live, onRefresh }) => {
-  const { stage, entered, score } = computeStage(Object.fromEntries(Object.entries(values).map(([k, v]) => [k, String(v)])))
+  const [filter, setFilter] = useState<typeof filters[number]>('全部')
+  const { stage, entered, score } = computeStage(values)
   const readout = signalReadout(values, stage)
-
+  const stale = !!generatedAt && ageInDays(generatedAt) > 35 && live !== 'live'
+  const usable = entered >= 3 && !stale
+  const rows = SIGNALS.map(s => ({ ...s, value: values[s.id], tone: signalTone(s, values[s.id]) }))
+    .sort((a, b) => order.indexOf(a.tone) - order.indexOf(b.tone))
+  const groups = {
+    全部: rows,
+    越线: rows.filter(s => s.tone === 'red' || s.tone === 'yellow'),
+    暂缺: rows.filter(s => s.tone === 'gray'),
+  }
   return (
     <div className="ui-stack ui-stack--lg">
-      <Card
-        title="信号仪表盘"
-        icon={<Gauge size={18} />}
-        right={
-          <div className="ui-cluster">
-            <span className="plan-small plan-muted">{LIVE_TEXT[live]}{generatedAt ? ` · 快照 ${generatedAt}` : ''}</span>
-            <button type="button" className="tool-btn tool-btn--primary" onClick={onRefresh} disabled={live === 'loading'}>
-              <RefreshCw size={14} /> {live === 'loading' ? '获取中…' : '刷新全部'}
-            </button>
+      <Card title="风险阶段" icon={<Gauge size={18} />} right={
+        <div className="ui-cluster">
+          <span className="plan-small plan-muted" role="status">{LIVE_TEXT[live]}{generatedAt && ' · ' + generatedAt.slice(0, 10)}</span>
+          <button type="button" className="tool-btn tool-btn--primary" onClick={onRefresh} disabled={live === 'loading'}>
+            <RefreshCw size={14} /> {live === 'loading' ? '获取中…' : '刷新全部'}
+          </button>
+        </div>
+      }>
+        {usable ? <>
+          <div className="annual-stage">
+            <Pill tone={stage.tone}>{stage.name} · {score} 分</Pill>
+            <span>{stage.summary}</span>
           </div>
-        }
-      >
-        <Note>读数全部自动获取，无需输入：先显示每月更新的快照，再用实时接口覆盖（与观察盘、宏观页同一套数据），按阈值着色并折算阶段。</Note>
-        {generatedAt && ageInDays(generatedAt) > 35 && live !== 'live' && (
-          <div className="plan-mt"><Note tone="yellow">自动快照已有 {ageInDays(generatedAt)} 天没更新且实时数据不可用，读数可能过期；请检查 macro-snapshot 工作流。</Note></div>
-        )}
-        <div className="ui-table-wrap plan-table-wrap plan-mt">
-          <table className="ui-table plan-table">
-            <thead>
-              <tr>
-                {['信号', '当前值', '预警 ≥', '危险 ≥', '状态', '数据来源'].map(h => (
-                  <th key={h}>{h}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {SIGNALS.map(s => {
-                const v = values[s.id] ?? NaN
-                const tone = signalTone(s, v)
-                return (
-                  <tr key={s.id}>
-                    <td className="plan-minw-200">
-                      <div className="plan-strong">{s.name}</div>
-                      <div className="plan-xs plan-muted">{s.hint}</div>
-                    </td>
-                    <td className="plan-w-140">
-                      <div className="plan-strong">{Number.isFinite(v) ? v : '暂缺'}<span className="plan-xs plan-muted plan-nowrap"> {s.unit === 'pp' ? '个百分点' : s.unit}</span></div>
-                      <div className="plan-xs plan-muted">{dates[s.id] ? `数据日 ${dates[s.id].slice(5)}` : ''}</div>
-                    </td>
-                    <td>{s.yellow}</td>
-                    <td>{s.red}</td>
-                    <td>
-                      <Pill tone={tone}>{tone === 'gray' ? '暂缺' : tone === 'green' ? '正常' : tone === 'yellow' ? '预警' : '危险'}</Pill>
-                    </td>
-                    <td className="plan-small plan-muted">{s.source}</td>
-                  </tr>
-                )
-              })}
-            </tbody>
-          </table>
-        </div>
+          <div className="annual-rules">
+            <div><b>按计划执行</b><Bullets items={stage.does} tone="green" /></div>
+            <div><b>避免的动作</b><Bullets items={stage.doesNot} tone="red" /></div>
+          </div>
+        </> : <Note tone="yellow">{stale ? '快照已超过 35 天，以下读数仅供回看。请刷新后再核对阶段。' :
+          '可用读数不足 3 项，暂不判断阶段。'}</Note>}
       </Card>
 
-      <Card title="自动解读" icon={<Info size={18} />}>
-        <p className="plan-body plan-strong">{readout.headline}</p>
-        <Bullets items={readout.lines} tone="gray" />
+      <Card title="六项风险信号" right={
+        <div className="annual-filters" role="group" aria-label="筛选风险信号">
+          {filters.map(f => <button type="button" key={f} aria-pressed={filter === f} onClick={() => setFilter(f)}>
+            {f} {groups[f].length}
+          </button>)}
+        </div>
+      }>
+        <ul className="annual-signals">
+          {groups[filter].map(s => (
+            <li key={s.id}>
+              <div><b>{s.name}</b><small>{s.id === 'dd' ? '以正数表示回撤幅度' : s.hint}</small></div>
+              <div><strong className={'plan-tone is-' + s.tone}>{Number.isFinite(s.value) ?
+                s.value + ' ' + (s.unit === 'pp' ? '个百分点' : s.unit) : '—'}</strong><small>{dates[s.id]}</small></div>
+              <Pill tone={s.tone}>{labels[s.tone]}</Pill>
+              <div><span>预警 ≥ {s.yellow}　危险 ≥ {s.red}</span><small>{s.source}</small></div>
+            </li>
+          ))}
+        </ul>
+        {!groups[filter].length && <p role="status">本次读数没有{filter}项。</p>}
+        <p className="plan-muted plan-small">有数据 {entered} / {SIGNALS.length} 项。预警计 1 分，危险计 2 分。阶段用于检查风险预算，不能单独决定买卖。</p>
+        <details className="annual-readout">
+          <summary>自动解读</summary>
+          <p>{stale ? '以下是历史快照的解读。' : ''}{readout.headline}</p>
+          <Bullets items={readout.lines} />
+        </details>
       </Card>
 
-      <Card title={`当前阶段：${stage.name}`} icon={<AlertTriangle size={18} />} accent={TONE[stage.tone].fg}>
-        <div className="ui-cluster plan-mb">
-          <Pill tone={stage.tone}>阶段 {stage.level}</Pill>
-          <span className="plan-small plan-muted">有数据 {entered}/{SIGNALS.length} 项 · 风险分 {score}（危险计2分，预警计1分）</span>
-        </div>
-        {entered < 3 ? (
-          <Note tone="yellow">可用读数不足 3 项，阶段判断暂无参考意义。</Note>
-        ) : (
-          <>
-            <p className="plan-body">{stage.summary}</p>
-            <div className={grid(280)}>
-              <div>
-                <div className="plan-kicker plan-kicker--do">要做</div>
-                <Bullets items={stage.does} tone="green" />
-              </div>
-              <div>
-                <div className="plan-kicker plan-kicker--dont">不做</div>
-                <Bullets items={stage.doesNot} tone="red" />
-              </div>
-            </div>
-          </>
-        )}
-        <div className="plan-mt">
-          <Note tone="gray">阶段用来检查风险预算，不是择时信号。旧版的“做空 PSQ/SH、加杠杆ETF”整套打法已删除，与“不预测、不加杠杆”的原则相悖。</Note>
-        </div>
-      </Card>
-
-      <div className={grid(520)}>
+      <div id="plan-drawdown" className={grid(520)}>
         <Card title="回撤梯度：危机时怎么补" icon={<ShieldCheck size={18} />}>
           <div className="ui-table-wrap plan-table-wrap">
             <table className="ui-table plan-table">

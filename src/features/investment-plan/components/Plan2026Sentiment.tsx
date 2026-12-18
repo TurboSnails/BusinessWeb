@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import { ExternalLink, Info, RefreshCw, Thermometer } from 'lucide-react'
 import { type Tone, num } from '../planFormat'
-import { Bullets, Card, Note, TONE, grid } from './planUi'
+import { Bullets, Card, Note, Pill, TONE, grid, useExampleState } from './planUi'
 
 // 同源 /api/*；GitHub Pages 构建时通过 VITE_API_BASE 指向 Vercel
 const API_BASE = (import.meta.env.VITE_API_BASE || '').replace(/\/$/, '')
@@ -26,26 +26,28 @@ function classifySentiment(eq: number, spx: number): Reading {
 }
 
 export const Sentiment: React.FC = () => {
-  const [eq, setEq] = useState('')
-  const [spx, setSpx] = useState('')
-  const [vixNear, setVixNear] = useState('')
-  const [vixFar, setVixFar] = useState('')
-  const [gex, setGex] = useState('')
-  const [gs, setGs] = useState('')
+  const [eq, setEq] = useExampleState('sentiment-eq', '')
+  const [spx, setSpx] = useExampleState('sentiment-spx', '')
+  const [vixNear, setVixNear] = useExampleState('sentiment-vixNear', '')
+  const [vixFar, setVixFar] = useExampleState('sentiment-vixFar', '')
+  const [gex, setGex] = useExampleState('sentiment-gex', '')
+  const [gs, setGs] = useExampleState('sentiment-gs', '')
+  const [manual, setManual] = useExampleState('sentiment-manual', false)
   const [loading, setLoading] = useState(false)
-  const [msg, setMsg] = useState('')
-  const [asOf, setAsOf] = useState('')
+  const [msg, setMsg] = useExampleState('sentiment-msg', '')
+  const [asOf, setAsOf] = useExampleState('sentiment-asOf', '')
 
   // 服务端并行拉取 CBOE、SqueezeMetrics、雅虎财经，一次返回；单项失败不影响其他项，仍可手动改
-  const fetchAll = async () => {
+  const fetchAll = useCallback(async () => {
     setLoading(true)
     setMsg('')
     try {
       const res = await fetch(`${API_BASE}/api/sentiment`, { cache: 'no-store' })
       const d = await res.json().catch(() => null)
       if (!res.ok || !d) throw new Error()
-      const put = (v: number | null, set: (s: string) => void) => { if (v !== null && Number.isFinite(v)) set(String(v)) }
+      const put = (v: number | null, set: (s: string) => void) => { set(v !== null && Number.isFinite(v) ? String(v) : '') }
       put(d.equityPC, setEq); put(d.spxPC, setSpx); put(d.vix, setVixNear); put(d.vix3m, setVixFar); put(d.gexBn, setGex); put(d.goldSilver, setGs)
+      setManual(false)
       setAsOf([d.pcDate && `P/C ${d.pcDate}`, d.vixDate && `VIX ${d.vixDate}`, d.gexDate && `GEX ${d.gexDate}`, d.goldSilverDate && `金银比 ${d.goldSilverDate}`].filter(Boolean).join(' · '))
       if (d.warnings?.length) setMsg(`部分读数未取到（${d.warnings.join('；')}），可手动填入。`)
     } catch {
@@ -53,8 +55,8 @@ export const Sentiment: React.FC = () => {
     } finally {
       setLoading(false)
     }
-  }
-  useEffect(() => { void fetchAll() }, [])
+  }, [setAsOf, setEq, setGex, setGs, setManual, setMsg, setSpx, setVixFar, setVixNear])
+  useEffect(() => { if (!manual && !asOf) void fetchAll() }, [manual, asOf, fetchAll])
 
   const e = num(eq)
   const s = num(spx)
@@ -78,7 +80,7 @@ export const Sentiment: React.FC = () => {
   const field = (label: string, v: string, set: (s: string) => void, ph: string) => (
     <label className="plan-label">
       {label}
-      <input className="ui-input plan-input-gap" inputMode="decimal" placeholder={ph} value={v} onChange={ev => set(ev.target.value)} />
+      <input className="ui-input plan-input-gap" inputMode="decimal" placeholder={ph} value={v} disabled={loading} onChange={ev => { setManual(true); set(ev.target.value) }} />
     </label>
   )
 
@@ -98,6 +100,10 @@ export const Sentiment: React.FC = () => {
           </div>
         }
       >
+        <div className="annual-stage">
+          <Pill tone={manual ? 'yellow' : asOf ? 'blue' : 'gray'}>{manual ? '手动试算' : asOf ? '接口读数' : loading ? '正在读取' : '等待读数'}</Pill>
+          {manual ? '含手动修改，刷新全部会重新获取六项数据。' : '修改任一读数，可试算不同情绪情景。'}
+        </div>
         <div className={`${grid(150)} plan-mb`}>
           {field('Equity P/C（个股）', eq, setEq, '如 0.64')}
           {field('SPX P/C（指数）', spx, setSpx, '如 1.05')}
@@ -106,7 +112,7 @@ export const Sentiment: React.FC = () => {
           {field('Net GEX（十亿美元）', gex, setGex, '可选')}
           {field('金银比', gs, setGs, '可选')}
         </div>
-        {asOf && <p className="plan-xs plan-faint">数据日期（美东）：{asOf}。来源：CBOE 日度期权统计、SqueezeMetrics（GEX）、雅虎财经（VIX、VIX3M、金银期货）；P/C 与 GEX 为上一交易日收盘数据。</p>}
+        {asOf && <p className="plan-xs plan-faint">原始数据日期（美东）：{asOf}。来源：CBOE 日度期权统计、SqueezeMetrics（GEX）、雅虎财经（VIX、VIX3M、金银期货）；P/C 与 GEX 为上一交易日收盘数据。</p>}
         {msg && <Note tone="yellow">{msg}</Note>}
         {reading ? (
           <div className="plan-mt">
