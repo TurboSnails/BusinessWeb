@@ -1,3 +1,4 @@
+import { episodes } from './episodes'
 import { rotationEstimate } from './rotations'
 import { additional } from './extraPaths'
 import type { Forward } from './forward'
@@ -129,7 +130,10 @@ export function assess(record:MonitorRecord, loaded:Inputs, now:Date) {
   const next=reviews.find(r=>endOf(r.date)>today)
   const under=metrics ? behind(metrics) : null
   const estimate=!problem && path?.mode==='waiting' ? rotationEstimate(key,raw,today) : undefined
-  return {record, evaluation, path, estimate, metrics, under, issue, problem, results, failed, due, next,
+  const history=metrics && path?.mode==='ready' && !path.reference ? episodes(metrics.trail) : []
+  // 中断时保留已观察到的时间线，不能推断当前仍在预警或已经恢复。
+  const warnings=problem ? [] : history.filter(e=>!e.ended)
+  return {record, evaluation, path, estimate, metrics, under, issue, problem, results, failed, due, next, history, warnings,
     stale:stale && missed(stale.status) ? stale.detail : '',
     review:failed || !!due,
     trailing: !path?.reference && !problem && !!under && under.observations>0,
@@ -139,5 +143,6 @@ export type Health = ReturnType<typeof assess>
 export const buildHealth = (loaded:Inputs,now:Date) =>
   [...MONITOR_RECORDS,stress].map(r=>assess(r,loaded,now)).sort((a,b)=>
     Number(b.failed)-Number(a.failed) || Number(b.review)-Number(a.review) ||
+    Number(!!b.warnings.length)-Number(!!a.warnings.length) ||
     Number(!!b.metrics)-Number(!!a.metrics) || Number(!!a.path?.reference)-Number(!!b.path?.reference) || Number(b.problem)-Number(a.problem) ||
     (b.under?.days??0)-(a.under?.days??0))

@@ -20,6 +20,15 @@ const ui = (p: Partial<React.ComponentProps<typeof DeskHealthCard>> = {}) =>
 const href = (name: RegExp | string) => screen.getByRole('link', { name }).getAttribute('href')
 
 describe('DeskHealthCard', () => {
+  it('独立预警入口和周月报入口，旧包不误报零',()=>{
+    const first=ui()
+    expect(href(/表现预警 —/)).toContain('?view=alerts')
+    expect(href(/自动复盘/)).toContain('?view=recap#health-report')
+    first.unmount()
+    ui({snapshot:snap({alerts:2}),stale:true})
+    expect(href(/快照中的表现预警 2 条/)).toContain('?view=alerts')
+    expect(screen.getByRole('link',{name:/快照中的表现预警/}).hasAttribute('data-active')).toBe(false)
+  })
   it('正常：标题入口、范围、四个重点与次要行链接', () => {
     ui()
     expect(href('策略失效监测')).toBe('/invest/strategy-health')

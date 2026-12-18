@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { MONITOR_RECORDS } from '../strategy-lab/monitor/records'
 import { assess, behind, type Health } from './health'
 import { measure, type Point } from './metrics'
+import { episodes } from './episodes'
 import { groups, summarizeHealth } from './deskSummary'
 
 const now = new Date('2026-12-04T12:00Z')
@@ -15,10 +16,11 @@ function row(id:string, o:Over={}):Health {
   const metrics = o.points ? measure(o.points) : null
   const under = metrics ? behind(metrics) : null
   const problem = !!o.problem
+  const history = metrics && !o.reference ? episodes(metrics.trail) : []
   const failed = !!o.failed
   return {
     record:{id,name:'策略'+id}, path:{reference:o.reference, mode:o.mode ?? (metrics?'ready':'waiting')},
-    metrics, under, problem, failed, results:o.results ?? (failed?[{date:'2026-12-02',failed:true}]:[]),
+    history, warnings:problem ? [] : history.filter(e=>!e.ended), metrics, under, problem, failed, results:o.results ?? (failed?[{date:'2026-12-02',failed:true}]:[]),
     due:o.due ? {date:o.due,label:'复核'} : undefined,
     review:failed || !!o.due,
     trailing:!o.reference && !problem && !!under && under.observations>0,
@@ -91,6 +93,12 @@ describe('summarizeHealth',()=>{
     expect(s.counts.recovery).toBe(1)
     expect(s.focus[0].reason).toBe('recovery')
   })
+  it('已触发的两种风险按策略去重，参考和旧数据均不发当前预警',()=>{
+    const rows=[row('a',{points:behindPts}),row('b',{points:behindPts,reference:true}),row('c',{points:behindPts,problem:true})]
+    expect(rows[0].warnings).toHaveLength(2)
+    expect(summarizeHealth(rows,now).alerts).toBe(1)
+    expect(summarizeHealth(rows.slice(1),now).alerts).toBeNull()
+  })
   it('月度到期日取月末',()=>{
     const s=summarizeHealth([row('m',{points:calmPts,due:'2026-11'})],now)
     expect(s.focus[0]).toMatchObject({reason:'due',date:'2026-11-30'})
@@ -103,11 +111,13 @@ describe('真实 assess：缺失、未来、错配',()=>{
   const ok={study:'L-110',since:dates[1],asOf:dates[4],basePoint:dates[0],status:'complete',
     days:dates.map(d=>[d]),nav:{dates,LVF2:[1,1.1,1,0.98,0.99],HOLD300:dates.map(()=>1)}}
   const run=(data:unknown)=>summarizeHealth([assess(record,{lvTiming:{data}},now)],now)
-  it('正常',()=>{
+  it('已触发的回撤优先于普通落后，累计落后计数仍保留',()=>{
     const s=run(ok)
     expect(s.fresh).toBe(1)
-    expect(s.focus[0]).toMatchObject({reason:'behind',date:'2026-12-04',days:2})
-    expect(s.focus[0].value).toBeCloseTo(-0.01,10)
+    expect(s.alerts).toBe(1)
+    expect(s.counts.behind).toBe(1)
+    expect(s.focus[0]).toMatchObject({reason:'recovery',date:'2026-12-04',days:3})
+    expect(s.focus[0].value).toBeCloseTo(0.99/1.1-1,10)
   })
   it.each([
     ['缺失',undefined],['未来',{...ok,asOf:'2026-12-05'}],['错配',{...ok,study:'L-140'}],

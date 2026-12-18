@@ -1,4 +1,5 @@
 import { monthEnd } from '../strategy-lab/monitor/freshness'
+import { currentPair } from './reports'
 import type { Health } from './health'
 import type { HealthFocus, HealthSnapshot, HealthView } from './deskTypes'
 
@@ -20,7 +21,7 @@ const dateOf = (s:string) => s.length===7 ? monthEnd(s) : s
 const newest = (xs:string[]) => xs.reduce((a,b)=>b>a?b:a)
 
 export function summarizeHealth(rows:Health[], now:Date):HealthSnapshot {
-  const fresh = rows.filter(r=>r.metrics && !r.path?.reference && !r.problem)
+  const fresh = rows.filter(currentPair)
   const count = (key:HealthView) => rows.filter(test(key)).length
   const counts:Record<HealthView, number|null> = {
     review:count('review'), behind:fresh.length ? count('behind') : null,
@@ -41,14 +42,19 @@ export function summarizeHealth(rows:Health[], now:Date):HealthSnapshot {
       add(1, 0, {...base, reason:'due', date:dateOf(r.due.date), days:null, value:null})
     } else if (test('data')(r)) {
       add(2, 0, {...base, reason:'data', date:null, days:null, value:null})
+    } else if (r.warnings.length && r.metrics && r.under) {
+      const e=r.warnings[0]
+      const behind=e.kind==='behind'
+      const days=behind?r.under.days:r.metrics.drawdown.days
+      add(3,days,{...base,reason:behind?'behind':'recovery',date:lastDate(r),days,value:e.current})
     } else if (test('behind')(r) && r.metrics && r.under) {
       const value = r.metrics.excess
       if (r.under.days>0 && value<0)
-        add(3, r.under.days, {...base, reason:'behind', date:lastDate(r), days:r.under.days, value})
+        add(4, r.under.days, {...base, reason:'behind', date:lastDate(r), days:r.under.days, value})
     } else if (test('recovery')(r) && r.metrics) {
       const {days,current} = r.metrics.drawdown
       if (days>0 && current<0)
-        add(4, days, {...base, reason:'recovery', date:lastDate(r), days, value:current})
+        add(5, days, {...base, reason:'recovery', date:lastDate(r), days, value:current})
     }
   })
   const focus = picks
@@ -56,5 +62,6 @@ export function summarizeHealth(rows:Health[], now:Date):HealthSnapshot {
     .sort((a,b)=>a.rank-b.rank || b.span-a.span || a.i-b.i)
     .slice(0,3).map(p=>p.focus)
   return {version:1, generatedAt:now.toISOString(), total:rows.length, fresh:fresh.length,
+    alerts:fresh.length ? fresh.filter(r=>r.warnings.length).length : null,
     failed:rows.filter(r=>r.failed).length, counts, focus}
 }

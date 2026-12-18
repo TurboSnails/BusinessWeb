@@ -18,6 +18,7 @@ describe('前推读数与复核分开判断',()=>{
     expect(r).toMatchObject({trailing:true,problem:false,failed:false,review:false,
       under:{days:2,start:dates[2],observations:2}})
     expect(r.metrics?.drawdown.days).toBe(3)
+    expect(r.warnings).toMatchObject([{kind:'drawdown',triggered:dates[2],ended:null}])
     expect(r.metrics?.lag.days).toBe(3)
   })
   it('相对净值回吐时累计仍可领先',()=>{
@@ -29,6 +30,9 @@ describe('前推读数与复核分开判断',()=>{
     const r=check(snapshot,new Date('2029-12-04T12:00Z'))
     expect(r).toMatchObject({problem:true,trailing:false,failed:false,review:true})
     expect(r.metrics?.strategy).toBeCloseTo(-0.01)
+    expect(r.warnings).toEqual([])
+    expect(r.history).toHaveLength(1)
+    expect(r.history[0].ended).toBeNull()
     expect(r.due?.date).toBe('2029-12-03')
   })
   it.each([

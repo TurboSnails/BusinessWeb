@@ -25,6 +25,7 @@ it('发布的轻量摘要与监测页逐项核对，包含压力信号 V3',async
   const current=rows.filter(r=>r.metrics && !r.path?.reference && !r.problem)
   expect(snapshot.total).toBe(MONITOR_RECORDS.length+1)
   expect(snapshot.fresh).toBe(current.length)
+  expect(snapshot.alerts).toBe(current.length?current.filter(r=>r.history.some(e=>!e.ended)).length:null)
   expect(snapshot.failed).toBe(rows.filter(r=>r.failed).length)
   expect(snapshot.counts).toEqual({
     paired:rows.filter(r=>r.metrics && !r.path?.reference).length,

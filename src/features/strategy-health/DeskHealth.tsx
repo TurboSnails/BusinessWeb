@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react'
 import { loadDataJson } from '../../utils/dataJson'
+import { useHealthRefresh } from './useHealthRefresh'
 import { DeskHealthCard } from './DeskHealthCard'
 import { parseSnapshot } from './deskSnapshot'
 import type { HealthSnapshot } from './deskTypes'
 
 const MAX_AGE=24*60*60*1000
 export function DeskHealth({refresh}:{refresh:number}) {
+  const tick=useHealthRefresh()
   const [attempt,retry]=useState(0)
   const [snapshot,setSnapshot]=useState<HealthSnapshot>()
   const [failed,setFailed]=useState(false)
@@ -15,7 +17,7 @@ export function DeskHealth({refresh}:{refresh:number}) {
     async function read() {
       try {
         const raw=await loadDataJson('strategy-health-summary.json',{
-          signal:ctrl.signal, fresh:refresh>0 || attempt>0, timeoutMs:12000,
+          signal:ctrl.signal, fresh:true, timeoutMs:12000,
         })
         if (ctrl.signal.aborted) return
         const next=parseSnapshot(raw)
@@ -29,7 +31,7 @@ export function DeskHealth({refresh}:{refresh:number}) {
     }
     void read()
     return ()=>ctrl.abort()
-  },[refresh,attempt])
+  },[refresh,attempt,tick])
   useEffect(()=>{
     if (!snapshot || stale) return
     const expires=Date.parse(snapshot.generatedAt)+MAX_AGE

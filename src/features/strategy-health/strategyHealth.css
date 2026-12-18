@@ -47,4 +47,34 @@
   .sh-stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .sh-stats b { font-size:16px; }
 }
-.sh-record h2 { scroll-margin-top: calc(var(--header-offset, 64px) + 12px); }
+.shr-controls,.shr-switch,.shr-notice { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.shr-controls { margin-top:12px; font-size:14px; }
+.shr-controls details { margin-left:auto; }
+.shr-controls details[open] { width:100%; }
+.shr-controls summary { color:var(--accent-ink); }
+.shr-controls details p { margin-top:6px; }
+.shr-controls button,.shr-switch button,.shr-notice button,.shr-report select {
+  cursor:pointer; font:inherit; padding:7px 12px; border:1px solid var(--border-subtle);
+  background:var(--bg-card); color:var(--accent-ink); border-radius:9px; min-height:38px; max-width:100%;
+}
+.shr-controls button[aria-pressed=true],.shr-switch button[aria-pressed=true] { background:var(--pine); color:var(--pine-ink); }
+.shr-controls span { font-weight:700; }
+.shr-notice { padding:12px; border-left:3px solid var(--warm-ink); background:var(--accent-soft); justify-content:space-between; font-size:14px; }
+.shr-notice strong { color:var(--warm-ink); }
+.shr-notice button[aria-pressed=true] { color:var(--text-secondary); }
+.shr-report { background:var(--bg-card); border:1px solid var(--border-subtle); padding:18px; border-radius:16px; display:grid; grid-template-columns:minmax(0,1fr); gap:10px; font-size:15px; }
+.shr-report h3 { color:var(--text-primary); font-size:18px; }
+.shr-line { display:grid; grid-template-columns:minmax(0,2fr) 1fr 1fr 1.35fr 1fr; gap:8px; align-items:center; padding:10px 0; border-top:1px solid var(--border-subtle); }
+.shr-line :is(small,span) { color:var(--text-secondary); font-size:13px; }
+.shr-line small,.shr-line b { display:block; }
+.shr-line b { font-size:15px; color:var(--text-primary); }
+@media(max-width:767px) {
+  .shr-report { padding:14px; }
+  .shr-line { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .shr-line > div { grid-column:1/-1; }
+  .shr-controls { gap:6px; }
+  .shr-controls button { padding:7px; font-size:13px; }
+}
+.shr-watch { display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 12px; padding-top:10px; border-top:1px solid var(--border-subtle); }
+.shr-watch a { margin-right:auto; }
+.shr-report,.sh-record h2 { scroll-margin-top: calc(var(--header-offset, 64px) + 12px); }

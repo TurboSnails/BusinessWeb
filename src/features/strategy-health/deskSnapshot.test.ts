@@ -15,7 +15,7 @@ describe('仪表盘摘要边界',()=>{
   })
   it.each([
     {version:2},{generatedAt:'2026-02-30T00:00:00.000Z'},{generatedAt:new Date(now+3600000).toISOString()},
-    {fresh:3},{failed:2},{total:NaN},{counts:null},{counts:{...counts,paired:0}},
+    {alerts:2},{alerts:-1},{alerts:null},{alerts:0.2},{fresh:3},{failed:2},{total:NaN},{counts:null},{counts:{...counts,paired:0}},
     {counts:{...counts,recovery:1.5}},{focus:[null]},{focus:[focus,focus]},
     {focus:[{...focus,reason:'other'}]},{focus:[{...focus,date:'2026-12-19'}]},
     {focus:[{...focus,value:0}]},{focus:[{...focus,days:-5}]},

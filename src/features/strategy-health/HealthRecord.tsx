@@ -5,6 +5,8 @@ import { Link } from 'react-router-dom'
 import { ChevronDown } from 'lucide-react'
 import { VERDICT_TEXT } from '../strategy-lab/monitor/records'
 import { STATUS_TEXT } from '../strategy-lab/monitor/freshness'
+import { WarningNotice } from './WarningNotice'
+import { AutoReview } from './AutoReview'
 import { HealthChart } from './HealthChart'
 import type { Health } from './health'
 
@@ -63,13 +65,14 @@ function Readings({row}:{row:Health}) {
 export function HealthRecord({row,open,toggle}:{row:Health;open:boolean;toggle:()=>void}) {
   const {record:r,evaluation:e,metrics:m,path,problem,under}=row
   const titleId='health-'+r.id
-  const badge=row.failed?'前推不成立':problem?'数据待核':row.due?'复核日已到':row.trailing?'累计落后':m?(path?.reference?'参考对照':'前推中'):path?.mode==='restricted'?'暂不展示':path?.mode==='waiting'?'等待结算':STATUS_TEXT[e.status]
+  const badge=row.failed?'前推不成立':problem?'数据待核':row.due?'复核日已到':row.warnings.length?'表现预警':row.trailing?'累计落后':m?(path?.reference?'参考对照':'前推中'):path?.mode==='restricted'?'暂不展示':path?.mode==='waiting'?'等待结算':STATUS_TEXT[e.status]
   return <article className="sh-record" aria-labelledby={titleId}>
     <h2 id={titleId}><button onClick={toggle} aria-expanded={open}>
       <span className="sh-name"><small>{r.ledger.split(/[（ ·]/)[0]} · {r.market}</small>{r.name}</span>
-      <span className="sh-status" data-warn={problem||row.failed||row.review}>{badge}</span>
+      <span className="sh-status" data-warn={problem||row.failed||row.review||!!row.warnings.length}>{badge}</span>
       <ChevronDown size={18} aria-hidden="true"/>
     </button></h2>
+    {row.warnings.map(event=><WarningNotice key={event.kind+event.triggered} id={r.id} event={event}/>)}
     {m && under ? <>
       <div className="sh-stats">
         <div>策略收益<b>{percent(m.strategy)}</b></div>
@@ -88,6 +91,7 @@ export function HealthRecord({row,open,toggle}:{row:Health;open:boolean;toggle:(
     {row.due && <p className="sh-warning">已到 {row.due.date} 复核节点 · {row.due.label}</p>}
     {problem && <p className="sh-warning">{row.issue || row.stale || e.checks.find(c=>c.status==='broken'||c.status==='lagging')?.detail || '数据读取异常'}。请先核对数据。</p>}
     {open && <div className="sh-detail">
+      <AutoReview row={row} history={row.history}/>
       <Readings row={row}/>
       {row.estimate && <div className="sh-interpret">
         <strong>月中试算 · {row.estimate.period}</strong>

@@ -27,6 +27,8 @@ export function parseSnapshot(raw:unknown, now=Date.now()):HealthSnapshot | null
   const classified=c.paired+c.reference+c.waiting+c.restricted
   // 正式判定可能来自已过期的账本，不能用当前可比条数限制它。
   if (classified>s.total || classified+c.data<s.total || s.fresh>c.paired || s.failed>c.review) return null
+  if (s.alerts!==undefined && (s.fresh ? !integer(s.alerts) || s.alerts>s.fresh ||
+      s.alerts>(c.behind??0)+(c.recovery??0) : s.alerts!==null)) return null
   for (const v of [c.behind,c.recovery]) {
     if (s.fresh ? !integer(v) || v>s.fresh : v!==null) return null
   }

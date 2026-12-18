@@ -84,6 +84,12 @@ export function DeskHealthCard({ snapshot, failed, stale, retry }: Props) {
         </p>
       )}
       <p className="dhc-scope">共 {s.total} 条策略，{s.fresh} 条有可比的最新正式净值。短期落后或回撤不代表策略失效。</p>
+      <div className="dhc-alerts">
+        <Link to={BASE+'?view=alerts'} data-active={!stale && !failed && !!s.alerts || undefined}>
+          {stale || failed ? '快照中的表现预警' : '表现预警'} {s.alerts ?? '—'}{s.alerts!=null && ' 条'} →
+        </Link>
+        <Link to={BASE+'?view=recap#health-report'}>自动复盘 · 周报与月报 →</Link>
+      </div>
       <ul className="dhc-main">
         {main.map(([v, label, n]) => (
           <li key={v}>
