@@ -13,11 +13,11 @@ import type { Market } from '../features/macro-posture/types'
 import '../styles/macro-posture.css'
 
 export const MACRO_POSTURE_LEAD =
-  '参考九位宏观投资人的公开方法提炼的可回测综合指标。规则先验设定并公开回测，描述风险状态与仓位档位，不构成买卖建议。'
+  '参考九位宏观投资人的公开方法，按月末定档，月中读数仅供观察。'
 
 /** A股 / 港股：宏观指标仍是观察版；顶部另有 L-117 研究规则的仓位读数 */
 export const MACRO_POSTURE_LEAD_LEGACY =
-  '最上面是研究规则 L-117 的仓位读数：历史检验没被推翻，但不进综合策略。其下按公开宏观读数归纳当前经济周期与股票攻守位置，四个子指数是本站口径，仅作观察、未经回测。都不构成买卖建议。'
+  'L-117 为研究规则，不纳入综合策略。下方宏观指标仅供观察，未经回测。'
 
 export const MACRO_POSTURE_FOOTER =
   '参考九位宏观投资人的公开方法，提炼成可回测的规则；九位中只有一位给过可机械执行的规则，其余为本站按其方法选取的指标。综合指标规则公开、可回测；A 股与港股的宏观指标仍为观察版，另附研究规则 L-117 的四票仓位读数（历史未证伪，不进综合策略）。读数来自公开数据源。不构成买卖建议。'
@@ -61,13 +61,11 @@ export default function MacroPosture(): JSX.Element {
   return (
     <Page className="mp-page">
       <header className="page-head mp-head">
-        <h1 className="visually-hidden">宏观攻守</h1>
+        <h1>宏观攻守</h1>
         <LeadText className="mp-head__lead" data-testid="mp-head-lead">
           {market === 'us' ? MACRO_POSTURE_LEAD : MACRO_POSTURE_LEAD_LEGACY}
         </LeadText>
-        <TrioNav />
         <p className="mp-head__secondary">
-          数据与方法：
           <Link to="/monitor">宏观温度</Link>
           {' · '}
           <Link to="/invest/macro-masters">宏观大师</Link>
@@ -80,7 +78,7 @@ export default function MacroPosture(): JSX.Element {
         </p>
       </header>
 
-      {market === 'us' ? <VerdictBar /> : null}
+      {market === 'us' && composite.status === 'error' ? <VerdictBar /> : null}
 
       <div className="mp-toolbar">
         <Segmented
@@ -89,14 +87,14 @@ export default function MacroPosture(): JSX.Element {
           value={market}
           onChange={setMarket}
         />
-        {asOf ? <p className="mp-asof">最新指标观测日 {asOf}</p> : null}
+        {asOf ? <p className="mp-asof">宏观截至 {asOf}</p> : null}
       </div>
 
       {market === 'us' ? (
         <UsCompositeView state={composite} onRetry={retryComposite} />
       ) : (
         <>
-          <ThreeMarketVotesSection market={market} />
+          <ThreeMarketVotesSection key={market} market={market} />
           <LegacyMarketView
             market={market}
             view={legacyView}
@@ -106,6 +104,7 @@ export default function MacroPosture(): JSX.Element {
         </>
       )}
 
+      <TrioNav />
       <footer className="mp-footer" role="note">
         <p>{market === 'us' && composite.status === 'ready'
           ? `规则版本 ${composite.data.ruleVersion}`

@@ -7,6 +7,7 @@ import type { CompositeState } from '../features/macro-posture/composite/types'
 import type { CandidatesState } from '../features/macro-posture/composite/candidates'
 import { compositeFixture, insufficientFixture, legacyFieldsFixture } from '../features/macro-posture/composite/fixture'
 import { candidatesFixture } from '../features/macro-posture/composite/candidates.fixture'
+import { beijingToday } from '../features/combined-strategy/freshness'
 import MacroPosture, {
   MACRO_POSTURE_FOOTER,
   MACRO_POSTURE_LEAD,
@@ -29,8 +30,17 @@ vi.mock('../features/macro-posture/composite/load', () => ({
   COMPOSITE_URL: '/data/macro-posture.json',
 }))
 
+vi.mock('../features/combined-strategy/freshness', async importOriginal => ({
+  ...await importOriginal<typeof import('../features/combined-strategy/freshness')>(),
+  beijingToday: vi.fn(() => '2026-12-18'),
+}))
+
 vi.mock('../features/combined-strategy/load', () => ({
-  useCombinedStrategy: vi.fn(() => ({ status: 'ready', data: { current: { instruction: '股票仓位保持在你上限的 85%，本月不用调。' } } })),
+  useCombinedStrategy: vi.fn(() => ({ status: 'ready', data: { current: {
+    instruction: '股票仓位保持在你上限的 85%，本月不用调。',
+    macroTier: 'lean-offense', equityShare: 0.85,
+    official: { tier: 'lean-offense', previousTier: 'lean-offense', month: '2026-11' },
+  } } })),
   resetCombinedStrategyCache: vi.fn(),
   COMBINED_STRATEGY_URL: '/data/combined-strategy.json',
 }))
@@ -216,7 +226,7 @@ describe('MacroPosture 综合指标视图', () => {
     expect(screen.queryByTestId('mp-tier-name')).toBeNull()
   })
 
-  it('页头 TrioNav 与次要数据链接', () => {
+  it('TrioNav 与次要数据链接', () => {
     renderPage()
     const trio = screen.getByRole('navigation', { name: '策略相关页面' })
     // 组药丸已有宏观攻守等三项；TrioNav 只留通过检验 / 研究中
@@ -330,6 +340,48 @@ describe('MacroPosture 综合指标视图', () => {
     expect(labels[0]).toContain('防守')
     expect(labels[labels.length - 1]).toContain('进攻')
     expect(within(strip).getByText('偏进攻').closest('li')?.getAttribute('aria-current')).toBe('true')
+  })
+
+  it('正式档过期时隐藏执行仓位，不用预估代替正式档', () => {
+    vi.mocked(beijingToday).mockReturnValueOnce('2027-01-10')
+    renderPage()
+    const official = screen.getByTestId('verdict-bar')
+    expect(official.textContent).toContain('正式档待更新')
+    expect(official.textContent).not.toContain('%')
+    expect(screen.getByTestId('mp-tier-name').textContent).toBe('偏进攻')
+  })
+
+  it('试算共用上限，预览其他档位不改变正式仓位或预估', () => {
+    const data = compositeFixture()
+    data.current.final = { tier: 'neutral', equityShare: 0.7 }
+    renderPage('/invest/macro-posture', { status: 'ready', data })
+    fireEvent.change(screen.getByLabelText('你的股票仓位上限'), { target: { value: '80' } })
+    const strip = screen.getByLabelText(/风险档位/)
+    const defense = within(strip).getByRole('button', { name: /^防守/ })
+    fireEvent.click(defense)
+    expect(defense.textContent).toContain('24%')
+    expect(defense.getAttribute('aria-expanded')).toBe('true')
+    expect(screen.getByTestId('verdict-bar').textContent).toContain('68%')
+    expect(screen.getByTestId('mp-equity-cap-implied').textContent).toBe('现在约 56%')
+    fireEvent.click(defense)
+    expect(defense.getAttribute('aria-expanded')).toBe('false')
+    fireEvent.click(screen.getByRole('button', { name: /改回 100/ }))
+  })
+
+  it('预警筛选区分未触发和暂无数据，点击依据自动展开说明', () => {
+    const data = compositeFixture()
+    data.outer = data.outer.map(item => item.id === 'vix' ? { ...item, status: 'na' } : item)
+    renderPage('/invest/macro-posture', { status: 'ready', data })
+    fireEvent.click(screen.getByTestId('mp-confidence'))
+    expect(document.getElementById('mp-rationale')?.hasAttribute('open')).toBe(true)
+    const outer = within(screen.getByTestId('mp-outer-b'))
+    fireEvent.click(outer.getByRole('button', { name: '暂无数据 1' }))
+    expect(outer.getByTestId('mp-outer-b-clear').textContent).toContain('暂无数据')
+    expect(outer.getByTestId('mp-outer-b-clear').textContent).not.toContain('未触发')
+    expect(outer.queryByTestId('mp-outer-lit-hy-oas')).toBeNull()
+    fireEvent.click(outer.getByRole('button', { name: '未触发 1' }))
+    expect(outer.queryByText('VIX')).toBeNull()
+    expect(outer.getByText('ISM 新订单')).toBeTruthy()
   })
 
   it('自设上限换算：默认建议值 100（不设上限）→ 现在约 85%，改写后进 localStorage', () => {

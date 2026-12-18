@@ -43,8 +43,8 @@ export default function UsCompositeView({ state, onRetry }: {
   const { data } = state
   return (
     <div className="mp-composite">
-      <AnchorNav />
       <ConclusionCard data={data} />
+      <AnchorNav />
       <PillarsSection pillars={data.current.pillars} />
       <MarketRadarCard />
       <TacticalBreakers current={data.current} />

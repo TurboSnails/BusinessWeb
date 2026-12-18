@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { Badge } from '../../../components/ui'
 import type { OuterItem } from './types'
 
@@ -12,7 +12,7 @@ function statusLabel(item: OuterItem): { text: string; tone: 'warm' | 'accent' |
   if (item.grade === 'B') {
     if (item.status === 'warn') return { text: '预警亮', tone: 'warm' }
     if (item.status === 'clear') return { text: '未触发', tone: 'accent' }
-    return { text: '暂无', tone: 'muted' }
+    return { text: '暂无数据', tone: 'muted' }
   }
   if (item.status === 'info') return { text: '背景', tone: 'neutral' }
   return { text: '待接入', tone: 'muted' }
@@ -40,7 +40,7 @@ function WhyPromote({ item }: { item: OuterItem }): JSX.Element {
 function LitRow({ item }: { item: OuterItem }): JSX.Element {
   const status = statusLabel(item)
   return (
-    <li className="mp-outer__item mp-outer__item--B is-lit" data-testid={`mp-outer-lit-${item.id}`}>
+    <li className="mp-outer__item mp-outer__item--B is-lit" data-tone="watch" data-testid={`mp-outer-lit-${item.id}`}>
       <div className="mp-outer__head">
         <span className="mp-outer__name">{item.name}</span>
         <Badge tone={status.tone}>{status.text}</Badge>
@@ -51,14 +51,15 @@ function LitRow({ item }: { item: OuterItem }): JSX.Element {
   )
 }
 
-function ClearRow({ item }: { item: OuterItem }): JSX.Element {
+function OtherRow({ item }: { item: OuterItem }): JSX.Element {
+  const status = statusLabel(item)
   return (
-    <li className="mp-outer__clear-item">
+    <li className="mp-outer__clear-item" data-tone={item.status === 'clear' ? 'good' : 'unknown'}>
       <details className="mp-outer__clear-details">
         <summary>
           <span className="mp-outer__name">{item.name}</span>
           {item.value ? <span className="mp-outer__value">{item.value}</span> : null}
-          <Badge tone="accent">未触发</Badge>
+          <Badge tone={status.tone}>{status.text}</Badge>
         </summary>
         <WhyPromote item={item} />
       </details>
@@ -90,7 +91,14 @@ export default function OuterRing({ items }: { items: OuterItem[] }): JSX.Elemen
   const c = items.filter(i => i.grade === 'C')
   const d = items.filter(i => i.grade === 'D')
   const lit = b.filter(i => i.status === 'warn')
-  const clear = b.filter(i => i.status !== 'warn')
+  const [filter, setFilter] = useState('all')
+  const filters = [
+    { id: 'all', label: '全部', count: b.length },
+    { id: 'warn', label: '已亮灯', count: lit.length },
+    { id: 'clear', label: '未触发', count: b.filter(i => i.status === 'clear').length },
+    { id: 'na', label: '暂无数据', count: b.filter(i => i.status === 'na').length },
+  ]
+  const others = b.filter(i => i.status !== 'warn' && (filter === 'all' || i.status === filter))
 
   return (
     <section className="mp-outer" id="mp-outer" aria-labelledby="mp-outer-title">
@@ -114,14 +122,20 @@ export default function OuterRing({ items }: { items: OuterItem[] }): JSX.Elemen
         ) : (
           <p className="mp-muted">当前无 B 级预警亮灯。</p>
         )}
-        {lit.length > 0 && (
+        <div className="mp-filters" role="group" aria-label="筛选 B 级预警">
+          {filters.map(({ id, label, count }) => (
+            <button type="button" key={id} disabled={!count} aria-pressed={filter === id}
+              onClick={() => setFilter(id)}>{label} {count}</button>
+          ))}
+        </div>
+        {(filter === 'all' || filter === 'warn') && lit.length > 0 && (
           <ul className="mp-outer__list mp-outer__list--lit">
             {lit.map(item => <LitRow key={item.id} item={item} />)}
           </ul>
         )}
-        {clear.length > 0 && (
+        {others.length > 0 && (
           <ul className="mp-outer__clear-list" data-testid="mp-outer-b-clear">
-            {clear.map(item => <ClearRow key={item.id} item={item} />)}
+            {others.map(item => <OtherRow key={item.id} item={item} />)}
           </ul>
         )}
       </div>

@@ -66,16 +66,12 @@ export function ThreeMarketVotesCard({
         <li><Badge tone="muted">余量很薄（好处主要来自 2008）</Badge></li>
         <li><Badge tone="muted">不是买卖指令</Badge></li>
       </ul>
-      <p className="mp-votes__lead">
-        每月末给{view.marketLabel}数四张票，有利几张就拿几成（0 / 25 / 50 / 75 / 100%），其余放人民币现金。
-      </p>
-
-      <div className="mp-votes__share">
+      <div className="mp-votes__share" data-tone={view.favorable == null ? 'unknown' : view.estimate ? 'watch' : 'info'}>
         <p className="mp-signal__eyebrow">
           {view.monthLabel} · {view.estimate ? '本月预估，月末收盘后才冻结' : '月末冻结读数'}
         </p>
         <p className="mp-votes__share-line">
-          {view.marketLabel}股票部分建议拿{' '}
+          {view.favorable == null ? null : view.marketLabel + '股票部分 · 研究仓位 '}
           <strong className="mp-votes__share-value" data-testid="mp-votes-share">{view.shareText}</strong>
         </p>
         <p className="mp-votes__share-detail">
@@ -92,7 +88,7 @@ export function ThreeMarketVotesCard({
 
       <ul className="mp-votes__list" aria-label={`${view.marketLabel}四张票`}>
         {view.rows.map(row => (
-          <li key={row.key} className="mp-votes__item" data-testid={`mp-vote-${row.key}`}>
+          <li key={row.key} className={`mp-votes__item ${STATE_CLASS[row.state]}`} data-testid={`mp-vote-${row.key}`}>
             <div className="mp-votes__item-head">
               <span className="mp-votes__item-label">{row.label}</span>
               <span className={`mp-votes__state ${STATE_CLASS[row.state]}`}>{row.stateLabel}</span>
@@ -102,15 +98,21 @@ export function ThreeMarketVotesCard({
         ))}
       </ul>
 
-      <p className="mp-votes__note">
-        「历史未证伪」：用 2007 年以来的数据检验，没有被推翻；但这些数据研究时都看过，不等于以后一定有效。
-        它主要帮三地组合少亏（好处大半来自 2008 年），近几年是少亏也少赚。
-      </p>
-      <p className="mp-votes__note">
-        前推记录从 {view.since ?? '2026-12'} 起每月末冻结一次，只记录、不操作；名义上 {view.firstJudge ?? '2030-01'} 第一次判定
-        {view.latestFirstJudge ? `（有缺月会顺延，最晚 ${view.latestFirstJudge}）` : ''}。
-        {' '}<Link to={THREE_MARKET_VERIFIED_PATH}>通过检验 · 三地分仓位</Link>
-      </p>
+      <details className="mp-expand">
+        <summary>四票如何换算？查看历史检验与局限</summary>
+        <p className="mp-votes__lead">
+          每月末给{view.marketLabel}数四张票，有利几张就拿几成（0 / 25 / 50 / 75 / 100%），其余放人民币现金。
+        </p>
+        <p className="mp-votes__note">
+          「历史未证伪」：用 2007 年以来的数据检验，没有被推翻；但这些数据研究时都看过，不等于以后一定有效。
+          它主要帮三地组合少亏（好处大半来自 2008 年），近几年是少亏也少赚。
+        </p>
+        <p className="mp-votes__note">
+          前推记录从 {view.since ?? '2026-12'} 起每月末冻结一次，只记录、不操作；名义上 {view.firstJudge ?? '2030-01'} 第一次判定
+          {view.latestFirstJudge ? `（有缺月会顺延，最晚 ${view.latestFirstJudge}）` : ''}。
+          {' '}<Link to={THREE_MARKET_VERIFIED_PATH}>通过检验 · 三地分仓位</Link>
+        </p>
+      </details>
     </Shell>
   )
 }

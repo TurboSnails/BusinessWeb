@@ -31,7 +31,8 @@ export default function TacticalBreakers({ current }: { current: Current }): JSX
     <section className="mp-tactical" id="mp-tactical" aria-labelledby="mp-tactical-title">
       <h2 id="mp-tactical-title">战术修正与熔断</h2>
       <div className="mp-tactical__grid">
-        <article className="mp-tactical__card">
+        <article className="mp-tactical__card" data-tone={current.tactical.below ? 'risk' :
+          mtd?.below ? 'watch' : current.tactical.below == null ? 'unknown' : 'good'}>
           <h3>战术修正</h3>
           <p>{current.tactical.display}</p>
           <p className="mp-muted">
@@ -43,7 +44,7 @@ export default function TacticalBreakers({ current }: { current: Current }): JSX
           </p>
           {mtd ? <MtdFormula mtd={mtd} /> : null}
         </article>
-        <article className="mp-tactical__card">
+        <article className="mp-tactical__card" data-tone={active.length ? 'risk' : 'good'}>
           <h3>熔断</h3>
           {active.length === 0 ? (
             <p>当前无熔断生效。</p>

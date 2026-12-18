@@ -173,7 +173,7 @@ function PillarCard({ pillar }: { pillar: Pillar }): JSX.Element {
   const weightPct = `${(pillar.weight * 100).toFixed(0)}%`
   const contribution = pillar.contribution
   return (
-    <article className="mp-pillar" aria-labelledby={`mp-pillar-${pillar.id}`}>
+    <article className={`mp-pillar ${toneClass(pillar.tone)}`} aria-labelledby={`mp-pillar-${pillar.id}`}>
       <div className="mp-pillar__head">
         <h3 id={`mp-pillar-${pillar.id}`}>{pillar.title}</h3>
         <span className="mp-pillar__weight">权重 {weightPct}</span>

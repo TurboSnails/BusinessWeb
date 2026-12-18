@@ -142,7 +142,7 @@ function SignalCard({
   signal: MacroView['economy']
 }): JSX.Element {
   return (
-    <article className="mp-signal">
+    <article className={`mp-signal ${toneClass(signal.tone)}`}>
       <p className="mp-signal__eyebrow">{eyebrow}</p>
       <p className={`mp-signal__label ${toneClass(signal.tone)}`}>{signal.label}</p>
       <p className="mp-signal__detail">{signal.detail}</p>
@@ -152,7 +152,7 @@ function SignalCard({
 
 function IndexCard({ index }: { index: SubIndex }): JSX.Element {
   return (
-    <article className="mp-index" aria-labelledby={`mp-index-${index.id}`}>
+    <article className={`mp-index ${toneClass(index.tone)}`} aria-labelledby={`mp-index-${index.id}`}>
       <div className="mp-index__head">
         <h3 id={`mp-index-${index.id}`} className="mp-index__title">{index.title}</h3>
         {index.score != null && (
