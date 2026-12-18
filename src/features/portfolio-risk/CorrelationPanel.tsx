@@ -176,7 +176,6 @@ function Body({ portfolio, days, onDays }: { portfolio: Portfolio; days: WindowD
   if (!model) return <p role="alert">相关行情读取失败或无法对齐。<button type="button" onClick={() => { setPayload(undefined); setAttempt(n => n + 1) }}>重新读取</button></p>
 
   return <>
-    <p>按共同交易日之间的原币复权收益计算皮尔逊相关系数。跨市场同日收盘时间不同，现金不计入矩阵。跳过间隔超过 7 天的观测，至少需 30 对收益，缺值不填零。历史关联不预示未来。</p>
     <div className="pr-meta">
       <label>回看窗口　<select aria-label="回看窗口" value={days} onChange={e => onDays(Number(e.target.value) as WindowDays)}>
         {WINDOWS.map(d => <option key={d} value={d}>近 {d} 天</option>)}
@@ -184,32 +183,33 @@ function Body({ portfolio, days, onDays }: { portfolio: Portfolio; days: WindowD
       <small>回看区间 {lookbackStart(portfolio.asOf, days)} 至 {portfolio.asOf}</small>
     </div>
     <div className="pr-kpis">
-      <div>有效行情占总资产<strong>{pct(model.covered)}</strong></div>
-      <div>行情不足标的<strong>{model.missing.length}</strong></div>
-      <div>未入选（前 20 外）<strong>{model.omitted}</strong></div>
+      <div data-tone="known">有效行情占总资产<strong>{pct(model.covered)}</strong></div>
+      <div data-tone={model.missing.length?"warn":undefined}>行情不足标的<strong>{model.missing.length}</strong></div>
+      <div data-tone={model.omitted?"warn":undefined}>未入选（前 20 外）<strong>{model.omitted}</strong></div>
       <div>有效配对<strong>{model.pairs.filter(p=>p.r!==null).length} / {model.pairs.length}</strong></div>
     </div>
     {model.missing.length > 0 && <p className="pr-note">缺或不可用：{model.missing.map(short).join('、')}。原因见矩阵单元格与下方明细。</p>}
     {fallback.length>0 && <small>{fallback.join('、')} 的近期复权收益与站内存档不一致，已改用存档日线。</small>}
     {model.pairs.some(p=>p.to && gapDays(p.to,portfolio.asOf)>7) && <small>部分配对的末次共同观测距估值日超过 7 天，详见各格有效区间。</small>}
     <Matrix result={model} asOf={portfolio.asOf} focus={focus && Math.max(...focus)<orderedKeys(model).length ? focus : null} onFocus={setFocus}/>
+    <details><summary>相关系数怎么算？</summary><p>按共同交易日之间的原币复权收益计算皮尔逊相关系数。跨市场同日收盘时间不同，现金不计入矩阵。跳过间隔超过 7 天的观测，至少需 30 对收益，缺值不填零。历史关联不预示未来。</p></details>
     <small>日线来自站内组合行情、Yahoo Finance 复权收盘价及境内 ETF 比例复权存档。每对证券的有效日期可能不同。</small>
   </>
 }
 
-export function CorrelationPanel({ portfolio }: { portfolio: Portfolio }) {
+export function CorrelationPanel({ portfolio, embedded=false }: { portfolio: Portfolio; embedded?: boolean }) {
   const [open, setOpen] = useState(false)
   const [days, setDays] = useState<WindowDays>(365)
   const empty = !hasSecurities(portfolio)
   return <section className="pr-box pr-history pr-corr">
     <h2>
-      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}>
+      {embedded ? <>组合相关性<small>按共同交易日比较证券涨跌</small></> : <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}>
         <Grid3x3 size={19} aria-hidden="true"/>组合相关性
         <small>{open ? '收起' : '近 '+days+' 天相关矩阵'}</small>
         <ChevronDown size={18} aria-hidden="true"/>
-      </button>
+      </button>}
     </h2>
-    {open && (empty
+    {(embedded || open) && (empty
       ? <p role="status">当前没有可计入的证券持仓，不读取相关行情。</p>
       : <Body portfolio={portfolio} days={days} onDays={setDays}/>)}
   </section>

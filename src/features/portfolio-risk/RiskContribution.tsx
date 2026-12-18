@@ -43,8 +43,8 @@ function ContributionBody({portfolio}:{portfolio:Portfolio}) {
       <p role="alert">行情或汇率读取失败，或分项无法核对。<button onClick={()=>{setPayload(undefined);setAttempt(n=>n+1)}}>重新读取</button></p> : <>
       <div className="pr-kpis">
         <div>估算年化波动<strong>{v.annual===null?'—':pct(v.annual)}</strong></div>
-        <div>买入持有最大回撤<strong>{dd==null?'—':(dd<0?'−':'')+pct(Math.abs(dd))}</strong></div>
-        <div>日线覆盖总资产<strong>{pct(v.covered)}</strong></div>
+        <div data-tone={dd && dd<0 ? "risk" : undefined}>买入持有最大回撤<strong>{dd==null?'—':(dd<0?'−':'')+pct(Math.abs(dd))}</strong></div>
+        <div data-tone={v.unknown>0?"warn":"known"}>日线覆盖总资产<strong>{pct(v.covered)}</strong></div>
         <div>有效收益区间<strong>{v.n} 段</strong></div>
       </div>
       <div className="pr-meta">
@@ -75,13 +75,13 @@ function ContributionBody({portfolio}:{portfolio:Portfolio}) {
   </>
 }
 
-export function RiskContribution({portfolio}:{portfolio:Portfolio}) {
+export function RiskContribution({portfolio,embedded=false}:{portfolio:Portfolio;embedded?:boolean}) {
   const [open,setOpen] = useState(false)
   return <section className="pr-box pr-history pr-rc">
-    <h2><button aria-expanded={open} onClick={()=>setOpen(!open)}>
+    <h2>{embedded ? <>风险贡献度<small>用估值日权重回看历史</small></> : <button aria-expanded={open} onClick={()=>setOpen(!open)}>
       <ChartNoAxesColumn size={19} aria-hidden="true"/>风险贡献度
       <small>{open?'收起':'波动与回撤'}</small><ChevronDown size={18} aria-hidden="true"/>
-    </button></h2>
-    {open && <ContributionBody portfolio={portfolio}/>}
+    </button>}</h2>
+    {(embedded || open) && <ContributionBody portfolio={portfolio}/>}
   </section>
 }

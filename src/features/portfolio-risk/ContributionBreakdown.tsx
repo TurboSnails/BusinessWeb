@@ -10,12 +10,12 @@ const code = (key:string) => key.slice(key.indexOf(':')+1)
 const label = (key:string) => code(key)+' · '+key.split(':')[0]
 
 function Bars({value,weight,min,max}:{value:number;weight?:number;min:number;max:number}) {
-  const scale = 100/(max-min)
+  const scale = max===min ? 0 : 100/(max-min)
   const zero = -min*scale
   return <svg className="pr-rc-bars" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true">
     {weight!==undefined && <rect x={zero} y="2" width={weight*scale} height="5" fill="var(--pr-cash)"/>}
     <rect x={zero+Math.min(0,value)*scale} y={weight===undefined?5:10} width={Math.abs(value)*scale}
-      height={weight===undefined?10:8} fill={value<0?'var(--pr-amber)':'var(--accent)'}/>
+      height={weight===undefined?10:8} fill={(weight===undefined?value<0:value>0)?'var(--pr-red)':'var(--accent)'}/>
     <line x1={zero} x2={zero} y1="0" y2="20" stroke="currentColor" opacity=".55" vectorEffect="non-scaling-stroke"/>
   </svg>
 }
@@ -40,7 +40,7 @@ export function VolatilityParts({vol}:{vol:VolatilityResult}) {
         <div><b>{label(r.key)}</b><small>自身波动 {pct(r.own)}</small></div>
         <Bars min={min} max={max} weight={r.weight} value={r.share}/>
         <div><small>权重 {pct(r.weight)}</small><b>波动占比 {r.share<0?'−':''}{pct(Math.abs(r.share))}</b></div>
-        <strong>{points(r.contribution)}</strong>
+        <strong data-tone={r.contribution>0?"risk":"known"}>{points(r.contribution)}</strong>
       </div>)}
       <div className="pr-meta"><b>年化波动贡献合计</b><b>{points(vol.annual!)}</b></div>
     </div>
@@ -57,7 +57,7 @@ export function DrawdownParts({result}:{result:ReplayResult}) {
     <small>按组合的同一段峰谷计算。负值加深回撤，正值抵消跌幅。分母为组合峰值净值。</small>
     {d.parts.map(p=><div key={p.key} className="pr-rc-row pr-rc-loss">
       <b>{label(p.key)}</b><Bars min={min} max={max} value={p.contribution}/>
-      <strong>{points(p.contribution)}</strong>
+      <strong data-tone={p.contribution<0?"risk":"known"}>{points(p.contribution)}</strong>
     </div>)}
     <div className="pr-meta"><b>回撤贡献合计</b><b>{points(result.drawdown)}</b></div>
   </div>
