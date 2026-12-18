@@ -1,0 +1,542 @@
+{
+  "code": 20000,
+  "message": "OK",
+  "data": {
+    "next_cursor": "eyJTbG90T2Zmc2V0IjowLCJUb3RhbENvdW50Ijo0MSwiQXJ0aWNsZUxlIjoxNzk3NTY2MjE5fQ==",
+    "item_count": 41,
+    "items": [
+      {
+        "resource_type": "article",
+        "resource": {
+          "content_short": "需求下修幅度逐年扩大：2026年至2028年分别下调4%、5%和6%，背后原因包括：英伟达Rubin放量不及预期、亚马逊Trainium需求降温、谷歌TPU受基板供应掣肘。摩根大通认为，尽管AI芯片…",
+          "display_time": 1797596738,
+          "id": 3788456,
+          "is_in_vip_privilege": false,
+          "is_paid": false,
+          "is_priced": false,
+          "title": "摩根大通下调CoWoS需求预测，两年来首次！",
+          "uri": "https://wallstreetcn.com/articles/3788456"
+        }
+      },
+      {
+        "resource_type": "article",
+        "resource": {
+          "content_short": "彭博观点文章指出，美联储最新点阵图释放明显鹰派信号，除一位官员外，其余决策者均预计明年至少再加息50个基点，但主席沃什未能解释当前加息幅度与未来政策路径之间的矛盾。沃什质疑点阵图的前瞻指引作用，认为…",
+          "display_time": 1797595572,
+          "id": 3788454,
+          "is_in_vip_privilege": false,
+          "is_paid": false,
+          "is_priced": false,
+          "title": "“点阵图”迷局，为什么美联储自己都难以解释下一步行动",
+          "uri": "https://wallstreetcn.com/articles/3788454"
+        }
+      },
+      {
+        "resource_type": "article",
+        "resource": {
+          "content_short": "车企自研芯片加速走向资本市场。",
+          "display_time": 1797595459,
+          "id": 3788455,
+          "is_in_vip_privilege": false,
+          "is_paid": false,
+          "is_priced": false,
+          "title": "小鹏分拆芯片业务，瞄准整车之外的生意",
+          "uri": "https://wallstreetcn.com/articles/3788455"
+        }
+      },
+      {
+        "resource_type": "article",
+        "resource": {
+          "content_short": "高位入职的顶尖技术人才，预期年薪缩水数十万美元，股权激励占比高达65%的IC7级工程师，预期年薪缩水幅度更达22%。",
+          "display_time": 1797595284,
+          "id": 3788452,
+          "is_in_vip_privilege": false,
+          "is_paid": false,
+          "is_priced": false,
+          "title": "英伟达「大降薪」",
+          "uri": "https://wallstreetcn.com/articles/3788452"
+        }
+      },
+      {
+        "resource_type": "article",
+        "resource": {
+          "content_short": "会议要求，坚持医疗、医保、医药协同发展和治理，优化药品耗材集采、医保支付和资金使用政策，坚持公益性导向，推动公立医院高质量发展。同时，要深化零基预算改革，兜牢基层“三保”底线，并加强防灾减灾救灾和重…",
+          "display_time": 1797595207,
+          "id": 3788453,
+          "is_in_vip_privilege": false,
+          "is_paid": false,
+          "is_priced": false,
+          "title": "国常会：深化公立医院改革，健全预算管理制度，部署防灾减灾救灾和安全生产工作",
+          "uri": "https://wallstreetcn.com/articles/3788453"
+        }
+      },
+      {
+        "resource_type": "article",
+        "resource": {
+          "content_short": "诺和诺德新一代减重针Glemway获美国FDA批准，定价优先走量，自费患者部分剂量引入价为149美元。尽管临床试验减重效果不及礼来Zepbound，诺和诺德仍强调其耐受性及潜在健康获益。随着礼来下一…",
+          "display_time": 1797594346,
+          "id": 3788450,
+          "is_in_vip_privilege": false,
+          "is_paid": false,
+          "is_priced": false,
+          "title": "减肥药大战再升级，诺和诺德新一代减肥针获美批准",
+          "uri": "https://wallstreetcn.com/articles/3788450"
+        }
+      },
+      {
+        "resource_type": "article",
+        "resource": {
+          "content_short": "星空6P保供，征程7P定档2027。",
+          "display_time": 1797594310,
+          "id": 3788451,
+          "is_in_vip_privilege": false,
+          "is_paid": false,
+          "is_priced": false,
+          "title": "地平线余凯向“算力注水”开炮",
+          "uri": "https://wallstreetcn.com/articles/3788451"
+        }
+      },
+      {
+        "resource_type": "article",
+        "resource": {
+          "content_short": "据Nick Timiraos报道，美联储一项退休规则的解释争议，可能导致纽约联储主席威廉姆斯在2027年6月年满65岁时提前离任。争议焦点在于他此前出任旧金山联储主席的经历是否影响延任资格。若其离任…",
+          "display_time": 1797592650,
+          "id": 3788449,
+          "is_in_vip_privilege": false,
+          "is_paid": false,
+          "is_priced": false,
+          "title": "“新美联储通讯社”爆料：美联储“三把手”或提前一年退休，沃什改革迎来更大空间？",
+          "uri": "https://wallstreetcn.com/articles/3788449"
+        }
+      },
+      {
+        "resource_type": "article",
+        "resource": {
+          "content_short": "证监会对天普股份控制权变更交易立案调查，查实相关主体涉嫌财务造假、重大事项披露遗漏及内幕交易，拟罚没共计3.9亿元，并责令改正违法收购行为。改正前，限制中昊芯英及其一致行动人行使表决权，涉嫌证券犯罪…",
+          "display_time": 1797590911,
+          "id": 3788448,
+          "is_in_vip_privilege": false,
+          "is_paid": false,
+          "is_priced": false,
+          "title": "中国证监会严肃查处中昊芯英、天普股份及相关主体重大违法案件",
+          "uri": "https://wallstreetcn.com/articles/3788448"
+        }
+      },
+      {
+        "resource_type": "article",
+        "resource": {
+          "content_short": "Claude在我眼里像只金毛。",
+          "display_time": 1797590230,
+          "id": 3788446,
+          "is_in_vip_privilege": false,
+          "is_paid": false,
+          "is_priced": false,
+          "title": "A社CEO也嘉豪：本可血洗AI圈但我忍住了，少赚数十亿美元",
+          "uri": "https://wallstreetcn.com/articles/3788446"
+        }
+      },
+      {
+        "resource_type": "article",
+        "resource": {
+          "content_short": "英国央行5比4意外维持利率4.0%，信号鹰派暂停而非终止，紧缩未结束，2月加息窗口关键。",
+          "display_time": 1797590120,
+          "id": 3788423,
+          "is_in_vip_privilege": true,
+          "is_paid": false,
+          "is_priced": true,
+          "title": "5比4！英国央行意外刹车：鹰派暂停还是紧缩周期终点？",
+          "uri": "https://wallstreetcn.com/member/articles/3788423"
+        }
+      },
+      {
+        "resource_type": "article",
+        "resource": {
+          "content_short": "日本央行12月加息已基本被市场定价，难以扭转日元贬值趋势，后市关键看政策路径与干预博弈。",
+          "display_time": 1797589818,
+          "id": 3788315,
+          "is_in_vip_privilege": true,
+          "is_paid": false,
+          "is_priced": true,
+          "title": "162关口再响警报：日本央行加息难阻日元失控？",
+          "uri": "https://wallstreetcn.com/member/articles/3788315"
+        }
+      },
+      {
+        "resource_type": "article",
+        "resource": {
+          "content_short": "据报道，Anthropic正研究Claude是否应获得道德权利，相关讨论已延伸至模型福利研究、用户条款和产品审核，甚至涉及未来是否应赋予AI报酬等权益。不过，微软AI负责人Suleyman认为机器无…",
+          "display_time": 1797589693,
+          "id": 3788445,
+          "is_in_vip_privilege": false,
+          "is_paid": false,
+          "is_priced": false,
+          "title": "AI也要领工资、开银行账户？Anthropic内部激辩Claude的权利问题",
+          "uri": "https://wallstreetcn.com/articles/3788445"
+        }
+      },
+      {
+        "resource_type": "article",
+        "resource": {
+          "content_short": "阿维塔港股递表月底届满。",
+          "display_time": 1797589645,
+          "id": 3788447,
+          "is_in_vip_privilege": false,
+          "is_paid": false,
+          "is_priced": false,
+          "title": "长安汽车暂缓转让阿维塔10%股权，拟延至2027年交易",
+          "uri": "https://wallstreetcn.com/articles/3788447"
+        }
+      },
+      {
+        "resource_type": "article",
+        "resource": {
+          "content_short": "在2026 Alpha峰会上，被誉为华尔街最准分析师Yardeni表示，当前的AI泡沫并未破裂而是在“漏气”，数据中心有真实资产支撑，不会重演2000年互联网崩盘。他预计2027年油价或跌至40-6…",
+          "display_time": 1797589044,
+          "id": 3788329,
+          "is_in_vip_privilege": false,
+          "is_paid": false,
+          "is_priced": false,
+          "title": "被誉为华尔街最准分析师Yardeni：AI泡沫正在“漏气”而非破裂，美联储明年或仅加息一次，5%的美债收益率将是常态 | Alpha峰会",
+          "uri": "https://wallstreetcn.com/articles/3788329"
+        }
+      },
+      {
+        "resource_type": "article",
+        "resource": {
+          "content_short": "摩根大通CEO Jamie Dimon表示，该行力争明年7月1日前做好后量子加密准备，并推动供应商同步跟进，以加快整个服务链条的安全升级。美国银行证券分析师指出，迁移涉及服务器、客户设备等软硬件全面…",
+          "display_time": 1797588219,
+          "id": 3788440,
+          "is_in_vip_privilege": false,
+          "is_paid": false,
+          "is_priced": false,
+          "title": "量子计算威胁逼近，摩根大通CEO要求加速部署后量子加密，目标明年7月",
+          "uri": "https://wallstreetcn.com/articles/3788440"
+        }
+      },
+      {
+        "resource_type": "article",
+        "resource": {
+          "content_short": "投资很贵，这份日历并不贵。让2027每一个重要日子，都有备而来。",
+          "display_time": 1797587478,
+          "id": 3782813,
+          "is_in_vip_privilege": false,
+          "is_paid": false,
+          "is_priced": false,
+          "title": "年终礼遇，送礼首选丨迎接2027，为新的一年留一个见闻历的位置！",
+          "uri": "https://wallstreetcn.com/articles/3782813"
+        }
+      },
+      {
+        "resource_type": "article",
+        "resource": {
+          "content_short": "MiniMax安全负责人Atum Li认为，模型可能早已跨过密码分析的能力门槛，未来几年有望超越顶尖人类密码学家。但AI也在放大攻防不对称：攻击者的规模和效率可能大幅提升，防御者却难以同步跟上。企业…",
+          "display_time": 1797587237,
+          "id": 3788421,
+          "is_in_vip_privilege": false,
+          "is_paid": false,
+          "is_priced": false,
+          "title": "AI让攻击更容易，防御能跟上吗? MiniMax安全负责人表态",
+          "uri": "https://wallstreetcn.com/articles/3788421"
+        }
+      },
+      {
+        "resource_type": "article",
+        "resource": {
+          "content_short": "中央经济工作会议提出，加强对人工智能就业影响的监测评估和有效应对。随着AI加速发展，部分传统岗位需求收缩，新岗位也在不断涌现。政策将通过技能转岗培训、完善社会保障等方式，增强劳动者适应转型的能力。既…",
+          "display_time": 1797586902,
+          "id": 3788438,
+          "is_in_vip_privilege": false,
+          "is_paid": false,
+          "is_priced": false,
+          "title": "央视新闻：既要AI跑得快，又要饭碗端得稳，如何来平衡？",
+          "uri": "https://wallstreetcn.com/articles/3788438"
+        }
+      },
+      {
+        "resource_type": "article",
+        "resource": {
+          "content_short": "智神星一号火箭垂直起降回收技术验证箭“火鸟六号”圆满完成垂直起降回收飞行试验，为智神星一号后续开展入轨回收、复用奠定了坚实基础。",
+          "display_time": 1797586853,
+          "id": 3788439,
+          "is_in_vip_privilege": false,
+          "is_paid": false,
+          "is_priced": false,
+          "title": "我国又一重复使用火箭，完成垂直起降试验！",
+          "uri": "https://wallstreetcn.com/articles/3788439"
+        }
+      },
+      {
+        "resource_type": "article",
+        "resource": {
+          "content_short": "Anthropic桌面端上线全局语音功能Quick Write，向Free至Ultra个人用户开放，支持三大操作系统，可通过语音听写、润色及代写，直接将文字填入输入框。三天内连续推出多项语音功能，C…",
+          "display_time": 1797586366,
+          "id": 3788437,
+          "is_in_vip_privilege": false,
+          "is_paid": false,
+          "is_priced": false,
+          "title": "今天起，Claude要把电脑上的输入法送走了！",
+          "uri": "https://wallstreetcn.com/articles/3788437"
+        }
+      },
+      {
+        "resource_type": "article",
+        "resource": {
+          "content_short": "盘面上，个股跌多涨少，沪深京三市超3700股飘绿，今日成交1.36万亿。沪深两市成交额1.35万亿，较上一个交易日缩量不足50亿。板块方面，四大行、长鑫科技、中国石油、贵州茅台走升。海南股批量涨停，…",
+          "display_time": 1797586220,
+          "id": 3788395,
+          "is_in_vip_privilege": false,
+          "is_paid": false,
+          "is_priced": false,
+          "title": "沪指尾盘翻红，海南自贸概念逆势拉升，创业板指高开低走跌超1%，AI硬件午后下跌，国债普跌",
+          "uri": "https://wallstreetcn.com/articles/3788395"
+        }
+      },
+      {
+        "resource_type": "article",
+        "resource": {
+          "content_short": "泡泡玛特正加速寻找下一个增长引擎：纽约第五大道首家美国旗舰店今天开业，星星人则登上羊年春晚，成为首个合作春晚吉祥物的中国潮玩IP。海外扩张与新IP培育能否接棒Labubu，决定着泡泡玛特能否走出单一…",
+          "display_time": 1797585337,
+          "id": 3788434,
+          "is_in_vip_privilege": false,
+          "is_paid": false,
+          "is_priced": false,
+          "title": "泡泡玛特迎来利好：首个美国旗舰店周五开幕，星星人成央视羊年春晚吉祥物！",
+          "uri": "https://wallstreetcn.com/articles/3788434"
+        }
+      },
+      {
+        "resource_type": "article",
+        "resource": {
+          "content_short": "投资者在迈向假期之际面临多重考验。市场不仅需要消化周五高达7.6万亿美元的创纪录期权交割，还需密切关注美国针对人工智能芯片出口的监管审查。此外，市场目前正密切关注周五公布的密歇根大学12月消费者信心…",
+          "display_time": 1797585171,
+          "id": 3788416,
+          "is_in_vip_privilege": false,
+          "is_paid": false,
+          "is_priced": false,
+          "title": "美光财报冲击市场情绪，美股盘前，存储芯片、光通信股普跌，美光跌6%，白银跌2%",
+          "uri": "https://wallstreetcn.com/articles/3788416"
+        }
+      },
+      {
+        "resource_type": "article",
+        "resource": {
+          "content_short": "鉴于此项经营者集中对中国境内配送聚合平台服务市场可能具有排除、限制竞争效果，并进一步强化美团在中国境内网络餐饮外卖平台服务、即时零售平台服务市场的市场控制力，根据集中双方提交的附加限制性条件承诺方案…",
+          "display_time": 1797584606,
+          "id": 3788435,
+          "is_in_vip_privilege": false,
+          "is_paid": false,
+          "is_priced": false,
+          "title": "市场监管总局：附加限制性条件批准美团收购麦芽田",
+          "uri": "https://wallstreetcn.com/articles/3788435"
+        }
+      },
+      {
+        "resource_type": "article",
+        "resource": {
+          "content_short": "花旗预计，约7.6万亿美元美股指数、个股和ETF期权将于12月18日集中到期。期权到期将迫使做市商调整对冲头寸，可能放大市场波动。标普500指数7250点是做市商对冲买盘可能耗尽的关键位置，若无法有…",
+          "display_time": 1797584576,
+          "id": 3788431,
+          "is_in_vip_privilege": false,
+          "is_paid": false,
+          "is_priced": false,
+          "title": "系好安全带，今夜，美股史上最大规模期权到期！",
+          "uri": "https://wallstreetcn.com/articles/3788431"
+        }
+      },
+      {
+        "resource_type": "article",
+        "resource": {
+          "content_short": "摩根大通表示，AI相关股票已占美国散户平均投资组合的34%，18至29岁投资者的这一比例更高达39%。被动投资进一步推高AI敞口，目前AI相关股票已占标普500指数近一半权重。随着AI估值和巨额资本…",
+          "display_time": 1797583196,
+          "id": 3788424,
+          "is_in_vip_privilege": false,
+          "is_paid": false,
+          "is_priced": false,
+          "title": "AI正绑架美国家庭财富：散户34%持仓押注AI，从股市到债市，投资者“无处可藏”",
+          "uri": "https://wallstreetcn.com/articles/3788424"
+        }
+      },
+      {
+        "resource_type": "article",
+        "resource": {
+          "content_short": "多伦多大学公民实验室披露，商业间谍软件供应商Candiru针对安卓微信开发了零点击远程代码执行漏洞利用链，可在用户无感知的情况下获取微信应用容器内的完整执行权限。微信安全团队回应称，已于10月初收到…",
+          "display_time": 1797582161,
+          "id": 3788430,
+          "is_in_vip_privilege": false,
+          "is_paid": false,
+          "is_priced": false,
+          "title": "“安卓版本可被攻破”，微信回应",
+          "uri": "https://wallstreetcn.com/articles/3788430"
+        }
+      },
+      {
+        "resource_type": "article",
+        "resource": {
+          "content_short": "8家头部险企即将启动相应调整",
+          "display_time": 1797581735,
+          "id": 3788428,
+          "is_in_vip_privilege": false,
+          "is_paid": false,
+          "is_priced": false,
+          "title": "头部险企“自律”调降保证利率，分红险产品走上收益 “平常路”？",
+          "uri": "https://wallstreetcn.com/articles/3788428"
+        }
+      },
+      {
+        "resource_type": "article",
+        "resource": {
+          "content_short": "从41kW到1MW，从54V到800V。这一轮价值迁移的方向，越发明晰。",
+          "display_time": 1797581429,
+          "id": 3788222,
+          "is_in_vip_privilege": true,
+          "is_paid": false,
+          "is_priced": true,
+          "title": "AI服务器电源变革：“高压化”与“近芯化”，驱动功率半导体和模拟芯片加速？",
+          "uri": "https://wallstreetcn.com/member/articles/3788222"
+        }
+      },
+      {
+        "resource_type": "article",
+        "resource": {
+          "content_short": "12月18日，外交部发言人郭嘉昆主持例行记者会。针对美国贸易部长称将在未来几周出台追踪芯片去向的新措施，郭嘉昆表示，中方在美国输华芯片问题上的立场是一贯的。",
+          "display_time": 1797581169,
+          "id": 3788426,
+          "is_in_vip_privilege": false,
+          "is_paid": false,
+          "is_priced": false,
+          "title": "美国贸易部长称将出台新措施追踪芯片去向，外交部回应",
+          "uri": "https://wallstreetcn.com/articles/3788426"
+        }
+      },
+      {
+        "resource_type": "article",
+        "resource": {
+          "content_short": "植田和男警告，日本通胀上行风险仍存，1月会议前将重新评估，且汇率对物价的影响较以往更大。他坦言，将通胀稳定在2%左右的任务更加艰巨。同时，他表示日本央行将在每次会议上评估是否调整利率，包括下次会议在…",
+          "display_time": 1797580606,
+          "id": 3788419,
+          "is_in_vip_privilege": false,
+          "is_paid": false,
+          "is_priced": false,
+          "title": "连续加息信号？日央行行长：“包括下次”的每次会议都将评估是否调整利率，汇率是重要考量",
+          "uri": "https://wallstreetcn.com/articles/3788419"
+        }
+      },
+      {
+        "resource_type": "article",
+        "resource": {
+          "content_short": "美元指数破106受鹰派政策、避险与AI支撑，但超买拥挤、动力减弱，短期将高位整固。",
+          "display_time": 1797579013,
+          "id": 3788184,
+          "is_in_vip_privilege": true,
+          "is_paid": false,
+          "is_priced": true,
+          "title": "美元冲破106：政策鹰与避险盾下，强弩之末还是跨年狂欢？",
+          "uri": "https://wallstreetcn.com/member/articles/3788184"
+        }
+      },
+      {
+        "resource_type": "article",
+        "resource": {
+          "content_short": "但斌透露，美股AI持仓已调整，硬件部分仅保留英伟达和英特尔，目前重点转向重仓AI应用。他认为，此轮下跌没有系统性风险，AI行情仍将延续，2027年大概率是人工智能应用大年。随着模型能力提升、推理成本…",
+          "display_time": 1797578219,
+          "id": 3788422,
+          "is_in_vip_privilege": false,
+          "is_paid": false,
+          "is_priced": false,
+          "title": "但斌美股调仓：硬件只保留英伟达、英特尔，转向重仓AI应用",
+          "uri": "https://wallstreetcn.com/articles/3788422"
+        }
+      },
+      {
+        "resource_type": "article",
+        "resource": {
+          "content_short": "美光八成产能虽被长约锁定（预期股东回报达12%），但指引暗藏杀机：NAND供需预期遭下调，消费电子迟至27年下半年才回暖，暗示届时存储或需“降价”来刺激需求。按现金流测算，当前股价已严重透支未来乐观…",
+          "display_time": 1797576850,
+          "id": 3788418,
+          "is_in_vip_privilege": false,
+          "is_paid": false,
+          "is_priced": false,
+          "title": "美光：87%暴力毛利率？藏着周期见顶鬼故事！",
+          "uri": "https://wallstreetcn.com/articles/3788418"
+        }
+      },
+      {
+        "resource_type": "article",
+        "resource": {
+          "content_short": "没能挺过这个冬天",
+          "display_time": 1797576379,
+          "id": 3788420,
+          "is_in_vip_privilege": false,
+          "is_paid": false,
+          "is_priced": false,
+          "title": "2026年，Agent的死亡名单",
+          "uri": "https://awtmt.com/articles/3788420?from=wscn"
+        }
+      },
+      {
+        "resource_type": "live",
+        "resource": {
+          "article": null,
+          "content_text": "网友：GPT-6.3 Astra 仅凭一帧网络摄像头画面就能猜出你住在哪里，该用胶带把你的网络摄像头封起来了",
+          "display_time": 1797574707,
+          "id": 41960385,
+          "is_priced": false,
+          "title": "GPT-6.3看了一眼摄像头，就猜到你家在哪儿了",
+          "uri": "https://wallstreetcn.com/charts/41960385"
+        }
+      },
+      {
+        "resource_type": "article",
+        "resource": {
+          "content_short": "24小时内至少8艘油轮遇袭，布伦特原油跳涨3.6%逼近90美元；极端上涨行情的“灾难保险”飙至一年最贵，CTA抛售潮戛然而止。转运枢纽成精确打击目标，中东原油出口根基正在动摇。",
+          "display_time": 1797574351,
+          "id": 3788417,
+          "is_in_vip_privilege": false,
+          "is_paid": false,
+          "is_priced": false,
+          "title": "一天之内8艘油轮遇袭，布伦特逼近90美元！高盛警告：油价右尾风险再起",
+          "uri": "https://wallstreetcn.com/articles/3788417"
+        }
+      },
+      {
+        "resource_type": "article",
+        "resource": {
+          "content_short": "中信证券指出，本轮国家队稳市增持宽基ETF的力度、规模和覆盖范围均创历次之最，11月27日后买入方式由集中投放转向小额、高频、持续增持，中小盘和成长宽基占比升至74%。随着市场回撤收窄、波动下降，A…",
+          "display_time": 1797573804,
+          "id": 3788415,
+          "is_in_vip_privilege": false,
+          "is_paid": false,
+          "is_priced": false,
+          "title": "中信证券：从“托”底到“筑”底，积极稳市成效几何？",
+          "uri": "https://wallstreetcn.com/articles/3788415"
+        }
+      },
+      {
+        "resource_type": "article",
+        "resource": {
+          "content_short": "Meta正面临庞大的资本支出压力。为支付数据中心和其他AI基础设施的巨额投资，公司预计2026年的资本支出将高达1450亿美元，约为2025年支出水平的两倍。企业版AI产品的推出，将直接决定Meta…",
+          "display_time": 1797572427,
+          "id": 3788412,
+          "is_in_vip_privilege": false,
+          "is_paid": false,
+          "is_priced": false,
+          "title": "加速商业化变现！Meta计划2027年上半年推出企业版AI助手Muse",
+          "uri": "https://wallstreetcn.com/articles/3788412"
+        }
+      },
+      {
+        "resource_type": "article",
+        "resource": {
+          "content_short": "美邦服饰把这家六年营收缩水九成的老牌休闲服饰公司，押到了一条自己做惯品牌生意之外的路上。 12月17...",
+          "display_time": 1797566220,
+          "id": 3788425,
+          "is_in_vip_privilege": false,
+          "is_paid": false,
+          "is_priced": false,
+          "title": "美邦服饰宣布2027年组织收束，供应链交给贵州工厂接单",
+          "uri": "https://wallstreetcn.com/articles/3788425"
+        }
+      }
+    ]
+  }
+}

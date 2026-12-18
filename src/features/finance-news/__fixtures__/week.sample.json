@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "fetchedAt": "2026-12-18T11:30:00.000Z",
+  "window": { "from": "2026-12-12", "to": "2026-12-18" },
+  "sourceStatus": { "articles": "ok", "hot": "ok", "lives": "ok", "errors": [] },
+  "counts": { "items": 30, "events": 28 },
+  "items": [
+    {
+      "id": "wscn:article:1001", "kind": "article", "title": "微软上调 AI 数据中心投资计划", "excerpt": "微软公布新一轮数据中心与算力投资安排，云业务需求仍是主要驱动。", "url": "https://example.com/1001", "publishedAt": "2026-12-18T08:45:00.000Z", "day": "2026-12-18", "category": "company", "markets": ["us"], "assets": ["equity"], "symbols": ["MSFT"], "important": false, "unverified": false, "pageviews": 21000, "eventId": "wscn:article:1001"
+    },
+    {
+      "id": "wscn:article:1002", "kind": "article", "title": "微软详解算力投资：数据中心建设继续提速", "excerpt": "管理层说明资本开支将主要用于数据中心、芯片与网络设施。", "url": "https://example.com/1002", "publishedAt": "2026-12-18T07:30:00.000Z", "day": "2026-12-18", "category": "company", "markets": ["us"], "assets": ["equity"], "symbols": ["MSFT"], "important": false, "unverified": false, "pageviews": 16000, "eventId": "wscn:article:1001"
+    },
+    {
+      "id": "wscn:live:1003", "kind": "live", "title": "微软：AI 算力需求保持强劲", "excerpt": null, "url": "https://example.com/1003", "publishedAt": "2026-12-18T06:10:00.000Z", "day": "2026-12-18", "category": "company", "markets": ["us"], "assets": ["equity"], "symbols": ["MSFT"], "important": true, "unverified": false, "pageviews": null, "eventId": "wscn:article:1001"
+    },
+    {
+      "id": "wscn:article:1004", "kind": "article", "title": "美联储维持利率不变，强调继续观察通胀", "excerpt": "美联储公布最新利率决议，政策制定者继续评估通胀和就业数据。", "url": "https://example.com/1004", "publishedAt": "2026-12-18T03:00:00.000Z", "day": "2026-12-18", "category": "macro", "markets": ["global"], "assets": ["rates"], "symbols": [], "important": false, "unverified": false, "pageviews": 58000, "eventId": "wscn:article:1004"
+    },
+    {
+      "id": "wscn:live:1005", "kind": "live", "title": "国产芯片设备出口管制规则出现新调整", "excerpt": null, "url": "https://example.com/1005", "publishedAt": "2026-12-18T02:40:00.000Z", "day": "2026-12-18", "category": "policy", "markets": ["cn"], "assets": ["equity"], "symbols": [], "important": true, "unverified": false, "pageviews": null, "eventId": "wscn:live:1005"
+    },
+    {
+      "id": "wscn:article:1006", "kind": "article", "title": "英伟达发布新一代数据中心 GPU", "excerpt": "新产品面向大模型训练与推理，云厂商将从明年开始部署。", "url": "https://example.com/1006", "publishedAt": "2026-12-18T01:20:00.000Z", "day": "2026-12-18", "category": "industry", "markets": ["us"], "assets": ["equity"], "symbols": ["NVDA"], "important": false, "unverified": false, "pageviews": 44000, "eventId": "wscn:article:1006"
+    },
+    {
+      "id": "wscn:live:1007", "kind": "live", "title": "白银价格创新高，贵金属成交活跃", "excerpt": null, "url": "https://example.com/1007", "publishedAt": "2026-12-17T16:20:00.000Z", "day": "2026-12-18", "category": "geo", "markets": ["global"], "assets": ["commodity"], "symbols": [], "important": true, "unverified": false, "pageviews": null, "eventId": "wscn:live:1007"
+    },
+    {
+      "id": "wscn:article:1008", "kind": "article", "title": "Natera 公布 MRD 检测业务最新进展", "excerpt": "公司披露液体活检与 ctDNA 检测量增长情况，并更新临床研究进度。", "url": "https://example.com/1008", "publishedAt": "2026-12-17T15:30:00.000Z", "day": "2026-12-17", "category": "company", "markets": ["us"], "assets": ["equity"], "symbols": ["NTRA"], "important": true, "unverified": false, "pageviews": 9000, "eventId": "wscn:article:1008"
+    },
+    {
+      "id": "wscn:article:1009", "kind": "article", "title": "Optimus 人形机器人产线开始试生产", "excerpt": "特斯拉披露人形机器人产线进展，灵巧手与减速器仍是关注重点。", "url": "https://example.com/1009", "publishedAt": "2026-12-18T00:10:00.000Z", "day": "2026-12-18", "category": "industry", "markets": ["us"], "assets": ["equity"], "symbols": ["TSLA"], "important": false, "unverified": false, "pageviews": 12000, "eventId": "wscn:article:1009"
+    },
+    {
+      "id": "wscn:article:1010", "kind": "article", "title": "港交所优化上市公司回购披露安排", "excerpt": "新安排调整回购信息披露时间，上市公司需按要求更新公告。", "url": "https://example.com/1010", "publishedAt": "2026-12-17T23:10:00.000Z", "day": "2026-12-18", "category": "policy", "markets": ["hk"], "assets": ["equity"], "symbols": [], "important": false, "unverified": false, "pageviews": 7000, "eventId": "wscn:article:1010"
+    },
+    {
+      "id": "wscn:article:1011", "kind": "article", "title": "证监会就程序化交易规则公开征求意见", "excerpt": "规则聚焦交易报告、异常交易识别和证券公司管理责任。", "url": "https://example.com/1011", "publishedAt": "2026-12-17T09:30:00.000Z", "day": "2026-12-17", "category": "policy", "markets": ["cn"], "assets": ["equity"], "symbols": [], "important": false, "unverified": false, "pageviews": 15000, "eventId": "wscn:article:1011"
+    },
+    {
+      "id": "wscn:article:1012", "kind": "article", "title": "原油价格上涨，市场关注油轮供应变化", "excerpt": "地缘局势影响航运预期，原油期货与成品油价格同步走高。", "url": "https://example.com/1012", "publishedAt": "2026-12-17T08:20:00.000Z", "day": "2026-12-17", "category": "geo", "markets": ["global"], "assets": ["commodity"], "symbols": [], "important": false, "unverified": false, "pageviews": 11000, "eventId": "wscn:article:1012"
+    },
+    {
+      "id": "wscn:article:1013", "kind": "article", "title": "Alphabet 云业务 backlog 环比增长", "excerpt": "谷歌云披露订单储备变化，管理层预计资本开支继续投入算力。", "url": "https://example.com/1013", "publishedAt": "2026-12-17T06:00:00.000Z", "day": "2026-12-17", "category": "company", "markets": ["us"], "assets": ["equity"], "symbols": ["GOOG"], "important": false, "unverified": false, "pageviews": 18000, "eventId": "wscn:article:1013"
+    },
+    {
+      "id": "wscn:article:1014", "kind": "article", "title": "A 股成交额回升，创业板指收涨", "excerpt": "市场成交活跃度较前日回升，半导体与机器人板块领涨。", "url": "https://example.com/1014", "publishedAt": "2026-12-17T07:10:00.000Z", "day": "2026-12-17", "category": "market", "markets": ["cn"], "assets": ["equity"], "symbols": [], "important": false, "unverified": false, "pageviews": 20000, "eventId": "wscn:article:1014"
+    },
+    {
+      "id": "wscn:article:1015", "kind": "article", "title": "工业机器人订单回暖，减速器厂商排产增加", "excerpt": "多家产业链公司反馈订单改善，仓储与制造场景需求回升。", "url": "https://example.com/1015", "publishedAt": "2026-12-17T04:40:00.000Z", "day": "2026-12-17", "category": "industry", "markets": ["cn"], "assets": ["equity"], "symbols": [], "important": false, "unverified": false, "pageviews": 6500, "eventId": "wscn:article:1015"
+    },
+    {
+      "id": "wscn:article:1016", "kind": "article", "title": "港元拆息回落，香港银行流动性保持充裕", "excerpt": "港元利率与资金价格回落，市场关注后续美元利率路径。", "url": "https://example.com/1016", "publishedAt": "2026-12-17T03:10:00.000Z", "day": "2026-12-17", "category": "macro", "markets": ["hk"], "assets": ["rates"], "symbols": [], "important": false, "unverified": false, "pageviews": 5400, "eventId": "wscn:article:1016"
+    },
+    {
+      "id": "wscn:article:1017", "kind": "article", "title": "创新药对外授权再添一笔，首付款创季度新高", "excerpt": "国内药企与海外公司达成 License-out 合作，资产将进入全球 III 期研究。", "url": "https://example.com/1017", "publishedAt": "2026-12-17T02:00:00.000Z", "day": "2026-12-17", "category": "company", "markets": ["hk"], "assets": ["equity"], "symbols": [], "important": false, "unverified": false, "pageviews": 14000, "eventId": "wscn:article:1017"
+    },
+    {
+      "id": "wscn:article:1018", "kind": "article", "title": "据知情人士称某互联网公司正在筹划新业务", "excerpt": "相关方案尚未获得公司确认，具体时间表仍不明确。", "url": "https://example.com/1018", "publishedAt": "2026-12-17T01:00:00.000Z", "day": "2026-12-17", "category": "other", "markets": ["global"], "assets": ["equity"], "symbols": [], "important": false, "unverified": true, "pageviews": 8000, "eventId": "wscn:article:1018"
+    },
+    {
+      "id": "wscn:article:1019", "kind": "article", "title": "美国最新 CPI 同比涨幅低于市场预期", "excerpt": "通胀数据影响利率预期，国债收益率在数据公布后回落。", "url": "https://example.com/1019", "publishedAt": "2026-12-16T13:30:00.000Z", "day": "2026-12-16", "category": "macro", "markets": ["us"], "assets": ["rates"], "symbols": [], "important": false, "unverified": false, "pageviews": 26000, "eventId": "wscn:article:1019"
+    },
+    {
+      "id": "wscn:article:1020", "kind": "article", "title": "城市 NOA 功能覆盖更多车型，智驾方案加速下沉", "excerpt": "多家车企更新智能驾驶计划，激光雷达与域控方案继续降本。", "url": "https://example.com/1020", "publishedAt": "2026-12-16T09:00:00.000Z", "day": "2026-12-16", "category": "industry", "markets": ["cn"], "assets": ["equity"], "symbols": [], "important": false, "unverified": false, "pageviews": 13000, "eventId": "wscn:article:1020"
+    },
+    {
+      "id": "wscn:article:1021", "kind": "article", "title": "长江存储推进新一轮产能建设", "excerpt": "国产存储芯片扩产项目推进，设备与材料供应商同步准备交付。", "url": "https://example.com/1021", "publishedAt": "2026-12-16T06:30:00.000Z", "day": "2026-12-16", "category": "industry", "markets": ["cn"], "assets": ["equity"], "symbols": [], "important": false, "unverified": false, "pageviews": 17000, "eventId": "wscn:article:1021"
+    },
+    {
+      "id": "wscn:article:1022", "kind": "article", "title": "恒生指数收涨，南向资金净流入扩大", "excerpt": "港股主要指数上行，科技与创新药板块成交活跃。", "url": "https://example.com/1022", "publishedAt": "2026-12-16T08:10:00.000Z", "day": "2026-12-16", "category": "market", "markets": ["hk"], "assets": ["equity"], "symbols": [], "important": false, "unverified": false, "pageviews": 10000, "eventId": "wscn:article:1022"
+    },
+    {
+      "id": "wscn:article:1023", "kind": "article", "title": "博通公布定制 AI 芯片订单新进展", "excerpt": "公司管理层介绍定制加速芯片与网络业务需求，未披露客户名称。", "url": "https://example.com/1023", "publishedAt": "2026-12-15T12:00:00.000Z", "day": "2026-12-15", "category": "company", "markets": ["us"], "assets": ["equity"], "symbols": ["AVGO"], "important": false, "unverified": false, "pageviews": 19000, "eventId": "wscn:article:1023"
+    },
+    {
+      "id": "wscn:article:1024", "kind": "article", "title": "黄金与铜价同步走强，商品市场波动加大", "excerpt": "美元与实际利率变化影响贵金属，工业金属则受到供应预期支撑。", "url": "https://example.com/1024", "publishedAt": "2026-12-15T10:00:00.000Z", "day": "2026-12-15", "category": "geo", "markets": ["global"], "assets": ["commodity"], "symbols": [], "important": false, "unverified": false, "pageviews": 9000, "eventId": "wscn:article:1024"
+    },
+    {
+      "id": "wscn:article:1025", "kind": "article", "title": "财政部部署下一阶段重点领域支出安排", "excerpt": "财政资金将继续支持重大项目、科技创新与民生保障。", "url": "https://example.com/1025", "publishedAt": "2026-12-15T07:00:00.000Z", "day": "2026-12-15", "category": "policy", "markets": ["cn"], "assets": ["rates"], "symbols": [], "important": false, "unverified": false, "pageviews": 16000, "eventId": "wscn:article:1025"
+    },
+    {
+      "id": "wscn:article:1026", "kind": "article", "title": "欧洲央行官员讨论下一步利率路径", "excerpt": "官员强调决策取决于通胀、工资与经济增长数据。", "url": "https://example.com/1026", "publishedAt": "2026-12-14T11:00:00.000Z", "day": "2026-12-14", "category": "macro", "markets": ["global"], "assets": ["rates", "fx"], "symbols": [], "important": false, "unverified": false, "pageviews": 12000, "eventId": "wscn:article:1026"
+    },
+    {
+      "id": "wscn:article:1027", "kind": "article", "title": "OpenAI 发布面向企业的推理模型", "excerpt": "新模型侧重复杂任务与工具调用，企业客户将陆续获得使用权限。", "url": "https://example.com/1027", "publishedAt": "2026-12-14T05:00:00.000Z", "day": "2026-12-14", "category": "industry", "markets": ["us"], "assets": ["equity"], "symbols": [], "important": false, "unverified": false, "pageviews": 25000, "eventId": "wscn:article:1027"
+    },
+    {
+      "id": "wscn:article:1028", "kind": "article", "title": "沪深指数震荡整理，北向交易数据受到关注", "excerpt": "主要指数窄幅波动，市场资金继续围绕产业主题轮动。", "url": "https://example.com/1028", "publishedAt": "2026-12-13T08:00:00.000Z", "day": "2026-12-13", "category": "market", "markets": ["cn"], "assets": ["equity"], "symbols": [], "important": false, "unverified": false, "pageviews": 7500, "eventId": "wscn:article:1028"
+    },
+    {
+      "id": "wscn:article:1029", "kind": "article", "title": "港股生物科技公司公布配股融资方案", "excerpt": "融资所得将用于临床研发和商业化准备，公司同时披露现金储备。", "url": "https://example.com/1029", "publishedAt": "2026-12-13T03:00:00.000Z", "day": "2026-12-13", "category": "company", "markets": ["hk"], "assets": ["equity"], "symbols": [], "important": false, "unverified": false, "pageviews": 6000, "eventId": "wscn:article:1029"
+    },
+    {
+      "id": "wscn:article:1030", "kind": "article", "title": "全球财经日历：下周多家央行公布利率决议", "excerpt": "投资者将关注政策声明、经济预测和新闻发布会中的最新表述。", "url": "https://example.com/1030", "publishedAt": "2026-12-12T09:00:00.000Z", "day": "2026-12-12", "category": "other", "markets": ["global"], "assets": ["rates"], "symbols": [], "important": false, "unverified": false, "pageviews": 5000, "eventId": "wscn:article:1030"
+    }
+  ],
+  "events": [
+    { "id": "wscn:article:1001", "itemIds": ["wscn:article:1001", "wscn:article:1002", "wscn:live:1003"], "category": "company", "markets": ["us"], "latestAt": "2026-12-18T08:45:00.000Z", "day": "2026-12-18" },
+    { "id": "wscn:article:1004", "itemIds": ["wscn:article:1004"], "category": "macro", "markets": ["global"], "latestAt": "2026-12-18T03:00:00.000Z", "day": "2026-12-18" },
+    { "id": "wscn:live:1005", "itemIds": ["wscn:live:1005"], "category": "policy", "markets": ["cn"], "latestAt": "2026-12-18T02:40:00.000Z", "day": "2026-12-18" },
+    { "id": "wscn:article:1006", "itemIds": ["wscn:article:1006"], "category": "industry", "markets": ["us"], "latestAt": "2026-12-18T01:20:00.000Z", "day": "2026-12-18" },
+    { "id": "wscn:live:1007", "itemIds": ["wscn:live:1007"], "category": "geo", "markets": ["global"], "latestAt": "2026-12-17T16:20:00.000Z", "day": "2026-12-18" },
+    { "id": "wscn:article:1009", "itemIds": ["wscn:article:1009"], "category": "industry", "markets": ["us"], "latestAt": "2026-12-18T00:10:00.000Z", "day": "2026-12-18" },
+    { "id": "wscn:article:1010", "itemIds": ["wscn:article:1010"], "category": "policy", "markets": ["hk"], "latestAt": "2026-12-17T23:10:00.000Z", "day": "2026-12-18" },
+    { "id": "wscn:article:1008", "itemIds": ["wscn:article:1008"], "category": "company", "markets": ["us"], "latestAt": "2026-12-17T15:30:00.000Z", "day": "2026-12-17" },
+    { "id": "wscn:article:1011", "itemIds": ["wscn:article:1011"], "category": "policy", "markets": ["cn"], "latestAt": "2026-12-17T09:30:00.000Z", "day": "2026-12-17" },
+    { "id": "wscn:article:1012", "itemIds": ["wscn:article:1012"], "category": "geo", "markets": ["global"], "latestAt": "2026-12-17T08:20:00.000Z", "day": "2026-12-17" },
+    { "id": "wscn:article:1014", "itemIds": ["wscn:article:1014"], "category": "market", "markets": ["cn"], "latestAt": "2026-12-17T07:10:00.000Z", "day": "2026-12-17" },
+    { "id": "wscn:article:1013", "itemIds": ["wscn:article:1013"], "category": "company", "markets": ["us"], "latestAt": "2026-12-17T06:00:00.000Z", "day": "2026-12-17" },
+    { "id": "wscn:article:1015", "itemIds": ["wscn:article:1015"], "category": "industry", "markets": ["cn"], "latestAt": "2026-12-17T04:40:00.000Z", "day": "2026-12-17" },
+    { "id": "wscn:article:1016", "itemIds": ["wscn:article:1016"], "category": "macro", "markets": ["hk"], "latestAt": "2026-12-17T03:10:00.000Z", "day": "2026-12-17" },
+    { "id": "wscn:article:1017", "itemIds": ["wscn:article:1017"], "category": "company", "markets": ["hk"], "latestAt": "2026-12-17T02:00:00.000Z", "day": "2026-12-17" },
+    { "id": "wscn:article:1018", "itemIds": ["wscn:article:1018"], "category": "other", "markets": ["global"], "latestAt": "2026-12-17T01:00:00.000Z", "day": "2026-12-17" },
+    { "id": "wscn:article:1019", "itemIds": ["wscn:article:1019"], "category": "macro", "markets": ["us"], "latestAt": "2026-12-16T13:30:00.000Z", "day": "2026-12-16" },
+    { "id": "wscn:article:1020", "itemIds": ["wscn:article:1020"], "category": "industry", "markets": ["cn"], "latestAt": "2026-12-16T09:00:00.000Z", "day": "2026-12-16" },
+    { "id": "wscn:article:1022", "itemIds": ["wscn:article:1022"], "category": "market", "markets": ["hk"], "latestAt": "2026-12-16T08:10:00.000Z", "day": "2026-12-16" },
+    { "id": "wscn:article:1021", "itemIds": ["wscn:article:1021"], "category": "industry", "markets": ["cn"], "latestAt": "2026-12-16T06:30:00.000Z", "day": "2026-12-16" },
+    { "id": "wscn:article:1023", "itemIds": ["wscn:article:1023"], "category": "company", "markets": ["us"], "latestAt": "2026-12-15T12:00:00.000Z", "day": "2026-12-15" },
+    { "id": "wscn:article:1024", "itemIds": ["wscn:article:1024"], "category": "geo", "markets": ["global"], "latestAt": "2026-12-15T10:00:00.000Z", "day": "2026-12-15" },
+    { "id": "wscn:article:1025", "itemIds": ["wscn:article:1025"], "category": "policy", "markets": ["cn"], "latestAt": "2026-12-15T07:00:00.000Z", "day": "2026-12-15" },
+    { "id": "wscn:article:1026", "itemIds": ["wscn:article:1026"], "category": "macro", "markets": ["global"], "latestAt": "2026-12-14T11:00:00.000Z", "day": "2026-12-14" },
+    { "id": "wscn:article:1027", "itemIds": ["wscn:article:1027"], "category": "industry", "markets": ["us"], "latestAt": "2026-12-14T05:00:00.000Z", "day": "2026-12-14" },
+    { "id": "wscn:article:1028", "itemIds": ["wscn:article:1028"], "category": "market", "markets": ["cn"], "latestAt": "2026-12-13T08:00:00.000Z", "day": "2026-12-13" },
+    { "id": "wscn:article:1029", "itemIds": ["wscn:article:1029"], "category": "company", "markets": ["hk"], "latestAt": "2026-12-13T03:00:00.000Z", "day": "2026-12-13" },
+    { "id": "wscn:article:1030", "itemIds": ["wscn:article:1030"], "category": "other", "markets": ["global"], "latestAt": "2026-12-12T09:00:00.000Z", "day": "2026-12-12" }
+  ],
+  "headlines": [
+    { "eventId": "wscn:article:1004", "reason": "week-hot", "rank": 2, "count": 1 },
+    { "eventId": "wscn:article:1006", "reason": "day-hot", "rank": 1, "count": 1 },
+    { "eventId": "wscn:live:1005", "reason": "important", "rank": null, "count": 1 },
+    { "eventId": "wscn:live:1007", "reason": "important", "rank": null, "count": 1 },
+    { "eventId": "wscn:article:1008", "reason": "important", "rank": null, "count": 1 },
+    { "eventId": "wscn:article:1001", "reason": "followups", "rank": null, "count": 3 }
+  ],
+  "hot": {
+    "day": [
+      { "rank": 1, "title": "英伟达发布新一代数据中心 GPU", "url": "https://example.com/1006", "publishedAt": "2026-12-18T01:20:00.000Z", "pageviews": 44000, "itemId": "wscn:article:1006" },
+      { "rank": 2, "title": "微软上调 AI 数据中心投资计划", "url": "https://example.com/1001", "publishedAt": "2026-12-18T08:45:00.000Z", "pageviews": 21000, "itemId": "wscn:article:1001" }
+    ],
+    "week": [
+      { "rank": 1, "title": "美国最新 CPI 同比涨幅低于市场预期", "url": "https://example.com/1019", "publishedAt": "2026-12-16T13:30:00.000Z", "pageviews": 26000, "itemId": "wscn:article:1019" },
+      { "rank": 2, "title": "美联储维持利率不变，强调继续观察通胀", "url": "https://example.com/1004", "publishedAt": "2026-12-18T03:00:00.000Z", "pageviews": 58000, "itemId": "wscn:article:1004" }
+    ]
+  }
+}

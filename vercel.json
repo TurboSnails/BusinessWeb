@@ -36,6 +36,8 @@
     }
   },
   "crons": [
+    { "path": "/api/market-data/cron-dispatch?workflow=finance-news.yml", "schedule": "30 11 * * *" },
+    { "path": "/api/market-data/cron-dispatch?workflow=finance-news.yml", "schedule": "30 23 * * *" },
     { "path": "/api/market-data/cron-dispatch?workflow=fx-rates.yml", "schedule": "0 2 * * 1-5" },
     { "path": "/api/market-data/cron-dispatch?workflow=daily-analysis-snapshot.yml", "schedule": "0 8 * * 1-5" },
     { "path": "/api/market-data/cron-dispatch?workflow=etf-technical.yml", "schedule": "0 8 * * 1-5" },

@@ -160,7 +160,7 @@ export const INVEST_DESKS: InvestDesk[] = [
   },
   {
     id: 'market', title: '市场观察', compact: '市场', question: '市场发生了什么，哪些变化值得进一步核实？',
-    stages: { today: '行情与宏观', 'third-party': 'A 股情绪' },
+    stages: { today: '行情与宏观', news: '行情与宏观', 'third-party': 'A 股情绪' },
     groups: [
       {
         id: 'today', title: '市场与周期',
@@ -172,6 +172,13 @@ export const INVEST_DESKS: InvestDesk[] = [
           { path: '/monitor?tab=market-cycle', label: '市场周期', short: '对照历次牛熊阶段', desc: '宏观温度里的市场周期页签，按历史阶段对照当前读数' },
           { path: '/invest/macro-masters', label: '宏观大师', short: '不同投资框架下的周期判断', desc: '先给本站按公开数据归纳的当前位置：短线偏攻还是偏守、处在什么阶段、什么情况会改判；再对照德鲁肯米勒、达利欧、马克斯、都铎·琼斯、茨威格、格兰瑟姆、索罗斯、邓普顿、科斯托拉尼各自的方法、指标与可靠性；「六位精简版」（原顶级投资人页）按可核对的长期业绩选出六位。大师读数是本站映射，未经回测证实；综合攻守结论见宏观攻守页，不构成买卖建议' },
           { path: '/invest/polymarket', label: '预测市场', short: '事件合约与市场预期', tab: '预测市场', desc: 'Polymarket 上利率、衰退、通胀、股市与巨头的押注：每个问题一句话说清市场押的结果和概率，附概率走势与原盘链接；对照环境，不是仓位规则，不构成买卖建议；综合策略的页签' },
+        ],
+      },
+      {
+        id: 'news', title: '新闻热点',
+        hint: '最近一周的财经要闻按事件归类；盘中实时快讯在美股数据中心。',
+        links: [
+          { path: '/invest/news', label: '财经热点', short: '最近一周要闻，按事件归类', desc: '华尔街见闻最近 7 天的文章、热榜与重要快讯，同一事件的报道归在一起，分宏观与央行、政策与监管、公司与财报等六类；可按市场、六个中线题材、作者组合与关键词筛选；只列标题与摘录，点开读原文；每天更新两次，不构成投资建议' },
         ],
       },
       {
@@ -332,7 +339,7 @@ export function resolveInvestTarget(section: string | null, groupId: string): { 
 /** 重排前的任务名，按组记录：投资内搜索仍能用旧名找到 */
 const LEGACY_DESK_TITLE: Record<string, string> = {
   portfolio: '组合与风险', mandate: '组合与风险', personal: '组合与风险',
-  today: '市场环境', 'third-party': '市场环境',
+  today: '市场环境', news: '市场环境', 'third-party': '市场环境',
   research: '公司与产业', industry: '公司与产业 产业链与竞争', midterm: '公司与产业 中线题材',
   tools: '估值分析', index: '估值分析', candidates: '候选与跟踪',
   funds: '基金与交易', execution: '基金与交易', 'bond-option': '基金与交易 交易与模拟',
@@ -342,6 +349,7 @@ const LEGACY_DESK_TITLE: Record<string, string> = {
 const PAGE_ALIASES: Record<string, string[]> = {
   '/invest/macro-masters': ['顶级投资人', '六位精简版', '大师持仓', '宏观框架'],
   '/candidates': ['观察池', '自选'],
+  '/invest/news': ['热点', '新闻', '头条', '快讯', '华尔街见闻', '要闻'],
   '/candidates?tab=research': ['情景盈亏比'],
   '/earnings': ['财报日历', '业绩前瞻', '财报'],
   '/dcf': ['公司估值', '现金流折现', '合理价'],

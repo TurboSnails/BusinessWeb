@@ -45,7 +45,7 @@ describe('INVEST_GROUPS', () => {
   it('收纳全部入口（顶级投资人并入宏观大师，研究筛出作候选池页签），且无重复', () => {
     const all = allLinks.map(l => l.path).sort()
     expect(all).toEqual([
-      '/invest/comprehensive-valuation', '/invest/ai-token-economics', '/invest/fundamental-quant', '/invest/factor-lab', '/candidates', '/candidates?tab=research', '/radar', '/watch', '/dcf', '/first-book', '/future-trends', '/grid-trading', '/train/', '/invest/train-backtests', '/ai/ai-skills', '/invest/etf', '/industry-etf', '/invest/tech-etf-compare', '/notes', '/invest/bond-fund-report', '/invest/national-team', '/industry-landscape', '/invest/my-plan', '/invest/my-rules', '/invest/review', '/investment-plan-2026',
+      '/invest/comprehensive-valuation', '/invest/ai-token-economics', '/invest/fundamental-quant', '/invest/factor-lab', '/candidates', '/candidates?tab=research', '/radar', '/watch', '/invest/news', '/dcf', '/first-book', '/future-trends', '/grid-trading', '/train/', '/invest/train-backtests', '/ai/ai-skills', '/invest/etf', '/industry-etf', '/invest/tech-etf-compare', '/notes', '/invest/bond-fund-report', '/invest/national-team', '/industry-landscape', '/invest/my-plan', '/invest/my-rules', '/invest/review', '/investment-plan-2026',
       '/invest/my-plan?view=local', '/invest/returns', '/invest/portfolio-risk', '/invest/decision-quality', '/monitor?tab=market-cycle', '/investment-strategy', '/investment-targets', '/limit-up-analysis', '/daily-analysis',
       '/mainland-investment-targets', '/invest/dashboard',
       '/money-freedom', '/monitor', '/invest/macro-posture', '/invest/market-radar', '/invest/polymarket', '/invest/narrative', '/invest/strategy', '/invest/macro-masters', '/pulse', '/research-notes', '/earnings',
@@ -90,7 +90,7 @@ describe('INVEST_GROUPS', () => {
     expect(groupIds('company')).toEqual(['research', 'tools', 'candidates'])
     expect(groupIds('industry')).toEqual(['industry'])
     expect(groupIds('midterm')).toEqual(['midterm'])
-    expect(groupIds('market')).toEqual(['today', 'third-party'])
+    expect(groupIds('market')).toEqual(['today', 'news', 'third-party'])
     expect(groupIds('funds')).toEqual(['index', 'funds', 'execution', 'bond-option'])
     expect(groupIds('lab')).toEqual(['verify', 'lab-observe', 'signals'])
     expect(groupIds('library')).toEqual(['rules', 'related', 'fixed-income', 'archived'])

@@ -3,6 +3,7 @@
 // 允许滞后与巡检 THRESHOLDS / 各文件专门检查一致：美股日频 3 个交易日；新闻 2 天；存储芯片 7 天；
 // FINRA 暗池周度按最新一周的周一 38 天；财报前瞻 3 天；组合价格 5 天。
 // 载荷里的字符串 source（说明文字）改名 sourceNote，与外壳 source 数组区分；读取方读 sourceNote。
+import { beijingDay, WSCN_HOSTS } from '../finance-news/wscn.mjs'
 import { serializeDailyFile } from '../cboe-putcall.mjs'
 import { isoDay, maxIsoDate, src } from './common.mjs'
 
@@ -362,6 +363,19 @@ export const exact = {
   'us-volume-surge.json': volumeSurgeSpec,
   'us-options-activity.json': optionsActivitySpec,
   'us-market-news.json': marketNewsSpec,
+  'finance-news/week.json': {
+    shape: 'wrapped', schemaVersion: 1, frequency: 'intraday', calendar: 'days', expectedLagDays: 2, currency: null, indent: 0,
+    units: {},
+    derive(body) {
+      const latest = (body?.items ?? []).map(item => Date.parse(item?.publishedAt)).filter(Number.isFinite).sort((a, b) => b - a)[0]
+      return {
+        asOf: latest === undefined ? null : beijingDay(latest),
+        source: [src('wallstreetcn', WSCN_HOSTS[0], body?.fetchedAt ?? null)],
+        ...stampedAt(body?.fetchedAt),
+        status: ['articles', 'hot', 'lives'].every(key => body?.sourceStatus?.[key] === 'ok') ? 'complete' : 'partial',
+      }
+    },
+  },
   'memory-prices.json': memoryPricesSpec,
   'gpu-rent/latest.json': {
     shape: 'inline', schemaVersion: 1, frequency: 'intraday', calendar: 'days', expectedLagDays: 1, currency: 'USD', indent: 2,

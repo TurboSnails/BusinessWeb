@@ -87,3 +87,20 @@ test('FINRA 写盘比较忽略外壳的生成时间与取数时间', () => {
   assert.ok(sameExceptFetchedAt(a, b))
   assert.ok(!sameExceptFetchedAt(a, { ...b, rows: [2] }))
 })
+
+test('财经热点保留独立载荷，以北京时间的最新发布日期标注完整度', () => {
+  const file = 'finance-news/week.json'
+  const payload = {
+    schemaVersion: 1, fetchedAt: '2026-12-18T00:00:00Z',
+    items: [{ publishedAt: '2026-12-17T17:00:00Z' }, { publishedAt: '2026-12-16T11:30:00Z' }],
+    sourceStatus: { articles: 'ok', hot: 'carried', lives: 'ok', errors: ['热榜不可用'] },
+  }
+  const { meta, data } = unwrapDataset(envelopeFor(file, payload))
+  assert.deepEqual(data, payload)
+  assert.equal(meta.asOf, '2026-12-18')
+  assert.equal(meta.status, 'partial')
+  assert.equal(meta.calendar, 'days')
+  assert.equal(meta.frequency, 'intraday')
+  assert.equal(meta.expectedLagDays, 2)
+  assert.equal(envelopeFor(file, { ...payload, sourceStatus: { articles: 'ok', hot: 'ok', lives: 'ok', errors: [] } }).status, 'complete')
+})

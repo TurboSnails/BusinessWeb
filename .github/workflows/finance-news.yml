@@ -1,0 +1,64 @@
+name: Update finance news
+
+on:
+  schedule:
+    # UTC，Vercel Cron 两档之后 40 分钟兜底。
+    - cron: '10 0,12 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: finance-news
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Check whether the scheduled fallback is needed
+        id: fallback
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          since=$(date -u -d '6 hours ago' +'%Y-%m-%dT%H:%M:%SZ')
+          if recent=$(gh run list --workflow finance-news.yml --branch main --event workflow_dispatch \
+            --status success --created ">=${since}" --limit 1 --json databaseId --jq 'length') && [[ "$recent" == 1 ]]; then
+            echo 'skip=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Collect WallstreetCN finance news
+        if: steps.fallback.outputs.skip != 'true'
+        run: node scripts/finance-news.mjs
+      - name: Commit if changed
+        id: commit
+        if: steps.fallback.outputs.skip != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- public/data/finance-news/week.json
+          if git diff --cached --quiet; then
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "data(finance-news): 更新财经热点 $(TZ=Asia/Shanghai date '+%Y-%m-%d %H:%M')"
+          GIT_PUSH_RETRY_STRATEGY=theirs bash scripts/git-push-retry.sh
+          echo 'changed=true' >> "$GITHUB_OUTPUT"
+      - name: Deploy GitHub Pages
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main

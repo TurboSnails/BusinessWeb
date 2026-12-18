@@ -1,0 +1,117 @@
+import { MID_TERM_THEMES, midTermTheme, type MidTermTheme } from '../../data/midTermThemes'
+import { OWNER_LINES } from '../investment-plan/ownerPortfolio'
+import type { NewsItem, ThemeId } from './types'
+
+const BASE_THEME_TERMS: Record<ThemeId, string[]> = {
+  ai: ['大模型', '算力', '数据中心', 'GPU', 'AI芯片', '推理', 'OpenAI', 'Anthropic', '英伟达', 'Token', '云计算'],
+  oncology: ['MRD', 'ctDNA', '肿瘤', '癌症疫苗', '个体化疫苗', '液体活检', '新抗原', '早筛', 'Signatera'],
+  adas: ['智驾', '智能驾驶', 'Robotaxi', 'NOA', '激光雷达', '自动驾驶', '无人驾驶', '萝卜快跑', 'Waymo'],
+  robotics: ['人形机器人', '机器人', '灵巧手', '减速器', 'Optimus', '具身智能', '工业机器人', '执行器'],
+  'cn-semis': ['中芯', '长江存储', '长鑫', '国产芯片', '光刻', '出口管制', '华为昇腾', '存储芯片', '晶圆代工'],
+  'biotech-global': ['创新药', '对外授权', 'License-out', 'BIOSECURE', 'III期', '国产药获FDA批准', '中国药企', '首付款', '全球临床'],
+}
+
+const companyThemes = new Map<string, Set<ThemeId>>()
+for (const theme of MID_TERM_THEMES) {
+  for (const company of theme.companies) {
+    const key = company.name.replace(/[（(].*$/, '').trim().toLocaleLowerCase()
+    companyThemes.set(key, (companyThemes.get(key) ?? new Set<ThemeId>()).add(theme.id))
+  }
+}
+
+function eligibleCompany(themeId: ThemeId, company: { name: string; rating: string }): boolean {
+  const key = company.name.replace(/[（(].*$/, '').trim().toLocaleLowerCase()
+  const themes = companyThemes.get(key)
+  return themes?.size === 1 && themes.has(themeId) && !company.rating.includes('只作参考')
+}
+
+export const THEME_TERMS: Record<ThemeId, string[]> = Object.fromEntries(
+  MID_TERM_THEMES.map(theme => [theme.id, [...new Set([
+    ...BASE_THEME_TERMS[theme.id],
+    ...theme.companies.filter(company => eligibleCompany(theme.id, company) && company.name.length >= 2).map(company => company.name),
+  ])]]),
+) as Record<ThemeId, string[]>
+
+const THEME_SYMBOLS = new Map<string, ThemeId[]>()
+for (const theme of MID_TERM_THEMES) {
+  for (const company of theme.companies.filter(company => eligibleCompany(theme.id, company))) {
+    for (const symbol of company.code.match(/[A-Z0-9.]+/g) ?? []) {
+      THEME_SYMBOLS.set(symbol.toUpperCase(), [...(THEME_SYMBOLS.get(symbol.toUpperCase()) ?? []), theme.id])
+    }
+  }
+}
+
+const EXTRA_ALIASES: Record<string, string[]> = {
+  GOOG: ['谷歌', 'Alphabet', 'Google'],
+  MSFT: ['微软', 'Microsoft'],
+  TSM: ['台积电', 'TSMC'],
+  AVGO: ['博通', 'Broadcom'],
+  MRVL: ['迈威尔', 'Marvell'],
+  AXP: ['美国运通', 'American Express'],
+  NTRA: ['Natera'],
+  RKLB: ['Rocket Lab'],
+  CBRS: ['Cerebras'],
+  SLV: ['白银'],
+}
+
+const NEGATIVE_CONTEXT: Record<string, string[]> = {
+  SLV: ['白银时代', '白银市'],
+}
+
+const OWNER_ALIASES: Array<{ code: string; terms: string[] }> = OWNER_LINES.map(line => ({
+  code: line.code,
+  terms: [...new Set([line.code, line.name, ...(EXTRA_ALIASES[line.code] ?? [])])],
+}))
+
+export function ownerAliases(): Array<{ code: string; terms: string[] }> {
+  return OWNER_ALIASES
+}
+
+function containsTerm(text: string, term: string): boolean {
+  if (!term) return false
+  if (/[A-Za-z]/.test(term)) {
+    const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    return new RegExp(`(?<![A-Za-z0-9])${escaped}(?![A-Za-z0-9])`, 'i').test(text)
+  }
+  return text.toLocaleLowerCase().includes(term.toLocaleLowerCase())
+}
+
+function containsOwnerTerm(text: string, code: string, term: string): boolean {
+  if (term.toUpperCase() === code.toUpperCase() && /^[A-Z0-9.]+$/.test(code) && code.length <= 3) return false
+  if (code === 'SLV' && term === '白银') {
+    const cleaned = NEGATIVE_CONTEXT.SLV.reduce((current, negative) => current.replaceAll(negative, ''), text)
+    return cleaned.includes(term)
+  }
+  return containsTerm(text, term)
+}
+
+const itemText = (item: NewsItem): string => `${item.title} ${item.excerpt ?? ''}`
+
+// 公司名只看标题：收评、盘前快讯的摘录常顺带列一串个股，按摘录匹配会把大盘消息挂到题材上。
+const THEME_COMPANY_TERMS: Record<ThemeId, string[]> = Object.fromEntries(
+  MID_TERM_THEMES.map(theme => [theme.id, THEME_TERMS[theme.id].filter(term => !BASE_THEME_TERMS[theme.id].includes(term))]),
+) as Record<ThemeId, string[]>
+
+export function matchThemes(item: NewsItem): ThemeId[] {
+  const text = itemText(item)
+  const symbols = new Set(item.symbols.map(symbol => symbol.toUpperCase()))
+  return MID_TERM_THEMES.filter(theme =>
+    BASE_THEME_TERMS[theme.id].some(term => containsTerm(text, term))
+    || THEME_COMPANY_TERMS[theme.id].some(term => containsTerm(item.title, term))
+    || [...symbols].some(symbol => THEME_SYMBOLS.get(symbol)?.includes(theme.id)),
+  ).map(theme => theme.id)
+}
+
+export function matchOwner(item: NewsItem): string[] {
+  const text = itemText(item)
+  const symbols = new Set(item.symbols.map(symbol => symbol.toUpperCase()))
+  return ownerAliases().filter(({ code, terms }) =>
+    symbols.has(code.toUpperCase()) || terms.some(term => containsOwnerTerm(text, code, term)),
+  ).map(({ code }) => code)
+}
+
+export function themeLabel(id: ThemeId): string {
+  return midTermTheme(id).title
+}
+
+export type { MidTermTheme }

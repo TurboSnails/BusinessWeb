@@ -31,6 +31,8 @@ export const WORKFLOWS = Object.freeze({
   'etf-timing-shadow.yml': { skipIfSucceededWithinMinutes: 360 },
   // 统一汇率表：工作日北京 10 点档（中间价 9:15 公布后），当天同花顺 AH 与 DCF 预填按行情日读它
   'fx-rates.yml': { skipIfSucceededWithinMinutes: 360 },
+  // 财经热点：每天北京 07:30、19:30 两档（两条 Vercel Cron，各每天一次）；GitHub 兜底晚 40 分钟
+  'finance-news.yml': { skipIfSucceededWithinMinutes: 360, ignoreScheduledRuns: true },
 })
 
 const ACTIVE = new Set(['queued', 'in_progress', 'waiting', 'requested', 'pending'])

@@ -81,6 +81,7 @@ function healthyFiles(day = '2026-11-13') {
     'public/data/portfolio-prices/index.json': { schemaVersion: 1, generatedAt: '2026-11-14T12:22:01Z', items: [{ symbol: 'AVGO', asOf: '2026-11-13' }] },
     'public/data/jixing-table.json': { version: 1, asOf: '2026-11-13', rows: [] },
     'public/data/etf-flow.json': { updated: '2026-11-14T07:00:00Z', series: [{ date: '2026-11-12', flow_all: 1 }, { date: '2026-11-13', flow_all: 2 }] },
+    'public/data/finance-news/week.json': { items: [{ publishedAt: '2026-11-13T20:00:00Z' }] },
     'public/data/us-market-news.json': { schemaVersion: 1, fetchedAt: '2026-11-14T21:17:00Z', items: [{ id: 'a', time: '2026-11-14T20:00:00Z' }, { id: 'b', time: '2026-11-13T20:00:00Z' }] },
     'public/data/memory-prices.json': { schemaVersion: 1, fetchedAt: '2026-11-13T11:30:00Z', groups: [{ id: 'dram', date: '2026-11-13' }, { id: 'module', date: '2026-11-09' }, { id: 'wafer', date: '2026-11-02' }], items: [] },
     'public/data/us-volume-surge.json': { schemaVersion: 1, asOf: day, lists: { volume: [], move1d: [], move5d: [] } },
@@ -376,7 +377,7 @@ test('healthy fixture: no alarm; known source stops are acknowledged, not alarme
     assert.equal(result.items.find(i => i.id === 'portfolioPrices.index').status, 'ok')
     assert.equal(result.items.find(i => i.id === 'jixing.table').status, 'ok')
     assert.equal(result.items.find(i => i.id === 'etfFlow.series').status, 'ok')
-    for (const id of ['usNews.latest', 'memoryPrices.dram', 'memoryPrices.weekly']) assert.equal(result.items.find(i => i.id === id).status, 'ok', id)
+    for (const id of ['usNews.latest', 'financeNews.latest', 'memoryPrices.dram', 'memoryPrices.weekly']) assert.equal(result.items.find(i => i.id === id).status, 'ok', id)
     assert.equal(result.workflows[0].delay.last, 443)
     const md = renderMarkdown(result)
     assert.match(md, /结论：正常/)
@@ -861,5 +862,22 @@ test('市场雷达计分项超过最长沿用期 → warn（L-118 文案），�
     },
   }, root => {
     assert.deepEqual(checkRadarScoredStale(root, NOW), [])
+  })
+})
+
+test('财经热点巡检按北京时间和最新发布日期计算自然日滞后', async () => {
+  const files = healthyFiles()
+  files['public/data/finance-news/week.json'] = { fetchedAt: '2026-11-14T12:00:00Z', items: [
+    { publishedAt: '2026-11-11T16:00:00Z' }, { publishedAt: '2026-11-09T12:00:00Z' },
+  ] }
+  await withRepo(files, async root => {
+    const now = new Date('2026-11-14T15:59:00Z')
+    const result = await runFreshnessCheck({ root, now, skipGh: true })
+    const current = result.items.find(i => i.id === 'financeNews.latest')
+    assert.equal(current.observed, '2026-11-12')
+    assert.equal(current.lag, 2)
+    assert.equal(current.status, 'ok')
+    const later = await runFreshnessCheck({ root, now: new Date('2026-11-14T16:00:00Z'), skipGh: true })
+    assert.equal(later.items.find(i => i.id === 'financeNews.latest').status, 'stale')
   })
 })

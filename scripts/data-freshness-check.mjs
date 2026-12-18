@@ -14,6 +14,7 @@ import {
   HOLIDAY_COVERAGE_THROUGH, holidayCoverageGaps, MARKETS,
 } from './lib/trading-calendar.mjs'
 import { datasetPayload, isDatasetEnvelope, metaProblems, pickMeta } from './lib/dataset-envelope.mjs'
+import { beijingDay } from './lib/finance-news/wscn.mjs'
 import { specFor } from './lib/dataset-specs.mjs'
 import { WORKFLOW_OUTPUTS } from './lib/workflow-outputs.mjs'
 import { DEFINITIONS, staleLimitOf } from './lib/market-radar/indicators.mjs'
@@ -50,6 +51,7 @@ export const THRESHOLDS = {
   earningsSource: { unit: 'days', max: 3 },
   portfolioPrices: { unit: 'days', max: 5 },
   usNews: { unit: 'days', max: 2 },
+  financeNews: { unit: 'days', max: 2 },
   memoryDaily: { unit: 'days', max: 7 },
   memoryWeekly: { unit: 'days', max: 21 },
   // FINRA ATS 周度：一档股票晚约 2 周发布，最新一周的周一正常距今 14–28 天；再留 10 天给假日顺延与一次失败
@@ -567,6 +569,16 @@ function checkPortfolioPrices(root, now) {
   })
 }
 
+function checkFinanceNews(root, now) {
+  const file = 'public/data/finance-news/week.json'
+  return guarded('financeNews', file, () => {
+    const dates = (readPayload(root, file).items ?? []).map(row => Date.parse(row?.publishedAt)).filter(Number.isFinite)
+    const newest = dates.length ? beijingDay(Math.max(...dates)) : null
+    const base = { id: 'financeNews.latest', group: '市场观察', label: '财经热点 · 最新一条发布日期', file }
+    return [item(base, judgeDate({ observed: newest, ...THRESHOLDS.financeNews, now, expected: beijingDay(now) }))]
+  })
+}
+
 /**
  * 美股数据中心的静态文件：
  * - 美股新闻（us-market-news.json）：最新一条新闻的发布日期，工作流每天跑约 4 次，2 个自然日没有新新闻即过期；
@@ -825,6 +837,7 @@ export async function runDataChecks(root, now) {
     ...checkCnLabPages(root, now),
     ...checkUsDataCenter(root, now),
     ...checkUsFeeds(root, now),
+    ...checkFinanceNews(root, now),
     ...checkUsScans(root, now),
     ...checkFinra(root, now),
     ...checkTabOutputs(root, now),

@@ -191,3 +191,11 @@ test('shared market-data function routes cron-dispatch (unauthenticated request 
     else process.env.CRON_SECRET = saved
   }
 })
+
+test('finance news registers both daily slots and a six-hour dispatch deduplication window', () => {
+  const { crons } = JSON.parse(readFileSync(new URL('../../vercel.json', import.meta.url), 'utf8'))
+  const schedules = crons.filter(cron => new URL(cron.path, 'https://x').searchParams.get('workflow') === 'finance-news.yml')
+    .map(cron => cron.schedule)
+  assert.deepEqual(schedules, ['30 11 * * *', '30 23 * * *'])
+  assert.deepEqual(WORKFLOWS['finance-news.yml'], { skipIfSucceededWithinMinutes: 360, ignoreScheduledRuns: true })
+})
