@@ -26,8 +26,8 @@ function Dividend({ data, day }: { data: NonNullable<CnContext['dividend']>; day
     {ref && <>
       <svg viewBox="0 0 320 115" role="img" aria-label="沪深300股息差，前60个月末及最近同日观测">
         <line x1="4" x2="316" y1={y(0)} y2={y(0)} stroke="currentColor" opacity=".2" />
-        <line x1="4" x2="316" y1={y(ref.q30)} y2={y(ref.q30)} stroke="#bc7024" strokeDasharray="4 3" />
-        <line x1="4" x2="316" y1={y(ref.ma12)} y2={y(ref.ma12)} stroke="#5180bb" strokeDasharray="4 3" />
+        <line x1="4" x2="316" y1={y(ref.q30)} y2={y(ref.q30)} stroke="var(--cn-q30)" strokeDasharray="4 3" />
+        <line x1="4" x2="316" y1={y(ref.ma12)} y2={y(ref.ma12)} stroke="var(--cn-mean)" strokeDasharray="4 3" />
         <polyline fill="none" stroke="var(--accent-ink)" strokeWidth="2" points={series.map((p,i) => `${4 + i*5.2},${y(p.spread)}`).join(' ')} />
         {series.map((p,i) => <circle key={p.date} cx={4+i*5.2} cy={y(p.spread)} r={i===60?4:2} fill="var(--accent-ink)"><title>{p.date} · {signed(p.spread)} 个百分点</title></circle>)}
         <text x="4" y="111">{history[0].date.slice(0,7)}</text><text x="316" y="111" textAnchor="end">{now.date}</text>
@@ -61,7 +61,7 @@ function Quadrant({ points, day }: { points: CnContext['quadrant']; day: string 
       {[0,50,100].map(n => <g key={n}><text x={38+n*2.62} y="133" textAnchor="middle">{n}%</text><text x="33" y={123-n*1.1} textAnchor="end">{n}%</text></g>)}
       <text x="44" y="21">成交额 ↑</text><text x="295" y="113" textAnchor="end">市盈率 →</text>
       {points.map(([x,y,d],i) => <circle key={d} cx={38+x*2.62} cy={119-y*1.1} r="1.65" fill="var(--accent)" opacity=".32" onClick={()=>select(i)}><title>{d} · {x}% × {y}%</title></circle>)}
-      <circle cx={38+pe*2.62} cy={119-amt*1.1} r="5" stroke="var(--bg-card)" strokeWidth="1.6" fill="#c85324" />
+      <circle cx={38+pe*2.62} cy={119-amt*1.1} r="5" stroke="var(--bg-card)" strokeWidth="1.6" fill="var(--cn-selected)" />
     </svg>
     <div className="cn-slider">
       <input aria-label="回看深证成指历史位置" aria-valuetext={date} type="range" min={0} max={points.length-1} value={index} onChange={e=>select(Number(e.target.value))}/>
