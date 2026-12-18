@@ -1,25 +1,33 @@
 {
-  "auditDate": "2026-12-03",
-  "normalizedAt": "2026-12-03T22:30:21.783669+00:00",
+  "auditDate": "2026-12-18",
+  "normalizedAt": "2026-12-18T22:30:59.595938+00:00",
   "mcpInfoSuccess": 0,
   "mcpInfoErrors": 0,
-  "quoteSymbols": 1876,
-  "companyRecordsCovered": 1553,
-  "companyRecordsRequested": 1553,
+  "quoteSymbols": 1897,
+  "companyRecordsCovered": 1577,
+  "companyRecordsRequested": 1577,
   "macroUpdatedFields": {
     "us": [
-      "curve",
+      "hy",
+      "vix",
+      "dd",
+      "putCall",
+      "dxy",
       "gold",
       "silver",
       "wti"
     ],
     "cn": [],
-    "hk": []
+    "hk": [
+      "hsiDd",
+      "hsi12m",
+      "south"
+    ]
   },
-  "futureUpdated": 626,
+  "futureUpdated": 625,
   "solidListingsUpdated": 68,
   "solidReviewFinancialAbstractsUpdated": 0,
-  "lynchPeUpdated": 1553,
+  "lynchPeUpdated": 1551,
   "unresolvedMcpSymbols": [],
   "rejected": [
     {
@@ -29,6 +37,10 @@
     {
       "symbol": "835185.BJ",
       "reason": "Obsolete BSE ticker; use the verified 920 code, not the same-day 09:00 stub"
+    },
+    {
+      "symbol": "ZF",
+      "reason": "Quote older than live research quote"
     }
   ],
   "researchBoundary": "仅行情和实际返回摘要字段更新；原模型、原件精度、研究日期保留；空表/限流不能算财报更新"
