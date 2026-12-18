@@ -364,6 +364,21 @@ SHADOW_DIR="$work" PATCH_SHADOW_ASOF="$day" node scripts/research/etf-strategy-o
 curl -s -H "Authorization: Bearer $CRON_SECRET" "https://business-web-black.vercel.app/api/market-data/candidate-alerts-digest?timing=1&dryRun=1"
 ```
 
+## 策略失效预警邮件
+
+Vercel 每天 UTC 00 点时段（北京时间 08:00–08:59）调用 `/api/market-data/candidate-alerts-digest?strategy=1`。浏览器关闭时照常运行。仅发给站长配置的邮箱，静态镜像不重复调度。只读已发布的策略账本，不读取候选池、私人持仓、本机已读标记或页面自选基准。
+
+- 构建时，`vite-plugins/strategyHealth.mjs` 从同一批数据生成仪表盘摘要和 `/data/strategy-health-alerts.json`。后者保留全部有效事件。快照达到 24 小时、来自未来、结构异常或全部来源待核时停止投递，先检查数据更新和 Vercel 发布。单项过期只暂停该项，缺数据不推断解除。
+- 一次检查合并为一封邮件。未通知的当前预警按策略、原因和触发日去重。已通知的预警在账本明确追平或收复前高后才报解除，最多回看 14 个自然日。两次检查间已经自行解除、从未通知的事件仅留在站内复盘。再次触发独立计数。正式“前推不成立”按策略和研究分项独立提醒一次。无变化时静默。
+- 复用候选池提醒的 `CRON_SECRET`、`SUPABASE_URL`、`SUPABASE_SECRET_KEY`、`GMAIL_USER`、`GMAIL_APP_PASSWORD` 和 `ALERT_EMAIL_TO`。去重表为 `businessweb_candidate_alert_log`，使用 `strategy|` 前缀和 `digest` 类型，无需新增表。去重失败时停发。邮件明确失败后释放本次认领，下次检查重试。若进程中断、投递结果不确定或释放失败，先核对 Gmail 已发送和对应记录，避免重复投递。
+- 单独停用时设置 `STRATEGY_ALERTS_DISABLED=1` 并重新部署。若还需要 Telegram，设置 `STRATEGY_ALERTS_TELEGRAM=1`、`TELEGRAM_BOT_TOKEN`、`TELEGRAM_CHAT_ID` 并重新部署。只在邮件成功后附送，长消息截断，失败只记警告。所有变量仅放在服务端。
+
+部署后用以下命令预览。鉴权和去重查询照常执行，预览不写库、不发送。无新事件时不会返回邮件正文。不要同时传入其他邮件模式。
+
+```sh
+curl -fsS -H "Authorization: Bearer $CRON_SECRET" "https://business-web-black.vercel.app/api/market-data/candidate-alerts-digest?strategy=1&dryRun=1"
+```
+
 ## 财报前瞻 earnings-calendar.json（2026-11-14 新增）
 
 **做什么**：`/earnings` 页（`src/pages/Earnings.tsx`）、公司页「下次财报」徽章、候选池「财报临近」（未来 14 天）和每周摘要「下周财报」共用的数据。收**公司库内**的公司，外加公司库外、Yahoo 财报日历里市值 ≥ 500 亿美元的美股（2026-12-03 起，当天先用 100 亿、同日按用户要求提到 500 亿以免小公司刷屏；5 字母以 F / Y 结尾的场外外国股代码不收，如 XIACY 与港股小米重复；条目带 `inLibrary: false`，名称为 Yahoo 英文名，没有站内研究，页面标「库外」并可用「只看公司库」筛掉；按市值最多 120 家做逐只采集，其余只有日历行的 EPS 预期 / 实际。起因：12-02 的 SNOW 不在任何指数里，被过滤掉）。Yahoo 财报日历常在公布当天漏掉刚公布的公司（12-03 TD、CM 盘前公布后从日历消失）：上一份文件里有、这次日历里没有的美股条目，若逐只数据（历史记录或 calendarEvents）的财报日在 ±3 天内就保留原日期，否则丢弃（视为改期）。美股没有交易所发布的官方财报日历（日期由公司自行公告；SEC 8-K Item 2.02 只在公布后出现），所以美股日期仍以 Yahoo 为准。窗口为**今天 −14 天到 +42 天**；只整理事实（日期、时段、是否确认、一致预期、历史超预期、已公布结果）与站内研究摘要，不做预测。

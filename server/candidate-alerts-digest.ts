@@ -11,6 +11,7 @@
 // ?dryRun=1：照常鉴权与判断，返回邮件 JSON，不发信、不写去重表。
 // ?weekly=1：每周变化摘要（server/weekly-digest.ts），同一鉴权、Gmail 与去重表；可与 ?dryRun=1 同用。
 // ?timing=1：ETF 择时每日观察（server/timing-digest.ts），同一鉴权、Gmail 与去重表；可与 ?dryRun=1 同用。
+// ?strategy=1：每日核对策略预警和解除。只读公开快照，独立去重。
 import { requireCron, type CronLog } from './functions/cron-auth.js'
 import { itemAlerts, type CandidateAlert } from '../src/features/candidates/alertRules.js'
 import { codeKey, MARKET_LABEL, venueOf } from '../src/features/candidates/markets.js'
@@ -21,6 +22,7 @@ import { parseCandidatesPayload } from '../src/features/candidates/migrate.js'
 import { autoDcfKey, parseAutoSummary, type AutoDcf } from '../src/features/dcf/autoDcfSummary.js'
 import { createWeeklyDigest } from './weekly-digest.js'
 import { createTimingDigest } from './timing-digest.js'
+import { createStrategyDigest } from './strategy-digest.js'
 import { sendTelegram } from './telegram.js'
 
 type Env = Record<string, string | undefined>
@@ -165,6 +167,8 @@ export function createRepository(db: Db, fetchImpl: FetchLike) {
     let r
     try { r = await call(path, init) } catch { throw new LogUnavailable('request') }
     if (!r.ok) throw new LogUnavailable(missingTable(r.status, r.body) ? 'missing' : `HTTP ${r.status}`)
+    // 读取和认领均要求返回行。代理错误页或损坏的 JSON 不能当成空记录。
+    if (init.method !== 'DELETE' && !Array.isArray(r.body)) throw new LogUnavailable('invalid response')
     return r.body
   }
   return {
@@ -265,9 +269,32 @@ export function createCandidateAlertsDigest({ fetchImpl = globalThis.fetch as un
     },
   })
 
+  const strategy = createStrategyDigest({
+    env, now, log, site: SITE,
+    fetchJson: url => fetchJson(fetchImpl, url),
+    repository: () => { const db = supabaseConfig(env); return db ? createRepository(db, fetchImpl) : null },
+    send: async message => {
+      await sendGmail(env, createTransport, '策略失效监测', message)
+      if (env.STRATEGY_ALERTS_TELEGRAM === '1') {
+        try {
+          const delivered = await sendTelegram(env, message.subject + '\n' + SITE + '/invest/strategy-health\n\n' + message.text, fetchImpl)
+          if (!delivered) log.warn('[strategy-digest] Telegram 未配置')
+        } catch { log.warn('[strategy-digest] Telegram 投递失败，邮件已发送') }
+      }
+    },
+  })
+
   return async function candidateAlertsDigest(req: Request, res: Response): Promise<unknown> {
     if (!requireCron(req, res, { env, log, tag: 'candidate-alerts' })) return
     const dryRun = ['1', 'true'].includes(String(req.query?.dryRun ?? ''))
+    if (req.query?.strategy !== undefined) {
+      const enabled = (v: unknown) => v === '1' || v === 'true'
+      const q = req.query
+      if (!enabled(q.strategy) || (q.dryRun !== undefined && !enabled(q.dryRun)) ||
+          q.testEmail !== undefined || q.weekly !== undefined || q.timing !== undefined)
+        return res.status(400).json({ ok: false, error: '策略推送参数无效或冲突' })
+      return strategy(res, dryRun)
+    }
     // ?testEmail=1：只验证 Gmail 发信链路，发一封固定内容的测试邮件；不读候选池、不写去重表
     if (['1', 'true'].includes(String(req.query?.testEmail ?? ''))) {
       const missing = ['GMAIL_USER', 'GMAIL_APP_PASSWORD', 'ALERT_EMAIL_TO'].filter(k => !env[k])

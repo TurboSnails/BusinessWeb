@@ -1,7 +1,8 @@
 // @vitest-environment node
 import { readFile } from 'node:fs/promises'
 import { it, expect } from 'vitest'
-import { generateHealthSummary } from './strategyHealth.mjs'
+import { generateHealthAssets } from './strategyHealth.mjs'
+import { parseStrategyFeed } from '../server/strategy-digest'
 import { etfArchive } from './forwardEtfs.mjs'
 import * as builder from '../src/features/strategy-health/deskBuild'
 import { parseSnapshot } from '../src/features/strategy-health/deskSnapshot'
@@ -10,7 +11,9 @@ import { MONITOR_RECORDS, SOURCES } from '../src/features/strategy-lab/monitor/r
 
 it('发布的轻量摘要与监测页逐项核对，包含压力信号 V3',async()=>{
   const now=new Date()
-  const json=await generateHealthSummary(builder,now)
+  const assets=await generateHealthAssets(builder,now)
+  const json=assets['data/strategy-health-summary.json']
+  const feed=parseStrategyFeed(JSON.parse(assets['data/strategy-health-alerts.json']),now)
   const snapshot=parseSnapshot(JSON.parse(json),now.getTime())
   expect(snapshot).toBeTruthy()
   expect(Buffer.byteLength(json)).toBeLessThan(4096)
@@ -23,6 +26,10 @@ it('发布的轻量摘要与监测页逐项核对，包含压力信号 V3',async
   }))
   const rows=buildHealth({...Object.fromEntries(entries),stress:JSON.parse(await read('data/stress-signal.json')),etfArchive:JSON.parse(etfArchive())},now)
   const current=rows.filter(r=>r.metrics && !r.path?.reference && !r.problem)
+  expect(feed.total).toBe(rows.length)
+  expect(feed.unavailable).toBe(rows.filter(r=>r.problem).length)
+  expect(feed.events.filter(e=>e.kind!=='failed' && !e.ended).map(e=>[e.id,e.kind,e.triggered]))
+    .toEqual(current.flatMap(r=>r.warnings.map(e=>[r.record.id,e.kind,e.triggered])))
   expect(snapshot.total).toBe(MONITOR_RECORDS.length+1)
   expect(snapshot.fresh).toBe(current.length)
   expect(snapshot.alerts).toBe(current.length?current.filter(r=>r.history.some(e=>!e.ended)).length:null)
@@ -40,7 +47,8 @@ it('发布的轻量摘要与监测页逐项核对，包含压力信号 V3',async
 })
 
 it('来源读取失败只标数据待核',async()=>{
-  const s=await builder.buildDeskHealth(async()=>{throw Error('offline')},null,new Date())
+  const {summary:s,alerts}=await builder.buildHealthAssets(async()=>{throw Error('offline')},null,new Date())
+  expect(alerts.events).toEqual([])
   expect(s.counts.data).toBeGreaterThan(0)
   expect(s.counts.recovery).toBeNull()
   expect(s.failed).toBe(0)

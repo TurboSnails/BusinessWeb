@@ -5,11 +5,13 @@ import { loadTsModule } from './loadTsModule.mjs'
 
 const entry='/src/features/strategy-health/deskBuild.ts'
 const fileName='data/strategy-health-summary.json'
+const alertsName='data/strategy-health-alerts.json'
 const root=new URL('../public/',import.meta.url)
 
-export async function generateHealthSummary(mod, now=new Date()) {
+export async function generateHealthAssets(mod, now=new Date()) {
   const read=path=>readFile(new URL(path, root),'utf8')
-  return JSON.stringify(await mod.buildDeskHealth(read,JSON.parse(etfArchive()),now))
+  const {summary,alerts}=await mod.buildHealthAssets(read,JSON.parse(etfArchive()),now)
+  return {[fileName]:JSON.stringify(summary),[alertsName]:JSON.stringify(alerts)}
 }
 
 export function strategyHealthPlugin() {
@@ -18,18 +20,19 @@ export function strategyHealthPlugin() {
     configureServer(server) {
       server.middlewares.use(async (req,res,next)=>{
         const path=(req.url??'').split('?')[0].replace(/^\/(?:BusinessWeb\/)?/,'')
-        if (path!==fileName) return next()
+        if (path!==fileName && path!==alertsName) return next()
         try {
-          const data=await generateHealthSummary(await server.ssrLoadModule(entry))
+          const data=await generateHealthAssets(await server.ssrLoadModule(entry))
           res.setHeader('Content-Type','application/json; charset=utf-8')
           res.setHeader('Cache-Control','no-store')
-          res.end(data)
+          res.end(data[path])
         } catch (err) { next(err) }
       })
     },
     async generateBundle() {
       const mod=await loadTsModule(fileURLToPath(new URL('..'+entry,import.meta.url)), 'strategy-health-')
-      this.emitFile({type:'asset',fileName,source:await generateHealthSummary(mod)})
+      for (const [name,source] of Object.entries(await generateHealthAssets(mod)))
+        this.emitFile({type:'asset',fileName:name,source})
     },
   }
 }
