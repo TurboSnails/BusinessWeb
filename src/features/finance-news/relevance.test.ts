@@ -42,6 +42,21 @@ describe('题材与作者组合匹配', () => {
     expect(matchThemes(item('诺和诺德新一代减肥针获美批准', [], '该药已获美国FDA批准'))).not.toContain('biotech-global')
   })
 
+  it('创新药出海：授权交易、政策节点和大药企收购命中，大药企自家新药获批和财报不算', () => {
+    expect(matchThemes(item('中国小核酸，全球BD之王'))).toContain('biotech-global')
+    expect(matchThemes(item('布局罕见肥胖症，阿斯利康签署最终协议，拟以最高112亿美元收购Rhythm'))).toContain('biotech-global')
+    expect(matchThemes(item('美国公布首批生物安全法关注企业名单'))).toContain('biotech-global')
+    expect(matchThemes(item('药明生物股价大跌'))).toContain('biotech-global')
+    expect(matchThemes(item('辉瑞重申2026财年指引，并提供2027财年指引'))).not.toContain('biotech-global')
+    expect(matchThemes(item('新一代“减肥神药”获批！诺和诺德要与礼来再争一次'))).not.toContain('biotech-global')
+    expect(matchThemes(item('礼来与英伟达合作建设AI超算'))).not.toContain('biotech-global')
+  })
+
+  it('括号里是业务名的公司不拆成母公司名，避免「百度」把所有百度新闻挂到智能驾驶', () => {
+    expect(THEME_TERMS.adas).not.toContain('百度')
+    expect(matchThemes(item('百度发布文心大模型新版本'))).not.toContain('adas')
+  })
+
   it('题材公司名只在标题里才算命中，摘录里顺带提到不算', () => {
     expect(MID_TERM_THEMES.find(theme => theme.id === 'robotics')!.companies.some(c => c.name === 'Symbotic')).toBe(true)
     expect(THEME_TERMS.robotics).toContain('Symbotic')

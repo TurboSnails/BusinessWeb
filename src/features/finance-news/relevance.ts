@@ -8,7 +8,13 @@ const BASE_THEME_TERMS: Record<ThemeId, string[]> = {
   adas: ['智驾', '智能驾驶', 'Robotaxi', 'NOA', '激光雷达', '自动驾驶', '无人驾驶', '萝卜快跑', 'Waymo'],
   robotics: ['人形机器人', '机器人', '灵巧手', '减速器', 'Optimus', '具身智能', '工业机器人', '执行器'],
   'cn-semis': ['中芯', '长江存储', '长鑫', '国产芯片', '光刻', '出口管制', '华为昇腾', '存储芯片', '晶圆代工'],
-  'biotech-global': ['创新药', '对外授权', 'License-out', 'BIOSECURE', 'III期', '国产药获FDA批准', '中国药企', '首付款', '全球临床'],
+  // 只放中国药企出海语境里才出现的词。「FDA批准」「减肥药」这类海外药企新闻也常用的词不放，免得把诺和诺德、礼来的消息挂进来。
+  'biotech-global': [
+    '创新药', '对外授权', 'License-out', '授权交易', '海外授权', '授权引进', '全球BD', 'BD交易', 'BD之王', 'NewCo', '首付款', '里程碑付款',
+    'III期', '全球临床', '国产药获FDA批准', '中国药企', '中国生物科技', '中国医药', '港股医药', '医药股', 'CXO', 'CDMO',
+    'BIOSECURE', '生物安全法', 'COINS', 'BINSA', 'PDUFA', 'JPM医疗大会', '医保目录', '医保谈判',
+    '小核酸', '双抗', 'ADC药物', '依沃西', 'HARMONi', '泽布替尼', 'Carvykti', 'sac-TMT', '药明康德', '药明合联',
+  ],
 }
 
 const companyThemes = new Map<string, Set<ThemeId>>()
@@ -28,7 +34,11 @@ function eligibleCompany(themeId: ThemeId, company: { name: string; rating: stri
 export const THEME_TERMS: Record<ThemeId, string[]> = Object.fromEntries(
   MID_TERM_THEMES.map(theme => [theme.id, [...new Set([
     ...BASE_THEME_TERMS[theme.id],
-    ...theme.companies.filter(company => eligibleCompany(theme.id, company) && company.name.length >= 2).map(company => company.name),
+    // 「药明生物（CXO 参考）」这类带「参考」括注的名字，新闻里只会写括号前的部分。
+    // 「百度（萝卜快跑）」这类括号里是业务名的不拆：单写「百度」太宽，业务名已在上面的关键词里。
+    ...theme.companies.filter(company => eligibleCompany(theme.id, company))
+      .map(company => company.name.replace(/[（(][^）)]*参考[）)]$/, '').trim())
+      .filter(name => name.length >= 2),
   ])]]),
 ) as Record<ThemeId, string[]>
 
@@ -92,11 +102,21 @@ const THEME_COMPANY_TERMS: Record<ThemeId, string[]> = Object.fromEntries(
   MID_TERM_THEMES.map(theme => [theme.id, THEME_TERMS[theme.id].filter(term => !BASE_THEME_TERMS[theme.id].includes(term))]),
 ) as Record<ThemeId, string[]>
 
+// 海外大药企是中国授权交易的买家：标题同时出现大药企和收购/授权类动作，才算创新药出海相关。
+// 单出现大药企（新药获批、财报指引）不算，那是它们自己的生意。
+const BIG_PHARMA = ['辉瑞', '默沙东', '阿斯利康', '诺华', '罗氏', '赛诺菲', '葛兰素', 'GSK', '百时美施贵宝', 'BMS', '强生', '艾伯维', '礼来', '诺和诺德', '拜耳', '武田', '吉利德', '安进', '再生元', '渤健']
+const PHARMA_DEAL = ['收购', '并购', '授权', '许可', '引进', 'BD']
+
+function bigPharmaDeal(title: string): boolean {
+  return BIG_PHARMA.some(term => containsTerm(title, term)) && PHARMA_DEAL.some(term => containsTerm(title, term))
+}
+
 export function matchThemes(item: NewsItem): ThemeId[] {
   const text = itemText(item)
   const symbols = new Set(item.symbols.map(symbol => symbol.toUpperCase()))
   return MID_TERM_THEMES.filter(theme =>
     BASE_THEME_TERMS[theme.id].some(term => containsTerm(text, term))
+    || (theme.id === 'biotech-global' && bigPharmaDeal(item.title))
     || THEME_COMPANY_TERMS[theme.id].some(term => containsTerm(item.title, term))
     || [...symbols].some(symbol => THEME_SYMBOLS.get(symbol)?.includes(theme.id)),
   ).map(theme => theme.id)
