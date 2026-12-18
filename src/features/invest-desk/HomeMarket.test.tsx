@@ -39,7 +39,7 @@ describe('HomeMarket', () => {
     fireEvent.click(screen.getByRole('button', { name: 'SPY' }))
     expect(screen.getByRole('link', { name: /全球对照/ }).getAttribute('href')).toBe('/invest/dashboard?market=global')
     expect(screen.getByRole('link', { name: /综合策略/ }).getAttribute('href')).toBe('/invest/strategy')
-    expect(screen.getByRole('link', { name: /策略监测/ }).getAttribute('href')).toBe('/invest/strategy-health')
+    expect(screen.getByRole('link', { name: /策略失效监测/ }).getAttribute('href')).toBe('/invest/strategy-health')
     expect(screen.getByRole('link', { name: /宏观攻守 · 美国/ }).getAttribute('href')).toBe('/invest/macro-posture?market=us')
     expect(screen.getByRole('link', { name: /美银临界压力信号（复刻）/ }).getAttribute('href')).toContain('view=stress')
     await waitFor(() => expect(screen.getAllByRole('listitem')).toHaveLength(6))
@@ -129,5 +129,53 @@ describe('HomeMarket', () => {
     mount()
     await waitFor(() => expect(screen.getAllByRole('listitem')).toHaveLength(6))
     expect(document.body.textContent).not.toMatch(/账户|示例|复盘历史|历史快照|¥/)
+  })
+
+  it('优先展示预警，按状态筛选后可以原地核对依据，换市场恢复全量', async () => {
+    const data = board('us', '测试估值')
+    data.readings[0].state = '估值偏高'
+    data.readings[3].state = '盈利下行'
+    data.readings[4].state = '宽度过半'
+    load.mockResolvedValueOnce([data])
+    const { container } = mount()
+    const alert = await screen.findByRole('button', { name: '风险预警 1' })
+    expect(container.querySelector('.hm-focus')?.getAttribute('data-tone')).toBe('risk')
+    fireEvent.click(alert)
+    expect(screen.getAllByRole('listitem')).toHaveLength(1)
+    fireEvent.click(screen.getByRole('button', { name: '查看盈利景气详情' }))
+    expect(screen.getByRole('dialog').textContent).toContain('盈利下行')
+    fireEvent.click(screen.getByRole('button', { name: '关闭' }))
+    fireEvent.click(screen.getByRole('button', { name: '需关注 1' }))
+    expect(screen.getByText('估值偏高')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'A股' }))
+    await waitFor(() => expect(screen.getAllByRole('listitem')).toHaveLength(6))
+    expect(screen.getByRole('button', { name: '全部 6' }).getAttribute('aria-pressed')).toBe('true')
+  })
+
+  it('纳指估值按远期 PE 判断，首页和打开的详情都指向同一指标', async () => {
+    const data = board('qqq','滚动估值')
+    const valuation = data.readings[0]
+    valuation.state = '估值偏高'
+    valuation.metrics.push({ ...valuation.metrics[0], label: '纳指100远期PE', points: [['2026-12-16', 21.4]] })
+    load.mockResolvedValueOnce([data])
+    render(<MemoryRouter initialEntries={['/invest?market=qqq']}><HomeMarket /></MemoryRouter>)
+    const entry = await screen.findByRole('button', { name: '查看估值水平详情' })
+    expect(entry.textContent).toContain('21.4')
+    expect(entry.textContent).not.toContain('滚动估值')
+    fireEvent.click(entry)
+    expect((screen.getByRole('dialog').querySelector('select') as HTMLSelectElement).selectedOptions[0].textContent).toContain('纳指100远期PE')
+  })
+
+  it('走势只用最近 30 个观测值，样本不足时不画线', async () => {
+    const data = board('us', '测试估值')
+    data.readings[0].metrics[0].points = Array.from({length: 31}, (_, i) =>
+      [new Date(Date.UTC(2026, 11, 18-i)).toISOString().slice(0,10), 100-i] as [string, number]).reverse()
+    load.mockResolvedValueOnce([data])
+    const { container } = mount()
+    await screen.findByRole('button', { name: '查看估值水平详情' })
+    const lines = container.querySelectorAll('.hm-trend polyline')
+    expect(lines).toHaveLength(1)
+    expect(lines[0].getAttribute('points')?.split(' ')).toHaveLength(30)
+    expect(container.querySelector('.hm-trend svg title')?.textContent).toContain('2026-11-19 至 2026-12-18')
   })
 })

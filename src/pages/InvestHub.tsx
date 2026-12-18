@@ -23,6 +23,10 @@ import '../styles/invest-hub.css'
 
 const TopicDesk = React.lazy(() => import('../features/mid-term/TopicDesk'))
 
+const planSections = [
+  ['mandate', '市场信号'], ['position-rules', '仓位规则'], ['personal', '我的投资'], ['portfolio', '作者示例'],
+] as const
+
 const icons: Record<string, LucideIcon> = {
   plan: PieChart, company: Building2, industry: Network, midterm: Flame, market: ChartLine, funds: Layers, lab: FlaskConical, library: BookOpen,
 }
@@ -157,7 +161,8 @@ export default function InvestHub(): JSX.Element {
     }
   }, [])
   const anchor = hash === '#invest-annex-title' ? 'verify' : hash.replace(/^#invest-/, '')
-  const { desk, groupId } = resolveInvestTarget(params.get('section'), anchor)
+  const { desk, groupId: resolvedGroup } = resolveInvestTarget(params.get('section'), anchor)
+  const groupId = desk.id === 'plan' && anchor === 'position-rules' ? anchor : resolvedGroup
   const results = useMemo(() => query.trim() ? searchPages(query, searchable) as HubItem[] : null, [query])
   const { state: deepIndex, retry } = useDeepIndex(query.trim())
   const company = useCompanyCodes(query.trim())
@@ -193,6 +198,8 @@ export default function InvestHub(): JSX.Element {
   // 旧的 ?section=tools / follow、步骤跳转和 #invest-<组> 锚点：滚到对应的组
   useEffect(() => {
     if (results || (desk.id === 'midterm' && navType === 'REPLACE')) return
+    // 在原位置切换市场，不把已滚动的页面拉回顶部。
+    if (desk.id === 'plan' && navType === 'REPLACE' && !groupId) return
     if (groupId) {
       document.getElementById('invest-' + groupId)?.scrollIntoView?.({ block: 'start' })
     } else if (navType !== 'POP' && !hash) {
@@ -276,10 +283,13 @@ export default function InvestHub(): JSX.Element {
             })}
           </nav>
           {!results && desk.groups.length > 1 && (
-            <nav className="inv-index" aria-label={desk.title + '分组导航'}>
+            <nav className="inv-index" data-desk={desk.id} aria-label={desk.title + '分组导航'}>
               <strong>本页目录</strong>
-              {desk.groups.map(group => (
-                <Link key={group.id} to={{ search: desk.id === 'plan' ? search : '?section=' + desk.id, hash: '#invest-' + group.id }}
+              {desk.id === 'plan' ? planSections.map(([id, title]) => (
+                <Link key={id} to={{ search, hash: '#invest-' + id }} preventScrollReset
+                  aria-current={groupId === id ? 'location' : undefined}>{title}</Link>
+              )) : desk.groups.map(group => (
+                <Link key={group.id} to={{ search: '?section=' + desk.id, hash: '#invest-' + group.id }}
                   preventScrollReset aria-current={groupId === group.id ? 'location' : undefined}>
                   <span>{group.title}</span>
                   <span aria-hidden="true">{group.links.length}</span>
@@ -291,6 +301,10 @@ export default function InvestHub(): JSX.Element {
         <div className="inv-body" ref={list.root} onClickCapture={e => (results || desk.id === 'midterm') && list.remember(e, { expanded })}>
           <div className="inv-head">
             <h2>{results ? '搜索结果' : desk.title}</h2>
+            {!results && desk.id === 'plan' && <nav className="inv-account" aria-label="持仓快捷入口">
+              <Link to="/invest/returns"><Wallet size={16} aria-hidden="true" />持仓账本</Link>
+              <Link to="/invest/portfolio-risk"><ShieldCheck size={16} aria-hidden="true" />组合风险</Link>
+            </nav>}
             {!results && steps.length > 1 && <nav className="inv-jump" aria-label={desk.title + '的研究步骤'}>
               {steps.map((step, i) => <Link key={step.name} to={{ search: '?section=' + desk.id, hash: '#invest-' + step.first }} preventScrollReset><b>{i + 1}</b>{step.name}</Link>)}
             </nav>}
@@ -326,10 +340,6 @@ export default function InvestHub(): JSX.Element {
             {desk.id === 'plan' ? <PersonalOverview candidates={candidates}>
               <div id="invest-mandate">
                 <HomeMarket />
-                <nav className="inv-guides" aria-label="策略依据">
-                  {desk.groups.find(g=>g.id==='mandate')?.links.filter(l=>l.tabOf && l.path!=='/invest/macro-posture').map(l=>
-                    <Link to={l.path} key={l.path}>{l.label}</Link>)}
-                </nav>
               </div>
             </PersonalOverview> : <p className="inv-question">{desk.question}</p>}
             {desk.groups.map((group, index) => {

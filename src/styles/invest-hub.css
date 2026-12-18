@@ -288,6 +288,22 @@
   .inv-quick a { font-size: .75rem; }
 }
 #invest-mandate { margin-top: 14px; scroll-margin-top: 80px; }
-.inv-guides, .iph-personal footer { display: flex; gap: 18px; flex-wrap: wrap; font-size: .85rem; }
-.inv-guides a, .iph-personal footer a { color: var(--accent-ink); padding: 9px 0; text-decoration: none; }
-.inv-guides a:hover, .iph-personal footer a:hover { text-decoration: underline; }
+.inv-account { display:flex; gap:8px; flex-wrap:wrap; }
+.inv-account a {
+  display:inline-flex; gap:6px; align-items:center; padding:0 12px; min-height:38px;
+  background:var(--accent-soft); color:var(--accent-ink); border-radius:9px;
+  font-size:.89rem; font-weight:650; text-decoration:none;
+}
+.inv-account a:last-child { background:var(--bg-card); box-shadow:inset 0 0 0 1px var(--border-subtle); color:var(--accent-ink); }
+.inv-account a:hover { box-shadow:inset 0 0 0 1px; }
+@media (max-width:480px) {
+  .inv-account a { font-size:.8rem; padding:0 8px; gap:4px; }
+}
+#invest-position-rules, #invest-personal { scroll-margin-top:calc(var(--header-height) + 16px); }
+#invest-portfolio { --ink:#6b518d; }
+#invest-portfolio .inv-holdings strong { color:var(--ink); }
+@media (max-width:899px) {
+  .inv-index[data-desk="plan"] { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .inv-index[data-desk="plan"] strong { display:none; }
+  .inv-index[data-desk="plan"] a { justify-content:center; padding:4px; font-size:.85rem; }
+}

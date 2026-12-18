@@ -1,12 +1,4 @@
-.hm-help { margin: 0 0 7px; color: var(--text-secondary); font-size: .8rem; }
-.hm-grid li { position: relative; }
-.hm-grid .hm-topic {
-  position: absolute; right: 0; top: 0; display: grid; place-items: center;
-  width: 32px; height: 34px; font-size: 16px; text-decoration: none; border-radius: 8px;
-}
-.hm-grid .hm-topic:hover { background: var(--accent-soft); }
 .dx-pulse { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
-.hm .dx-pulse { margin-top: 10px; }
 .dx-pulse > button, .idk .dx-pulse > button {
   display: grid; align-content: start; gap: 3px; min-width: 0; padding: 10px 12px;
   border-radius: 10px; border: 1px solid transparent; font-size: 14px;

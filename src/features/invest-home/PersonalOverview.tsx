@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, CalendarDays, ChartNoAxesCombined, ClipboardCheck, FileCheck2, Wallet, type LucideIcon } from 'lucide-react'
+import { ArrowUpRight, Calculator, CalendarDays, ChartNoAxesCombined, ClipboardCheck, FileCheck2, ListChecks, ShieldCheck, Wallet, type LucideIcon } from 'lucide-react'
 import { localDay } from '../../utils/date'
 import { rowsOf, summarize } from '../decision-quality/model'
 import { loadBook } from '../decision-quality/storage'
@@ -40,15 +40,14 @@ function Heading({to,icon:Icon,children}:{to:string;icon:LucideIcon;children:Rea
 function Portfolio({risk}:{risk:RiskView}) {
   const ok = risk.status==='ok'
   return <>
-    <article>
+    <article data-kind="holdings">
       <Heading icon={Wallet} to={ok?returns+'#positions':returns}>我的持仓</Heading>
       {ok ? <>
         <p>前三大占比 <b>{share(risk.topShare)}</b>　现金 <b>{share(risk.cashShare)}</b></p>
         <small>估值日 {risk.asOf}{risk.stale && ' · 待更新'}</small>
       </> : <p>{risk.status==='empty'?'还没有本机账本。':risk.reason} <Link to={returns}>{risk.status==='empty'?'录入期初持仓':'查看账本'}</Link></p>}
-      <p><Link to="/invest/portfolio-risk">组合底层风险 ↗</Link> <small>公司重合与行业集中</small></p>
     </article>
-    <article>
+    <article data-kind="performance">
       <Heading icon={ChartNoAxesCombined} to={ok?returns+'#performance':returns}>收益归因</Heading>
       {ok ? <>
         <p>累计 TWR <b>{percent(risk.twr)}</b>　年化 XIRR <b>{percent(risk.xirr)}</b></p>
@@ -81,35 +80,39 @@ export function PersonalOverview({candidates,children}:{candidates:ReadResult; c
   return <>
     {showTasks && <nav aria-label="今日关注" className="iph-tasks">
       <strong><CalendarDays size={16} aria-hidden="true"/>今日关注</strong>
-      {broken ? <Link to={quality}>本机记录待检查</Link> : <>
-        {!!rows.length && <Link to={quality+'?filter=due'}>到期复查 <b>{stats?.due}</b> 条</Link>}
-        {!!targets.length && !loading && !problem && <Link to={quality+'?check=miss'}>未达目标 <b>{count('miss')}</b> 项</Link>}
+      {broken ? <Link data-flag="risk" to={quality}>本机记录待检查</Link> : <>
+        {!!rows.length && <Link data-flag={stats?.due ? 'watch' : undefined} to={quality+'?filter=due'}>到期复查 <b>{stats?.due}</b> 条</Link>}
+        {!!targets.length && !loading && !problem && <Link data-flag={count('miss') ? 'risk' : undefined} to={quality+'?check=miss'}>未达目标 <b>{count('miss')}</b> 项</Link>}
       </>}
       {!!items.length && <Link to="/candidates?earnings=7">候选池 7 日内财报 {upcoming.loading?'核对中':upcoming.count===null?'待核实':<><b>{upcoming.count}</b> 家</>}</Link>}
-      {risk.status==='ok' && risk.stale && <Link to={returns}>更新估值</Link>}
-      {(risk.status==='unvalued' || risk.status==='broken') && <Link to={returns}>检查账本</Link>}
+      {risk.status==='ok' && risk.stale && <Link data-flag="watch" to={returns}>更新估值</Link>}
+      {(risk.status==='unvalued' || risk.status==='broken') && <Link data-flag="risk" to={returns}>检查账本</Link>}
     </nav>}
     {children}
     <section id="invest-personal" aria-label="我的投资" className="iph-personal">
       <header><h2>我的投资</h2><small>仅本机 · 隐藏金额</small></header>
       <div className="iph-grid">
         <Portfolio risk={risk}/>
-        <article>
+        <article data-kind="review">
           <Heading icon={ClipboardCheck} to={quality}>个人决策质量</Heading>
           {broken || !stats ? <p>本机决策或评估无法读取。</p> : !rows.length ? <p>在<Link to="/candidates">候选池</Link>记录判断和复查日，跟踪执行情况。</p> : <>
-            <p><Link to={quality+'?filter=unreviewed'}>未评估 {stats.unreviewed} 条</Link> · <Link to={quality+'?filter=deviated'}>偏离计划 {stats.deviated} 条</Link></p>
+            <p><Link to={quality+'?filter=unreviewed'}>未评估 {stats.unreviewed} 条</Link> · <Link data-flag={stats.deviated ? 'watch' : undefined} to={quality+'?filter=deviated'}>偏离计划 {stats.deviated} 条</Link></p>
             <small>共 {rows.length} 条决策 · 反复出现的错误 {repeated} 类</small>
           </>}
         </article>
-        <article>
+        <article data-kind="reports">
           <Heading icon={FileCheck2} to={targets.length?quality+'?check=all':quality}>财报验证</Heading>
           {broken ? <p>本机目标无法完整读取。</p> : !targets.length ? <p>为决策设定财报目标，披露后自动核对。</p> :
             loading ? <p>正在核对财报…</p> : problem ? <p>{problem}暂不可用。<button onClick={retry}>重试</button></p> :
             <div className="iph-results">{([['miss','未达标'],['met','达标'],['waiting','待核'],['retro','仅回看']] as const).map(([key,label])=>
-              <Link key={key} to={quality+'?check='+key}>{label} {count(key)} 项</Link>)}</div>}
+              <Link key={key} data-flag={count(key) ? key : undefined} to={quality+'?check='+key}>{label} {count(key)} 项</Link>)}</div>}
         </article>
       </div>
-      <footer><Link to="/invest/strategy-health">策略失效监测 ↗</Link><Link to="/invest/my-plan?view=local">本机计划</Link><Link to="/money-freedom">财富自由计算器</Link></footer>
+      <footer>
+        <Link to="/invest/portfolio-risk"><ShieldCheck aria-hidden="true" size={18} /><span>组合底层风险 ↗</span><small>持仓重合与行业集中</small></Link>
+        <Link to="/invest/my-plan?view=local"><ListChecks aria-hidden="true" size={18} /><span>本机计划</span><small>预算、配置与检查日</small></Link>
+        <Link to="/money-freedom"><Calculator aria-hidden="true" size={18} /><span>财富自由计算器</span><small>估算所需本金</small></Link>
+      </footer>
     </section>
   </>
 }

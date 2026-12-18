@@ -59,6 +59,18 @@ describe('InvestHub', () => {
     expect(container.querySelector('.inv-list--results a[href="/invest/decision-quality"]')).toBeTruthy()
   })
 
+  it('持仓分组可直接到仓位规则和个人工具，保留选定的市场', () => {
+    const { container } = open('/invest?section=plan&market=cn')
+    const nav = within(screen.getByRole('navigation', { name: '持仓与风控分组导航' }))
+    expect(nav.getAllByRole('link').map(a => a.textContent)).toEqual(['市场信号', '仓位规则', '我的投资', '作者示例'])
+    const link = nav.getByRole('link', { name: '仓位规则' })
+    expect(link.getAttribute('href')).toBe('/invest?section=plan&market=cn#invest-position-rules')
+    fireEvent.click(link)
+    expect(link.getAttribute('aria-current')).toBe('location')
+    expect(container.querySelector('#invest-position-rules a[href="/invest/strategy/spec"]')).toBeTruthy()
+    expect(screen.getByText('组合风险').closest('a')?.getAttribute('href')).toBe('/invest/portfolio-risk')
+  })
+
   it('切换八个工作区可到达每个入口，包含静态工具和带查询参数的页签', () => {
     const { container } = open()
     const nav = within(screen.getByRole('navigation', { name: '投资分类' }))
