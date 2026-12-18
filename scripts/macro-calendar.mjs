@@ -79,6 +79,77 @@ export function parsePage(payload) {
   return payload.data.items.map(parseEntry).filter(Boolean)
 }
 
+// ---- 手动补录：美联储 FOMC ----------------------------------------------------------------
+// 源站一般到会前几天才录入议息条目（录入后带利率上下限），这里按美联储官网日程先补上，源站有了同类条目就让位。
+// 2026-12-18 核对 https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm ：
+// 决议美东 14:00 公布、主席新闻发布会 14:30；纪要在决议后三周发布（官网原文 "released three weeks after the date of the policy decision"），
+// 发布时间沿用 14:00 惯例（2026-11-18 那次源站记为北京 11-19 03:00，相符）。sep = 会后公布经济预测（含点阵图）。
+// 每年夏天美联储公布下一年日程后补进来。
+export const FOMC_SOURCE = 'https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm'
+export const FOMC_MEETINGS = [
+  { start: '2026-12-08', end: '2026-12-09', sep: true },
+  { start: '2027-01-26', end: '2027-01-27', sep: false },
+  { start: '2027-03-16', end: '2027-03-17', sep: true },
+  { start: '2027-04-27', end: '2027-04-28', sep: false },
+  { start: '2027-06-08', end: '2027-06-09', sep: true },
+  { start: '2027-07-27', end: '2027-07-28', sep: false },
+  { start: '2027-09-14', end: '2027-09-15', sep: true },
+  { start: '2027-10-26', end: '2027-10-27', sep: false },
+  { start: '2027-11-16', end: '2027-11-17', sep: true },
+]
+/** FOMC 两次会议最长隔约 7 周：手动条目看未来 8 周，保证下一次议息总在列表里（可能晚于源站窗口）。 */
+const MANUAL_FUTURE_DAYS = 56
+
+const eastern = new Intl.DateTimeFormat('en-GB', { timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+
+/** 美东当地时间 → ISO（自动处理夏令时）。 */
+export function easternToIso(day, time) {
+  for (const offset of [5, 4]) {
+    const date = new Date(`${day}T${time}:00Z`)
+    date.setUTCHours(date.getUTCHours() + offset)
+    if (eastern.format(date) === time) return date.toISOString()
+  }
+  throw new Error(`美东时间换算失败：${day} ${time}`)
+}
+
+const addDays = (day, n) => new Date(Date.parse(`${day}T00:00:00Z`) + n * DAY).toISOString().slice(0, 10)
+const md = day => `${Number(day.slice(5, 7))} 月 ${Number(day.slice(8, 10))} 日`
+
+function manualEntry(id, at, title, importance, note, match) {
+  return {
+    item: {
+      id: `manual:fomc:${id}`, kind: 'event', at, day: beijingDay(at), timeKnown: true, country: '美国', region: 'us',
+      title, importance, unit: null, actual: null, forecast: null, previous: null, revised: null, url: FOMC_SOURCE,
+      manual: true, note,
+    },
+    match,
+  }
+}
+
+export function fomcEntries(meetings = FOMC_MEETINGS) {
+  return meetings.flatMap(({ start, end, sep }) => {
+    const minutesDay = addDays(end, 21)
+    const range = start.slice(5, 7) === end.slice(5, 7) ? `${md(start).replace(/ 日$/, '')}–${Number(end.slice(8, 10))} 日` : `${md(start)}–${md(end)}`
+    return [
+      manualEntry(`${end}:decision`, easternToIso(end, '14:00'), `美联储 FOMC 利率决议（${range}会议${sep ? '，含经济预测与点阵图' : ''}）`, 4,
+        '手动补录：美联储官网日程', /FOMC利率决策|美联储.*利率决议/),
+      manualEntry(`${end}:press`, easternToIso(end, '14:30'), '美联储主席召开 FOMC 新闻发布会', 4,
+        '手动补录：美联储官网日程', /美联储主席.*新闻发布会|FOMC.*新闻发布会/),
+      manualEntry(`${minutesDay}:minutes`, easternToIso(minutesDay, '14:00'), `美联储公布 FOMC ${Number(end.slice(5, 7))} 月会议纪要`, 3,
+        '手动补录：按美联储「决议后三周发布」推算', /美联储.*会议纪要|FOMC.*纪要/),
+    ]
+  })
+}
+
+/** 窗口内（到未来 8 周）的手动条目；源站同一天已有同类条目时不补。 */
+export function manualItems(fetched, window, entries = fomcEntries()) {
+  const until = addDays(window.to, MANUAL_FUTURE_DAYS - 35)
+  return entries
+    .filter(({ item }) => item.day >= window.from && item.day <= until)
+    .filter(({ item, match }) => !fetched.some(other => other.day === item.day && match.test(other.title)))
+    .map(({ item }) => item)
+}
+
 const byTime = (a, b) => a.at.localeCompare(b.at) || b.importance - a.importance || a.id.localeCompare(b.id)
 
 export async function collect({ now = new Date(), request = createWscnClient(), previous = null } = {}) {
@@ -95,11 +166,12 @@ export async function collect({ now = new Date(), request = createWscnClient(), 
       errors.push(`${beijingDay(from)}–${beijingDay(to)}：${error.message}`)
       for (const item of previous?.items ?? []) {
         const at = Date.parse(item.at)
-        if (at >= from && at <= to && !byId.has(item.id)) byId.set(item.id, item)
+        if (at >= from && at <= to && !item.manual && !byId.has(item.id)) byId.set(item.id, item)
       }
     }
   }
   if (errors.length && !byId.size) throw new Error(`财经日历全部请求失败：${errors.join('；')}`)
+  for (const item of manualItems([...byId.values()], window)) byId.set(item.id, item)
   return {
     fetchedAt: now.toISOString(),
     window,

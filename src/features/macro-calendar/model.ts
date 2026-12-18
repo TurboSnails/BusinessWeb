@@ -21,6 +21,10 @@ export interface MacroItem {
   previous: string | null
   revised: string | null
   url: string | null
+  /** 源站没有、按官方日程手动补录的条目（目前是美联储 FOMC） */
+  manual: boolean
+  /** 补录依据 */
+  note: string | null
 }
 
 export interface MacroCalendar {
@@ -57,6 +61,7 @@ export function parseMacroCalendar(value: unknown): MacroCalendar {
       country: str(row.country, p('country')), region, title: str(row.title, p('title')), importance,
       unit: opt(row.unit, p('unit')), actual: opt(row.actual, p('actual')), forecast: opt(row.forecast, p('forecast')),
       previous: opt(row.previous, p('previous')), revised: opt(row.revised, p('revised')), url: opt(row.url, p('url')),
+      manual: row.manual === true, note: opt(row.note, p('note')),
     }
   })
   return {

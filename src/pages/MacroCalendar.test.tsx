@@ -18,6 +18,7 @@ const body = {
     { ...base, id: 'c', at: '2026-12-19T13:30:00Z', day: '2026-12-19', country: '美国', region: 'us', title: '11月CPI同比', importance: 3, forecast: '2.9', previous: '3' },
     { ...base, id: 'l', at: '2026-12-20T01:00:00Z', day: '2026-12-20', country: '中国', region: 'cn', title: '12月一年期LPR', importance: 3, forecast: '3', previous: '3' },
     { ...base, id: 'm', at: '2026-12-19T15:00:00Z', day: '2026-12-19', country: '美国', region: 'us', title: '成屋销售', importance: 2, unit: '万户' },
+    { ...base, id: 'f', kind: 'event', at: '2026-12-30T19:00:00Z', day: '2026-12-31', country: '美国', region: 'us', title: '美联储公布 FOMC 12 月会议纪要', importance: 3, unit: null, url: 'https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm', manual: true, note: '手动补录：按美联储「决议后三周发布」推算' },
     { ...base, id: 'e', kind: 'event', at: '2026-12-19T04:02:00Z', day: '2026-12-19', timeKnown: false, country: '日本', region: 'jp', title: '日本央行公布利率决议', importance: 4, unit: null },
   ],
 }
@@ -49,6 +50,14 @@ describe('宏观数据日历页', () => {
     expect(screen.queryByText('成屋销售')).toBeNull()
     expect(screen.queryByText('11月零售销售环比')).toBeNull()
     expect(screen.getByRole('link', { name: '11月CPI同比' }).getAttribute('href')).toBe('https://wallstreetcn.com/calendar/X/overview')
+  })
+
+  it('手动补录的 FOMC 条目标出依据，链到美联储官网', async () => {
+    page()
+    const row = (await screen.findByText('美联储公布 FOMC 12 月会议纪要')).closest('li')!
+    expect(within(row).getByText('03:00')).toBeTruthy()
+    expect(within(row).getByText('手动补录：按美联储「决议后三周发布」推算')).toBeTruthy()
+    expect(within(row).getByRole('link').getAttribute('href')).toContain('federalreserve.gov')
   })
 
   it('切到已公布、全部、按地区筛选', async () => {

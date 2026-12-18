@@ -3,7 +3,7 @@ import { filterFromSearch, filterToSearch, groupDays, parseMacroCalendar, surpri
 
 const item = (over: Partial<MacroItem>): MacroItem => ({
   id: 'x', kind: 'data', at: '2026-12-18T13:30:00Z', day: '2026-12-18', timeKnown: true, country: '美国', region: 'us',
-  title: 'CPI', importance: 3, unit: '%', actual: null, forecast: null, previous: null, revised: null, url: null, ...over,
+  title: 'CPI', importance: 3, unit: '%', actual: null, forecast: null, previous: null, revised: null, url: null, manual: false, note: null, ...over,
 })
 
 describe('宏观数据日历', () => {

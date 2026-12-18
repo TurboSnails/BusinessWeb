@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { collect, parseEntry, parsePage, regionOf, windowOf } from './macro-calendar.mjs'
+import { collect, easternToIso, fomcEntries, manualItems, parseEntry, parsePage, regionOf, windowOf } from './macro-calendar.mjs'
 
 // 2026-12-18 21:30 北京时间 = 13:30 UTC
 const at = (iso) => Date.parse(iso) / 1000
@@ -56,9 +56,37 @@ test('窗口为过去 7 天到未来 35 天，按 7 天一段请求；某段失�
   assert.ok(calls.every(c => c.end - c.start < 7 * 86400))
   assert.equal(body.status, 'partial')
   assert.equal(body.errors.length, 1)
-  assert.deepEqual(body.items.map(i => i.id), ['wscn:macro:7', 'wscn:macro:9'])
+  assert.deepEqual(body.items.filter(i => !i.manual).map(i => i.id), ['wscn:macro:7', 'wscn:macro:9'])
 })
 
 test('全部请求失败时报错，不写空文件', async () => {
   await assert.rejects(collect({ now: new Date('2026-12-18T02:00:00Z'), request: async () => { throw new Error('down') } }), /全部请求失败/)
+})
+
+test('美东时间换算处理夏令时：1 月、11 月下旬用 EST，3 月中旬起用 EDT', () => {
+  assert.equal(easternToIso('2027-01-27', '14:00'), '2027-01-27T19:00:00.000Z')
+  assert.equal(easternToIso('2027-03-17', '14:00'), '2027-03-17T18:00:00.000Z')
+  assert.equal(easternToIso('2027-11-17', '14:30'), '2027-11-17T19:30:00.000Z')
+  // 2026-12 会议：与源站记录的北京时间 12-10 03:00 一致
+  assert.equal(fomcEntries().find(e => e.item.id === 'manual:fomc:2026-12-09:decision').item.day, '2026-12-10')
+})
+
+test('FOMC 手动条目：未来 8 周内的决议、发布会与决议后三周的纪要；源站同一天有同类条目就让位', () => {
+  const window = { from: '2026-12-11', to: '2027-01-22' }
+  const items = manualItems([], window)
+  assert.deepEqual(items.map(i => [i.day, i.title]), [
+    ['2026-12-31', '美联储公布 FOMC 12 月会议纪要'],
+    ['2027-01-28', '美联储 FOMC 利率决议（1 月 26–27 日会议）'],
+    ['2027-01-28', '美联储主席召开 FOMC 新闻发布会'],
+  ])
+  assert.ok(items.every(i => i.manual && i.url.includes('federalreserve.gov') && i.importance >= 3))
+  const fetched = [{ day: '2027-01-28', title: 'FOMC利率决策(上限)' }, { day: '2026-12-31', title: '美联储公布货币政策会议纪要' }]
+  assert.deepEqual(manualItems(fetched, window).map(i => i.id), ['manual:fomc:2027-01-27:press'])
+})
+
+test('抓取结果合并手动条目；上次文件里的手动条目不按段沿用', async () => {
+  const now = new Date('2026-12-18T02:00:00Z')
+  const request = async () => ({ code: 20000, data: { items: [] } })
+  const body = await collect({ now, request, previous: { items: [] } })
+  assert.deepEqual(body.items.map(i => i.id), ['manual:fomc:2026-12-30:minutes', 'manual:fomc:2027-01-27:decision', 'manual:fomc:2027-01-27:press'])
 })
