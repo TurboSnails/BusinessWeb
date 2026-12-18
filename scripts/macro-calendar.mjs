@@ -21,6 +21,12 @@ const CHUNK_DAYS = 7
 
 export const MACRO_EVENT = /央行|利率决议|议息|美联储|联储|欧央行|拉加德|鲍威尔|植田|货币政策|国新办|统计局|国民经济|经济工作会议|政治局|G20|二十国集团|领导人峰会|贸易谈判|贸易协定|关税|国会|休市|提前收盘|交割日|达沃斯|财政|预算|国债/
 
+// 人民银行没有事先公布的议息日：政策利率（7 天逆回购）随时调整，货币政策委员会例会也不提前公布日期。
+// 最常用的定期信号是每月 20 日（遇节假日顺延）9 时公布的 LPR，源站本来就有，这里只加一句说明。
+// 2026-12-18 核对 https://www.chinamoney.com.cn/chinese/bklpr/ ：LPR「由各报价行按公开市场操作利率加点的方式报价」。
+const LPR = /贷款市场报价利率|LPR/
+export const LPR_NOTE = '人民银行没有事先公布的议息日；LPR 由报价行在政策利率（7 天逆回购）上加点报出，每月 20 日（遇节假日顺延）9 点公布'
+
 const REGIONS = [
   ['us', ['美国']],
   ['cn', ['中国']],
@@ -71,6 +77,7 @@ export function parseEntry(row) {
     previous: value(row.previous),
     revised: value(row.revised),
     url,
+    ...(kind === 'data' && LPR.test(title) ? { note: LPR_NOTE } : {}),
   }
 }
 
@@ -79,7 +86,7 @@ export function parsePage(payload) {
   return payload.data.items.map(parseEntry).filter(Boolean)
 }
 
-// ---- 手动补录：美联储 FOMC ----------------------------------------------------------------
+// ---- 手动补录：美联储 FOMC、欧洲央行 ------------------------------------------------------
 // 源站一般到会前几天才录入议息条目（录入后带利率上下限），这里按美联储官网日程先补上，源站有了同类条目就让位。
 // 2026-12-18 核对 https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm ：
 // 决议美东 14:00 公布、主席新闻发布会 14:30；纪要在决议后三周发布（官网原文 "released three weeks after the date of the policy decision"），
@@ -100,49 +107,87 @@ export const FOMC_MEETINGS = [
 /** FOMC 两次会议最长隔约 7 周：手动条目看未来 8 周，保证下一次议息总在列表里（可能晚于源站窗口）。 */
 const MANUAL_FUTURE_DAYS = 56
 
-const eastern = new Intl.DateTimeFormat('en-GB', { timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+// 欧洲央行：2026-12-18 核对 https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html ，列的是货币政策会议第二天（会后有发布会）。
+// 决议法兰克福时间 14:15 公布、行长发布会 14:45（2026-12-17 那次源站记为北京 21:15 / 21:45，相符）。非货币政策会议不列。
+export const ECB_SOURCE = 'https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html'
+export const ECB_MEETINGS = [
+  { start: '2027-02-03', end: '2027-02-04' },
+  { start: '2027-03-17', end: '2027-03-18' },
+  { start: '2027-04-28', end: '2027-04-29' },
+  { start: '2027-06-09', end: '2027-06-10' },
+  { start: '2027-07-21', end: '2027-07-22' },
+  { start: '2027-09-08', end: '2027-09-09' },
+  { start: '2027-10-27', end: '2027-10-28' },
+  { start: '2027-12-15', end: '2027-12-16' },
+]
 
-/** 美东当地时间 → ISO（自动处理夏令时）。 */
-export function easternToIso(day, time) {
-  for (const offset of [5, 4]) {
-    const date = new Date(`${day}T${time}:00Z`)
-    date.setUTCHours(date.getUTCHours() + offset)
-    if (eastern.format(date) === time) return date.toISOString()
+const clocks = new Map()
+/** 某时区当地日期 + 时间 → ISO（自动处理夏令时）：逐个整点偏移试，当地日期和钟点都对上的那个。 */
+export function zonedToIso(day, time, timeZone) {
+  if (!clocks.has(timeZone)) {
+    clocks.set(timeZone, new Intl.DateTimeFormat('sv-SE', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }))
   }
-  throw new Error(`美东时间换算失败：${day} ${time}`)
+  const clock = clocks.get(timeZone)
+  for (let offset = -14; offset <= 14; offset++) {
+    const date = new Date(Date.parse(`${day}T${time}:00Z`) + offset * 3600_000)
+    if (clock.format(date) === `${day} ${time}`) return date.toISOString()
+  }
+  throw new Error(`时区换算失败：${timeZone} ${day} ${time}`)
 }
+
+export const easternToIso = (day, time) => zonedToIso(day, time, 'America/New_York')
+const frankfurtToIso = (day, time) => zonedToIso(day, time, 'Europe/Berlin')
 
 const addDays = (day, n) => new Date(Date.parse(`${day}T00:00:00Z`) + n * DAY).toISOString().slice(0, 10)
 const md = day => `${Number(day.slice(5, 7))} 月 ${Number(day.slice(8, 10))} 日`
 
-function manualEntry(id, at, title, importance, note, match) {
+const BANKS = {
+  fomc: { country: '美国', region: 'us', url: FOMC_SOURCE },
+  ecb: { country: '欧元区', region: 'eu', url: ECB_SOURCE },
+}
+
+function manualEntry(bank, id, at, title, importance, note, match) {
+  const { country, region, url } = BANKS[bank]
   return {
     item: {
-      id: `manual:fomc:${id}`, kind: 'event', at, day: beijingDay(at), timeKnown: true, country: '美国', region: 'us',
-      title, importance, unit: null, actual: null, forecast: null, previous: null, revised: null, url: FOMC_SOURCE,
+      id: `manual:${bank}:${id}`, kind: 'event', at, day: beijingDay(at), timeKnown: true, country, region,
+      title, importance, unit: null, actual: null, forecast: null, previous: null, revised: null, url,
       manual: true, note,
     },
     match,
   }
 }
 
+const rangeOf = (start, end) => start.slice(5, 7) === end.slice(5, 7)
+  ? `${md(start).replace(/ 日$/, '')}–${Number(end.slice(8, 10))} 日`
+  : `${md(start)}–${md(end)}`
+
 export function fomcEntries(meetings = FOMC_MEETINGS) {
   return meetings.flatMap(({ start, end, sep }) => {
     const minutesDay = addDays(end, 21)
-    const range = start.slice(5, 7) === end.slice(5, 7) ? `${md(start).replace(/ 日$/, '')}–${Number(end.slice(8, 10))} 日` : `${md(start)}–${md(end)}`
+    const range = rangeOf(start, end)
     return [
-      manualEntry(`${end}:decision`, easternToIso(end, '14:00'), `美联储 FOMC 利率决议（${range}会议${sep ? '，含经济预测与点阵图' : ''}）`, 4,
+      manualEntry('fomc', `${end}:decision`, easternToIso(end, '14:00'), `美联储 FOMC 利率决议（${range}会议${sep ? '，含经济预测与点阵图' : ''}）`, 4,
         '手动补录：美联储官网日程', /FOMC利率决策|美联储.*利率决议/),
-      manualEntry(`${end}:press`, easternToIso(end, '14:30'), '美联储主席召开 FOMC 新闻发布会', 4,
+      manualEntry('fomc', `${end}:press`, easternToIso(end, '14:30'), '美联储主席召开 FOMC 新闻发布会', 4,
         '手动补录：美联储官网日程', /美联储主席.*新闻发布会|FOMC.*新闻发布会/),
-      manualEntry(`${minutesDay}:minutes`, easternToIso(minutesDay, '14:00'), `美联储公布 FOMC ${Number(end.slice(5, 7))} 月会议纪要`, 3,
+      manualEntry('fomc', `${minutesDay}:minutes`, easternToIso(minutesDay, '14:00'), `美联储公布 FOMC ${Number(end.slice(5, 7))} 月会议纪要`, 3,
         '手动补录：按美联储「决议后三周发布」推算', /美联储.*会议纪要|FOMC.*纪要/),
     ]
   })
 }
 
+export function ecbEntries(meetings = ECB_MEETINGS) {
+  return meetings.flatMap(({ start, end }) => [
+    manualEntry('ecb', `${end}:decision`, frankfurtToIso(end, '14:15'), `欧洲央行公布利率决议（${rangeOf(start, end)}会议）`, 4,
+      '手动补录：欧洲央行官网日程', /欧洲央行.*利率|欧央行.*利率决议/),
+    manualEntry('ecb', `${end}:press`, frankfurtToIso(end, '14:45'), '欧洲央行行长召开货币政策新闻发布会', 4,
+      '手动补录：欧洲央行官网日程', /欧央行.*记者会|欧洲央行.*新闻发布会|欧央行.*新闻发布会|拉加德.*记者会/),
+  ])
+}
+
 /** 窗口内（到未来 8 周）的手动条目；源站同一天已有同类条目时不补。 */
-export function manualItems(fetched, window, entries = fomcEntries()) {
+export function manualItems(fetched, window, entries = [...fomcEntries(), ...ecbEntries()]) {
   const until = addDays(window.to, MANUAL_FUTURE_DAYS - 35)
   return entries
     .filter(({ item }) => item.day >= window.from && item.day <= until)

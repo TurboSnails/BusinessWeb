@@ -16,7 +16,7 @@ const body = {
   items: [
     { ...base, id: 'p', at: '2026-12-16T13:30:00Z', day: '2026-12-16', country: '美国', region: 'us', title: '11月零售销售环比', importance: 3, actual: '0', forecast: '0.1', previous: '0.2' },
     { ...base, id: 'c', at: '2026-12-19T13:30:00Z', day: '2026-12-19', country: '美国', region: 'us', title: '11月CPI同比', importance: 3, forecast: '2.9', previous: '3' },
-    { ...base, id: 'l', at: '2026-12-20T01:00:00Z', day: '2026-12-20', country: '中国', region: 'cn', title: '12月一年期LPR', importance: 3, forecast: '3', previous: '3' },
+    { ...base, id: 'l', at: '2026-12-20T01:00:00Z', day: '2026-12-20', country: '中国', region: 'cn', title: '12月一年期LPR', importance: 3, forecast: '3', previous: '3', note: '人民银行没有事先公布的议息日；LPR 由报价行在政策利率（7 天逆回购）上加点报出，每月 20 日（遇节假日顺延）9 点公布' },
     { ...base, id: 'm', at: '2026-12-19T15:00:00Z', day: '2026-12-19', country: '美国', region: 'us', title: '成屋销售', importance: 2, unit: '万户' },
     { ...base, id: 'f', kind: 'event', at: '2026-12-30T19:00:00Z', day: '2026-12-31', country: '美国', region: 'us', title: '美联储公布 FOMC 12 月会议纪要', importance: 3, unit: null, url: 'https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm', manual: true, note: '手动补录：按美联储「决议后三周发布」推算' },
     { ...base, id: 'e', kind: 'event', at: '2026-12-19T04:02:00Z', day: '2026-12-19', timeKnown: false, country: '日本', region: 'jp', title: '日本央行公布利率决议', importance: 4, unit: null },
@@ -42,11 +42,12 @@ describe('宏观数据日历页', () => {
     page()
     const day = await screen.findByRole('region', { name: /12 月 20 日/ })
     expect(within(day).getByText('12月一年期LPR')).toBeTruthy()
+    expect(within(day).getByText(/人民银行没有事先公布的议息日/)).toBeTruthy()
     const friday = screen.getByRole('region', { name: /12 月 19 日/ })
     expect(within(friday).getByText('21:30')).toBeTruthy()
     expect(within(friday).getByText('2.9%')).toBeTruthy()
     expect(within(friday).getByText('待定')).toBeTruthy()
-    expect(within(friday).getByText('央行与政策')).toBeTruthy()
+    expect(within(friday).getByText('宏观事件')).toBeTruthy()
     expect(screen.queryByText('成屋销售')).toBeNull()
     expect(screen.queryByText('11月零售销售环比')).toBeNull()
     expect(screen.getByRole('link', { name: '11月CPI同比' }).getAttribute('href')).toBe('https://wallstreetcn.com/calendar/X/overview')

@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { collect, easternToIso, fomcEntries, manualItems, parseEntry, parsePage, regionOf, windowOf } from './macro-calendar.mjs'
+import { LPR_NOTE, collect, easternToIso, ecbEntries, fomcEntries, manualItems, parseEntry, parsePage, regionOf, windowOf, zonedToIso } from './macro-calendar.mjs'
 
 // 2026-12-18 21:30 北京时间 = 13:30 UTC
 const at = (iso) => Date.parse(iso) / 1000
@@ -78,15 +78,39 @@ test('FOMC 手动条目：未来 8 周内的决议、发布会与决议后三周
     ['2026-12-31', '美联储公布 FOMC 12 月会议纪要'],
     ['2027-01-28', '美联储 FOMC 利率决议（1 月 26–27 日会议）'],
     ['2027-01-28', '美联储主席召开 FOMC 新闻发布会'],
+    ['2027-02-04', '欧洲央行公布利率决议（2 月 3–4 日会议）'],
+    ['2027-02-04', '欧洲央行行长召开货币政策新闻发布会'],
   ])
-  assert.ok(items.every(i => i.manual && i.url.includes('federalreserve.gov') && i.importance >= 3))
+  assert.ok(items.every(i => i.manual && i.importance >= 3 && i.url.includes(i.id.startsWith('manual:fomc') ? 'federalreserve.gov' : 'ecb.europa.eu')))
   const fetched = [{ day: '2027-01-28', title: 'FOMC利率决策(上限)' }, { day: '2026-12-31', title: '美联储公布货币政策会议纪要' }]
-  assert.deepEqual(manualItems(fetched, window).map(i => i.id), ['manual:fomc:2027-01-27:press'])
+  assert.deepEqual(manualItems(fetched, window).map(i => i.id), ['manual:fomc:2027-01-27:press', 'manual:ecb:2027-02-04:decision', 'manual:ecb:2027-02-04:press'])
 })
 
 test('抓取结果合并手动条目；上次文件里的手动条目不按段沿用', async () => {
   const now = new Date('2026-12-18T02:00:00Z')
   const request = async () => ({ code: 20000, data: { items: [] } })
   const body = await collect({ now, request, previous: { items: [] } })
-  assert.deepEqual(body.items.map(i => i.id), ['manual:fomc:2026-12-30:minutes', 'manual:fomc:2027-01-27:decision', 'manual:fomc:2027-01-27:press'])
+  assert.deepEqual(body.items.map(i => i.id), [
+    'manual:fomc:2026-12-30:minutes', 'manual:fomc:2027-01-27:decision', 'manual:fomc:2027-01-27:press',
+    'manual:ecb:2027-02-04:decision', 'manual:ecb:2027-02-04:press',
+  ])
+})
+
+test('欧洲央行：法兰克福 14:15 决议、14:45 发布会，按欧洲夏令时换算；源站的利率条目和记者会让位', () => {
+  assert.equal(zonedToIso('2027-03-18', '14:15', 'Europe/Berlin'), '2027-03-18T13:15:00.000Z')
+  assert.equal(zonedToIso('2027-04-29', '14:15', 'Europe/Berlin'), '2027-04-29T12:15:00.000Z')
+  const feb = ecbEntries().filter(e => e.item.day === '2027-02-04')
+  assert.deepEqual(feb.map(e => [e.item.at, e.item.region, e.item.country]), [
+    ['2027-02-04T13:15:00.000Z', 'eu', '欧元区'], ['2027-02-04T13:45:00.000Z', 'eu', '欧元区'],
+  ])
+  // 2026-12-17 源站的写法
+  const window = { from: '2027-01-29', to: '2027-02-10' }
+  const fetched = [{ day: '2027-02-04', title: '欧洲央行存款便利利率' }, { day: '2027-02-04', title: '欧央行拉加德任内最后一次记者会' }]
+  assert.deepEqual(manualItems(fetched, window, ecbEntries()), [])
+})
+
+test('LPR 条目附人民银行没有议息日的说明，其他数据不附', () => {
+  const lpr = parseEntry(row({ country: '中国', title: '12月一年期贷款市场报价利率(LPR)' }))
+  assert.equal(lpr.note, LPR_NOTE)
+  assert.equal(parseEntry(row()).note, undefined)
 })

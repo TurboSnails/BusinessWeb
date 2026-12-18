@@ -79,7 +79,7 @@ export type LevelId = 'key' | 'all'
 export interface MacroFilter { view: ViewId; region: RegionId | 'all'; level: LevelId }
 
 export const DEFAULT_FILTER: MacroFilter = { view: 'upcoming', region: 'all', level: 'key' }
-/** 「重要」= 源站三星及以上（数据和央行与政策事件同一标准；小国央行决议多为一两星） */
+/** 「重要」= 源站三星及以上（数据和宏观事件同一标准；小国央行决议多为一两星） */
 export const isKey = (item: MacroItem): boolean => item.importance >= 3
 
 export function filterFromSearch(params: URLSearchParams): MacroFilter {

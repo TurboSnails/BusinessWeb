@@ -33,9 +33,9 @@ function Row({ item }: { item: MacroItem }): JSX.Element {
         <span className="mc-country">{item.country}</span>
         {title}
         <span className="mc-stars" role="img" aria-label={`重要程度 ${item.importance} 星（满分 4 星）`}>{'★'.repeat(item.importance)}</span>
-        {item.kind === 'event' && <span className="mc-kind">央行与政策</span>}
+        {item.kind === 'event' && <span className="mc-kind">宏观事件</span>}
       </p>
-      {item.manual && item.note && <p className="mc-note">{item.note}</p>}
+      {item.note && <p className="mc-note">{item.note}</p>}
       {item.kind === 'data' && <dl className="mc-values">
         <div className={item.actual ? 'mc-values__actual' : undefined}><dt>公布</dt><dd>{withUnit(item.actual, item.unit)}</dd></div>
         <div><dt>预期</dt><dd>{withUnit(item.forecast, item.unit)}</dd></div>
@@ -85,7 +85,7 @@ export default function MacroCalendar(): JSX.Element {
         <Segmented label="重要程度" items={LEVELS} value={filter.level} onChange={level => update({ level })} />
         <Segmented label="地区" items={REGIONS} value={filter.region} onChange={region => update({ region })} />
       </div>
-      <p className="mc-legend">「只看重要」= 源站标三星及以上的数据和央行与政策事件，满分四星。时间「待定」表示源站只给了日期。美联储议息按官网日程手动补录，源站录入后以源站为准。</p>
+      <p className="mc-legend">「只看重要」= 源站标三星及以上的数据和宏观事件（央行、政策、休市等），满分四星。时间「待定」表示源站只给了日期。美联储、欧洲央行议息按官网日程手动补录，源站录入后以源站为准；人民银行没有事先公布的议息日，看每月 20 日的 LPR。</p>
       {days.length === 0
         ? <p className="mc-empty">这个筛选下没有{filter.view === 'upcoming' ? '接下来要公布的' : '最近公布的'}数据。<button type="button" className="mc-text-button" onClick={() => setSearchParams(new URLSearchParams(), { replace: true })}>清除筛选</button></p>
         : days.map(group => {
