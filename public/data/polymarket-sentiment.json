@@ -4,11 +4,11 @@
     {
       "id": "polymarket-gamma",
       "url": "https://gamma-api.polymarket.com",
-      "fetchedAt": "2026-12-17T16:12:33.787Z"
+      "fetchedAt": "2026-12-18T01:08:13.970Z"
     }
   ],
-  "asOf": "2026-12-17",
-  "generatedAt": "2026-12-17T16:12:33.789Z",
+  "asOf": "2026-12-18",
+  "generatedAt": "2026-12-18T01:08:13.971Z",
   "frequency": "intraday",
   "expectedLagDays": 2,
   "calendar": "days",
@@ -23,7 +23,7 @@
   },
   "currency": "USD",
   "status": "partial",
-  "fetchedAt": "2026-12-17T16:12:33.787Z",
+  "fetchedAt": "2026-12-18T01:08:13.970Z",
   "groups": [
     {
       "id": "macro",
@@ -37,10 +37,10 @@
           "group": "macro",
           "url": "https://polymarket.com/event/how-high-will-inflation-get-in-2026",
           "shape": "ladder",
-          "yesSum": 0.042,
+          "yesSum": 0.034,
           "volume": 1729403.075836996,
           "volume24hr": 0,
-          "liquidity": 119453.43902,
+          "liquidity": 149640.63195,
           "endDate": "2027-02-01",
           "kind": "multi",
           "leadLabel": null,
@@ -70,11 +70,11 @@
               ],
               "price": 0.007,
               "change1d": 0.0005,
-              "change1w": -0.006,
-              "change1m": -0.083,
+              "change1w": -0.0035,
+              "change1m": -0.078,
               "volume": 378932.011962,
               "volume24hr": 0,
-              "liquidity": 38453.21722,
+              "liquidity": 36561.62586,
               "endDate": "2027-01-01",
               "closed": false,
               "active": true,
@@ -97,11 +97,11 @@
               ],
               "price": 0.0045,
               "change1d": null,
-              "change1w": -0.003,
-              "change1m": -0.0455,
+              "change1w": -0.0025,
+              "change1m": -0.0405,
               "volume": 411245.355286,
               "volume24hr": 0,
-              "liquidity": 43212.18204,
+              "liquidity": 45798.67772,
               "endDate": "2027-01-01",
               "closed": false,
               "active": true,
@@ -124,11 +124,11 @@
               ],
               "price": 0.0065,
               "change1d": null,
-              "change1w": -0.0015,
+              "change1w": -0.0005,
               "change1m": -0.0035,
               "volume": 85160.01261599998,
               "volume24hr": 0,
-              "liquidity": 14924.50591,
+              "liquidity": 23559.83626,
               "endDate": "2027-01-01",
               "closed": false,
               "active": true,
@@ -142,20 +142,20 @@
               "outcomes": [
                 {
                   "label": "Yes",
-                  "price": 0.011
+                  "price": 0.0075
                 },
                 {
                   "label": "No",
-                  "price": 0.989
+                  "price": 0.9925
                 }
               ],
-              "price": 0.011,
+              "price": 0.0075,
               "change1d": null,
-              "change1w": 0.004,
-              "change1m": 0.0005,
+              "change1w": -0.0005,
+              "change1m": -0.0035,
               "volume": 43541.988912999994,
               "volume24hr": 0,
-              "liquidity": 8006.52955,
+              "liquidity": 19252.51592,
               "endDate": "2027-01-01",
               "closed": false,
               "active": true,
@@ -169,20 +169,20 @@
               "outcomes": [
                 {
                   "label": "Yes",
-                  "price": 0.0135
+                  "price": 0.008
                 },
                 {
                   "label": "No",
-                  "price": 0.9865
+                  "price": 0.992
                 }
               ],
-              "price": 0.0135,
-              "change1d": 0.0005,
-              "change1w": 0.0035,
-              "change1m": 0.004,
+              "price": 0.008,
+              "change1d": -0.005,
+              "change1w": -0.002,
+              "change1m": -0.0015,
               "volume": 61337.964114,
               "volume24hr": 0,
-              "liquidity": 14857.0043,
+              "liquidity": 24467.97619,
               "endDate": "2027-01-01",
               "closed": false,
               "active": true,
@@ -200,7 +200,7 @@
           "yesSum": 0.043,
           "volume": 613096.238592,
           "volume24hr": 0,
-          "liquidity": 27849.90669,
+          "liquidity": 31037.42907,
           "endDate": "2027-04-01",
           "kind": "multi",
           "leadLabel": null,
@@ -231,10 +231,10 @@
               "price": 0.012,
               "change1d": null,
               "change1w": -0.0005,
-              "change1m": 0.005,
+              "change1m": 0.0045,
               "volume": 192018.918043,
               "volume24hr": 0,
-              "liquidity": 3805.38448,
+              "liquidity": 3929.00937,
               "endDate": "2027-02-01",
               "closed": false,
               "active": true,
@@ -261,7 +261,7 @@
               "change1m": -0.0005,
               "volume": 217962.66006699996,
               "volume24hr": 0,
-              "liquidity": 3529.40784,
+              "liquidity": 4349.54468,
               "endDate": "2027-02-01",
               "closed": false,
               "active": true,
@@ -288,7 +288,7 @@
               "change1m": 0.003,
               "volume": 109917.26734,
               "volume24hr": 0,
-              "liquidity": 6013.3613,
+              "liquidity": 8189.87404,
               "endDate": "2027-02-01",
               "closed": false,
               "active": true,
@@ -312,10 +312,10 @@
               "price": 0.007,
               "change1d": null,
               "change1w": null,
-              "change1m": -0.013,
+              "change1m": -0.014,
               "volume": 38894.27816699999,
               "volume24hr": 0,
-              "liquidity": 7962.0036,
+              "liquidity": 7909.86967,
               "endDate": "2027-02-01",
               "closed": false,
               "active": true,
@@ -339,10 +339,10 @@
               "price": 0.0055,
               "change1d": null,
               "change1w": -0.005,
-              "change1m": -0.013,
+              "change1m": -0.0125,
               "volume": 54303.114975,
               "volume24hr": 0,
-              "liquidity": 6539.74947,
+              "liquidity": 6659.13131,
               "endDate": "2027-02-01",
               "closed": false,
               "active": true,
@@ -358,16 +358,16 @@
           "url": "https://polymarket.com/event/how-many-fed-rate-cuts-in-2026",
           "shape": "exclusive",
           "yesSum": 1.001,
-          "volume": 57642509.567686,
-          "volume24hr": 33593.187694,
-          "liquidity": 3114921.228506859,
+          "volume": 57653398.487686,
+          "volume24hr": 43185.612046999995,
+          "liquidity": 3175430.200566859,
           "endDate": "2027-01-01",
           "kind": "multi",
           "leadLabel": "0 (0 bps)",
           "price": 0.9965,
           "change1d": null,
           "change1w": 0.002,
-          "change1m": 0.013,
+          "change1m": 0.0135,
           "nearResolved": true,
           "markets": [
             {
@@ -388,10 +388,10 @@
               "price": 0.9965,
               "change1d": null,
               "change1w": 0.002,
-              "change1m": 0.013,
-              "volume": 10305197.750512,
-              "volume24hr": 20449.867694,
-              "liquidity": 140037.751493859,
+              "change1m": 0.0135,
+              "volume": 10308584.250512,
+              "volume24hr": 22955.282047,
+              "liquidity": 136843.459603859,
               "endDate": "2027-01-01",
               "closed": false,
               "active": true,
@@ -414,11 +414,11 @@
               ],
               "price": 0.0015,
               "change1d": null,
-              "change1w": 0.0005,
-              "change1m": -0.003,
-              "volume": 4373552.42458,
-              "volume24hr": 12751.02,
-              "liquidity": 79079.109073,
+              "change1w": null,
+              "change1m": -0.004,
+              "volume": 4378632.42458,
+              "volume24hr": 17690.61,
+              "liquidity": 83900.157603,
               "endDate": "2027-01-01",
               "closed": false,
               "active": true,
@@ -441,11 +441,11 @@
               ],
               "price": 0.0005,
               "change1d": -0.0005,
-              "change1w": null,
+              "change1w": -0.001,
               "change1m": -0.004,
               "volume": 3851424.579446,
               "volume24hr": 2.5,
-              "liquidity": 80834.06709,
+              "liquidity": 85194.36541,
               "endDate": "2027-01-01",
               "closed": false,
               "active": true,
@@ -468,11 +468,11 @@
               ],
               "price": 0.0005,
               "change1d": null,
-              "change1w": null,
+              "change1w": -0.001,
               "change1m": -0.001,
               "volume": 3180607.71603,
               "volume24hr": 9.7,
-              "liquidity": 212263.94325,
+              "liquidity": 216459.42522,
               "endDate": "2027-01-01",
               "closed": false,
               "active": true,
@@ -499,7 +499,7 @@
               "change1m": -0.001,
               "volume": 2868728.587957,
               "volume24hr": 95.09,
-              "liquidity": 210659.36978,
+              "liquidity": 214372.25108,
               "endDate": "2027-01-01",
               "closed": false,
               "active": true,
@@ -524,9 +524,9 @@
               "change1d": null,
               "change1w": null,
               "change1m": null,
-              "volume": 3082879.734138,
-              "volume24hr": 10.01,
-              "liquidity": 222664.55885,
+              "volume": 3085302.154138,
+              "volume24hr": 2432.43,
+              "liquidity": 223961.20874,
               "endDate": "2027-01-01",
               "closed": false,
               "active": true,
@@ -553,7 +553,7 @@
               "change1m": null,
               "volume": 4251610.740320001,
               "volume24hr": 0,
-              "liquidity": 169975.95853,
+              "liquidity": 175437.49184,
               "endDate": "2027-01-01",
               "closed": false,
               "active": true,
@@ -580,60 +580,11 @@
               "change1m": null,
               "volume": 3536817.143917,
               "volume24hr": 0,
-              "liquidity": 162169.90989,
+              "liquidity": 166075.47107,
               "endDate": "2027-01-01",
               "closed": false,
               "active": true,
               "label": "7 (175 bps)"
-            }
-          ]
-        },
-        {
-          "slug": "us-recession-by-end-of-2026",
-          "title": "US recession by end of 2026?",
-          "labelZh": "2026 年底前美国衰退",
-          "group": "macro",
-          "url": "https://polymarket.com/event/us-recession-by-end-of-2026",
-          "shape": "binary",
-          "yesSum": 0.013,
-          "volume": 2647602.121583,
-          "volume24hr": 242.769834,
-          "liquidity": 129882.604856992,
-          "endDate": "2026-12-31",
-          "kind": "binary",
-          "leadLabel": null,
-          "price": 0.0125,
-          "change1d": null,
-          "change1w": -0.009,
-          "change1m": -0.012,
-          "nearResolved": true,
-          "markets": [
-            {
-              "id": "609655",
-              "slug": "us-recession-by-end-of-2026",
-              "question": "US recession by end of 2026?",
-              "groupItemTitle": "",
-              "outcomes": [
-                {
-                  "label": "Yes",
-                  "price": 0.0125
-                },
-                {
-                  "label": "No",
-                  "price": 0.9875
-                }
-              ],
-              "price": 0.0125,
-              "change1d": null,
-              "change1w": -0.009,
-              "change1m": -0.012,
-              "volume": 2647602.121583,
-              "volume24hr": 242.769834,
-              "liquidity": 129882.604856992,
-              "endDate": "2027-01-31",
-              "closed": false,
-              "active": true,
-              "label": "US recession by end of 2026?"
             }
           ]
         },
@@ -644,10 +595,10 @@
           "group": "macro",
           "url": "https://polymarket.com/event/what-will-fed-rate-hit-before-2027",
           "shape": "ladder",
-          "yesSum": 0.029,
-          "volume": 2059369.7015860002,
-          "volume24hr": 468.227333,
-          "liquidity": 387702.842464001,
+          "yesSum": 0.024,
+          "volume": 2061219.501586,
+          "volume24hr": 2397.947333,
+          "liquidity": 445436.741934001,
           "endDate": "2026-12-31",
           "kind": "multi",
           "leadLabel": null,
@@ -656,8 +607,8 @@
           "change1w": null,
           "change1m": null,
           "nearResolved": true,
-          "busyLabel": " ↓ 3.0%",
-          "busyPrice": 0.003,
+          "busyLabel": " ↓ 3.25%",
+          "busyPrice": 0.0015,
           "busyChange1d": null,
           "markets": [
             {
@@ -681,7 +632,7 @@
               "change1m": -0.011,
               "volume": 25535.793445,
               "volume24hr": 0,
-              "liquidity": 25999.97205,
+              "liquidity": 32331.46438,
               "endDate": "2026-12-31",
               "closed": false,
               "active": true,
@@ -708,38 +659,11 @@
               "change1m": -0.011,
               "volume": 139268.76149400003,
               "volume24hr": 0,
-              "liquidity": 17923.00751,
+              "liquidity": 23523.69497,
               "endDate": "2026-12-31",
               "closed": false,
               "active": true,
               "label": " ↓ 0.25%"
-            },
-            {
-              "id": "690209",
-              "slug": "will-the-feds-lower-bound-reach-0pt5-or-lower-before-2027-459-115-473-497-424-381-849",
-              "question": "Will the Fed’s lower bound reach 0.5% or lower before 2027?",
-              "groupItemTitle": " ↓ 0.5%",
-              "outcomes": [
-                {
-                  "label": "Yes",
-                  "price": 0.0065
-                },
-                {
-                  "label": "No",
-                  "price": 0.9935
-                }
-              ],
-              "price": 0.0065,
-              "change1d": null,
-              "change1w": 0.0015,
-              "change1m": -0.0055,
-              "volume": 111075.501905,
-              "volume24hr": 0,
-              "liquidity": 15170.69517,
-              "endDate": "2026-12-31",
-              "closed": false,
-              "active": true,
-              "label": " ↓ 0.5%"
             },
             {
               "id": "690214",
@@ -762,7 +686,7 @@
               "change1m": -0.0055,
               "volume": 237347.541953,
               "volume24hr": 0,
-              "liquidity": 25240.92903,
+              "liquidity": 25575.03791,
               "endDate": "2026-12-31",
               "closed": false,
               "active": true,
@@ -789,7 +713,7 @@
               "change1m": -0.0105,
               "volume": 386137.047742,
               "volume24hr": 5.215333,
-              "liquidity": 29778.332674001,
+              "liquidity": 32717.699024001,
               "endDate": "2026-12-31",
               "closed": false,
               "active": true,
@@ -813,14 +737,41 @@
               "price": 0.003,
               "change1d": null,
               "change1w": -0.0015,
-              "change1m": -0.0155,
+              "change1m": -0.015,
               "volume": 325966.353099,
               "volume24hr": 40,
-              "liquidity": 23250.7737,
+              "liquidity": 18965.66422,
               "endDate": "2026-12-31",
               "closed": false,
               "active": true,
               "label": " ↓ 3.0%"
+            },
+            {
+              "id": "690221",
+              "slug": "will-the-feds-lower-bound-reach-3pt25-or-lower-before-2027-269",
+              "question": "Will the Fed’s lower bound reach 3.25% or lower before 2027?",
+              "groupItemTitle": " ↓ 3.25%",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.0015
+                },
+                {
+                  "label": "No",
+                  "price": 0.9985
+                }
+              ],
+              "price": 0.0015,
+              "change1d": null,
+              "change1w": -0.0015,
+              "change1m": -0.019,
+              "volume": 87569.379147,
+              "volume24hr": 1924.72,
+              "liquidity": 34514.94833,
+              "endDate": "2026-12-31",
+              "closed": false,
+              "active": true,
+              "label": " ↓ 3.25%"
             },
             {
               "id": "690199",
@@ -841,9 +792,9 @@
               "change1d": null,
               "change1w": -0.0025,
               "change1m": -0.016,
-              "volume": 144540.37258,
-              "volume24hr": 20,
-              "liquidity": 19595.63627,
+              "volume": 144545.37258,
+              "volume24hr": 25,
+              "liquidity": 22356.19612,
               "endDate": "2026-12-31",
               "closed": false,
               "active": true,
@@ -866,15 +817,64 @@
               ],
               "price": 0.003,
               "change1d": null,
-              "change1w": -0.0015,
-              "change1m": -0.019,
+              "change1w": -0.001,
+              "change1m": -0.0175,
               "volume": 64273.950718999986,
               "volume24hr": 0,
-              "liquidity": 22529.56124,
+              "liquidity": 25800.55696,
               "endDate": "2026-12-31",
               "closed": false,
               "active": true,
               "label": " ↑ 5.5%"
+            }
+          ]
+        },
+        {
+          "slug": "us-recession-by-end-of-2026",
+          "title": "US recession by end of 2026?",
+          "labelZh": "2026 年底前美国衰退",
+          "group": "macro",
+          "url": "https://polymarket.com/event/us-recession-by-end-of-2026",
+          "shape": "binary",
+          "yesSum": 0.013,
+          "volume": 2647705.296748,
+          "volume24hr": 345.944999,
+          "liquidity": 129233.234239,
+          "endDate": "2026-12-31",
+          "kind": "binary",
+          "leadLabel": null,
+          "price": 0.0125,
+          "change1d": null,
+          "change1w": -0.008,
+          "change1m": -0.01,
+          "nearResolved": true,
+          "markets": [
+            {
+              "id": "609655",
+              "slug": "us-recession-by-end-of-2026",
+              "question": "US recession by end of 2026?",
+              "groupItemTitle": "",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.0125
+                },
+                {
+                  "label": "No",
+                  "price": 0.9875
+                }
+              ],
+              "price": 0.0125,
+              "change1d": null,
+              "change1w": -0.008,
+              "change1m": -0.01,
+              "volume": 2647705.296748,
+              "volume24hr": 345.944999,
+              "liquidity": 129233.234239,
+              "endDate": "2027-01-31",
+              "closed": false,
+              "active": true,
+              "label": "US recession by end of 2026?"
             }
           ]
         },
@@ -886,9 +886,9 @@
           "url": "https://polymarket.com/event/how-high-will-10-year-treasury-yield-go-before-2027",
           "shape": "ladder",
           "yesSum": 0.078,
-          "volume": 1232160.616921,
-          "volume24hr": 1278.494017,
-          "liquidity": 68543.727761034,
+          "volume": 1232319.5369209999,
+          "volume24hr": 1437.414017,
+          "liquidity": 82542.946497034,
           "endDate": "2027-01-01",
           "kind": "multi",
           "leadLabel": null,
@@ -899,7 +899,7 @@
           "nearResolved": true,
           "busyLabel": "5.7%",
           "busyPrice": 0.0115,
-          "busyChange1d": null,
+          "busyChange1d": 0.0045,
           "markets": [
             {
               "id": "6070855",
@@ -917,12 +917,12 @@
                 }
               ],
               "price": 0.028,
-              "change1d": -0.0015,
-              "change1w": -0.0325,
-              "change1m": -0.367,
+              "change1d": -0.013,
+              "change1w": -0.097,
+              "change1m": -0.362,
               "volume": 12891.784185,
               "volume24hr": 0,
-              "liquidity": 1162.99968,
+              "liquidity": 1285.77759,
               "endDate": "2027-01-01",
               "closed": false,
               "active": true,
@@ -944,12 +944,12 @@
                 }
               ],
               "price": 0.0195,
-              "change1d": -0.011,
+              "change1d": -0.0115,
               "change1w": -0.0255,
-              "change1m": -0.1455,
+              "change1m": -0.1305,
               "volume": 122698.929136,
               "volume24hr": 0,
-              "liquidity": 22139.52958,
+              "liquidity": 28963.71806,
               "endDate": "2027-01-01",
               "closed": false,
               "active": true,
@@ -971,12 +971,12 @@
                 }
               ],
               "price": 0.0175,
-              "change1d": -0.011,
-              "change1w": -0.0125,
+              "change1d": -0.0015,
+              "change1w": -0.0075,
               "change1m": -0.0865,
-              "volume": 278094.275227,
-              "volume24hr": 0,
-              "liquidity": 19762.973103102,
+              "volume": 278253.195227,
+              "volume24hr": 158.92,
+              "liquidity": 22454.075803102,
               "endDate": "2027-01-01",
               "closed": false,
               "active": true,
@@ -998,12 +998,12 @@
                 }
               ],
               "price": 0.0115,
-              "change1d": null,
+              "change1d": 0.0045,
               "change1w": 0.0005,
-              "change1m": -0.037,
+              "change1m": -0.0325,
               "volume": 140220.340339,
               "volume24hr": 898.874017,
-              "liquidity": 11509.740463932,
+              "liquidity": 14248.667783932,
               "endDate": "2027-01-01",
               "closed": false,
               "active": true,
@@ -1030,7 +1030,7 @@
               "change1m": -0.035,
               "volume": 127318.236661,
               "volume24hr": 379.62,
-              "liquidity": 13968.484934,
+              "liquidity": 15590.70726,
               "endDate": "2027-01-01",
               "closed": false,
               "active": true,
@@ -1045,17 +1045,17 @@
           "group": "macro",
           "url": "https://polymarket.com/event/china-annual-gdp-growth-2026",
           "shape": "exclusive",
-          "yesSum": 1.005,
-          "volume": 1040701.882034,
-          "volume24hr": 955.51,
-          "liquidity": 114692.07306,
+          "yesSum": 1.008,
+          "volume": 1040706.882034,
+          "volume24hr": 5,
+          "liquidity": 118377.16599,
           "endDate": "2027-02-01",
           "kind": "multi",
           "leadLabel": "4.0–5.0%",
-          "price": 0.9915,
-          "change1d": 0.007,
-          "change1w": 0.0095,
-          "change1m": 0.019,
+          "price": 0.992,
+          "change1d": 0.006,
+          "change1w": 0.009,
+          "change1m": 0.02,
           "nearResolved": true,
           "markets": [
             {
@@ -1066,24 +1066,51 @@
               "outcomes": [
                 {
                   "label": "Yes",
-                  "price": 0.9915
+                  "price": 0.992
                 },
                 {
                   "label": "No",
-                  "price": 0.0085
+                  "price": 0.008
                 }
               ],
-              "price": 0.9915,
-              "change1d": 0.007,
-              "change1w": 0.0095,
-              "change1m": 0.019,
+              "price": 0.992,
+              "change1d": 0.006,
+              "change1w": 0.009,
+              "change1m": 0.02,
               "volume": 284144.600621,
-              "volume24hr": 675.51,
-              "liquidity": 7454.14377,
+              "volume24hr": 0,
+              "liquidity": 4816.95717,
               "endDate": "2027-01-31",
               "closed": false,
               "active": true,
               "label": "4.0–5.0%"
+            },
+            {
+              "id": "1192819",
+              "slug": "will-chinas-2026-annual-gdp-growth-yy-be-between-3pt0-and-4pt0",
+              "question": "Will China’s 2026 annual GDP growth (Y/Y) be between 3.0% and 4.0%?",
+              "groupItemTitle": "3.0–4.0%",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.007
+                },
+                {
+                  "label": "No",
+                  "price": 0.993
+                }
+              ],
+              "price": 0.007,
+              "change1d": -0.0015,
+              "change1w": 0.003,
+              "change1m": -0.004,
+              "volume": 92713.890552,
+              "volume24hr": 0,
+              "liquidity": 6731.62637,
+              "endDate": "2027-01-31",
+              "closed": false,
+              "active": true,
+              "label": "3.0–4.0%"
             },
             {
               "id": "1192821",
@@ -1101,43 +1128,16 @@
                 }
               ],
               "price": 0.0065,
-              "change1d": -0.0055,
-              "change1w": -0.009,
+              "change1d": -0.002,
+              "change1w": -0.0045,
               "change1m": 0.006,
               "volume": 128565.410648,
-              "volume24hr": 140,
-              "liquidity": 5462.78509,
+              "volume24hr": 0,
+              "liquidity": 4818.31403,
               "endDate": "2027-01-31",
               "closed": false,
               "active": true,
               "label": "5.0–6.0%"
-            },
-            {
-              "id": "1192819",
-              "slug": "will-chinas-2026-annual-gdp-growth-yy-be-between-3pt0-and-4pt0",
-              "question": "Will China’s 2026 annual GDP growth (Y/Y) be between 3.0% and 4.0%?",
-              "groupItemTitle": "3.0–4.0%",
-              "outcomes": [
-                {
-                  "label": "Yes",
-                  "price": 0.005
-                },
-                {
-                  "label": "No",
-                  "price": 0.995
-                }
-              ],
-              "price": 0.005,
-              "change1d": -0.004,
-              "change1w": 0.001,
-              "change1m": -0.0055,
-              "volume": 92713.890552,
-              "volume24hr": 140,
-              "liquidity": 7803.91929,
-              "endDate": "2027-01-31",
-              "closed": false,
-              "active": true,
-              "label": "3.0–4.0%"
             },
             {
               "id": "1192816",
@@ -1160,7 +1160,7 @@
               "change1m": null,
               "volume": 68208.852662,
               "volume24hr": 0,
-              "liquidity": 7593.9084,
+              "liquidity": 8754.97978,
               "endDate": "2027-01-31",
               "closed": false,
               "active": true,
@@ -1185,9 +1185,9 @@
               "change1d": null,
               "change1w": null,
               "change1m": -0.0055,
-              "volume": 78742.982512,
-              "volume24hr": 0,
-              "liquidity": 2680.0492,
+              "volume": 78747.982512,
+              "volume24hr": 5,
+              "liquidity": 4097.22684,
               "endDate": "2027-01-31",
               "closed": false,
               "active": true,
@@ -1214,7 +1214,7 @@
               "change1m": -0.0015,
               "volume": 46798.70558800001,
               "volume24hr": 0,
-              "liquidity": 11994.05077,
+              "liquidity": 12761.10195,
               "endDate": "2027-01-31",
               "closed": false,
               "active": true,
@@ -1241,7 +1241,7 @@
               "change1m": null,
               "volume": 103516.77627700004,
               "volume24hr": 0,
-              "liquidity": 29161.19381,
+              "liquidity": 30385.68855,
               "endDate": "2027-01-31",
               "closed": false,
               "active": true,
@@ -1268,7 +1268,7 @@
               "change1m": null,
               "volume": 65373.22400800001,
               "volume24hr": 0,
-              "liquidity": 19242.66201,
+              "liquidity": 21417.91113,
               "endDate": "2027-01-31",
               "closed": false,
               "active": true,
@@ -1290,10 +1290,10 @@
           "group": "equity",
           "url": "https://polymarket.com/event/crude-oil-all-time-high-by",
           "shape": "deadline",
-          "yesSum": 0.619,
-          "volume": 7943255.977170001,
-          "volume24hr": 176224.45083699998,
-          "liquidity": 483463.360042752,
+          "yesSum": 0.599,
+          "volume": 8031525.579501,
+          "volume24hr": 115373.45198700001,
+          "liquidity": 546680.461906589,
           "endDate": "2027-04-01",
           "kind": "multi",
           "leadLabel": null,
@@ -1314,20 +1314,20 @@
               "outcomes": [
                 {
                   "label": "Yes",
-                  "price": 0.001
+                  "price": 0.0005
                 },
                 {
                   "label": "No",
-                  "price": 0.999
+                  "price": 0.9995
                 }
               ],
-              "price": 0.001,
+              "price": 0.0005,
               "change1d": -0.0005,
               "change1w": -0.002,
               "change1m": null,
               "volume": 972.649482,
               "volume24hr": 0,
-              "liquidity": 44844.93857,
+              "liquidity": 78801.18944,
               "endDate": "2026-12-19",
               "closed": false,
               "active": true,
@@ -1351,10 +1351,10 @@
               "price": 0.0035,
               "change1d": null,
               "change1w": -0.002,
-              "change1m": -0.033,
-              "volume": 3730457.719952,
-              "volume24hr": 1182.705988,
-              "liquidity": 120377.390814072,
+              "change1m": -0.031,
+              "volume": 3736974.048949,
+              "volume24hr": 7699.034985,
+              "liquidity": 141723.864517949,
               "endDate": "2027-01-01",
               "closed": false,
               "active": true,
@@ -1378,10 +1378,10 @@
               "price": 0.045,
               "change1d": null,
               "change1w": -0.05,
-              "change1m": -0.11,
-              "volume": 1109123.177961,
-              "volume24hr": 139719.08,
-              "liquidity": 159939.506534,
+              "change1m": -0.1,
+              "volume": 1189289.591295,
+              "volume24hr": 81435.223334,
+              "liquidity": 101462.05510004,
               "endDate": "2027-04-01",
               "closed": false,
               "active": true,
@@ -1395,20 +1395,20 @@
               "outcomes": [
                 {
                   "label": "Yes",
-                  "price": 0.14
+                  "price": 0.135
                 },
                 {
                   "label": "No",
-                  "price": 0.86
+                  "price": 0.865
                 }
               ],
-              "price": 0.14,
-              "change1d": 0.04,
-              "change1w": -0.055,
+              "price": 0.135,
+              "change1d": 0.035,
+              "change1w": -0.06,
               "change1m": null,
-              "volume": 32331.0993,
-              "volume24hr": 17104.342931,
-              "liquidity": 52098.67203628,
+              "volume": 33805.9093,
+              "volume24hr": 18562.352931,
+              "liquidity": 78804.8653602,
               "endDate": "2027-07-01",
               "closed": false,
               "active": true,
@@ -1430,12 +1430,12 @@
                 }
               ],
               "price": 0.205,
-              "change1d": 0.06,
+              "change1d": null,
               "change1w": -0.05,
               "change1m": null,
-              "volume": 23740.156521,
-              "volume24hr": 9943.460619,
-              "liquidity": 51764.07613555,
+              "volume": 23845.956521,
+              "volume24hr": 270.901819,
+              "liquidity": 70373.72303555,
               "endDate": "2027-10-01",
               "closed": false,
               "active": true,
@@ -1449,20 +1449,20 @@
               "outcomes": [
                 {
                   "label": "Yes",
-                  "price": 0.225
+                  "price": 0.21
                 },
                 {
                   "label": "No",
-                  "price": 0.775
+                  "price": 0.79
                 }
               ],
-              "price": 0.225,
-              "change1d": 0.025,
-              "change1w": -0.04,
+              "price": 0.21,
+              "change1d": 0.005,
+              "change1w": -0.055,
               "change1m": null,
-              "volume": 30259.491138,
-              "volume24hr": 8274.861299,
-              "liquidity": 54438.77595285,
+              "volume": 30265.741138,
+              "volume24hr": 7405.938918,
+              "liquidity": 75514.76445285,
               "endDate": "2028-01-01",
               "closed": false,
               "active": true,
@@ -1477,17 +1477,17 @@
           "group": "equity",
           "url": "https://polymarket.com/event/largest-company-end-of-december-2026",
           "shape": "exclusive",
-          "yesSum": 0.998,
-          "volume": 13773295.500404,
-          "volume24hr": 241580.890204,
-          "liquidity": 1396305.580338085,
+          "yesSum": 0.997,
+          "volume": 13790216.616333,
+          "volume24hr": 189397.77960799998,
+          "liquidity": 1595009.659606012,
           "endDate": "2027-01-01",
           "kind": "multi",
           "leadLabel": "Apple",
-          "price": 0.9785,
-          "change1d": -0.01,
-          "change1w": -0.009,
-          "change1m": 0.101,
+          "price": 0.9835,
+          "change1d": -0.005,
+          "change1w": -0.0035,
+          "change1m": 0.073,
           "nearResolved": true,
           "markets": [
             {
@@ -1498,20 +1498,20 @@
               "outcomes": [
                 {
                   "label": "Yes",
-                  "price": 0.9785
+                  "price": 0.9835
                 },
                 {
                   "label": "No",
-                  "price": 0.0215
+                  "price": 0.0165
                 }
               ],
-              "price": 0.9785,
-              "change1d": -0.01,
-              "change1w": -0.009,
-              "change1m": 0.101,
-              "volume": 2151600.22174,
-              "volume24hr": 39876.029996,
-              "liquidity": 55419.671173823,
+              "price": 0.9835,
+              "change1d": -0.005,
+              "change1w": -0.0035,
+              "change1m": 0.073,
+              "volume": 2158398.568593,
+              "volume24hr": 46045.926324,
+              "liquidity": 63708.562411995,
               "endDate": "2027-01-01",
               "closed": false,
               "active": true,
@@ -1525,20 +1525,20 @@
               "outcomes": [
                 {
                   "label": "Yes",
-                  "price": 0.0135
+                  "price": 0.0075
                 },
                 {
                   "label": "No",
-                  "price": 0.9865
+                  "price": 0.9925
                 }
               ],
-              "price": 0.0135,
-              "change1d": 0.0095,
-              "change1w": 0.002,
-              "change1m": -0.0715,
-              "volume": 2810972.914299,
-              "volume24hr": 39459.750208,
-              "liquidity": 103464.646279262,
+              "price": 0.0075,
+              "change1d": 0.004,
+              "change1w": -0.0035,
+              "change1m": -0.0425,
+              "volume": 2819334.769375,
+              "volume24hr": 28786.319284,
+              "liquidity": 126421.368163017,
               "endDate": "2027-01-01",
               "closed": false,
               "active": true,
@@ -1560,12 +1560,12 @@
                 }
               ],
               "price": 0.0025,
-              "change1d": 0.001,
-              "change1w": null,
-              "change1m": -0.0125,
-              "volume": 1748783.246389,
-              "volume24hr": 56937.215,
-              "liquidity": 131553.71856,
+              "change1d": -0.003,
+              "change1w": 0.001,
+              "change1m": -0.012,
+              "volume": 1749585.176389,
+              "volume24hr": 8298.655,
+              "liquidity": 157659.65257,
               "endDate": "2027-01-01",
               "closed": false,
               "active": true,
@@ -1589,10 +1589,10 @@
               "price": 0.0015,
               "change1d": null,
               "change1w": null,
-              "change1m": -0.005,
-              "volume": 1791789.680875,
-              "volume24hr": 105266.685,
-              "liquidity": 144792.108755,
+              "change1m": -0.006,
+              "volume": 1792748.664875,
+              "volume24hr": 106225.669,
+              "liquidity": 174679.887091,
               "endDate": "2027-01-01",
               "closed": false,
               "active": true,
@@ -1619,7 +1619,7 @@
               "change1m": null,
               "volume": 1265624.891477,
               "volume24hr": 0,
-              "liquidity": 163585.33461,
+              "liquidity": 164975.94637,
               "endDate": "2027-01-01",
               "closed": false,
               "active": true,
@@ -1646,7 +1646,7 @@
               "change1m": null,
               "volume": 1142763.704352,
               "volume24hr": 0,
-              "liquidity": 243984.96013,
+              "liquidity": 274681.72559,
               "endDate": "2027-01-01",
               "closed": false,
               "active": true,
@@ -1673,7 +1673,7 @@
               "change1m": null,
               "volume": 1111740.998861,
               "volume24hr": 0,
-              "liquidity": 227483.3885,
+              "liquidity": 255304.73404,
               "endDate": "2027-01-01",
               "closed": false,
               "active": true,
@@ -1700,252 +1700,11 @@
               "change1m": null,
               "volume": 1597355.290872,
               "volume24hr": 41.21,
-              "liquidity": 183539.30344,
+              "liquidity": 187961.43282,
               "endDate": "2027-01-01",
               "closed": false,
               "active": true,
               "label": "SpaceX"
-            }
-          ]
-        },
-        {
-          "slug": "spx-hit-dec-2026",
-          "title": "What will S&P 500 (SPX) hit by end of December?",
-          "labelZh": "标普 500 年底触及",
-          "group": "equity",
-          "url": "https://polymarket.com/event/spx-hit-dec-2026",
-          "shape": "ladder",
-          "yesSum": 0.112,
-          "volume": 755746.929832,
-          "volume24hr": 33909.541541,
-          "liquidity": 105473.13033,
-          "endDate": "2026-12-31",
-          "kind": "multi",
-          "leadLabel": null,
-          "price": null,
-          "change1d": null,
-          "change1w": null,
-          "change1m": null,
-          "nearResolved": true,
-          "busyLabel": "↓ $6,200",
-          "busyPrice": 0.024,
-          "busyChange1d": -0.0775,
-          "markets": [
-            {
-              "id": "1125396",
-              "slug": "spx-hit-4500-low-dec-2026",
-              "question": "Will S&P 500 (SPX) hit $4,500 (LOW) in December?",
-              "groupItemTitle": "↓ $4,500",
-              "outcomes": [
-                {
-                  "label": "Yes",
-                  "price": 0.0065
-                },
-                {
-                  "label": "No",
-                  "price": 0.9935
-                }
-              ],
-              "price": 0.0065,
-              "change1d": -0.0015,
-              "change1w": -0.0055,
-              "change1m": -0.017,
-              "volume": 133164.313165,
-              "volume24hr": 4245.025,
-              "liquidity": 7266.233755,
-              "endDate": "2026-12-31",
-              "closed": false,
-              "active": true,
-              "label": "↓ $4,500"
-            },
-            {
-              "id": "1125395",
-              "slug": "spx-hit-5200-low-dec-2026",
-              "question": "Will S&P 500 (SPX) hit $5,200 (LOW) in December?",
-              "groupItemTitle": "↓ $5,200",
-              "outcomes": [
-                {
-                  "label": "Yes",
-                  "price": 0.0085
-                },
-                {
-                  "label": "No",
-                  "price": 0.9915
-                }
-              ],
-              "price": 0.0085,
-              "change1d": -0.0025,
-              "change1w": -0.004,
-              "change1m": -0.027,
-              "volume": 126660.039332,
-              "volume24hr": 2965.755,
-              "liquidity": 11341.235645,
-              "endDate": "2026-12-31",
-              "closed": false,
-              "active": true,
-              "label": "↓ $5,200"
-            },
-            {
-              "id": "1125394",
-              "slug": "spx-hit-5800-low-dec-2026",
-              "question": "Will S&P 500 (SPX) hit $5,800 (LOW) in December?",
-              "groupItemTitle": "↓ $5,800",
-              "outcomes": [
-                {
-                  "label": "Yes",
-                  "price": 0.013
-                },
-                {
-                  "label": "No",
-                  "price": 0.987
-                }
-              ],
-              "price": 0.013,
-              "change1d": -0.0015,
-              "change1w": -0.0045,
-              "change1m": -0.0195,
-              "volume": 95346.687152,
-              "volume24hr": 597.5075,
-              "liquidity": 18726.98508,
-              "endDate": "2026-12-31",
-              "closed": false,
-              "active": true,
-              "label": "↓ $5,800"
-            },
-            {
-              "id": "3565799",
-              "slug": "spx-hit-6000-low-dec-2026",
-              "question": "Will S&P 500 (SPX) hit $6,000 (LOW) in December?",
-              "groupItemTitle": "↓ $6,000",
-              "outcomes": [
-                {
-                  "label": "Yes",
-                  "price": 0.0355
-                },
-                {
-                  "label": "No",
-                  "price": 0.9645
-                }
-              ],
-              "price": 0.0355,
-              "change1d": null,
-              "change1w": -0.008,
-              "change1m": -0.008,
-              "volume": 26717.318618,
-              "volume24hr": 1797.081153,
-              "liquidity": 2773.72582,
-              "endDate": "2026-12-31",
-              "closed": false,
-              "active": true,
-              "label": "↓ $6,000"
-            },
-            {
-              "id": "1125393",
-              "slug": "spx-hit-6200-low-dec-2026",
-              "question": "Will S&P 500 (SPX) hit $6,200 (LOW) in December?",
-              "groupItemTitle": "↓ $6,200",
-              "outcomes": [
-                {
-                  "label": "Yes",
-                  "price": 0.024
-                },
-                {
-                  "label": "No",
-                  "price": 0.976
-                }
-              ],
-              "price": 0.024,
-              "change1d": -0.0775,
-              "change1w": -0.0965,
-              "change1m": -0.0375,
-              "volume": 168716.913508,
-              "volume24hr": 20198.602888,
-              "liquidity": 28420.16977,
-              "endDate": "2026-12-31",
-              "closed": false,
-              "active": true,
-              "label": "↓ $6,200"
-            },
-            {
-              "id": "1125386",
-              "slug": "spx-hit-8600-high-dec-2026",
-              "question": "Will S&P 500 (SPX) hit $8,600 (HIGH) in December?",
-              "groupItemTitle": "↑ $8,600",
-              "outcomes": [
-                {
-                  "label": "Yes",
-                  "price": 0.008
-                },
-                {
-                  "label": "No",
-                  "price": 0.992
-                }
-              ],
-              "price": 0.008,
-              "change1d": -0.0065,
-              "change1w": -0.009,
-              "change1m": -0.013,
-              "volume": 52848.324474,
-              "volume24hr": 3791.77,
-              "liquidity": 14890.87162,
-              "endDate": "2026-12-31",
-              "closed": false,
-              "active": true,
-              "label": "↑ $8,600"
-            },
-            {
-              "id": "1125385",
-              "slug": "spx-hit-9300-high-dec-2026",
-              "question": "Will S&P 500 (SPX) hit $9,300 (HIGH) in December?",
-              "groupItemTitle": "↑ $9,300",
-              "outcomes": [
-                {
-                  "label": "Yes",
-                  "price": 0.006
-                },
-                {
-                  "label": "No",
-                  "price": 0.994
-                }
-              ],
-              "price": 0.006,
-              "change1d": 0.001,
-              "change1w": -0.005,
-              "change1m": -0.0085,
-              "volume": 16644.535716,
-              "volume24hr": 0,
-              "liquidity": 3664.07176,
-              "endDate": "2026-12-31",
-              "closed": false,
-              "active": true,
-              "label": "↑ $9,300"
-            },
-            {
-              "id": "3565798",
-              "slug": "spx-hit-10000-high-dec-2026",
-              "question": "Will S&P 500 (SPX) hit $10,000 (HIGH) in December?",
-              "groupItemTitle": "↑ $10,000",
-              "outcomes": [
-                {
-                  "label": "Yes",
-                  "price": 0.0105
-                },
-                {
-                  "label": "No",
-                  "price": 0.9895
-                }
-              ],
-              "price": 0.0105,
-              "change1d": null,
-              "change1w": -0.003,
-              "change1m": null,
-              "volume": 2119.4658050000003,
-              "volume24hr": 0,
-              "liquidity": 9445.25047,
-              "endDate": "2026-12-31",
-              "closed": false,
-              "active": true,
-              "label": "↑ $10,000"
             }
           ]
         },
@@ -1956,17 +1715,17 @@
           "group": "equity",
           "url": "https://polymarket.com/event/nvidias-market-cap-end-of-2026",
           "shape": "exclusive",
-          "yesSum": 1.009,
-          "volume": 834259.730849,
-          "volume24hr": 15089.022721000001,
-          "liquidity": 129551.334750062,
+          "yesSum": 1.008,
+          "volume": 850228.820745,
+          "volume24hr": 29700.722649,
+          "liquidity": 135869.290743322,
           "endDate": "2026-12-31",
           "kind": "multi",
           "leadLabel": "<$4.00T",
-          "price": 0.957,
-          "change1d": -0.0135,
-          "change1w": 0.023,
-          "change1m": 0.4875,
+          "price": 0.944,
+          "change1d": -0.027,
+          "change1w": 0.01,
+          "change1m": 0.395,
           "nearResolved": true,
           "markets": [
             {
@@ -1977,20 +1736,20 @@
               "outcomes": [
                 {
                   "label": "Yes",
-                  "price": 0.957
+                  "price": 0.944
                 },
                 {
                   "label": "No",
-                  "price": 0.043
+                  "price": 0.056
                 }
               ],
-              "price": 0.957,
-              "change1d": -0.0135,
-              "change1w": 0.023,
-              "change1m": 0.4875,
-              "volume": 361228.162708,
-              "volume24hr": 7866.889776,
-              "liquidity": 22842.903985056,
+              "price": 0.944,
+              "change1d": -0.027,
+              "change1w": 0.01,
+              "change1m": 0.395,
+              "volume": 364083.577343,
+              "volume24hr": 10154.714443,
+              "liquidity": 31004.258046316,
               "endDate": "2026-12-31",
               "closed": false,
               "active": true,
@@ -2004,20 +1763,20 @@
               "outcomes": [
                 {
                   "label": "Yes",
-                  "price": 0.04
+                  "price": 0.047
                 },
                 {
                   "label": "No",
-                  "price": 0.96
+                  "price": 0.953
                 }
               ],
-              "price": 0.04,
-              "change1d": 0.018,
-              "change1w": -0.0205,
-              "change1m": -0.1955,
-              "volume": 132288.083594,
-              "volume24hr": 2148.433946,
-              "liquidity": 17814.40674,
+              "price": 0.047,
+              "change1d": 0.022,
+              "change1w": -0.007,
+              "change1m": -0.2085,
+              "volume": 137292.995855,
+              "volume24hr": 7153.346207,
+              "liquidity": 16933.61658,
               "endDate": "2026-12-31",
               "closed": false,
               "active": true,
@@ -2031,20 +1790,20 @@
               "outcomes": [
                 {
                   "label": "Yes",
-                  "price": 0.0075
+                  "price": 0.013
                 },
                 {
                   "label": "No",
-                  "price": 0.9925
+                  "price": 0.987
                 }
               ],
-              "price": 0.0075,
-              "change1d": 0.001,
-              "change1w": -0.005,
-              "change1m": -0.1425,
-              "volume": 92286.304888,
-              "volume24hr": 1361.314499,
-              "liquidity": 18333.115822,
+              "price": 0.013,
+              "change1d": 0.0065,
+              "change1w": null,
+              "change1m": -0.132,
+              "volume": 95654.792888,
+              "volume24hr": 4729.802499,
+              "liquidity": 17900.365147,
               "endDate": "2026-12-31",
               "closed": false,
               "active": true,
@@ -2058,20 +1817,20 @@
               "outcomes": [
                 {
                   "label": "Yes",
-                  "price": 0.0015
+                  "price": 0.003
                 },
                 {
                   "label": "No",
-                  "price": 0.9985
+                  "price": 0.997
                 }
               ],
-              "price": 0.0015,
+              "price": 0.003,
               "change1d": null,
-              "change1w": -0.0015,
-              "change1m": -0.0685,
-              "volume": 80966.156409,
-              "volume24hr": 2020.961,
-              "liquidity": 18814.66964,
+              "change1w": null,
+              "change1m": -0.057,
+              "volume": 84942.432409,
+              "volume24hr": 5487.247,
+              "liquidity": 16689.849386,
               "endDate": "2026-12-31",
               "closed": false,
               "active": true,
@@ -2085,20 +1844,20 @@
               "outcomes": [
                 {
                   "label": "Yes",
-                  "price": 0.0015
+                  "price": 0.0005
                 },
                 {
                   "label": "No",
-                  "price": 0.9985
+                  "price": 0.9995
                 }
               ],
-              "price": 0.0015,
-              "change1d": -0.0015,
-              "change1w": 0.001,
-              "change1m": -0.0185,
-              "volume": 100180.112214,
-              "volume24hr": 1691.4235,
-              "liquidity": 20479.710693006,
+              "price": 0.0005,
+              "change1d": -0.002,
+              "change1w": null,
+              "change1m": -0.0165,
+              "volume": 100944.111214,
+              "volume24hr": 2175.6125,
+              "liquidity": 13939.254294006,
               "endDate": "2026-12-31",
               "closed": false,
               "active": true,
@@ -2122,10 +1881,10 @@
               "price": 0.0005,
               "change1d": null,
               "change1w": null,
-              "change1m": -0.001,
+              "change1m": -0.002,
               "volume": 36384.578351,
               "volume24hr": 0,
-              "liquidity": 15717.64511,
+              "liquidity": 19506.68147,
               "endDate": "2026-12-31",
               "closed": false,
               "active": true,
@@ -2149,14 +1908,255 @@
               "price": 0.0005,
               "change1d": null,
               "change1w": null,
-              "change1m": null,
+              "change1m": -0.001,
               "volume": 30926.33268500001,
               "volume24hr": 0,
-              "liquidity": 15548.88276,
+              "liquidity": 19895.26582,
               "endDate": "2026-12-31",
               "closed": false,
               "active": true,
               "label": "$6.50T+"
+            }
+          ]
+        },
+        {
+          "slug": "spx-hit-dec-2026",
+          "title": "What will S&P 500 (SPX) hit by end of December?",
+          "labelZh": "标普 500 年底触及",
+          "group": "equity",
+          "url": "https://polymarket.com/event/spx-hit-dec-2026",
+          "shape": "ladder",
+          "yesSum": 0.089,
+          "volume": 762260.855061,
+          "volume24hr": 18453.545792999998,
+          "liquidity": 109949.450175,
+          "endDate": "2026-12-31",
+          "kind": "multi",
+          "leadLabel": null,
+          "price": null,
+          "change1d": null,
+          "change1w": null,
+          "change1m": null,
+          "nearResolved": true,
+          "busyLabel": "↓ $6,200",
+          "busyPrice": 0.02,
+          "busyChange1d": -0.0295,
+          "markets": [
+            {
+              "id": "1125396",
+              "slug": "spx-hit-4500-low-dec-2026",
+              "question": "Will S&P 500 (SPX) hit $4,500 (LOW) in December?",
+              "groupItemTitle": "↓ $4,500",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.007
+                },
+                {
+                  "label": "No",
+                  "price": 0.993
+                }
+              ],
+              "price": 0.007,
+              "change1d": null,
+              "change1w": -0.004,
+              "change1m": -0.0165,
+              "volume": 133164.313165,
+              "volume24hr": 4245.025,
+              "liquidity": 7725.401935,
+              "endDate": "2026-12-31",
+              "closed": false,
+              "active": true,
+              "label": "↓ $4,500"
+            },
+            {
+              "id": "1125395",
+              "slug": "spx-hit-5200-low-dec-2026",
+              "question": "Will S&P 500 (SPX) hit $5,200 (LOW) in December?",
+              "groupItemTitle": "↓ $5,200",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.0065
+                },
+                {
+                  "label": "No",
+                  "price": 0.9935
+                }
+              ],
+              "price": 0.0065,
+              "change1d": -0.0015,
+              "change1w": -0.005,
+              "change1m": -0.029,
+              "volume": 129591.634332,
+              "volume24hr": 2931.595,
+              "liquidity": 7786.09502,
+              "endDate": "2026-12-31",
+              "closed": false,
+              "active": true,
+              "label": "↓ $5,200"
+            },
+            {
+              "id": "1125394",
+              "slug": "spx-hit-5800-low-dec-2026",
+              "question": "Will S&P 500 (SPX) hit $5,800 (LOW) in December?",
+              "groupItemTitle": "↓ $5,800",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.0125
+                },
+                {
+                  "label": "No",
+                  "price": 0.9875
+                }
+              ],
+              "price": 0.0125,
+              "change1d": -0.001,
+              "change1w": -0.0015,
+              "change1m": -0.02,
+              "volume": 95351.727152,
+              "volume24hr": 602.5475,
+              "liquidity": 17530.08007,
+              "endDate": "2026-12-31",
+              "closed": false,
+              "active": true,
+              "label": "↓ $5,800"
+            },
+            {
+              "id": "3565799",
+              "slug": "spx-hit-6000-low-dec-2026",
+              "question": "Will S&P 500 (SPX) hit $6,000 (LOW) in December?",
+              "groupItemTitle": "↓ $6,000",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.0205
+                },
+                {
+                  "label": "No",
+                  "price": 0.9795
+                }
+              ],
+              "price": 0.0205,
+              "change1d": -0.0125,
+              "change1w": -0.013,
+              "change1m": -0.028,
+              "volume": 27961.708847,
+              "volume24hr": 1456.190229,
+              "liquidity": 4446.40987,
+              "endDate": "2026-12-31",
+              "closed": false,
+              "active": true,
+              "label": "↓ $6,000"
+            },
+            {
+              "id": "1125393",
+              "slug": "spx-hit-6200-low-dec-2026",
+              "question": "Will S&P 500 (SPX) hit $6,200 (LOW) in December?",
+              "groupItemTitle": "↓ $6,200",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.02
+                },
+                {
+                  "label": "No",
+                  "price": 0.98
+                }
+              ],
+              "price": 0.02,
+              "change1d": -0.0295,
+              "change1w": -0.0635,
+              "change1m": -0.041,
+              "volume": 170859.473508,
+              "volume24hr": 7234.358064,
+              "liquidity": 29258.8364,
+              "endDate": "2026-12-31",
+              "closed": false,
+              "active": true,
+              "label": "↓ $6,200"
+            },
+            {
+              "id": "1125386",
+              "slug": "spx-hit-8600-high-dec-2026",
+              "question": "Will S&P 500 (SPX) hit $8,600 (HIGH) in December?",
+              "groupItemTitle": "↑ $8,600",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.0085
+                },
+                {
+                  "label": "No",
+                  "price": 0.9915
+                }
+              ],
+              "price": 0.0085,
+              "change1d": null,
+              "change1w": -0.0085,
+              "change1m": -0.0125,
+              "volume": 52853.344474,
+              "volume24hr": 1598.51,
+              "liquidity": 16497.10648,
+              "endDate": "2026-12-31",
+              "closed": false,
+              "active": true,
+              "label": "↑ $8,600"
+            },
+            {
+              "id": "1125385",
+              "slug": "spx-hit-9300-high-dec-2026",
+              "question": "Will S&P 500 (SPX) hit $9,300 (HIGH) in December?",
+              "groupItemTitle": "↑ $9,300",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.006
+                },
+                {
+                  "label": "No",
+                  "price": 0.994
+                }
+              ],
+              "price": 0.006,
+              "change1d": -0.002,
+              "change1w": -0.0015,
+              "change1m": -0.007,
+              "volume": 16644.535716,
+              "volume24hr": 0,
+              "liquidity": 6007.53744,
+              "endDate": "2026-12-31",
+              "closed": false,
+              "active": true,
+              "label": "↑ $9,300"
+            },
+            {
+              "id": "3565798",
+              "slug": "spx-hit-10000-high-dec-2026",
+              "question": "Will S&P 500 (SPX) hit $10,000 (HIGH) in December?",
+              "groupItemTitle": "↑ $10,000",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.008
+                },
+                {
+                  "label": "No",
+                  "price": 0.992
+                }
+              ],
+              "price": 0.008,
+              "change1d": -0.001,
+              "change1w": -0.006,
+              "change1m": -0.0025,
+              "volume": 2119.4658050000003,
+              "volume24hr": 0,
+              "liquidity": 8690.43171,
+              "endDate": "2026-12-31",
+              "closed": false,
+              "active": true,
+              "label": "↑ $10,000"
             }
           ]
         },
@@ -2167,10 +2167,10 @@
           "group": "equity",
           "url": "https://polymarket.com/event/nyse-marketwide-circuit-breaker-before-2027",
           "shape": "deadline",
-          "yesSum": 0.022,
+          "yesSum": 0.024,
           "volume": 303203.692049,
-          "volume24hr": 3077.322672,
-          "liquidity": 10353.415832008,
+          "volume24hr": 2472.225272,
+          "liquidity": 8658.333922008,
           "endDate": "2027-01-01",
           "kind": "multi",
           "leadLabel": null,
@@ -2180,8 +2180,8 @@
           "change1m": null,
           "nearResolved": true,
           "busyLabel": "December 31",
-          "busyPrice": 0.02,
-          "busyChange1d": -0.007,
+          "busyPrice": 0.0215,
+          "busyChange1d": -0.0055,
           "markets": [
             {
               "id": "7347300",
@@ -2200,11 +2200,11 @@
               ],
               "price": 0.002,
               "change1d": null,
-              "change1w": -0.018,
+              "change1w": -0.017,
               "change1m": null,
               "volume": 6833.905211,
               "volume24hr": 20,
-              "liquidity": 2215.85956,
+              "liquidity": 2324.89709,
               "endDate": "2026-12-19",
               "closed": false,
               "active": true,
@@ -2218,20 +2218,20 @@
               "outcomes": [
                 {
                   "label": "Yes",
-                  "price": 0.02
+                  "price": 0.0215
                 },
                 {
                   "label": "No",
-                  "price": 0.98
+                  "price": 0.9785
                 }
               ],
-              "price": 0.02,
-              "change1d": -0.007,
-              "change1w": -0.016,
-              "change1m": -0.0325,
+              "price": 0.0215,
+              "change1d": -0.0055,
+              "change1w": -0.012,
+              "change1m": -0.0205,
               "volume": 234786.026212,
-              "volume24hr": 3057.322672,
-              "liquidity": 8137.556272008,
+              "volume24hr": 2452.225272,
+              "liquidity": 6333.436832008,
               "endDate": "2027-01-01",
               "closed": false,
               "active": true,
@@ -2244,64 +2244,28 @@
   ],
   "movers": [
     {
-      "slug": "spx-hit-dec-2026",
-      "title": "标普 500 年底触及",
-      "label": "↓ $6,200",
-      "url": "https://polymarket.com/event/spx-hit-dec-2026",
-      "group": "equity",
-      "shape": "ladder",
-      "price": 0.024,
-      "change1d": -0.0775,
-      "volume24hr": 20198.602888,
-      "liquidity": 28420.16977
-    },
-    {
-      "slug": "crude-oil-all-time-high-by",
-      "title": "原油创历史新高",
-      "label": "September 30, 2027",
-      "url": "https://polymarket.com/event/crude-oil-all-time-high-by",
-      "group": "equity",
-      "shape": "deadline",
-      "price": 0.205,
-      "change1d": 0.06,
-      "volume24hr": 9943.460619,
-      "liquidity": 51764.07613555
-    },
-    {
       "slug": "crude-oil-all-time-high-by",
       "title": "原油创历史新高",
       "label": "June 30, 2027",
       "url": "https://polymarket.com/event/crude-oil-all-time-high-by",
       "group": "equity",
       "shape": "deadline",
-      "price": 0.14,
-      "change1d": 0.04,
-      "volume24hr": 17104.342931,
-      "liquidity": 52098.67203628
+      "price": 0.135,
+      "change1d": 0.035,
+      "volume24hr": 18562.352931,
+      "liquidity": 78804.8653602
     },
     {
-      "slug": "crude-oil-all-time-high-by",
-      "title": "原油创历史新高",
-      "label": "December 31, 2027",
-      "url": "https://polymarket.com/event/crude-oil-all-time-high-by",
+      "slug": "spx-hit-dec-2026",
+      "title": "标普 500 年底触及",
+      "label": "↓ $6,200",
+      "url": "https://polymarket.com/event/spx-hit-dec-2026",
       "group": "equity",
-      "shape": "deadline",
-      "price": 0.225,
-      "change1d": 0.025,
-      "volume24hr": 8274.861299,
-      "liquidity": 54438.77595285
-    },
-    {
-      "slug": "nvidias-market-cap-end-of-2026",
-      "title": "英伟达 2026 年末市值",
-      "label": "$4.00-$4.50T",
-      "url": "https://polymarket.com/event/nvidias-market-cap-end-of-2026",
-      "group": "equity",
-      "shape": "exclusive",
-      "price": 0.04,
-      "change1d": 0.018,
-      "volume24hr": 2148.433946,
-      "liquidity": 17814.40674
+      "shape": "ladder",
+      "price": 0.02,
+      "change1d": -0.0295,
+      "volume24hr": 7234.358064,
+      "liquidity": 29258.8364
     },
     {
       "slug": "nvidias-market-cap-end-of-2026",
@@ -2310,34 +2274,34 @@
       "url": "https://polymarket.com/event/nvidias-market-cap-end-of-2026",
       "group": "equity",
       "shape": "exclusive",
-      "price": 0.957,
-      "change1d": -0.0135,
-      "volume24hr": 7866.889776,
-      "liquidity": 22842.903985056
+      "price": 0.944,
+      "change1d": -0.027,
+      "volume24hr": 10154.714443,
+      "liquidity": 31004.258046316
     },
     {
-      "slug": "largest-company-end-of-december-2026",
-      "title": "2026 年末市值最大公司",
-      "label": "Apple",
-      "url": "https://polymarket.com/event/largest-company-end-of-december-2026",
+      "slug": "nvidias-market-cap-end-of-2026",
+      "title": "英伟达 2026 年末市值",
+      "label": "$4.00-$4.50T",
+      "url": "https://polymarket.com/event/nvidias-market-cap-end-of-2026",
       "group": "equity",
       "shape": "exclusive",
-      "price": 0.9785,
-      "change1d": -0.01,
-      "volume24hr": 39876.029996,
-      "liquidity": 55419.671173823
+      "price": 0.047,
+      "change1d": 0.022,
+      "volume24hr": 7153.346207,
+      "liquidity": 16933.61658
     },
     {
-      "slug": "largest-company-end-of-december-2026",
-      "title": "2026 年末市值最大公司",
-      "label": "NVIDIA",
-      "url": "https://polymarket.com/event/largest-company-end-of-december-2026",
+      "slug": "spx-hit-dec-2026",
+      "title": "标普 500 年底触及",
+      "label": "↓ $6,000",
+      "url": "https://polymarket.com/event/spx-hit-dec-2026",
       "group": "equity",
-      "shape": "exclusive",
-      "price": 0.0135,
-      "change1d": 0.0095,
-      "volume24hr": 39459.750208,
-      "liquidity": 103464.646279262
+      "shape": "ladder",
+      "price": 0.0205,
+      "change1d": -0.0125,
+      "volume24hr": 1456.190229,
+      "liquidity": 4446.40987
     }
   ],
   "missing": [
