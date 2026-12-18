@@ -9,7 +9,8 @@
   background: var(--bg-card);
   font-size: 14px;
 }
-.idk-stress[data-active=true] { border-color: var(--warm-ink); }
+.idk-stress[data-tone] { border-inline-start: 4px solid var(--signal); }
+.idk-stress-current strong, .idk-stress .idk-stress-chart { color: var(--signal); }
 
 .idk-stress-head > div, .idk-stress-title, .idk-stress-current, .idk-stress-empty { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; }
 .idk-stress .idk-stress-title { text-decoration: none; font-size: 15px; font-weight: 600; gap: 4px; }

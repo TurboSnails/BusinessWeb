@@ -39,7 +39,10 @@ export function signalOf(r: Reading, board: Board) {
 }
 
 export function marketFocus(board: Board) {
-  const signals = board.readings.map(r => ({ id: r.id, ...signalOf(r, board) }))
+  const signals = board.readings.map(r => {
+    const signal = signalOf(r, board)
+    return { id: r.id, index: r.metrics.indexOf(signal.metric), ...signal }
+  })
   const alert = signals.find(s => s.tone === 'risk') ?? signals.find(s => s.tone === 'watch')
   const breadth = signals.find(s => s.id === 'trend' && s.status === '宽度过半')
   const focus = alert ?? breadth
@@ -54,7 +57,7 @@ export function marketFocus(board: Board) {
     valuation: '复核盈利假设和安全边际，避免只凭短期涨幅追高。',
     themes: '检查行业集中度和持仓重合度。',
   }
-  return { tone, fact, action: actions[focus.id], date: last[0] }
+  return { tone, fact, action: actions[focus.id], date: last[0], dimension: focus.id, index: focus.index }
 }
 
 // 只用综合策略的正式档定目标，日线用于交叉核对。月中诊断与全球压力均不改仓位。

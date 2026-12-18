@@ -30,12 +30,15 @@ function GlobalTable({ boards }: {boards: Board[]}) {
     </tr></thead><tbody>{order.map((id, i) => <tr key={id}><th scope="row">{headings[id]}</th>
       {boards.map(b => {
         const { status, tone, metric: m, last: v } = signalOf(b.readings[i], b)
-        return <td key={b.market}><Link to={topics(b.market)[id].to} aria-label={markets[b.market]+headings[id]+'专题'}><Signal tone={tone}>{status}</Signal>{v && <><small>{m.label}</small><b>{number(v[1])}{m.unit}</b><small>{v[0]}</small></>}</Link></td>
+        return <td key={b.market} data-tone={tone}><Link to={topics(b.market)[id].to} aria-label={markets[b.market]+headings[id]+'专题'}><Signal tone={tone}>{status}</Signal>{v && <><small>{m.label}</small><b>{number(v[1])}{m.unit}</b><small>{v[0]}</small></>}</Link></td>
       })}
     </tr>)}</tbody></table></div>
   </section>
 }
-function Single({ current, market, posture, refresh, ...controls }: {refresh:number; current?: Board; market: Market; posture?: ReturnType<typeof useDeskPosture>} & RangeControls) {
+function Single({ tools, notice, current, market, posture, refresh, ...controls }: RangeControls & {
+  tools: React.ReactNode; notice: React.ReactNode; refresh: number
+  current?: Board; market: Market; posture?: ReturnType<typeof useDeskPosture>
+}) {
   const [history, setHistory] = useState(() => historyFor(market))
   const [view, setView] = useState<Saved>()
   const [writing, setWriting] = useState(false)
@@ -60,18 +63,22 @@ function Single({ current, market, posture, refresh, ...controls }: {refresh:num
     } catch { setMessage('无法移除，请检查本机存储权限。') }
   }
   return <>
-    <div className="idk-row idk-history">
-      <label>历史回看 <select value={view?.stamp ?? ''} onChange={e => {
-        setView(history.records.find(r=>String(r.stamp)===e.target.value))
-        setConfirm(false); setWriting(false); setMessage('')
-      }}>
-        <option value="">最新数据</option>
-        {history.records.map(r=><option value={r.stamp} key={r.stamp}>{r.day} · {new Date(r.stamp).toLocaleTimeString('zh-CN',{ hour12:false })}</option>)}
-      </select></label>
-      {!view && board && <a href="#strategy-health">策略监测 ↓</a>}
-      {view ? <button className="idk-action" onClick={()=>{setView(undefined);setConfirm(false)}}>返回最新</button>
-        : <button className="idk-action" aria-expanded={writing} disabled={!canSave} onClick={()=>{setWriting(!writing);setMessage('')}}><BookmarkPlus size={16} aria-hidden="true"/> 保存本次复盘</button>}
+    <div className="idk-toolbar">
+      {tools}
+      <div className="idk-row idk-history">
+        <label>历史回看 <select value={view?.stamp ?? ''} onChange={e => {
+          setView(history.records.find(r=>String(r.stamp)===e.target.value))
+          setConfirm(false); setWriting(false); setMessage('')
+        }}>
+          <option value="">最新数据</option>
+          {history.records.map(r=><option value={r.stamp} key={r.stamp}>{r.day} · {new Date(r.stamp).toLocaleTimeString('zh-CN',{ hour12:false })}</option>)}
+        </select></label>
+        {!view && board && <a href="#strategy-health">策略监测 ↓</a>}
+        {view ? <button className="idk-action" onClick={()=>{setView(undefined);setConfirm(false)}}>返回最新</button>
+          : <button className="idk-action" aria-expanded={writing} disabled={!canSave} onClick={()=>{setWriting(!writing);setMessage('')}}><BookmarkPlus size={16} aria-hidden="true"/> 保存本次复盘</button>}
+      </div>
     </div>
+    {notice}
     {writing && <div className="idk-block">
       <label>本周判断与下次要验证的事（选填）<textarea maxLength={240} rows={3} value={note} onChange={e=>setNote(e.target.value)}/></label>
       <p>在本机保存当前市场的六维数据、情绪与成交榜单、全球压力读数{current?.cnContext && '、股息差和深证成指象限'}{posture?.data && '、宏观攻守档位'}和笔记。不会保存策略监测、持仓或情景假设。</p>
@@ -121,15 +128,19 @@ function RegionView({ region, ...controls }: { region: Region } & RangeControls)
   const busy = !result && !failed
   const empty = failed || result?.every(b=>!b.stress && b.readings.every(r=>!r.metrics.length))
   const missing = new Set(result?.flatMap(b=>b.unavailable)).size
-  return <>
-    <div className="idk-row idk-tools">
+  const tools = <div className="idk-row idk-tools">
       <nav aria-label="选择市场">{([...regions,'global'] as const).map(m=><Link key={m} to={deskUrl(m)} aria-current={region===m?'page':undefined}>{m==='global'?'全球':m==='us'?'SPY':m==='qqq'?'QQQ':markets[m]}</Link>)}</nav>
       <button type="button" disabled={busy} className="idk-refresh" onClick={()=>retry(n=>n+1)}><RefreshCw size={15} aria-hidden="true"/>{empty||missing?'重试':'刷新'}</button>
     </div>
+  const notice = <>
     {busy && <p className="idk-loading" role="status">正在读取市场数据…</p>}
     {empty ? <p role="alert">暂时无法读取市场数据，请重试。已保存的复盘仍可回看。</p>
       : missing > 0 && <p role="status">有 {missing} 份数据暂不可用。其余指标按各自日期展示。</p>}
+  </>
+  return <>
     {region === 'global' ? <>
+      <div className="idk-toolbar">{tools}</div>
+      {notice}
       {result && !empty && <>
         <DecisionBrief boards={result} posture={posture.data === null ? null : posture.data?.summary} refresh={refresh}/>
         <GlobalStress signal={result[0]?.stress}/>
@@ -138,7 +149,7 @@ function RegionView({ region, ...controls }: { region: Region } & RangeControls)
       </>}
       <DeskHealth refresh={refresh}/>
     </> :
-      <Single {...controls} refresh={refresh} posture={showPosture ? posture : undefined} market={region} current={!empty ? result?.[0] : undefined}/>}
+      <Single tools={tools} notice={notice} {...controls} refresh={refresh} posture={showPosture ? posture : undefined} market={region} current={!empty ? result?.[0] : undefined}/>}
   </>
 }
 export default function InvestmentDashboard() {

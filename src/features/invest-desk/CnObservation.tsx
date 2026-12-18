@@ -11,13 +11,14 @@ function Dividend({ data, day }: { data: NonNullable<CnContext['dividend']>; day
   const { latest: now, history } = data
   const ref = dividendReference(data)
   const late = age(day, now.date) > 5
+  const tone = late || !ref ? 'unknown' : ref.weak ? 'watch' : 'neutral'
   const series = [...history, now]
   const max = Math.max(...series.map(p => p.spread), 0)
   const min = Math.min(...series.map(p => p.spread), 0)
   const y = (n: number) => 94 - (n - min) * 83 / (max - min || 1)
   return <>
-    <div className="idk-row"><strong>{spreadText(now.spread)} <small>个百分点</small></strong>
-      <Signal tone={late || !ref ? 'unknown' : ref.weak ? 'watch' : 'neutral'}>
+    <div className="idk-row cn-reading" data-tone={tone}><strong>{spreadText(now.spread)} <small>个百分点</small></strong>
+      <Signal tone={tone}>
         {late ? '待更新' : !ref ? '历史不足' : ref.weak ? '低于两条参考线' : '未触发防守参考'}
       </Signal>
     </div>
@@ -48,15 +49,18 @@ function Quadrant({ points, day }: { points: CnContext['quadrant']; day: string 
   const index = Math.min(selected ?? points.length - 1, points.length - 1)
   const [pe, amt, date, rawPe, rawAmt] = points[index]
   const late = age(day, last[2]) > 5
+  const tone = late ? 'unknown' : pe > 50 && amt > 50 ? 'watch' : 'neutral'
   const level = (p: number) => p > 50 ? '偏高' : p < 50 ? '偏低' : '居中'
   return <>
-    <div className="idk-row"><strong>{number(pe)}% × {number(amt)}%</strong>
-      <Signal tone={late ? 'unknown' : pe > 50 && amt > 50 ? 'watch' : 'neutral'}>{late ? '待更新' : '同日分位'}</Signal>
+    <div className="idk-row cn-reading" data-tone={tone}>
+      <strong><small>市盈率 </small>{number(pe)}% <small>× 成交额 </small>{number(amt)}%</strong>
+      <Signal tone={tone}>{late ? '待更新' : tone === 'watch' ? '双高分位' : '同日分位'}</Signal>
     </div>
     <p>市盈率 {rawPe.toFixed(4)} 倍 · 成交额 {number(rawAmt)} 亿元</p>
     <small>最新同日 {last[2]} · {points.length} 个历史点{late && ' · 距复核日 ' + age(day,last[2]) + ' 天'}</small>
     <svg viewBox="0 0 320 148" role="img" aria-label="深证成指市盈率与成交额三年滚动分位散点图">
-      <rect x="38" y="9" width="262" height="110" fill="var(--accent-soft)" />
+      <rect x="38" y="9" width="262" height="110" fill="var(--cn-base)" />
+      <rect x="169" y="9" width="131" height="55" fill="var(--cn-high)" />
       <path d="M169 9V119 M38 64H300" stroke="currentColor" opacity=".4" strokeDasharray="4 3" />
       {[0,50,100].map(n => <g key={n}><text x={38+n*2.62} y="133" textAnchor="middle">{n}%</text><text x="33" y={123-n*1.1} textAnchor="end">{n}%</text></g>)}
       <text x="44" y="21">成交额 ↑</text><text x="295" y="113" textAnchor="end">市盈率 →</text>
@@ -69,7 +73,7 @@ function Quadrant({ points, day }: { points: CnContext['quadrant']; day: string 
     </div>
     <p aria-live="polite">{date} · 估值{level(pe)}，成交额{level(amt)}</p>
     <details><summary>分位口径与来源</summary>
-      指数全景 399001.SZ，横轴为市盈率（蛋卷），纵轴为成交额（国证）。各自取近 3 年滚动分位，以 50% 为中线，只配对同日真实观测。拖动滑块回看，橙点为选中日期。
+      指数全景 399001.SZ，横轴为市盈率（蛋卷），纵轴为成交额（国证）。各自取近 3 年滚动分位，以 50% 为中线，只配对同日真实观测。拖动滑块回看，浅橙底表示两项均高于 50% 分位，橙点为选中日期。
       <a href={import.meta.env.BASE_URL + 'index-panorama/#/index/399001.SZ'}>打开深证成指位置全景 ↗</a>
     </details>
   </>

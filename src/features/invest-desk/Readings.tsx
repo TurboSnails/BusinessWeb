@@ -36,6 +36,7 @@ export function Headline({ board, range, setRange, children }: { children?: Reac
   const first = pts[0]
   const recent = end && age(day, end[0]) <= 5
   const high = Math.max(...pts.map(p => p[1]))
+  const change = end && first && pts.length > 1 ? (end[1]/first[1]-1)*100 : null
   const { late, items } = summarize(board)
   const usable = board.readings.filter(r => signalOf(r, board).tone !== 'unknown').length
   return <div className="idk-hero">
@@ -45,7 +46,7 @@ export function Headline({ board, range, setRange, children }: { children?: Reac
         {[20,60,120,250].map(n => <button key={n} type="button" aria-pressed={range===n} onClick={()=>setRange(n)}>{n}日</button>)}
       </div></div>
       {end && first ? <>
-        <div className="idk-level">{fund && '$'}{number(end[1])} <span>{pts.length > 1 ? signed((end[1]/first[1]-1)*100)+'%' : '—'}</span></div>
+        <div className="idk-level">{fund && '$'}{number(end[1])} <span>区间涨跌 <b>{change === null ? '—' : signed(change)+'%'}</b></span></div>
         <Line points={pts} large />
         <div className="idk-row"><small>{first[0]}</small><small>{pts.length - 1} 个交易日 · {fund ? '复权收盘' : '价格指数'}</small><small>{end[0]}{!recent && ' · 待更新'}</small></div>
       </> : <p>暂无有效指数日线</p>}
@@ -65,20 +66,34 @@ export function Readings({ board, previous, archived, children }: { children?: R
   const open = (kind:DetailKey, index?:number) => setDetail({kind,index})
   const { moves } = summarize(board)
   const links = topics(board.market)
+  const [filter, setFilter] = useState<Tone>()
+  const signals = readings.map(reading => ({ reading, ...signalOf(reading, board) }))
+  const active = signals.some(s => s.tone === filter) ? filter : undefined
+  const visible = active ? signals.filter(s => s.tone === active) : signals
   return <>
-    <div className="idk-row idk-caption"><h2>六维观察</h2><div className="idk-key">{(Object.keys(toneNames) as Tone[]).map(t => <Signal key={t} tone={t}/>)}</div></div>
-    <div className="idk-grid">{readings.map(r => {
+    <div className="idk-row idk-caption">
+      <h2>六维观察</h2>
+      <div className="idk-key" role="group" aria-label="按信号筛选观察维度">
+        <button type="button" aria-pressed={!active} onClick={() => setFilter(undefined)}>全部 <b>{signals.length}</b></button>
+        {(Object.keys(toneNames) as Tone[]).map(tone => {
+          const count = signals.filter(s => s.tone === tone).length
+          return <button type="button" key={tone} data-tone={tone} disabled={!count}
+            aria-pressed={tone === active} onClick={() => setFilter(tone === active ? undefined : tone)}>
+            <Signal tone={tone}/> <b>{count}</b>
+          </button>
+        })}
+      </div>
+    </div>
+    <div className="idk-grid">{visible.map(({ reading: r, status, tone, metric: m, last }) => {
       const Icon = icons[r.id]
-      const { status, tone, metric: m, last } = signalOf(r, board)
       const old = previous?.readings.find(x => x.id === r.id)?.metrics.find(item => item.label === m?.label)
       const oldPoint = old?.points.at(-1)
       const link = links[r.id]
       const rolling = board.market === 'qqq' && m?.label === '纳指100远期PE' ? r.metrics[0].points.at(-1) : undefined
       return <article key={r.id} className="idk-tile" data-tone={tone}>
         <button type="button" className="idk-topic" aria-haspopup="dialog" onClick={()=>open(r.id)} aria-label={'查看'+headings[r.id]+'详情'}>
-        <span className="idk-row"><b><Icon size={17} aria-hidden="true"/>{headings[r.id]}</b>
+        <span className="idk-row idk-tile-head"><b><Icon size={17} aria-hidden="true"/>{headings[r.id]}</b>
           <Signal tone={tone}>{status}</Signal></span>
-        <span className="idk-question">{link.question}</span>
         {m && last ? <>
           <span className="idk-label">{m.label}</span>
           <span className="idk-row"><strong>{number(last[1])}<small>{m.unit}</small></strong>{rolling && rolling[0] === last[0] ? <small>滚动 PE {number(rolling[1])} 倍</small> : <Line points={m.points.slice(-40)}/>}</span>
@@ -86,6 +101,7 @@ export function Readings({ board, previous, archived, children }: { children?: R
             ? '较上次保存 '+ signed(last[1]-oldPoint[1]) + (m.unit === '%' ? '个百分点' : m.unit) : deltaText(m, day)}</span>
           <time>{last[0]}</time></span>
         </> : <span className="idk-label">{r.observation}</span>}
+        <span className="idk-question">{link.question}</span>
         <span className="idk-destination">位置与走势 ›</span>
         </button>
         <Link className="idk-evidence" to={link.to} aria-label={headings[r.id]+' · '+link.title}>{link.title} <ArrowUpRight size={14} aria-hidden="true"/></Link>
