@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { isStaticToolPath } from './notesLinks'
-import { INVEST_DESKS, INVEST_GROUPS, NAV_ITEMS, SEARCHABLE_PAGES, WORKBENCH_TOOLS, deskOfGroup, entryLabel, findInvestEntry, findSearchablePage, investSearchExtras, isNavActive, resolveInvestTarget, searchPages, tabFamily, tabLabel, topLevelLinks, type HubGroup, type HubLink } from './siteMap'
+import { INVEST_DESKS, INVEST_GROUPS, NAV_ITEMS, SEARCHABLE_PAGES, WORKBENCH_TOOLS, deskOfGroup, entryLabel, findInvestEntry, findSearchablePage, investSearchExtras, isNavActive, resolveInvestTarget, searchPages, tabFamily, topLevelLinks, type HubGroup, type HubLink } from './siteMap'
 
 const appSource = readFileSync(resolve(__dirname, '../App.tsx'), 'utf8')
 
@@ -80,7 +80,7 @@ describe('INVEST_GROUPS', () => {
   })
 
   it('任务、组和入口各有唯一归属，个人信息和公开持仓分开', () => {
-    expect(INVEST_DESKS.map(d => d.id)).toEqual(['plan', 'company', 'industry', 'midterm', 'market', 'funds', 'lab', 'library'])
+    expect(INVEST_DESKS.map(d => d.id)).toEqual(['plan', 'company', 'industry', 'midterm', 'market', 'news', 'funds', 'lab', 'library'])
     expect(new Set(INVEST_GROUPS.map(g => g.id)).size).toBe(INVEST_GROUPS.length)
     expect(paths('personal')).toEqual(['/invest/my-plan?view=local', '/invest/returns', '/invest/portfolio-risk', '/invest/decision-quality', '/money-freedom'])
     expect(paths('portfolio')).toEqual(['/invest/my-plan', '/invest/my-rules', '/investment-plan-2026'])
@@ -90,7 +90,8 @@ describe('INVEST_GROUPS', () => {
     expect(groupIds('company')).toEqual(['research', 'tools', 'candidates'])
     expect(groupIds('industry')).toEqual(['industry'])
     expect(groupIds('midterm')).toEqual(['midterm'])
-    expect(groupIds('market')).toEqual(['today', 'news', 'third-party'])
+    expect(groupIds('market')).toEqual(['today', 'third-party'])
+    expect(groupIds('news')).toEqual(['news', 'events'])
     expect(groupIds('funds')).toEqual(['index', 'funds', 'execution', 'bond-option'])
     expect(groupIds('lab')).toEqual(['verify', 'lab-observe', 'signals'])
     expect(groupIds('library')).toEqual(['rules', 'related', 'fixed-income', 'archived'])
@@ -108,7 +109,7 @@ describe('INVEST_GROUPS', () => {
     expect(paths('today')[0]).toBe('/watch')
     expect(paths('today').indexOf('/invest/macro-masters')).toBeGreaterThan(paths('today').indexOf('/watch'))
     const company = INVEST_DESKS.find(d => d.id === 'company')!
-    expect(company.groups.map(g => company.stages?.[g.id])).toEqual(['发现', '估值', '验证与财报'])
+    expect(company.groups.map(g => company.stages?.[g.id])).toEqual(['发现', '估值', '验证'])
     for (const desk of INVEST_DESKS) {
       for (const id of Object.keys(desk.stages ?? {})) expect(desk.groups.some(g => g.id === id), `${desk.id}.${id}`).toBe(true)
     }
@@ -131,11 +132,18 @@ describe('INVEST_GROUPS', () => {
     expect(paths('related')).toContain('/invest/blogger-views')
   })
 
-  it('候选与决策：候选池一个入口，研究筛出、机会雷达、财报日历作页签', () => {
-    expect(paths('candidates')).toEqual(['/candidates', '/candidates?tab=research', '/radar', '/earnings'])
+  it('候选与决策：候选池一个入口，研究筛出、机会雷达作页签', () => {
+    expect(paths('candidates')).toEqual(['/candidates', '/candidates?tab=research', '/radar'])
     expect(top('candidates')).toEqual(['/candidates'])
-    expect(tabsOf('/radar').map(p => p)).toEqual(['/candidates', '/candidates?tab=research', '/radar', '/earnings'])
-    expect(tabLabel(groupOf('candidates').links.find(l => l.path === '/earnings')!)).toBe('财报日历')
+    expect(tabsOf('/radar').map(p => p)).toEqual(['/candidates', '/candidates?tab=research', '/radar'])
+  })
+
+  it('新闻与事件：财经热点讲已发生的，财报日历讲将发生的，各自独立成页', () => {
+    expect(paths('news')).toEqual(['/invest/news'])
+    expect(paths('events')).toEqual(['/earnings'])
+    expect(findInvestEntry('/earnings')?.group.id).toBe('events')
+    expect(deskOfGroup('events')?.title).toBe('新闻与事件')
+    for (const q of ['财报日历', '财报前瞻', '新闻', '热点']) expect(searchPages(q).length, q).toBeGreaterThan(0)
   })
 
   it('页签只挂在同组的组长下，组长自己不是页签；每组最多六个入口', () => {

@@ -96,7 +96,7 @@ export const INVEST_DESKS: InvestDesk[] = [
   },
   {
     id: 'company', title: '公司研究', compact: '公司', question: '企业靠什么赚钱，估值隐含什么，下一份财报要核实什么？',
-    stages: { research: '发现', tools: '估值', candidates: '验证与财报' },
+    stages: { research: '发现', tools: '估值', candidates: '验证' },
     groups: [
       {
         id: 'research', title: '公司研究与数据',
@@ -123,7 +123,6 @@ export const INVEST_DESKS: InvestDesk[] = [
           { path: '/candidates', label: '候选池', short: '我的候选与研究筛出', family: { label: '我的候选池', short: '排序、备注、决策记录与云同步' }, desc: '我的候选池（备注、排序、决策记录、云同步）与按历史情景门槛筛选的研究公司，一键进入估值、DCF 与网格' },
           { path: '/candidates?tab=research', label: '研究筛出', short: '按情景盈亏比筛的研究公司', tabOf: '/candidates', desc: '按历史情景门槛（情景盈亏比与假设期望收益）筛出的研究公司，标出评级冲突；候选池的页签' },
           { path: '/radar', label: '机会雷达', short: '价值回归与快速增长短名单', tabOf: '/candidates', desc: '先按林奇分类，再分两条线筛：价值回归看正常盈利与 DCF 买入参考价，快速增长看增速持续与 PE 压力条件，护城河与财务稳健加减分；周期型与困境反转型不进主线。每日更新，可一键加入候选池' },
-          { path: '/earnings', label: '财报前瞻', tab: '财报日历', short: '财报日、预期与待验证', tabOf: '/candidates', desc: '公司库未来六周财报日历（盘前 / 盘后、是否确认）、一致预期与近四季超预期幅度、已公布结果，附站内评级、三情景与「这次要验证什么」' },
         ],
       },
     ],
@@ -160,7 +159,7 @@ export const INVEST_DESKS: InvestDesk[] = [
   },
   {
     id: 'market', title: '市场观察', compact: '市场', question: '市场发生了什么，哪些变化值得进一步核实？',
-    stages: { today: '行情与宏观', news: '行情与宏观', 'third-party': 'A 股情绪' },
+    stages: { today: '行情与宏观', 'third-party': 'A 股情绪' },
     groups: [
       {
         id: 'today', title: '市场与周期',
@@ -175,13 +174,6 @@ export const INVEST_DESKS: InvestDesk[] = [
         ],
       },
       {
-        id: 'news', title: '新闻热点',
-        hint: '最近一周的财经要闻按事件归类；盘中实时快讯在美股数据中心。',
-        links: [
-          { path: '/invest/news', label: '财经热点', short: '最近一周要闻，按事件归类', desc: '华尔街见闻最近 7 天的文章、热榜与重要快讯，同一事件的报道归在一起，分宏观与央行、政策与监管、公司与财报等六类；可按市场、六个中线题材、作者组合与关键词筛选；只列标题与摘录，点开读原文；每天更新两次，不构成投资建议' },
-        ],
-      },
-      {
         id: 'third-party', title: 'A 股复盘',
         hint: '从市场宽度看到板块和情绪。两种情绪视图使用公开行情，与平台官方无关。',
         links: [
@@ -190,6 +182,26 @@ export const INVEST_DESKS: InvestDesk[] = [
           { path: '/limit-up-analysis', label: '涨停板块', short: '每日涨停按概念归类', desc: '每日涨停股按概念板块归类，含连板与涨停原因' },
           { path: '/market-mood', label: '开盘啦', short: '涨跌分布与短线情绪', desc: '收盘后的短线情绪：综合强度、涨跌分布、涨停与连板晋级、活跃股、大幅回撤、风向标、权重与融资余额' },
           { path: '/ths-mood', label: '同花顺', short: '从连板与涨停观察情绪', desc: '收盘后的情绪指数与情绪状态、涨跌分布、盘面评分与强弱指数、短线风向标、涨停封成比、涨停分析与近 10 日涨停数' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'news', title: '新闻与事件', compact: '新闻', question: '这周发生了什么，接下来哪些日子要盯？',
+    stages: { news: '已发生', events: '将发生' },
+    groups: [
+      {
+        id: 'news', title: '新闻热点',
+        hint: '最近一周的财经要闻按事件归类；盘中实时快讯在美股数据中心。',
+        links: [
+          { path: '/invest/news', label: '财经热点', short: '最近一周要闻，按事件归类', desc: '华尔街见闻最近 7 天的文章、热榜与重要快讯，同一事件的报道归在一起，分宏观与央行、政策与监管、公司与财报等六类；可按市场、六个中线题材、作者组合与关键词筛选；只列标题与摘录，点开读原文；每天更新两次，不构成投资建议' },
+        ],
+      },
+      {
+        id: 'events', title: '事件日历',
+        hint: '接下来几周的财报日；各题材的政策、数据与学术会议节点在热门题材的事件日历里。',
+        links: [
+          { path: '/earnings', label: '财报日历', short: '财报日、预期与待验证', desc: '原名财报前瞻：公司库未来六周财报日历（盘前 / 盘后、是否确认）、一致预期与近四季超预期幅度、已公布结果，附站内评级、三情景与「这次要验证什么」' },
         ],
       },
     ],
@@ -339,7 +351,7 @@ export function resolveInvestTarget(section: string | null, groupId: string): { 
 /** 重排前的任务名，按组记录：投资内搜索仍能用旧名找到 */
 const LEGACY_DESK_TITLE: Record<string, string> = {
   portfolio: '组合与风险', mandate: '组合与风险', personal: '组合与风险',
-  today: '市场环境', news: '市场环境', 'third-party': '市场环境',
+  today: '市场环境', news: '市场环境 新闻', events: '候选与跟踪 财报', 'third-party': '市场环境',
   research: '公司与产业', industry: '公司与产业 产业链与竞争', midterm: '公司与产业 中线题材',
   tools: '估值分析', index: '估值分析', candidates: '候选与跟踪',
   funds: '基金与交易', execution: '基金与交易', 'bond-option': '基金与交易 交易与模拟',
@@ -351,7 +363,7 @@ const PAGE_ALIASES: Record<string, string[]> = {
   '/candidates': ['观察池', '自选'],
   '/invest/news': ['热点', '新闻', '头条', '快讯', '华尔街见闻', '要闻'],
   '/candidates?tab=research': ['情景盈亏比'],
-  '/earnings': ['财报日历', '业绩前瞻', '财报'],
+  '/earnings': ['财报日历', '财报前瞻', '业绩前瞻', '财报', '事件'],
   '/dcf': ['公司估值', '现金流折现', '合理价'],
   '/valuation': ['公司估值', '六方法'],
   '/jixing': ['螺丝钉', '星级'],

@@ -158,7 +158,7 @@ describe('SectionChrome 同组切换条', () => {
     renderAt('/candidates')
     expect(texts().slice(3)).toEqual(['候选池'])
     const links = within(screen.getByRole('navigation', { name: '页签' })).getAllByRole('link')
-    expect(links.map(a => a.getAttribute('href'))).toEqual(['/candidates', '/radar', '/earnings'])
+    expect(links.map(a => a.getAttribute('href'))).toEqual(['/candidates', '/radar'])
     cleanup()
     renderAt('/candidates?tab=research')
     expect(texts().at(-1)).toBe('研究筛出')

@@ -28,12 +28,12 @@ const planSections = [
 ] as const
 
 const icons: Record<string, LucideIcon> = {
-  plan: PieChart, company: Building2, industry: Network, midterm: Flame, market: ChartLine, funds: Layers, lab: FlaskConical, library: BookOpen,
+  plan: PieChart, company: Building2, industry: Network, midterm: Flame, market: ChartLine, news: Newspaper, funds: Layers, lab: FlaskConical, library: BookOpen,
 }
 
 // 按目标地址统一入口图标，目录与搜索结果共用。
 const entryIcons: Record<string, LucideIcon> = {
-  '/candidates?tab=research': ListChecks, '/radar': Radar, '/earnings': CalendarDays,
+  '/candidates?tab=research': ListChecks, '/radar': Radar, '/earnings': CalendarDays, '/invest/news': Newspaper,
   '/invest/index-valuation?tab=bogle': Calculator, '/monitor?tab=market-cycle': RefreshCw,
   '/invest/my-rules': ShieldCheck, '/investment-plan-2026': CalendarDays, '/invest/my-plan': PieChart,
   '/research-notes': Building2, '/invest/us-data': Database, '/invest/national-team': Landmark,
