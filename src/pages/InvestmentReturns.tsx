@@ -1,13 +1,13 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowLeftRight, FileSpreadsheet, Plus, Wallet } from 'lucide-react'
+import { ArrowRight, FileSpreadsheet, Plus, Wallet, Landmark, CalendarDays, ArrowUpRight, DatabaseBackup, BookOpen } from 'lucide-react'
 import { Page } from '../components/ui'
 import { localToday } from '../features/invest-start/checks'
-import { type Ledger, type Entry } from '../features/return-attribution/types'
+import { type Ledger, type Entry, type Position } from '../features/return-attribution/types'
 import { calculate } from '../features/return-attribution/engine'
 import { STORAGE_KEY } from '../features/return-attribution/storage'
 import { example, readBook, revise, saveBook } from '../features/return-attribution/book'
-import { Summary } from '../features/return-attribution/Summary'
+import { ExamplePreview, Summary } from '../features/return-attribution/Summary'
 import { Journal, Backup } from '../features/return-attribution/LedgerTools'
 import { PerformancePanel } from '../features/return-attribution/PerformancePanel'
 import { BENCHMARKS } from '../features/return-attribution/benchmarkData'
@@ -20,6 +20,33 @@ import '../features/return-attribution/returns.css'
 
 type Panel = 'home' | 'example' | 'marks' | 'flows' | 'plan' | 'backup' | 'import' | 'entry' | 'opening'
 
+const sampleTotals = calculate(example).totals
+const sections = [
+  ['attribution', '收益拆解'], ['positions', '我的持仓'], ['performance', '收益率与基准'], ['journal', '交易流水'],
+] as const
+
+function LedgerNav() {
+  const [active, setActive] = useState<string>('attribution')
+  useEffect(() => {
+    function sync() {
+      let selected = 'attribution'
+      for (const [id] of sections) {
+        const el = document.getElementById(id)
+        if (el && el.getBoundingClientRect().top <= 150) selected = id
+      }
+      if (window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) selected = 'journal'
+      setActive(selected)
+    }
+    sync()
+    window.addEventListener('scroll', sync, { passive: true })
+    window.addEventListener('resize', sync)
+    return () => { window.removeEventListener('scroll', sync); window.removeEventListener('resize', sync) }
+  }, [])
+  return <nav className="ra-jumps" aria-label="账本目录">
+    {sections.map(([id, label]) => <Link key={id} to={'#' + id} aria-current={active === id ? 'location' : undefined}>{label}</Link>)}
+  </nav>
+}
+
 export default function InvestmentReturns() {
   const today = localToday()
   const [book, setBook] = useState(() => readBook(today))
@@ -27,6 +54,7 @@ export default function InvestmentReturns() {
   const [benchmark, setBenchmark] = useState(BENCHMARKS[0])
   const [initial, setInitial] = useState<Entry>()
   const [message, setMessage] = useState('')
+  const [journal, setJournal] = useState<{ security?: Position; revision: number }>({ revision: 0 })
   const [stale, setStale] = useState(false)
   const start = useRef<HTMLDivElement>(null)
   const demo = panel === 'example'
@@ -46,6 +74,7 @@ export default function InvestmentReturns() {
   function open(p: Panel, entry?: Entry) {
     setMessage('')
     setInitial(entry)
+    setJournal({ revision: 0 })
     setPanel(p)
     start.current?.focus({ preventScroll: true })
     start.current?.scrollIntoView?.({ block: 'nearest' })
@@ -69,6 +98,10 @@ export default function InvestmentReturns() {
   function saveEntry(e: Entry) {
     return persist(revise(ledger, e.id, e))
   }
+  const showJournal = (position: Position) => {
+    setJournal(prev => ({ security: position, revision: prev.revision + 1 }))
+    requestAnimationFrame(() => document.getElementById('journal')?.scrollIntoView?.({ block: 'start' }))
+  }
   const entry = <button className="ra-btn ra-primary" onClick={() => open('entry')}><Plus size={17} />记一笔</button>
   const plan = <button className="ra-btn" onClick={() => open('plan')}><Wallet size={16} />从本机计划带入</button>
   const csv = <button className="ra-btn" onClick={() => open('import')}><FileSpreadsheet size={16} />导入 CSV</button>
@@ -81,9 +114,9 @@ export default function InvestmentReturns() {
         <p>{hasRows ? ledger.entries[0].date + ' 至 ' + ledger.asOf + ' · 人民币元' : '持仓、现金与交易流水 · 人民币计价'}</p>
       </div>
       {demo ? <button className="ra-btn" onClick={cancel}>返回我的账本</button> : home && <div className="ra-actions">
-        <Link className="ra-text" to="/invest/portfolio-risk">组合底层风险 ↗</Link>
-        <button className="ra-text" onClick={() => open('example')}>查看演示</button>
-        {(!book.error || book.raw !== null) && <button className="ra-text" onClick={() => open('backup')}>备份与恢复</button>}
+        <Link className="ra-text" to="/invest/portfolio-risk">组合底层风险 <ArrowUpRight size={15} /></Link>
+        {(hasRows || book.error || !sampleTotals) && <button className="ra-text" onClick={() => open('example')}><BookOpen size={15} />查看演示</button>}
+        {(!book.error || book.raw !== null) && <button className="ra-text" onClick={() => open('backup')}><DatabaseBackup size={16} />备份与恢复</button>}
       </div>}
     </div>
     {stale && !demo && <p className="ra-warn" role="alert">其他页面更改了本机数据。请先保留未保存的输入，再重新读取账本。</p>}
@@ -99,35 +132,33 @@ export default function InvestmentReturns() {
     {panel === 'marks' && <ClosingMarks ledger={ledger} report={report} today={today} onSave={persist} onCancel={cancel} />}
     {home && !book.error && !hasRows && <section className="ra-box ra-welcome">
       <div>
-        <span className="ra-tag"><ArrowLeftRight size={16} /> 从第一笔流水开始</span>
-        <h2>我的持仓</h2>
-        <p>先记入金，再录入买卖和分红。已有持仓可以按开始记录当天的市值入账，收益从这一天算起。</p>
-        <div className="ra-actions">
-          <button className="ra-btn ra-primary" onClick={() => open('opening')}><Wallet size={17} />录入期初持仓</button>
-          {entry}{plan}{csv}
+        <h2>从哪一笔开始记账？</h2>
+        <p>先确定记录起点，再按日期补齐交易和期末估值。收益从第一笔记录开始计算。</p>
+        <div className="ra-start">
+          <button type="button" onClick={() => open('entry')} aria-label="记一笔">
+            <Plus size={20} /><span><b>记一笔</b><small>新账户先记入金，再记买卖、分红和税费</small></span><ArrowRight size={17} />
+          </button>
+          <button type="button" onClick={() => open('opening')} aria-label="录入期初持仓">
+            <Landmark size={19} /><span><b>录入期初持仓</b><small>已有证券，按开始记录当天的市值入账</small></span><ArrowRight size={17} />
+          </button>
         </div>
+        <div className="ra-actions">{plan}{csv}</div>
       </div>
-      <ol>
-        <li><b>记流水</b>原币金额、成交汇率、手续费和税款</li>
-        <li><b>填期末估值</b>剩余证券的总市值和外币汇率</li>
-        <li><b>核对收益</b>查看 XIRR、TWR 和同期指数表现</li>
-      </ol>
+      {sampleTotals && <ExamplePreview totals={sampleTotals} open={() => open('example')} />}
     </section>}
-    {message && <p className="ra-muted" role="status">{message}</p>}
-    {demo && <p className="ra-demo-note">虚构证券 ABC。入金 10,000 元，换汇后买入 10 份，收取分红再卖出 4 份。示例不会写入你的账本。</p>}
-    {(home || demo) && hasRows && <nav className="ra-jumps" aria-label="账本目录">
-      <Link to="#positions">我的持仓</Link><Link to="#performance">收益率与基准</Link>
-      {report.totals && <Link to="#attribution">收益拆解</Link>}<Link to="#journal">交易流水</Link>
-    </nav>}
-    {home && hasRows && <div className="ra-actions">{entry}
-      <button className="ra-btn" onClick={() => open('marks')}>更新期末估值</button>{csv}{plan}
+    {message && <p className="ra-save-note" role="status">{message}</p>}
+    {demo && <p className="ra-demo-note">虚构证券 ABC · 入金 10,000 元，换汇买入 10 份，收到分红后卖出 4 份。演示仅供查看，不会写入你的账本。</p>}
+    {home && hasRows && <div className="ra-actions ra-ledger-actions">{entry}
+      {report.totals && <button className="ra-btn" onClick={() => open('marks')}><CalendarDays size={16} />更新期末估值</button>}{csv}{plan}
     </div>}
     {(home || demo) && hasRows && <>
-      <Summary report={report} ledger={ledger}>
+      <LedgerNav />
+      <Summary report={report} ledger={ledger} onJournal={showJournal} onMarks={demo ? undefined : () => open('marks')}>
         <PerformancePanel report={report} asOf={ledger.asOf} meta={benchmark} setMeta={setBenchmark}
           onEdit={demo ? undefined : () => open('flows')} />
       </Summary>
-      <Journal key={panel} entries={ledger.entries} edit={demo ? undefined : e => open('entry', e)}
+      <Journal key={panel + ':' + journal.revision} entries={ledger.entries}
+        security={journal.security} clearSecurity={() => setJournal({ revision: 0 })} edit={demo ? undefined : e => open('entry', e)}
         remove={e => persist(revise(ledger, e.id, null))} />
     </>}
     <details className="ra-box ra-help">

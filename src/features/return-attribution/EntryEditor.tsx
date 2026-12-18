@@ -1,5 +1,6 @@
 import React, { FormEvent, useId, useMemo, useState } from 'react'
 import { currencies, kindLabels, type Currency, type Entry, type Kind } from './types'
+import { money } from './book'
 import './entryEditor.css'
 
 const AMOUNT_MAX = 999_999_999_999_99n
@@ -163,6 +164,16 @@ function allowsFeeTax(kind: Kind): boolean {
   return FEE_TAX_KINDS.has(kind)
 }
 
+// 预览只展示原币现金变化，不推算本次交易的投资收益。金额已由 buildEntry 规范到分。
+function cashPreview(entry: Entry) {
+  const cents = (value: string) => BigInt(value.replace('.', ''))
+  if (entry.kind === 'opening') return '期初本金 ' + entry.currency + ' ' + entry.amount + ' · 现金不变'
+  const incoming = ['deposit', 'sell', 'dividend'].includes(entry.kind)
+  const delta = (incoming ? 1n : -1n) * cents(entry.amount) - cents(entry.fee) - cents(entry.tax)
+  const exchanged = entry.toAmount ? ' ／ ' + entry.toCurrency + ' +' + entry.toAmount : ''
+  return '本笔现金变化　' + entry.currency + ' ' + money(delta, true) + exchanged
+}
+
 function buildEntry(draft: Draft, id: string): { entry: Entry } | { error: string } {
   if (!DATE_RE.test(draft.date)) return { error: '日期须为 YYYY-MM-DD' }
 
@@ -290,14 +301,14 @@ export function EntryEditor({
     if (error) setError('')
   }
 
+  const preview = buildEntry(draft, editId)
   const submit = (e: FormEvent) => {
     e.preventDefault()
-    const built = buildEntry(draft, editId)
-    if ('error' in built) {
-      setError(built.error)
+    if ('error' in preview) {
+      setError(preview.error)
       return
     }
-    const msg = onSave(built.entry)
+    const msg = onSave(preview.entry)
     if (msg) {
       setError(msg)
       return
@@ -316,7 +327,7 @@ export function EntryEditor({
     <form className="ra-entry" onSubmit={submit} noValidate>
       <header className="ra-entry__head">
         <h2 className="ra-entry__title">{initial ? '编辑流水' : '新建流水'}</h2>
-        <p className="ra-entry__lead">{DIRECTION_HINT[draft.kind]}</p>
+        <p className="ra-entry__lead" data-kind={draft.kind}>{DIRECTION_HINT[draft.kind]}</p>
       </header>
 
       <div className="ra-entry__grid">
@@ -504,6 +515,7 @@ export function EntryEditor({
         <p className="ra-entry__error" role="alert">{error}</p>
       ) : null}
 
+      {'entry' in preview && <p role="status" className="ra-cash-preview">{cashPreview(preview.entry)}</p>}
       <div className="ra-entry__actions">
         <button type="submit" className="tool-btn ra-entry__save">保存</button>
         <button type="button" className="tool-btn ra-entry__cancel" onClick={onCancel}>取消</button>

@@ -5,6 +5,11 @@ import { compare, MAX_LOOKBACK, percent, performance } from './performance'
 import { kindLabels, type Report } from './types'
 import './performance.css'
 
+function valueClass(formatted: string) {
+  if (formatted === '—') return 'ra-unavailable'
+  return formatted.startsWith('+') ? 'ra-profit' : formatted.startsWith('−') ? 'ra-loss' : ''
+}
+
 function gap(account: number | null, index: number | null) {
   return account === null || index === null ? '—' : percent(account - index, ' 个百分点')
 }
@@ -53,11 +58,20 @@ export function PerformancePanel({ report, asOf, onEdit, meta, setMeta }: {
       </select></label>
     </div>
     <p className="ra-muted">{flows[0]?.date} 至 {asOf} · {own.span} 天 · {meta.basis}{foreign && ' · 按历史汇率折算人民币'}</p>
+    <div className="ra-comparison">
+      {own.linked.rate !== null && index?.cumulative != null && (
+        <span className={valueClass(rows[0][3])}>
+          {rows[0][3] === '0.00 个百分点' ? '累计表现与基准持平' :
+            '累计表现' + (own.linked.rate > index.cumulative ? '领先' : '落后') + meta.label + ' ' + rows[0][3].replace(/^[+−]/, '')}
+        </span>
+      )}
+      {own.span < 365 && <span className="ra-pending">不足一年 · 年化结果易放大波动</span>}
+    </div>
     <table className="ra-score">
       <thead><tr><th scope="col">指标</th><th scope="col">我的账户</th><th scope="col">{meta.label}</th><th scope="col">账户减基准</th></tr></thead>
       <tbody>{rows.map(([title, account, benchmark, diff]) => <tr key={title}>
-        <th scope="row">{title}</th><td>{account}</td><td>{benchmark}</td>
-        <td className={diff.startsWith('+') ? 'ra-profit' : diff.startsWith('−') ? 'ra-loss' : ''}>{diff}</td>
+        <th scope="row">{title}</th><td className={valueClass(account)}>{account}</td><td>{benchmark}</td>
+        <td className={valueClass(diff)}>{diff}</td>
       </tr>)}</tbody>
     </table>
     <p className="ra-muted">收益率差值按原始精度计算，四舍五入后可能与表中两数相减相差 0.01 个百分点。</p>
@@ -73,7 +87,7 @@ export function PerformancePanel({ report, asOf, onEdit, meta, setMeta }: {
       <button className="ra-btn" onClick={onEdit}>{firstMissing ? '补充资金变动前估值' : '编辑资金变动前估值'}</button>}
     <div className="ra-rate-guide">
       <p><b>TWR</b> 看投资本身的累计表现，剔除资金进出的影响。基准按全程持有计算。</p>
-      <p><b>XIRR</b> 看实际资金的年化回报。基准按同日同额投入和取出，净收益也按这套流水算。{own.span < 365 && '未满一年，短期波动会被年化放大。'}</p>
+      <p><b>XIRR</b> 看实际资金的年化回报。基准按同日同额投入和取出，净收益也按这套流水算。</p>
     </div>
     <details className="ra-rate-detail" onToggle={e => setExpanded(e.currentTarget.open)}>
       <summary>核对资金变动、分段收益和基准取价</summary>

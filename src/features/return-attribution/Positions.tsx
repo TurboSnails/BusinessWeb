@@ -11,7 +11,7 @@ function weight(value: bigint | null, total?: bigint) {
   return Number((value * 10000n + total / 2n) / total) / 100
 }
 
-function PositionLine({ p, total }: { p: Position; total?: bigint }) {
+function PositionLine({ p, total, onJournal }: { p: Position; total?: bigint; onJournal: (position: Position) => void }) {
   const share = weight(p.valueCny, total)
   const parts = [
     ['已实现', p.realized], ['未实现', p.unrealized], ['分红', p.dividends],
@@ -34,20 +34,23 @@ function PositionLine({ p, total }: { p: Position; total?: bigint }) {
       <dl>{parts.map(([key, n]) => <div key={key}>
         <dt>{key}</dt><dd className={sign(n)}>{money(n, true)}</dd>
       </div>)}</dl>
+      <button type="button" className="ra-text ra-related" onClick={() => onJournal(p)}>查看 {p.symbol} 的流水 →</button>
     </div>
   </details>
 }
 
-const filters = ['全部', '持有中', '已清仓', '待补数据'] as const
+const filters = ['全部', '持有中', '已清仓', '盈利', '亏损', '待补数据'] as const
 type Filter = typeof filters[number]
 function matches(p: Position, filter: Filter) {
   if (filter === '持有中') return p.shares !== '0'
   if (filter === '已清仓') return p.shares === '0'
+  if (filter === '盈利') return p.profit !== null && p.profit > 0n
+  if (filter === '亏损') return p.profit !== null && p.profit < 0n
   if (filter === '待补数据') return p.valueCny === null
   return true
 }
 
-export function Positions({ report, ledger }: { report: Report; ledger: Ledger }) {
+export function Positions({ report, ledger, onJournal }: { report: Report; ledger: Ledger; onJournal: (position: Position) => void }) {
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState<Filter>('全部')
   const [order, setOrder] = useState('value')
@@ -82,7 +85,7 @@ export function Positions({ report, ledger }: { report: Report; ledger: Ledger }
         <div role="group" aria-label="按持仓状态筛选">{filters.map(f => {
           const count = positions.filter(p => matches(p, f)).length
           return (f === filter || (count > 0 && (f !== '持有中' || count < positions.length))) && <button type="button" key={f} aria-pressed={filter === f}
-            data-missing={f === '待补数据'} onClick={() => setFilter(f)}>{f} {count}</button>
+            data-outcome={f} data-missing={f === '待补数据'} onClick={() => setFilter(f)}>{f} {count}</button>
         })}</div>
         <div className="ra-find"><Search size={16} aria-hidden="true"/>
           <input type="search" aria-label="搜索持仓代码或币种" placeholder="代码或币种" value={query}
@@ -97,7 +100,7 @@ export function Positions({ report, ledger }: { report: Report; ledger: Ledger }
         <div className="ra-position-labels" aria-hidden="true">
           <span>证券</span><span className="ra-shares">剩余份额</span><span>折合市值</span><span className="ra-weight">占总资产</span><span>净收益</span>
         </div>
-        {shown.map(p => <PositionLine key={p.currency + ':' + p.symbol} p={p} total={totals?.ending} />)}
+        {shown.map(p => <PositionLine key={p.currency + ':' + p.symbol} p={p} total={totals?.ending} onJournal={onJournal} />)}
         {!shown.length && <p role="status" className="ra-no-position">没有匹配的证券。<button className="ra-text" onClick={() => {
           setQuery(''); setFilter('全部')
         }}>重置筛选</button></p>}

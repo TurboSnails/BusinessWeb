@@ -6,10 +6,6 @@
 .ra-book-label[data-sample="true"] { color:#65428c; background:#f1eaf9; }
 .ra-head h1, .ra-head .ra-book-label { display:inline-block; vertical-align:middle; }
 .ra-head .ra-book-label { margin-right:10px; }
-.ra-jumps { display:flex; flex-wrap:wrap; gap:4px 24px; border-block:1px solid var(--border-subtle); }
-.ra-jumps a { padding:10px 0; color:var(--accent-ink); font-weight:600; text-decoration:none; }
-.ra-jumps a:hover { text-decoration:underline; text-underline-offset:4px; }
-#attribution { scroll-margin-top:calc(var(--header-height) + 16px); }
 .ra-positions { container-type:inline-size; }
 .ra-allocation { margin-top:16px; font-size:.9rem; }
 .ra-allocation .ra-line span:first-child { color:#265995; }
@@ -82,13 +78,9 @@
   .ra-position summary { font-size:.81rem; }
   .ra-weight svg { display:none; }
 }
-@media (max-width:480px) {
-  .ra-jumps { gap:0 12px; font-size:.84rem; justify-content:space-between; }
-}
 .ra-demo-note { padding:12px 16px; background:#f3eef9; border-radius:10px; color:#65428c; font-size:.88rem; }
 .ra-page .ra-kpis > :first-child { border-left:3px solid var(--accent-ink); padding-left:14px; }
 .ra-page .ra-kpis > :first-child:has(.ra-profit) { border-color:var(--up-ink); }
 .ra-page .ra-kpis > :first-child:has(.ra-loss) { border-color:var(--down-ink); }
-.ra-welcome .ra-actions .ra-primary:nth-child(2) { background:var(--bg-card); color:var(--accent-ink); border-color:var(--border-subtle); }
 .ra-position-body p { display:flex; flex-wrap:wrap; gap:4px 18px; }
 .ra-position-body dl { padding-top:10px; border-top:1px solid var(--border-subtle); }
