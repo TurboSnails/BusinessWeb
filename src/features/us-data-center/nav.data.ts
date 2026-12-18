@@ -10,7 +10,7 @@ export const USDC_PANELS = {
   'short': { id: 'short', label: '做空比例（每日）', hint: 'FINRA 每日卖空成交占比（场外报告部分），含做市商对冲，不等于空头持仓。' },
   'darkpool': { id: 'darkpool', label: '暗池（周度）', hint: 'FINRA 暗池（ATS）周度成交与占比，延迟约 2–4 周，不是实时大单。' },
   'putcall': { id: 'putcall', label: '看跌 / 看涨比（Put/Call）', hint: 'Cboe 全市场期权成交的看跌 / 看涨比与历史位置。' },
-  'earnings': { id: 'earnings', label: '财报预测', hint: '未来六周财报日、一致预期、近四季超预期幅度与「这次要验证什么」。' },
+  'earnings': { id: 'earnings', label: '财报日历', hint: '未来六周财报日、一致预期、近四季超预期幅度与「这次要验证什么」。' },
   'insider': { id: 'insider', label: '公司内部交易', hint: '全市场高管与大股东的买入、卖出申报，标出多人同时买入；可查看单笔申报原件。' },
   'ratings': { id: 'ratings', label: '分析师评级变动', hint: '查看公司库内美股的评级调整、首次覆盖与目标价变化。' },
   'news': { id: 'news', label: '美股新闻', hint: '大盘指数、宽基 ETF 与大市值龙头的相关新闻，每天更新 2 次，保留原文标题。' },

@@ -465,7 +465,7 @@ const PAGE_PINYIN: Record<string, string> = {
   本机计划: 'bjjh', 我的书: 'wds', 我的持仓: 'wdcc', '2026 投资计划（作者示例）': '2026tzjhzzsl',
   市场快览: 'sckl gcp', 综合策略: 'zhcl', 宏观攻守: 'hggs', 市场雷达: 'scld', 宏观温度: 'hgwd', 预测市场: 'ycsc', 股市热力图: 'gsrlt qqhq',
   'A股每日复盘': 'agmrfp', 'A 股板块轮动': 'agbkld', 涨停板块: 'ztbk', 产业格局: 'cygj', 主题研究: 'ztyj',
-  公司研究: 'gsyj', 财报前瞻: 'cbqz', 国家队持仓: 'gjdcc', 候选池: 'hxc', 机会雷达: 'jhld',
+  公司研究: 'gsyj', 财报日历: 'cbrl cbqz', 财经热点: 'cjrd', 国家队持仓: 'gjdcc', 候选池: 'hxc', 机会雷达: 'jhld',
   综合估值: 'zhgz', 宏观大师: 'hgds', 顶级投资人: 'djtzr', 'AI 降价与利润': 'aijjylr', 基本面量化: 'jbmlh',
   因子实验室: 'yzsys', 估值工作台: 'gzgzt', 'DCF 计算器': 'dcfjsq', 指数估值: 'zsgz', 伯格预期收益: 'bgqyys', 指数全景: 'zsqj',
   网格交易: 'wgjy', 财富自由计算器: 'cfzyjsq', 'ETF 类型与风险': 'etflxyfx', 'A 股 ETF 清单': 'agetfqd',

@@ -73,7 +73,7 @@ export default function WeeklyChanges({ items, companies, observations, now }: {
         {fresh.length > 0 && <p className="cand-weekly-note">{fresh.join('、')}未能读取，相关部分未比较。</p>}
         {data.retained.length > 0 && <p className="cand-weekly-note">{data.retained.join('、')}本次重新读取失败，沿用上次读取的数据（日期见各条来源）。</p>}
         {[...summary.notes, ...gaps].map(n => <p key={n} className="cand-weekly-note">{n}</p>)}
-        {data.earningsFailed && <p className="cand-weekly-note">{data.earnings ? '财报前瞻本次重新读取失败，下周财报沿用上次读取的结果。' : '财报前瞻未能读取，下周财报未列出。'}</p>}
+        {data.earningsFailed && <p className="cand-weekly-note">{data.earnings ? '财报日历本次重新读取失败，下周财报沿用上次读取的结果。' : '财报日历未能读取，下周财报未列出。'}</p>}
         {data.failed.length > 0 && <button type="button" className="tool-btn" disabled={data.loading} onClick={data.retry}>重新读取周度数据</button>}
       </>}
       <p className="cand-foot">只列可复核的事实（评级档位、触及条件价、决策记录与复查日、牛熊周期周状态、宏观阶段；下周财报只作背景，不计入项数），不做预测；是复核提醒，不是买卖指令。每周一早上另发一封同内容的邮件（有变化时）。</p>

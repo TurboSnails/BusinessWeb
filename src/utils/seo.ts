@@ -147,7 +147,7 @@ const EXACT: Record<string, RouteSeo> = {
   '/lab/etf-macd-good': { title: '创业板择时优选｜研究名单（实验）', description: 'Y1 + 创业板择时研究筛出的 ETF 名单。观察中，不是买卖指令。', noindex: true },
   '/lab/etf-hs300-timing': { title: '沪深300择时优选｜研究名单（实验）', description: '只认金叉 + 沪深300择时研究筛出的 ETF 名单。观察中，不是买卖指令。', noindex: true },
   '/lab/etf-signal-plans': { title: '三方案回测｜创业板/沪深300/纯MACD（实验）', description: '单只 ETF 的三套研究口径波段回测。不并入网格，不是买卖指令。', noindex: true },
-  '/earnings': { title: '财报前瞻', description: '公司库未来六周的财报日、一致预期与历史超预期幅度，附站内评级、三情景位置与这次要验证的事项。不预测、不荐股。' },
+  '/earnings': { title: '财报日历', description: '公司库未来六周的财报日、一致预期与历史超预期幅度，附站内评级、三情景位置与这次要验证的事项。不预测、不荐股。' },
   '/radar': { title: '机会雷达', description: '按林奇分类分两条线的研究短名单：价值回归（正常盈利 + DCF 买入参考价）与快速增长（增速持续 + PE 压力条件），护城河与财务稳健加减分，每日更新。' },
   '/directory': { title: '全站目录', description: '按用途浏览投资计划、公司研究、市场观察、估值工具、AI 项目与生活笔记。' },
   '/knowledge': { title: '知识图谱', noindex: true },

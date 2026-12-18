@@ -44,7 +44,7 @@ describe('开盘啦 · 财报避雷页', () => {
     fireEvent.click(within(screen.getByRole('group', { name: '业绩披露视图' })).getByText('披露日历'))
     expect(document.body.textContent).toContain('已披露 4999 / 预约 5000 家')
     expect(screen.getByRole('list', { name: '预约披露日历' }).textContent).toContain('预约戊（延后）')
-    expect(screen.getAllByRole('link', { name: '财报前瞻' }).every(a => a.getAttribute('href') === '/earnings')).toBe(true)
+    expect(screen.getAllByRole('link', { name: '财报日历' }).every(a => a.getAttribute('href') === '/earnings')).toBe(true)
   })
 
   it('避雷：ST 新增 / 移除、面值连续天数（≥）、市值、年报财务并写明规则出处', async () => {

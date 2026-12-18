@@ -15,7 +15,7 @@ const Search = () => <output data-testid="search">{useLocation().search}</output
 beforeEach(() => { localStorage.clear() })
 afterEach(() => { cleanup(); vi.unstubAllGlobals() })
 
-describe('财报前瞻页', () => {
+describe('财报日历页', () => {
   it('加载中 → 本周日历：按日列出，盘前 / 盘后分组，公司链接到研究页', async () => {
     vi.stubGlobal('fetch', okFetch(calendar()))
     renderPage()

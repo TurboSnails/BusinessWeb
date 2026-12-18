@@ -59,7 +59,7 @@ export function ReviewQueue({ monitor, topic, term, clear }: Props) {
     })}
     <details className="topic-note">
       <summary>检查范围与数据日期</summary>
-      <p>每天随财报前瞻更新，以 {data.baseline} 的评级为起点。{data.models} 条估值模型按主上市地日末报价检查 2∶1 价格线、基准价与悲观价。距悲观价不足或等于 5% 时提示模型风险，已知拆并股暂停比较。</p>
+      <p>每天随财报日历更新，以 {data.baseline} 的评级为起点。{data.models} 条估值模型按主上市地日末报价检查 2∶1 价格线、基准价与悲观价。距悲观价不足或等于 5% 时提示模型风险，已知拆并股暂停比较。</p>
       <p>财报实绩 {data.sources.earnings} · A 股披露与风险警示 {data.sources.disclosures} · 美股新闻 {data.sources.news} · 拆并股 {data.sources.actions}。各来源仅覆盖部分证券，新闻按标题和关联代码筛查，需核对原始公告。</p>
       <p>保留近 90 天的触发记录及持续风险。事件仅跟踪有明确日期的计划。每次新触发单独提醒，历史记录反映触发时的状态。</p>
     </details>

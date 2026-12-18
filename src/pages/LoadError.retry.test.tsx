@@ -80,7 +80,7 @@ describe('LoadError 接入：失败 → 重试 → 成功', () => {
     expect(screen.getByTestId('cs-head-lead')).toBeTruthy()
   })
 
-  it('财报前瞻', async () => {
+  it('财报日历', async () => {
     let calls = 0
     vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL) => {
       const url = String(input)

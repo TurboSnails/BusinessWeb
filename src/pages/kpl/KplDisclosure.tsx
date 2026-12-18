@@ -164,7 +164,7 @@ function DisclosureCard({ d }: { d: Data }): JSX.Element {
               ))}
             </ul>
           ) : <p className="mm-empty">未来 10 个交易日暂无预约披露（定期报告空窗期）</p>}
-          <p className="mm-method">{METHOD.calendar} 已研究公司的财报日期见 <Link to="/earnings">财报前瞻</Link>。</p>
+          <p className="mm-method">{METHOD.calendar} 已研究公司的财报日期见 <Link to="/earnings">财报日历</Link>。</p>
         </>
       )}
     </Card>
@@ -371,7 +371,7 @@ function Body({ d }: { d: Data }): JSX.Element {
       <Callout title="口径与来源">
         <p>{d.note} {METHOD.skip}</p>
         <p>来源：{d.sources.map((s, i) => <React.Fragment key={s.id}>{i ? '、' : ''}<a href={s.url} target="_blank" rel="noreferrer">{s.label}</a></React.Fragment>)}。退市规则：<RuleSource /></p>
-        <p>另见 <Link to="/earnings">财报前瞻</Link>（已研究公司的财报日期）、<Link to="/market-mood/lhb">龙虎榜</Link>。</p>
+        <p>另见 <Link to="/earnings">财报日历</Link>（已研究公司的财报日期）、<Link to="/market-mood/lhb">龙虎榜</Link>。</p>
       </Callout>
     </>
   )

@@ -24,7 +24,7 @@ describe('EarningsSoonList', () => {
     expect(screen.getByRole('link', { name: '英伟达 NVDA' }).getAttribute('href')).toBe('/research-notes/ndx/NVDA')
     expect(screen.getByText('11-19 盘后公布 FY2027Q3（5 天后，已确认）')).toBeTruthy()
     expect(screen.queryByText(/沃尔玛/)).toBeNull()
-    expect(screen.getByRole('link', { name: '财报前瞻' }).getAttribute('href')).toBe('/earnings')
+    expect(screen.getByRole('link', { name: '财报日历' }).getAttribute('href')).toBe('/earnings')
     expect(Element.prototype.scrollIntoView).not.toHaveBeenCalled()
   })
   it('没有临近财报或日历读不到时不渲染', () => {

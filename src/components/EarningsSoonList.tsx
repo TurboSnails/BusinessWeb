@@ -33,7 +33,7 @@ export default function EarningsSoonList({ items, cal, now, days = 14, loading =
   const body = loading
     ? <p className="cand-earnings-foot" role="status">正在读取财报日历…</p>
     : !cal || (filtered && !Number.isFinite(Date.parse(cal.generatedAt)))
-      ? <p className="cand-earnings-foot" role="status">财报前瞻未能读取，暂不列临近。</p>
+      ? <p className="cand-earnings-foot" role="status">财报日历未能读取，暂不列临近。</p>
       : stale != null
         ? <p className="cand-earnings-foot" role="status">财报日历已过期（{stale} 天未更新），暂不列临近。</p>
         : soon.length > 0
@@ -66,7 +66,7 @@ export default function EarningsSoonList({ items, cal, now, days = 14, loading =
         )}
       </h3>
       {body}
-      <p className="cand-earnings-foot">日期来自<Link to="/earnings" className="rn-link">财报前瞻</Link>{cal && ready ? `（生成于 ${cal.generatedAt.slice(0, 10)}）` : ''}。</p>
+      <p className="cand-earnings-foot">日期来自<Link to="/earnings" className="rn-link">财报日历</Link>{cal && ready ? `（生成于 ${cal.generatedAt.slice(0, 10)}）` : ''}。</p>
     </section>
   )
 }

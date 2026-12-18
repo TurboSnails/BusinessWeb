@@ -49,7 +49,7 @@ describe('WeeklyChanges', () => {
     expect(screen.getByText('本周没有需要复核的变化')).toBeTruthy()
     expect(screen.queryByText(/无法确认|相关部分未比较|评级变化未比较|周状态未比较|宏观阶段未比较/)).toBeNull()
     // 财报前瞻只是背景：读不到时单独说明，不影响「无变化」判断
-    expect(screen.getByText('财报前瞻未能读取，下周财报未列出。')).toBeTruthy()
+    expect(screen.getByText('财报日历未能读取，下周财报未列出。')).toBeTruthy()
     expect(screen.queryByRole('button', { name: '重新读取周度数据' })).toBeNull()
   })
 

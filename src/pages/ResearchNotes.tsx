@@ -634,7 +634,7 @@ export default function ResearchNotes(): JSX.Element {
           />}
           <div className="rn-info-bar__links">
             <Link to="/candidates" className="rn-link"><Star size={14} aria-hidden="true" /> 我的候选池 · <span aria-live="polite">{cand.items.length}</span> 家</Link>
-            <Link to="/earnings" className="rn-link"><CalendarClock size={14} aria-hidden="true" /> 财报前瞻</Link>
+            <Link to="/earnings" className="rn-link"><CalendarClock size={14} aria-hidden="true" /> 财报日历</Link>
           </div>
           <details className="rn-info-bar__note">
             <summary className="rn-info-bar__note-sum summary-plain">
@@ -643,7 +643,7 @@ export default function ResearchNotes(): JSX.Element {
               <span className="rn-fold-hint">展开说明</span>
               <ChevronDown size={14} className="rn-chev" aria-hidden="true" />
             </summary>
-            <p>打开公司详情，分别核对财报、行情和研究日期。模型假设需逐家复核。我的候选池可进估值、DCF、网格；财报前瞻列未来六周公司库财报日与这次要验证的事。</p>
+            <p>打开公司详情，分别核对财报、行情和研究日期。模型假设需逐家复核。我的候选池可进估值、DCF、网格；财报日历列未来六周公司库财报日与这次要验证的事。</p>
           </details>
         </div>
       )}

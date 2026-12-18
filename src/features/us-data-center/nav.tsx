@@ -110,7 +110,7 @@ export const USDC_GROUPS: UsdcGroup[] = [
     items: [
       {
         ...USDC_PANELS['earnings'], icon: icon(CalendarDays),
-        render: () => <LinkPanel to="/earnings" title="打开财报前瞻" text="财报日历按周排列，附一致预期、过去四季超预期幅度与已公布结果；候选池里的公司会标出来。" />,
+        render: () => <LinkPanel to="/earnings" title="打开财报日历" text="财报日历按周排列，附一致预期、过去四季超预期幅度与已公布结果；候选池里的公司会标出来。" />,
         pageHead: true,
       },
       { ...USDC_PANELS['insider'], icon: icon(UserCheck), render: () => <InsiderPanel /> },

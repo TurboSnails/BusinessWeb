@@ -469,7 +469,7 @@ export const COMBINED_STEPS: StepGroup = {
     {
       id: 'earnings-dates',
       title: '记下这家公司的财报日',
-      links: [{ to: '/earnings', label: '财报前瞻' }],
+      links: [{ to: '/earnings', label: '财报日历' }],
       refs: [REF.appC],
     },
     {

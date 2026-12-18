@@ -507,7 +507,7 @@ function checkEarningsCalendar(root, now) {
     return EARNINGS_SOURCES.map(([id, label]) => {
       const src = body.sources?.[id]
       const judged = judgeDate({ observed: typeof src?.fetchedAt === 'string' ? src.fetchedAt.slice(0, 10) : null, ...THRESHOLDS.earningsSource, now })
-      return item({ id: `earnings.${id}`, group: '财报前瞻', label: `${label} fetchedAt`, file }, judged,
+      return item({ id: `earnings.${id}`, group: '财报日历', label: `${label} fetchedAt`, file }, judged,
         { detail: src?.ok === false && src.error ? `最近一次抓取失败：${String(src.error).slice(0, 120)}` : undefined })
     })
   })
