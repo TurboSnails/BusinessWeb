@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react'
+import React from 'react'
 import { LoadError } from '../../components/ui'
 import AnchorNav from './AnchorNav'
 import BacktestPanel from './BacktestPanel'
@@ -6,7 +6,7 @@ import ConclusionPanel from './ConclusionPanel'
 import IndicatorTable from './IndicatorTable'
 import OverviewPanel from './OverviewPanel'
 import StylePanel from './StylePanel'
-import { filterIndicators, useRadarView } from './useRadarView'
+import { filterIndicators, useRadarView, type RadarFocus } from './useRadarView'
 import type { RadarState } from './load'
 import { STALE_DATA_MESSAGE } from './load'
 
@@ -34,28 +34,27 @@ export default function RadarView({ state, onRetry }: {
 
 function RadarReady({ data }: { data: import('./types').RadarFile }): JSX.Element {
   const view = useRadarView(data.indicators)
-  const { setExpandedId, setDim, setView, view: viewMode } = view
+  const { setExpandedId, view: viewMode } = view
   const overviewItems = filterIndicators(data.indicators, {
     dim: null,
     view: viewMode,
     scoredOnly: false,
   })
 
-  const openIndicator = useCallback((id: string) => {
-    setExpandedId(id)
-    window.requestAnimationFrame(() => {
-      document.getElementById('mr-indicators')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-      document.getElementById(`mr-ind-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
-    })
-  }, [setExpandedId])
+  function openIndicator(id: string) {
+    if (view.expandedId === id) {
+      const row = document.getElementById(`mr-ind-${id}`)
+      row?.scrollIntoView?.({ block: 'start' })
+      row?.querySelector('button')?.focus({ preventScroll: true })
+    } else setExpandedId(id)
+  }
 
-  const filterDimension = useCallback((dim: import('./types').RadarDimensionId) => {
-    setDim(dim)
-    setView('all')
+  function inspect(dim: import('./types').RadarDimensionId | null, focus?: RadarFocus) {
+    view.inspect(dim, focus)
     window.requestAnimationFrame(() => {
-      document.getElementById('mr-indicators')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      document.getElementById('mr-indicators')?.scrollIntoView?.({ block: 'start' })
     })
-  }, [setDim, setView])
+  }
 
   return (
     <div className="mr-body">
@@ -63,9 +62,15 @@ function RadarReady({ data }: { data: import('./types').RadarFile }): JSX.Elemen
       <ConclusionPanel
         data={data}
         onOpenIndicator={openIndicator}
-        onFilterDimension={filterDimension}
+        onShowDelayed={() => inspect(null, 'delayed')}
+        onFilterDimension={inspect}
       />
-      <OverviewPanel indicators={overviewItems} onSelect={openIndicator} />
+      <OverviewPanel
+        indicators={overviewItems}
+        view={viewMode}
+        onView={view.setView}
+        onSelect={openIndicator}
+      />
       <IndicatorTable allIndicators={data.indicators} view={view} />
       <StylePanel />
       <BacktestPanel data={data} />

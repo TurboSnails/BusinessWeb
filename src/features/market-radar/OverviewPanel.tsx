@@ -1,4 +1,6 @@
-import React, { useLayoutEffect, useMemo, useRef } from 'react'
+import React, { useMemo, useState } from 'react'
+import { Segmented } from '../../components/ui'
+import type { RadarViewMode } from './useRadarView'
 import { DIMENSION_ORDER, DIMENSION_TITLE, HEAT_LABEL, indicatorStatusMark, statusLabel, visibleText } from './labels'
 import type { RadarDimensionId, RadarHeat, RadarIndicator } from './types'
 
@@ -18,60 +20,52 @@ function cellSecondLine(item: RadarIndicator): string {
       ? `${reading} · ${Math.round(item.percentile)} 分位`
       : `${reading} · ${Math.round(item.percentile)} 分位（近 20 年 ${Math.round(item.percentile20y)}）`
   const carry = indicatorStatusMark(item, statusLabel)
-  if (item.inScore && item.status === 'stale' && carry) return `${base} · ${carry}`
+  if (carry) return `${base} · ${carry}`
   return base
 }
 
 export default function OverviewPanel({
   indicators,
   onSelect,
+  view,
+  onView,
 }: {
+  view: RadarViewMode
+  onView: (view: RadarViewMode) => void
   indicators: readonly RadarIndicator[]
   onSelect: (id: string) => void
 }): JSX.Element {
   const heatCounts = useMemo(() => countHeat(indicators), [indicators])
-  const segments = useMemo(
-    () => HEAT_ORDER.map(heat => ({ heat, n: heatCounts[heat] })).filter(s => s.n > 0),
-    [heatCounts],
-  )
-  const barRef = useRef<HTMLDivElement>(null)
+  const [filter, setFilter] = useState<RadarHeat | null>(null)
+  const selected = filter && heatCounts[filter] ? filter : null
   const byDim = useMemo(() => {
     const map = new Map<RadarDimensionId, RadarIndicator[]>()
     for (const id of DIMENSION_ORDER) map.set(id, [])
     for (const item of indicators) {
-      map.get(item.dimension)?.push(item)
+      if (!selected || item.heat === selected) map.get(item.dimension)?.push(item)
     }
     return map
-  }, [indicators])
-
-  useLayoutEffect(() => {
-    const el = barRef.current
-    if (!el) return
-    el.style.setProperty('--mr-heat-cols', segments.map(s => `${s.n}fr`).join(' '))
-  }, [segments])
+  }, [indicators, selected])
 
   return (
     <section className="mr-overview" id="mr-overview" aria-labelledby="mr-overview-title">
-      <h2 id="mr-overview-title">总览</h2>
+      <div className="mr-overview__head">
+        <h2 id="mr-overview-title">指标总览</h2>
+        <Segmented label="总览范围" items={[{ id: 'core', label: '核心指标' }, { id: 'all', label: '全部指标' }]}
+          value={view} onChange={next => { setFilter(null); onView(next) }} />
+      </div>
       <p className="mr-overview__legend">
-        热 = 乐观、昂贵、拥挤或景气强；冷相反。冷热不等于加分扣分，带角标的九项才计分。分位主数是全史，括号内近 20 年只作对照。
+        共 {indicators.length} 项。点冷热标签筛选，再点取消。冷热描述估值、拥挤或景气程度，不代表加减分。★ 表示计分，斜纹表示非最新。分位按全部历史计算，近 20 年仅作对照。
       </p>
-
-      <div
-        className="mr-overview__bar"
-        data-testid="mr-overview-counts"
-        ref={barRef}
-        role="img"
-        aria-label={HEAT_ORDER.map(h => `${HEAT_LABEL[h]} ${heatCounts[h]}`).join('，')}
-      >
-        {segments.map(({ heat, n }) => (
-          <div key={heat} className={`mr-overview__bar-seg mr-overview__bar-seg--${heat}`}>
-            <span className="mr-overview__bar-num">{n}</span>
+      <div className="mr-overview__bar" data-testid="mr-overview-counts" role="group" aria-label="按冷热筛选总览">
+        {HEAT_ORDER.map(heat => (
+          <button type="button" key={heat} data-tone={heat} className="mr-overview__bar-seg"
+            aria-pressed={selected === heat} disabled={!heatCounts[heat]} onClick={() => setFilter(selected === heat ? null : heat)}>
             <span className="mr-overview__bar-label">{HEAT_LABEL[heat]}</span>
-          </div>
+            <span className="mr-overview__bar-num">{heatCounts[heat]}</span>
+          </button>
         ))}
       </div>
-
       <div className="mr-overview__dims" data-testid="mr-overview-grid">
         {DIMENSION_ORDER.map(dimId => {
           const items = byDim.get(dimId) ?? []
@@ -81,24 +75,24 @@ export default function OverviewPanel({
               <h3 className="mr-overview__dim-title">{DIMENSION_TITLE[dimId]}</h3>
               <div className="mr-overview__cells">
                 {items.map(item => {
-                  const statusText = indicatorStatusMark(item, statusLabel)
                   const striped = item.status !== 'fresh'
                   const aria = [
                     item.label,
                     cellSecondLine(item),
                     HEAT_LABEL[item.heat],
                     item.inScore ? '计分' : '只展示',
-                    statusText,
                   ].filter(Boolean).join('，')
                   return (
                     <button
                       key={item.id}
+                      data-tone={item.heat}
                       type="button"
                       className={`mr-overview__cell mr-overview__cell--${item.heat}${striped ? ' is-striped' : ''}${item.inScore ? ' is-scored' : ''}`}
                       data-testid={`mr-overview-cell-${item.id}`}
                       aria-label={aria}
                       onClick={() => onSelect(item.id)}
                     >
+                      <strong>{HEAT_LABEL[item.heat]}</strong>
                       <span className="mr-overview__cell-name">{item.label}</span>
                       <span className="mr-overview__cell-pct">{cellSecondLine(item)}</span>
                       {item.inScore ? <span className="mr-overview__cell-mark" aria-hidden="true">★</span> : null}

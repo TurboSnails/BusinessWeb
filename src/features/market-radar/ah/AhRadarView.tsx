@@ -1,6 +1,7 @@
 // 市场雷达 · A股 / 港股：牛熊周期面板六维读数的雷达式展示。只展示、未经检验，不改变仓位。
-import React, { useMemo } from 'react'
+import React, { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
+import { SIGNAL_LABEL, type Signal } from '../../market-cycle/engine'
 import { LoadError, Segmented } from '../../../components/ui'
 import type { RadarState } from '../load'
 import type { RadarIndicator } from '../types'
@@ -25,9 +26,10 @@ export function AhNotice({ market }: { market: AhRadarMarket }): JSX.Element {
   return (
     <div className="mr-ah__notice" role="note" data-testid="mr-ah-notice">
       <p className="mr-ah__notice-label" data-testid="mr-ah-label">{AH_DISPLAY_ONLY_LABEL}</p>
-      <p>
-        {`美股雷达的档位来自事先定好、做过历史检验的规则；${name}这里的六维读数借自牛熊周期面板，没有检验过能不能预测涨跌。已做过的检验（L-035）发现，恒生、上证相对 200 日线的偏离没有预测力。`}
-      </p>
+      <details className="mr-explain">
+        <summary>六维读数的适用范围</summary>
+        <p>{`美股雷达的档位来自事先定好、做过历史检验的规则；${name}这里的六维读数借自牛熊周期面板，没有检验过能不能预测涨跌。已做过的检验（L-035）发现，恒生、上证相对 200 日线的偏离没有预测力。`}</p>
+      </details>
       <p>
         {name}仓位参考看宏观攻守页的 L-117 读数：
         <Link to={`/invest/macro-posture?market=${market}`}>宏观攻守 · {name}</Link>
@@ -40,7 +42,7 @@ export function AhNotice({ market }: { market: AhRadarMarket }): JSX.Element {
 
 function DimensionCard({ row }: { row: AhDimensionRow }): JSX.Element {
   return (
-    <li className="mr-ah__card" data-testid={`mr-ah-dim-${row.id}`}>
+    <li className="mr-ah__card" data-tone={row.signal} data-testid={`mr-ah-dim-${row.id}`}>
       <div className="mr-ah__card-head">
         <h4 className="mr-ah__card-title">
           {row.short}
@@ -53,51 +55,67 @@ function DimensionCard({ row }: { row: AhDimensionRow }): JSX.Element {
         <span>{row.observed ? `观测日 ${row.observed}` : '暂无有效观测日'}</span>
         {row.source ? <a href={row.source} target="_blank" rel="noreferrer">公开来源</a> : null}
       </p>
-      <div className="mr-ah__coverage" data-testid={`mr-ah-coverage-${row.id}`}>
-        <p className="mr-ah__coverage-title">数据从哪天开始有</p>
-        <ul>
-          {row.coverage.map(c => (
-            <li key={c.label}>
-              <span className="mr-ah__coverage-label">{c.label}：</span>
-              <span className="mr-ah__coverage-since">{c.since ? `${c.since} 起` : '没读到'}</span>
-              {c.recent ? <span className="mr-ah__tag">历史很短</span> : null}
-              <span className="mr-ah__coverage-note">{c.note}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
       <details className="mr-ah__more">
-        <summary>判定规则与说明</summary>
+        <summary>判定规则与数据来源</summary>
         <p>判定规则：{row.rule}</p>
         {row.detail ? <p>{visibleText(row.detail)}</p> : null}
+        <div className="mr-ah__coverage" data-testid={`mr-ah-coverage-${row.id}`}>
+          <p className="mr-ah__coverage-title">数据从哪天开始有</p>
+          <ul>
+            {row.coverage.map(c => (
+              <li key={c.label}>
+                <span className="mr-ah__coverage-label">{c.label}：</span>
+                <span className="mr-ah__coverage-since">{c.since ? `${c.since} 起` : '没读到'}</span>
+                {c.recent ? <span className="mr-ah__tag">历史很短</span> : null}
+                <span className="mr-ah__coverage-note">{c.note}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </details>
     </li>
   )
 }
 
+const signals: Signal[] = ['risk', 'positive', 'bottom', 'neutral', 'missing']
+const stateTone: Record<string, string> = {
+  趋势防守: 'risk', 顶部风险候选: 'risk', 信号分歧: 'warm', 等待证据: 'missing',
+  底部候选: 'bottom', 右侧修复候选: 'positive', 趋势持有观察: 'positive', 震荡观察: 'neutral',
+}
+
 export function IndexBlock({ view }: { view: AhIndexView }): JSX.Element {
+  const [filter, setFilter] = useState<Signal | null>(null)
+  const rows = view.rows.filter(row => !filter || row.signal === filter)
   const total = view.rows.reduce((n, r) => n + r.coverage.length, 0)
   return (
     <section className="mr-ah__index" aria-labelledby={`mr-ah-title-${view.market}`} data-testid={`mr-ah-index-${view.market}`}>
       <h2 id={`mr-ah-title-${view.market}`}>{view.label} · 六维读数</h2>
-      <div className="mr-ah__summary" data-testid="mr-ah-summary">
+      <div className="mr-ah__summary" data-tone={stateTone[view.state]} data-testid="mr-ah-summary">
         <p className="mr-muted">{view.latest ? `证据最新至 ${view.latest}` : '尚无有效证据日期'}</p>
         <h3 className="mr-ah__state" data-testid="mr-ah-state">观察状态：{view.state}</h3>
-        <p className="mr-ah__state-rule">怎么判的：{view.stateRule}</p>
-        <dl className="mr-ah__counts">
-          <div><dt>偏多</dt><dd>{view.counts.positive}</dd></div>
-          <div><dt>偏空 / 风险</dt><dd>{view.counts.risk}</dd></div>
-          <div><dt>偏低估</dt><dd>{view.counts.bottom}</dd></div>
-          <div><dt>数据不足</dt><dd>{view.counts.missing}</dd></div>
-        </dl>
+        <p className="mr-ah__state-rule">{view.stateRule}</p>
+        <div className="mr-ah__counts" role="group" aria-label="按信号筛选维度">
+          <button type="button" data-tone="neutral" aria-pressed={!filter} onClick={() => setFilter(null)}>
+            全部维度 <b>{view.rows.length}</b>
+          </button>
+          {signals.map(signal => {
+            const count = view.rows.filter(row => row.signal === signal).length
+            return (
+              <button type="button" key={signal} data-tone={signal} disabled={!count}
+                aria-pressed={filter === signal} onClick={() => setFilter(filter === signal ? null : signal)}>
+                {SIGNAL_LABEL[signal]} <b>{count}</b>
+              </button>
+            )
+          })}
+        </div>
         {view.recentCount > 0 ? (
           <p className="mr-ah__short" data-testid="mr-ah-short">
-            六个维度用到的 {total} 条数据里，有 {view.recentCount} 条在本站 2025 年以后才开始有，历史很短，更谈不上检验。
+            {total} 条数据中有 {view.recentCount} 条自 2025 年起才有本站记录，历史较短。
           </p>
         ) : null}
       </div>
       <ul className="mr-ah__dims">
-        {view.rows.map(row => <DimensionCard key={row.id} row={row} />)}
+        {rows.map(row => <DimensionCard key={row.id} row={row} />)}
       </ul>
     </section>
   )
@@ -134,7 +152,7 @@ function ReadyBlock({ index, inputs }: { index: AhIndex; inputs: CycleInputs }):
       {inputs.failed.length > 0 ? (
         <p className="mr-muted" role="alert">部分数据没读到（{inputs.failed.join('、')}），对应维度按数据不足处理。</p>
       ) : null}
-      <IndexBlock view={view} />
+      <IndexBlock key={index} view={view} />
     </>
   )
 }
@@ -155,7 +173,6 @@ export default function AhRadarView({ market, radar }: { market: AhRadarMarket; 
 
   return (
     <div className="mr-ah" data-testid={`mr-ah-${market}`}>
-      <AhNotice market={market} />
       {options.length > 1 ? (
         <div className="mr-ah__index-switch">
           <Segmented
@@ -171,6 +188,7 @@ export default function AhRadarView({ market, radar }: { market: AhRadarMarket; 
         <LoadError testId="mr-ah-error" reason="牛熊周期数据现在拿不到。" detail={cycle.message} onRetry={retry} />
       ) : null}
       {cycle.status === 'ready' ? <ReadyBlock index={index} inputs={cycle.data} /> : null}
+      <AhNotice market={market} />
       <GapBlock market={market} radar={radar} />
     </div>
   )

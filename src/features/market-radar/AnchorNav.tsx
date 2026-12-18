@@ -1,4 +1,5 @@
 import React from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
 import SharedAnchorNav from '../../components/ui/AnchorNav'
 
 export const RADAR_NAV = [
@@ -13,5 +14,11 @@ export const RADAR_NAV = [
 export { activeSectionFromTops } from '../../components/ui/AnchorNav'
 
 export default function AnchorNav(): JSX.Element {
-  return <SharedAnchorNav items={RADAR_NAV} classPrefix="mr-toc" />
+  const { search, hash } = useLocation()
+  const navigate = useNavigate()
+  function jump(id: string) {
+    if (hash === '#' + id) document.getElementById(id)?.scrollIntoView?.()
+    else navigate({ search, hash: '#' + id })
+  }
+  return <SharedAnchorNav items={RADAR_NAV} classPrefix="mr-toc" onNavigate={jump} />
 }

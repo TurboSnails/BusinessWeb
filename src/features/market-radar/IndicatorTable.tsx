@@ -1,9 +1,8 @@
 import React, { useEffect, useMemo, useRef } from 'react'
 import { Segmented } from '../../components/ui'
-import { useOverflowFade } from '../../hooks/useOverflowFade'
 import { DIMENSION_ORDER, DIMENSION_TITLE } from './labels'
 import IndicatorRow from './IndicatorRow'
-import type { RadarViewControls, RadarSort } from './useRadarView'
+import { FOCUS_LABEL, type RadarFocus, type RadarViewControls, type RadarSort } from './useRadarView'
 import type { RadarDimensionId, RadarIndicator } from './types'
 
 const DIM_ITEMS: { id: 'all' | RadarDimensionId; label: string }[] = [
@@ -41,7 +40,6 @@ export default function IndicatorTable({
   } = view
   const showGroups = sort === 'default'
   const listRef = useRef<HTMLDivElement>(null)
-  const dimFade = useOverflowFade<HTMLDivElement>()
 
   const coreCount = useMemo(() => allIndicators.filter(i => i.core).length, [allIndicators])
   const allCount = allIndicators.length
@@ -50,7 +48,8 @@ export default function IndicatorTable({
     if (!expandedId) return
     const el = document.getElementById(`mr-ind-${expandedId}`)
     if (el && typeof el.scrollIntoView === 'function') {
-      el.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+      el.scrollIntoView({ block: 'start' })
+      el.querySelector('button')?.focus({ preventScroll: true })
     }
   }, [expandedId])
 
@@ -83,9 +82,20 @@ export default function IndicatorTable({
       <p className="mr-muted">点任一行，看规则、变化和带规则线的历史图。</p>
 
       <div className="mr-ind-toolbar" data-testid="mr-ind-toolbar">
+        <div className="mr-find">
+          <input type="search" aria-label="搜索指标" placeholder="搜索指标名或简称" value={view.query ?? ''}
+            onChange={e => view.setQuery(e.target.value)} />
+          <select aria-label="冷热与更新状态" value={view.focus ?? ''}
+            onChange={e => view.setFocus((e.target.value || undefined) as RadarFocus | undefined)}>
+            <option value="">所有冷热与状态</option>
+            {Object.entries(FOCUS_LABEL).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+          </select>
+          <span role="status">匹配 {visible.length} 项</span>
+          <button type="button" onClick={clearFilters}>重置</button>
+        </div>
         <div className="mr-ind-toolbar__block mr-ind-toolbar__block--dim">
           <span className="mr-ind-toolbar__label" id="mr-filter-dim-label">维度</span>
-          <div className="mr-ind-toolbar__dim-scroll" ref={dimFade.ref} onScroll={dimFade.sync}>
+          <div className="mr-ind-toolbar__dim-scroll">
             <Segmented
               label="维度"
               items={DIM_ITEMS}
@@ -157,6 +167,11 @@ export default function IndicatorTable({
         {visible.length === 0 ? (
           <div className="mr-ind-table__empty" data-testid="mr-ind-empty">
             <p>没有符合条件的指标</p>
+            {viewMode === 'core' && (
+              <button type="button" className="mr-ind-table__clear" onClick={() => setView('all')}>
+                在全部指标中查找
+              </button>
+            )}
             <button type="button" className="mr-ind-table__clear" onClick={clearFilters}>
               清除筛选
             </button>

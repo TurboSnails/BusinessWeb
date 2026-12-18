@@ -18,6 +18,8 @@ interface AnchorNavProps {
    * 让各页沿用已有样式（如 cs-toc、mr-toc、mp-toc）。
    */
   classPrefix?: string
+  /** 让带查询参数的页面通过路由定位，保留原生新窗口与复制链接行为。 */
+  onNavigate?: (id: string) => void
   'data-testid'?: string
 }
 
@@ -28,6 +30,7 @@ export default function AnchorNav({
   items,
   label = '页内导航',
   classPrefix = 'anchor-nav',
+  onNavigate,
   'data-testid': testId,
 }: AnchorNavProps): JSX.Element {
   const navRef = useRef<HTMLElement | null>(null)
@@ -48,6 +51,11 @@ export default function AnchorNav({
           <a
             key={id}
             href={`#${id}`}
+            onClick={event => {
+              if (!onNavigate || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+              event.preventDefault()
+              onNavigate(id)
+            }}
             className={`${classPrefix}__link${active === id ? ' is-active' : ''}`}
             aria-current={active === id ? 'location' : undefined}
           >

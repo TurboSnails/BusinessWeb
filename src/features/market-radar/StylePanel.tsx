@@ -70,7 +70,7 @@ export function StyleTable({ data, group }: { data: StyleShadow; group: 'us' | '
         </thead>
         <tbody>
           {ranked.map(leg => (
-            <tr key={leg}>
+            <tr key={leg} className={reading.r1.includes(leg) ? 'mr-style__selected' : undefined}>
               <th scope="row">{data.legNames[leg]}{" "}<span className="mr-style__etf">{g.legs[leg]}</span></th>
               <td className="num">{pct1(reading.mom[leg])}</td>
               <td>{reading.r1.includes(leg) ? '入选' : ''}</td>

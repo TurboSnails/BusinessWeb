@@ -90,6 +90,27 @@ describe('市场雷达 · 市场切换', () => {
     expect(mockedCycle).not.toHaveBeenCalled()
   })
 
+  it('选择维度应一次切到全部并清除旧指标，保留市场和入口参数', () => {
+    renderPage('/invest/market-radar?market=us&ref=nav&ind=vix&scored=1')
+    fireEvent.click(screen.getByTestId('mr-dim-filter-valuation'))
+    const params = new URLSearchParams(lastSearch)
+    expect(Object.fromEntries(params)).toEqual({ market: 'us', ref: 'nav', dim: 'valuation', view: 'all' })
+    expect(screen.queryByTestId('mr-detail-vix')).toBeNull()
+    expect(screen.getByTestId('mr-ind-pe')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: '重置' }))
+    expect(lastSearch).toBe('?market=us&ref=nav')
+  })
+
+  it('六维筛选列出中性和缺数，切换指数后恢复所有维度', () => {
+    renderPage('/invest/market-radar?market=hk')
+    const filters = within(screen.getByRole('group', { name: '按信号筛选维度' }))
+    expect(filters.getByRole('button', { name: '中性 0' }).hasAttribute('disabled')).toBe(true)
+    fireEvent.click(filters.getByRole('button', { name: '数据不足 6' }))
+    expect(filters.getByRole('button', { name: '数据不足 6', pressed: true })).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: '恒生科技' }))
+    expect(screen.getByRole('button', { name: '全部维度 6', pressed: true })).toBeTruthy()
+  })
+
   it('?market=xx 回落到美股视图', () => {
     renderPage('/invest/market-radar?market=xx')
     expect(screen.getByTestId('mr-heat')).toBeTruthy()

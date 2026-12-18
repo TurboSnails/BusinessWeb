@@ -89,3 +89,9 @@ export function tierLabel(id: TierId | null | undefined): string {
   if (!id) return '证据不足'
   return TIER_LABEL[id]
 }
+
+/** 维度得分的正负与单个指标的冷热是两种口径。 */
+export function scoreTone(score: number | null): 'positive' | 'risk' | 'neutral' | 'missing' {
+  if (score == null || !Number.isFinite(score)) return 'missing'
+  return score > 0 ? 'positive' : score < 0 ? 'risk' : 'neutral'
+}

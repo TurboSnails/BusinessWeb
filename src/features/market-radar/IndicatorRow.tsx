@@ -117,14 +117,14 @@ function UpdateCell({ item }: { item: RadarIndicator }): JSX.Element {
 function HeatCell({ item }: { item: RadarIndicator }): JSX.Element {
   if (item.heat === 'na') {
     return (
-      <span className="mr-ind-row__heat mr-ind-row__heat--na" data-testid={`mr-heat-${item.id}`}>
+      <span data-tone="na" className="mr-ind-row__heat mr-ind-row__heat--na" data-testid={`mr-heat-${item.id}`}>
         <span className="mr-ind-row__heat-main">—</span>
         <span className="mr-ind-row__heat-reason">{heatNaReason(item)}</span>
       </span>
     )
   }
   return (
-    <span className={`mr-ind-row__heat mr-pct__heat mr-pct__heat--${item.heat}`} data-testid={`mr-heat-${item.id}`}>
+    <span data-tone={item.heat} className={`mr-ind-row__heat mr-pct__heat mr-pct__heat--${item.heat}`} data-testid={`mr-heat-${item.id}`}>
       {HEAT_LABEL[item.heat]}
     </span>
   )

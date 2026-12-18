@@ -1,5 +1,5 @@
 import React from 'react'
-import { DIMENSION_ORDER, DIMENSION_TITLE, formatNum2, visibleText } from './labels'
+import { DIMENSION_ORDER, DIMENSION_TITLE, formatNum2, scoreTone, visibleText } from './labels'
 import type { RadarDimensionScore } from './types'
 
 const CX = 120
@@ -41,6 +41,7 @@ export default function RadarShape({ dimensions }: { dimensions: RadarDimensionS
       id: dim.id,
       title: DIMENSION_TITLE[dim.id] ?? dim.title,
       score: scoreText(dim.score),
+      tone: scoreTone(dim.score),
       x,
       y,
     }
@@ -53,7 +54,7 @@ export default function RadarShape({ dimensions }: { dimensions: RadarDimensionS
     <div className="mr-radar-shape" data-testid="mr-radar-shape">
       <svg
         className="mr-radar-shape__svg"
-        viewBox="0 0 240 240"
+        viewBox="-14 -6 268 240"
         role="img"
         aria-label={`五维雷达：${alt}`}
       >
@@ -61,9 +62,9 @@ export default function RadarShape({ dimensions }: { dimensions: RadarDimensionS
           <polygon key={pointsStr} className="mr-radar-shape__grid" points={pointsStr} />
         ))}
         <polygon className="mr-radar-shape__zero" points={zeroRing} />
-        <polygon className="mr-radar-shape__fill" points={polygon} />
-        {points.map(p => (
-          <circle key={p.dim.id} className="mr-radar-shape__dot" cx={p.x} cy={p.y} r={3.5} />
+        {points.every(p => !p.missing) && <polygon className="mr-radar-shape__fill" points={polygon} />}
+        {points.filter(p => !p.missing).map(p => (
+          <circle key={p.dim.id} data-tone={scoreTone(p.dim.score)} className="mr-radar-shape__dot" cx={p.x} cy={p.y} r={3.5} />
         ))}
         {labels.map(lab => (
           <text
@@ -75,12 +76,12 @@ export default function RadarShape({ dimensions }: { dimensions: RadarDimensionS
             dominantBaseline="middle"
           >
             <tspan x={lab.x} dy="-0.55em">{lab.title}</tspan>
-            <tspan x={lab.x} dy="1.2em">{lab.score}</tspan>
+            <tspan data-tone={lab.tone} x={lab.x} dy="1.26em">{lab.score}</tspan>
           </text>
         ))}
       </svg>
       <p className="mr-radar-shape__note">
-        实线是当前各维度分，虚线是 0 分；越靠外越有利于股票。
+        虚线为零分，越靠外越有利。缺数的维度不连线。
       </p>
     </div>
   )

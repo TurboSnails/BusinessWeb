@@ -107,6 +107,30 @@ describe('MarketRadar 页面', () => {
     expect(document.getElementById('mp-market')).toBeNull()
   })
 
+  it('筛选冷热只保留对应总览卡，点击同一标签取消', () => {
+    renderPage()
+    const hot = within(screen.getByTestId('mr-overview-counts')).getByRole('button', { name: /偏热/ })
+    const cells = () => within(screen.getByTestId('mr-overview-grid')).getAllByRole('button')
+    const total = cells().length
+    fireEvent.click(hot)
+    expect(cells().length).toBeLessThan(total)
+    expect(cells().every(cell => cell.dataset.tone === 'hot')).toBe(true)
+    fireEvent.click(hot)
+    expect(cells()).toHaveLength(total)
+  })
+
+  it('非最新包含滞后、停更和零星数据，关键词可叠加筛选', () => {
+    renderPage()
+    fireEvent.click(screen.getByRole('button', { name: /查看非最新/ }))
+    expect(screen.getByTestId('mr-ind-realYield')).toBeTruthy()
+    expect(screen.getByTestId('mr-ind-naaim')).toBeTruthy()
+    expect(screen.getByTestId('mr-ind-managerCash')).toBeTruthy()
+    expect(screen.queryByTestId('mr-ind-pe')).toBeNull()
+    fireEvent.change(screen.getByRole('searchbox', { name: '搜索指标' }), { target: { value: 'NAAIM' } })
+    expect(screen.getByTestId('mr-ind-naaim')).toBeTruthy()
+    expect(screen.queryByTestId('mr-ind-managerCash')).toBeNull()
+  })
+
   it('从总览跳到指标并展开', () => {
     renderPage()
     fireEvent.click(screen.getByTestId('mr-overview-cell-vix'))

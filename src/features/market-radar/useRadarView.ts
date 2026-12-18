@@ -1,12 +1,17 @@
 import { useCallback, useMemo } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { DIMENSION_ORDER } from './labels'
-import type { RadarDimensionId, RadarIndicator } from './types'
+import { DIMENSION_ORDER, HEAT_LABEL } from './labels'
+import type { RadarDimensionId, RadarHeat, RadarIndicator } from './types'
 
 export type RadarViewMode = 'core' | 'all'
 export type RadarSort = 'default' | 'hot' | 'cold' | 'recent'
 
+export type RadarFocus = RadarHeat | 'delayed'
+export const FOCUS_LABEL: Record<RadarFocus, string> = { ...HEAT_LABEL, delayed: '非最新' }
+
 export type RadarViewState = {
+  focus?: RadarFocus
+  query?: string
   dim: RadarDimensionId | null
   view: RadarViewMode
   scoredOnly: boolean
@@ -37,12 +42,20 @@ export function parseRadarView(params: URLSearchParams, indicatorIds: ReadonlySe
   const rawInd = params.get('ind')
   const expandedId = rawInd && indicatorIds.has(rawInd) ? rawInd : null
 
-  return { dim, view, scoredOnly, sort, expandedId }
+  const focus = params.get('focus')
+  const query = params.get('q')
+  return {
+    dim, view, scoredOnly, sort, expandedId,
+    ...(focus && Object.hasOwn(FOCUS_LABEL, focus) ? { focus: focus as RadarFocus } : {}),
+    ...(query ? { query } : {}),
+  }
 }
 
 /** 默认值不写入网址 */
 export function radarViewToSearchParams(state: RadarViewState): URLSearchParams {
   const next = new URLSearchParams()
+  if (state.focus) next.set('focus', state.focus)
+  if (state.query) next.set('q', state.query)
   if (state.dim) next.set('dim', state.dim)
   if (state.view !== 'core') next.set('view', state.view)
   if (state.scoredOnly) next.set('scored', '1')
@@ -53,9 +66,12 @@ export function radarViewToSearchParams(state: RadarViewState): URLSearchParams 
 
 export function filterIndicators(
   indicators: readonly RadarIndicator[],
-  state: Pick<RadarViewState, 'dim' | 'view' | 'scoredOnly'>,
+  state: Pick<RadarViewState, 'dim' | 'view' | 'scoredOnly' | 'focus' | 'query'>,
 ): RadarIndicator[] {
+  const query = state.query?.trim().toLowerCase()
   return indicators.filter(item => {
+    if (state.focus === 'delayed' ? item.status === 'fresh' : state.focus && item.heat !== state.focus) return false
+    if (query && ![item.label, item.group, item.id].some(text => text.toLowerCase().includes(query))) return false
     if (state.dim && item.dimension !== state.dim) return false
     if (state.view === 'core' && !item.core) return false
     if (state.scoredOnly && !item.inScore) return false
@@ -124,10 +140,17 @@ export function revealForIndicator(
   if (next.view === 'core' && !item.core) next.view = 'all'
   if (next.dim && next.dim !== item.dimension) next.dim = null
   if (next.scoredOnly && !item.inScore) next.scoredOnly = false
+  if (!filterIndicators([item], next).length) {
+    delete next.focus
+    delete next.query
+  }
   return next
 }
 
 export type RadarViewControls = RadarViewState & {
+  inspect: (dim: RadarDimensionId | null, focus?: RadarFocus) => void
+  setFocus: (focus?: RadarFocus) => void
+  setQuery: (query: string) => void
   setDim: (dim: RadarDimensionId | null) => void
   setView: (view: RadarViewMode) => void
   setScoredOnly: (on: boolean) => void
@@ -148,16 +171,24 @@ export function useRadarView(indicators: readonly RadarIndicator[]): RadarViewCo
   const visible = useMemo(() => applyRadarView(indicators, state), [indicators, state])
 
   const write = useCallback((nextState: RadarViewState) => {
-    setParams(radarViewToSearchParams(nextState), { replace: true })
+    setParams(prev => {
+      const next = new URLSearchParams(prev)
+      for (const key of ['dim', 'view', 'sort', 'scored', 'ind', 'focus', 'q']) next.delete(key)
+      radarViewToSearchParams(nextState).forEach((value, key) => next.set(key, value))
+      return next
+    }, { replace: true })
   }, [setParams])
 
   const patch = useCallback((partial: Partial<RadarViewState>) => {
-    write({ ...state, ...partial })
+    write({ ...state, expandedId: null, ...partial })
   }, [state, write])
 
   return {
     ...state,
     visible,
+    inspect: (dim, focus) => write({ dim, focus, view: 'all', expandedId: null, sort: 'default', scoredOnly: false }),
+    setFocus: focus => patch({ focus }),
+    setQuery: query => patch({ query }),
     setDim: dim => patch({ dim }),
     setView: view => patch({ view }),
     setScoredOnly: scoredOnly => patch({ scoredOnly }),
