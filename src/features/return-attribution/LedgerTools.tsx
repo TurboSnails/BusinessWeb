@@ -60,7 +60,7 @@ export function Journal({ entries, edit, remove }: {
   const [filter, setFilter] = useState('')
   const rows = entries.filter(e => [e.date, e.symbol, e.currency, e.toCurrency, e.note, kindLabels[e.kind]]
     .some(x => x?.toUpperCase().includes(filter.trim().toUpperCase())))
-  return <section className="ra-box ra-stack">
+  return <section id="journal" className="ra-box ra-stack">
     <div className="ra-line">
       <h2>交易流水 · {rows.length} 笔</h2>
       <input type="search" aria-label="查找流水" placeholder="代码、类型、日期或备注" value={filter}

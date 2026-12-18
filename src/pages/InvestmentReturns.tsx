@@ -18,7 +18,7 @@ import { PlanOpening } from '../features/return-attribution/PlanOpening'
 import { CsvImport } from '../features/return-attribution/CsvImport'
 import '../features/return-attribution/returns.css'
 
-type Panel = 'home' | 'example' | 'marks' | 'flows' | 'plan' | 'backup' | 'import' | 'entry'
+type Panel = 'home' | 'example' | 'marks' | 'flows' | 'plan' | 'backup' | 'import' | 'entry' | 'opening'
 
 export default function InvestmentReturns() {
   const today = localToday()
@@ -76,8 +76,9 @@ export default function InvestmentReturns() {
   return <Page className="ra-page">
     <div ref={start} tabIndex={-1} className="ra-line ra-head">
       <div>
+        <span className="ra-book-label" data-sample={demo}>{demo ? '只读示例' : '本机账本'}</span>
         <h1>{demo ? '收益归因演示' : '收益归因'}</h1>
-        <p>{hasRows ? ledger.entries[0].date + ' 至 ' + ledger.asOf + ' · 人民币元' : '个人账本 · 人民币计价'}</p>
+        <p>{hasRows ? ledger.entries[0].date + ' 至 ' + ledger.asOf + ' · 人民币元' : '持仓、现金与交易流水 · 人民币计价'}</p>
       </div>
       {demo ? <button className="ra-btn" onClick={cancel}>返回我的账本</button> : home && <div className="ra-actions">
         <Link className="ra-text" to="/invest/portfolio-risk">组合底层风险 ↗</Link>
@@ -91,7 +92,7 @@ export default function InvestmentReturns() {
       setBook(readBook(today)); setStale(false); cancel()
     }}>重新读取并放弃未保存的输入</button>}
     {panel === 'backup' && <Backup book={book} today={today} save={persist} cancel={cancel} />}
-    {panel === 'entry' && <EntryEditor initial={initial} today={today} onSave={saveEntry} onCancel={cancel} />}
+    {(panel === 'entry' || panel === 'opening') && <EntryEditor initialKind={panel === 'opening' ? 'opening' : 'deposit'} initial={initial} today={today} onSave={saveEntry} onCancel={cancel} />}
     {panel === 'plan' && <PlanOpening ledger={ledger} today={today} onPick={e => open('entry', e)} onCancel={cancel} />}
     {panel === 'import' && <CsvImport ledger={ledger} today={today} onSave={persist} onCancel={cancel} />}
     {panel === 'flows' && <FlowEditor ledger={ledger} flows={report.flows ?? []} onSave={persist} onCancel={cancel} />}
@@ -99,9 +100,12 @@ export default function InvestmentReturns() {
     {home && !book.error && !hasRows && <section className="ra-box ra-welcome">
       <div>
         <span className="ra-tag"><ArrowLeftRight size={16} /> 从第一笔流水开始</span>
-        <h2>把投入的本金和赚到的钱分开</h2>
+        <h2>我的持仓</h2>
         <p>先记入金，再录入买卖和分红。已有持仓可以按开始记录当天的市值入账，收益从这一天算起。</p>
-        <div className="ra-actions">{entry}{plan}{csv}</div>
+        <div className="ra-actions">
+          <button className="ra-btn ra-primary" onClick={() => open('opening')}><Wallet size={17} />录入期初持仓</button>
+          {entry}{plan}{csv}
+        </div>
       </div>
       <ol>
         <li><b>记流水</b>原币金额、成交汇率、手续费和税款</li>
@@ -110,7 +114,11 @@ export default function InvestmentReturns() {
       </ol>
     </section>}
     {message && <p className="ra-muted" role="status">{message}</p>}
-    {demo && <p className="ra-warn">只读示例 · 虚构证券 ABC。入金 10,000 元，换汇后买入 10 份，收取分红再卖出 4 份。示例不会写入你的账本。</p>}
+    {demo && <p className="ra-demo-note">虚构证券 ABC。入金 10,000 元，换汇后买入 10 份，收取分红再卖出 4 份。示例不会写入你的账本。</p>}
+    {(home || demo) && hasRows && <nav className="ra-jumps" aria-label="账本目录">
+      <Link to="#positions">我的持仓</Link><Link to="#performance">收益率与基准</Link>
+      {report.totals && <Link to="#attribution">收益拆解</Link>}<Link to="#journal">交易流水</Link>
+    </nav>}
     {home && hasRows && <div className="ra-actions">{entry}
       <button className="ra-btn" onClick={() => open('marks')}>更新期末估值</button>{csv}{plan}
     </div>}

@@ -6,7 +6,7 @@ import { ProfitValue } from './ProfitValue'
 import { tone, usd } from './profitFormat'
 import type { OwnerMarks } from '../ownerMarks'
 import { Link, useLocation, useNavigationType } from 'react-router-dom'
-import { ArrowUpRight, Binoculars, ChevronDown } from 'lucide-react'
+import { ArrowUpRight, Binoculars, ChevronDown, Search, X } from 'lucide-react'
 import { CHINA_RESERVE, CHINA_OPTIONS, OBSERVATION_ROOM, OWNER_CAPITAL_USD, OWNER_CASH_USD, OWNER_CUTOFF, OWNER_LINES, OWNER_SLOTS, OWNER_TIER_LABEL } from '../ownerPortfolio'
 import { TIER_TARGET_PCT } from '../ownerKelly'
 import '../../../styles/owner-seats.css'
@@ -49,7 +49,7 @@ function SeatMetrics({ label, target, metrics }: { label: string; target: number
       </dl>
       {pending ? <p className="owner-seats__pending">未建仓，暂不计算盈亏</p> : (
         <dl className="owner-seats__profit" aria-label={label + '盈亏'}>
-          <div><dt>今日盈亏</dt><dd className={tone(daily?.amount)}><ProfitValue profit={daily} /></dd></div>
+          <div><dt>当日盈亏</dt><dd className={tone(daily?.amount)}><ProfitValue profit={daily} /></dd></div>
           <div><dt>累计盈亏</dt><dd className={tone(cumulative?.amount)}><ProfitValue profit={cumulative} /></dd></div>
         </dl>
       )}
@@ -79,18 +79,26 @@ function Allocation({ total }: { total: number | null }) {
     { label: '可用现金', amount: freeCash, target: freeTarget },
   ]
   return (
-    <table className="owner-seats__allocation" aria-label="资金分配">
-      <thead><tr><th scope="col">资金分配</th><th scope="col">实际</th><th scope="col">目标</th><th scope="col">偏差<small>（百分点）</small></th></tr></thead>
-      <tbody>{allocation.map(({ label, amount, target }) => {
-        const actual = total && amount !== null ? (amount / total * 100).toFixed(2) : null
-        return <tr key={label}>
-          <th scope="row">{label}<span>{amount === null ? '—' : usd(amount, 2)}</span></th>
-          <td>{actual === null ? '—' : actual + '%'}</td>
-          <td>{target}%</td>
-          <td>{actual === null ? '—' : difference(Number(actual) - target)}</td>
-        </tr>
-      })}</tbody>
-    </table>
+    <div className="seats-funds">
+      {total !== null && total > 0 && <svg className="seats-funds__bar" aria-hidden="true">
+        {allocation.map(({ label, amount }, i) => {
+          const prior = allocation.slice(0,i).reduce((sum, a) => sum + (a.amount ?? 0), 0)
+          return <rect key={label} x={prior / total * 100 + '%'} width={(amount ?? 0) / total * 100 + '%'} height="100%" />
+        })}
+      </svg>}
+      <table className="owner-seats__allocation" aria-label="资金分配">
+        <thead><tr><th scope="col">资金分配</th><th scope="col">实际</th><th scope="col">目标</th><th scope="col">偏差<small>（百分点）</small></th></tr></thead>
+        <tbody>{allocation.map(({ label, amount, target }) => {
+          const actual = total && amount !== null ? (amount / total * 100).toFixed(2) : null
+          return <tr key={label}>
+            <th scope="row">{label}<span>{amount === null ? '—' : usd(amount, 2)}</span></th>
+            <td>{actual === null ? '—' : actual + '%'}</td>
+            <td>{target}%</td>
+            <td>{actual === null ? '—' : difference(Number(actual) - target)}</td>
+          </tr>
+        })}</tbody>
+      </table>
+    </div>
   )
 }
 
@@ -98,7 +106,7 @@ function Contribution({ metrics, peak }: { metrics: Metrics; peak: number }) {
   const amount = metrics.daily?.amount
   const width = amount && peak ? Math.abs(amount) / peak * 50 : 0
   return <span className={'owner-seats__amount ' + (tone(amount) ?? '')}>
-    <span className="owner-seats__period">今日</span>
+    <span className="owner-seats__period">当日</span>
     {amount == null ? '—' : (amount > 0 ? '+' : '') + usd(amount, 2)}
     <svg className="owner-seats__bar" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true">
       <rect x="0" y="2" width="100" height="4" rx="2" fill="var(--text-secondary)" opacity=".12" />
@@ -108,9 +116,22 @@ function Contribution({ metrics, peak }: { metrics: Metrics; peak: number }) {
   </span>
 }
 
+const seatOrders = { contribution: '按贡献', drift: '按偏差', tier: '按档位' }
+type SeatOrder = keyof typeof seatOrders
+const outcomes = ['全部', '盈利', '亏损', '持平', '待报价', '待选'] as const
+type Outcome = typeof outcomes[number]
+function outcome(metrics: Metrics): Outcome {
+  const amount = metrics.daily?.amount
+  if (amount == null) return '待报价'
+  return amount > 0 ? '盈利' : amount < 0 ? '亏损' : '持平'
+}
+
 export function OwnerSeats({ linkFor, marks, holdings }: { linkFor: Lookup; marks?: OwnerMarks; holdings: ProfitRow[] }) {
-  const list = useListReturn<{ byTier: boolean; open: string[] }, HTMLOListElement>()
-  const [byTier, setByTier] = useState(list.view?.byTier ?? false)
+  const list = useListReturn<{ order: SeatOrder; filter: Outcome; query: string; open: string[] }, HTMLOListElement>()
+  const [order, setOrder] = useState<SeatOrder>(list.view?.order ?? 'contribution')
+  const [filter, setFilter] = useState<Outcome>(list.view?.filter ?? '全部')
+  const [query, setQuery] = useState(list.view?.query ?? '')
+  const byTier = order === 'tier'
   const seats = OWNER_SLOTS.map(slot => ({
     slot, metrics: seatMetrics(slot.lines.map(l => l.code), slot.target, holdings),
   }))
@@ -119,35 +140,64 @@ export function OwnerSeats({ linkFor, marks, holdings }: { linkFor: Lookup; mark
   const peak = Math.max(0, ...seats.map(s => Math.abs(s.metrics.daily?.amount ?? 0)))
   seats.sort((a, b) => {
     if (byTier) return a.slot.tier - b.slot.tier
+    if (order === 'drift') {
+      const magnitude = (m: Metrics) => m.drift === null ? -1 : Math.round(Math.abs(m.drift) * 100)
+      return magnitude(b.metrics) - magnitude(a.metrics)
+    }
     const left = a.metrics.daily, right = b.metrics.daily
     if (!left || !right) return Number(!left) - Number(!right)
     return right.amount - left.amount
   })
+  const key = query.trim().toUpperCase()
+  const visible = seats.filter(({slot, metrics}) =>
+    (filter === '全部' || outcome(metrics) === filter) &&
+    [slot.label, ...slot.lines.flatMap(l => [l.code, l.name])].some(text => text.toUpperCase().includes(key)))
+  const reserveVisible = (filter === '全部' || filter === '待选') &&
+    [CHINA_RESERVE.label, ...CHINA_OPTIONS.flatMap(c => [c.code, c.name])].some(text => text.toUpperCase().includes(key))
   return (
     <section className="owner-seats" aria-label="模拟持仓分组">
       <Allocation total={total} />
       <div className="owner-seats__head">
-        <h3>今日盈亏贡献</h3>
+        <h3>当日盈亏贡献</h3>
         <div role="group" aria-label="仓位排序">
-          <button type="button" aria-pressed={!byTier} onClick={() => setByTier(false)}>按贡献</button>
-          <button type="button" aria-pressed={byTier} onClick={() => setByTier(true)}>按档位</button>
+          {(Object.keys(seatOrders) as SeatOrder[]).map(k =>
+            <button key={k} type="button" aria-pressed={order === k} onClick={() => setOrder(k)}>{seatOrders[k]}</button>)}
         </div>
       </div>
-      <p className="owner-seats__guide">{OWNER_SLOTS.length + 1} 个仓位 · {OWNER_LINES.length} 只证券 · 1 个待选</p>
+      <p className="owner-seats__guide">
+        {marks?.hasMark && <time>报价日 {marks.asOf.slice(0,10)} · </time>}
+        {OWNER_SLOTS.length + 1} 个仓位 · {OWNER_LINES.length} 只证券 · 1 个待选
+        {order === 'drift' && ' · 按实际与目标的偏差绝对值排序，单位为百分点'}
+      </p>
+      <div className="seats-toolbar">
+        <div role="group" aria-label="按当日盈亏筛选仓位">
+          {outcomes.map(label => {
+            const count = label === '全部' ? seats.length + 1 : label === '待选' ? 1 :
+              seats.filter(({ metrics }) => outcome(metrics) === label).length
+            return (count > 0 || filter === label) && <button key={label} type="button" data-outcome={label}
+              aria-pressed={filter === label} onClick={() => setFilter(label)}>{label} {count}</button>
+          })}
+        </div>
+        <div className="seats-search"><Search aria-hidden="true" size={16} />
+          <input type="search" placeholder="仓位、代码或公司" aria-label="搜索模拟持仓" value={query}
+            onChange={e => setQuery(e.target.value)} onKeyDown={e => { if (e.key === 'Escape') setQuery('') }} />
+          {query && <button type="button" aria-label="清空仓位搜索" onClick={() => setQuery('')}><X size={16} /></button>}
+        </div>
+      </div>
       <div className="owner-seats__columns" aria-hidden="true">
-        <span>仓位</span><span>{byTier ? '档位 / 目标' : '实际 / 目标'}</span><span className="owner-seats__wide">今日盈亏</span><span className="owner-seats__wide">累计盈亏</span>
+        <span>仓位</span><span>{byTier ? '档位 / 目标' : order === 'drift' ? '偏差 / 目标' : '实际 / 目标'}</span><span className="owner-seats__wide">当日盈亏</span><span className="owner-seats__wide">累计盈亏</span>
         <span className="owner-seats__compact">盈亏（美元）</span>
       </div>
-      <ol className="owner-seats__grid" aria-label="今日盈亏贡献" ref={list.root} onClickCapture={e => {
+      <ol className="owner-seats__grid" aria-label="当日盈亏贡献" ref={list.root} onClickCapture={e => {
         const open = [...e.currentTarget.querySelectorAll<HTMLDetailsElement>('details[open]')].map(el => el.dataset.seat!)
-        list.remember(e, { byTier, open })
+        list.remember(e, { order, filter, query, open })
       }}>
-        {seats.map(({ slot: s, metrics }) => (
+        {visible.map(({ slot: s, metrics }) => (
           <li key={s.label} data-tier={s.tier}>
             <details data-seat={s.label} open={list.view?.open.includes(s.label)}>
               <summary className="summary-plain">
                 <span><strong>{s.label}</strong><small>{s.members.map(m => m.code).join(' · ')}</small></span>
-                <span>{byTier ? OWNER_TIER_LABEL[s.tier] : metrics.actualPct === null ? '—' : metrics.actualPct + '%'} <small>目标 {s.target}%</small></span>
+                <span>{byTier ? OWNER_TIER_LABEL[s.tier] : metrics.drift === null ? '—' : order === 'drift' ? difference(metrics.drift) : metrics.actualPct + '%'} <small>目标 {s.target}%</small></span>
                 <Contribution metrics={metrics} peak={peak} />
                 <span className={'owner-seats__long ' + (tone(metrics.cumulative?.amount) ?? '')}>
                   <span className="owner-seats__period">累计</span><ProfitValue profit={metrics.cumulative} />
@@ -180,11 +230,11 @@ export function OwnerSeats({ linkFor, marks, holdings }: { linkFor: Lookup; mark
             </details>
           </li>
         ))}
-        <li className="owner-seats__china" data-tier={CHINA_RESERVE.tier}>
+        {reserveVisible && <li className="owner-seats__china" data-tier={CHINA_RESERVE.tier}>
           <details data-seat={CHINA_RESERVE.label} open={list.view?.open.includes(CHINA_RESERVE.label)}>
             <summary className="summary-plain">
               <span><strong>中概股</strong><small>四选一 · 待选</small></span>
-              <span>{byTier ? OWNER_TIER_LABEL[CHINA_RESERVE.tier] : '0.00%'}<small>目标 {CHINA_RESERVE.target}%</small></span>
+              <span>{byTier ? OWNER_TIER_LABEL[CHINA_RESERVE.tier] : order === 'drift' ? '待选' : '0.00%'}<small>目标 {CHINA_RESERVE.target}%</small></span>
               <span>已预留<small>{money(CHINA_RESERVE.budgetUsd)}</small></span>
               <span className="owner-seats__long">未建仓</span>
               <ChevronDown aria-hidden="true" size={16} />
@@ -200,8 +250,11 @@ export function OwnerSeats({ linkFor, marks, holdings }: { linkFor: Lookup; mark
               <SeatMetrics label={CHINA_RESERVE.label} target={CHINA_RESERVE.target} metrics={seatMetrics([], CHINA_RESERVE.target, holdings)} />
             </div>
           </details>
-        </li>
+        </li>}
       </ol>
+      {!visible.length && !reserveVisible && <p role="status" className="seats-empty">未找到匹配的仓位。
+        <button type="button" onClick={() => { setQuery(''); setFilter('全部') }}>重置筛选</button>
+      </p>}
       {marks && <p className="owner-seats__quotes">美元报价可能延迟，页面打开时每分钟检查更新。</p>}
       <details className="owner-seats__method">
         <summary>仓位目标与计算口径</summary>

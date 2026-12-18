@@ -66,11 +66,11 @@ function defaultRate(currency: Currency): string {
   return currency === 'CNY' ? '1' : ''
 }
 
-function draftFrom(initial: Entry | undefined, today: string): Draft {
+function draftFrom(initial: Entry | undefined, today: string, kind: Kind): Draft {
   if (!initial) {
     return {
       date: today,
-      kind: 'deposit',
+      kind,
       currency: 'CNY',
       amount: '',
       rate: '1',
@@ -239,19 +239,21 @@ function buildEntry(draft: Draft, id: string): { entry: Entry } | { error: strin
 }
 
 export function EntryEditor({
+  initialKind = 'deposit',
   initial,
   today,
   onSave,
   onCancel,
 }: {
   initial?: Entry
+  initialKind?: Kind
   today: string
   onSave: (entry: Entry) => string | null
   onCancel: () => void
 }): JSX.Element {
   const baseId = useId()
   const editId = useMemo(() => initial?.id ?? newId(), [initial?.id])
-  const [draft, setDraft] = useState<Draft>(() => draftFrom(initial, today))
+  const [draft, setDraft] = useState<Draft>(() => draftFrom(initial, today, initialKind))
   const [error, setError] = useState('')
 
   const setField = <K extends keyof Draft>(key: K, value: Draft[K]) => {

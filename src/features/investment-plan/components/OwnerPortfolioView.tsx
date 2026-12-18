@@ -70,9 +70,14 @@ export function OwnerPortfolioView(): JSX.Element {
     <>
       <InvestmentOutline label="组合复盘目录" items={OUTLINE} />
       <section className="ip-holdings" aria-labelledby="ip-holdings-title">
-        <h2 id="ip-holdings-title" className="ip-h2">
-          我的持仓与收益
-        </h2>
+        <div className="ip-public-heading">
+          <h2 id="ip-holdings-title" className="ip-h2">我的持仓与收益</h2>
+          <nav aria-label="持仓快捷查看">
+            <Link to="#ip-holdings-filter">证券明细</Link>
+            <Link to="#ip-themes-title">仓位分布</Link>
+            <Link to="#ip-owner-stress-title">压力测试</Link>
+          </nav>
+        </div>
         <ModelTrackingView marks={marks} doc={doc} themeFilter={theme} onThemeFilter={setTheme} tiers={tiers} pendingSlot={CHINA_RESERVE} linkFor={linkFor}>
           {rows => <OwnerSeats marks={marks} holdings={rows} linkFor={linkFor} />}
         </ModelTrackingView>

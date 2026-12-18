@@ -3,7 +3,7 @@ import React from 'react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it } from 'vitest'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
-import { parseBackup, STORAGE_KEY } from '../features/return-attribution/storage'
+import { parseBackup, serializeBackup, STORAGE_KEY } from '../features/return-attribution/storage'
 import { example } from '../features/return-attribution/book'
 import InvestmentReturns from './InvestmentReturns'
 
@@ -78,4 +78,54 @@ describe('个人收益归因', () => {
     // 多卖得 1 美元，按卖出日贡献 7.20 元，留在现金中另有 0.10 元汇兑。
     expect(screen.getAllByText('+1,592.10').length).toBeGreaterThan(0)
   })
+})
+
+it('空账本直达期初持仓，按证券查看原币成本和折合净收益', () => {
+  mount()
+  click('录入期初持仓')
+  expect(screen.getByLabelText(/期初市值/)).toBeTruthy()
+  expect(localStorage.getItem(STORAGE_KEY)).toBeNull()
+  cleanup()
+  mount()
+  click('查看演示')
+  const positions = screen.getByRole('region', { name: '按证券查看收益' })
+  expect(positions.textContent).toContain('37.81%')
+  expect(positions.textContent).toContain('+1,485.60')
+  fireEvent.click(positions.querySelector('summary')!)
+  expect(positions.querySelector('details[open]')?.textContent).toContain('成本（USD）480.00')
+  change(/搜索持仓代码或币种/, 'xyz')
+  expect(positions.textContent).toContain('没有匹配')
+  click('重置筛选')
+  expect(positions.textContent).toContain('ABC')
+  expect(localStorage.getItem(STORAGE_KEY)).toBeNull()
+})
+
+it('清仓、盈亏与缺估值筛选保持总资产分母，不写回账本', () => {
+  const buy = { ...example.entries[2], date:'2026-06-01', currency:'CNY' as const, rate:'1', amount:'100.00', fee:'0.00', shares:'1' }
+  const ledger = {
+    ...example, entries:[...example.entries,
+      {...buy, id:'f', symbol:'DEF'}, {...buy, id:'g', symbol:'GHI'},
+      {...buy, id:'h', symbol:'GHI', kind:'sell' as const, amount:'98.00'},
+    ],
+    marks:[...example.marks, { currency:'CNY' as const, symbol:'DEF', shares:'1', amount:'50.00' }],
+  }
+  const raw = serializeBackup(ledger)
+  localStorage.setItem(STORAGE_KEY, raw)
+  const {container} = mount()
+  const symbols = () => [...container.querySelectorAll('.ra-security b')].map(el => el.textContent)
+  expect(symbols()).toEqual(['ABC','DEF','GHI'])
+  const allocation = container.querySelector('.ra-allocation')!.textContent
+  change(/持仓排序/, 'loss')
+  expect(symbols()).toEqual(['DEF','GHI','ABC'])
+  click('已清仓 1')
+  expect(symbols()).toEqual(['GHI'])
+  expect(container.querySelector('.ra-allocation')!.textContent).toBe(allocation)
+  expect(localStorage.getItem(STORAGE_KEY)).toBe(raw)
+  cleanup()
+  localStorage.setItem(STORAGE_KEY, serializeBackup({...ledger, marks:example.marks}))
+  mount()
+  click('待补数据 1')
+  expect(screen.getByText('待估值')).toBeTruthy()
+  expect(document.querySelector('.ra-allocation')).toBeNull()
+  expect(document.querySelector('.ra-net')!.textContent).toBe('—')
 })

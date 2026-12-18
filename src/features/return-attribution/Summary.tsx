@@ -1,8 +1,7 @@
 import React from 'react'
 import { money } from './book'
 import type { Ledger, Report, Totals } from './types'
-
-const sign = (value: bigint | null) => !value ? '' : value > 0n ? 'ra-profit' : 'ra-loss'
+import { Positions, sign } from './Positions'
 
 function Breakdown({ totals: t, children }: React.PropsWithChildren<{ totals: Totals }>) {
   const rows: [string, bigint][] = [
@@ -18,7 +17,7 @@ function Breakdown({ totals: t, children }: React.PropsWithChildren<{ totals: To
       <div><span>累计净投入</span><strong>{money(t.netCapital)}</strong></div>
     </div>
     {children}
-    <div className="ra-breakdown">
+    <div className="ra-breakdown" id="attribution">
       <section className="ra-box">
         <h2>收益来自哪里</h2>
         <div className="ra-bars">{rows.map(([name, n]) => {
@@ -51,33 +50,13 @@ function Breakdown({ totals: t, children }: React.PropsWithChildren<{ totals: To
 }
 
 export function Summary({ report, ledger, children }: React.PropsWithChildren<{ report: Report; ledger: Ledger }>) {
+  const content = <><Positions report={report} ledger={ledger} />{children}</>
   return <>
-    {report.totals ? <Breakdown totals={report.totals}>{children}</Breakdown> : <section className="ra-box ra-warn">
+    {report.totals ? <Breakdown totals={report.totals}>{content}</Breakdown> : <section className="ra-box ra-warn">
       <h2>补齐期末估值后显示总收益</h2>
       <ul>{report.missing.map(s => <li key={s}>{s}</li>)}</ul>
       <p>下方已列出可核对的余额和份额。破折号表示数据不足。</p>
     </section>}
-    {!report.totals && children}
-    <section className="ra-box" id="positions">
-      <h2>现金与证券明细</h2>
-      <div className="ra-cash">{report.cash.map(c => <div key={c.currency}>
-        <b>{c.currency} {money(c.balance)}</b>
-        <span>折合 ¥{money(c.valueCny)}{c.currency !== 'CNY' && ledger.rates[c.currency] && ' · 汇率 ' + ledger.rates[c.currency]}</span>
-      </div>)}</div>
-      {!!report.positions.length && <>
-        <div className="ra-scroll" tabIndex={0} role="region" aria-label="按证券查看收益">
-          <table>
-            <thead><tr>{['证券', '剩余份额', '成本（原币）', '市值（原币）', '折合市值', '已实现', '未实现', '分红', '汇兑', '手续费', '税费', '净收益'].map(x => <th key={x}>{x}</th>)}</tr></thead>
-            <tbody>{report.positions.map(p => <tr key={p.currency + ':' + p.symbol}>
-              <th scope="row">{p.symbol} <small>{p.currency}</small></th>
-              <td>{p.shares}</td><td>{money(p.cost)}</td><td>{money(p.value)}</td><td>{money(p.valueCny)}</td>
-              {[p.realized, p.unrealized, p.dividends, p.fx, -p.fees, -p.taxes, p.profit].map((v, i) =>
-                <td key={i} className={sign(v)}>{money(v, true)}</td>)}
-            </tr>)}</tbody>
-          </table>
-        </div>
-        <p className="ra-muted">成本为剩余份额的原币本金。单只证券只扣随该证券流水记录的费用和税款，另记的账单费用、现金汇兑和换汇差额计入账户总收益。</p>
-      </>}
-    </section>
+    {!report.totals && content}
   </>
 }

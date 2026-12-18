@@ -26,7 +26,7 @@ const COLUMNS: { key: SortKey; label: string; full: string; num: boolean }[] = [
   { key: 'price', label: '现价', full: '现价', num: true },
   { key: 'value', label: '市值', full: '市值', num: true },
   { key: 'weight', label: '占比', full: '占比', num: true },
-  { key: 'daily', label: '今日盈亏', full: '今日盈亏（按金额排序）', num: true },
+  { key: 'daily', label: '当日盈亏', full: '当日盈亏（按金额排序）', num: true },
   { key: 'cumulative', label: '累计盈亏', full: '累计盈亏（按金额排序）', num: true },
   { key: 'ret', label: '收益', full: '收益', num: true },
   { key: 'contrib', label: '贡献', full: '贡献（百分点）', num: true },
@@ -69,7 +69,7 @@ function compareRows(a: ProfitRow, b: ProfitRow, key: SortKey, dir: 1 | -1, tier
 function ProfitCells({ daily, cumulative }: Pick<ProfitRow, 'daily' | 'cumulative'>) {
   return (
     <>
-      <td className={`ip-num ip-profit ${tone(daily?.amount) ?? ''}`} data-label="今日盈亏"><span><ProfitValue profit={daily} /></span></td>
+      <td className={`ip-num ip-profit ${tone(daily?.amount) ?? ''}`} data-label="当日盈亏"><span><ProfitValue profit={daily} /></span></td>
       <td className={`ip-num ip-profit ${tone(cumulative?.amount) ?? ''}`} data-label="累计盈亏"><span><ProfitValue profit={cumulative} /></span></td>
     </>
   )
@@ -86,7 +86,7 @@ function ProfitSummary({ holdings, marks, value }: { holdings: ProfitRow[]; mark
         <small>{marks.label}</small>
       </div>
       <div className="ip-kpi ip-kpi--lead">
-        <span>今日盈亏</span>
+        <span>当日盈亏</span>
         <strong className={tone(daily?.amount)}><ProfitValue profit={daily} /></strong>
         <small>{!marks.hasMark ? '等待建仓后首次报价' : !daily ? '缺少昨收价' : marks.asOf.slice(0, 10) + (marks.entryDay ? ' · 从建仓起算' : ' · 较上一交易日收盘')}</small>
       </div>
@@ -163,7 +163,7 @@ export function ModelTrackingView({
   const method = (
     <details className="ip-note">
       <summary>说明</summary>
-      {marks ? <p>按模拟建仓的整股数跟踪，市值等于股数乘以报价。QQQ 和 SPY 按同期报价投入相同本金。今日盈亏按报价所属的美东交易日计算，建仓当天从建仓价算起，此后与上一交易日收盘价比较。累计盈亏始终按建仓成本计算。组合收益率的分母包含现金。图表起点只影响区间收益、基准对比和贡献。盈亏不含分红、税费和交易成本。</p> : <>
+      {marks ? <p>按模拟建仓的整股数跟踪，市值等于股数乘以报价。QQQ 和 SPY 按同期报价投入相同本金。当日盈亏按报价所属的美东交易日计算，建仓当天从建仓价算起，此后与上一交易日收盘价比较。累计盈亏始终按建仓成本计算。组合收益率的分母包含现金。图表起点只影响区间收益、基准对比和贡献。盈亏不含分红、税费和交易成本。</p> : <>
       <p>
         这是按记录份额算的模型组合（纸面组合）：从建仓日起一直持有，不加减仓；价格用本站复权收盘价，分红按再投资算，不算交易费用和税。
         QQQ、SPY 用同一天、同样本金（起点组合市值，含记录的现金）买入作对比。
@@ -385,7 +385,7 @@ export function ModelTrackingView({
             {usd(ok.capital, 2)}
             {ok.cashUsd > 0 ? `（含现金 ${usd(ok.cashUsd, 2)}）` : ''}。
             {ok.cappedBy ? ` 有持仓的价格只更新到 ${ok.cappedBy}，整体截至这天。` : ''}
-            {startInput && (marks ? ' 切换区间不影响今日盈亏和建仓以来的累计盈亏。' : ' 换了起点就是假设同样的份额从那天起持有，和实际建仓不同。')}
+            {startInput && (marks ? ' 切换区间不影响当日盈亏和建仓以来的累计盈亏。' : ' 换了起点就是假设同样的份额从那天起持有，和实际建仓不同。')}
           </>
         ) : (
           `按建仓时记录的金额：本金 ${usd(recordedTotal, 2)}。`

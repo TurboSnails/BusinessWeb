@@ -163,20 +163,18 @@ export default function MyPlan(): JSX.Element {
   )
 
   return (
-    <Page className="investment-plan">
+    <Page className={localView ? 'investment-plan' : 'investment-plan ip-public'}>
       <header className="page-head ip-head">
         <h1 className="visually-hidden">{localView ? '本机计划' : '我的持仓'}</h1>
         {localView && <Link to="/invest/my-plan">返回我的持仓</Link>}
         {localView
           ? <p>在这里管理自己的预算、配置和检查日。换设备前请先备份。</p>
-          : <p>模拟本金 {OWNER_CAPITAL_USD.toLocaleString('en-US')} 美元，按美东时间 {OWNER_ENTRY?.asOf ?? OWNER_START} 的报价模拟建仓。未执行真实交易。</p>}
+          : <p><span className="ip-public-label">作者模拟组合</span>模拟本金 {OWNER_CAPITAL_USD.toLocaleString('en-US')} 美元，按美东时间 {OWNER_ENTRY?.asOf ?? OWNER_START} 的报价模拟建仓。未执行真实交易。</p>}
+        <p className="ip-muted ip-disclaimer-line" data-testid="ip-disclaimer">
+          不构成投资建议，不承诺收益。
+        </p>
+        <p className="ip-muted ip-local-link"><Link to="/invest/returns">我的收益归因</Link> · 本机账本</p>
       </header>
-
-      <p className="ip-muted ip-disclaimer-line" data-testid="ip-disclaimer">
-        不构成投资建议，不承诺收益。
-      </p>
-
-      <p className="ip-muted ip-local-link">用自己的交易流水核对盈亏，打开<Link to="/invest/returns">我的收益归因</Link>。</p>
 
       <p className="ip-sr-only" aria-live="polite">
         {live}
