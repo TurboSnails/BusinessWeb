@@ -9,6 +9,7 @@ import { briefs, companyAnchor, eventDay, matchesCompany } from '../features/mid
 import { localDay } from '../utils/date'
 import { REVIEW_DAY, review, reviewLabel, type Review } from '../features/mid-term/review'
 import { useMonitor } from '../features/mid-term/useMonitor'
+import ThemeNews from '../features/finance-news/ThemeNews'
 import '../styles/mid-term.css'
 
 function LinkGrid({ items, label }: { items: ThemeLink[]; label: string }): JSX.Element {
@@ -180,6 +181,7 @@ export function MidTermThemeView({ theme }: { theme: Theme }): JSX.Element {
         { id: 'mt-thesis', label: '判断' },
         { id: 'mt-check', label: '指标与风险' },
         { id: 'mt-calendar', label: '事件' },
+        { id: 'mt-news', label: '新闻' },
         { id: 'mt-companies', label: '公司' },
         { id: 'mt-sectors', label: '产业' },
         { id: 'mt-more', label: '资料' },
@@ -219,6 +221,10 @@ export function MidTermThemeView({ theme }: { theme: Theme }): JSX.Element {
             ]
           })}
         />
+      </Section>
+
+      <Section id="mt-news" title="本周相关新闻">
+        <ThemeNews theme={theme.id} />
       </Section>
 
       <Section id="mt-companies" title="相关公司">

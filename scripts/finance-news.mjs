@@ -6,7 +6,7 @@ import { datasetPayload } from './lib/dataset-envelope.mjs'
 import { envelopeFor } from './lib/dataset-specs.mjs'
 import { beijingDay, createWscnClient, fetchPaged, parseArticles, parseHot, parseLives, weekWindow } from './lib/finance-news/wscn.mjs'
 import { classify } from './lib/finance-news/taxonomy.mjs'
-import { clusterItems, comparableFigures, normalizedTitle, pickHeadlines } from './lib/finance-news/cluster.mjs'
+import { SOFT_TITLE, clusterItems, comparableFigures, normalizedTitle, pickHeadlines } from './lib/finance-news/cluster.mjs'
 
 const DATASET = 'finance-news/week.json'
 const OUTPUT = fileURLToPath(new URL(`../public/data/${DATASET}`, import.meta.url))
@@ -156,7 +156,9 @@ export function buildWeek({ previous, articles, lives, hot, now = new Date() }) 
   }
 }
 
-function organizeEvents(items, previousEvents, links, hot, now) {
+function organizeEvents(rows, previousEvents, links, hot, now) {
+  // soft：花边标题或日程栏目（规则见 cluster.mjs 的 SOFT_TITLE）；前端题材页据此排除，不再另抄一份词表
+  const items = rows.map(row => ({ ...row, soft: SOFT_TITLE.test(row.title) }))
   const events = clusterItems(items, previousEvents, links)
   const headlines = pickHeadlines(events, new Map(items.map(row => [row.id, row])), hot, now)
   return { counts: { items: items.length, events: events.length }, items, events, headlines }

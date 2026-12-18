@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react'
+import React, { useCallback, useMemo } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Callout, LoadError, Page } from '../components/ui'
 import { DayTimeline } from '../features/finance-news/components/DayTimeline'
@@ -7,36 +7,18 @@ import { HotBoard } from '../features/finance-news/components/HotBoard'
 import { NewsFilters } from '../features/finance-news/components/NewsFilters'
 import { beijingParts, shortDay } from '../features/finance-news/format'
 import { filterEvents, filterFromSearch, filterToSearch, type NewsFilter } from '../features/finance-news/filters'
-import { parseFinanceNews } from '../features/finance-news/parse'
-import type { FinanceNewsView } from '../features/finance-news/types'
-import { isAbortError, loadDataset } from '../utils/dataJson'
+import { useFinanceNews } from '../features/finance-news/useFinanceNews'
 import '../features/finance-news/financeNews.css'
 
-type LoadState = { status: 'loading' } | { status: 'ready'; view: FinanceNewsView } | { status: 'error' }
-
 export default function FinanceNews(): JSX.Element {
-  const [attempt, setAttempt] = useState(0)
-  const [state, setState] = useState<LoadState>({ status: 'loading' })
+  const { state, retry } = useFinanceNews()
   const [searchParams, setSearchParams] = useSearchParams()
   const filter = useMemo(() => filterFromSearch(searchParams), [searchParams])
-
-  useEffect(() => {
-    const controller = new AbortController()
-    setState({ status: 'loading' })
-    loadDataset('finance-news/week.json', null, { signal: controller.signal, fresh: attempt > 0 })
-      .then(result => parseFinanceNews(result.data))
-      .then(view => { if (!controller.signal.aborted) setState({ status: 'ready', view }) })
-      .catch((error: unknown) => {
-        if (!controller.signal.aborted && !isAbortError(error)) setState({ status: 'error' })
-      })
-    return () => controller.abort()
-  }, [attempt])
 
   const updateFilter = useCallback((next: Partial<NewsFilter>) => {
     setSearchParams(current => filterToSearch({ ...filterFromSearch(current), ...next }), { replace: true })
   }, [setSearchParams])
   const clearFilter = useCallback(() => setSearchParams(new URLSearchParams(), { replace: true }), [setSearchParams])
-  const retry = useCallback(() => setAttempt(value => value + 1), [])
 
   const view = state.status === 'ready' ? state.view : null
   const events = useMemo(() => view ? filterEvents(view, filter) : [], [view, filter])

@@ -8,7 +8,7 @@ import type { NewsItem } from './types'
 function item(title: string, symbols: string[] = [], excerpt: string | null = null): NewsItem {
   return {
     id: title, kind: 'article', title, excerpt, url: 'https://example.com', publishedAt: '2026-12-18T00:00:00Z',
-    day: '2026-12-18', category: 'other', markets: [], assets: [], symbols, important: false, unverified: false,
+    day: '2026-12-18', category: 'other', markets: [], assets: [], symbols, important: false, unverified: false, soft: false,
     pageviews: null, eventId: title,
   }
 }

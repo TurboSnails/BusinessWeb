@@ -1,4 +1,5 @@
 import type { AssetId, CategoryId, FinanceNewsView, MarketId, NewsEvent, NewsItem, ThemeId } from './types'
+import { matchThemesStrict } from './relevance'
 
 export type NewsFilter = {
   market: MarketId | 'all'
@@ -77,4 +78,28 @@ export function groupByDay(events: NewsEvent[]): Array<{ day: string; events: Ne
   return [...groups.entries()]
     .sort(([a], [b]) => b.localeCompare(a))
     .map(([day, entries]) => ({ day, events: entries.sort((a, b) => b.latestAt.localeCompare(a.latestAt)) }))
+}
+
+/**
+ * 题材页「本周相关新闻」的排序：本周要闻 → 见闻周榜（名次）→ 见闻日榜 → 含重要快讯 → 相关报道多 → 最新。
+ * 只取标题命中该题材、且不是大盘综述的事件（matchThemesStrict）；其余由调用方链接到财经热点页查看。
+ */
+export function rankThemeEvents(view: FinanceNewsView, theme: ThemeId): NewsEvent[] {
+  const events = view.events.filter(event => event.itemIds.some(id => {
+    const item = view.itemsById.get(id)
+    return item ? matchThemesStrict(item).includes(theme) : false
+  }))
+  const headline = new Map(view.headlines.map((h, i) => [h.eventId, i]))
+  const week = new Map(view.hot.week.flatMap(h => h.itemId ? [[h.itemId, h.rank] as const] : []))
+  const day = new Map(view.hot.day.flatMap(h => h.itemId ? [[h.itemId, h.rank] as const] : []))
+  const best = (ranks: Map<string, number>, event: NewsEvent): number =>
+    Math.min(...event.itemIds.map(id => ranks.get(id) ?? Infinity))
+  const important = (event: NewsEvent): boolean => event.itemIds.some(id => view.itemsById.get(id)?.important)
+  return [...events].sort((a, b) =>
+    (headline.get(a.id) ?? Infinity) - (headline.get(b.id) ?? Infinity)
+    || best(week, a) - best(week, b)
+    || best(day, a) - best(day, b)
+    || Number(important(b)) - Number(important(a))
+    || b.itemIds.length - a.itemIds.length
+    || b.latestAt.localeCompare(a.latestAt))
 }

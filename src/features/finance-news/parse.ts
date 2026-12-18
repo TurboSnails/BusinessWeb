@@ -84,6 +84,7 @@ function parseItem(value: unknown, index: number): NewsItem {
     symbols: stringList(row.symbols, `${path}.symbols`),
     important: typeof row.important === 'boolean' ? row.important : (() => { throw new Error(`财经热点数据结构异常：${path}.important`) })(),
     unverified: typeof row.unverified === 'boolean' ? row.unverified : (() => { throw new Error(`财经热点数据结构异常：${path}.unverified`) })(),
+    soft: row.soft === true,
     pageviews: row.pageviews === null ? null : finiteNumber(row.pageviews, `${path}.pageviews`),
     eventId: text(row.eventId, `${path}.eventId`),
   }

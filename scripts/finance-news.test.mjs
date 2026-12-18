@@ -366,7 +366,7 @@ test('offline reclassification retains source facts and rebuilds events and head
     assert.deepEqual(envelope.data.window, week.window)
     assert.deepEqual(envelope.data.sourceStatus, sourceStatus)
     assert.deepEqual(envelope.data.hot, week.hot)
-    assert.deepEqual(envelope.data.items[0], { ...live, category: 'macro', eventId: live.id })
+    assert.deepEqual(envelope.data.items[0], { ...live, category: 'macro', eventId: live.id, soft: false })
     assert.equal(envelope.data.events[0].category, 'macro')
     assert.deepEqual(envelope.data.headlines, [{ eventId: live.id, reason: 'important', rank: null, count: 1 }])
     assert.equal((await updateFinanceNews({ out, request, reclassify: true })).changed, false)
@@ -374,4 +374,18 @@ test('offline reclassification retains source facts and rebuilds events and head
   } finally {
     rmSync(dir, { recursive: true, force: true })
   }
+})
+
+test('every published item carries a soft flag that follows the gossip and agenda title rules', () => {
+  const week = buildWeek({ ...fullSources, now: NOW })
+  assert.ok(week.items.length)
+  for (const item of week.items) {
+    assert.equal(typeof item.soft, 'boolean')
+    assert.equal(item.soft, /刷屏|网友|重磅日程/.test(item.title) ? true : item.soft)
+  }
+  const tagged = buildWeek({
+    ...fullSources, now: NOW,
+    articles: { items: [...fullSources.articles.items, { ...fullSources.articles.items[0], id: 'wscn:article:soft', title: '周末刷屏！某公司老板重大决策先问一匹马', url: 'https://wallstreetcn.com/articles/soft' }], error: null },
+  })
+  assert.equal(tagged.items.find(item => item.id === 'wscn:article:soft')?.soft, true)
 })

@@ -102,6 +102,15 @@ export function matchThemes(item: NewsItem): ThemeId[] {
   ).map(theme => theme.id)
 }
 
+/**
+ * 题材页用的严格匹配：只看标题，不算「市场与资金」类（收评、盘前、指数异动常在标题或摘录里罗列一串板块），也不算花边（soft）。
+ * 财经热点页的题材筛选仍用宽口径 matchThemes。
+ */
+export function matchThemesStrict(item: NewsItem): ThemeId[] {
+  if (item.category === 'market' || item.soft) return []
+  return matchThemes({ ...item, excerpt: null })
+}
+
 export function matchOwner(item: NewsItem): string[] {
   const text = itemText(item)
   const symbols = new Set(item.symbols.map(symbol => symbol.toUpperCase()))

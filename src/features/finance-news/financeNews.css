@@ -89,3 +89,16 @@
   .fn-hot__list li { grid-template-columns: 1.5rem minmax(0, 1fr); gap: var(--space-2); padding: var(--space-1) 0; }
   .fn-hot__list time { grid-column: 2; }
 }
+
+/* 题材页「本周相关新闻」 */
+.fn-theme__note { margin: 0 0 var(--space-2); color: var(--text-secondary); font-size: .8125rem; line-height: 1.7; }
+.fn-theme__note a { color: var(--accent-ink); }
+.fn-theme__list { margin: 0; padding: 0; list-style: none; }
+.fn-theme__item { padding: var(--space-2) 0; border-top: 1px solid var(--border-subtle); }
+.fn-theme__item:first-child { border-top: 0; }
+.fn-theme__item > a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text-primary); font-weight: 600; line-height: 1.6; text-decoration: none; overflow-wrap: anywhere; }
+.fn-theme__item > a:hover { color: var(--accent-ink); text-decoration: underline; }
+.fn-theme__meta { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); color: var(--text-secondary); font-size: .75rem; font-variant-numeric: tabular-nums; }
+.fn-theme__all { display: inline-flex; align-items: center; min-height: 44px; margin-top: var(--space-1); color: var(--accent-ink); font-size: .875rem; font-weight: 600; text-decoration: none; }
+.fn-theme__all:hover { text-decoration: underline; }
+.fn-theme__flag { color: var(--warm-ink, var(--accent-ink)); font-weight: 600; }

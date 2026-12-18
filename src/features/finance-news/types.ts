@@ -19,6 +19,8 @@ export interface NewsItem {
   symbols: string[]
   important: boolean
   unverified: boolean
+  /** 花边标题或日程栏目；首屏与题材页不放。旧文件没有该字段时视为 false */
+  soft: boolean
   pageviews: number | null
   eventId: string
 }
