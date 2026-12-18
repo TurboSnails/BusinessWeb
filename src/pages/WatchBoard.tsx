@@ -1,27 +1,16 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, RefreshCw } from 'lucide-react'
-import { LoadError, Page, PageToolbar } from '../components/ui'
+import { LoadError, Page } from '../components/ui'
 import { PageTitle } from '../components/ui/PageTabs'
 import { fetchIndexQuotes } from '../services/indexQuotes'
-import VerdictBar from '../features/combined-strategy/VerdictBar'
-import { stageFromSnapshot, type MacroSnapshot } from '../features/macro/indicators'
-import { SIGNALS, signalTone } from '../features/macro/stages'
+import { RiskSummary } from '../features/macro/RiskSummary'
 import { useMacroSnapshot } from '../features/macro/useMacroSnapshot'
 import { loadDailyAnalysis, loadDailySnapshots } from '../features/daily-analysis/data'
 import type { DailySnapshot } from '../features/daily-analysis/types'
 import RiskBudgetBlock from '../features/risk-budget/RiskBudgetBlock'
 import { MARKET_GROUPS, metricsWithBreadth, moodOf, readQuoteCache, writeQuoteCache, type QuoteCache, type QuoteRow } from '../features/watch/sentiment'
 import '../styles/watch.css'
-
-const KEY_READINGS: Array<{ key: 'vix' | 'tenYear' | 'hy' | 'dxy' | 'gold' | 'wti'; name: string; digits: number; unit: string }> = [
-  { key: 'vix', name: 'VIX', digits: 1, unit: '' },
-  { key: 'tenYear', name: '10 年美债', digits: 2, unit: '%' },
-  { key: 'hy', name: '高收益债利差', digits: 0, unit: 'bp' },
-  { key: 'dxy', name: '美元指数', digits: 1, unit: '' },
-  { key: 'gold', name: '黄金期货', digits: 0, unit: '美元/盎司' },
-  { key: 'wti', name: 'WTI 原油期货', digits: 1, unit: '美元/桶' },
-]
 
 const fmt = (n: number, digits = 2): string => n.toLocaleString('zh-CN', { minimumFractionDigits: digits, maximumFractionDigits: digits })
 const signed = (n: number): string => `${n > 0 ? '+' : ''}${fmt(n)}%`
@@ -36,71 +25,15 @@ function BlockHead({ title, note, to, link }: { title: string; note?: string; to
   )
 }
 
-function MacroBlock({ snap, error, tick, onRetry }: {
-  snap: MacroSnapshot | null
-  error: boolean
-  tick: number
-  onRetry: () => void
-}): JSX.Element {
-  if (!snap) {
-    return (
-      <section className="watch-block" aria-label="风险预算阶段">
-        <BlockHead title="风险预算阶段" to="/monitor" link="宏观温度" />
-        {error
-          ? <LoadError reason="宏观数据这份读数现在拿不到。" onRetry={onRetry} />
-          : <p className="watch-muted" role="status">正在加载宏观数据…</p>}
-      </section>
-    )
-  }
-  const { values, stage, score, entered } = stageFromSnapshot(snap)
-  return (
-    <section className={`watch-block watch-macro is-${stage?.tone ?? 'gray'}`} aria-label="风险预算阶段">
-      <BlockHead title="风险预算阶段" note={`美国六项风险信号 · 快照 ${snap.generatedAt.slice(0, 10)}`} to="/monitor" link="宏观温度" />
-      <p className="watch-stage__scope">管主动额度和备用金，不改配置目标权重。美股总仓位看上面的结论。</p>
-      <div className="watch-stage">
-        <strong className="watch-stage__name">{stage?.name ?? '信号待补全'}</strong>
-        <span className="watch-stage__score">{stage && `${score} 分 · `}已取得 {entered}/{SIGNALS.length} 项</span>
-      </div>
-      {stage ? (
-        <>
-          <p className="watch-stage__summary">{stage.summary}</p>
-          <p className="watch-stage__rule"><span>做</span>{stage.does[0]}</p>
-          <p className="watch-stage__rule is-dont"><span>不做</span>{stage.doesNot[0]}</p>
-        </>
-      ) : <p className="watch-stage__summary">尚缺 {SIGNALS.length - entered} 项读数，补全后再判定阶段。</p>}
-      <ul className="watch-signals" aria-label="六项风险信号">
-        {SIGNALS.map(sig => {
-          const v = values[sig.id]
-          const tone = v === undefined ? 'gray' : signalTone(sig, v)
-          const date = snap.series[sig.id as keyof typeof snap.series]?.latest?.date
-          return (
-            <li key={sig.id} className={`tone-${tone}`}>
-              <span className="watch-signals__name">{sig.name}</span>
-              <b>{tone === 'gray' ? '暂缺' : `${v.toLocaleString('zh-CN')}${sig.unit ? ` ${sig.unit === 'pp' ? '个百分点' : sig.unit}` : ''}`}</b>
-              <small>{tone === 'gray' ? '缺少读数' : tone === 'green' ? '正常' : tone === 'yellow' ? '预警' : '危险'}{date ? ` · ${date}` : ''}</small>
-            </li>
-          )
-        })}
-      </ul>
-      <dl className="watch-readings">
-        {KEY_READINGS.filter(r => Number.isFinite(snap.series[r.key]?.latest?.value)).map(r => {
-          const d = snap.series[r.key]
-          return <div key={r.key}><dt>{r.name}</dt><dd>{fmt(d.latest.value, r.digits)}{r.unit && <small>{r.unit}</small>}</dd><dd className="watch-date">{d.latest.date}</dd></div>
-        })}
-      </dl>
-      <OptionSentiment tick={tick} />
-    </section>
-  )
-}
-
 interface SentimentData { equityPC: number | null; spxPC: number | null; pcDate?: string; vix: number | null; vix3m: number | null; vixDate?: string; gexBn: number | null; goldSilver: number | null }
 const API_BASE = (import.meta.env.VITE_API_BASE || '').replace(/\/$/, '')
 
-/** 期权情绪摘要：与投资计划「情绪」页签同一个 /api/sentiment；取不到就整块不显示 */
+/** 期权情绪摘要：与投资计划「情绪」页签同一个 /api/sentiment；单独标记错误 */
 function OptionSentiment({ tick }: { tick: number }): JSX.Element | null {
-  const [d, setD] = useState<SentimentData | null>(null)
+  const [d, setD] = useState<SentimentData | null>()
   useEffect(() => {
     let alive = true
+    setD(undefined)
     fetch(`${API_BASE}/api/sentiment`, { cache: 'no-store' })
       .then(r => { if (!r.ok) throw new Error(String(r.status)); return r.json() })
       .then((x: SentimentData) => { if (alive) setD(x) })
@@ -108,14 +41,15 @@ function OptionSentiment({ tick }: { tick: number }): JSX.Element | null {
     return () => { alive = false }
   }, [tick])
   const num = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v)
-  if (!d) return null
+  if (d === undefined) return <p className="watch-muted">正在读取期权情绪…</p>
+  if (!d) return <p className="watch-muted">期权情绪暂无可用数据</p>
   const items: Array<[string, string]> = []
   if (num(d.equityPC)) items.push(['个股 P/C', fmt(d.equityPC)])
   if (num(d.spxPC)) items.push(['SPX P/C', fmt(d.spxPC)])
   if (num(d.vix) && num(d.vix3m)) items.push(['VIX 期限', d.vix > d.vix3m ? '倒挂' : d.vix >= d.vix3m * 0.9 ? '接近倒挂' : '正常'])
   if (num(d.gexBn)) items.push(['Net GEX', `${fmt(d.gexBn, 1)} 十亿`])
   if (num(d.goldSilver)) items.push(['金银比', fmt(d.goldSilver, 1)])
-  if (!items.length) return null
+  if (!items.length) return <p className="watch-muted">暂无可用读数</p>
   return (
     <div className="watch-optsent">
       <h3>期权情绪{d.pcDate ? <small>P/C {d.pcDate.slice(5)}</small> : null}</h3>
@@ -125,37 +59,76 @@ function OptionSentiment({ tick }: { tick: number }): JSX.Element | null {
   )
 }
 
-/** 组内最新的行情时间（MM-DD HH:mm）：休市或周末打开时，读者能看出这是哪一刻的价格 */
-const latestQuoteTime = (rows: QuoteRow[]): string => rows.map(r => r.quoteTime ?? '').sort().at(-1)?.slice(5) ?? ''
-
 type GroupState = { rows: QuoteRow[]; source: 'live' | 'cache' | 'daily'; at?: string }
 
-function MarketsBlock({ groups, loading }: { groups: Record<string, GroupState>; loading: boolean }): JSX.Element {
+function QuoteDate({ state, quote }: { state: GroupState; quote: QuoteRow }) {
+  if (state.source !== 'live') return <small className="watch-delayed">
+    {state.source === 'daily' ? '复盘快照' : '缓存'} {quote.quoteTime?.slice(5) ?? state.at}
+  </small>
+  return <small>{quote.quoteTime ? '行情 ' + quote.quoteTime.slice(5) : '行情时间未提供'}</small>
+}
+
+function Breadth({ data }: { data: DailySnapshot }) {
+  const { upCount: up, downCount: down } = metricsWithBreadth(data)
+  if (up === null || down === null || up + down <= 0) return <p className="watch-muted">涨跌家数暂缺</p>
+  const share = 100 * up / (up + down)
+  return <div className="watch-breadth" aria-label={`上涨 ${up} 家，下跌 ${down} 家`}>
+    <div className="watch-breadth__text">
+      <b>A 股上涨占比 {fmt(share, 0)}%</b><span>{data.dataDate} · {data.session === 'intraday' ? '盘中' : '复盘'}</span>
+    </div>
+    <svg className="watch-breadth__bar" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true">
+      <rect className="watch-breadth__down" width="100" height="8" />
+      <rect className="watch-breadth__up" width={share} height="8" />
+    </svg>
+    <div className="watch-breadth__text">
+      <span className="is-red">上涨 {up}</span><span>不含平盘</span><span className="is-green">下跌 {down}</span>
+    </div>
+  </div>
+}
+
+function MarketsBlock({ groups, loading, data }: {
+  groups: Record<string, GroupState>; loading: boolean; data?: DailySnapshot
+}) {
+  const markets = (['cn', 'hk', 'us'] as const).map(id => {
+    const group = MARKET_GROUPS.find(g => g.id === id)!
+    const state = groups[id]
+    const rows = state?.rows ?? []
+    const lead = rows.find(item => item.symbol === 'sh000300' || item.name === '沪深300')
+      ?? rows.find(item => item.symbol === group.items[0].symbol) ?? rows[0]
+    return { ...group, state, lead, others: rows.filter(item => item !== lead) }
+  })
+  // 只比较本次取得、有报价时间的指数。缓存与复盘快照单列，避免混合比较。
+  const priced = markets.flatMap(m => m.state?.source === 'live' ? m.state.rows.filter(q => q.quoteTime) : [])
+  const mover = priced.length > 1 && !loading
+    ? priced.sort((a, b) => Math.abs(b.changePercent) - Math.abs(a.changePercent))[0] : null
   return (
     <section className="watch-block watch-markets" aria-label="全球市场">
-      <BlockHead title="全球市场" note="A股、港股红涨绿跌；美股绿涨红跌" to="/pulse" link="热力图与走势" />
-      <div className="watch-groups">
-        {MARKET_GROUPS.map(g => {
-          const state = groups[g.id]
-          const rows = state?.rows ?? []
-          return (
-            <div key={g.id} className="watch-group">
-              <h3>{g.title}{state && state.source !== 'live' && <small>{state.source === 'daily' ? '复盘快照' : '缓存'}{state.at ? ` ${state.at}` : ''}</small>}{state?.source === 'live' && latestQuoteTime(rows) && <small>行情 {latestQuoteTime(rows)}</small>}</h3>
-              {rows.length ? (
-                <ul>
-                  {rows.map(q => (
-                    <li key={q.symbol || q.name}>
-                      <span className="watch-q__name">{q.name}</span>
-                      <span className="watch-q__price">{fmt(q.price)}</span>
-                      <span className={`watch-q__chg ${toneClass(q.changePercent, g.redUp)}`}>{signed(q.changePercent)}</span>
-                    </li>
-                  ))}
-                </ul>
-              ) : <p className="watch-muted">{loading ? '加载中…' : <>暂未取得，<Link to="/pulse">去全球行情看</Link></>}</p>}
-            </div>
-          )
-        })}
+      <BlockHead title="三地指数" note="A 股、港股红涨绿跌 · 美股绿涨红跌" to="/pulse" link="热力图与走势" />
+      <div className="watch-quotes">
+        {markets.map(({ id, title, redUp, lead, state }) => <div key={id}>
+          <b>{lead?.name ?? title}</b>
+          {lead ? <>
+            <strong className={`watch-q__chg ${toneClass(lead.changePercent, redUp)}`}>{signed(lead.changePercent)}</strong>
+            <span>{fmt(lead.price)}</span>
+            <QuoteDate state={state} quote={lead} />
+          </> : <p className="watch-muted">{loading ? '加载中…' : '暂未取得'}</p>}
+        </div>)}
       </div>
+      {mover && mover.changePercent !== 0 && <p className="watch-mover">
+        <b>涨跌幅最大</b>{mover.name} {signed(mover.changePercent)}
+        <small>{priced.length} 个指数中 · {mover.quoteTime?.slice(5)}</small>
+      </p>}
+      {data && <Breadth data={data} />}
+      {markets.some(m => m.others.length) && <details className="watch-others">
+        <summary>更多指数</summary>
+        {markets.flatMap(({ others, redUp, state }) => others.map(q => (
+          <div className="watch-quote-row" key={q.symbol || q.name}>
+            <span>{q.name}<QuoteDate state={state} quote={q} /></span>
+            <span>{fmt(q.price)}</span>
+            <b className={`watch-q__chg ${toneClass(q.changePercent, redUp)}`}>{signed(q.changePercent)}</b>
+          </div>
+        )))}
+      </details>}
     </section>
   )
 }
@@ -178,7 +151,6 @@ function AShareBlock({ data, loading, error, onRetry }: {
   }
   const m = metricsWithBreadth(data)
   const { mood, reason } = moodOf(m)
-  const up = m.upCount ?? 0, down = m.downCount ?? 0
   const stats: Array<[string, string]> = [
     ['涨停', m.ztCount === null ? '—' : `${m.ztCount}`],
     ['跌停', m.dtCount === null ? '—' : `${m.dtCount}`],
@@ -191,23 +163,17 @@ function AShareBlock({ data, loading, error, onRetry }: {
     <section className="watch-block watch-ashare" aria-label="A股情绪">
       <BlockHead title="A股情绪" note={`交易日 ${data.dataDate}${data.session === 'intraday' ? ' · 盘中' : ''}`} to="/daily-analysis" link="每日复盘" />
       <p className={`watch-mood is-${mood === '偏热' ? 'hot' : mood === '偏冷' ? 'cold' : 'mid'}`}><strong>{mood}</strong><span>{reason}。只描述当天情绪，不是买卖信号。</span></p>
-      {up + down > 0 && (
-        <div className="watch-breadth" aria-label={`上涨 ${up} 家，下跌 ${down} 家`}>
-          <svg className="watch-breadth__bar" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true">
-            <rect className="watch-breadth__down" x="0" y="0" width="100" height="8" />
-            <rect className="watch-breadth__up" x="0" y="0" width={(up / (up + down)) * 100} height="8" />
-          </svg>
-          <div className="watch-breadth__text"><span className="is-red">上涨 {up}</span><span className="is-green">下跌 {down}</span></div>
-        </div>
-      )}
+      {error && <p className="watch-muted">{error}</p>}
       <dl className="watch-stats">{stats.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       <div className="watch-flows">
         <div>
           <h3>资金流入板块</h3>
+          {!data.flows.inflow.length && <p className="watch-muted">暂无数据</p>}
           <ol>{data.flows.inflow.slice(0, 5).map(f => <li key={f.name}><span>{f.name}</span><b className="is-red">+{fmt(f.amount, 1)} 亿</b></li>)}</ol>
         </div>
         <div>
           <h3>资金流出板块</h3>
+          {!data.flows.outflow.length && <p className="watch-muted">暂无数据</p>}
           <ol>{data.flows.outflow.slice(0, 5).map(f => <li key={f.name}><span>{f.name}</span><b className="is-green">{fmt(f.amount, 1)} 亿</b></li>)}</ol>
         </div>
       </div>
@@ -219,15 +185,17 @@ function AShareBlock({ data, loading, error, onRetry }: {
   )
 }
 
-/** 观察盘：宏观、全球、A 股三块一页看完；细节去各自的详情页 */
+/** 市场快览以行情为主，宏观阶段链接到共用读数的完整依据。 */
 export default function WatchBoard(): JSX.Element {
-  const { snap: macro, error: macroError, retry: retryMacro } = useMacroSnapshot()
+  const { snap: macro, error: macroError, retry: retryMacro, refresh, live: macroLive } = useMacroSnapshot()
   const [live, setLive] = useState<Record<string, QuoteRow[]>>({})
   const [quotesLoading, setQuotesLoading] = useState(true)
   const [daily, setDaily] = useState<DailySnapshot[]>(loadDailySnapshots)
   const [dailyLoading, setDailyLoading] = useState(true)
   const [dailyError, setDailyError] = useState<string | null>(null)
   const [updatedAt, setUpdatedAt] = useState('')
+  const [personalOpen, setPersonalOpen] = useState(false)
+  const [sentimentOpen, setSentimentOpen] = useState(false)
   const [tick, setTick] = useState(0)
 
   const load = useCallback((signal: AbortSignal) => {
@@ -237,13 +205,13 @@ export default function WatchBoard(): JSX.Element {
       .catch(() => [g.id, [] as QuoteRow[]] as const)))
       .then(entries => {
         if (signal.aborted) return
-        const at = new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' })
+        const at = new Date().toLocaleString('zh-CN', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
         const fresh = Object.fromEntries(entries)
         const cache = readQuoteCache()
         for (const [id, rows] of entries) if (rows.length) cache[id] = { at, rows }
         writeQuoteCache(cache)
         setLive(fresh)
-        if (entries.some(([, rows]) => rows.length)) setUpdatedAt(at)
+        setUpdatedAt(entries.some(([, rows]) => rows.length) ? at : '')
       })
       .finally(() => { if (!signal.aborted) setQuotesLoading(false) })
     // loadDailyAnalysis 内部对 /api/daily-analysis 使用 AbortSignal 等价的 10s 超时（L13）
@@ -280,23 +248,45 @@ export default function WatchBoard(): JSX.Element {
   const busy = quotesLoading || dailyLoading
   return (
     <Page className="watch-page">
-      <PageTitle>观察盘</PageTitle>
-      <PageToolbar note={`先核对风险预算和信号完整度，再看全球市场与 A 股情绪。仓位规则见综合策略。${updatedAt ? ` 行情更新于 ${updatedAt}` : ''}`}>
-        <button type="button" className="tool-btn tool-btn--primary" disabled={busy} onClick={() => setTick(n => n + 1)}>
+      <PageTitle>市场快览</PageTitle>
+      <div className="watch-toolbar">
+        <div><strong>市场快览</strong>
+          <small>{busy ? '正在核对行情' : updatedAt ? '获取于 ' + updatedAt : '未获取到新行情'}</small>
+        </div>
+        <button type="button" className="tool-btn" disabled={busy} onClick={() => {
+          setTick(n => n + 1)
+          if (macro) void refresh()
+          else if (macroError) retryMacro()
+        }}>
           <RefreshCw size={15} aria-hidden="true" className={busy ? 'animate-spin' : undefined} />{busy ? '正在更新…' : '刷新'}
         </button>
-      </PageToolbar>
-      <VerdictBar hideStage />
+      </div>
       <div className="watch-grid">
-        <MacroBlock snap={macro} error={macroError} tick={tick} onRetry={retryMacro} />
-        <RiskBudgetBlock macro={macro} />
-        <MarketsBlock groups={groups} loading={quotesLoading} />
-        <AShareBlock
-          data={daily[0]}
-          loading={dailyLoading}
-          error={dailyError}
-          onRetry={() => setTick(n => n + 1)}
-        />
+        <div className="watch-column">
+          <MarketsBlock groups={groups} loading={quotesLoading} data={daily[0]} />
+          {macro ? <div>
+            <RiskSummary snap={macro} compact />
+            {macroLive === 'fallback' && <p className="watch-muted">宏观核验失败，沿用上次可用数据。</p>}
+            {macroLive === 'loading' && <p className="watch-muted" role="status">正在核验宏观读数…</p>}
+          </div> : macroError
+            ? <LoadError reason="宏观数据这份读数现在拿不到。" onRetry={retryMacro} />
+            : <p className="watch-muted" role="status">正在加载宏观数据…</p>}
+        </div>
+        <div className="watch-column">
+          <AShareBlock data={daily[0]} loading={dailyLoading} error={dailyError} onRetry={() => setTick(n => n + 1)} />
+          <details className="watch-block watch-more-data" onToggle={e => setSentimentOpen(e.currentTarget.open)}>
+            <summary>期权情绪</summary>
+            {sentimentOpen && <OptionSentiment tick={tick} />}
+          </details>
+        </div>
+      </div>
+      <details className="watch-block watch-more-data" onToggle={e => setPersonalOpen(e.currentTarget.open)}>
+        <summary>个人风险读数 <small>压力测试、可用现金与股票占比</small></summary>
+        {personalOpen && <RiskBudgetBlock macro={macro} />}
+      </details>
+      <div className="watch-actions">
+        <Link to="/invest/dashboard">查看决策建议 →</Link>
+        <Link to="/invest/strategy">核对仓位规则 →</Link>
       </div>
     </Page>
   )

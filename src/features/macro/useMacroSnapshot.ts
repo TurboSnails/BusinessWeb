@@ -1,74 +1,125 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useEffect, useSyncExternalStore } from 'react'
 import { loadDataJson } from '../../utils/dataJson'
 import type { MacroSnapshot } from './indicators'
+import type { CnKey } from './china'
+import type { HkKey } from './hk'
 
 const API_BASE = (import.meta.env.VITE_API_BASE || '').replace(/\/$/, '')
-
-// 宏观快照只请求一次，切页再回来直接用
-let cache: MacroSnapshot | null = null
-let liveState: MacroLive = 'idle'
-
-/** idle：未尝试；loading：静态快照已显示，正在取实时数据；live：已合并实时数据；fallback：实时取不到，沿用静态快照 */
 export type MacroLive = 'idle' | 'loading' | 'live' | 'fallback'
-
-/** 实时数据优先，没拉到的序列沿用旧值 */
-export function mergeLive(old: MacroSnapshot | null, fresh: MacroSnapshot | undefined): MacroSnapshot | null {
-  if (!fresh || !fresh.series || !Object.keys(fresh.series).length) return old
-  return { ...fresh, series: { ...(old?.series ?? {}), ...fresh.series } } as MacroSnapshot
-}
-
-/**
- * 先读每月更新的静态快照（立刻有数），再向 /api/macro 取实时数据覆盖；实时失败不影响页面。
- * refresh()：手动重新取一次实时数据。
- * retry()：静态快照失败后重新拉（清缓存）。
- */
-export function useMacroSnapshot(): {
-  snap: MacroSnapshot | null
-  error: boolean
+type Snapshots = { us: MacroSnapshot; cn: MacroSnapshot<CnKey> | null; hk: MacroSnapshot<HkKey> | null }
+type State = {
+  data: Snapshots | null
   live: MacroLive
-  refresh: () => Promise<void>
-  retry: () => void
-} {
-  const [snap, setSnap] = useState<MacroSnapshot | null>(cache)
-  const [error, setError] = useState(false)
-  const [live, setLive] = useState<MacroLive>(liveState)
-  const [attempt, setAttempt] = useState(0)
-  const alive = useRef(true)
-
-  const fetchLive = useCallback(async (): Promise<void> => {
-    const base = cache
-    liveState = 'loading'; if (alive.current) setLive('loading')
-    let next = base, state: MacroLive = 'fallback'
-    try {
-      const res = await fetch(`${API_BASE}/api/macro`, { cache: 'no-store' })
-      const body = await res.json().catch(() => null)
-      const merged = res.ok && body?.us ? mergeLive(base, body.us as MacroSnapshot) : null
-      if (merged && merged !== base) { next = merged; state = 'live' }
-    } catch { /* 沿用静态快照 */ }
-    cache = next; liveState = state
-    if (alive.current) { setSnap(next); setLive(state) }
-  }, [])
-
-  const retry = useCallback(() => {
-    cache = null
-    liveState = 'idle'
-    setSnap(null)
-    setError(false)
-    setLive('idle')
-    setAttempt(n => n + 1)
-  }, [])
-
-  useEffect(() => {
-    alive.current = true
-    if (cache) { if (liveState === 'idle') void fetchLive(); return () => { alive.current = false } }
-    // 与宏观攻守、大师读数共享 macro-us.json 的请求与会话缓存
-    loadDataJson<MacroSnapshot>('macro-us.json')
-      .then(d => { cache = d; liveState = 'idle'; if (alive.current) setSnap(d); return fetchLive() })
-      .catch(() => { if (alive.current) setError(true) })
-    return () => { alive.current = false }
-  }, [fetchLive, attempt])
-  return { snap, error, live, refresh: fetchLive, retry }
+  error: boolean
+  notice: string
 }
 
-/** 仅供测试：清掉模块级缓存，避免用例之间互相影响 */
-export function resetMacroSnapshotCache(): void { cache = null; liveState = 'idle' }
+// 一轮刷新中没有更新的序列仍可读，但不能沿用上轮的实时标记。
+export function mergeSnapshot<T extends MacroSnapshot<string>>(old: T | null, fresh?: T | null): T | null {
+  if (!fresh?.series || !Object.keys(fresh.series).length) return old
+  const series = { ...fresh.series }
+  for (const [key, previous] of Object.entries(old?.series ?? {})) {
+    const incoming = fresh.series[key]
+    if (!incoming?.latest || !Number.isFinite(incoming.latest.value) || incoming.latest.date < previous.latest.date) {
+      series[key] = { ...previous, live: false }
+    } else if (previous.long && (!incoming.long || incoming.long.length < previous.long.length)) {
+      series[key] = { ...incoming, long: previous.long }
+    }
+  }
+  return { ...fresh, series } as T
+}
+export const mergeLive = mergeSnapshot
+
+const initial: State = { data: null, live: 'idle', error: false, notice: '' }
+let state = initial
+const listeners = new Set<() => void>()
+const subscribe = (listener: () => void) => {
+  listeners.add(listener)
+  return () => { listeners.delete(listener) }
+}
+const read = () => state
+function publish(patch: Partial<State>) {
+  state = { ...state, ...patch }
+  listeners.forEach(listener => listener())
+}
+
+let loading: Promise<void> | undefined
+let updating: Promise<Snapshots | null> | undefined
+let generation = 0
+
+// 美国快照用于阶段计算。中国与港股独立降级，不阻断美国读数。
+function loadSnapshots() {
+  if (loading) return loading
+  const version = generation
+  loading = Promise.all([
+    loadDataJson<MacroSnapshot>('macro-us.json'),
+    loadDataJson<MacroSnapshot<CnKey>>('macro-cn.json').catch(() => null),
+    loadDataJson<MacroSnapshot<HkKey>>('macro-hk.json').catch(() => null),
+  ]).then(([us, cn, hk]) => {
+    if (version !== generation) return
+    if (!us?.series) throw new Error('美国快照缺失')
+    const current = state.data
+    publish({ error: false, data: {
+      us: current?.us ?? us,
+      cn: current?.cn ?? cn,
+      hk: current?.hk ?? hk,
+    } })
+  }).catch(() => {
+    if (version === generation) publish({ error: true })
+  }).finally(() => {
+    if (version === generation) loading = undefined
+  })
+  return loading
+}
+
+function refresh() {
+  if (updating) return updating
+  const version = generation
+  publish({ live: 'loading', notice: '' })
+  updating = fetch(API_BASE + '/api/macro', { cache: 'no-store' }).then(async response => {
+    const body = await response.json()
+    if (version !== generation) return null
+    const old = state.data
+    const us = mergeSnapshot<MacroSnapshot>(old?.us ?? null, body.us)
+    if (!response.ok || !us || us === old?.us) throw new Error('宏观读数暂不可用')
+    const data: Snapshots = {
+      us, cn: mergeSnapshot(old?.cn ?? null, body.cn), hk: mergeSnapshot(old?.hk ?? null, body.hk),
+    }
+    const missing = body.warnings?.length ?? 0
+    const at = new Date(us.fetchedAt || us.generatedAt).toLocaleString('zh-CN', {
+      month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit',
+    })
+    const notice = '已刷新：实时数据拉取于 ' + at + (missing ? '；' + missing + ' 项没拉到，沿用快照' : '')
+    publish({ data, live: 'live', error: false, notice })
+    return data
+  }).catch(() => {
+    if (version === generation) publish({ live: 'fallback', notice: '刷新失败，仍显示上次可用数据' })
+    return null
+  }).finally(() => {
+    if (version === generation) updating = undefined
+  })
+  return updating
+}
+
+function retry() {
+  publish({ error: false })
+  void loadSnapshots()
+}
+
+/** 市场快览与投资计划首次自动核验，宏观温度按需刷新。各入口使用同一会话快照。 */
+export function useMacroSnapshot({ enabled = true, auto = true } = {}) {
+  const current = useSyncExternalStore(subscribe, read, read)
+  useEffect(() => {
+    if (!enabled) return
+    if (!current.data && !current.error) void loadSnapshots()
+    if (auto && current.data && current.live === 'idle') void refresh()
+  }, [auto, enabled, current.data, current.error, current.live])
+  return { ...current, snap: current.data?.us ?? null, refresh, retry }
+}
+
+export function resetMacroSnapshotCache(): void {
+  generation++
+  loading = undefined
+  updating = undefined
+  state = initial
+}

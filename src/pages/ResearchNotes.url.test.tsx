@@ -46,6 +46,18 @@ describe('公司库 URL 筛选与返回（H1 / L8 / M2 / L6）', () => {
     await waitFor(() => expect(decodeURIComponent(router.state.location.search)).toContain('rating=条件关注'))
   }, 30_000)
 
+  it('切换市场保留研究视图，同时移除原市场的筛选', async () => {
+    const router = await mount('/research-notes?m=us&v=lynch&q=MSFT&ly=稳健型')
+    const hk = await screen.findByRole('button', { name: '港股' })
+    await act(async () => { fireEvent.click(hk) })
+    const params = new URLSearchParams(router.state.location.search)
+    expect(params.get('m')).toBe('hk')
+    expect(params.get('v')).toBe('lynch')
+    expect(params.has('q')).toBe(false)
+    expect(params.has('ly')).toBe(false)
+    expect(screen.getByRole('button', { name: '林奇分类', pressed: true })).toBeTruthy()
+  })
+
   it('一级页签切换用 push：返回键能回到上一个页签', async () => {
     const router = await mount('/research-notes?tab=companies')
     await screen.findByRole('heading', { level: 1, name: '公司研究' }, { timeout: 20_000 })

@@ -120,6 +120,18 @@ describe('六个工作区', () => {
     expect(open('/invest').container.querySelector('.inv-jump')).toBeNull()
   })
 
+  it('同一阶段的 ETF 实验和信号可分别从目录直达', () => {
+    const { container } = open('/invest?section=lab')
+    const nav = within(screen.getByRole('navigation', { name: '策略验证分组导航' }))
+    for (const [name, id] of [['ETF 择时实验', 'lab-observe'], ['ETF 信号观察', 'signals']]) {
+      const link = nav.getByRole('link', { name })
+      expect(link.getAttribute('href')).toBe('/invest?section=lab#invest-' + id)
+      fireEvent.click(link)
+      expect(link.getAttribute('aria-current')).toBe('location')
+      expect(container.querySelector('.inv-category.is-target h3')?.textContent).toBe(name)
+    }
+  })
+
   it('点步骤锚点后定位到那一组并标出，工作区不变', () => {
     const { container } = open('/invest?section=company')
     fireEvent.click(within(screen.getByRole('navigation', { name: '公司研究的研究步骤' })).getByRole('link', { name: '2估值' }))

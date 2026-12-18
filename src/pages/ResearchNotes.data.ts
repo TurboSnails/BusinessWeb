@@ -18,10 +18,10 @@ export const MARKETS = [
 ] as const
 
 export const COMPANY_VIEWS = [
-  { id: 'list', label: '评级列表' },
-  { id: 'lynch', label: '林奇分类' },
-  { id: 'combined', label: '综合筛选' },
-  { id: 'overview', label: '覆盖与进度' },
+  { id: 'list', label: '评级列表', description: '看评级与估值' },
+  { id: 'lynch', label: '林奇分类', description: '按企业类型分组' },
+  { id: 'combined', label: '综合筛选', description: '组合多个条件' },
+  { id: 'overview', label: '覆盖与进度', description: '查研究进度' },
 ] as const
 
 export const NOTE_VIEWS = [

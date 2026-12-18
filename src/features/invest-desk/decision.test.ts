@@ -1,0 +1,63 @@
+import { describe, expect, it } from 'vitest'
+import { combinedStrategyFixture } from '../combined-strategy/fixture'
+import { marketFocus, officialPlan, signalOf } from './decision'
+import { makeBoard } from './model'
+import type { PostureSnapshot } from './posture'
+import type { Reading } from './types'
+
+const today = '2026-12-18'
+const posture: PostureSnapshot = {
+  date: '2026-12-17', official: false, stale: false, partial: false, final: 'defense', regime: 'defense',
+  lastOfficial: { date: '2026-11-30', final: 'lean-offense' },
+}
+const file = combinedStrategyFixture({ generatedAt: '2026-12-18T01:00:00Z' })
+file.current.official = { month: '2026-11', tier: 'lean-offense', previousTier: 'lean-offense' }
+file.current.nextReview = '2026-12-31'
+file.current.macroTier = 'defense'
+file.current.heat = 'hot'
+file.current.steps = [{ title: '做法', text: '分批投入' }]
+
+describe('正式档与市场观察分开', () => {
+  it('按正式档和本机上限计算，月中预估变化不换仓、不沿用另一格的做法', () => {
+    expect(officialPlan(file, posture, today, 60)).toMatchObject({
+      tier: '偏进攻', target: 51, share: 85, guidance: null, unchanged: true, review: '2026-12-31',
+    })
+    expect(officialPlan(file, posture, today, 0)?.target).toBe(0)
+  })
+  it('档位一致才显示策略的做法', () => {
+    const aligned = { ...file, current: { ...file.current, macroTier: 'lean-offense' as const } }
+    expect(officialPlan(aligned, { ...posture, final: 'lean-offense' }, today, 100)?.guidance)
+      .toEqual({ label: '偏热', action: '分批投入' })
+  })
+  it('过期、缺失、冲突、未来数据不出比例', () => {
+    for (const change of [{ stale: true }, { partial: true }, { lastOfficial: null }, { date: '2026-12-20' },
+      { lastOfficial: { date: '2026-11-30', final: 'neutral' as const } }]) {
+      expect(officialPlan(file, { ...posture, ...change }, today, 60)).toBeNull()
+    }
+    expect(officialPlan(file, posture, '2027-01-07', 60)).toBeNull()
+    expect(officialPlan({ ...file, generatedAt: '2026-12-21' }, posture, today, 60)).toBeNull()
+  })
+})
+
+const board = makeBoard('cn', today, {})
+function reading(state: string, date = today): Reading {
+  return { ...board.readings[0], state, metrics: [{
+    label: '测试', unit: '%', points: [[date, 10]], frequency: '日', source: '', note: '',
+  }] }
+}
+it('过期红色信号变灰，不覆盖仍有效的关注项', () => {
+  const danger = { ...reading('盈利下行'), id: 'earnings' as const }
+  const warning = reading('估值偏高')
+  expect(marketFocus({ ...board, readings: [warning, danger] }).tone).toBe('risk')
+  const old = reading('盈利下行', '2026-10-01')
+  expect(signalOf(old, board).tone).toBe('unknown')
+  expect(marketFocus({ ...board, readings: [old, warning] }).tone).toBe('watch')
+  expect(signalOf(reading('宽度过半'), board).tone).toBe('support')
+  expect(signalOf(reading('融资同比增加'), board).tone).toBe('neutral')
+  expect(marketFocus(board).tone).toBe('unknown')
+})
+it('纳指远期 PE 过期不能靠同期滚动 PE 得出偏低结论', () => {
+  const r = reading('估值偏低')
+  r.metrics.push({ ...reading('', '2026-12-01').metrics[0], label: '纳指100远期PE' })
+  expect(signalOf(r, { ...board, market: 'qqq' })).toMatchObject({ status: '待更新', tone: 'unknown' })
+})

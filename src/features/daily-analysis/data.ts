@@ -14,7 +14,16 @@ const rate = z.number().min(0).max(100).nullable()
 const boardStock = z.object({ code: z.string().regex(/^\d{6}$/), name: z.string().max(80), boards: z.number().int().nonnegative().max(1000) })
 const index = z.object({ symbol: z.string().regex(/^(sh|sz|bj)\d{6}$/), code: z.string().regex(/^\d{6}$/), name: z.string().max(80), date, price: z.number().positive(), change: z.number().finite() })
 const flow = z.object({ name: z.string().max(80), amount: z.number().finite() })
+const stockCount = z.number().int().min(0).max(100000)
+const sentimentBreadth = z.object({
+  asOf: date,
+  breadth: z.object({
+    status: z.literal('ready'), up: stockCount, down: stockCount,
+    flat: stockCount, suspended: stockCount, total: stockCount,
+  }),
+})
 export const snapshotSchema = z.object({
+  sentiment: sentimentBreadth.optional().catch(undefined),
   schemaVersion: z.literal(1), dataDate: date, fetchedAt: z.string().datetime(), session: z.enum(['intraday', 'closed', 'previous']),
   metrics: z.object({ ztCount: count, ztOpen: count, ztSealRate: rate, dtCount: count, dtOpen: count, dtSealRate: rate, volume: amount, upCount: count, downCount: count, lbCount: count, maxBoard: count, lbRate: rate }),
   indices: z.array(index).max(3), upStocks: z.array(boardStock).max(10000),
@@ -22,13 +31,24 @@ export const snapshotSchema = z.object({
   rankings: z.object({ amount: z.array(index.extend({ amount, turnover: amount })).max(5), turnover: z.array(index.extend({ amount, turnover: amount })).max(5) }),
   flows: z.object({ inflow: z.array(flow).max(5), outflow: z.array(flow).max(5) }),
   sources: z.array(z.object({ id: z.enum(['indices', 'limitUp', 'brokenUp', 'limitDown', 'amountRank', 'turnoverRank', 'flows']), label: z.string().max(100), url: z.string().url().startsWith('https://'), date: date.nullable(), status: z.enum(['ready', 'partial', 'unavailable', 'undated']), note: z.string().max(500) })).min(1).max(7),
+}).transform(({ sentiment, ...snapshot }) => {
+  // 情绪面单独采集。只采用同一交易日、家数能核对的完整统计，不跨来源拼接单边数据。
+  const { metrics } = snapshot
+  if (metrics.upCount !== null || metrics.downCount !== null || sentiment?.asOf !== snapshot.dataDate) return snapshot
+  const { total, up, down, flat, suspended } = sentiment.breadth
+  if (!total || up + down + flat + suspended !== total) return snapshot
+  return { ...snapshot, metrics: { ...metrics, upCount: up, downCount: down } }
 })
 
 export function mergeSnapshots(...groups: DailySnapshot[][]): DailySnapshot[] {
   const rows = new Map<string, DailySnapshot>()
   for (const snapshot of groups.flat()) {
     const previous = rows.get(snapshot.dataDate)
-    if (!previous || canReplaceSnapshot(previous, snapshot)) rows.set(snapshot.dataDate, snapshot)
+    // 同一份快照在旧版本缓存中可能没有保留涨跌家数。
+    const restored = previous && previous.fetchedAt === snapshot.fetchedAt
+      && previous.metrics.upCount === null && previous.metrics.downCount === null
+      && snapshot.metrics.upCount !== null && snapshot.metrics.downCount !== null
+    if (!previous || restored || canReplaceSnapshot(previous, snapshot)) rows.set(snapshot.dataDate, snapshot)
   }
   return [...rows.values()].sort((a, b) => b.dataDate.localeCompare(a.dataDate)).slice(0, 60)
 }

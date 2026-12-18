@@ -7,6 +7,7 @@ import { MemoryRouter } from 'react-router-dom'
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
 import IndustryLandscape from './IndustryLandscape'
+import { SOURCES } from './IndustryLandscape.data'
 import { MID_TERM_THEMES, oncologyChapter } from '../data/midTermThemes'
 
 const fetcher = vi.fn(async (url: string) => {
@@ -240,5 +241,55 @@ describe('产业格局', () => {
     expect(within(reader).getAllByRole('region', { name: '资料对照表' })[0].getAttribute('tabindex')).toBe(
       '0',
     )
+  })
+  it('每个产业的导读都能定位到三个不同的真实章节', () => {
+    for (const { file, guide } of Object.values(SOURCES)) {
+      const tree = JSON.parse(readFileSync(resolve('public', file), 'utf8'))
+      const chapters = tree.c.map((item: { t: string }) => item.t.split('\n')[0])
+      expect(new Set(guide.map(([name]) => name)).size).toBe(3)
+      for (const [name] of guide) expect(chapters, file).toContain(name)
+    }
+  })
+
+  it('导读直达章节，下拉目录可以打开公司索引并按类别筛选', async () => {
+    renderPage()
+    fireEvent.click(await screen.findByRole('button', { name: '规模生产卡在哪里？' }))
+    expect(screen.getByRole('heading', { name: '当前瓶颈' })).toBeTruthy()
+    const list = screen.getByRole('combobox', { name: '跳转章节' }) as HTMLSelectElement
+    fireEvent.change(list, { target: { value: list.options.length - 1 } })
+    const groups = within(screen.getByRole('group', { name: '公司分类' }))
+    const filter = groups.getByRole('button', { name: '技术壁垒高的公司' })
+    fireEvent.click(filter)
+    expect(filter.getAttribute('aria-pressed')).toBe('true')
+    expect(screen.getAllByText('有技术前景的公司')).toHaveLength(1)
+    const stage = groups.getByRole('combobox', { name: '按产业环节筛选' }) as HTMLSelectElement
+    fireEvent.change(stage, { target: { value: stage.options[1].value } })
+    expect(screen.getAllByText('技术壁垒高的公司')).toHaveLength(2)
+    expect(filter.getAttribute('aria-pressed')).toBe('true')
+    fireEvent.change(stage, { target: { value: '' } })
+    fireEvent.click(groups.getByRole('button', { name: '全部' }))
+    expect(screen.getAllByText('有技术前景的公司').length).toBeGreaterThan(1)
+  })
+
+  it('按需加载全部产业，能从跨产业搜索跳到高亮的原文并返回结果', async () => {
+    fetcher.mockClear()
+    fetcher.mockImplementation(async url => {
+      const data = JSON.parse(readFileSync(resolve('public/industry', url.split('/').pop()!), 'utf8'))
+      return { json: async () => data } as Response
+    })
+    renderPage()
+    await screen.findByRole('heading', { name: '解决痛点' })
+    fireEvent.change(screen.getByRole('combobox', { name: '搜索范围' }), { target: { value: 'all' } })
+    const requests = () => fetcher.mock.calls.filter(([url]) => url.includes('industry/'))
+    expect(requests()).toHaveLength(1)
+    fireEvent.change(screen.getByRole('textbox', { name: '搜索节点' }), { target: { value: '中际旭创' } })
+    await screen.findByText(/已检索 18\/18/)
+    const matches = within(screen.getByRole('region', { name: '跨产业搜索结果' }))
+    fireEvent.click(matches.getByRole('button', { name: /网络与光互连/ }))
+    const reader = screen.getByRole('region', { name: '产业资料阅读区' })
+    expect(reader.querySelector('mark')?.textContent).toBe('中际旭创')
+    fireEvent.click(within(reader).getByRole('button', { name: '搜全部产业' }))
+    expect(await screen.findByText(/已检索 18\/18/)).toBeTruthy()
+    expect(requests()).toHaveLength(18)
   })
 })

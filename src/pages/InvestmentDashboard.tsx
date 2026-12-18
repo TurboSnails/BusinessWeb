@@ -3,9 +3,11 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { ArrowRight, BookmarkPlus, RefreshCw } from 'lucide-react'
 import { Page } from '../components/ui'
 import { localToday } from '../features/invest-start/checks'
-import { headings, loadBoards, number, order, statusOf, regions, type Board } from '../features/invest-desk/model'
+import { headings, loadBoards, number, order, regions, type Board } from '../features/invest-desk/model'
 import { deskUrl, topics } from '../features/invest-desk/topics'
 import { indices, markets } from '../features/invest-desk/structure'
+import { DecisionBrief, Signal } from '../features/invest-desk/DecisionBrief'
+import { signalOf } from '../features/invest-desk/decision'
 import { Headline, Readings } from '../features/invest-desk/Readings'
 import { historyFor, removeReview, saveReview, type Saved } from '../features/invest-desk/archive'
 import { MacroPostureCard } from '../features/invest-desk/MacroPostureCard'
@@ -26,8 +28,8 @@ function GlobalTable({ boards }: {boards: Board[]}) {
       {boards.map(b => <th key={b.market} scope="col"><Link to={deskUrl(b.market)}>{markets[b.market]} ↗</Link><small>{indices[b.market]}</small></th>)}
     </tr></thead><tbody>{order.map((id, i) => <tr key={id}><th scope="row">{headings[id]}</th>
       {boards.map(b => {
-        const r = b.readings[i], m = r.metrics[0], v = m?.points.at(-1)
-        return <td key={b.market}><Link to={topics(b.market)[id].to} aria-label={markets[b.market]+headings[id]+'专题'}><strong>{statusOf(r,b.day)}</strong>{v && <><small>{m.label}</small><b>{number(v[1])}{m.unit}</b><small>{v[0]}</small></>}</Link></td>
+        const { status, tone, metric: m, last: v } = signalOf(b.readings[i], b)
+        return <td key={b.market}><Link to={topics(b.market)[id].to} aria-label={markets[b.market]+headings[id]+'专题'}><Signal tone={tone}>{status}</Signal>{v && <><small>{m.label}</small><b>{number(v[1])}{m.unit}</b><small>{v[0]}</small></>}</Link></td>
       })}
     </tr>)}</tbody></table></div>
   </section>
@@ -82,10 +84,13 @@ function Single({ current, market, posture, refresh, ...controls }: {refresh:num
         : <button className="idk-delete" onClick={()=>setConfirm(true)}>删除记录</button>}
     </div>}
     {board && <React.Fragment key={view?.stamp ?? 'current'}>
-      <Headline board={board} {...controls}/>
-      <GlobalStress signal={board.stress} archived={!!view}/>
-      {view ? view.posture && <MacroPostureCard saved={view.posture}/> : posture && <MacroPostureCard live={posture}/>}
-      <Readings board={board} archived={!!view} previous={!view ? history.records[0] : undefined}/>
+      <Headline board={board} {...controls}>
+        {!view && <DecisionBrief boards={[board]} posture={posture?.data === null ? null : posture?.data?.summary} refresh={refresh}/>}
+      </Headline>
+      <Readings board={board} archived={!!view} previous={!view ? history.records[0] : undefined}>
+        <GlobalStress signal={board.stress} archived={!!view}/>
+        {view ? view.posture && <MacroPostureCard saved={view.posture}/> : posture && <MacroPostureCard live={posture}/>}
+      </Readings>
     </React.Fragment>}
     {!view && <><DeskHealth refresh={refresh}/><AccountRisk/><ScenarioLab/></>}
   </>
@@ -122,7 +127,15 @@ function RegionView({ region, ...controls }: { region: Region } & RangeControls)
     {busy && <p className="idk-loading" role="status">正在读取市场数据…</p>}
     {empty ? <p role="alert">暂时无法读取市场数据，请重试。已保存的复盘仍可回看。</p>
       : missing > 0 && <p role="status">有 {missing} 份数据暂不可用。其余指标按各自日期展示。</p>}
-    {region === 'global' ? <>{result && !empty && <><GlobalStress signal={result[0]?.stress}/><MacroPostureCard live={posture}/><GlobalTable boards={result}/></>}<DeskHealth refresh={refresh}/></> :
+    {region === 'global' ? <>
+      {result && !empty && <>
+        <DecisionBrief boards={result} posture={posture.data === null ? null : posture.data?.summary} refresh={refresh}/>
+        <GlobalStress signal={result[0]?.stress}/>
+        <MacroPostureCard live={posture}/>
+        <GlobalTable boards={result}/>
+      </>}
+      <DeskHealth refresh={refresh}/>
+    </> :
       <Single {...controls} refresh={refresh} posture={showPosture ? posture : undefined} market={region} current={!empty ? result?.[0] : undefined}/>}
   </>
 }
@@ -135,6 +148,6 @@ export default function InvestmentDashboard() {
   return <Page className="idk">
     <header className="idk-row idk-heading"><h1>投资决策仪表盘</h1><Link to="/invest">投资目录 <ArrowRight size={15} aria-hidden="true"/></Link></header>
     <RegionView key={region} region={region} range={range} setRange={setRange}/>
-    <footer className="idk-row"><span>市场观察与个人复盘，不构成投资建议。</span><Link to="/invest/strategy">查看综合策略 →</Link></footer>
+    <footer className="idk-row"><span>配置建议基于本站策略，未核对个人实际持仓。六维读数和全球压力仅作风险提示。</span><Link to="/invest/strategy">查看综合策略 →</Link></footer>
   </Page>
 }

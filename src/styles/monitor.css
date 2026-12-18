@@ -70,3 +70,33 @@
     min-width: 0;
   }
 }
+
+.temperature-page .page-tabs__inner { padding-inline: 0; }
+.temperature-page .page-tabs { margin-bottom: 12px; }
+.temperature-page .seg { display: flex; flex-wrap: wrap; width: fit-content; margin: 0 0 14px; }
+.temperature-page .seg__btn { min-height: 36px; }
+.temperature-tools {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  color: var(--text-secondary);
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+.temperature-tools details { flex: 1; min-width: 132px; }
+.temperature-tools summary { cursor: pointer; padding-block: 8px; }
+.temperature-tools span[role="status"] { flex-basis: 100%; }
+.temperature-tools .tool-btn { padding-inline: 10px; font-size: 13px; }
+.macro-disclosure { border-block-start: 1px solid var(--border-subtle); }
+.macro-disclosure > summary { cursor: pointer; padding: 12px 0; font-weight: 600; font-size: 14px; color: var(--accent-ink); }
+.temperature-return { display: inline-block; margin: 20px 0; padding-block: 10px; color: var(--accent-ink); }
+@media (max-width: 767px) {
+  .temperature-page .page-tabs__inner { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 0; }
+  .temperature-page .page-tab { justify-content: center; min-width: 0; font-size: 13px; padding-inline: 0; }
+  .temperature-page .seg__btn { font-size: 13px; padding-inline: 10px; }
+  .temperature-page .macro-stack { gap: 12px; }
+  .temperature-tools .tool-btn { padding-inline: 6px; }
+  .temperature-tools { font-size: 12px; }
+}

@@ -2,9 +2,10 @@ import React from 'react'
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { RiskSummary } from '../features/macro/RiskSummary'
 import WatchBoard from './WatchBoard'
 import { metricsWithBreadth, moodOf } from '../features/watch/sentiment'
-import { stageFromSnapshot, type MacroSnapshot } from '../features/macro/indicators'
+import { type MacroSnapshot } from '../features/macro/indicators'
 import { resetMacroSnapshotCache } from '../features/macro/useMacroSnapshot'
 import type { DailySnapshot } from '../features/daily-analysis/types'
 
@@ -43,9 +44,10 @@ describe('观察盘', () => {
   it('一页显示风险预算阶段、全球市场、A股情绪三块，各自链接到细节页', async () => {
     render(<MemoryRouter><WatchBoard /></MemoryRouter>)
     const macroBlock = await screen.findByRole('region', { name: '风险预算阶段' })
-    const expected = stageFromSnapshot(macro as unknown as MacroSnapshot).stage!.name
-    await waitFor(() => expect(within(macroBlock).getByText(expected)).toBeTruthy())
-    expect(within(macroBlock).getByText('10 年美债')).toBeTruthy()
+    expect(within(macroBlock).getByText('阶段待核实')).toBeTruthy()
+    expect(within(macroBlock).queryByText('10 年美债')).toBeNull()
+    expect(screen.getByText('A 股上涨占比 61%')).toBeTruthy()
+    expect(screen.getByRole('link', { name: /查看决策建议/ }).getAttribute('href')).toBe('/invest/dashboard')
     expect(within(macroBlock).getByRole('link', { name: /宏观温度/ }).getAttribute('href')).toBe('/monitor')
 
     const markets = screen.getByRole('region', { name: '全球市场' })
@@ -184,44 +186,54 @@ describe('观察盘：风险信号与期权情绪', () => {
     { readings: { sahm: series(0), claims: series(24.9), vix: series(19.99), hy: series(395), dd: series(9.98) }, count: 5 },
   ])('快照只有 $count 项有效信号时展示覆盖情况，保留已有读数', async ({ readings, count }) => {
     vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, json: async () => ({ ...macro, series: readings }) }) as unknown as Response))
-    render(<MemoryRouter><WatchBoard /></MemoryRouter>)
-    const block = within(screen.getByRole('region', { name: '风险预算阶段' }))
+    const { unmount } = render(<MemoryRouter><WatchBoard /></MemoryRouter>)
+    const block = within(await screen.findByRole('region', { name: '风险预算阶段' }))
     expect(await block.findByText('信号待补全')).toBeTruthy()
-    expect(block.getByText(`已取得 ${count}/6 项`)).toBeTruthy()
+    expect(block.getByText(`${count}/6 项风险信号`)).toBeTruthy()
     expect(block.queryByText('常态')).toBeNull()
-    expect(block.queryByText('做')).toBeNull()
-    expect(block.getAllByText('暂缺')).toHaveLength(6 - count)
+    expect(block.queryByText('当前规则')).toBeNull()
+    unmount()
+    render(<MemoryRouter><RiskSummary snap={{ ...macro, series: readings } as unknown as MacroSnapshot} /></MemoryRouter>)
+    const detail = within(screen.getByRole('region', { name: '六项风险信号' }))
+    expect(detail.getAllByText('缺失')).toHaveLength(6 - count)
     if (count) {
-      expect(block.getByText('0 个百分点')).toBeTruthy()
-      expect(block.getByText('24.9 万人/周')).toBeTruthy()
-      expect(block.getByText('19.99')).toBeTruthy()
-      expect(block.getAllByText('正常 · 2026-10-08')).toHaveLength(count)
+      expect(detail.getByText('0 个百分点')).toBeTruthy()
+      expect(detail.getByText('24.9 万人/周')).toBeTruthy()
+      expect(detail.getByText('19.99')).toBeTruthy()
+      expect(detail.getAllByText('2026-10-08')).toHaveLength(count)
     }
   })
 
-  it('宏观块显示六项信号灯，并带上期权情绪摘要', async () => {
+  it('快览只显示宏观摘要，六项信号移至详情，期权情绪可独立展开', async () => {
     vi.stubGlobal('fetch', vi.fn(async (u: string) => ({ ok: true, json: async () => (String(u).includes('/api/sentiment') ? { equityPC: 0.58, spxPC: 1.15, pcDate: '2026-10-09', vix: 15.6, vix3m: 18.1, gexBn: 7.7, goldSilver: 67.7 } : macro) }) as unknown as Response))
     render(<MemoryRouter><WatchBoard /></MemoryRouter>)
     const macroBlock = await screen.findByRole('region', { name: '风险预算阶段' })
-    const list = await within(macroBlock).findByRole('list', { name: '六项风险信号' })
-    expect(within(list).getAllByRole('listitem')).toHaveLength(6)
-    expect(await within(macroBlock).findByText('VIX 期限')).toBeTruthy()
-    expect(within(macroBlock).getByText('正常')).toBeTruthy()
+    expect(within(macroBlock).queryByRole('region', { name: '六项风险信号' })).toBeNull()
+    const more = screen.getByText('期权情绪', { selector: 'summary' })
+    expect(more.closest('details')?.open).toBe(false)
+    fireEvent.click(more)
+    expect(await screen.findByText('VIX 期限')).toBeTruthy()
+    expect(screen.getByText('正常')).toBeTruthy()
   })
 
-  it('宏观卡片带 is-green 时摘要与不做标签不跟涨跌绿/红 class', async () => {
-    render(<MemoryRouter><WatchBoard /></MemoryRouter>)
-    const macroBlock = await screen.findByRole('region', { name: '风险预算阶段' })
-    await waitFor(() => expect(macroBlock.className).toMatch(/is-green|is-yellow|is-red/))
-    const summary = within(macroBlock).getByText(/信号大多正常|有几项信号|多项信号|风险资产/)
-    expect(summary.className).toBe('watch-stage__summary')
-    const dont = within(macroBlock).getByText('不做')
-    expect(dont.closest('.watch-stage__rule')?.className).toContain('is-dont')
-    expect(dont.className).not.toMatch(/is-red|is-green/)
+  it('风险阶段独立于涨跌配色，触发因素与实际读数一致', () => {
+    const today = new Date().toISOString().slice(0, 10)
+    const readings = { sahm: 0, claims: 18, vix: 24, hy: 412, dd: 3, kre: 0 }
+    const data = Object.fromEntries(Object.entries(readings).map(([k,v]) => [k, series(v, today)]))
+    render(<MemoryRouter><RiskSummary compact snap={{ ...macro, series: data } as unknown as MacroSnapshot} /></MemoryRouter>)
+    const block = screen.getByRole('region', { name: '风险预算阶段' })
+    expect(block.dataset.level).toBe('1')
+    expect(block.textContent).toContain('VIX 波动率')
+    expect(block.textContent).toContain('高收益债利差')
+    expect(block.className).not.toMatch(/is-green|is-red/)
+    expect(block.textContent).not.toContain('暂停新增主动持仓')
   })
 
   it('风险预算读数块在观察盘上，标明只是描述；综合策略取不到时不编仓位', async () => {
     render(<MemoryRouter><WatchBoard /></MemoryRouter>)
+    const personal = screen.getByText('个人风险读数', { selector: 'summary' })
+    expect(personal.closest('details')?.open).toBe(false)
+    fireEvent.click(personal)
     const block = await screen.findByRole('region', { name: '风险预算读数' })
     expect(within(block).getByText('描述，不是买卖建议')).toBeTruthy()
     await waitFor(() => expect(within(block).getByText(/综合策略的当前档位暂时读不到/)).toBeTruthy())

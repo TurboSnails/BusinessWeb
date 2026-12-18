@@ -44,6 +44,17 @@ describe('宏观指标规则', () => {
     expect(mergeSnapshot(old, fresh)?.series.putCall.long).toEqual(old.series.putCall.long)
   })
 
+  it('旧观测不能覆盖较新的已知读数，缺项不能保留上次实时标记', () => {
+    const old = { ...snapshot, series: { ...snapshot.series, vix: { ...snapshot.series.vix, live: true } } }
+    const vix = { ...old.series.vix, latest: { date: '2000-01-01', value: 99 } }
+    const next = mergeSnapshot(old, { ...snapshot, series: { ...snapshot.series, vix } })!
+    expect(next.series.vix.latest).toEqual(old.series.vix.latest)
+    expect(next.series.vix.live).toBe(false)
+    const partial = { ...snapshot, series: { ...snapshot.series } }
+    Reflect.deleteProperty(partial.series, 'vix')
+    expect(mergeSnapshot(old, partial)?.series.vix.live).toBe(false)
+  })
+
   it('中美快照覆盖所有指标且每项都有日期和走势', () => {
     for (const [set, snap] of [[INDICATORS, snapshot], [CN_INDICATORS, cnSnapshot]] as const) {
       for (const i of set) {
@@ -63,6 +74,18 @@ describe('宏观指标规则', () => {
 })
 
 describe('宏观温度页面', () => {
+  it('四个主入口兼容原市场链接，切换后恢复上次选择的地区', async () => {
+    renderAt('/monitor?tab=cn')
+    const nav = within(screen.getByRole('tablist', { name: '宏观温度栏目' }))
+    expect(nav.getAllByRole('tab').map(t => t.textContent)).toEqual(['风险总览', '地区数据', '经济周期', '方法'])
+    expect(screen.getByRole('button', { name: '中国宏观' }).getAttribute('aria-pressed')).toBe('true')
+    fireEvent.click(nav.getByRole('tab', { name: '风险总览' }))
+    const signals = await screen.findByRole('region', { name: '六项风险信号' })
+    expect(signals.querySelectorAll('details')).toHaveLength(6)
+    fireEvent.click(nav.getByRole('tab', { name: '地区数据' }))
+    expect(screen.getByRole('button', { name: '中国宏观' }).getAttribute('aria-pressed')).toBe('true')
+  })
+
   it('默认显示温度总览：风险预算阶段、数据日期与使用原则', async () => {
     renderAt()
     const hero = await screen.findByRole('region', { name: '风险预算阶段' })
@@ -97,7 +120,7 @@ describe('宏观温度页面', () => {
   })
 
   it('刷新最新数据：实时结果覆盖快照，没拉到的项沿用快照', async () => {
-    const fresh = { ...snapshot, fetchedAt: '2026-10-05T11:00:00.000Z', series: { vix: { ...snapshot.series.vix, latest: { date: '2026-10-05', value: 33.3 } } } }
+    const fresh = { ...snapshot, fetchedAt: '2026-10-05T11:00:00.000Z', series: { vix: { ...snapshot.series.vix, latest: { date: snapshot.series.vix.latest.date, value: 33.3 } } } }
     const fetcher = vi.fn(async (url: string) => ({ ok: true, json: async () => (String(url).includes('/api/macro') ? { us: fresh, cn: { ...cnSnapshot, series: {} }, warnings: ['gdp：超时'] } : String(url).includes('macro-cn') ? cnSnapshot : snapshot) }) as Response)
     vi.stubGlobal('fetch', fetcher)
     renderAt('/monitor?tab=us')

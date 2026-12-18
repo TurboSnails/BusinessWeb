@@ -38,6 +38,8 @@ describe('六维仪表盘联调',()=>{
     expect(JSON.stringify(item)).not.toContain('ledger')
     fireEvent.change(screen.getByRole('combobox'),{target:{value:String(item.stamp)}})
     expect(screen.getByText(/检查宽度是否恢复/)).toBeTruthy()
+    expect(screen.queryByRole('region',{name:'投资建议'})).toBeNull()
+    expect(screen.getByText('历史快照')).toBeTruthy()
     expect(screen.queryByText('我的组合')).toBeNull()
     click('删除记录');click('确认删除这条复盘')
     expect(historyFor('us').records).toEqual([])

@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { CheckCircle2, AlertTriangle, OctagonAlert, Minus, ChevronRight, X } from 'lucide-react'
-import { SIGNALS, STAGES, signalTone, type Stage, type Tone } from './stages'
+import { SIGNALS, STAGES, signalTone, type Tone } from './stages'
 import { ASSET_INDICATORS, INDICATORS, MODULES, ageInDays, percentileOf, stageFromSnapshot, thresholdText, toneOf, type Indicator, type MacroSnapshot, type ModuleId, type SeriesData } from './indicators'
 import { CN_INDICATORS, CN_MODULES, type CnKey } from './china'
 import { HK_INDICATORS, HK_MODULES, type HkKey } from './hk'
@@ -9,6 +9,7 @@ import Sparkline from './Sparkline'
 import LongHistoryChart from './LongHistoryChart'
 import CrisisReference from './CrisisReference'
 import { CycleSummary } from './CycleViews'
+import { RiskSummary } from './RiskSummary'
 import AiInterpretation from './AiInterpretation'
 import { QUALITY_LABEL, checkHkQuality, checkQuality, type QualityReport, type QualityResult } from './quality'
 import { qualityItemName } from './qualityNames'
@@ -71,44 +72,6 @@ export function QualityLine({ report }: { report: QualityReport }): JSX.Element 
   )
 }
 
-function StageHero({ stage, score, entered }: { stage: Stage | null; score: number; entered: number }): JSX.Element {
-  const scope = (
-    <p className="macro-muted">
-      管主动额度和备用金，不改配置目标权重。美股总仓位看上面的结论（
-      <Link to="/invest/strategy">综合策略</Link>
-      ）。
-    </p>
-  )
-  if (!stage) return (
-    <section className="macro-hero" aria-label="风险预算阶段">
-      <h2 className="macro-hero__name">信号待补全</h2>
-      <p className="macro-hero__summary">已取得 {entered}/{SIGNALS.length} 项风险信号，补全后再判定阶段。</p>
-      {scope}
-    </section>
-  )
-  return (
-    <section className={`macro-hero macro-hero--${stage.tone}`} aria-label="风险预算阶段">
-      <div className="macro-hero__head">
-        <span className="macro-eyebrow">风险预算阶段</span>
-        <ToneBadge tone={stage.tone} label={`${score} 分 · ${entered}/${SIGNALS.length} 项信号`} />
-      </div>
-      <h2 className="macro-hero__name">{stage.name}</h2>
-      {scope}
-      <p className="macro-hero__summary">{stage.summary}</p>
-      <div className="macro-two">
-        <div>
-          <h3>这个阶段做什么</h3>
-          <ul>{stage.does.map(t => <li key={t}>{t}</li>)}</ul>
-        </div>
-        <div>
-          <h3>这个阶段不做什么</h3>
-          <ul>{stage.doesNot.map(t => <li key={t}>{t}</li>)}</ul>
-        </div>
-      </div>
-    </section>
-  )
-}
-
 /** 指标弹框：历史曲线 + 说明；Esc、点遮罩或关闭按钮关闭 */
 function IndicatorModal({ ind, d, onClose }: { ind: Indicator<string>; d: SeriesData; onClose: () => void }): JSX.Element {
   const thresholds = [ind.yellow, ind.red].filter((t): t is number => t !== undefined)
@@ -152,7 +115,7 @@ function MiniRow({ ind, d }: { ind: Indicator<string>; d: SeriesData }): JSX.Ele
   )
 }
 
-/** 总览顶部：美元、黄金、白银、原油。只作背景参照，不打分；点开看历史 */
+/** 总览参照价格：美元、黄金、白银、原油。只作背景参照，不打分；点开看历史 */
 function AssetStrip({ snap }: { snap: MacroSnapshot }): JSX.Element | null {
   const [openKey, setOpenKey] = useState<string | null>(null)
   const close = useCallback(() => setOpenKey(null), [])
@@ -207,32 +170,41 @@ function ModuleSummary<K extends string>({ modules, indicators, snap }: { module
 }
 
 export function OverviewView({ snap, cn, hk = null, onRefresh }: { snap: MacroSnapshot; cn: MacroSnapshot<CnKey> | null; hk?: MacroSnapshot<HkKey> | null; onRefresh?: () => Promise<{ us: MacroSnapshot; cn: MacroSnapshot<CnKey> | null } | null> }): JSX.Element {
-  const { stage, score, entered } = stageFromSnapshot(snap)
   const quality = checkQuality(snap, cn)
+  const [showAI, setShowAI] = useState(false)
   return (
     <div className="macro-stack">
+      <RiskSummary snap={snap} />
+      <details className="macro-disclosure">
+        <summary>数据体检与来源 · {quality.issues.length ? quality.issues.length + ' 项需核实' : '读数正常'}</summary>
+        <DataStamp snap={snap} />
+        <QualityLine report={quality} />
+      </details>
       <AssetStrip snap={snap} />
-      <DataStamp snap={snap} />
-      <QualityLine report={quality} />
-      <StageHero stage={stage} score={score} entered={entered} />
-      <AiInterpretation us={snap} cn={cn} onRefresh={onRefresh} />
-      <section aria-label="美国">
-        <h2 className="macro-h2">美国</h2>
-        <ModuleSummary modules={MODULES} indicators={INDICATORS} snap={snap} />
-      </section>
-      {cn && (
-        <section aria-label="中国">
-          <h2 className="macro-h2">中国</h2>
-          <ModuleSummary modules={CN_MODULES} indicators={CN_INDICATORS} snap={cn} />
+      <details className="macro-disclosure" onToggle={e => setShowAI(e.currentTarget.open)}>
+        <summary>AI 解读</summary>
+        {showAI && <AiInterpretation us={snap} cn={cn} onRefresh={onRefresh} />}
+      </details>
+      <details className="macro-disclosure">
+        <summary>美国、中国与港股概览</summary>
+        <section aria-label="美国">
+          <h2 className="macro-h2">美国</h2>
+          <ModuleSummary modules={MODULES} indicators={INDICATORS} snap={snap} />
         </section>
-      )}
+        {cn && (
+          <section aria-label="中国">
+            <h2 className="macro-h2">中国</h2>
+            <ModuleSummary modules={CN_MODULES} indicators={CN_INDICATORS} snap={cn} />
+          </section>
+        )}
+        {hk && (
+          <section aria-label="港股">
+            <h2 className="macro-h2">港股</h2>
+            <ModuleSummary modules={HK_MODULES} indicators={HK_INDICATORS} snap={hk} />
+          </section>
+        )}
+      </details>
       <CycleSummary cn={cn} />
-      {hk && (
-        <section aria-label="港股">
-          <h2 className="macro-h2">港股</h2>
-          <ModuleSummary modules={HK_MODULES} indicators={HK_INDICATORS} snap={hk} />
-        </section>
-      )}
       <section className="macro-card macro-card--note" aria-label="使用原则">
         <h3>这页怎么用</h3>
         <ul>
@@ -295,7 +267,8 @@ export const HkView = ({ snap }: { snap: MacroSnapshot<HkKey> }): JSX.Element =>
 export const ChinaView = ({ snap }: { snap: MacroSnapshot<CnKey> }): JSX.Element => <CountryView snap={snap} modules={CN_MODULES} indicators={CN_INDICATORS} label="中国" quality={checkQuality({ generatedAt: snap.generatedAt, sourceNote: '', series: {} } as unknown as MacroSnapshot, snap).cn} />
 
 export function StagesView({ snap }: { snap: MacroSnapshot }): JSX.Element {
-  const { stage, entered, values } = stageFromSnapshot(snap)
+  const { stage: calculated, entered, values } = stageFromSnapshot(snap)
+  const stage = checkQuality(snap, null).stageAffected.length ? null : calculated
   const value = (id: string): number | undefined => values[id]
   return (
     <div className="macro-stack">
@@ -303,7 +276,8 @@ export function StagesView({ snap }: { snap: MacroSnapshot }): JSX.Element {
         <h3>阶段信号（与投资计划同一套规则）</h3>
         <p className="macro-muted">这套阶段管主动额度和备用金，不改配置目标权重。</p>
         <p className="macro-muted">每项绿灯 0 分、黄灯 1 分、红灯 2 分。合计 ≥2 分为预警，≥5 分为防御，≥8 分为危机。</p>
-        {!stage && <p>信号待补全，已取得 {entered}/{SIGNALS.length} 项。</p>}
+        {calculated && !stage && <p>有读数过期或异常，当前阶段待核实。</p>}
+        {!calculated && <p>信号待补全，已取得 {entered}/{SIGNALS.length} 项。</p>}
         <TableWrap label="阶段信号列表" className="macro-table-wrap">
           <table className="macro-table">
             <thead><tr><th>信号</th><th>当前</th><th>黄灯</th><th>红灯</th><th>状态</th><th>来源</th></tr></thead>

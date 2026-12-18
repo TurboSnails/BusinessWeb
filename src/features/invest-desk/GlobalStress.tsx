@@ -1,6 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { Activity, ArrowUpRight } from 'lucide-react'
+import { Signal } from './DecisionBrief'
 import { STRESS_SIGNAL } from '../macro/indicatorRegistry'
 import { describeStress, type StressSnapshot } from './stress'
 import './globalStress.css'
@@ -34,7 +35,7 @@ export function GlobalStress({ signal, archived = false }: { signal?: StressSnap
   const {status, phase, pct, needed, delta} = describeStress(signal)
   return <section className="idk-stress" aria-label={STRESS_SIGNAL.name} data-active={!stale && pct !== null && latest.on}>
     <div className="idk-stress-head">
-      <div>{headline}<span className="idk-state">{status}</span></div>
+      <div>{headline}<Signal tone={stale || pct === null ? 'unknown' : latest.triggered ? 'risk' : latest.on || signal.partial ? 'watch' : 'neutral'}>{status}</Signal></div>
       <small>全球市场 · <time>{latest.date}</time>{signal.partial && ' · 部分数据缺失'}{archived && ' · 复盘存档'}</small>
     </div>
     <div className="idk-stress-current">

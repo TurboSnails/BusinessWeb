@@ -1,6 +1,6 @@
 .idk {
   --desk-line: var(--border-subtle);
-  --desk-gap: clamp(12px, 1.7vw, 20px);
+  --desk-gap: clamp(10px, 1.2vw, 15px);
   display: grid;
   grid-template-columns: minmax(0,1fr);
   gap: var(--desk-gap);
@@ -19,7 +19,7 @@
 .idk :is(small,.idk-foot,footer) { color: var(--text-secondary); font-size: 13px; }
 .idk a { color: var(--accent-ink); }
 .idk summary { cursor: pointer; font-size: 14px; }
-.idk-row, .idk-group, .idk-heading a, .idk-kicker, .idk-action, .idk-refresh, .idk-tile b, .idk-foot time {
+.idk-row, .idk-group, .idk-heading a, .idk-action, .idk-refresh, .idk-tile b, .idk-foot time {
   display: flex; align-items: center; gap: 7px;
 }
 .idk-row { justify-content: space-between; }
@@ -36,16 +36,69 @@
 .idk .idk-action { background: var(--accent-ink); color: var(--bg-card); font-size: 14px; font-weight: 600; border-radius: 9px; padding: 9px 15px; }
 .idk .idk-delete { color: var(--up-ink); margin-left: 12px; }
 .idk .idk-loading { padding: 36px; background: var(--accent-soft); border-radius: 14px; }
-.idk-hero {
-  display: grid; grid-template-columns: 1.32fr 1fr; gap: clamp(20px,3vw,36px);
-  border-radius: 19px; padding: clamp(18px,2.6vw,30px);
-  background: #183e36; color: #fffdf6;
+.idk [data-tone="risk"] { --signal: #a12831; --wash: #ffedef; }
+.idk [data-tone="watch"] { --signal: #934600; --wash: #fff1d7; }
+.idk [data-tone="support"] { --signal: #116346; --wash: #e4f5ec; }
+.idk [data-tone="neutral"] { --signal: #30568b; --wash: #eaf2fe; }
+.idk [data-tone="unknown"] { --signal: #555e6b; --wash: #eef0f3; }
+.idk-hero { display: grid; grid-template-columns: 1.12fr 1fr; gap: 14px; }
+.idk-quote, .idk-decision {
+  min-width: 0;
+  border-radius: 16px;
+  padding: clamp(16px, 2vw, 24px);
+  font-size: 14px;
 }
-.idk .idk-hero small, .idk-hero p { color: #d1e3dc; }
+.idk-quote { display: grid; align-content: center; grid-template-columns: minmax(0, 1fr); background: #183e36; color: #fffdf6; }
+.idk .idk-quote small, .idk-quote p { color: #d1e3dc; }
+.idk-quote summary { color: #f9da9e; margin-top: 6px; font-size: 13px; }
+.idk .idk-quote p { font-size: 13px; margin-top: 5px; }
+.idk-decision {
+  display: grid;
+  align-content: center;
+  gap: 6px;
+  background: var(--bg-card);
+  border: 1px solid var(--desk-line);
+}
+.idk-decision > .idk-row b { font-size: 16px; }
+.idk-decision a { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; text-decoration: none; }
+.idk-decision a:hover { text-decoration: underline; }
+.idk-target { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.idk-target strong { color: var(--accent-ink); font-size: clamp(40px, 4vw, 54px); line-height: 1.1; letter-spacing: -.035em; }
+.idk .idk-decision h2 { font-size: 1.3rem; line-height: 1.4; font-family: inherit; }
+.idk-focus { display: grid; gap: 4px; padding: 11px 14px; border-radius: 10px; background: var(--wash); }
+.idk-focus .idk-group { flex-wrap: wrap; color: var(--signal); }
+.idk-focus .idk-group small { margin-left: auto; }
+.idk-signal { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 6px; color: var(--signal); background: var(--wash); font-weight: 600; font-size: .8rem; line-height: 1.45; }
+.idk-signal svg { flex: none; }
+.idk-focus .idk-group .idk-signal { background: var(--signal); color: white; }
+.idk-key { display: flex; gap: 6px; flex-wrap: wrap; }
+.idk .idk-caption { flex-wrap: wrap; }
+.idk .idk-group { flex-wrap: wrap; }
+.idk-decision p .idk-signal { vertical-align: middle; }
+.idk .idk-tile[data-tone] { border-top: 3px solid var(--signal); }
+.idk .idk-tile .idk-spark, .idk .idk-tile b svg { color: var(--signal); }
+.idk-regions { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); border-top: 1px solid var(--desk-line); padding-top: 12px; gap: 14px; }
+.idk-regions a { display: grid; grid-template-columns: auto 1fr; align-content: start; justify-items: start; gap: 7px; color: inherit; }
+.idk-regions b { font-size: 15px; }
+.idk-regions span:not(.idk-signal), .idk-regions small { grid-column: 1/-1; }
+@media(max-width: 960px) {
+  .idk-regions { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .idk-target { gap: 8px; }
+}
+@media(max-width: 560px) {
+  .idk-history label { display: flex; align-items: center; gap: 4px; font-size: 12px; }
+  .idk-history select { padding: 6px 2px; max-width: 160px; }
+  .idk-history a { font-size: 12px; }
+  .idk .idk-history .idk-action { font-size: 12px; padding: 8px 6px; gap: 3px; }
+  .idk-key { gap: 3px; }
+  .idk-key .idk-signal { font-size: 11px; padding: 3px 4px; gap: 2px; }
+  .idk-key svg { width: 12px; }
+  .idk-regions { grid-template-columns: 1fr; }
+  .idk .idk-decision h2 { font-size: 18px; }
+  .idk .idk-focus .idk-group small { margin-left: 0; }
+}
 .idk-tools nav a { text-decoration: none; }
-.idk .idk-brief p { line-height: 1.55; }
 .idk details summary::marker { color: currentColor; }
-.idk-quote { min-width: 0; }
 .idk-quote strong { font-size: 17px; }
 .idk-level { font-size: clamp(29px,3.5vw,38px); font-weight: 600; line-height: 1.25; margin-top: 10px; }
 .idk-level span { font-size: 18px; color: #f9da9e; }
@@ -53,10 +106,7 @@
 .idk-period button { font-size: 13px; padding: 5px 8px; color: #d1e3dc; border-radius: 6px; }
 .idk-period button[aria-pressed=true] { background: #f1ebd8; color: #193f38; }
 .idk-plot { width: 100%; height: 112px; display: block; color: #88dfbf; margin: 8px 0; }
-.idk-brief { align-self: center; border-left: 1px solid #ffffff38; padding-left: clamp(20px,3vw,36px); display: grid; gap: 9px; }
-.idk-brief h2 { font-size: clamp(20px,2.2vw,25px); color: inherit; line-height: 1.5; }
-.idk-brief p, .idk-details p, .idk-block p { font-size: 14px; line-height: 1.8; }
-.idk-kicker, .idk-brief summary { color: #f9da9e; font-size: 14px; }
+.idk-details p, .idk-block p { font-size: 14px; line-height: 1.8; }
 .idk-caption { margin-top: 5px; }
 .idk-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
 .idk .idk-tile, .idk-block {
@@ -65,8 +115,6 @@
 }
 .idk .idk-tile:hover { border-color: var(--accent); }
 .idk-tile b svg, .idk-change span { color: var(--accent-ink); }
-.idk-state { font-size: 12px; font-weight: 600; background: var(--accent-soft); color: var(--accent-ink); padding: 3px 8px; border-radius: 6px; }
-.idk-dim { color: var(--warm-ink); background: var(--accent-warm-soft); }
 .idk-label { color: var(--text-secondary); font-size: 14px; margin-top: 5px; }
 .idk-tile strong { font-size: clamp(23px,2.2vw,29px); font-weight: 600; }
 .idk-tile strong small { margin-left: 3px; }
@@ -85,7 +133,6 @@
 .idk-matrix { table-layout: fixed; border-collapse: collapse; width: 100%; text-align: left; font-size: 15px; }
 .idk-matrix :is(th,td) { vertical-align: top; padding: 13px 9px; border-bottom: 1px solid var(--desk-line); }
 .idk-matrix th:first-child { width: 16%; }
-.idk-matrix strong { color: var(--accent-ink); }
 .idk-matrix small { display: block; font-weight: 400; }
 .idk footer { flex-wrap: wrap; padding-block: 8px 24px; }
 @media(max-width: 900px) {
@@ -93,7 +140,6 @@
 }
 @media(max-width: 767px) {
   .idk-hero { grid-template-columns: minmax(0,1fr); gap: 16px; }
-  .idk-brief { border-left: 0; border-top: 1px solid #ffffff38; padding: 13px 0 0; gap: 5px; }
   .idk .idk-change { grid-template-columns: 1fr auto; gap: 4px; }
   .idk-change b { grid-area: 2/1; }
   .idk-change strong { grid-area: 2/2; padding: 0; }
@@ -111,8 +157,6 @@
   .idk .idk-row { flex-wrap: wrap; }
   .idk .idk-tools { flex-wrap: nowrap; }
   .idk-plot { height: 90px; }
-  .idk-brief h2 { font-size: 19px; }
-  .idk-hero { padding: 14px; }
   .idk-matrix th:first-child { width: 14%; }
   .idk .idk-block:has(.idk-matrix) { padding: 9px; }
 }
@@ -132,7 +176,7 @@
 .idk-topic:hover .idk-destination, .idk a.idk-evidence:hover { text-decoration: underline; }
 .idk-scroll { overflow-x: auto; }
 .idk-matrix td a { display: block; text-decoration: none; color: inherit; }
-.idk-matrix td a:hover strong { text-decoration: underline; }
+.idk-matrix td a:hover .idk-signal { text-decoration: underline; }
 @media (max-width: 640px) {
   .idk-tools nav { gap: clamp(8px,3.2vw,15px); }
   .idk button.idk-topic { grid-template-rows: auto; gap: 5px; }

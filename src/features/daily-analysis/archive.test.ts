@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { snapshotSchema } from './data'
+import { mergeSnapshots, snapshotSchema } from './data'
 
 describe('public/data/daily-analysis.json', () => {
   const body = JSON.parse(readFileSync(resolve(__dirname, '../../../public/data/daily-analysis.json'), 'utf8'))
@@ -12,6 +12,24 @@ describe('public/data/daily-analysis.json', () => {
     for (const snapshot of body.snapshots) expect(() => snapshotSchema.parse(snapshot), snapshot.dataDate).not.toThrow()
     const dates = body.snapshots.map((snapshot: { dataDate: string }) => snapshot.dataDate)
     expect(new Set(dates).size).toBe(dates.length)
+  })
+
+  it('同日完整涨跌统计补全空值并修复同版本缓存，不覆盖主数据或混入不同交易日', () => {
+    const sample = body.snapshots[0]
+    const metrics = { ...sample.metrics, upCount: null, downCount: null }
+    const breadth = { status: 'ready', up: 30, down: 15, flat: 4, suspended: 1, total: 50 }
+    const raw = { ...sample, metrics, sentiment: { asOf: sample.dataDate, breadth } }
+    const parsed = snapshotSchema.parse(raw)
+    expect(parsed.metrics).toMatchObject({ upCount: 30, downCount: 15 })
+    const cached = snapshotSchema.parse({ ...raw, sentiment: undefined })
+    expect(mergeSnapshots([cached], [parsed])[0].metrics).toEqual(parsed.metrics)
+    for (const sentiment of [
+      { asOf: '2001-01-01', breadth },
+      { asOf: sample.dataDate, breadth: { ...breadth, status: 'incomplete' } },
+      { asOf: sample.dataDate, breadth: { ...breadth, total: 51 } },
+    ]) expect(snapshotSchema.parse({ ...raw, sentiment }).metrics).toEqual(metrics)
+    const primary = { ...metrics, upCount: 22, downCount: 25 }
+    expect(snapshotSchema.parse({ ...raw, metrics: primary }).metrics).toEqual(primary)
   })
 
   it('标为 ready 的榜单来源一定有 5 只股票，没有数据的来源不标 ready', () => {

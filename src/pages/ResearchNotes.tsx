@@ -4,6 +4,8 @@ import { Link, Navigate, useNavigationType, useSearchParams } from 'react-router
 import { PageTabs, PageTitle, Segmented } from '../components/ui/PageTabs'
 import {
   Compass,
+  ListChecks,
+  ChartNoAxesColumn,
   Layers,
   Grid3x3,
   Search,
@@ -83,6 +85,7 @@ const BADGE_TONE: Record<Tone, string> = { green: 'accent', blue: 'neutral', ora
 const badge = (tone: Tone, extra = ''): string => `ui-badge ui-badge--${BADGE_TONE[tone]}${extra ? ` ${extra}` : ''}`
 
 const RATING_FILTERS = ['全部', '优先关注', '条件关注', '观察', '回避', '未估值'] as const
+const VIEW_ICONS = { list: ListChecks, lynch: Layers, combined: SlidersHorizontal, overview: ChartNoAxesColumn }
 const LYNCH_TYPES = ['快速增长型', '稳健型', '缓慢增长型', '周期型', '困境反转型', '资产型', '数据不足'] as const
 const LYNCH_TIERS = ['高', '中', '低', '待定'] as const
 const LYNCH_MOATS = ['全部', '宽', '窄'] as const
@@ -163,7 +166,7 @@ export default function ResearchNotes(): JSX.Element {
   useEffect(() => { setLimit(60) }, [catMarket, progSector, progGroup, q, ratingF, lTier, lMoat, lType, view, dcfF, valuationF])
   const setActiveTab = (t: TabId): void => updateParams({ tab: t, n: null }, false)
   // 切换市场时顺带清空筛选，避免上一个市场的评级/类型让新市场列表为空
-  const setCatMarket = (m: Market): void => updateParams({ tab: 'companies', m, v: null, ...clearListFilters() }, true)
+  const setCatMarket = (m: Market): void => updateParams({ tab: 'companies', m, ...clearListFilters() }, true)
   const [zoomImg, setZoomImg] = useState<{ src: string; title: string } | null>(null)
 
   useEffect(() => {
@@ -342,23 +345,34 @@ export default function ResearchNotes(): JSX.Element {
       <details className="ui-card rn-card rn-details">
         <summary className="rn-summary">分组规则（点开查看）：林奇六类 × 巴菲特式护城河财务证据</summary>
         <div>
-          <p className="rn-text">回答的是「这家公司该用什么标准买」，与「全部公司分类」里的评级（现在价格有没有赔率）互补，两者独立计算，不互相覆盖。全部由脚本按统一规则算出，用于初筛，边界公司会分错。</p>
+          <p className="rn-text">回答的是「这家公司该用什么标准买」，与「评级列表」里的评级（现在价格有没有赔率）互补，两者独立计算，不互相覆盖。全部由脚本按统一规则算出，用于初筛，边界公司会分错。</p>
           <p className="rn-text"><b>类型（按顺序判定）</b>：① 周期：行业属强周期（利润单边高增、从谷底回升也仍算周期——周期股高位时 PE 最低），或近三个 TTM 窗口利润「先升后降/先降后升」且波动 ≥1.6 倍；② 困境反转：TTM 归母亏损/刚由亏转盈/利润从谷底回升 ≥1.3 倍，利润回到谷底前水平之上即视为反转完成、按增速重判；③ 资产：PB &lt;1 的非金融股、REIT（PB 回到 1 以上即按增速重判）；④ 快速增长：有效增速 ≥20% 且营收 ≥10%；⑤ 稳健：有效增速 8–20%；⑥ 缓慢增长：&lt;8%。有效增速 = 「近一年」与「两年年化」中较小者，要求持续性。</p>
           <p className="rn-text"><b>同类关注度</b>不是买卖评级：它只回答「按这一类公司该用的标准，当前价格算不算合理」，高/中/低只在同类型内比较，跨类型不能比（周期股的「高」与成长股的「高」标准不同）。判定方式：快速增长看 PEG（PE ÷ 增速，增速封顶 50%；&lt;1 高、1–1.5 中）；稳健看 PE（≤15 高、≤22 中）；缓慢增长只在低 PE 或高股息（港股有股息数据）时给「中」；周期按盈利位置、不看 PEG——三年高位或连续高增一律「低」（低 PE 往往是顶部信号），刚从低位回升给「中」，位置不明为「待定」；PE 缺失时关注度为「待定」，不按「低」处理；困境反转看杠杆与最近季度是否改善；资产型看 PB 折价。</p>
           <p className="rn-text"><b>护城河（仅财务证据）</b>：定价权（毛利率显著高于同行业）、毛利稳定、资本回报（ROE 三年持续 ≥15%）、盈利持续、财务稳健、需求韧性，通过率 ≥83% 为「宽护城河迹象」、≥60% 为「窄」。它只能检验品牌/网络效应/转换成本通常留下的财务痕迹，不能证明护城河本身；金融股部分项不适用，数据不足的项不计分。局限：增速用历史值而非预期；无 FCF、无股息（A 股/美股）、无存货数据；一次性项目只在明显时剔除。</p>
         </div>
       </details>
-      <div className="ui-cluster ui-cluster--scroll rn-filters" role="group" aria-label="林奇类型">
-        {['全部', ...LYNCH_TYPES].map(t => (
-          <button key={t} onClick={() => setLType(t)} className={chip(lType === t)} aria-pressed={lType === t}>{t} {t === '全部' ? lynchBase.length : lynchBase.filter(c => (lynchOf(c) as LynchInfo).t === t).length}</button>
-        ))}
-      </div>
-      <div className="ui-cluster rn-filters">
-        <input value={q} onChange={e => setQ(e.target.value)} placeholder="搜索公司名称或代码" aria-label="搜索公司名称或代码" className="rn-search" />
-        {['全部', ...LYNCH_TIERS].map(t => <button key={t} onClick={() => setLTier(t)} className={chip(lTier === t)} aria-pressed={lTier === t}>{t === '全部' ? '关注度：全部' : `关注度：${t}`}</button>)}
+      <div className="rn-lynch-filters">
+        <div className="ui-cluster" role="group" aria-label="林奇类型">
+          <span className="rn-axis">林奇类型</span>
+          {['全部', ...LYNCH_TYPES].map(t => (
+            <button key={t} onClick={() => setLType(t)} className={chip(lType === t)} aria-pressed={lType === t}>{t} {t === '全部' ? lynchBase.length : lynchBase.filter(c => (lynchOf(c) as LynchInfo).t === t).length}</button>
+          ))}
+        </div>
+        <div className="ui-cluster">
+          <div className="ui-cluster" role="group" aria-label="同类关注度">
+            <span className="rn-axis">同类关注度</span>
+            {['全部', ...LYNCH_TIERS].map(t => <button key={t} onClick={() => setLTier(t)} className={chip(lTier === t)} aria-label={`关注度：${t}`} aria-pressed={lTier === t}>{t}</button>)}
+          </div>
+          <div className="ui-cluster" role="group" aria-label="护城河">
+            <span className="rn-axis">护城河</span>
+            {['全部', '宽', '窄'].map(t => <button key={t} onClick={() => setLMoat(t)} className={chip(lMoat === t)} aria-label={`护城河：${t}`} aria-pressed={lMoat === t}>{t}</button>)}
+          </div>
+        </div>
         <DcfFilterChips value={dcfF} onChange={setDcfF} className="ui-cluster" />
-        {['全部', '宽', '窄'].map(t => <button key={t} onClick={() => setLMoat(t)} className={chip(lMoat === t)} aria-pressed={lMoat === t}>{t === '全部' ? '护城河：全部' : `护城河：${t}`}</button>)}
-        <button type="button" onClick={exportLynch} className="tool-btn">⬇ 导出当前（{lynchShown.length}）JSON</button>
+        <div className="ui-cluster">
+          <input value={q} onChange={e => setQ(e.target.value)} placeholder="搜索公司名称或代码" aria-label="搜索公司名称或代码" className="rn-search" />
+          <button type="button" onClick={exportLynch} className="tool-btn">⬇ 导出当前（{lynchShown.length}）JSON</button>
+        </div>
       </div>
       <div className="ui-card rn-card">
         <Table
@@ -390,13 +404,14 @@ export default function ResearchNotes(): JSX.Element {
 
   const renderProgress = (): JSX.Element => (
     <>
-      <div className="ui-cluster ui-cluster--scroll rn-filters rn-filters--primary" role="group" aria-label="搜索与评级">
-        <input value={q} onChange={e => setQ(e.target.value)} placeholder="搜索公司名称或代码" aria-label="搜索公司名称或代码" className="rn-search" />
+      <div className="ui-cluster rn-filters--primary" role="group" aria-label="搜索与评级">
+        <span className="rn-axis">研究评级</span>
         {['全部', '优先关注', '条件关注', '观察', '回避', ...(catMarket === 'adr' || catMarket === 'hk' ? ['未估值'] : [])].map(r => (
           <button type="button" key={r} onClick={() => setRatingF(r)} className={chip(ratingF === r)} aria-pressed={ratingF === r}>
             {r} <span className="ui-chip__count">{r === '全部' ? secList.length : secList.filter(c => ratingOf(c) === r).length}</span>
           </button>
         ))}
+        <input value={q} onChange={e => setQ(e.target.value)} placeholder="搜索公司名称或代码" aria-label="搜索公司名称或代码" className="rn-search" />
       </div>
 
       {moreFilterCount > 0 && (
@@ -440,36 +455,45 @@ export default function ResearchNotes(): JSX.Element {
           <summary className={`tool-btn rn-more-filters__sum${moreFilterCount > 0 ? ' is-active' : ''} summary-plain`}>
             <SlidersHorizontal size={16} aria-hidden="true" />
             <span>更多筛选{moreFilterCount > 0 ? `（${moreFilterCount}）` : ''}</span>
+            <span className="rn-more-preview">行业{progGroups.length > 0 ? `、${groupLabel}` : ''}、估值、成熟度</span>
             <ChevronDown size={16} className="rn-chev" aria-hidden="true" />
           </summary>
           <div className="rn-more-filters__body">
-            <div className="ui-cluster ui-cluster--scroll rn-filters" role="group" aria-label="板块">
-              {['全部', ...progSectors].map(sec => (
-                <button type="button" key={sec} onClick={() => updateParams({ sec: sec === '全部' ? null : sec })} className={chip(progSector === sec)} aria-pressed={progSector === sec}>
-                  {sec} <span className="ui-chip__count">{sec === '全部' ? progList.length : progList.filter(c => c.sector === sec).length}</span>
-                </button>
-              ))}
-            </div>
-            {progGroups.length > 0 && (
-              <div className="ui-cluster ui-cluster--scroll rn-filters" role="group" aria-label={groupLabel}>
-                <span className="rn-inline-label">{groupLabel}</span>
-                {['全部', ...progGroups].map(g => (
-                  <button type="button" key={g} onClick={() => updateParams({ grp: g === '全部' ? null : g })} className={chip(progGroup === g)} aria-pressed={progGroup === g}>
-                    {g} <span className="ui-chip__count">{g === '全部' ? progList.length : progList.filter(c => groupOf(c) === g).length}</span>
+            <div className="ui-cluster rn-filters" role="group" aria-label="行业">
+              <span className="rn-inline-label">行业</span>
+              <div className="ui-cluster">
+                {['全部', ...progSectors].map(sec => (
+                  <button type="button" key={sec} onClick={() => updateParams({ sec: sec === '全部' ? null : sec })} className={chip(progSector === sec)} aria-pressed={progSector === sec}>
+                    {sec} <span className="ui-chip__count">{sec === '全部' ? progList.length : progList.filter(c => c.sector === sec).length}</span>
                   </button>
                 ))}
               </div>
+            </div>
+            {progGroups.length > 0 && (
+              <div className="ui-cluster rn-filters" role="group" aria-label={groupLabel}>
+                <span className="rn-inline-label">{groupLabel}</span>
+                <div className="ui-cluster">
+                  {['全部', ...progGroups].map(g => (
+                    <button type="button" key={g} onClick={() => updateParams({ grp: g === '全部' ? null : g })} className={chip(progGroup === g)} aria-pressed={progGroup === g}>
+                      {g} <span className="ui-chip__count">{g === '全部' ? progList.length : progList.filter(c => groupOf(c) === g).length}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
             )}
             <div className="ui-cluster rn-filters">
+              <span className="rn-inline-label">估值</span>
               <CompanyValuationFilterChips value={valuationF} onChange={setValuationF} hasPresent={hasPresentValuation(progList)} />
             </div>
             <div className="ui-cluster rn-filters" role="group" aria-label="研究成熟度">
               <span className="rn-inline-label">成熟度</span>
-              {(['全部', 'verified', 'draft', 'screen'] as const).map(id => (
-                <button type="button" key={id} onClick={() => setStageF(id)} className={chip(stageF === id)} aria-pressed={stageF === id} title={id === '全部' ? undefined : RESEARCH_STAGE[id].desc}>
-                  {id === '全部' ? '全部' : RESEARCH_STAGE[id].label} <span className="ui-chip__count">{id === '全部' ? secList.length : secList.filter(c => researchStage(c) === id).length}</span>
-                </button>
-              ))}
+              <div className="ui-cluster">
+                {(['全部', 'verified', 'draft', 'screen'] as const).map(id => (
+                  <button type="button" key={id} onClick={() => setStageF(id)} className={chip(stageF === id)} aria-pressed={stageF === id} title={id === '全部' ? undefined : RESEARCH_STAGE[id].desc}>
+                    {id === '全部' ? '全部' : RESEARCH_STAGE[id].label} <span className="ui-chip__count">{id === '全部' ? secList.length : secList.filter(c => researchStage(c) === id).length}</span>
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         </details>
@@ -505,7 +529,19 @@ export default function ResearchNotes(): JSX.Element {
         <Table
           heads={['公司', '评级', '一句话结论', '估值', '候选']}
           rows={shownCompanies.slice(0, limit).map(c => [
-            <span>{companyLink(c.market, c.code, `${c.name} ${c.code}`)}{(() => { const st = researchStage(c); return <span className={badge(st === 'verified' ? 'blue' : 'gray', 'rn-badge-inline')} title={RESEARCH_STAGE[st].desc}>{RESEARCH_STAGE[st].label}</span> })()}{catMarket === 'ndx' ? <span className={badge(c.market === 'ndx' ? 'blue' : 'gray', 'rn-badge-inline')}>{c.market === 'ndx' ? '纳指新增' : c.market === 'us' ? '同属标普500' : '美股非标普'}</span> : null}</span>,
+            <span>
+              {companyLink(c.market, c.code, `${c.name} ${c.code}`)}
+              <small className="rn-sector">{c.sector}</small>
+              {(() => {
+                const st = researchStage(c)
+                return <span className={badge(st === 'verified' ? 'blue' : 'gray', 'rn-badge-inline')} title={RESEARCH_STAGE[st].desc}>{RESEARCH_STAGE[st].label}</span>
+              })()}
+              {catMarket === 'ndx' && (
+                <span className={badge(c.market === 'ndx' ? 'blue' : 'gray', 'rn-badge-inline')}>
+                  {c.market === 'ndx' ? '纳指新增' : c.market === 'us' ? '同属标普500' : '美股非标普'}
+                </span>
+              )}
+            </span>,
             <span className={badge(toneOf(c.rating))}>{c.rating.length > 12 ? c.rating.slice(0, 12) + '…' : c.rating}</span>,
             <span className="rn-cell-wide">{c.headline}</span>,
             <CompanyValuationCell company={c} />,
@@ -545,15 +581,6 @@ export default function ResearchNotes(): JSX.Element {
         >{label}</Link>
       : label
   }
-
-  const viewSwitch = (): JSX.Element => (
-    <Segmented label="视图" value={view} onChange={v => updateParams({ v: v === 'list' ? null : v })}
-      items={[...COMPANY_VIEWS]} />
-  )
-
-  const marketSwitch = (value: Market, onChange: (m: Market) => void): JSX.Element => (
-    <Segmented label="市场" value={value} onChange={onChange} items={[...MARKETS]} />
-  )
 
   const watchView = (
     <div>
@@ -612,7 +639,7 @@ export default function ResearchNotes(): JSX.Element {
           <details className="rn-info-bar__note">
             <summary className="rn-info-bar__note-sum summary-plain">
               <Info size={15} aria-hidden="true" />
-              <span>评级沿用原研究，行情日期仅代表价格更新</span>
+              <span>行情更新不代表评级更新</span>
               <span className="rn-fold-hint">展开说明</span>
               <ChevronDown size={14} className="rn-chev" aria-hidden="true" />
             </summary>
@@ -793,9 +820,27 @@ export default function ResearchNotes(): JSX.Element {
               </summary>
               <ResearchNotice />
             </details>
-            <div className="rn-switch-row">
-              {marketSwitch(catMarket, setCatMarket)}
-              {viewSwitch()}
+            <div className="rn-library">
+              <div className="rn-library__row">
+                <span className="rn-axis">市场范围</span>
+                <Segmented label="市场" value={catMarket} onChange={setCatMarket} items={[...MARKETS]} />
+              </div>
+              <div className="rn-library__row">
+                <span className="rn-axis">研究视图</span>
+                <div className="rn-views" role="group" aria-label="视图">
+                  {COMPANY_VIEWS.map(({ id, label, description }) => {
+                    const Icon = VIEW_ICONS[id]
+                    return (
+                      <button key={id} type="button" aria-label={label} aria-pressed={view === id} aria-describedby={`rn-view-${id}`}
+                        onClick={() => updateParams({ v: id === 'list' ? null : id })}>
+                        <Icon size={18} aria-hidden="true" />
+                        <span>{label}</span>
+                        <small id={`rn-view-${id}`}>{description}</small>
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
             </div>
 
             {catMarket === 'us' && (
