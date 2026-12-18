@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react'
+import React, { useLayoutEffect, useRef, useState } from 'react'
 import { FundingEditor, type FundingEditorHandle } from './FundingEditor'
 import { AllocationEditor } from './AllocationEditor'
 import { ResearchHoldingsEditor } from './ResearchHoldingsEditor'
@@ -20,17 +20,26 @@ export function PlanWizard({
   now,
   onPatch,
   onComplete,
+  onPause,
 }: {
   doc: PlanDocument
   today: Day
   now: Instant
   onPatch: PlanPatchFn
   onComplete: () => void
+  onPause?: () => void
 }): JSX.Element {
   const [step, setStep] = useState<1 | 2 | 3 | 4>(doc.wizard.nextStep)
   const [error, setError] = useState('')
   const titleRef = useRef<HTMLHeadingElement>(null)
   const fundingRef = useRef<FundingEditorHandle>(null)
+
+  const localWizard = Boolean(onPause)
+  useLayoutEffect(() => {
+    if (!localWizard) return
+    const heading = titleRef.current
+    if (heading && heading.getBoundingClientRect().top < 62) heading.scrollIntoView?.({ block: 'start', behavior: 'instant' })
+  }, [step, localWizard])
 
   const advanceWizard = async (next: 1 | 2 | 3 | 4, skipped?: boolean): Promise<boolean> => {
     // 链式第二步：不传 expected → 用仓库最新 revision（上一步刚写入）
@@ -50,7 +59,7 @@ export function PlanWizard({
     }
     setStep(next)
     setError('')
-    queueMicrotask(() => titleRef.current?.focus())
+    queueMicrotask(() => titleRef.current?.focus({ preventScroll: localWizard }))
     return true
   }
 
@@ -104,13 +113,16 @@ export function PlanWizard({
       </h2>
       <ol className="ip-steps">
         {STEPS.map(s => (
-          <li key={s.n} aria-current={s.n === step ? 'step' : undefined}>
+          <li key={s.n} data-past={s.n < step} aria-current={s.n === step ? 'step' : undefined}>
             {s.n}. {s.title}
           </li>
         ))}
       </ol>
       <p className="ip-muted">
-        每步可跳过；跳过保留既有值。全部跳过也可得到合法空草稿，首页会显示缺项，不会显示安全。
+        {step === 1 ? '填完后点「保存并继续」。跳过会保留原记录，未填项目可稍后补齐。' :
+          step === 2 ? '保存草稿后仍可修改。三笔金额都填好并确认后，才会显示预算合计。' :
+          step === 3 ? '先在对应项目里保存市值，再进入下一步。未保存的输入不会写入计划。' :
+          '请先保存检查日和定投记录，再结束向导。缺少的资料可以回到概览补齐。'}
       </p>
 
       {step === 1 && (
@@ -149,8 +161,8 @@ export function PlanWizard({
         )}
         {step < 4 ? (
           <>
-            <button type="button" className="tool-btn ip-btn" onClick={() => void saveAndContinue()}>
-              保存并继续
+            <button type="button" className="tool-btn ip-btn lp-primary" onClick={() => void saveAndContinue()}>
+              {step === 3 && onPause ? '下一步' : '保存并继续'}
             </button>
             <button type="button" className="tool-btn ip-btn" onClick={() => void skip()}>
               跳过这一步
@@ -158,7 +170,7 @@ export function PlanWizard({
           </>
         ) : (
           <>
-            <button type="button" className="tool-btn ip-btn" onClick={() => void finish()}>
+            <button type="button" className="tool-btn ip-btn lp-primary" onClick={() => void finish()}>
               保存这份计划
             </button>
             <button type="button" className="tool-btn ip-btn" onClick={() => void finish(true)}>
@@ -166,6 +178,7 @@ export function PlanWizard({
             </button>
           </>
         )}
+        {onPause && <button type="button" className="tool-btn ip-btn" onClick={onPause}>返回概览（仅保留已保存项）</button>}
       </div>
     </section>
   )

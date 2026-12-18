@@ -23,7 +23,10 @@ import { equityShareLine, selectEquityShare } from '../features/investment-plan/
 import { usePlan } from '../features/investment-plan/usePlan'
 import ThreeMarketVotesHint from '../features/macro-posture/ThreeMarketVotesHint'
 import { PRIVACY_LOCAL, PRIVACY_OWNER_SYNCED, writeReasonLabel } from '../features/investment-plan/uiLabels'
+import { ChevronRight, HardDrive, CalendarDays, Wallet, PieChart, FileInput } from 'lucide-react'
+import { LocalPlanHome } from '../features/investment-plan/components/LocalPlanHome'
 import '../styles/investment-plan.css'
+import '../styles/local-plan.css'
 
 const OwnerSyncLazy = lazy(async () => {
   const m = await import('../features/investment-plan/components/OwnerSyncPanel')
@@ -43,7 +46,14 @@ export default function MyPlan(): JSX.Element {
   const [mode, setMode] = useState<'home' | 'wizard' | 'migrate' | 'empty-confirm' | 'import-review' | 'legacy-import'>('home')
   const [preferStartImport, setPreferStartImport] = useState(false)
   const [live, setLive] = useState('')
+  const [feedback, setFeedback] = useState('')
+  useEffect(() => {
+    if (!feedback) return
+    const timeout = window.setTimeout(() => setFeedback(''), 2400)
+    return () => window.clearTimeout(timeout)
+  }, [feedback])
   const [saveError, setSaveError] = useState('')
+  const [restored, setRestored] = useState(0)
   const [notice, setNotice] = useState('')
   const [skippedStartReview, setSkippedStartReview] = useState<string | null>(null)
 
@@ -73,7 +83,7 @@ export default function MyPlan(): JSX.Element {
     // 只在进入页面时响应一次入口参数
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fromLegacy])
-  const ownerSynced = useMemo(() => {
+  const ownerSynced = (() => {
     if (!storage) return false
     try {
       const raw = storage.getItem(PLAN_KEYS.sync)
@@ -83,7 +93,7 @@ export default function MyPlan(): JSX.Element {
     } catch {
       return false
     }
-  }, [storage, snapshot.document?.updatedAt, snapshot.unsaved])
+  })()
 
   const doPatch = async (
     change: (latest: NonNullable<typeof snapshot.document>) => NonNullable<typeof snapshot.document>,
@@ -96,12 +106,14 @@ export default function MyPlan(): JSX.Element {
     if (r.ok) {
       setSaveError('')
       setLive(r.persisted ? '已保存' : '未写入本机，请备份')
+      if (localView && r.persisted) setFeedback(mode === 'wizard' && expectedLocalRevision == null ? '向导进度已记录' : '本次修改已保存')
       return { ok: true, document: r.document }
     }
     if (r.reason === 'revision-conflict') {
       refresh()
     }
     const msg = writeReasonLabel(r.reason)
+    setFeedback('')
     setSaveError(msg)
     setLive(msg)
     return { ok: false, reason: r.reason }
@@ -159,27 +171,58 @@ export default function MyPlan(): JSX.Element {
       storage={storage}
       now={new Date().toISOString()}
       corrupt={snapshot.mode === 'corrupt'}
+      onCleared={() => {
+        setMode('home')
+        setSaveError('')
+        setFeedback('')
+        setNotice('')
+        setLive('已清除本页计划')
+      }}
+      onRestored={localView ? () => {
+        setRestored(n => n + 1)
+        setMode('home')
+        setSaveError('')
+        setNotice('')
+        setLive('已读取备份')
+        setFeedback('已从备份恢复计划')
+      } : undefined}
     />
   )
 
   return (
-    <Page className={localView ? 'investment-plan' : 'investment-plan ip-public'}>
+    <Page className={localView ? 'investment-plan lp-page' : 'investment-plan ip-public'}>
       <header className="page-head ip-head">
         <h1 className="visually-hidden">{localView ? '本机计划' : '我的持仓'}</h1>
-        {localView && <Link to="/invest/my-plan">返回我的持仓</Link>}
-        {localView
-          ? <p>在这里管理自己的预算、配置和检查日。换设备前请先备份。</p>
-          : <p><span className="ip-public-label">作者模拟组合</span>模拟本金 {OWNER_CAPITAL_USD.toLocaleString('en-US')} 美元，按美东时间 {OWNER_ENTRY?.asOf ?? OWNER_START} 的报价模拟建仓。未执行真实交易。</p>}
+        {localView ? (
+          <div className="lp-heading">
+            <div className="lp-device">
+              <HardDrive size={18} />
+              <strong>{ownerSynced ? '本机与云端' : '本机计划'}</strong>
+              <span className="lp-badge" data-tone={saveError || snapshot.unsaved || snapshot.mode === 'corrupt' || snapshot.mode === 'unavailable' ? 'red' : snapshot.document ? 'green' : 'gray'}>
+                {snapshot.mode === 'corrupt' ? '记录异常' : snapshot.mode === 'unavailable' || snapshot.unsaved ? '未写入本机' :
+                  saveError ? '保存异常' : snapshot.document ? '本机有记录' : '尚未建立'}
+              </span>
+              {snapshot.document && !snapshot.unsaved && <small>上次保存 {new Date(snapshot.document.updatedAt).toLocaleString('zh-CN', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })}</small>}
+            </div>
+            <nav aria-label="相关页面">
+              <Link to="/invest/returns">我的收益归因</Link>
+              <Link to="/invest/my-plan">返回我的持仓 <ChevronRight size={15} /></Link>
+            </nav>
+          </div>
+        ) : <>
+          <p><span className="ip-public-label">作者模拟组合</span>模拟本金 {OWNER_CAPITAL_USD.toLocaleString('en-US')} 美元，按美东时间 {OWNER_ENTRY?.asOf ?? OWNER_START} 的报价模拟建仓。未执行真实交易。</p>
         <p className="ip-muted ip-disclaimer-line" data-testid="ip-disclaimer">
           不构成投资建议，不承诺收益。
         </p>
         <p className="ip-muted ip-local-link"><Link to="/invest/returns">我的收益归因</Link> · 本机账本</p>
+        </>}
       </header>
 
       <p className="ip-sr-only" aria-live="polite">
         {live}
       </p>
 
+      {localView && feedback && snapshot.document && !snapshot.unsaved && <div className="lp-feedback" aria-hidden="true">{feedback}</div>}
       {!localView && <OwnerPortfolioView />}
 
       <div className="ip-local">
@@ -209,7 +252,37 @@ export default function MyPlan(): JSX.Element {
         {snapshot.mode === 'empty' && mode === 'home' && (
           <details className="ip-details ip-tools" open={localView}>
             <summary>{toolsSummary}</summary>
-            <section className="ip-empty" aria-labelledby="ip-empty-title">
+            {localView ? <div className="lp-start">
+              <section className="lp-create" aria-labelledby="ip-empty-title">
+                <div>
+                  <h2 id="ip-empty-title">建立你的投资计划</h2>
+                  <p>先算家庭开支和应急需求，再安排投资预算。每一步都可以跳过，之后再补齐。</p>
+                  {startReview && <p className="ip-warn">自测检查日为 {startReview.anchor}，每 {startReview.intervalMonths} 个月检查一次。可先预览，再决定是否带入。</p>}
+                  <div className="ip-actions">
+                    {startReview && <button type="button" className="tool-btn ip-btn lp-primary" onClick={openStartMigrate}>用自测结果建立计划</button>}
+                    <button type="button" className={'tool-btn ip-btn' + (startReview ? '' : ' lp-primary')} onClick={requestEmpty}>
+                      新建我的计划 <ChevronRight size={17} />
+                    </button>
+                    <Link className="ip-inline" to="/investment-plan-2026">看作者示例</Link>
+                  </div>
+                </div>
+                <ol aria-label="建计划的四个步骤">
+                  <li><Wallet size={19} /><b>家庭资金</b><span>支出与应急月数</span></li>
+                  <li><PieChart size={19} /><b>三笔预算</b><span>底仓、研究、备用金</span></li>
+                  <li><FileInput size={19} /><b>持仓配置</b><span>目标比例与实际市值</span></li>
+                  <li><CalendarDays size={19} /><b>检查日</b><span>复核周期与定投备忘</span></li>
+                </ol>
+              </section>
+              <div className="lp-imports">
+                <section>
+                  <h2 className="ip-h2">以前在本站填过</h2>
+                  <p className="ip-muted">核对自测和旧投资计划里的记录，确认后再复制。</p>
+                  <button type="button" className="tool-btn ip-btn" onClick={openMigrate}>预览本机已有记录</button>
+                </section>
+                {backup}
+              </div>
+              <p className="lp-privacy"><HardDrive size={17} />{privacy}</p>
+            </div> : <section className="ip-empty" aria-labelledby="ip-empty-title">
               <h2 id="ip-empty-title" className="ip-h2">
                 还没有你自己的计划
               </h2>
@@ -242,7 +315,7 @@ export default function MyPlan(): JSX.Element {
                   看作者示例（旧投资计划页）
                 </Link>
               </div>
-            </section>
+            </section>}
           </details>
         )}
 
@@ -283,7 +356,7 @@ export default function MyPlan(): JSX.Element {
             }}
             onCancel={() => {
               setPreferStartImport(false)
-              setMode(snapshot.mode === 'empty' ? 'home' : 'home')
+              setMode('home')
             }}
           />
         )}
@@ -352,6 +425,7 @@ export default function MyPlan(): JSX.Element {
             now={new Date().toISOString()}
             onPatch={doPatch}
             onComplete={() => setMode('home')}
+            onPause={localView ? () => setMode('home') : undefined}
           />
         )}
 
@@ -371,11 +445,14 @@ export default function MyPlan(): JSX.Element {
                 </div>
               </Callout>
             )}
-            {/* 从本机入口直接展开计划工具，公开组合页仍默认折叠；向导没走完时在折叠栏标题上提示，展开后点「继续向导」 */}
-            <details className="ip-details ip-tools" open={localView}>
+            {localView ? (
+              <LocalPlanHome key={snapshot.document.id + ':' + restored} status={status} doc={snapshot.document}
+                onPatch={doPatch} today={today} resume={() => setMode('wizard')} privacy={privacy}
+                backup={backupInTools ? backup : null} />
+            ) : <details className="ip-details ip-tools">
               <summary>
                 {toolsSummary}
-                {!localView && !snapshot.document.wizard.completed && <span className="ip-tools-hint">（向导未走完，展开后可继续）</span>}
+                {!snapshot.document.wizard.completed && <span className="ip-tools-hint">（向导未走完，展开后可继续）</span>}
               </summary>
               <p className="ip-muted">{privacy}</p>
               <section className="ip-home-first" aria-labelledby="ip-home-title">
@@ -448,11 +525,13 @@ export default function MyPlan(): JSX.Element {
                   {backup}
                 </details>
               )}
-            </details>
+            </details>}
           </>
         )}
 
-        {showBackup && !backupInTools && backup}
+        {showBackup && !backupInTools && (localView && mode === 'wizard' && !snapshot.unsaved ?
+          <details className="ip-details"><summary>备份与恢复</summary>{backup}</details> : backup)}
+        {localView && <p className="ip-muted ip-disclaimer-line" data-testid="ip-disclaimer">计划记录不构成投资建议，不承诺收益。</p>}
         {!localView && <p className="ip-muted ip-local-link">单独管理个人预算和检查日，可打开<Link to="/invest/my-plan?view=local">本机计划</Link>。</p>}
       </div>
 

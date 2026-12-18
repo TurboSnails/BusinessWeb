@@ -430,3 +430,64 @@ describe('MyPlan', () => {
     expect(await screen.findByRole('heading', { name: '预览本机已有记录' })).toBeTruthy()
   })
 })
+
+describe('本机计划工作区', () => {
+  const path = '/invest/my-plan?view=local'
+  const seedLocal = () => {
+    const doc = createEmptyPlan('2026-11-11T12:00:00.000Z', 'local-plan')
+    doc.wizard.completed = true
+    doc.wizard.nextStep = 4
+    localStorage.setItem(PLAN_KEYS.document, JSON.stringify(doc))
+  }
+
+  it('没有计划时可直接选备份文件，进入和预览都不写入计划', async () => {
+    const user = userEvent.setup()
+    renderPage(path)
+    expect(screen.getByRole('button', { name: '选择备份文件恢复' })).toBeTruthy()
+    expect(screen.queryByRole('button', { name: '清除本页计划' })).toBeNull()
+    await user.click(screen.getByRole('button', { name: '预览本机已有记录' }))
+    expect(localStorage.getItem(PLAN_KEYS.document)).toBeNull()
+  })
+
+  it('未确认预算、待核应急金和未设检查日分别标注，待办能直达预算', async () => {
+    const user = userEvent.setup()
+    seedLocal()
+    renderPage(path)
+    const snapshot = within(screen.getByRole('region', { name: '已记录的计划数据' }))
+    expect(snapshot.getByText('待确认')).toBeTruthy()
+    expect(snapshot.getByText('待核对')).toBeTruthy()
+    expect(snapshot.getByText('未设置')).toBeTruthy()
+    await user.click(screen.getByRole('button', { name: /三笔投资预算未确认/ }))
+    expect(screen.getByRole('button', { name: '三笔预算' }).getAttribute('aria-pressed')).toBe('true')
+    await user.type(screen.getByLabelText('配置底仓预算'), '12000.45')
+    await user.type(screen.getByLabelText('主动（研究）预算'), '0')
+    await user.type(screen.getByLabelText('备用金预算'), '3000')
+    await user.click(screen.getByRole('button', { name: '确认这三笔预算' }))
+    await user.click(screen.getByRole('button', { name: '计划概览' }))
+    expect(snapshot.getByText('15,000.45 元')).toBeTruthy()
+    expect(screen.queryByRole('button', { name: /三笔投资预算未确认/ })).toBeNull()
+    expectNoUnexpectedFetch()
+  })
+
+  it('保存其他资金栏目不清空待提交的输入，风险待办可筛选并跳到资金用途', async () => {
+    const user = userEvent.setup()
+    seedLocal()
+    renderPage(path)
+    await user.click(screen.getByRole('button', { name: '家庭预算' }))
+    await user.click(screen.getByRole('button', { name: '三笔预算' }))
+    await user.type(screen.getByLabelText('配置底仓预算'), '720')
+    await user.click(screen.getByRole('button', { name: '资金用途' }))
+    await user.type(screen.getByLabelText(/月必要支出/), '2500')
+    await user.type(screen.getByLabelText(/应急月数/), '4')
+    expect(screen.getByText('10000.00 元')).toBeTruthy()
+    await user.click(screen.getByRole('radio', { name: '不到 3 年' }))
+    await user.click(screen.getByRole('button', { name: '保存资金用途' }))
+    await user.click(screen.getByRole('button', { name: '三笔预算' }))
+    expect((screen.getByLabelText('配置底仓预算') as HTMLInputElement).value).toBe('720')
+    await user.click(screen.getByRole('button', { name: '计划概览' }))
+    await user.click(screen.getByRole('button', { name: '优先处理 1' }))
+    expect(screen.queryByRole('button', { name: /三笔投资预算未确认/ })).toBeNull()
+    await user.click(screen.getByRole('button', { name: /这笔钱不到 3 年/ }))
+    expect(screen.getByRole('button', { name: '资金用途' }).getAttribute('aria-pressed')).toBe('true')
+  })
+})

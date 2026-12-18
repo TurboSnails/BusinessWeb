@@ -1,11 +1,13 @@
 import React, { forwardRef, useEffect, useImperativeHandle, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { chapterHref, REF } from '../../invest-start/content'
-import { normalizeYuanInput, percentToBps, bpsToPercent, yuanToFen } from '../money'
+import { fenToYuan, normalizeYuanInput, percentToBps, bpsToPercent, yuanToFen } from '../money'
 import type { PlanPatchFn } from '../patchTypes'
-import { selectEmergency, selectReferenceTotal } from '../selectors'
+import { selectReferenceTotal } from '../selectors'
 import type { Instant, PlanDocument } from '../types'
 import { FX_HINT, writeReasonLabel } from '../uiLabels'
+
+export type FundingSection = 'purposes' | 'budgets' | 'reserve' | 'limits'
 
 type Earliest = PlanDocument['funding']['earliestUse']
 
@@ -21,7 +23,7 @@ export const FundingEditor = forwardRef<
     now: Instant
     onPatch: PlanPatchFn
     /** 向导分步：只渲染用途 / 只渲染预算 / 全部 */
-    sections?: 'purposes' | 'budgets' | 'all'
+    sections?: FundingSection | 'all'
   }
 >(function FundingEditor({ doc, now, onPatch, sections = 'all' }, ref) {
   const f = doc.funding
@@ -46,22 +48,28 @@ export const FundingEditor = forwardRef<
   const [ackExit, setAckExit] = useState(false)
   const [error, setError] = useState('')
 
-  // 另一窗口更新并 refresh 后，按新 revision 重灌草稿
+  // 每组只跟随对应记录更新，保存其他分组时保留尚未提交的输入。
+  useEffect(() => { setError('') }, [sections])
   useEffect(() => {
     setExpense(f.monthlyNecessaryExpense?.amount ?? '')
     setMonths(f.emergencyMonths !== null ? String(f.emergencyMonths) : '')
     setRecent(f.recentNeedAmount?.amount ?? '')
     setEarliest(f.earliestUse)
     setDebt(f.highInterestDebt)
+  }, [f.monthlyNecessaryExpense?.amount, f.emergencyMonths, f.recentNeedAmount?.amount, f.earliestUse, f.highInterestDebt])
+  useEffect(() => {
     setCore(f.budgets.core?.amount ?? '')
     setResearch(f.budgets.research?.amount ?? '')
     setReserve(f.budgets.reserve?.amount ?? '')
+  }, [f.budgets.core?.amount, f.budgets.research?.amount, f.budgets.reserve?.amount])
+  useEffect(() => {
     setReserveActual(f.reserveActual.value?.amount ?? '')
     setReserveAsOf(f.reserveActual.asOf ?? '')
+  }, [f.reserveActual.value?.amount, f.reserveActual.asOf])
+  useEffect(() => {
     setResearchCap(doc.limits.researchCapBps !== null ? bpsToPercent(doc.limits.researchCapBps) : '')
     setSingleCap(doc.limits.singleStockCapBps !== null ? bpsToPercent(doc.limits.singleStockCapBps) : '')
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [doc.localRevision])
+  }, [doc.limits.researchCapBps, doc.limits.singleStockCapBps])
 
   const moneyOrNull = (raw: string) => {
     const n = normalizeYuanInput(raw)
@@ -217,12 +225,12 @@ export const FundingEditor = forwardRef<
     if (!r.ok) setError(writeReasonLabel(r.reason ?? 'invalid'))
   }
 
-  const emergency = selectEmergency(doc)
   const refTotal = selectReferenceTotal(doc)
-  const needText =
-    emergency.needFen === null
-      ? '未知'
-      : `${(emergency.needFen / 100n).toString()}.${(emergency.needFen % 100n).toString().padStart(2, '0')} 元`
+  const monthly = normalizeYuanInput(expense)
+  const count = Number(months)
+  const needText = monthly && Number.isInteger(count) && count >= 1 && count <= 60
+    ? fenToYuan(yuanToFen(monthly)! * BigInt(count)) + ' 元'
+    : '待填写'
   const draftTotal = (() => {
     const parts = [core, research, reserve].map(s => (s.trim() === '' ? null : normalizeYuanInput(s)))
     if (parts.some((p, i) => [core, research, reserve][i].trim() !== '' && p === null)) return '无效'
@@ -255,14 +263,12 @@ export const FundingEditor = forwardRef<
               aria-describedby="ip-expense-hint"
             />
           </label>
-          <p id="ip-expense-hint" className="ip-muted">
-            开篇提示 6–12 个月只是起点，由你本人定月数。
-          </p>
+          <p id="ip-expense-hint" className="ip-muted">填入固定生活开支，用于试算应急需求。</p>
           <label className="ip-field">
             <span>应急月数（1–60 个月，开篇建议 6–12 个月只是起点）</span>
             <input inputMode="numeric" value={months} onChange={e => setMonths(e.target.value)} />
           </label>
-          <p>应急需求 = 月必要支出 × 月数 = {needText}</p>
+          <p className="lp-total" aria-live="polite">应急需求试算　<strong>{needText}</strong></p>
           <label className="ip-field">
             <span>近期确定支出（元，明确 0 也可）</span>
             <input inputMode="decimal" value={recent} onChange={e => setRecent(e.target.value)} />
@@ -299,7 +305,7 @@ export const FundingEditor = forwardRef<
             </label>
           </fieldset>
           <div className="ip-actions">
-            <button type="button" className="tool-btn ip-btn" onClick={() => void savePurposes()}>
+            <button type="button" className="tool-btn ip-btn lp-primary" onClick={() => void savePurposes()}>
               保存资金用途
             </button>
           </div>
@@ -309,7 +315,7 @@ export const FundingEditor = forwardRef<
       {showBudgets && (
         <>
           <h3 className="ip-h3">三笔投资预算（元）</h3>
-          <p className="ip-muted">无自动 75/20/5。备用金在参考总额分母内；近期支出不在分母内。</p>
+          <p className="ip-muted">填入三笔预算，允许填 0。确认后才计入参考总额，近期确定支出单独记录。</p>
           <label className="ip-field">
             <span>配置底仓预算</span>
             <input inputMode="decimal" value={core} onChange={e => setCore(e.target.value)} />
@@ -322,7 +328,7 @@ export const FundingEditor = forwardRef<
             <span>备用金预算</span>
             <input inputMode="decimal" value={reserve} onChange={e => setReserve(e.target.value)} />
           </label>
-          <p>
+          <p className="lp-total">
             实时参考总额（草稿）：{draftTotal ?? '未知'} 元；已确认：
             {refTotal.state === 'ok' ? refTotal.total?.amount : '未确认'}
           </p>
@@ -330,14 +336,14 @@ export const FundingEditor = forwardRef<
             <button type="button" className="tool-btn ip-btn" onClick={() => void saveBudgets(false)}>
               保存预算草稿
             </button>
-            <button type="button" className="tool-btn ip-btn" onClick={() => void saveBudgets(true)}>
+            <button type="button" className="tool-btn ip-btn lp-primary" onClick={() => void saveBudgets(true)}>
               确认这三笔预算
             </button>
           </div>
         </>
       )}
 
-      {sections === 'all' && (
+      {(sections === 'all' || sections === 'reserve') && (
         <>
           <h3 className="ip-h3">备用金实际余额</h3>
           <p className="ip-muted">{FX_HINT}</p>
@@ -357,10 +363,14 @@ export const FundingEditor = forwardRef<
             />
             <span>这些金额已按该日核对</span>
           </label>
-          <button type="button" className="tool-btn ip-btn" onClick={() => void saveReserveActual()}>
+          <button type="button" className="tool-btn ip-btn lp-primary" onClick={() => void saveReserveActual()}>
             保存备用金实际余额
           </button>
 
+        </>
+      )}
+      {(sections === 'all' || sections === 'limits') && (
+        <>
           <h3 className="ip-h3">主动 / 单只上限</h3>
           <label className="ip-field">
             <span>主动额度上限（%）</span>
@@ -382,7 +392,7 @@ export const FundingEditor = forwardRef<
             <button type="button" className="tool-btn ip-btn" onClick={() => void saveLimits(false)}>
               保存上限草稿
             </button>
-            <button type="button" className="tool-btn ip-btn" onClick={() => void saveLimits(true)}>
+            <button type="button" className="tool-btn ip-btn lp-primary" onClick={() => void saveLimits(true)}>
               确认上限
             </button>
           </div>

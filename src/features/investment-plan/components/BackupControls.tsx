@@ -15,18 +15,25 @@ export function BackupControls({
   storage,
   now,
   corrupt,
+  onRestored,
+  onCleared,
 }: {
   repository: PlanRepository
   storage: StorageLike | null
   now: Instant
   corrupt: boolean
+  onRestored?: () => void
+  onCleared?: () => void
 }): JSX.Element {
   const snap = repository.getSnapshot()
   const fileRef = useRef<HTMLInputElement>(null)
   const [confirmClear, setConfirmClear] = useState(false)
   const [confirmRestore, setConfirmRestore] = useState(false)
   const [pendingRaw, setPendingRaw] = useState<string | null>(null)
-  const [downloadedExisting, setDownloadedExisting] = useState(false)
+  const revision = snap.document ? snap.document.id + ':' + snap.document.localRevision : null
+  const [downloadedRevision, setDownloadedRevision] = useState<string | null>(null)
+  const downloadedExisting = revision !== null && downloadedRevision === revision
+  const empty = snap.mode === 'empty'
   const [msg, setMsg] = useState('')
   const [error, setError] = useState('')
 
@@ -41,7 +48,8 @@ export function BackupControls({
     a.click()
     a.remove()
     setTimeout(() => URL.revokeObjectURL(url), 0)
-    setDownloadedExisting(true)
+    setDownloadedRevision(revision)
+    setError('')
     setMsg('已生成本机备份文件（含私人金额，请妥善保存）。')
   }
 
@@ -52,12 +60,23 @@ export function BackupControls({
       return
     }
     downloadTextFile('investment-plan-corrupt-raw.json', raw, 'application/json')
-    setDownloadedExisting(true)
+    setDownloadedRevision(revision)
     setMsg('已下载无法识别的原文（只读，未改动存储）。')
   }
 
   const onFile = async (file: File): Promise<void> => {
-    const text = await file.text()
+    setPendingRaw(null)
+    setConfirmRestore(false)
+    setConfirmClear(false)
+    setMsg('')
+    let text: string
+    try {
+      text = await file.text()
+    } catch {
+      setError('未能读取备份，请重新选择文件。')
+      if (fileRef.current) fileRef.current.value = ''
+      return
+    }
     const parsed = parseBackupPayload(text)
     if (!parsed.ok) {
       setMsg('')
@@ -90,6 +109,7 @@ export function BackupControls({
       return
     }
     setError('')
+    onRestored?.()
     setMsg(r.persisted ? '已恢复。' : '恢复在内存中，请立刻再备份。')
   }
 
@@ -101,18 +121,19 @@ export function BackupControls({
       setError('清除失败，界面与存储保持原样。')
       return
     }
+    onCleared?.()
     setMsg('已清除本页计划（保留导入收据与旧 plan2026/start 键）。若曾下载 .ics 到外部日历，请自行删除对应系列。')
   }
 
   return (
     <section className="ip-backup" aria-labelledby="ip-backup-title">
       <h2 id="ip-backup-title" className="ip-h2">
-        备份 / 恢复 / 清除
+        {empty ? '已有备份文件' : '备份 / 恢复 / 清除'}
       </h2>
-      <p className="ip-muted">备份含私人金额，只在这台设备生成，不会上传。</p>
+      <p className="ip-muted">{empty ? '选择以前导出的 JSON 备份，确认后恢复到本机。' : '备份含私人金额，只在这台设备生成，不会上传。'}</p>
       <div className="ip-actions">
         {snap.document && (
-          <button type="button" className="tool-btn ip-btn" onClick={downloadBackup}>
+          <button type="button" className="tool-btn ip-btn lp-primary" onClick={downloadBackup}>
             下载备份
           </button>
         )}
@@ -137,7 +158,8 @@ export function BackupControls({
       </div>
       {confirmRestore && (
         <div className="ip-confirm" role="group" aria-label="确认恢复">
-          <p>确认用备份替换当前计划？取消则不写入。</p>
+          <p>{empty ? '确认在这台设备上恢复计划？' : '确认用备份替换当前计划？'}取消则不写入。</p>
+          {snap.document && !downloadedExisting && <p className="ip-warn">请先下载当前计划的备份，再确认恢复。</p>}
           <div className="ip-actions">
             <button type="button" className="tool-btn ip-btn" onClick={() => void doRestore()}>
               确认恢复
@@ -155,7 +177,7 @@ export function BackupControls({
           </div>
         </div>
       )}
-      <div className="ip-actions">
+      {!empty && !confirmRestore && <div className="ip-actions lp-danger">
         {confirmClear ? (
           <>
             <p className="ip-muted">清除不会删除外部日历中已导入的系列，请自行手动删除。</p>
@@ -171,7 +193,7 @@ export function BackupControls({
             清除本页计划
           </button>
         )}
-      </div>
+      </div>}
       {msg && (
         <p className="ip-muted" role="status">
           {msg}
