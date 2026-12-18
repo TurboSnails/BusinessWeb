@@ -21,6 +21,8 @@ import { DEEP_LIMIT, companyCodeHits, deepInvestHits, mergeDeepHits, titleMatche
 import '../styles/hub-pages.css'
 import '../styles/invest-hub.css'
 
+const TopicDesk = React.lazy(() => import('../features/mid-term/TopicDesk'))
+
 const icons: Record<string, LucideIcon> = {
   plan: PieChart, company: Building2, industry: Network, midterm: Flame, market: ChartLine, funds: Layers, lab: FlaskConical, library: BookOpen,
 }
@@ -190,14 +192,14 @@ export default function InvestHub(): JSX.Element {
 
   // 旧的 ?section=tools / follow、步骤跳转和 #invest-<组> 锚点：滚到对应的组
   useEffect(() => {
-    if (results) return
+    if (results || (desk.id === 'midterm' && navType === 'REPLACE')) return
     if (groupId) {
       document.getElementById('invest-' + groupId)?.scrollIntoView?.({ block: 'start' })
     } else if (navType !== 'POP' && !hash) {
       // 从侧栏切换分类时，避免沿用上一分类的阅读位置。
       window.scrollTo(0, 0)
     }
-  }, [groupId, results, key, navType, hash])
+  }, [desk.id, groupId, results, key, navType, hash])
 
   // 研究步骤（相邻同名的组并为一步）：{ 名称, 第一个组 }
   const steps = desk.groups.flatMap(g => {
@@ -286,7 +288,7 @@ export default function InvestHub(): JSX.Element {
             </nav>
           )}
         </div>
-        <div className="inv-body" ref={list.root} onClickCapture={e => results && list.remember(e, { expanded })}>
+        <div className="inv-body" ref={list.root} onClickCapture={e => (results || desk.id === 'midterm') && list.remember(e, { expanded })}>
           <div className="inv-head">
             <h2>{results ? '搜索结果' : desk.title}</h2>
             {!results && steps.length > 1 && <nav className="inv-jump" aria-label={desk.title + '的研究步骤'}>
@@ -314,7 +316,13 @@ export default function InvestHub(): JSX.Element {
               {resultList(weak)}
             </>}
             {!deepFirst && deepSection}
-          </> : <>
+          </> : desk.id === 'midterm' ? (
+            <section id="invest-midterm" className={'inv-group' + (groupId === 'midterm' ? ' is-target' : '')} aria-label="热门题材研究">
+              <React.Suspense fallback={<GroupEntries group={desk.groups[0]} />}>
+                <TopicDesk />
+              </React.Suspense>
+            </section>
+          ) : <>
             {desk.id === 'plan' ? <PersonalOverview candidates={candidates}>
               <div id="invest-mandate">
                 <HomeMarket />

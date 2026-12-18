@@ -2,10 +2,11 @@ import React from 'react'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { MemoryRouter } from 'react-router-dom'
-import { cleanup, render, screen, within } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import MidTermTheme from './MidTermTheme'
 import InvestHub from './InvestHub'
+import { briefs, companyAnchor, eventDay } from '../features/mid-term/briefs'
 import { MID_TERM_THEMES, midTermTheme, type MidTermTheme as Theme } from '../data/midTermThemes'
 import { COMPANIES, LAYERS, CALENDAR } from '../features/ai-token-economics/investView'
 
@@ -22,7 +23,7 @@ describe('中线题材', () => {
     renderTheme('ai')
     expect(screen.getByRole('heading', { level: 1, name: 'AI 主题' })).toBeTruthy()
     const headings = screen.getAllByRole('heading', { level: 2 }).map(h => h.textContent)
-    expect(headings.slice(0, 3)).toEqual(['核心逻辑', '跟踪指标', '失效条件'])
+    expect(headings.slice(0, 3)).toEqual([briefs.ai.focus, '跟踪指标', '失效条件'])
     expect(headings.indexOf('相关公司')).toBeGreaterThan(headings.indexOf('催化剂时间表'))
     const layers = screen.getByRole('region', { name: 'AI 主题分层观点' })
     expect(within(layers).getAllByRole('row')).toHaveLength(LAYERS.length + 1)
@@ -38,15 +39,15 @@ describe('中线题材', () => {
     renderTheme('ai')
     const board = screen.getByRole('region', { name: 'AI 主题相关公司' })
     const holds = COMPANIES.filter((x) => x.rating === '持有')
-    const holdGroup = within(board).getByRole('region', { name: `持有逻辑跟踪（${holds.length} 家）` })
+    const holdGroup = within(board).getByRole('region', { name: `持有逻辑跟踪（${holds.length} 条）` })
     for (const c of holds) expect(within(holdGroup).getByText(c.name)).toBeTruthy()
     const avoids = COMPANIES.filter((x) => x.rating === '回避')
-    const avoidGroup = within(board).getByRole('region', { name: `回避（${avoids.length} 家）` })
+    const avoidGroup = within(board).getByRole('region', { name: `回避（${avoids.length} 条）` })
     for (const c of avoids) expect(within(avoidGroup).getByText(c.name).closest('li')?.getAttribute('data-group')).toBe('avoid')
     // 优先重估的几家归到「等待条件兑现」
     const recheck = COMPANIES.filter((x) => x.note === '优先重估')
-    expect(within(board).getByRole('region', { name: `等待条件兑现（${recheck.length} 家）` })).toBeTruthy()
-    const counted = within(board).getAllByRole('link', { name: /\d+ 家$/ }).reduce((sum, a) => sum + Number(a.textContent?.match(/(\d+) 家/)?.[1] ?? 0), 0)
+    expect(within(board).getByRole('region', { name: `等待条件兑现（${recheck.length} 条）` })).toBeTruthy()
+    const counted = within(board).getAllByRole('button', { name: /\d+$/ }).reduce((sum, a) => sum + Number(a.textContent?.match(/(\d+)$/)?.[1] ?? 0), 0)
     expect(counted).toBe(within(board).getAllByRole('listitem').length)
   })
 
@@ -131,13 +132,61 @@ describe('中线题材', () => {
     }
   })
 
-  it('投资首页「中线题材」按顺序显示六个链接', () => {
+  it('研究评级与代码能组合筛选，清空后恢复完整名单', () => {
+    renderTheme('ai')
+    const board = within(screen.getByRole('region', { name: 'AI 主题相关公司' }))
+    const first = COMPANIES.find(c => c.rating === '持有')!
+    fireEvent.click(board.getByRole('button', { name: /持有逻辑跟踪/ }))
+    expect(board.queryByRole('region', { name: /^回避/ })).toBeNull()
+    fireEvent.change(board.getByRole('searchbox'), { target: { value: first.code.toLowerCase() } })
+    expect(board.getByText(first.name)).toBeTruthy()
+    fireEvent.change(board.getByRole('searchbox'), { target: { value: 'zz-none' } })
+    expect(board.getByRole('status').textContent).toBe('没有匹配的公司')
+    fireEvent.click(board.getByRole('button', { name: '清空筛选' }))
+    expect(board.getAllByRole('listitem')).toHaveLength(midTermTheme('ai').companies.length)
+  })
+
+  it('只对明确日期排序，保留未确认日期的原始范围', () => {
+    expect(eventDay('12-10', '2026-12-05')).toBe('2026-12-10')
+    expect(eventDay('2027-01-07 前后', '2026-12-06')).toBeNull()
+    expect(eventDay('待定', '2026-12-06')).toBeNull()
+    for (const t of MID_TERM_THEMES) {
+      const ids = t.companies.map(c => companyAnchor(c.code))
+      expect(new Set(ids).size).toBe(ids.length)
+    }
+  })
+
+  it('热门题材总览支持按产业、公司代码和事件过滤，并定位到对应的详情', async () => {
+    render(<MemoryRouter initialEntries={['/invest?section=midterm']}><InvestHub /></MemoryRouter>)
+    const desk = within(screen.getByRole('region', { name: '热门题材研究' }))
+    fireEvent.click(await desk.findByRole('button', { name: /医药健康/ }))
+    expect(desk.getAllByRole('link')).toHaveLength(2)
+    expect(desk.getByText(briefs.oncology.watch)).toBeTruthy()
+    fireEvent.click(desk.getByRole('button', { name: '公司速查' }))
+    fireEvent.change(desk.getByRole('searchbox'), { target: { value: 'tsla' } })
+    expect(desk.getAllByRole('link').map(a => a.getAttribute('href'))).toEqual([
+      '/invest/mid-term/adas#mt-company-TSLA', '/invest/mid-term/robotics#mt-company-TSLA',
+    ])
+    fireEvent.change(desk.getByRole('combobox'), { target: { value: 'oncology' } })
+    fireEvent.click(desk.getByRole('button', { name: '清空筛选' }))
+    fireEvent.click(desk.getByRole('button', { name: '事件日历' }))
+    expect(desk.getAllByRole('link')).toHaveLength(MID_TERM_THEMES.flatMap(t => t.catalysts).length)
+    fireEvent.click(desk.getByRole('button', { name: /区间或待定/ }))
+    expect(desk.queryByText('BillionToOne Northstar Clear MRD 上市')).toBeNull()
+    expect(desk.getAllByText('待公告').length).toBeGreaterThan(0)
+    fireEvent.click(desk.getByRole('button', { name: /^全部/ }))
+    fireEvent.change(desk.getByRole('searchbox'), { target: { value: 'BillionToOne' } })
+    expect(desk.getByRole('link').getAttribute('href')).toBe('/invest/mid-term/oncology#mt-event-0')
+  })
+
+  it('投资首页「热门题材」按顺序显示六个链接', async () => {
     const { container } = render(
       <MemoryRouter initialEntries={['/invest#invest-midterm']}>
         <InvestHub />
       </MemoryRouter>,
     )
     const group = container.querySelector('#invest-midterm')!
+    await screen.findByRole('button', { name: '题材对照' })
     const hrefs = within(group as HTMLElement).getAllByRole('link').map((a) => a.getAttribute('href'))
     expect(hrefs).toEqual([
       '/invest/mid-term/ai',

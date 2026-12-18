@@ -1,10 +1,12 @@
 import InvestmentOutline from '../components/InvestmentOutline'
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { ArrowRight } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { Page } from '../components/ui'
 import { midTermTheme, type MidTermTheme as Theme, type ThemeCompany, type ThemeLink } from '../data/midTermThemes'
 import { RATING_GROUP_ORDER, ratingGroup, type RatingGroup } from '../features/research/rating'
+import { briefs, companyAnchor, eventDay, matchesCompany } from '../features/mid-term/briefs'
+import { localDay } from '../utils/date'
 import '../styles/mid-term.css'
 
 function LinkGrid({ items, label }: { items: ThemeLink[]; label: string }): JSX.Element {
@@ -24,9 +26,10 @@ function LinkGrid({ items, label }: { items: ThemeLink[]; label: string }): JSX.
   )
 }
 
-function Table({ label, head, rows }: { label: string; head: string[]; rows: ReactNode[][] }): JSX.Element {
+function Table({ label, head, rows, events }: { events?: boolean; label: string; head: string[]; rows: ReactNode[][] }): JSX.Element {
+  const { hash } = useLocation()
   return (
-    <div className="mt-table ui-table-wrap" role="region" aria-label={label} tabIndex={0}>
+    <div className="mt-table" role="region" aria-label={label}>
       <table>
         <thead>
           <tr>
@@ -39,9 +42,9 @@ function Table({ label, head, rows }: { label: string; head: string[]; rows: Rea
         </thead>
         <tbody>
           {rows.map((row, i) => (
-            <tr key={i}>
+            <tr key={i} id={events ? `mt-event-${i}` : undefined} data-target={events && hash === `#mt-event-${i}` || undefined}>
               {row.map((cell, j) => (
-                <td key={j}>{cell}</td>
+                <td key={j} data-label={head[j]}>{cell}</td>
               ))}
             </tr>
           ))}
@@ -73,9 +76,16 @@ const GROUP_INFO: Record<RatingGroup, { name: string; mark: string; hint: string
 }
 
 function CompanyBoard({ theme }: { theme: Theme }): JSX.Element {
+  const { hash } = useLocation()
+  const [query, setQuery] = useState('')
+  const [filter, setFilter] = useState<RatingGroup | ''>('')
   const groups = RATING_GROUP_ORDER.map((g) => ({ g, items: theme.companies.filter((c) => ratingGroup(c.rating) === g) })).filter((x) => x.items.length > 0)
+  const visible = groups.filter(({ g }) => !filter || filter === g)
+    .map(({ g, items }) => ({ g, items: items.filter(c => matchesCompany(c, query)) }))
+    .filter(({ items }) => items.length)
+  const count = visible.reduce((total, { items }) => total + items.length, 0)
   const card = (c: ThemeCompany, g: RatingGroup) => (
-    <li key={`${c.name}-${c.code}`} className="mt-co" data-group={g}>
+    <li key={`${c.name}-${c.code}`} id={companyAnchor(c.code)} data-target={hash === '#' + companyAnchor(c.code) || undefined} className="mt-co" data-group={g}>
       <div className="mt-co__head">
         <strong className="mt-co__name">{c.name}</strong>
         <span className="mt-code">{c.code}</span>
@@ -93,24 +103,26 @@ function CompanyBoard({ theme }: { theme: Theme }): JSX.Element {
   )
   return (
     <div className="mt-board" role="region" aria-label={`${theme.title}相关公司`}>
-      <p className="mt-board__lead">
-        这 {theme.companies.length} 家里，
-        {groups.map(({ g, items }, i) => (
-          <span key={g}>
-            {i > 0 && '，'}
-            <a href={`#mt-group-${theme.id}-${g}`} className="mt-board__count" data-group={g}>
-              <span aria-hidden="true">{GROUP_INFO[g].mark}</span> {GROUP_INFO[g].name} {items.length} 家
-            </a>
-          </span>
+      <div className="mt-search">
+        <input type="search" aria-label="筛选相关公司" placeholder="输入公司名或代码" value={query} onChange={e => setQuery(e.target.value)} />
+        <span role="status">{count ? `${count} / ${theme.companies.length} 条` : '没有匹配的公司'}</span>
+        {(filter || query) && <button type="button" onClick={() => { setFilter(''); setQuery('') }}>清空筛选</button>}
+      </div>
+      <div className="mt-board__lead" role="group" aria-label="按研究评级筛选">
+        <button type="button" className="mt-board__count" aria-pressed={!filter} onClick={() => setFilter('')}>全部</button>
+        {groups.map(({ g, items }) => (
+          <button key={g} type="button" className="mt-board__count" data-group={g} aria-pressed={filter === g}
+            onClick={() => setFilter(filter === g ? '' : g)}>
+            <span aria-hidden="true">{GROUP_INFO[g].mark}</span> {GROUP_INFO[g].name} {items.length}
+          </button>
         ))}
-        。颜色和记号只帮你快速扫一眼，具体结论以每家的要点和公司分析为准。
-      </p>
-      {groups.map(({ g, items }) => (
-        <section key={g} className="mt-group" id={`mt-group-${theme.id}-${g}`} aria-label={`${GROUP_INFO[g].name}（${items.length} 家）`}>
+      </div>
+      {visible.map(({ g, items }) => (
+        <section key={g} className="mt-group" id={`mt-group-${theme.id}-${g}`} aria-label={`${GROUP_INFO[g].name}（${items.length} 条）`}>
           <h3 className="mt-group__title" data-group={g}>
             <span className="mt-group__mark" aria-hidden="true">{GROUP_INFO[g].mark}</span>
             {GROUP_INFO[g].name}
-            <small>{items.length} 家 · {GROUP_INFO[g].hint}</small>
+            <small>{items.length} 条 · {GROUP_INFO[g].hint}</small>
           </h3>
           <ul className="mt-cos">{items.map((c) => card(c, g))}</ul>
         </section>
@@ -120,47 +132,66 @@ function CompanyBoard({ theme }: { theme: Theme }): JSX.Element {
 }
 
 export function MidTermThemeView({ theme }: { theme: Theme }): JSX.Element {
+  const brief = briefs[theme.id]
+  const today = localDay()
   return (
     <Page className="mt-page" variant="reading">
       <header className="mt-head">
-        <h1 className="visually-hidden">{theme.title}</h1>
-        <p className="mt-subtitle">{theme.subtitle}</p>
-        <p className="mt-meta">
-          研究窗口 {theme.window} · 研究截至 {theme.asOf}
-        </p>
+        <h1>{theme.title}</h1>
+        <p className="mt-meta">研究截至 {theme.asOf} <span>观察期 {theme.window}</span></p>
       </header>
-      <p className="mt-note" role="note">
-        先看哪些事实会推翻主题判断，再查催化剂和相关公司。名单与评级反映研究时点的观点，最新假设和情景价请核对各公司研究页。
-      </p>
-
       <InvestmentOutline label="题材研究目录" items={[
-        { id: 'mt-thesis', label: '核心逻辑', group: '判断' },
-        { id: 'mt-check', label: '跟踪与反证', group: '判断' },
-        { id: 'mt-sectors', label: '产业细分', group: '产业与催化' },
-        { id: 'mt-calendar', label: '催化日历', group: '产业与催化' },
-        { id: 'mt-companies', label: '公司研究', group: '公司与资料' },
-        { id: 'mt-more', label: '资料来源', group: '公司与资料' },
+        { id: 'mt-thesis', label: '判断' },
+        { id: 'mt-check', label: '指标与风险' },
+        { id: 'mt-calendar', label: '事件' },
+        { id: 'mt-companies', label: '公司' },
+        { id: 'mt-sectors', label: '产业' },
+        { id: 'mt-more', label: '资料' },
       ]} />
-      <Section id="mt-thesis" title="核心逻辑">
-        <p className="mt-thesis">{theme.thesis}</p>
+      <section id="mt-thesis" className="mt-brief" aria-label="核心逻辑">
+        <h2>{brief.focus}</h2>
+        <p><strong>重点跟踪</strong>{brief.watch}</p>
+        <p className="mt-risk"><strong>风险条件</strong>{brief.risk}</p>
+        <details>
+          <summary>查看完整研究判断</summary>
+          <p className="mt-thesis">{theme.thesis}</p>
+        </details>
+      </section>
+      <div id="mt-check" className="mt-two">
+        {[{ title: '跟踪指标', items: theme.indicators }, { title: '失效条件', items: theme.invalidation }].map(({ title, items }) =>
+          <Section key={title} title={title}>
+            <ul className="mt-list">{items.slice(0, 2).map(t => <li key={t}>{t}</li>)}</ul>
+            {items.length > 2 && <details>
+              <summary>其余 {items.length - 2} 条{title}</summary>
+              <ul className="mt-list">{items.slice(2).map(t => <li key={t}>{t}</li>)}</ul>
+            </details>}
+          </Section>)}
+      </div>
+
+      <Section id="mt-calendar" title="催化剂时间表">
+        <p className="mt-meta">原研究列出 {theme.catalysts.length} 项计划，时间与结果以正式公告为准。</p>
+        <Table
+          events
+          label={`${theme.title}催化剂时间表`}
+          head={['时间', '事件', '看什么']}
+          rows={theme.catalysts.map(c => {
+            const day = eventDay(c.when, theme.asOf)
+            return [
+              <strong key="date">{day ?? c.when}{day && day < today && <small className="mt-past">日期已过，待核对</small>}</strong>,
+              c.what, c.watch,
+            ]
+          })}
+        />
       </Section>
 
-      <div id="mt-check" className="mt-two">
-        <Section title="跟踪指标">
-          <ul className="mt-list">
-            {theme.indicators.map((t) => (
-              <li key={t}>{t}</li>
-            ))}
-          </ul>
-        </Section>
-        <Section title="失效条件">
-          <ul className="mt-list">
-            {theme.invalidation.map((t) => (
-              <li key={t}>{t}</li>
-            ))}
-          </ul>
-        </Section>
-      </div>
+      <Section id="mt-companies" title="相关公司">
+        <p className="mt-meta">评级和估值截至 {theme.asOf}。最新价格与假设请查公司分析。</p>
+        <CompanyBoard key={theme.id} theme={theme} />
+        <p className="mt-valuation">
+          <strong>研究时点估值　</strong>
+          {theme.valuation}
+        </p>
+      </Section>
 
       <Section id="mt-sectors" title="细分方向">
         <LinkGrid items={theme.directions} label={`${theme.title}细分方向`} />
@@ -183,23 +214,7 @@ export function MidTermThemeView({ theme }: { theme: Theme }): JSX.Element {
         </Section>
       )}
 
-      <Section id="mt-calendar" title="催化剂时间表">
-        <Table
-          label={`${theme.title}催化剂时间表`}
-          head={['时间', '事件', '看什么']}
-          rows={theme.catalysts.map((c) => [c.when, c.what, c.watch])}
-        />
-      </Section>
-
-      <Section id="mt-companies" title="相关公司">
-        <CompanyBoard theme={theme} />
-        <p className="mt-valuation">
-          <strong>研究时点估值　</strong>
-          {theme.valuation}
-        </p>
-      </Section>
-
-      <Section id="mt-more" title="其它入口">
+      <Section id="mt-more" title="资料与延伸阅读">
         <LinkGrid items={theme.entries} label={`${theme.title}其它入口`} />
       </Section>
 
