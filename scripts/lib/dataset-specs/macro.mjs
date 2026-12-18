@@ -104,6 +104,8 @@ const indexHistorySpec = {
     'indexes.*.latest.value': '点', 'indexes.*.monthly[][1]': '点（月收盘，不含分红）',
     'indexes.*.fpe[][1]': '倍（Forward PE，来源见 fpeSource）', 'indexes.*.ref.points[][1]': '倍（PE，口径见 ref.kind / ref.source）',
     'indexes.*.refOwn.points[][1]': '倍（History of Market 自算 FY1/FY2 Forward PE，周度末值）',
+    'indexes.*.refTrailing.points[][1]': '倍（History of Market 纳指 100 成分滚动 PE，周度末值）', 'indexes.*.refTrailing.coverage': 'ratio',
+    'indexes.*.fpeYearEnd.points[][1]': '倍（History of Market 纳指 100 年末 12 个月远期 PE，日期标在当年 12-31）',
     'indexes.*.members[].mcap': '十亿（上市地币种）', 'indexes.*.members[].fwd': '倍', 'indexes.*.members[].ttm': '倍',
     'indexes.*.agg.fwdCovered': 'ratio', 'maps.*.members[].mcap': '十亿（见 maps.*.currency）',
   },
@@ -253,8 +255,9 @@ const stressSignalSpec = {
 /** Polymarket 预测市场情绪（scripts/polymarket-sentiment.mjs）；概率是 0–1 小数 */
 const polymarketSentimentSpec = {
   shape: 'inline', schemaVersion: 1, frequency: 'intraday', calendar: 'days', expectedLagDays: 2,
-  currency: 'USD', indent: 2,
+  currency: 'USD', indent: 0,
   units: {
+    'groups[].events[].markets[].history': '[YYYY-MM-DD, ratio]（Yes 隐含概率，每周最后一个日度观测 + 最新一点）',
     'groups[].events[].price': 'ratio（Yes 隐含概率 0–1；ladder/deadline 事件级为 null）',
     'groups[].events[].change1d|change1w|change1m': 'ratio（概率点变化；仅 binary/exclusive）',
     'groups[].events[].shape': 'binary|exclusive|ladder|deadline',

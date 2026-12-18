@@ -159,11 +159,11 @@ export const INVEST_DESKS: InvestDesk[] = [
         hint: '先看观察盘；宏观框架与事件预期排在后面，注意各自的更新时间。',
         links: [
           { path: '/watch', label: '观察盘', short: '宏观、全球、A股一页看完', desc: '宏观阶段与关键读数、全球主要指数与商品汇率、A 股涨跌停与资金流向，一页看完；综合策略的页签' },
-          { path: '/pulse', label: '全球行情', short: '指数热力图与 A 股走势', desc: '全球指数热力图、A 股指数 K 线与成交；综合策略的页签，按《从这里开始》的建议先别开' },
+          { path: '/pulse', label: '股市热力图', short: '美股、港股、A股热力图与走势', desc: '按美股、港股、A股分页签看指数成分热力图，美股与 A 股附指数 K 线与成交；综合策略的页签，按《从这里开始》的建议先别开' },
           { path: '/monitor', label: '宏观温度', short: '中美港宏观读数与牛熊周期', desc: '中美港经济温度、牛熊周期六维证据、周月趋势与复盘记录；综合策略的页签' },
           { path: '/monitor?tab=market-cycle', label: '市场周期', short: '对照历次牛熊阶段', desc: '宏观温度里的市场周期页签，按历史阶段对照当前读数' },
           { path: '/invest/macro-masters', label: '宏观大师', short: '不同投资框架下的周期判断', desc: '先给本站按公开数据归纳的当前位置：短线偏攻还是偏守、处在什么阶段、什么情况会改判；再对照德鲁肯米勒、达利欧、马克斯、都铎·琼斯、茨威格、格兰瑟姆、索罗斯、邓普顿、科斯托拉尼各自的方法、指标与可靠性；「六位精简版」（原顶级投资人页）按可核对的长期业绩选出六位。大师读数是本站映射，未经回测证实；综合攻守结论见宏观攻守页，不构成买卖建议' },
-          { path: '/invest/polymarket', label: '预测市场', short: '事件合约与市场预期', tab: '预测市场', desc: 'Polymarket 上利率、衰退、通胀、巨头与 AI 泡沫的赌资共识：此刻一句读数、今天漂得最狠的，再扫宏观与股市；对照环境，不是仓位规则，不构成买卖建议；综合策略的页签' },
+          { path: '/invest/polymarket', label: '预测市场', short: '事件合约与市场预期', tab: '预测市场', desc: 'Polymarket 上利率、衰退、通胀、股市与巨头的押注：每个问题一句话说清市场押的结果和概率，附概率走势与原盘链接；对照环境，不是仓位规则，不构成买卖建议；综合策略的页签' },
         ],
       },
       {
@@ -435,7 +435,7 @@ export interface WorkbenchTool {
 const PAGE_PINYIN: Record<string, string> = {
   首页: 'sy', 全站目录: 'qzml', 全站蒲公英: 'qzpgy', 投资: 'tz', AI实验室: 'aisys', 博客: 'bk', 知识图谱: 'zstp', 自由之路: 'zyzl', 关于: 'gy',
   本机计划: 'bjjh', 我的书: 'wds', 我的持仓: 'wdcc', '2026 投资计划（作者示例）': '2026tzjhzzsl',
-  观察盘: 'gcp', 综合策略: 'zhcl', 宏观攻守: 'hggs', 市场雷达: 'scld', 宏观温度: 'hgwd', 预测市场: 'ycsc', 全球行情: 'qqhq',
+  观察盘: 'gcp', 综合策略: 'zhcl', 宏观攻守: 'hggs', 市场雷达: 'scld', 宏观温度: 'hgwd', 预测市场: 'ycsc', 股市热力图: 'gsrlt qqhq',
   'A股每日复盘': 'agmrfp', 'A 股板块轮动': 'agbkld', 涨停板块: 'ztbk', 产业格局: 'cygj', 主题研究: 'ztyj',
   公司研究: 'gsyj', 财报前瞻: 'cbqz', 国家队持仓: 'gjdcc', 候选池: 'hxc', 机会雷达: 'jhld',
   综合估值: 'zhgz', 宏观大师: 'hgds', 顶级投资人: 'djtzr', 'AI 降价与利润': 'aijjylr', 基本面量化: 'jbmlh',

@@ -23,7 +23,7 @@ function assertMetricShape(m: Metric) {
   expect(['日', '周', '月', '季']).toContain(m.frequency)
   expect(m.note.length).toBeGreaterThan(0)
   expect(m.points.length).toBeGreaterThan(0)
-  expect(m.points.length).toBeLessThanOrEqual(120)
+  expect(m.points.length).toBeLessThanOrEqual(/近50年|三个月修正/.test(m.label) ? 600 : 120)
   for (let i = 1; i < m.points.length; i++) {
     expect(m.points[i]![0] >= m.points[i - 1]![0]).toBe(true)
   }
@@ -46,7 +46,7 @@ function assertReading(r: Reading) {
   expect(r.counter).not.toMatch(/；|;|\bpp\b|us-market-data|macro-us|\.spx|\.sahm|\.finra/)
   expect(r.counter.length).toBeGreaterThan(0)
   expect(r.to.startsWith('/')).toBe(true)
-  expect(r.metrics.length).toBeLessThanOrEqual(3)
+  expect(r.metrics.length).toBeLessThanOrEqual(r.id === 'valuation' ? 5 : r.id === 'earnings' ? 6 : 3)
   for (const m of r.metrics) assertMetricShape(m)
 }
 
@@ -109,8 +109,15 @@ describe('usReadings · 真实夹具', () => {
   it('估值按近120点分位，标明样本期数量与标准，不用武断倍数', () => {
     const v = byId(usReadings(realData()), 'valuation')
     expect(v.metrics[0]!.label).toMatch(/实际PE/)
-    expect(v.metrics[1]!.label).toMatch(/远期PE/)
+    expect(v.metrics.map(m => m.label)).toEqual(['标普500实际PE', '标普500实际PE · 近50年', '标普500远期PE', '标普500 CAPE', '标普500 CAPE · 近50年'])
     expect(v.metrics[0]!.points.length).toBe(120)
+    for (const long of [v.metrics[1]!, v.metrics[4]!]) {
+      expect(long.points.length).toBeGreaterThan(590)
+      expect(long.points.length).toBeLessThanOrEqual(600)
+      expect(new Set(long.points.map(p => p[0].slice(0, 7))).size).toBe(long.points.length)
+    }
+    expect(v.metrics[1]!.points.at(-1)).toEqual(v.metrics[0]!.points.at(-1))
+    expect(v.observation).toMatch(/放到近50年（\d{4}-\d{2}起\d+个月）看分位约\d+%/)
     expect(v.observation).toMatch(/近120点有效样本/)
     expect(v.observation).toMatch(/分位约\d+%/)
     expect(v.observation).toMatch(/≥80%偏高/)
@@ -141,18 +148,32 @@ describe('usReadings · 真实夹具', () => {
     expect(r.to).toBe('/monitor?tab=us-market&view=liquidity')
   })
 
-  it('盈利标题含混合与季度，状态只标同比方向，不冒充已实现', () => {
+  it('盈利标题含混合或预估与季度，状态只标同比方向，不冒充已实现', () => {
     const r = byId(usReadings(realData()), 'earnings')
-    expect(r.metrics[0]!.label).toMatch(/混合/)
+    expect(r.metrics[0]!.label).toMatch(/（混合）|（预估）/)
     expect(r.metrics[0]!.label).toMatch(/[一二三四]季度|当季/)
     expect(r.metrics[0]!.note).toMatch(/不是已实现盈利/)
     expect(['同比为正', '同比为负', '同比持平']).toContain(r.state)
-    expect(r.observation).toMatch(/混合/)
+    expect(r.observation).toMatch(r.metrics[0]!.label.includes('预估') ? /财报季前全部为分析师预估/ : /已报与未报预测混合/)
     expect(r.observation).toMatch(/非已实现盈利/)
     expect(r.observation + r.counter).not.toMatch(/过去\s*12\s*月|雷达|高增|扩张/)
     const fwd = r.metrics.find(m => /预期EPS|季末/.test(m.label))
     expect(fwd?.note).toMatch(/不等于上修家数/)
     expect(r.to).toBe('/invest/market-radar')
+  })
+
+  it('盈利景气补上雷达摘要里的长序列：已实现EPS同比、前瞻修正、企业利润占GDP', () => {
+    const r = byId(usReadings(realData()), 'earnings')
+    const labels = r.metrics.map(m => m.label)
+    expect(labels.slice(-3)).toEqual(['标普过去12个月EPS同比 · 近50年', '前瞻EPS三个月修正', '企业利润占GDP · 近50年'])
+    const eps = r.metrics.find(m => /EPS同比/.test(m.label))!
+    expect(eps.frequency).toBe('季')
+    expect(eps.points.length).toBeGreaterThanOrEqual(190)
+    expect(Number(eps.points[0]![0].slice(0, 4))).toBeGreaterThanOrEqual(1975)
+    expect(r.observation).toMatch(/已实现口径的过去12个月EPS同比 [+-]?\d+\.\d%（\d{4}-\d{2}季末），在近50年\d+个季度中分位约\d+%/)
+    const without = byId(usReadings({ ...realData(), 'market-radar-summary': null }), 'earnings')
+    expect(without.state).toBe(r.state)
+    expect(without.metrics.length).toBe(r.metrics.length - 3)
   })
 
   it('不读雷达分数，雷达坏掉也不改结论', () => {

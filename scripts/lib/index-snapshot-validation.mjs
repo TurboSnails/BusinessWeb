@@ -45,20 +45,24 @@ export function keepRegressedMonthly(next, previous) {
 }
 
 /**
- * HoM 偶发修订已落盘的 forwardOwn 周度点时，不要整次 index:update 中止：
- * 只把该指数的 refOwn 退回上一版并告警（与 keepRegressedMonthly 同思路）。
+ * HoM 偶发修订已落盘的周度点（forwardOwn、纳指滚动 PE、年末远期 PE）时，不要整次 index:update 中止：
+ * 只把该指数的对应序列退回上一版并告警（与 keepRegressedMonthly 同思路）。
  */
+export const HOM_SERIES = [['refOwn', '自算Forward PE'], ['refTrailing', '滚动PE（HoM）'], ['fpeYearEnd', '年末远期PE（HoM）']]
 export function keepRewrittenRefOwn(next, previous) {
   const warnings = []
   for (const [key, ix] of Object.entries(next?.indexes ?? {})) {
-    const old = previous?.indexes?.[key]?.refOwn
-    if (!old?.points?.length || !ix.refOwn || ix.refOwn === old) continue
-    if (old.source !== ix.refOwn.source) continue
-    try {
-      assertRetained(old.points, ix.refOwn.points, `${key} 自算Forward PE`, 'last')
-    } catch (error) {
-      next.indexes[key] = { ...ix, refOwn: old }
-      warnings.push(`${ix.name ?? key}：${error.message.replace('，保留原快照', '')}，沿用旧 refOwn`)
+    for (const [field, label] of HOM_SERIES) {
+      const cur = next.indexes[key]
+      const old = previous?.indexes?.[key]?.[field]
+      if (!old?.points?.length || !cur[field] || cur[field] === old) continue
+      if (old.source !== cur[field].source) continue
+      try {
+        assertRetained(old.points, cur[field].points, `${key} ${label}`, 'last')
+      } catch (error) {
+        next.indexes[key] = { ...cur, [field]: old }
+        warnings.push(`${ix.name ?? key}：${error.message.replace('，保留原快照', '')}，沿用旧 ${field}`)
+      }
     }
   }
   return warnings
@@ -82,14 +86,14 @@ export function assertIndexSnapshot(next, previous = null, asOf = new Date().toI
   }
   for (const key of Object.keys(previous?.indexes ?? {})) if (!next.indexes[key]) throw new Error(`${key} 指数消失，保留原快照`)
   for (const [key, ix] of entries) {
-    if (!ix.latest || !Number.isFinite(ix.latest.value) || ix.latest.value <= 0 || !validDate(ix.latest.date) || !valid(ix.monthly) || !ix.monthly.length || !valid(ix.fpe) || (ix.ref && !valid(ix.ref.points)) || (ix.refOwn && !valid(ix.refOwn.points))) throw new Error(`${key} 指数数据结构或观测无效`)
+    if (!ix.latest || !Number.isFinite(ix.latest.value) || ix.latest.value <= 0 || !validDate(ix.latest.date) || !valid(ix.monthly) || !ix.monthly.length || !valid(ix.fpe) || (ix.ref && !valid(ix.ref.points)) || HOM_SERIES.some(([f]) => ix[f] && !valid(ix[f].points))) throw new Error(`${key} 指数数据结构或观测无效`)
     assertYahooMonthLabels(ix, key)
     const old = previous?.indexes?.[key]
     retain(old?.monthly, ix.monthly, `${key} 月线`, 'month')
     retain(old?.fpe, ix.fpe, `${key} 本站PE`, 'month')
     if (old?.ref && old.ref.source === ix.ref?.source) retain(old.ref.points, ix.ref?.points, `${key} 参考PE`, 'last')
     // refOwn：HoM 偶发修订由 keepRewrittenRefOwn 先退回旧序列；此处仍硬校验，避免漏网改写进盘
-    if (old?.refOwn && old.refOwn.source === ix.refOwn?.source) retain(old.refOwn.points, ix.refOwn?.points, `${key} 自算Forward PE`, 'last')
+    for (const [f, label] of HOM_SERIES) if (old?.[f] && old[f].source === ix[f]?.source) retain(old[f].points, ix[f]?.points, `${key} ${label}`, 'last')
     if (old?.latest?.date > ix.latest.date) throw new Error(`${key} 最新观测回退，保留原快照`)
   }
 }

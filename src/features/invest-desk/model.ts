@@ -19,7 +19,7 @@ export const headings: Record<Dimension, string> = {
 export const order = Object.keys(headings) as Dimension[]
 export const regions: Market[] = ['us', 'qqq', 'cn', 'hk']
 export const inputs: Record<Market, string[]> = {
-  us: ['us-market-data', 'macro-us', 'us-market-breadth', 'portfolio-prices/SPY'],
+  us: ['us-market-data', 'macro-us', 'us-market-breadth', 'portfolio-prices/SPY', 'market-radar-summary'],
   qqq: ['us-market-data', 'macro-us', 'us-market-breadth', 'portfolio-prices/QQQ', 'index-history', 'tech-etf-compare', 'earnings-track'],
   cn: ['cn-market-data', 'macro-cn', 'index-history', 'market-cycle-breadth-history', 'return-benchmark-csi300'],
   hk: ['macro-hk', 'index-history', 'market-cycle-breadth-history', 'market-cycle-hk-pe-history', 'cycle-hk-south', 'market-cycle'],
@@ -38,7 +38,7 @@ export type Board = {
 }
 const dayMs = 86400000
 export const age = (day: string, when: string) => Math.round((Date.parse(day) - Date.parse(when)) / dayMs)
-export const staleAfter = { 日: 5, 周: 12, 月: 62, 季: 145 }
+export const staleAfter = { 日: 5, 周: 12, 月: 62, 季: 145, 年: 400 }
 export function stale(metric: Metric, day: string) {
   const last = metric.points.at(-1)
   return !last || age(day, last[0]) > staleAfter[metric.frequency]

@@ -19,6 +19,8 @@ export type PolyMarket = {
   volume24hr: number
   liquidity: number
   endDate: string | null
+  /** 周度隐含概率历史 [YYYY-MM-DD, 0–1]，旧数据没有 */
+  history?: [string, number][]
 }
 
 export type PolyEvent = {
@@ -115,6 +117,9 @@ function asMarket(raw: unknown): PolyMarket | null {
     volume24hr: num(raw.volume24hr) ?? 0,
     liquidity: num(raw.liquidity) ?? 0,
     endDate: str(raw.endDate),
+    history: Array.isArray(raw.history)
+      ? raw.history.flatMap(p => Array.isArray(p) && typeof p[0] === 'string' && num(p[1]) != null ? [[p[0], num(p[1])!] as [string, number]] : [])
+      : [],
   }
 }
 

@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 import {
-  buildPayload, inferShape, isNearResolved, normalizeEvent, normalizeMarket,
-  pickMovers, primaryPrice, sortKey, sumYes,
+  attachHistory, buildPayload, inferShape, isNearResolved, normalizeEvent, normalizeMarket,
+  pickMovers, primaryPrice, sortKey, sumYes, weeklyHistory,
 } from './polymarket.mjs'
 
 const binaryMarket = {
@@ -133,5 +133,41 @@ describe('polymarket normalize', () => {
       slug: 'x', title: 'X', markets: [{ ...binaryMarket, closed: true }],
     })
     assert.equal(ev, null)
+  })
+})
+
+describe('polymarket 价格历史', () => {
+  it('weeklyHistory：每周留最后一个观测，丢掉越界值，四位小数', () => {
+    const ts = d => Date.parse(d + 'T00:00:00Z') / 1000
+    const rows = [
+      { timestamp: ts('2026-12-01'), price: 0.5 }, { timestamp: ts('2026-12-03'), price: 0.41234 },
+      { timestamp: ts('2026-12-08'), price: 1.2 }, { timestamp: ts('2026-12-09'), price: 0.3 },
+      { timestamp: ts('2026-12-18') + 3600, price: 0.25 },
+    ]
+    assert.deepEqual(weeklyHistory(rows), [['2026-12-03', 0.4123], ['2026-12-09', 0.3], ['2026-12-18', 0.25]])
+    assert.deepEqual(weeklyHistory(null), [])
+  })
+
+  it('attachHistory：用 Yes 一侧的 token 取历史，失败留空，写盘前去掉 tokenId', async () => {
+    const market = normalizeMarket(mk({ clobTokenIds: '["yes-token","no-token"]' }))
+    assert.equal(market.tokenId, 'yes-token')
+    const seen = []
+    const out = await attachHistory({ slug: 'e', markets: [market, { ...market, id: '2', tokenId: 'bad' }] }, async token => {
+      seen.push(token)
+      if (token === 'bad') throw new Error('boom')
+      return [{ timestamp: Date.parse('2026-12-01T00:00:00Z') / 1000, price: 0.2 }]
+    })
+    assert.deepEqual(seen, ['yes-token', 'bad'])
+    assert.deepEqual(out.markets[0].history, [['2026-12-01', 0.2]])
+    assert.deepEqual(out.markets[1].history, [])
+    assert.ok(out.markets.every(m => !('tokenId' in m)))
+  })
+
+  it('期限档按合约截止日排序，标签不带年份也不乱', () => {
+    const dl = (id, label, endDate) => mk({ id, slug: id, question: id, groupItemTitle: label, endDate, outcomePrices: '["0.3","0.7"]' })
+    const ev = normalizeEvent({ slug: 'bear', title: 'S&P 500 bear market by...?', markets: [
+      dl('a', 'June 30', '2027-06-30T00:00:00Z'), dl('b', 'December 31', '2026-12-31T00:00:00Z'), dl('c', 'March 31', '2027-03-31T00:00:00Z'),
+    ] }, { shape: 'deadline' })
+    assert.deepEqual(ev.markets.map(m => m.label), ['December 31', 'March 31', 'June 30'])
   })
 })

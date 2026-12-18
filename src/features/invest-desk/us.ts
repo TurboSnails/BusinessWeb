@@ -1,4 +1,4 @@
-import { valuationWindow } from './valuationWindow'
+import { lastMonths, valuationWindow } from './valuationWindow'
 import type { Datasets, Metric, Point, Reading } from './types'
 
 const MAX_POINTS = 120
@@ -216,6 +216,18 @@ export function quarterFromName(name: unknown): string {
   return `${m[1]}季度`
 }
 
+const LONG_YEARS = 50
+
+/** 同一序列的近 50 年月度版本：只作长期对照，维度判断仍按近十年。 */
+function longMetric(series: Record<string, unknown> | null, short: Metric | null, label: string, note: string): Metric | null {
+  if (!series || !short) return null
+  const points = lastMonths(parsePoints(series.history, Infinity), LONG_YEARS * 12)
+  if (points.length <= short.points.length) return null
+  return { ...short, label, points, frequency: '月', note: note +
+    '近 ' + LONG_YEARS + ' 年每月只取最后一条有效观测，共 ' + points.length + ' 个月（' + points[0]![0].slice(0, 7) + ' 至 ' + points.at(-1)![0].slice(0, 7) + '），最新月可能未结束。' +
+    '长样本包含高通胀和高利率年代，分位基准与近十年不同，维度判断仍按近十年。' }
+}
+
 function valuationReading(us: Record<string, unknown> | null): Reading {
   const to = '/invest/index-valuation'
   const peSeries = seriesOf(us, 'spxPe')
@@ -241,6 +253,13 @@ function valuationReading(us: Record<string, unknown> | null): Reading {
     unitFallback: '倍',
     freqFallback: '月',
   })
+  const peLong = longMetric(peSeries, pe, '标普500实际PE · 近50年', '价格除以过去 12 个月 GAAP 每股盈利。盈利骤降的月份 PE 会暴涨（如 2009 年盈利塌陷时超过 100 倍），会压扁整条曲线，长期位置可对照 CAPE。')
+  const capeLong = longMetric(seriesOf(us, 'shillerCape'), cape, '标普500 CAPE · 近50年', '价格除以过去 10 年经通胀调整的平均盈利。')
+  const metrics = [pe, peLong, fpe, cape, capeLong].filter((m): m is Metric => !!m)
+  const longPct = peLong ? samplePercentile(peLong.points) : null
+  const longPart = peLong && longPct !== null
+    ? `放到近${LONG_YEARS}年（${ym(peLong.points[0]![0])}起${peLong.points.length}个月）看分位约${Math.round(longPct * 100)}%`
+    : ''
 
   if (!pe) {
     return {
@@ -275,7 +294,7 @@ function valuationReading(us: Record<string, unknown> | null): Reading {
       ]),
       counter: '样本补到足够月数后再用近十年的月度分位复核。',
       to,
-      metrics: takeMetrics(pe, fpe, cape),
+      metrics,
     }
   }
 
@@ -292,6 +311,7 @@ function valuationReading(us: Record<string, unknown> | null): Reading {
       `标普500实际PE ${peVal.toFixed(2)}倍（${peLast[0]}）`,
       `近${n}点有效样本（${ym(from)}至${ym(toDate)}）分位约${pctPct}%`,
       `标准为分位≥${Math.round(PE_HIGH * 100)}%偏高、≤${Math.round(PE_LOW * 100)}%偏低、其余中性`,
+      longPart,
       fpePart,
     ]),
     counter: pct >= PE_HIGH
@@ -300,7 +320,7 @@ function valuationReading(us: Record<string, unknown> | null): Reading {
         ? '若近十年的月度分位升到20%以上，则偏低判断需复核。'
         : '若近十年的月度分位达到80%或降至20%及以下，则中性判断需复核。',
     to,
-    metrics: takeMetrics(pe, fpe, cape),
+    metrics,
   }
 }
 
@@ -418,31 +438,72 @@ function liquidityReading(us: Record<string, unknown> | null): Reading {
   }
 }
 
-function earningsReading(us: Record<string, unknown> | null): Reading {
+const RADAR_SOURCES: Record<string, { label: string; frequency: Metric['frequency']; source: string; url: string; note: string }> = {
+  epsYoy: {
+    label: '标普过去12个月EPS同比 · 近50年', frequency: '季', source: 'Shiller / multpl', url: 'https://shillerdata.com/',
+    note: '已实现口径：过去 12 个月每股盈利较去年同期的变化，只取季末月。Shiller 数据之后的月份用 multpl 每股盈利补算，季末后约 3 个月才能拿到。衰退期同比大幅转负（2001 年末 −50.6%，2009 年一季度 −88.6%，2020 年末 −32.5%），随后因基数极低反弹（2010 年二季度 +793%），这几段会拉高纵轴。',
+  },
+  forwardEps: {
+    label: '前瞻EPS三个月修正', frequency: '周', source: 'FactSet Earnings Insight', url: 'https://advantage.factset.com/',
+    note: '未来 12 个月预期每股盈利（标普收盘 ÷ FactSet 前瞻市盈率推算）较约 3 个月前的变化。2016 年 12 月起，早年每月取一期。前瞻市盈率只有一位小数，变化值误差约 ±0.5 个百分点。',
+  },
+  profitGdp: {
+    label: '企业利润占GDP · 近50年', frequency: '季', source: 'FRED · 美国经济分析局', url: 'https://fred.stlouisfed.org/series/CP',
+    note: '全美企业税后利润占名义 GDP 的比例，覆盖范围比标普 500 宽，用来对照盈利是否只集中在大公司。',
+  },
+}
+
+/** 市场雷达摘要里的长序列（只作对照，不改维度判断）。 */
+function radarMetrics(data: Datasets): Record<string, Metric> {
+  const file = asFile(data, 'market-radar-summary')
+  const rows = file && Array.isArray(file.histories) ? file.histories : []
+  const out: Record<string, Metric> = {}
+  for (const row of rows) {
+    if (!isRecord(row) || typeof row.id !== 'string') continue
+    const spec = RADAR_SOURCES[row.id]
+    const points = spec ? parsePoints(row.history, 600) : []
+    if (!spec || points.length < 2 || row.unit !== '%') continue
+    out[row.id] = { label: spec.label, unit: '%', points, source: spec.source, url: spec.url, frequency: spec.frequency, note: spec.note }
+  }
+  return out
+}
+
+function earningsReading(us: Record<string, unknown> | null, data: Datasets = {}): Reading {
   const to = '/invest/market-radar'
   const nowSeries = seriesOf(us, 'spxEarningsNow')
   const q = quarterFromName(nowSeries?.name)
+  const estimated = /预估/.test(str(nowSeries?.name) ?? '')
+  const kind = estimated ? '预估' : '混合'
   const now = metricFromUs(nowSeries, {
-    label: `标普${q}盈利同比（混合）`,
-    note: 'FactSet已报告与未报告预测的混合盈利同比，不是已实现盈利，也不等于上修家数',
+    label: `标普${q}盈利同比（${kind}）`,
+    note: 'FactSet 周报头条季度的盈利同比。财报季开始前全部是分析师预估，财报季中是已报告与未报告预测的混合，都不是已实现盈利。每期取周报当时的头条季度，财报季结束后切换到下一季度，切换处会跳变。',
     sourceFallback: 'FactSet',
     unitFallback: '%',
     freqFallback: '周',
   })
   const fwd = metricFromUs(seriesOf(us, 'spxForwardEpsChange'), {
     label: '预期EPS较季末变动',
-    note: '未来12个月预期EPS相对季末的变动幅度，不等于上修家数',
+    note: '未来 12 个月预期 EPS 相对上一个季末的变动幅度，不等于上修家数。每个新季度开始后换成新的季末基准，读数会从零附近重新累计。',
     sourceFallback: 'FactSet',
     unitFallback: '%',
     freqFallback: '周',
   })
   const thisYear = metricFromUs(seriesOf(us, 'spxEarningsThisYear'), {
     label: '本年盈利增长预期',
-    note: 'FactSet日历年盈利同比预测',
+    note: 'FactSet 日历年盈利同比预测。每年 1 月起切换到新的一年，切换处会跳变。',
     sourceFallback: 'FactSet',
     unitFallback: '%',
     freqFallback: '周',
   })
+
+  const radar = radarMetrics(data)
+  const extra = [radar.epsYoy, radar.forwardEps, radar.profitGdp].filter((m): m is Metric => !!m)
+  const eps = radar.epsYoy
+  const epsLast = eps?.points.at(-1)
+  const epsPct = eps ? samplePercentile(eps.points) : null
+  const realized = eps && epsLast && epsPct !== null
+    ? `已实现口径的过去12个月EPS同比 ${epsLast[1] > 0 ? '+' : ''}${epsLast[1].toFixed(1)}%（${ym(epsLast[0])}季末），在近50年${eps.points.length}个季度中分位约${Math.round(epsPct * 100)}%`
+    : ''
 
   if (!now) {
     return {
@@ -464,8 +525,9 @@ function earningsReading(us: Record<string, unknown> | null): Reading {
     id: 'earnings',
     state,
     observation: joinObs([
-      `标普${q}盈利同比（混合） ${nVal.toFixed(1)}%（${nLast[0]}），已报与未报预测混合，非已实现盈利`,
+      `标普${q}盈利同比（${kind}） ${nVal.toFixed(1)}%（${nLast[0]}），${estimated ? '财报季前全部为分析师预估' : '已报与未报预测混合'}，非已实现盈利`,
       fLast ? `预期EPS较季末变动 ${fLast[1].toFixed(1)}%（${fLast[0]}），不等于上修家数` : '',
+      realized,
     ]),
     counter: nVal > 0
       ? '若混合同比转负或为零，则同比为正需复核。'
@@ -473,7 +535,7 @@ function earningsReading(us: Record<string, unknown> | null): Reading {
         ? '若混合同比转正或为零，则同比为负需复核。'
         : '若混合同比离开零，则同比持平需复核。',
     to,
-    metrics: takeMetrics(now, fwd, thisYear),
+    metrics: [...takeMetrics(now, fwd, thisYear), ...extra],
   }
 }
 
@@ -486,7 +548,7 @@ export function usReadings(data: Datasets): Reading[] {
       valuationReading(us),
       macroReading(macro),
       liquidityReading(us),
-      earningsReading(us),
+      earningsReading(us, data),
     ]
   } catch {
     return [

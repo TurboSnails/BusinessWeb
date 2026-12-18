@@ -20,7 +20,7 @@ function assertMetric(m: Metric) {
   expect(m.label.length).toBeGreaterThan(0)
   expect(m.unit.length).toBeGreaterThan(0)
   expect(m.source.length).toBeGreaterThan(0)
-  expect(['日', '周', '月', '季']).toContain(m.frequency)
+  expect(['日', '周', '月', '季', '年']).toContain(m.frequency)
   expect(m.points.length).toBeGreaterThan(0)
   expect(m.points.length).toBeLessThanOrEqual(120)
   for (let i = 1; i < m.points.length; i++) {
@@ -34,7 +34,7 @@ function assertReading(r: Reading) {
   expect(r.observation.length).toBeGreaterThan(0)
   expect(r.counter.length).toBeGreaterThan(0)
   expect(r.to.startsWith('/')).toBe(true)
-  expect(r.observation + r.counter).not.toMatch(/；|标普500|spxEarnings|spxPe/)
+  expect(r.observation + r.counter).not.toMatch(/；|spxEarnings|spxPe/)
   for (const m of r.metrics) assertMetric(m)
 }
 
@@ -45,24 +45,42 @@ describe('qqqReadings · 真实夹具', () => {
     for (const r of rows) assertReading(r)
   })
 
-  it('估值用 ndx.agg 滚动与远期，独立时标覆盖率方法，不用标普分位', () => {
-    const v = byId(qqqReadings(realData()), 'valuation')
+  it('估值用 HoM 纳指序列：滚动、远期、年末远期与相对标普，分位只用纳指自身年末样本', () => {
+    const data = realData()
+    const v = byId(qqqReadings(data), 'valuation')
+    expect(v.metrics.map(m => m.label)).toEqual(['纳指100滚动PE', '纳指100远期PE', '纳指100年末远期PE', '纳指相对标普远期PE'])
+    const ndx = (data['index-history'] as { indexes: { ndx: { refTrailing: { points: [string, number][] }; refOwn: { points: [string, number][] }; fpeYearEnd: { points: [string, number][] } } } }).indexes.ndx
+    expect(v.metrics[0]!.points).toEqual(ndx.refTrailing.points.slice(-120))
+    expect(v.metrics[1]!.points).toEqual(ndx.refOwn.points.slice(-120))
+    expect(v.metrics[2]!.frequency).toBe('年')
+    expect(v.metrics[2]!.points.length).toBeGreaterThanOrEqual(15)
+    expect(v.metrics[0]!.points.length).toBeGreaterThan(20)
+    expect(['估值偏高', '估值中性', '估值偏低', '接近分界']).toContain(v.state)
+    expect(v.observation).toMatch(/年末读数/)
+    expect(v.observation).toMatch(/本站按成分股另算/)
+    expect(v.to).toBe('/invest/index-valuation')
+  })
+
+  it('年末样本分位：中间值记中性，口径误差跨分界时不定档', () => {
+    const years = Array.from({ length: 20 }, (_, i): [string, number] => [`${2000 + i}-12-31`, 10 + i])
+    const fixture = (fwd: number) => qqqReadings({ 'index-history': { indexes: { ndx: {
+      refTrailing: { points: [['2026-12-11', 25], ['2026-12-18', 26]] },
+      refOwn: { points: [['2026-12-11', fwd], ['2026-12-18', fwd]] },
+      fpeYearEnd: { points: years },
+    } } } })
+    expect(byId(fixture(19.5), 'valuation').state).toBe('估值中性')
+    expect(byId(fixture(40), 'valuation').state).toBe('估值偏高')
+    expect(byId(fixture(25.5), 'valuation').state).toBe('接近分界')
+  })
+
+  it('没有 HoM 序列时退回本站成分汇总，不下分位结论', () => {
+    const v = byId(qqqReadings({ 'index-history': { indexes: { ndx: {
+      fpe: [['2026-12-01', 17]],
+      agg: { date: '2026-12-17', fwd: 17.8, fwdCovered: 1, fwdCount: 100, ttm: 25.8, ttmCovered: 0.98, medianFwd: 20.2, total: 100, got: 100 },
+    } } } }), 'valuation')
     expect(v.state).toBe('仅报读数')
     expect(v.metrics[0]!.label).toMatch(/滚动PE/)
-    expect(v.metrics[1]!.label).toMatch(/远期PE/)
-    const rollDate = v.metrics[0]!.points.at(-1)![0]
-    const fwdDate = v.metrics[1]!.points.at(-1)![0]
-    expect(rollDate).toMatch(/^\d{4}-\d{2}-\d{2}$/)
-    expect(fwdDate).toMatch(/^\d{4}-\d{2}-\d{2}$/)
-    // 远期序列应有独立历史点（fpe）或至少有汇总日
-    expect(v.metrics[1]!.points.length).toBeGreaterThanOrEqual(1)
-    expect(v.observation).toMatch(/覆盖/)
-    expect(v.observation).toMatch(/市值加权调和平均|成分股/)
-    expect(v.observation + v.counter + v.state).not.toMatch(/标普|分位约|≥80%/)
-    const {agg} = (realData()['index-history'] as { indexes: { ndx: { agg: {ttm: number; fwd: number} } } }).indexes.ndx
-    expect(v.metrics[0]!.points.at(-1)![1]).toBeCloseTo(agg.ttm, 1)
-    expect(v.metrics[1]!.points.at(-1)![1]).toBeCloseTo(agg.fwd, 1)
-    expect(v.to).toBe('/invest/index-valuation')
+    expect(v.metrics[0]!.points.at(-1)![1]).toBe(25.8)
   })
 
   it('宏观复用 usReadings 宏观维', () => {

@@ -1,0 +1,1612 @@
+[
+ {
+  "date": "2025-01-03",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_010325.pdf",
+  "quarter": "Q4 2024",
+  "kind": "estimated",
+  "growth": 11.9,
+  "nextQuarter": "Q1 2025",
+  "nextGrowth": 11.9,
+  "fpe": 21.4,
+  "epsChange": {
+   "quarter": "third",
+   "since": "September 30",
+   "value": 2.5
+  },
+  "cy": {
+   "2025": 14.8,
+   "2024": 9.5
+  }
+ },
+ {
+  "date": "2025-01-10",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_011025.pdf",
+  "quarter": "Q4 2024",
+  "kind": "estimated",
+  "growth": 11.7,
+  "nextQuarter": "Q1 2025",
+  "nextGrowth": 11.8,
+  "fpe": 21.5,
+  "epsChange": {
+   "quarter": "third",
+   "since": "September 30",
+   "value": 2.7
+  },
+  "cy": {
+   "2025": 14.8,
+   "2024": 9.4,
+   "2026": 13.6
+  }
+ },
+ {
+  "date": "2025-01-17",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_011725.pdf",
+  "quarter": "Q4 2024",
+  "kind": "blended",
+  "growth": 12.5,
+  "nextQuarter": "Q1 2025",
+  "nextGrowth": 11.6,
+  "fpe": 21.6,
+  "epsChange": {
+   "quarter": "fourth",
+   "since": "December 31",
+   "value": 0.5
+  },
+  "cy": {
+   "2025": 14.8,
+   "2026": 13.6
+  }
+ },
+ {
+  "date": "2025-01-24",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_012425.pdf",
+  "quarter": "Q4 2024",
+  "kind": "blended",
+  "growth": 12.7,
+  "nextQuarter": "Q1 2025",
+  "nextGrowth": 11.3,
+  "fpe": 22.2,
+  "epsChange": {
+   "quarter": "fourth",
+   "since": "December 31",
+   "value": 0.3
+  },
+  "cy": {
+   "2025": 14.8,
+   "2026": 13.6
+  }
+ },
+ {
+  "date": "2025-01-31",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_013125.pdf",
+  "quarter": "Q4 2024",
+  "kind": "blended",
+  "growth": 13.2,
+  "nextQuarter": "Q1 2025",
+  "nextGrowth": 10.1,
+  "fpe": 22.0,
+  "epsChange": {
+   "quarter": "fourth",
+   "since": "December 31",
+   "value": 0.9
+  },
+  "cy": {
+   "2025": 14.3,
+   "2026": 13.7
+  }
+ },
+ {
+  "date": "2025-02-07",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_020725.pdf",
+  "quarter": "Q4 2024",
+  "kind": "blended",
+  "growth": 16.4,
+  "nextQuarter": "Q1 2025",
+  "nextGrowth": 8.7,
+  "fpe": 22.1,
+  "epsChange": {
+   "quarter": "fourth",
+   "since": "December 31",
+   "value": 0.6
+  },
+  "cy": {
+   "2025": 13.0,
+   "2026": 13.8
+  }
+ },
+ {
+  "date": "2025-02-14",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_021425.pdf",
+  "quarter": "Q4 2024",
+  "kind": "blended",
+  "growth": 16.9,
+  "nextQuarter": "Q1 2025",
+  "nextGrowth": 8.1,
+  "fpe": 22.2,
+  "epsChange": {
+   "quarter": "fourth",
+   "since": "December 31",
+   "value": 0.7
+  },
+  "cy": {
+   "2025": 12.7,
+   "2026": 13.9
+  }
+ },
+ {
+  "date": "2025-02-28",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_022825.pdf",
+  "quarter": "Q4 2024",
+  "kind": "blended",
+  "growth": 18.2,
+  "nextQuarter": "Q1 2025",
+  "nextGrowth": 7.6,
+  "fpe": 21.2,
+  "epsChange": {
+   "quarter": "fourth",
+   "since": "December 31",
+   "value": 1.1
+  },
+  "cy": {
+   "2025": 12.1,
+   "2026": 14.0
+  }
+ },
+ {
+  "date": "2025-03-07",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_030725.pdf",
+  "quarter": "Q1 2025",
+  "kind": "estimated",
+  "growth": 7.3,
+  "nextQuarter": "Q2 2025",
+  "nextGrowth": 9.7,
+  "fpe": 20.7,
+  "epsChange": {
+   "quarter": "fourth",
+   "since": "December 31",
+   "value": 1.4
+  },
+  "cy": {
+   "2025": 11.6,
+   "2026": 14.1
+  }
+ },
+ {
+  "date": "2025-03-14",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_031425.pdf",
+  "quarter": "Q1 2025",
+  "kind": "estimated",
+  "growth": 7.1,
+  "nextQuarter": "Q2 2025",
+  "nextGrowth": 9.5,
+  "fpe": 19.9,
+  "epsChange": {
+   "quarter": "fourth",
+   "since": "December 31",
+   "value": 1.6
+  },
+  "cy": {
+   "2025": 11.5,
+   "2026": 14.2
+  }
+ },
+ {
+  "date": "2025-03-20",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_032025.pdf",
+  "quarter": "Q1 2025",
+  "kind": "estimated",
+  "growth": 7.1,
+  "nextQuarter": "Q2 2025",
+  "nextGrowth": 9.4,
+  "fpe": 20.4,
+  "epsChange": {
+   "quarter": "fourth",
+   "since": "December 31",
+   "value": 1.8
+  },
+  "cy": {
+   "2025": 11.4,
+   "2026": 14.2
+  }
+ },
+ {
+  "date": "2025-03-28",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_032825.pdf",
+  "quarter": "Q1 2025",
+  "kind": "estimated",
+  "growth": 7.3,
+  "nextQuarter": "Q2 2025",
+  "nextGrowth": 9.3,
+  "fpe": 20.5,
+  "epsChange": {
+   "quarter": "fourth",
+   "since": "December 31",
+   "value": 1.7
+  },
+  "cy": {
+   "2025": 11.5,
+   "2026": 14.3
+  }
+ },
+ {
+  "date": "2025-04-11",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_041125.pdf",
+  "quarter": "Q1 2025",
+  "kind": "blended",
+  "growth": 7.3,
+  "nextQuarter": "Q2 2025",
+  "nextGrowth": 8.2,
+  "fpe": 19.0,
+  "epsChange": {
+   "quarter": "first",
+   "since": "March 31",
+   "value": -0.1
+  },
+  "cy": {
+   "2025": 10.6,
+   "2026": 14.2
+  }
+ },
+ {
+  "date": "2025-04-17",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_041725.pdf",
+  "quarter": "Q1 2025",
+  "kind": "blended",
+  "growth": 7.2,
+  "nextQuarter": "Q2 2025",
+  "nextGrowth": 7.2,
+  "fpe": 19.0,
+  "epsChange": {
+   "quarter": "first",
+   "since": "March 31",
+   "value": -0.3
+  },
+  "cy": {
+   "2025": 10.0,
+   "2026": 14.1
+  }
+ },
+ {
+  "date": "2025-04-25",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_042525.pdf",
+  "quarter": "Q1 2025",
+  "kind": "blended",
+  "growth": 10.1,
+  "nextQuarter": "Q2 2025",
+  "nextGrowth": 6.4,
+  "fpe": 19.8,
+  "epsChange": {
+   "quarter": "first",
+   "since": "March 31",
+   "value": -0.6
+  },
+  "cy": {
+   "2025": 9.7,
+   "2026": 13.8
+  }
+ },
+ {
+  "date": "2025-05-02",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_050225.pdf",
+  "quarter": "Q1 2025",
+  "kind": "blended",
+  "growth": 12.8,
+  "nextQuarter": "Q2 2025",
+  "nextGrowth": 5.7,
+  "fpe": 20.2,
+  "epsChange": {
+   "quarter": "first",
+   "since": "March 31",
+   "value": -0.4
+  },
+  "cy": {
+   "2025": 9.5,
+   "2026": 11.1
+  }
+ },
+ {
+  "date": "2025-05-09",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_050925.pdf",
+  "quarter": "Q1 2025",
+  "kind": "blended",
+  "growth": 13.4,
+  "nextQuarter": "Q2 2025",
+  "nextGrowth": 5.2,
+  "fpe": 20.5,
+  "epsChange": {
+   "quarter": "first",
+   "since": "March 31",
+   "value": -0.4
+  },
+  "cy": {
+   "2025": 9.3,
+   "2026": 13.5
+  }
+ },
+ {
+  "date": "2025-05-16",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_051625.pdf",
+  "quarter": "Q1 2025",
+  "kind": "blended",
+  "growth": 13.6,
+  "nextQuarter": "Q2 2025",
+  "nextGrowth": 4.8,
+  "fpe": 21.4,
+  "epsChange": {
+   "quarter": "first",
+   "since": "March 31",
+   "value": -0.4
+  },
+  "cy": {
+   "2025": 9.0,
+   "2026": 13.4
+  }
+ },
+ {
+  "date": "2025-05-23",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_052325.pdf",
+  "quarter": "Q1 2025",
+  "kind": "blended",
+  "growth": 12.9,
+  "nextQuarter": "Q2 2025",
+  "nextGrowth": 5.1,
+  "fpe": 21.1,
+  "epsChange": {
+   "quarter": "first",
+   "since": "March 31",
+   "value": -0.2
+  },
+  "cy": {
+   "2025": 9.1,
+   "2026": 13.4
+  }
+ },
+ {
+  "date": "2025-05-30",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_053025.pdf",
+  "quarter": "Q1 2025",
+  "kind": "blended",
+  "growth": 13.3,
+  "nextQuarter": "Q2 2025",
+  "nextGrowth": 5.0,
+  "fpe": 21.3,
+  "cy": {
+   "2025": 9.1,
+   "2026": 13.5
+  }
+ },
+ {
+  "date": "2025-06-06",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_060625.pdf",
+  "quarter": "Q2 2025",
+  "kind": "estimated",
+  "growth": 4.9,
+  "nextQuarter": "Q3 2025",
+  "nextGrowth": 7.2,
+  "cy": {
+   "2025": 9.1
+  }
+ },
+ {
+  "date": "2025-06-13",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_061325.pdf",
+  "quarter": "Q2 2025",
+  "kind": "estimated",
+  "growth": 4.9,
+  "nextQuarter": "Q3 2025",
+  "nextGrowth": 7.2,
+  "fpe": 21.6,
+  "epsChange": {
+   "quarter": "first",
+   "since": "March 31",
+   "value": 0.6
+  },
+  "cy": {
+   "2025": 9.0,
+   "2026": 13.7
+  }
+ },
+ {
+  "date": "2025-06-27",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_062725.pdf",
+  "quarter": "Q2 2025",
+  "kind": "estimated",
+  "growth": 5.0,
+  "nextQuarter": "Q3 2025",
+  "nextGrowth": 7.3,
+  "fpe": 21.9,
+  "epsChange": {
+   "quarter": "first",
+   "since": "March 31",
+   "value": 0.9
+  },
+  "cy": {
+   "2025": 9.1,
+   "2026": 13.8
+  }
+ },
+ {
+  "date": "2025-07-03",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_070325.pdf",
+  "quarter": "Q2 2025",
+  "kind": "estimated",
+  "growth": 5.0,
+  "nextQuarter": "Q3 2025",
+  "nextGrowth": 7.3,
+  "fpe": 22.2,
+  "epsChange": {
+   "quarter": "first",
+   "since": "March 31",
+   "value": 1.2
+  },
+  "cy": {
+   "2025": 9.1
+  }
+ },
+ {
+  "date": "2025-07-11",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_071125.pdf",
+  "quarter": "Q2 2025",
+  "kind": "blended",
+  "growth": 4.8,
+  "nextQuarter": "Q3 2025",
+  "nextGrowth": 7.3,
+  "fpe": 22.3,
+  "epsChange": {
+   "quarter": "second",
+   "since": "June 30",
+   "value": 0.3
+  },
+  "cy": {
+   "2025": 9.0,
+   "2026": 13.9
+  }
+ },
+ {
+  "date": "2025-07-18",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_071825.pdf",
+  "quarter": "Q2 2025",
+  "kind": "blended",
+  "growth": 5.6,
+  "nextQuarter": "Q3 2025",
+  "nextGrowth": 7.4,
+  "fpe": 22.2,
+  "epsChange": {
+   "quarter": "second",
+   "since": "June 30",
+   "value": 0.8
+  },
+  "cy": {
+   "2025": 9.3,
+   "2026": 14.0
+  }
+ },
+ {
+  "date": "2025-07-25",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_072525.pdf",
+  "quarter": "Q2 2025",
+  "kind": "blended",
+  "growth": 6.4,
+  "nextQuarter": "Q3 2025",
+  "nextGrowth": 7.6,
+  "fpe": 22.4,
+  "epsChange": {
+   "quarter": "second",
+   "since": "June 30",
+   "value": 1.3
+  },
+  "cy": {
+   "2025": 9.6,
+   "2026": 13.9
+  }
+ },
+ {
+  "date": "2025-08-01",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_080125.pdf",
+  "quarter": "Q2 2025",
+  "kind": "blended",
+  "growth": 10.3,
+  "nextQuarter": "Q3 2025",
+  "nextGrowth": 7.6,
+  "fpe": 22.2,
+  "epsChange": {
+   "quarter": "second",
+   "since": "June 30",
+   "value": 1.6
+  },
+  "cy": {
+   "2025": 9.9,
+   "2026": 13.6
+  }
+ },
+ {
+  "date": "2025-08-08",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_080825.pdf",
+  "quarter": "Q2 2025",
+  "kind": "blended",
+  "growth": 11.8,
+  "nextQuarter": "Q3 2025",
+  "nextGrowth": 7.2,
+  "fpe": 22.1,
+  "epsChange": {
+   "quarter": "second",
+   "since": "June 30",
+   "value": 2.3
+  },
+  "cy": {
+   "2025": 10.3,
+   "2026": 13.3
+  }
+ },
+ {
+  "date": "2025-08-29",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_082925.pdf",
+  "quarter": "Q2 2025",
+  "kind": "blended",
+  "growth": 11.9,
+  "nextQuarter": "Q3 2025",
+  "nextGrowth": 7.5,
+  "fpe": 22.4,
+  "epsChange": {
+   "quarter": "second",
+   "since": "June 30",
+   "value": 3.5
+  },
+  "cy": {
+   "2025": 10.6,
+   "2026": 13.4
+  }
+ },
+ {
+  "date": "2025-09-05",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_090525.pdf",
+  "quarter": "Q3 2025",
+  "kind": "estimated",
+  "growth": 7.5,
+  "nextQuarter": "Q4 2025",
+  "nextGrowth": 7.2,
+  "fpe": 22.1,
+  "epsChange": {
+   "quarter": "second",
+   "since": "June 30",
+   "value": 3.7
+  },
+  "cy": {
+   "2025": 10.6,
+   "2026": 13.6
+  }
+ },
+ {
+  "date": "2025-09-12",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_091225.pdf",
+  "quarter": "Q3 2025",
+  "kind": "estimated",
+  "growth": 7.6,
+  "nextQuarter": "Q4 2025",
+  "nextGrowth": 7.3,
+  "fpe": 22.5,
+  "epsChange": {
+   "quarter": "second",
+   "since": "June 30",
+   "value": 4.1
+  },
+  "cy": {
+   "2025": 10.7,
+   "2026": 13.7
+  }
+ },
+ {
+  "date": "2025-09-19",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_091925.pdf",
+  "quarter": "Q3 2025",
+  "kind": "estimated",
+  "growth": 7.7,
+  "nextQuarter": "Q4 2025",
+  "nextGrowth": 7.4,
+  "fpe": 22.6,
+  "epsChange": {
+   "quarter": "second",
+   "since": "June 30",
+   "value": 4.4
+  },
+  "cy": {
+   "2025": 10.7,
+   "2026": 13.7
+  }
+ },
+ {
+  "date": "2025-09-26",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_092625.pdf",
+  "quarter": "Q3 2025",
+  "kind": "estimated",
+  "growth": 7.9,
+  "nextQuarter": "Q4 2025",
+  "nextGrowth": 7.3,
+  "fpe": 22.5,
+  "epsChange": {
+   "quarter": "second",
+   "since": "June 30",
+   "value": 4.3
+  },
+  "cy": {
+   "2025": 10.8,
+   "2026": 13.8
+  }
+ },
+ {
+  "date": "2025-10-03",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_100325.pdf",
+  "quarter": "Q3 2025",
+  "kind": "estimated",
+  "growth": 8.0,
+  "nextQuarter": "Q4 2025",
+  "nextGrowth": 7.3,
+  "fpe": 22.8,
+  "epsChange": {
+   "quarter": "second",
+   "since": "June 30",
+   "value": 4.6
+  },
+  "cy": {
+   "2025": 10.9,
+   "2026": 13.8
+  }
+ },
+ {
+  "date": "2025-10-10",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_101025.pdf",
+  "quarter": "Q3 2025",
+  "kind": "estimated",
+  "growth": 8.0,
+  "nextQuarter": "Q4 2025",
+  "nextGrowth": 7.4,
+  "fpe": 22.8,
+  "epsChange": {
+   "quarter": "second",
+   "since": "June 30",
+   "value": 4.9
+  },
+  "cy": {
+   "2025": 10.9,
+   "2026": 13.8
+  }
+ },
+ {
+  "date": "2025-10-17",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_101725.pdf",
+  "quarter": "Q3 2025",
+  "kind": "blended",
+  "growth": 8.5,
+  "nextQuarter": "Q4 2025",
+  "nextGrowth": 7.5,
+  "fpe": 22.4,
+  "cy": {
+   "2025": 11.0,
+   "2026": 13.9
+  }
+ },
+ {
+  "date": "2025-10-24",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_102425.pdf",
+  "quarter": "Q3 2025",
+  "kind": "blended",
+  "growth": 9.2,
+  "nextQuarter": "Q4 2025",
+  "nextGrowth": 7.4,
+  "fpe": 22.7,
+  "epsChange": {
+   "quarter": "third",
+   "since": "September 30",
+   "value": 1.1
+  },
+  "cy": {
+   "2025": 11.0,
+   "2026": 13.9
+  }
+ },
+ {
+  "date": "2025-10-31",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_103125.pdf",
+  "quarter": "Q3 2025",
+  "kind": "blended",
+  "growth": 10.7,
+  "nextQuarter": "Q4 2025",
+  "nextGrowth": 7.6,
+  "fpe": 22.9,
+  "epsChange": {
+   "quarter": "third",
+   "since": "September 30",
+   "value": 1.5
+  },
+  "cy": {
+   "2025": 11.2,
+   "2026": 14.0
+  }
+ },
+ {
+  "date": "2025-11-07",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_110725.pdf",
+  "quarter": "Q3 2025",
+  "kind": "blended",
+  "growth": 13.1,
+  "nextQuarter": "Q4 2025",
+  "nextGrowth": 7.5,
+  "fpe": 22.7,
+  "epsChange": {
+   "quarter": "third",
+   "since": "September 30",
+   "value": 2.0
+  },
+  "cy": {
+   "2025": 11.6,
+   "2026": 13.7
+  }
+ },
+ {
+  "date": "2025-11-14",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_111425.pdf",
+  "quarter": "Q3 2025",
+  "kind": "blended",
+  "growth": 13.1,
+  "nextQuarter": "Q4 2025",
+  "nextGrowth": 7.4,
+  "fpe": 22.4,
+  "epsChange": {
+   "quarter": "third",
+   "since": "September 30",
+   "value": 2.4
+  },
+  "cy": {
+   "2025": 11.7,
+   "2026": 13.9
+  }
+ },
+ {
+  "date": "2025-11-21",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_112125.pdf",
+  "quarter": "Q3 2025",
+  "kind": "blended",
+  "growth": 13.4,
+  "nextQuarter": "Q4 2025",
+  "nextGrowth": 7.5,
+  "fpe": 21.5,
+  "epsChange": {
+   "quarter": "third",
+   "since": "September 30",
+   "value": 3.2
+  },
+  "cy": {
+   "2025": 11.8,
+   "2026": 14.2
+  }
+ },
+ {
+  "date": "2025-12-05",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_120525.pdf",
+  "quarter": "Q4 2025",
+  "kind": "estimated",
+  "growth": 7.7,
+  "nextQuarter": "Q1 2026",
+  "nextGrowth": 12.2,
+  "fpe": 22.4,
+  "epsChange": {
+   "quarter": "third",
+   "since": "September 30",
+   "value": 4.0
+  },
+  "cy": {
+   "2025": 11.9,
+   "2026": 14.5
+  }
+ },
+ {
+  "date": "2025-12-12",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_121225.pdf",
+  "quarter": "Q4 2025",
+  "kind": "estimated",
+  "growth": 8.1,
+  "nextQuarter": "Q1 2026",
+  "nextGrowth": 12.4,
+  "fpe": 22.5,
+  "epsChange": {
+   "quarter": "third",
+   "since": "September 30",
+   "value": 4.2
+  },
+  "cy": {
+   "2025": 12.1,
+   "2026": 14.5
+  }
+ },
+ {
+  "date": "2025-12-19",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_121925.pdf",
+  "quarter": "Q4 2025",
+  "kind": "estimated",
+  "growth": 8.3,
+  "nextQuarter": "Q1 2026",
+  "nextGrowth": 13.1,
+  "fpe": 21.8,
+  "cy": {
+   "2025": 12.3,
+   "2026": 15.0
+  }
+ },
+ {
+  "date": "2026-01-09",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_010926.pdf",
+  "quarter": "Q4 2025",
+  "kind": "estimated",
+  "growth": 8.3,
+  "nextQuarter": "Q1 2026",
+  "nextGrowth": 12.6,
+  "fpe": 22.2,
+  "epsChange": {
+   "quarter": "fourth",
+   "since": "December 31",
+   "value": 0.2
+  },
+  "cy": {
+   "2026": 14.9,
+   "2025": 12.4
+  }
+ },
+ {
+  "date": "2026-01-16",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_011626.pdf",
+  "quarter": "Q4 2025",
+  "kind": "blended",
+  "growth": 8.2,
+  "nextQuarter": "Q1 2026",
+  "nextGrowth": 12.2,
+  "fpe": 22.2,
+  "epsChange": {
+   "quarter": "fourth",
+   "since": "December 31",
+   "value": 0.5
+  },
+  "cy": {
+   "2026": 14.9
+  }
+ },
+ {
+  "date": "2026-01-23",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_012326.pdf",
+  "quarter": "Q4 2025",
+  "kind": "blended",
+  "growth": 8.2,
+  "nextQuarter": "Q1 2026",
+  "nextGrowth": 11.2,
+  "fpe": 22.1,
+  "epsChange": {
+   "quarter": "fourth",
+   "since": "December 31",
+   "value": 0.7
+  },
+  "cy": {
+   "2026": 14.7
+  }
+ },
+ {
+  "date": "2026-01-30",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_013026.pdf",
+  "quarter": "Q4 2025",
+  "kind": "blended",
+  "growth": 11.9,
+  "nextQuarter": "Q1 2026",
+  "nextGrowth": 11.7,
+  "fpe": 22.2,
+  "epsChange": {
+   "quarter": "fourth",
+   "since": "December 31",
+   "value": 1.2
+  },
+  "cy": {
+   "2026": 14.3
+  }
+ },
+ {
+  "date": "2026-02-06",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_020626.pdf",
+  "quarter": "Q4 2025",
+  "kind": "blended",
+  "growth": 13.0,
+  "nextQuarter": "Q1 2026",
+  "nextGrowth": 11.3,
+  "fpe": 21.5,
+  "epsChange": {
+   "quarter": "fourth",
+   "since": "December 31",
+   "value": 2.0
+  },
+  "cy": {
+   "2026": 14.1
+  }
+ },
+ {
+  "date": "2026-02-13",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_021326.pdf",
+  "quarter": "Q4 2025",
+  "kind": "blended",
+  "growth": 13.2,
+  "nextQuarter": "Q1 2026",
+  "nextGrowth": 11.1,
+  "fpe": 21.5,
+  "epsChange": {
+   "quarter": "fourth",
+   "since": "December 31",
+   "value": 2.2
+  },
+  "cy": {
+   "2026": 14.4
+  }
+ },
+ {
+  "date": "2026-02-27",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_022726.pdf",
+  "quarter": "Q4 2025",
+  "kind": "blended",
+  "growth": 14.2,
+  "nextQuarter": "Q1 2026",
+  "nextGrowth": 11.4,
+  "fpe": 21.6,
+  "epsChange": {
+   "quarter": "fourth",
+   "since": "December 31",
+   "value": 3.2
+  },
+  "cy": {
+   "2026": 14.6
+  }
+ },
+ {
+  "date": "2026-03-06",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_030626.pdf",
+  "quarter": "Q1 2026",
+  "kind": "estimated",
+  "growth": 11.5,
+  "nextQuarter": "Q2 2026",
+  "nextGrowth": 15.5,
+  "fpe": 21.2,
+  "epsChange": {
+   "quarter": "fourth",
+   "since": "December 31",
+   "value": 3.9
+  },
+  "cy": {
+   "2026": 15.0
+  }
+ },
+ {
+  "date": "2026-03-12",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_031226.pdf",
+  "quarter": "Q1 2026",
+  "kind": "estimated",
+  "growth": 11.6,
+  "nextQuarter": "Q2 2026",
+  "nextGrowth": 16.0,
+  "fpe": 20.9,
+  "epsChange": {
+   "quarter": "fourth",
+   "since": "December 31",
+   "value": 4.3
+  },
+  "cy": {
+   "2026": 15.3
+  }
+ },
+ {
+  "date": "2026-03-19",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_031926.pdf",
+  "quarter": "Q1 2026",
+  "kind": "estimated",
+  "growth": 12.5,
+  "nextQuarter": "Q2 2026",
+  "nextGrowth": 17.8,
+  "fpe": 20.3,
+  "epsChange": {
+   "quarter": "fourth",
+   "since": "December 31",
+   "value": 5.1
+  },
+  "cy": {
+   "2026": 16.3
+  }
+ },
+ {
+  "date": "2026-03-27",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_032726.pdf",
+  "quarter": "Q1 2026",
+  "kind": "estimated",
+  "growth": 13.0,
+  "nextQuarter": "Q2 2026",
+  "nextGrowth": 18.7,
+  "fpe": 19.9,
+  "epsChange": {
+   "quarter": "fourth",
+   "since": "December 31",
+   "value": 6.6
+  },
+  "cy": {
+   "2026": 17.1
+  }
+ },
+ {
+  "date": "2026-04-02",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_040226.pdf",
+  "quarter": "Q1 2026",
+  "kind": "estimated",
+  "growth": 13.2,
+  "nextQuarter": "Q2 2026",
+  "nextGrowth": 19.1,
+  "fpe": 19.8,
+  "epsChange": {
+   "quarter": "fourth",
+   "since": "December 31",
+   "value": 7.1
+  },
+  "cy": {
+   "2026": 17.4
+  }
+ },
+ {
+  "date": "2026-04-17",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_041726.pdf",
+  "quarter": "Q1 2026",
+  "kind": "blended",
+  "growth": 13.2,
+  "nextQuarter": "Q2 2026",
+  "nextGrowth": 20.1,
+  "fpe": 20.9,
+  "epsChange": {
+   "quarter": "first",
+   "since": "March 31",
+   "value": 1.5
+  },
+  "cy": {
+   "2026": 18.0
+  }
+ },
+ {
+  "date": "2026-04-24",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_042426.pdf",
+  "quarter": "Q1 2026",
+  "kind": "blended",
+  "growth": 15.1,
+  "nextQuarter": "Q2 2026",
+  "nextGrowth": 20.6,
+  "fpe": 20.9,
+  "epsChange": {
+   "quarter": "first",
+   "since": "March 31",
+   "value": 2.3
+  },
+  "cy": {
+   "2026": 18.6
+  }
+ },
+ {
+  "date": "2026-05-01",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_050126.pdf",
+  "quarter": "Q1 2026",
+  "kind": "blended",
+  "growth": 27.1,
+  "nextQuarter": "Q2 2026",
+  "nextGrowth": 21.3,
+  "fpe": 20.9,
+  "epsChange": {
+   "quarter": "first",
+   "since": "March 31",
+   "value": 4.1
+  },
+  "cy": {
+   "2026": 21.3
+  }
+ },
+ {
+  "date": "2026-05-08",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_050826.pdf",
+  "quarter": "Q1 2026",
+  "kind": "blended",
+  "growth": 27.7,
+  "nextQuarter": "Q2 2026",
+  "nextGrowth": 19.9,
+  "fpe": 21.0,
+  "epsChange": {
+   "quarter": "first",
+   "since": "March 31",
+   "value": 5.4
+  },
+  "cy": {
+   "2026": 21.0
+  }
+ },
+ {
+  "date": "2026-05-15",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_051526.pdf",
+  "quarter": "Q1 2026",
+  "kind": "blended",
+  "growth": 27.7,
+  "nextQuarter": "Q2 2026",
+  "nextGrowth": 20.5,
+  "fpe": 21.4,
+  "epsChange": {
+   "quarter": "first",
+   "since": "March 31",
+   "value": 5.8
+  },
+  "cy": {
+   "2026": 21.5
+  }
+ },
+ {
+  "date": "2026-05-21",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_052126.pdf",
+  "quarter": "Q1 2026",
+  "kind": "blended",
+  "growth": 28.4,
+  "nextQuarter": "Q2 2026",
+  "nextGrowth": 21.0,
+  "fpe": 21.1,
+  "epsChange": {
+   "quarter": "first",
+   "since": "March 31",
+   "value": 6.2
+  },
+  "cy": {
+   "2026": 22.1
+  }
+ },
+ {
+  "date": "2026-06-05",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_060526.pdf",
+  "quarter": "Q2 2026",
+  "kind": "estimated",
+  "growth": 21.7,
+  "nextQuarter": "Q3 2026",
+  "nextGrowth": 25.1,
+  "fpe": 21.1,
+  "epsChange": {
+   "quarter": "first",
+   "since": "March 31",
+   "value": 8.2
+  },
+  "cy": {
+   "2026": 22.8
+  }
+ },
+ {
+  "date": "2026-06-12",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_061226.pdf",
+  "quarter": "Q2 2026",
+  "kind": "estimated",
+  "growth": 21.9,
+  "nextQuarter": "Q3 2026",
+  "nextGrowth": 25.3,
+  "fpe": 20.1,
+  "epsChange": {
+   "quarter": "first",
+   "since": "March 31",
+   "value": 8.8
+  },
+  "cy": {
+   "2026": 23.2,
+   "2027": 16.2
+  }
+ },
+ {
+  "date": "2026-06-18",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_061826.pdf",
+  "quarter": "Q2 2026",
+  "kind": "estimated",
+  "growth": 22.0,
+  "nextQuarter": "Q3 2026",
+  "nextGrowth": 25.6,
+  "cy": {
+   "2026": 23.3,
+   "2027": 16.3
+  }
+ },
+ {
+  "date": "2026-06-26",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_062626.pdf",
+  "quarter": "Q2 2026",
+  "kind": "estimated",
+  "growth": 23.1,
+  "nextQuarter": "Q3 2026",
+  "nextGrowth": 26.7,
+  "fpe": 20.1,
+  "epsChange": {
+   "quarter": "first",
+   "since": "March 31",
+   "value": 10.4
+  },
+  "cy": {
+   "2026": 24.0,
+   "2027": 16.8
+  }
+ },
+ {
+  "date": "2026-07-02",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_070226.pdf",
+  "quarter": "Q2 2026",
+  "kind": "estimated",
+  "growth": 23.3,
+  "nextQuarter": "Q3 2026",
+  "nextGrowth": 26.8,
+  "fpe": 20.4,
+  "epsChange": {
+   "quarter": "first",
+   "since": "March 31",
+   "value": 10.8
+  },
+  "cy": {
+   "2026": 24.1
+  }
+ },
+ {
+  "date": "2026-07-10",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_071026.pdf",
+  "quarter": "Q2 2026",
+  "kind": "estimated",
+  "growth": 23.6,
+  "nextQuarter": "Q3 2026",
+  "nextGrowth": 26.6,
+  "fpe": 20.5,
+  "epsChange": {
+   "quarter": "first",
+   "since": "March 31",
+   "value": 11.2
+  },
+  "cy": {
+   "2026": 24.2,
+   "2027": 17.4
+  }
+ },
+ {
+  "date": "2026-07-17",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_071726.pdf",
+  "quarter": "Q2 2026",
+  "kind": "blended",
+  "growth": 24.7,
+  "nextQuarter": "Q3 2026",
+  "nextGrowth": 27.0,
+  "fpe": 20.3,
+  "epsChange": {
+   "quarter": "second",
+   "since": "June 30",
+   "value": 1.1
+  },
+  "cy": {
+   "2026": 24.5,
+   "2027": 17.5
+  }
+ },
+ {
+  "date": "2026-07-24",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_072426.pdf",
+  "quarter": "Q2 2026",
+  "kind": "blended",
+  "growth": 37.9,
+  "nextQuarter": "Q3 2026",
+  "nextGrowth": 27.3,
+  "fpe": 20.1,
+  "cy": {
+   "2026": 27.3,
+   "2027": 15.3
+  }
+ },
+ {
+  "date": "2026-07-31",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_073126.pdf",
+  "quarter": "Q2 2026",
+  "kind": "blended",
+  "growth": 47.4,
+  "nextQuarter": "Q3 2026",
+  "nextGrowth": 27.4,
+  "fpe": 19.6,
+  "cy": {
+   "2026": 29.1,
+   "2027": 14.1
+  }
+ },
+ {
+  "date": "2026-08-07",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_080726.pdf",
+  "quarter": "Q2 2026",
+  "kind": "blended",
+  "growth": 50.4,
+  "nextQuarter": "Q3 2026",
+  "nextGrowth": 27.4,
+  "fpe": 20.0,
+  "epsChange": {
+   "quarter": "second",
+   "since": "June 30",
+   "value": 4.7
+  },
+  "cy": {
+   "2026": 30.0,
+   "2027": 13.6
+  }
+ },
+ {
+  "date": "2026-08-28",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_082826.pdf",
+  "quarter": "Q2 2026",
+  "kind": "blended",
+  "growth": 52.0,
+  "nextQuarter": "Q3 2026",
+  "nextGrowth": 28.2,
+  "fpe": 19.6,
+  "epsChange": {
+   "quarter": "second",
+   "since": "June 30",
+   "value": 7.4
+  },
+  "cy": {
+   "2026": 31.2,
+   "2027": 14.4
+  }
+ },
+ {
+  "date": "2026-09-04",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_090426.pdf",
+  "quarter": "Q3 2026",
+  "kind": "estimated",
+  "growth": 28.5,
+  "nextQuarter": "Q4 2026",
+  "nextGrowth": 26.1,
+  "fpe": 19.5,
+  "epsChange": {
+   "quarter": "second",
+   "since": "June 30",
+   "value": 7.9
+  },
+  "cy": {
+   "2026": 31.5,
+   "2027": 15.0
+  }
+ },
+ {
+  "date": "2026-09-11",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_091126.pdf",
+  "quarter": "Q3 2026",
+  "kind": "estimated",
+  "growth": 28.7,
+  "nextQuarter": "Q4 2026",
+  "nextGrowth": 26.3,
+  "fpe": 19.1,
+  "epsChange": {
+   "quarter": "second",
+   "since": "June 30",
+   "value": 8.3
+  },
+  "cy": {
+   "2026": 31.6,
+   "2027": 15.1
+  }
+ },
+ {
+  "date": "2026-09-18",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_091826.pdf",
+  "quarter": "Q3 2026",
+  "kind": "estimated",
+  "growth": 28.9,
+  "nextQuarter": "Q4 2026",
+  "nextGrowth": 26.5,
+  "fpe": 19.1,
+  "epsChange": {
+   "quarter": "second",
+   "since": "June 30",
+   "value": 8.8
+  },
+  "cy": {
+   "2026": 31.8,
+   "2027": 15.2
+  }
+ },
+ {
+  "date": "2026-09-25",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_092526.pdf",
+  "quarter": "Q3 2026",
+  "kind": "estimated",
+  "growth": 29.1,
+  "nextQuarter": "Q4 2026",
+  "nextGrowth": 26.8,
+  "fpe": 19.2,
+  "epsChange": {
+   "quarter": "second",
+   "since": "June 30",
+   "value": 8.9
+  },
+  "cy": {
+   "2026": 32.0,
+   "2027": 15.4
+  }
+ },
+ {
+  "date": "2026-10-02",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_100226.pdf",
+  "quarter": "Q3 2026",
+  "kind": "estimated",
+  "growth": 29.5,
+  "nextQuarter": "Q4 2026",
+  "nextGrowth": 27.6,
+  "fpe": 19.0,
+  "cy": {
+   "2026": 32.4,
+   "2027": 15.8
+  }
+ },
+ {
+  "date": "2026-10-09",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_100926.pdf",
+  "quarter": "Q3 2026",
+  "kind": "estimated",
+  "growth": 29.6,
+  "nextQuarter": "Q4 2026",
+  "nextGrowth": 28.0,
+  "fpe": 19.1,
+  "epsChange": {
+   "quarter": "second",
+   "since": "June 30",
+   "value": 10.4
+  },
+  "cy": {
+   "2026": 32.7,
+   "2027": 15.8
+  }
+ },
+ {
+  "date": "2026-10-16",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_101626.pdf",
+  "quarter": "Q3 2026",
+  "kind": "blended",
+  "growth": 29.0,
+  "nextQuarter": "Q4 2026",
+  "nextGrowth": 28.6,
+  "fpe": 19.0,
+  "epsChange": {
+   "quarter": "third",
+   "since": "September 30",
+   "value": 1.5
+  },
+  "cy": {
+   "2026": 32.8,
+   "2027": 16.0
+  }
+ },
+ {
+  "date": "2026-10-23",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_102326.pdf",
+  "quarter": "Q3 2026",
+  "kind": "blended",
+  "growth": 29.5,
+  "nextQuarter": "Q4 2026",
+  "nextGrowth": 29.2,
+  "fpe": 18.7,
+  "epsChange": {
+   "quarter": "third",
+   "since": "September 30",
+   "value": 2.0
+  },
+  "cy": {
+   "2026": 33.1,
+   "2027": 16.0
+  }
+ },
+ {
+  "date": "2026-10-30",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_103026.pdf",
+  "quarter": "Q3 2026",
+  "kind": "blended",
+  "growth": 30.2,
+  "nextQuarter": "Q4 2026",
+  "nextGrowth": 28.4,
+  "fpe": 18.7,
+  "epsChange": {
+   "quarter": "third",
+   "since": "September 30",
+   "value": 2.5
+  },
+  "cy": {
+   "2026": 32.9,
+   "2027": 16.3
+  }
+ },
+ {
+  "date": "2026-11-06",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_110626.pdf",
+  "quarter": "Q3 2026",
+  "kind": "blended",
+  "growth": 31.4,
+  "nextQuarter": "Q4 2026",
+  "nextGrowth": 28.4,
+  "fpe": 17.7,
+  "epsChange": {
+   "quarter": "third",
+   "since": "September 30",
+   "value": 3.1
+  },
+  "cy": {
+   "2026": 33.3,
+   "2027": 16.1
+  }
+ },
+ {
+  "date": "2026-11-13",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_111326.pdf",
+  "quarter": "Q3 2026",
+  "kind": "blended",
+  "growth": 31.9,
+  "nextQuarter": "Q4 2026",
+  "nextGrowth": 28.3,
+  "fpe": 18.3,
+  "epsChange": {
+   "quarter": "third",
+   "since": "September 30",
+   "value": 3.3
+  },
+  "cy": {
+   "2026": 33.3,
+   "2027": 16.2
+  }
+ },
+ {
+  "date": "2026-11-20",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_112026.pdf",
+  "quarter": "Q3 2026",
+  "kind": "blended",
+  "growth": 32.9,
+  "nextQuarter": "Q4 2026",
+  "nextGrowth": 28.9,
+  "fpe": 17.1,
+  "epsChange": {
+   "quarter": "third",
+   "since": "September 30",
+   "value": 4.4
+  },
+  "cy": {
+   "2026": 33.7,
+   "2027": 16.4
+  }
+ },
+ {
+  "date": "2026-12-04",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_120426.pdf",
+  "quarter": "Q4 2026",
+  "kind": "estimated",
+  "growth": 29.5,
+  "nextQuarter": "Q1 2027",
+  "nextGrowth": 20.8,
+  "fpe": 17.5,
+  "epsChange": {
+   "quarter": "third",
+   "since": "September 30",
+   "value": 4.8
+  },
+  "cy": {
+   "2026": 34.4,
+   "2027": 16.5
+  }
+ },
+ {
+  "date": "2026-12-11",
+  "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_121126.pdf",
+  "quarter": "Q4 2026",
+  "kind": "estimated",
+  "growth": 29.4,
+  "nextQuarter": "Q1 2027",
+  "nextGrowth": 20.5,
+  "fpe": 16.6,
+  "epsChange": {
+   "quarter": "third",
+   "since": "September 30",
+   "value": 5.1
+  },
+  "cy": {
+   "2026": 34.4,
+   "2027": 16.3
+  }
+ }
+]

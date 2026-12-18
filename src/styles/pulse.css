@@ -1,5 +1,5 @@
-/* 全球行情（热力图、复盘、板块、行情卡片）。卡片外壳与按钮用 ui.css。
-   全球行情按美股习惯绿涨红跌，颜色用中性的 system-green / system-red，不借用 A 股的 --up / --down。 */
+/* 股市热力图（热力图、复盘、板块、行情卡片）。卡片外壳与按钮用 ui.css。
+   美股热力图按美股习惯绿涨红跌，颜色用中性的 system-green / system-red，不借用 A 股的 --up / --down。 */
 
 .heatmap-section,
 .pulse-review,
@@ -13,14 +13,30 @@
   font-variant-numeric: tabular-nums;
 }
 
+.heatmap-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.heatmap-desc {
+  margin: var(--space-2) 0 var(--space-3);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
 .heatmap-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr));
   gap: var(--space-3);
+  margin-bottom: var(--space-5);
 }
 
-.heatmap-tabs {
-  margin-bottom: var(--space-3);
+.heatmap-grid.is-single {
+  grid-template-columns: 1fr;
 }
 
 .heatmap-card {
@@ -58,12 +74,19 @@
   font-size: 0.75rem;
 }
 
+/* 树图用 height:100%，父级必须有确定高度，否则会塌成一条 */
 .heatmap-card__body {
   min-height: 0;
+  height: clamp(420px, 62vh, 620px);
+}
+
+.heatmap-grid.is-single .heatmap-card__body {
+  height: clamp(460px, 70vh, 720px);
 }
 
 .heatmap-card.is-fullscreen .heatmap-card__body {
   flex: 1;
+  height: auto;
 }
 
 /* 行情卡片 */

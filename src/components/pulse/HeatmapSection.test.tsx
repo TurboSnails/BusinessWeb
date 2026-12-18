@@ -1,56 +1,62 @@
 import React from 'react'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import HeatmapSection from './HeatmapSection'
+import HeatmapSection, { initialRegion } from './HeatmapSection'
 
 vi.mock('./IndexHeatmap', () => ({ default: ({ market, tick }: { market: string; tick: number }) => <div data-testid={`index-${market}`} data-tick={tick} /> }))
+vi.mock('./UsMarketCharts', () => ({ default: () => <div data-testid="us-kline" /> }))
+vi.mock('./ChinaMarketCharts', () => ({ default: () => <div data-testid="cn-kline" /> }))
 
-beforeEach(() => { localStorage.clear(); Object.defineProperty(window, 'innerWidth', { value: 1400, configurable: true }) })
+beforeEach(() => { localStorage.clear(); window.history.replaceState(null, '', '/pulse') })
 afterEach(() => { cleanup(); localStorage.clear() })
 
-describe('市场热力图布局', () => {
-  it('宽屏默认并排展示全部 5 张图，每张图的容器有确定高度', () => {
+describe('股市热力图按地区分页签', () => {
+  it('页签依次是美股、港股、A股，默认美股：标普500、纳指100 热力图加美股 K 线', () => {
     render(<HeatmapSection />)
-    for (const id of ['index-spx', 'index-ndx', 'index-hsi', 'index-hstech', 'index-csi500']) expect(screen.getByTestId(id)).toBeTruthy()
-    const body = screen.getByTestId('index-spx').parentElement as HTMLElement
-    expect(body.style.height).toBe('480px') // 图用 height:100%，父级必须有确定高度，否则会塌成一条
-    expect(screen.getByRole('button', { name: '全屏查看 标普500' })).toBeTruthy()
-    expect(screen.queryByTestId('tv-HSCEI')).toBeNull() // 恒生中国企业已换成恒生指数
-    const hsi = screen.getByTestId('index-hsi').parentElement as HTMLElement
-    expect(hsi.style.height).toBe('480px')
-    expect((hsi.parentElement as HTMLElement).style.gridColumn).toBe('') // 恒指与恒生科技并排，不独占整行
-    expect((screen.getByTestId('index-hstech').parentElement as HTMLElement).style.height).toBe('480px')
-    const china = screen.getByTestId('index-csi500').parentElement as HTMLElement
-    expect(china.style.height).toBe('600px')
-    expect((china.parentElement as HTMLElement).style.gridColumn).toBe('1 / -1') // 中证500 独占整行
-  })
-
-  it('标签页顺序：标普500、纳斯达克100、恒生指数、恒生科技指数、中证500', () => {
-    Object.defineProperty(window, 'innerWidth', { value: 600, configurable: true })
-    render(<HeatmapSection />)
-    const names = screen.getAllByRole('button').map(b => b.textContent ?? '').filter(t => /标普500|纳斯达克100|恒生指数|恒生科技指数|中证500/.test(t)).map(t => t.replace(/[^一-龥A-Za-z0-9]/g, ''))
-    expect(names).toEqual(['标普500', '纳斯达克100', '恒生指数', '恒生科技指数', '中证500'])
-  })
-
-  it('窄屏默认标签页；切换布局会记住选择', () => {
-    Object.defineProperty(window, 'innerWidth', { value: 600, configurable: true })
-    render(<HeatmapSection />)
-    expect(screen.getByRole('button', { name: '标签页' }).getAttribute('aria-pressed')).toBe('true')
-    expect(screen.queryByTestId('index-ndx')).toBeNull() // 懒加载：没点过的 tab 不挂载
-    fireEvent.click(screen.getByRole('button', { name: /纳斯达克100/ }))
+    const group = screen.getByRole('group', { name: '选择地区' })
+    expect([...group.querySelectorAll('button')].map(b => b.textContent)).toEqual(['美股', '港股', 'A股'])
+    expect(screen.getByRole('button', { name: '美股' }).getAttribute('aria-pressed')).toBe('true')
+    expect(screen.getByTestId('index-spx')).toBeTruthy()
     expect(screen.getByTestId('index-ndx')).toBeTruthy()
-    fireEvent.click(screen.getByRole('button', { name: '并排' }))
-    expect(localStorage.getItem('pulse_heatmap_layout')).toBe('grid')
-    expect(screen.getByTestId('index-csi500')).toBeTruthy()
+    expect(screen.getByTestId('us-kline')).toBeTruthy()
+    expect(screen.queryByTestId('index-hsi')).toBeNull() // 其他地区不挂载、不发请求
+    expect(screen.queryByTestId('cn-kline')).toBeNull()
+    expect(screen.getByText(/绿涨红跌/)).toBeTruthy()
+    expect(screen.getByRole('button', { name: '全屏查看 标普500' })).toBeTruthy()
   })
+
+  it('切到港股只剩恒指、恒生科技，没有 K 线；切到 A股是中证500 加 A 股 K 线；选择写进地址并记住', () => {
+    render(<HeatmapSection />)
+    fireEvent.click(screen.getByRole('button', { name: '港股' }))
+    expect(screen.getByTestId('index-hsi')).toBeTruthy()
+    expect(screen.getByTestId('index-hstech')).toBeTruthy()
+    expect(screen.queryByTestId('index-spx')).toBeNull()
+    expect(screen.queryByTestId('us-kline')).toBeNull()
+    expect(screen.getByText(/红涨绿跌/)).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'A股' }))
+    expect(screen.getByTestId('index-csi500')).toBeTruthy()
+    expect(screen.getByTestId('cn-kline')).toBeTruthy()
+    expect(screen.getByRole('region', { name: 'A股热力图' }).className).toContain('is-single')
+    expect(window.location.search).toBe('?region=cn')
+    expect(localStorage.getItem('pulse_heatmap_region')).toBe('cn')
+  })
+
+  it('地址参数优先，旧链接 ?hm=指数 打开所属地区，其次本机记忆', () => {
+    expect(initialRegion('?region=hk', 'cn')).toBe('hk')
+    expect(initialRegion('?hm=csi500', null)).toBe('cn')
+    expect(initialRegion('?hm=hstech', 'us')).toBe('hk')
+    expect(initialRegion('', 'cn')).toBe('cn')
+    expect(initialRegion('?region=jp', 'bad')).toBe('us')
+  })
+
   it('手动刷新和回到前台立即请求更新，不将请求时间标为行情更新时间', () => {
     render(<HeatmapSection />)
-    expect(screen.getByTestId('index-hsi').getAttribute('data-tick')).toBe('0')
+    expect(screen.getByTestId('index-spx').getAttribute('data-tick')).toBe('0')
     fireEvent.click(screen.getByRole('button', { name: '刷新行情' }))
-    expect(screen.getByTestId('index-hsi').getAttribute('data-tick')).toBe('1')
+    expect(screen.getByTestId('index-spx').getAttribute('data-tick')).toBe('1')
     Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'visible' })
     fireEvent(document, new Event('visibilitychange'))
-    expect(screen.getByTestId('index-hsi').getAttribute('data-tick')).toBe('2')
+    expect(screen.getByTestId('index-spx').getAttribute('data-tick')).toBe('2')
     expect(screen.queryByText(/上次刷新/)).toBeNull()
   })
 })

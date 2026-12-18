@@ -54,12 +54,29 @@ export function appendLiveLog(log, timeline, recordedAt) {
  */
 export const SUMMARY_INDICATOR_FIELDS = ['id', 'dimension', 'label', 'inScore', 'score']
 
+// 投资页「盈利景气」要画长历史，但不该为此加载 1.5 MB 的完整文件：摘要只带这几项的近 50 年序列（约 13 KB）。
+export const SUMMARY_HISTORY_IDS = ['epsYoy', 'forwardEps', 'profitGdp']
+const SUMMARY_HISTORY_YEARS = 50
+
+function summaryHistory(ind) {
+  const rows = (Array.isArray(ind.history) ? ind.history : []).filter(p => Array.isArray(p) && typeof p[0] === 'string' && Number.isFinite(p[1]))
+  const last = rows.at(-1)
+  if (!last) return null
+  const from = `${Number(last[0].slice(0, 4)) - SUMMARY_HISTORY_YEARS}${last[0].slice(4)}`
+  return {
+    id: ind.id, label: ind.label, unit: ind.unit ?? null, frequency: ind.frequency ?? null,
+    source: typeof ind.source === 'string' ? ind.source : null, status: ind.status ?? null,
+    history: rows.filter(p => p[0] > from).map(([d, v]) => [d, Math.round(v * 100) / 100]),
+  }
+}
+
 export function buildRadarSummary(file) {
   return {
     generatedAt: file.generatedAt,
     ruleVersion: file.ruleVersion,
     current: file.current,
     indicators: file.indicators.map(ind => Object.fromEntries(SUMMARY_INDICATOR_FIELDS.map(key => [key, ind[key] ?? null]))),
+    histories: file.indicators.filter(ind => SUMMARY_HISTORY_IDS.includes(ind.id)).map(summaryHistory).filter(Boolean),
   }
 }
 

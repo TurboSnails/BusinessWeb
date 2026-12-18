@@ -8,8 +8,6 @@ import { getWeekday, getToday } from '../utils/date'
 import { ReviewTable } from '../components/pulse/ReviewTable'
 import { NewsSourceSection } from '../components/pulse/NewsSourceSection'
 import HeatmapSection from '../components/pulse/HeatmapSection'
-import ChinaMarketCharts from '../components/pulse/ChinaMarketCharts'
-import UsMarketCharts from '../components/pulse/UsMarketCharts'
 import { Card, Dialog, Field, Page } from '../components/ui'
 import { Cloud, Link as LinkIcon } from 'lucide-react'
 
@@ -60,7 +58,7 @@ export default function Pulse({ view = 'market', notice }: { view?: 'market' | '
     // 复盘不再使用 GitHub Gist：清理旧版遗留的 token，避免长期留在浏览器里
     try { localStorage.removeItem('pulse_gist_token'); localStorage.removeItem('pulse_gist_id') } catch { /* 忽略 */ }
     // 历史旧版的实时行情（美股/A股/港股/G20/商品/外汇与板块）依赖公共 CORS 代理（corsproxy.io、allorigins、cors.sh），
-    // 代理已全部失效：不再发这些请求，页面只保留手工复盘、导入导出、消息源与云同步。实时数据见每日分析新版与全球行情。
+    // 代理已全部失效：不再发这些请求，页面只保留手工复盘、导入导出、消息源与云同步。实时数据见每日分析新版与股市热力图。
   }, [])
 
   // 保存复盘数据
@@ -267,15 +265,9 @@ export default function Pulse({ view = 'market', notice }: { view?: 'market' | '
   return (
     <Page>
       {notice}
-      <PageTitle>{view === 'analysis' ? '每日分析 · 历史旧版' : '全球行情'}</PageTitle>
-      {view === 'market' && <ChinaMarketCharts />}
-      {view === 'market' && <UsMarketCharts />}
-      {/* 热力图每 20 秒拉实时报价：只在全球行情页挂载，历史旧版不发这些请求 */}
-      {activeTab === 'market' && (
-        <div role="tabpanel" aria-label="市场热力图">
-          <HeatmapSection />
-        </div>
-      )}
+      <PageTitle>{view === 'analysis' ? '每日分析 · 历史旧版' : '股市热力图'}</PageTitle>
+      {/* 热力图每 20 秒拉实时报价、按地区附 K 线：只在股市热力图页挂载，历史旧版不发这些请求 */}
+      {activeTab === 'market' && <HeatmapSection />}
 
       <div role="tabpanel" aria-label="每日分析" hidden={activeTab !== 'analysis'}>
         <div className="page-toolbar">

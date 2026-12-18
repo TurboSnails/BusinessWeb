@@ -54,7 +54,7 @@ describe('仪表盘数据边界',()=>{
     expect(board.readings.filter(r=>r.metrics.length).length).toBeGreaterThanOrEqual(5)
     for (const r of board.readings) for (const m of r.metrics) {
       expect(m.points.length).toBeGreaterThan(0)
-      expect(m.points.length).toBeLessThanOrEqual(120)
+      expect(m.points.length).toBeLessThanOrEqual(/近50年/.test(m.label) ? 600 : 120)
       expect(m.source).toBeTruthy()
       expect(m.points.every(([d,v],i)=>Number.isFinite(v)&&(!i || d>m.points[i-1][0]))).toBe(true)
     }

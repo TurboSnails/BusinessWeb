@@ -9,7 +9,7 @@ import { pathToFileURL } from 'node:url'
 import { writeDatasetFile } from './lib/dataset-specs.mjs'
 import { fetchJson, sleep } from './lib/http.mjs'
 import {
-  GAMMA, WATCHLIST, buildPayload, normalizeEvent,
+  GAMMA, PRICE_HISTORY, WATCHLIST, attachHistory, buildPayload, normalizeEvent,
 } from './lib/polymarket.mjs'
 
 const OUT = 'public/data/polymarket-sentiment.json'
@@ -20,6 +20,13 @@ async function fetchEventBySlug(slug, { fetchJsonImpl = fetchJson, pause = sleep
   const event = Array.isArray(body) ? body[0] : null
   await pause(120)
   return event ?? null
+}
+
+async function fetchPriceHistory(tokenId, { fetchJsonImpl = fetchJson, pause = sleep } = {}) {
+  const url = `${PRICE_HISTORY}?token_id=${encodeURIComponent(tokenId)}&interval=max&bucket_seconds=86400`
+  const body = await fetchJsonImpl(url, { timeoutMs: 20_000, retries: 1 })
+  await pause(120)
+  return Array.isArray(body?.data) ? body.data : []
 }
 
 export async function collect({
@@ -38,7 +45,7 @@ export async function collect({
         missing.push({ slug: item.slug, reason: raw ? 'closed-or-empty' : 'not-found' })
         continue
       }
-      events.push(normalized)
+      events.push(await attachHistory(normalized, tokenId => fetchPriceHistory(tokenId, { fetchJsonImpl, pause })))
     } catch (error) {
       missing.push({ slug: item.slug, reason: error?.message ?? String(error) })
     }

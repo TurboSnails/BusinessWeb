@@ -210,7 +210,7 @@ function OverseasBody({ o }: { o: Overseas }): JSX.Element {
     {o.boardIssues.length ? <p className="mm-method">以下板块名称与映射表不符，已不展示：{o.boardIssues.join('；')}。</p> : null}
     <p className="mm-method">{METHOD.overseas(o.thresholds)}</p>
     <p className="mm-method">{METHOD.overseasBoards}</p>
-    <p className="mm-method">{METHOD.overseasMap(o.mapReviewed)} 完整全球指数见 <Link to="/pulse">全球行情</Link>。</p>
+    <p className="mm-method">{METHOD.overseasMap(o.mapReviewed)} 美股、港股、A 股指数热力图见 <Link to="/pulse">股市热力图</Link>。</p>
   </>
 }
 
@@ -260,7 +260,7 @@ export default function ThsMarket(): JSX.Element {
         <OverseasCard data={data} />
         <Card title="口径与未纳入项" as="section" className="mm-card">
           <ul className="tm-list">{METHOD.skipped.map(s => <li key={s}>{s}</li>)}</ul>
-          <p className="mm-method">站内相关：<Link to="/market-mood">开盘啦 · 市场情绪</Link>（北向、融资余额） · <Link to="/invest/national-team">国家队持仓</Link> · <Link to="/pulse">全球行情</Link> · <Link to="/monitor">宏观温度</Link>。</p>
+          <p className="mm-method">站内相关：<Link to="/market-mood">开盘啦 · 市场情绪</Link>（北向、融资余额） · <Link to="/invest/national-team">国家队持仓</Link> · <Link to="/pulse">股市热力图</Link> · <Link to="/monitor">宏观温度</Link>。</p>
           <p className="mm-method">公开来源：{data.sources.map((s, i) => <React.Fragment key={s.url}>{i ? '、' : ''}<a href={s.url} target="_blank" rel="noreferrer">{s.label}</a></React.Fragment>)}。</p>
         </Card>
       </>}

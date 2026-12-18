@@ -10,6 +10,27 @@ export interface SiteUpdate {
 // 使用中文描述结果和使用方式，不从 Git 提交、构建或日常数据刷新自动生成。
 export const SITE_UPDATES: readonly SiteUpdate[] = [
   {
+    id: 'pulse-heatmap-regions-2026-12-18',
+    date: '2026-12-18',
+    title: '全球行情改名股市热力图，按美股、港股、A股分页签',
+    description: '每个地区先看指数成分热力图：美股是标普500与纳指100，港股是恒指与恒生科技，A股是中证500；美股和 A股页签下方接着放原来的指数 K 线与成交。只加载当前地区的数据，所选地区记在本机，也可以用 ?region=us、hk、cn 直接打开。',
+    href: '/pulse',
+  },
+  {
+    id: 'polymarket-redesign-2026-12-18',
+    date: '2026-12-18',
+    title: '预测市场改版：每个问题一句话答案加概率走势',
+    description: '每张卡片写明市场现在押的结果和概率，附从开盘到现在的走势和近一个月变化，多选项问题逐项列出，右上角直达 Polymarket 原盘。新增 2027 年议息、降息次数、年底利率、衰退和最大公司等问题；已基本确定或快到期的收进页面底部。',
+    href: '/invest/polymarket',
+  },
+  {
+    id: 'desk-valuation-earnings-history-2026-12-18',
+    date: '2026-12-18',
+    title: '投资决策仪表盘：QQQ 估值、SPY 近 50 年估值与盈利景气补齐历史',
+    description: 'QQQ 估值水平新增纳指100 滚动 PE、年末远期 PE 与相对标普的估值比；SPY 估值加实际 PE 与 CAPE 的近 50 年版本，盈利景气补上近 50 年 EPS 同比、企业利润占 GDP 和 FactSet 每周的季度增速与前瞻 EPS 修正。弹框里切换指标时，顶部说明跟着换成该项的读数与分位。',
+    href: '/invest/dashboard',
+  },
+  {
     id: 'lab-rebalance-2026-12-16',
     date: '2026-12-16',
     title: '研究中总览新增半年再平衡与 3% 偏离阈值对比',

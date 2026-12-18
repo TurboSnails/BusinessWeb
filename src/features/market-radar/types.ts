@@ -143,6 +143,8 @@ export type RadarDimensionScore = {
 export type RadarSummaryIndicator = Pick<RadarIndicator, 'id' | 'dimension' | 'label' | 'inScore' | 'score'>
 export type RadarSummaryFile = Pick<RadarFile, 'generatedAt' | 'ruleVersion' | 'current'> & {
   indicators: RadarSummaryIndicator[]
+  /** 投资页盈利景气用的近 50 年序列（epsYoy / forwardEps / profitGdp），旧摘要没有 */
+  histories?: { id: string; label: string; unit: string | null; frequency: string | null; source: string | null; status: string | null; history: [string, number][] }[]
 }
 
 export type RadarFile = {

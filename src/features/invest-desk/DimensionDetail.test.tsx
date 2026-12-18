@@ -74,3 +74,23 @@ it('本周变化直达发生变化的次指标',()=>{
   fireEvent.click(screen.getByRole('button',{name:/次指标/}))
   expect(screen.getByRole('group',{name:/次指标历史折线/})).toBeTruthy()
 })
+
+it('切换指标后顶部说明跟随所选指标，切回首项恢复维度说明',()=>{
+  const board=makeBoard('us','2026-01-16',{})
+  const base={unit:'倍',note:'',source:'测试',frequency:'月' as const}
+  const months=(start:number)=>Array.from({length:24},(_,i):[string,number]=>[`${2024+Math.floor(i/12)}-${String(i%12+1).padStart(2,'0')}-01`,start+i])
+  const valuation=board.readings.find(r=>r.id==='valuation')!
+  valuation.state='估值中性'
+  valuation.observation='实际PE 的维度说明。'
+  valuation.metrics=[{...base,label:'实际PE',points:months(10)},{...base,label:'CAPE',points:months(30)}]
+  render(<MemoryRouter><DimensionDetail board={board} initial="valuation" close={vi.fn()}/></MemoryRouter>)
+  const intro=()=>document.querySelector('.dx-intro')!.textContent!
+  expect(intro()).toContain('实际PE 的维度说明')
+  fireEvent.change(screen.getByRole('combobox',{name:'切换指标'}),{target:{value:'1'}})
+  expect(intro()).toContain('CAPE')
+  expect(intro()).toContain('最新 53倍（2025-12-01')
+  expect(intro()).toContain('24 个月度观测')
+  expect(intro()).not.toContain('维度说明')
+  fireEvent.change(screen.getByRole('combobox',{name:'切换指标'}),{target:{value:'0'}})
+  expect(intro()).toContain('实际PE 的维度说明')
+})

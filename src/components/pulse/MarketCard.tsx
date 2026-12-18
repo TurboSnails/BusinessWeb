@@ -8,7 +8,7 @@ interface MarketCardProps {
   color: string
 }
 
-// 全球行情按美股习惯绿涨红跌，颜色用中性的 system-green / system-red（不借用 A 股的 --up/--down）
+// 股市热力图按美股习惯绿涨红跌，颜色用中性的 system-green / system-red（不借用 A 股的 --up/--down）
 export const MarketCard: React.FC<MarketCardProps> = ({ stock, color }) => {
   const isPositive = stock.change >= 0
   const changeColor = isPositive ? 'var(--system-green)' : 'var(--system-red)'

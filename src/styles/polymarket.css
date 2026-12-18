@@ -1,189 +1,104 @@
-/* Polymarket 预测市场情绪页 */
+/* Polymarket 预测市场页：每个问题一张卡——答案、概率走势、各档读数、原盘链接。颜色走站点主题变量。 */
 
-.pm-page {
-  --pm-ink: #1a2332;
-  --pm-muted: #5a6578;
-  --pm-line: #d8dee8;
-  --pm-up: #0b7a45;
-  --pm-down: #b42318;
-  --pm-chip: #eef2f7;
-  --pm-pulse: #243447;
-  max-width: 42rem;
-}
+.pm-page { max-width: 72rem; }
 
-.pm-hero { margin-bottom: 1.1rem; }
+.pm-hero { margin-bottom: 1rem; }
 .pm-hero h1 {
-  margin: 0 0 0.55rem;
-  font-size: clamp(1.55rem, 3vw, 2rem);
-  color: var(--pm-ink);
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  font-weight: 700;
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.5rem, 3vw, 1.9rem);
+  line-height: 1.25;
+  color: var(--text-primary);
 }
-.pm-lead {
-  margin: 0 0 0.65rem;
-  color: var(--pm-ink);
-  line-height: 1.6;
-  font-size: 1.02rem;
-}
-.pm-how {
-  margin: 0;
-  color: var(--pm-muted);
-  line-height: 1.55;
-  font-size: 0.92rem;
-}
+.pm-hero p { margin: 0; max-width: 46rem; line-height: 1.65; color: var(--text-secondary); }
 
-.pm-pulse {
-  margin: 0.85rem 0 1.35rem;
-  padding: 0.85rem 1rem;
-  border-left: 3px solid var(--pm-pulse);
-  background: color-mix(in srgb, var(--pm-pulse) 6%, #fff);
-  color: var(--pm-ink);
-  line-height: 1.5;
-  font-size: 1.02rem;
-}
-.pm-pulse__kicker {
-  display: block;
-  margin-bottom: 0.2rem;
-  font-size: 0.78rem;
-  color: var(--pm-muted);
-}
+.pm-group { margin-top: 1.75rem; }
+.pm-group > h2 { margin: 0 0 0.75rem; font-size: 1.15rem; color: var(--text-primary); }
 
-.pm-movers {
+.pm-grid {
   display: grid;
-  gap: 0.5rem;
-  margin: 0.85rem 0 0;
-  padding: 0;
-  list-style: none;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+  gap: 0.9rem;
+  align-items: start;
 }
-.pm-mover {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 0.2rem 0.75rem;
-  align-items: baseline;
-  padding: 0.75rem 0;
-  border-bottom: 1px solid var(--pm-line);
-  text-decoration: none;
-  color: inherit;
-}
-.pm-mover:hover .pm-mover__title { text-decoration: underline; text-underline-offset: 2px; }
-.pm-mover__title { font-weight: 600; color: var(--pm-ink); font-size: 0.98rem; }
-.pm-mover__sub { grid-column: 1 / -1; font-size: 0.82rem; color: var(--pm-muted); }
-.pm-mover__chg { font-variant-numeric: tabular-nums; font-weight: 650; font-size: 1.05rem; }
 
-.pm-tone-up { color: var(--pm-up); }
-.pm-tone-down { color: var(--pm-down); }
-.pm-tone-flat { color: var(--pm-muted); }
-
-.pm-group { margin: 1.75rem 0; }
-.pm-group__head { margin-bottom: 0.85rem; }
-.pm-group__head h2 { margin: 0 0 0.3rem; font-size: 1.2rem; color: var(--pm-ink); letter-spacing: -0.01em; }
-.pm-group__head p { margin: 0; color: var(--pm-muted); font-size: 0.92rem; line-height: 1.5; }
-
-.pm-events { display: grid; gap: 1.1rem; margin: 0; padding: 0; list-style: none; }
-
-.pm-card {
-  padding: 0 0 1.1rem;
-  border-bottom: 1px solid var(--pm-line);
-}
-.pm-card__top {
+.pm-q {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 1rem;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 0.5rem;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1rem 1.05rem 0.9rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  background: var(--bg-card);
 }
-.pm-card__title { margin: 0; font-size: 1.05rem; color: var(--pm-ink); line-height: 1.35; }
-.pm-card__title a { color: inherit; text-decoration: none; }
-.pm-card__title a:hover { text-decoration: underline; text-underline-offset: 2px; }
-.pm-card__en { margin: 0.2rem 0 0; font-size: 0.78rem; color: var(--pm-muted); }
-.pm-card__hint { margin: 0.35rem 0 0; font-size: 0.88rem; color: var(--pm-muted); line-height: 1.4; }
-.pm-card__shape { margin: 0.35rem 0 0; font-size: 0.82rem; color: var(--pm-muted); line-height: 1.45; }
-.pm-card__badge {
-  display: inline-block;
-  margin: 0.4rem 0 0;
-  padding: 0.1rem 0.45rem;
-  font-size: 0.75rem;
-  color: var(--pm-ink);
-  border: 1px solid var(--pm-line);
-}
-.pm-card.is-settled { opacity: 0.82; }
-.pm-card__price {
-  text-align: right;
-  line-height: 1.1;
-}
-.pm-card__price-num {
-  display: block;
-  font-variant-numeric: tabular-nums;
-  font-size: 1.45rem;
-  font-weight: 700;
-  color: var(--pm-ink);
-  letter-spacing: -0.02em;
-}
-.pm-card__price-lab {
-  display: block;
-  margin-top: 0.15rem;
-  font-size: 0.72rem;
-  color: var(--pm-muted);
-}
-.pm-card__meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.3rem 0.85rem;
-  margin: 0 0 0.55rem;
-  padding: 0;
-  list-style: none;
-  font-size: 0.8rem;
-  color: var(--pm-muted);
-  font-variant-numeric: tabular-nums;
-}
-.pm-card__meta b { color: var(--pm-ink); font-weight: 600; }
-
-.pm-bar {
-  display: grid;
-  grid-template-columns: minmax(4.5rem, 30%) 1fr auto;
-  gap: 0.3rem 0.55rem;
-  align-items: center;
-  margin: 0.28rem 0;
-  font-size: 0.86rem;
-}
-.pm-bar__label { color: var(--pm-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.pm-bar__track {
-  width: 100%;
-  height: 0.5rem;
-  overflow: hidden;
-  background: var(--pm-chip);
-}
-.pm-bar__fill { fill: #3d5a80; }
-.pm-bar__val { font-variant-numeric: tabular-nums; color: var(--pm-muted); white-space: nowrap; }
-.pm-bar__val b { color: var(--pm-ink); font-weight: 650; margin-right: 0.35rem; }
-
-.pm-changes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-  margin-top: 0.55rem;
-}
-.pm-chip {
+.pm-q__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; }
+.pm-q__head h3 { margin: 0; font-size: 1.02rem; line-height: 1.4; color: var(--text-primary); }
+.pm-q__en { margin: 0.15rem 0 0; font-size: 0.78rem; color: var(--text-tertiary); }
+.pm-q__link {
   display: inline-flex;
-  gap: 0.3rem;
-  align-items: baseline;
-  padding: 0.15rem 0;
-  margin-right: 0.65rem;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+  padding: 3px 9px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
   font-size: 0.8rem;
-  color: var(--pm-muted);
-  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--accent-ink);
+  text-decoration: none;
+  white-space: nowrap;
 }
-.pm-chip b { color: var(--pm-ink); font-weight: 650; }
+.pm-q__link:hover, .pm-q__link:focus-visible { background: var(--accent-soft); }
+.pm-q__answer { margin: 0; font-size: 1rem; line-height: 1.55; font-weight: 600; color: var(--text-primary); }
+.pm-q__trend { margin: 0; font-size: 0.88rem; line-height: 1.55; color: var(--text-secondary); }
+.pm-q__trend span {
+  margin-right: 6px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+.pm-q__nochart { margin: 0; font-size: 0.82rem; color: var(--text-tertiary); }
+.pm-q__end { margin: 0; font-size: 0.78rem; color: var(--text-tertiary); }
 
-.pm-foot {
-  margin-top: 2rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--pm-line);
-  font-size: 0.88rem;
-  color: var(--pm-muted);
-  line-height: 1.55;
+/* 主走势：纵轴固定 0–100%，看得出概率的真实幅度 */
+.pm-chart { position: relative; margin: 0.15rem 0 0; padding-left: 2.4rem; }
+.pm-chart svg {
+  display: block;
+  width: 100%;
+  height: 92px;
+  overflow: visible;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
 }
-.pm-foot a { color: var(--pm-ink); }
-.pm-empty { color: var(--pm-muted); padding: 0.75rem 0; margin: 0; }
+.pm-chart__grid { stroke: var(--border-subtle); stroke-width: 1; stroke-dasharray: 3 3; }
+.pm-chart__line { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+.pm-chart__y { position: absolute; left: 0; width: 2.1rem; text-align: right; font-size: 0.7rem; line-height: 1; color: var(--text-tertiary); }
+.pm-chart__y--top { top: 0; }
+.pm-chart__y--mid { top: 41px; }
+.pm-chart__y--bottom { top: 84px; }
+.pm-chart figcaption { display: flex; justify-content: space-between; margin-top: 3px; font-size: 0.72rem; color: var(--text-tertiary); }
+
+/* 各档读数 */
+.pm-rows { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+.pm-rows thead th { padding: 0 0 4px; text-align: left; font-size: 0.72rem; font-weight: 500; color: var(--text-tertiary); }
+.pm-rows tbody tr + tr { border-top: 1px solid var(--border-subtle); }
+.pm-rows th[scope='row'] { padding: 5px 8px 5px 0; text-align: left; font-weight: 500; color: var(--text-primary); }
+.pm-rows td { padding: 5px 0; white-space: nowrap; }
+.pm-rows td:nth-child(3) { padding-left: 8px; font-size: 0.78rem; }
+.pm-row__bar { display: inline-flex; align-items: center; gap: 6px; }
+.pm-row__bar svg { width: 54px; height: 6px; border-radius: 3px; background: var(--accent-soft); }
+.pm-row__bar rect { fill: var(--accent); }
+.pm-row__bar b { min-width: 3.2em; font-variant-numeric: tabular-nums; color: var(--text-primary); }
+.pm-row__spark { display: block; width: 64px; height: 20px; margin-left: auto; }
+.pm-row__spark path { fill: none; stroke: var(--text-secondary); stroke-width: 1.4; }
+.pm-up { color: var(--up-ink); }
+.pm-down { color: var(--down-ink); }
+.pm-flat { color: var(--text-tertiary); }
+
+.pm-settled { margin-top: 0.9rem; }
+.pm-settled > summary { cursor: pointer; font-size: 0.9rem; font-weight: 600; color: var(--text-secondary); }
+.pm-settled > .pm-grid { margin-top: 0.75rem; }
+
+.pm-empty { color: var(--text-secondary); }
+.pm-foot { margin-top: 2rem; font-size: 0.8rem; line-height: 1.6; color: var(--text-tertiary); }

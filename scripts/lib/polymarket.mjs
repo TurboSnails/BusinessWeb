@@ -10,6 +10,8 @@
  */
 
 export const GAMMA = 'https://gamma-api.polymarket.com'
+/** 价格历史：旧的 clob.polymarket.com/prices-history 已停用（2026-12 返回 retired），改用 data-api v2 */
+export const PRICE_HISTORY = 'https://data-api.polymarket.com/v2/prices-history'
 export const POLYMARKET_EVENT = 'https://polymarket.com/event'
 
 /** 日变动头条：太薄的盘不配上头条 */
@@ -18,6 +20,10 @@ export const MOVER_MIN_VOL24 = 500
 
 /** 固定观察名单：宏观 + 股票 / 风险情绪；slug 相对稳定，过期后脚本会记 missing */
 export const WATCHLIST = [
+  { slug: 'fed-decision-in-january-20260729233815502', group: 'macro', labelZh: '2027 年 1 月美联储议息决定', shape: 'exclusive' },
+  { slug: 'how-many-fed-rate-cuts-in-2027', group: 'macro', labelZh: '2027 年美联储降息次数', shape: 'exclusive' },
+  { slug: 'what-will-the-fed-rate-be-at-the-end-of-2027', group: 'macro', labelZh: '2027 年底联邦基金利率', shape: 'exclusive' },
+  { slug: 'us-recession-by-end-of-2027-20260807185409760', group: 'macro', labelZh: '2027 年底前美国衰退', shape: 'binary' },
   { slug: 'how-many-fed-rate-cuts-in-2026', group: 'macro', labelZh: '2026 年美联储降息次数', shape: 'exclusive' },
   { slug: 'what-will-fed-rate-hit-before-2027', group: 'macro', labelZh: '2027 年前联邦基金利率触及', shape: 'ladder' },
   { slug: 'us-recession-by-end-of-2026', group: 'macro', labelZh: '2026 年底前美国衰退', shape: 'binary' },
@@ -27,7 +33,8 @@ export const WATCHLIST = [
   { slug: 'china-annual-gdp-growth-2026', group: 'macro', labelZh: '中国 2026 年 GDP 增速', shape: 'exclusive' },
   { slug: 'spx-hit-dec-2026', group: 'equity', labelZh: '标普 500 年底触及', shape: 'ladder' },
   { slug: 'largest-company-end-of-december-2026', group: 'equity', labelZh: '2026 年末市值最大公司', shape: 'exclusive' },
-  { slug: 'ai-bubble-burst-by', group: 'equity', labelZh: 'AI 泡沫何时破裂', shape: 'deadline' },
+  { slug: 'largest-company-end-of-december-2027', group: 'equity', labelZh: '2027 年末市值最大公司', shape: 'exclusive' },
+  { slug: 'sp-500-bear-market-by', group: 'equity', labelZh: '标普 500 何时进入熊市', shape: 'deadline' },
   { slug: 'nvidias-market-cap-end-of-2026', group: 'equity', labelZh: '英伟达 2026 年末市值', shape: 'exclusive' },
   { slug: 'nyse-marketwide-circuit-breaker-before-2027', group: 'equity', labelZh: '2027 年前纽交所熔断', shape: 'deadline' },
   { slug: 'crude-oil-all-time-high-by', group: 'equity', labelZh: '原油创历史新高', shape: 'deadline' },
@@ -78,7 +85,11 @@ export function normalizeMarket(market) {
   const outcomes = parseJsonArray(market.outcomes).map(String)
   const prices = parseJsonArray(market.outcomePrices).map(num)
   const price = primaryPrice(market)
+  const tokens = parseJsonArray(market.clobTokenIds).map(String)
+  const yesIdx = outcomes.findIndex(o => /^(yes|up)$/i.test(o.trim()))
   return {
+    // 只给抓价格历史用，写盘前由 attachHistory 去掉
+    tokenId: tokens[yesIdx >= 0 ? yesIdx : 0] ?? null,
     id: String(market.id ?? slug),
     slug,
     question,
@@ -136,8 +147,10 @@ function orderMarkets(markets, shape) {
   if (shape === 'exclusive') {
     return [...withLabel].sort((a, b) => (b.price ?? -1) - (a.price ?? -1)).slice(0, 8)
   }
-  // ladder / deadline：按阈值或日期排，最多 8 档；不够再按成交补
-  const ordered = [...withLabel].sort((a, b) => sortKey(a.label) - sortKey(b.label))
+  // ladder / deadline：按阈值或日期排，最多 8 档；不够再按成交补。
+  // 期限档的标签常常不带年份（June 30 / December 31），按合约自己的截止日排。
+  const key = shape === 'deadline' ? m => Date.parse(m.endDate ?? '') || sortKey(m.label) : m => sortKey(m.label)
+  const ordered = [...withLabel].sort((a, b) => key(a) - key(b))
   if (ordered.length <= 8) return ordered
   // 太多时：保留排序两端 + 成交额最大的中间档
   const byVol = [...withLabel].sort((a, b) => (b.volume24hr + b.volume * 0.01) - (a.volume24hr + a.volume * 0.01))
@@ -148,7 +161,7 @@ function orderMarkets(markets, shape) {
     if (keep.size >= 8) break
     keep.set(m.id, m)
   }
-  return [...keep.values()].sort((a, b) => sortKey(a.label) - sortKey(b.label))
+  return [...keep.values()].sort((a, b) => key(a) - key(b))
 }
 
 export function isNearResolved(shape, price, endDate, asOf = new Date()) {
@@ -329,4 +342,33 @@ export function buildPayload({ events, missing = [], fetchedAt }) {
       missing: missing.length,
     },
   }
+}
+
+/** data-api 日度价格 → 每周最后一个观测 + 最新一点，[YYYY-MM-DD, 概率]，四位小数。 */
+export function weeklyHistory(rows) {
+  const points = (Array.isArray(rows) ? rows : [])
+    .map(r => [Number(r?.timestamp), Number(r?.price)])
+    .filter(([t, p]) => Number.isFinite(t) && t > 0 && Number.isFinite(p) && p >= 0 && p <= 1)
+    .sort((a, b) => a[0] - b[0])
+  if (!points.length) return []
+  const byWeek = new Map()
+  for (const [t, p] of points) {
+    const day = new Date(t * 1000)
+    const monday = new Date(Date.UTC(day.getUTCFullYear(), day.getUTCMonth(), day.getUTCDate() - ((day.getUTCDay() + 6) % 7)))
+    byWeek.set(monday.toISOString().slice(0, 10), [t, p])
+  }
+  return [...byWeek.values()].map(([t, p]) => [new Date(t * 1000).toISOString().slice(0, 10), Math.round(p * 1e4) / 1e4])
+}
+
+/** 给事件里每个展示的合约挂上价格历史；拿不到就留空数组，不影响其余字段。 */
+export async function attachHistory(event, fetchHistory) {
+  const markets = []
+  for (const { tokenId, ...m } of event.markets) {
+    let history = []
+    if (tokenId) {
+      try { history = weeklyHistory(await fetchHistory(tokenId)) } catch { history = [] }
+    }
+    markets.push({ ...m, history })
+  }
+  return { ...event, markets }
 }

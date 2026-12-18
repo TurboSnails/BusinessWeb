@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { weightedPe, medianOf, parseMonthly } from './indexes.mjs'
+import { weightedPe, medianOf, parseMonthly, parseHomTrailingBody, parseHomYearEndBody } from './indexes.mjs'
 import { yahooBarDate } from '../scripts/lib/yahoo-bar-date.mjs'
 
 test('加权 PE 是调和平均：总市值 ÷ 总盈利', () => {
@@ -128,4 +128,22 @@ test('yahooBarDate：外汇按伦敦夏令时取日期；没有 meta 时按 UTC�
   assert.equal(yahooBarDate(1783897200, { gmtoffset: 0, exchangeTimezoneName: 'Europe/London' }), '2026-07-13')
   assert.equal(yahooBarDate(1783897200, undefined), '2026-07-12')
   assert.equal(yahooBarDate(1783897200, { exchangeTimezoneName: 'Not/AZone', gmtoffset: 3600 }), '2026-07-13')
+})
+
+test('HoM 纳指滚动 PE：按周取末值、丢弃无效行，覆盖率换成比例', () => {
+  const days = ['2026-05-11', '2026-05-15', '2026-05-18', '2026-05-22', '2026-05-26', '2026-06-01', '2026-06-05']
+  const body = { updated: '2026-06-05', current: { trailingCoverage: 87.98 },
+    trailing: [...days.map((date, i) => ({ date, value: 30 + i })), { date: 'bad', value: 1 }, { date: '2026-06-02', value: -3 }] }
+  const r = parseHomTrailingBody(body)
+  assert.deepEqual(r.points, [['2026-05-15', 31], ['2026-05-22', 33], ['2026-05-26', 34], ['2026-06-05', 36]])
+  assert.equal(r.coverage, 0.88)
+  assert.throws(() => parseHomTrailingBody({ trailing: [] }), /不足/)
+})
+
+test('HoM 纳指年末远期 PE：年份标在 12-31，样本过少报错', () => {
+  const series = Array.from({ length: 12 }, (_, i) => ({ year: 2014 + i, endingPE: 15 + i }))
+  const r = parseHomYearEndBody({ series: [...series, { year: 2026, endingPE: null }] })
+  assert.equal(r.points.length, 12)
+  assert.deepEqual(r.points[0], ['2014-12-31', 15])
+  assert.throws(() => parseHomYearEndBody({ series: series.slice(0, 5) }), /不足/)
 })

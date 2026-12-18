@@ -1,5 +1,5 @@
 // 读取 public/data/market-radar.json（manager 维护契约）。页面只用本次加载。
-// 综合策略页只需要当前读数，读同时生成的 market-radar-summary.json（约 9 KB，完整文件约 1.5 MB）。
+// 综合策略页只需要当前读数，读同时生成的 market-radar-summary.json（约 20 KB，含盈利三项近 50 年历史；完整文件约 1.5 MB）。
 import { useCallback, useEffect, useState } from 'react'
 import { loadDataJson } from '../../utils/dataJson'
 import type { RadarFile, RadarSummaryFile } from './types'

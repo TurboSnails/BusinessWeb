@@ -70,6 +70,11 @@ jobs:
       - name: Refresh macro masters FRED indicators
         continue-on-error: true
         run: node scripts/macro-masters-fred.mjs
+      # FactSet Earnings Insight 周报（通常周五发布）：抽标普盈利读数追加到 data-raw，下一步由 us-market-data.mjs 并入
+      - name: Fetch FactSet Earnings Insight
+        continue-on-error: true
+        timeout-minutes: 4
+        run: python scripts/factset-earnings-insight.py
       - name: Refresh US market public indicators
         continue-on-error: true
         timeout-minutes: 2
@@ -88,7 +93,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git add public/data/market-cycle*.json public/data/us-market-*.json public/data/macro-masters-fred.json public/data/macro-masters-history.json
+          git add public/data/market-cycle*.json public/data/us-market-*.json public/data/macro-masters-fred.json public/data/macro-masters-history.json data-raw/market-radar/factset-earnings-insight.json
           if git diff --cached --quiet; then
             echo 'changed=false' >> "$GITHUB_OUTPUT"
             exit 0

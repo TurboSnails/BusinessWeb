@@ -167,7 +167,7 @@ export default function ThsHk(): JSX.Element {
       <PageTitle>同花顺 · 港股通与AH</PageTitle>
       <ThsTabs />
       <p className="mm-disclaimer">{THS_DISCLAIMER}</p>
-      <p className="mm-method">对照同花顺 App 的南下资金、AH 溢价分析、港股通持股与卖空比例异动。港股交易日历与 A 股不同，四块数据各自标注日期；恒指等指数行情见 <Link to="/pulse">全球行情</Link> 与 <Link to="/monitor">宏观温度</Link>。</p>
+      <p className="mm-method">对照同花顺 App 的南下资金、AH 溢价分析、港股通持股与卖空比例异动。港股交易日历与 A 股不同，四块数据各自标注日期；恒指等指数行情见 <Link to="/pulse">股市热力图</Link> 与 <Link to="/monitor">宏观温度</Link>。</p>
       {loading ? <p role="status">正在读取港股通与 AH 数据…</p> : error ? (
         <LoadError reason="港股通与AH这份读数现在拿不到。" detail={error} onRetry={retry} />
       ) : !data ? <EmptyState title="暂无港股通与AH数据">收盘后完整采集成功再更新；数据文件缺失、不可用或格式异常时不展示。</EmptyState> : <>

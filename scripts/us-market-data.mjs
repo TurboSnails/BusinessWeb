@@ -5,6 +5,7 @@ import { promisify } from 'node:util'
 import { computeEquityLongShort, parseFinraMargin, parseOfrTimeseries, sharedStrings, unzipEntry } from '../server/macro.mjs'
 import { localParts, MARKETS } from './lib/trading-calendar.mjs'
 import { writeDatasetFile } from './lib/dataset-specs.mjs'
+import { applyFactsetInsight, readFactsetInsight } from './lib/factset-insight.mjs'
 import { NYSE_HISTORICAL_SHORT_SESSIONS, NYSE_SHORT_SESSIONS } from './lib/us-market-calendar.mjs'
 
 const BASE = 'https://www.ici.org'
@@ -771,7 +772,14 @@ async function main() {
     if (error.code === 'ENOENT') return { series: {} }
     throw error
   })
+  // --factset-only：只把 data-raw 里的 FactSet 周报读数并入现有文件，不联网（scripts/factset-earnings-insight.py 之后用）
+  if (process.argv.includes('--factset-only')) {
+    const changed = writeDatasetFile(OUTPUT, { series: applyFactsetInsight(previous.series, readFactsetInsight()) })
+    console.log(changed ? '已并入 FactSet 周报读数' : 'FactSet 周报读数无变化')
+    return
+  }
   const { snapshot, warnings, sourcesUpdated } = await collectUsMarketData(previous)
+  snapshot.series = applyFactsetInsight(snapshot.series, readFactsetInsight())
   for (const warning of warnings) console.warn(warning)
   // 统一外壳与 series 并列：数据日 = 各序列最新观测里最晚的一天；有序列本次刷新失败时 status 为 partial；
   // 除生成时间外内容不变就不动文件（scripts/lib/dataset-specs.mjs）

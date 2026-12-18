@@ -7,7 +7,7 @@ export interface Metric {
   points: Point[]
   source: string
   url?: string
-  frequency: '日' | '周' | '月' | '季'
+  frequency: '日' | '周' | '月' | '季' | '年'
   note: string
   releasedAt?: string
 }

@@ -1,4 +1,4 @@
-// 全球行情页「美股指数 K 线与成交」的数据层。
+// 股市热力图页「美股指数 K 线与成交」的数据层。
 // 指数日线：/api/grid-market?kind=candles（服务端整理 Yahoo chart，日期已是纽约交易日）；周 / 月线在前端聚合。
 // 全美成交量：每日工作流写入的 Cboe 全美股票成交量静态文件（单位亿股）。
 import { candlesUrl, parseCandlesPayload } from '../../features/company-chart/candles'

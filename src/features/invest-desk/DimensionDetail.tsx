@@ -74,6 +74,20 @@ function Chart({metric,day}:{metric:Metric;day:string}) {
   </>
 }
 
+const MIN_RANK = 20
+/** 顶部说明跟随所选指标：最新读数、日期与本序列分位（与图表的「全部」范围一致）。 */
+export function describeMetric(metric:Metric, day:string) {
+  const points = metric.points, last = points.at(-1)
+  if (!last) return '暂无有效观测。'
+  const value = (metric.unit==='个百分点'?signed(last[1]):number(last[1]))+metric.unit
+  const head = '最新 '+value+'（'+last[0]+(stale(metric,day)?'，已超过更新期限':'')+'）'
+  if (points.length < 2) return head+'，只有这一个观测，看不出历史位置。'
+  const span = points.length+' 个'+metric.frequency+'度观测（'+points[0][0]+' 至 '+last[0]+'）'
+  if (points.length < MIN_RANK) return head+'。共 '+span+'，不足 '+MIN_RANK+' 个，不计算分位。'
+  const pct = Math.round(points.filter(p=>p[1]<=last[1]).length/points.length*100)
+  return head+'，在 '+span+'中分位约 '+pct+'%。'
+}
+
 function indexMetric(board:Board):Metric[] {
   if (!board.daily.length) return []
   return [{label:(board.fund??indices[board.market])+' · '+(board.fund?'复权收盘':'收盘点位'),
@@ -103,6 +117,8 @@ export function DimensionDetail({board,initial,initialIndex,close,archived=false
     ? board.rotation?.find(m=>selected.label.split(' ').includes(m.label.split(' ')[0])) : undefined
   const metric = rolling && weekly ? weekly : selected
   const leaders = kind==='themes' && index===null && metrics.length>1
+  // 选了首项以外的指标（或产业主线的某个样本）时，顶部说明改为这项指标本身
+  const focus = metric && index!==null && (index>0 || kind==='themes' || rolling) ? metric : undefined
   const other = kind==='activity'?'themes':kind==='themes'?'activity':kind==='mood'?'trend':kind==='trend'||kind==='liquidity'?'mood':null
   const jump = (next:DetailKey) => { setKind(next); setIndex(null); setRolling(false) }
   return createPortal(<Dialog open onClose={close} title={markets[market]+' · '+title} size="lg" className="dx-dialog"
@@ -113,9 +129,12 @@ export function DimensionDetail({board,initial,initialIndex,close,archived=false
     </>}>
     <div className="dx-detail" ref={detail} key={kind}>
       {archived && <p className="dx-warning">复盘快照 · {day}。时效按保存日计算，专题链接打开最新资料。</p>}
-      {r && <div className="dx-intro">
+      {r && (focus ? <div className="dx-intro" aria-live="polite">
+        <b>{focus.label}</b> {describeMetric(focus,day)}
+        {kind!=='themes' && <small className="dx-intro-note">以上是单项读数。维度判断「{statusOf(r,day)}」及其依据，切回首项「{metrics[0].label}」查看。</small>}
+      </div> : <div className="dx-intro" aria-live="polite">
         <b>{statusOf(r,day)}</b> {r.metrics[0] && stale(r.metrics[0],day)?'以下为历史观察。':''}{r.observation}
-      </div>}
+      </div>)}
       {kind==='activity' ? <ActivityLists board={board}/> : leaders ?
         <Leaders metrics={metrics} day={day} select={setIndex}/> :
         metric ? <>

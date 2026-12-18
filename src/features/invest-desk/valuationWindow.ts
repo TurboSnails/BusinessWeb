@@ -17,3 +17,14 @@ export function valuationWindow(history: Point[]) {
     : ''
   return {points, note: '近十年每月只取最后一条有效观测，最新月可能未结束。分位为不高于当前值的样本占比。'+extended}
 }
+
+/** 最近 months 个自然月，每月只取最后一条有效观测（输入已按日期升序）。 */
+export function lastMonths(history: Point[], months: number): Point[] {
+  const byMonth = new Map<string, Point>()
+  for (const p of history) if (p[1] > 0 && Number.isFinite(p[1])) byMonth.set(p[0].slice(0, 7), p)
+  const all = [...byMonth.values()]
+  const end = all.at(-1)
+  if (!end) return []
+  const monthId = (date: string) => Number(date.slice(0, 4)) * 12 + Number(date.slice(5, 7))
+  return all.filter(([date]) => monthId(end[0]) - monthId(date) < months)
+}

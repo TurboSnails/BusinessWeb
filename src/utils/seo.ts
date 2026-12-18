@@ -84,7 +84,7 @@ const EXACT: Record<string, RouteSeo> = {
   '/life/human-3': { title: 'Human 3.0 人生规划', description: '逐题访谈，梳理心智、身体、精神、事业与90天行动。', noindex: true },
   '/life': { title: '自由之路', description: '自由生活的长期实验记录：攒本金、经营一人公司、日常修行。' },
   '/about': { title: '关于', description: '《正念投资》作者，投资、AI 与独立开发的长期实验。' },
-  '/pulse': { title: '市场脉搏', description: '每日市场情绪与宏观数据快照。' },
+  '/pulse': { title: '股市热力图', description: '美股、港股、A股指数成分热力图与指数走势。' },
   '/investment-plan-2026': { title: '投资计划', description: '资产配置、纪律红线、风险阶段与产业趋势判断。' },
   '/investment-targets': { title: '美股观察池（已舍弃）', description: '未完成的占位页，已舍弃。请按《正念投资》第 32、36 章在候选池里自己建立（书里叫观察池）。', noindex: true },
   '/mainland-investment-targets': { title: 'A 股观察池（存档）', description: '2026 年 1 月的 AI 主题标的清单存档，内容已过期，不构成投资建议。', noindex: true },

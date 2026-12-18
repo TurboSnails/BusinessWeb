@@ -81,6 +81,48 @@ export async function fetchHistoryOfMarketOwn(key) {
   return parseHomOwnBody(await res.json(), cfg)
 }
 
+// 纳指 100 另两条 CC BY 序列（同站数据，不含授权例外的 `forward` 键）：
+// - forward-pe.json 的 `trailing`：站方按成分股每日计算的滚动 PE，自 2026-05-11 起，未回填更早历史；按周取末值。
+// - driver-decomp.json 的 `series[].endingPE`：2002 年起每年年末的 12 个月远期 PE（终端一致预期口径，与 forwardOwn 口径不同，站方称两者相差 3% 以内）。
+export const HOM_NDX_TRAILING_SOURCE = 'History of Market（historyofmarket.com，CC BY 4.0）纳指 100 滚动 PE：100 只成分股按市值加权 Σ(w·P)/Σ(w·TTM EPS)，日频按周取末值；站方自 2026-05-11 起计算，未回填更早历史。'
+export const HOM_NDX_YEAR_END_SOURCE = 'History of Market（historyofmarket.com，CC BY 4.0）纳指 100 估值驱动拆解：每年年末 12 个月远期 PE（终端一致预期口径），与 forwardOwn 不拼接。'
+const HOM_NDX_TRAILING_URL = 'https://historyofmarket.com/api/ndx/forward-pe.json'
+const HOM_NDX_YEAR_END_URL = 'https://historyofmarket.com/api/ndx/driver-decomp.json'
+
+export function parseHomTrailingBody(body) {
+  const daily = (Array.isArray(body?.trailing) ? body.trailing : [])
+    .filter(p => /^\d{4}-\d{2}-\d{2}$/.test(p?.date) && Number(p.value) > 0 && Number(p.value) <= 150)
+    .map(p => [p.date, Number(p.value)])
+    .sort((a, b) => a[0].localeCompare(b[0]))
+  const points = weeklyPoints(daily)
+  if (points.length < 4) throw new Error('History of Market 纳指滚动 PE 不足')
+  const coverage = Number(body?.current?.trailingCoverage)
+  return {
+    source: HOM_NDX_TRAILING_SOURCE, points,
+    ...(Number.isFinite(coverage) && coverage > 0 && coverage <= 100 ? { coverage: Math.round(coverage * 10) / 1000 } : {}),
+    ...(typeof body?.updated === 'string' ? { updated: body.updated } : {}),
+  }
+}
+
+export function parseHomYearEndBody(body) {
+  const points = (Array.isArray(body?.series) ? body.series : [])
+    .filter(r => Number.isInteger(r?.year) && r.year >= 1990 && Number(r.endingPE) > 0 && Number(r.endingPE) <= 150)
+    .map(r => [`${r.year}-12-31`, Number(r.endingPE)])
+    .sort((a, b) => a[0].localeCompare(b[0]))
+  if (points.length < 10) throw new Error('History of Market 纳指年末远期 PE 不足')
+  return {
+    source: HOM_NDX_YEAR_END_SOURCE, points,
+    method: typeof body?.source?.pe === 'string' ? body.source.pe : '12-month forward consensus P/E, year-end',
+    ...(typeof body?.updated === 'string' ? { updated: body.updated } : {}),
+  }
+}
+
+async function fetchJson(url) {
+  const res = await fetch(url, { signal: AbortSignal.timeout(TIMEOUT_MS) })
+  if (!res.ok) throw new Error(`HTTP ${res.status}`)
+  return res.json()
+}
+
 /** @deprecated 勿再调用：会拉取不可再分发的授权终端序列 */
 export async function fetchHistoryOfMarket(key) {
   throw new Error(`History of Market ${key}: 授权终端 forward 序列已停发，请改用 fetchHistoryOfMarketOwn / refOwn`)
@@ -391,6 +433,19 @@ export async function buildIndexSnapshot(previous = null) {
       licenseException: own.licenseException,
       method: own.method,
       ...(own.updated ? { updated: own.updated } : {}),
+    }
+  }
+  if (out.ndx) {
+    for (const [field, url, parse, label] of [
+      ['refTrailing', HOM_NDX_TRAILING_URL, parseHomTrailingBody, '滚动 PE'],
+      ['fpeYearEnd', HOM_NDX_YEAR_END_URL, parseHomYearEndBody, '年末远期 PE'],
+    ]) {
+      const prev = previous?.indexes?.ndx?.[field]
+      try { out.ndx[field] = parse(await fetchJson(url)) }
+      catch (e) {
+        warnings.push(`${out.ndx.name} ${label}：${e instanceof Error ? e.message : '拉取失败'}${prev ? '，沿用旧数据' : ''}`)
+        if (prev) out.ndx[field] = prev
+      }
     }
   }
   for (const [key, code] of Object.entries(CSINDEX_PE)) {

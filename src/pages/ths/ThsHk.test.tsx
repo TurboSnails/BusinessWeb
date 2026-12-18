@@ -26,7 +26,7 @@ describe('港股通与AH 页', () => {
     expect(screen.getByText(/港股 T\+2 交收/)).toBeTruthy()
     expect(screen.getByText(/分位 ≥ 80 记「较高」/)).toBeTruthy()
     expect(screen.getByText('港股通机会（新纳入 / 预期纳入）')).toBeTruthy()
-    expect(screen.getByRole('link', { name: '全球行情' }).getAttribute('href')).toBe('/pulse')
+    expect(screen.getByRole('link', { name: '股市热力图' }).getAttribute('href')).toBe('/pulse')
     // AH 表：60 行 + 表头；停牌缺值显示「—」并排在最后
     const ah = table('AH 股溢价列表')
     const rows = within(ah).getAllByRole('row')

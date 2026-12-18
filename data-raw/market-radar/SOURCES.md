@@ -32,7 +32,8 @@
 | 股债利差 | [Multpl 市盈率](https://www.multpl.com/s-p-500-pe-ratio) + FRED [GS10](https://fred.stlouisfed.org/series/GS10)；当日参考用 `tenYearDaily` | 过去 12 个月盈利收益率 − 10 年期美债月均收益率；读数句写清两个日期并附当日收益率参考 | 1953 | 自动 |
 | 过去 12 个月市盈率 | [Multpl](https://www.multpl.com/s-p-500-pe-ratio) | 标普 500 TTM P/E；回测用季末阶梯折算 | 1900 | 自动 |
 | 周期调整市盈率 | [Multpl Shiller PE](https://www.multpl.com/shiller-pe) | CAPE | 1900 | 自动 |
-| 前瞻市盈率 | [FactSet Earnings Insight](https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_112026.pdf)（文件名 `EarningsInsight_MMDDYY.pdf`，每周五发布） | 原文 “The forward 12-month P/E ratio for the S&P 500 is X” | 2016-12（早年按月末取一期） | **手动**：每周把新一期写进 `spxFactSetFpe`；早年历史见下文回补 |
+| 前瞻市盈率 | [FactSet Earnings Insight](https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_112026.pdf)（文件名 `EarningsInsight_MMDDYY.pdf`，每周五发布） | 原文 “The forward 12-month P/E ratio for the S&P 500 is X” | 2016-12（早年按月末取一期，2026-11 起每周一期） | **自动**（2026-12-18 起）：`scripts/factset-earnings-insight.py` 每天两次探测新周报，写进 `factset-earnings-insight.json`，`us-market-data.mjs` 只把最新日期之后的周报追加进 `spxFactSetFpe`；早年历史见下文回补 |
+| 标普盈利读数（头条季度同比、下季预估、本年 / 下年增长、前瞻 EPS 较季末变化） | 同一份 FactSet 周报 | 原文 “For Q4 2026, the estimated (year-over-year) earnings growth rate …”、“For CY 2026, … growth in earnings of X%”、“the forward 12-month EPS estimate has increased by X%” | 2025-01（`--since 2025-01-01` 回补，每周一期） | **自动**：同上；并入 `spxEarningsNow` / `spxEarningsNextQuarter` / `spxEarningsThisYear` / `spxEarningsNextYear` / `spxForwardEpsChange`，同日以周报为准 |
 | 标普 500 股息率 | 站内 `us-market-data.json` → `spxDividendYield` | % | 月度 + 最新 | 自动 |
 | 巴菲特指标 | 站内 `macro-us.json` → `series.buffett.long` | 非金融企业股票市值 ÷ GDP；观测日季末、可得日季末后第 3 个月末 | 1947 | 自动 |
 

@@ -1,57 +1,52 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { LayoutGrid, Maximize2, Minimize2, Columns2, Rows3, RefreshCw } from 'lucide-react'
+import { Maximize2, Minimize2, RefreshCw } from 'lucide-react'
 import IndexHeatmap from './IndexHeatmap'
 import type { IndexMarket } from './IndexHeatmap'
-import { Card } from '../ui'
+import ChinaMarketCharts from './ChinaMarketCharts'
+import UsMarketCharts from './UsMarketCharts'
 import '../../styles/pulse.css'
 
-interface HeatmapTab {
-  key: string
+export type Region = 'us' | 'hk' | 'cn'
+
+interface RegionTab {
+  key: Region
   label: string
-  flag: string
   note: string
-  index: IndexMarket
+  indexes: Array<{ index: IndexMarket; label: string }>
 }
 
 // 全部用自绘树图（TradingView Scanner 实时成分 + 行业/市值，腾讯行情实时报价，按行业分块）。
 // 注：TradingView 嵌入式热力图 widget 会显示过期的快照（盘中仍是上一交易日涨跌），已弃用。
-const TABS: HeatmapTab[] = [
-  { key: 'spx', label: '标普500', flag: '🇺🇸', note: '绿涨红跌', index: 'spx' },
-  { key: 'ndx', label: '纳斯达克100', flag: '🇺🇸', note: '绿涨红跌', index: 'ndx' },
-  { key: 'hsi', label: '恒生指数', flag: '🇭🇰', note: '红涨绿跌', index: 'hsi' },
-  { key: 'hstech', label: '恒生科技指数', flag: '🇭🇰', note: '红涨绿跌', index: 'hstech' },
-  { key: 'csi500', label: '中证500', flag: '🇨🇳', note: '红涨绿跌', index: 'csi500' },
+export const REGIONS: RegionTab[] = [
+  { key: 'us', label: '美股', note: '绿涨红跌', indexes: [{ index: 'spx', label: '标普500' }, { index: 'ndx', label: '纳斯达克100' }] },
+  { key: 'hk', label: '港股', note: '红涨绿跌', indexes: [{ index: 'hsi', label: '恒生指数' }, { index: 'hstech', label: '恒生科技指数' }] },
+  { key: 'cn', label: 'A股', note: '红涨绿跌', indexes: [{ index: 'csi500', label: '中证500' }] },
 ]
 
 const REFRESH_INTERVAL = 20000 // 每 20 秒请求一次最新报价
-type Layout = 'grid' | 'tabs'
-const LAYOUT_KEY = 'pulse_heatmap_layout'
+const REGION_KEY = 'pulse_heatmap_region'
+const isRegion = (v: string | null): v is Region => REGIONS.some(r => r.key === v)
 
-function initialLayout(): Layout {
-  try {
-    const saved = localStorage.getItem(LAYOUT_KEY)
-    if (saved === 'grid' || saved === 'tabs') return saved
-  } catch { /* 隐私模式等情况下忽略 */ }
-  return window.innerWidth >= 1000 ? 'grid' : 'tabs'
+/** 地址 ?region= 优先；旧链接 ?hm=指数 按所属地区打开；否则用本机上次的选择，默认美股。 */
+export function initialRegion(search: string, saved: string | null): Region {
+  const params = new URLSearchParams(search)
+  const region = params.get('region')
+  if (isRegion(region)) return region
+  const legacy = REGIONS.find(r => r.indexes.some(i => i.index === params.get('hm')))
+  if (legacy) return legacy.key
+  return isRegion(saved) ? saved : 'us'
+}
+
+function readSaved(): string | null {
+  try { return localStorage.getItem(REGION_KEY) } catch { return null }
 }
 
 /**
- * 市场热力图板块：
- * - 并排（默认，宽屏）：2×2 同时展示 4 张热力图，窄屏自动单列；
- * - 标签页：一次只看一张大图（访问过的保持挂载，切回不重新加载）；
- * - 每张图可全屏；布局选择记在本机。
+ * 股市热力图：按地区分页签，一次只挂载当前地区的热力图与走势图（切走即停止请求）。
+ * 每张热力图可全屏；所选地区写进地址并记在本机。
  */
 export default function HeatmapSection(): JSX.Element {
-  const getInitialTab = (): string => {
-    try {
-      const param = new URLSearchParams(window.location.search).get('hm')
-      if (param && TABS.some(t => t.key === param)) return param
-    } catch { /* ignore */ }
-    return 'spx'
-  }
-  const [layout, setLayout] = useState<Layout>(initialLayout)
-  const [activeTab, setActiveTab] = useState(getInitialTab)
-  const [visited, setVisited] = useState<Set<string>>(() => new Set([getInitialTab()]))
+  const [region, setRegion] = useState<Region>(() => initialRegion(window.location.search, readSaved()))
   const [tick, setTick] = useState(0)
   const [countdown, setCountdown] = useState(REFRESH_INTERVAL / 1000)
   const [fullscreenKey, setFullscreenKey] = useState<string | null>(null)
@@ -61,17 +56,16 @@ export default function HeatmapSection(): JSX.Element {
     setCountdown(REFRESH_INTERVAL / 1000)
   }
 
-  const changeLayout = (next: Layout) => {
-    setLayout(next)
-    try { localStorage.setItem(LAYOUT_KEY, next) } catch { /* ignore */ }
+  const choose = (next: Region) => {
+    setRegion(next)
+    try { localStorage.setItem(REGION_KEY, next) } catch { /* 隐私模式等情况下忽略 */ }
+    const url = new URL(window.location.href)
+    url.searchParams.set('region', next)
+    url.searchParams.delete('hm')
+    window.history.replaceState(window.history.state, '', `${url.pathname}${url.search}${url.hash}`)
   }
 
-  const handleTabClick = (key: string) => {
-    setActiveTab(key)
-    setVisited(prev => (prev.has(key) ? prev : new Set(prev).add(key)))
-  }
-
-  // 自绘指数图每 20 秒刷新；页面在后台时暂停
+  // 热力图每 20 秒刷新；页面在后台时暂停
   useEffect(() => {
     const refresh = setInterval(() => {
       if (document.visibilityState !== 'visible') return
@@ -106,78 +100,52 @@ export default function HeatmapSection(): JSX.Element {
     else void node.requestFullscreen?.().catch(() => undefined)
   }
 
-  const pill = (isActive: boolean): string => (isActive ? 'ui-chip is-active' : 'ui-chip')
-
-  const renderMap = (tab: HeatmapTab, active: boolean): JSX.Element => <IndexHeatmap market={tab.index} tick={tick} active={active} />
-
-  const renderCard = (tab: HeatmapTab, bodyHeight: string, active: boolean, showTitle: boolean): JSX.Element => {
-    const isFs = fullscreenKey === tab.key
-    return (
-      <div
-        key={tab.key}
-        ref={node => { cardRefs.current[tab.key] = node }}
-        className={isFs ? 'heatmap-card is-fullscreen' : 'heatmap-card'}
-        style={{ display: active ? undefined : 'none', gridColumn: layout === 'grid' && tab.index === 'csi500' ? '1 / -1' : undefined }}
-      >
-        <div className="heatmap-card__head">
-          {showTitle && (
-            <>
-              <span aria-hidden="true">{tab.flag}</span>
-              <span className="heatmap-card__title">{tab.label}</span>
-              <span className="ui-badge ui-badge--neutral">{tab.note}</span>
-            </>
-          )}
-          <button
-            type="button"
-            className="tool-btn heatmap-card__fs"
-            onClick={() => toggleFullscreen(tab.key)}
-            title={isFs ? '退出全屏' : '全屏查看'}
-            aria-label={isFs ? `退出全屏 ${tab.label}` : `全屏查看 ${tab.label}`}
-          >
-            {isFs ? <Minimize2 size={13} aria-hidden="true" /> : <Maximize2 size={13} aria-hidden="true" />} {isFs ? '退出' : '全屏'}
-          </button>
-        </div>
-        <div className="heatmap-card__body" style={isFs ? undefined : { height: bodyHeight }}>
-          {renderMap(tab, active)}
-        </div>
-      </div>
-    )
-  }
-
-  const gridMode = layout === 'grid'
+  const current = REGIONS.find(r => r.key === region) ?? REGIONS[0]
+  const single = current.indexes.length === 1
 
   return (
-    <Card
-      className="heatmap-section"
-      title="市场热力图"
-      icon={<LayoutGrid size={18} />}
-      actions={<>
-        <div role="group" aria-label="热力图布局" className="ui-cluster">
-          <button type="button" onClick={() => changeLayout('grid')} aria-pressed={gridMode} className={pill(gridMode)}><Columns2 size={14} aria-hidden="true" /> 并排</button>
-          <button type="button" onClick={() => changeLayout('tabs')} aria-pressed={!gridMode} className={pill(!gridMode)}><Rows3 size={14} aria-hidden="true" /> 标签页</button>
+    <section className="heatmap-section">
+      <div className="heatmap-bar">
+        <div className="ui-cluster heatmap-regions" role="group" aria-label="选择地区">
+          {REGIONS.map(r => (
+            <button type="button" key={r.key} onClick={() => choose(r.key)} aria-pressed={r.key === region} className={r.key === region ? 'ui-chip is-active' : 'ui-chip'}>
+              {r.label}
+            </button>
+          ))}
         </div>
         <button type="button" onClick={refreshQuotes} className="tool-btn"><RefreshCw size={14} aria-hidden="true" /> 刷新行情</button>
-      </>}
-      description={<>报价取自腾讯行情实时数据，各图标注行情时间；休市时显示最后交易日行情。每 {REFRESH_INTERVAL / 1000} 秒请求一次，<span className="heatmap-countdown">{countdown}s</span> 后刷新。</>}
-    >
-      {gridMode ? (
-        // 并排：宽屏 2 列，窄屏 1 列；全部挂载，各自加载
-        <div className="heatmap-grid">
-          {TABS.map(tab => renderCard(tab, tab.index === 'csi500' ? '600px' : '480px', true, true))}
-        </div>
-      ) : (
-        <>
-          <div className="ui-cluster ui-cluster--scroll heatmap-tabs" role="group" aria-label="选择指数">
-            {TABS.map(tab => (
-              <button type="button" key={tab.key} onClick={() => handleTabClick(tab.key)} aria-pressed={tab.key === activeTab} className={pill(tab.key === activeTab)}>
-                <span aria-hidden="true">{tab.flag}</span>{tab.label}
-              </button>
-            ))}
-          </div>
-          {/* 访问过的保持挂载（缓存），只显示当前 tab */}
-          {TABS.map(tab => (visited.has(tab.key) ? renderCard(tab, 'clamp(460px, 68vh, 760px)', tab.key === activeTab, false) : null))}
-        </>
-      )}
-    </Card>
+      </div>
+      <p className="heatmap-desc">
+        方块大小按市值，颜色按当日涨跌（{current.note}），按行业分块；悬停看个股。报价取自腾讯行情，各图标注行情时间，休市时显示最后交易日。
+        每 {REFRESH_INTERVAL / 1000} 秒更新，<span className="heatmap-countdown">{countdown}s</span> 后刷新。
+      </p>
+
+      <div role="region" aria-label={`${current.label}热力图`} className={single ? 'heatmap-grid is-single' : 'heatmap-grid'}>
+        {current.indexes.map(({ index, label }) => {
+          const isFs = fullscreenKey === index
+          return (
+            <div key={index} ref={node => { cardRefs.current[index] = node }} className={isFs ? 'heatmap-card is-fullscreen' : 'heatmap-card'}>
+              <div className="heatmap-card__head">
+                <span className="heatmap-card__title">{label}</span>
+                <button
+                  type="button"
+                  className="tool-btn heatmap-card__fs"
+                  onClick={() => toggleFullscreen(index)}
+                  aria-label={isFs ? `退出全屏 ${label}` : `全屏查看 ${label}`}
+                >
+                  {isFs ? <Minimize2 size={13} aria-hidden="true" /> : <Maximize2 size={13} aria-hidden="true" />} {isFs ? '退出' : '全屏'}
+                </button>
+              </div>
+              <div className="heatmap-card__body">
+                <IndexHeatmap market={index} tick={tick} active />
+              </div>
+            </div>
+          )
+        })}
+      </div>
+
+      {region === 'us' && <UsMarketCharts />}
+      {region === 'cn' && <ChinaMarketCharts />}
+    </section>
   )
 }
