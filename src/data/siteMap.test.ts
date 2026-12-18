@@ -67,7 +67,7 @@ describe('INVEST_GROUPS', () => {
     }
   })
 
-  it('中线题材归入公司与产业，六个题材按顺序排列，每张卡都有 14 字以内的短说明', () => {
+  it('热门题材作为一级分类，六个题材按顺序排列，每张卡都有 14 字以内的短说明', () => {
     const g = INVEST_GROUPS.find(x => x.id === 'midterm')!
     expect(g.step).toBeUndefined()
     expect(g.links.map(l => l.label)).toEqual(['AI 主题', '定制抗癌', '智能驾驶', '智能机器人', '中国半导体突破', '创新药出海'])
@@ -80,14 +80,16 @@ describe('INVEST_GROUPS', () => {
   })
 
   it('任务、组和入口各有唯一归属，个人信息和公开持仓分开', () => {
-    expect(INVEST_DESKS.map(d => d.id)).toEqual(['plan', 'company', 'market', 'funds', 'lab', 'library'])
+    expect(INVEST_DESKS.map(d => d.id)).toEqual(['plan', 'company', 'industry', 'midterm', 'market', 'funds', 'lab', 'library'])
     expect(new Set(INVEST_GROUPS.map(g => g.id)).size).toBe(INVEST_GROUPS.length)
     expect(paths('personal')).toEqual(['/invest/my-plan?view=local', '/invest/returns', '/invest/portfolio-risk', '/invest/decision-quality', '/money-freedom'])
     expect(paths('portfolio')).toEqual(['/invest/my-plan', '/invest/my-rules', '/investment-plan-2026'])
     expect(paths('rules')).toEqual(['/first-book'])
     const groupIds = (id: string) => INVEST_DESKS.find(d => d.id === id)?.groups.map(g => g.id)
     expect(groupIds('plan')).toEqual(['mandate', 'personal', 'portfolio'])
-    expect(groupIds('company')).toEqual(['research', 'industry', 'midterm', 'tools', 'candidates'])
+    expect(groupIds('company')).toEqual(['research', 'tools', 'candidates'])
+    expect(groupIds('industry')).toEqual(['industry'])
+    expect(groupIds('midterm')).toEqual(['midterm'])
     expect(groupIds('market')).toEqual(['today', 'third-party'])
     expect(groupIds('funds')).toEqual(['index', 'funds', 'execution', 'bond-option'])
     expect(groupIds('lab')).toEqual(['verify', 'lab-observe', 'signals'])
@@ -106,7 +108,7 @@ describe('INVEST_GROUPS', () => {
     expect(paths('today')[0]).toBe('/watch')
     expect(paths('today').indexOf('/invest/macro-masters')).toBeGreaterThan(paths('today').indexOf('/watch'))
     const company = INVEST_DESKS.find(d => d.id === 'company')!
-    expect(company.groups.map(g => company.stages?.[g.id])).toEqual(['发现', '发现', '发现', '估值', '验证与财报'])
+    expect(company.groups.map(g => company.stages?.[g.id])).toEqual(['发现', '估值', '验证与财报'])
     for (const desk of INVEST_DESKS) {
       for (const id of Object.keys(desk.stages ?? {})) expect(desk.groups.some(g => g.id === id), `${desk.id}.${id}`).toBe(true)
     }

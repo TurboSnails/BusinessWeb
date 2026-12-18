@@ -96,7 +96,7 @@ export const INVEST_DESKS: InvestDesk[] = [
   },
   {
     id: 'company', title: '公司研究', compact: '公司', question: '企业靠什么赚钱，估值隐含什么，下一份财报要核实什么？',
-    stages: { research: '发现', industry: '发现', midterm: '发现', tools: '估值', candidates: '验证与财报' },
+    stages: { research: '发现', tools: '估值', candidates: '验证与财报' },
     groups: [
       {
         id: 'research', title: '公司研究与数据',
@@ -105,28 +105,6 @@ export const INVEST_DESKS: InvestDesk[] = [
           { path: '/research-notes', label: '公司研究', short: '公司库与个股查询', desc: '美股、港股、A 股公司库、个股查询、林奇六分类与研究方法' },
           { path: '/invest/us-data', label: '美股数据中心', short: '个股、异动、期权与资金一处看', desc: '美股公开数据一处看：个股分析（多周期 K 线、新闻、评级、内部人交易、做空）、涨跌幅与成交量异动、板块追踪、新股上市、期权与资金、公司事件、资讯与存储芯片价格；不构成买卖建议' },
           { path: '/invest/national-team', label: '国家队持仓', short: '汇金证金社保持仓变化', desc: '汇金、证金、社保等持有哪些 A 股：按机构、行业、个股看持仓与季度变化' },
-        ],
-      },
-      {
-        id: 'industry', title: '产业链与竞争',
-        hint: '从行业结构和利润分配检验市场叙事。',
-        links: [
-          { path: '/industry-landscape', label: '产业格局', short: '行业结构、龙头与格局', desc: '固态电池、半导体、AI算力、AI应用、机器人、军工、新能源车、光伏储能、核电电网、创新药、精准肿瘤、低空与商业航天、消费电子、白酒、银行、新材料、前沿科技，和一页纸主题研究卡' },
-          { path: '/future-trends', label: '主题研究', short: '按主题看产业链与公司', desc: 'AI、智驾、机器人、固态电池、创新药、航空航天、新能源等主题的产业链、核心公司与逐家研究' },
-          { path: '/invest/narrative', label: '市场叙事引擎', tab: '叙事引擎', short: '主题担忧的预测与回测', desc: '自动从同花顺概念指数里找出萌芽、扩张、过热与退潮的主题，用跨资产行情度量七类宏观担忧，对照定价与趋势证据找预期差；每条预测带依据、置信度、验证时间与失效条件，按周冻结、到期结算，并在过去十年逐周回放检验；主题研究的页签；研究线索，不构成买卖建议' },
-          { path: '/invest/ai-token-economics', label: 'AI Token 与产业链', short: '用量、价格与产业链研究', desc: '先回答四个问题（Token 用量、价格、AI 云增速、前沿实验室增速），再分页签看 OpenRouter、Claude 与 OpenAI、推理与数据平台、AI 云与资本开支，最后按芯片、云、模型、应用分层给出投资建议与公司研究评级；公司数字附出处' },
-        ],
-      },
-      {
-        id: 'midterm', title: '中线题材',
-        hint: '按未来几个季度的催化剂、跟踪指标和失效条件检验主题。',
-        links: [
-          { path: '/invest/mid-term/ai', label: 'AI 主题', short: '芯片到应用的分层观点', desc: 'AI 中线题材：资本开支流向、9 层产业链偏多 / 中性 / 偏空、持有与回避的公司、事件日历与改判条件，直达 AI Token 页各页签和产业格局的 AI 算力、AI 应用' },
-          { path: '/invest/mid-term/oncology', label: '定制抗癌', short: 'MRD、肿瘤AI、个体化疫苗', desc: '定制抗癌（精准肿瘤）中线题材：MRD 复发监测、肿瘤数据与 AI、个体化疫苗、早筛与中国市场的入口，催化剂时间表、跟踪指标、美股 10 家评级与 2:1 研究门槛、失效条件' },
-          { path: '/invest/mid-term/adas', label: '智能驾驶', short: '城市NOA、Robotaxi', desc: '智能驾驶中线题材：城市 NOA 下沉、Robotaxi 商业化、激光雷达与智驾芯片，催化剂时间表、跟踪指标、15 家公司评级与 2:1 研究门槛、失效条件，直达产业格局的智能驾驶章节' },
-          { path: '/invest/mid-term/robotics', label: '智能机器人', short: '人形量产与零部件', desc: '智能机器人中线题材：人形整机、核心零部件、工业与物流机器人，A/H 估值割裂，催化剂时间表、跟踪指标、公司评级与 2:1 研究门槛、失效条件' },
-          { path: '/invest/mid-term/cn-semis', label: '中国半导体突破', short: '存储、代工与国产算力', desc: '中国半导体中线题材：存储、先进逻辑代工、国产 AI 芯片、设备材料与出口管制节点，催化剂时间表、跟踪指标、19 只公司与 ETF 的评级和 2:1 研究门槛、失效条件' },
-          { path: '/invest/mid-term/biotech-global', label: '创新药出海', short: '授权出海与美国政策', desc: '创新药出海中线题材：对外授权与自主出海、全球 III 期读出、BIOSECURE 与 COINS 等美国政策节点，催化剂时间表、跟踪指标、公司评级与 2:1 研究门槛、失效条件' },
         ],
       },
       {
@@ -146,6 +124,36 @@ export const INVEST_DESKS: InvestDesk[] = [
           { path: '/candidates?tab=research', label: '研究筛出', short: '按情景盈亏比筛的研究公司', tabOf: '/candidates', desc: '按历史情景门槛（情景盈亏比与假设期望收益）筛出的研究公司，标出评级冲突；候选池的页签' },
           { path: '/radar', label: '机会雷达', short: '价值回归与快速增长短名单', tabOf: '/candidates', desc: '先按林奇分类，再分两条线筛：价值回归看正常盈利与 DCF 买入参考价，快速增长看增速持续与 PE 压力条件，护城河与财务稳健加减分；周期型与困境反转型不进主线。每日更新，可一键加入候选池' },
           { path: '/earnings', label: '财报前瞻', tab: '财报日历', short: '财报日、预期与待验证', tabOf: '/candidates', desc: '公司库未来六周财报日历（盘前 / 盘后、是否确认）、一致预期与近四季超预期幅度、已公布结果，附站内评级、三情景与「这次要验证什么」' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'industry', title: '产业链', compact: '产业链', question: '从上游到下游，哪些环节掌握定价权，哪些公司参与竞争？',
+    groups: [
+      {
+        id: 'industry', title: '产业结构与竞争',
+        links: [
+          { path: '/industry-landscape', label: '产业格局', short: '行业结构、龙头与格局', desc: '固态电池、半导体、AI算力、AI应用、机器人、军工、新能源车、光伏储能、核电电网、创新药、精准肿瘤、低空与商业航天、消费电子、白酒、银行、新材料、前沿科技，和一页纸主题研究卡' },
+          { path: '/future-trends', label: '主题研究', short: '按主题看产业链与公司', desc: 'AI、智驾、机器人、固态电池、创新药、航空航天、新能源等主题的产业链、核心公司与逐家研究' },
+          { path: '/invest/narrative', label: '市场叙事引擎', tab: '叙事引擎', short: '主题担忧的预测与回测', desc: '自动从同花顺概念指数里找出萌芽、扩张、过热与退潮的主题，用跨资产行情度量七类宏观担忧，对照定价与趋势证据找预期差；每条预测带依据、置信度、验证时间与失效条件，按周冻结、到期结算，并在过去十年逐周回放检验；主题研究的页签；研究线索，不构成买卖建议' },
+          { path: '/invest/ai-token-economics', label: 'AI Token 与产业链', short: '用量、价格与产业链研究', desc: '先回答四个问题（Token 用量、价格、AI 云增速、前沿实验室增速），再分页签看 OpenRouter、Claude 与 OpenAI、推理与数据平台、AI 云与资本开支，最后按芯片、云、模型、应用分层给出投资建议与公司研究评级；公司数字附出处' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'midterm', title: '热门题材', compact: '题材', question: '未来几个季度有哪些关键事件，哪些数据能验证或推翻投资判断？',
+    groups: [
+      {
+        id: 'midterm', title: '中线跟踪',
+        links: [
+          { path: '/invest/mid-term/ai', label: 'AI 主题', short: '芯片到应用的分层观点', desc: 'AI 中线题材：资本开支流向、9 层产业链偏多 / 中性 / 偏空、持有与回避的公司、事件日历与改判条件，直达 AI Token 页各页签和产业格局的 AI 算力、AI 应用' },
+          { path: '/invest/mid-term/oncology', label: '定制抗癌', short: 'MRD、肿瘤AI、个体化疫苗', desc: '定制抗癌（精准肿瘤）中线题材：MRD 复发监测、肿瘤数据与 AI、个体化疫苗、早筛与中国市场的入口，催化剂时间表、跟踪指标、美股 10 家评级与 2:1 研究门槛、失效条件' },
+          { path: '/invest/mid-term/adas', label: '智能驾驶', short: '城市NOA、Robotaxi', desc: '智能驾驶中线题材：城市 NOA 下沉、Robotaxi 商业化、激光雷达与智驾芯片，催化剂时间表、跟踪指标、15 家公司评级与 2:1 研究门槛、失效条件，直达产业格局的智能驾驶章节' },
+          { path: '/invest/mid-term/robotics', label: '智能机器人', short: '人形量产与零部件', desc: '智能机器人中线题材：人形整机、核心零部件、工业与物流机器人，A/H 估值割裂，催化剂时间表、跟踪指标、公司评级与 2:1 研究门槛、失效条件' },
+          { path: '/invest/mid-term/cn-semis', label: '中国半导体突破', short: '存储、代工与国产算力', desc: '中国半导体中线题材：存储、先进逻辑代工、国产 AI 芯片、设备材料与出口管制节点，催化剂时间表、跟踪指标、19 只公司与 ETF 的评级和 2:1 研究门槛、失效条件' },
+          { path: '/invest/mid-term/biotech-global', label: '创新药出海', short: '授权出海与美国政策', desc: '创新药出海中线题材：对外授权与自主出海、全球 III 期读出、BIOSECURE 与 COINS 等美国政策节点，催化剂时间表、跟踪指标、公司评级与 2:1 研究门槛、失效条件' },
         ],
       },
     ],
@@ -325,7 +333,7 @@ export function resolveInvestTarget(section: string | null, groupId: string): { 
 const LEGACY_DESK_TITLE: Record<string, string> = {
   portfolio: '组合与风险', mandate: '组合与风险', personal: '组合与风险',
   today: '市场环境', 'third-party': '市场环境',
-  research: '公司与产业', industry: '公司与产业', midterm: '公司与产业',
+  research: '公司与产业', industry: '公司与产业 产业链与竞争', midterm: '公司与产业 中线题材',
   tools: '估值分析', index: '估值分析', candidates: '候选与跟踪',
   funds: '基金与交易', execution: '基金与交易', 'bond-option': '基金与交易 交易与模拟',
 }
@@ -481,15 +489,15 @@ const EXTRA_PAGES: SearchablePage[] = [
 /** 跳转面板与最近访问共用的页面注册表，由导航、投资分组和 AI 方向拼出，不另外手写 */
 export const SEARCHABLE_PAGES: SearchablePage[] = [
   ...NAV_ITEMS.map(i => withPinyin({ path: i.path, label: i.label, group: '栏目' })),
-  ...INVEST_GROUPS.flatMap(g =>
+  ...INVEST_DESKS.flatMap(desk => desk.groups.flatMap(g =>
     g.links.filter(l => !LAB_DIRECTIONS.some(d => l.path === `/ai/${d.slug}`)).map(l => withPinyin({
       path: l.path,
       label: l.label,
-      group: `投资 · ${g.title}`,
+      group: `投资 · ${desk.groups.length === 1 ? desk.title : g.title}`,
       desc: l.desc,
       ...(l.archived ? { archived: true } : {}),
     }))
-  ),
+  )),
   ...EXTRA_PAGES,
   ...LAB_DIRECTIONS.map(d => withPinyin({ path: `/ai/${d.slug}`, label: d.title, group: 'AI实验室 · 方向', desc: d.reason })),
 ]

@@ -59,7 +59,7 @@ describe('InvestHub', () => {
     expect(container.querySelector('.inv-list--results a[href="/invest/decision-quality"]')).toBeTruthy()
   })
 
-  it('切换六个工作区可到达每个入口，包含静态工具和带查询参数的页签', () => {
+  it('切换八个工作区可到达每个入口，包含静态工具和带查询参数的页签', () => {
     const { container } = open()
     const nav = within(screen.getByRole('navigation', { name: '投资分类' }))
     for (const desk of INVEST_DESKS) {
@@ -94,16 +94,36 @@ it('个人规划的旧锚点直达常显工具，搜索仍能直达本机计划'
   expect(screen.getByText('本机计划').closest('a')?.getAttribute('href')).toBe('/invest/my-plan?view=local')
 })
 
-describe('六个工作区', () => {
-  it('导航列出六个工作区，当前项标 aria-current，主入口下方是它的页签', () => {
+describe('八个工作区', () => {
+  it('导航列出八个工作区，当前项标 aria-current，主入口下方是它的页签', () => {
     const { container } = open('/invest?section=company')
     const nav = within(screen.getByRole('navigation', { name: '投资分类' }))
-    expect(nav.getAllByRole('link').map(a => a.getAttribute('aria-label'))).toEqual(['持仓与风控', '公司研究', '市场观察', '指数与基金', '策略验证', '方法与档案'])
+    expect(nav.getAllByRole('link').map(a => a.getAttribute('aria-label'))).toEqual(['持仓与风控', '公司研究', '产业链', '热门题材', '市场观察', '指数与基金', '策略验证', '方法与档案'])
     expect(nav.getByRole('link', { name: '公司研究' }).getAttribute('aria-current')).toBe('page')
     const candidates = container.querySelector('#invest-candidates')!
     const subs = within(candidates.querySelector('.inv-subs')!).getAllByRole('link').map(a => a.getAttribute('href'))
     expect(subs).toEqual(['/candidates?tab=research', '/radar', '/earnings'])
     expect(candidates.querySelectorAll('.inv-list > .inv-item')).toHaveLength(1)
+  })
+
+  it.each([
+    ['industry', '产业链', '/industry-landscape'],
+    ['midterm', '热门题材', '/invest/mid-term/ai'],
+  ])('%s 是独立一级入口，旧公司研究锚点也选中新分类', (id, title, path) => {
+    const { container } = open('/invest?section=company')
+    const nav = within(screen.getByRole('navigation', { name: '投资分类' }))
+    const link = nav.getByRole('link', { name: title })
+    expect(link.getAttribute('href')).toBe('/invest?section=' + id)
+    expect(container.querySelector('#invest-' + id)).toBeNull()
+    expect(container.querySelector('a[href="' + path + '"]')).toBeNull()
+    fireEvent.click(link)
+    expect(link.getAttribute('aria-current')).toBe('page')
+    expect(container.querySelector('#invest-' + id + ' a[href="' + path + '"]')).toBeTruthy()
+    expect(container.querySelector('#invest-research')).toBeNull()
+    cleanup()
+    const legacy = open('/invest?section=company#invest-' + id)
+    expect(legacy.container.querySelector('.inv-rail a[aria-current]')?.textContent).toBe(title)
+    expect(legacy.container.querySelector('#invest-' + id + '.is-target')).toBeTruthy()
   })
 
   it('公司研究按发现、估值、验证与财报分段，顶部有行内步骤锚点，不再另放持仓条', () => {

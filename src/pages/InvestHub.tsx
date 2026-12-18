@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate, useNavigationType } from 'react-router-
 import {
   Activity, Archive, ArrowLeftRight, ArrowRight, ArrowUpRight, Banknote, BookOpen, Bot, BriefcaseBusiness,
   Building2, Calculator, CalendarDays, Car, ChartColumn, ChartLine, ChartNoAxesCombined, ChartPie, ChevronDown,
-  ChevronRight, CircleCheck, ClipboardCheck, Compass, Cpu, Database, Dna, Factory, FileChartColumn, FlaskConical,
+  ChevronRight, CircleCheck, ClipboardCheck, Compass, Cpu, Database, Dna, Factory, FileChartColumn, Flame, FlaskConical,
   Gauge, GitCompareArrows, Globe2, Grid3X3, HeartPulse, History, Landmark, Layers, Library, ListChecks, ListFilter,
   Microscope, Network, Newspaper, NotebookPen, PanelTop, PieChart, Radar, RefreshCw, Scale, Search, ShieldCheck,
   Sparkles, Star, Target, Telescope, Timer, TrendingUp, Wallet, Waves, X, type LucideIcon,
@@ -22,7 +22,7 @@ import '../styles/hub-pages.css'
 import '../styles/invest-hub.css'
 
 const icons: Record<string, LucideIcon> = {
-  plan: PieChart, company: Building2, market: ChartLine, funds: Layers, lab: FlaskConical, library: BookOpen,
+  plan: PieChart, company: Building2, industry: Network, midterm: Flame, market: ChartLine, funds: Layers, lab: FlaskConical, library: BookOpen,
 }
 
 // 按目标地址统一入口图标，目录与搜索结果共用。
@@ -273,7 +273,7 @@ export default function InvestHub(): JSX.Element {
               </Link>
             })}
           </nav>
-          {!results && (
+          {!results && desk.groups.length > 1 && (
             <nav className="inv-index" aria-label={desk.title + '分组导航'}>
               <strong>本页目录</strong>
               {desk.groups.map(group => (
