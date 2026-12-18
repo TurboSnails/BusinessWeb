@@ -199,8 +199,9 @@ export const INVEST_DESKS: InvestDesk[] = [
       },
       {
         id: 'events', title: '事件日历',
-        hint: '接下来几周的财报日；各题材的政策、数据与学术会议节点在热门题材的事件日历里。',
+        hint: '接下来几周的财报日与经济数据公布；各题材的政策与学术会议节点在热门题材的事件日历里。',
         links: [
+          { path: '/invest/macro-calendar', label: '宏观数据日历', short: '经济数据与央行议息', desc: '经济日历 / 财经日历：美国、中国、香港、欧洲、英国、日本等主要经济体未来五周的经济数据公布（CPI、非农、PMI、社融、LPR 等），带预期值、前值与公布值，以及央行议息、统计发布会、G20 与休市等宏观事件；北京时间，可按地区与重要程度筛选，可看过去一周已公布的结果；来源华尔街见闻财经日历，每天更新两次，不构成投资建议' },
           { path: '/earnings', label: '财报日历', short: '财报日、预期与待验证', desc: '原名财报前瞻：公司库未来六周财报日历（盘前 / 盘后、是否确认）、一致预期与近四季超预期幅度、已公布结果，附站内评级、三情景与「这次要验证什么」' },
         ],
       },
@@ -364,6 +365,7 @@ const PAGE_ALIASES: Record<string, string[]> = {
   '/invest/news': ['热点', '新闻', '头条', '快讯', '华尔街见闻', '要闻'],
   '/candidates?tab=research': ['情景盈亏比'],
   '/earnings': ['财报日历', '财报前瞻', '业绩前瞻', '财报', '事件'],
+  '/invest/macro-calendar': ['经济日历', '财经日历', '宏观日历', '数据日历', 'CPI', '非农', '议息', 'FOMC', '央行', 'PMI', 'LPR', '事件'],
   '/dcf': ['公司估值', '现金流折现', '合理价'],
   '/valuation': ['公司估值', '六方法'],
   '/jixing': ['螺丝钉', '星级'],
@@ -465,7 +467,7 @@ const PAGE_PINYIN: Record<string, string> = {
   本机计划: 'bjjh', 我的书: 'wds', 我的持仓: 'wdcc', '2026 投资计划（作者示例）': '2026tzjhzzsl',
   市场快览: 'sckl gcp', 综合策略: 'zhcl', 宏观攻守: 'hggs', 市场雷达: 'scld', 宏观温度: 'hgwd', 预测市场: 'ycsc', 股市热力图: 'gsrlt qqhq',
   'A股每日复盘': 'agmrfp', 'A 股板块轮动': 'agbkld', 涨停板块: 'ztbk', 产业格局: 'cygj', 主题研究: 'ztyj',
-  公司研究: 'gsyj', 财报日历: 'cbrl cbqz', 财经热点: 'cjrd', 国家队持仓: 'gjdcc', 候选池: 'hxc', 机会雷达: 'jhld',
+  公司研究: 'gsyj', 财报日历: 'cbrl cbqz', 宏观数据日历: 'hgsjrl jjrl', 财经热点: 'cjrd', 国家队持仓: 'gjdcc', 候选池: 'hxc', 机会雷达: 'jhld',
   综合估值: 'zhgz', 宏观大师: 'hgds', 顶级投资人: 'djtzr', 'AI 降价与利润': 'aijjylr', 基本面量化: 'jbmlh',
   因子实验室: 'yzsys', 估值工作台: 'gzgzt', 'DCF 计算器': 'dcfjsq', 指数估值: 'zsgz', 伯格预期收益: 'bgqyys', 指数全景: 'zsqj',
   网格交易: 'wgjy', 财富自由计算器: 'cfzyjsq', 'ETF 类型与风险': 'etflxyfx', 'A 股 ETF 清单': 'agetfqd',

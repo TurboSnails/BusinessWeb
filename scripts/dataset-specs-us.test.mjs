@@ -104,3 +104,13 @@ test('财经热点保留独立载荷，以北京时间的最新发布日期标�
   assert.equal(meta.expectedLagDays, 2)
   assert.equal(envelopeFor(file, { ...payload, sourceStatus: { articles: 'ok', hot: 'ok', lives: 'ok', errors: [] } }).status, 'complete')
 })
+
+test('宏观数据日历以北京时间的抓取日作 asOf，有段落沿用上次数据时标 partial', () => {
+  const file = 'macro-calendar.json'
+  const payload = { fetchedAt: '2026-12-18T17:00:00Z', window: { from: '2026-12-12', to: '2027-01-23' }, status: 'partial', errors: ['x'], items: [] }
+  const { meta, data } = unwrapDataset(envelopeFor(file, payload))
+  assert.deepEqual(data, payload)
+  assert.equal(meta.asOf, '2026-12-19')
+  assert.equal(meta.status, 'partial')
+  assert.equal(envelopeFor(file, { ...payload, status: 'ok' }).status, 'complete')
+})

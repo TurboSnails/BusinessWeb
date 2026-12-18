@@ -45,7 +45,7 @@ describe('INVEST_GROUPS', () => {
   it('收纳全部入口（顶级投资人并入宏观大师，研究筛出作候选池页签），且无重复', () => {
     const all = allLinks.map(l => l.path).sort()
     expect(all).toEqual([
-      '/invest/comprehensive-valuation', '/invest/ai-token-economics', '/invest/fundamental-quant', '/invest/factor-lab', '/candidates', '/candidates?tab=research', '/radar', '/watch', '/invest/news', '/dcf', '/first-book', '/future-trends', '/grid-trading', '/train/', '/invest/train-backtests', '/ai/ai-skills', '/invest/etf', '/industry-etf', '/invest/tech-etf-compare', '/notes', '/invest/bond-fund-report', '/invest/national-team', '/industry-landscape', '/invest/my-plan', '/invest/my-rules', '/invest/review', '/investment-plan-2026',
+      '/invest/comprehensive-valuation', '/invest/ai-token-economics', '/invest/fundamental-quant', '/invest/factor-lab', '/candidates', '/candidates?tab=research', '/radar', '/watch', '/invest/news', '/invest/macro-calendar', '/dcf', '/first-book', '/future-trends', '/grid-trading', '/train/', '/invest/train-backtests', '/ai/ai-skills', '/invest/etf', '/industry-etf', '/invest/tech-etf-compare', '/notes', '/invest/bond-fund-report', '/invest/national-team', '/industry-landscape', '/invest/my-plan', '/invest/my-rules', '/invest/review', '/investment-plan-2026',
       '/invest/my-plan?view=local', '/invest/returns', '/invest/portfolio-risk', '/invest/decision-quality', '/monitor?tab=market-cycle', '/investment-strategy', '/investment-targets', '/limit-up-analysis', '/daily-analysis',
       '/mainland-investment-targets', '/invest/dashboard',
       '/money-freedom', '/monitor', '/invest/macro-posture', '/invest/market-radar', '/invest/polymarket', '/invest/narrative', '/invest/strategy', '/invest/macro-masters', '/pulse', '/research-notes', '/earnings',
@@ -138,9 +138,10 @@ describe('INVEST_GROUPS', () => {
     expect(tabsOf('/radar').map(p => p)).toEqual(['/candidates', '/candidates?tab=research', '/radar'])
   })
 
-  it('新闻与事件：财经热点讲已发生的，财报日历讲将发生的，各自独立成页', () => {
+  it('新闻与事件：财经热点讲已发生的，宏观数据日历与财报日历讲将发生的，各自独立成页', () => {
     expect(paths('news')).toEqual(['/invest/news'])
-    expect(paths('events')).toEqual(['/earnings'])
+    expect(paths('events')).toEqual(['/invest/macro-calendar', '/earnings'])
+    for (const q of ['宏观数据日历', '经济日历', '非农']) expect(searchPages(q).map(p => p.path), q).toContain('/invest/macro-calendar')
     expect(findInvestEntry('/earnings')?.group.id).toBe('events')
     expect(deskOfGroup('events')?.title).toBe('新闻与事件')
     for (const q of ['财报日历', '财报前瞻', '新闻', '热点']) expect(searchPages(q).length, q).toBeGreaterThan(0)

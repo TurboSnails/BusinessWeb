@@ -127,6 +127,7 @@ const EXACT: Record<string, RouteSeo> = {
   '/first-book/slow-is-fast': { title: '正念投资｜在线阅读', description: '从家庭资金安排到公司研究，用规则管理投资。选择适合自己的阅读路线，学习配置、估值、风险与复盘。' },
   '/future-trends': { title: '主题研究', description: 'AI、机器人、固态电池等主题的产业链、核心公司与逐家研究。' },
   '/watch': { title: '市场快览', description: '三地主要指数、A 股情绪、资金流向与宏观风险摘要。', noindex: true },
+  '/invest/macro-calendar': { title: '宏观数据日历｜经济数据与央行议息', description: '主要经济体未来五周的经济数据公布与央行议息、统计发布会等宏观事件，北京时间，带预期值、前值与公布值；来源华尔街见闻财经日历。不构成投资建议。', noindex: true },
   '/invest/news': { title: '财经热点｜最近一周要闻', description: '华尔街见闻最近 7 天的文章、热榜与重要快讯，按事件归类，可按市场、题材与关键词筛选；只列标题与摘录，链接原文。不构成投资建议。', noindex: true },
   '/candidates': { title: '候选池', description: '我的候选公司与按历史情景门槛筛选的研究公司，一键进入估值、DCF 与网格。', noindex: true },
   '/industry-landscape': { title: '产业格局', description: '重点产业链与竞争格局梳理。' },

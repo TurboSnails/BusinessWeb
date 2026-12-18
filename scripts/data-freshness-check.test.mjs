@@ -82,6 +82,7 @@ function healthyFiles(day = '2026-11-13') {
     'public/data/jixing-table.json': { version: 1, asOf: '2026-11-13', rows: [] },
     'public/data/etf-flow.json': { updated: '2026-11-14T07:00:00Z', series: [{ date: '2026-11-12', flow_all: 1 }, { date: '2026-11-13', flow_all: 2 }] },
     'public/data/finance-news/week.json': { items: [{ publishedAt: '2026-11-13T20:00:00Z' }] },
+    'public/data/macro-calendar.json': { fetchedAt: '2026-11-14T12:00:00Z', items: [] },
     'public/data/us-market-news.json': { schemaVersion: 1, fetchedAt: '2026-11-14T21:17:00Z', items: [{ id: 'a', time: '2026-11-14T20:00:00Z' }, { id: 'b', time: '2026-11-13T20:00:00Z' }] },
     'public/data/memory-prices.json': { schemaVersion: 1, fetchedAt: '2026-11-13T11:30:00Z', groups: [{ id: 'dram', date: '2026-11-13' }, { id: 'module', date: '2026-11-09' }, { id: 'wafer', date: '2026-11-02' }], items: [] },
     'public/data/us-volume-surge.json': { schemaVersion: 1, asOf: day, lists: { volume: [], move1d: [], move5d: [] } },
@@ -377,7 +378,7 @@ test('healthy fixture: no alarm; known source stops are acknowledged, not alarme
     assert.equal(result.items.find(i => i.id === 'portfolioPrices.index').status, 'ok')
     assert.equal(result.items.find(i => i.id === 'jixing.table').status, 'ok')
     assert.equal(result.items.find(i => i.id === 'etfFlow.series').status, 'ok')
-    for (const id of ['usNews.latest', 'financeNews.latest', 'memoryPrices.dram', 'memoryPrices.weekly']) assert.equal(result.items.find(i => i.id === id).status, 'ok', id)
+    for (const id of ['usNews.latest', 'financeNews.latest', 'macroCalendar.fetched', 'memoryPrices.dram', 'memoryPrices.weekly']) assert.equal(result.items.find(i => i.id === id).status, 'ok', id)
     assert.equal(result.workflows[0].delay.last, 443)
     const md = renderMarkdown(result)
     assert.match(md, /结论：正常/)
@@ -879,5 +880,18 @@ test('财经热点巡检按北京时间和最新发布日期计算自然日滞�
     assert.equal(current.status, 'ok')
     const later = await runFreshnessCheck({ root, now: new Date('2026-11-14T16:00:00Z'), skipGh: true })
     assert.equal(later.items.find(i => i.id === 'financeNews.latest').status, 'stale')
+  })
+})
+
+test('宏观数据日历巡检看抓取日，不看条目日期', async () => {
+  const files = healthyFiles()
+  files['public/data/macro-calendar.json'] = { fetchedAt: '2026-11-12T03:00:00Z', items: [{ day: '2026-12-20' }] }
+  await withRepo(files, async root => {
+    const result = await runFreshnessCheck({ root, now: new Date('2026-11-14T15:59:00Z'), skipGh: true })
+    const row = result.items.find(i => i.id === 'macroCalendar.fetched')
+    assert.equal(row.observed, '2026-11-12')
+    assert.equal(row.status, 'ok')
+    const later = await runFreshnessCheck({ root, now: new Date('2026-11-14T16:00:00Z'), skipGh: true })
+    assert.equal(later.items.find(i => i.id === 'macroCalendar.fetched').status, 'stale')
   })
 })

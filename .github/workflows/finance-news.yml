@@ -1,5 +1,7 @@
 name: Update finance news
 
+# 同一个源（华尔街见闻）：财经热点 /invest/news 与宏观数据日历 /invest/macro-calendar。
+
 on:
   schedule:
     # UTC，Vercel Cron 两档之后 40 分钟兜底。
@@ -38,6 +40,11 @@ jobs:
             --status success --created ">=${since}" --limit 1 --json databaseId --jq 'length') && [[ "$recent" == 1 ]]; then
             echo 'skip=true' >> "$GITHUB_OUTPUT"
           fi
+      - name: Collect WallstreetCN macro calendar
+        # 日历失败不挡新闻：沿用上次的文件，由数据新鲜度巡检报出。
+        if: steps.fallback.outputs.skip != 'true'
+        continue-on-error: true
+        run: node scripts/macro-calendar.mjs
       - name: Collect WallstreetCN finance news
         if: steps.fallback.outputs.skip != 'true'
         run: node scripts/finance-news.mjs
@@ -47,14 +54,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git add -- public/data/finance-news/week.json
+          git add -- public/data/finance-news/week.json public/data/macro-calendar.json
           if git diff --cached --quiet; then
             echo 'changed=false' >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m "data(finance-news): 更新财经热点 $(TZ=Asia/Shanghai date '+%Y-%m-%d %H:%M')"
+          git commit -m "data(finance-news): 更新财经热点与宏观日历 $(TZ=Asia/Shanghai date '+%Y-%m-%d %H:%M')"
           GIT_PUSH_RETRY_STRATEGY=theirs bash scripts/git-push-retry.sh
           echo 'changed=true' >> "$GITHUB_OUTPUT"
       - name: Deploy GitHub Pages

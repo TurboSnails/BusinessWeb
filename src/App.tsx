@@ -31,6 +31,7 @@ const InvestmentPlan2026 = lazy(() => import('./pages/InvestmentPlan2026'))
 const InvestmentTargetsPage = lazy(() => import('./pages/InvestmentTargetsPage'))
 const LimitUpAnalysis = lazy(() => import('./pages/LimitUpAnalysis'))
 const FinanceNews = lazy(() => import('./pages/FinanceNews'))
+const MacroCalendar = lazy(() => import('./pages/MacroCalendar'))
 const MarketMood = lazy(() => import('./pages/MarketMood'))
 const KplDaban = lazy(() => import('./pages/kpl/KplDaban'))
 const KplLhb = lazy(() => import('./pages/kpl/KplLhb'))
@@ -275,6 +276,7 @@ export default function App(): JSX.Element {
           <Route path="/pulse" element={<Pulse />} />
           <Route path="/watch" element={<WatchBoard />} />
           <Route path="/invest/news" element={<FinanceNews />} />
+          <Route path="/invest/macro-calendar" element={<MacroCalendar />} />
           <Route path="/monitor" element={<Monitor />} />
           <Route path="/investment-plan-2026" element={<InvestmentPlan2026 />} />
           <Route path="/investment-targets" element={<InvestmentTargetsPage />} />

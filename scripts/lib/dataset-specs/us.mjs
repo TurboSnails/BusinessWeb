@@ -376,6 +376,19 @@ export const exact = {
       }
     },
   },
+  // 宏观数据日历：asOf 取抓取日（北京时间），窗口含未来五周，不按条目日期算。
+  'macro-calendar.json': {
+    shape: 'wrapped', schemaVersion: 1, frequency: 'intraday', calendar: 'days', expectedLagDays: 2, currency: null, indent: 0,
+    units: { 'items[].actual': '源站原样字符串，单位见 items[].unit', 'items[].at': 'ISO 时间（UTC）；timeKnown 为 false 时只有日期可信' },
+    derive(body) {
+      return {
+        asOf: typeof body?.fetchedAt === 'string' ? beijingDay(body.fetchedAt) : null,
+        source: [src('wallstreetcn-calendar', `${WSCN_HOSTS[0]}/apiv1/finance/macrodatas`, body?.fetchedAt ?? null)],
+        ...stampedAt(body?.fetchedAt),
+        status: body?.status === 'ok' ? 'complete' : 'partial',
+      }
+    },
+  },
   'memory-prices.json': memoryPricesSpec,
   'gpu-rent/latest.json': {
     shape: 'inline', schemaVersion: 1, frequency: 'intraday', calendar: 'days', expectedLagDays: 1, currency: 'USD', indent: 2,

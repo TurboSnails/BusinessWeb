@@ -52,6 +52,7 @@ export const THRESHOLDS = {
   portfolioPrices: { unit: 'days', max: 5 },
   usNews: { unit: 'days', max: 2 },
   financeNews: { unit: 'days', max: 2 },
+  macroCalendar: { unit: 'days', max: 2 },
   memoryDaily: { unit: 'days', max: 7 },
   memoryWeekly: { unit: 'days', max: 21 },
   // FINRA ATS 周度：一档股票晚约 2 周发布，最新一周的周一正常距今 14–28 天；再留 10 天给假日顺延与一次失败
@@ -579,6 +580,17 @@ function checkFinanceNews(root, now) {
   })
 }
 
+/** 宏观数据日历：看抓取日（北京时间）。窗口含未来五周，条目日期不能代表新鲜度；随财经热点每天跑两次，2 个自然日没抓到算过期。 */
+function checkMacroCalendar(root, now) {
+  const file = 'public/data/macro-calendar.json'
+  return guarded('macroCalendar', file, () => {
+    const fetchedAt = readPayload(root, file).fetchedAt
+    const observed = typeof fetchedAt === 'string' && Number.isFinite(Date.parse(fetchedAt)) ? beijingDay(fetchedAt) : null
+    const base = { id: 'macroCalendar.fetched', group: '新闻与事件', label: '宏观数据日历 · 最近抓取日期', file }
+    return [item(base, judgeDate({ observed, ...THRESHOLDS.macroCalendar, now, expected: beijingDay(now) }))]
+  })
+}
+
 /**
  * 美股数据中心的静态文件：
  * - 美股新闻（us-market-news.json）：最新一条新闻的发布日期，工作流每天跑约 4 次，2 个自然日没有新新闻即过期；
@@ -838,6 +850,7 @@ export async function runDataChecks(root, now) {
     ...checkUsDataCenter(root, now),
     ...checkUsFeeds(root, now),
     ...checkFinanceNews(root, now),
+    ...checkMacroCalendar(root, now),
     ...checkUsScans(root, now),
     ...checkFinra(root, now),
     ...checkTabOutputs(root, now),
