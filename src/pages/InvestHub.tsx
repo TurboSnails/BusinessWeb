@@ -266,6 +266,7 @@ export default function InvestHub(): JSX.Element {
         </div>
         <nav className="inv-quick" aria-label="投资快捷入口">
           <Link to="/research-notes"><Building2 size={17} aria-hidden="true" />公司查询</Link>
+          <Link to="/invest/news"><Newspaper size={17} aria-hidden="true" />财经热点</Link>
           <Link to="/candidates"><ListChecks size={17} aria-hidden="true" />候选池{mine > 0 && <span className="inv-quick__n"> · {mine}</span>}</Link>
           <Link to="/earnings"><ChartLine size={17} aria-hidden="true" />财报日历</Link>
           <Link to="/watch"><Layers size={17} aria-hidden="true" />市场快览</Link>
