@@ -45,12 +45,14 @@ jobs:
           node scripts/earnings-calendar.mjs
           node scripts/earnings-track.mjs
           node scripts/verify-earnings-track.mjs
+          # 复核失败保留旧快照及其日期，避免中断财报发布。
+          node scripts/theme-monitor.mjs || echo "::warning::热门题材复核失败，保留上次快照"
       - name: Commit updated calendar
         id: commit
         shell: bash
         run: |
           set -euo pipefail
-          git add public/data/earnings-calendar.json public/data/earnings-track.json
+          git add public/data/earnings-calendar.json public/data/earnings-track.json public/data/theme-monitor/latest.json
           if git diff --cached --quiet; then
             echo 'changed=false' >> "$GITHUB_OUTPUT"
             exit 0

@@ -302,3 +302,4 @@
 .mt-co .mt-co__link { margin-top:0; }
 .mt-co .mt-co__rating { flex-wrap:wrap; }
 .mt-page .mt-cos { grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); }
+.mt-co .mt-reminder { color: color-mix(in srgb, #c25527 68%, var(--text-primary)); font-weight: 650; line-height: 1.6; font-size: .86rem; }

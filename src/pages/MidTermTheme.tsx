@@ -8,6 +8,7 @@ import { RATING_GROUP_ORDER, type RatingGroup } from '../features/research/ratin
 import { briefs, companyAnchor, eventDay, matchesCompany } from '../features/mid-term/briefs'
 import { localDay } from '../utils/date'
 import { REVIEW_DAY, review, reviewLabel, type Review } from '../features/mid-term/review'
+import { useMonitor } from '../features/mid-term/useMonitor'
 import '../styles/mid-term.css'
 
 function LinkGrid({ items, label }: { items: ThemeLink[]; label: string }): JSX.Element {
@@ -80,7 +81,7 @@ function ReviewCard({ item, original, asOf }: { item: Review; original: ThemeCom
   const { primary, others, reason, source, model, anchor } = item
   const pct = (v: number) => (v * 100).toFixed(1) + '%'
   return <>
-    {primary && <p className="mt-price"><b>{primary.currency} {primary.value}</b> · {primary.date}{others.length > 0 && ' · ' + primary.code}</p>}
+    {primary && <p className="mt-price">复核时 <b>{primary.currency} {primary.value}</b> · {primary.date}{others.length > 0 && ' · ' + primary.code}</p>}
     <strong className="mt-line" data-met={item.reached}>{reviewLabel(item)}</strong>
     <p className="mt-co__note">{reason}</p>
     <details className="mt-basis">
@@ -101,6 +102,7 @@ function ReviewCard({ item, original, asOf }: { item: Review; original: ThemeCom
 
 function CompanyBoard({ theme }: { theme: Theme }): JSX.Element {
   const { hash } = useLocation()
+  const { pending, data } = useMonitor()
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState<RatingGroup | ''>('')
   const records = theme.companies.map(c => ({ c, item: review(theme.id, c) }))
@@ -109,7 +111,10 @@ function CompanyBoard({ theme }: { theme: Theme }): JSX.Element {
     .map(({ g, items }) => ({ g, items: items.filter(({ c }) => matchesCompany(c, query)) }))
     .filter(({ items }) => items.length)
   const count = visible.reduce((total, { items }) => total + items.length, 0)
-  const card = ({ c, item }: typeof records[number], g: RatingGroup) => (
+  const card = ({ c, item }: typeof records[number], g: RatingGroup) => {
+    const reminder = pending.find(a => a.topic === theme.id && a.code === c.code)
+    const quote = item.primary && data?.quotes[item.primary.code]
+    return (
     <li key={`${c.name}-${c.code}`} id={companyAnchor(c.code)} data-target={hash === '#' + companyAnchor(c.code) || undefined} className="mt-co" data-group={g}>
       <div className="mt-co__head">
         <strong className="mt-co__name">{c.name}</strong>
@@ -118,6 +123,10 @@ function CompanyBoard({ theme }: { theme: Theme }): JSX.Element {
       <span className="mt-co__rating" data-group={g}>
         <span aria-hidden="true">{GROUP_INFO[g].mark}</span> {item.changed && c.rating + ' → '}{item.rating}
       </span>
+      {reminder && <Link className="mt-reminder" to={'/invest?section=midterm&view=review&topic=' + theme.id + '&find=' + encodeURIComponent(c.code)}>
+        待复核 · {reminder.title} →
+      </Link>}
+      {quote && item.primary && quote.day > item.primary.date && <p className="mt-price">跟踪报价 {item.primary.currency} {quote.value} · {quote.day}</p>}
       <ReviewCard item={item} original={c} asOf={theme.asOf.slice(0,10)}/>
       {c.to && (
         <Link to={c.to} className="mt-co__link" aria-label={`${c.name}的公司分析`}>
@@ -125,7 +134,8 @@ function CompanyBoard({ theme }: { theme: Theme }): JSX.Element {
         </Link>
       )}
     </li>
-  )
+    )
+  }
   return (
     <div className="mt-board" role="region" aria-label={`${theme.title}相关公司`}>
       <div className="mt-search">

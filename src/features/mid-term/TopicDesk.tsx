@@ -1,15 +1,18 @@
-import { ArrowRight, Bot, CalendarDays, Car, Columns3, Cpu, Dna, Microscope, Search, Sparkles } from 'lucide-react'
+import { ArrowRight, Bot, Bell, CalendarDays, Car, Columns3, Cpu, Dna, Microscope, Search, Sparkles } from 'lucide-react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { MID_TERM_THEMES as themes } from '../../data/midTermThemes'
 import { localDay } from '../../utils/date'
 import { REVIEW_DAY, review, reviewLabel } from './review'
 import { briefs, companyAnchor, eventDay, matchesCompany } from './briefs'
+import { useMonitor } from './useMonitor'
+import { ReviewQueue } from './ReviewQueue'
 import './topic-desk.css'
 
 const views = [
   { id: '', text: '题材对照', icon: Columns3 },
   { id: 'events', text: '事件日历', icon: CalendarDays },
   { id: 'companies', text: '公司速查', icon: Search },
+  { id: 'review', text: '自动复核', icon: Bell },
 ]
 const icons = { ai: Sparkles, oncology: Dna, adas: Car, robotics: Bot, 'cn-semis': Cpu, 'biotech-global': Microscope }
 const sectors = [...new Set(themes.map(t => briefs[t.id].sector))]
@@ -19,6 +22,7 @@ const events = themes.flatMap(theme => theme.catalysts.map((event, index) => ({
 const companies = themes.flatMap(theme => theme.companies.map(company => ({ theme, company, item: review(theme.id, company) })))
 
 export default function TopicDesk() {
+  const monitor = useMonitor()
   const [params, setParams] = useSearchParams()
   const view = views.find(v => v.id === params.get('view')) ?? views[0]
   const sector = sectors.find(s => s === params.get('sector')) ?? ''
@@ -46,6 +50,7 @@ export default function TopicDesk() {
     { id: 'range', short: '区间或待定', label: '时间范围或待公告', items: hits.filter(e => !e.day) },
     { id: 'past', short: '待回查', label: '计划日期已过，需核对结果', items: dated.filter(e => e.day < today).reverse() },
   ]
+  const queue = view.id === 'review'
   const calendar = view.id === 'events'
   const period = periods.find(p => p.id === params.get('period'))
   const count = calendar ? (period?.items.length ?? hits.length) : matches.length
@@ -64,6 +69,9 @@ export default function TopicDesk() {
       </div>
       <div className="topic-review">
         <strong>{REVIEW_DAY} 评级复核</strong>
+        <button className="queue-jump" type="button" onClick={() => change({ view: 'review', topic: '', find: '' })}>
+          <Bell size={15} aria-hidden="true" />{monitor.data ? '待复核 ' + monitor.pending.length + ' 条' : '自动复核'} {monitor.status} →
+        </button>
         <button type="button" onClick={() => change({ view: 'companies', rating: 'changed', topic: '', find: '' })}>评级调整 {companies.filter(r => r.item.changed).length} 条 →</button>
         <button type="button" onClick={() => change({ view: 'companies', rating: 'met', topic: '', find: '' })}>价格达线 {companies.filter(r => r.item.reached).length} 条 →</button>
       </div>
@@ -88,9 +96,10 @@ export default function TopicDesk() {
           <option value="">全部题材</option>
           {themes.map(t => <option key={t.id} value={t.id}>{t.title}</option>)}
         </select>
-        <input type="search" aria-label={calendar ? '查找事件' : '查找公司'} value={term} onChange={e => change({ find: e.target.value })}
-          placeholder={calendar ? '搜事件、时间或指标' : '搜公司名或代码'} />
+        <input type="search" aria-label={queue ? '查找复核提醒' : calendar ? '查找事件' : '查找公司'} value={term} onChange={e => change({ find: e.target.value })}
+          placeholder={queue ? '搜公司、代码或事件' : calendar ? '搜事件、时间或指标' : '搜公司名或代码'} />
       </div>
+      {queue ? <ReviewQueue monitor={monitor} topic={topic?.id} term={term} clear={() => change({ topic: '', find: '' })}/> : <>
       {calendar && <div className="topic-sectors" role="group" aria-label="按计划日期筛选">
         <button type="button" aria-pressed={!period} onClick={() => change({ period: '' })}>全部<small>{hits.length}</small></button>
         {periods.map(p => <button key={p.id} type="button" aria-pressed={period === p} onClick={() => change({ period: p.id })}>
@@ -117,9 +126,11 @@ export default function TopicDesk() {
         <span data-rating={item.group}>{item.changed && c.rating + ' → '}{item.rating}
           <small>{theme.title} · {item.primary && item.primary.currency + ' ' + item.primary.value + ' · ' + item.primary.date}</small>
           <small>{reviewLabel(item)}</small>
+          {monitor.pending.some(a => a.topic === theme.id && a.code === c.code) && <small className="queue-flag">待复核</small>}
         </span>
         <ArrowRight size={16} aria-hidden="true" />
       </Link>)}
+      </>}
     </>}
   </div>
 }
