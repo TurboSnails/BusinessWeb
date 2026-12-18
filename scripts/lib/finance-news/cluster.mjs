@@ -136,10 +136,21 @@ function onBoard(board) {
   return new Map(board.filter(entry => entry.itemId).map(entry => [entry.itemId, entry.rank]))
 }
 
+/**
+ * 首屏只放硬新闻：「其他」类（规则没认出是宏观、政策、公司、产业、市场、地缘的）不进，
+ * 标题带花边词的、日程前瞻类栏目也不进，不论分到哪一类。它们仍在按天回看里。
+ */
+export const SOFT_TITLE = /重磅日程|一周前瞻|本周看点|下周看点|日程前瞻|刷屏|炸场|惨绝人寰|网友|八卦|吐槽|段子|热议|走红|出圈|爆火|名场面|彩蛋|整活|离谱|一匹马|直播间|晒出|官宣恋情|颜值/
+
+export function isHardNews(item) {
+  return item.category !== 'other' && !SOFT_TITLE.test(item.title)
+}
+
 function candidate(event, itemsById, week, day) {
   const representative = itemsById.get(event.itemIds[0])
   const items = event.itemIds.map(id => itemsById.get(id))
   if (items.some(item => item.unverified)) return null
+  if (!isHardNews(representative)) return null
   const count = items.length
   const weekRank = week.get(representative.id)
   const dayRank = day.get(representative.id)

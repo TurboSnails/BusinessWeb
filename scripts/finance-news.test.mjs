@@ -6,7 +6,7 @@ import { test } from 'node:test'
 import { buildWeek, collectSources, sizeLimitedEnvelope, updateFinanceNews } from './finance-news.mjs'
 import { beijingDay, clip, createWscnClient, fetchPaged, parseArticles, parseHot, parseLives } from './lib/finance-news/wscn.mjs'
 import { classify, TAXONOMY_VERSION } from './lib/finance-news/taxonomy.mjs'
-import { clusterItems, normalizedTitle, pickHeadlines } from './lib/finance-news/cluster.mjs'
+import { clusterItems, isHardNews, normalizedTitle, pickHeadlines } from './lib/finance-news/cluster.mjs'
 
 const fixture = name => JSON.parse(readFileSync(new URL(`./fixtures/finance-news/${name}.json`, import.meta.url), 'utf8'))
 const NOW = new Date('2026-12-18T13:00:00Z')
@@ -223,6 +223,25 @@ test('headlines respect source reason, topic and company quota, today seats, and
   const filled = pickHeadlines(clusterItems(many), new Map(many.map(row => [row.id, row])), board, NOW)
   assert.equal(filled.length, 8)
   assert.deepEqual(filled.map(row => row.eventId), ['0', '1', '2', '3', '4', '5', '9', '10'])
+})
+
+test('headlines keep only hard news: no other-category items and no gossip titles', () => {
+  const rows = [
+    news('0', '周末刷屏！某公司老板重大决策先问一匹马', { category: 'company' }),
+    news('1', 'OpenAI新模型实测，网友直呼惨绝人寰', { category: 'other' }),
+    news('2', '某科技公司新品发布会细节曝光', { category: 'other' }),
+    news('3', '美联储宣布加息25个基点', { category: 'macro' }),
+    news('4', '美光财季营收增长366%', { category: 'company' }),
+  ]
+  const hot = { week: rows.map((item, i) => ({ itemId: item.id, rank: i + 1 })), day: [] }
+  const selection = pickHeadlines(clusterItems(rows), new Map(rows.map(row => [row.id, row])), hot, NOW)
+  assert.deepEqual(selection.map(row => row.eventId).sort(), ['3', '4'])
+  assert.equal(isHardNews(rows[0]), false)
+  assert.equal(isHardNews(rows[2]), false)
+  assert.equal(isHardNews(rows[3]), true)
+  assert.equal(isHardNews(news('6', '本周重磅日程：G20峰会、欧日英或加息', { category: 'macro' })), false)
+  // 正经标题里带问号、感叹号不算花边
+  assert.equal(isHardNews(news('5', '周三加息，周五印钞？美联储重启100亿美元短债购买', { category: 'macro' })), true)
 })
 
 const fullSources = {
