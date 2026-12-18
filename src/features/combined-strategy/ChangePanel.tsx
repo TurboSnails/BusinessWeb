@@ -11,9 +11,11 @@ import type { CombinedStrategyFile } from './types'
 export default function ChangePanel({
   data,
   timeline = changeTimeline(),
+  outdated = false,
 }: {
   data: CombinedStrategyFile
   timeline?: ChangeItem[]
+  outdated?: boolean
 }): JSX.Element {
   const { current } = data
   const share = formatSharePct(current.equityShare)
@@ -23,7 +25,7 @@ export default function ChangePanel({
     <section className="cs-change" id="cs-change" aria-labelledby="cs-change-title" data-testid="cs-change">
       <h2 id="cs-change-title">什么时候会变</h2>
       <p className="cs-lead" data-testid="cs-change-position">
-        现在是{tierLabel(current.macroTier)}{share ? `，股票占 ${share}` : ''}
+        {outdated ? '上次读数为' : current.official?.tier !== current.macroTier ? '月中预估为' : '现在是'}{tierLabel(current.macroTier)}{share ? `，股票占 ${share}` : ''}
         {cell ? `，九种状态里的「${visibleText(cell.name)}」` : ''}。
         每月月末看一次，档位变了，下个月内调到位。
         {' '}<a href="#cs-position">完整的位置读数</a>
@@ -31,29 +33,32 @@ export default function ChangePanel({
 
       <TriggersPanel embedded />
 
-      <h3 className="cs-subhead">前推和锁箱什么时候判</h3>
-      <p className="cs-muted">这些是唯一真正没见过的数据。到期前不投钱，判过了也只是「可以考虑」，改不改由你定。</p>
-      <ol className="cs-timeline" data-testid="cs-change-timeline">
-        {timeline.map(item => (
-          <li key={`${item.ledger}-${item.date}`} className="cs-timeline__item" data-testid={`cs-change-${item.ledger}`}>
-            <span className="cs-timeline__date">{monthText(item.date)}</span>
-            <div className="cs-timeline__body">
-              <strong className="cs-timeline__name">{item.name}</strong>
-              <span className="cs-timeline__decides">{item.decides}</span>
-              <span className="cs-small cs-timeline__source">{item.ledger} · {item.source}</span>
-            </div>
-          </li>
-        ))}
-      </ol>
-
-      <h3 className="cs-subhead">什么情况下会建议改现行规则</h3>
-      <ul className="cs-change__rules" data-testid="cs-change-downgrade">
-        {DOWNGRADE_RULES.map(line => <li key={line}>{line}</li>)}
-      </ul>
-      <p className="cs-muted">
-        {DOWNGRADE_NOTE}
-        <span className="cs-small">（L-107 停用 / 降级条件，2026-11-30 冻结）</span>
-      </p>
+      <details className="cs-research-fold">
+        <summary>研究验证时间表 · {timeline.length} 项</summary>
+        <p className="cs-muted">这些是唯一真正没见过的数据。到期前不投钱，判过了也只是「可以考虑」，改不改由你定。</p>
+        <ol className="cs-timeline" data-testid="cs-change-timeline">
+          {timeline.map(item => (
+            <li key={`${item.ledger}-${item.date}`} className="cs-timeline__item" data-testid={`cs-change-${item.ledger}`}>
+              <span className="cs-timeline__date">{monthText(item.date)}</span>
+              <div className="cs-timeline__body">
+                <strong className="cs-timeline__name">{item.name}</strong>
+                <span className="cs-timeline__decides">{item.decides}</span>
+                <span className="cs-small cs-timeline__source">{item.ledger} · {item.source}</span>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </details>
+      <details className="cs-research-fold">
+        <summary>什么情况下会建议改现行规则</summary>
+        <ul className="cs-change__rules" data-testid="cs-change-downgrade">
+          {DOWNGRADE_RULES.map(line => <li key={line}>{line}</li>)}
+        </ul>
+        <p className="cs-muted">
+          {DOWNGRADE_NOTE}
+          <span className="cs-small">（L-107 停用 / 降级条件，2026-11-30 冻结）</span>
+        </p>
+      </details>
     </section>
   )
 }

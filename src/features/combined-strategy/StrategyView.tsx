@@ -8,13 +8,15 @@ import MatrixPanel from './MatrixPanel'
 import NowPanel from './NowPanel'
 import ObjectivePanel from './ObjectivePanel'
 import PositionPanel from './PositionPanel'
-import QqqRiskCard from './QqqRiskCard'
+import { QqqRiskLink, QqqRiskView } from './QqqRiskCard'
+import { useQqqRisk } from './qqqRisk'
 import ResearchPanel from './ResearchPanel'
 import ReturnObjectivePanel from './ReturnObjectivePanel'
 import RulesPanel from './RulesPanel'
 import ViewPanel from './ViewPanel'
 import WhyPanel from './WhyPanel'
 import { useCompositePosture } from '../macro-posture/composite/load'
+import { beijingToday, officialFreshness } from './freshness'
 import { useHashReveal } from './useHashReveal'
 import { tacticalWatch } from './watch'
 import type { CombinedStrategyState } from './load'
@@ -29,6 +31,8 @@ export default function StrategyView({ state, onRetry }: {
   onRetry?: () => void
 }): JSX.Element {
   const composite = useCompositePosture()
+  const { retry, ...risk } = useQqqRisk()
+  const riskCard = <QqqRiskView state={risk} onRetry={retry}/>
   const watch = tacticalWatch(composite.status === 'ready' ? composite.data : null)
   useHashReveal(state.status === 'ready')
 
@@ -36,7 +40,7 @@ export default function StrategyView({ state, onRetry }: {
     return (
       <>
         <p className="cs-status" role="status">综合策略加载中…</p>
-        <QqqRiskCard />
+        {riskCard}
       </>
     )
   }
@@ -49,27 +53,31 @@ export default function StrategyView({ state, onRetry }: {
           detail={state.message}
           onRetry={onRetry ?? (() => window.location.reload())}
         />
-        <QqqRiskCard />
+        {riskCard}
       </>
     )
   }
 
-  const { data } = state
+  const { data, freshness } = state
+  const outdated = !!(freshness?.stale || freshness?.partial || officialFreshness(data.current.official?.month, beijingToday()).stale)
   return (
     <div className="cs-body">
       <AnchorNav />
-      <NowPanel data={data} watch={watch} />
-      <QqqRiskCard />
+      <NowPanel data={data} watch={watch} outdated={outdated} riskLink={<QqqRiskLink state={risk}/>}/>
+      {riskCard}
       <ObjectivePanel />
-      <ChangePanel data={data} />
+      <ChangePanel data={data} outdated={outdated} />
       <EvidencePanel data={data} />
       <ViewPanel />
 
       <section className="cs-details" id="cs-details" aria-labelledby="cs-details-title">
+        <div className="cs-jumps" role="group" aria-label="直达策略细节">
+          {DETAIL_SECTIONS.map(s => <a key={s.id} href={'#' + s.id}>{s.label} ↓</a>)}
+        </div>
         <details className="cs-details__box" data-testid="cs-details">
           <summary className="cs-details__summary" data-testid="cs-details-summary">
             <span id="cs-details-title" className="cs-details__title">规则与依据</span>
-            <span className="cs-details__list">{DETAIL_SECTIONS.map(s => s.label).join(' · ')}</span>
+            <span className="visually-hidden">{DETAIL_SECTIONS.map(s => s.label).join(' · ')}</span>
             <span className="cs-details__hint" aria-hidden="true" />
           </summary>
           <div className="cs-details__body">

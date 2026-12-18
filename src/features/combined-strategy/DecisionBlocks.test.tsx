@@ -1,7 +1,7 @@
 import React from 'react'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { cleanup, render, screen, within } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import real from '../../../public/data/combined-strategy.json'
@@ -112,4 +112,16 @@ describe('ViewPanel（我的看法）', () => {
     // 原文加粗的片段保留加粗
     expect(items[0].querySelector('strong')?.textContent).toBe('仓位比挑什么更重要。')
   })
+})
+
+it('回测上限只改变历史对照与高亮，不写入个人上限', () => {
+  const cap = localStorage.getItem('mp-equity-cap')
+  render(<EvidencePanel data={combinedStrategyFixture()} />)
+  const toggle = within(screen.getByRole('group', { name: '选择回测上限' }))
+  const sample = toggle.getByRole('button', { name: '70%' })
+  fireEvent.click(sample)
+  expect(sample.getAttribute('aria-pressed')).toBe('true')
+  expect(screen.getByTestId('cap-compare').querySelector('tr.is-highlight th')?.textContent).toBe('70%')
+  expect(screen.getByText('超出限制')).toBeTruthy()
+  expect(localStorage.getItem('mp-equity-cap')).toBe(cap)
 })

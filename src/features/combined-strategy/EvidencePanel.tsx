@@ -1,9 +1,47 @@
-import React from 'react'
+import React, { useState } from 'react'
 import CapComparisonTable from '../macro-posture/composite/CapComparisonTable'
 import { CAGR_GUARD_PP, CAP_ROWS, SPX_HOLD, WORST_DRAWDOWN, pct1, worstDrawdownText } from '../macro-posture/composite/capComparison'
 import CaliberTable from './CaliberTable'
 import { BEAR_RECORD, SINCE_2015_GAP_PP, V22_RELIABILITY } from './decision'
 import type { CombinedStrategyFile } from './types'
+
+/** 只切换历史回测样本，不写入个人仓位上限。 */
+function CapPreview(): JSX.Element {
+  const [sample, setSample] = useState(CAP_ROWS[0])
+  return (
+    <div className="cs-preview">
+      <div className="cs-preview__head">
+        <h3>仓位上限回测</h3>
+        <div role="group" aria-label="选择回测上限">
+          {CAP_ROWS.map(row => <button key={row.cap} type="button" aria-pressed={sample.cap === row.cap}
+            onClick={() => setSample(row)}>{row.cap}%</button>)}
+        </div>
+      </div>
+      <p className="cs-small">1973–2026 年 · 按日净值，与持有标普 500 对照。切换回测不会修改你的仓位上限。</p>
+      <dl className="cs-preview__figures" aria-live="polite">
+        <div>
+          <dt>年化收益</dt>
+          <dd>{pct1(sample.cagr)}</dd>
+          <dd>标普 {pct1(SPX_HOLD.cagr)}</dd>
+        </div>
+        <div>
+          <dt>最大回撤</dt>
+          <dd>{pct1(sample.maxDd)}</dd>
+          <dd>标普 {pct1(SPX_HOLD.maxDd)}</dd>
+        </div>
+        <div data-pass={sample.guardOk}>
+          <dt>年化差距</dt>
+          <dd>{sample.guardOk ? '达标' : '超出限制'}</dd>
+          <dd>比标普{sample.dCagrPp < 0 ? '少' : '多'} {Math.abs(sample.dCagrPp).toFixed(1)} 个百分点</dd>
+        </div>
+      </dl>
+      <details className="cs-research-fold">
+        <summary>全部上限与标普的对照表</summary>
+        <CapComparisonTable highlight={sample.cap} />
+      </details>
+    </div>
+  )
+}
 
 /**
  * 证据有多硬：现行规则（上限 100%）对一直持有标普的按日回测、四种上限对照、最坏的一次、可信度与局限。
@@ -18,39 +56,41 @@ export default function EvidencePanel({ data }: { data: CombinedStrategyFile }):
     <section className="cs-evidence" id="cs-evidence" aria-labelledby="cs-evidence-title" data-testid="cs-evidence">
       <h2 id="cs-evidence-title">证据有多硬</h2>
       <p className="cs-lead" data-testid="cs-evidence-summary">
-        回测里它确实少跌很多：最深一次 {pct1(WORST_DRAWDOWN.maxDd)}，一直持有标普是 {pct1(SPX_HOLD.maxDd)}。
-        代价是每年少赚一点。但这些都是看过的历史，复核给的可信度是「{V22_RELIABILITY.rating}」。
+        现行规则按 100% 上限回测，最深一次 {pct1(WORST_DRAWDOWN.maxDd)}，一直持有标普是 {pct1(SPX_HOLD.maxDd)}。
+        年化收益低于标普。历史样本复核的可信度为「{V22_RELIABILITY.rating}」。
       </p>
 
       {full ? (
-        <ul className="cs-evidence__facts" data-testid="cs-evidence-facts">
-          <li data-testid="cs-evidence-backtest">
-            <strong>回测：</strong>1973–2026 年，按日净值，年化 {pct1(full.cagr)}、最大回撤 {pct1(full.maxDd)}；
-            一直持有标普 {pct1(SPX_HOLD.cagr)} / {pct1(SPX_HOLD.maxDd)}。
-            年化少 {Math.abs(full.dCagrPp).toFixed(1)} 个百分点，回撤浅 {Math.abs(full.dDdPp).toFixed(1)} 个百分点。
-          </li>
-          <li data-testid="cs-evidence-worst">
-            <strong>最坏的一次：</strong>{worstDrawdownText()}。
-            {worstIn2008 ? '' : '2008 年那一轮比这浅。'}
-            把历史重新抽样，较差 5% 的情形约 {pct1(WORST_DRAWDOWN.worse5)}。资金要能放 5 年以上，中途不卖。
-          </li>
-          <li data-testid="cs-evidence-reliability">
-            <strong>可信度：{V22_RELIABILITY.rating}。</strong>
-            {dsr != null ? `扣掉试过很多写法的运气后（DSR）只剩 ${dsr.toFixed(2)}。` : ''}
-            历史 {BEAR_RECORD.events} 次熊市里有效 {BEAR_RECORD.effective} 次。
-            <span className="cs-small">（L-128 可靠度复核）</span>
-          </li>
-          <li data-testid="cs-evidence-limit">
-            <strong>局限：</strong>优势一部分来自 2000、2008 两次大熊市。2015 年以后，它每年比标普少赚约 {SINCE_2015_GAP_PP} 个百分点（按月口径）。
-          </li>
-        </ul>
+        <details className="cs-research-fold cs-history">
+          <summary>查看历史回撤、可信度和局限</summary>
+          <ul className="cs-evidence__facts" data-testid="cs-evidence-facts">
+            <li data-testid="cs-evidence-backtest">
+              <strong>回测：</strong>1973–2026 年，按日净值，年化 {pct1(full.cagr)}、最大回撤 {pct1(full.maxDd)}；
+              一直持有标普 {pct1(SPX_HOLD.cagr)} / {pct1(SPX_HOLD.maxDd)}。
+              年化少 {Math.abs(full.dCagrPp).toFixed(1)} 个百分点，回撤浅 {Math.abs(full.dDdPp).toFixed(1)} 个百分点。
+            </li>
+            <li data-testid="cs-evidence-worst">
+              <strong>最坏的一次：</strong>{worstDrawdownText()}。
+              {worstIn2008 ? '' : '2008 年那一轮比这浅。'}
+              把历史重新抽样，较差 5% 的情形约 {pct1(WORST_DRAWDOWN.worse5)}。资金要能放 5 年以上，中途不卖。
+            </li>
+            <li data-testid="cs-evidence-reliability">
+              <strong>可信度：{V22_RELIABILITY.rating}。</strong>
+              {dsr != null ? `扣掉试过很多写法的运气后（DSR）只剩 ${dsr.toFixed(2)}。` : ''}
+              历史 {BEAR_RECORD.events} 次熊市里有效 {BEAR_RECORD.effective} 次。
+              <span className="cs-small">（L-128 可靠度复核）</span>
+            </li>
+            <li data-testid="cs-evidence-limit">
+              <strong>局限：</strong>优势一部分来自 2000、2008 两次大熊市。2015 年以后，它每年比标普少赚约 {SINCE_2015_GAP_PP} 个百分点（按月口径）。
+            </li>
+          </ul>
+        </details>
       ) : null}
 
-      <h3 className="cs-subhead">上限设多少：100 / 80 / 70 / 60 对照</h3>
+      <CapPreview />
       <p className="cs-muted" data-testid="cs-evidence-caps">
         守住「年化最多少 {CAGR_GUARD_PP} 个百分点」的只有 {CAP_ROWS.filter(r => r.guardOk).map(r => `${r.cap}%`).join('、')}。压得越低，回撤越浅，少赚越多。
       </p>
-      <CapComparisonTable highlight={100} />
 
       <details className="cs-evidence__more" data-testid="cs-evidence-caliber">
         <summary>回撤按哪个口径算（按日、按月、按周、月均价对照）</summary>

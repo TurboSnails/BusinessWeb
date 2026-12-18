@@ -19,9 +19,11 @@ export type EquityCapInput = ReturnType<typeof useEquityCapInput>
 export default function CapCalculator({
   capInput,
   position,
+  outdated = false,
 }: {
   capInput: EquityCapInput
   position: ExecutablePosition
+  outdated?: boolean
 }): JSX.Element {
   const {
     fieldId,
@@ -44,7 +46,7 @@ export default function CapCalculator({
 
   return (
     <div className="cs-cap mp-equity-cap" data-testid="mp-equity-cap">
-      <p className="cs-cap__kicker">换算成你的美股仓位</p>
+      <p className="cs-cap__kicker">{outdated ? '历史档位换算' : '你的美股目标仓位'}</p>
       <p className="cs-cap__value" data-testid="mp-equity-cap-implied" aria-live="polite">
         {implied == null ? (
           <span className="cs-cap__na">暂不换算</span>
@@ -52,11 +54,15 @@ export default function CapCalculator({
           <>
             <span className="cs-cap__num">{implied}</span>
             <span className="cs-cap__unit">%</span>
-            <span className="visually-hidden">（现在约 {implied}%）</span>
+            <span className="visually-hidden">（换算约 {implied}%）</span>
           </>
         )}
       </p>
-      {position.pendingImplied != null ? (
+      {implied != null && <div className="cs-allocation">
+        <meter min={0} max={100} value={implied} aria-label="美股目标仓位占比" />
+        <span>股票 {implied}%</span><span>现金或短债 {100 - implied}%</span>
+      </div>}
+      {!outdated && position.pendingImplied != null ? (
         <p className="cs-cap__pending" data-testid="mp-equity-cap-pending">
           月底可能变为约 {position.pendingImplied}%
         </p>
@@ -92,7 +98,7 @@ export default function CapCalculator({
         </p>
       )}
       <p id={hintId} className="cs-cap__def">
-        上限 = 你打算投入美股的资金里，最多放股票的比例；其余放现金或短期国债。每月按这笔钱的当前总值算。
+        按美股资金总额换算。上限保存在当前浏览器，与宏观攻守页共用。
       </p>
       <details className="cs-cap__why">
         <summary data-testid="mp-equity-cap-recommend">

@@ -1,11 +1,12 @@
 import InputDates from './InputDates'
 import React from 'react'
+import { CalendarDays, ClipboardList, Info, Layers3, TriangleAlert } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useEquityCapInput } from '../macro-posture/composite/useEquityCapInput'
 import { OBJECTIVE, findCandidate, worst2008Text } from '../strategy-lab/data/objective-rescore'
 import CapCalculator from './CapCalculator'
 import { SATELLITE_MAX_PCT } from './decision'
-import { formatSharePct, resolveExecutable, tierLabel, visibleText } from './labels'
+import { formatSharePct, HEAT_LABEL, resolveExecutable, tierLabel, visibleText } from './labels'
 import type { CombinedStrategyFile } from './types'
 import type { TacticalWatch } from './watch'
 
@@ -18,14 +19,19 @@ function officialText(month: string | undefined): string | null {
 export default function NowPanel({
   data,
   watch = null,
+  outdated = false,
+  riskLink,
 }: {
   data: CombinedStrategyFile
   watch?: TacticalWatch | null
+  outdated?: boolean
+  riskLink?: React.ReactNode
 }): JSX.Element {
   const { current } = data
   const tier = current.macroTier
   const share = formatSharePct(current.equityShare)
   const official = officialText(current.official?.month)
+  const action = current.steps.find(step => step.title === '做法')?.text
   const capInput = useEquityCapInput()
   // 港股高股息 ETF 实盘（L-098 C2）与你自己的持仓（复算 owner 一节）：读按新目标复算的数据
   const hk = findCandidate('L-098', 'C2')
@@ -40,61 +46,57 @@ export default function NowPanel({
     cap: capInput.cap,
   })
 
+  const provisional = position.kind === 'provisional'
+  const title = {
+    hold: '按原档位持有', adjust: '本月按新档位调整',
+    provisional: '维持正式档位，等月末确认', fallback: '核对策略读数',
+  }[position.kind]
+  const heat = current.heat && HEAT_LABEL[current.heat]
   return (
-    <section
-      className="cs-now cs-hero"
-      id="cs-now"
-      aria-labelledby="cs-now-title"
-      data-tier={tier ?? 'none'}
-    >
+    <section className="cs-now cs-hero" id="cs-now" aria-labelledby="cs-now-title"
+      data-tier={outdated ? 'none' : current.official?.tier ?? 'none'}>
       <div className="cs-hero__top">
-        <h2 id="cs-now-title" className="cs-hero__eyebrow">作者策略 · 当前规则</h2>
+        <h2 id="cs-now-title" className="cs-hero__eyebrow">{outdated ? '历史读数 · 待更新' : '当前执行方案'}</h2>
         <span className="cs-hero__chips">
-          <span className="cs-chip cs-chip--tier" data-testid="cs-now-tier">
-            {tierLabel(tier)}{share ? ` · ${share}` : ''}
+          {official && <span className={provisional ? 'cs-chip cs-chip--tier' : 'cs-chip'}>{official}
+            {provisional && ' · ' + tierLabel(current.official?.tier) + ' · ' + formatSharePct(position.holdShare)}</span>}
+          <span className={provisional ? 'cs-chip cs-chip--pending' : 'cs-chip cs-chip--tier'} data-testid="cs-now-tier">
+            {provisional && '月中预估 · '}{tierLabel(tier)}{share ? ` · ${share}` : ''}
           </span>
-          {official ? <span className="cs-chip">{official}</span> : null}
         </span>
+        {riskLink}
+      </div>
+      {outdated && <p className="cs-outdated" role="status">正式档位或策略数据待更新。以下仅回看上次读数，暂不据此调整仓位。</p>}
+      <div className="cs-execution">
+        <CapCalculator position={position} capInput={capInput} outdated={outdated} />
+        <div className="cs-actions">
+          <div className="cs-actions__title">
+            <h3>{outdated ? '上次执行记录' : title}</h3>
+            {heat && <span className="cs-heat" data-hot={current.heat === 'hot'}>市场{heat}</span>}
+          </div>
+          <p className="cs-now__instruction" data-testid="cs-instruction">{position.text}</p>
+          {action && <p className="cs-guidance">{visibleText(action)}</p>}
+          <div className="cs-review-day">
+            <CalendarDays size={16} aria-hidden="true"/>
+            {outdated ? '原定复核' : '下次定档'} <b>{current.nextReview || '待确认'}</b>
+            <a href="#cs-triggers">查看升降档条件 ↓</a>
+          </div>
+          {watch && !outdated && (
+            <div className={`cs-watch${watch.close ? ' is-close' : ''}`} data-testid="cs-now-watch" role="note">
+              <strong className="cs-watch__label">
+                {watch.close ? <TriangleAlert size={16} aria-hidden="true"/> : <Info size={16} aria-hidden="true"/>}
+                月底前留意
+              </strong>
+              <span>{visibleText(watch.text)}</span>
+            </div>
+          )}
+        </div>
       </div>
 
-      <div id="cs-input-dates" className="cs-input-dates">
-        <InputDates current={current} />
-      </div>
-      <ol className="cs-now__plan" data-testid="cs-now-plan">
-        <li data-testid="cs-now-plan-us">
-          <strong>美股：</strong>按宏观攻守的档位放股票：现在{tierLabel(tier)}{share ? `，股票占 ${share}` : ''}。不另设上限，月底定档后下个月调到位。
-        </li>
-        <li data-testid="cs-now-plan-hk">
-          <strong>港股：</strong>用高股息指数 ETF 代替恒指。{hk.window[0].slice(0, 4)} 年以来年化多 {hk.dR.toFixed(1)} 个百分点、最大回撤浅 {Math.abs(hk.dD).toFixed(1)}；{worst2008Text(hk)}。
-        </li>
-        <li data-testid="cs-now-plan-satellite">
-          <strong>卫星：</strong>合计不超过 {SATELLITE_MAX_PCT}%，可以不放。前推还没判的，不投钱。
-        </li>
-        <li data-testid="cs-now-plan-owner">
-          <strong>旧组合快照（{owner.pricesAsOf}）</strong>按这个标准{ownerFails ? '不过线' : '要另看'}{gfc ? `，2008 那样的危机里可能跌 ${Math.abs(gfc.mdd).toFixed(0)}%` : ''}。
-          {' '}<Link to="/invest/my-plan#ip-owner-objective-title">看评估</Link>
-        </li>
-      </ol>
-
-      {watch ? (
-        <p
-          className={`cs-watch${watch.close ? ' is-close' : ''}`}
-          data-testid="cs-now-watch"
-          role="note"
-        >
-          <strong className="cs-watch__label">月底前留意</strong>
-          <span>{visibleText(watch.text)}</span>
-          {' '}<a href="#cs-triggers">什么情况下要动</a>
-        </p>
-      ) : null}
-
-      <details className="cs-now__more" data-testid="cs-now-more">
-        <summary>这个月具体怎么调：换算、三件事</summary>
-        <div className="cs-hero__grid">
-          <div className="cs-hero__main">
-            <p className="cs-now__instruction" data-testid="cs-instruction">
-              {position.text}
-            </p>
+      <div className="cs-now__folds">
+        <details className="cs-now__more" data-testid="cs-now-more" id="cs-actions">
+          <summary><ClipboardList size={17} aria-hidden="true"/>本月执行清单与纪律</summary>
+          <div className="cs-fold-body">
             <p className="cs-now__scope" data-testid="cs-now-scope">
               这是美股总仓位。主动额度和备用金另按
               <Link to="/monitor?tab=method">风险预算阶段</Link>
@@ -104,40 +106,61 @@ export default function NowPanel({
               不借钱：只有能确定是股市底部时才考虑加到最多 1.3 倍；目前没有通过检验的底部信号，所以不加。
               {' '}<a href="#cs-return">× 1.3 对照与理由</a>
             </p>
+            <h3 className="cs-now__steps-title">这个月要做的三件事</h3>
+            <ol className="cs-now__steps" data-testid="cs-steps">
+              {current.steps.map((step, i) => (
+                <li key={step.title} data-testid={`cs-step-${step.title}`}>
+                  <span className="cs-now__step-no" aria-hidden="true">{i + 1}</span>
+                  <strong className="cs-now__step-title">{step.title}</strong>
+                  <span className="cs-now__step-text">{visibleText(step.text)}</span>
+                </li>
+              ))}
+            </ol>
+
+            {current.heat === 'hot' ? (
+              <details className="cs-discipline" data-testid="cs-discipline">
+                <summary>
+                  <strong className="cs-discipline__label">偏热时的纪律</strong>
+                  标普跌 20% 时，按建议的不设上限（100%），美股资金大约跌 17%（自设上限 70% 约 12%）。规则不会提前躲开。
+                </summary>
+                <ul className="cs-discipline__list">
+                  <li>不融资，不用杠杆 ETF。</li>
+                  <li>三年内确定要用的钱，不放在股票里。</li>
+                  <li>新增资金先放短期国债，每月执行时按档位买入。</li>
+                  <li>急跌时不手动加减仓，按月执行。</li>
+                </ul>
+                <p className="cs-discipline__why">
+                  依据：宏观没问题但偏热时开始的 9 次回调，本策略中位承受标普约 85% 的跌幅；用利差走阔、VIX 放大、新高变少等提前预警的 7 种写法都没有通过，这些现象多在回调开始后才出现。
+                  {' '}<Link to="/invest/strategy/spec">说明书第十章</Link>
+                </p>
+              </details>
+            ) : null}
           </div>
-          <CapCalculator position={position} capInput={capInput} />
-        </div>
-
-        <h3 className="cs-now__steps-title">这个月要做的三件事</h3>
-        <ol className="cs-now__steps" data-testid="cs-steps">
-          {current.steps.map((step, i) => (
-            <li key={step.title} data-testid={`cs-step-${step.title}`}>
-              <span className="cs-now__step-no" aria-hidden="true">{i + 1}</span>
-              <strong className="cs-now__step-title">{step.title}</strong>
-              <span className="cs-now__step-text">{visibleText(step.text)}</span>
-            </li>
-          ))}
-        </ol>
-
-        {current.heat === 'hot' ? (
-          <details className="cs-discipline" data-testid="cs-discipline">
-            <summary>
-              <strong className="cs-discipline__label">偏热时的纪律</strong>
-              标普跌 20% 时，按建议的不设上限（100%），美股资金大约跌 17%（自设上限 70% 约 12%）。规则不会提前躲开。
-            </summary>
-            <ul className="cs-discipline__list">
-              <li>不融资，不用杠杆 ETF。</li>
-              <li>三年内确定要用的钱，不放在股票里。</li>
-              <li>新增资金先放短期国债，每月执行时按档位买入。</li>
-              <li>急跌时不手动加减仓，按月执行。</li>
-            </ul>
-            <p className="cs-discipline__why">
-              依据：宏观没问题但偏热时开始的 9 次回调，本策略中位承受标普约 85% 的跌幅；用利差走阔、VIX 放大、新高变少等提前预警的 7 种写法都没有通过，这些现象多在回调开始后才出现。
-              {' '}<Link to="/invest/strategy/spec">说明书第十章</Link>
-            </p>
-          </details>
-        ) : null}
-      </details>
+        </details>
+        <details className="cs-now__more" id="cs-allocation">
+          <summary><Layers3 size={17} aria-hidden="true"/>各市场配置与旧组合评估</summary>
+          <div className="cs-fold-body">
+            <ol className="cs-now__plan" data-testid="cs-now-plan">
+              <li data-testid="cs-now-plan-us">
+                <strong>美股：</strong>按宏观攻守定档，月内读数为{tierLabel(tier)}{share ? `，股票占 ${share}` : ''}。作者不另设上限，月底定档后下个月调到位。
+              </li>
+              <li data-testid="cs-now-plan-hk">
+                <strong>港股：</strong>用高股息指数 ETF 代替恒指。{hk.window[0].slice(0, 4)} 年以来年化多 {hk.dR.toFixed(1)} 个百分点、最大回撤浅 {Math.abs(hk.dD).toFixed(1)}；{worst2008Text(hk)}。
+              </li>
+              <li data-testid="cs-now-plan-satellite">
+                <strong>卫星：</strong>合计不超过 {SATELLITE_MAX_PCT}%，可以不放。前推还没判的，不投钱。
+              </li>
+              <li data-testid="cs-now-plan-owner">
+                <strong>旧组合快照（{owner.pricesAsOf}）</strong>按这个标准{ownerFails ? '不过线' : '要另看'}{gfc ? `，2008 那样的危机里可能跌 ${Math.abs(gfc.mdd).toFixed(0)}%` : ''}。
+                {' '}<Link to="/invest/my-plan#ip-owner-objective-title">看评估</Link>
+              </li>
+            </ol>
+          </div>
+        </details>
+      </div>
+      <div id="cs-input-dates" className="cs-input-dates">
+        <InputDates current={current} />
+      </div>
     </section>
   )
 }

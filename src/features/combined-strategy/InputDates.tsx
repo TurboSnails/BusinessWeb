@@ -63,7 +63,7 @@ export default function InputDates({ current }: { current: CombinedStrategyFile[
   return (
     <details className="cs-now__dates cs-inputs" data-testid="cs-dates">
       <summary>
-        <span className="cs-now__dates-label">数据截至</span>
+        <span className="cs-now__dates-label">最早计分数据</span>
         {oldest ? (
           <span data-testid="cs-inputs-asof">
             {isoText(oldest.date)}：计分项里最旧的是「{oldest.labels.join('、')}」

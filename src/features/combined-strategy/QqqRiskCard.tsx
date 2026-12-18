@@ -1,4 +1,5 @@
 import React from 'react'
+import { OctagonAlert, Info } from 'lucide-react'
 import { loadErrorDetail } from '../../components/ui'
 import {
   MAIN_WINDOW,
@@ -77,6 +78,21 @@ function Problem({ reason, detail, onRetry, testId }: {
   )
 }
 
+function riskTone(state: QqqRiskState) {
+  if (state.status !== 'ready') return 'unknown'
+  return state.reading.triggered ? 'risk' : 'neutral'
+}
+
+export function QqqRiskLink({ state }: { state: QqqRiskState }) {
+  const tone = riskTone(state)
+  const label = tone === 'risk' ? '回撤预警' : tone === 'neutral' ? '未触发' :
+    state.status === 'loading' ? '读取中' : '待更新'
+  return <a className="cs-risk-link" data-signal={tone} href="#cs-qqq">
+    {tone === 'risk' ? <OctagonAlert size={15} aria-hidden="true"/> : <Info size={15} aria-hidden="true"/>}
+    QQQ {label} ↓
+  </a>
+}
+
 /** 纯展示，便于测试各状态 */
 export function QqqRiskView({ state, onRetry }: { state: QqqRiskState; onRetry: () => void }): JSX.Element {
   let body: React.ReactNode
@@ -109,9 +125,9 @@ export function QqqRiskView({ state, onRetry }: { state: QqqRiskState; onRetry: 
           data-triggered={r.triggered ? 'true' : 'false'}
         >
           {r.triggered ? (
-            <><strong>已触发</strong> 收盘在 {MAIN_WINDOW} 日线下，趋势偏弱，留意回撤</>
+            <><OctagonAlert size={18} aria-hidden="true"/><strong>已触发</strong> 收盘在 {MAIN_WINDOW} 日线下，趋势偏弱，留意回撤</>
           ) : (
-            <><strong>未触发</strong> 收盘仍在 {MAIN_WINDOW} 日线上，这不代表安全</>
+            <><Info size={18} aria-hidden="true"/><strong>未触发</strong> 收盘仍在 {MAIN_WINDOW} 日线上，这不代表安全</>
           )}
         </p>
         <Facts r={r} />
@@ -123,7 +139,7 @@ export function QqqRiskView({ state, onRetry }: { state: QqqRiskState; onRetry: 
   }
 
   return (
-    <aside className="cs-qqq" id="cs-qqq" aria-labelledby="cs-qqq-title" data-testid="cs-qqq" aria-busy={state.status === 'loading'}>
+    <aside className="cs-qqq" data-signal={riskTone(state)} id="cs-qqq" aria-labelledby="cs-qqq-title" data-testid="cs-qqq" aria-busy={state.status === 'loading'}>
       <div className="cs-qqq__head">
         <h2 id="cs-qqq-title">QQQ 回撤风险提醒</h2>
         <span className="cs-qqq__tag">辅助观察 · 不改仓位</span>

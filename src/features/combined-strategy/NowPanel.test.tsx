@@ -58,6 +58,8 @@ describe('NowPanel', () => {
     fireEvent.change(screen.getByLabelText('上限'), { target: { value: '70' } })
     expect(screen.getByTestId('mp-equity-cap-implied').textContent).toContain('60')
     expect(screen.getByTestId('cs-instruction').textContent).toContain('约 60%')
+    expect(screen.getByRole('meter').getAttribute('value')).toBe('60')
+    expect(screen.getByText('现金或短债 40%')).toBeTruthy()
     expect(screen.getByTestId('cs-instruction').textContent).toContain('你的上限 70%')
     expect(screen.getByTestId('mp-equity-cap-recommend').textContent).toBe('上限建议 100%（不设上限），为什么')
     expect(screen.getByRole('button', { name: '改回 100%' })).toBeTruthy()
@@ -97,4 +99,11 @@ describe('NowPanel', () => {
     expect(screen.getByTestId('mp-equity-cap-pending').textContent).toContain('月底可能变为约 85%')
     expect(screen.getByTestId('mp-equity-cap').textContent).toContain('官方档位 70%')
   })
+})
+
+it('历史读数不沿用当月均线提示，标明换算仅供回看', () => {
+  wrap(<NowPanel data={combinedStrategyFixture()} outdated watch={{ close: true, text: '月底降档', gap: 0 }}/>)
+  expect(screen.getByText('历史档位换算')).toBeTruthy()
+  expect(screen.queryByTestId('cs-now-watch')).toBeNull()
+  expect(screen.queryByText('按原档位持有')).toBeNull()
 })
