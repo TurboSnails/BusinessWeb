@@ -64,14 +64,7 @@
   "chg5": -0.26,
   "score": 2,
   "level": "偏弱",
-  "rsi": 48.2,
-  "checks": [
-   false,
-   false,
-   true,
-   true,
-   false
-  ]
+  "rsi": 48.2
  },
  "vane": {
   "stocks": [
