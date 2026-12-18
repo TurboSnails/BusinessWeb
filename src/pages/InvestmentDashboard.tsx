@@ -1,3 +1,4 @@
+import { CnObservation } from '../features/invest-desk/CnObservation'
 import React, { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { ArrowRight, BookmarkPlus, RefreshCw } from 'lucide-react'
@@ -73,7 +74,7 @@ function Single({ current, market, posture, refresh, ...controls }: {refresh:num
     </div>
     {writing && <div className="idk-block">
       <label>本周判断与下次要验证的事（选填）<textarea maxLength={240} rows={3} value={note} onChange={e=>setNote(e.target.value)}/></label>
-      <p>在本机保存当前市场的六维数据、情绪与成交榜单、全球压力读数{posture?.data && '、宏观攻守档位'}和笔记。不会保存策略监测、持仓或情景假设。</p>
+      <p>在本机保存当前市场的六维数据、情绪与成交榜单、全球压力读数{current?.cnContext && '、股息差和深证成指象限'}{posture?.data && '、宏观攻守档位'}和笔记。不会保存策略监测、持仓或情景假设。</p>
       <div className="idk-group"><button className="idk-action" onClick={save} disabled={!canSave}>确认保存</button>
         <button onClick={()=>setWriting(false)}>取消</button></div>
     </div>}
@@ -87,6 +88,7 @@ function Single({ current, market, posture, refresh, ...controls }: {refresh:num
       <Headline board={board} {...controls}>
         {!view && <DecisionBrief boards={[board]} posture={posture?.data === null ? null : posture?.data?.summary} refresh={refresh}/>}
       </Headline>
+      {market === 'cn' && (!view || board.cnContext) && <CnObservation board={board}/>}
       <Readings board={board} archived={!!view} previous={!view ? history.records[0] : undefined}>
         <GlobalStress signal={board.stress} archived={!!view}/>
         {view ? view.posture && <MacroPostureCard saved={view.posture}/> : posture && <MacroPostureCard live={posture}/>}

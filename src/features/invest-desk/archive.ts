@@ -1,3 +1,4 @@
+import { cnContextSchema } from './cnContext'
 import { z } from 'zod'
 import { isCalendarDate } from '../../utils/datasetEnvelope'
 import { postureSnapshot, type PostureSnapshot } from './posture'
@@ -16,6 +17,7 @@ const metric = z.object({
 })
 const internal = text.regex(/^\/(?![/\\])[^\\\s]*$/)
 const snapshot = z.object({
+  cnContext: cnContextSchema.optional(),
   mood: z.array(metric).max(4).optional(),
   rotation: z.array(metric).max(4).optional(),
   activity: z.array(z.object({

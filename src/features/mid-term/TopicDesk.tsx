@@ -2,7 +2,7 @@ import { ArrowRight, Bot, CalendarDays, Car, Columns3, Cpu, Dna, Microscope, Sea
 import { Link, useSearchParams } from 'react-router-dom'
 import { MID_TERM_THEMES as themes } from '../../data/midTermThemes'
 import { localDay } from '../../utils/date'
-import { ratingGroup } from '../research/rating'
+import { REVIEW_DAY, review, reviewLabel } from './review'
 import { briefs, companyAnchor, eventDay, matchesCompany } from './briefs'
 import './topic-desk.css'
 
@@ -16,7 +16,7 @@ const sectors = [...new Set(themes.map(t => briefs[t.id].sector))]
 const events = themes.flatMap(theme => theme.catalysts.map((event, index) => ({
   theme, event, index, day: eventDay(event.when, theme.asOf),
 })))
-const companies = themes.flatMap(theme => theme.companies.map(company => ({ theme, company })))
+const companies = themes.flatMap(theme => theme.companies.map(company => ({ theme, company, item: review(theme.id, company) })))
 
 export default function TopicDesk() {
   const [params, setParams] = useSearchParams()
@@ -34,7 +34,9 @@ export default function TopicDesk() {
     setParams(next, { replace: true, preventScrollReset: true })
   }
   const selected = themes.filter(t => !sector || briefs[t.id].sector === sector)
-  const matches = companies.filter(({ theme, company }) => (!topic || theme === topic) && matchesCompany(company, term))
+  const scope = params.get('rating') ?? ''
+  const candidates = companies.filter(({ theme, company }) => (!topic || theme === topic) && matchesCompany(company, term))
+  const matches = candidates.filter(({ item }) => scope === 'changed' ? item.changed : scope === 'met' ? item.reached : true)
   const today = localDay()
   const hits = events.filter(({ theme, event, day }) => (!topic || theme === topic) &&
     [event.what, event.watch, day ?? event.when].some(v => v.toLowerCase().includes(term.trim().toLowerCase())))
@@ -60,8 +62,13 @@ export default function TopicDesk() {
           {s || '全部'}<small>{themes.filter(t => !s || briefs[t.id].sector === s).length}</small>
         </button>)}
       </div>
+      <div className="topic-review">
+        <strong>{REVIEW_DAY} 评级复核</strong>
+        <button type="button" onClick={() => change({ view: 'companies', rating: 'changed', topic: '', find: '' })}>评级调整 {companies.filter(r => r.item.changed).length} 条 →</button>
+        <button type="button" onClick={() => change({ view: 'companies', rating: 'met', topic: '', find: '' })}>价格达线 {companies.filter(r => r.item.reached).length} 条 →</button>
+      </div>
       <div className="topic-ledger">
-        <div className="topic-row topic-row--head" aria-hidden="true"><span>题材与研究日期</span><span>重点跟踪</span><span>风险条件</span></div>
+        <div className="topic-row topic-row--head" aria-hidden="true"><span>题材与原研究日期</span><span>重点跟踪</span><span>风险条件</span></div>
         {selected.map(t => {
           const brief = briefs[t.id]
           const Icon = icons[t.id]
@@ -90,17 +97,27 @@ export default function TopicDesk() {
           {p.short}<small>{p.items.length}</small>
         </button>)}
       </div>}
-      <p className="topic-note" role="status">{calendar ? `${count} 项事件 · 按研究计划列出，具体时间和结果以公告为准。` : `${count} 条研究记录 · 含基金及跨题材记录，评级仅代表研究当日观点。`}</p>
-      {!count && <div className="topic-empty">没有匹配的{calendar ? '事件' : '公司'}。<button type="button" onClick={() => change({ topic: '', find: '', period: '' })}>清空筛选</button></div>}
+      {!calendar && <div className="topic-sectors" role="group" aria-label="按复核结果筛选">
+        {[
+          ['', '全部', candidates.length],
+          ['changed', '评级调整', candidates.filter(r => r.item.changed).length],
+          ['met', '价格达线', candidates.filter(r => r.item.reached).length],
+        ].map(([id, title, n]) => <button key={id} type="button" aria-pressed={scope === id} onClick={() => change({ rating: String(id) })}>{title} {n}</button>)}
+      </div>}
+      <p className="topic-note" role="status">{calendar ? `${count} 项事件 · 按研究计划列出，具体时间和结果以公告为准。` : `${REVIEW_DAY} 复核 · ${count} 条记录（含基金及跨题材）。达线仅指原模型盈亏比达到 2∶1，仍需核实经营条件。`}</p>
+      {!count && <div className="topic-empty">没有匹配的{calendar ? '事件' : '公司'}。<button type="button" onClick={() => change({ topic: '', find: '', period: '', rating: '' })}>清空筛选</button></div>}
       {calendar ? (period ? [period] : periods).map(({ label, items }) => items.length > 0 && <section className="topic-period" key={label}>
         <h3>{label} · {items.length}</h3>
         {items.map(({ theme, index, event, day }) => <Link className="topic-result" key={theme.id + index} to={theme.path + '#mt-event-' + index}>
           <span><strong>{day ?? event.when}</strong><small>{theme.title}</small></span>
           <span>{event.what}<small>{event.watch}</small></span><ArrowRight size={16} aria-hidden="true" />
         </Link>)}
-      </section>) : matches.map(({ theme, company: c }) => <Link className="topic-result" key={theme.id + c.code} to={theme.path + '#' + companyAnchor(c.code)}>
+      </section>) : matches.map(({ theme, company: c, item }) => <Link className="topic-result" key={theme.id + c.code} to={theme.path + '#' + companyAnchor(c.code)}>
         <span><strong>{c.name}</strong><small>{c.code}</small></span>
-        <span data-rating={ratingGroup(c.rating)}>{c.rating}<small>{theme.title} · {theme.asOf.slice(0, 10)}</small></span>
+        <span data-rating={item.group}>{item.changed && c.rating + ' → '}{item.rating}
+          <small>{theme.title} · {item.primary && item.primary.currency + ' ' + item.primary.value + ' · ' + item.primary.date}</small>
+          <small>{reviewLabel(item)}</small>
+        </span>
         <ArrowRight size={16} aria-hidden="true" />
       </Link>)}
     </>}

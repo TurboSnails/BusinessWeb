@@ -44,8 +44,8 @@ describe('中线题材', () => {
     const avoids = COMPANIES.filter((x) => x.rating === '回避')
     const avoidGroup = within(board).getByRole('region', { name: `回避（${avoids.length} 条）` })
     for (const c of avoids) expect(within(avoidGroup).getByText(c.name).closest('li')?.getAttribute('data-group')).toBe('avoid')
-    // 优先重估的几家归到「等待条件兑现」
-    const recheck = COMPANIES.filter((x) => x.note === '优先重估')
+    // ASML 已回到普通观察，台积电和泛林仍待重估
+    const recheck = COMPANIES.filter(x => x.code === 'TSM' || x.code === 'LRCX')
     expect(within(board).getByRole('region', { name: `等待条件兑现（${recheck.length} 条）` })).toBeTruthy()
     const counted = within(board).getAllByRole('button', { name: /\d+$/ }).reduce((sum, a) => sum + Number(a.textContent?.match(/(\d+)$/)?.[1] ?? 0), 0)
     expect(counted).toBe(within(board).getAllByRole('listitem').length)

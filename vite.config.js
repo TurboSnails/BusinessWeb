@@ -16,12 +16,13 @@ import { publicSlicesPlugin } from './vite-plugins/publicSlices.mjs'
 import { portfolioReplayPlugin } from './vite-plugins/portfolioReplay.mjs'
 import { forwardEtfsPlugin } from './vite-plugins/forwardEtfs.mjs'
 import { strategyHealthPlugin } from './vite-plugins/strategyHealth.mjs'
+import { cnDeskPlugin } from './vite-plugins/cnDesk.mjs'
 import { returnBenchmarksPlugin } from './vite-plugins/returnBenchmarks.mjs'
 import { indexPanoramaDirPlugin } from './vite-plugins/indexPanoramaDir.mjs'
 import { slimJsonPlugin } from './vite-plugins/slimJson.mjs'
 
 export default defineConfig({
-  plugins: [react(), slimJsonPlugin(), companyShardsPlugin(), companyListPlugin(), publicSlicesPlugin(), returnBenchmarksPlugin(), forwardEtfsPlugin(), strategyHealthPlugin(), portfolioReplayPlugin(), indexPanoramaDirPlugin(), { name: 'businessweb-market-api', configureServer(server) { server.middlewares.use(marketMiddleware) } },
+  plugins: [react(), slimJsonPlugin(), companyShardsPlugin(), companyListPlugin(), publicSlicesPlugin(), returnBenchmarksPlugin(), cnDeskPlugin(), forwardEtfsPlugin(), strategyHealthPlugin(), portfolioReplayPlugin(), indexPanoramaDirPlugin(), { name: 'businessweb-market-api', configureServer(server) { server.middlewares.use(marketMiddleware) } },
     { name: 'businessweb-macro-api', configureServer(server) { server.middlewares.use(macroMiddleware) } },
     { name: 'businessweb-ai-token-api', configureServer(server) { server.middlewares.use(rampMiddleware) } },
     { name: 'businessweb-indexes-api', configureServer(server) { server.middlewares.use(indexesMiddleware) } },

@@ -77,3 +77,7 @@
   .topic-name small { font-size: .72rem; }
   .topic-name { font-size: .94rem; }
 }
+.topic-review { display:flex; flex-wrap:wrap; align-items:center; gap:4px 14px; margin:0 0 14px; padding:8px 14px; background:var(--accent-soft); border-radius:var(--radius-md); font-size:.85rem; }
+.topic-review strong { margin-right:auto; }
+.topic-review button { padding:4px 0; min-height:34px; color:var(--accent-ink); font-weight:600; }
+@media(max-width:639px) { .topic-review strong { width:100%; } }

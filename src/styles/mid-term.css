@@ -292,3 +292,13 @@
   .mt-table tbody td:nth-child(n+3)::before { content: attr(data-label); color: var(--text-secondary); font-weight: 600; margin-right: 8px; }
   .mt-past { display: inline; margin-left: 8px; }
 }
+
+.mt-review-jump { display: inline-block; padding-top: 8px; font-size:.86rem; font-weight:600; color:var(--accent-ink); }
+.mt-co .mt-price, .mt-basis p, .mt-rules p { font-size:.83rem; margin:4px 0; line-height:1.65; }
+.mt-price, .mt-line { font-variant-numeric:tabular-nums; }
+.mt-co .mt-line { color:var(--text-secondary); font-size:.84rem; }
+.mt-co .mt-line[data-met="true"] { color:var(--accent-ink); }
+.mt-co .mt-basis { border-top:1px solid var(--border-subtle); margin-top:auto; font-size:.84rem; }
+.mt-co .mt-co__link { margin-top:0; }
+.mt-co .mt-co__rating { flex-wrap:wrap; }
+.mt-page .mt-cos { grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); }

@@ -4,9 +4,10 @@ import { ArrowRight } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 import { Page } from '../components/ui'
 import { midTermTheme, type MidTermTheme as Theme, type ThemeCompany, type ThemeLink } from '../data/midTermThemes'
-import { RATING_GROUP_ORDER, ratingGroup, type RatingGroup } from '../features/research/rating'
+import { RATING_GROUP_ORDER, type RatingGroup } from '../features/research/rating'
 import { briefs, companyAnchor, eventDay, matchesCompany } from '../features/mid-term/briefs'
 import { localDay } from '../utils/date'
+import { REVIEW_DAY, review, reviewLabel, type Review } from '../features/mid-term/review'
 import '../styles/mid-term.css'
 
 function LinkGrid({ items, label }: { items: ThemeLink[]; label: string }): JSX.Element {
@@ -72,28 +73,52 @@ const GROUP_INFO: Record<RatingGroup, { name: string; mark: string; hint: string
   watch: { name: '继续观察', mark: '○', hint: '关键证据或估值依据仍需补充。' },
   risky: { name: '高不确定性', mark: '△', hint: '结果分布很宽，需评估本金全部损失的可能性。' },
   avoid: { name: '回避', mark: '✕', hint: '原研究列出的风险尚未解除。' },
-  unrated: { name: '暂无评级', mark: '—', hint: '仅列出产业关联，尚无独立研究评级。' },
+  unrated: { name: '等待证据', mark: '—', hint: '需补充独立报价或事件证据。' },
+}
+
+function ReviewCard({ item, original, asOf }: { item: Review; original: ThemeCompany; asOf: string }) {
+  const { primary, others, reason, source, model, anchor } = item
+  const pct = (v: number) => (v * 100).toFixed(1) + '%'
+  return <>
+    {primary && <p className="mt-price"><b>{primary.currency} {primary.value}</b> · {primary.date}{others.length > 0 && ' · ' + primary.code}</p>}
+    <strong className="mt-line" data-met={item.reached}>{reviewLabel(item)}</strong>
+    <p className="mt-co__note">{reason}</p>
+    <details className="mt-basis">
+      <summary>报价、模型与原评级</summary>
+      {primary && [primary, ...others].map(q => <p key={q.code}>
+        <a href={q.url} target="_blank" rel="noreferrer">{q.source} · {q.code} ↗</a> {q.currency} {q.value}<br/>{q.time.replace('T', ' ')}
+      </p>)}
+      {model && primary && <>
+        <p>{anchor || '原情景 ' + asOf} · {primary.currency}<br/>
+          悲观 {model.bear} / 基准 {model.base}{model.bull !== undefined && ' / 乐观 ' + model.bull}</p>
+        <p>相对报价，悲观 {pct(model.downside)}，基准 {pct(model.upside)}。2∶1 价格线 {model.threshold.toFixed(2)}。</p>
+      </>}
+      {source && <a href={source} target="_blank" rel="noreferrer">查阅公司披露 ↗</a>}
+      <p>原评级 · {asOf} · {original.rating}</p><p>{original.note}</p>
+    </details>
+  </>
 }
 
 function CompanyBoard({ theme }: { theme: Theme }): JSX.Element {
   const { hash } = useLocation()
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState<RatingGroup | ''>('')
-  const groups = RATING_GROUP_ORDER.map((g) => ({ g, items: theme.companies.filter((c) => ratingGroup(c.rating) === g) })).filter((x) => x.items.length > 0)
+  const records = theme.companies.map(c => ({ c, item: review(theme.id, c) }))
+  const groups = RATING_GROUP_ORDER.map((g) => ({ g, items: records.filter(({ item }) => item.group === g) })).filter((x) => x.items.length > 0)
   const visible = groups.filter(({ g }) => !filter || filter === g)
-    .map(({ g, items }) => ({ g, items: items.filter(c => matchesCompany(c, query)) }))
+    .map(({ g, items }) => ({ g, items: items.filter(({ c }) => matchesCompany(c, query)) }))
     .filter(({ items }) => items.length)
   const count = visible.reduce((total, { items }) => total + items.length, 0)
-  const card = (c: ThemeCompany, g: RatingGroup) => (
+  const card = ({ c, item }: typeof records[number], g: RatingGroup) => (
     <li key={`${c.name}-${c.code}`} id={companyAnchor(c.code)} data-target={hash === '#' + companyAnchor(c.code) || undefined} className="mt-co" data-group={g}>
       <div className="mt-co__head">
         <strong className="mt-co__name">{c.name}</strong>
         <span className="mt-code">{c.code}</span>
       </div>
       <span className="mt-co__rating" data-group={g}>
-        <span aria-hidden="true">{GROUP_INFO[g].mark}</span> {c.rating}
+        <span aria-hidden="true">{GROUP_INFO[g].mark}</span> {item.changed && c.rating + ' → '}{item.rating}
       </span>
-      <p className="mt-co__note">{c.note}</p>
+      <ReviewCard item={item} original={c} asOf={theme.asOf.slice(0,10)}/>
       {c.to && (
         <Link to={c.to} className="mt-co__link" aria-label={`${c.name}的公司分析`}>
           公司分析 →
@@ -134,11 +159,12 @@ function CompanyBoard({ theme }: { theme: Theme }): JSX.Element {
 export function MidTermThemeView({ theme }: { theme: Theme }): JSX.Element {
   const brief = briefs[theme.id]
   const today = localDay()
+  const ratings = theme.companies.map(c => review(theme.id, c))
   return (
     <Page className="mt-page" variant="reading">
       <header className="mt-head">
         <h1>{theme.title}</h1>
-        <p className="mt-meta">研究截至 {theme.asOf} <span>观察期 {theme.window}</span></p>
+        <p className="mt-meta">原研究 {theme.asOf} <span>观察期 {theme.window}</span></p>
       </header>
       <InvestmentOutline label="题材研究目录" items={[
         { id: 'mt-thesis', label: '判断' },
@@ -152,8 +178,9 @@ export function MidTermThemeView({ theme }: { theme: Theme }): JSX.Element {
         <h2>{brief.focus}</h2>
         <p><strong>重点跟踪</strong>{brief.watch}</p>
         <p className="mt-risk"><strong>风险条件</strong>{brief.risk}</p>
+        <a className="mt-review-jump" href="#mt-companies">评级复核 {REVIEW_DAY} · {ratings.filter(x => x.changed).length} 条调整 · {ratings.filter(x => x.reached).length} 条价格达线 ↓</a>
         <details>
-          <summary>查看完整研究判断</summary>
+          <summary>查看原研究判断 · {theme.asOf.slice(0,10)}</summary>
           <p className="mt-thesis">{theme.thesis}</p>
         </details>
       </section>
@@ -185,12 +212,13 @@ export function MidTermThemeView({ theme }: { theme: Theme }): JSX.Element {
       </Section>
 
       <Section id="mt-companies" title="相关公司">
-        <p className="mt-meta">评级和估值截至 {theme.asOf}。最新价格与假设请查公司分析。</p>
+        <p className="mt-meta">复核 {REVIEW_DAY} · 供应商最后报价见各条记录。沿用原题材模型，按交易币种复算。仅供研究参考，不构成个人投资建议。</p>
+        <details className="mt-rules"><summary>评级与 2∶1 价格线怎么算？</summary>
+          <p>基准上涨空间 ÷ 悲观下跌空间。价格线为（基准价 + 2 × 悲观价）÷ 3。股价超出两者之间的区间时不报比例。距悲观价的下行不足或等于 5% 时，分母过小，单列待复核。</p>
+          <p>达线仅供筛查，经营、财报和政策条件仍须验证。调整按评级分组变化统计。标有公司披露的记录已补充经营依据，其余沿用原研究假设。情景价为敏感性测算，悲观价不代表保底。</p>
+        </details>
         <CompanyBoard key={theme.id} theme={theme} />
-        <p className="mt-valuation">
-          <strong>研究时点估值　</strong>
-          {theme.valuation}
-        </p>
+        <details className="mt-valuation"><summary>历史估值说明 · {theme.asOf.slice(0,10)}</summary>{theme.valuation}</details>
       </Section>
 
       <Section id="mt-sectors" title="细分方向">
