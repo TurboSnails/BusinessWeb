@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>观察盘与宏观温度 · 交互原型</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#252e2a;--sub:#596861;--line:#dfE4dd;--pine:#195544;--mint:#e3f1e9;--amber:#965013;--wheat:#fff3de;--blue:#315c89}
+body{margin:0;background:#f7f8f4;color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+header{background:#193c34;color:white}
+header div,main{width:min(1040px,94%);margin:auto}
+header div,nav,.row,summary,.spread,.switches{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header div{padding:8px 0;font-size:13px}
+select,button,a{font:inherit;cursor:pointer;color:var(--pine);border:0;text-decoration:none}
+button,a{background:none;padding:9px 1px;font-weight:600}
+select{padding:6px;border-radius:6px;background:#fff}
+button:hover,a:hover{text-decoration:underline}
+nav{justify-content:start;gap:28px;border-bottom:1px solid var(--line);margin:12px 0 20px}
+nav a{font-size:17px;color:var(--sub);border-bottom:3px solid transparent}
+nav a[aria-current]{color:var(--pine);border-color:var(--pine)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(21px,3vw,30px);line-height:1.4;letter-spacing:-.02em}h2{font-size:17px}h3{font-size:15px}
+p{margin-top:6px;color:var(--sub)}small,.muted{font-size:13px;color:var(--sub)}
+.panel{background:white;border:1px solid var(--line);padding:20px 22px;border-radius:14px;margin:14px 0}
+.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;align-items:start}
+.quote{display:grid;grid-template-columns:repeat(3,1fr);margin:18px 0}
+.quote div+div{border-left:1px solid var(--line);padding-left:16px}
+.quote b{display:block;font-size:clamp(19px,3vw,29px);letter-spacing:-.02em}
+.up{color:#af422e}.down{color:#14715b}
+.bar{height:10px;border-radius:8px;background:linear-gradient(to right,#b5523c 0 65%,#dadcd8 65% 68%,#29846c 68%);margin:10px 0 5px}
+.row{border-top:1px solid var(--line);padding:12px 0}
+.row:last-child{padding-bottom:0}
+.row b{text-align:right}
+.callout{background:var(--wheat);border:1px solid #ecd7b7;border-radius:12px;color:#774013;padding:16px 20px;margin:14px 0}
+.callout p{color:inherit}
+.callout.cool{background:#e9eff5;color:#305476;border-color:#cedce9}
+.tag{font-size:13px;display:inline-block;font-weight:600;padding:3px 8px;border-radius:5px;background:var(--mint);color:var(--pine);white-space:nowrap}
+.warn{background:var(--wheat);color:var(--amber)}
+.gray{background:#e8edf0;color:#465462}
+summary{cursor:pointer;list-style:none;font-weight:600;padding:7px 0}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'＋';margin-left:auto;color:var(--sub)}
+details[open]>summary:after{content:'－'}
+details p{font-size:14px;margin-bottom:8px}
+details+details{border-top:1px solid var(--line)}
+details.signal summary{display:grid;grid-template-columns:1fr auto auto 18px;gap:12px;padding:13px 0}
+.signal small{display:block;font-weight:400}
+.switches{justify-content:start;flex-wrap:wrap;gap:5px;margin-top:14px}
+.switches button{font-size:14px;padding:7px 13px;color:var(--sub);background:#ebeeea;border-radius:7px}
+.switches button[aria-pressed=true]{color:white;background:var(--pine)}
+footer{padding:12px 0 45px;color:var(--sub);font-size:13px}
+[hidden]{display:none!important}
+@media(max-width:767px){
+ body{font-size:14px}
+ .grid{display:block}
+ nav{margin:6px 0 14px;gap:20px}
+ nav a{font-size:16px}
+ .panel,.callout{padding:14px;margin:12px 0}
+ .quote{margin:12px 0}
+ .quote div+div{padding-left:8px}
+ small,.muted,header div,.tag{font-size:12px}
+ .switches button{padding:8px 10px}
+ details.signal summary{gap:6px;font-size:13px}
+ .spread{flex-wrap:wrap;gap:5px}
+}
+</style>
+<header><div><span>交互原型 · 模拟数据</span><select aria-label="切换演示情景" id="scenario">
+<option value="warning">行情上涨，宏观预警</option><option value="gap">行情缓存，信号缺失</option>
+<option value="old">宏观指标过期</option></select></div></header>
+<main>
+<nav aria-label="市场观察"><a href="#watch">观察盘</a><a href="#macro">宏观温度</a></nav>
+<div id="content"></div>
+<footer>仅演示信息布局与交互。行情、日期、仓位情景均为虚构，未读取个人计划。站内链接打开原有页面。</footer>
+</main>
+<script>
+const scenario=document.querySelector('#scenario')
+const content=document.querySelector('#content')
+const link=(path,text)=>'<a href="'+path+'" target="_blank" rel="noopener">'+text+' ↗</a>'
+const row=(text,value)=>'<div class="row"><span>'+text+'</span><b>'+value+'</b></div>'
+const fold=(title,text)=>'<details><summary>'+title+'</summary><p>'+text+'</p></details>'
+const sections=['总览','地区数据','周期','方法']
+const regions=[['美国宏观','us'],['中国宏观','cn'],['港股宏观','hk'],['美股市场','us-market'],['中国市场','cn-market']]
+const signals=[
+ ['VIX 波动率','23.8','日','12/17','20','30','预警'],
+ ['高收益债利差','425 bp','日','12/17','400 bp','600 bp','预警'],
+ ['初请失业金','21 万人','周','12/12','25 万人','30 万人','正常'],
+ ['萨姆规则','0.18','月','11/01','0.30','0.50','正常'],
+ ['区域银行跑输标普','1 周','周','12/11','2 周','4 周','正常'],
+ ['标普距高点回撤','6.3%','日','12/17','10%','20%','正常']
+]
+let tab=0, scrolls={watch:0,macro:0}, page='', opened=[]
+function risk(full,gap,old){
+ const heading=gap?'暂缓判断':old?'上次预警 · 待核实':'预警'
+ const detail=gap?'缺少信用利差，六项信号未齐。':old?'VIX 停留在 11/17，需先更新再判断。':'VIX 和信用利差均触及预警线。'
+ return `<div class="callout ${gap||old?'cool':''}">
+ <div class="spread"><h2>${full?'风险预算':'宏观温度'} · ${heading}</h2><small>${gap?'5/6 项':old?'1 项过期':'2 分 · 6/6 项'} · 12/18 核验</small></div>
+ <p>${detail}</p>
+ <p>仅影响主动额度与备用金，仓位目标由综合策略确定。</p>
+ ${full?(gap||old?'<p>请核实下方标记的读数，暂不展示阶段动作。</p>':'<p><b>规则提示</b>　暂停新增主动持仓，复核备用金。</p>'):'<a href="#macro" style="display:inline-block">查看六项依据 →</a>'}
+ </div>`
+}
+function watch(gap,old){
+ const quotes=[['沪深 300','+1.24%','15:00'],['恒生指数','+0.78%','16:00'],['标普 500','−0.42%','16:00']]
+ return `<h1>市场快览</h1>
+ <div class="grid"><div>
+ <section class="panel">
+ <div class="spread"><h2>三地指数</h2><span class="tag ${gap?'gray':''}">${gap?'缓存 · 12/16 · 更新失败':'收盘 · 交易所当地时间'}</span></div>
+ <div class="quote">${quotes.map(([name,value,time],i)=>`<div>${name}<b class="${i===2?'down':'up'}">${value}</b><small>${gap?'12/16':i===2?'12/17':'12/18'} ${time}</small></div>`).join('')}</div>
+ <div class="spread"><b>A 股上涨占比　65%</b><small>12/18 收盘复盘</small></div>
+ <div class="bar" role="img" aria-label="上涨65%，平盘3%，下跌32%"></div>
+ <div class="spread muted"><span>上涨 3,250</span><span>平盘 150</span><span>下跌 1,600</span></div>
+ </section>
+ ${risk(false,gap,old)}
+ </div><div>
+ <section class="panel"><div class="spread"><h2>盘面变化</h2><small>12/18 复盘</small></div>
+ ${row('A 股上涨占比','较上日增加 12 个百分点')}${row('资金净流入居首','电子')}${row('资金净流出居首','银行')}
+ <div class="spread">${link('/pulse','全球行情')}${link('/daily-analysis','每日复盘')}</div></section>
+ <section class="panel">
+ ${fold('期权情绪 · 12/17','股票看跌 / 看涨比 0.78，标普看跌 / 看涨比 1.12。')}
+ ${fold('个人风险 · 未连接个人计划','关联计划后可查看现金、三地股票占比和压力测试。演示不读取真实数据。')}
+ </section></div></div>
+ <div class="spread">${link('/invest/dashboard','查看决策建议')}${link('/invest/strategy','核对仓位规则')}</div>`
+}
+function signalList(gap,old){
+ return signals.map(([name,value,frequency,date,yellow,red,state],i)=>{
+   const missing=gap&&i===1,stale=old&&i===0
+   const status=missing?'缺失':stale?'过期':state
+   return `<details class="signal"><summary><span>${name}<small>${frequency}频 · ${missing?'无观测值':stale?'11/17':date}</small></span><b>${missing?'—':value}</b><span class="tag ${stale||missing?'gray':i<2?'warn':''}">${status}</span></summary>
+   <p>预警线 ${yellow}，危险线 ${red}。${missing||stale?'数据待核实。':i<2?'达到预警线，计 1 分。':'低于预警线，计 0 分。'}</p></details>`
+ }).join('')
+}
+function macro(gap,old){
+ const body=[
+ `<div class="grid"><div>${risk(true,gap,old)}
+ <section class="panel"><h2>与仓位规则的关系</h2><p>${gap||old?'宏观数据待核实，暂不推断阶段变化。美股仓位规则可单独查看。':'综合策略的「偏进攻」描述美股配置。风险预算预警约束新增主动持仓，两者可以同时成立。'}</p>${link('/invest/strategy','查看综合策略')}</section></div>
+ <section class="panel"><div class="spread"><h2>六项美国风险信号</h2><small>点开查看阈值</small></div>${signalList(gap,old)}</section></div>
+ <div class="panel">${fold('资产参照与地区概览','美元、黄金、白银、原油及中美港各项摘要收在此处。完整数据从地区数据页签进入。')}${fold('AI 解读','解读独立展开，并注明生成日期和使用的数据版本。')}</div>`,
+ '<section class="panel"><h2>宏观指标</h2>'+regions.map(([name,id],i)=>(i===3?'<h2 style="margin-top:18px">市场指标</h2>':'')+row(name,link('/monitor?tab='+id,'查看原页'))).join('')+'</section>',
+ '<section class="panel">'+row('牛熊周期',link('/monitor?tab=market-cycle','查看市场信号'))+row('周期位置',link('/monitor?tab=cycles','查看周期分析'))+'</section>',
+ '<section class="panel"><h2>风险预算的判定规则</h2><p>每项正常计 0 分，预警计 1 分，危险计 2 分。六项齐全后按总分判断。</p>'+row('常态','0–1 分')+row('预警','2–4 分')+row('防御','5–7 分')+row('危机','8–12 分')+link('/monitor?tab=method','查看完整方法')+'</section>'
+ ]
+ return '<h1>宏观温度</h1><div class="switches" role="group" aria-label="宏观内容">'+sections.map((name,i)=>'<button data-tab="'+i+'" aria-pressed="'+(i===tab)+'">'+name+'</button>').join('')+'</div>'+body[tab]+'<a href="#watch">← 返回观察盘</a>'
+}
+function render(){
+ const gap=scenario.value==='gap',old=scenario.value==='old'
+ document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+page?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))
+ content.innerHTML=page==='watch'?watch(gap,old):macro(gap,old)
+}
+function route(){
+ if(page){
+   scrolls[page]=window.scrollY
+   if(page==='watch') opened=Array.from(content.querySelectorAll('details'),d=>d.open)
+ }
+ page=location.hash==='#macro'?'macro':'watch'
+ render()
+ if(page==='watch') content.querySelectorAll('details').forEach((d,i)=>d.open=!!opened[i])
+ window.scrollTo(0,scrolls[page])
+}
+history.scrollRestoration='manual'
+window.addEventListener('hashchange',route)
+scenario.onchange=()=>{tab=0;scrolls={watch:0,macro:0};opened=[];render();window.scrollTo(0,0)}
+content.onclick=e=>{
+ if(e.target.dataset.tab!==undefined){
+   tab=Number(e.target.dataset.tab)
+   render()
+   content.querySelectorAll('button')[tab].focus({preventScroll:true})
+ }else if(e.target.getAttribute('href')==='#macro'){
+   tab=0
+   scrolls.macro=0
+ }
+}
+route()
+</script>
+</html>
