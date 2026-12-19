@@ -21,3 +21,9 @@ test('quotes match by code, reject partial, stale, duplicate, mismatched and inv
     assert.throws(() => parse(a + bad))
   }
 })
+
+test('after the close, NYSE auction stamps (16:05:51) and Nasdaq stamps (16:00:02) form one batch', () => {
+  const batch = parseQuotes(line('MSFT', 452, '16:00:02') + line('AXP', 302, '16:05:51'), ['MSFT', 'AXP'])
+  assert.equal(batch.asOf, '2026-12-16 16:05:51')
+  assert.throws(() => parseQuotes(line('MSFT', 452, '15:40:00') + line('AXP', 302, '16:05:51'), ['MSFT', 'AXP']))
+})

@@ -3,6 +3,8 @@ name: Update portfolio prices
 on:
   schedule:
     - cron: '45 22 * * 1-5'
+    # 补跑：排程常晚到美东晚间，Yahoo 当日 K 线有时还没出，次日 10:00 UTC 再取一次；无变化不提交
+    - cron: '0 10 * * 2-6'
   workflow_dispatch:
 
 permissions:
@@ -38,7 +40,7 @@ jobs:
         id: holdings
         continue-on-error: true
         run: |
-          if [ "$(date -u +%u)" = 5 ] || [ "${{ github.event_name }}" = workflow_dispatch ]; then
+          if { [ "$(date -u +%u)" = 5 ] && [ "${{ github.event.schedule }}" != '0 10 * * 2-6' ]; } || [ "${{ github.event_name }}" = workflow_dispatch ]; then
             node scripts/portfolio-cn-funds.mjs
             node scripts/portfolio-full-funds.mjs
           fi
@@ -46,7 +48,7 @@ jobs:
         id: recent
         continue-on-error: true
         run: |
-          if [ "$(date -u +%u)" = 5 ] || [ "${{ github.event_name }}" = workflow_dispatch ]; then
+          if { [ "$(date -u +%u)" = 5 ] && [ "${{ github.event.schedule }}" != '0 10 * * 2-6' ]; } || [ "${{ github.event_name }}" = workflow_dispatch ]; then
             node scripts/portfolio-replay-prices.mjs --recent
           fi
       - name: Refresh ECB exchange rates for risk contributions

@@ -20,7 +20,9 @@ export function parseQuotes(text, expected = symbols) {
   times.sort()
   const asOf = times.at(-1)
   const seconds = stamp => Date.parse(stamp.replace(' ', 'T') + 'Z') / 1000
-  if (times.length !== expected.length || !(seconds(asOf) - seconds(times[0]) <= 300) ||
+  // 收盘后纳斯达克报价停在 16:00:02，纽交所（TSM、AXP）的收盘集合竞价停在 16:05 后，同批相差约 6 分钟；
+  // 15 分钟足以容纳，仍能挡住某只停在更早时刻的报价。
+  if (times.length !== expected.length || !(seconds(asOf) - seconds(times[0]) <= 900) ||
       times[0].slice(0, 10) !== asOf.slice(0, 10)) throw new Error('Incomplete quote batch')
   return { asOf, prices, previousClose }
 }
