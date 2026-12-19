@@ -1,4 +1,12 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+// K 线工作台（design：openspec/changes/upgrade-chart-workbench）。
+// 生效范围：这是同一个组件，被三处使用——
+//   1. 美股数据中心「个股」页签（/invest/us-data?tab=stock）与公司研究「个股查询」（/research-notes?tab=lookup）都经
+//      StockLookup 加载 variant='full'：指标面板、读数栏、对数坐标、区间预设、全屏、网址参数 ind / cmp / log / range 在两处同样生效，
+//      都只用该入口已经取到的同一批 lookup-bars K 线计算，不增加上游请求；cmp 在比较开关关闭时只提示、不取比较数据。
+//   2. 公司详情页经 company-chart/CompactChart 加载 variant='compact'：数据由适配器读 kind=candles（与原 LwChart 同一请求与范围），
+//      固定日 / 周线、MA + 成交量、情景价位线；不读写网址、没有指标面板、没有比较、不往前翻页。
+// 新入口与叠加比较的开关在 src/features/chart-kernel/sources.ts（默认全关）。
+import React, { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import type {
   IChartApi,
@@ -12,22 +20,27 @@ import type {
   BusinessDay,
 } from 'lightweight-charts'
 import { Dialog } from '../../../components/ui/Dialog'
+import { MQ } from '../../../styles/breakpoints'
+import {
+  COMPARE_PENDING_NOTE, LOG_DISABLED_NOTE, RANGE_LABEL, RANGE_PRESETS,
+  alignCompare, alignKey, alignUnitOf, commonMaCrosses, compareAllowed, compareBase, compareGuard, describeInstance, isRangePreset,
+  parseCmp, parseInd, rangeStartIndex, serializeInd, toPercent, volumeSpikes,
+  type AlignedCompare, type IndicatorInstance, type IndicatorKey, type RangePreset,
+} from '../../chart-kernel'
 import { withAlpha } from '../../company-chart/lwModel'
 import { token } from '../../company-chart/lwTheme'
-import { riseFallTokens } from '../marketTone'
-import type { Bar, NewsItem, StockLookupApi, Timeframe } from '../types'
+import { lookupMarketOf, riseFallTokens } from '../marketTone'
+import type { Bar, BarsPage, NewsItem, StockLookupApi, Timeframe } from '../types'
 import { TIMEFRAMES } from '../types'
+import CompareBar, { type CompareLegendItem } from './CompareBar'
+import IndicatorPanel from './IndicatorPanel'
 import {
-  MA_OPTIONS,
-  commonMaCrosses,
-  macd as calcMacd,
-  sma,
-  volumeSpikes,
-  type MaPeriod,
-} from './indicators'
-import { loadChartSettings, saveChartSettings, type ChartSettings } from './settings'
+  DEFAULT_CHART_SETTINGS, loadChartSettings, saveChartSettings, withIndicators, type ChartSettings,
+} from './settings'
 import {
+  INTRADAY,
   TF_LABEL,
+  exchangeCalendarDate,
   fmtPrice,
   fmtVolume,
   formatBarTime,
@@ -38,6 +51,7 @@ import {
   toChartTime,
 } from './time'
 import { VOLUME_PROFILE_NOTE, binCountForHeight, computeVolumeProfile, type VolumeProfileResult } from './volumeProfile'
+import { buildPlan, fmtIndicatorValue, fmtPct, paneStretch, type ChartPlan } from './workbenchModel'
 import './chart-workbench.css'
 
 /** Playwright / 调试钩子：价位成交量像素对齐验收 */
@@ -61,13 +75,26 @@ const VISIBLE_BARS: Record<Timeframe, number> = {
   '1m': 120, '5m': 120, '15m': 120, '30m': 120, '1h': 120, '4h': 100, '1d': 120, '1w': 104, '1mo': 60,
 }
 
-const MA_COLOR: Record<number, string> = {
-  5: '--system-teal',
-  10: '--system-yellow',
-  20: '--accent',
-  60: '--system-purple',
-  120: '--warm-ink',
-  250: '--text-secondary',
+/** 公司详情紧凑模式：默认 MA20 / MA60 + 成交量（与原 LwChart 相同的两条均线） */
+export const COMPACT_INDICATORS: readonly IndicatorInstance[] = [
+  { key: 'sma', params: { periods: [20, 60] } },
+  { key: 'vol', params: {} },
+]
+
+const ADJUSTMENT_LABEL: Record<BarsPage['adjustment'], string> = {
+  split: '拆股调整（不含分红）',
+  qfq: '前复权',
+  none: '不复权',
+}
+
+/** 研究价位线（公司详情紧凑模式的情景价、DCF 价） */
+export interface ChartPriceLine {
+  value: number
+  title: string
+  colorToken: string
+  dash: 'dashed' | 'dotted'
+  /** 纵轴自动范围是否包含这条线 */
+  inAutoscale: boolean
 }
 
 function asSeriesTime(tSec: number, timezone: string, tf: Timeframe): Time {
@@ -111,39 +138,94 @@ type LoadState =
   | { status: 'empty'; reason: string }
   | { status: 'ready' }
 
+interface IndSeries {
+  key: IndicatorKey
+  lineId: string
+  series: ISeriesApi<'Line'> | ISeriesApi<'Histogram'>
+}
+
 interface ChartHandles {
   chart: IChartApi
-  candles: ISeriesApi<'Candlestick'>
-  volume: ISeriesApi<'Histogram'> | null
-  dif: ISeriesApi<'Line'> | null
-  dea: ISeriesApi<'Line'> | null
-  hist: ISeriesApi<'Histogram'> | null
-  mas: Map<number, ISeriesApi<'Line'>>
+  /** 比较模式下为 null（主标的改画收盘价折线） */
+  candles: ISeriesApi<'Candlestick'> | null
+  mainLine: ISeriesApi<'Line'> | null
+  cmpLines: Map<string, ISeriesApi<'Line'>>
+  ind: IndSeries[]
   markers: ISeriesMarkersPluginApi<Time>
+  paneCount: number
   lib: Lib
 }
 
-export default function ChartWorkbench(props: {
+type CmpState = { status: 'loading' } | { status: 'error' } | { status: 'ready'; bars: Bar[]; timezone: string }
+
+interface CompareView {
+  mainPct: (number | null)[]
+  items: { symbol: string; pct: (number | null)[]; base: number | null; late: boolean }[]
+}
+
+/** 窄屏（≤ 640，src/styles/breakpoints.ts 的 sm）：工具栏只留周期、指标、全屏，其余收进底部弹层 */
+function useNarrow(): boolean {
+  const query = MQ.sm
+  const get = () => {
+    try { return typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia(query).matches } catch { return false }
+  }
+  const [narrow, setNarrow] = useState(get)
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return
+    let mq: MediaQueryList
+    try { mq = window.matchMedia(query) } catch { return }
+    const on = () => setNarrow(mq.matches)
+    mq.addEventListener?.('change', on)
+    return () => mq.removeEventListener?.('change', on)
+  }, [query])
+  return narrow
+}
+
+export interface ChartWorkbenchProps {
   symbol: string
-  api: Pick<StockLookupApi, 'bars'>
+  /** 个股查询的行情接口（lookup-bars）；紧凑模式改用 dataSource */
+  api?: Pick<StockLookupApi, 'bars'>
+  /** 数据适配器：给了就用它取 K 线（公司详情读 kind=candles 的适配器，见 ./candlesSource.ts） */
+  dataSource?: Pick<StockLookupApi, 'bars'>
   timezone: string
   news?: NewsItem[]
   onSelectNews?: (id: string) => void
   loadLib?: () => Promise<Lib>
-}): JSX.Element {
-  const { symbol, api, timezone, news = [], onSelectNews, loadLib = loadLightweightCharts } = props
-  const [params, setParams] = useSearchParams()
-  const rawTf = params.get('tf')
-  const tf: Timeframe = isTimeframe(rawTf) ? rawTf : '1d'
+  variant?: 'full' | 'compact'
+  /** 紧凑模式：情景价位线 */
+  priceLines?: readonly ChartPriceLine[]
+  /** 图表的读屏名称（默认「代码 周期 K 线图」） */
+  ariaLabel?: string
+  /** 测试用：覆盖 sources.ts 的比较开关（页面不传，默认按市场开关，全部关闭） */
+  compareEnabled?: boolean
+}
 
-  const setTf = useCallback((next: Timeframe) => {
+export default function ChartWorkbench(props: ChartWorkbenchProps): JSX.Element {
+  const {
+    symbol, api, dataSource, timezone, news = [], onSelectNews, loadLib = loadLightweightCharts,
+    variant = 'full', priceLines, ariaLabel, compareEnabled,
+  } = props
+  const isCompact = variant === 'compact'
+  const source = (dataSource ?? api) as Pick<StockLookupApi, 'bars'>
+  const [params, setParams] = useSearchParams()
+  const [compactTf, setCompactTf] = useState<Timeframe>('1d')
+  const rawTf = isCompact ? null : params.get('tf')
+  const tf: Timeframe = isCompact ? compactTf : isTimeframe(rawTf) ? rawTf : '1d'
+  const intraday = INTRADAY.has(tf)
+  const narrow = useNarrow()
+
+  const patchUrl = useCallback((fn: (p: URLSearchParams) => void) => {
     setParams(prev => {
       const n = new URLSearchParams(prev)
-      if (next === '1d') n.delete('tf')
-      else n.set('tf', next)
+      fn(n)
       return n
     }, { replace: true })
   }, [setParams])
+
+  const setTf = useCallback((next: Timeframe) => {
+    if (isCompact) { setCompactTf(next); return }
+    patchUrl(n => { if (next === '1d') n.delete('tf'); else n.set('tf', next) })
+  }, [isCompact, patchUrl])
 
   const [settings, setSettings] = useState<ChartSettings>(() => loadChartSettings())
   const [newsOn, setNewsOn] = useState(() => loadChartSettings().newsMarkers)
@@ -151,6 +233,7 @@ export default function ChartWorkbench(props: {
   const [bars, setBars] = useState<Bar[]>([])
   /** 与 bars 同步的周期；切 tf 瞬间旧 bars 尚未清空时禁止建图，避免日线把分钟线压成同一 BusinessDay */
   const [dataTf, setDataTf] = useState<Timeframe | null>(null)
+  const [adjustment, setAdjustment] = useState<BarsPage['adjustment'] | null>(null)
   const [hasMore, setHasMore] = useState(true)
   const [state, setState] = useState<LoadState>({ status: 'loading' })
   const [lib, setLib] = useState<Lib | null>(null)
@@ -160,17 +243,52 @@ export default function ChartWorkbench(props: {
   const [fullscreen, setFullscreen] = useState(false)
   const [newsTip, setNewsTip] = useState<{ x: number; y: number; ids: string[]; titles: string[] } | null>(null)
   const [loadingMore, setLoadingMore] = useState(false)
-  /** 结构变更（副图/均线集合）时重建图表 */
-  const structureKey = `${settings.volume}|${settings.macd}|${settings.ma.join(',')}`
+  const [cmpData, setCmpData] = useState<Record<string, CmpState>>({})
+  const [compareView, setCompareView] = useState<CompareView | null>(null)
+
+  // ── 网址状态（紧凑模式不读写网址）──
+  const rawInd = isCompact ? null : params.get('ind')
+  const urlInd = useMemo(() => (rawInd == null ? null : parseInd(rawInd)), [rawInd])
+  const logOn = !isCompact && params.get('log') === '1'
+  const rawRange = isCompact ? null : params.get('range')
+  const rangeParam: RangePreset | null = isRangePreset(rawRange) ? rawRange : null
+  const rawCmp = isCompact ? null : params.get('cmp')
+  const cmpList = useMemo(() => parseCmp(rawCmp, symbol), [rawCmp, symbol])
+  const cmpKey = cmpList.join(',')
+  const mainMarket = lookupMarketOf(symbol)
+  const compareOn = !isCompact && (compareEnabled ?? compareAllowed([mainMarket, ...cmpList.map(lookupMarketOf)]))
+  const guard = compareGuard(intraday, mainMarket, cmpList.map(lookupMarketOf))
+  const compareActive = compareOn && cmpList.length > 0 && guard.ok
+
+  /** 网址里有 ind 时以网址为准，不覆盖本机设置；用户改动后才写回本机 */
+  const indicators: readonly IndicatorInstance[] = isCompact ? COMPACT_INDICATORS : urlInd ? urlInd.instances : settings.indicators
+  const indicatorsKey = JSON.stringify(indicators)
+
+  const dayKey = useCallback((t: number) => exchangeCalendarDate(t, timezone), [timezone])
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const plan: ChartPlan = useMemo(() => buildPlan(bars, indicators, { intraday, dayKey }), [bars, indicatorsKey, intraday, dayKey])
+  const skippedMap = useMemo(() => new Map(plan.skipped.map(s => [s.inst.key, s.reason] as const)), [plan])
+  const smaPeriods = useMemo(() => {
+    const inst = indicators.find(i => i.key === 'sma')
+    return inst && Array.isArray(inst.params.periods) ? inst.params.periods : []
+  }, [indicators])
+
+  const priceLinesKey = JSON.stringify(priceLines ?? [])
+  /** 结构变更（线的集合、比较、价位线）时重建图表 */
+  const structureKey = `${plan.structure}|${compareActive ? `cmp:${cmpKey}` : ''}|${isCompact ? priceLinesKey : ''}`
 
   const rootRef = useRef<HTMLDivElement>(null)
   const hostRef = useRef<HTMLDivElement>(null)
+  const fsBtnRef = useRef<HTMLButtonElement>(null)
+  const indBtnRef = useRef<HTMLButtonElement>(null)
   const handlesRef = useRef<ChartHandles | null>(null)
   const barsRef = useRef<Bar[]>([])
   const hasMoreRef = useRef(true)
   const loadingMoreRef = useRef(false)
   const loadGen = useRef(0)
   const prependRef = useRef(0) // 待应用到可见范围的左拼接根数
+  /** 重建图表（加减指标）前的可见区间：同一标的、同一周期、根数不变时恢复，不跳回默认区间 */
+  const lastRangeRef = useRef<{ key: string; len: number; range: LogicalRange } | null>(null)
   /** 价位成交量重算按帧合并：拖动 / 缩放时每帧最多算一次 */
   const vpFrame = useRef<number | null>(null)
   /** 可见区间与档数不变时复用分档结果，只重算像素（价格轴拖动、改高度） */
@@ -183,9 +301,12 @@ export default function ChartWorkbench(props: {
   const newsOnRef = useRef(newsOn)
   const timezoneRef = useRef(timezone)
   const tfRef = useRef(tf)
+  const planRef = useRef(plan)
   const vpProfileRef = useRef<VolumeProfileResult | null>(null)
   /** 当前筹码区布局是按哪一个「价格 → 像素」映射排的（scaleSig）；纵向缩放跟随拿现值和它比 */
   const vpSigRef = useRef('')
+  const compareTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const alignedRef = useRef<Map<string, AlignedCompare>>(new Map())
 
   barsRef.current = bars
   hasMoreRef.current = hasMore
@@ -195,11 +316,13 @@ export default function ChartWorkbench(props: {
   newsOnRef.current = newsOn
   timezoneRef.current = timezone
   tfRef.current = tf
+  planRef.current = plan
 
   // 沪深港红涨绿跌（--up/--down）；美股绿涨红跌（--system-green/--system-red）
   const toneTokens = riseFallTokens(symbol)
   const rise = token(toneTokens.rise)
   const fall = token(toneTokens.fall)
+  const vpEnabled = !isCompact && !compareActive && settings.volumeProfile
 
   const patchSettings = (patch: Partial<ChartSettings>) => {
     setSettings(prev => {
@@ -207,6 +330,16 @@ export default function ChartWorkbench(props: {
       saveChartSettings(next)
       return next
     })
+  }
+
+  /** 用户改了指标：写回本机（同步旧字段）并写进网址 ind，便于分享 */
+  const setIndicators = (next: IndicatorInstance[]) => {
+    setSettings(prev => {
+      const s = withIndicators(prev, next)
+      saveChartSettings(s)
+      return s
+    })
+    if (!isCompact) patchUrl(n => n.set('ind', serializeInd(next)))
   }
 
   const reload = useCallback(() => {
@@ -222,10 +355,11 @@ export default function ChartWorkbench(props: {
     vpProfileRef.current = null
     vpCacheRef.current = null
     prependRef.current = 0
-    Promise.all([loadLib(), api.bars(symbol, tf, undefined, ac.signal)])
+    Promise.all([loadLib(), source.bars(symbol, tf, undefined, ac.signal)])
       .then(([chartLib, page]) => {
         if (gen !== loadGen.current) return
         setLib(chartLib)
+        setAdjustment(page.adjustment ?? null)
         if (!page.bars.length) {
           setBars([])
           setDataTf(null)
@@ -240,7 +374,8 @@ export default function ChartWorkbench(props: {
         }
         setBars(page.bars)
         setDataTf(page.tf)
-        setHasMore(page.hasMore)
+        // 紧凑模式不往前翻页
+        setHasMore(isCompact ? false : page.hasMore)
         setState({ status: 'ready' })
       })
       .catch(e => {
@@ -248,12 +383,12 @@ export default function ChartWorkbench(props: {
         setState({ status: 'error', message: e instanceof Error ? e.message : '行情暂时无法获取' })
       })
     return () => { ac.abort() }
-  }, [symbol, tf, api, loadLib])
+  }, [symbol, tf, source, loadLib, isCompact])
 
   useEffect(() => reload(), [reload]) // reload 自身返回 abort cleanup
 
   const loadOlder = useCallback(async () => {
-    if (loadingMoreRef.current || !hasMoreRef.current) return
+    if (isCompact || loadingMoreRef.current || !hasMoreRef.current) return
     const cur = barsRef.current
     if (!cur.length) return
     loadingMoreRef.current = true
@@ -261,7 +396,7 @@ export default function ChartWorkbench(props: {
     const before = cur[0].t
     const gen = loadGen.current
     try {
-      const page = await api.bars(symbol, tf, before)
+      const page = await source.bars(symbol, tf, before)
       if (gen !== loadGen.current) return
       if (!page.bars.length) {
         setHasMore(false)
@@ -282,11 +417,40 @@ export default function ChartWorkbench(props: {
       loadingMoreRef.current = false
       setLoadingMore(false)
     }
-  }, [api, symbol, tf])
+  }, [source, symbol, tf, isCompact])
   loadOlderRef.current = loadOlder
+
+  // ── 叠加比较取数：只在比较开关打开且有 cmp 时发生（开关默认关，见 chart-kernel/sources.ts）──
+  useEffect(() => {
+    if (!compareActive || state.status !== 'ready') { setCmpData({}); return }
+    const ac = new AbortController()
+    const init: Record<string, CmpState> = {}
+    for (const sym of cmpList) init[sym] = { status: 'loading' }
+    setCmpData(init)
+    for (const sym of cmpList) {
+      source.bars(sym, tf, undefined, ac.signal)
+        .then(page => { if (!ac.signal.aborted) setCmpData(prev => ({ ...prev, [sym]: { status: 'ready', bars: page.bars, timezone: page.timezone } })) })
+        .catch(() => { if (!ac.signal.aborted) setCmpData(prev => ({ ...prev, [sym]: { status: 'error' } })) })
+    }
+    return () => ac.abort()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [compareActive, cmpKey, tf, source, state.status])
 
   const closes = useMemo(() => bars.map(b => b.c), [bars])
   const volumes = useMemo(() => bars.map(b => b.v), [bars])
+
+  // 比较标的按主标的时间轴对齐（休市不前向填充）
+  const aligned = useMemo(() => {
+    const map = new Map<string, AlignedCompare>()
+    if (!compareActive) return map
+    for (const sym of cmpList) {
+      const d = cmpData[sym]
+      if (d?.status === 'ready') map.set(sym, alignCompare(bars, timezone, d.bars, d.timezone, alignUnitOf(tf)))
+    }
+    return map
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [compareActive, cmpKey, cmpData, bars, timezone, tf])
+  alignedRef.current = aligned
 
   // 新闻按 K 索引缓存，供点击/悬停
   useEffect(() => {
@@ -300,43 +464,65 @@ export default function ChartWorkbench(props: {
   function applyPaneHeights(chart: IChartApi, ratio: number) {
     const panes = chart.panes()
     if (panes.length < 2) return
-    const mainStretch = Math.max(0.4, 1 - ratio)
-    const subEach = ratio / (panes.length - 1)
-    panes[0].setStretchFactor(mainStretch)
-    for (let i = 1; i < panes.length; i++) panes[i].setStretchFactor(subEach)
+    const height = hostRef.current?.clientHeight ?? 0
+    const stretch = paneStretch(panes.length - 1, ratio, height)
+    panes.forEach((p, i) => p.setStretchFactor(stretch[i] ?? stretch[stretch.length - 1]))
   }
 
-  function pushSeriesData(h: ChartHandles, all: Bar[], s: ChartSettings) {
-    const cs = all.map(b => b.c)
+  function pushSeriesData(h: ChartHandles, all: Bar[], p: ChartPlan) {
     const { rise: riseToken, fall: fallToken } = riseFallTokens(symbol)
     const riseC = token(riseToken)
     const fallC = token(fallToken)
     const tz = timezoneRef.current
     const curTf = tfRef.current
-    const tOf = (sec: number): Time => asSeriesTime(sec, tz, curTf)
-    h.candles.setData(all.map(b => ({ time: tOf(b.t), open: b.o, high: b.h, low: b.l, close: b.c })))
-    if (h.volume) {
-      h.volume.setData(all.map(b => ({
-        time: tOf(b.t),
-        value: b.v,
-        color: b.c >= b.o ? withAlpha(riseC, 0.5) : withAlpha(fallC, 0.5),
-      })))
+    const times = all.map(b => asSeriesTime(b.t, tz, curTf))
+    h.candles?.setData(all.map((b, i) => ({ time: times[i], open: b.o, high: b.h, low: b.l, close: b.c })))
+    const lineData = new Map<string, (number | null)[]>()
+    for (const inst of [...p.overlays, ...p.panes]) for (const l of inst.lines) lineData.set(`${inst.inst.key}:${l.id}`, l.data)
+    for (const s of h.ind) {
+      const data = lineData.get(`${s.key}:${s.lineId}`)
+      if (!data) continue
+      if (s.key === 'vol') {
+        s.series.setData(all.map((b, i) => ({
+          time: times[i],
+          value: b.v,
+          color: b.c >= b.o ? withAlpha(riseC, 0.5) : withAlpha(fallC, 0.5),
+        })))
+      } else if (s.lineId === 'hist') {
+        s.series.setData(data.flatMap((v, i) => v == null ? [] : [{
+          time: times[i],
+          value: v,
+          color: v >= 0 ? withAlpha(riseC, 0.55) : withAlpha(fallC, 0.55),
+        }]))
+      } else {
+        s.series.setData(data.flatMap((v, i) => v == null ? [] : [{ time: times[i], value: v }]))
+      }
     }
-    if (h.dif && h.dea && h.hist) {
-      const m = calcMacd(cs)
-      h.hist.setData(m.flatMap((p, i) => p.hist == null ? [] : [{
-        time: tOf(all[i].t),
-        value: p.hist,
-        color: p.hist >= 0 ? withAlpha(riseC, 0.55) : withAlpha(fallC, 0.55),
-      }]))
-      h.dif.setData(m.flatMap((p, i) => p.dif == null ? [] : [{ time: tOf(all[i].t), value: p.dif }]))
-      h.dea.setData(m.flatMap((p, i) => p.dea == null ? [] : [{ time: tOf(all[i].t), value: p.dea }]))
+  }
+
+  /** 比较模式：按当前可见区间第一根重算基准与涨跌幅（主标的、比较标的都画收盘价折线） */
+  function applyCompare(h: ChartHandles) {
+    if (!h.mainLine) return
+    const all = barsRef.current
+    if (!all.length) return
+    const tz = timezoneRef.current
+    const curTf = tfRef.current
+    const range = h.chart.timeScale().getVisibleLogicalRange()
+    const first = Math.min(all.length - 1, Math.max(0, Math.ceil(range?.from ?? 0)))
+    const times = all.map(b => asSeriesTime(b.t, tz, curTf))
+    const mainPct = toPercent(all.map(b => b.c), all[first].c)
+    h.mainLine.setData(mainPct.flatMap((v, i) => v == null ? [] : [{ time: times[i], value: v }]))
+    const firstKey = alignKey(all[first].t, tz, alignUnitOf(curTf))
+    const items: CompareView['items'] = []
+    for (const [sym, line] of h.cmpLines) {
+      const a = alignedRef.current.get(sym)
+      if (!a) { line.setData([]); continue }
+      const base = compareBase(a, firstKey)
+      const pct = base ? toPercent(a.closes, base.base) : a.closes.map(() => null)
+      line.setData(pct.flatMap((v, i) => v == null ? [] : [{ time: times[i], value: v }]))
+      items.push({ symbol: sym, pct, base: base?.base ?? null, late: !!base?.late })
     }
-    for (const [period, line] of h.mas) {
-      const avg = sma(cs, period)
-      line.setData(avg.flatMap((v, i) => v == null ? [] : [{ time: tOf(all[i].t), value: v }]))
-    }
-    void s
+    setCompareView({ mainPct, items })
   }
 
   function layoutVpPixels(chart: IChartApi, candles: ISeriesApi<'Candlestick'>, profile: VolumeProfileResult): VpPixelLayout | null {
@@ -435,7 +621,7 @@ export default function ChartWorkbench(props: {
     const h = handlesRef.current
     const all = barsRef.current
     const last = all[all.length - 1]
-    const api: SlChartTestApi = {
+    const testApi: SlChartTestApi = {
       pocPrice: layout?.profile.poc ?? null,
       valueAreaLow: layout?.profile.valueAreaLow ?? null,
       valueAreaHigh: layout?.profile.valueAreaHigh ?? null,
@@ -443,14 +629,17 @@ export default function ChartWorkbench(props: {
       vaTopY: layout?.vaTopY ?? null,
       vaBotY: layout?.vaBotY ?? null,
       priceToCoordinate: (price: number) => {
-        const y = h?.candles.priceToCoordinate(price)
+        const y = h?.candles?.priceToCoordinate(price)
         return y == null ? null : (y as number)
       },
       lastBarTimeLabel: last ? formatBarTime(last.t, timezoneRef.current, tfRef.current) : null,
       footEndDate: last ? formatShortDate(last.t, timezoneRef.current) : null,
     }
-    ;(window as unknown as { __slChartTest?: SlChartTestApi }).__slChartTest = api
+    ;(window as unknown as { __slChartTest?: SlChartTestApi }).__slChartTest = testApi
   }
+
+  const vpEnabledRef = useRef(vpEnabled)
+  vpEnabledRef.current = vpEnabled
 
   // 建图（结构变化或首次 ready）
   useEffect(() => {
@@ -458,6 +647,9 @@ export default function ChartWorkbench(props: {
     if (!el || !lib || state.status !== 'ready' || !bars.length) return
     if (dataTf !== tf) return // 旧数据 + 新周期 → 跳过，等 reload 完成
 
+    const curPlan = planRef.current
+    const logMode = (lib.PriceScaleMode?.Logarithmic ?? 1) as number
+    const normalMode = (lib.PriceScaleMode?.Normal ?? 0) as number
     const chart = lib.createChart(el, {
       autoSize: true,
       layout: {
@@ -479,7 +671,7 @@ export default function ChartWorkbench(props: {
       timeScale: {
         borderColor: token('--border-subtle'),
         rightOffset: 6,
-        timeVisible: tf !== '1d' && tf !== '1w' && tf !== '1mo',
+        timeVisible: INTRADAY.has(tf),
         secondsVisible: false,
         tickMarkFormatter: (time: Time) => {
           if (typeof time === 'string') return formatTickMark(time, timezoneRef.current, tfRef.current)
@@ -493,6 +685,8 @@ export default function ChartWorkbench(props: {
         },
       },
       crosshair: { mode: lib.CrosshairMode.Normal },
+      // 触屏：长按出十字光标并可拖动，松手保留读数，下一次点按退出（另见下方「点图外空白处清除」）
+      ...(lib.TrackingModeExitMode ? { trackingMode: { exitMode: lib.TrackingModeExitMode.OnNextTap } } : {}),
       localization: {
         locale: 'zh-CN',
         dateFormat: 'yyyy-MM-dd',
@@ -503,65 +697,124 @@ export default function ChartWorkbench(props: {
           return `${biz.year}/${String(biz.month).padStart(2, '0')}/${String(biz.day).padStart(2, '0')}`
         },
       },
+      // 纵向滑动交给页面滚动；横向拖动平移、双指缩放；鼠标滚轮不缩放（不劫持页面滚动）
       handleScroll: { mouseWheel: false, pressedMouseMove: true, horzTouchDrag: true, vertTouchDrag: false },
       handleScale: { mouseWheel: false, pinch: true, axisPressedMouseMove: true, axisDoubleClickReset: true },
     })
 
-    const candles = chart.addSeries(lib.CandlestickSeries, {
-      upColor: rise,
-      downColor: fall,
-      wickUpColor: rise,
-      wickDownColor: fall,
-      borderVisible: false,
-      priceLineVisible: true,
-    }, 0)
-
-    let volume: ISeriesApi<'Histogram'> | null = null
-    if (settings.volume) {
-      chart.addPane(true)
-      volume = chart.addSeries(lib.HistogramSeries, {
-        priceFormat: { type: 'volume' },
-        priceLineVisible: false,
-        lastValueVisible: false,
-      }, 1)
+    const pctFormat = { type: 'custom' as const, minMove: 0.0001, formatter: (v: number) => fmtPct(v) }
+    let candles: ISeriesApi<'Candlestick'> | null = null
+    let mainLine: ISeriesApi<'Line'> | null = null
+    const cmpLines = new Map<string, ISeriesApi<'Line'>>()
+    if (compareActive) {
+      mainLine = chart.addSeries(lib.LineSeries, {
+        color: token('--text-primary'), lineWidth: 2, priceLineVisible: false, priceFormat: pctFormat,
+      }, 0)
+      const palette = ['--accent', '--system-purple', '--warm-ink']
+      cmpList.forEach((sym, i) => {
+        cmpLines.set(sym, chart.addSeries(lib.LineSeries, {
+          color: token(palette[i % palette.length]), lineWidth: 1, priceLineVisible: false, priceFormat: pctFormat, title: sym,
+        }, 0))
+      })
+    } else {
+      const lines = priceLines ?? []
+      const inScale = lines.filter(l => l.inAutoscale).map(l => l.value)
+      candles = chart.addSeries(lib.CandlestickSeries, {
+        upColor: rise,
+        downColor: fall,
+        wickUpColor: rise,
+        wickDownColor: fall,
+        borderVisible: false,
+        priceLineVisible: true,
+        ...(inScale.length ? {
+          // 让纵轴自动范围包含研究价位线（仅 inAutoscale 的线）
+          autoscaleInfoProvider: (base: () => { priceRange: { minValue: number; maxValue: number } | null } | null) => {
+            const info = base()
+            if (!info?.priceRange) return info as never
+            return { ...info, priceRange: { minValue: Math.min(info.priceRange.minValue, ...inScale), maxValue: Math.max(info.priceRange.maxValue, ...inScale) } } as never
+          },
+        } : {}),
+      }, 0)
+      for (const l of lines) {
+        candles.createPriceLine({
+          price: l.value, color: token(l.colorToken), lineWidth: 1,
+          lineStyle: l.dash === 'dashed' ? lib.LineStyle.Dashed : lib.LineStyle.Dotted,
+          axisLabelVisible: true, title: l.title,
+        })
+      }
+      candles.priceScale().applyOptions({ mode: logOn ? logMode : normalMode })
     }
 
-    let dif: ISeriesApi<'Line'> | null = null
-    let dea: ISeriesApi<'Line'> | null = null
-    let hist: ISeriesApi<'Histogram'> | null = null
-    if (settings.macd) {
-      const paneIdx = settings.volume ? 2 : 1
+    const ind: IndSeries[] = []
+    // 主图叠加（比较模式下数值是百分比，价格类叠加不画）
+    if (!compareActive) {
+      for (const p of curPlan.overlays) {
+        for (const l of p.lines) {
+          ind.push({
+            key: p.inst.key, lineId: l.id,
+            series: chart.addSeries(lib.LineSeries, {
+              color: token(l.colorToken), lineWidth: 1, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false,
+            }, 0),
+          })
+        }
+      }
+    }
+    // 副图：每个实例一个 pane，按列表顺序
+    curPlan.panes.forEach((p, idx) => {
+      const paneIdx = idx + 1
       while (chart.panes().length <= paneIdx) chart.addPane(true)
-      hist = chart.addSeries(lib.HistogramSeries, { priceLineVisible: false, lastValueVisible: false }, paneIdx)
-      dif = chart.addSeries(lib.LineSeries, {
-        color: token('--accent'), lineWidth: 1, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false,
-      }, paneIdx)
-      dea = chart.addSeries(lib.LineSeries, {
-        color: token('--system-yellow'), lineWidth: 1, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false,
-      }, paneIdx)
-    }
+      const fixed = p.def.scale.mode === 'fixed' ? p.def.scale : null
+      const autoscale = fixed ? {
+        // 固定区间至少包含 min～max；越界的值（如 KDJ 的 J）照常显示，不裁剪
+        autoscaleInfoProvider: (base: () => { priceRange: { minValue: number; maxValue: number } | null } | null) => {
+          const info = base()
+          const r = info?.priceRange
+          return { ...(info ?? {}), priceRange: { minValue: Math.min(fixed.min, r?.minValue ?? fixed.min), maxValue: Math.max(fixed.max, r?.maxValue ?? fixed.max) } } as never
+        },
+      } : {}
+      let first: ISeriesApi<'Line'> | ISeriesApi<'Histogram'> | null = null
+      for (const l of p.lines) {
+        const series = l.style === 'histogram'
+          ? chart.addSeries(lib.HistogramSeries, {
+            priceLineVisible: false, lastValueVisible: false,
+            ...(p.inst.key === 'vol' ? { priceFormat: { type: 'volume' as const } } : {}),
+            ...autoscale,
+          }, paneIdx)
+          : chart.addSeries(lib.LineSeries, {
+            color: token(l.colorToken), lineWidth: 1, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false,
+            ...autoscale,
+          }, paneIdx)
+        if (!first) first = series
+        ind.push({ key: p.inst.key, lineId: l.id, series })
+      }
+      for (const g of p.def.guides) {
+        first?.createPriceLine({
+          price: g, color: withAlpha(token('--text-tertiary'), 0.8), lineWidth: 1,
+          lineStyle: lib.LineStyle.Dotted, axisLabelVisible: false, title: '',
+        })
+      }
+    })
 
-    const mas = new Map<number, ISeriesApi<'Line'>>()
-    for (const p of settings.ma) {
-      mas.set(p, chart.addSeries(lib.LineSeries, {
-        color: token(MA_COLOR[p] ?? '--text-secondary'),
-        lineWidth: 1,
-        priceLineVisible: false,
-        lastValueVisible: false,
-        crosshairMarkerVisible: false,
-      }, 0))
-    }
-
-    const markers = lib.createSeriesMarkers(candles, [])
-    const handles: ChartHandles = { chart, candles, volume, dif, dea, hist, mas, markers, lib }
+    const markerHost = (candles ?? mainLine) as ISeriesApi<'Candlestick'> | ISeriesApi<'Line'>
+    const markers = lib.createSeriesMarkers(markerHost, [])
+    const handles: ChartHandles = { chart, candles, mainLine, cmpLines, ind, markers, paneCount: curPlan.panes.length, lib }
     handlesRef.current = handles
-    pushSeriesData(handles, bars, settings)
+    pushSeriesData(handles, bars, curPlan)
     applyPaneHeights(chart, paneRatioRef.current)
 
     const n = bars.length
-    const visible = VISIBLE_BARS[tf]
-    if (n > visible) chart.timeScale().setVisibleLogicalRange({ from: n - visible, to: n + 4 })
-    else chart.timeScale().fitContent()
+    const rangeKey = `${symbol}|${tf}`
+    const last = lastRangeRef.current
+    if (last && last.key === rangeKey && last.len === n) {
+      chart.timeScale().setVisibleLogicalRange(last.range)
+    } else if (rangeParam) {
+      chart.timeScale().setVisibleLogicalRange({ from: rangeStartIndex(bars.map(b => b.t), rangeParam), to: n + 4 })
+    } else {
+      const visible = VISIBLE_BARS[tf]
+      if (n > visible) chart.timeScale().setVisibleLogicalRange({ from: n - visible, to: n + 4 })
+      else chart.timeScale().fitContent()
+    }
+    if (compareActive) applyCompare(handles)
 
     const onMove = (param: MouseEventParams<Time>) => {
       if (param.point === undefined || param.logical === undefined) {
@@ -579,7 +832,7 @@ export default function ChartWorkbench(props: {
         const hitId = typeof param.hoveredObjectId === 'string' ? param.hoveredObjectId : null
         if (hitId && hitId.startsWith('news:')) {
           const ids = hitId.slice(5).split(',')
-          const titles = ids.map(id => newsRef.current.find(n => n.id === id)?.title ?? id)
+          const titles = ids.map(id => newsRef.current.find(x => x.id === id)?.title ?? id)
           setNewsTip({ x: param.point.x, y: param.point.y, ids, titles })
         }
       }
@@ -590,7 +843,7 @@ export default function ChartWorkbench(props: {
       const hitId = typeof param.hoveredObjectId === 'string' ? param.hoveredObjectId : null
       if (hitId?.startsWith('news:') && newsOnRef.current) {
         const ids = hitId.slice(5).split(',')
-        const titles = ids.map(id => newsRef.current.find(n => n.id === id)?.title ?? id)
+        const titles = ids.map(id => newsRef.current.find(x => x.id === id)?.title ?? id)
         setNewsTip({ x: param.point.x, y: param.point.y, ids, titles })
         return
       }
@@ -602,17 +855,22 @@ export default function ChartWorkbench(props: {
     }
 
     const scheduleVp = () => {
-      if (!settingsRef.current.volumeProfile) return
+      if (!vpEnabledRef.current) return
       if (vpFrame.current != null) return
       vpFrame.current = requestAnimationFrame(() => {
         vpFrame.current = null
-        recalcVp(chart, barsRef.current, settingsRef.current.volumeProfile)
+        recalcVp(chart, barsRef.current, vpEnabledRef.current)
       })
     }
 
     const onRange = (range: LogicalRange | null) => {
       if (range && range.from < 8) void loadOlderRef.current()
       scheduleVp()
+      if (compareActive) {
+        // 可见区间变化后重算比较基准（防抖 150 ms）
+        if (compareTimer.current) clearTimeout(compareTimer.current)
+        compareTimer.current = setTimeout(() => { if (handlesRef.current === handles) applyCompare(handles) }, 150)
+      }
     }
 
     const onSize = () => scheduleVp()
@@ -624,12 +882,22 @@ export default function ChartWorkbench(props: {
     let watchFrame = 0
     const watchScale = () => {
       watchFrame = requestAnimationFrame(watchScale)
-      if (!settingsRef.current.volumeProfile || document.hidden) return
+      if (!vpEnabledRef.current || document.hidden || !candles) return
       const profile = vpProfileRef.current
       if (!profile || !profile.bins.length) return
       if (scaleSig(chart, candles, profile) !== vpSigRef.current) recalcVp(chart, barsRef.current, true)
     }
     watchFrame = requestAnimationFrame(watchScale)
+
+    // 触屏松手后十字光标与读数保留；点图外空白处清除
+    const onDocDown = (e: PointerEvent) => {
+      const target = e.target as Node | null
+      if (target && el.contains(target)) return
+      if (target && rootRef.current?.contains(target)) return
+      chart.clearCrosshairPosition?.()
+      setHover(null)
+    }
+    document.addEventListener('pointerdown', onDocDown)
 
     chart.subscribeCrosshairMove(onMove)
     chart.subscribeClick(onClick)
@@ -637,12 +905,16 @@ export default function ChartWorkbench(props: {
     chart.timeScale().subscribeSizeChange(onSize)
     const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => scheduleVp()) : null
     ro?.observe(el)
-    recalcVp(chart, bars, settings.volumeProfile)
+    recalcVp(chart, bars, vpEnabledRef.current)
 
     return () => {
+      const range = chart.timeScale().getVisibleLogicalRange()
+      if (range) lastRangeRef.current = { key: rangeKey, len: barsRef.current.length, range }
       if (vpFrame.current != null) cancelAnimationFrame(vpFrame.current)
       vpFrame.current = null
+      if (compareTimer.current) clearTimeout(compareTimer.current)
       cancelAnimationFrame(watchFrame)
+      document.removeEventListener('pointerdown', onDocDown)
       chart.unsubscribeCrosshairMove(onMove)
       chart.unsubscribeClick(onClick)
       chart.timeScale().unsubscribeVisibleLogicalRangeChange(onRange)
@@ -653,17 +925,17 @@ export default function ChartWorkbench(props: {
       handlesRef.current = null
       delete (window as unknown as { __slChartTest?: SlChartTestApi }).__slChartTest
     }
-    // bars 变化走下面的 data effect；此处只在结构/库/周期/ready 时建图
+    // bars 与指标数据变化走下面的 data effect；此处只在结构/库/周期/ready 时建图
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lib, state.status, tf, dataTf, structureKey, rise, fall, symbol, timezone])
 
-  // 数据更新：setData + 无跳动左拼接
+  // 数据更新（翻页、改指标参数）：setData + 无跳动左拼接
   useEffect(() => {
     const h = handlesRef.current
     if (!h || state.status !== 'ready' || !bars.length || dataTf !== tf) return
     const shift = prependRef.current
     const range = shift > 0 ? h.chart.timeScale().getVisibleLogicalRange() : null
-    pushSeriesData(h, bars, settings)
+    pushSeriesData(h, bars, plan)
     if (shift > 0 && range) {
       prependRef.current = 0
       h.chart.timeScale().setVisibleLogicalRange({
@@ -671,9 +943,20 @@ export default function ChartWorkbench(props: {
         to: range.to + shift,
       })
     }
-    recalcVp(h.chart, bars, settings.volumeProfile)
+    if (compareActive) applyCompare(h)
+    recalcVp(h.chart, bars, vpEnabledRef.current)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [bars, state.status, dataTf, tf])
+  }, [bars, plan, state.status, dataTf, tf, aligned])
+
+  // 对数坐标：只改价格轴模式，不重建、不取数
+  useEffect(() => {
+    const h = handlesRef.current
+    if (!h?.candles) return
+    const mode = logOn ? (h.lib.PriceScaleMode?.Logarithmic ?? 1) : (h.lib.PriceScaleMode?.Normal ?? 0)
+    h.candles.priceScale().applyOptions({ mode: mode as number })
+    requestAnimationFrame(() => recalcVp(h.chart, barsRef.current, vpEnabledRef.current))
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [logOn])
 
   // 副图高度
   useEffect(() => {
@@ -681,15 +964,17 @@ export default function ChartWorkbench(props: {
     if (!h) return
     applyPaneHeights(h.chart, paneRatio)
     // 高度变化后价格坐标会变，延迟一帧再量
-    requestAnimationFrame(() => recalcVp(h.chart, barsRef.current, settingsRef.current.volumeProfile))
+    requestAnimationFrame(() => recalcVp(h.chart, barsRef.current, vpEnabledRef.current))
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [paneRatio])
 
   // 价位成交量开关
   useEffect(() => {
     const h = handlesRef.current
     if (!h) return
-    recalcVp(h.chart, barsRef.current, settings.volumeProfile)
-  }, [settings.volumeProfile])
+    recalcVp(h.chart, barsRef.current, vpEnabled)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [vpEnabled])
 
   // 新闻 / 常见指标 markers
   useEffect(() => {
@@ -697,7 +982,7 @@ export default function ChartWorkbench(props: {
     if (!h || !bars.length || dataTf !== tf) return
     const tz = timezone
     const markers: SeriesMarker<Time>[] = []
-    if (newsOn && news.length) {
+    if (!isCompact && newsOn && news.length) {
       for (const m of groupNewsMarks(bars, news)) {
         markers.push({
           time: asSeriesTime(m.t, tz, tf),
@@ -710,8 +995,8 @@ export default function ChartWorkbench(props: {
         })
       }
     }
-    if (settings.commonSignals) {
-      const periods = settings.ma.length >= 2 ? settings.ma : [5, 10, 20, 60]
+    if (!isCompact && settings.commonSignals) {
+      const periods = smaPeriods.length >= 2 ? smaPeriods : [5, 10, 20, 60]
       for (const x of commonMaCrosses(closes, periods)) {
         const b = bars[x.index]
         if (!b) continue
@@ -743,7 +1028,8 @@ export default function ChartWorkbench(props: {
       return ta < tb ? -1 : ta > tb ? 1 : 0
     })
     h.markers.setMarkers(markers)
-  }, [bars, news, newsOn, settings.commonSignals, settings.ma, closes, volumes, rise, fall, timezone, tf, dataTf])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [bars, news, newsOn, settings.commonSignals, smaPeriods, closes, volumes, rise, fall, timezone, tf, dataTf, structureKey])
 
   const goLatest = () => {
     const h = handlesRef.current
@@ -757,10 +1043,30 @@ export default function ChartWorkbench(props: {
     handlesRef.current?.chart.timeScale().fitContent()
   }
 
+  /** 区间预设：只在已加载的 K 线里定位，写进网址 range */
+  const chooseRange = (preset: RangePreset) => {
+    patchUrl(n => n.set('range', preset))
+    const h = handlesRef.current
+    if (!h || !bars.length) return
+    h.chart.timeScale().setVisibleLogicalRange({ from: rangeStartIndex(bars.map(b => b.t), preset), to: bars.length + 4 })
+  }
+
+  const toggleLog = () => {
+    if (compareActive) return
+    patchUrl(n => { if (logOn) n.delete('log'); else n.set('log', '1') })
+  }
+
+  const exitFallbackFullscreen = () => {
+    setFullscreen(false)
+    requestAnimationFrame(() => fsBtnRef.current?.focus())
+  }
+
   const toggleFullscreen = async () => {
     const el = rootRef.current
     if (!el) return
+    const native = typeof el.requestFullscreen === 'function' && document.fullscreenEnabled !== false
     try {
+      if (!native) throw new Error('no fullscreen api')
       if (!document.fullscreenElement) {
         await el.requestFullscreen()
         setFullscreen(true)
@@ -769,14 +1075,18 @@ export default function ChartWorkbench(props: {
         setFullscreen(false)
       }
     } catch {
-      setFullscreen(f => !f)
+      // 不支持 Fullscreen API（如 iPhone Safari）：退化为固定定位铺满视口
+      if (fullscreen) exitFallbackFullscreen()
+      else setFullscreen(true)
     }
   }
 
   useEffect(() => {
     const onFs = () => {
-      setFullscreen(!!document.fullscreenElement)
-      // 退出全屏后图表 autoSize 会自己恢复；强制一次 resize 感知
+      const on = !!document.fullscreenElement
+      setFullscreen(on)
+      // 退出全屏后焦点回到全屏按钮，图表 autoSize 会自己恢复
+      if (!on) fsBtnRef.current?.focus()
       requestAnimationFrame(() => {
         handlesRef.current?.chart.timeScale().scrollToRealTime()
       })
@@ -785,12 +1095,26 @@ export default function ChartWorkbench(props: {
     return () => document.removeEventListener('fullscreenchange', onFs)
   }, [])
 
+  // 退化全屏：Esc 退出；锁定背景滚动
+  const fallbackFs = fullscreen && typeof document !== 'undefined' && !document.fullscreenElement
+  useEffect(() => {
+    if (!fallbackFs) return
+    const overflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && !settingsOpen) exitFallbackFullscreen() }
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.body.style.overflow = overflow
+    }
+  }, [fallbackFs, settingsOpen])
+
   const shown = hover != null && bars[hover] ? hover : (bars.length ? bars.length - 1 : -1)
   const row = shown >= 0 ? bars[shown] : null
   const prev = shown > 0 ? bars[shown - 1] : undefined
   const changePct = row && prev && prev.c ? ((row.c - prev.c) / prev.c) * 100 : null
 
-  const vpProfile = settings.volumeProfile ? vpLayout?.profile ?? null : null
+  const vpProfile = vpEnabled ? vpLayout?.profile ?? null : null
   const vpSummary = vpProfile && vpProfile.poc != null && vpProfile.valueAreaLow != null && vpProfile.valueAreaHigh != null
     ? `价位成交量（当前可见区间）：成交最多价位 POC 约 ${fmtPrice(vpProfile.poc)}；70% 成交集中在 ${fmtPrice(vpProfile.valueAreaLow)} – ${fmtPrice(vpProfile.valueAreaHigh)}`
     : null
@@ -799,54 +1123,148 @@ export default function ChartWorkbench(props: {
     ? `已加载 ${bars.length} 根 · ${formatShortDate(bars[0].t, timezone)} — ${formatShortDate(bars[bars.length - 1].t, timezone)}`
     : ''
 
+  const uid = useId().replace(/:/g, '')
+  const logNoteId = `sl-log-note-${uid}`
+  const vpSummaryId = `sl-vp-summary-${uid}`
+  const showPaneResizer = !isCompact && plan.panes.length > 0
+
+  // 比较图例：十字光标所在 K 线的涨跌幅；休市显示上一个交易日的读数与日期
+  const compareItems: CompareLegendItem[] = cmpList.map(sym => {
+    const d = cmpData[sym]
+    if (!d || d.status === 'loading') return { symbol: sym, status: 'loading', value: null, late: false }
+    if (d.status === 'error') return { symbol: sym, status: 'error', value: null, late: false }
+    const view = compareView?.items.find(x => x.symbol === sym)
+    const a = aligned.get(sym)
+    const value = view && shown >= 0 ? view.pct[shown] ?? null : null
+    let closedSince: CompareLegendItem['closedSince']
+    if (a && shown >= 0 && a.closes[shown] == null && a.lastSeen[shown]) {
+      const ls = a.lastSeen[shown]!
+      closedSince = {
+        value: view?.base ? ls.close / view.base - 1 : null,
+        date: formatShortDate(ls.t, d.timezone),
+      }
+    }
+    return { symbol: sym, status: 'ready', value, closedSince, late: !!view?.late }
+  })
+
+  const removeCompare = (sym: string) => {
+    const next = cmpList.filter(s => s !== sym)
+    patchUrl(n => { if (next.length) n.set('cmp', next.join(',')); else n.delete('cmp') })
+  }
+  const addCompare = (sym: string) => {
+    const next = parseCmp([...cmpList, sym].join(','), symbol)
+    patchUrl(n => n.set('cmp', next.join(',')))
+  }
+
+  const notices: string[] = []
+  if (urlInd?.notes.length) notices.push(`网址里的指标参数已调整：${urlInd.notes.join('；')}`)
+  if (!isCompact && cmpList.length > 0 && !compareOn) notices.push(COMPARE_PENDING_NOTE)
+  for (const s of plan.skipped) notices.push(`${s.def.short}：${s.reason}`)
+  if (narrow && plan.panes.length > 2 && !fullscreen) notices.push('副图较多，建议横屏或全屏查看')
+
+  const label = ariaLabel ?? `${symbol} ${TF_LABEL[tf]} K 线图`
+  const paneClass = `sl-chart__canvas--panes-${Math.min(3, plan.panes.length)}`
+
   return (
     <div
       ref={rootRef}
-      className={`sl-chart${fullscreen ? ' is-fullscreen' : ''}`}
+      className={`sl-chart${isCompact ? ' sl-chart--compact' : ''}${fullscreen ? ' is-fullscreen' : ''}`}
       data-testid="chart-workbench"
+      data-variant={variant}
+      data-indicators={serializeInd(indicators)}
+      data-log={logOn && !compareActive ? '1' : undefined}
+      data-compare={compareActive ? cmpKey : undefined}
     >
       <div className="sl-chart__toolbar">
-        <div className="sl-chart__tfs" role="group" aria-label="K 线周期">
-          {TIMEFRAMES.map(t => (
-            <button key={t} type="button" aria-pressed={tf === t} onClick={() => setTf(t)}>
-              {TF_LABEL[t]}
+        {isCompact ? (
+          <div className="sl-chart__tfs sl-chart__tfs--compact" role="group" aria-label="走势图周期">
+            {(['1d', '1w'] as const).map(t => (
+              <button key={t} type="button" aria-pressed={tf === t} onClick={() => setTf(t)}>{TF_LABEL[t]}</button>
+            ))}
+          </div>
+        ) : (
+          <>
+            <div className="sl-chart__tfs" role="group" aria-label="K 线周期">
+              {TIMEFRAMES.map(t => (
+                <button key={t} type="button" aria-pressed={tf === t} onClick={() => setTf(t)}>
+                  {TF_LABEL[t]}
+                </button>
+              ))}
+            </div>
+            <label className="sl-chart__tf-mobile">
+              <span className="visually-hidden">周期</span>
+              <select
+                className="sl-chart__tf-select"
+                aria-label="K 线周期"
+                value={tf}
+                onChange={e => setTf(e.target.value as Timeframe)}
+              >
+                {TIMEFRAMES.map(t => <option key={t} value={t}>{TF_LABEL[t]}</option>)}
+              </select>
+            </label>
+          </>
+        )}
+        {adjustment && <span className="sl-chart__adj" title="复权口径">{ADJUSTMENT_LABEL[adjustment]}</span>}
+        {!isCompact && (
+          <div className="sl-chart__actions">
+            <button type="button" className="sl-chart__secondary" onClick={goLatest}>回到最新</button>
+            <button type="button" className="sl-chart__secondary" onClick={resetView}>重置视图</button>
+            <div className="sl-chart__ranges sl-chart__secondary" role="group" aria-label="可见区间">
+              {RANGE_PRESETS.map(r => (
+                <button key={r} type="button" aria-pressed={rangeParam === r} onClick={() => chooseRange(r)}>{RANGE_LABEL[r]}</button>
+              ))}
+            </div>
+            <button
+              type="button"
+              className="sl-chart__secondary"
+              aria-pressed={logOn && !compareActive}
+              disabled={compareActive}
+              aria-describedby={compareActive ? logNoteId : undefined}
+              onClick={toggleLog}
+            >
+              对数坐标
             </button>
-          ))}
-        </div>
-        <label className="sl-chart__tf-mobile">
-          <span className="visually-hidden">周期</span>
-          <select
-            className="sl-chart__tf-select"
-            aria-label="K 线周期"
-            value={tf}
-            onChange={e => setTf(e.target.value as Timeframe)}
-          >
-            {TIMEFRAMES.map(t => <option key={t} value={t}>{TF_LABEL[t]}</option>)}
-          </select>
-        </label>
-        <div className="sl-chart__actions">
-          <button type="button" onClick={goLatest}>回到最新</button>
-          <button type="button" onClick={resetView}>重置视图</button>
-          <button
-            type="button"
-            aria-pressed={settings.volumeProfile}
-            title={VOLUME_PROFILE_NOTE}
-            onClick={() => patchSettings({ volumeProfile: !settings.volumeProfile })}
-          >
-            价位成交量
-          </button>
-          <button type="button" aria-pressed={newsOn} onClick={() => setNewsOn(v => !v)}>
-            {newsOn ? '新闻打点开' : '新闻打点关'}
-          </button>
-          <button type="button" onClick={() => setSettingsOpen(true)}>图表设置</button>
-          <button type="button" onClick={() => void toggleFullscreen()}>
-            {fullscreen ? '退出全屏' : '全屏'}
-          </button>
-        </div>
+            <button
+              type="button"
+              className="sl-chart__secondary"
+              aria-pressed={settings.volumeProfile}
+              title={VOLUME_PROFILE_NOTE}
+              onClick={() => patchSettings({ volumeProfile: !settings.volumeProfile })}
+            >
+              价位成交量
+            </button>
+            <button type="button" className="sl-chart__secondary" aria-pressed={newsOn} onClick={() => setNewsOn(v => !v)}>
+              {newsOn ? '新闻打点开' : '新闻打点关'}
+            </button>
+            <button ref={indBtnRef} type="button" aria-haspopup="dialog" onClick={() => setSettingsOpen(true)}>指标</button>
+            <button ref={fsBtnRef} type="button" onClick={() => void toggleFullscreen()}>
+              {fullscreen ? '退出全屏' : '全屏'}
+            </button>
+          </div>
+        )}
       </div>
 
+      {compareActive && <p id={logNoteId} className="sl-chart__notice">{LOG_DISABLED_NOTE}</p>}
+      {notices.length > 0 && (
+        <div className="sl-chart__notices" role="status" data-testid="chart-notices">
+          {notices.map(n => <p key={n} className="sl-chart__notice">{n}</p>)}
+        </div>
+      )}
+
+      {compareOn && (
+        <CompareBar
+          mainSymbol={symbol}
+          mainValue={compareView && shown >= 0 ? compareView.mainPct[shown] ?? null : null}
+          items={compareItems}
+          intraday={intraday}
+          guardReason={guard.ok ? undefined : guard.reason}
+          onAdd={addCompare}
+          onRemove={removeCompare}
+        />
+      )}
+
       {state.status === 'ready' && row && (
-        <div className="sl-chart__readout" aria-live="polite">
+        <div className="sl-chart__readout" aria-live="polite" data-testid="chart-readout">
           <span className="sl-chart__readout-time">{formatBarTime(row.t, timezone, tf)}</span>
           <span>开 {fmtPrice(row.o)}</span>
           <span>高 {fmtPrice(row.h)}</span>
@@ -863,6 +1281,11 @@ export default function ChartWorkbench(props: {
             </span>
           )}
           <span>量 {fmtVolume(row.v)}</span>
+          {!compareActive && plan.overlays.concat(plan.panes).filter(p => p.inst.key !== 'vol').map(p => (
+            <span key={p.inst.key} className="sl-chart__readout-ind" data-ind={p.inst.key}>
+              {readoutText(p, shown)}
+            </span>
+          ))}
         </div>
       )}
 
@@ -888,12 +1311,12 @@ export default function ChartWorkbench(props: {
           <>
             <div
               ref={hostRef}
-              className="sl-chart__canvas"
+              className={`sl-chart__canvas ${paneClass}`}
               role="img"
-              aria-label={`${symbol} ${TF_LABEL[tf]} K 线图`}
-              aria-describedby={vpSummary ? 'sl-vp-summary' : undefined}
+              aria-label={label}
+              aria-describedby={vpSummary ? vpSummaryId : undefined}
             />
-            {settings.volumeProfile && vpLayout && vpLayout.bins.length > 0 && (
+            {vpEnabled && vpLayout && vpLayout.bins.length > 0 && (
               <VolumeProfileOverlay layout={vpLayout} rise={rise} fall={fall} />
             )}
             {newsTip && (
@@ -926,11 +1349,11 @@ export default function ChartWorkbench(props: {
         )}
       </div>
 
-      {state.status === 'ready' && (settings.volume || settings.macd) && (
+      {state.status === 'ready' && showPaneResizer && (
         <div className="sl-chart__pane-resizer">
-          <label htmlFor="sl-pane-ratio">副图高度</label>
+          <label htmlFor={`sl-pane-ratio-${uid}`}>副图高度</label>
           <input
-            id="sl-pane-ratio"
+            id={`sl-pane-ratio-${uid}`}
             type="range"
             min={0.12}
             max={0.45}
@@ -954,92 +1377,102 @@ export default function ChartWorkbench(props: {
         </div>
       )}
 
-      <div className="sl-chart__foot">
-        {state.status === 'ready' && (
-          <>
-            <span>{footDates}{loadingMore ? ' · 正在加载更早…' : ''}{!hasMore ? ' · 没有更多历史' : ''}</span>
-            {settings.commonSignals && (
-              <span className="sl-chart__signal-note">常见技术指标，不是买卖信号</span>
-            )}
-            {vpSummary && (
-              <span id="sl-vp-summary" className="sl-chart__vp-summary" data-testid="vp-summary">
-                {vpSummary}
-                <span className="sl-chart__vp-est">（{VOLUME_PROFILE_NOTE}，不是逐笔成交）</span>
+      {!isCompact && (
+        <div className="sl-chart__foot">
+          {state.status === 'ready' && (
+            <>
+              <span>{footDates}{loadingMore ? ' · 正在加载更早…' : ''}{!hasMore ? ' · 没有更多历史' : ''}</span>
+              {settings.commonSignals && (
+                <span className="sl-chart__signal-note">常见技术指标，不是买卖信号</span>
+              )}
+              {vpSummary && (
+                <span id={vpSummaryId} className="sl-chart__vp-summary" data-testid="vp-summary">
+                  {vpSummary}
+                  <span className="sl-chart__vp-est">（{VOLUME_PROFILE_NOTE}，不是逐笔成交）</span>
+                </span>
+              )}
+              <span>
+                图表：
+                <a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer" className="rn-link">
+                  TradingView Lightweight Charts™
+                </a>
               </span>
-            )}
-            <span>
-              图表：
-              <a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer" className="rn-link">
-                TradingView Lightweight Charts™
-              </a>
-            </span>
-          </>
-        )}
-      </div>
+            </>
+          )}
+        </div>
+      )}
 
-      <Dialog open={settingsOpen} onClose={() => setSettingsOpen(false)} title="图表设置" size="md">
-        <div className="sl-chart__settings">
-          <fieldset>
-            <legend>均线</legend>
-            {MA_OPTIONS.map(p => (
-              <label key={p}>
+      {!isCompact && (
+        <Dialog open={settingsOpen} onClose={() => setSettingsOpen(false)} title="指标与设置" size="md" fallbackFocusRef={indBtnRef}>
+          <div className="sl-chart__settings">
+            <IndicatorPanel indicators={indicators} skipped={skippedMap} onChange={setIndicators} />
+            <div className="sl-chart__settings-row">
+              <button
+                type="button"
+                className="tool-btn"
+                onClick={() => setIndicators(DEFAULT_CHART_SETTINGS.indicators.map(i => ({ ...i, params: { ...i.params } })))}
+              >
+                指标全部恢复默认
+              </button>
+            </div>
+            {narrow && (
+              <fieldset>
+                <legend>视图</legend>
+                <div className="sl-chart__sheet-actions">
+                  <button type="button" onClick={() => { goLatest(); setSettingsOpen(false) }}>回到最新</button>
+                  <button type="button" onClick={() => { resetView(); setSettingsOpen(false) }}>重置视图</button>
+                </div>
+                <div className="sl-chart__ranges" role="group" aria-label="可见区间">
+                  {RANGE_PRESETS.map(r => (
+                    <button key={r} type="button" aria-pressed={rangeParam === r} onClick={() => chooseRange(r)}>{RANGE_LABEL[r]}</button>
+                  ))}
+                </div>
+                <label>
+                  <input type="checkbox" checked={logOn && !compareActive} disabled={compareActive} onChange={toggleLog} />
+                  对数坐标
+                </label>
+                <label>
+                  <input type="checkbox" checked={newsOn} onChange={e => setNewsOn(e.target.checked)} />
+                  新闻打点
+                </label>
+              </fieldset>
+            )}
+            <fieldset>
+              <legend>显示</legend>
+              <label>
                 <input
                   type="checkbox"
-                  checked={settings.ma.includes(p)}
-                  onChange={e => {
-                    const ma = e.target.checked
-                      ? [...settings.ma, p].sort((a, b) => a - b) as MaPeriod[]
-                      : settings.ma.filter(x => x !== p)
-                    patchSettings({ ma })
-                  }}
+                  checked={settings.volumeProfile}
+                  onChange={e => patchSettings({ volumeProfile: e.target.checked })}
                 />
-                MA{p}
+                价位成交量
               </label>
-            ))}
-          </fieldset>
-          <fieldset>
-            <legend>显示</legend>
-            <label>
-              <input
-                type="checkbox"
-                checked={settings.volumeProfile}
-                onChange={e => patchSettings({ volumeProfile: e.target.checked })}
-              />
-              价位成交量
-            </label>
-            <label>
-              <input
-                type="checkbox"
-                checked={settings.volume}
-                onChange={e => patchSettings({ volume: e.target.checked })}
-              />
-              成交量
-            </label>
-            <label>
-              <input
-                type="checkbox"
-                checked={settings.macd}
-                onChange={e => patchSettings({ macd: e.target.checked })}
-              />
-              MACD
-            </label>
-            <label>
-              <input
-                type="checkbox"
-                checked={settings.commonSignals}
-                onChange={e => patchSettings({ commonSignals: e.target.checked })}
-              />
-              常见指标
-            </label>
-          </fieldset>
-          {settings.commonSignals && (
-            <p className="sl-chart__settings-hint">常见技术指标，不是买卖信号。含均线金叉/死叉与成交量突增（量 &gt; 20 根均量 2 倍）。</p>
-          )}
-          <p className="sl-chart__settings-hint">设置保存在本机浏览器，换设备不会同步。</p>
-        </div>
-      </Dialog>
+              <label>
+                <input
+                  type="checkbox"
+                  checked={settings.commonSignals}
+                  onChange={e => patchSettings({ commonSignals: e.target.checked })}
+                />
+                常见指标
+              </label>
+            </fieldset>
+            {settings.commonSignals && (
+              <p className="sl-chart__settings-hint">常见技术指标，不是买卖信号。含均线金叉/死叉与成交量突增（量 &gt; 20 根均量 2 倍）。</p>
+            )}
+            <p className="sl-chart__settings-hint">设置保存在本机浏览器，换设备不会同步。网址里带指标参数时以网址为准，改动后才写回本机。</p>
+          </div>
+        </Dialog>
+      )}
     </div>
   )
+}
+
+/** 读数栏里一个指标实例：均线组「MA5 x  MA10 y」；单线「RSI(6) 66.30」；多线「KDJ(9,3,3) K x  D y  J z」 */
+function readoutText(p: ChartPlan['overlays'][number], idx: number): string {
+  const val = (l: ChartPlan['overlays'][number]['lines'][number]) => fmtIndicatorValue(p.inst.key, l.id, l.data[idx])
+  if (p.inst.key === 'sma' || p.inst.key === 'ema') return p.lines.map(l => `${l.label} ${val(l)}`).join('  ')
+  if (p.lines.length === 1) return `${describeInstance(p.inst)} ${val(p.lines[0])}`
+  return `${describeInstance(p.inst)} ${p.lines.map(l => `${l.label} ${val(l)}`).join('  ')}`
 }
 
 function VolumeProfileOverlay({ layout, rise, fall }: {

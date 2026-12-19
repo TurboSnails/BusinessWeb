@@ -1,16 +1,17 @@
 import React from 'react'
-import { MemoryRouter } from 'react-router-dom'
+import { MemoryRouter, useLocation } from 'react-router-dom'
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { __test as apiParse } from '../api'
 import type { BarsPage, Timeframe } from '../types'
 import { makeFakeBars, makeFakeNews } from './fakeBars'
 import { CHART_SETTINGS_KEY } from './settings'
+import { COMPARE_PENDING_NOTE, CROSS_MARKET_INTRADAY_NOTE, LOG_DISABLED_NOTE } from '../../chart-kernel'
 
 const calls = vi.hoisted(() => ({
   charts: [] as {
     options: Record<string, unknown>
-    series: { type: string; options: Record<string, unknown>; data: unknown[]; pane?: number }[]
+    series: { type: string; options: Record<string, unknown>; data: unknown[]; pane?: number; priceLines: Record<string, unknown>[]; scale: Record<string, unknown> }[]
     removed: boolean
     crosshair?: (p: unknown) => void
     click?: (p: unknown) => void
@@ -32,6 +33,8 @@ vi.mock('lightweight-charts', () => {
     ColorType: { Solid: 'solid' },
     CrosshairMode: { Normal: 0 },
     LineStyle: { Solid: 0, Dotted: 1, Dashed: 2 },
+    PriceScaleMode: { Normal: 0, Logarithmic: 1, Percentage: 2, IndexedTo100: 3 },
+    TrackingModeExitMode: { OnTouchEnd: 0, OnNextTap: 1 },
     createSeriesMarkers: (_series: unknown, initial?: unknown[]) => {
       const bag = { list: initial ? [...initial] : [] as unknown[] }
       calls.markers.push(bag.list)
@@ -52,12 +55,12 @@ vi.mock('lightweight-charts', () => {
       calls.charts.push(chart)
       const api = {
         addSeries(def: { type: string }, opts: Record<string, unknown>, paneIndex = 0) {
-          const s = { type: def.type, options: opts, data: [] as unknown[], pane: paneIndex }
+          const s = { type: def.type, options: opts, data: [] as unknown[], pane: paneIndex, priceLines: [] as Record<string, unknown>[], scale: {} as Record<string, unknown> }
           chart.series.push(s)
           return {
             setData: (d: unknown[]) => { s.data = d },
-            priceScale: () => ({ applyOptions: () => undefined }),
-            createPriceLine: () => ({}),
+            priceScale: () => ({ applyOptions: (o: Record<string, unknown>) => { Object.assign(s.scale, o) } }),
+            createPriceLine: (o: Record<string, unknown>) => { s.priceLines.push(o); return {} },
             removePriceLine: () => undefined,
             priceToCoordinate: (price: number) => (200 - price) * calls.scale, // 测试用线性映射；scale 模拟纵向缩放
           }
@@ -99,6 +102,7 @@ vi.mock('lightweight-charts', () => {
         subscribeClick: (h: (p: unknown) => void) => { chart.click = h },
         unsubscribeClick: () => undefined,
         remove: () => { chart.removed = true },
+        clearCrosshairPosition: () => undefined,
       }
       return api
     },
@@ -229,8 +233,8 @@ describe('ChartWorkbench', () => {
     const bars = vi.fn(async () => makeFakeBars({ count: 40 }))
     renderChart({ bars })
     await waitFor(() => expect(calls.charts.length).toBe(1))
-    await act(async () => { fireEvent.click(screen.getByRole('button', { name: '图表设置' })) })
-    expect(screen.getByRole('dialog', { name: '图表设置' })).toBeTruthy()
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: '指标' })) })
+    expect(screen.getByRole('dialog', { name: '指标与设置' })).toBeTruthy()
     const vp = screen.getByLabelText('价位成交量') as HTMLInputElement
     expect(vp.checked).toBe(true) // 桌面（无 matchMedia）默认开
     await act(async () => { fireEvent.click(vp) })
@@ -399,5 +403,281 @@ describe('ChartWorkbench', () => {
         return typeof id === 'string' && id.startsWith('news:')
       })).toBe(true)
     })
+  })
+})
+
+function LocationProbe(): JSX.Element {
+  const loc = useLocation()
+  return <output data-testid="loc">{loc.search}</output>
+}
+
+type BarsFn = (symbol: string, tf: Timeframe, before?: number, signal?: AbortSignal) => Promise<BarsPage>
+
+function renderFull(bars: BarsFn, initial = '/', opts: { symbol?: string; compareEnabled?: boolean } = {}) {
+  return render(
+    <MemoryRouter initialEntries={[initial]}>
+      <ChartWorkbench symbol={opts.symbol ?? 'MRVL'} api={{ bars }} timezone="America/New_York" compareEnabled={opts.compareEnabled} />
+      <LocationProbe />
+    </MemoryRouter>,
+  )
+}
+
+const OLD_DEFAULT = { ma: [5, 10, 20, 60], macd: true, volume: true, volumeProfile: true, commonSignals: false, newsMarkers: true }
+const search = () => new URLSearchParams(screen.getByTestId('loc').textContent ?? '')
+const lastChart = () => calls.charts[calls.charts.length - 1]
+const paneSeries = (pane: number) => lastChart().series.filter(x => x.pane === pane)
+const mainLines = () => paneSeries(0).filter(x => x.type === 'Line')
+const candle = () => lastChart().series.find(x => x.type === 'Candlestick')
+
+describe('指标面板、网址状态与取数面（CHT-2）', () => {
+  it('旧默认设置迁移：4 条均线 + 成交量 + MACD；均线组算 1 个主图实例，还能加 2 个', async () => {
+    localStorage.setItem(CHART_SETTINGS_KEY, JSON.stringify(OLD_DEFAULT))
+    renderFull(vi.fn(async () => makeFakeBars({ count: 80 })))
+    await waitFor(() => expect(calls.charts.length).toBe(1))
+    expect(mainLines()).toHaveLength(4)
+    expect(paneSeries(1).map(x => x.type)).toEqual(['Histogram'])
+    expect(paneSeries(2).map(x => x.type)).toEqual(['Histogram', 'Line', 'Line'])
+    expect(screen.getByTestId('chart-workbench').getAttribute('data-indicators')).toBe('ma:5,10,20,60~vol~macd')
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: '指标' })) })
+    expect(screen.getByText('主图指标（1 / 3）')).toBeTruthy()
+    expect(screen.getByText('副图（2 / 3）')).toBeTruthy()
+    expect((screen.getByRole('button', { name: /^\+ BOLL/ }) as HTMLButtonElement).disabled).toBe(false)
+  })
+
+  it('均线组网址往返：ind=ma:5,10,20,60~vol~macd 在新标签打开仍是同样 4 条线', async () => {
+    renderFull(vi.fn(async () => makeFakeBars({ count: 80 })), '/?ind=ma:5,10,20,60~vol~macd')
+    await waitFor(() => expect(calls.charts.length).toBe(1))
+    expect(mainLines()).toHaveLength(4)
+    expect(paneSeries(2).length).toBe(3)
+  })
+
+  it('打开分享链接 tf=1w&ind=ma:5,20~boll:20,2~rsi:6&log=1：周线、两条均线、布林带、RSI(6) 副图、对数坐标；本机设置不变', async () => {
+    localStorage.setItem(CHART_SETTINGS_KEY, JSON.stringify(OLD_DEFAULT))
+    const before = localStorage.getItem(CHART_SETTINGS_KEY)
+    const bars = vi.fn(async (_s: string, tf: Timeframe) => makeFakeBars({ tf, count: 80 }))
+    renderFull(bars, '/?s=sh600519&tf=1w&ind=ma:5,20~boll:20,2~rsi:6&log=1', { symbol: 'sh600519' })
+    await waitFor(() => expect(calls.charts.length).toBe(1))
+    expect(bars.mock.calls.every(c => c[1] === '1w')).toBe(true)
+    expect(mainLines()).toHaveLength(5) // MA5、MA20 + 布林三条
+    const rsiPane = paneSeries(1)
+    expect(rsiPane.map(x => x.type)).toEqual(['Line'])
+    expect(rsiPane[0].priceLines.map(p => p.price)).toEqual([30, 70])
+    expect(candle()!.scale.mode).toBe(1)
+    expect(screen.getByRole('button', { name: '对数坐标' }).getAttribute('aria-pressed')).toBe('true')
+    expect(localStorage.getItem(CHART_SETTINGS_KEY)).toBe(before)
+  })
+
+  it('加 BOLL、RSI、KDJ，把 RSI 改成 6，删除 MACD：不发新请求；写回本机与网址；刷新后恢复一致', async () => {
+    const bars = vi.fn(async () => makeFakeBars({ count: 120 }))
+    const view = renderFull(bars)
+    await waitFor(() => expect(calls.charts.length).toBe(1))
+    const requests = bars.mock.calls.length
+    const rangeBefore = lastChart().logicalRange
+    const indBtn = screen.getByRole('button', { name: '指标' })
+    await act(async () => { fireEvent.click(indBtn) })
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: /^\+ BOLL/ })) })
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: /^\+ RSI/ })) })
+    expect((screen.getByRole('button', { name: /^\+ KDJ/ }) as HTMLButtonElement).disabled).toBe(true) // 副图已满 3 个
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: '删除 MACD' })) })
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: /^\+ KDJ/ })) })
+    const rsiInput = screen.getByLabelText(/RSI 周期/) as HTMLInputElement
+    await act(async () => {
+      fireEvent.change(rsiInput, { target: { value: '6' } })
+      fireEvent.keyDown(rsiInput, { key: 'Enter' })
+    })
+    expect(bars.mock.calls.length).toBe(requests) // 指标只用已取到的 K 线计算
+    expect(search().get('ind')).toBe('ma:5,10,20,60~vol~boll~rsi:6~kdj')
+    const saved = JSON.parse(localStorage.getItem(CHART_SETTINGS_KEY)!)
+    expect(saved.version).toBe(2)
+    expect(saved).toMatchObject({ ma: [5, 10, 20, 60], macd: false, volume: true })
+    expect(lastChart().logicalRange).toEqual(rangeBefore) // 重建图表后可见区间不跳
+    // 读数栏带上指标值
+    expect(screen.getByTestId('chart-readout').textContent).toMatch(/RSI\(6\) [\d.]+/)
+    // 关闭弹层后焦点回到「指标」按钮
+    await act(async () => { fireEvent.keyDown(document, { key: 'Escape' }) })
+    expect(screen.queryByRole('dialog')).toBeNull()
+    view.unmount()
+
+    // 刷新：本机设置已是新状态
+    calls.charts = []
+    renderFull(vi.fn(async () => makeFakeBars({ count: 120 })))
+    await waitFor(() => expect(calls.charts.length).toBe(1))
+    expect(screen.getByTestId('chart-workbench').getAttribute('data-indicators')).toBe('ma:5,10,20,60~vol~boll~rsi:6~kdj')
+  })
+
+  it('弹层关闭后焦点回到打开它的按钮', async () => {
+    renderFull(vi.fn(async () => makeFakeBars({ count: 40 })))
+    await waitFor(() => expect(calls.charts.length).toBe(1))
+    const btn = screen.getByRole('button', { name: '指标' })
+    btn.focus()
+    await act(async () => { fireEvent.click(btn) })
+    expect(document.activeElement).not.toBe(btn)
+    await act(async () => { fireEvent.keyDown(document, { key: 'Escape' }) })
+    expect(document.activeElement).toBe(btn)
+  })
+
+  it('网址参数越界：rsi:0 夹到下限并提示已调整', async () => {
+    renderFull(vi.fn(async () => makeFakeBars({ count: 40 })), '/?ind=rsi:0')
+    await waitFor(() => expect(calls.charts.length).toBe(1))
+    expect(screen.getByTestId('chart-notices').textContent).toMatch(/网址里的指标参数已调整.*已调整为 2/)
+    expect(screen.getByTestId('chart-workbench').getAttribute('data-indicators')).toBe('rsi:2')
+  })
+
+  it('比较开关关闭（默认）：带 cmp=SPY 的网址不请求 SPY，只提示未开放，主图正常', async () => {
+    const bars = vi.fn<BarsFn>(async () => makeFakeBars({ count: 60 }))
+    renderFull(bars, '/?cmp=SPY&log=1')
+    await waitFor(() => expect(calls.charts.length).toBe(1))
+    await new Promise(r => setTimeout(r, 30))
+    expect(bars.mock.calls.map(c => c[0])).toEqual(['MRVL'])
+    expect(screen.getByText(COMPARE_PENDING_NOTE)).toBeTruthy()
+    expect(screen.queryByTestId('compare-bar')).toBeNull()
+    expect(candle()).toBeTruthy()
+    expect(candle()!.scale.mode).toBe(1) // 比较未开放时对数照常
+  })
+
+  it('无成交量：OBV、VOL 不画并提示「该标的无成交量数据」，其他指标照常', async () => {
+    const page = makeFakeBars({ count: 60 })
+    const noVol = { ...page, bars: page.bars.map(b => ({ ...b, v: 0 })) }
+    renderFull(vi.fn(async () => noVol), '/?ind=ma:5~obv~rsi')
+    await waitFor(() => expect(calls.charts.length).toBe(1))
+    expect(screen.getByTestId('chart-notices').textContent).toContain('OBV：该标的无成交量数据')
+    expect(paneSeries(1).length).toBe(1) // 只有 RSI
+    expect(paneSeries(2).length).toBe(0)
+  })
+
+  it('对数坐标与区间预设只改视图、写进网址，不发请求', async () => {
+    const page = makeFakeBars({ count: 400 })
+    const bars = vi.fn(async () => page)
+    renderFull(bars)
+    await waitFor(() => expect(calls.charts.length).toBe(1))
+    const n = bars.mock.calls.length
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: '对数坐标' })) })
+    expect(search().get('log')).toBe('1')
+    expect(candle()!.scale.mode).toBe(1)
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: '6月' })) })
+    expect(search().get('range')).toBe('6m')
+    const r = lastChart().logicalRange!
+    expect(r.from).toBeGreaterThan(400 - 200)
+    expect(r.from).toBeLessThan(400 - 100)
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: '对数坐标' })) })
+    expect(search().get('log')).toBeNull()
+    expect(candle()!.scale.mode).toBe(0)
+    expect(calls.charts.length).toBe(1) // 不重建
+    expect(bars.mock.calls.length).toBe(n)
+  })
+
+  it('十字光标：读数栏显示该 K 线与各指标的值；点图外空白处清除', async () => {
+    renderFull(vi.fn(async () => makeFakeBars({ count: 60 })), '/?ind=ma:5~rsi:14')
+    await waitFor(() => expect(calls.charts.length).toBe(1))
+    const readout = () => screen.getByTestId('chart-readout').textContent ?? ''
+    const latest = readout()
+    await act(async () => { lastChart().crosshair?.({ point: { x: 10, y: 10 }, logical: 20 }) })
+    expect(readout()).not.toBe(latest)
+    expect(readout()).toMatch(/MA5 [\d.,]+/)
+    expect(readout()).toMatch(/RSI\(14\) [\d.]+/)
+    await act(async () => { fireEvent.pointerDown(document.body) })
+    expect(readout()).toBe(latest)
+  })
+
+  it('全屏：不支持 Fullscreen API 时退化为固定定位；Esc 退出后焦点回到全屏按钮', async () => {
+    renderFull(vi.fn(async () => makeFakeBars({ count: 40 })))
+    await waitFor(() => expect(calls.charts.length).toBe(1))
+    const root = screen.getByTestId('chart-workbench')
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: '全屏' })) })
+    expect(root.className).toContain('is-fullscreen')
+    await act(async () => { fireEvent.keyDown(document, { key: 'Escape' }) })
+    expect(root.className).not.toContain('is-fullscreen')
+    await waitFor(() => expect(document.activeElement).toBe(screen.getByRole('button', { name: '全屏' })))
+  })
+})
+
+describe('叠加比较（开关在测试里打开，合成数据）', () => {
+  const page = makeFakeBars({ count: 60 })
+  const holiday = page.bars[40].t
+  const spy = { ...makeFakeBars({ count: 60, startPrice: 400 }), symbol: 'SPY' }
+  const spyHoliday = { ...spy, bars: spy.bars.filter(b => b.t !== holiday) }
+
+  it('先开对数再叠加：对数按钮置灰并说明；休市日显示「休市」与上一读数；移除比较后对数恢复', async () => {
+    const bars = vi.fn(async (s: string) => (s === 'SPY' ? spyHoliday : s === 'QQQ' ? { ...spy, symbol: 'QQQ' } : page))
+    renderFull(bars, '/?log=1&cmp=SPY,QQQ', { compareEnabled: true })
+    await waitFor(() => expect(screen.getByTestId('chart-workbench').getAttribute('data-compare')).toBe('SPY,QQQ'))
+    await waitFor(() => expect(bars.mock.calls.map(c => c[0]).sort()).toEqual(['MRVL', 'QQQ', 'SPY']))
+    const logBtn = screen.getByRole('button', { name: '对数坐标' }) as HTMLButtonElement
+    expect(logBtn.disabled).toBe(true)
+    expect(document.getElementById(logBtn.getAttribute('aria-describedby')!)!.textContent).toBe(LOG_DISABLED_NOTE)
+    expect(candle()).toBeUndefined() // 比较模式画收盘价折线
+    expect(mainLines()).toHaveLength(3)
+    await waitFor(() => expect((mainLines()[1].data as unknown[]).length).toBe(59)) // 休市处没有点，不前向填充
+    await act(async () => { lastChart().crosshair?.({ point: { x: 1, y: 1 }, logical: 40 }) })
+    const spyItem = screen.getByTestId('compare-bar').querySelector('[data-compare="SPY"]')!
+    expect(spyItem.textContent).toMatch(/休市 · \d{4}\/\d{2}\/\d{2} [+−]?\d/)
+
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: '移除 SPY' })) })
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: '移除 QQQ' })) })
+    expect(search().get('cmp')).toBeNull()
+    await waitFor(() => expect(candle()).toBeTruthy())
+    expect(candle()!.scale.mode).toBe(1)
+    expect(screen.getByRole('button', { name: '对数坐标' }).getAttribute('aria-pressed')).toBe('true')
+  })
+
+  it('比较标的取数失败只影响该标的：图例标「暂不可用」，主图与其他叠加照常', async () => {
+    const bars = vi.fn(async (s: string) => {
+      if (s === 'SPY') throw new Error('上游错误')
+      return s === 'QQQ' ? { ...spy, symbol: 'QQQ' } : page
+    })
+    renderFull(bars, '/?cmp=SPY,QQQ', { compareEnabled: true })
+    await waitFor(() => expect(screen.getByTestId('compare-bar').querySelector('[data-compare="SPY"]')!.textContent).toContain('暂不可用'))
+    expect(screen.getByTestId('compare-bar').querySelector('[data-compare="QQQ"]')!.textContent).not.toContain('暂不可用')
+    expect(screen.queryByRole('alert')).toBeNull()
+  })
+
+  it('分时跨市场：主标的 NVDA 切到 5 分钟线，叠加 hk00700 的按钮置灰并提示', async () => {
+    const bars = vi.fn(async (_s: string, tf: Timeframe) => makeFakeBars({ tf, count: 60 }))
+    renderFull(bars, '/?tf=5m&cmp=hk00700', { symbol: 'NVDA', compareEnabled: true })
+    await waitFor(() => expect(calls.charts.length).toBe(1))
+    await new Promise(r => setTimeout(r, 30))
+    expect(screen.getAllByText(CROSS_MARKET_INTRADAY_NOTE).length).toBeGreaterThan(0)
+    expect(bars.mock.calls.map(c => c[0])).toEqual(['NVDA']) // 不取比较数据
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: '移除 hk00700' })) })
+    const input = screen.getByLabelText('比较标的代码')
+    await act(async () => { fireEvent.change(input, { target: { value: 'hk00700' } }) })
+    expect((screen.getByRole('button', { name: '叠加比较' }) as HTMLButtonElement).disabled).toBe(true)
+    await act(async () => { fireEvent.change(input, { target: { value: 'AMD' } }) })
+    expect((screen.getByRole('button', { name: '叠加比较' }) as HTMLButtonElement).disabled).toBe(false)
+  })
+})
+
+describe('紧凑模式（公司详情，CHT-2.7）', () => {
+  const lines = [
+    { value: 70, title: '基准', colorToken: '--accent-ink', dash: 'dashed' as const, inAutoscale: true },
+    { value: 500, title: '乐观', colorToken: '--system-purple', dash: 'dashed' as const, inAutoscale: false },
+  ]
+  const renderCompact = (bars: BarsFn, initial = '/') => render(
+    <MemoryRouter initialEntries={[initial]}>
+      <ChartWorkbench variant="compact" symbol="sh600519" dataSource={{ bars }} timezone="Asia/Shanghai" priceLines={lines} ariaLabel="贵州茅台日线 K 线图" />
+      <LocationProbe />
+    </MemoryRouter>,
+  )
+
+  it('固定日 / 周线、MA20/MA60 + 成交量、情景价位线；不读写网址、无指标面板与比较、不翻页', async () => {
+    const bars = vi.fn<BarsFn>(async (_s, tf) => ({ ...makeFakeBars({ tf, count: 80, hasMore: false }), adjustment: 'qfq' as const }))
+    renderCompact(bars, '/?tf=5m&ind=rsi&cmp=SPY&log=1&range=1y')
+    await waitFor(() => expect(calls.charts.length).toBe(1))
+    expect(bars.mock.calls.map(c => c[1])).toEqual(['1d'])
+    expect(mainLines()).toHaveLength(2)
+    expect(paneSeries(1).map(x => x.type)).toEqual(['Histogram'])
+    expect(candle()!.priceLines.map(p => p.title)).toEqual(['基准', '乐观'])
+    expect(candle()!.scale.mode).toBe(0)
+    expect(screen.queryByRole('button', { name: '指标' })).toBeNull()
+    expect(screen.queryByTestId('compare-bar')).toBeNull()
+    expect(screen.queryByText(COMPARE_PENDING_NOTE)).toBeNull()
+    expect(screen.getByRole('img', { name: '贵州茅台日线 K 线图' })).toBeTruthy()
+    expect(screen.getByText('前复权')).toBeTruthy()
+    await act(async () => { lastChart().range?.({ from: 0, to: 40 }) })
+    expect(bars.mock.calls.some(c => c[2] != null)).toBe(false)
+
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: '周线' })) })
+    await waitFor(() => expect(bars.mock.calls.map(c => c[1])).toEqual(['1d', '1w']))
+    expect(search().toString()).toBe('tf=5m&ind=rsi&cmp=SPY&log=1&range=1y') // 网址不变
   })
 })

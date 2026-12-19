@@ -17,6 +17,10 @@ import { parseLookupSymbol } from './panels/symbolParse'
 import { lookupMarketOf } from './marketTone'
 import './stock-lookup.css'
 
+// 共享入口：美股数据中心「个股」页签（/invest/us-data?tab=stock）与公司研究旧直链（/research-notes?tab=lookup，
+// src/pages/ResearchNotes.tsx 直接加载本组件）都是这里。图表升级（指标面板、读数栏、对数、区间、全屏）与网址参数
+// ind / cmp / log / range 由 ChartWorkbench 自己读写，在两处同样生效；本组件只读写 s（标的），切换标的时保留这些视图参数。
+// 两处都只用已取到的 lookup-bars K 线计算，不增加请求；cmp 在比较开关关闭时只提示、不取数（回归见 chart/networkSurface.test.tsx）。
 const ChartWorkbench = lazy(() => import('./chart/ChartWorkbench'))
 
 export interface StockLookupProps {
@@ -74,7 +78,8 @@ export default function StockLookup({ api: apiProp }: StockLookupProps = {}): JS
   const [highlightId, setHighlightId] = useState<string | null>(null)
 
   const setSymbol = useCallback((next: string): void => {
-    // 只改 s，tab 留给宿主页面：公司研究是 tab=lookup，美股数据中心是 tab=stock（改成 lookup 会被当成无效页签跳回默认页）
+    // 只改 s，tab 留给宿主页面：公司研究是 tab=lookup，美股数据中心是 tab=stock（改成 lookup 会被当成无效页签跳回默认页）；
+    // 图表的 tf / ind / cmp / log / range 也原样保留
     setParams(prev => {
       const p = new URLSearchParams(prev)
       p.set('s', next)

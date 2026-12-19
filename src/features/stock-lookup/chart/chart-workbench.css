@@ -289,14 +289,173 @@
   line-height: 1.6;
 }
 
+/* 复权口径标签（常显） */
+.sl-chart__adj {
+  padding: 2px 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-size: .75rem;
+  white-space: nowrap;
+}
+.sl-chart__ranges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-secondary);
+}
+.sl-chart__actions .sl-chart__ranges button,
+.sl-chart__ranges button {
+  min-height: 32px;
+  padding: 2px 8px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font: inherit;
+  font-size: .75rem;
+}
+.sl-chart__ranges button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--bg-card);
+  color: var(--accent-ink, var(--accent));
+  font-weight: 600;
+}
+.sl-chart__actions button:disabled,
+.sl-ind button:disabled,
+.sl-ind button[aria-disabled="true"],
+.sl-cmp button:disabled {
+  cursor: not-allowed;
+  opacity: .55;
+}
+.sl-chart__notices { display: flex; flex-direction: column; gap: 2px; }
+.sl-chart__notice {
+  margin: 0;
+  color: var(--warm-ink, var(--text-secondary));
+  font-size: .75rem;
+  line-height: 1.6;
+}
+.sl-chart__readout-ind { color: var(--text-secondary); }
+
+/* 副图多时加高画布：每个副图至少 64px（design 第 5 节） */
+.sl-chart__canvas--panes-3 { height: 560px; }
+
+/* 退化全屏（不支持 Fullscreen API 时）：固定定位铺满视口 */
+.sl-chart.is-fullscreen:not(:fullscreen) {
+  position: fixed;
+  inset: 0;
+  z-index: 1400;
+  overflow: auto;
+}
+
+/* 紧凑模式（公司详情）：嵌在卡片里，不再套一层边框 */
+.sl-chart--compact {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.sl-chart--compact .sl-chart__canvas { height: 380px; }
+.sl-chart--compact .sl-chart__placeholder { height: 380px; }
+
+/* 指标面板 */
+.sl-ind { display: flex; flex-direction: column; gap: 10px; }
+.sl-ind__group { margin: 0; }
+.sl-ind__list { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.sl-ind__row {
+  padding: 8px 0;
+  border-top: 1px solid var(--border-subtle);
+}
+.sl-ind__row:first-child { border-top: 0; }
+.sl-ind__row-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.sl-ind__desc { color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.sl-ind__skip { color: var(--warm-ink, var(--text-secondary)); font-size: .75rem; }
+.sl-ind__row-actions { display: inline-flex; gap: 6px; margin-left: auto; }
+.sl-ind__row-actions button,
+.sl-ind__add button,
+.sl-chart__sheet-actions button,
+.sl-cmp button {
+  min-height: 36px;
+  padding: 4px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  cursor: pointer;
+  font: inherit;
+  font-size: .78rem;
+}
+.sl-ind__params { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 6px; }
+.sl-chart__settings label.sl-ind__param { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 0; }
+.sl-ind__param input {
+  width: 9em;
+  min-height: 36px;
+  padding: 4px 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.sl-ind__param-hint { color: var(--text-tertiary); font-size: .72rem; }
+.sl-ind__note { margin: 4px 0 0; color: var(--text-tertiary); font-size: .75rem; line-height: 1.6; }
+.sl-ind__adjusted { margin: 0; color: var(--warm-ink, var(--text-secondary)); font-size: .78rem; }
+.sl-ind__add { display: flex; flex-wrap: wrap; gap: 6px; }
+.sl-ind__add-label { margin-left: 4px; color: var(--text-secondary); }
+.sl-chart__settings-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.sl-chart__sheet-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+
+/* 叠加比较（开关默认关，开放后才出现） */
+.sl-cmp { display: flex; flex-direction: column; gap: 6px; font-size: .78rem; }
+.sl-cmp__legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0; padding: 0; list-style: none; font-variant-numeric: tabular-nums; }
+.sl-cmp__legend li { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.sl-cmp__bad { color: var(--warm-ink, var(--text-secondary)); }
+.sl-cmp__late { color: var(--text-tertiary); }
+.sl-cmp__add { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.sl-cmp__add input {
+  min-height: 36px;
+  padding: 4px 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font: inherit;
+}
+.sl-cmp__hint { color: var(--warm-ink, var(--text-secondary)); }
+
+/* 触屏：点击目标不小于 44px */
+@media (pointer: coarse) {
+  .sl-chart button,
+  .sl-chart select,
+  .sl-chart__settings button,
+  .sl-ind__param input,
+  .sl-cmp__add input { min-height: 44px; }
+  .sl-chart__actions .sl-chart__ranges button,
+  .sl-chart__ranges button { min-height: 44px; min-width: 44px; }
+}
+
 @media (max-width: 640px) {
   .sl-chart__tfs { display: none; }
   .sl-chart__tf-mobile { display: inline-block; }
-  .sl-chart__actions { margin-left: 0; width: 100%; }
+  /* 窄屏工具栏只留周期、指标、全屏，其余在「指标与设置」底部弹层里 */
+  .sl-chart__actions { margin-left: auto; }
+  .sl-chart__actions .sl-chart__secondary { display: none; }
+  .sl-chart__actions button { min-height: 44px; min-width: 44px; }
+  .sl-chart__tf-select { min-height: 44px; }
+  .sl-chart__adj { order: 3; }
   .sl-chart__canvas,
   .sl-chart__placeholder { height: 360px; min-height: 280px; }
+  .sl-chart__canvas--panes-2 { height: 420px; }
+  .sl-chart__canvas--panes-3 { height: 480px; }
+  .sl-chart.is-fullscreen .sl-chart__canvas { height: 100%; min-height: 300px; }
+  .sl-chart--compact .sl-chart__canvas,
+  .sl-chart--compact .sl-chart__placeholder { height: 300px; }
   .sl-chart__vp { width: clamp(48px, 20%, 72px); }
   .sl-chart__vp-note { display: none; }
+  .sl-ind__param input { width: 7em; }
 }
 
 /* harness 截图页 */
