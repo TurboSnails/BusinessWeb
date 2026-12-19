@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-19T01:49:16.774Z",
+ "generatedAt": "2026-12-19T11:48:04.952Z",
  "asOf": "2026-12-19",
  "sources": {
   "stocks": "Yahoo Finance（yfinance 1.8.0）：trailingEps、forwardEps、earningsTimestampStart",
@@ -34,7 +34,7 @@
   "TSM": {
    "status": "ok",
    "price": 355.06,
-   "trailingEps": 15.43,
+   "trailingEps": 15.34,
    "forwardEps": 23.4245,
    "nextEarnings": "2027-01-14",
    "nextEarningsEstimate": true
@@ -81,10 +81,10 @@
   }
  },
  "spx": {
-  "trailing": 22.98,
-  "forward": 16.99,
-  "trailingAsOf": "2026-12-18",
-  "forwardAsOf": "2026-12-17",
-  "updated": "2026-12-18"
+  "trailing": 23.45,
+  "forward": 17.15,
+  "trailingAsOf": "2026-12-19",
+  "forwardAsOf": "2026-12-18",
+  "updated": "2026-12-19"
  }
 }
