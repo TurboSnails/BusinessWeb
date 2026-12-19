@@ -14,116 +14,168 @@
 | 美股申报 | `masters-holdings.mjs`（13F）、`dcf-prefill.mjs`（companyfacts） | SEC | — | — | UA 与节流 |
 | 公司详情页 | `src/pages/CompanyDetail.tsx`，`research-hub/CompanySources`、`EarningsTrack` | — | — | — | 新增「最新公告」区块的位置：财报跟踪之后 |
 
-## 2. 数据源与授权
+## 2. 数据源与许可
 
-本轮抽样：巨潮 1 次、披露易 1 次（结果见总索引第 2 节），EDGAR 每日索引与东方财富研报接口未请求（仓库已有工作流在用或属 sec.gov 同域）。
+每个端点、每类字段在四种用途上的结论：**公开 Git**（写进本公开仓库）、**页面**（本站展示标题等元数据）、**导出**、**链接**（指向原文的超链接）。只有条款原文为证的才记「允许」；「未确认」按不允许处理，功能默认关闭。证据与请求记录见总索引第 2、4.4 节。用户已确定本站暂为个人、非商业的公开站。
 
 ### 2.1 公告
 
-| 市场 | 来源 | 官方 | 再展示 | 收费 | 本机 / Actions | 抽样与要点 | 结论 |
+| 市场 | 端点 | 字段 | 公开 Git | 页面 | 导出 | 链接 | 依据与结论 |
 |---|---|---|---|---|---|---|---|
-| A 股 | 巨潮资讯 `www.cninfo.com.cn/new/hisAnnouncement/query`（POST），原文 `static.cninfo.com.cn/finalpage/...PDF` | 是：证监会指定的信息披露网站 | 公告是法定公开披露；网站内容的版权声明未逐条核对。只展示标题、时间、类别并链回原文，风险低 | 免费 | Actions 已在用（`kpl-abnormal`） | 2026-12-18、`column=szse`：200，共 1,323 条、44 页（每页 30）；字段有代码、简称、标题、公告时间（毫秒）、PDF 路径、大小、栏目编号。上交所是否要另用 `column=sse` 查，实现时先核对 | **主源** |
-| A 股（后备） | 上交所 `query.sse.com.cn`；深交所官网 | 是 | 同上 | 免费 | 上交所 Actions 可用；深交所在境外 IP 上被 TLS 重置 | — | 只作巨潮失败时的上交所后备 |
-| A 股（不用） | 东方财富公告接口 | 否 | 条款一般禁止未经许可的抓取转载（未逐条核对） | 免费 | — | — | 不用：已有官方源 |
-| 港股 | 港交所披露易 `www1.hkexnews.hk/search/titleSearchServlet.do`，原文 `/listedco/listconews/...pdf` | 是：港交所 | 网站条款未逐条核对，一般限个人非商业使用；只展示标题与链接 | 免费 | 本机可；Actions 未验证 | 2026-12-18 全市场（`stockId=-1`、`rowRange=100`）：200，`recordCnt` 791，首页 100 行，`hasNextRow` 为真；每行带标题、港交所标题分类（如「公告及通告 - [股東特別大會通告]」）、时间（香港时间）、文件链接、大小 | **主源**；首次上 Actions 时先手动触发一次确认不被挡 |
-| 美股 | EDGAR 每日索引 `Archives/edgar/daily-index/<年>/QTR<n>/form.<日期>.idx`；按公司 `data.sec.gov/submissions/CIK##########.json`（含表格类型、申报日、受理时间、主文件名、8-K 条目号） | 是 | 美国政府作品，可自由使用 | 免费 | Actions 上 sec.gov 已在用 | 未请求 | **主源**：每日索引 1 次请求得到全部申报，研究池与选股器股票池内的公司再取 submissions 拿 8-K 条目号 |
+| 美股 | SEC 每日索引 `Archives/edgar/daily-index/<年>/QTR<n>/form.<日期>.idx` | CIK、公司名、表格类型、申报日、路径 | 允许 | 允许 | 允许 | 允许 | SEC 网站 FAQ：「All Government-created content on sec.gov and EDGAR public filing content are free to access and reuse.」访问 ≤ 10 次/秒、声明 User-Agent。**MVP 主源** |
+| 美股 | 申报头文件 `Archives/edgar/data/<CIK>/<accession 无横线>/<accession>.hdr.sgml` | 8-K 条目号、受理时间 | 允许 | 允许 | 允许 | 允许 | 同上。格式在 DSC-1 第一步用 1 次请求确认；不可用时改取 `submissions` JSON |
+| 美股 | EDGAR 全文检索 `www.sec.gov/edgar/search/` | 检索入口 | — | 允许 | — | 允许 | 同上；作为「去官方检索」入口 |
+| A 股 | 巨潮资讯 `www.cninfo.com.cn/new/hisAnnouncement/query`、原文 `static.cninfo.com.cn/finalpage/…PDF` | 代码、简称、标题、时间、原文路径 | 未确认 | 未确认 | 未确认 | 未确认 | 本轮检索未找到巨潮的版权或转载声明原文。**默认关闭**，由 `LIC-CN` 门槛决定；门槛通过前 A 股标题与原文直链都不进 `week.json` |
+| A 股（后备） | 上交所 `query.sse.com.cn`、深交所、北交所官网 | 同上 | 未确认 | 未确认 | 未确认 | 未确认 | 同上，随 `LIC-CN` 一并核对 |
+| 港股 | 港交所披露易 `www1.hkexnews.hk/search/titleSearchServlet.do`、原文 `/listedco/listconews/…pdf` | 标题、分类、时间、原文 | **不允许** | **不允许** | **不允许** | **不允许** | 港交所网站使用条款：未经书面许可不得向第三方「distribute, display, copy … or otherwise make available」网站信息；「You may not frame, link or deep-link this Website to any other website without HKEX's prior written consent.」披露易检索免责声明：「Reproduction, distribution, use and/or linking without consent from the relevant parties is not permitted.」 |
+| 港股 | 巨潮港股数据服务（需带逆向请求头） | — | — | — | — | — | 不用，也不作后备 |
+
+**结论**：
+
+- **MVP 只聚合美股 SEC 申报**（标题即「公司名 + 表格类型 + 条目号释义」，链接到 EDGAR 申报索引页）。
+- **A 股**：`LIC-CN` 门槛通过前，`/invest/filings` 的 A 股筛选项显示「A 股公告待来源许可确认后开放」，不列标题、不放直链；门槛确认某个官方检索页可以链接后，才放该检索入口。
+- **港股**：没有港交所书面许可前不收录、不链接（连披露易首页链接也不放），页面只用纯文本写「港股公告请在港交所披露易网站检索」。
+- 以上是覆盖承诺的变化，已列入总索引第 7 节。
 
 ### 2.2 研报
 
-| 来源 | 官方 | 再展示 | 结论 |
-|---|---|---|---|
-| 东方财富研报列表 `reportapi.eastmoney.com/report/list`（A 股个股、行业研报；原文 PDF 在东财域名下） | 否 | 研报版权属各券商；东财条款未逐条核对。展示标题、机构、评级、目标价并链回东财原页，风险中；镜像 PDF、摘要或改写研报内容风险高 | **只做元数据 + 链接**（已在 `ths-datacenter` 这样做） |
-| 慧博、萝卜投研、Wind、Choice | 否 | 付费授权 | 不用 |
-| 美股、港股卖方研报 | — | 没有免费合法来源 | 只放评级变动（美股已有 Yahoo `upgradeDowngradeHistory`） |
+| 来源 | 公开 Git | 页面 | 导出 | 链接 | 结论 |
+|---|---|---|---|---|---|
+| 东方财富研报列表 `reportapi.eastmoney.com/report/list`（元数据：日期、机构、标题、评级、目标价；原页链接） | 未确认 | 未确认 | 未确认 | 未确认 | 研报版权属各券商；东财条款未读。DSC-4 开工前过门槛 `LIC-RPT`，不过则不做 |
+| 慧博、萝卜投研、Wind、Choice | — | — | — | — | 付费授权，不用 |
+| 美股、港股卖方研报 | — | — | — | — | 没有免费合法来源 |
 
-## 3. 范围、分期与体积
+## 3. 范围、分期、时机与体积
 
-| 期 | 内容 |
-|---|---|
-| **MVP** | ① `week.json`：近 7 天三地重要公告；② `/invest/filings` 页面；③ `kind=lookup-filings` 实时按公司查 180 天；④ 公司详情「最新公告」区块 |
-| 二期 | `kind=lookup-reports`：按公司的研报清单（A 股），公司详情「研报评级」区块；美股评级变动并入同一区块 |
-| 三期（问题 3 选了 LLM 才做） | 研究池官方公告的 AI 摘要试点两周，过质量门槛再常设 |
+| 期 | 内容 | 前提 |
+|---|---|---|
+| **MVP** | ① `week.json`：近 7 天美股 SEC 重要申报；② `/invest/filings` 页面；③ `kind=lookup-filings` 实时按公司查美股 180 天；④ 公司详情「最新公告」区块（美股公司） | SEC 已确认 |
+| MVP+（A 股） | 巨潮公告进 `week.json` 与实时查询 | `LIC-CN` 通过 |
+| 二期 | `kind=lookup-reports` 研报清单 | `LIC-RPT` 通过 |
+| 三期 | AI 摘要试点（第 6 节） | 用户另行决定（问题 3 已按推荐「MVP 不用」） |
 
-**`week.json` 收录规则**（控制在 700 KiB 内，和财经热点同一上限）：
+### 3.1 收录规则（控制在 700 KiB 内，和财经热点同一上限）
 
-- 研究池（证券主数据 `researchPool`，约 1,577 只）和作者持仓：近 7 天全部公告，去掉纯程序性的（例如「董事会决议公告」之外的独立董事述职、法律意见书、保荐机构核查意见这类附件型公告，按来源分类规则列在 `scripts/lib/disclosures/rules.mjs`）。
-- 全市场：只收高优先级类别（定期报告、业绩预告与快报、重大资产重组 / 收购、退市与 ST 风险、监管处罚与问询、停复牌、8-K Item 2.02 / 1.01 / 2.01 / 5.02、港股盈利警告与内幕消息）。
-- 超出上限时先砍全市场部分最旧的条目，再砍研究池部分的程序性类别。
+- 研究池（证券主数据 `researchPool`）和作者持仓：近 7 天全部申报 / 公告，去掉附件型程序性条目（规则在 `scripts/lib/disclosures/rules.mjs`）。
+- 全市场：只收高优先级类别（定期报告、业绩、并购重组、退市与 ST 风险、监管处罚与问询、停复牌、8-K Item 1.01 / 2.01 / 2.02 / 5.02 / 3.01 / 4.02）。
+- **展示截取**与**采集不完整**分开记：超出 700 KiB 时先砍全市场部分最旧的条目、再砍研究池的程序性类别，计入 `truncated`；某来源没取全（分页上限、超时、条目号未取到）计入该来源的 `complete: false` 与 `expected / fetched`。
 
-**请求量**（每次运行）：巨潮按日期和类别翻页，全市场约 45～100 次（含上交所核对）、间隔 ≥1 秒；披露易全市场每天约 8 页；EDGAR 每日索引 1 次 + submissions 约 50～200 次（只取池内当天有申报的公司，节流 5 次/秒）。合计每次运行约 3～5 分钟。
+### 3.2 SEC：时机、全市场 8-K 分类与去重
 
-**体积**：700 KiB × 每天 2 版。滚动窗口文件打包后每版约为原始大小的 5.2%（`kpl-disclosure.json` 实测，见 screener 设计第 3 节），约 37 KB / 版，每年约 27 MB。
+- 每日索引在纽约时间约 22:00 生成当天文件（复核者实测），所以 `week.json` 里的 SEC 申报**滞后约一天**；页面写明，并给 EDGAR 全文检索入口看当天申报。
+- 每次运行重扫最近 3 个营业日的每日索引（重叠窗口），按 accession 号去重；`id = sec:<accession>`，重跑幂等。
+- **全市场 8-K 条目号**：每日索引里没有条目号，而全市场收录规则按条目号筛选。做法：对重叠窗口里**全部** 8-K / 8-K/A（通常每天约 200～400 份）逐份取头文件拿条目号与受理时间，节流 5 次/秒；已在上一版 `week.json` 里有条目号的不重取，所以每份 8-K 只取一次。单次运行上限 800 份；超出上限或取头文件失败的，`itemsKnown: false`、类别 `filing-other`，只在研究池范围里保留，不进全市场范围，并计入 SEC 来源的 `complete: false`。
+- `publishedAt` 用受理时间（纽约时间带偏移）；头文件缺失时用申报日 00:00 并在 `sourceType` 里标「无受理时间」。
+
+### 3.3 巨潮（`LIC-CN` 通过后启用）
+
+复核者实测：`plate=sh` 下 `column=sse` 与 `column=szse` 都返回 532 条且首页都是沪市，说明 `column` 不分市场；沪深两个 `plate` 合计 1,221 条；本轮空 `plate` 抽样首页全是创业板；`totalpages` 比「总数 ÷ 每页条数向上取整」少 1。因此：
+
+- 按 `plate` 显式分区：`sh`、`sz`、`bj` 各查一次（`column` 固定 `szse`，与 `kpl-abnormal` 一致），每页 30 条。另查一次空 `plate` 作对账：三区之和与空 `plate` 总数的差写进 `expected / fetched` 与 `note`。
+- 翻页以 `ceil(totalAnnouncement ÷ 30)` 为最后一页，不信 `totalpages`；最后一页实际取到并且条数等于 `total − 30 × (页数 − 1)` 才算取全。单个分区超过 100 页时按公告类别再切；仍超限的计 `complete: false`。
+- 按 `announcementId` 去重（`id = cninfo:<announcementId>`）。
+- 后备来源（上交所等，同样要过 `LIC-CN`）的条目用各自编号（`sse:<编号>`），与巨潮条目按「市场 + 代码 + 日期 + 规范化标题」去重，保留巨潮的；`sources` 里分别记状态。
+- 上线前本机任选 3 天，用沪、深、北三家交易所官网的公告列表核对条数，差异写进验收报告。
+
+### 3.4 请求量与体积
+
+- SEC：每次运行每日索引 3～4 次 + 新 8-K 头文件（每天新增约 200～400 份，分摊在两次运行）+ 研究池公司其他表格不需要额外请求。约 1～2 分钟。
+- 巨潮（门槛通过后）：三区 + 对账，约 50～100 次，间隔 ≥ 1 秒。
+- 体积：上限 700 KiB × 每天 2 版。按滚动窗口文件实测比例（打包后每版约为原始大小的 5.2%），预算约 20～30 MB / 年；MVP 只有 SEC 时更小。上线第一周实测 JSON / gzip 大小与连续版本的 git 增量，写进 `docs/data-maintenance.md`。
 
 ## 4. 契约
 
 ### 4.1 `public/data/disclosures/week.json`
 
-统一外壳登记到 `scripts/lib/dataset-specs.mjs`：`frequency: 'twice-daily'`，`asOf` = 最新一条的 `publishedAt` 日期（北京时间），巡检按自然日 > 2 天告警（与财经热点同规则）。
+统一外壳登记到 `scripts/lib/dataset-specs.mjs`：`frequency: 'intraday'`（外壳允许的取值为 intraday / daily / weekly / monthly / quarterly / irregular / static，没有 twice-daily），`asOf` = 已启用来源里最晚的 `lastSuccessAt` 的北京日期，`expectedLagDays: 2`。
 
 ```ts
 // src/features/disclosures/types.ts
 export type DisclosureMarket = 'cn' | 'hk' | 'us'
 export type DisclosureClass =
-  | 'periodic'     // 定期报告：年报、中报、季报、10-K、10-Q、20-F
-  | 'earnings'     // 业绩预告、快报、盈利警告、8-K 2.02
-  | 'deal'         // 并购重组、重大合同、资产买卖、8-K 1.01 / 2.01
-  | 'capital'      // 增减持、回购、股权激励、再融资、分红
-  | 'governance'   // 董事高管变动、股东大会、章程、8-K 5.02 / 5.07
-  | 'risk'         // 监管函、处罚、诉讼、退市 / ST 风险、停复牌
-  | 'filing-other' // 其他有实质内容的公告
-  | 'procedural'   // 程序性附件（只在实时查询里出现，不进 week.json）
+  | 'periodic' | 'earnings' | 'deal' | 'capital' | 'governance' | 'risk' | 'filing-other'
+  | 'procedural'   // 只在实时查询里出现，不进 week.json
+
+export type DisclosureSourceId = 'sec' | 'cninfo' | 'sse' | 'szse' | 'bse'
 
 export interface DisclosureItem {
-  id: string                 // 来源 + 来源编号，例 cninfo:1225735342、hkex:2026121801814、sec:0001193125-26-102079
+  id: string                 // 来源 + 来源编号：sec:0001193125-26-102079、cninfo:1225735342、sse:<编号>
+  source: DisclosureSourceId
   market: DisclosureMarket
-  security: string | null    // 证券主键 CN.SZ.300027；匹配不到主数据时 null，仍显示来源给的代码与名称
-  code: string               // 来源原样代码
-  name: string               // 来源原样简称
-  title: string              // 纯文本，去 HTML
+  security: string | null    // 证券主键；匹配不到主数据时 null，仍显示来源给的代码与名称
+  code: string
+  name: string
+  title: string              // 纯文本；SEC 为「公司名 表格类型 条目号释义」
   cls: DisclosureClass
-  sourceType: string         // 来源自带分类原文：巨潮栏目 / 港交所标题分类 / SEC 表格类型 + 条目号，例 "8-K 2.02,9.01"
-  publishedAt: string        // ISO 8601 带时区偏移；巨潮、港交所按当地时间，SEC 用受理时间（纽约）
-  url: string                // 官方原文链接（PDF 或 EDGAR 申报索引页），只允许 https
+  sourceType: string         // 来源分类原文，例 "8-K 2.02,9.01"
+  itemsKnown?: boolean       // 仅 SEC 8-K：是否取到了条目号
+  publishedAt: string        // ISO 8601 带时区偏移
+  url: string                // 只允许 https，且主机在已开放来源的官方域名白名单内
   sizeKb: number | null
-  scope: ('pool' | 'holding' | 'market')[]   // 为什么被收录
-  facts?: { label: string; value: string }[] // 无 LLM 的结构化要点，见第 6 节；没有就省略
+  scope: ('pool' | 'holding' | 'market')[]
+  facts?: { label: string; value: string }[]
+}
+
+export interface DisclosureSourceStatus {
+  id: DisclosureSourceId
+  enabled: boolean           // 许可门槛未过的来源为 false，页面显示「未开放」而不是「失败」
+  status: 'ok' | 'carried' | 'failed' | 'disabled'
+  lastAttemptAt: string | null
+  lastSuccessAt: string | null   // 最近一次完整跑完（含零条结果）的时间
+  watermark: string | null       // SEC：已处理的最后一个每日索引日；巨潮：已处理的最后一个公告日
+  complete: boolean
+  expected: number | null
+  fetched: number
+  newItems: number               // 本次新增条数，0 也照写
+  note?: string
 }
 
 export interface DisclosureWeekFile {
-  schema: 'disclosures-week/1'
-  window: { from: string; to: string }       // 北京时间自然日
-  sources: { id: 'cninfo' | 'hkex' | 'sec'; status: 'ok' | 'carried' | 'failed'; fetchedAt: string; count: number; note?: string }[]
-  truncated: { market: number; pool: number } // 因上限被砍掉的条数
-  items: DisclosureItem[]                     // 按 publishedAt 降序
+  schema: 'disclosures-week/2'
+  window: { from: string; to: string }        // 北京时间自然日
+  sources: DisclosureSourceStatus[]
+  truncated: { market: number; pool: number } // 只记展示截取
+  items: DisclosureItem[]                      // 按 publishedAt 降序
 }
 ```
 
+- **周末「零新增」与「采集失败」的区分**：成功跑完但没有新条目时 `status: 'ok'`、`newItems: 0`、`lastSuccessAt` 更新，页面显示「<时间> 已检查，近 N 小时没有新申报」；失败时 `status: 'carried'`（保留上一版仍在窗口内的条目）或 `failed`，`lastSuccessAt` 不变，页面显示「<来源> 采集失败，显示的是 <lastSuccessAt> 的结果」。
+- **巡检**：`data-freshness-check.mjs` 按每个 `enabled` 来源的 `lastSuccessAt` 判断，超过 26 小时告警；不按条目日期判断（周末条目日期本来就旧）。
+- **提交闸门**：`lastAttemptAt`、`lastSuccessAt` 登记为时间戳字段，只有它们变化时 `data-commit-gate.mjs` 不提交；但已提交版本里任一已启用来源的 `lastSuccessAt` 距今超过 20 小时时照常提交一次（心跳），否则周末没有新条目时巡检会把「零新增」误报为过期。
 - 空值：缺字段用 `null`；`facts` 没有就不写。
-- 过期：页面超过 26 小时没更新显示过期提示；单个来源失败时保留它上一版仍在窗口内的条目并标 `carried`；三个来源都失败不写文件、工作流标红（与财经热点一致）。
 - 时间：页面统一显示北京时间，悬停 / 点按显示来源当地时间。
 
 ### 4.2 实时查询 `kind=lookup-filings`
 
-- 请求：`/api/grid-market?kind=lookup-filings&s=<SymbolHit.symbol>&days=180`。
-- 响应：`{ symbol, market, items: DisclosureItem[], source: 'cninfo' | 'hkex' | 'sec', fetchedAt, hasMore }`，失败时沿用现有 `lookupError` 结构（`unsupported` / `not-found` / `upstream`）。
-- 缓存：`s-maxage=1800`；上游 429 / 403 时 60 秒内不再请求（沿用 Yahoo 冷却写法）。
-- 代码映射：巨潮按代码需要 `orgId`（从巨潮的全市场代码表取，函数实例内缓存一天）；披露易需要内部 `stockId`（从 `activestock_sehk_c.json` 取，同样缓存）；SEC 用 CIK（`company_tickers.json`，缓存）。
+- 请求：`/api/grid-market?kind=lookup-filings&symbol=<SymbolHit.symbol>[&cursor=<不透明游标>]`。只接受**一个** `symbol`；每页固定 50 条（不接受 `limit` 参数）；窗口固定 180 天。
+- 规范化与缓存：服务端把请求规范成「参数按字母序、代码按证券主键规则规范、去掉未知参数」的网址；收到非规范网址时 308 跳到规范网址，CDN 只缓存规范网址（`s-maxage=1800`），保证同一公司共享缓存。
+- 响应：`{ symbol, security, market, items: DisclosureItem[], nextCursor: string | null, complete: boolean, source, fetchedAt }`。`complete: false` 表示上游分页被截断（页面显示「结果可能不全，去官方检索」）。
+- 错误：
+  - 400 `bad-request`：缺 `symbol`、多个 `symbol`、游标无法解析；
+  - 422 `unsupported`：港股（无许可）或许可门槛未过的市场，`message` 说明原因并给可用的官方检索入口（只给已确认可链接的）；
+  - 404 `not-found`：代码不存在；
+  - 429 `cooldown`：上游 429 / 403 后 60 秒冷却期内，带 `Retry-After`，不重试上游；
+  - 502 `upstream`：上游其他错误。
+- 输出校验：每条 `url` 必须是 https 且主机在白名单（MVP：`www.sec.gov`；`LIC-CN` 通过后加巨潮域名），不在白名单的条目丢弃并计数。
+- 代码映射：SEC 用 CIK（`company_tickers.json`，函数实例内缓存一天）；巨潮的 `orgId` 在门槛通过后再加。
 - 前端类型放 `src/features/stock-lookup/types.ts`（该文件头写明改动要经 manager 同意，本任务按此执行），解析放 `api.ts`，逐字段校验。
 
 ### 4.3 页面、路由与参数
 
 - 路由 `/invest/filings`「公告速递」，页面 `src/pages/Filings.tsx`，功能目录 `src/features/disclosures/`。
-- 导航：「新闻与事件 → 新闻热点」组，排在「财经热点」之后；搜索别名「公告、披露、8-K、年报、巨潮、披露易、EDGAR」。财经热点页首加一行互链。
-- 网址参数：`m`（`all` 默认 / `cn` / `hk` / `us`）、`cls`（类别，逗号分隔）、`scope`（`all` / `pool` / `holding`）、`q`（代码或名称）、`day`（`YYYY-MM-DD`，只看某天）。
+- 导航：「新闻与事件 → 新闻热点」组，排在「财经热点」之后；搜索别名「公告、披露、8-K、年报、EDGAR」。财经热点页首加一行互链。
+- 网址参数：`m`（`all` 默认 / `us` / `cn`；`hk` 显示未开放说明）、`cls`、`scope`（`all` / `pool` / `holding`）、`q`、`day`。
 - 列表行：时间、市场、公司（研究池内可跳研究页）、类别标签、标题（外链，`target="_blank" rel="noopener noreferrer"`）、文件大小；有 `facts` 的行可展开。
-- 公司详情「最新公告」：默认显示 10 条，「查看全部」展开到 180 天；取不到时显示该公司在官方网站的检索链接。
+- 每行旁给「官方检索」入口（SEC：EDGAR 该公司页面），原文链接失效时用户仍能自己找到。
+- 来源状态条：每个来源一行（已开放 / 未开放、最近成功时间、本次新增条数、是否取全），区分「零新增」和「失败」。
+- 公司详情「最新公告」：默认显示 10 条，「查看更多」按游标再取 50 条；400 / 422 / 429 / 502 / 不完整各有不同提示；港股公司显示「港股公告请在港交所披露易网站检索」（纯文本）。
 - 页面固定说明：「只列官方公告的标题与链接，按来源分类自动归类，可能有遗漏；以原文为准。不构成投资建议。」
 
 ## 5. 分类映射
 
 来源自带的分类比关键词可靠，所以先用来源分类，标题关键词只作补充：
 
-| 本站类别 | 巨潮（栏目或标题） | 港交所标题分类 | SEC |
+| 本站类别 | 巨潮（栏目或标题；`LIC-CN` 通过后启用） | 港交所标题分类（未取得书面许可前不启用，保留映射备用） | SEC |
 |---|---|---|---|
 | periodic | 年度 / 半年度 / 季度报告 | 年報、中期報告、季度報告 | 10-K、10-Q、20-F、40-F、6-K（含 interim report 的） |
 | earnings | 业绩预告、业绩快报 | 業績公告、盈利警告、盈利預告 | 8-K Item 2.02 |
@@ -131,10 +183,10 @@ export interface DisclosureWeekFile {
 | capital | 增减持、回购、股权激励、增发、可转债、分红 | 翌日披露報表、股份購回、配售、股息 | 8-K 3.02、SC 13D/G、S-1、S-3、424B |
 | governance | 董监高变动、股东大会、章程 | 董事名單、股東大會通告、章程 | 8-K 5.02、5.03、5.07；DEF 14A |
 | risk | 监管函、问询函、处罚、诉讼、退市风险、停复牌 | 停牌、復牌、內幕消息（含調查） | 8-K 3.01、4.02；NT 10-K / NT 10-Q |
-| filing-other | 其余 | 其余 | 8-K 7.01、8.01 等 |
+| filing-other | 其余 | 其余 | 8-K 7.01、8.01 等；条目号未取到的 8-K（`itemsKnown: false`） |
 | procedural | 法律意见书、核查意见、独董意见等附件 | 翌日披露以外的表格附件 | 附件型（EX-…）不单列 |
 
-验收用 150 条分层金标准（每市场 50 条），主类准确率 ≥ 90%（来源分类为主，应高于财经热点的 85%），拿不准的归 `filing-other`。
+验收用分层金标准（每个已开放市场 50 条），主类准确率 ≥ 90%（来源分类为主，应高于财经热点的 85%），拿不准的归 `filing-other`。
 
 ## 6. AI 摘要
 
@@ -142,9 +194,9 @@ export interface DisclosureWeekFile {
 
 - 业绩类：A 股从已抓的 `kpl-disclosure` 结构化数据带出预告净利润区间与同比；美股 8-K 2.02 只标「业绩发布」并链到申报索引。
 - 并购、增减持、回购：标出来源分类原文与 8-K 条目号释义（例「Item 1.01 签订重大协议」）。
-- 港股：港交所两级标题分类原文。
+- 港股：不开放（第 2.1 节）。
 
-**如果用户选择接入**（问题 3），只对**官方公告**做摘要，不对研报和新闻做摘要：
+**如果用户将来决定接入**（总索引第 6 节第 3 项目前为「MVP 不用」），只对**官方公告**做摘要，不对研报和新闻做摘要：
 
 | 范围 | 每日篇数（估计） | 输入 / 篇 | 输出 / 篇 | Claude Haiku 5.5 | Claude Sonnet 5.5 |
 |---|---|---|---|---|---|
@@ -157,7 +209,7 @@ export interface DisclosureWeekFile {
 
 - 每天费用上限与总开关写进工作流（环境变量），超限当天停止；API 密钥放 GitHub Actions 密钥，不进仓库。
 - 摘要按公告 `id` 缓存，同一份公告永不重算。
-- PDF 取文本需要新工具：运行器上装 `poppler-utils`（`pdftotext`，系统包，不进 `package.json`）或新增 npm 依赖 `pdfjs-dist`（问题 2 的范围）。扫描版 PDF 不做 OCR，标「无法摘要」。
+- PDF 取文本需要新工具：运行器上装 `poppler-utils`（`pdftotext`，系统包，不进 `package.json`）或新增 npm 依赖 `pdfjs-dist`（需用户改变第 6 节第 2 项「不新增依赖」的决定）。扫描版 PDF 不做 OCR，标「无法摘要」。
 - 防编造：摘要里出现的每个数字必须能在抽出的原文里找到，找不到的整条摘要丢弃；上线前人工核对 50 条，事实错误为 0、遗漏关键数字 ≤ 10% 才常设。
 - 页面标「AI 摘要，可能有误，以原文为准」。
 
@@ -165,24 +217,50 @@ export interface DisclosureWeekFile {
 
 **数据核对**
 
-1. 完整性：任选 3 天，按收录规则从官方网站手工检索同一范围的条数（巨潮检索页、披露易检索页、EDGAR 每日索引），`week.json` 应 100% 包含，或在 `truncated` 里如实计数。
-2. 准确性：随机 20 条，标题、时间、公司、链接与原文一致；20 个链接逐个打开为 200 且是对应文件（这 20 次请求记入验收报告）。
-3. 分类：第 5 节金标准门槛。
-4. 证券匹配：港股补足五位、A 股交易所判断、美股多类股；匹配不到的显示来源原样代码，不得错配到别的公司（抽 50 条，错配 0）。
+1. 完整性（SEC）：任选 3 个营业日，用当天每日索引按收录规则手工筛出应收条目，`week.json` 应 100% 包含，或在 `truncated` / `complete: false` 里如实计数。
+2. 完整性（巨潮，门槛通过后）：任选 3 天，三区之和与空 `plate` 对账；最后一页按 `ceil(total ÷ 30)` 实际取到；与三家交易所官网列表条数核对，差异写原因。
+3. 准确性：随机 20 条，标题、时间、公司、链接与原文一致；20 个链接逐个打开为 200 且是对应文件（这 20 次请求记入验收报告）。
+4. 分类：第 5 节金标准门槛；8-K 头文件取不到时 `itemsKnown: false` 且不进全市场范围。
+5. 证券匹配：美股多类股、A 股交易所判断；匹配不到的显示来源原样代码，不得错配（抽 50 条，错配 0）。
+6. 幂等：同一输入连续运行两次，`week.json` 除 `lastAttemptAt`、`lastSuccessAt` 外逐字节相同，时间戳闸门不提交；把已提交版本的 `lastSuccessAt` 改到 21 小时前再跑，闸门提交心跳版本。
 
-**页面实操**（桌面 1440 与 390 宽）：按市场、类别、研究池筛选，搜代码；刷新与复制网址恢复；外链属性正确；过期与单源失败的提示可见（用夹具模拟）；公司详情「最新公告」三地各开一家（A 股、港股、美股），Pages 与 Vercel 都能加载。
+**页面实操**（桌面 1440 与 390 宽）：按市场、类别、研究池筛选，搜代码；刷新与复制网址恢复；外链属性正确；用夹具模拟并逐一核对可见状态——单源失败（carried）、全部失败、周末零新增、`truncated` 截取、`complete: false`、港股与 A 股「未开放」；实时查询 400、422、429（显示多少秒后可重试）、502 与不完整的提示；原文链接 404 时行旁的「官方检索」入口可用；底部弹层关闭后焦点回到触发按钮；公司详情「最新公告」在 Pages 与 Vercel 都能加载（美股一家）。
 
-**必须运行的检查**：`npm run typecheck`、`npm run test`、`npm run test:scripts`（解析用录制响应，覆盖 403、429、5xx、超时、返回 HTML、结构改版、空列表、游标循环）、`npm run lint`、`npm run build`、`npm run build:pages`。上线后两站按页面数据日期核对。
+**必须运行的检查**：`npm run typecheck`、`npm run test`、`npm run test:scripts`（解析用录制响应，覆盖 403、429、5xx、超时、返回 HTML、结构改版、空列表、游标循环、重叠窗口去重）、`node --test server/stockLookup.test.mjs`、`npm run lint`、`npm run build`、`npm run build:pages`。上线后两站按页面数据日期核对。
 
-## 8. 风险与回滚
+## 8. 工作流、风险与回滚
+
+### 8.1 在 `finance-news.yml` 里的位置
+
+公告与财经热点同一个工作流、同一次提交（不新增提交次数），但互不拖累：
+
+| 步骤 | `id` | 失败时 | 写入 |
+|---|---|---|---|
+| 宏观日历（现有） | — | `continue-on-error`，沿用上次文件 | `public/data/macro-calendar.json` |
+| 财经热点（现有，改为 `continue-on-error`） | `news` | 不写文件，后续步骤照常 | `public/data/finance-news/week.json` |
+| 公告（新增，`timeout-minutes: 8`，`continue-on-error`） | `disclosures` | 部分来源失败：写文件、来源标 `carried`、步骤成功；**全部已启用来源失败**：不写文件、步骤失败 | `public/data/disclosures/week.json` |
+| 提交（现有，条件改为 `always()` 且非兜底跳过） | `commit` | — | `git add` 白名单只含上面三个文件；失败的步骤不会写文件，所以只提交成功的产物 |
+| 派发 Pages（现有） | — | — | 有提交时 `gh workflow run pages.yml --ref main` |
+| 标记结果（新增，`if: always()`） | — | `news` 或 `disclosures` 的结果为 failure 时以非 0 退出，让本次运行标红 | — |
+
+- 新闻失败、公告成功：提交公告，运行标红。公告失败、新闻成功：提交新闻，运行标红。全部来源失败：**先提交新闻，再标红**。
+- 每个生成脚本先写临时文件、校验通过才替换正式文件，失败时上一版好的文件原样保留。
+- 并发沿用 `concurrency: finance-news`（不取消排队）；作业超时从 15 分钟调到 20 分钟。
+
+### 8.2 风险
 
 | 风险 | 缓解 |
 |---|---|
-| 披露易在 Actions 上被挡 | 首次手动触发核对；被挡时港股部分标 `failed`，页面提示，其余照常；不换 IP、不绕过 |
-| 条款不允许商用展示 | 只展示标题与链接并署名来源；若用户选择商用（问题 1），上线前人工读三家条款，必要时港股只给检索链接 |
-| 巨潮分页上限、翻页失效 | 按日期 × 类别切小查询，每查询页数有上限，超限记 `truncated` |
-| 与财经热点同一工作流互相拖累 | 公告是独立一步、`continue-on-error`，末尾按产物日期判定；新闻照常提交 |
-| 实时查询放大上游请求 | 30 分钟共享缓存；冷却；只有用户打开公司页才请求 |
+| 一直取不到巨潮许可 | A 股公告保持未开放，已列为范围变化；`kpl-abnormal` 等现有页签不受本变更影响 |
+| 港交所许可 | 不收录、不链接；如将来取得书面许可，另开变更 |
+| SEC 8-K 头文件格式变化或缺失 | 退回 `submissions` JSON；仍失败则 `itemsKnown: false`，不进全市场范围 |
+| 与财经热点同一工作流互相拖累 | 见 8.1：各自 `continue-on-error`，末尾统一标红 |
+| 实时查询放大上游请求 | 规范网址共享缓存 30 分钟；冷却；固定每页 50 条；只有用户打开公司页才请求 |
 | 付费 LLM 失控（三期） | 费用上限、总开关、按 `id` 缓存、试点两周 |
 
-回滚：工作流去掉该步并删除 `public/data/disclosures/`；页面与导航入口撤销；`lookup-filings` 是新增的查询类型，撤掉不影响其他类型；公司详情区块独立组件，单独撤销。
+### 8.3 回滚（按顺序执行）
+
+1. **停写**：从 `finance-news.yml` 删掉公告步骤与「标记结果」里对它的判断，`git add` 白名单去掉 `disclosures/week.json`；新闻步骤可保留 `continue-on-error` 与末尾标红（行为与原来等价）。
+2. **回滚兼容入口**：撤 `/invest/filings` 路由与导航（连同 `siteMap.test.ts`、`SectionChrome.test.tsx` 的顺序断言改动）、财经热点页首互链、公司详情「最新公告」区块；`kind=lookup-filings` 从 `server/stockLookup.mjs` 删除后，旧前端若仍请求会得到现有的「未知查询类型」错误，区块已撤所以无影响。
+3. **清理生成文件**：`git rm -r public/data/disclosures/`，并从 `dataset-specs.mjs`、`data-freshness-check.mjs` 删掉条目。
+4. **两站核对**：`git ls-remote origin main deploy` 两个 SHA 相同后，用 Playwright 打开两站：导航没有「公告速递」，`/invest/news` 正常更新，公司详情页正常；按页面内容判断（Vercel 对缺失路径也返回 200）。

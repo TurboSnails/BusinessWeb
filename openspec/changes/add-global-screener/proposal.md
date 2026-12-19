@@ -2,7 +2,7 @@
 
 模式：标准。理由：新增数据脚本、GitHub Actions 工作流和外部数据源，新增页面与路由，涉及数据与前端两层；不涉及认证、支付、数据库和破坏性迁移。
 
-状态：设计稿（2026-12-19，任务 BW-MKT-01），只有文档，尚未实现。三项升级的总索引、全局开发顺序和待用户决定的问题见 `docs/superpowers/specs/2026-12-19-market-data-upgrade-design.md`。同批另有 `upgrade-chart-workbench`、`add-disclosure-feed` 两个变更。
+状态：设计稿第 2 版（2026-12-19，任务 BW-MKT-01 返修第 1 轮），只有文档，尚未实现。三项升级的总索引、全局开发顺序、许可矩阵、用户决定与范围变化见 `docs/superpowers/specs/2026-12-19-market-data-upgrade-design.md`。同批另有 `upgrade-chart-workbench`、`add-disclosure-feed` 两个变更。
 
 需求来源（调度者转述用户原话）：站点要往商业投资平台靠，对标理杏仁、Koyfin、Finviz；全市场选股和财务库要覆盖全市场，能自定义条件、能比较、能导出。
 
@@ -14,11 +14,12 @@
 
 ## What Changes
 
-- 新页面 `/invest/screener`「全市场选股」：按市场切换（`m=us|hk|cn`），条件可组合，列可选、可排序；最多 5 家并排比较；当前筛选结果导出 CSV。条件、排序、列和比较名单都写进网址。
-- 新数据文件 `public/data/screener/<市场>-fundamentals.json`（财报，有新申报才变）和 `<市场>-quotes.json`（每个交易日的收盘价、52 周高低、50/200 日均线），列式存储。估值倍数在浏览器里用两份文件现算，所以每天只改小的行情文件。
-- 新脚本 `scripts/screener-<市场>.mjs` 与 `scripts/lib/screener/`，新工作流 `.github/workflows/screener.yml`（美股收盘后一次，财报增量与行情同一次提交）。
-- 美股财报取 SEC EDGAR companyfacts（官方、免费、公有领域），用 EDGAR 每日索引只重取当天有新申报的公司。DCF 预填库里已有的 SEC 解析逻辑抽成共用模块 `scripts/lib/sec-facts.mjs`。
-- 分期：MVP 只做美股；V2 港股（港股通 + 恒生综合指数成分，约 600 家）；V3 A 股（用东方财富数据中心全市场报表，Actions 上日更）；V4 研究池之外公司的多年财务历史（按公司分片，等用户确认仓库体积）。
+- 新页面 `/invest/screener`「全市场选股」：按市场切换（`m=us|hk|cn`），条件可组合，列可选、可排序；最多 5 家并排比较；当前筛选结果（跨页全部行）导出 CSV。条件、排序、列和比较名单都写进网址。
+- **MVP 只交付美股 SEC 财务列**：财报取 SEC EDGAR companyfacts（SEC 明确允许自由使用），约 30 个不需要股价的指标（利润、现金流、资产负债、增长、利润率、ROE、负债率），规模用营收或封面「公众流通市值」筛选。
+- **估值倍数列默认关闭**：本轮没有找到条款允许公开再展示的免费美股报价源（Yahoo 条款禁止自动化采集与建库），市值、PE、PS、PB、EV/EBIT、股息率等不入库、不导出、不展示，口径先冻结，等许可门槛 `LIC-USQ` 通过再开。这是总索引第 7 节列出的范围变化。
+- 发行人（CIK）与证券（代码）分开建模：多类股、ADS 比例、拆股基准、汇率日、修订规则、缺项行为逐项冻结在 design 第 4.1 节。
+- 新数据文件 `public/data/screener/us-fundamentals.json` 与持久水位 `us-edgar-state.json`；新工作流 `.github/workflows/screener-us.yml`，在 SEC 每日索引生成之后单独运行，按 accession 去重、重叠窗口重扫、重跑幂等；冷启动用 SEC 夜间批量文件。DCF 预填库里已有的 SEC 解析逻辑抽成共用模块 `scripts/lib/sec-facts.mjs`。
+- 分期：MVP 美股财务列；MVP+ 美股估值列（`LIC-USQ`）；V2 港股（港股通 + 恒生综合成分约 600 家，标「有限覆盖」，`LIC-HK`）；V3 A 股（`LIC-CN`，单独取数，不读 `kpl-disclosure` 的子集存档）；V4 财务历史（先实测体积）。每个采集任务开工前先过许可门槛。
 
 ## 不做什么
 
@@ -31,8 +32,8 @@
 
 ## Impact
 
-- 新增：`src/features/screener/`、`src/pages/Screener.tsx`、`scripts/screener-*.mjs`、`scripts/lib/screener/`、`scripts/lib/sec-facts.mjs`、`public/data/screener/`、`.github/workflows/screener.yml`。
-- 修改：`src/App.tsx`、`src/data/siteMap.ts`（及其按顺序断言的测试）、`src/utils/seo.ts`、`scripts/prepare-pages.mjs`、`scripts/lib/dataset-specs.mjs`、`scripts/data-freshness-check.mjs`、`scripts/dcf-prefill.mjs`（只改成 import 共用模块，输出不变）、`docs/data-maintenance.md`。
-- 部署预算：交易日多一次数据提交，经 `deploy-branch.yml` 的 60 分钟节流后合入其他数据批次，Vercel 预计每天多 0～1 次部署。
-- 仓库体积：三市场合计预计每年增加约 15～40 MB（现有打包约 471 MB）。估算按仓库里同类文件实测的打包后增量比例（每版约为原始大小的 1.5%～5.2%），方法见 `design.md` 第 3 节。
-- 现有页面不受影响；回滚只需撤掉新文件和导航入口。
+- 新增：`src/features/screener/`、`src/pages/Screener.tsx`、`scripts/screener-*.mjs`、`scripts/lib/screener/`、`scripts/lib/sec-facts.mjs`、`public/data/screener/`、`.github/workflows/screener-us.yml`（港股、A 股各自的工作流在门槛通过后再加）、`docs/research/data-licensing-<日期>.md`（许可记录）。
+- 修改：`src/App.tsx`、`src/data/siteMap.ts`（及其按顺序断言的测试）、`src/utils/seo.ts`、`scripts/prepare-pages.mjs`、`scripts/lib/dataset-specs.mjs`、`scripts/data-freshness-check.mjs`、`scripts/dcf-prefill.mjs`（只改成 import 共用模块，输出不变）、`scripts/data-commit-gate.mjs`、`server/functions/cron-dispatch.js`、`vercel.json`（准点派发）、`docs/data-maintenance.md`。
+- 部署预算：每个营业日至多一次数据提交，经 `deploy-branch.yml` 的 60 分钟节流后合入其他数据批次，Vercel 预计每天多 0～1 次部署。
+- 仓库体积：预算区间为三市场合计每年约 15～40 MB（现有打包约 471 MB），按仓库里同类文件实测的打包后增量比例（每版约为原始大小的 1.5%～5.2%）推算；上线前后先实测 JSON / gzip 大小、连续版本的 git 增量、CI 耗时与冷启动覆盖率，超预算先缩历史或改分片，见 `design.md` 第 3.4 节。
+- 现有页面不受影响；回滚按「停写 → 回滚入口 → 清理生成文件 → 两站核对」四步，见 `design.md` 第 6 节。

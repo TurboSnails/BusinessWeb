@@ -1,6 +1,6 @@
 # 设计：全市场选股与财务库
 
-本文件只写选股器。与另外两项共用的约束（部署预算、仓库体积、授权分级、全局开发顺序、待用户决定的问题）写在总索引 `docs/superpowers/specs/2026-12-19-market-data-upgrade-design.md`。
+本文件只写选股器。与另外两项共用的约束（部署预算、仓库体积、许可矩阵、全局开发顺序、用户决定、范围变化）写在总索引 `docs/superpowers/specs/2026-12-19-market-data-upgrade-design.md`。
 
 ## 1. 现状盘点
 
@@ -11,64 +11,127 @@
 | DCF 预填库 | `scripts/dcf-prefill.mjs` → `public/data/dcf-prefill.json`（683 家，5 年年报 + TTM + 最新资产负债表） | 指数成分与研究公司；A 股、港股取东方财富 F10，美股取 SEC companyfacts | `dcf-prefill.yml` 每天两次，Actions 上用密钥 `SEC_USER_AGENT` | SEC 解析（`collectUsFacts`、年报与 YTD 推单季、SIC 归并、金融企业识别）抽出来共用；港股 F10 报表名与币种处理照用 |
 | SEC 代码与交易所 | `scripts/fetch-sec-tickers.mjs` → `data-raw/sec-tickers/company-tickers-exchange.json` | 只保留主数据里的 580 只美股 | 手动 | 改成保留全部 NYSE / Nasdaq / Cboe 代码，作选股器的美股股票池 |
 | factorlab 数据源 | `research-py/factorlab/sources/sec.py`（companyfacts 点时规则）、`hk_fin.py`（巨潮港股全市场点时财报）、`cn_fin.py` / `cn_pit.py` | 全市场 | 只在本机运行；港股、A 股的冻结文件目前与原快照不一致（见 TODO 文档顶部） | 用作**离线交叉核对**，不进 Actions |
-| A 股全市场估值与业绩 | `scripts/kpl-disclosure.mjs` 已每日抓东方财富 `RPT_VALUEANALYSIS_DET`（全市场收盘价、总市值、总股本）与 `RPT_LICO_FN_CPD`（定期报告业绩） | 全 A | `kpl-tabs.yml` 每个交易日 | V3 的 A 股选股器直接复用这两张报表的取数与解析 |
+| A 股全市场估值与业绩 | `scripts/kpl-disclosure.mjs` 每日抓东方财富 `RPT_VALUEANALYSIS_DET`（全市场收盘价、总市值、总股本）与 `RPT_LICO_FN_CPD`（定期报告业绩） | 取数是全 A，但**落盘的只是子集**：`data-raw/kpl-disclosure/days/<日期>.json` 经 `compactDay` 只留 ST、收盘价 < 1.5 元、总市值 < 10 亿元的个股和家数，不存全市场股本；`RPT_LICO_FN_CPD` 按披露窗口（`NOTICE_DATE`）或按亏损、负净资产等条件过滤后拉取，不能证明拿到全 A 的最新一期 | `kpl-tabs.yml` 每个交易日 | **不复用存档**。V3 只复用已验证的取数与解析函数（`parseSnapshot` 返回全市场 `code/name/close/cap/shares`），自己按第 2.3 节口径请求并输出独立文件；`kpl-disclosure` 的存档结构不动 |
 | 汇率 | `public/data/fx.json` | 主要货币 | 每日 | 跨市场比较时折算 |
 | CSV 导出 | `src/features/return-attribution/csv.ts`（导入）、`us-data-center/putCallHistory.ts`（导出） | — | — | 参考已有写法，新写一个带 BOM 的通用导出函数 |
 
-## 2. 数据源与授权
+## 2. 数据源与许可
 
-本轮请求 SEC 3 次（1 次 frames GET、2 次 HEAD 查批量文件大小，见总索引第 2 节），没有请求东方财富、Yahoo、腾讯。表里「Actions 可用」一栏以仓库现有工作流的运行记录为证据，没有记录的写「未验证」。
+本节逐项写明每个端点、每类字段在四种用途上是否允许：**公开 Git**（写进本公开仓库）、**页面**（在本站展示）、**导出**（CSV 下载）、**链接**（指向来源页面的超链接）。「允许」必须有条款原文为证，证据见总索引第 2、4.4 节；没有条款原文的一律记「未确认」，按「不允许」处理，对应功能默认关闭。用户已确定本站暂为个人、非商业的公开站，下表按此定位判断。
+
+每个采集任务开工前先过**许可门槛**（总索引第 5 节的 LIC 任务）：实现者读来源的使用条款原文，把端点 × 字段 × 四种用途的结论和引文写进 `docs/research/data-licensing-<日期>.md`。门槛不过的来源不进代码。
 
 ### 2.1 美股
 
-| 数据 | 候选来源 | 官方 | 再展示 | 收费 | 频率 | 本机 / Actions | 结论 |
-|---|---|---|---|---|---|---|---|
-| 股票池、名称、交易所 | SEC `company_tickers_exchange.json` | 是 | 美国政府作品，可自由使用 | 免费 | 每日 | 两边都可（`fetch-sec-tickers.mjs`） | **主源** |
-| 财报（逐公司） | SEC `data.sec.gov/api/xbrl/companyfacts/CIK##########.json` | 是 | 同上；SEC 公平访问规则：≤10 次/秒、User-Agent 写明联系方式 | 免费 | 申报后几分钟内 | Actions 已在用（`dcf-prefill.yml`）；本机需自设 `SEC_USER_AGENT` | **主源**。首次全量约 6,000 次请求，按 5 次/秒约 20 分钟；之后只重取有新申报的公司 |
-| 新申报清单 | EDGAR 每日索引 `Archives/edgar/daily-index/<年>/QTR<n>/form.<日期>.idx` | 是 | 同上 | 免费 | 每日 | 未在仓库用过，属 sec.gov 同域 | 每天 1 次请求，得到当天全部申报的 CIK 与表格类型，用来决定增量重取哪些公司 |
-| 截面财报 | SEC XBRL frames `api/xbrl/frames/us-gaap/<科目>/USD/CY2025.json` | 是 | 同上 | 免费 | 每日 | 本轮抽样 200，348,575 字节，2,275 家 | **只作抽样核对**。frames 每家每期只取最贴近日历期的一条事实；同一指标分散在多个科目名下（`Revenues` 只有 2,275 家，其余在 `RevenueFromContractWithCustomerExcludingAssessedTax` 等名下）；年报公司通常不单独标注第四季度，按季 frames 拼不出 TTM。TTM 必须用 companyfacts 按「年报 + 本年累计 − 上年同期累计」推导 |
-| 批量财报 | `companyfacts.zip` | 是 | 同上 | 免费 | 每晚 | 本轮 HEAD：1,432,481,847 字节（2026-12-19 05:55 GMT） | 逐公司接口失效时的全量重建后备；平时不用 |
-| 财报数据集 | DERA Financial Statement Data Sets（季度 zip） | 是 | 同上 | 免费 | 每季 | 本轮 HEAD：2025q3.zip 127,842,298 字节 | 不用（V4 回填多年历史时再评估） |
-| 收盘价、52 周高低、50/200 日均线 | Yahoo（yfinance 批量） | 否 | Yahoo 条款禁止未经许可的再分发；只展示由价格派生的倍数与少量价格字段，标注来源 | 免费 | 每日 | 本机限流；Actions 上 `company-refresh` 实测 1,870 / 1,880 成功，`portfolio-prices` 也在用 | **主源**，但现有证据只覆盖约 1,900 只，6,000 只的规模未验证 |
-| 同上（后备） | 东方财富 `push2` clist（美股全市场一页一页取） | 否 | 条款一般禁止未经许可的抓取与转载（未逐条核对原文） | 免费 | 盘中 | `push2` 主域名在运行器上偶发不通（台账 2026-12-08） | 后备，失败时整份保留上一版 |
-| 同上（候选） | Nasdaq 官网选股接口 `api.nasdaq.com` | 否 | 网站条款限制再分发 | 免费 | 每日 | 未验证；本轮未请求 | 不采用，除非前两者都失效 |
-| 行业 | SEC SIC 代码（companyfacts 里没有，取自 `data.sec.gov/submissions/CIK##########.json`，与 companyfacts 同批增量取） | 是 | 自由使用 | 免费 | 低频 | 已在 `dcf-prefill` 用 | 用 SIC 归并成约 12 个大类，页面写「SIC 大类，非 GICS」 |
+| 端点 | 字段 | 公开 Git | 页面 | 导出 | 链接 | 依据与结论 |
+|---|---|---|---|---|---|---|
+| SEC `www.sec.gov/files/company_tickers_exchange.json` | CIK、名称、代码、交易所 | 允许 | 允许 | 允许 | 允许 | SEC 网站 FAQ：「All Government-created content on sec.gov and EDGAR public filing content are free to access and reuse.」访问条件：≤ 10 次/秒、User-Agent 写明联系方式。**主源** |
+| SEC `data.sec.gov/api/xbrl/companyfacts/CIK##########.json` | 财报事实（us-gaap、ifrs-full、dei） | 允许 | 允许 | 允许 | 允许 | 同上。**主源** |
+| SEC `data.sec.gov/submissions/CIK##########.json` | SIC、申报列表 | 允许 | 允许 | 允许 | 允许 | 同上 |
+| SEC 每日索引 `Archives/edgar/daily-index/<年>/QTR<n>/form.<日期>.idx` | CIK、表格类型、申报日、路径 | 允许 | 允许 | 允许 | 允许 | 同上；索引里**没有 8-K 条目号和受理时间**，时机见第 3.2 节 |
+| SEC 申报原件（`Archives/edgar/data/...`） | 封面 dei 标签（按类别的股本、证券名称、交易代码） | 允许 | 允许 | 允许 | 允许 | 同上；多类股、ADS 比例从这里取 |
+| SEC 批量 `companyfacts.zip`（1,432,481,847 字节）、`submissions.zip` | 同上 | 允许 | 允许 | 允许 | 允许 | 同上；只用于冷启动（第 3.2 节） |
+| Yahoo 行情（yfinance / `query1.finance.yahoo.com`） | 收盘价、52 周高低、均线 | **不允许** | **不允许** | **不允许** | 允许（普通链接，条款未禁止） | Yahoo 服务条款（2026-12-19 读取）：禁止「access or collect data … using any automated means … for any purpose without our express, prior permission」，并禁止用其数据「create any database, archive … data feed」。**不再作为选股器行情源** |
+| Alpha Vantage 免费接口 | 行情 | 不允许 | 不允许 | 不允许 | — | 条款只授权「personal, non-commercial use」，并把「provide information … that allows individuals or entities other than User to access information」算作商业使用，公开站展示即属此类 |
+| Tiingo 免费接口 | 行情 | 未确认 | 未确认 | 未确认 | — | 条款页本轮请求返回 404，未读到原文，按不允许处理 |
+| 东方财富 `push2` 美股 clist | 行情 | 未确认 | 未确认 | 未确认 | 未确认 | 条款未读；且主域名在运行器上偶发不通 |
+| Nasdaq `api.nasdaq.com` | 行情 | 未确认 | 未确认 | 未确认 | — | 条款未读；不采用 |
 
-### 2.2 港股（V2）
+**结论：本轮没有找到条款允许公开再展示的免费美股报价源。** 处理办法：
 
-港交所没有免费的结构化财报数据（披露易只有 PDF），所以港股财报**没有官方免费的结构化来源**，只能在非官方来源里选。
+1. MVP 只交付 **SEC 财务列**（第 4.1 节「MVP 列」）：利润、现金流、资产负债、增长、利润率、ROE、负债率等不需要股价的指标，全部可入库、可展示、可导出。
+2. 规模筛选用 SEC 封面的 `dei:EntityPublicFloat`（非关联方持股市值，美元，口径日为上一财年第二季度末，每年随 10-K 更新一次），页面标「公众流通市值（年报封面，非实时）」；外国私人发行人（20-F、40-F）多数不报，这些行为 null。营收、总资产也可作规模筛选。
+3. **估值倍数列**（市值、PE、PS、PB、EV/EBIT、FCF 收益率、股息率、距 52 周高点、相对 200 日均线）**默认关闭**：不入库、不导出、不在页面展示，代码里保留第 4.1 节冻结的口径与单测，由 `LIC-USQ` 门槛控制开关。门槛通过的条件是找到一家条款明确允许在公开网站展示（并说明能否入库、导出）的报价源；若只允许页面展示，则改为「页面实时取当前页 ≤ 50 行、不入库、不导出、署名来源」模式。
+4. 不用「页面实时取 Yahoo」作过渡：Yahoo 条款禁止的是自动化采集本身，实时取同样不在许可范围内。
+5. 这是覆盖承诺的变化，已列入总索引第 7 节「需告知用户的范围变化」。
 
-| 数据 | 候选来源 | 官方 | 再展示风险 | 本机 / Actions | 结论 |
-|---|---|---|---|---|---|
-| 股票池 | 港交所 `activestock_sehk_c.json`（`fetch-hk-research-2026-10-07.py` 用过） | 是 | 低（只用代码与名称） | 本机可；Actions 未验证 | 主源 |
-| 财报 | 东方财富 F10 港股报表（`datacenter.eastmoney.com/securities/api/data/v1/get`，`RPT_HKF10_*`、`RPT_CUSTOM_HKSK_APPFN_*`） | 否 | 中：条款未逐条核对；只展示派生指标，标来源 | Actions 已在用（`dcf-prefill` 的 157 家港股） | **推荐**。范围先限港股通 + 恒生综合指数成分（约 600 家，覆盖绝大部分市值），每家 3～5 次请求，全量约 40 分钟（1 次/秒）；平时只重取披露易上当天出了业绩公告的公司 |
-| 财报（后备 / 核对） | 巨潮数据中心 `webapi.cninfo.com.cn` 港股表 `p_hk4024` 等 | 否（巨潮是 A 股法定披露平台，港股数据来自其数据服务） | 中高：请求要带逆向出来的 `Accept-EncKey` 头 | 本机 factorlab 用过（每批 30 只）；Actions 未验证 | 只在本机做季度交叉核对 |
-| 行情 | 腾讯 `qt.gtimg.cn`（`r_hk` 批量）；后备东方财富 clist | 否 | 中 | 腾讯大量请求后返回 501 验证页（`portfolio-prices` 记录）；东财 push2 偶发不通 | 腾讯每批 60 只、请求间隔 ≥1 秒，失败的批次换东财 |
-| 行业 | HSICS | 否（恒生指数公司授权） | 高：港交所报价页声明转发 HSICS 须签使用权协议 | — | **不展示**；用东方财富 F10 的所属行业，标「东财行业」 |
+**行业**：SEC SIC 代码（submissions 里取）归并成约 12 个大类，页面写「SIC 大类，非 GICS」。
 
-报告币种与报价币种不同（人民币、美元报表的港股很多）：财报保留原报告币种，算倍数时用 `fx.json` 按收盘日折成港元，并在行上标出报告币种。
+### 2.2 港股（V2，门槛 `LIC-HK` 通过后才开工）
 
-### 2.3 A 股（V3）
+港交所没有免费的结构化财报数据（披露易只有 PDF）。
 
-| 数据 | 候选来源 | 官方 | 再展示风险 | 本机 / Actions | 结论 |
-|---|---|---|---|---|---|
-| 全市场收盘价、总市值、股本 | 东方财富 `RPT_VALUEANALYSIS_DET` | 否 | 中 | Actions 已每日在用（`kpl-disclosure`） | 主源，直接读 `data-raw/kpl-disclosure/days/` 里已落盘的当日快照，不重复请求 |
-| 最新一期财报摘要 | 东方财富 `RPT_LICO_FN_CPD`（每股收益、营收、净利润、同比、加权 ROE、每股净资产等） | 否 | 中 | Actions 已在用 | 主源。全市场约 11 页（每页 500 行） |
-| 官方替代 | 巨潮数据中心、上交所 / 深交所官网 | 巨潮为法定披露平台，交易所为官方 | 巨潮要带 `Accept-EncKey`；深交所在境外 IP 上被 TLS 重置（`kpl-abnormal` 记录） | 均不适合 Actions | 不采用 |
-| 行业 | 证监会行业分类（官方，中上协每季公布） / 东财行业 | 前者官方 | 前者低 | — | 优先证监会行业；取不到时用东财行业并标注 |
+| 端点 | 字段 | 公开 Git | 页面 | 导出 | 链接 | 依据与结论 |
+|---|---|---|---|---|---|---|
+| 港交所网站、披露易（含 `activestock_sehk_c.json` 股票清单） | 代码、名称、公告 | **不允许** | **不允许** | **不允许** | **不允许** | 港交所网站使用条款：除个人使用外，未经书面许可不得「distribute, display, copy … or otherwise make available … the Information … to any third parties」；「You may not frame, link or deep-link this Website to any other website without HKEX's prior written consent.」披露易检索免责声明：「Reproduction, distribution, use and/or linking without consent from the relevant parties is not permitted.」 |
+| 东方财富 F10 港股报表（`datacenter.eastmoney.com/securities/api/data/v1/get`，`RPT_HKF10_*`、`RPT_CUSTOM_HKSK_APPFN_*`） | 财报、所属行业、股票清单 | 未确认 | 未确认 | 未确认 | 未确认 | 条款未读。`LIC-HK` 门槛读后再定 |
+| 腾讯 `qt.gtimg.cn` 港股行情 | 收盘价 | 未确认 | 未确认 | 未确认 | 未确认 | 条款未读 |
+| 巨潮数据中心港股表（`webapi.cninfo.com.cn`，需带逆向出来的 `Accept-EncKey` 头） | 财报 | — | — | — | — | **从上线后的后备里删除**；也不在 Actions 上用 |
+| HSICS 行业分类 | — | 不允许 | 不允许 | 不允许 | — | 恒生指数公司授权产品；不展示 |
+
+- 范围：港股通 + 恒生综合指数成分约 600 家，页面与文件都标「**有限覆盖**（约 600 家，非全市场）」。
+- 核对：随机 20 家的营收、归母净利润、股本，对照该公司在披露易上的年报、中期报告与公司投资者关系页的原件（本机阅读核对，只记录差异结论，不复制原件内容进仓库）。
+- 币种：财报保留原报告币种；报价单位（港元、人民币柜台）与币种分开记录（`quoteCcy` 字段），倍数按报价日汇率折算，行上标报告币种。
+- 若 `LIC-HK` 门槛不过：港股选股不上线，列入「需告知用户的范围变化」。
+
+### 2.3 A 股（V3，门槛 `LIC-CN` 通过后才开工）
+
+| 端点 | 字段 | 公开 Git | 页面 | 导出 | 链接 | 依据与结论 |
+|---|---|---|---|---|---|---|
+| 东方财富 `RPT_VALUEANALYSIS_DET` | 交易日、收盘价、总市值、总股本 | 未确认 | 未确认 | 未确认 | 未确认 | 条款未读；`kpl-disclosure` 现已在用，但本变更不以「已在用」代替许可 |
+| 东方财富 `RPT_LICO_FN_CPD` | 报告期、公告日、营收、归母净利润、扣非每股收益、每股净资产 | 未确认 | 未确认 | 未确认 | 未确认 | 同上 |
+| 巨潮、上交所、深交所、北交所官网 | 上市公司清单与家数 | 未确认 | 未确认 | 未确认 | 未确认 | 只用于本机验收时核对家数，不入库 |
+
+**取数与口径**（门槛通过后执行；不读 `data-raw/kpl-disclosure/days/`，该存档结构保持不变）：
+
+- **交易日**：上交所交易日历（仓库 `calendar: 'cn'` 口径）。目标日 = `RPT_VALUEANALYSIS_DET` 已发布的最近交易日；当日没发布用上一交易日。
+- **估值快照**：`RPT_VALUEANALYSIS_DET` 按 `TRADE_DATE` 整日一次取全（`pageSize` 6000），用 `kpl-disclosure-lib.mjs` 已验证的 `parseSnapshot`（只新增导出，不改行为），行数 < 4,000 或日期不一致即失败。
+- **财报**：`RPT_LICO_FN_CPD` 对最近 5 个报告期（例如 2026-09-30、2026-06-30、2026-03-31、2025-12-31、2025-09-30）**不加条件过滤**逐期翻页取全，`NOTICE_DATE ≤ 目标日`；每只股票取 `REPORTDATE` 最新的一期，同一期取 `NOTICE_DATE` 最新的一条。报告期写 `periodEnd`，公告日写 `filed`。
+- **覆盖门槛**：按交易所（沪、深、北）分别计算「有最近两个报告期之一财报的股票 ÷ 估值快照里该交易所上市满 6 个月的股票」，三者都 ≥ 97% 才写文件，否则保留上一版并让工作流标红。上线前本机用三家交易所官网的上市公司家数各核对一次，差异 > 1% 写原因。
+- **输出**：`public/data/screener/cn-fundamentals.json`、`public/data/screener/cn-quotes.json`，不写 `data-raw/`。
+- 行业：优先证监会行业分类；取不到时用东财行业并标注（随 `LIC-CN` 门槛一并确认）。
+- 若 `LIC-CN` 门槛不过：A 股通用选股不上线（`/invest/fundamental-quant` 不受影响），列入「需告知用户的范围变化」。
 
 A 股的因子级数据仍以 `/invest/fundamental-quant` 为准。通用选股器只放报表原值和常用倍数，页面互链。
 
-## 3. 范围、分期与体积
+## 3. 范围、分期、时机与体积
+
+### 3.1 分期
 
 | 期 | 内容 | 前提 |
 |---|---|---|
-| **MVP（美股）** | 美股约 6,000 家（NYSE、Nasdaq、Cboe 上市的普通股与 ADR 申报人，首跑实测为准）；约 30 个指标；筛选、排序、选列、比较、导出；工作流日更行情、增量更新财报 | 无（SEC 是官方公有领域数据） |
-| V2（港股） | 港股通 + 恒生综合指数成分约 600 家；字段与美股同构，加报告币种 | 用户确认港股财报来源（总索引问题 6） |
-| V3（A 股） | 全 A 约 5,500 家，复用 `kpl-disclosure` 已抓的两张报表 | 用户确认商用定位（问题 1） |
-| V4（财务历史） | 研究池之外公司的 10 年年报 + 12 个季度，按公司分片，选股器行内展开看走势 | 用户接受仓库体积增长（问题 5） |
+| **MVP（美股 SEC 财务列）** | 美股发行人约 6,000 家（第 4.1 节「范围」，首跑实测为准）；第 4.1 节「MVP 列」约 30 个不需要股价的指标；筛选、排序、选列、比较、导出；EDGAR 增量日更 | 无（SEC 已确认可自由使用） |
+| MVP+（美股估值列） | 市值与估值倍数列 | `LIC-USQ` 门槛通过；之后先做 Actions 规模试跑（第 3.3 节） |
+| V2（港股，有限覆盖） | 港股通 + 恒生综合成分约 600 家 | `LIC-HK` 门槛通过 |
+| V3（A 股） | 全 A 约 5,500 家 | `LIC-CN` 门槛通过 |
+| V4（财务历史） | 研究池之外公司的 10 年年报 + 12 个季度，按公司分片 | 第 3.4 节实测体积在预算内 |
 
-**体积估算**。用仓库里同类文件实测 git 打包后每个版本占的磁盘（`git cat-file --batch-check='%(objectsize:disk)'`，只统计已打包的对象）：
+### 3.2 EDGAR 时机、水位与冷启动
+
+- **时机**：SEC 每日索引在纽约时间约 22:00 生成当天的 `form.<日期>.idx`（复核者实测），且索引里没有 8-K 条目号和受理时间。所以财报任务**与行情无关、单独排程**：每天 UTC 05:00（北京 13:00；纽约 0:00 或 1:00，距索引生成至少 2 小时）一次，另设 UTC 12:00 兜底（若 05:00 那次已成功则跳过）。
+- **截止点**：`edgarCutoff` = 最近一个已能取到（HTTP 200）每日索引的营业日 D。文件外壳的 `asOf` 用 D，不用行情日期。
+- **持久水位**：`public/data/screener/us-edgar-state.json`（随数据同一次提交，不放 Actions 缓存，缓存丢失不影响增量）：
+
+```ts
+interface EdgarState {
+  schema: 'screener-edgar-state/1'
+  indexedThrough: string                  // 已处理完的最后一个索引日 D
+  pending: { accn: string; cik: string; form: string; filed: string; tries: number }[] // companyfacts 尚未反映的申报
+  lastColdStart: string | null
+  counts: { lastRunFetched: number; lastRunPendingCleared: number }
+}
+```
+
+- **重叠窗口与去重**：每次运行重扫 `indexedThrough` 之前 5 个营业日到 D 的全部每日索引，按 accession 号去重；已处理（companyfacts 里已出现该 accession 的事实）的跳过。同一 D 重复运行产出逐字节相同的文件（按主键排序、固定小数位），交给 `data-commit-gate.mjs` 跳过空提交。
+- **先匹配后取数**：只保留表格类型在 `10-K`、`10-Q`、`20-F`、`40-F`、`6-K`、`10-KT`、`10-QT` 及其 `/A` 修正版里、且 CIK 在股票池里的行，再逐家取 companyfacts。8-K 不触发财报重取（8-K 业绩新闻稿不进 companyfacts）。companyfacts 里还找不到该 accession 的，放进 `pending`，后续运行重试，`tries` 到 5 次（约一周）仍未出现就在核对报告里列出。
+- **修正版**：`/A` 与原申报一样触发重取；同一（科目、起止日）有多条事实时取 `filed` 最新的一条（第 4.1 节修订规则）。
+- **限流**：全局节流 5 次/秒；HTTP 429 按 `Retry-After`（没有就 2、4、8 秒）退避，单 URL 最多重试 3 次；403 立即停止。任何一次运行以失败告终时不写文件、不推进 `indexedThrough`。
+- **冷启动**（首跑或状态文件损坏时）：逐家请求 6,000 次 companyfacts 理论约 20 分钟，但按复核者估算，逐 CIK 取 submissions 的下限约 40 分钟，两者叠加超出单次运行的合理时长。改用夜间批量文件：
+  - 下载 `companyfacts.zip`（约 1.43 GB）与 `submissions.zip`，`unzip` 只解出股票池里的 CIK（运行器系统工具，不新增 npm 依赖）。
+  - 限制：开工前 `df` 实测可用磁盘 ≥ 6 GB 才继续；下载单文件超时 15 分钟、最多重试 2 次；整个冷启动作业超时 60 分钟；失败不写文件。
+  - 批量下载失败时退回逐家请求，按 2,000 家一批分多次运行完成，进度记在状态文件里，全部完成前不发布新版。
+- **8-K 条目号**：选股器不需要；公告聚合（`add-disclosure-feed`）另行处理。
+
+### 3.3 行情（仅在 `LIC-USQ` 门槛通过后）
+
+- 选定报价源后，先在 Actions 上**连续 3 个交易日规模试跑**（不提交），记录：请求数、耗时、失败分布、**新鲜覆盖率**（`date` 等于最近美股交易日的行 ÷ 股票池行数）。
+- 发布门槛：新鲜覆盖率 ≥ 95% 才写文件；< 95% 时整份保留上一版、工作流标红。95%～100% 之间缺的行沿用上一版价格并标 `STALE_QUOTE`。
+- 行情与 EDGAR 是两个作业，各自写各自的文件、各自提交（都经过 `data-commit-gate.mjs`），互不阻塞。
+- 若因额度只能改为周更：同步改页面上的「每日更新」承诺和第 4.1 节「行情落后 3 个交易日置灰」的阈值（改为 7 个交易日），并写进总索引第 7 节。
+
+### 3.4 体积与预算（预算区间，先实测再定）
+
+**35～70 MB / 年**（三项合计，其中选股器约 15～40 MB）是**预算区间**，不是测量结果。依据是仓库里同类文件实测的打包后每版增量比例（`git cat-file --batch-check='%(objectsize:disk)'`，只统计已打包的对象）：
 
 | 参照文件 | 性质 | 未压缩均值 | 打包后每版本均值 | 比例 |
 |---|---|---|---|---|
@@ -76,86 +139,125 @@ A 股的因子级数据仍以 `/invest/fundamental-quant` 为准。通用选股�
 | `public/data/us-market-data.json`（近 60 版中已打包的 55 版） | 日频序列追加 | 2,119,031 B | 30,786 B | 1.5% |
 | `public/data/kpl-disclosure.json`（近 60 版） | 30 天滚动窗口 | 180,295 B | 9,310 B | 5.2% |
 
-刚提交、还没打包的对象是整份 zlib 压缩（`finance-news/week.json` 7 版里 6 版是松散对象，每版约 150 KB），推送到 GitHub 和本机 `git gc` 之后才变成增量。按每次改动约 2～5% 估算：
+刚提交、还没打包的对象是整份 zlib 压缩（`finance-news/week.json` 7 版里 6 版是松散对象，每版约 150 KB）。
 
-| 文件 | 行数 × 字段 | 未压缩 | 变动频率 | 预计年增量 |
-|---|---|---|---|---|
-| `us-fundamentals.json` | 6,000 × 约 35 | 约 1.7 MB | 约 150 版 / 年（财报季每天） | 约 5～13 MB |
-| `us-quotes.json` | 6,000 × 6 | 约 0.3 MB | 约 250 版 / 年 | 约 2～4 MB |
-| 港股两份 | 600 × 同构 | 约 0.3 MB | 同上 | 约 1～2 MB |
-| A 股两份 | 5,500 × 同构 | 约 1.9 MB | 同上 | 约 8～20 MB |
-| 合计 | | | | **约 15～40 MB / 年**（现有打包约 471 MB） |
+**实测优先**：SCR-2 本机首跑后、SCR-3 / 工作流上线第一周内，按顺序实测并写进 `docs/data-maintenance.md`：
 
-上线第一周用同样的命令实测并回写 `docs/data-maintenance.md`。财报与行情拆成两个文件，是为了让每天变化的只有小文件；数值统一保留 4 位有效数字、按主键固定排序，让增量尽量小。原始 SEC 响应不进仓库（`data-raw/` 也算数据路径，会触发部署计数并占体积），用 Actions 缓存保存，缓存丢失时首跑全量重建（约 20 分钟）。
+1. 每个文件的 JSON 原始大小与 gzip 大小；
+2. 连续 5 个样本版本提交后（`git gc` 之后）的实际增量；
+3. Actions 每次运行耗时（增量日、财报季高峰日、冷启动各一次）；
+4. 冷启动后的覆盖率（第 5 节第 1 条）。
+
+超预算时的处理顺序：先缩短历史保留（V4 只留 5 年、季度只留 8 个）或换分发方式（财报文件按市场或主键哈希分片，只改动的分片变化），最后才降低更新频率；降频时同步改「每日更新」承诺与过期阈值（第 3.3 节）。
 
 ## 4. 契约
 
-### 4.1 文件
+### 4.1 发行人、证券与指标口径
 
-`public/data/screener/us-fundamentals.json`（统一外壳，登记到 `scripts/lib/dataset-specs.mjs`；`asOf` 取各行 `filed` 的最大值，`frequency: 'weekly'`，`expectedLagDays: 10`）：
+**发行人与证券分开**：财报属于发行人（CIK），交易属于证券（代码）。
+
+- **范围**：`company_tickers_exchange.json` 里交易所为 NYSE、Nasdaq、Cboe 的代码，以及该文件若单列 NYSE American（AMEX）的代码；OTC 与空值排除。首跑时把交易所取值分布写进核对报告。
+- **证券类别**：取发行人最近一份 10-K / 20-F / 40-F 封面的 dei 标签（`Security12bTitle`、`TradingSymbol`、`SecurityExchangeName`，按类别维度）。标题含 Common / Ordinary / Class A、B… 的记为普通股；含 American Depositary 的记为 ADS；含 Preferred、Warrant、Unit、Right、Notes 的排除。封面取不到时按代码表保留并标 `CLASS_UNKNOWN`。
+- **行的粒度**：选股器一行 = 一个发行人。`id` 取该发行人的主证券主键：研究池主数据里已有的代码优先，否则取代码表中该 CIK 第一次出现的普通股或 ADS 代码；其他上市类别列在 `tickers` 里，可搜索。
+- **多类股**：一个发行人有 ≥ 2 个普通股类别时置 `MULTI_CLASS`。MVP 的股本列显示发行人合计（按类别求和）并标「多类股」；估值列开启后市值 = Σ（各上市类别收盘价 × 该类别股本）。未上市类别（如可 1:1 转换的 B 类）按其可转换的上市类别价格计，转换比例须出自申报原文并记在 `scripts/lib/screener/share-classes.json`（每条带 accession 号）；查不到转换比例时市值为 null。
+- **ADS**：一行的报价是每份 ADS 的价格；`adsRatio` = 每份 ADS 代表的普通股数，来自 20-F 封面或正文原文，记在同一 JSON 里（带 accession 号）。市值 = ADS 价格 × 普通股总数 ÷ `adsRatio`。比例未知时市值及所有价格派生指标为 null，置 `ADR_RATIO_MISSING`。
+- **拆股基准**：股本口径日（`sharesAsOf`，封面日期）与报价日之间若有拆股或合股，股本按报价源给出的拆股事件调整；报价源不提供拆股事件、或口径日早于报价日 120 天以上时，市值为 null。
+
+**字段与币种**：
 
 ```ts
-// src/features/screener/types.ts（契约文件，改动须同步生成脚本）
+// src/features/screener/types.ts（契约文件，改动须同步 scripts/lib/screener/fields.mjs）
 export type ScreenerMarket = 'us' | 'hk' | 'cn'
 
 export interface FundamentalsFile {
-  schema: 'screener-fundamentals/1'
+  schema: 'screener-fundamentals/2'
   market: ScreenerMarket
-  universe: { total: number; withFinancials: number; rules: string[] }
-  coverage: Record<MetricKey, number>        // 每个指标有值的行数，用于页面「覆盖 n / N」
-  sectors: string[]                           // 行业大类名，rows.sector 为下标；-1 = 未知
+  edgarCutoff?: string                        // 美股：最后处理的 EDGAR 每日索引日
+  universe: { total: number; withFinancials: number; rules: string[]; coverageLabel: 'full' | 'limited' }
+  coverage: Record<MetricKey, number>         // 每个指标有值的行数
+  sectors: string[]
   sectorScheme: 'sic-major' | 'em-industry' | 'csrc'
   rows: {
-    id: string[]                // 证券主键 US.AAPL / HK.00700 / CN.SZ.000001，按主键升序
+    id: string[]                // 主证券主键，按主键升序
+    issuer: string[]            // 美股 CIK（10 位）；港股、A 股同 id
+    tickers: string[][]         // 该发行人全部纳入的上市代码
     name: string[]
     exchange: (string | null)[]
     sector: number[]
-    reportCcy: string[]         // 报告币种 ISO 代码（美股绝大多数 USD）
+    reportCcy: string[]
     fyEnd: (string | null)[]    // 财年结束 MM-DD
-    lastForm: (string | null)[] // 10-K / 10-Q / 20-F / 40-F；港股 A 股填 年报 / 中报 / 季报
-    filed: (string | null)[]    // 最近一次财报申报日 YYYY-MM-DD
+    lastForm: (string | null)[]
+    filed: (string | null)[]    // 最近一次财报申报日
     periodEnd: (string | null)[] // 最近资产负债表日
-    ttmEnd: (string | null)[]   // TTM 截止日（与 periodEnd 不同时页面提示）
-    flags: number[]             // 位掩码，见下
-    v: Record<MetricKey, (number | null)[]>   // 原值，金额为报告币种「元」，股数为「股」，比例为小数
+    ttmEnd: (string | null)[]
+    sharesAsOf: (string | null)[]
+    flags: number[]
+    v: Record<MetricKey, (number | null)[]>  // 金额为报告币种「元」，股数为「股」，比例为小数
   }
 }
 ```
 
-`MetricKey`（MVP，美股）：
+`flags`：`FINANCIAL=1`、`LOSS=2`、`NEG_EQUITY=4`、`STALE_REPORT=8`（`periodEnd` 早于截止日 15 个月以上）、`IFRS=16`、`PARTIAL=32`、`MULTI_CLASS=64`、`SHELL=128`（SIC 6770，默认隐藏）、`FY_CHANGE=256`（财年变更过渡期）、`ADR_RATIO_MISSING=512`、`CLASS_UNKNOWN=1024`、`STALE_QUOTE=2048`。
 
-| 组 | 键 | 含义与口径 |
-|---|---|---|
-| 利润（TTM） | `revenue`、`grossProfit`、`operatingIncome`、`netIncome`（归母）、`epsDiluted`、`rnd`、`sbc`、`interestExpense` | 最近四个季度合计；年报公司用「最近年报 + 本年累计 − 上年同期累计」 |
-| 现金流（TTM） | `ocf`、`capex`（正数）、`dividendsPaid`、`buybacks` | 同上 |
-| 资产负债（最近一期） | `totalAssets`、`totalLiabilities`、`equity`（归母）、`cashAndSti`、`totalDebt`、`sharesOut` | `sharesOut` 取 `dei:EntityCommonStockSharesOutstanding`，多类股合计并置 `MULTI_CLASS` |
-| 增长 | `revenueYoY`、`netIncomeYoY`、`epsYoY`、`revenueCagr3y`、`epsCagr3y` | TTM 对一年前 TTM；三年年化用年报；基数 ≤ 0 时为 null |
-| 年报序列（轻量） | `revenueFy`、`netIncomeFy`：各 4 个数，存成 `v.revenueFy0..3` | 只给比较页画小柱状图；完整历史放 V4 |
+**口径冻结表**（MVP 列 = 不需要股价的列；估值列在 `LIC-USQ` 通过前不计算、不入库、不导出，但口径与单测先冻结）：
 
-`flags`：`FINANCIAL=1`（SIC 6000–6799，自由现金流类指标置空并提示）、`LOSS=2`、`NEG_EQUITY=4`、`STALE_REPORT=8`（`periodEnd` 早于今天 15 个月以上）、`IFRS=16`（用 `ifrs-full` 科目，可能缺项）、`PARTIAL=32`（核心指标缺 ≥1 项）、`MULTI_CLASS=64`、`SHELL=128`（SIC 6770 空白支票公司，默认隐藏）。
+| 键 | 字段（按优先级，取期末最新的科目） | 公式 | 分母 / 期间 | 报告日 | 汇率日 | 缺项 |
+|---|---|---|---|---|---|---|
+| `revenue` | `Revenues` → `RevenueFromContractWithCustomerExcludingAssessedTax` → `…IncludingAssessedTax` → `SalesRevenueNet`；IFRS `Revenue` | TTM：最近 10-K 年度值 + 本年累计 − 上年同期累计；最近一期就是年报时取年报值 | — | `ttmEnd` | 不折算（原报告币种） | 任一项缺 → null |
+| `grossProfit` | `GrossProfit`；否则同期 `revenue − CostOfRevenue`（或 `CostOfGoodsAndServicesSold`） | 同上 | — | `ttmEnd` | — | null |
+| `operatingIncome` | `OperatingIncomeLoss`；IFRS `ProfitLossFromOperatingActivities` | 同上 | — | `ttmEnd` | — | null |
+| `netIncome`（归母） | `NetIncomeLoss`；IFRS `ProfitLossAttributableToOwnersOfParent` | 同上 | — | `ttmEnd` | — | null；≤ 0 置 `LOSS` |
+| `ocf` / `capex` / `dividendsPaid` / `buybacks` | `NetCashProvidedByUsedInOperatingActivities` / `PaymentsToAcquirePropertyPlantAndEquipment` / `PaymentsOfDividendsCommonStock`（否则 `PaymentsOfDividends`）/ `PaymentsForRepurchaseOfCommonStock`；IFRS 对应科目 | 同上；`capex` 取正数 | — | `ttmEnd` | — | null；`FINANCIAL` 行 `ocf`、`capex` 不展示 |
+| `totalAssets`、`totalLiabilities`、`equity`（归母）、`cashAndSti`、`totalDebt`、`preferred`、`minority` | `Assets`、`Liabilities`、`StockholdersEquity`、`CashAndCashEquivalentsAtCarryingValue + ShortTermInvestments`（或合并科目）、`LongTermDebt`（含一年内到期；否则 `LongTermDebtNoncurrent + LongTermDebtCurrent`）`+ ShortTermBorrowings + CommercialPaper + FinanceLeaseLiability`（不含经营租赁）、`PreferredStockValue`、`MinorityInterest` | 最近一期期末值 | — | `periodEnd` | — | 单项缺 → null；`totalDebt` 各分项全缺才 null，部分缺按 0 计并置 `PARTIAL` |
+| `equityPrior`、`totalAssetsPrior` | 同上科目 | 与 `periodEnd` 同一财季、早一年的期末值 | — | `periodEnd − 1 年` | — | null |
+| `sharesOut` | 封面 `dei:EntityCommonStockSharesOutstanding`（按类别求和） | — | — | `sharesAsOf` | — | null |
+| `publicFloat` | `dei:EntityPublicFloat` | — | — | 上一财年第二季度末 | 美元原值 | null（20-F、40-F 多数不报） |
+| `epsDilutedFy` | `EarningsPerShareDiluted`（年度期间） | 只取年报值，**不用累计值相减推导** | — | 最近财年末 | — | null |
+| `grossMargin`、`opMargin`、`netMargin` | — | 分子 ÷ `revenue` | TTM | `ttmEnd` | 同币种，不折算 | `revenue ≤ 0` 或缺 → null |
+| `roe` | — | `netIncome ÷ ((equity + equityPrior) / 2)` | 平均归母权益 | `periodEnd` | — | `equityPrior` 缺 → null（不退化为期末值）；平均权益 ≤ 0 → null |
+| `roa` | — | `netIncome ÷ ((totalAssets + totalAssetsPrior) / 2)` | 平均总资产 | `periodEnd` | — | 同上 |
+| `debtRatio` | — | `totalLiabilities ÷ totalAssets` | — | `periodEnd` | — | null |
+| `fcf` | — | `ocf − capex` | TTM | `ttmEnd` | — | 任一缺 → null；`FINANCIAL` → null |
+| `revenueYoY`、`netIncomeYoY` | — | 本 TTM ÷ 一年前同截止日的 TTM − 1 | 一年前 TTM | `ttmEnd` | — | 一年前 TTM 缺、基数 ≤ 0、或两期报告币种不同 → null |
+| `epsYoY` | — | `epsDilutedFy ÷ 上一财年 epsDilutedFy − 1` | 上一财年 | 财年末 | — | 可比期缺、基数 ≤ 0、币种变化、财年变更 → null |
+| `revenueCagr3y`、`epsCagr3y` | — | 年报值三年年化 | 三年前年报 | 财年末 | — | 同上 |
+| `revenueFy0..3`、`netIncomeFy0..3` | 年报值 | — | — | 各财年末 | — | null |
+| 估值列（门槛后）`mcap` | — | 第 4.1 节「多类股」「ADS」规则 | — | 报价日 | — | 任一类别缺价或缺股本 → null |
+| `mcapUsd` | — | `mcap × fx(报价币种→USD)` | — | 报价日 | 报价日收盘汇率（`fx.json`） | 汇率缺 → null |
+| `pe`、`ps`、`pb` | — | `mcap ÷ (netIncome / revenue / equity × fx(报告币种→报价币种))` | TTM / TTM / 最近一期 | 报价日 | 报价日 | 分母 ≤ 0 → null（PE 置 `LOSS`、PB 置 `NEG_EQUITY`） |
+| `evEbit` | — | `EV = mcap + (totalDebt + preferred + minority − cashAndSti) × fx`；`EV ÷ (operatingIncome × fx)` | EBIT 取 TTM 营业利润 | 报价日 | 报价日 | 任一缺、EBIT ≤ 0、`FINANCIAL` → null |
+| `fcfYield`、`divYield` | — | `fcf × fx ÷ mcap`、`dividendsPaid × fx ÷ mcap` | — | 报价日 | 报价日 | 任一缺 → null |
 
-`public/data/screener/us-quotes.json`（`frequency: 'daily'`，日历 `us`，`asOf` = 各行 `date` 的众数，即最近交易日）：
+**通用规则**：
+
+- **修订**：同一（科目、起止日）有多条事实时取 `filed` 最新的一条，所以 `/A` 修正与后续重述会覆盖旧值（选股器只给最新数据，不做时点版本）。
+- **期间识别**：按事实的起止日算期长；季度 80～100 天，年度 357～378 天（含 52 / 53 周财年，53 周年度照常使用并在核对报告里列出）。不在这两个区间里的（10-KT 过渡期、财年变更）置 `FY_CHANGE`，TTM 与同比在凑齐四个标准季度前为 null。
+- **非日历财年**：TTM 截止日即最近一期期末日，不对齐到日历季度。
+- **IFRS 半年报发行人**：20-F 发行人的中期数据多在 6-K 里且不一定进 companyfacts；只有年报时 TTM 用年报值，`ttmEnd` = 财年末，超过 15 个月置 `STALE_REPORT`。
+- **汇率与报价单位分开**：`reportCcy` 是财报币种，`quoteCcy` 是报价币种，报价单位（每股、每份 ADS、港股人民币柜台）由证券类别决定；汇率只做币种换算，不处理单位。
+
+`public/data/screener/us-quotes.json`（仅在 `LIC-USQ` 门槛通过后生成，结构见下）：
 
 ```ts
 export interface QuotesFile {
-  schema: 'screener-quotes/1'
+  schema: 'screener-quotes/2'
   market: ScreenerMarket
-  ccy: string                       // 报价币种
-  source: { primary: string; fallbackRows: number }
+  quoteCcy: string
+  source: { id: string; licenceRef: string; freshCoverage: number }   // licenceRef 指向许可记录文件的小节
   rows: {
-    id: string[]                     // 与 fundamentals 不要求一一对应，前端按 id 合并
+    id: string[]                     // 证券主键（每个上市类别一行）
     close: (number | null)[]
-    date: (string | null)[]          // 交易所当地交易日 YYYY-MM-DD（scripts/lib/yahoo-bar-date.mjs 的口径）
+    date: (string | null)[]          // 交易所当地交易日
+    splitsSinceSharesAsOf: (number | null)[]  // 累计拆股系数，1 = 无拆股；null = 未知
     high52: (number | null)[]; low52: (number | null)[]
     ma50: (number | null)[]; ma200: (number | null)[]
-    advValue20: (number | null)[]    // 20 日成交额中位数，报价币种元
   }
 }
 ```
 
-**价格派生指标在前端算**（`src/features/screener/metrics.ts`，纯函数、带单测）：市值 = `close × sharesOut`（报告币种与报价币种不同时按 `fx.json` 收盘日折算）；PE = 市值 ÷ `netIncome`（≤ 0 为 null 并带 `LOSS`）；PS、PB、EV/EBIT、FCF 收益率（(ocf − capex) ÷ 市值）、股息率、毛利率、营业利润率、净利率、ROE（`netIncome` ÷ 平均归母权益，只有一期时用期末值并标注）、负债率、距 52 周高点、价格相对 200 日均线。
+`public/data/screener/us-fundamentals.json` 外壳：`frequency: 'daily'`（营业日），`asOf` = `edgarCutoff`，`expectedLagDays: 4`（日历日，覆盖周末与 SEC 假日）。
 
-**空值与过期**：缺数一律 `null`，不填 0；页面显示「—」并在悬停或点按时说明原因（未披露、金融企业不适用、亏损、IFRS 科目缺失）。行情 `date` 落后最近交易日超过 3 个交易日的行，价格派生指标显示为灰色并在筛选里默认排除（可勾选包含）。整份文件过期按统一外壳交给 `PageDataFreshness` 和 `data-freshness-check.mjs`。
+**空值与过期**：缺数一律 `null`，不填 0；页面显示「—」并在悬停或点按时说明原因（未披露、金融企业不适用、亏损、IFRS 科目缺失、多类股缺比例、许可未开放）。整份文件过期按统一外壳交给 `PageDataFreshness` 和 `data-freshness-check.mjs`。
 
 ### 4.2 路由、导航与网址参数
 
@@ -166,41 +268,66 @@ export interface QuotesFile {
 | 参数 | 例 | 含义 |
 |---|---|---|
 | `m` | `us` | 市场，默认 `us` |
-| `f` | `mcap.gt.1e10~pe.lt.20~revenueYoY.gt.0.1` | 条件，`指标.运算.值`，`~` 分隔；运算 `gt` `gte` `lt` `lte` `between`（值写 `a_b`） |
+| `f` | `revenue.gt.1e10~netMargin.gt.0.15~revenueYoY.gt.0.1` | 条件，`指标.运算.值`，`~` 分隔；运算 `gt` `gte` `lt` `lte` `between`（值写 `a_b`）；引用未开放的估值列时忽略该条件并提示「该指标暂未开放」 |
 | `sector` | `3,7` | 行业大类下标 |
-| `sort` | `-mcap` | 排序键，前缀 `-` 为降序 |
-| `cols` | `mcap,pe,ps,roe,revenueYoY` | 显示列，默认一组常用列 |
+| `sort` | `-revenue` | 排序键，前缀 `-` 为降序 |
+| `cols` | `revenue,netMargin,roe,revenueYoY,publicFloat` | 显示列，默认一组常用列 |
 | `q` | `nvidia` | 名称或代码搜索 |
 | `cmp` | `US.NVDA,US.AMD,US.INTC` | 比较名单，最多 5 个 |
 | `view` | `compare` | `table`（默认）或 `compare` |
 | `page` | `2` | 每页 50 行 |
-| `stale` | `1` | 包含行情过期的行 |
+| `stale` | `1` | 包含行情过期的行（估值列开放后才有意义） |
+
+分享链接只保证**同一数据快照**下状态相同：网址记录的是条件、排序、列与比较名单，数据更新后打开同一网址，结果行可能变化；页面在顶部显示当前数据截止日（`edgarCutoff`）。
 
 ### 4.3 页面要点
 
 - 结构：顶部市场切换与数据日期 → 条件区（常用条件一行快捷芯片 + 「更多条件」抽屉）→ 结果表（首列固定、表内横向滚动、每页 50 行，不用虚拟列表，避免新增依赖）→ 比较栏（勾选后出现，最多 5 家）。
 - 比较视图：指标按组纵向排列，每家一列；同一行里最好与最差标色（不用涨跌色，按本站约定折溢价类也不用）；附年报营收、利润 4 年小柱状图（SVG，按 `inline-style ratchet` 约定不写 `style={{}}`）。
-- 导出：导出**当前筛选结果和当前列**，UTF-8 带 BOM，表头写中文名与单位，首两行写来源、数据日期和「不构成投资建议」。文件名 `screener-us-2026-12-19.csv`。数据来自非官方来源的市场是否限制导出行数，见总索引问题 8。
+- 导出：导出**当前筛选结果的全部行（跨页，不只是当前页）和当前列**，UTF-8 带 BOM，表头写中文名与单位，首两行写来源（含许可依据，如「SEC EDGAR，美国政府公开数据」）、数据截止日和「不构成投资建议」。文件名 `screener-us-2026-12-19.csv`。
+  - 美股 SEC 列不限行数（总索引第 6 节第 8 项已决定）；港股、A 股只在许可门槛允许导出时提供，且最多 500 行，超出时文件末行与页面都提示「已截取前 500 行」。
+  - 估值列在许可未开放时不出现在导出里。
+  - 防公式注入：以 `=`、`+`、`-`、`@`、制表符、回车开头的文本单元格前加单引号；数值单元格按数字写出，不受影响。
 - 公司链接：研究池内跳 `/research-notes/:market/:code`；池外跳个股查询（`/invest/us-data?tab=stock&s=<代码>`，或图表变更落地后的 `/invest/chart?s=`）。
-- 390 宽：条件抽屉改底部弹层；快捷芯片横向滚动；表格只在容器内横向滚动，页面本身不得横向溢出；点击目标 ≥ 44 px。断点只用 `src/styles/breakpoints.ts` 登记的值。
+- 390 宽：条件抽屉改底部弹层，关闭后焦点回到「更多条件」按钮；快捷芯片横向滚动；表格只在容器内横向滚动，页面本身不得横向溢出；点击目标 ≥ 44 px。断点只用 `src/styles/breakpoints.ts` 登记的值。
+- 未开放的估值列：列选择器里不出现；页面条件区下方一行说明「市值与估值倍数待行情数据许可确认后开放；规模可用营收或公众流通市值筛选」。
 
 ## 5. 验收标准
 
 **数据核对**
 
-1. 覆盖：`universe.withFinancials ÷ universe.total` ≥ 90%（剔除 `SHELL` 后），每个核心指标的 `coverage` 写进文件，页面可见。
-2. 原件核对：固定 10 家（AAPL 九月财年、MSFT 六月财年、NVDA 一月财年、BRK.B 多类股、GOOGL 多类股、JPM 银行、TSM 20-F、SHOP 40-F 或 IFRS 申报人、一家近期拆股公司、一家亏损公司）+ 随机 20 家，TTM 营收、归母净利润、经营现金流、最新股本与 SEC 原件（10-K / 10-Q）逐项对照，误差 ≤ 0.5%；不符的列出原因（科目选择、重述、多类股）。
-3. 与研究池对照：与 `dcf-prefill.json` 重叠的约 590 家，营收、净利润、股本差异 > 1% 的逐条列出原因，作为验收附件，不要求清零。
-4. 行情：随机 20 只的收盘价与腾讯或东财第二来源核对，同日误差 ≤ 0.1%；`date` 均为最近美股交易日。
-5. 测试不写死行数与日期（教训：读 `public/data` 实时数据的测试写死读数会让 Pages 部署失败）。
+1. 覆盖：冷启动后与之后每次运行，`universe.withFinancials ÷ universe.total` ≥ 90%（剔除 `SHELL` 后）；每个核心指标的 `coverage` 写进文件，页面可见。
+2. **固定夹具核对**（录制的 SEC 响应进 `scripts/fixtures/screener/`，单测不联网），每个夹具对应第 4.1 节一条规则，期望值写在测试里：
+
+| 场景 | 夹具（实现时按最新申报选定，写明 accession 号） | 断言 |
+|---|---|---|
+| 多类股 | Alphabet（GOOGL / GOOG，另有未上市 B 类）、Berkshire（BRK-A / BRK-B） | 一个发行人一行，`tickers` 含全部上市类别，股本按类别求和，`MULTI_CLASS` |
+| ADS | TSM（20-F，IFRS，报告币种 TWD） | `IFRS`、报告币种 TWD；`adsRatio` 从 20-F 原文取得并带 accession 号；比例缺失时价格派生为 null |
+| 拆股 | NVDA 2024 年 10 拆 1 前后两个时点的封面股本 | 口径日与报价日跨拆股时，没有拆股系数则市值为 null |
+| 跨币种 | 一家以非美元报告的 20-F 发行人 | 比率类指标同币种计算不折算；估值列折算按报价日汇率 |
+| 修正申报 | 一份 10-K/A 或 10-Q/A 改过数值的发行人 | 取 `filed` 最新的事实 |
+| 非日历财年 | AAPL（九月）、MSFT（六月）、NVDA（一月） | TTM = 年报 + 本年累计 − 上年同期累计，`ttmEnd` 为最近一期末 |
+| 53 周财年 | 一家 52 / 53 周财年零售企业的 53 周年度 | 年度期长 371 天仍识别为年度，并在报告中列出 |
+| IFRS 半年报 | 一家只在 6-K 发中报的 20-F 发行人 | 只有年报时 TTM = 年报值，`ttmEnd` = 财年末 |
+| 财年变更 | 一家提交 10-KT 的发行人 | `FY_CHANGE`，TTM、同比在凑齐四个标准季度前为 null |
+| EPS 不推导 | 任一年报 EPS 缺失、只有季度 EPS 的发行人 | `epsDilutedFy` 为 null，不用累计相减补出 |
+| 银行 | JPM | `FINANCIAL`，FCF 类为 null |
+| 亏损 | 一家 TTM 亏损公司 | `LOSS`，`netMargin` 为负值照常显示 |
+
+3. 原件核对：上表夹具 + 随机 20 家，TTM 营收、归母净利润、经营现金流、股本与 SEC 原件（10-K / 10-Q）逐项对照，误差 ≤ 0.5%；不符的列出原因，写进 `docs/research/screener-us-check-<日期>.md`。
+4. 与研究池对照：与 `dcf-prefill.json` 重叠的约 590 家，营收、净利润、股本差异 > 1% 的逐条列出原因，作为验收附件，不要求清零。
+5. EDGAR 增量：用录制的 6 个连续每日索引跑两次（第二次模拟重跑），两次输出逐字节相同；故意让一份 10-Q 的 companyfacts 滞后，确认进 `pending` 并在下次运行清除；注入 429（带与不带 `Retry-After`）与 403，确认退避、停止且不推进水位。
+6. 估值列（门槛通过后才验收）：随机 20 只的收盘价与第二来源核对，同日误差 ≤ 0.1%；新鲜覆盖率达到第 3.3 节门槛。
+7. 测试不写死行数与日期（教训：读 `public/data` 实时数据的测试写死读数会让 Pages 部署失败）。
 
 **页面实操**（桌面 1440 与 390 宽各走一遍，Playwright + 截图人工看）
 
-1. 选「美股」→ 加三个条件（市值 > 100 亿美元、PE < 25、营收同比 > 10%）→ 按市值降序 → 加两列 → 勾三家进比较 → 导出 CSV。
+1. 选「美股」→ 加三个条件（营收 > 100 亿美元、净利率 > 15%、营收同比 > 10%）→ 按营收降序 → 加两列 → 勾三家进比较 → 导出 CSV。
 2. 复制网址在新标签打开，条件、排序、列、比较名单全部恢复。
-3. CSV 用 Excel 与 Numbers 打开中文不乱码，行数与页面结果一致。
-4. 390 宽：页面无横向溢出，条件弹层可开关，表格首列固定，比较视图可横向滑动。
-5. 键盘：Tab 能到达所有条件与表头排序按钮，焦点环完整。
+3. CSV 用 Excel 与 Numbers 打开中文不乱码；结果有 3 页时导出的数据行数等于全部结果行数（不是 50 行）；首两行有来源与截止日；名称以 `=` 开头的夹具行被加单引号、不被当成公式。
+4. 网址里带估值列条件（如 `f=pe.lt.20`）打开：该条件被忽略并有提示，其余条件生效。
+5. 390 宽：页面无横向溢出，条件弹层可开关、关闭后焦点回到触发按钮，表格首列固定，比较视图可横向滑动。
+6. 键盘：Tab 能到达所有条件与表头排序按钮，焦点环完整。
 
 **必须运行的检查**：`npm run typecheck`、`npm run test`（全量，含 `src/data/siteMap.test.ts`、`src/components/SectionChrome.test.tsx` 的导航顺序断言）、`npm run test:scripts`（新脚本单测用录制的 SEC 响应，不联网）、`npm run lint`、`npm run build`、`npm run build:pages`。上线后两站用 Playwright 打开，按页面上显示的数据日期核对，不能只看 HTTP 200。
 
@@ -209,17 +336,31 @@ export interface QuotesFile {
 | 风险 | 影响 | 缓解 |
 |---|---|---|
 | 抽 SEC 解析模块时改坏 DCF 预填 | `dcf-prefill.json` 数值变化 | 抽取前后对同一份录制响应跑 `dcf-prefill` 的生成函数，输出逐字节一致才合并 |
-| SEC 限流或封禁（超 10 次/秒、UA 不合规） | 当天财报不更新 | 全局节流 5 次/秒；遇 403 立即停止、保留上一版、工作流标红；不换 IP |
-| Yahoo 在 6,000 只规模下限流 | 部分行情缺失 | 分批 + 间隔；失败的代码换东财；整份失败不写文件；行级过期显示 |
-| 公司名称、代码变更、退市 | 链接错或旧数据残留 | 股票池每天按 SEC 交易所表重建，退市代码从文件移除 |
-| 仓库体积超预期 | clone 变慢、Pages 构建变慢 | 第一周实测；半年增量超过 30 MB（约为预计上限的 1.5 倍）就把行情改为周更，或按总索引问题 5 改外置存储 |
-| 部署额度 | 超 100 次/天 | 行情与财报同一次提交；接入 `data-commit-gate.mjs`（只改时间戳不提交） |
+| SEC 限流或封禁（超 10 次/秒、UA 不合规） | 当天财报不更新 | 全局节流 5 次/秒；429 退避、403 立即停止；保留上一版、不推进水位、工作流标红；不换 IP |
+| 冷启动超时或磁盘不足 | 首版发布推迟 | 批量文件 + 磁盘、时长、重试上限；失败退回分批逐家请求，进度存状态文件 |
+| 一直找不到许可允许的美股报价源 | 估值列长期不开放 | 已列为范围变化；SEC 财务列与公众流通市值照常提供 |
+| 公司名称、代码变更、退市 | 链接错或旧数据残留 | 股票池每次运行按 SEC 交易所表重建，退市代码从文件移除 |
+| 仓库体积超预算 | clone 变慢、Pages 构建变慢 | 第 3.4 节先实测；超预算先缩历史、改分片，最后才降频 |
+| 部署额度 | 超 100 次/天 | 每个作业每天至多一次提交；接入 `data-commit-gate.mjs` |
 
-回滚：每期都是新增文件。撤销提交、停用 `screener.yml`、删 `public/data/screener/` 与导航入口即可，现有页面与工作流不受影响；`dcf-prefill.mjs` 的改动只是 import 路径，单独回滚。
+**工作流**：`.github/workflows/screener-us.yml`
+
+- `concurrency: { group: screener-us, cancel-in-progress: false }`，同一时间只跑一次，排队的不取消。
+- 生成脚本先写临时文件，全部校验（外壳、覆盖率门槛、键名一致）通过后才替换正式文件；任何失败都保留上一版好的文件与状态文件，作业以非 0 退出（标红）。
+- 提交白名单：`public/data/screener/us-fundamentals.json`、`public/data/screener/us-edgar-state.json`（行情开放后加 `us-quotes.json`）；`git add` 只加这些路径。
+- 有提交时派发 Pages：`gh workflow run pages.yml --ref main`（与财经热点同法）；Vercel 由 `deploy-branch.yml` 的数据节流负责。
+- 排程：GitHub 排程 + Vercel Cron 经 `cron-dispatch` 准点派发（需把工作流加进 `server/functions/cron-dispatch.js` 的白名单与 `vercel.json` 的 `crons`）。
+
+**回滚**（按顺序执行）：
+
+1. **停写**：`gh workflow disable screener-us.yml`；从 `vercel.json` 的 `crons` 与 `cron-dispatch` 白名单里删掉该工作流（这一步是代码提交，会触发一次部署）。
+2. **回滚兼容入口**：撤 `/invest/screener` 路由、导航与 `fundamental-quant` 页首互链（同时撤 `siteMap.test.ts`、`SectionChrome.test.tsx` 的顺序断言改动）；`dcf-prefill.mjs` 改回原来的内联解析（或保留共用模块，因为它的输出逐字节不变）。
+3. **清理生成文件**：`git rm -r public/data/screener/`，并从 `scripts/lib/dataset-specs.mjs`、`scripts/data-freshness-check.mjs` 删掉对应条目，避免巡检报缺失。
+4. **两站核对**：`git ls-remote origin main deploy` 两个 SHA 相同后，用 Playwright 打开两站：导航里没有「全市场选股」，`/invest/fundamental-quant` 与公司详情页正常；直接访问 `/invest/screener` 落到站内 404 页（Vercel 对缺失路径也返回 200，按页面内容判断）。
 
 ## 7. 架构自审（契约、数据、兼容）
 
-- 契约：`types.ts` 一处定义，生成脚本用同一份字段清单（`scripts/lib/screener/fields.mjs`）并有测试比对两边键名一致。
-- 数据：财报与行情分文件、按主键合并，任何一份缺失时页面仍能显示另一份能算的列。
-- 兼容：不改任何现有文件的结构；`fundamental-quant` 的契约不动。
-- 未决：港股财报来源（问题 6）、导出限制（问题 8）、V4 是否做（问题 5）。
+- 契约：`types.ts` 一处定义，生成脚本用同一份字段清单（`scripts/lib/screener/fields.mjs`）并有测试比对两边键名一致；schema 版本号随字段变化递增。
+- 数据：财报与行情分文件、按主键合并，任何一份缺失时页面仍能显示另一份能算的列；估值列由许可开关控制，关闭时前端不渲染、导出不含。
+- 兼容：不改任何现有文件的结构；`kpl-disclosure` 存档与 `fundamental-quant` 契约不动。
+- 待门槛：美股行情（`LIC-USQ`）、港股（`LIC-HK`）、A 股（`LIC-CN`）；V4 等第 3.4 节实测。
