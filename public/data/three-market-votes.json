@@ -33,7 +33,7 @@
     }
   ],
   "asOf": "2026-11-30",
-  "generatedAt": "2026-12-18T22:46:27.423Z",
+  "generatedAt": "2026-12-19T11:38:03.210Z",
   "frequency": "monthly",
   "expectedLagDays": 45,
   "calendar": "cn",
@@ -118,8 +118,8 @@
             "percentile": null
           },
           "price": {
-            "value": 21872.67,
-            "date": "2026-12-17",
+            "value": 22006.64,
+            "date": "2026-12-18",
             "source": "index-history.json indexes.hsi.daily → lastByMonth（不用 hsi.monthly，见 CLARIFY-2 / TODO parseMonthly）"
           },
           "rate": {
