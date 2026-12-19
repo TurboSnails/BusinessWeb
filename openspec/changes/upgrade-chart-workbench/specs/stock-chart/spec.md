@@ -3,11 +3,15 @@
 ## ADDED Requirements
 
 ### Requirement: 工作台类图表从统一指标库取值
-美股数据中心「个股」页签的工作台、`/invest/chart` 与公司详情页图表 SHALL 从 `src/features/chart-kernel/` 取指标计算；网格计算器与 ETF 计划价格图在 CHT-6 完成前 MUST 保持原实现与原读数。每个指标的初值、预热输出、无量处理与副图基准 MUST 符合 design 第 4.1 节的口径表：EMA / MACD 沿用工作台现有口径（SMA 初值、预热为 null、柱 = DIF − DEA），RSI、BOLL、KDJ 对同一输入数组 MUST 与 `scripts/ths-screener-lib.mjs` 逐值一致（误差 ≤ 1e-9）。
+美股数据中心「个股」页签的工作台与公司详情页图表（以及 CHT-3b 开放后的 `/invest/chart`）SHALL 从 `src/features/chart-kernel/` 取指标计算；网格计算器与 ETF 计划价格图在 CHT-6 完成前 MUST 保持原实现与原读数。每个指标的初值、预热输出、无量处理与副图基准 MUST 符合 design 第 4.1 节的口径表：EMA / MACD 沿用工作台现有口径（SMA 初值、预热为 null、柱 = DIF − DEA），RSI、BOLL、KDJ 对同一输入数组 MUST 与 `scripts/ths-screener-lib.mjs` 逐值一致（误差 ≤ 1e-9），包括它的容差判断：KDJ 在 HHV − LLV ≤ 1e−9 时 RSV 沿用上一值，RSI 在平滑后的绝对变动 ≤ 1e−9 时为 null。
 
 #### Scenario: 与技术选股同一输入一致
 - **WHEN** 对同一份 `sh600519` 日线夹具数组分别用 kernel 与 `ths-screener-lib.mjs` 计算 RSI(14)、BOLL(20,2)、KDJ(9,3,3)
 - **THEN** 每个位置的值相等，`NaN` 对应 `null`；RSI 从下标 1 起有值，KDJ 从下标 0 起有值
+
+#### Scenario: 近似横盘的 KDJ
+- **WHEN** 输入一根 H = C = 1 + 5e−10、L = 1 的 K 线计算 KDJ(3,3,3)
+- **THEN** K、D、J 都为 50（RSV 沿用初值），而不是 K = 66.666667
 
 #### Scenario: MVP 不改变现有 MACD 读数
 - **WHEN** 对同一夹具用 kernel 与 CHT-1 之前的 `indicators.ts` 计算 MACD(12,26,9)
@@ -25,11 +29,37 @@
 - **WHEN** 网址里写 `rsi:0`
 - **THEN** 该参数被夹到允许范围的下限，页面提示已调整
 
+### Requirement: 新增展示入口按市场的来源许可开关
+新增的展示入口与取数（独立页 `/invest/chart`、叠加比较、扩大公司详情的周期或历史范围）MUST 在对应市场的行情来源于许可记录中「页面」为允许之前保持关闭，且不发出上游请求；公司详情换用紧凑模式 MUST 沿用 `kind=candles` 的同一请求与范围。在已有入口内只用已取到的 K 线计算的功能（指标、读数栏、对数、网址状态、全屏）不受此限。
+
+#### Scenario: 比较未开放
+- **WHEN** 用户在美股数据中心「个股」页签打开带 `cmp=SPY` 的网址
+- **THEN** 不请求 `SPY` 的行情，页面提示「叠加比较待行情数据许可确认后开放」，主图正常
+
+#### Scenario: 公司详情取数不变
+- **WHEN** 公司详情页换用紧凑模式后加载一家 A 股公司
+- **THEN** 发往 `/api/grid-market` 的请求仍是 `kind=candles`，参数与换用前相同
+
+#### Scenario: 切换指标不发请求
+- **WHEN** 用户在工作台里新增 BOLL 与 RSI
+- **THEN** 不产生新的行情请求，指标由已有 K 线计算
+
+### Requirement: 指标实例上限按实例计数
+主图叠加与副图 SHALL 各最多 3 个指标实例；SMA、EMA 均线组一个实例可含 1～6 个周期，整组 MUST 计为 1 个实例。旧版默认设置迁移后 MUST 仍显示同样 4 条均线，网址往返与回滚到旧代码后可见的均线 MUST 不多于、不少于迁移前。
+
+#### Scenario: 旧默认迁移
+- **WHEN** 本机存的是旧默认设置（均线 5、10、20、60）
+- **THEN** 迁移为 1 个 SMA 组实例、4 条线，主图还能再加 2 个实例
+
+#### Scenario: 均线组网址往返
+- **WHEN** 把迁移后的状态写成网址 `ind=ma:5,10,20,60~vol~macd` 并在新标签打开
+- **THEN** 显示同样 4 条均线、成交量与 MACD
+
 ### Requirement: 指标与视图状态可分享
 图表 SHALL 把标的、周期、指标及参数、叠加比较标的、对数坐标与区间预设写入网址；带 `ind` 参数打开时 MUST 以网址为准且不覆盖本机设置，直到用户自己改动。
 
 #### Scenario: 打开分享链接
-- **WHEN** 用户打开 `/invest/chart?s=sh600519&tf=1w&ind=ma:5,20~boll:20,2~rsi:6&log=1`
+- **WHEN** 用户打开美股数据中心「个股」页签、带参数 `s=sh600519&tf=1w&ind=ma:5,20~boll:20,2~rsi:6&log=1` 的网址
 - **THEN** 显示周线、两条均线、布林带、RSI(6) 副图、对数坐标；本机原有设置不变
 
 #### Scenario: 旧本机设置
@@ -56,14 +86,14 @@
 - **THEN** 出现十字光标，读数栏显示该日开高低收、涨跌幅与各指标值；点图外空白处后消失
 
 ### Requirement: 叠加比较
-图表 SHALL 支持最多 3 个比较标的。日线按交易所当地日期对齐，比较标的休市处 MUST NOT 前向填充；基准为比较标的在「≤ 主标的可见区间第一天」的最近收盘价。比较模式 MUST 使用百分比坐标并禁用对数坐标，移除全部比较标的后恢复原对数设置；分钟周期 MUST NOT 跨市场比较。任一比较标的取数失败 MUST 只影响该标的。
+叠加比较在开关打开后（见「新增展示入口按市场的来源许可开关」），图表 SHALL 支持最多 3 个比较标的。日线按交易所当地日期对齐，比较标的休市处 MUST NOT 前向填充；基准为比较标的在「≤ 主标的可见区间第一天」的最近收盘价。比较模式 MUST 使用百分比坐标并禁用对数坐标，移除全部比较标的后恢复原对数设置；分钟周期 MUST NOT 跨市场比较。任一比较标的取数失败 MUST 只影响该标的。
 
 #### Scenario: 比较标的休市
 - **WHEN** 主标的为 `sh600519`，比较标的 `hk00700` 在某个 A 股交易日休市，十字光标停在该日
 - **THEN** 该日没有 `hk00700` 的点，图例显示「休市」及其上一个交易日的读数与日期
 
 #### Scenario: 对数与比较同时请求
-- **WHEN** 用户打开 `/invest/chart?s=NVDA&cmp=SPY&log=1`
+- **WHEN** 比较开关已打开，用户打开带 `s=NVDA&cmp=SPY&log=1` 的图表网址
 - **THEN** 以百分比坐标显示比较，对数按钮置灰并说明原因；移除 `SPY` 后切回对数坐标
 
 #### Scenario: 分时跨市场

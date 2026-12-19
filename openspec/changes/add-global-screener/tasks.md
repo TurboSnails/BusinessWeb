@@ -7,9 +7,9 @@
 每个门槛的产出：在 `docs/research/data-licensing-<日期>.md` 里为每个端点 × 字段写出公开 Git、页面、导出、链接四种用途的结论（允许 / 不允许 / 未确认）、条款原文引文、链接与读取日期。只读条款页，不调用数据接口。门槛不过的来源保持关闭，并在总索引第 7 节「需告知用户的范围变化」补一条影响说明，不停下等待。
 
 - 允许写：`docs/research/data-licensing-<日期>.md`、总索引第 7 节
-- **LIC-USQ 美股报价**：至少再查 3 家候选（交易所自有的免费延时数据、券商或数据商的免费层），找条款明确允许公开网站展示的；SCR-3 依赖它
+- **LIC-USQ 美股报价**：至少再查 3 家候选（交易所自有的免费延时数据、券商或数据商的免费层），找条款明确允许公开网站展示的，并写明属于「允许入库」还是「只允许页面展示」；**只有 SCR-3.4 依赖它**，SCR-1～SCR-3.3（EDGAR 财务列）独立开工
 - **LIC-HK 港股**：东方财富 F10 港股报表、腾讯港股行情；SCR-5 依赖它
-- **LIC-CN A 股**：东方财富 `RPT_VALUEANALYSIS_DET`、`RPT_LICO_FN_CPD`，证监会行业分类；SCR-6 依赖它（与 `add-disclosure-feed` 的巨潮门槛合并做一次）
+- **LIC-CN A 股**：东方财富 `RPT_VALUEANALYSIS_DET`、`RPT_LICO_FN_CPD`，证监会行业分类，三家交易所上市公司清单（只用于本机核对家数）；SCR-6 依赖它（与 `add-disclosure-feed` 的巨潮门槛合并做一次）
 
 ## SCR-1 契约与 SEC 共用模块
 
@@ -22,31 +22,31 @@
 
 ## SCR-2 美股财报管线（EDGAR 增量、水位、冷启动）
 
-- 允许写：`scripts/screener-us.mjs`、`scripts/screener-us.test.mjs`、`scripts/lib/screener/**`（含 `share-classes.json`）、`scripts/fixtures/screener/**`、`scripts/fetch-sec-tickers.mjs`、`data-raw/sec-tickers/`、`public/data/screener/us-fundamentals.json`、`public/data/screener/us-edgar-state.json`、`docs/research/screener-us-check-<日期>.md`（原件核对报告）
+- 允许写：`scripts/screener-us.mjs`、`scripts/screener-us.test.mjs`、`scripts/lib/screener/**`（含 `share-classes.json`）、`scripts/fixtures/screener/**`、`scripts/fetch-sec-tickers.mjs`、`data-raw/sec-tickers/`、`public/data/screener/us-fundamentals.json`、`public/data/screener/us-securities.json`、`data-raw/screener-us/edgar-state.json`、`docs/research/screener-us-check-<日期>.md`（原件核对报告）
 - 依赖：SCR-1
 - [ ] 2.1 股票池：交易所取值分布写进核对报告；封面 dei 标签分类证券类别；发行人与证券分开；标 `SHELL`、`CLASS_UNKNOWN`
-- [ ] 2.2 EDGAR 增量（design 第 3.2 节）：`edgarCutoff`、状态文件、5 个营业日重叠窗口、按 accession 去重、先匹配后取数、`/A`、`pending`、429 退避与 403 停止、失败不推进水位
-- [ ] 2.3 冷启动：批量 `companyfacts.zip` / `submissions.zip`，磁盘 ≥ 6 GB、单文件 15 分钟、重试 2 次、作业 60 分钟上限；失败退回分批逐家
-- [ ] 2.4 口径冻结表全部指标；期间识别（52 / 53 周、10-KT）；多类股、ADS 比例表（带 accession 号）
-- [ ] 2.5 design 第 5 节固定夹具全部入单测；重跑逐字节相同的测试
+- [ ] 2.2 EDGAR 增量（design 第 3.2 节）：索引落地判定、连续水位、状态文件（逐 accession 状态、每日一次重试、`no-facts` 终态、512 KB 上限）、5 个营业日重叠窗口、先匹配后取数、`/A`、429 退避与 403 停止、失败不写任何文件
+- [ ] 2.3 冷启动：批量 `companyfacts.zip` / `submissions.zip`（磁盘 ≥ 6 GB、单文件 15 分钟、重试 2 次、作业 60 分钟）+ 补齐快照到水位的缺口；失败退回分批（每批 1,000 个 CIK，中间结果存 Actions 缓存，进度存状态文件，缓存丢失重来）
+- [ ] 2.4 口径冻结表全部指标；事实匹配（瞬时 / 期间、同科目同单位、单季 / 半年 / 九个月 / 年度、YTD 起点对齐、同日排序）；52 / 53 周、10-KT；`us-securities.json` 逐类别结构与比例来源表（带 accession 号）
+- [ ] 2.5 design 第 5 节固定夹具全部入单测（含第二、第三财季、IFRS 半年报、同日修订、多类股与 ADS 结构）；第 5 节第 5 条的 EDGAR 增量用例（同日重跑、换运行器、合法前进、索引未齐、中间缺口、冷启动中断）
 - [ ] 2.6 本机首跑（`SEC_USER_AGENT` 由用户在本机设置，代码不写联系方式），做原件核对，写核对报告；实测 JSON / gzip 大小与冷启动耗时，写进核对报告
 - 验收：`npm run test:scripts`；核对报告列出覆盖率、夹具结论、差异原因
 
 ## SCR-3 美股工作流（EDGAR 作业；行情作业在 LIC-USQ 通过后追加）
 
 - 允许写：`.github/workflows/screener-us.yml`、`scripts/data-commit-gate.mjs` 及其测试（加入工作流名单）、`scripts/data-freshness-check.mjs` 与 `scripts/data-freshness-check.test.mjs`、`scripts/lib/workflow-outputs.mjs`（如需）、`vercel.json`（`crons` 加两档）、`server/functions/cron-dispatch.js` 与 `server/functions/cron-dispatch.test.mjs`（白名单加一项）、`docs/data-maintenance.md`、`public/data/screener/**`；行情部分另加 `scripts/screener-us-quotes.mjs` 及其测试
-- 依赖：SCR-2；行情部分另依赖 LIC-USQ
+- 依赖：SCR-2；只有 3.4 另依赖 LIC-USQ
 - [ ] 3.1 工作流：`concurrency: screener-us`（不取消排队）；临时文件校验通过才替换；失败保留上一版并标红；提交白名单只含 `public/data/screener/` 下本作业的文件；有提交时 `gh workflow run pages.yml --ref main`
-- [ ] 3.2 排程：GitHub 排程 UTC 05:00 + 12:00 兜底；Vercel Cron 经 `cron-dispatch` 准点派发；接时间戳闸门
+- [ ] 3.2 排程：GitHub 排程 UTC 09:00 + 13:00 兜底（兜底按水位是否落后决定是否执行，不看主跑结论）；Vercel Cron 经 `cron-dispatch` 准点派发；接时间戳闸门；提交白名单含状态文件
 - [ ] 3.3 巡检加一项（按 `edgarCutoff` 与营业日判断）；`data-maintenance.md` 补「全市场选股」一节、部署预算表一行、实测体积与 CI 耗时
-- [ ] 3.4（LIC-USQ 通过后）行情：先在 Actions 上连续 3 个交易日规模试跑不提交，记录新鲜覆盖率；≥ 95% 才发布，否则保留上一版；拆股系数；行情作业单独提交
+- [ ] 3.4（LIC-USQ 通过后）**放行前检查**：`us-securities.json` 与 `metrics.ts` 的逐类别市值规则已有第 5 节夹具单测且通过，否则不开工。允许入库时：先在 Actions 上连续 3 个交易日规模试跑不提交，记录新鲜覆盖率；≥ 95% 才发布，否则保留上一版；逐证券报价币种与拆股系数；行情作业单独提交。只允许页面展示时：改为当前页实时取价（服务端查询类型另列），不生成行情文件，按第 5 节第 6 条单独验收
 - 验收：`npm run test:scripts`、`node --test server/functions/cron-dispatch.test.mjs`；手动触发一次工作流，核对产物截止日与提交数
 
 ## SCR-4 选股器页面
 
 - 允许写：`src/features/screener/**`、`src/pages/Screener.tsx`、`src/pages/Screener.test.tsx`、`src/App.tsx`、`src/data/siteMap.ts`、`src/data/siteMap.test.ts`、`src/components/SectionChrome.test.tsx`、`src/utils/seo.ts`、`scripts/prepare-pages.mjs`、`src/features/fundamental-quant/` 页首互链一处
 - 依赖：SCR-1（可用夹具先做，不必等 SCR-3）
-- [ ] 4.1 `metrics.ts`：MVP 比率与估值列公式（估值列由许可开关控制，默认关）与单测（亏损、负权益、币种折算、ADS 比例缺失、拆股未知、过期）
+- [ ] 4.1 `metrics.ts`：MVP 比率与估值列公式（估值列由许可开关控制，默认关），`issuerMarketCap` 按 design 第 4.1 节规则 1～6，单测覆盖多类股含未上市类别、ADS 去重、类别币种不同、比例缺失、拆股未知、亏损、负权益、过期
 - [ ] 4.2 条件解析与网址往返（`f`、`sort`、`cols`、`cmp`、`page`；未开放列的条件忽略并提示）及单测
 - [ ] 4.3 结果表、选列、分页；比较视图；CSV 跨页导出、来源与截止日、防公式注入、500 行截取提示（港股、A 股）
 - [ ] 4.4 路由、导航、SEO、Pages 静态入口
@@ -64,10 +64,10 @@
 
 ## SCR-6 A 股（V3）
 
-- 允许写：`scripts/screener-cn.mjs`、`scripts/lib/screener/cn-*.mjs`、测试与夹具、`public/data/screener/cn-fundamentals.json`、`public/data/screener/cn-quotes.json`、`scripts/kpl-disclosure-lib.mjs`（只新增导出，不改行为；`scripts/kpl-disclosure-lib.test.mjs` 同步）、`.github/workflows/screener-cn.yml`、`scripts/data-commit-gate.mjs`、`scripts/data-freshness-check.mjs`、`src/features/screener/`
+- 允许写：`scripts/screener-cn.mjs`、`scripts/lib/screener/cn-*.mjs`、测试与夹具、`public/data/screener/cn-fundamentals.json`、`public/data/screener/cn-quotes.json`、`scripts/lib/screener/cn-listing-baseline.json`、`.github/workflows/screener-cn.yml`、`scripts/data-commit-gate.mjs`、`scripts/data-freshness-check.mjs`、`src/features/screener/`
 - 依赖：SCR-4、LIC-CN
-- [ ] 6.1 按 design 第 2.3 节：估值快照整日一次取全（复用 `parseSnapshot`）；财报最近 5 个报告期不加条件逐期取全；交易日、公告日、报告期口径
-- [ ] 6.2 覆盖门槛：沪、深、北分别 ≥ 97%，不达标保留上一版；本机用三家交易所官网家数核对一次
+- [ ] 6.1 按 design 第 2.3 节：估值快照整日一次取全（直接 import `scripts/kpl-disclosure-lib.mjs:97` 的现成导出 `parseSnapshot`，不改该文件）；财报最近 5 个报告期不加条件逐期取全；交易日、公告日、报告期口径
+- [ ] 6.2 覆盖门槛：分母取估值快照计数与基线计数的较大者；快照家数 < 基线 99% 判快照不完整；沪、深、北分别 ≥ 97%，不达标保留上一版；本机用三家交易所官网独立清单逐码比对漏抓并写基线文件
 - [ ] 6.3 与 `screen-cn.json` 重叠字段（市值、PE、PB）抽 30 只交叉核对
 - [ ] 6.4 不读、不改 `data-raw/kpl-disclosure/days/`；`kpl-disclosure` 现有测试全过
 

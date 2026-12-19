@@ -60,12 +60,45 @@
 - 全市场：只收高优先级类别（定期报告、业绩、并购重组、退市与 ST 风险、监管处罚与问询、停复牌、8-K Item 1.01 / 2.01 / 2.02 / 5.02 / 3.01 / 4.02）。
 - **展示截取**与**采集不完整**分开记：超出 700 KiB 时先砍全市场部分最旧的条目、再砍研究池的程序性类别，计入 `truncated`；某来源没取全（分页上限、超时、条目号未取到）计入该来源的 `complete: false` 与 `expected / fetched`。
 
-### 3.2 SEC：时机、全市场 8-K 分类与去重
+### 3.2 SEC：时机、补齐、全市场 8-K 分类与去重
 
-- 每日索引在纽约时间约 22:00 生成当天文件（复核者实测），所以 `week.json` 里的 SEC 申报**滞后约一天**；页面写明，并给 EDGAR 全文检索入口看当天申报。
-- 每次运行重扫最近 3 个营业日的每日索引（重叠窗口），按 accession 号去重；`id = sec:<accession>`，重跑幂等。
-- **全市场 8-K 条目号**：每日索引里没有条目号，而全市场收录规则按条目号筛选。做法：对重叠窗口里**全部** 8-K / 8-K/A（通常每天约 200～400 份）逐份取头文件拿条目号与受理时间，节流 5 次/秒；已在上一版 `week.json` 里有条目号的不重取，所以每份 8-K 只取一次。单次运行上限 800 份；超出上限或取头文件失败的，`itemsKnown: false`、类别 `filing-other`，只在研究池范围里保留，不进全市场范围，并计入 SEC 来源的 `complete: false`。
-- `publishedAt` 用受理时间（纽约时间带偏移）；头文件缺失时用申报日 00:00 并在 `sourceType` 里标「无受理时间」。
+**时机**。SEC 官方说明（「Accessing EDGAR Data」页）：索引「updated nightly starting about 10:00 p.m., ET; the process is usually completed within a few hours」，且 17:30 之后开始提交的申报会出现在下一营业日的索引里。所以 `week.json` 里的 SEC 申报**滞后约一个营业日**；页面写明，并给 EDGAR 全文检索入口看当天申报。营业日 D 的索引在「返回 200 且已过 D 次日纽约时间 4:00」时才算**已落地**（与选股器同一判定）。
+
+**持久状态** `data-raw/disclosures/state.json`（随 `week.json` 同一次提交；不放 Actions 缓存，换运行器不丢；上限 512 KB，超过时脚本失败并标红，不静默截断）：
+
+```ts
+interface DisclosureState {
+  schema: 'disclosures-state/1'
+  sec: {
+    observedThrough: string | null    // 连续已处理完的最后一个已落地索引日（观测日）
+    days: Record<string, {            // 窗口内每个营业日（最多 7 个自然日覆盖的营业日 + 1）
+      status: 'not-landed' | 'listed' | 'complete'   // listed：索引已读、条目已登记；complete：该日 8-K 全部分类完或进入终态
+      filings: number                 // 当日登记的条目数
+      unresolved: number              // 当日仍待取条目号的 8-K 数
+    }>
+    accessions: Record<string, {      // 窗口内全部登记的申报，含被过滤、被截取的
+      cik: string
+      form: string
+      indexDay: string
+      items: string | null            // 8-K 条目号，例 "2.02,9.01"；非 8-K 为 null
+      acceptedAt: string | null
+      state: 'classified' | 'pending' | 'failed'   // failed：头文件 3 次（跨 3 个运行日）仍取不到，终态，itemsKnown: false
+      attempts: number
+      lastAttemptDay: string | null
+      included: boolean               // 是否按收录规则进入 week.json（被过滤或截取的为 false，但分类结果照样保留）
+    }>
+  }
+  cninfo?: { observedThrough: string | null; days: Record<string, { status: 'complete' | 'incomplete'; expected: number; fetched: number }> }
+}
+```
+
+- **首跑与恢复补齐 7 天**：每次运行从 `max(observedThrough + 1 营业日, 窗口起点)` 起，读到最近一个已落地营业日的全部索引（首跑或停跑超过 7 天时，就是整个 7 天窗口，约 5 个营业日、5 次请求）；另外再重读 `observedThrough` 之前 2 个营业日（重叠窗口，接住 17:30 后提交、出现在次日索引里的申报）。读到的申报按 accession 号登记进 `accessions`，已登记的不重复登记。
+- **观测日推进**：`observedThrough` 只按连续的已落地、已登记（`listed` 或 `complete`）的营业日推进，遇到没落地的日子就停。
+- **全市场 8-K 条目号**：每日索引里没有条目号，而全市场收录规则按条目号筛选。对窗口内**全部** 8-K / 8-K/A 逐份取申报头文件拿条目号与受理时间，节流 5 次/秒。分类结果记在 `accessions`，**与是否收录无关**——被过滤或被 700 KiB 截取的条目下次不会重读。
+- **限额下尾部也能推进**：单次运行最多取 800 份头文件。待取队列的顺序固定为：研究池与作者持仓的公司优先；其余按 `indexDay` 从旧到新、同日按 accession 号升序。没取完的留在 `pending`，下一次运行从队首继续，所以每次运行都在前进，尾部最多几次运行后就会轮到（3 日 1,200 份时两次运行取完）。每份头文件每个 UTC 自然日最多重试一次，跨 3 个运行日仍失败转 `failed`（终态，`itemsKnown: false`、类别 `filing-other`、不进全市场范围）。
+- **完整性按实际完成记录**：某日的 8-K 全部处于 `classified` 或 `failed` 时该日为 `complete`；SEC 来源的 `complete` = 窗口内所有营业日都 `complete`；`expected` / `fetched` 分别是窗口内登记的申报数与已分类的申报数。
+- `id = sec:<accession>`；`publishedAt` 用受理时间（纽约时间带偏移）；头文件缺失时用申报日 00:00 并在 `sourceType` 里标「无受理时间」。
+- 窗口滑过后，`accessions` 与 `days` 里窗口外的记录删除。
 
 ### 3.3 巨潮（`LIC-CN` 通过后启用）
 
@@ -74,20 +107,27 @@
 - 按 `plate` 显式分区：`sh`、`sz`、`bj` 各查一次（`column` 固定 `szse`，与 `kpl-abnormal` 一致），每页 30 条。另查一次空 `plate` 作对账：三区之和与空 `plate` 总数的差写进 `expected / fetched` 与 `note`。
 - 翻页以 `ceil(totalAnnouncement ÷ 30)` 为最后一页，不信 `totalpages`；最后一页实际取到并且条数等于 `total − 30 × (页数 − 1)` 才算取全。单个分区超过 100 页时按公告类别再切；仍超限的计 `complete: false`。
 - 按 `announcementId` 去重（`id = cninfo:<announcementId>`）。
+- 首跑与恢复同样按日补齐 7 天：每个自然日分区取全后在状态文件 `cninfo.days` 记 `complete`，`observedThrough` 只按连续完成的日子推进；没取全的日子下次运行重取。
 - 后备来源（上交所等，同样要过 `LIC-CN`）的条目用各自编号（`sse:<编号>`），与巨潮条目按「市场 + 代码 + 日期 + 规范化标题」去重，保留巨潮的；`sources` 里分别记状态。
 - 上线前本机任选 3 天，用沪、深、北三家交易所官网的公告列表核对条数，差异写进验收报告。
 
 ### 3.4 请求量与体积
 
-- SEC：每次运行每日索引 3～4 次 + 新 8-K 头文件（每天新增约 200～400 份，分摊在两次运行）+ 研究池公司其他表格不需要额外请求。约 1～2 分钟。
+- SEC：每次运行每日索引 3～4 次（首跑或恢复时 ≤ 8 次）+ 头文件 ≤ 800 份（节流 5 次/秒，最多约 3 分钟）。平时每天新增约 200～400 份 8-K，两次运行就能取完。
 - 巨潮（门槛通过后）：三区 + 对账，约 50～100 次，间隔 ≥ 1 秒。
+- 状态文件 ≤ 512 KB（窗口内约 3,000 条记录），每版打包增量按 5% 计每年约 5～10 MB，计入预算。
 - 体积：上限 700 KiB × 每天 2 版。按滚动窗口文件实测比例（打包后每版约为原始大小的 5.2%），预算约 20～30 MB / 年；MVP 只有 SEC 时更小。上线第一周实测 JSON / gzip 大小与连续版本的 git 增量，写进 `docs/data-maintenance.md`。
 
 ## 4. 契约
 
 ### 4.1 `public/data/disclosures/week.json`
 
-统一外壳登记到 `scripts/lib/dataset-specs.mjs`：`frequency: 'intraday'`（外壳允许的取值为 intraday / daily / weekly / monthly / quarterly / irregular / static，没有 twice-daily），`asOf` = 已启用来源里最晚的 `lastSuccessAt` 的北京日期，`expectedLagDays: 2`。
+统一外壳登记到 `scripts/lib/dataset-specs.mjs`：`frequency: 'intraday'`（外壳允许的取值为 intraday / daily / weekly / monthly / quarterly / irregular / static，没有 twice-daily），`expectedLagDays: 3`（日历日，覆盖周末）。
+
+**观测日与检查时间分开**：
+
+- **观测日**（实质数据）：每个来源的 `observedThrough`（第 3.2、3.3 节），外壳 `asOf` = 已启用来源中最早的 `observedThrough`。它只在新的索引日 / 公告日处理完时前进，周末与假日不变。
+- **检查时间**（时间戳）：每个来源的 `checkedAt`（最近一次成功跑完的时间，零新增也更新）与 `fetchedAt`（最近一次尝试时间）。
 
 ```ts
 // src/features/disclosures/types.ts
@@ -120,13 +160,12 @@ export interface DisclosureSourceStatus {
   id: DisclosureSourceId
   enabled: boolean           // 许可门槛未过的来源为 false，页面显示「未开放」而不是「失败」
   status: 'ok' | 'carried' | 'failed' | 'disabled'
-  lastAttemptAt: string | null
-  lastSuccessAt: string | null   // 最近一次完整跑完（含零条结果）的时间
-  watermark: string | null       // SEC：已处理的最后一个每日索引日；巨潮：已处理的最后一个公告日
+  observedThrough: string | null // 观测日：连续已处理完的最后一个索引日 / 公告日（实质数据）
+  checkedAt: string | null       // 最近一次成功跑完的时间（时间戳，零新增也更新）
+  fetchedAt: string | null       // 最近一次尝试的时间（时间戳；沿用闸门已有的 fetchedAt 键名）
   complete: boolean
   expected: number | null
   fetched: number
-  newItems: number               // 本次新增条数，0 也照写
   note?: string
 }
 
@@ -139,25 +178,32 @@ export interface DisclosureWeekFile {
 }
 ```
 
-- **周末「零新增」与「采集失败」的区分**：成功跑完但没有新条目时 `status: 'ok'`、`newItems: 0`、`lastSuccessAt` 更新，页面显示「<时间> 已检查，近 N 小时没有新申报」；失败时 `status: 'carried'`（保留上一版仍在窗口内的条目）或 `failed`，`lastSuccessAt` 不变，页面显示「<来源> 采集失败，显示的是 <lastSuccessAt> 的结果」。
-- **巡检**：`data-freshness-check.mjs` 按每个 `enabled` 来源的 `lastSuccessAt` 判断，超过 26 小时告警；不按条目日期判断（周末条目日期本来就旧）。
-- **提交闸门**：`lastAttemptAt`、`lastSuccessAt` 登记为时间戳字段，只有它们变化时 `data-commit-gate.mjs` 不提交；但已提交版本里任一已启用来源的 `lastSuccessAt` 距今超过 20 小时时照常提交一次（心跳），否则周末没有新条目时巡检会把「零新增」误报为过期。
+- **周末「零新增」与「采集失败」的区分**：成功跑完但观测日没前进（周末、假日）或前进了但没有新条目时 `status: 'ok'`、`checkedAt` 更新，页面显示「<checkedAt> 已检查，没有新申报」；失败时 `status: 'carried'`（保留上一版仍在窗口内的条目）或 `failed`，`checkedAt` 不变，页面显示「<来源> 采集失败，显示的是 <checkedAt> 的结果」。
+- **提交闸门**：`checkedAt`、`fetchedAt` 都已在现有 `data-commit-gate.mjs` 的 `VOLATILE_KEYS` 里，不改闸门代码；只有它们变化时不提交，旧 `checkedAt` 超过 20 小时时按闸门现有的心跳规则提交一次。`asOf` 与 `observedThrough` 只在观测日前进时变化，属于实质变化。所以**跨北京时间午夜的零新增运行不会产生实质变化**（观测日不随检查时间变），只在心跳到期时提交一次。
+- **巡检**：`data-freshness-check.mjs` 对每个已启用来源检查两件事：`checkedAt` 超过 26 小时告警（采集停了）；`observedThrough` 落后最近已落地营业日超过 2 个营业日告警（采集在跑但没前进）。不按条目日期判断。
 - 空值：缺字段用 `null`；`facts` 没有就不写。
 - 时间：页面统一显示北京时间，悬停 / 点按显示来源当地时间。
 
 ### 4.2 实时查询 `kind=lookup-filings`
 
-- 请求：`/api/grid-market?kind=lookup-filings&symbol=<SymbolHit.symbol>[&cursor=<不透明游标>]`。只接受**一个** `symbol`；每页固定 50 条（不接受 `limit` 参数）；窗口固定 180 天。
-- 规范化与缓存：服务端把请求规范成「参数按字母序、代码按证券主键规则规范、去掉未知参数」的网址；收到非规范网址时 308 跳到规范网址，CDN 只缓存规范网址（`s-maxage=1800`），保证同一公司共享缓存。
-- 响应：`{ symbol, security, market, items: DisclosureItem[], nextCursor: string | null, complete: boolean, source, fetchedAt }`。`complete: false` 表示上游分页被截断（页面显示「结果可能不全，去官方检索」）。
-- 错误：
-  - 400 `bad-request`：缺 `symbol`、多个 `symbol`、游标无法解析；
-  - 422 `unsupported`：港股（无许可）或许可门槛未过的市场，`message` 说明原因并给可用的官方检索入口（只给已确认可链接的）；
+- **请求**：`/api/grid-market?kind=lookup-filings&symbol=<SymbolHit.symbol>[&cursor=<游标>]`。只接受**一个** `symbol`；每页固定 50 条（不接受 `limit` 参数）；窗口固定 180 天。
+- **规范网址与缓存**：服务端把请求规范成「参数按字母序、代码按证券主键规则规范、去掉未知参数」的网址；收到非规范网址时 308 跳到规范网址，CDN 只缓存规范网址（`s-maxage=1800`），同一公司共享缓存。
+- **上游预算（每次调用）**：
+  - 数据来自 SEC `data.sec.gov/submissions/CIK##########.json`（含表格类型、条目号、受理时间、主文件名），不逐份取头文件。
+  - 上游请求最多 3 次：1 次 submissions 主文件 + 最多 2 次较早的分页文件（`filings.files`，只有 180 天内申报超过主文件容量的发行人才需要）；CIK 映射表 `company_tickers.json` 在函数实例内缓存一天，冷实例另加 1 次。
+  - 并发 1（串行）；单次上游请求超时 4 秒；整次调用总时长上限 8 秒，到时停止并返回已得结果。
+- **游标**：base64url 编码的 JSON `{ v: 1, security, from, to, after }`：`security` 是规范后的证券主键；`from` / `to` 是第一页请求时固定下来的 180 天窗口（之后翻页不随时间漂移）；`after` 是上一页最后一条的（受理时间、accession 号），列表按受理时间降序、同时间按 accession 号降序。服务端校验 `v`、`security` 与本次 `symbol` 规范后相同、窗口长度为 180 天，任一不符返回 400（游标不能拿去翻别的公司）。
+- **响应**：`{ symbol, security, market, window: { from, to }, items: DisclosureItem[], nextCursor: string | null, complete: boolean, truncated: boolean, source, fetchedAt }`。
+  - `nextCursor` 为 null 表示窗口已列完；
+  - `truncated: true` 表示本次因上游预算或超时没凑满 50 条就停了，`nextCursor` 指向续取位置，`complete: false`；
+  - `complete` 表示到本页为止窗口内的申报是否都已列出、没有被截断。
+- **错误**：
+  - 400 `bad-request`：缺 `symbol`、多个 `symbol`、游标无法解析或与标的、窗口不符；
+  - 422 `unsupported`：港股（无许可）或许可门槛未过的市场，`message` 说明原因，只给已确认可链接的官方检索入口；
   - 404 `not-found`：代码不存在；
   - 429 `cooldown`：上游 429 / 403 后 60 秒冷却期内，带 `Retry-After`，不重试上游；
-  - 502 `upstream`：上游其他错误。
-- 输出校验：每条 `url` 必须是 https 且主机在白名单（MVP：`www.sec.gov`；`LIC-CN` 通过后加巨潮域名），不在白名单的条目丢弃并计数。
-- 代码映射：SEC 用 CIK（`company_tickers.json`，函数实例内缓存一天）；巨潮的 `orgId` 在门槛通过后再加。
+  - 502 `upstream`：上游其他错误（第一次上游请求就失败时；后续分页失败则返回已得结果并 `truncated: true`）。
+- **输出校验**：每条 `url` 必须是 https 且主机在白名单（MVP：`www.sec.gov`；`LIC-CN` 通过后加巨潮域名），不在白名单的条目丢弃并计数。
 - 前端类型放 `src/features/stock-lookup/types.ts`（该文件头写明改动要经 manager 同意，本任务按此执行），解析放 `api.ts`，逐字段校验。
 
 ### 4.3 页面、路由与参数
@@ -217,14 +263,26 @@ export interface DisclosureWeekFile {
 
 **数据核对**
 
-1. 完整性（SEC）：任选 3 个营业日，用当天每日索引按收录规则手工筛出应收条目，`week.json` 应 100% 包含，或在 `truncated` / `complete: false` 里如实计数。
+1. 完整性（SEC）：任选 3 个营业日，用当天每日索引按收录规则手工筛出应收条目，`week.json` 应 100% 包含，或在 `truncated`（展示截取）/ `complete: false`（采集未完成）里如实计数，两者分开。
 2. 完整性（巨潮，门槛通过后）：任选 3 天，三区之和与空 `plate` 对账；最后一页按 `ceil(total ÷ 30)` 实际取到；与三家交易所官网列表条数核对，差异写原因。
 3. 准确性：随机 20 条，标题、时间、公司、链接与原文一致；20 个链接逐个打开为 200 且是对应文件（这 20 次请求记入验收报告）。
 4. 分类：第 5 节金标准门槛；8-K 头文件取不到时 `itemsKnown: false` 且不进全市场范围。
 5. 证券匹配：美股多类股、A 股交易所判断；匹配不到的显示来源原样代码，不得错配（抽 50 条，错配 0）。
-6. 幂等：同一输入连续运行两次，`week.json` 除 `lastAttemptAt`、`lastSuccessAt` 外逐字节相同，时间戳闸门不提交；把已提交版本的 `lastSuccessAt` 改到 21 小时前再跑，闸门提交心跳版本。
+6. 幂等与闸门：同一上游输入、同一时钟连续运行两次，`week.json` 与状态文件除 `checkedAt`、`fetchedAt` 外逐字节相同，闸门不提交。另测三种情况：
+   - **跨午夜零新增**：周六北京时间 23:50 与周日 00:10 各跑一次，观测日不变，`asOf` 不变，第二次不提交；
+   - **心跳到期**：把已提交版本的 `checkedAt` 改到 21 小时前再跑，闸门提交心跳版本；
+   - **观测日前进但零条目**：新落地一个没有任何收录条目的营业日，`observedThrough` 前进，属于实质变化，提交。
+7. 补齐与限额（录制的 SEC 响应，固定时钟）：
+   - **停跑恢复**：状态文件的 `observedThrough` 停在 10 天前，一次运行补齐整个 7 天窗口，窗口外记录被删除；
+   - **超过 800 份**：窗口内 1,200 份 8-K，第一次运行取前 800 份（研究池优先、其余从旧到新），第二次取完剩下 400 份，两次后 SEC 来源 `complete: true`；
+   - **截取后重跑**：一批 8-K 已分类但被过滤或被 700 KiB 截取，重跑时不再请求它们的头文件；
+   - **头文件持续失败**：同一份 8-K 跨 3 个运行日都取不到，转 `failed`，`itemsKnown: false`，之后不再请求；
+   - **换运行器**：清空缓存、全新检出后重跑，结果相同。
+8. 实时查询（录制响应，不联网）：上游请求数不超过 3（冷实例 4）；总时长到 8 秒时返回已得结果、`truncated: true` 与可续游标；用 A 公司的游标请求 B 公司返回 400；窗口在第一页固定，翻页时不漂移。
 
 **页面实操**（桌面 1440 与 390 宽）：按市场、类别、研究池筛选，搜代码；刷新与复制网址恢复；外链属性正确；用夹具模拟并逐一核对可见状态——单源失败（carried）、全部失败、周末零新增、`truncated` 截取、`complete: false`、港股与 A 股「未开放」；实时查询 400、422、429（显示多少秒后可重试）、502 与不完整的提示；原文链接 404 时行旁的「官方检索」入口可用；底部弹层关闭后焦点回到触发按钮；公司详情「最新公告」在 Pages 与 Vercel 都能加载（美股一家）。
+
+**工作流**：`scripts/workflow-step-verdict.mjs` 的单测覆盖（news, disclosures）=（failure, success）、（success, failure）、（success, success）、（skipped, skipped）、（success, cancelled）；上线前用 `inject_failure=news` 与 `inject_failure=disclosures` 各手动跑一次，核对：另一侧的文件照常提交、运行标红、兜底排程随后重跑。
 
 **必须运行的检查**：`npm run typecheck`、`npm run test`、`npm run test:scripts`（解析用录制响应，覆盖 403、429、5xx、超时、返回 HTML、结构改版、空列表、游标循环、重叠窗口去重）、`node --test server/stockLookup.test.mjs`、`npm run lint`、`npm run build`、`npm run build:pages`。上线后两站按页面数据日期核对。
 
@@ -232,18 +290,24 @@ export interface DisclosureWeekFile {
 
 ### 8.1 在 `finance-news.yml` 里的位置
 
-公告与财经热点同一个工作流、同一次提交（不新增提交次数），但互不拖累：
+公告与财经热点同一个工作流、同一次提交（不新增提交次数），但互不拖累。判定一律用步骤的 **`outcome`**（`continue-on-error` 生效之前的结果），不用 `conclusion`（`continue-on-error` 之后失败也记为 success）。
 
-| 步骤 | `id` | 失败时 | 写入 |
-|---|---|---|---|
-| 宏观日历（现有） | — | `continue-on-error`，沿用上次文件 | `public/data/macro-calendar.json` |
-| 财经热点（现有，改为 `continue-on-error`） | `news` | 不写文件，后续步骤照常 | `public/data/finance-news/week.json` |
-| 公告（新增，`timeout-minutes: 8`，`continue-on-error`） | `disclosures` | 部分来源失败：写文件、来源标 `carried`、步骤成功；**全部已启用来源失败**：不写文件、步骤失败 | `public/data/disclosures/week.json` |
-| 提交（现有，条件改为 `always()` 且非兜底跳过） | `commit` | — | `git add` 白名单只含上面三个文件；失败的步骤不会写文件，所以只提交成功的产物 |
-| 派发 Pages（现有） | — | — | 有提交时 `gh workflow run pages.yml --ref main` |
-| 标记结果（新增，`if: always()`） | — | `news` 或 `disclosures` 的结果为 failure 时以非 0 退出，让本次运行标红 | — |
+| 步骤 | `id` | 条件 | 失败时 | 写入 |
+|---|---|---|---|---|
+| 检出（现有） | `checkout` | — | 作业直接失败，后续步骤都不跑 | — |
+| 兜底判断（现有，见下） | `fallback` | 仅排程触发 | — | — |
+| 宏观日历（现有） | `calendar` | 非兜底跳过 | `continue-on-error`，沿用上次文件 | `public/data/macro-calendar.json` |
+| 财经热点（现有，改为 `continue-on-error`） | `news` | 非兜底跳过 | 不写文件，后续步骤照常 | `public/data/finance-news/week.json` |
+| 公告（新增，`timeout-minutes: 8`，`continue-on-error`） | `disclosures` | 非兜底跳过 | 部分来源失败：写文件、来源标 `carried`、步骤成功；**全部已启用来源失败**：不写文件、步骤失败 | `public/data/disclosures/week.json`、`data-raw/disclosures/state.json` |
+| 提交（现有，条件改写） | `commit` | `${{ !cancelled() && steps.checkout.outcome == 'success' && steps.fallback.outputs.skip != 'true' }}` | — | `git add` 只加上面四个路径；失败的步骤不写文件，所以只提交成功的产物；之后照旧过 `data-commit-gate.mjs` |
+| 派发 Pages（现有） | — | `steps.commit.outputs.changed == 'true'` | — | `gh workflow run pages.yml --ref main` |
+| 标记结果（新增） | `verdict` | `${{ !cancelled() && steps.fallback.outputs.skip != 'true' }}` | 运行 `node scripts/workflow-step-verdict.mjs --news "${{ steps.news.outcome }}" --disclosures "${{ steps.disclosures.outcome }}"`，任一为 `failure` 时以非 0 退出，让本次运行标红 | — |
 
-- 新闻失败、公告成功：提交公告，运行标红。公告失败、新闻成功：提交新闻，运行标红。全部来源失败：**先提交新闻，再标红**。
+- **单侧失败**：新闻失败、公告成功 → 提交公告，运行标红；公告失败、新闻成功 → 提交新闻，运行标红；全部公告来源失败 → **先提交新闻，再标红**（提交步骤在标记步骤之前）。
+- **兜底**：现有兜底只看「6 小时内有没有一次成功的手动派发运行」。由于单侧失败会被「标记结果」标红，这样的运行不算成功，排程兜底会再跑一次两步；重跑是幂等的（新闻与公告都只在有实质变化时提交），代价是多一次上游请求，可以接受。兜底判定为跳过时，所有采集、提交、标记步骤都不运行，运行结论为成功（与现状相同）。
+- **没检出仓库**：检出失败时作业在第一步就失败，提交条件要求 `steps.checkout.outcome == 'success'`，不会在空目录里提交。
+- **被取消**：条件用 `!cancelled()` 而不是 `always()`，取消后不再提交、不再标记；临时文件没替换正式文件，下次运行从上一版继续。
+- **故障注入**：`workflow_dispatch` 增加输入 `inject_failure`（`none` 默认 / `news` / `disclosures`），只在手动运行时让对应脚本在写文件前以非 0 退出，用来在真实 Actions 上验证两种单侧失败；排程运行不读该输入。
 - 每个生成脚本先写临时文件、校验通过才替换正式文件，失败时上一版好的文件原样保留。
 - 并发沿用 `concurrency: finance-news`（不取消排队）；作业超时从 15 分钟调到 20 分钟。
 
@@ -260,7 +324,10 @@ export interface DisclosureWeekFile {
 
 ### 8.3 回滚（按顺序执行）
 
-1. **停写**：从 `finance-news.yml` 删掉公告步骤与「标记结果」里对它的判断，`git add` 白名单去掉 `disclosures/week.json`；新闻步骤可保留 `continue-on-error` 与末尾标红（行为与原来等价）。
+1. **停写并等在途写入结束**：
+   - 从 `finance-news.yml` 删掉公告步骤、`verdict` 里对它的判断与 `inject_failure` 的公告选项，`git add` 白名单去掉 `disclosures/week.json` 与 `data-raw/disclosures/state.json`；新闻步骤可保留 `continue-on-error` 与末尾标红（行为与原来等价）。
+   - 这个改动推上去之前，先确认 `gh run list --workflow finance-news.yml --status in_progress` 与 `--status queued` 为空；有在途运行就等它结束（它可能还会提交一次公告文件）。
+   - 推上去后再看一次没有在途运行，`git pull`，确认 `main` 上最后一次改动 `public/data/disclosures/` 的提交早于停写提交。
 2. **回滚兼容入口**：撤 `/invest/filings` 路由与导航（连同 `siteMap.test.ts`、`SectionChrome.test.tsx` 的顺序断言改动）、财经热点页首互链、公司详情「最新公告」区块；`kind=lookup-filings` 从 `server/stockLookup.mjs` 删除后，旧前端若仍请求会得到现有的「未知查询类型」错误，区块已撤所以无影响。
-3. **清理生成文件**：`git rm -r public/data/disclosures/`，并从 `dataset-specs.mjs`、`data-freshness-check.mjs` 删掉条目。
+3. **清理生成文件**：`git rm -r public/data/disclosures/ data-raw/disclosures/`，并从 `dataset-specs.mjs`、`data-freshness-check.mjs` 删掉条目。
 4. **两站核对**：`git ls-remote origin main deploy` 两个 SHA 相同后，用 Playwright 打开两站：导航没有「公告速递」，`/invest/news` 正常更新，公司详情页正常；按页面内容判断（Vercel 对缺失路径也返回 200）。

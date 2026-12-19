@@ -17,9 +17,9 @@
 - 新页面 `/invest/screener`「全市场选股」：按市场切换（`m=us|hk|cn`），条件可组合，列可选、可排序；最多 5 家并排比较；当前筛选结果（跨页全部行）导出 CSV。条件、排序、列和比较名单都写进网址。
 - **MVP 只交付美股 SEC 财务列**：财报取 SEC EDGAR companyfacts（SEC 明确允许自由使用），约 30 个不需要股价的指标（利润、现金流、资产负债、增长、利润率、ROE、负债率），规模用营收或封面「公众流通市值」筛选。
 - **估值倍数列默认关闭**：本轮没有找到条款允许公开再展示的免费美股报价源（Yahoo 条款禁止自动化采集与建库），市值、PE、PS、PB、EV/EBIT、股息率等不入库、不导出、不展示，口径先冻结，等许可门槛 `LIC-USQ` 通过再开。这是总索引第 7 节列出的范围变化。
-- 发行人（CIK）与证券（代码）分开建模：多类股、ADS 比例、拆股基准、汇率日、修订规则、缺项行为逐项冻结在 design 第 4.1 节。
-- 新数据文件 `public/data/screener/us-fundamentals.json` 与持久水位 `us-edgar-state.json`；新工作流 `.github/workflows/screener-us.yml`，在 SEC 每日索引生成之后单独运行，按 accession 去重、重叠窗口重扫、重跑幂等；冷启动用 SEC 夜间批量文件。DCF 预填库里已有的 SEC 解析逻辑抽成共用模块 `scripts/lib/sec-facts.mjs`。
-- 分期：MVP 美股财务列；MVP+ 美股估值列（`LIC-USQ`）；V2 港股（港股通 + 恒生综合成分约 600 家，标「有限覆盖」，`LIC-HK`）；V3 A 股（`LIC-CN`，单独取数，不读 `kpl-disclosure` 的子集存档）；V4 财务历史（先实测体积）。每个采集任务开工前先过许可门槛。
+- 发行人（CIK）与证券（代码）分开建模：逐类别股数、ADS 比例、未上市类别转换比、拆股基准、汇率日、TTM 期间匹配、同日修订排序、缺项行为逐项冻结在 design 第 4.1 节；估值在前端按已发布的逐类别结构计算（两种许可模式共用）。
+- 新数据文件 `public/data/screener/us-fundamentals.json`、逐类别证券结构 `us-securities.json`，持久状态 `data-raw/screener-us/edgar-state.json`（连续水位、逐 accession 状态、冷启动进度，≤ 512 KB）；新工作流 `.github/workflows/screener-us.yml`，在 SEC 每日索引落地之后单独运行，重叠窗口重扫、终态不重新入队、重跑幂等；冷启动用 SEC 夜间批量文件并补齐快照到水位的缺口。DCF 预填库里已有的 SEC 解析逻辑抽成共用模块 `scripts/lib/sec-facts.mjs`。
+- 分期：MVP 美股财务列；MVP+ 美股估值列（`LIC-USQ`）；V2 港股（港股通 + 恒生综合成分约 600 家，标「有限覆盖」，`LIC-HK`）；V3 A 股（`LIC-CN`，单独取数，不读 `kpl-disclosure` 的子集存档，覆盖率分母用交易所独立清单核对的基线）；V4 财务历史（先实测体积）。每个采集任务开工前先过许可门槛。
 
 ## 不做什么
 
