@@ -251,8 +251,22 @@ describe('loadMacroPostureData', () => {
     const names = Object.values(FILES)
     const real = Object.fromEntries(names.map(n => [n, JSON.parse(readFileSync(resolve(process.cwd(), 'public/data', n), 'utf8'))]))
     const data = await loadMacroPostureData(fetcherFor(real).fetcher, ASOF)
+    // FRED 采集失败时保留上一次序列。只接受文件明确标记、被页面采用且读数可核对的回退。
+    const fred = real[FILES.fred]
+    const warnings: string[] = []
+    for (const key of ['inflationExp', 'cccSpread', 'fedFunds'] as const) {
+      const series = fred.series[key]
+      const last = (series.history as H).filter(([date]) => date <= ASOF).at(-1)
+      expect(last, key).toBeDefined()
+      expect(data.us.metrics[key]).toMatchObject({ date: last![0], value: last![1] })
+      if (series.refreshError) {
+        expect(fred.status).toBe('partial')
+        expect(series.refreshError).toMatch(/\S/)
+        warnings.push(FILES.fred + ':' + key)
+      }
+    }
     for (const market of ['us', 'cn', 'hk'] as const) {
-      expect(data[market].failedSources).toEqual([])
+      expect([...data[market].failedSources].sort()).toEqual(market === 'us' ? warnings.sort() : [])
       for (const [key, m] of Object.entries(data[market].metrics)) {
         if (key !== 'breadth200') expect(m, `${market}.${key}`).toBeDefined()
       }
