@@ -6,7 +6,7 @@ const ENDPOINTS = [
 
 type Kline = unknown[];
 type KlineResponse = { data?: Record<string, { qfqday?: Kline[]; day?: Kline[] }> };
-/** amount：当日原始值（换手率 %，或成交量万手）；weighted：加权累加值。 */
+/** amount：当日成交量（万手）；weighted：加权累加值。 */
 export type TurnoverTrendPoint = { amount: number; weighted: number };
 
 async function turnoverPage(symbol: string, from: string, to: string): Promise<Kline[]> {
@@ -61,7 +61,7 @@ export function dailyVolumes(bars: readonly { date: string; volume?: number }[],
   return volumes;
 }
 
-/** 换手率 / 成交量的加权递推，缺值时断开。每段首日加权值等于 11 倍当日额，其后以 10/11 衰减。 */
+/** 成交量的加权递推，缺值时断开。每段首日加权值等于 11 倍当日额，其后以 10/11 衰减。 */
 export function turnoverTrend(bars: readonly { date: string }[], amounts: ReadonlyMap<string, number>): Map<string, TurnoverTrendPoint> {
   const points = new Map<string, TurnoverTrendPoint>();
   let previous: number | undefined;

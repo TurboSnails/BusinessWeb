@@ -1194,7 +1194,7 @@ const RATIO_PANELS = [
   { key: 'h1', name: '沪深300择时', label: '沪深300 ÷ 红利', shadeColor: '#60a5fa', shadeName: '蓝底' },
 ] as const;
 
-export function renderEquityChart(svg: SVGSVGElement, series: EquityPoint[], nextBuy: number | undefined, nextSell: number | undefined, trades: Trade[] = [], marker?: { date: string; label: string }, gridStep?: { down: number; up: number }, candles: Candle[] = [], range?: { from?: string; to?: string }, levels?: Levels, fib?: Fib, showGrid = true, indicators: ChartIndicators = {}, ratioPoints: RatioPanels = {}, volumeTrend?: ReadonlyMap<string, TurnoverTrendPoint>, turnoverRate?: ReadonlyMap<string, TurnoverTrendPoint>): PlanResult[] {
+export function renderEquityChart(svg: SVGSVGElement, series: EquityPoint[], nextBuy: number | undefined, nextSell: number | undefined, trades: Trade[] = [], marker?: { date: string; label: string }, gridStep?: { down: number; up: number }, candles: Candle[] = [], range?: { from?: string; to?: string }, levels?: Levels, fib?: Fib, showGrid = true, indicators: ChartIndicators = {}, ratioPoints: RatioPanels = {}, volumeTrend?: ReadonlyMap<string, TurnoverTrendPoint>, turnoverRate?: ReadonlyMap<string, number>): PlanResult[] {
   const bars = candles.filter(candle => (!range?.from || candle.date >= range.from) && (!range?.to || candle.date <= range.to));
   // 没有网格的关注记录：series 为空、不画预计买卖线，只显示K线与叠加内容。
   const noGrid = !series.length && !showGrid;
@@ -1223,12 +1223,12 @@ export function renderEquityChart(svg: SVGSVGElement, series: EquityPoint[], nex
   const volumeTrendValues = volumeTrendPoints.flatMap(point => point ? [point.weighted] : []);
   const showVolumeTrend = volumeTrendValues.length > 0;
   const volumeTrendTop = (showVolume ? volumeTop + volumeHeight : priceTop + priceHeight) + panelGap;
-  // 换手率加权趋势：成交额 ÷ 流通市值（= 成交量 ÷ 流通份额）同一递推，单位 %，排在成交量加权趋势之后。
+  // 单日换手率：成交额 ÷ 流通市值（= 成交量 ÷ 流通份额），单位 %，不做加权，排在成交量加权趋势之后。
   const ratePoints = indicators.turnoverRate && turnoverRate ? bars.map(bar => turnoverRate.get(bar.date)) : [];
-  const rateValues = ratePoints.flatMap(point => point ? [point.weighted] : []);
+  const rateValues = ratePoints.flatMap(rate => rate === undefined ? [] : [rate]);
   const showRate = rateValues.length > 0;
   const rateTop = volumeTrendTop + (showVolumeTrend ? panelHeight + panelGap : 0);
-  // 风格比值按日期对齐到显示中的日线，排在成交量和两条加权趋势下方。
+  // 风格比值按日期对齐到显示中的日线，排在成交量、成交量加权趋势和单日换手率下方。
   let ratioTop = rateTop + (showRate ? panelHeight + panelGap : 0);
   const ratios = RATIO_PANELS.flatMap(panel => {
     const byDate = new Map((ratioPoints[panel.key] ?? []).map(point => [point.date, point]));
@@ -1498,19 +1498,19 @@ export function renderEquityChart(svg: SVGSVGElement, series: EquityPoint[], nex
       const top = volumeY(bar.volume!), barWidth = Math.max(1, Math.min(14, slot * .62));
       return `<rect x="${(x(index) - barWidth / 2).toFixed(1)}" y="${top.toFixed(1)}" width="${barWidth.toFixed(1)}" height="${Math.max(.5, volumeTop + volumeHeight - top).toFixed(1)}" fill="${bar.close >= bar.open ? UP_COLOR : DOWN_COLOR}" opacity=".75"/>`;
     }).join('') : '';
-  // 加权趋势副图（成交量 / 换手率共用）：缺失断线，孤立一天画点；纵轴含 6% 余量、下限不低于 0。
-  const trendSvg = (trendPoints: (TurnoverTrendPoint | undefined)[], trendValues: number[], top: number, text: string, color: string, key: string, lineClass: string, scale = 1) => {
+  // 折线副图（成交量加权 / 单日换手率共用）：缺失断线，孤立一天画点；纵轴含 6% 余量、下限不低于 0。
+  const trendSvg = (trendPoints: (number | undefined)[], trendValues: number[], top: number, text: string, color: string, key: string, lineClass: string, scale = 1) => {
     const lo = Math.min(...trendValues) / scale, hi = Math.max(...trendValues) / scale;
     const pad = (hi - lo || hi) * .06;
     const yLo = Math.max(0, lo - pad), yHi = hi + pad;
     const yOf = (value: number) => top + (yHi - value) / (yHi - yLo) * panelHeight;
     let line = '', dots = '';
     trendPoints.forEach((point, index) => {
-      if (!point) return;
-      const xx = x(index).toFixed(1), yy = yOf(point.weighted / scale).toFixed(1);
-      const before = trendPoints[index - 1];
+      if (point === undefined) return;
+      const xx = x(index).toFixed(1), yy = yOf(point / scale).toFixed(1);
+      const before = trendPoints[index - 1] !== undefined;
       line += `${before ? 'L' : 'M'}${xx},${yy}`;
-      if (!before && !trendPoints[index + 1]) dots += `<circle cx="${xx}" cy="${yy}" r="2" fill="${color}"/>`;
+      if (!before && trendPoints[index + 1] === undefined) dots += `<circle cx="${xx}" cy="${yy}" r="2" fill="${color}"/>`;
     });
     return title(top, text, color, key)
       + frame(top, panelHeight) + ticks(yLo, yHi, top, panelHeight, value => value.toFixed(2), '#94a3b8')
@@ -1520,9 +1520,9 @@ export function renderEquityChart(svg: SVGSVGElement, series: EquityPoint[], nex
   const volumeTrendUnit = showVolumeTrend && Math.max(...volumeTrendValues) >= 1e4 ? { scale: 1e4, name: '亿手' } : { scale: 1, name: '万手' };
   // 提示按每个值自身大小选单位（与成交量柱一致），不跟随纵轴单位，避免平常日子显示成 0.01 亿手。
   const volumeTrendText = (value: number) => value >= 1e4 ? `${(value / 1e4).toFixed(2)} 亿手` : `${value.toFixed(1)} 万手`;
-  const rateSvg = showRate ? trendSvg(ratePoints, rateValues, rateTop, '换手率加权趋势（21 日，近似）· %', '#c2410c', 'rate', 'turnover-rate-line') : '';
-  const volumeTrendSvg = showVolumeTrend ? trendSvg(volumeTrendPoints, volumeTrendValues, volumeTrendTop, `成交量加权趋势（21 日，近似）· ${volumeTrendUnit.name}`, '#0f766e', 'vtrend', 'volume-trend-line', volumeTrendUnit.scale) : '';
-  const tipLines = [...(noGrid ? ['date', 'open', 'low', 'change'] : ['date', 'trade', 'open', 'low', 'change']), ...(showVolumeTrend ? ['vtrend', 'vtrend-ema'] : []), ...(showRate ? ['rate', 'rate-ema'] : []), ...(macdTrades ? ['mtrade'] : []), ...plans.map(plan => `plan-${plan.key}`)];
+  const rateSvg = showRate ? trendSvg(ratePoints, rateValues, rateTop, '换手率（单日）· %', '#c2410c', 'rate', 'turnover-rate-line') : '';
+  const volumeTrendSvg = showVolumeTrend ? trendSvg(volumeTrendPoints.map(point => point?.weighted), volumeTrendValues, volumeTrendTop, `成交量加权趋势（21 日，近似）· ${volumeTrendUnit.name}`, '#0f766e', 'vtrend', 'volume-trend-line', volumeTrendUnit.scale) : '';
+  const tipLines = [...(noGrid ? ['date', 'open', 'low', 'change'] : ['date', 'trade', 'open', 'low', 'change']), ...(showVolumeTrend ? ['vtrend', 'vtrend-ema'] : []), ...(showRate ? ['rate'] : []), ...(macdTrades ? ['mtrade'] : []), ...plans.map(plan => `plan-${plan.key}`)];
   svg.innerHTML = `<g>${title(priceTop, `价格（元）· 日K / 预计买卖价${ma10 ? ' / 10 日线（橙）' : ''}${ma20 ? ' / 20 日线（青）' : ''}${ratios.map(panel => ` / ${panel.shadeName} = ${panel.name}偏防守`).join('')}`, '#475569', 'price')}${frame(priceTop, priceHeight)}${ticks(priceMin, priceMax, priceTop, priceHeight, value => value.toFixed(3), '#94a3b8')}`
     + (noGrid ? '' : `${title(moneyTop, '资金（万元）· 持仓市值 / 占用本金 / 总盈亏', '#475569', 'money')}${frame(moneyTop, moneyHeight)}${ticks(yMin, yMax, moneyTop, moneyHeight, value => `${(value / 10000).toFixed(1)}万`, '#94a3b8', y(0))}${zero}${noMoney}`)
     + `${zoneBands}${showGrid ? `${stepSvg}${level(buyLevel, BUY_COLOR, '买')}${level(sellLevel, SELL_COLOR, '卖')}` : ''}${markerSvg}</g>`
@@ -1557,9 +1557,8 @@ export function renderEquityChart(svg: SVGSVGElement, series: EquityPoint[], nex
       setText('vtrend-ema', volumePoint ? `日均 ${volumeTrendText(volumePoint.weighted / 11)} · 原始 ${volumeTrendText(volumePoint.amount)}` : '');
     }
     if (showRate) {
-      const ratePoint = ratePoints[index];
-      setText('rate', ratePoint ? `换手加权累加 ${ratePoint.weighted.toFixed(2)}%` : '当日无换手率');
-      setText('rate-ema', ratePoint ? `日均 ${(ratePoint.weighted / 11).toFixed(2)}% · 原始 ${ratePoint.amount.toFixed(2)}%` : '');
+      const rate = ratePoints[index];
+      setText('rate', rate === undefined ? '当日无换手率' : `换手率 ${rate.toFixed(2)}%`);
     }
     setText('trade', trade ? `成交  ${trade.side} ${trade.price.toFixed(3)} · ¥${formatAmount(trade.amount)}` : '成交  —');
     // 涨跌幅以前一交易日收盘价为基准（区间内第一根也取区间外的前一根）；没有前收时退回当日开盘价。
