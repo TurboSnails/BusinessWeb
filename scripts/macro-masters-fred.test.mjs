@@ -93,7 +93,7 @@ test('partial refresh retains failed series, omits missing series and clears rec
   assert.equal(result.series.fedFunds.refreshError, undefined)
   assert.equal(result.series.dotMedian.updated, '2025-01-29')
   assert.deepEqual(result.series.dotMedian.history, [['2026-01-01', 3.5], ['2027-01-01', 3.25]])
-  assert.deepEqual(result.series.primeRate, { ...previous.primeRate, refreshError: 'MPRIME: HTTP 503' })
+  assert.deepEqual(result.series.primeRate, { ...previous.primeRate, refreshError: 'MPRIME: HTTP 503，官方表格: MPRIME: HTTP 503' })
   assert.ok(warnings.some(message => message.includes('primeRate') && message.includes('503')))
 })
 
@@ -103,7 +103,7 @@ test('first refresh omits dotMedian when the source supplies projections without
     output, today: '2025-02-22', warn: () => {},
     fetcher: async url => {
       if (url.endsWith('/series/FEDTARMD')) return new Response('<html>Unavailable</html>')
-      return new Response('observation_date,VALUE\n2025-02-01,3.75')
+      return new Response(`observation_date,${new URL(url).searchParams.get('id')}\n2025-02-01,3.75`)
     },
   })
   const { series } = JSON.parse(await readFile(output, 'utf8'))
@@ -119,4 +119,87 @@ test('when every source fails the existing file stays byte-for-byte intact', asy
     output, fetcher: async () => new Response('', { status: 503 }), warn: () => {},
   }), /全部刷新失败/)
   assert.equal(await readFile(output, 'utf8'), oldText)
+})
+
+const cccTable = `
+<table>
+  <tr><th scope="row">Series ID</th><td>BAMLH0A3HYC</td></tr>
+  <tr><th scope="row">Units</th><td>Percent</td></tr>
+  <tr><th scope="row">Date Range</th><td>2026-12-15 to 2026-12-18</td></tr>
+</table>
+<table id="data-table-observations" class="table">
+  <tr><th scope="row">2026-12-15</th><td>  .</td></tr>
+  <tr><th scope="row">2026-12-16</th><td>13.70</td></tr>
+  <tr><th scope="row" class="pe-5">2026-12-17</th>
+      <td class="pe-5"> 13.54</td></tr>
+  <tr><th scope="row">2026-12-18</th><td>12.00</td></tr>
+</table>`
+
+async function refreshCcc(t, csv, table) {
+  const output = await temporaryOutput(t)
+  const old = { history: [['2026-12-16', 1370]], refreshError: 'old' }
+  await writeFile(output, JSON.stringify({ series: { cccSpread: old } }))
+  const tables = []
+  const { data } = await updateFredFile({
+    output, today: '2026-12-17', warn: () => {},
+    fetcher: async url => {
+      if (url.endsWith('/data/BAMLH0A3HYC')) {
+        tables.push(url)
+        return new Response(table)
+      }
+      if (url.endsWith('id=BAMLH0A3HYC') && csv) return new Response(csv)
+      if (url.endsWith('id=FEDFUNDS')) return new Response('observation_date,FEDFUNDS\n2026-12-01,4')
+      return new Response('', { status: 403 })
+    },
+  })
+  return { ccc: data.series.cccSpread, tables, status: data.status }
+}
+
+test('CCC uses a valid CSV directly and converts percentage points to bp once', async t => {
+  const { ccc, tables } = await refreshCcc(t, 'observation_date,BAMLH0A3HYC\n2026-12-16,13.70\n2026-12-17,13.54')
+  assert.deepEqual(tables, [])
+  assert.deepEqual(ccc.history.at(-1), ['2026-12-17', 1354])
+  assert.equal(ccc.refreshError, undefined)
+})
+
+test('CCC recovers from a 403, error page or stale CSV using the same FRED series table', async t => {
+  for (const csv of [undefined, '<html>Unavailable</html>', 'DATE,OTHER\n2026-12-16,15', 'DATE,BAMLH0A3HYC\n2026-12-15,10']) {
+    const { ccc, tables } = await refreshCcc(t, csv, cccTable)
+    assert.deepEqual(tables, ['https://fred.stlouisfed.org/data/BAMLH0A3HYC'])
+    assert.deepEqual(ccc.history, [['2026-12-16', 1370], ['2026-12-17', 1354]])
+    assert.equal(ccc.unit, 'bp')
+    assert.equal(ccc.refreshError, undefined)
+  }
+})
+
+test('CCC retains the cache and reports both failures for an unverified, incomplete or older table', async t => {
+  for (const table of [
+    cccTable.replace('BAMLH0A3HYC', 'OTHER'), cccTable.replace('Percent', 'Index'),
+    cccTable.split('<td>12.00')[0], cccTable.replaceAll('2026-12', '2026-11'),
+    cccTable.replace('13.70', '.'), '<html>Unavailable</html>',
+  ]) {
+    const { ccc, status } = await refreshCcc(t, undefined, table)
+    assert.deepEqual(ccc.history, [['2026-12-16', 1370]])
+    assert.match(ccc.refreshError, /403.*表格/)
+    assert.equal(status, 'partial')
+  }
+})
+
+test('FRED table recovers extra rows and respects the raw units of each GDP input', async t => {
+  const output = await temporaryOutput(t)
+  const table = (id, value) => cccTable.replace('BAMLH0A3HYC', id)
+    .replace('Percent', 'Billions of Dollars')
+    .split('<tr><th scope="row" class="pe-5">')[0] +
+    `</table><div id="extra-rows">#2026-12-17| .\n #2026-12-18| ${value}</div>`
+  const { data } = await updateFredFile({
+    output, today: '2026-12-18', warn: () => {},
+    fetcher: async url => {
+      if (url.endsWith('/data/CP')) return new Response(table('CP', 12))
+      if (url.endsWith('/data/GDP')) return new Response(table('GDP', 100))
+      if (url.endsWith('/data/MPRIME')) return new Response(table('MPRIME', 12))
+      return new Response('', { status: 403 })
+    },
+  })
+  assert.deepEqual(data.series.profitGdp.history.at(-1), ['2026-12-18', 12])
+  assert.equal(data.series.primeRate, undefined)
 })
