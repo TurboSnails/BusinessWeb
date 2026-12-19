@@ -431,7 +431,9 @@ test('真实 bundle：创业板指、科创50、沪深300 都按自己的成交�
 
 test('真实 bundle：A 股有成交额时出副图，港美不出；量能见底只在中证全指', { skip: !DATA && '缺 data-bundle.js' }, () => {
   const a = DATA.indices.filter((s) => s.market === 'A'), other = DATA.indices.filter((s) => s.market !== 'A');
-  assert.ok(a.length >= 30); assert.deepEqual(Array.from(other, (s) => s.market).sort(), ['HK', 'HK', 'HK', 'US', 'US', 'US']);
+  assert.ok(a.length >= 30);
+  // 跨境 22 只：港股 19（2026-12-15 补 16 只恒生系列）+ 美股 3
+  assert.deepEqual(Array.from(other, (s) => s.market).sort(), Array(19).fill('HK').concat(['US', 'US', 'US']));
   for (const s of a) {
     const { html, awt } = render(s, '10');
     if (M.stats(s, 'amt', '10').count) {

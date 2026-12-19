@@ -1,7 +1,7 @@
 /*
  * 指数全景 · 应用壳（PanoApp）
  * 负责：hash 路由（#/panorama、#/index/<encoded-code>）、侧栏分类/搜索/收藏、
- * CSV 导入校验（仅本次会话）、当前指数 CSV 导出、空模板下载、窄屏导航与对话框焦点。
+ * CSV 导入校验（导入文件保存在本机浏览器 IndexedDB，打开页面时自动重放）、当前指数 CSV 导出、空模板下载、窄屏导航与对话框焦点。
  * 纯函数（CSV 解析/校验/合并/导出、路由解析）在无 DOM 环境下也可被 node 加载测试。
  */
 (function (root) {
@@ -17,7 +17,7 @@
   var CSV_COLUMNS = ['code', 'name', 'category', 'date'].concat(FIELDS);
   var CATEGORIES = ['全局坐标', '核心宽基', '宽基谱系', '行业与主题', '行业指数', '跨境对照'];
   var INDUSTRY_GROUPS = ['消费', '医药', '科技', '金融地产', '制造与装备', '周期与资源'];
-  var IMPORT_CATEGORY = '导入（本次会话）';
+  var IMPORT_CATEGORY = '导入（本机）';
   var RANGES = ['1', '3', '5', '10', 'all'];
   // 默认窗口取站内指标注册表（indicator-registry.js）；未加载时按 10 年
   var REG_PE = root.PANO_REGISTRY && root.PANO_REGISTRY.pePercentile;
@@ -198,7 +198,7 @@
    */
   function mergeSeries(base, group, fileName) {
     var map = dict(), stat = { added: 0, overridden: 0, filled: 0, fields: dict(), replaced: [], cleared: 0 };
-    var label = '用户导入CSV（本次会话）' + (fileName ? '：' + fileName : '');
+    var label = '用户导入CSV（本机）' + (fileName ? '：' + fileName : '');
     var baseDates = dict();
     if (base && Array.isArray(base.d)) {
       base.d.forEach(function (dt, i) {
@@ -238,7 +238,7 @@
       industryGroup: base ? base.industryGroup : undefined,
       // 市场（A/HK/US）只继承自原数据；纯导入的新指数不设，不按代码后缀推断
       market: base ? base.market : undefined,
-      description: base ? base.description : '用户导入（本次会话）',
+      description: base ? base.description : '用户导入（本机）',
       componentNum: base ? base.componentNum : null,
       componentDate: base ? base.componentDate : null,
       sources: cloneSources(base && base.sources),
@@ -252,14 +252,14 @@
       var old = out.sources[f];
       if (REPLACE_FIELDS.indexOf(f) >= 0) {
         out.sources[f] = importSource(f, '用户提供，未经核验；整列替换，仅含本次 CSV 的 ' + stat.fields[f] + ' 个观测');
-        if (old && old.label) out.warnings.push(f + ' 已整列替换为' + label + '（' + stat.fields[f] + ' 个观测），原来源“' + old.label + '”的该列数据本次会话不再使用，不与导入值拼接');
+        if (old && old.label) out.warnings.push(f + ' 已整列替换为' + label + '（' + stat.fields[f] + ' 个观测），原来源“' + old.label + '”的该列数据不再使用，不与导入值拼接');
       } else if (!old) {
         out.sources[f] = importSource(f, '用户提供，未经核验');
       } else {
         out.warnings.push(f + ' 有 ' + stat.fields[f] + ' 个日期来自' + label + '，口径可能与原来源“' + (old.label || '') + '”不同');
       }
     });
-    out.sources.userImport = { label: label, url: '', unit: '', method: '字段：' + touched.join(',') + (stat.replaced.length ? '（' + stat.replaced.join('/') + ' 整列替换）' : '') + '；仅保存在页面内存' };
+    out.sources.userImport = { label: label, url: '', unit: '', method: '字段：' + touched.join(',') + (stat.replaced.length ? '（' + stat.replaced.join('/') + ' 整列替换）' : '') + '；本机浏览器导入，不上传' };
     out.imported = { file: fileName || '', fields: touched, replaced: stat.replaced.slice(), rows: group.rows };
     return { series: out, stat: stat };
   }
@@ -332,7 +332,7 @@
   // ====================== 纯函数：统计锚点 ======================
   /**
    * 所有序列中“任一字段为非空有限数”的最新合法 ISO 日期。
-   * 用作统计锚点，避免 bundle.asOf 早于跨境数据或本次会话导入数据时把新日期截掉。
+   * 用作统计锚点，避免 bundle.asOf 早于跨境数据或本机导入数据时把新日期截掉。
    */
   function maxObservationDate(list) {
     var best = null;
@@ -367,7 +367,109 @@
     return { ok: true, validation: v, list: applied.list, summary: applied.summary, anchor: statsAnchor(baseAsOf, applied.list) };
   }
 
+  // ====================== 本机保存的导入文件（IndexedDB） ======================
+  // 只存原始 CSV 文本 + 文件名 + 导入时间 + 顺序号；打开页面时按顺序用 importText 重放，不另写合并逻辑。
+  // 数据只在本机浏览器里，不上传。
+  var IDB_NAME = 'pano-imports', IDB_VERSION = 1, IDB_STORE = 'files';
+
+  /**
+   * 按保存顺序重放导入文件（纯函数）。某个文件校验不通过就跳过并记下原因，其余照常套用。
+   * 返回 { list, anchor, importedCodes, applied:[{name,savedAt,rows,codes}], skipped:[{name,savedAt,errors}] }
+   */
+  function replayImports(list, entries, baseAsOf) {
+    var cur = list, anchor = statsAnchor(baseAsOf, list), codes = dict(), applied = [], skipped = [];
+    (Array.isArray(entries) ? entries : []).forEach(function (e) {
+      var r;
+      try { r = importText(cur, e.text, e.name, baseAsOf); } catch (err) {
+        r = { ok: false, validation: { errors: ['导入异常：' + (err && err.message)] } };
+      }
+      if (!r.ok) { skipped.push({ name: e.name, savedAt: e.savedAt, errors: (r.validation.errors || []).slice(0, 5) }); return; }
+      cur = r.list; anchor = r.anchor;
+      r.summary.created.concat(r.summary.merged).forEach(function (c) { codes[c] = true; });
+      applied.push({ name: e.name, savedAt: e.savedAt, rows: r.validation.rowCount, codes: r.validation.order.slice() });
+    });
+    return { list: cur, anchor: anchor, importedCodes: codes, applied: applied, skipped: skipped };
+  }
+
+  /** IndexedDB 适配层：只提供 getAll / put / clear 三个原语，全部返回 Promise；任何失败都 reject，不抛同步异常。 */
+  function idbBackend(factory) {
+    var dbp = null;
+    function open() {
+      if (dbp) return dbp;
+      dbp = new Promise(function (resolve, reject) {
+        var req;
+        try { req = factory.open(IDB_NAME, IDB_VERSION); } catch (e) { reject(e); return; }
+        req.onupgradeneeded = function () {
+          var db = req.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE, { keyPath: 'name' });
+        };
+        req.onsuccess = function () {
+          var db = req.result;
+          db.onversionchange = function () { db.close(); dbp = null; };
+          resolve(db);
+        };
+        req.onerror = function () { reject(req.error || new Error('无法打开本机存储')); };
+        req.onblocked = function () { reject(new Error('本机存储被其他标签页占用')); };
+      });
+      dbp.then(null, function () { dbp = null; }); // 失败后下次再试
+      return dbp;
+    }
+    function run(mode, fn) {
+      return open().then(function (db) {
+        return new Promise(function (resolve, reject) {
+          var tx, result;
+          try {
+            tx = db.transaction(IDB_STORE, mode);
+            fn(tx.objectStore(IDB_STORE), function (v) { result = v; });
+          } catch (e) { reject(e); return; }
+          tx.oncomplete = function () { resolve(result); };
+          tx.onerror = function () { reject(tx.error || new Error('本机存储写入失败')); };
+          tx.onabort = function () { reject(tx.error || new Error('本机存储操作被中止')); };
+        });
+      });
+    }
+    return {
+      getAll: function () { return run('readonly', function (st, set) { var r = st.getAll(); r.onsuccess = function () { set(r.result || []); }; }); },
+      put: function (entry) { return run('readwrite', function (st) { st.put(entry); }); },
+      clear: function () { return run('readwrite', function (st) { st.clear(); }); }
+    };
+  }
+
+  /**
+   * 导入文件仓库：backend 为 null（浏览器不支持/被禁用）时 available=false，save 失败、list 为空。
+   * save：同名文件替换旧条目并排到最后（与本次打开时的套用顺序一致）。list：按保存顺序返回。
+   */
+  function createImportStore(backend) {
+    if (!backend) {
+      return {
+        available: false,
+        list: function () { return Promise.resolve([]); },
+        save: function () { return Promise.reject(new Error('此浏览器不支持本机保存（IndexedDB 不可用）')); },
+        clear: function () { return Promise.resolve(); }
+      };
+    }
+    function valid(e) { return e && typeof e.name === 'string' && typeof e.text === 'string' && typeof e.seq === 'number'; }
+    return {
+      available: true,
+      list: function () {
+        return backend.getAll().then(function (rows) {
+          return (Array.isArray(rows) ? rows : []).filter(valid).sort(function (a, b) { return a.seq - b.seq; });
+        });
+      },
+      save: function (name, text, savedAt) {
+        return backend.getAll().then(function (rows) {
+          var seq = 0;
+          (Array.isArray(rows) ? rows : []).forEach(function (e) { if (e && typeof e.seq === 'number' && e.seq > seq) seq = e.seq; });
+          var entry = { name: String(name || '未命名.csv'), text: String(text), savedAt: savedAt || new Date().toISOString(), seq: seq + 1 };
+          return backend.put(entry).then(function () { return entry; });
+        });
+      },
+      clear: function () { return backend.clear(); }
+    };
+  }
+
   var api = {
+    replayImports: replayImports, idbBackend: idbBackend, createImportStore: createImportStore,
     maxObservationDate: maxObservationDate, statsAnchor: statsAnchor, importText: importText,
     parseCSVText: parseCSVText, validateImport: validateImport, mergeSeries: mergeSeries, applyImport: applyImport,
     seriesToCSV: seriesToCSV, templateCSV: templateCSV, parseRoute: parseRoute, indexHash: indexHash,
@@ -392,7 +494,8 @@
     anchor: null, baseAnchor: null,                   // 统计锚点：初始化与成功导入后重算
     range: DEFAULT_RANGE, homeRange: DEFAULT_RANGE,
     favorites: [], favPersist: true, route: null, view: null, current: null,
-    query: '', collapsed: dict(), importedCodes: dict(), navOpen: false, etfFocus: null, scrollEtf: false
+    query: '', collapsed: dict(), importedCodes: dict(), navOpen: false, etfFocus: null, scrollEtf: false,
+    restoreSkipped: [], unsaved: false            // 启动重放时跳过的本机文件；有导入未能保存到本机
   };
 
   state.anchor = state.baseAnchor = statsAnchor(state.baseAsOf, state.indices);
@@ -401,7 +504,7 @@
     if (!state.anchor) return '';
     if (state.anchor === state.baseAsOf) return '统计截至 ' + state.anchor;
     if (state.anchor === state.baseAnchor) return '统计截至 ' + state.anchor + '（部分跨市场数据晚于数据包 ' + (state.baseAsOf || '未知') + '）';
-    return '本次会话统计截至 ' + state.anchor + '（含导入数据；原数据包截至 ' + (state.baseAsOf || '未知') + '）';
+    return '统计截至 ' + state.anchor + '（含本机导入数据；原数据包截至 ' + (state.baseAsOf || '未知') + '）';
   }
   function loadFavorites() {
     try {
@@ -455,7 +558,7 @@
       parts.push('<span class="pill pill-warn">数据包未加载</span>');
     }
     var nImp = Object.keys(state.importedCodes).length;
-    if (nImp) parts.push('<span class="pill pill-warn">本次会话导入 ' + nImp + ' 只</span>');
+    if (nImp) parts.push('<span class="pill pill-warn" title="' + (state.unsaved ? '有导入未能保存到本机，刷新后需重新导入' : '保存在本机浏览器，仅你自己可见；在「导入 CSV」里可清除') + '">本机导入 ' + nImp + ' 只' + (state.unsaved ? '（未全部保存）' : '') + '</span>');
     if (state.anchor && state.anchor !== state.baseAsOf) parts.push('<span class="pill' + (state.anchor !== state.baseAnchor ? ' pill-warn' : '') + '">' + esc(anchorNote()) + '</span>');
     el.innerHTML = parts.join(' ');
   }
@@ -464,13 +567,18 @@
     var el = $('banner'); if (!el) return;
     var out = [];
     if (!dataOk) {
-      out.push('<div class="banner error" role="alert"><div><strong>未找到可用数据包。</strong>请确认 data-bundle.js 与 index.html 在同一目录并已由数据脚本生成（window.PANO_DATA）。也可用“导入 CSV”加载本次会话数据。</div></div>');
+      out.push('<div class="banner error" role="alert"><div><strong>未找到可用数据包。</strong>请确认 data-bundle.js 与 index.html 在同一目录并已由数据脚本生成（window.PANO_DATA）。也可用“导入 CSV”加载数据。</div></div>');
     }
     var missing = [];
     if (!root.PanoMath) missing.push('analytics.js（统计：分位/叠加/相关性将显示空态）');
     if (!root.PanoDetail) missing.push('detail.js（指数详情将显示基础信息）');
     if (!root.echarts) missing.push('assets/echarts.min.js（图表）');
     if (missing.length) out.push('<div class="banner info" role="status"><div>以下模块未加载：' + missing.map(esc).join('；') + '</div></div>');
+    if (state.restoreSkipped.length && !bannerDismissed.restore) {
+      out.push('<div class="banner" role="status"><div>本机保存的导入文件有 ' + state.restoreSkipped.length + ' 个未能套用（校验未通过，已跳过）：' +
+        state.restoreSkipped.map(function (k) { return esc(k.name) + (k.errors && k.errors.length ? '（' + esc(k.errors[0]) + '）' : ''); }).join('；') +
+        '。可在「导入 CSV」里清除本机导入数据后重新导入。</div><button type="button" class="btn btn-ghost" data-dismiss="restore">知道了</button></div>');
+    }
     if (!state.favPersist && !bannerDismissed.fav) {
       out.push('<div class="banner" role="status"><div>浏览器禁止本地存储，收藏仅在本次打开期间有效。</div><button type="button" class="btn btn-ghost" data-dismiss="fav">知道了</button></div>');
     }
@@ -616,7 +724,7 @@
     return '<div class="detail-bar"><a class="back-btn" href="#/panorama">‹ 返回全局页</a>' +
       '<nav class="crumbs" aria-label="位置"><a href="#/panorama">指数全景</a> / <span>' + esc(s.category || '未分类') + '</span> / <b>' + esc(s.name) + '</b></nav>' +
       '<span class="spacer"></span>' +
-      (s.imported ? '<span class="tag gold" title="本次会话导入，刷新后丢失">含导入数据</span>' : '') +
+      (s.imported ? '<span class="tag gold" title="本机导入数据：保存在本机浏览器，仅你自己可见">含本机导入</span>' : '') +
       '<button type="button" class="btn btn-sm" id="detailFav" aria-pressed="' + on + '">' + (on ? '★ 已收藏' : '☆ 收藏') + '</button>' +
       '<button type="button" class="btn btn-sm" id="detailExport">导出此指数 CSV</button></div>';
   }
@@ -663,7 +771,7 @@
     try {
       root.PanoDetail.render(host, s, {
         range: state.range, metric: route.metric || 'position', anchor: state.anchor || undefined,
-        onOpenNotes: openNotes,
+        marketSeries: state.indices, onOpenNotes: openNotes,
         onChange: function (o) {
           if (!o) return;
           if (RANGES.indexOf(o.range) >= 0) state.range = o.range;
@@ -737,13 +845,89 @@
     $('scrim').hidden = true;
     if (returnFocus) $('navToggle').focus();
   }
-  function isNarrow() { return root.matchMedia ? root.matchMedia('(max-width: 900px)').matches : false; }
+  var narrowNavQuery = root.matchMedia && root.matchMedia('(max-width: 1024px)');
+  function isNarrow() { return !!(narrowNavQuery && narrowNavQuery.matches); }
+
+  // ---------- 本机保存的导入 ----------
+  var importStore = createImportStore((function () {
+    try { return root.indexedDB ? idbBackend(root.indexedDB) : null; } catch (e) { return null; }
+  })());
+  // 启动时重放本机导入；用户新导入的文件排在重放之后处理，避免顺序颠倒
+  var restoreReady = Promise.resolve();
+  function restoreImports() {
+    restoreReady = importStore.list().then(function (entries) {
+      if (!entries.length) return;
+      var r = replayImports(state.indices, entries, state.baseAsOf);
+      state.indices = r.list;
+      state.anchor = r.anchor;
+      Object.keys(r.importedCodes).forEach(function (c) { state.importedCodes[c] = true; });
+      state.restoreSkipped = r.skipped;
+      renderMeta();
+      renderBanner();
+      if (r.applied.length) route({ force: true, keepScroll: true });
+    }).then(null, function (e) {
+      // 读不到本机存储（隐私模式、被禁用等）：当作没有保存过，页面照常使用
+      if (root.console) console.warn('读取本机导入数据失败', e);
+    });
+    return restoreReady;
+  }
+  function fmtSavedAt(iso) {
+    var d = new Date(iso);
+    return isNaN(d) ? String(iso || '') : d.toLocaleString('zh-CN', { hour12: false });
+  }
+  function renderSaved() {
+    var el = $('importSaved'); if (!el) return;
+    var btn = $('importClearBtn');
+    if (!importStore.available) {
+      el.innerHTML = '<p class="dialog-note">此浏览器不支持本机保存（IndexedDB 不可用），导入只在本次打开期间有效。</p>';
+      if (btn) btn.hidden = !Object.keys(state.importedCodes).length;
+      return;
+    }
+    importStore.list().then(function (entries) {
+      var bad = dict();
+      state.restoreSkipped.forEach(function (k) { bad[k.name] = true; });
+      el.innerHTML = entries.length ?
+        '<p class="dialog-note"><strong>本机已保存 ' + entries.length + ' 个导入文件</strong>（按导入顺序套用）：</p><ul class="saved-list">' +
+        entries.map(function (e) {
+          return '<li>' + esc(e.name) + ' · ' + esc(fmtSavedAt(e.savedAt)) + ' · ' + Math.max(1, Math.round(e.text.length / 1024)) + ' KB' + (bad[e.name] ? ' · <b class="bad">未能套用</b>' : '') + '</li>';
+        }).join('') + '</ul>' :
+        '<p class="dialog-note">本机还没有保存导入文件。</p>';
+      if (btn) btn.hidden = !entries.length && !Object.keys(state.importedCodes).length;
+    }, function () {
+      el.innerHTML = '<p class="dialog-note bad">读取本机保存的导入文件失败。</p>';
+      if (btn) btn.hidden = false;
+    });
+  }
+  var clearArmed = null;
+  function resetClearBtn() {
+    var btn = $('importClearBtn'); if (!btn) return;
+    clearArmed = null; btn.textContent = '清除本机导入数据'; btn.classList.remove('btn-danger');
+  }
+  function clearSaved() {
+    var btn = $('importClearBtn'); if (!btn) return;
+    if (!clearArmed) { // 两步确认：第一次点击只改按钮文字，4 秒内再点才清除
+      btn.textContent = '再点一次：清除并恢复原始数据';
+      btn.classList.add('btn-danger');
+      clearArmed = setTimeout(resetClearBtn, 4000);
+      return;
+    }
+    clearTimeout(clearArmed);
+    btn.disabled = true;
+    importStore.clear().then(function () {
+      root.location.reload(); // 重新加载即恢复原始数据包，最稳妥
+    }, function (e) {
+      btn.disabled = false; resetClearBtn();
+      showImportResult('<p class="bad">清除失败：' + esc(e && e.message || '本机存储不可用') + '。</p>');
+    });
+  }
 
   // ---------- 导入对话框 ----------
   var dialogOpener = null;
   function openImport() {
     var d = $('importDialog');
     dialogOpener = document.activeElement;
+    resetClearBtn();
+    renderSaved();
     if (typeof d.showModal === 'function') { try { d.showModal(); } catch (e) { d.setAttribute('open', ''); d.classList.add('fallback-open'); } }
     else { d.setAttribute('open', ''); d.classList.add('fallback-open'); }
     var first = d.querySelector('#importFile');
@@ -761,6 +945,7 @@
     dialogOpener = null;
   }
   function showImportResult(html) { $('importResult').innerHTML = html; }
+  function setSaveStatus(html) { var el = $('importSaveStatus'); if (el) el.innerHTML = html; }
   function handleFile(file) {
     if (!file) return;
     if (file.size > MAX_FILE_BYTES) { showImportResult('<p class="bad">导入失败：文件超过 30MB。</p><p>原有数据未改变。</p>'); return; }
@@ -768,31 +953,44 @@
     reader.onerror = function () { showImportResult('<p class="bad">导入失败：无法读取文件。</p><p>原有数据未改变。</p>'); };
     reader.onload = function () {
       var text = String(reader.result || '');
-      var r;
-      try { r = importText(state.indices, text, file.name, state.baseAsOf); } catch (e) {
-        r = { ok: false, validation: { ok: false, errors: ['导入异常：' + (e && e.message)], warnings: [] } };
-      }
-      var v = r.validation;
-      var warnHTML = v.warnings && v.warnings.length ? '<p>提示：</p><ul>' + v.warnings.slice(0, 20).map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul>' : '';
-      if (!v.ok) {
-        showImportResult('<p class="bad">导入失败：' + esc(file.name) + ' 未导入任何数据，原有数据未改变。</p><ul>' +
-          v.errors.map(function (e) { return '<li>' + esc(e) + '</li>'; }).join('') + '</ul>' + warnHTML);
-        return;
-      }
-      // 只有成功时才同时提交数据与锚点；失败分支在上方已 return，锚点不变
-      var prevAnchor = state.anchor;
-      state.indices = r.list;
-      state.anchor = r.anchor;
-      r.summary.created.concat(r.summary.merged).forEach(function (c) { state.importedCodes[c] = true; });
-      var sm = r.summary;
-      showImportResult('<p class="ok">已导入 ' + esc(file.name) + '：' + v.rowCount + ' 行，' + v.order.length + ' 只指数（新增 ' + sm.created.length + '，合并 ' + sm.merged.length + '）。</p>' +
-        '<p>新增日期 ' + sm.added + ' 个，补充空值 ' + sm.filled + ' 处，覆盖已有不同值 ' + sm.overridden + ' 处。数据仅在本次会话有效，刷新页面即恢复原始数据。</p>' +
-        (state.anchor !== prevAnchor ? '<p><strong>统计锚点已更新：</strong>' + esc(prevAnchor || '无') + ' → ' + esc(state.anchor) + '。分位、叠加与详情区间按此日期计算；这是本次会话导入数据的日期，不代表原数据包已更新。</p>' : '') +
-        (sm.replaced.length ? '<p><strong>PE/PB 整列替换：</strong>' + esc(sm.replaced.join('、')) + '。这些列只保留本次 CSV 提供的观测，原来源该列被清除 ' + sm.cleared + ' 个值（未与导入值拼接）。</p>' : '') + warnHTML);
-      renderMeta();
-      route({ force: true, keepScroll: true });
+      restoreReady.then(function () { applyFileText(file.name, text); });
     };
     reader.readAsText(file, 'utf-8');
+  }
+  function applyFileText(fileName, text) {
+    var r;
+    try { r = importText(state.indices, text, fileName, state.baseAsOf); } catch (e) {
+      r = { ok: false, validation: { ok: false, errors: ['导入异常：' + (e && e.message)], warnings: [] } };
+    }
+    var v = r.validation;
+    var warnHTML = v.warnings && v.warnings.length ? '<p>提示：</p><ul>' + v.warnings.slice(0, 20).map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul>' : '';
+    if (!v.ok) {
+      showImportResult('<p class="bad">导入失败：' + esc(fileName) + ' 未导入任何数据，原有数据未改变。</p><ul>' +
+        v.errors.map(function (e) { return '<li>' + esc(e) + '</li>'; }).join('') + '</ul>' + warnHTML);
+      return;
+    }
+    // 只有成功时才同时提交数据与锚点；失败分支在上方已 return，锚点不变
+    var prevAnchor = state.anchor;
+    state.indices = r.list;
+    state.anchor = r.anchor;
+    r.summary.created.concat(r.summary.merged).forEach(function (c) { state.importedCodes[c] = true; });
+    var sm = r.summary;
+    showImportResult('<p class="ok">已导入 ' + esc(fileName) + '：' + v.rowCount + ' 行，' + v.order.length + ' 只指数（新增 ' + sm.created.length + '，合并 ' + sm.merged.length + '）。</p>' +
+      '<p>新增日期 ' + sm.added + ' 个，补充空值 ' + sm.filled + ' 处，覆盖已有不同值 ' + sm.overridden + ' 处。</p>' +
+      '<p id="importSaveStatus">正在保存到本机浏览器…</p>' +
+      (state.anchor !== prevAnchor ? '<p><strong>统计锚点已更新：</strong>' + esc(prevAnchor || '无') + ' → ' + esc(state.anchor) + '。分位、叠加与详情区间按此日期计算；这是本机导入数据的日期，不代表原数据包已更新。</p>' : '') +
+      (sm.replaced.length ? '<p><strong>PE/PB 整列替换：</strong>' + esc(sm.replaced.join('、')) + '。这些列只保留本次 CSV 提供的观测，原来源该列被清除 ' + sm.cleared + ' 个值（未与导入值拼接）。</p>' : '') + warnHTML);
+    renderMeta();
+    route({ force: true, keepScroll: true });
+    importStore.save(fileName, text).then(function () {
+      setSaveStatus('已保存到本机浏览器，下次打开本页自动套用；数据不上传，仅你自己可见。' + '同名文件再次导入会替换上一次的。');
+      renderSaved();
+    }, function (e) {
+      state.unsaved = true;
+      renderMeta();
+      setSaveStatus('<b class="bad">未能保存到本机，刷新后需重新导入</b>（' + esc(e && (e.name === 'QuotaExceededError' ? '浏览器存储空间不足' : e.message) || '本机存储不可用') + '）。本次打开期间导入照常生效。');
+      renderSaved();
+    });
   }
 
   // ---------- 初始化 ----------
@@ -860,6 +1058,8 @@
     });
 
     $('importBtn').addEventListener('click', openImport);
+    var clearBtn = $('importClearBtn');
+    if (clearBtn) clearBtn.addEventListener('click', clearSaved);
     $('exportBtn').addEventListener('click', exportCurrent);
     $('templateBtn').addEventListener('click', function () { download('指数全景_导入模板.csv', templateCSV()); });
     var fileInput = $('importFile');
@@ -889,14 +1089,15 @@
         if (isNarrow() && !state.navOpen) openNav(); else search.focus();
       }
     });
-    if (root.matchMedia) {
-      var mq = root.matchMedia('(max-width: 900px)');
+    if (narrowNavQuery) {
+      var mq = narrowNavQuery;
       var onMq = function () { if (!mq.matches) closeNav(false); };
       if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq);
     }
 
     root.addEventListener('hashchange', function () { route(); });
     route();
+    restoreImports(); // 首屏先用数据包渲染，再异步套用本机保存的导入
   }
   function exportCurrent() {
     var s = state.current;

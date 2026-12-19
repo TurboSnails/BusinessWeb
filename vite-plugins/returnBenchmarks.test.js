@@ -23,7 +23,7 @@ const bundleText = fs.readFileSync(defaultBundlePath, 'utf8')
 
 describe('白名单与路径', () => {
   it('五个基准 id 固定，文件名不允许任意拼接', () => {
-    expect(RETURN_BENCHMARK_IDS).toEqual(['csi300', 'csi500', 'chinext', 'spx', 'ixic'])
+    expect(RETURN_BENCHMARK_IDS).toEqual(['csi300', 'csi500', 'chinext', 'spx', 'ndx'])
     expect(returnBenchmarkFileName('csi300')).toBe('return-benchmark-csi300.json')
     expect(returnBenchmarkRelativePath('spx')).toBe('data/return-benchmark-spx.json')
     expect(() => returnBenchmarkFileName('sse')).toThrow(/未知/)
@@ -32,7 +32,7 @@ describe('白名单与路径', () => {
 
   it('matchReturnBenchmarkRequest 认根路径与 Pages base，拒非白名单', () => {
     expect(matchReturnBenchmarkRequest('/data/return-benchmark-csi300.json')).toEqual({ id: 'csi300' })
-    expect(matchReturnBenchmarkRequest('/BusinessWeb/data/return-benchmark-ixic.json?x=1')).toEqual({ id: 'ixic' })
+    expect(matchReturnBenchmarkRequest('/BusinessWeb/data/return-benchmark-ndx.json?x=1')).toEqual({ id: 'ndx' })
     expect(matchReturnBenchmarkRequest('/data/return-benchmark-nope.json')).toBeNull()
     expect(matchReturnBenchmarkRequest('/data/fx.json')).toBeNull()
     expect(matchReturnBenchmarkRequest('/data/return-benchmark-csi300.txt')).toBeNull()
@@ -94,7 +94,7 @@ describe('真实 data-bundle', () => {
     expect(csi.prices.length).toBeGreaterThan(5000)
 
     expect(all.spx.currency).toBe('USD')
-    expect(all.ixic.name).toBe('纳斯达克综指')
+    expect(all.ndx.name).toBe('纳斯达克100')
   })
 
   it('错名不生成载荷', () => {

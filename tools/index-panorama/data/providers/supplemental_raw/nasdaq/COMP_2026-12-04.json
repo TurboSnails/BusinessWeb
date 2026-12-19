@@ -1,8 +1,8 @@
 {
  "note": "Nasdaq 指数页 Quick Facts 文本片段（原样）",
  "url": "https://indexes.nasdaqomx.com/Index/Overview/COMP",
- "retrievedAt": "2026-12-04T21:14:51Z",
- "components": 3390,
+ "retrievedAt": "2026-12-07T13:31:53Z",
+ "components": 3389,
  "date": "2026-12-04",
- "snippet": "86.78 Net Change -580.77 Net Change(%) -2.37% Day High 24,531.22 Day Low 24,063.13 Previous Close 24,773.02 Base Value 100.00 Divisor 1,789,581,752 Quick Facts # of Components 3,390 Index Currency USD Entitlement U.S. Cla"
+ "snippet": "86.78 Net Change -586.24 Net Change(%) -2.37% Day High 24,531.22 Day Low 24,063.13 Previous Close 24,186.78 Base Value 100.00 Divisor 1,789,581,752 Quick Facts # of Components 3,389 Index Currency USD Entitlement U.S. Cla"
 }

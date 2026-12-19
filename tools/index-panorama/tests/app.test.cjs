@@ -102,7 +102,7 @@ test('新代码：默认分类为导入组；导出 CSV 可再导入（往返）
   const v = A.validateImport('code,name,date,price,chg\nHSTECH.HK,恒生科技,2026-11-12,5000.5,-1.2\n', base);
   const r = A.applyImport(base, v, 'x.csv');
   const s = r.list[1];
-  assert.equal(s.category, '导入（本次会话）');
+  assert.equal(s.category, '导入（本机）');
   const csv = A.seriesToCSV(base[0]);
   assert.ok(csv.startsWith('﻿' + H + '\r\n'));
   const back = A.validateImport(csv, []);

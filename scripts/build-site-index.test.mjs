@@ -69,11 +69,12 @@ test('index panorama lists every packaged index as a direct full-page entry unde
     assert.equal(entry.t, `${row.name}（${row.code}）`)
     assert.deepEqual([entry.k, entry.c, entry.f, index.entries[entry.up]?.u], ['tab', parent.c, 1, '/index-panorama/'])
   }
-  // 中证与申万的同名行业保留数据包里的真实名字，靠代码与说明区分
-  for (const [name, codes] of [['食品饮料', ['930653.CSI', '801120.SI']], ['有色金属', ['000819.SH', '801050.SI']]]) {
-    const same = entries.filter(e => e.t.startsWith(name + '（'))
-    assert.deepEqual(same.map(e => e.t).sort(), codes.map(c => `${name}（${c}）`).sort())
-    assert.ok(same.some(e => e.s.includes('申万一级行业')) && same.some(e => e.s.includes('中证')), name)
+  // 中证与申万的同名行业：数据包显示名已带「中证」「申万」前缀区分（2026-12-15 上游改名），说明里分别注明编制方
+  for (const [name, csi, sw] of [['食品饮料', '930653.CSI', '801120.SI'], ['有色金属', '000819.SH', '801050.SI']]) {
+    const csiEntry = entries.find(e => e.t === `中证${name}（${csi}）`)
+    const swEntry = entries.find(e => e.t === `申万${name}（${sw}）`)
+    assert.ok(csiEntry && swEntry, name)
+    assert.ok(swEntry.s.includes('申万一级行业') && csiEntry.s.includes('中证'), name)
   }
   for (const code of ['000300.SH', '399006.SZ', 'HSI.HK', 'SPX.US', '801010.SI', 'H30184.CSI']) {
     assert.ok(entries.some(e => e.t.includes(code)), code)

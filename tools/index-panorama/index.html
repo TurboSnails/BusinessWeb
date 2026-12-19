@@ -36,6 +36,12 @@
         <small>本地离线 · 收盘数据</small>
       </span>
     </a>
+    <!-- 「资金」入口：站内挂在 /index-panorama/ 下时去本站 ETF 资金页（相对地址 ../lab/etf-flow，Pages 子路径下也能用）；
+         file:// 或本机单独预览时由 fund-link.js 改成本机资金观测台（见 README）。 -->
+    <nav class="topnav" aria-label="站点导航">
+      <a class="topnav-link" id="fundLink" href="../lab/etf-flow"
+         title="ETF 资金净流入（全A / 宽基）">资金</a>
+    </nav>
     <div class="topbar-meta" id="dataMeta" aria-live="polite"></div>
     <div class="topbar-actions">
       <button type="button" class="btn btn-ghost" id="importBtn">导入 CSV</button>
@@ -50,12 +56,12 @@
         <div class="side-top">
           <label class="search" for="searchInput">
             <span class="visually-hidden">搜索指数</span>
-            <input type="search" id="searchInput" placeholder="搜索指数名称、代码或分类"
+            <input type="search" id="searchInput" placeholder="搜索指数、代码或行业"
                    autocomplete="off" spellcheck="false">
           </label>
           <span class="side-tot" id="sideTot" aria-live="polite"></span>
         </div>
-        <p class="side-tip">按「看什么」分类，点任一指数进入详情，悬停可 ☆ 收藏。<a class="side-home" href="#/panorama">回到全局页</a></p>
+        <p class="side-tip"><a class="side-home" href="#/panorama">全景总览</a></p>
       </div>
       <nav class="side-nav" id="sideNav" aria-label="指数分类"></nav>
       <p class="side-foot">每只指数旁的涨跌为各自最新收盘日数据，非盘中实时；不同市场收盘日可能不同。收藏仅保存在本浏览器。<br>数据源：<a href="https://lishenqi.vip/" target="_blank" rel="noopener">lishenqi.vip</a></p>
@@ -72,14 +78,15 @@
 
   <dialog class="dialog" id="importDialog" aria-labelledby="importTitle">
     <form method="dialog" class="dialog-inner" id="importForm">
-      <h2 id="importTitle">导入 CSV（仅本次会话）</h2>
+      <h2 id="importTitle">导入 CSV（保存在本机浏览器）</h2>
       <p class="dialog-note">
-        导入的数据只保存在当前页面内存中，刷新或关闭页面即丢失，不会修改原始数据文件。
+        导入的文件保存在本机浏览器里，下次打开本页自动套用；不上传，仅你自己可见，也不会修改原始数据文件。
+        同名文件再次导入会替换上一次的；点「清除本机导入数据」可恢复原始数据。
         同代码按日期合并：导入值覆盖同日已有值，空单元格保持原值。
       </p>
       <p class="dialog-note dialog-rule">
         <strong>PE / PB 特殊规则：</strong>估值口径不跨来源拼接。若 CSV 为某代码提供了任一 PE（或 PB）值，
-        该指数的整列 PE（或 PB）改为只用本次 CSV 提供的日期观测，原来源该列的其余数据本次会话不再使用，
+        该指数的整列 PE（或 PB）改为只用本次 CSV 提供的日期观测，原来源该列的其余数据不再使用，
         分位等统计只基于导入值；PB 原本为空时即直接补全。
       </p>
       <p class="dialog-note">
@@ -96,12 +103,15 @@
         <button type="button" class="btn btn-ghost" id="templateBtn">下载空模板</button>
       </div>
       <div id="importResult" class="import-result" role="status" aria-live="polite"></div>
+      <div id="importSaved" class="import-saved"></div>
       <div class="dialog-actions">
+        <button type="button" class="btn btn-ghost" id="importClearBtn" hidden>清除本机导入数据</button>
         <button type="submit" class="btn" id="importClose" value="close">关闭</button>
       </div>
     </form>
   </dialog>
 
+  <script src="fund-link.js"></script>
   <script src="assets/echarts.min.js"></script>
   <script src="bundle-pack.js"></script>
   <script src="data-bundle.js"></script>
@@ -112,6 +122,7 @@
   <script src="chart-edge.js"></script>
   <script src="etf-view.js"></script>
   <script src="indicator-registry.js"></script>
+  <script src="timing.js"></script>
   <script src="detail.js"></script>
   <script src="home.js"></script>
   <script src="app.js"></script>

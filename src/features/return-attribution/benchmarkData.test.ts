@@ -28,7 +28,7 @@ describe('BENCHMARKS', () => {
   it('csi300 为首，含 panorama 五只并保留 sse/hsi/spy/qqq；basis 口径固定', () => {
     expect(BENCHMARKS[0]?.id).toBe('csi300')
     expect(BENCHMARKS.map(b => b.id)).toEqual([
-      'csi300', 'csi500', 'chinext', 'spx', 'ixic', 'sse', 'hsi', 'spy', 'qqq',
+      'csi300', 'csi500', 'chinext', 'spx', 'ndx', 'sse', 'hsi', 'spy', 'qqq',
     ])
     for (const b of BENCHMARKS) {
       expect(['CNY', 'USD', 'HKD']).toContain(b.currency)

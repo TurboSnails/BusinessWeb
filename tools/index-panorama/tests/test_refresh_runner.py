@@ -387,6 +387,8 @@ class TestCommitPaths(unittest.TestCase):
         self.assertIn("data-bundle.js", paths)
         self.assertIn("data/providers/original_eps_raw/capture.json", paths)
         self.assertTrue(any(p.startswith("data/providers/domestic_raw/accum_") for p in paths))
+        # 恒生 IPS 成交额官网只留约 30 个交易日，必须逐日提交累积，否则窗口移走后 amt 中间日期丢失
+        self.assertTrue(any(p.startswith("data/providers/supplemental_raw/hsi/ips/") for p in paths))
         for p in paths:
             self.assertFalse("shiller" in p or "/csi_pe_" in p or "/dj_pb_" in p or "refresh-work" in p
                              or "refresh-backups" in p or p.endswith(".log"), p)
@@ -517,9 +519,9 @@ class TestEndToEnd(unittest.TestCase):
             if meta.get("csi") and any(os.path.isfile(r.prod(f"data/store/{kind}_{tag}.csv")) for kind in ("csi", "indicator")):
                 expected.append(meta["code"])
         self.assertIn("932000.CSI", expected)
-        # 腾讯无日K、以中证 store 初始化的指数（中证2000 + 2026-11-16 新增 19 只）都在刷新名单里
+        # 腾讯无日K、以中证 store 初始化的指数（中证2000 + 2026-11-16 新增 19 只 + 2026-12-14 中证A50、科创创业50）都在刷新名单里
         csi_only = [m["code"] for m in r.load_fd().INDICES if m.get("csi") and not m.get("tsym")]
-        self.assertEqual(len(csi_only), 20)
+        self.assertEqual(len(csi_only), 22)
         self.assertTrue(set(csi_only) <= set(expected))
         self.assertEqual(r.csi_codes_in_prod(), expected)
         unseeded = "data/store/indicator_999999_SH.csv"

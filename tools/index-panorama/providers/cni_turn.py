@@ -6,10 +6,11 @@
 口径（2026-12-05 与原站 Choice TURN 核对：创业板指 2.98%、深证成指 1.91%，逐位一致）：
   换手率(%) = 国证本指数成交量 ÷ 成份股流通股本合计 × 100
   * 本指数成交量：data/store/liquidity_<code>.csv（国证官网日行情 volume，百万股×1e6）
-  * 成份股：data/store/cni_members_<code>.csv 逐期名单。2019-12-16 以前不提供；历史名单由深交所当前样本股
-    按国证调样公告（定期与临时）逐期倒推，每次刷新再取国证官网当前名单，名单变化时新增一期
-  * 流通股本：腾讯个股日K（不复权）成交量(手)×100 ÷ 换手率(%)×100；换手率只有两位小数，取前后各 5 个有效日的
-    中位数降噪；停牌日沿用最近一次估计
+  * 成份股：data/store/cni_members_<code>.csv 逐期名单，自 2016-12-05（与其他 A 股指数换手的 10 年窗口同一起点）。
+    历史名单由深交所当前样本股按国证调样公告（定期与临时）逐期倒推，每次调整的生效日用成交量恒等式确定；
+    每次刷新再取国证官网当前名单，名单变化时新增一期
+  * 流通股本：腾讯个股日K（不复权）成交量(手)×100 ÷ 换手率(%)×100；换手率只有两位小数，取前后、仅向前、
+    仅向后三个 5 日窗口中位数中最接近当天原值的一个（降噪，解禁跳变当天切换）；停牌日沿用最近一次估计
   * 校验：每天成份股成交量合计必须与本指数成交量相差不超过 VOL_TOL，否则当天不写（名单错、个股数据缺失都会被拦下）
 
 store：data/store/turn_cni_<code>.csv  date,turn,liq_share,member_vol,vol_check
@@ -25,6 +26,7 @@ from __future__ import annotations
 
 import bisect
 import csv
+import datetime as dt
 import json
 import os
 import statistics
@@ -42,10 +44,10 @@ VOL_TOL = 0.002          # 成份股成交量合计与本指数成交量的最�
 HALF_WINDOW = 5          # 流通股本估计：前后各取 5 个有效日的中位数
 RECOMPUTE_DAYS = 15      # 每次刷新重算最近 15 个交易日（中位数窗口补齐后数值收敛）
 KLINE_COUNT = 45         # 日常刷新每只成份股取 45 条日K（覆盖重算窗口 + 中位数窗口）
-BACKFILL_COUNT = 1800    # 回补每只取 1800 条（接口只按截止日往前取 N 条，忽略起始日）
+BACKFILL_COUNT = 1800    # 回补每页 1800 条（接口只按截止日往前取 N 条、忽略起始日，上限约 2000），不够早时按截止日分页
 FETCH_WORKERS = 4        # 成份股日K 并发数（深证成指 500 只：串行约 7 分钟，4 线程约 2 分钟）
 TURN_COLS = ["date", "turn", "liq_share", "member_vol", "vol_check"]
-METHOD = ("国证本指数成交量 ÷ 成份股流通股本合计 × 100；成份股按国证调样公告逐期还原（2019-12-16 起），"
+METHOD = ("国证本指数成交量 ÷ 成份股流通股本合计 × 100；成份股按国证调样公告逐期还原（2016-12-05 起），"
           "流通股本由腾讯个股日K 成交量÷换手率反推（前后 5 日中位数），逐日校验成份股成交量合计与本指数一致（差 ≤0.2%）才写入")
 
 
@@ -221,13 +223,24 @@ def write_members(path: str, periods: list[tuple[str, list[str]]], source: str |
 # ---------------------------------------------------------------------------
 # 取数与刷新
 # ---------------------------------------------------------------------------
-def fetch_klines(codes, end: str, get: Callable, count: int,
+def fetch_klines(codes, end: str, get: Callable, count: int, since: str | None = None,
                  workers: int = FETCH_WORKERS) -> tuple[dict, list[str]]:
-    """逐只取不复权日K → ({code: {date: (量手, 换手%)}}, 失败代码)；get 须线程安全。"""
+    """逐只取不复权日K → ({code: {date: (量手, 换手%)}}, 失败代码)；get 须线程安全。
+
+    接口只按截止日往前给 count 条（count 上限约 2000）。给了 since 时按截止日分页往前取，
+    直到最早一条不晚于 since，或某页不足 count 条（已到上市首日）。
+    """
     def one(c):
         sym = sym_of(c)
+        out, stop = {}, end
         try:
-            return c, parse_kline(get(KLINE_URL.format(sym=sym, end=end, count=count), timeout=30), sym)
+            while True:
+                page = parse_kline(get(KLINE_URL.format(sym=sym, end=stop, count=count), timeout=30), sym)
+                fresh = {d: v for d, v in page.items() if d not in out}
+                out.update(fresh)
+                if not since or not fresh or len(page) < count or min(page) <= since:
+                    return c, out
+                stop = (dt.date.fromisoformat(min(page)) - dt.timedelta(days=1)).isoformat()
         except (FetchError, OSError):
             return c, None
     codes = sorted(codes)
@@ -300,7 +313,9 @@ def backfill(code: str, get: Callable, volume: dict[str, float], store_dir: str 
     since = max(since or periods[0][0], periods[0][0])
     days = [d for d in sorted(volume) if d >= since and (today is None or d <= today)]
     allc = set().union(*[set(c) for _, c in periods])
-    klines, failed = fetch_klines(allc, today or days[-1], get, BACKFILL_COUNT)
+    # 往前多取一个月，供起点附近的流通股本中位数窗口使用
+    first = (dt.date.fromisoformat(days[0]) - dt.timedelta(days=31)).isoformat()
+    klines, failed = fetch_klines(allc, today or days[-1], get, BACKFILL_COUNT, since=first)
     floats = _floats(klines)
     rows, fails = [], []
     for d in days:

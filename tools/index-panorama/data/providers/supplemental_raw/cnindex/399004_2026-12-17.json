@@ -2,7 +2,7 @@
  "note": "cnindex indexList 原响应中该指数的整行（未改动字段）；日期由同站日行情收盘点位匹配得到",
  "listUrl": "https://www.cnindex.com.cn/index/indexList?channelCode=-1&rows=2000&pageNum=1",
  "dailyUrl": "https://hq.cnindex.com.cn/market/market/getIndexDailyDataWithDataFormat?indexCode=399004&startDate=2026-11-28&endDate=2026-12-18&frequency=day",
- "retrievedAt": "2026-12-18T18:02:27Z",
+ "retrievedAt": "2026-12-18T12:45:04Z",
  "matchedDate": "2026-12-17",
  "listRow": {
   "id": 2928,

@@ -25,8 +25,8 @@ class CatalogFiles(unittest.TestCase):
         self.assertTrue(set(self.cat["indices"]) <= local, set(self.cat["indices"]) - local)
         # 2026-12-05 合入的 40 只尚未核实 ETF：页面显示“目录尚未收录”，不说“没有找到”
         pending = {m["code"] for m in fetch_data.INDICES if m.get("sw")} | {
-            "000010.SH", "000009.SH", "399004.SZ", "399005.SZ", "399106.SZ", "399330.SZ", "000002.SH", "000003.SH", "399101.SZ"}
-        self.assertEqual(len(pending), 40)
+            "000010.SH", "000009.SH", "399004.SZ", "399005.SZ", "399106.SZ", "399330.SZ", "399101.SZ"}  # 000002/000003 于 2026-12-15 删去
+        self.assertEqual(len(pending), 38)
         self.assertEqual(local - set(self.cat["indices"]), pending)
         self.assertEqual(set(self.cat["indices"]), set(E.TARGETS))
 

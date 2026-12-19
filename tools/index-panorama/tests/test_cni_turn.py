@@ -139,6 +139,29 @@ class TestFetchKlines(unittest.TestCase):
         self.assertEqual(para[1], ["000009"])
         self.assertEqual(para[0]["600000"]["2026-12-04"], (4000.0, 1.0))
 
+    def test_pages_back_until_since(self):
+        # 接口每次只按截止日往前给 N 条（上限约 2000）；回补到 2016 年须按截止日分页，直到覆盖 since 或没有更早数据
+        import datetime as dt
+        days = [(dt.date(2016, 11, 1) + dt.timedelta(i)).isoformat() for i in range(40)]
+        listed = {"300001": days, "300002": days[25:]}  # 300002 上市较晚：取到上市首日即停
+        urls = []
+
+        def get(url, timeout=30):
+            urls.append(url)
+            for c, ds in listed.items():
+                if f"param=sz{c}," in url:
+                    end, n = url.split(",")[3], int(url.split(",")[4])
+                    page = [d for d in ds if d <= end][-n:]
+                    return tencent_payload("sz" + c, [(d, 100, 1.0) for d in page])
+            raise AssertionError(url)
+        kl, failed = ct.fetch_klines(["300001", "300002"], days[-1], get, 10, since=days[5], workers=1)
+        self.assertEqual(failed, [])
+        self.assertEqual(min(kl["300001"]), days[0])  # 第 4 页才越过 since（每页 10 条）
+        self.assertEqual(sorted(kl["300001"]), days)
+        self.assertEqual(sorted(kl["300002"]), days[25:])
+        self.assertEqual(sum("sz300001" in u for u in urls), 4)
+        self.assertEqual(sum("sz300002" in u for u in urls), 2)
+
 
 class TestUpdate(unittest.TestCase):
     """update()：取当前名单与成份股日K，重算最近几天并写 store；名单变化时新增一期。"""

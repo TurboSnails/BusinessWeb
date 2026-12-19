@@ -30,14 +30,14 @@ export const BENCHMARKS: readonly BenchmarkMeta[] = [
   { id: 'csi500', label: '中证500', currency: 'CNY', basis: PRICE_INDEX_BASIS },
   { id: 'chinext', label: '创业板指', currency: 'CNY', basis: PRICE_INDEX_BASIS },
   { id: 'spx', label: '标普500', currency: 'USD', basis: PRICE_INDEX_BASIS },
-  { id: 'ixic', label: '纳斯达克综指', currency: 'USD', basis: PRICE_INDEX_BASIS },
+  { id: 'ndx', label: '纳斯达克100', currency: 'USD', basis: PRICE_INDEX_BASIS },
   { id: 'sse', label: '上证指数', currency: 'CNY', basis: PRICE_INDEX_BASIS },
   { id: 'hsi', label: '恒生指数', currency: 'HKD', basis: PRICE_INDEX_BASIS },
   { id: 'spy', label: 'SPY（标普500 ETF）', currency: 'USD', basis: ETF_ADJ_BASIS },
   { id: 'qqq', label: 'QQQ（纳指100 ETF）', currency: 'USD', basis: ETF_ADJ_BASIS },
 ]
 
-const PANORAMA_IDS = new Set(['csi300', 'csi500', 'chinext', 'spx', 'ixic'])
+const PANORAMA_IDS = new Set(['csi300', 'csi500', 'chinext', 'spx', 'ndx'])
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/
 const byId = new Map(BENCHMARKS.map(b => [b.id, b]))
@@ -147,7 +147,7 @@ type PanoramaBenchmarkFile = {
 
 async function loadPanoramaBenchmark(id: string, signal: AbortSignal): Promise<{ prices: [string, number][]; source: string }> {
   const body = await loadDataJson<PanoramaBenchmarkFile>(`return-benchmark-${id}.json`, { signal })
-  const codes: Record<string, string> = { csi300: '000300.SH', csi500: '000905.SH', chinext: '399006.SZ', spx: 'SPX.US', ixic: 'IXIC.US' }
+  const codes: Record<string, string> = { csi300: '000300.SH', csi500: '000905.SH', chinext: '399006.SZ', spx: 'SPX.US', ndx: 'NDX.US' }
   const meta = byId.get(id)
   if (body?.id !== id || body.code !== codes[id] || body.currency !== meta?.currency || body.name !== meta?.label) throw new Error(`return-benchmark-${id}.json 标的不符：${String(body?.id)}`)
   if (!Array.isArray(body.prices)) throw new Error(`return-benchmark-${id}.json 缺少 prices`)

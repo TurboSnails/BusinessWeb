@@ -7,6 +7,7 @@
   * price/volume：腾讯证券日 K 收盘点位（web.ifzq.gtimg.cn fqkline）；本仓库只读历史缓存
     （../布鲁斯的金融宝藏/replica/data/*.csv）作为早期历史，腾讯补新。A 股指数腾讯成交量单位为
     “手”，×100 换算为“股”；港股/美股成交量口径不明，置 null。
+    腾讯无日K的恒生系列（meta 带 hsi）点位取恒生指数公司官网 valueHistoryPub 日收盘（近 5 年，逐次累积）。
   * pe：中证指数官网 index-perf 接口 peg 字段（官网滚动市盈率）。
   * amt：中证指数官网 tradingValue（亿元）。
   * componentNum：中证 consNumber。
@@ -62,6 +63,10 @@ TENCENT_URLS = [
     "https://proxy.finance.qq.com/ifzqgtimg/appstock/app/newfqkline/get?param={sym},day,{start},{end},640,qfq",
     "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param={sym},day,{start},{end},640,qfq",
 ]
+# 恒生指数公司官网指数详情页走势图所用的公开接口（页面匿名请求，非登录接口）；只返回近 5 年日收盘
+HSI_VALUE_HISTORY_URL = ("https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/product-data/pub/indexes/"
+                         "metadata/v2?data=valueHistoryPub&language=en-hk&indexCodes={code}")
+HSI_DETAIL_PAGE = "https://www.hsi.com.hk/en-hk/indexes/all-indexes/index-details/?seriesCode={series}"
 CSI_PERF_URL = ("https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode={code}"
                 "&startDate={start}&endDate={end}")
 CSI_IND_URL = ("https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/"
@@ -112,12 +117,18 @@ INDICES = [
     # 2026-12-05 再补（协调者按原站登录后名册）：同样逐只核对腾讯名称/收盘/成交额与中证或国证官网 2026-12-04 值；
     # floor：中证编制的取 index-basic-info basicDate，国证的取国证日行情首条基点。
     dict(code="399330.SZ", name="深证100", category="宽基谱系", description="深证100价格指数（399004 为其全收益版）", tsym="sz399330", csi=None, cache=None, floor="2002-12-31", market="A"),
-    dict(code="000002.SH", name="上证A指", category="宽基谱系", description="上交所全部A股", tsym="sh000002", csi="000002", cache=None, floor="1990-12-19", market="A"),
-    dict(code="000003.SH", name="上证B指", category="宽基谱系", description="上交所全部B股（美元计价）", tsym="sh000003", csi="000003", cache=None, floor="1992-02-21", market="A",
-         amt_block="B股以美元交易，腾讯与中证给出的成交额未标明币种，无法确认为人民币亿元，不采用",
-         turn_block=("腾讯 sh000003 换手与成交量反推的流通股本在 2022~2026 年多次单日偏离 21 日中位数 6%~52%"
-                     "（如 2025-06-30 +52%），无法核实，不采用")),
+    # 2026-12-15 用户要求删去上证A指（000002）、上证B指（000003）：不需要，且两只都没有 PB 来源。
     dict(code="399101.SZ", name="中小综指", category="宽基谱系", description="深市中小企业板块综合（原中小板综指）", tsym="sz399101", csi=None, cache=None, floor="2005-06-07", market="A"),
+    # 2026-12-14 补：用户要求的常见 ETF 宽基（北证50 用户不要）。中证编制的 6 只核对 index-basic-info 全称/基日（floor=基日），
+    # 国证的 2 只取国证日行情首条基点；腾讯代码用 qt.gtimg.cn 名称核对，腾讯无日K的 930050/931643 点位取中证 index-perf。
+    dict(code="000510.SH", name="中证A500", category="宽基谱系", description="各行业市值较大、流动性较好的500只（2024-09 发布）", tsym="sh000510", csi="000510", cache=None, floor="2004-12-31", market="A"),
+    dict(code="930050.CSI", name="中证A50", category="宽基谱系", description="各行业龙头中市值最大的50只（2024-01 发布）", tsym=None, csi="930050", cache=None, floor="2014-12-31", market="A"),
+    dict(code="000904.SH", name="中证200", category="宽基谱系", description="中证规模指数系列的中盘200只", tsym="sh000904", csi="000904", cache=None, floor="2004-12-31", market="A"),
+    dict(code="000698.SH", name="科创100", category="宽基谱系", description="科创板市值中等、流动性较好的100只", tsym="sh000698", csi="000698", cache=None, floor="2019-12-31", market="A"),
+    dict(code="000680.SH", name="科创综指", category="宽基谱系", description="科创板全部上市股票综合；官方说明样本分红计入指数收益（含分红口径）", tsym="sh000680", csi="000680", cache=None, floor="2019-12-31", market="A"),
+    dict(code="931643.CSI", name="科创创业50", category="宽基谱系", description="科创板与创业板市值较大的50只新兴产业公司", tsym=None, csi="931643", cache=None, floor="2019-12-31", market="A"),
+    dict(code="399673.SZ", name="创业板50", category="宽基谱系", description="创业板市值大、流动性好的50只", tsym="sz399673", csi=None, cache=None, floor="2010-05-31", market="A"),
+    dict(code="399850.SZ", name="深证50", category="宽基谱系", description="深市市值大、流动性好的50只", tsym="sz399850", csi=None, cache=None, floor="2002-12-31", market="A"),
     # 行业与主题
     dict(code="000922.CSI", name="中证红利", category="行业与主题", description="高股息", tsym="sh000922", csi="000922", cache=None, floor="2004-12-31", market="A"),
     dict(code="000932.SH", name="中证消费", category="行业与主题", description="主要消费", tsym="sh000932", csi="000932", cache=None, floor="2004-12-31", market="A"),
@@ -158,9 +169,9 @@ INDICES = [
     dict(code="931152.CSI", name="创新药", category="行业与主题", description="中证创新药产业指数", tsym=None, csi="931152", cache=None, floor="2014-12-31", market="A"),
     dict(code="930743.CSI", name="生物科技", category="行业与主题", description="中证生物科技主题指数", tsym=None, csi="930743", cache=None, floor="2011-12-31", market="A"),
     dict(code="399997.SZ", name="中证白酒", category="行业与主题", description="中证白酒指数", tsym="sz399997", csi="399997", cache=None, floor="2008-12-31", market="A"),
-    dict(code="930653.CSI", name="食品饮料", category="行业与主题", description="中证食品饮料指数", tsym=None, csi="930653", cache=None, floor="2004-12-31", market="A"),
+    dict(code="930653.CSI", name="中证食品饮料", category="行业与主题", description="中证食品饮料指数", tsym=None, csi="930653", cache=None, floor="2004-12-31", market="A"),
     dict(code="399998.SZ", name="中证煤炭", category="行业与主题", description="中证煤炭指数", tsym="sz399998", csi="399998", cache=None, floor="2008-12-31", market="A"),
-    dict(code="000819.SH", name="有色金属", category="行业与主题", description="中证申万有色金属指数", tsym="sh000819", csi="000819", cache=None, floor="2004-12-31", market="A"),
+    dict(code="000819.SH", name="中证有色金属", category="行业与主题", description="中证申万有色金属指数", tsym="sh000819", csi="000819", cache=None, floor="2004-12-31", market="A"),
     dict(code="930606.CSI", name="中证钢铁", category="行业与主题", description="中证钢铁指数", tsym=None, csi="930606", cache=None, floor="2008-12-31", market="A"),
     dict(code="000949.SH", name="中证农业", category="行业与主题", description="中证农业主题指数", tsym="sh000949", csi="000949", cache=None, floor="2004-12-31", market="A"),
     dict(code="399973.SZ", name="中证国防", category="行业与主题", description="中证国防指数", tsym="sz399973", csi="399973", cache=None, floor="2011-06-30", market="A"),
@@ -171,8 +182,31 @@ INDICES = [
     dict(code="HSI.HK", name="恒生指数", category="跨境对照", description="港股大盘", tsym="hkHSI", csi=None, cache="x_hsi.csv", floor="1964-07-31", market="HK"),
     dict(code="HSTECH.HK", name="恒生科技", category="跨境对照", description="港股科技龙头", tsym="hkHSTECH", csi=None, cache="x_hstech.csv", floor="2014-12-31", market="HK"),
     dict(code="HSCEI.HK", name="恒生国企", category="跨境对照", description="H股国企", tsym="hkHSCEI", csi=None, cache="x_hscei.csv", floor="1994-07-08", market="HK"),
+    # 2026-12-15 用户要求：跨境按投资数据网港股/美股列表，只留有场内 ETF 的（以两所 ETF 清单登记的跟踪指数为准）。
+    # 新增 16 只恒生系列：腾讯无日K，点位取恒生指数公司官网指数详情页走势图数据（valueHistoryPub，官网只给近 5 年，逐次累积）；
+    # hsi=官网 indexCode（价格指数 PI）。floor=官方指数方法文件的基日；HSHCI 方法文件未解析出基日、取 2015-08-17 发布日，
+    # HSSSHID 方法文件官网 404、基日未核实，取官网点位首日 2021-12-13。两者 floor 均早于/等于点位首日，不影响数据。
+    # HSSSHID 为跨市场指数、以人民币计价（ccy=CNY，官网日报 Index Currency=CNY），其余港元。
+    dict(code="HSHYLV.HK", name="恒生港股通红利低波", category="跨境对照", description="恒生港股通高股息低波动指数：港股通内高股息且低波动的股票", tsym=None, csi=None, cache=None, floor="2010-09-03", market="HK", hsi="02033.00"),
+    dict(code="HSSCNE.HK", name="恒生港股通新经济", category="跨境对照", description="恒生港股通新经济指数：港股通内新经济行业（互联网、医疗、消费等）", tsym=None, csi=None, cache=None, floor="2014-12-31", market="HK", hsi="02023.00"),
+    dict(code="HSMCHYI.HK", name="恒生港股通内地红利", category="跨境对照", description="恒生港股通中国内地企业高股息率指数：港股通内的内地企业高股息股", tsym=None, csi=None, cache=None, floor="2014-12-31", market="HK", hsi="02053.00"),
+    dict(code="HSSCHKY.HK", name="恒生港股通红利", category="跨境对照", description="恒生港股通高股息率指数：港股通内高股息率股票", tsym=None, csi=None, cache=None, floor="2014-12-31", market="HK", hsi="02055.00"),
+    dict(code="HSHCI.HK", name="恒生医疗保健", category="跨境对照", description="恒生医疗保健指数：香港上市医疗保健业务公司", tsym=None, csi=None, cache=None, floor="2015-08-17", market="HK", hsi="02017.00"),
+    dict(code="HSIDI.HK", name="恒生创新药", category="跨境对照", description="恒生创新药指数：香港上市创新药公司", tsym=None, csi=None, cache=None, floor="2019-12-31", market="HK", hsi="02198.00"),
+    dict(code="HSBIO.HK", name="恒生生物科技", category="跨境对照", description="恒生生物科技指数：香港上市生物科技公司（含未盈利生物科技）", tsym=None, csi=None, cache=None, floor="2013-12-31", market="HK", hsi="02077.00"),
+    dict(code="HSSCSOY.HK", name="恒生港股通央企红利", category="跨境对照", description="恒生港股通中国央企红利指数：港股通内高股息央企", tsym=None, csi=None, cache=None, floor="2019-06-14", market="HK", hsi="02200.00"),
+    dict(code="HSCSOE.HK", name="恒生中国央企", category="跨境对照", description="恒生中国央企指数：香港上市的中央企业", tsym=None, csi=None, cache=None, floor="2018-12-31", market="HK", hsi="02194.00"),
+    dict(code="HSSSHID.HK", name="恒生沪深港创新药50", category="跨境对照", description="恒生沪深港创新药精选50指数：A股与港股的创新药龙头（跨市场）", tsym=None, csi=None, cache=None, floor="2021-12-13", market="HK", hsi="02081.00", ccy="CNY"),
+    dict(code="HSSCID.HK", name="恒生港股通创新药", category="跨境对照", description="恒生港股通创新药指数：港股通内创新药公司", tsym=None, csi=None, cache=None, floor="2019-12-31", market="HK", hsi="02204.00"),
+    dict(code="HSCGSI.HK", name="恒生消费", category="跨境对照", description="恒生消费指数：香港上市消费类公司", tsym=None, csi=None, cache=None, floor="2010-03-05", market="HK", hsi="02018.00"),
+    dict(code="HSIII.HK", name="恒生互联网科技", category="跨境对照", description="恒生互联网科技业指数：香港上市互联网与信息科技公司", tsym=None, csi=None, cache=None, floor="2010-03-05", market="HK", hsi="02016.00"),
+    dict(code="HSSCITI.HK", name="恒生港股通科技", category="跨境对照", description="恒生港股通科技主题指数：港股通内科技主题股票", tsym=None, csi=None, cache=None, floor="2020-12-31", market="HK", hsi="02215.00"),
+    dict(code="HSSCT.HK", name="恒生港股通中国科技", category="跨境对照", description="恒生港股通中国科技指数：港股通内的中国科技公司", tsym=None, csi=None, cache=None, floor="2014-12-31", market="HK", hsi="02079.00"),
+    dict(code="HSISC.HK", name="恒指港股通", category="跨境对照", description="恒指港股通指数：恒生指数成分中可经港股通买卖的股票", tsym=None, csi=None, cache=None, floor="2020-09-04", market="HK", hsi="02256.00"),
     dict(code="SPX.US", name="标普500", category="跨境对照", description="美股大盘", tsym="us.INX", csi=None, cache="x_spx.csv", floor="1957-03-04", market="US"),
-    dict(code="IXIC.US", name="纳斯达克综指", category="跨境对照", description="美股科技成长", tsym="us.IXIC", csi=None, cache="x_ixic.csv", floor="1971-02-05", market="US"),
+    # 2026-12-15 用户要求：纳斯达克综指换成纳斯达克100（与投资数据网美股品种一致；综指无公开估值、无国内跟踪 ETF）。
+    # 腾讯 us.NDX 日K自 2000-01-03 起，无本地缓存；floor 为 NDX 基日 1985-01-31。
+    dict(code="NDX.US", name="纳斯达克100", category="跨境对照", description="美股科技龙头（纳斯达克市值最大的约100只非金融股）", tsym="us.NDX", csi=None, cache=None, floor="1985-01-31", market="US"),
     dict(code="DJI.US", name="道琼斯工业", category="跨境对照", description="美股蓝筹30", tsym="us.DJI", csi=None, cache="x_dji.csv", floor="1896-05-26", market="US"),
 ]
 INDICES.extend(industry_sw.index_metas())
@@ -411,6 +445,51 @@ def fetch_tencent(sym: str, market: str, since: str, until: str, get: Callable =
             break
         end = nxt
     return rows
+
+# ---------------------------------------------------------------------------
+# 恒生指数公司官网（腾讯无日K的恒生系列）
+# ---------------------------------------------------------------------------
+
+def hsi_series(meta: dict) -> str:
+    """本地代码 HSHCI.HK → 官网 seriesCode hshci。"""
+    return meta["code"].split(".")[0].lower()
+
+
+def parse_hsi_value_history(payload: bytes | str, index_code: str) -> list[dict]:
+    """解析 valueHistoryPub：{"code":"0","data":[{"indexCode":…,"valueHistory":[{"date","close"}]}]}。
+    只认请求的 indexCode；收盘须为正数，否则丢弃该行（不插值）。结构不符抛 FetchError（调用方保留旧 store）。"""
+    try:
+        obj = json.loads(payload)
+    except (ValueError, TypeError) as e:
+        raise FetchError(f"hsi {index_code}: 非 JSON ({e})")
+    if not isinstance(obj, dict) or str(obj.get("code")) != "0" or not isinstance(obj.get("data"), list):
+        raise FetchError(f"hsi {index_code}: 响应结构异常或 code 非 0")
+    item = next((x for x in obj["data"] if isinstance(x, dict) and x.get("indexCode") == index_code), None)
+    if item is None or not isinstance(item.get("valueHistory"), list):
+        raise FetchError(f"hsi {index_code}: 响应中无该指数的 valueHistory")
+    rows = []
+    for x in item["valueHistory"]:
+        d, c = norm_date((x or {}).get("date")), to_float((x or {}).get("close"))
+        if d and c is not None and c > 0:
+            rows.append({"date": d, "close": c, "volume": None, "amt": None, "turn": None, "src": "hsi"})
+    return merge_rows([], rows)
+
+
+def update_hsi_prices(meta: dict, path: str, stored: list[dict], today: str, get: Callable,
+                      offline: bool) -> tuple[list[dict], list[str]]:
+    """官网只给近 5 年：每次全量取回并与 store 合并（新值覆盖同日旧值），更早的已存日期保留，逐次累积。"""
+    if offline:
+        return stored, []
+    try:
+        fresh = parse_hsi_value_history(get(HSI_VALUE_HISTORY_URL.format(code=meta["hsi"])), meta["hsi"])
+    except FetchError as e:
+        return stored, [f"恒生官网点位更新失败，保留已有数据：{e}"]
+    fresh = [r for r in fresh if meta["floor"] <= r["date"] <= today]
+    if not fresh:
+        return stored, ["恒生官网返回空点位，保留已有数据"]
+    merged = merge_rows(stored, fresh)
+    write_store(path, merged, PRICE_COLS)
+    return merged, []
 
 # ---------------------------------------------------------------------------
 # 中证指数官网
@@ -877,6 +956,10 @@ def build_series(meta: dict, price_rows: list[dict], csi_rows: list[dict], ind_r
             price_src["label"] = "本地历史缓存 + 腾讯证券"
             price_src["method"] = (f"{cache_end}及以前取本仓库只读缓存 replica/data/{meta['cache']}"
                                    f"（缓存原上游未标注、未验证），此后腾讯日K收盘补新（指数不复权）")
+    elif "hsi" in srcs:
+        price_src = {"label": "恒生指数公司官网", "url": HSI_DETAIL_PAGE.format(series=hsi_series(meta)), "unit": "点",
+                     "method": "官网指数详情页走势图数据 valueHistoryPub 的日收盘（价格指数，"
+                               + ("人民币计价" if meta.get("ccy") == "CNY" else "港元") + "）；官网只给近5年，逐次运行累积"}
     elif "csi" in srcs:
         price_src = {"label": "中证指数", "url": "https://www.csindex.com.cn/", "unit": "点", "method": "官网收盘点位"}
     else:
@@ -1340,6 +1423,8 @@ def update_prices(meta: dict, today: str, get: Callable, offline: bool, backfill
     warns: list[str] = []
     if not stored:
         stored = load_cache_prices(meta.get("cache"), meta["market"])
+    if meta.get("hsi") and not meta.get("tsym"):
+        return update_hsi_prices(meta, path, stored, today, get, offline)
     if not meta.get("tsym") or offline:
         return stored, warns
     has_tencent = any(r.get("src") == "tencent" for r in stored)

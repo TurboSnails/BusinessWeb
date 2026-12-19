@@ -11,7 +11,7 @@ async (onlyCodes) => {
     '000016.SH': '000016.SH', '000300.SH': '000300.SH', '000905.SH': '000905.SH', '000852.SH': '000852.SH',
     '000903.SH': '000903.SH', '000906.SH': '000906.SH', '000922.CSI': '000922.SH', '399967.SZ': '399967.SZ',
     '399975.SZ': '399975.SZ', '399986.SZ': '399986.SZ', '000827.SH': '000827.SH',
-    'HSI.HK': 'HSI.HI', 'HSTECH.HK': 'HSTECH.HI', 'HSCEI.HK': 'HSCEI.HI', 'SPX.US': 'SPX.GI', 'IXIC.US': 'IXIC.GI'
+    'HSI.HK': 'HSI.HI', 'HSTECH.HK': 'HSTECH.HI', 'HSCEI.HK': 'HSCEI.HI', 'SPX.US': 'SPX.GI'
   };
   const p = await PANO_IX.panel();
   const roster = {};

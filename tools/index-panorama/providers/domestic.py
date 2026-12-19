@@ -55,18 +55,21 @@ DJ_PAGE = "https://danjuanfunds.com/dj-valuation-table-detail/{sym}"
 FIELDS = ("pe", "pb", "dy", "roe")
 
 # 海外目标：蛋卷估值列表实际 index_code 映射（2026-11-15 实测 /djapi/index_eva/dj 63 项）。
-# 只补 supplemental 官方来源仍缺的字段，不碰其已有的官方 PE/DY。IXIC 蛋卷仅有 NDX（纳指100），不能代替综指；DJI 未覆盖。
-OVERSEAS_DJ_SYM = {"HSI.HK": "HKHSI", "HSTECH.HK": "HKHSTECH", "HSCEI.HK": "HKHSCEI", "SPX.US": "SP500"}
+# 只补 supplemental 官方来源仍缺的字段，不碰其已有的官方 PE/DY。NDX 与 SPX 同：PE/DY 用 WSJ 官方快照，蛋卷补 PB/ROE；DJI 未覆盖。
+# HSSCNE（2026-12-15 补）与 HSTECH 同：恒生官方日报无该指数 PE/股息率列，四项都取蛋卷（HKHSSCNE 周频自 2018-11 起）。
+# 同批补的其余 15 只恒生系列不在蛋卷估值列表里，不列入（由 supplemental 给出缺失原因）。
+OVERSEAS_DJ_SYM = {"HSI.HK": "HKHSI", "HSTECH.HK": "HKHSTECH", "HSCEI.HK": "HKHSCEI", "SPX.US": "SP500", "NDX.US": "NDX",
+                   "HSSCNE.HK": "HKHSSCNE"}
 OVERSEAS_PLAN = {
     "HSI.HK": {"pb": "danjuan_pb", "roe": "danjuan_roe"},
     "HSCEI.HK": {"pb": "danjuan_pb", "roe": "danjuan_roe"},
     "HSTECH.HK": {"pe": "danjuan_pe", "pb": "danjuan_pb", "dy": "danjuan_dy", "roe": "danjuan_roe"},
+    "HSSCNE.HK": {"pe": "danjuan_pe", "pb": "danjuan_pb", "dy": "danjuan_dy", "roe": "danjuan_roe"},
     "SPX.US": {"pb": "danjuan_pb", "roe": "danjuan_roe"},
-    "IXIC.US": {"pe": None, "pb": None, "dy": None, "roe": None},
+    "NDX.US": {"pb": "danjuan_pb", "roe": "danjuan_roe"},
     "DJI.US": {"pb": None, "roe": None},
 }
 OVERSEAS_MISSING = {
-    "IXIC.US": "蛋卷估值列表只有 NDX（纳斯达克100），不是纳斯达克综合指数 IXIC，不能替代；IXIC 无蛋卷映射。",
     "DJI.US": "蛋卷估值列表（63 项）不含道琼斯工业指数，pb/roe 无公开匿名同指数来源。",
 }
 
@@ -80,7 +83,8 @@ DANJUAN_ACTIVE |= {"399997.SZ", "399989.SZ", "399998.SZ", "931079.CSI", "H30269.
 # 蛋卷对中证 93xxxx/H3xxxx 指数用 CSI 前缀（列表实测 CSI931079、CSIH30269），不能套 SH 前缀
 DJ_SYM_OVERRIDE = {"931079.CSI": "CSI931079", "H30269.CSI": "CSIH30269"}
 DANJUAN_STALE = {"000986.SH": "2018-07-16", "000987.SH": "2018-07-04", "000990.SH": "2019-04-26"}
-CNINDEX_CODES = {"399001.SZ", "399006.SZ", "399303.SZ"}
+CNINDEX_CODES = {"399001.SZ", "399006.SZ", "399303.SZ",
+                 "399673.SZ", "399850.SZ"}  # 2026-12-14 补创业板50、深证50：国证 indexList 最新单期累积
 CSI_VAL_NAMES = {"000001.SH": "上证指数"}  # 只用该接口补上证指数 pb
 
 # 已调查但不可用/不采用的来源（写入 unavailable reason）
@@ -369,7 +373,7 @@ def dj_sym(code: str) -> str:
         return DJ_SYM_OVERRIDE[code]
     num, suf = code.split(".")
     pre = {"SH": "SH", "SZ": "SZ", "CSI": "SH"}.get(suf)
-    return pre + num if pre else ""  # 无蛋卷映射（如 IXIC/DJI）
+    return pre + num if pre else ""  # 无蛋卷映射（如 DJI）
 
 
 class Collector:

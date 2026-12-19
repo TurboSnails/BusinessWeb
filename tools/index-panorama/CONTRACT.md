@@ -63,7 +63,7 @@
 
 `window.PanoHome = {render,dispose}`：`render(container, indices, options)`，options `{range:'10',anchor:dataset.asOf,onSelect(code),favorites:[codes]}`。呈现四条大盘主线(上证/深证/创业板/科创50)、指数全景榜(默认/涨跌/PE分位/股息率排序)、分类平均涨跌热力、跨境对照、多指数叠加(复选最多8只，统一共同起点)、周收益率相关性矩阵与样本数。每行/卡片能进入详情。各自日期不同需展示日期；分类平均按相同最新日统计，不混日拼接。
 
-app.js 管理 URL `#/panorama` 和 `#/index/<encoded-code>`，浏览器前进/后退可用，未知code有返回入口。侧栏分类/搜索/收藏(localStorage容错)，导入CSV与导出当前指数CSV。导入字段 `code,name,category,date,price,chg,pe,pb,dy,mcap,amt,turn,eps,roe,bps,volume`，code/name/date必填，至少一个有效数字；支持引号和UTF-8 BOM、校验日期/有限数、同code按日期合并、不可把空串当0、导入失败明确提示且不破坏原数据。导入仅本次会话，文案明确。提供可下载空模板。移动窄屏导航折叠；表格横向滚动；键盘focus、button语义、dialog焦点管理。
+app.js 管理 URL `#/panorama` 和 `#/index/<encoded-code>`，浏览器前进/后退可用，未知code有返回入口。侧栏分类/搜索/收藏(localStorage容错)，导入CSV与导出当前指数CSV。导入字段 `code,name,category,date,price,chg,pe,pb,dy,mcap,amt,turn,eps,roe,bps,volume`，code/name/date必填，至少一个有效数字；支持引号和UTF-8 BOM、校验日期/有限数、同code按日期合并、不可把空串当0、导入失败明确提示且不破坏原数据。导入的原始CSV保存在本机浏览器IndexedDB（不上传），下次打开按导入顺序重放；同名替换、可一键清除；存储不可用时只在本次打开有效并提示，文案明确。提供可下载空模板。移动窄屏导航折叠；表格横向滚动；键盘focus、button语义、dialog焦点管理。
 
 ## 已验证的数据调查（数据 agent 必读）
 

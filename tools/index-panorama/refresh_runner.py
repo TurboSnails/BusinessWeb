@@ -68,6 +68,9 @@ COMMIT_PATTERNS = [
     "data/providers/supplemental_raw/cnindex/*", "data/providers/supplemental_raw/csi_feature/*",
     "data/providers/supplemental_raw/ecb/*", "data/providers/supplemental_raw/hsi/*",
     "data/providers/supplemental_raw/hsi/idx/*", "data/providers/supplemental_raw/nasdaq/*",
+    # 2026-12-15 补：恒生 IPS（指数成交额）官网只留约 30 个交易日，原先只靠 11-16 手工提交的 10-01~11-13 与官网窗口衔接，
+    # 窗口移过 11-14 后中间日期会丢、bundle_gate 判“区间内丢失”拦下发布；改为每晚随数据一并提交以逐日累积。
+    "data/providers/supplemental_raw/hsi/ips/*",
     "data/providers/supplemental_raw/wsj/*",
     "reports/round2-coverage.json", "reports/refresh/last-refresh.md", "reports/refresh/last-refresh.json",
 ]

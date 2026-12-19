@@ -298,7 +298,8 @@
         type: 'time', axisLine: { lineStyle: { color: COLORS.grid } },
         axisLabel: { color: COLORS.text, hideOverlap: true }, splitLine: { show: false }
       },
-      dataZoom: [{ type: 'inside' }, { type: 'slider', height: 14, bottom: 6, showDetail: false, borderColor: '#e2e8f0', fillerColor: 'rgba(29,92,158,0.08)' }],
+      // 不拦截 touchmove 默认动作：配合 CSS touch-action: pan-y，手机竖滑滚动页面，横滑和双指仍平移/缩放图表
+      dataZoom: [{ type: 'inside', preventDefaultMouseMove: false }, { type: 'slider', height: 14, bottom: 6, showDetail: false, borderColor: '#e2e8f0', fillerColor: 'rgba(29,92,158,0.08)' }],
       textStyle: { fontFamily: 'inherit' }
     };
   }
@@ -331,7 +332,62 @@
   }
   // 主图悬浮：图表库只列出离悬停点最近的系列（日频价格会挤掉周频指标），这里补齐两条线，
   // 当日没有观测的系列取截至当日最近一次观测，由 tooltipHtml 注明其日期
-  function mainTooltip(metric, lines) {
+  var TIMING_MARKS = {
+    'top-start': { name: '顶部钝化开始', color: '#b33c30', symbol: 'emptyCircle', size: 12, glyph: '○' },
+    'bottom-start': { name: '底部钝化开始', color: '#087c67', symbol: 'emptyCircle', size: 12, glyph: '○' },
+    'top-formed': { name: '顶部结构形成', color: '#b33c30', symbol: 'diamond', size: 9, glyph: '◆' },
+    'bottom-formed': { name: '底部结构形成', color: '#087c67', symbol: 'diamond', size: 9, glyph: '◆' },
+    'top-nine': { name: '高9', color: '#b33c30', symbol: 'circle', size: 12, digit: true, glyph: '9' },
+    'bottom-nine': { name: '低9', color: '#087c67', symbol: 'circle', size: 12, digit: true, glyph: '9' },
+    'top-blunt-nine': { name: '顶部钝化＋高9', color: '#b33c30', symbol: 'circle', size: 18, combo: true, glyph: '⑨' },
+    'bottom-blunt-nine': { name: '底部钝化＋低9', color: '#087c67', symbol: 'circle', size: 18, combo: true, glyph: '⑨' }
+  };
+  function timingEnabled(metric, series) {
+    return metric === 'price' && root.PanoTiming && root.PanoTiming.supports(series.code);
+  }
+  function timingEvents(series, st, pairs) {
+    if (!timingEnabled(st.metric, series) || !pairs.length) return [];
+    if (!st.timingCache) st.timingCache = root.PanoTiming.events(validPairs(series, 'price'));
+    var first = pairs[0][0], last = pairs[pairs.length - 1][0];
+    return st.timingCache.filter(function (event) { return event.date >= first && event.date <= last; });
+  }
+  var RESONANCE_TYPES = { blunt: '钝化', formed: '结构形成', 'blunt-nine': '钝化＋9' };
+  function resonanceEnabled(metric, series, st) {
+    return timingEnabled(metric, series) && root.PanoTiming.resonanceCodes.indexOf(series.code) !== -1 && Array.isArray(st.marketSeries);
+  }
+  function chartResonance(series, st, pairs) {
+    if (!resonanceEnabled(st.metric, series, st) || !pairs.length) return [];
+    if (!st.resonanceCache) {
+      var prices = {}, names = {};
+      st.marketSeries.forEach(function (row) {
+        if (root.PanoTiming.resonanceCodes.indexOf(row.code) === -1) return;
+        prices[row.code] = validPairs(row, 'price');
+        names[row.code] = row.name || row.code;
+      });
+      st.resonanceCache = root.PanoTiming.resonance(prices).map(function (day) {
+        return { date: day.date, groups: day.groups.map(function (group) {
+          return { side: group.side, kind: group.kind, names: group.codes.map(function (code) { return names[code]; }), mark: group.mark };
+        }) };
+      });
+    }
+    var first = pairs[0][0], last = pairs[pairs.length - 1][0];
+    return st.resonanceCache.filter(function (day) { return day.date >= first && day.date <= last; });
+  }
+
+  function timingLegend() {
+    return Object.keys(TIMING_MARKS).map(function (kind) {
+      var mark = TIMING_MARKS[kind];
+      return '<span><b aria-hidden="true" style="color:' + mark.color + '">' + mark.glyph + '</b> ' + mark.name + '</span>';
+    }).join('') + '<span title="九转按连续九根收盘与前第 4 根比较计算；组合要求同日同方向。">日线研究代理</span>';
+  }
+
+  function mainTooltip(metric, lines, events, resonance) {
+    var byDate = new Map();
+    (events || []).forEach(function (event) {
+      if (!byDate.has(event.date)) byDate.set(event.date, []);
+      byDate.get(event.date).push(event);
+    });
+    var groupsByDate = new Map((resonance || []).map(function (day) { return [day.date, day.groups]; }));
     return function (params) {
       var arr = Array.isArray(params) ? params.slice() : [params];
       if (!arr.length) return '';
@@ -345,7 +401,14 @@
         }
         if (p) out.push(p);
       });
-      return tooltipHtml(out, d, metric);
+      return tooltipHtml(out, d, metric) + (byDate.get(d) || []).map(function (event) {
+        var mark = TIMING_MARKS[event.kind];
+        return '<br>' + markerHtml(mark.color) + esc(mark.name);
+      }).join('') + (groupsByDate.get(d) || []).map(function (group) {
+        var side = group.side === 'top' ? '顶部' : '底部';
+        return '<br><b>' + esc(side + RESONANCE_TYPES[group.kind] + '共振 ' + group.names.length + ' 个') +
+          '</b>　' + esc(group.names.join('、'));
+      }).join('');
     };
   }
   function tooltipHtml(arr, d, metric) {
@@ -370,7 +433,7 @@
     return lines.join('<br>');
   }
 
-  function mainChartOption(metric, pairs, st, overlay) {
+  function mainChartOption(metric, pairs, st, overlay, events, resonance) {
     var info = metricInfo(metric);
     var opt = baseOption();
     var hasOverlay = !!(overlay && overlay.length);
@@ -384,7 +447,7 @@
     }
     var tipLines = [{ id: metric, name: info.label, data: pairs, color: COLORS.gold }];
     if (hasOverlay) tipLines.push({ id: 'price', name: '收盘点位', data: overlay, color: OVERLAY_COLOR });
-    opt.tooltip.formatter = mainTooltip(metric, tipLines);
+    opt.tooltip.formatter = mainTooltip(metric, tipLines, events, resonance);
     var marks = [];
     if (isNum(st.q20)) marks.push({ yAxis: st.q20, name: '20%分位', lineStyle: { color: COLORS.down, type: 'dashed', opacity: 0.6 }, label: { formatter: '20% ' + fmtNum(st.q20, 2), color: COLORS.down } });
     if (isNum(st.q80)) marks.push({ yAxis: st.q80, name: '80%分位', lineStyle: { color: COLORS.up, type: 'dashed', opacity: 0.6 }, label: { formatter: '80% ' + fmtNum(st.q80, 2), color: COLORS.up } });
@@ -403,6 +466,46 @@
       opt.series.push({
         id: 'price', name: '收盘点位', type: 'line', yAxisIndex: 1, data: overlay, showSymbol: false, sampling: 'lttb', z: 1,
         lineStyle: { width: 1.2, color: OVERLAY_COLOR }, itemStyle: { color: OVERLAY_COLOR }
+      });
+    }
+    Object.keys(TIMING_MARKS).forEach(function (kind) {
+      var points = (events || []).filter(function (event) { return event.kind === kind; });
+      if (!points.length) return;
+      var mark = TIMING_MARKS[kind];
+      var numbered = mark.combo || mark.digit;
+      var itemStyle = { color: numbered ? 'transparent' : mark.color };
+      if (mark.combo) Object.assign(itemStyle, { borderColor: mark.color, borderWidth: 2 });
+      opt.series.push({
+        id: 'timing-' + kind, name: mark.name, type: 'scatter', symbol: mark.symbol, symbolSize: mark.size,
+        z: numbered ? 6 : mark.symbol === 'diamond' ? 5 : 4, itemStyle: itemStyle,
+        label: numbered ? {
+          show: true, formatter: '9', position: mark.combo ? 'top' : 'inside', distance: 1, color: mark.color,
+          fontWeight: 900, fontSize: mark.combo ? 12 : 15, textBorderColor: '#fff', textBorderWidth: 2.5
+        } : undefined,
+        data: points.map(function (event) { return [event.date, event.close]; })
+      });
+    });
+    if (resonance && resonance.length) {
+      var closeByDate = new Map(pairs);
+      var markers = [];
+      resonance.forEach(function (day) {
+        var marked = day.groups.filter(function (group) { return group.mark; });
+        if (!marked.length || !closeByDate.has(day.date)) return;
+        var count = Math.max.apply(null, marked.map(function (group) { return group.names.length; }));
+        var sides = new Set(marked.filter(function (group) { return group.names.length === count; })
+          .map(function (group) { return group.side; }));
+        var color = sides.size > 1 ? COLORS.primary : TIMING_MARKS[marked.find(function (group) {
+          return group.names.length === count;
+        }).side + '-formed'].color;
+        markers.push({ value: [day.date, closeByDate.get(day.date), count], itemStyle: { color: color } });
+      });
+      if (markers.length) opt.series.push({
+        id: 'resonance', name: '四指数共振', type: 'scatter', data: markers, symbol: 'circle', symbolSize: 15, z: 8,
+        itemStyle: { borderColor: '#fff', borderWidth: 1 },
+        label: {
+          show: true, formatter: function (point) { return String(point.value[2]); },
+          position: 'inside', color: '#fff', fontSize: 10, fontWeight: 800
+        }
       });
     }
     return opt;
@@ -521,7 +624,9 @@
       '" title="' + (ovOn ? '隐藏' : '显示') + '收盘点位叠加"><i style="background:' + OVERLAY_COLOR + '"></i>收盘点位（右轴）</button>' : '';
     return '<section class="pd-card pd-main pd-bigcard">' + title + '<div class="pd-bc-kpi">' + kpis + '</div>' + cover +
       '<div class="pd-chart pd-chart-main" data-pd-chart="main" role="img" aria-label="' + esc(info.label) + '历史走势与20/80分位带' + (ovOn ? '，叠加收盘点位（右轴）' : '') + '"></div>' +
-      '<div class="pd-plot-legend"><span><i style="background:' + COLORS.gold + '"></i>' + esc(info.label) + '</span>' + ovBtn + '<span><i class="pd-zone-key pd-zk-low"></i>低于 20% 分位</span><span><i class="pd-zone-key pd-zk-mid"></i>20%–80% 分位</span><span><i class="pd-zone-key pd-zk-high"></i>高于 80% 分位</span><span><i style="background:#8a94a6"></i>均值</span></div>' +
+      '<div class="pd-plot-legend"><span><i style="background:' + COLORS.gold + '"></i>' + esc(info.label) + '</span>' + ovBtn + (timingEnabled(metric, series) ? timingLegend() : '') +
+      (resonanceEnabled(metric, series, st) ? '<span title="四只指数都有当日收盘且完成预热时，按同日同方向同类信号统计；持续钝化仅在新增参与指数时标记。">四指数共振 · 2 个起标</span>' : '') +
+      '<span><i class="pd-zone-key pd-zk-low"></i>低于 20% 分位</span><span><i class="pd-zone-key pd-zk-mid"></i>20%–80% 分位</span><span><i class="pd-zone-key pd-zk-high"></i>高于 80% 分位</span><span><i style="background:#8a94a6"></i>均值</span></div>' +
       '<div class="pd-bc-foot">' + foot + '</div>' +
       '<p class="pd-foot">折线只连接有效观测，连线不代表中间缺失日期有数据；背景三区以所选区间真实样本的 20% / 80% 分位为界。' +
       (ovOn ? '收盘点位画在右轴，只取本指标首末观测之间的日期，仅作走势对照，不参与分位计算。' : '') + '</p></section>';
@@ -1109,7 +1214,7 @@
       var s = M().stats(series, st.metric, st.range, st.anchor);
       var mp = validPairs(sl, st.metric);
       var ov = overlayAllowed(st.metric) && overlayPricePref ? overlayPricePairs(sl, mp) : null;
-      mountChart(el, mainChartOption(st.metric, mp, s, ov));
+      mountChart(el, mainChartOption(st.metric, mp, s, ov, timingEvents(series, st, mp), chartResonance(series, st, mp)));
     }
     el = q('dd');
     if (el) {
@@ -1308,7 +1413,7 @@
     container.innerHTML = '';
     container.appendChild(rootEl);
     state = {
-      container: container, root: rootEl, series: series,
+      container: container, root: rootEl, series: series, marketSeries: opts.marketSeries,
       range: validRange(opts.range), metric: validMetric(opts.metric),
       anchor: (opts.anchor && M() && M().parseDate(opts.anchor)) ? opts.anchor : null,
       onChange: opts.onChange, onOpenNotes: opts.onOpenNotes, charts: [], resizeTimer: null, vbCache: null, awtCache: null, awtGroup: null

@@ -21,10 +21,9 @@
   3. 恒生指数公司官网：每日报告 idx_*.csv（股息率%、市盈率倍，仅 HSI/HSCEI 等系列提供）、
      Index Performance Summary *.xls（指数成交额，百万港元）、成分股 rt 接口（成分股数）、
      月末加权 PE/DY xlsx（仅作 extras）。官网只保留约 30 个交易日日报，逐次运行累积。
-  4. WSJ Market Data “P/Es & Yields on Major Indexes”（页面免登录）：DJIA、S&P 500 的
-     trailing 12 个月 as-reported P/E 与股息率；页面无 Nasdaq Composite（只有 Nasdaq 100，
-     不得替代）。
-  5. Nasdaq Global Indexes 官方指数页：Nasdaq Composite “# of Components”。
+  4. WSJ Market Data “P/Es & Yields on Major Indexes”（页面免登录）：DJIA、S&P 500、NASDAQ 100（ticker RIXF）的
+     trailing 12 个月 as-reported P/E 与股息率（2026-12-15 起纳斯达克综指换成纳斯达克100）。
+  5. Nasdaq Global Indexes 官方指数页：Nasdaq-100 “# of Components”。
   6. Robert Shiller 公开数据集 ie_data.xls（Yale）：S&P Composite 月度 P/D/E，仅放 extras，
      其 E 为“指数点位口径盈利”，按 ROUND2 不写入每股 eps 字段。
 
@@ -86,10 +85,32 @@ HSI_MAP = {
     "HSI.HK": ("hsi", "00001.00", "Hang Seng Index"),
     "HSTECH.HK": ("hstech", "02083.00", "Hang Seng TECH Index"),
     "HSCEI.HK": ("hscei", "00014.00", "Hang Seng China Enterprises Index"),
+    # 2026-12-15 跨境按“有场内 ETF”补 16 只（官网 allIndexes 的价格指数 PI 代码与英文全名，与日报 idx csv 的 Index 列一致）
+    "HSHYLV.HK": ("hshylv", "02033.00", "Hang Seng SCHK High Dividend Low Volatility Index"),
+    "HSSCNE.HK": ("hsscne", "02023.00", "Hang Seng SCHK New Economy Index"),
+    "HSMCHYI.HK": ("hsmchyi", "02053.00", "Hang Seng SCHK Chinese Mainland Companies High Dividend Yield Index"),
+    "HSSCHKY.HK": ("hsschky", "02055.00", "Hang Seng SCHK High Dividend Yield Index"),
+    "HSHCI.HK": ("hshci", "02017.00", "Hang Seng Healthcare Index"),
+    "HSIDI.HK": ("hsidi", "02198.00", "Hang Seng Innovative Drug Index"),
+    "HSBIO.HK": ("hsbio", "02077.00", "Hang Seng Biotech Index"),
+    "HSSCSOY.HK": ("hsscsoy", "02200.00", "Hang Seng SCHK China Central SOEs High Dividend Yield Index"),
+    "HSCSOE.HK": ("hscsoe", "02194.00", "Hang Seng China Central SOEs Index"),
+    "HSSSHID.HK": ("hssshid", "02081.00", "Hang Seng Shanghai-Shenzhen-Hong Kong Innovative Drug Select 50 Index"),
+    "HSSCID.HK": ("hsscid", "02204.00", "Hang Seng SCHK Innovative Drug Index"),
+    "HSCGSI.HK": ("hscgsi", "02018.00", "Hang Seng Consumption Index"),
+    "HSIII.HK": ("hsiii", "02016.00", "Hang Seng Internet & Information Technology Index"),
+    "HSSCITI.HK": ("hssciti", "02215.00", "Hang Seng SCHK Technology Index"),
+    "HSSCT.HK": ("hssct", "02079.00", "Hang Seng SCHK China Technology Index"),
+    "HSISC.HK": ("hsisc", "02256.00", "HSI SCHK Index"),
 }
+# 月末 PE/DY 历史文件（historical_pe/dy xlsx）只对 HSI/HSCEI 等少数系列存在；2026-12-15 实测这 16 只官网返回同一错误页，
+# 不再每晚请求（避免每次记 32 个请求错误）。日报 idx csv 里也只有 HSHYLV 带股息率/市盈率列，其余只有点位。
+# 2026-12-15 之前落盘的 IPS 文件没有 targets 键，当时查找的就是最初这 3 只
+IPS_LEGACY_TARGETS = ["Hang Seng China Enterprises Index", "Hang Seng Index", "Hang Seng TECH Index"]
+HSI_NO_MONTHLY = {"hshylv", "hsscne", "hsmchyi", "hsschky", "hshci", "hsidi", "hsbio", "hsscsoy", "hscsoe", "hssshid", "hsscid", "hscgsi", "hsiii", "hssciti", "hssct", "hsisc"}
 # 美股：本项目 code -> WSJ peyields ticker（None 表示页面不提供该指数）
-WSJ_MAP = {"SPX.US": "INX", "DJI.US": "DJI", "IXIC.US": None}
-NASDAQ_MAP = {"IXIC.US": "COMP"}
+WSJ_MAP = {"SPX.US": "INX", "DJI.US": "DJI", "NDX.US": "RIXF"}  # WSJ 页面里 NASDAQ 100 Index 的 ticker 是 RIXF
+NASDAQ_MAP = {"NDX.US": "NDX"}
 
 
 class FetchError(Exception):
@@ -302,7 +323,13 @@ class Downloader:
 
     # -- 恒生 ----------------------------------------------------------------
     def hsi(self, series_codes: list[str]) -> None:
-        ips_done = set(os.path.basename(f)[:10] for f in glob.glob(self.p("hsi", "ips", "*.json")))
+        # 已抽取过全部当前目标指数的日期才跳过。文件记下当次查找的 targets（无此键的旧文件按最初 3 只计）：
+        # 新增指数后，官网仍保留的日期会重抽一次；某指数不在 IPS 表里也不会每晚重抽。
+        targets = sorted(v[2] for v in HSI_MAP.values())
+        ips_done = set()
+        for f in glob.glob(self.p("hsi", "ips", "*.json")):
+            if set(targets) <= set(read_json(f).get("targets") or IPS_LEGACY_TARGETS):
+                ips_done.add(os.path.basename(f)[:10])
         for s in series_codes:
             url = HSI_DAILY_REPORT_URL.format(s=s)
             try:
@@ -314,6 +341,9 @@ class Downloader:
             except Exception as e:  # noqa: BLE001
                 self.err("hsi_dailyReport", url, e)
                 lst = []
+            idx_dates = [norm_date(it.get("date")) for blk in (lst if isinstance(lst, list) else [])
+                         for rep in blk.get("reportList", []) if rep.get("reportType") == "idx"
+                         for it in rep.get("reportDate", []) if norm_date(it.get("date"))]
             for blk in lst if isinstance(lst, list) else []:
                 for rep in blk.get("reportList", []):
                     for it in rep.get("reportDate", []):
@@ -344,7 +374,7 @@ class Downloader:
                                 continue
                             atomic_write_bytes(self.p("hsi", "ips", f"{d}.json"), json.dumps({
                                 "note": "Index Performance Summary 原 xls 中目标指数价格指数行的原样单元格（未改动）",
-                                "url": gurl, "retrievedAt": utc_now(), "rows": rows,
+                                "url": gurl, "retrievedAt": utc_now(), "targets": targets, "rows": rows,
                             }, ensure_ascii=False, indent=1).encode("utf-8"))
                             ips_done.add(d)
             curl = HSI_CONS_URL.format(s=s)
@@ -354,16 +384,20 @@ class Downloader:
                 stamps = sorted({str(x.get("dateTime"))[:10] for v in (data.get("viewConsDetail") or {}).values()
                                  for x in v if x.get("dateTime")})
                 d = norm_date(stamps[-1]) if stamps else None
+                basis = "viewConsDetail.dateTime"
+                if not d and not (data.get("viewConsDetail") or {}):
+                    # 2026-12-15 补的恒生系列官网不公开成分明细（viewConsDetail 为空），只给数量：日期取该系列最新日报交易日
+                    d, basis = max(idx_dates, default=None), "dailyReport"
                 if not d or not data.get("numOfConsList"):
                     raise FetchError("响应缺 numOfConsList 或 dateTime")
                 atomic_write_bytes(self.p("hsi", "cons", f"{s}_{d}.json"), json.dumps({
                     "note": "成分股 rt 接口原响应中的 numOfConsList（原样）与成分股 dateTime 去重集合",
                     "url": curl, "retrievedAt": utc_now(), "numOfConsList": data["numOfConsList"],
-                    "dateTimes": stamps,
+                    "dateTimes": stamps, "dateBasis": basis,
                 }, ensure_ascii=False, indent=1).encode("utf-8"))
             except Exception as e:  # noqa: BLE001
                 self.err("hsi_constituents", curl, e)
-            for k in ("pe", "dy"):
+            for k in (() if s in HSI_NO_MONTHLY else ("pe", "dy")):
                 murl = HSI_MONTHLY_URL.format(k=k, s=s)
                 try:
                     body = self.get(murl, referer="https://www.hsi.com.hk/", retries=0)
@@ -693,6 +727,8 @@ def build_hk(meta: dict, raw: str, as_of: str) -> tuple[dict, dict, dict]:
         dd, vv = series_from_points(pts, as_of)
         why = (f"恒生官方 {s} 日报 idx csv 不含 PE/股息率列（仅点位/涨跌），月末 PE/DY xlsx 官网返回 302→404；"
                "其他公开来源未找到 HSTECH 官方估值" if not dd and s == "hstech"
+               else f"恒生官方 {s} 日报 idx csv 不含 PE/股息率列（仅点位/涨跌），官网无该指数月末 PE/DY 文件；"
+                    "未找到其他有口径说明的公开免费来源" if not dd and s in HSI_NO_MONTHLY and _glob(raw, "hsi", "idx", f"{s}_*.csv")
                else f"恒生官方 {s} 日报 idx csv 无缓存或无该列")
         fields[k] = field_obj(dd, vv, label=hsi_label, url=idx_url, unit=unit,
                               method=meth + "；官网仅保留约30个交易日，逐次运行累积", frequency="daily", reason=why)
@@ -767,7 +803,9 @@ def build_hk(meta: dict, raw: str, as_of: str) -> tuple[dict, dict, dict]:
         for x in j.get("numOfConsList") or []:
             if x.get("indexName") == ename and to_float(x.get("count")) is not None and (not as_of or d <= as_of):
                 comp = component_obj(int(x["count"]), d, label="恒生指数公司官网·成分股", url=HSI_PAGE.format(s=s),
-                                     method="官网成分股 rt 接口 numOfConsList.count；日期为成分股数据 dateTime")
+                                     method="官网成分股 rt 接口 numOfConsList.count；" + (
+                                         "官网不公开该指数成分明细，日期取抓取时该系列最新日报交易日"
+                                         if j.get("dateBasis") == "dailyReport" else "日期为成分股数据 dateTime"))
     if comp is None:
         comp = component_obj(reason="恒生成分股接口无缓存")
     return fields, extras, comp
@@ -791,8 +829,7 @@ def build_us(meta: dict, raw: str, as_of: str) -> tuple[dict, dict, dict]:
     for k, pts, unit, meth in (("pe", pe, "倍", "WSJ“P/E RATIO”当日列（trailing 12 months，as-reported earnings）"),
                                ("dy", dy, "%", "WSJ“DIV YIELD”当日列（trailing 12 months）")):
         dd, vv = series_from_points(pts, as_of)
-        why = ("WSJ peyields 页面只有 Nasdaq 100，没有 Nasdaq Composite，不能替代；Nasdaq 官方指数页无估值；未找到其他免费公开的 COMP 估值"
-               if tick is None else "WSJ peyields 无缓存")
+        why = ("WSJ peyields 页面不提供该指数" if tick is None else "WSJ peyields 无缓存")
         fields[k] = field_obj(dd, vv, label="WSJ Market Data · P/Es & Yields on Major Indexes", url=WSJ_URL, unit=unit,
                               method=meth + (f"；页面注：{foot}" if foot else "") + "；单期快照，逐次运行累积，不能据此给长期分位",
                               frequency="snapshot", reason=why)

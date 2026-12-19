@@ -196,14 +196,17 @@ test('详情：availability.frequency 在 sources 无声明时生效；sources �
 });
 
 // ---------- 首页 ----------
-test('首页四大盘：count0 暂无、count1 显示最新值+单期、count>=2 显示分位与频率', () => {
+test('首页主要指数：估值格显示观测日，一年分位格区分无观测、单期与有效样本', () => {
   const html = renderHome([S0, S1, S2, S2b, REF, HK]);
   const cards = html.slice(html.indexOf('id="hMain"'), html.indexOf('id="hRank"'));
-  assert.match(cards, /PE 暂无数据/);
-  assert.match(cards, new RegExp('PE 23\\.40（' + LAST + '）· 仅单期·历史样本不足'));
-  assert.doesNotMatch(cards, /（n=1）/);
-  assert.match(cards, /近10年分位 100\.0%（n=1[23] 月频）/);
-  assert.match(cards, /近10年分位 100\.0%（n=260）/);
+  const metric = (label, value, note) =>
+    '<span class="lc-mk">' + label + '</span><span class="lc-mv">' + value +
+    '</span><span class="lc-md">' + note + '</span>';
+  assert.ok(cards.includes(metric('市盈率', '—', '无观测')));
+  assert.ok(cards.includes(metric('市盈率', '23.40<small>倍</small>', LAST)));
+  assert.ok(cards.includes(metric('PE 一年分位', '样本不足', 'n=1 单期')));
+  assert.ok(cards.includes(metric('PE 一年分位', '100.0%', 'n=12 月频')));
+  assert.ok(cards.includes(metric('PE 一年分位', '100.0%', 'n=260')));
 });
 
 test('首页榜单：单期不画分位条/冷热色、排序置后；多样本保持', () => {
@@ -243,6 +246,49 @@ test('首页榜单：单期不画分位条/冷热色、排序置后；多样本�
   assert.match(sorted, /按PE分位 ↑/);
   W2.dispose();
   assert.ok(sorted.indexOf('data-code="399001.SZ"') > sorted.indexOf('data-code="000688.SH"') && sorted.indexOf('data-code="000688.SH"') > 0, '单期应排在后面');
+});
+
+test('首页榜单：PB 分位列与按PB分位排序（周频有分位、单期样本不足、无 PB 置后）', () => {
+  // 周频 PB：最近 60 个交易日每 5 天一期共 12 期，最新最高 → 100%、hot、样本少
+  const wk = {}; DATES.slice(-60).forEach((d, i) => { if (i % 5 === 4) wk[d] = 1 + i / 100; });
+  const PW = fixture('000016.SH', '上证50', '核心宽基', DATES, { price: priceCol(), pb: wk }, {
+    sources: { pb: { label: 'fixture-weekly', url: 'https://example.com/w', unit: '倍', method: '周', frequency: 'weekly' } }
+  });
+  // 来源声明 single、本地累积 15 天：不当作长期分位
+  const ac = {}; DATES.slice(-15).forEach((d, i) => { ac[d] = 1.2 + i / 100; });
+  const PS = fixture('399303.SZ', '国证2000', '宽基谱系', DATES, { price: priceCol(), pb: ac }, {
+    sources: { pb: { label: 'fixture-single', url: 'https://example.com/s', unit: '倍', method: '累积', frequency: 'single' } }
+  });
+  const all = renderHome([PS, S2b, PW]);
+  const html = all.slice(all.indexOf('id="hRank"'), all.indexOf('id="hHeat"'));
+  assert.match(html, /<th scope="col">PB分位·近10年<\/th>/);
+  // 第 7 格（0 起第 6）是 PB 分位；PE 分位在第 5 格，避免混淆
+  const pbCell = (code) => rowOf(html, code).split('<td').slice(1)[6];
+  const rw = pbCell('000016.SH');
+  assert.match(rw, /pct-bar/);
+  assert.match(rw, /class="hot"/);
+  assert.match(rw, /100\.0%/);
+  assert.match(rw, /n=12 周频 样本少/);
+  const rs = pbCell('399303.SZ');
+  assert.match(rs, /仅单期·历史样本不足/);
+  assert.match(rs, /n=15 单期/);
+  assert.doesNotMatch(rs, /pct-bar|class="hot"|class="cold"/);
+  assert.match(pbCell('000688.SH'), /^ class="pct-col"><span class="muted">—<\/span><\/td>$/);
+
+  const W2 = W.PanoHome;
+  const c = makeEl('div');
+  W2.render(c, [PS, S2b, PW], { range: '10', anchor: LAST });
+  c.contains = () => true;
+  const slot = makeEl('div');
+  c.querySelector = (sel) => (sel === '#rankSlot' ? slot : null);
+  const btn = { getAttribute: (k) => ({ 'data-action': 'sort', 'data-key': 'pbpct' })[k] || null, tagName: 'BUTTON' };
+  btn.closest = () => btn;
+  c.listeners.click[0]({ target: btn });
+  const sorted = slot.innerHTML;
+  W2.dispose();
+  assert.match(sorted, /按PB分位 ↑/);
+  const at = (code) => sorted.indexOf('<tr data-action="open" data-code="' + code + '"');
+  assert.ok(at('000016.SH') >= 0 && at('000016.SH') < at('399303.SZ') && at('000016.SH') < at('000688.SH'), '有 PB 分位的行应排在单期与无 PB 之前');
 });
 
 // ---------- 市值口径 marketCapBasis（round2 mcap） ----------

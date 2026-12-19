@@ -58,6 +58,10 @@ BASE_DATE = "1999-12-30"
 # 6 组按产业链划分（与参考站「行业指数 · 按产业链 6 组」的分组一致），组内按申万代码排序
 GROUPS = ("消费", "医药", "科技", "金融地产", "制造与装备", "周期与资源")
 
+# 与「行业与主题」里的中证同名指数（000819 中证申万有色金属、930653 中证食品饮料）区分：页面显示名加「申万」，
+# 官网详情页链接与描述仍用申万官方名称（2026-12-15 用户发现榜单里有两个「有色金属」）
+DISPLAY_NAMES = {"801050": "申万有色金属", "801120": "申万食品饮料"}
+
 # 申万 2021 版一级行业 31 只：(申万代码, 名称, 分组)
 SW_L1 = (
     ("801010", "农林牧渔", "消费"),
@@ -137,7 +141,7 @@ def index_metas() -> list[dict]:
     for sw, name, group in SW_L1:
         floor, kind = floor_of(sw)
         out.append(dict(
-            code=sw + SUFFIX, name=name, category="行业指数", group=group,
+            code=sw + SUFFIX, name=DISPLAY_NAMES.get(sw, name), category="行业指数", group=group,
             description=f"申万一级行业·{name}", sw=sw, tsym=None, csi=None, cache=None,
             floor=floor, floor_kind=kind, floor_basis=FLOOR_BASIS[kind], market="A", source=SRC,
         ))
@@ -153,7 +157,8 @@ def sw_code(meta: dict) -> str:
 
 def sources_for(meta: dict) -> dict:
     """bundle series.sources 用的字段来源定义（单位与 fetch_data.FIELD_UNITS 一致）。"""
-    sw, name = sw_code(meta), meta.get("name") or ""
+    sw = sw_code(meta)
+    name = next((n for c, n, _ in SW_L1 if c == sw), meta.get("name") or "")  # 链接用官方名，不用显示名
     page = DETAIL_PAGE.format(sw=sw, name=urllib.parse.quote(name))
     label = "申万宏源研究"
     trend = "官网指数发布·日线（index_publish/trend）"

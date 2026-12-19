@@ -19,7 +19,7 @@ export const RETURN_BENCHMARK_SPECS = Object.freeze([
   Object.freeze({ id: 'csi500', code: '000905.SH', name: '中证500', currency: 'CNY' }),
   Object.freeze({ id: 'chinext', code: '399006.SZ', name: '创业板指', currency: 'CNY' }),
   Object.freeze({ id: 'spx', code: 'SPX.US', name: '标普500', currency: 'USD' }),
-  Object.freeze({ id: 'ixic', code: 'IXIC.US', name: '纳斯达克综指', currency: 'USD' }),
+  Object.freeze({ id: 'ndx', code: 'NDX.US', name: '纳斯达克100', currency: 'USD' }), // 2026-12-19 指数全景把纳斯达克综指换成纳斯达克100
 ])
 
 export const RETURN_BENCHMARK_IDS = Object.freeze(RETURN_BENCHMARK_SPECS.map(s => s.id))
