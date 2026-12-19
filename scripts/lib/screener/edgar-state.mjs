@@ -1,0 +1,96 @@
+// EDGAR 增量的持久状态 data-raw/screener-us/edgar-state.json（design 第 3.2 节）：随数据同一次提交，
+// 不放 Actions 缓存——换运行器、缓存丢失都不影响增量。≤ 512 KB，超过时生成失败（不静默截断）。
+//
+// 相对 design 的补充：
+// - days[*].status 多一个 'closed'：该营业日之后至少 3 个营业日的索引都已落地、季度目录里却没有它（临时闭馆，
+//   如国丧日），按 SEC 未开门处理、允许水位越过；判定前必须读到季度目录，读不到就按 not-landed 停住。
+// - 已结束（ingested / no-facts）的 accession 在文件里按索引日分组只存号码（settled），accessions 只放 pending 的完整记录；
+//   读入时展开回 accessions（内存结构与 design 相同）。旺季 10 个营业日约 4,800 份申报，逐条完整记录会超过 512 KB。
+// - excluded：剔除的非经营实体 CIK（基金、ETF 信托等，没有定期报告），之后的运行不再逐家重查；
+//   它们在每日索引里出现财报类申报时照常重取。
+// - coldStart 的暂存改为每批独立、不可变的键（含快照标识与批号），batches 记每批的键与内容摘要；
+//   提交进度前先把暂存读回核对摘要（能恢复才记为完成）。
+import { businessDaysBetween, shiftBusinessDays } from './sec-calendar.mjs'
+
+export const STATE_SCHEMA = 'screener-edgar-state/2'
+export const STATE_MAX_BYTES = 512 * 1024
+export const KEEP_BUSINESS_DAYS = 10
+export const OVERLAP_BUSINESS_DAYS = 5
+export const MAX_ATTEMPTS = 5
+
+export const emptyState = () => ({ schema: STATE_SCHEMA, watermark: null, days: {}, accessions: {}, excluded: [], coldStart: null })
+
+const SETTLED = ['ingested', 'no-facts']
+
+/** 读状态：文件缺失、解析失败或 schema 不认识 → null（需要冷启动）。settled 里的已结束 accession 展开回 accessions */
+export function parseState(text) {
+  if (text == null) return null
+  try {
+    const s = JSON.parse(text)
+    if (s?.schema !== STATE_SCHEMA) return null
+    const accessions = { ...(s.accessions ?? {}) }
+    for (const [day, groups] of Object.entries(s.settled ?? {})) {
+      for (const state of SETTLED) for (const acc of groups?.[state] ?? []) accessions[acc] = { cik: null, form: null, indexDay: day, state, attempts: null, lastAttemptDay: null }
+    }
+    return { schema: STATE_SCHEMA, watermark: s.watermark ?? null, days: s.days ?? {}, accessions, excluded: s.excluded ?? [], coldStart: s.coldStart ?? null }
+  } catch {
+    return null
+  }
+}
+
+const sortObject = obj => Object.fromEntries(Object.keys(obj).sort().map(k => [k, obj[k]]))
+
+/** 确定性序列化：键排序，每个 accession 一行（便于 git 增量） */
+export function serializeState(state) {
+  const head = { schema: state.schema, watermark: state.watermark }
+  const days = sortObject(state.days)
+  const acc = sortObject(state.accessions)
+  // 未结束（pending）的逐条完整记录；已结束的只需 accession 号与索引日（用于跳过与裁剪），按日分组存列表——
+  // 财报旺季 10 个营业日约 4,800 份申报，逐条完整记录约 750 KB，超过上限
+  const pending = Object.entries(acc).filter(([, v]) => !SETTLED.includes(v.state))
+  const accLines = pending.map(([k, v]) => `    ${JSON.stringify(k)}: ${JSON.stringify({ cik: v.cik, form: v.form, indexDay: v.indexDay, state: v.state, attempts: v.attempts, lastAttemptDay: v.lastAttemptDay })}`)
+  const settled = {}
+  for (const [k, v] of Object.entries(acc)) if (SETTLED.includes(v.state)) ((settled[v.indexDay] ??= {})[v.state] ??= []).push(k)
+  const settledLines = Object.keys(settled).sort().map(d => `    ${JSON.stringify(d)}: ${JSON.stringify(Object.fromEntries(SETTLED.filter(x => settled[d][x]).map(x => [x, settled[d][x].sort()])))}`)
+  const dayLines = Object.entries(days).map(([k, v]) => `    ${JSON.stringify(k)}: ${JSON.stringify({ status: v.status, lines: v.lines, sha256: v.sha256 })}`)
+  return [
+    '{',
+    `  "schema": ${JSON.stringify(head.schema)},`,
+    `  "watermark": ${JSON.stringify(head.watermark)},`,
+    `  "days": {${dayLines.length ? `\n${dayLines.join(',\n')}\n  ` : ''}},`,
+    `  "accessions": {${accLines.length ? `\n${accLines.join(',\n')}\n  ` : ''}},`,
+    `  "settled": {${settledLines.length ? `\n${settledLines.join(',\n')}\n  ` : ''}},`,
+    `  "excluded": ${JSON.stringify([...(state.excluded ?? [])].sort())},`,
+    `  "coldStart": ${JSON.stringify(state.coldStart)}`,
+    '}',
+    '',
+  ].join('\n')
+}
+
+export function checkStateSize(text) {
+  const bytes = Buffer.byteLength(text)
+  if (bytes > STATE_MAX_BYTES) throw new Error(`状态文件 ${bytes} 字节，超过上限 ${STATE_MAX_BYTES}（不截断，作业失败）`)
+  return bytes
+}
+
+/**
+ * 水位推进：从 watermark 的下一个营业日起逐日检查，只有已落地（或判定闭馆）才推进；遇到没落地的日子就停，
+ * 后面的日子即使处理过也不越过它。
+ */
+export function advanceWatermark(watermark, dayStatus, latest) {
+  let wm = watermark
+  for (const d of businessDaysBetween(shiftBusinessDays(wm, 1), latest)) {
+    const s = dayStatus[d]?.status
+    if (s === 'landed' || s === 'closed') wm = d
+    else break
+  }
+  return wm
+}
+
+/** 只保留最近 KEEP_BUSINESS_DAYS 个营业日；accession 只留这些日子里的和仍在重试的 */
+export function pruneState(state, latest) {
+  const keep = new Set(businessDaysBetween(shiftBusinessDays(latest, -(KEEP_BUSINESS_DAYS - 1)), latest))
+  state.days = Object.fromEntries(Object.entries(state.days).filter(([d]) => keep.has(d)))
+  state.accessions = Object.fromEntries(Object.entries(state.accessions).filter(([, a]) => a.state === 'pending' || keep.has(a.indexDay)))
+  return state
+}

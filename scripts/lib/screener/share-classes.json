@@ -1,0 +1,34 @@
+{
+  "note": "多类股与 ADS 的比例、转换比人工来源表（design 第 4.1 节）：生成脚本的输入，前端只读发布的 us-securities.json。每条比例必须带 accession 号与申报原文摘句；没有原文依据的发行人不进本表，其多类股普通股等价股数、ADS 比例保持为空（不估算）。sharesFrom：该类别股数取封面上哪一栏（按交易代码或类别名）；perPrimary：折成发行人普通股等价时每股相当于几股主类别（只用于 sharesOut 求和）；underlyingPerUnit / convertsTo 含义同 SecuritiesFile。",
+  "issuers": {
+    "0001652044": {
+      "name": "Alphabet Inc.",
+      "accession": "0001652044-26-000018",
+      "quote": "the rights, including the liquidation and dividend rights, of the holders of our Class A, Class B, and Class C stock are identical, except with respect to voting. … Shares of Class B common stock may be converted at any time at the option of the stockholder and automatically convert upon sale or transfer to Class A common stock.",
+      "classes": [
+        { "ticker": "GOOGL", "kind": "common", "sharesFrom": { "ticker": "GOOGL" }, "perPrimary": 1 },
+        { "ticker": "GOOG", "kind": "common", "sharesFrom": { "ticker": "GOOG" }, "perPrimary": 1 },
+        { "label": "CLASS-B", "classLabel": "Class B common stock", "kind": "unlisted-common", "sharesFrom": { "label": "Class B" }, "convertsTo": "GOOGL", "underlyingPerUnit": 1, "perPrimary": 1 }
+      ]
+    },
+    "0001067983": {
+      "name": "Berkshire Hathaway Inc.",
+      "accession": "0001193125-26-083899",
+      "quote": "Class B common stock possesses dividend and distribution rights equal to one-fifteen-hundredth (1/1,500) of such rights of Class A common stock. … Each share of Class A common stock is convertible, at the option of the holder, into 1,500 shares of Class B common stock. Class B common stock is not convertible into Class A common stock.",
+      "classes": [
+        { "ticker": "BRK-A", "kind": "common", "sharesFrom": { "ticker": "BRK-A" }, "perPrimary": 1 },
+        { "ticker": "BRK-B", "kind": "common", "sharesFrom": { "ticker": "BRK-B" }, "perPrimary": 0.0006666666666666666 }
+      ],
+      "sharesOutUnit": "Class A 等价股"
+    },
+    "0001046179": {
+      "name": "Taiwan Semiconductor Manufacturing Co Ltd",
+      "accession": "0001628280-26-025362",
+      "quote": "(each ADS represents five (5) common shares)",
+      "classes": [
+        { "label": "COMMON", "classLabel": "Common Shares", "kind": "common", "listed": false, "sharesFrom": { "ticker": "TSM" }, "perPrimary": 1 },
+        { "ticker": "TSM", "classLabel": "American Depositary Shares", "kind": "ads", "convertsTo": "COMMON", "underlyingPerUnit": 5 }
+      ]
+    }
+  }
+}

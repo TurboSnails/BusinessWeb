@@ -20,8 +20,12 @@ export const FLAG = Object.freeze({
   FY_CHANGE: 256, ADR_RATIO_MISSING: 512, CLASS_UNKNOWN: 1024, STALE_QUOTE: 2048,
 })
 
-/** 期间分类（按起止日天数，fy / fp 只作提示）；年度含 52 / 53 周 */
-export const PERIOD_DAYS = Object.freeze({ quarter: [80, 100], half: [175, 190], nineMonths: [265, 280], annual: [357, 378] })
+/**
+ * 期间分类（按起止日天数，fy / fp 只作提示）；年度含 52 / 53 周。
+ * 也收 12 / 12 / 12 / 16 周与 16 / 12 / 12 / 12 周的零售财历（百事、达美乐、Albertsons）：
+ * 单季 84 或 112 天，半年累计 168 或 196 天，九个月累计 252 或 280 天。
+ */
+export const PERIOD_DAYS = Object.freeze({ quarter: [80, 115], half: [165, 200], nineMonths: [245, 285], annual: [357, 378] })
 /** 累计值起点与财年起点的容差（52 / 53 周历） */
 export const FY_START_TOLERANCE_DAYS = 7
 /** periodEnd 早于截止日超过 15 个月 → STALE_REPORT */
@@ -63,8 +67,8 @@ const T = (gaap, ifrs = []) => ({ gaap, ifrs })
  */
 export const MVP_FIELDS = Object.freeze([
   { key: 'revenue', label: '营业收入', unit: 'money', kind: 'ttm',
-    tags: T(['Revenues', 'RevenueFromContractWithCustomerExcludingAssessedTax', 'RevenueFromContractWithCustomerIncludingAssessedTax', 'SalesRevenueNet'], ['Revenue', 'RevenueFromContractsWithCustomers']),
-    formula: 'TTM；最近一期为年报时取年报值；按优先级逐个科目尝试，某科目凑不齐三个分量时整组换下一个科目，不跨科目拼', reportDate: 'ttmEnd', fxDate: '不折算（原报告币种）', missing: '任一分量缺 → null' },
+    tags: T(['Revenues', 'RevenueFromContractWithCustomerExcludingAssessedTax', 'RevenueFromContractWithCustomerIncludingAssessedTax', 'SalesRevenueNet', 'RevenuesNetOfInterestExpense'], ['Revenue', 'RevenueFromContractsWithCustomers']),
+    formula: 'TTM；银行常用的 RevenuesNetOfInterestExpense（利息净额后的营收）排在最后；最近一期为年报时取年报值；按优先级逐个科目尝试，某科目凑不齐三个分量时整组换下一个科目，不跨科目拼', reportDate: 'ttmEnd', fxDate: '不折算（原报告币种）', missing: '任一分量缺 → null' },
   { key: 'grossProfit', label: '毛利', unit: 'money', kind: 'ttm',
     tags: T(['GrossProfit'], ['GrossProfit']), fallback: '同期 revenue − CostOfRevenue（或 CostOfGoodsAndServicesSold；IFRS CostOfSales），两者都按 TTM 规则在同一 ttmEnd 算出',
     formula: 'TTM', reportDate: 'ttmEnd', fxDate: '—', missing: 'null' },
@@ -75,7 +79,7 @@ export const MVP_FIELDS = Object.freeze([
   { key: 'ocf', label: '经营现金流', unit: 'money', kind: 'ttm',
     tags: T(['NetCashProvidedByUsedInOperatingActivities'], ['CashFlowsFromUsedInOperatingActivities']), formula: 'TTM', reportDate: 'ttmEnd', fxDate: '—', missing: 'null；FINANCIAL 行置 null（不展示）' },
   { key: 'capex', label: '资本开支', unit: 'money', kind: 'ttm', absolute: true,
-    tags: T(['PaymentsToAcquirePropertyPlantAndEquipment'], ['PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities', 'PurchaseOfPropertyPlantAndEquipment']), formula: 'TTM，取正数', reportDate: 'ttmEnd', fxDate: '—', missing: 'null；FINANCIAL 行置 null（不展示）' },
+    tags: T(['PaymentsToAcquirePropertyPlantAndEquipment', 'PaymentsToAcquireProductiveAssets'], ['PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities', 'PurchaseOfPropertyPlantAndEquipment']), formula: 'TTM，取正数；PaymentsToAcquireProductiveAssets（与 DCF 预填库同一后备科目）排在后面', reportDate: 'ttmEnd', fxDate: '—', missing: 'null；FINANCIAL 行置 null（不展示）' },
   { key: 'dividendsPaid', label: '已付普通股股息', unit: 'money', kind: 'ttm', absolute: true,
     tags: T(['PaymentsOfDividendsCommonStock', 'PaymentsOfDividends'], ['DividendsPaidClassifiedAsFinancingActivities', 'DividendsPaidToEquityHoldersOfParentClassifiedAsFinancingActivities']), formula: 'TTM，取正数', reportDate: 'ttmEnd', fxDate: '—', missing: 'null' },
   { key: 'buybacks', label: '回购普通股', unit: 'money', kind: 'ttm', absolute: true,
@@ -181,7 +185,8 @@ const daysBetween = (a, b) => (Date.parse(b) - Date.parse(a)) / DAY
  *     （primary，只决定选股器一行的 id）无关：换主证券不改变市值；
  *  4. 报价币种逐类别按报价日汇率折成美元再相加；任一汇率缺 → null；
  *  5. 拆股：shares × 取价证券的 splitsSinceSharesAsOf；系数 null 或股数口径日早于报价日 120 天以上 → null；
- *  6. 任一类别缺股数、缺价格、缺 ADS 比例（ADR_RATIO_MISSING）、缺转换比 → null，不用部分类别凑数。
+ *  6. 任一类别缺股数、缺价格、缺 ADS 比例（ADR_RATIO_MISSING）、缺转换比 → null，不用部分类别凑数；
+ *     上市普通股的 underlyingPerUnit 不是 1（封面分不出普通股还是 ADS，CLASS_UNKNOWN）→ null。
  * securities：该发行人的证券行（对象数组，字段同 SecuritiesFile.rows）；quotes：Map(id → { close, quoteCcy, splitsSinceSharesAsOf })；
  * fxUsd(ccy)：1 单位该币种折多少美元（USD → 1；缺失返回 null）。返回 { value, reason }。
  */
@@ -202,7 +207,11 @@ export function issuerMarketCapUsd(securities, quotes, fxUsd, quoteDate) {
     if (!(c.shares > 0)) return fail('shares-missing')
     if (!c.sharesAsOf || daysBetween(c.sharesAsOf, quoteDate) > SHARES_MAX_AGE_DAYS) return fail('shares-stale')
     let p
-    if (c.kind === 'common' && c.listed) p = priceUsd(c.id)
+    if (c.kind === 'common' && c.listed) {
+      // 上市普通股每股代表 1 股；为 null 表示封面分不出是普通股还是 ADS（20-F 发行人），不按普通股凑数
+      if (c.underlyingPerUnit !== 1) return fail('class-unknown')
+      p = priceUsd(c.id)
+    }
     else if (c.kind === 'unlisted-common' && c.convertsTo) {
       if (!(c.underlyingPerUnit > 0)) return fail('conversion-missing')
       p = priceUsd(c.convertsTo)

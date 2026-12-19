@@ -6,7 +6,7 @@
 // 新脚本用 secUserAgent() 从环境变量 SEC_USER_AGENT 读取 UA，缺省时报错退出；代码里不写任何真实联系方式。
 // createSecFetcher() 统一节流、429 退避（Retry-After，否则 2、4、8 秒，单 URL 最多重试 3 次）、403 立即停止。
 import { annualFact } from '../../server/valuation/data/normalize.mjs'
-import { fetchWithRetry, sleep as defaultSleep } from './http.mjs'
+import { fetchText, sleep as defaultSleep } from './http.mjs'
 
 const YEARS = 5
 const sumOrNull = values => values.some(v => v != null) ? values.reduce((a, v) => a + (v ?? 0), 0) : null
@@ -250,8 +250,8 @@ export function createSecFetcher({
       }
       stats.requests++
       try {
-        const res = await fetchWithRetry(url, { fetchImpl: wrapped, retries: 0, timeoutMs, userAgent, headers: { Accept: accept } })
-        const text = await res.text()
+        // 超时覆盖到读完响应体：只管到响应头时，响应体卡住会让整轮运行无限期挂起（首跑第 6 批遇到过）
+        const text = await fetchText(url, { fetchImpl: wrapped, retries: 0, timeoutMs, userAgent, headers: { Accept: accept } })
         stats.bytes += Buffer.byteLength(text)
         return text
       } catch (error) {

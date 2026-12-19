@@ -112,6 +112,25 @@ test('SEC 请求器：403 立即停止，之后的请求不再发出；404 可�
   assert.ok(h.sec.stopped instanceof SecStopError)
 })
 
+test('SEC 请求器：超时覆盖到读完响应体——响应体卡住按超时重试，不会无限挂起', async () => {
+  const url = 'https://data.sec.gov/api/xbrl/companyfacts/CIK0000000001.json'
+  let calls = 0
+  const fetchImpl = async (_u, init) => {
+    calls++
+    if (calls === 1) {
+      // 响应头已到、响应体永远不来，直到请求被中止
+      const body = new ReadableStream({ start(ctrl) { init.signal.addEventListener('abort', () => ctrl.error(new DOMException('aborted', 'AbortError'))) } })
+      return new Response(body, { status: 200 })
+    }
+    return new Response('{"ok":true}', { status: 200 })
+  }
+  const sleeps = []
+  const sec = createSecFetcher({ userAgent: 'test', fetchImpl, sleepImpl: async ms => { sleeps.push(ms) }, now: () => 0, timeoutMs: 50 })
+  assert.deepEqual(await sec.json(url), { ok: true })
+  assert.equal(calls, 2)
+  assert.equal(sec.stats.retries, 1)
+})
+
 // ---------------------------------------------------------------- 契约：types.ts 与 fields.mjs 键名一致
 
 const typesSource = readFileSync(join(ROOT, 'src/features/screener/types.ts'), 'utf8')
