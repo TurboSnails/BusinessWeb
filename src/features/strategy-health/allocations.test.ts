@@ -233,7 +233,8 @@ describe('allocations 读真实账本', () => {
     ['l077k2', 'l077k2-forward/l141.json'],
     ['threeMarket', 'three-market-votes.json'],
   ])('%s 不抛错、不为 invalid、点列满足契约', (key, path) => {
-    const f = allocations(key, read(path), '2026-12-18')
+    // 真实账本的 generatedAt 为 UTC 时间，按运行当日检查，固定日期只用于上面的合成样本。
+    const f = allocations(key, read(path), new Date().toISOString().slice(0, 10))
     expect(f.mode).not.toBe('invalid')
     expect(f.cadence).toBe('monthly')
     if (f.mode === 'ready') {
