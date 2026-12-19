@@ -61,11 +61,11 @@ describe('港股', () => {
   })
 })
 
-describe('个股查询入口', () => {
-  it('美股去掉 us 前缀，沪深港沿用行情代码', async () => {
-    const { lookupHrefOf } = await import('./CompanyChartSection')
-    expect(lookupHrefOf('usAAPL')).toBe('/research-notes?tab=lookup&s=AAPL')
-    expect(lookupHrefOf('sh600519')).toBe('/research-notes?tab=lookup&s=sh600519')
-    expect(lookupHrefOf('hk00700')).toBe('/research-notes?tab=lookup&s=hk00700')
+describe('「全屏分析」入口', () => {
+  it('跳美股数据中心「个股」页签：美股去掉 us 前缀，沪深港沿用行情代码', async () => {
+    const { fullAnalysisHrefOf } = await import('./CompactChart')
+    expect(fullAnalysisHrefOf('usAAPL')).toBe('/invest/us-data?tab=stock&s=AAPL')
+    expect(fullAnalysisHrefOf('sh600519')).toBe('/invest/us-data?tab=stock&s=sh600519')
+    expect(fullAnalysisHrefOf('hk00700')).toBe('/invest/us-data?tab=stock&s=hk00700')
   })
 })

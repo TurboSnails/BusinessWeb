@@ -31,6 +31,9 @@
 .cc-lw__swatch { display: inline-block; width: 18px; height: 0; border-top: 2px solid var(--text-tertiary); }
 .cc-lw__swatch--ma20 { border-top-color: var(--system-yellow); }
 .cc-lw__swatch--ma60 { border-top-color: var(--system-teal); }
+/* 紧凑模式（工作台）均线配色与统一指标库一致：MA20 --accent、MA60 --system-purple */
+.cc-compact__swatch--ma20 { border-top-color: var(--accent); }
+.cc-compact__swatch--ma60 { border-top-color: var(--system-purple); }
 .cc-lw__swatch--bear { border-top: 2px dashed var(--warm-ink); }
 .cc-lw__swatch--base { border-top: 2px dashed var(--accent-ink); }
 .cc-lw__swatch--bull { border-top: 2px dashed var(--system-purple); }
@@ -79,4 +82,16 @@
   .cc-scale__label { font-size: .65rem; }
 }
 
-.cc-section__lookup { margin: 8px 0 0; font-size: 14px; }
+
+/* 紧凑模式（CHT-3）：图高由工作台决定；「全屏分析」跳美股数据中心「个股」页签 */
+.cc-compact__frame { position: relative; min-width: 0; min-height: 300px; padding: 6px 4px 4px; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--bg-card); }
+.cc-compact__frame > .cc-chart__placeholder { height: 380px; }
+.cc-compact__toolbar .cc-lw__unit { margin-left: 0; }
+.cc-compact__full { display: inline-flex; align-items: center; min-height: 36px; margin-left: auto; padding: 4px 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); background: var(--bg-secondary); color: var(--accent-ink, var(--accent)); font-size: .8rem; text-decoration: none; }
+.cc-compact__full:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+@media (pointer: coarse) {
+  .cc-compact__full { min-height: 44px; }
+}
+@media (max-width: 640px) {
+  .cc-compact__frame > .cc-chart__placeholder { height: 300px; }
+}

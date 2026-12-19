@@ -196,6 +196,8 @@ export interface ChartWorkbenchProps {
   priceLines?: readonly ChartPriceLine[]
   /** 图表的读屏名称（默认「代码 周期 K 线图」） */
   ariaLabel?: string
+  /** 紧凑模式：图表的文字摘要元素 id（公司详情图注里的走势摘要） */
+  ariaDescribedBy?: string
   /** 测试用：覆盖 sources.ts 的比较开关（页面不传，默认按市场开关，全部关闭） */
   compareEnabled?: boolean
 }
@@ -203,7 +205,7 @@ export interface ChartWorkbenchProps {
 export default function ChartWorkbench(props: ChartWorkbenchProps): JSX.Element {
   const {
     symbol, api, dataSource, timezone, news = [], onSelectNews, loadLib = loadLightweightCharts,
-    variant = 'full', priceLines, ariaLabel, compareEnabled,
+    variant = 'full', priceLines, ariaLabel, ariaDescribedBy, compareEnabled,
   } = props
   const isCompact = variant === 'compact'
   const source = (dataSource ?? api) as Pick<StockLookupApi, 'bars'>
@@ -1314,7 +1316,7 @@ export default function ChartWorkbench(props: ChartWorkbenchProps): JSX.Element 
               className={`sl-chart__canvas ${paneClass}`}
               role="img"
               aria-label={label}
-              aria-describedby={vpSummary ? vpSummaryId : undefined}
+              aria-describedby={vpSummary ? vpSummaryId : ariaDescribedBy}
             />
             {vpEnabled && vpLayout && vpLayout.bins.length > 0 && (
               <VolumeProfileOverlay layout={vpLayout} rise={rise} fall={fall} />

@@ -439,6 +439,8 @@
 
 @media (max-width: 640px) {
   .sl-chart__tfs { display: none; }
+  /* 紧凑模式只有日 / 周两个按钮、没有下拉，窄屏照常显示 */
+  .sl-chart__tfs.sl-chart__tfs--compact { display: flex; }
   .sl-chart__tf-mobile { display: inline-block; }
   /* 窄屏工具栏只留周期、指标、全屏，其余在「指标与设置」底部弹层里 */
   .sl-chart__actions { margin-left: auto; }
