@@ -43,7 +43,10 @@ export function formatDirectionArrow(reading: Pick<Reading, 'direction' | 'frequ
   return `${arrow} ${word}`
 }
 
-export function formatHistoryPosition(reading: Pick<Reading, 'longPercentile' | 'longPercentileSince' | 'percentile' | 'percentileYears'>): string[] {
+export type HistoryReading = Pick<Reading,
+  'longPercentile' | 'longPercentileSince' | 'percentile' | 'percentileYears' | 'percentileSince' | 'weeklyPosition'>
+
+export function formatHistoryPosition(reading: HistoryReading): string[] {
   const parts: string[] = []
   if (reading.longPercentile !== undefined) {
     const since = reading.longPercentileSince ?? '—'
@@ -52,6 +55,10 @@ export function formatHistoryPosition(reading: Pick<Reading, 'longPercentile' | 
   if (reading.percentile !== undefined) {
     const years = reading.percentileYears ?? 10
     parts.push(`近 ${formatBareNumber(years)} 年第 ${formatBareNumber(reading.percentile)} 百分位`)
+  }
+  if (!parts.length && reading.weeklyPosition) {
+    const { since, weeks, percentile } = reading.weeklyPosition
+    parts.push(`${since} 起，${weeks} 周样本，第 ${percentile} 百分位`)
   }
   return parts
 }
@@ -65,9 +72,7 @@ export type HistoryBarModel = {
   ariaLabel: string
 }
 
-export function historyBarModel(
-  reading: Pick<Reading, 'longPercentile' | 'longPercentileSince' | 'percentile' | 'percentileYears' | 'percentileSince'>,
-): HistoryBarModel | null {
+export function historyBarModel(reading: HistoryReading): HistoryBarModel | null {
   if (reading.longPercentile !== undefined) {
     const since = reading.longPercentileSince ?? '—'
     const label = `第 ${formatBareNumber(reading.longPercentile)} 百分位`
@@ -93,6 +98,15 @@ export function historyBarModel(
       label,
       window,
       ariaLabel: `${window}${label}`,
+    }
+  }
+  if (reading.weeklyPosition) {
+    const { since, weeks, percentile } = reading.weeklyPosition
+    return {
+      percentile,
+      label: `第 ${percentile} 百分位`,
+      window: `${since} 起 · ${weeks} 周样本`,
+      ariaLabel: formatHistoryPosition(reading)[0],
     }
   }
   return null

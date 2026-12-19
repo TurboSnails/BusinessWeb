@@ -1,11 +1,10 @@
 import React from 'react'
-import { historyBarModel } from './OverviewFormat'
-import type { Reading } from './types'
+import { historyBarModel, type HistoryReading } from './OverviewFormat'
 
 export default function OverviewHistoryBar({
   reading,
 }: {
-  reading: Pick<Reading, 'longPercentile' | 'longPercentileSince' | 'percentile' | 'percentileYears' | 'percentileSince'> | null | undefined
+  reading: HistoryReading | null | undefined
 }): JSX.Element {
   if (!reading) return <span className="mm-overview__muted">—</span>
   const model = historyBarModel(reading)

@@ -287,6 +287,21 @@ function decadePercentile(
   }
 }
 
+/** 两条 ICE 信用序列只公开近三年。要求至少 104 个有效周，且覆盖首尾之间至少 80% 的周。 */
+function creditWeeklyPosition(points: readonly Point[]): Reading['weeklyPosition'] {
+  const weeks = withinYears(weeklyLastObservations(points), 3)
+  if (weeks.length < 104) return undefined
+  const [first] = weeks[0]
+  const [last, value] = weeks.at(-1)!
+  const span = 1 + (Date.parse(weekStart(last)) - Date.parse(weekStart(first))) / (7 * DAY)
+  if (weeks.length / span < 0.8) return undefined
+  return {
+    percentile: percentileOf(weeks.map(([, v]) => v), value),
+    since: first.slice(0, 7),
+    weeks: weeks.length,
+  }
+}
+
 /** 全样本分位；跨度不足 30 年不给。 */
 function longHistoryPercentile(
   history: readonly Point[],
@@ -414,6 +429,14 @@ function fromHistory(
     }
   }
   const notes = [opts.note]
+  if (opts.allowPercentile !== false && opts.freq === 'daily' && (key === 'cccSpread' || key === 'hyYield')
+    && reading.percentile === undefined && reading.longPercentile === undefined) {
+    const position = creditWeeklyPosition(points)
+    if (position) {
+      reading.weeklyPosition = position
+      notes.push(`FRED 仅公开近 3 年数据。每周取最后一条有效读数，当前值在 ${position.weeks} 周样本中位于第 ${position.percentile} 百分位。该分位仅反映这段时间内的相对位置`)
+    }
+  }
   if (prior) {
     reading.direction = directionOf(last[1], prior[1])
     reading.prior = { date: prior[0], value: prior[1] }

@@ -915,6 +915,44 @@ describe('loadReadings', () => {
 })
 
 describe('原生频率分位门槛', () => {
+  it('ICE 信用指标的短样本只作展示，每周取末值，剔除未来值并对并列值取中秩', async () => {
+    vi.useFakeTimers()
+    vi.setSystemTime(new Date('2026-11-21T20:00:00Z'))
+    const day = (i: number) => new Date(Date.parse('2024-01-05') + i * DAY).toISOString().slice(0, 10)
+    const history: [string, number][] = Array.from({ length: 150 }, (_, i) => [day(i * 7), i < 120 ? 900 : 1000])
+    history.push([day(149 * 7 - 1), 2000], ['2027-01-01', 3000])
+    const daily = { history, frequency: 'daily', unit: '%' }
+    const { readings } = await loadReadings(mockFetch(fixtureFiles({
+      'macro-masters-fred.json': { series: {
+        cccSpread: { ...daily, fred: 'BAMLH0A3HYC', unit: 'bp' },
+        hyYield: { ...daily, fred: 'BAMLH0A0HYM2EY' },
+        inflationExp: { ...daily, fred: 'T10YIE' },
+      } },
+    })))
+    for (const key of ['cccSpread', 'hyYield'] as const) {
+      expect(readings[key]?.weeklyPosition).toEqual({ percentile: 90, since: '2024-01', weeks: 150 })
+      expect(readings[key]?.percentile).toBeUndefined()
+      expect(readings[key]?.longPercentile).toBeUndefined()
+    }
+    expect(readings.inflationExp?.weeklyPosition).toBeUndefined()
+  })
+
+  it('信用指标样本周数或覆盖率不足时不报分位，有长期数据时优先使用正常窗口', async () => {
+    vi.useFakeTimers()
+    vi.setSystemTime(new Date('2026-11-21T20:00:00Z'))
+    const history = decadeWeekly('cccSpread', 600, 900)
+    for (const points of [history.slice(-103), history.slice(-150).filter((_, i) => i % 4 !== 1), history]) {
+      const { readings } = await loadReadings(mockFetch(fixtureFiles({
+        'macro-masters-fred.json': { series: {
+          cccSpread: { fred: 'BAMLH0A3HYC', history: points, frequency: 'daily', unit: 'bp' },
+        } },
+      })))
+      expect(readings.cccSpread).toBeTruthy()
+      expect(readings.cccSpread?.weeklyPosition).toBeUndefined()
+      expect(typeof readings.cccSpread?.percentile).toBe(points === history ? 'number' : 'undefined')
+    }
+  })
+
   it('日频：周采样后刚好够 / 不够', async () => {
     vi.useFakeTimers()
     vi.setSystemTime(new Date('2026-11-21T20:00:00Z'))

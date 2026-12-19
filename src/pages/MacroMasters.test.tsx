@@ -63,6 +63,9 @@ const fixtureReadings: Partial<Record<ReadingKey, Reading | null>> = {
     percentileYears: 10,
   }),
   baaAaa: reading('baaAaa', 80, { unit: 'bp' }),
+  cccSpread: reading('cccSpread', 1354, {
+    unit: 'bp', weeklyPosition: { percentile: 96, since: '2023-12', weeks: 157 },
+  }),
   policyRate: reading('policyRate', 3.9, {
     unit: '%',
     lastMove: { date: '2026-09-17', from: 3.65, to: 3.9 },
@@ -252,6 +255,7 @@ describe('MacroMasters 总览页', () => {
     expect(within(table).getByText(/第 95\.7 百分位/)).toBeTruthy()
     expect(within(table).getByRole('img', { name: /1947 年以来第 95\.7 百分位/ })).toBeTruthy()
     expect(within(table).getByRole('img', { name: '2016-12 起样本第 88 百分位' })).toBeTruthy()
+    expect(within(table).getByRole('img', { name: '2023-12 起，157 周样本，第 96 百分位' })).toBeTruthy()
     const mcclellanRow = within(table).getByText('McClellan 振荡（比例调整）').closest('tr')!
     expect(within(mcclellanRow).getByText('历史不足')).toBeTruthy()
     expect(within(table).getByText('已过期')).toBeTruthy()
