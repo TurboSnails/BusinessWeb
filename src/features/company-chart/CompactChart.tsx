@@ -107,6 +107,7 @@ export default function CompactChart({ candleSymbol, market, currency, name, lev
               priceLines={priceLines}
               ariaLabel={label}
               ariaDescribedBy={summary ? summaryId : undefined}
+              volumeUnit={market === 'cn' ? '手' : '股'}
             />
           </Suspense>
         )}

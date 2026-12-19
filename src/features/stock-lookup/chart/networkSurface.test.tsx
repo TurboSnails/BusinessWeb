@@ -11,14 +11,18 @@ import StockLookup from '../StockLookup'
 import { createDemoApi } from '../panels/demoApi'
 import type { StockLookupApi } from '../types'
 import { CHART_SETTINGS_KEY } from './settings'
+import { lwCalls } from './__fixtures__/lwMock'
+import { makeFakeBars } from './fakeBars'
 
 vi.mock('lightweight-charts', async () => (await import('./__fixtures__/lwMock')).default)
 
 type Call = { method: string; args: unknown[] }
 
 /** 每个接口方法都记一笔，方法名 + 参数（去掉 AbortSignal）就是这个页面对 /api/grid-market 的请求种类与参数 */
-function recordingApi(): { api: StockLookupApi; calls: Call[] } {
+function recordingApi(longHistory = false): { api: StockLookupApi; calls: Call[] } {
   const base = createDemoApi()
+  // 复现返修 1 的场景：400 根合成日线、还有更早的历史（hasMore=true）
+  if (longHistory) base.bars = async (_s, tf, before) => makeFakeBars({ tf, count: 400, hasMore: true, endT: before ? before - 86400 : undefined })
   const calls: Call[] = []
   const api = Object.fromEntries(Object.entries(base).map(([method, fn]) => [
     method,
@@ -32,8 +36,8 @@ function recordingApi(): { api: StockLookupApi; calls: Call[] } {
 
 const summary = (calls: Call[]) => calls.map(c => `${c.method}(${JSON.stringify(c.args)})`).sort()
 
-async function open(path: string) {
-  const { api, calls } = recordingApi()
+async function open(path: string, longHistory = false) {
+  const { api, calls } = recordingApi(longHistory)
   const view = render(
     <MemoryRouter initialEntries={[path]}>
       <Routes>
@@ -97,5 +101,46 @@ describe('取数面不变：共享入口 StockLookup', () => {
     await act(async () => { fireEvent.keyDown(document, { key: 'Escape' }) })
     await act(async () => { await new Promise(r2 => setTimeout(r2, 30)) })
     expect(r.calls.length).toBe(before)
+  })
+})
+
+describe('区间预设不扩大取数面（可见区间回调真实触发）', () => {
+  const flush = async () => { await act(async () => { await new Promise(r => setTimeout(r, 30)) }) }
+  const older = (calls: Call[]) => calls.filter(c => c.method === 'bars' && c.args[2] != null)
+
+  it('400 根日线、hasMore=true：点「3年」「5年」「全部」与各自的分享链接都不加请求', async () => {
+    const plain = await open('/invest/us-data?tab=stock&s=MRVL', true)
+    await flush()
+    const plainSummary = summary(plain.calls)
+    expect(plain.calls.filter(c => c.method === 'bars').map(c => c.args)).toEqual([['MRVL', '1d', undefined]])
+    for (const label of ['3年', '5年', '全部']) {
+      await act(async () => { fireEvent.click(screen.getByRole('button', { name: label })) })
+      await flush()
+      expect(lwCalls.range!.from, label).toBe(0)
+    }
+    expect(summary(plain.calls)).toEqual(plainSummary)
+    plain.view.unmount()
+    for (const key of ['3y', '5y', 'max']) {
+      for (const base of ['/invest/us-data?tab=stock', '/research-notes?tab=lookup']) {
+        const r = await open(`${base}&s=MRVL&range=${key}&cmp=SPY`, true)
+        await flush()
+        expect(summary(r.calls), `${base} range=${key}`).toEqual(plainSummary)
+        expect(older(r.calls)).toEqual([])
+        r.view.unmount()
+      }
+    }
+  })
+
+  it('用户主动拖到左边界才往前翻页（同标的、同周期、带 before）', async () => {
+    const r = await open('/invest/us-data?tab=stock&s=MRVL&range=3y', true)
+    await flush()
+    expect(older(r.calls)).toEqual([])
+    await act(async () => {
+      fireEvent.pointerDown(document.querySelector('.sl-chart__canvas')!)
+      lwCalls.emitRange({ from: 2, to: 200 })
+    })
+    await flush()
+    expect(older(r.calls).map(c => c.args.slice(0, 2))).toEqual([['MRVL', '1d']])
+    await act(async () => { fireEvent.pointerUp(window) })
   })
 })

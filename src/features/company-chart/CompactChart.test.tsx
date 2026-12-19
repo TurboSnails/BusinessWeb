@@ -112,6 +112,7 @@ describe('CompactChart（公司详情紧凑图）', () => {
     expect(document.getElementById(img.getAttribute('aria-describedby')!)!.textContent).toMatch(/最新收盘 179.00 元（2026-03-25）/)
     expect(screen.getByRole('note', { name: '数据更新时间' }).textContent).toMatch(/行情日期 2026-03-25.*腾讯行情日线（前复权）/)
     expect(screen.queryByRole('button', { name: '指标' })).toBeNull() // 无指标面板
+    expect(screen.getByTestId('chart-readout').textContent).toMatch(/量 [\d.,万亿]+ 手/) // A 股成交量单位「手」
   })
 
   it('日 / 周切换不再请求；不往前翻页', async () => {
@@ -135,6 +136,7 @@ describe('CompactChart（公司详情紧凑图）', () => {
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: '重试' })) })
     await waitFor(() => expect(screen.getByRole('note', { name: '数据更新时间' }).textContent).toMatch(/Yahoo Finance 日线/))
     expect(fetchImpl).toHaveBeenCalledTimes(2)
+    expect(screen.getByTestId('chart-readout').textContent).toMatch(/量 [\d.,万亿]+ 股/) // 美股「股」
     expect(screen.getByRole('link', { name: '全屏分析' }).getAttribute('href')).toBe('/invest/us-data?tab=stock&s=AAPL')
   })
 

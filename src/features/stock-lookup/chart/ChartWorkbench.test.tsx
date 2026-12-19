@@ -1,12 +1,12 @@
 import React from 'react'
-import { MemoryRouter, useLocation } from 'react-router-dom'
+import { MemoryRouter, useLocation, useNavigate } from 'react-router-dom'
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { __test as apiParse } from '../api'
 import type { BarsPage, Timeframe } from '../types'
 import { makeFakeBars, makeFakeNews } from './fakeBars'
 import { CHART_SETTINGS_KEY } from './settings'
-import { COMPARE_PENDING_NOTE, CROSS_MARKET_INTRADAY_NOTE, LOG_DISABLED_NOTE } from '../../chart-kernel'
+import { COMPARE_PENDING_NOTE, CROSS_MARKET_INTRADAY_NOTE, LOG_DISABLED_NOTE, rangeStartIndex } from '../../chart-kernel'
 
 const calls = vi.hoisted(() => ({
   charts: [] as {
@@ -88,9 +88,16 @@ vi.mock('lightweight-charts', () => {
         })),
         paneSize: () => ({ height: 280, width: 600 }),
         timeScale: () => ({
-          setVisibleLogicalRange: (r: { from: number; to: number }) => { chart.logicalRange = r },
+          // 真实库在下一次布局时才回调可见区间变化：替身也异步回调，程序定位同样会走 onRange
+          setVisibleLogicalRange: (r: { from: number; to: number }) => {
+            chart.logicalRange = r
+            setTimeout(() => chart.range?.(r), 0)
+          },
           getVisibleLogicalRange: () => chart.logicalRange ?? { from: 0, to: 80 },
-          fitContent: () => { chart.logicalRange = { from: 0, to: 10 } },
+          fitContent: () => {
+            chart.logicalRange = { from: 0, to: 10 }
+            setTimeout(() => chart.range?.(chart.logicalRange), 0)
+          },
           scrollToRealTime: () => undefined,
           subscribeVisibleLogicalRangeChange: (h: (p: unknown) => void) => { chart.range = h },
           unsubscribeVisibleLogicalRangeChange: () => undefined,
@@ -220,6 +227,8 @@ describe('ChartWorkbench', () => {
     await waitFor(() => expect(calls.charts.length).toBe(1))
     const chart = calls.charts[0]
     await act(async () => {
+      // 用户在图上按下拖动
+      fireEvent.pointerDown(document.querySelector('.sl-chart__canvas')!)
       chart.range?.({ from: 2, to: 40 })
       chart.range?.({ from: 1, to: 40 })
       chart.range?.({ from: 0, to: 40 })
@@ -679,5 +688,134 @@ describe('紧凑模式（公司详情，CHT-2.7）', () => {
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: '周线' })) })
     await waitFor(() => expect(bars.mock.calls.map(c => c[1])).toEqual(['1d', '1w']))
     expect(search().toString()).toBe('tf=5m&ind=rsi&cmp=SPY&log=1&range=1y') // 网址不变
+  })
+})
+
+describe('区间、网址与取数面（返修 1）', () => {
+  const N = 400
+  const flush = async () => { await act(async () => { await new Promise(r => setTimeout(r, 20)) }) }
+  const pressed = () => screen.getAllByRole('button').filter(b => b.closest('.sl-chart__ranges') && b.getAttribute('aria-pressed') === 'true').map(b => b.textContent)
+  const olderCalls = (bars: ReturnType<typeof vi.fn<BarsFn>>) => bars.mock.calls.filter(c => c[2] != null).length
+  const pagedBars = () => vi.fn<BarsFn>(async (_s, tf, before) => makeFakeBars({ tf, count: N, hasMore: true, endT: before ? before - 86400 : undefined }))
+
+  function NavButtons(): JSX.Element {
+    const nav = useNavigate()
+    return (
+      <div>
+        <button type="button" onClick={() => nav('/?range=3m')}>nav-3m</button>
+        <button type="button" onClick={() => nav('/?range=6m')}>nav-6m</button>
+        <button type="button" onClick={() => nav('/')}>nav-none</button>
+      </div>
+    )
+  }
+  function renderNav(bars: BarsFn, initial: string) {
+    return render(
+      <MemoryRouter initialEntries={[initial]}>
+        <ChartWorkbench symbol="MRVL" api={{ bars }} timezone="America/New_York" />
+        <LocationProbe />
+        <NavButtons />
+      </MemoryRouter>,
+    )
+  }
+  /** 与工作台同口径：首页 K 线里区间起点的序号 */
+  const startOf = (preset: '3m' | '6m') => rangeStartIndex(makeFakeBars({ tf: '1d', count: N, hasMore: true }).bars.map(b => b.t), preset)
+
+  it('「3年」「5年」「全部」只在已载入 K 线内定位：可见区间回调到左边界也不翻页', async () => {
+    const bars = pagedBars()
+    renderFull(bars)
+    await waitFor(() => expect(calls.charts.length).toBe(1))
+    await flush()
+    for (const [label, key] of [['3年', '3y'], ['5年', '5y'], ['全部', 'max']] as const) {
+      await act(async () => { fireEvent.click(screen.getByRole('button', { name: label })) })
+      await flush()
+      expect(search().get('range')).toBe(key)
+      expect(pressed()).toEqual([label])
+      expect(lastChart().logicalRange).toEqual({ from: 0, to: N + 4 }) // 400 根合成日线不足 3 年：从第一根起
+    }
+    expect(olderCalls(bars)).toBe(0)
+    expect(bars).toHaveBeenCalledTimes(1)
+  })
+
+  it.each(['3y', '5y', 'max'])('分享链接 range=%s 打开：只取一页，不翻页', async key => {
+    const bars = pagedBars()
+    renderFull(bars, `/?range=${key}`)
+    await waitFor(() => expect(calls.charts.length).toBe(1))
+    await flush()
+    expect(lastChart().logicalRange).toEqual({ from: 0, to: N + 4 })
+    expect(bars).toHaveBeenCalledTimes(1)
+    expect(olderCalls(bars)).toBe(0)
+  })
+
+  it('用户主动拖到左边界仍会翻页，并且视图不再是预设：网址去掉 range、取消高亮', async () => {
+    const bars = pagedBars()
+    renderFull(bars, '/?range=6m')
+    await waitFor(() => expect(calls.charts.length).toBe(1))
+    await flush()
+    expect(pressed()).toEqual(['6月'])
+    expect(olderCalls(bars)).toBe(0)
+    await act(async () => {
+      fireEvent.pointerDown(document.querySelector('.sl-chart__canvas')!)
+      lastChart().range?.({ from: 3, to: 120 })
+    })
+    await waitFor(() => expect(olderCalls(bars)).toBe(1))
+    expect(search().get('range')).toBeNull()
+    expect(pressed()).toEqual([])
+    await act(async () => { fireEvent.pointerUp(window) })
+  })
+
+  it('同页只改网址 range：可见区间随网址变，高亮一致，不重建、不取数', async () => {
+    const bars = pagedBars()
+    renderNav(bars, '/?range=3m')
+    await waitFor(() => expect(calls.charts.length).toBe(1))
+    await flush()
+    expect(startOf('3m')).toBeGreaterThan(startOf('6m'))
+    expect(lastChart().logicalRange!.from).toBe(startOf('3m'))
+    expect(pressed()).toEqual(['3月'])
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'nav-6m' })) })
+    await flush()
+    expect(search().get('range')).toBe('6m')
+    expect(pressed()).toEqual(['6月'])
+    expect(lastChart().logicalRange).toEqual({ from: startOf('6m'), to: N + 4 })
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'nav-none' })) })
+    await flush()
+    expect(pressed()).toEqual([])
+    expect(lastChart().logicalRange).toEqual({ from: N - 120, to: N + 4 }) // 无 range = 默认最近 120 根
+    expect(calls.charts.length).toBe(1)
+    expect(bars).toHaveBeenCalledTimes(1)
+  })
+
+  it('「回到最新」去掉 range（默认视图）；「重置视图」= range=max 且恢复价格轴自动缩放；三者一致、不取数', async () => {
+    const bars = pagedBars()
+    renderFull(bars, '/?range=6m')
+    await waitFor(() => expect(calls.charts.length).toBe(1))
+    await flush()
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: '回到最新' })) })
+    await flush()
+    expect(search().get('range')).toBeNull()
+    expect(pressed()).toEqual([])
+    expect(lastChart().logicalRange).toEqual({ from: N - 120, to: N + 4 })
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: '重置视图' })) })
+    await flush()
+    expect(search().get('range')).toBe('max')
+    expect(pressed()).toEqual(['全部'])
+    expect(lastChart().logicalRange).toEqual({ from: 0, to: N + 4 })
+    expect(candle()!.scale.autoScale).toBe(true)
+    expect(bars).toHaveBeenCalledTimes(1)
+    expect(calls.charts.length).toBe(1)
+  })
+
+  it('加减指标重建图表：保留当前区间与网址，不翻页', async () => {
+    const bars = pagedBars()
+    renderFull(bars, '/?range=1y')
+    await waitFor(() => expect(calls.charts.length).toBe(1))
+    await flush()
+    const before = lastChart().logicalRange
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: '指标' })) })
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: /^\+ RSI/ })) })
+    await flush()
+    expect(calls.charts.length).toBe(2)
+    expect(lastChart().logicalRange).toEqual(before)
+    expect(search().get('range')).toBe('1y')
+    expect(olderCalls(bars)).toBe(0)
   })
 })

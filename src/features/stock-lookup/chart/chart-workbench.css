@@ -435,6 +435,17 @@
   .sl-cmp__add input { min-height: 44px; }
   .sl-chart__actions .sl-chart__ranges button,
   .sl-chart__ranges button { min-height: 44px; min-width: 44px; }
+  /* 弹层里的开关：复选框保持原视觉大小，整行 label 承担点击，高度 ≥ 44px、占满一行 */
+  .sl-chart__settings fieldset > label {
+    display: flex;
+    min-height: 44px;
+    width: 100%;
+    margin: 0;
+    gap: 10px;
+  }
+  /* 副图高度滑杆：拇指与轨道的触控区高 44px */
+  .sl-chart__pane-resizer { min-height: 44px; }
+  .sl-chart__pane-resizer input[type="range"] { min-height: 44px; }
 }
 
 @media (max-width: 640px) {

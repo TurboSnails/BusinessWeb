@@ -75,6 +75,28 @@ const VISIBLE_BARS: Record<Timeframe, number> = {
   '1m': 120, '5m': 120, '15m': 120, '30m': 120, '1h': 120, '4h': 100, '1d': 120, '1w': 104, '1mo': 60,
 }
 
+/**
+ * 可分享的视图状态（网址 range）：
+ * - range=3m…5y：从最新一根往前数相应天数，只在已载入的 K 线里定位，不为凑区间去取更早的数据；
+ * - range=max（「全部」「重置视图」）：已载入的全部 K 线，并恢复价格轴自动缩放；
+ * - 无 range（「回到最新」、首次打开）：最近 VISIBLE_BARS 根。
+ * 用户手动拖动 / 缩放后视图不再是任何预设，网址去掉 range、按钮不再高亮。
+ */
+function positionView(chart: IChartApi, times: readonly number[], preset: RangePreset | null, tf: Timeframe) {
+  const n = times.length
+  if (!n) return
+  if (preset) {
+    chart.timeScale().setVisibleLogicalRange({ from: rangeStartIndex(times, preset), to: n + 4 })
+    return
+  }
+  const visible = VISIBLE_BARS[tf]
+  if (n > visible) chart.timeScale().setVisibleLogicalRange({ from: n - visible, to: n + 4 })
+  else chart.timeScale().fitContent()
+}
+
+/** 用户主动拖动 / 滚轮后，惯性滑动还会持续一会儿；这段时间内的区间变化仍算用户操作 */
+const GESTURE_GRACE_MS = { pointer: 800, wheel: 400 }
+
 /** 公司详情紧凑模式：默认 MA20 / MA60 + 成交量（与原 LwChart 相同的两条均线） */
 export const COMPACT_INDICATORS: readonly IndicatorInstance[] = [
   { key: 'sma', params: { periods: [20, 60] } },
@@ -198,6 +220,8 @@ export interface ChartWorkbenchProps {
   ariaLabel?: string
   /** 紧凑模式：图表的文字摘要元素 id（公司详情图注里的走势摘要） */
   ariaDescribedBy?: string
+  /** 读数里成交量的单位（公司详情：A 股「手」，港股、美股「股」）；不传只显示数 */
+  volumeUnit?: string
   /** 测试用：覆盖 sources.ts 的比较开关（页面不传，默认按市场开关，全部关闭） */
   compareEnabled?: boolean
 }
@@ -205,7 +229,7 @@ export interface ChartWorkbenchProps {
 export default function ChartWorkbench(props: ChartWorkbenchProps): JSX.Element {
   const {
     symbol, api, dataSource, timezone, news = [], onSelectNews, loadLib = loadLightweightCharts,
-    variant = 'full', priceLines, ariaLabel, ariaDescribedBy, compareEnabled,
+    variant = 'full', priceLines, ariaLabel, ariaDescribedBy, volumeUnit, compareEnabled,
   } = props
   const isCompact = variant === 'compact'
   const source = (dataSource ?? api) as Pick<StockLookupApi, 'bars'>
@@ -291,6 +315,16 @@ export default function ChartWorkbench(props: ChartWorkbenchProps): JSX.Element 
   const prependRef = useRef(0) // 待应用到可见范围的左拼接根数
   /** 重建图表（加减指标）前的可见区间：同一标的、同一周期、根数不变时恢复，不跳回默认区间 */
   const lastRangeRef = useRef<{ key: string; len: number; range: LogicalRange } | null>(null)
+  /**
+   * 用户是否正在拖动 / 缩放图表（按下到松手，加松手后的惯性时间）。
+   * 只有用户操作引起的可见区间变化才往前翻页、才算离开区间预设；
+   * 网址区间、区间按钮、回到最新、重置、图表重建、全屏等程序定位一律不翻页（不扩大取数面）。
+   */
+  const gestureRef = useRef({ active: false, until: 0 })
+  /** 图表当前已按哪个网址区间定位（undefined = 尚未定位）；网址 range 变了才重新定位 */
+  const appliedRangeRef = useRef<RangePreset | null | undefined>(undefined)
+  const rangeParamRef = useRef<RangePreset | null>(null)
+  const patchUrlRef = useRef<(fn: (p: URLSearchParams) => void) => void>(() => undefined)
   /** 价位成交量重算按帧合并：拖动 / 缩放时每帧最多算一次 */
   const vpFrame = useRef<number | null>(null)
   /** 可见区间与档数不变时复用分档结果，只重算像素（价格轴拖动、改高度） */
@@ -312,6 +346,8 @@ export default function ChartWorkbench(props: ChartWorkbenchProps): JSX.Element 
 
   barsRef.current = bars
   hasMoreRef.current = hasMore
+  rangeParamRef.current = rangeParam
+  patchUrlRef.current = patchUrl
   settingsRef.current = settings
   paneRatioRef.current = paneRatio
   newsRef.current = news
@@ -807,15 +843,18 @@ export default function ChartWorkbench(props: ChartWorkbenchProps): JSX.Element 
     const n = bars.length
     const rangeKey = `${symbol}|${tf}`
     const last = lastRangeRef.current
-    if (last && last.key === rangeKey && last.len === n) {
+    const preset = isCompact ? null : rangeParamRef.current
+    const gesture = gestureRef.current
+    gesture.active = false
+    gesture.until = 0
+    // 重建（加减指标）时同一标的、周期、根数且网址区间没变：恢复重建前的可见区间；否则按网址区间定位
+    if (last && last.key === rangeKey && last.len === n && appliedRangeRef.current === preset) {
       chart.timeScale().setVisibleLogicalRange(last.range)
-    } else if (rangeParam) {
-      chart.timeScale().setVisibleLogicalRange({ from: rangeStartIndex(bars.map(b => b.t), rangeParam), to: n + 4 })
     } else {
-      const visible = VISIBLE_BARS[tf]
-      if (n > visible) chart.timeScale().setVisibleLogicalRange({ from: n - visible, to: n + 4 })
-      else chart.timeScale().fitContent()
+      positionView(chart, bars.map(b => b.t), preset, tf)
     }
+    appliedRangeRef.current = preset
+    const isGesture = () => gesture.active || performance.now() < gesture.until
     if (compareActive) applyCompare(handles)
 
     const onMove = (param: MouseEventParams<Time>) => {
@@ -866,7 +905,15 @@ export default function ChartWorkbench(props: ChartWorkbenchProps): JSX.Element 
     }
 
     const onRange = (range: LogicalRange | null) => {
-      if (range && range.from < 8) void loadOlderRef.current()
+      if (range && isGesture()) {
+        // 只有用户主动拖到左边界才往前翻页
+        if (range.from < 8) void loadOlderRef.current()
+        // 用户拖动 / 缩放后视图不再是预设：去掉网址 range、取消高亮（先记下，免得下面的网址效果把视图拉回去）
+        if (rangeParamRef.current) {
+          appliedRangeRef.current = null
+          patchUrlRef.current(p => p.delete('range'))
+        }
+      }
       scheduleVp()
       if (compareActive) {
         // 可见区间变化后重算比较基准（防抖 150 ms）
@@ -875,7 +922,12 @@ export default function ChartWorkbench(props: ChartWorkbenchProps): JSX.Element 
       }
     }
 
-    const onSize = () => scheduleVp()
+    const onSize = () => {
+      // 改尺寸（全屏、旋转、拖窗口）后可见根数会变：区间预设生效时按预设重新定位，网址与视图保持一致
+      const p = appliedRangeRef.current
+      if (p && !isGesture()) positionView(chart, barsRef.current.map(b => b.t), p, tfRef.current)
+      scheduleVp()
+    }
     // 纵向缩放跟随：库没有价格轴变化的订阅。筹码区开着时每帧比一次「价格 → 像素」映射
     // （剖面最高、最低价的 y 与主图高度），变了就立刻重排，拖价格轴、双击复位、双指缩放、自动缩放都能同步。
     // 只读坐标，不变时不触发渲染；剖面本身有缓存，重排不重算成交量。
@@ -901,6 +953,19 @@ export default function ChartWorkbench(props: ChartWorkbenchProps): JSX.Element 
     }
     document.addEventListener('pointerdown', onDocDown)
 
+    // 用户手势：在图上按下到松手（松手后惯性滑动再算一会儿），滚轮缩放 / 平移
+    const onGestureDown = () => { gesture.active = true }
+    const onGestureUp = () => {
+      if (!gesture.active) return
+      gesture.active = false
+      gesture.until = performance.now() + GESTURE_GRACE_MS.pointer
+    }
+    const onWheel = () => { gesture.until = performance.now() + GESTURE_GRACE_MS.wheel }
+    el.addEventListener('pointerdown', onGestureDown, true)
+    window.addEventListener('pointerup', onGestureUp, true)
+    window.addEventListener('pointercancel', onGestureUp, true)
+    el.addEventListener('wheel', onWheel, { capture: true, passive: true })
+
     chart.subscribeCrosshairMove(onMove)
     chart.subscribeClick(onClick)
     chart.timeScale().subscribeVisibleLogicalRangeChange(onRange)
@@ -917,6 +982,10 @@ export default function ChartWorkbench(props: ChartWorkbenchProps): JSX.Element 
       if (compareTimer.current) clearTimeout(compareTimer.current)
       cancelAnimationFrame(watchFrame)
       document.removeEventListener('pointerdown', onDocDown)
+      el.removeEventListener('pointerdown', onGestureDown, true)
+      window.removeEventListener('pointerup', onGestureUp, true)
+      window.removeEventListener('pointercancel', onGestureUp, true)
+      el.removeEventListener('wheel', onWheel, true)
       chart.unsubscribeCrosshairMove(onMove)
       chart.unsubscribeClick(onClick)
       chart.timeScale().unsubscribeVisibleLogicalRangeChange(onRange)
@@ -949,6 +1018,15 @@ export default function ChartWorkbench(props: ChartWorkbenchProps): JSX.Element 
     recalcVp(h.chart, bars, vpEnabledRef.current)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [bars, plan, state.status, dataTf, tf, aligned])
+
+  // 网址区间驱动可见范围：同页只改 range（导航、前进后退、改网址）时也重新定位，不重建、不取数
+  useEffect(() => {
+    const h = handlesRef.current
+    if (!h || isCompact || state.status !== 'ready' || dataTf !== tf || !barsRef.current.length) return
+    if (appliedRangeRef.current === rangeParam) return
+    applyView(h, rangeParam)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [rangeParam, state.status, dataTf, tf])
 
   // 对数坐标：只改价格轴模式，不重建、不取数
   useEffect(() => {
@@ -1033,25 +1111,33 @@ export default function ChartWorkbench(props: ChartWorkbenchProps): JSX.Element 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [bars, news, newsOn, settings.commonSignals, smaPeriods, closes, volumes, rise, fall, timezone, tf, dataTf, structureKey])
 
-  const goLatest = () => {
-    const h = handlesRef.current
-    if (!h || !bars.length) return
-    const n = bars.length
-    const visible = VISIBLE_BARS[tf]
-    h.chart.timeScale().setVisibleLogicalRange({ from: Math.max(-2, n - visible), to: n + 4 })
+  /** 程序定位（不算用户手势、不翻页），并记下当前视图对应的网址区间 */
+  function applyView(h: ChartHandles, preset: RangePreset | null) {
+    gestureRef.current.active = false
+    gestureRef.current.until = 0
+    appliedRangeRef.current = preset
+    positionView(h.chart, barsRef.current.map(b => b.t), preset, tfRef.current)
   }
 
+  /** 视图按钮：先定位，再写网址（网址效果看到已定位就不再重复） */
+  const setView = (preset: RangePreset | null) => {
+    const h = handlesRef.current
+    if (h && barsRef.current.length) applyView(h, preset)
+    patchUrl(p => { if (preset) p.set('range', preset); else p.delete('range') })
+  }
+
+  /** 回到最新：默认视图（最近 VISIBLE_BARS 根），网址去掉 range */
+  const goLatest = () => setView(null)
+
+  /** 重置视图：已载入的全部 K 线（同「全部」，网址 range=max）并恢复价格轴自动缩放 */
   const resetView = () => {
-    handlesRef.current?.chart.timeScale().fitContent()
+    const h = handlesRef.current
+    ;(h?.candles ?? h?.mainLine)?.priceScale().applyOptions({ autoScale: true })
+    setView('max')
   }
 
   /** 区间预设：只在已加载的 K 线里定位，写进网址 range */
-  const chooseRange = (preset: RangePreset) => {
-    patchUrl(n => n.set('range', preset))
-    const h = handlesRef.current
-    if (!h || !bars.length) return
-    h.chart.timeScale().setVisibleLogicalRange({ from: rangeStartIndex(bars.map(b => b.t), preset), to: bars.length + 4 })
-  }
+  const chooseRange = (preset: RangePreset) => setView(preset)
 
   const toggleLog = () => {
     if (compareActive) return
@@ -1090,7 +1176,14 @@ export default function ChartWorkbench(props: ChartWorkbenchProps): JSX.Element 
       // 退出全屏后焦点回到全屏按钮，图表 autoSize 会自己恢复
       if (!on) fsBtnRef.current?.focus()
       requestAnimationFrame(() => {
-        handlesRef.current?.chart.timeScale().scrollToRealTime()
+        const h = handlesRef.current
+        if (!h) return
+        // 区间预设生效时按预设重新定位，否则回到最新一根（都不算用户手势、不翻页）
+        gestureRef.current.active = false
+        gestureRef.current.until = 0
+        const p = appliedRangeRef.current
+        if (p) positionView(h.chart, barsRef.current.map(b => b.t), p, tfRef.current)
+        else h.chart.timeScale().scrollToRealTime()
       })
     }
     document.addEventListener('fullscreenchange', onFs)
@@ -1282,7 +1375,7 @@ export default function ChartWorkbench(props: ChartWorkbenchProps): JSX.Element 
               {changePct > 0 ? '+' : changePct < 0 ? '−' : ''}{Math.abs(changePct).toFixed(2)}%
             </span>
           )}
-          <span>量 {fmtVolume(row.v)}</span>
+          <span>量 {fmtVolume(row.v)}{volumeUnit ? ` ${volumeUnit}` : ''}</span>
           {!compareActive && plan.overlays.concat(plan.panes).filter(p => p.inst.key !== 'vol').map(p => (
             <span key={p.inst.key} className="sl-chart__readout-ind" data-ind={p.inst.key}>
               {readoutText(p, shown)}
