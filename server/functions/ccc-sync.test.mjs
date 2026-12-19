@@ -47,3 +47,32 @@ test('首次写入后拒绝覆盖，定时追加仅返回元数据，数据库�
   assert.equal((await run('GET',true)).body.observations,undefined)
   assert.deepEqual((await run('GET')).body.observations,points)
 })
+
+test('授权只读设备，禁止跨站设置，独立于写入、定时刷新及原有同步码调用',async()=>{
+  const origin = 'https://business-web-black.vercel.app'
+  const authorization = 'Bearer '+env.CCC_SYNC_TOKEN
+  const run = async (method,headers,query={device:'1'},config=env) => {
+    const res = response()
+    res.setHeader = (k,v)=>{res[k]=v}
+    return handleCcc({method,headers,query},res,config,async (_,options)=>{
+      assert.equal(options.method,undefined)
+      return Response.json([{as_of:today,observations:points}])
+    })
+  }
+  assert.equal((await run('POST',{origin:'https://example.net',authorization})).code,403)
+  assert.equal((await run('POST',{origin,authorization:'Bearer wrong'})).code,401)
+  const result = await run('POST',{origin,authorization})
+  assert.deepEqual(result.body,{connected:true})
+  const set = result['Set-Cookie']
+  for (const flag of ['Secure','HttpOnly','SameSite=Strict','Path=/api/market-data/ccc-sync','Max-Age=15552000']) assert.ok(set.includes(flag))
+  assert.equal(set.includes(env.CCC_SYNC_TOKEN),false)
+  const cookie = 'unrelated=1; '+set.split(';')[0]
+  assert.deepEqual((await run('GET',{cookie})).body.observations,points)
+  assert.deepEqual((await run('GET',{})).body,{connected:false})
+  assert.deepEqual((await run('GET',{cookie:cookie+'x'})).body,{connected:false})
+  assert.deepEqual((await run('GET',{cookie},{device:'1'},{...env,CCC_SYNC_TOKEN:'c'.repeat(43)})).body,{connected:false})
+  assert.equal((await run('PUT',{cookie})).code,401)
+  assert.equal((await run('GET',{cookie},{refresh:'1',device:'1'})).code,401)
+  assert.equal((await run('DELETE',{cookie})).code,403)
+  assert.match((await run('DELETE',{cookie,origin}))['Set-Cookie'],/Max-Age=0;/)
+})

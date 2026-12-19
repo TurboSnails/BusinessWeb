@@ -1839,7 +1839,7 @@ export function useReadings(): ReadingsState {
       ...ccc,
       weeklyPosition: { percentile, since: weeks[0][0].slice(0, 7), weeks: weeks.length, decade: true },
       note: mergeNote(
-        `本机用 Equibles 存档补齐 FRED 同一序列。近 10 年每周取最后一条有效读数，共 ${weeks.length} 周，当前位于第 ${percentile} 百分位`,
+        `${cccHistory.remote ? '云端私有存档' : '本机 Equibles 存档'}补齐 FRED 同一序列。近 10 年每周取最后一条有效读数，共 ${weeks.length} 周，当前位于第 ${percentile} 百分位`,
         ccc.prior && directionNote(ccc.prior.date, 'daily'),
       ),
     }

@@ -1,8 +1,24 @@
-import { timingSafeEqual } from 'node:crypto'
+import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto'
 
 const id = 'BAMLH0A3HYC'
 const dailyFile = 'https://business-web-black.vercel.app/data/macro-masters-fred.json'
 const day = 86_400_000
+const deviceCookie = '__Secure-ccc-read'
+const maxAge = 180 * 86400
+const cookieFlags = 'Path=/api/market-data/ccc-sync; HttpOnly; Secure; SameSite=Strict'
+
+// 独立的只读凭证。同步码轮换后，旧设备签名自动失效。
+function signDevice(payload, key) {
+  return createHmac('sha256', key).update('ccc-read-v1:' + payload).digest('base64url')
+}
+
+function deviceAllowed(cookie, key) {
+  if (!key || key.length < 32 || typeof cookie !== 'string') return false
+  const value = cookie.split(';').map(s => s.trim()).find(s => s.startsWith(deviceCookie + '='))?.slice(deviceCookie.length + 1)
+  const parts = value?.match(/^(\d{13})\.([\w-]{22})\.([\w-]{43})$/)
+  if (!parts || Number(parts[1]) <= Date.now()) return false
+  return timingSafeEqual(Buffer.from(parts[3]), Buffer.from(signDevice(parts[1] + '.' + parts[2], key)))
+}
 
 function authorized(auth, key) {
   if (typeof auth !== 'string' || !key || key.length < 32) return false
@@ -45,8 +61,23 @@ export async function handleCcc(req, res, env, request) {
   res.setHeader('X-Content-Type-Options','nosniff')
   const fail = (code,error) => res.status(code).json({error})
   const cron = req.query?.refresh === '1'
+  const device = !cron && req.query?.device === '1'
+  if (device && (req.method === 'POST' || req.method === 'DELETE')) {
+    if (req.headers.origin !== 'https://business-web-black.vercel.app') return fail(403,'仅允许主站操作')
+    if (req.method === 'DELETE') {
+      res.setHeader('Set-Cookie', deviceCookie + '=; Max-Age=0; ' + cookieFlags)
+      return res.status(200).json({connected:false})
+    }
+    if (!authorized(req.headers.authorization,env.CCC_SYNC_TOKEN)) return fail(401,'同步码无效')
+    const payload = (Date.now() + maxAge * 1000) + '.' + randomBytes(16).toString('base64url')
+    const value = payload + '.' + signDevice(payload,env.CCC_SYNC_TOKEN)
+    res.setHeader('Set-Cookie', deviceCookie + '=' + value + '; Max-Age=' + maxAge + '; ' + cookieFlags)
+    return res.status(200).json({connected:true})
+  }
   if (req.method !== 'GET' && (req.method !== 'PUT' || cron)) return fail(405,'不支持该操作')
-  if (!authorized(req.headers.authorization,cron ? env.CRON_SECRET : env.CCC_SYNC_TOKEN)) return fail(401,'同步码无效')
+  if (device && req.method === 'GET') {
+    if (!deviceAllowed(req.headers.cookie,env.CCC_SYNC_TOKEN)) return res.status(200).json({connected:false})
+  } else if (!authorized(req.headers.authorization,cron ? env.CRON_SECRET : env.CCC_SYNC_TOKEN)) return fail(401,'同步码无效')
   const key = env.SUPABASE_SECRET_KEY
   const base = env.SUPABASE_URL?.replace(/\/$/,'')
   if (!key || !/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(base)) return fail(503,'私有存档未配置')

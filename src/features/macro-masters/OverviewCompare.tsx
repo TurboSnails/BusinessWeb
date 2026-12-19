@@ -132,7 +132,7 @@ function ReadingPanel({
             src.label
           )}
         </p>
-        {keyName === 'cccSpread' && <Link to="/invest/macro-masters?theme=credit#mm-compare">管理本机十年历史</Link>}
+        {keyName === 'cccSpread' && <Link to="/invest/macro-masters?theme=credit#mm-compare">查看十年历史</Link>}
       </PanelCol>
       <PanelCol title="谁在看">
         {direct.length > 0 && (
