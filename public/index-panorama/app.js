@@ -598,7 +598,7 @@
     var v = $('view');
     state.view = 'home';
     setExport(null);
-    document.title = '指数全景 · 本地指数工具';
+    document.title = '指数全景｜宽基与行业估值分位';
     if (!root.PanoHome) { v.innerHTML = '<div class="empty"><strong>首页模块未加载</strong>home.js 不可用。</div>'; return; }
     root.PanoHome.render(v, state.indices, {
       range: state.homeRange, dataDate: state.baseAsOf, anchor: state.anchor || undefined,
