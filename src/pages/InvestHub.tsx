@@ -20,6 +20,7 @@ import { PersonalOverview } from '../features/invest-home/PersonalOverview'
 import { DEEP_LIMIT, companyCodeHits, deepInvestHits, mergeDeepHits, titleMatches, useCompanyCodes, useDeepIndex, type DeepHit } from '../features/invest-search/deepSearch'
 import '../styles/hub-pages.css'
 import '../styles/invest-hub.css'
+import '../features/invest-home/daily.css'
 
 const TopicDesk = React.lazy(() => import('../features/mid-term/TopicDesk'))
 
@@ -340,6 +341,7 @@ export default function InvestHub(): JSX.Element {
           ) : <>
             {desk.id === 'plan' ? <PersonalOverview candidates={candidates}>
               <div id="invest-mandate">
+                <Link to="/invest/daily" className="inv-daily"><CalendarDays size={18} aria-hidden="true"/>每日决策中心 · 组合体检与模拟调仓 ↗</Link>
                 <HomeMarket />
               </div>
             </PersonalOverview> : <p className="inv-question">{desk.question}</p>}

@@ -120,6 +120,7 @@ const StartHere = lazy(() => import('./pages/StartHere'))
 const MyPlan = lazy(() => import('./pages/MyPlan'))
 const InvestmentReturns = lazy(() => import('./pages/InvestmentReturns'))
 const StrategyHealth = lazy(() => import('./pages/StrategyHealth'))
+const DailyDecision = lazy(() => import('./pages/DailyDecision'))
 const PortfolioRisk = lazy(() => import('./pages/PortfolioRisk'))
 const DecisionQuality = lazy(() => import('./pages/DecisionQuality'))
 const InvestmentDashboard = lazy(() => import('./pages/InvestmentDashboard'))
@@ -238,6 +239,7 @@ export default function App(): JSX.Element {
           <Route path="/invest/my-plan" element={<MyPlan />} />
           <Route path="/invest/returns" element={<InvestmentReturns />} />
           <Route path="/invest/strategy-health" element={<StrategyHealth />} />
+          <Route path="/invest/daily" element={<DailyDecision />} />
           <Route path="/invest/portfolio-risk" element={<PortfolioRisk />} />
           <Route path="/invest/decision-quality" element={<DecisionQuality />} />
           <Route path="/invest/dashboard" element={<InvestmentDashboard />} />

@@ -47,7 +47,7 @@ describe('INVEST_GROUPS', () => {
     expect(all).toEqual([
       '/invest/comprehensive-valuation', '/invest/ai-token-economics', '/invest/fundamental-quant', '/invest/factor-lab', '/candidates', '/candidates?tab=research', '/radar', '/watch', '/invest/news', '/invest/macro-calendar', '/dcf', '/first-book', '/future-trends', '/grid-trading', '/train/', '/invest/train-backtests', '/ai/ai-skills', '/invest/etf', '/industry-etf', '/invest/tech-etf-compare', '/notes', '/invest/bond-fund-report', '/invest/national-team', '/industry-landscape', '/invest/my-plan', '/invest/my-rules', '/invest/review', '/investment-plan-2026',
       '/invest/my-plan?view=local', '/invest/returns', '/invest/portfolio-risk', '/invest/decision-quality', '/monitor?tab=market-cycle', '/investment-strategy', '/investment-targets', '/limit-up-analysis', '/daily-analysis',
-      '/mainland-investment-targets', '/invest/dashboard',
+      '/mainland-investment-targets', '/invest/dashboard', '/invest/daily',
       '/money-freedom', '/monitor', '/invest/macro-posture', '/invest/market-radar', '/invest/polymarket', '/invest/narrative', '/invest/strategy', '/invest/macro-masters', '/pulse', '/research-notes', '/earnings',
       '/sector-rotation', '/trading-philosophy', '/valuation', '/invest/index-valuation', '/invest/index-valuation?tab=bogle', '/market-mood', '/ths-mood', '/jixing',
       '/index-panorama/', '/invest/blogger-views',

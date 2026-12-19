@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { ArrowUpRight, ChartNoAxesColumn, Grid3x3, History, Layers, LockKeyhole, PieChart, Wallet } from 'lucide-react'
+import { ShieldCheck, SlidersHorizontal, ArrowUpRight, ChartNoAxesColumn, Grid3x3, History, Layers, LockKeyhole, PieChart, Wallet } from 'lucide-react'
 import { Page } from '../components/ui'
 import { localDay } from '../utils/date'
 import { loadDataJson } from '../utils/dataJson'
@@ -8,23 +8,24 @@ import { ageOf, STALE_DAYS } from '../features/invest-desk/riskModel'
 import { getPlanRepository } from '../features/investment-plan/repository'
 import { fullCatalog } from '../features/portfolio-risk/fullCatalog'
 import { pct } from '../features/portfolio-risk/summary'
-import { extendCatalog } from '../features/portfolio-risk/linked'
-import domestic from '../../data-raw/portfolio-risk/domestic.json'
+import { useCatalog } from '../features/portfolio-risk/useCatalog'
+import { Checkup } from '../features/portfolio-risk/Checkup'
+import { Simulator } from '../features/portfolio-risk/Simulator'
+import { readLimits } from '../features/portfolio-risk/healthModel'
 import { CorrelationPanel } from '../features/portfolio-risk/CorrelationPanel'
 import { RiskContribution } from '../features/portfolio-risk/RiskContribution'
 import { HistoricalReplay } from '../features/portfolio-risk/HistoricalReplay'
-import { buildCatalog } from '../features/portfolio-risk/catalog'
 import { readPortfolio, type Mode } from '../features/portfolio-risk/sources'
 import { summarizeRisk } from '../features/portfolio-risk/summary'
 import { RiskReport } from '../features/portfolio-risk/RiskReport'
-import type { Catalog, Portfolio } from '../features/portfolio-risk/types'
+import type { Portfolio } from '../features/portfolio-risk/types'
 import '../features/portfolio-risk/portfolioRisk.css'
+import '../features/portfolio-risk/workbench.css'
 
 const modes = { ledger:'收益账本', plan:'本机计划', example:'查看示例', cross:'跨市场示例' }
 const edit = {ledger:'/invest/returns',plan:'/invest/my-plan?view=local'}
-type Load = { catalog?: Catalog; companies?:unknown; problem?: string }
 
-function Results({portfolio}:{portfolio:Portfolio}) {
+function Results({portfolio,mode,current,open,simulated}:{portfolio:Portfolio;mode:Mode;current:View;open:(id:View)=>void;simulated:boolean}) {
   const [detailed,setDetailed] = useState(false)
   const [detailAttempt,reload] = useState(0)
   const [detail,setDetail] = useState<unknown>()
@@ -37,27 +38,14 @@ function Results({portfolio}:{portfolio:Portfolio}) {
     return ()=>abort.abort()
   },[detailed,detailAttempt,detail])
   const [merge,setMerge] = useState(true)
-  const [attempt,retry] = useState(0)
-  const [result,setResult] = useState<Load>()
+  const {result,refresh}=useCatalog()
+  const [limits,apply]=useState(()=>readLimits(mode))
   useEffect(()=>{
-    const controller = new AbortController()
-    const options = {signal:controller.signal, fresh:attempt>0, timeoutMs:15000}
-    Promise.all(['tech-etf-compare.json','company-index.json'].map(name=>
-      loadDataJson(name,options).catch(()=>null)
-    )).then(([funds,index])=>{
-      if (controller.signal.aborted) return
-      const usable = (body:unknown) => body && typeof body==='object' &&
-        !['error','failed','unavailable'].includes(String(Reflect.get(body,'status'))) ? body : null
-      const companies = usable(index)
-      const catalog = extendCatalog(buildCatalog(usable(funds),companies),domestic)
-      const missing = []
-      if (!catalog.funds.size) missing.push('ETF 成分')
-      if (!companies || !('items' in companies) || !Array.isArray(companies.items) || !companies.items.length) missing.push('公司与行业')
-      setResult({catalog,companies,
-        problem:missing.length?missing.join('、')+'资料暂不可用。仅显示可核对部分。':undefined})
-    }).catch(()=>{if(!controller.signal.aborted)setResult({problem:'无法解析持仓资料。'})})
-    return ()=>controller.abort()
-  },[attempt])
+    const sync=()=>apply(readLimits(mode))
+    if (mode==='example'||mode==='cross') return
+    window.addEventListener('storage',sync)
+    return ()=>window.removeEventListener('storage',sync)
+  },[mode])
   const baseline = useMemo(()=>{
     if (!result?.catalog) return
     try { return summarizeRisk(portfolio,result.catalog) } catch { return null }
@@ -75,6 +63,7 @@ function Results({portfolio}:{portfolio:Portfolio}) {
   const shown = !merge && paired.length && active ? summarizeRisk(portfolio,active,false) : data
   if (!result) return <p role="status" className="pr-box">正在读取基金成分与行业资料…</p>
   return <>
+    {['check','simulate'].includes(current) && detailed && <small>每日决策中心采用最新摘要，结果可能与全持仓不同。</small>}
     {baseline && baseline.coverage.some(c=>c.asOf || c.kind==='unknown') && <section className="pr-basis">
       <div className="pr-meta">
         <b>基金持仓口径</b>
@@ -93,9 +82,9 @@ function Results({portfolio}:{portfolio:Portfolio}) {
     </section>}
     {(result.problem || baseline===null) && <div className="pr-box pr-alert" role="alert">
       {baseline===null?'持仓权重校验未通过，已停止计算。':result.problem}
-      <button onClick={()=>{setResult(undefined);retry(n=>n+1)}}>重新加载</button>
+      <button onClick={refresh}>重新加载</button>
     </div>}
-    {paired.length>0 && <div className="pr-basis pr-group">
+    {current==='exposure' && paired.length>0 && <div className="pr-basis pr-group">
       <div className="pr-meta"><b>{paired.length} 家公司通过多个市场持有</b>
         <div className="pr-switch" role="group" aria-label="上市证券统计口径">
           <button aria-pressed={merge} onClick={()=>setMerge(true)}>按公司合并</button>
@@ -104,11 +93,17 @@ function Results({portfolio}:{portfolio:Portfolio}) {
       </div>
       <small>{paired.slice(0,4).map(c=>c.name).join('、')}{paired.length>4?'等':''}。展开底层公司可查看各市场代码和持有路径。切换口径不改变证券市值和历史回放。</small>
     </div>}
-    {shown && result.catalog && <RiskReport data={shown} separate={!merge && paired.length>0} portfolio={portfolio} sectorAsOf={result.catalog.sectorAsOf}/>}
+    {current==='check' && data && <Checkup mode={mode} data={data} limits={limits} apply={apply} simulate={()=>open('simulate')}/>}
+    {simulated && baseline && active && <div hidden={current!=='simulate' || !data}>
+      <Simulator base={portfolio} catalog={active} data={data??baseline} limits={limits} check={()=>open('check')}/>
+    </div>}
+    {portfolio.holdings.length>0 && shown && result.catalog && <div className="pr-base-report" hidden={current!=='exposure'}><RiskReport data={shown} separate={!merge && paired.length>0} portfolio={portfolio} sectorAsOf={result.catalog.sectorAsOf}/></div>}
   </>
 }
 
 const views = [
+  { id: 'check', title: '组合体检', hint: '核对穿透上限', icon: ShieldCheck },
+  { id: 'simulate', title: '模拟调仓', hint: '预览调整结果', icon: SlidersHorizontal },
   { id: 'exposure', title: '持仓穿透', hint: '公司与行业集中度', icon: Layers },
   { id: 'contribution', title: '风险贡献度', hint: '谁带来波动和回撤', icon: ChartNoAxesColumn },
   { id: 'history', title: '历史压力回放', hint: '按当前权重模拟', icon: History },
@@ -116,11 +111,14 @@ const views = [
 ] as const
 type View = typeof views[number]['id']
 
-function Analysis({portfolio}:{portfolio:Portfolio}) {
-  const [selected,select] = useState<View>('exposure')
-  const [visited,visit] = useState<Partial<Record<View,boolean>>>({})
+function Analysis({portfolio,mode}:{portfolio:Portfolio;mode:Mode}) {
+  const [params,setParams]=useSearchParams()
+  const selected=views.find(v=>v.id===params.get('view'))?.id??'exposure'
+  const [visited,visit]=useState<Partial<Record<View,boolean>>>({[selected]:true})
   function open(id:View) {
-    select(id)
+    const next=new URLSearchParams(params)
+    next.set('view',id)
+    setParams(next,{replace:true,preventScrollReset:true})
     visit(prev=>({...prev,[id]:true}))
     const nav = document.getElementById('pr-nav')
     if (nav && nav.getBoundingClientRect().top <= parseFloat(getComputedStyle(nav).top)+1) {
@@ -129,8 +127,9 @@ function Analysis({portfolio}:{portfolio:Portfolio}) {
   }
   const count = portfolio.holdings.length
   const withFx = !!portfolio.cashByCurrency?.USD || !!portfolio.cashByCurrency?.HKD
-  const available = views.filter(({id})=>id==='exposure' || (id==='correlation' ? count>1 : count>0 || withFx))
+  const available = views.filter(({id})=>['exposure','simulate','check'].includes(id) || (id==='correlation' ? count>1 : count>0 || withFx))
   const current = available.some(v=>v.id===selected) ? selected : 'exposure'
+  const visible = (id:View) => !!visited[id] || current===id
   return <>
     {available.length>1 && <div id="pr-nav" className="pr-nav" role="group" aria-label="风险分析工具">
       {available.map(({id,title,hint,icon:Icon})=><button key={id} data-view={id}
@@ -139,23 +138,25 @@ function Analysis({portfolio}:{portfolio:Portfolio}) {
       </button>)}
     </div>}
     <div id="pr-content">
-      <div className="pr-report" hidden={current!=='exposure'}>
-        {count ? <Results portfolio={portfolio}/> :
-          <p className="pr-box">现金占总资产 100%。当前没有可穿透的证券持仓。{withFx && '可在风险贡献度和历史压力回放中查看汇率影响。'}</p>}
+      <div className="pr-report" hidden={!['exposure','check','simulate'].includes(current)}>
+        {!count && current==='exposure' && <p className="pr-box">现金占总资产 100%。当前没有可穿透的证券持仓。{withFx && '可在风险贡献度和历史压力回放中查看汇率影响。'}</p>}
+        {!!count || visible('check') || visible('simulate') ? <Results portfolio={portfolio} mode={mode} open={open} current={current} simulated={visible('simulate')}/> : null}
       </div>
-      {visited.contribution && (count>0 || withFx) && <div hidden={current!=='contribution'}><RiskContribution portfolio={portfolio} embedded/></div>}
-      {visited.history && (count>0 || withFx) && <div hidden={current!=='history'}><HistoricalReplay portfolio={portfolio}/></div>}
-      {visited.correlation && count>1 && <div hidden={current!=='correlation'}><CorrelationPanel portfolio={portfolio} embedded/></div>}
+      {visible('contribution') && (count>0 || withFx) && <div hidden={current!=='contribution'}><RiskContribution portfolio={portfolio} embedded/></div>}
+      {visible('history') && (count>0 || withFx) && <div hidden={current!=='history'}><HistoricalReplay portfolio={portfolio}/></div>}
+      {visible('correlation') && count>1 && <div hidden={current!=='correlation'}><CorrelationPanel portfolio={portfolio} embedded/></div>}
     </div>
   </>
 }
 
 function Start({mode,reason,example}:{mode:'plan'|'ledger';reason?:string;example:()=>void}) {
+  const [params]=useSearchParams()
+  const view=params.get('view')
   const sample=readPortfolio('example',localDay()).portfolio!
   const rows=[...sample.holdings,{symbol:'现金',value:sample.cash}]
   return <section className="pr-box pr-start">
     <div className="pr-setup">
-      <h2>哪些持仓投向了同一家公司？</h2>
+      <h2>{view==='simulate'?'模拟调仓 · 先选择一组持仓':view==='check'?'组合体检 · 先选择一组持仓':'哪些持仓投向了同一家公司？'}</h2>
       <p>{reason}</p>
       <div className="pr-actions">
         <Link className="pr-primary" to={edit[mode]}><Wallet size={16} aria-hidden="true"/>打开{modes[mode]} <ArrowUpRight size={15} aria-hidden="true"/></Link>
@@ -171,7 +172,7 @@ function Start({mode,reason,example}:{mode:'plan'|'ledger';reason?:string;exampl
         </div>
       })}
       <p>看直接持有的英伟达与三只 ETF 的底层持仓有多少重合。</p>
-      <button onClick={example}>用示例组合体验 <ArrowUpRight size={15} aria-hidden="true"/></button>
+      <button onClick={example}>{view==='simulate'?'用示例模拟调仓':view==='check'?'用示例做体检':'用示例组合体验'} <ArrowUpRight size={15} aria-hidden="true"/></button>
     </aside>
   </section>
 }
@@ -199,7 +200,7 @@ function SourceView({mode,example}:{mode:Mode;example:()=>void}) {
       {!demo && <Link to={edit[mode]}>更新{modes[mode]} ↗</Link>}
       {ageOf(portfolio.asOf,today)>STALE_DAYS && <strong>距估值日已超过 {STALE_DAYS} 天，仅供回看</strong>}
     </div>
-    <Analysis portfolio={portfolio}/>
+    <Analysis key={portfolio.asOf+':'+portfolio.cash+':'+portfolio.holdings.map(h=>h.currency+h.symbol+':'+h.value).join(',')} portfolio={portfolio} mode={mode}/>
   </>
 }
 
@@ -207,10 +208,15 @@ export default function PortfolioRisk() {
   const [params,setParams] = useSearchParams()
   const source = params.get('source')
   const mode = source==='plan'||source==='example'||source==='cross'?source:'ledger'
-  const select = (value:Mode)=>setParams(value==='ledger'?{}:{source:value})
+  const select = (value:Mode)=>{
+    const next=new URLSearchParams(params)
+    if (value==='ledger') next.delete('source')
+    else next.set('source',value)
+    setParams(next)
+  }
   return <Page className="pr-page">
     <header>
-      <h1><PieChart size={22} aria-hidden="true"/>组合底层风险</h1>
+      <div className="pr-meta"><h1><PieChart size={22} aria-hidden="true"/>组合底层风险</h1><Link to="/invest/daily">每日决策中心 ↗</Link></div>
       <p>合并个股与 ETF 中的同一家公司。所有持仓占比均以含现金的总资产为分母。</p>
     </header>
     <div className="pr-sources">
