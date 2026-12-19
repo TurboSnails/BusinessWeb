@@ -2607,3 +2607,5 @@
 .mm-ccc__plot svg, .mm-ccc__plot input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; }
 .mm-ccc__plot input { opacity: 0; cursor: crosshair; }
 .mm-ccc__plot:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mm-ccc__sync { display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; padding:12px 0; }
+.mm-ccc__sync input { padding:7px; max-width:100%; border:1px solid var(--border-subtle); border-radius:6px; color:var(--text-primary); background:var(--bg-primary); }

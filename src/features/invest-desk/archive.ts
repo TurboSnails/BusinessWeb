@@ -1,3 +1,4 @@
+import { moneySchema } from './moneyCredit'
 import { cnContextSchema } from './cnContext'
 import { z } from 'zod'
 import { isCalendarDate } from '../../utils/datasetEnvelope'
@@ -17,6 +18,7 @@ const metric = z.object({
 })
 const internal = text.regex(/^\/(?![/\\])[^\\\s]*$/)
 const snapshot = z.object({
+  money: moneySchema.optional(),
   cnContext: cnContextSchema.optional(),
   mood: z.array(metric).max(4).optional(),
   rotation: z.array(metric).max(4).optional(),

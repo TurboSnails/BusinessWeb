@@ -348,6 +348,14 @@ export const CN_TAB_EXACT = {
   ...ths,
   ...jixing,
   'cn-market-data.json': cnMarketDataSpec,
+  'cn-money-credit.json': tab({
+    frequency: 'monthly', calendar: 'days', expectedLagDays: 50, indent: 2,
+    units: { 'years.*.months[][1..3]': '亿元（社融增量、企事业单位中长期贷款余额、住户中长期贷款余额）', 'gdp.*': '亿元' },
+    fallbackSources: [
+      { id: 'pbc', url: 'https://www.pbc.gov.cn/diaochatongjisi/116219/index.html' },
+      { id: 'gdp', url: 'https://data.eastmoney.com/cjsj/gdp.html' },
+    ],
+  }),
   'cn-market-slices.json': cnMarketSlicesSpec,
   'market-mood.json': tab({ units: moodUnits }),
   'market-mood-margin.json': tab({

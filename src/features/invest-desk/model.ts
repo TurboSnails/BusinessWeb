@@ -1,3 +1,4 @@
+import { buildMoneyCredit, type MoneyCredit } from './moneyCredit'
 import { readCnContext, type CnContext } from './cnContext'
 import { loadDataJson } from '../../utils/dataJson'
 import { isCalendarDate } from '../../utils/datasetEnvelope'
@@ -26,6 +27,7 @@ export const inputs: Record<Market, string[]> = {
   hk: ['macro-hk', 'index-history', 'market-cycle-breadth-history', 'market-cycle-hk-pe-history', 'cycle-hk-south', 'market-cycle'],
 }
 export type Board = {
+  money?: MoneyCredit
   cnContext?: CnContext
   stress?: StressSnapshot | null
   mood?: Metric[]
@@ -83,12 +85,13 @@ export function makeBoard(market: Market, day: string, data: Datasets): Board {
   const activity = safeRun(()=>tape(market,data,day))
   const rotation = market==='qqq' ? safeRun(()=>techRotation(data['tech-etf-compare'],day)) : undefined
   const cnContext = market === 'cn' ? readCnContext(data['cn-desk-context'], day) : undefined
-  return { cnContext, mood, activity, rotation, market, fund: market === 'us' ? 'SPY' : market === 'qqq' ? 'QQQ' : undefined, day, daily, readings, unavailable: [...inputs[market],...tapeInputs[market]].filter(key => !data[key]) }
+  const money = market === 'cn' ? buildMoneyCredit(data, day) : undefined
+  return { money, cnContext, mood, activity, rotation, market, fund: market === 'us' ? 'SPY' : market === 'qqq' ? 'QQQ' : undefined, day, daily, readings, unavailable: [...inputs[market],...tapeInputs[market]].filter(key => !data[key]) }
 }
 export async function loadBoards(which: Market | 'global', day: string, signal: AbortSignal, fresh = false) {
   const selected = which === 'global' ? regions : [which]
   const data: Datasets = {}
-  await Promise.all([...new Set([...selected.flatMap(m => [...inputs[m],...tapeInputs[m]]), 'stress-signal', ...(which === 'cn' ? ['cn-desk-context'] : [])])].map(async key => {
+  await Promise.all([...new Set([...selected.flatMap(m => [...inputs[m],...tapeInputs[m]]), 'stress-signal', ...(which === 'cn' ? ['cn-desk-context','cn-money-credit'] : [])])].map(async key => {
     try {
       const raw = await loadDataJson(key + '.json', { signal, fresh, timeoutMs: 14000 })
       const fields = object(raw)
