@@ -1,5 +1,6 @@
 // 宏观大师板块的实时读数（manager 定接口；本文件实现 loadReadings）
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { useCccHistory, type CccHistory } from './cccHistory'
 import { buildAdvDecMetrics, parseAdvDec } from '../us-market/advDec'
 import { weekStart } from '../us-market/chartSeries'
 import { isCopperStale } from '../us-market/copper'
@@ -27,6 +28,7 @@ export type ReadingsState =
   | { state: 'error'; message: string }
   | {
     state: 'ok'
+    cccHistory?: CccHistory
     readings: Partial<Record<ReadingKey, Reading | null>>
     asOf: string
     failedSources?: string[]
@@ -1700,7 +1702,7 @@ function buildSeriesMap(input: {
   posture?: PostureFile
   asOf: string
 }): SeriesMap {
-  const { s, m, slices, rates, posture, asOf } = input
+  const { s, m, f, slices, rates, posture, asOf } = input
   const us = (key: string) => recent(asPointList(s[key]?.history).points, asOf)
   const macro = (key: string) => recent(macroPoints((m as Record<string, SeriesData> | undefined)?.[key]), asOf)
   const component = (id: string) => {
@@ -1711,6 +1713,8 @@ function buildSeriesMap(input: {
   const out: SeriesMap = {
     spx: recent(slicePoints(slices, 'spx').points, asOf),
     hySpread: newerSeries(us('hyDaily'), macro('hy')),
+    // 保留公开 CCC 样本以核对本机补档，私有历史不写入共享序列。
+    cccSpread: sanitizePoints(asPointList(f.cccSpread?.history).points, asOf),
     tenYear: newerSeries(us('tenYearDaily'), macro('tenYear')),
     realYield10: recent(realYieldHistory(rates, asOf), asOf),
     forwardPe: recent(peAll, asOf),
@@ -1824,7 +1828,23 @@ export function useReadings(): ReadingsState {
       .catch(error => { if (alive) setState({ state: 'error', message: error instanceof Error ? error.message : '数据加载失败' }) })
     return () => { alive = false }
   }, [])
-  return state
+  const cccHistory = useCccHistory(state.state === 'ok' ? state.series?.cccSpread : undefined)
+  return useMemo(() => {
+    if (state.state !== 'ok' || !cccHistory) return state
+    const ccc = state.readings.cccSpread
+    const sample = cccHistory.data
+    if (!ccc || !sample || ccc.percentile !== undefined) return { ...state, cccHistory }
+    const { weeks, percentile } = sample
+    const cccSpread: Reading = {
+      ...ccc,
+      weeklyPosition: { percentile, since: weeks[0][0].slice(0, 7), weeks: weeks.length, decade: true },
+      note: mergeNote(
+        `本机用 Equibles 存档补齐 FRED 同一序列。近 10 年每周取最后一条有效读数，共 ${weeks.length} 周，当前位于第 ${percentile} 百分位`,
+        ccc.prior && directionNote(ccc.prior.date, 'daily'),
+      ),
+    }
+    return { ...state, cccHistory, readings: { ...state.readings, cccSpread } }
+  }, [state, cccHistory])
 }
 
 /** 测试与总览主题表共用的指标主题分组 */

@@ -58,7 +58,7 @@ export function formatHistoryPosition(reading: HistoryReading): string[] {
   }
   if (!parts.length && reading.weeklyPosition) {
     const { since, weeks, percentile } = reading.weeklyPosition
-    parts.push(`${since} 起，${weeks} 周样本，第 ${percentile} 百分位`)
+    parts.push(`${reading.weeklyPosition.decade ? '近 10 年，' : ''}${since} 起，${weeks} 周样本，第 ${percentile} 百分位`)
   }
   return parts
 }
@@ -105,7 +105,7 @@ export function historyBarModel(reading: HistoryReading): HistoryBarModel | null
     return {
       percentile,
       label: `第 ${percentile} 百分位`,
-      window: `${since} 起 · ${weeks} 周样本`,
+      window: reading.weeklyPosition.decade ? `近 10 年 · ${weeks} 周样本` : `${since} 起 · ${weeks} 周样本`,
       ariaLabel: formatHistoryPosition(reading)[0],
     }
   }

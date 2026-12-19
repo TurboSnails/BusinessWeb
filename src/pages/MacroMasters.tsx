@@ -121,6 +121,7 @@ function NineMasters({ tabs }: { tabs: React.ReactNode }): JSX.Element {
         <OverviewMasters takes={view?.masters} staticOnly={!view} />
 
         <OverviewCompare
+          cccHistory={readings.state === 'ok' ? readings.cccHistory : undefined}
           map={map}
           loading={loading}
           failedSources={failedSources}

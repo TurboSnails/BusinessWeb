@@ -89,8 +89,8 @@ export type Reading = {
   percentileYears?: number
   /** 分位按可得历史的月度样本计算时，样本起始月 YYYY-MM（如前瞻市盈率 2016-12）；页面写"YYYY-MM 起样本" */
   percentileSince?: string
-  /** ICE 信用序列的短期周样本，仅供展示，不参与长期分位或策略判断。 */
-  weeklyPosition?: { percentile: number; since: string; weeks: number }
+  /** ICE 信用序列的周样本，仅供展示，不参与长期分位或策略判断。 */
+  weeklyPosition?: { percentile: number; since: string; weeks: number; decade?: boolean }
   /** 全部可得历史上的分位 0–100（原生频率）；历史不足 30 年时省略。估值、信用这类长周期读数用它，不用近 10 年分位 */
   longPercentile?: number
   /** 长历史分位的起始年份，如 1900 */

@@ -24,6 +24,8 @@ import {
   scrollToId,
   useExpandSet,
 } from './OverviewExpand'
+import type { CccHistory } from './cccHistory'
+import CccHistoryPanel from './CccHistoryPanel'
 import OverviewHistoryBar from './OverviewHistoryBar'
 import { useOverviewJump } from './OverviewJump'
 import { MASTERS, indicatorCoverage } from './masters'
@@ -130,6 +132,7 @@ function ReadingPanel({
             src.label
           )}
         </p>
+        {keyName === 'cccSpread' && <Link to="/invest/macro-masters?theme=credit#mm-compare">管理本机十年历史</Link>}
       </PanelCol>
       <PanelCol title="谁在看">
         {direct.length > 0 && (
@@ -161,11 +164,13 @@ function ReadingPanel({
 }
 
 export default function OverviewCompare({
+  cccHistory,
   map,
   loading,
   failedSources,
   dimensions,
 }: {
+  cccHistory?: CccHistory
   map: Map
   loading: boolean
   failedSources: string[]
@@ -340,6 +345,10 @@ export default function OverviewCompare({
           </select>
         </label>
       </div>
+
+      {themeParam === 'credit' && cccHistory && visibleThemes.some(t => t.keys.includes('cccSpread')) && (
+        <CccHistoryPanel history={cccHistory} />
+      )}
 
       {selectedMaster && selectedCoverage && (
         <div className="mm-compare__coverage">

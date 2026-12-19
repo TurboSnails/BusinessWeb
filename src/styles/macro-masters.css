@@ -2580,3 +2580,30 @@
     font-size: 11.5px;
   }
 }
+
+.mm-ccc {
+  margin: 12px 0 18px;
+  padding: 14px 16px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+}
+.mm-ccc strong { color: var(--text-primary); font-size: 14px; }
+.mm-ccc__line, .mm-ccc__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+}
+.mm-ccc__actions a { color: var(--accent-ink, var(--accent)); }
+.mm-ccc [role="status"] { margin-top: 6px; }
+.mm-ccc [role="alert"] { color: var(--text-primary); font-weight: 600; }
+.mm-ccc__chart { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border-subtle); font-size: 12px; }
+.mm-ccc__plot { position: relative; height: 110px; margin: 6px 0; color: var(--accent); }
+.mm-ccc__plot svg, .mm-ccc__plot input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; }
+.mm-ccc__plot input { opacity: 0; cursor: crosshair; }
+.mm-ccc__plot:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
