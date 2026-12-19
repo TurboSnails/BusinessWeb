@@ -5,7 +5,7 @@ import { mkdir, readFile, writeFile, rename } from 'node:fs/promises'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { cnEntries, hkEntries } from '../server/valuation/data/eastmoney.mjs'
-import { annualFact } from '../server/valuation/data/normalize.mjs'
+import { buildTtm, collectUsFacts, sicFinancialKind, sicIndustry } from './lib/sec-facts.mjs'
 import { envelopeFor } from './lib/dataset-specs.mjs'
 import { cnExchangeOf, toTencentSymbol, toYahooSymbol } from './lib/security-id.mjs'
 import { fcff, shieldTaxRate } from './lib/fcf.mjs'
@@ -183,20 +183,6 @@ export function parseQuotes(text) {
 // ---------- 最近一期（TTM 与最新资产负债表，4.3） ----------
 /** 去年同期的报告期：2026-09-30 → 2025-09-30（2 月 29 日按 28 日） */
 export const priorYearDate = d => `${Number(d.slice(0, 4)) - 1}-${d.slice(5) === '02-29' ? '02-28' : d.slice(5)}`
-/** 滚动 12 个月 = 最近财年 + 本年累计 − 去年同期累计；任一缺失返回 null（缺失不当 0） */
-export const ttmOf = (annual, ytd, priorYtd) => [annual, ytd, priorYtd].every(v => v != null && Number.isFinite(v)) ? annual + ytd - priorYtd : null
-/**
- * 由财年值与两期累计值算 TTM。经营现金流、资本开支任一算不出就不出 TTM；
- * 股权激励、经营活动已付利息在财年有值而 TTM 算不出时也不出（否则 TTM 会比年报口径少扣一项）。
- */
-export function buildTtm(end, fy0, cur, prior) {
-  const t = k => ttmOf(fy0?.[k] ?? null, cur?.[k] ?? null, prior?.[k] ?? null)
-  const out = { end, revenue: t('revenue'), ocf: t('ocf'), capex: t('capex'), sbc: t('sbc'), interestInOcf: t('interestInOcf'), ni: t('ni') }
-  if (out.ocf == null || out.capex == null) return null
-  for (const k of ['sbc', 'interestInOcf']) if (fy0?.[k] != null && fy0[k] !== 0 && out[k] == null) return null
-  if (fy0?.interestInOcf === 0 && out.interestInOcf == null) out.interestInOcf = 0
-  return out
-}
 
 // ---------- A 股 ----------
 const CN_BORROWINGS = ['SHORT_LOAN', 'LONG_LOAN', 'BOND_PAYABLE', 'NONCURRENT_LIAB_1YEAR', 'LEASE_LIAB']
@@ -424,146 +410,9 @@ export function hkInterim(rows, fyEnd, flows) {
 }
 
 // ---------- 美股（SEC companyfacts） ----------
-const SEC = {
-  revenue: ['RevenueFromContractWithCustomerExcludingAssessedTax', 'Revenues', 'SalesRevenueNet'],
-  ocf: ['NetCashProvidedByUsedInOperatingActivities'],
-  capex: ['PaymentsToAcquirePropertyPlantAndEquipment', 'PaymentsToAcquireProductiveAssets'],
-  da: ['DepreciationDepletionAndAmortization', 'DepreciationAndAmortization', 'DepreciationAmortizationAndAccretionNet'],
-  sbc: ['ShareBasedCompensation', 'AllocatedShareBasedCompensationExpense'],
-  // 美国会计准则把已付利息列在经营活动：加回税后已付利息才是 FCFF；未披露已付利息时用利息支出近似
-  interestInOcf: ['InterestPaidNet', 'InterestPaid', 'InterestExpense', 'InterestExpenseNonoperating', 'InterestExpenseDebt'],
-  ni: ['NetIncomeLoss'],
-}
-/** 10-Q 的本财年累计期间：开始于最近财年末之后 10 天内的最新一期（≥ 80 天），以及起止各早约一年的去年同期 */
-export function secYtdWindow(fact, asOf, currency, fyEnd) {
-  const days = (a, b) => (Date.parse(a) - Date.parse(b)) / 864e5
-  const rows = (fact?.units?.[currency] ?? []).filter(r => r.start && r.end && r.filed <= asOf && Number.isFinite(r.val) && /^10-Q/.test(r.form ?? ''))
-  const cur = rows.filter(r => days(r.start, fyEnd) > 0 && days(r.start, fyEnd) <= 10 && days(r.end, r.start) >= 80)
-    .sort((a, b) => b.end.localeCompare(a.end) || b.filed.localeCompare(a.filed))[0]
-  if (!cur) return null
-  const prior = rows.find(r => Math.abs(days(cur.start, r.start) - 365) <= 10 && Math.abs(days(cur.end, r.end) - 365) <= 10 && Math.abs(days(r.end, r.start) - days(cur.end, cur.start)) <= 10)
-  return prior ? { start: cur.start, end: cur.end, priorStart: prior.start, priorEnd: prior.end } : null
-}
-/** 某个确切期间（start～end）的值，多个标签按顺序取第一个有值的；同一期间多次申报取最新 */
-export function secPeriodValue(gaap, tags, asOf, currency, start, end) {
-  for (const tag of tags) {
-    const r = (gaap[tag]?.units?.[currency] ?? []).filter(x => x.start === start && x.end === end && x.filed <= asOf && Number.isFinite(x.val)).sort((a, b) => b.filed.localeCompare(a.filed))[0]
-    if (r) return r.val
-  }
-  return null
-}
-/** 财年末时点值（资产负债表），多个标签按顺序 */
-function secInstantAt(gaap, tags, asOf, currency, end) {
-  for (const tag of tags) {
-    const r = (gaap[tag]?.units?.[currency] ?? []).filter(x => !x.start && x.end === end && x.filed <= asOf && Number.isFinite(x.val)).sort((a, b) => b.filed.localeCompare(a.filed))[0]
-    if (r) return r.val
-  }
-  return null
-}
-/**
- * SEC SIC 行业代码 → 金融企业类别。60–63（存款机构、信贷机构、证券经纪、保险）按金融企业处理，改用 PB-ROE / 股息模型（4.6）；
- * 67 控股与投资公司、65 房地产不算。
- */
-export function sicFinancialKind(sic) {
-  const n = Math.floor(Number(sic))
-  if (!(n >= 6000 && n < 6400)) return null
-  return n < 6100 ? '银行' : n < 6200 ? '金融' : n < 6300 ? '证券' : '保险'
-}
-/** Fiscal-year values from annual reports only: 10-Q filings also carry 12-month periods ending at quarter ends. */
-function secAnnual(fact, asOf, currency) {
-  const out = new Map()
-  const rows = (fact?.units?.[currency] ?? []).filter(r => r.fp === 'FY' && /^(10-K|20-F|40-F)/.test(r.form ?? '') && r.filed <= asOf && Number.isFinite(r.val)
-    && r.start && (Date.parse(r.end) - Date.parse(r.start)) / 864e5 >= 330 && (Date.parse(r.end) - Date.parse(r.start)) / 864e5 <= 380)
-  for (const r of rows.sort((a, b) => a.filed.localeCompare(b.filed))) out.set(r.end, r.val)
-  return out
-}
-/** Fiscal year end -> value, merged across tags (companies switch tags over time), in one reporting currency. */
-function secSeries(gaap, tags, asOf, currency) {
-  const out = new Map()
-  for (const tag of tags) for (const [end, v] of secAnnual(gaap[tag], asOf, currency)) if (!out.has(end)) out.set(end, v)
-  return out
-}
-function reportingCurrency(gaap, asOf) {
-  for (const tags of [SEC.revenue, SEC.ocf]) for (const tag of tags) for (const unit of Object.keys(gaap[tag]?.units ?? {})) if (/^[A-Z]{3}$/.test(unit) && secAnnual(gaap[tag], asOf, unit).size) return unit
-  return null
-}
-const secLatest = (gaap, tags, asOf, instant = false) => {
-  for (const tag of tags) { const f = annualFact(gaap[tag], asOf, { instant }); if (f) return f }
-  return null
-}
-export function secShares(dei) {
-  const rows = Object.values(dei?.EntityCommonStockSharesOutstanding?.units ?? {}).flat().filter(r => Number.isFinite(r.val))
-  if (!rows.length) return null
-  const filed = rows.map(r => r.filed).sort().at(-1)
-  const latest = rows.filter(r => r.filed === filed)
-  const end = latest.map(r => r.end).sort().at(-1)
-  return { value: latest.filter(r => r.end === end).reduce((s, r) => s + r.val, 0), date: end, classes: latest.filter(r => r.end === end).length }
-}
-export function collectUsFacts(raw, asOf) {
-  const gaap = raw.facts?.['us-gaap']
-  if (!gaap) throw new Error('无 US-GAAP 财报（可能为 IFRS 外国发行人）')
-  const currency = reportingCurrency(gaap, asOf)
-  if (!currency) throw new Error('SEC 无年度营收或经营现金流')
-  const series = Object.fromEntries(Object.entries(SEC).map(([k, tags]) => [k, secSeries(gaap, tags, asOf, currency)]))
-  const ends = [...series.revenue.keys(), ...series.ocf.keys()].filter((d, i, a) => a.indexOf(d) === i).sort().reverse().slice(0, YEARS)
-  if (!ends.length) throw new Error('SEC 无年度营收或经营现金流')
-  const equityTags = ['StockholdersEquity'], preferredTags = ['PreferredStockValue']
-  const years = ends.map(d => {
-    const eq = secInstantAt(gaap, equityTags, asOf, currency, d)
-    return {
-      fy: d, revenue: series.revenue.get(d) ?? null, ocf: series.ocf.get(d) ?? null, capex: series.capex.get(d) ?? null, da: series.da.get(d) ?? null, sbc: series.sbc.get(d) ?? null,
-      interestInOcf: series.interestInOcf.get(d) ?? null, ni: series.ni.get(d) ?? null, equity: eq == null ? null : eq - (secInstantAt(gaap, preferredTags, asOf, currency, d) ?? 0),
-    }
-  })
-  let bsDate = ends[0]
-  const L = (tags, instant = true) => {
-    if (!instant) { for (const tag of tags) { const v = secAnnual(gaap[tag], asOf, currency).get(ends[0]); if (v != null) return v } return null }
-    // 逐个标签找：第一个标签停在多年前时，不能挡住后面仍在更新的标签；时点值取最新一期（10-Q 季末也算）
-    for (const tag of tags) {
-      const f = secLatest(gaap, [tag], asOf, true)
-      if (f?.currency === currency && (Date.parse(ends[0]) - Date.parse(f.periodEnd)) / 864e5 <= 120) { if (f.periodEnd > bsDate) bsDate = f.periodEnd; return f.value }
-    }
-    return null
-  }
-  const notes = []
-  const longTerm = L(['LongTermDebt']) ?? sumOrNull([L(['LongTermDebtNoncurrent']), L(['LongTermDebtCurrent'])])
-    ?? sumOrNull([L(['LongTermDebtAndCapitalLeaseObligations']), L(['LongTermDebtAndCapitalLeaseObligationsCurrent'])]) ?? L(['DebtAndCapitalLeaseObligations'])
-  // 一个债务标签都没有时记为缺失（不按 0 计），自动估值标数据不全
-  const debt = sumOrNull([longTerm, L(['CommercialPaper']), L(['ShortTermBorrowings'])])
-  notes.push('有息负债 = 长期债务（含一年内到期）+ 商业票据 + 短期借款；不含经营租赁，XBRL 标签由公司自选，可能有遗漏')
-  if (debt == null) notes.push('未取到任何债务标签：有息负债记为缺失（不按 0 计），自动估值标数据不全')
-  // 最近一期：10-Q 本财年累计 → TTM；20-F/40-F 外国发行人没有 10-Q，只用年报
-  let ttm = null
-  const win = SEC.ocf.map(tag => secYtdWindow(gaap[tag], asOf, currency, ends[0])).find(Boolean)
-  if (win) {
-    const at = (s, e) => Object.fromEntries(['revenue', 'ocf', 'capex', 'sbc', 'interestInOcf', 'ni'].map(k => [k, secPeriodValue(gaap, SEC[k], asOf, currency, s, e)]))
-    ttm = buildTtm(win.end, years[0], at(win.start, win.end), at(win.priorStart, win.priorEnd))
-  }
-  const dpsRow = ['CommonStockDividendsPerShareDeclared', 'CommonStockDividendsPerShareCashPaid'].map(tag => secAnnual(gaap[tag], asOf, `${currency}/shares`).get(ends[0])).find(v => v != null && v > 0)
-  const equityNow = L(equityTags)
-  const marketable = sumOrNull([L(['MarketableSecuritiesCurrent', 'AvailableForSaleSecuritiesDebtSecuritiesCurrent', 'ShortTermInvestments']), L(['MarketableSecuritiesNoncurrent', 'AvailableForSaleSecuritiesDebtSecuritiesNoncurrent'])])
-  let shares = secShares(raw.facts?.dei)
-  if (shares?.classes > 1) notes.push(`股本为 ${shares.classes} 类普通股合计`)
-  if (!shares) {
-    const diluted = secLatest(gaap, ['WeightedAverageNumberOfDilutedSharesOutstanding'], asOf, false)
-    if (diluted) { shares = { value: diluted.value, date: diluted.periodEnd, classes: 1 }; notes.push('封面未披露流通股数，按最近财年加权平均稀释股数') }
-  }
-  const ebit = L(['OperatingIncomeLoss'], false), da = L(['DepreciationDepletionAndAmortization', 'DepreciationAndAmortization', 'DepreciationAmortizationAndAccretionNet'], false)
-  return {
-    currency, filingCurrency: currency, financial: false, orgType: '', years, notes, ttm,
-    dps: dpsRow != null ? { value: dpsRow, currency, fy: ends[0] } : null,
-    latest: {
-      fy: ends[0], bsDate, equity: equityNow == null ? null : equityNow - (L(preferredTags) ?? 0),
-      minority: L(['MinorityInterest']), cash: L(['CashAndCashEquivalentsAtCarryingValue', 'CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents']), investments: marketable, debt,
-      shares: shares?.value ?? null, interest: L(['InterestExpense', 'InterestExpenseNonoperating', 'InterestExpenseDebt'], false),
-      pretax: L(['IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest', 'IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments'], false),
-      tax: L(['IncomeTaxExpenseBenefit'], false), ebitda: ebit != null && da != null ? ebit + da : null, netIncome: L(['NetIncomeLoss'], false),
-    },
-  }
-}
-// SEC SIC 过细（苹果单独一类），按三位数归并为常见行业，未列出的用英文描述
-const SIC3 = { 737: '软件与互联网服务', 738: '商业服务', 734: '商业服务', 736: '人力资源服务', 739: '商业服务', 367: '半导体与电子元件', 357: '计算机与外设', 366: '通信设备', 283: '医药与生物科技', 384: '医疗器械', 382: '仪器仪表', 481: '电信服务', 483: '广播电视', 484: '有线与付费电视', 491: '电力', 492: '燃气', 493: '公用事业', 591: '药店', 596: '电商与零售', 531: '百货零售', 533: '综合零售', 541: '食品零售', 581: '餐饮', 701: '酒店', 451: '航空', 401: '铁路', 421: '货运物流', 731: '广告与营销', 781: '影视娱乐', 794: '娱乐服务', 801: '医疗服务', 806: '医院', 873: '研发与检测服务', 874: '咨询与外包服务', 371: '汽车', 372: '航空航天', 353: '工程机械', 356: '通用机械', 358: '暖通与制冷设备', 208: '饮料', 209: '食品', 284: '日化', 291: '能源', 131: '油气开采', 138: '油气服务', 671: '控股公司', 679: '投资控股', 602: '银行', 621: '证券', 631: '保险', 651: '房地产' }
-export const sicIndustry = (sic, description) => { const n = Math.floor(Number(sic) / 10); return SIC3[n] ?? (description || null) }
+// 解析逻辑在共用模块 scripts/lib/sec-facts.mjs（与全市场选股器共用），此处只取数
+export { buildTtm, collectUsFacts, secPeriodValue, secShares, secYtdWindow, sicFinancialKind, sicIndustry, ttmOf } from './lib/sec-facts.mjs'
+
 let tickerMap
 export async function collectUs(code, http, asOf) {
   tickerMap ??= http.json('https://www.sec.gov/files/company_tickers.json', { headers: { 'User-Agent': SEC_UA } })

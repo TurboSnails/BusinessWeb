@@ -323,6 +323,33 @@ const corporateActionsSpec = {
   }),
 }
 
+// ---------------------------------------------------------------- 全市场选股器（美股 SEC 财报，openspec add-global-screener）
+
+// asOf = edgarCutoff（EDGAR 每日索引连续已核对的最后一个营业日，即状态文件的水位），不是生成时间。
+// 营业日按 SEC（联邦假日）口径，与 NYSE 交易日不同，所以按日历日计滞后：expectedLagDays 4 覆盖周末与 SEC 假日。
+const SEC_SOURCES = [
+  { id: 'sec-edgar-companyfacts', url: 'https://data.sec.gov/api/xbrl/companyfacts/', fetchedAt: null },
+  { id: 'sec-edgar-submissions', url: 'https://data.sec.gov/submissions/', fetchedAt: null },
+  { id: 'sec-edgar-daily-index', url: 'https://www.sec.gov/Archives/edgar/daily-index/', fetchedAt: null },
+  { id: 'sec-company-tickers-exchange', url: 'https://www.sec.gov/files/company_tickers_exchange.json', fetchedAt: null },
+]
+/** 有财报行占比低于它（剔除空壳后）记 partial，与 design 第 5 节覆盖门槛一致 */
+export const SCREENER_MIN_COVERAGE = 0.9
+const screenerSpec = (units, status) => ({
+  shape: 'inline', schemaVersion: 1, frequency: 'daily', calendar: 'days', expectedLagDays: 4, currency: null, indent: 0, units,
+  derive: body => ({ asOf: body?.edgarCutoff ?? null, source: SEC_SOURCES, status: status(body) }),
+})
+const screenerFundamentalsSpec = screenerSpec({
+  'rows.v.*': '金额为报告币种元（见 rows.reportCcy）；股数为股；每股为报告币种元；publicFloat 为美元；比例为小数',
+  'rows.periodEnd': 'YYYY-MM-DD（最近资产负债表日）', 'rows.ttmEnd': 'YYYY-MM-DD（TTM 截止日）', 'rows.flags': '位掩码（src/features/screener/types.ts SCREENER_FLAG）',
+}, body => {
+  const u = body?.universe
+  return u && u.total > 0 && u.withFinancials / u.total >= SCREENER_MIN_COVERAGE ? 'complete' : 'partial'
+})
+const screenerSecuritiesSpec = screenerSpec({
+  'rows.shares': '股（该类别在外普通股）；ADS 行为 null', 'rows.underlyingPerUnit': '每份 ADS 代表的普通股数，或未上市类别每股可转换的股数', 'rows.sharesAsOf': 'YYYY-MM-DD（封面口径日）',
+}, () => 'complete')
+
 // ---------------------------------------------------------------- 注册表
 
 const EXACT = {
@@ -342,6 +369,8 @@ const EXACT = {
   'fx.json': fxSpec,
   'qdii-funds.json': qdiiFundsSpec,
   'corporate-actions.json': corporateActionsSpec,
+  'screener/us-fundamentals.json': screenerFundamentalsSpec,
+  'screener/us-securities.json': screenerSecuritiesSpec,
   // A 股三方平台页签（开盘啦、同花顺、今天几星、中国市场、短线情绪、ETF）：规则在 dataset-specs-cn-tabs.mjs
   ...CN_TAB_EXACT,
 }

@@ -1,0 +1,128 @@
+{
+  "note": "估值列数值夹具（design 第 4.1 节发行人市值规则 1～6；LIC-USQ 前不接数据）。生成端参考实现 scripts/lib/screener/fields.mjs 与前端 metrics.ts 都必须对本文件得出相同结果。所有价格、股数、汇率为合成数值，不是行情。mcap 为美元；倍数分母把报告币种折成美元一次。variants：只改主证券（primary）后市值必须不变。",
+  "fxUsd": { "USD": 1, "HKD": 0.128, "TWD": 0.031 },
+  "cases": [
+    {
+      "name": "多类股含未上市类别（Alphabet 结构）",
+      "quoteDate": "2026-12-18",
+      "securities": [
+        { "id": "US.GOOGL", "kind": "common", "listed": true, "quoteCcy": "USD", "shares": 5800000000, "sharesAsOf": "2026-10-20", "underlyingPerUnit": 1, "convertsTo": null, "primary": true },
+        { "id": "US.GOOG", "kind": "common", "listed": true, "quoteCcy": "USD", "shares": 5400000000, "sharesAsOf": "2026-10-20", "underlyingPerUnit": 1, "convertsTo": null, "primary": false },
+        { "id": "US.CIK0001652044.CLASS-B", "kind": "unlisted-common", "listed": false, "quoteCcy": null, "shares": 860000000, "sharesAsOf": "2026-10-20", "underlyingPerUnit": 1, "convertsTo": "US.GOOGL", "primary": false }
+      ],
+      "quotes": { "US.GOOGL": { "close": 300, "quoteCcy": "USD", "splitsSinceSharesAsOf": 1 }, "US.GOOG": { "close": 301, "quoteCcy": "USD", "splitsSinceSharesAsOf": 1 } },
+      "fundamentals": { "reportCcy": "USD", "flags": 0, "v": { "netIncome": 120000000000, "revenue": 400000000000, "equity": 350000000000 } },
+      "expect": { "mcap": 3623400000000, "reason": null, "metrics": { "pe": 30.195, "ps": 9.0585, "pb": 10.352571428571428 } },
+      "variants": [{ "primary": "US.GOOG" }]
+    },
+    {
+      "name": "两个上市普通股类别（Berkshire 结构）",
+      "quoteDate": "2026-12-18",
+      "securities": [
+        { "id": "US.BRK-A", "kind": "common", "listed": true, "quoteCcy": "USD", "shares": 550000, "sharesAsOf": "2026-10-20", "underlyingPerUnit": 1, "convertsTo": null, "primary": false },
+        { "id": "US.BRK-B", "kind": "common", "listed": true, "quoteCcy": "USD", "shares": 1400000000, "sharesAsOf": "2026-10-20", "underlyingPerUnit": 1, "convertsTo": null, "primary": true }
+      ],
+      "quotes": { "US.BRK-A": { "close": 700000, "quoteCcy": "USD", "splitsSinceSharesAsOf": 1 }, "US.BRK-B": { "close": 466.67, "quoteCcy": "USD", "splitsSinceSharesAsOf": 1 } },
+      "expect": { "mcap": 1038338000000, "reason": null },
+      "variants": [{ "primary": "US.BRK-A" }]
+    },
+    {
+      "name": "ADS、报告币种新台币（TSM 结构）：市值 = ADS 价格 ÷ 5 × 普通股总数；倍数分母只把新台币折成美元一次",
+      "quoteDate": "2026-12-18",
+      "securities": [
+        { "id": "US.CIK0001046179.ORDINARY", "kind": "common", "listed": false, "quoteCcy": null, "shares": 25930000000, "sharesAsOf": "2026-11-30", "underlyingPerUnit": 1, "convertsTo": null, "primary": false },
+        { "id": "US.TSM", "kind": "ads", "listed": true, "quoteCcy": "USD", "shares": null, "sharesAsOf": null, "underlyingPerUnit": 5, "convertsTo": "US.CIK0001046179.ORDINARY", "primary": true }
+      ],
+      "quotes": { "US.TSM": { "close": 250, "quoteCcy": "USD", "splitsSinceSharesAsOf": 1, "high52": 300, "ma200": 200 } },
+      "fundamentals": { "reportCcy": "TWD", "flags": 16, "v": { "netIncome": 1700000000000, "revenue": 3800000000000, "equity": 5000000000000, "totalDebt": 900000000000, "cashAndSti": 2500000000000, "minority": 30000000000, "preferred": null, "operatingIncome": 2000000000000, "fcf": 900000000000, "dividendsPaid": 450000000000 } },
+      "primaryQuote": "US.TSM",
+      "expect": {
+        "mcap": 1296500000000, "reason": null,
+        "metrics": { "mcap": 1296500000000, "pe": 24.601518026565465, "ps": 11.005942275042445, "pb": 8.364516129032258, "evEbit": 20.126290322580645, "fcfYield": 0.021519475510991133, "divYield": 0.010759737755495566, "pctFrom52wHigh": -0.16666666666666663, "vsMa200": 0.25 },
+        "notEqual": { "pe": 0.7626470588235294 }
+      },
+      "variants": [{ "primary": "US.CIK0001046179.ORDINARY" }]
+    },
+    {
+      "name": "ADS 去重：同一普通股类别既有 ADS 又有美国上市原股，只用原股价格计一次，与主证券无关",
+      "quoteDate": "2026-12-18",
+      "securities": [
+        { "id": "US.ORDX", "kind": "common", "listed": true, "quoteCcy": "USD", "shares": 1000000000, "sharesAsOf": "2026-11-30", "underlyingPerUnit": 1, "convertsTo": null, "primary": false },
+        { "id": "US.ADSX", "kind": "ads", "listed": true, "quoteCcy": "USD", "shares": null, "sharesAsOf": null, "underlyingPerUnit": 2, "convertsTo": "US.ORDX", "primary": true }
+      ],
+      "quotes": { "US.ORDX": { "close": 10, "quoteCcy": "USD", "splitsSinceSharesAsOf": 1 }, "US.ADSX": { "close": 21, "quoteCcy": "USD", "splitsSinceSharesAsOf": 1 } },
+      "expect": { "mcap": 10000000000, "reason": null },
+      "variants": [{ "primary": "US.ORDX" }]
+    },
+    {
+      "name": "类别报价币种不同：逐类别折成美元再相加",
+      "quoteDate": "2026-12-18",
+      "securities": [
+        { "id": "US.MIXA", "kind": "common", "listed": true, "quoteCcy": "USD", "shares": 1000000000, "sharesAsOf": "2026-11-30", "underlyingPerUnit": 1, "convertsTo": null, "primary": true },
+        { "id": "US.MIXH", "kind": "common", "listed": true, "quoteCcy": "HKD", "shares": 500000000, "sharesAsOf": "2026-11-30", "underlyingPerUnit": 1, "convertsTo": null, "primary": false }
+      ],
+      "quotes": { "US.MIXA": { "close": 20, "quoteCcy": "USD", "splitsSinceSharesAsOf": 1 }, "US.MIXH": { "close": 100, "quoteCcy": "HKD", "splitsSinceSharesAsOf": 1 } },
+      "expect": { "mcap": 26400000000, "reason": null },
+      "variants": [{ "primary": "US.MIXH" }]
+    },
+    {
+      "name": "类别报价币种不同且缺汇率 → null",
+      "quoteDate": "2026-12-18",
+      "fxOmit": ["HKD"],
+      "securities": [
+        { "id": "US.MIXA", "kind": "common", "listed": true, "quoteCcy": "USD", "shares": 1000000000, "sharesAsOf": "2026-11-30", "underlyingPerUnit": 1, "convertsTo": null, "primary": true },
+        { "id": "US.MIXH", "kind": "common", "listed": true, "quoteCcy": "HKD", "shares": 500000000, "sharesAsOf": "2026-11-30", "underlyingPerUnit": 1, "convertsTo": null, "primary": false }
+      ],
+      "quotes": { "US.MIXA": { "close": 20, "quoteCcy": "USD", "splitsSinceSharesAsOf": 1 }, "US.MIXH": { "close": 100, "quoteCcy": "HKD", "splitsSinceSharesAsOf": 1 } },
+      "expect": { "mcap": null, "reason": "fx-missing" }
+    },
+    {
+      "name": "ADS 比例缺失 → 市值与全部价格派生为 null（ADR_RATIO_MISSING）",
+      "quoteDate": "2026-12-18",
+      "securities": [
+        { "id": "US.CIK0000000001.ORDINARY", "kind": "common", "listed": false, "quoteCcy": null, "shares": 100000000, "sharesAsOf": "2026-11-30", "underlyingPerUnit": 1, "convertsTo": null, "primary": false },
+        { "id": "US.NORA", "kind": "ads", "listed": true, "quoteCcy": "USD", "shares": null, "sharesAsOf": null, "underlyingPerUnit": null, "convertsTo": "US.CIK0000000001.ORDINARY", "primary": true }
+      ],
+      "quotes": { "US.NORA": { "close": 12, "quoteCcy": "USD", "splitsSinceSharesAsOf": 1 } },
+      "fundamentals": { "reportCcy": "USD", "flags": 512, "v": { "netIncome": 1000000, "revenue": 5000000, "equity": 3000000 } },
+      "expect": { "mcap": null, "reason": "ADR_RATIO_MISSING", "metrics": { "mcap": null, "pe": null, "ps": null, "pb": null } }
+    },
+    {
+      "name": "拆股系数未知（NVDA 10 拆 1 前的封面股数）→ null",
+      "quoteDate": "2024-06-20",
+      "securities": [
+        { "id": "US.NVDA", "kind": "common", "listed": true, "quoteCcy": "USD", "shares": 2460000000, "sharesAsOf": "2024-05-17", "underlyingPerUnit": 1, "convertsTo": null, "primary": true }
+      ],
+      "quotes": { "US.NVDA": { "close": 130, "quoteCcy": "USD", "splitsSinceSharesAsOf": null } },
+      "expect": { "mcap": null, "reason": "split-unknown" }
+    },
+    {
+      "name": "拆股系数为 10：市值 = 拆股后价格 × 拆股前股数 × 10",
+      "quoteDate": "2024-06-20",
+      "securities": [
+        { "id": "US.NVDA", "kind": "common", "listed": true, "quoteCcy": "USD", "shares": 2460000000, "sharesAsOf": "2024-05-17", "underlyingPerUnit": 1, "convertsTo": null, "primary": true }
+      ],
+      "quotes": { "US.NVDA": { "close": 130, "quoteCcy": "USD", "splitsSinceSharesAsOf": 10 } },
+      "expect": { "mcap": 3198000000000, "reason": null }
+    },
+    {
+      "name": "股数口径日早于报价日 120 天以上 → null",
+      "quoteDate": "2026-12-18",
+      "securities": [
+        { "id": "US.OLDS", "kind": "common", "listed": true, "quoteCcy": "USD", "shares": 1000000, "sharesAsOf": "2026-06-01", "underlyingPerUnit": 1, "convertsTo": null, "primary": true }
+      ],
+      "quotes": { "US.OLDS": { "close": 5, "quoteCcy": "USD", "splitsSinceSharesAsOf": 1 } },
+      "expect": { "mcap": null, "reason": "shares-stale" }
+    },
+    {
+      "name": "亏损与负权益：PE、PB 为 null，PS 照算",
+      "quoteDate": "2026-12-18",
+      "securities": [
+        { "id": "US.LOSS", "kind": "common", "listed": true, "quoteCcy": "USD", "shares": 100000000, "sharesAsOf": "2026-11-30", "underlyingPerUnit": 1, "convertsTo": null, "primary": true }
+      ],
+      "quotes": { "US.LOSS": { "close": 8, "quoteCcy": "USD", "splitsSinceSharesAsOf": 1 } },
+      "fundamentals": { "reportCcy": "USD", "flags": 6, "v": { "netIncome": -50000000, "revenue": 400000000, "equity": -10000000, "totalDebt": 100000000, "cashAndSti": 20000000, "operatingIncome": -30000000 } },
+      "expect": { "mcap": 800000000, "reason": null, "metrics": { "mcap": 800000000, "pe": null, "ps": 2, "pb": null, "evEbit": null } }
+    }
+  ]
+}
