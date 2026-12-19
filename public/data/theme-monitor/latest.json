@@ -1,6 +1,6 @@
 {
   "baseline": "2026-12-18",
-  "day": "2026-12-19",
+  "day": "2026-12-20",
   "models": 67,
   "missing": [],
   "quotes": {
@@ -341,12 +341,34 @@
     }
   },
   "sources": {
-    "earnings": "2026-12-19",
+    "earnings": "2026-12-20",
     "disclosures": "2026-12-18",
-    "news": "2026-12-18",
+    "news": "2026-12-19",
     "actions": "2026-12-14"
   },
   "alerts": [
+    {
+      "id": "2026-12-18:adas:TSLA:risk:news:fef31393-46a1-345b-a2ff-a3ca324039ba",
+      "topic": "adas",
+      "code": "TSLA",
+      "kind": "risk",
+      "rule": "news",
+      "day": "2026-12-19",
+      "title": "新闻线索待核实",
+      "detail": "Elon Musk sends final warning to Americans before holidays amid chilling China news — will the US ‘1,000% go bankrupt’? · Moneywise。核实是否涉及该公司。",
+      "source": "https://finance.yahoo.com/economy/articles/elon-musk-sends-final-warning-123000906.html"
+    },
+    {
+      "id": "2026-12-18:robotics:TSLA:risk:news:fef31393-46a1-345b-a2ff-a3ca324039ba",
+      "topic": "robotics",
+      "code": "TSLA",
+      "kind": "risk",
+      "rule": "news",
+      "day": "2026-12-19",
+      "title": "新闻线索待核实",
+      "detail": "Elon Musk sends final warning to Americans before holidays amid chilling China news — will the US ‘1,000% go bankrupt’? · Moneywise。核实是否涉及该公司。",
+      "source": "https://finance.yahoo.com/economy/articles/elon-musk-sends-final-warning-123000906.html"
+    },
     {
       "id": "2026-12-18:biotech-global:2269.HK:risk:policy:2026-12-18",
       "topic": "biotech-global",
