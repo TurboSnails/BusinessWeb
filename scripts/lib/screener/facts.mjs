@@ -101,19 +101,43 @@ const differs = (a, b) => Math.abs(a - b) > Math.max(Math.abs(a), Math.abs(b)) *
 
 const samePeriod = (index, tag, unit, f) => factsOf(index, tag, unit).find(x => x.start === f.start && x.end === f.end) ?? null
 
-/** 同一期间损益表勾稽出的营收：ties 每项 [a, b, 强度]，两个科目都有值时 a + b；返回 [{ value, strong }] */
-function tieValues(index, ties, unit, f) {
-  const out = []
-  for (const [a, b, strength] of ties ?? []) {
-    const x = samePeriod(index, a, unit, f), y = samePeriod(index, b, unit, f)
-    if (x && y) out.push({ value: x.val + y.val, strong: strength === 'strong' })
+/**
+ * 同一期间损益表勾稽出的营收，返回 [{ value, strong }]。ties = { income, totalCosts, opex, gross, cost }；candidates 是同期各总额科目的值。
+ *  - 弱：毛利 + 营业成本（每个有值的营业成本科目各一项）；
+ *  - 强：营业利润 + 费用（CostsAndExpenses / OperatingExpenses），只在确认费用覆盖全部营业成本、或成本与费用不重叠地闭合整张
+ *    损益表时成立（复审第 2 轮：OperatingExpenses 按准则定义不含营业成本，费用在毛利线以下时营业利润 + 费用只是毛利）。
+ *    两种假设：H1 费用含营业成本，营收 = 营业利润 + 费用；H2 费用不含营业成本，营收 = 营业利润 + 费用 + 营业成本。
+ *    · 毛利、营业成本都在：H1 = 毛利 + 营业成本 → 整张表闭合，H1 为强证据；营业利润 + 费用 = 毛利 → 费用在毛利线以下、与营业成本
+ *      不重叠，毛利 + 营业成本为强证据；
+ *    · 表不闭合、或缺毛利：H1、H2 里恰好一个等于同期某个候选值时，它是强证据；两个都对得上（无法判断费用是否含营业成本）或都对不上
+ *      时不作证据；营业利润 + 费用 = 毛利而没有营业成本行时也不作证据；
+ *    · 没有毛利、也没有营业成本行（单步式损益表）：费用就是全部成本费用，H1 为强证据。
+ */
+export function tieValues(index, ties, unit, f, candidates = []) {
+  if (!ties || Array.isArray(ties)) return []
+  const at = tag => (tag ? samePeriod(index, tag, unit, f)?.val ?? null : null)
+  const gp = at(ties.gross), oi = at(ties.income)
+  const costs = [...new Set((ties.cost ?? []).map(at).filter(v => v != null))]
+  const out = gp == null ? [] : costs.map(c => ({ value: gp + c, strong: false }))
+  if (oi == null) return out
+  const matches = v => candidates.some(c => !differs(c, v))
+  const expenses = [...(ties.totalCosts ?? []), ...(ties.opex ?? [])].map(at).filter(x => x != null)
+  for (const x of expenses) {
+    const h1 = oi + x
+    if (gp == null && !costs.length) { out.push({ value: h1, strong: true }); continue }
+    if (gp != null && costs.some(c => !differs(h1, gp + c))) { out.push({ value: h1, strong: true }); continue }
+    if (gp != null && !differs(h1, gp)) { if (costs.length === 1) out.push({ value: gp + costs[0], strong: true }); continue }
+    const h2 = costs.map(c => h1 + c)
+    const m1 = matches(h1), m2 = h2.filter(matches)
+    if (m1 && !m2.length) out.push({ value: h1, strong: true })
+    else if (!m1 && m2.length === 1) out.push({ value: m2[0], strong: true })
   }
   return out
 }
 
 /**
  * 合并口径校验（营收）：某总额科目在期间 f 的值，与同期其他总额科目（totals）不一致时，用损益表勾稽判断哪个是合并总额。
- * 强勾稽（营业利润 + 成本费用合计 / 营业费用 = 营收，整张损益表闭合）能确认合计；弱勾稽（毛利 + 营业成本）只能确认
+ * 强勾稽（见 tieValues：成本费用与营业利润闭合整张损益表）能确认合计；弱勾稽（毛利 + 营业成本）只能确认
  * 「算毛利用的那行」——它可能是不含其他收入的净销售额（Dollar Tree），所以只用来否决比它小的值（分部、口径更窄）。
  *  - 'ok'：同期没有不一致的总额科目，或本值强勾稽得上，或本值弱勾稽得上且没有别的强勾稽；
  *  - 'rejected'：另一个不一致的总额科目强勾稽得上，或它弱勾稽得上且比本值大（本值是分部或口径更窄的值）；
@@ -123,7 +147,7 @@ function tieValues(index, ties, unit, f) {
 export function totalStatus(index, { totals, ties }, tag, unit, f) {
   const others = totals.filter(t => t !== tag).map(t => samePeriod(index, t, unit, f)).filter(o => o && differs(o.val, f.val))
   if (!others.length) return 'ok'
-  const tv = tieValues(index, ties, unit, f)
+  const tv = tieValues(index, ties, unit, f, [f.val, ...others.map(o => o.val)])
   const tied = (v, strong) => tv.some(t => (!strong || t.strong) && !differs(t.value, v))
   if (tied(f.val, true)) return 'ok'
   if (others.some(o => tied(o.val, true))) return 'rejected'
@@ -135,16 +159,22 @@ export function totalStatus(index, { totals, ties }, tag, unit, f) {
 /**
  * 按科目优先级逐个尝试：第一个能算出 TTM 的科目胜出（不跨科目拼）。
  * check（营收的合并口径校验，{ totals, ties }）：totals 里的科目，任一分量被判为 rejected 时换下一个 totals 科目；
- * 一旦有科目被否决，后面不在 totals 里的后备科目不再尝试——勾稽得上的科目凑不齐三个分量时 TTM 留空（范围无法确认）。
+ * 一旦有科目被否决，之后只看 totals 里排在后面的科目（跳过中间不在 totals 里的后备科目，继续遍历——复审第 2 轮：
+ * 原实现在第一个非总额科目处退出，漏掉排在后面的 SalesRevenueNet），且替代科目的每个分量都必须是 'ok'（有勾稽证据
+ * 或与同期其他总额科目一致）；找不到这样的替代时 TTM 留空（范围无法确认），不落到后备科目。
  */
 export function ttmByPriority(index, tags, unit, end, { check = null } = {}) {
   let misaligned = false, rejected = false
   for (const tag of tags) {
     const isTotal = !!check?.totals.includes(tag)
-    if (rejected && !isTotal) break
+    if (rejected && !isTotal) continue
     const r = ttmForTag(factsOf(index, tag, unit), end)
     if (r.value != null) {
-      if (isTotal && r.parts.some(p => totalStatus(index, check, tag, unit, p) === 'rejected')) { rejected = true; continue }
+      if (isTotal) {
+        const status = r.parts.map(p => totalStatus(index, check, tag, unit, p))
+        if (status.includes('rejected')) { rejected = true; continue }
+        if (rejected && status.some(x => x !== 'ok')) continue
+      }
       return { ...r, tag }
     }
     misaligned ||= r.misaligned

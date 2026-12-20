@@ -339,6 +339,62 @@ test('营收合并口径（合成）：同期总额科目不一致时用损益�
   assert.equal(amb.v.revenueFy0, 1000)
 })
 
+test('营收合并口径（复审第 2 轮）：优先科目被否决后跳过中间的非总额科目，继续检查排在后面的 SalesRevenueNet；替代值仍须有勾稽证据', () => {
+  const row = tags => computeIssuerRow({ cik: '0000000001', companyfacts: gaap(tags), submissions: sub(7372, '1231') })
+  const Y = (y, val) => F(`${y}-01-01`, `${y}-12-31`, val, 'A-25', '10-K', `${y + 1}-02-20`)
+  const H = (y, val) => F(`${y}-01-01`, `${y}-06-30`, val, 'Q-26', '10-Q', '2026-08-01')
+  const tie = { GrossProfit: [Y(2025, 600)], CostOfGoodsAndServicesSold: [Y(2025, 400)] }
+  // 审查者的离线输入：最近一期是年报；Revenues 500 被弱勾稽 1,000 否决，中间的 IncludingAssessedTax 没有值
+  const a = row({ Revenues: [Y(2025, 500)], SalesRevenueNet: [Y(2025, 1000)], ...tie })
+  assert.equal(a.ttmEnd, '2025-12-31')
+  assert.deepEqual([a.v.revenue, a.v.revenueFy0], [1000, 1000])
+  // 交错顺序：中间的非总额科目（IncludingAssessedTax）有值也不采用，继续到 SalesRevenueNet
+  const b = row({ Revenues: [Y(2025, 500)], RevenueFromContractWithCustomerIncludingAssessedTax: [Y(2025, 1100)], SalesRevenueNet: [Y(2025, 1000)], ...tie })
+  assert.deepEqual([b.v.revenue, b.v.revenueFy0], [1000, 1000])
+  // 被否决后的替代值必须每个分量都有勾稽证据：SalesRevenueNet 的半年累计与 Revenues 不一致、又没有勾稽 → TTM 留空
+  const c = row({
+    Revenues: [Y(2025, 500), H(2026, 300), H(2025, 250)],
+    SalesRevenueNet: [Y(2025, 1000), H(2026, 560), H(2025, 480)],
+    ...tie, NetIncomeLoss: [Y(2025, 50), H(2026, 30), H(2025, 20)],
+  })
+  assert.equal(c.ttmEnd, '2026-06-30')
+  assert.equal(c.v.revenue, null)
+  assert.equal(c.v.revenueFy0, 1000)
+  // 半年累计也勾稽得上 → 取 SalesRevenueNet 的 TTM
+  const d = row({
+    Revenues: [Y(2025, 500), H(2026, 300), H(2025, 250)],
+    SalesRevenueNet: [Y(2025, 1000), H(2026, 560), H(2025, 480)],
+    GrossProfit: [Y(2025, 600), H(2026, 330), H(2025, 280)], CostOfGoodsAndServicesSold: [Y(2025, 400), H(2026, 230), H(2025, 200)],
+    NetIncomeLoss: [Y(2025, 50), H(2026, 30), H(2025, 20)],
+  })
+  assert.equal(d.v.revenue, 1000 + 560 - 480)
+})
+
+test('营收合并口径（复审第 2 轮）：营业利润 + 营业费用只有确认费用覆盖全部营业成本时才是强证据；费用在毛利线以下时用不重叠的成本与费用闭合损益表；表不闭合时只有一种假设对得上候选才算', () => {
+  const row = tags => computeIssuerRow({ cik: '0000000001', companyfacts: gaap(tags), submissions: sub(7372, '1231') })
+  const Y = (y, val) => F(`${y}-01-01`, `${y}-12-31`, val, 'A-25', '10-K', `${y + 1}-02-20`)
+  const R = 'Revenues', C = 'RevenueFromContractWithCustomerExcludingAssessedTax'
+  // 审查者的离线输入：毛利 600、营业成本 400、营业费用 400（不含营业成本）、营业利润 200 → 营收 1,000；两种科目顺序都应取 1,000
+  const pl = { GrossProfit: [Y(2025, 600)], CostOfGoodsAndServicesSold: [Y(2025, 400)], OperatingExpenses: [Y(2025, 400)], OperatingIncomeLoss: [Y(2025, 200)] }
+  for (const [narrow, full] of [[R, C], [C, R]]) {
+    const r = row({ [narrow]: [Y(2025, 600)], [full]: [Y(2025, 1000)], ...pl })
+    assert.deepEqual([r.v.revenue, r.v.revenueFy0], [1000, 1000], `${narrow} 600 / ${full} 1,000`)
+  }
+  // 有营业成本行、没有毛利行：「费用含营业成本」得 600、「不含」得 1,000，两个候选都对得上 → 无法确认，不作证据，沿用优先级（Revenues 600）
+  assert.equal(row({ [R]: [Y(2025, 600)], [C]: [Y(2025, 1000)], CostOfGoodsAndServicesSold: [Y(2025, 400)], OperatingExpenses: [Y(2025, 400)], OperatingIncomeLoss: [Y(2025, 200)] }).v.revenue, 600)
+  // 损益表里没有营业成本、毛利行（单步式）：营业费用就是全部成本费用，仍是强证据 → 否决不一致的 Revenues
+  assert.equal(row({ [R]: [Y(2025, 1100)], [C]: [Y(2025, 1000)], OperatingExpenses: [Y(2025, 800)], OperatingIncomeLoss: [Y(2025, 200)] }).v.revenue, 1000)
+  // 毛利、营业成本、营业费用都在且营业费用含营业成本（营业利润 + 营业费用 = 毛利 + 营业成本）：整张表闭合 → 强证据
+  assert.equal(row({ [R]: [Y(2025, 1100)], [C]: [Y(2025, 1000)], GrossProfit: [Y(2025, 600)], CostOfGoodsAndServicesSold: [Y(2025, 400)], OperatingExpenses: [Y(2025, 800)], OperatingIncomeLoss: [Y(2025, 200)] }).v.revenue, 1000)
+  // 有营业成本行、没有毛利行，只有一种假设对得上候选（RxSight 2026 年前三季度式：营业费用 1,390 含营业成本 210，
+  // 营业利润 −500 + 1,390 = 890；若不含则为 1,100，对不上任何候选）→ 强证据，否决较窄的 Revenues 820
+  assert.equal(row({ [R]: [Y(2025, 820)], [C]: [Y(2025, 890)], CostOfGoodsAndServicesSold: [Y(2025, 210)], OperatingExpenses: [Y(2025, 1390)], OperatingIncomeLoss: [Y(2025, -500)] }).v.revenue, 890)
+  // CostsAndExpenses 同样按两种假设判断：有营业成本行没有毛利行时只有「含营业成本」对得上 → 强证据（Williams / Devon 式不变）
+  assert.equal(row({ [R]: [Y(2025, 1000)], [C]: [Y(2025, 1200)], CostOfRevenue: [Y(2025, 500)], OperatingIncomeLoss: [Y(2025, 200)], CostsAndExpenses: [Y(2025, 800)] }).v.revenue, 1000)
+  // 但它若只等于毛利线以下的费用（营业利润 + 它 = 毛利），说明不含营业成本 → 不作营收证据，改用闭合值毛利 + 营业成本
+  assert.equal(row({ [R]: [Y(2025, 600)], [C]: [Y(2025, 1000)], GrossProfit: [Y(2025, 600)], CostOfRevenue: [Y(2025, 400)], CostsAndExpenses: [Y(2025, 400)], OperatingIncomeLoss: [Y(2025, 200)] }).v.revenue, 1000)
+})
+
 test('契约：用零补缺（短期投资、商业票据、融资租赁）、负债分项按申报值相加（LongTermDebt 已含一年内到期不再加）、拆分长期债务缺一项置 PARTIAL', () => {
   const at = (tag, val) => ({ [tag]: [F(null, '2025-12-31', val, 'A-25', '10-K', '2026-02-20')] })
   const row = tags => computeIssuerRow({ cik: '0000000001', companyfacts: gaap({ ...at('Assets', 5000), ...tags }), submissions: sub(3571, '1231') })
@@ -1014,6 +1070,56 @@ test('发布提交：第二次改名失败回滚到上一版；中断留下的�
     commitGeneration(gen(3))
     assert.deepEqual(read(), gen(3).map(x => x.text))
     assert.deepEqual(clean(), ['edgar-state.json', 'us-fundamentals.json', 'us-securities.json'])
+  } finally { rmSync(dir, { recursive: true, force: true }) }
+})
+
+test('发布提交（复审第 2 轮）：备份半写时抛错或进程中断，正式文件逐字节保持上一版，重跑可继续', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'scr-commit-bak-'))
+  try {
+    const files = ['us-fundamentals.json', 'us-securities.json', 'edgar-state.json'].map(f => join(dir, f))
+    const gen = g => files.map(f => ({ file: f, text: `${f.split('/').pop()} ${g}\n` }))
+    const bytes = () => files.map(f => readFileSync(f))
+    const listing = () => readdirSync(dir).sort()
+    const formal = ['edgar-state.json', 'us-fundamentals.json', 'us-securities.json']
+    commitGeneration(gen('old'))
+    const before = bytes()
+    // 备份时只写进旧内容的前两个字节就出错（复制与写文件两条路径都拦）
+    const halfWrite = (src, dest) => { nodeFs.writeFileSync(dest, nodeFs.readFileSync(src).subarray(0, 2)); throw new Error('EIO 模拟：备份半写') }
+    let backups = 0
+    const isBackupWrite = dest => !String(dest).endsWith('.next') && !String(dest).endsWith('.new')
+    const failing = {
+      ...nodeFs,
+      copyFileSync: (src, dest) => { if (backups++ === 0) halfWrite(src, dest); return nodeFs.copyFileSync(src, dest) },
+      writeFileSync: (dest, data, ...rest) => {
+        if (isBackupWrite(dest) && backups++ === 0) { nodeFs.writeFileSync(dest, Buffer.from(data).subarray(0, 2)); throw new Error('EIO 模拟：备份半写') }
+        return nodeFs.writeFileSync(dest, data, ...rest)
+      },
+    }
+    assert.throws(() => commitGeneration(gen('new'), { fs: failing }), /EIO/)
+    assert.deepEqual(bytes(), before, '备份半写抛错：三个正式文件逐字节是上一版')
+    assert.deepEqual(listing(), formal)
+    commitGeneration(gen('new'))
+    assert.deepEqual(bytes().map(String), gen('new').map(x => x.text), '重跑可继续')
+
+    // 同一阶段进程被杀：半写的备份留在磁盘上，回滚代码来不及执行（之后的所有文件操作都失败）
+    const before2 = bytes()
+    let dead = false, n = 0
+    const die = () => { throw new Error('进程已终止') }
+    const killed = Object.fromEntries(Object.entries(nodeFs).map(([k, v]) => [k, typeof v === 'function' ? (...args) => (dead ? die() : v(...args)) : v]))
+    killed.copyFileSync = (src, dest) => { if (dead) die(); if (n++ === 1) { nodeFs.writeFileSync(dest, nodeFs.readFileSync(src).subarray(0, 2)); dead = true; die() } return nodeFs.copyFileSync(src, dest) }
+    killed.writeFileSync = (dest, data, ...rest) => {
+      if (dead) die()
+      if (isBackupWrite(dest) && n++ === 1) { nodeFs.writeFileSync(dest, Buffer.from(data).subarray(0, 2)); dead = true; die() }
+      return nodeFs.writeFileSync(dest, data, ...rest)
+    }
+    assert.throws(() => commitGeneration(gen('next'), { fs: killed }))
+    assert.deepEqual(bytes(), before2, '中断当下正式文件尚未被替换')
+    assert.equal(recoverGeneration(files), 'rolled-back')
+    assert.deepEqual(bytes(), before2, '启动恢复后正式文件逐字节是上一版（半写的备份不被当成完整备份）')
+    assert.deepEqual(listing(), formal)
+    commitGeneration(gen('next'))
+    assert.deepEqual(bytes().map(String), gen('next').map(x => x.text))
+    assert.deepEqual(listing(), formal)
   } finally { rmSync(dir, { recursive: true, force: true }) }
 })
 

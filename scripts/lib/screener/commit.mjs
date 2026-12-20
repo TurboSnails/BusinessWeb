@@ -1,7 +1,9 @@
 // 发布文件与状态作为一代提交（复审第 6 条）：us-fundamentals.json、us-securities.json、edgar-state.json 三个文件
 // 必须同代。单个文件改名是原子的，三个文件一起不是，所以：
 //  1. 新内容先写 <文件>.next；
-//  2. 现有文件复制成 <文件>.prev（原来不存在的写空标记 <文件>.new）；
+//  2. 现有文件先复制到独立临时路径 <文件>.prev.tmp，写完后原子改名为 <文件>.prev（原来不存在的写空标记 <文件>.new）——
+//     .prev 一旦存在就是完整备份；备份半写时出错或进程被杀，留下的只是 .prev.tmp，回滚时直接删掉，不会被当成备份
+//     改名回正式文件（复审第 2 轮）。全部备份就绪后才开始替换正式文件；
 //  3. 依次改名 .next → 正式文件，状态文件最后改名——它是这一代的提交点（状态里记着两份数据的摘要）；
 //  4. 全部成功后删 .prev / .new。
 // 第 3 步抛错：立即用 .prev 回滚到上一代。进程在中途被杀：下次启动 recoverGeneration 看提交点——状态已改名
@@ -11,10 +13,11 @@ import * as nodeFs from 'node:fs'
 import { dirname } from 'node:path'
 import { sha256 } from './daily-index.mjs'
 
-const NEXT = '.next', PREV = '.prev', NEW = '.new'
+const NEXT = '.next', PREV = '.prev', PREV_TMP = '.prev.tmp', NEW = '.new'
 
 function rollback(files, fs) {
   for (const f of files) {
+    fs.rmSync(f + PREV_TMP, { force: true })
     if (fs.existsSync(f + PREV)) fs.renameSync(f + PREV, f)
     else if (fs.existsSync(f + NEW)) { fs.rmSync(f, { force: true }); fs.rmSync(f + NEW, { force: true }) }
     fs.rmSync(f + NEXT, { force: true })
@@ -31,7 +34,7 @@ export function commitGeneration(items, { fs = nodeFs } = {}) {
   try {
     for (const { file, text } of items) { fs.mkdirSync(dirname(file), { recursive: true }); fs.writeFileSync(file + NEXT, text) }
     for (const f of files) {
-      if (fs.existsSync(f)) fs.copyFileSync(f, f + PREV)
+      if (fs.existsSync(f)) { fs.copyFileSync(f, f + PREV_TMP); fs.renameSync(f + PREV_TMP, f + PREV) }
       else fs.writeFileSync(f + NEW, '')
     }
     for (const f of files) fs.renameSync(f + NEXT, f)
@@ -48,12 +51,12 @@ export function commitGeneration(items, { fs = nodeFs } = {}) {
  * 返回 'clean'（没有中断痕迹）、'completed'（提交点已过：保留新一代、清理）、'rolled-back'（回到上一代）。
  */
 export function recoverGeneration(files, { fs = nodeFs } = {}) {
-  const marks = f => [PREV, NEXT, NEW].some(x => fs.existsSync(f + x))
+  const marks = f => [PREV, PREV_TMP, NEXT, NEW].some(x => fs.existsSync(f + x))
   if (!files.some(marks)) return 'clean'
   const point = files.at(-1)
   const committed = !fs.existsSync(point + NEXT) && (fs.existsSync(point + PREV) || fs.existsSync(point + NEW))
   if (committed) {
-    for (const f of files) { fs.rmSync(f + PREV, { force: true }); fs.rmSync(f + NEW, { force: true }); fs.rmSync(f + NEXT, { force: true }) }
+    for (const f of files) for (const x of [PREV, PREV_TMP, NEW, NEXT]) fs.rmSync(f + x, { force: true })
     return 'completed'
   }
   rollback(files, fs)
