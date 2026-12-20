@@ -38,6 +38,8 @@ jobs:
           node scripts/macro-posture-research.mjs || echo "::warning::Macro posture candidates refresh failed"
           node scripts/macro-posture-market.mjs || echo "::warning::Macro posture market refresh failed"
           node scripts/market-radar.mjs || echo "::warning::Market radar refresh failed"
+      - name: Update silver physical market
+        run: node scripts/silver-physical.mjs || echo "::warning::Silver physical market refresh incomplete"
       # 前推记录只能追加：已冻结的月末正式定档被改写时任务失败，不提交
       - name: Check live ledger is append-only
         run: node scripts/check-live-ledger.mjs
@@ -149,7 +151,7 @@ jobs:
         run: |
           set -euo pipefail
           git add data-raw/strategy-health/us.json data-raw/strategy-health/three.json
-          git add public/data/macro-us.json public/data/macro-cn.json public/data/macro-hk.json public/data/index-history.json public/data/macro-posture.json public/data/macro-posture-candidates.json data-raw/macro-posture-vintages/ data-raw/macro-posture-vintage-history/ public/data/macro-posture-market.json data-raw/macro-posture-market/ public/data/macro-posture-daily.json data-raw/macro-posture-daily/ public/data/market-radar.json public/data/market-radar-summary.json public/data/combined-strategy.json data-raw/market-radar/ public/data/vol-target-shadow.json public/data/late-cycle-shadow.json public/data/defensive-tilt-shadow.json data-raw/defensive-tilt-shadow/ public/data/sector-rotation-shadow.json data-raw/sector-rotation-shadow/ public/data/style-rotation-shadow.json data-raw/style-rotation-shadow/ public/data/three-market-votes.json public/data/ah-radar-forward/l125.json public/data/stress-signal.json
+          git add public/data/silver-physical.json public/data/macro-us.json public/data/macro-cn.json public/data/macro-hk.json public/data/index-history.json public/data/macro-posture.json public/data/macro-posture-candidates.json data-raw/macro-posture-vintages/ data-raw/macro-posture-vintage-history/ public/data/macro-posture-market.json data-raw/macro-posture-market/ public/data/macro-posture-daily.json data-raw/macro-posture-daily/ public/data/market-radar.json public/data/market-radar-summary.json public/data/combined-strategy.json data-raw/market-radar/ public/data/vol-target-shadow.json public/data/late-cycle-shadow.json public/data/defensive-tilt-shadow.json data-raw/defensive-tilt-shadow/ public/data/sector-rotation-shadow.json data-raw/sector-rotation-shadow/ public/data/style-rotation-shadow.json data-raw/style-rotation-shadow/ public/data/three-market-votes.json public/data/ah-radar-forward/l125.json public/data/stress-signal.json
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0

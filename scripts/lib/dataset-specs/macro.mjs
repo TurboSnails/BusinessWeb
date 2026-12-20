@@ -279,6 +279,23 @@ const polymarketSentimentSpec = {
 }
 
 export const exact = {
+  'silver-physical.json': {
+    shape: 'inline', schemaVersion: 1, frequency: 'daily', calendar: 'cn', expectedLagDays: 3,
+    currency: 'USD', indent: 0,
+    units: { 'premium.rows[][1,2]': 'USD/oz', 'premium.rows[][3]': 'CNY per USD', 'premium.rows[][4,5]': '%', 'lease.rows[][1]': 'USD/oz', 'lease.rows[][2,3,4]': '%', 'lease.rows[][7]': '自然日' },
+    derive(body) {
+      const dates = [lastDate(body?.premium?.rows), lastDate(body?.lease?.rows)].filter(Boolean).sort()
+      return {
+        asOf: dates[0] ?? null,
+        source: [
+          src('sge-eastmoney', 'https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=118.AGTD'), YAHOO,
+          src('ecb-frankfurter', 'https://api.frankfurter.dev/v1/'), src('nyfed-sofr', 'https://markets.newyorkfed.org/api/rates/secured/sofr/search.json'),
+          src('cme-silver-calendar', 'https://www.cmegroup.com/markets/metals/precious/silver/calendar'),
+        ],
+        status: body?.status === 'partial' || dates.length < 2 ? 'partial' : 'complete',
+      }
+    },
+  },
   'macro-us.json': macroSpec('us'),
   'macro-cn.json': macroSpec('cn'),
   'macro-hk.json': macroSpec('hk'),

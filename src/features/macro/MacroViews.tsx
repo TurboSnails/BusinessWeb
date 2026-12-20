@@ -11,6 +11,7 @@ import CrisisReference from './CrisisReference'
 import { CycleSummary } from './CycleViews'
 import { RiskSummary } from './RiskSummary'
 import AiInterpretation from './AiInterpretation'
+import SilverPhysical from './SilverPhysical'
 import { QUALITY_LABEL, checkHkQuality, checkQuality, type QualityReport, type QualityResult } from './quality'
 import { qualityItemName } from './qualityNames'
 import './macro.css'
@@ -181,6 +182,7 @@ export function OverviewView({ snap, cn, hk = null, onRefresh }: { snap: MacroSn
         <QualityLine report={quality} />
       </details>
       <AssetStrip snap={snap} />
+      <SilverPhysical />
       <details className="macro-disclosure" onToggle={e => setShowAI(e.currentTarget.open)}>
         <summary>AI 解读</summary>
         {showAI && <AiInterpretation us={snap} cn={cn} onRefresh={onRefresh} />}
