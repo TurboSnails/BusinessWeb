@@ -1,6 +1,7 @@
 // 宏观快照：拉取并整理中美宏观指标。月度脚本、Vercel 函数和本地开发服务共用这一份逻辑。
 // 美国：FRED 公开 CSV；KRE 对标普：雅虎财经周线；中国：国家统计局 / 人民银行数据（经东方财富数据中心）。
 const FRED = id => `https://fred.stlouisfed.org/graph/fredgraph.csv?id=${id}`
+import { FRED_USER_AGENT } from '../scripts/lib/fred-user-agent-value.mjs'
 import { inflateRawSync } from 'node:zlib'
 import { yahooBarDate } from '../scripts/lib/yahoo-bar-date.mjs'
 import { appendAfter, fetchH10Since } from '../scripts/lib/fed-h10.mjs'
@@ -113,7 +114,8 @@ export function ratioToGdp(points, gdpRows) {
 }
 
 async function fetchSeries(id) {
-  const res = await get(FRED(id))
+  // FRED 拦截默认与浏览器 UA（见 scripts/lib/fred-user-agent.mjs）；函数有 30 秒上限，这里只换 UA、不排队
+  const res = await get(FRED(id), { headers: { 'User-Agent': FRED_USER_AGENT } })
   if (!res.ok) throw new Error(`${id}: HTTP ${res.status}`)
   const rows = parseCsv(await res.text())
   if (!rows.length) throw new Error(`${id}: 无数据`)

@@ -1,4 +1,5 @@
 // 额外观察与冻结的两套计票序列分开。只发布各项计算结果，不打包工作簿或历史序列。
+import './fred-user-agent.mjs'
 import { isCalendarDate } from './dataset-envelope.mjs'
 import { parseShares, parseGrowth } from './stress-ishares.mjs'
 import { parseEcbCsv, parseBundesbankCsv, parseFredCsv } from './stress-signal.mjs'

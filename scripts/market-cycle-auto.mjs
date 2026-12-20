@@ -1,6 +1,7 @@
 // Automatic fact collection for the long-cycle board: CSI300 ERP z-score, HSI/HSTECH monthly PE,
 // SSE+SZSE official margin buying, FRED HKD, Yahoo CNH, SSE/SZSE ETF shares. Facts only; no signals, no trading claims.
 // Each source is isolated (own timeout); a failed source keeps its previous facts with the original dates.
+import './lib/fred-user-agent.mjs'
 import { readFile } from 'node:fs/promises'
 import { spawn } from 'node:child_process'
 import { fileURLToPath } from 'node:url'

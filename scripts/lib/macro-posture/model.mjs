@@ -1,3 +1,4 @@
+import '../fred-user-agent.mjs'
 import { clean } from './panel.mjs'
 import { formatDate, formatReading as format, readingPrecision } from './format.mjs'
 

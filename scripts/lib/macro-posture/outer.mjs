@@ -1,3 +1,4 @@
+import '../fred-user-agent.mjs'
 import { addDays, ageDays, clean, FRED_SPX_URL, percentile, valueAt } from './panel.mjs'
 import { formatDate, formatReading } from './format.mjs'
 

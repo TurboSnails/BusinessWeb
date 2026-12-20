@@ -1,3 +1,4 @@
+import './lib/fred-user-agent.mjs'
 import { execFile } from 'node:child_process'
 import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'

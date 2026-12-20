@@ -1,3 +1,4 @@
+import '../fred-user-agent.mjs'
 import { formatDate, formatReading } from './format.mjs'
 import { remainingSessions } from './calendar.mjs'
 

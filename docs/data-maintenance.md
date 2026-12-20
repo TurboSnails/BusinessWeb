@@ -25,6 +25,14 @@
 
 现有量化规则：公司价格超过 **7 个自然日**才触发提示，见 [priceAnchor.ts](../src/features/dcf/priceAnchor.ts)；宏观使用 [quality.ts](../src/features/macro/quality.ts) 的逐指标阈值。提示未超期也不等于价格实时可用。月度指标日期通常代表统计月份，季度指标代表报告期间；阈值越界只表示需要查新，不证明源已经发布下一期。交易日判断以市场日历和接口实际行情日期为准，不按自然日机械补档。
 
+## 2026-12-21 FRED 拦截默认 UA，宏观攻守快照停在 12-17
+
+- **现象**：`macro-snapshot.yml` 自 2026-12-18 22:45 UTC 起每次都「成功」，但日志里 FRED 全部 `HTTP 403`，`macro-posture.mjs` 只打 warning、不写文件，`macro-posture.json` 停在 asOf 12-17。页面上表现为宏观攻守的宽度（45.2%，12-16 读数）和标普收盘（12-17）都比仪表盘、市场快览晚一天，同一指标两种结论。
+- **根因**：FRED（`*.stlouisfed.org`）开始按 User-Agent 和请求频率拦截。Node 默认 UA、浏览器 UA（含 `lib/http.mjs` 的 `DEFAULT_UA`）被拒；自定义 UA 能取到 200。本机一次并发约 30 个请求后，连自定义 UA 和 curl 也被 403 一段时间。
+- **处理**：新增 `scripts/lib/fred-user-agent.mjs`，引入后包装全局 fetch：只对 stlouisfed.org 的请求换中性 UA（`data-fetch/1.0`，不含个人或项目信息），并逐个排队发出、间隔 `FRED_GAP_MS`（默认 500ms）；排队不消耗调用方的超时。17 个抓 FRED 的脚本 / 库顶部已引入。`server/macro.mjs` 在 Vercel 函数里有 30 秒上限，只换 UA、不排队（读 `fred-user-agent-value.mjs`）。
+- **如果仍被拦**：说明运行器 IP 段也被封。备选是 FRED 官方 API（`api.stlouisfed.org`，需免费 API key，存为仓库 secret），或像深交所一样改在本机 launchd 刷新。
+- **教训**：抓取失败只打 warning 的步骤，巡检要能看出「文件没变」。宏观攻守这次被 `envelope.macro-posture` 标成 partial 而非过期（允许滞后 5 个交易日），等 5 天后才会报过期。
+
 ## 2026-12-08 盘点：四项过期的根因与研究池退市
 
 - **巡检**：539 项中过期 4、工作流失败 1。详见 [报告](research/data-refresh-2026-12-08.md)，台账 CSV 已按真实观测日期重写。

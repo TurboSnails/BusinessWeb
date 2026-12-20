@@ -1,3 +1,4 @@
+import '../fred-user-agent.mjs'
 import { randomUUID } from 'node:crypto'
 import { mkdir, readFile, rename, unlink, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'

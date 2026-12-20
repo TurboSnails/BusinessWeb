@@ -1,3 +1,4 @@
+import '../fred-user-agent.mjs'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'

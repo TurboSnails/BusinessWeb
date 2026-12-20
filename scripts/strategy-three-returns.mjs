@@ -2,6 +2,7 @@
 // 口径严格取自 docs/research/three-market-sizing-2026-12-01/SPEC.md §2 与 L-106 engine。
 // 只读 public/data/three-market-votes.json 的 returns[]（目标权重），不改它；只追加写 data-raw/strategy-health/three.json。
 // 没有已冻结且已结束的待补月份时不取任何数据（目前首个收益月 2027-01 尚未冻结）。
+import './lib/fred-user-agent.mjs'
 import { existsSync, readFileSync, writeFileSync, renameSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { yahooBarDate } from './lib/yahoo-bar-date.mjs'

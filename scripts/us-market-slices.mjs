@@ -1,3 +1,4 @@
+import './lib/fred-user-agent.mjs'
 import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { isDeepStrictEqual } from 'node:util'

@@ -12,6 +12,7 @@
 // 用法：node scripts/stress-signal.mjs [--raw 原始文件夹] [--out 输出文件] [--save-raw 文件夹]
 //   --raw：不联网，读研究下载的原始文件（data-raw/bofa-css/raw/，格式与线上响应相同），用于本机生成初始文件或核对。
 //   --save-raw：联网抓取时顺便把原始响应存到该文件夹（文件名与 --raw 读取的一致），供本机研究复算。
+import './lib/fred-user-agent.mjs'
 import { fileURLToPath } from 'node:url'
 import { join, resolve } from 'node:path'
 import { existsSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs'

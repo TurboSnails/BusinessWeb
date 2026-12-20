@@ -1,3 +1,4 @@
+import './lib/fred-user-agent.mjs'
 import { readFileSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'

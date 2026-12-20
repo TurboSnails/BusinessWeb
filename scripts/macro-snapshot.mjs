@@ -3,6 +3,7 @@
 // 用法：npm run macro:update；只补美国长历史：npm run macro:update -- --us-long-only
 // 自动：工作日 UTC 22:00 由 Vercel Cron 派发 macro-snapshot.yml（GitHub 22:30 兜底）；周六 UTC 06:00 再补一轮。
 // 某个数据源失败时保留上一次的读数并打印警告，不会把已有数据清空。
+import './lib/fred-user-agent.mjs'
 import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { buildSnapshots, drawdown, monthly, parseCsv, round, subtract, yoy } from '../server/macro.mjs'

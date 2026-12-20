@@ -1,3 +1,4 @@
+import '../fred-user-agent.mjs'
 import { join } from 'node:path'
 import { setTimeout as delay } from 'node:timers/promises'
 import { unzipEntry } from '../../ths-etf-lib.mjs'

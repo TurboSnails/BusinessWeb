@@ -9,6 +9,7 @@
 // - 10 年期 TIPS 实际利率：FRED DFII10（2003 年起），用于「盈利收益率 − 实际利率」口径
 // - 标普500 收盘：Yahoo ^GSPC 周线（价格指数，不含分红）
 // 只保存原始序列，分位、分组和通道回测都在前端计算。用法：npm run spread:us-update
+import './lib/fred-user-agent.mjs'
 import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { writeDatasetFile } from './lib/dataset-specs.mjs'
