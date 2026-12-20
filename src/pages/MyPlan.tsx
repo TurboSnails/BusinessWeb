@@ -74,6 +74,7 @@ export default function MyPlan(): JSX.Element {
 
   // 旧投资计划页「复制到我的计划」入口：/invest/my-plan?from=plan2026。空计划走建计划预览，已有计划走只填空项的复制
   const params = new URLSearchParams(location.search)
+  const simulationTicket = params.get('simulation')
   const fromLegacy = params.get('from') === 'plan2026'
   const localView = params.get('view') === 'local' || fromLegacy
   useEffect(() => {
@@ -112,11 +113,12 @@ export default function MyPlan(): JSX.Element {
     if (r.reason === 'revision-conflict') {
       refresh()
     }
-    const msg = writeReasonLabel(r.reason)
+    const reason = r.issues?.some(issue => issue.code === 'payload-too-large') ? 'payload-too-large' : r.reason
+    const msg = writeReasonLabel(reason)
     setFeedback('')
     setSaveError(msg)
     setLive(msg)
-    return { ok: false, reason: r.reason }
+    return { ok: false, reason }
   }
 
   /** 仅创建空计划；带入检查日必须走 MigrationPreviewPanel，不得直写 review */
@@ -231,6 +233,8 @@ export default function MyPlan(): JSX.Element {
             {saveError}
           </p>
         )}
+        {localView && simulationTicket && !snapshot.document &&
+          <p role="alert">本机没有可接收模拟方案的计划。请先建立或恢复计划，再重新模拟。</p>}
         {notice && mode === 'home' && (
           <Callout tone="info" title="旧页记录已复制">
             <p>{notice}。旧页原记录仍留在本机；从旧页带来的金额没有估值日期，用来做检查前先核对。</p>
@@ -446,7 +450,7 @@ export default function MyPlan(): JSX.Element {
               </Callout>
             )}
             {localView ? (
-              <LocalPlanHome key={snapshot.document.id + ':' + restored} status={status} doc={snapshot.document}
+              <LocalPlanHome key={snapshot.document.id + ':' + restored} simulationTicket={simulationTicket} status={status} doc={snapshot.document}
                 onPatch={doPatch} today={today} resume={() => setMode('wizard')} privacy={privacy}
                 backup={backupInTools ? backup : null} />
             ) : <details className="ip-details ip-tools">

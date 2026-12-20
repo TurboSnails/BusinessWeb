@@ -6,6 +6,7 @@ import {
   pgJsonbTextBytes,
   simulatePgJsonbText,
 } from './plan-sync'
+import { proposal, reviewPlan, reviewRecord } from '../src/features/investment-plan/reviewSimulation.fixture'
 import { largeRawDocument } from '../src/features/investment-plan/largePlan.fixture'
 import { createEmptyPlan, MAX_PLAN_V3_BYTES } from '../src/features/investment-plan/types'
 import { parsePlanDocument } from '../src/features/investment-plan/validation'
@@ -100,6 +101,24 @@ function req(over: {
 }
 
 describe('plan-sync', () => {
+  it('PUT 接受 v3 检查记录的模拟比例并完整转交数据库，拒收带成交金额的扩展字段', async () => {
+    const plan = reviewPlan()
+    plan.history = [{ ...reviewRecord(plan), simulation: proposal }]
+    const fetchImpl = vi.fn<typeof fetch>().mockResolvedValue(new Response('1'))
+    const handler = createPlanSyncHandler({ env: ENV, fetch: fetchImpl })
+    const put = async (document: unknown) => {
+      const response = res()
+      await handler(req({ method: 'PUT', headers: { 'content-type': 'application/json', 'if-match': '"0"' },
+        body: { schemaVersion: 1, document } }), response)
+      return response.code
+    }
+    expect(await put(plan)).toBe(200)
+    const rpc = JSON.parse(String(fetchImpl.mock.calls[0][1]?.body))
+    expect(rpc.next_payload.history[0].simulation).toEqual(proposal)
+    expect(await put({ ...plan, history: [{ ...plan.history[0], simulation: { ...proposal, amount: 100 } }] })).toBe(400)
+    expect(fetchImpl).toHaveBeenCalledOnce()
+  })
+
   it('405 / 503 / 未鉴权零 DB / no-store', async () => {
     const fetchImpl = vi.fn()
     const h = createPlanSyncHandler({ env: ENV, fetch: fetchImpl as unknown as typeof fetch })

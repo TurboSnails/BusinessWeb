@@ -40,6 +40,7 @@ export const WRITE_REASON_LABEL: Record<string, string> = {
   'revision-conflict': '另一个窗口更新了计划，请刷新后比较两份再保存。',
   protected: '有未处理的冲突或无法识别的记录，暂不能保存；请先在下方处理。',
   invalid: '有一项填写不符合要求，未保存。',
+  'payload-too-large': '保存后会超过计划大小上限，本次修改未保存。若本次检查带入了模拟方案，可移除方案后再单独保存检查结果。',
   storage: '本机存储写入失败，计划仍在内存中，请备份后重试。',
   stale: '源记录已变化，请重新预览核对。',
   missing: '没有可带入的自测检查日。',

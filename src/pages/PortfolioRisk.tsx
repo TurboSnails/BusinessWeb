@@ -95,7 +95,7 @@ function Results({portfolio,mode,current,open,simulated}:{portfolio:Portfolio;mo
     </div>}
     {current==='check' && data && <Checkup mode={mode} data={data} limits={limits} apply={apply} simulate={()=>open('simulate')}/>}
     {simulated && baseline && active && <div hidden={current!=='simulate' || !data}>
-      <Simulator base={portfolio} catalog={active} data={data??baseline} limits={limits} check={()=>open('check')}/>
+      <Simulator detailed={detailed} partialData={!!result.problem} base={portfolio} catalog={active} data={data??baseline} limits={limits} check={()=>open('check')}/>
     </div>}
     {portfolio.holdings.length>0 && shown && result.catalog && <div className="pr-base-report" hidden={current!=='exposure'}><RiskReport data={shown} separate={!merge && paired.length>0} portfolio={portfolio} sectorAsOf={result.catalog.sectorAsOf}/></div>}
   </>
@@ -160,6 +160,7 @@ function Start({mode,reason,example}:{mode:'plan'|'ledger';reason?:string;exampl
       <p>{reason}</p>
       <div className="pr-actions">
         <Link className="pr-primary" to={edit[mode]}><Wallet size={16} aria-hidden="true"/>打开{modes[mode]} <ArrowUpRight size={15} aria-hidden="true"/></Link>
+        {view==='simulate' && mode==='ledger' && !getPlanRepository().getSnapshot().document && <Link to={edit.plan}>建立本机计划</Link>}
       </div>
       <small>{mode==='ledger'?'读取期末证券市值和现金，外币按账本汇率折算。':'只读取同一估值日的研究持仓，不叠加预算配置。'}</small>
     </div>
@@ -200,7 +201,7 @@ function SourceView({mode,example}:{mode:Mode;example:()=>void}) {
       {!demo && <Link to={edit[mode]}>更新{modes[mode]} ↗</Link>}
       {ageOf(portfolio.asOf,today)>STALE_DAYS && <strong>距估值日已超过 {STALE_DAYS} 天，仅供回看</strong>}
     </div>
-    <Analysis key={portfolio.asOf+':'+portfolio.cash+':'+portfolio.holdings.map(h=>h.currency+h.symbol+':'+h.value).join(',')} portfolio={portfolio} mode={mode}/>
+    <Analysis key={(portfolio.planRef?.id ?? '')+':'+(portfolio.planRef?.revision ?? '')+':'+portfolio.asOf+':'+portfolio.cash+':'+portfolio.holdings.map(h=>h.currency+h.symbol+':'+h.value).join(',')} portfolio={portfolio} mode={mode}/>
   </>
 }
 

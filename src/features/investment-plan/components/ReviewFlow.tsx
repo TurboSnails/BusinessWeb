@@ -1,5 +1,5 @@
-import React, { useState } from 'react'
-import { Link } from 'react-router-dom'
+import React, { useEffect, useRef, useState } from 'react'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { chapterHref, REF } from '../../invest-start/content'
 import { downloadPlanIcs, ICS_CAVEAT } from '../calendar'
 import { fenToYuan } from '../money'
@@ -8,30 +8,73 @@ import { planReviewStatus } from '../schedule'
 import type { PlanPatchFn } from '../patchTypes'
 import type { Day, Instant, PlanDocument, PlanReview } from '../types'
 import { isAnchorDay } from '../../invest-start/validation'
+import { handoffLifetimeMs, handoffProblem, takeHandoff, type ReviewHandoff } from '../../portfolio-risk/reviewHandoff'
+import { ReviewSimulationSummary } from './ReviewSimulationSummary'
 import { bandLabel, dataLabel, FX_HINT } from '../uiLabels'
 
 export function ReviewFlow({
   doc,
   today,
-  now: _now,
+  simulationTicket,
   onPatch,
 }: {
+  simulationTicket?: string | null
   doc: PlanDocument
   today: Day
   now: Instant
   onPatch: PlanPatchFn
 }): JSX.Element {
-  void _now
   const status = selectPlanStatus(doc, today)
   const alloc = selectAllocation(doc, today)
   const [interval, setInterval] = useState<3 | 6>(doc.review?.intervalMonths ?? 6)
   const [mode, setMode] = useState<PlanReview['mode']>(doc.review?.mode ?? 'calendar-check-band-act')
   const [anchor, setAnchor] = useState(doc.review?.anchor ?? suggestAnchor(today, 6))
-  const [outcome, setOutcome] = useState<'no-action' | 'cashflow' | 'adjusted' | 'deferred'>('no-action')
+  const [outcome, setOutcome] = useState<'no-action' | 'cashflow' | 'adjusted' | 'deferred' | null>('no-action')
   const [note, setNote] = useState('')
   const [error, setError] = useState('')
   const [checkAsOf, setCheckAsOf] = useState(today)
   const [verifiedAck, setVerifiedAck] = useState(false)
+
+  const [handoff, setHandoff] = useState<ReviewHandoff | null>(null)
+  const [confirmed, setConfirmed] = useState(false)
+  const [expired, setExpired] = useState(false)
+  const location = useLocation()
+  const navigate = useNavigate()
+  const taken = useRef<string>()
+  useEffect(() => {
+    if (!simulationTicket) {
+      taken.current = undefined
+      return
+    }
+    if (taken.current === simulationTicket) return
+    taken.current = simulationTicket
+    const incoming = takeHandoff(simulationTicket)
+    const params = new URLSearchParams(location.search)
+    params.delete('simulation')
+    navigate({ pathname: location.pathname, search: params.toString(), hash: location.hash }, {
+      replace: true, preventScrollReset: true, state: location.state,
+    })
+    setHandoff(null)
+    setConfirmed(false)
+    setExpired(false)
+    setVerifiedAck(false)
+    setError('')
+    const reason = incoming ? handoffProblem(incoming, doc, today) : '模拟方案已取用或刷新失效，请回到模拟器重新带入。'
+    if (reason || !incoming) {
+      setError(reason)
+      return
+    }
+    setHandoff(incoming)
+    setCheckAsOf(incoming.proposal.asOf)
+    setOutcome(null)
+  }, [simulationTicket, doc, today, location, navigate])
+
+  useEffect(() => {
+    if (!handoff) return
+    const timer = window.setTimeout(() => setExpired(true), Math.max(0, handoff.created + handoffLifetimeMs - Date.now()))
+    return () => window.clearTimeout(timer)
+  }, [handoff])
+  const invalidPreview = handoff && (expired ? '模拟方案已过期，请重新模拟。' : handoffProblem(handoff, doc, today))
 
   const saveSchedule = async (): Promise<void> => {
     if (!isAnchorDay(anchor)) {
@@ -72,16 +115,27 @@ export function ReviewFlow({
       setError('请勾选「这些金额已按该日核对」')
       return
     }
+    if (handoff) {
+      const reason = handoffProblem(handoff, doc, today)
+      if (reason) { setError(reason); return }
+      if (handoff.proposal.asOf !== checkAsOf) { setError('本次核对估值日与模拟方案不一致。'); return }
+      if (!confirmed) { setError('请先确认带入模拟方案，或移除方案。'); return }
+    }
+    if (!outcome) { setError('请选择本次实际结果。'); return }
     const existing = doc.history.find(h => h.scheduleId === doc.review!.id && h.scheduledDate === st.due)
     if (existing) {
       if (!window.confirm('本期已记过一次，要更新那条记录吗？')) return
     }
+    if (existing?.simulation && !handoff && existing.simulation.asOf !== checkAsOf &&
+        !window.confirm('该记录原有模拟方案与新估值日不同。移除原方案并更新记录？')) return
     if (doc.history.length >= 100) {
       if (!window.confirm('检查记录将超过 100 条，最早的会被挤出。建议先下载备份。继续？')) return
     }
     setError('')
     const checkedAt = new Date().toISOString()
-    await onPatch(latest => {
+    const simulation = handoff?.proposal ?? (existing?.simulation?.asOf === checkAsOf ? existing.simulation : undefined)
+    const saved = await onPatch(latest => {
+      if (handoff && handoffProblem(handoff, latest, today)) throw Error('计划或检查期已变更')
       const review = latest.review!
       const id = existing?.id ?? `hist-${crypto.randomUUID?.() ?? Date.now()}`
       const record = {
@@ -92,6 +146,7 @@ export function ReviewFlow({
         asOf: checkAsOf,
         outcome,
         note: note.slice(0, 1000),
+        ...(simulation && { simulation }),
         snapshot: {
           funding: latest.funding.budgets,
           core: latest.core,
@@ -112,6 +167,11 @@ export function ReviewFlow({
         history,
       }
     }, doc.localRevision)
+    if (saved.ok) {
+      setHandoff(null)
+      setConfirmed(false)
+      setVerifiedAck(false)
+    }
   }
 
   const savedMode = doc.review?.mode ?? mode
@@ -195,6 +255,14 @@ export function ReviewFlow({
       </div>
       {doc.review && <p className="ip-muted">{ICS_CAVEAT}</p>}
 
+      {handoff && <section aria-label="模拟方案预览">
+        <h3>模拟方案预览</h3>
+        <ReviewSimulationSummary simulation={handoff.proposal} />
+        {invalidPreview && <p className="ip-error" role="alert">{invalidPreview}</p>}
+        <label className="ip-check"><input type="checkbox" disabled={!!invalidPreview} checked={confirmed} onChange={e => setConfirmed(e.target.checked)} />
+          确认将此方案随本次实际选择保存</label>
+        <button type="button" className="tool-btn" onClick={() => { setHandoff(null); setConfirmed(false); setError('') }}>移除本次带入的方案</button>
+      </section>}
       {status.review.due && (
         <div className="ip-checkflow">
           <h3 className="ip-h3">本次检查</h3>

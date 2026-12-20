@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import type { PlanPatchFn } from '../patchTypes'
 import type { Instant, PlanDocument } from '../types'
+import { ReviewSimulationSummary } from './ReviewSimulationSummary'
 import { outcomeLabel } from '../uiLabels'
 
 export function HistoryPanel({
@@ -57,6 +58,7 @@ export function HistoryPanel({
             <li key={h.id}>
               {h.asOf} · {outcomeLabel(h.outcome)}
               {h.scheduledDate ? ` · 计划日 ${h.scheduledDate}` : ''}
+              {h.simulation && <details><summary>当时的模拟方案</summary><ReviewSimulationSummary simulation={h.simulation} /></details>}
               {h.note ? ` · ${h.note.slice(0, 80)}` : ''}
             </li>
           ))}

@@ -31,7 +31,9 @@ export function readPortfolio(mode: Mode, today: string): Input {
     const snap = getPlanRepository().getSnapshot()
     if (snap.mode === 'empty') return { reason: '本机还没有投资计划。' }
     if (snap.mode !== 'ready' || !snap.document) return { reason: '暂时无法读取本机计划，请检查本机存储和计划备份。' }
-    return planSource(snap.document.research, today)
+    const input = planSource(snap.document.research, today)
+    if (input.portfolio) input.portfolio.planRef = { id: snap.document.id, revision: snap.document.localRevision }
+    return input
   }
   const book = readBook(today)
   if (book.error) return { reason: '本机账本无法读取或校验未通过，请先检查账本。' }

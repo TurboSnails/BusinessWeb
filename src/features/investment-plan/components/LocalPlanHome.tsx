@@ -140,14 +140,20 @@ function Overview({ doc, status, open, resume }: {
   </>
 }
 
-export function LocalPlanHome({ doc, status, today, onPatch, resume, backup, privacy }: {
+export function LocalPlanHome({ doc, status, today, onPatch, resume, backup, privacy, simulationTicket }: {
   doc: PlanDocument; status: PlanStatus; today: Day; onPatch: PlanPatchFn
-  resume: () => void; backup: React.ReactNode; privacy: string
+  simulationTicket?: string | null; resume: () => void; backup: React.ReactNode; privacy: string
 }) {
-  const [active, setActive] = useState<Area>('home')
+  const [active, setActive] = useState<Area>(simulationTicket ? 'review' : 'home')
   const [fund, setFund] = useState<FundingSection>('purposes')
   const workspace = useRef<HTMLDivElement>(null)
-  const [visited, setVisited] = useState<Area[]>(['home'])
+  const [visited, setVisited] = useState<Area[]>([active])
+  useLayoutEffect(() => {
+    if (simulationTicket) {
+      setActive('review')
+      setVisited(prev => prev.includes('review') ? prev : [...prev, 'review'])
+    }
+  }, [simulationTicket])
   useLayoutEffect(() => {
     const node = workspace.current
     if (node && node.getBoundingClientRect().top < 60) node.scrollIntoView?.({ block: 'start', behavior: 'instant' })
@@ -173,7 +179,7 @@ export function LocalPlanHome({ doc, status, today, onPatch, resume, backup, pri
       <Link to="/invest/portfolio-risk?source=plan">分析研究持仓的底层公司和行业 ↗</Link>
       <PortfolioView doc={doc} />
     </>,
-    review: <><ReviewFlow {...props} /><ContributionEditor {...props} /></>,
+    review: <><ReviewFlow simulationTicket={simulationTicket} {...props} /><ContributionEditor {...props} /></>,
     history: <HistoryPanel {...props} />,
     backup,
   }

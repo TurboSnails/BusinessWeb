@@ -3,6 +3,7 @@ import { isAnchorDay, isDay } from '../invest-start/validation.js'
 import { sanitizeAnswers } from '../invest-start/recommend.js'
 import { addMonths } from '../invest-start/checks.js'
 import type { Answers, Day, Route } from '../invest-start/types.js'
+import { isReviewSimulation } from './reviewSimulation.js'
 import { isYuan } from './money.js'
 import type {
   Allocation,
@@ -491,7 +492,7 @@ function parseHistory(v: unknown, path: string, issues: ValidationIssue[], today
   if (
     !expectKeys(
       v,
-      ['id', 'scheduleId', 'scheduledDate', 'checkedAt', 'asOf', 'outcome', 'note', 'snapshot'],
+      ['id', 'scheduleId', 'scheduledDate', 'checkedAt', 'asOf', 'outcome', 'note', 'snapshot', 'simulation'],
       path,
       issues,
     )
@@ -531,7 +532,13 @@ function parseHistory(v: unknown, path: string, issues: ValidationIssue[], today
   }
   const snapshot = parseSnapshot(v.snapshot, `${path}.snapshot`, issues, today)
   if (!snapshot) return null
+  const simulation = v.simulation
+  if (simulation !== undefined && (!isReviewSimulation(simulation) || simulation.asOf !== v.asOf)) {
+    issues.push(issue(`${path}.simulation`, 'invalid-review-simulation'))
+    return null
+  }
   return {
+    ...(simulation && { simulation }),
     id: v.id,
     scheduleId: v.scheduleId as string | null,
     scheduledDate: v.scheduledDate as string | null,
@@ -648,6 +655,9 @@ function upgradeV1Raw(raw: Record<string, unknown>): Upgrade {
  * exposure 不是对象时原样留给严格校验报错。
  */
 function upgradeV2Raw(raw: Record<string, unknown>): Upgrade {
+  if (Array.isArray(raw.history) && raw.history.some(rec => isObj(rec) && 'simulation' in rec)) {
+    return { ok: false, issue: issue('history.simulation', 'unknown-field') }
+  }
   return upgradeRows(raw, 3, (row, path) => {
     if ('holding' in row) return { issue: issue(`${path}.holding`, 'unknown-field') }
     const exposure = row.exposure
@@ -662,6 +672,7 @@ export type DowngradePlanResult =
 
 /** 仅在 v3 新增信息都为空时生成 v2；否则明确拒绝，绝不静默删持仓或行业。 */
 export function downgradePlanDocumentToV2(doc: PlanDocument): DowngradePlanResult {
+  if (doc.history.some(record => record.simulation)) return { ok: false, reason: 'v3-only-data' }
   let lossless = true
   const strip = (row: Allocation | ResearchPosition): Record<string, unknown> => {
     if (row.holding !== null || row.exposure.sector !== null) lossless = false
@@ -689,6 +700,7 @@ export function downgradePlanDocumentToV2(doc: PlanDocument): DowngradePlanResul
 
 /** 仅在 v2 / v3 新增信息都为空时生成旧客户端可解析的 v1；否则明确拒绝。 */
 export function downgradePlanDocumentToV1(doc: PlanDocument): DowngradePlanResult {
+  if (doc.history.some(record => record.simulation)) return { ok: false, reason: 'v3-only-data' }
   // 用可变盒装，避免回调里赋值后 TS 仍把字面量收窄成 1
   const need = { v: 1 }
   const bump = (n: 2 | 3): void => {

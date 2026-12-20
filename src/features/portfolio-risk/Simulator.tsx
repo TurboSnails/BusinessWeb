@@ -1,4 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { localDay } from '../../utils/date'
+import { getPlanRepository } from '../investment-plan/repository'
+import { buildReviewSimulation, reviewContextProblem, startHandoff } from './reviewHandoff'
 import { RotateCcw, SlidersHorizontal } from 'lucide-react'
 import { loadDataJson } from '../../utils/dataJson'
 import { assess, type Limits } from './healthModel'
@@ -15,7 +19,8 @@ function Metric({name,a,b,neutral=false}:{name:string;a:number|null;b:number|nul
     <b data-flag={neutral || delta===null || Math.abs(delta)<1e-10?'':worse?'red':'green'}>{delta===null?'—':points(delta)}</b></div>
 }
 
-export function Simulator({base,catalog,data,limits,check}:{base:Portfolio;catalog:Catalog;data:RiskSummary;limits:Limits;check:()=>void}) {
+export function Simulator({base,catalog,data,limits,check,detailed,partialData}:{detailed:boolean;partialData:boolean;base:Portfolio;catalog:Catalog;data:RiskSummary;limits:Limits;check:()=>void}) {
+  const navigate = useNavigate()
   const [edits,edit]=useState<Trade[]>([])
   const [focus,track]=useState('')
   const [code,setCode]=useState('')
@@ -61,6 +66,18 @@ export function Simulator({base,catalog,data,limits,check}:{base:Portfolio;catal
     ...data.sectors.map(s=>({id:'sector:'+s.name,label:'行业 · '+s.name,weight:s.weight})),
     ...data.companies.map(c=>({id:'company:'+c.key,label:'公司 · '+c.name+' · '+c.symbol,weight:c.weight})),
   ]
+  const doc = getPlanRepository().getSnapshot().document
+  const reason = reviewContextProblem(base.planRef, base.asOf, doc, localDay())
+  function carryToReview() {
+    if (!after) return
+    try {
+      const proposal = buildReviewSimulation(base, edits, data, after, limits, detailed ? 'full' : 'summary', partialData)
+      const ticket = startHandoff(base.planRef, proposal, getPlanRepository().getSnapshot().document, localDay())
+      navigate('/invest/my-plan?view=local&simulation=' + ticket)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : '模拟方案暂时无法带入。')
+    }
+  }
   const selected=tracked.find(t=>t.id===focus)
   const selectedAfter = selected && after && (focus.startsWith('sector:')
     ? after.sectors.find(s=>'sector:'+s.name===focus)?.weight
@@ -68,7 +85,7 @@ export function Simulator({base,catalog,data,limits,check}:{base:Portfolio;catal
   return <section className="pr-box pw-sim" aria-label="模拟调仓">
     <div className="pr-meta"><h2><SlidersHorizontal size={19}/>模拟调仓</h2>
       <button className="pw-reset" onClick={()=>{edit([]);setCode('');setError('');track('')}}><RotateCcw size={15}/>重置模拟</button></div>
-    <p className="pr-shared">仅作假设，切换来源或离开页面后清空。总资产不变，差额由现金收付。固定汇率，忽略税费和交易单位，不写入账本或计划。</p>
+    <p className="pr-shared">仅作假设，切换来源或离开页面后清空。总资产不变，差额由现金收付。固定汇率，忽略税费和交易单位。可将拟议比例带到本机计划确认，实际选择由本人记录。</p>
     <div className="pw-grid">
       <div className="pw-editor">
         <div className="pw-holding"><b>持仓</b><b>当前</b><b>目标 %</b><b>操作</b></div>
@@ -119,6 +136,10 @@ export function Simulator({base,catalog,data,limits,check}:{base:Portfolio;catal
             '近一年共同日线缺失、不足或过旧，暂不比较回撤。'} {prices===null && <button onClick={()=>{setPrices(undefined);retry(n=>n+1)}}>重试行情</button>}</small>
         </>}
       </div>
+    </div>
+    <div className="pr-actions">
+      <button type="button" className="pw-go" disabled={!!reason || !after || !edits.length} onClick={carryToReview}>带到本次检查</button>
+      {reason && <small>{reason} <Link to="/invest/my-plan?view=local">{doc ? '查看本机计划' : '建立本机计划'}</Link></small>}
     </div>
   </section>
 }

@@ -2,7 +2,8 @@ import type { Currency } from '../return-attribution/types'
 
 /** Positions are valued in CNY cents. Weights are fractions of total assets including cash. */
 export type Holding = { symbol: string; currency: Currency; value: bigint }
-export type Portfolio = { asOf: string; total: bigint; cash: bigint; cashByCurrency?: Partial<Record<Currency, bigint>>; holdings: Holding[] }
+export type PlanRef = { id: string; revision: number }
+export type Portfolio = { planRef?: PlanRef; asOf: string; total: bigint; cash: bigint; cashByCurrency?: Partial<Record<Currency, bigint>>; holdings: Holding[] }
 export type Security = { key: string; symbol: string; name: string; sector: string | null }
 export type Disclosure = { reportedCount?: number; unparsedCount?: number; tailRoundedCount?: number }
 export type Fund = Disclosure & {

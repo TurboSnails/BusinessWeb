@@ -4,6 +4,7 @@
 // v1 / v2 文档在 parsePlanDocument 里逐级无损升级（新字段补 null），本机键名不变；下次保存时写成 v3。
 // Day / Answers / Route 复用 invest-start，不另定义冲突名。
 import type { Answers, Day, Route } from '../invest-start/types'
+import type { ReviewSimulation } from './reviewSimulation'
 import type { Money, Yuan } from './money'
 
 export type { Answers, Day, Route, Money, Yuan }
@@ -127,6 +128,7 @@ export type ReviewRecord = {
   outcome: 'no-action' | 'cashflow' | 'adjusted' | 'deferred'
   note: string
   snapshot: CheckSnapshot
+  simulation?: ReviewSimulation
 }
 
 export type AnnualReview = {
