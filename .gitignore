@@ -72,6 +72,8 @@ data-raw/etf-flow-signal-cn/derived/
 
 # Claude Code 子 agent 的临时工作区
 .claude/worktrees/
+# dev-swarm skill 的运行记录（BRIEF / 快照 / WORKERS），只留本机
+.dev-swarm/
 # L-060 金银比 + VIX 原始下载只留本机；来源、时间与校验值见 data-raw/gsr-vix/SOURCES.md
 data-raw/gsr-vix/raw/
 # L-119 美银 CSS 复刻原始下载只留本机；来源与校验值见 data-raw/bofa-css/SOURCES.md

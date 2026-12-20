@@ -38,6 +38,18 @@ node /path/to/dev-team/scripts/dev-team.mjs init --project /path/to/other-projec
 
 依赖 Node 20+、支持 orchestration 的 Orca 和至少一个可用执行器；需在 Orca 打开目标项目后派工。当前网站下载包包含 `dev-team/` 与独立 [README 使用说明](../src/content/dev-team-README.md)，介绍自检、项目配置、日常操作与验证范围。网站 `/ai/dev-team` 渲染完整说明，并提供 ZIP 与 Markdown 原文下载；旧原文阅读链接转向网页说明。`pack` 仅输出技能本体，更新网站下载包时需同时保留独立 README；项目运行记录与凭据不随包发布。
 
+## 按需协作组 dev-swarm
+
+[dev-swarm](../.agents/skills/dev-swarm/SKILL.md) 是 dev-team 之外的另一种组织方式：当前会话是唯一 manager，按任务临时生成 2～4 个 Orca worker，允许已授权的 worker 之间直接沟通技术细节（[协作协议](../.agents/skills/dev-swarm/references/peer.md)），需求、授权和最终验收仍由 manager 掌握。普通开发不会自动切换到 swarm，需要明确使用 `/dev-swarm <目标>`（Codex 用 `$dev-swarm`）。`scripts/swarm_state.py` 只在目标项目的 `.dev-swarm/runs/<id>/` 里写运行记录与带哈希的上下文快照，不改 Orca 状态；本仓库已在 `.gitignore` 里忽略 `.dev-swarm/`。
+
+本仓库已放入 `.agents/skills/dev-swarm/`，并在 `.claude/skills/dev-swarm` 软链，在本项目里打开 agent 即可使用。装到本机全局：
+
+```bash
+bash .agents/skills/install-dev-swarm.sh
+```
+
+安装脚本会把 `dev-swarm/` 复制到 `~/.agents/skills/dev-swarm`，再建软链 `~/.claude/skills/dev-swarm` 和 `~/.codex/skills/dev-swarm`（设置了 `CODEX_HOME` 时用 `$CODEX_HOME/skills`）。不联网，不删除文件；任一目标已存在且内容不同就不做任何改动并退出。也可以用 [sync-skills](#skills-同步工具) 的 `--only dev-swarm` 安装。装好后开新会话。自测：`python3 -I -m unittest discover -s .agents/skills/dev-swarm/scripts -p 'test_*.py'`。
+
 ## 全栈 AI 开发工作流 fullstack-workflow
 
 [fullstack-workflow](../.agents/skills/fullstack-workflow/SKILL.md) 把 OpenSpec（唯一规范来源）、Matt Skills（需求澄清）、Superpowers（TDD、调试、审查、验证）与多 Agent 分工编排成七阶段流程，按快速 / 标准 / 严格三种模式执行，含质量门禁、审批门与五个模板。用法：`/fullstack-workflow <需求>`，skill 先判定模式，每阶段结束等用户确认。参考文档在 `references/`，模板在 `templates/`，包内 [README](../.agents/skills/fullstack-workflow/README.md) 说明三个工具的安装与缺省替代。网站「AI Skills 工具库 › 开发协作」提供说明与 [ZIP 下载](../public/ai-skills/fullstack-workflow.zip)；执行 `python3 scripts/package-fullstack-workflow.py` 可重新打包。
