@@ -86,6 +86,7 @@ function MonthRules(): JSX.Element {
                   {ruleName(row.rule)}
                   <ArrowUpRight size={16} aria-hidden="true" />
                 </Link>
+                {row.verifying && <span className="home-rule__stage" title="前推或影子运行尚未到判定期，读数照常列出，按自己的判断决定是否执行">验证中</span>}
               </h3>
               <p>{row.todo}</p>
               {row.todo === '不用动' && <small>{row.reading}</small>}

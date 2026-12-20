@@ -53,6 +53,7 @@
 }
 
 .home-rule h3 a svg { flex: none; color: var(--panel-ink); }
+.home-rule__stage { flex: none; margin-left: auto; padding: 1px 7px; border-radius: 6px; font-size: 12px; font-weight: 600; color: #8b4a07; background: #ffedd2; }
 
 .home-rule__icon, .home-tool > svg {
   flex: none;

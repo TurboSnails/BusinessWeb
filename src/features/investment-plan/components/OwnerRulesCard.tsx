@@ -104,14 +104,15 @@ const fmt1 = (n: number) => n.toLocaleString('zh-CN', { maximumFractionDigits: 1
 
 const usd0 = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`
 
+// verifying：规则详情里写明「仍在验证」（前推 / 影子运行未到判定期）。行动入口照常给出读数，但要标出来，避免当成已验证的规则。
 const RULES = {
   posture: { id: 'rule-posture', rule: '① 美股股票比例' },
   cbond: { id: 'rule-cbond', rule: '② 可转债双低' },
-  refill: { id: 'rule-refill', rule: '③ 管理期货 / 谷底回补' },
-  broad: { id: 'rule-broad', rule: '④ A 股 ETF 择时' },
+  refill: { id: 'rule-refill', rule: '③ 管理期货 / 谷底回补', verifying: true },
+  broad: { id: 'rule-broad', rule: '④ A 股 ETF 择时', verifying: true },
 } as const
 
-type Rule = typeof RULES[keyof typeof RULES]
+type Rule = { id: typeof RULES[keyof typeof RULES]['id']; rule: string; verifying?: boolean }
 export type TodoRow = Rule & { reading: string; mine: string; todo: string }
 
 /** 这个月要做什么：每条规则一张卡片（读数没到时写「读取中」） */

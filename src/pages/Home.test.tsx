@@ -196,6 +196,8 @@ describe('Home', () => {
       '/invest/my-rules#rule-refill', '/invest/my-rules#rule-broad',
     ])
     expect(within(box).getByRole('link', { name: /每条规则的读数和代价/ }).getAttribute('href')).toBe('/invest/my-rules')
+    // 仍在验证的③④标「验证中」，①②不标
+    expect(rules.map(item => within(item).queryByText('验证中') !== null)).toEqual([false, false, true, true])
   })
 
   it('「我最近在研究」按日期列最近 3 项研究，每项盖结论印章', () => {
