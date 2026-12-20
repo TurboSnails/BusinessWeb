@@ -22,6 +22,9 @@ export interface DecisionAlertOption {
 }
 
 const BOOK_LINK = '/first-book/read/第37章-犯错与复盘.md'
+/** 仓位核对先看自己的计划上限与账本体检；作者模拟组合的半凯利试算只作参考 */
+const PLAN_CAP_LINK = '/invest/my-plan?view=local'
+const HEALTH_LINK = '/invest/portfolio-risk?view=check'
 const SIZING_LINK = '/invest/my-plan#ip-sizing-title'
 /** 这两个动作要过交易前检查单 */
 const PRE_TRADE_ACTIONS: ReadonlySet<DecisionAction> = new Set(['plan-buy', 'buy'])
@@ -190,7 +193,7 @@ export default function DecisionDialog({ open, onClose, name, records, snapshot,
           {PRE_TRADE_CHECKS.map(c => (
             <label key={c.id} className="decision-pretrade__item">
               <input type="checkbox" checked={draft.checklist.includes(c.id)} onChange={e => toggleCheck(c.id, e.target.checked)} />
-              <span>{c.text}{c.id === 'position' && <>（对照<Link to={SIZING_LINK} className="rn-link">「我的计划」仓位控制建议</Link>）</>}</span>
+              <span>{c.text}{c.id === 'position' && <>（对照<Link to={PLAN_CAP_LINK} className="rn-link">本机计划的上限</Link>和<Link to={HEALTH_LINK} className="rn-link">账本组合体检</Link>；<Link to={SIZING_LINK} className="rn-link">作者模拟组合的仓位试算</Link>只作参考）</>}</span>
             </label>
           ))}
           <p className="decision-pretrade__sum">已确认 {checklistSummary(draft.checklist).done}/{PRE_TRADE_CHECKS.length}；没勾的那几项，就是还没想清楚的地方。勾选情况会随记录保存。</p>

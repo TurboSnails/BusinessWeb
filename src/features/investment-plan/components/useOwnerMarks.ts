@@ -7,8 +7,10 @@ const codes = OWNER_ENTRY ? Object.keys(OWNER_ENTRY.prices) : []
 const endpoint = (import.meta.env.VITE_API_BASE || '').replace(/\/$/, '') + '/api/market-data/owner-quotes'
 
 export function useOwnerMarks() {
-  const { book } = usePriceData(codes, !!OWNER_ENTRY)
+  const { book, status } = usePriceData(codes, !!OWNER_ENTRY)
   const [latest, setLatest] = useState<Quotes | null>(null)
+  // 第一次实时行情请求结束前（成功或失败），以及日线未读完时，数字只是建仓价，标签要说清楚
+  const [quoteSettled, setQuoteSettled] = useState(false)
   useEffect(() => {
     if (!OWNER_ENTRY) return
     let active = true
@@ -27,6 +29,7 @@ export function useOwnerMarks() {
         // 保留最近一批完整行情及其时间，首次失败则显示收盘价或建仓价。
       } finally {
         pending = false
+        if (active) setQuoteSettled(true)
       }
     }
     void refresh()
@@ -38,5 +41,10 @@ export function useOwnerMarks() {
       document.removeEventListener('visibilitychange', refresh)
     }
   }, [])
-  return useMemo(() => OWNER_ENTRY ? ownerMarks(OWNER_ENTRY, book, latest) : undefined, [book, latest])
+  const loading = !latest && (status === 'idle' || status === 'loading' || !quoteSettled)
+  return useMemo(() => {
+    if (!OWNER_ENTRY) return undefined
+    const marks = ownerMarks(OWNER_ENTRY, book, latest)
+    return loading && !marks.hasMark ? { ...marks, label: '正在读取行情，暂按建仓价' } : marks
+  }, [book, latest, loading])
 }

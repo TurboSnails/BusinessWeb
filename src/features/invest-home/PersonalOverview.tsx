@@ -8,7 +8,9 @@ import { writtenTargets } from '../decision-quality/reportRules'
 import { useReports } from '../decision-quality/useReports'
 import { buildRisk, type RiskView } from '../invest-desk/riskModel'
 import type { ReadResult } from '../research-review/myReview'
-import { BENCHMARKS, loadBenchmark, type BenchmarkSeries } from '../return-attribution/benchmarkData'
+import { loadBenchmark, type BenchmarkSeries } from '../return-attribution/benchmarkData'
+import { preferredBenchmark } from '../return-attribution/benchmarkPreference'
+import { readBook } from '../return-attribution/book'
 import { compare, percent } from '../return-attribution/performance'
 import { useUpcoming } from './useUpcoming'
 import './personalOverview.css'
@@ -16,9 +18,10 @@ import './personalOverview.css'
 const quality = '/invest/decision-quality'
 const returns = '/invest/returns'
 const share = (value:number) => (value*100).toFixed(1)+'%'
-const benchmark = BENCHMARKS[0]
 
 function Benchmark({risk}: {risk:Extract<RiskView,{status:'ok'}>}) {
+  // 与收益账本页同一把尺子：用户选过的基准，否则按持仓主要币种
+  const benchmark = useMemo(()=>preferredBenchmark(readBook(risk.asOf).ledger),[risk.asOf])
   const [series,setSeries] = useState<BenchmarkSeries|null>()
   useEffect(()=>{
     const controller = new AbortController()
@@ -26,11 +29,11 @@ function Benchmark({risk}: {risk:Extract<RiskView,{status:'ok'}>}) {
       if (!controller.signal.aborted) setSeries(data)
     }).catch(()=>{ if (!controller.signal.aborted) setSeries(null) })
     return ()=>controller.abort()
-  },[])
-  const result = useMemo(()=>series && compare(risk.flows,risk.asOf,series,benchmark.currency!=='CNY'),[risk,series])
+  },[benchmark.id])
+  const result = useMemo(()=>series && compare(risk.flows,risk.asOf,series,benchmark.currency!=='CNY'),[risk,series,benchmark.currency])
   if (result===undefined) return <>正在读取基准…</>
   if (!result || result.cumulative===null) return <>同期基准暂缺</>
-  return <>{benchmark.label}（不含分红）{percent(result.cumulative)}{result.prices.some(q=>q.date!==q.priceDate) && ' · 沿用前收盘'}</>
+  return <>{benchmark.label}（{benchmark.basis.includes('含分红')&&!benchmark.basis.includes('不含')?'含分红':'不含分红'}）{percent(result.cumulative)}{result.prices.some(q=>q.date!==q.priceDate) && ' · 沿用前收盘'}</>
 }
 
 function Heading({to,icon:Icon,children}:{to:string;icon:LucideIcon;children:ReactNode}) {

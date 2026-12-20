@@ -10,7 +10,7 @@ import { example, readBook, revise, saveBook } from '../features/return-attribut
 import { ExamplePreview, Summary } from '../features/return-attribution/Summary'
 import { Journal, Backup } from '../features/return-attribution/LedgerTools'
 import { PerformancePanel } from '../features/return-attribution/PerformancePanel'
-import { BENCHMARKS } from '../features/return-attribution/benchmarkData'
+import { preferredBenchmark, saveBenchmarkPref } from '../features/return-attribution/benchmarkPreference'
 import { FlowEditor } from '../features/return-attribution/FlowEditor'
 import { EntryEditor } from '../features/return-attribution/EntryEditor'
 import { ClosingMarks } from '../features/return-attribution/ClosingMarks'
@@ -51,7 +51,8 @@ export default function InvestmentReturns() {
   const today = localToday()
   const [book, setBook] = useState(() => readBook(today))
   const [panel, setPanel] = useState<Panel>('home')
-  const [benchmark, setBenchmark] = useState(BENCHMARKS[0])
+  // 选过的基准记在本机，首页摘要同用；没选过按持仓主要币种给默认
+  const [benchmark, setBenchmark] = useState(() => preferredBenchmark(book.ledger))
   const [initial, setInitial] = useState<Entry>()
   const [message, setMessage] = useState('')
   const [journal, setJournal] = useState<{ security?: Position; revision: number }>({ revision: 0 })
@@ -154,7 +155,7 @@ export default function InvestmentReturns() {
     {(home || demo) && hasRows && <>
       <LedgerNav />
       <Summary report={report} ledger={ledger} onJournal={showJournal} onMarks={demo ? undefined : () => open('marks')}>
-        <PerformancePanel report={report} asOf={ledger.asOf} meta={benchmark} setMeta={setBenchmark}
+        <PerformancePanel report={report} asOf={ledger.asOf} meta={benchmark} setMeta={b => { if (!demo) saveBenchmarkPref(b.id); setBenchmark(b) }}
           onEdit={demo ? undefined : () => open('flows')} />
       </Summary>
       <Journal key={panel + ':' + journal.revision} entries={ledger.entries}

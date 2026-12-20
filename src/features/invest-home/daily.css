@@ -47,6 +47,10 @@
 .dc-badge[data-tone=watch] { color: #8b4a07; background: #ffedd2; }
 .dc-badge:is([data-tone=support],[data-tone=ok]) { color: #246353; background: #e1f0e9; }
 .dc-badge:is([data-tone=info],[data-tone=neutral]) { color: #275d92; background: #e6f0fd; }
+.dc-verdict { margin: 0 0 12px; padding: 10px 14px; border-radius: 10px; border-left: 4px solid #8a9099; background: var(--bg-primary); font-weight: 600; line-height: 1.6; }
+.dc-verdict[data-tone=risk] { border-left-color: #c0432f; }
+.dc-verdict[data-tone=watch] { border-left-color: #c27410; }
+.dc-verdict[data-tone=ok] { border-left-color: #2f7d67; }
 .dc-rule { background: #f0f5f1; }
 .dc-rule p { margin-bottom: 4px; }
 .dc-rule p b { font-size: 19px; }

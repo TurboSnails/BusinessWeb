@@ -7,7 +7,9 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, ChevronRight, ClipboardCheck } from 'lucide-react'
 import { localDay } from '../../utils/date'
-import { buildReviewRows, readLocalCandidates } from '../research-review/myReview'
+import { readLocalCandidates } from '../research-review/myReview'
+import { isDue, rowsOf } from '../decision-quality/model'
+import { loadBook } from '../decision-quality/storage'
 import { usePlan } from '../investment-plan/usePlan'
 import { selectPlanStatus } from '../investment-plan/selectors'
 import { ageOf, STALE_DAYS } from '../invest-desk/riskModel'
@@ -71,6 +73,17 @@ function CandidateCounts({items}:{items:CandidateItem[]}) {
   </Link>
 }
 
+/** 每日中心的一句结论：有事说几件；资料不全不说「无事」；真没事就明说，并给下次检查日 */
+export function dailyVerdict(tasks:Task[],{checking,nextReview}:{checking:boolean;nextReview:string|null}):{tone:Task['tone'];text:string} {
+  const act=tasks.filter(t=>t.tone==='risk'||t.tone==='watch').length
+  const unknown=tasks.filter(t=>t.tone==='unknown').length
+  const next=nextReview?'下次计划检查日 '+nextReview+'。':''
+  if (act) return {tone:tasks.some(t=>t.tone==='risk')?'risk':'watch',text:'今天有 '+act+' 件事要先处理，按下面顺序逐项核对。'}
+  if (checking) return {tone:'unknown',text:'正在核对本机记录与持仓资料…'}
+  if (unknown) return {tone:'unknown',text:'暂无到期事项，但有 '+unknown+' 项资料不全，还不能断定今天无事。'}
+  return {tone:'ok',text:'今天没有需要处理的事，不用盯盘。'+next}
+}
+
 export function DailyTasks({compact=false}:{compact?:boolean}) {
   const {snapshot}=usePlan()
   const [tick,refresh]=useState(0)
@@ -85,7 +98,9 @@ export function DailyTasks({compact=false}:{compact?:boolean}) {
   const local=useMemo(()=>{
     const candidates=readLocalCandidates()
     const items=candidates.status==='ok'?candidates.items:[]
-    const due=buildReviewRows(items,today).filter(r=>r.bucket==='overdue'||r.bucket==='today')
+    // 与投资首页「今日关注」同一口径：每条判断按其最近评估算到期，评估过或已延期的不再计入。
+    let due:ReturnType<typeof rowsOf>|null
+    try { due=rowsOf(items,loadBook().book).filter(row=>isDue(row,today)) } catch { due=null }
     const doc=snapshot.mode==='ready'?snapshot.document:null
     const status=doc?selectPlanStatus(doc,today):null
     const hasResearch=!!doc?.research.length
@@ -105,17 +120,23 @@ export function DailyTasks({compact=false}:{compact?:boolean}) {
     if (status?.limitState==='breached') rows.push({title:'本机计划 · 持仓超限',note:'核对直接持仓与研究预算上限。',to:planLink,tone:'risk'})
     if (status?.todos.length) rows.push({title:'计划待办 · '+status.todos.length+' 项',note:status.todos[0].label,to:planLink,tone:'watch'})
     if (candidates.status==='unreadable') rows.push({title:'候选记录无法读取',note:'请检查本机备份。',to:'/candidates',tone:'unknown'})
-    if (due.length) rows.push({title:'投资逻辑复查 · '+due.length+' 家',note:'按最近一次决策，到期或逾期的公司。',to:'/candidates?tab=research',tone:'watch'})
+    if (due===null) rows.push({title:'决策记录无法读取',note:'请检查本机决策质量备份。',to:'/invest/decision-quality',tone:'unknown'})
+    else if (due.length) {
+      const companies=new Set(due.map(row=>row.subject.market+':'+row.subject.code)).size
+      rows.push({title:'投资逻辑复查 · '+due.length+' 条判断',note:companies+' 家公司到期或逾期；评估或延期后不再提醒。',to:'/invest/decision-quality?filter=due',tone:'watch'})
+    }
     if (items.length) rows.push({title:'未来 7 天财报',note:upcoming.loading?'正在核对…':upcoming.count===null?'财报日期待核对。':upcoming.count+' 家候选公司预计披露',to:'/candidates?earnings=7',tone:upcoming.count===null?'unknown':'info'})
     if (!items.length && candidates.status!=='unreadable' && !compact) rows.push({title:'添加关注公司',note:'加入候选池后显示复查日和近期财报。',to:'/candidates',tone:'info'})
     const order={risk:0,watch:1,unknown:2,info:3,ok:4}
     return rows.sort((a,b)=>order[a.tone]-order[b.tone])
   },[today,local,snapshot,result,upcoming.count,upcoming.loading,compact])
   const primary=local.hasResearch && !local.ledger?'plan':'ledger'
+  const verdict=dailyVerdict(tasks,{checking:(local.enabled && !result) || upcoming.loading,nextReview:local.status?.review.next??null})
   return <section className="dc-local" aria-label="今日投资事项">
     <div className="dc-title"><h2><ClipboardCheck size={19}/>{compact?'今日投资决策':'优先核对'}</h2>
       {compact?<Link to="/invest/daily">每日决策中心 <ArrowUpRight size={16}/></Link>:<small>仅本机 · 最新摘要 · 隐藏金额</small>}
     </div>
+    {!compact && <p className="dc-verdict" data-tone={verdict.tone} role="status">{verdict.text}</p>}
     <div className="dc-items">{tasks.slice(0,compact?1:undefined).map(task=>
       <Link key={task.title} to={task.to}><span className="dc-badge" data-tone={task.tone}>{labels[task.tone]}</span>
         <span><b>{task.title}</b><small>{task.note}</small></span><ChevronRight size={16}/></Link>)}

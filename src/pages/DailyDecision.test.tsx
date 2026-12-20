@@ -6,7 +6,10 @@ import { loadBoards } from '../features/invest-desk/model'
 import { emptyLedger } from '../features/return-attribution/types'
 import { serializeBackup, STORAGE_KEY } from '../features/return-attribution/storage'
 import { saveLimits } from '../features/portfolio-risk/healthModel'
-import { portfolioTasks } from '../features/invest-home/DailyTasks'
+import { dailyVerdict, portfolioTasks } from '../features/invest-home/DailyTasks'
+import { CANDIDATES_KEY } from '../features/candidates/store'
+import { example } from '../features/decision-quality/example'
+import { saveBook } from '../features/decision-quality/storage'
 import DailyDecision from './DailyDecision'
 
 vi.mock('../features/invest-desk/model',async original=>({
@@ -38,4 +41,23 @@ it('每日体检沿用同一上限，过期估值标明仅回看，未知不报�
   expect(tasks[1]).toMatchObject({tone:'risk',to:'/invest/portfolio-risk?view=check'})
   expect(tasks[1].note).toContain('仅回看')
   expect(portfolioTasks('ledger',date,undefined,true)[0].tone).toBe('unknown')
+})
+
+it('复查待办与首页同一口径：评估过或已延期的判断不再计入，直达决策质量的到期筛选',async()=>{
+  const {items,book}=example()
+  localStorage.setItem(CANDIDATES_KEY,JSON.stringify(items))
+  saveBook(book,null)
+  render(<MemoryRouter><DailyDecision/></MemoryRouter>)
+  // 示例里 4 家的复查日已过，其中 3 条已评估（1 条证据不足、延期 7 天），只剩 1 条真正到期
+  const task=(await screen.findByText('投资逻辑复查 · 1 条判断')).closest('a')
+  expect(task?.getAttribute('href')).toBe('/invest/decision-quality?filter=due')
+  expect(screen.getByText(/1 家公司到期或逾期/)).toBeTruthy()
+})
+
+it('每日结论：有事报件数，资料不全不说无事，真没事才说不用盯盘并给下次检查日',()=>{
+  const t=(tone:'risk'|'watch'|'unknown'|'info'|'ok')=>({title:tone,note:'',to:'/',tone})
+  expect(dailyVerdict([t('risk'),t('watch'),t('info')],{checking:false,nextReview:null})).toMatchObject({tone:'risk',text:expect.stringContaining('2 件事')})
+  expect(dailyVerdict([t('unknown')],{checking:true,nextReview:null}).text).toContain('正在核对')
+  expect(dailyVerdict([t('unknown'),t('info')],{checking:false,nextReview:null}).text).toContain('还不能断定今天无事')
+  expect(dailyVerdict([t('info'),t('ok')],{checking:false,nextReview:'2027-01-05'})).toEqual({tone:'ok',text:'今天没有需要处理的事，不用盯盘。下次计划检查日 2027-01-05。'})
 })
