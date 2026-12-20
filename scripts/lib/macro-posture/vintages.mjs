@@ -76,15 +76,15 @@ async function writeCache(path, cache, directory) {
   }
 }
 
-function makeRequester(fetcher) {
+function makeRequester(fetcher, { nowMs = () => performance.now(), sleep = delay } = {}) {
   let previousRequest = -Infinity
   const state = { requests: 0 }
   async function request(url, parse) {
     let cause
     for (let attempt = 0; attempt < 2; attempt += 1) {
-      const wait = 1000 - (performance.now() - previousRequest)
-      if (wait > 0) await delay(Math.ceil(wait))
-      previousRequest = performance.now()
+      const wait = 1000 - (nowMs() - previousRequest)
+      if (wait > 0) await sleep(Math.ceil(wait))
+      previousRequest = nowMs()
       state.requests += 1
       try {
         const response = await fetcher(url, {
@@ -124,11 +124,11 @@ function seriesFromRows(id, availableOn, rows) {
 }
 
 // All series share one request schedule, including the release calendars and retries.
-export async function loadVintages(monthEnds, { directory = CACHE, fetcher = fetch, now = new Date(), includeHours = false } = {}) {
+export async function loadVintages(monthEnds, { directory = CACHE, fetcher = fetch, now = new Date(), includeHours = false, clock } = {}) {
   const days = [...new Set(monthEnds)].sort()
   const latest = days.at(-1)
   const fetchedAt = now.toISOString()
-  const { request, state } = makeRequester(fetcher)
+  const { request, state } = makeRequester(fetcher, clock)
 
   const vintages = {}
   const incomplete = []

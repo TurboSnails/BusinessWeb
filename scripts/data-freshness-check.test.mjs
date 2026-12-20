@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
 import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
@@ -10,7 +11,7 @@ import {
 import { WORKFLOW_OUTPUTS } from './lib/workflow-outputs.mjs'
 import {
   ALLOWLIST, applyAllowlist, checkHolidayCoverage, checkRadarScoredStale, checkTabOutputs, checkWorkflows, dispatchDelays, expectedReportPeriod, firesBetween, judgeCollection, judgeDate,
-  judgeWorkflow, listScheduledWorkflows, parseCron, radarScoredOverdueDetail, renderMarkdown, runFreshnessCheck, scheduleDelays, US_SCAN_FILES,
+  judgeWorkflow, listScheduledWorkflows, macroRunWarnings, parseCron, radarScoredOverdueDetail, renderMarkdown, runFreshnessCheck, scheduleDelays, US_SCAN_FILES,
 } from './data-freshness-check.mjs'
 import { checkEnvelopes } from './data-freshness-check.mjs'
 import { isDatasetEnvelope } from './lib/dataset-envelope.mjs'
@@ -42,6 +43,10 @@ function healthyFiles(day = '2026-11-13') {
     'src/data/companyMarketSnapshot.json': { 'us:AAA': { date: day }, 'cn:000001': { date: day }, 'hk:00001': { date: day } },
     'public/data/lynch.json': { 'us:AAA': { peAsOf: day }, 'cn:000001': { peAsOf: day } },
     'public/data/company-valuations/us.json': { asOf: day, records: [{ key: 'us:AAA', price: { date: day } }, { key: 'us:BBB', price: null }] },
+    ...Object.fromEntries(['macro-posture', 'market-radar', 'silver-physical', 'daily-analysis-latest'].map(stem => {
+      const file = `public/data/${stem}.json`
+      return [file, { ...envelopeFor(file, {}, { status: 'complete' }), asOf: day }]
+    })),
     'public/data/daily-analysis.json': { schemaVersion: 1, snapshots: cnDays.map(d => ({ dataDate: d, session: 'closed' })) },
     'public/data/macro-us.json': macro(US_KEYS, '2026-11-12'),
     'public/data/macro-cn.json': macro(CN_KEYS, '2026-11-12'),
@@ -292,11 +297,12 @@ test('schedule delays pair runs with fires FIFO and survive dropped fires', () =
   assert.deepEqual(keep.map(d => d.delayMinutes), [387, 384])
 })
 
-test('judgeWorkflow: failure alarms, recovered failure notes, disabled alarms, missed schedule warns', () => {
+test('judgeWorkflow: failure without a dated product warns, recovered failure notes, disabled alarms, missed schedule warns', () => {
   const wf = { file: 'demo.yml', name: 'Demo', crons: ['40 10 * * 1-5'] }
   const run = (createdAt, conclusion, event = 'schedule') => ({ createdAt, conclusion, status: 'completed', event, url: `u/${createdAt}` })
   const failed = judgeWorkflow(wf, [run('2026-11-13T18:00:00Z', 'failure'), run('2026-11-12T18:00:00Z', 'success')], NOW)
-  assert.equal(failed.status, 'stale')
+  assert.equal(failed.status, 'warn')
+  assert.match(failed.detail, /未登记可核对/)
   assert.equal(failed.delay.last, 440)
   const recovered = judgeWorkflow(wf, [run('2026-11-13T18:00:00Z', 'success'), run('2026-11-12T18:35:00Z', 'failure')], NOW)
   assert.equal(recovered.status, 'ok')
@@ -307,6 +313,43 @@ test('judgeWorkflow: failure alarms, recovered failure notes, disabled alarms, m
   assert.match(missed.detail, /2026-11-13T10:40Z/)
   const brandNew = judgeWorkflow({ ...wf, crons: ['0 6 16 * *'] }, [], NOW, { state: 'active', createdAt: '2026-10-25T10:00:00Z' })
   assert.equal(brandNew.status, 'ok')
+})
+
+test('末次失败核对本工作流的应到产物：T+1 到期内只提示，过期或缺文件告警', async () => {
+  const workflow = 'jixing-tabs.yml'
+  const alarmId = 'workflow.' + workflow
+  const file = 'public/data/jixing-table.json'
+  const files = { ...healthyFiles(), ['.github/workflows/' + workflow]: "name: Jixing\non:\n  schedule:\n    - cron: '0 12 * * 1-5'\n" }
+  let conclusion = 'failure'
+  let step = 'Run actions/checkout@v7'
+  const gh = args => {
+    if (args[0] === 'api') return JSON.stringify([{ path: '.github/workflows/' + workflow, state: 'active' }])
+    if (args[1] === 'view') return JSON.stringify({ jobs: [{ steps: [{ name: step, conclusion }] }] })
+    return JSON.stringify([{ createdAt: '2026-11-13T22:00:00Z', event: 'schedule', status: 'completed', conclusion, databaseId: 42 }])
+  }
+  await withRepo(files, async root => {
+    const path = join(root, file)
+    const check = async () => {
+      const result = await runFreshnessCheck({ root, now: NOW, gh })
+      return [result.alarmIds.includes(alarmId), result.workflows.find(w => w.file === workflow)]
+    }
+    writeFileSync(path, JSON.stringify({ asOf: '2026-11-12' }))
+    let [alarm, wf] = await check()
+    assert.equal(alarm, false)
+    assert.equal(wf.status, 'warn')
+    assert.match(wf.detail, /基础设施步骤失败.*产物日期均在应到范围内/)
+    step = 'Check workflow outputs'
+    writeFileSync(path, JSON.stringify({ asOf: '2026-11-11' }))
+    ;[alarm, wf] = await check()
+    assert.equal(alarm, true)
+    assert.match(wf.detail, /脚本步骤失败.*jixing-table.*2026-11-11.*2026-11-13/)
+    rmSync(path)
+    assert.equal((await check())[0], true)
+    conclusion = 'success'
+    const recovered = await runFreshnessCheck({ root, now: NOW, gh })
+    assert.ok(!recovered.alarmIds.includes(alarmId))
+    assert.ok(recovered.alarmIds.includes('jixing.load'), '缺产物独立于运行结论告警')
+  })
 })
 
 test('checkWorkflows skips gracefully without gh and flags workflows missing on the default branch', () => withRepo(healthyFiles(), root => {
@@ -768,6 +811,98 @@ test('ETF 主升浪历史按周重建，周五收盘后正常，漏更至下周�
       const item = check(date)
       assert.deepEqual([item.status, item.lag, item.unit], [status, lag, 'trading'], date)
     }
+  })
+})
+
+// 只在临时仓库造发布历史，覆盖生产环境的 git 读取路径。
+function fixtureGit(root, args, date) {
+  return execFileSync('git', ['-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.org',
+    '-c', 'commit.gpgsign=false', '-c', 'core.hooksPath=/dev/null', ...args], {
+    cwd: root, encoding: 'utf8', env: date ? { ...process.env, GIT_AUTHOR_DATE: date, GIT_COMMITTER_DATE: date } : process.env,
+  }).trim()
+}
+
+test('决策文件 partial 连续第三个交易日告警，同日曾恢复则重新起算', async () => {
+  const file = 'public/data/macro-posture.json'
+  const newVersion = (asOf, status) => ({
+    ...envelopeFor(file, {}, { status }), asOf, failedSources: ['股债利差'], issues: ['接口超时'],
+  })
+  await withRepo(healthyFiles(), async root => {
+    fixtureGit(root, ['init', '-q'])
+    const save = (date, status) => {
+      writeFileSync(join(root, file), JSON.stringify(newVersion(date.slice(0, 10), status)))
+      fixtureGit(root, ['add', file])
+      fixtureGit(root, ['commit', '-qm', status], date)
+    }
+    save('2026-11-11T20:00:00Z', 'partial')
+    save('2026-11-12T20:00:00Z', 'partial')
+    const check = now => runFreshnessCheck({ root, now: new Date(now), skipGh: true })
+    const id = 'envelope.macro-posture'
+    const second = await check('2026-11-13T02:00:00Z')
+    assert.equal(second.items.find(i => i.id === id).status, 'warn')
+    assert.ok(!second.alarmIds.includes(id))
+    save('2026-11-13T20:00:00Z', 'partial')
+    const third = await check(NOW)
+    assert.ok(third.alarmIds.includes(id))
+    assert.match(renderMarkdown(third), /连续 partial 至少 3 个交易日.*股债利差.*接口超时/)
+    save('2026-11-13T21:00:00Z', 'complete')
+    save('2026-11-13T22:00:00Z', 'partial')
+    const reset = await check(NOW)
+    assert.ok(!reset.alarmIds.includes(id))
+    assert.match(reset.items.find(i => i.id === id).detail, /已计 1 个交易日/)
+    rmSync(join(root, file))
+    const missing = await check(NOW)
+    assert.ok(missing.alarmIds.includes(id))
+    assert.match(missing.items.find(i => i.id === id).detail, /缺少决策文件/)
+  })
+})
+
+test('周报宽限 7 个自然日；Actions 浅检出只读回查对应 SHA；离线不误判', () => {
+  const rel = 'public/data/market-cycle-report.json'
+  const body = { ...envelopeFor(rel, {}, { status: 'partial' }), asOf: '2026-11-13' }
+  return withRepo({ [rel]: body }, root => {
+    fixtureGit(root, ['init', '-q'])
+    fixtureGit(root, ['add', rel])
+    fixtureGit(root, ['commit', '-qm', 'report'], '2026-11-13T20:00:00Z')
+    const sha = fixtureGit(root, ['rev-parse', 'HEAD'])
+    writeFileSync(join(root, '.git/shallow'), sha + '\n')
+    const gh = args => {
+      assert.equal(args[0], 'api')
+      if (args.at(-1).includes('/commits?')) {
+        assert.ok(args.at(-1).includes('sha=' + sha))
+        return JSON.stringify([{ sha, commit: { committer: { date: '2026-11-07T22:00:00Z' } } }])
+      }
+      assert.ok(args.at(-1).endsWith(rel + '?ref=' + sha))
+      return JSON.stringify(body)
+    }
+    const row = (date, api) => checkEnvelopes(root, new Date(date + 'T23:00:00Z'), api).find(i => i.file === rel)
+    assert.equal(row('2026-11-13', gh).status, 'warn')
+    assert.equal(row('2026-11-14', gh).status, 'stale')
+    assert.match(row('2026-11-14', null).detail, /历史版本不可用/)
+  })
+})
+
+test('宏观任务汇总列出仍 partial 和观测日未推进的文件', () => {
+  const names = ['macro-posture', 'silver-physical', 'market-radar']
+  const files = Object.fromEntries(names.map(n => ['public/data/' + n + '.json', JSON.stringify({ asOf: '2026-11-12', status: 'complete' })]))
+  return withRepo(files, root => {
+    fixtureGit(root, ['init', '-q'])
+    fixtureGit(root, ['add', 'public/data'])
+    fixtureGit(root, ['commit', '-qm', 'before'])
+    const write = (name, fields) => writeFileSync(join(root, 'public/data/' + name + '.json'), JSON.stringify(fields))
+    write('macro-posture', { asOf: '2026-11-13', status: 'partial', failedSources: ['股债利差'] })
+    write('market-radar', { asOf: '2026-11-13', status: 'complete' })
+    const notes = macroRunWarnings(root, 'HEAD', NOW)
+    assert.equal(notes.length, 2)
+    assert.match(notes[0], /macro-posture.*partial.*股债利差/)
+    assert.match(notes[1], /silver-physical.*观测日未推进/)
+    fixtureGit(root, ['add', 'public/data'])
+    fixtureGit(root, ['commit', '-qm', 'already current'])
+    const rerun = macroRunWarnings(root, 'HEAD', NOW)
+    assert.equal(rerun.length, 2)
+    assert.match(rerun[0], /macro-posture.*partial/)
+    assert.doesNotMatch(rerun[0], /未推进/)
+    assert.ok(!rerun.some(note => note.includes('market-radar')))
   })
 })
 

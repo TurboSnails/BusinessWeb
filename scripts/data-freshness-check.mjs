@@ -11,11 +11,12 @@ import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
   daysBetween, latestReadySession, recentTradingDays, tradingDaysBetween, addDays,
-  HOLIDAY_COVERAGE_THROUGH, holidayCoverageGaps, MARKETS,
+  HOLIDAY_COVERAGE_THROUGH, holidayCoverageGaps, localParts, MARKETS,
 } from './lib/trading-calendar.mjs'
 import { datasetPayload, isDatasetEnvelope, metaProblems, pickMeta } from './lib/dataset-envelope.mjs'
 import { beijingDay } from './lib/finance-news/wscn.mjs'
 import { specFor } from './lib/dataset-specs.mjs'
+import { checkDue as erpMonthDue } from './erp-forward-record.mjs'
 import { WORKFLOW_OUTPUTS } from './lib/workflow-outputs.mjs'
 import { DEFINITIONS, staleLimitOf } from './lib/market-radar/indicators.mjs'
 
@@ -85,6 +86,17 @@ export const ALLOWLIST = [
   { id: 'envelope.cbond-bsdl-forward/l139', observedDate: '2026-12-06', until: '2027-01-07', reason: 'L-139 第一个排序日是 2026-12-31，此前 rankings/prices 为空，外壳 asOf 停在 2026-12-06 建档日；12-31 收盘后开始逐日更新' },
 ]
 
+// 决策页实际读取的文件。market-cycle-auto 混合多市场，连续降级按 A 股交易日计。
+const DECISION_PARTIAL = {
+  'macro-posture.json': { market: 'us', grace: 2 },
+  'market-radar.json': { market: 'us', grace: 2 },
+  'silver-physical.json': { market: 'cn', grace: 2 },
+  'daily-analysis-latest.json': { market: 'cn', grace: 2 },
+  'market-cycle-auto.json': { market: 'cn', grace: 2 },
+  'cn.json': { market: 'cn', grace: 2 },
+  'market-cycle-report.json': { grace: 7 },
+}
+
 const ALARM_STATUSES = new Set(['stale', 'error'])
 const ISO_DATE = /(\d{4}-\d{2}-\d{2})/
 const firstDate = text => (typeof text === 'string' ? text.match(ISO_DATE)?.[1] : undefined) ?? null
@@ -138,7 +150,7 @@ export function judgeCollection({ base, entries, market, threshold, now, countMi
 }
 
 export function matchAllow(entry, it, today) {
-  const idOk = entry.id.endsWith('*') ? it.id.startsWith(entry.id.slice(0, -1)) : it.id === entry.id
+  const idOk = entry.id.endsWith('*') ? it.id?.startsWith(entry.id.slice(0, -1)) : it.id === entry.id
   if (!idOk) return false
   if (entry.until && today > entry.until) return false
   if (entry.observedDate && it.observed !== entry.observedDate) return false
@@ -694,15 +706,73 @@ function listDataFiles(root, dir = 'public/data') {
   return out.sort()
 }
 
+// 回看发布版本，遇到 complete 就结束本轮。观测日可在 partial 期间持续推进，
+// 同一日重跑也可恢复完整；只看今天的 asOf、最后一次成功运行或每天最后一版都会误判。
+function* publishedVersions(root, file, gh) {
+  const git = (...args) => execFileSync('git', args, {
+    cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 64 * 1024 * 1024,
+  }).trim()
+  if (git('rev-parse', '--is-shallow-repository') === 'true') {
+    // data-freshness.yml 默认只检出一个提交。按已检出的 SHA 只读回查同一条历史。
+    if (!gh) throw new Error('浅检出且已跳过 GitHub')
+    const head = git('rev-parse', 'HEAD')
+    for (let page = 1; ; page++) {
+      const commits = JSON.parse(gh(['api', `repos/{owner}/{repo}/commits?sha=${head}&path=${file}&per_page=30&page=${page}`]))
+      for (const { sha, commit } of commits) {
+        const contents = gh(['api', '-H', 'Accept: application/vnd.github.raw+json', `repos/{owner}/{repo}/contents/${file}?ref=${sha}`])
+        yield { at: commit.committer.date, status: JSON.parse(contents).status }
+      }
+      if (commits.length < 30) return
+    }
+  }
+  const log = git('log', '--first-parent', '--format=%H %cI', '--', file)
+  for (const line of log.split('\n').filter(Boolean)) {
+    const [sha, at] = line.split(' ')
+    yield { at, status: JSON.parse(git('show', `${sha}:${file}`)).status }
+  }
+}
+
+function partialStreak(root, file, { market, grace }, now, gh) {
+  const unit = market ? '个交易日' : '个自然日'
+  const end = market ? latestReadySession(market, now) : now.toISOString().slice(0, 10)
+  let days = 0
+  try {
+    for (const version of publishedVersions(root, file, gh)) {
+      if (version.status !== 'partial') break
+      const date = localParts(new Date(version.at), market ? MARKETS[market].tz : 'UTC').date
+      days = market ? tradingDaysBetween(market, addDays(date, -1), end) : Math.max(0, daysBetween(date, end) + 1)
+      if (days > grace) return { overdue: true, detail: `已证实连续 partial 至少 ${days} ${unit}（宽限 ${grace}）` }
+    }
+    return { overdue: false, detail: `连续 partial 已计 ${days} ${unit}（宽限 ${grace}）` }
+  } catch {
+    return { overdue: false, detail: `历史版本不可用，无法确认连续 partial 是否超过 ${grace} ${unit}` }
+  }
+}
+
+function partialReasons(body, rel) {
+  const reasons = []
+  for (const key of ['failedSources', 'issues']) {
+    const values = body[key]
+    if (Array.isArray(values) && values.length) reasons.push(`${key}：${values.map(v => typeof v === 'string' ? v : JSON.stringify(v)).join('、')}`)
+  }
+  if (rel === 'daily-analysis-latest.json') {
+    const latest = body.snapshots?.find(s => s.dataDate === body.asOf)
+    for (const source of latest?.sources ?? []) {
+      if (source.status !== 'ready') reasons.push(`${source.id} (${source.status}) ${source.note ?? ''}`)
+    }
+  }
+  return reasons
+}
+
 /**
  * 按统一外壳（docs/TODO-投资工具优化.md 3.2）自动覆盖：public/data 下凡是带外壳的文件，
  * 都按外壳自己声明的 asOf / calendar / expectedLagDays 判断是否过期，不用在这里逐个登记。
- * - 外壳字段不合规：error；status=partial：提示（本次有来源失败或部分记录没更新）；
+ * - 外壳字段不合规：error；status=partial：提示；决策文件连续超过宽限则告警；
  * - 已在 scripts/lib/dataset-specs.mjs 登记、却没有外壳的文件：error（生产脚本写丢了外壳）；
  * - 另出一条覆盖率提示：多少文件已带外壳、多少还是旧格式（逐步迁移）。
  * asOf 是外壳声明的数据日（生产脚本从载荷里的真实观测日期推算），不是生成时间。
  */
-export function checkEnvelopes(root, now) {
+export function checkEnvelopes(root, now, gh = defaultGh) {
   let files
   try { files = listDataFiles(root) } catch (error) {
     return [{ id: 'envelope.load', group: '统一外壳', label: 'public/data 目录', status: 'error', detail: error.message }]
@@ -733,11 +803,18 @@ export function checkEnvelopes(root, now) {
     const unit = meta.calendar === 'days' ? 'days' : 'trading'
     const judged = judgeDate({ observed: meta.asOf, market: unit === 'trading' ? meta.calendar : 'cn', unit, max: meta.expectedLagDays, now })
     const partial = meta.status === 'partial'
-    const status = judged.status === 'ok' && partial ? 'warn' : judged.status
+    const policy = DECISION_PARTIAL[rel]
+    const streak = partial && policy ? partialStreak(root, file, policy, now, gh) : null
+    let status = judged.status
+    if (partial && status === 'ok') status = streak?.overdue ? 'stale' : 'warn'
     out.push(item({ ...base, market: unit === 'trading' ? meta.calendar : undefined }, { ...judged, status },
-      { detail: [`${meta.frequency}`, partial ? 'status=partial（本次有来源失败或部分记录未更新）' : null].filter(Boolean).join('；') }))
+      { detail: [meta.frequency, partial && 'status=partial', streak?.detail, ...(partial && policy ? partialReasons(body, rel) : [])].filter(Boolean).join('；') }))
   }
   const enveloped = out.length
+  for (const rel of Object.keys(DECISION_PARTIAL)) {
+    const file = 'public/data/' + rel
+    if (!files.includes(file)) out.push({ id: 'envelope.' + rel.slice(0, -5), group: '统一外壳', label: rel, file, status: 'error', detail: '缺少决策文件' })
+  }
   out.push({
     id: 'envelope.coverage', group: '统一外壳', label: '外壳覆盖率', status: legacy.length ? 'warn' : 'ok',
     detail: `${enveloped} 个文件带外壳，${legacy.length} 个仍是旧格式${legacy.length ? `：${legacy.slice(0, 12).join('、')}${legacy.length > 12 ? ' 等' : ''}` : ''}`,
@@ -827,7 +904,7 @@ export function checkHolidayCoverage(now = new Date(), gaps = holidayCoverageGap
   })
 }
 
-export async function runDataChecks(root, now) {
+export async function runDataChecks(root, now, gh = defaultGh) {
   return [
     ...checkHolidayCoverage(now),
     ...checkCompanyQuotes(root, now),
@@ -855,7 +932,7 @@ export async function runDataChecks(root, now) {
     ...checkFinra(root, now),
     ...checkTabOutputs(root, now),
     ...await checkShadowRecords(root, now),
-    ...checkEnvelopes(root, now),
+    ...checkEnvelopes(root, now, gh),
   ]
 }
 
@@ -977,11 +1054,137 @@ export function dispatchDelays(dispatchCrons, runs) {
 const median = xs => { const s = [...xs].sort((a, b) => a - b); return s.length ? s[Math.floor((s.length - 1) / 2)] : null }
 const FAILED = new Set(['failure', 'timed_out', 'startup_failure'])
 
+// 每个定时生产者的关键观测产物；六组页签直接复用工作流末尾用的逐项规则。
+const MACRO_KEY_OUTPUTS = ['macro-posture', 'market-radar', 'silver-physical']
+
+// 与运行开始时检出的版本比较。补跑常遇到同一交易日，汇总同时列出应到日期。
+export function macroRunWarnings(root, before, now = new Date()) {
+  const warnings = []
+  for (const stem of MACRO_KEY_OUTPUTS) {
+    const file = `public/data/${stem}.json`
+    const notes = []
+    try {
+      const body = readJson(root, file)
+      const expected = latestReadySession(DECISION_PARTIAL[stem + '.json'].market, now)
+      if (body.status === 'partial') notes.push('status=partial', ...partialReasons(body, stem + '.json'))
+      if (!body.asOf) notes.push(`缺少观测日，应到 ${expected}`)
+      else if (body.asOf < expected) {
+        notes.push(`观测日 ${body.asOf}，应到 ${expected}`)
+        const previous = execFileSync('git', ['show', `${before}:${file}`], {
+          cwd: root, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'],
+        })
+        if (JSON.parse(previous).asOf === body.asOf) notes.push('本次观测日未推进')
+      }
+    } catch (error) {
+      notes.push(`无法核对运行前后产物（${error.code ?? error.name}）`)
+    }
+    if (notes.length) warnings.push(`${file} — ${notes.join('；')}`)
+  }
+  return warnings
+}
+
+const WORKFLOW_DATE_FILES = {
+  'cbond-bsdl-forward': ['cbond-bsdl-forward/l139'],
+  'cbond-forward': ['cbond-forward/l093'],
+  'cbond-guide': ['cbond-guide/market', 'cbond-guide/alerts'],
+  'company-refresh': ['cn', 'hk', 'us', 'adr', 'lynch'],
+  'cycle-hk-south': ['cycle-hk-south'],
+  'daily-analysis-snapshot': ['daily-analysis', 'daily-analysis-latest'],
+  'dcf-prefill': ['dcf-prefill', 'dcf-auto'],
+  'earnings-calendar': ['earnings-calendar'],
+  'erp-rsrs-forward': ['erp-rsrs-forward/l140'],
+  'etf-technical': ['etf-technical-latest'],
+  'etf-timing-shadow': ['etf-timing', 'etf-timing-broad'],
+  'etf-uptrend': ['etf-uptrend/index', 'etf-uptrend/detail', 'etf-uptrend/reconstructed'],
+  'finance-news': ['finance-news/week', 'macro-calendar'],
+  'finra-ats-weekly': ['finra-ats-weekly'],
+  'finra-short-volume': ['finra-short-volume'],
+  'forward-digest': ['forward-digest/index'],
+  'fx-rates': ['fx'],
+  'gpu-rent': ['gpu-rent/latest', 'gpu-rent/history'],
+  'gsr-silver-forward': ['gsr-silver-forward/l069'],
+  'l077k2-forward': ['l077k2-forward/l141'],
+  'limitdown-forward': ['limitdown-forward/l087'],
+  'lv-timing-forward': ['lv-timing-forward/l110'],
+  'macro-snapshot': [...MACRO_KEY_OUTPUTS, 'macro-cn', 'macro-us', 'macro-hk', 'index-history',
+    'macro-posture-daily', 'vol-target-shadow', 'late-cycle-shadow', 'defensive-tilt-shadow',
+    'sector-rotation-shadow', 'style-rotation-shadow', 'three-market-votes', 'ah-radar-forward/l125', 'stress-signal'],
+  'market-cycle': ['market-cycle', 'market-cycle-auto', 'market-cycle-report', 'market-cycle-breadth', 'us-market-data', 'us-market-slices'],
+  'masters-holdings': ['master-holdings'],
+  'memory-prices': ['memory-prices'],
+  'narrative-engine': ['narrative-engine'],
+  'national-team': ['national-team/meta', 'national-team/etf'],
+  'polymarket-sentiment': ['polymarket-sentiment'],
+  'portfolio-prices': ['portfolio-prices/index'],
+  'rating-review': ['rating-review', 'market-cycle-backtest'],
+  'refill-shadow': ['refill-shadow/l086'],
+  'spread-snapshot': ['equity-bond-spread', 'us-equity-bond-spread'],
+  'turbulence-mf-forward': ['turbulence-mf-forward/l138'],
+  'us-activity-scan': ['us-volume-surge', 'us-options-activity'],
+  'us-data-center-daily': US_DATA_CENTER_FILES.map(({ file }) => file.slice('public/data/'.length, -5)),
+  'us-market-breadth': ['us-market-breadth'],
+  'us-market-news': ['us-market-news'],
+}
+
+function workflowDates(root, file, now) {
+  const name = file.replace(/\.ya?ml$/, '')
+  const tab = WORKFLOW_OUTPUTS[name]
+  if (tab) {
+    const expected = latestReadySession(tab.market, now, tab.readyAfter)
+    return tab.files.map(entry => guarded('workflow', entry.file, () => {
+      const judged = judgeDate({ observed: entry.date(readJson(root, entry.file)), expected, market: tab.market, unit: 'trading', max: entry.lag ?? 0, now })
+      return [{ ...judged, file: entry.file, label: entry.label, id: `envelope.${entry.file.slice('public/data/'.length, -5)}` }]
+    })[0])
+  }
+  const special = {
+    'index-panorama': () => judgeDate({ observed: readJson(root, 'tools/index-panorama/data/manifest.json').asOf, market: 'cn', unit: 'trading', max: 0, now }),
+    'ai-token-economics': () => judgeDate({ observed: readJson(root, 'src/features/ai-token-economics/openrouter-weekly.json').totals.at(-1)?.week, unit: 'days', max: 14, now }),
+    'crypto-forward-record': () => {
+      const last = readFileSync(join(root, 'public/data/crypto-forward/l039.jsonl'), 'utf8').trim().split('\n').at(-1)
+      const due = new Date(now.getTime() - 90 * 60_000).toISOString().slice(0, 10)
+      return judgeDate({ observed: JSON.parse(last).marketDate, expected: addDays(due, -1), unit: 'days', max: 0, now })
+    },
+    'erp-forward-record': () => {
+      const ledgerText = readFileSync(join(root, 'public/data/erp-forward/l057.jsonl'), 'utf8')
+      const due = erpMonthDue({ ledgerText, now })
+      return { status: due.due ? 'stale' : 'ok', expected: due.Dcal, detail: due.reason }
+    },
+  }
+  if (special[name]) return guarded('workflow', name, () => [{ file: name, ...special[name]() }])
+  return (WORKFLOW_DATE_FILES[name] ?? []).map(stem => {
+    const file = `public/data/${stem}.json`
+    return guarded('workflow', file, () => {
+      const body = readJson(root, file)
+      const unit = body.calendar === 'days' ? 'days' : 'trading'
+      // 日频交易行情要求最近一个收盘日；混频、低频与延迟发布的源沿用各自的发布宽限。
+      const strict = unit === 'trading' && ['daily', 'intraday'].includes(body.frequency)
+      const judged = judgeDate({ observed: body.asOf, market: body.calendar, unit, max: strict ? 0 : body.expectedLagDays, now })
+      return [{ ...judged, file, id: `envelope.${stem}` }]
+    })[0]
+  })
+}
+
+function failedStepKind(gh, run) {
+  if (run.conclusion === 'startup_failure') return '基础设施启动失败'
+  if (run.databaseId) {
+    try {
+      const { jobs } = JSON.parse(gh(['run', 'view', String(run.databaseId), '--json', 'jobs']))
+      const names = jobs.flatMap(job => (job.steps ?? []).filter(s => FAILED.has(s.conclusion)).map(s => s.name))
+      if (names.length) return names.map(name => {
+        if (/checkout|set up job|setup-node|setup-python|setup-uv|complete job/i.test(name)) return `基础设施步骤失败（${name}）`
+        if (/^(?:run |record|fetch|refresh|update|check|fail if|fail unless|verify|build)/i.test(name)) return `脚本步骤失败（${name}）`
+        return `失败步骤 ${name}（无法区分基础设施与脚本失败）`
+      }).join('、')
+    } catch { /* 仍按产物日期判断 */ }
+  }
+  return '缺少失败步骤，无法区分基础设施与脚本失败'
+}
+
 /**
- * 工作流状态：已停用或最近一次已完成运行失败即告警；
+ * 工作流状态：已停用或最近一次已完成运行失败且产物落后应到日期时告警；
  * 最近一个「已过 24 小时」且晚于工作流创建时间的触发没有对应定时运行则提示。
  */
-export function judgeWorkflow(wf, runs, now, meta = null) {
+export function judgeWorkflow(wf, runs, now, meta = null, failureEvidence = () => ({})) {
   const sorted = [...runs].sort((a, b) => b.createdAt.localeCompare(a.createdAt))
   const last = sorted[0] ?? null
   const lastCompleted = sorted.find(r => r.status === 'completed') ?? null
@@ -994,8 +1197,23 @@ export function judgeWorkflow(wf, runs, now, meta = null) {
   let status = 'ok'
   const bump = s => { if (status === 'ok' || (s === 'stale' && status === 'warn')) status = s }
   if (meta?.state && meta.state !== 'active') { bump('stale'); notes.push(`工作流状态 ${meta.state}（定时任务已停用）`) }
-  if (lastCompleted && FAILED.has(lastCompleted.conclusion)) { bump('stale'); notes.push(`最近完成的运行 ${lastCompleted.createdAt} 结论 ${lastCompleted.conclusion}`) }
-  else if (lastCompleted?.conclusion === 'cancelled') { bump('warn'); notes.push('最近完成的运行被取消') }
+  if (lastCompleted && FAILED.has(lastCompleted.conclusion)) {
+    const { dates = [], cause = '无法区分基础设施与脚本失败' } = failureEvidence(lastCompleted)
+    const behind = dates.filter(d => ALARM_STATUSES.has(d.status))
+    bump(behind.length ? 'stale' : 'warn')
+    notes.push(`最近完成的运行 ${lastCompleted.createdAt} 结论 ${lastCompleted.conclusion}；${cause}`)
+    if (behind.length) {
+      for (const d of behind) {
+        const allowance = d.max ? `（允许落后 ${d.max}${d.unit === 'trading' ? ' 个交易日' : ' 天'}）` : ''
+        notes.push(`${d.label ?? d.file}：${d.observed ?? '无有效观测'}，应到 ${d.expected ?? '—'}${allowance}${d.detail ? `，${d.detail}` : ''}`)
+      }
+    } else if (dates.length) {
+      const known = dates.filter(d => d.status === 'known')
+      notes.push(`已核对的产物日期均在应到范围内${known.length ? `（已知停更豁免：${known.map(d => d.file).join('、')}）` : ''}`)
+      const sample = dates.find(d => d.status === 'ok' && d.observed && d.expected)
+      if (sample) notes.push(`${sample.label ?? sample.file} 观测日 ${sample.observed}，应到 ${sample.expected}`)
+    } else notes.push('未登记可核对的观测日产物')
+  } else if (lastCompleted?.conclusion === 'cancelled') { bump('warn'); notes.push('最近完成的运行被取消') }
   const since = Math.max(now.getTime() - 40 * 86_400_000, meta?.createdAt ? Date.parse(meta.createdAt) : 0)
   const dueFire = firesBetween(wf.crons, new Date(since), new Date(now.getTime() - 24 * 3_600_000)).at(-1)
   // 配了 Vercel Cron 的工作流，准点的 workflow_dispatch 运行同样算「排程已执行」（GitHub 兜底排程被跳过或丢弃都无妨）
@@ -1027,7 +1245,7 @@ export function judgeWorkflow(wf, runs, now, meta = null) {
 }
 
 export function defaultGh(args) {
-  return execFileSync('gh', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout: 30_000 })
+  return execFileSync('gh', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout: 30_000, maxBuffer: 64 * 1024 * 1024 })
 }
 
 const ghMessage = error => String(error.stderr || error.message || error).trim().split('\n')[0]
@@ -1054,12 +1272,15 @@ export function checkWorkflows(root, now, { gh = defaultGh, skip = false } = {})
     }
     let runs
     try {
-      runs = JSON.parse(gh(['run', 'list', '--workflow', wf.file, '--limit', '20', '--json', 'conclusion,createdAt,event,status,url']))
+      runs = JSON.parse(gh(['run', 'list', '--workflow', wf.file, '--limit', '20', '--json', 'conclusion,createdAt,databaseId,event,status,url']))
     } catch (error) {
       out.push({ file: wf.file, name: wf.name, crons: wf.crons, status: 'warn', detail: `gh 查询失败：${ghMessage(error)}` })
       continue
     }
-    out.push(judgeWorkflow(wf, runs, now, meta?.get(wf.file) ?? null))
+    out.push(judgeWorkflow(wf, runs, now, meta?.get(wf.file) ?? null, run => ({
+      dates: applyAllowlist(workflowDates(root, wf.file, now), ALLOWLIST, now),
+      cause: failedStepKind(gh, run),
+    })))
   }
   return { skipped: null, workflows: out }
 }
@@ -1131,7 +1352,7 @@ export function renderMarkdown(result) {
 // ---------------------------------------------------------------- CLI
 
 export async function runFreshnessCheck({ root = REPO_ROOT, now = new Date(), gh, skipGh = false, allowlist = ALLOWLIST } = {}) {
-  const raw = await runDataChecks(root, now)
+  const raw = await runDataChecks(root, now, skipGh ? null : gh)
   const items = applyAllowlist(raw, allowlist, now)
   const workflowResult = checkWorkflows(root, now, { gh, skip: skipGh })
   return buildResult({ items, workflowResult, now })

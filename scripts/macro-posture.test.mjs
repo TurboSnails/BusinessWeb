@@ -3,7 +3,6 @@ import { createHash } from 'node:crypto'
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { performance as clock } from 'node:perf_hooks'
 import test from 'node:test'
 import {
   applyTactical, baseTier, buildCurrent, classify, COMPONENTS, evaluate, evaluateV21, evaluateWithoutNfci, pillarScore, scoreComponent,
@@ -713,12 +712,15 @@ test('ALFRED chooses the latest month-end vintage and rechecks a recently filled
         ? { [jan]: ['2025-01-20', [['2024-12-01', 90]]] } : { [jan]: null, [feb]: null }),
     )))
     const calls = []
+    // 断言调度器要求的一秒间隔，避免 CI 抢占线程影响 fetcher 实际进入时间。
+    let elapsed = 0
+    const clock = { nowMs: () => elapsed, sleep: async ms => { elapsed += ms } }
     const early = new Date('2025-03-01T05:00:00Z')
     const retry = new Date('2025-03-02T05:00:00Z')
     function load(now, releaseDates, value) {
-      return loadVintages([jan, feb], { directory, now, fetcher: async url => {
+      return loadVintages([jan, feb], { directory, now, clock, fetcher: async url => {
         const query = new URL(url).searchParams
-        calls.push({ query, time: clock.now() })
+        calls.push({ query, time: elapsed })
         if (query.has('seid')) {
           const options = releaseDates.map(date => `<option value="${date}">${date}</option>`).join('')
           return new Response(`<select id="form_selected_vintage_dates">${options}</select>`)
@@ -731,7 +733,7 @@ test('ALFRED chooses the latest month-end vintage and rechecks a recently filled
     assert.equal(requests, 2)
     assert.equal(calls[0].query.get('seid'), 'PAYEMS')
     assert.equal(calls[1].query.get('vintage_date'), '2025-02-05')
-    assert.ok(calls[1].time - calls[0].time >= 999)
+    assert.equal(calls[1].time - calls[0].time, 1000)
     const panel = makePanel({ PAYEMS: [['2025-02-01', 900]] })
     assert.equal(valueAt(panelWithVintages(panel, vintages, jan).PAYEMS, jan).value, 90)
     assert.equal(valueAt(panelWithVintages(panel, vintages, feb).PAYEMS, feb).value, 98)

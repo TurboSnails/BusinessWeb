@@ -33,7 +33,7 @@
 - **换 UA 仍被拦（12-21 手动重跑验证）**：运行器上 fredgraph.csv 仍 76 次 403，封的是 IP 段；本机这时 fred 也 403、alfred 与官方 API 可达。于是包装层加了第二条路：环境变量 `FRED_API_KEY` 存在时，单序列 `fredgraph.csv?id=X[&cosd=…]` 改走官方 API（`api.stlouisfed.org/fred/series/observations`），拼回同格式 CSV，调用方不用改；API 出错退回原地址；日志不输出带 key 的地址。ALFRED 不改写。7 个工作流（macro-snapshot、market-cycle、spread-snapshot、company-refresh、l077k2-forward、refill-shadow、turbulence-mf-forward）顶层 `env` 传 `secrets.FRED_API_KEY`。
 - **ALFRED 后备（12-21 验证有效）**：fredgraph 403 时改取 alfredgraph.csv 最新版本，列名改回原序列名。手动重跑 `macro-snapshot.yml`（run 50662601429）81 个序列经 ALFRED 取到，`macro-posture.json` 恢复到 asOf 12-18。SP500（授权序列，ALFRED 没有）再退到 Yahoo `^GSPC` 收盘（同口径标普 500 价格指数，默认近 10 年），标普回撤不再沿用旧值。
 - **可选（用户）**：在 https://fredaccount.stlouisfed.org 申请免费 API key，`gh secret set FRED_API_KEY` 存进仓库后官方 API 优先；ALFRED 将来若也被封，这是唯一不依赖网页端点的路。本机刷新时同样 `export FRED_API_KEY=…`。
-- **教训**：抓取失败只打 warning 的步骤，巡检要能看出「文件没变」。宏观攻守这次被 `envelope.macro-posture` 标成 partial 而非过期（允许滞后 5 个交易日），等 5 天后才会报过期。
+- **教训**：抓取失败只打 warning 的步骤，巡检要能看出「文件没变」。当时 `macro-posture.json` 的观测日宽限为 5 个交易日，巡检只提示 partial。12-21 起按下文的连续降级规则单独计时。
 
 ## 2026-12-08 盘点：四项过期的根因与研究池退市
 
@@ -155,7 +155,14 @@ PEP最新Q3、官方事件日历、8项ETF费用／规则及纳指QQQ持仓代�
 
 已有 GitHub Actions：公司库行情与宏观快照工作日美股收盘后 **UTC 22:00**（`company-refresh.yml`／`macro-snapshot.yml`，由 Vercel Cron 准点触发，见下文「Vercel Cron 准点触发」）；DCF 预填库每日两次（`dcf-prefill.yml`）；每日分析工作日北京时间 **16 点、18 点**（Vercel Cron；GitHub 排程 15:35、17:10 兜底）；国家队每周一 **10:30**。配置见 [.github/workflows](../.github/workflows)。任务存在不等于已经成功运行。
 
-**数据新鲜度巡检**（2026-11-14 新增，`data-freshness.yml`，每日 UTC 23:20＋手动）：起因是 2026-11-12 `company-refresh.yml` 因价格耦合测试失败、`daily-analysis-snapshot.yml` 因排程迟到约 8.5 小时没拿到当日收盘快照而空跑，均无人察觉。巡检读各文件内的观测日期（公司 `价格锚点`、行情快照 `date`、林奇 `peAsOf`、估值覆盖层记录 `price.date`、每日分析 `dataDate`、宏观逐指标（直接调用 `quality.ts`）、周期事实 `observationDate`、指数、股债利差、ETF 技术面、国家队报告期、DCF `pxDate`／无风险利率），按市场交易日（`scripts/lib/trading-calendar.mjs`：A 股含上交所 2026 + 国务院 2027 放假区间、美股含 NYSE 2026–2027、港股含港交所 2025–2027 全日休市；半日市仍算交易日）推算「应已落地」的最近交易日。每年 12 月若下一年假期未录入，巡检出 `calendar.coverage.*` 提示（warn，不告警），避免跨年后静默把公休当交易日。主要阈值：日频行情 >3 个交易日；每日分析落后 1 个交易日或近 10 个交易日有缺档；周期日频事实 >5 个交易日；周度 >10 天；月末 >45 天；国家队按披露截止日 +14 天。另用 `gh` 汇总各定时工作流最近结论与排程延迟（近 10 次中位／最大），最近完成的运行失败或工作流被停用也告警。有告警时创建／更新唯一的「数据新鲜度告警」issue（标签 `data-freshness`，告警项变化才追加评论），恢复后自动评论并关闭；不提交报告文件。
+**数据新鲜度巡检**（2026-11-14 新增，`data-freshness.yml`，每日 UTC 23:20＋手动）：起因是 2026-11-12 `company-refresh.yml` 因价格耦合测试失败、`daily-analysis-snapshot.yml` 因排程迟到约 8.5 小时没拿到当日收盘快照而空跑，均无人察觉。巡检读各文件内的观测日期（公司 `价格锚点`、行情快照 `date`、林奇 `peAsOf`、估值覆盖层记录 `price.date`、每日分析 `dataDate`、宏观逐指标（直接调用 `quality.ts`）、周期事实 `observationDate`、指数、股债利差、ETF 技术面、国家队报告期、DCF `pxDate`／无风险利率），按市场交易日（`scripts/lib/trading-calendar.mjs`：A 股含上交所 2026 + 国务院 2027 放假区间、美股含 NYSE 2026–2027、港股含港交所 2025–2027 全日休市；半日市仍算交易日）推算「应已落地」的最近交易日。每年 12 月若下一年假期未录入，巡检出 `calendar.coverage.*` 提示（warn，不告警），避免跨年后静默把公休当交易日。主要阈值：日频行情 >3 个交易日；每日分析落后 1 个交易日或近 10 个交易日有缺档；周期日频事实 >5 个交易日；周度 >10 天；月末 >45 天；国家队按披露截止日 +14 天。另用 `gh` 汇总各定时工作流最近结论与排程延迟（近 10 次中位／最大），工作流停用仍告警，末次运行失败按下述产物规则判定。有告警时创建／更新唯一的「数据新鲜度告警」issue（标签 `data-freshness`，告警项变化才追加评论），恢复后自动评论并关闭；不提交报告文件。
+
+**2026-12-21 决策文件与工作流告警规则**
+
+- `DECISION_PARTIAL` 逐文件登记宽限。`macro-posture.json`、`market-radar.json` 按美股交易日，`silver-physical.json`、`daily-analysis-latest.json`、`market-cycle-auto.json`、`cn.json` 按 A 股交易日，连续 partial 到第 3 个已到期交易日告警。`market-cycle-report.json` 是周报，连续到第 8 个自然日告警。正文列出文件内的 `failedSources`、`issues` 和每日分析的异常源。其余外壳沿用原规则。
+- 连续时长按文件已发布版本回溯，提交时间只用于判断 partial 何时出现。遇到完整版本立即重新计时，同日内恢复也算。浅检出通过 GitHub 只读 API 查询已检出 SHA 的历史；历史不可用时报告无法确认。观测日过期仍按 `asOf` 及各文件阈值独立告警。
+- 末次已完成运行失败时，巡检核对该工作流的关键产物。交易日行情要求最近应到的交易日，六组页签遵循各自收盘时点和 T+1 规则，混频或低频数据沿用发布宽限。产物落后、缺失或无法读取时告警；日期合格时只提示运行失败，正文列出 checkout、环境准备或脚本步骤，查不到步骤时注明原因未知。部署、保活等没有观测日产物的任务失败只提示。
+- `macro-snapshot.yml` 在运行末尾把宏观攻守、市场雷达和实物白银与本次检出的版本比较。仍为 partial、观测日落后、未推进或无法读取的文件逐项写入 Actions warning 和 Job Summary。同日补跑时，只有观测日仍早于应到日期才提示未推进；已到期的 partial 只提示降级。该汇总不影响提交和任务结论，核心采集脚本与影子记录原有的失败判定继续生效。
 
 2026-10-23 观察：`company-refresh.yml` 的行情步骤自 2026-10-20 起没有产出可提交的新值（远端四市场报价停滞于 10-19／10-20），而每日分析、DCF 预填、周期复盘仍持续提交。工作流的发布步骤排在 `npx vitest run src/data` 之后，验证失败即不提交；本轮修复的 4 处价格强耦合断言原先会在价格漂移后让该步骤失败。根因需 `gh` 登录后查运行日志；若确认为采集步骤失败，可先给工作流补 `SSL_CERT_FILE=$(uvx --python 3.12 --from yfinance-mcp-server==1.0.4 python -c "import certifi;print(certifi.where())")` 再重跑。
 
