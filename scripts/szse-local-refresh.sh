@@ -24,6 +24,16 @@ cd "$REPO"
 git fetch -q origin main
 git checkout -q -B main origin/main
 
+# 自更新：launchd 跑的是复制出来的 run.sh，仓库里的脚本改了之后旧副本不会跟着变
+# （12-06 加的同花顺、美股评级补跑就因此一直没在本机跑）。有差异就覆盖自身并重跑一次。
+SELF="${BASH_SOURCE[0]}"
+# 只对复制出的 run.sh 生效，直接在开发目录跑本脚本时不改写自身
+if [ "$(basename "$SELF")" = run.sh ] && [ -z "${SZSE_SELF_UPDATED:-}" ] && [ -f scripts/szse-local-refresh.sh ] && ! cmp -s scripts/szse-local-refresh.sh "$SELF"; then
+  cp scripts/szse-local-refresh.sh "$SELF" && chmod +x "$SELF"
+  echo "run.sh 已更新为仓库最新版，重跑"
+  SZSE_SELF_UPDATED=1 exec /bin/bash "$SELF" "$@"
+fi
+
 # 深交所失败不中断：后面的美股评级照常跑（采集脚本只在全部完成后原子写入，失败时文件不变）
 "$NODE" scripts/market-cycle-local-szse.mjs || echo "深交所本机刷新失败" >&2
 

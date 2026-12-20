@@ -551,7 +551,7 @@ PY
 2026-12-21 起同一脚本补跑 `scripts/silver-physical.mjs`（白银实物市场）：东财白银T+D（`secid=118.AGTD`）对 GitHub 运行器连不上（4 个 push2his 备用域名都 `UND_ERR_SOCKET`），云端 `macro-snapshot` 只能更新期货隐含租赁利率、上海溢价保留旧值并标 partial；本机补跑后两部分一起更新。脚本只覆盖最近 10 个交易日、旧行永不删除，本机与云端交替写不会丢历史。
 
 - 采集：`node scripts/market-cycle-local-szse.mjs`（只跑上述四个源，合并进 `market-cycle-auto.json` 并重算周报）；同一任务另跑 `node scripts/ths-etf.mjs`（同花顺 ETF 资金的深交所份额）与 `node scripts/us-analyst-ratings.mjs`（Yahoo 对云端 IP 返回空评级历史），三类数据各自提交，任一失败不影响其他。
-- 定时：`scripts/szse-local-refresh.sh` 复制为 `~/.businessweb-szse/run.sh`，由 launchd `~/Library/LaunchAgents/com.businessweb.szse-refresh.plist` 在工作日本地 14:30（UTC+4，即北京 18:30）运行；独立仓库副本 `~/.businessweb-szse/repo`，只提交牛熊周期两个数据文件；日志 `~/Library/Logs/businessweb-szse.log`。电脑睡眠错过时唤醒后补跑；北京时间周末自动跳过（`SZSE_FORCE=1` 可强制）。
+- 定时：`scripts/szse-local-refresh.sh` 复制为 `~/.businessweb-szse/run.sh`，由 launchd `~/Library/LaunchAgents/com.businessweb.szse-refresh.plist` 在工作日本地 14:30（UTC+4，即北京 18:30）运行；独立仓库副本 `~/.businessweb-szse/repo`，只提交牛熊周期两个数据文件；日志 `~/Library/Logs/businessweb-szse.log`。电脑睡眠错过时唤醒后补跑；北京时间周末自动跳过（`SZSE_FORCE=1` 可强制）。2026-12-21 起 run.sh 每次对齐 origin/main 后与仓库里的 `scripts/szse-local-refresh.sh` 比对，有差异就覆盖自身再重跑一次（此前旧副本不随仓库更新：12-06 加的同花顺、美股评级本机补跑一直没生效）。启用这一机制需要在那台机器上手动复制一次：`cp ~/.businessweb-szse/repo/scripts/szse-local-refresh.sh ~/.businessweb-szse/run.sh`。
 - 手动触发：`launchctl kickstart gui/$(id -u)/com.businessweb.szse-refresh`
 - 卸载：`launchctl bootout gui/$(id -u)/com.businessweb.szse-refresh && rm ~/Library/LaunchAgents/com.businessweb.szse-refresh.plist && rm -rf ~/.businessweb-szse`
 - 两融数据 T+1 早上公布，周五数据下周一才有；成交额基准只认已完整结束的一周（周日之后）。
