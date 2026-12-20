@@ -66,6 +66,17 @@ function publicFloat(dei, periodEnd) {
 }
 
 /**
+ * 营收同比、CAGR 的两端是否可比（复审第 4 轮）：两端都没有总额科目冲突（basis 'plain'）时照常；任一端有冲突时，
+ * 两端须是同一总额科目，且不能一端是无证据冲突期取的最大值（'max'）、另一端是证据确认值（'evidence'）。
+ */
+export function comparable(a, b) {
+  if (!a || !b) return true
+  if (a.basis === 'plain' && b.basis === 'plain') return true
+  if (a.tag !== b.tag) return false
+  return !((a.basis === 'max' && b.basis === 'evidence') || (a.basis === 'evidence' && b.basis === 'max'))
+}
+
+/**
  * companyfacts + submissions → 行（对象形式，metrics 在 v 里）。cover：buildSecurities 的结果（股数、旗标）。
  * 返回 { issuer, reportCcy, fyEnd, lastForm, filed, periodEnd, ttmEnd, sharesAsOf, flags, sector, sic, annualForm, v }。
  */
@@ -136,10 +147,19 @@ export function computeIssuerRow({ cik, companyfacts, submissions, structure = n
   const flowTags = TTM_KEYS.flatMap(k => tagsOf(FIELD[k].tags, ifrs))
   const fyChange = ttmEnd != null && hasTransitionSince(facts[nsName], flowTags, shiftYears(ttmEnd, -1))
   let misaligned = false
+  // 营收口径待核（复审第 4 轮）：各截止日 TTM 营收的来源（科目、basis）与是否待核（无证据冲突取最大值，或被否决又没有替代而留空）
+  const unverifiedAt = new Set(), sourceAt = new Map()
+  const src = x => (x ? { tag: x.tag, basis: x.basis } : null)
+  /** 营收各端的来源（只供核对，不进发布文件） */
+  const revenueSource = { ttm: null, prior: null, fy0: null, fy3: null }
   const ttmAt = end => {
     const out = {}
     for (const key of TTM_KEYS) {
       const r = ttmByPriority(index, tagsOf(FIELD[key].tags, ifrs), ccy, end, { check: FIELD[key].totals ? { totals: tagsOf(FIELD[key].totals, ifrs), ties: tagsOf(FIELD[key].ties, ifrs) } : null })
+      if (key === 'revenue') {
+        if (r.unverified) unverifiedAt.add(end)
+        if (r.value != null) sourceAt.set(end, { tag: r.tag, basis: r.basis })
+      }
       misaligned ||= r.misaligned && end === ttmEnd
       out[key] = r.value == null ? null : FIELD[key].absolute ? Math.abs(r.value) : r.value
     }
@@ -153,6 +173,7 @@ export function computeIssuerRow({ cik, companyfacts, submissions, structure = n
   let ttm = ttmEnd ? ttmAt(ttmEnd) : {}
   if (misaligned && Object.values(ttm).every(x => x == null)) flags |= FLAG.FY_CHANGE
   if (fyChange) { flags |= FLAG.FY_CHANGE; ttm = {} }
+  let revenueUnverified = !fyChange && unverifiedAt.has(ttmEnd)
   for (const key of TTM_KEYS) v[key] = ttm[key] ?? null
   const hasTtm = TTM_KEYS.some(k => v[k] != null)
 
@@ -162,8 +183,10 @@ export function computeIssuerRow({ cik, companyfacts, submissions, structure = n
     const priorEnd = [...new Set(flowEnds)].filter(e => Math.abs(daysBetween(e, target)) <= 7).sort((a, b) => Math.abs(daysBetween(a, target)) - Math.abs(daysBetween(b, target)))[0]
     if (priorEnd) {
       const prior = ttmAt(priorEnd)
+      if (unverifiedAt.has(priorEnd)) revenueUnverified = true
       const yoy = (a, b) => (a != null && b != null && b > 0 ? a / b - 1 : null)
-      v.revenueYoY = yoy(v.revenue, prior.revenue)
+      Object.assign(revenueSource, { ttm: src(sourceAt.get(ttmEnd)), prior: src(sourceAt.get(priorEnd)) })
+      v.revenueYoY = comparable(sourceAt.get(ttmEnd), sourceAt.get(priorEnd)) ? yoy(v.revenue, prior.revenue) : null
       v.netIncomeYoY = yoy(v.netIncome, prior.netIncome)
     }
   }
@@ -172,17 +195,20 @@ export function computeIssuerRow({ cik, companyfacts, submissions, structure = n
   const revSeries = annualSeries(index, tagsOf(FIELD.revenue.tags, ifrs), ccy, ANNUAL_WITH_T, { check: { totals: tagsOf(FIELD.revenue.totals, ifrs), ties: tagsOf(FIELD.revenue.ties, ifrs) } })
   const niSeries = annualSeries(index, tagsOf(FIELD.netIncome.tags, ifrs), ccy, ANNUAL_WITH_T)
   const epsSeries = annualSeries(index, tagsOf(FIELD.epsDilutedFy.tags, ifrs), `${ccy}/shares`, ANNUAL_WITH_T)
-  const fy0End = [revSeries[0]?.end, niSeries[0]?.end].filter(Boolean).sort().at(-1) ?? null
+  // FY0 的结束日：被否决又没有替代的年度（stop 占位）不算营收有值，与此前把它从序列里去掉一致
+  const fy0End = [revSeries.find(f => !f.stop)?.end, niSeries[0]?.end].filter(Boolean).sort().at(-1) ?? null
   if (fy0End) {
     const revYears = consecutiveYears(revSeries, fy0End, 3), niYears = consecutiveYears(niSeries, fy0End, 3)
     for (let i = 0; i < 4; i++) { v[`revenueFy${i}`] = revYears[i]?.val ?? null; v[`netIncomeFy${i}`] = niYears[i]?.val ?? null }
+    if (revYears.some(f => f.unverified)) revenueUnverified = true
+    Object.assign(revenueSource, { fy0: src(revYears[0]), fy3: src(revYears[3]) })
     const epsYears = consecutiveYears(epsSeries, fy0End, 3)
     v.epsDilutedFy = epsYears[0]?.val ?? null
     const fyChanged = (flags & FLAG.FY_CHANGE) !== 0
     if (!fyChanged) {
       if (epsYears[1] && v.epsDilutedFy != null && epsYears[1].val > 0) v.epsYoY = v.epsDilutedFy / epsYears[1].val - 1
       const cagr = (a, b) => (a != null && b != null && a > 0 && b > 0 ? (a / b) ** (1 / 3) - 1 : null)
-      v.revenueCagr3y = cagr(revYears[0]?.val, revYears[3]?.val)
+      v.revenueCagr3y = comparable(revYears[0], revYears[3]) ? cagr(revYears[0]?.val, revYears[3]?.val) : null
       v.epsCagr3y = cagr(epsYears[0]?.val, epsYears[3]?.val)
     }
   }
@@ -204,6 +230,7 @@ export function computeIssuerRow({ cik, companyfacts, submissions, structure = n
   v.roa = v.netIncome != null && taAvg != null && taAvg > 0 ? v.netIncome / taAvg : null
   v.debtRatio = v.totalLiabilities != null && v.totalAssets != null && v.totalAssets > 0 ? v.totalLiabilities / v.totalAssets : null
   if (flags & FLAG.FINANCIAL) { v.ocf = null; v.capex = null; v.fcf = null } else v.fcf = v.ocf != null && v.capex != null ? v.ocf - v.capex : null
+  if (revenueUnverified) flags |= FLAG.REVENUE_UNVERIFIED
   if (v.netIncome != null && v.netIncome <= 0) flags |= FLAG.LOSS
   if (v.equity != null && v.equity < 0) flags |= FLAG.NEG_EQUITY
 
@@ -212,7 +239,7 @@ export function computeIssuerRow({ cik, companyfacts, submissions, structure = n
   return {
     ...base, reportCcy: ccy, dei: dei && !dei.stale ? dei : null, lastForm: last?.form ?? null, filed: last?.filed ?? null, periodEnd,
     ttmEnd: hasTtm ? ttmEnd : null, sharesAsOf: structure ? structure.sharesAsOf : dei && !dei.stale && dei.classes === 1 ? dei.asOf : null,
-    annualForm: annual ? String(annual.form).replace(/\/A$/, '') : null, flags, v, hasFinancials,
+    annualForm: annual ? String(annual.form).replace(/\/A$/, '') : null, flags, v, hasFinancials, revenueSource,
   }
 }
 

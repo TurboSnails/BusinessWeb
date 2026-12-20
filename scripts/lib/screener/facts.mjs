@@ -100,6 +100,8 @@ export const TOTAL_TOLERANCE = 5e-4
 const differs = (a, b) => Math.abs(a - b) > Math.max(Math.abs(a), Math.abs(b)) * TOTAL_TOLERANCE
 
 const samePeriod = (index, tag, unit, f) => factsOf(index, tag, unit).find(x => x.start === f.start && x.end === f.end) ?? null
+/** 同期与 f 不一致的其他总额科目事实 */
+const conflicting = (index, totals, tag, unit, f) => totals.filter(t => t !== tag).map(t => samePeriod(index, t, unit, f)).filter(o => o && differs(o.val, f.val))
 
 /**
  * 同一期间损益表勾稽出的营收，返回 [{ value, strong }]。ties = { income, totalCosts, opex, gross, cost }。
@@ -111,7 +113,7 @@ const samePeriod = (index, tag, unit, f) => factsOf(index, tag, unit).find(x => 
  *  - 强（单步式：没有毛利小计；营业成本若有，是成本费用合计里的一行）：只认成本费用合计，营收 − CostsAndExpenses = 营业利润，
  *    营收 = 营业利润 + CostsAndExpenses；局部营业费用不算。
  *  - 有毛利却没有营业成本、或有毛利与营业成本但闭合不了：没有强证据。
- *  - 多组强证据指向不同的值时全部作废（证据冲突，按冻结优先级处理）。
+ *  - 多组强证据指向不同的值时全部作废（证据冲突，按没有证据处理：取同期总额候选的最大值，见 totalStatus）。
  */
 export function tieValues(index, ties, unit, f) {
   if (!ties || Array.isArray(ties)) return []
@@ -144,11 +146,12 @@ export function tieValues(index, ties, unit, f) {
  * 「算毛利用的那行」——它可能是不含其他收入的净销售额（Dollar Tree），所以只用来否决比它小的值（分部、口径更窄）。
  *  - 'ok'：同期没有不一致的总额科目，或本值强勾稽得上，或本值弱勾稽得上且没有别的强勾稽；
  *  - 'rejected'：另一个不一致的总额科目强勾稽得上，或它弱勾稽得上且比本值大（本值是分部或口径更窄的值）；
- *  - 'ambiguous'：没有勾稽证据——沿用冻结的科目优先级（首跑原件核对与 dcf 对照里优先级本身没有出错，
- *    没有证据就改口径会让沃尔玛、雪佛龙、大都会人寿等几百家的正确值变空或变错）。
+ *  - 'ambiguous'：没有勾稽证据。复审第 4 轮起不再按冻结的科目优先级取值，改取同期总额候选（未被否决的）中的最大值——
+ *    合并总额不会小于它的组成部分（合同收入、分部栏）；行置 REVENUE_UNVERIFIED（营收口径待核）。第 3 轮后只有局部营业
+ *    费用的报表（资管、Kopin 式）按优先级会取到较窄的值，进了排序、筛选与增长率。
  */
 export function totalStatus(index, { totals, ties }, tag, unit, f) {
-  const others = totals.filter(t => t !== tag).map(t => samePeriod(index, t, unit, f)).filter(o => o && differs(o.val, f.val))
+  const others = conflicting(index, totals, tag, unit, f)
   if (!others.length) return 'ok'
   const tv = tieValues(index, ties, unit, f)
   const tied = (v, strong) => tv.some(t => (!strong || t.strong) && !differs(t.value, v))
@@ -165,6 +168,11 @@ export function totalStatus(index, { totals, ties }, tag, unit, f) {
  * 一旦有科目被否决，之后只看 totals 里排在后面的科目（跳过中间不在 totals 里的后备科目，继续遍历——复审第 2 轮：
  * 原实现在第一个非总额科目处退出，漏掉排在后面的 SalesRevenueNet），且替代科目的每个分量都必须是 'ok'（有勾稽证据
  * 或与同期其他总额科目一致）；找不到这样的替代时 TTM 留空（范围无法确认），不落到后备科目。
+ * 没有被否决时，选中科目任一分量是 'ambiguous'（候选冲突、没有证据）→ 复审第 4 轮：在每个能凑齐三个分量、且没有分量
+ * 被否决的总额科目里取 TTM 最大的那个（同一科目内相减，不跨科目拼），返回 unverified: true；被否决又没有替代而留空
+ * 时也返回 unverified: true（营收口径待核）。
+ * 返回值带 basis（同比、CAGR 判断两端是否可比用）：'plain' 同期没有不一致的总额科目；'evidence' 有冲突、由勾稽证据确认
+ * （含被否决后的替代）；'max' 冲突又没有证据、取最大值。
  */
 export function ttmByPriority(index, tags, unit, end, { check = null } = {}) {
   let misaligned = false, rejected = false
@@ -177,12 +185,26 @@ export function ttmByPriority(index, tags, unit, end, { check = null } = {}) {
         const status = r.parts.map(p => totalStatus(index, check, tag, unit, p))
         if (status.includes('rejected')) { rejected = true; continue }
         if (rejected && status.some(x => x !== 'ok')) continue
+        if (status.includes('ambiguous')) return { ...maxTotalTtm(index, check, unit, end), misaligned, basis: 'max', unverified: true }
+        const conflict = rejected || r.parts.some(p => conflicting(index, check.totals, tag, unit, p).length)
+        return { ...r, tag, basis: conflict ? 'evidence' : 'plain' }
       }
-      return { ...r, tag }
+      return { ...r, tag, basis: 'plain' }
     }
     misaligned ||= r.misaligned
   }
-  return { value: null, misaligned, rejected }
+  return { value: null, misaligned, rejected, unverified: rejected }
+}
+
+/** 冲突又没有证据时：各总额科目各自的 TTM（三个分量同科目、都没有被否决）里取最大的 */
+function maxTotalTtm(index, check, unit, end) {
+  let best = null
+  for (const tag of check.totals) {
+    const r = ttmForTag(factsOf(index, tag, unit), end)
+    if (r.value == null || r.parts.some(p => totalStatus(index, check, tag, unit, p) === 'rejected')) continue
+    if (!best || r.value > best.value) best = { ...r, tag }
+  }
+  return best
 }
 
 /** 期末值（瞬时事实），按科目优先级取第一个在 end 有值的 */
@@ -197,6 +219,9 @@ export function instantAt(index, tags, unit, end, tol = 0) {
 /**
  * 年报年度值序列（结束日降序），按科目优先级逐年取第一个有值的科目；只收年报类表格里的年度期间。
  * check（营收的合并口径校验）：选中的 totals 科目被判 rejected 时改用同期勾稽得上的另一个总额科目（没有就这一年为空）。
+ * 'ambiguous'（候选冲突、没有证据，复审第 4 轮）：取同期未被否决的年报类总额候选里的最大值，带 unverified: true。
+ * 被否决又没有替代：留成占位 { end, val: null, unverified: true, stop: true }，连续财年到这一年为止（与此前把这一年从
+ * 序列里去掉的结果相同）。序列里每项带 tag 与 basis（含义同 ttmByPriority）。
  */
 export function annualSeries(index, tags, unit, annualForms, { check = null } = {}) {
   const ok = f => f.cls === 'annual' && annualForms.includes(baseForm(f.form))
@@ -206,15 +231,23 @@ export function annualSeries(index, tags, unit, annualForms, { check = null } = 
   }
   const out = []
   for (const { f, tag } of byEnd.values()) {
-    if (!check?.totals.includes(tag)) { out.push(f); continue }
-    if (totalStatus(index, check, tag, unit, f) !== 'rejected') { out.push(f); continue }
+    if (!check?.totals.includes(tag)) { out.push({ ...f, tag, basis: 'plain' }); continue }
+    const status = totalStatus(index, check, tag, unit, f)
+    if (status === 'ok') { out.push({ ...f, tag, basis: conflicting(index, check.totals, tag, unit, f).length ? 'evidence' : 'plain' }); continue }
+    if (status === 'ambiguous') {
+      const [t, best] = check.totals.map(t => [t, t === tag ? f : samePeriod(index, t, unit, f)])
+        .filter(([t, o]) => o && ok(o) && totalStatus(index, check, t, unit, o) !== 'rejected')
+        .reduce((a, b) => (b[1].val > a[1].val ? b : a))
+      out.push({ ...best, tag: t, basis: 'max', unverified: true })
+      continue
+    }
     const alt = check.totals.filter(t => t !== tag).map(t => [t, samePeriod(index, t, unit, f)]).find(([t, o]) => o && ok(o) && totalStatus(index, check, t, unit, o) === 'ok')
-    if (alt) out.push(alt[1])
+    out.push(alt ? { ...alt[1], tag: alt[0], basis: 'evidence' } : { start: f.start, end: f.end, cls: f.cls, val: null, unverified: true, stop: true })
   }
   return out.sort((a, b) => (a.end < b.end ? 1 : -1))
 }
 
-/** 由年度序列取连续财年 FY0..FYn（相邻相隔一年 ±7 天；出现断档即停止） */
+/** 由年度序列取连续财年 FY0..FYn（相邻相隔一年 ±7 天；出现断档或 stop 占位即停止，stop 占位本身计入） */
 export function consecutiveYears(series, fy0End, n) {
   const out = []
   let end = fy0End
@@ -222,6 +255,7 @@ export function consecutiveYears(series, fy0End, n) {
     const f = series.find(x => near(x.end, end))
     if (!f) break
     out.push(f)
+    if (f.stop) break
     end = shiftYears(f.end, -1)
   }
   return out

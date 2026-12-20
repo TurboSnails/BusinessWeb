@@ -51,6 +51,7 @@ export const SCREENER_FLAG = {
   ADR_RATIO_MISSING: 512,
   CLASS_UNKNOWN: 1024,    // 封面取不到类别，按代码表保留
   STALE_QUOTE: 2048,
+  REVENUE_UNVERIFIED: 4096, // 营收口径待核：有一期营收（TTM、上年同期 TTM 或 FY0–FY3）的总额科目候选冲突又没有勾稽证据，取了同期最大值；或被否决又没有可确认的替代而为空
 } as const
 
 export type ScreenerFlag = keyof typeof SCREENER_FLAG

@@ -78,9 +78,9 @@ export async function fetchIssuer(sec, issuer, { curatedClasses = {} } = {}) {
   }
   const structure = buildSecurities({ issuer, cover, dei: deiInfo, annualForm: row.annualForm, curated, coverAccn })
   if (structure.noListedEquity) return { excluded: true, reason: 'no-listed-equity' }
-  const { dei: _d0, sic: _s0, annualForm: _a0, hasFinancials: _h0, ...base } = row
+  const { dei: _d0, sic: _s0, annualForm: _a0, hasFinancials: _h0, revenueSource: _r0, ...base } = row
   row = applyStructure(row, structure)
-  const { dei: _dei, sic: _sic, annualForm: _af, hasFinancials: _hf, ...rest } = row
+  const { dei: _dei, sic: _sic, annualForm: _af, hasFinancials: _hf, revenueSource: _rs, ...rest } = row
   return {
     row: { ...rest, id: structure.primaryId, tickers: structure.tickers, name: issuer.name, exchange: issuer.exchanges?.[structure.primaryId.replace(/^US\./, '')] ?? issuer.exchanges?.[structure.tickers[0]] ?? null },
     securities: structure.securities,

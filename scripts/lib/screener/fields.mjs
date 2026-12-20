@@ -18,6 +18,9 @@ export const SCHEMA = Object.freeze({
 export const FLAG = Object.freeze({
   FINANCIAL: 1, LOSS: 2, NEG_EQUITY: 4, STALE_REPORT: 8, IFRS: 16, PARTIAL: 32, MULTI_CLASS: 64, SHELL: 128,
   FY_CHANGE: 256, ADR_RATIO_MISSING: 512, CLASS_UNKNOWN: 1024, STALE_QUOTE: 2048,
+  // 营收口径待核（复审第 4 轮）：TTM、上年同期 TTM 或 FY0–FY3 里有一期营收的总额候选冲突又没有勾稽证据（取了同期最大值），
+  // 或被否决又没有可确认的替代（留空）
+  REVENUE_UNVERIFIED: 4096,
 })
 
 /**
@@ -71,14 +74,15 @@ export const MVP_FIELDS = Object.freeze([
     // 合并口径校验（2026-12-20 复审修订）：totals 里的几个「总额」科目在同一期间都有值却不一致时（NetApp 2026 年起把
     // 分部栏报在 Revenues 下，比合并营收小；Hasbro、Otter Tail 的 Revenues 与损益表合计不符），用同期损益表勾稽
     // （ties：营业利润 + 成本费用在确认覆盖全部营业成本时为强勾稽；毛利 + 营业成本为弱勾稽，只否决比它小的值）判断哪个是合并总额：
-    // 优先科目被否决时继续找排在后面、每个分量都勾稽得上的总额科目；找不到时 TTM 留空，不落到后面的后备科目。两个都勾稽不上（没有证据）时沿用优先级——
-    // Williams、Devon 的 606 合同收入比含衍生品损益的总营收大，「取大」或「无证据即留空」都会出错。年报序列逐年同样处理。
+    // 优先科目被否决时继续找排在后面、每个分量都勾稽得上的总额科目；找不到时 TTM 留空，不落到后面的后备科目。都勾稽不上（没有证据）时
+    // 复审第 4 轮起取同期总额候选的最大值（合并总额不小于组成部分；「无证据即留空」会清空沃尔玛、雪佛龙等 245 家的正确值），
+    // 行置 REVENUE_UNVERIFIED；营收同比、CAGR 两端科目不同、或一端是这种最大值一端是证据确认值时为 null。年报序列逐年同样处理。
     totals: T(['Revenues', 'RevenueFromContractWithCustomerExcludingAssessedTax', 'SalesRevenueNet'], ['Revenue', 'RevenueFromContractsWithCustomers']),
     // ties（复审第 3 轮修订）：强证据只来自能独立闭合的报表关系，见 facts.mjs tieValues——毛利与营业成本都在时，营业利润 + 费用
     // （totalCosts 或 opex）须等于毛利 + 营业成本或毛利；单步式报表（没有毛利小计）只认成本费用合计 totalCosts；
     // 单候选匹配不算证据；多组强证据指向不同值时全部作废。
     ties: T({ income: 'OperatingIncomeLoss', totalCosts: ['CostsAndExpenses'], opex: ['OperatingExpenses'], gross: 'GrossProfit', cost: ['CostOfRevenue', 'CostOfGoodsAndServicesSold'] }, { gross: 'GrossProfit', cost: ['CostOfSales'] }),
-    formula: 'TTM；银行常用的 RevenuesNetOfInterestExpense（利息净额后的营收）排在最后；最近一期为年报时取年报值；按优先级逐个科目尝试，某科目凑不齐三个分量时整组换下一个科目，不跨科目拼；合并口径校验：同期总额科目（totals）相差超过 0.05% 时，用损益表勾稽（ties）确认合并总额：强证据只来自能独立闭合的报表关系（营业利润 + 费用等于毛利 + 营业成本或毛利；单步式报表只认营业利润 + 成本费用合计；单候选匹配不算，多组强证据冲突时全部作废）；优先科目被否决时改用排在后面、每个分量都有勾稽证据的总额科目（没有则为 null），都没有勾稽证据时沿用优先级', reportDate: 'ttmEnd', fxDate: '不折算（原报告币种）', missing: '任一分量缺、或优先科目被勾稽否决且没有可确认的替代 → null' },
+    formula: 'TTM；银行常用的 RevenuesNetOfInterestExpense（利息净额后的营收）排在最后；最近一期为年报时取年报值；按优先级逐个科目尝试，某科目凑不齐三个分量时整组换下一个科目，不跨科目拼；合并口径校验：同期总额科目（totals）相差超过 0.05% 时，用损益表勾稽（ties）确认合并总额：强证据只来自能独立闭合的报表关系（营业利润 + 费用等于毛利 + 营业成本或毛利；单步式报表只认营业利润 + 成本费用合计；单候选匹配不算，多组强证据冲突时全部作废）；优先科目被否决时改用排在后面、每个分量都有勾稽证据的总额科目（没有则为 null）；都没有勾稽证据时取各总额科目各自 TTM 里的最大值（同一科目内相减，不跨科目拼），置 REVENUE_UNVERIFIED', reportDate: 'ttmEnd', fxDate: '不折算（原报告币种）', missing: '任一分量缺、或优先科目被勾稽否决且没有可确认的替代 → null，置 REVENUE_UNVERIFIED' },
   { key: 'grossProfit', label: '毛利', unit: 'money', kind: 'ttm',
     tags: T(['GrossProfit'], ['GrossProfit']), fallback: '同期 revenue − CostOfRevenue（或 CostOfGoodsAndServicesSold；IFRS CostOfSales），两者都按 TTM 规则在同一 ttmEnd 算出',
     formula: 'TTM', reportDate: 'ttmEnd', fxDate: '—', missing: 'null' },
@@ -126,10 +130,10 @@ export const MVP_FIELDS = Object.freeze([
   { key: 'roa', label: 'ROA', unit: 'ratio', kind: 'derived', formula: 'netIncome ÷ ((totalAssets + totalAssetsPrior) / 2)', denominator: '平均总资产', reportDate: 'periodEnd', fxDate: '—', missing: '同上' },
   { key: 'debtRatio', label: '资产负债率', unit: 'ratio', kind: 'derived', formula: 'totalLiabilities ÷ totalAssets', reportDate: 'periodEnd', fxDate: '—', missing: '任一缺或 totalAssets ≤ 0 → null' },
   { key: 'fcf', label: '自由现金流', unit: 'money', kind: 'derived', formula: 'ocf − capex', denominator: 'TTM', reportDate: 'ttmEnd', fxDate: '—', missing: '任一缺 → null；FINANCIAL → null' },
-  { key: 'revenueYoY', label: '营收同比', unit: 'ratio', kind: 'derived', formula: '本 TTM ÷ 一年前同截止日（±7 天）的 TTM − 1', denominator: '一年前 TTM', reportDate: 'ttmEnd', fxDate: '—', missing: '一年前 TTM 缺、基数 ≤ 0、两期报告币种不同、FY_CHANGE → null' },
+  { key: 'revenueYoY', label: '营收同比', unit: 'ratio', kind: 'derived', formula: '本 TTM ÷ 一年前同截止日（±7 天）的 TTM − 1', denominator: '一年前 TTM', reportDate: 'ttmEnd', fxDate: '—', missing: '一年前 TTM 缺、基数 ≤ 0、两期报告币种不同、FY_CHANGE → null；任一端营收有总额科目冲突时，两端科目不同、或一端是无证据取的最大值一端是证据确认值 → null（复审第 4 轮）' },
   { key: 'netIncomeYoY', label: '净利润同比', unit: 'ratio', kind: 'derived', formula: '同上（netIncome）', denominator: '一年前 TTM', reportDate: 'ttmEnd', fxDate: '—', missing: '同上' },
   { key: 'epsYoY', label: 'EPS 同比（年报）', unit: 'ratio', kind: 'derived', formula: 'epsDilutedFy ÷ 上一财年 epsDilutedFy − 1', denominator: '上一财年', reportDate: '财年末', fxDate: '—', missing: '可比期缺、基数 ≤ 0、币种变化、财年变更 → null' },
-  { key: 'revenueCagr3y', label: '营收三年复合增速', unit: 'ratio', kind: 'derived', formula: '(revenueFy0 ÷ revenueFy3)^(1/3) − 1', denominator: '三年前年报', reportDate: '财年末', fxDate: '—', missing: '可比期缺、基数 ≤ 0、币种变化、财年变更 → null' },
+  { key: 'revenueCagr3y', label: '营收三年复合增速', unit: 'ratio', kind: 'derived', formula: '(revenueFy0 ÷ revenueFy3)^(1/3) − 1', denominator: '三年前年报', reportDate: '财年末', fxDate: '—', missing: '可比期缺、基数 ≤ 0、币种变化、财年变更 → null；FY0、FY3 任一端有总额科目冲突时，两端科目不同、或一端是无证据取的最大值一端是证据确认值 → null（复审第 4 轮）' },
   { key: 'epsCagr3y', label: 'EPS 三年复合增速', unit: 'ratio', kind: 'derived', formula: '(eps FY0 ÷ eps FY3)^(1/3) − 1', denominator: '三年前年报', reportDate: '财年末', fxDate: '—', missing: '同上；FY0 ≤ 0 → null' },
   ...[0, 1, 2, 3].map(i => ({ key: `revenueFy${i}`, label: `营收（FY${i === 0 ? '' : `−${i}`}）`, unit: 'money', kind: 'annual', of: 'revenue', index: i, formula: '年报年度值（第 i 个最近财年，相邻财年相隔约一年）', reportDate: '各财年末', fxDate: '—', missing: 'null' })),
   ...[0, 1, 2, 3].map(i => ({ key: `netIncomeFy${i}`, label: `归母净利润（FY${i === 0 ? '' : `−${i}`}）`, unit: 'money', kind: 'annual', of: 'netIncome', index: i, formula: '年报年度值', reportDate: '各财年末', fxDate: '—', missing: 'null' })),

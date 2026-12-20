@@ -312,21 +312,28 @@ test('营收合并口径：NetApp 另报的 Revenues 是分部栏（同期小于
   assert.equal(row.v.revenueFy1, 6_572_000_000, 'FY2025：Revenues 5,907 小于合并 6,572')
 })
 
-test('营收合并口径（合成）：同期总额科目不一致时用损益表勾稽确认合计——强勾稽（营业利润 + 成本费用）定合计；弱勾稽（毛利 + 营业成本）只否决更小的值；没有证据沿用优先级；被否决又没有可确认的替代时留空', () => {
+test('营收合并口径（合成）：同期总额科目不一致时用损益表勾稽确认合计——强勾稽（营业利润 + 成本费用）定合计；弱勾稽（毛利 + 营业成本）只否决更小的值；没有证据时取同期总额候选的最大值并置 REVENUE_UNVERIFIED（复审第 4 轮，此前沿用优先级）；被否决又没有可确认的替代时留空并置位', () => {
   const row = tags => computeIssuerRow({ cik: '0000000001', companyfacts: gaap(tags), submissions: sub(7372, '1231') })
   const Y = (y, val) => F(`${y}-01-01`, `${y}-12-31`, val, 'A-25', '10-K', `${y + 1}-02-20`)
   const H = (y, val) => F(`${y}-01-01`, `${y}-06-30`, val, 'Q-26', '10-Q', '2026-08-01')
   const R = 'Revenues', C = 'RevenueFromContractWithCustomerExcludingAssessedTax'
-  // 没有勾稽证据（Paychex 式：Revenues 含客户资金利息、比合同收入大）→ 优先级：Revenues
-  assert.equal(row({ [R]: [Y(2025, 1000)], [C]: [Y(2025, 950)] }).v.revenue, 1000)
+  const unverified = r => (r.flags & FLAG.REVENUE_UNVERIFIED) !== 0
+  // 没有勾稽证据（Paychex 式：Revenues 含客户资金利息、比合同收入大）→ 复审第 4 轮起取最大值并标记（与优先级结果相同）
+  const none = row({ [R]: [Y(2025, 1000)], [C]: [Y(2025, 950)] })
+  assert.deepEqual([none.v.revenue, none.v.revenueFy0, unverified(none)], [1000, 1000, true])
+  // 合同收入更大（KOPN 式，次优先科目）→ 取最大值，不再按优先级取较小的 Revenues
+  const bigger = row({ [R]: [Y(2025, 950)], [C]: [Y(2025, 1000)] })
+  assert.deepEqual([bigger.v.revenue, bigger.v.revenueFy0, unverified(bigger)], [1000, 1000, true])
   // 衍生品亏损让总营收小于合同收入（Williams / Devon 式）：Revenues 强勾稽（营业利润 200 + 成本费用 800）→ 仍取 Revenues
   assert.equal(row({ [R]: [Y(2025, 1000)], [C]: [Y(2025, 1200)], OperatingIncomeLoss: [Y(2025, 200)], CostsAndExpenses: [Y(2025, 800)] }).v.revenue, 1000)
   // Revenues 是分部栏（NetApp 式）：合同收入弱勾稽（毛利 600 + 营业成本 400）且更大 → 改取合同收入；年报序列同样
   const n = row({ [R]: [Y(2025, 900), Y(2024, 800)], [C]: [Y(2025, 1000), Y(2024, 950)], GrossProfit: [Y(2025, 600), Y(2024, 570)], CostOfGoodsAndServicesSold: [Y(2025, 400), Y(2024, 380)] })
   assert.equal(n.v.revenue, 1000)
   assert.deepEqual([n.v.revenueFy0, n.v.revenueFy1], [1000, 950])
-  // 弱勾稽的那行比 Revenues 小（Dollar Tree 式：净销售额算毛利，总营收另含其他收入）→ 不否决，仍取 Revenues
-  assert.equal(row({ [R]: [Y(2025, 1000)], [C]: [Y(2025, 990)], GrossProfit: [Y(2025, 390)], CostOfGoodsAndServicesSold: [Y(2025, 600)] }).v.revenue, 1000)
+  // 弱勾稽的那行比 Revenues 小（Dollar Tree 式：净销售额算毛利，总营收另含其他收入）→ 不否决 Revenues，也没有证据确认它 →
+  // 取最大值 Revenues 并标记
+  const dt = row({ [R]: [Y(2025, 1000)], [C]: [Y(2025, 990)], GrossProfit: [Y(2025, 390)], CostOfGoodsAndServicesSold: [Y(2025, 600)] })
+  assert.deepEqual([dt.v.revenue, unverified(dt)], [1000, true])
   // Revenues 被否决、勾稽得上的合同收入凑不齐分量 → 留空，不落到 IncludingAssessedTax
   const amb = row({
     [R]: [Y(2025, 900), H(2026, 500), H(2025, 400)],
@@ -337,6 +344,9 @@ test('营收合并口径（合成）：同期总额科目不一致时用损益�
   assert.equal(amb.ttmEnd, '2026-06-30')
   assert.equal(amb.v.revenue, null)
   assert.equal(amb.v.revenueFy0, 1000)
+  assert.ok(unverified(amb), '被否决又没有替代而留空也置位')
+  // 证据确认的值不置位
+  assert.ok(!unverified(n))
 })
 
 test('营收合并口径（复审第 2 轮）：优先科目被否决后跳过中间的非总额科目，继续检查排在后面的 SalesRevenueNet；替代值仍须有勾稽证据', () => {
@@ -370,7 +380,7 @@ test('营收合并口径（复审第 2 轮）：优先科目被否决后跳过�
   assert.equal(d.v.revenue, 1000 + 560 - 480)
 })
 
-test('营收合并口径（复审第 3 轮）：单候选匹配不算证据；已闭合的毛利 + 营业成本不被推翻；单步式报表只认成本费用合计；强证据互相冲突时全部作废、沿用优先级', () => {
+test('营收合并口径（复审第 3 轮）：单候选匹配不算证据；已闭合的毛利 + 营业成本不被推翻；单步式报表只认成本费用合计；强证据互相冲突时全部作废（复审第 4 轮起无证据取最大值并置位）', () => {
   const row = tags => computeIssuerRow({ cik: '0000000001', companyfacts: gaap(tags), submissions: sub(7372, '1231') })
   const Y = (y, val) => F(`${y}-01-01`, `${y}-12-31`, val, 'A-25', '10-K', `${y + 1}-02-20`)
   const R = 'Revenues', C = 'RevenueFromContractWithCustomerExcludingAssessedTax'
@@ -388,7 +398,7 @@ test('营收合并口径（复审第 3 轮）：单候选匹配不算证据；�
   // 营业利润 11.1 + CostsAndExpenses 4,690.2 = 4,701.3 → 确认合同收入，否决较大的 Revenues 5,365.9
   assert.deepEqual(pub(row({ [R]: [Y(2025, 5365.9e6)], [C]: [Y(2025, 4701.3e6)], CostOfGoodsAndServicesSold: [Y(2025, 1296.2e6)], CostsAndExpenses: [Y(2025, 4690.2e6)], OperatingIncomeLoss: [Y(2025, 11.1e6)] })), [4701.3e6, 4701.3e6], '单步式含营业成本行')
   // 两组都满足条件的强证据指向不同值：两个营业成本科目（400、300）各自与毛利 600 闭合出 1,000（CostsAndExpenses 800）和 900（OperatingExpenses 700）
-  // → 全部作废，只剩弱勾稽（1,000、900 都比 1,100 小，不否决）→ 沿用冻结优先级 Revenues 1,100
+  // → 全部作废，只剩弱勾稽（1,000、900 都比 1,100 小，不否决）→ 没有证据，取同期总额候选的最大值 Revenues 1,100（复审第 4 轮；与此前的冻结优先级结果相同）
   const conflict = { GrossProfit: [Y(2025, 600)], CostOfRevenue: [Y(2025, 400)], CostOfGoodsAndServicesSold: [Y(2025, 300)], CostsAndExpenses: [Y(2025, 800)], OperatingExpenses: [Y(2025, 700)], OperatingIncomeLoss: [Y(2025, 200)] }
   assert.deepEqual(pub(row({ [R]: [Y(2025, 1100)], [C]: [Y(2025, 1000)], ...conflict })), [1100, 1100], '冲突的强证据作废')
   const index = indexNamespace(gaap({ ...conflict, [R]: [Y(2025, 1100)] }).facts['us-gaap'])
@@ -407,19 +417,91 @@ test('营收合并口径（复审第 2、3 轮）：营业利润 + 营业费用�
     const r = row({ [narrow]: [Y(2025, 600)], [full]: [Y(2025, 1000)], ...pl })
     assert.deepEqual([r.v.revenue, r.v.revenueFy0], [1000, 1000], `${narrow} 600 / ${full} 1,000`)
   }
-  // 有营业成本行、没有毛利行：「费用含营业成本」得 600、「不含」得 1,000，两个候选都对得上 → 无法确认，不作证据，沿用优先级（Revenues 600）
-  assert.equal(row({ [R]: [Y(2025, 600)], [C]: [Y(2025, 1000)], CostOfGoodsAndServicesSold: [Y(2025, 400)], OperatingExpenses: [Y(2025, 400)], OperatingIncomeLoss: [Y(2025, 200)] }).v.revenue, 600)
-  // 单步式（没有毛利、营业成本标签）只有局部营业费用：复审第 3 轮起不算证据（只认成本费用合计）→ 沿用优先级 Revenues 1,100
+  // 有营业成本行、没有毛利行：「费用含营业成本」得 600、「不含」得 1,000，两个候选都对得上 → 无法确认，不作证据 → 取最大值 1,000（复审第 4 轮；此前按优先级取 600）
+  assert.equal(row({ [R]: [Y(2025, 600)], [C]: [Y(2025, 1000)], CostOfGoodsAndServicesSold: [Y(2025, 400)], OperatingExpenses: [Y(2025, 400)], OperatingIncomeLoss: [Y(2025, 200)] }).v.revenue, 1000)
+  // 单步式（没有毛利、营业成本标签）只有局部营业费用：复审第 3 轮起不算证据（只认成本费用合计）→ 取最大值 1,100
   assert.equal(row({ [R]: [Y(2025, 1100)], [C]: [Y(2025, 1000)], OperatingExpenses: [Y(2025, 800)], OperatingIncomeLoss: [Y(2025, 200)] }).v.revenue, 1100)
   // 毛利、营业成本、营业费用都在且营业费用含营业成本（营业利润 + 营业费用 = 毛利 + 营业成本）：整张表闭合 → 强证据
   assert.equal(row({ [R]: [Y(2025, 1100)], [C]: [Y(2025, 1000)], GrossProfit: [Y(2025, 600)], CostOfGoodsAndServicesSold: [Y(2025, 400)], OperatingExpenses: [Y(2025, 800)], OperatingIncomeLoss: [Y(2025, 200)] }).v.revenue, 1000)
   // 有营业成本行、没有毛利行，只有一种假设恰好对得上候选（RxSight 2026 年前三季度式：营业利润 −500 + 营业费用 1,390 = 890）：
-  // 复审第 3 轮起单候选匹配不算证据（表闭合不了）→ 沿用优先级 Revenues 820
-  assert.equal(row({ [R]: [Y(2025, 820)], [C]: [Y(2025, 890)], CostOfGoodsAndServicesSold: [Y(2025, 210)], OperatingExpenses: [Y(2025, 1390)], OperatingIncomeLoss: [Y(2025, -500)] }).v.revenue, 820)
+  // 复审第 3 轮起单候选匹配不算证据（表闭合不了）→ 取最大值 890（复审第 4 轮；第 3 轮沿用优先级 Revenues 820）
+  assert.equal(row({ [R]: [Y(2025, 820)], [C]: [Y(2025, 890)], CostOfGoodsAndServicesSold: [Y(2025, 210)], OperatingExpenses: [Y(2025, 1390)], OperatingIncomeLoss: [Y(2025, -500)] }).v.revenue, 890)
   // 有营业成本行、没有毛利行（单步式，营业成本是成本费用合计里的一行）：营业利润 200 + CostsAndExpenses 800 = 1,000 → 确认 Revenues
   assert.equal(row({ [R]: [Y(2025, 1000)], [C]: [Y(2025, 1200)], CostOfRevenue: [Y(2025, 500)], OperatingIncomeLoss: [Y(2025, 200)], CostsAndExpenses: [Y(2025, 800)] }).v.revenue, 1000)
   // 但它若只等于毛利线以下的费用（营业利润 + 它 = 毛利），说明不含营业成本 → 不作营收证据，改用闭合值毛利 + 营业成本
   assert.equal(row({ [R]: [Y(2025, 600)], [C]: [Y(2025, 1000)], GrossProfit: [Y(2025, 600)], CostOfRevenue: [Y(2025, 400)], CostsAndExpenses: [Y(2025, 400)], OperatingIncomeLoss: [Y(2025, 200)] }).v.revenue, 1000)
+})
+
+test('营收口径待核（复审第 4 轮）：总额候选冲突又没有证据 → 取同期总额候选的最大值并置 REVENUE_UNVERIFIED；同比、CAGR 两端科目不同或一端最大值一端证据确认时留空', () => {
+  const row = tags => computeIssuerRow({ cik: '0000000001', companyfacts: gaap(tags), submissions: sub(6282, '1231') })
+  const Y = (y, val) => F(`${y}-01-01`, `${y}-12-31`, val, `A-${y}`, '10-K', `${y + 1}-02-20`)
+  const H = (y, val) => F(`${y}-01-01`, `${y}-06-30`, val, `Q-${y}`, '10-Q', `${y}-08-01`)
+  const R = 'Revenues', C = 'RevenueFromContractWithCustomerExcludingAssessedTax'
+  const unverified = r => (r.flags & FLAG.REVENUE_UNVERIFIED) !== 0
+  const ratio = x => Number(x.toFixed(6))
+  // 资管式（只有局部营业费用、没有毛利与成本费用合计）：Revenues 每期都大于合同收入，没有证据 → 取 Revenues（最大值），
+  // TTM 在 Revenues 一个科目内相减；同比、CAGR 两端同一科目照常
+  const blk = row({
+    [R]: [Y(2025, 20_407), Y(2024, 17_859), Y(2023, 17_873), Y(2022, 19_000), H(2026, 11_000), H(2025, 10_000), H(2024, 9_000)],
+    [C]: [Y(2025, 12_794), Y(2024, 11_012), Y(2023, 11_061), Y(2022, 12_000), H(2026, 7_000), H(2025, 6_300), H(2024, 5_900)],
+    OperatingExpenses: [Y(2025, 13_000), Y(2024, 11_500), Y(2023, 11_700), Y(2022, 12_500), H(2026, 7_100), H(2025, 6_500), H(2024, 6_000)],
+    OperatingIncomeLoss: [Y(2025, 7_400), Y(2024, 6_300), Y(2023, 6_100), Y(2022, 6_400), H(2026, 3_900), H(2025, 3_500), H(2024, 3_000)],
+    NetIncomeLoss: [Y(2025, 6_000), Y(2024, 5_500), Y(2023, 5_400), Y(2022, 5_200), H(2026, 3_200), H(2025, 3_000), H(2024, 2_800)],
+  })
+  assert.equal(blk.ttmEnd, '2026-06-30')
+  assert.deepEqual([blk.v.revenue, blk.v.revenueFy0, blk.v.revenueFy1, blk.v.revenueFy2, blk.v.revenueFy3], [21_407, 20_407, 17_859, 17_873, 19_000])
+  assert.equal(blk.v.revenueYoY, ratio(21_407 / (17_859 + 10_000 - 9_000) - 1))
+  assert.equal(blk.v.revenueCagr3y, ratio((20_407 / 19_000) ** (1 / 3) - 1))
+  assert.equal(blk.v.opMargin, ratio(7_800 / 21_407))
+  assert.ok(unverified(blk))
+  // 有营业成本行、没有毛利（KOPN 式）：Revenues 1.53M 与合同收入 39.324M 冲突，营业费用闭合不了 → 取合同收入 39.324M
+  const kopn = row({
+    [R]: [Y(2025, 1.53e6)], [C]: [Y(2025, 39.324e6)], CostOfGoodsAndServicesSold: [Y(2025, 25e6)],
+    OperatingExpenses: [Y(2025, 20e6)], OperatingIncomeLoss: [Y(2025, -6e6)], NetIncomeLoss: [Y(2025, -5e6)],
+  })
+  assert.deepEqual([kopn.v.revenue, kopn.v.revenueFy0, kopn.v.grossMargin], [39.324e6, 39.324e6, ratio(14.324 / 39.324)])
+  assert.ok(unverified(kopn))
+  // 跨科目与「最大值对证据确认值」：
+  //  2025 Revenues 由成本费用合计闭合确认（证据）；2024 两者冲突取 Revenues（最大值）；2023 只有 Revenues；2022 冲突取合同收入（最大值）
+  //  → 同比两端同为 Revenues，但一端证据确认、一端最大值 → 空；CAGR 两端科目不同 → 空；FY 各年照常给出
+  const mixed = row({
+    [R]: [Y(2025, 1_000), Y(2024, 950), Y(2023, 900), Y(2022, 800)],
+    [C]: [Y(2025, 900), Y(2024, 940), Y(2022, 850)],
+    CostsAndExpenses: [Y(2025, 800)], OperatingIncomeLoss: [Y(2025, 200)],
+    NetIncomeLoss: [Y(2025, 100), Y(2024, 90), Y(2023, 80), Y(2022, 70)],
+  })
+  assert.deepEqual([mixed.v.revenue, mixed.v.revenueFy0, mixed.v.revenueFy1, mixed.v.revenueFy2, mixed.v.revenueFy3], [1_000, 1_000, 950, 900, 850])
+  assert.deepEqual([mixed.v.revenueYoY, mixed.v.revenueCagr3y], [null, null])
+  assert.ok(unverified(mixed))
+  // 同一科目、一端无冲突一端最大值 → 照常计算（只有 FY3 冲突，Revenues 1,000 大于合同收入 990）
+  const same = row({
+    [R]: [Y(2025, 1_331), Y(2024, 1_200), Y(2023, 1_100), Y(2022, 1_000)],
+    [C]: [Y(2022, 990)],
+    NetIncomeLoss: [Y(2025, 100), Y(2024, 90), Y(2023, 80), Y(2022, 70)],
+  })
+  assert.deepEqual([same.v.revenue, same.v.revenueYoY, same.v.revenueFy3, same.v.revenueCagr3y], [1_331, ratio(1_331 / 1_200 - 1), 1_000, 0.1])
+  assert.ok(unverified(same), 'FY3 取最大值也置位')
+})
+
+test('营收口径待核（复审第 4 轮）：只有一个总额候选、候选一致（相差 < 0.05%）、或有第 3 轮认可的勾稽证据 → 照常取值，不置位', () => {
+  const row = tags => computeIssuerRow({ cik: '0000000001', companyfacts: gaap(tags), submissions: sub(7372, '1231') })
+  const Y = (y, val) => F(`${y}-01-01`, `${y}-12-31`, val, `A-${y}`, '10-K', `${y + 1}-02-20`)
+  const R = 'Revenues', C = 'RevenueFromContractWithCustomerExcludingAssessedTax'
+  const unverified = r => (r.flags & FLAG.REVENUE_UNVERIFIED) !== 0
+  const opexOnly = { OperatingExpenses: [Y(2025, 800), Y(2024, 700)], OperatingIncomeLoss: [Y(2025, 200), Y(2024, 150)] }
+  const single = row({ [R]: [Y(2025, 1000), Y(2024, 900)], ...opexOnly })
+  assert.deepEqual([single.v.revenue, single.v.revenueYoY, single.v.revenueFy0, single.v.revenueFy1], [1000, 0.111111, 1000, 900])
+  assert.ok(!unverified(single), '单候选')
+  const agree = row({ [R]: [Y(2025, 1000), Y(2024, 900)], [C]: [Y(2025, 1000.3), Y(2024, 900)], ...opexOnly })
+  assert.deepEqual([agree.v.revenue, agree.v.revenueFy0], [1000, 1000])
+  assert.ok(!unverified(agree), '候选一致')
+  // 强证据（单步式成本费用合计闭合）与弱证据（毛利 + 营业成本否决更小的分部栏）
+  const strong = row({ [R]: [Y(2025, 600)], [C]: [Y(2025, 1000)], CostsAndExpenses: [Y(2025, 800)], OperatingExpenses: [Y(2025, 400)], OperatingIncomeLoss: [Y(2025, 200)] })
+  assert.deepEqual([strong.v.revenue, strong.v.revenueFy0], [1000, 1000])
+  assert.ok(!unverified(strong), '强证据')
+  const weak = row({ [R]: [Y(2025, 900)], [C]: [Y(2025, 1000)], GrossProfit: [Y(2025, 600)], CostOfGoodsAndServicesSold: [Y(2025, 400)] })
+  assert.deepEqual([weak.v.revenue, weak.v.revenueFy0], [1000, 1000])
+  assert.ok(!unverified(weak), '弱证据否决分部栏')
 })
 
 test('契约：用零补缺（短期投资、商业票据、融资租赁）、负债分项按申报值相加（LongTermDebt 已含一年内到期不再加）、拆分长期债务缺一项置 PARTIAL', () => {
@@ -1002,6 +1084,40 @@ test('EDGAR 增量：已发布发行人的源文件 404 时保留上一版（com
   assert.equal(r4.state.accessions[accn4].state, 'ingested')
   assert.equal(rowOf(r4, c4).revenue, 4001)
   assert.equal(secs4(r4), secs4(cold2))
+})
+
+test('营收口径待核（复审第 4 轮）：增量更新——已标记的发行人没重取、新申报重取、指定重取、companyfacts 暂缺保留上一版时，都仍取同一个最大值并带标记，不被优先级值替换', async () => {
+  const w = world()
+  const c2 = cikOf(2)
+  // 发行人 2：每期另报一个更大、不一致的合同收入，没有勾稽科目（候选冲突、无证据）→ 取合同收入；按优先级会是 Revenues
+  const conflicted = filings => {
+    const cf = issuerFacts(2, filings)
+    cf.facts['us-gaap'].RevenueFromContractWithCustomerExcludingAssessedTax = { units: { USD: cf.facts['us-gaap'].Revenues.units.USD.map(r => ({ ...r, val: r.val + 500 })) } }
+    return cf
+  }
+  w.cf.set(c2, conflicted([{ accn: `${c2}-25-000001`, filed: '2025-02-20' }]))
+  const pick = r => { const R = r.payloads.fundamentals.rows; const i = R.issuer.indexOf(c2); return [R.v.revenue[i], R.v.revenueFy0[i], (R.flags[i] & FLAG.REVENUE_UNVERIFIED) !== 0, R.v.netIncome[i]] }
+  const cold = await runScreenerUs(ctxOf(w, SAT))
+  assert.deepEqual(pick(cold), [2500, 2500, true, 200])
+  assert.equal(cold.summary.flags.REVENUE_UNVERIFIED, 1)
+  // 没有新申报：沿用发布文件里的行（经序列化交接）
+  const mon = await runScreenerUs(ctxOf(w, T('2026-12-21T12:00:00Z'), { previous: handOff(cold) }))
+  assert.deepEqual(pick(mon), [2500, 2500, true, 200])
+  // 新申报入账、仍然冲突：重算后仍取最大值并带标记（不取优先级值 2,001）
+  const accn = `${c2}-26-000003`
+  w.file(2, '2026-12-21', accn)
+  w.cf.set(c2, conflicted([{ accn: `${c2}-25-000001`, filed: '2025-02-20' }, { accn, filed: '2026-12-21' }]))
+  const tue = await runScreenerUs(ctxOf(w, T('2026-12-22T12:00:00Z'), { previous: handOff(mon) }))
+  assert.equal(tue.state.accessions[accn].state, 'ingested')
+  assert.deepEqual(pick(tue), [2501, 2501, true, 201])
+  // 指定重取
+  const again = await runScreenerUs(ctxOf(w, T('2026-12-22T12:00:00Z'), { previous: handOff(tue), refetch: new Set([c2]) }))
+  assert.deepEqual(pick(again), [2501, 2501, true, 201])
+  // companyfacts 暂缺（404）：整行保留上一版，标记也保留
+  w.file(2, '2026-12-22', `${c2}-26-000004`)
+  w.cf.set(c2, null)
+  const wed = await runScreenerUs(ctxOf(w, T('2026-12-23T12:00:00Z'), { previous: handOff(again) }))
+  assert.deepEqual(pick(wed), [2501, 2501, true, 201])
 })
 
 test('EDGAR 增量：缺口日 form 索引 404、季度目录里有同日其他索引（master）→ 不判闭馆，水位停在缺口前；之后落地只并入一次', async () => {

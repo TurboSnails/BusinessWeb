@@ -268,7 +268,7 @@ export interface FundamentalsFile {
 }
 ```
 
-`flags`：`FINANCIAL=1`、`LOSS=2`、`NEG_EQUITY=4`、`STALE_REPORT=8`（`periodEnd` 早于截止日 15 个月以上）、`IFRS=16`、`PARTIAL=32`、`MULTI_CLASS=64`、`SHELL=128`（SIC 6770，默认隐藏）、`FY_CHANGE=256`（财年变更过渡期）、`ADR_RATIO_MISSING=512`、`CLASS_UNKNOWN=1024`、`STALE_QUOTE=2048`。
+`flags`：`FINANCIAL=1`、`LOSS=2`、`NEG_EQUITY=4`、`STALE_REPORT=8`（`periodEnd` 早于截止日 15 个月以上）、`IFRS=16`、`PARTIAL=32`、`MULTI_CLASS=64`、`SHELL=128`（SIC 6770，默认隐藏）、`FY_CHANGE=256`（财年变更过渡期）、`ADR_RATIO_MISSING=512`、`CLASS_UNKNOWN=1024`、`STALE_QUOTE=2048`、`REVENUE_UNVERIFIED=4096`（营收口径待核，见第 4.1 节「营收合并口径校验」）。
 
 **口径冻结表**（MVP 列 = 不需要股价的列；估值列在 `LIC-USQ` 通过前不计算、不入库、不导出，但口径与单测先冻结）：
 
@@ -305,13 +305,21 @@ export interface FundamentalsFile {
 - 总额科目（`totals`）：`Revenues`、`RevenueFromContractWithCustomerExcludingAssessedTax`、`SalesRevenueNet`；IFRS `Revenue`、`RevenueFromContractsWithCustomers`。同一期间（起止日相同）两个总额科目都有值、相差超过 0.05% 时，用同期损益表勾稽判断哪个是合并合计：
   - **强勾稽**（2026-12-20 第 3 轮修订）：只有能独立闭合的报表关系才能确认合并总额、否决其他候选；只凭某个营收候选恰好对得上，不能确认费用是否含营业成本（第 2 轮的「含 / 不含营业成本两种假设只有一种对得上候选」已取消：合并 1,000 已由毛利 600 + 营业成本 400 闭合时，营业费用 300 + 营业利润 200 + 营业成本 400 = 900 恰好等于较窄的合同收入，会把正确的 1,000 推翻）。成本费用合计（`CostsAndExpenses`）与局部营业费用（`OperatingExpenses`，按准则定义不含营业成本）分开处理。逐期判定：
     - 毛利与营业成本（`CostOfRevenue` / `CostOfGoodsAndServicesSold`）都有值：`OperatingIncomeLoss` + 费用（任一种）= 毛利 + 营业成本 → 整表闭合；`OperatingIncomeLoss` + 费用 = 毛利 → 费用在毛利线以下、与营业成本不重叠（营业成本只有一个值时）。两种情形下毛利 + 营业成本都是强证据。
-    - 单步式报表（没有毛利小计；营业成本若有，只是成本费用合计里的一行，如 Hasbro）：营收 − 成本费用合计 = 营业利润是独立的报表关系，`OperatingIncomeLoss + CostsAndExpenses` 是强证据；局部营业费用不算（`CostsAndExpenses` 800、`OperatingExpenses` 400、营业利润 200 时，营收是 1,000，不是 600）。只报 `OperatingExpenses`、没有成本费用合计的单步式报表因此没有强证据，按冻结优先级取值（误伤见核对报告第 15 节）。
+    - 单步式报表（没有毛利小计；营业成本若有，只是成本费用合计里的一行，如 Hasbro）：营收 − 成本费用合计 = 营业利润是独立的报表关系，`OperatingIncomeLoss + CostsAndExpenses` 是强证据；局部营业费用不算（`CostsAndExpenses` 800、`OperatingExpenses` 400、营业利润 200 时，营收是 1,000，不是 600）。只报 `OperatingExpenses`、没有成本费用合计的单步式报表因此没有强证据，按下面「没有勾稽证据」处理（见核对报告第 15、16 节）。
     - 有毛利却没有营业成本、或毛利与营业成本都在但闭合不了：没有强证据。
     - 多组强证据指向不同的值（例如两个营业成本科目各自闭合出不同合计）：全部作废，按下面「没有勾稽证据」处理。
     IFRS 没有强勾稽；
   - **弱勾稽**：`GrossProfit + CostOfRevenue`（或 `CostOfGoodsAndServicesSold`；IFRS `GrossProfit + CostOfSales`）等于某个候选——它是算毛利用的那行，可能是不含其他收入的净销售额（Dollar Tree），所以只用来否决**比它小**的候选（分部或口径更窄的值）。
 - 优先科目的任一 TTM 分量被否决时，继续检查排在后面的总额科目，中间的非总额后备科目（`…IncludingAssessedTax`、`RevenuesNetOfInterestExpense`）跳过、不采用（2026-12-20 第 2 轮修订：原实现在第一个非总额科目处停止，漏掉排在后面的 `SalesRevenueNet`）；替代科目的三个分量都必须有勾稽证据或与同期其他总额科目一致，找不到这样的科目时 TTM 为 null（范围无法确认，不估算）。年报值（`revenueFy0..3`）逐年同样处理，被否决又没有可确认的替代时那一年为 null。
-- **没有勾稽证据时沿用上面的优先级，不改口径、也不置空。** 不用「取较大者」：Williams、Devon、Ares 的合同收入大于含衍生品损益或业绩分成冲回的总营收，取大会出错；也不用「无证据即置空」：首跑实测会让沃尔玛、雪佛龙、大都会人寿等约 120 家的正确营收变空。
+- **没有勾稽证据时取同期总额候选的最大值，并置 `REVENUE_UNVERIFIED`（营收口径待核）**（2026-12-20 第 4 轮修订，此前沿用科目优先级）。
+  - 理由：合并总额不会小于它的组成部分（合同收入、分部栏）。第 3 轮收紧证据后，只报局部营业费用的报表（资管、Kopin 式）按优先级会取到较窄的值，进入排序、筛选与增长率。
+  - 不用「无证据即置空」：全量实测会让沃尔玛、伯克希尔、雪佛龙、大都会人寿等 245 家的正确营收变空（核对报告第 16 节）。
+  - 取最大值也有已知例外：Williams、Devon、Ares 这类合同收入大于含衍生品损益或业绩分成冲回的总营收的发行人，会取到合同收入。全量对比的逐家说明见核对报告第 16 节。
+  - 只在未被否决的总额候选里取。TTM 在每个能凑齐三个分量的总额科目里各自相减，再取最大的那个，不跨科目拼；年报值逐年取同期最大值。
+  - 被否决又没有可确认的替代而为空的期间，也置 `REVENUE_UNVERIFIED`。
+  - 旗标覆盖的期间：当前 TTM（财年变更期除外）、同比用到的一年前 TTM、FY0–FY3。
+  - 营收同比与 CAGR：两端都没有总额科目冲突时照常计算。任一端有冲突时，两端必须来自同一总额科目，并且不能一端是无证据取的最大值、另一端是证据确认值，否则为 null。
+  - 页面显示（营收列「口径待核」提示、按旗标筛选）在 SCR-3 实现。
 - 不针对任何一家发行人写特例。
 
 **通用规则**：
