@@ -134,6 +134,8 @@ export const MAX_NOTE = 500
 export const MAX_MERGED_NOTE = 1600
 export const MAX_MERGED_DECISIONS = 90
 const MARKETS = new Set<string>(['us', 'cn', 'hk', 'adr', 'ndx'])
+/** 候选代码：与账本关联判断共用，避免下拉能选、保存却拒收 */
+export const CANDIDATE_CODE_RE = /^[\w.\-^=]{1,32}$/
 const ITEM_KEYS = new Set(['market', 'code', 'addedAt', 'note', 'decisions', 'alert'])
 const ALERT_KEYS = new Set(['kind', 'threshold', 'currency', 'anchor', 'enabled', 'createdAt', 'snoozedUntil', 'lastSeenAt'])
 const ANCHOR_KEYS = new Set(['type', 'value', 'asOf', 'researchVersion'])
@@ -173,7 +175,7 @@ export function validCandidateItem(value: unknown, limits: ItemLimits = V1_LIMIT
   return object(value)
     && Object.keys(value).every(k => ITEM_KEYS.has(k))
     && typeof value.market === 'string' && MARKETS.has(value.market)
-    && typeof value.code === 'string' && /^[\w.\-^=]{1,32}$/.test(value.code)
+    && typeof value.code === 'string' && CANDIDATE_CODE_RE.test(value.code)
     && typeof value.addedAt === 'string' && !Number.isNaN(Date.parse(value.addedAt))
     && (value.note === undefined || (typeof value.note === 'string' && value.note.length <= limits.note))
     && (value.decisions === undefined || validDecisions(value.decisions, limits.decisions))

@@ -3,10 +3,14 @@ import React from 'react'
 import { cleanup, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { CANDIDATES_KEY } from '../candidates/store'
 import { EntryEditor } from './EntryEditor'
 import type { Entry } from './types'
 
-afterEach(() => cleanup())
+afterEach(() => {
+  cleanup()
+  localStorage.removeItem(CANDIDATES_KEY)
+})
 
 const TODAY = '2026-12-17'
 
@@ -221,5 +225,154 @@ describe('EntryEditor', () => {
     expect(values).toEqual([
       'deposit', 'withdraw', 'opening', 'buy', 'sell', 'dividend', 'exchange', 'fee', 'tax',
     ])
+  })
+
+  it('买入下拉同证券优先、其余按时间倒序，改成非买卖会清掉关联', async () => {
+    const user = userEvent.setup()
+    localStorage.setItem(CANDIDATES_KEY, JSON.stringify([
+      {
+        market: 'us', code: 'MSFT', addedAt: '2026-12-01T00:00:00.000Z',
+        decisions: [{ at: '2026-12-10T04:00:00.000Z', action: 'buy', why: '云业务利润率继续扩张而且订单可见', wrong: '云增速掉到两成以下', nextCheck: '2026-12-20' }],
+      },
+      {
+        market: 'ndx', code: 'AAPL', addedAt: '2026-12-01T00:00:00.000Z',
+        decisions: [{ at: '2026-12-03T04:00:00.000Z', action: 'plan-buy', why: '服务收入能对冲硬件周期', wrong: '服务增速转负', nextCheck: '2026-12-20' }],
+      },
+      {
+        market: 'us', code: 'NVDA', addedAt: '2026-12-01T00:00:00.000Z',
+        decisions: [{ at: '2026-12-08T04:00:00.000Z', action: 'sell', why: '估值已经透支两年增长', wrong: '数据中心订单继续加速', nextCheck: '2026-12-20' }],
+      },
+    ]))
+    const { onSave } = renderEditor()
+    await user.selectOptions(el('类型'), 'buy')
+    await user.selectOptions(el('币种'), 'USD')
+    await user.type(el('证券代码'), 'AAPL')
+    const select = el<HTMLSelectElement>('关联判断（可选）')
+    const labels = within(select).getAllByRole('option').map(o => o.textContent)
+    expect(labels[0]).toBe('不关联')
+    expect(labels[1]).toMatch(/准备买入 · NDX AAPL · 服务收入能对冲硬件周期/)
+    expect(labels[2]).toMatch(/买入 · US MSFT · 云业务利润率继续扩张而且订单可见/)
+    expect(labels.some(text => text?.includes('卖出'))).toBe(false)
+
+    await user.selectOptions(select, select.options[1].value)
+    await user.type(el(/买入毛额/), '100')
+    await user.type(el('份额'), '1')
+    await user.clear(el(/^汇率/))
+    await user.type(el(/^汇率/), '7.2')
+    await user.click(screen.getByRole('button', { name: '保存' }))
+    const saved = (onSave as ReturnType<typeof vi.fn>).mock.calls[0][0] as Entry
+    expect(saved.decision).toEqual({ market: 'ndx', code: 'AAPL', at: '2026-12-03T04:00:00.000Z' })
+
+    await user.selectOptions(el('类型'), 'deposit')
+    expect(screen.queryByLabelText('关联判断（可选）')).toBeNull()
+    await user.selectOptions(el('类型'), 'buy')
+    expect(el<HTMLSelectElement>('关联判断（可选）').value).toBe('')
+  })
+
+  it('编辑回显关联判断；候选池为空时提示可以不关联', async () => {
+    const user = userEvent.setup()
+    const initial: Entry = {
+      id: 'keep-link',
+      date: '2026-12-05',
+      kind: 'buy',
+      currency: 'USD',
+      amount: '100.00',
+      rate: '7.2',
+      fee: '0.00',
+      tax: '0.00',
+      symbol: 'AAPL',
+      shares: '1',
+      decision: { market: 'us', code: 'AAPL', at: '2026-12-03T04:00:00.000Z' },
+    }
+    localStorage.setItem(CANDIDATES_KEY, JSON.stringify([
+      {
+        market: 'us', code: 'AAPL', addedAt: '2026-12-01T00:00:00.000Z',
+        decisions: [{ at: '2026-12-03T04:00:00.000Z', action: 'buy', why: '服务收入能对冲硬件周期', wrong: '服务增速转负', nextCheck: '2026-12-20' }],
+      },
+    ]))
+    const first = renderEditor({ initial })
+    expect(el<HTMLSelectElement>('关联判断（可选）').value).toBe(JSON.stringify(initial.decision))
+    first.unmount()
+
+    localStorage.removeItem(CANDIDATES_KEY)
+    renderEditor()
+    await user.selectOptions(el('类型'), 'buy')
+    expect(screen.getByText('候选池里还没有决策记录，可以不关联')).toBeTruthy()
+  })
+
+  it('改证券代码后清掉不匹配的关联，保存时拒绝把成交挂到另一只', async () => {
+    const user = userEvent.setup()
+    localStorage.setItem(CANDIDATES_KEY, JSON.stringify([
+      {
+        market: 'us', code: 'AAPL', addedAt: '2026-12-01T00:00:00.000Z',
+        decisions: [{ at: '2026-12-03T04:00:00.000Z', action: 'buy', why: '服务收入能对冲硬件周期', wrong: '服务增速转负', nextCheck: '2026-12-20' }],
+      },
+    ]))
+    const { onSave } = renderEditor()
+    await user.selectOptions(el('类型'), 'buy')
+    await user.selectOptions(el('币种'), 'USD')
+    await user.type(el('证券代码'), 'AAPL')
+    const select = el<HTMLSelectElement>('关联判断（可选）')
+    await user.selectOptions(select, select.options[1].value)
+    await user.clear(el('证券代码'))
+    await user.type(el('证券代码'), 'MSFT')
+    expect(el<HTMLSelectElement>('关联判断（可选）').value).toBe('')
+
+    await user.selectOptions(el<HTMLSelectElement>('关联判断（可选）'), el<HTMLSelectElement>('关联判断（可选）').options[1].value)
+    await user.type(el(/买入毛额/), '100')
+    await user.type(el('份额'), '1')
+    await user.clear(el(/^汇率/))
+    await user.type(el(/^汇率/), '7.2')
+    await user.click(screen.getByRole('button', { name: '保存' }))
+    expect(onSave).not.toHaveBeenCalled()
+    expect(screen.getByRole('alert').textContent).toBe('关联的判断是 us AAPL，与证券代码 MSFT 不是同一只')
+  })
+
+  it('^GSPC 候选可选；时区不同的 at 回显为同一条；CNY+00700 时港股判断置顶且不被 30 条截断', async () => {
+    const user = userEvent.setup()
+    const others = Array.from({ length: 30 }, (_, i) => ({
+      market: 'us' as const,
+      code: 'T' + String(i).padStart(2, '0'),
+      addedAt: '2026-12-01T00:00:00.000Z',
+      decisions: [{ at: `2026-12-${String(10 + (i % 10)).padStart(2, '0')}T04:00:00.000Z`, action: 'buy' as const, why: '占位理由用来挤掉旧判断', wrong: '占位证伪', nextCheck: '2026-12-20' }],
+    }))
+    localStorage.setItem(CANDIDATES_KEY, JSON.stringify([
+      ...others,
+      {
+        market: 'hk', code: '00700', addedAt: '2026-11-01T00:00:00.000Z',
+        decisions: [{ at: '2026-11-02T04:00:00.000Z', action: 'buy', why: '游戏流水恢复并且广告回暖', wrong: '月活连续下滑', nextCheck: '2026-12-20' }],
+      },
+      {
+        market: 'adr', code: '^GSPC', addedAt: '2026-12-01T00:00:00.000Z',
+        decisions: [{ at: '2026-12-03T02:00:00.000Z', action: 'plan-buy', why: '指数估值回到十年中枢下方', wrong: '盈利预测再度下修', nextCheck: '2026-12-20' }],
+      },
+    ]))
+    const first = renderEditor()
+    await user.selectOptions(el('类型'), 'buy')
+    await user.selectOptions(el('币种'), 'CNY')
+    await user.type(el('证券代码'), '00700')
+    const labels = within(el<HTMLSelectElement>('关联判断（可选）')).getAllByRole('option').map(o => o.textContent)
+    expect(labels[1]).toMatch(/买入 · HK 00700 · 游戏流水恢复并且广告回暖/)
+    expect(labels).toHaveLength(31)
+    first.unmount()
+
+    const initial: Entry = {
+      id: 'tz-link',
+      date: '2026-12-05',
+      kind: 'buy',
+      currency: 'USD',
+      amount: '100.00',
+      rate: '7.2',
+      fee: '0.00',
+      tax: '0.00',
+      symbol: 'GSPC',
+      shares: '1',
+      decision: { market: 'adr', code: '^GSPC', at: '2026-12-03T10:00:00+08:00' },
+    }
+    renderEditor({ initial })
+    const echoed = el<HTMLSelectElement>('关联判断（可选）')
+    expect(echoed.value).toBe(JSON.stringify({ market: 'adr', code: '^GSPC', at: '2026-12-03T02:00:00.000Z' }))
+    expect(echoed.selectedOptions[0].textContent).toMatch(/准备买入 · ADR \^GSPC · 指数估值回到十年中枢下方/)
+    expect(within(echoed).getAllByRole('option').some(o => o.textContent?.includes('^GSPC'))).toBe(true)
   })
 })

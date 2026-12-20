@@ -35,6 +35,7 @@ export default function DecisionQuality() {
   const [error,setError] = useState('')
   const [message,setMessage] = useState('')
   const [stale,setStale] = useState(false)
+  const [ledgerEpoch,setLedgerEpoch] = useState(0)
   const start = useRef<HTMLHeadingElement>(null)
   const source = demo ?? local
   const rows = useMemo(()=>source ? rowsOf(source.items,source.book) : [],[source])
@@ -56,6 +57,7 @@ export default function DecisionQuality() {
 
   function refresh() {
     setLocal(read())
+    setLedgerEpoch(n=>n+1)
     setStale(false)
     setError('')
     setMessage('')
@@ -112,7 +114,7 @@ export default function DecisionQuality() {
     </div>}
     {message && <p className="dq-banner" role="status">{message}</p>}
     {error && !panel && <p role="alert">{error}</p>}
-    {source && (rows.length ? <Records key={demo?'demo':'local'} rows={rows} today={today}
+    {source && (rows.length ? <Records key={demo?'demo':'local'} rows={rows} today={today} ledgerEpoch={ledgerEpoch}
       demo={!!demo} onGoal={(row,t)=>open(row,t?'drop':'target',undefined,t)} onEdit={(row,text)=>open(row,'edit',text)} onRemove={row=>open(row,'remove')}/> :
       !local?.unreadable && <section className="dq-box dq-empty">
         <h2>从一条能验证的判断开始</h2>

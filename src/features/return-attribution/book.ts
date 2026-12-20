@@ -48,13 +48,13 @@ export function saveBook(next: Ledger, expected: string | null, today: string): 
   return { ledger, raw: writeLedger(window.localStorage, ledger, expected) }
 }
 
-// 历史变动只保留未受影响的流水前估值。纯备注编辑不会改变余额。
+// 历史变动只保留未受影响的流水前估值。只改备注或关联判断不会改变余额。
 export function preserveFlowValues(book: Ledger, entries: Entry[]): Pick<Ledger, 'flowValues'> {
   if (!book.flowValues?.length) return {}
   const safe = new Set<string>()
   for (let i = 0; i < entries.length && i < book.entries.length; i++) {
     const a = book.entries[i], b = entries[i]
-    if (a !== b && (Object.keys({ ...a, ...b }) as (keyof Entry)[]).some(k => k !== 'note' && a[k] !== b[k])) break
+    if (a !== b && (Object.keys({ ...a, ...b }) as (keyof Entry)[]).some(k => k !== 'note' && k !== 'decision' && a[k] !== b[k])) break
     safe.add(a.id)
   }
   return { flowValues: book.flowValues.filter(row => safe.has(row.id)) }

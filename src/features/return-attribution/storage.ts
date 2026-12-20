@@ -1,5 +1,6 @@
 /** 本机收益账本：严格校验、私有键存取、可移植 JSON 备份。不接云、不读旧持仓键。 */
-import { currencies, kindLabels, type Currency, type Entry, type Kind, type Ledger, type Mark } from './types'
+import { CANDIDATE_CODE_RE, type CandidateMarket } from '../candidates/validation'
+import { currencies, kindLabels, type Currency, type DecisionLink, type Entry, type Kind, type Ledger, type Mark } from './types'
 
 export const STORAGE_KEY = 'businessweb:return-attribution:v1'
 
@@ -11,8 +12,11 @@ const DANGEROUS_KEYS = new Set(['__proto__', 'constructor', 'prototype'])
 const LEDGER_KEYS = new Set(['version', 'asOf', 'entries', 'marks', 'rates', 'flowValues'])
 const ENTRY_KEYS = new Set([
   'id', 'date', 'kind', 'currency', 'amount', 'rate', 'fee', 'tax',
-  'symbol', 'shares', 'toCurrency', 'toAmount', 'toRate', 'note',
+  'symbol', 'shares', 'toCurrency', 'toAmount', 'toRate', 'note', 'decision',
 ])
+const DECISION_KEYS = new Set(['market', 'code', 'at'])
+const DECISION_MARKETS = new Set<string>(['us', 'cn', 'hk', 'adr', 'ndx'])
+const DECISION_KINDS = new Set<Kind>(['buy', 'sell'])
 const MARK_KEYS = new Set(['currency', 'symbol', 'shares', 'amount'])
 const CURRENCY_SET = new Set<string>(currencies)
 const KIND_SET = new Set<string>(Object.keys(kindLabels))
@@ -113,6 +117,26 @@ function rateFor(currency: Currency, value: unknown, label: string): string {
   return value
 }
 
+/** 关联判断是否能写入账本。下拉过滤与 parseDecision 共用，避免两套规则。 */
+export function isDecisionLink(value: unknown): value is DecisionLink {
+  if (!isPlainObject(value)) return false
+  const keys = ownKeys(value)
+  if (keys.some(key => DANGEROUS_KEYS.has(key) || !DECISION_KEYS.has(key))) return false
+  if (typeof value.market !== 'string' || !DECISION_MARKETS.has(value.market)) return false
+  if (typeof value.code !== 'string' || !CANDIDATE_CODE_RE.test(value.code)) return false
+  // 与候选池 DecisionRecord.at 一致：可解析即可，不另加上限
+  return typeof value.at === 'string' && !Number.isNaN(Date.parse(value.at))
+}
+
+function parseDecision(raw: unknown, label: string): DecisionLink {
+  if (!isPlainObject(raw)) fail(`${label}关联判断不是对象`)
+  rejectDangerousOrUnknown(raw, DECISION_KEYS, `${label}关联判断`)
+  if (typeof raw.market !== 'string' || !DECISION_MARKETS.has(raw.market)) fail(`${label}关联判断市场不合法`)
+  if (typeof raw.code !== 'string' || !CANDIDATE_CODE_RE.test(raw.code)) fail(`${label}关联判断代码不合法`)
+  if (typeof raw.at !== 'string' || Number.isNaN(Date.parse(raw.at))) fail(`${label}关联判断时间不合法`)
+  return { market: raw.market as CandidateMarket, code: raw.code, at: raw.at }
+}
+
 function parseMark(raw: unknown, index: number): Mark {
   const label = `期末估值第 ${index + 1} 条`
   if (!isPlainObject(raw)) fail(`${label}不是对象`)
@@ -154,6 +178,12 @@ function parseEntry(raw: unknown, index: number): Entry {
     if (typeof raw.note !== 'string' || raw.note.length > MAX_NOTE) fail(`${label}备注不合法`)
   }
 
+  let decision: DecisionLink | undefined
+  if (raw.decision !== undefined) {
+    if (!DECISION_KINDS.has(kind)) fail(`${label}该类型不得关联判断`)
+    decision = parseDecision(raw.decision, label)
+  }
+
   const hasSymbol = raw.symbol !== undefined
   const hasShares = raw.shares !== undefined
   const hasToCurrency = raw.toCurrency !== undefined
@@ -176,6 +206,7 @@ function parseEntry(raw: unknown, index: number): Entry {
       symbol: raw.symbol,
       shares: raw.shares,
       ...(raw.note !== undefined ? { note: raw.note } : {}),
+      ...(decision ? { decision } : {}),
     }
   }
 

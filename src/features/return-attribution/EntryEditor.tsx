@@ -1,6 +1,8 @@
 import React, { FormEvent, useId, useMemo, useState } from 'react'
-import { currencies, kindLabels, type Currency, type Entry, type Kind } from './types'
+import { readLocalCandidates } from '../research-review/myReview'
+import { currencies, kindLabels, type Currency, type DecisionLink, type Entry, type Kind } from './types'
 import { money } from './book'
+import { decisionLinkKey, linkMatchesSymbol, listDecisionOptions, parseDecisionLinkKey, sameDecisionLink } from './decisionLink'
 import './entryEditor.css'
 
 const AMOUNT_MAX = 999_999_999_999_99n
@@ -26,6 +28,7 @@ type Draft = {
   toAmount: string
   toRate: string
   note: string
+  decisionKey: string
 }
 
 const AMOUNT_HINT: Record<Kind, string> = {
@@ -83,6 +86,7 @@ function draftFrom(initial: Entry | undefined, today: string, kind: Kind): Draft
       toAmount: '',
       toRate: '',
       note: '',
+      decisionKey: '',
     }
   }
   return {
@@ -99,6 +103,7 @@ function draftFrom(initial: Entry | undefined, today: string, kind: Kind): Draft
     toAmount: initial.toAmount ?? '',
     toRate: initial.toCurrency === 'CNY' ? '1' : (initial.toRate ?? ''),
     note: initial.note ?? '',
+    decisionKey: initial.decision ? decisionLinkKey(initial.decision) : '',
   }
 }
 
@@ -246,6 +251,16 @@ function buildEntry(draft: Draft, id: string): { entry: Entry } | { error: strin
     entry.note = note
   }
 
+  if ((draft.kind === 'buy' || draft.kind === 'sell') && draft.decisionKey) {
+    const decision = parseDecisionLinkKey(draft.decisionKey)
+    if (!decision) return { error: '关联判断不合法' }
+    const symbol = entry.symbol ?? draft.symbol.trim()
+    if (!linkMatchesSymbol(decision, symbol)) {
+      return { error: `关联的判断是 ${decision.market} ${decision.code}，与证券代码 ${symbol} 不是同一只` }
+    }
+    entry.decision = decision
+  }
+
   return { entry }
 }
 
@@ -265,6 +280,7 @@ export function EntryEditor({
   const baseId = useId()
   const editId = useMemo(() => initial?.id ?? newId(), [initial?.id])
   const [draft, setDraft] = useState<Draft>(() => draftFrom(initial, today, initialKind))
+  const [candidates] = useState(readLocalCandidates)
   const [error, setError] = useState('')
 
   const setField = <K extends keyof Draft>(key: K, value: Draft[K]) => {
@@ -284,6 +300,7 @@ export function EntryEditor({
         } else if (!next.toCurrency || next.toCurrency === next.currency) {
           next.toCurrency = defaultToCurrency(next.currency)
         }
+        next.decisionKey = ''
       }
       if (key === 'currency') {
         const ccy = value as Currency
@@ -295,6 +312,10 @@ export function EntryEditor({
       }
       if (key === 'toCurrency') {
         next.toRate = defaultRate(value as Currency)
+      }
+      if (key === 'symbol' && next.decisionKey) {
+        const link = parseDecisionLinkKey(next.decisionKey)
+        if (link && !linkMatchesSymbol(link, String(value))) next.decisionKey = ''
       }
       return next
     })
@@ -320,8 +341,19 @@ export function EntryEditor({
   const showShares = needsShares(draft.kind)
   const showFeeTax = allowsFeeTax(draft.kind)
   const showExchange = draft.kind === 'exchange'
+  const showDecision = draft.kind === 'buy' || draft.kind === 'sell'
   const rateLocked = draft.currency === 'CNY'
   const toRateLocked = draft.toCurrency === 'CNY'
+  const keepDecision: DecisionLink | undefined = initial?.kind === draft.kind ? initial.decision : undefined
+  const decisionChoices = useMemo(
+    () => showDecision ? listDecisionOptions(candidates, draft.kind, draft.symbol, keepDecision) : { empty: false, options: [] },
+    [showDecision, candidates, draft.kind, draft.symbol, keepDecision],
+  )
+  const selectedDecisionKey = (() => {
+    const current = parseDecisionLinkKey(draft.decisionKey)
+    if (!current) return draft.decisionKey
+    return decisionChoices.options.find(option => sameDecisionLink(option.link, current))?.key ?? draft.decisionKey
+  })()
 
   return (
     <form className="ra-entry" onSubmit={submit} noValidate>
@@ -421,6 +453,23 @@ export function EntryEditor({
               onChange={e => setField('shares', e.target.value)}
               placeholder="正数，最多 4 位小数"
             />
+          </label>
+        )}
+
+        {showDecision && (
+          <label className="ra-entry__field ra-entry__field--wide" htmlFor={`${baseId}-decision`}>
+            <span>关联判断（可选）</span>
+            <select
+              id={`${baseId}-decision`}
+              value={selectedDecisionKey}
+              onChange={e => setField('decisionKey', e.target.value)}
+            >
+              <option value="">不关联</option>
+              {decisionChoices.options.map(option => (
+                <option key={option.key} value={option.key}>{option.label}</option>
+              ))}
+            </select>
+            {decisionChoices.empty ? <small>候选池里还没有决策记录，可以不关联</small> : null}
           </label>
         )}
 

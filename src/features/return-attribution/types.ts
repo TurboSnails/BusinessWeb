@@ -1,3 +1,5 @@
+import type { CandidateMarket } from '../candidates/validation'
+
 /** 本机收益账本。所有金额是原币总额（两位小数），汇率为一单位原币兑人民币。 */
 export const currencies = ['CNY', 'USD', 'HKD'] as const
 export type Currency = typeof currencies[number]
@@ -6,6 +8,8 @@ export const kindLabels = {
   dividend: '现金分红', exchange: '换汇', fee: '手续费', tax: '税费',
 } as const
 export type Kind = keyof typeof kindLabels
+/** 买入/卖出流水可选关联的候选池判断。market+code 用 candidateIdentity 对证券，at 对上那一条决策。 */
+export type DecisionLink = { market: CandidateMarket; code: string; at: string }
 export interface Entry {
   id: string
   date: string
@@ -21,6 +25,7 @@ export interface Entry {
   toAmount?: string
   toRate?: string
   note?: string
+  decision?: DecisionLink
 }
 export interface Mark {
   currency: Currency

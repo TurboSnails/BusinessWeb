@@ -222,6 +222,72 @@ describe('parseBackup / serializeBackup', () => {
     })
     expect(parseBackup(serializeBackup(ledger)).rates.CNY).toBeUndefined()
   })
+
+  it('买卖流水的关联判断合法往返，缺省字段不写入', () => {
+    const linked = {
+      market: 'ndx' as const,
+      code: 'AAPL',
+      at: '2026-12-03T02:00:00.000Z',
+    }
+    const ledger = baseLedger({
+      entries: [
+        entry({ id: 'b', kind: 'buy', currency: 'USD', rate: '7.1', symbol: 'AAPL', shares: '10', decision: linked }),
+        entry({ id: 's', kind: 'sell', date: '2026-12-02', currency: 'USD', rate: '7.1', symbol: 'AAPL', shares: '5', decision: { ...linked, market: 'us' } }),
+      ],
+    })
+    expect(parseBackup(serializeBackup(ledger))).toEqual(ledger)
+    expect(parseBackup(serializeBackup(baseLedger({
+      entries: [entry({ id: 'plain', kind: 'buy', symbol: 'AAPL', shares: '1' })],
+    }))).entries[0].decision).toBeUndefined()
+  })
+
+  it('非买卖带 decision、多余键、坏 at 均报错', () => {
+    const decision = { market: 'us', code: 'AAPL', at: '2026-12-03T02:00:00.000Z' }
+    expect(() => parseBackup(JSON.stringify(baseLedger({
+      entries: [entry({ id: 'o', kind: 'opening', symbol: 'AAPL', shares: '1', decision } as Entry)],
+    })))).toThrow(/不得关联判断/)
+    expect(() => parseBackup(JSON.stringify(baseLedger({
+      entries: [entry({ id: 'd', kind: 'deposit', decision } as Entry)],
+    })))).toThrow(/不得关联判断/)
+    expect(() => parseBackup(JSON.stringify(baseLedger({
+      entries: [entry({
+        id: 'x',
+        kind: 'buy',
+        symbol: 'AAPL',
+        shares: '1',
+        decision: { ...decision, extra: 1 } as Entry['decision'],
+      })],
+    })))).toThrow(/未知字段/)
+    expect(() => parseBackup(JSON.stringify(baseLedger({
+      entries: [entry({
+        id: 'bad',
+        kind: 'sell',
+        symbol: 'AAPL',
+        shares: '1',
+        decision: { market: 'us', code: 'AAPL', at: 'not-a-time' },
+      })],
+    })))).toThrow(/时间不合法/)
+    expect(parseBackup(JSON.stringify(baseLedger({
+      entries: [entry({
+        id: 'gspc',
+        kind: 'buy',
+        currency: 'USD',
+        rate: '7.1',
+        symbol: 'GSPC',
+        shares: '1',
+        decision: { market: 'adr', code: '^GSPC', at: '2026-12-03T02:00:00.000Z' },
+      })],
+    }))).entries[0].decision).toEqual({ market: 'adr', code: '^GSPC', at: '2026-12-03T02:00:00.000Z' })
+    expect(parseBackup(JSON.stringify(baseLedger({
+      entries: [entry({
+        id: 'long-at',
+        kind: 'buy',
+        symbol: 'AAPL',
+        shares: '1',
+        decision: { market: 'us', code: 'AAPL', at: '2026-12-03T10:00:00.000000+08:00' },
+      })],
+    }))).entries[0].decision?.at).toBe('2026-12-03T10:00:00.000000+08:00')
+  })
 })
 
 describe('readLedger / writeLedger', () => {

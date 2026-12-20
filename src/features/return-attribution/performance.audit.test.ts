@@ -271,6 +271,20 @@ describe('历史编辑作废出入金前估值', () => {
     expect(next.flowValues).toEqual(book.flowValues)
   })
 
+  it('只改关联判断：和改备注一样不动余额，保留全部 flowValues', () => {
+    const linked: Ledger = {
+      ...book,
+      entries: [
+        entry({ id: 'buy1', date: '2026-01-15', kind: 'buy', currency: 'CNY', amount: '100.00', symbol: 'AAA', shares: '1' }),
+        ...book.entries,
+      ],
+    }
+    const entries = linked.entries.map(e => e.id === 'buy1'
+      ? { ...e, decision: { market: 'cn' as const, code: 'AAA', at: '2026-01-10T00:00:00.000Z' } }
+      : e)
+    expect(preserveFlowValues(linked, entries).flowValues).toEqual(linked.flowValues)
+  })
+
   it('改金额：自该笔起作废后续估值，仅保留未受影响前缀', () => {
     // 改 b 的金额 → a 未变可保留其估值（若有）；b/c 作废
     const next = revise(book, 'b', { ...book.entries[1], amount: '250.00' })

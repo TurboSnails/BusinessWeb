@@ -4,6 +4,7 @@ import { afterEach, beforeEach, expect, it } from 'vitest'
 import { CANDIDATES_KEY } from '../features/candidates/store'
 import { KEY, loadBook } from '../features/decision-quality/storage'
 import { example } from '../features/decision-quality/example'
+import { STORAGE_KEY, serializeBackup } from '../features/return-attribution/storage'
 import DecisionQuality from './DecisionQuality'
 
 const raw = JSON.stringify([{ market:'us',code:'ABC',addedAt:'2022-01-01T00:00:00.000Z',note:'私人备注',
@@ -113,6 +114,69 @@ it('按投资逻辑和代码缩小统计范围，清除后恢复全部',()=>{
   expect(screen.getByText('证据不足 1')).toBeTruthy()
   click('清除筛选')
   expect(screen.getAllByRole('article')).toHaveLength(5)
+})
+
+it('关联成交列出日期类型份额；过冷静期且无成交时提示去账本关联',()=>{
+  const at = '2022-02-01T00:00:00.000Z'
+  localStorage.setItem(CANDIDATES_KEY, JSON.stringify([
+    { market:'us', code:'ABC', addedAt:at, decisions:[{ at, action:'buy', why:'回款会增加', wrong:'坏账率翻倍', nextCheck:'2022-03-01' }] },
+    { market:'hk', code:'00700', addedAt:'2022-01-01T00:00:00.000Z', decisions:[{ at:'2022-04-01T00:00:00.000Z', action:'plan-buy', why:'游戏流水恢复', wrong:'月活连续下滑', nextCheck:'2022-05-01' }] },
+  ]))
+  localStorage.setItem(STORAGE_KEY, serializeBackup({
+    version:1, asOf:'2026-12-20', marks:[], rates:{},
+    entries:[
+      { id:'b1', date:'2026-12-05', kind:'buy', currency:'USD', amount:'100.00', rate:'7.2', fee:'0.00', tax:'0.00', symbol:'ABC', shares:'10',
+        decision:{ market:'ndx', code:'ABC', at } },
+      { id:'s1', date:'2026-12-20', kind:'sell', currency:'USD', amount:'60.00', rate:'7.2', fee:'0.00', tax:'0.00', symbol:'ABC', shares:'5',
+        decision:{ market:'us', code:'ABC', at } },
+    ],
+  }))
+  page()
+  expect(screen.getByText('账本成交 2 笔：2026-12-05 买入 10 份 · 2026-12-20 卖出 5 份')).toBeTruthy()
+  const hint = screen.getByRole('link', { name: '账本里还没有关联成交（若已成交，可在收益账本编辑那笔流水关联）' })
+  expect(hint.getAttribute('href')).toBe('/invest/returns')
+})
+
+it('没建账本时不逐条提示去关联成交',()=>{
+  const at = '2022-02-01T00:00:00.000Z'
+  localStorage.setItem(CANDIDATES_KEY, JSON.stringify([
+    { market:'us', code:'ABC', addedAt:at, decisions:[{ at, action:'plan-buy', why:'回款会增加', wrong:'坏账率翻倍', nextCheck:'2022-03-01' }] },
+  ]))
+  page()
+  expect(screen.getByText(/ABC · 准备买入/)).toBeTruthy()
+  expect(screen.queryByText(/账本里还没有关联成交/)).toBeNull()
+})
+
+it('别的标签页写入账本后成交块更新',()=>{
+  const at = '2022-02-01T00:00:00.000Z'
+  localStorage.setItem(CANDIDATES_KEY, JSON.stringify([
+    { market:'us', code:'ABC', addedAt:at, decisions:[{ at, action:'buy', why:'回款会增加', wrong:'坏账率翻倍', nextCheck:'2022-03-01' }] },
+  ]))
+  localStorage.setItem(STORAGE_KEY, serializeBackup({
+    version:1, asOf:'2026-12-20', marks:[], rates:{},
+    entries:[{ id:'d1', date:'2026-12-01', kind:'deposit', currency:'USD', amount:'1000.00', rate:'7.2', fee:'0.00', tax:'0.00' }],
+  }))
+  page()
+  expect(screen.getByRole('link', { name: '账本里还没有关联成交（若已成交，可在收益账本编辑那笔流水关联）' })).toBeTruthy()
+  localStorage.setItem(STORAGE_KEY, serializeBackup({
+    version:1, asOf:'2026-12-20', marks:[], rates:{},
+    entries:[
+      { id:'d1', date:'2026-12-01', kind:'deposit', currency:'USD', amount:'1000.00', rate:'7.2', fee:'0.00', tax:'0.00' },
+      { id:'b1', date:'2026-12-05', kind:'buy', currency:'USD', amount:'100.00', rate:'7.2', fee:'0.00', tax:'0.00', symbol:'ABC', shares:'10',
+        decision:{ market:'us', code:'ABC', at } },
+    ],
+  }))
+  fireEvent(window, new StorageEvent('storage', { key: STORAGE_KEY }))
+  expect(screen.getByText('账本成交 1 笔：2026-12-05 买入 10 份')).toBeTruthy()
+  expect(screen.queryByText(/账本里还没有关联成交/)).toBeNull()
+})
+
+it('账本损坏时不显示成交块也不报错',()=>{
+  localStorage.setItem(STORAGE_KEY, '{')
+  page()
+  expect(screen.getByText(/ABC · 买入/)).toBeTruthy()
+  expect(screen.queryByText(/账本成交/)).toBeNull()
+  expect(screen.queryByText(/账本里还没有关联成交/)).toBeNull()
 })
 
 it('重新读取同等条数的不同本机记录时废弃旧导入预览',async()=>{

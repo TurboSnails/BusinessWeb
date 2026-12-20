@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { useReports } from './useReports'
 import { ReportCheck } from './ReportCheck'
 import type { Target } from './reportTypes'
@@ -9,6 +9,30 @@ import { VENUE_LABEL, venueOf } from '../candidates/markets'
 import { DECISION_ACTIONS, DECISION_TYPES, PRE_TRADE_CHECKS } from '../candidates/validation'
 import { isDue, summarize, type Row } from './model'
 import { EXECUTION, MISTAKES, VERDICTS, type Mistake, type Review, type Subject } from './types'
+import { readLedger, STORAGE_KEY } from '../return-attribution/storage'
+import type { Entry } from '../return-attribution/types'
+import { fillsForDecision, formatLedgerFills, shouldHintUnlinked, UNLINKED_HINT } from './ledgerFills'
+
+function readLedgerEntries(): Entry[] | null {
+  try {
+    const { ledger, raw } = readLedger(localStorage)
+    if (ledger) return ledger.entries
+    if (raw !== null) return null
+    return []
+  } catch {
+    return null
+  }
+}
+
+function LedgerFillNote({entries, subject, today}: {entries: Entry[]; subject: Subject; today: string}) {
+  const fills = fillsForDecision(entries, subject)
+  if (fills.length) return <p className="dq-note">{formatLedgerFills(fills)}</p>
+  // 没建账本（一笔流水都没有）时不提示，免得每条判断都挂一句
+  if (entries.length && shouldHintUnlinked(subject.decision.action, subject.decision.at, today, fills.length)) {
+    return <p className="dq-note"><Link to="/invest/returns">{UNLINKED_HINT}</Link></p>
+  }
+  return null
+}
 
 export function Original({subject}: {subject: Subject}) {
   const d = subject.decision
@@ -65,8 +89,8 @@ function linkDirty(params: URLSearchParams) {
   return false
 }
 
-export function Records({rows,today,onEdit,onRemove,demo,onGoal}:{
-  rows:Row[]; today:string; demo:boolean; onGoal:(row:Row,target?:Target)=>void; onEdit:(row:Row,evidence?:string)=>void; onRemove:(row:Row)=>void
+export function Records({rows,today,onEdit,onRemove,demo,onGoal,ledgerEpoch=0}:{
+  rows:Row[]; today:string; demo:boolean; onGoal:(row:Row,target?:Target)=>void; onEdit:(row:Row,evidence?:string)=>void; onRemove:(row:Row)=>void; ledgerEpoch?:number
 }) {
   const [params, setParams] = useSearchParams()
   const {reports,loading,problem,retry} = useReports(rows,today,demo)
@@ -77,6 +101,18 @@ export function Records({rows,today,onEdit,onRemove,demo,onGoal}:{
   const [query,setQuery] = useState('')
   const [limit,setLimit] = useState(12)
   const reportRef = useRef<HTMLElement>(null)
+  // 示例视图不读真实账本；别的标签页改账本或本页重新读取时再读一次
+  const [ledgerEntries, setLedgerEntries] = useState<Entry[] | null>(() => demo ? null : readLedgerEntries())
+  useEffect(() => {
+    if (demo) { setLedgerEntries(null); return }
+    const reload = () => setLedgerEntries(readLedgerEntries())
+    reload()
+    const changed = (e: StorageEvent) => {
+      if (e.key === null || e.key === STORAGE_KEY) reload()
+    }
+    window.addEventListener('storage', changed)
+    return () => window.removeEventListener('storage', changed)
+  }, [demo, ledgerEpoch])
   const linked = readLink(params)
   const filter = demo ? draft.filter : linked.filter
   const check = demo ? draft.check : linked.check
@@ -213,6 +249,7 @@ export function Records({rows,today,onEdit,onRemove,demo,onGoal}:{
           </div>
           <p className="dq-note">{VENUE_LABEL[venueOf(subject.market)]} · {localDay(new Date(d.at))} 记录 · 原定 {d.nextCheck} 复查{row.archived && (latest?' · 仅存评估快照':' · 仅存目标快照')}</p>
           <Original subject={subject}/>
+          {ledgerEntries && <LedgerFillNote entries={ledgerEntries} subject={subject} today={today}/>}
           <ReportCheck row={row} data={reports.get(row.key)!} loading={loading} demo={demo}
             add={()=>onGoal(row)} remove={t=>onGoal(row,t)} assess={text=>onEdit(row,text)}/>
           {latest && <Evaluation review={latest}/>}
