@@ -10,6 +10,13 @@ export interface SiteUpdate {
 // 使用中文描述结果和使用方式，不从 Git 提交、构建或日常数据刷新自动生成。
 export const SITE_UPDATES: readonly SiteUpdate[] = [
   {
+    id: 'local-backup-checkday-2026-12-21',
+    date: '2026-12-21',
+    title: '本机数据一键备份，检查日按顺序走，候选退池改归档',
+    description: '关于页可以把账本、计划、候选、决策记录、复盘等本机数据导出成一个文件，换浏览器或在主站与镜像站之间搬家时一次恢复。本机计划检查日可选每月，到期当天给出五步顺序；定投备忘下对照近 6 个月计划应投与账本实际入金；收益账本可存月末快照，看近 12 个月按月收益。候选池移除改为归档，失败和放弃的判断留在决策质量里复盘。',
+    href: '/about#local-backup',
+  },
+  {
     id: 'life-weekly-review-2026-12-21',
     date: '2026-12-21',
     title: '自由之路加本周复盘、本金目标进度与计划检查日',
