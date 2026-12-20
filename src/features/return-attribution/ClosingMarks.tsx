@@ -163,10 +163,12 @@ export function ClosingMarks({
   today,
   onSave,
   onCancel,
+  snapshotReview = false,
 }: {
   ledger: Ledger
   report: Report
   today: string
+  snapshotReview?: boolean
   onSave: (next: Ledger) => string | null
   onCancel: () => void
 }): JSX.Element {
@@ -236,7 +238,7 @@ export function ClosingMarks({
       <header className="ra-closing__head">
         <h2 className="ra-closing__title">期末估值</h2>
         <p className="ra-closing__lead">
-          请按同一天填写每只证券的原币总市值和外币汇率。可留空暂存，改日期后需重新填写。
+          {snapshotReview ? '请按历史估值日核对每只持仓的原币总市值和外币汇率。' : '请按同一天填写每只证券的原币总市值和外币汇率。可留空暂存，改日期后需重新填写。'}
         </p>
       </header>
 
@@ -247,6 +249,7 @@ export function ClosingMarks({
             <input
               id={`${baseId}-asOf`}
               type="date"
+              disabled={snapshotReview}
               value={asOf}
               min={minDate}
               max={today}
@@ -254,7 +257,7 @@ export function ClosingMarks({
               required
             />
           </label>
-          <small className="ra-closing__hint">可选范围：最新流水日 {minDate} 至今天 {today}</small>
+          {!snapshotReview && <small className="ra-closing__hint">可选范围：最新流水日 {minDate} 至今天 {today}</small>}
         </div>
       </div>
 
@@ -338,7 +341,7 @@ export function ClosingMarks({
 
       {softMissing.length > 0 ? (
         <p className="ra-closing__soft" role="status">
-          还需补充 {softMissing.join('、')}，可先暂存。
+          还需补充 {softMissing.join('、')}{snapshotReview ? '。' : '，可先暂存。'}
         </p>
       ) : null}
 
@@ -347,7 +350,7 @@ export function ClosingMarks({
       ) : null}
 
       <div className="ra-closing__actions">
-        <button type="submit" className="tool-btn ra-closing__save">保存</button>
+        <button type="submit" className="tool-btn ra-closing__save">{snapshotReview ? '确认覆盖历史快照' : '保存'}</button>
         <button type="button" className="tool-btn ra-closing__cancel" onClick={onCancel}>取消</button>
       </div>
     </form>

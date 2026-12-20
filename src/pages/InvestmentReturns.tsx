@@ -13,12 +13,13 @@ import { PerformancePanel } from '../features/return-attribution/PerformancePane
 import { preferredBenchmark, saveBenchmarkPref } from '../features/return-attribution/benchmarkPreference'
 import { FlowEditor } from '../features/return-attribution/FlowEditor'
 import { EntryEditor } from '../features/return-attribution/EntryEditor'
+import { MonthlySnapshotsPanel } from '../features/return-attribution/MonthlySnapshotsPanel'
 import { ClosingMarks } from '../features/return-attribution/ClosingMarks'
 import { PlanOpening } from '../features/return-attribution/PlanOpening'
 import { CsvImport } from '../features/return-attribution/CsvImport'
 import '../features/return-attribution/returns.css'
 
-type Panel = 'home' | 'example' | 'marks' | 'flows' | 'plan' | 'backup' | 'import' | 'entry' | 'opening'
+type Panel = 'home' | 'snapshots' | 'example' | 'marks' | 'flows' | 'plan' | 'backup' | 'import' | 'entry' | 'opening'
 
 const sampleTotals = calculate(example).totals
 const sections = [
@@ -125,6 +126,7 @@ export default function InvestmentReturns() {
     {(stale || book.error) && !demo && <button className="ra-btn" onClick={() => {
       setBook(readBook(today)); setStale(false); cancel()
     }}>重新读取并放弃未保存的输入</button>}
+    {panel === 'snapshots' && <MonthlySnapshotsPanel book={book} report={report} today={today} stale={stale} cancel={cancel} />}
     {panel === 'backup' && <Backup book={book} today={today} save={persist} cancel={cancel} />}
     {(panel === 'entry' || panel === 'opening') && <EntryEditor initialKind={panel === 'opening' ? 'opening' : 'deposit'} initial={initial} today={today} onSave={saveEntry} onCancel={cancel} />}
     {panel === 'plan' && <PlanOpening ledger={ledger} today={today} onPick={e => open('entry', e)} onCancel={cancel} />}
@@ -150,6 +152,7 @@ export default function InvestmentReturns() {
     {message && <p className="ra-save-note" role="status">{message}</p>}
     {demo && <p className="ra-demo-note">虚构证券 ABC · 入金 10,000 元，换汇买入 10 份，收到分红后卖出 4 份。演示仅供查看，不会写入你的账本。</p>}
     {home && hasRows && <div className="ra-actions ra-ledger-actions">{entry}
+      <button className="ra-btn" onClick={() => open('snapshots')}><CalendarDays size={16} />月末快照与收益</button>
       {report.totals && <button className="ra-btn" onClick={() => open('marks')}><CalendarDays size={16} />更新期末估值</button>}{csv}{plan}
     </div>}
     {(home || demo) && hasRows && <>
