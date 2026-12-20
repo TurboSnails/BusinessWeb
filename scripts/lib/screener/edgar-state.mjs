@@ -8,6 +8,8 @@
 //   读入时展开回 accessions（内存结构与 design 相同）。旺季 10 个营业日约 4,800 份申报，逐条完整记录会超过 512 KB。
 // - excluded：剔除的非经营实体 CIK（基金、ETF 信托等，没有定期报告），之后的运行不再逐家重查；
 //   它们在每日索引里出现财报类申报时照常重取。
+// - published：本代两份发布文件在磁盘上的 SHA-256（{ fundamentals, securities }）。状态文件是三份文件里最后改名的
+//   提交点，下次启动先核对摘要，混代（数据改了一半）就停止，见 commit.mjs。
 // - coldStart 的暂存改为每批独立、不可变的键（含快照标识与批号），batches 记每批的键与内容摘要；
 //   提交进度前先把暂存读回核对摘要（能恢复才记为完成）。
 import { businessDaysBetween, shiftBusinessDays } from './sec-calendar.mjs'
@@ -18,7 +20,7 @@ export const KEEP_BUSINESS_DAYS = 10
 export const OVERLAP_BUSINESS_DAYS = 5
 export const MAX_ATTEMPTS = 5
 
-export const emptyState = () => ({ schema: STATE_SCHEMA, watermark: null, days: {}, accessions: {}, excluded: [], coldStart: null })
+export const emptyState = () => ({ schema: STATE_SCHEMA, watermark: null, days: {}, accessions: {}, excluded: [], published: null, coldStart: null })
 
 const SETTLED = ['ingested', 'no-facts']
 
@@ -32,7 +34,7 @@ export function parseState(text) {
     for (const [day, groups] of Object.entries(s.settled ?? {})) {
       for (const state of SETTLED) for (const acc of groups?.[state] ?? []) accessions[acc] = { cik: null, form: null, indexDay: day, state, attempts: null, lastAttemptDay: null }
     }
-    return { schema: STATE_SCHEMA, watermark: s.watermark ?? null, days: s.days ?? {}, accessions, excluded: s.excluded ?? [], coldStart: s.coldStart ?? null }
+    return { schema: STATE_SCHEMA, watermark: s.watermark ?? null, days: s.days ?? {}, accessions, excluded: s.excluded ?? [], published: s.published ?? null, coldStart: s.coldStart ?? null }
   } catch {
     return null
   }
@@ -61,6 +63,7 @@ export function serializeState(state) {
     `  "accessions": {${accLines.length ? `\n${accLines.join(',\n')}\n  ` : ''}},`,
     `  "settled": {${settledLines.length ? `\n${settledLines.join(',\n')}\n  ` : ''}},`,
     `  "excluded": ${JSON.stringify([...(state.excluded ?? [])].sort())},`,
+    `  "published": ${JSON.stringify(state.published ? { fundamentals: state.published.fundamentals, securities: state.published.securities } : null)},`,
     `  "coldStart": ${JSON.stringify(state.coldStart)}`,
     '}',
     '',

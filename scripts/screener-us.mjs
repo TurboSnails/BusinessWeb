@@ -14,17 +14,17 @@
 //   node scripts/screener-us.mjs --check-behind           只判断水位是否落后最近已落地营业日（兜底运行用），打印 behind=true|false
 //
 // 失败（限流停止、403、校验失败、状态超上限）不写财报、证券与状态文件，退出码 1；分批冷启动每完成一批写一次状态文件。
+// 三份文件作为一代提交（commit.mjs）：状态文件最后改名、记着两份数据的摘要；启动时先处理上次中断的提交，
+// 再核对两份数据与状态同代，混代就停止。
 // 时钟：SCREENER_NOW（ISO 时间）可固定当前时间（测试与复现用）。
 import { execFileSync } from 'node:child_process'
-import { createWriteStream, existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
-import { Readable } from 'node:stream'
-import { pipeline as streamPipeline } from 'node:stream/promises'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { sameDatasetContent } from './lib/dataset-envelope.mjs'
 import { envelopeFor, serializeDataset } from './lib/dataset-specs.mjs'
-import { fetchWithRetry } from './lib/http.mjs'
 import { SEC_TICKERS_EXCHANGE_URL, createSecFetcher, secUserAgent } from './lib/sec-facts.mjs'
+import { commitGeneration, generationProblems, publishedDigest, recoverGeneration } from './lib/screener/commit.mjs'
 import { checkStateSize, parseState, serializeState } from './lib/screener/edgar-state.mjs'
 import { entriesFromFiles, validatePayloads } from './lib/screener/output.mjs'
 import { runScreenerUs } from './lib/screener/pipeline.mjs'
@@ -73,8 +73,20 @@ export function dirStaging(dir) {
   }
 }
 
-/** 批量文件（运行器系统工具 df / unzip，不新增依赖）：单文件 15 分钟超时、重试 2 次 */
-export function systemBulk({ dir, userAgent, log }) {
+export const BULK_TIMEOUT_MS = 15 * 60_000
+
+/**
+ * 下载一个批量包：走 SEC 请求器（共享节流与停止状态：403 立即停止整轮，429 按 Retry-After 重试），
+ * 单次计时 15 分钟覆盖到文件写完，可重试错误（429、5xx、网络、超时）再试 2 次，失败删除半成品。
+ */
+export async function downloadBulk(sec, name, dir, { timeoutMs = BULK_TIMEOUT_MS, maxRetries = 2 } = {}) {
+  mkdirSync(dir, { recursive: true })
+  const r = await sec.download(BULK_URLS[name], join(dir, name), { timeoutMs, maxRetries, accept: 'application/zip' })
+  return { name, path: r.path, lastModified: new Date(r.lastModified ?? Date.now()).toISOString() }
+}
+
+/** 批量文件（运行器系统工具 df / unzip，不新增依赖）：下载经 downloadBulk */
+export function systemBulk({ dir, sec, log }) {
   return {
     async freeBytes() {
       mkdirSync(dir, { recursive: true })
@@ -82,11 +94,9 @@ export function systemBulk({ dir, userAgent, log }) {
       return Number(out[3]) * 1024
     },
     async download(name) {
-      const file = join(dir, name)
-      const res = await fetchWithRetry(BULK_URLS[name], { userAgent, timeoutMs: 15 * 60_000, retries: 2, retryDelayMs: 5000 })
-      await streamPipeline(Readable.fromWeb(res.body), createWriteStream(file))
+      const got = await downloadBulk(sec, name, dir)
       log?.(`[screener-us] 已下载 ${name}`)
-      return { path: file, lastModified: new Date(res.headers.get('last-modified') ?? Date.now()).toISOString() }
+      return got
     },
     async list(archive) { return execFileSync('unzip', ['-Z1', archive.path], { encoding: 'utf8', maxBuffer: 256 * 1024 ** 2 }).split('\n').filter(Boolean) },
     async read(archive, name) {
@@ -99,21 +109,17 @@ export function systemBulk({ dir, userAgent, log }) {
 const readText = f => (existsSync(f) ? readFileSync(f, 'utf8') : null)
 const readJson = f => { const t = readText(f); return t == null ? null : JSON.parse(t) }
 
-/** 先把所有文件写成临时文件，全部写好再依次改名；内容除生成时间外没变的文件不动 */
-function commitFiles(list) {
-  const staged = []
-  for (const { file, text, json } of list) {
-    if (json && existsSync(file)) {
-      try { if (sameDatasetContent(JSON.parse(readFileSync(file, 'utf8')), json)) continue } catch { /* 旧文件损坏就覆盖 */ }
-    } else if (!json && readText(file) === text) continue
-    mkdirSync(dirname(file), { recursive: true })
-    const tmp = `${file}.${process.pid}.tmp`
-    writeFileSync(tmp, text)
-    staged.push([tmp, file])
+/** 发布文件最终在磁盘上的内容：除生成时间外没变就沿用旧文件（不改写），否则用新内容 */
+function finalText(file, text, json) {
+  const old = readText(file)
+  if (old != null) {
+    try { if (sameDatasetContent(JSON.parse(old), json)) return { text: old, changed: false } } catch { /* 旧文件损坏就覆盖 */ }
   }
-  for (const [tmp, file] of staged) renameSync(tmp, file)
-  return staged.map(([, f]) => f)
+  return { text, changed: true }
 }
+
+/** 状态文件超过上限就失败（不截断）；每次落盘前都检查 */
+const checkedState = text => { checkStateSize(text); return text }
 
 export async function main(argv = process.argv.slice(2), env = process.env) {
   const args = parseArgs(argv)
@@ -122,13 +128,22 @@ export async function main(argv = process.argv.slice(2), env = process.env) {
   const base = args.outDir ? resolve(args.outDir) : ROOT
   const path = key => join(base, FILES[key])
   const prevStateFile = join(ROOT, FILES.state)
-  const stateText = readText(args.outDir && existsSync(path('state')) ? path('state') : prevStateFile)
+  // 上次提交中途被杀：先回到完整的一代（或确认新一代已提交）
+  const recovered = recoverGeneration(['fundamentals', 'securities', 'state'].map(path))
+  if (recovered !== 'clean') console.error(`[screener-us] 上次提交中断：${recovered === 'completed' ? '新一代已提交，清理残留' : '回滚到上一代'}`)
+  const stateInBase = !args.outDir || existsSync(path('state'))
+  const stateText = readText(stateInBase ? path('state') : prevStateFile)
   const state = parseState(stateText)
   if (args.checkBehind) {
     const latest = latestLandableDay(nowMs)
     const behind = !state?.watermark || state.coldStart != null || state.watermark < latest
     console.log(`behind=${behind} watermark=${state?.watermark ?? 'null'} latestLandable=${latest}`)
     return { behind }
+  }
+  // 两份数据与状态必须同代（状态与数据在同一目录时核对；样本试跑借用正式状态时不读上一版数据）
+  if (stateInBase) {
+    const problems = generationProblems(state, readText(path('fundamentals')), readText(path('securities')))
+    if (problems.length) throw new Error(`发布文件与状态不同代，停止：${problems.join('；')}`)
   }
   const userAgent = secUserAgent(env)
   // 单次请求（含读完响应体）超时：长时间运行后偶有连接卡住不再回数据，45 秒放弃重连比默认 120 秒省时
@@ -145,14 +160,12 @@ export async function main(argv = process.argv.slice(2), env = process.env) {
   const ctx = {
     sec, nowMs, universe, curatedClasses: curated, log, concurrency: args.concurrency,
     staging: dirStaging(stagingDir), coldStartMode: args.coldStart,
-    bulk: args.coldStart === 'batched' ? null : systemBulk({ dir: join(stagingDir, 'bulk'), userAgent, log }),
+    bulk: args.coldStart === 'batched' ? null : systemBulk({ dir: join(stagingDir, 'bulk'), sec, log }),
     maxBatches: args.maxBatches, deadlineMs: started + args.deadlineMin * 60_000, clock: () => Date.now(),
     previous: state ? { state, entries: prevEntries } : null, refetch: new Set(args.refetchCiks ?? []),
-    onProgress: s => commitFiles([{ file: path('state'), text: serializeState(s) }]),
+    onProgress: s => commitGeneration([{ file: path('state'), text: checkedState(serializeState(s)) }]),
   }
   const result = await runScreenerUs(ctx)
-  const stateOut = serializeState(result.state)
-  const stateBytes = checkStateSize(stateOut)
   const written = []
   let sizes = null
   if (result.payloads) {
@@ -166,14 +179,18 @@ export async function main(argv = process.argv.slice(2), env = process.env) {
     const envS = envelopeFor('screener/us-securities.json', result.payloads.securities, { generatedAt })
     const textF = serializeDataset('screener/us-fundamentals.json', envF)
     const textS = serializeDataset('screener/us-securities.json', envS)
-    sizes = { fundamentals: Buffer.byteLength(textF), securities: Buffer.byteLength(textS), state: stateBytes }
-    written.push(...commitFiles([
-      { file: path('fundamentals'), text: textF, json: envF },
-      { file: path('securities'), text: textS, json: envS },
-      { file: path('state'), text: stateOut },
+    const f = finalText(path('fundamentals'), textF, envF), s = finalText(path('securities'), textS, envS)
+    result.state.published = publishedDigest(f.text, s.text)
+    const stateOut = checkedState(serializeState(result.state))
+    sizes = { fundamentals: Buffer.byteLength(f.text), securities: Buffer.byteLength(s.text), state: Buffer.byteLength(stateOut) }
+    written.push(...commitGeneration([
+      ...(f.changed ? [{ file: path('fundamentals'), text: f.text }] : []),
+      ...(s.changed ? [{ file: path('securities'), text: s.text }] : []),
+      ...(f.changed || s.changed || readText(path('state')) !== stateOut ? [{ file: path('state'), text: stateOut }] : []),
     ]))
   } else {
-    written.push(...commitFiles([{ file: path('state'), text: stateOut }]))
+    const stateOut = checkedState(serializeState(result.state))
+    if (readText(path('state')) !== stateOut) written.push(...commitGeneration([{ file: path('state'), text: stateOut }]))
   }
   const summary = {
     phase: result.phase, watermark: result.state.watermark, universe: universe.length, exchanges: exchangeDistribution(tickers),

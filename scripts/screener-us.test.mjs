@@ -2,14 +2,16 @@
 // 管线用例用内存里的「SEC 世界」（假请求器）与内存暂存；覆盖 design 第 5 节的财报、证券结构、EDGAR 增量与冷启动用例。
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import * as nodeFs from 'node:fs'
 import { existsSync, mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { SecStopError, companyFactsUrl } from './lib/sec-facts.mjs'
+import { SecStopError, companyFactsUrl, createSecFetcher } from './lib/sec-facts.mjs'
 import { FLAG, issuerMarketCapUsd, valuationMetrics } from './lib/screener/fields.mjs'
 import { isSecBusinessDay, landingTime, latestLandableDay, shiftBusinessDays } from './lib/screener/sec-calendar.mjs'
-import { parseFormIndex, reportFilings } from './lib/screener/daily-index.mjs'
+import { parseFormIndex, reportFilings, sha256 } from './lib/screener/daily-index.mjs'
+import { commitGeneration, generationProblems, recoverGeneration } from './lib/screener/commit.mjs'
 import { indexNamespace, ttmByPriority, ttmForTag } from './lib/screener/facts.mjs'
 import { computeIssuerRow, applyStructure } from './lib/screener/metrics.mjs'
 import { adsRatioFromTitle, buildSecurities, parseCoverR1 } from './lib/screener/cover.mjs'
@@ -17,7 +19,7 @@ import { STATE_MAX_BYTES, advanceWatermark, checkStateSize, emptyState, parseSta
 import { entriesFromFiles, validatePayloads, withCutoffFlags } from './lib/screener/output.mjs'
 import { runIncremental, runScreenerUs } from './lib/screener/pipeline.mjs'
 import { buildUniverse } from './lib/screener/universe.mjs'
-import { FILES, main, parseArgs } from './screener-us.mjs'
+import { FILES, downloadBulk, main, parseArgs } from './screener-us.mjs'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const FIX = join(ROOT, 'scripts/fixtures/screener')
@@ -300,6 +302,57 @@ test('美国航空（TTM 亏损、负权益）：LOSS、NEG_EQUITY，净利率�
   assert.ok(row.v.netMargin < 0)
 })
 
+test('营收合并口径：NetApp 另报的 Revenues 是分部栏（同期小于 RevenueFromContract…），TTM 取合并营收 79.86 亿、年报 69.25 亿', () => {
+  const row = computeIssuerRow({ cik: '0001002047', companyfacts: cfFix('0001002047'), submissions: JSON.parse(readFix('submissions/0001002047.json')) })
+  assert.equal(row.ttmEnd, '2026-10-30')
+  // 10-K 0001193125-26-259683：FY2026（2025-04-26～2026-04-24）合并营收 6,925（Revenues 栏 6,237 是分部）；
+  // 10-Q 0001193125-26-483827：本年上半年 4,325、上年上半年 3,264（百万美元，损益表 Net revenues 挂在 RevenueFromContract…）
+  assert.equal(row.v.revenue, 6_925_000_000 + 4_325_000_000 - 3_264_000_000)
+  assert.equal(row.v.revenueFy0, 6_925_000_000)
+  assert.equal(row.v.revenueFy1, 6_572_000_000, 'FY2025：Revenues 5,907 小于合并 6,572')
+})
+
+test('营收合并口径（合成）：同期总额科目不一致时用损益表勾稽确认合计——强勾稽（营业利润 + 成本费用）定合计；弱勾稽（毛利 + 营业成本）只否决更小的值；没有证据沿用优先级；被否决又没有可确认的替代时留空', () => {
+  const row = tags => computeIssuerRow({ cik: '0000000001', companyfacts: gaap(tags), submissions: sub(7372, '1231') })
+  const Y = (y, val) => F(`${y}-01-01`, `${y}-12-31`, val, 'A-25', '10-K', `${y + 1}-02-20`)
+  const H = (y, val) => F(`${y}-01-01`, `${y}-06-30`, val, 'Q-26', '10-Q', '2026-08-01')
+  const R = 'Revenues', C = 'RevenueFromContractWithCustomerExcludingAssessedTax'
+  // 没有勾稽证据（Paychex 式：Revenues 含客户资金利息、比合同收入大）→ 优先级：Revenues
+  assert.equal(row({ [R]: [Y(2025, 1000)], [C]: [Y(2025, 950)] }).v.revenue, 1000)
+  // 衍生品亏损让总营收小于合同收入（Williams / Devon 式）：Revenues 强勾稽（营业利润 200 + 成本费用 800）→ 仍取 Revenues
+  assert.equal(row({ [R]: [Y(2025, 1000)], [C]: [Y(2025, 1200)], OperatingIncomeLoss: [Y(2025, 200)], CostsAndExpenses: [Y(2025, 800)] }).v.revenue, 1000)
+  // Revenues 是分部栏（NetApp 式）：合同收入弱勾稽（毛利 600 + 营业成本 400）且更大 → 改取合同收入；年报序列同样
+  const n = row({ [R]: [Y(2025, 900), Y(2024, 800)], [C]: [Y(2025, 1000), Y(2024, 950)], GrossProfit: [Y(2025, 600), Y(2024, 570)], CostOfGoodsAndServicesSold: [Y(2025, 400), Y(2024, 380)] })
+  assert.equal(n.v.revenue, 1000)
+  assert.deepEqual([n.v.revenueFy0, n.v.revenueFy1], [1000, 950])
+  // 弱勾稽的那行比 Revenues 小（Dollar Tree 式：净销售额算毛利，总营收另含其他收入）→ 不否决，仍取 Revenues
+  assert.equal(row({ [R]: [Y(2025, 1000)], [C]: [Y(2025, 990)], GrossProfit: [Y(2025, 390)], CostOfGoodsAndServicesSold: [Y(2025, 600)] }).v.revenue, 1000)
+  // Revenues 被否决、勾稽得上的合同收入凑不齐分量 → 留空，不落到 IncludingAssessedTax
+  const amb = row({
+    [R]: [Y(2025, 900), H(2026, 500), H(2025, 400)],
+    [C]: [Y(2025, 1000)],
+    RevenueFromContractWithCustomerIncludingAssessedTax: [Y(2025, 1100), H(2026, 600), H(2025, 450)],
+    GrossProfit: [Y(2025, 600)], CostOfGoodsAndServicesSold: [Y(2025, 400)], NetIncomeLoss: [Y(2025, 50), H(2026, 30), H(2025, 20)],
+  })
+  assert.equal(amb.ttmEnd, '2026-06-30')
+  assert.equal(amb.v.revenue, null)
+  assert.equal(amb.v.revenueFy0, 1000)
+})
+
+test('契约：用零补缺（短期投资、商业票据、融资租赁）、负债分项按申报值相加（LongTermDebt 已含一年内到期不再加）、拆分长期债务缺一项置 PARTIAL', () => {
+  const at = (tag, val) => ({ [tag]: [F(null, '2025-12-31', val, 'A-25', '10-K', '2026-02-20')] })
+  const row = tags => computeIssuerRow({ cik: '0000000001', companyfacts: gaap({ ...at('Assets', 5000), ...tags }), submissions: sub(3571, '1231') })
+  const a = row({ ...at('CashAndCashEquivalentsAtCarryingValue', 100), ...at('LongTermDebt', 500), ...at('LongTermDebtCurrent', 50), ...at('ShortTermBorrowings', 30), ...at('CommercialPaper', 20) })
+  assert.equal(a.v.cashAndSti, 100, '没有短期投资科目按 0')
+  assert.equal(a.v.totalDebt, 500 + 30 + 20, 'LongTermDebt 已含一年内到期；短期借款与商业票据按申报值相加')
+  assert.equal(a.flags & FLAG.PARTIAL, 0)
+  const b = row({ ...at('LongTermDebtNoncurrent', 400) })
+  assert.equal(b.v.totalDebt, 400)
+  assert.ok(b.flags & FLAG.PARTIAL)
+  assert.equal(row({}).v.totalDebt, null, '各分项全缺 → null')
+  assert.equal(row({ ...at('ShortTermInvestments', 10) }).v.cashAndSti, null, '现金科目缺 → null')
+})
+
 // ---------------------------------------------------------------- 证券结构与发行人市值（封面 R1 + 人工来源表）
 
 const quotes = obj => new Map(Object.entries(obj).map(([id, close]) => [id, { close, quoteCcy: 'USD', splitsSinceSharesAsOf: 1 }]))
@@ -333,6 +386,9 @@ test('伯克希尔：封面代码 BRK.A → BRK-A；sharesOut 为 A 类等价股
   assert.equal(by['US.BRK-B'].shares, 1_389_605_139)
   assert.equal(s.primaryId, 'US.BRK-B')
   assert.equal(Math.round(s.sharesOut), Math.round(511_820 + 1_389_605_139 / 1500))
+  // 契约：单位是来源表 sharesOutUnit 指定的基准类别（A 类等价股），主证券是 BRK-B 也不变；口径日取各类别最晚的
+  assert.match(CURATED['0001067983'].sharesOutUnit, /A/)
+  assert.equal(s.sharesAsOf, '2026-01-31')
   const q = quotes({ 'US.BRK-A': 750_000, 'US.BRK-B': 500 })
   const expected = 750_000 * 511_820 + 500 * 1_389_605_139
   assert.equal(issuerMarketCapUsd(s.securities, q, USD, '2026-03-01').value, expected)
@@ -423,6 +479,39 @@ test('无名、无类别字样的股数栏并入唯一一个同样无类别字�
   assert.equal(by['US.GENC'].shares, 12_338_845)
   assert.equal(s.securities.length, 2)
   assert.ok(s.flags & FLAG.CLASS_UNKNOWN, 'B 类折算比例无来源 → 留空')
+})
+
+test('主证券回退：封面 12(b) 代码改名前的旧写法（BDAI 20-F 0001213900-26-047560 封面写 HKIT）→ 唯一已命名普通股绑定交易所表代码；比例未知标 CLASS_UNKNOWN', () => {
+  const s = structureOf('0001742341', 'r1-bdai.htm', { tickers: ['BDAI'], annualForm: '20-F' })
+  const primary = s.securities.find(x => x.primary)
+  assert.equal(s.primaryId, 'US.BDAI')
+  assert.deepEqual([primary.id, primary.listed, primary.kind], ['US.BDAI', true, 'common'])
+  assert.equal(primary.shares, 21_107_364, '封面 A 类股数保留')
+  assert.equal(primary.underlyingPerUnit, null, '20-F 上市代码分不出 ADS 还是直接上市')
+  assert.ok(s.flags & FLAG.CLASS_UNKNOWN)
+  assert.deepEqual(s.tickers, ['BDAI'])
+  assert.ok(s.securities.some(x => x.kind === 'unlisted-common' && x.shares === 8_192_000))
+})
+
+test('主证券回退：已命名普通股不止一个、都对不上代码 → 另建上市证券保留代码，股数与比例留空；产物校验拒绝主证券未上市', () => {
+  const cover = { ok: true, sections: [
+    { member: 'us-gaap_CommonClassAMember', label: 'Class A', title: 'Class A Common Stock', ticker: 'OLDA', shares: 100 },
+    { member: 'us-gaap_CommonClassBMember', label: 'Class B', title: 'Class B Common Stock', ticker: 'OLDB', shares: 50 },
+  ] }
+  const s = buildSecurities({ issuer: { cik: '0000000042', tickers: ['NEWA'], masterTicker: null }, cover, annualForm: '10-K', coverAccn: 'X' })
+  const primary = s.securities.find(x => x.primary)
+  assert.deepEqual([primary.id, primary.listed, primary.shares, primary.underlyingPerUnit], ['US.NEWA', true, null, null])
+  assert.ok(s.flags & FLAG.CLASS_UNKNOWN)
+  assert.equal(s.sharesOut, null)
+  // 校验：主证券必须是同一发行人的上市证券
+  const payloads = {
+    fundamentals: { rows: { ...Object.fromEntries(['id', 'issuer', 'tickers', 'name', 'exchange', 'sector', 'reportCcy', 'fyEnd', 'lastForm', 'filed', 'periodEnd', 'ttmEnd', 'sharesAsOf', 'flags'].map(k => [k, [k === 'id' ? 'US.CIK0000000042.CLASS-A' : k === 'issuer' ? '0000000042' : null]])), v: {} } },
+    securities: { rows: { id: ['US.CIK0000000042.CLASS-A'], issuer: ['0000000042'], kind: ['common'], classLabel: [''], listed: [false], quoteCcy: [null], shares: [null], sharesAsOf: [null], sharesAccn: [null], underlyingPerUnit: [null], convertsTo: [null], ratioAccn: [null], primary: [true] } },
+  }
+  assert.ok(validatePayloads(payloads).some(p => /未上市/.test(p)))
+  payloads.securities.rows.listed = [true]
+  payloads.securities.rows.issuer = ['0000000043']
+  assert.ok(validatePayloads(payloads).some(p => /不属于/.test(p)))
 })
 
 test('ADS 比例只读封面标题原文：每 ADS 代表 n 股、n ADS 代表 m 股、分数；读不出为空', () => {
@@ -782,6 +871,182 @@ test('状态文件：确定性序列化、按营业日裁剪、超过 512 KB 作
   assert.ok(pruned)
   assert.equal(prev.state.accessions.OLD, undefined)
   assert.ok(prev.state.accessions.RETRY)
+})
+
+test('EDGAR 增量：已发布发行人的源文件 404 时保留上一版（companyfacts 单独 404、两者同时 404），申报沿 pending 重试；恢复后并入', async () => {
+  const w = world()
+  const cold = await runScreenerUs(ctxOf(w, SAT))
+  const rowOf = (r, cik) => { const R = r.payloads.fundamentals.rows; const i = R.issuer.indexOf(cik); return i < 0 ? null : Object.fromEntries(['id', 'tickers', 'lastForm', 'filed'].map(k => [k, R[k][i]]).concat([['revenue', R.v.revenue[i]], ['totalAssets', R.v.totalAssets[i]]])) }
+  const c3 = cikOf(3), accn = `${c3}-26-000005`
+  const before = rowOf(cold, c3)
+  const secsBefore = JSON.stringify(cold.payloads.securities.rows.id.filter((_, i) => cold.payloads.securities.rows.issuer[i] === c3))
+  w.file(3, '2026-12-18', accn)
+  const saved = { cf: w.cf.get(c3), sub: w.sub.get(c3) }
+  // 只缺 companyfacts（submissions 里有定期报告）：不用空财报行覆盖
+  w.cf.set(c3, null)
+  const mon = await runScreenerUs(ctxOf(w, T('2026-12-21T12:00:00Z'), { previous: handOff(cold) }))
+  assert.deepEqual(rowOf(mon, c3), before)
+  assert.equal(JSON.stringify(mon.payloads.securities.rows.id.filter((_, i) => mon.payloads.securities.rows.issuer[i] === c3)), secsBefore)
+  assert.deepEqual([mon.state.accessions[accn].state, mon.state.accessions[accn].attempts], ['pending', 1])
+  assert.ok(!mon.state.excluded.includes(c3))
+  // 两者同时 404：同样保留
+  w.sub.delete(c3)
+  const tue = await runScreenerUs(ctxOf(w, T('2026-12-22T12:00:00Z'), { previous: handOff(mon) }))
+  assert.deepEqual(rowOf(tue, c3), before)
+  assert.deepEqual([tue.state.accessions[accn].state, tue.state.accessions[accn].attempts], ['pending', 2])
+  // 恢复且已入账：并入新值
+  w.cf.set(c3, saved.cf)
+  w.sub.set(c3, saved.sub)
+  w.ingest(3, accn, '2026-12-18')
+  const wed = await runScreenerUs(ctxOf(w, T('2026-12-23T12:00:00Z'), { previous: handOff(tue) }))
+  assert.equal(wed.state.accessions[accn].state, 'ingested')
+  assert.equal(rowOf(wed, c3).revenue, 3001)
+  // 剔除要有独立证据：submissions 读到了、确实没有定期报告，才删除
+  w.cf.set(c3, null)
+  w.sub.set(c3, sub(6726, '1231', [{ form: 'N-CSR', accn: `${c3}-26-000099`, filed: '2026-12-21' }]))
+  const gone = await runScreenerUs(ctxOf(w, T('2026-12-23T12:00:00Z'), { previous: handOff(wed), refetch: new Set([c3]) }))
+  assert.equal(rowOf(gone, c3), null)
+  assert.ok(gone.state.excluded.includes(c3))
+  // 封面 R1 404：财务列照常更新、申报记入账，证券结构沿用上一版
+  const w2 = world()
+  w2.universe[3].tickers = ['T4', 'T4B']
+  const cold2 = await runScreenerUs(ctxOf(w2, SAT))
+  const c4 = cikOf(4), accn4 = `${c4}-26-000008`
+  const secs4 = r => JSON.stringify(Object.values(r.payloads.securities.rows).map(col => col.filter((_, i) => r.payloads.securities.rows.issuer[i] === c4)))
+  w2.file(4, '2026-12-18', accn4)
+  w2.ingest(4, accn4, '2026-12-18')
+  const r4 = await runScreenerUs(ctxOf(w2, T('2026-12-21T12:00:00Z'), { previous: handOff(cold2) }))
+  assert.equal(r4.state.accessions[accn4].state, 'ingested')
+  assert.equal(rowOf(r4, c4).revenue, 4001)
+  assert.equal(secs4(r4), secs4(cold2))
+})
+
+test('EDGAR 增量：缺口日 form 索引 404、季度目录里有同日其他索引（master）→ 不判闭馆，水位停在缺口前；之后落地只并入一次', async () => {
+  const w = world()
+  const cold = await runScreenerUs(ctxOf(w, SAT))
+  w.missing.add('2026-12-21')
+  w.listing = { directory: { item: ['master.20261221.idx', 'company.20261221.idx', 'form.20261222.idx', 'form.20261223.idx', 'form.20261224.idx'].map(name => ({ name })) } }
+  const thu = T('2026-12-25T12:00:00Z')
+  const stuck = await runScreenerUs(ctxOf(w, thu, { previous: handOff(cold) }))
+  assert.equal(stuck.state.days['2026-12-21'].status, 'not-landed')
+  assert.equal(stuck.state.watermark, '2026-12-18')
+  assert.equal(stuck.payloads.fundamentals.edgarCutoff, '2026-12-18')
+  // form 索引补上（含当天的一份申报）：登记一次、取一次，水位越过
+  const accn = `${cikOf(2)}-26-000021`
+  w.missing.delete('2026-12-21')
+  w.file(2, '2026-12-21', accn)
+  w.ingest(2, accn, '2026-12-21')
+  const c0 = factCalls(w)
+  const fri = await runScreenerUs(ctxOf(w, T('2026-12-28T12:00:00Z'), { previous: handOff(stuck) }))
+  assert.equal(fri.state.days['2026-12-21'].status, 'landed')
+  assert.equal(fri.state.watermark, '2026-12-24')
+  assert.equal(fri.state.accessions[accn].state, 'ingested')
+  assert.equal(factCalls(w) - c0, 1)
+  const again = await runScreenerUs(ctxOf(w, T('2026-12-29T12:00:00Z'), { previous: handOff(fri) }))
+  assert.equal(factCalls(w) - c0, 1, '已入账的申报不再重取')
+  assert.equal(Object.keys(again.state.accessions).filter(k => k === accn).length, 1)
+})
+
+test('批量下载走 SEC 请求器：403 立即停止整轮（auto 不退回分批、不再发请求）；429 按 Retry-After；响应体卡住按整包超时重试并删除半成品', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'scr-bulk-'))
+  try {
+    let calls = 0
+    const sec403 = createSecFetcher({ userAgent: 'test-agent', fetchImpl: async () => { calls++; return new Response('no', { status: 403 }) }, sleepImpl: async () => {} })
+    const w = world()
+    const bulk = { freeBytes: async () => 50 * 1024 ** 3, download: name => downloadBulk(sec403, name, dir), list: async () => [], read: async () => null }
+    await assert.rejects(runScreenerUs(ctxOf(w, SAT, { coldStartMode: 'auto', bulk })), SecStopError)
+    assert.equal(calls, 1)
+    assert.equal(w.calls.length, 0, '没有退回逐家请求')
+    await assert.rejects(sec403.json(companyFactsUrl(cikOf(1))), SecStopError)
+    assert.equal(calls, 1, '停止状态共享：之后的请求不再发出')
+    // 429：按 Retry-After 等待后重试，写完才返回
+    const waits = []
+    let n = 0
+    const sec429 = createSecFetcher({
+      userAgent: 'test-agent', sleepImpl: async ms => { waits.push(ms) },
+      fetchImpl: async () => (++n === 1 ? new Response('slow', { status: 429, headers: { 'retry-after': '7' } }) : new Response('PK-bytes', { status: 200, headers: { 'last-modified': 'Tue, 15 Dec 2026 06:00:00 GMT' } })),
+    })
+    const got = await downloadBulk(sec429, 'companyfacts.zip', dir)
+    assert.ok(waits.includes(7000))
+    assert.equal(readFileSync(got.path, 'utf8'), 'PK-bytes')
+    assert.equal(got.lastModified, '2026-12-15T06:00:00.000Z')
+    // 响应体卡住：整包计时覆盖到写完，超时重试 2 次后放弃，半成品删除
+    let m = 0
+    const stall = createSecFetcher({
+      userAgent: 'test-agent', sleepImpl: async () => {},
+      fetchImpl: async (_u, init) => { m++; return new Response(new ReadableStream({ start(c) { c.enqueue(new TextEncoder().encode('partial')); init.signal?.addEventListener('abort', () => c.error(new Error('aborted'))) } })) },
+    })
+    await assert.rejects(downloadBulk(stall, 'submissions.zip', dir, { timeoutMs: 40, maxRetries: 2 }), /超时/)
+    assert.equal(m, 3)
+    assert.equal(existsSync(join(dir, 'submissions.zip')), false)
+    assert.deepEqual(readdirSync(dir).filter(f => /submissions/.test(f)), [])
+  } finally { rmSync(dir, { recursive: true, force: true }) }
+})
+
+test('发布提交：第二次改名失败回滚到上一版；中断留下的混代下次启动回到上一个完整批次；重跑后三份文件同代', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'scr-commit-'))
+  try {
+    const files = ['us-fundamentals.json', 'us-securities.json', 'edgar-state.json'].map(f => join(dir, f))
+    const gen = g => files.map(f => ({ file: f, text: `${f.split('/').pop()} gen${g}\n` }))
+    const read = () => files.map(f => readFileSync(f, 'utf8'))
+    const clean = () => readdirSync(dir).sort()
+    commitGeneration(gen(1))
+    let n = 0
+    const failing = { ...nodeFs, renameSync: (a, b) => { if (++n === 2) throw new Error('EIO 模拟'); return nodeFs.renameSync(a, b) } }
+    assert.throws(() => commitGeneration(gen(2), { fs: failing }), /EIO/)
+    assert.deepEqual(read(), gen(1).map(x => x.text), '上一版完整可用')
+    assert.deepEqual(clean(), ['edgar-state.json', 'us-fundamentals.json', 'us-securities.json'])
+    // 进程在第二次改名前被杀：新财报文件 + 旧证券文件 + 旧状态，旁边留着 .prev / .next
+    for (const f of files) nodeFs.copyFileSync(f, `${f}.prev`)
+    writeFileSync(files[0], gen(2)[0].text)
+    writeFileSync(`${files[1]}.next`, gen(2)[1].text)
+    writeFileSync(`${files[2]}.next`, gen(2)[2].text)
+    assert.equal(recoverGeneration(files), 'rolled-back')
+    assert.deepEqual(read(), gen(1).map(x => x.text))
+    assert.deepEqual(clean(), ['edgar-state.json', 'us-fundamentals.json', 'us-securities.json'])
+    // 状态（提交点）已改名后才被杀：保留新一代，只清理 .prev
+    for (const f of files) nodeFs.copyFileSync(f, `${f}.prev`)
+    gen(2).forEach(x => writeFileSync(x.file, x.text))
+    assert.equal(recoverGeneration(files), 'completed')
+    assert.deepEqual(read(), gen(2).map(x => x.text))
+    assert.equal(recoverGeneration(files), 'clean')
+    // 重跑
+    commitGeneration(gen(3))
+    assert.deepEqual(read(), gen(3).map(x => x.text))
+    assert.deepEqual(clean(), ['edgar-state.json', 'us-fundamentals.json', 'us-securities.json'])
+  } finally { rmSync(dir, { recursive: true, force: true }) }
+})
+
+test('启动时核对两份数据与状态同代：摘要对不上（混代）就停止，不发请求、不写文件', async () => {
+  const st = { watermark: '2026-12-18', coldStart: null, published: { fundamentals: sha256('F1'), securities: sha256('S1') } }
+  assert.deepEqual(generationProblems(st, 'F1', 'S1'), [])
+  assert.ok(generationProblems(st, 'F2', 'S1').length)
+  assert.ok(generationProblems(st, 'F1', null).length)
+  // 旧状态没有摘要：按截止日联合核对
+  const legacy = { watermark: '2026-12-18', coldStart: null, published: null }
+  const doc = cut => JSON.stringify({ edgarCutoff: cut, rows: {} })
+  assert.deepEqual(generationProblems(legacy, doc('2026-12-18'), doc('2026-12-18')), [])
+  assert.ok(generationProblems(legacy, doc('2026-12-18'), doc('2026-12-17')).length)
+  const dir = mkdtempSync(join(tmpdir(), 'scr-mixed-'))
+  const realFetch = globalThis.fetch
+  let fetched = 0
+  globalThis.fetch = async () => { fetched++; return new Response('{}') }
+  try {
+    const w = world()
+    const r = await runScreenerUs(ctxOf(w, SAT))
+    const state = { ...r.state, published: { fundamentals: sha256('other'), securities: sha256('other') } }
+    for (const [k, text] of [['state', serializeState(state)], ['fundamentals', JSON.stringify(r.payloads.fundamentals)], ['securities', JSON.stringify(r.payloads.securities)]]) {
+      mkdirSync(join(dir, FILES[k], '..'), { recursive: true })
+      writeFileSync(join(dir, FILES[k]), text)
+    }
+    const snapshot = readdirSync(dir, { recursive: true }).sort()
+    await assert.rejects(main(['--out-dir', dir], { SEC_USER_AGENT: 'test-agent', SCREENER_NOW: '2026-12-21T12:00:00Z' }), /混代/)
+    assert.equal(fetched, 0)
+    assert.deepEqual(readdirSync(dir, { recursive: true }).sort(), snapshot)
+  } finally {
+    globalThis.fetch = realFetch
+    rmSync(dir, { recursive: true, force: true })
+  }
 })
 
 // ---------------------------------------------------------------- 股票池与 CLI 参数

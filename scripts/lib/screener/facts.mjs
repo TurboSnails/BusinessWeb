@@ -95,15 +95,61 @@ export function ttmForTag(list, end) {
   return { value: null, misaligned: misaligned && ytds.length > 0 }
 }
 
-/** 按科目优先级逐个尝试：第一个能算出 TTM 的科目胜出（不跨科目拼） */
-export function ttmByPriority(index, tags, unit, end) {
-  let misaligned = false
+/** 合并口径校验的容差：同期两个数相差不到 0.05% 视为同一数（四舍五入精度不同） */
+export const TOTAL_TOLERANCE = 5e-4
+const differs = (a, b) => Math.abs(a - b) > Math.max(Math.abs(a), Math.abs(b)) * TOTAL_TOLERANCE
+
+const samePeriod = (index, tag, unit, f) => factsOf(index, tag, unit).find(x => x.start === f.start && x.end === f.end) ?? null
+
+/** 同一期间损益表勾稽出的营收：ties 每项 [a, b, 强度]，两个科目都有值时 a + b；返回 [{ value, strong }] */
+function tieValues(index, ties, unit, f) {
+  const out = []
+  for (const [a, b, strength] of ties ?? []) {
+    const x = samePeriod(index, a, unit, f), y = samePeriod(index, b, unit, f)
+    if (x && y) out.push({ value: x.val + y.val, strong: strength === 'strong' })
+  }
+  return out
+}
+
+/**
+ * 合并口径校验（营收）：某总额科目在期间 f 的值，与同期其他总额科目（totals）不一致时，用损益表勾稽判断哪个是合并总额。
+ * 强勾稽（营业利润 + 成本费用合计 / 营业费用 = 营收，整张损益表闭合）能确认合计；弱勾稽（毛利 + 营业成本）只能确认
+ * 「算毛利用的那行」——它可能是不含其他收入的净销售额（Dollar Tree），所以只用来否决比它小的值（分部、口径更窄）。
+ *  - 'ok'：同期没有不一致的总额科目，或本值强勾稽得上，或本值弱勾稽得上且没有别的强勾稽；
+ *  - 'rejected'：另一个不一致的总额科目强勾稽得上，或它弱勾稽得上且比本值大（本值是分部或口径更窄的值）；
+ *  - 'ambiguous'：没有勾稽证据——沿用冻结的科目优先级（首跑原件核对与 dcf 对照里优先级本身没有出错，
+ *    没有证据就改口径会让沃尔玛、雪佛龙、大都会人寿等几百家的正确值变空或变错）。
+ */
+export function totalStatus(index, { totals, ties }, tag, unit, f) {
+  const others = totals.filter(t => t !== tag).map(t => samePeriod(index, t, unit, f)).filter(o => o && differs(o.val, f.val))
+  if (!others.length) return 'ok'
+  const tv = tieValues(index, ties, unit, f)
+  const tied = (v, strong) => tv.some(t => (!strong || t.strong) && !differs(t.value, v))
+  if (tied(f.val, true)) return 'ok'
+  if (others.some(o => tied(o.val, true))) return 'rejected'
+  if (tied(f.val, false)) return 'ok'
+  if (others.some(o => o.val > f.val && tied(o.val, false))) return 'rejected'
+  return 'ambiguous'
+}
+
+/**
+ * 按科目优先级逐个尝试：第一个能算出 TTM 的科目胜出（不跨科目拼）。
+ * check（营收的合并口径校验，{ totals, ties }）：totals 里的科目，任一分量被判为 rejected 时换下一个 totals 科目；
+ * 一旦有科目被否决，后面不在 totals 里的后备科目不再尝试——勾稽得上的科目凑不齐三个分量时 TTM 留空（范围无法确认）。
+ */
+export function ttmByPriority(index, tags, unit, end, { check = null } = {}) {
+  let misaligned = false, rejected = false
   for (const tag of tags) {
+    const isTotal = !!check?.totals.includes(tag)
+    if (rejected && !isTotal) break
     const r = ttmForTag(factsOf(index, tag, unit), end)
-    if (r.value != null) return { ...r, tag }
+    if (r.value != null) {
+      if (isTotal && r.parts.some(p => totalStatus(index, check, tag, unit, p) === 'rejected')) { rejected = true; continue }
+      return { ...r, tag }
+    }
     misaligned ||= r.misaligned
   }
-  return { value: null, misaligned }
+  return { value: null, misaligned, rejected }
 }
 
 /** 期末值（瞬时事实），按科目优先级取第一个在 end 有值的 */
@@ -115,16 +161,24 @@ export function instantAt(index, tags, unit, end, tol = 0) {
   return null
 }
 
-/** 年报年度值序列（结束日降序），按科目优先级逐年取第一个有值的科目；只收年报类表格里的年度期间 */
-export function annualSeries(index, tags, unit, annualForms) {
+/**
+ * 年报年度值序列（结束日降序），按科目优先级逐年取第一个有值的科目；只收年报类表格里的年度期间。
+ * check（营收的合并口径校验）：选中的 totals 科目被判 rejected 时改用同期勾稽得上的另一个总额科目（没有就这一年为空）。
+ */
+export function annualSeries(index, tags, unit, annualForms, { check = null } = {}) {
+  const ok = f => f.cls === 'annual' && annualForms.includes(baseForm(f.form))
   const byEnd = new Map()
   for (const tag of tags) {
-    for (const f of factsOf(index, tag, unit)) {
-      if (f.cls !== 'annual' || !annualForms.includes(baseForm(f.form))) continue
-      if (!byEnd.has(f.end)) byEnd.set(f.end, f)
-    }
+    for (const f of factsOf(index, tag, unit)) if (ok(f) && !byEnd.has(f.end)) byEnd.set(f.end, { f, tag })
   }
-  return [...byEnd.values()].sort((a, b) => (a.end < b.end ? 1 : -1))
+  const out = []
+  for (const { f, tag } of byEnd.values()) {
+    if (!check?.totals.includes(tag)) { out.push(f); continue }
+    if (totalStatus(index, check, tag, unit, f) !== 'rejected') { out.push(f); continue }
+    const alt = check.totals.filter(t => t !== tag).map(t => [t, samePeriod(index, t, unit, f)]).find(([t, o]) => o && ok(o) && totalStatus(index, check, t, unit, o) === 'ok')
+    if (alt) out.push(alt[1])
+  }
+  return out.sort((a, b) => (a.end < b.end ? 1 : -1))
 }
 
 /** 由年度序列取连续财年 FY0..FYn（相邻相隔一年 ±7 天；出现断档即停止） */

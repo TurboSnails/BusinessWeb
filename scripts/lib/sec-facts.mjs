@@ -5,6 +5,9 @@
 // SEC 访问约定（https://www.sec.gov/os/accessing-edgar-data）：≤ 10 次/秒（本仓库全局 5 次/秒），User-Agent 写明联系方式。
 // 新脚本用 secUserAgent() 从环境变量 SEC_USER_AGENT 读取 UA，缺省时报错退出；代码里不写任何真实联系方式。
 // createSecFetcher() 统一节流、429 退避（Retry-After，否则 2、4、8 秒，单 URL 最多重试 3 次）、403 立即停止。
+import { createWriteStream, renameSync, rmSync, statSync } from 'node:fs'
+import { Readable } from 'node:stream'
+import { pipeline as streamPipeline } from 'node:stream/promises'
 import { annualFact } from '../../server/valuation/data/normalize.mjs'
 import { fetchText, sleep as defaultSleep } from './http.mjs'
 
@@ -194,6 +197,27 @@ export function dailyFormIndexUrl(day) {
 /** 申报目录（accession 号去掉连字符） */
 export const filingFolderUrl = (cik, accession) => `https://www.sec.gov/Archives/edgar/data/${Number(padCik(cik))}/${String(accession).replace(/-/g, '')}`
 
+/** 一次流式下载：请求、读响应体、写文件共用一个计时器（到文件写完为止）；先写 file.part，写完改名，失败删除 */
+async function streamToFile(url, file, { fetchImpl, timeoutMs, userAgent, accept }) {
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), timeoutMs)
+  const part = `${file}.part`
+  try {
+    const res = await fetchImpl(url, { headers: { 'User-Agent': userAgent, Accept: accept }, signal: controller.signal })
+    if (!res.ok) throw Object.assign(new Error(`HTTP ${res.status} ${url}`), { url, kind: 'http', status: res.status })
+    await streamPipeline(Readable.fromWeb(res.body), createWriteStream(part), { signal: controller.signal })
+    renameSync(part, file)
+    return { path: file, bytes: statSync(file).size, lastModified: res.headers?.get?.('last-modified') ?? null }
+  } catch (e) {
+    rmSync(part, { force: true })
+    if (e?.kind) throw e
+    if (controller.signal.aborted) throw Object.assign(new Error(`请求超时（${timeoutMs}ms，含写完文件）${url}`), { url, kind: 'timeout', cause: e })
+    throw Object.assign(new Error(`请求失败 ${url}：${e?.cause?.code ?? e?.message ?? e}`), { url, kind: 'network', cause: e })
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
 /** 403：SEC 拒绝访问（UA 不合规或超速被封），立即停止后续全部请求 */
 export class SecStopError extends Error {
   constructor(url) {
@@ -220,6 +244,8 @@ export function retryAfterMs(value, nowMs = Date.now()) {
  *  - 404：allow404 时返回 null（每日索引未落地），否则抛错。
  *  - 网络错误、超时、5xx：同样按 2、4、8 秒重试 maxRetries 次。
  * stats 记请求数、429 次数、响应字节数，供核对报告。
+ * download(url, file, { timeoutMs, maxRetries })：大文件（批量包）流式写盘，同样走节流、429、403 停止；
+ * 单次计时覆盖到文件写完，失败删除半成品（先写 file.part，写完才改名）。
  */
 export function createSecFetcher({
   userAgent, fetchImpl = globalThis.fetch, sleepImpl = defaultSleep, now = () => Date.now(),
@@ -235,7 +261,8 @@ export function createSecFetcher({
     nextSlot = at + gap
     if (at > t) await sleepImpl(at - t)
   }
-  async function request(url, { allow404 = false, accept = 'application/json' } = {}) {
+  /** 节流、403 停止、404、429 / 5xx / 网络 / 超时重试的公共循环；once(wrappedFetch) 发一次请求并读完响应 */
+  async function withRetries(url, once, { allow404 = false, retries = maxRetries } = {}) {
     const host = new URL(url).hostname
     if (!SEC_HOSTS.includes(host)) throw new Error(`只允许请求 SEC 官方域名：${url}`)
     for (let attempt = 0; ; attempt++) {
@@ -250,26 +277,39 @@ export function createSecFetcher({
       }
       stats.requests++
       try {
-        // 超时覆盖到读完响应体：只管到响应头时，响应体卡住会让整轮运行无限期挂起（首跑第 6 批遇到过）
-        const text = await fetchText(url, { fetchImpl: wrapped, retries: 0, timeoutMs, userAgent, headers: { Accept: accept } })
-        stats.bytes += Buffer.byteLength(text)
-        return text
+        return await once(wrapped)
       } catch (error) {
         if (error.status === 403) { stopped = new SecStopError(url); throw stopped }
         if (error.status === 404) { stats.status404++; if (allow404) return null; throw error }
         const retriable = error.status === 429 || error.status >= 500 || error.kind === 'network' || error.kind === 'timeout'
         if (error.status === 429) stats.status429++
-        if (!retriable || attempt >= maxRetries) throw error
+        if (!retriable || attempt >= retries) throw error
         stats.retries++
         const wait = (error.status === 429 ? retryAfterMs(retryAfter, now()) : null) ?? 2000 * 2 ** attempt
         await sleepImpl(wait)
       }
     }
   }
+  async function request(url, { allow404 = false, accept = 'application/json' } = {}) {
+    return withRetries(url, async wrapped => {
+      // 超时覆盖到读完响应体：只管到响应头时，响应体卡住会让整轮运行无限期挂起（首跑第 6 批遇到过）
+      const text = await fetchText(url, { fetchImpl: wrapped, retries: 0, timeoutMs, userAgent, headers: { Accept: accept } })
+      stats.bytes += Buffer.byteLength(text)
+      return text
+    }, { allow404 })
+  }
+  async function download(url, file, { timeoutMs: fileTimeoutMs = timeoutMs, maxRetries: retries = maxRetries, accept = '*/*' } = {}) {
+    return withRetries(url, async wrapped => {
+      const r = await streamToFile(url, file, { fetchImpl: wrapped, timeoutMs: fileTimeoutMs, userAgent, accept })
+      stats.bytes += r.bytes
+      return r
+    }, { retries })
+  }
   return {
     stats,
     get stopped() { return stopped },
     text: request,
+    download,
     async json(url, opts) {
       const text = await request(url, opts)
       if (text == null) return null

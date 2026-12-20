@@ -202,14 +202,17 @@ export function buildSecurities({ issuer, cover = null, dei = null, annualForm =
     const commons = classes.filter(c => c.kind !== 'ads')
     if (commons.length === 1 && commons[0].shares == null && dei) Object.assign(commons[0], { shares: dei.value, sharesAsOf: dei.asOf, sharesAccn: dei.accn })
   }
-  // 封面各栏都没带能对上交易所表的代码（20-F 封面常不写、10-Q 只写债券代码）：只有一个权益类别（唯一 ADS，或唯一普通股）
-  // 时，绑定到交易所表里像普通股的代码（研究池代码优先）；优先股、权证、单位、权利代码不算
-  const commonish = issuer.tickers.filter(t => !COMMON_EXCLUDE.test(t))
+  // 封面各栏都没带能对上交易所表的代码（20-F 封面常不写、10-Q 只写债券代码、改名后封面仍是旧代码）：
+  // 唯一 ADS、唯一一个类别、或唯一一个有 12(b) 名称的普通股（其余是无名股数栏的未上市类别）时，绑定到交易所表里
+  // 像普通股的代码（研究池代码优先）；优先股、权证、单位、权利代码以及封面上标明是优先股、票据的代码不算。
+  // 证据不足以判断是哪一类时，另建一个上市证券保留这个代码，股数与比例留空（CLASS_UNKNOWN），主证券始终是上市证券。
+  const commonish = issuer.tickers.filter(t => !COMMON_EXCLUDE.test(t) && !excludedListed.includes(t))
   if (!curated && classes.length && !classes.some(c => c.listed) && commonish.length) {
     const adsList = classes.filter(c => c.kind === 'ads')
-    const target = adsList.length === 1 ? adsList[0] : !adsList.length && classes.length === 1 ? classes[0] : null
+    const titledCommons = classes.filter(c => c.kind === 'common')
+    const target = adsList.length === 1 ? adsList[0] : adsList.length ? null : classes.length === 1 ? classes[0] : titledCommons.length === 1 ? titledCommons[0] : null
+    const ticker = issuer.masterTicker && commonish.includes(issuer.masterTicker) ? issuer.masterTicker : commonish[0]
     if (target) {
-      const ticker = issuer.masterTicker && commonish.includes(issuer.masterTicker) ? issuer.masterTicker : commonish[0]
       const oldId = target.id
       Object.assign(target, { id: `US.${ticker}`, ticker, listed: true, kind: target.kind === 'unlisted-common' ? 'common' : target.kind })
       for (const c of classes) if (c.convertsTo === oldId) c.convertsTo = target.id
@@ -217,6 +220,9 @@ export function buildSecurities({ issuer, cover = null, dei = null, annualForm =
         target.underlyingPerUnit = annualForm === '20-F' ? null : 1
         if (annualForm === '20-F') flags |= FLAG.CLASS_UNKNOWN
       }
+    } else {
+      classes.push({ id: `US.${ticker}`, kind: 'common', classLabel: '', listed: true, ticker, shares: null, sharesAsOf: null, sharesAccn: null, underlyingPerUnit: null, convertsTo: null, ratioAccn: null, perPrimary: null })
+      flags |= FLAG.CLASS_UNKNOWN
     }
   }
   // 交易所表里该发行人的代码全是优先股、票据等（公用事业子公司）：没有上市的普通股或 ADS，不进股票池
@@ -235,7 +241,7 @@ export function buildSecurities({ issuer, cover = null, dei = null, annualForm =
   const listedTickers = classes.filter(c => c.listed && c.ticker).map(c => c.ticker)
   const tickers = issuer.tickers.filter(t => listedTickers.includes(t))
   const primaryTicker = issuer.masterTicker && tickers.includes(issuer.masterTicker) ? issuer.masterTicker : tickers[0] ?? null
-  const primaryId = primaryTicker ? `US.${primaryTicker}` : classes[0].id
+  const primaryId = primaryTicker ? `US.${primaryTicker}` : (classes.find(c => c.listed) ?? classes[0]).id
   const commons = classes.filter(c => c.kind !== 'ads')
   if (commons.length >= 2) flags |= FLAG.MULTI_CLASS
   if (classes.some(c => c.kind === 'ads' && c.listed && c.underlyingPerUnit == null)) flags |= FLAG.ADR_RATIO_MISSING

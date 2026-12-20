@@ -71,7 +71,14 @@ export function validatePayloads({ fundamentals, securities }) {
   const m = securities.rows.id.length
   for (const f of SEC_FIELDS) if (securities.rows[f]?.length !== m) problems.push(`securities.rows.${f} 长度不等于 ${m}`)
   if (new Set(securities.rows.id).size !== m) problems.push('securities.rows.id 有重复')
-  const primaries = new Set(securities.rows.id.filter((_, i) => securities.rows.primary[i]))
-  for (const id of fundamentals.rows.id) if (!primaries.has(id)) problems.push(`主证券 ${id} 不在 us-securities.json`)
+  // 主证券：同一发行人、已上市、标为 primary
+  const at = new Map(securities.rows.id.map((id, i) => [id, i]))
+  fundamentals.rows.id.forEach((id, k) => {
+    const i = at.get(id)
+    if (i == null) { problems.push(`主证券 ${id} 不在 us-securities.json`); return }
+    if (securities.rows.issuer[i] !== fundamentals.rows.issuer[k]) problems.push(`主证券 ${id} 不属于发行人 ${fundamentals.rows.issuer[k]}`)
+    if (!securities.rows.listed[i]) problems.push(`主证券 ${id} 未上市`)
+    if (!securities.rows.primary[i]) problems.push(`主证券 ${id} 没有标 primary`)
+  })
   return problems
 }

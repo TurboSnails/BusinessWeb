@@ -68,7 +68,14 @@ const T = (gaap, ifrs = []) => ({ gaap, ifrs })
 export const MVP_FIELDS = Object.freeze([
   { key: 'revenue', label: '营业收入', unit: 'money', kind: 'ttm',
     tags: T(['Revenues', 'RevenueFromContractWithCustomerExcludingAssessedTax', 'RevenueFromContractWithCustomerIncludingAssessedTax', 'SalesRevenueNet', 'RevenuesNetOfInterestExpense'], ['Revenue', 'RevenueFromContractsWithCustomers']),
-    formula: 'TTM；银行常用的 RevenuesNetOfInterestExpense（利息净额后的营收）排在最后；最近一期为年报时取年报值；按优先级逐个科目尝试，某科目凑不齐三个分量时整组换下一个科目，不跨科目拼', reportDate: 'ttmEnd', fxDate: '不折算（原报告币种）', missing: '任一分量缺 → null' },
+    // 合并口径校验（2026-12-20 复审修订）：totals 里的几个「总额」科目在同一期间都有值却不一致时（NetApp 2026 年起把
+    // 分部栏报在 Revenues 下，比合并营收小；Hasbro、Otter Tail 的 Revenues 与损益表合计不符），用同期损益表勾稽
+    // （ties：营业利润 + 成本费用合计 / 营业费用为强勾稽；毛利 + 营业成本为弱勾稽，只否决比它小的值）判断哪个是合并总额：
+    // 优先科目被否决时换成勾稽得上的；它凑不齐三个分量时 TTM 留空，不落到后面的后备科目。两个都勾稽不上（没有证据）时沿用优先级——
+    // Williams、Devon 的 606 合同收入比含衍生品损益的总营收大，「取大」或「无证据即留空」都会出错。年报序列逐年同样处理。
+    totals: T(['Revenues', 'RevenueFromContractWithCustomerExcludingAssessedTax', 'SalesRevenueNet'], ['Revenue', 'RevenueFromContractsWithCustomers']),
+    ties: T([['OperatingIncomeLoss', 'CostsAndExpenses', 'strong'], ['OperatingIncomeLoss', 'OperatingExpenses', 'strong'], ['GrossProfit', 'CostOfRevenue', 'weak'], ['GrossProfit', 'CostOfGoodsAndServicesSold', 'weak']], [['GrossProfit', 'CostOfSales', 'weak']]),
+    formula: 'TTM；银行常用的 RevenuesNetOfInterestExpense（利息净额后的营收）排在最后；最近一期为年报时取年报值；按优先级逐个科目尝试，某科目凑不齐三个分量时整组换下一个科目，不跨科目拼；合并口径校验：同期总额科目（totals）相差超过 0.05% 时，用损益表勾稽（ties）确认合并总额；优先科目勾稽不上而另一个勾稽得上时改用后者（后者凑不齐分量则为 null），都没有勾稽证据时沿用优先级', reportDate: 'ttmEnd', fxDate: '不折算（原报告币种）', missing: '任一分量缺、或优先科目被勾稽否决且没有可确认的替代 → null' },
   { key: 'grossProfit', label: '毛利', unit: 'money', kind: 'ttm',
     tags: T(['GrossProfit'], ['GrossProfit']), fallback: '同期 revenue − CostOfRevenue（或 CostOfGoodsAndServicesSold；IFRS CostOfSales），两者都按 TTM 规则在同一 ttmEnd 算出',
     formula: 'TTM', reportDate: 'ttmEnd', fxDate: '—', missing: 'null' },
@@ -98,13 +105,13 @@ export const MVP_FIELDS = Object.freeze([
       financeLease: T(['FinanceLeaseLiability'], []), financeLeaseSplit: [T(['FinanceLeaseLiabilityNoncurrent'], []), T(['FinanceLeaseLiabilityCurrent'], [])],
     },
     formula: '长期债务（含一年内到期：LongTermDebt；否则 Noncurrent + Current）+ ShortTermBorrowings + CommercialPaper + FinanceLeaseLiability（否则 Noncurrent + Current）；不含经营租赁。IFRS 只计借款（IFRS 16 租赁负债不区分融资与经营，不计入）',
-    reportDate: 'periodEnd', fxDate: '—', missing: '各分项全缺 → null；没有申报的分项按 0 计（多数公司没有商业票据、融资租赁）；长期债务只拿到 Noncurrent、Current 其一时按 0 补另一项并置 PARTIAL' },
+    reportDate: 'periodEnd', fxDate: '—', missing: '各分项全缺 → null；没有申报的分项按 0 计（多数公司没有商业票据、融资租赁）；长期债务只拿到 Noncurrent、Current 其一时按 0 补另一项并置 PARTIAL。分项科目按申报值直接相加、不识别科目间的包含关系：有 LongTermDebt 时不再加 LongTermDebtCurrent（它已含一年内到期）；但公司若把商业票据并在 ShortTermBorrowings 里又单报 CommercialPaper，或把融资租赁并入 LongTermDebt，会重复计入（冻结口径接受这一近似）' },
   { key: 'preferred', label: '优先股', unit: 'money', kind: 'instant', tags: T(['PreferredStockValue'], []), formula: '最近一期期末值', reportDate: 'periodEnd', fxDate: '—', missing: 'null' },
   { key: 'minority', label: '少数股东权益', unit: 'money', kind: 'instant', tags: T(['MinorityInterest'], ['NoncontrollingInterests']), formula: '最近一期期末值', reportDate: 'periodEnd', fxDate: '—', missing: 'null' },
   { key: 'equityPrior', label: '归母权益（一年前）', unit: 'money', kind: 'prior', of: 'equity', formula: '与 periodEnd 同一财季、早一年（±7 天）的期末值', reportDate: 'periodEnd − 1 年', fxDate: '—', missing: 'null' },
   { key: 'totalAssetsPrior', label: '总资产（一年前）', unit: 'money', kind: 'prior', of: 'totalAssets', formula: '同上', reportDate: 'periodEnd − 1 年', fxDate: '—', missing: 'null' },
   { key: 'sharesOut', label: '普通股股数', unit: 'shares', kind: 'cover', tags: T(['EntityCommonStockSharesOutstanding'], ['EntityCommonStockSharesOutstanding']),
-    formula: '封面 dei，最近一次申报、最近口径日的各类别求和；多类股按 share-classes.json 的普通股等价比例求和，没有可靠比例时为 null（不估算）', reportDate: 'sharesAsOf', fxDate: '—', missing: 'null' },
+    formula: '封面 dei，最近一次申报、最近口径日的各类别求和；多类股按 share-classes.json 的普通股等价比例（perPrimary）折成来源表 sharesOutUnit 指定的基准类别后求和（伯克希尔是 A 类等价股，主证券是 BRK-B 也不变），没有可靠比例时为 null（不估算）', reportDate: 'sharesAsOf（多类股取各类别封面口径日中最晚的一个）', fxDate: '—', missing: 'null' },
   { key: 'publicFloat', label: '公众流通市值（年报封面）', unit: 'usd', kind: 'cover', tags: T(['EntityPublicFloat'], ['EntityPublicFloat']),
     formula: '封面 dei EntityPublicFloat 最近一次申报的值（非关联方持股市值，口径日为上一财年第二季度末）', reportDate: '上一财年第二季度末', fxDate: '美元原值（单位不是 USD 的不收）', missing: 'null（20-F、40-F 多数不报）' },
   { key: 'epsDilutedFy', label: '稀释每股收益（年报）', unit: 'perShare', kind: 'annual', tags: T(['EarningsPerShareDiluted'], ['DilutedEarningsLossPerShare']),

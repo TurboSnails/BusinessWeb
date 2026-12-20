@@ -139,7 +139,7 @@ export function computeIssuerRow({ cik, companyfacts, submissions, structure = n
   const ttmAt = end => {
     const out = {}
     for (const key of TTM_KEYS) {
-      const r = ttmByPriority(index, tagsOf(FIELD[key].tags, ifrs), ccy, end)
+      const r = ttmByPriority(index, tagsOf(FIELD[key].tags, ifrs), ccy, end, { check: FIELD[key].totals ? { totals: tagsOf(FIELD[key].totals, ifrs), ties: tagsOf(FIELD[key].ties, ifrs) } : null })
       misaligned ||= r.misaligned && end === ttmEnd
       out[key] = r.value == null ? null : FIELD[key].absolute ? Math.abs(r.value) : r.value
     }
@@ -169,7 +169,7 @@ export function computeIssuerRow({ cik, companyfacts, submissions, structure = n
   }
 
   // 年报值：营收、净利润、稀释 EPS
-  const revSeries = annualSeries(index, tagsOf(FIELD.revenue.tags, ifrs), ccy, ANNUAL_WITH_T)
+  const revSeries = annualSeries(index, tagsOf(FIELD.revenue.tags, ifrs), ccy, ANNUAL_WITH_T, { check: { totals: tagsOf(FIELD.revenue.totals, ifrs), ties: tagsOf(FIELD.revenue.ties, ifrs) } })
   const niSeries = annualSeries(index, tagsOf(FIELD.netIncome.tags, ifrs), ccy, ANNUAL_WITH_T)
   const epsSeries = annualSeries(index, tagsOf(FIELD.epsDilutedFy.tags, ifrs), `${ccy}/shares`, ANNUAL_WITH_T)
   const fy0End = [revSeries[0]?.end, niSeries[0]?.end].filter(Boolean).sort().at(-1) ?? null

@@ -143,11 +143,14 @@ interface EdgarState {
 - **重叠窗口**：每次运行重读 `watermark` 之前 5 个营业日到最近落地日的索引（晚于 17:30 提交的申报会出现在下一营业日的索引里，窗口覆盖这种情况），按 accession 号去重。
 - **先匹配后取数**：只保留表格类型在 `10-K`、`10-Q`、`20-F`、`40-F`、`6-K`、`10-KT`、`10-QT` 及其 `/A` 里、且 CIK 在股票池里的行，再逐家取 companyfacts。8-K 不触发财报重取。
 - **限流**：全局节流 5 次/秒；HTTP 429 按 `Retry-After`（没有就 2、4、8 秒）退避，单 URL 最多重试 3 次；403 立即停止。以失败告终的运行不写任何文件（财报文件与状态文件都不写）。
+- **临时闭馆**（2026-12-20 修订）：不在 SEC 营业日历（含 `EXTRA_CLOSURES`）里的闭馆，只有同时满足两条才允许水位越过：缺的那天之后已有 3 个营业日落地、且 SEC 季度目录里这 3 天的 `form` 索引都在；季度目录里缺的那天**没有任何**索引（`form`、`master`、`company`、`crawler`、`sitemap`）。目录里有同日其他索引（只缺 `form`）说明那天开门，按未落地停住，等 `form` 索引补上再按正常流程登记一次。目录读不到也停住。
+- **上游暂缺不降级**（2026-12-20 修订）：重取时 `submissions` 404，或有定期报告却没有 `companyfacts`，已发布的行与证券整行保留上一版，申报照常 `attempts + 1`（满 5 次转 `no-facts`）；该读的封面 `R1.htm` 404 时财务列用新值、证券结构沿用上一版。只有读到 `submissions`、确认没有财务事实也没有定期报告时才剔除。
+- **三份文件同代提交**（2026-12-20 修订）：财报、证券、状态三个文件先写 `.next`、旧文件留 `.prev`，依次改名，状态文件最后改名（它是提交点，记着两份数据的 SHA-256 `published`）；改名中途出错立即回滚到上一代。进程中途被杀时，下次启动按提交点前滚或回滚；之后核对两份数据的摘要（旧状态没有摘要时核对两份数据的 `edgarCutoff` 都等于水位），混代就停止，不读、不发布。
 - **幂等的检验口径**：固定上游输入（录制的索引与 companyfacts，`days[*].sha256` 相同）和固定时钟时，同一水位重跑产出的财报文件与状态文件**逐字节相同**。只有两类变化是合法的「前进」，测试单独断言：跨过一个 UTC 自然日后 `pending` 的 `attempts` 加 1（或转 `no-facts`）；上游输入变化（新落地的日子、companyfacts 新出现事实）带来的变化。
 
 **冷启动**（首跑、状态文件缺失或 `schema` 不认识时）：
 
-- **批量模式（默认）**：下载 `companyfacts.zip`（约 1.43 GB）与 `submissions.zip`，`unzip` 只解出股票池里的 CIK（运行器系统工具，不新增 npm 依赖）。限制：开工前 `df` 实测可用磁盘 ≥ 6 GB；单文件下载超时 15 分钟、最多重试 2 次；作业总时长 60 分钟。
+- **批量模式（默认）**：下载 `companyfacts.zip`（约 1.43 GB）与 `submissions.zip`，`unzip` 只解出股票池里的 CIK（运行器系统工具，不新增 npm 依赖）。限制：开工前 `df` 实测可用磁盘 ≥ 6 GB；单文件下载超时 15 分钟（计时覆盖到文件写完，先写 `.part`，失败删除）、可重试错误（429、5xx、网络、超时）最多重试 2 次；作业总时长 60 分钟。下载与逐家请求共用同一个 SEC 请求器：同一节流，429 按 `Retry-After`，**403 立即停止整轮**（不退回分批模式）。
 - **补齐批量快照到水位的缺口**：批量文件是某个时刻 T（`Last-Modified`）的快照，T 之后的申报不在里面。冷启动把水位设为「T 所在营业日的前 5 个营业日」，再按增量流程重读这 5 个营业日到最近落地日的索引，把其中的财报申报逐家重取 companyfacts。这样快照与水位之间不留缺口。
 - **分批模式（批量下载失败时）**：逐家请求，按 CIK 升序每 1,000 个一批；每批的中间结果（只是派生后的行，不含原始事实，约 1 MB / 批，gzip 后约 0.3 MB）存 Actions 缓存 `stagingKey`，进度记在状态文件 `coldStart.batchesDone`（状态文件随每批提交一次，**财报文件不提交**）。下一次运行先恢复缓存，缓存丢失就把 `batchesDone` 清空重来（幂等）；全部批次完成后才合并、补齐缺口、发布第一版财报文件并清掉 `coldStart`。
 - 冷启动未完成前页面继续显示上一版（若没有上一版，页面显示「数据首次生成中」）。
@@ -271,7 +274,7 @@ export interface FundamentalsFile {
 
 | 键 | 字段（按优先级，取期末最新的科目） | 公式 | 分母 / 期间 | 报告日 | 汇率日 | 缺项 |
 |---|---|---|---|---|---|---|
-| `revenue` | `Revenues` → `RevenueFromContractWithCustomerExcludingAssessedTax` → `…IncludingAssessedTax` → `SalesRevenueNet`；IFRS `Revenue` | TTM：最近 10-K 年度值 + 本年累计 − 上年同期累计；最近一期就是年报时取年报值 | — | `ttmEnd` | 不折算（原报告币种） | 任一项缺 → null |
+| `revenue` | `Revenues` → `RevenueFromContractWithCustomerExcludingAssessedTax` → `…IncludingAssessedTax` → `SalesRevenueNet` → `RevenuesNetOfInterestExpense`；IFRS `Revenue` → `RevenueFromContractsWithCustomers`；**合并口径校验**见表下（2026-12-20 修订） | TTM：最近 10-K 年度值 + 本年累计 − 上年同期累计；最近一期就是年报时取年报值 | — | `ttmEnd` | 不折算（原报告币种） | 任一项缺 → null；优先科目被勾稽否决、勾稽得上的科目凑不齐分量 → null |
 | `grossProfit` | `GrossProfit`；否则同期 `revenue − CostOfRevenue`（或 `CostOfGoodsAndServicesSold`） | 同上 | — | `ttmEnd` | — | null |
 | `operatingIncome` | `OperatingIncomeLoss`；IFRS `ProfitLossFromOperatingActivities` | 同上 | — | `ttmEnd` | — | null |
 | `netIncome`（归母） | `NetIncomeLoss`；IFRS `ProfitLossAttributableToOwnersOfParent` | 同上 | — | `ttmEnd` | — | null；≤ 0 置 `LOSS` |
@@ -295,6 +298,16 @@ export interface FundamentalsFile {
 | `pe`、`ps`、`pb` | — | `mcap ÷ (netIncome / revenue / equity × fx(报告币种→报价币种))` | TTM / TTM / 最近一期 | 报价日 | 报价日 | 分母 ≤ 0 → null（PE 置 `LOSS`、PB 置 `NEG_EQUITY`） |
 | `evEbit` | — | `EV = mcap + (totalDebt + preferred + minority − cashAndSti) × fx`；`EV ÷ (operatingIncome × fx)` | EBIT 取 TTM 营业利润 | 报价日 | 报价日 | 任一缺、EBIT ≤ 0、`FINANCIAL` → null |
 | `fcfYield`、`divYield` | — | `fcf × fx ÷ mcap`、`dividendsPaid × fx ÷ mcap` | — | 报价日 | 报价日 | 任一缺 → null |
+
+**营收合并口径校验**（2026-12-20 复审修订，`fields.mjs` 的 `totals` / `ties`）：
+
+- 起因：NetApp 2026 年 6 月的 10-K 起另报 `Revenues`，数值是分部栏（FY2026 6,237 百万），损益表合计「Net revenues」6,925 百万挂在 `RevenueFromContractWithCustomerExcludingAssessedTax`；按原优先级取到分部值，TTM 少 9.6%。
+- 总额科目（`totals`）：`Revenues`、`RevenueFromContractWithCustomerExcludingAssessedTax`、`SalesRevenueNet`；IFRS `Revenue`、`RevenueFromContractsWithCustomers`。同一期间（起止日相同）两个总额科目都有值、相差超过 0.05% 时，用同期损益表勾稽判断哪个是合并合计：
+  - **强勾稽**：`OperatingIncomeLoss + CostsAndExpenses` 或 `OperatingIncomeLoss + OperatingExpenses` 等于某个候选——整张损益表闭合，该候选就是合计；
+  - **弱勾稽**：`GrossProfit + CostOfRevenue`（或 `CostOfGoodsAndServicesSold`；IFRS `GrossProfit + CostOfSales`）等于某个候选——它是算毛利用的那行，可能是不含其他收入的净销售额（Dollar Tree），所以只用来否决**比它小**的候选（分部或口径更窄的值）。
+- 优先科目的任一 TTM 分量被否决时，换下一个总额科目；一旦有科目被否决，非总额的后备科目（`…IncludingAssessedTax`、`RevenuesNetOfInterestExpense`）不再尝试，勾稽得上的科目凑不齐三个分量时 TTM 为 null（范围无法确认，不估算）。年报值（`revenueFy0..3`）逐年同样处理，被否决又没有可确认的替代时那一年为 null。
+- **没有勾稽证据时沿用上面的优先级，不改口径、也不置空。** 不用「取较大者」：Williams、Devon、Ares 的合同收入大于含衍生品损益或业绩分成冲回的总营收，取大会出错；也不用「无证据即置空」：首跑实测会让沃尔玛、雪佛龙、大都会人寿等约 120 家的正确营收变空。
+- 不针对任何一家发行人写特例。
 
 **通用规则**：
 
