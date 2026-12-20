@@ -33,8 +33,8 @@ export function daysBetween(from: Day, to: Day): number {
 /** 第 k 次检查日（k 从 0 起），总从原锚点算，不累加 */
 export const occurrence = (r: Pick<ReviewSchedule, 'anchor' | 'intervalMonths'>, k: number): Day => addMonths(r.anchor, k * r.intervalMonths)
 
-/** .ics 导出的有限序列：未来两年（季度 8 次、半年 4 次） */
-export const exportCount = (intervalMonths: 3 | 6): number => (intervalMonths === 3 ? 8 : 4)
+/** .ics 导出的有限序列：每月导一年（12 次），季度、半年导两年（8 次、4 次） */
+export const exportCount = (intervalMonths: 1 | 3 | 6): number => (intervalMonths === 1 ? 12 : intervalMonths === 3 ? 8 : 4)
 
 export interface ReviewStatus {
   /** 最近一次已过（含今天）且未完成的检查日；只给一条 */

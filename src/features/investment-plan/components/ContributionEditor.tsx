@@ -1,11 +1,55 @@
-import React, { useState } from 'react'
+import React, { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { chapterHref, REF } from '../../invest-start/content'
 import { isAnchorDay } from '../../invest-start/validation'
 import { normalizeYuanInput } from '../money'
 import type { PlanPatchFn } from '../patchTypes'
 import { contributionDue, contributionNext } from '../schedule'
+import { contributionCheck, type MonthCheck } from '../contributionCheck'
+import { readBook } from '../../return-attribution/book'
 import type { Contribution, Day, PlanDocument } from '../types'
+
+const fenText = (fen: bigint): string => {
+  const abs = fen < 0n ? -fen : fen
+  return (fen < 0n ? '−' : '') + (abs / 100n).toLocaleString('zh-CN') + ' 元'
+}
+
+/** 近 6 个月：计划应投 vs 收益账本实际入金。只读，不认领、不改账本 */
+function ContributionCheck({ doc, today }: { doc: PlanDocument; today: Day }): JSX.Element | null {
+  const rows = useMemo<MonthCheck[] | null>(() => {
+    if (!doc.contributions.some(c => c.enabled)) return null
+    let entries = null
+    try {
+      const book = readBook(today)
+      if (!book.error && book.raw !== null) entries = book.ledger.entries
+    } catch { /* 读不到账本就只列预计 */ }
+    return contributionCheck(doc.contributions, entries, today)
+  }, [doc.contributions, today])
+  if (!rows) return null
+  const noLedger = rows.every(r => r.depositFen === null)
+  return (
+    <div className="ip-contrib-check">
+      <h3 className="ip-h3">近 6 个月：预算与实际入金</h3>
+      <p className="ip-muted">实到取收益账本里的「入金」（按当日汇率折人民币），分红、换汇和卖出回款不算外部投入。{noLedger && '这个浏览器里还没有收益账本，实到暂缺。'}</p>
+      <table className="ip-table">
+        <thead><tr><th scope="col">月份</th><th scope="col">计划应投</th><th scope="col">实际入金</th><th scope="col">差额</th></tr></thead>
+        <tbody>
+          {rows.map(r => {
+            const diff = r.depositFen === null ? null : r.depositFen - r.expectedFen
+            return <tr key={r.month}>
+              <th scope="row">{r.month}</th>
+              <td>{r.expectedFen ? fenText(r.expectedFen) : '—'}</td>
+              <td>{r.depositFen === null ? '待补' : fenText(r.depositFen)}{r.withdrawFen ? `（出金 ${fenText(r.withdrawFen)}）` : ''}</td>
+              <td data-tone={diff === null || !r.expectedFen ? undefined : diff < 0n ? 'short' : 'ok'}>
+                {diff === null || (!r.expectedFen && !r.depositFen) ? '—' : diff === 0n ? '持平' : (diff > 0n ? '多 ' : '少 ') + fenText(diff < 0n ? -diff : diff)}
+              </td>
+            </tr>
+          })}
+        </tbody>
+      </table>
+    </div>
+  )
+}
 
 export function ContributionEditor({
   doc,
@@ -121,6 +165,7 @@ export function ContributionEditor({
           )
         })}
       </ul>
+      <ContributionCheck doc={doc} today={today} />
       <label className="ip-field">
         <span>标签</span>
         <input value={label} onChange={e => setLabel(e.target.value)} />

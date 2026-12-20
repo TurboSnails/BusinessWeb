@@ -17,6 +17,9 @@ const newId = (): string => {
 const pageUrl = (): string => publicPageUrl(window.location.origin, import.meta.env.BASE_URL ?? '/', SITE_ORIGIN)
 
 /** 检查日：季度 / 半年，首日限定每月 1—28 日；可导出 .ics。站内倒计时按本地日历日 */
+/** 新手页只提供季度与半年；类型上允许的每月（本机投资计划用）在这里按半年处理 */
+const newcomerInterval = (n?: number): 3 | 6 => (n === 3 ? 3 : 6)
+
 export function ReviewPanel({ review, today, onChange }: {
   review?: ReviewSchedule
   today: Day
@@ -25,7 +28,7 @@ export function ReviewPanel({ review, today, onChange }: {
   // 只有「改已有的检查日」需要 editing；没有检查日时表单总是显示（被清除或其他标签页删掉后也能马上重设）
   const [editing, setEditing] = useState(false)
   const [anchor, setAnchor] = useState(review?.anchor ?? '')
-  const [interval, setIntervalMonths] = useState<3 | 6>(review?.intervalMonths ?? 6)
+  const [interval, setIntervalMonths] = useState<3 | 6>(newcomerInterval(review?.intervalMonths))
   const [error, setError] = useState('')
   const [downloaded, setDownloaded] = useState(false)
   const [cancelled, setCancelled] = useState(false)
@@ -34,7 +37,7 @@ export function ReviewPanel({ review, today, onChange }: {
   const key = review ? `${review.id}|${review.anchor}|${review.intervalMonths}|${review.calendarSequence}` : ''
   useEffect(() => {
     setAnchor(review?.anchor ?? '')
-    setIntervalMonths(review?.intervalMonths ?? 6)
+    setIntervalMonths(newcomerInterval(review?.intervalMonths))
     setEditing(false)
     setError('')
     setDownloaded(false)
@@ -43,7 +46,7 @@ export function ReviewPanel({ review, today, onChange }: {
 
   const startEdit = (): void => {
     setAnchor(review?.anchor ?? '')
-    setIntervalMonths(review?.intervalMonths ?? 6)
+    setIntervalMonths(newcomerInterval(review?.intervalMonths))
     setError('')
     setEditing(true)
   }

@@ -46,7 +46,8 @@ export interface ReviewSchedule {
   id: string
   /** 首个检查日，日号限定 1–28，避开月末重复歧义 */
   anchor: Day
-  intervalMonths: 3 | 6
+  /** 新手页只给 3 / 6；本机投资计划另可选每月（1） */
+  intervalMonths: 1 | 3 | 6
   /** 已完成的具体计划日期 */
   completedDates: Day[]
   /** 每次改期递增，写入 .ics SEQUENCE */

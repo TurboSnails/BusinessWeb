@@ -369,7 +369,7 @@ function parsePlanReview(v: unknown, path: string, issues: ValidationIssue[]): P
     issues.push(issue(`${path}.anchor`, 'invalid-anchor'))
     return null
   }
-  if (v.intervalMonths !== 3 && v.intervalMonths !== 6) {
+  if (v.intervalMonths !== 1 && v.intervalMonths !== 3 && v.intervalMonths !== 6) {
     issues.push(issue(`${path}.intervalMonths`, 'invalid-interval'))
     return null
   }
@@ -673,6 +673,8 @@ export type DowngradePlanResult =
 /** 仅在 v3 新增信息都为空时生成 v2；否则明确拒绝，绝不静默删持仓或行业。 */
 export function downgradePlanDocumentToV2(doc: PlanDocument): DowngradePlanResult {
   if (doc.history.some(record => record.simulation)) return { ok: false, reason: 'v3-only-data' }
+  // 每月检查日（intervalMonths 1）是 2026-12-21 起新增，旧客户端只认 3 / 6
+  if (doc.review?.intervalMonths === 1) return { ok: false, reason: 'v3-only-data' }
   let lossless = true
   const strip = (row: Allocation | ResearchPosition): Record<string, unknown> => {
     if (row.holding !== null || row.exposure.sector !== null) lossless = false
@@ -701,6 +703,7 @@ export function downgradePlanDocumentToV2(doc: PlanDocument): DowngradePlanResul
 /** 仅在 v2 / v3 新增信息都为空时生成旧客户端可解析的 v1；否则明确拒绝。 */
 export function downgradePlanDocumentToV1(doc: PlanDocument): DowngradePlanResult {
   if (doc.history.some(record => record.simulation)) return { ok: false, reason: 'v3-only-data' }
+  if (doc.review?.intervalMonths === 1) return { ok: false, reason: 'v3-only-data' }
   // 用可变盒装，避免回调里赋值后 TS 仍把字面量收窄成 1
   const need = { v: 1 }
   const bump = (n: 2 | 3): void => {

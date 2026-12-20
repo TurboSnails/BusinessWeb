@@ -25,7 +25,8 @@ import '../features/invest-home/daily.css'
 const TopicDesk = React.lazy(() => import('../features/mid-term/TopicDesk'))
 
 const planSections = [
-  ['mandate', '市场信号'], ['position-rules', '仓位规则'], ['personal', '我的投资'], ['portfolio', '作者示例'],
+  // 2026-12-21 起先看自己的持仓与复查，再看市场与仓位规则
+  ['personal', '我的投资'], ['mandate', '市场信号'], ['position-rules', '仓位规则'], ['portfolio', '作者示例'],
 ] as const
 
 const icons: Record<string, LucideIcon> = {

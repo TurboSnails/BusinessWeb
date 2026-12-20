@@ -26,7 +26,7 @@ export function ReviewFlow({
 }): JSX.Element {
   const status = selectPlanStatus(doc, today)
   const alloc = selectAllocation(doc, today)
-  const [interval, setInterval] = useState<3 | 6>(doc.review?.intervalMonths ?? 6)
+  const [interval, setInterval] = useState<1 | 3 | 6>(doc.review?.intervalMonths ?? 6)
   const [mode, setMode] = useState<PlanReview['mode']>(doc.review?.mode ?? 'calendar-check-band-act')
   const [anchor, setAnchor] = useState(doc.review?.anchor ?? suggestAnchor(today, 6))
   const [outcome, setOutcome] = useState<'no-action' | 'cashflow' | 'adjusted' | 'deferred' | null>('no-action')
@@ -218,6 +218,17 @@ export function ReviewFlow({
             }}
           />
           <span>季度</span>
+        </label>
+        <label className="ip-check">
+          <input
+            type="radio"
+            checked={interval === 1}
+            onChange={() => {
+              setInterval(1)
+              setAnchor(suggestAnchor(today, 1))
+            }}
+          />
+          <span>每月</span>
         </label>
       </fieldset>
       <fieldset className="ip-fieldset">

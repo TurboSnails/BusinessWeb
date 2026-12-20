@@ -18,6 +18,7 @@ import { PortfolioView } from './PortfolioView'
 import { ReviewFlow } from './ReviewFlow'
 import { ContributionEditor } from './ContributionEditor'
 import { HistoryPanel } from './HistoryPanel'
+import { CheckDayGuide } from './CheckDayGuide'
 
 const areas = [
   ['home', '计划概览', LayoutDashboard],
@@ -69,6 +70,7 @@ function Overview({ doc, status, open, resume }: {
         <ClipboardList size={18} />上次进行到第 {doc.wizard.nextStep} 步 <b>继续向导</b><ChevronRight size={16} />
       </button>
     )}
+    <CheckDayGuide review={review} openReview={() => open('review')} />
     <section className="lp-snapshot" aria-label="已记录的计划数据">
       <button type="button" onClick={() => open('funding', 'budgets')}>
         <span>三笔预算合计 <ChevronRight size={16} /></span>

@@ -26,6 +26,15 @@ describe('planReviewStatus', () => {
     expect(done.next).toBe('2025-07-15')
   })
 
+  it('每月：逐月推进，完成后下一期是下个月同日', () => {
+    const monthly: PlanReview = { ...base, anchor: '2026-11-05', intervalMonths: 1 }
+    expect(planReviewStatus(monthly, '2026-12-21').due).toBe('2026-12-05')
+    const done = planReviewStatus({ ...monthly, completedDates: ['2026-12-05'] }, '2026-12-21')
+    expect(done.due).toBeUndefined()
+    expect(done.next).toBe('2027-01-05')
+    expect(done.daysToNext).toBe(15)
+  })
+
   it('闰年锚点 02-28', () => {
     const r: PlanReview = { ...base, anchor: '2024-02-28', intervalMonths: 3 }
     expect(planReviewStatus(r, '2024-05-28').due).toBe('2024-05-28')

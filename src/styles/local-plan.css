@@ -182,3 +182,17 @@
   background: var(--lp-green); color: white; padding: 10px 16px; border-radius: 10px;
   font-size: .92rem; pointer-events: none; white-space: nowrap;
 }
+
+/* 检查日动线（2026-12-21）：只在检查日窗口出现 */
+.lp-guide { margin-bottom: 16px; padding: 14px 16px; border: 1px solid var(--border-subtle); border-left: 4px solid #c27410; border-radius: 12px; background: var(--bg-card); }
+.lp-guide .ip-h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; }
+.lp-guide__steps { display: grid; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; counter-reset: guide; }
+.lp-guide__steps li { counter-increment: guide; }
+.lp-guide__steps :is(a, button) {
+  display: grid; grid-template-columns: 1.6em minmax(0, 1fr) auto; align-items: center; column-gap: 8px;
+  width: 100%; min-height: 44px; padding: 8px 10px; border: 0; border-radius: 9px;
+  background: var(--bg-primary); color: var(--text-primary); font: inherit; font-weight: 600; text-align: left; text-decoration: none; cursor: pointer;
+}
+.lp-guide__steps :is(a, button)::before { content: counter(guide); grid-row: 1 / span 2; color: #8b4a07; font-weight: 700; }
+.lp-guide__steps small { grid-column: 2; font-weight: 400; color: var(--text-secondary); font-size: 13px; }
+.lp-guide__steps :is(a, button):hover { background: var(--accent-soft); }

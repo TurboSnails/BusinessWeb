@@ -952,3 +952,5 @@
 }
 
 .investment-plan .ip-local-link { font-size: .86rem; margin-block: 12px; }
+.investment-plan .ip-contrib-check { margin: 12px 0 18px; }
+.investment-plan .ip-contrib-check td[data-tone=short] { color: #a43324; font-weight: 600; }

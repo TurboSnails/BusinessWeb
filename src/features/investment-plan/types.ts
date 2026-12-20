@@ -27,7 +27,8 @@ export type Budget = {
 export type PlanReview = {
   id: string
   anchor: Day
-  intervalMonths: 3 | 6
+  /** 1 = 每月（2026-12-21 起），3 = 季度，6 = 半年 */
+  intervalMonths: 1 | 3 | 6
   completedDates: Day[]
   calendarSequence: number
   mode: 'calendar-check-band-act' | 'calendar-rebalance'

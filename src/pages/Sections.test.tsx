@@ -38,13 +38,13 @@ afterEach(cleanup)
 const open = (url = '/invest') => render(<MemoryRouter initialEntries={[url]}><InvestHub /></MemoryRouter>)
 
 describe('InvestHub', () => {
-  it('首页直接展示市场和个人工具，作者组合置后，搜索不加载市场区', () => {
+  it('首页先展示个人工具再展示市场，作者组合置后，搜索不加载市场区', () => {
     const { container } = open()
     const market = container.querySelector('#invest-mandate')!
     const personal = container.querySelector('#invest-personal')!
     const portfolio = container.querySelector('#invest-portfolio')!
-    expect(market.compareDocumentPosition(personal) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
-    expect(personal.compareDocumentPosition(portfolio) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(personal.compareDocumentPosition(market) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(market.compareDocumentPosition(portfolio) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(market.querySelector('a[href="/invest/dashboard"]')).toBeTruthy()
     expect(market.querySelector('a[href="/invest/strategy"]')).toBeTruthy()
     expect(personal.querySelector('details')).toBeNull()
@@ -62,7 +62,7 @@ describe('InvestHub', () => {
   it('持仓分组可直接到仓位规则和个人工具，保留选定的市场', () => {
     const { container } = open('/invest?section=plan&market=cn')
     const nav = within(screen.getByRole('navigation', { name: '持仓与风控分组导航' }))
-    expect(nav.getAllByRole('link').map(a => a.textContent)).toEqual(['市场信号', '仓位规则', '我的投资', '作者示例'])
+    expect(nav.getAllByRole('link').map(a => a.textContent)).toEqual(['我的投资', '市场信号', '仓位规则', '作者示例'])
     const link = nav.getByRole('link', { name: '仓位规则' })
     expect(link.getAttribute('href')).toBe('/invest?section=plan&market=cn#invest-position-rules')
     fireEvent.click(link)
