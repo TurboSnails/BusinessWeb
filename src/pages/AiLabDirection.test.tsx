@@ -42,6 +42,17 @@ describe('AiLabDirection', () => {
     expect(screen.getByLabelText('匹配度 5/5')).toBeTruthy()
     expect(screen.getByRole('heading', { level: 2, name: '为什么做' })).toBeTruthy()
     expect(screen.getByRole('link', { name: /AI实验室/ }).getAttribute('href')).toBe('/ai')
+    // 头部一句话理由、状态和每周投入
+    const head = screen.getByRole('heading', { level: 1 }).closest('header') as HTMLElement
+    expect(within(head).getByText('程序员本行，第一个产品从书里长出来')).toBeTruthy()
+    expect(within(head).getByText('进行中')).toBeTruthy()
+    expect(within(head).getByText('每周 4 小时')).toBeTruthy()
+  })
+
+  it('Skills 工具库目录的「实验记录」跳到实验日志', () => {
+    const { container } = at('/ai/ai-skills')
+    const target = container.querySelector('#skill-experiment') as HTMLElement
+    expect(within(target).getByRole('heading', { level: 2, name: '实验日志' })).toBeTruthy()
   })
 
   it('有日志的方向显示日志', () => {

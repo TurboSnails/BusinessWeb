@@ -1,0 +1,428 @@
+/* 方向详情页 /ai/:slug。选择器全部挂在 .lab-dir 下，不改共享样式。 */
+
+.lab-dir {
+  overflow-x: clip;
+  min-width: 0;
+}
+
+.lab-dir__head {
+  margin-bottom: var(--space-6);
+}
+
+.lab-dir .page-head .lab-dir__reason {
+  margin: 0 0 var(--space-3);
+  max-width: 42em;
+  color: var(--text-primary);
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.lab-dir .page-head .lab-dir__note {
+  margin: 0 0 var(--space-3);
+  max-width: 42em;
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+
+.lab-dir__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.lab-dir__status {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.lab-dir__status--running {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.lab-dir__status--planned {
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+}
+
+.lab-dir__status--muted {
+  background: transparent;
+  border-color: var(--border-subtle);
+  color: var(--text-tertiary);
+}
+
+.lab-dir__hours {
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.lab-dir__overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  margin: 0 0 var(--space-7);
+}
+
+.lab-dir__why h2,
+.lab-dir__facts h2,
+.lab-dir__plan h2,
+.lab-dir__logs h2,
+.lab-dir__download h2,
+.lab-dir__avoid h2 {
+  margin: 0 0 var(--space-3);
+  font-size: 1.125rem;
+}
+
+.lab-dir__why p,
+.lab-dir__avoid p,
+.lab-dir__first p,
+.lab-dir__plan-card p,
+.lab-dir__download-card p {
+  margin: 0;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+.lab-dir__facts {
+  min-width: 0;
+  padding: var(--space-5);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.lab-dir__facts-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-1);
+  margin: 0 0 var(--space-4);
+}
+
+.lab-dir__facts-list dt {
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+}
+
+.lab-dir__facts-list dd {
+  margin: 0 0 var(--space-2);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.lab-dir__facts-list dd:last-of-type {
+  margin-bottom: 0;
+}
+
+.lab-dir__facts-list:last-child {
+  margin-bottom: 0;
+}
+
+.lab-dir__first {
+  padding: var(--space-4);
+  background: var(--accent-soft);
+  border-radius: var(--radius-sm);
+}
+
+.lab-dir__first h2 {
+  margin: 0 0 var(--space-2);
+  color: var(--accent-ink);
+  font-size: 1rem;
+}
+
+.lab-dir__avoid {
+  margin: 0 0 var(--space-7);
+  padding: var(--space-5);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.lab-dir__avoid p {
+  color: var(--text-secondary);
+}
+
+.lab-dir__plan,
+.lab-dir__logs,
+.lab-dir__download {
+  margin: 0 0 var(--space-7);
+}
+
+.lab-dir__hint {
+  margin: 0 0 var(--space-4);
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+
+.lab-dir__plan-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  margin: 0 0 var(--space-5);
+  padding: 0;
+  list-style: none;
+}
+
+.lab-dir__plan-card {
+  min-width: 0;
+  padding: var(--space-4);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.lab-dir__plan-card h3 {
+  margin: 0 0 var(--space-2);
+  color: var(--accent-ink);
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.lab-dir__cautions-title {
+  margin: 0 0 var(--space-3);
+  color: var(--warm-ink);
+  font-size: 1rem;
+}
+
+.lab-dir__cautions {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lab-dir__cautions li {
+  margin: 0 0 var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-left: 3px solid var(--accent-warm);
+  background: var(--accent-warm-soft);
+  color: var(--warm-ink);
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.lab-dir__cautions li:last-child {
+  margin-bottom: 0;
+}
+
+.lab-dir__empty {
+  margin: 0;
+  padding: var(--space-5);
+  border: 1px dashed var(--border-subtle);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.lab-dir__timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lab-dir__timeline li {
+  display: grid;
+  grid-template-columns: 6.6rem 0.75rem minmax(0, 1fr);
+  column-gap: var(--space-3);
+  align-items: stretch;
+}
+
+.lab-dir__timeline-date,
+.lab-dir__timeline-body {
+  align-self: start;
+}
+
+.lab-dir__timeline-date {
+  padding-top: 2px;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.lab-dir__timeline-rail {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  min-height: 100%;
+}
+
+.lab-dir__timeline-rail::before {
+  content: "";
+  position: absolute;
+  top: 0.45rem;
+  bottom: 0;
+  width: 2px;
+  background: color-mix(in srgb, var(--text-tertiary) 42%, var(--border-subtle));
+}
+
+.lab-dir__timeline li:last-child .lab-dir__timeline-rail::before {
+  bottom: auto;
+  height: 0.45rem;
+}
+
+.lab-dir__timeline-rail::after {
+  content: "";
+  position: relative;
+  z-index: 1;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-top: 0.35rem;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius-full);
+  background: var(--bg-card);
+}
+
+.lab-dir__timeline-body {
+  min-width: 0;
+  padding-bottom: var(--space-5);
+}
+
+.lab-dir__timeline li:last-child .lab-dir__timeline-body {
+  padding-bottom: 0;
+}
+
+.lab-dir__timeline-did {
+  margin: 0 0 var(--space-1);
+  font-weight: 650;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.lab-dir__timeline-result {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.lab-dir__download-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-5);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.lab-dir__download-tag {
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+}
+
+.lab-dir__download-card h3 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.lab-dir__download-card p {
+  color: var(--text-secondary);
+}
+
+.lab-dir__download-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.lab-dir__download-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px var(--space-4);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-md);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  text-decoration: none;
+  font-size: 0.9375rem;
+}
+
+.lab-dir__download-btn:hover {
+  background: var(--bg-card);
+}
+
+.lab-dir .dropshipping-strategy {
+  margin: 0 0 var(--space-7);
+}
+
+.lab-dir .hub-jump-nav,
+.lab-dir .hub-group,
+.lab-dir .skill-install {
+  max-width: 100%;
+}
+
+@media (min-width: 640px) {
+  .lab-dir__plan-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  .lab-dir__facts-list {
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: var(--space-2) var(--space-4);
+  }
+
+  .lab-dir__facts-list dd {
+    margin-bottom: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .lab-dir__overview {
+    grid-template-columns: minmax(0, 1.15fr) minmax(16rem, 0.85fr);
+    align-items: start;
+  }
+
+  .page--reading.lab-dir .lab-dir__facts-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-1);
+  }
+
+  .page--reading.lab-dir .lab-dir__facts-list dd {
+    margin-bottom: var(--space-2);
+  }
+
+  .page--reading.lab-dir .lab-dir__facts-list dd:last-of-type {
+    margin-bottom: 0;
+  }
+
+  .lab-dir__overview--solo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lab-dir__plan-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .lab-dir__timeline li {
+    grid-template-columns: 5.6rem 0.75rem minmax(0, 1fr);
+    column-gap: var(--space-2);
+  }
+
+  .lab-dir__facts,
+  .lab-dir__download-card,
+  .lab-dir__avoid {
+    padding: var(--space-4);
+  }
+}
