@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
 import OnePersonCompany from './OnePersonCompany'
-import { COURSE_STAGES, OPC_WEEKS_DONE, currentStage, weekState } from '../data/onePersonCompany'
+import { COURSE_STAGES, OPC_WEEKS_DONE, courseStatus, currentStage, weekState } from '../data/onePersonCompany'
 
 const wrap = () => render(<MemoryRouter><OnePersonCompany /></MemoryRouter>)
 
@@ -21,6 +21,18 @@ describe('onePersonCompany 数据', () => {
     expect(currentStage(4).no).toBe(2)
     expect(currentStage(24).no).toBe(6)
   })
+
+  it('课程状态：以记录日期为准，过期提示，结课不出现 25/24', () => {
+    const fresh = courseStatus('2026-12-10', 4, '2026-12-08')
+    expect(fresh.next?.week).toBe(5)
+    expect(fresh.stale).toBe(false)
+    expect(courseStatus('2026-12-21', 4, '2026-12-08').stale).toBe(true)
+    const done = courseStatus('2027-06-01', 24, '2027-05-01')
+    expect(done.finished).toBe(true)
+    expect(done.next).toBeNull()
+    expect(done.stale).toBe(false)
+    expect(courseStatus('2026-12-21', 30, '2026-12-08').done).toBe(24)
+  })
 })
 
 describe('OnePersonCompany 页面', () => {
@@ -28,7 +40,8 @@ describe('OnePersonCompany 页面', () => {
     wrap()
     expect(screen.getByRole('heading', { level: 1, name: '我的一人公司' })).toBeTruthy()
     expect(screen.getByRole('link', { name: '自由之路' }).getAttribute('href')).toBe('/life')
-    expect(screen.getByText(/这周在学「视觉设计与审美」/)).toBeTruthy()
+    expect(screen.getByText(/「视觉设计与审美」/)).toBeTruthy()
+    expect(screen.queryByText(/这周在学/)).toBeNull()
   })
 
   it('三样东西、六个方向、商机雷达、六道关、五个证据标签都在', () => {

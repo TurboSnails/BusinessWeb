@@ -167,6 +167,49 @@
   color: var(--text-secondary);
 }
 
+.life-route__goal {
+  margin-top: 6px;
+}
+
+.life-route__goal .lab-bar {
+  display: block;
+  width: 100%;
+  max-width: 180px;
+  margin: 4px 0;
+}
+
+.life-route__links a {
+  color: var(--hub-link);
+}
+
+.life-route .life-route__plan {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.8125rem;
+  color: var(--hub-link);
+}
+
+.life-route__toggle {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.8125rem;
+  color: var(--hub-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.life-route .life-route__scope {
+  font-size: 0.75rem;
+}
+
+.life-path__note {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+
 /* 自由之路 · 一人公司卡片 */
 .life-company__roles {
   display: grid;

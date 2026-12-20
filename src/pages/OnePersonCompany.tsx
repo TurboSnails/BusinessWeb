@@ -4,13 +4,14 @@ import { ArrowLeft } from 'lucide-react'
 import '../styles/hub-pages.css'
 import '../styles/one-person-company.css'
 import { AnchorNav, Note, Page } from '../components/ui'
+import { localDay } from '../utils/date'
 import {
   ADVANTAGES, BUSINESS_LINES, CAPABILITY_GAP, COURSE_STAGES, DAILY_HOURS, DEMAND_TRIAL, DEMAND_TRIAL_BUDGET,
   DEMAND_TRIAL_GUESSES, DEMAND_TRIAL_SOURCES, DEMAND_TRIAL_STEPS, DESK_NOTES, EVIDENCE_TAGS, FOUR_WEEK_PLAN,
-  HALF_YEAR_TARGETS, MINDSET_SHIFT, OPC_TOTAL_WEEKS, OPC_WEEKS_DONE, OPPORTUNITY_FLOW, OPPORTUNITY_NOTE,
+  HALF_YEAR_TARGETS, MINDSET_SHIFT, OPPORTUNITY_FLOW, OPPORTUNITY_NOTE,
   OPPORTUNITY_SCORE, PIPELINE_STEPS, PRINCIPLES, PROJECT_LAYERS, QUALITY_GATES, QUANT_CHECKLIST, RISKS,
-  STRATEGY_CREED, STRATEGY_V1, STRATEGY_VERSION, THIS_WEEK, THREE_ROLES, TIME_SHARES, WEEKLY_REVIEW, YEAR_GOALS,
-  YEAR_GOALS_NOTE, currentStage, weekState,
+  STRATEGY_CREED, STRATEGY_V1, STRATEGY_VERSION, THREE_ROLES, TIME_SHARES, WEEKLY_REVIEW, YEAR_GOALS,
+  YEAR_GOALS_NOTE, courseStatus, currentStage, weekState,
 } from '../data/onePersonCompany'
 
 const SECTIONS = [
@@ -45,6 +46,7 @@ function hours(pct: number): string {
 
 export default function OnePersonCompany(): JSX.Element {
   const stage = currentStage()
+  const course = courseStatus(localDay())
   return (
     <Page className="hub-page opc-page">
       <Link className="opc-back" to="/life"><ArrowLeft size={16} aria-hidden="true" />自由之路</Link>
@@ -52,14 +54,14 @@ export default function OnePersonCompany(): JSX.Element {
         <h1 data-scene="journey">我的一人公司</h1>
         <p>建立一家低固定成本、多项目探索、由 AI 驱动的个人商业公司。上班是为了有一天不上班；真到了那一天，时间要去哪儿？我不想等攒够钱才想——不辞职，每周挤出 8–10 小时，花 24 周学三样东西，把自己会的事慢慢变成品牌、产品和一点点收入。</p>
         <Note>
-          <p>现在是第 {OPC_WEEKS_DONE + 1} 周，一个客户都还没有。战略 {STRATEGY_VERSION}（2026-12-13）写的是打算，不是成绩；走到哪、卡在哪，我会回来照实改。</p>
+          <p>截至 {course.asOf} 已上完 {course.done} 课，一个客户都还没有。战略 {STRATEGY_VERSION}（2026-12-13）写的是打算，不是成绩；走到哪、卡在哪，我会回来照实改。</p>
         </Note>
       </header>
 
       <section className="opc-journey" aria-label="24 周走到哪了">
         <p className="opc-journey__now">
-          <strong>第 {OPC_WEEKS_DONE + 1} 周</strong>
-          <span>这周在学「{THIS_WEEK.title}」：{THIS_WEEK.doing}</span>
+          <strong>{course.next ? `下一课 · 第 ${course.next.week} 周` : '已结课'}</strong>
+          <span>{course.next ? <>「{course.next.title}」：{course.nextDoing ?? course.next.task}</> : '24 课已全部上完。'}{course.stale && <>（进度记录于 {course.asOf}，之后还没更新）</>}</span>
         </p>
         <ol className="opc-dots">
           {COURSE_STAGES.map(s => (
@@ -71,7 +73,7 @@ export default function OnePersonCompany(): JSX.Element {
             </li>
           ))}
         </ol>
-        <p className="opc-journey__count">已走 {OPC_WEEKS_DONE} 周，还有 {OPC_TOTAL_WEEKS - OPC_WEEKS_DONE} 周</p>
+        <p className="opc-journey__count">已上完 {course.done} 课，还剩 {course.total - course.done} 课</p>
       </section>
 
       <AnchorNav items={SECTIONS} label="本页目录" classPrefix="opc-toc" />

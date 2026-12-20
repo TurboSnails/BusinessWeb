@@ -1,15 +1,21 @@
-import React from 'react'
+import React, { useMemo, useState } from 'react'
 import { ArrowRight, Map, Footprints, Sunrise, Video, NotebookPen, BriefcaseBusiness } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import '../styles/hub-pages.css'
 import '../styles/lab-paths.css'
 import { Fold, InkHero, Note, Page } from '../components/ui'
-import { COURSE_STAGES, DESK_NOTES, OPC_TOTAL_WEEKS, OPC_WEEKS_DONE, THIS_WEEK, THREE_ROLES, currentStage } from '../data/onePersonCompany'
+import { buildRisk } from '../features/invest-desk/riskModel'
+import { selectPlanStatus } from '../features/investment-plan/selectors'
+import { usePlan } from '../features/investment-plan/usePlan'
+import { freedomProgress } from '../features/life/freedomProgress'
+import { WeeklyReview } from '../features/life/WeeklyReview'
+import { localDay } from '../utils/date'
+import { COURSE_STAGES, DESK_NOTES, OPC_TOTAL_WEEKS, OPC_WEEKS_DONE, THREE_ROLES, courseStatus, currentStage } from '../data/onePersonCompany'
 
 /** 整条路：只有「现在」一站在进行，工作和一人公司是同一阶段里的两条并行线 */
-const ROUTE: readonly { name: string; note: string; now?: boolean }[] = [
-  { name: '现在', note: `全职工作攒本金，同时每周 8–10 小时试做一人公司（第 ${OPC_WEEKS_DONE + 1} / ${OPC_TOTAL_WEEKS} 周）`, now: true },
-  { name: '本金到 400 万', note: '这是我个人的目标，计划中' },
+const ROUTE: readonly { name: string; note: string; now?: boolean; goal?: boolean }[] = [
+  { name: '现在', note: `全职工作攒本金，同时每周 8–10 小时试做一人公司（已上完 ${OPC_WEEKS_DONE} / ${OPC_TOTAL_WEEKS} 课）`, now: true },
+  { name: '本金到 400 万', note: '这是我个人的目标，计划中', goal: true },
   { name: '离开全职工作', note: '计划中 · 前三个月只休息' },
   { name: '自由生活第一年', note: '计划中 · 让有生命力的事自然长大' },
 ]
@@ -30,6 +36,7 @@ const FUTURE: readonly { title: string; desc: string }[] = [
 
 function CompanyCard(): JSX.Element {
   const stage = currentStage()
+  const course = courseStatus(localDay())
   return (
     <section className="life-section life-company" aria-labelledby="life-company-title">
       <div className="life-section__head">
@@ -37,11 +44,11 @@ function CompanyCard(): JSX.Element {
         <p className="life-section__desc">如果有一天不用上班，我想把时间花在哪里？我给自己 24 周，试着把一个想法做成有人愿意用的产品。</p>
       </div>
       <div className="life-company__progress">
-        <p><strong>第 {OPC_WEEKS_DONE + 1} / {OPC_TOTAL_WEEKS} 周</strong> · 第 {stage.no} 阶段「{stage.title}」</p>
-        <progress className="lab-bar" aria-label="课程进度" value={OPC_WEEKS_DONE} max={OPC_TOTAL_WEEKS} />
-        <p className="lab-bar__cap">已上完 {OPC_WEEKS_DONE} 周</p>
+        <p><strong>已上完 {course.done} / {course.total} 课</strong>{!course.finished && <> · 第 {stage.no} 阶段「{stage.title}」</>}</p>
+        <progress className="lab-bar" aria-label="课程进度" value={course.done} max={course.total} />
+        <p className="lab-bar__cap">进度记录于 {course.asOf}{course.stale && '，之后还没更新'}</p>
       </div>
-      <p className="life-company__week">这周在学「{THIS_WEEK.title}」。{THIS_WEEK.doing}</p>
+      <p className="life-company__week">{course.next ? <>下一课「{course.next.title}」。{course.nextDoing ?? course.next.task}</> : '24 课已全部上完。'}</p>
       <Note className="life-company__note" label="贴在桌前的话"><p>{DESK_NOTES[0]}</p></Note>
       <Fold summary="24 周课程概览：三个角色与六个阶段">
         <ol className="life-company__roles" aria-label="只学三样东西">
@@ -59,6 +66,43 @@ function CompanyCard(): JSX.Element {
       </Fold>
       <p className="life-actions"><Link className="tool-btn tool-btn--primary" to="/life/one-person-company">翻开我的一人公司笔记 →</Link></p>
     </section>
+  )
+}
+
+/** 本金靠投资计划按期核对：只给检查日，不给金额；没有本机计划就指去建立 */
+function PlanCheck(): JSX.Element {
+  const { snapshot } = usePlan()
+  const doc = snapshot.document
+  const line = !doc
+    ? '还没有本机投资计划'
+    : (() => {
+      const status = selectPlanStatus(doc, localDay())
+      if (!doc.review) return '投资计划还没设检查日'
+      return status.review.due ? `投资计划检查日 ${status.review.due} 已到` : `下次投资计划检查日 ${status.review.next}`
+    })()
+  return <Link className="life-route__plan" to="/invest/my-plan?view=local">{line} →</Link>
+}
+
+/**
+ * 本金目标的本机进度：只读浏览器里的收益账本，只给百分比，金额留在账本页。
+ * 目标公开写着 400 万，百分比也能反推出资产，所以默认收起，本人点开才算；不记住展开状态。
+ */
+function GoalProgress(): JSX.Element {
+  const [open, setOpen] = useState(false)
+  const progress = useMemo(() => (open ? freedomProgress(buildRisk(localDay())) : null), [open])
+  return (
+    <span className="life-route__goal">
+      {progress ? <>
+        {progress.status === 'ok' && <progress className="lab-bar" aria-label="本金目标进度" value={Math.min(progress.ratio, 1)} max={1} />}
+        <span aria-live="polite">{progress.text}</span>
+        {progress.status === 'ok' && <span className="life-route__scope">只算收益账本里的证券和现金，账外存款、应急金和负债不在内。</span>}
+        <button type="button" className="life-route__toggle" onClick={() => setOpen(false)}>收起</button>
+      </> : <button type="button" className="life-route__toggle" onClick={() => setOpen(true)}>查看本机进度</button>}
+      <span className="life-route__links">
+        <Link to="/invest/returns">收益账本</Link> · <Link to="/money-freedom">算算我的自由数字</Link>
+      </span>
+      <PlanCheck />
+    </span>
   )
 }
 
@@ -80,16 +124,20 @@ export default function LifeLab(): JSX.Element {
           <li key={r.name} className={r.now ? 'is-now' : 'is-plan'} aria-current={r.now ? 'step' : undefined}>
             <strong>{r.name}</strong>
             <span>{r.note}</span>
+            {r.goal && <GoalProgress />}
           </li>
         ))}
       </ol>
 
       <CompanyCard />
 
+      <WeeklyReview today={localDay()} />
+
       <div className="lab-paths">
         <section className="lab-path" aria-labelledby="life-dual-track-title">
           <h2 id="life-dual-track-title"><Map aria-hidden="true" />双线职业计划</h2>
           <p>回国后，我计划找一份远程 AI 内容工程工作，同时用业余时间做财经内容、原创音乐 MV 和 AI 漫剧。</p>
+          <p className="life-path__note">还没开始。它和一人公司用的是同一份业余时间：准备期按每周 15–20 小时写，现在一人公司是 8–10 小时，两份计划不能同时照做，启动前要先定谁先。</p>
           <p className="life-actions"><Link className="tool-btn tool-btn--primary" to="/life/dual-track">看 12 个月路线 →</Link></p>
         </section>
 

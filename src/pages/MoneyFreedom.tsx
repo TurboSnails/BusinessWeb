@@ -3,6 +3,8 @@ import { Calculator, Copy, RotateCcw } from 'lucide-react'
 import { Page } from '../components/ui'
 import { PageTitle } from '../components/ui/PageTabs'
 import { calcFreedom, calcProgress, fourPercentRule, TEMPLATES, wan, type FreedomInput } from '../features/money-freedom/model'
+import { buildRisk } from '../features/invest-desk/riskModel'
+import { localDay } from '../utils/date'
 import '../styles/money-freedom.css'
 
 type Raw = Record<'monthly' | 'years' | 'childCost' | 'children' | 'health' | 'major' | 'age' | 'savings' | 'income' | 'rate', string>
@@ -50,12 +52,26 @@ export default function MoneyFreedom(): JSX.Element {
     try { await navigator.clipboard.writeText(summary()); setNotice('已复制到剪贴板。') } catch { setNotice('浏览器不允许写入剪贴板，请手动复制。') }
   }
 
+  // 现有储蓄从本机收益账本读一次、换成万元填入；只在点按钮时读，不写回账本，也不放进地址栏
+  const fillFromLedger = () => {
+    const risk = buildRisk(localDay())
+    if (risk.status !== 'ok') {
+      setNotice(risk.status === 'empty' ? '这个浏览器里还没有收益账本。' : '收益账本估值不完整，补齐后再试。')
+      return
+    }
+    setRaw(cur => ({ ...cur, savings: (Number(risk.total) / 1e6).toFixed(1) }))
+    setNotice(`已按收益账本 ${risk.asOf} 的总值填入（证券＋现金，不含账外存款）。`)
+  }
+  const months = 12 * input.years
+  const dailyFormula = `${months.toLocaleString('zh-CN')}X`
+  const ruleDiff = rule - result.daily
+
   const parts: Array<[string, number]> = [['日常生活', result.daily], ['养孩子', result.children], ['健康', result.health], ['重大投入', result.major]]
 
   return <Page className="mf-page">
     <PageTitle>财富自由计算器</PageTitle>
     <div className="page-toolbar">
-      <span className="page-toolbar__note">多少钱可以财富自由？公式：480X + K×n + M + H。纯本地计算，不会上传任何输入。</span>
+      <span className="page-toolbar__note">多少钱可以财富自由？公式：12×年数×X + K×n + M + H（年数 40 时就是 480X）。纯本地计算，不会上传任何输入。</span>
     </div>
 
     <section className="mf-card">
@@ -70,7 +86,7 @@ export default function MoneyFreedom(): JSX.Element {
           <small>{f.hint}</small></label>)}
       </div>
       <div className="mf-total" aria-live="polite">
-        <small>这辈子大约要准备</small>
+        <small>这辈子大约要准备（日常生活按 {dailyFormula}）</small>
         <strong>{result.total > 0 ? `${wan(result.total)}元` : '—'}</strong>
         <ul>{parts.map(([name, v]) => <li key={name}><span>{name}</span><b>{wan(v)}</b></li>)}</ul>
       </div>
@@ -80,7 +96,8 @@ export default function MoneyFreedom(): JSX.Element {
       <div className="mf-heading"><div><h2>离自由还有多远</h2><p>每月能存下 = 月收入 − 月开销；收益率按复利逐月计算，不含通胀。</p></div></div>
       <div className="mf-form">
         <label>龄 当前年龄（岁）<input type="number" min="0" value={raw.age} onChange={e => set('age', e.target.value)} placeholder="—" /></label>
-        <label>存 现有储蓄与投资（万元）<input type="number" min="0" value={raw.savings} onChange={e => set('savings', e.target.value)} placeholder="—" /></label>
+        <label>存 现有储蓄与投资（万元）<input type="number" min="0" value={raw.savings} onChange={e => set('savings', e.target.value)} placeholder="—" />
+          <small><button type="button" className="mf-link" onClick={fillFromLedger}>用收益账本的总值填入</button></small></label>
         <label>薪 税后月收入（元/月）<input type="number" min="0" step="100" value={raw.income} onChange={e => set('income', e.target.value)} placeholder="—" /></label>
         <label>% 预期年化收益（%）<input type="number" min="0" step="0.5" value={raw.rate} onChange={e => set('rate', e.target.value)} />
           <small>存款类 1–2%，保守投资约 3%，0 表示只存不投</small></label>
@@ -99,8 +116,8 @@ export default function MoneyFreedom(): JSX.Element {
 
     <section className="mf-card">
       <h2>另一种算法：4% 法则</h2>
-      <p className="mf-note">年开销 × 25 = 300X。假设每年取出本金的 4% 可以永续，前提是投资长期跑赢 4% 加通胀。</p>
-      <p className="mf-rule">按你的月开销：<strong>{input.monthly > 0 ? `${wan(rule)}元` : '—'}</strong>{input.monthly > 0 && result.total > 0 && `（比 480X 口径少 ${wan(Math.max(0, result.total - rule))}）`}</p>
+      <p className="mf-note">年开销 × 25 = 300X。假设每年取出本金的 4% 可以永续，前提是投资长期跑赢 4% 加通胀。它只管日常开销，所以下面只和上面的「日常生活」一项（{dailyFormula}）比。</p>
+      <p className="mf-rule">按你的月开销：<strong>{input.monthly > 0 ? `${wan(rule)}元` : '—'}</strong>{input.monthly > 0 && result.daily > 0 && (Math.abs(ruleDiff) < 0.05 ? `（与 ${dailyFormula} 口径相同）` : `（比 ${dailyFormula} 口径${ruleDiff > 0 ? '多' : '少'} ${wan(Math.abs(ruleDiff))}）`)}</p>
     </section>
 
     <div className="mf-actions">

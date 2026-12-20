@@ -6,6 +6,10 @@ export const OPC_AS_OF = '2026-12-13'
 export const STRATEGY_VERSION = 'V1.0'
 /** 已上完的课对应到第几周；第一阶段（第 1–4 周）已上完，下一课是第 5 周「视觉设计与审美」 */
 export const OPC_WEEKS_DONE = 4
+/** 上面这个课数最后一次核实的日期。页面只说「记录于某日已上完几课」，不把下一课说成「这周在学」 */
+export const OPC_PROGRESS_AS_OF = '2026-12-08'
+/** 记录超过这么多天没更新，页面提示进度待更新 */
+export const OPC_PROGRESS_STALE_DAYS = 10
 export const OPC_TOTAL_WEEKS = 24
 
 export interface Role {
@@ -420,4 +424,31 @@ export function weekState(week: number, weeksDone = OPC_WEEKS_DONE): 'done' | 'c
   if (week <= weeksDone) return 'done'
   if (week === weeksDone + 1) return 'current'
   return 'todo'
+}
+
+export interface CourseStatus {
+  done: number
+  total: number
+  finished: boolean
+  /** 下一课；全部上完时为 null */
+  next: CourseWeek | null
+  /** 下一课打算做什么：只有 THIS_WEEK 正好是下一课时才有 */
+  nextDoing: string | null
+  asOf: string
+  ageDays: number
+  stale: boolean
+}
+
+/** 课程进度的诚实读法：以带日期的已上完课数为准，下一课从大纲推出 */
+export function courseStatus(today: string, done = OPC_WEEKS_DONE, asOf = OPC_PROGRESS_AS_OF): CourseStatus {
+  const capped = Math.min(Math.max(done, 0), OPC_TOTAL_WEEKS)
+  const finished = capped >= OPC_TOTAL_WEEKS
+  const next = finished ? null : COURSE_STAGES.flatMap(s => s.weeks).find(w => w.week === capped + 1) ?? null
+  const ageDays = Math.max(0, Math.round((Date.parse(today) - Date.parse(asOf)) / 86400000))
+  return {
+    done: capped, total: OPC_TOTAL_WEEKS, finished, next,
+    nextDoing: next && THIS_WEEK.week === next.week ? THIS_WEEK.doing : null,
+    asOf, ageDays: Number.isFinite(ageDays) ? ageDays : 0,
+    stale: !finished && Number.isFinite(ageDays) && ageDays > OPC_PROGRESS_STALE_DAYS,
+  }
 }

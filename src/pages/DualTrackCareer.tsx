@@ -169,7 +169,7 @@ export default function DualTrackCareer(): JSX.Element {
         <p className="avs-p">{EXIT_NOTE}</p>
         <h3 className="opc-sub">必须明确的边界</h3>
         <p className="avs-p">{BOUNDARIES}</p>
-        <Note label="本周立即开始"><p>{THIS_WEEK}</p></Note>
+        <Note label="启动后的第一周"><p>{THIS_WEEK}</p></Note>
         <p className="opc-fine">{ASSUMPTIONS}</p>
       </section>
     </Page>

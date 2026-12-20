@@ -1,10 +1,14 @@
 import React from 'react'
-import { cleanup, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import type { RiskView } from '../features/invest-desk/riskModel'
 import LifeLab from './LifeLab'
 
-afterEach(cleanup)
+const risk = vi.hoisted(() => ({ view: { status: 'empty' } as RiskView }))
+vi.mock('../features/invest-desk/riskModel', () => ({ buildRisk: () => risk.view }))
+
+afterEach(() => { cleanup(); risk.view = { status: 'empty' } })
 
 const wrap = () => render(<MemoryRouter><LifeLab /></MemoryRouter>)
 
@@ -27,8 +31,10 @@ describe('LifeLab', () => {
 
   it('一人公司：周数、本周在学、详情链接；课程概览在折叠里', () => {
     const { container } = wrap()
-    expect(screen.getByText('第 5 / 24 周')).toBeTruthy()
-    expect(screen.getByText(/这周在学「视觉设计与审美」/)).toBeTruthy()
+    expect(screen.getByText('已上完 4 / 24 课')).toBeTruthy()
+    expect(screen.getByText(/下一课「视觉设计与审美」/)).toBeTruthy()
+    expect(screen.getByText(/进度记录于 2026-12-08/)).toBeTruthy()
+    expect(container.textContent).not.toMatch(/这周在学/)
     expect(screen.getByRole('link', { name: /一人公司笔记/ }).getAttribute('href')).toBe('/life/one-person-company')
     const fold = container.querySelector('#life-company-title')?.closest('section')?.querySelector('details.ss-fold') as HTMLDetailsElement
     expect(fold.open).toBe(false)
@@ -66,5 +72,27 @@ describe('LifeLab', () => {
     expect(screen.getByRole('heading', { name: /长期方向/ })).toBeTruthy()
     for (const name of ['运动', '冥想', '前端全栈', '读书与写作']) expect(screen.getByText(name)).toBeTruthy()
     expect(screen.getByText('计划，尚未发生')).toBeTruthy()
+  })
+
+  it('本金目标：默认收起；点开后没有账本只给说明，有账本显示百分比不显示金额', () => {
+    const { unmount } = wrap()
+    expect(screen.queryByText(/收益账本/, { selector: 'span[aria-live]' })).toBeNull()
+    expect(screen.getByRole('link', { name: '算算我的自由数字' }).getAttribute('href')).toBe('/money-freedom')
+    expect(screen.getByRole('link', { name: /还没有本机投资计划/ }).getAttribute('href')).toBe('/invest/my-plan?view=local')
+    fireEvent.click(screen.getByRole('button', { name: '查看本机进度' }))
+    expect(screen.getByText(/还没有收益账本/)).toBeTruthy()
+    unmount()
+    risk.view = {
+      status: 'ok', asOf: '2026-12-18', ageDays: 3, stale: false, total: 123456700n, securities: 0n, cash: 0n,
+      top: [], topShare: 0, cashShare: 0, flows: [], twr: null, xirr: null, shocks: [],
+    }
+    const { container } = wrap()
+    expect(screen.queryByRole('progressbar', { name: '本金目标进度' })).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: '查看本机进度' }))
+    expect(screen.getByText('账本里的资产已到 30.8% · 估值日 2026-12-18')).toBeTruthy()
+    expect(screen.getByRole('progressbar', { name: '本金目标进度' })).toBeTruthy()
+    expect(container.textContent).not.toMatch(/1,234|123\.4|万元/)
+    fireEvent.click(screen.getByRole('button', { name: '收起' }))
+    expect(screen.queryByRole('progressbar', { name: '本金目标进度' })).toBeNull()
   })
 })

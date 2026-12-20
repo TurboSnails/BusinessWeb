@@ -82,7 +82,7 @@ export const INVEST_DESKS: InvestDesk[] = [
           { path: '/invest/returns', label: '收益归因', short: '我的持仓、现金与收益对比', desc: '从本机流水核对本金、价差、分红、汇兑与税费，比较资金加权收益率 XIRR、时间加权收益率 TWR 和基准指数。' },
           { path: '/invest/portfolio-risk', label: '组合底层风险', short: '持仓穿透、行业集中与压力回放', desc: '按基金全持仓查看公司和行业集中度，比较跨市场重合与收益相关性，分解波动与回撤的风险贡献度，回放历史行情和汇率影响。' },
           { path: '/invest/decision-quality', label: '个人决策质量', short: '到期复查、财报验证和执行纪律', desc: '自动关联财报，验证营收、利润、现金流等投资假设。对照决策记录与证伪条件，追踪重复错误和改进办法。评估仅保存在本机。' },
-          { path: '/money-freedom', label: '财富自由计算器', short: '估算生活开支所需本金', desc: '480X + K×n + M + H 估算一生所需，结合储蓄与收益率推算自由年龄，并对照 4% 法则' },
+          { path: '/money-freedom', label: '财富自由计算器', short: '估算生活开支所需本金', desc: '12×年数×X + K×n + M + H 估算一生所需（默认 480X），结合储蓄与收益率推算自由年龄，并对照 4% 法则' },
         ],
       },
       {
