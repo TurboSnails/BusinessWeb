@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { FRED_USER_AGENT, isFredUrl, withFredUserAgent } from './fred-user-agent.mjs'
+import { FRED_USER_AGENT, alfredToFredCsv, alfredUrl, fredApiUrl, isFredUrl, observationsToCsv, withFredUserAgent } from './fred-user-agent.mjs'
 
 test('只识别 stlouisfed.org 及其子域', () => {
   assert.equal(isFredUrl('https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10'), true)
@@ -13,7 +13,7 @@ test('只识别 stlouisfed.org 及其子域', () => {
 test('FRED 请求强制换成自定义 UA，保留其他请求头；其他站点原样放行', async () => {
   const calls = []
   const fake = async (input, init) => { calls.push([input, init]); return { ok: true } }
-  const wrapped = withFredUserAgent(fake, { gapMs: 0 })
+  const wrapped = withFredUserAgent(fake, { gapMs: 0, apiKey: '' })
   await wrapped('https://fred.stlouisfed.org/graph/fredgraph.csv?id=X', { headers: { 'User-Agent': 'Mozilla/5.0', Accept: 'text/csv' } })
   const headers = calls[0][1].headers
   assert.equal(headers.get('user-agent'), FRED_USER_AGENT)
@@ -74,4 +74,75 @@ test('引入模块后全局 fetch 已包装', async () => {
   await import('./fred-user-agent.mjs')
   assert.equal(globalThis.fetch, before)
   assert.equal(withFredUserAgent(globalThis.fetch), globalThis.fetch)
+})
+
+test('有 key 时单序列 fredgraph.csv 改写为官方 API；批量、其他参数、ALFRED 不改写', () => {
+  const got = fredApiUrl('https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10&cosd=1989-01-01', 'k')
+  assert.equal(got.id, 'DGS10')
+  const api = new URL(got.api)
+  assert.equal(api.origin + api.pathname, 'https://api.stlouisfed.org/fred/series/observations')
+  assert.deepEqual(Object.fromEntries(api.searchParams), { series_id: 'DGS10', api_key: 'k', file_type: 'json', observation_start: '1989-01-01' })
+  assert.equal(fredApiUrl('https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10', ''), null)
+  assert.equal(fredApiUrl('https://fred.stlouisfed.org/graph/fredgraph.csv?id=A,B', 'k'), null)
+  assert.equal(fredApiUrl('https://fred.stlouisfed.org/graph/fredgraph.csv?id=A&fq=Monthly', 'k'), null)
+  assert.equal(fredApiUrl('https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=GDP', 'k'), null)
+})
+
+test('API JSON 拼回 fredgraph.csv 格式，缺值留空', () => {
+  const csv = observationsToCsv('UNRATE', { observations: [{ date: '2026-10-01', value: '4.3' }, { date: '2026-11-01', value: '.' }, { date: 'bad', value: '1' }] })
+  assert.equal(csv, 'observation_date,UNRATE\n2026-10-01,4.3\n2026-11-01,\n')
+  assert.throws(() => observationsToCsv('X', {}), /observations/)
+})
+
+test('走 API 成功返回 CSV；API 失败退回原地址；日志不含 key', async () => {
+  const seen = []
+  const warns = []
+  const origWarn = console.warn
+  console.warn = msg => warns.push(String(msg))
+  try {
+    const ok = withFredUserAgent(async url => {
+      seen.push(String(url))
+      return new Response(JSON.stringify({ observations: [{ date: '2026-12-01', value: '1.5' }] }), { status: 200 })
+    }, { gapMs: 0, apiKey: 'secret-key' })
+    const res = await ok('https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10')
+    assert.equal(await res.text(), 'observation_date,DGS10\n2026-12-01,1.5\n')
+    assert.ok(seen[0].startsWith('https://api.stlouisfed.org/'))
+
+    const calls = []
+    const fallback = withFredUserAgent(async url => {
+      calls.push(String(url))
+      return String(url).includes('api.stlouisfed.org') ? new Response('', { status: 500 }) : new Response('observation_date,X\n', { status: 200 })
+    }, { gapMs: 0, apiKey: 'secret-key' })
+    const back = await fallback('https://fred.stlouisfed.org/graph/fredgraph.csv?id=X')
+    assert.equal(await back.text(), 'observation_date,X\n')
+    assert.equal(calls.length, 2)
+    assert.ok(calls[1].startsWith('https://fred.stlouisfed.org/'))
+    assert.ok(warns.length > 0 && warns.every(w => !w.includes('secret-key')))
+  } finally {
+    console.warn = origWarn
+  }
+})
+
+test('fredgraph 403 时改用 ALFRED 最新版本并改回列名；ALFRED 也失败时原样返回 403', async () => {
+  assert.deepEqual(alfredUrl('https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10&cosd=2000-01-01'),
+    { url: 'https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DGS10&cosd=2000-01-01', id: 'DGS10' })
+  assert.equal(alfredToFredCsv('DGS10', 'observation_date,DGS10_20261218\n2026-12-17,4.99\n'), 'observation_date,DGS10\n2026-12-17,4.99\n')
+  assert.throws(() => alfredToFredCsv('DGS10', '<html>'), /表头异常/)
+
+  const warn = console.warn
+  console.warn = () => {}
+  try {
+    const ok = withFredUserAgent(async url => String(url).includes('alfred')
+      ? new Response('observation_date,UNRATE_20261207\n2026-11-01,4.0\n', { status: 200 })
+      : new Response('', { status: 403 }), { gapMs: 0, apiKey: '' })
+    assert.equal(await (await ok('https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE')).text(), 'observation_date,UNRATE\n2026-11-01,4.0\n')
+
+    const both = withFredUserAgent(async () => new Response('', { status: 403 }), { gapMs: 0, apiKey: '' })
+    assert.equal((await both('https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500')).status, 403)
+
+    const other = withFredUserAgent(async () => new Response('', { status: 500 }), { gapMs: 0, apiKey: '' })
+    assert.equal((await other('https://fred.stlouisfed.org/graph/fredgraph.csv?id=X')).status, 500, '只有 403 才转 ALFRED')
+  } finally {
+    console.warn = warn
+  }
 })

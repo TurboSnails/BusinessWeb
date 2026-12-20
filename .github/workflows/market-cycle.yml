@@ -27,6 +27,10 @@ concurrency:
   group: market-data-publish
   cancel-in-progress: false
 
+# FRED 封了运行器 IP 段的 fredgraph.csv；有这个 secret 时 scripts/lib/fred-user-agent.mjs 改走官方 API
+env:
+  FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+
 jobs:
   update:
     runs-on: ubuntu-latest

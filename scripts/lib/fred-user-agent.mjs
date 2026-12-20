@@ -9,6 +9,15 @@
  * 只改 stlouisfed.org 的请求，其他站点原样放行、不排队。按需在入口或库文件顶部
  * `import './lib/fred-user-agent.mjs'`（路径按所在目录调整），重复引入只包一次。
  * UA 不含个人或项目信息。
+ *
+ * 2026-12-21 实测：换 UA、排队之后 GitHub 运行器上 fredgraph.csv 仍全部 403（封的是 IP 段），
+ * 官方 API（api.stlouisfed.org）不受影响。所以设置了 FRED_API_KEY 时，单个序列的
+ * fredgraph.csv?id=X[&cosd=YYYY-MM-DD] 改走官方 API，再拼回同样格式的 CSV
+ * （表头 observation_date,X；缺值留空），调用方无感。API 出错时退回原地址。
+ * ALFRED 的 alfredgraph.csv 不改写（目前可达）。API 每分钟上限 120 次，排队间隔不低于 550ms。
+ * 没有 key、或 API 也失败时，fredgraph.csv 返回 403 后再试 alfredgraph.csv 的最新版本
+ * （本机实测 fred 被封时 alfred 仍可达，日频序列与 FRED 当前版本一致；SP500 等授权序列 ALFRED 没有），
+ * 表头 observation_date,X_YYYYMMDD 改回 observation_date,X。
  */
 
 import { FRED_USER_AGENT } from './fred-user-agent-value.mjs'
@@ -26,8 +35,61 @@ export function isFredUrl(input) {
   }
 }
 
-const envGap = Number(globalThis.process?.env?.FRED_GAP_MS)
-export const FRED_GAP_MS = Number.isFinite(envGap) && envGap >= 0 ? envGap : 500
+const env = globalThis.process?.env ?? {}
+const envGap = Number(env.FRED_GAP_MS)
+export const FRED_GAP_MS = Number.isFinite(envGap) && envGap >= 0 ? envGap : 550
+const FRED_API = 'https://api.stlouisfed.org/fred/series/observations'
+const SERIES_RE = /^[A-Za-z0-9_]{1,40}$/
+const DAY_RE = /^\d{4}-\d{2}-\d{2}$/
+
+/** fredgraph.csv?id=X[&cosd=…] → 官方 API 地址；批量 id、其他参数或非 fredgraph 地址返回 null */
+export function fredApiUrl(input, apiKey) {
+  if (!apiKey) return null
+  let url
+  try { url = new URL(typeof input === 'string' ? input : input instanceof URL ? input.href : input?.url) } catch { return null }
+  if (url.hostname !== 'fred.stlouisfed.org' || url.pathname !== '/graph/fredgraph.csv') return null
+  const id = url.searchParams.get('id') ?? ''
+  const cosd = url.searchParams.get('cosd')
+  if (!SERIES_RE.test(id) || [...url.searchParams.keys()].some(k => k !== 'id' && k !== 'cosd')) return null
+  if (cosd !== null && !DAY_RE.test(cosd)) return null
+  const api = new URL(FRED_API)
+  api.searchParams.set('series_id', id)
+  api.searchParams.set('api_key', apiKey)
+  api.searchParams.set('file_type', 'json')
+  if (cosd) api.searchParams.set('observation_start', cosd)
+  return { api: api.href, id }
+}
+
+/** fredgraph.csv?id=X[&cosd=…] → alfredgraph.csv 同参数；不符合时返回 null */
+export function alfredUrl(input) {
+  const parsed = fredApiUrl(input, 'x')
+  if (!parsed) return null
+  const url = new URL(typeof input === 'string' ? input : input instanceof URL ? input.href : input.url)
+  url.hostname = 'alfred.stlouisfed.org'
+  url.pathname = '/graph/alfredgraph.csv'
+  return { url: url.href, id: parsed.id }
+}
+
+/** ALFRED 最新版本的表头 observation_date,X_YYYYMMDD → observation_date,X；格式不符时抛错 */
+export function alfredToFredCsv(id, text) {
+  const newline = text.indexOf('\n')
+  const header = (newline < 0 ? text : text.slice(0, newline)).trim()
+  if (!new RegExp(`^observation_date,${id}_\\d{8}$`).test(header)) throw new Error(`ALFRED 表头异常：${header.slice(0, 60)}`)
+  return `observation_date,${id}` + (newline < 0 ? '\n' : text.slice(newline))
+}
+
+/** 官方 API 的 JSON → 与 fredgraph.csv 同格式的文本 */
+export function observationsToCsv(id, body) {
+  const rows = Array.isArray(body?.observations) ? body.observations : null
+  if (!rows) throw new Error('FRED API 返回缺少 observations')
+  const lines = [`observation_date,${id}`]
+  for (const row of rows) {
+    if (typeof row?.date !== 'string' || !DAY_RE.test(row.date)) continue
+    const value = typeof row.value === 'string' && row.value !== '.' ? row.value : ''
+    lines.push(`${row.date},${value}`)
+  }
+  return lines.join('\n') + '\n'
+}
 /** 排到之后单个请求的超时。调用方的 AbortSignal.timeout 从排队时就开始计时，排久了会误判超时，所以另计。 */
 export const FRED_REQUEST_TIMEOUT_MS = 30_000
 
@@ -47,6 +109,7 @@ function requestSignal(callerSignal, timeoutMs) {
 
 export function withFredUserAgent(fetchImpl, {
   gapMs = FRED_GAP_MS, timeoutMs = FRED_REQUEST_TIMEOUT_MS, sleep = ms => new Promise(r => setTimeout(r, ms)),
+  apiKey = env.FRED_API_KEY,
 } = {}) {
   if (typeof fetchImpl !== 'function' || fetchImpl[MARK]) return fetchImpl
   // 上一个 FRED 请求的响应头到达之后再等 gapMs，才发下一个；失败不阻塞队列
@@ -55,10 +118,38 @@ export function withFredUserAgent(fetchImpl, {
     if (!isFredUrl(input)) return fetchImpl(input, init)
     const headers = new Headers(init?.headers ?? (input instanceof Request ? input.headers : undefined))
     headers.set('User-Agent', FRED_USER_AGENT)
-    const run = queue.then(() => {
+    const run = queue.then(async () => {
       const signal = requestSignal(init?.signal, timeoutMs)
       if (signal.aborted) throw signal.reason
-      return fetchImpl(input, { ...init, headers, signal })
+      const viaApi = fredApiUrl(input, apiKey)
+      if (viaApi) {
+        try {
+          const response = await fetchImpl(viaApi.api, { headers, signal })
+          if (response.ok) {
+            return new Response(observationsToCsv(viaApi.id, await response.json()), {
+              status: 200, headers: { 'content-type': 'text/csv; charset=utf-8' },
+            })
+          }
+          console.warn(`FRED API ${viaApi.id}: HTTP ${response.status}，退回 fredgraph.csv`)
+        } catch (error) {
+          if (signal.aborted) throw error
+          console.warn(`FRED API ${viaApi.id}: ${error?.message ?? error}，退回 fredgraph.csv`)
+        }
+      }
+      const response = await fetchImpl(input, { ...init, headers, signal })
+      const alfred = response.status === 403 ? alfredUrl(input) : null
+      if (!alfred) return response
+      try {
+        const backup = await fetchImpl(alfred.url, { headers, signal })
+        if (backup.ok) {
+          const text = alfredToFredCsv(alfred.id, await backup.text())
+          console.warn(`FRED ${alfred.id}: HTTP 403，改用 ALFRED 最新版本`)
+          return new Response(text, { status: 200, headers: { 'content-type': 'text/csv; charset=utf-8' } })
+        }
+      } catch (error) {
+        if (signal.aborted) throw error
+      }
+      return response
     })
     queue = run.then(() => sleep(gapMs), () => sleep(gapMs))
     return run
