@@ -146,3 +146,36 @@ test('fredgraph 403 时改用 ALFRED 最新版本并改回列名；ALFRED 也失
     console.warn = warn
   }
 })
+
+test('SP500：FRED 403、ALFRED 也没有时退到 Yahoo ^GSPC 收盘；其他序列不走 Yahoo', async () => {
+  const { yahooFallbackUrl, yahooToFredCsv } = await import('./fred-user-agent.mjs')
+  const now = Date.parse('2026-12-21T00:00:00Z')
+  const got = yahooFallbackUrl('https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2020-01-01', now)
+  assert.equal(got.symbol, '^GSPC')
+  assert.ok(got.url.includes('%5EGSPC') && got.url.includes(`period1=${Date.parse('2020-01-01T00:00:00Z') / 1000}`))
+  assert.equal(yahooFallbackUrl('https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10', now), null)
+
+  const meta = { exchangeTimezoneName: 'America/New_York' }
+  const ts = [Date.parse('2026-12-17T14:30:00Z') / 1000, Date.parse('2026-12-18T14:30:00Z') / 1000]
+  assert.equal(yahooToFredCsv('SP500', { chart: { result: [{ meta, timestamp: ts, indicators: { quote: [{ close: [7197.123, null] }] } }] } }),
+    'observation_date,SP500\n2026-12-17,7197.12\n')
+  assert.throws(() => yahooToFredCsv('SP500', {}), /Yahoo/)
+
+  const warn = console.warn
+  console.warn = () => {}
+  try {
+    const calls = []
+    const wrapped = withFredUserAgent(async url => {
+      calls.push(String(url))
+      if (String(url).includes('yahoo')) {
+        return new Response(JSON.stringify({ chart: { result: [{ meta, timestamp: ts.slice(0, 1), indicators: { quote: [{ close: [7197.12] }] } }] } }), { status: 200 })
+      }
+      return new Response('', { status: 403 })
+    }, { gapMs: 0, apiKey: '' })
+    const res = await wrapped('https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500')
+    assert.equal(await res.text(), 'observation_date,SP500\n2026-12-17,7197.12\n')
+    assert.deepEqual(calls.map(u => new URL(u).hostname), ['fred.stlouisfed.org', 'alfred.stlouisfed.org', 'query1.finance.yahoo.com'])
+  } finally {
+    console.warn = warn
+  }
+})

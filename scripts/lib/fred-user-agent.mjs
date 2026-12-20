@@ -18,9 +18,12 @@
  * 没有 key、或 API 也失败时，fredgraph.csv 返回 403 后再试 alfredgraph.csv 的最新版本
  * （本机实测 fred 被封时 alfred 仍可达，日频序列与 FRED 当前版本一致；SP500 等授权序列 ALFRED 没有），
  * 表头 observation_date,X_YYYYMMDD 改回 observation_date,X。
+ * ALFRED 没有的授权序列（目前只有 SP500）再退到 Yahoo 同口径指数收盘（^GSPC，标普 500 价格指数），
+ * 默认取近 10 年（FRED SP500 本身也只给约 10 年），有 cosd 时从 cosd 起。
  */
 
 import { FRED_USER_AGENT } from './fred-user-agent-value.mjs'
+import { yahooBarDate } from './yahoo-bar-date.mjs'
 
 export { FRED_USER_AGENT }
 const MARK = Symbol.for('fred-user-agent.wrapped')
@@ -76,6 +79,34 @@ export function alfredToFredCsv(id, text) {
   const header = (newline < 0 ? text : text.slice(0, newline)).trim()
   if (!new RegExp(`^observation_date,${id}_\\d{8}$`).test(header)) throw new Error(`ALFRED 表头异常：${header.slice(0, 60)}`)
   return `observation_date,${id}` + (newline < 0 ? '\n' : text.slice(newline))
+}
+
+/** ALFRED 没有、但 Yahoo 有同口径指数的序列 */
+export const YAHOO_FALLBACK = { SP500: '^GSPC' }
+
+/** fredgraph.csv?id=X[&cosd=…] → Yahoo 日线地址；不在 YAHOO_FALLBACK 里返回 null */
+export function yahooFallbackUrl(input, now = Date.now()) {
+  const parsed = fredApiUrl(input, 'x')
+  const symbol = parsed && YAHOO_FALLBACK[parsed.id]
+  if (!symbol) return null
+  const cosd = new URL(typeof input === 'string' ? input : input instanceof URL ? input.href : input.url).searchParams.get('cosd')
+  const start = cosd ? Date.parse(`${cosd}T00:00:00Z`) : now - 10 * 366 * 86400_000
+  const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?period1=${Math.floor(start / 1000)}&period2=${Math.floor(now / 1000)}&interval=1d`
+  return { url, id: parsed.id, symbol }
+}
+
+/** Yahoo chart JSON → fredgraph.csv 格式（收盘价，缺值行跳过） */
+export function yahooToFredCsv(id, body) {
+  const r = body?.chart?.result?.[0]
+  const ts = r?.timestamp
+  const close = r?.indicators?.quote?.[0]?.close
+  if (!Array.isArray(ts) || !Array.isArray(close) || !ts.length) throw new Error('Yahoo 返回缺少日线')
+  const lines = [`observation_date,${id}`]
+  ts.forEach((t, i) => {
+    const v = close[i]
+    if (typeof v === 'number' && Number.isFinite(v)) lines.push(`${yahooBarDate(t, r.meta)},${Math.round(v * 100) / 100}`)
+  })
+  return lines.join('\n') + '\n'
 }
 
 /** 官方 API 的 JSON → 与 fredgraph.csv 同格式的文本 */
@@ -148,6 +179,19 @@ export function withFredUserAgent(fetchImpl, {
         }
       } catch (error) {
         if (signal.aborted) throw error
+      }
+      const yahoo = yahooFallbackUrl(input)
+      if (yahoo) {
+        try {
+          const backup = await fetchImpl(yahoo.url, { headers: { 'User-Agent': 'Mozilla/5.0' }, signal })
+          if (backup.ok) {
+            const text = yahooToFredCsv(yahoo.id, await backup.json())
+            console.warn(`FRED ${yahoo.id}: HTTP 403 且 ALFRED 无此序列，改用 Yahoo ${yahoo.symbol} 收盘`)
+            return new Response(text, { status: 200, headers: { 'content-type': 'text/csv; charset=utf-8' } })
+          }
+        } catch (error) {
+          if (signal.aborted) throw error
+        }
       }
       return response
     })

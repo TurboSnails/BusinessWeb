@@ -31,8 +31,8 @@
 - **根因**：FRED（`*.stlouisfed.org`）开始按 User-Agent 和请求频率拦截。Node 默认 UA、浏览器 UA（含 `lib/http.mjs` 的 `DEFAULT_UA`）被拒；自定义 UA 能取到 200。本机一次并发约 30 个请求后，连自定义 UA 和 curl 也被 403 一段时间。
 - **处理**：新增 `scripts/lib/fred-user-agent.mjs`，引入后包装全局 fetch：只对 stlouisfed.org 的请求换中性 UA（`data-fetch/1.0`，不含个人或项目信息），并逐个排队发出、间隔 `FRED_GAP_MS`（默认 500ms）；排队不消耗调用方的超时。17 个抓 FRED 的脚本 / 库顶部已引入。`server/macro.mjs` 在 Vercel 函数里有 30 秒上限，只换 UA、不排队（读 `fred-user-agent-value.mjs`）。
 - **换 UA 仍被拦（12-21 手动重跑验证）**：运行器上 fredgraph.csv 仍 76 次 403，封的是 IP 段；本机这时 fred 也 403、alfred 与官方 API 可达。于是包装层加了第二条路：环境变量 `FRED_API_KEY` 存在时，单序列 `fredgraph.csv?id=X[&cosd=…]` 改走官方 API（`api.stlouisfed.org/fred/series/observations`），拼回同格式 CSV，调用方不用改；API 出错退回原地址；日志不输出带 key 的地址。ALFRED 不改写。7 个工作流（macro-snapshot、market-cycle、spread-snapshot、company-refresh、l077k2-forward、refill-shadow、turbulence-mf-forward）顶层 `env` 传 `secrets.FRED_API_KEY`。
-- **ALFRED 后备（12-21 验证有效）**：fredgraph 403 时改取 alfredgraph.csv 最新版本，列名改回原序列名。手动重跑 `macro-snapshot.yml`（run 50662601429）81 个序列经 ALFRED 取到，`macro-posture.json` 恢复到 asOf 12-18。只有 SP500（授权序列，ALFRED 没有）仍 403，`macro-snapshot` 的标普回撤沿用 12-17 旧值。
-- **可选（用户）**：在 https://fredaccount.stlouisfed.org 申请免费 API key，`gh secret set FRED_API_KEY` 存进仓库后官方 API 优先，SP500 也能补齐；ALFRED 将来若也被封，这是唯一不依赖网页端点的路。本机刷新时同样 `export FRED_API_KEY=…`。
+- **ALFRED 后备（12-21 验证有效）**：fredgraph 403 时改取 alfredgraph.csv 最新版本，列名改回原序列名。手动重跑 `macro-snapshot.yml`（run 50662601429）81 个序列经 ALFRED 取到，`macro-posture.json` 恢复到 asOf 12-18。SP500（授权序列，ALFRED 没有）再退到 Yahoo `^GSPC` 收盘（同口径标普 500 价格指数，默认近 10 年），标普回撤不再沿用旧值。
+- **可选（用户）**：在 https://fredaccount.stlouisfed.org 申请免费 API key，`gh secret set FRED_API_KEY` 存进仓库后官方 API 优先；ALFRED 将来若也被封，这是唯一不依赖网页端点的路。本机刷新时同样 `export FRED_API_KEY=…`。
 - **教训**：抓取失败只打 warning 的步骤，巡检要能看出「文件没变」。宏观攻守这次被 `envelope.macro-posture` 标成 partial 而非过期（允许滞后 5 个交易日），等 5 天后才会报过期。
 
 ## 2026-12-08 盘点：四项过期的根因与研究池退市
