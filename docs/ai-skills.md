@@ -48,7 +48,26 @@ node /path/to/dev-team/scripts/dev-team.mjs init --project /path/to/other-projec
 bash .agents/skills/install-dev-swarm.sh
 ```
 
-安装脚本会把 `dev-swarm/` 复制到 `~/.agents/skills/dev-swarm`，再建软链 `~/.claude/skills/dev-swarm` 和 `~/.codex/skills/dev-swarm`（设置了 `CODEX_HOME` 时用 `$CODEX_HOME/skills`）。不联网，不删除文件；任一目标已存在且内容不同就不做任何改动并退出。也可以用 [sync-skills](#skills-同步工具) 的 `--only dev-swarm` 安装。装好后开新会话。自测：`python3 -I -m unittest discover -s .agents/skills/dev-swarm/scripts -p 'test_*.py'`。
+安装脚本会把 `dev-swarm/` 复制到 `~/.agents/skills/dev-swarm`，再建软链 `~/.claude/skills/dev-swarm` 和 `~/.codex/skills/dev-swarm`（设置了 `CODEX_HOME` 时用 `$CODEX_HOME/skills`）。不联网，不删除文件；任一目标已存在且内容不同就不做任何改动并退出。
+
+**写入位置校验（本仓库版本新增，原 zip 没有）**：写入之前，脚本先解析 `~/.agents/skills`、`~/.claude/skills`、`${CODEX_HOME:-~/.codex}/skills` 及其各级上级目录的真实路径（跟随已有的软链），把实际会写入的三个位置打印出来。默认这三个位置都必须落在 `$HOME` 下；用户显式设置了 `CODEX_HOME` 时，codex 的软链允许落在 `$CODEX_HOME` 下。只要有一个解析到授权根目录之外（例如 `~/.claude` 是指向别处的软链），脚本就不写任何东西，退出码 3。确认那些位置没问题后，可以加 `--allow-redirect` 重跑，按打印出的位置写入：
+
+```bash
+bash .agents/skills/install-dev-swarm.sh --allow-redirect
+```
+
+因此本仓库里的 `install-dev-swarm.sh` 与原 zip 不再一致；`dev-swarm/` 下的 `SKILL.md`、`references/`、`scripts/` 仍与 zip 原样一致。校验的测试在 `.agents/skills/test_install_dev_swarm.py`，全部使用临时 HOME，不碰真实的 `~/.agents`、`~/.claude`、`~/.codex`：`python3 -I .agents/skills/test_install_dev_swarm.py`。
+
+也可以用 [sync-skills](#skills-同步工具) 安装：`node .agents/skills/sync-skills/scripts/sync-skills.mjs --only dev-swarm --apply`（先不加 `--apply` 预览）。两者对已有内容的处理不同：
+
+| | `install-dev-swarm.sh` | `sync-skills --only dev-swarm --apply` |
+|---|---|---|
+| 中心库已有不同版本 | 不覆盖，不改动任何东西，退出 | 覆盖更新，旧版先备份到 `~/.agents/skill-backups/<时间>/` |
+| agent 目录里已有不同内容 | 不覆盖，退出 | 只报告冲突；加 `--force` 才备份后替换 |
+| 软链分发到哪里 | 只有 `~/.claude/skills`、`~/.codex/skills`（或 `$CODEX_HOME/skills`），目录不存在就创建 | 本机已存在的各 agent 的 skills 目录（Claude、Codex、Cursor、Kimi、OpenCode、Antigravity、CodeBuddy 等） |
+| 写入位置校验 | 有（见上） | 没有，按软链实际指向写入 |
+
+装好后开新会话。skill 自测：`python3 -I -m unittest discover -s .agents/skills/dev-swarm/scripts -p 'test_*.py'`。
 
 ## 全栈 AI 开发工作流 fullstack-workflow
 
