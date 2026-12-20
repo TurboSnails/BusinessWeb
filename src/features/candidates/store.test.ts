@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-import { describe, expect, it, vi } from 'vitest'
-import { addDecision, CANDIDATES_KEY, findCandidate, hasCandidate, loadLocal, markAlertSeen, mergeCandidates, moveCandidate, readCloud, removeCandidate, saveLocal, setCandidateAlert, setCandidateNote, snoozeAlert, toggleCandidate, writeCloud } from './store'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { addDecision, archiveCandidate, CANDIDATES_KEY, findCandidate, hasCandidate, isArchived, isCandidatesCorrupt, isReviewDue, loadLocal, markAlertSeen, mergeCandidates, moveCandidate, parseCandidateBackup, readCloud, readLocal, removeCandidate, restoreCandidate, saveLocal, setCandidateAlert, setCandidateNote, snoozeAlert, snapshotCandidatesRaw, toggleCandidate, writeCloud } from './store'
 import { validCandidatesPayload } from './validation'
 import type { CandidateAlertRule, CandidateItem } from './validation'
 
@@ -8,11 +8,15 @@ const item = (code: string, market: CandidateItem['market'] = 'us'): CandidateIt
 const codes = (l: CandidateItem[]): string[] => l.map(i => i.code)
 
 describe('candidate list operations', () => {
-  it('toggle adds to the end, removes on second call, keys by market+code', () => {
+  it('toggle adds to the end, archives on second call, keys by market+code', () => {
     let l = toggleCandidate([], 'us', 'AAPL')
     l = toggleCandidate(l, 'hk', 'AAPL')
     expect(l.map(i => `${i.market}:${i.code}`)).toEqual(['us:AAPL', 'hk:AAPL'])
-    expect(codes(toggleCandidate(l, 'us', 'AAPL'))).toEqual(['AAPL'])
+    const archived = toggleCandidate(l, 'us', 'AAPL', '2026-12-01T00:00:00.000Z')
+    expect(archived.map(i => `${i.market}:${i.code}`)).toEqual(['us:AAPL', 'hk:AAPL'])
+    expect(isArchived(archived[0])).toBe(true)
+    expect(hasCandidate(archived, 'us', 'AAPL')).toBe(false)
+    expect(isArchived(toggleCandidate(archived, 'us', 'AAPL', '2026-12-02T00:00:00.000Z')[0])).toBe(false)
   })
   it('move reorders and ignores out-of-range', () => {
     const l = [item('A'), item('B'), item('C')]
@@ -69,6 +73,27 @@ describe('payload validation', () => {
 })
 
 describe('local persistence', () => {
+  afterEach(() => { localStorage.removeItem(CANDIDATES_KEY) })
+  it('JSON 坏或校验失败时保留原文，loadLocal 返回空列表，saveLocal 拒绝覆盖', () => {
+    localStorage.setItem(CANDIDATES_KEY, '{')
+    expect(isCandidatesCorrupt()).toBe(true)
+    expect(readLocal()).toEqual({ corrupt: true, items: [], raw: '{' })
+    expect(loadLocal()).toEqual([])
+    expect(localStorage.getItem(CANDIDATES_KEY)).toBe('{')
+    expect(saveLocal([])).toBe(false)
+    expect(saveLocal([item('A')])).toBe(false)
+    expect(localStorage.getItem(CANDIDATES_KEY)).toBe('{')
+    expect(snapshotCandidatesRaw()).toBe('{')
+    expect(saveLocal([item('A')], { recover: true })).toBe(true)
+    expect(loadLocal()).toEqual([item('A')])
+  })
+  it('校验失败的数组同样不改写', () => {
+    const raw = JSON.stringify([{ market: 'jp', code: 'X', addedAt: '2026-10-02T00:00:00.000Z' }])
+    localStorage.setItem(CANDIDATES_KEY, raw)
+    expect(loadLocal()).toEqual([])
+    expect(saveLocal([])).toBe(false)
+    expect(localStorage.getItem(CANDIDATES_KEY)).toBe(raw)
+  })
   it('setItem 抛 QuotaExceededError 时报告失败，旧数据仍可读；恢复后可重试', () => {
     const previous = [item('OLD')]
     const next = [...previous, item('NEW')]
@@ -81,6 +106,31 @@ describe('local persistence', () => {
     setItem.mockRestore()
     expect(saveLocal(next)).toBe(true)
     expect(loadLocal()).toEqual(next)
+  })
+})
+
+describe('归档', () => {
+  const rec = { at: '2026-10-20T08:00:00.000Z', action: 'watch' as const, why: '续约稳定', wrong: '毛利下滑', nextCheck: '2026-12-01' }
+  it('旧数据没有归档字段视为未归档；归档后复查日不再到期，恢复后重新计入', () => {
+    expect(validCandidatesPayload({ schemaVersion: 2, items: [item('A')] })).toBe(true)
+    const archived = archiveCandidate([{ ...item('A'), decisions: [rec] }], 'us', 'A', 'dropped', '先放下', '2026-12-10T00:00:00.000Z')
+    expect(archived[0]).toMatchObject({ archivedAt: '2026-12-10T00:00:00.000Z', archiveReason: 'dropped', archiveNote: '先放下' })
+    expect(validCandidatesPayload({ schemaVersion: 2, items: archived })).toBe(true)
+    expect(isReviewDue(archived[0], '2026-12-18')).toBe(false)
+    const restored = restoreCandidate(archived, 'us', 'A', '2026-12-11T00:00:00.000Z')
+    expect(isArchived(restored[0])).toBe(false)
+    expect(restored[0].decisions).toEqual([rec])
+    expect(isReviewDue(restored[0], '2026-12-18')).toBe(true)
+    expect(removeCandidate(archived, 'us', 'A')).toEqual([])
+  })
+})
+
+describe('candidate backup parse', () => {
+  it('接受存储格式数组，拒绝展示用导出', () => {
+    expect(parseCandidateBackup(JSON.stringify([item('A')]))).toEqual({ ok: true, items: [item('A')] })
+    const display = [{ 序号: 1, 市场: '美股', 代码: 'A', 公司: '公司A', 备注: '', 评级: '观察', 结论: '', 加入时间: '2026-10-02T00:00:00.000Z', 决策记录: [] }]
+    expect(parseCandidateBackup(JSON.stringify(display)).ok).toBe(false)
+    expect(parseCandidateBackup('{').ok).toBe(false)
   })
 })
 
@@ -116,7 +166,7 @@ describe('按证券身份匹配（6.2）', () => {
     expect(hasCandidate(l, 'ndx', 'NVDA')).toBe(true)
     expect(hasCandidate(l, 'hk', '700')).toBe(true)
     expect(findCandidate(l, 'adr:NVDA')).toBe(l[0])
-    expect(codes(toggleCandidate(l, 'ndx', 'NVDA'))).toEqual(['00700'])
+    expect(toggleCandidate(l, 'ndx', 'NVDA', '2026-12-01T00:00:00.000Z').map(i => `${i.market}:${i.code}:${isArchived(i)}`)).toEqual(['us:NVDA:true', 'hk:00700:false'])
     expect(codes(removeCandidate(l, 'hk', '0700.HK'))).toEqual(['NVDA'])
     expect(setCandidateNote(l, 'adr', 'NVDA', '看数据中心')[0].note).toBe('看数据中心')
     const r = { at: '2026-11-01T00:00:00.000Z', action: 'watch' as const, why: 'a', wrong: 'b', nextCheck: '2027-01-01' }
@@ -132,6 +182,15 @@ describe('按证券身份匹配（6.2）', () => {
   })
   it('首次连接云端按身份合并：本机 ndx:NVDA 不会追加到云端 us:NVDA 后面', () => {
     expect(mergeCandidates([item('NVDA')], [item('NVDA', 'ndx'), item('5', 'hk')]).map(i => `${i.market}:${i.code}`)).toEqual(['us:NVDA', 'hk:00005'])
+  })
+  it('合并保留归档：云端旧数据不能把本机已归档项救活；较晚的恢复可以盖过较早的归档', () => {
+    const archived = { ...item('A'), archivedAt: '2026-12-10T00:00:00.000Z', archiveReason: 'sold' as const, archiveUpdatedAt: '2026-12-10T00:00:00.000Z' }
+    const kept = mergeCandidates([item('A')], [archived])
+    expect(kept[0]).toMatchObject({ archivedAt: archived.archivedAt, archiveReason: 'sold' })
+    const restored = { ...item('A'), archiveUpdatedAt: '2026-12-11T00:00:00.000Z' }
+    expect(isArchived(mergeCandidates([archived], [restored])[0])).toBe(false)
+    const laterCloud = { ...archived, archiveUpdatedAt: '2026-12-12T00:00:00.000Z', archivedAt: '2026-12-12T00:00:00.000Z' }
+    expect(mergeCandidates([laterCloud], [restored])[0].archivedAt).toBe(laterCloud.archivedAt)
   })
   it('本机缓存是 v1 写法时读出即升级并写回；再读不再改写', () => {
     localStorage.setItem(CANDIDATES_KEY, JSON.stringify([item('NVDA', 'ndx'), item('700', 'hk'), item('NVDA', 'us')]))

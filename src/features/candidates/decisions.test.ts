@@ -74,10 +74,12 @@ describe('决策记录操作', () => {
     const full = item({ decisions: Array.from({ length: MAX_DECISIONS }, () => record()) })
     expect(addDecision([full], 'us', 'PEP', record())[0].decisions).toHaveLength(MAX_DECISIONS)
   })
-  it('有记录的公司不会被切换移出，只能明确移除', () => {
+  it('有记录的公司不会被切换移出，只能明确移除；无记录的切换改为归档', () => {
     const list = [item({ decisions: [record()] })]
     expect(toggleCandidate(list, 'us', 'PEP')).toBe(list)
     expect(removeCandidate(list, 'us', 'PEP')).toEqual([])
-    expect(toggleCandidate([item()], 'us', 'PEP')).toEqual([])
+    const archived = toggleCandidate([item()], 'us', 'PEP', '2026-12-01T00:00:00.000Z')
+    expect(archived).toHaveLength(1)
+    expect(archived[0].archivedAt).toBe('2026-12-01T00:00:00.000Z')
   })
 })

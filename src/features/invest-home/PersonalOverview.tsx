@@ -12,6 +12,7 @@ import { loadBenchmark, type BenchmarkSeries } from '../return-attribution/bench
 import { preferredBenchmark } from '../return-attribution/benchmarkPreference'
 import { readBook } from '../return-attribution/book'
 import { compare, percent } from '../return-attribution/performance'
+import { isArchived } from '../candidates/validation'
 import { useUpcoming } from './useUpcoming'
 import './personalOverview.css'
 
@@ -64,22 +65,23 @@ export function PersonalOverview({candidates,children}:{candidates:ReadResult; c
   const today = localDay()
   const data = useMemo(()=>{
     const items = candidates.status==='ok'?candidates.items:[]
+    const active = items.filter(i=>!isArchived(i))
     const risk = buildRisk(today)
     try {
       const rows = rowsOf(items,loadBook().book)
       const targets = rows.filter(row=>row.targets.length || writtenTargets(row.subject).length)
-      return {items,risk,rows,targets,stats:summarize(rows,today),broken:candidates.status==='unreadable'}
+      return {active,risk,rows,targets,stats:summarize(rows,today),broken:candidates.status==='unreadable'}
     } catch {
-      return {items,risk,rows:[],targets:[],broken:true}
+      return {active,risk,rows:[],targets:[],broken:true}
     }
   },[candidates,today])
-  const {items,risk,rows,targets,stats,broken} = data
-  const upcoming = useUpcoming(items)
+  const {active,risk,rows,targets,stats,broken} = data
+  const upcoming = useUpcoming(active)
   const {reports,loading,problem,retry} = useReports(targets,today,false)
   const checks = [...reports.values()].flatMap(r=>r.results)
   const count = (key:string) => checks.filter(r=>r.check.state===key).length
   const repeated = stats?.patterns.filter(p=>p.count>1 && p.key!=='other').length
-  const showTasks = broken || !!rows.length || !!items.length || risk.status==='unvalued' || risk.status==='broken' || (risk.status==='ok' && risk.stale)
+  const showTasks = broken || !!rows.length || !!active.length || risk.status==='unvalued' || risk.status==='broken' || (risk.status==='ok' && risk.stale)
   return <>
     {showTasks && <nav aria-label="今日关注" className="iph-tasks">
       <strong><CalendarDays size={16} aria-hidden="true"/>今日关注</strong>
@@ -87,11 +89,11 @@ export function PersonalOverview({candidates,children}:{candidates:ReadResult; c
         {!!rows.length && <Link data-flag={stats?.due ? 'watch' : undefined} to={quality+'?filter=due'}>到期复查 <b>{stats?.due}</b> 条</Link>}
         {!!targets.length && !loading && !problem && <Link data-flag={count('miss') ? 'risk' : undefined} to={quality+'?check=miss'}>未达目标 <b>{count('miss')}</b> 项</Link>}
       </>}
-      {!!items.length && <Link to="/candidates?earnings=7">候选池 7 日内财报 {upcoming.loading?'核对中':upcoming.count===null?'待核实':<><b>{upcoming.count}</b> 家</>}</Link>}
+      {!!active.length && <Link to="/candidates?earnings=7">候选池 7 日内财报 {upcoming.loading?'核对中':upcoming.count===null?'待核实':<><b>{upcoming.count}</b> 家</>}</Link>}
       {risk.status==='ok' && risk.stale && <Link data-flag="watch" to={returns}>更新估值</Link>}
       {(risk.status==='unvalued' || risk.status==='broken') && <Link data-flag="risk" to={returns}>检查账本</Link>}
     </nav>}
-    {children}
+    {/* 先看自己的持仓与复查，再看市场：站长按计划检查，不盯盘 */}
     <section id="invest-personal" aria-label="我的投资" className="iph-personal">
       <header><h2>我的投资</h2><small>仅本机 · 隐藏金额</small></header>
       <div className="iph-grid">
@@ -117,5 +119,6 @@ export function PersonalOverview({candidates,children}:{candidates:ReadResult; c
         <Link to="/money-freedom"><Calculator aria-hidden="true" size={18} /><span>财富自由计算器</span><small>估算所需本金</small></Link>
       </footer>
     </section>
+    {children}
   </>
 }

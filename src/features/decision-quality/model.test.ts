@@ -57,6 +57,15 @@ describe('rowsOf', () => {
     expect(subjectId(subj())).not.toBe(subjectId(subj({ why: '别的理由' })))
   })
 
+  it('池内已归档的判断仍出现并标已归档，但不计入到期', () => {
+    const live = decision({ nextCheck: '2026-12-01' })
+    const rows = rowsOf([{ ...item([live]), archivedAt: '2026-12-10T00:00:00.000Z', archiveReason: 'sold' }], book([]))
+    expect(rows).toHaveLength(1)
+    expect(rows[0].archived).toBe(true)
+    expect(isDue(rows[0], TODAY)).toBe(false)
+    expect(summarize(rows, TODAY).due).toBe(0)
+  })
+
   it('到期：未评估取 nextCheck；pending 取 followUp（改期后不再到期）；其它结论无到期日', () => {
     const s = subj({ nextCheck: '2026-12-01' })
     expect(rowsOf([item([s.decision])], book([]))[0].due).toBe('2026-12-01')

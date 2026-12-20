@@ -17,6 +17,12 @@ describe('候选池 payload：价位提醒为可选字段（v1 / v2 都接受）
     expect(validCandidatesPayload({ schemaVersion: 1, items: [{ ...item, alert: rule() }, { ...item, code: '000001', alert: full }] })).toBe(true)
     expect(validAlertRule(rule({ kind: 'price-above', anchor: { type: 'manual', value: 100, asOf: '2026-11-14' } }))).toBe(true)
   })
+  it('旧数据没有归档字段仍有效；归档须带原因，非法原因拒绝', () => {
+    expect(validCandidateItem(item)).toBe(true)
+    expect(validCandidateItem({ ...item, archivedAt: '2026-12-10T00:00:00.000Z', archiveReason: 'sold', archiveNote: '已清仓' })).toBe(true)
+    expect(validCandidateItem({ ...item, archivedAt: '2026-12-10T00:00:00.000Z' })).toBe(false)
+    expect(validCandidateItem({ ...item, archivedAt: '2026-12-10T00:00:00.000Z', archiveReason: 'gone' })).toBe(false)
+  })
   it('未知 schemaVersion 或条目外多字段仍然拒绝', () => {
     expect(validCandidatesPayload({ schemaVersion: 2, items: [{ ...item, alert: rule() }] })).toBe(true)
     expect(validCandidatesPayload({ schemaVersion: 3, items: [{ ...item, alert: rule() }] })).toBe(false)

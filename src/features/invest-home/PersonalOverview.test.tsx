@@ -54,6 +54,14 @@ it('复用明细的评估与目标口径，逐项跳转，隐藏证券和原始�
   expect(container.textContent).not.toMatch(/DEMO|老店翻新|回款/)
 })
 
+it('归档项的到期判断不计入今日关注的到期复查和财报家数',()=>{
+  const {items,book}=example()
+  saveBook(book,null)
+  mount({status:'ok',items:items.map(item=>item.code==='DEMO4'?{...item,archivedAt:'2026-12-10T00:00:00.000Z',archiveReason:'dropped'}:item)})
+  expect(screen.getByText(/到期复查/).textContent).toContain('0')
+  expect(mocks.calendar.mock.calls.at(-1)?.[0].map((i:{code:string})=>i.code)).not.toContain('DEMO4')
+})
+
 it('来源缺失或本机数据损坏不显示零待办或假结论',()=>{
   const {items,book}=example()
   saveBook(book,null)
@@ -88,4 +96,11 @@ it('持仓占总资产，期末与基准同窗，不泄露金额，过期提示�
   expect(link('我的持仓')).toBe('/invest/returns#positions')
   expect(link('收益归因')).toBe('/invest/returns#performance')
   expect(link('更新估值')).toBe('/invest/returns')
+})
+
+it('「我的投资」排在市场看板之前',()=>{
+  const {container}=mount()
+  const personal=container.querySelector('#invest-personal')!
+  const market=screen.getByText('市场')
+  expect(personal.compareDocumentPosition(market) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
 })

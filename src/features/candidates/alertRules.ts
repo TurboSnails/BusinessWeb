@@ -3,7 +3,7 @@
 // 规则固定、可复核，不是买卖建议。服务端看不到本机保存的 DCF，所以不传 dcf，「进入买入区」「DCF 过期」不会出现在邮件里。
 import { ratingBucket } from '../signals/ratingBucket.js'
 import { DIRECTION_TEXT, evaluatePriceAlert, type PriceObservation } from './priceAlert.js'
-import { ALERT_ANCHOR_LABEL, type CandidateAlertRule, type CandidateItem, type DecisionRecord } from './validation.js'
+import { ALERT_ANCHOR_LABEL, isArchived, type CandidateAlertRule, type CandidateItem, type DecisionRecord } from './validation.js'
 import { fmtNum, fmtPct } from '../../utils/format.js'
 
 export type AlertKind = 'review' | 'buy-zone' | 'rating' | 'stale-dcf' | 'price-hit'
@@ -22,6 +22,7 @@ export const ALERT_RULES = { dcfMos: 0.2, staleDays: 180 } as const
 export const latestDecision = (item: CandidateItem): DecisionRecord | undefined => item.decisions?.[item.decisions.length - 1]
 /** 最新一条记录的下次检查日已到（含当天） */
 export const isReviewDue = (item: CandidateItem, today: string): boolean => {
+  if (isArchived(item)) return false
   const latest = latestDecision(item)
   return !!latest && latest.nextCheck <= today
 }
@@ -59,6 +60,7 @@ export interface ItemAlertContext {
 
 /** 一家候选今天需要动手的事项，顺序：触及条件价 → 到期复查 → 进入买入区 → 评级变化 → DCF 过期 */
 export function itemAlerts(item: CandidateItem, { today, observations, dcf, rating, valuationReliable }: ItemAlertContext): CandidateAlert[] {
+  if (isArchived(item)) return []
   const out: CandidateAlert[] = []
   const base = { market: item.market, code: item.code }
   const latest = latestDecision(item)

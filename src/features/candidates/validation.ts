@@ -4,7 +4,24 @@
 import { candidateIdentity, canonicalCandidateCode } from './identity.js'
 const object = (value: unknown): value is Record<string, unknown> => !!value && typeof value === 'object' && !Array.isArray(value)
 export type CandidateMarket = 'us' | 'cn' | 'hk' | 'adr' | 'ndx'
-export type CandidateItem = { market: CandidateMarket; code: string; addedAt: string; note?: string; decisions?: DecisionRecord[]; alert?: CandidateAlertRule }
+export type ArchiveReason = 'sold' | 'dropped' | 'other'
+export const ARCHIVE_REASONS: Record<ArchiveReason, string> = { sold: '已卖出', dropped: '放弃研究', other: '其他' }
+export const MAX_ARCHIVE_NOTE = 200
+export type CandidateItem = {
+  market: CandidateMarket
+  code: string
+  addedAt: string
+  note?: string
+  decisions?: DecisionRecord[]
+  alert?: CandidateAlertRule
+  /** 归档时间 ISO；缺省视为仍在池内。旧数据没有这些字段照常有效 */
+  archivedAt?: string
+  archiveReason?: ArchiveReason
+  archiveNote?: string
+  /** 最近一次归档或恢复的时间，合并时较晚者获胜 */
+  archiveUpdatedAt?: string
+}
+export const isArchived = (item: { archivedAt?: string }): boolean => typeof item.archivedAt === 'string' && item.archivedAt.length > 0
 
 // ── 价位提醒（可选字段，schemaVersion 仍为 1）：条件价必须挂在一个研究锚点上，记录来源与日期 ──
 // 只是「到了你设的价位，该复核一眼」，不是买卖指令。站内与日后的服务端定时任务共用同一份规则。
@@ -136,7 +153,8 @@ export const MAX_MERGED_DECISIONS = 90
 const MARKETS = new Set<string>(['us', 'cn', 'hk', 'adr', 'ndx'])
 /** 候选代码：与账本关联判断共用，避免下拉能选、保存却拒收 */
 export const CANDIDATE_CODE_RE = /^[\w.\-^=]{1,32}$/
-const ITEM_KEYS = new Set(['market', 'code', 'addedAt', 'note', 'decisions', 'alert'])
+const ITEM_KEYS = new Set(['market', 'code', 'addedAt', 'note', 'decisions', 'alert', 'archivedAt', 'archiveReason', 'archiveNote', 'archiveUpdatedAt'])
+const ARCHIVE_REASON_SET = new Set<string>(Object.keys(ARCHIVE_REASONS))
 const ALERT_KEYS = new Set(['kind', 'threshold', 'currency', 'anchor', 'enabled', 'createdAt', 'snoozedUntil', 'lastSeenAt'])
 const ANCHOR_KEYS = new Set(['type', 'value', 'asOf', 'researchVersion'])
 const ALERT_KINDS = new Set<string>(['price-below', 'price-above'])
@@ -180,6 +198,13 @@ export function validCandidateItem(value: unknown, limits: ItemLimits = V1_LIMIT
     && (value.note === undefined || (typeof value.note === 'string' && value.note.length <= limits.note))
     && (value.decisions === undefined || validDecisions(value.decisions, limits.decisions))
     && (value.alert === undefined || validAlertRule(value.alert))
+    && (value.archivedAt === undefined || isoTime(value.archivedAt))
+    && (value.archiveReason === undefined || (typeof value.archiveReason === 'string' && ARCHIVE_REASON_SET.has(value.archiveReason)))
+    && (value.archiveNote === undefined || (typeof value.archiveNote === 'string' && value.archiveNote.length <= MAX_ARCHIVE_NOTE))
+    && (value.archiveUpdatedAt === undefined || isoTime(value.archiveUpdatedAt))
+    && (value.archivedAt === undefined || value.archiveReason !== undefined)
+    && (value.archiveReason === undefined || value.archivedAt !== undefined)
+    && (value.archiveNote === undefined || value.archivedAt !== undefined)
 }
 
 const envelope = (value: unknown, version: number): value is { schemaVersion: number; items: unknown[] } =>

@@ -1013,6 +1013,8 @@
   }
 }
 
+.cand-backup { margin: 0 0 var(--space-3); }
+.cand-backup .rn-pool-msg { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .cand-guide { margin: 16px 0; }
 .cand-guide summary { font-size: .92rem; font-weight: 600; color: var(--accent-ink); cursor: pointer; padding: 8px 0; }
 .cand-earnings { scroll-margin-top: calc(var(--header-height) + 16px); }

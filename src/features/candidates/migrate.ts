@@ -76,9 +76,29 @@ export function mergeCandidateItems(a: CandidateItem, b: CandidateItem): Candida
   }
   const note = mergeNotes(a.note, b.note, extraNote)
   const decisions = a.decisions || b.decisions ? mergeDecisionLogs(a.decisions, b.decisions) : undefined
+  const archive = mergeArchive(a, b)
   return {
     market, code: canonicalCandidateCode(market, a.code), addedAt,
     ...(note ? { note } : {}), ...(decisions?.length ? { decisions } : {}), ...(alert ? { alert } : {}),
+    ...archive,
+  }
+}
+
+/** 归档状态：按 archiveUpdatedAt（缺省用 archivedAt）较晚的一侧；都没有时间戳时，任一侧已归档则保留归档，避免旧数据把归档项救活 */
+export function mergeArchive(a: CandidateItem, b: CandidateItem): Pick<CandidateItem, 'archivedAt' | 'archiveReason' | 'archiveNote' | 'archiveUpdatedAt'> {
+  const stamp = (item: CandidateItem): number => {
+    const raw = item.archiveUpdatedAt ?? item.archivedAt
+    const t = Date.parse(raw ?? '')
+    return Number.isFinite(t) ? t : Number.NEGATIVE_INFINITY
+  }
+  const ta = stamp(a), tb = stamp(b)
+  const pick = ta === tb ? (a.archivedAt || !b.archivedAt ? a : b) : ta > tb ? a : b
+  if (!pick.archivedAt) return pick.archiveUpdatedAt ? { archiveUpdatedAt: pick.archiveUpdatedAt } : {}
+  return {
+    archivedAt: pick.archivedAt,
+    ...(pick.archiveReason ? { archiveReason: pick.archiveReason } : { archiveReason: 'other' as const }),
+    ...(pick.archiveNote ? { archiveNote: pick.archiveNote } : {}),
+    ...(pick.archiveUpdatedAt || pick.archivedAt ? { archiveUpdatedAt: pick.archiveUpdatedAt ?? pick.archivedAt } : {}),
   }
 }
 

@@ -114,6 +114,16 @@ it('demo 忽略 URL 且不写入，本地筛选仍可用', () => {
   expect(within(screen.getByRole('heading', { level: 2, name: /偏离计划/ })).getByText(/偏离计划/)).toBeTruthy()
 })
 
+it('已归档判断仍列出并标已归档，到期筛选不含归档项', () => {
+  const archived = rowsOf(sample.items.map(item => item.code === 'DEMO4' ? { ...item, archivedAt: '2026-12-10T00:00:00.000Z', archiveReason: 'sold' as const } : item), sample.book)
+  mount('/?filter=due', { rows: archived })
+  expect(screen.queryByText('DEMO4')).toBeNull()
+  cleanup()
+  mount('/?filter=archived', { rows: archived })
+  expect(screen.getByRole('heading', { name: /DEMO4/ })).toBeTruthy()
+  expect(screen.getAllByText(/已归档/).length).toBeGreaterThan(0)
+})
+
 it('浏览器返回后按新 URL 同步，不留旧条件', async () => {
   const router = mount('/?filter=due')
   expect(screen.getByRole('button', { name: /到期/ }).getAttribute('aria-pressed')).toBe('true')

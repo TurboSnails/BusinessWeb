@@ -96,6 +96,12 @@ describe('载荷版本', () => {
     expect(parseCandidatesPayload({ schemaVersion: 2, items: [{ ...item('us', 'A'), extra: 1 }] })).toBeNull()
     expect(parseCandidatesPayload(null)).toBeNull()
   })
+  it('合并重复条目时保留归档，无时间戳时任一侧已归档则保持归档', () => {
+    const archived = item('us', 'NVDA', { archivedAt: '2026-12-10T00:00:00.000Z', archiveReason: 'other', archiveUpdatedAt: '2026-12-10T00:00:00.000Z' })
+    const out = normalizeCandidates([item('ndx', 'NVDA'), archived])
+    expect(out).toHaveLength(1)
+    expect(out[0].archivedAt).toBe(archived.archivedAt)
+  })
   it('本机缓存（只存数组）：v2 原样，v1 升级，坏数据返回 null', () => {
     const v2Items = [item('us', 'NVDA')]
     expect(parseCandidateList(v2Items)).toBe(v2Items)

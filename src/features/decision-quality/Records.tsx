@@ -63,7 +63,7 @@ function Evaluation({review:r}: {review:Review}) {
   </div>
 }
 
-const labels = { all:'全部', due:'到期', unreviewed:'未评估', ...VERDICTS, deviated:'偏离计划' }
+const labels = { all:'全部', due:'到期', unreviewed:'未评估', archived:'已归档', active:'在池', ...VERDICTS, deviated:'偏离计划' }
 type Filter = keyof typeof labels
 type CheckFilter = Check['state'] | 'all'
 const CHECK_FILTER_LABEL = { ...CHECK_LABEL, all:'含财报目标' } as const
@@ -130,9 +130,12 @@ export function Records({rows,today,onEdit,onRemove,demo,onGoal,ledgerEpoch=0}:{
     if (filter === 'all') return true
     if (filter === 'due') return isDue(row,today)
     if (filter === 'unreviewed') return !row.latest
+    if (filter === 'archived') return row.archived
+    if (filter === 'active') return !row.archived
     if (filter === 'deviated') return row.latest?.execution === 'deviated'
     return row.latest?.verdict === filter
   })
+  const filterCount = (k:Filter) => k==='all'?scoped.length:k==='archived'?scoped.filter(r=>r.archived).length:k==='active'?scoped.filter(r=>!r.archived).length:stats[k]
 
   useEffect(() => {
     if (demo || !linkDirty(params)) return
@@ -208,7 +211,7 @@ export function Records({rows,today,onEdit,onRemove,demo,onGoal,ledgerEpoch=0}:{
       </div>
       {stats.buys > 0 && <p className="dq-note">买入 {stats.buys} 条中，{stats.documented} 条有检查记录，{stats.complete} 条全部勾选，{stats.skipped} 条写了跳过冷静期的理由。缺记录时无法判断是否执行。</p>}
       <div className="dq-tags">
-        {(Object.keys(labels) as Filter[]).map(k=><button key={k} className="tool-btn" aria-pressed={!tag && !check && filter===k} onClick={()=>select(k)}>{labels[k]} {k==='all'?scoped.length:stats[k]}</button>)}
+        {(Object.keys(labels) as Filter[]).map(k=><button key={k} className="tool-btn" aria-pressed={!tag && !check && filter===k} onClick={()=>select(k)}>{labels[k]} {filterCount(k)}</button>)}
       </div>
     </section>
     <section className="dq-box" ref={reportRef}>
@@ -245,9 +248,9 @@ export function Records({rows,today,onEdit,onRemove,demo,onGoal,ledgerEpoch=0}:{
         return <article className="dq-box" key={row.key}>
           <div className="dq-line">
             <h3>{subject.code} · {DECISION_ACTIONS[d.action]}{d.type && ' · '+DECISION_TYPES[d.type]}</h3>
-            <span className={isDue(row,today)?'dq-due':'dq-note'}>{due ? (due<today?'已逾期':due===today?'今天到期':'待复查')+' · '+due : '已评估'}</span>
+            <span className={isDue(row,today)?'dq-due':'dq-note'}>{row.archived ? '已归档' : due ? (due<today?'已逾期':due===today?'今天到期':'待复查')+' · '+due : '已评估'}</span>
           </div>
-          <p className="dq-note">{VENUE_LABEL[venueOf(subject.market)]} · {localDay(new Date(d.at))} 记录 · 原定 {d.nextCheck} 复查{row.archived && (latest?' · 仅存评估快照':' · 仅存目标快照')}</p>
+          <p className="dq-note">{VENUE_LABEL[venueOf(subject.market)]} · {localDay(new Date(d.at))} 记录 · 原定 {d.nextCheck} 复查{row.archived ? ' · 已归档' : ''}{row.archived && !row.stored && (latest?' · 仅存评估快照':' · 仅存目标快照')}</p>
           <Original subject={subject}/>
           {ledgerEntries && <LedgerFillNote entries={ledgerEntries} subject={subject} today={today}/>}
           <ReportCheck row={row} data={reports.get(row.key)!} loading={loading} demo={demo}

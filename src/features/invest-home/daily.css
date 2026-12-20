@@ -42,7 +42,7 @@
 .dc-items svg, .dc-market svg { color: var(--text-secondary); }
 .dc-items a:hover, .dc-market:hover { background: var(--accent-soft); }
 .dc-local :is(a,button):focus-visible, .dc-page :is(a,button):focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; }
-.dc-badge { display: inline-flex; color: #5c616a; background: #eceef1; border-radius: 6px; padding: 3px 8px; font-size: 13px; font-weight: 600; }
+.dc-badge { display: inline-flex; white-space: nowrap; color: #5c616a; background: #eceef1; border-radius: 6px; padding: 3px 8px; font-size: 13px; font-weight: 600; }
 .dc-badge[data-tone=risk] { color: #a43324; background: #fce9e6; }
 .dc-badge[data-tone=watch] { color: #8b4a07; background: #ffedd2; }
 .dc-badge:is([data-tone=support],[data-tone=ok]) { color: #246353; background: #e1f0e9; }
@@ -64,7 +64,8 @@
   .dc-title a, .dc-shortcuts a { font-size: 13px; }
   .dc-market { grid-template-columns: minmax(0,1fr) minmax(0,1.25fr) auto; padding-inline: 3px; gap: 8px; }
   .dc-market > span:nth-child(3) { grid-area: 2/1/3/-1; }
-  .dc-items a { padding: 10px 8px; gap: 7px; font-size: 14px; }
+  .dc-items a { padding: 10px 8px; gap: 7px; font-size: 14px; align-items: start; }
+  .dc-items a > svg { align-self: center; }
   .dc-shortcuts a { padding: 9px 7px; }
   .dc-shortcuts { gap: 5px; }
 }

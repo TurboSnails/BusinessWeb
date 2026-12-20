@@ -1,12 +1,14 @@
 import type { Target } from './reportTypes'
 import { localDay } from '../../utils/date'
-import { PRE_TRADE_CHECKS, type CandidateItem } from '../candidates/validation'
+import { isArchived, PRE_TRADE_CHECKS, type CandidateItem } from '../candidates/validation'
 import { MISTAKES, subjectId, validDay, type Book, type Mistake, type Review, type Subject } from './types'
 
 export type Row = {
   key: string
   subject: Subject
   archived: boolean
+  /** 条目仍在候选池（含已归档）。false 表示只存在评估本快照 */
+  stored: boolean
   targets: Target[]
   history: Review[]
   latest?: Review
@@ -15,20 +17,20 @@ export type Row = {
 
 export function rowsOf(items: CandidateItem[], book: Book): Row[] {
   const map = new Map<string,Row>()
-  function add(subject: Subject, archived: boolean) {
+  function add(subject: Subject, archived: boolean, stored: boolean) {
     const key = subjectId(subject)
     let row = map.get(key)
     if (!row) {
-      row = { key, subject, archived, targets: [], history: [] }
+      row = { key, subject, archived, stored, targets: [], history: [] }
       map.set(key, row)
     }
     return row
   }
-  for (const { market, code, decisions } of items) {
-    for (const decision of decisions ?? []) add({market, code, decision}, false)
+  for (const item of items) {
+    for (const decision of item.decisions ?? []) add({ market: item.market, code: item.code, decision }, isArchived(item), true)
   }
-  for (const target of book.targets ?? []) add(target.subject,true).targets.push(target)
-  for (const review of book.reviews) add(review.subject, true).history.push(review)
+  for (const target of book.targets ?? []) add(target.subject, true, false).targets.push(target)
+  for (const review of book.reviews) add(review.subject, true, false).history.push(review)
   for (const row of map.values()) {
     row.history.sort((a,b) => Date.parse(a.at) - Date.parse(b.at))
     row.latest = row.history.at(-1)
@@ -40,7 +42,7 @@ export function rowsOf(items: CandidateItem[], book: Book): Row[] {
 }
 
 export function isDue(row: Row, today: string) {
-  return !!row.due && validDay(row.due) && row.due <= today
+  return !row.archived && !!row.due && validDay(row.due) && row.due <= today
 }
 
 // 一条原决策只计一次。执行纪律和证据判断分别统计，均不从盈亏反推。

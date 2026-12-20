@@ -1,6 +1,6 @@
 import React from 'react'
 import { MemoryRouter } from 'react-router-dom'
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import CandidatePool from './CandidatePool'
 import { useCandidates } from '../features/candidates/useCandidates'
@@ -17,7 +17,7 @@ function Harness(): JSX.Element {
   return (
     <MemoryRouter>
       {companies.map(x => <button key={x.code} onClick={() => c.toggle(x.market, x.code)}>add-{x.code}</button>)}
-      <CandidatePool items={c.items} companies={companies} state={c.state} message={c.message} localError={c.localError} onRetryLocal={c.retryLocal} onMove={c.move} onDecision={(i, r) => c.addDecision(i.market, i.code, r)} onRemove={i => c.remove(i.market, i.code)} onNote={(i, t) => c.setNote(i.market, i.code, t)} onClear={c.clear} onConnect={c.connect} onRetry={c.retry} />
+      <CandidatePool items={c.items} companies={companies} state={c.state} message={c.message} localError={c.localError} onRetryLocal={c.retryLocal} onMove={c.move} onDecision={(i, r) => c.addDecision(i.market, i.code, r)} onArchive={(i, reason, note) => c.archive(i.market, i.code, reason, note)} onRestore={i => c.restore(i.market, i.code)} onRemove={i => c.remove(i.market, i.code)} onNote={(i, t) => c.setNote(i.market, i.code, t)} onClear={c.clear} onConnect={c.connect} onRetry={c.retry} corrupt={c.corrupt} corruptRaw={c.corruptRaw} onImport={c.importList} />
     </MemoryRouter>
   )
 }
@@ -59,8 +59,10 @@ describe('CandidatePool with cloud sync', () => {
     fireEvent.click(screen.getByLabelText('下移 C'))
     await waitFor(() => expect((cloud.items as { code: string }[]).map(i => i.code)).toEqual(['A', 'C', 'B']))
     expect(order()).toEqual(['A', 'C', 'B'])
-    fireEvent.click(screen.getByLabelText('移除 C'))
-    await waitFor(() => expect(cloud.items).toHaveLength(2))
+    fireEvent.click(screen.getByLabelText('归档 C'))
+    fireEvent.click(screen.getByRole('button', { name: '确认归档' }))
+    await waitFor(() => expect((cloud.items as { code: string; archivedAt?: string }[]).find(i => i.code === 'C')?.archivedAt).toBeTruthy())
+    expect(order()).toEqual(['A', 'B'])
   })
 
   it('edits a note, persists it to the cloud, and clears it when emptied', async () => {
@@ -233,7 +235,7 @@ describe('决策记录', () => {
   beforeEach(() => { localStorage.clear(); vi.stubGlobal('fetch', vi.fn(async () => new Response('{}', { status: 503 }))) })
   afterEach(() => vi.unstubAllGlobals())
 
-  it('三行必填，保存为新版本并显示最新动作与下次检查日；有记录后切换不再移出，移除需确认', async () => {
+  it('三行必填，保存为新版本并显示最新动作与下次检查日；有记录后切换不再移出，归档保留判断，永久删除需确认', async () => {
     render(<Harness />)
     fireEvent.click(screen.getByText('add-A'))
     fireEvent.click(screen.getByRole('button', { name: '写决策记录 A' }))
@@ -267,10 +269,25 @@ describe('决策记录', () => {
 
     fireEvent.click(screen.getByText('add-A'))
     expect(order()).toEqual(['A'])
-    fireEvent.click(screen.getByRole('button', { name: '移除 A' }))
-    expect(order()).toEqual(['A'])
-    fireEvent.click(screen.getByRole('button', { name: '确认移除' }))
+    fireEvent.click(screen.getByRole('button', { name: '归档 A' }))
+    fireEvent.change(screen.getByLabelText('归档原因 A'), { target: { value: 'sold' } })
+    fireEvent.click(screen.getByRole('button', { name: '确认归档' }))
     expect(order()).toEqual([])
+    expect(JSON.parse(localStorage.getItem('rn-candidates') ?? '[]')[0]).toMatchObject({ code: 'A', archiveReason: 'sold' })
+    expect(JSON.parse(localStorage.getItem('rn-candidates') ?? '[]')[0].decisions).toHaveLength(2)
+    fireEvent.click(screen.getByRole('button', { name: '已归档 1' }))
+    expect(order()).toEqual(['A'])
+    fireEvent.click(screen.getByRole('button', { name: '恢复 A' }))
+    fireEvent.click(screen.getByRole('button', { name: /已归档/ }))
+    expect(order()).toEqual(['A'])
+    fireEvent.click(screen.getByRole('button', { name: '永久删除 A' }))
+    expect(screen.getByText(/永久删除会连同 2 条判断一起删掉/)).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: '取消' }))
+    expect(order()).toEqual(['A'])
+    fireEvent.click(screen.getByRole('button', { name: '永久删除 A' }))
+    fireEvent.click(screen.getByRole('button', { name: '确认永久删除' }))
+    expect(order()).toEqual([])
+    expect(JSON.parse(localStorage.getItem('rn-candidates') ?? '[]')).toEqual([])
   })
 
   const fill = (): void => {
@@ -368,8 +385,8 @@ describe('价位提醒', () => {
     return (
       <MemoryRouter>
         <button onClick={() => c.toggle('us', 'A')}>add-A</button>
-        <CandidatePool items={c.items} companies={records} state={c.state} message={c.message} localError={c.localError} onRetryLocal={c.retryLocal} onMove={c.move} onDecision={(i, r) => c.addDecision(i.market, i.code, r)} onRemove={i => c.remove(i.market, i.code)} onNote={(i, t) => c.setNote(i.market, i.code, t)} onClear={c.clear} onConnect={c.connect} onRetry={c.retry}
-          onAlert={(i, rule) => c.setAlert(i.market, i.code, rule)} />
+        <CandidatePool items={c.items} companies={records} state={c.state} message={c.message} localError={c.localError} onRetryLocal={c.retryLocal} onMove={c.move} onDecision={(i, r) => c.addDecision(i.market, i.code, r)} onArchive={(i, reason, note) => c.archive(i.market, i.code, reason, note)} onRestore={i => c.restore(i.market, i.code)} onRemove={i => c.remove(i.market, i.code)} onNote={(i, t) => c.setNote(i.market, i.code, t)} onClear={c.clear} onConnect={c.connect} onRetry={c.retry}
+          onAlert={(i, rule) => c.setAlert(i.market, i.code, rule)} corrupt={c.corrupt} corruptRaw={c.corruptRaw} onImport={c.importList} />
       </MemoryRouter>
     )
   }
@@ -485,7 +502,8 @@ describe('手机摘要（≤640px）', () => {
     expect(JSON.parse(localStorage.getItem('rn-candidates') as string)[0].note).toBe('等回调到 150')
     fireEvent.click(screen.getByRole('button', { name: '下移 A' }))
     expect(cards()).toEqual(['B', 'A'])
-    fireEvent.click(screen.getByRole('button', { name: '移除 A' }))
+    fireEvent.click(screen.getByRole('button', { name: '归档 A' }))
+    fireEvent.click(screen.getByRole('button', { name: '确认归档' }))
     expect(cards()).toEqual(['B'])
   })
 
@@ -531,5 +549,45 @@ describe('手机摘要（≤640px）', () => {
     render(<Harness />)
     expect(screen.getByRole('table')).toBeTruthy()
     expect(screen.queryByRole('button', { name: '展开 A 详情' })).toBeNull()
+  })
+})
+
+describe('候选池坏数据与导入', () => {
+  const blobs: Blob[] = []
+  beforeEach(() => {
+    localStorage.clear(); blobs.length = 0
+    vi.stubGlobal('fetch', vi.fn(async () => new Response('{}', { status: 503 })))
+    vi.spyOn(URL, 'createObjectURL').mockImplementation(blob => { blobs.push(blob as Blob); return 'blob:cand' })
+    vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {})
+    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {})
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: vi.fn().mockResolvedValue(undefined) } })
+  })
+  afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.restoreAllMocks() })
+
+  it('坏数据提示未改写，复制原文，空列表不会覆盖', async () => {
+    localStorage.setItem('rn-candidates', '{broken')
+    render(<Harness />)
+    expect(screen.getAllByText(/记录损坏，未改写/).length).toBeGreaterThan(0)
+    fireEvent.click(screen.getByRole('button', { name: '复制原始数据' }))
+    await waitFor(() => expect(navigator.clipboard.writeText).toHaveBeenCalledWith('{broken'))
+    fireEvent.click(screen.getByText('add-A'))
+    expect(localStorage.getItem('rn-candidates')).toBe('{broken')
+  })
+
+  it('导入存储格式前先确认并下载快照；拒绝展示用导出', async () => {
+    localStorage.setItem('rn-candidates', JSON.stringify([{ market: 'us', code: 'A', addedAt: '2026-10-02T00:00:00.000Z' }]))
+    render(<Harness />)
+    const input = screen.getByLabelText('选择候选池备份文件') as HTMLInputElement
+    const display = new File([JSON.stringify([{ 序号: 1, 市场: '美股', 代码: 'B', 公司: '公司B' }])], 'show.json', { type: 'application/json' })
+    fireEvent.change(input, { target: { files: [display] } })
+    expect(await screen.findByText(/展示用导出/)).toBeTruthy()
+    expect(JSON.parse(localStorage.getItem('rn-candidates')!)[0].code).toBe('A')
+
+    const backup = new File([JSON.stringify([{ market: 'us', code: 'B', addedAt: '2026-10-03T00:00:00.000Z', note: '回灌' }])], 'bak.json', { type: 'application/json' })
+    fireEvent.change(input, { target: { files: [backup] } })
+    expect(await screen.findByRole('group', { name: '确认导入' })).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: '确认导入' }))
+    await waitFor(() => expect(JSON.parse(localStorage.getItem('rn-candidates')!)[0].code).toBe('B'))
+    await waitFor(async () => expect((await Promise.all(blobs.map(b => b.text()))).some(text => text.includes('"code":"A"'))).toBe(true))
   })
 })

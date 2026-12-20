@@ -12,7 +12,7 @@ import { autoDcfDatasetMeta } from '../features/dcf/autoDcf'
 import { datasetFreshness } from '../utils/datasetEnvelope'
 import { researchAlertReliable } from '../features/company-valuation/model'
 import { localDay } from '../components/DecisionDialog'
-import { isReviewDue } from '../features/candidates/store'
+import { isArchived, isReviewDue } from '../features/candidates/store'
 import { candidateAlerts, priceAlertStates } from '../features/candidates/alerts'
 import { addDays, priceObservations, SNOOZE_DAYS, VENUE_CURRENCY, type PriceObservation } from '../features/candidates/priceAlert'
 import CandidateAlerts from '../components/CandidateAlerts'
@@ -87,10 +87,11 @@ export default function Candidates(): JSX.Element {
     next.delete('page')
     setParams(next)
   }
-  const valued = cand.items.filter(i => { const p = toolProgress(i.market, i.code, tools); return p.dcf || p.valuation }).length
+  const activeItems = cand.items.filter(i => !isArchived(i))
+  const valued = activeItems.filter(i => { const p = toolProgress(i.market, i.code, tools); return p.dcf || p.valuation }).length
   const today = localDay()
-  const due = cand.items.filter(i => isReviewDue(i, today)).length
-  const recorded = cand.items.filter(i => i.decisions?.length).length
+  const due = activeItems.filter(i => isReviewDue(i, today)).length
+  const recorded = activeItems.filter(i => i.decisions?.length).length
   // 价位提醒的另一个价格来源：公司页价格锚点（带行情日期）；自动 DCF 预填库的现价由 alerts.ts 自己读
   const anchorPrices = useMemo(() => new Map<string, PriceObservation[]>(companies.filter(c => c.marketRefresh).map(c => [`${c.market}:${c.code}`,
     priceObservations({ venueCurrency: VENUE_CURRENCY[venueOf(c.market)], marketRefresh: c.marketRefresh })])), [companies])
@@ -98,7 +99,7 @@ export default function Candidates(): JSX.Element {
     const refreshed = c.marketRefresh?.tradability === 'unverified' ? undefined : c.marketRefresh
     return [`${c.market}:${c.code}`, researchAlertReliable(c.valuation!, refreshed)] as const
   })), [companies])
-  const alerts = useMemo(() => candidateAlerts(cand.items, tools, today, new Map(companies.map(c => [`${c.market}:${c.code}`, c.rating])), anchorPrices, valuationReliabilityByCode), [cand.items, tools, today, companies, anchorPrices, valuationReliabilityByCode])
+  const alerts = useMemo(() => candidateAlerts(cand.items.filter(i => !isArchived(i)), tools, today, new Map(companies.map(c => [`${c.market}:${c.code}`, c.rating])), anchorPrices, valuationReliabilityByCode), [cand.items, tools, today, companies, anchorPrices, valuationReliabilityByCode])
   // 本周变化里的「本周触及条件价」：与今日待处理同一价格来源（自动 DCF 预填库收盘价 + 公司页价格锚点）
   const weeklyObservations = useMemo(() => new Map<string, PriceObservation[]>(cand.items.filter(i => i.alert).map(i => [`${i.market}:${i.code}`, [
     ...priceObservations({ venueCurrency: VENUE_CURRENCY[venueOf(i.market)], autoDcf: autoDcfOf(i.market, i.code, tools) }), ...(lookupByResearchKey(anchorPrices, i) ?? []),
@@ -127,7 +128,7 @@ export default function Candidates(): JSX.Element {
     return out
   }, [neededMarkets, slices, tools.auto])
   // 财报临近：与「本周变化」的下周财报共用一次 earnings-calendar.json 请求（模块级缓存）
-  const { cal: earningsCal, loading: earningsLoading } = useEarningsCalendar(tab === 'mine' && cand.items.length > 0)
+  const { cal: earningsCal, loading: earningsLoading } = useEarningsCalendar(tab === 'mine' && activeItems.length > 0)
 
   // 研究筛出按 DCF 筛选：对应不上四个市场的公司没有 DCF 记录，只在「全部」和「未算」里出现
   const dcfFilter = (r: ResearchSummary): boolean => {
@@ -168,22 +169,25 @@ export default function Candidates(): JSX.Element {
         : <>筛选结果只提供研究线索，加入后才会出现在你的候选池。查看<Link to="/investment-plan-2026?tab=screening">作者示例 · 选股流程</Link>。</>}</p>
 
       <PageTabs label="候选池视图" value={tab} onChange={setTab} items={[
-        { id: 'mine', label: `我的候选 · ${cand.items.length}`, icon: <ListChecks size={14} /> },
+        { id: 'mine', label: `我的候选 · ${activeItems.length}`, icon: <ListChecks size={14} /> },
         { id: 'research', label: '研究筛出', icon: <Microscope size={14} /> },
       ]} />
 
-      {tab === 'mine' && cand.items.length > 0 ? (
+      {tab === 'mine' && activeItems.length > 0 ? (
         <dl className="cand-stats" aria-label="候选池概况">
-          <div><dt>我的候选</dt><dd>{tab === 'mine' && cand.items.length}<small> 家</small></dd></div>
-          <div><dt>已做估值</dt><dd>{valued}<small> / {tab === 'mine' && cand.items.length}</small></dd></div>
-          <div><dt>有决策记录</dt><dd>{recorded}<small> / {tab === 'mine' && cand.items.length}</small></dd></div>
+          <div><dt>我的候选</dt><dd>{activeItems.length}<small> 家</small></dd></div>
+          <div><dt>已做估值</dt><dd>{valued}<small> / {activeItems.length}</small></dd></div>
+          <div><dt>有决策记录</dt><dd>{recorded}<small> / {activeItems.length}</small></dd></div>
           <div className={due ? 'is-due' : undefined}><dt>到期待复查</dt><dd>{due}<small> 家</small></dd></div>
         </dl>
       ) : null}
 
       {tab === 'mine' ? (
         <>
-          {cand.items.length === 0 && (cand.state === 'syncing' ? (
+          {cand.corrupt && (
+            <p className="rn-warn-text" role="alert">记录损坏，未改写。请先复制原始数据，或导入备份恢复。</p>
+          )}
+          {cand.items.length === 0 && !cand.corrupt && (cand.state === 'syncing' ? (
             <p className="cand-buyable" role="status">正在同步候选…</p>
           ) : (
             <section className="cand-empty" aria-label="空候选池">
@@ -206,22 +210,23 @@ export default function Candidates(): JSX.Element {
           {cand.items.length > 0 && pendingLibraries.length > 0 && (
             <p className="cand-buyable" role="status">正在加载公司资料…</p>
           )}
-          {cand.items.length > 0 && (
+          {activeItems.length > 0 && (
             <EarningsSoonList
-              items={cand.items}
+              items={activeItems}
               cal={earningsCal}
               days={earningsDays}
               loading={earningsLoading}
               onClearFilter={earningsDays === 7 ? clearEarningsFilter : undefined}
             />
           )}
-          {cand.items.length > 0 && <CandidateAlerts alerts={alerts} companies={companies} paused={pausedAlerts} coverage={alertCoverage}
+          {activeItems.length > 0 && <CandidateAlerts alerts={alerts} companies={companies} paused={pausedAlerts} coverage={alertCoverage}
             onSeen={a => cand.markAlertSeen(a.market, a.code)} onSnooze={a => cand.snoozeAlert(a.market, a.code, addDays(today, SNOOZE_DAYS))} />}
-          {cand.items.length > 0 && <WeeklyChanges items={cand.items} companies={companies} observations={weeklyObservations} />}
+          {activeItems.length > 0 && <WeeklyChanges items={activeItems} companies={companies} observations={weeklyObservations} />}
           <CandidatePool items={cand.items} companies={companies} companiesLoading={pendingLibraries.length > 0} tools={tools} state={cand.state} message={cand.message} localError={cand.localError} onRetryLocal={cand.retryLocal}
-            onMove={cand.move} onRemove={i => cand.remove(i.market, i.code)} onDecision={(i, r) => cand.addDecision(i.market, i.code, r)} onNote={(i, t) => cand.setNote(i.market, i.code, t)}
+            onMove={cand.move} onArchive={(i, reason, note) => cand.archive(i.market, i.code, reason, note)} onRestore={i => cand.restore(i.market, i.code)} onRemove={i => cand.remove(i.market, i.code)} onDecision={(i, r) => cand.addDecision(i.market, i.code, r)} onNote={(i, t) => cand.setNote(i.market, i.code, t)}
             onClear={cand.clear} onConnect={cand.connect} onRetry={cand.retry}
-            onAlert={(i, rule) => cand.setAlert(i.market, i.code, rule)} alertStates={alertStates} />
+            onAlert={(i, rule) => cand.setAlert(i.market, i.code, rule)} alertStates={alertStates}
+            corrupt={cand.corrupt} corruptRaw={cand.corruptRaw} onImport={cand.importList} />
         </>
       ) : (
         <div className="cand-research">

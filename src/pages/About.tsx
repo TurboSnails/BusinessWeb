@@ -6,6 +6,7 @@ import { ExternalLink, AlertCircle, Compass, BookOpen, MessageCircle, ArrowRight
 import { SECTIONS } from '../data/siteMap'
 import { QUOTES } from '../data/quotes'
 import { Callout, InkHero, Page } from '../components/ui'
+import LocalBackupPanel from '../features/local-backup/LocalBackupPanel'
 
 const SECTION_ICONS = { invest: ChartPie, ai: Bot, life: Map, blog: NotebookPen }
 
@@ -43,6 +44,11 @@ export default function About(): JSX.Element {
           <ExternalLink size={16} aria-hidden="true" />
           Train 策略独立站
         </a>
+      </section>
+
+      <section id="local-backup" className="about-local-backup" aria-labelledby="local-backup-title">
+        <h2 id="local-backup-title" className="about-subhead">本机数据备份</h2>
+        <LocalBackupPanel />
       </section>
 
       <RecentUpdates />

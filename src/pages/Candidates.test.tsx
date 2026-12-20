@@ -133,6 +133,7 @@ describe('候选池页', () => {
     fireEvent.click(screen.getByRole('tab', { name: '研究筛出' }))
     fireEvent.click(screen.getByRole('button', { name: label.replace('加入我的池', '移出我的池') }))
     expect(screen.getByRole('tab', { name: /我的候选 · 0/ })).toBeTruthy()
+    expect(JSON.parse(localStorage.getItem('rn-candidates')!)[0].archivedAt).toBeTruthy()
   })
 
   it('研究筛出加入候选本机失败时在当前页签显示一个 alert，可重试；切换页签不重复', async () => {

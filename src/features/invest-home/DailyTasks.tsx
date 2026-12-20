@@ -1,7 +1,7 @@
 import { tierLabel } from '../macro-posture/composite/timeline/dailyMath'
 import { useDeskPosture } from '../invest-desk/posture'
 import { ALERT_LABEL } from '../candidates/alerts'
-import type { CandidateItem } from '../candidates/validation'
+import { isArchived, type CandidateItem } from '../candidates/validation'
 import { useCandidateCounts } from './useCandidateCounts'
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -97,10 +97,10 @@ export function DailyTasks({compact=false}:{compact?:boolean}) {
   },[today])
   const local=useMemo(()=>{
     const candidates=readLocalCandidates()
-    const items=candidates.status==='ok'?candidates.items:[]
-    // 与投资首页「今日关注」同一口径：每条判断按其最近评估算到期，评估过或已延期的不再计入。
+    const items=candidates.status==='ok'?candidates.items.filter(i=>!isArchived(i)):[]
+    // 与投资首页「今日关注」同一口径：每条判断按其最近评估算到期，评估过或已延期的不再计入。归档项不进每日待办。
     let due:ReturnType<typeof rowsOf>|null
-    try { due=rowsOf(items,loadBook().book).filter(row=>isDue(row,today)) } catch { due=null }
+    try { due=rowsOf(candidates.status==='ok'?candidates.items:[],loadBook().book).filter(row=>isDue(row,today)) } catch { due=null }
     const doc=snapshot.mode==='ready'?snapshot.document:null
     const status=doc?selectPlanStatus(doc,today):null
     const hasResearch=!!doc?.research.length
@@ -134,9 +134,9 @@ export function DailyTasks({compact=false}:{compact?:boolean}) {
   const verdict=dailyVerdict(tasks,{checking:(local.enabled && !result) || upcoming.loading,nextReview:local.status?.review.next??null})
   return <section className="dc-local" aria-label="今日投资事项">
     <div className="dc-title"><h2><ClipboardCheck size={19}/>{compact?'今日投资决策':'优先核对'}</h2>
-      {compact?<Link to="/invest/daily">每日决策中心 <ArrowUpRight size={16}/></Link>:<small>仅本机 · 最新摘要 · 隐藏金额</small>}
+      {compact?<Link to="/invest/daily">{tasks.length>1?`全部 ${tasks.length} 项`:'每日决策中心'} <ArrowUpRight size={16}/></Link>:<small>仅本机 · 最新摘要 · 隐藏金额</small>}
     </div>
-    {!compact && <p className="dc-verdict" data-tone={verdict.tone} role="status">{verdict.text}</p>}
+    <p className="dc-verdict" data-tone={verdict.tone} role="status">{verdict.text}</p>
     <div className="dc-items">{tasks.slice(0,compact?1:undefined).map(task=>
       <Link key={task.title} to={task.to}><span className="dc-badge" data-tone={task.tone}>{labels[task.tone]}</span>
         <span><b>{task.title}</b><small>{task.note}</small></span><ChevronRight size={16}/></Link>)}

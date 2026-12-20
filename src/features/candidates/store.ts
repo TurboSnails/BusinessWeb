@@ -1,7 +1,8 @@
-import { CANDIDATES_SCHEMA_VERSION, MAX_DECISIONS, MAX_NOTE, validAlertRule } from './validation'
-import type { CandidateAlertRule, CandidateItem, CandidateMarket, DecisionRecord } from './validation'
+import { CANDIDATES_SCHEMA_VERSION, MAX_ARCHIVE_NOTE, MAX_DECISIONS, MAX_NOTE, validAlertRule } from './validation'
+import type { ArchiveReason, CandidateAlertRule, CandidateItem, CandidateMarket, DecisionRecord } from './validation'
+import { ARCHIVE_REASONS, isArchived } from './validation'
 import { candidateIdentity, canonicalCandidateCode, findCandidate } from './identity'
-import { normalizeCandidates, parseCandidateList, parseCandidatesPayload } from './migrate'
+import { mergeArchive, normalizeCandidates, parseCandidateList, parseCandidatesPayload } from './migrate'
 
 export const CANDIDATES_KEY = 'rn-candidates'
 export const CANDIDATES_TOKEN_KEY = 'rn-candidates-token'
@@ -14,19 +15,42 @@ const isTarget = (market: string, code: string): ((i: CandidateItem) => boolean)
   const id = candidateIdentity({ market, code })
   return i => candidateIdentity(i) === id
 }
-export const hasCandidate = (list: CandidateItem[], market: string, code: string): boolean => list.some(isTarget(market, code))
+export const hasCandidate = (list: CandidateItem[], market: string, code: string): boolean => list.some(i => isTarget(market, code)(i) && !isArchived(i))
 export { findCandidate } from './identity'
+export { isArchived } from './validation'
 
-// 已有决策记录的公司不会被「切换」移出，避免在公司页等处误点删掉档案；需要时用 removeCandidate 明确移除
+const stripArchive = (item: CandidateItem, now: string): CandidateItem => {
+  const { archivedAt: _a, archiveReason: _r, archiveNote: _n, archiveUpdatedAt: _u, ...rest } = item
+  return { ...rest, archiveUpdatedAt: now }
+}
+
+// 已有决策记录的公司不会被「切换」移出；无记录时「切换」改为归档，不删档案。已归档的再点一次则恢复。
 export function toggleCandidate(list: CandidateItem[], market: CandidateMarket, code: string, now = new Date().toISOString()): CandidateItem[] {
   const existing = findCandidate(list, { market, code })
+  if (existing && isArchived(existing)) return restoreCandidate(list, market, code, now)
   if (existing?.decisions?.length) return list
-  return existing ? removeCandidate(list, market, code) : [...list, { market, code: canonicalCandidateCode(market, code), addedAt: now }]
+  return existing ? archiveCandidate(list, market, code, 'other', undefined, now) : [...list, { market, code: canonicalCandidateCode(market, code), addedAt: now }]
 }
 
 export function removeCandidate(list: CandidateItem[], market: string, code: string): CandidateItem[] {
   const target = isTarget(market, code)
   return list.filter(i => !target(i))
+}
+
+export function archiveCandidate(list: CandidateItem[], market: string, code: string, reason: ArchiveReason, note?: string, now = new Date().toISOString()): CandidateItem[] {
+  if (!Object.hasOwn(ARCHIVE_REASONS, reason)) return list
+  const text = note?.trim().slice(0, MAX_ARCHIVE_NOTE)
+  const target = isTarget(market, code)
+  return list.map(i => {
+    if (!target(i)) return i
+    const { archiveNote: _old, ...rest } = i
+    return { ...rest, archivedAt: now, archiveReason: reason, archiveUpdatedAt: now, ...(text ? { archiveNote: text } : {}) }
+  })
+}
+
+export function restoreCandidate(list: CandidateItem[], market: string, code: string, now = new Date().toISOString()): CandidateItem[] {
+  const target = isTarget(market, code)
+  return list.map(i => target(i) && isArchived(i) ? stripArchive(i, now) : i)
 }
 
 // ── 决策记录：只追加，不修改已有版本；超过上限时拒绝（返回原列表） ──
@@ -79,25 +103,90 @@ export function setCandidateNote(list: CandidateItem[], market: string, code: st
   })
 }
 
-// 首次连接云端：以云端顺序为准，本机独有（按证券身份）的追加在后面
-export function mergeCandidates(cloud: CandidateItem[], local: CandidateItem[]): CandidateItem[] {
-  const seen = new Set(cloud.map(candidateIdentity))
-  return normalizeCandidates([...cloud, ...local.filter(i => !seen.has(candidateIdentity(i)))])
+const withArchive = (item: CandidateItem, archive: ReturnType<typeof mergeArchive>): CandidateItem => {
+  const { archivedAt: _a, archiveReason: _r, archiveNote: _n, archiveUpdatedAt: _u, ...rest } = item
+  return { ...rest, ...archive }
 }
 
-// ── 本机缓存（只存条目数组）：读到 v1 写法时升级为 v2（规范代码、合并重复）并写回；迁移幂等，每次读都可以跑 ──
-export function loadLocal(): CandidateItem[] {
-  try {
-    const raw = localStorage.getItem(CANDIDATES_KEY)
-    const parsed: unknown = JSON.parse(raw ?? 'null')
-    const items = parseCandidateList(parsed)
-    if (!items) return []
-    if (JSON.stringify(items) !== raw) saveLocal(items)
-    return items
-  } catch { return [] }
+// 首次连接云端：以云端顺序为准，本机独有（按证券身份）的追加在后面。
+// 同一证券的备注/决策/提醒仍以云端为准；归档状态按 archiveUpdatedAt 较晚一侧合并，旧云端数据不能把本机已归档项救活。
+export function mergeCandidates(cloud: CandidateItem[], local: CandidateItem[]): CandidateItem[] {
+  const localById = new Map(local.map(i => [candidateIdentity(i), i]))
+  const seen = new Set(cloud.map(candidateIdentity))
+  const kept = cloud.map(c => {
+    const mine = localById.get(candidateIdentity(c))
+    return mine ? withArchive(c, mergeArchive(c, mine)) : c
+  })
+  return normalizeCandidates([...kept, ...local.filter(i => !seen.has(candidateIdentity(i)))])
 }
-export function saveLocal(list: CandidateItem[]): boolean {
-  try { localStorage.setItem(CANDIDATES_KEY, JSON.stringify(list)); return true } catch { return false }
+
+export const CANDIDATE_CORRUPT_MESSAGE = '记录损坏，未改写'
+
+function readCandidatesRaw(): string | null {
+  try { return localStorage.getItem(CANDIDATES_KEY) } catch { return null }
+}
+
+function parseStoredCandidates(raw: string): CandidateItem[] | null {
+  try { return parseCandidateList(JSON.parse(raw) as unknown) } catch { return null }
+}
+
+/** 本机有原文但 JSON / 校验失败：视为损坏，原文必须保留 */
+export function isCandidatesCorrupt(raw: string | null = readCandidatesRaw()): boolean {
+  return raw !== null && parseStoredCandidates(raw) === null
+}
+
+export type LocalCandidatesRead =
+  | { corrupt: false; items: CandidateItem[]; raw: string | null }
+  | { corrupt: true; items: []; raw: string }
+
+// ── 本机缓存（只存条目数组）：读到 v1 写法时升级为 v2（规范代码、合并重复）并写回；迁移幂等，每次读都可以跑 ──
+// 坏数据时返回空列表给展示，但绝不写回，调用方用 readLocal().corrupt 提示用户。
+export function readLocal(): LocalCandidatesRead {
+  const raw = readCandidatesRaw()
+  if (raw === null) return { corrupt: false, items: [], raw: null }
+  const items = parseStoredCandidates(raw)
+  if (!items) return { corrupt: true, items: [], raw }
+  if (JSON.stringify(items) !== raw) {
+    try { localStorage.setItem(CANDIDATES_KEY, JSON.stringify(items)) } catch { /* 迁移写回失败仍返回升级后的列表 */ }
+  }
+  return { corrupt: false, items, raw }
+}
+
+export function loadLocal(): CandidateItem[] {
+  return readLocal().items
+}
+
+export function saveLocal(list: CandidateItem[], options?: { recover?: boolean }): boolean {
+  try {
+    if (!options?.recover && isCandidatesCorrupt()) return false
+    localStorage.setItem(CANDIDATES_KEY, JSON.stringify(list))
+    return true
+  } catch { return false }
+}
+
+/** 当前候选池快照：损坏时交出原文，否则交出存储格式 JSON */
+export function snapshotCandidatesRaw(): string {
+  const read = readLocal()
+  return read.corrupt ? read.raw : JSON.stringify(read.items)
+}
+
+export type CandidateBackupParse =
+  | { ok: true; items: CandidateItem[] }
+  | { ok: false; message: string }
+
+function isDisplayExport(value: unknown): boolean {
+  if (!Array.isArray(value)) return false
+  return value.some(row => !!row && typeof row === 'object' && ('序号' in row || '市场' in row || '代码' in row || '公司' in row))
+}
+
+/** 与本机存储对称的备份：条目数组。拒绝展示用导出（含「序号 / 市场 / 代码」列）。 */
+export function parseCandidateBackup(text: string): CandidateBackupParse {
+  let parsed: unknown
+  try { parsed = JSON.parse(text) as unknown } catch { return { ok: false, message: '备份不是合法 JSON' } }
+  if (isDisplayExport(parsed)) return { ok: false, message: '这是展示用导出，不能回灌。请使用「导出备份」。' }
+  const items = parseCandidateList(parsed)
+  if (!items) return { ok: false, message: '备份未通过候选池校验' }
+  return { ok: true, items }
 }
 
 // 身份：只需校验一次。优先用本页保存的 token，其次沿用「每日复盘」已保存的同一把 token（PULSE_SYNC_TOKEN）

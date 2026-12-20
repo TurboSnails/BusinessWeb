@@ -6,7 +6,7 @@ import { loadBoards } from '../features/invest-desk/model'
 import { emptyLedger } from '../features/return-attribution/types'
 import { serializeBackup, STORAGE_KEY } from '../features/return-attribution/storage'
 import { saveLimits } from '../features/portfolio-risk/healthModel'
-import { dailyVerdict, portfolioTasks } from '../features/invest-home/DailyTasks'
+import { DailyTasks, dailyVerdict, portfolioTasks } from '../features/invest-home/DailyTasks'
 import { CANDIDATES_KEY } from '../features/candidates/store'
 import { example } from '../features/decision-quality/example'
 import { saveBook } from '../features/decision-quality/storage'
@@ -54,10 +54,31 @@ it('复查待办与首页同一口径：评估过或已延期的判断不再计�
   expect(screen.getByText(/1 家公司到期或逾期/)).toBeTruthy()
 })
 
+it('归档项不进每日待办，到期复查也不再提醒',async()=>{
+  const {items,book}=example()
+  const archived=items.map(item=>item.code==='DEMO4'?{...item,archivedAt:'2026-12-10T00:00:00.000Z',archiveReason:'sold' as const}:item)
+  localStorage.setItem(CANDIDATES_KEY,JSON.stringify(archived))
+  saveBook(book,null)
+  render(<MemoryRouter><DailyDecision/></MemoryRouter>)
+  expect(await screen.findByText(/未来 7 天财报/)).toBeTruthy()
+  expect(screen.queryByText(/投资逻辑复查/)).toBeNull()
+})
+
 it('每日结论：有事报件数，资料不全不说无事，真没事才说不用盯盘并给下次检查日',()=>{
   const t=(tone:'risk'|'watch'|'unknown'|'info'|'ok')=>({title:tone,note:'',to:'/',tone})
   expect(dailyVerdict([t('risk'),t('watch'),t('info')],{checking:false,nextReview:null})).toMatchObject({tone:'risk',text:expect.stringContaining('2 件事')})
   expect(dailyVerdict([t('unknown')],{checking:true,nextReview:null}).text).toContain('正在核对')
   expect(dailyVerdict([t('unknown'),t('info')],{checking:false,nextReview:null}).text).toContain('还不能断定今天无事')
   expect(dailyVerdict([t('info'),t('ok')],{checking:false,nextReview:'2027-01-05'})).toEqual({tone:'ok',text:'今天没有需要处理的事，不用盯盘。下次计划检查日 2027-01-05。'})
+})
+
+it('首页精简卡片也给一句结论，事项多于一条时链接写明总数',async()=>{
+  const {items,book}=example()
+  localStorage.setItem(CANDIDATES_KEY,JSON.stringify(items))
+  saveBook(book,null)
+  render(<MemoryRouter><DailyTasks compact/></MemoryRouter>)
+  const verdict=await screen.findByRole('status')
+  expect(verdict.className).toBe('dc-verdict')
+  expect(verdict.textContent).toMatch(/今天|正在核对|暂无/)
+  expect(screen.getByRole('link',{name:/全部 \d+ 项/}).getAttribute('href')).toBe('/invest/daily')
 })

@@ -4,9 +4,9 @@ import { Bell } from 'lucide-react'
 import type { ListCompany as Company } from '../data/companyList'
 import { researchAlertReliable } from '../features/company-valuation/model'
 import type { SyncState } from '../features/candidates/useCandidates'
-import { DECISION_ACTIONS, MAX_NOTE } from '../features/candidates/validation'
-import type { CandidateAlertRule, CandidateItem, DecisionRecord, DecisionSnapshot } from '../features/candidates/validation'
-import { isReviewDue, latestDecision } from '../features/candidates/store'
+import { ARCHIVE_REASONS, DECISION_ACTIONS, MAX_ARCHIVE_NOTE, MAX_NOTE, isArchived } from '../features/candidates/validation'
+import type { ArchiveReason, CandidateAlertRule, CandidateItem, DecisionRecord, DecisionSnapshot } from '../features/candidates/validation'
+import { CANDIDATE_CORRUPT_MESSAGE, isReviewDue, latestDecision, parseCandidateBackup, snapshotCandidatesRaw } from '../features/candidates/store'
 import { lookupByResearchKey } from '../features/candidates/identity'
 import { COOLING_DAYS, coolingStatus, coolingText, loadCoolingEnabled, saveCoolingEnabled } from '../features/candidates/cooling'
 import DecisionDialog, { localDay } from './DecisionDialog'
@@ -32,6 +32,8 @@ interface Props {
   localError?: string
   onRetryLocal?: () => boolean | void
   onMove: (from: number, to: number) => void
+  onArchive?: (item: CandidateItem, reason: ArchiveReason, note?: string) => void
+  onRestore?: (item: CandidateItem) => void
   onRemove: (item: CandidateItem) => void
   onDecision: (item: CandidateItem, record: DecisionRecord) => void
   onNote: (item: CandidateItem, note: string) => void
@@ -42,6 +44,10 @@ interface Props {
   onAlert?: (item: CandidateItem, rule: CandidateAlertRule | undefined) => Promise<AlertSaveResult | void> | AlertSaveResult | void
   /** 每家设了提醒的候选当前的判断结果（market:code → 结果），用来说明暂停原因 */
   alertStates?: Map<string, PriceAlertEvaluation>
+  /** 本机候选池原文损坏：禁止改写，提供复制原文与导入恢复 */
+  corrupt?: boolean
+  corruptRaw?: string
+  onImport?: (items: CandidateItem[]) => boolean
 }
 
 const NO_TOOLS: ToolSources = { dcf: [], valuation: [], grid: [] }
@@ -176,7 +182,13 @@ function ReviewSummary({ item, today, cooling }: { item: CandidateItem; today: s
   )
 }
 
-export default function CandidatePool({ items, companies, companiesLoading = false, tools = NO_TOOLS, state, message, localError = '', onRetryLocal, onMove, onRemove, onDecision, onNote, onClear, onConnect, onRetry, onAlert, alertStates }: Props): JSX.Element {
+function downloadJson(filename: string, text: string): void {
+  const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }))
+  const a = document.createElement('a'); a.href = url; a.download = filename
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000)
+}
+
+export default function CandidatePool({ items, companies, companiesLoading = false, tools = NO_TOOLS, state, message, localError = '', onRetryLocal, onMove, onArchive, onRestore, onRemove, onDecision, onNote, onClear, onConnect, onRetry, onAlert, alertStates, corrupt = false, corruptRaw = '', onImport }: Props): JSX.Element {
   const [dragFrom, setDragFrom] = useState<number | null>(null)
   const [over, setOver] = useState<number | null>(null)
   const [token, setToken] = useState('')
@@ -185,13 +197,26 @@ export default function CandidatePool({ items, companies, companiesLoading = fal
   const [dcfF, setDcfF] = useState<DcfFilterId>('all')
   const [editing, setEditing] = useState<string | null>(null)
   const [alerting, setAlerting] = useState<string | null>(null)
-  const [confirmRemove, setConfirmRemove] = useState<string | null>(null)
+  const [confirmArchive, setConfirmArchive] = useState<string | null>(null)
+  const [archiveReason, setArchiveReason] = useState<ArchiveReason>('other')
+  const [archiveNote, setArchiveNote] = useState('')
+  const [confirmDelete, setConfirmDelete] = useState<string | null>(null)
+  const [showArchived, setShowArchived] = useState(false)
+  useEffect(() => { if (showArchived && !items.some(isArchived)) setShowArchived(false) }, [items, showArchived])
   const [expanded, setExpanded] = useState<ReadonlySet<string>>(() => new Set())
   const [cooling, setCooling] = useState(loadCoolingEnabled)
   const changeCooling = (on: boolean): void => { setCooling(on); saveCoolingEnabled(on) }
+  const [importError, setImportError] = useState('')
+  const [pendingImport, setPendingImport] = useState<CandidateItem[] | null>(null)
+  const [copied, setCopied] = useState(false)
+  const importRef = useRef<HTMLInputElement>(null)
   const narrow = useNarrow()
   const today = localDay()
+  const activeItems = items.filter(i => !isArchived(i))
+  const archivedItems = items.filter(isArchived)
+  const visible = showArchived ? archivedItems : activeItems
   const recordCount = items.reduce((n, i) => n + (i.decisions?.length ?? 0), 0)
+  const storeIndex = (item: CandidateItem): number => items.indexOf(item)
   const byKey = new Map(companies.map(c => [`${c.market}:${c.code}`, c]))
   // 按同一证券找公司：美股条目记的分组（us / ndx / adr）可能与研究池不同，标签与链接以研究池里的分组为准
   const companyOf = (i: CandidateItem): Company | undefined => lookupByResearchKey(byKey, i)
@@ -225,28 +250,98 @@ export default function CandidatePool({ items, companies, companiesLoading = fal
 
   const exportJson = (): void => {
     const rows = items.map((i, n) => { const d = describe(i); return { 序号: n + 1, 市场: MARKET_LABEL[groupOf(i)], 代码: i.code, 公司: d.name, 备注: i.note ?? '', 评级: d.rating, 结论: d.headline, 加入时间: i.addedAt, 决策记录: i.decisions ?? [] } })
-    const url = URL.createObjectURL(new Blob([JSON.stringify(rows, null, 2)], { type: 'application/json' }))
-    const a = document.createElement('a'); a.href = url; a.download = `候选池-${new Date().toISOString().slice(0, 10)}.json`
-    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000)
+    downloadJson(`候选池-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(rows, null, 2))
   }
-  const toggleExpanded = (key: string): void => setExpanded(prev => { const next = new Set(prev); if (next.has(key)) next.delete(key); else next.add(key); return next })
-  /** 排序与移除：表格与手机摘要共用同一组按钮和确认流程 */
-  const rowActions = (i: CandidateItem, n: number): JSX.Element => (
-    <div className="rn-row-actions">
-      <button type="button" className="tool-btn" aria-label={`上移 ${i.code}`} disabled={dcfF !== 'all' || n === 0} onClick={() => onMove(n, n - 1)}>↑</button>
-      <button type="button" className="tool-btn" aria-label={`下移 ${i.code}`} disabled={dcfF !== 'all' || n === items.length - 1} onClick={() => onMove(n, n + 1)}>↓</button>
-      <button type="button" className="tool-btn" aria-label={`置顶 ${i.code}`} disabled={dcfF !== 'all' || n === 0} onClick={() => onMove(n, 0)}>置顶</button>
-      {confirmRemove === `${i.market}:${i.code}` ? (
-        <span className="cand-confirm" role="group" aria-label={`确认移除 ${i.code}`}>
-          <span>含 {i.decisions?.length} 条决策记录，一并删除？</span>
-          <button type="button" className="tool-btn tool-btn--danger" onClick={() => { setConfirmRemove(null); onRemove(i) }}>确认移除</button>
-          <button type="button" className="tool-btn" onClick={() => setConfirmRemove(null)}>取消</button>
+  const exportBackup = (): void => {
+    downloadJson(`候选池备份-${new Date().toISOString().slice(0, 10)}.json`, snapshotCandidatesRaw())
+  }
+  const copyCorruptRaw = (): void => {
+    void navigator.clipboard?.writeText(corruptRaw).then(() => setCopied(true), () => setCopied(false))
+  }
+  const onPickImport = async (file: File | undefined): Promise<void> => {
+    setImportError(''); setPendingImport(null)
+    if (!file) return
+    const parsed = parseCandidateBackup(await file.text())
+    if (!parsed.ok) { setImportError(parsed.message); return }
+    setPendingImport(parsed.items)
+  }
+  const confirmImport = (): void => {
+    if (!pendingImport || !onImport) return
+    downloadJson(`候选池备份-${new Date().toISOString().slice(0, 10)}.json`, snapshotCandidatesRaw())
+    const ok = onImport(pendingImport)
+    setPendingImport(null)
+    if (!ok) setImportError('导入未写入本机')
+  }
+  const backupBar = (
+    <div className="ui-cluster cand-backup">
+      {corrupt && (
+        <span role="alert" className="rn-pool-msg">{CANDIDATE_CORRUPT_MESSAGE}
+          <button type="button" className="tool-btn" onClick={copyCorruptRaw}>复制原始数据</button>
+          {copied && <small>已复制</small>}
         </span>
-      ) : (
-        <button type="button" className="tool-btn" aria-label={`移除 ${i.code}`} onClick={() => (i.decisions?.length ? setConfirmRemove(`${i.market}:${i.code}`) : onRemove(i))}>移除</button>
       )}
+      <button type="button" className="tool-btn" onClick={exportBackup}>导出备份</button>
+      {onImport && (
+        <>
+          <input ref={importRef} type="file" accept="application/json,.json" hidden aria-label="选择候选池备份文件" onChange={e => { void onPickImport(e.target.files?.[0]); e.target.value = '' }} />
+          <button type="button" className="tool-btn" onClick={() => importRef.current?.click()}>导入备份</button>
+        </>
+      )}
+      {pendingImport && (
+        <span className="cand-confirm" role="group" aria-label="确认导入">
+          <span>导入会覆盖当前候选池。确认后会先下载当前快照。</span>
+          <button type="button" className="tool-btn tool-btn--danger" onClick={confirmImport}>确认导入</button>
+          <button type="button" className="tool-btn" onClick={() => setPendingImport(null)}>取消</button>
+        </span>
+      )}
+      {importError && <span role="alert" className="rn-error-text">{importError}</span>}
     </div>
   )
+  const toggleExpanded = (key: string): void => setExpanded(prev => { const next = new Set(prev); if (next.has(key)) next.delete(key); else next.add(key); return next })
+  const moveVisible = (from: number, to: number): void => {
+    const a = visible[from], b = visible[to]
+    if (!a || !b) return
+    onMove(storeIndex(a), storeIndex(b))
+  }
+  /** 排序、归档、恢复与永久删除：表格与手机摘要共用同一组按钮和确认流程 */
+  const rowActions = (i: CandidateItem, n: number): JSX.Element => {
+    const key = `${i.market}:${i.code}`
+    const archived = isArchived(i)
+    return (
+    <div className="rn-row-actions">
+      {!archived && <>
+        <button type="button" className="tool-btn" aria-label={`上移 ${i.code}`} disabled={dcfF !== 'all' || n === 0} onClick={() => moveVisible(n, n - 1)}>↑</button>
+        <button type="button" className="tool-btn" aria-label={`下移 ${i.code}`} disabled={dcfF !== 'all' || n === visible.length - 1} onClick={() => moveVisible(n, n + 1)}>↓</button>
+        <button type="button" className="tool-btn" aria-label={`置顶 ${i.code}`} disabled={dcfF !== 'all' || n === 0} onClick={() => moveVisible(n, 0)}>置顶</button>
+      </>}
+      {archived ? (
+        <button type="button" className="tool-btn" aria-label={`恢复 ${i.code}`} onClick={() => { onRestore?.(i); setShowArchived(false) }}>恢复</button>
+      ) : confirmArchive === key ? (
+        <span className="cand-confirm" role="group" aria-label={`确认归档 ${i.code}`}>
+          <label>原因
+            <select aria-label={`归档原因 ${i.code}`} value={archiveReason} onChange={e => setArchiveReason(e.target.value as ArchiveReason)}>
+              {(Object.keys(ARCHIVE_REASONS) as ArchiveReason[]).map(r => <option key={r} value={r}>{ARCHIVE_REASONS[r]}</option>)}
+            </select>
+          </label>
+          <input aria-label={`归档备注 ${i.code}`} value={archiveNote} maxLength={MAX_ARCHIVE_NOTE} placeholder="可选备注" onChange={e => setArchiveNote(e.target.value)} />
+          <button type="button" className="tool-btn" onClick={() => { setConfirmArchive(null); onArchive?.(i, archiveReason, archiveNote); setArchiveNote('') }}>确认归档</button>
+          <button type="button" className="tool-btn" onClick={() => { setConfirmArchive(null); setArchiveNote('') }}>取消</button>
+        </span>
+      ) : (
+        <button type="button" className="tool-btn" aria-label={`归档 ${i.code}`} onClick={() => { setConfirmArchive(key); setConfirmDelete(null); setArchiveReason('other'); setArchiveNote('') }}>归档</button>
+      )}
+      {confirmDelete === key ? (
+        <span className="cand-confirm" role="group" aria-label={`确认永久删除 ${i.code}`}>
+          <span>永久删除会连同 {i.decisions?.length ?? 0} 条判断一起删掉，无法从归档恢复。</span>
+          <button type="button" className="tool-btn tool-btn--danger" onClick={() => { setConfirmDelete(null); onRemove(i) }}>确认永久删除</button>
+          <button type="button" className="tool-btn" onClick={() => setConfirmDelete(null)}>取消</button>
+        </span>
+      ) : (
+        <button type="button" className="tool-btn tool-btn--danger" aria-label={`永久删除 ${i.code}`} onClick={() => { setConfirmDelete(key); setConfirmArchive(null) }}>永久删除</button>
+      )}
+    </div>
+    )
+  }
   const progressCell = (i: CandidateItem, name: string): JSX.Element => {
     const grid = gridLink(i.market, i.code, name)
     return (
@@ -261,13 +356,13 @@ export default function CandidatePool({ items, companies, companiesLoading = fal
       </>
     )
   }
-  const drop = (to: number): void => { if (dragFrom !== null) onMove(dragFrom, to); setDragFrom(null); setOver(null) }
+  const drop = (to: number): void => { if (dragFrom !== null) moveVisible(dragFrom, to); setDragFrom(null); setOver(null) }
 
   const status = state === 'synced' ? '☁ 已同步到云端' : state === 'syncing' ? '☁ 同步中…' : state === 'error' ? `⚠ 云端同步失败${localError ? '' : '，数据暂存本机'}` : localError ? '未开启云端同步' : '未开启同步：数据仅保存在本机'
   const syncStatus = (
     <>
       <span aria-live="polite" className={state === 'error' || localError ? 'rn-pool-status is-error' : 'rn-pool-status'}>{status}</span>
-      {localError && <span role="alert" className="rn-pool-msg">{localError} {onRetryLocal && <button type="button" className="tool-btn" onClick={onRetryLocal}>重试本机保存</button>}</span>}
+      {localError && <span role="alert" className="rn-pool-msg">{localError} {onRetryLocal && !corrupt && <button type="button" className="tool-btn" onClick={onRetryLocal}>重试本机保存</button>}</span>}
       {message && <span className="rn-pool-msg">{message}</span>}
       {state === 'error' && <button type="button" className="tool-btn" onClick={onRetry}>重试云端同步</button>}
     </>
@@ -291,20 +386,29 @@ export default function CandidatePool({ items, companies, companiesLoading = fal
   )
   if (!items.length) return (
     <section className="cand-sync-only" aria-label="候选池同步">
+      {backupBar}
       <div className="ui-cluster rn-filters">{syncStatus}</div>
       {syncDetails}
     </section>
   )
   return (
-    <Card as="section" label="我的候选池" title={`我的候选池 · ${items.length} 家`} className="rn-card cand-pool">
+    <Card as="section" label="我的候选池" title={`我的候选池 · ${activeItems.length} 家`} className="rn-card cand-pool">
       <div className="ui-cluster rn-filters">
         {syncStatus}
         <DcfFilterChips value={dcfF} onChange={setDcfF} className="ui-cluster" />
+        <button type="button" className="tool-btn" aria-pressed={showArchived} onClick={() => setShowArchived(v => !v)}>已归档 {archivedItems.length}</button>
         <label className="cand-cooling-pref" title="只在这台设备生效；关闭后记「买入」不再要求先过冷静期">
           <input type="checkbox" checked={cooling} onChange={e => changeCooling(e.target.checked)} /> 买入前冷静期 {COOLING_DAYS} 天
         </label>
         <span className="rn-spacer" />
         <button type="button" className="tool-btn" onClick={exportJson}>⬇ 导出 JSON</button>
+        <button type="button" className="tool-btn" onClick={exportBackup}>导出备份</button>
+        {onImport && (
+          <>
+            <input ref={importRef} type="file" accept="application/json,.json" hidden aria-label="选择候选池备份文件" onChange={e => { void onPickImport(e.target.files?.[0]); e.target.value = '' }} />
+            <button type="button" className="tool-btn" onClick={() => importRef.current?.click()}>导入备份</button>
+          </>
+        )}
         {confirmClear ? (
           <span className="cand-confirm" role="group" aria-label="确认清空">
             <span>清空全部 {items.length} 家{recordCount ? `（含 ${recordCount} 条决策记录）` : ''}？会同步到云端。</span>
@@ -315,9 +419,23 @@ export default function CandidatePool({ items, companies, companiesLoading = fal
           <button type="button" className="tool-btn" onClick={() => setConfirmClear(true)}>清空</button>
         )}
       </div>
+      {corrupt && (
+        <p role="alert" className="rn-pool-msg">{CANDIDATE_CORRUPT_MESSAGE}
+          <button type="button" className="tool-btn" onClick={copyCorruptRaw}>复制原始数据</button>
+          {copied && <small>已复制</small>}
+        </p>
+      )}
+      {pendingImport && (
+        <p className="cand-confirm" role="group" aria-label="确认导入">
+          <span>导入会覆盖当前候选池。确认后会先下载当前快照。</span>
+          <button type="button" className="tool-btn tool-btn--danger" onClick={confirmImport}>确认导入</button>
+          <button type="button" className="tool-btn" onClick={() => setPendingImport(null)}>取消</button>
+        </p>
+      )}
+      {importError && <p role="alert" className="rn-error-text">{importError}</p>}
       {syncDetails}
       {narrow ? (
-        <ol className="cand-m-list" aria-label="候选池列表">{items.map((i, n) => {
+        <ol className="cand-m-list" aria-label="候选池列表">{visible.map((i, n) => {
           if (!matchDcfFilter(dcfF, dcfOf(i.market, i.code, tools))) return null
           const key = `${i.market}:${i.code}`
           const d = describe(i)
@@ -331,7 +449,7 @@ export default function CandidatePool({ items, companies, companiesLoading = fal
                 <span className="cand-m-rank" aria-hidden="true">{n + 1}</span>
                 <div className="cand-m-company">
                   {d.href ? <Link to={d.href} className="rn-link">{d.name || i.code} {i.code}</Link> : <span>{i.code}</span>}
-                  <small>{MARKET_LABEL[groupOf(i)]} · {d.rating}</small>
+                  <small>{MARKET_LABEL[groupOf(i)]} · {d.rating}{isArchived(i) ? ` · 已归档${i.archiveReason ? ` · ${ARCHIVE_REASONS[i.archiveReason]}` : ''}` : ''}</small>
                 </div>
               </div>
               <ReviewSummary item={i} today={today} cooling={cooling} />
@@ -386,16 +504,17 @@ export default function CandidatePool({ items, companies, companiesLoading = fal
         <TableWrap label="候选池列表">
           <table className="ui-table rn-table--top cand-table">
             <thead><tr>{['#', '公司', '决策记录', '我的备注', '研究结论', '估值', '排序'].map(h => <th key={h} scope="col">{h}</th>)}</tr></thead>
-            <tbody>{items.map((i, n) => {
+            <tbody>{visible.map((i, n) => {
               if (!matchDcfFilter(dcfF, dcfOf(i.market, i.code, tools))) return null
               const d = describe(i)
+              const archived = isArchived(i)
               return (
                 <tr key={`${i.market}:${i.code}`} onDragOver={e => { e.preventDefault(); setOver(n) }} onDrop={() => drop(n)}
                   className={dragFrom === n ? 'rn-row-dragging' : over === n && dragFrom !== null ? 'rn-row-over' : undefined}>
-                  <td className="rn-drag" draggable={dcfF === 'all'} title={dcfF === 'all' ? '拖动调整顺序' : '筛选时不能调整顺序'} onDragStart={() => dcfF === 'all' && setDragFrom(n)} onDragEnd={() => { setDragFrom(null); setOver(null) }}>⠿ {n + 1}</td>
+                  <td className="rn-drag" draggable={dcfF === 'all' && !archived} title={dcfF === 'all' && !archived ? '拖动调整顺序' : '筛选时不能调整顺序'} onDragStart={() => dcfF === 'all' && !archived && setDragFrom(n)} onDragEnd={() => { setDragFrom(null); setOver(null) }}>⠿ {n + 1}</td>
                   <td className="cand-company">
                     {d.href ? <Link to={d.href} className="rn-link">{d.name || i.code} {i.code}</Link> : <span>{i.code}</span>}
-                    <small>{MARKET_LABEL[groupOf(i)]} · <Link to={`/research-notes/company/${groupOf(i)}/${encodeURIComponent(i.code)}/notes`} className="rn-link">研究笔记</Link></small>
+                    <small>{MARKET_LABEL[groupOf(i)]} · <Link to={`/research-notes/company/${groupOf(i)}/${encodeURIComponent(i.code)}/notes`} className="rn-link">研究笔记</Link>{archived ? ` · 已归档${i.archiveReason ? ` · ${ARCHIVE_REASONS[i.archiveReason]}` : ''}` : ''}</small>
                   </td>
                   <td className="cand-decision-cell">
                     <DecisionCell item={i} today={today} cooling={cooling} onOpen={() => setEditing(`${i.market}:${i.code}`)} />
