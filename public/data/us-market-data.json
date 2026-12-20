@@ -17,8 +17,8 @@
       "fetchedAt": null
     },
     {
-      "id": "www.cftc.gov",
-      "url": "https://www.cftc.gov/dea/futures/financial_lf.htm",
+      "id": "publicreporting.cftc.gov",
+      "url": "https://publicreporting.cftc.gov/Commitments-of-Traders/TFF-Futures-Only/gpe5-46if",
       "fetchedAt": null
     },
     {
@@ -102,8 +102,8 @@
       "fetchedAt": null
     }
   ],
-  "asOf": "2026-12-19",
-  "generatedAt": "2026-12-19T22:11:44.410Z",
+  "asOf": "2026-12-20",
+  "generatedAt": "2026-12-20T13:21:51.407Z",
   "frequency": "daily",
   "expectedLagDays": 5,
   "calendar": "us",
@@ -25231,7 +25231,7 @@
     "cftcSpxLev": {
       "name": "杠杆基金 · 标普 500 期货净仓",
       "unit": "%",
-      "source": "https://www.cftc.gov/dea/futures/financial_lf.htm",
+      "source": "https://publicreporting.cftc.gov/Commitments-of-Traders/TFF-Futures-Only/gpe5-46if",
       "scope": "CFTC 仅期货，标普合并合约；杠杆基金净仓 ÷ 全合约未平仓量",
       "frequency": "周频",
       "history": [
@@ -28692,7 +28692,7 @@
     "cftcSpxAsset": {
       "name": "资产管理机构 · 标普 500 期货净仓",
       "unit": "%",
-      "source": "https://www.cftc.gov/dea/futures/financial_lf.htm",
+      "source": "https://publicreporting.cftc.gov/Commitments-of-Traders/TFF-Futures-Only/gpe5-46if",
       "scope": "CFTC 仅期货，标普合并合约；资管机构净仓 ÷ 全合约未平仓量",
       "frequency": "周频",
       "history": [
@@ -32153,7 +32153,7 @@
     "cftcNdxLev": {
       "name": "杠杆基金 · 纳指 100 期货净仓",
       "unit": "%",
-      "source": "https://www.cftc.gov/dea/futures/financial_lf.htm",
+      "source": "https://publicreporting.cftc.gov/Commitments-of-Traders/TFF-Futures-Only/gpe5-46if",
       "scope": "CFTC 仅期货，纳指合并合约；杠杆基金净仓 ÷ 全合约未平仓量",
       "frequency": "周频",
       "history": [
@@ -35614,7 +35614,7 @@
     "cftcNdxAsset": {
       "name": "资产管理机构 · 纳指 100 期货净仓",
       "unit": "%",
-      "source": "https://www.cftc.gov/dea/futures/financial_lf.htm",
+      "source": "https://publicreporting.cftc.gov/Commitments-of-Traders/TFF-Futures-Only/gpe5-46if",
       "scope": "CFTC 仅期货，纳指合并合约；资管机构净仓 ÷ 全合约未平仓量",
       "frequency": "周频",
       "history": [
@@ -133369,6 +133369,10 @@
         [
           "2026-12-19",
           4.15
+        ],
+        [
+          "2026-12-20",
+          4.15
         ]
       ]
     },
@@ -136535,7 +136539,7 @@
         ],
         [
           "2026-12-18",
-          5.383
+          5.45
         ]
       ]
     },
@@ -142513,7 +142517,7 @@
         ],
         [
           "2026-12-18",
-          0.001464
+          0.001482
         ]
       ]
     }
