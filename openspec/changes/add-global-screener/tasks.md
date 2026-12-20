@@ -32,6 +32,19 @@
 - [ ] 2.6 本机首跑（`SEC_USER_AGENT` 由用户在本机设置，代码不写联系方式），做原件核对，写核对报告；实测 JSON / gzip 大小与冷启动耗时，写进核对报告
 - 验收：`npm run test:scripts`；核对报告列出覆盖率、夹具结论、差异原因
 
+### BW-MKT-03 遗留（2026-12-20 登记）
+
+来源：bw-check 第 4 轮复审（快照 011b24f7，HEAD d2f5820a8），结论为 fail；核对报告指 `docs/research/screener-us-check-2026-12-19.md`。
+
+- [ ] 2.7 **【阻断，未修】营收冲突可能绕开 `REVENUE_UNVERIFIED` 标记**（`scripts/lib/screener/facts.mjs:153` `totalStatus`）
+  - 路径一：弱勾稽命中被提升为证据。复现输入：年报 `Revenues` 1,000，合同收入 1,200，毛利 600，成本 400，无强证据。结果发布了 TTM/FY0 1,000，同比 +5.26%，旗标为 0。
+  - 路径二：总额科目分量凑不齐时，后备科目被直接标为 plain。复现输入：最近半年两个总额候选为 400 和 550，都缺年度分量。结果用 `IncludingAssessedTax` 发布 TTM 1,200，同比 +9.09%，旗标为 0。
+  - 修法：把冲突、弱勾稽的排除结果、是否独立确认分开记录；选后备科目时带上该期的冲突状态；补两个发布级回归（即上面两组输入）。
+  - 影响：当前产物中有变化的行都已置位，不受影响；问题会出现在以后的增量更新中。
+- [ ] 2.8 **【P1，SCR-3 首次展示前】** 营收列显示「口径待核」，支持按 `REVENUE_UNVERIFIED` 筛选或排除，并验证标记能跟随营收相关的衍生指标。
+- [ ] 2.9 **【P1，财务库批次】** 核实核对报告第 16.4、16.5 节中取最大值偏大的 31 家，优先核实 AD 和 TIPT，补同报告、同范围的原件证据和回归。
+- [ ] 2.10 封面 404 的独立补取，归 SCR-3（核对报告第 12 节已有记录）。
+
 ## SCR-3 美股工作流（EDGAR 作业；行情作业在 LIC-USQ 通过后追加）
 
 - 允许写：`.github/workflows/screener-us.yml`、`scripts/data-commit-gate.mjs` 及其测试（加入工作流名单）、`scripts/data-freshness-check.mjs` 与 `scripts/data-freshness-check.test.mjs`、`scripts/lib/workflow-outputs.mjs`（如需）、`vercel.json`（`crons` 加两档）、`server/functions/cron-dispatch.js` 与 `server/functions/cron-dispatch.test.mjs`（白名单加一项）、`docs/data-maintenance.md`、`public/data/screener/**`；行情部分另加 `scripts/screener-us-quotes.mjs` 及其测试
