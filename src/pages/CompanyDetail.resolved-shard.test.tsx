@@ -73,11 +73,13 @@ async function detailText(market: Market, code: string, resolvedMode: boolean): 
   const router = createMemoryRouter([{ path: '/research-notes/:market/:code', element: <CompanyDetail /> }], { initialEntries: [`/research-notes/${market}/${code}`] })
   render(<RouterProvider router={router} />)
   await waitFor(() => expect(screen.getAllByRole('heading', { level: 1 }).length).toBeGreaterThan(0), { timeout: 15_000 })
-  // 估值在下一微任务挂上；等页面文字稳定
+  // 估值在下一微任务挂上；等页面文字稳定，且没有区块仍在加载。
+  // 财报预期等区块各自异步读数据，取数加校验可能超过一个轮询间隔（companyCore 路径实测约 320ms），
+  // 只看「两次轮询文字相同」会在「加载中…」时提前截取。
   let text = ''
   await waitFor(() => {
     const next = document.body.textContent ?? ''
-    const stable = next.length > 300 && next === text
+    const stable = next.length > 300 && next === text && !next.includes('加载中')
     text = next
     expect(stable).toBe(true)
   }, { timeout: 15_000, interval: 300 })
