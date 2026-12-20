@@ -66,8 +66,12 @@ describe('财经热点页', () => {
   it('Review Focus 5：筛选后结果为空时显示清除筛选而不是本周没有新闻', async () => {
     show()
     await screen.findByRole('heading', { name: '本周要闻' })
+    // 搜索有 300 毫秒防抖：用假时钟拨过去，不依赖 CI 机器快慢（真实计时在 CI 上连续两次超时）
+    vi.useFakeTimers()
     fireEvent.change(screen.getByRole('searchbox', { name: '搜索公司、代码或关键词' }), { target: { value: '绝不存在的关键词' } })
-    expect(await screen.findByText('没有符合条件的事件')).toBeTruthy()
+    act(() => { vi.advanceTimersByTime(300) })
+    vi.useRealTimers()
+    expect(screen.getByText('没有符合条件的事件')).toBeTruthy()
     expect(screen.queryByText('本周没有新闻')).toBeNull()
     const timeline = screen.getByRole('region', { name: '按天回看' })
     // 筛选条和空状态各有一个「清除筛选」，这里点空状态里的那个

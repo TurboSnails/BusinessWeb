@@ -60,8 +60,15 @@
 @media (max-width: 639px) {
   .directory-results ul { grid-template-columns: 1fr; gap: 0; padding: 5px; }
   .directory-results li + li { border-top: 1px solid var(--border-subtle); }
-  .directory-filters { margin: 10px 0 18px; gap: 6px; font-size: .8rem; }
-  .directory-filters button { padding: 0 10px; }
+  /* 手机上目录很长：分类筛选收成一行横滑，并吸在顶栏下，换分类不用滚回顶部 */
+  .directory-filters {
+    position: sticky; top: var(--header-offset); z-index: 5;
+    flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
+    margin: 10px 0 18px; padding: 6px 0; gap: 6px; font-size: .8rem;
+    background: var(--bg-primary);
+  }
+  .directory-filters::-webkit-scrollbar { display: none; }
+  .directory-filters button { flex: none; padding: 0 10px; }
   .directory-bar { justify-content: space-between; }
   .directory-bar > span { display: flex; align-items: center; min-height: 40px; }
   .directory-search { flex-basis: 100%; min-width: 0; }

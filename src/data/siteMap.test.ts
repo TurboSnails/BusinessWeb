@@ -342,3 +342,11 @@ describe('投资总览定位与旧名搜索', () => {
     expect(investSearchExtras('/watch', 'today')).toBe('市场环境')
   })
 })
+
+describe('全站搜索别名', () => {
+  it('搜「复盘」时个人决策质量排在前列，「本周复盘」直达自由之路', () => {
+    const paths = searchPages('复盘').slice(0, 4).map(p => p.path)
+    expect(paths).toContain('/invest/decision-quality')
+    expect(searchPages('本周复盘')[0].path).toBe('/life')
+  })
+})

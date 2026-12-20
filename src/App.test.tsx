@@ -23,16 +23,29 @@ describe('App 路由拆分', () => {
       'TradingPhilosophy', 'SectorRotation', 'InvestmentPlan2026', 'Pulse', 'Monitor',
       'ResearchNotes', 'CompanyDetail', 'Valuation', 'FirstBook', 'LimitUpAnalysis',
       'InvestmentStrategy', 'GridCalculator', 'IndustryLandscape',
+      'InvestHub', 'AiStudio', 'LifeLab',
     ]) {
       expect(appSource, page).toMatch(new RegExp(`const ${page} = lazy\\(\\(\\) => import\\('\\./pages/${page}'\\)\\)`))
       expect(appSource, page).not.toMatch(new RegExp(`^import ${page} from`, 'm'))
     }
   })
 
-  it('首页与小页面保持同步加载，避免首屏闪烁', () => {
-    for (const page of ['Home', 'InvestHub', 'AiStudio', 'LifeLab', 'NotFound']) {
+  it('首页与 404 保持同步加载，避免首屏闪烁', () => {
+    for (const page of ['Home', 'NotFound']) {
       expect(appSource, page).toMatch(new RegExp(`^import ${page} from`, 'm'))
     }
+  })
+
+  it.each([
+    ['/invest', '投资'],
+    ['/ai', 'AI实验室'],
+    ['/life', '自由之路'],
+  ])('栏目页 %s 首次进入时先显示加载提示，随后渲染页面', async (path, heading) => {
+    window.history.pushState({}, '', path)
+    render(<App />)
+    expect(screen.getByRole('status').textContent).toContain('加载中')
+    expect(await screen.findByRole('heading', { level: 1, name: heading })).toBeTruthy()
+    expect(screen.queryByText('加载中…')).toBeNull()
   })
 
   it('懒加载页面首次进入时先显示加载提示，随后渲染页面', async () => {

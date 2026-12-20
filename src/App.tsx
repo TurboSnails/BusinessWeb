@@ -15,12 +15,12 @@ import NotFound from './pages/NotFound'
 import StaticPageRedirect from './components/StaticPageRedirect'
 import LegacyRedirect from './components/LegacyRedirect'
 import { TRAIN_REVIEW_PATH } from './data/notesLinks'
-import InvestHub from './pages/InvestHub'
-import AiStudio from './pages/AiStudio'
-import LifeLab from './pages/LifeLab'
 import Home from './pages/Home'
 
 // 重页面按路由拆包：首屏只下载首页和几个小页面，其余进入时再加载
+const InvestHub = lazy(() => import('./pages/InvestHub'))
+const AiStudio = lazy(() => import('./pages/AiStudio'))
+const LifeLab = lazy(() => import('./pages/LifeLab'))
 const About = lazy(() => import('./pages/About'))
 const BlogIndex = lazy(() => import('./pages/BlogIndex'))
 const BlogArticle = lazy(() => import('./pages/BlogArticle'))

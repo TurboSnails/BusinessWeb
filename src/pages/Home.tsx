@@ -20,7 +20,7 @@ import '../styles/home.css'
 import '../styles/investment-plan.css'
 import { Page, Seal, Signature, InkHero, SectionHead } from '../components/ui'
 import { useMonthTodo } from '../features/investment-plan/components/OwnerRulesCard'
-import { LAB_STUDIES, labSearch, routeOfStudyTab, type LabStudy } from './StrategyLab.data'
+import { RECENT_STUDIES, recentStudyHref, type RecentStudy } from '../data/recentStudies'
 import { publishedPosts } from '../features/blog/catalog'
 import { cnDate, greeting, solarTerm, termLabel } from '../utils/almanac'
 
@@ -49,14 +49,7 @@ const RULE_ICONS = {
   'rule-broad': Compass,
 }
 
-const studyHref = (s: LabStudy): string => `/invest/strategy-lab${labSearch(routeOfStudyTab(s.tab))}#${s.id}`
-
-/** 最近完成的研究：按日期倒序取前 3 条 */
-const RECENT_STUDIES: LabStudy[] = [...(LAB_STUDIES as readonly LabStudy[])]
-  .sort((a, b) => b.date.localeCompare(a.date))
-  .slice(0, 3)
-
-const SEAL_TEXT: Record<LabStudy['status'], string> = { pass: '通过', partial: '部分成立', fail: '不通过', note: '记录' }
+const SEAL_TEXT: Record<RecentStudy['status'], string> = { pass: '通过', partial: '部分成立', fail: '不通过', note: '记录' }
 
 const cnMonth = (iso: string): string => {
   const m = Number(iso.slice(5, 7))
@@ -109,7 +102,7 @@ function RecentStudies(): JSX.Element {
       <ul className="home-studies__list">
         {RECENT_STUDIES.map(s => (
           <li key={s.id}>
-            <Link to={studyHref(s)} className="home-study">
+            <Link to={recentStudyHref(s)} className="home-study">
               <time dateTime={s.date}>{mmdd(s.date)}</time>
               <Seal tone={s.status}>{SEAL_TEXT[s.status]}</Seal>
               <span>{s.title}</span>

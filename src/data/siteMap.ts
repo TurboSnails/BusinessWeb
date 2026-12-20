@@ -1,4 +1,4 @@
-import { LAB_DIRECTIONS } from './aiLab'
+import { LAB_DIRECTION_SUMMARIES } from './aiLabDirections'
 
 export interface NavItem {
   path: string
@@ -383,10 +383,11 @@ const PAGE_ALIASES: Record<string, string[]> = {
   '/invest/us-data': ['暗池', '期权资金', '美股'],
   '/money-freedom': ['FIRE', '4% 法则', '财务自由'],
   '/first-book': ['正念投资', '书'],
-  '/invest/review': ['改进清单', '待办', '决策复盘', '我的决策复盘', '证伪条件', '复查日', '下次复查'],
+  '/invest/review': ['改进清单', '建站建议', '待办', '决策复盘', '我的决策复盘', '证伪条件', '复查日', '下次复查'],
   '/invest/daily': ['今日投资决策', '每日投资决策', '今日投资事项'],
   '/invest/portfolio-risk': ['组合智能体检', '模拟调仓', '穿透上限', '持仓穿透', '底层风险', 'ETF 重合', '公司敞口', '行业集中度', '重复持仓', '压力测试', '境内ETF穿透', '跨市场同一公司', '历史压力回放', '汇率压力回放', '相关性矩阵', '全持仓穿透'],
-  '/invest/decision-quality': ['财报验证', '投资假设', '财报目标', '决策质量评估', '决策日志', '证伪', '反复犯错', '执行纪律', '投资复盘'],
+  '/invest/decision-quality': ['复盘', '决策复盘', '我的决策复盘', '到期复查', '复查日', '下次复查', '证伪条件', '财报验证', '投资假设', '财报目标', '决策质量评估', '决策日志', '证伪', '反复犯错', '执行纪律', '投资复盘'],
+  '/life': ['本周复盘', '每周复盘', '周复盘', '本金目标', '400 万'],
   '/lab/portfolio-rebalance': ['再平衡', '权重'],
   '/invest/cbond-double-low-guide': ['可转债', '双低'],
   '/invest/bear-market-options': ['期权', '熊市', 'PMCC'],
@@ -514,7 +515,7 @@ const EXTRA_PAGES: SearchablePage[] = [
 export const SEARCHABLE_PAGES: SearchablePage[] = [
   ...NAV_ITEMS.map(i => withPinyin({ path: i.path, label: i.label, group: '栏目' })),
   ...INVEST_DESKS.flatMap(desk => desk.groups.flatMap(g =>
-    g.links.filter(l => !LAB_DIRECTIONS.some(d => l.path === `/ai/${d.slug}`)).map(l => withPinyin({
+    g.links.filter(l => !LAB_DIRECTION_SUMMARIES.some(d => l.path === `/ai/${d.slug}`)).map(l => withPinyin({
       path: l.path,
       label: l.label,
       group: `投资 · ${desk.groups.length === 1 ? desk.title : g.title}`,
@@ -523,7 +524,7 @@ export const SEARCHABLE_PAGES: SearchablePage[] = [
     }))
   )),
   ...EXTRA_PAGES,
-  ...LAB_DIRECTIONS.map(d => withPinyin({ path: `/ai/${d.slug}`, label: d.title, group: 'AI实验室 · 方向', desc: d.reason })),
+  ...LAB_DIRECTION_SUMMARIES.map(d => withPinyin({ path: `/ai/${d.slug}`, label: d.title, group: 'AI实验室 · 方向', desc: d.reason })),
 ]
 
 export function findSearchablePage(pathname: string): SearchablePage | null {
@@ -556,12 +557,14 @@ export function searchPages(query: string, pages: SearchablePage[] = SEARCHABLE_
   const py = /^[a-z]+$/.test(first ?? '') && (first?.length ?? 0) >= 2 ? first : ''
   const scored = pages.flatMap((page, index) => {
     const label = page.label.toLowerCase()
-    const haystack = [page.label, page.group, page.desc ?? '', page.path].join(' ').toLowerCase()
+    // 别名（旧页名、用途词）也参与全站搜索；整词命中别名与页名包含同档，免得「复盘」只搜出名字里带复盘的旧页
+    const aliases = (PAGE_ALIASES[page.path] ?? []).map(a => a.toLowerCase())
+    const haystack = [page.label, page.group, page.desc ?? '', page.path, ...aliases].join(' ').toLowerCase()
     const pinyinHit = !!py && !!page.p && (page.p === py || page.p.startsWith(py))
     if (!terms.every(t => haystack.includes(t) || (page.p?.includes(t) ?? false))) return []
     const rank = !first ? 0
       : label.startsWith(first) ? 0
-      : label.includes(first) ? 1
+      : label.includes(first) || aliases.includes(first) ? 1
       : pinyinHit ? (page.p === py ? 2 : 3)
       : 4
     return [{ page, index, rank: rank + (page.archived ? 10 : 0) }]

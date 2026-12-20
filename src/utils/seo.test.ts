@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { MACRO_MASTER_NAMES, resolveSeo } from './seo'
 import type { BlogEntry } from '../features/blog/catalog'
 import { MASTERS } from '../features/macro-masters/masters'
+import { LAB_DIRECTIONS } from '../data/aiLab'
 
 const post: BlogEntry = { slug: 'slow-investing', title: '慢投资笔记', summary: '关于长期投资的实践', category: '投资', tags: [], publishedAt: '2026-10-13', file: 'src/content/blog/posts/slow-investing.md', status: 'published' }
 
@@ -48,6 +49,20 @@ describe('blog route SEO', () => {
   it('does not index drafts or unknown article paths', () => {
     expect(resolveSeo('/blog/slow-investing', [{ ...post, status: 'draft' }])).toMatchObject({ known: false, noindex: true })
     expect(resolveSeo('/blog/unknown', [post])).toMatchObject({ known: false, noindex: true })
+  })
+  it('AI 实验方向详情页使用对应标题与理由，EXACT 覆盖页保留专属描述', () => {
+    expect(resolveSeo('/ai/ai-skills')).toEqual({
+      title: 'AI Skills 工具库｜AI实验室',
+      description: '可下载的 AI Skills：Orca 开发团队、投资分析、视频创作与小说写作，含安装方法和提示词示例。',
+      known: true,
+    })
+    for (const d of LAB_DIRECTIONS.filter(d => d.slug !== 'ai-skills')) {
+      expect(resolveSeo(`/ai/${d.slug}`), d.slug).toEqual({
+        title: `${d.title}｜AI实验室`,
+        description: d.reason,
+        known: true,
+      })
+    }
   })
   it('ETF 清单页有独立标题而不是「页面不存在」', () => {
     expect(resolveSeo('/industry-etf')).toMatchObject({ known: true, title: 'ETF 与债券基金清单' })

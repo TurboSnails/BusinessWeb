@@ -6,6 +6,8 @@ import Home from './Home'
 import RecentUpdates from '../components/RecentUpdates'
 import { SITE_UPDATES } from '../data/siteUpdates'
 import { WORKBENCH_TOOLS } from '../data/siteMap'
+import { RECENT_STUDIES, recentStudyHref } from '../data/recentStudies'
+import { LAB_STUDIES, labSearch, routeOfStudyTab } from './StrategyLab.data'
 import { resetAutoDcf } from '../features/dcf/autoDcf'
 import { resetPlanRepositoryForTests } from '../features/investment-plan/repository'
 import { createEmptyPlan, PLAN_KEYS } from '../features/investment-plan/types'
@@ -207,6 +209,29 @@ describe('Home', () => {
     const links = within(box).getAllByRole('link').filter(a => a.getAttribute('href')?.includes('#lab-'))
     expect(links).toHaveLength(3)
     expect(box.querySelectorAll('.seal')).toHaveLength(3)
+  })
+
+  it('首页研究小表与 StrategyLab.data 按日期倒序前 3 条一致，链接指向对应页签与锚点', () => {
+    const sealText = { pass: '通过', partial: '部分成立', fail: '不通过', note: '记录' } as const
+    const expected = [...LAB_STUDIES]
+      .sort((a, b) => b.date.localeCompare(a.date))
+      .slice(0, 3)
+      .map(({ id, tab, date, status, title }) => ({ id, tab, date, status, title }))
+    expect(RECENT_STUDIES).toEqual(expected)
+
+    stubFetch(() => new Promise(() => {}))
+    render(<MemoryRouter><Home /></MemoryRouter>)
+    const box = screen.getByRole('region', { name: '我最近在研究' })
+    const links = within(box).getAllByRole('link').filter(a => a.getAttribute('href')?.includes('#lab-'))
+    expect(RECENT_STUDIES.map(recentStudyHref)).toEqual(
+      expected.map(s => `/invest/strategy-lab${labSearch(routeOfStudyTab(s.tab))}#${s.id}`),
+    )
+    expect(links.map(a => a.getAttribute('href'))).toEqual(RECENT_STUDIES.map(recentStudyHref))
+    links.forEach((a, i) => {
+      expect(a.textContent).toContain(expected[i].title)
+      expect(a.querySelector('time')?.getAttribute('datetime')).toBe(expected[i].date)
+      expect(a.querySelector('.seal')?.textContent).toBe(sealText[expected[i].status])
+    })
   })
 
   it('常用工具说明用短文案，不靠省略号截断长句', () => {

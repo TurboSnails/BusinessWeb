@@ -1,4 +1,4 @@
-import { findDirection } from '../data/aiLab'
+import { LAB_DIRECTION_SUMMARIES } from '../data/aiLabDirections'
 import { publishedManifest } from '../features/blog/generated-manifest'
 import type { BlogEntry } from '../features/blog/catalog'
 
@@ -182,7 +182,7 @@ export function resolveSeo(pathname: string, blogEntries: BlogEntry[] = publishe
     const post = blogEntries.find(entry => entry.status === 'published' && entry.slug === slug)
     return post ? { title: `${post.title}｜博客`, description: post.summary, known: true } : { title: '页面不存在', noindex: true, known: false }
   }
-  const direction = path.startsWith('/ai/') ? findDirection(path.slice('/ai/'.length)) : undefined
+  const direction = path.startsWith('/ai/') ? LAB_DIRECTION_SUMMARIES.find(d => d.slug === path.slice('/ai/'.length)) : undefined
   if (direction) return { title: `${direction.title}｜AI实验室`, description: direction.reason, known: true }
   let best: [string, RouteSeo] | undefined
   for (const entry of PREFIX) {
