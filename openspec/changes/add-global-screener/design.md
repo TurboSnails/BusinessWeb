@@ -303,10 +303,11 @@ export interface FundamentalsFile {
 
 - 起因：NetApp 2026 年 6 月的 10-K 起另报 `Revenues`，数值是分部栏（FY2026 6,237 百万），损益表合计「Net revenues」6,925 百万挂在 `RevenueFromContractWithCustomerExcludingAssessedTax`；按原优先级取到分部值，TTM 少 9.6%。
 - 总额科目（`totals`）：`Revenues`、`RevenueFromContractWithCustomerExcludingAssessedTax`、`SalesRevenueNet`；IFRS `Revenue`、`RevenueFromContractsWithCustomers`。同一期间（起止日相同）两个总额科目都有值、相差超过 0.05% 时，用同期损益表勾稽判断哪个是合并合计：
-  - **强勾稽**（2026-12-20 第 2 轮修订）：营业利润加费用（`CostsAndExpenses` 或 `OperatingExpenses`）只在确认费用覆盖全部营业成本、或成本与费用不重叠地闭合整张损益表时才算。`OperatingExpenses` 按准则定义不含营业成本，不能无条件当成本费用合计（毛利 600、营业成本 400、营业费用 400、营业利润 200 时，200 + 400 = 600 是毛利，不是营收）。两种假设：H1 费用含营业成本，营收 = 营业利润 + 费用；H2 费用不含营业成本，营收 = 营业利润 + 费用 + 营业成本（`CostOfRevenue` / `CostOfGoodsAndServicesSold`）。逐期判定：
-    - 毛利与营业成本都有值：H1 = 毛利 + 营业成本 → 整张表闭合，H1 是强证据；营业利润 + 费用 = 毛利 → 费用在毛利线以下、与营业成本不重叠，毛利 + 营业成本是强证据（营业成本只有一个值时）；
-    - 表不闭合或缺毛利：H1、H2 里恰好一个等于同期某个总额候选值时，它是强证据；两个都对得上（无法判断费用是否含营业成本）或都对不上时不作证据；营业利润 + 费用 = 毛利而没有营业成本行时也不作证据；
-    - 没有毛利、也没有营业成本行（单步式损益表）：费用就是全部成本费用，H1 是强证据。
+  - **强勾稽**（2026-12-20 第 3 轮修订）：只有能独立闭合的报表关系才能确认合并总额、否决其他候选；只凭某个营收候选恰好对得上，不能确认费用是否含营业成本（第 2 轮的「含 / 不含营业成本两种假设只有一种对得上候选」已取消：合并 1,000 已由毛利 600 + 营业成本 400 闭合时，营业费用 300 + 营业利润 200 + 营业成本 400 = 900 恰好等于较窄的合同收入，会把正确的 1,000 推翻）。成本费用合计（`CostsAndExpenses`）与局部营业费用（`OperatingExpenses`，按准则定义不含营业成本）分开处理。逐期判定：
+    - 毛利与营业成本（`CostOfRevenue` / `CostOfGoodsAndServicesSold`）都有值：`OperatingIncomeLoss` + 费用（任一种）= 毛利 + 营业成本 → 整表闭合；`OperatingIncomeLoss` + 费用 = 毛利 → 费用在毛利线以下、与营业成本不重叠（营业成本只有一个值时）。两种情形下毛利 + 营业成本都是强证据。
+    - 单步式报表（没有毛利小计；营业成本若有，只是成本费用合计里的一行，如 Hasbro）：营收 − 成本费用合计 = 营业利润是独立的报表关系，`OperatingIncomeLoss + CostsAndExpenses` 是强证据；局部营业费用不算（`CostsAndExpenses` 800、`OperatingExpenses` 400、营业利润 200 时，营收是 1,000，不是 600）。只报 `OperatingExpenses`、没有成本费用合计的单步式报表因此没有强证据，按冻结优先级取值（误伤见核对报告第 15 节）。
+    - 有毛利却没有营业成本、或毛利与营业成本都在但闭合不了：没有强证据。
+    - 多组强证据指向不同的值（例如两个营业成本科目各自闭合出不同合计）：全部作废，按下面「没有勾稽证据」处理。
     IFRS 没有强勾稽；
   - **弱勾稽**：`GrossProfit + CostOfRevenue`（或 `CostOfGoodsAndServicesSold`；IFRS `GrossProfit + CostOfSales`）等于某个候选——它是算毛利用的那行，可能是不含其他收入的净销售额（Dollar Tree），所以只用来否决**比它小**的候选（分部或口径更窄的值）。
 - 优先科目的任一 TTM 分量被否决时，继续检查排在后面的总额科目，中间的非总额后备科目（`…IncludingAssessedTax`、`RevenuesNetOfInterestExpense`）跳过、不采用（2026-12-20 第 2 轮修订：原实现在第一个非总额科目处停止，漏掉排在后面的 `SalesRevenueNet`）；替代科目的三个分量都必须有勾稽证据或与同期其他总额科目一致，找不到这样的科目时 TTM 为 null（范围无法确认，不估算）。年报值（`revenueFy0..3`）逐年同样处理，被否决又没有可确认的替代时那一年为 null。

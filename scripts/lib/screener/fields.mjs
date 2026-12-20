@@ -74,11 +74,11 @@ export const MVP_FIELDS = Object.freeze([
     // 优先科目被否决时继续找排在后面、每个分量都勾稽得上的总额科目；找不到时 TTM 留空，不落到后面的后备科目。两个都勾稽不上（没有证据）时沿用优先级——
     // Williams、Devon 的 606 合同收入比含衍生品损益的总营收大，「取大」或「无证据即留空」都会出错。年报序列逐年同样处理。
     totals: T(['Revenues', 'RevenueFromContractWithCustomerExcludingAssessedTax', 'SalesRevenueNet'], ['Revenue', 'RevenueFromContractsWithCustomers']),
-    // ties（复审第 2 轮修订）：income + totalCosts / opex 为强证据的前提见 facts.mjs tieValues——OperatingExpenses 按准则定义
-    // 不含营业成本，只有确认费用覆盖全部营业成本（整张表闭合、单步式损益表，或「含 / 不含营业成本」两种假设里只有一种对得上
-    // 同期候选）时才算；费用在毛利线以下时改用不重叠的毛利 + 营业成本闭合。
+    // ties（复审第 3 轮修订）：强证据只来自能独立闭合的报表关系，见 facts.mjs tieValues——毛利与营业成本都在时，营业利润 + 费用
+    // （totalCosts 或 opex）须等于毛利 + 营业成本或毛利；单步式报表（没有毛利小计）只认成本费用合计 totalCosts；
+    // 单候选匹配不算证据；多组强证据指向不同值时全部作废。
     ties: T({ income: 'OperatingIncomeLoss', totalCosts: ['CostsAndExpenses'], opex: ['OperatingExpenses'], gross: 'GrossProfit', cost: ['CostOfRevenue', 'CostOfGoodsAndServicesSold'] }, { gross: 'GrossProfit', cost: ['CostOfSales'] }),
-    formula: 'TTM；银行常用的 RevenuesNetOfInterestExpense（利息净额后的营收）排在最后；最近一期为年报时取年报值；按优先级逐个科目尝试，某科目凑不齐三个分量时整组换下一个科目，不跨科目拼；合并口径校验：同期总额科目（totals）相差超过 0.05% 时，用损益表勾稽（ties）确认合并总额：营业利润 + 费用只在确认费用覆盖全部营业成本（整张表闭合、单步式损益表，或含 / 不含营业成本两种假设只有一种对得上同期候选）或费用在毛利线以下、与营业成本不重叠闭合时为强证据；优先科目被否决时改用排在后面、每个分量都有勾稽证据的总额科目（没有则为 null），都没有勾稽证据时沿用优先级', reportDate: 'ttmEnd', fxDate: '不折算（原报告币种）', missing: '任一分量缺、或优先科目被勾稽否决且没有可确认的替代 → null' },
+    formula: 'TTM；银行常用的 RevenuesNetOfInterestExpense（利息净额后的营收）排在最后；最近一期为年报时取年报值；按优先级逐个科目尝试，某科目凑不齐三个分量时整组换下一个科目，不跨科目拼；合并口径校验：同期总额科目（totals）相差超过 0.05% 时，用损益表勾稽（ties）确认合并总额：强证据只来自能独立闭合的报表关系（营业利润 + 费用等于毛利 + 营业成本或毛利；单步式报表只认营业利润 + 成本费用合计；单候选匹配不算，多组强证据冲突时全部作废）；优先科目被否决时改用排在后面、每个分量都有勾稽证据的总额科目（没有则为 null），都没有勾稽证据时沿用优先级', reportDate: 'ttmEnd', fxDate: '不折算（原报告币种）', missing: '任一分量缺、或优先科目被勾稽否决且没有可确认的替代 → null' },
   { key: 'grossProfit', label: '毛利', unit: 'money', kind: 'ttm',
     tags: T(['GrossProfit'], ['GrossProfit']), fallback: '同期 revenue − CostOfRevenue（或 CostOfGoodsAndServicesSold；IFRS CostOfSales），两者都按 TTM 规则在同一 ttmEnd 算出',
     formula: 'TTM', reportDate: 'ttmEnd', fxDate: '—', missing: 'null' },

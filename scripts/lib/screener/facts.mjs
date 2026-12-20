@@ -102,42 +102,45 @@ const differs = (a, b) => Math.abs(a - b) > Math.max(Math.abs(a), Math.abs(b)) *
 const samePeriod = (index, tag, unit, f) => factsOf(index, tag, unit).find(x => x.start === f.start && x.end === f.end) ?? null
 
 /**
- * 同一期间损益表勾稽出的营收，返回 [{ value, strong }]。ties = { income, totalCosts, opex, gross, cost }；candidates 是同期各总额科目的值。
- *  - 弱：毛利 + 营业成本（每个有值的营业成本科目各一项）；
- *  - 强：营业利润 + 费用（CostsAndExpenses / OperatingExpenses），只在确认费用覆盖全部营业成本、或成本与费用不重叠地闭合整张
- *    损益表时成立（复审第 2 轮：OperatingExpenses 按准则定义不含营业成本，费用在毛利线以下时营业利润 + 费用只是毛利）。
- *    两种假设：H1 费用含营业成本，营收 = 营业利润 + 费用；H2 费用不含营业成本，营收 = 营业利润 + 费用 + 营业成本。
- *    · 毛利、营业成本都在：H1 = 毛利 + 营业成本 → 整张表闭合，H1 为强证据；营业利润 + 费用 = 毛利 → 费用在毛利线以下、与营业成本
- *      不重叠，毛利 + 营业成本为强证据；
- *    · 表不闭合、或缺毛利：H1、H2 里恰好一个等于同期某个候选值时，它是强证据；两个都对得上（无法判断费用是否含营业成本）或都对不上
- *      时不作证据；营业利润 + 费用 = 毛利而没有营业成本行时也不作证据；
- *    · 没有毛利、也没有营业成本行（单步式损益表）：费用就是全部成本费用，H1 为强证据。
+ * 同一期间损益表勾稽出的营收，返回 [{ value, strong }]。ties = { income, totalCosts, opex, gross, cost }。
+ * 强证据只来自能独立闭合的报表关系（复审第 3 轮）；只凭某个营收候选恰好对得上，不能确认费用是否含营业成本：
+ *  - 弱：毛利 + 营业成本（每个有值的营业成本科目各一项）；只否决比它小的候选。
+ *  - 强（毛利与营业成本都在）：营业利润 + 费用 = 毛利 + 营业成本（费用含营业成本，整表闭合），或营业利润 + 费用 = 毛利
+ *    （费用在毛利线以下，与营业成本不重叠；营业成本只有一个值时）→ 毛利 + 营业成本是强证据。成本费用合计（CostsAndExpenses）
+ *    与局部营业费用（OperatingExpenses）都只能这样闭合才算。
+ *  - 强（单步式：没有毛利小计；营业成本若有，是成本费用合计里的一行）：只认成本费用合计，营收 − CostsAndExpenses = 营业利润，
+ *    营收 = 营业利润 + CostsAndExpenses；局部营业费用不算。
+ *  - 有毛利却没有营业成本、或有毛利与营业成本但闭合不了：没有强证据。
+ *  - 多组强证据指向不同的值时全部作废（证据冲突，按冻结优先级处理）。
  */
-export function tieValues(index, ties, unit, f, candidates = []) {
+export function tieValues(index, ties, unit, f) {
   if (!ties || Array.isArray(ties)) return []
   const at = tag => (tag ? samePeriod(index, tag, unit, f)?.val ?? null : null)
   const gp = at(ties.gross), oi = at(ties.income)
   const costs = [...new Set((ties.cost ?? []).map(at).filter(v => v != null))]
   const out = gp == null ? [] : costs.map(c => ({ value: gp + c, strong: false }))
   if (oi == null) return out
-  const matches = v => candidates.some(c => !differs(c, v))
-  const expenses = [...(ties.totalCosts ?? []), ...(ties.opex ?? [])].map(at).filter(x => x != null)
-  for (const x of expenses) {
-    const h1 = oi + x
-    if (gp == null && !costs.length) { out.push({ value: h1, strong: true }); continue }
-    if (gp != null && costs.some(c => !differs(h1, gp + c))) { out.push({ value: h1, strong: true }); continue }
-    if (gp != null && !differs(h1, gp)) { if (costs.length === 1) out.push({ value: gp + costs[0], strong: true }); continue }
-    const h2 = costs.map(c => h1 + c)
-    const m1 = matches(h1), m2 = h2.filter(matches)
-    if (m1 && !m2.length) out.push({ value: h1, strong: true })
-    else if (!m1 && m2.length === 1) out.push({ value: m2[0], strong: true })
+  const totalCosts = (ties.totalCosts ?? []).map(at).filter(x => x != null)
+  const opex = (ties.opex ?? []).map(at).filter(x => x != null)
+  const strong = []
+  if (gp != null && costs.length) {
+    for (const x of [...totalCosts, ...opex]) {
+      const v = oi + x
+      const c = costs.find(c => !differs(v, gp + c))
+      if (c != null) strong.push(gp + c)
+      else if (!differs(v, gp) && costs.length === 1) strong.push(gp + costs[0])
+    }
+  } else if (gp == null) {
+    for (const x of totalCosts) strong.push(oi + x)
   }
+  const distinct = strong.filter((v, i) => strong.findIndex(w => !differs(v, w)) === i)
+  if (distinct.length === 1) out.push({ value: distinct[0], strong: true })
   return out
 }
 
 /**
  * 合并口径校验（营收）：某总额科目在期间 f 的值，与同期其他总额科目（totals）不一致时，用损益表勾稽判断哪个是合并总额。
- * 强勾稽（见 tieValues：成本费用与营业利润闭合整张损益表）能确认合计；弱勾稽（毛利 + 营业成本）只能确认
+ * 强勾稽（见 tieValues：能独立闭合的报表关系）能确认合计；弱勾稽（毛利 + 营业成本）只能确认
  * 「算毛利用的那行」——它可能是不含其他收入的净销售额（Dollar Tree），所以只用来否决比它小的值（分部、口径更窄）。
  *  - 'ok'：同期没有不一致的总额科目，或本值强勾稽得上，或本值弱勾稽得上且没有别的强勾稽；
  *  - 'rejected'：另一个不一致的总额科目强勾稽得上，或它弱勾稽得上且比本值大（本值是分部或口径更窄的值）；
@@ -147,7 +150,7 @@ export function tieValues(index, ties, unit, f, candidates = []) {
 export function totalStatus(index, { totals, ties }, tag, unit, f) {
   const others = totals.filter(t => t !== tag).map(t => samePeriod(index, t, unit, f)).filter(o => o && differs(o.val, f.val))
   if (!others.length) return 'ok'
-  const tv = tieValues(index, ties, unit, f, [f.val, ...others.map(o => o.val)])
+  const tv = tieValues(index, ties, unit, f)
   const tied = (v, strong) => tv.some(t => (!strong || t.strong) && !differs(t.value, v))
   if (tied(f.val, true)) return 'ok'
   if (others.some(o => tied(o.val, true))) return 'rejected'

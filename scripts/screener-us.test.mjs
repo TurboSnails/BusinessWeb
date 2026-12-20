@@ -12,7 +12,7 @@ import { FLAG, issuerMarketCapUsd, valuationMetrics } from './lib/screener/field
 import { isSecBusinessDay, landingTime, latestLandableDay, shiftBusinessDays } from './lib/screener/sec-calendar.mjs'
 import { parseFormIndex, reportFilings, sha256 } from './lib/screener/daily-index.mjs'
 import { commitGeneration, generationProblems, recoverGeneration } from './lib/screener/commit.mjs'
-import { indexNamespace, ttmByPriority, ttmForTag } from './lib/screener/facts.mjs'
+import { indexNamespace, tieValues, ttmByPriority, ttmForTag } from './lib/screener/facts.mjs'
 import { computeIssuerRow, applyStructure } from './lib/screener/metrics.mjs'
 import { adsRatioFromTitle, buildSecurities, parseCoverR1 } from './lib/screener/cover.mjs'
 import { STATE_MAX_BYTES, advanceWatermark, checkStateSize, emptyState, parseState, serializeState } from './lib/screener/edgar-state.mjs'
@@ -370,7 +370,34 @@ test('营收合并口径（复审第 2 轮）：优先科目被否决后跳过�
   assert.equal(d.v.revenue, 1000 + 560 - 480)
 })
 
-test('营收合并口径（复审第 2 轮）：营业利润 + 营业费用只有确认费用覆盖全部营业成本时才是强证据；费用在毛利线以下时用不重叠的成本与费用闭合损益表；表不闭合时只有一种假设对得上候选才算', () => {
+test('营收合并口径（复审第 3 轮）：单候选匹配不算证据；已闭合的毛利 + 营业成本不被推翻；单步式报表只认成本费用合计；强证据互相冲突时全部作废、沿用优先级', () => {
+  const row = tags => computeIssuerRow({ cik: '0000000001', companyfacts: gaap(tags), submissions: sub(7372, '1231') })
+  const Y = (y, val) => F(`${y}-01-01`, `${y}-12-31`, val, 'A-25', '10-K', `${y + 1}-02-20`)
+  const R = 'Revenues', C = 'RevenueFromContractWithCustomerExcludingAssessedTax'
+  const pub = r => [r.v.revenue, r.v.revenueFy0]
+  // bw-check 复现 1：合并 1,000 已由毛利 600 + 营业成本 400 闭合；营业费用 300 + 营业利润 200 = 500 闭合不了
+  // （另有 100 未标注的营业费用），「不含营业成本」假设 500 + 400 = 900 恰好等于较窄的合同收入——单候选匹配不得推翻已闭合的 1,000
+  const one = { [R]: [Y(2025, 1000)], [C]: [Y(2025, 900)], GrossProfit: [Y(2025, 600)], CostOfGoodsAndServicesSold: [Y(2025, 400)], OperatingExpenses: [Y(2025, 300)], OperatingIncomeLoss: [Y(2025, 200)] }
+  assert.deepEqual(pub(row(one)), [1000, 1000], '复现 1')
+  // bw-check 复现 2：单步式（没有毛利、营业成本标签），CostsAndExpenses 800 + 营业利润 200 = 1,000 是独立的报表关系；
+  // 局部营业费用 400 没有毛利 + 营业成本闭合，不算证据。两种挂法都不得发布 600
+  const single = { CostsAndExpenses: [Y(2025, 800)], OperatingExpenses: [Y(2025, 400)], OperatingIncomeLoss: [Y(2025, 200)] }
+  assert.deepEqual(pub(row({ [R]: [Y(2025, 600)], [C]: [Y(2025, 1000)], ...single })), [1000, 1000], '复现 2(a)：Revenues 600、合同收入 1,000')
+  assert.deepEqual(pub(row({ [R]: [Y(2025, 1000)], [C]: [Y(2025, 600)], ...single })), [1000, 1000], '复现 2(b)：Revenues 1,000、合同收入 600')
+  // 单步式报表也可以把营业成本列为成本费用合计里的一行（没有毛利小计；Hasbro 式：营业成本 1,296.2 在合计 4,690.2 之内）：
+  // 营业利润 11.1 + CostsAndExpenses 4,690.2 = 4,701.3 → 确认合同收入，否决较大的 Revenues 5,365.9
+  assert.deepEqual(pub(row({ [R]: [Y(2025, 5365.9e6)], [C]: [Y(2025, 4701.3e6)], CostOfGoodsAndServicesSold: [Y(2025, 1296.2e6)], CostsAndExpenses: [Y(2025, 4690.2e6)], OperatingIncomeLoss: [Y(2025, 11.1e6)] })), [4701.3e6, 4701.3e6], '单步式含营业成本行')
+  // 两组都满足条件的强证据指向不同值：两个营业成本科目（400、300）各自与毛利 600 闭合出 1,000（CostsAndExpenses 800）和 900（OperatingExpenses 700）
+  // → 全部作废，只剩弱勾稽（1,000、900 都比 1,100 小，不否决）→ 沿用冻结优先级 Revenues 1,100
+  const conflict = { GrossProfit: [Y(2025, 600)], CostOfRevenue: [Y(2025, 400)], CostOfGoodsAndServicesSold: [Y(2025, 300)], CostsAndExpenses: [Y(2025, 800)], OperatingExpenses: [Y(2025, 700)], OperatingIncomeLoss: [Y(2025, 200)] }
+  assert.deepEqual(pub(row({ [R]: [Y(2025, 1100)], [C]: [Y(2025, 1000)], ...conflict })), [1100, 1100], '冲突的强证据作废')
+  const index = indexNamespace(gaap({ ...conflict, [R]: [Y(2025, 1100)] }).facts['us-gaap'])
+  const ties = { income: 'OperatingIncomeLoss', totalCosts: ['CostsAndExpenses'], opex: ['OperatingExpenses'], gross: 'GrossProfit', cost: ['CostOfRevenue', 'CostOfGoodsAndServicesSold'] }
+  const f = index.get(R).get('USD')[0]
+  assert.deepEqual(tieValues(index, ties, 'USD', f).filter(t => t.strong), [])
+})
+
+test('营收合并口径（复审第 2、3 轮）：营业利润 + 营业费用只有毛利 + 营业成本闭合时才是强证据；费用在毛利线以下时用不重叠的成本与费用闭合损益表；闭合不了时不作证据', () => {
   const row = tags => computeIssuerRow({ cik: '0000000001', companyfacts: gaap(tags), submissions: sub(7372, '1231') })
   const Y = (y, val) => F(`${y}-01-01`, `${y}-12-31`, val, 'A-25', '10-K', `${y + 1}-02-20`)
   const R = 'Revenues', C = 'RevenueFromContractWithCustomerExcludingAssessedTax'
@@ -382,14 +409,14 @@ test('营收合并口径（复审第 2 轮）：营业利润 + 营业费用只�
   }
   // 有营业成本行、没有毛利行：「费用含营业成本」得 600、「不含」得 1,000，两个候选都对得上 → 无法确认，不作证据，沿用优先级（Revenues 600）
   assert.equal(row({ [R]: [Y(2025, 600)], [C]: [Y(2025, 1000)], CostOfGoodsAndServicesSold: [Y(2025, 400)], OperatingExpenses: [Y(2025, 400)], OperatingIncomeLoss: [Y(2025, 200)] }).v.revenue, 600)
-  // 损益表里没有营业成本、毛利行（单步式）：营业费用就是全部成本费用，仍是强证据 → 否决不一致的 Revenues
-  assert.equal(row({ [R]: [Y(2025, 1100)], [C]: [Y(2025, 1000)], OperatingExpenses: [Y(2025, 800)], OperatingIncomeLoss: [Y(2025, 200)] }).v.revenue, 1000)
+  // 单步式（没有毛利、营业成本标签）只有局部营业费用：复审第 3 轮起不算证据（只认成本费用合计）→ 沿用优先级 Revenues 1,100
+  assert.equal(row({ [R]: [Y(2025, 1100)], [C]: [Y(2025, 1000)], OperatingExpenses: [Y(2025, 800)], OperatingIncomeLoss: [Y(2025, 200)] }).v.revenue, 1100)
   // 毛利、营业成本、营业费用都在且营业费用含营业成本（营业利润 + 营业费用 = 毛利 + 营业成本）：整张表闭合 → 强证据
   assert.equal(row({ [R]: [Y(2025, 1100)], [C]: [Y(2025, 1000)], GrossProfit: [Y(2025, 600)], CostOfGoodsAndServicesSold: [Y(2025, 400)], OperatingExpenses: [Y(2025, 800)], OperatingIncomeLoss: [Y(2025, 200)] }).v.revenue, 1000)
-  // 有营业成本行、没有毛利行，只有一种假设对得上候选（RxSight 2026 年前三季度式：营业费用 1,390 含营业成本 210，
-  // 营业利润 −500 + 1,390 = 890；若不含则为 1,100，对不上任何候选）→ 强证据，否决较窄的 Revenues 820
-  assert.equal(row({ [R]: [Y(2025, 820)], [C]: [Y(2025, 890)], CostOfGoodsAndServicesSold: [Y(2025, 210)], OperatingExpenses: [Y(2025, 1390)], OperatingIncomeLoss: [Y(2025, -500)] }).v.revenue, 890)
-  // CostsAndExpenses 同样按两种假设判断：有营业成本行没有毛利行时只有「含营业成本」对得上 → 强证据（Williams / Devon 式不变）
+  // 有营业成本行、没有毛利行，只有一种假设恰好对得上候选（RxSight 2026 年前三季度式：营业利润 −500 + 营业费用 1,390 = 890）：
+  // 复审第 3 轮起单候选匹配不算证据（表闭合不了）→ 沿用优先级 Revenues 820
+  assert.equal(row({ [R]: [Y(2025, 820)], [C]: [Y(2025, 890)], CostOfGoodsAndServicesSold: [Y(2025, 210)], OperatingExpenses: [Y(2025, 1390)], OperatingIncomeLoss: [Y(2025, -500)] }).v.revenue, 820)
+  // 有营业成本行、没有毛利行（单步式，营业成本是成本费用合计里的一行）：营业利润 200 + CostsAndExpenses 800 = 1,000 → 确认 Revenues
   assert.equal(row({ [R]: [Y(2025, 1000)], [C]: [Y(2025, 1200)], CostOfRevenue: [Y(2025, 500)], OperatingIncomeLoss: [Y(2025, 200)], CostsAndExpenses: [Y(2025, 800)] }).v.revenue, 1000)
   // 但它若只等于毛利线以下的费用（营业利润 + 它 = 毛利），说明不含营业成本 → 不作营收证据，改用闭合值毛利 + 营业成本
   assert.equal(row({ [R]: [Y(2025, 600)], [C]: [Y(2025, 1000)], GrossProfit: [Y(2025, 600)], CostOfRevenue: [Y(2025, 400)], CostsAndExpenses: [Y(2025, 400)], OperatingIncomeLoss: [Y(2025, 200)] }).v.revenue, 1000)
