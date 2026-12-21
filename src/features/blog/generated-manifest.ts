@@ -4,16 +4,18 @@ import type { BlogEntry } from './catalog'
 export const publishedManifest: BlogEntry[] = [
   {
     "slug": "weekly-market-review-2026-12-18",
-    "title": "本周行情讲解（12 月 14 日—18 日）：标普一周反弹 3.3%，12 月均线仍可能触发降档",
-    "summary": "美股三天反弹近 6%，A 股原地踏步，欧日央行加息。现行规则本周无需执行动作；月底看标普 12 月全月均价是否低于约 7,383 点，按 12-18 数据剩余 8 个交易日均价需约 7,715 点才不触发均线下调。",
+    "title": "周报｜2026 年 12 月 14 日—18 日：芯片领涨美股反弹，AI 主线在需求证据与融资质疑间分化",
+    "summary": "标普三天反弹 5.9%，费城半导体全周涨 11.2%；美光季度营收同比增 366%，两款 DDR5 现货回落，AI 主线在需求证据与融资质疑间分化。现行规则本周无需动作，月底复核标普 12 月均价是否触发美股仓位下调。",
     "category": "投资",
     "tags": [
       "周报",
       "行情讲解",
+      "AI",
       "规则读数"
     ],
     "publishedAt": "2026-12-21",
     "file": "src/content/blog/posts/weekly-market-review-2026-12-18.md",
-    "status": "published"
+    "status": "published",
+    "updatedAt": "2026-12-21"
   }
 ]

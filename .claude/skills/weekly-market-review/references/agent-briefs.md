@@ -18,3 +18,9 @@
 
 ## rules.md 现行规则状态
 综合策略现在怎么做、下次定档日与门槛；首页四条月度规则读数（③④ 验证中）；作者模拟组合（只写比例）月底是否有动作；策略排名 A/B/C 档各前推的信号与月底动作；策略失效监测；下个月的日历规则。若有上一篇周报 {PREV_REVIEW}，逐条回看它「下周要盯什么」的兑现情况。
+
+## ai-data.md 站内 AI 产业链数据
+src/features/ai-token-economics/（openrouter-weekly.json Token 用量、revenue.json、industry.json、investView.ts 各层评级与证伪）；public/data/gpu-rent/latest.json、memory-prices.json；AI 个股本周涨跌与距高点（portfolio-prices/*.json、us-market-slices.json、cn-market-slices.json、quotes-*.json）：NVDA、AVGO、TSM、MU、AMD、MRVL、ANET、MSFT、GOOG、META、AMZN、ORCL、SOXX/SMH 及 A/H 股 AI 标的；中线主题与 theme-monitor 的 AI 名单与线索；AI 主题、中国半导体、智能驾驶、机器人页面判断；作者模拟组合 AI 席位（只写比例与涨跌）；站内估值读数。
+
+## ai-news.md 本周 AI 新闻与核实
+finance-news/week.json 与 us-market-news.json 中 AI、芯片、算力、模型、应用、监管、出口管制相关事件；WebSearch 核实 6–8 个关键事件的数字与日期并附 URL；归纳 3–4 条 AI 叙事（支持/反对事实）；下周到月中的 AI 日程（财报、指数调整、CES、发布会、政策）。
