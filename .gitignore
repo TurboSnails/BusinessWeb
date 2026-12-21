@@ -87,3 +87,7 @@ data-raw/cboe-putcall/
 # Build-time public search artifacts
 /public/data/site-index.json
 /public/data/site-text-*.json
+
+# Editor / TypeScript incremental build state
+.idea/
+*.tsbuildinfo
