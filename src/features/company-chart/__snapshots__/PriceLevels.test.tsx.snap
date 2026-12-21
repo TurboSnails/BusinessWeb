@@ -460,6 +460,7 @@ exports[`PriceLevels 状态 > 没有情景价：空状态，不画默认值 1`] 
      
     <a
       class="rn-link"
+      data-discover="true"
       href="/research-notes?tab=method"
     >
       研究标准

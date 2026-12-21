@@ -36,7 +36,7 @@ function mockData(overrides: { forward?: () => Response; alerts?: () => Response
   return fetch
 }
 
-const open = () => render(<MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><CbondGuide /></MemoryRouter>)
+const open = () => render(<MemoryRouter><CbondGuide /></MemoryRouter>)
 
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ['Date'] })

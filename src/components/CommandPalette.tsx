@@ -1,4 +1,4 @@
-import React, { createContext, useCallback, useContext, useEffect, useId, useMemo, useRef, useState } from 'react'
+import React, { createContext, startTransition, useCallback, useContext, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { CornerDownLeft, Search, X } from 'lucide-react'
 import {
@@ -288,8 +288,12 @@ function Palette({ onClose, companyIndex, siteIndex }: { onClose: () => void; co
   const go = (page: PaletteItem | undefined) => {
     if (!page) return
     // 静态工具页（指数全景等）整页跳转并补部署 base；其余走 SPA。路由变化会触发 provider 关闭面板；同一路径时手动关
-    onClose()
-    openSitePath(navigate, page.path, page.full)
+    // react-router v7 把 navigate 包进 transition：关面板也放进同一个 transition，二者同批提交，
+    // 否则面板先卸载、焦点还给即将随路由卸载的原元素，最后掉到 <body>
+    startTransition(() => {
+      onClose()
+      openSitePath(navigate, page.path, page.full)
+    })
   }
 
   const onKeyDown = (e: React.KeyboardEvent) => {
