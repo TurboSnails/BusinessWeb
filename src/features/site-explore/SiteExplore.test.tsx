@@ -22,6 +22,8 @@ const COMPANIES = { version: 1, items: [{ c: '00700', n: '腾讯控股', m: 'hk'
 
 const json = (body: unknown) => new Response(JSON.stringify(body), { status: 200 })
 beforeEach(() => {
+  // jsdom 没有 canvas：蒲公英 3D 引擎探测 WebGL 时 getContext 本就返回 null 并走降级，这里直接给 null，免得 jsdom 往 stderr 报 Not implemented
+  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null)
   vi.stubGlobal('fetch', vi.fn(async (url: string) => (String(url).endsWith('site-index.json') ? json(SITE) : String(url).endsWith('company-index.json') ? json(COMPANIES) : new Response('', { status: 404 }))))
 })
 afterEach(() => { cleanup(); vi.unstubAllGlobals() })

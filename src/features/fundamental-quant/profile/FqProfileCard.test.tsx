@@ -159,10 +159,17 @@ describe('基本面量化画像', () => {
 
   it('快照结构异常由卡片内部捕获', () => {
     vi.spyOn(console, 'error').mockImplementation(() => {})
+    // React 开发模式经 window error 事件重抛渲染异常；不拦下的话 jsdom 会把预期中的堆栈直接写到 stderr
+    const swallow = (event: ErrorEvent) => event.preventDefault()
+    window.addEventListener('error', swallow)
     const data = makeData()
     const malformed = { ...data, rows: { ...data.rows, code: null } } as unknown as ScreenFile
     mockedUseScreen.mockReturnValue({ state: 'ok', data: malformed })
-    render(ui())
+    try {
+      render(ui())
+    } finally {
+      window.removeEventListener('error', swallow)
+    }
     expect(screen.getByRole('alert').textContent).toContain('基本面量化画像暂不可用')
     expect(screen.getByRole('alert').textContent).toContain('本页其他内容不受影响')
   })

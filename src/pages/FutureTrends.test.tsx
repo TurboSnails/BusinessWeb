@@ -115,6 +115,12 @@ describe('主题研究（原未来趋势）', () => {
     const origRevoke = URL.revokeObjectURL
     URL.createObjectURL = ((b: Blob) => { blobs.push(b); return 'blob:x' }) as typeof URL.createObjectURL
     URL.revokeObjectURL = (() => {}) as typeof URL.revokeObjectURL
+    // 只记录下载文件名，不真的点：jsdom 会把 blob 链接当成跨文档跳转并在 stderr 报 Not implemented
+    const clicks: string[] = []
+    const origClick = HTMLAnchorElement.prototype.click
+    HTMLAnchorElement.prototype.click = function (this: HTMLAnchorElement) {
+      if (this.download) clicks.push(this.download)
+    }
     try {
       const pooled = render(<MemoryRouter initialEntries={['/candidates?tab=research']}><FutureTrendsPool /></MemoryRouter>)
       fireEvent.click(screen.getByRole('button', { name: '海外' }))
@@ -126,24 +132,16 @@ describe('主题研究（原未来趋势）', () => {
       pooled.unmount()
       render(<MemoryRouter initialEntries={['/future-trends?tab=ai']}><FutureTrends /></MemoryRouter>)
       fireEvent.click(screen.getByRole('tab', { name: '核心' }))
-      const clicks: string[] = []
-      const origClick = HTMLAnchorElement.prototype.click
-      HTMLAnchorElement.prototype.click = function (this: HTMLAnchorElement) {
-        if (this.download) clicks.push(this.download)
-        return origClick.call(this)
-      }
-      try {
-        fireEvent.click(screen.getByRole('button', { name: '导出核心 JSON' }))
-      } finally {
-        HTMLAnchorElement.prototype.click = origClick
-      }
+      fireEvent.click(screen.getByRole('button', { name: '导出核心 JSON' }))
       const core = JSON.parse(await blobs[1].text())
       expect(core).toHaveLength(8)
       expect(core.every((x: { core: boolean }) => x.core)).toBe(true)
       expect(core[0]).toHaveProperty('moat')
-      expect(clicks[0]).toBe('未来趋势核心名单-研究模型-2026-10-09.json')
-      expect(clicks[0]).not.toMatch(/核心研究-2026-10-09/)
+      expect(clicks).toHaveLength(2)
+      expect(clicks[1]).toBe('未来趋势核心名单-研究模型-2026-10-09.json')
+      expect(clicks[1]).not.toMatch(/核心研究-2026-10-09/)
     } finally {
+      HTMLAnchorElement.prototype.click = origClick
       vi.runOnlyPendingTimers()
       vi.useRealTimers()
       URL.createObjectURL = origCreate
