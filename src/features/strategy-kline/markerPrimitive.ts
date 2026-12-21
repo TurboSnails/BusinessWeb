@@ -62,7 +62,8 @@ export class MarkerPrimitive implements ISeriesPrimitive<Time> {
         } else {
           // 买：尖朝上；卖：尖朝下
           ctx.moveTo(x, y - dir * 7); ctx.lineTo(x - 6, y + dir * 5); ctx.lineTo(x + 6, y + dir * 5); ctx.closePath()
-          ctx.fill()
+          // 调仓（底仓比例变化）画空心三角：与买卖的实心三角区分；尖朝上 = 加仓，朝下 = 减仓
+          if (m.side === 'adjust') ctx.stroke(); else ctx.fill()
         }
       }
       ctx.restore()

@@ -34,7 +34,9 @@ describe('排名卡 · 买卖与仓位图入口', () => {
     render(<StrategyRanking />)
     const quick = await screen.findByTestId(`kline-quick-${A}`)
     for (const k of [/^规则$/, /^结果/, /^对照$/, /^现在$/]) expect(within(quick).getByText(k)).toBeTruthy()
-    expect(quick.textContent).toContain('共 3 笔，赢 2 笔')
+    expect(quick.textContent).toContain('共 3 笔')
+    // 速览不再写「赢 N 笔」：各策略 winCount 口径不一，赚钱笔数只在面板按已平往返统一计算
+    expect(quick.textContent).not.toContain('赢')
     expect(quick.textContent).toContain('年化 31.0% / 回撤 -28.0%')
     expect(quick.textContent).toContain('一直持有')
     expect(api.index).toHaveBeenCalledTimes(1)

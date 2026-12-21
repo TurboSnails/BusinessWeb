@@ -2,12 +2,13 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { token } from '../company-chart/lwTheme'
 import type { IChartApi, ISeriesApi, SeriesType, Time } from 'lightweight-charts'
 import { MarkerPrimitive } from './markerPrimitive'
+import { MIN_BAR_SPACING, applyRange as applyDays, initialRange, refitOnResize } from './chartRange'
 import {
   RANGES, SIDE_LABEL, fmtPrice, isCloseOnly, isNarrowScreen, isRedUpCurrency, markerSpecs, pct, positionAt, rangeStart, readingsAt, retLine, roundTrips, segmentLines,
   signedPct, tradeDay, tradeSpeech, type RangeKey,
 } from './model'
 import { TradeTable } from './TradeTable'
-import type { BarSeries, Day, StrategyTrack } from './types'
+import type { BarSeries, Day, PositionPoint, StrategyTrack, TradeEvent } from './types'
 
 // 价格轴格式只给价格系列：图表级 localization.priceFormatter 会盖掉仓位副图的百分比格式
 const PRICE_FORMAT = { type: 'custom' as const, minMove: 0.0001, formatter: (p: number) => p.toLocaleString('zh-CN', { maximumFractionDigits: p >= 100 ? 0 : p >= 1 ? 2 : 4 }) }
@@ -29,9 +30,12 @@ const SUB_STYLE = [
 ] as const
 
 /** 择时买卖图：日 K（缺高低价退收盘线）+ 持仓带 + 信号空心/成交实心 + 仓位阶梯副图 + overlays。导航按往返笔。 */
-export default function TimingView({ track, bars, loadLib = defaultLoadLib }: {
+function TimingChart({ track, bars, loadLib = defaultLoadLib, multi, focus, onFocusDone }: {
   track: StrategyTrack; bars: BarSeries; loadLib?: () => Promise<Lib>
+  /** 多腿（series 里有多个不同 code）：track.trades / positions 已经是所选腿的；这里带切换、全部腿表格和组合总暴露 */
+  multi?: Multi; focus?: TradeEvent | null; onFocusDone?: () => void
 }): JSX.Element {
+  const [allLegs, setAllLegs] = useState(false)
   const rows = useMemo(() => toRows(bars), [bars])
   const trades = useMemo(() => [...(track.trades ?? [])].sort((a, b) => a.signal.localeCompare(b.signal)), [track.trades])
   const trips = useMemo(() => roundTrips(trades), [trades])
@@ -40,9 +44,11 @@ export default function TimingView({ track, bars, loadLib = defaultLoadLib }: {
   const dayIndex = useMemo(() => new Map(rows.map((r, i) => [r.day, i])), [rows])
   const longHistory = useMemo(() => { const c = rows.map(r => r.close).filter(v => v > 0); return c.length > 1 && Math.max(...c) / Math.min(...c) > 20 }, [rows])
   const narrow = useMemo(isNarrowScreen, [])
-  const [range, setRange] = useState<RangeKey>('3y')
+  const [range, setRange] = useState<RangeKey>(() => initialRange(rows.map(r => r.day)))
   const [log, setLog] = useState(longHistory)
   const [trip, setTrip] = useState<number | null>(null)
+  const [adj, setAdj] = useState<number | null>(null) // 选中的调仓（不属于往返）
+  const tableRef = useRef<HTMLDivElement>(null)
   const [hover, setHover] = useState<Day | null>(null)
   const [failed, setFailed] = useState('')
   const host = useRef<HTMLDivElement>(null)
@@ -57,6 +63,7 @@ export default function TimingView({ track, bars, loadLib = defaultLoadLib }: {
     if (!host.current || !rows.length) return
     let chart: IChartApi | null = null
     let live = true
+    let stopResize = (): void => undefined
     loadLib().then(lib => {
       if (!live || !host.current) return
       const upToken = token('--up'), downToken = token('--down')
@@ -68,7 +75,7 @@ export default function TimingView({ track, bars, loadLib = defaultLoadLib }: {
         grid: { vertLines: { color: grid }, horzLines: { color: grid } },
         localization: { locale: 'zh-CN', dateFormat: 'yyyy-MM-dd' },
         rightPriceScale: { scaleMargins: { top: 0.08, bottom: 0.12 }, mode: logRef.current ? 1 : 0 },
-        timeScale: { rightOffset: 4 },
+        timeScale: { rightOffset: 4, minBarSpacing: MIN_BAR_SPACING },
         handleScroll: { mouseWheel: false, pressedMouseMove: true, horzTouchDrag: true, vertTouchDrag: false },
         handleScale: { mouseWheel: false, pinch: true, axisPressedMouseMove: true, axisDoubleClickReset: true },
       })
@@ -104,12 +111,21 @@ export default function TimingView({ track, bars, loadLib = defaultLoadLib }: {
           autoscaleInfoProvider: () => ({ priceRange: { minValue: 0, maxValue: 1 } }),
         }, 1)
         pos.setData(rows.map(r => ({ time: r.day as Time, value: positionAt(track.positions, r.day) ?? 0 })))
+        // 多腿：再叠一条组合总暴露（含红利低波等其他部分，每天漂移），虚线
+        if (multi?.total?.length) {
+          const tot = chart.addSeries(lib.LineSeries, {
+            color: token('--up-ink'), lineWidth: 2, lineStyle: 2, priceLineVisible: false, lastValueVisible: true,
+            priceFormat: { type: 'custom', formatter: (v: number) => `${Math.round(v * 100)}%`, minMove: 0.01 },
+          }, 1)
+          tot.setData(multi.total.filter(p => dayIndex.has(p[0])).map(p => ({ time: p[0] as Time, value: p[1] })))
+        }
       }
       // 副图 2：指标（多条线分色、分线型、分粗细，图例见图上方）
       subOverlays.forEach((o, n) => {
         const st = SUB_STYLE[Math.min(n, SUB_STYLE.length - 1)]
         const s = chart!.addSeries(lib.LineSeries, {
           color: token(st.token), lineWidth: st.width, lineStyle: st.dashed ? 2 : 0, priceLineVisible: false, lastValueVisible: false,
+          ...(/share|weight/.test(o.id) ? { priceFormat: { type: 'custom' as const, formatter: (v: number) => `${Math.round(v * 100)}%`, minMove: 0.01 } } : {}),
           lineType: o.type === 'step' ? lib.LineType.WithSteps : lib.LineType.Simple,
         }, track.positions?.length ? 2 : 1)
         s.setData(o.points.map(p => ({ time: p[0] as Time, value: p[1] })))
@@ -124,21 +140,22 @@ export default function TimingView({ track, bars, loadLib = defaultLoadLib }: {
       primRef.current = prim
       chart.subscribeCrosshairMove(p => { setHover(typeof p.time === 'string' ? p.time : null) })
       applyRange(chart, rows, rangeRef.current)
+      stopResize = refitOnResize(host.current, () => { if (chart) applyRange(chart, rows, rangeRef.current) })
     }).catch(() => { if (live) setFailed('图表暂时无法绘制，可刷新重试；下方表格数据不受影响。') })
-    return () => { live = false; primRef.current = null; if (chartRef.current === chart) chartRef.current = null; chart?.remove() }
+    return () => { live = false; stopResize(); primRef.current = null; if (chartRef.current === chart) chartRef.current = null; chart?.remove() }
   // 只在数据变时重建
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [rows, track, bars, redUp, loadLib])
+  }, [rows, track, bars, redUp, loadLib, multi?.total])
 
   useEffect(() => { if (chartRef.current) applyRange(chartRef.current, rows, range) }, [range, rows])
   useEffect(() => { chartRef.current?.priceScale('right').applyOptions({ mode: log ? 1 : 0 }) }, [log])
-  const sel = trip == null ? null : trips[trip] ?? null
+  const sel = useMemo(() => (trip != null ? trips[trip] ?? null : adj != null ? { open: adj, close: null as number | null } : null), [trip, adj, trips])
   useEffect(() => { primRef.current?.setSelected(sel ? [sel.open, ...(sel.close != null ? [sel.close] : [])] : []) }, [sel])
 
   /** 选中一笔往返：放大到买入到卖出（持有中则到最新）前后各留一点 */
   const select = useCallback((n: number): void => {
     if (n < 0 || n >= trips.length) return
-    setTrip(n)
+    setTrip(n); setAdj(null)
     const t = trips[n]
     const i0 = dayIndex.get(tradeDay(trades[t.open])), i1 = dayIndex.get(tradeDay(trades[t.close ?? t.open])) ?? i0
     const chart = chartRef.current
@@ -147,8 +164,30 @@ export default function TimingView({ track, bars, loadLib = defaultLoadLib }: {
       chart.timeScale().setVisibleLogicalRange(span > 1500 ? { from: i0 - 40, to: i0 + 120 } : { from: i0 - pad, to: i1 + pad })
     }
   }, [trips, trades, dayIndex])
-  const selectTrade = (i: number): void => { const n = trips.findIndex(t => t.open === i || t.close === i); if (n >= 0) select(n) }
+  /** 选中一笔调仓（底仓比例变化）：不进往返步进，只放大到那一天前后并写说明 */
+  const selectAdjust = (i: number): void => {
+    setTrip(null); setAdj(i)
+    const k = dayIndex.get(tradeDay(trades[i])), chart = chartRef.current
+    if (chart && k != null) chart.timeScale().setVisibleLogicalRange({ from: k - 60, to: k + 60 })
+  }
+  const selectTrade = (i: number): void => {
+    if (trades[i]?.side === 'adjust') { selectAdjust(i); return }
+    const n = trips.findIndex(t => t.open === i || t.close === i); if (n >= 0) select(n)
+  }
+  // 从「全部腿」表格点了别的腿的成交：切腿后，在新腿的往返里把它选上
+  useEffect(() => {
+    if (!focus) return
+    const i = trades.indexOf(focus)
+    if (i >= 0) { selectTrade(i); onFocusDone?.() }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [focus, trades])
+  // 换腿清掉上一腿的选中
+  useEffect(() => { if (!focus) { setTrip(null); setAdj(null) } }, [multi?.leg]) // eslint-disable-line react-hooks/exhaustive-deps
   const step = (d: -1 | 1): void => select(trip == null ? (d > 0 ? 0 : trips.length - 1) : trip + d)
+  const closedTrips = useMemo(() => trips.filter(t => t.close != null), [trips])
+  const wins = closedTrips.filter(t => (trades[t.close!].ret ?? 0) > 0).length
+  const beats = closedTrips.filter(t => { const c = trades[t.close!]; return c.ret != null && c.benchRet != null && c.ret > c.benchRet }).length
+  const idleLeg = !!multi && trades.length === 0
   const onKey = (e: React.KeyboardEvent): void => {
     if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1) } else if (e.key === 'ArrowRight') { e.preventDefault(); step(1) }
   }
@@ -163,23 +202,32 @@ export default function TimingView({ track, bars, loadLib = defaultLoadLib }: {
   const lines = segmentLines(track.segments)
   const start = rangeStart(lastDay, range)
   const reading = (t: NonNullable<typeof lead>): string => { const r = readingsAt(subOverlays, t.signal); return r ? `信号日读数：${r}` : '' }
+  const dot = (t: string): string => `${t.replace(/[。.]+$/, '')}。`
   const speech = !lead ? '还没有选中任何一笔往返；读数条显示最新一根 K 线。'
     : closeT && openT
-      ? `${tradeSpeech(closeT, weightOf(closeT))}。这一往返：${tradeDay(openT)} 买入 → ${tradeDay(closeT)} 卖出，${retLine(closeT)}。${reading(closeT)}`
-      : `${tradeSpeech(lead, weightOf(lead))}。${lead.side === 'buy' ? '持有中，还没有卖出，收益要等卖出笔。' : retLine(lead)}${reading(lead)}`
+      ? `${dot(tradeSpeech(closeT, weightOf(closeT)))}这一往返：${tradeDay(openT)} 买入 → ${tradeDay(closeT)} 卖出，${retLine(closeT)}。${reading(closeT)}`
+      : `${dot(tradeSpeech(lead, weightOf(lead)))}${lead.side === 'buy' ? '持有中，还没有卖出，收益要等卖出笔。' : lead.side === 'adjust' ? '这是调仓（底仓比例变化），不是买卖，不单独计收益。' : dot(retLine(lead))}${reading(lead)}`
 
   return (
     <div className="skl-timing" onKeyDown={onKey} data-testid="kline-timing">
+      {multi ? (
+        <div className="skl-toolbar__group skl-legs" role="group" aria-label="选择标的（腿）" data-testid="kline-legs">
+          {multi.codes.map(c => <button key={c.code} type="button" aria-pressed={c.code === multi.leg} onClick={() => multi.onLeg(c.code)}>{c.name.includes(c.code) ? c.name : `${c.name}（${c.code}）`}</button>)}
+        </div>
+      ) : null}
       <div className="skl-toolbar">
         <div role="group" aria-label="区间" className="skl-toolbar__group skl-toolbar__group--ranges">
           {RANGES.map(r => <button key={r.key} type="button" aria-pressed={range === r.key} onClick={() => setRange(r.key)}>{r.label}</button>)}
           <button type="button" aria-pressed={log} onClick={() => setLog(v => !v)}>对数轴</button>
         </div>
         <div role="group" aria-label="逐笔浏览" className="skl-toolbar__group">
+          <button type="button" onClick={() => { tableRef.current?.scrollIntoView?.({ block: 'start' }); tableRef.current?.focus() }}>跳到逐笔表</button>
           <button type="button" onClick={() => step(-1)} disabled={!trips.length || trip === 0}>上一笔</button>
           <button type="button" onClick={() => step(1)} disabled={!trips.length || trip === trips.length - 1}>下一笔</button>
         </div>
       </div>
+      {closedTrips.length ? <p className="skl-bar" data-testid="kline-trip-summary">已平往返 {closedTrips.length} 笔：赚钱 {wins} 笔{closedTrips.some(t => trades[t.close!].benchRet != null) ? `、跑赢一直持有 ${beats} 笔` : '（这条没有给出一直持有的对照收益）'}{trips.length > closedTrips.length ? `；另有 ${trips.length - closedTrips.length} 笔持有中或待成交` : ''}{trades.some(t => t.side === 'adjust') ? `；调仓 ${trades.filter(t => t.side === 'adjust').length} 次不计入往返` : ''}。</p> : null}
+      {idleLeg ? <p className="skl-banner" role="status" data-testid="kline-idle-leg">这条腿没有买卖：它是不择时的底仓，一直持有，所以没有往返、也不是空仓；占组合的比例见副图。</p> : null}
       <details className="skl-legend-fold" open={!narrow}>
         <summary>图例</summary>
         <ul className="skl-legend" aria-label="图例">
@@ -187,6 +235,9 @@ export default function TimingView({ track, bars, loadLib = defaultLoadLib }: {
           <li><i className="skl-key skl-key--signal" />空心圆 = 信号可知日（收盘后）</li>
           <li><i className="skl-key skl-key--exec" />实心三角 = 模拟成交日</li>
           <li>买在 K 线下方、卖在上方</li>
+          {trades.some(t => t.side === 'adjust') ? <li><i className="skl-key skl-key--adj" />空心三角 = 调仓（底仓比例变化）：尖朝上加仓、朝下减仓，不算买卖往返</li> : null}
+          {multi ? <li><i className="skl-key skl-key--sub0" />该腿目标仓位（买入 = 1、卖出 = 0，副图实线）</li> : null}
+          {multi?.total?.length ? <li><i className="skl-key skl-key--sub1" />组合总暴露（含其他部分，虚线）</li> : null}
           {subOverlays.map((o, n) => { const st = SUB_STYLE[Math.min(n, SUB_STYLE.length - 1)]; return <li key={o.id}><i className={`skl-key skl-key--line skl-key--sub${Math.min(n, SUB_STYLE.length - 1)}`} />{o.label}（副图，{st.dashed ? '虚线' : '实线'}）</li> })}
           {lines.map(l => <li key={l.kind + l.day}><i className="skl-key skl-key--seg" />虚线 = {l.label} {l.day}</li>)}
           <li className="skl-legend__note">{redUp ? '红涨绿跌' : '绿涨红跌'}{isCloseOnly(bars) ? ' · 该标的缺高低价，退为收盘线，未伪造 K 线' : ''}</li>
@@ -195,13 +246,13 @@ export default function TimingView({ track, bars, loadLib = defaultLoadLib }: {
       <div className="skl-readout" data-testid="kline-readout">
         <b>{readRow?.day ?? readDay}</b>
         {isCloseOnly(bars) ? <span>收 {fmtPrice(readRow?.close)}</span> : <><span>开 {fmtPrice(readRow?.open)}</span><span>高 {fmtPrice(readRow?.high)}</span><span>低 {fmtPrice(readRow?.low)}</span><span>收 {fmtPrice(readRow?.close)}</span></>}
-        <span>仓位 {readPos == null ? '—' : pct(readPos, 0)}</span>
+        <span>{multi ? '该腿' : ''}仓位 {idleLeg ? '一直持有（不择时）' : readPos == null ? '—' : pct(readPos, 0)}</span>{multi?.total?.length ? <span>组合总暴露 {pct(positionAt(multi.total, readRow?.day ?? readDay), 0)}</span> : null}
         <span className="skl-readout__hint">{hover ? '光标所在日' : lead ? '所选往返的结束日' : '最新一根 K 线'}</span>
       </div>
       {failed ? <p role="alert" className="skl-note">{failed}</p> : (
         <div
           ref={host} className="skl-canvas" role="img" tabIndex={0} data-testid="kline-canvas"
-          aria-label={`${bars.name}日线与买卖点：区间${range === 'all' ? '全部' : `自 ${start} 起`}，共 ${trips.length} 个往返，当前${holding ? '持有' : '空仓'}。左右方向键切换上一笔、下一笔`}
+          aria-label={`${bars.name}日线与买卖点：区间${range === 'all' ? '全部' : `自 ${start} 起`}，共 ${trips.length} 个往返，当前${idleLeg ? '一直持有' : holding ? '持有' : '空仓'}。左右方向键切换上一笔、下一笔`}
         />
       )}
       <p className="skl-live" role="status" aria-live="polite" data-testid="kline-live">{speech}</p>
@@ -213,21 +264,78 @@ export default function TimingView({ track, bars, loadLib = defaultLoadLib }: {
             {closeT ? <p><b>{SIDE_LABEL[closeT.side]}（{tradeDay(closeT)}）：</b>{closeT.reason}</p> : null}
             <ul>
               <li>信号可知：{openT.signal}（收盘后）；{openT.exec ? `模拟成交：${openT.exec}${openT.price != null ? `，价 ${fmtPrice(openT.price)}` : ''}` : '尚未成交'}{openT.effective ? `；新仓从 ${openT.effective} 起承担收益` : ''}</li>
-              <li>{closeT ? `这一往返${closeT.ret == null ? '没有给出收益' : `：${signedPct(closeT.ret)}${closeT.benchRet == null ? '' : `，同期一直持有 ${signedPct(closeT.benchRet)}`}`}` : openT.side === 'buy' ? '持有中，收益在对应的卖出笔上显示' : retLine(openT)}</li>
+              <li>{closeT ? `这一往返${closeT.ret == null ? '没有给出收益' : `：${signedPct(closeT.ret)}${closeT.benchRet == null ? '' : `，同期一直持有 ${signedPct(closeT.benchRet)}`}`}` : openT.side === 'buy' ? '持有中，收益在对应的卖出笔上显示' : (openT.side === 'adjust' ? '调仓（底仓比例变化）不是买卖，不单独计收益' : retLine(openT))}</li>
               {readingsAt(subOverlays, openT.signal) ? <li>买入信号日读数：{readingsAt(subOverlays, openT.signal)}</li> : null}
             </ul>
           </>
         ) : <p>用「上一笔 / 下一笔」或点下表中的日期选一个往返，这里写明当时的信号读数；图会放大到那一段。</p>}
       </section>
-      <TradeTable trades={trades} positions={track.positions} selected={sel ? [sel.open, ...(sel.close != null ? [sel.close] : [])] : []} onSelect={selectTrade} />
+      <div ref={tableRef} tabIndex={-1} id="kline-trade-table" className="skl-anchor">
+      {multi ? (
+        <div role="group" aria-label="逐笔表按腿筛选" className="skl-toolbar__group">
+          <button type="button" aria-pressed={!allLegs} onClick={() => setAllLegs(false)}>只看 {multi.codes.find(c => c.code === multi.leg)?.name ?? multi.leg}</button>
+          <button type="button" aria-pressed={allLegs} onClick={() => setAllLegs(true)}>全部腿</button>
+        </div>
+      ) : null}
+      {multi && allLegs ? (
+        <TradeTable trades={multi.allTrades} showCode legMode
+          selected={sel ? [sel.open, ...(sel.close != null ? [sel.close] : [])].map(i => multi.allTrades.indexOf(trades[i])) : []}
+          onSelect={i => { const t = multi.allTrades[i]; const c = t.legs?.[0]?.code; if (c && c !== multi.leg) multi.onFocus(t, c); else { const j = trades.indexOf(t); if (j >= 0) selectTrade(j) } }} />
+      ) : (
+        <TradeTable trades={trades} positions={track.positions} legMode={!!multi} selected={sel ? [sel.open, ...(sel.close != null ? [sel.close] : [])] : []} onSelect={selectTrade} />
+      )}
+      </div>
     </div>
   )
 }
 
-function applyRange(chart: IChartApi, rows: Row[], key: RangeKey): void {
-  const ts = chart.timeScale()
-  const last = rows.at(-1)?.day
-  const start = last ? rangeStart(last, key) : null
-  if (!last || !start || start <= rows[0].day) { ts.fitContent(); return }
-  ts.setVisibleRange({ from: start as Time, to: last as Time })
+function applyRange(chart: IChartApi, rows: Row[], key: RangeKey): void { applyDays(chart, rows.map(r => r.day), key) }
+
+export interface Multi {
+  codes: Array<{ code: string; name: string }>
+  leg: string
+  onLeg: (code: string) => void
+  /** 全部腿的成交（按信号日排序），「全部腿」表格用 */
+  allTrades: TradeEvent[]
+  /** 组合总暴露（track.positions 原值，每天漂移） */
+  total?: PositionPoint[]
+  /** 在「全部腿」表里点了别的腿的成交：换腿并把它选上 */
+  onFocus: (t: TradeEvent, code: string) => void
+}
+
+const legOf = (t: TradeEvent): string | undefined => t.legs?.[0]?.code
+
+/** 某一腿的仓位阶梯（1 / 0）：该腿已成交的成交日 → 成交后该腿权重 */
+export function legPositions(trades: TradeEvent[]): PositionPoint[] {
+  return trades.filter(t => t.status === 'filled' && t.exec && t.legs?.length).map(t => [t.exec as Day, t.legs![0].weight] as PositionPoint).sort((a, b) => a[0].localeCompare(b[0]))
+}
+
+/** 多腿（series 里有多个不同 code，如 L-152 的四只 ETF 子账户）：切换标的，主图只画所选腿的行情，
+ *  标记与往返只取这一腿的成交（legs[0].code === 所选 code）；单标的原样走 TimingChart。 */
+export default function TimingView({ track, bars, legBars, loadLib }: {
+  track: StrategyTrack; bars: BarSeries; legBars?: BarSeries[]; loadLib?: () => Promise<Lib>
+}): JSX.Element {
+  const codes = useMemo(() => {
+    const seen = new Map<string, string>()
+    for (const s of track.series) if (s.role === 'traded' && !seen.has(s.code)) seen.set(s.code, s.name)
+    return [...seen].map(([code, name]) => ({ code, name }))
+  }, [track.series])
+  const [leg, setLeg] = useState(codes[0]?.code ?? bars.code)
+  const [focus, setFocus] = useState<TradeEvent | null>(null)
+  const allTrades = useMemo(() => [...(track.trades ?? [])].sort((a, b) => a.signal.localeCompare(b.signal)), [track.trades])
+  // 腿切换只用于「每笔成交只涉及一只标的、各腿有独立买卖」的组合（L-152）；每笔带两腿权重的（L-110：底仓 + 影子择时）走单主图
+  const isMulti = codes.length > 1 && allTrades.length > 0 && allTrades.every(t => t.legs?.length === 1)
+  const byCode = useMemo(() => new Map([bars, ...(legBars ?? [])].map(b => [b.code, b])), [bars, legBars])
+  const legTrack = useMemo<StrategyTrack>(() => {
+    if (!isMulti) return track
+    const mine = allTrades.filter(t => legOf(t) === leg)
+    return { ...track, trades: mine, positions: legPositions(mine) }
+  }, [isMulti, track, allTrades, leg])
+  const multi = useMemo<Multi | undefined>(() => isMulti ? {
+    codes, leg, onLeg: setLeg, allTrades, total: track.positions,
+    onFocus: (t, code) => { setLeg(code); setFocus(t) },
+  } : undefined, [isMulti, codes, leg, allTrades, track.positions])
+  const shown = isMulti ? byCode.get(leg) : bars
+  if (!shown) return <p className="skl-note" role="status" data-testid="kline-leg-loading">正在加载 {leg} 的行情…</p>
+  return <TimingChart track={legTrack} bars={shown} loadLib={loadLib} multi={multi} focus={focus} onFocusDone={() => setFocus(null)} />
 }

@@ -82,3 +82,24 @@
 .skl-key--sub0 { border-top: 3px solid var(--accent); }
 .skl-key--sub1 { border-top: 3px dashed var(--up-ink); }
 .skl-key--sub2 { border-top: 2px solid var(--text-tertiary); }
+
+/* 档位主图：图例色块与升降档标记（与 TiersChart 背景色同一套五档） */
+.skl-tierchart { display: grid; gap: .5rem; min-width: 0; }
+.skl-key--tri-up { width: 0; height: 0; border-left: 7px solid transparent; border-right: 7px solid transparent; border-bottom: 12px solid var(--accent); }
+.skl-key--tri-down { width: 0; height: 0; border-left: 7px solid transparent; border-right: 7px solid transparent; border-top: 12px solid var(--accent-warm); }
+.skl-table tr[data-selected="true"] th { font-weight: 700; }
+.skl-legs { flex-wrap: wrap; }
+.skl-key--adj { width: 0; height: 0; border-left: 7px solid transparent; border-right: 7px solid transparent; border-bottom: 12px solid var(--text-secondary); opacity: .6; }
+.skl-anchor { display: grid; gap: .5rem; min-width: 0; }
+.skl-anchor:focus { outline: none; }
+.skl-mini__bench { stroke: var(--text-tertiary); stroke-width: 1.25; stroke-dasharray: 3 3; }
+.skl-nav__bench { stroke-dasharray: 5 3; }
+.skl-tsw--0 { background: color-mix(in srgb, var(--accent-warm) 38%, transparent); border: 1px solid var(--accent-warm); }
+.skl-tsw--1 { background: color-mix(in srgb, var(--accent-warm) 30%, transparent); border: 1px solid var(--accent-warm); }
+.skl-tsw--2 { background: color-mix(in srgb, var(--accent-warm) 23%, transparent); border: 1px solid var(--accent-warm); }
+.skl-tsw--3 { background: color-mix(in srgb, var(--accent-warm) 15%, transparent); border: 1px solid var(--accent-warm); }
+.skl-tsw--4 { background: color-mix(in srgb, var(--text-tertiary) 8%, transparent); border: 1px solid var(--text-tertiary); }
+.skl-tsw--5 { background: color-mix(in srgb, var(--accent) 15%, transparent); border: 1px solid var(--accent); }
+.skl-tsw--6 { background: color-mix(in srgb, var(--accent) 23%, transparent); border: 1px solid var(--accent); }
+.skl-tsw--7 { background: color-mix(in srgb, var(--accent) 30%, transparent); border: 1px solid var(--accent); }
+.skl-tsw--8 { background: color-mix(in srgb, var(--accent) 38%, transparent); border: 1px solid var(--accent); }

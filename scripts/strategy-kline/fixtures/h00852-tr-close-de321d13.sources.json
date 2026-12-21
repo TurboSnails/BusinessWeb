@@ -1,0 +1,35 @@
+{
+  "seriesId": "h00852-tr-close-de321d13",
+  "code": "H00852",
+  "name": "中证 1000 全收益（H00852）",
+  "builtBy": "scripts/strategy-kline/export-calendar-cn-common.mjs",
+  "rule": "docs/research/calendar-cn-2026-11-30/run.py 拼接：inputs-clean（2004-12-31 至 2010-12-31）+ etf-volume L-018（2011 起，剔除伪交易日 2012/2016/2020/2024-01-01）+ etf-timing-lowvol 尾段（2026-11-26 至 11-27）；再剔除 2018-06-18；重叠段逐日断言相等",
+  "inputs": [
+    {
+      "file": "docs/research/etf-timing-confirm-2005-2026-11-28/inputs-clean.json",
+      "sha256": "353b80a5b6f2b8c0091608b89149b2abfa5a53a70eb94054a8ed06a8fbd34cb0"
+    },
+    {
+      "file": "docs/research/etf-volume-2026-11-25/inputs.json",
+      "sha256": "3f1836349d6a1566e58c85f9d5c987514db71c9ea2f83d7b909bbbf83294e8e5"
+    },
+    {
+      "file": "docs/research/etf-timing-lowvol-2026-11-29/inputs-extra.json",
+      "sha256": "8d8b98b0ea89092ae82bcde88d8db2d2b0d785b0756b30af057c93afc841a4df"
+    },
+    {
+      "file": "docs/research/money-credit-cn-2026-11-30/inputs.json",
+      "sha256": "fe85adf5a53137c461045bcb4f6a9eafeecd4a1d12d4e9df8003ae5c6de946f5"
+    },
+    {
+      "file": "docs/research/calendar-cn-2026-11-30/inputs.json",
+      "sha256": "8438673036476c8d96967201735c4dfb0f679e4302ed38e923ef405cef542f97"
+    }
+  ],
+  "series": {
+    "first": "2004-12-31",
+    "last": "2026-11-27",
+    "rows": 5320,
+    "sha256": "de321d134924e54bd6d014b6d7c6e7b4e54f67764828ec2cd8700f0da684b355"
+  }
+}

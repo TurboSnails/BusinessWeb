@@ -1,0 +1,22 @@
+/* 轮动视图：只用站内 token；涨跌色按币种（A 股/港股红涨绿跌，其余绿涨红跌）由 data-redup 切换 */
+.rot { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; min-width: 0; }
+.rot-back { stroke: var(--text-tertiary); stroke-width: 1.25; }
+.rot-lane { fill: var(--accent); }
+.rot-cell--flat { fill: var(--text-tertiary); fill-opacity: .5; }
+.rot-cell--open { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1; }
+.rot-band[data-redup="true"] .rot-cell--gain, .rot-band[data-redup="false"] .rot-cell--loss { fill: var(--up); fill-opacity: .75; }
+.rot-band[data-redup="true"] .rot-cell--loss, .rot-band[data-redup="false"] .rot-cell--gain { fill: var(--down); fill-opacity: .75; }
+.rot-band[data-redup="true"] .rot-key--gain, .rot-band[data-redup="false"] .rot-key--loss { background: var(--up); }
+.rot-band[data-redup="true"] .rot-key--loss, .rot-band[data-redup="false"] .rot-key--gain { background: var(--down); }
+.rot-key--open { background: var(--accent-soft); border: 1px solid var(--accent); }
+.rot-sel { fill: var(--accent-soft); fill-opacity: .55; stroke: var(--accent); stroke-width: 1; pointer-events: none; }
+.rot-band svg { cursor: pointer; }
+.rot-detail { display: grid; gap: .5rem; min-width: 0; }
+.rot-detail__head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .5rem; align-items: center; }
+.rot-detail__head h4 { margin: 0; text-align: center; overflow-wrap: anywhere; }
+.rot-detail__head button:disabled { opacity: .45; cursor: default; }
+.rot-back--1 { stroke: var(--accent); stroke-dasharray: 5 3; }
+.rot-div { fill: var(--accent-warm); stroke: var(--bg-card); stroke-width: 1; }
+.rot-key--back0 { height: 2px; background: var(--text-tertiary); }
+.rot-key--back1 { height: 0; border-top: 2px dashed var(--accent); }
+.rot-key--div { border-radius: 50%; width: 8px; height: 8px; background: var(--accent-warm); }

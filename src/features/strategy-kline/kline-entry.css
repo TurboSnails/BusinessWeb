@@ -9,3 +9,6 @@
 .skl-entry__btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .skl-skeleton { min-height: 560px; border-radius: 8px; background: var(--accent-soft); }
 .skl-asof { color: var(--text-tertiary); font-size: .75rem; }
+.skl-restricted { display: grid; gap: .4rem; margin-top: .5rem; padding: .6rem .75rem; border: 1px solid var(--border-subtle); border-left: 4px solid var(--accent); border-radius: 8px; background: var(--accent-soft); min-width: 0; }
+.skl-restricted__title { margin: 0; font-size: .9rem; }
+.skl-restricted .skl-quick { grid-template-columns: minmax(0, 1fr); padding: 0; border: none; background: none; }

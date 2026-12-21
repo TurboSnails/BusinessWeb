@@ -110,17 +110,24 @@ export interface MarkerSpec {
   day: Day
   /** 锚点价位：买用当日最低价、卖用最高价（没有就用收盘/成交价） */
   anchor: number | null
+  /** 调仓（adjust）的方向：成交后该腿权重相对上一次是升还是降；第一笔没有参照为 null */
+  dir?: 'up' | 'down' | null
 }
 
 export interface BarInfo { high: number; low: number; close: number }
 /** 把逐笔拆成「信号空心 + 成交实心」两类标记；待成交/取消只有空心 */
 export function markerSpecs(trades: TradeEvent[], barOn: (day: Day) => BarInfo | null): MarkerSpec[] {
   const out: MarkerSpec[] = []
+  let prevW: number | null = null
   trades.forEach((t, tradeIndex) => {
-    const below = t.side === 'buy'
+    // 调仓看这一笔成交后第一条腿的权重相对上一笔的升降（l087 半仓/满仓、l110 底仓 30/50/70%）：升 = 加仓，降 = 减仓
+    const w = t.legs?.[0]?.weight ?? t.targetWeight ?? null
+    const dir: MarkerSpec['dir'] = t.side === 'adjust' ? (w == null || prevW == null ? null : w >= prevW ? 'up' : 'down') : undefined
+    if (t.status === 'filled' && w != null) prevW = w
+    const below = t.side === 'adjust' ? dir === 'up' : t.side === 'buy'
     const at = (day: Day): number | null => { const b = barOn(day); return b ? (below ? b.low : b.high) : null }
-    out.push({ tradeIndex, kind: 'signal', hollow: true, side: t.side, below, day: t.signal, anchor: at(t.signal) })
-    if (t.exec && t.status !== 'cancelled') out.push({ tradeIndex, kind: 'exec', hollow: false, side: t.side, below, day: t.exec, anchor: at(t.exec) ?? t.price ?? null })
+    out.push({ tradeIndex, kind: 'signal', hollow: true, side: t.side, below, day: t.signal, anchor: at(t.signal), dir })
+    if (t.exec && t.status !== 'cancelled') out.push({ tradeIndex, kind: 'exec', hollow: false, side: t.side, below, day: t.exec, anchor: at(t.exec) ?? t.price ?? null, dir })
   })
   return out
 }
@@ -191,8 +198,12 @@ export function mergeBars(parts: BarSeries[], segments: Segment[]): BarSeries {
   rows.sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0))
   const win = segments.filter(g => g.kind === 'research' || g.kind === 'lockbox' || g.kind === 'proxy-replay' || g.kind === 'forward')
   const from = win.length ? win.map(g => g.from).sort()[0] : null
-  const to = win.length && win.every(g => g.to) ? win.map(g => g.to as Day).sort().at(-1)! : null
-  const clipped = rows.filter(r => (!from || r[0] >= from) && (!to || r[0] <= to))
+  // 末端：没有进行中的段 → 取各段结束日的最大值；有进行中的段（to=null）但行情还没到它的起点（如研究窗口后是空档、前推尚未开始）→ 只画到已结束的段，不把空档画进去
+  const openSeg = win.find(g => !g.to)
+  const closedTo = win.filter(g => g.to).map(g => g.to as Day).sort().at(-1) ?? null
+  const to = win.length && (!openSeg || (closedTo && !rows.some(r => r[0] >= openSeg.from))) ? closedTo : null
+  const gaps = segments.filter(g => g.kind === 'gap')
+  const clipped = rows.filter(r => (!from || r[0] >= from) && (!to || r[0] <= to) && !gaps.some(g => r[0] >= g.from && (!g.to || r[0] <= g.to)))
   return {
     ...first,
     seriesId: parts.map(p => p.seriesId).join('+'),
@@ -203,13 +214,13 @@ export function mergeBars(parts: BarSeries[], segments: Segment[]): BarSeries {
   }
 }
 
-/** 往返笔：一次买入配一次卖出（没卖出的是持有中）；其余动作（调仓等）单独成笔。导航、统计、收益都按往返笔 */
+/** 往返笔：一次买入配一次卖出（没卖出的是持有中）；调仓（adjust）不算往返。导航、统计、收益都按往返笔 */
 export interface RoundTrip { open: number; close: number | null }
 export function roundTrips(trades: TradeEvent[]): RoundTrip[] {
   const out: RoundTrip[] = []
   let open: number | null = null
   trades.forEach((t, i) => {
-    if (t.status === 'cancelled') return
+    if (t.status === 'cancelled' || t.side === 'adjust') return // 调仓（底仓比例变化）不是买卖往返，不占步进和计数
     if (t.side === 'buy') { if (open != null) out.push({ open, close: null }); open = i }
     else if (t.side === 'sell' && open != null) { out.push({ open, close: i }); open = null }
     else out.push({ open: i, close: null })
@@ -225,3 +236,19 @@ export function readingsAt(overlays: Array<{ label: string; points: Array<[Day, 
 
 /** 窄屏（手机）：只在挂载时取一次，用来决定图例、小图默认折叠 */
 export const isNarrowScreen = (): boolean => typeof window !== 'undefined' && !!window.matchMedia?.('(max-width: 480px)').matches
+
+/** 月度日期 'YYYY-MM' 补成当月 1 日，供图表库使用（它只认 YYYY-MM-DD）；已是日日期原样返回 */
+export const chartDay = (d: Day): Day => (d.length === 7 ? `${d}-01` : d)
+
+/** 档位背景色的九个等级（0–8，四舍五入到 12.5%）：满配越低越暖、越高越深，中间（4）为中性；100% / 85% / 70% 落在不同等级 */
+export const tierBucket = (equityShare: number): number => Math.max(0, Math.min(8, Math.round(equityShare * 8)))
+
+/** 某日生效的档位下标（该日及之前最近一次变更）；早于首次变更为 -1。tiers 须按日期升序 */
+export function tierIndexAt(tiers: Array<{ date: Day }>, day: Day): number {
+  let lo = 0, hi = tiers.length - 1, ans = -1
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1
+    if (chartDay(tiers[mid].date) <= day) { ans = mid; lo = mid + 1 } else hi = mid - 1
+  }
+  return ans
+}

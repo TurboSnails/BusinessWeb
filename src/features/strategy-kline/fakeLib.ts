@@ -1,11 +1,11 @@
 // 测试用的 lightweight-charts 替身：记录建了哪些序列、挂了哪些图元、调了哪些可视范围。
 export const chartCalls = {
-  created: 0, removed: 0, series: [] as string[], primitives: [] as unknown[], visibleRange: [] as unknown[], logicalRange: [] as unknown[], fit: 0,
+  created: 0, removed: 0, options: [] as unknown[], data: [] as unknown[][], series: [] as string[], primitives: [] as unknown[], visibleRange: [] as unknown[], logicalRange: [] as unknown[], fit: 0,
 }
 
 export const fakeLib = (() => {
   const series = (kind: string) => ({
-    setData: () => undefined,
+    setData: (d: unknown[]) => { chartCalls.data.push(d) },
     attachPrimitive: (p: unknown) => { chartCalls.primitives.push(p) },
     kind,
   })
@@ -13,8 +13,9 @@ export const fakeLib = (() => {
     ColorType: { Solid: 'solid' },
     LineType: { Simple: 0, WithSteps: 1 },
     LineSeries: 'line', CandlestickSeries: 'candle', HistogramSeries: 'hist',
-    createChart: () => {
+    createChart: (_el: unknown, opts: unknown) => {
       chartCalls.created += 1
+      chartCalls.options.push(opts)
       return {
         addSeries: (k: string) => { chartCalls.series.push(k); return series(k) },
         priceScale: () => ({ applyOptions: () => undefined }),
@@ -27,6 +28,7 @@ export const fakeLib = (() => {
           timeToCoordinate: () => 10,
         }),
         subscribeCrosshairMove: () => undefined,
+        subscribeClick: () => undefined,
         remove: () => { chartCalls.removed += 1 },
       }
     },

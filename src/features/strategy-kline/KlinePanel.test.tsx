@@ -201,10 +201,10 @@ describe('KlinePanel · events / tiers / rotation', () => {
     expect(api.bars).not.toHaveBeenCalled()
   })
 
-  it('rotation 本批只放「第二批」占位', async () => {
-    as(timingTrack({ view: 'rotation' }))
+  it('rotation 走轮动视图（没有 series 时不拉行情）', async () => {
+    as(timingTrack({ view: 'rotation', series: [], periods: [{ decided: '2024-01', from: '2024-02', to: '2024-02', picks: [{ code: 'A', name: '甲', weight: 1 }], ret: 0.01, benchRet: 0 }] }))
     show()
-    expect((await screen.findByTestId('kline-rotation')).textContent).toContain('第二批')
+    expect(await screen.findByTestId('kline-rotation')).toBeTruthy()
     expect(api.bars).not.toHaveBeenCalled()
   })
 })
@@ -220,7 +220,8 @@ describe('KlinePanel · 无行情条目与默认条目', () => {
     const v = await screen.findByTestId('kline-readings')
     expect(v.textContent).toContain('前推只记录读数，还没有交易，不画 K 线')
     expect(v.textContent).toContain('2026-12-02')
-    expect(v.textContent).toContain('夹具：复权收盘价')
+    expect(screen.getByTestId('kline-caption').textContent).toContain('夹具：复权收盘价') // notes 只在页脚出现一次
+    expect(v.textContent).not.toContain('夹具：复权收盘价')
     expect(screen.queryByTestId('kline-bars-error')).toBeNull()
     expect(screen.queryByTestId('kline-error')).toBeNull()
     expect(api.bars).not.toHaveBeenCalled()

@@ -60,7 +60,7 @@ function RankCard({ r, kline, open, onToggle }: { r: RankEntry; kline?: KlineInd
           <dd>{r.verdict}</dd>
         </div>
       </dl>
-      <KlineEntry rankId={r.id} data={kline} open={open} onToggle={onToggle} />
+      <KlineEntry rankId={r.id} data={kline} open={open} onToggle={onToggle} card={{ name: r.name, ledger: r.ledger, numbers: r.numbers, source: r.source }} />
     </li>
   )
 }

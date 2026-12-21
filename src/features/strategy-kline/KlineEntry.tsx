@@ -1,5 +1,6 @@
 import React, { Suspense, useEffect, useRef, useState } from 'react'
 import { loadKlineIndex } from './indexLoader'
+import { RestrictedSummary, isRestricted, type RankCardText } from './RestrictedSummary'
 import type { KlineIndex } from './types'
 import './kline-entry.css'
 
@@ -29,19 +30,21 @@ export function writeChartParam(rankId: string | null): void {
 }
 
 /** 排名卡里的「四问速览 + 买卖与仓位图」入口；折叠时不挂载图表 chunk、不拉数据 */
-export function KlineEntry({ rankId, data, open, onToggle }: { rankId: string; data: RankData | undefined; open: boolean; onToggle: () => void }): JSX.Element | null {
+export function KlineEntry({ rankId, data, open, onToggle, card }: { rankId: string; data: RankData | undefined; open: boolean; onToggle: () => void; card?: RankCardText }): JSX.Element | null {
   const [entryId, setEntryId] = useState<string | null>(null)
   const btn = useRef<HTMLButtonElement>(null)
   const was = useRef(open)
   // 收起后焦点回到按钮（面板卸载会带走焦点）
   useEffect(() => { if (was.current && !open) btn.current?.focus(); was.current = open }, [open])
   if (!data || (!data.entries.length && !data.pending)) return null
+  // 受限数据：只给汇总说明块，没有按钮、不拉任何文件
+  if (data.pending && isRestricted(data.pending)) return <RestrictedSummary rankId={rankId} pending={data.pending} card={card} summary={data.entries[0]?.summary} />
   const first = data.entries[0], s = first?.summary
   const panelId = `kline-panel-${rankId}`
   const none = s && s.strategy.cagr == null && s.benchmark.cagr == null
   const rows: Array<[string, string]> = s ? [
     ['规则', s.ruleText],
-    ['结果（本图口径）', `${s.windowLabel}：${none ? '前推只有读数，尚无收益' : `年化 ${pct(s.strategy.cagr)} / 回撤 ${pct(s.strategy.mdd)}`}${s.tradeCount != null ? ` · 共 ${s.tradeCount} 笔${s.winCount != null ? `，赢 ${s.winCount} 笔` : ''}` : ''}`],
+    ['结果（本图口径）', `${s.windowLabel}：${none ? '前推只有读数，尚无收益' : `年化 ${pct(s.strategy.cagr)} / 回撤 ${pct(s.strategy.mdd)}`}${s.tradeCount != null ? ` · 共 ${s.tradeCount} 笔` : ''}`],
     ['对照', `${s.benchmark.label}：年化 ${pct(s.benchmark.cagr)} / 回撤 ${pct(s.benchmark.mdd)}`],
     ['现在', `${s.current ?? '没有前推记录'}${s.currentAsOf ? `（截至 ${s.currentAsOf} 快照）` : ''}`],
   ] : []
