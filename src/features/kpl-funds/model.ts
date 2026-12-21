@@ -4,7 +4,8 @@ export type FlowDay = { date: string; main: number | null; small: number | null;
 export type FlowRow = { code: string; name: string; pct: number | null; main: number; mainRatio: number | null; superLarge: number | null; large: number | null; amount: number | null; industry: string | null }
 export type Ranking = { inflow: FlowRow[]; outflow: FlowRow[] }
 export type FundsSource = { label: string; url: string; id?: string }
-export type KplFundsData = { version: 1; asOf: string; generatedAt: string; history: FlowDay[]; stocks: Ranking; industries: Ranking; sources: FundsSource[] }
+/** rankingSource：排行的数据口径；旧的东方财富排行没有这个字段，新浪口径为 { id: 'sina' }（不分超大单、大单） */
+export type KplFundsData = { version: 1; asOf: string; generatedAt: string; history: FlowDay[]; stocks: Ranking; industries: Ranking; sources: FundsSource[]; rankingSource?: { id: string; label: string } }
 /** 与 data-raw/kpl-funds/history-only/kpl-funds.json 同结构：空排行 + unavailable.rankings。 */
 export type KplFundsHistory = KplFundsData & {
   stocks: { inflow: []; outflow: [] }
@@ -26,7 +27,7 @@ const obj = (x: unknown): x is Record<string, unknown> => typeof x === 'object' 
 const date = (x: unknown): x is string => typeof x === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x) && Number.isFinite(Date.parse(x)) && new Date(x).toISOString().slice(0, 10) === x
 const num = (x: unknown): x is number => typeof x === 'number' && Number.isFinite(x)
 const nullable = (x: unknown) => x === null || num(x)
-const sourceUrl = (url: unknown): url is string => typeof url === 'string' && /^https:\/\/(push2|push2his)\.eastmoney\.com\//.test(url)
+const sourceUrl = (url: unknown): url is string => typeof url === 'string' && /^https:\/\/((push2|push2his)\.eastmoney\.com|vip\.stock\.finance\.sina\.com\.cn)\//.test(url)
 
 function ranking(x: unknown, count: number, code: RegExp): boolean {
   if (!obj(x)) return false
@@ -48,7 +49,7 @@ function validHistory(history: unknown, asOf: string): history is FlowDay[] {
 export function asKplFunds(x: unknown): KplFundsData | null {
   if (!obj(x) || x.version !== 1 || !date(x.asOf) || typeof x.generatedAt !== 'string' || !Number.isFinite(Date.parse(x.generatedAt))) return null
   if (!validHistory(x.history, x.asOf)) return null
-  if (!ranking(x.stocks, 30, /^\d{6}$/) || !ranking(x.industries, 15, /^BK\d{4}$/)) return null
+  if (!ranking(x.stocks, 30, /^\d{6}$/) || !ranking(x.industries, 15, /^(BK\d{4}|sw2_\d{6})$/)) return null
   if (!Array.isArray(x.sources) || !x.sources.length || !x.sources.every(s => obj(s) && typeof s.label === 'string' && sourceUrl(s.url))) return null
   return x as unknown as KplFundsData
 }

@@ -68,3 +68,25 @@ export function buildHistorySnapshot(rawHistory, date, generatedAt) {
     sources: [{ id: 'eastmoney-market-funds', label: '东方财富 · 沪深资金历史', url: historyUrl }],
   }
 }
+
+export const SINA_FLOW_URL = 'https://vip.stock.finance.sina.com.cn/moneyflow/#!ssggzj'
+
+/**
+ * 新浪口径的四张排行：个股取当日个股资金存档（data-raw/stock-flow，kpl-plates 写入）主力净额前 30 / 后 30；
+ * 行业取开盘啦板块页同日的申万二级行业主力净额（成分股合计）前 15 / 后 15。新浪不分超大单、大单，两列为 null。
+ * flow: parseFlow 的结果；plates: kpl-plates.json。任何一侧不是 date 当天或条数不足就抛错（不发布半份排行）。
+ */
+export function sinaRankings(flow, plates, date) {
+  if (flow?.date !== date) throw new Error(`个股资金存档不是 ${date}`)
+  if (plates?.asOf !== date || !Array.isArray(plates.industry)) throw new Error(`板块数据不是 ${date}`)
+  const stocks = [...flow.rows.values()].filter(r => r.main !== null && r.amount > 0)
+  const stockRow = r => ({ code: r.code, name: r.name, pct: r.pct, main: r.main, mainRatio: r.mainRatio, superLarge: null, large: null, amount: r.amount, industry: r.industry ?? null })
+  const stockIn = stocks.filter(r => r.main > 0).sort((a, b) => b.main - a.main).slice(0, 30).map(stockRow)
+  const stockOut = stocks.filter(r => r.main < 0).sort((a, b) => a.main - b.main).slice(0, 30).map(stockRow)
+  const boards = plates.industry.filter(b => typeof b.mainNet === 'number' && Number.isFinite(b.mainNet))
+  const boardRow = b => ({ code: b.code, name: b.name, pct: b.pct ?? null, main: Math.round(b.mainNet * 1e8), mainRatio: b.mainNetPct ?? null, superLarge: null, large: null, amount: typeof b.amount === 'number' ? Math.round(b.amount * 1e8) : null, industry: null })
+  const indIn = boards.filter(b => b.mainNet > 0).sort((a, b) => b.mainNet - a.mainNet).slice(0, 15).map(boardRow)
+  const indOut = boards.filter(b => b.mainNet < 0).sort((a, b) => a.mainNet - b.mainNet).slice(0, 15).map(boardRow)
+  if (stockIn.length < 30 || stockOut.length < 30 || indIn.length < 15 || indOut.length < 15) throw new Error('新浪资金排行条数不足')
+  return { stocks: { inflow: stockIn, outflow: stockOut }, industries: { inflow: indIn, outflow: indOut } }
+}

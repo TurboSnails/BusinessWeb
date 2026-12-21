@@ -211,3 +211,17 @@ test('板块近五日用连续等权日涨幅连乘，更长区间以及资金�
   assert.equal(row.close, null)
   assert.equal(row.lead10, null)
 })
+
+test('板块区间主力净额：当日取板块列表，往日取存档第 4 位（亿元 → 元），缺一天则该窗口为空', () => {
+  const date = '2026-12-04'
+  const boards = [{ code: 'sw2_1', name: '板块', pct: 1, mainNet: 2 }]
+  const prev = ['2026-11-27', '2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03']
+  const days = new Map(prev.map(d => [d, { industry: { sw2_1: [0, 0, null, -1] } }]))
+  const { rows: [row] } = sinaBoardRange(boards, 'industry', days, date)
+  assert.equal(row.net1, 2e8)
+  assert.equal(row.net5, 2e8 - 4e8)
+  assert.equal(row.in5, 1)
+  assert.equal(row.net10, null)
+  days.get('2026-12-01').industry.sw2_1[3] = null
+  assert.equal(sinaBoardRange(boards, 'industry', days, date).rows[0].net5, null)
+})

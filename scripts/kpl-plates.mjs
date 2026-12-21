@@ -11,6 +11,7 @@ import {
 } from './kpl-plates-lib.mjs'
 import { loadSinaBoards, loadSinaMarket, loadTencentQuotes } from './lib/cn-spot-quotes.mjs'
 import { writeDatasetFile } from './lib/dataset-specs.mjs'
+import { boardMainNet, fetchStockFlow, writeFlow } from './lib/stock-flow.mjs'
 
 const OUT = 'public/data/kpl-plates.json'
 const RAW = 'data-raw/kpl-plates'
@@ -65,6 +66,19 @@ try {
   if (boards.industry.length < 100 || boards.concept.length < 150 || boards.region.length < 25) throw new Error('新浪板块目录不完整')
   if (new Date(Date.now() + 8 * 3600_000).toISOString().slice(0, 10) !== date) throw new Error('新浪快照取完时已跨交易日')
 } catch (e) { console.log(`板块行情不可用，放弃本次：${e.message}`); process.exit(0) }
+
+// 板块主力净额：新浪个股资金（带日期抽查）按成员合计；取不到只留空这一列，不影响板块其余数据
+let flow = null
+try {
+  flow = await fetchStockFlow(get, date)
+  const byCode = new Map(flow.map(r => [r.code, r]))
+  for (const list of Object.values(boards)) for (const b of list) {
+    const { mainNet, mainNetPct } = boardMainNet(b.codes, byCode)
+    b.mainNet = mainNet === null ? null : Math.round(mainNet / 1e6) / 100
+    b.mainNetPct = mainNetPct
+  }
+  console.log(`个股资金：${flow.length} 只，板块主力净额 ${Object.values(boards).flat().filter(b => b.mainNet !== null).length} 个`)
+} catch (e) { flow = null; console.log(`个股资金不可用，板块主力净额留空：${e.message}`) }
 
 const meta = new Map([...market.keys()].map(code => [code, { industry: null, region: null, concepts: [], conceptCodes: [] }]))
 for (const [kind, list] of Object.entries(boards)) {
@@ -198,7 +212,7 @@ try {
 const names = new Map([...industry, ...concept].map((b) => [b.code, b.name]))
 const out = {
   version: 1, generatedAt: new Date().toISOString(), asOf: date,
-  note: '盘后统计，不是买卖建议。行业为新浪申万二级，概念和地域按新浪分类。涨幅为有成交成分股涨跌幅的等权平均，成交额为这些成分股成交额合计。强度按可取得的指标计算，换源前的强势板块列表保留原日期，不与新浪板块代码混用。',
+  note: '盘后统计，不是买卖建议。行业为新浪申万二级，概念和地域按新浪分类。涨幅为有成交成分股涨跌幅的等权平均，成交额为这些成分股成交额合计。主力净额为新浪个股主力净流入按成分股合计（新浪按成交单规模估算的口径），占比为合计除以成分股成交额。强度按可取得的指标计算，换源前的强势板块列表保留原日期，不与新浪板块代码混用。',
   summary: {
     zt: zt.length, ztMatched: zt.length - unmatched.length, industries: industry.length, concepts: concept.length,
     industryWithZt: industry.filter((b) => b.zt > 0).length, conceptWithZt: concept.filter((b) => b.zt > 0).length,
@@ -218,10 +232,11 @@ const out = {
   })),
   seededDays: [],
   dist, intraday: null, members, region, etf,
-  unavailable: { mainNet: '板块主力资金暂不可用。', intraday: '板块分时和对应指数区间涨幅暂不可用。' },
+  unavailable: { ...(flow ? {} : { mainNet: '板块主力资金暂不可用。' }), intraday: '板块分时和对应指数区间涨幅暂不可用。' },
   sectionErrors,
   sources: [
     { id: 'sina-boards', label: '新浪申万二级行业、概念、地域及全市场股票行情', url: 'https://finance.sina.com.cn/' },
+    ...(flow ? [{ id: 'sina-stock-flow', label: '新浪财经 · 个股资金流向（主力净流入按板块成员合计）', url: 'https://vip.stock.finance.sina.com.cn/moneyflow/#!ssggzj' }] : []),
     { id: 'pool', label: '东方财富涨停股池', url: 'https://quote.eastmoney.com/ztb/' },
     { id: 'etf', label: '新浪 ETF 行情与东方财富基金资料（跟踪指数）', url: 'https://vip.stock.finance.sina.com.cn/mkt/#etf_hq_fund' },
   ],
@@ -232,6 +247,7 @@ if (FORCE && process.env.WRITE !== "1") {
 } else {
   fs.mkdirSync(`${RAW}/days`, { recursive: true })
   fs.writeFileSync(`${RAW}/days/${date}.json`, JSON.stringify(todayRec))
+  if (flow) writeFlow(date, flow, { industryOf: code => meta.get(code)?.industry ?? null }) // 个股资金每日存档（data-raw/stock-flow），排行与资金页读它
   if (snapWrites) {
     if (snapWrites.base) fs.writeFileSync(SNAP_BASE, snapWrites.base)
     fs.writeFileSync(SNAP, snapWrites.snap)

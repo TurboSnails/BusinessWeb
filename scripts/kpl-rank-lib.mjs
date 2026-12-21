@@ -290,11 +290,18 @@ export function buildBoardKind(list, target, dates) {
 }
 
 /** 新浪成分等权涨幅按完整交易日窗口连乘，主力资金和板块指数点位留空。 */
+/** 存档里的主力净额（亿元）→ 元；缺失为 null */
+const toYuan = (yi) => (typeof yi === 'number' && Number.isFinite(yi) ? Math.round(yi * 1e8) : null)
+
+/**
+ * 新浪板块区间：涨幅来自同口径每日存档连乘；主力净额来自存档第 4 位（亿元，个股主力净流入按成员合计），
+ * 窗口内有一天缺失则该窗口净额与净流入天数为 null。
+ */
 export function sinaBoardRange(list, kind, dayData, date) {
   const dates = tradingDaysBack(date, Math.max(...BOARD_WINDOWS))
-  const boardDates = list.map(({ code, name, pct }) => ({
+  const boardDates = list.map(({ code, name, pct, mainNet }) => ({
     code, name, pct,
-    series: dates.map(d => ({ date: d, pct: d === date ? pct : dayData.get(d)?.[kind]?.[code]?.[0] ?? null, main: null, close: null })),
+    series: dates.map(d => ({ date: d, pct: d === date ? pct : dayData.get(d)?.[kind]?.[code]?.[0] ?? null, main: d === date ? toYuan(mainNet) : toYuan(dayData.get(d)?.[kind]?.[code]?.[3]), close: null })),
   }))
   const complete = n => boardDates.every(b => b.series.slice(-n).every(r => Number.isFinite(r.pct)))
   const counts = Object.fromEntries(BOARD_WINDOWS.filter(complete).map(n => [n, leaderCounts(boardDates, dates.slice(-n)).counts]))

@@ -1,8 +1,9 @@
-// 开盘啦 · 资金：发布按交易日核验的沪深资金历史。主力资金排行暂不可用。
+// 开盘啦 · 资金：发布按交易日核验的沪深资金历史（东方财富），以及新浪口径的个股 / 行业主力排行（读 kpl-plates 同日写入的个股资金存档与板块主力净额）。
 // FORCE=1 只探测历史接口，不写入文件。
 import fs from 'node:fs'
 import { resolve } from 'node:path'
-import { buildHistorySnapshot, collectionWindow, historyUrl } from './kpl-funds-lib.mjs'
+import { SINA_FLOW_URL, buildHistorySnapshot, collectionWindow, historyUrl, sinaRankings } from './kpl-funds-lib.mjs'
+import { readFlow } from './lib/stock-flow.mjs'
 import { writeDatasetFile } from './lib/dataset-specs.mjs'
 
 const RAW = 'data-raw/kpl-funds'
@@ -27,7 +28,19 @@ async function main() {
     fs.writeFileSync(`${RAW}/history.json`, JSON.stringify(data.history, null, 2) + '\n')
     writeDatasetFile(HISTORY_ONLY, data)
     writeDatasetFile(resolve('public/data/kpl-funds-history.json'), data)
-    console.log(`资金历史已发布至 ${data.asOf}，保留上次完整排行`)
+    console.log(`资金历史已发布至 ${data.asOf}`)
+    // 完整文件（四张排行）：同日个股资金存档与板块主力净额都在才更新，否则保留上次完整排行
+    try {
+      const plates = JSON.parse(fs.readFileSync('public/data/kpl-plates.json', 'utf8'))
+      const rankings = sinaRankings(readFlow(data.asOf), plates, data.asOf)
+      const { unavailable: _unavailable, ...rest } = data
+      writeDatasetFile(resolve('public/data/kpl-funds.json'), {
+        ...rest, ...rankings,
+        rankingSource: { id: 'sina', label: '新浪财经个股资金（主力净流入）；行业为申万二级，按成分股合计' },
+        sources: [...data.sources, { id: 'sina-stock-flow', label: '新浪财经 · 个股资金流向（排行）', url: SINA_FLOW_URL }],
+      })
+      console.log(`个股 / 行业排行已更新至 ${data.asOf}（新浪口径）`)
+    } catch (e) { console.log(`排行未更新，保留上次完整排行：${e.message}`) }
   } catch (e) {
     console.error(`资金采集失败，未更新历史：${e.message}`)
     process.exitCode = 1

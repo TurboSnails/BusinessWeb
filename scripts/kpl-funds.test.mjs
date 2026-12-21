@@ -117,3 +117,24 @@ test('历史单独发布并保留旧排行；历史失败或 FORCE 或午夜均�
     } finally { fs.rmSync(dir, { recursive: true, force: true }) }
   }
 })
+
+test('新浪口径排行：个股前 30 / 后 30、申万二级行业前 15 / 后 15；日期不符或条数不足不发布', async () => {
+  const { sinaRankings } = await import('./kpl-funds-lib.mjs')
+  const date = '2026-12-21'
+  const rows = new Map(Array.from({ length: 80 }, (_, i) => {
+    const code = String(600000 + i)
+    return [code, { code, name: `股${i}`, price: 10, pct: 1, amount: 1e9, net: 0, main: (i - 40) * 1e7 || null, mainRatio: 1, industry: '银行Ⅱ' }]
+  }))
+  const plates = { asOf: date, industry: Array.from({ length: 40 }, (_, i) => ({ code: `sw2_${String(480000 + i)}`, name: `行业${i}`, pct: 0.5, amount: 100, mainNet: i - 20 || null, mainNetPct: 1 })) }
+  const out = sinaRankings({ date, rows }, plates, date)
+  assert.equal(out.stocks.inflow.length, 30)
+  assert.equal(out.stocks.inflow[0].main, 39e7)
+  assert.equal(out.stocks.outflow[0].main, -40e7)
+  assert.equal(out.stocks.inflow[0].superLarge, null)
+  assert.equal(out.stocks.inflow[0].industry, '银行Ⅱ')
+  assert.equal(out.industries.inflow[0].main, 19e8)
+  assert.equal(out.industries.outflow[0].main, -20e8)
+  assert.equal(out.industries.inflow[0].amount, 100e8)
+  assert.throws(() => sinaRankings({ date: '2026-12-18', rows }, plates, date), /不是 2026-12-21/)
+  assert.throws(() => sinaRankings({ date, rows }, { ...plates, industry: plates.industry.slice(0, 20) }, date), /条数不足/)
+})

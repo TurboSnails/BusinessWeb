@@ -125,3 +125,25 @@ describe('资金运行时模型（页面侧回归）', () => {
     expect(asKplFundsHistory(fundsFixture())).toBeNull()
   })
 })
+
+describe('盘后资金页 · 新浪口径排行', () => {
+  const sina = () => {
+    const f = fundsFixture()
+    const strip = (rows: typeof f.stocks.inflow) => rows.map(r => ({ ...r, superLarge: null, large: null }))
+    return {
+      ...f,
+      stocks: { inflow: strip(f.stocks.inflow), outflow: strip(f.stocks.outflow) },
+      industries: { inflow: strip(f.industries.inflow).map((r, i) => ({ ...r, code: `sw2_${480100 + i}` })), outflow: strip(f.industries.outflow).map((r, i) => ({ ...r, code: `sw2_${480200 + i}` })) },
+      rankingSource: { id: 'sina', label: '新浪' },
+      sources: [...f.sources, { label: '新浪财经 · 个股资金流向', url: 'https://vip.stock.finance.sina.com.cn/moneyflow/#!ssggzj' }],
+    }
+  }
+  it('申万二级行业代码与新浪来源通过校验；不分超大单、大单时隐藏两列并说明口径', async () => {
+    expect(asKplFunds(sina())).not.toBeNull()
+    dualOk(sina()); renderPage()
+    const tables = await screen.findAllByRole('table')
+    expect(within(tables[0]).queryByText('超大单')).toBeNull()
+    expect(within(tables[2]).getAllByText('申万二级').length).toBe(15)
+    expect(screen.getByText(/排行为新浪财经口径/)).toBeTruthy()
+  })
+})

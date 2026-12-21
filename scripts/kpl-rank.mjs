@@ -2,7 +2,7 @@
 // 四个部分各自带日期、各自更新，某部分这次取不到就保留上次的结果：
 //   1. 人气榜（东财股吧人气，快照）          只在交易日 15:10 之后、同一北京日期内取
 //   2. 个股区间排行（新浪成交额和每日收盘存档）  同上，要求区间连续
-//   3. 板块区间行情来自新浪同口径板块存档，主力资金暂不可用
+//   3. 板块区间行情来自新浪同口径板块存档，主力净额来自同一存档（新浪个股主力净流入按成员合计）
 //   4. 机构多日榜（读 data-raw/kpl-lhb/days，scripts/kpl-lhb.mjs 落盘的龙虎榜明细，不重复抓取）
 // 原始数据：data-raw/kpl-rank/popularity/<日期>.json（当日人气前 100 与飙升榜快照，自存历史）。
 // 用法：node scripts/kpl-rank.mjs
@@ -15,6 +15,7 @@ import {
   parseHisList, parseSurgeList, sinaBoardRange, snapshotAllowed, snapshotStillValid, stockRangeFromCloses, stockrankData, tradingDaysBack,
 } from './kpl-rank-lib.mjs'
 import { writeDatasetFile } from './lib/dataset-specs.mjs'
+import { readFlow, stockNetWindow } from './lib/stock-flow.mjs'
 
 const OUT = 'public/data/kpl-rank.json'
 const RAW = 'data-raw/kpl-rank/popularity'
@@ -86,6 +87,14 @@ if (snapOk) {
   } catch (e) { console.log(`人气榜跳过：${e.message}`) }
 } else console.log(`${today} ${takenAt} 不在盘后快照时段，人气榜与个股区间排行保留上次`)
 
+/** 个股多日主力净额：读 data-raw/stock-flow 每日存档（kpl-plates 写入），窗口内每天都有存档才出榜，否则该窗口为空 */
+function stockNets(date) {
+  return NET_WINDOWS.map(({ days }) => {
+    const flows = tradingDaysBack(date, days).map(d => readFlow(d))
+    return flows.every(Boolean) ? { days, ...stockNetWindow(flows) } : { days, inflow: [], outflow: [] }
+  })
+}
+
 /* ---------- 2. 个股区间排行 ---------- */
 if (snapOk) {
   try {
@@ -107,7 +116,7 @@ if (snapOk) {
     }))
     if (!windows.some(w => w.gain.length && w.loss.length)) throw new Error('区间排行缺连续交易日数据')
     assertSnapshotWindow('个股区间排行')
-    next.stockRange = { date: today, windows, nets: NET_WINDOWS.map(({ days }) => ({ days, inflow: [], outflow: [] })) }
+    next.stockRange = { date: today, windows, nets: stockNets(today) }
     changed.push('stockRange')
   } catch (e) { console.log(`个股区间排行跳过：${e.message}`) }
 }
@@ -148,11 +157,11 @@ if (!changed.length) { console.log('没有新的数据，不写文件'); process
 const dates = [next.popularity?.date, next.stockRange?.date, next.boards?.date, next.inst?.date].filter(Boolean).sort()
 const out = {
   version: 1, generatedAt: new Date().toISOString(), asOf: dates.at(-1),
-  note: '盘后统计，不是买卖建议。人气来自东方财富股吧。个股区间涨幅按每日收盘相对可比昨收的变动连乘，缺交易日或停牌的证券不参加该区间排名。新浪板块涨幅由成分股等权涨幅计算，区间需要连续同口径行情。',
+  note: '盘后统计，不是买卖建议。人气来自东方财富股吧。个股区间涨幅按每日收盘相对可比昨收的变动连乘，缺交易日或停牌的证券不参加该区间排名。新浪板块涨幅由成分股等权涨幅计算，区间需要连续同口径行情。主力净额为新浪个股主力净流入（按成交单规模估算），个股按日累加，板块按成分股合计后按日累加。',
   ...next,
   unavailable: {
-    nets: '个股多日主力资金排行暂不可用。',
-    boards: '板块多日排行暂不可用，已有榜单保留原观测日期。',
+    ...(next.stockRange?.nets?.some(w => w.inflow.length) ? {} : { nets: '个股多日主力资金排行暂不可用。' }),
+    ...(next.boards ? {} : { boards: '板块多日排行暂不可用，已有榜单保留原观测日期。' }),
   },
   sources: [
     { id: 'popularity', label: '东方财富股吧 · 人气榜 / 飙升榜 / 个股人气排名历史', url: 'https://guba.eastmoney.com/rank/' },
@@ -161,6 +170,8 @@ const out = {
     ...(next.boards?.source === 'sina'
       ? [{ id: 'sina-boards', label: '新浪板块当日行情及同口径存档', url: 'https://finance.sina.com.cn/' }]
       : next.boards ? [{ id: 'fflow-archive', label: '东方财富 · 板块资金流历史榜单', url: 'https://data.eastmoney.com/bkzj/hy.html' }] : []),
+    ...(next.stockRange?.nets?.some(w => w.inflow.length) || next.boards?.source === 'sina'
+      ? [{ id: 'sina-stock-flow', label: '新浪财经 · 个股资金流向（主力净流入，本站每日存档累加）', url: 'https://vip.stock.finance.sina.com.cn/moneyflow/#!ssggzj' }] : []),
     { id: 'lhb', label: '东方财富数据中心 · 龙虎榜买入 / 卖出前五席位（本站已落盘的近 20 个交易日）', url: 'https://data.eastmoney.com/stock/lhb.html' },
   ],
 }

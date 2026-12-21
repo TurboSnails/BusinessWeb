@@ -160,8 +160,9 @@ export function rangeReturn(kline, n) {
 }
 
 /** 每日存档的精简记录：{ code: [涨幅, 涨停家数, 强度] } */
+/** 每日存档：[涨幅 %, 涨停家数, 强度, 主力净额（亿元，新浪个股资金按成员合计；取不到为 null）] */
 export function compactDay(boards) {
-  return Object.fromEntries(boards.map((b) => [b.code, [b.pct, b.zt, b.strength]]))
+  return Object.fromEntries(boards.map((b) => [b.code, [b.pct, b.zt, b.strength, b.mainNet ?? null]]))
 }
 
 /**

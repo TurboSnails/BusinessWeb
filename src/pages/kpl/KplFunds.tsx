@@ -24,17 +24,19 @@ const ranges = [{ id: '20', label: '20 日' }, { id: '60', label: '60 日' }, { 
 type SideError = { kind: 'full' | 'history'; message: string }
 
 function RankingTable({ rows, title, industry = false }: { rows: FlowRow[]; title: string; industry?: boolean }): JSX.Element {
+  // 新浪口径不分超大单、大单：整列为空时不显示这两列
+  const split = rows.some(r => r.superLarge !== null || r.large !== null)
   return <Card title={title} as="section" className="mm-card">
     <TableWrap label={title} stickyFirst>
       <table className="mm-table kf-table">
-        <thead><tr>{[industry ? '行业板块' : '名称代码', '涨幅', '主力净额', '主力净占比', '超大单', '大单', '成交额', ...(!industry ? ['行业'] : [])].map(h => <th key={h} scope="col">{h}</th>)}</tr></thead>
+        <thead><tr>{[industry ? '行业板块' : '名称代码', '涨幅', '主力净额', '主力净占比', ...(split ? ['超大单', '大单'] : []), '成交额', ...(!industry ? ['行业'] : [])].map(h => <th key={h} scope="col">{h}</th>)}</tr></thead>
         <tbody>{rows.map(r => <tr key={r.code}>
-          <th scope="row">{r.name}<small>{r.code}</small></th>
+          <th scope="row">{r.name}<small>{industry && r.code.startsWith('sw2_') ? '申万二级' : r.code}</small></th>
           <td className={`num ${tone(r.pct)}`}>{percent(r.pct)}</td>
           <td className={`num ${tone(r.main)}`}>{money(r.main)}</td>
           <td className={`num ${tone(r.mainRatio)}`}>{percent(r.mainRatio)}</td>
-          <td className={`num ${tone(r.superLarge)}`}>{money(r.superLarge)}</td>
-          <td className={`num ${tone(r.large)}`}>{money(r.large)}</td>
+          {split && <td className={`num ${tone(r.superLarge)}`}>{money(r.superLarge)}</td>}
+          {split && <td className={`num ${tone(r.large)}`}>{money(r.large)}</td>}
           <td className="num">{r.amount === null ? '—' : `${(r.amount / 1e8).toFixed(2)} 亿`}</td>
           {!industry && <td>{r.industry || '—'}</td>}
         </tr>)}</tbody>
@@ -111,7 +113,9 @@ export default function KplFunds(): JSX.Element {
         </Card>
         {rankings ? <>
           {view.rankingsNote && <p className="mm-method kf-archive" role="note">{view.rankingsNote}</p>}
-          <p className="mm-method">个股榜覆盖沪深京 A 股；行业榜为供应商行业分类。净占比为主力净额占成交额的百分比；超大单、大单列均为净额。两端排行按主力净额排序，不代表全市场加总。</p>
+          {rankings.rankingSource?.id === 'sina'
+            ? <p className="mm-method">排行为新浪财经口径：个股主力净额取新浪个股资金流向，行业为申万二级行业、按成分股主力净额合计，净占比为主力净额占成交额的百分比。新浪不拆分超大单与大单。上方曲线为东方财富口径，两家的「主力」划分不同，数值不要直接相加或比较。两端排行按主力净额排序，不代表全市场加总。</p>
+            : <p className="mm-method">个股榜覆盖沪深京 A 股；行业榜为供应商行业分类。净占比为主力净额占成交额的百分比；超大单、大单列均为净额。两端排行按主力净额排序，不代表全市场加总。</p>}
           <RankingTable title={`个股主力净流入 Top 30 · 归档 ${rankings.asOf}`} rows={rankings.stocks.inflow} />
           <RankingTable title={`个股主力净流出 Top 30 · 归档 ${rankings.asOf}`} rows={rankings.stocks.outflow} />
           <RankingTable title={`行业板块净流入 Top 15 · 归档 ${rankings.asOf}`} rows={rankings.industries.inflow} industry />
