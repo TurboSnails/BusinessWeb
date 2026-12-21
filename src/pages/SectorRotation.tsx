@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react'
 import { PageTabs, PageTitle } from '../components/ui/PageTabs'
 import PlateRanking from '../features/sector-rotation/PlateRanking'
+import SectorFlow from '../features/sector-rotation/SectorFlow'
 import { loadSectorPayload, readSectorView, saveSectorView, sectorStorageStatus, sectorUpdatedAt } from '../services/sectorCache'
 import { useSectorRefresh } from '../services/useSectorRefresh'
 import { shanghaiDate, isClosedDate, previousTradingDate } from '../services/limitUp'
@@ -25,15 +26,19 @@ interface SectorDetail {
   timesInTop10: number // 近1个月排进前10的次数
 }
 
-type SectorView = 'rotation' | 'ranking'
-const VIEW_TABS: Array<{ id: SectorView; label: string }> = [{ id: 'rotation', label: '板块轮动' }, { id: 'ranking', label: '板块排行' }]
+type SectorView = 'rotation' | 'ranking' | 'flow'
+const VIEW_TABS: Array<{ id: SectorView; label: string }> = [{ id: 'rotation', label: '板块轮动' }, { id: 'ranking', label: '板块排行' }, { id: 'flow', label: '资金流向' }]
+const VIEW_HASH: Record<string, SectorView> = { '#plate-ranking': 'ranking', '#sector-flow': 'flow' }
 
-/** 入口：板块轮动（近 7 日前 N 名）与板块排行（近 20 日涨幅矩阵）两个标签；#plate-ranking 直达排行 */
+/** 入口：板块轮动（近 7 日前 N 名）、板块排行（近 20 日涨幅矩阵）、资金流向（净流入 / 净流出排行与趋势）三个标签；#plate-ranking、#sector-flow 直达 */
 export default function SectorRotation(): JSX.Element {
-  const [view, setView] = useState<SectorView>(() => (typeof window !== 'undefined' && window.location.hash === '#plate-ranking' ? 'ranking' : 'rotation'))
+  const [view, setView] = useState<SectorView>(() => (typeof window !== 'undefined' && VIEW_HASH[window.location.hash]) || 'rotation')
   const tabs = <PageTabs label="板块视图" items={VIEW_TABS} value={view} onChange={setView} />
   if (view === 'ranking') {
     return <Page className="sector-page"><PageTitle>板块轮动</PageTitle>{tabs}<PlateRanking /></Page>
+  }
+  if (view === 'flow') {
+    return <Page className="sector-page"><PageTitle>板块轮动</PageTitle>{tabs}<SectorFlow /></Page>
   }
   return <SectorRotationView tabs={tabs} />
 }

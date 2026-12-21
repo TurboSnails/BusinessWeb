@@ -34,6 +34,7 @@ export const WORKFLOW_OUTPUTS = {
       { file: 'public/data/kpl-plates.json', script: 'scripts/kpl-plates.mjs', date: asOf },
       { file: 'public/data/kpl-funds-history.json', script: 'scripts/kpl-funds.mjs', date: asOf },
       { file: 'public/data/kpl-funds.json', script: 'scripts/kpl-funds.mjs', date: asOf },
+      { file: 'public/data/kpl-sector-flow.json', script: 'scripts/kpl-sector-flow.mjs', date: asOf },
       { file: 'public/data/kpl-abnormal.json', script: 'scripts/kpl-abnormal.mjs', date: dateField },
       { file: 'public/data/kpl-review.json', script: 'scripts/kpl-review.mjs', date: asOf },
       { file: 'public/data/kpl-rank.json', script: 'scripts/kpl-rank.mjs', date: asOf },

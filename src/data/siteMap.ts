@@ -179,7 +179,7 @@ export const INVEST_DESKS: InvestDesk[] = [
         hint: '从市场宽度看到板块和情绪。两种情绪视图使用公开行情，与平台官方无关。',
         links: [
           { path: '/daily-analysis', label: 'A股每日复盘', short: '涨跌停、连板与资金', desc: '自动获取 A 股行情、涨跌停与连板复盘' },
-          { path: '/sector-rotation', label: 'A 股板块轮动', short: 'A 股板块强弱与轮动', desc: '行业板块的相对强弱与轮动阶段' },
+          { path: '/sector-rotation', label: 'A 股板块轮动', short: '板块强弱、轮动与资金流向', desc: '行业板块的相对强弱与轮动阶段；「资金流向」页签按当日、5 日、10 日、20 日列行业与概念的净流入、净流出排行与占成交额比例，附单板块 60 日资金趋势和头部板块近 10 日排名变化' },
           { path: '/limit-up-analysis', label: '涨停板块', short: '每日涨停按概念归类', desc: '每日涨停股按概念板块归类，含连板与涨停原因' },
           { path: '/market-mood', label: '开盘啦', short: '涨跌分布与短线情绪', desc: '收盘后的短线情绪：综合强度、涨跌分布、涨停与连板晋级、活跃股、大幅回撤、风向标、权重与融资余额' },
           { path: '/ths-mood', label: '同花顺', short: '从连板与涨停观察情绪', desc: '收盘后的情绪指数与情绪状态、涨跌分布、盘面评分与强弱指数、短线风向标、涨停封成比、涨停分析与近 10 日涨停数' },

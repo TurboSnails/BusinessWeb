@@ -1,6 +1,6 @@
 name: Update KPL tabs
 
-# 「三方平台 · 开盘啦」除市场情绪外的页签（打板、龙虎榜、板块题材、资金）：收盘后各跑一次自己的脚本 scripts/kpl-<页签>.mjs，
+# 「三方平台 · 开盘啦」除市场情绪外的页签（打板、龙虎榜、板块题材、资金），以及板块轮动页的板块资金流（kpl-sector-flow）：收盘后各跑一次自己的脚本 scripts/kpl-<页签>.mjs，
 # 产出 public/data/kpl-<页签>.json 与 data-raw/kpl-<页签>/。单个脚本失败不影响其他页签：已跑完的照常提交，
 # 最后一步按产物观测日期判断（scripts/check-workflow-outputs.mjs，规则在 scripts/lib/workflow-outputs.mjs），有产物没更新到应到交易日就让任务失败。
 # 主触发接在「Update daily analysis」之后（北京 15:35 / 17:10）；兜底北京 18:30（龙虎榜数据约 18 点后公布）。
@@ -68,7 +68,7 @@ jobs:
           }
 
           budget=$(( JOB_MINUTES * 60 - 300 ))
-          for tab in daban lhb plates funds abnormal review rank auction disclosure timeline holders irm stock; do
+          for tab in daban lhb plates funds sector-flow abnormal review rank auction disclosure timeline holders irm stock; do
             f="scripts/kpl-$tab.mjs"
             [ -f "$f" ] || continue
             left=$(( budget - SECONDS ))

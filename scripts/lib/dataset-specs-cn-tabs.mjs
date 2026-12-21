@@ -137,6 +137,11 @@ const kpl = {
       'boards.*.rows[].net1|net5|net10|net20': 'CNY', 'boards.*.rows[].r5|r10|r20|pct': '%', 'inst.windows[].buy|sell|net': 'CNY',
     },
   }),
+  'kpl-sector-flow.json': tab({
+    units: {
+      'industry|concept[].in|out|net[]|amt[]': '亿元（CNY）', 'industry|concept[].pct[]': '%', 'industry|concept[].leader.pct': '%',
+    },
+  }),
   'kpl-review.json': tab({ klineFallback: true, units: { 'summary.sealRate|brokenRate|yztProfit|firstToSecond|openHighRate|yztAvg|openAvg': '%', 'history[].sealRate|brokenRate': '%' } }),
   'kpl-timeline.json': tab({ asOf: p => p?.date, units: { 'indices[].open|close|prevClose': '点', 'indices[].pct|openPct|amp': '%', 'slots[].shChange|shEnd': '%' } }),
 }
