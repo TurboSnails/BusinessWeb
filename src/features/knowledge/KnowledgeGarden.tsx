@@ -1,11 +1,11 @@
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import { RefreshCw, ArrowUpRight, Pause, Play } from 'lucide-react'
 import { errorText } from './api'
 import type { KnowledgeGraph } from './api'
 import type { CachedKnowledgeApi } from './cache'
 import GardenScene, { gardenCategory } from './GardenScene'
 export default function KnowledgeGarden({ api, vaultId, onOpen }: { api: CachedKnowledgeApi; vaultId?: string; onOpen(path: string): void }): JSX.Element {
-  const cachedGraph = (): KnowledgeGraph | null => { const g = api.peek<KnowledgeGraph>('graph'); return g && g.vaultId === vaultId ? g : null }
+  const cachedGraph = useCallback((): KnowledgeGraph | null => { const g = api.peek<KnowledgeGraph>('graph'); return g && g.vaultId === vaultId ? g : null }, [api, vaultId])
   const [graph, setGraph] = useState<KnowledgeGraph | null>(cachedGraph)
   const [error, setError] = useState(''), [loading, setLoading] = useState(false)
   const [query, setQuery] = useState(''), [category, setCategory] = useState(''), [focus, setFocus] = useState('')
@@ -24,7 +24,7 @@ export default function KnowledgeGarden({ api, vaultId, onOpen }: { api: CachedK
       setGraph(data)
     }).catch(e => { if (active) setError(errorText(e)) }).finally(() => { if (active) setLoading(false) })
     return () => { active = false }
-  }, [api, vaultId, revision])
+  }, [api, vaultId, revision, cachedGraph])
   useEffect(() => { setPage(0) }, [query, category, focus])
   const groups = useMemo(() => [...new Set(graph?.nodes.map(n => gardenCategory(n.path)) ?? [])].sort(), [graph])
   const neighbors = useMemo(() => new Set(graph?.edges.flatMap(e => e.source === focus ? [e.target] : e.target === focus ? [e.source] : []) ?? []), [graph, focus])

@@ -125,14 +125,16 @@ export default function AiInterpretation({ us, cn, onRefresh }: Snapshots & { on
       }
     }, () => setStatus('连接中断，正在自动重连…'))
   }
-  // 回到页面：接上进行中的任务
+  // 回到页面：接上进行中的任务。只随 connected 触发；attach/finish 每次渲染重建，经 ref 调最新版本
+  const jobHandlers = useRef({ attach, finish })
+  jobHandlers.current = { attach, finish }
   useEffect(() => {
     if (!connected) return
     const saved = store.get<{ id: string; startedAt: number; backend?: Backend }>(JOB_KEY)
     if (!saved) return
     getMacroInterpretation(saved.id).then(value => {
-      if (value.report) finish(value.report)
-      else if (!['cancelled', 'failed'].includes(value.state)) { setBusy(true); setJob(saved.id); attach(saved.id) }
+      if (value.report) jobHandlers.current.finish(value.report)
+      else if (!['cancelled', 'failed'].includes(value.state)) { setBusy(true); setJob(saved.id); jobHandlers.current.attach(saved.id) }
       else { setBusy(false); setStatus(''); store.set(JOB_KEY, null) }
     }).catch(() => { setBusy(false); setStatus(''); store.set(JOB_KEY, null) })
   }, [connected])

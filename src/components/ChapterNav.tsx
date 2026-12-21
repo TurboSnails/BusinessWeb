@@ -44,12 +44,13 @@ export default function ChapterNav({ parts, currentFile, topLinks = [] }: Chapte
   const curRef = useRef<HTMLAnchorElement | null>(null)
 
   // 换章后：展开所在的部，收起手机面板，并把当前章滚到目录中部
+  const currentPartId = currentPart?.id
   useEffect(() => {
-    if (currentPart) {
-      setOpenParts(prev => (prev.has(currentPart.id) ? prev : new Set(prev).add(currentPart.id)))
+    if (currentPartId) {
+      setOpenParts(prev => (prev.has(currentPartId) ? prev : new Set(prev).add(currentPartId)))
     }
     setPanelOpen(false)
-  }, [current, currentPart?.id])
+  }, [current, currentPartId])
 
   useEffect(() => {
     const box = boxRef.current

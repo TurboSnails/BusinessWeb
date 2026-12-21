@@ -1,5 +1,5 @@
 import { Page } from '../../components/ui'
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useParams, useSearchParams, useLocation } from 'react-router-dom';
 import MarkdownPreview from '../knowledge/MarkdownPreview';
 import { companyNotesApi as api, CompanyNotesError, downloadMarkdown, editTokenKey, readMarkdownFile } from './api';
@@ -47,8 +47,9 @@ function NotesWorkspace({ market, code }: {
     const dirty = !!draft && (draft.expectedRevision === null || draft.title !== note?.title || draft.content !== note?.content);
     const dirtyRef = useRef(dirty);
     dirtyRef.current = dirty;
-    useEffect(() => { alive.current = true; return () => { alive.current = false; readId.current++; listId.current++; uploadId.current++; authId.current++; }; }, []);
-    async function list(offset = 0) { const seq = ++listId.current; if (!offset)
+    // 卸载后 alive=false，所有回调都先查它，在途请求的结果一律丢弃
+    useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
+    const list = useCallback(async (offset = 0) => { const seq = ++listId.current; if (!offset)
         setLoading(true); try {
         const result = await api.list(market, code, offset);
         if (!alive.current || seq !== listId.current)
@@ -63,8 +64,8 @@ function NotesWorkspace({ market, code }: {
     finally {
         if (alive.current && seq === listId.current)
             setLoading(false);
-    } }
-    useEffect(() => { void list(); }, []);
+    } }, [market, code]);
+    useEffect(() => { void list(); }, [list]);
     useEffect(() => {
         const seq = ++readId.current;
         setNote(null);
@@ -76,7 +77,7 @@ function NotesWorkspace({ market, code }: {
             throw new Error('这篇笔记不属于当前公司'); setNote(value); }).catch(e => { if (alive.current && seq === readId.current)
             setError(errorText(e)); }).finally(() => { if (alive.current && seq === readId.current)
             setReading(false); });
-    }, [selected]);
+    }, [selected, market, code]);
     useEffect(() => {
         if (!editing)
             return;
@@ -86,7 +87,7 @@ function NotesWorkspace({ market, code }: {
         catch {
             setStorageWarning(true);
         }
-    }, [draft, dirty, editing]);
+    }, [draft, dirty, editing, draftKey]);
     useEffect(() => {
         const warn = (event: BeforeUnloadEvent) => { if (dirtyRef.current) {
             event.preventDefault();
@@ -163,8 +164,11 @@ function NotesWorkspace({ market, code }: {
         if (alive.current && seq === authId.current)
             setBusy('');
     } }
+    // 只在挂载时用本会话保存的口令自动解锁；经 ref 调最新的 unlock，避免 unlock 每次渲染重建导致反复解锁
+    const unlockRef = useRef(unlock);
+    unlockRef.current = unlock;
     useEffect(() => { const saved = storedToken(); if (saved)
-        void unlock(saved); }, []);
+        void unlockRef.current(saved); }, []);
     function discardOK() { if (dirty && !window.confirm('放弃当前未保存修改？可先下载 MD 保留草稿。'))
         return false; uploadId.current++; setDraft(null); setEditing(false); setConflict(false); setPreview(false); try {
         sessionStorage.removeItem(draftKey);

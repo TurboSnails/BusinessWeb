@@ -1,5 +1,5 @@
 import FeeNote from '../features/grid-trading/FeeNote'
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { readRecords, saveRecordIfUnchanged } from '../features/grid-trading/repository'
 import { adjustmentsOf, calculateGrid } from '../features/grid-trading/simulation'
@@ -51,7 +51,10 @@ function GridRecordDetailView(): JSX.Element {
     } catch (e) { setNotice(e instanceof Error ? e.message : '行情加载失败；原记录仍可查看') }
     finally { setBusy(false) }
   }
-  useEffect(() => { void load() }, [recordId])
+  // 打开详情时拉一次行情（组件按 recordId 加 key）；load 依赖的 record 会在刷新后变，经 ref 调最新版本而不重复拉取
+  const loadRef = useRef(load)
+  loadRef.current = load
+  useEffect(() => { void loadRef.current() }, [recordId])
   const backup = record?.backups?.find(b => b.id === backupId)
   const result = backup && candles.length ? replayBackup(backup, candles) : record?.result
   const commit = (next: SavedRecord, recompute = true) => {

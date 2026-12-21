@@ -71,7 +71,7 @@ function SectorRotationView({ tabs }: { tabs: React.ReactNode }): JSX.Element {
     }
 
     setSelectedDates(dates)
-  }, [])
+  }, [initialView])
 
   // 获取单个日期的板块数据（财联社接口，支持历史日期）；分类与解析见 features/sector-rotation/classify
   const fetchSectorData = useCallback(async (date: string, refresh = false, signal?: AbortSignal): Promise<{ sectors: SectorData[], rawData: RawPlate[] }> => {
@@ -82,6 +82,10 @@ function SectorRotationView({ tabs }: { tabs: React.ReactNode }): JSX.Element {
     setClassifiedBy(parsed.classifiedBy)
     return parsed
   }, [topN, filterType])
+
+  // 合并时读最新已显示的数据：本 effect 自己会写这两份数据，不能放进依赖
+  const shownData = useRef({ sectorDataByDate, plateRawDataByDate })
+  shownData.current = { sectorDataByDate, plateRawDataByDate }
 
   // 获取所有日期的数据
   useEffect(() => {
@@ -109,8 +113,8 @@ function SectorRotationView({ tabs }: { tabs: React.ReactNode }): JSX.Element {
         const results = await Promise.allSettled(dataPromises)
         if (!active) return
 
-        const dataByDate: Record<string, SectorData[]> = { ...sectorDataByDate }
-        const rawDataByDate: Record<string, RawPlate[]> = { ...plateRawDataByDate }
+        const dataByDate: Record<string, SectorData[]> = { ...shownData.current.sectorDataByDate }
+        const rawDataByDate: Record<string, RawPlate[]> = { ...shownData.current.plateRawDataByDate }
 
         results.forEach((result, index) => {
           if (result.status === 'fulfilled' && result.value && result.value.sectors && result.value.sectors.length > 0) {
@@ -146,7 +150,7 @@ function SectorRotationView({ tabs }: { tabs: React.ReactNode }): JSX.Element {
     // 类型字段可从同一份原始数据判断；不等待单独映射网络请求。
     fetchAllDates()
     return () => { active = false; controller.abort() }
-  }, [selectedDates, fetchSectorData, filterType])
+  }, [selectedDates, fetchSectorData, filterType, topN])
 
   useEffect(() => {
     if (loading || !Object.keys(sectorDataByDate).length) return

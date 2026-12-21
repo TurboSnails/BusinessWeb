@@ -91,7 +91,7 @@ export function TrackingChart({
       paths: lines.map(l => ({ key: l.key, d: path(l.values) })),
       xTicks: timeTicks(dates, W < 480 ? 4 : 6),
     }
-  }, [lines, dates, W, H, PAD_L, plotW, plotH, last])
+  }, [lines, dates, W, PAD_L, plotW, plotH, last])
 
   useLayoutEffect(() => {
     const tip = tipRef.current

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { Inbox, ArrowUpRight } from 'lucide-react'
 import { KnowledgeApiError, errorText } from './api'
 import type { KnowledgeApi, Note } from './api'
@@ -13,7 +13,9 @@ export default function DailyInbox({ api, vaultKey, vaultId, onSaved, onError }:
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
   const alive = useRef(true), sequence = useRef(0)
-  useEffect(() => { alive.current = true; return () => { alive.current = false; sequence.current++ } }, [vaultKey, vaultId])
+  // 切换知识库或卸载时让在途提交作废：sequence 是请求序号而非 DOM 引用，清理时就该读最新值
+  const invalidate = useCallback(() => { sequence.current++ }, [])
+  useEffect(() => { alive.current = true; return () => { alive.current = false; invalidate() } }, [vaultKey, vaultId, invalidate])
   useEffect(() => { try { text ? sessionStorage.setItem(key, text) : sessionStorage.removeItem(key) } catch { /* 输入仍保存在当前页面 */ } }, [key, text])
   async function submit() {
     if (!text.trim() || busy) return

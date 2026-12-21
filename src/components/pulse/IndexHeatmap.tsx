@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { CSI500_CONSTITUENTS } from '../../data/csi500'
 import { HK_INDEX_NAMES } from '../../data/hsi'
 import { fetchHeatmapQuotes } from '../../services/heatmapQuotes'
@@ -231,7 +231,7 @@ export default function IndexHeatmap({ market, tick, active }: Props): JSX.Eleme
   const requestRef = useRef(0)
   const [size, setSize] = useState({ w: 800, h: 460 })
 
-  const load = async () => {
+  const load = useCallback(async () => {
     const request = ++requestRef.current
     try {
       const data = await fetchHeatmapQuotes(await fetchIndexQuotes(market))
@@ -245,13 +245,15 @@ export default function IndexHeatmap({ market, tick, active }: Props): JSX.Eleme
     } finally {
       if (request === requestRef.current) setLoading(false)
     }
-  }
+  }, [market])
+  // 让在途请求作废：requestRef 是请求序号而非 DOM 引用，清理时就该读最新值
+  const invalidate = useCallback(() => { requestRef.current++ }, [])
 
-  // tick 变化时：仅激活状态才刷新（隐藏的缓存页保持数据不动）
+  // tick 变化时：仅激活状态才刷新（隐藏的缓存页保持数据不动）；load 随 market 变化
   useEffect(() => {
     if (active) load()
-    return () => { requestRef.current++ }
-  }, [tick, market, active])
+    return invalidate
+  }, [tick, active, load, invalidate])
 
   // 画布尺寸跟随父容器（由 HeatmapSection 决定高度，支持全屏）
   useEffect(() => {

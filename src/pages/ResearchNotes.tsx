@@ -169,19 +169,20 @@ export default function ResearchNotes(): JSX.Element {
   const setCatMarket = (m: Market): void => updateParams({ tab: 'companies', m, ...clearListFilters() }, true)
   const [zoomImg, setZoomImg] = useState<{ src: string; title: string } | null>(null)
 
+  // 从公司二级页返回时，仅在列表条件相同时恢复滚动；否则回到顶部。只看进入本页那一刻的导航方式与列表条件
+  const [arrival] = useState(() => ({ pop: navType === 'POP', listKey: listKeyOf(params) }))
   useEffect(() => {
-    // 从公司二级页返回时，仅在列表条件相同时恢复滚动；否则回到顶部
     let y = 0
     try {
       const raw = sessionStorage.getItem('rn-scroll')
       sessionStorage.removeItem('rn-scroll')
-      if (navType === 'POP' && raw) {
+      if (arrival.pop && raw) {
         const parsed = JSON.parse(raw) as { y?: number; key?: string } | number
-        if (typeof parsed === 'object' && parsed && parsed.key === listKeyOf(params)) y = Number(parsed.y) || 0
+        if (typeof parsed === 'object' && parsed && parsed.key === arrival.listKey) y = Number(parsed.y) || 0
       }
     } catch { /* 隐私模式或旧格式忽略 */ }
     window.scrollTo(0, y)
-  }, [])
+  }, [arrival])
 
   const hint = (children: React.ReactNode): JSX.Element => <p className="rn-hint">{children}</p>
 

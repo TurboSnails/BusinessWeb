@@ -17,16 +17,17 @@ export default function EtfDocumentRemark({ code, today }: { code: string; today
   const note = latestEtfNote(code)
   const [remark, setRemark] = useState<string | null>(null)
   const [open, setOpen] = useState(false)
+  const slug = note?.slug, noteDate = note?.date
   useEffect(() => {
     setRemark(null)
-    if (!note) return
+    if (slug === undefined || noteDate === undefined) return
     const controller = new AbortController()
     // 同一篇笔记在多行 / 多次挂载时共享一次请求与会话缓存
-    loadSiteText(`notes/${note.slug}.md`, { signal: controller.signal })
-      .then(markdown => { if (!controller.signal.aborted) setRemark(extractEtfJudgment(markdown, note.date)) })
+    loadSiteText(`notes/${slug}.md`, { signal: controller.signal })
+      .then(markdown => { if (!controller.signal.aborted) setRemark(extractEtfJudgment(markdown, noteDate)) })
       .catch(() => { if (!controller.signal.aborted) setRemark(null) })
     return () => controller.abort()
-  }, [note?.slug, note?.date])
+  }, [slug, noteDate])
   if (!remark) return <span className="etf-empty-cell">—</span>
 
   const { date, text } = parseRemark(remark)

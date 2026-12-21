@@ -70,11 +70,13 @@ function Workspace({ api: rawApi = knowledgeApi, initialTab = 'workspace' }: { a
       if (alive.current && id === connecting.current) { setConnection('offline'); setError(errorText(e)) }
     }
   }, [api])
+  // 换 api 或卸载时让在途的读取、搜索、连接全部作废：这几个是请求序号而非 DOM 引用，清理时就该读最新值
+  const invalidate = useCallback(() => { reading.current++; searching.current++; connecting.current++ }, [])
   useEffect(() => {
     alive.current = true
     void connect()
-    return () => { alive.current = false; reading.current++; searching.current++; connecting.current++ }
-  }, [connect])
+    return () => { alive.current = false; invalidate() }
+  }, [connect, invalidate])
   useEffect(() => {
     if (!storageKey) return
     try { dirty ? sessionStorage.setItem(storageKey, JSON.stringify(editor)) : sessionStorage.removeItem(storageKey) }
