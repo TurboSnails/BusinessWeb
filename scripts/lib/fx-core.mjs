@@ -82,7 +82,7 @@ export function parseYahooFx(body, currency) {
  * cfets：parseCfetsHistory 的结果（可为空数组 = 中间价取不到）；ecb / yahoo：可为 null；previousHistory：上一份 fx.json 的 history（合并滚动保留）。
  * 返回 { payload, problems }：problems 是需要标 partial 的问题（中间价缺失、交叉核对偏差过大等）。
  */
-export function buildFxPayload({ cfets = [], ecb = null, yahoo = {}, previousHistory = null, keepDays = 400, crossCheckLimit = 0.02 }) {
+export function buildFxPayload({ cfets = [], ecb = null, yahoo = {}, previousHistory = null, keepDays = 400, crossCheckLimit = 0.02, carryDays = 14 }) {
   const problems = []
   const rates = {}
   const latestCfets = cfets.at(-1) ?? null
@@ -122,10 +122,27 @@ export function buildFxPayload({ cfets = [], ecb = null, yahoo = {}, previousHis
     if (ccy === 'CNY' || rates[ccy] || !q) continue
     rates[ccy] = viaUsd(q.perUsd, q.date, 'yahoo')
   }
+  // 只有中间价发布的币种（如 RUB、AED）在中间价取不到时会整个消失：沿用中间价历史里最近一个值，保留它原来的日期，
+  // 读者按日期能看出是旧值；比本表最新日期早 carryDays 天以上就不沿用，照常报缺
+  const history = mergeHistory(previousHistory, cfets, keepDays)
+  const tableDate = maxDate(Object.values(rates).map(r => r.date))
+  const carryFrom = tableDate ? new Date(Date.parse(`${tableDate}T00:00:00Z`) - carryDays * 864e5).toISOString().slice(0, 10) : null
+  const carried = []
+  for (const [ccy, series] of Object.entries(history.series)) {
+    if (rates[ccy] || !carryFrom) continue
+    for (let i = series.length - 1; i >= 0; i--) {
+      if (series[i] == null) continue
+      if (history.dates[i] >= carryFrom) {
+        rates[ccy] = { cny: series[i], date: history.dates[i], source: 'cfets-ccpr' }
+        carried.push(`${ccy} ${history.dates[i]}`)
+      }
+      break
+    }
+  }
+  if (carried.length) problems.push(`这次没取到、沿用中间价历史最近值：${carried.sort().join('、')}`)
   for (const need of REQUIRED_CURRENCIES) if (!rates[need]) problems.push(`缺 ${need} 汇率`)
 
   const sorted = Object.fromEntries(Object.entries(rates).sort(([a], [b]) => (a === 'USD' ? -1 : b === 'USD' ? 1 : a === 'HKD' ? -1 : b === 'HKD' ? 1 : a.localeCompare(b))))
-  const history = mergeHistory(previousHistory, cfets, keepDays)
   const table = { rates: sorted }
   const pairs = {}
   for (const [from, to] of MAIN_PAIRS) {

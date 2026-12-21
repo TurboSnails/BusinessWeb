@@ -75,6 +75,22 @@ test('中间价取不到：人民币汇率退到欧洲央行交叉并报问题�
   assert.equal(none.payload, null)
 })
 
+test('中间价这次取不到、其他来源也没有的币种：沿用中间价历史最近值（保留原日期），超过 14 天不沿用', () => {
+  const previousHistory = { dates: ['2026-11-26', '2026-11-27', '2026-11-30'], series: { USD: [6.7, 6.71, 6.72], RUB: [0.081, 0.0805, null], AED: [1.9, null, null] } }
+  const { payload, problems } = buildFxPayload({ cfets: [], ecb: parseEcb(ecbBody), previousHistory })
+  // 欧洲央行有的币种不沿用历史
+  assert.equal(payload.rates.USD.source, 'ecb')
+  assert.deepEqual(payload.rates.RUB, { cny: 0.0805, date: '2026-11-27', source: 'cfets-ccpr' })
+  assert.deepEqual(payload.rates.AED, { cny: 1.9, date: '2026-11-26', source: 'cfets-ccpr' })
+  assert.ok(!problems.includes('缺 RUB 汇率'))
+  assert.ok(problems.some(p => p === '这次没取到、沿用中间价历史最近值：AED 2026-11-26、RUB 2026-11-27'), problems.join(' | '))
+  // 历史最近值比本表日期早 14 天以上：不沿用，照常报缺
+  const old = { dates: ['2026-11-01'], series: { RUB: [0.08] } }
+  const stale = buildFxPayload({ cfets: [], ecb: parseEcb(ecbBody), previousHistory: old })
+  assert.equal(stale.payload.rates.RUB, undefined)
+  assert.ok(stale.problems.includes('缺 RUB 汇率'))
+})
+
 test('交叉核对偏差超过 2% 报问题', () => {
   const cfets = [{ date: '2026-11-30', rates: { USD: 7.2, HKD: 0.92 } }]
   const { problems } = buildFxPayload({ cfets, ecb: parseEcb(ecbBody) })
