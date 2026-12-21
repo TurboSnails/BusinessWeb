@@ -24,7 +24,7 @@ const sections = new Map(INVEST_DESKS.flatMap(d => d.groups.flatMap(g => g.links
 const extras = new Map(INVEST_DESKS.flatMap(d => d.groups.flatMap(g => g.links.map(l => [l.path, investSearchExtras(l.path, g.id)] as const))))
 const hints: Record<string, string> = {
   '/explore': '互动地图', '/knowledge': '云端需访问码', '/valuation': '需本机服务',
-  '/invest/my-rules': '作者规则', '/invest/my-plan': '作者持仓', '/life/ai-video-studio': '蓝图',
+  '/invest/my-rules': '作者规则', '/invest/my-plan': '作者持仓', '/life/ai-video-studio': '蓝图', '/life/ai-short-drama': '策划',
   '/first-book': '正念投资', '/invest/verified': '未纳入策略',
 }
 

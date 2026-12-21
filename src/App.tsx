@@ -136,6 +136,7 @@ const PersonalLifeAnalysis = lazy(() => import('./pages/PersonalLifeAnalysis'))
 const HumanLifePlan = lazy(() => import('./pages/HumanLifePlan'))
 const OnePersonCompany = lazy(() => import('./pages/OnePersonCompany'))
 const AiVideoStudio = lazy(() => import('./pages/AiVideoStudio'))
+const AiShortDrama = lazy(() => import('./pages/AiShortDrama'))
 const DualTrackCareer = lazy(() => import('./pages/DualTrackCareer'))
 const DevTeamGuide = lazy(() => import('./pages/DevTeamGuide'))
 const UsDataCenter = lazy(() => import('./pages/UsDataCenter'))
@@ -268,6 +269,7 @@ export default function App(): JSX.Element {
           <Route path="/life/human-3" element={<HumanLifePlan />} />
           <Route path="/life/one-person-company" element={<OnePersonCompany />} />
           <Route path="/life/ai-video-studio" element={<AiVideoStudio />} />
+          <Route path="/life/ai-short-drama" element={<AiShortDrama />} />
           <Route path="/life/dual-track" element={<DualTrackCareer />} />
           <Route path="/life/my-analysis" element={<PersonalLifeAnalysis />} />
           <Route path="/about" element={<About />} />

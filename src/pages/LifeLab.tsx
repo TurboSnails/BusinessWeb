@@ -152,8 +152,11 @@ export default function LifeLab(): JSX.Element {
 
         <section className="lab-path" aria-labelledby="life-tools-title">
           <h2 id="life-tools-title"><Video aria-hidden="true" />工具蓝图</h2>
-          <p>AI 视频工作室：从一篇文档自动做出完整视频，本地优先、商业模型补充。现在只是工程蓝图，还没装机实测。</p>
-          <p className="life-actions"><Link className="tool-btn" to="/life/ai-video-studio">打开 AI 视频工作室蓝图</Link></p>
+          <p>AI 视频工作室：从一篇文档自动做出完整视频，本地优先、商业模型补充。短剧线用 LibTV 桌面端出镜头。现在都只是蓝图和策划，还没装机实测。</p>
+          <p className="life-actions">
+            <Link className="tool-btn" to="/life/ai-video-studio">打开 AI 视频工作室蓝图</Link>
+            <Link className="tool-btn" to="/life/ai-short-drama">AI 短剧工作台（LibTV）</Link>
+          </p>
         </section>
       </div>
 

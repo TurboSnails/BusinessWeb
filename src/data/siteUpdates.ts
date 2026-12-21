@@ -10,6 +10,13 @@ export interface SiteUpdate {
 // 使用中文描述结果和使用方式，不从 Git 提交、构建或日常数据刷新自动生成。
 export const SITE_UPDATES: readonly SiteUpdate[] = [
   {
+    id: 'life-ai-short-drama-2026-12-21',
+    date: '2026-12-21',
+    title: '自由之路新增「AI 短剧工作台」：用 LibTV 桌面端做短剧的策划',
+    description: '把 LibTV 放进 AI 视频工作室的短剧线：网站上单独一页，生成代码放本机 video-studio 当商业供应商（密钥不进本站），LibTV 本地模型和工作室的 LTX / Wan 并存。页面列出 LibTV 能做什么并标明出处（官网 / 官方仓库 / 第三方测评 / 没找到），剧本到成片每一步谁做、留下什么，七条优化建议，用户协议要点，P1–P3 三步试点和 Toonflow 等开源备选。还没装机、没出样片。',
+    href: '/life/ai-short-drama',
+  },
+  {
     id: 'local-backup-checkday-2026-12-21',
     date: '2026-12-21',
     title: '本机数据一键备份，检查日按顺序走，候选退池改归档',

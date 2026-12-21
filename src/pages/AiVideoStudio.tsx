@@ -100,6 +100,7 @@ export default function AiVideoStudio(): JSX.Element {
         </Note>
         <p className="avs-actions">
           <a className="tool-btn" href={AVS_PDF} download><Download size={16} aria-hidden="true" />下载原版 PDF（13 页）</a>
+          <Link className="tool-btn" to="/life/ai-short-drama">短剧线：AI 短剧工作台</Link>
           <Link className="tool-btn" to="/life/one-person-company">回到我的一人公司</Link>
         </p>
       </header>

@@ -81,6 +81,7 @@ const EXACT: Record<string, RouteSeo> = {
   '/life/my-analysis': { title: '我的人生解析', description: '个人访谈结论，需密码解锁阅读。', noindex: true },
   '/life/dual-track': { title: '回国后的双线发展｜AI 远程就业与个人事业', description: '12 个月路线：先拿一份远程 AI 内容工程岗位，同时经营自己的内容、代码和产品；岗位选择、求职前 12 周、作品集、经营目标与退出关卡。' },
   '/life/ai-video-studio': { title: 'AI 视频工作室', description: 'AI 全自动视频生产系统工程蓝图：本地优先、商业旗舰双引擎，从文档到导演、配音、配乐、混音、字幕、渲染与质检；模型选型、硬件、里程碑与参考资料。' },
+  '/life/ai-short-drama': { title: 'AI 短剧工作台｜LibTV 桌面端 + 本地模型', description: '用 LibTV 桌面端做 AI 短剧的策划：放在哪里、LibTV 已核实与未核实的能力、剧本到成片的分工、优化建议、用户协议要点、三步试点和开源备选。' },
   '/life/one-person-company': { title: '我的一人公司', description: 'AI 时代个人公司战略 2027—2029：六个探索方向、商机雷达、24 周课程、投资研究生产线与需求挖掘实验。' },
   '/life/human-3': { title: 'Human 3.0 人生规划', description: '逐题访谈，梳理心智、身体、精神、事业与90天行动。', noindex: true },
   '/life': { title: '自由之路', description: '自由生活的长期实验记录：攒本金、经营一人公司、日常修行。' },

@@ -44,6 +44,7 @@ export default function DualTrackCareer(): JSX.Element {
         <p className="avs-actions">
           <Link className="tool-btn" to="/life/one-person-company">我的一人公司</Link>
           <Link className="tool-btn" to="/life/ai-video-studio">AI 视频工作室蓝图</Link>
+          <Link className="tool-btn" to="/life/ai-short-drama">AI 短剧工作台</Link>
         </p>
       </header>
 

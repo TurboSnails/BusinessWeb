@@ -502,6 +502,7 @@ const EXTRA_PAGES: SearchablePage[] = [
   { path: '/life/one-person-company', label: '我的一人公司', group: '自由之路', desc: 'AI 时代个人公司战略 2027—2029：只学三样东西（导演、商人、老板）、六个探索方向（SaaS、自动化服务、投资工具、自媒体、小众电商、AI 创意）、商机雷达与评分模型、项目分层经营、24 周课程、投资研究生产线、需求挖掘实验 #1、时间分配与三年目标' },
   { path: '/life/dual-track', label: '回国后的双线发展', group: '自由之路', desc: 'AI 远程就业与个人事业 12 个月路线：主线找远程 AI 内容工程岗位（AI 短剧 / 视频内容 / AIGC 工作流工程师，进阶 AI 视频生成组长），副线经营财经内容、原创音乐 MV、AI 漫剧与内容自动化系统；岗位选择与六个条件、求职前 12 周、作品集与量化复盘、在职每周时间、经营收入目标、每月复盘五项指标、何时考虑退出全职、必须明确的边界' },
   { path: '/life/ai-video-studio', label: 'AI 视频工作室', group: '自由之路', desc: 'AI 全自动视频生产系统工程蓝图 V1.0：LOCAL / PRO / HYBRID 三种模式、导演 · 素材 · 时间轴 · 质量四个引擎、理解配音字幕与图像视频音乐的模型选型、自动配乐与混音参数、项目 JSON 协议、Mac / Intel B60 / NVIDIA 硬件、离线验收与质检、M1–M5 里程碑；原版 PDF 可下载。只是设计，还没实测' },
+  { path: '/life/ai-short-drama', label: 'AI 短剧工作台', group: '自由之路', desc: 'LibTV 桌面端做短剧的策划：网站放自由之路、代码放本机 video-studio 当商业供应商、本地模型与工作室 LTX / Wan 并存；LibTV 能做什么（标明官网 / 官方仓库 / 第三方测评 / 没找到）、剧本到成片每步谁做留下什么、七条优化建议、用户协议要点、P1–P3 试点、Toonflow 等开源备选。只是策划，还没实测' },
   { path: '/life/human-3', label: 'Human 3.0 人生规划', group: '自由之路', desc: '心智、身体、精神、事业四象限访谈与90天行动计划' },
   { path: '/daily-analysis/legacy', label: '每日分析 · 历史旧版', group: '投资 · 历史旧版', desc: '原有手工复盘、导入导出与云同步', archived: true },
   { path: '/first-book/slow-is-fast', label: '书的目录', group: '投资 · 投资方法', desc: '《正念投资》目录与章节' },
