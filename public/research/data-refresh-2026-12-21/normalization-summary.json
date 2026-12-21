@@ -1,15 +1,13 @@
 {
-  "auditDate": "2026-12-04",
-  "normalizedAt": "2026-12-04T22:30:31.298288+00:00",
+  "auditDate": "2026-12-21",
+  "normalizedAt": "2026-12-21T22:29:47.770611+00:00",
   "mcpInfoSuccess": 0,
   "mcpInfoErrors": 0,
-  "quoteSymbols": 1876,
-  "companyRecordsCovered": 1553,
-  "companyRecordsRequested": 1553,
+  "quoteSymbols": 1897,
+  "companyRecordsCovered": 1577,
+  "companyRecordsRequested": 1577,
   "macroUpdatedFields": {
     "us": [
-      "unrate",
-      "sahm",
       "curve",
       "hy",
       "vix",
@@ -20,13 +18,20 @@
       "silver",
       "wti"
     ],
-    "cn": [],
-    "hk": []
+    "cn": [
+      "marginGdp",
+      "marginMcap",
+      "lpr"
+    ],
+    "hk": [
+      "hkd",
+      "south"
+    ]
   },
   "futureUpdated": 625,
   "solidListingsUpdated": 68,
   "solidReviewFinancialAbstractsUpdated": 0,
-  "lynchPeUpdated": 1553,
+  "lynchPeUpdated": 1551,
   "unresolvedMcpSymbols": [],
   "rejected": [
     {
