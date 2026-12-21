@@ -10,6 +10,7 @@ import * as fundamentalQuant from './fundamental-quant.mjs'
 import * as macro from './macro.mjs'
 import * as narrative from './narrative.mjs'
 import * as research from './static.mjs'
+import * as strategyKline from './strategy-kline.mjs'
 import * as us from './us.mjs'
 
-export const FAMILY_SPECS = [company, cycleReference, cycleViews, forward, fundamentalQuant, macro, narrative, research, us]
+export const FAMILY_SPECS = [company, cycleReference, cycleViews, forward, fundamentalQuant, macro, narrative, research, strategyKline, us]

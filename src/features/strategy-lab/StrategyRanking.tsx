@@ -1,7 +1,10 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { TableWrap } from '../../components/ui'
 import { BET_INFO, PLAN, RANKING, RANKING_AS_OF, REVIEW_NOTES, TIER_INFO, TIER_RULE, WEIGHTS, placeText, type RankEntry, type Tier } from './data/strategy-ranking'
 import { gapText, gradeLabel, gradeRank, hasMinus } from './data/grade'
+import { KlineEntry, chartFromUrl, useKlineIndex, writeChartParam } from '../strategy-kline/KlineEntry'
+import { useInRouterContext, useLocation } from 'react-router-dom'
+import type { KlineIndex } from '../strategy-kline/types'
 
 const TIER_SHORT: Record<Tier, string> = { base: '基准', A: 'A', B: 'B', C: 'C', D: 'D' }
 const moved = (r: RankEntry): string | null => {
@@ -15,7 +18,7 @@ const TIERS: Tier[] = ['base', 'A', 'B', 'C', 'D']
 const SCORES = [['回测', 'backtest'], ['逻辑', 'logic'], ['稳健', 'robust'], ['可执行', 'exec']] as const
 const scoreLevel = (v: string): string => (v.startsWith('强') || v === '中强' ? 'hi' : v === '中' ? 'mid' : v === '—' ? 'na' : 'lo')
 
-function RankCard({ r }: { r: RankEntry }): JSX.Element {
+function RankCard({ r, kline, open, onToggle }: { r: RankEntry; kline?: KlineIndex['ranks'][string]; open: boolean; onToggle: () => void }): JSX.Element {
   const isBase = r.tier === 'base'
   const note = moved(r)
   return (
@@ -57,13 +60,33 @@ function RankCard({ r }: { r: RankEntry }): JSX.Element {
           <dd>{r.verdict}</dd>
         </div>
       </dl>
+      <KlineEntry rankId={r.id} data={kline} open={open} onToggle={onToggle} />
     </li>
   )
 }
 
+/** 站内跳转（路由改了 ?chart=）时同步展开态；没有路由（单测）时不挂 */
+function ChartSync({ onChange }: { onChange: (id: string | null) => void }): null {
+  const { search } = useLocation()
+  useEffect(() => { onChange(new URLSearchParams(search).get('chart')) }, [search, onChange])
+  return null
+}
+
 export default function StrategyRanking(): JSX.Element {
+  const inRouter = useInRouterContext()
+  const kline = useKlineIndex()
+  // 同页一次只展开一张；?chart=<rankId> 可直达
+  const [openId, setOpenId] = useState<string | null>(chartFromUrl)
+  const toggle = (id: string): void => { const next = openId === id ? null : id; setOpenId(next); writeChartParam(next) }
+  const linked = kline && openId ? kline.ranks[openId] : undefined
+  useEffect(() => {
+    if (linked?.entries.length && openId && chartFromUrl() === openId) document.getElementById(`lab-rank-${openId}`)?.scrollIntoView?.({ block: 'start' })
+    // 只在 index 到达后对直达链接滚一次
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [!!linked])
   return (
     <section id="lab-ranking" className="ss-section lab-ranking" aria-labelledby="lab-ranking-title" data-testid="lab-ranking">
+      {inRouter ? <ChartSync onChange={setOpenId} /> : null}
       <p className="lab-status">{RANKING_AS_OF} · 综合排名（字母看回测、减号看证据）· 不改任何研究的原判定</p>
       <h2 id="lab-ranking-title">全部策略综合排名：先看新目标，再看证据</h2>
       <div className="ss-cover lab-answer">
@@ -95,7 +118,7 @@ export default function StrategyRanking(): JSX.Element {
             </h3>
             <p className="ss-p lab-tier__text">{TIER_INFO[tier].text}</p>
             <ol className="lab-rank-list" aria-label={`${TIER_INFO[tier].label}的策略`}>
-              {rows.map(r => <RankCard key={r.id} r={r} />)}
+              {rows.map(r => <RankCard key={r.id} r={r} kline={kline?.ranks[r.id]} open={openId === r.id} onToggle={() => toggle(r.id)} />)}
             </ol>
           </div>
         )

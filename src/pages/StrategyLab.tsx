@@ -460,7 +460,10 @@ export default function StrategyLab(): JSX.Element {
   const canonical = labSearch(route)
   if (paramTab != null && `?tab=${paramTab}` !== canonical) {
     const hash = location.hash || (route.anchor ? `#${route.anchor}` : '')
-    return <Navigate to={{ search: canonical, hash }} replace />
+    // 旧链接改写时保留 ?chart=（展开哪张卡的买卖与仓位图）
+    const chart = params.get('chart')
+    const search = chart ? `${canonical || '?'}${canonical ? '&' : ''}chart=${encodeURIComponent(chart)}` : canonical
+    return <Navigate to={{ search, hash }} replace />
   }
 
   const cards = [...LAB_STUDIES].sort((a, b) => b.date.localeCompare(a.date))
