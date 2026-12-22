@@ -20,7 +20,7 @@
 .inv-daily { width: fit-content; margin-block: 10px 14px; }
 .dc-title button, .dc-shortcuts a, .dc-local button { font: 600 14px/1.5 var(--font-sans); border: none; border-radius: 9px; background: var(--accent-soft); padding: 9px 13px; color: var(--accent-ink); cursor: pointer; }
 .dc-shortcuts { flex-wrap: wrap; margin-top: 14px; gap: 8px; }
-.dc-shortcuts a:nth-child(2) { background: #f2edf9; color: #644280; }
+.dc-shortcuts a:nth-child(2) { background: var(--tone-plum-soft); color: var(--tone-plum); }
 .dc-shortcuts a:last-child { margin-left: auto; padding-inline: 4px; background: transparent; }
 .dc-local small { display: block; font-size: 13px; color: var(--text-secondary); line-height: 1.65; }
 .dc-items, .dc-items a { display: grid; gap: 10px; }
@@ -39,14 +39,14 @@
 .dc-items a:hover { background: var(--accent-soft); }
 .dc-local :is(a,button):focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; }
 .dc-badge { display: inline-flex; white-space: nowrap; color: #5c616a; background: #eceef1; border-radius: 6px; padding: 3px 8px; font-size: 13px; font-weight: 600; }
-.dc-badge[data-tone=risk] { color: #a43324; background: #fce9e6; }
-.dc-badge[data-tone=watch] { color: #8b4a07; background: #ffedd2; }
-.dc-badge:is([data-tone=support],[data-tone=ok]) { color: #246353; background: #e1f0e9; }
-.dc-badge:is([data-tone=info],[data-tone=neutral]) { color: #275d92; background: #e6f0fd; }
+.dc-badge[data-tone=risk] { color: var(--tone-bad); background: var(--tone-bad-soft); }
+.dc-badge[data-tone=watch] { color: var(--tone-warn); background: var(--tone-warn-soft); }
+.dc-badge:is([data-tone=support],[data-tone=ok]) { color: var(--tone-good); background: var(--tone-good-soft); }
+.dc-badge:is([data-tone=info],[data-tone=neutral]) { color: var(--tone-info); background: var(--tone-info-soft); }
 .dc-verdict { margin: 0 0 12px; padding: 10px 14px; border-radius: 10px; border-left: 4px solid #8a9099; background: var(--bg-primary); font-weight: 600; line-height: 1.6; }
 .dc-verdict[data-tone=risk] { border-left-color: #c0432f; }
-.dc-verdict[data-tone=watch] { border-left-color: #c27410; }
-.dc-verdict[data-tone=ok] { border-left-color: #2f7d67; }
+.dc-verdict[data-tone=watch] { border-left-color: var(--tone-warn-mark); }
+.dc-verdict[data-tone=ok] { border-left-color: var(--tone-good-mark); }
 .home .dc-local { padding-block: 16px; }
 @media(max-width:767px) {
   .dc-items { grid-template-columns: minmax(0,1fr); }

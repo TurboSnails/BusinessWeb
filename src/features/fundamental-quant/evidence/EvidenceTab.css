@@ -17,19 +17,19 @@
 .fq-ev-table thead th { background: #f2f5f3; color: #42534a; }
 .fq-ev-table th:first-child { text-align: left; position: sticky; left: 0; background: #fff; z-index: 1; }
 .fq-ev-table thead th:first-child { background: #f2f5f3; }
-.fq-ev-table tbody th button { border: 0; background: none; color: #155f50; padding: 0; font: inherit; font-weight: 650; cursor: pointer; text-align: left; }
+.fq-ev-table tbody th button { border: 0; background: none; color: var(--tone-good); padding: 0; font: inherit; font-weight: 650; cursor: pointer; text-align: left; }
 .fq-ev-table tbody th small { display: block; color: #738078; font-weight: 400; }
-.fq-ev-table tr.fq-ev-selected th:first-child, .fq-ev-table tr.fq-ev-selected td { background: #edf6f1; }
+.fq-ev-table tr.fq-ev-selected th:first-child, .fq-ev-table tr.fq-ev-selected td { background: var(--tone-good-soft); }
 .fq-ev-sort { border: 0; background: none; padding: 0; color: inherit; font: inherit; cursor: pointer; }
 .fq-ev-significant small { margin-left: .2rem; color: #8a4d16; font-weight: 700; }
 .fq-ev-badge { display: inline-block; padding: .18rem .45rem; border: 1px solid #cbd6d0; border-radius: 5px; background: #f6f8f7; }
 .fq-ev-badge-lockbox_pending { border-color: #ba8c45; background: #fff8e9; }
-.fq-ev-badge-lockbox_passed { border-color: #5a947a; background: #edf8f2; }
+.fq-ev-badge-lockbox_passed { border-color: #5a947a; background: var(--tone-good-soft); }
 .fq-ev-toggle { display: flex; }
 .fq-ev-toggle button { border-radius: 0; }
 .fq-ev-toggle button:first-child { border-radius: 7px 0 0 7px; }
 .fq-ev-toggle button:last-child { border-radius: 0 7px 7px 0; margin-left: -1px; }
-.fq-ev-toggle button[aria-pressed="true"] { background: #1c6655; color: white; }
+.fq-ev-toggle button[aria-pressed="true"] { background: var(--tone-good); color: white; }
 .fq-ev-compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 1rem; margin: 1rem 0; }
 .fq-ev-stats-block { padding: 1rem; border: 1px solid #dfe6e2; border-radius: 10px; }
 .fq-ev-stats-block dl { margin: 0; }
@@ -46,7 +46,7 @@
 .fq-ev-legend { display: flex; flex-wrap: wrap; gap: .8rem; margin: .5rem 0; font-size: .8rem; color: #5d6b64; }
 .fq-ev-legend span { display: inline-flex; align-items: center; gap: .3rem; }
 .fq-ev-swatch { flex: 0 0 14px; }
-.fq-ev-line-primary { stroke: #166b5b; }
+.fq-ev-line-primary { stroke: var(--tone-good); }
 .fq-ev-line-benchmark { stroke: #8a6d3b; }
 .fq-ev-line-negative { stroke: #a3483d; }
 .fq-ev-line-ic { stroke: #466a91; }

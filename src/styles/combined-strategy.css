@@ -2,22 +2,22 @@
 @import './mp-timeline.css';
 
 .cs-page {
-  --cs-risk: #af2930;
-  --cs-risk-bg: #ffebeb;
-  --cs-watch: #914700;
-  --cs-watch-bg: #fff0d3;
-  --cs-support: #10654e;
-  --cs-support-bg: #def5e9;
-  --cs-info: #2c5896;
-  --cs-info-bg: #e8f1ff;
+  --cs-risk: var(--tone-bad);
+  --cs-risk-bg: var(--tone-bad-soft);
+  --cs-watch: var(--tone-warn);
+  --cs-watch-bg: var(--tone-warn-soft);
+  --cs-support: var(--tone-good);
+  --cs-support-bg: var(--tone-good-soft);
+  --cs-info: var(--tone-info);
+  --cs-info-bg: var(--tone-info-soft);
   --cs-unknown: #555e6b;
   --cs-unknown-bg: #eef0f3;
   --cs-tier-defense: var(--cs-risk);
   --cs-tier-lean-defense: var(--cs-watch);
   --cs-tier-neutral: var(--cs-info);
-  /* #1F6B63：白字 6.28:1、#FFFDF8 上 6.18:1（原 #2F8F83 白字仅 3.91） */
-  --cs-tier-lean-offense: #1F6B63;
-  --cs-tier-offense: #176b87;
+  /* 用字色档 --tone-good（白字 6.69:1）；图形色档 --tone-good-mark 上放白字对比度不够 */
+  --cs-tier-lean-offense: var(--tone-good);
+  --cs-tier-offense: var(--tone-cyan);
   --mp-tier-defense: var(--cs-tier-defense);
   --mp-tier-lean-defense: var(--cs-tier-lean-defense);
   --mp-tier-neutral: var(--cs-tier-neutral);
@@ -67,14 +67,14 @@
   font-size: 0.95rem;
 }
 .cs-status { color: var(--text-secondary); }
-.cs-error { color: var(--danger, #b42318); }
+.cs-error { color: var(--danger, var(--tone-bad)); }
 .cs-muted { color: var(--text-tertiary, var(--text-secondary)); font-size: 0.88rem; }
 .cs-lead { color: var(--text-secondary); }
 .cs-verdict {
   margin: 0 0 12px;
   max-width: 48rem;
   padding: 0.55rem 0.75rem 0.55rem 0.85rem;
-  border-left: 3px solid var(--accent, var(--accent-ink, #3b6d11));
+  border-left: 3px solid var(--accent, var(--accent-ink, var(--tone-good)));
   color: var(--text-primary);
   font-size: 0.98rem;
   font-weight: 500;
@@ -114,7 +114,7 @@
 .cs-toc__link.is-active,
 .cs-toc__link[aria-current='location'] {
   color: var(--text-primary);
-  background: color-mix(in srgb, var(--accent, #3b6d11) 12%, transparent);
+  background: color-mix(in srgb, var(--accent, var(--tone-good)) 12%, transparent);
   font-weight: 600;
 }
 
@@ -164,7 +164,7 @@
 .cs-diag__primary {
   margin: 0 0 12px;
   padding: 12px 16px;
-  border-left: 3px solid var(--accent, #3b6d11);
+  border-left: 3px solid var(--accent, var(--tone-good));
   background: var(--bg-secondary, #f7f6f2);
   line-height: 1.7;
 }
@@ -172,7 +172,7 @@
 .cs-diag__pending {
   margin: 0 0 12px;
   padding: 8px 12px;
-  border-left: 3px solid var(--warm-ink, #b45309);
+  border-left: 3px solid var(--warm-ink, var(--tone-warn));
   color: var(--text-primary);
   line-height: 1.6;
 }
@@ -191,7 +191,7 @@
   font-size: 0.78rem;
   line-height: 1.4;
 }
-.cs-diag__label--disagree { background: color-mix(in srgb, var(--warm-ink, #b45309) 12%, transparent); color: var(--warm-ink, #b45309); }
+.cs-diag__label--disagree { background: color-mix(in srgb, var(--warm-ink, var(--tone-warn)) 12%, transparent); color: var(--warm-ink, var(--tone-warn)); }
 .cs-diag__label--agree,
 .cs-diag__label--included { color: var(--accent-ink, var(--text-primary)); }
 .cs-diag__reading { margin: 6px 0 0; color: var(--text-primary); line-height: 1.6; }
@@ -375,8 +375,8 @@
   margin: 0 0 8px;
   padding: 2px 8px;
   border-radius: 4px;
-  background: color-mix(in srgb, var(--warn, #d97706) 18%, transparent);
-  color: var(--warn, #92400e);
+  background: color-mix(in srgb, var(--warn, var(--tone-warn-mark)) 18%, transparent);
+  color: var(--warn, var(--tone-warn));
   font-size: 0.78rem;
   font-weight: 650;
 }
@@ -407,7 +407,7 @@
 .cs-table .num { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
 .cs-table tr.is-highlight,
 .cs-table td.is-current {
-  background: color-mix(in srgb, var(--accent, #3b6d11) 8%, transparent);
+  background: color-mix(in srgb, var(--accent, var(--tone-good)) 8%, transparent);
 }
 /* 样本少的格子只加标记，不把数字调淡：最差的一格恰好样本少，不能看不清。 */
 .cs-rules__actions { margin: 0; padding-left: 1.1em; }
@@ -463,13 +463,13 @@
   margin: 4px 4px 0 0;
   padding: 2px 7px;
   border-radius: 4px;
-  background: color-mix(in srgb, var(--accent, #3b6d11) 14%, transparent);
+  background: color-mix(in srgb, var(--accent, var(--tone-good)) 14%, transparent);
   font-size: 0.72rem;
   font-weight: 650;
 }
 .cs-badge--adopt {
-  background: color-mix(in srgb, var(--down-ink, #0f766e) 18%, transparent);
-  color: var(--down-ink, #0f766e);
+  background: color-mix(in srgb, var(--down-ink, var(--tone-good)) 18%, transparent);
+  color: var(--down-ink, var(--tone-good));
 }
 .cs-disclosures {
   margin: 0;
@@ -540,24 +540,24 @@
   margin: 16px 0 4px;
   padding: 14px 16px;
   max-width: 48rem;
-  border: 1px solid color-mix(in srgb, var(--accent, #3b6d11) 35%, var(--border-subtle, #e5e5e0));
-  border-left: 4px solid var(--accent, #3b6d11);
+  border: 1px solid color-mix(in srgb, var(--accent, var(--tone-good)) 35%, var(--border-subtle, #e5e5e0));
+  border-left: 4px solid var(--accent, var(--tone-good));
   border-radius: var(--radius-md, 10px);
-  background: color-mix(in srgb, var(--accent, #3b6d11) 6%, var(--bg-card, #fff));
+  background: color-mix(in srgb, var(--accent, var(--tone-good)) 6%, var(--bg-card, #fff));
   color: var(--text-primary);
   text-decoration: none;
   transition: border-color 0.15s ease, background 0.15s ease;
 }
 .cs-spec-entry:hover,
 .cs-spec-entry:focus-visible {
-  border-color: var(--accent, #3b6d11);
-  background: color-mix(in srgb, var(--accent, #3b6d11) 10%, var(--bg-card, #fff));
+  border-color: var(--accent, var(--tone-good));
+  background: color-mix(in srgb, var(--accent, var(--tone-good)) 10%, var(--bg-card, #fff));
 }
-.cs-spec-entry:focus-visible { outline: 2px solid var(--accent, #3b6d11); outline-offset: 2px; }
-.cs-spec-entry__kicker { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.02em; color: var(--accent-ink, var(--accent, #3b6d11)); }
+.cs-spec-entry:focus-visible { outline: 2px solid var(--accent, var(--tone-good)); outline-offset: 2px; }
+.cs-spec-entry__kicker { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.02em; color: var(--accent-ink, var(--accent, var(--tone-good))); }
 .cs-spec-entry__title { font-size: 1.05rem; font-weight: 600; line-height: 1.4; }
 .cs-spec-entry__desc { font-size: 0.9rem; line-height: 1.6; color: var(--text-secondary); }
-.cs-spec-entry__cta { margin-top: 2px; font-size: 0.9rem; font-weight: 600; color: var(--accent-ink, var(--accent, #3b6d11)); }
+.cs-spec-entry__cta { margin-top: 2px; font-size: 0.9rem; font-weight: 600; color: var(--accent-ink, var(--accent, var(--tone-good))); }
 .cs-footer a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 
 /* ===== 体验优化（2026-11-25）：结论卡在首屏、依据改卡片、矩阵改切换 ===== */
@@ -800,8 +800,8 @@
 .cs-position__cell {
   margin: 0 0 14px;
   padding: 12px 16px;
-  border-left: 3px solid var(--accent, #3b6d11);
-  background: color-mix(in srgb, var(--accent, #3b6d11) 5%, transparent);
+  border-left: 3px solid var(--accent, var(--tone-good));
+  background: color-mix(in srgb, var(--accent, var(--tone-good)) 5%, transparent);
   border-radius: 0 8px 8px 0;
 }
 .cs-position__name { font-size: 1.25rem; }
@@ -893,14 +893,14 @@
   cursor: pointer;
 }
 .cs-seg__btn[aria-pressed='true'] {
-  border-color: var(--accent, #3b6d11);
-  background: color-mix(in srgb, var(--accent, #3b6d11) 12%, var(--cs-card-bg));
+  border-color: var(--accent, var(--tone-good));
+  background: color-mix(in srgb, var(--accent, var(--tone-good)) 12%, var(--cs-card-bg));
   color: var(--text-primary);
   font-weight: 650;
 }
-.cs-seg__btn:focus-visible { outline: 2px solid var(--accent, #3b6d11); outline-offset: 2px; }
+.cs-seg__btn:focus-visible { outline: 2px solid var(--accent, var(--tone-good)); outline-offset: 2px; }
 .cs-seg__hint { flex: 1 1 100%; margin-top: 4px; font-size: 0.85rem; color: var(--text-secondary); }
-.cs-matrix__table td.is-current { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--accent, #3b6d11) 55%, transparent); }
+.cs-matrix__table td.is-current { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--accent, var(--tone-good)) 55%, transparent); }
 
 @media (max-width: 900px) {
   .cs-why__list { grid-template-columns: minmax(0, 1fr); }
@@ -1053,7 +1053,7 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--accent, var(--accent-ink, #3b6d11));
+  background: var(--accent, var(--accent-ink, var(--tone-good)));
 }
 .cs-timeline__date { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--text-primary); }
 .cs-timeline__body { display: flex; flex-direction: column; gap: 2px; min-width: 0; line-height: 1.6; font-size: 0.93rem; }

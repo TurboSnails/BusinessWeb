@@ -18,7 +18,7 @@
   font-size: 1rem;
   line-height: 1.7;
 }
-.bond-report .wrap { max-width: 960px; margin: 0 auto; padding: 8px 0 40px; }
+.bond-report .wrap { max-width: 960px; margin: 0; padding: 8px 0 40px; }
 .bond-report header { border-bottom: 1px solid var(--border-subtle); padding-bottom: 16px; margin-bottom: 20px; }
 .bond-report h1 { margin: 0 0 6px; color: var(--text-primary); }
 .bond-report .meta { color: var(--text-secondary); font-size: 0.8125rem; }

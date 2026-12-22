@@ -32,7 +32,7 @@
 .lab-v01-card__links { margin: 0; font-size: 0.88rem; }
 
 /* ── 研究表格（LabTable）────────────────────────────── */
-.lab-study { --lab-main: #1F78A8; --lab-main-soft: rgba(31, 120, 168, 0.38); --lab-alt: #C9794F; --lab-ref: #B5B0A3; }
+.lab-study { --lab-main: var(--tone-info-mark); --lab-main-soft: rgb(91 132 181 / 38%); --lab-alt: #C9794F; --lab-ref: #B5B0A3; }
 
 .lab-wrap { margin: 8px 0 18px; background: var(--bg-card); }
 .lab-table { font-size: 0.86rem; }

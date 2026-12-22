@@ -13,8 +13,8 @@
 .etf-review-remark { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .etf-review-badges { display: flex; flex-wrap: wrap; gap: 6px; }
 .etf-review-badge { padding: 1px 9px; border-radius: 999px; background: var(--accent-soft); font-size: .78rem; color: var(--text-secondary); }
-.etf-review-badge--up { color: var(--up, #b42318); }
-.etf-review-badge--down { color: var(--down, #067647); }
+.etf-review-badge--up { color: var(--up, var(--tone-bad)); }
+.etf-review-badge--down { color: var(--down, var(--tone-good)); }
 .etf-review-empty { margin: 0; font-size: .85rem; color: var(--text-tertiary); }
 .etf-review-card__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
 .etf-review-form { display: flex; flex-direction: column; gap: 12px; }
@@ -22,7 +22,7 @@
 .etf-review-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .etf-review-choice { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: .85rem; color: var(--text-secondary); }
 .etf-review-choice > span { min-width: 64px; }
-.etf-review-error { margin: 0; color: var(--down-ink, #b42318); font-size: .85rem; }
+.etf-review-error { margin: 0; color: var(--down-ink, var(--tone-bad)); font-size: .85rem; }
 .etf-review-hint { margin: 0 0 8px; font-size: .82rem; color: var(--text-secondary); }
 .etf-review-grouplist { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .etf-review-grouplist li { display: flex; gap: 8px; align-items: center; }
@@ -53,13 +53,13 @@
 .etf-review-page .etf-review-market-row small { margin-left: 0; }
 .etf-review-holding__state { font-size: .9rem; }
 .etf-review-holding__state.is-hold { color: var(--accent-ink); }
-.etf-review-holding__state.is-buy { color: var(--up, #b42318); }
-.etf-review-holding__state:is(.is-sellToday, .is-sellNext) { color: var(--down, #067647); }
+.etf-review-holding__state.is-buy { color: var(--up, var(--tone-bad)); }
+.etf-review-holding__state:is(.is-sellToday, .is-sellNext) { color: var(--down, var(--tone-good)); }
 .etf-review-holding__state:is(.is-empty, .is-unknown, .is-failed) { color: var(--text-secondary); }
 .etf-review-retry { border: 0; padding: 4px 0; background: transparent; color: var(--accent-ink); cursor: pointer; font-size: .8rem; }
 .etf-review-retry:disabled { color: var(--text-tertiary); cursor: wait; }
 .etf-review-seed { margin-bottom: 12px; }
 .etf-review-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 6px; }
-.etf-review-price__up { color: var(--up, #b42318); }
-.etf-review-price__down { color: var(--down, #067647); }
+.etf-review-price__up { color: var(--up, var(--tone-bad)); }
+.etf-review-price__down { color: var(--down, var(--tone-good)); }
 .etf-review-price__flat { color: var(--text-secondary); }

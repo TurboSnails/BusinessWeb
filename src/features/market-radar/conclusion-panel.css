@@ -38,7 +38,7 @@
   inset: 5px 2% auto;
   height: 8px;
   border-radius: 8px;
-  background: linear-gradient(90deg, #d34a4e 25%, #a9c1e7 25% 75%, #329474 75%);
+  background: linear-gradient(90deg, #d34a4e 25%, #a9c1e7 25% 75%, var(--tone-good-mark) 75%);
 }
 .mr-scale svg { position: absolute; left: 0; top: 0; overflow: visible; }
 .mr-scale circle { stroke: white; stroke-width: 2; fill: var(--mr-ink); }
@@ -77,7 +77,7 @@
 .mr-radar-shape__label [data-tone] { font-weight: 700; fill: var(--mr-ink); }
 .mr-radar-shape__note { margin: 0; font-size: .82rem; color: var(--text-secondary); }
 .mr-data-line { margin: 10px 0; }
-.mr-data-line button { color: #914700; background: #fff0d3; border-color: transparent; }
+.mr-data-line button { color: var(--tone-warn); background: var(--tone-warn-soft); border-color: transparent; }
 .mr-conclusion__strategy-link { margin: 12px 0; }
 .mr-conclusion__strategy-link a { color: var(--accent-ink); text-decoration: underline; }
 .mr-dims {

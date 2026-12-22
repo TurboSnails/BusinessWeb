@@ -250,7 +250,7 @@ export default function WatchBoard(): JSX.Element {
     <Page className="watch-page">
       <PageTitle>市场快览</PageTitle>
       <div className="watch-toolbar">
-        <div><strong>市场快览</strong>
+        <div>
           <small>{busy ? '正在核对行情' : updatedAt ? '获取于 ' + updatedAt : '未获取到新行情'}</small>
         </div>
         <button type="button" className="tool-btn" disabled={busy} onClick={() => {

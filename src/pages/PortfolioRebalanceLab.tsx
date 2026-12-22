@@ -132,7 +132,6 @@ export default function PortfolioRebalanceLab(): JSX.Element {
     <Page className="portfolio-rebalance-page">
       <PageTitle>组合再平衡回测</PageTitle>
       <header className="pr-intro">
-        <h2>组合再平衡回测</h2>
         <p>设定目标权重与再平衡规则，对照不动、等权与纳指 100。看清收益、回撤、调仓代价，以及当前离触发线还有多远。</p>
       </header>
       {invalidLink && <Callout tone="warn" title="链接中的部分设置无效，已恢复默认">请核对代码、权重、规则与日期后重新计算。</Callout>}

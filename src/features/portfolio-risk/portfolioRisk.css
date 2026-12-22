@@ -1,6 +1,6 @@
 .pr-page {
-  --pr-amber: #cb8a33; --pr-cash: #8fa6bf; --pr-blue: #315e9b; --pr-violet: #724895;
-  --pr-red: #a23525; --pr-warn: #8e4a0b; --pr-soft: #f5effa;
+  --pr-amber: var(--tone-warn-mark); --pr-cash: #8fa6bf; --pr-blue: var(--tone-info); --pr-violet: var(--tone-plum);
+  --pr-red: var(--tone-bad); --pr-warn: var(--tone-warn); --pr-soft: var(--tone-plum-soft);
   display: grid; gap: 14px; grid-template-columns: minmax(0,1fr); align-content: start;
   font-size: 15px; line-height: 1.65; font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
 }
@@ -177,7 +177,7 @@
   background: var(--bg-primary);
 }
 .pr-kpis button:nth-child(3) { background: var(--pr-soft); }
-.pr-kpis button:nth-child(4) { background: #eef4fb; }
+.pr-kpis button:nth-child(4) { background: var(--tone-info-soft); }
 .pr-kpis button:nth-child(3) strong { color: var(--pr-violet); }
 .pr-kpis button:nth-child(4) strong { color: var(--pr-blue); }
 .pr-kpis button:hover:not(:disabled) { text-decoration: none; border-color: var(--accent-ink); }
@@ -186,14 +186,14 @@
 .pr-kpis button svg { position: absolute; right: 10px; top: 14px; color: var(--text-secondary); }
 .pr-kpis small { display: block; font-size: 13px; }
 .pr-shared, .pr-gaps, .pr-history :is(.pr-alert,[role=alert]), .pr-history .pr-note:has(+ .pr-curve) { border-radius: 9px; padding: 10px 13px; font-size: 14px; }
-.pr-shared { color: #613984; background: var(--pr-soft); }
+.pr-shared { color: var(--tone-plum); background: var(--pr-soft); }
 .pr-caveat:empty { display: none; }
 .pr-caveat { display: grid; gap: 8px; font-size: 13px; }
-.pr-gaps, .pr-history :is(.pr-alert,[role=alert]) { color: var(--pr-warn); background: #fff3df; }
+.pr-gaps, .pr-history :is(.pr-alert,[role=alert]) { color: var(--pr-warn); background: var(--tone-warn-soft); }
 .pr-gaps button { margin-left: auto; flex-shrink: 0; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .pr-gaps svg { flex-shrink: 0; }
 .pr-weight div { justify-content: space-between; }
-.pr-shock { background: #fdf1ed; font-size: 14px; justify-content: space-between; }
+.pr-shock { background: var(--tone-bad-soft); font-size: 14px; justify-content: space-between; }
 .pr-shock b,.pr-detail .pr-number small,.pr-shock label { color: var(--pr-red); }
 .pr-shock b { font-size: 18px; }
 .pr-shock small { width: 100%; font-size: 13px; }
@@ -215,7 +215,7 @@
 .pr-history h2 { flex-wrap: wrap; }
 .pr-history .pr-note:has(+ .pr-curve) { background: var(--bg-primary); }
 .pr-history summary { color: var(--accent-ink); font-weight: 600; }
-.pr-corr .pr-corr-detail { background: #eef4fb; }
+.pr-corr .pr-corr-detail { background: var(--tone-info-soft); }
 .pr-curve output { font-weight: 650; }
 @media (max-width: 900px) {
   .pr-nav button { gap: 5px; font-size: 14px; }

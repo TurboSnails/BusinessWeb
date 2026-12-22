@@ -235,8 +235,8 @@ export default function GridCalculator(): JSX.Element {
   const marketPrefix = form.code ? symbolOf(form.code).slice(0, 2).toUpperCase() : ''
 
   return <Page className="grid-page">
-    <FeeNote code={form.code} />
     <PageTitle>网格交易</PageTitle>
+    <FeeNote code={form.code} />
     <div className="page-toolbar">
       <span className="page-toolbar__note">用前复权日线推演网格策略，回测记录默认保存在当前浏览器，不会自动上传。</span>
       <SmartLink className="tool-btn" to={TRAIN_REVIEW_PATH}>Train 策略</SmartLink>

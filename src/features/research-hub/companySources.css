@@ -57,8 +57,8 @@
 }
 
 .cd-cs__item.is-issuer .cd-cs__tag {
-  color: color-mix(in srgb, var(--system-teal, #0f766e) 75%, var(--text-primary));
-  background: color-mix(in srgb, var(--system-teal, #0f766e) 12%, transparent);
+  color: color-mix(in srgb, var(--system-teal, var(--tone-good)) 75%, var(--text-primary));
+  background: color-mix(in srgb, var(--system-teal, var(--tone-good)) 12%, transparent);
 }
 
 .cd-cs__where {

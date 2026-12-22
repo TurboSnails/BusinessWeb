@@ -25,8 +25,8 @@
   outline-offset: 2px;
 }
 .cg-today, .cg-panel, .cg-alerts, .cg-page > .cg-details {
-  max-width: 62rem;
-  margin: 0 auto 16px;
+  max-width: none;
+  margin: 0 0 16px;
 }
 .cg-today, .cg-panel {
   border: 1px solid var(--border-subtle);
@@ -67,7 +67,7 @@
   color: var(--warm-ink);
   background: color-mix(in srgb, var(--system-yellow) 15%, var(--bg-card));
 }
-.cg-page > .cg-warning { max-width: 62rem; margin: 0 auto 16px; }
+.cg-page > .cg-warning { max-width: none; margin: 0 0 16px; }
 .cg-panel > * + *, .cg-danger > * + *, .cg-details > * + * { margin-top: 10px; }
 .cg-inputs, .cg-positions { align-items: end; }
 .cg-inputs label, .cg-positions label { display: grid; gap: 4px; min-width: 0; }
@@ -113,7 +113,7 @@
   --cg-strategy: #2F7A4D;
   --cg-index: #D9A441;
 }
-.cg-intro, .cg-closing { max-width: 62rem; margin: 0 auto 16px; }
+.cg-intro, .cg-closing { max-width: none; margin: 0 0 16px; }
 .cg-intro {
   padding: clamp(18px, 4vw, 34px);
   border-radius: 14px;

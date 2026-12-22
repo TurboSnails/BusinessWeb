@@ -111,8 +111,8 @@ export default function InvestmentReturns() {
   return <Page className="ra-page">
     <div ref={start} tabIndex={-1} className="ra-line ra-head">
       <div>
-        <span className="ra-book-label" data-sample={demo}>{demo ? '只读示例' : '本机账本'}</span>
         <h1>{demo ? '收益归因演示' : '收益归因'}</h1>
+        <span className="ra-book-label" data-sample={demo}>{demo ? '只读示例' : '本机账本'}</span>
         <p>{hasRows ? ledger.entries[0].date + ' 至 ' + ledger.asOf + ' · 人民币元' : '持仓、现金与交易流水 · 人民币计价'}</p>
       </div>
       {demo ? <button className="ra-btn" onClick={cancel}>返回我的账本</button> : home && <div className="ra-actions">

@@ -57,12 +57,14 @@ export default function Header(): JSX.Element {
     const main = document.getElementById('main-content')
     const footer = document.querySelector('footer.site-footer, footer')
     const chrome = document.querySelector('.section-chrome')
+    const menuBar = document.querySelector('.ivs__bar')
 
     if (!open) {
       document.body.style.overflow = ''
       setInert(main, false)
       setInert(footer, false)
       setInert(chrome, false)
+      setInert(menuBar, false)
       if (wasOpen.current) {
         wasOpen.current = false
         // 关闭后焦点回到菜单按钮（原焦点可能已在被 inert 的页面上）
@@ -76,6 +78,7 @@ export default function Header(): JSX.Element {
     setInert(main, true)
     setInert(footer, true)
     setInert(chrome, true)
+    setInert(menuBar, true)
 
     const focusables = (): HTMLElement[] => {
       const items: HTMLElement[] = []
@@ -120,6 +123,7 @@ export default function Header(): JSX.Element {
       setInert(main, false)
       setInert(footer, false)
       setInert(chrome, false)
+      setInert(menuBar, false)
     }
   }, [open])
 

@@ -899,7 +899,7 @@
 
 .investment-plan .ip-local-link { font-size: .86rem; margin-block: 12px; }
 .investment-plan .ip-contrib-check { margin: 12px 0 18px; }
-.investment-plan .ip-contrib-check td[data-tone=short] { color: #a43324; font-weight: 600; }
+.investment-plan .ip-contrib-check td[data-tone=short] { color: var(--tone-bad); font-weight: 600; }
 
 /* 危机回放：原算法对照列与新旧口径说明 */
 .investment-plan .ip-stress-table td.ip-stress-base { min-width: 0; white-space: nowrap; }

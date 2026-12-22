@@ -115,11 +115,11 @@
   appearance: none;
   -webkit-appearance: none;
   background: var(--system-gray6, #e8e8e4);
-  color: var(--accent, #1f78a8);
+  color: var(--accent, var(--tone-info-mark));
 }
 .mon-gauge__track::-webkit-progress-bar { background: var(--system-gray6, #e8e8e4); border-radius: 3px; }
-.mon-gauge__track::-webkit-progress-value { background: var(--accent, #1f78a8); border-radius: 3px; }
-.mon-gauge__track::-moz-progress-bar { background: var(--accent, #1f78a8); border-radius: 3px; }
+.mon-gauge__track::-webkit-progress-value { background: var(--accent, var(--tone-info-mark)); border-radius: 3px; }
+.mon-gauge__track::-moz-progress-bar { background: var(--accent, var(--tone-info-mark)); border-radius: 3px; }
 .mon-gauge__distance { margin: 2px 0 0; font-size: 0.76rem; color: var(--text-secondary); line-height: 1.5; }
 
 /* 事先写定的条件 */

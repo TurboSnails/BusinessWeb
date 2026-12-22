@@ -1,42 +1,43 @@
-/* 投资页统一外观（2026-12-22 用户定稿）：深墨重点块 + 香槟金点缀 + 白色面板；公司图标浅底深字；大数字用细体。
+/* 投资页统一外观（2026-12-22 用户定稿）：重点块 + 白色面板；色系跟网站首页一致：暖米底、深棕字、松绿、暖橙，图标用首页的四色浅底。大数字用细体。
    效果图：docs/design/invest-refine-mock/。用法：页面根节点加 .rf，组件用 rf-*，页面专用 css 只管布局。
-   约定：一页只有一个 .rf-hero；金色只给图标、刻度、深色块里的强调字，不在浅底上写字；
+   约定：一页只有一个 .rf-hero；暖橙（--rf-gold、--rf-mark）只给图标、刻度和选中线，不在浅底上写字；
    红涨绿跌只用于涨跌，且必须带正负号；状态用 .rf-dot 加文字。精简只指版面，不许删内容。 */
 .rf {
-  --rf-bg: #F5F4F0;
-  --rf-text: #17211D;
-  --rf-text-small: #5F6964;
-  --rf-line: rgb(23 33 29 / 8%);
-  --rf-wash: rgb(23 33 29 / 3%);
-  --rf-track: rgb(23 33 29 / 8%);
-  --rf-pine: #1F4A3D;
-  --rf-bar: #2B5D4E;
-  --rf-gold: #A98545;
-  --rf-mark: #B9975B;
-  --rf-sand: #D9D3C5;
+  --rf-bg: var(--bg-primary);
+  --rf-text: var(--text-primary);
+  --rf-text-small: var(--text-secondary);
+  --rf-line: var(--border-subtle);
+  --rf-wash: rgb(91 64 37 / 3%);
+  --rf-track: rgb(91 64 37 / 8%);
+  --rf-pine: var(--pine);
+  --rf-bar: var(--accent);
+  --rf-gold: #CC6431;
+  --rf-mark: var(--accent-warm);
+  --rf-sand: #EAD9C3;
   --rf-up: #A63A2B;
   --rf-down: #1F7A50;
   --rf-up-wash: rgb(166 58 43 / 8%);
   --rf-down-wash: rgb(31 122 80 / 8%);
-  --rf-hero-accent: #E6CD9A;
-  --rf-hero-text: #F3EFE6;
-  --rf-hero-sub: #A9B5AF;
-  --rf-hero-line: rgb(255 255 255 / 8%);
-  --rf-hero-track: rgb(255 255 255 / 12%);
-  --rf-hero-qqq: #8FB8A8;
-  --rf-hero-spy: #8A9891;
-  --rf-shadow: 0 1px 2px rgb(23 33 29 / 4%), 0 14px 34px -20px rgb(23 33 29 / 25%);
+  --rf-hero-accent: #FFD49B;
+  --rf-hero-text: #FFF9EF;
+  --rf-hero-sub: #CBD9D1;
+  --rf-hero-line: rgb(255 255 255 / 13%);
+  --rf-hero-track: rgb(255 255 255 / 18%);
+  --rf-hero-qqq: #A9D3BF;
+  --rf-hero-spy: #B4C2BB;
+  --rf-hero-soft: #E2EAE4;
+  --rf-hero-up: #FFC7B2;
+  --rf-hero-down: #AEE8C8;
+  --rf-hero-deep: #25443A;
+  --rf-shadow: 0 0 0 1px var(--border-subtle), var(--shadow-sm);
   color: var(--rf-text);
   font-variant-numeric: tabular-nums;
 }
 
-/* 整页底色跟着页面走；变量只在 .rf 内有效，这里写原值（同 --rf-bg） */
-body:has(.rf) { background: #F5F4F0; }
-
 /* 标题与文字 */
-.rf-title { margin: 0; font-family: var(--font-serif); font-size: 30px; font-weight: 700; line-height: 1.25; letter-spacing: .01em; }
-.rf-h2 { margin: 0; font-family: var(--font-serif); font-size: 20px; font-weight: 700; line-height: 1.4; }
-.rf-lead { margin: 0; font-family: var(--font-serif); font-size: 21px; font-weight: 700; line-height: 1.6; }
+.rf-title { margin: 0; font-size: 30px; font-weight: 700; line-height: 1.25; letter-spacing: .01em; }
+.rf-h2 { margin: 0; font-size: 20px; font-weight: 650; line-height: 1.4; }
+.rf-lead { margin: 0; font-size: 21px; font-weight: 650; line-height: 1.6; }
 .rf-sub { margin: 0; color: var(--rf-text-small); font-size: 12.5px; line-height: 1.6; }
 .rf-top, .rf-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; }
 .rf-top { align-items: flex-end; margin-bottom: 20px; }
@@ -51,20 +52,19 @@ body:has(.rf) { background: #F5F4F0; }
 .rf-hero {
   position: relative; overflow: hidden; border-radius: 20px; color: var(--rf-hero-text);
   background:
-    radial-gradient(90% 120% at 100% 0, rgb(201 169 110 / 20%), transparent 55%),
-    radial-gradient(70% 90% at 0 100%, rgb(46 107 87 / 20%), transparent 60%),
-    linear-gradient(155deg, #182A25, #0D1714 70%);
-  box-shadow: 0 24px 50px -28px rgb(13 23 20 / 80%);
+    radial-gradient(60% 110% at 100% 0, rgb(255 212 155 / 20%), transparent 62%),
+    linear-gradient(155deg, var(--pine), var(--rf-hero-deep) 80%);
+  box-shadow: var(--shadow-md);
 }
 .rf-hero__body { padding: 28px 30px 24px; }
 .rf-hero .rf-sub { color: var(--rf-hero-sub); }
 .rf-hero .rf-link, .rf-hero .rf-icon { color: var(--rf-hero-accent); }
 .rf-hero :is(h1, h2, h3) { color: inherit; }
-.rf-hero__title { margin: 6px 0 8px; font-family: var(--font-serif); font-size: 26px; font-weight: 700; line-height: 1.4; }
-.rf-hero__text { margin: 0; color: #D5DBD6; }
+.rf-hero__title { margin: 6px 0 8px; font-size: 26px; font-weight: 700; line-height: 1.4; }
+.rf-hero__text { margin: 0; color: var(--rf-hero-soft); }
 /* 大数字：整数部分细体，小数部分用 <small> */
 .rf-hero__big { font-size: 58px; font-weight: 300; line-height: 1.1; letter-spacing: -.04em; }
-.rf-hero__big small { color: #C9A96E; font-size: .47em; letter-spacing: -.01em; }
+.rf-hero__big small { color: var(--rf-hero-accent); font-size: .47em; letter-spacing: -.01em; }
 .rf-hero__big--mid { font-size: 40px; }
 /* 重点块底部的指标格 */
 .rf-hero__cells { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--rf-hero-line); }
@@ -89,19 +89,20 @@ body:has(.rf) { background: #F5F4F0; }
 .rf-pill { display: inline-block; padding: 2px 9px; border-radius: 99px; background: var(--rf-track); font-size: 12.5px; font-weight: 600; white-space: nowrap; }
 .rf-pill.rf-up { background: var(--rf-up-wash); }
 .rf-pill.rf-down { background: var(--rf-down-wash); }
-.rf-hero .rf-up { color: #F2B5A2; }
-.rf-hero .rf-down { color: #9BDDBB; }
-.rf-hero .rf-pill.rf-up { background: rgb(242 181 162 / 12%); }
-.rf-hero .rf-pill.rf-down { background: rgb(155 221 187 / 12%); }
+.rf-hero .rf-up { color: var(--rf-hero-up); }
+.rf-hero .rf-down { color: var(--rf-hero-down); }
+.rf-hero .rf-pill.rf-up { background: rgb(13 23 20 / 26%); }
+.rf-hero .rf-pill.rf-down { background: rgb(13 23 20 / 26%); }
 .rf-tag { display: inline-block; padding: 3px 10px; border-radius: 99px; background: var(--rf-track); font-size: 12.5px; font-weight: 600; }
-.rf-hero .rf-tag { background: rgb(201 169 110 / 15%); color: var(--rf-hero-accent); }
-.rf-dot { display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; background: #8C9691; }
+.rf-hero .rf-tag { background: rgb(13 23 20 / 26%); color: var(--rf-hero-accent); }
+.rf-dot { display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; background: #A39A91; }
 .rf-dot--good { background: var(--rf-down); }
 .rf-dot--warn { background: #B07A1E; }
 .rf-dot--bad { background: #A8382A; }
 
 /* 公司图标：浅底深字，放代码或线性图标 */
-.rf-mono { display: grid; place-items: center; flex: none; width: 42px; height: 42px; border-radius: 12px; background: #F0F1EE; color: var(--rf-text); font-size: 11px; font-weight: 700; letter-spacing: .02em; }
+.rf-mono { display: grid; place-items: center; flex: none; width: 42px; height: 42px; border-radius: 12px; background: var(--panel-tint, #F6EFE4); color: var(--rf-text); font-size: 11px; font-weight: 700; letter-spacing: .02em; }
+.rf-mono > .rf-icon { color: var(--panel-ink, var(--rf-gold)); }
 .rf-mono--lg { width: 54px; height: 54px; border-radius: 15px; font-size: 13px; }
 /* 六位代码（A 股）缩小一号，不顶到边 */
 .rf-mono--long { font-size: 9.5px; letter-spacing: 0; }
@@ -109,12 +110,12 @@ body:has(.rf) { background: #F5F4F0; }
 /* 真实公司图标（组件 CompanyIcon）：铺满圆角，细边让白底图标在白面板上也有轮廓 */
 .rf-mono--logo { position: relative; overflow: hidden; background: #FFF; }
 .rf-mono--logo img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.rf-mono--logo::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgb(23 33 29 / 9%); }
+.rf-mono--logo::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgb(91 64 37 / 12%); }
 
 /* 标签页与分段按钮 */
-.rf-tabs { display: inline-flex; max-width: 100%; gap: 4px; margin: 26px 0 16px; padding: 4px; border-radius: 99px; background: rgb(23 33 29 / 5%); overflow-x: auto; scrollbar-width: none; }
+.rf-tabs { display: inline-flex; max-width: 100%; gap: 4px; margin: 26px 0 16px; padding: 4px; border-radius: 99px; background: rgb(91 64 37 / 6%); overflow-x: auto; scrollbar-width: none; }
 .rf-tab { min-height: 40px; padding: 0 20px; border: 0; border-radius: 99px; background: none; color: var(--rf-text-small); font: inherit; font-weight: 500; white-space: nowrap; cursor: pointer; }
-.rf-tab[aria-selected='true'] { background: var(--bg-card); box-shadow: 0 1px 4px rgb(23 33 29 / 15%); color: var(--rf-text); font-weight: 600; }
+.rf-tab[aria-selected='true'] { background: var(--bg-card); box-shadow: 0 1px 4px rgb(91 64 37 / 18%); color: var(--rf-text); font-weight: 600; }
 .rf-seg { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; }
 .rf-seg button { min-height: 36px; padding: 0; border: 0; background: none; color: var(--rf-text-small); font: inherit; cursor: pointer; }
 .rf-seg button[aria-pressed='true'] { box-shadow: inset 0 -2px var(--rf-gold); color: var(--rf-text); font-weight: 600; }

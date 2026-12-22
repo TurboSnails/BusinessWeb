@@ -146,7 +146,7 @@ export default function PolymarketSentimentPage(): JSX.Element {
     <Page className="pm-page">
       <PageTitle>预测市场</PageTitle>
       <header className="pm-hero">
-        <h1>预测市场在押什么</h1>
+        <h2>预测市场在押什么</h2>
         <p>
           Polymarket 上有人用真钱押注这些问题，价格就是市场认为的概率。
           每张卡写明市场现在的答案、这个概率是怎么变过来的，点右上角去 Polymarket 看原盘。

@@ -90,7 +90,7 @@
 }
 
 .mp-status { color: var(--text-secondary); }
-.mp-error { color: var(--danger, #b42318); }
+.mp-error { color: var(--danger, var(--tone-bad)); }
 .mp-partial { color: var(--text-secondary); font-size: 0.92rem; }
 .mp-muted { color: var(--text-tertiary, var(--text-secondary)); font-size: 0.88rem; }
 
@@ -246,8 +246,8 @@
 .mp-conclusion__missing {
   margin: 0 0 12px;
   padding: 10px 12px;
-  border-left: 3px solid var(--warm-ink, #b45309);
-  background: color-mix(in srgb, var(--warm-ink, #b45309) 8%, transparent);
+  border-left: 3px solid var(--warm-ink, var(--tone-warn));
+  background: color-mix(in srgb, var(--warm-ink, var(--tone-warn)) 8%, transparent);
   color: var(--text-primary);
   font-size: 0.92rem;
 }
@@ -1412,11 +1412,11 @@
 }
 
 .mp-candidate-research .is-good {
-  color: var(--down-ink, #0f766e);
+  color: var(--down-ink, var(--tone-good));
 }
 
 .mp-candidate-research .is-bad {
-  color: var(--up-ink, #b42318);
+  color: var(--up-ink, var(--tone-bad));
 }
 
 .mp-candidate-research .is-neutral {
@@ -1820,8 +1820,8 @@
   color: var(--text-secondary);
 }
 
-.mp-market .is-good { color: var(--down-ink, #0f766e); }
-.mp-market .is-bad { color: var(--up-ink, #b42318); }
+.mp-market .is-good { color: var(--down-ink, var(--tone-good)); }
+.mp-market .is-bad { color: var(--up-ink, var(--tone-bad)); }
 
 .mp-market__disclosures {
   margin: 0;
@@ -1910,23 +1910,23 @@
 .mp-page {
   --mp-ink: #555e6b;
   --mp-wash: #eef0f3;
-  --mp-pine: #175947;
+  --mp-pine: var(--tone-good);
 }
 .mp-page :is([data-tier="offense"], [data-tier="lean-offense"], [data-tone="good"], .is-good) {
-  --mp-ink: #10654e;
-  --mp-wash: #def5e9;
+  --mp-ink: var(--tone-good);
+  --mp-wash: var(--tone-good-soft);
 }
 .mp-page :is([data-tier="neutral"], [data-tone="info"], .is-neutral) {
-  --mp-ink: #2c5896;
-  --mp-wash: #e8f1ff;
+  --mp-ink: var(--tone-info);
+  --mp-wash: var(--tone-info-soft);
 }
 .mp-page :is([data-tier="lean-defense"], [data-tone="watch"], .is-caution) {
-  --mp-ink: #914700;
-  --mp-wash: #fff0d3;
+  --mp-ink: var(--tone-warn);
+  --mp-wash: var(--tone-warn-soft);
 }
 .mp-page :is([data-tier="defense"], [data-tone="risk"], .is-bad) {
-  --mp-ink: #af2930;
-  --mp-wash: #ffebeb;
+  --mp-ink: var(--tone-bad);
+  --mp-wash: var(--tone-bad-soft);
 }
 .mp-pair, .mp-snapshot, .mp-tier-strip {
   display: grid;
@@ -1966,7 +1966,7 @@
   letter-spacing: -.035em;
 }
 .mp-position p { margin: 0; color: var(--text-secondary); }
-.mp-position .mp-conclusion__pending { color: #914700; font-weight: 650; }
+.mp-position .mp-conclusion__pending { color: var(--tone-warn); font-weight: 650; }
 .mp-expand { font-size: .875rem; line-height: 1.65; color: var(--text-secondary); }
 .mp-expand summary {
   padding: 8px 0;
@@ -2031,8 +2031,8 @@
 .mp-tier-strip [aria-current] button { background: var(--mp-ink); color: white; }
 .mp-tier-strip [aria-current] button:is(:hover, [aria-expanded="true"]) { box-shadow: inset 0 0 0 3px var(--mp-wash); }
 .mp-preview { margin-top: 8px; padding: 10px 14px; background: var(--mp-wash); color: var(--mp-ink); line-height: 1.6; font-size: .9rem; }
-.mp-distance__up strong { color: #10654e; }
-.mp-distance__down strong { color: #af2930; }
+.mp-distance__up strong { color: var(--tone-good); }
+.mp-distance__down strong { color: var(--tone-bad); }
 .mp-page :is(.mp-pillar, .mp-index, .mp-signal, .mp-tactical__card, .mp-votes__item, .mp-votes__share, .mp-outer__item.is-lit) {
   border-top: 3px solid var(--mp-ink);
   background: color-mix(in srgb, var(--mp-wash) 40%, var(--bg-card));
@@ -2054,7 +2054,7 @@
 .mp-filters [aria-pressed="true"] { background: var(--mp-pine); color: white; }
 .mp-outer__clear-details summary::after { content: '展开'; color: var(--mp-pine); margin-left: auto; }
 .mp-outer__clear-details[open] summary::after { content: '收起'; }
-.mp-page :is(button, summary, a):focus-visible { outline: 2px solid #2c5896; outline-offset: 2px; }
+.mp-page :is(button, summary, a):focus-visible { outline: 2px solid var(--tone-info); outline-offset: 2px; }
 @media (max-width: 900px) {
   .mp-snapshot { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mp-tier-strip button { flex-direction: column; }

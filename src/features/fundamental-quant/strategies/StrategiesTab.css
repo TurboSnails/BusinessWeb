@@ -27,7 +27,7 @@
 .fq-st-card dt, .fq-st-card dd { padding: .42rem .25rem; border-bottom: 1px solid #eeeae5; }
 .fq-st-card dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
 .fq-st-card dt:first-child { color: #6f7671; }
-.fq-st-card-link { display: inline-block; color: #155f50; font-weight: 650; text-decoration: none; }
+.fq-st-card-link { display: inline-block; color: var(--tone-good); font-weight: 650; text-decoration: none; }
 .fq-st-card-link:hover { text-decoration: underline; }
 .fq-st-verdict-note { color: #66716a; font-size: .86rem; }
 .fq-st-picker { display: flex; flex-wrap: wrap; gap: .55rem .9rem; margin: .8rem 0 1rem; }
@@ -41,9 +41,9 @@
 .fq-st-legend { display: flex; flex-wrap: wrap; gap: .5rem .8rem; margin: .5rem 0; color: #606860; font-size: .78rem; }
 .fq-st-legend span { display: inline-flex; align-items: center; gap: .3rem; }
 .fq-st-swatch { flex: 0 0 14px; }
-.fq-st-line-0 { stroke: #236b5b; }
+.fq-st-line-0 { stroke: var(--tone-good); }
 .fq-st-line-1 { stroke: #a15343; }
-.fq-st-line-2 { stroke: #456d96; }
+.fq-st-line-2 { stroke: var(--tone-info); }
 .fq-st-line-3 { stroke: #98752d; }
 .fq-st-line-benchmark { stroke: #77736c; }
 .fq-st-grid { stroke: #e9e6e1; }

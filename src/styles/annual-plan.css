@@ -1,16 +1,16 @@
 /* 年度计划的主导航与试算工具 */
 .plan-page {
-  --annual-blue: #2459a7;
-  --annual-green: #176747;
-  --annual-yellow: #914800;
-  --annual-red: #ae2436;
+  --annual-blue: var(--tone-info);
+  --annual-green: var(--tone-good);
+  --annual-yellow: var(--tone-warn);
+  --annual-red: var(--tone-bad);
   --annual-gray: #59636f;
   font-variant-numeric: tabular-nums;
 }
-.plan-page .is-blue { --annual-ink: var(--annual-blue); --annual-tint: #eaf2ff; }
-.plan-page .is-green { --annual-ink: var(--annual-green); --annual-tint: #e4f5ec; }
-.plan-page .is-yellow { --annual-ink: var(--annual-yellow); --annual-tint: #fff0d5; }
-.plan-page .is-red { --annual-ink: var(--annual-red); --annual-tint: #ffeaec; }
+.plan-page .is-blue { --annual-ink: var(--annual-blue); --annual-tint: var(--tone-info-soft); }
+.plan-page .is-green { --annual-ink: var(--annual-green); --annual-tint: var(--tone-good-soft); }
+.plan-page .is-yellow { --annual-ink: var(--annual-yellow); --annual-tint: var(--tone-warn-soft); }
+.plan-page .is-red { --annual-ink: var(--annual-red); --annual-tint: var(--tone-bad-soft); }
 .plan-page .is-gray { --annual-ink: var(--annual-gray); --annual-tint: #eff1f4; }
 .plan-page .plan-pill, .plan-page .plan-note { background: var(--annual-tint); }
 .plan-page .plan-pill, .plan-page .plan-tone, .plan-page .plan-note > svg { color: var(--annual-ink); }
@@ -23,7 +23,7 @@
 .plan-page .plan-card__title svg { flex-shrink: 0; }
 .plan-page .plan-example-banner { margin-bottom: 12px; }
 .annual-notice { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 10px; color: var(--text-secondary); font-size: .89rem; }
-.annual-notice strong { padding: 4px 8px; color: #65428c; background: #f1eaf9; font-size: .82rem; border-radius: 6px; }
+.annual-notice strong { padding: 4px 8px; color: var(--tone-plum); background: var(--tone-plum-soft); font-size: .82rem; border-radius: 6px; }
 .annual-notice a { color: var(--accent-ink); margin-left: auto; }
 .plan-page.page > .page-tabs { padding: 7px 0; border: none; border-image: none; margin: 0 0 12px; }
 .plan-page.page > .page-tabs > .page-tabs__inner {
@@ -69,7 +69,7 @@
 .annual-tasks button { display: grid; align-items: center; grid-template-columns: auto 1fr auto; gap: 14px; }
 .annual-tasks button + button { border-top: 1px solid var(--border-subtle); }
 .annual-tasks svg:first-child { color: var(--annual-blue); }
-.annual-tasks button + button svg:first-child { color: #7149a2; }
+.annual-tasks button + button svg:first-child { color: var(--tone-plum); }
 .annual-tasks b, .annual-part small, .annual-signals small { display: block; }
 .annual-tasks b { margin-top: 4px; }
 .annual-link { gap: 5px; font-weight: 600; color: var(--accent-ink); font-size: .9rem; padding: 5px 0; }
@@ -85,9 +85,9 @@
 .annual-field span:has([aria-invalid=true]) { border-color: var(--annual-red); }
 .annual-sum { font-weight: 600; font-size: .95rem; }
 .annual-strip { display: block; width: 100%; margin: 12px 0 6px; border-radius: 6px; height: 15px; overflow: hidden; background: #ebeae6; }
-[data-fund=base] { --fund: #4778c7; }
-[data-fund=active] { --fund: #de912f; }
-[data-fund=reserve] { --fund: #27916e; }
+[data-fund=base] { --fund: var(--tone-info-mark); }
+[data-fund=active] { --fund: var(--tone-warn-mark); }
+[data-fund=reserve] { --fund: var(--tone-good-mark); }
 .annual-part b::before { background: var(--fund); }
 .annual-strip rect { fill: var(--fund); }
 .annual-part { display: grid; grid-template-columns: 1fr 112px minmax(120px, .5fr); gap: 16px; align-items: center; padding: 14px 0; }
@@ -106,8 +106,8 @@
 .annual-stage { font-size: .93rem; line-height: 1.6; margin-bottom: 15px; }
 .annual-stage .plan-pill { font-size: .95rem; }
 .annual-rules { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.annual-rules > div { background: #f1f9f5; padding: 13px 17px; border-radius: 11px; }
-.annual-rules > div + div { background: #fff5f3; }
+.annual-rules > div { background: var(--tone-good-soft); padding: 13px 17px; border-radius: 11px; }
+.annual-rules > div + div { background: var(--tone-bad-soft); }
 .annual-rules b { display: block; color: var(--annual-green); font-size: .91rem; margin-bottom: 7px; }
 .annual-rules > div + div b { color: var(--annual-red); }
 .annual-signals { list-style: none; padding: 0; margin: 0; }
@@ -116,12 +116,12 @@
 .annual-signals strong { font-size: 1.08rem; }
 .annual-signals .plan-pill { justify-self: start; }
 .annual-readout { border-top: 1px solid var(--border-subtle); padding-top: 15px; }
-.annual-panel [data-verdict=对] { background: #e4f5ec; color: var(--annual-green); }
-.annual-panel [data-verdict=错] { background: #ffeaec; color: var(--annual-red); }
-.annual-panel [data-verdict=部分对] { background: #fff0d5; color: var(--annual-yellow); }
+.annual-panel [data-verdict=对] { background: var(--tone-good-soft); color: var(--annual-green); }
+.annual-panel [data-verdict=错] { background: var(--tone-bad-soft); color: var(--annual-red); }
+.annual-panel [data-verdict=部分对] { background: var(--tone-warn-soft); color: var(--annual-yellow); }
 .annual-panel [data-verdict=没发生] { background: #eff1f4; color: var(--annual-gray); }
 .plan-page .plan-event.is-past { opacity: .8; }
-.plan-page .plan-task.is-done { background: #eaf7ef; color: var(--annual-green); }
+.plan-page .plan-task.is-done { background: var(--tone-good-soft); color: var(--annual-green); }
 @media (max-width: 1023px) {
   .annual-panel { scroll-margin-top: calc(var(--header-offset) + 112px); }
   .plan-page.page > .page-tabs > .page-tabs__inner { grid-template-columns: repeat(4,minmax(0,1fr)); }

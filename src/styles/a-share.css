@@ -439,7 +439,7 @@
 .limitup-ladder__tiers { display: flex; flex-direction: column; gap: 6px; }
 .limitup-tier { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 10px; align-items: start; padding: 6px 0; border-top: 1px solid var(--border-subtle); }
 .limitup-tier:first-child { border-top: none; }
-.limitup-tier__label { display: flex; flex-direction: column; align-items: center; padding: 6px 0; border-radius: 12px; background: var(--accent-soft); color: var(--up, #b42318); font-size: .85rem; }
+.limitup-tier__label { display: flex; flex-direction: column; align-items: center; padding: 6px 0; border-radius: 12px; background: var(--accent-soft); color: var(--up, var(--tone-bad)); font-size: .85rem; }
 .limitup-tier__label strong { font-size: 1.5rem; line-height: 1.1; }
 .limitup-tier__label span { margin-top: 2px; font-size: 0.75rem; color: var(--text-secondary); }
 .limitup-tier__stocks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px; }
@@ -466,11 +466,11 @@
 .plate-rank-cell { padding: 8px 6px; border-bottom: 1px solid var(--border-subtle); line-height: 1.5; }
 .plate-rank-cell strong { display: block; font-size: .95rem; }
 .plate-rank-cell.is-empty { color: var(--text-tertiary); }
-.plate-rank-cell.is-hot { background: color-mix(in srgb, var(--up, #b42318) 10%, transparent); }
+.plate-rank-cell.is-hot { background: color-mix(in srgb, var(--up, var(--tone-bad)) 10%, transparent); }
 .plate-rank-sub { display: block; font-size: .72rem; color: var(--text-secondary); white-space: nowrap; }
 .plate-rank-sub b { display: inline-block; margin-left: 2px; padding: 0 5px; border-radius: 4px; background: var(--accent-soft); font-weight: 500; color: var(--text-primary); }
 .plate-rank-more { padding: 12px; text-align: center; }
-.limitup-down { color: var(--down, #067647); }
+.limitup-down { color: var(--down, var(--tone-good)); }
 
 .limitup-sort {
   all: unset;

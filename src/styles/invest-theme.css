@@ -1,0 +1,29 @@
+/* 投资区外壳下所有页面共用的外观（组件 InvestShell）：不改内容，只统一页名、面包屑和页宽。
+   色系来自 index.css，与网站首页一致；页面自己的样式仍在各自的 css。 */
+:root:has(.ivs) .site-header__bar { max-width: var(--ivs-max); }
+:root { --ivs-rail: 216px; --ivs-max: calc(var(--page-max) + 216px + 32px); }
+
+/* 面包屑收成一行小字，不再套框 */
+.ivs .itrail { padding: 0; border: 0; background: none; font-size: 13px; }
+.ivs .section-chrome { padding-top: 14px; }
+.ivs .itrail-host .section-tabs { margin-top: 2px; }
+
+/* 宽屏左侧菜单已列出同组页面，上方不再重复；同一入口的页签（菜单里没有）照常显示 */
+@media (min-width: 1280px) { .ivs .section-tabs[aria-label='同组页面'] { display: none; } }
+
+/* 页名：全区同一字体和字号；原来只给读屏软件的 h1 也直接显示。书籍阅读页保留宋体。 */
+.ivs__main:not(:has(.book-page, .book-reading-page)) { --font-serif: var(--font-sans); }
+.ivs__main h1:not(.rf h1, .md-h) { margin-top: 0; font-size: 30px; font-weight: 700; line-height: 1.3; letter-spacing: -.015em; }
+.ivs__main h1.visually-hidden {
+  position: static; width: auto; height: auto; margin: 0 0 14px; overflow: visible; clip: auto; clip-path: none; white-space: normal;
+}
+@media (max-width: 640px) { .ivs__main h1:not(.rf h1, .md-h) { font-size: 25px; } }
+
+/* 正文左边缘全区对齐：各页自定的外框宽度以这里为准 */
+.ivs__main > main.container.page { max-width: var(--page-max); }
+
+/* 吸顶页签原来把底色铺满整屏，会盖住左侧菜单；在投资区只铺到正文两侧的留白 */
+.ivs .page > .page-tabs { border-image: none; box-shadow: 0 0 0 16px var(--glass-bg); clip-path: inset(0 -16px); }
+
+/* 左侧菜单占去一列后，1280 宽的屏幕上评级列表也要放得下「加入候选」 */
+@media (min-width: 1280px) { .ivs .ui-table.rn-table :is(th, td) { padding-inline: 10px; } }

@@ -33,7 +33,7 @@
 
 .mm-overview__error {
   margin: 0 0 14px;
-  color: var(--danger, #b42318);
+  color: var(--danger, var(--tone-bad));
   font-size: 0.95rem;
 }
 

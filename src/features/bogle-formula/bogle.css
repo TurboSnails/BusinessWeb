@@ -3,8 +3,8 @@
   --bogle-muted: var(--text-secondary);
   --bogle-line: var(--border-subtle);
   --bogle-inv: var(--accent-ink);
-  --bogle-spec-pos: #2a6f97;
-  --bogle-spec-neg: #b45309;
+  --bogle-spec-pos: var(--tone-info);
+  --bogle-spec-neg: var(--tone-warn);
   --bogle-total: var(--text-primary);
   display: grid;
   gap: 1.25rem;

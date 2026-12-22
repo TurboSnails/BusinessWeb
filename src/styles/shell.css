@@ -1247,7 +1247,7 @@ a.chapter-nav__item:hover {
 
 .page-data-freshness strong { color: var(--text-primary); font-weight: 600; }
 .page-data-freshness__note { flex-basis: 100%; }
-.page-data-freshness__dataset.is-stale { color: var(--warn, #b45309); }
+.page-data-freshness__dataset.is-stale { color: var(--warn, var(--tone-warn)); }
 .page-data-freshness__badge {
   margin-left: 6px;
   padding: 0 6px;

@@ -114,7 +114,7 @@
 
 .tm-error {
   margin: 12px 0;
-  color: var(--danger, #b42318);
+  color: var(--danger, var(--tone-bad));
   font-size: 0.95rem;
 }
 

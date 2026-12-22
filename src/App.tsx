@@ -3,7 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-route
 import ErrorBoundary from './components/ErrorBoundary'
 import Header from './components/Header'
 import Footer from './components/Footer'
-import SectionChrome from './components/SectionChrome'
+import InvestShell from './components/invest-menu/InvestShell'
 import RouteSeo from './components/RouteSeo'
 import ScrollToHash from './components/ScrollToHash'
 import ScrollManager from './components/ScrollManager'
@@ -204,7 +204,7 @@ export default function App(): JSX.Element {
         <ScrollToHash />
         <RouteSeo />
         <Header />
-        <SectionChrome />
+        <InvestShell>
         <RoutedBoundary>
         <Suspense fallback={<PageLoading />}>
         <Routes>
@@ -353,6 +353,7 @@ export default function App(): JSX.Element {
         </Routes>
         </Suspense>
         </RoutedBoundary>
+        </InvestShell>
         <Footer />
         <BackToTop />
         <SongPlayerLauncher />

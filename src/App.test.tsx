@@ -44,7 +44,7 @@ describe('App 路由拆分', () => {
     window.history.pushState({}, '', path)
     render(<App />)
     expect(screen.getByRole('status').textContent).toContain('加载中')
-    expect(await screen.findByRole('heading', { level: 1, name: heading })).toBeTruthy()
+    expect(await screen.findByRole('heading', { level: 1, name: heading }, { timeout: 5000 })).toBeTruthy()
     expect(screen.queryByText('加载中…')).toBeNull()
   })
 

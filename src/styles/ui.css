@@ -12,6 +12,22 @@
   --page-max: 1200px;
   --page-reading: 760px;
   --tap: 44px;
+  /* 投资页状态色：字色、浅底、图形色三档，与首页四色同一色系；正常绿、留意橙、预警红、信息蓝、青、紫 */
+  --tone-good: #2F6650;
+  --tone-good-soft: #E6F1E9;
+  --tone-good-mark: #4E8F73;
+  --tone-warn: #8F4A12;
+  --tone-warn-soft: #FFF0DA;
+  --tone-warn-mark: #D08A3C;
+  --tone-bad: #A63A2B;
+  --tone-bad-soft: #FBEAE5;
+  --tone-info: #3F6794;
+  --tone-info-soft: #E9F0F9;
+  --tone-info-mark: #5B84B5;
+  --tone-cyan: #2F6E72;
+  --tone-cyan-soft: #E2F0EF;
+  --tone-plum: #73508F;
+  --tone-plum-soft: #F2EAF6;
 }
 
 /* ---------- 页面外壳 ---------- */

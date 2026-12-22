@@ -3,10 +3,10 @@
 .pm-page { max-width: 72rem; }
 
 .pm-hero { margin-bottom: 1rem; }
-.pm-hero h1 {
+.pm-hero h2 {
   margin: 0 0 0.5rem;
-  font-size: clamp(1.5rem, 3vw, 1.9rem);
-  line-height: 1.25;
+  font-size: 1.2rem;
+  line-height: 1.4;
   color: var(--text-primary);
 }
 .pm-hero p { margin: 0; max-width: 46rem; line-height: 1.65; color: var(--text-secondary); }

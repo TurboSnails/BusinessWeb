@@ -1,11 +1,11 @@
 /* 档位时间线（mp-timeline*）：宏观攻守与市场雷达共用，两页的样式表各自 @import。 */
 
 .mp-timeline {
-  --mp-tier-defense: #b42318;
-  --mp-tier-lean-defense: #d97706;
+  --mp-tier-defense: var(--tone-bad);
+  --mp-tier-lean-defense: var(--tone-warn-mark);
   --mp-tier-neutral: #7c7f68;
-  --mp-tier-lean-offense: #2f8f83;
-  --mp-tier-offense: #176b87;
+  --mp-tier-lean-offense: var(--tone-good-mark);
+  --mp-tier-offense: var(--tone-cyan);
   margin: 0 0 18px;
 }
 
@@ -98,9 +98,9 @@
 .mp-timeline__swatch--neutral { background: var(--mp-tier-neutral); }
 .mp-timeline__swatch--lean-defense { background: var(--mp-tier-lean-defense); }
 .mp-timeline__swatch--defense { background: var(--mp-tier-defense); }
-.mp-timeline__swatch--heat-hot { background: color-mix(in srgb, var(--warm-ink, #b45309) 70%, transparent); }
+.mp-timeline__swatch--heat-hot { background: color-mix(in srgb, var(--warm-ink, var(--tone-warn)) 70%, transparent); }
 .mp-timeline__swatch--heat-mid { background: color-mix(in srgb, var(--text-secondary) 28%, transparent); }
-.mp-timeline__swatch--heat-cold { background: color-mix(in srgb, var(--down-ink, #0f766e) 70%, transparent); }
+.mp-timeline__swatch--heat-cold { background: color-mix(in srgb, var(--down-ink, var(--tone-good)) 70%, transparent); }
 .mp-timeline__swatch--rec { background: color-mix(in srgb, var(--text-secondary) 32%, transparent); }
 .mp-timeline__swatch--provisional {
   background: color-mix(in srgb, var(--mp-tier-neutral) 40%, transparent);
@@ -204,9 +204,9 @@
   opacity: 1;
 }
 /* 冷热下带（综合策略）：与市场雷达「股市偏热 / 偏冷」同色，居中用中性灰 */
-.mp-timeline__band--heat-hot { fill: color-mix(in srgb, var(--warm-ink, #b45309) 70%, transparent); }
+.mp-timeline__band--heat-hot { fill: color-mix(in srgb, var(--warm-ink, var(--tone-warn)) 70%, transparent); }
 .mp-timeline__band--heat-mid { fill: color-mix(in srgb, var(--text-secondary) 28%, transparent); }
-.mp-timeline__band--heat-cold { fill: color-mix(in srgb, var(--down-ink, #0f766e) 70%, transparent); }
+.mp-timeline__band--heat-cold { fill: color-mix(in srgb, var(--down-ink, var(--tone-good)) 70%, transparent); }
 
 .mp-timeline__band-label {
   fill: var(--text-secondary);

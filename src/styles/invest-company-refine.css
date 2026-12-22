@@ -35,7 +35,7 @@
 .cd-page .cd-hero .rf-hero__cells { margin: 0; }
 .cd-hero .rf-hero__cells a { display: inline-block; color: inherit; text-decoration: underline; text-decoration-color: var(--rf-hero-sub); text-underline-offset: 4px; }
 .cd-hero .rf-hero__cells [data-tone='warn'] { color: var(--rf-hero-accent); }
-.cd-hero .rf-dot--good { background: #9BDDBB; }
+.cd-hero .rf-dot--good { background: var(--rf-hero-down); }
 .cd-hero .rf-dot--warn { background: var(--rf-hero-accent); }
 
 /* 研究早于财报：写在重点块里，最先看到 */
@@ -47,9 +47,9 @@
 .cd-page .cd-scenarios__empty, .cd-page .cd-scenarios__unreliable-body { color: var(--rf-hero-text); font-size: 13.5px; line-height: 1.8; }
 .cd-page .cd-scenarios__unreliable-body strong { color: var(--rf-hero-accent); }
 .cd-page .cd-scenarios__rail-wrap { height: 44px; margin: 0 16px; }
-.cd-page .cd-scenarios__rail { top: 28px; background: linear-gradient(90deg, #7FA595, var(--rf-hero-accent)); }
+.cd-page .cd-scenarios__rail { top: 28px; background: linear-gradient(90deg, var(--rf-hero-qqq), var(--rf-hero-accent)); }
 .cd-page .cd-scenarios__tick { display: none; }
-.cd-page .cd-scenarios__tick--base { display: block; top: -3px; width: 12px; height: 12px; margin-left: -6px; border: 2px solid var(--rf-hero-accent); border-radius: 50%; background: #0D1714; box-sizing: border-box; }
+.cd-page .cd-scenarios__tick--base { display: block; top: -3px; width: 12px; height: 12px; margin-left: -6px; border: 2px solid var(--rf-hero-accent); border-radius: 50%; background: var(--rf-hero-deep); box-sizing: border-box; }
 .cd-page .cd-scenarios__seg { background: var(--rf-hero-text); opacity: .5; }
 .cd-page .cd-scenarios__price { left: var(--price-in, 50%); height: 44px; }
 .cd-page .cd-scenarios__price-dot { top: 18px; width: 2px; height: 26px; margin-left: -1px; border: 0; border-radius: 0; background: var(--rf-hero-text); }

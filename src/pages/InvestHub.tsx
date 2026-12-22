@@ -3,13 +3,14 @@ import { Link, useLocation, useNavigate, useNavigationType } from 'react-router-
 import {
   Activity, Archive, ArrowLeftRight, Banknote, BookOpen, Bot, BriefcaseBusiness,
   Building2, Calculator, CalendarDays, Car, ChartColumn, ChartLine, ChartNoAxesCombined, ChartPie,
-  ChevronRight, CircleCheck, ClipboardCheck, Compass, Cpu, Database, Dna, Factory, FileChartColumn, Flame, FlaskConical,
+  ChevronRight, CircleCheck, ClipboardCheck, Compass, Cpu, Database, Dna, Factory, FileChartColumn, FlaskConical,
   Gauge, GitCompareArrows, Globe2, Grid3X3, HeartPulse, History, Landmark, Layers, Library, ListChecks, ListFilter,
   Microscope, Network, Newspaper, NotebookPen, PanelTop, PieChart, Radar, RefreshCw, Scale, Search, ShieldCheck,
   Sparkles, Star, Target, Telescope, Timer, TrendingUp, Wallet, Waves, X, type LucideIcon,
 } from 'lucide-react'
 import { useListReturn } from '../hooks/useListReturn'
 import SmartLink from '../components/SmartLink'
+import { DESK_ICONS } from '../components/invest-menu/deskIcons'
 import { CompanyIcon } from '../components/CompanyIcon'
 import { Page } from '../components/ui'
 import { INVEST_DESKS, INVEST_GROUPS, SEARCHABLE_PAGES, investSearchExtras, resolveInvestTarget, searchPages, type HubGroup, type HubLink, type SearchablePage } from '../data/siteMap'
@@ -31,9 +32,6 @@ const planSections = [
   ['mandate', '市场信号'], ['personal', '我的投资'], ['position-rules', '仓位规则'], ['portfolio', '作者示例'],
 ] as const
 
-const icons: Record<string, LucideIcon> = {
-  plan: PieChart, company: Building2, industry: Network, midterm: Flame, market: ChartLine, news: Newspaper, funds: Layers, lab: FlaskConical, library: BookOpen,
-}
 
 // 按目标地址统一入口图标，目录与搜索结果共用。
 const entryIcons: Record<string, LucideIcon> = {
@@ -131,7 +129,7 @@ function GroupEntries({ group }: { group: HubGroup }) {
     half = !wide && !half
     return { ...item, side: wide ? ' inv-item--wide' : right ? ' inv-item--right' : '' }
   })
-  return <ul className="inv-list">
+  return <ul className="inv-list ui-tones">
     {rows.map(({ link: l, subs, side }) => <li key={l.path} className={'inv-item' + side}>
       <Entry path={l.path} title={entryTitle(l)} detail={entryDetail(l)} tag={l.archived ? '已舍弃' : undefined}
         note={l.path === '/invest/my-plan' ? `${OWNER_SLOTS.length} 个已配置仓位 · ${OWNER_LINES.length} 只证券` : undefined} />
@@ -232,14 +230,14 @@ export default function InvestHub(): JSX.Element {
     deepIndex.status === 'error' && '页签与章节暂时没载入',
     company.failed && '公司索引暂时没载入',
   ].filter(Boolean).join('，')
-  const resultList = (items: HubItem[]) => <ul className="rf-panel inv-list inv-list--results">
+  const resultList = (items: HubItem[]) => <ul className="rf-panel inv-list inv-list--results ui-tones">
     {items.map(r => <li key={r.path} className="inv-item">
       <Entry path={r.path} title={r.label} detail={[r.group, r.short].filter(Boolean).join(' · ')} tag={r.archived ? '已舍弃' : undefined} />
     </li>)}
   </ul>
   const deepSection = deep.length > 0 && <section className="inv-group inv-deep" aria-label="页签、章节与研究">
     <h3 className="rf-h2">页签、章节与研究 <span className="rf-sub">{deep.length}</span></h3>
-    <ul className="rf-panel inv-list inv-list--results">
+    <ul className="rf-panel inv-list inv-list--results ui-tones">
       {shown.map((h, i) => <li key={h.path} ref={i === DEEP_LIMIT ? firstAdded : undefined} className="inv-item">
         <DeepEntry hit={h} />
       </li>)}
@@ -270,9 +268,9 @@ export default function InvestHub(): JSX.Element {
         </div>
       </div>
       {desk.id === 'plan' && !results && <HomeHero />}
-      <nav className="rf-panel inv-rail" aria-label="投资分类">
+      <nav className="rf-panel inv-rail ui-tones" aria-label="投资分类">
         {INVEST_DESKS.map(d => {
-          const Icon = icons[d.id]
+          const Icon = DESK_ICONS[d.id]
           return <Link key={d.id} to={'?section=' + d.id} preventScrollReset aria-label={d.title} aria-current={!results && desk === d ? 'page' : undefined}>
             <Icon className="rf-icon" aria-hidden="true" /><span>{d.title}</span>
           </Link>
@@ -326,7 +324,7 @@ export default function InvestHub(): JSX.Element {
             </div>
             {exact.length > 0 && <section className="inv-group inv-deep" aria-label="证券代码匹配">
               <h3 className="rf-h2">证券代码匹配</h3>
-              <ul className="rf-panel inv-list inv-list--results">
+              <ul className="rf-panel inv-list inv-list--results ui-tones">
                 {exact.map(hit => <li key={hit.path} className="inv-item"><DeepEntry hit={hit} /></li>)}
               </ul>
             </section>}

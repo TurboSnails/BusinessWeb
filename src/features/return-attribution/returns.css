@@ -97,7 +97,7 @@
 .ra-page .ra-text { display: inline-flex; align-items: center; gap: 5px; }
 .ra-head p { margin-top: 4px; }
 .ra-page .ra-danger { color: var(--up-ink); }
-.ra-page .ra-danger:hover { background: #ffefed; }
+.ra-page .ra-danger:hover { background: var(--tone-bad-soft); }
 .ra-start { display: grid; gap: 10px; margin-bottom: 16px; }
 .ra-start button {
   display: grid;
@@ -112,13 +112,13 @@
   border-radius: 12px;
   font: inherit;
 }
-.ra-start button + button, .ra-scope, .ra-cash-preview { color: #245784; background: #edf4fb; }
+.ra-start button + button, .ra-scope, .ra-cash-preview { color: var(--tone-info); background: var(--tone-info-soft); }
 .ra-start button:hover { border-color: currentColor; }
 .ra-start small { display: block; }
 .ra-sample { background: #faf8fc; border: 1px solid #e9e2f2; border-radius: 14px; padding: clamp(14px, 2vw, 24px); }
 .ra-preview-profit { margin-top: 14px; font-size: 14px; }
 .ra-preview-profit strong { display: block; font-size: 28px; line-height: 1.4; }
-.ra-sample .ra-text { margin-top: 8px; color: #65428c; padding-inline: 0; }
+.ra-sample .ra-text { margin-top: 8px; color: var(--tone-plum); padding-inline: 0; }
 .ra-sample .ra-text:hover { background: transparent; text-decoration: underline; }
 .ra-sample .ra-bar svg { background: #f0edf4; }
 
@@ -162,7 +162,7 @@
   padding: 3px 8px;
 }
 .ra-check, .ra-save-note, .ra-related { color: var(--accent-ink); background: var(--accent-soft); }
-.ra-pending, .ra-flow-link, .ra-rate-notes { color: #8c4a08; background: #fff4de; }
+.ra-pending, .ra-flow-link, .ra-rate-notes { color: var(--tone-warn); background: var(--tone-warn-soft); }
 .ra-flow-link, .ra-rate-notes, .ra-save-note, .ra-scope, .ra-cash-preview, .ra-entry__lead {
   padding: 10px 14px;
   font-size: 14px;
@@ -189,10 +189,10 @@
   border-color: transparent;
 }
 .ra-cash-preview { font-weight: 650; }
-.ra-page [data-kind] { color: #245784; background: #edf4fb; }
-.ra-page :is([data-kind=opening], [data-kind=exchange]) { color: #65428c; background: #f3eef9; }
+.ra-page [data-kind] { color: var(--tone-info); background: var(--tone-info-soft); }
+.ra-page :is([data-kind=opening], [data-kind=exchange]) { color: var(--tone-plum); background: var(--tone-plum-soft); }
 .ra-page :is([data-kind=dividend], [data-kind=deposit]) { color: var(--accent-ink); background: var(--accent-soft); }
-.ra-page :is([data-kind=withdraw], [data-kind=sell]) { color: #934618; background: #ffefdf; }
+.ra-page :is([data-kind=withdraw], [data-kind=sell]) { color: var(--tone-warn); background: var(--tone-warn-soft); }
 .ra-page :is([data-kind=fee], [data-kind=tax]) { color: #874063; background: #faedf5; }
 .ra-item > div:nth-child(2):last-child { grid-column: 2 / -1; }
 @media (max-width: 900px) {

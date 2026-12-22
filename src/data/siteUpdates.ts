@@ -10,6 +10,13 @@ export interface SiteUpdate {
 // 使用中文描述结果和使用方式，不从 Git 提交、构建或日常数据刷新自动生成。
 export const SITE_UPDATES: readonly SiteUpdate[] = [
   {
+    id: 'invest-left-menu-2026-12-22',
+    date: '2026-12-22',
+    title: '投资区改成左侧菜单，配色与首页一致',
+    description: '所有投资页面左侧都有同一份菜单：九个分类，当前分类展开列出全部功能，点箭头可翻看其他分类而不离开当前页。手机和平板点「投资菜单」打开。各页的页名、卡片和状态色也统一成首页的暖米、松绿和暖橙，内容和链接不变。',
+    href: '/invest',
+  },
+  {
     id: 'invest-refine-2026-12-22',
     date: '2026-12-22',
     title: '投资首页、每日决策、我的持仓和公司页换了新版面',

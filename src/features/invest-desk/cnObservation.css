@@ -2,7 +2,7 @@
   --cn-q30: #bc7024;
   --cn-mean: #5180bb;
   --cn-base: #eff4fa;
-  --cn-high: #fff0d3;
+  --cn-high: var(--tone-warn-soft);
   --cn-selected: #c85324;
   scroll-margin-top: calc(var(--header-offset) + 16px);
 }

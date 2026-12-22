@@ -53,7 +53,7 @@ export default function NarrativeEnginePage(): JSX.Element {
     <Page className="ne-page">
       <PageTitle>市场叙事引擎</PageTitle>
       <header className="ne-hero">
-        <h1>市场在讲什么故事，接下来会怎么讲</h1>
+        <h2>市场在讲什么故事，接下来会怎么讲</h2>
         <p className="ne-lead">
           {'自动从 300 多个同花顺概念指数里找出正在萌芽、扩张、过热和退潮的主题，用跨资产行情度量七类宏观担忧，'
             + '再把「市场定价」和「趋势证据」对照出预期差。每条预测都写明依据、置信度、验证时间和失效条件，'

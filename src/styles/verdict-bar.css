@@ -108,9 +108,9 @@
 .verdict-bar__stale {
   margin: 6px 0 0;
   padding: 6px 10px;
-  border-left: 3px solid var(--accent-warm, #b45309);
+  border-left: 3px solid var(--accent-warm, var(--tone-warn));
   background: var(--accent-warm-soft, rgba(180, 83, 9, 0.08));
-  color: var(--warm-ink, #b45309);
+  color: var(--warm-ink, var(--tone-warn));
   font-size: 0.86rem;
   line-height: 1.55;
 }
@@ -162,7 +162,7 @@
   }
 
   .verdict-bar__summary.is-stale {
-    color: var(--warm-ink, #b45309);
+    color: var(--warm-ink, var(--tone-warn));
   }
 
   .verdict-bar__more {
