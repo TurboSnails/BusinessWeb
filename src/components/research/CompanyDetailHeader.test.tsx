@@ -2,18 +2,20 @@ import React from 'react'
 import { cleanup, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import CompanyDetailHeader from './CompanyDetailHeader'
+import CompanyDetailHeaderOnly, { CompanyValuationBasis, type CompanyDetailHeaderProps } from './CompanyDetailHeader'
 import type { CompanyValuation } from '../../features/company-valuation/model'
 import { parseScenarioPriceText as sp } from '../../data/scenarioPrice'
 
 afterEach(cleanup)
+
+/** 来源标题、折溢价与披露小字移到估值标签首节「几套估值怎么看」，与重点块一起渲染 */
+const CompanyDetailHeader = (p: CompanyDetailHeaderProps): JSX.Element => <><CompanyDetailHeaderOnly {...p} /><CompanyValuationBasis {...p} /></>
 
 const base = {
   market: 'us' as const,
   name: '苹果',
   code: 'AAPL',
   sector: '信息技术',
-  batch: '测试',
   rating: '条件关注',
   ratingTone: 'blue',
   isCandidate: false,

@@ -8,6 +8,8 @@ import {
   type CatalogFile,
   type CompanySourcesView,
 } from './companySources.ts'
+import { FileText } from 'lucide-react'
+import { FoldSummary } from '../../components/research/CompanyFold'
 import './companySources.css'
 
 type LoadState =
@@ -105,15 +107,17 @@ function CompanySourcesInner({ market, code, valuation }: SourceProps) {
     <details
       id="cd-company-sources"
       data-cd-title="一手资料"
-      className="ui-card rn-card rn-details cd-cs"
+      className="rf-panel rf-fold cd-fold rn-card cd-cs"
       onToggle={e => { if (e.currentTarget.open) setOpenedOnce(true) }}
     >
-      <summary className="rn-summary">一手资料</summary>
-      {openedOnce && (
-        <Isolate>
-          <Body market={market} code={code} valuation={valuation} />
-        </Isolate>
-      )}
+      <FoldSummary title="一手资料" icon={FileText} summary={valuation?.sources.length ? `估值引用 ${valuation.sources.length} 份资料，另有研究引用的公告和产品资料` : '研究引用的公告、财报原件和产品资料'} />
+      <div className="rf-fold__body">
+        {openedOnce && (
+          <Isolate>
+            <Body market={market} code={code} valuation={valuation} />
+          </Isolate>
+        )}
+      </div>
     </details>
   )
 }

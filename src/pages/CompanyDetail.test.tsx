@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import React from 'react'
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
-import { MemoryRouter, Route, Routes, useNavigate, type NavigateFunction } from 'react-router-dom'
+import { BrowserRouter, MemoryRouter, Route, Routes, useNavigate, type NavigateFunction } from 'react-router-dom'
 import { localDay } from '../components/DecisionDialog'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
@@ -193,7 +193,12 @@ describe('按投研问题分组', () => {
       expect(p.every(i => i >= 0), `${ids.join(',')} 都应在 ${g.id}`).toBe(true)
       expect([...p].sort((a, b) => a - b)).toEqual(p)
     }
-    before(concl, ['cd-signals', 'cd-headline'])
+    before(concl, ['cd-signals'])
+    // 一句话结论常驻在标签上方，不随标签切换隐藏，目录里仍归「研究结论」
+    const headline = document.getElementById('cd-headline')!
+    expect(headline.closest('[hidden]')).toBeNull()
+    expect(headline.getAttribute('data-cd-in')).toBe('cd-group-conclusion')
+    expect(headline.compareDocumentPosition(concl) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     before(biz, ['cd-profile', 'cd-proscons', 'cd-industry', 'cd-lynch', 'cd-metrics', 'cd-thesis'])
     before(val, ['company-scenarios', 'company-valuation', 'cd-quick-dcf'])
     before(risk, ['cd-risk', 'cd-bullbear'])
@@ -218,7 +223,10 @@ describe('按投研问题分组', () => {
     for (const g of groupSections()) {
       const sub = [...desktop.querySelectorAll<HTMLAnchorElement>(`.cd-toc__group > a[href="#${g.id}"] ~ .cd-toc__sub a`)]
       expect(sub.length).toBeGreaterThan(0)
-      for (const a of sub) expect(g.contains(document.getElementById(a.getAttribute('href')!.slice(1)))).toBe(true)
+      for (const a of sub) {
+        const el = document.getElementById(a.getAttribute('href')!.slice(1))!
+        expect(g.contains(el) || el.getAttribute('data-cd-in') === g.id).toBe(true)
+      }
     }
     // 条件块缺失时不出现目录项：沪深没有 AI 之外的 hk 研究报告卡
     if (!document.getElementById('cd-pitfalls')) expect(desktop.querySelector('a[href="#cd-pitfalls"]')).toBeNull()
@@ -235,7 +243,7 @@ describe('按投研问题分组', () => {
     await h1('WEC能源')
     const concl = document.getElementById('cd-group-conclusion')!
     const decision = document.getElementById('cd-group-decision')!
-    expect(concl.contains(document.getElementById('cd-headline'))).toBe(true)
+    expect(document.getElementById('cd-headline')?.getAttribute('data-cd-in')).toBe('cd-group-conclusion')
     const auto = document.getElementById('cd-auto')
     if (auto) expect(concl.contains(auto)).toBe(true)
     const pit = document.getElementById('cd-pitfalls')
@@ -245,6 +253,97 @@ describe('按投研问题分组', () => {
       expect(!!toc.querySelector('a[href="#cd-pitfalls"]')).toBe(!!document.getElementById('cd-pitfalls'))
       expect(!!toc.querySelector('a[href="#cd-auto"]')).toBe(!!document.getElementById('cd-auto'))
     })
+  }, 20_000)
+})
+
+describe('标签与锚点', () => {
+  const selected = () => document.querySelector('[role=tab][aria-selected=true]')?.textContent
+  const visible = () => [...document.querySelectorAll<HTMLElement>('[role=tabpanel]')].filter(p => !p.hidden).map(p => p.id)
+  const foldOf = (id: string) => document.getElementById(id)!.closest('details') as HTMLDetailsElement
+
+  it.each([
+    ['cd-metrics', '业务与财务'], ['company-valuation', '估值'], ['company-chart', '估值'], ['cd-analyst-ratings', '估值'],
+    ['cd-company-sources', '业务与财务'], ['cd-asof', '跟踪'], ['cd-signals', '结论'], ['cd-group-risk', '风险'],
+  ])('直接打开 #%s：切到「%s」并展开所在折叠', async (id, tab) => {
+    const scroll = vi.fn()
+    Element.prototype.scrollIntoView = scroll
+    await renderAt(`/research-notes/us/MSFT#${id}`)
+    await h1('微软')
+    await waitFor(() => expect(selected()).toBe(tab))
+    expect(visible()).toHaveLength(1)
+    expect(document.getElementById(id)!.closest('[hidden]')).toBeNull()
+    if (!id.startsWith('cd-group')) expect(foldOf(id).open).toBe(true)
+    expect(scroll).toHaveBeenCalled()
+  }, 20_000)
+
+  it('页内链接与目录切标签，后退前进还原，手动选的标签也记得', async () => {
+    await renderAt('/research-notes/us/MSFT')
+    await h1('微软')
+    expect(selected()).toBe('结论')
+    fireEvent.click(screen.getByRole('tab', { name: '风险' }))
+    expect(visible()).toEqual(['cd-group-risk'])
+    fireEvent.click(document.querySelector('.cd-toc--desktop a[href="#cd-asof"]')!)
+    await waitFor(() => expect(selected()).toBe('跟踪'))
+    expect(foldOf('cd-asof').open).toBe(true)
+    fireEvent.click(document.querySelector('.cd-next-links a[href="#cd-earnings-track"]')!)
+    await waitFor(() => expect(selected()).toBe('业务与财务'))
+    act(() => nav!(-1))
+    await waitFor(() => expect(selected()).toBe('跟踪'))
+    act(() => nav!(-1))
+    await waitFor(() => expect(selected()).toBe('风险'))
+    act(() => nav!(1))
+    await waitFor(() => expect(selected()).toBe('跟踪'))
+  }, 20_000)
+
+  it('手动改地址栏的 #id 也切标签，再改一次仍有效', async () => {
+    window.history.replaceState(null, '', '/research-notes/us/MSFT')
+    const { default: CompanyDetail } = await import('./CompanyDetail')
+    render(<BrowserRouter><Routes><Route path="/research-notes/:market/:code" element={<CompanyDetail />} /></Routes></BrowserRouter>)
+    await h1('微软')
+    for (const [id, tab] of [['company-valuation', '估值'], ['cd-asof', '跟踪'], ['cd-metrics', '业务与财务']]) {
+      act(() => { window.location.hash = id })
+      await waitFor(() => expect(selected()).toBe(tab))
+      expect(foldOf(id).open).toBe(true)
+    }
+    window.history.replaceState(null, '', '/')
+  }, 20_000)
+
+  it('左右键、Home、End 切换标签，焦点跟随', async () => {
+    await renderAt('/research-notes/us/MSFT')
+    await h1('微软')
+    const press = (key: string) => fireEvent.keyDown(screen.getByRole('tablist', { name: '公司研究分类' }), { key })
+    press('ArrowRight')
+    expect(selected()).toBe('业务与财务')
+    expect(document.activeElement?.textContent).toBe('业务与财务')
+    press('Home'); press('ArrowLeft')
+    expect(selected()).toBe('跟踪')
+    press('End')
+    expect(selected()).toBe('跟踪')
+    expect([...document.querySelectorAll<HTMLElement>('.cd-tabs [role=tab]')].filter(t => t.tabIndex === 0)).toHaveLength(1)
+  }, 20_000)
+
+  it('换公司：标签与折叠复位，快速 DCF 的输入不带过去', async () => {
+    await renderAt('/research-notes/us/MSFT#cd-metrics')
+    await h1('微软')
+    await waitFor(() => expect(foldOf('cd-metrics').open).toBe(true))
+    fireEvent.change(screen.getByLabelText('未来 5 年成长率（%）'), { target: { value: '12' } })
+    act(() => nav!('/research-notes/us/AAPL'))
+    await h1('苹果')
+    expect(selected()).toBe('结论')
+    expect(foldOf('cd-metrics').open).toBe(false)
+    expect((screen.getByLabelText('未来 5 年成长率（%）') as HTMLInputElement).value).toBe('')
+  }, 20_000)
+
+  it('打印前展开全部折叠，打印后还原', async () => {
+    await renderAt('/research-notes/us/MSFT')
+    await h1('微软')
+    const closed = () => document.querySelectorAll('.cd-body details:not([open])').length
+    const n = closed()
+    expect(n).toBeGreaterThan(5)
+    fireEvent(window, new Event('beforeprint'))
+    expect(closed()).toBe(0)
+    fireEvent(window, new Event('afterprint'))
+    expect(closed()).toBe(n)
   }, 20_000)
 })
 

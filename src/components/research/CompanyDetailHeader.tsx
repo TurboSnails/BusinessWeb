@@ -4,10 +4,14 @@ import type { Company, Market } from '../../data/companies'
 import type { ScenarioPrice } from '../../data/scenarioPrice'
 import type { CompanyValuation } from '../../features/company-valuation/model'
 import type { NoteOverride } from '../../data/noteOverrides'
+import type { ReportFreshness } from '../../features/signals/reportFreshness'
 import CandidateButton from '../CandidateButton'
+import { CompanyIcon } from '../CompanyIcon'
+import { heroOutdated, heroScenario, heroStatus, signedPct, splitPrice, splitRating, type HeroScenario } from './companyHero'
 import { ValuationRolesPanel } from './HeaderStatus'
 import type { ValuationRole } from './valuationRoles'
 import {
+  formatMoneyAmount,
   noteSourceLabel,
   oneSetLabel,
   pickScenarioTriple,
@@ -17,6 +21,7 @@ import {
   sameModelSet,
   scenarioExtent,
   type ParsedScenario,
+  type HeaderScenarioBundle,
   type PriceLabelAlign,
   type ScenarioTriple,
 } from './scenarioPrices'
@@ -39,7 +44,6 @@ export type CompanyDetailHeaderProps = {
   name: string
   code: string
   sector: string
-  batch: string
   region?: string
   theme?: string
   rating: string
@@ -59,12 +63,19 @@ export type CompanyDetailHeaderProps = {
   valuationHref: string
   dcfHref: string
   notesHref: string
-  earningsBadge?: React.ReactNode
+  /** 下次财报：有日程时给日期、确认状态与口径 */
+  nextReport?: { label: string; date: string; status: string; detail?: string; source?: string }
   ratingTone?: string
   back: React.ReactNode
   metaDates?: CompanyDetailMetaDates
-  /** 财报新旧提示（ReportFreshnessNotice） */
+  /** 财报新旧提示（ReportFreshnessNotice）：研究早于财报时放进重点块，其余随估值依据展示 */
   freshnessNotice?: React.ReactNode
+  freshness?: ReportFreshness
+  freshnessStatus?: 'loading' | 'ready' | 'failed'
+  /** 行情交易状态待核：不用旧报价 */
+  unverified?: boolean
+  /** 研究方式提示，如「程序化初筛」 */
+  researchTag?: string
   /** 页面上几套估值各自的角色 */
   valuationRoles?: readonly ValuationRole[]
 }
@@ -89,15 +100,18 @@ type Mark = {
 }
 
 function ScenarioBar({
-  title,
   price,
   triple,
   currency,
   source,
   baseValue,
   sourceLabel,
+  muted,
+  rail = true,
 }: {
-  title: string
+  /** 三档只写数字、不画区间条 */
+  rail?: boolean
+  muted?: boolean
   price?: number
   triple: ScenarioTriple
   currency?: string
@@ -105,7 +119,7 @@ function ScenarioBar({
   baseValue?: number
   sourceLabel?: string
 }): JSX.Element {
-  const railRef = useRef<HTMLDivElement>(null)
+  const boxRef = useRef<HTMLDivElement>(null)
 
   const marks: Mark[] = [
     { key: 'bear', label: triple.bear?.label || '悲观', display: displayOf(triple.bear?.parsed, triple.bear?.display), parsed: triple.bear?.parsed ?? { kind: 'none', display: '未取得' } },
@@ -122,6 +136,8 @@ function ScenarioBar({
   const maxV = vals.length ? Math.max(...vals) : undefined
   const span = minV !== undefined && maxV !== undefined ? (maxV - minV || 1) : 1
 
+  const showRail = rail && drawable.length > 0
+
   const pctOf = (v: number): number => {
     if (minV === undefined) return 0
     return ((v - minV) / span) * 100
@@ -131,7 +147,7 @@ function ScenarioBar({
   let priceLeft: string | undefined
   let priceAlign: PriceLabelAlign = 'center'
   // 综合估值三档叫「低/基准/高」，原研究叫「悲观/基准/乐观」：说法跟着本卡来源走
-  const isValuation = source.startsWith('valuation')
+  const isValuation = triple.bear?.label === '低'
   if (price !== undefined && minV !== undefined && maxV !== undefined) {
     if (price < minV) {
       priceLeft = 'calc(0% - 12px)'
@@ -149,7 +165,7 @@ function ScenarioBar({
   }
 
   useLayoutEffect(() => {
-    const el = railRef.current
+    const el = boxRef.current
     if (!el) return
     const set = (name: string, value: string | undefined) => {
       if (value === undefined) el.style.removeProperty(name)
@@ -168,6 +184,10 @@ function ScenarioBar({
       }
     }
     set('--price-left', priceLeft)
+    set('--price-in', priceLeft === undefined ? undefined : `${Math.min(100, Math.max(0, pctOf(price ?? 0)))}%`)
+    const base = drawable.find(m => m.key === 'base')
+    // 基准标签跟着刻度走，靠边时留出两侧标签的位置
+    set('--base-label', base && `${Math.min(70, Math.max(30, pctOf((base.low + base.high) / 2)))}%`)
   })
 
   const positionText = priceNote
@@ -178,27 +198,23 @@ function ScenarioBar({
   const aria = [
     `现价 ${price !== undefined ? fmtNum(price) : '未取得'}${currency ? ` ${currency}` : ''}`,
     ...marks.map(m => `${m.label} ${m.display}`),
-    `现价${positionText}`,
+    ...(rail ? [`现价${positionText}`] : []),
     `来源 ${sourceLabel ?? source}`,
   ].join('；')
 
   return (
     <div
-      className="cd-scenarios"
+      ref={boxRef}
+      className={`cd-scenarios${muted ? ' is-muted' : ''}${showRail ? '' : ' is-text'}`}
       role="img"
       aria-label={aria}
       data-source={source}
       data-base={baseValue !== undefined ? String(baseValue) : undefined}
     >
-      <p className="cd-scenarios__title">
-        {title}
-        <span className="cd-scenarios__disc"> · 模型假设，不是目标价</span>
-      </p>
-
       {drawable.length === 0 ? (
         <p className="cd-scenarios__empty">无可绘制数值，不绘制刻度；下方原文照显。</p>
-      ) : (
-        <div className="cd-scenarios__rail-wrap" ref={railRef}>
+      ) : showRail && (
+        <div className="cd-scenarios__rail-wrap">
           {price !== undefined && priceLeft !== undefined && (
             <div className="cd-scenarios__price" data-align={priceAlign}>
               <span className="cd-scenarios__price-lab">现价 {fmtNum(price)}</span>
@@ -217,7 +233,7 @@ function ScenarioBar({
         </div>
       )}
 
-      {priceNote && (
+      {priceNote && showRail && (
         <p className="cd-scenarios__outside">现价 {fmtNum(price)} {priceNote}。</p>
       )}
 
@@ -263,142 +279,194 @@ function MetaLine({ meta }: { meta?: CompanyDetailMetaDates }): JSX.Element | nu
   )
 }
 
-export default function CompanyDetailHeader(props: CompanyDetailHeaderProps): JSX.Element {
-  const {
-    market, name, code, sector, batch, region, theme, rating,
-    price, currency, scenarios, scenRows, valuation, marketRefresh, note, companyRating,
-    isCandidate, onToggleCandidate, candidateLink,
-    valuationHref, dcfHref, notesHref, earningsBadge, ratingTone,
-    back, metaDates, freshnessNotice, valuationRoles = [],
-  } = props
+const MARKET_LABEL: Record<Market, string> = { us: '标普500', hk: '港股', adr: '美股非标普', ndx: '纳指100', cn: '沪深' }
 
-  const marketLabel = market === 'us' ? '标普500' : market === 'hk' ? '港股' : market === 'adr' ? '美股非标普' : market === 'ndx' ? '纳指100' : '沪深'
-  const bundle = resolveHeaderScenarioBundle({
-    valuation,
-    marketRefresh,
-    price,
-    currency,
-    scenarios,
-    scenRows,
-    researchAsOf: metaDates?.researchAsOf || metaDates?.scenarioAsOf,
-    note,
-    companyRating,
-  })
+function headerModel(props: CompanyDetailHeaderProps) {
+  const { price, currency, scenarios, scenRows, valuation, marketRefresh, note, companyRating, metaDates } = props
+  const asOf = metaDates?.researchAsOf || metaDates?.scenarioAsOf
+  const bundle = resolveHeaderScenarioBundle({ valuation, marketRefresh, price, currency, scenarios, scenRows, researchAsOf: asOf, note, companyRating })
   // 综合估值与研究情景三档相同时全页只有一套：同一个名称，不提示两套并存
   const oneSet = sameModelSet({ valuation, scenarios, scenRows, currency })
-  const researchLabel = (oneSet ? oneSetLabel : researchSourceLabel)(metaDates?.researchAsOf || metaDates?.scenarioAsOf)
-  const ratingLabel = note?.rating ? noteSourceLabel(note) : researchLabel
+  const researchLabel = (oneSet ? oneSetLabel : researchSourceLabel)(asOf)
   const researchTriple = pickScenarioTriple(scenarios, scenRows, currency)
   const researchDrawable = [researchTriple.bear, researchTriple.base, researchTriple.bull].some(e => e && e.parsed.kind !== 'none')
   // 头部用综合估值、页面下方用原研究情景时，提示两套数并存（不合并、不改数值）。
   // 专题笔记给了情景价时页面下方也改用笔记三档（resolvePageScenarios，同一条件），只剩一套，不再提示；
   // 笔记不估值（卡内无三档）而下方仍有原研究情景时照旧提示。
+  const fromValuation = bundle.source.startsWith('valuation')
   const noteDrivesPage = bundle.source === 'note' && !!bundle.triple.base
-  const timing = bundle.source.startsWith('valuation') ? valuation?.value : undefined
-  const otherModelNote = !(oneSet && bundle.source.startsWith('valuation')) && (bundle.source.startsWith('valuation') || (bundle.source === 'note' && !noteDrivesPage)) && researchDrawable
-    ? `下方决策信号汇总、K 线图例与研究价位刻度用${researchLabel}，数值与本卡不同，两套各自保留。`
-    : undefined
-  const otherLine = otherModelNote && <p className="cd-meta-line cd-scenarios__other" data-research-source={researchLabel}>{otherModelNote}</p>
-  const noteEmpty = bundle.source === 'note' && !bundle.triple.base
+  const twoSets = !(oneSet && fromValuation) && (fromValuation || (bundle.source === 'note' && !noteDrivesPage)) && researchDrawable
+  return {
+    bundle, oneSet, researchLabel, researchTriple, twoSets,
+    timing: fromValuation ? valuation?.value : undefined,
+    noteEmpty: bundle.source === 'note' && !bundle.triple.base,
+  }
+}
+
+const sourceName = (bundle: HeaderScenarioBundle): string => bundle.sourceLabel.split(' · ')[0]
+
+function Odds({ view, note, currency, bearLabel }: { bearLabel: string; view: HeroScenario; note?: NoteOverride; currency?: string }): JSX.Element | null {
+  const o = view.odds
+  if (!o) return null
+  const tone = (v: number): string | undefined => (Math.abs(v) < 0.0005 ? undefined : v > 0 ? 'rf-up' : 'rf-down')
+  return (
+    <>
+      <dl className="cd-odds">
+        <div className="rf-metric rf-metric--lg"><dt className="rf-sub">到基准</dt><dd><b className={tone(o.toBase)}>{signedPct(o.toBase)}</b></dd></div>
+        <div className="rf-metric rf-metric--lg"><dt className="rf-sub">到{bearLabel === '低' ? '低档' : bearLabel}</dt><dd><b className={tone(o.toBear)}>{signedPct(o.toBear)}</b></dd></div>
+        <div className="rf-metric rf-metric--lg"><dt className="rf-sub">盈亏比</dt><dd><b>{o.ratio === null ? '—' : `${o.ratio.toFixed(2)} : 1`}</b></dd></div>
+      </dl>
+      <p className="rf-sub">
+        {o.note && `${o.note}。`}2:1 研究门槛{note?.rating && note.bar ? ` ${note.bar}` : `约 ${formatMoneyAmount(Number(o.threshold.toFixed(2)), currency)}`}，未认证为买点
+      </p>
+    </>
+  )
+}
+
+export default function CompanyDetailHeader(props: CompanyDetailHeaderProps): JSX.Element {
+  const {
+    market, name, code, sector, region, theme, rating, price, currency, note, scenarios,
+    isCandidate, onToggleCandidate, candidateLink, valuationHref, dcfHref, notesHref, nextReport, ratingTone,
+    back, metaDates, freshnessNotice, freshness, freshnessStatus, unverified, researchTag,
+  } = props
+  const { bundle, researchLabel, researchTriple, twoSets, timing, noteEmpty } = headerModel(props)
+  // 只有一套情景时统一叫「悲观 / 基准 / 乐观」，与三情景表同名
+  const { bear, bull } = bundle.triple
+  const shown = bundle.oneSet ? { ...bundle.triple, bear: bear && { ...bear, label: '悲观' }, bull: bull && { ...bull, label: '乐观' } } : bundle.triple
+  const view = heroScenario({ bundle, price, priceStale: metaDates?.priceAgeStale, quoteCurrency: currency, scenarios, freshness, freshnessStatus, noteDate: note?.noteDate })
+  const outdated = !!heroOutdated(bundle.source, freshness, note?.noteDate)
+  const status = heroStatus(freshness, freshness ? freshnessStatus : 'ready')
+  const alert = freshness?.kind === 'stale' || freshness?.kind === 'note'
+  const { label: ratingLabel, note: ratingText } = splitRating(rating)
+  const big = price !== undefined ? splitPrice(price, currency) : null
+  const priceDate = dateOnly(metaDates?.priceDate)
+  const researchAsOf = dateOnly(metaDates?.researchAsOf)
+  const lead = timing?.kind === 'future' ? `对应 ${timing.date}，未折现，不是目标价` : timing?.kind === 'undated' ? '没有兑现日，不作现值判断，不是目标价' : '研究假设，不是目标价'
+  const report = freshness?.report
 
   return (
-    <header className="cd-hero">
-      <div className="cd-hero__nav">{back}</div>
-      <h1 className="cd-hero__title rn-hero-title">{name}</h1>
-      <p className="cd-hero__meta rn-hero-meta">
-        {marketLabel} · {code} · {sector}{region ? ` · ${region}` : ''}{theme ? ` · ${theme}` : ''} · {batch}
-      </p>
-
-      <div className="cd-price-row">
-        <div className="cd-price-row__main">
-          <span className="cd-price-row__label">现价</span>
-          <strong className="cd-price-row__value cd-num">
-            {price !== undefined ? fmtNum(price) : '未取得'}
-            {currency ? <span className="cd-price-row__ccy"> {currency}</span> : null}
-          </strong>
+    <header className="cd-header">
+      <div className="rf-top cd-topbar">
+        <div className="cd-topbar__back">{back}</div>
+        <div className="cd-actions">
+          {candidateLink ?? (
+            <span className="cd-actions__primary">
+              <CandidateButton on={isCandidate} onClick={onToggleCandidate} />
+            </span>
+          )}
+          <Link to={valuationHref} className="rf-btn">建立估值模型</Link>
+          <Link to={dcfHref} className="rf-btn">进入 DCF 估值</Link>
+          <Link to={notesHref} className="rf-btn">研究笔记</Link>
         </div>
-        <span className="rn-rating cd-rating" data-tone={ratingTone || 'gray'}>{rating}</span>
-        <span className="cd-price-row__label cd-rating-src">评级依据：{ratingLabel}</span>
-        {bundle.source !== 'valuation-unreliable' && (
-          <span
-            className="cd-premium"
-            data-base={bundle.baseValue !== undefined ? String(bundle.baseValue) : undefined}
-            data-source={bundle.source}
-            title="现价相对本卡同一套基准情景价"
-          >
-            <span>{bundle.premiumLabel}</span>
-            <span className="cd-price-row__ccy cd-premium__src">（{bundle.sourceLabel}）</span>
-          </span>
-        )}
       </div>
 
-      {freshnessNotice}
-      <ValuationRolesPanel roles={valuationRoles} footer={otherLine} />
+      <div className="rf-hero cd-hero">
+        <div className="rf-hero__body cd-hero__body">
+          <div className="cd-hero__left">
+            <div className="cd-hero__name">
+              <CompanyIcon market={market} code={code} large />
+              <div>
+                <h1 className="rf-title">{name}</h1>
+                <p className="rf-sub">{[code, MARKET_LABEL[market], sector, region, theme].filter(Boolean).join(' · ')}</p>
+              </div>
+            </div>
+            <p className="cd-hero__price">
+              <span className="cd-sr-only">现价 </span>
+              {big ? <strong className="rf-hero__big">{big.prefix}{big.whole}{big.fraction && <small>{big.fraction}</small>}{big.suffix && <small className="cd-hero__unit"> {big.suffix}</small>}</strong>
+                : <strong className="rf-hero__big rf-hero__big--mid">现价未取得</strong>}
+            </p>
+            <p className={metaDates?.priceAgeStale ? 'rf-sub cd-hero__warn' : 'rf-sub'}>
+              {unverified ? '交易状态待核，不用旧报价 · ' : ''}行情日 {priceDate ?? '待核'}{metaDates?.priceAgeStale ? ` · 已过 ${metaDates.priceAgeDays} 天，价格过期` : ''}
+            </p>
+            <p className="cd-hero__rating">
+              <span className="rf-tag cd-rating" data-tone={ratingTone || 'gray'}>{ratingLabel}</span>
+              {freshness?.kind === 'stale' && <span className="rf-tag">财报前的评级</span>}
+              {researchTag && <span className="rf-tag">{researchTag}</span>}
+            </p>
+            {ratingText && <p className="rf-hero__text">{ratingText}</p>}
+            <p className="rf-sub cd-rating-src">评级依据：{note?.rating ? noteSourceLabel(note) : researchLabel}</p>
+          </div>
+
+          <div className="cd-hero__right">
+            {alert && freshnessNotice}
+            <p className="rf-sub">{noteEmpty ? noteSourceLabel(note!) : bundle.source === 'none' ? '情景价' : `${sourceName(bundle)}${bundle.source === 'valuation-unreliable' ? '待核' : ''} · ${lead}`}</p>
+            {bundle.source === 'valuation-unreliable' ? (
+              <div className="cd-scenarios cd-scenarios--unreliable" data-source="valuation-unreliable" role="status">
+                <p className="cd-scenarios__unreliable-body">
+                  <strong>{view.reason}</strong>，未采用。
+                  低 {displayOf(bundle.triple.bear?.parsed)}{' / '}基准 {displayOf(bundle.triple.base?.parsed)}{' / '}高 {displayOf(bundle.triple.bull?.parsed)}
+                  {' · '}<a className="rn-link" href="#company-valuation">查看推导</a>
+                </p>
+              </div>
+            ) : noteEmpty ? (
+              <div className="cd-scenarios" data-source="note" role="status">
+                <p className="cd-scenarios__empty">{note?.scope ?? '专题笔记不估值，不给情景价与买入价'}</p>
+              </div>
+            ) : (
+              <ScenarioBar
+                price={bundle.price}
+                triple={shown}
+                currency={bundle.currency}
+                source={bundle.source}
+                baseValue={bundle.baseValue}
+                sourceLabel={bundle.sourceLabel}
+                rail={view.mode !== 'text'}
+                muted={view.mode === 'muted'}
+              />
+            )}
+            {view.reason && bundle.source !== 'valuation-unreliable' && <p className="rf-sub cd-hero__why">{view.reason}。</p>}
+            <Odds view={view} note={note} currency={bundle.currency} bearLabel={shown.bear?.label ?? '悲观'} />
+            {twoSets && researchTriple.base && (
+              <p className="rf-sub cd-hero__other">
+                页面另有{researchLabel}，基准 {researchTriple.base.display}{outdated ? '，同样早于最近财报' : ''}；两套不合并。<a className="rn-link" href="#cd-valuation-roles">怎么看</a>
+              </p>
+            )}
+          </div>
+        </div>
+        <dl className="rf-hero__cells">
+          <div className="rf-metric"><dt className="rf-sub">最近财报</dt><dd><b>{report?.date ?? (freshnessStatus === 'loading' ? '核对中' : '未知')}</b>{report?.period && <span className="rf-sub">{report.period}</span>}</dd></div>
+          <div className="rf-metric"><dt className="rf-sub">{metaDates?.researchBasis === 'pricing' ? '研究定价日' : '研究日'}</dt><dd><b>{researchAsOf ?? '未知'}</b>{freshness?.noteDate && <span className="rf-sub">专题笔记 {freshness.noteDate}</span>}</dd></div>
+          <div className="rf-metric">
+            <dt className="rf-sub">{nextReport?.label ?? '下次财报'}</dt>
+            <dd>{nextReport
+              ? <><b><Link to="/earnings" title={nextReport.source}>{nextReport.date} {nextReport.status}</Link></b>{nextReport.detail && <span className="rf-sub">{nextReport.detail}</span>}</>
+              : <b>暂无日程</b>}</dd>
+          </div>
+          <div className="rf-metric"><dt className="rf-sub">研究状态</dt><dd><b data-tone={status.tone}><span className={`rf-dot${status.tone === 'none' ? '' : ` rf-dot--${status.tone}`}`} aria-hidden="true" />{status.text}</b></dd></div>
+        </dl>
+      </div>
+    </header>
+  )
+}
+
+/** 估值标签首节：几套估值各自的角色、日期、口径与被覆盖的结果 */
+export function CompanyValuationBasis(props: CompanyDetailHeaderProps): JSX.Element {
+  const { note, metaDates, freshness, freshnessNotice, valuationRoles = [] } = props
+  const { bundle, oneSet, researchLabel, twoSets, timing, noteEmpty } = headerModel(props)
+  const other = twoSets && (
+    <p className="cd-meta-line cd-scenarios__other" data-research-source={researchLabel}>下方决策信号汇总、K 线图例与研究价位刻度用{researchLabel}，数值与本卡不同，两套各自保留。</p>
+  )
+  return (
+    <section id="cd-valuation-roles" className="cd-basis" data-cd-title="几套估值怎么看" aria-label="估值依据与日期">
+      <ValuationRolesPanel roles={valuationRoles} footer={other} />
+      <p className="cd-scenarios__title">
+        {bundle.title}
+        <span className="cd-scenarios__disc"> · 模型假设，不是目标价</span>
+      </p>
+      {bundle.source !== 'valuation-unreliable' && (
+        <p className="cd-premium" data-base={bundle.baseValue !== undefined ? String(bundle.baseValue) : undefined} data-source={bundle.source}>
+          <span>{bundle.premiumLabel}</span>
+          <span className="cd-premium__src">（{bundle.sourceLabel}）</span>
+        </p>
+      )}
+      {freshness?.kind !== 'stale' && freshness?.kind !== 'note' && freshnessNotice}
       <MetaLine meta={metaDates && { ...metaDates, oneSet }} />
       {timing?.kind === 'future' && <p className="cd-meta-line">情景日期 {timing.date} · 未折现，价差不代表当前折价。</p>}
       {timing?.kind === 'undated' && <p className="cd-meta-line">兑现日未确定 · 仅展示参数变化对价格的影响，不参与现值判断。</p>}
-
-      {bundle.source === 'valuation-unreliable' ? (
-        <div
-          className="cd-scenarios cd-scenarios--unreliable"
-          data-source="valuation-unreliable"
-          role="status"
-        >
-          <p className="cd-scenarios__title">
-            {bundle.title}
-            <span className="cd-scenarios__disc"> · 模型假设，不是目标价</span>
-          </p>
-          <p className="cd-scenarios__unreliable-body">
-            {(bundle.unreliableReasons ?? []).map(r => r.short).join('；')
-              || '估值输入待核'}
-            {' · '}
-            低 {displayOf(bundle.triple.bear?.parsed)}
-            {' / '}
-            基准 {displayOf(bundle.triple.base?.parsed)}
-            {' / '}
-            高 {displayOf(bundle.triple.bull?.parsed)}
-            {' · '}
-            <a className="rn-link" href="#company-valuation">查看推导</a>
-          </p>
-        </div>
-      ) : noteEmpty ? (
-        <div className="cd-scenarios" data-source="note" role="status">
-          <p className="cd-scenarios__title">
-            {bundle.title}
-            <span className="cd-scenarios__disc"> · 模型假设，不是目标价</span>
-          </p>
-          <p className="cd-scenarios__empty">{note?.scope ?? '专题笔记不估值，不给情景价与买入价'}</p>
-        </div>
-      ) : (
-        <ScenarioBar
-          title={bundle.title}
-          price={bundle.price}
-          triple={bundle.triple}
-          currency={bundle.currency}
-          source={bundle.source}
-          baseValue={bundle.baseValue}
-          sourceLabel={bundle.sourceLabel}
-        />
-      )}
-
       {bundle.noteLines?.filter(line => !(noteEmpty && line === note?.scope)).map(line => (
         <p key={line} className="cd-meta-line cd-scenarios__note" data-note-source={bundle.source === 'note' ? 'note' : 'model'}>{line}</p>
       ))}
-
-      {valuationRoles.length === 0 && otherLine}
-
-      {earningsBadge && <div className="cd-earnings">{earningsBadge}</div>}
-
-      <div className="cd-actions">
-        {candidateLink ?? (
-          <span className="cd-actions__primary">
-            <CandidateButton on={isCandidate} onClick={onToggleCandidate} />
-          </span>
-        )}
-        <Link to={valuationHref} className="tool-btn">建立估值模型</Link>
-        <Link to={dcfHref} className="tool-btn">进入 DCF 估值</Link>
-        <Link to={notesHref} className="tool-btn">研究笔记</Link>
-      </div>
-    </header>
+      {valuationRoles.length === 0 && other}
+    </section>
   )
 }

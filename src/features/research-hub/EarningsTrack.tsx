@@ -1,4 +1,4 @@
-import { Component, useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { Component, useCallback, useEffect, useLayoutEffect, useMemo, useState, type ReactNode } from 'react'
 import type { Market } from '../../data/companies'
 import { datasetErrorText, isAbortError, loadDataset } from '../../utils/dataJson'
 import {
@@ -103,9 +103,27 @@ function Row({ row }: { row: TrackRow }) {
   )
 }
 
-function Body({ market, code }: { market: Market; code: string }) {
+/** 折叠行上的一句：下次披露与最后预期；没有排期时写最近一次结果 */
+export function earningsSummary(track: { upcoming: TrackRow[]; history: TrackRow[] }): string {
+  const next = track.upcoming[0]
+  const past = track.history[0]
+  const row = next ?? past
+  if (!row) return '站内暂无这家公司的财报预期与披露记录'
+  const m = [row.eps, row.revenue].find(x => (next ? x.last ?? x.first : x.actual))
+  const p = m && (next ? m.last ?? m.first : m.actual)
+  const value = m && p ? `，${LABEL[m.kind]}${next ? '最后预期' : '实际'} ${formatValue(m.kind, p.value)} ${cur(p.currency)}` : ''
+  const surprise = !next && m?.surprise && !m.surprise.flags.includes('sign-flip') && !m.surprise.flags.includes('extreme') ? `，${DIRECTION[m.surprise.direction]}` : ''
+  return `${next ? '下次' : '最近一次'} ${row.date}${value}${surprise}`
+}
+
+function Body({ market, code, onSummary }: { market: Market; code: string; onSummary?: (text: string) => void }) {
   const { state, retry } = useEarningsFile()
   const track = useMemo(() => (state.status === 'ready' ? buildTrack(state.file, market, code) : null), [state, market, code])
+  // 与正文同一帧更新折叠标题，避免正文到了标题还是旧的
+  useLayoutEffect(() => {
+    if (state.status === 'error') onSummary?.('财报预期这次没有读到，展开可重试')
+    else if (track) onSummary?.(earningsSummary(track))
+  }, [state.status, track, onSummary])
   if (state.status === 'loading') return <p className="cd-et__status" role="status">财报预期加载中…</p>
   if (state.status === 'error') {
     return <p className="cd-et__status is-error" role="status">{state.message}，不影响本页其他内容。<button type="button" onClick={retry}>重试</button></p>
@@ -132,11 +150,11 @@ class Isolate extends Component<{ children: ReactNode }, { failed: boolean }> {
   }
 }
 
-export function EarningsTrack({ market, code }: { market: Market; code: string }) {
+export function EarningsTrack({ market, code, onSummary }: { market: Market; code: string; onSummary?: (text: string) => void }) {
   return (
     <section id="cd-earnings-track" data-cd-title="财报预期追踪" className="cd-et" aria-labelledby="cd-earnings-track-h">
       <h2 id="cd-earnings-track-h">财报预期追踪</h2>
-      <Isolate key={`${market}:${code}`}><Body market={market} code={code} /></Isolate>
+      <Isolate key={`${market}:${code}`}><Body market={market} code={code} onSummary={onSummary} /></Isolate>
     </section>
   )
 }

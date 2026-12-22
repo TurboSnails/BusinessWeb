@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { Market } from '../../data/companies.ts'
 import { TableWrap } from '../../components/ui'
 import { DASH, fmtCompactCn, fmtPct } from '../../utils/format.ts'
@@ -145,7 +145,22 @@ function HistoryBody({ view }: { view: FinancialHistoryView }): JSX.Element {
   )
 }
 
-function FinancialHistoryInner({ market, code }: { market: Market; code: string }): JSX.Element {
+/** 折叠行上的一句：最近一期营收、净利率与自由现金流 */
+export function historySummary(view: FinancialHistoryView): string {
+  const p = view.periods.find(x => x.kind === 'ttm') ?? view.periods.at(-1)
+  if (view.status === 'error') return view.errorText ?? '数据读取失败'
+  if (view.status === 'empty' || !p) return '暂无财务历史'
+  const ccy = view.amountCurrency
+  return [
+    `${p.kind === 'ttm' ? '近四季' : p.label}营收 ${money(p.revenue, ccy)}`,
+    p.netMargin != null && `净利率 ${margin(p.netMargin)}`,
+    !view.financial && p.fcf != null && `自由现金流 ${money(p.fcf, ccy)}`,
+  ].filter(Boolean).join('，')
+}
+
+type HistoryProps = { market: Market; code: string; onSummary?: (text: string) => void }
+
+function FinancialHistoryInner({ market, code, onSummary }: HistoryProps): JSX.Element {
   const rootRef = useRef<HTMLElement>(null)
   const resetKey = `${market}:${code}`
   const near = useNearViewport(rootRef, resetKey)
@@ -201,6 +216,11 @@ function FinancialHistoryInner({ market, code }: { market: Market; code: string 
     return () => ac.abort()
   }, [shouldLoad, market, code])
 
+  // 与正文同一帧更新折叠标题，避免正文到了标题还是旧的
+  useLayoutEffect(() => {
+    if (state.phase === 'ready') onSummary?.(historySummary(state.view))
+  }, [state, onSummary])
+
   return (
     <section
       ref={rootRef}
@@ -227,7 +247,7 @@ function FinancialHistoryInner({ market, code }: { market: Market; code: string 
 }
 
 /** 公司页财务历史：复用 dcf-prefill years/ttm；换股用 key 重置，避免串数据 */
-export function FinancialHistory({ market, code }: { market: Market; code: string }): JSX.Element | null {
+export function FinancialHistory({ market, code, onSummary }: HistoryProps): JSX.Element | null {
   if (!market || !code) return null
-  return <FinancialHistoryInner key={`${market}:${code}`} market={market} code={code} />
+  return <FinancialHistoryInner key={`${market}:${code}`} market={market} code={code} onSummary={onSummary} />
 }
