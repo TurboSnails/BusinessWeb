@@ -115,6 +115,21 @@ it('单源失败时仅展示能识别的部分，不能把未知基金当直接�
   expect(screen.getByText(/至少需要两项/)).toBeTruthy()
 })
 
+it('持有的基金清单数据异常时单独提示，不混在普通未穿透里',async()=>{
+  localStorage.setItem(STORAGE_KEY,serializeBackup(ledger()))
+  load.mockImplementation(async file=>file==='tech-etf-compare.json'
+    ? {holdings:{...funds.holdings,SPY:{asOf:date,all:[['NVDA',0.5],['AAPL',0.55]]}}} : index)
+  const {container}=mount()
+  const alert=await screen.findByText(/该基金持仓数据异常，未穿透/)
+  expect(alert.closest('[role=alert]')?.textContent).toMatch(/SPY.*20.00%.*权重合计 105.00%，超过 100%/)
+  // SPY 占 20%，QQQ 与 NVDA 已完全识别，普通未穿透为零，不再出现第二条提示
+  expect(container.querySelector('.pr-gaps')).toBeNull()
+  button('穿透明细')
+  expect(screen.getByText('SPY · USD').closest('.pr-coverage')?.textContent).toMatch(/持仓数据异常，未穿透 · 权重合计 105.00%/)
+  fireEvent.click(screen.getByRole('button',{name:/^组合体检/}))
+  expect(screen.getByText(/该基金持仓数据异常，未穿透/)).toBeTruthy()
+})
+
 it('跨市场示例可分开复查，境内基金只纳入明确披露权重并提供来源',async()=>{
   const {container}=mount('?source=cross')
   await screen.findByText('按市场分开')

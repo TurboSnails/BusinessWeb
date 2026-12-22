@@ -59,12 +59,13 @@ function Results({portfolio,mode,current,open,simulated}:{portfolio:Portfolio;mo
   },[portfolio,detail,detailed,result])
   const data=detailed?expanded?.data:baseline
   const active=expanded?.catalog??result?.catalog
+  const broken = data?.coverage.filter(c=>c.kind==='rejected') ?? []
   const paired = data?.companies.filter(c=>c.listings) ?? []
   const shown = !merge && paired.length && active ? summarizeRisk(portfolio,active,false) : data
   if (!result) return <p role="status" className="pr-box">正在读取基金成分与行业资料…</p>
   return <>
     {['check','simulate'].includes(current) && detailed && <small>每日决策中心采用最新摘要，结果可能与全持仓不同。</small>}
-    {baseline && baseline.coverage.some(c=>c.asOf || c.kind==='unknown') && <section className="pr-basis">
+    {baseline && baseline.coverage.some(c=>c.asOf || c.kind==='unknown' || c.kind==='rejected') && <section className="pr-basis">
       <div className="pr-meta">
         <b>基金持仓口径</b>
         <div className="pr-switch" role="group" aria-label="基金持仓口径">
@@ -83,6 +84,10 @@ function Results({portfolio,mode,current,open,simulated}:{portfolio:Portfolio;mo
     {(result.problem || baseline===null) && <div className="pr-box pr-alert" role="alert">
       {baseline===null?'持仓权重校验未通过，已停止计算。':result.problem}
       <button onClick={refresh}>重新加载</button>
+    </div>}
+    {broken.length>0 && <div className="pr-box pr-alert" role="alert">
+      {broken.map(c=><p key={c.currency+c.symbol}><b>{c.symbol}</b>（占总资产 {pct(c.weight)}）：<span>该基金持仓数据异常，未穿透。</span>{c.reason}。</p>)}
+      <small>这部分没有计入公司和行业集中度，实际集中度可能更高。</small>
     </div>}
     {current==='exposure' && paired.length>0 && <div className="pr-basis pr-group">
       <div className="pr-meta"><b>{paired.length} 家公司通过多个市场持有</b>

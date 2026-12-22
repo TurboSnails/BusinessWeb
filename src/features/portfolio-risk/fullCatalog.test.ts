@@ -20,3 +20,17 @@ it('不使用未来、超额、重复的完整表，不与摘要拼接',()=>{
     expect(fullCatalog(base,{...raw,usd:{XYZ:x}},null,'2026-12-18').funds.get('XYZ')).toBe(base.funds.get('XYZ'))
   }
 })
+it('完整表合计略超 100% 属于取整误差，照常采用；明显超额时沿用摘要',()=>{
+  const at=(w:number)=>fullCatalog(base,{...raw,usd:{XYZ:{...sample,rows:[['AAPL',.5,'Apple'],['MSFT',w,'Microsoft']]}}},null,'2026-12-18')
+  expect(at(.5005).funds.get('XYZ')).toMatchObject({full:true,reportedCount:2})
+  expect(at(.55).funds.get('XYZ')).toBe(base.funds.get('XYZ'))
+  expect(at(.55).rejected?.size).toBe(0)
+})
+it('摘要异常但明细合格时采用明细并解除异常，两份都不合格才继续报告',()=>{
+  const bad=buildCatalog({holdings:{XYZ:{asOf:'2026-09-30',all:[['AAPL',.6],['MSFT',.6]]}}},null)
+  expect(bad.rejected?.has('USD:XYZ')).toBe(true)
+  const fixed=fullCatalog(bad,raw,null,'2026-12-18')
+  expect(fixed.funds.has('XYZ')).toBe(true)
+  expect(fixed.rejected?.size).toBe(0)
+  expect(fullCatalog(bad,{...raw,usd:{}},null,'2026-12-18').rejected?.has('USD:XYZ')).toBe(true)
+})

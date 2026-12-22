@@ -105,7 +105,7 @@ describe('analyze', () => {
     expect(c.coverage).toEqual([])
   })
 
-  it('权重和超 1.00000001 整只标 unknown；恰好 1.00000001 仍展开', () => {
+  it('权重和超 1.00000001 整只标为数据异常；恰好 1.00000001 仍展开', () => {
     const over: Fund = { symbol: 'BAD', asOf: '2026-11-30', full: true, members: [{ security: AAPL, weight: 0.7 }, { security: MSFT, weight: 0.4 }] }
     const edge: Fund = { symbol: 'EDGE', asOf: '2026-11-30', full: true, members: [{ security: AAPL, weight: 1.00000001 }] }
     const cat: Catalog = { ...catalog, funds: new Map([['BAD', over], ['EDGE', edge]]) }
@@ -113,8 +113,17 @@ describe('analyze', () => {
     expect(r.companies.map(c => c.key)).toEqual(['AAPL'])
     near(r.companies[0].weight, 0.100000001)
     near(r.unknown, 0.4)
-    expect(r.coverage.find(c => c.symbol === 'BAD')).toMatchObject({ kind: 'unknown', covered: 0 })
+    expect(r.coverage.find(c => c.symbol === 'BAD')).toMatchObject({ kind: 'rejected', covered: 0, reason: '权重合计 110.00%，超过 100%' })
     expect(r.coverage.find(c => c.symbol === 'EDGE')).toMatchObject({ kind: 'full' })
+  })
+
+  it('目录拒绝的基金单列为数据异常，不当成普通未知，也不误认成个股', () => {
+    const cat: Catalog = { ...catalog, rejected: new Map([['USD:BAD', '成分代码重复'], ['USD:AAPL', '成分代码重复']]) }
+    const r = analyze(pf([{ symbol: 'bad', currency: 'USD', value: 400n }, { symbol: 'AAPL', currency: 'USD', value: 100n }, { symbol: 'BAD', currency: 'HKD', value: 100n }], 400n), cat)
+    expect(r.companies).toEqual([])
+    near(r.unknown, 0.6)
+    expect(r.coverage.find(c => c.symbol === 'bad')).toMatchObject({ kind: 'rejected', covered: 0, reason: '成分代码重复' })
+    expect(r.coverage.find(c => c.currency === 'HKD')).toMatchObject({ kind: 'unknown' })
   })
 
   it('同类股合并：不同代码同 key 合为一家公司', () => {

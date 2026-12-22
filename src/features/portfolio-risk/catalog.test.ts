@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { buildCatalog } from './catalog'
+import { buildCatalog, SUM_SLACK } from './catalog'
 
 const etf = JSON.parse(readFileSync(resolve('public/data/tech-etf-compare.json'), 'utf8'))
 const companies = JSON.parse(readFileSync(resolve('public/data/company-index.json'), 'utf8'))
@@ -119,9 +119,9 @@ describe('buildCatalog 稳健性', () => {
     expect(cat.funds.has('VOO')).toBe(false)
   })
 
-  it('拒绝坏日期、重复代码、单笔异常、超万分之一；舍入超额归一', () => {
+  it('拒绝坏日期、重复代码、单笔异常、合计明显超额；舍入超额归一', () => {
     const base = {
-      BAD_DATE: { asOf: '2026-13-40', top: [{ ticker: 'AAPL', name: 'A', weight: 0.1 }] },
+      BADDATE: { asOf: '2026-13-40', top: [{ ticker: 'AAPL', name: 'A', weight: 0.1 }] },
       DUP: {
         asOf: '2026-01-01',
         top: [
@@ -138,16 +138,16 @@ describe('buildCatalog 稳健性', () => {
       },
       SLACK: {
         asOf: '2026-01-01',
-        // 1.001 > 1 + 1e-4，拒绝
+        // 1.004 超出取整能解释的范围，拒绝
         all: [
-          ['AAPL', 0.5005],
-          ['TSM', 0.5005],
+          ['AAPL', 0.502],
+          ['TSM', 0.502],
         ],
       },
-      BAD_W: { asOf: '2026-01-01', top: [{ ticker: 'AAPL', name: 'A', weight: 1.5 }] },
+      BADW: { asOf: '2026-01-01', top: [{ ticker: 'AAPL', name: 'A', weight: 1.5 }] },
       QQQ: {
         asOf: '2026-01-01',
-        // 1.000004 在万分之一内 → 归一
+        // 1.000004 属于取整误差 → 归一
         all: [
           ['AAPL', 0.500002],
           ['TSM', 0.500002],
@@ -155,11 +155,15 @@ describe('buildCatalog 稳健性', () => {
       },
     }
     const cat = buildCatalog({ holdings: base }, companiesMini)
-    expect(cat.funds.has('BAD_DATE')).toBe(false)
+    expect(cat.funds.has('BADDATE')).toBe(false)
     expect(cat.funds.has('DUP')).toBe(false)
     expect(cat.funds.has('OVER')).toBe(false)
     expect(cat.funds.has('SLACK')).toBe(false)
-    expect(cat.funds.has('BAD_W')).toBe(false)
+    expect(cat.funds.has('BADW')).toBe(false)
+    expect(Object.fromEntries(cat.rejected!)).toEqual({
+      'USD:BADDATE': '持仓日期无效', 'USD:DUP': '成分代码重复', 'USD:OVER': '权重合计 110.00%，超过 100%',
+      'USD:SLACK': '权重合计 100.40%，超过 100%', 'USD:BADW': '成分权重无效',
+    })
     const qqq = cat.funds.get('QQQ')!
     expect(qqq.members.reduce((s, m) => s + m.weight, 0)).toBeCloseTo(1, 10)
     expect(qqq.members.find(m => m.security.symbol === 'AAPL')!.weight).toBeCloseTo(0.5, 5)
@@ -194,6 +198,35 @@ describe('buildCatalog 稳健性', () => {
   })
 })
 
+describe('权重合计容差', () => {
+  // 503 只等权清单，合计恰为 total
+  const list = (total: number) => Array.from({ length: 503 }, (_, i) =>
+    ['A' + String.fromCharCode(65 + Math.floor(i / 26), 65 + (i % 26)), total / 503])
+  const build = (total: number) => buildCatalog({ holdings: { BIG: { asOf: '2026-01-01', all: list(total) } } }, companiesMini)
+
+  it.each([1.000147, 1.0005, 1 + SUM_SLACK - 1e-9])('合计 %f 属于取整误差：按合计归一后穿透', total => {
+    const cat = build(total)
+    expect(cat.rejected!.size).toBe(0)
+    expect(cat.funds.get('BIG')!.members).toHaveLength(503)
+    expect(cat.funds.get('BIG')!.members.reduce((a, m) => a + m.weight, 0)).toBeCloseTo(1, 10)
+  })
+
+  it.each([1 + SUM_SLACK + 1e-6, 1.01, 1.05])('合计 %f 是错误清单：拒绝并写明原因', total => {
+    const cat = build(total)
+    expect(cat.funds.has('BIG')).toBe(false)
+    expect(cat.rejected!.get('USD:BIG')).toMatch(/^权重合计 10\d\.\d\d%，超过 100%$/)
+  })
+
+  it('容差盖得住 504 只的取整，又远小于明显错误', () => {
+    expect(SUM_SLACK).toBeGreaterThan(504 * 0.5e-6)
+    expect(SUM_SLACK).toBeLessThan(0.01)
+  })
+
+  it('没有取到清单的基金是缺资料，不算数据异常', () => {
+    expect(buildCatalog({ holdings: { NONE: null, EMPTY: { asOf: '2026-01-01', top: [] } } }, companiesMini).rejected!.size).toBe(0)
+  })
+})
+
 it('真股票代码可以与资产类别同名，但基金的现金行不能误绑', () => {
   const symbols = ['FUTU', 'BILL', 'NOTE', 'CASH', 'EURN']
   const items = symbols.map(c => ({ c, m: 'us', n: c + ' Inc' }))
@@ -206,6 +239,7 @@ it('真股票代码可以与资产类别同名，但基金的现金行不能误�
 it('站内每份清单都可读取，按实际成分范围标注，不造同指数替代', () => {
   const cat = buildCatalog(etf, companies)
   expect(cat.sectorAsOf).toBe(companies.asOf)
+  expect(Object.fromEntries(cat.rejected!)).toEqual({})
   expect([...cat.funds.keys()].sort()).toEqual(Object.keys(etf.holdings).sort())
   expect(cat.funds.size).toBeGreaterThan(0)
   for (const [symbol, f] of cat.funds) {
