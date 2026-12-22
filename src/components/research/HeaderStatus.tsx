@@ -36,7 +36,7 @@ export function ReportFreshnessNotice({ freshness: f, status }: { freshness: Rep
 }
 
 const TONE: Record<ValuationRoleKind, 'accent' | 'warm' | 'neutral' | 'muted'> = {
-  adopted: 'accent', pending: 'warm', expired: 'warm', reference: 'neutral', excluded: 'muted', own: 'neutral',
+  adopted: 'accent', check: 'warm', pending: 'warm', expired: 'warm', reference: 'neutral', excluded: 'muted', own: 'neutral',
 }
 
 export function ValuationRolesPanel({ roles, footer }: { roles: readonly ValuationRole[]; footer?: React.ReactNode }): JSX.Element | null {

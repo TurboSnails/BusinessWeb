@@ -84,9 +84,13 @@ describe('补全公司：研究笔记列表与详情', () => {
       expect(company?.metrics.some(([key]) => key === '上轮结论（存档）')).toBe(true)
     }
     expect(list.find(c => c.code === 'PEP')?.ratioNote).toContain('已撤回')
-    for (const code of ['MSFT', 'NVDA', 'ORCL']) {
+    for (const code of ['NVDA', 'ORCL']) {
       expect(list.find(c => c.code === code)?.metrics.some(([key]) => key === '本轮一手现金流证据')).toBe(true)
     }
+    // MSFT 已被新财报研究接管：同一份证据转为存档，写明期别，数字不丢
+    const archived = list.find(c => c.code === 'MSFT')?.metrics.find(([key]) => key.includes('一手现金流证据'))
+    expect(archived?.[0]).toBe('上轮存档·一手现金流证据（截至 2026-06-30）')
+    for (const n of ['FY26Q4', '$55.441bn', '$35.802bn', '$19.639bn']) expect(archived?.[1]).toContain(n)
     expect(list.find(c => c.code === 'ACN')?.auto).toBe(true)
   })
 
@@ -221,8 +225,13 @@ describe('林奇分组、港股、导出', () => {
     renderAt('/research-notes/adr/TSM')
     await waitFor(() => expect(screen.getAllByText(/条件价格（研究假设）/).length).toBeGreaterThan(0), { timeout: 8000 })
     expect(screen.queryByText('程序化研究页')).toBeNull()
-    expect(screen.getAllByText(/Bear/).length).toBeGreaterThan(0)
-    expect(screen.getByRole('link', { name: '查看本轮完整报告与一手来源' }).getAttribute('href')).toContain('adr-2026-10-07/TSM.html')
+    // 估值缺口：情景未折现、未认证；上一轮列的待补证据仍可查
+    expect(document.querySelector('#company-scenarios')?.textContent).toMatch(/悲观.*基准.*乐观/s)
+    expect(screen.getAllByText(/估值初稿（未认证）/).length).toBeGreaterThan(0)
+    expect(screen.getAllByText(/独立第二估值方法/).length).toBeGreaterThan(0)
+    // 完整来源：本轮报告定位到台积电一节，上一轮原件复核报告仍可打开
+    expect(screen.getByRole('link', { name: '查看本轮完整报告与一手来源' }).getAttribute('href')).toMatch(/holdings-refresh-[\d-]+\/index\.html#adr-TSM$/)
+    expect(screen.getByRole('link', { name: '上一轮复核报告（存档）' }).getAttribute('href')).toContain('adr-2026-10-07/TSM.html')
     expect(screen.queryByText(/林奇分类：/)).toBeNull()
   })
 

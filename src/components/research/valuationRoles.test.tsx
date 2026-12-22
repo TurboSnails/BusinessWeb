@@ -24,9 +24,9 @@ const current: ReportFreshness = { kind: 'current', research: { ...research, dat
 const dcf = { price: 46, current: 100, mos: -0.54, source: 'auto' as const, currency: 'USD', credibility: 'high' as const }
 
 describe('valuationRoles', () => {
-  it('财报后未更新：综合估值在用但提示核对，原研究已过期，偏离过大的自动 DCF 不参与', () => {
+  it('财报后未更新：综合估值标「在用，待核对」，原研究已过期，偏离过大的自动 DCF 不参与', () => {
     const roles = valuationRoles({ bundle: bundle(), valuation, page, price: 100, currency: 'USD', dcf, freshness: stale })
-    expect(roles.map(r => [r.key, r.role])).toEqual([['valuation', 'adopted'], ['research', 'expired'], ['dcf', 'excluded']])
+    expect(roles.map(r => [r.key, r.role])).toEqual([['valuation', 'check'], ['research', 'expired'], ['dcf', 'excluded']])
     expect(roles[0].note).toContain('不能当作今天的合理价')
     expect(roles[1].note).toBe('没有纳入最近财报；只作参考，不计入信号方向')
     expect(roles[0].note).toContain('用前先核对')

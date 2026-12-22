@@ -202,6 +202,8 @@ export type HeaderScenarioBundle = {
   unreliableReasons?: ValuationReliabilityReason[]
   /** 比较来源短标签（模型 · 日期），每处「现价 vs 基准/悲观」紧邻展示；缺日期写「日期缺失」 */
   sourceLabel: string
+  /** 综合估值与研究情景三档相同：全页只有一套，名称统一 */
+  oneSet?: boolean
   /** 专题笔记覆盖时的小字：本页不套用的原因、公司库原评级、被覆盖的原结果（披露，不参与计算） */
   noteLines?: string[]
 }
@@ -222,15 +224,37 @@ export function researchSourceLabel(asOf?: string | null): string {
   return `原研究情景 · ${dateOnlyOf(asOf) ?? DATE_MISSING}`
 }
 
+/** 综合估值与研究情景是同一套时的统一标签：「研究情景 · 2026-12-22」 */
+export function oneSetLabel(asOf?: string | null): string {
+  return `研究情景 · ${dateOnlyOf(asOf) ?? DATE_MISSING}`
+}
+
+/** 综合估值的低 / 基准 / 高与研究情景的悲观 / 基准 / 乐观是否同一套数（币种不同不算） */
+export function sameModelSet(input: Pick<HeaderScenarioInput, 'valuation' | 'scenarios' | 'scenRows' | 'currency'>): boolean {
+  const { valuation, scenarios, scenRows, currency } = input
+  const v = valuation?.value
+  if (!valuation || !v || valuation.status === 'insufficient') return false
+  if (scenarios?.some(s => s.price.currency && s.price.currency !== valuation.currency)) return false
+  const t = pickScenarioTriple(scenarios, scenRows, currency)
+  return ([['bear', v.low], ['base', v.base], ['bull', v.high]] as const).every(([key, value]) => {
+    const own = pointOf(t[key])
+    return own !== undefined && Math.abs(own - value) < 0.005
+  })
+}
+
 function researchTitle(researchAsOf?: string): string {
   const d = researchAsOf?.match(/\d{4}-\d{2}-\d{2}/)?.[0]
   return d ? `情景价位 · 原研究情景（原研究日期 ${d}）` : '情景价位 · 原研究情景'
 }
 
-function valuationTitle(record: CompanyValuation): string {
+function valuationTitle(record: CompanyValuation, researchAsOf?: string): string {
   const status = STATUS_LABEL[record.status]
   const method = record.value?.primaryMethod
   const date = record.asOf
+  if (researchAsOf !== undefined) {
+    const parts = [status, method ? `方法 ${method}` : null, `研究日期 ${dateOnlyOf(researchAsOf) ?? DATE_MISSING}`, `估值计算日 ${date}`]
+    return `情景价位 · 研究情景（${parts.filter(Boolean).join('，')}）`
+  }
   const bits = [status, method ? `方法 ${method}` : null, date].filter(Boolean)
   return `情景价位 · 综合估值（${bits.join('，')}）`
 }
@@ -344,29 +368,33 @@ function resolveModelBundle(input: HeaderScenarioInput): HeaderScenarioBundle {
     }
     const px = c.current !== null ? c.current : price
     const reliability = valuationReliability(valuation, refreshed)
+    const oneSet = sameModelSet(input)
+    const sourceLabel = oneSet ? oneSetLabel(researchAsOf) : valuationSourceLabel(valuation.asOf)
     if (!reliability.ok) {
       // 不可信时仍用综合估值三档，不退回原研究情景（避免两套数混用）。
       return {
         source: 'valuation-unreliable',
-        title: '情景价位 · 综合估值待核',
+        title: oneSet ? '情景价位 · 研究情景待核' : '情景价位 · 综合估值待核',
+        oneSet,
         triple,
         price: px,
         baseValue: undefined,
         premiumLabel: '',
         currency: ccy,
         unreliableReasons: reliability.reasons,
-        sourceLabel: valuationSourceLabel(valuation.asOf),
+        sourceLabel,
       }
     }
     return {
       source: 'valuation',
-      title: valuationTitle(valuation),
+      title: valuationTitle(valuation, oneSet ? researchAsOf ?? '' : undefined),
+      oneSet,
       triple,
       price: px,
       baseValue: v.base,
       premiumLabel: formatPremiumVsBase(premiumToBase(px, v.base)),
       currency: ccy,
-      sourceLabel: valuationSourceLabel(valuation.asOf),
+      sourceLabel,
     }
   }
 
@@ -408,7 +436,7 @@ export function scenarioModelConflict(input: {
   researchLabel: string
 }): string | undefined {
   const { bundle, research, researchPrice, researchLabel } = input
-  if (bundle.source !== 'valuation' && bundle.source !== 'note') return undefined
+  if (bundle.oneSet || (bundle.source !== 'valuation' && bundle.source !== 'note')) return undefined
   const parts: string[] = []
   const pairs: [keyof ScenarioTriple, string, string][] = [['base', '基准', '基准'], ['bear', bundle.source === 'note' ? '悲观' : '低档', '悲观']]
   for (const [key, vName, rName] of pairs) {
@@ -454,13 +482,15 @@ export function resolvePageScenarios(input: {
   research?: ResearchScenario[]
   researchAsOf?: string
   currency?: string
+  /** 综合估值与研究情景同一套（sameModelSet）：不再称「原研究情景」 */
+  oneSet?: boolean
 }): PageScenarioSet {
-  const { note, research, researchAsOf, currency } = input
+  const { note, research, researchAsOf, currency, oneSet } = input
   const researchDate = dateOnlyOf(researchAsOf)
   // 信号表 / K 线 / 估值对账用剥离后的情景；三情景表仍读 company.scenarios 原文（含「待重估」存档）
   const researchForCalc = scenariosForCalc(research)
   if (!note?.rating || !note.scenarios) {
-    return { source: 'research', scenarios: researchForCalc, label: researchSourceLabel(researchAsOf), asOf: researchDate }
+    return { source: 'research', scenarios: researchForCalc, label: oneSet ? oneSetLabel(researchAsOf) : researchSourceLabel(researchAsOf), asOf: researchDate }
   }
   const values = note.scenarios
   const ccy = (note.currency || currency || null) as ScenarioPrice['currency']

@@ -119,15 +119,23 @@ describe('专题笔记有情景价：全页一套情景数', () => {
 })
 
 describe('没有笔记情景的公司：保持原研究情景', () => {
-  it('MSFT（无笔记、头部用综合估值）：两套提示保留，信号表、刻度与对账仍标原研究情景', async () => {
-    await ready('/research-notes/us/MSFT')
-    expect(text('.cd-scenarios__other')).toBe('下方决策信号汇总、K 线图例与研究价位刻度用原研究情景 · 2026-09-30，数值与本卡不同，两套各自保留。')
-    expect(text('.sig-source')).toContain('原研究情景 · 2026-09-30')
-    expect(text('.cc-levels__caption')).toContain('三情景：原研究情景 · 2026-09-30')
+  it('AAPL（无笔记、头部用综合估值，两套数值不同）：两套提示保留，信号表、刻度与对账仍标原研究情景', async () => {
+    await ready('/research-notes/us/AAPL')
+    expect(text('.cd-scenarios__other')).toBe('下方决策信号汇总、K 线图例与研究价位刻度用原研究情景 · 2026-09-21，数值与本卡不同，两套各自保留。')
+    expect(text('.sig-source')).toContain('原研究情景 · 2026-09-21')
+    expect(text('.cc-levels__caption')).toContain('三情景：原研究情景 · 2026-09-21')
     expect(text('#cd-reconcile')).toContain('原研究三情景')
     expect(text('.cd-scenarios, .sig-table, .cc-levels, #cd-reconcile, #company-scenarios')).not.toContain('专题笔记')
     expect(document.querySelector('.sig-disclosure')).toBeNull()
     expect(text('#cd-reconcile')).not.toContain('专题笔记三情景')
+  }, 30_000)
+
+  it('MSFT（无笔记，综合估值与研究情景同一套）：只有一套，不提示两套，也不称原研究情景', async () => {
+    await ready('/research-notes/us/MSFT')
+    expect(document.querySelector('.cd-scenarios__other')).toBeNull()
+    expect(text('.sig-source')).toMatch(/研究情景 · \d{4}-\d{2}-\d{2}/)
+    expect(document.body.textContent).not.toMatch(/原研究(三)?情景|两套各自保留/)
+    expect(text('.cd-scenarios, .sig-table, .cc-levels, #cd-reconcile, #company-scenarios')).not.toContain('专题笔记')
   }, 30_000)
 
   it('cn:688981（笔记只指 H 股）：本页 A 股不套笔记情景', async () => {

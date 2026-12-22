@@ -15,7 +15,7 @@ import { CompanySources } from '../features/research-hub/CompanySources.tsx'
 import KeyMetricsTable from '../components/research/KeyMetricsTable'
 import SecurityUnit from '../components/research/SecurityUnit'
 import { lynchPeAsOfLabel } from '../components/research/LynchMetrics'
-import { isPausedScenarioChange, noteSourceLabel, pickScenarioTriple, researchSourceLabel, resolveHeaderScenarioBundle, resolvePageScenarios, scenarioModelConflict } from '../components/research/scenarioPrices'
+import { isPausedScenarioChange, noteSourceLabel, pickScenarioTriple, oneSetLabel, researchSourceLabel, resolveHeaderScenarioBundle, resolvePageScenarios, sameModelSet, scenarioModelConflict } from '../components/research/scenarioPrices'
 import { noteMethodLabel, noteOverrideFor } from '../data/noteOverrides'
 import { collectTocItems, CompanyDetailToc, type TocItem } from '../components/research/CompanyDetailToc'
 import { toneOf } from '../data/notionNotes'
@@ -208,17 +208,20 @@ export default function CompanyDetail(): JSX.Element {
   const researchDate = researchDateOf(company.marketRefresh?.originalAsOf ?? company.asOf)
   const scenarioAsOf = researchDate?.date
   const freshness = reportDates.of(company)
-  const researchLabel = researchSourceLabel(scenarioAsOf)
   const firstCoverage = company.researchReport?.startsWith('research/coverage-2026-12-17/')
   const cnRevalued = company.researchReport?.startsWith('research/cn-valuation-2026-12-17/')
   const researchScenarios = company.scenarios ?? scenRowScenarios
+  // 综合估值与研究情景三档相同：全页按一套展示，用同一个名称
+  const oneSet = sameModelSet({ valuation: company.valuation, scenarios: company.scenarios, scenRows, currency: quoteCurrency || company.marketRefresh?.currency })
+  const researchLabel = (oneSet ? oneSetLabel : researchSourceLabel)(scenarioAsOf)
   // 页面下方唯一一套情景：专题笔记给了情景价时用笔记三档（与头部情景卡同一套），原研究情景只留一行披露
-  const pageScen = resolvePageScenarios({ note, research: researchScenarios, researchAsOf: scenarioAsOf, currency: quoteCurrency || company.marketRefresh?.currency })
+  const pageScen = resolvePageScenarios({ note, research: researchScenarios, researchAsOf: scenarioAsOf, currency: quoteCurrency || company.marketRefresh?.currency, oneSet })
   // 研究早于最近财报：评级与情景各按自己的来源（原研究或专题笔记）判断，过期的只展示、不计方向
   const outdated = {
     rating: outdatedReason(freshness, note?.rating ? note.noteDate : undefined),
     scenario: outdatedReason(freshness, pageScen.source === 'note' ? pageScen.asOf : undefined),
   }
+  const researchOutdated = outdatedReason(freshness)
   const pool = [...company.next, ...company.thesis, ...company.risk, ...activeMetrics.map(([l, v]) => `${l}：${v}`)]
   const pick = (re: RegExp): string | undefined => pool.find(t => re.test(t))
   const dz = company.discipline
@@ -314,6 +317,7 @@ export default function CompanyDetail(): JSX.Element {
       scenariosAsOf: pageScen.asOf,
       scenariosKind: pageScen.source === 'note' ? 'note-scenarios' : 'research-scenarios',
       scenariosDetail: pageScen.bar ? `2:1 研究门槛 ${pageScen.bar}` : undefined,
+      scenariosSameAsValuation: oneSet && pageScen.source === 'research',
       autoDcf,
       dcfRecord: progress.dcf ? { price: progress.dcf.price, currency: progress.dcf.currency, savedAt: progress.dcf.savedAt } : undefined,
       workbench: progress.valuation,
@@ -321,6 +325,8 @@ export default function CompanyDetail(): JSX.Element {
     }).map(s => (
       s.kind === 'dcf-auto' && dcfExcluded ? { ...s, unreliable: `不参与（${dcfExcluded.short}）` }
         : (s.kind === 'research-scenarios' || s.kind === 'note-scenarios') && outdated.scenario ? { ...s, unreliable: `不参与（${outdated.scenario}）` }
+          // 综合估值沿用原研究的倍数或盈利假设：原研究过期时一样不计权
+          : s.kind === 'research-valuation' && researchOutdated ? { ...s, unreliable: `不参与（${researchOutdated}）` }
           : s)),
     { price, currency: quoteCurrency || company.marketRefresh?.currency || company.valuation?.currency || null, today },
   )
@@ -391,7 +397,7 @@ export default function CompanyDetail(): JSX.Element {
         <CompanyDetailToc items={tocItems} root={mainRef.current} />
         <div className="cd-main" ref={mainRef}>
           <ResearchBrief key={company.market + ':' + company.code} market={company.market}
-            researchDate={scenarioAsOf} priceDate={priceAge?.date}
+            researchDate={scenarioAsOf} oneSet={oneSet} priceDate={priceAge?.date}
             unverified={company.marketRefresh?.tradability === 'unverified'}
             valuation={company.valuation} decision={lastDecision} localError={!!cand.localError} today={today} />
           <section id="cd-group-conclusion" className="cd-group cd-group--conclusion" data-cd-group data-cd-title="研究结论" aria-labelledby="cd-group-conclusion-title">
@@ -416,6 +422,7 @@ export default function CompanyDetail(): JSX.Element {
                 ? '本次深度研究核对了公司披露、股本和现金流。报告列出每股测算、三种情景、主要反证和原件位置。预测与估值仍待后续财报验证。'
                 : (company.market === 'hk' || company.market === 'adr') && company.researchReport ? '已逐家核读公司业绩原件并补充新行情，报告列明来源、旧结论修正及待补证据。部分公司有数值敏感性草案；两种独立估值、现金与股本桥接仍待补，旧评级和价位不作为当前结论。' : company.researchReport ? '已按公司核对财报与现金流，完整报告列明来源、旧结论调整及待补证据。估值假设尚未认证；林奇分类仍为此前的程序化筛选结果。' : '本轮已补充公司公告；证据分为公告原件、公告转载及待核实；旧情景价值的认证状态以本轮结论为准。“上轮”指标保留历史口径，林奇分类仍为此前的程序化筛选结果。'}</p>}
               <a href={`${import.meta.env.BASE_URL}${company.researchReport ?? (company.market === 'cn' ? CN_REPORT : SP500_REPORT)}`} target="_blank" rel="noreferrer" className="rn-link">查看本轮完整报告与一手来源</a>
+              {company.previousReport && <> · <a href={`${import.meta.env.BASE_URL}${company.previousReport}`} target="_blank" rel="noreferrer" className="rn-link">上一轮复核报告（存档）</a></>}
             </Card>
           )}
           {company.auto && (company.thesisSource && !company.reviewed ? (
@@ -586,7 +593,7 @@ export default function CompanyDetail(): JSX.Element {
               : '情景价 = 正常化 EPS × 合理倍数，为研究假设，不是目标价；概率与期望收益如有，也不是历史回测胜率。'}</p>
           </Card>
 
-          <CompanyValuationDetail company={company} note={note} />
+          <CompanyValuationDetail company={company} note={note} oneSet={oneSet && pageScen.source === 'research'} />
           <div id="cd-quick-dcf" data-cd-title="快速 DCF（简版）">
             <QuickDcf market={company.market} code={company.code} name={company.name} price={dcfPrice} priceDate={priceAge?.date} />
           </div>
@@ -659,7 +666,7 @@ export default function CompanyDetail(): JSX.Element {
           )}
 
           <Card id="cd-asof" title="数据口径">
-            <p className="rn-text">{displayMissing(company.asOf)}</p>
+            <p className="rn-text">{displayMissing(oneSet ? company.asOf.replace('。原研究：', '。研究：') : company.asOf)}</p>
             {company.url && (
               <a href={company.url} target="_blank" rel="noreferrer" className="rn-back">
                 <ExternalLink size={14} aria-hidden="true" /> 在 Notion 查看完整研究页

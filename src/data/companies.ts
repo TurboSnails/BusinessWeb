@@ -74,6 +74,7 @@ export interface Company {
   auto?: boolean // 程序化研究页：数值部分由脚本按统一规则计算，定性部分为简述
   reviewed?: boolean // 程序化页经人工用最新公告复核过（见指标表「人工复核」行）
   researchReport?: string // 当前复核报告，相对站点根路径
+  previousReport?: string // 上一轮复核报告（被新研究接管时保留），相对站点根路径
   evidenceReview?: {
     question: string
     finding: string

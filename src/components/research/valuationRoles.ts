@@ -6,9 +6,9 @@ import { autoDcfExclusion } from '../../features/dcf/participation'
 import { outdatedReason, type ReportFreshness } from '../../features/signals/reportFreshness'
 import { formatMoneyAmount, pickScenarioTriple, type HeaderScenarioBundle, type PageScenarioSet, type ParsedScenario } from './scenarioPrices'
 
-export type ValuationRoleKind = 'adopted' | 'pending' | 'expired' | 'reference' | 'excluded' | 'own'
+export type ValuationRoleKind = 'adopted' | 'check' | 'pending' | 'expired' | 'reference' | 'excluded' | 'own'
 export const ROLE_LABEL: Record<ValuationRoleKind, string> = {
-  adopted: '当前采用', pending: '待核，未采用', expired: '已过期', reference: '仅参考', excluded: '不参与', own: '本人估算',
+  adopted: '当前采用', check: '在用，待核对', pending: '待核，未采用', expired: '已过期', reference: '仅参考', excluded: '不参与', own: '本人估算',
 }
 export interface ValuationRole {
   key: 'note' | 'valuation' | 'research' | 'dcf'
@@ -19,6 +19,8 @@ export interface ValuationRole {
   /** 基准价相对现价，如「高于现价 28%」 */
   gap?: string
   note: string
+  /** 综合估值与研究情景同一套 */
+  oneSet?: boolean
 }
 
 const pointOf = (p: ParsedScenario | undefined): number | undefined => (p?.kind === 'point' ? p.value : undefined)
@@ -34,7 +36,7 @@ function valuationNote(v: CompanyValuation | undefined, outdated: boolean): stri
   const parts = [
     value?.kind === 'future' ? `推算到 ${value.date ?? '未来'} 的情景价，未折现`
       : value?.kind === 'undated' ? '没有兑现日期，不能当作今天的合理价' : '',
-    outdated ? '倍数或盈利假设来自财报前的研究，用前先核对' : '',
+    outdated ? '倍数或盈利假设来自财报前的研究，用前先核对；估值对账不计权' : '',
   ].filter(Boolean)
   return parts.join('；') || '页首情景卡用这套'
 }
@@ -58,7 +60,8 @@ export function valuationRoles(input: {
     out.push({ key: 'note', role: freshness.kind === 'stale' ? 'expired' : 'adopted', ...head,
       note: !bundleBase ? '只给评级，不给情景价' : freshness.kind === 'stale' ? '笔记早于最近财报，只作参考，不计入信号方向' : '页首、决策信号和 K 线都用这套' })
   } else if (bundle.source === 'valuation') {
-    out.push({ key: 'valuation', role: 'adopted', ...head, note: valuationNote(valuation, researchOutdated) })
+    out.push({ key: 'valuation', role: researchOutdated ? 'check' : 'adopted', ...head,
+      ...(bundle.oneSet ? { oneSet: true, note: `页首、决策信号和 K 线都用这套；${valuationNote(valuation, researchOutdated)}`.replace('；页首情景卡用这套', '') } : { note: valuationNote(valuation, researchOutdated) }) })
   } else if (bundle.source === 'valuation-unreliable') {
     out.push({ key: 'valuation', role: 'pending', ...head, note: (bundle.unreliableReasons ?? []).map(r => r.short).join('；') || '估值输入待核' })
   }
@@ -96,5 +99,5 @@ const WHY: Record<ValuationRole['key'], string> = {
 /** 为什么几套数不同；不足两套给了价时返回 undefined */
 export function rolesWhy(roles: readonly ValuationRole[]): string | undefined {
   const priced = roles.filter(r => r.base)
-  return priced.length < 2 ? undefined : `数值不同，是因为算法和日期不同：${priced.map(r => WHY[r.key]).join('，')}。本站不取平均。`
+  return priced.length < 2 ? undefined : `数值不同，是因为算法和日期不同：${priced.map(r => (r.oneSet ? '研究情景用未来盈利预测乘研究倍数' : WHY[r.key])).join('，')}。本站不取平均。`
 }

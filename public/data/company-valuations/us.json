@@ -71719,7 +71719,7 @@
         {
           "name": "PE",
           "applicable": true,
-          "reason": "盈利刚恢复，用 GAAP 市盈率，倍数偏高且敏感。没有折现，没有计入收购。",
+          "reason": "盈利刚恢复，用 GAAP 市盈率，倍数偏高且敏感。没有折现，没有计入收购；若全年并表，GAAP 每股盈利约少三分之一，情景价按同样倍数也约少三分之一。",
           "formula": "每股盈利 × PE × 汇率。报表和报价均用 USD。",
           "inputs": {
             "fiscalYear": "FY2028",
@@ -71739,7 +71739,9 @@
           "sourceIds": [
             "filing-1",
             "filing-2",
-            "filing-3"
+            "filing-3",
+            "filing-4",
+            "filing-5"
           ],
           "values": [
             61.6,
@@ -71766,15 +71768,15 @@
           "sourceIds": []
         }
       ],
-      "quality": "增长已经兑现，每股价值要等收购条款落定。",
+      "quality": "增长已经兑现，收购的股数和对价也已公布，剩下看投票、审批和协同能不能兑现。",
       "pricing": "收入假设 155 / 210 / 235 亿美元，非 GAAP 净利率 32% / 35.5% / 37%，再每股扣约 2.2–2.4 美元摊销和股权激励。四季度指引两种口径每股差 0.58 美元。",
       "expectations": "若期末股价与报价相同，按基准 34 倍 PE 反推，每股盈利需达到 5.144 USD。基准假设为 5.6，均非市场一致预期。",
-      "risk": "最大反证：主要定制项目推迟或转给别家。 数据中心收入环比下滑。 Lumentum 交易摊薄或审批失败，公告列有高额终止费。",
+      "risk": "最大反证：主要定制项目推迟或转给别家。 数据中心收入环比下滑。 Lumentum 交易摊薄或审批失败。若因反垄断审批未过而终止，Marvell 最多要付 32 亿美元。",
       "assumptions": [
         "2028 财年（2027 年 2 月至 2028 年 1 月底，最接近 2027 年底）GAAP 摊薄每股盈利，9.4–9.5 亿股，不含 Lumentum",
         "报表和报价均用 USD。",
         "收入 155 亿美元，低于四季度指引年化水平。定制项目推迟。",
-        "收入 210 亿美元，略低于管理层目标。",
+        "收入 210 亿美元，在管理层内部预测 200 亿和电话会转述的 220 亿之间。",
         "收入 235 亿美元，定制和光互连都超预期。"
       ],
       "missing": [
@@ -71790,7 +71792,7 @@
         {
           "id": "filing-2",
           "title": "Marvell 2027 财年三季度业绩公告",
-          "url": "https://investor.marvell.com/news-events/press-releases",
+          "url": "https://www.sec.gov/Archives/edgar/data/1835632/000110465926133339/tm2630963d1_ex99-1.htm",
           "asOf": "2026-12-01"
         },
         {
@@ -71798,6 +71800,18 @@
           "title": "Lumentum 合并协议公告（8-K）",
           "url": "https://www.sec.gov/Archives/edgar/data/0001835632/000119312526442717/d352474d8k.htm",
           "asOf": "2026-11-01"
+        },
+        {
+          "id": "filing-4",
+          "title": "Marvell 与 Lumentum 合并文件修订版（S-4/A）",
+          "url": "https://www.sec.gov/Archives/edgar/data/1835632/000110465926138474/tm2630233-6_s4a.htm",
+          "asOf": "2026-12-17"
+        },
+        {
+          "id": "filing-5",
+          "title": "Marvell 与 Lumentum 合并文件（S-4）",
+          "url": "https://www.sec.gov/Archives/edgar/data/1835632/000110465926133358/tm2630233-1_s4.htm",
+          "asOf": "2026-12-01"
         },
         {
           "id": "quote",

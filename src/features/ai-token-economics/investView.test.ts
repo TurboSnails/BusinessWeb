@@ -67,8 +67,9 @@ describe('投资建议数据', () => {
     for (const c of COMPANIES.filter(c => c.market)) expect(have.has(`${c.market}:${c.code}`), c.code).toBe(true)
     expect(detailHref(COMPANIES.find(c => c.code === 'NVDA')!)).toBe('/research-notes/us/NVDA')
     expect(detailHref(COMPANIES.find(c => c.code === 'TSM')!)).toBe('/research-notes/adr/TSM')
-    expect(detailHref(COMPANIES.find(c => c.code === 'CBRS')!)).toBeUndefined()
-    expect(COMPANIES.filter(c => !c.market).map(c => c.code)).toEqual(['CBRS', 'ANT', 'OpenAI', 'SNOW', 'MDB'])
+    expect(detailHref(COMPANIES.find(c => c.code === 'CBRS')!)).toBe('/research-notes/adr/CBRS')
+    expect(detailHref(COMPANIES.find(c => c.code === 'SNOW')!)).toBeUndefined()
+    expect(COMPANIES.filter(c => !c.market).map(c => c.code)).toEqual(['ANT', 'OpenAI', 'SNOW', 'MDB'])
   })
 
   it('情景价：基准高于悲观；观点日的估值状态与裁决文字一致（NVDA 跌破悲观价、MSFT 恰好 2:1）', () => {
@@ -81,6 +82,10 @@ describe('投资建议数据', () => {
     expect(at('PANW').kind).toBe('above')
     expect(at('ARM').kind).toBe('above')
     expect(at('GOOGL').kind).toBe('none')
+    // CBRS 已有站内估值初稿，不再写「无站内模型」；赔率远不到 2:1
+    expect(at('CBRS').kind).toBe('r')
+    expect(at('CBRS').r).toBeLessThan(1)
+    expect(COMPANIES.find(c => c.code === 'CBRS')!.valuation).not.toContain('无站内模型')
     expect(at('LRCX').r).toBeGreaterThan(2)
     expect(COMPANIES.filter(c => c.ratioUnreliable).map(c => c.code)).toEqual(['SMCI'])
   })

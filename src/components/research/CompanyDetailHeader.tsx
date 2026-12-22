@@ -9,10 +9,12 @@ import { ValuationRolesPanel } from './HeaderStatus'
 import type { ValuationRole } from './valuationRoles'
 import {
   noteSourceLabel,
+  oneSetLabel,
   pickScenarioTriple,
   priceLabelAlign,
   researchSourceLabel,
   resolveHeaderScenarioBundle,
+  sameModelSet,
   scenarioExtent,
   type ParsedScenario,
   type PriceLabelAlign,
@@ -26,6 +28,8 @@ export type CompanyDetailMetaDates = {
   checkedAt?: string
   scenarioAsOf?: string
   researchAsOf?: string
+  /** 全页只有一套情景时写「研究日期」，不称「原研究」 */
+  oneSet?: boolean
   priceAgeDays?: number
   priceAgeStale?: boolean
 }
@@ -249,7 +253,7 @@ function MetaLine({ meta }: { meta?: CompanyDetailMetaDates }): JSX.Element | nu
     const age = meta.priceAgeDays === 0 ? '今天' : `${meta.priceAgeDays} 天前`
     parts.push(`价格锚点距今 ${age}`)
   }
-  if (researchAsOf) parts.push(`${meta.researchBasis === 'pricing' ? '研究定价日' : '原研究日期'} ${researchAsOf}`)
+  if (researchAsOf) parts.push(`${meta.researchBasis === 'pricing' ? '研究定价日' : meta.oneSet ? '研究日期' : '原研究日期'} ${researchAsOf}`)
   if (!parts.length) return null
   return (
     <p className={meta.priceAgeStale ? 'cd-meta-line is-stale' : 'cd-meta-line'} role="status">
@@ -280,21 +284,18 @@ export default function CompanyDetailHeader(props: CompanyDetailHeaderProps): JS
     note,
     companyRating,
   })
-  const researchLabel = researchSourceLabel(metaDates?.researchAsOf || metaDates?.scenarioAsOf)
+  // 综合估值与研究情景三档相同时全页只有一套：同一个名称，不提示两套并存
+  const oneSet = sameModelSet({ valuation, scenarios, scenRows, currency })
+  const researchLabel = (oneSet ? oneSetLabel : researchSourceLabel)(metaDates?.researchAsOf || metaDates?.scenarioAsOf)
   const ratingLabel = note?.rating ? noteSourceLabel(note) : researchLabel
   const researchTriple = pickScenarioTriple(scenarios, scenRows, currency)
   const researchDrawable = [researchTriple.bear, researchTriple.base, researchTriple.bull].some(e => e && e.parsed.kind !== 'none')
-  const sameAsResearch = (['bear', 'base', 'bull'] as const).every(k => {
-    const a = bundle.triple[k]?.parsed
-    const b = researchTriple[k]?.parsed
-    return a?.kind === 'point' && b?.kind === 'point' && Math.abs(a.value - b.value) < 0.005
-  })
   // 头部用综合估值、页面下方用原研究情景时，提示两套数并存（不合并、不改数值）。
   // 专题笔记给了情景价时页面下方也改用笔记三档（resolvePageScenarios，同一条件），只剩一套，不再提示；
   // 笔记不估值（卡内无三档）而下方仍有原研究情景时照旧提示。
   const noteDrivesPage = bundle.source === 'note' && !!bundle.triple.base
   const timing = bundle.source.startsWith('valuation') ? valuation?.value : undefined
-  const otherModelNote = !sameAsResearch && (bundle.source.startsWith('valuation') || (bundle.source === 'note' && !noteDrivesPage)) && researchDrawable
+  const otherModelNote = !(oneSet && bundle.source.startsWith('valuation')) && (bundle.source.startsWith('valuation') || (bundle.source === 'note' && !noteDrivesPage)) && researchDrawable
     ? `下方决策信号汇总、K 线图例与研究价位刻度用${researchLabel}，数值与本卡不同，两套各自保留。`
     : undefined
   const otherLine = otherModelNote && <p className="cd-meta-line cd-scenarios__other" data-research-source={researchLabel}>{otherModelNote}</p>
@@ -333,7 +334,7 @@ export default function CompanyDetailHeader(props: CompanyDetailHeaderProps): JS
 
       {freshnessNotice}
       <ValuationRolesPanel roles={valuationRoles} footer={otherLine} />
-      <MetaLine meta={metaDates} />
+      <MetaLine meta={metaDates && { ...metaDates, oneSet }} />
       {timing?.kind === 'future' && <p className="cd-meta-line">情景日期 {timing.date} · 未折现，价差不代表当前折价。</p>}
       {timing?.kind === 'undated' && <p className="cd-meta-line">兑现日未确定 · 仅展示参数变化对价格的影响，不参与现值判断。</p>}
 
