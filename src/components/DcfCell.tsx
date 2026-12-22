@@ -2,6 +2,7 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 import { dcfLink, dcfOf, type ToolSources } from '../features/candidates/links'
 import type { CandidateMarket } from '../features/candidates/validation'
+import { autoDcfExclusion } from '../features/dcf/participation'
 import { DCF_FILTERS, type DcfFilterId } from '../features/dcf/filter'
 import { fmtNum, fmtPct } from '../utils/format'
 import '../styles/research.css'
@@ -27,18 +28,20 @@ export function DcfCell({ market, code, name, price, tools }: { market: Candidat
   if (dcf.price == null) return <Link className="rn-dcf is-na" to={to} aria-label={`DCF ${code} ${NOT_APPLICABLE[dcf.status ?? ''] ?? '未得合理价'}`}>{NOT_APPLICABLE[dcf.status ?? ''] ?? '未得合理价'}</Link>
   const savedOnly = dcf.source === 'mine' && dcf.currentFresh !== true
   const tag = savedOnly ? '保存时' : dcf.source === 'mine' ? '我的' : '自动'
-  const buy = dcf.buyBelow != null && dcf.current != null && dcf.current <= dcf.buyBelow
+  // 偏离现价过大的自动 DCF 不作贵贱判断：中性色、不提示买入价
+  const excluded = autoDcfExclusion(dcf)
+  const buy = !excluded && dcf.buyBelow != null && dcf.current != null && dcf.current <= dcf.buyBelow
   // 低可信度自动 DCF 与缺新鲜现价的本人记录都用中性色，不暗示当前贵贱
   const low = dcf.source === 'auto' && dcf.credibility === 'low'
   const title = savedOnly
     ? `本人保存于 ${dcf.savedAt?.slice(0, 10) ?? ''}，合理价 ${fmtNum(dcf.price)}，显示保存时安全边际；待取得同币种新鲜现价后重算`
     : dcf.source === 'mine'
       ? `本人保存于 ${dcf.savedAt?.slice(0, 10) ?? ''}，合理价 ${fmtNum(dcf.price)}${dcf.current ? `，按最新价 ${dcf.current} 计算` : '（未取得最新价，沿用保存时）'}`
-      : `按公开财报默认假设，合理价 ${fmtNum(dcf.price)}，买入参考 ${fmtNum(dcf.buyBelow)}，现价 ${dcf.current ?? '—'}${low ? '；现金流不稳定，可信度低，仅供参考' : ''}；点击查看与调整`
+      : `按公开财报默认假设，合理价 ${fmtNum(dcf.price)}，买入参考 ${fmtNum(dcf.buyBelow)}，现价 ${dcf.current ?? '—'}${low ? '；现金流不稳定，可信度低，仅供参考' : excluded ? `；${excluded.reason}，不参与判断` : ''}；点击查看与调整`
   return (
-    <Link className={`rn-dcf ${low || savedOnly ? 'is-na' : dcf.mos == null ? '' : dcf.mos >= 0 ? 'is-good' : 'is-bad'}`} to={to} title={title}
-      aria-label={`DCF ${code} ${tag} 安全边际 ${dcf.mos == null ? '未知' : pct(dcf.mos)}${low ? ' 可信度低' : ''}`}>
-      <span className="rn-dcf__tag">{tag}</span>{dcf.mos == null ? '—' : pct(dcf.mos)}{low ? <span className="rn-dcf__low">低可信</span> : buy ? <span className="rn-dcf__buy">低于买入价</span> : null}
+    <Link className={`rn-dcf ${excluded || savedOnly ? 'is-na' : dcf.mos == null ? '' : dcf.mos >= 0 ? 'is-good' : 'is-bad'}`} to={to} title={title}
+      aria-label={`DCF ${code} ${tag} 安全边际 ${dcf.mos == null ? '未知' : pct(dcf.mos)}${low ? ' 可信度低' : excluded ? ' 不参与判断' : ''}`}>
+      <span className="rn-dcf__tag">{tag}</span>{dcf.mos == null ? '—' : pct(dcf.mos)}{low ? <span className="rn-dcf__low">低可信</span> : excluded ? <span className="rn-dcf__low">不参与</span> : buy ? <span className="rn-dcf__buy">低于买入价</span> : null}
     </Link>
   )
 }
