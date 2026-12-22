@@ -133,6 +133,16 @@ export function fcfPeriods(item: PrefillItem): { label: string; fcf: number; sbc
   return out.slice(0, AUTO_RULES.fcfYears);
 }
 
+/**
+ * 首尾两个财年之间隔了几年。52/53 周财年会有相邻两年同标一个年份（年末落在 1 月 1 日与 12 月 31 日），
+ * 按标签相减会少算一年、把增速算高；同标时把较早那年及更早的各年往前顺一年。缺失的年份照常计入间隔。
+ */
+export function fiscalSpan(labels: readonly string[]): number {
+  let prev = Number(labels[0]);
+  for (const label of labels.slice(1)) prev = Math.min(Number(label), prev - 1);
+  return Number(labels[0]) - prev;
+}
+
 export function deriveAutoFill(item: PrefillItem, riskFree: PrefillLibrary["riskFree"]): AutoFill {
   const values: AutoFill["values"] = {}, sources: AutoFill["sources"] = {}, notes: string[] = [...(item.notes ?? [])], method: AutoFill["method"] = [];
   const set = (field: AutoField, value: number | null, source: string, asYi = true) => {
@@ -179,7 +189,7 @@ export function deriveAutoFill(item: PrefillItem, riskFree: PrefillLibrary["risk
   // ---- 五年成长率：营收复合增速，封顶 15%、不低于 0 ----
   const revs = item.years.filter(([, r]) => r != null && r > 0)
   if (revs.length >= 3) {
-    const span = Number(revs[0][0]) - Number(revs[revs.length - 1][0])
+    const span = fiscalSpan(revs.map(([fy]) => fy))
     const cagr = ((revs[0][1]! / revs[revs.length - 1][1]!) ** (1 / span) - 1) * 100
     const g = round(clamp(cagr, AUTO_RULES.growthFloor, AUTO_RULES.growthCap), 0.5)
     set("growth", g, `近${span}年营收复合增速 ${fmt(cagr)}%${cagr > AUTO_RULES.growthCap ? `，按上限 ${AUTO_RULES.growthCap}%` : cagr < 0 ? "，下滑按 0%" : ""}`, false)
