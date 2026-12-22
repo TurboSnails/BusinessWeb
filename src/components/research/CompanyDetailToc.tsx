@@ -17,9 +17,16 @@ function scrollToId(id: string): void {
   el.scrollIntoView({ behavior: preferReducedMotion() ? 'auto' : 'smooth', block: 'start' })
 }
 
-export function CompanyDetailToc({ items, root }: { items: TocItem[]; root?: HTMLElement | null }): JSX.Element | null {
+export function CompanyDetailToc({ items, root, currentGroup, onJump = scrollToId }: {
+  items: TocItem[]
+  root?: HTMLElement | null
+  /** 当前显示的标签；高亮项不在其中时只高亮这一组 */
+  currentGroup?: string
+  /** 页面有标签和折叠时由页面负责切换与定位 */
+  onJump?: (id: string) => void
+}): JSX.Element | null {
   const leaves = items.filter(i => i.level !== 'group')
-  const [active, setActive] = useState<string>(leaves[0]?.id ?? '')
+  const [seen, setActive] = useState<string>(leaves[0]?.id ?? '')
 
   useEffect(() => {
     if (!items.length) return
@@ -42,7 +49,9 @@ export function CompanyDetailToc({ items, root }: { items: TocItem[]; root?: HTM
 
   if (!items.length) return null
 
-  const activeGroup = items.find(i => i.id === active)?.group
+  const seenGroup = items.find(i => i.id === seen)?.group
+  const active = currentGroup && seenGroup !== currentGroup ? '' : seen
+  const activeGroup = currentGroup ?? seenGroup
   const link = (item: TocItem, on: boolean): JSX.Element => (
     <a
       href={`#${item.id}`}
@@ -50,8 +59,8 @@ export function CompanyDetailToc({ items, root }: { items: TocItem[]; root?: HTM
       aria-current={on && item.level !== 'group' ? 'location' : undefined}
       onClick={e => {
         e.preventDefault()
-        scrollToId(item.id)
-        setActive(item.level === 'group' ? (leaves.find(l => l.group === item.id)?.id ?? active) : item.id)
+        onJump(item.id)
+        setActive(item.level === 'group' ? (leaves.find(l => l.group === item.id)?.id ?? seen) : item.id)
         // 窄屏目录是折叠面板：跳转后收起，避免挡住正文
         e.currentTarget.closest('details')?.removeAttribute('open')
       }}
@@ -109,7 +118,8 @@ export function collectTocItems(root: HTMLElement | null): TocItem[] {
       out.push({ id, label: title, level: 'group' })
       continue
     }
-    const group = card.parentElement?.closest<HTMLElement>('[data-cd-group][id]')?.id
+    // 常驻在标签上方的卡片用 data-cd-in 标明归属哪一组
+    const group = card.getAttribute('data-cd-in') ?? card.parentElement?.closest<HTMLElement>('[data-cd-group][id]')?.id
     out.push(group ? { id, label: title, group } : { id, label: title })
   }
   // 没有任何子项的分组不进目录（避免死链接）

@@ -15,6 +15,8 @@ type BriefProps = {
   decision?: DecisionRecord
   localError: boolean
   today: string
+  /** 页面有标签和折叠时由页面负责切换与定位 */
+  onJump?: (id: string) => void
 }
 
 function horizon(v: BriefProps['valuation']) {
@@ -34,10 +36,10 @@ function jump(id: string) {
   target.scrollIntoView?.({ block: 'start' })
 }
 
-export function ResearchBrief({ market, researchDate, oneSet, priceDate, unverified, valuation, decision, localError, today }: BriefProps) {
+export function ResearchBrief({ market, researchDate, oneSet, priceDate, unverified, valuation, decision, localError, today, onJump = jump }: BriefProps) {
   const [open, setOpen] = useState(false)
   return (
-    <section className="cd-brief" aria-label="个股研究导航">
+    <section className="rf-panel cd-brief" aria-label="个股研究导航">
       <dl>
         <div><dt>{oneSet ? '研究日' : '原研究日'}</dt><dd>{researchDate || '日期待核'}</dd></div>
         <div><dt>行情日</dt><dd>{priceDate || '日期待核'}{unverified && ' · 交易状态待核'}</dd></div>
@@ -45,11 +47,11 @@ export function ResearchBrief({ market, researchDate, oneSet, priceDate, unverif
         <div><dt>估值期限</dt><dd>{horizon(valuation)}</dd></div>
       </dl>
       <nav aria-label="研究资料快捷入口">
-        <button type="button" onClick={() => jump('cd-financial-history')}>财务历史</button>
-        <button type="button" onClick={() => jump('cd-earnings-track')}>财报预期</button>
-        {['us', 'ndx', 'adr'].includes(market) && <button type="button" onClick={() => jump('cd-analyst-ratings')}>机构评级</button>}
-        <button type="button" onClick={() => jump('cd-company-sources')}>一手资料</button>
-        <button type="button" onClick={() => jump('company-valuation')}>估值依据</button>
+        <button type="button" onClick={() => onJump('cd-financial-history')}>财务历史</button>
+        <button type="button" onClick={() => onJump('cd-earnings-track')}>财报预期</button>
+        {['us', 'ndx', 'adr'].includes(market) && <button type="button" onClick={() => onJump('cd-analyst-ratings')}>机构评级</button>}
+        <button type="button" onClick={() => onJump('cd-company-sources')}>一手资料</button>
+        <button type="button" onClick={() => onJump('company-valuation')}>估值依据</button>
         <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}>我的判断 {open ? '−' : '+'}</button>
       </nav>
       {open && <div className="cd-brief__private">

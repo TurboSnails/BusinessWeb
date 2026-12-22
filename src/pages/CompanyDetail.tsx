@@ -1,13 +1,21 @@
-import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
-import { ArrowLeft, ExternalLink, CheckCircle2, AlertTriangle, ArrowRight, CalendarClock } from 'lucide-react'
+import {
+  AlertTriangle, ArrowLeft, ArrowRight, BarChart3, BookOpen, BookOpenCheck, Building2, Calculator, CalendarClock, CandlestickChart, CheckCircle2, ChevronRight,
+  ClipboardCheck, ExternalLink, FileSearch, Gauge, History, Info, Landmark, Layers, LineChart, ListChecks, MessagesSquare, Scale, ShieldAlert, ShieldCheck, Sprout, Table2, Target, TrendingUp, Users,
+} from 'lucide-react'
 import { useCompanyDetailCompanies, useCompanyDetailLynch, lynchFor, Market } from '../data/companies'
 import { usePageSeo } from '../components/RouteSeo'
 import { ratingConflict } from '../features/research/rating'
 import { useThemeResearchRating } from '../features/research/companyRatings'
 import ResearchNotice from '../components/research/ResearchNotice'
-import CompanyDetailHeader from '../components/research/CompanyDetailHeader'
-import CompanyRatings from '../components/research/CompanyRatings'
+import CompanyDetailHeader, { CompanyValuationBasis, type CompanyDetailHeaderProps } from '../components/research/CompanyDetailHeader'
+import CompanyFold from '../components/research/CompanyFold'
+import CompanyTabs, { COMPANY_TABS, tabButtonId, type CompanyTabId } from '../components/research/CompanyTabs'
+import SignalStrip from '../components/research/SignalStrip'
+import { keyFigures } from '../components/research/companyHero'
+import { usePrintAll, useCompanyTabs } from '../components/research/useCompanyTabs'
+import CompanyRatings, { hasCompanyRatings } from '../components/research/CompanyRatings'
 import { ResearchBrief } from '../features/research-hub/ResearchBrief'
 import { FinancialHistory } from '../features/research-hub/FinancialHistory.tsx'
 import { EarningsTrack } from '../features/research-hub/EarningsTrack.tsx'
@@ -29,7 +37,7 @@ import { outdatedReason, STALE_LABEL, researchDateOf } from '../features/signals
 import { useReportDates } from '../features/signals/useReportDates'
 import { autoDcfExclusion } from '../features/dcf/participation'
 import { ReportFreshnessNotice } from '../components/research/HeaderStatus'
-import { valuationRoles } from '../components/research/valuationRoles'
+import { ROLE_LABEL, valuationRoles } from '../components/research/valuationRoles'
 import { ownStage, researchStage } from '../features/signals/maturity'
 import { autoDcfOf, dcfOf, toolProgress } from '../features/candidates/links'
 import SignalSummary from '../components/SignalSummary'
@@ -38,15 +46,15 @@ import { priceAnchorAge } from '../features/dcf/priceAnchor'
 import { buildDcfLink, dcfMarketOf } from '../features/dcf'
 import QuickDcf from '../components/QuickDcf'
 import { CompanyValuationDetail } from '../features/company-valuation/CompanyValuation'
-import { valuationReliability } from '../features/company-valuation/model'
+import { STATUS_LABEL, valuationReliability } from '../features/company-valuation/model'
 import { loadDraft } from '../features/comprehensive-valuation/draft'
 import { companyValuationSources } from '../features/valuation-reconcile/sources'
-import { reconcileValuations } from '../features/valuation-reconcile/reconcile'
+import { GRADE_LABEL, reconcileValuations } from '../features/valuation-reconcile/reconcile'
 import ReconcileCard from '../features/valuation-reconcile/ReconcileCard'
 import { displayMissing } from '../utils/format'
 import { scenarioPriceText, type ScenarioPrice } from '../data/scenarioPrice'
 import { scrubMissing } from '../utils/scrubMissing'
-import { Badge, Card, EmptyState, Page, TableWrap } from '../components/ui'
+import { Card, EmptyState, Page, TableWrap } from '../components/ui'
 import CompanyChartSection from '../features/company-chart/CompanyChartSection'
 import { useEarningsCalendar } from '../features/earnings/loadCalendar'
 import { TIME_LABEL } from '../features/earnings/model'
@@ -54,9 +62,17 @@ import { nextCompanyEvent } from '../features/earnings/nextCompanyEvent'
 import '../styles/research.css'
 import '../styles/company-detail.css'
 import '../styles/company-outline.css'
+import '../styles/refine.css'
+import '../styles/invest-company-refine.css'
 
 const MARKETS: readonly Market[] = ['us', 'cn', 'hk', 'adr', 'ndx']
 const isMarket = (m: string | undefined): m is Market => !!m && (MARKETS as readonly string[]).includes(m)
+
+/** 折叠行上的一句：缺数据的占位不当作结论 */
+const brief = (...parts: (string | false | null | undefined)[]): string | undefined => {
+  const text = parts.filter((p): p is string => !!p && !/\[MISSING\]/.test(p)).join('；')
+  return text || undefined
+}
 
 const confirmedText = (c: boolean | null): string => (c === true ? '已确认' : c === false ? '预估' : '确认未知')
 
@@ -64,7 +80,6 @@ export default function CompanyDetail(): JSX.Element {
   const { market, code } = useParams()
   const navigate = useNavigate()
   const location = useLocation()
-  const { hash } = location
   // 未知市场不回退美股；Router 已解码 code，不再 decodeURIComponent（`%25` 会解出 `%` 并抛 URIError）
   const validMarket = isMarket(market)
   const mk: Market = validMarket ? market : 'us'
@@ -87,21 +102,32 @@ export default function CompanyDetail(): JSX.Element {
 
   // 主题研究库对同一家的评级：与公司库倾向相反时在「信号分歧」里标出，以公司库为准
   const themeRating = useThemeResearchRating(company)
-  const loadedCompanyCode = company?.code
-  useEffect(() => {
-    if (loadedCompanyCode && ['#company-valuation', '#cd-earnings-track'].includes(hash)) {
-      document.getElementById(hash.slice(1))?.scrollIntoView?.()
-    }
-  }, [hash, loadedCompanyCode, mk])
   const mainRef = useRef<HTMLDivElement>(null)
   const [tocItems, setTocItems] = useState<TocItem[]>([])
   useLayoutEffect(() => {
     setTocItems(collectTocItems(mainRef.current))
   }, [company, lynchAll, lynchLoading, lynchFailed])
+  const { tab, selectTab, goTo, depth } = useCompanyTabs(mainRef, !!company)
+  usePrintAll(mainRef)
+  // 展开后才读的内容与各节回报的一句话，都按公司记，换公司不串
+  const companyKey = `${mk}:${code ?? ''}`
+  const [ratingsOpen, setRatingsOpen] = useState('')
+  const [earningsLine, setEarningsLine] = useState({ key: '', text: '' })
+  const [historyLine, setHistoryLine] = useState({ key: '', text: '' })
+  const onEarningsSummary = useCallback((text: string) => setEarningsLine({ key: companyKey, text }), [companyKey])
+  const onHistorySummary = useCallback((text: string) => setHistoryLine({ key: companyKey, text }), [companyKey])
+  // 页内 # 链接统一走标签切换；带修饰键的点击照浏览器默认
+  const onAnchorClick = (e: React.MouseEvent): void => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+    const href = (e.target as Element).closest?.('a')?.getAttribute('href')
+    if (!href?.startsWith('#') || href.length < 2) return
+    e.preventDefault()
+    goTo(href.slice(1))
+  }
 
-  const row = (text: string, accent: string, key: number, warn = false): JSX.Element => (
-    <div key={key} className="rn-check">
-      {warn ? <AlertTriangle size={16} color={accent} aria-hidden="true" /> : <CheckCircle2 size={16} color={accent} aria-hidden="true" />}
+  const row = (text: string, key: number, warn = false): JSX.Element => (
+    <div key={key} className={warn ? 'rn-check is-warn' : 'rn-check'}>
+      {warn ? <AlertTriangle size={16} aria-hidden="true" /> : <CheckCircle2 size={16} aria-hidden="true" />}
       <span>{displayMissing(text)}</span>
     </div>
   )
@@ -125,9 +151,9 @@ export default function CompanyDetail(): JSX.Element {
       to={backTo}
       onClick={e => {
         // 从列表进来：优先 history 返回（保留滚动）；否则落到带原筛选的列表 URL
-        if (fromList && window.history.state && window.history.state.idx > 0) {
+        if (fromList && window.history.state && window.history.state.idx > depth) {
           e.preventDefault()
-          navigate(-1)
+          navigate(-1 - depth)
         }
       }}
       className="rn-back"
@@ -140,7 +166,7 @@ export default function CompanyDetail(): JSX.Element {
     const state = !validMarket ? 'invalid' : loading ? 'loading' : failed ? 'failed' : partial ? 'partial' : 'missing'
     if (state === 'loading') {
       return (
-        <Page variant="reading" title="公司研究">
+        <Page variant="reading" title="公司研究" className="rf">
           {back}
           <div className="rn-detail-skel" role="status" aria-busy="true" aria-label="正在加载公司研究">
             <div className="skeleton-line rn-detail-skel__title" />
@@ -156,7 +182,7 @@ export default function CompanyDetail(): JSX.Element {
     }
     const title = { invalid: '无效的公司地址', failed: '公司数据加载失败', partial: '部分公司数据暂不可用', missing: '未找到该公司' }[state]
     return (
-      <Page variant="reading" title={state === 'invalid' || state === 'missing' ? title : '公司研究'}>
+      <Page variant="reading" title={state === 'invalid' || state === 'missing' ? title : '公司研究'} className="rf">
         {back}
         <EmptyState
           title={title}
@@ -338,84 +364,184 @@ export default function CompanyDetail(): JSX.Element {
   const themeConflict = ratingConflict(rating, themeRating)?.message
   const signalDisclosures = [pageScen.originalLine, outdated.rating && themeConflict && `${themeConflict}；公司库评级早于最近财报，不计入信号分歧`].filter((x): x is string => !!x)
 
+  const extraConflicts = [modelConflict, reconcileConflict, outdated.rating ? undefined : themeConflict].filter((x): x is string => !!x)
+  const conflictCount = signals.conflicts.length + extraConflicts.length
+  const roles = valuationRoles({
+    bundle: headerBundle, valuation: company.valuation, page: pageScen, price,
+    currency: quoteCurrency || company.marketRefresh?.currency, dcf: dcfSummary, freshness,
+  })
+  const headerProps: CompanyDetailHeaderProps = {
+    market: company.market,
+    name: company.name,
+    code: company.code,
+    sector: company.sector,
+    region: company.region,
+    theme: company.theme,
+    rating,
+    note,
+    companyRating: company.libraryRating ?? company.rating,
+    ratingTone: tone,
+    price,
+    unverified: company.marketRefresh?.tradability === 'unverified',
+    currency: quoteCurrency || company.marketRefresh?.currency,
+    scenarios: company.scenarios,
+    scenRows,
+    valuation: company.valuation,
+    marketRefresh: company.marketRefresh,
+    isCandidate: !!candItem,
+    onToggleCandidate: () => cand.toggle(company.market, company.code),
+    candidateLink: cand.localError
+      ? <span className="cd-actions__primary"><span role="alert" className="rn-warn-text">{cand.localError}</span><button type="button" className="rf-btn" onClick={cand.retryLocal}>重试本机保存</button></span>
+      : lastDecision
+        ? <span className="cd-actions__primary"><Link to="/candidates" className="rn-cand">✓ 已候选 · 决策记录 {candItem?.decisions?.length} 条 · 下次检查 {lastDecision.nextCheck}</Link></span>
+        : undefined,
+    valuationHref: `/valuation?market=${mk === 'adr' || mk === 'ndx' ? 'us' : mk}&code=${encodeURIComponent(company.code)}`,
+    dcfHref: buildDcfLink({ company: company.name, code: company.code, researchMarket: mk, price: dcfPrice, priceDate: priceAge?.date }),
+    notesHref: `/research-notes/company/${mk}/${encodeURIComponent(company.code)}/notes`,
+    back,
+    researchTag: !company.auto ? undefined : company.thesisSource && !company.reviewed ? '初筛研究' : company.reviewed ? '程序化研究，已人工复核' : '程序化研究，未复核',
+    freshness,
+    freshnessStatus: reportDates.status,
+    freshnessNotice: <ReportFreshnessNotice freshness={freshness} status={reportDates.status} />,
+    valuationRoles: roles,
+    metaDates: {
+      priceDate: company.marketRefresh?.priceDate || priceAge?.date,
+      checkedAt: company.marketRefresh?.checkedAt,
+      scenarioAsOf,
+      researchAsOf: scenarioAsOf,
+      researchBasis: researchDate?.basis,
+      priceAgeDays: priceAge?.days,
+      priceAgeStale: priceAge?.stale,
+    },
+    nextReport: earningsNext ? {
+      label: earningsNext.dateSource === 'hkex' ? '业绩董事会会议' : '下次财报',
+      date: earningsNext.date,
+      status: confirmedText(earningsNext.confirmed),
+      detail: [
+        earningsNext.time !== 'unknown' && TIME_LABEL[earningsNext.time],
+        earningsNext.asOf && `${earningsNext.carried ? '沿用' : '数据截至'} ${earningsNext.asOf.slice(0, 10)}`,
+      ].filter(Boolean).join(' · ') || undefined,
+      source: `日期来源：${earningsCal?.sources[earningsNext.dateSource]?.label ?? earningsNext.dateSource}`,
+    } : undefined,
+  }
+
+  const figures = keyFigures(activeMetrics)
+  const period = metric(/^财报期/)?.split(/[，；。]/)[0]
+  const paused = !!company.scenarios?.some(x => isPausedScenarioChange(x.change))
+  const oldTag = researchOutdated && researchDate ? `财报前的研究 · ${researchDate.date}` : undefined
+  // 旧情景已停用时，结论里的赔率与价位也是旧的，要当面写明
+  const headlineTag = oldTag ?? (paused ? `旧情景已停用，文中赔率与价位待重估${researchDate ? ` · ${researchDate.date}` : ''}` : undefined)
+  const bulls = [company.bullBear?.bull, ...(company.pros ?? [])].filter((t, i, all): t is string => !!brief(t) && all.indexOf(t) === i).slice(0, 3)
+  const bears = [company.bullBear?.bear, company.cons?.[0], discipline[3][1], ...company.risk].filter((t, i, all): t is string => !!brief(t) && all.indexOf(t) === i).slice(0, 3)
+  const triple = pickScenarioTriple(pageScen.scenarios, null, quoteCurrency || company.marketRefresh?.currency)
+  const tripleText = [['悲观', triple.bear], ['基准', triple.base], ['乐观', triple.bull]]
+    .map(([n, e]) => e && typeof e !== 'string' && e.parsed.kind !== 'none' ? `${n} ${e.display}` : '').filter(Boolean).join(' / ')
+  const scenarioLine = tripleText ? `${tripleText}${outdated.scenario ? '，财报前' : ''}` : paused ? '旧情景待重估，已暂停使用' : '没有可用的情景价'
+  const lead = roles[0]
+  const rolesLine = lead ? `${ROLE_LABEL[lead.role]}：${lead.label.split(' · ')[0]}${lead.base ? `，基准 ${lead.base}` : ''}${lead.gap ? `，${lead.gap}` : ''}` : '没有可用的估值；行情、研究与核验日期'
+  const v = company.valuation
+  const valuationLine = !v ? '尚未加载综合估值记录' : v.value
+    ? `${v.value.primaryMethod}，低 / 基准 / 高 ${[v.value.low, v.value.base, v.value.high].map(n => n.toLocaleString('en-US', { maximumFractionDigits: 2 })).join(' / ')} ${v.currency}${reliability && !reliability.ok ? '，待核' : researchOutdated ? '，假设来自财报前' : ''}`
+    : `${STATUS_LABEL[v.status]}，暂不给数值估值`
+  const dcfLine = dcfSummary?.price != null
+    ? `${dcfSummary.source === 'mine' ? '本人' : '自动'} DCF ${dcfSummary.currency ?? ''} ${dcfSummary.price.toFixed(2)}${dcfExcluded ? `，不参与（${dcfExcluded.short}）` : ''}；填七项算自己的合理价`
+    : '填七项，算自己的合理价和安全边际'
+  const lynchHidden = (company.market === 'hk' || company.market === 'adr') && !!company.researchReport
+  const lynchLine = lynchInfo ? `${lynchInfo.t}，同类关注度${lynchInfo.r}${lynchInfo.m ? `，${lynchInfo.m.l}` : ''}` : lynchStatus === 'loading' ? '分类数据加载中' : lynchStatus === 'failed' ? '分类数据加载失败' : '未覆盖'
+  const earningsText = earningsLine.key === companyKey ? earningsLine.text : earningsNext ? `下次 ${earningsNext.date}（${confirmedText(earningsNext.confirmed)}）` : '事前预期、实际结果与预期差'
+  const historyText = historyLine.key === companyKey ? historyLine.text : '逐年与近四季的营收、利润和现金流'
+  const hasReport = (company.market === 'us' || company.market === 'cn' || company.market === 'hk' || company.market === 'adr') && (company.researchReport || company.metrics.some(([key]) => key === '圆桌复核日期'))
+  const group = (id: CompanyTabId, title: string, children: React.ReactNode): JSX.Element => (
+    <section id={id} role="tabpanel" className="cd-group" data-cd-group data-cd-title={title} aria-labelledby={tabButtonId(id)} hidden={tab !== id}>
+      <h2 id={`${id}-title`} className="cd-group__title">{title}</h2>
+      {children}
+    </section>
+  )
+  const points = (title: string, items: string[], icon: JSX.Element): JSX.Element | null => items.length ? (
+    <section className="rf-panel rf-panel--pad">
+      <h3 className="rf-panel__head">{icon}{title}{oldTag && <span className="rf-sub">{oldTag}</span>}</h3>
+      <ul className="cd-points">{items.map(t => <li key={t}>{displayMissing(t)}</li>)}</ul>
+    </section>
+  ) : null
+
   return scrubMissing(
-    <Page variant="reading" className="rn-page cd-page">
-      <CompanyDetailHeader
-        market={company.market}
-        name={company.name}
-        code={company.code}
-        sector={company.sector}
-        batch={company.batch}
-        region={company.region}
-        theme={company.theme}
-        rating={rating}
-        note={note}
-        companyRating={company.libraryRating ?? company.rating}
-        ratingTone={tone}
-        price={price}
-        currency={quoteCurrency || company.marketRefresh?.currency}
-        scenarios={company.scenarios}
-        scenRows={scenRows}
-        valuation={company.valuation}
-        marketRefresh={company.marketRefresh}
-        isCandidate={!!candItem}
-        onToggleCandidate={() => cand.toggle(company.market, company.code)}
-        candidateLink={cand.localError
-          ? <span className="cd-actions__primary"><span role="alert" className="rn-warn-text">{cand.localError}</span><button type="button" className="tool-btn" onClick={cand.retryLocal}>重试本机保存</button></span>
-          : lastDecision
-            ? <span className="cd-actions__primary"><Link to="/candidates" className="rn-cand">✓ 已候选 · 决策记录 {candItem?.decisions?.length} 条 · 下次检查 {lastDecision.nextCheck}</Link></span>
-            : undefined}
-        valuationHref={`/valuation?market=${mk === 'adr' || mk === 'ndx' ? 'us' : mk}&code=${encodeURIComponent(company.code)}`}
-        dcfHref={buildDcfLink({ company: company.name, code: company.code, researchMarket: mk, price: dcfPrice, priceDate: priceAge?.date })}
-        notesHref={`/research-notes/company/${mk}/${encodeURIComponent(company.code)}/notes`}
-        back={back}
-        freshnessNotice={<ReportFreshnessNotice freshness={freshness} status={reportDates.status} />}
-        valuationRoles={valuationRoles({
-          bundle: headerBundle, valuation: company.valuation, page: pageScen, price,
-          currency: quoteCurrency || company.marketRefresh?.currency, dcf: dcfSummary, freshness,
-        })}
-        metaDates={{
-          priceDate: company.marketRefresh?.priceDate || priceAge?.date,
-          checkedAt: company.marketRefresh?.checkedAt,
-          scenarioAsOf,
-          researchAsOf: scenarioAsOf,
-          researchBasis: researchDate?.basis,
-          priceAgeDays: priceAge?.days,
-          priceAgeStale: priceAge?.stale,
-        }}
-        earningsBadge={earningsNext ? (
-          <Link to="/earnings" className="rn-earnings-badge" title={`日期来源：${earningsCal?.sources[earningsNext.dateSource]?.label ?? earningsNext.dateSource}`}>
-            <CalendarClock size={14} aria-hidden="true" />
-            {earningsNext.dateSource === 'hkex' ? '业绩董事会会议' : '财报日程'} {earningsNext.date}{earningsNext.time !== 'unknown' ? ` ${TIME_LABEL[earningsNext.time]}` : ''}（{confirmedText(earningsNext.confirmed)}）
-            {earningsNext.asOf && ` · ${earningsNext.carried ? '沿用' : '数据截至'} ${earningsNext.asOf.slice(0, 10)}`}
-          </Link>
-        ) : undefined}
-      />
+    <Page className="rf rn-page cd-page">
+      <div className="cd-body" key={companyKey} ref={mainRef} onClick={onAnchorClick}>
+      <CompanyDetailHeader {...headerProps} />
       {cand.message && <p role="alert" className="rn-warn-text">{cand.message}</p>}
 
-      <div className="cd-layout">
-        <CompanyDetailToc items={tocItems} root={mainRef.current} />
-        <div className="cd-main" ref={mainRef}>
-          <ResearchBrief key={company.market + ':' + company.code} market={company.market}
-            researchDate={scenarioAsOf} oneSet={oneSet} priceDate={priceAge?.date}
-            unverified={company.marketRefresh?.tradability === 'unverified'}
-            valuation={company.valuation} decision={lastDecision} localError={!!cand.localError} today={today} />
-          <section id="cd-group-conclusion" className="cd-group cd-group--conclusion" data-cd-group data-cd-title="研究结论" aria-labelledby="cd-group-conclusion-title">
-          <h2 id="cd-group-conclusion-title" className="cd-group__title">研究结论</h2>
-          <div id="cd-signals" data-cd-title="决策信号汇总">
-            <SignalSummary summary={signals} sources={{ rating: `评级依据：${note?.rating ? noteSourceLabel(note) : researchLabel}${outdated.rating ? ` · ${STALE_LABEL}` : ''}`, scenario: `${pageScen.label}${outdated.scenario ? ` · ${STALE_LABEL}` : ''}` }} disclosures={signalDisclosures} extraConflicts={[modelConflict, reconcileConflict, outdated.rating ? undefined : themeConflict].filter((x): x is string => !!x)} stage={researchStage(company)} own={ownStage(!!lastDecision, !!(progress.dcf || progress.valuation))} />
+      <SignalStrip signals={signals.signals} dcf={dcfSummary} outdated={outdated} conflicts={conflictCount} />
+
+      <section id="cd-headline" className="rf-panel rf-panel--pad cd-headline" data-cd-title="一句话结论" data-cd-in="cd-group-conclusion" aria-labelledby="cd-headline-title">
+        <div className="rf-panel__head">
+          <BookOpen className="rf-icon" aria-hidden="true" /><h2 id="cd-headline-title">一句话结论</h2>
+          {headlineTag && <span className="rf-sub"><span className="rf-dot rf-dot--warn" aria-hidden="true" />{headlineTag}</span>}
+        </div>
+        <p className="rf-lead">{displayMissing(company.headline)}</p>
+        {company.certainty && <p className="rf-sub"><strong>确定性：</strong>{company.certainty}</p>}
+        {company.duration && <p className="rf-sub"><strong>增长可持续期限：</strong>{company.duration}</p>}
+        <details className="cd-more">
+          <summary className="summary-plain">{company.ratioNote ? '盈亏比说明与研究完整度' : '研究完整度'} {done}/{completeness.length}<ChevronRight className="rf-chevron" size={14} aria-hidden="true" /></summary>
+          {company.ratioNote && <p className="rf-sub"><strong>盈亏比：</strong>{displayMissing(company.ratioNote)}</p>}
+          <div className="rn-badges" aria-label={`最终返回标准完整度 ${done}/${completeness.length}`}>
+            <span className="rn-inline-label">最终返回标准完整度 {done}/{completeness.length}</span>
+            {completeness.map(([n, ok]) => (
+              <span key={n} className={ok ? 'rn-pill is-done' : 'rn-pill'}>{ok ? '✓' : '○'} {n}</span>
+            ))}
           </div>
-          <ResearchNotice />
-          {(company.market === 'us' || company.market === 'cn' || company.market === 'hk' || company.market === 'adr') && (company.researchReport || company.metrics.some(([key]) => key === '圆桌复核日期')) && (
+        </details>
+      </section>
+
+      <CompanyTabs value={tab} onChange={selectTab} />
+      <div className="cd-layout">
+        <CompanyDetailToc items={tocItems} root={mainRef.current} currentGroup={tab} onJump={goTo} />
+        <div className="cd-main">
+          {group(COMPANY_TABS[0].id, '研究结论', <>
+          {company.auto && (company.thesisSource && !company.reviewed ? (
+            <Card id="cd-auto" className="cd-note" title="初筛研究">
+              <p className="rn-text">下方的经营假设依据公司披露整理，仍需跟踪验证。行情由程序更新，尚未完成独立估值和买入条件核验。</p>
+            </Card>
+          ) : (
+            <Card id="cd-auto" className="cd-note" title={company.reviewed ? '程序化研究页（已人工复核）' : '程序化研究页'}>
+              <p className="rn-text">{company.metrics.some(([key]) => key === '圆桌复核日期') ? '本页源自程序化补全；本轮圆桌已另行核实公告并更正结论，旧模型已暂停认证。旧数值存档不等于逐项一手财务验证，分部占比、正常化估值与完整现金流仍需补齐。' : <>本页的财务数值、估值、三情景与买入区由脚本按统一规则计算（规则见「研究笔记 → 研究标准」），业务描述与行业判断为简述；{company.reviewed ? '已用最新半年报/指引人工复核评级与关键风险（见指标表「人工复核」行），但情景数值仍是脚本结果；' : ''}不含公司特有催化与风险，一手公告、分部占比、一致预期、自由现金流均未取到。结论用于筛选与排序，深度判断需回到公司公告。</>}</p>
+            </Card>
+          ))}
+          {figures.length > 1 && (
+            <section className="rf-panel rf-panel--pad" aria-labelledby="cd-figures-title">
+              <h3 id="cd-figures-title" className="rf-panel__head"><BarChart3 className="rf-icon" aria-hidden="true" />{period ? '本季关键数字' : '关键数字'}{(oldTag || period) && <span className="rf-sub">{oldTag ?? period}</span>}</h3>
+              <dl className="cd-figures">
+                {figures.map((f, i) => {
+                  const up = f.change && !/^[-−]/.test(f.change)
+                  return (
+                    <div key={i} className="rf-metric rf-metric--lg">
+                      <dt className="rf-sub">{f.label}{f.from && <small>{f.from}</small>}</dt>
+                      <dd><b>{f.value}</b>{f.change && <span className={`rf-pill ${up ? 'rf-up' : 'rf-down'}`}>{f.change.replace('-', '−')}</span>}</dd>
+                    </div>
+                  )
+                })}
+              </dl>
+              <a className="rf-link" href="#cd-metrics">全部指标与口径</a>
+            </section>
+          )}
+          {(bulls.length > 0 || bears.length > 0) && (
+            <div className="rf-grid2">
+              {points('看多', bulls, <TrendingUp className="rf-icon" aria-hidden="true" />)}
+              {points('看空与证伪', bears, <ShieldCheck className="rf-icon" aria-hidden="true" />)}
+            </div>
+          )}
+          <CompanyFold title="决策信号汇总" icon={Gauge} defaultOpen={conflictCount > 0} summary={conflictCount ? `有 ${conflictCount} 处信号分歧` : brief(signals.notes[0]) ?? '各信号的结论、依据与方向'}>
+            <div id="cd-signals" data-cd-title="决策信号汇总">
+              <SignalSummary summary={signals} sources={{ rating: `评级依据：${note?.rating ? noteSourceLabel(note) : researchLabel}${outdated.rating ? ` · ${STALE_LABEL}` : ''}`, scenario: `${pageScen.label}${outdated.scenario ? ` · ${STALE_LABEL}` : ''}` }} disclosures={signalDisclosures} extraConflicts={extraConflicts} stage={researchStage(company)} own={ownStage(!!lastDecision, !!(progress.dcf || progress.valuation))} />
+            </div>
+          </CompanyFold>
+          {hasReport && (
+            <CompanyFold title={company.researchReport ? '本轮事实复核与估值初稿' : '本轮公告复核'} icon={FileSearch} summary={brief(company.evidenceReview?.finding) ?? '核对了哪些原件、还缺什么，附完整报告'}>
             <Card id="cd-research-report" title={company.researchReport ? '公司研究 · 本轮事实复核与估值初稿' : '腾讯自选股投研专家团 · 本轮公告复核'}>
               {company.evidenceReview ? <>
                 <p className="rn-text"><strong>{company.evidenceReview.question}</strong></p>
                 <p className="rn-text">{company.evidenceReview.finding}</p>
-                <details className="cd-evidence-review">
-                  <summary>查看复算过程与压力测试</summary>
-                  <p className="rn-text">{company.evidenceReview.reconciliation}</p>
-                  <p className="rn-text">{company.evidenceReview.stress}</p>
-                </details>
+                <p className="rn-text"><strong>复算过程　</strong>{company.evidenceReview.reconciliation}</p>
+                <p className="rn-text"><strong>压力测试　</strong>{company.evidenceReview.stress}</p>
                 <p className="rn-text"><strong>支持改善　</strong>{company.evidenceReview.up}</p>
                 <p className="rn-text"><strong>主要反证　</strong>{company.evidenceReview.down}</p>
               </> : <p className="rn-text">{firstCoverage
@@ -424,71 +550,68 @@ export default function CompanyDetail(): JSX.Element {
               <a href={`${import.meta.env.BASE_URL}${company.researchReport ?? (company.market === 'cn' ? CN_REPORT : SP500_REPORT)}`} target="_blank" rel="noreferrer" className="rn-link">查看本轮完整报告与一手来源</a>
               {company.previousReport && <> · <a href={`${import.meta.env.BASE_URL}${company.previousReport}`} target="_blank" rel="noreferrer" className="rn-link">上一轮复核报告（存档）</a></>}
             </Card>
+            </CompanyFold>
           )}
-          {company.auto && (company.thesisSource && !company.reviewed ? (
-            <Card id="cd-auto" className="rn-card--warn" title="初筛研究">
-              <p className="rn-text">下方的经营假设依据公司披露整理，仍需跟踪验证。行情由程序更新，尚未完成独立估值和买入条件核验。</p>
-            </Card>
-          ) : (
-            <Card id="cd-auto" className="rn-card--warn" title={company.reviewed ? '程序化研究页（已人工复核）' : '程序化研究页'}>
-              <p className="rn-text">{company.metrics.some(([key]) => key === '圆桌复核日期') ? '本页源自程序化补全；本轮圆桌已另行核实公告并更正结论，旧模型已暂停认证。旧数值存档不等于逐项一手财务验证，分部占比、正常化估值与完整现金流仍需补齐。' : <>本页的财务数值、估值、三情景与买入区由脚本按统一规则计算（规则见「研究笔记 → 研究标准」），业务描述与行业判断为简述；{company.reviewed ? '已用最新半年报/指引人工复核评级与关键风险（见指标表「人工复核」行），但情景数值仍是脚本结果；' : ''}不含公司特有催化与风险，一手公告、分部占比、一致预期、自由现金流均未取到。结论用于筛选与排序，深度判断需回到公司公告。</>}</p>
-            </Card>
-          ))}
-          <Card id="cd-headline" className="rn-card--lead" title="一句话结论" label="一句话结论">
-            <p className="rn-lead">{displayMissing(company.headline)}</p>
-            {(company.certainty || company.duration || company.ratioNote) && (
-              <div className="rn-facts">
-                {company.certainty && <div><strong className="rn-strong">确定性：</strong>{company.certainty}</div>}
-                {company.duration && <div><strong className="rn-strong">增长可持续期限：</strong>{company.duration}</div>}
-                {company.ratioNote && <div><strong className="rn-strong">盈亏比：</strong>{displayMissing(company.ratioNote)}</div>}
-              </div>
-            )}
-            <div className="rn-badges" aria-label={`最终返回标准完整度 ${done}/${completeness.length}`}>
-              <span className="rn-inline-label">最终返回标准完整度 {done}/{completeness.length}</span>
-              {completeness.map(([n, ok]) => (
-                <span key={n} className={ok ? 'rn-pill is-done' : 'rn-pill'}>{ok ? '✓' : '○'} {n}</span>
-              ))}
-            </div>
-          </Card>
-          </section>
+          <nav className="rf-panel cd-next-links" aria-label="继续看">
+            {([
+              ['company-scenarios', LineChart, '估值与情景', scenarioLine],
+              ['cd-earnings-track', CalendarClock, '财报预期追踪', earningsText],
+              ['cd-discipline', ClipboardCheck, '纪律、后续验证与数据口径', (paused ? undefined : brief(company.next[0])) ?? (paused ? '价位待重估；含验证日历与口径说明' : '买入纪律、验证日历与口径说明')],
+            ] as const).map(([id, Icon, title, text]) => (
+              <a key={id} className="rf-row" href={`#${id}`}>
+                <span className="rf-mono" aria-hidden="true"><Icon className="rf-icon" /></span>
+                <span className="cd-fold__text"><b>{title}</b><span className="cd-fold__sum">{text}</span></span>
+                <ChevronRight className="rf-chevron" size={16} aria-hidden="true" />
+              </a>
+            ))}
+          </nav>
+          <ResearchBrief market={company.market}
+            researchDate={scenarioAsOf} oneSet={oneSet} priceDate={priceAge?.date}
+            unverified={company.marketRefresh?.tradability === 'unverified'}
+            valuation={company.valuation} decision={lastDecision} localError={!!cand.localError} today={today} onJump={goTo} />
+          <ResearchNotice />
+          </>)}
 
-          <section id="cd-group-business" className="cd-group cd-group--business" data-cd-group data-cd-title="业务与财务" aria-labelledby="cd-group-business-title">
-          <h2 id="cd-group-business-title" className="cd-group__title">业务与财务</h2>
+          {group(COMPANY_TABS[1].id, '业务与财务', <>
+          <CompanyFold title="公司简介与业务分布" icon={Building2} defaultOpen summary={brief(company.segments?.slice(0, 2).filter(r => r.share && r.share !== '—').map(r => `${r.name} ${r.share}`).join('，')) ?? brief(company.profile) ?? '待补充'}>
           <Card id="cd-profile" title="公司简介与业务分布">
             {company.profile ? <p className="rn-text">{displayMissing(company.profile)}</p> : <p className="rn-text">{pending('公司简介')}</p>}
             {company.segments
               ? <DataTable label="业务分布" heads={['业务 / 分部', '占比', '说明']} rows={company.segments.map(r => [r.name, <span className="rn-nowrap">{r.share || '—'}</span>, r.note || ''])} />
               : pending('业务分布')}
           </Card>
+          </CompanyFold>
 
+          <CompanyFold title="优势与缺点" icon={Scale} summary={brief(company.pros?.[0], company.cons?.[0]) ?? '待补充'}>
           <Card id="cd-proscons" title="优势与缺点">
             {company.pros || company.cons ? (
               <>
                 <p className="rn-eyebrow">优势</p>
-                {(company.pros || []).map((t, i) => row(t, 'var(--down)', i))}
+                {(company.pros || []).map((t, i) => row(t, i))}
                 <p className="rn-eyebrow rn-gap">缺点</p>
-                {(company.cons || []).map((t, i) => row(t, 'var(--up)', i, true))}
+                {(company.cons || []).map((t, i) => row(t, i, true))}
               </>
             ) : pending('优缺点')}
           </Card>
+          </CompanyFold>
 
+          <CompanyFold title="行业趋势" icon={Sprout} summary={brief(company.industry?.[0]) ?? '待补充'}>
           <Card id="cd-industry" title="行业趋势">
-            {company.industry ? company.industry.map((t, i) => row(t, 'var(--accent)', i)) : pending('行业趋势')}
+            {company.industry ? company.industry.map((t, i) => row(t, i)) : pending('行业趋势')}
             {company.industry && <p className="rn-footnote">行业趋势含研究者判断，需随最新数据更新。</p>}
           </Card>
-          {(() => {
-            const ly = lynchFor(lynchAll, company)
-            if ((company.market === 'hk' || company.market === 'adr') && company.researchReport) return null
+          </CompanyFold>
+          {!lynchHidden && <CompanyFold title="林奇分类" icon={Layers} summary={lynchLine}>{(() => {
+            const ly = lynchInfo
             if (!ly) {
               const detail = lynchStatus === 'loading' ? '分类数据加载中…'
                 : lynchStatus === 'failed' ? '分类数据加载失败，请稍后刷新重试。'
                 : '该公司未覆盖林奇分类。'
               return <Card id="cd-lynch" title="林奇分类"><p className="rn-text" role="status">{detail}</p></Card>
             }
-            const cls = ly.r === '高' ? 'rn-card--good' : ly.r === '中' ? 'rn-card--lead' : undefined
             const peDay = lynchPeAsOfLabel(ly.peAsOf)
             return (
-              <Card id="cd-lynch" className={cls} title={<>林奇分类：{ly.t}（同类关注度 {ly.r}）{ly.m ? ` · ${ly.m.l}` : ''}</>}>
+              <Card id="cd-lynch" title={<>林奇分类：{ly.t}（同类关注度 {ly.r}）{ly.m ? ` · ${ly.m.l}` : ''}</>}>
                 <p className="rn-text">{displayMissing([...ly.w, ly.v].filter(Boolean).join('；'))}</p>
                 <p className="rn-footnote rn-footnote--top">
                   {ly.pe ? `PE ${ly.pe}×` : 'PE 不适用'}{peDay ? `（${peDay}）` : ''}{ly.g !== null && ly.g !== undefined ? ` · 利润近一年 ${ly.g > 0 ? '+' : ''}${ly.g}%` : ''}{ly.c !== null && ly.c !== undefined ? `（两年年化 ${ly.c > 0 ? '+' : ''}${ly.c}%）` : ''}{ly.peg ? ` · PEG ${ly.peg}` : ''}{ly.ph ? ` · 周期位置：${ly.ph}` : ''}{ly.dy !== null && ly.dy !== undefined ? ` · 股息率 ${ly.dy}%` : ''}
@@ -514,20 +637,26 @@ export default function CompanyDetail(): JSX.Element {
                 )}
               </Card>
             )
-          })()}
-          <EarningsTrack market={company.market} code={company.code} />
-          <FinancialHistory market={company.market} code={company.code} />
+          })()}</CompanyFold>}
+          <CompanyFold title="财报预期追踪" icon={CalendarClock} summary={earningsText}>
+            <EarningsTrack market={company.market} code={company.code} onSummary={onEarningsSummary} />
+          </CompanyFold>
+          <CompanyFold title="财务历史" icon={History} defaultOpen summary={historyText}>
+            <FinancialHistory market={company.market} code={company.code} onSummary={onHistorySummary} />
+          </CompanyFold>
           <CompanySources market={company.market} code={company.code} valuation={company.valuation} />
           {company.metrics.length > 0 && (
+            <CompanyFold title="关键指标" icon={Table2} summary={figures.length ? figures.slice(0, 2).map(f => `${f.label} ${f.value}${f.change ? `（${f.change}）` : ''}`).join('，') : `${company.metrics.length} 项指标、口径与旧研究存档`}>
             <section id="cd-metrics" className="rn-card" aria-label="关键指标" data-cd-title="关键指标">
-              <p className="rn-eyebrow">关键指标</p>
               <SecurityUnit market={company.market} code={company.code} />
               <KeyMetricsTable metrics={company.metrics} market={company.market} />
             </section>
+            </CompanyFold>
           )}
 
+          <CompanyFold title="增长与护城河 / 核心逻辑" icon={BookOpenCheck} summary={brief(company.thesis[0]) ?? '待补充'}>
           <Card id="cd-thesis" title="增长与护城河 / 核心逻辑">
-            {company.thesis.length > 0 ? company.thesis.map((t, i) => row(t, 'var(--down)', i)) : pending('')}
+            {company.thesis.length > 0 ? company.thesis.map((t, i) => row(t, i)) : pending('')}
             {company.thesisSource && (
               <p className="rn-footnote">
                 经营假设依据 <a href={company.thesisSource.url} target="_blank" rel="noopener noreferrer" className="rn-link">
@@ -538,22 +667,24 @@ export default function CompanyDetail(): JSX.Element {
             {company.growth && (
               <>
                 <p className="rn-eyebrow rn-gap">增长来源与持续性</p>
-                {company.growth.map((t, i) => row(t, 'var(--accent)', i))}
+                {company.growth.map((t, i) => row(t, i))}
               </>
             )}
             {company.moat && (
               <>
                 <p className="rn-eyebrow rn-gap">护城河</p>
-                {company.moat.map((t, i) => row(t, 'var(--system-teal)', i))}
+                {company.moat.map((t, i) => row(t, i))}
               </>
             )}
           </Card>
+          </CompanyFold>
+          </>)}
 
-          </section>
-
-          <section id="cd-group-valuation" className="cd-group cd-group--valuation" data-cd-group data-cd-title="估值与情景" aria-labelledby="cd-group-valuation-title">
-          <h2 id="cd-group-valuation-title" className="cd-group__title">估值与情景</h2>
-          <ReconcileCard rec={valuationReconcile} />
+          {group(COMPANY_TABS[2].id, '估值与情景', <>
+          <CompanyFold title="几套估值怎么看" icon={Scale} defaultOpen summary={rolesLine}>
+            <CompanyValuationBasis {...headerProps} />
+          </CompanyFold>
+          <CompanyFold title="三情景估值" icon={LineChart} defaultOpen summary={scenarioLine}>
           <Card title="三情景估值" id="company-scenarios">
             {pageScen.source === 'research' && company.scenarios?.some(s => isPausedScenarioChange(s.change)) && (
               <p className="rn-footnote">标注「待重估」的价格仅供查阅历史假设，已从本页的估值信号、图表和估值对账中排除。</p>
@@ -592,11 +723,22 @@ export default function CompanyDetail(): JSX.Element {
               ? '情景价对应 2027 年底，按每股盈利乘市盈率或每股收入乘市销率估算，并按股价币种列示。未计股息和交易费用，未折现至今日。'
               : '情景价 = 正常化 EPS × 合理倍数，为研究假设，不是目标价；概率与期望收益如有，也不是历史回测胜率。'}</p>
           </Card>
+          </CompanyFold>
+          {valuationReconcile.sources.length > 0 && (
+            <CompanyFold title="估值对账" icon={ListChecks} defaultOpen={!!reconcileConflict} summary={brief(GRADE_LABEL[valuationReconcile.grade], `${valuationReconcile.sources.length} 个来源，${valuationReconcile.sources.filter(x => x.weight > 0).length} 个计权`)}>
+              <ReconcileCard rec={valuationReconcile} />
+            </CompanyFold>
+          )}
 
-          <CompanyValuationDetail company={company} note={note} oneSet={oneSet && pageScen.source === 'research'} />
+          <CompanyFold title={`综合估值 · ${v ? STATUS_LABEL[v.status] : '等待数据'}`} icon={Landmark} summary={valuationLine}>
+            <CompanyValuationDetail company={company} note={note} oneSet={oneSet && pageScen.source === 'research'} />
+          </CompanyFold>
+          <CompanyFold title="快速 DCF（简版）" icon={Calculator} summary={dcfLine}>
           <div id="cd-quick-dcf" data-cd-title="快速 DCF（简版）">
             <QuickDcf market={company.market} code={company.code} name={company.name} price={dcfPrice} priceDate={priceAge?.date} />
           </div>
+          </CompanyFold>
+          <CompanyFold title="价格走势与情景价位" icon={CandlestickChart} summary={price ? `现价 ${price.toLocaleString('en-US', { maximumFractionDigits: 2 })}（${priceAge?.date ?? '日期待核'}），日线、周线与研究价位` : '日线、周线与研究价位'}>
           <CompanyChartSection
             market={company.market}
             code={company.code}
@@ -611,74 +753,84 @@ export default function CompanyDetail(): JSX.Element {
               dcf: dcfSummary,
             }}
           />
-          <CompanyRatings market={company.market} code={company.code} />
-          </section>
+          </CompanyFold>
+          {hasCompanyRatings(company.market) && (
+            <CompanyFold title="近期机构评级" icon={Users} summary="外部券商的评级和目标价变动，不参与本站计算" onOpen={open => { if (open) setRatingsOpen(companyKey) }}>
+              <CompanyRatings market={company.market} code={company.code} expanded={ratingsOpen === companyKey} />
+            </CompanyFold>
+          )}
+          </>)}
 
-          <section id="cd-group-risk" className="cd-group cd-group--risk" data-cd-group data-cd-title="风险与反证" aria-labelledby="cd-group-risk-title">
-          <h2 id="cd-group-risk-title" className="cd-group__title">风险与反证</h2>
+          {group(COMPANY_TABS[3].id, '风险与反证', <>
+          <CompanyFold title="风险与证伪" icon={ShieldAlert} defaultOpen summary={company.risk.length ? `${company.risk.length} 条，先看能推翻结论的` : '待补充'}>
           <Card id="cd-risk" title="风险与证伪">
-            {company.risk.length > 0 ? company.risk.map((t, i) => row(t, 'var(--accent-warm)', i, true)) : pending('')}
+            {company.risk.length > 0 ? company.risk.map((t, i) => row(t, i, true)) : pending('')}
           </Card>
+          </CompanyFold>
 
+          <CompanyFold title="多空交锋" icon={MessagesSquare} defaultOpen summary={brief(company.bullBear?.verdict) ?? '本页未做多空对抗检验'}>
           <Card id="cd-bullbear" title="多空交锋">
             {company.bullBear ? (
               <>
-                <div className="rn-bullbear">
-                  <Badge tone="down">多头最强论点</Badge>
-                  <p>{displayMissing(company.bullBear.bull)}</p>
-                </div>
-                <div className="rn-bullbear">
-                  <Badge tone="up">空头最强论点</Badge>
-                  <p>{displayMissing(company.bullBear.bear)}</p>
-                </div>
-                <div className="rn-bullbear">
-                  <Badge tone="accent">裁决</Badge>
-                  <p>{displayMissing(company.bullBear.verdict)}</p>
-                </div>
+                {([['多头最强论点', company.bullBear.bull], ['空头最强论点', company.bullBear.bear], ['裁决', company.bullBear.verdict]] as const).map(([name, text]) => (
+                  <div key={name} className="rn-bullbear">
+                    <span className="rf-tag">{name}</span>
+                    <p>{displayMissing(text)}</p>
+                  </div>
+                ))}
                 <p className="rn-footnote">整理自研究页内容，不是独立的多空对抗检验。</p>
               </>
             ) : pending('（本页未做多空对抗检验）')}
           </Card>
+          </CompanyFold>
+          </>)}
 
-          </section>
-
-          <section id="cd-group-decision" className="cd-group cd-group--decision" data-cd-group data-cd-title="决策与跟踪" aria-labelledby="cd-group-decision-title">
-          <h2 id="cd-group-decision-title" className="cd-group__title">决策与跟踪</h2>
+          {group(COMPANY_TABS[4].id, '决策与跟踪', <>
+          <CompanyFold title="结论与买入纪律" icon={Target} defaultOpen summary={brief(discipline[0][1]) ?? '条件价格待补充'}>
           <Card id="cd-discipline" title="结论与买入纪律">
             <DataTable label="买入纪律" rows={discipline.map(([label, text]) => [<span className="rn-nowrap">{label}</span>, text || pending('')])} />
             <p className="rn-footnote">价位均为条件化研究区间，不是交易指令；未列出的项按“最终返回标准”尚待补充。</p>
           </Card>
+          </CompanyFold>
 
+          <CompanyFold title="后续验证 / 操作参考" icon={ClipboardCheck} defaultOpen summary={brief(company.calendar?.[0]) ?? brief(company.next[0]) ?? '待补充'}>
           <Card id="cd-next" title="后续验证 / 操作参考">
             {(company.next.length > 0 || company.calendar) ? [...company.next, ...(company.calendar || [])].map((t, i) => (
               <div key={i} className="rn-check">
-                <ArrowRight size={16} color="var(--accent)" aria-hidden="true" />
+                <ArrowRight size={16} aria-hidden="true" />
                 <span>{displayMissing(t)}</span>
               </div>
             )) : pending('')}
           </Card>
+          </CompanyFold>
 
           {(company.pitfalls || company.aiNote) && (
+            <CompanyFold title="口径与陷阱" icon={AlertTriangle} summary={brief(company.pitfalls?.[0]) ?? brief(company.aiNote)}>
             <Card id="cd-pitfalls" title="口径与陷阱">
-              {(company.pitfalls || []).map((t, i) => row(t, 'var(--accent-warm)', i, true))}
-              {company.aiNote && row(`AI 的位置：${company.aiNote}`, 'var(--accent)', 99)}
+              {(company.pitfalls || []).map((t, i) => row(t, i, true))}
+              {company.aiNote && row(`AI 的位置：${company.aiNote}`, 99)}
             </Card>
+            </CompanyFold>
           )}
 
+          <CompanyFold title="数据口径" icon={Info} summary={`行情 ${priceAge?.date ?? '日期待核'}，研究 ${researchDate?.date ?? '日期未知'}`}>
           <Card id="cd-asof" title="数据口径">
             <p className="rn-text">{displayMissing(oneSet ? company.asOf.replace('。原研究：', '。研究：') : company.asOf)}</p>
+            <p className="rn-text">收录批次：{company.batch}</p>
             {company.url && (
               <a href={company.url} target="_blank" rel="noreferrer" className="rn-back">
                 <ExternalLink size={14} aria-hidden="true" /> 在 Notion 查看完整研究页
               </a>
             )}
           </Card>
-          </section>
+          </CompanyFold>
+          </>)}
 
           <p className="rn-disclaimer">
             内容整理自 Notion 个人研究笔记，仅为研究记录，不构成投资建议。情景价值与价位为研究假设，非目标价。
           </p>
         </div>
+      </div>
       </div>
     </Page>
   ) as JSX.Element

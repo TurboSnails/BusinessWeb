@@ -138,8 +138,9 @@ function RatingsBody({ code }: { code: string }): JSX.Element {
 }
 
 /** 公司页「近期机构评级」：折叠时不下载数据，展开后才读 us-analyst-ratings.json。市场不是美股库时不渲染。 */
-function CompanyRatingsInner({ code }: { code: string }): JSX.Element {
-  const [open, setOpen] = useState(false)
+function CompanyRatingsInner({ code, expanded }: { code: string; expanded?: boolean }): JSX.Element {
+  const [own, setOpen] = useState(false)
+  const open = expanded ?? own
   const bodyId = useId()
   return (
     <Card
@@ -148,7 +149,7 @@ function CompanyRatingsInner({ code }: { code: string }): JSX.Element {
       className="cr-card"
       title="近期机构评级"
       description="外部券商的评级和目标价，是别人的观点；与本站研究结论、情景价和信号分开，不参与本站任何模型或信号的计算。"
-      actions={(
+      actions={expanded === undefined && (
         <button type="button" className="tool-btn" aria-expanded={open} aria-controls={bodyId} onClick={() => setOpen(value => !value)}>
           {open ? '收起' : '展开查看'}
         </button>
@@ -159,8 +160,11 @@ function CompanyRatingsInner({ code }: { code: string }): JSX.Element {
   )
 }
 
-export default function CompanyRatings({ market, code }: { market: string; code: string }): JSX.Element | null {
+export const hasCompanyRatings = (market: string): boolean => SUPPORTED.has(market)
+
+/** expanded：外层已有折叠行时由它控制，本卡不再放自己的展开按钮 */
+export default function CompanyRatings({ market, code, expanded }: { market: string; code: string; expanded?: boolean }): JSX.Element | null {
   if (!SUPPORTED.has(market) || !code) return null
   // 换公司就重置展开状态和读取状态，避免上一家的数据留在这一家
-  return <CompanyRatingsInner key={`${market}:${code}`} code={code} />
+  return <CompanyRatingsInner key={`${market}:${code}`} code={code} expanded={expanded} />
 }

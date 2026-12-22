@@ -2,13 +2,16 @@ import React from 'react'
 import { cleanup, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import CompanyDetailHeader from './CompanyDetailHeader'
+import CompanyDetailHeaderOnly, { CompanyValuationBasis, type CompanyDetailHeaderProps } from './CompanyDetailHeader'
 import { resolveHeaderScenarioBundle } from './scenarioPrices'
 import { noteOverrideFor, noteOverrideKeys } from '../../data/noteOverrides'
 import { companySignals } from '../../features/signals/companySignals'
 import type { CompanyValuation } from '../../features/company-valuation/model'
 
 afterEach(cleanup)
+
+/** 来源标题、折溢价与披露小字移到估值标签首节「几套估值怎么看」，与重点块一起渲染 */
+const CompanyDetailHeader = (p: CompanyDetailHeaderProps): JSX.Element => <><CompanyDetailHeaderOnly {...p} /><CompanyValuationBasis {...p} /></>
 
 /** 2026-12-04 中芯 H 综合估值记录的关键字段（public/data/company-valuations/hk.json） */
 const smicComposite = (): CompanyValuation => ({
@@ -91,7 +94,7 @@ describe('情景价位卡按专题笔记', () => {
     render(
       <MemoryRouter>
         <CompanyDetailHeader
-          market="hk" name="中芯国际" code="00981" sector="半导体" batch="t" rating="条件关注" price={50.85} currency="HKD"
+          market="hk" name="中芯国际" code="00981" sector="半导体" rating="条件关注" price={50.85} currency="HKD"
           valuation={smicComposite()} note={noteOverrideFor('hk', '00981')} companyRating="条件关注"
           isCandidate={false} onToggleCandidate={vi.fn()} valuationHref="/v" dcfHref="/d" notesHref="/n" back={<span />}
         />
