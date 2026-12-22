@@ -9,7 +9,10 @@ export interface Study extends Narrative {
   key: string
   evidenceReview?: Company['evidenceReview']
   period: string
-  rating: '观察' | '回避' | '等待证据'
+  /** 默认是 12-17 首次覆盖报告；持仓复核另有报告与复核日 */
+  report?: string
+  reviewedAt?: string
+  rating: '观察' | '回避' | '等待证据' | '高质量观察' | '条件关注（好公司，当前价赔率不足）'
   discipline: Required<Omit<NonNullable<Company['discipline']>, 'zone'>>
   sources: { title: string; url: `https://${string}`; asOf: string; locator: string }[]
   model: {
@@ -42,7 +45,7 @@ export function priceStudy({ key, model }: Study) {
 
 export function applyCoverage(company: Company, study?: Study): Company {
   // 只接管该证券的名单占位行。后续写入的实质研究优先，不覆盖别的市场或人工模型。
-  if (!study || study.key !== `${company.market}:${company.code}` || company.thesis.length !== 1 ||
+  if (!study || study.report || study.key !== `${company.market}:${company.code}` || company.thesis.length !== 1 ||
       company.thesis[0] !== '程序化初筛占位，尚未形成投资论点' || company.scenarios?.length) return company
   const { key, period, sources, model, discipline, metrics, pitfalls, ...body } = study
   const { currency, values, fxNote, unit } = priceStudy(study)
@@ -70,5 +73,6 @@ export async function loadStudies(market: Market): Promise<Map<string, Study>> {
   const rows: Study[] = market === 'hk' ? (await import('./hk.ts')).default
     : market === 'us' ? (await import('./us.ts')).default
     : market === 'cn' ? (await import('./cn.ts')).default : []
-  return new Map(rows.map(s => [s.key, s]))
+  const { holdingStudies } = await import('./holdings.ts')
+  return new Map([...rows, ...holdingStudies(market)].map(s => [s.key, s]))
 }

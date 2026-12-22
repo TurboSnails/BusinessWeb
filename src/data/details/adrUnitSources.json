@@ -508,6 +508,16 @@
    "checkedAt": "2026-12-01",
    "note": "美国本土公司普通股，不是存托凭证；研究页在 src/data/details/sofi.ts（不由 review-adr-2026-10-07.py 生成）"
   },
+  "CBRS": {
+   "form": "direct",
+   "domestic": true,
+   "quote": "Class A common stock, $0.00001 par value per share CBRS The Nasdaq Stock Market LLC",
+   "source": "https://www.sec.gov/Archives/edgar/data/0002021728/000162828026073494/cbrs-20260930.htm",
+   "sourceForm": "10-Q",
+   "sourceFiled": "2026-11-12",
+   "checkedAt": "2026-12-22",
+   "note": "美国本土公司普通股，不是存托凭证；证券单位写在 src/data/details/sofi.ts"
+  },
   "SONY": {
    "form": "ADS",
    "ordinaryPerUnit": 1,

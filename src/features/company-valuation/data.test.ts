@@ -51,7 +51,9 @@ describe('全公司估值交付数据', () => {
           // 逐家建模的每股数值仍用报表币，独立核对预测财年、报价换算和三档价。
           if (Array.isArray(inputs.perShare)) {
             expect(['PE', 'PS']).toContain(method.name)
-            expect(inputs.fiscalYear).toBe(r.key === 'us:OKTA' ? 'FY2028' : 'FY2027')
+            // 取最接近 2027 年底的财年。OKTA、MRVL 的 2028 财年都在 2028 年 1 月底结束（MRVL 为 2027-02 至 2028-01）
+            const fiscalYears: Record<string, string> = { 'us:OKTA': 'FY2028', 'us:MRVL': 'FY2028' }
+            expect(inputs.fiscalYear).toBe(fiscalYears[r.key] ?? 'FY2027')
             const fx = inputs.currency === r.currency ? 1 : 1.1
             if (fx !== 1) expect([inputs.currency, r.currency]).toEqual(['CNY', 'HKD'])
             expect(inputs.fx).toBe(fx)

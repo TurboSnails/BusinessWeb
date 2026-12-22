@@ -6,7 +6,7 @@ import { horizon, priceStudy, reportPath, type Study } from './model.ts'
 export function studyValuation(c: Company, study: Study, asOf: string): CompanyValuation | undefined {
   const quote = c.marketRefresh
   if (asOf < '2026-12-16' || asOf >= horizon || !quote || quote.priceDate > asOf ||
-      c.researchReport !== reportPath + '#' + study.key.replace(':', '-') || study.key !== c.market + ':' + c.code) return
+      c.researchReport !== (study.report ?? reportPath) + '#' + study.key.replace(':', '-') || study.key !== c.market + ':' + c.code) return
   const { key, model, sources } = study
   const { values, currency, fx, fxNote, unit } = priceStudy(study)
   if (quote.currency !== currency) throw new Error(`${key} 报价币种不一致`)
@@ -37,7 +37,7 @@ export function studyValuation(c: Company, study: Study, asOf: string): CompanyV
       name: model.method, applicable: true, reason: model.rationale,
       formula: `${unit} × ${model.method} × 汇率。${fxNote}`,
       inputs: {
-        fiscalYear: key === 'us:OKTA' ? 'FY2028' : 'FY2027',
+        fiscalYear: key === 'us:OKTA' || key === 'us:MRVL' ? 'FY2028' : 'FY2027',
         currency: model.currency, fx, perShare: model.cases.map(r => r.driver), multiples: model.cases.map(r => r.multiple),
       },
       sourceIds: evidence.map(s => s.id), values,
@@ -47,6 +47,6 @@ export function studyValuation(c: Company, study: Study, asOf: string): CompanyV
     risk: study.risk.join(' '), assumptions: [model.unit, fxNote, ...model.cases.map(s => s.assumption)],
     missing: [...(study.evidenceReview ? [study.evidenceReview.up] : []), '未做独立现金流折现，缺少可比的多年一致盈利预测。'],
     sources: [...evidence, { id: 'quote', title: '腾讯延迟行情，供应商最后报价', url: quote.source, asOf: quote.priceDate }],
-    review: { mode: 'company', by: '公司研究', note: '2026-12-17 按公司披露逐家建模，材料截至 12 月 16 日。后续报价刷新仅重算价差，不重新核准模型。' },
+    review: { mode: 'company', by: '公司研究', note: (study.reviewedAt ? `${study.reviewedAt} 按最新已披露财报复核建模。` : '2026-12-17 按公司披露逐家建模，材料截至 12 月 16 日。') + '后续报价刷新仅重算价差，不重新核准模型。' },
   }
 }
