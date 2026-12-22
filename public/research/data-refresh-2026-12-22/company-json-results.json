@@ -1,30 +1,30 @@
 {
   "us": {
-    "total": 296,
-    "changed": 296,
+    "total": 295,
+    "changed": 295,
     "quoteDates": [
-      "2026-12-07"
+      "2026-12-22"
     ]
   },
   "cn": {
     "total": 812,
     "changed": 812,
     "quoteDates": [
-      "2026-12-07"
+      "2026-12-22"
     ]
   },
   "hk": {
-    "total": 140,
-    "changed": 140,
+    "total": 157,
+    "changed": 157,
     "quoteDates": [
-      "2026-12-07"
+      "2026-12-22"
     ]
   },
   "adr": {
-    "total": 67,
-    "changed": 67,
+    "total": 68,
+    "changed": 68,
     "quoteDates": [
-      "2026-12-07"
+      "2026-12-22"
     ]
   }
 }
