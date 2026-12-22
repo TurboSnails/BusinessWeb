@@ -15,6 +15,8 @@ function statusLabel(item: OuterItem): { text: string; tone: 'warm' | 'accent' |
     return { text: '暂无数据', tone: 'muted' }
   }
   if (item.status === 'info') return { text: '背景', tone: 'neutral' }
+  if (item.samples) return { text: `积累中 ${item.samples.have}/${item.samples.need} 周`, tone: 'neutral' }
+  if (item.grade === 'C') return { text: '暂无数据', tone: 'muted' }
   return { text: '待接入', tone: 'muted' }
 }
 
