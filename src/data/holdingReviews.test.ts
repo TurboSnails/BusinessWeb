@@ -35,6 +35,13 @@ describe('持仓公司按最新财报复核', () => {
     }
   })
 
+  it('口径说明写出可识别的研究日；情景没重做的 NTRA 不写新研究日', () => {
+    for (const study of studies) {
+      expect(pages.get(study.key)!.asOf, study.key).toMatch(new RegExp(`${study.reviewedAt} (?:首次研究|复核)`))
+    }
+    expect(pages.get('us:NTRA')!.asOf).not.toMatch(/2026-12-22 ?(?:首次研究|复核)|研究 ?2026-12-22/)
+  })
+
   it('原结论和原情景都留档，重复套用不会改写存档', () => {
     for (const study of studies) {
       const c = pages.get(study.key)!

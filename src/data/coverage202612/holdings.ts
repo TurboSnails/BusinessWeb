@@ -455,7 +455,7 @@ export function applyHoldingReview(company: Company): Company {
     profile: study.profile, segments: study.segments, pros: study.pros, cons: study.cons, industry: study.industry,
     thesis: study.thesis, growth: study.growth, moat: study.moat, aiNote: study.aiNote, risk: study.risk, next: study.next,
     bullBear: study.bullBear, calendar: study.calendar, evidenceReview: study.check, scenarios,
-    asOf: `${HOLDING_REVIEW_DATE} ${first ? '首次建档' : '复核'}。${study.period}`,
+    asOf: `${HOLDING_REVIEW_DATE} ${first ? '首次研究' : '复核'}。${study.period}`,
     researchReport: holdingAnchor(key),
     thesisSource: { title: study.sources[0].title, url: study.sources[0].url },
     metrics: [
