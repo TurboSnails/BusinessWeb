@@ -82,6 +82,18 @@ export function reportFreshness(input: { research?: ResearchDate; report?: Lates
   return { kind: 'stale', research, report, noteDate }
 }
 
+/**
+ * 某一套研究结论早于最近财报时的原因；没过期、或财报日 / 研究日未知时返回 undefined（维持原有行为）。
+ * @param noteDate 这套数来自专题笔记时传笔记日期；不传则按原研究日期
+ */
+export function outdatedReason(f: ReportFreshness, noteDate?: string): string | undefined {
+  if (f.kind !== 'stale' && f.kind !== 'note') return undefined
+  const date = noteDate ?? f.research?.date
+  if (!date || date >= f.report.date) return undefined
+  const label = noteDate ? '笔记日' : f.research?.basis === 'pricing' ? '研究定价日' : '研究日'
+  return `研究早于最近财报（财报日 ${f.report.date} / ${label} ${date}），更新前仅供参考`
+}
+
 export const STALE_LABEL = '财报后未更新'
 export const researchDateText = (r: ResearchDate | undefined): string =>
   !r ? '研究日未知' : r.basis === 'research' ? `研究日 ${r.date}` : `研究定价日 ${r.date}`

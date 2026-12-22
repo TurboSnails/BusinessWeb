@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { latestReports, reportFreshness, researchDateOf } from './reportFreshness'
+import { latestReports, outdatedReason, reportFreshness, researchDateOf } from './reportFreshness'
 import type { EarningsTrackFile } from '../research-hub/earningsTrack'
 import type { EarningsCalendar } from '../earnings/model'
 
@@ -64,5 +64,27 @@ describe('reportFreshness', () => {
   it('财报后写了专题笔记 → 单独说明；笔记早于财报仍算未更新', () => {
     expect(reportFreshness({ research: research('2026-09-30'), report, noteDate: '2026-12-06' }).kind).toBe('note')
     expect(reportFreshness({ research: research('2026-09-30'), report, noteDate: '2026-11-01' }).kind).toBe('stale')
+  })
+})
+
+describe('outdatedReason：早于最近财报的研究不计方向', () => {
+  const report = { date: '2026-11-17', period: null }
+  const research = { date: '2026-09-30', basis: 'research' as const }
+  it('过期时写出财报日与研究日；定价日、笔记日照实标明', () => {
+    const stale = reportFreshness({ research, report })
+    expect(outdatedReason(stale)).toBe('研究早于最近财报（财报日 2026-11-17 / 研究日 2026-09-30），更新前仅供参考')
+    expect(outdatedReason(reportFreshness({ research: { ...research, basis: 'pricing' }, report }))).toContain('研究定价日 2026-09-30')
+    expect(outdatedReason(reportFreshness({ research, report, noteDate: '2026-11-01' }), '2026-11-01')).toContain('笔记日 2026-11-01')
+  })
+  it('当天、晚于财报、日期未知都不算过期', () => {
+    expect(outdatedReason(reportFreshness({ research: { ...research, date: report.date }, report }))).toBeUndefined()
+    expect(outdatedReason(reportFreshness({ research }))).toBeUndefined()
+    expect(outdatedReason(reportFreshness({ report }))).toBeUndefined()
+  })
+  it('笔记晚于财报：笔记给的数照常计，仍用原研究的那部分算过期', () => {
+    const f = reportFreshness({ research, report, noteDate: '2026-12-06' })
+    expect(outdatedReason(f, '2026-12-06')).toBeUndefined()
+    expect(outdatedReason(f)).toContain('研究日 2026-09-30')
+    expect(outdatedReason(reportFreshness({ report, noteDate: '2026-12-06' }))).toBeUndefined()
   })
 })

@@ -5,6 +5,7 @@ import { resolve } from 'node:path'
 import React from 'react'
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter, Route, Routes, useNavigate, type NavigateFunction } from 'react-router-dom'
+import { localDay } from '../components/DecisionDialog'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 // 公司详情：补全 JSON 失败的降级、同页重试、无效地址；两套估值（综合估值 / 原研究情景）逐处标来源与方向分歧。
@@ -49,12 +50,28 @@ vi.mock('../data/companyMarketSnapshot.json', async importOriginal => {
   return { default: { ...actual.default, ...quotes } }
 })
 
+/** 注入财报记录：空数组 = 财报日未知；不注入则读仓库数据 */
+let reports: { market: string; code: string; name: string; date: string }[] | undefined
+const reportFile = (rel: string): Response | undefined => {
+  if (!reports || (rel !== 'earnings-track.json' && rel !== 'earnings-calendar.json')) return undefined
+  const today = localDay()
+  const events = reports.map(r => ({
+    ...r, period: null, periodEnd: null, forecasts: [],
+    result: { asOf: today, epsActual: 1, revenueActual: null, currency: 'USD', source: 'test', revenuePeriodEnd: null },
+  }))
+  const body = rel === 'earnings-track.json' ? { schemaVersion: 1, asOf: today, events } : { schemaVersion: 1, asOf: today, items: [] }
+  return { ok: true, status: 200, json: async () => body } as Response
+}
+
 beforeEach(() => {
   usMode = 'ok'
+  reports = undefined
   vi.resetModules() // 公司库缓存在模块级，每个用例重新加载
   vi.stubGlobal('scrollTo', () => {})
   vi.stubGlobal('fetch', async (url: string) => {
     const rel = String(url).replace(/^.*?data\//, '')
+    const injected = reportFile(rel)
+    if (injected) return injected
     if (rel === 'us.json' && usMode === '503') return { ok: false, status: 503, json: async () => ({}) } as Response
     if (rel === 'us.json' && usMode === 'html') return { ok: true, status: 200, json: async () => { throw new SyntaxError("Unexpected token '<'") } } as unknown as Response
     if (rel === 'company-valuations/us.json') return pinnedValuations(fileResponse(rel))
@@ -227,7 +244,8 @@ describe('无效地址', () => {
   }, 20_000)
 })
 
-describe('两套估值逐处标来源', () => {
+describe('两套估值逐处标来源（财报日未知：维持原有行为）', () => {
+  beforeEach(() => { reports = [] })
   const srcVal = /综合估值 · \d{4}-\d{2}-\d{2}/
   const expectResearchLabels = (date: string) => {
     const label = `原研究情景 · ${date}`
@@ -303,3 +321,41 @@ it('首覆盖展示业务假设、原件、估值时点和报告', async () => {
   expect(link?.textContent).toMatch(/Okta/i)
   expect(link?.rel).toContain('noreferrer')
 }, 20_000)
+
+describe('研究早于最近财报：照常显示，不计入方向', () => {
+  const rows = () => Object.fromEntries(Array.from(document.querySelectorAll('.sig-table tbody tr')).map(tr => {
+    const cells = Array.from(tr.children).map(c => c.textContent ?? '')
+    return [cells[0].replace(/(评级依据|原研究情景|专题笔记).*$/, ''), cells]
+  }))
+
+  it('过期：评级与三情景不参与并写明两个日期，不再制造分歧；对账不计权，图例标财报前', async () => {
+    const today = localDay()
+    reports = [{ market: 'us', code: 'MSFT', name: '微软', date: today }]
+    await renderAt('/research-notes/us/MSFT')
+    await h1('微软')
+    await waitFor(() => expect(document.querySelector('[data-freshness="stale"]')).toBeTruthy(), { timeout: 10_000 })
+    await waitFor(() => expect(document.querySelector('.cc-levels__caption')).toBeTruthy())
+    const why = new RegExp(`研究早于最近财报（财报日 ${today} / 研究(定价)?日 \\d{4}-\\d{2}-\\d{2}），更新前仅供参考`)
+    for (const id of ['研究评级', '三情景']) {
+      expect(rows()[id][2]).toBe('不参与')
+      expect(rows()[id][3]).toMatch(why)
+    }
+    expect(rows()['三情景'][1]).toMatch(/^基准 [+-]\d+%$/)
+    expect(text('.sig-callout')).not.toContain('两套情景')
+    expect(text('.cc-levels__caption')).toMatch(/三情景：原研究情景 · \d{4}-\d{2}-\d{2} · 财报前/)
+    expect(text('.cc-levels__list')).toContain('基准') // 刻度保留
+    expect(text('#cd-reconcile')).not.toMatch(/各方法一致/)
+    expect(text('[data-valuation="research"]')).toContain('只作参考，不计入信号方向')
+  }, 30_000)
+
+  it('研究晚于财报：照常计入方向，图例不标财报前', async () => {
+    reports = [{ market: 'us', code: 'MSFT', name: '微软', date: '2020-01-02' }]
+    await renderAt('/research-notes/us/MSFT')
+    await h1('微软')
+    await waitFor(() => expect(document.querySelector('[data-freshness="current"]')).toBeTruthy(), { timeout: 10_000 })
+    await waitFor(() => expect(document.querySelector('.cc-levels__caption')).toBeTruthy())
+    expect(rows()['研究评级'][2]).not.toBe('不参与')
+    expect(rows()['三情景'][2]).not.toBe('不参与')
+    expect(text('.cc-levels__caption')).not.toContain('财报前')
+  }, 30_000)
+})
