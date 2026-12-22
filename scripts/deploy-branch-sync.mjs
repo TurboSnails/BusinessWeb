@@ -245,8 +245,9 @@ export function evaluateRepo({
   if (mainIsDescendantOfDeploy && deploySha !== mainSha) {
     if (!force) {
       try {
-        // 只取 main 主线上 deploy 的后代，保证推过去一定是快进
-        const commits = git(['rev-list', '--first-parent', '--ancestry-path', `${deploySha}..${mainSha}`], cwd).split('\n').filter(Boolean)
+        // 只取 deploy 的后代，保证推过去一定是快进。不加 --first-parent：git pull 式合并会让 deploy
+        // 落在第二父节点一侧，只走主线就一个候选也没有；支线提交没有 Pages 运行，记为没有结果、不会被推
+        const commits = git(['rev-list', '--topo-order', '--ancestry-path', `${deploySha}..${mainSha}`], cwd).split('\n').filter(Boolean)
         gate = { checks: collectChecks({ commits, runs: api.runs(), jobsOf: api.jobs }) }
         const pushedAt = api.deployPushedAt()
         if (pushedAt) deployUpdatedAt = new Date(pushedAt)
@@ -255,7 +256,7 @@ export function evaluateRepo({
       }
     }
     const target = force ? mainSha : pickVerified(gate.checks ?? [])
-    if (target) changedFiles = git(['diff', '--name-only', deploySha, target], cwd).split('\n').filter(Boolean)
+    if (target) changedFiles = git(['-c', 'core.quotepath=false', 'diff', '--name-only', deploySha, target], cwd).split('\n').filter(Boolean)
   }
   const decision = decideDeploySync({
     deploySha,

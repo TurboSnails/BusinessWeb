@@ -263,3 +263,33 @@ test('工作流接线：监听的名称、任务名与 pages.yml 一致，只推
   assert.match(sync, /steps\.decide\.outputs\.target_sha/)
   assert.doesNotMatch(sync, /push[^\n]*(--force|\s-f\b|\+)/)
 })
+
+test('evaluateRepo：git pull 式合并让 deploy 落在第二父节点一侧时，仍能找到通过的提交', (t) => {
+  const { cwd, git, commit } = repo(t)
+  const base = commit('src/a.ts')
+  const deployed = commit('public/data/a.json')
+  git('branch', 'deploy')
+  const remote = commit('public/data/b.json')
+  git('checkout', '-q', '-b', 'local', base)
+  const localOnly = commit('src/b.ts')
+  git('merge', '-q', '--no-ff', '-m', 'pull', remote)
+  const merge = git('rev-parse', 'HEAD')
+  const head = commit('public/data/c.json')
+  const run = (states) => evaluateRepo({ cwd, mainRef: 'local', deployRef: 'deploy', bundledDocs: [], api: fakeApi(states) }).decision
+
+  assert.equal(run({ [merge]: 'success', [head]: 'failure' }).targetSha, merge)
+  assert.equal(run({ [head]: 'success', [merge]: 'success' }).targetSha, head)
+  // 不含 deploy 的本地提交即使通过也不能推，推了就不是快进
+  assert.equal(run({ [localOnly]: 'success' }).action, 'skip')
+  git('merge-base', '--is-ancestor', deployed, merge)
+})
+
+test('evaluateRepo：中文文件名的文档不会被当成代码', (t) => {
+  const { cwd, commit, git } = repo(t)
+  commit('src/a.ts')
+  git('branch', 'deploy')
+  const head = commit('docs/待办.md')
+  const r = evaluateRepo({ cwd, deployRef: 'deploy', bundledDocs: [], api: fakeApi({ [head]: 'success' }), allowDataPush: false })
+  assert.deepEqual(r.changedFiles, ['docs/待办.md'])
+  assert.equal(r.decision.action, 'skip')
+})
