@@ -4,7 +4,7 @@ const sec = path => `https://www.sec.gov/Archives/edgar/data/${path}`
 export const order = ['adr:CBRS', 'us:NTRA', 'ndx:RKLB', 'adr:TSM', 'us:AVGO', 'us:MRVL', 'us:AXP', 'us:GOOG', 'us:MSFT']
 export const nameOf = {
   'adr:CBRS': 'Cerebras（CBRS）', 'us:NTRA': 'Natera（NTRA）', 'ndx:RKLB': 'Rocket Lab（RKLB）', 'adr:TSM': '台积电（TSM）',
-  'us:AVGO': '博通（AVGO）', 'us:MRVL': 'Marvell（MRVL）', 'us:AXP': '美国运通（AXP）', 'us:GOOG': 'Alphabet（GOOG）', 'us:MSFT': '微软（MSFT）',
+  'us:AVGO': '博通（AVGO）', 'us:MRVL': 'Marvell（MRVL）', 'us:AXP': '美国运通（AXP）', 'us:GOOG': 'Alphabet（GOOG）', 'us:GOOGL': 'Alphabet A 类（GOOGL）', 'us:MSFT': '微软（MSFT）',
 }
 const ntraRelease = { title: 'Natera 2026Q3 业绩公告（8-K 附件）', url: sec('0001604821/000160482126000032/ntra-20260930xex991.htm'), asOf: '2026-11-05', locator: '收入、毛利率、现金流、指引' }
 export const ntra = {

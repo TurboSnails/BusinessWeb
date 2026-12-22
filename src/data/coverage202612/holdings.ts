@@ -1,4 +1,4 @@
-// 2026-12-22 持仓公司复核：8 家重建情景，1 家（NTRA）情景不变、只更正数字。
+// 2026-12-22 持仓公司复核：8 家重建情景（GOOGL 与 GOOG 共用一份），1 家（NTRA）情景不变、只更正数字。
 // 原研究正文仍在 details/*.ts；接管时把原结论与原情景写进「上轮…存档」，不静默覆盖。
 // 完整来源与口径：public/research/holdings-refresh-2026-12-22/、docs/research/holdings-refresh-2026-12-22/。
 import type { Company, CompanyScenario, Market } from '../companies'
@@ -413,7 +413,16 @@ const rows: Row[] = [
   },
 ]
 
-const all: HoldingStudy[] = rows.map(row => ({ ...row, report: HOLDING_REPORT, reviewedAt: HOLDING_REVIEW_DATE }))
+/** 同一家公司的另一类股：每股经济权益相同，正文与情景直接引用同一份，只换股份类别说明 */
+const goog = rows.find(row => row.key === 'us:GOOG')!
+const googl: Row = {
+  ...goog, key: 'us:GOOGL',
+  profile: goog.profile.replace('GOOG 是无投票权的 C 类股。', 'GOOGL 是每股一票的 A 类股。'),
+  metrics: [['股份类别', '与 GOOG 同一家公司，情景共用，投票权不同。GOOGL 每股一票，GOOG 没有投票权，每股经济权益相同；报价和价差按 GOOGL 自己的价格算'], ...goog.metrics],
+  change: '原程序化情景 163 / 398 / 556 美元，已因投资收益失真撤回。本轮与 GOOG 共用同一套情景，改用营业利润推算每股盈利。',
+}
+
+const all: HoldingStudy[] = [...rows, googl].map(row => ({ ...row, report: HOLDING_REPORT, reviewedAt: HOLDING_REVIEW_DATE }))
 
 /** 只更正数字、不换情景的公司 */
 const checkedOnly: Record<string, NonNullable<Company['evidenceReview']>> = {

@@ -19,8 +19,8 @@ beforeAll(async () => {
 }, 60_000)
 
 describe('持仓公司按最新财报复核', () => {
-  it('八家换成新情景，公司页显示的结论、情景和报告来自本次复核', () => {
-    expect(studies.map(s => s.key).sort()).toEqual(['adr:CBRS', 'adr:TSM', 'ndx:RKLB', 'us:AVGO', 'us:AXP', 'us:GOOG', 'us:MRVL', 'us:MSFT'])
+  it('八家公司换成新情景（谷歌两类股各一页），公司页显示的结论、情景和报告来自本次复核', () => {
+    expect(studies.map(s => s.key).sort()).toEqual(['adr:CBRS', 'adr:TSM', 'ndx:RKLB', 'us:AVGO', 'us:AXP', 'us:GOOG', 'us:GOOGL', 'us:MRVL', 'us:MSFT'])
     for (const study of studies) {
       const c = pages.get(study.key)!
       expect(c.headline, study.key).toBe(study.headline)
@@ -71,6 +71,23 @@ describe('持仓公司按最新财报复核', () => {
       const [low, base, high] = priceStudy(study).values
       expect(at(10).value, study.key).toMatchObject({ low, base, high, date: '2027-12-31' })
       expect(at(10).value, study.key).toEqual(at(1000).value)
+    }
+  })
+
+  it('GOOGL 与 GOOG 共用正文和情景，价差各用自己的报价，并写明投票权不同', () => {
+    const [a, c] = ['us:GOOGL', 'us:GOOG'].map(key => pages.get(key)!)
+    const [sa, sc] = ['us:GOOGL', 'us:GOOG'].map(key => studies.find(s => s.key === key)!)
+    // 引用同一份，不是复制的正文
+    for (const field of ['model', 'thesis', 'risk', 'segments', 'sources'] as const) expect(sa[field]).toBe(sc[field])
+    expect(a.scenarios?.map(s => s.price)).toEqual(c.scenarios?.map(s => s.price))
+    expect(a.headline).toBe(c.headline)
+    expect(metric(a, '股份类别')).toContain('与 GOOG 同一家公司，情景共用，投票权不同')
+    expect(a.profile).toContain('每股一票的 A 类股')
+    expect(a.profile).not.toContain('C 类股')
+    expect(a.marketRefresh?.priceRef?.key).toBe('us:GOOGL')
+    for (const page of [a, c]) {
+      const base = page.scenarios![1]
+      expect(Number.parseFloat(base.change)).toBeCloseTo((base.price.value! / page.marketRefresh!.price - 1) * 100, 1)
     }
   })
 
