@@ -58,7 +58,24 @@
 .dc-market b { font-size: 16px; }
 .dc-markets > small { margin-top: 10px; }
 .home .dc-local { padding-block: 16px; }
+.dc-month-end { display: grid; gap: 3px; margin: 8px 0; padding: 10px 14px; border-left: 4px solid #c27410; border-radius: 10px; background: var(--bg-card); font-size: 14px; }
+.dc-month-end b { font-size: 16px; color: #8b4a07; }
+.dc-page .dc-verdict { margin: 0; }
+.dc-page .dc-optional { margin-top: 12px; font-size: 13px; color: var(--text-secondary); }
+.dc-owner__profit { display: flex; flex-wrap: wrap; gap: 8px 40px; margin: 0 0 6px; }
+.dc-owner__profit dt { font-size: 13px; color: var(--text-secondary); }
+.dc-owner__profit dd { margin: 0; font-size: 21px; font-weight: 650; }
+.dc-owner__profit em { font-style: normal; font-size: 15px; }
+.dc-owner__profit .is-up { color: var(--up-ink); }
+.dc-owner__profit .is-down { color: var(--down-ink); }
+.dc-owner__grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin-top: 12px; }
+.dc-owner__grid > div { padding: 12px 14px; border-radius: 10px; background: var(--bg-primary); font-size: 14px; }
+.dc-owner__grid h3 { margin: 0 0 4px; font: 650 14px/1.6 var(--font-sans); color: var(--text-secondary); }
+.dc-owner__grid ul { margin: 0; padding: 0; list-style: none; }
+.dc-owner__grid li + li { margin-top: 5px; }
+.dc-owner__grid li b { margin-right: 8px; }
 @media(max-width:767px) {
+  .dc-owner__grid { grid-template-columns: minmax(0,1fr); }
   .dc-items { grid-template-columns: minmax(0,1fr); }
   .dc-title h2 { font-size: 16px; }
   .dc-title a, .dc-shortcuts a { font-size: 13px; }

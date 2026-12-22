@@ -1,5 +1,6 @@
 import { isCalendarDate } from '../../utils/datasetEnvelope'
 import { beijingToday, officialFreshness } from '../combined-strategy/freshness'
+import { price, signedPct, type QqqRiskState } from '../combined-strategy/qqqRisk'
 import { HEAT_LABEL, TIER_EQUITY_SHARE, TIER_LABEL } from '../combined-strategy/labels'
 import type { CombinedStrategyFile } from '../combined-strategy/types'
 import { number, stale, statusOf, type Board } from './model'
@@ -38,6 +39,12 @@ export function signalOf(r: Reading, board: Board) {
   return { status, tone, metric, last }
 }
 
+/** QQQ 回撤提醒读不到或过期时的说明；正常与加载中为 null */
+export function qqqRiskNote(risk?: QqqRiskState | null): string | null {
+  if (!risk || risk.status === 'loading' || risk.status === 'ready') return null
+  return risk.status === 'stale' ? `200 日线提醒的数据停在 ${risk.date}，暂不判断` : '200 日线提醒暂缺，暂不判断'
+}
+
 export function marketFocus(board: Board) {
   const signals = board.readings.map(r => {
     const signal = signalOf(r, board)
@@ -58,6 +65,22 @@ export function marketFocus(board: Board) {
     themes: '检查行业集中度和持仓重合度。',
   }
   return { tone, fact, action: actions[focus.id], date: last[0], dimension: focus.id, index: focus.index }
+}
+
+/** 每日页的一行：QQQ 回撤提醒触发时排在六维读数之前，其余沿用 marketFocus */
+export function dailyFocus(board: Board, qqq?: QqqRiskState | null) {
+  const focus = marketFocus(board)
+  const reading = board.readings.find(r => r.id === focus.dimension)
+  const state = reading ? signalOf(reading, board).status : toneNames[focus.tone]
+  if (board.market !== 'qqq') return { ...focus, state, note: null }
+  if (qqq?.status !== 'ready' || !qqq.reading.triggered) return { ...focus, state, note: qqqRiskNote(qqq) }
+  const { close, dev200, drawdown, date } = qqq.reading
+  const other = focus.tone === 'risk' || focus.tone === 'watch' ? `另需关注：${state}。` : ''
+  return {
+    tone: 'risk' as const, state: '回撤提醒', note: null, date,
+    fact: `收盘 ${price(close)}，比 200 日线低 ${(Math.abs(dev200) * 100).toFixed(1)}%`,
+    action: `距近一年最高收盘 ${signedPct(drawdown)}。辅助观察，不改仓位。${other}`,
+  }
 }
 
 // 只用综合策略的正式档定目标，日线用于交叉核对。月中诊断与全球压力均不改仓位。

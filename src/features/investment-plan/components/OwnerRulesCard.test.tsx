@@ -2,7 +2,7 @@ import React from 'react'
 import { MemoryRouter } from 'react-router-dom'
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { broadLine, OwnerRulesCard, ownerTargetShares, postureAdvice, refillSentence, type BroadItem } from './OwnerRulesCard'
+import { broadLine, monthEndText, OwnerRulesCard, ownerTargetShares, postureAdvice, refillSentence, type BroadItem } from './OwnerRulesCard'
 
 afterEach(() => cleanup())
 
@@ -74,5 +74,14 @@ describe('我的策略卡片', () => {
     expect(table.getByText('待买入')).toBeTruthy()
     fireEvent.click(table.getByRole('button', { name: '显示全部' }))
     expect(table.getAllByRole('listitem')).toHaveLength(2)
+  })
+  it('①月底提示：有风险写条件和截止日，没有迹象、缺数据分别说清', async () => {
+    expect(monthEndText({ status: 'change', direction: 'down', from: 'lean-offense', to: 'neutral', asOf: '2026-12-21', remaining: 7, condition: '条件。' }))
+      .toBe('条件。数据截至 2026-12-21 收盘。')
+    expect(monthEndText({ status: 'steady', asOf: '2026-12-21', remaining: 7, note: null })).toContain('暂无月底换档迹象')
+    render(<MemoryRouter><OwnerRulesCard fetcher={async () => json(POSTURE)} /></MemoryRouter>)
+    const line = await screen.findByTestId('ip-rule-month-end')
+    expect(line.textContent).toMatch(/暂不判断.*月中观察不改变正式档位/)
+    expect(line.textContent).not.toContain('调到')
   })
 })

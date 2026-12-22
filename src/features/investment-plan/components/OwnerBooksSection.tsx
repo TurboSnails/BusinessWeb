@@ -1,17 +1,48 @@
 // /invest/my-plan「两本账」：每只持仓是长线还是波段、买入理由、什么情况说明我错了（波段写退出规则）、下次复查日（下次财报）。
 // 内容在 ownerTheses.ts（草拟，作者改）；复查日读 owner-valuation.json 的下次财报日。
+// 核对条件下面附最近一次已披露的营收、每股收益和预期差，不替作者判断「说明我错了」是否成立。
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { TableWrap } from '../../../components/ui'
 import { OWNER_LINES } from '../ownerPortfolio'
 import { OWNER_BOOK_LABEL, OWNER_THESES, bookTotals } from '../ownerTheses'
 import { daysUntil } from '../ownerValuation'
+import { formatPct, formatValue, type MetricView } from '../../research-hub/earningsTrack'
+import { latestReport, sourceItems, useEarningsTrack, type EarningsTrackState } from './OwnerBooksSectionReport'
 import { localToday, useOwnerValuation } from './useOwnerValuation'
 
 type LinkTo = { href: string; title: string } | null
 
+function metricText({ kind, actual, last, surprise }: MetricView): string {
+  const amount = (value: number, currency: string | null) => formatValue(kind, value) + (currency ? ' ' + currency : '')
+  const name = kind === 'eps' ? '每股收益' : '营收'
+  if (!actual) return `${name}：实际值站内未收录${last ? `，披露前预期 ${amount(last.value, last.currency)}` : ''}`
+  const gap = !surprise ? '，预期差无法核对'
+    : surprise.direction === 'inline' ? '，与预期持平'
+      : `，${surprise.direction === 'above' ? '高于' : '低于'}预期 ${surprise.pct === null ? formatValue(kind, Math.abs(surprise.abs)) : formatPct(Math.abs(surprise.pct)).replace('+', '')}`
+  return `${name}：实际 ${amount(actual.value, actual.currency)}${gap}`
+}
+
+function ReportCell({ code, track }: { code: string; track: EarningsTrackState }) {
+  if (track.status === 'loading') return <span className="ip-muted">读取中</span>
+  const report = track.status === 'done' ? latestReport(track.file, code) : null
+  return (
+    <>
+      {report ? (
+        <>
+          <span className="ip-books-date">最近财报 {report.date} 披露</span>
+          <span className="ip-books-line">{metricText(report.revenue)}</span>
+          <span className="ip-books-line">{metricText(report.eps)}</span>
+        </>
+      ) : <span className="ip-muted">{track.status === 'error' ? '财报结果读取失败' : '站内暂无已披露结果'}</span>}
+      <span className="ip-books-line ip-books-source">需人工核对原文：{sourceItems(code)}</span>
+    </>
+  )
+}
+
 export function OwnerBooksSection({ linkFor, today: todayProp }: { linkFor?: (code: string) => LinkTo; today?: string }): JSX.Element {
   const valuation = useOwnerValuation()
+  const track = useEarningsTrack()
   const today = todayProp ?? localToday()
   const lines = OWNER_LINES.filter(l => OWNER_THESES[l.code])
   const totals = bookTotals(lines, OWNER_THESES)
@@ -32,7 +63,7 @@ export function OwnerBooksSection({ linkFor, today: todayProp }: { linkFor?: (co
       </p>
       <TableWrap label="两本账" className="ip-table-wrap">
         <table className="ip-table ip-books-table ip-stack-table" data-testid="ip-books-table">
-          <caption className="ip-sr-only">每只持仓属于长线还是波段、买入理由、什么情况说明我错了或退出规则、下次复查日</caption>
+          <caption className="ip-sr-only">每只持仓属于长线还是波段、买入理由、什么情况说明我错了或退出规则和最近财报、下次复查日</caption>
           <thead>
             <tr>
               <th scope="col">公司</th>
@@ -60,7 +91,10 @@ export function OwnerBooksSection({ linkFor, today: todayProp }: { linkFor?: (co
                   <td data-label="账本"><span className={`ip-book-tag is-${t.book}`}>{OWNER_BOOK_LABEL[t.book]}</span></td>
                   <td className="ip-num" data-label="目标">{l.target}%</td>
                   <td data-label="买入理由">{t.thesis}</td>
-                  <td data-label={t.book === 'long' ? '什么情况说明我错了' : '退出规则'}>{t.check}</td>
+                  <td data-label={t.book === 'long' ? '什么情况说明我错了' : '退出规则'}>
+                    {t.check}
+                    {l.kind !== 'silver' && <div className="ip-books-report"><ReportCell code={l.code} track={track} /></div>}
+                  </td>
                   <td data-label="下次复查">
                     {l.kind === 'silver' ? '按组合检查日复核' : next ? (
                       <>
@@ -78,7 +112,7 @@ export function OwnerBooksSection({ linkFor, today: todayProp }: { linkFor?: (co
         </table>
       </TableWrap>
       <p className="ip-muted">
-        理由和门槛是草拟的检查点，不是研究结论，作者可以改；每次财报后对照一次。{missing.length ? `还没定账本：${missing.join('、')}。` : ''}
+        理由和门槛是草拟的检查点，不是研究结论，作者可以改；每次财报后对照一次。最近财报只列事实，条件是否成立由作者核对原文后判断。{missing.length ? `还没定账本：${missing.join('、')}。` : ''}
         加仓前的检查清单见<Link to="/invest/my-rules#ip-buy-checklist-title">我的策略</Link>。
       </p>
     </section>

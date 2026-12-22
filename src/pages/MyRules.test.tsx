@@ -57,6 +57,16 @@ describe('我的策略页', () => {
     expect(screen.getByRole('link', { name: '我的持仓' }).getAttribute('href')).toBe('/invest/my-plan')
   })
 
+  it('②③④标明仅观察、未建仓，页首说明只有①对应模拟组合', () => {
+    render(<MemoryRouter><MyRules /></MemoryRouter>)
+    expect(screen.getByText(/只有①对应模拟组合/)).toBeTruthy()
+    const overview = within(screen.getByRole('region', { name: '这个月要做什么' })).getAllByRole('listitem')
+    const details = [...document.querySelectorAll('.ip-rules > li')]
+    for (const list of [overview, details]) {
+      expect(list.map(li => li.textContent!.includes('仅观察 · 未建仓'))).toEqual([false, true, true, true])
+    }
+  })
+
   it('按首页链接标明当前规则，月度摘要也能跳到对应说明', () => {
     render(<MemoryRouter initialEntries={['/invest/my-rules#rule-cbond']}><MyRules /></MemoryRouter>)
     const current = document.querySelectorAll('.ip-rules [aria-current="location"]')

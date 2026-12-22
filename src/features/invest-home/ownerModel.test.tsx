@@ -1,0 +1,113 @@
+// @vitest-environment jsdom
+import { cleanup, render, screen } from '@testing-library/react'
+import { MemoryRouter } from 'react-router-dom'
+import { afterEach, describe, expect, it } from 'vitest'
+import { ownerMarks } from '../investment-plan/ownerMarks'
+import { OWNER_ENTRY, OWNER_LINES, ownerPlanDocument } from '../investment-plan/ownerPortfolio'
+import { ModelTrackingView } from '../investment-plan/components/ModelTrackingView'
+import { OwnerSeats } from '../investment-plan/components/OwnerSeats'
+import type { OwnerValuationFile } from '../investment-plan/ownerValuation'
+import { serializeBackup, STORAGE_KEY } from '../return-attribution/storage'
+import { emptyLedger } from '../return-attribution/types'
+import type { EarningsTrackFile } from '../research-hub/earningsTrack'
+import { DailyTasks, dailyVerdict } from './DailyTasks'
+import { OwnerDaily } from './OwnerDaily'
+import { ownerBook, ownerCalendar, ownerTasks, recentReports } from './ownerModel'
+
+afterEach(() => { cleanup(); localStorage.clear() })
+
+const day = OWNER_ENTRY.asOf.slice(0, 10)
+const at = (n: number) => new Date(Date.parse(day) + n * 86_400_000).toISOString().slice(0, 10)
+const now = new Date(at(1) + 'T20:00:00Z')
+const first = OWNER_LINES.find(l => l.target === 15)!
+const entry: Record<string, number> = OWNER_ENTRY.prices
+const prices = { ...entry, [first.code]: entry[first.code] * 1.3 }
+const marks = ownerMarks(OWNER_ENTRY, {}, { asOf: at(1) + ' 15:00:00', prices, previousClose: OWNER_ENTRY.prices })
+const missing = ownerMarks(OWNER_ENTRY, {}, null)
+const none = { status: 'ready' as const, soon: [], next: null, unknown: [] }
+
+describe('作者模拟组合', () => {
+  it('盈亏、偏离、超上限按仓位汇总，偏离与「我的持仓」逐仓一致', () => {
+    const book = ownerBook(marks, now)
+    expect(book.status).toBe('ready')
+    expect(book.daily!.amount).toBeGreaterThan(0)
+    expect(book.cumulative!.amount).toBeCloseTo(book.daily!.amount, 2)
+    expect(book.over.map(s => s.codes)).toEqual([[first.code]])
+    expect(book.seats[0].codes).toEqual([first.code])
+    render(<MemoryRouter><ModelTrackingView doc={ownerPlanDocument()} marks={marks}>
+      {rows => <OwnerSeats marks={marks} holdings={rows} linkFor={() => null} />}
+    </ModelTrackingView></MemoryRouter>)
+    for (const seat of book.seats) {
+      const card = document.querySelector(`[data-seat="${seat.label}"]`)!
+      expect(card.querySelector('[data-direction]')!.textContent).toContain(Math.abs(seat.drift).toFixed(2))
+    }
+  })
+
+  it('行情缺失或过期不判断偏离，结论写资料不全', () => {
+    expect(ownerBook(missing, now)).toMatchObject({ status: 'missing', daily: null, seats: [], over: [] })
+    const old = ownerBook(marks, new Date(at(12) + 'T20:00:00Z'))
+    expect(old.status).toBe('stale')
+    for (const book of [ownerBook(missing, now), old]) {
+      const tasks = ownerTasks({ book, calendar: none, reports: [], monthEnd: null })
+      expect(tasks.map(t => t.tone)).toEqual(['unknown'])
+      expect(dailyVerdict(tasks, { checking: false, nextReview: null }).text).toContain('1 项资料不全')
+    }
+    render(<MemoryRouter><OwnerDaily book={ownerBook(missing, now)} calendar={{ status: 'missing' }} reports={[]} plan={null} monthEnd={null} cap={100} /></MemoryRouter>)
+    expect(screen.getAllByText('行情暂缺，暂不判断。')).toHaveLength(2)
+    expect(document.body.textContent).toContain('财报日历缺失或过期')
+  })
+
+  it('财报日历：14 天内（含当天）列出，未公布单列，过期不当成没有', () => {
+    const [a, b, c] = OWNER_LINES.filter(l => !l.kind)
+    const file = { schemaVersion: 1, generatedAt: '', asOf: day, spx: null, items: {
+      [a.code]: { status: 'ok', nextEarnings: at(14), nextEarningsEstimate: true },
+      [b.code]: { status: 'ok', nextEarnings: day, nextEarningsEstimate: false },
+      [c.code]: { status: 'ok', nextEarnings: at(15) },
+    } } as OwnerValuationFile
+    const out = ownerCalendar(file, day)
+    if (out.status !== 'ready') throw new Error('expected ready')
+    expect(out.soon.map(r => r.code)).toEqual([b.code, a.code])
+    expect(out.unknown).not.toContain(c.code)
+    expect(out.unknown).toHaveLength(OWNER_LINES.filter(l => !l.kind).length - 3)
+    expect(ownerCalendar(file, at(9)).status).toBe('missing')
+    expect(ownerCalendar(undefined, day).status).toBe('loading')
+  })
+
+  it('最近披露的持仓列为待核对，一周后只作提示', () => {
+    const file: EarningsTrackFile = { schemaVersion: 1, asOf: at(20), events: [{
+      market: 'us', code: first.code, name: first.name, date: day, period: null, periodEnd: null, forecasts: [],
+      result: { asOf: at(1), epsActual: 1, revenueActual: null, currency: 'USD', source: 'x', revenuePeriodEnd: null },
+    }] }
+    const tone = (n: number) => ownerTasks({ book: ownerBook(marks, now), calendar: none, reports: recentReports(file, at(n)), monthEnd: null })
+      .find(t => t.title.startsWith('财报后核对'))?.tone
+    expect([tone(3), tone(10), tone(16)]).toEqual(['watch', 'info', undefined])
+  })
+})
+
+describe('本机账本是可选入口', () => {
+  it('没有账本：不列待办、不说资料不全，只留一行入口', () => {
+    render(<MemoryRouter><DailyTasks owner={{ tasks: [], checking: false, nextReview: '2026-12-31' }} /></MemoryRouter>)
+    expect(document.body.textContent).not.toContain('还没有收益账本')
+    expect(screen.getByRole('status').textContent).toBe('今天没有需要处理的事，不用盯盘。下次计划检查日 2026-12-31。')
+    expect(screen.getByRole('link', { name: '建一本收益账本' }).getAttribute('href')).toBe('/invest/returns')
+  })
+  it('首页精简卡片没读模拟组合，不说今天无事', () => {
+    render(<MemoryRouter><DailyTasks compact /></MemoryRouter>)
+    expect(screen.getByRole('status').textContent).toContain('模拟组合的核对事项见每日决策中心')
+  })
+  it('账本损坏仍提示检查；有账本时保留估值提醒，不出现可选入口', () => {
+    const owner = { tasks: [], checking: false, nextReview: null }
+    localStorage.setItem(STORAGE_KEY, 'bad')
+    render(<MemoryRouter><DailyTasks owner={owner} /></MemoryRouter>)
+    expect(screen.getByText(/本机账本无法读取/)).toBeTruthy()
+    cleanup()
+    const date = '2025-01-10'
+    const book = emptyLedger(date)
+    book.entries = [{ date, kind: 'opening', symbol: '600000', id: 'one', currency: 'CNY', shares: '1', rate: '1', amount: '100.00', fee: '0.00', tax: '0.00' }]
+    book.marks = [{ currency: 'CNY', symbol: '600000', shares: '1', amount: '100.00' }]
+    localStorage.setItem(STORAGE_KEY, serializeBackup(book))
+    render(<MemoryRouter><DailyTasks owner={owner} /></MemoryRouter>)
+    expect(screen.getByText('收益账本估值待更新')).toBeTruthy()
+    expect(screen.queryByRole('link', { name: '建一本收益账本' })).toBeNull()
+  })
+})

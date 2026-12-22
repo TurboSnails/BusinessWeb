@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { combinedStrategyFixture } from '../combined-strategy/fixture'
-import { marketFocus, officialPlan, signalOf } from './decision'
+import { dailyFocus, marketFocus, officialPlan, signalOf } from './decision'
 import { makeBoard } from './model'
 import type { PostureSnapshot } from './posture'
 import type { Reading } from './types'
@@ -60,4 +60,29 @@ it('纳指远期 PE 过期不能靠同期滚动 PE 得出偏低结论', () => {
   const r = reading('估值偏低')
   r.metrics.push({ ...reading('', '2026-12-01').metrics[0], label: '纳指100远期PE' })
   expect(signalOf(r, { ...board, market: 'qqq' })).toMatchObject({ status: '待更新', tone: 'unknown' })
+})
+
+describe('QQQ 回撤提醒进入每日页', () => {
+  const breadth = { ...reading('宽度过半'), id: 'trend' as const }
+  const qqqBoard = { ...board, market: 'qqq' as const, readings: [breadth] }
+  const qqqReading = { date: '2026-12-17', close: 641.2, ma200: 660, ma250: 650, dev200: 641.2 / 660 - 1, dev250: 0, high: 720, highDate: '2026-10-01', drawdown: 641.2 / 720 - 1, triggered: true, droppedIntraday: false }
+
+  it('触发时排在「宽度过半」之前，并写明不改仓位', () => {
+    const focus = dailyFocus(qqqBoard, { status: 'ready', reading: qqqReading })
+    expect(focus).toMatchObject({ tone: 'risk', state: '回撤提醒', date: '2026-12-17' })
+    expect(focus.fact).toBe('收盘 641.20，比 200 日线低 2.8%')
+    expect(focus.action).toContain('辅助观察，不改仓位')
+    const warned = { ...qqqBoard, readings: [breadth, { ...reading('盈利下行'), id: 'earnings' as const }] }
+    expect(dailyFocus(warned, { status: 'ready', reading: qqqReading }).action).toContain('另需关注：盈利下行')
+  })
+  it('未触发沿用六维读数；过期、读取失败说明暂不判断', () => {
+    expect(dailyFocus(qqqBoard, { status: 'ready', reading: { ...qqqReading, triggered: false } })).toMatchObject({ state: '宽度过半', note: null })
+    const old = dailyFocus(qqqBoard, { status: 'stale', date: '2026-12-01', ageDays: 17 })
+    expect(old.state).toBe('宽度过半')
+    expect(old.note).toContain('2026-12-01')
+    expect(dailyFocus(qqqBoard, { status: 'error', message: 'x' }).note).toContain('暂不判断')
+  })
+  it('只影响 QQQ 一行', () => {
+    expect(dailyFocus({ ...qqqBoard, market: 'us' }, { status: 'ready', reading: qqqReading }).state).toBe('宽度过半')
+  })
 })
