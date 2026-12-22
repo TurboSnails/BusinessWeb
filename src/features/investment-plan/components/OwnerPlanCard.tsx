@@ -36,7 +36,7 @@ export function OwnerPlanCard({ readings }: { readings: Pick<ReturnType<typeof u
           ))}</tbody>
         </table>
       </TableWrap>
-      <p className="rules-limit">再来一次 2008 年，这套分法约跌 37%；2020 年那种急跌约跌 27%，几乎挡不住。最近十年每年比只买标普少约 2.5 个百分点。</p>
+      <p className="rules-limit">再来一次 2008 年，这套分法约跌 37%–40%；2020 年那种急跌约跌 27%，几乎挡不住。最近十年每年比只买标普少约 2.5 个百分点。</p>
       <details className="rules-plan-more">
         <summary>历史结果、为什么规则③只用一半、没算进去的费用</summary>
         <TableWrap label="方案历史结果">
@@ -55,6 +55,7 @@ export function OwnerPlanCard({ readings }: { readings: Pick<ReturnType<typeof u
         </TableWrap>
         <p>数字是人民币计的年化 / 最大回撤，差的单位是百分点。2010 年以后过线靠的是 A 股和转债的超额，没有这份超额就不过。</p>
         <p>规则③用在全部美股上，2008 段只跌约 24%，但 17 个起点只有 5 个过线；完全不用，17 个都过，2008 段跌约 51%。用一半是看过结果后的折中：过 15 个，2008 段跌约 37%；多数起点靠跌得少过线，年化真正更高的只有约三成。只看年化、能忍受跌一半，就全部持有标普。</p>
+        <p>2026-12-23 又按「各管哪种行情」设计了 8 种分法，包括固定放管理期货、多放红利低波、加国债和黄金、去掉规则④，三个主候选都没过事先写好的条件，所以比例不变。标普管牛市，规则③管慢熊，规则④管 A 股长熊，红利低波和可转债管 A 股阴跌与震荡；急跌没有一条能挡住。</p>
         <p>没有计税，也没有计换汇、场内溢价和购买渠道的费用。管理期货是模拟数据，红利低波 2014 年以前是指数发布前的回填。</p>
       </details>
     </section>

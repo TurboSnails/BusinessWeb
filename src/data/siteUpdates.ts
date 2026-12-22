@@ -10,6 +10,13 @@ export interface SiteUpdate {
 // 使用中文描述结果和使用方式，不从 Git 提交、构建或日常数据刷新自动生成。
 export const SITE_UPDATES: readonly SiteUpdate[] = [
   {
+    id: 'role-portfolio-2026-12-23',
+    date: '2026-12-23',
+    title: '试了 8 种新的资金分法，现行比例不变',
+    description: '按每个策略擅长的行情重新设计了 8 种分法，三个主候选都没过事先写好的条件，「这笔钱怎么分」维持标普 40%、规则③ 40%、可转债双低 10%、红利低波 5%、规则④ 5%。页面补上每部分管哪种行情，并把 2008 级别的跌幅从约 37% 改为 37%–40%。「A 股熊市一年后买 A 股、牛市卖出买美股」也测了，不如一直持有标普。',
+    href: '/invest/my-rules',
+  },
+  {
     id: 'strategy-rebacktest-2026-12-22',
     date: '2026-12-22',
     title: '全部策略从头重测，更正旧数字并给出新的资金分法',
