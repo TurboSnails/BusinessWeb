@@ -1,4 +1,4 @@
-#date	2026-12-18
+#date	2026-12-21
 000001	平安银行	gn_rzrq,gn_wzbj,gn_byjj,gn_sbzc,gn_bxzc,gn_qszc,gn_szbd,gn_jjzc
 000002	万 科Ａ	gn_hHg,gn_rzrq,gn_qhgn,gn_bxzc,gn_QFIIzc,gn_szbd,gn_jjzc,gn_gqjl
 000006	深振业Ａ	gn_qhgn,gn_szbd
@@ -724,7 +724,7 @@
 002200	交投生态	gn_jnhb
 002201	九鼎新材	gn_fd,gn_fn,gn_fngn,gn_yhfz,gn_cgjr
 002202	金风科技	gn_fd,gn_hHg,gn_rzrq,gn_pggn,gn_fn,gn_fngn,gn_yjys,gn_sbzc,gn_xny
-002203	海亮股份	gn_fdc,gn_skgn,gn_hsdh,gn_kqzl,gn_tsl,gn_yjys,gn_cgjr
+002203	海亮材料	gn_fdc,gn_skgn,gn_hsdh,gn_kqzl,gn_tsl,gn_yjys,gn_cgjr
 002204	大连重工	gn_fd,gn_yjyj,gn_cgjr
 002205	国统股份	gn_fd,gn_sljs,gn_yjys
 002206	海 利 得	gn_ldc,gn_skgn
@@ -3002,7 +3002,7 @@
 600129	太极集团	gn_cytq,gn_ka,gn_jrcg,gn_cgjr
 600130	波导股份	
 600131	国网信通	gn_cytq,gn_sljs,gn_xny
-600132	XD重庆啤	gn_cytq,gn_rzrq,gn_tygn,gn_wzbj
+600132	重庆啤酒	gn_cytq,gn_rzrq,gn_tygn,gn_wzbj
 600133	东湖高新	gn_whgh,gn_gfcl,gn_wscl,gn_jnhb,gn_jrcg,gn_cgjr,gn_xhjj
 600135	乐凯胶片	gn_gfgn,gn_xaxq,gn_ldc,gn_jjj,gn_jrcg,gn_cgjr
 600136	ST明诚	gn_whgh,gn_tygn,gn_jrcg,gn_cgjr
@@ -3280,7 +3280,7 @@
 600516	方大炭素	gn_rzrq,gn_hdhn,gn_txw,gn_smx,gn_sgn
 600517	国网英大	gn_fdc,gn_tzh,gn_tjy,gn_jnhb,gn_QFIIzc,gn_shbd
 600518	康美药业	gn_rzrq,gn_myyy,gn_jrcg,gn_cjxj,gn_jjzc
-600519	XD贵州茅	gn_bjgn,gn_rzrq,gn_scp,gn_bxzc,gn_QFIIzc,gn_jjzc
+600519	贵州茅台	gn_bjgn,gn_rzrq,gn_scp,gn_bxzc,gn_QFIIzc,gn_jjzc
 600520	三佳科技	gn_stbk,gn_wjqy
 600521	华海药业	gn_cxy,gn_fzy,gn_sbzc,gn_jjzc,gn_gqjl
 600522	中天科技	gn_fd,gn_5Ggn,gn_ldc,gn_hgzb,gn_kdts,gn_cdgn,gn_qszc,gn_yhfz
@@ -3314,7 +3314,7 @@
 600559	老白干酒	gn_bjgn,gn_rzrq,gn_sbzc
 600560	金自天正	gn_zndw,gn_znjq,gn_zjqrgn
 600561	江西长运	
-600562	国睿科技	gn_gfjg,gn_jmrh,gn_jght
+600562	XD国睿科	gn_gfjg,gn_jmrh,gn_jght
 600563	法拉电子	gn_hxxa,gn_cmp
 600566	济川药业	gn_jnhb
 600567	山鹰国际	gn_wjqy,gn_yjys
@@ -3787,7 +3787,7 @@
 601615	明阳智能	gn_fd,gn_HITdc,gn_gfgn
 601616	广电电气	gn_gqjl
 601618	中国中冶	gn_hHg,gn_rzrq,gn_sbzc,gn_bxzc,gn_yq50
-601619	嘉泽新能	gn_fd,gn_gfgn
+601619	XD嘉泽新	gn_fd,gn_gfgn
 601628	中国人寿	gn_hHg,gn_rzrq,gn_yjys,gn_sbzc,gn_bxzc,gn_yq50,gn_jjzc
 601633	长城汽车	gn_gtdc,gn_xaxq,gn_hHg,gn_rzrq,gn_jjj,gn_yjys,gn_jjzc
 601636	旗滨集团	gn_gfgn,gn_czt,gn_gqjl
@@ -4229,7 +4229,7 @@
 603505	金石资源	
 603506	南都物业	
 603507	振江股份	gn_fd,gn_zjtx,gn_gfgn
-603508	XD思维列	
+603508	思维列控	
 603511	爱慕股份	
 603515	欧普照明	
 603516	淳中科技	gn_gfjg
@@ -4422,7 +4422,7 @@
 603880	南卫股份	
 603881	数据港	gn_bdgn
 603882	金域医学	
-603883	老百姓	
+603883	XD老百姓	
 603885	吉祥航空	gn_jght
 603886	元祖股份	
 603887	城地香江	
@@ -5293,7 +5293,7 @@
 920092	汉鑫科技	
 920093	信胜科技	
 920096	嘉晨智能	
-920097	N泓毅	
+920097	泓毅股份	
 920098	科隆新材	
 920099	瑞华技术	
 920100	三协电机	
@@ -5310,7 +5310,7 @@
 920118	太湖远大	
 920119	美德乐	
 920121	江天科技	
-920122	XD中纺标	
+920122	中纺标	
 920123	芭薇股份	
 920124	南特科技	
 920125	鸿仕达	
@@ -5476,7 +5476,7 @@
 920564	天润科技	
 920566	梓橦宫	
 920570	坤博精工	
-920571	XD国航远	
+920571	国航远洋	
 920575	*ST康乐	
 920576	天力复合	
 920578	巨能股份	
