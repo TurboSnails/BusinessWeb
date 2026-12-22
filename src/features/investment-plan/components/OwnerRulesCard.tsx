@@ -9,7 +9,7 @@ import { datasetFreshness, isCalendarDate, parseDatasetMeta } from '../../../uti
 import { tierDef, useCompositePosture, invalidateCompositeCache } from '../../macro-posture/composite/load'
 import { loadDataJson } from '../../../utils/dataJson'
 import { loadCombinedStrategyDataset } from '../../combined-strategy/load'
-import { MID_MONTH_NOTE, monthEndHeadline, monthEndOutlook, officialTier, type LoadedStrategy, type MonthEnd } from '../../invest-desk/decisionMonthEnd'
+import { MID_MONTH_NOTE, monthEndHeadline, monthEndOutlook, OFFSET_TITLE, officialTier, PENDING_TEXT, type LoadedStrategy, type MonthEnd } from '../../invest-desk/decisionMonthEnd'
 import { CHINA_RESERVE, OWNER_CAPITAL_USD, OWNER_CASH_USD, OWNER_LINES } from '../ownerPortfolio'
 
 /** 建仓目标里股票（不含比特币）和比特币各占多少（%） */
@@ -199,7 +199,9 @@ function withQuality(signal: Signal, flag: string): Signal {
 /** 月底定档前的一句提示；没有变化迹象时也说清楚，数据不够就不下结论 */
 export function monthEndText(outlook: MonthEnd): string {
   if (outlook.status === 'unknown') return `${outlook.reason}，暂不判断月底是否换档。`
+  if (outlook.status === 'pending') return PENDING_TEXT
   if (outlook.status === 'closed') return '本月交易日已结束，等待正式定档。'
+  if (outlook.status === 'steady' && outlook.offset) return `${OFFSET_TITLE}。${outlook.offset}数据截至 ${outlook.asOf} 收盘。`
   if (outlook.status === 'steady') return `截至 ${outlook.asOf} 收盘，暂无月底换档迹象，剩余 ${outlook.remaining} 个交易日。`
   return `${outlook.condition}数据截至 ${outlook.asOf} 收盘。`
 }
