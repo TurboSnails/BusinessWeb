@@ -59,6 +59,7 @@ body:has(.rf) { background: #F5F4F0; }
 .rf-hero__body { padding: 28px 30px 24px; }
 .rf-hero .rf-sub { color: var(--rf-hero-sub); }
 .rf-hero .rf-link, .rf-hero .rf-icon { color: var(--rf-hero-accent); }
+.rf-hero :is(h1, h2, h3) { color: inherit; }
 .rf-hero__title { margin: 6px 0 8px; font-family: var(--font-serif); font-size: 26px; font-weight: 700; line-height: 1.4; }
 .rf-hero__text { margin: 0; color: #D5DBD6; }
 /* 大数字：整数部分细体，小数部分用 <small> */
@@ -121,6 +122,7 @@ a.rf-row:hover, summary.rf-row:hover { background: var(--rf-wash); }
 .rf-fold { margin-bottom: 12px; }
 .rf-fold > summary { display: grid; grid-template-columns: 42px minmax(0, 1fr) 14px; gap: 14px; align-items: center; padding: 18px 22px; list-style: none; cursor: pointer; }
 .rf-fold > summary::-webkit-details-marker { display: none; }
+.rf-fold > summary::before { content: none; }
 .rf-fold__body { padding: 0 22px 20px; }
 .rf-chevron { color: var(--rf-text-small); transition: transform .15s; }
 details[open] > summary .rf-chevron { transform: rotate(90deg); }

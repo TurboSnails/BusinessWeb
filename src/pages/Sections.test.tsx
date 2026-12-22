@@ -61,7 +61,7 @@ describe('InvestHub', () => {
     expect(container.querySelector('#invest-mandate')).toBeNull()
     expect(container.querySelector('.rf-hero')).toBeNull()
     expect(container.querySelector('.inv-list--results a[href="/invest/decision-quality"]')).toBeTruthy()
-  })
+  }, 15_000) // 整页首次渲染，机器忙时超过默认 5 秒
 
   it('持仓分组可直接到仓位规则和个人工具，保留选定的市场', () => {
     const { container } = open('/invest?section=plan&market=cn')

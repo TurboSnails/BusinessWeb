@@ -1,4 +1,4 @@
-// 投资首页深色块的数据：与每日决策页读同样的来源、同样的参数，再交给 dailyHero 取舍，两页说法才会一致。
+// 每日决策页与投资首页深色块共用的数据：同一来源、同一参数，再交给 dailyHero 取舍，两页说法才会一致。
 import { useEffect, useMemo, useState } from 'react'
 import { beijingToday } from '../combined-strategy/freshness'
 import { loadCombinedStrategyDataset } from '../combined-strategy/load'
@@ -22,16 +22,16 @@ import { ownerBook, ownerCalendar, ownerTasks, recentReports } from './ownerMode
 
 const SHORT = { us: 'SPY ', qqq: 'QQQ ', cn: 'A 股', hk: '港股' }
 
-function useRules(day: string) {
+function useRules(day: string, attempt: number) {
   const [strategy, setStrategy] = useState<LoadedStrategy | null>()
-  const { data } = useDeskPosture(true, day, 0)
-  const composite = useCompositePosture(undefined, 0)
+  const { data } = useDeskPosture(true, day, attempt)
+  const composite = useCompositePosture(undefined, attempt)
   useEffect(() => {
     let alive = true
-    loadCombinedStrategyDataset(undefined, false).then(v => { if (alive) setStrategy(v) })
+    loadCombinedStrategyDataset(undefined, attempt > 0).then(v => { if (alive) setStrategy(v) })
       .catch(() => { if (alive) setStrategy(null) })
     return () => { alive = false }
-  }, [])
+  }, [attempt])
   const loading = strategy === undefined || data === undefined
   const cap = readEquityCap()
   const plan = useMemo(() => strategy?.freshness?.stale === false && !strategy.freshness.partial && data
@@ -42,27 +42,27 @@ function useRules(day: string) {
   return { loading, cap, plan, monthEnd }
 }
 
-/** 市场红色提醒的名称；没读全时为 null，不能当成没有 */
-function useSignals(day: string): string[] | null {
+/** 四个市场各一行；QQQ 的 200 日线回撤提醒单独读取。signals 为市场红色提醒的名称，没读全时为 null，不能当成没有 */
+function useMarkets(day: string, attempt: number) {
   const [boards, setBoards] = useState<Board[] | null>()
   const [qqq, setQqq] = useState<QqqRiskState>({ status: 'loading' })
   useEffect(() => {
     const c = new AbortController()
-    loadBoards('global', day, c.signal, false).then(v => { if (!c.signal.aborted) setBoards(v) })
+    loadBoards('global', day, c.signal, attempt > 0).then(v => { if (!c.signal.aborted) setBoards(v) })
       .catch(() => { if (!c.signal.aborted) setBoards(null) })
-    loadDataJson<unknown>(QQQ_PRICES_FILE, { signal: c.signal, timeoutMs: 20_000 })
+    loadDataJson<unknown>(QQQ_PRICES_FILE, { signal: c.signal, fresh: attempt > 0, timeoutMs: 20_000 })
       .then(raw => { if (!c.signal.aborted) setQqq(evaluateQqqRisk(raw, new Date())) })
       .catch(() => { if (!c.signal.aborted) setQqq({ status: 'error', message: '' }) })
     return () => c.abort()
-  }, [day])
+  }, [day, attempt])
   return useMemo(() => {
-    const alerts = boards?.flatMap(board => {
-      const focus = dailyFocus(board, qqq)
-      return focus.tone === 'risk' ? [SHORT[board.market] + focus.state] : []
-    }) ?? []
-    return alerts.length || (boards?.length && qqq.status === 'ready') ? alerts : null
+    const rows = boards?.map(board => ({ board, focus: dailyFocus(board, qqq) }))
+    const alerts = rows?.filter(r => r.focus.tone === 'risk').map(r => SHORT[r.board.market] + r.focus.state) ?? []
+    const signals = alerts.length || (rows?.length && qqq.status === 'ready') ? alerts : null
+    return { loading: boards === undefined, rows, signals }
   }, [boards, qqq])
 }
+export type DailyMarkets = ReturnType<typeof useMarkets>
 
 /** 含现金的当前市值；有证券缺价时为 null，不拿部分合计冒充总额 */
 export function ownerValue(marks: OwnerMarks | undefined): number | null {
@@ -72,9 +72,11 @@ export function ownerValue(marks: OwnerMarks | undefined): number | null {
   return result.state === 'ok' && !result.excluded.length ? result.nav.at(-1) ?? null : null
 }
 
-export function useDailyOwner(day: string) {
-  const { loading, cap, plan, monthEnd } = useRules(day)
-  const signals = useSignals(day)
+/** attempt 大于 0 表示用户点了刷新，绕过缓存重读 */
+export function useDailyOwner(day: string, attempt = 0) {
+  const { loading, cap, plan, monthEnd } = useRules(day, attempt)
+  const markets = useMarkets(day, attempt)
+  const { signals } = markets
   const marks = useOwnerMarks()
   const valuation = useOwnerValuation()
   const track = useEarningsTrack()
@@ -88,5 +90,5 @@ export function useDailyOwner(day: string) {
     nextReview: plan?.review ?? null,
     rules: { loading, plan, monthEnd, cap, stocks: ownerTargetShares().stocks, signals },
   }), [book, calendar, reports, monthEnd, cap, loading, track.status, plan, signals])
-  return { owner, book, value }
+  return { owner, book, value, calendar, reports, plan, loading, markets }
 }
