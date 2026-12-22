@@ -30,6 +30,9 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* 整页底色跟着页面走；变量只在 .rf 内有效，这里写原值（同 --rf-bg） */
+body:has(.rf) { background: #F5F4F0; }
+
 /* 标题与文字 */
 .rf-title { margin: 0; font-family: var(--font-serif); font-size: 30px; font-weight: 700; line-height: 1.25; letter-spacing: .01em; }
 .rf-h2 { margin: 0; font-family: var(--font-serif); font-size: 20px; font-weight: 700; line-height: 1.4; }
@@ -99,6 +102,10 @@
 /* 公司图标：浅底深字，放代码或线性图标 */
 .rf-mono { display: grid; place-items: center; flex: none; width: 42px; height: 42px; border-radius: 12px; background: #F0F1EE; color: var(--rf-text); font-size: 11px; font-weight: 700; letter-spacing: .02em; }
 .rf-mono--lg { width: 54px; height: 54px; border-radius: 15px; font-size: 13px; }
+/* 真实公司图标（组件 CompanyIcon）：铺满圆角，细边让白底图标在白面板上也有轮廓 */
+.rf-mono--logo { position: relative; overflow: hidden; background: #FFF; }
+.rf-mono--logo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.rf-mono--logo::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgb(23 33 29 / 9%); }
 
 /* 标签页与分段按钮 */
 .rf-tabs { display: inline-flex; max-width: 100%; gap: 4px; margin: 26px 0 16px; padding: 4px; border-radius: 99px; background: rgb(23 33 29 / 5%); overflow-x: auto; scrollbar-width: none; }
