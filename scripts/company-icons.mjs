@@ -21,7 +21,13 @@ const CONCURRENCY = 12
 const TIMEOUT_MS = 8000
 const MAX_ICONS = 4
 const MAX_BYTES = 2_000_000
-export const MIN_SOURCE_PX = 96
+/** 原图下限；48–95px 的要单独出图，按 42px 两倍屏逐张看。 */
+export const MIN_SOURCE_PX = 48
+const SHARP_PX = 96
+/** 共享资源标志的最大长宽比：接近方形即可，横排长字标不收。 */
+const COMMONS_RATIO = 1.6
+/** 人工看过、图形与名称上下叠放的标志（如思科）可放宽到 2。 */
+const PINNED_RATIO = 2
 export const MAX_WEBP_BYTES = 8 * 1024
 const EXCHANGES = { us: ['Q13677', 'Q82059', 'Q846626', 'Q1930860'], hk: ['Q496672'], cn: ['Q739514', 'Q517750', 'Q59412100'] }
 
@@ -148,16 +154,33 @@ export function sniffImage(buf) {
   return /<svg[\s>]/i.test(text) && !/<html[\s>]/i.test(text) ? 'svg' : null
 }
 
+/** ico 里取最大的一张，重新包成只含一张图的 ico，免得浏览器挑到小图。 */
+export function largestIcoFrame(buf) {
+  const count = buf.length >= 6 ? buf.readUInt16LE(4) : 0
+  let best = null
+  for (let i = 0; i < count && 22 + i * 16 <= buf.length; i++) {
+    const entry = buf.subarray(6 + i * 16, 22 + i * 16)
+    const [size, offset] = [entry.readUInt32LE(8), entry.readUInt32LE(12)]
+    if (offset + size > buf.length) continue
+    const rank = (entry[0] || 256) * 1000 + entry.readUInt16LE(6)
+    if (!best || rank > best.rank) best = { rank, entry, data: buf.subarray(offset, offset + size) }
+  }
+  if (!best) return buf
+  const head = Buffer.concat([Buffer.from([0, 0, 1, 0, 1, 0]), best.entry])
+  head.writeUInt32LE(22, 18)
+  return Buffer.concat([head, best.data])
+}
+
 /** 拒绝自动访问的回应：遇到就放弃这家公司，不再试别的地址。 */
 export const isRefusal = (status, body = '') => [401, 403, 405, 406, 412, 418, 429, 451, 503].includes(status)
   || (body.length < 60_000 && /cf-chl|<title>\s*(just a moment|attention required|access denied|robot check)|captcha-delivery|_incapsula_resource|px-captcha|awswaf|请完成(安全)?验证|滑动验证/i.test(body))
 
 class Refused extends Error {}
 
-async function request(url, accept) {
+async function request(url, accept, agent = BROWSER_UA) {
   const host = new URL(url).hostname
   if (/^[\d.]+$|:|^localhost$|\.local$|\.internal$/.test(host)) throw new Error('不是公网域名')
-  const r = await fetch(url, { headers: { 'user-agent': BROWSER_UA, accept, 'accept-language': 'en-US,en;q=0.9,zh-CN;q=0.8' }, signal: AbortSignal.timeout(TIMEOUT_MS) })
+  const r = await fetch(url, { headers: { 'user-agent': agent, accept, 'accept-language': 'en-US,en;q=0.9,zh-CN;q=0.8' }, signal: AbortSignal.timeout(TIMEOUT_MS) })
   const chunks = []
   let size = 0
   for await (const c of r.body ?? []) { size += c.length; if (size > MAX_BYTES) break; chunks.push(c) }
@@ -252,7 +275,7 @@ async function stepSites(options) {
   const sec = readJson(join(ROOT, 'data-raw/sec-tickers/company-tickers-exchange.json')).tickers
   const sites = {}
   for (const c of companies()) {
-    if (c.from) { sites[c.key] = sites[c.from] ?? { reason: '没有对应的主代码' }; continue }
+    if (c.from) { sites[c.key] = sites[c.from] ? { ...sites[c.from], from: c.from } : { reason: '没有对应的主代码' }; continue }
     const o = overrides[c.key]
     if (o) {
       const rows = pinned.filter(r => r.c === o.entity && !r.wend)
@@ -293,24 +316,28 @@ async function stepFetch(options) {
 }
 
 /** 维基共享资源里只收公有领域或 CC0、接近方形的标志。 */
-export function isFreeSquareLogo(info) {
+export function isFreeSquareLogo(info, maxRatio = COMMONS_RATIO) {
   const license = `${info?.extmetadata?.License?.value ?? ''} ${info?.extmetadata?.LicenseShortName?.value ?? ''}`.toLowerCase()
   const [w, h] = [info?.width ?? 0, info?.height ?? 0]
-  return /(^|\s)(pd|cc0|cc-zero|public domain)/.test(license) && !/cc[ -]by|gfdl/.test(license) && Math.min(w, h) > 0 && Math.max(w, h) / Math.min(w, h) <= 1.34 && (info.mime === 'image/svg+xml' || Math.min(w, h) >= MIN_SOURCE_PX)
+  return /(^|\s)(pd|cc0|cc-zero|public domain)/.test(license) && !/cc[ -]by|gfdl/.test(license) && Math.min(w, h) > 0 && Math.max(w, h) / Math.min(w, h) <= maxRatio && (info.mime === 'image/svg+xml' || Math.min(w, h) >= MIN_SOURCE_PX)
 }
 
-/** 第二来源：官网能访问但没有合格图标时，查维基数据登记的标志（P8972 小图标优先，其次 P154）。官网拒绝访问的公司不查。 */
+/** 第二来源：官网没有合格图标、打不开或拒绝访问时，查维基数据登记的标志（P8972 小图标优先，其次 P154），或 commons 里人工指定的文件。 */
 async function stepCommons(options) {
   const sites = readJson(join(CACHE, 'sites.json'), {})
   const fetched = readJson(join(CACHE, 'fetched.json'), {})
   const rendered = readJson(join(CACHE, 'rendered.json'), {})
   const file = join(CACHE, 'commons.json')
   const state = readJson(file, {})
-  const ids = [...new Set(Object.entries(sites).filter(([k, v]) => v.site && wanted(options)(k) && ['ok', 'none'].includes(fetched[v.site]?.status) && !rendered[k]?.url && (options.force || !state[v.entity])).map(([, v]) => v.entity))]
+  const { commons: pinned = {} } = readJson(SOURCES, {})
+  const missing = Object.entries(sites).filter(([k, v]) => v.site && !pinned[k] && wanted(options)(k) && fetched[v.site] && !rendered[k]?.url && (options.force || !state[v.entity])).map(([, v]) => v.entity)
+  const pins = Object.entries(pinned).filter(([k, f]) => wanted(options)(k) && (options.force || state[k]?.file !== f))
+  const ids = [...new Set([...missing, ...pins.map(([k]) => k)])]
   if (!ids.length) { console.log('没有要查的公司'); return }
-  const rows = await sparql(`SELECT ?c ?p ?f WHERE { VALUES ?c { ${ids.map(q => `wd:${q}`).join(' ')} }
+  const rows = !missing.length ? [] : await sparql(`SELECT ?c ?p ?f WHERE { VALUES ?c { ${[...new Set(missing)].map(q => `wd:${q}`).join(' ')} }
  { ?c p:P154 ?s . ?s ps:P154 ?f ; a wikibase:BestRank . FILTER NOT EXISTS{?s pq:P582 ?x} BIND("P154" AS ?p) } UNION { ?c wdt:P8972 ?f . BIND("P8972" AS ?p) } }`)
-  const title = u => `File:${decodeURIComponent(u.split('/').pop()).replace(/_/g, ' ')}`
+  const title = u => u.startsWith('File:') ? u : `File:${decodeURIComponent(u.split('/').pop()).replace(/_/g, ' ')}`
+  rows.push(...pins.map(([k, f]) => ({ c: k, p: 'pin', f })))
   const titles = [...new Set(rows.map(r => title(r.f)))]
   const info = {}
   for (let i = 0; i < titles.length; i += 50) {
@@ -323,27 +350,32 @@ async function stepCommons(options) {
   }
   const stopAt = Date.now() + options.seconds * 1000
   let left = 0
+  let throttled = false
   for (const id of ids) {
-    if (Date.now() > stopAt) { left++; continue }
+    if (throttled || Date.now() > stopAt) { left++; continue }
     const files = []
     for (const r of rows.filter(x => x.c === id).sort((a, b) => b.p.localeCompare(a.p))) {
       const i = info[title(r.f)]
-      if (!isFreeSquareLogo(i)) continue
-      const got = await request(i.thumburl ?? i.url, 'image/*').catch(() => null)
+      if (!isFreeSquareLogo(i, r.p === 'pin' ? PINNED_RATIO : COMMONS_RATIO)) continue
+      // 共享资源限流：单线程、每秒一张，提示过密就停下，下次续跑
+      await new Promise(done => setTimeout(done, 1000))
+      const got = await request(i.thumburl ?? i.url, 'image/*', 'company-icon-script/1.0').catch(() => null)
+      if (got?.status === 429) { throttled = true; break }
       const format = got?.status === 200 ? sniffImage(got.body) : null
       if (!format) continue
       const sha = createHash('sha256').update(got.body).digest('hex')
       writeFileSync(join(RAW, `${sha.slice(0, 24)}.bin`), got.body)
       files.push({ url: i.descriptionurl, type: 'commons', license: i.extmetadata.LicenseShortName?.value ?? i.extmetadata.License.value, format, sha })
     }
-    state[id] = { files }
+    if (throttled) { left++; continue }
+    state[id] = { files, ...(pinned[id] ? { file: pinned[id] } : {}) }
   }
   writeJson(file, state)
   console.log(`查了 ${ids.length - left} 家，有可用标志 ${ids.filter(i => state[i]?.files.length).length}，剩余 ${left}`)
 }
 
 /* 在浏览器里运行：解码、检查、重画。返回 { reason } 或 { webp, hash, mode, px }。 */
-async function draw({ data, format, minPx, maxBytes }) {
+async function draw({ data, format, minPx, maxRatio, maxBytes }) {
   const S = 128
   const mime = { svg: 'image/svg+xml', ico: 'image/x-icon' }[format] ?? `image/${format}`
   const img = new Image()
@@ -352,7 +384,7 @@ async function draw({ data, format, minPx, maxBytes }) {
   const svg = format === 'svg'
   const [w, h] = [img.naturalWidth || S, img.naturalHeight || S]
   if (!svg && Math.min(w, h) < minPx) return { reason: `原图小于 ${minPx}px` }
-  if (Math.max(w, h) / Math.min(w, h) > 1.34) return { reason: '不是方形图标' }
+  if (Math.max(w, h) / Math.min(w, h) > maxRatio) return { reason: '不是方形图标' }
   const N = svg ? 512 : Math.min(512, Math.max(w, h))
   const canvas = (n) => { const c = document.createElement('canvas'); c.width = c.height = n; const x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high'; return [c, x] }
   const [src, sx] = canvas(N)
@@ -378,7 +410,7 @@ async function draw({ data, format, minPx, maxBytes }) {
     if (r < 0) return { reason: '空白图片' }
     const [bw, bh] = [r - l + 1, b - t + 1]
     if (bw / bh > 2.4 || bh / bw > 2.4) return { reason: '横排长文字' }
-    if (!svg && Math.max(bw, bh) < 60) return { reason: '图形部分太小' }
+    if (!svg && Math.max(bw, bh) < Math.min(60, minPx * .75)) return { reason: '图形部分太小' }
     const f = S * .76 / Math.max(bw, bh)
     ox.drawImage(src, l, t, bw, bh, (S - bw * f) / 2, (S - bh * f) / 2, bw * f, bh * f)
   } else ox.drawImage(src, 0, 0, S, S)
@@ -417,22 +449,25 @@ async function stepRender(options) {
   const stopAt = Date.now() + options.seconds * 1000
   let [done, left] = [0, 0]
   try {
-    for (const [key, { site, entity }] of Object.entries(sites)) {
-      const all = [...fetched[site]?.files ?? [], ...commons[entity]?.files ?? []]
+    for (const [key, { site, entity, from }] of Object.entries(sites)) {
+      const all = [...fetched[site]?.files ?? [], ...commons[from ?? key]?.files ?? commons[entity]?.files ?? []]
       // 新增了候选文件的公司会重画
-      if (!all.length || !wanted(options)(key) || (state[key] && !options.force && (state[key].url || state[key].candidates === all.length))) continue
+      if (!all.length || !wanted(options)(key) || (state[key] && !options.force && (state[key].url || (state[key].candidates === all.map(f => f.sha.slice(0, 8)).join() && state[key].minPx === MIN_SOURCE_PX)))) continue
       if (Date.now() > stopAt) { left++; continue }
       const tried = []
       let best = null
       const files = picks[key] ? all.filter(f => f.url === picks[key]) : all
-      for (const f of files) {
-        const r = await page.evaluate(draw, { data: readFileSync(join(RAW, `${f.sha.slice(0, 24)}.bin`)).toString('base64'), format: f.format, minPx: MIN_SOURCE_PX, maxBytes: MAX_WEBP_BYTES })
+      // 先找 96px 以上或 svg，再找共享资源，都没有才用 48–95px 的小图
+      const passes = [[SHARP_PX, files], [MIN_SOURCE_PX, files.filter(f => f.format !== 'svg' && f.type !== 'commons')]]
+      for (const [minPx, f] of passes.flatMap(([px, list]) => list.map(f => [px, f]))) {
+        const raw = readFileSync(join(RAW, `${f.sha.slice(0, 24)}.bin`))
+        const r = await page.evaluate(draw, { data: (f.format === 'ico' ? largestIcoFrame(raw) : raw).toString('base64'), format: f.format, minPx, maxRatio: f.type === 'commons' ? PINNED_RATIO : 1.34, maxBytes: MAX_WEBP_BYTES })
         if (r.reason) { tried.push(r.reason); continue }
         writeFileSync(join(READY, `${key}.webp`), Buffer.from(r.webp, 'base64'))
         best = { url: f.url, type: f.type, format: f.format, px: r.px, mode: r.mode, hash: r.hash, sha: f.sha, ...(f.license ? { license: f.license } : {}) }
         break
       }
-      state[key] = best ?? { reason: tried[0] ?? '官网没有可用的图标文件', tried, candidates: all.length }
+      state[key] = best ?? { reason: tried.at(-1) ?? '官网没有可用的图标文件', tried, candidates: all.map(f => f.sha.slice(0, 8)).join(), minPx: MIN_SOURCE_PX }
       done++
     }
   } finally { await browser.close() }
@@ -466,7 +501,7 @@ async function stepSheet(options) {
   const dir = join(CACHE, 'sheets')
   rmSync(dir, { recursive: true, force: true })
   mkdirSync(dir, { recursive: true })
-  const list = accepted().filter(c => wanted(options)(c.key))
+  const list = accepted().filter(c => wanted(options)(c.key) && (!options.small || c.px < SHARP_PX))
   for (const g of duplicateGroups(list)) console.log('近似重复：', g.map(e => `${e.key} ${e.n} ${e.domain}`).join(' | '))
   const { browser, page } = await browserPage()
   try {
@@ -517,7 +552,7 @@ function stepPublish() {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const args = process.argv.slice(2)
   const value = name => { const i = args.indexOf(name); return i < 0 ? null : args[i + 1] }
-  const options = { codes: value('--codes') ? new Set(value('--codes').split(',')) : null, seconds: Number(value('--seconds') ?? 55), force: args.includes('--force') }
+  const options = { codes: value('--codes') ? new Set(value('--codes').split(',')) : null, seconds: Number(value('--seconds') ?? 55), force: args.includes('--force'), small: args.includes('--small') }
   const step = { sites: stepSites, fetch: stepFetch, commons: stepCommons, render: stepRender, sheet: stepSheet, publish: stepPublish }[args[0]]
   if (!step) { console.error('用法：node scripts/company-icons.mjs <sites|fetch|commons|render|sheet|publish> [--codes us-MSFT] [--seconds 55] [--force]'); process.exit(1) }
   for (const d of [RAW, READY, OUT]) mkdirSync(d, { recursive: true })

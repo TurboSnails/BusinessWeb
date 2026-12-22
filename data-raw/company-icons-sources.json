@@ -740,6 +740,24 @@
       "site": "http://www.unitedhealthgroup.com/"
     }
   },
+  "commons": {
+    "us-META": "File:Meta Platforms Inc. logo (cropped).svg",
+    "us-TSLA": "File:Tesla T symbol.svg",
+    "us-NFLX": "File:Netflix icon.svg",
+    "us-PYPL": "File:PayPal Logo Icon 2014.svg",
+    "us-TGT": "File:Target Corporation logo (vector).svg",
+    "us-HD": "File:The Home Depot logo.svg",
+    "us-TMUS": "File:T-Mobile logo 2022.svg",
+    "us-CSCO": "File:Cisco logo blue 2016.svg",
+    "hk-00981": "File:SMIC logo.svg",
+    "cn-688981": "File:SMIC logo.svg",
+    "us-TSM": "File:Tsmc-text.svg",
+    "hk-01398": "File:ICBC Bank logo.png",
+    "cn-601398": "File:ICBC Bank logo.png",
+    "hk-02318": "File:Ping An Logo.svg",
+    "cn-601318": "File:Ping An Logo.svg",
+    "us-V": "File:Visa-icon.svg"
+  },
   "extra": {
     "us-TCEHY": {
       "name": "腾讯控股 ADR",
@@ -762,9 +780,38 @@
     "us-SMFG": "下半部是网址小字，看不清",
     "us-LVS": "图形模糊",
     "hk-00027": "浅金细字，模糊看不清",
-    "cn-300748": "中英文小字，看不清"
+    "cn-300748": "中英文小字，看不清",
+    "us-BILI": "左上角带 WEB 角标，官网另一张只有 32px",
+    "hk-09626": "左上角带 WEB 角标，官网另一张只有 32px",
+    "us-TM": "灰框加字母 T，认不出丰田",
+    "cn-300059": "灰底小字，偏糊",
+    "us-VEEV": "48px 小图，锯齿明显",
+    "us-SHW": "57px 小图，细节糊成一团",
+    "us-DEO": "48px 小图，灰底细字看不清",
+    "cn-002602": "字母被裁断",
+    "cn-002410": "是 CAD 产品图标，不是公司标志",
+    "cn-600655": "48px 小图，颜色浅且糊",
+    "cn-603049": "48px 小图，横排细字看不清"
   },
   "icons": {
+    "cn-000100": {
+      "name": "TCL科技",
+      "site": "https://www.tcl.com/",
+      "entity": "Q733958",
+      "icon": "https://static-obg.tcl.com/etc.clientlibs/brandsite/clientlibs/clientlib-base/resources/images/tcllogo.ico",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "1d7183edfc61404eea5e6bca708d8593d7bcef0541846f8c6a1dfe341aa1a66b"
+    },
+    "cn-000301": {
+      "name": "东方盛虹",
+      "site": "http://www.jsessh.com/",
+      "entity": "Q10947025",
+      "icon": "https://www.jsessh.com/favicon.ico",
+      "type": "favicon",
+      "px": 64,
+      "sourceSha256": "3cc2f4633796dd5e26e4ae31d58cd3c687b1f3a0d2e0a7a1c016a4e97b3bf699"
+    },
     "cn-000333": {
       "name": "美的集团",
       "site": "https://www.midea.com",
@@ -773,6 +820,15 @@
       "type": "favicon",
       "px": 260,
       "sourceSha256": "1b1c42f8c0fcd9e2b701bc3332c0856a6f6b0cf54c53ca234e12a4344fa9701f"
+    },
+    "cn-000423": {
+      "name": "东阿阿胶",
+      "site": "http://www.dongeejiao.com/",
+      "entity": "Q10871094",
+      "icon": "https://www.dongeejiao.com/image/bitbug_favicon.ico?openTime=1797586694522",
+      "type": "favicon",
+      "px": 64,
+      "sourceSha256": "f62bc8efc882f61fd3805278e9cbb8d55298af5861bcfd380fe8e8d27eb9d7cd"
     },
     "cn-000623": {
       "name": "吉林敖东",
@@ -793,6 +849,24 @@
       "px": 134,
       "sourceSha256": "7c1cf3298d37dde3507360feaa3c0ae9b83affc9a60a6e87cd49511a26b7d4f8"
     },
+    "cn-000725": {
+      "name": "京东方A",
+      "site": "https://www.boe.com/",
+      "entity": "Q22234667",
+      "icon": "https://www.boe.com/favicon.ico",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "955d261fbf007d3df9176426b043dc415c5c9bdaacf5e795b81f3dac486ef50c"
+    },
+    "cn-000768": {
+      "name": "中航西飞",
+      "site": "https://www.xac.com.cn",
+      "entity": "Q8044018",
+      "icon": "https://www.xac.com.cn/images/avic/favicon.ico",
+      "type": "favicon",
+      "px": 64,
+      "sourceSha256": "121242b70b15c77ecf23f907ca36f601ae913fd4f68cbcdd56601bcbf055672a"
+    },
     "cn-000831": {
       "name": "中国稀土",
       "site": "https://www.regcc.cn/",
@@ -801,6 +875,15 @@
       "type": "favicon",
       "px": 161,
       "sourceSha256": "f614bfc63656cee2e37d957861ee49a7cf2f4c5dab92b2743a25c9ec02831ec6"
+    },
+    "cn-000895": {
+      "name": "双汇发展",
+      "site": "http://www.shuanghui.net/",
+      "entity": "Q4049425",
+      "icon": "https://www.shuanghui.net/static/favicon.ico",
+      "type": "favicon",
+      "px": 64,
+      "sourceSha256": "a453ca2b5f0dc3d48f15ab1a512b426fb7e5d412b12a00c8ac2c4d7220ca1dbf"
     },
     "cn-000921": {
       "name": "海信家电",
@@ -830,6 +913,16 @@
       "sourceSha256": "5bab41ea2af3cd9fb17b6314d4f8fcef294b3f25e96b33cf3c6d79d2336b11ac",
       "license": "Public domain"
     },
+    "cn-000988": {
+      "name": "华工科技",
+      "site": "http://www.hgtech.com.cn/",
+      "entity": "Q131069040",
+      "icon": "https://commons.wikimedia.org/wiki/File:HGTECH.png",
+      "type": "commons",
+      "px": 438,
+      "sourceSha256": "161715003b59c2cecc3cfc906c88bbd861004059db634ef6bc2d9f3036ddb5d1",
+      "license": "Public domain"
+    },
     "cn-001696": {
       "name": "宗申动力",
       "site": "https://zonsenmotor.com/",
@@ -857,6 +950,33 @@
       "px": 100,
       "sourceSha256": "f382dc949b0645980f5984aa4bdb23968972324e1aa0f0759949d763ae355caa"
     },
+    "cn-002230": {
+      "name": "科大讯飞",
+      "site": "https://www.iflytek.com/",
+      "entity": "Q4764375",
+      "icon": "https://www.iflytek.com/en/favicon.png",
+      "type": "favicon",
+      "px": 60,
+      "sourceSha256": "052e0ea5f3020c2b8b841bb45d278b784c265e22f5b3a5c46b2a8c5cd4596ecb"
+    },
+    "cn-002304": {
+      "name": "洋河股份",
+      "site": "http://www.chinayanghe.com/",
+      "entity": "Q11145618",
+      "icon": "https://www.chinayanghe.com/favicon.ico",
+      "type": "favicon",
+      "px": 64,
+      "sourceSha256": "b892ffb5041cd4ca3f6dffdadee1c1f3d2c577d99d9038c0def2c3f9b1805068"
+    },
+    "cn-002352": {
+      "name": "顺丰控股",
+      "site": "https://www.sf-express.com",
+      "entity": "Q7390019",
+      "icon": "https://www.sf-express.com/favicon.ico",
+      "type": "favicon",
+      "px": 64,
+      "sourceSha256": "025784a8e328b7581c0ecbd203cdafc9a0e77b23125813be52430337e7848594"
+    },
     "cn-002405": {
       "name": "四维图新",
       "site": "http://www.navinfo.com",
@@ -865,6 +985,15 @@
       "type": "favicon",
       "px": 200,
       "sourceSha256": "d9021ce74521724b141270cefe5118ff7004fae6f323e6ec327b8423f082a6c1"
+    },
+    "cn-002432": {
+      "name": "九安医疗",
+      "site": "https://www.jiuan.com/",
+      "entity": "Q113672511",
+      "icon": "https://www.jiuan.com/img/headLogo.png",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "87603d93e9e4fb7ade6202ffbd3240087dd59eca103aa43e298e6020afcaad41"
     },
     "cn-002493": {
       "name": "荣盛石化",
@@ -875,14 +1004,96 @@
       "px": 4027,
       "sourceSha256": "43c1a34a8d98c0d99114104df8a2e022174095c9ebdeb3cda841986db095c961"
     },
-    "cn-300059": {
-      "name": "东方财富",
-      "site": "http://www.eastmoney.com",
-      "entity": "Q24836492",
-      "icon": "https://g1.dfcfw.com/g1/special/Apple_ico.png",
-      "type": "apple-touch-icon",
-      "px": 256,
-      "sourceSha256": "c8e2b5538950b8204438bf1cb21f1dd41416794ce3822e2ee8b50cb54b7b2e83"
+    "cn-002583": {
+      "name": "海能达",
+      "site": "https://www.hytera.com/",
+      "entity": "Q4264364",
+      "icon": "https://www.hytera.com/iwov-resources/public/bitbug_favicon.ico",
+      "type": "favicon",
+      "px": 64,
+      "sourceSha256": "70831f3f97224391a228ecda2c80fc9e11d59de92800bc8c282946aad6686711"
+    },
+    "cn-002594": {
+      "name": "比亚迪",
+      "site": "https://www.bydglobal.com/",
+      "entity": "Q2608329",
+      "icon": "https://www.bydglobal.com/static_material/groupofficial/cn/icon/favicon.ico",
+      "type": "favicon",
+      "px": 64,
+      "sourceSha256": "14c089ef01b1109ce9a0c55a35e23df23acb77a0a629357ecec3a87fd4d8e7b9"
+    },
+    "cn-002920": {
+      "name": "德赛西威",
+      "site": "https://www.desaysv.com/",
+      "entity": "Q106294933",
+      "icon": "https://www.desaysv.com/favicon.ico",
+      "type": "favicon",
+      "px": 50,
+      "sourceSha256": "10d972b44e9909daa8b0f297a081a0b23e6ec5eaef94e8ebf7e10c04e27b18c1"
+    },
+    "cn-003021": {
+      "name": "兆威机电",
+      "site": "https://www.zwgearbox.com/",
+      "entity": "Q110313340",
+      "icon": "https://www.zwgearbox.com/uploads/2610/favicon.ico",
+      "type": "favicon",
+      "px": 64,
+      "sourceSha256": "661fdfed3f866beafdeec4692485b6ae159b1929fd1a9502f2d6edd3841f164d"
+    },
+    "cn-300015": {
+      "name": "爱尔眼科",
+      "site": "http://www.aierchina.com/",
+      "entity": "Q11073798",
+      "icon": "https://commons.wikimedia.org/wiki/File:Aier_Eye_Hospital.png",
+      "type": "commons",
+      "px": 500,
+      "sourceSha256": "35578d96fb56f685a31234c0640552530af67456c8795101b4aaa88038b5c40c",
+      "license": "Public domain"
+    },
+    "cn-300037": {
+      "name": "新宙邦",
+      "site": "https://www.capchem.com/",
+      "entity": "Q11082286",
+      "icon": "https://www.capchem.com/favicon.ico",
+      "type": "favicon",
+      "px": 75,
+      "sourceSha256": "5c49f120d6e402168ce3fe57ba76c5e3a9319eb610ff6f38f432c6e37ee22603"
+    },
+    "cn-300274": {
+      "name": "阳光电源",
+      "site": "http://sungrowpower.com",
+      "entity": "Q106003803",
+      "icon": "https://www.sungrowpower.com/favicon.ico",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "6537f329eb9ffd765ec014bfd4c286a5feaace30a7bf9a61f1ff073d95b577d4"
+    },
+    "cn-300373": {
+      "name": "扬杰科技",
+      "site": "https://www.21yangjie.com/",
+      "entity": "Q137595710",
+      "icon": "https://www.21yangjie.com/favicon.ico",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "583d4e3e907841768b1232317dcfae5375318b39b3d5a1a2fd1af944fd6f1d0c"
+    },
+    "cn-300394": {
+      "name": "天孚通信",
+      "site": "https://www.tfcsz.com",
+      "entity": "Q139522380",
+      "icon": "https://www.tfcsz.com/favicon.ico",
+      "type": "favicon",
+      "px": 64,
+      "sourceSha256": "ab84c2431bf2cb5d85ad5770bb7d72cf853bd1d2e25b44d054cf2eac4b11192e"
+    },
+    "cn-300408": {
+      "name": "三环集团",
+      "site": "http://www.cctc.cc/",
+      "entity": "Q106222125",
+      "icon": "https://www.cctc.cc/favicon.ico",
+      "type": "favicon",
+      "px": 64,
+      "sourceSha256": "60aca4cde0cc475972f1fb34eddf76572da2ee51277ee06d3fdd386d529d5c91"
     },
     "cn-300454": {
       "name": "深信服",
@@ -911,6 +1122,16 @@
       "px": 114,
       "sourceSha256": "f350fc7fa13776b86f4da2e11b7ce055b754a22efc10f5b809b93fdf9e799f78"
     },
+    "cn-300999": {
+      "name": "金龙鱼",
+      "site": "https://www.yihaikerry.net/",
+      "entity": "Q15914368",
+      "icon": "https://commons.wikimedia.org/wiki/File:Yihai_Kerry.png",
+      "type": "commons",
+      "px": 388,
+      "sourceSha256": "06014d126548a463b8fb3dc8d1f8a79c8134fc690ff96594eaa89a0953113d2a",
+      "license": "Public domain"
+    },
     "cn-600016": {
       "name": "民生银行",
       "site": "https://www.cmbc.com.cn/",
@@ -920,6 +1141,16 @@
       "px": 128,
       "sourceSha256": "e7c87d0ad31a86b8660cb0afa367e253fa36e31e77bd0e752d4a8a2dc4e50cb6"
     },
+    "cn-600026": {
+      "name": "中远海能",
+      "site": "http://en.energy.coscoshipping.com",
+      "entity": "Q641021",
+      "icon": "https://commons.wikimedia.org/wiki/File:COSCOCS-ver1.svg",
+      "type": "commons",
+      "px": 322,
+      "sourceSha256": "a07af54cfe62e0c7539dd3e4177ef516ac45977e1ec302ec31efecd927ae1b8b",
+      "license": "Public domain"
+    },
     "cn-600031": {
       "name": "三一重工",
       "site": "https://www.sanygroup.com/",
@@ -928,6 +1159,24 @@
       "type": "favicon",
       "px": 480,
       "sourceSha256": "eaa5fcaddf8a344bb8fddacb468c79b0500fd5b7e0b69e3a0cd2b55d746a3c18"
+    },
+    "cn-600036": {
+      "name": "招商银行",
+      "site": "https://www.cmbchina.com",
+      "entity": "Q1073327",
+      "icon": "https://www.cmbchina.com/cmb.ico",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "8d60fe71baaa288eaab43c76caf2354c475040b38d3858f99a0cb3a17ea6207b"
+    },
+    "cn-600048": {
+      "name": "保利发展",
+      "site": "http://www.gzpoly.com/",
+      "entity": "Q577166",
+      "icon": "https://www.gzpoly.com/favicon.ico",
+      "type": "favicon",
+      "px": 64,
+      "sourceSha256": "669c270b621fec13f8a2137aa45b7e3fcce4c43cf6b3944eed0df8e72eabf550"
     },
     "cn-600050": {
       "name": "中国联通",
@@ -976,6 +1225,24 @@
       "sourceSha256": "a2073dfa843a67e4548610f9ab753704d6824018dc7f6d06a6959721a6963614",
       "license": "Public domain"
     },
+    "cn-600188": {
+      "name": "兖矿能源",
+      "site": "http://www.yanzhoucoal.com.cn/",
+      "entity": "Q850451",
+      "icon": "http://www.yanzhoucoal.com.cn/favicon.ico",
+      "type": "favicon",
+      "px": 64,
+      "sourceSha256": "d25274848703c55f6eae8f6a7874412cbf305063a712db861dbecaa8e2e077e5"
+    },
+    "cn-600233": {
+      "name": "圆通速递",
+      "site": "https://www.yto.net.cn",
+      "entity": "Q10926656",
+      "icon": "https://ec-rs-cdn.yto56.com.cn/favicon.ico",
+      "type": "favicon",
+      "px": 64,
+      "sourceSha256": "7f2663b436e16150c73de725ac6c49a4c34d46f7eb50aa4dd435bdfb199873a8"
+    },
     "cn-600298": {
       "name": "安琪酵母",
       "site": "http://www.angelyeast.com/",
@@ -984,6 +1251,42 @@
       "type": "apple-touch-icon",
       "px": 114,
       "sourceSha256": "989734eb75b88433da054bfadf09be5cadf4fc2466baebbb91f43fbe09731bca"
+    },
+    "cn-600332": {
+      "name": "白云山",
+      "site": "http://www.gybys.com.cn/",
+      "entity": "Q11062187",
+      "icon": "https://www.gybys.com.cn/favicon.ico",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "35679863d03a6a8aad361a4358668a0a9d804dd14268235663b6381c609db0a8"
+    },
+    "cn-600377": {
+      "name": "宁沪高速",
+      "site": "http://www.jsexpressway.com/",
+      "entity": "Q10945944",
+      "icon": "https://www.jsexpressway.com/assets/logo-icon-Blkhtkna.png",
+      "type": "favicon",
+      "px": 70,
+      "sourceSha256": "94edd3512b77046268135612beef9b7718472937b95c3cd1a828232a7b458b6d"
+    },
+    "cn-600497": {
+      "name": "驰宏锌锗",
+      "site": "http://www.chxz.com/",
+      "entity": "Q1072571",
+      "icon": "https://chxz.chinalco.com.cn/favicon.ico",
+      "type": "favicon",
+      "px": 64,
+      "sourceSha256": "f5b52cc6caf725b45c47d01057df0fdd37622e94a2fb15aae0da72d74365af35"
+    },
+    "cn-600519": {
+      "name": "贵州茅台",
+      "site": "https://www.moutaichina.com",
+      "entity": "Q1518607",
+      "icon": "https://www.moutaichina.com/mtjt/imageDir/siteIcon.ico",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "7d902652f99ecbee9893c81bbbdd0079fd48ecda31d31af352216d7e274c15a1"
     },
     "cn-600660": {
       "name": "福耀玻璃",
@@ -994,6 +1297,24 @@
       "px": 127,
       "sourceSha256": "e33e9dd1e04b1a3f84c987aadd5a060bc9460f593659497f34a1599e44024234"
     },
+    "cn-600741": {
+      "name": "华域汽车",
+      "site": "http://www.hasco-group.com/",
+      "entity": "Q10905622",
+      "icon": "https://www.hasco-group.com/favicon.ico",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "dfa180f1d49e9295e66daeaec0d663f414aef73d35a09424ebab8c476d73a222"
+    },
+    "cn-600900": {
+      "name": "长江电力",
+      "site": "http://www.cypc.com.cn/",
+      "entity": "Q752496",
+      "icon": "http://www.cypc.com.cn/cypc/imageDir/siteIcon.ico",
+      "type": "favicon",
+      "px": 72,
+      "sourceSha256": "351eefbf37bc13a754c804995c223818a7117f948fed50abbaf09a497f2ebf8e"
+    },
     "cn-600926": {
       "name": "杭州银行",
       "site": "http://www.hzbank.com.cn",
@@ -1003,6 +1324,15 @@
       "px": 150,
       "sourceSha256": "1b9a195d7713598dd10c24154b12a8cd0e0b3d2609b40caa4516424ab02327b5"
     },
+    "cn-600998": {
+      "name": "九州通",
+      "site": "http://www.jztey.com/",
+      "entity": "Q10878836",
+      "icon": "https://www.jointown.com/favicon.ico",
+      "type": "favicon",
+      "px": 64,
+      "sourceSha256": "a5b91a4187cc5e4024fa8d89d714c37475fe6a2252419d0f4ffefff9b8bba1c0"
+    },
     "cn-601139": {
       "name": "深圳燃气",
       "site": "https://www.szgas.com.cn",
@@ -1011,6 +1341,24 @@
       "type": "favicon",
       "px": 128,
       "sourceSha256": "7a05f3bc4ab651b7a1486195d22cc75b86e9baaa7c21fcd2cce4e1adcfacaae8"
+    },
+    "cn-601166": {
+      "name": "兴业银行",
+      "site": "https://www.cib.com.cn",
+      "entity": "Q1410821",
+      "icon": "https://www.cib.com.cn/favicon.ico",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "c5e3de876533facbd161fd348e211f0a31e1bd25cb5f9cca77ab0959e75647b9"
+    },
+    "cn-601186": {
+      "name": "中国铁建",
+      "site": "http://www.crcc.cn",
+      "entity": "Q1073482",
+      "icon": "http://www.crcc.cn/favicon.ico",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "d7936f32db1a288a13dd742dd13049152b1575aea491c5a7c603505a9139a4bb"
     },
     "cn-601198": {
       "name": "东兴证券",
@@ -1030,6 +1378,44 @@
       "px": 200,
       "sourceSha256": "f57ca06e53abcb9b3dd70b84dc57e4085b0259dd83a72e1c4f96bf6a1af592b8"
     },
+    "cn-601318": {
+      "name": "中国平安",
+      "site": "https://www.pingan.com",
+      "entity": "Q1256188",
+      "icon": "https://commons.wikimedia.org/wiki/File:Ping_An_Logo.svg",
+      "type": "commons",
+      "px": 313,
+      "sourceSha256": "37261d09abf98de95a57a80b1f48849dc88de4ceb82bd8c2e2f486377c23e187",
+      "license": "Public domain"
+    },
+    "cn-601390": {
+      "name": "中国中铁",
+      "site": "http://www.crec.cn",
+      "entity": "Q979615",
+      "icon": "https://www.crec.cn/web/imageDir/siteIcon.ico",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "9f6ffa7bb00fdf491baba525204a190bb2aa5965dbfe0db1be1b44d538f1f702"
+    },
+    "cn-601398": {
+      "name": "工商银行",
+      "site": "https://www.icbc.com.cn",
+      "entity": "Q26463",
+      "icon": "https://commons.wikimedia.org/wiki/File:ICBC_Bank_logo.png",
+      "type": "commons",
+      "px": 257,
+      "sourceSha256": "d790deecf6761bad17599e9ed9808541f7c706997ab55b78c3cfd3433e4a5e26",
+      "license": "Public domain"
+    },
+    "cn-601628": {
+      "name": "中国人寿",
+      "site": "https://www.chinalife.com.cn",
+      "entity": "Q1073306",
+      "icon": "https://www.chinalife.com.cn/chinalife/imageDir/2025/12/2025121217470280702.ico",
+      "type": "favicon",
+      "px": 64,
+      "sourceSha256": "707d7411637baf79c4e790e1903ea988c9805014d0edd94e6e55ea253a5c6d65"
+    },
     "cn-601669": {
       "name": "中国电建",
       "site": "http://www.powerchina.cn/",
@@ -1039,6 +1425,25 @@
       "px": 256,
       "sourceSha256": "b68e7ebe044b2e6dd819fb37dbe2e876a62946de50779fba2600ec6018ee95ed"
     },
+    "cn-601808": {
+      "name": "中海油服",
+      "site": "http://www.cosl.com.cn/",
+      "entity": "Q5099833",
+      "icon": "https://www.cosl.com.cn/favicon.ico",
+      "type": "favicon",
+      "px": 77,
+      "sourceSha256": "4af4b64c5adbd0062ec9075edfa42549b81b45ff79de7d70327b83040f1588ae"
+    },
+    "cn-601866": {
+      "name": "中远海发",
+      "site": "https://development.coscoshipping.com/",
+      "entity": "Q1013412",
+      "icon": "https://commons.wikimedia.org/wiki/File:COSCOCS-ver1.svg",
+      "type": "commons",
+      "px": 322,
+      "sourceSha256": "a07af54cfe62e0c7539dd3e4177ef516ac45977e1ec302ec31efecd927ae1b8b",
+      "license": "Public domain"
+    },
     "cn-601868": {
       "name": "中国能建",
       "site": "http://www.ceec.net.cn/",
@@ -1047,6 +1452,42 @@
       "type": "favicon",
       "px": 256,
       "sourceSha256": "8801d5bef92acf723c221bda17770f1b08a45b853f7f7599d08190988faaadff"
+    },
+    "cn-601872": {
+      "name": "招商轮船",
+      "site": "https://www.cmenergyshipping.com/",
+      "entity": "Q2963719",
+      "icon": "https://www.cmenergyshipping.com/images/favicon.png",
+      "type": "favicon",
+      "px": 52,
+      "sourceSha256": "92f7a22972febe89552362b4fcfdc2a53a49f47d2545ba1fa6c6cf114e8b76c8"
+    },
+    "cn-601888": {
+      "name": "中国中免",
+      "site": "https://www.ctgdutyfree.com.cn/",
+      "entity": "Q48880943",
+      "icon": "https://www.ctgdutyfree.com.cn/assets/img/favicon.ico",
+      "type": "favicon",
+      "px": 64,
+      "sourceSha256": "325c5d4d3639a8857b63b81f6b55598a65b5b8dfed96fd780979cf1fc966135a"
+    },
+    "cn-601898": {
+      "name": "中煤能源",
+      "site": "http://www.chinacoalenergy.com/",
+      "entity": "Q1073240",
+      "icon": "https://www.chinacoalenergy.com/favicon.ico",
+      "type": "favicon",
+      "px": 64,
+      "sourceSha256": "09a7fd496c899378ad36ece5c74e165f65c3be3a3a8a7ab49adc5e729e5b17dd"
+    },
+    "cn-601916": {
+      "name": "浙商银行",
+      "site": "http://www.czbank.com",
+      "entity": "Q15924407",
+      "icon": "http://www.czbank.com/cn/images/favicon.ico",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "b89a5e348fb1d1e9417f9e2709ef74419333a6babea355b18b559c02ae5323ee"
     },
     "cn-601995": {
       "name": "中金公司",
@@ -1066,6 +1507,60 @@
       "px": 96,
       "sourceSha256": "c43f743d798ae467cc6e884395a9dcccbe73ab543933c1fd2d6683480e0bfeda"
     },
+    "cn-603345": {
+      "name": "安井食品",
+      "site": "https://www.anjoyfood.com/",
+      "entity": "Q97192505",
+      "icon": "https://www.anjoyfood.com/favicon.ico",
+      "type": "favicon",
+      "px": 64,
+      "sourceSha256": "3c5c3eefdc6559428f9f5bc4d35302aba95086bb3b80d344885dee87a6537b21"
+    },
+    "cn-603392": {
+      "name": "万泰生物",
+      "site": "http://www.ystwt.cn/",
+      "entity": "Q30260320",
+      "icon": "https://www.ystwt.cn/favicon.ico",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "badddcf243d5c1c35ccfadf29a50af48fceb67c5040b3a1c63865d2ba693db5e"
+    },
+    "cn-603529": {
+      "name": "爱玛科技",
+      "site": "https://www.aimatech.com/",
+      "entity": "Q111342128",
+      "icon": "https://www.aimatech.com/favicon.ico",
+      "type": "favicon",
+      "px": 64,
+      "sourceSha256": "b265b9346b4c38244d0b131b9873a417ec16ba9dddbc408d4b9a64f6112698be"
+    },
+    "cn-603659": {
+      "name": "璞泰来",
+      "site": "https://www.putailai.com/en",
+      "entity": "Q106294921",
+      "icon": "https://www.putailai.com/favicon.png",
+      "type": "favicon",
+      "px": 60,
+      "sourceSha256": "4bcf142210aeb76c547afc4969a4d91605a6572bf6788e7c50630d758d283dac"
+    },
+    "cn-603885": {
+      "name": "吉祥航空",
+      "site": "https://www.juneyaoair.com/",
+      "entity": "Q1713277",
+      "icon": "https://www.juneyaoair.com/favicon.ico",
+      "type": "favicon",
+      "px": 64,
+      "sourceSha256": "ac5431265a3ca9d83aba9225dbc58c62c0c8f3f11d305b9746a93e9df1f2d2d0"
+    },
+    "cn-603893": {
+      "name": "瑞芯微",
+      "site": "http://www.rock-chips.com/",
+      "entity": "Q1187307",
+      "icon": "http://www.rock-chips.com/favicon.ico",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "4441e1229547c5fda9573281ada0e329d8261bea24738e95a3a472b22927140f"
+    },
     "cn-603986": {
       "name": "兆易创新",
       "site": "https://www.gigadevice.com/",
@@ -1074,6 +1569,53 @@
       "type": "favicon",
       "px": 96,
       "sourceSha256": "726f75057704aa11aad0bfea206759d2ba8c52a5261d1ecc57528b634c2d63bc"
+    },
+    "cn-688008": {
+      "name": "澜起科技",
+      "site": "http://www.montage-tech.com",
+      "entity": "Q106222118",
+      "icon": "https://www.montage-tech.com/favicon.ico",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "0cb6ed492efa1e5b749e77723f7a961c1201c28ebf6ce7c01796d48611a12a19"
+    },
+    "cn-688012": {
+      "name": "中微公司",
+      "site": "https://www.amec-inc.com/",
+      "entity": "Q104839222",
+      "icon": "https://commons.wikimedia.org/wiki/File:Advanced_Micro-Fabrication_Equipment.png",
+      "type": "commons",
+      "px": 358,
+      "sourceSha256": "4d0b5ed716a92387d859c295cc096189bbd991911b7f546ee33e07e9399f1485",
+      "license": "Public domain"
+    },
+    "cn-688027": {
+      "name": "国盾量子",
+      "site": "https://www.quantum-info.com",
+      "entity": "Q77959852",
+      "icon": "https://www.quantum-info.com/favicon.ico",
+      "type": "favicon",
+      "px": 64,
+      "sourceSha256": "5fd106a56e50b86613c4aca90828797d641418ee392778b1ba21df691abf88c4"
+    },
+    "cn-688047": {
+      "name": "龙芯中科",
+      "site": "http://www.loongson.cn",
+      "entity": "Q85885562",
+      "icon": "https://www.loongson.cn/images/favicon.ico",
+      "type": "favicon",
+      "px": 64,
+      "sourceSha256": "19846f04661684861e120609a5d84bf29eed6c8ff3e6daec9a0e33a9321b6f46"
+    },
+    "cn-688114": {
+      "name": "华大智造",
+      "site": "https://www.mgi-tech.com/",
+      "entity": "Q110903052",
+      "icon": "https://commons.wikimedia.org/wiki/File:MGI_Logo.svg",
+      "type": "commons",
+      "px": 354,
+      "sourceSha256": "446799df6a28b1aa01e822db07360f38142fa1535057a5c98d659da729b34037",
+      "license": "CC0"
     },
     "cn-688256": {
       "name": "寒武纪",
@@ -1102,6 +1644,15 @@
       "px": 180,
       "sourceSha256": "ad019200fa07836867ec3dc2a07d82b685121409643cc6996978f6a64129da51"
     },
+    "cn-688520": {
+      "name": "神州细胞",
+      "site": "http://www.sinocelltech.com",
+      "entity": "Q97041469",
+      "icon": "http://www.sinocelltech.com/favicon.ico",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "e0eb8152424bb14a6a4223e65b43c99131930cb7badb198a158743ed3f1d3d68"
+    },
     "cn-688728": {
       "name": "格科微",
       "site": "https://www.gcoreinc.com/",
@@ -1110,6 +1661,16 @@
       "type": "favicon",
       "px": 640,
       "sourceSha256": "7537fcaac99f89385557653f849adf0ff5c4a025c0c8b5fb650855969c3b0890"
+    },
+    "cn-688981": {
+      "name": "中芯国际",
+      "site": "https://www.smics.com/",
+      "entity": "Q648533",
+      "icon": "https://commons.wikimedia.org/wiki/File:SMIC_logo.svg",
+      "type": "commons",
+      "px": 271,
+      "sourceSha256": "fd3fb8aedbbdbb03e6805f1238e64da6344fb5e5e67adda582fbac36db837977",
+      "license": "Public domain"
     },
     "hk-00001": {
       "name": "长和",
@@ -1174,6 +1735,24 @@
       "px": 144,
       "sourceSha256": "a736a7f25f1cf555f92d6b7779f15be16b2763ca7f7de9483a4a162e59eb0057"
     },
+    "hk-00285": {
+      "name": "比亚迪电子",
+      "site": "https://electronics.byd.com/",
+      "entity": "Q4836868",
+      "icon": "https://www.byd-electronics.com/static_material/electronics/cn/resources/images/favicon.ico",
+      "type": "favicon",
+      "px": 64,
+      "sourceSha256": "39a691f8b4327514aa5ec1aa078ce1d63ee67987dd60c592bfed6085efab635c"
+    },
+    "hk-00291": {
+      "name": "华润啤酒",
+      "site": "http://www.crbeer.com.hk/home/investorrel/corporategove/",
+      "entity": "Q21158111",
+      "icon": "https://www.crbeer.com.hk/image/favicon.ico?openTime=1796095976301",
+      "type": "favicon",
+      "px": 64,
+      "sourceSha256": "ab88a46028cc590a91c9abaf533fcf75d74c4c3222a509b14c499186542962a8"
+    },
     "hk-00300": {
       "name": "美的集团",
       "site": "https://www.midea.com",
@@ -1191,6 +1770,15 @@
       "type": "apple-touch-icon",
       "px": 256,
       "sourceSha256": "fb0b3b74f3b27bbb57e1f686638503db10cf0b6778bd9bf91700b0be75a27f72"
+    },
+    "hk-00390": {
+      "name": "中国中铁",
+      "site": "http://www.crec.cn",
+      "entity": "Q979615",
+      "icon": "https://www.crec.cn/web/imageDir/siteIcon.ico",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "9f6ffa7bb00fdf491baba525204a190bb2aa5965dbfe0db1be1b44d538f1f702"
     },
     "hk-00522": {
       "name": "ASMPT",
@@ -1237,6 +1825,97 @@
       "px": "svg",
       "sourceSha256": "2f0ecbda95f38e97f3776460c3b5c97f115c4fd9f3449030be0acde5bdff2395"
     },
+    "hk-00836": {
+      "name": "华润电力",
+      "site": "https://www.cr-power.com",
+      "entity": "Q748693",
+      "icon": "https://www.cr-power.com/image/favicon.ico?openTime=1797817385057",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "2cadfa5f955212276e048b2753d08f3fcdf8cd11079acb432f851112cd540e96"
+    },
+    "hk-00883": {
+      "name": "中国海洋石油",
+      "site": "http://www.cnoocltd.com/",
+      "entity": "Q795221",
+      "icon": "https://www.cnoocltd.com/favicon.ico",
+      "type": "favicon",
+      "px": 77,
+      "sourceSha256": "4af4b64c5adbd0062ec9075edfa42549b81b45ff79de7d70327b83040f1588ae"
+    },
+    "hk-00960": {
+      "name": "龙湖集团",
+      "site": "https://www.longfor.com/",
+      "entity": "Q11180568",
+      "icon": "https://www.longfor.com/static/images/longfor.ico",
+      "type": "apple-touch-icon",
+      "px": 80,
+      "sourceSha256": "25723c67107174ee7d023cec49d72763130ca39c82b958c5f9616dbe65368f94"
+    },
+    "hk-00968": {
+      "name": "信义光能",
+      "site": "https://www.xinyisolar.com/",
+      "entity": "Q42625387",
+      "icon": "https://www.xinyisolar.com/cn/images/favicon.ico",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "2975d5de48dca2185588acab6593b3c8254a16feada7dbda00a720fb14c36f49"
+    },
+    "hk-00981": {
+      "name": "中芯国际",
+      "site": "https://www.smics.com/",
+      "entity": "Q648533",
+      "icon": "https://commons.wikimedia.org/wiki/File:SMIC_logo.svg",
+      "type": "commons",
+      "px": 271,
+      "sourceSha256": "fd3fb8aedbbdbb03e6805f1238e64da6344fb5e5e67adda582fbac36db837977",
+      "license": "Public domain"
+    },
+    "hk-01093": {
+      "name": "石药集团",
+      "site": "http://www.e-cspc.com/",
+      "entity": "Q7496503",
+      "icon": "https://www.e-cspc.com/images/favicon.ico",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "ea503318618ce2733a2bc81335bf4757d4b9d620f3c7644b2ca6a3c77776482b"
+    },
+    "hk-01109": {
+      "name": "华润置地",
+      "site": "http://www.crland.com.hk/",
+      "entity": "Q5099887",
+      "icon": "https://www.crland.com.hk/image/favicon.ico?openTime=1790041974159",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "2cadfa5f955212276e048b2753d08f3fcdf8cd11079acb432f851112cd540e96"
+    },
+    "hk-01171": {
+      "name": "兖矿能源",
+      "site": "http://www.yanzhoucoal.com.cn/",
+      "entity": "Q850451",
+      "icon": "http://www.yanzhoucoal.com.cn/favicon.ico",
+      "type": "favicon",
+      "px": 64,
+      "sourceSha256": "d25274848703c55f6eae8f6a7874412cbf305063a712db861dbecaa8e2e077e5"
+    },
+    "hk-01186": {
+      "name": "中国铁建",
+      "site": "http://www.crcc.cn",
+      "entity": "Q1073482",
+      "icon": "http://www.crcc.cn/favicon.ico",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "d7936f32db1a288a13dd742dd13049152b1575aea491c5a7c603505a9139a4bb"
+    },
+    "hk-01211": {
+      "name": "比亚迪股份",
+      "site": "https://www.bydglobal.com/",
+      "entity": "Q2608329",
+      "icon": "https://www.bydglobal.com/static_material/groupofficial/cn/icon/favicon.ico",
+      "type": "favicon",
+      "px": 64,
+      "sourceSha256": "14c089ef01b1109ce9a0c55a35e23df23acb77a0a629357ecec3a87fd4d8e7b9"
+    },
     "hk-01299": {
       "name": "友邦保险",
       "site": "http://www.aia.com/",
@@ -1245,6 +1924,25 @@
       "type": "apple-touch-icon",
       "px": 180,
       "sourceSha256": "74944f625ba39b79a8c9301016d12d51365196d94dc3197c730a78ae2c31596a"
+    },
+    "hk-01398": {
+      "name": "工商银行",
+      "site": "https://www.icbc.com.cn",
+      "entity": "Q26463",
+      "icon": "https://commons.wikimedia.org/wiki/File:ICBC_Bank_logo.png",
+      "type": "commons",
+      "px": 257,
+      "sourceSha256": "d790deecf6761bad17599e9ed9808541f7c706997ab55b78c3cfd3433e4a5e26",
+      "license": "Public domain"
+    },
+    "hk-01519": {
+      "name": "极兔速递",
+      "site": "https://www.jtexpress.my/",
+      "entity": "Q95690344",
+      "icon": "https://www.jtexpress.my/icon/favicon.ico",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "50718b85cdc80bd49fca5400a5f6429988e2ea291e7ce361e5585efeb4a60f60"
     },
     "hk-01801": {
       "name": "信达生物",
@@ -1264,6 +1962,15 @@
       "px": 192,
       "sourceSha256": "4e1f832af14ad8140676c3dad223f9906c13c6c0c6180cd951cfa6ed2cf41293"
     },
+    "hk-01898": {
+      "name": "中煤能源",
+      "site": "http://www.chinacoalenergy.com/",
+      "entity": "Q1073240",
+      "icon": "https://www.chinacoalenergy.com/favicon.ico",
+      "type": "favicon",
+      "px": 64,
+      "sourceSha256": "09a7fd496c899378ad36ece5c74e165f65c3be3a3a8a7ab49adc5e729e5b17dd"
+    },
     "hk-01958": {
       "name": "北京汽车",
       "site": "http://www.baicmotor.com",
@@ -1273,6 +1980,15 @@
       "px": 288,
       "sourceSha256": "64be4e376d74eb2c0fb5e68153affbc2cfbf3da3f5928772cb45c5f9b115b1b7",
       "license": "Public domain"
+    },
+    "hk-01997": {
+      "name": "九龙仓置业",
+      "site": "https://www.wharfreic.com",
+      "entity": "Q42893706",
+      "icon": "https://www.wharfreic.com/images/logos/favicon.ico",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "18c14480d40f76853544c4da204e29d28e10d6e43db7014fbb0cd71b878612ec"
     },
     "hk-02015": {
       "name": "理想汽车-W",
@@ -1292,6 +2008,15 @@
       "px": 2000,
       "sourceSha256": "25d39b86bfb8b8ea3f9a72877d468d24493bc2ec50f1ecc5a5bcde4c678a758a"
     },
+    "hk-02057": {
+      "name": "中通快递-W",
+      "site": "http://www.zto.com/",
+      "entity": "Q10876705",
+      "icon": "https://www.zto.com/favicon.ico",
+      "type": "favicon",
+      "px": 64,
+      "sourceSha256": "8cdbcefbc6d81388e883c9e0faf59ee0ce76381be2a0861dfb643531e9ba54f3"
+    },
     "hk-02238": {
       "name": "广汽集团",
       "site": "https://www.gac.com.cn/",
@@ -1300,6 +2025,25 @@
       "type": "favicon",
       "px": 200,
       "sourceSha256": "f57ca06e53abcb9b3dd70b84dc57e4085b0259dd83a72e1c4f96bf6a1af592b8"
+    },
+    "hk-02318": {
+      "name": "中国平安",
+      "site": "https://www.pingan.com",
+      "entity": "Q1256188",
+      "icon": "https://commons.wikimedia.org/wiki/File:Ping_An_Logo.svg",
+      "type": "commons",
+      "px": 313,
+      "sourceSha256": "37261d09abf98de95a57a80b1f48849dc88de4ceb82bd8c2e2f486377c23e187",
+      "license": "Public domain"
+    },
+    "hk-02319": {
+      "name": "蒙牛乳业",
+      "site": "https://www.mengniu.com.cn/",
+      "entity": "Q985475",
+      "icon": "https://www.mengniu.com.cn/Public/static/themes/mnnew/favicon.ico",
+      "type": "favicon",
+      "px": 72,
+      "sourceSha256": "58e6ca4adea4ec5e538df9bcdc28fcb8cc4d45ca715e4d46a4a5f6d254adac54"
     },
     "hk-02378": {
       "name": "保诚",
@@ -1337,6 +2081,24 @@
       "px": 180,
       "sourceSha256": "f049ee7fcb15a50be23740b23cade5398ce293e83fed9b2e59d244850811f227"
     },
+    "hk-02618": {
+      "name": "京东物流",
+      "site": "https://www.jdl.cn/",
+      "entity": "Q67936681",
+      "icon": "https://www.jdl.com/favicon.ico",
+      "type": "favicon",
+      "px": 64,
+      "sourceSha256": "2fdf92a14e017a716ef831f9af691922f23c04cfafcc7eb092f9f80de8f470b0"
+    },
+    "hk-02628": {
+      "name": "中国人寿",
+      "site": "https://www.chinalife.com.cn",
+      "entity": "Q1073306",
+      "icon": "https://www.chinalife.com.cn/chinalife/imageDir/2025/12/2025121217470280702.ico",
+      "type": "favicon",
+      "px": 64,
+      "sourceSha256": "707d7411637baf79c4e790e1903ea988c9805014d0edd94e6e55ea253a5c6d65"
+    },
     "hk-02688": {
       "name": "新奥能源",
       "site": "http://www.xinaogas.com",
@@ -1355,6 +2117,15 @@
       "px": 127,
       "sourceSha256": "e33e9dd1e04b1a3f84c987aadd5a060bc9460f593659497f34a1599e44024234"
     },
+    "hk-03690": {
+      "name": "美团-W",
+      "site": "https://www.meituan.com/",
+      "entity": "Q15907772",
+      "icon": "https://s3plus.meituan.net/v1/mss_e2821d7f0cfe4ac1bf9202ecf9590e67/cdn-prod/file:1040877d/favicon-mt.ico",
+      "type": "manifest",
+      "px": 48,
+      "sourceSha256": "a6f4dd99edf8c49563be4c90ed0b509adb6b890d1a3c35caaa6d799a21c022de"
+    },
     "hk-03908": {
       "name": "中金公司",
       "site": "https://www.cicc.com/",
@@ -1363,6 +2134,24 @@
       "type": "favicon",
       "px": 134,
       "sourceSha256": "b2b3aa13f3d4e8f12c98124f59d63a6ac7e69ebd3e3a2083066bd36576312960"
+    },
+    "hk-03968": {
+      "name": "招商银行",
+      "site": "https://www.cmbchina.com",
+      "entity": "Q1073327",
+      "icon": "https://www.cmbchina.com/cmb.ico",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "8d60fe71baaa288eaab43c76caf2354c475040b38d3858f99a0cb3a17ea6207b"
+    },
+    "hk-06060": {
+      "name": "众安在线",
+      "site": "http://www.zhongan.com",
+      "entity": "Q28409526",
+      "icon": "https://static.zhongan.com/website/online/assets/images/favicon.ico",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "da850d10e30e5df2572729cfeb7eff08228ce52ab5bce8079a93ed3337a27f6e"
     },
     "hk-06186": {
       "name": "中国飞鹤",
@@ -1373,6 +2162,24 @@
       "px": 128,
       "sourceSha256": "2f293f7dfda664deabeca843ddd7e50d0698d2805064dc496e3dd7943e228b17"
     },
+    "hk-06809": {
+      "name": "澜起科技",
+      "site": "http://www.montage-tech.com",
+      "entity": "Q106222118",
+      "icon": "https://www.montage-tech.com/favicon.ico",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "0cb6ed492efa1e5b749e77723f7a961c1201c28ebf6ce7c01796d48611a12a19"
+    },
+    "hk-06862": {
+      "name": "海底捞",
+      "site": "https://www.haidilao.com/",
+      "entity": "Q5638920",
+      "icon": "https://www.haidilao.com/favicon.ico",
+      "type": "favicon",
+      "px": 64,
+      "sourceSha256": "d1db35bf15a66443b0da140441be77f6a5cc0c07f51388b8358aad41d1539789"
+    },
     "hk-09618": {
       "name": "京东集团-SW",
       "site": "https://jd.com/",
@@ -1381,15 +2188,6 @@
       "type": "favicon",
       "px": 96,
       "sourceSha256": "d71bcae7214e3401d42af8b8f4a288da25fdc72601e7592586e5596e45f481ba"
-    },
-    "hk-09626": {
-      "name": "哔哩哔哩-W",
-      "site": "https://www.bilibili.com/",
-      "entity": "Q3077586",
-      "icon": "https://i0.hdslb.com/bfs/static/jinkela/long/images/512.png",
-      "type": "apple-touch-icon",
-      "px": 512,
-      "sourceSha256": "cccf93bd64c30b6c8670cb871460213029d11161555d63eef9ce791c825f2544"
     },
     "hk-09698": {
       "name": "万国数据-SW",
@@ -1445,6 +2243,24 @@
       "px": 200,
       "sourceSha256": "7bb3feb3f30636b0250232e09725a050172ebde8d3bdc5f5607d4bc4194d1fe0"
     },
+    "hk-09992": {
+      "name": "泡泡玛特",
+      "site": "https://www.popmart.com/",
+      "entity": "Q97180096",
+      "icon": "https://cdn-global.popmart.com/favicon.ico",
+      "type": "favicon",
+      "px": 64,
+      "sourceSha256": "cbe1160a4aab62c9896d9b16aeb33b15858b1bb57145d6bfb767f06e70f974d4"
+    },
+    "hk-09999": {
+      "name": "网易",
+      "site": "https://www.163.com/",
+      "entity": "Q196259",
+      "icon": "https://static.ws.126.net/www/logo/logo-ipad-icon.png",
+      "type": "apple-touch-icon",
+      "px": 72,
+      "sourceSha256": "0fd65e4cb39a4cfce671cf188715231f0091a7db306f52209d313eb17076e50a"
+    },
     "us-AAPL": {
       "name": "苹果",
       "site": "https://apple.com/",
@@ -1480,6 +2296,15 @@
       "type": "apple-touch-icon",
       "px": 180,
       "sourceSha256": "59de618b2c4b1556ca4cd9aa843fcb59639b085bcd12de81555d37cf588e0102"
+    },
+    "us-ACN": {
+      "name": "埃森哲",
+      "site": "https://www.accenture.com/",
+      "entity": "Q338825",
+      "icon": "https://www.accenture.com/favicon.ico",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "dfbd00e4e16de838daa18e8d2163b53bca3e1095affc27696578ffb7d403e6c5"
     },
     "us-ADBE": {
       "name": "Adobe",
@@ -1608,6 +2433,15 @@
       "px": 180,
       "sourceSha256": "3a54d48b3e8b6492898d72a7a69468fa11f3a7115810ad92a84a2c09ed6f5950"
     },
+    "us-AMZN": {
+      "name": "亚马逊",
+      "site": "https://www.amazon.com/",
+      "entity": "Q3884",
+      "icon": "https://www.amazon.com/favicon.ico",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "5866636f18764cd66366ae6eb682e972b4eae1771512cd76b304b6dd3c0f1d2d"
+    },
     "us-ANET": {
       "name": "Arista Networks",
       "site": "https://blogs.arista.com/",
@@ -1680,6 +2514,15 @@
       "px": 180,
       "sourceSha256": "abe17b7f7c8d56c08e0be63d1aebb52a40a4fa43547d6ded423ca2488dc75e4a"
     },
+    "us-ASML": {
+      "name": "阿斯麦",
+      "site": "https://www.asml.com/",
+      "entity": "Q297879",
+      "icon": "https://www.asml.com/favicon.ico",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "2298481f49576d57beaaccf1287139ac200584734bbbd39139b7b0b4432052ca"
+    },
     "us-AVGO": {
       "name": "博通",
       "site": "https://www.broadcom.com/",
@@ -1733,6 +2576,16 @@
       "type": "apple-touch-icon",
       "px": 180,
       "sourceSha256": "c2927742c06a911649f449364103ad143b4e35a6dc7ef37c242b37c1d06da5c4"
+    },
+    "us-BALL": {
+      "name": "鲍尔包装",
+      "site": "https://www.ball.com/",
+      "entity": "Q4034815",
+      "icon": "https://commons.wikimedia.org/wiki/File:Ball_Corporation_logo_2024.svg",
+      "type": "commons",
+      "px": 324,
+      "sourceSha256": "f68912704b8be8902b26988cdb20202f736b59436377a1f063c622b9e572ff9a",
+      "license": "Public domain"
     },
     "us-BDX": {
       "name": "碧迪医疗",
@@ -1797,15 +2650,6 @@
       "px": 180,
       "sourceSha256": "fc830be70d0dc785f8cc3f090d462a43ba74aca607dbdb0fa73a21cd8f5fab2c"
     },
-    "us-BILI": {
-      "name": "哔哩哔哩",
-      "site": "https://www.bilibili.com/",
-      "entity": "Q3077586",
-      "icon": "https://i0.hdslb.com/bfs/static/jinkela/long/images/512.png",
-      "type": "apple-touch-icon",
-      "px": 512,
-      "sourceSha256": "cccf93bd64c30b6c8670cb871460213029d11161555d63eef9ce791c825f2544"
-    },
     "us-BKNG": {
       "name": "Booking Holdings",
       "site": "https://bookingholdings.com/",
@@ -1814,6 +2658,15 @@
       "type": "apple-touch-icon",
       "px": 180,
       "sourceSha256": "e10e1e3f53b78db2a025a1ed54c87bd33c34c6e5e1f146eddbe0a03536a87904"
+    },
+    "us-BLK": {
+      "name": "贝莱德",
+      "site": "https://www.blackrock.com",
+      "entity": "Q219635",
+      "icon": "https://www.blackrock.com/favicon.ico",
+      "type": "favicon",
+      "px": 80,
+      "sourceSha256": "002b5e315b611d8b7f3230e7127c94371e8e59ac90d239aa41f7ae968a6c5a33"
     },
     "us-BLLN": {
       "name": "BillionToOne",
@@ -1842,6 +2695,24 @@
       "px": 180,
       "sourceSha256": "9f926a4ad3b7354cef5f25dd44baba90deb6de24ddd9cf38e35acb018fcfd33f"
     },
+    "us-BR": {
+      "name": "布罗德里奇金融",
+      "site": "https://www.broadridge.com/",
+      "entity": "Q4972280",
+      "icon": "https://www.broadridge.com/_Static-Assets/images/favicon.ico",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "58ff64d1cb3312e07177d5fbf73aa31daca3d338eb0589a65f1ca0ca95b68664"
+    },
+    "us-BRO": {
+      "name": "布朗保险",
+      "site": "https://www.bbinsurance.com/",
+      "entity": "Q4976010",
+      "icon": "https://us.bbrown.com/hubfs/favicon.ico",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "654033585c0ef1f3666e8c2ca8538426d94b1f7f9be439859795d3c94c08a5f7"
+    },
     "us-BSX": {
       "name": "波士顿科学",
       "site": "http://www.bostonscientific.com",
@@ -1859,6 +2730,24 @@
       "type": "apple-touch-icon",
       "px": 180,
       "sourceSha256": "d5d0ec0a398e54b4529084400088facb650ee1e6478f17560ec7a3d3a5d79ac4"
+    },
+    "us-C": {
+      "name": "花旗集团",
+      "site": "http://www.citigroup.com/",
+      "entity": "Q219508",
+      "icon": "https://www.citigroup.com/global/citigroup-ui/akpublic/images/gpa_favicon.ico",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "18e5ba189113898beea710bbfe7faef7176a9fe9603d767301baba15de180874"
+    },
+    "us-CAH": {
+      "name": "卡地纳健康",
+      "site": "https://www.cardinalhealth.com/",
+      "entity": "Q902397",
+      "icon": "https://www.cardinalhealth.com/content/dam/corp/web/logos/favicon.ico",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "80b893d8e85cef62f3a618ad2b4646dd024b11cec89d1345588c5f210a285000"
     },
     "us-CAI": {
       "name": "Caris Life Sciences",
@@ -1932,6 +2821,15 @@
       "px": 192,
       "sourceSha256": "4edd2b93562eee6790ed7c0f2b1316e43cd2a1150acc4eabd93d74da254909cf"
     },
+    "us-CHRW": {
+      "name": "罗宾逊全球物流",
+      "site": "https://www.chrobinson.com/",
+      "entity": "Q931200",
+      "icon": "https://www.chrobinson.com/-/media/chrglobal/logos/chr-logos/fav-icon-48x48.png",
+      "type": "apple-touch-icon",
+      "px": 48,
+      "sourceSha256": "373fb604ca35802d614d8eaa2220f1ee7599381f83a103e32674669e4dcd2141"
+    },
     "us-CL": {
       "name": "高露洁",
       "site": "http://www.colgatepalmolive.com/",
@@ -1967,6 +2865,16 @@
       "type": "apple-touch-icon",
       "px": 180,
       "sourceSha256": "77422680aab9147cc36f0d4bd9e758f55a8f2ced366224b647c7a2b0ad19d6b8"
+    },
+    "us-CMI": {
+      "name": "康明斯",
+      "site": "https://www.cummins.com",
+      "entity": "Q173476",
+      "icon": "https://commons.wikimedia.org/wiki/File:Cummins_logo.svg",
+      "type": "commons",
+      "px": 500,
+      "sourceSha256": "80251eb19f93025bcf182a409b611ea2380723a6d332708c7e8c85a2dad44818",
+      "license": "Public domain"
     },
     "us-CNP": {
       "name": "中点能源",
@@ -2013,6 +2921,15 @@
       "px": 152,
       "sourceSha256": "0385c3ee2e2afe815dcdf286e45e200315036606df5ca3aa288a38d5b80ca835"
     },
+    "us-CPAY": {
+      "name": "Corpay",
+      "site": "https://www.corpay.com/",
+      "entity": "Q16838618",
+      "icon": "https://www.corpay.com/favicon-v2.ico",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "8b105ed9d7490c96b4d0ffbe66f36c2c1f4ea93d509ba00ddb0d5335bd43239e"
+    },
     "us-CPNG": {
       "name": "Coupang",
       "site": "https://www.coupang.com/",
@@ -2040,6 +2957,16 @@
       "px": 256,
       "sourceSha256": "5f7c32a16dd8aaf61f1212e7e78e903c9bba6cadb28498908f47da274b7dc88b"
     },
+    "us-CRM": {
+      "name": "赛富时",
+      "site": "https://www.salesforce.com",
+      "entity": "Q941127",
+      "icon": "https://commons.wikimedia.org/wiki/File:Salesforce.com_logo.svg",
+      "type": "commons",
+      "px": 350,
+      "sourceSha256": "6899bf2adcef733e90c639fd0e68e9b86b6cab80787bab688358a93e7987264a",
+      "license": "Public domain"
+    },
     "us-CRWD": {
       "name": "CrowdStrike",
       "site": "https://www.crowdstrike.com/",
@@ -2057,6 +2984,25 @@
       "type": "apple-touch-icon",
       "px": 256,
       "sourceSha256": "1dc8e5dbf1295d06f597065bde58bb58ea6d43386f689fc57fe3b24b5b14d44a"
+    },
+    "us-CSCO": {
+      "name": "思科",
+      "site": "https://www.cisco.com/",
+      "entity": "Q173395",
+      "icon": "https://commons.wikimedia.org/wiki/File:Cisco_logo_blue_2016.svg",
+      "type": "commons",
+      "px": 264,
+      "sourceSha256": "5530d214bca280c5ae14d866607a6ffb64105f2ff4e2b237889e3ecf6267a912",
+      "license": "Public domain"
+    },
+    "us-CSGP": {
+      "name": "科斯塔",
+      "site": "https://www.costargroup.com/",
+      "entity": "Q16988748",
+      "icon": "https://www.costargroup.com/modules/custom/costar_assets/logos/cg-favicon.ico",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "ad1dadc8aff9b11a869304db2a7f5523c85ed4e720c29035cdb746dd6b24619d"
     },
     "us-CTSH": {
       "name": "高知特",
@@ -2103,6 +3049,16 @@
       "px": 180,
       "sourceSha256": "067250412778418e7c58b33ac90e2bc57bc9fd5c59e53942ca03f444d87106c0"
     },
+    "us-DG": {
+      "name": "达乐",
+      "site": "https://www.dollargeneral.com/",
+      "entity": "Q145168",
+      "icon": "https://commons.wikimedia.org/wiki/File:Logo_DG_Pinch_Yellow.png",
+      "type": "commons",
+      "px": 500,
+      "sourceSha256": "6c0b7bcdaf2c1608cd97ec2976c145cb89263b306f76ce91cacd188cf16bd39a",
+      "license": "Public domain"
+    },
     "us-DIS": {
       "name": "迪士尼",
       "site": "https://thewaltdisneycompany.com/",
@@ -2111,6 +3067,15 @@
       "type": "apple-touch-icon",
       "px": 512,
       "sourceSha256": "35b2316ecde11357ee2c8a01dd80fd62bef59e1f5d5aa1d0e78831e32219df99"
+    },
+    "us-DLR": {
+      "name": "数字房地产信托",
+      "site": "https://www.digitalrealty.com",
+      "entity": "Q5275969",
+      "icon": "https://www.digitalrealty.com/favicon/favicon1.png",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "bb66537c8520dd0a52d6434e3aff7561b31db7d53c63141ec1c5d50553639d0c"
     },
     "us-DLTR": {
       "name": "美元树",
@@ -2212,6 +3177,15 @@
       "px": 200,
       "sourceSha256": "c64251bdfdd26de7dd4f5fa5e95a4af7c8127ca596983780c8b42311edd935c4"
     },
+    "us-EMR": {
+      "name": "艾默生电气",
+      "site": "http://www.emerson.com",
+      "entity": "Q1335585",
+      "icon": "https://www.emerson.com/favicon.ico",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "f48853d36cab71e2bf046e78730fdd0b72472e79b5bfbe8d488fad0167c82572"
+    },
     "us-EQIX": {
       "name": "易昆尼克斯",
       "site": "https://www.equinix.com",
@@ -2238,6 +3212,16 @@
       "type": "apple-touch-icon",
       "px": 180,
       "sourceSha256": "66499318dafe248e323148596fceaf70eae3eae6bea4c90c4113ab537db2b352"
+    },
+    "us-EW": {
+      "name": "爱德华生命科学",
+      "site": "http://www.EdwardsLifesciences.com/",
+      "entity": "Q16966841",
+      "icon": "https://commons.wikimedia.org/wiki/File:Edwards_Lifesciences.svg",
+      "type": "commons",
+      "px": 500,
+      "sourceSha256": "e4a494c5ad0fb4df757a04134056fbddac1a00f2f4e669a98525220c4ab7302c",
+      "license": "Public domain"
     },
     "us-EXPE": {
       "name": "Expedia Group",
@@ -2275,6 +3259,16 @@
       "type": "apple-touch-icon",
       "px": 180,
       "sourceSha256": "79f29bfc2066ff902319f496892f4f3d4c49ae6380eb72d4683a1f3f1fa0b1c5"
+    },
+    "us-FITB": {
+      "name": "五三银行",
+      "site": "https://ir.53.com/",
+      "entity": "Q130624258",
+      "icon": "https://commons.wikimedia.org/wiki/File:Fifth_Third_Bank_logo_(2023,_symbol_only,_full_color).svg",
+      "type": "commons",
+      "px": 446,
+      "sourceSha256": "2d15c014144e3a7172f94c360aff0d8864679cd9dbac0a9b92cd6940fa96370c",
+      "license": "Public domain"
     },
     "us-FIX": {
       "name": "Comfort Systems USA",
@@ -2321,6 +3315,15 @@
       "px": 180,
       "sourceSha256": "e473a1d626c75f61bde91d7a4bf05d91e303732527c43e478a4157cd9b9e854e"
     },
+    "us-GE": {
+      "name": "GE航空航天",
+      "site": "https://www.geaerospace.com/",
+      "entity": "Q1485061",
+      "icon": "https://www.geaerospace.com/themes/custom/aero_sub_theme/favicon.ico",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "9997c3d1a042145e63b7acdd697db8e32a17da3fe435a276dcbb1caaed1aa4c6"
+    },
     "us-GEHC": {
       "name": "GE医疗",
       "site": "http://www.gehealthcare.com",
@@ -2338,6 +3341,24 @@
       "type": "apple-touch-icon",
       "px": 180,
       "sourceSha256": "f048dac67221d4ec16e51dcf09a507f83523ba44a46c732b0cee99698dc5d778"
+    },
+    "us-GEV": {
+      "name": "GE Vernova",
+      "site": "https://www.gevernova.com",
+      "entity": "Q118957699",
+      "icon": "https://www.gevernova.com/themes/custom/ge_vernova_unified/favicon.ico",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "f987ebbbfa2db525ef0f6abe534401004846e38662eab31e851c31825d24d725"
+    },
+    "us-GH": {
+      "name": "Guardant Health",
+      "site": "https://guardanthealth.com/",
+      "entity": "Q53308751",
+      "icon": "https://guardanthealth.com/wp-content/uploads/favicon.png",
+      "type": "apple-touch-icon",
+      "px": 73,
+      "sourceSha256": "bc75926037572142e3ad0d47797b59d481598eee44016d222eb7bcdf568a8da1"
     },
     "us-GILD": {
       "name": "吉利德科学",
@@ -2445,6 +3466,15 @@
       "px": 152,
       "sourceSha256": "c85efc99bebb42f78cfc9402e67640c60fd9c0995757d484a53d47a7644bd105"
     },
+    "us-HAL": {
+      "name": "哈里伯顿",
+      "site": "http://www.halliburton.com/",
+      "entity": "Q656165",
+      "icon": "https://www.halliburton.com/content/dam/halliburton/assets/icons/favicon.ico",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "2e1fab2ac85e71c31ef93e463e3abf6fd84166c180640bb8087ad8499f9ef66f"
+    },
     "us-HAS": {
       "name": "孩之宝",
       "site": "https://shop.hasbro.com",
@@ -2463,6 +3493,16 @@
       "type": "apple-touch-icon",
       "px": 180,
       "sourceSha256": "a5c43e08af9377def41b4774227b2d65caaabb4bb0114761821dce8811827c43"
+    },
+    "us-HD": {
+      "name": "家得宝",
+      "site": "https://www.homedepot.com/",
+      "entity": "Q864407",
+      "icon": "https://commons.wikimedia.org/wiki/File:The_Home_Depot_logo.svg",
+      "type": "commons",
+      "px": 500,
+      "sourceSha256": "94f0cf1d671e6cf3aed08fb7e74eb00d19305259e63e4ebb3e4e86a3bbbfb7ed",
+      "license": "Public domain"
     },
     "us-HIG": {
       "name": "哈特福德保险",
@@ -2555,6 +3595,16 @@
       "px": 180,
       "sourceSha256": "68f354e98ba69eed3dc1ffc65a1c9952ae6db335bb2f6df8170fcc21ad804ce2"
     },
+    "us-HST": {
+      "name": "HOST酒店及度假村",
+      "site": "http://www.hosthotels.com",
+      "entity": "Q1630559",
+      "icon": "https://commons.wikimedia.org/wiki/File:Logo_Host_Hotels_%26_Resorts.svg",
+      "type": "commons",
+      "px": 360,
+      "sourceSha256": "c7a2b8f31ee03576882bab85c968484c1946988d9c2e29b899399b7252b870d6",
+      "license": "Public domain"
+    },
     "us-HSY": {
       "name": "好时",
       "site": "https://www.thehersheycompany.com/en_us/home.html",
@@ -2609,6 +3659,53 @@
       "px": 180,
       "sourceSha256": "1a2bbcd451df6e653a1ffc423a4c91f5dc1e29e7f75cb46e961ee9a2e2d832c5"
     },
+    "us-IBN": {
+      "name": "ICICI 银行",
+      "site": "https://www.icici.bank.in/",
+      "entity": "Q1653258",
+      "icon": "https://www.icici.bank.in/favicon.ico",
+      "type": "apple-touch-icon",
+      "px": 48,
+      "sourceSha256": "0180fc0dd9fbe2641f50cd9e3eab4cc825ea3107c0826db5e976e61197d87658"
+    },
+    "us-ICE": {
+      "name": "洲际交易所",
+      "site": "https://www.theice.com",
+      "entity": "Q841458",
+      "icon": "https://www.ice.com/publicdocs/images/favicon_ice.ico",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "23201ead2c935d0862696b29cb8399db5dbeff312f8a07b212105c0caa5ba03e"
+    },
+    "us-IFF": {
+      "name": "国际香料香精",
+      "site": "http://www.iff.com",
+      "entity": "Q1666568",
+      "icon": "https://commons.wikimedia.org/wiki/File:International_Food_and_Fragrances_logo_(blue).svg",
+      "type": "commons",
+      "px": 353,
+      "sourceSha256": "d786d4543c2d4156651dedec7f561942ed2b26eb0577f88c168e43dbe0558a78",
+      "license": "Public domain"
+    },
+    "us-INCY": {
+      "name": "因塞特",
+      "site": "http://www.incyte.com",
+      "entity": "Q6015591",
+      "icon": "https://commons.wikimedia.org/wiki/File:Incyte_logo.svg",
+      "type": "commons",
+      "px": 337,
+      "sourceSha256": "a5015538954daf7772e1ed421cff4576cb145f636c52f641a8ab12bedd0d33b2",
+      "license": "Public domain"
+    },
+    "us-INTC": {
+      "name": "英特尔",
+      "site": "https://www.intel.com",
+      "entity": "Q248",
+      "icon": "https://www.intel.com/apple-touch-icon.png",
+      "type": "apple-touch-icon",
+      "px": 48,
+      "sourceSha256": "da86e6b2c08e5dbf045b5bc14dd4a89a2206bd8e5370aa82eb3f0603852d5336"
+    },
     "us-INTU": {
       "name": "财捷",
       "site": "https://www.intuit.com/",
@@ -2626,6 +3723,15 @@
       "type": "favicon",
       "px": 96,
       "sourceSha256": "75676a6800c1cf6c55134ef9bd2a67b8ccb3397da24e884ce2913941a8388f3b"
+    },
+    "us-IP": {
+      "name": "国际纸业",
+      "site": "https://www.internationalpaper.com/",
+      "entity": "Q202972",
+      "icon": "https://www.internationalpaper.com/themes/custom/themekit/favicon.ico",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "2fa2f420749fe5504bd429b70a96b905d8f3975801e979747a0c575f20d143fa"
     },
     "us-IQV": {
       "name": "艾昆纬",
@@ -2654,6 +3760,15 @@
       "px": 180,
       "sourceSha256": "2c2d479fdf3d7ebcefff53a6407e4f43ca83b0ed6f60a4de908e0d0af66b1fc9"
     },
+    "us-J": {
+      "name": "Jacobs Solutions",
+      "site": "http://www.jacobs.com/",
+      "entity": "Q3157622",
+      "icon": "https://www.jacobs.com/themes/custom/jacobs/favicon.ico",
+      "type": "favicon",
+      "px": 64,
+      "sourceSha256": "57981c8a3a1484857cba8d270dfd7ea69be6122c5c5257a2f7173b2582448e30"
+    },
     "us-JBL": {
       "name": "捷普科技",
       "site": "http://www.jabil.com/",
@@ -2680,6 +3795,15 @@
       "type": "favicon",
       "px": 96,
       "sourceSha256": "d71bcae7214e3401d42af8b8f4a288da25fdc72601e7592586e5596e45f481ba"
+    },
+    "us-JKHY": {
+      "name": "杰克亨利",
+      "site": "https://www.jackhenry.com/",
+      "entity": "Q6113060",
+      "icon": "https://www.jackhenry.com/hubfs/favicon_navy%20(1)-1.ico",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "53a13322d397a3f9cf82219e1fb5877cbf90d5d1b7feaed15dd64aefaaac46b9"
     },
     "us-JPM": {
       "name": "摩根大通",
@@ -2717,6 +3841,26 @@
       "px": 180,
       "sourceSha256": "4c12e06ed14b564e111d3ded968d084382966f11432904b7c9e104b80eb12f97"
     },
+    "us-KR": {
+      "name": "克罗格",
+      "site": "https://www.kroger.com/",
+      "entity": "Q153417",
+      "icon": "https://commons.wikimedia.org/wiki/File:Kroger_logo_(1961-2019).svg",
+      "type": "commons",
+      "px": 413,
+      "sourceSha256": "cfde22f05a78f4bbe4b4c60ebcdbc7b6dd6fc6cae0629eb794b81f367e0a99b3",
+      "license": "Public domain"
+    },
+    "us-L": {
+      "name": "洛斯保险",
+      "site": "http://www.loews.com",
+      "entity": "Q826526",
+      "icon": "https://commons.wikimedia.org/wiki/File:Loews-Corporation-Logo.svg",
+      "type": "commons",
+      "px": 497,
+      "sourceSha256": "c2485fb363efdc36bdee8c506e5b90b7ed19be4015b3780da964c4946228fc54",
+      "license": "Public domain"
+    },
     "us-LDOS": {
       "name": "Leidos",
       "site": "http://www.leidos.com",
@@ -2744,6 +3888,24 @@
       "px": 180,
       "sourceSha256": "14bc1beab5d33591b157f0f34b63d1000ac5b38d1a19a32f6949d304a56617f5"
     },
+    "us-LII": {
+      "name": "雷诺士",
+      "site": "https://www.lennox.com/",
+      "entity": "Q224751",
+      "icon": "https://www.lennox.com/application/themes/lennox/assets/favicon.ico",
+      "type": "favicon",
+      "px": 64,
+      "sourceSha256": "340023f31a9c1f4080e6c744632eb04ac9e07671eb9063f2cd4cd841bea87dad"
+    },
+    "us-LIN": {
+      "name": "Linde plc",
+      "site": "http://www.linde.com/",
+      "entity": "Q682759",
+      "icon": "https://assets.linde.com/-/media/shared/favicon/favicon.ico?r=6fe6bb2c66",
+      "type": "favicon",
+      "px": 64,
+      "sourceSha256": "7815df2eea962486b4734f2410d0dd31a170d5d33e5caacc372ee1398154bd03"
+    },
     "us-LITE": {
       "name": "Lumentum",
       "site": "https://www.lumentum.com/",
@@ -2761,6 +3923,25 @@
       "type": "apple-touch-icon",
       "px": 152,
       "sourceSha256": "995e8bec8ba0d8bb64bf156510f2e24082332f17735ad70ff81f6b62bb563113"
+    },
+    "us-LULU": {
+      "name": "Lululemon",
+      "site": "https://shop.lululemon.com/",
+      "entity": "Q6702957",
+      "icon": "https://commons.wikimedia.org/wiki/File:Lululemon_Athletica_logo.svg",
+      "type": "commons",
+      "px": 500,
+      "sourceSha256": "f8ca371018f6c0c8f00fd704909c1f53d4bf9b53584d159f36d619c9b2aecc2f",
+      "license": "Public domain"
+    },
+    "us-LUV": {
+      "name": "西南航空",
+      "site": "https://www.southwest.com/",
+      "entity": "Q503308",
+      "icon": "https://www.southwest.com/apple-touch-icon.png",
+      "type": "apple-touch-icon",
+      "px": 57,
+      "sourceSha256": "045fae1a90b9b9be0bf9f69011865d54355e6ed4b6e1756294acd26eeb6616c6"
     },
     "us-LYB": {
       "name": "利安德巴塞尔工业",
@@ -2808,6 +3989,15 @@
       "px": 256,
       "sourceSha256": "bcf3a9bf84240703b82c14a90e54beef92c1237e7d3d08ed74080b6b540fc5c7"
     },
+    "us-MCO": {
+      "name": "穆迪",
+      "site": "https://www.moodys.com",
+      "entity": "Q675585",
+      "icon": "https://www.moodys.com/favicon.ico",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "1d8944281b3d1d17cbc92ef7232053a757c4f954aab6aefe3e91f49908435c35"
+    },
     "us-MDLZ": {
       "name": "亿滋",
       "site": "https://www.mondelezinternational.com/",
@@ -2835,6 +4025,34 @@
       "px": 152,
       "sourceSha256": "90aefd12dfbf6b40bde357c00b5a7a1b1139103fc88d84a4596dc45872825c50"
     },
+    "us-MET": {
+      "name": "大都会人寿",
+      "site": "https://www.metlife.com",
+      "entity": "Q607131",
+      "icon": "https://www.metlife.com/content/dam/globalMarketingPlatformAssets/images/social/nf/favicon.ico",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "1eef92dedc0905c59802af50c5e8baed28bbd828154eb643a526148cb035de95"
+    },
+    "us-META": {
+      "name": "Meta Platforms",
+      "site": "https://www.meta.com/",
+      "entity": "Q380",
+      "icon": "https://commons.wikimedia.org/wiki/File:Meta_Platforms_Inc._logo_(cropped).svg",
+      "type": "commons",
+      "px": 333,
+      "sourceSha256": "96c8bd48c52ed81cd478a0dbe190dd2209562eac7a849a505526c16d451cc490",
+      "license": "Public domain"
+    },
+    "us-MGM": {
+      "name": "美高梅",
+      "site": "http://www.mgmresorts.com/",
+      "entity": "Q568532",
+      "icon": "https://www.mgmresorts.com/favicon.ico",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "f07ee04cca79728ed373cde9d1be38738e8acba348cd197d566e52f7b86797bf"
+    },
     "us-MKC": {
       "name": "味好美",
       "site": "http://www.mccormickcorporation.com",
@@ -2844,6 +4062,15 @@
       "px": 412,
       "sourceSha256": "8917a307d5505201dc80ec1e53888af2355fe97e12879edcd78c0dff583179d3",
       "license": "Public domain"
+    },
+    "us-MNSO": {
+      "name": "名创优品",
+      "site": "https://www.miniso.com",
+      "entity": "Q20732498",
+      "icon": "https://www.miniso.com/vancheerfile/Images/2024/3/20240309150930294.png",
+      "type": "favicon",
+      "px": 60,
+      "sourceSha256": "9045079d6a12c8f5a78e574b1ed8936925b8b12b166d432febfc5255287ae394"
     },
     "us-MO": {
       "name": "奥驰亚集团",
@@ -2862,6 +4089,16 @@
       "type": "favicon",
       "px": 196,
       "sourceSha256": "2f3f507a89595be047e54f75bb7c11f619bc31718caa88bde663f35000299249"
+    },
+    "us-MPC": {
+      "name": "马拉松原油",
+      "site": "https://www.marathonpetroleum.com/",
+      "entity": "Q458363",
+      "icon": "https://commons.wikimedia.org/wiki/File:Marathon_Petroleum_logo_2022.svg",
+      "type": "commons",
+      "px": 406,
+      "sourceSha256": "0d8c8f1c3903363d3dbbc09097ffb394b6dc1fe90d4a29faf9bc7e80d85ac109",
+      "license": "Public domain"
     },
     "us-MRK": {
       "name": "默沙东",
@@ -2980,6 +4217,16 @@
       "px": 180,
       "sourceSha256": "1b6ffc1a0ecc74d738166b8d0fb41edbfc07146ce2e1a47bf4dfca17027541f7"
     },
+    "us-NFLX": {
+      "name": "奈飞",
+      "site": "https://ir.netflix.net/",
+      "entity": "Q116452644",
+      "icon": "https://commons.wikimedia.org/wiki/File:Netflix_icon.svg",
+      "type": "commons",
+      "px": 500,
+      "sourceSha256": "af1a6cb6deff3e547023f8104ef42601a04d95c77856da123cc42c8e86b2db69",
+      "license": "Public domain"
+    },
     "us-NIO": {
       "name": "蔚来",
       "site": "https://www.nio.com",
@@ -2998,6 +4245,15 @@
       "px": 152,
       "sourceSha256": "3de14d597e4bd9e651723933386c9ddc4993b423a424c5bd5d7188fb1e49c8b5"
     },
+    "us-NOC": {
+      "name": "诺斯罗普-格鲁曼",
+      "site": "https://www.northropgrumman.com/",
+      "entity": "Q329953",
+      "icon": "https://www.northropgrumman.com/favicon.ico",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "93e30c726b16da06ba9208e991bf0c41ad579265926cdab5bfd626d897a0103d"
+    },
     "us-NOW": {
       "name": "ServiceNow",
       "site": "https://www.servicenow.com",
@@ -3006,6 +4262,44 @@
       "type": "apple-touch-icon",
       "px": 180,
       "sourceSha256": "fa15193f0ddbb3e8b1ff216684240c59aeceed08f72f1c35ee6bb62a938dce62"
+    },
+    "us-NRG": {
+      "name": "NRG Energy",
+      "site": "https://www.nrg.com/",
+      "entity": "Q6955139",
+      "icon": "https://commons.wikimedia.org/wiki/File:Logo_NRG_Energy.svg",
+      "type": "commons",
+      "px": 337,
+      "sourceSha256": "26f7a6840e183a18b611ecbf8fab0b682b48cc5abee3a215bc836b5a8e4c48ed",
+      "license": "Public domain"
+    },
+    "us-NSC": {
+      "name": "诺福克南方",
+      "site": "https://www.norfolksouthern.com",
+      "entity": "Q1321054",
+      "icon": "https://www.norfolksouthern.com/favicon.ico",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "33824c7c2f848a012dafb082b00f890a3b63a847fa9263b7daa1b588acfda2f0"
+    },
+    "us-NTAP": {
+      "name": "美国网存",
+      "site": "https://www.netapp.com/",
+      "entity": "Q727883",
+      "icon": "https://commons.wikimedia.org/wiki/File:NetApp_logo.svg",
+      "type": "commons",
+      "px": 500,
+      "sourceSha256": "fe9d3d367f0bd6a0237148b75366fed72e85f1f302f0b92cc7927d22bb808785",
+      "license": "Public domain"
+    },
+    "us-NTES": {
+      "name": "网易",
+      "site": "https://www.163.com/",
+      "entity": "Q196259",
+      "icon": "https://static.ws.126.net/www/logo/logo-ipad-icon.png",
+      "type": "apple-touch-icon",
+      "px": 72,
+      "sourceSha256": "0fd65e4cb39a4cfce671cf188715231f0091a7db306f52209d313eb17076e50a"
     },
     "us-NTRA": {
       "name": "Natera",
@@ -3048,7 +4342,7 @@
       "icon": "https://www.nvidia.com/favicon.ico",
       "type": "favicon",
       "px": 48,
-      "note": "首批图标；官网最大只有 48px，按例外保留"
+      "sourceSha256": "bedcb14e0470ff8abe26405a630e9604ac4fa581b385a7cfb00420c22f541b6e"
     },
     "us-NVO": {
       "name": "诺和诺德",
@@ -3104,6 +4398,15 @@
       "px": 180,
       "sourceSha256": "f2b7c44e025a307b7e6e90bcd67c6cfc11ab4c2358c3f4f29d69966107f5f283"
     },
+    "us-OKTA": {
+      "name": "Okta",
+      "site": "https://www.okta.com/",
+      "entity": "Q55627388",
+      "icon": "https://www.okta.com/apple-touch-icon.png",
+      "type": "apple-touch-icon",
+      "px": 57,
+      "sourceSha256": "b04904bfe0b15e1a6c865e006a892daa59dba9bc3e4dad08234720ae5817509c"
+    },
     "us-OMC": {
       "name": "宏盟集团",
       "site": "https://www.omnicomgroup.com/",
@@ -3121,6 +4424,15 @@
       "type": "apple-touch-icon",
       "px": 180,
       "sourceSha256": "fe80ecd6259c9e614d3656a258aa0426ae416bba0fc34c3ca534e7e9ae4b37f3"
+    },
+    "us-P": {
+      "name": "Everpure",
+      "site": "https://www.purestorage.com/",
+      "entity": "Q7261135",
+      "icon": "https://www.everpuredata.com/etc.clientlibs/purestorage-com/clientlibs/clientlib-page/resources/img/favicon.ico",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "2caf7f14c4bf30a18a11c73c2034278ad68261c5af85e2c58a28f1283b53a24e"
     },
     "us-PANW": {
       "name": "派拓网络",
@@ -3148,6 +4460,16 @@
       "type": "apple-touch-icon",
       "px": 180,
       "sourceSha256": "91826777d4ce94fd2575ddf7f6c396462832e4290ef8dc6dee05654f7868ab00"
+    },
+    "us-PCG": {
+      "name": "太平洋煤气电力",
+      "site": "https://www.pge.com/",
+      "entity": "Q1815011",
+      "icon": "https://commons.wikimedia.org/wiki/File:Pacific_Gas_and_Electric_Company_logo.svg",
+      "type": "commons",
+      "px": 500,
+      "sourceSha256": "617a8a7d5c7349d7f25e0356960109e5d6fa69ce26af497bf74c8620e37206c7",
+      "license": "Public domain"
     },
     "us-PEP": {
       "name": "百事可乐",
@@ -3194,6 +4516,15 @@
       "px": 180,
       "sourceSha256": "e4a1c712dd3ebf2e47a0ddf830b25822b5495ac0427e0aa6b304faf59d26bc57"
     },
+    "us-PKG": {
+      "name": "美国包装",
+      "site": "https://www.packagingcorp.com/",
+      "entity": "Q16983334",
+      "icon": "https://www.packagingcorp.com/wp-content/themes/orbit-media/favicon.ico",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "cb106adc1f1e278e751d6c68ef76a18ba570b870f3eafe40282199dc5f1a06f8"
+    },
     "us-PM": {
       "name": "菲利普莫里斯国际",
       "site": "https://www.pmi.com/",
@@ -3220,6 +4551,16 @@
       "type": "favicon",
       "px": "svg",
       "sourceSha256": "84e8b654fe5cc0c213d2c342655d597fd06ba5ab757f71539bc5fb1310ea02da"
+    },
+    "us-PPL": {
+      "name": "PPL能源",
+      "site": "http://www.pplweb.com/",
+      "entity": "Q2044512",
+      "icon": "https://commons.wikimedia.org/wiki/File:Pennsylvania_Power_and_Light_logo.svg",
+      "type": "commons",
+      "px": 400,
+      "sourceSha256": "3627ecdba3e3bf202d06043f14f3de77dc816ce143aa5a752de953259290fa76",
+      "license": "Public domain"
     },
     "us-PSA": {
       "name": "大众仓储",
@@ -3248,6 +4589,16 @@
       "px": 144,
       "sourceSha256": "bec5503baf4122f06beb523b743916957059c66c8bcfa24a54064da1d9f011d1"
     },
+    "us-PYPL": {
+      "name": "贝宝",
+      "site": "https://www.paypal.com/",
+      "entity": "Q483959",
+      "icon": "https://commons.wikimedia.org/wiki/File:PayPal_Logo_Icon_2014.svg",
+      "type": "commons",
+      "px": 500,
+      "sourceSha256": "8f89b33f2e43d45c501ffc940f9d6d843c4c6e7496a51c281a9ffeb98f16a1a6",
+      "license": "Public domain"
+    },
     "us-Q": {
       "name": "Qnity Electronics",
       "site": "https://www.qnityelectronics.com/",
@@ -3265,6 +4616,15 @@
       "type": "favicon",
       "px": "svg",
       "sourceSha256": "8849dffd78312640632b61d0c551bec0d7a2348f00761cd80fbf86fe654c4f24"
+    },
+    "us-RDDT": {
+      "name": "Reddit",
+      "site": "https://www.redditinc.com/",
+      "entity": "Q111759432",
+      "icon": "https://redditinc.com/hubfs/Reddit_Favicon_FullColor_48x48.png",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "3a2e7c56ac46baa4d15b3f5666f834e3b31631e93cd900269145abb8895643b1"
     },
     "us-REG": {
       "name": "Regency Centers",
@@ -3301,6 +4661,15 @@
       "px": 180,
       "sourceSha256": "c6d8d1fcaba9221038aa476f68ad33a7a5524c735050be9500b4219b2511a168"
     },
+    "us-ROP": {
+      "name": "儒博实业",
+      "site": "http://www.ropertech.com/",
+      "entity": "Q16932392",
+      "icon": "https://www.ropertech.com/sites/g/files/knoqqb89876/files/favicon.ico",
+      "type": "favicon",
+      "px": 64,
+      "sourceSha256": "400d8649683a13d86d708b0dd6a7d5591eb75ad3ea065c93bf7f0e9b72d5d352"
+    },
     "us-ROST": {
       "name": "Ross Stores",
       "site": "https://www.rossstores.com/",
@@ -3310,6 +4679,15 @@
       "px": 180,
       "sourceSha256": "938ab211d7164298425e326604f353ab8a06cc57e145e554a704e709c0a8fa49"
     },
+    "us-RSG": {
+      "name": "共和废品处理",
+      "site": "https://www.republicservices.com/",
+      "entity": "Q7314415",
+      "icon": "https://www.republicservices.com/favicon.ico",
+      "type": "favicon",
+      "px": 57,
+      "sourceSha256": "0924ff864d3b9812eb6b24aca97312b535ef65a2d3e6bdebbf7c7318a8fcde54"
+    },
     "us-RTX": {
       "name": "雷神技术",
       "site": "https://www.rtx.com/",
@@ -3318,6 +4696,16 @@
       "type": "favicon",
       "px": 356,
       "sourceSha256": "4edc00897aa90373a039754a47ef44abe9fb2b0ce11ce05a7ba8d673343a23d8"
+    },
+    "us-RY": {
+      "name": "加拿大皇家银行",
+      "site": "https://rbc.com",
+      "entity": "Q735261",
+      "icon": "https://commons.wikimedia.org/wiki/File:RBC_logo.jpg",
+      "type": "commons",
+      "px": 500,
+      "sourceSha256": "ded63130391b2ba229232012f4f682e180909dfc0476c4d9d95c2aad830ef582",
+      "license": "CC0"
     },
     "us-SAP": {
       "name": "SAP",
@@ -3354,6 +4742,15 @@
       "type": "apple-touch-icon",
       "px": 956,
       "sourceSha256": "f530c01ea7001a17c000b7a69840b5895d7620335524faf32019d3d2262fbd3b"
+    },
+    "us-SE": {
+      "name": "Sea",
+      "site": "https://www.sea.com",
+      "entity": "Q93520415",
+      "icon": "https://www.sea.com/favicon.ico",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "9d0dc085505b66f1053317dd5d3bf9f19f99bde8020de5e935b1e517929083a5"
     },
     "us-SHEL": {
       "name": "壳牌",
@@ -3418,6 +4815,24 @@
       "px": 180,
       "sourceSha256": "0ef489381e480ba651c974be2b5507daae504a13840f2fe22618871346ddbc37"
     },
+    "us-SONY": {
+      "name": "索尼",
+      "site": "https://www.sony.com/en/",
+      "entity": "Q41187",
+      "icon": "https://www.sony.com/en/favicon.ico",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "5de8e2e57dc7b8b6213b1925a670af2173f92ffd795fe7ddeecc88b156379bc1"
+    },
+    "us-SPCX": {
+      "name": "SpaceX",
+      "site": "https://spacex.com",
+      "entity": "Q193701",
+      "icon": "https://www.spacex.com/assets/favicon-spacex.ico",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "1b17fd7c26fe326bf178cbf266a4dd2e2f5483d758873611abf5c4bb17e503e0"
+    },
     "us-SPOT": {
       "name": "Spotify",
       "site": "https://www.spotify.com",
@@ -3444,6 +4859,15 @@
       "type": "apple-touch-icon",
       "px": 180,
       "sourceSha256": "5ab3ec35718bf6c5aea8f8f0944a1277f5b21976b89a1c5f8a494e61fe2a0c5b"
+    },
+    "us-STZ": {
+      "name": "星座品牌-A",
+      "site": "http://www.cbrands.com",
+      "entity": "Q1128160",
+      "icon": "https://cdn.shopify.com/s/files/1/0614/2797/4201/files/logo-48.png",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "b51a546976bc77c2abaccb7bc14fd1444e10c43153cbdc25e7feaa7af89e0324"
     },
     "us-SW": {
       "name": "Smurfit Westrock",
@@ -3508,6 +4932,25 @@
       "px": 96,
       "sourceSha256": "aa52f0a9da7b38f94a0e52248b873753582390d9f35cca2eb7df78a83ea4358c"
     },
+    "us-TER": {
+      "name": "泰瑞达",
+      "site": "https://www.teradyne.com/",
+      "entity": "Q2404292",
+      "icon": "https://www.teradyne.com/favicon.ico",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "27f0defa2ddade1dddb0328cfeeb62308259089a1b1281e473e4d36809034cba"
+    },
+    "us-TGT": {
+      "name": "塔吉特",
+      "site": "https://www.target.com",
+      "entity": "Q1046951",
+      "icon": "https://commons.wikimedia.org/wiki/File:Target_Corporation_logo_(vector).svg",
+      "type": "commons",
+      "px": 500,
+      "sourceSha256": "71a8d517f7ee2333e43d217f82af8fb828e4b5621ea5c670e487d71f7c1dfa9e",
+      "license": "Public domain"
+    },
     "us-TKO": {
       "name": "TKO Group Holdings",
       "site": "https://tkogrp.com/",
@@ -3517,14 +4960,24 @@
       "px": 750,
       "sourceSha256": "37f7ad8238f43244226f8a3ffe6334c55eb0da3b3d1b5af8d357f1d3cd62d946"
     },
-    "us-TM": {
-      "name": "丰田汽车",
-      "site": "https://global.toyota",
-      "entity": "Q53268",
-      "icon": "https://global.toyota/apple-touch-icon-precomposed.png",
-      "type": "apple-touch-icon",
-      "px": 152,
-      "sourceSha256": "bf2771b5efcb96aa89d775d120f19a087691c948b4b77f35d851bd934ae65990"
+    "us-TME": {
+      "name": "腾讯音乐",
+      "site": "https://www.tencentmusic.com/",
+      "entity": "Q56011958",
+      "icon": "https://www.tencentmusic.com/assets/img/favicon.1cde1235.ico",
+      "type": "favicon",
+      "px": 64,
+      "sourceSha256": "268f9e5847bc032c3d00217b33a89ead6a54adc7abc0050e24c7bd15c47d6716"
+    },
+    "us-TMUS": {
+      "name": "T-Mobile US",
+      "site": "https://www.t-mobile.com/",
+      "entity": "Q3511885",
+      "icon": "https://commons.wikimedia.org/wiki/File:T-Mobile_logo_2022.svg",
+      "type": "commons",
+      "px": 500,
+      "sourceSha256": "4a09064481a3a914aa5771cbadeecc46a0bccb04729ab25f0c6f0e405433418b",
+      "license": "Public domain"
     },
     "us-TPR": {
       "name": "Tapestry",
@@ -3562,6 +5015,26 @@
       "px": 180,
       "sourceSha256": "64711c6cca2bf24ad86787a138236df19f900235d17d8a21c08f4a9d70d04584"
     },
+    "us-TSLA": {
+      "name": "特斯拉",
+      "site": "https://www.tesla.com/",
+      "entity": "Q478214",
+      "icon": "https://commons.wikimedia.org/wiki/File:Tesla_T_symbol.svg",
+      "type": "commons",
+      "px": 498,
+      "sourceSha256": "9120aa2cc3fc3ec709a003b669bc678a89e19f44b598eddc367fd430cc6cb862",
+      "license": "Public domain"
+    },
+    "us-TSM": {
+      "name": "台积电",
+      "site": "https://www.tsmc.com/",
+      "entity": "Q713418",
+      "icon": "https://commons.wikimedia.org/wiki/File:Tsmc-text.svg",
+      "type": "commons",
+      "px": 394,
+      "sourceSha256": "3567f39a89c5dd9daadbeb2598106b475ba0bc5f13ac6ab37026349e6fa81b73",
+      "license": "Public domain"
+    },
     "us-TSN": {
       "name": "泰森食品",
       "site": "http://www.tyson.com",
@@ -3571,6 +5044,16 @@
       "px": 180,
       "sourceSha256": "8cad2267b2cf6cf05bbe797da1110d6591aa4d258455865b0fa25fdfeaf0db06"
     },
+    "us-TTWO": {
+      "name": "Take-Two Interactive",
+      "site": "http://www.take2games.com",
+      "entity": "Q94933",
+      "icon": "https://commons.wikimedia.org/wiki/File:Take-Two_Interactive_Logo.svg",
+      "type": "commons",
+      "px": 421,
+      "sourceSha256": "8dee72abd2023e304c65294a9346690faa5e4ff2261516582608fbb32feb053a",
+      "license": "Public domain"
+    },
     "us-TWLO": {
       "name": "Twilio",
       "site": "http://www.twilio.com/",
@@ -3579,6 +5062,24 @@
       "type": "apple-touch-icon",
       "px": 180,
       "sourceSha256": "7581560d34436634899041fdc9ae63c75d6950a9b1c4965912ad22b6bddb488f"
+    },
+    "us-TXN": {
+      "name": "德州仪器",
+      "site": "http://ti.com",
+      "entity": "Q193412",
+      "icon": "https://www.ti.com/favicon.ico",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "905f08bd5e32ed9cabc222fb912696192697cca6082c37b19f212f9a5e0b3285"
+    },
+    "us-TYL": {
+      "name": "泰勒科技",
+      "site": "https://tylertech.com",
+      "entity": "Q48802335",
+      "icon": "https://www.tylertech.com/favicon.ico",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "59d0c8b5f8cf8a665fa4c15bab9cfd01d821bdb85b6c2b77c30d54253c905fb4"
     },
     "us-UAL": {
       "name": "联合航空",
@@ -3644,6 +5145,16 @@
       "sourceSha256": "39177822c70b48d740b8b6fb97e6c5a94d7c4dd6acf153d9a8374f1b0f51d80c",
       "license": "Public domain"
     },
+    "us-V": {
+      "name": "维萨",
+      "site": "https://corporate.visa.com/",
+      "entity": "Q328840",
+      "icon": "https://commons.wikimedia.org/wiki/File:Visa-icon.svg",
+      "type": "commons",
+      "px": 299,
+      "sourceSha256": "702e1e6b1b7f2f39836e6b61e7fa432c4c1de9a768624e22ac53e70698735ca6",
+      "license": "CC0"
+    },
     "us-VALE": {
       "name": "淡水河谷",
       "site": "http://www.vale.com",
@@ -3662,6 +5173,16 @@
       "px": 180,
       "sourceSha256": "f9aff42a5de81bb2ce4289008db368e54b2a8e69263553f35e993ed47a45ab8c"
     },
+    "us-VLO": {
+      "name": "瓦莱罗能源",
+      "site": "https://www.valero.com",
+      "entity": "Q1283291",
+      "icon": "https://commons.wikimedia.org/wiki/File:Valero_Energy_logo.svg",
+      "type": "commons",
+      "px": 355,
+      "sourceSha256": "8b0e3d10d479034bedb84550c943b754bf1b16777bc65cec4d0d53477f44f087",
+      "license": "Public domain"
+    },
     "us-VLTO": {
       "name": "Veralto",
       "site": "https://www.veralto.com/",
@@ -3670,6 +5191,24 @@
       "type": "apple-touch-icon",
       "px": 180,
       "sourceSha256": "8b5b9831cb05802622060184234981a54f7e7590a0dde6aebdbf58120174dc4f"
+    },
+    "us-VMC": {
+      "name": "火神材料",
+      "site": "https://www.vulcanmaterials.com/",
+      "entity": "Q1685287",
+      "icon": "https://www.vulcanmaterials.com/favicon.ico",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "ab48439cb095b47761888175d68e59b8ccf9d68811621c038d3d717e5f418167"
+    },
+    "us-VRTX": {
+      "name": "福泰制药",
+      "site": "https://www.vrtx.com/",
+      "entity": "Q2744099",
+      "icon": "https://www.vrtx.com/themes/custom/vrtx/favicon.ico",
+      "type": "favicon",
+      "px": 48,
+      "sourceSha256": "fdbdd27e2c3b0507071fbab5bbf221aca0510f0c0df25e1c39c15308d268785f"
     },
     "us-VST": {
       "name": "Vistra Corp.",
@@ -3688,6 +5227,16 @@
       "type": "favicon",
       "px": 134,
       "sourceSha256": "cb890c1426d73353b86e6e5b2dcb69195d58a923fddd21eaa6a8e83c02d79fac"
+    },
+    "us-VZ": {
+      "name": "威瑞森通讯(Verizon)",
+      "site": "https://www.verizon.com/",
+      "entity": "Q467752",
+      "icon": "https://commons.wikimedia.org/wiki/File:Verizon_2024_(symbol).svg",
+      "type": "commons",
+      "px": 454,
+      "sourceSha256": "0c411f10e52b76a7ea305427344d6d43ddc3f31940d065901ce164b4d71b8418",
+      "license": "Public domain"
     },
     "us-WDC": {
       "name": "西部数据",
@@ -3770,6 +5319,15 @@
       "px": 180,
       "sourceSha256": "a9615fb17b3bf1e7e20777ef48cbad148c6216ffa6317751bb367eeb2346b507"
     },
+    "us-XYL": {
+      "name": "赛莱默",
+      "site": "http://www.xylem.com",
+      "entity": "Q3146975",
+      "icon": "https://www.xylem.com/favicon.ico",
+      "type": "favicon",
+      "px": 64,
+      "sourceSha256": "93e5b022a1a4f11586c08cebd9f776ee48e9069bb87272b24951021ccd708d71"
+    },
     "us-XYZ": {
       "name": "Block",
       "site": "https://block.xyz/",
@@ -3798,6 +5356,15 @@
       "px": 200,
       "sourceSha256": "7bb3feb3f30636b0250232e09725a050172ebde8d3bdc5f5607d4bc4194d1fe0"
     },
+    "us-ZBH": {
+      "name": "齐默邦美",
+      "site": "http://www.zimmer.com/",
+      "entity": "Q203552",
+      "icon": "https://www.zimmerbiomet.com/etc.clientlibs/zb-common/clientlibs/clientlib-base/resources/img/favicon.ico",
+      "type": "favicon",
+      "px": 64,
+      "sourceSha256": "873870cf7aeaf0a2977d3d5437d98529c01164f2d5a0aa8f07d0c520133fae51"
+    },
     "us-ZBRA": {
       "name": "斑马技术",
       "site": "https://www.zebra.com/",
@@ -3806,6 +5373,15 @@
       "type": "favicon",
       "px": 192,
       "sourceSha256": "c71011fb9affdb66b28cf2acb9646e01356b91747b542a5fd0617c37f4fdd0f1"
+    },
+    "us-ZTO": {
+      "name": "中通快递",
+      "site": "http://www.zto.com/",
+      "entity": "Q10876705",
+      "icon": "https://www.zto.com/favicon.ico",
+      "type": "favicon",
+      "px": 64,
+      "sourceSha256": "8cdbcefbc6d81388e883c9e0faf59ee0ce76381be2a0861dfb643531e9ba54f3"
     },
     "us-ZTS": {
       "name": "硕腾",
