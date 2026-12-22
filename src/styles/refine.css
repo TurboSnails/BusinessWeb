@@ -1,0 +1,60 @@
+/* 投资页精简样式（2026-12-22，用户认可的效果图：docs/design/invest-refine-mock/）。
+   一页一个深色重点块 .rf-hero，其余用细线分隔，不套卡片。红涨绿跌只用于盈亏；状态用小圆点。
+   只管版面，不许为了简洁删内容。 */
+.rf {
+  --rf-pine: #2C4F44;
+  --rf-line: #E9E2D9;
+  --rf-track: #E3DBD0;
+  --rf-mark: #8A7F74;
+  --rf-wash: #F5F1EA;
+  font-variant-numeric: tabular-nums;
+}
+.rf-title { margin: 0; font-family: var(--font-serif); font-size: 28px; font-weight: 600; line-height: 1.3; }
+.rf-h2 { margin: 0; font-family: var(--font-serif); font-size: 19px; font-weight: 600; line-height: 1.4; }
+.rf-sub { margin: 0; color: var(--text-secondary); font-size: 13px; line-height: 1.65; }
+.rf-top, .rf-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; }
+.rf-top { align-items: flex-end; margin-bottom: 18px; }
+.rf-head { align-items: center; margin-bottom: 8px; }
+.rf-section { margin-top: 30px; }
+.rf-link { display: inline-flex; align-items: center; min-height: 36px; color: var(--rf-pine); font-weight: 600; text-decoration: none; }
+.rf-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.rf-hero { padding: 26px 28px 20px; border-radius: 16px; background: var(--rf-pine); color: #F6F2EA; }
+.rf-hero .rf-sub { color: #BFD0C8; }
+.rf-hero .rf-link { color: #fff; }
+.rf-hero__big { font-size: 42px; font-weight: 600; line-height: 1.15; letter-spacing: -.01em; }
+.rf-hero__foot { margin-top: 20px; padding-top: 14px; border-top: 1px solid rgb(255 255 255 / 15%); }
+
+.rf-up { color: var(--up-ink); }
+.rf-down { color: var(--down-ink); }
+.rf-hero .rf-up { color: #F5BFAE; }
+.rf-hero .rf-down { color: #AEDCC3; }
+
+.rf-pair { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 4px 32px; }
+.rf-pair b { display: block; font-size: 19px; font-weight: 600; white-space: nowrap; }
+
+.rf-tabs { display: flex; gap: 28px; margin-top: 26px; border-bottom: 1px solid var(--rf-line); overflow-x: auto; }
+.rf-tab { min-height: 44px; padding: 0; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--text-secondary); font: inherit; font-size: 15px; white-space: nowrap; cursor: pointer; }
+.rf-tab[aria-selected='true'] { border-color: var(--rf-pine); color: var(--text-primary); font-weight: 600; }
+
+.rf-seg { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 13.5px; }
+.rf-seg button { min-height: 36px; padding: 0; border: 0; background: none; color: var(--text-secondary); font: inherit; cursor: pointer; }
+.rf-seg button[aria-pressed='true'] { color: var(--rf-pine); font-weight: 600; }
+
+.rf-row { padding: 14px 0; border-bottom: 1px solid var(--rf-line); }
+.rf-dot { display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; background: var(--rf-mark); }
+.rf-dot--good { background: var(--down-ink); }
+.rf-dot--warn { background: #B07A1E; }
+.rf-dot--bad { background: #A8382A; }
+.rf-chevron { color: var(--text-secondary); transition: transform .15s; }
+details[open] > summary .rf-chevron { transform: rotate(90deg); }
+.rf :is(a, button, summary, input, select):focus-visible { outline: 2px solid var(--rf-pine); outline-offset: 2px; border-radius: 4px; }
+.rf-hero :is(a, button):focus-visible { outline-color: #fff; }
+
+@media (max-width: 640px) {
+  .rf-title { font-size: 24px; }
+  .rf-hero { padding: 20px 18px 16px; }
+  .rf-hero__big { font-size: 34px; }
+  .rf-tabs { gap: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .rf-chevron { transition: none; } }
