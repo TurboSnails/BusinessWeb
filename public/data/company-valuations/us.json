@@ -63381,179 +63381,115 @@
       "market": "us",
       "code": "GOOGL",
       "name": "谷歌-A",
-      "sector": "通信服务",
-      "currency": "USD",
       "asOf": "2026-12-21",
+      "currency": "USD",
+      "status": "conditional",
       "price": {
         "value": 290.16,
-        "date": "2026-12-21",
         "currency": "USD",
-        "source": "snap-us"
+        "date": "2026-12-21",
+        "source": "quote"
       },
       "priceRef": {
         "key": "us:GOOGL",
         "closeDate": "2026-12-21"
       },
-      "status": "insufficient",
-      "value": null,
-      "comparison": null,
+      "value": {
+        "low": 178.5,
+        "base": 312,
+        "high": 420,
+        "kind": "future",
+        "date": "2027-12-31",
+        "primaryMethod": "PE"
+      },
       "methods": [
         {
           "name": "PE",
           "applicable": true,
-          "reason": "研究情景倍数不是 PE 口径或缺失：缺悲观/基准/乐观中至少一项",
-          "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
+          "reason": "投资损益太大，GAAP 盈利不能直接乘倍数。自由现金流为负，现金流折现对资本开支假设过于敏感，本轮没有做。没有折现。",
+          "formula": "每股盈利 × PE × 汇率。报表和报价均用 USD。",
           "inputs": {
-            "quoteSymbol": "GOOGL",
-            "rawEpsForward": 15.39839,
-            "epsTrailingTwelveMonths": 19.33,
-            "epsForward": 15.39839,
-            "researchMultiples": {
-              "low": null,
-              "base": null,
-              "high": null
-            },
-            "researchScenarioEPS": {
-              "low": null,
-              "base": null,
-              "high": null
-            },
-            "forwardYearBound": false,
-            "researchScenarioCount": 0,
-            "yahooTrailingPE": 15.010864,
-            "yahooForwardPE": 18.843529,
-            "priceUsed": 290.16,
-            "dcfPrefillAnnualEPS": 10.81,
-            "dcfPrefillFY": "2025-12-31"
+            "fiscalYear": "FY2027",
+            "currency": "USD",
+            "fx": 1,
+            "perShare": [
+              10.5,
+              13,
+              15
+            ],
+            "multiples": [
+              17,
+              24,
+              28
+            ]
           },
-          "values": null,
           "sourceIds": [
-            "yahoo-batch",
-            "research-us"
+            "filing-1",
+            "filing-2"
+          ],
+          "values": [
+            178.5,
+            312,
+            420
           ]
         },
         {
           "name": "PEG",
           "applicable": false,
-          "reason": "增速 89% 过高且可能来自低基数或一次性项目，不机械应用 PEG",
-          "formula": "PE ÷ 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": 89,
-            "yahooForwardPE": 18.843529,
-            "currentForwardPEComputed": 18.84
-          },
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
+          "sourceIds": []
         },
         {
           "name": "PB",
           "applicable": false,
-          "reason": "网络与内容资产带来大量商誉与无形资产；账面值约束弱，不以PB定价",
-          "formula": "普通股 BVPS × 合理 PB（需 ROE/股权成本依据）",
-          "inputs": {
-            "bookValuePerShare": 53.646,
-            "yahooPriceToBook": null,
-            "currency": "USD"
-          },
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "DCF",
-          "applicable": true,
-          "reason": "有预取历史财报（FY 2025-12-31，5 年）、股数与资产负债项，可作输入；缺显式预测期、再投资率与终值假设，本批次不计值",
-          "formula": "FCFF 显式期现值 + 终值；股权价 = (EV − 债务 + 现金 − 少数权益) ÷ 摊薄股数",
-          "inputs": {
-            "fy": "2025-12-31",
-            "cash": 56334000000,
-            "debt": 49085000000,
-            "minorityInterest": null,
-            "shares": 12230000000,
-            "beta": 1.179
-          },
-          "values": null,
-          "sourceIds": [
-            "dcf-prefill"
-          ]
+          "sourceIds": []
         }
       ],
-      "quality": "原研究口径（未重核）：公告事实已核实；持续盈利、事件失败价值及旧估值未认证；保留原业务研究方向；已确认的公告事实见本轮证据；搜索与安卓生态",
-      "pricing": "现价 290.16（2026-12-21）；PE 不计数值：研究情景倍数不是 PE 口径或缺失：缺悲观/基准/乐观中至少一项；PEG：增速 89% 过高且可能来自低基数或一次性项目，不机械应用 PEG；PB：网络与内容资产带来大量商誉与无形资产；账面值约束弱，不以PB定价",
-      "expectations": "前瞻 EPS 一致预期 15.40（供应商口径）；验证节点：拆分营业利润、投资损益、所得税与稀释股数后重建正常化 EPS；跟踪搜索、云业务及现金资本开支。；持续期：旧增长期限未认证；需完成持续盈利或并购后桥接",
-      "risk": "持续盈利或并购后估值尚未认证；旧数值不可作为确定安全边际。；反垄断监管与 AI 对搜索的冲击；2026Q2 其他收益净额 $98.0bn，主要来自股权证券未实现收益；营业利润率 34%。GAAP 净利 $112.19bn 不是数据错误，但不能将含投资重估的 TTM EPS 19.91 标成可持续归一化 EPS。",
+      "quality": "主业强于旧判断，现金回报弱于旧判断。",
+      "pricing": "营业利润假设 1,600 / 1,950 / 2,250 亿美元，税率按 17%，股数 127 / 125 / 124 亿。没有计入投资损益和利息净额。",
+      "expectations": "若期末股价与报价相同，按基准 24 倍 PE 反推，每股盈利需达到 12.090 USD。基准假设为 13，均非市场一致预期。",
+      "risk": "最大反证：搜索广告连续两季同比下滑，或谷歌云增速跌破 20%。 资本开支长期超过经营现金流。 继续增发稀释股东。 反垄断裁决。",
       "assumptions": [
-        "价格 290.16（2026-12-21，供应商最后报价）",
-        "原研究资料日期：2026-10-05（原文：2026-10-05 公告及口径增补）"
+        "2027 年正常化每股盈利 = 营业利润 × 83% ÷ 摊薄股数",
+        "报表和报价均用 USD。",
+        "营业利润 1,600 亿美元，折旧吃掉收入增长。",
+        "营业利润 1,950 亿美元，云业务继续放大。",
+        "营业利润 2,250 亿美元，TPU 和云都超预期。"
       ],
       "missing": [
-        "DCF 缺显式预测期、再投资与终值假设，未计值",
-        "PE 敏感性未计值：研究情景倍数不是 PE 口径或缺失：缺悲观/基准/乐观中至少一项",
-        "一手财报与公司公告未在本批次逐家重读（仅供应商 TTM/前瞻 EPS 与原研究）",
-        "DCF、FCF 与资本开支未纳入本批次自动计值"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "snap-us",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情，供应商最后报价）",
-          "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-21"
+          "id": "filing-1",
+          "title": "Alphabet 2026Q3 业绩公告",
+          "url": "https://s206.q4cdn.com/479360582/files/doc_financials/2026/q3/2026q3-alphabet-earnings-release.pdf",
+          "asOf": "2026-10-28"
         },
         {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（EPS、BVPS、前瞻 EPS 一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-21/yahoo-quote-batch.json",
-          "asOf": "2026-12-21"
+          "id": "filing-2",
+          "title": "Alphabet 2026Q3 季报（10-Q）",
+          "url": "https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000084/goog-20260930.htm",
+          "asOf": "2026-10-29"
         },
         {
-          "id": "research-us",
-          "title": "原研究公司导出（情景倍数与评级，未重估；us 口径）",
-          "url": "research/comprehensive-valuation-2026-10-22/universe-us.json",
-          "asOf": "2026-10-05"
-        },
-        {
-          "id": "lynch",
-          "title": "Lynch 增速与分类（原研究，PE 行情字段 2026-10-20 核验）",
-          "url": "data/lynch.json",
-          "asOf": "2026-10-20"
-        },
-        {
-          "id": "dcf-prefill",
-          "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
-          "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-21"
-        },
-        {
-          "id": "dcf-auto",
-          "title": "DCF 旧自动值（字段口径未核，仅存档）",
-          "url": "data/dcf-auto.json",
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-21/tencent-quotes.json",
           "asOf": "2026-12-21"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/build-company-valuations-us.py（Orca 批量脚本）",
-        "note": "程序化条件初稿：研究倍数未重估，财务分母取供应商口径；未逐家重读财报，不得标已复核"
-      },
-      "legacy": {
-        "rating": "观察（待重建）",
-        "headline": "观察（待重建）：经营增长已确认，但巨额投资重估使 GAAP 盈利不可直接外推；旧情景暂不认证",
-        "discipline": "旧买入区暂停认证，待重建悲观与基准价值",
-        "dcfAuto": [
-          0,
-          72.0864,
-          50.4605,
-          "m",
-          282.49,
-          "USD",
-          "2026-12-18",
-          0
-        ],
-        "dcfAutoNote": "旧 DCF 自动值原始数组，字段口径未核，不计入本轮估值",
-        "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-22 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {
