@@ -12,15 +12,18 @@ const DIRECTION: Record<string, { text: string; dot?: string }> = {
 }
 const dirOf = (d: Direction) => DIRECTION[String(d)]
 
-export default function SignalStrip({ signals, dcf, outdated, conflicts }: {
+export default function SignalStrip({ signals, dcf, outdated, caution, conflicts }: {
   signals: readonly Signal[]
   dcf?: DcfSummary
   outdated: { rating?: string; scenario?: string }
+  /** 这格数字的使用限制（没有兑现日、财报日期没读到）；只作说明，不改方向 */
+  caution?: { rating?: string; scenario?: string }
   conflicts: number
 }): JSX.Element {
   const label = (s: Signal): string => (s.id === 'dcf' && dcf?.price != null
     ? `${dcf.source === 'mine' ? '本人' : '自动'} DCF · ${formatMoneyAmount(Number(dcf.price.toFixed(2)), dcf.currency)}` : s.label)
   const old = (s: Signal): boolean => (s.id === 'rating' && !!outdated.rating) || (s.id === 'scenario' && !!outdated.scenario)
+  const limit = (s: Signal): string | undefined => (s.id === 'rating' ? caution?.rating : s.id === 'scenario' ? caution?.scenario : undefined)
   return (
     <section className="rf-panel cd-strip" aria-labelledby="cd-strip-title">
       <h2 id="cd-strip-title" className="cd-sr-only">决策信号</h2>
@@ -32,7 +35,8 @@ export default function SignalStrip({ signals, dcf, outdated, conflicts }: {
               <dt className="rf-sub">{label(s)}</dt>
               <dd>
                 <b>{s.verdict}</b>
-                <span className="cd-strip__dir">{d.dot && <span className={d.dot} aria-hidden="true" />}{d.text}{old(s) && ' · 财报前'}</span>
+                <span className="cd-strip__dir">{d.dot && <span className={limit(s) ? 'rf-dot' : d.dot} aria-hidden="true" />}{d.text}{old(s) && ' · 财报前'}</span>
+                {limit(s) && <span className="rf-sub">{limit(s)}</span>}
               </dd>
             </div>
           )

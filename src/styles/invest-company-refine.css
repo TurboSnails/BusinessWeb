@@ -62,6 +62,9 @@
 .cd-page .cd-scenarios__cell--base :is(.cd-scenarios__name, .cd-scenarios__amt) { color: var(--rf-hero-accent); }
 .cd-page .cd-scenarios.is-text .cd-scenarios__grid { padding-top: 6px; }
 .cd-page .cd-scenarios.is-text .cd-scenarios__cell--base { left: 50%; }
+/* 只列数字时不突出基准价 */
+.cd-page .cd-scenarios.is-text .cd-scenarios__cell--base :is(.cd-scenarios__name, .cd-scenarios__amt) { color: inherit; }
+.cd-page .cd-strip dd > .rf-sub { display: block; margin-top: 2px; }
 .cd-page .cd-scenarios.is-muted .cd-scenarios__rail { background: var(--rf-hero-track); }
 .cd-page .cd-scenarios.is-muted .cd-scenarios__tick--base { border-color: var(--rf-hero-sub); }
 .cd-page .cd-scenarios.is-muted :is(.cd-scenarios__amt, .cd-scenarios__name, .cd-scenarios__price-lab) { color: var(--rf-hero-sub); font-weight: 500; }

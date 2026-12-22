@@ -101,3 +101,10 @@ describe('LynchMetrics：列表关键指标小表', () => {
     expect(container.textContent).not.toContain('2026-12-16')
   })
 })
+
+it('同比没写正号的正数补「+」并按涨上色，净利率不动', () => {
+  const { container } = render(<KeyMetricsTable market="cn" metrics={[['2026H1收入 / 同比', '62.72 亿元 / 21.95%'], ['2026H1净利率', '12.5%']]} />)
+  const cell = [...container.querySelectorAll('.cd-metrics__figure')].find(e => e.textContent === '+21.95%')
+  expect(cell?.getAttribute('data-tone')).toBe('up')
+  expect([...container.querySelectorAll('.cd-metrics__figure')].find(e => e.textContent === '12.5%')?.getAttribute('data-tone')).toBeNull()
+})

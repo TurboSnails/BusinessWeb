@@ -333,7 +333,7 @@ export default function CompanyDetailHeader(props: CompanyDetailHeaderProps): JS
   // 只有一套情景时统一叫「悲观 / 基准 / 乐观」，与三情景表同名
   const { bear, bull } = bundle.triple
   const shown = bundle.oneSet ? { ...bundle.triple, bear: bear && { ...bear, label: '悲观' }, bull: bull && { ...bull, label: '乐观' } } : bundle.triple
-  const view = heroScenario({ bundle, price, priceStale: metaDates?.priceAgeStale, quoteCurrency: currency, scenarios, freshness, freshnessStatus, noteDate: note?.noteDate })
+  const view = heroScenario({ bundle, price, priceStale: metaDates?.priceAgeStale, quoteCurrency: currency, scenarios, freshness, freshnessStatus, noteDate: note?.noteDate, timing: timing?.kind })
   const outdated = !!heroOutdated(bundle.source, freshness, note?.noteDate)
   const status = heroStatus(freshness, freshness ? freshnessStatus : 'ready')
   const alert = freshness?.kind === 'stale' || freshness?.kind === 'note'
@@ -424,13 +424,13 @@ export default function CompanyDetailHeader(props: CompanyDetailHeaderProps): JS
           </div>
         </div>
         <dl className="rf-hero__cells">
-          <div className="rf-metric"><dt className="rf-sub">最近财报</dt><dd><b>{report?.date ?? (freshnessStatus === 'loading' ? '核对中' : '未知')}</b>{report?.period && <span className="rf-sub">{report.period}</span>}</dd></div>
+          <div className="rf-metric"><dt className="rf-sub">最近财报</dt><dd><b>{report?.date ?? (freshnessStatus === 'loading' ? '核对中' : freshnessStatus === 'failed' ? '没读到' : '未知')}</b>{report?.period && <span className="rf-sub">{report.period}</span>}</dd></div>
           <div className="rf-metric"><dt className="rf-sub">{metaDates?.researchBasis === 'pricing' ? '研究定价日' : '研究日'}</dt><dd><b>{researchAsOf ?? '未知'}</b>{freshness?.noteDate && <span className="rf-sub">专题笔记 {freshness.noteDate}</span>}</dd></div>
           <div className="rf-metric">
             <dt className="rf-sub">{nextReport?.label ?? '下次财报'}</dt>
             <dd>{nextReport
               ? <><b><Link to="/earnings" title={nextReport.source}>{nextReport.date} {nextReport.status}</Link></b>{nextReport.detail && <span className="rf-sub">{nextReport.detail}</span>}</>
-              : <b>暂无日程</b>}</dd>
+              : <b>{freshnessStatus === 'failed' ? '未取得' : '暂无日程'}</b>}</dd>
           </div>
           <div className="rf-metric"><dt className="rf-sub">研究状态</dt><dd><b data-tone={status.tone}><span className={`rf-dot${status.tone === 'none' ? '' : ` rf-dot--${status.tone}`}`} aria-hidden="true" />{status.text}</b></dd></div>
         </dl>

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { ScenarioPrice } from '../../data/scenarioPrice'
 import type { ReportFreshness } from '../../features/signals/reportFreshness'
-import { heroScenario, heroStatus, keyFigures, signedPct, splitPrice, splitRating, type HeroScenarioInput } from './companyHero'
+import { heroScenario, heroStatus, signedPct, splitPrice, splitRating, type HeroScenarioInput } from './companyHero'
 import { formatMoneyAmount, type HeaderScenarioBundle, type ScenarioEntry } from './scenarioPrices'
 
 const pt = (label: string, value: number): ScenarioEntry => ({ label, display: formatMoneyAmount(value, 'USD'), parsed: { kind: 'point', value, display: String(value) } })
@@ -70,7 +70,7 @@ it('研究状态：过期与未知都写明', () => {
   expect(heroStatus(current).text).toBe('已含最近财报')
   expect(heroStatus(stale)).toEqual({ text: '财报后未更新', tone: 'warn' })
   expect(heroStatus({ kind: 'unknown' }).text).toBe('未知')
-  expect(heroStatus({ kind: 'unknown' }, 'failed').text).toBe('财报日没有读全')
+  expect(heroStatus({ kind: 'unknown' }, 'failed')).toEqual({ text: '财报日期没读到，无法确认', tone: 'warn' })
   expect(heroStatus(stale, 'loading').text).toBe('正在核对')
 })
 
@@ -82,18 +82,40 @@ it('评级与价格拆分', () => {
   expect(signedPct(0.0001)).toBe('0.0%')
 })
 
-it('关键数字只取原表的财务指标，缺失的不列', () => {
-  const figs = keyFigures([
-    ['价格锚点', 'US$458.76'],
-    ['一季度收入', '922.79 亿美元（+19%）'],
-    ['现金流', '经营现金流 580.00 亿，购置固定资产 393.67 亿，自由现金流 186.33 亿美元'],
-    ['质量与杠杆', '负债/资产 28.5%；流动比率 4.59；FCF [MISSING]'],
-  ])
-  expect(figs.map(f => `${f.label} ${f.value} ${f.change ?? ''}`.trim())).toEqual(['一季度收入 922.79 亿美元 +19%', '经营现金流 580.00 亿', '购置固定资产 393.67 亿', '自由现金流 186.33 亿美元'])
-})
+describe('赔率只在研究有效、现价有效、币种单位一致时出现', () => {
+  const reports = {
+    loading: { freshness: { kind: 'unknown' } as ReportFreshness, freshnessStatus: 'loading' as const },
+    failed: { freshness: { kind: 'unknown' } as ReportFreshness, freshnessStatus: 'failed' as const },
+    stale: { freshness: stale, freshnessStatus: 'ready' as const },
+    current: { freshness: current, freshnessStatus: 'ready' as const },
+  }
+  const why = { loading: '正在核对', failed: '财报日期没读到，无法确认研究是否过期，情景只作参考', stale: '财报前' }
+  const rows = (Object.keys(reports) as (keyof typeof reports)[]).flatMap(report =>
+    (['undated', 'future', 'present'] as const).flatMap(timing => [false, true].map(priceStale => ({ report, timing, priceStale }))))
 
-it('对比期的旧数不当本期关键数字', () => {
-  const figs = keyFigures([['三季度收入', '14,942.4 亿新台币（+50.9%）'], ['毛利率', '本季 66.4%（二季度 67.7%），上年同期毛利率 59.5%']])
-  expect(figs.map(f => f.value)).toContain('14,942.4 亿新台币')
-  expect(figs.some(f => f.value === '59.5%')).toBe(false)
+  it.each(rows)('财报日期 $report × 估值 $timing × 行情过期 $priceStale', ({ report, timing, priceStale }) => {
+    const v = run({ ...reports[report], timing, priceStale })
+    if (timing === 'undated') {
+      expect(v.mode).toBe('text')
+      expect(v.reason).toContain('没有兑现日')
+      expect(v.odds).toBeUndefined()
+    } else if (report === 'current' && !priceStale) {
+      expect(v.mode).toBe('full')
+      expect(v.odds).toBeDefined()
+    } else {
+      expect(v.mode).toBe('muted')
+      expect(v.reason).toContain(report === 'current' ? '现价已过期' : why[report])
+      expect(v.odds).toBeUndefined()
+    }
+    // 币种不同、单位相差 10 倍以上：任何组合都不给赔率
+    expect(run({ ...reports[report], timing, priceStale, quoteCurrency: 'HKD' }).odds).toBeUndefined()
+    expect(run({ ...reports[report], timing, priceStale, price: 9.8, bundle: bundle({ price: 9.8 }) }).odds).toBeUndefined()
+  })
+  it('财报数据只读到一份，但这家公司已能判断新旧：照判断结果来', () => {
+    expect(run({ freshnessStatus: 'failed' }).mode).toBe('full')
+    expect(run({ freshness: stale, freshnessStatus: 'failed' }).reason).toContain('财报前')
+  })
+  it('笔记情景不受综合估值的时点影响', () => {
+    expect(run({ bundle: bundle({ source: 'note' }), timing: 'undated' }).mode).toBe('full')
+  })
 })
