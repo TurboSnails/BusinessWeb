@@ -1,8 +1,6 @@
 import { tierLabel } from '../macro-posture/composite/timeline/dailyMath'
 import { useDeskPosture } from '../invest-desk/posture'
-import { ALERT_LABEL } from '../candidates/alerts'
-import { isArchived, type CandidateItem } from '../candidates/validation'
-import { useCandidateCounts } from './useCandidateCounts'
+import { isArchived } from '../candidates/validation'
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, ChevronRight, ClipboardCheck } from 'lucide-react'
@@ -20,11 +18,13 @@ import { assess, readLimits, riskUrl } from '../portfolio-risk/healthModel'
 import { pct, summarizeRisk } from '../portfolio-risk/summary'
 import type { Catalog } from '../portfolio-risk/types'
 import { useUpcoming } from './useUpcoming'
+import { DailyBoard } from './DailyBoard'
+import { dailyVerdict, TASK_LABEL, type DailyRules, type Task } from './dailyHero'
 import './daily.css'
 
+export { dailyVerdict, type Task }
+
 const planLink='/invest/my-plan?view=local'
-const labels={risk:'超限',watch:'待复核',info:'关注',ok:'已核对',unknown:'待补充'}
-export type Task={title:string;note:string;to:string;tone:keyof typeof labels}
 export function portfolioTasks(mode:'ledger'|'plan',today:string,catalog?:Catalog,failed=false):Task[] {
   const {portfolio,reason}=readPortfolio(mode,today)
   const source=mode==='ledger'?'收益账本':'研究持仓'
@@ -63,30 +63,8 @@ function MacroToday({today}:{today:string}) {
   </Link>
 }
 
-function CandidateCounts({items}:{items:CandidateItem[]}) {
-  const {counts,kinds,coverageGap}=useCandidateCounts(items)
-  const alerts=kinds.filter(k=>k!=='review')
-  return <Link to="/candidates">
-    <span className="dc-badge" data-tone={alerts.length?'watch':'info'}>候选池</span>
-    <span><b>{alerts.map(k=>ALERT_LABEL[k]+' '+counts[k]).join(' · ')||'暂未发现其他触发项'}</b>
-      <small>{coverageGap||'按本机估值和条件价核对'}</small>
-    </span><ChevronRight size={16}/>
-  </Link>
-}
-
-/** 每日中心的一句结论：有事说几件；资料不全不说「无事」；真没事就明说，并给下次检查日 */
-export function dailyVerdict(tasks:Task[],{checking,nextReview}:{checking:boolean;nextReview:string|null}):{tone:Task['tone'];text:string} {
-  const act=tasks.filter(t=>t.tone==='risk'||t.tone==='watch').length
-  const unknown=tasks.filter(t=>t.tone==='unknown').length
-  const next=nextReview?'下次计划检查日 '+nextReview+'。':''
-  if (act) return {tone:tasks.some(t=>t.tone==='risk')?'risk':'watch',text:'今天有 '+act+' 件事要先处理，按下面顺序逐项核对。'}
-  if (checking) return {tone:'unknown',text:'正在核对本机记录与持仓资料…'}
-  if (unknown) return {tone:'unknown',text:'暂无到期事项，但有 '+unknown+' 项资料不全，还不能断定今天无事。'}
-  return {tone:'ok',text:'今天没有需要处理的事，不用盯盘。'+next}
-}
-
 /** 模拟组合的待核对事项，由每日决策页传入，和本机事项一起给结论 */
-export type OwnerSummary={tasks:Task[];checking:boolean;nextReview:string|null}
+export type OwnerSummary={tasks:Task[];checking:boolean;nextReview:string|null;rules?:DailyRules}
 
 /** 首页没有本机记录也没读模拟组合时，不能说成「今天无事」 */
 const NOTHING_LOCAL='本机没有待处理的记录。模拟组合的核对事项见每日决策中心。'
@@ -142,33 +120,28 @@ export function DailyTasks({compact=false,owner,children}:{compact?:boolean;owne
     return rows.sort((a,b)=>order[a.tone]-order[b.tone])
   },[today,local,snapshot,result,upcoming.count,upcoming.loading,compact,owner])
   const primary=local.hasResearch && !local.ledger?'plan':'ledger'
-  const verdict=dailyVerdict(tasks,{
-    checking:(local.enabled && !result) || upcoming.loading || !!owner?.checking,
-    nextReview:local.status?.review.next??owner?.nextReview??null,
-  })
+  const checking=(local.enabled && !result) || upcoming.loading || !!owner?.checking
+  const nextReview=local.status?.review.next??owner?.nextReview??null
+  if(!compact) return <DailyBoard tasks={tasks} checking={checking} nextReview={nextReview} rules={owner?.rules} candidates={local.items}
+    onRetry={result?.problem?retry:undefined} links={{check:riskUrl(primary,'check'),simulate:riskUrl(primary,'simulate'),plan:planLink,ledger:local.noLedger}}>
+    {children}</DailyBoard>
+  const verdict=dailyVerdict(tasks,{checking,nextReview})
   const text=!owner && local.noLedger && verdict.tone==='ok'?NOTHING_LOCAL:verdict.text
-  const conclusion=<p className="dc-verdict" data-tone={verdict.tone} role="status">{text}</p>
-  return <>
-    {!compact && conclusion}
-    {children}
-    <section className="dc-local" aria-label="今日投资事项">
-    <div className="dc-title"><h2><ClipboardCheck size={19}/>{compact?'今日投资决策':'优先核对'}</h2>
-      {compact?<Link to="/invest/daily">{tasks.length>1?`全部 ${tasks.length} 项`:'每日决策中心'} <ArrowUpRight size={16}/></Link>:<small>{owner?'模拟组合与本机记录':'仅本机'} · 本机金额不显示</small>}
+  return <section className="dc-local" aria-label="今日投资事项">
+    <div className="dc-title"><h2><ClipboardCheck size={19}/>今日投资决策</h2>
+      <Link to="/invest/daily">{tasks.length>1?`全部 ${tasks.length} 项`:'每日决策中心'} <ArrowUpRight size={16}/></Link>
     </div>
-    {compact && conclusion}
-    <div className="dc-items">{tasks.slice(0,compact?1:undefined).map(task=>
-      <Link key={task.title} to={task.to}><span className="dc-badge" data-tone={task.tone}>{labels[task.tone]}</span>
+    <p className="dc-verdict" data-tone={verdict.tone} role="status">{text}</p>
+    <div className="dc-items">{tasks.slice(0,1).map(task=>
+      <Link key={task.title} to={task.to}><span className="dc-badge" data-tone={task.tone}>{TASK_LABEL[task.tone]}</span>
         <span><b>{task.title}</b><small>{task.note}</small></span><ChevronRight size={16}/></Link>)}
-      {compact && <MacroToday today={today}/>}
-      {!compact && !!local.items.length && <CandidateCounts items={local.items}/>}
+      <MacroToday today={today}/>
     </div>
-    {!compact && local.noLedger && <p className="dc-optional">想跟踪自己的账户，可以<Link to="/invest/returns">建一本收益账本</Link>（可选，仅存本机）。</p>}
     {result?.problem && <button onClick={retry}>重试穿透数据</button>}
     <div className="dc-shortcuts">
       <Link to={riskUrl(primary,'check')}>组合智能体检</Link>
       <Link to={riskUrl(primary,'simulate')}>模拟调仓</Link>
-      {compact?<Link to="/invest/daily">查看市场与策略 →</Link>:<Link to={planLink}>本机计划</Link>}
+      <Link to="/invest/daily">查看市场与策略 →</Link>
     </div>
   </section>
-  </>
 }

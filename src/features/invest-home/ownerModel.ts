@@ -9,7 +9,7 @@ import { sumProfit, withProfit, type ProfitRow } from '../investment-plan/ownerP
 import { daysUntil, type OwnerValuationFile } from '../investment-plan/ownerValuation'
 import { buildHoldingRows, computeTracking, trackInputs } from '../investment-plan/tracking'
 import type { EarningsTrackFile } from '../research-hub/earningsTrack'
-import type { Task } from './DailyTasks'
+import type { Task } from './dailyHero'
 
 /** 单个仓位上限（%）：与加仓前检查清单同一条，即第一档目标 */
 export const SEAT_CAP_PCT = TIER_TARGET_PCT[1]
@@ -93,8 +93,7 @@ export function recentReports(file: EarningsTrackFile | null | undefined, today:
   }).sort((a, b) => a.days - b.days)
 }
 
-const names = (rows: readonly { name: string }[]) => rows.map(r => r.name).join('、')
-const signed = (n: number) => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n).toFixed(2)
+export const signed = (n: number) => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n).toFixed(2)
 export const driftText = (seat: Seat) => `${seat.actual.toFixed(2)}% / 目标 ${seat.target}%，偏离 ${signed(seat.drift)} 个百分点`
 
 export function ownerTasks({ book, calendar, reports, monthEnd, cap = 100, trackFailed = false, noPlan = false }: {
@@ -108,29 +107,29 @@ export function ownerTasks({ book, calendar, reports, monthEnd, cap = 100, track
   const basis = '/invest/my-plan#ip-owner-books-title'
   const tasks: Task[] = []
   if (monthEnd?.status === 'change') tasks.push({
-    title: monthEndHeadline(monthEnd, cap), note: `截至 ${monthEnd.asOf} 收盘：${monthEnd.condition}${MID_MONTH_NOTE}`, to: '/invest/strategy', tone: 'watch',
+    title: monthEndHeadline(monthEnd, cap), note: `截至 ${monthEnd.asOf} 收盘：${monthEnd.condition}${MID_MONTH_NOTE}`, to: '/invest/strategy', tone: 'watch', kind: 'month-end',
   })
   if (monthEnd?.status === 'steady' && monthEnd.offset) tasks.push({
-    title: OFFSET_TITLE, note: `截至 ${monthEnd.asOf} 收盘：${monthEnd.offset}`, to: '/invest/strategy', tone: 'info',
+    title: OFFSET_TITLE, note: `截至 ${monthEnd.asOf} 收盘：${monthEnd.offset}`, to: '/invest/strategy', tone: 'info', kind: 'offset',
   })
   // 正式档位本身缺失时只列下面那一条
   if (monthEnd?.status === 'unknown' && !noPlan) tasks.push({
-    title: '月底换档读数待补充', note: `${monthEnd.reason}，暂不判断月底是否换档。`, to: '/invest/strategy', tone: 'unknown',
+    title: '月底换档读数待补充', note: `${monthEnd.reason}，暂不判断月底是否换档。`, to: '/invest/strategy', tone: 'unknown', kind: 'month-gap',
   })
-  if (noPlan) tasks.push({ title: '美股正式档位待核对', note: '档位缺失或过期，暂不给目标比例。', to: '/invest/strategy', tone: 'unknown' })
+  if (noPlan) tasks.push({ title: '美股正式档位待核对', note: '档位缺失或过期，暂不给目标比例。', to: '/invest/strategy', tone: 'unknown', kind: 'no-plan' })
   if (book.status === 'missing') tasks.push({ title: '模拟组合行情缺失', note: '暂不判断盈亏和仓位偏离。', to: seats, tone: 'unknown' })
   if (book.status === 'stale') tasks.push({ title: '模拟组合行情已过期', note: book.label + '，仅供回看。', to: seats, tone: 'unknown' })
   if (book.status === 'ready') {
     // 第一档目标就是上限，价格稍涨便会超过：偏离没到提示线的只作关注，不算待复核
-    const list = (rows: Seat[]) => rows.map(s => `${s.label} ${s.actual.toFixed(2)}%`).join('、')
+    const list = (rows: Seat[]) => rows.map(s => `${s.label} ${s.actual.toFixed(2)}%（${s.codes.join('、')}）`).join('、')
     const breached = book.over.filter(s => s.drift >= DRIFT_ALERT)
     const slight = book.over.filter(s => s.drift < DRIFT_ALERT)
     if (breached.length) tasks.push({
       title: `模拟组合 · ${breached.length} 个仓位超过 ${SEAT_CAP_PCT}% 上限`, note: list(breached), to: seats, tone: 'watch',
     })
     if (slight.length) tasks.push({
-      title: `模拟组合 · ${slight.length} 个仓位略高于 ${SEAT_CAP_PCT}% 上限`,
-      note: `${list(slight)}。略高于 ${SEAT_CAP_PCT}% 上限，属价格波动，加仓前先核对。`, to: seats, tone: 'info',
+      title: `模拟组合 · ${slight.length === 1 ? slight[0].label : `${slight.length} 个仓位`}略高于 ${SEAT_CAP_PCT}% 上限`,
+      note: `${slight.length === 1 ? `现为 ${slight[0].actual.toFixed(2)}%（${slight[0].codes.join('、')}）` : list(slight)}，属价格波动，加仓前先核对。`, to: seats, tone: 'info',
     })
     const drifted = book.seats.filter(s => Math.abs(s.drift) >= DRIFT_ALERT && !book.over.includes(s))
     if (drifted.length) tasks.push({
@@ -139,12 +138,12 @@ export function ownerTasks({ book, calendar, reports, monthEnd, cap = 100, track
   }
   const due = reports.filter(r => r.days <= REVIEW_DAYS)
   if (reports.length) tasks.push({
-    title: `财报后核对 · ${reports.length} 家`, note: `${names(reports)}最近已披露，对照「什么情况说明我错了」。`, to: basis, tone: due.length ? 'watch' : 'info',
+    title: `财报后核对 · ${reports.length} 家`, note: `${reports.map(r => `${r.name} ${r.date}`).join('、')} 已披露，对照「什么情况说明我错了」。`, to: basis, tone: due.length ? 'watch' : 'info',
   })
   if (trackFailed) tasks.push({ title: '已披露财报读取失败', note: '暂时无法列出要核对的持仓财报。', to: basis, tone: 'unknown' })
   if (calendar.status === 'missing') tasks.push({ title: '持仓财报日历缺失', note: '暂时无法列出未来 14 天财报。', to: basis, tone: 'unknown' })
   if (calendar.status === 'ready' && calendar.soon.length) tasks.push({
-    title: `未来 14 天财报 · ${calendar.soon.length} 只持仓`, note: calendar.soon.map(r => `${r.name} ${r.date}`).join('、'), to: basis, tone: 'info',
+    title: `未来 14 天财报 · ${calendar.soon.length} 只持仓`, note: calendar.soon.map(r => `${r.name} ${r.date}`).join('、'), to: basis, tone: 'info', kind: 'calendar',
   })
   return tasks
 }

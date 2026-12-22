@@ -52,7 +52,10 @@ describe('作者模拟组合', () => {
     const tasks = ownerTasks({ book: { ...ownerBook(marks, now), seats, over }, calendar: none, reports: [], monthEnd: null })
     expect(tasks.map(t => t.tone)).toEqual(tone ? [tone] : [])
     expect(dailyVerdict(tasks, { checking: false, nextReview: null }).tone).toBe(tone === 'watch' ? 'watch' : 'ok')
-    if (tone === 'info') expect(tasks[0].note).toContain('略高于 15% 上限，属价格波动，加仓前先核对')
+    if (tone === 'info') {
+      expect(tasks[0].title).toContain('略高于 15% 上限')
+      expect(tasks[0].note).toContain(`${actual.toFixed(2)}%（AAA），属价格波动，加仓前先核对`)
+    }
   })
 
   it('行情缺失或过期不判断偏离，结论写资料不全', () => {
@@ -64,7 +67,7 @@ describe('作者模拟组合', () => {
       expect(tasks.map(t => t.tone)).toEqual(['unknown'])
       expect(dailyVerdict(tasks, { checking: false, nextReview: null }).text).toContain('1 项资料不全')
     }
-    render(<MemoryRouter><OwnerDaily book={ownerBook(missing, now)} calendar={{ status: 'missing' }} reports={[]} plan={null} monthEnd={null} cap={100} /></MemoryRouter>)
+    render(<MemoryRouter><OwnerDaily book={ownerBook(missing, now)} calendar={{ status: 'missing' }} reports={[]} plan={null} /></MemoryRouter>)
     expect(screen.getAllByText('行情暂缺，暂不判断。')).toHaveLength(2)
     expect(document.body.textContent).toContain('财报日历缺失或过期')
   })

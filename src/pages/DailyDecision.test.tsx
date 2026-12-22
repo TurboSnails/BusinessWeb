@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, expect, it, vi } from 'vitest'
 import { loadBoards } from '../features/invest-desk/model'
@@ -29,11 +29,13 @@ it('市场与正式档位不可用时保留本机事项，刷新后重新读取'
   expect(loadBoards).toHaveBeenCalledTimes(2)
 })
 
-it('模拟组合排在本机事项之前，没有本机账本也不列为待办',async()=>{
+it('模拟组合的事项排在本机入口之前，没有本机账本也不列为待办',async()=>{
   render(<MemoryRouter><DailyDecision/></MemoryRouter>)
   const owner=await screen.findByRole('region',{name:'作者模拟组合'})
-  const local=screen.getByRole('region',{name:'今日投资事项'})
-  expect(owner.compareDocumentPosition(local) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  // 版面改为先列事项再列组合：模拟组合的事项仍排在本机事项前面
+  const local=await screen.findByText('添加关注公司')
+  const first=await screen.findByText('模拟组合行情缺失')
+  expect(first.compareDocumentPosition(local) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   expect(owner.textContent).toContain('模拟持仓，非实盘')
   expect(document.body.textContent).not.toContain('还没有收益账本')
 })
@@ -58,8 +60,9 @@ it('复查待办与首页同一口径：评估过或已延期的判断不再计�
   saveBook(book,null)
   render(<MemoryRouter><DailyDecision/></MemoryRouter>)
   // 示例里 4 家的复查日已过，其中 3 条已评估（1 条证据不足、延期 7 天），只剩 1 条真正到期
-  const task=(await screen.findByText('投资逻辑复查 · 1 条判断')).closest('a')
-  expect(task?.getAttribute('href')).toBe('/invest/decision-quality?filter=due')
+  // 唯一要先处理的事，放在深色块里
+  const hero=(await screen.findByRole('heading',{name:'投资逻辑复查 · 1 条判断'})).closest('section')!
+  expect(within(hero).getByRole('link',{name:'去核对'}).getAttribute('href')).toBe('/invest/decision-quality?filter=due')
   expect(screen.getByText(/1 家公司到期或逾期/)).toBeTruthy()
 })
 

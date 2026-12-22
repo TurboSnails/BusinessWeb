@@ -1,0 +1,67 @@
+/* 每日决策页（/invest/daily）只管布局，外观来自 refine.css 的变量和 rf-* 类。 */
+.dr-page { padding-bottom: 40px; font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }
+.dr-page :is(p, dl, dd, ul, figure) { margin: 0; }
+.dr-page ul { padding: 0; list-style: none; }
+.dr-page small { display: block; }
+.dr-page :is(.rf-panel__bar, .rf-panel__head) h2 { margin: 0; color: inherit; font: inherit; }
+.dr-page h3 { margin: 0; color: inherit; font: inherit; font-weight: 600; }
+.dr-page h3.rf-sub { color: var(--rf-text-small); font-size: 12.5px; font-weight: 400; }
+.dr-end { margin-left: auto; }
+.dr-state { font-size: 13px; font-weight: 600; white-space: nowrap; }
+.dr-dot--ring { background: none; border: 2px solid var(--rf-gold); }
+.dr-dot--open { background: none; border: 1.5px solid var(--rf-text-small); }
+
+/* 重点块 */
+.dr-focus__head { display: flex; flex-direction: column-reverse; align-items: flex-start; }
+.dr-page .rf-hero__title { margin: 6px 0 8px; color: inherit; }
+.rf-hero__text + .rf-hero__text { margin-top: 8px; }
+.dr-focus--chart { display: grid; grid-template-columns: 1.25fr 1fr; gap: 26px 34px; }
+.dr-page .dr-basis { margin-top: 6px; }
+.dr-basis .rf-link { font-size: inherit; }
+.dr-trigger svg { display: block; }
+.dr-trigger text { font-size: 12.5px; font-weight: 600; }
+.dr-trigger__track { fill: var(--rf-hero-track); }
+.dr-trigger__zone { fill: var(--rf-hero-accent); opacity: .35; }
+.dr-trigger__close { fill: var(--rf-text); stroke: var(--rf-hero-text); }
+.dr-trigger__label { fill: var(--rf-hero-text); }
+.dr-trigger__mark { fill: var(--rf-hero-accent); }
+
+/* 事项行与市场行 */
+.dr-item, .dr-market { display: grid; gap: 14px; align-items: center; color: inherit; text-decoration: none; }
+.dr-item { grid-template-columns: 84px minmax(0, 1fr) 16px; }
+.dr-market { grid-template-columns: 1fr 1.5fr 2fr 16px; }
+:is(.dr-item, .dr-market) b { font-size: 15px; font-weight: 600; }
+.dr-retry { margin: 0 22px 16px; }
+
+/* 模拟组合与本月规则 */
+.dr-two { margin-top: 16px; }
+.dr-two .rf-panel__head { min-height: 36px; }
+.dr-page .dr-metrics { display: flex; flex-wrap: wrap; gap: 12px 30px; margin: 12px 0 16px; }
+.dr-page .dr-positions { margin-bottom: 8px; }
+.dr-holding { display: flex; align-items: center; gap: 12px; padding: 7px 0; }
+.dr-holding__main { flex: 1; min-width: 0; }
+.dr-holding__line { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; }
+.dr-holding b { color: var(--rf-text); font-weight: 600; }
+.dr-holding small { font-size: 12.5px; }
+.dr-holding b small { display: inline; margin-left: 4px; color: var(--rf-text-small); font-size: 12.5px; font-weight: 400; }
+.dr-bar { display: block; }
+.dr-bar__track { fill: var(--rf-track); }
+.dr-bar__fill { fill: var(--rf-bar); }
+.dr-bar__mark { fill: var(--rf-mark); }
+.dr-rule { padding: 9px 0; }
+.dr-rule + .dr-rule { border-top: 1px solid var(--rf-line); }
+.dr-rule :is(p, li) { color: var(--rf-text-small); font-size: 13px; }
+
+.dr-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; margin-top: 16px; }
+.dr-links small { display: inline; }
+
+/* 窄栏里名称和占比各占一行，免得有的换行有的不换 */
+@media (max-width: 900px) { .dr-holding__line { flex-direction: column; } }
+@media (max-width: 640px) {
+  .dr-focus--chart { grid-template-columns: minmax(0, 1fr); }
+  .dr-item { grid-template-columns: 58px minmax(0, 1fr) 14px; gap: 10px; }
+  .dr-market { grid-template-columns: 104px minmax(0, 1fr) 14px; gap: 6px 12px; }
+  .dr-market > :nth-child(3) { grid-area: 2 / 1 / 3 / 3; }
+  .dr-market > .rf-chevron { grid-area: 1 / 3; }
+  .dr-retry { margin-inline: 16px; }
+}
