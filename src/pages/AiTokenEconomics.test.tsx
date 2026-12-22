@@ -195,7 +195,7 @@ describe('AI 降价与利润页', () => {
     const { container } = render(<MemoryRouter><InvestTab snapshot={latest} /></MemoryRouter>)
     expect(screen.getByRole('link', { name: 'NVDA 英伟达 个股详情' }).getAttribute('href')).toBe('/research-notes/us/NVDA')
     expect(screen.getByRole('link', { name: 'TSM 台积电 个股详情' }).getAttribute('href')).toBe('/research-notes/adr/TSM')
-    expect(screen.queryByRole('link', { name: /CBRS/ })).toBeNull()
+    expect(screen.getByRole('link', { name: 'CBRS Cerebras 个股详情' }).getAttribute('href')).toBe('/research-notes/adr/CBRS')
     const msftRow = () => [...container.querySelectorAll('.ate-inv-table tbody tr')].find(r => r.textContent?.includes('MSFT'))!
     // 加载前用观点日价格：恰好 2:1
     expect(msftRow().textContent).toContain('R 2.00:1')
