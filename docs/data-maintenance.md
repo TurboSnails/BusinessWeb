@@ -191,7 +191,7 @@ uv run pytest -q tests/test_fq_site.py
 
 ## 部署预算（2026-12-01）
 
-**约束**：Vercel Hobby 每天上限 100 次部署；超了以后后续提交显示「Deployment rate limited — retry in 24 hours」，站上数据与代码都停在最后一次成功部署。2026-11-24、11-29、11-30 至 12-01 都撞过（当时每次推 `main` 都建一次部署）。**被 Ignored Build Step（`scripts/vercel-ignore-build.sh`）取消的部署照样计数**（[Vercel 文档](https://vercel.com/docs/project-configuration/project-settings#ignored-build-step)：canceled builds … still count towards your deployment quotas），所以 11-25 加的「只改数据且距上次部署不到 60 分钟就跳过」规则从来没省过额度；12-01 起默认关闭（`VERCEL_SKIP_WINDOW_SECONDS` 默认 0），只保留「只改未被页面引用的 docs → 跳过」（省构建时间）。**现行节流**：生产跟 `deploy` 分支，由 GitHub Actions 决定何时从 `main` 快进推上去（见下「生产部署改跟 deploy 分支」）；`main` 本身不再触发 Vercel 部署。
+**约束**：Vercel Hobby 每天上限 100 次部署；超了以后后续提交显示「Deployment rate limited — retry in 24 hours」，站上数据与代码都停在最后一次成功部署。2026-11-24、11-29、11-30 至 12-01 都撞过（当时每次推 `main` 都建一次部署）。**被 Ignored Build Step（`scripts/vercel-ignore-build.sh`）取消的部署照样计数**（[Vercel 文档](https://vercel.com/docs/project-configuration/project-settings#ignored-build-step)：canceled builds … still count towards your deployment quotas），所以 11-25 加的「只改数据且距上次部署不到 60 分钟就跳过」规则从来没省过额度；12-01 起默认关闭（`VERCEL_SKIP_WINDOW_SECONDS` 默认 0），只保留「只改未被页面引用的 docs → 跳过」（省构建时间）。**现行节流**：生产跟 `deploy` 分支，由 GitHub Actions 把检查通过的 `main` 提交快进推上去（见下「生产部署改跟 deploy 分支」）；`main` 本身不再触发 Vercel 部署。
 
 **实测**（GitHub Deployments API 的 Production 部署数，UTC 日）：11-27 79（机器人 38／人 41）、11-28 54（10／44）、11-29 70（13／57）、11-30 96（50／46）、12-01 截至 13:00 40（27／13，另有 20 次被限流）。人手推送约占一半（每天 41–57 次，一次推送多个提交只算一次）。机器人数据提交按「北京收盘后到次日收盘前」的 24 小时窗口统计：
 
@@ -228,10 +228,13 @@ uv run pytest -q tests/test_fq_site.py
 
 **生产部署改跟 `deploy` 分支（已采用）**：
 - **Vercel**：Production Branch = `deploy`；`vercel.json` 设 `"git": {"deploymentEnabled": {"*": false, "deploy": true}}`，`main` 及其他分支都不建部署（含 Preview），只有推到 `deploy` 才建。
-- **谁推 `deploy`**：`.github/workflows/deploy-branch.yml`，触发为 `push`→`main`、每 30 分钟 `schedule`（数据被跳过后的补推；排程迟到无妨）、`workflow_dispatch`（输入 `force=true` 可忽略间隔立即推）。
-- **规则**（`scripts/deploy-branch-sync.mjs`）：`main` 不领先 → 不推；区间内有任何非数据文件 → 立即推；只有数据（`public/data/**`、`public/research/**`、`data-raw/**`、`src/data/companyMarketSnapshot.json`、未被 `src` 引用的 `docs/**` / `*.md`；除 `public/research/**` 外口径同 `vercel-ignore-build.sh`，那边研究页文件照常构建，只影响构建时间、不影响额度）→ 距 `deploy` 头提交的 committer 时间 ≥ `DATA_MIN_INTERVAL_MINUTES`（默认 60，可用仓库 Variables 或环境变量改）才推，否则跳过并打印下次最早时间。只允许快进：`deploy` 不是 `main` 祖先则失败退出、不强推。
-- **两站差距**：GitHub Pages 仍跟 `main`；Vercel 跟 `deploy`。纯数据更新最多晚约 60 分钟（再加 GitHub 排程抖动）；代码/配置改动随 `main` 推送立刻同步。
-- **强制推**：Actions →「Sync deploy branch for Vercel」→ Run workflow →勾选 force。
+- **谁推 `deploy`**：只有 `.github/workflows/deploy-branch.yml`。触发为：Pages 工作流跑完（`workflow_run`，约在推送 6–10 分钟后）、每 30 分钟 `schedule`（补推数据、兜底；GitHub 实际常迟到 4–6 小时）、`workflow_dispatch`（输入 `force=true` 为人工应急）。不再监听 `push`：推送那一刻检查还没跑，必然没有结论。
+- **发布门禁（2026-12-22 起）**：推的是「`main` 上最近一个检查通过的提交」，不一定是 `main` 头。依据是 `pages.yml` 里 `test` 各分片、`check`、`build` 全部成功；它自己的 `deploy` 任务（发布到 GitHub Pages）失败不挡 Vercel。机器人用 `GITHUB_TOKEN` 推的提交不触发 `push`，由数据工作流派发 Pages；Pages 并发组会取消排队中的运行，那些提交就没有检查结果，等后面某个提交通过后一起推。以后在 `pages.yml` 新增的任务自动算进门禁；改工作流名称或 `test`/`check`/`build` 任务名要同步改 `deploy-branch.yml` 与 `scripts/deploy-branch-sync.mjs`（测试会报错）。
+- **GitHub 接口不可用**：当场重试两次，仍失败就不推，运行页显示警告与原因，下次触发再试。
+- **规则**（`scripts/deploy-branch-sync.mjs`）：`main` 不领先，或 `deploy` 之后还没有提交通过检查 → 不推；`deploy` 到要推的提交之间有任何非数据文件 → 立即推；只有数据（`public/data/**`、`public/research/**`、`data-raw/**`、`src/data/companyMarketSnapshot.json`、未被 `src` 引用的 `docs/**` / `*.md`；除 `public/research/**` 外口径同 `vercel-ignore-build.sh`，那边研究页文件照常构建，只影响构建时间、不影响额度）→ 距 `deploy` 上次被推送的时刻（GitHub activity 接口，不是提交时间）≥ `DATA_MIN_INTERVAL_MINUTES`（默认 60，可用仓库 Variables 或环境变量改）才推，否则跳过并打印下次最早时间。机器人数据提交的 Pages 跑完时只推代码，只有数据仍留给排程，所以不会比原来多部署（用 12-18 至 12-22 的真实记录回放：门禁后 59 次，实际 71 次）。只允许快进：`deploy` 不是 `main` 祖先则失败退出、不强推。
+- **两站差距**：GitHub Pages 跟 `main` 上检查通过的提交；Vercel 跟 `deploy`。代码/配置改动在检查通过后即同步；纯数据更新等排程，间隔至少 60 分钟，实际常要几小时。检查一直不通过时，两站都停在最后一个通过的版本。
+- **强制推（人工应急）**：Actions →「Sync deploy branch for Vercel」→ Run workflow →勾选 force，或 `gh workflow run deploy-branch.yml -f force=true`。会**跳过发布检查**与数据间隔，直接推 `main` 头，日志与运行页会写明；仍只允许快进。平时要尽快发布，先让检查通过，不要用它绕过失败的检查。
+- **巡检**：`scripts/data-freshness-check.mjs` 每天查两项：Pages 连续失败满 3 次（`release.pages`）、最早一个未进 `deploy` 的提交等待超过 12 小时（`release.deploy`），阈值依据写在脚本 `RELEASE_THRESHOLDS`。
 - **`deploy` 尚不存在**：工作流打印提示后退出 0；首次由维护者 `git branch deploy <main头> && git push -u origin deploy`，再在 Vercel 改 Production Branch。
 - **回退**：Vercel Production Branch 改回 `main`，并删掉 `vercel.json` 里的 `git.deploymentEnabled`；可停用或删除 `deploy-branch.yml`。`GITHUB_TOKEN` 推 `deploy` 不会触发其他 Actions，但 Vercel GitHub App 仍收 webhook（预期行为）。
 

@@ -1285,6 +1285,61 @@ export function checkWorkflows(root, now, { gh = defaultGh, skip = false } = {})
   return { skipped: null, workflows: out }
 }
 
+// ---------------------------------------------------------------- 发布管线
+
+/**
+ * 发布告警阈值。逐个工作流的检查只看带排程的工作流的末次结论：pages.yml 没有排程，不在其中；
+ * deploy-branch.yml 决定「不推」时也算成功，看不出 deploy 停在旧版本。所以单列两项：
+ * - pagesFailures：Pages 连续失败次数（不计被取消的）。2026-12 中旬 400 次运行里，单次失败后自行恢复 16 回、
+ *   连续 2 次与 3 次各 1 回，其余是连续 12 次以上的真故障；取 3 次，偶发失败只提示。
+ * - deployLagHours：最早一个还没进 deploy 的 main 提交已等待的小时数。12-17 至 12-22 的 100 次推送里，
+ *   正常等待最长 5.7 小时（GitHub 排程迟到所致），取约两倍。
+ */
+export const RELEASE_THRESHOLDS = { pagesFailures: 3, deployLagHours: 12 }
+
+export function judgePages(runs) {
+  const base = { id: 'release.pages', group: '发布', label: 'GitHub Pages 检查与发布' }
+  const done = runs.filter(r => r.status === 'completed' && r.conclusion !== 'cancelled').sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+  const passed = done.findIndex(r => !FAILED.has(r.conclusion))
+  const failures = passed < 0 ? done.length : passed
+  if (!failures) return { ...base, status: 'ok', ...(done[0] ? { observed: done[0].createdAt.slice(0, 10) } : { detail: '没有已完成的运行' }) }
+  const lastGood = done[passed]?.createdAt
+  return {
+    ...base,
+    status: failures >= RELEASE_THRESHOLDS.pagesFailures ? 'stale' : 'warn',
+    observed: lastGood?.slice(0, 10),
+    detail: `最近连续 ${passed < 0 ? '至少 ' : ''}${failures} 次失败，始于 ${done[failures - 1].createdAt}；上次成功 ${lastGood ?? '不在最近的记录里'}；最近一次 ${done[0].url}`,
+  }
+}
+
+/** compare：GitHub compare/deploy...main 的结果，commits 第一个是最早的未发布提交 */
+export function judgeDeployLag(compare, now) {
+  const base = { id: 'release.deploy', group: '发布', label: 'Vercel 生产分支 deploy' }
+  if (compare.status === 'identical') return { ...base, status: 'ok', detail: '与 main 相同' }
+  if (compare.status !== 'ahead') return { ...base, status: 'error', detail: `deploy 不是 main 的祖先（${compare.status ?? '结果无法识别'}），无法快进，需要人工处理` }
+  const oldest = compare.commits?.[0]?.commit?.committer?.date
+  const hours = (now.getTime() - Date.parse(oldest)) / 3_600_000
+  if (!Number.isFinite(hours)) return { ...base, status: 'warn', detail: '取不到最早未发布提交的时间' }
+  return {
+    ...base,
+    status: hours > RELEASE_THRESHOLDS.deployLagHours ? 'stale' : 'ok',
+    detail: `落后 main ${compare.ahead_by} 个提交，最早一个（${oldest}）已等待 ${hours.toFixed(1)} 小时，超过 ${RELEASE_THRESHOLDS.deployLagHours} 小时告警`,
+  }
+}
+
+export function checkRelease(now, gh = defaultGh) {
+  if (!gh) return []
+  const query = (id, label, run) => {
+    try { return run() } catch (error) { return { id, group: '发布', label, status: 'warn', detail: `gh 查询失败：${ghMessage(error)}` } }
+  }
+  return [
+    query('release.pages', 'GitHub Pages 检查与发布', () =>
+      judgePages(JSON.parse(gh(['run', 'list', '--workflow', 'pages.yml', '--branch', 'main', '--limit', '50', '--json', 'conclusion,createdAt,status,url'])))),
+    query('release.deploy', 'Vercel 生产分支 deploy', () =>
+      judgeDeployLag(JSON.parse(gh(['api', 'repos/{owner}/{repo}/compare/deploy...main?per_page=1'])), now)),
+  ]
+}
+
 // ---------------------------------------------------------------- report
 
 export function buildResult({ items, workflowResult, now }) {
@@ -1352,7 +1407,7 @@ export function renderMarkdown(result) {
 // ---------------------------------------------------------------- CLI
 
 export async function runFreshnessCheck({ root = REPO_ROOT, now = new Date(), gh, skipGh = false, allowlist = ALLOWLIST } = {}) {
-  const raw = await runDataChecks(root, now, skipGh ? null : gh)
+  const raw = [...await runDataChecks(root, now, skipGh ? null : gh), ...checkRelease(now, skipGh ? null : gh)]
   const items = applyAllowlist(raw, allowlist, now)
   const workflowResult = checkWorkflows(root, now, { gh, skip: skipGh })
   return buildResult({ items, workflowResult, now })
