@@ -514,7 +514,7 @@ export default function CompanyDetail(): JSX.Element {
                   const up = f.change && !/^[-−]/.test(f.change)
                   return (
                     <div key={i} className="rf-metric rf-metric--lg">
-                      <dt className="rf-sub">{f.label}{f.from && <small>{f.from}</small>}</dt>
+                      <dt className="rf-sub">{f.label}{f.from && !f.from.startsWith(f.label) && <small>{f.from}</small>}</dt>
                       <dd><b>{f.value}</b>{f.change && <span className={`rf-pill ${up ? 'rf-up' : 'rf-down'}`}>{f.change.replace('-', '−')}</span>}</dd>
                     </div>
                   )

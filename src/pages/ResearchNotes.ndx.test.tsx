@@ -118,12 +118,12 @@ describe('纳指100：单独分类', () => {
     })
     try {
       renderAt('/research-notes/ndx/ALNY')
-      const event = await screen.findByRole('link', { name: /财报日程 2099-11-30/ })
+      const event = await screen.findByRole('link', { name: /2099-11-30/ })
       expect(event.textContent).toContain('预估')
-      expect(event.textContent).toContain('沿用 2026-11-14')
+      expect(event.closest('div')!.textContent).toMatch(/下次财报.*沿用 2026-11-14/)
       expect(event.getAttribute('href')).toBe('/earnings')
       const top = screen.getByRole('link', { name: /进入 DCF 估值/ }).getAttribute('href')!
-      const quick = screen.getByRole('link', { name: /去完整 DCF/ }).getAttribute('href')
+      const quick = screen.getByRole('link', { name: /去完整 DCF/, hidden: true }).getAttribute('href')
       expect(quick).toBe(top)
       expect(new URL(top, 'https://example.org').searchParams.get('priceDate')).toMatch(/^\d{4}-\d{2}-\d{2}$/)
     } finally { spy.mockRestore() }
@@ -132,7 +132,7 @@ describe('纳指100：单独分类', () => {
   it('新增公司详情页可打开，标注纳指100，且显示三情景与免责边界', async () => {
     renderAt('/research-notes/ndx/ALNY')
     await waitFor(() => expect(screen.getAllByText(/条件价格（研究假设）/).length).toBeGreaterThan(0), { timeout: 8000 })
-    expect(screen.getAllByText(/纳指100 · ALNY/).length).toBeGreaterThan(0)
+    expect(screen.getAllByText(/ALNY · 纳指100/).length).toBeGreaterThan(0)
     expect(screen.queryByText('程序化研究页')).toBeNull()
     expect(screen.getAllByText(/Bear/).length).toBeGreaterThan(0)
   })
