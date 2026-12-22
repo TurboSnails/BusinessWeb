@@ -4,6 +4,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { TableWrap } from '../../../components/ui'
+import { NotebookPen } from 'lucide-react'
 import { OwnerFold } from './OwnerFold'
 import { OWNER_LINES } from '../ownerPortfolio'
 import { OWNER_BOOK_LABEL, OWNER_THESES, bookTotals } from '../ownerTheses'
@@ -55,7 +56,7 @@ export function OwnerBooksSection({ linkFor, today: todayProp }: { linkFor?: (co
   const missing = OWNER_LINES.filter(l => !OWNER_THESES[l.code]).map(l => l.code)
 
   return (
-    <OwnerFold id="ip-owner-books-title" title="两本账" className="ip-owner-books" testId="ip-owner-books"
+    <OwnerFold id="ip-owner-books-title" icon={NotebookPen} title="两本账" className="ip-owner-books" testId="ip-owner-books"
       note={`长线 ${count('long')} 只、波段 ${count('swing')} 只，写明买入理由和「什么情况说明我错了」${missing.length ? `；${missing.length} 只还没定` : ''}`}>
       <p data-testid="ip-books-summary">
         长线 {count('long')} 只、目标合计 <strong>{totals.long}%</strong>：不设卖出价，只在偏离目标太多时再平衡，出现「说明我错了」的情况才卖。

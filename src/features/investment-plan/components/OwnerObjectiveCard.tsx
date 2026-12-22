@@ -5,6 +5,7 @@ import { OBJECTIVE, OBJ_STATUS_LABEL, type ObjectiveData } from '../../strategy-
 import { OWNER_CAPITAL_USD, OWNER_LINES } from '../ownerPortfolio'
 import { OWNER_RESCORE, rescoreMatches, type OwnerRescore } from '../ownerRescore'
 import { TableWrap } from '../../../components/ui'
+import { Target } from 'lucide-react'
 import { OwnerFold } from './OwnerFold'
 
 type Owner = ObjectiveData['owner']
@@ -176,7 +177,7 @@ export function OwnerObjectiveCard({ owner = OWNER_RESCORE, legacy = OBJECTIVE.o
   const legacyGfc = legacy.crises.find(c => c.id === 'gfc2008')
   const current = rescoreMatches(OWNER_LINES, owner.holdings)
   return (
-    <OwnerFold id="ip-owner-objective-title" title="对照目标" className="ip-owner-objective" testId="ip-owner-objective" defaultOpen
+    <OwnerFold id="ip-owner-objective-title" icon={Target} title="对照目标" className="ip-owner-objective" testId="ip-owner-objective" defaultOpen
       note={`${headline(owner).replace(/。$/, '')}${current ? '' : '；持仓调整过，待重算'}`}>
       <div className={both ? 'ip-stress-line' : 'ip-stress-line is-breached'} data-testid="ip-objective-verdict">
         <p><strong>{headline(owner)}</strong></p>

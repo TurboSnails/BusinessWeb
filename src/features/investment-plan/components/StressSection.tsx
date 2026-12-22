@@ -9,6 +9,7 @@ import type { PlanDocument } from '../types'
 import { checkDrawdownLine, type DrawdownLineCheck, type StressResult } from '../../plan/stressTest'
 import { usePriceData, type PriceData } from './usePriceData'
 import { TableWrap } from '../../../components/ui'
+import { Activity } from 'lucide-react'
 import { OwnerFold } from './OwnerFold'
 
 const signed = (n: number | null): string => (n == null ? '—' : `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n * 100).toFixed(1)}%`)
@@ -162,5 +163,5 @@ export function StressSection({ doc, title, drawdownLine, fold }: {
       </details>
     </div>
   )
-  return fold ? <OwnerFold id={fold.id} title={fold.title} note={note} className="ip-owner-stress" defaultOpen>{body}</OwnerFold> : body
+  return fold ? <OwnerFold id={fold.id} icon={Activity} title={fold.title} note={note} className="ip-owner-stress" defaultOpen>{body}</OwnerFold> : body
 }

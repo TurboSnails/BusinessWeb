@@ -8,9 +8,10 @@ import { savedScroll } from '../../../components/ScrollManager'
 import { holdingLink, useCompanyRefIndex } from '../../master-holdings/links'
 import { CHINA_RESERVE, OWNER_LINES, ownerPlanDocument, ownerTiers } from '../ownerPortfolio'
 import { useOwnerMarks } from './useOwnerMarks'
-import { FundAllocation, ObservationRoom, OwnerKellyDetails, OwnerSeats } from './OwnerSeats'
+import { DailyDrivers, FundAllocation, ObservationRoom, OwnerKellyDetails, OwnerSeats } from './OwnerSeats'
 import { ModelTrackingView } from './ModelTrackingView'
 import { OwnerBooksSection } from './OwnerBooksSection'
+import { ListChecks } from 'lucide-react'
 import { OwnerFold } from './OwnerFold'
 import { OwnerObjectiveCard } from './OwnerObjectiveCard'
 import { OwnerValuationSection } from './OwnerValuationSection'
@@ -132,7 +133,7 @@ export function OwnerPortfolioView(): JSX.Element {
     </>,
     'ip-group-review': () => <>
       <OwnerObjectiveCard />
-      <OwnerFold id="ip-owner-rules-title" title="我的策略" className="ip-owner-rules" note="这个月要做什么，以及每条规则的读数和代价">
+      <OwnerFold id="ip-owner-rules-title" icon={ListChecks} title="我的策略" className="ip-owner-rules" note="这个月要做什么，以及每条规则的读数和代价">
         <p>宏观攻守 v2.2、可转债双低、谷底回补 + 管理期货补位、A 股 ETF 择时：这个月要做什么、每条的读数和代价，放在单独一页。<Link to="/invest/my-rules">打开「我的策略」</Link></p>
       </OwnerFold>
       <ObservationRoom linkFor={linkFor} />
@@ -140,9 +141,9 @@ export function OwnerPortfolioView(): JSX.Element {
   }
 
   return (
-    <div className="rf hf">
+    <div className="hf">
       <ModelTrackingView marks={marks} doc={doc} themeFilter={theme} onThemeFilter={setTheme} tiers={tiers} pendingSlot={CHINA_RESERVE} linkFor={linkFor}
-        belowHero={rows => <FundAllocation holdings={rows} />}
+        belowHero={rows => <div className="rf-grid2 hf-summary"><FundAllocation holdings={rows} /><DailyDrivers holdings={rows} marks={marks} /></div>}
         frame={body => <>
           <div className="rf-tabs" role="tablist" aria-label="组合复盘" ref={tabRow} onKeyDown={onKeyDown}>
             {TABS.map(t => (

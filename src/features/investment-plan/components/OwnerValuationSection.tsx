@@ -4,6 +4,7 @@ import type { OwnerMarks } from '../ownerMarks'
 import React, { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { TableWrap } from '../../../components/ui'
+import { CalendarDays } from 'lucide-react'
 import { OwnerFold } from './OwnerFold'
 import { OWNER_LINES } from '../ownerPortfolio'
 import { buildValuationRows, compositePe, daysUntil, premiumVs, type PeValue, type ValuationRow } from '../ownerValuation'
@@ -50,7 +51,7 @@ export function OwnerValuationSection({ linkFor, today: todayProp, marks }: { ma
   if (!view) {
     const text = state.status === 'error' ? '估值数据读取失败，稍后再试。' : '正在读取估值数据…'
     return (
-      <OwnerFold id="ip-owner-valuation-title" title="估值与财报" note={text} className="ip-owner-valuation" defaultOpen>
+      <OwnerFold id="ip-owner-valuation-title" icon={CalendarDays} title="估值与财报" note={text} className="ip-owner-valuation" defaultOpen>
         <p className="ip-muted">估值表和下次财报日读到后显示在这里。</p>
       </OwnerFold>
     )
@@ -83,7 +84,7 @@ export function OwnerValuationSection({ linkFor, today: todayProp, marks }: { ma
   const note = `综合市盈率 ${times(trailing.all)}${spx ? `，${premiumText(premiumVs(trailing.all, spx.trailing))}` : '，标普读数暂缺'}；${next ? `最近一次财报 ${next.code} ${next.nextEarnings}` : '下次财报日未公布'}`
 
   return (
-    <OwnerFold id="ip-owner-valuation-title" title="估值与财报" note={note} className="ip-owner-valuation" defaultOpen>
+    <OwnerFold id="ip-owner-valuation-title" icon={CalendarDays} title="估值与财报" note={note} className="ip-owner-valuation" defaultOpen>
       <p data-testid="ip-valuation-summary">
         股票部分按现价市值计算，白银不计入。{marks && `股价与持仓表同步（${marks.label}）。`}综合市盈率 <strong>{times(trailing.all)}</strong>
         {spx ? <>，标普 500 是 {times(spx.trailing)}，{premiumText(premiumVs(trailing.all, spx.trailing))}</> : null}；

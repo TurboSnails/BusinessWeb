@@ -2,9 +2,9 @@ import { fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter, Route, Routes, useNavigate } from 'react-router-dom'
 import { expect, it } from 'vitest'
 import { ownerMarks } from '../ownerMarks'
-import { OWNER_ENTRY, ownerPlanDocument } from '../ownerPortfolio'
+import { OWNER_ENTRY, OWNER_LINES, ownerPlanDocument } from '../ownerPortfolio'
 import { ModelTrackingView } from './ModelTrackingView'
-import { FundAllocation, OwnerSeats, OwnerKellyDetails, ObservationRoom } from './OwnerSeats'
+import { DailyDrivers, FundAllocation, OwnerSeats, OwnerKellyDetails, ObservationRoom } from './OwnerSeats'
 
 const LIST = '仓位列表'
 const seatOf = (name: string) => within(screen.getByRole('group', { name: LIST })).getAllByRole('listitem')
@@ -142,7 +142,7 @@ it('按盈亏和代码组合筛选，按偏差排序不改变资金分配，预�
   const before = screen.getByLabelText('资金分配').textContent
   fireEvent.click(screen.getByRole('button', { name: '按偏离' }))
   expect(list.querySelector('summary strong')?.textContent).toBe('加速芯片')
-  fireEvent.click(screen.getByRole('button', { name: '更多' }))
+  fireEvent.click(screen.getByRole('button', { name: '筛选与更多' }))
   fireEvent.click(screen.getByRole('button', { name: '盈利 1' }))
   expect(within(list).getAllByRole('listitem')).toHaveLength(1)
   fireEvent.change(screen.getByRole('searchbox', {name:'搜索模拟持仓'}),{target:{value:'tsm'}})
@@ -150,4 +150,23 @@ it('按盈亏和代码组合筛选，按偏差排序不改变资金分配，预�
   fireEvent.click(screen.getByRole('button', { name: '待选 1' }))
   expect(list.querySelector('summary strong')?.textContent).toBe('中概股')
   expect(screen.getByLabelText('资金分配').textContent).toBe(before)
+})
+
+it('当日拉动按盈亏从高到低排；没有报价时照实说明，不画条', () => {
+  const previousClose: Record<string, number> = { ...OWNER_ENTRY.prices, ...Object.fromEntries(OWNER_LINES.map(l => [l.code, Number(l.price)])) }
+  const prices = { ...previousClose, AVGO: previousClose.AVGO + 2, CBRS: previousClose.CBRS - 1 }
+  const marks = ownerMarks(OWNER_ENTRY, {}, { asOf: '2026-12-17 10:00:00', prices, previousClose })
+  const view = (m: typeof marks) => <MemoryRouter><ModelTrackingView doc={ownerPlanDocument()} marks={m} belowHero={rows => <DailyDrivers holdings={rows} marks={m} />} /></MemoryRouter>
+  const { unmount } = render(view(marks))
+  const panel = screen.getByRole('group', { name: '今天谁在拉动' })
+  const rows = within(panel).getAllByRole('listitem').map(r => r.textContent)
+  expect(rows).toHaveLength(8)
+  expect(rows[0]).toBe('定制芯片+$52')
+  expect(rows[7]).toBe('加速芯片−$188')
+  expect(panel.textContent).toContain('2026-12-17 · 美元')
+  unmount()
+  render(view(ownerMarks(OWNER_ENTRY, {}, null)))
+  const empty = screen.getByRole('group', { name: '今天谁在拉动' })
+  expect(within(empty).queryAllByRole('listitem')).toHaveLength(0)
+  expect(empty.textContent).toContain('等待当日报价和昨收价')
 })

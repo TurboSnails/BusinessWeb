@@ -13,6 +13,7 @@ import { isCalendarDaySymbol, priceSymbolOf, readingFromSeries, VOL_TIER_BOUNDS,
 import { DIVERSIFY_BENCHMARKS } from '../diversification'
 import { CompositionDonuts } from './CompositionDonuts'
 import { DiversificationCheck } from './DiversificationCheck'
+import { PieChart } from 'lucide-react'
 import { OwnerFold } from './OwnerFold'
 import { useFxTable, usePriceData } from './usePriceData'
 import { TableWrap } from '../../../components/ui'
@@ -299,7 +300,7 @@ export function ThemeRiskView({
       : `${top.label}占 ${top.pctText}%，${!volKnown ? '波动数据暂缺' : wild ? `${wild.label}波动档占 ${wild.pctText}%` : '没有超高波动的持仓'}`
 
   return (
-    <OwnerFold id="ip-themes-title" title="集中度" note={note} className="ip-themes">
+    <OwnerFold id="ip-themes-title" icon={PieChart} title="集中度" note={note} className="ip-themes">
       <div className="ip-composition" data-testid="ip-composition">
         <h3 className="ip-h3">持仓构成</h3>
         {pricesPending ? (

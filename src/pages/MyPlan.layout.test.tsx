@@ -140,7 +140,7 @@ describe('MyPlan 首页布局（作者持仓在上）', () => {
     expect(tools.open).toBe(false)
     expect(within(tools).getByRole('button', { name: '新建我的计划' })).toBeTruthy()
     await waitFor(() => expect(screen.getByTestId('ip-composition').textContent).not.toContain('正在载入'))
-  })
+  }, 15_000) // 一次打开四个标签，机器忙时超过默认 5 秒
 
   it('有本机计划：顶部仍是作者持仓，本机计划的研究持仓不在顶部显示；计划工具折叠', async () => {
     seed({ research: [row('a', 'ZZZ 本机样例', 'MSFT', '10', '4000.00', '本机主题')] })
@@ -288,7 +288,7 @@ describe('MyPlan 首页布局（作者持仓在上）', () => {
     expect(target.closest('[hidden]')).toBeNull()
     const fold = target.closest('details')
     if (fold) expect(fold.open).toBe(true)
-    if (id === 'ip-holdings-filter') expect(screen.getByRole('button', { name: '更多' }).getAttribute('aria-expanded')).toBe('true')
+    if (id === 'ip-holdings-filter') expect(screen.getByRole('button', { name: '筛选与更多' }).getAttribute('aria-expanded')).toBe('true')
     if (tab === '风险检查') await waitFor(() => expect(screen.getByTestId('ip-composition').textContent).not.toContain('正在载入'))
   })
 

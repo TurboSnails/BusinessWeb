@@ -23,7 +23,7 @@ import { equityShareLine, selectEquityShare } from '../features/investment-plan/
 import { usePlan } from '../features/investment-plan/usePlan'
 import ThreeMarketVotesHint from '../features/macro-posture/ThreeMarketVotesHint'
 import { PRIVACY_LOCAL, PRIVACY_OWNER_SYNCED, writeReasonLabel } from '../features/investment-plan/uiLabels'
-import { ArrowUpRight, ChevronRight, HardDrive, CalendarDays, Wallet, PieChart, FileInput } from 'lucide-react'
+import { ChevronRight, HardDrive, CalendarDays, Wallet, PieChart, FileInput } from 'lucide-react'
 import { LocalPlanHome } from '../features/investment-plan/components/LocalPlanHome'
 import '../styles/investment-plan.css'
 import '../styles/local-plan.css'
@@ -192,8 +192,8 @@ export default function MyPlan(): JSX.Element {
   )
 
   return (
-    <Page className={localView ? 'investment-plan lp-page' : 'investment-plan ip-public'}>
-      <header className={localView ? 'page-head ip-head' : 'rf rf-top hf-top'}>
+    <Page className={localView ? 'investment-plan lp-page' : 'investment-plan ip-public rf'}>
+      <header className={localView ? 'page-head ip-head' : 'rf-top hf-top'}>
         {localView && <h1 className="visually-hidden">本机计划</h1>}
         {localView ? (
           <div className="lp-heading">
@@ -218,7 +218,7 @@ export default function MyPlan(): JSX.Element {
               作者模拟组合 · 本金 {OWNER_CAPITAL_USD.toLocaleString('en-US')} 美元 · 按美东时间 {OWNER_ENTRY?.asOf ?? OWNER_START} 的报价模拟建仓 · 未执行真实交易，<span data-testid="ip-disclaimer">不构成投资建议，不承诺收益</span>
             </p>
           </div>
-          <Link className="rf-link" to="/invest/returns" title="打开本机账本的收益归因">我的收益归因 · 本机账本<ArrowUpRight size={15} aria-hidden="true" /></Link>
+          <Link className="rf-btn" to="/invest/returns" title="打开本机账本的收益归因"><PieChart className="rf-icon" aria-hidden="true" />我的收益归因 · 本机账本</Link>
         </>}
       </header>
 

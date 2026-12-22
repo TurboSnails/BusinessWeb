@@ -23,6 +23,7 @@ import {
 } from '../positionSizing'
 import { useStressCheck } from './StressSection'
 import { TableWrap } from '../../../components/ui'
+import { SlidersHorizontal } from 'lucide-react'
 import { OwnerFold } from './OwnerFold'
 
 export type SizingLine = { code: string; name: string; theme: string; label: string; target: number; kind?: 'crypto' | 'silver' }
@@ -348,7 +349,7 @@ export function PositionSizingSection({
       : `按半凯利和目标比例试算，${overText}`
 
   return (
-    <OwnerFold id="ip-sizing-title" title="仓位控制" note={note} className="ip-sizing">
+    <OwnerFold id="ip-sizing-title" icon={SlidersHorizontal} title="仓位控制" note={note} className="ip-sizing">
       <p className="ip-muted">逐只用半凯利试算，结果以各自的目标比例为限。下方另列彼得·林奇的配置作对照。</p>
 
       <div className="ip-kpis ip-sizing-kpis" data-testid="ip-sizing-kpis">
