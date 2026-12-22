@@ -1,0 +1,37 @@
+// 研究库每一项在作者最终方案（ownerPlan.ts，L-157）里的位置。档位只说历史回测，不等于要买；这里写清进没进方案。
+// 比例从 OWNER_PLAN 读，不手抄；没列出的一律是「不在方案里」。
+import { OWNER_PLAN } from '../../investment-plan/ownerPlan'
+
+export interface PlanUse { inPlan: boolean; text: string }
+
+const pct = (id: string): string => {
+  const part = OWNER_PLAN.find(p => p.id === id)
+  if (!part) throw new Error(`最终方案里找不到 ${id}`)
+  return `${part.pct}%`
+}
+
+const USE: Record<string, PlanUse> = {
+  l078: { inPlan: true, text: `规则③，占 ${pct('us-refill')}；另有 ${pct('us-hold')} 一直持有标普 500。` },
+  v22: { inPlan: true, text: '只用来定规则③的股票比例，不单独下单。' },
+  l093: { inPlan: true, text: `规则②，占 ${pct('cbond')}。` },
+  l152: { inPlan: true, text: `拆成两块：红利低波 ETF 一直持有 ${pct('cn-lowvol')}，规则④ ${pct('cn-broad')}，每年恢复一次比例。` },
+  l004: { inPlan: true, text: `规则④，占 ${pct('cn-broad')}。` },
+  l098: { inPlan: false, text: '方案里没有港股。已经持有恒指 ETF 的，可以考虑换成它。' },
+  sellmay: { inPlan: false, text: '2020 年起比一直持有少赚，好处主要来自两次大跌。' },
+}
+
+export const planUse = (rankId: string): PlanUse => USE[rankId] ?? { inPlan: false, text: '' }
+
+/** 「在最终方案里：…」或「不在最终方案里。…」 */
+export function planUseText(rankId: string): string {
+  const u = planUse(rankId)
+  return u.inPlan ? `在最终方案里：${u.text}` : `不在最终方案里。${u.text}`
+}
+
+/** 总览「各市场历史回测排名第一」每一部分现在用什么 */
+export const PLAN_BY_SLOT = {
+  us: `标普 500 一直持有 ${pct('us-hold')}，规则③ ${pct('us-refill')}（股票比例由规则①定）`,
+  cn: `红利低波 ETF 一直持有 ${pct('cn-lowvol')}，规则④ ${pct('cn-broad')}`,
+  hk: '没有配置',
+  satellite: `规则②可转债双低 ${pct('cbond')}`,
+} as const

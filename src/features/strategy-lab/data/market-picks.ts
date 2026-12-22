@@ -1,8 +1,9 @@
 // 研究库总览「各市场首选」（2026-12-16 用户要求）：每个组合部分挑 A / B 里排最前的一项（先比字母，同字母不带减号的在前，再按排名表顺序），
-// 并列出作者在用的规则和三维组合回测（L-146 美股 / L-147 A 股）的结论。
+// 并列出作者最终方案里的配置和三维组合回测（L-146 美股 / L-147 A 股）的结论。
 // 首选由 strategy-ranking.ts 自动算出，不手写；组合回测数字读 export_ui.py 导出的 JSON，不手抄。
 import { RANKING, type RankEntry, type Slot } from './strategy-ranking'
 import { gradeRank } from './grade'
+import { PLAN_BY_SLOT } from './plan-use'
 import usCombo from './multi-factor-combo-us.json'
 import execution from './multi-factor-execution-cn.json'
 import cnCombo from './multi-factor-combo-cn.json'
@@ -22,7 +23,7 @@ export interface MarketPick {
   slot: Slot
   /** 档位最高的一项；这一部分没有可用研究时为 null */
   top: RankEntry | null
-  /** 作者在用的规则（「我的策略」四条，2026-12-07 定） */
+  /** 作者最终方案里这一部分怎么配（ownerPlan.ts，2026-12-22 定） */
   mine: string
   combo: ComboResult | null
 }
@@ -36,10 +37,7 @@ export function topFor(slot: Slot): RankEntry | null {
 }
 
 const MINE: Record<Slot, string> = {
-  us: '规则 ①（v2.2 定股票比例，B−）+ ③（谷底回补 + 管理期货补位，就是上面这项）',
-  cn: '规则 ④（宽基 ETF「择时 + 只认金叉」；原研究只报各指数中位数，没法按新标准打分，在 C 档）',
-  hk: '没有在用（2026-12-07 选规则时换成了 ③）',
-  satellite: '规则 ②（可转债双低，总资金 5%–10%）',
+  ...PLAN_BY_SLOT,
   all: '',
 }
 

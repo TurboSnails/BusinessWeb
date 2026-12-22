@@ -125,6 +125,9 @@ describe('研究中页签', () => {
     }
     expect(screen.getByTestId('lab-bcard-l098').textContent).toContain('优先推荐')
     expect(screen.getByTestId('lab-bcard-l092').textContent).toContain('可疑，不推荐')
+    // 档位高不等于在方案里：每张卡写明在不在最终方案
+    expect(screen.getByTestId('lab-plan-l098').textContent).toContain('不在最终方案里')
+    expect(screen.getByTestId('lab-plan-l152').textContent).toContain('在最终方案里：拆成两块')
     const comparison = screen.getByTestId('lab-rebalance')
     expect(comparison.closest('details')).toBeNull()
     expect(comparison.textContent).toContain('每年10.17%−12.35%')
@@ -210,6 +213,9 @@ describe('研究中页签', () => {
     }
     expect(screen.getByTestId('lab-pick-mine-us').textContent).toContain('③')
     expect(screen.getByTestId('lab-pick-mine-cn').textContent).toContain('④')
+    expect(screen.getByTestId('lab-pick-mine-us').textContent).toBe('最终方案：标普 500 一直持有 40%，规则③ 40%（股票比例由规则①定）')
+    expect(screen.getByTestId('lab-pick-mine-satellite').textContent).toContain('10%')
+    expect(screen.getByTestId('lab-pick-mine-hk').textContent).toContain('没有配置')
     const us = screen.getByTestId('lab-pick-combo-us').textContent ?? ''
     expect(us).toContain('L-146')
     expect(us).toContain(`${usCombo.current.cagr.toFixed(1)}%`)

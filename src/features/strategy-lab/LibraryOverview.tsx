@@ -1,6 +1,7 @@
 import threshold from '../../../docs/research/semiannual-2026-12-16/overview.json'
 import balance from '../../../docs/research/annual-rebalance-2026-12-16/overview.json'
 import React, { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { BASKET_PLAIN, basketEntries, type Basket, type BasketEntry } from './data/library-baskets'
 import { MARKET_LABEL, SLOT_LABEL, SLOT_ORDER, type Slot } from './data/strategy-ranking'
 import { worst2008Text } from './data/objective-rescore'
@@ -9,6 +10,7 @@ import { additionalBacktest } from './data/overview-backtests'
 import { evaluation } from './data/evaluation'
 import { gapText, gradeLabel } from './data/grade'
 import { overviewCopy } from './data/overview-copy'
+import { planUse, planUseText } from './data/plan-use'
 import LowvolBroadCard from './LowvolBroadCard'
 
 const labels = { use: '优先推荐', weak: '回测好，待验证', drop: '可疑，不推荐', verify: '继续验证' }
@@ -66,6 +68,7 @@ function StrategyCard({ entry, onOpen, cn }: { entry: BasketEntry; cn: boolean; 
         </div>
       ) : <p className="lab-choice__results">暂无同口径年化和回撤</p>}
       <p className="lab-choice__reason">{reason}</p>
+      <p className="lab-choice__plan" data-in={planUse(rank.id).inPlan} data-testid={`lab-plan-${rank.id}`}>{planUseText(rank.id)}</p>
       <details className="lab-evaluation" data-testid={`evaluation-${rank.id}`} onToggle={event => {
         const panel = event.currentTarget
         // 展开后卡片独占一行，原来的按钮可能移出视口。
@@ -129,7 +132,7 @@ export default function LibraryOverview({ onOpen, onAll, onForward }: {
         <summary>各市场排名与现行策略对比</summary>
         <section className="lab-overview lab-picks" aria-labelledby="lab-picks-title" data-testid="lab-picks">
           <h2 id="lab-picks-title" className="lab-basket__title">各市场历史回测排名第一</h2>
-          <p className="lab-overview__hint">每个部分取 A / B 档里排最前的一项：先比字母，同字母不带「−」的在前。再对照你在用的规则和三维组合回测。</p>
+          <p className="lab-overview__hint">每个部分取 A / B 档里排最前的一项：先比字母，同字母不带「−」的在前。排第一只说明历史回测好，不等于要买；最终方案怎么配写在每项下面，比例见<Link to="/invest/my-rules">我的策略</Link>。</p>
           <ol className="lab-rcards lab-picks__list">
             {MARKET_PICKS.map(p => (
               <li key={p.slot} className="lab-rcard lab-pick" data-testid={`lab-pick-${p.slot}`}>
@@ -142,7 +145,7 @@ export default function LibraryOverview({ onOpen, onAll, onForward }: {
                   ) : <span className="lab-pick__name">暂无 A / B 档研究</span>}
                   {p.top ? <span className="lab-bcard__plain">{BASKET_PLAIN[p.top.id]}</span> : null}
                   {p.top && gapText(p.top) ? <span className="lab-grade__gap">证据不足：{gapText(p.top)}</span> : null}
-                  <span className="lab-pick__mine" data-testid={`lab-pick-mine-${p.slot}`}>你在用：{p.mine}</span>
+                  <span className="lab-pick__mine" data-testid={`lab-pick-mine-${p.slot}`}>最终方案：{p.mine}</span>
                   {p.combo ? <span className="lab-bcard__nums" data-testid={`lab-pick-combo-${p.slot}`}>{comboText(p.combo)}</span> : null}
                 </div>
               </li>

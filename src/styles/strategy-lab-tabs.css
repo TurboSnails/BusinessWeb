@@ -322,6 +322,8 @@ summary.lab-fails__summary:focus-visible { outline: 2px solid var(--accent-ink, 
   .lab-choice__results dd small { flex-basis: 100%; }
 }
 .lab-choice > .lab-choice__reason { color: var(--text-primary); margin-bottom: 12px; }
+.lab-choice > .lab-choice__plan { margin-bottom: 12px; padding-left: 10px; border-left: 3px solid var(--cs-line); font-size: .84rem; }
+.lab-choice > .lab-choice__plan[data-in="true"] { border-left-color: var(--decision); color: var(--text-primary); }
 .lab-choice > details { margin-top: auto; padding: 0; }
 .lab-choice > details > summary, .lab-decisions__extra > summary { cursor: pointer; padding: 6px 0; scroll-margin-top: 130px; }
 .lab-choice:has(> details[open]) { grid-column: 1 / -1; }
