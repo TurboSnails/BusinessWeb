@@ -7,8 +7,8 @@
       "fetchedAt": null
     }
   ],
-  "asOf": "2026-12-21",
-  "generatedAt": "2026-12-21T22:42:52.679Z",
+  "asOf": "2026-12-22",
+  "generatedAt": "2026-12-22T20:56:10.795Z",
   "frequency": "daily",
   "expectedLagDays": 3,
   "calendar": "cn",
@@ -450,45 +450,61 @@
         "unique_rep": 34
       },
       "notes": []
+    },
+    {
+      "d": "2026-12-22",
+      "asof": "2026-12-22",
+      "at": "2026-12-23T04:56:10+08:00",
+      "st": "success",
+      "n": {
+        "all": 70,
+        "trend_retracement": 5,
+        "new_pool": 12,
+        "t0": 33,
+        "industry": 33,
+        "broad_index": 2,
+        "unique_rep": 25
+      },
+      "notes": []
     }
   ],
   "run": {
     "last_run": {
-      "run_id": "20261222T064108",
-      "started_at": "2026-12-22T06:41:08+08:00",
+      "run_id": "20261223T045506",
+      "started_at": "2026-12-23T04:55:06+08:00",
       "trigger": "scheduled",
       "status": "success",
-      "finished_at": "2026-12-22T06:42:52+08:00",
-      "collected_on": "2026-12-22",
-      "source_as_of": "2026-12-21",
+      "finished_at": "2026-12-23T04:56:10+08:00",
+      "collected_on": "2026-12-23",
+      "source_as_of": "2026-12-22",
       "counts": {
-        "all": 84,
-        "trend_retracement": 3,
-        "new_pool": 42,
-        "t0": 38,
-        "industry": 26,
-        "broad_index": 15,
-        "unique_rep": 34
+        "all": 70,
+        "trend_retracement": 5,
+        "new_pool": 12,
+        "t0": 33,
+        "industry": 33,
+        "broad_index": 2,
+        "unique_rep": 25
       },
       "errors": 0,
       "message": null
     },
     "last_success": {
-      "run_id": "20261222T064108",
-      "started_at": "2026-12-22T06:41:08+08:00",
+      "run_id": "20261223T045506",
+      "started_at": "2026-12-23T04:55:06+08:00",
       "trigger": "scheduled",
       "status": "success",
-      "finished_at": "2026-12-22T06:42:52+08:00",
-      "collected_on": "2026-12-22",
-      "source_as_of": "2026-12-21",
+      "finished_at": "2026-12-23T04:56:10+08:00",
+      "collected_on": "2026-12-23",
+      "source_as_of": "2026-12-22",
       "counts": {
-        "all": 84,
-        "trend_retracement": 3,
-        "new_pool": 42,
-        "t0": 38,
-        "industry": 26,
-        "broad_index": 15,
-        "unique_rep": 34
+        "all": 70,
+        "trend_retracement": 5,
+        "new_pool": 12,
+        "t0": 33,
+        "industry": 33,
+        "broad_index": 2,
+        "unique_rep": 25
       },
       "errors": 0,
       "message": null
