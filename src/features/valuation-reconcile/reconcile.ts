@@ -139,8 +139,10 @@ export function reconcileValuations(inputs: ValuationSourceInput[], { price, cur
     const family = FAMILY_OF[s.kind]
     const out: ReconciledSource & { w: number } = { ...s, label: SOURCE_LABEL[s.kind], family, weight: 0, w: 0 }
     // future / undated：只列出金额，不占同族名额、不算方向、不进离散度；原研究三情景在有此类覆盖时另行保守列示（见下），不按价格推断同源
-    if (s.timing === 'future') { out.excluded = FUTURE_TEXT(s.horizon); return out }
-    if (s.timing === 'undated') { out.excluded = UNDATED_TEXT; return out }
+    // 已知不可信（待核、早于财报）的同时有期限问题时，两个原因都写出
+    const timed = (text: string): string => (s.unreliable ? `${s.unreliable}；${text}` : text)
+    if (s.timing === 'future') { out.excluded = timed(FUTURE_TEXT(s.horizon)); return out }
+    if (s.timing === 'undated') { out.excluded = timed(UNDATED_TEXT); return out }
     if ((hasFuture || hasUndated) && s.kind === 'research-scenarios') { out.excluded = SCENARIO_WITH_FUTURE_TEXT; return out }
     if (px != null) {
       out.change = s.base / px - 1

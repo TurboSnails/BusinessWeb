@@ -53,6 +53,52 @@ describe('持仓公司按最新财报复核', () => {
     }
   })
 
+  it('旧研究的指标与正文逐项留档并写明期别，今天的报价不混进存档', () => {
+    const kept: Record<string, [string, string][]> = {
+      'us:MSFT': [['一手现金流证据', '$19.639bn'], ['更早结论', '营收 +17.7%'], ['估值', '28.3×'], ['增长', '900.1 亿美元'], ['风险与证伪', '66%']],
+      'us:AVGO': [['估值', '45.4×'], ['最新季', '+85.5%'], ['质量与杠杆', '47.0%'], ['增长', '3 倍']],
+      'us:AXP': [['净核销率', '10.4%'], ['收入 / 费用同比', '+12%'], ['口径', '准备金释放']],
+      'us:GOOG': [['一手事实与口径', '$98.0bn'], ['更早结论', '16.9×'], ['TTM 营收', '$445.87bn']],
+      'us:GOOGL': [['一手事实与口径', '$98.0bn'], ['更早结论', '17.1×'], ['TTM 营收', '$445.87bn']],
+      'us:MRVL': [['最新季', '$2.74bn'], ['TTM 营收', '$9.45bn'], ['增长', '+22%']],
+      'ndx:RKLB': [['增长', '23.6 亿'], ['质量', '36.1%'], ['简介', '4,926 万']],
+      'adr:TSM': [['原件财务核读', 'NT$1,270.38bn'], ['待补证据', 'ROIC'], ['证券单位', '1 ADS = 5 股']],
+    }
+    for (const [key, rows] of Object.entries(kept)) {
+      const archive = pages.get(key)!.metrics.filter(([label]) => label.startsWith('上轮存档·'))
+      for (const [label, value] of rows) {
+        expect(archive.some(([k, v]) => k.startsWith(`上轮存档·${label}`) && v.includes(value)), `${key} ${label} ${value}`).toBe(true)
+      }
+      for (const [k, v] of archive) {
+        expect(`${k}${v}`, `${key} ${k} 要写明期别`).toMatch(/\d{4}-\d{2}-\d{2}/)
+        expect(v, `${key} ${k}`).not.toContain('供应商最后报价')
+      }
+      expect(new Set(archive.map(([k]) => k)).size, key).toBe(archive.length)
+    }
+    expect(pages.get('adr:TSM')!.previousReport).toBe('research/adr-2026-10-07/TSM.html')
+  })
+
+  it('上轮评级留档；评级变了的写出原因', () => {
+    for (const study of studies) {
+      if (study.key === 'adr:CBRS') continue
+      const c = pages.get(study.key)!
+      const old = metric(c, '上轮评级存档')
+      expect(old, study.key).toBeTruthy()
+      if (old !== c.rating) expect(metric(c, '与原研究的差异'), study.key).toMatch(/评级由「.+」(下调|上调|改)为「.+」：/)
+    }
+    expect(metric(pages.get('us:AVGO')!, '上轮评级存档')).toContain('条件关注')
+  })
+
+  it('CBRS 的倍数按 GAAP 对 GAAP 计算，三倍目标落在基准与乐观之间', () => {
+    const { cases } = studies.find(s => s.key === 'adr:CBRS')!.model
+    const gaap2026 = 5.843 + 3.2 * (5.843 / 6.3) // 前三季实际 + 四季度核心指引中值按前三季比例折算
+    const revenue = cases.map(c => Number(c.assumption.match(/收入 (\d+) 亿/)![1]))
+    expect(revenue.map(v => (v / gaap2026).toFixed(1))).toEqual(['1.7', '2.6', '3.3'])
+    expect(cases[1].assumption).toContain('2.6 倍')
+    expect(cases[2].assumption).toContain('3.3 倍')
+    expect(cases[2].assumption).not.toContain('基本兑现')
+  })
+
   it('每家至少两份一手来源，日期不晚于复核日，报告里有对应段落', () => {
     const report = readFileSync('public/research/holdings-refresh-2026-12-22/index.html', 'utf8')
     for (const study of studies) {

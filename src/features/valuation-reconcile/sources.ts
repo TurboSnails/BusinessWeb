@@ -29,6 +29,8 @@ export interface CompanySourceInputs {
   scenariosKind?: 'research-scenarios' | 'note-scenarios'
   /** 情景行的补充说明（如 2:1 研究门槛） */
   scenariosDetail?: string
+  /** 研究估值与 scenarios 是同一套数：只列一行，写明研究日期 */
+  scenariosSameAsValuation?: boolean
   autoDcf?: AutoDcfLike
   dcfRecord?: DcfRecordLike
   workbench?: WorkbenchLike
@@ -51,7 +53,7 @@ export function companyValuationSources(input: CompanySourceInputs): ValuationSo
     out.push({
       kind: 'research-valuation', base: v.value.base, low: v.value.low, high: v.value.high, currency: v.currency, asOf: day(v.asOf),
       unreliable: input.valuationUnreliable ? `待核（${input.valuationUnreliable}），不计权` : null,
-      detail: v.value.primaryMethod ? `方法 ${v.value.primaryMethod}` : undefined,
+      detail: [v.value.primaryMethod && `方法 ${v.value.primaryMethod}`, input.scenariosSameAsValuation && `即页面三情景，研究日期 ${day(input.scenariosAsOf) ?? '缺失'}`].filter(Boolean).join('；') || undefined,
       ...(v.value.kind === 'future' ? { timing: 'future' as const, horizon: v.value.date ?? null } : v.value.kind === 'undated' ? { timing: 'undated' as const } : {}),
     })
   }
@@ -59,7 +61,8 @@ export function companyValuationSources(input: CompanySourceInputs): ValuationSo
   const pick = (re: RegExp) => scen.find(s => re.test(s.name))
   const base = pick(NAME.base)
   const baseValue = base ? scenarioPoint(base.price) : null
-  if (base && isPos(baseValue) && base.price.currency) {
+  const listed = !!input.scenariosSameAsValuation && out.length > 0
+  if (!listed && base && isPos(baseValue) && base.price.currency) {
     const bear = pick(NAME.bear), bull = pick(NAME.bull)
     out.push({ kind: input.scenariosKind ?? 'research-scenarios', base: baseValue, low: bear ? scenarioPoint(bear.price) : null, high: bull ? scenarioPoint(bull.price) : null, currency: base.price.currency, asOf: day(input.scenariosAsOf), ...(input.scenariosDetail ? { detail: input.scenariosDetail } : {}) })
   }

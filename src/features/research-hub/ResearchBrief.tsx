@@ -7,6 +7,8 @@ import './researchBrief.css'
 type BriefProps = {
   market: Company['market']
   researchDate?: string
+  /** 全页只有一套情景：写「研究日」，不称「原研究」 */
+  oneSet?: boolean
   priceDate?: string
   unverified: boolean
   valuation?: Pick<NonNullable<Company['valuation']>, 'status' | 'value' | 'asOf'>
@@ -32,14 +34,14 @@ function jump(id: string) {
   target.scrollIntoView?.({ block: 'start' })
 }
 
-export function ResearchBrief({ market, researchDate, priceDate, unverified, valuation, decision, localError, today }: BriefProps) {
+export function ResearchBrief({ market, researchDate, oneSet, priceDate, unverified, valuation, decision, localError, today }: BriefProps) {
   const [open, setOpen] = useState(false)
   return (
     <section className="cd-brief" aria-label="个股研究导航">
       <dl>
-        <div><dt>原研究日</dt><dd>{researchDate || '日期待核'}</dd></div>
+        <div><dt>{oneSet ? '研究日' : '原研究日'}</dt><dd>{researchDate || '日期待核'}</dd></div>
         <div><dt>行情日</dt><dd>{priceDate || '日期待核'}{unverified && ' · 交易状态待核'}</dd></div>
-        <div><dt>综合估值日</dt><dd>{valuation?.asOf || '暂无记录'}</dd></div>
+        <div><dt>{oneSet ? '估值计算日' : '综合估值日'}</dt><dd>{valuation?.asOf || '暂无记录'}</dd></div>
         <div><dt>估值期限</dt><dd>{horizon(valuation)}</dd></div>
       </dl>
       <nav aria-label="研究资料快捷入口">
