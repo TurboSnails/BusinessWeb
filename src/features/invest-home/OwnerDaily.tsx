@@ -1,58 +1,72 @@
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, Wallet } from 'lucide-react'
-import { MID_MONTH_NOTE, monthEndHeadline, type MonthEnd } from '../invest-desk/decisionMonthEnd'
+import { ChevronRight } from 'lucide-react'
 import type { officialPlan } from '../invest-desk/decision'
 import { ProfitValue } from '../investment-plan/components/ProfitValue'
-import { tone } from '../investment-plan/components/profitFormat'
-import { ownerTargetShares } from '../investment-plan/components/OwnerRulesCard'
-import { driftText, EARNINGS_WINDOW, SEAT_CAP_PCT, type Calendar, type OwnerBook, type Report } from './ownerModel'
+import type { Profit } from '../investment-plan/ownerProfit'
+import { EARNINGS_WINDOW, SEAT_CAP_PCT, signed, type Calendar, type OwnerBook, type Report, type Seat } from './ownerModel'
 
 type Plan = ReturnType<typeof officialPlan>
 const NO_MARK = { loading: '正在读取行情…', missing: '行情暂缺，暂不判断。', stale: '行情已过期，暂不判断。' }
 
-function RuleActions({ plan, monthEnd, cap }: { plan: Plan; monthEnd: MonthEnd | null; cap: number }) {
-  const { stocks } = ownerTargetShares()
-  const change = monthEnd?.status === 'change' ? monthEnd : null
-  return <ul>
-    <li><b>①美股股票比例</b>{plan
-      ? <>本月按正式档 {plan.target}% 执行，月中不调。{plan.review && `${plan.review} 复核。`}</>
-      : '正式档位暂缺，先不判断。'}</li>
-    {change && plan && <li><b>{monthEndHeadline(change, cap)}</b>定档后再对照模拟股票目标 {stocks}%。{MID_MONTH_NOTE}</li>}
-    <li><b>②③④</b>仅观察，未建仓，模拟组合本月没有对应动作。</li>
-  </ul>
+function ProfitCell({ label, profit }: { label: string; profit: Profit | null }) {
+  const tone = !profit || Math.abs(profit.amount) < 1e-9 ? undefined : profit.amount > 0 ? 'rf-up' : 'rf-down'
+  return <div><dt className="rf-sub">{label}</dt><dd className={tone}><ProfitValue profit={profit}/></dd></div>
 }
 
-export function OwnerDaily({ book, calendar, reports, plan, monthEnd, cap }: {
-  book: OwnerBook; calendar: Calendar; reports: Report[]; plan: Plan; monthEnd: MonthEnd | null; cap: number
+/** 细条：深色为当前占比，竖线为目标 */
+function DriftBar({ seat, scale }: { seat: Seat; scale: number }) {
+  const at = (value: number) => (value / scale * 100).toFixed(1) + '%'
+  return <li>
+    <div><b>{seat.label}</b><span>{seat.actual.toFixed(2)}% · 目标 {seat.target}% · 偏离 {signed(seat.drift)}</span></div>
+    <svg className="dr-bar" width="100%" height="10" aria-hidden="true">
+      <rect className="dr-bar__track" y="4" width="100%" height="2"/>
+      <rect className="dr-bar__fill" y="4" width={at(seat.actual)} height="2"/>
+      <rect className="dr-bar__mark" x={at(seat.target)} width="1.5" height="10"/>
+    </svg>
+  </li>
+}
+
+function Earnings({ calendar }: { calendar: Calendar }) {
+  if (calendar.status !== 'ready') return <p>{calendar.status === 'loading' ? '正在读取财报日历…' : '财报日历缺失或过期，请到公司官网核对。'}</p>
+  const { soon, next, unknown } = calendar
+  return <>
+    {soon.length ? <ul>{soon.map(r => <li key={r.code}>{r.name} {r.date}{r.estimate && '（预计）'} · {r.days ? r.days + ' 天后' : '今天'}</li>)}</ul>
+      : <p>没有已知日期的持仓财报。{next && `最近一次是${next.name}，${next.date}${next.estimate ? '（预计）' : ''}。`}</p>}
+    {unknown.length > 0 && <p>日期待公布：{unknown.join('、')}。</p>}
+  </>
+}
+
+export function OwnerDaily({ book, calendar, reports, plan, loading = false }: {
+  book: OwnerBook; calendar: Calendar; reports: Report[]; plan: Plan
+  /** 正式档位还在读取 */
+  loading?: boolean
 }) {
   const waiting = book.status === 'ready' ? null : NO_MARK[book.status]
-  return <section className="dc-local dc-owner" aria-label="作者模拟组合">
-    <div className="dc-title"><h2><Wallet size={19}/>作者模拟组合</h2>
-      <Link to="/invest/my-plan">我的持仓 <ArrowUpRight size={15}/></Link></div>
-    <dl className="dc-owner__profit">
-      <div><dt>当日盈亏</dt><dd className={tone(book.daily?.amount)}><ProfitValue profit={book.daily}/></dd></div>
-      <div><dt>累计盈亏</dt><dd className={tone(book.cumulative?.amount)}><ProfitValue profit={book.cumulative}/></dd></div>
-    </dl>
-    <small>模拟持仓，非实盘。{book.label}</small>
-    <div className="dc-owner__grid">
-      <div><h3>偏离目标最多</h3>
-        {waiting ? <p>{waiting}</p> : <ul>{book.seats.slice(0, 3).map(seat =>
-          <li key={seat.label}><b>{seat.label}</b>{driftText(seat)}</li>)}</ul>}
-      </div>
-      <div><h3>超过单仓上限 {SEAT_CAP_PCT}%</h3>
-        {waiting ? <p>{waiting}</p> : book.over.length ? <ul>{book.over.map(seat =>
-          <li key={seat.label}><b>{seat.label}</b>{seat.actual.toFixed(2)}%（{seat.codes.join('、')}）</li>)}</ul> : <p>没有仓位超过上限。</p>}
-      </div>
-      <div><h3>未来 {EARNINGS_WINDOW} 天财报</h3>
-        {calendar.status !== 'ready' ? <p>{calendar.status === 'loading' ? '正在读取财报日历…' : '财报日历缺失或过期，请到公司官网核对。'}</p> : <>
-          {calendar.soon.length ? <ul>{calendar.soon.map(r =>
-            <li key={r.code}><b>{r.name}</b>{r.date}{r.estimate && '（预计）'} · {r.days ? r.days + ' 天后' : '今天'}</li>)}</ul>
-            : <p>没有已知日期的持仓财报。{calendar.next && `最近一次是${calendar.next.name}，${calendar.next.date}${calendar.next.estimate ? '（预计）' : ''}。`}</p>}
-          {!!calendar.unknown.length && <p>日期待公布：{calendar.unknown.join('、')}。</p>}
-        </>}
-        {!!reports.length && <p>最近已披露：{reports.map(r => `${r.name} ${r.date}`).join('、')}。<Link to="/invest/my-plan#ip-owner-books-title">对照持仓依据</Link></p>}
-      </div>
-      <div><h3>本月规则动作</h3><RuleActions plan={plan} monthEnd={monthEnd} cap={cap}/></div>
-    </div>
-  </section>
+  const seats = book.seats.slice(0, 3)
+  const scale = Math.max(18, ...seats.map(s => Math.max(s.actual, s.target) * 1.1))
+  return <div className="rf-section dr-two">
+    <section aria-label="作者模拟组合">
+      <div className="rf-head"><h2 className="rf-h2">模拟组合</h2>
+        <Link className="rf-link" to="/invest/my-plan">我的持仓<ChevronRight size={15} aria-hidden="true"/></Link></div>
+      <p className="rf-sub">作者模拟持仓，非实盘{book.label && ' · ' + book.label}</p>
+      <dl className="rf-pair dr-profit">
+        <ProfitCell label="当日盈亏" profit={book.daily}/>
+        <ProfitCell label="累计盈亏" profit={book.cumulative}/>
+      </dl>
+      <h3>偏离目标最多<small>偏离单位：百分点</small></h3>
+      {waiting ? <p>{waiting}</p> : <ul className="dr-drift">{seats.map(seat => <DriftBar key={seat.label} seat={seat} scale={scale}/>)}</ul>}
+      <h3>超过单仓上限 {SEAT_CAP_PCT}%</h3>
+      <p>{waiting ?? (book.over.length ? book.over.map(s => s.label).join('、') + '，占比见上方事项。' : '没有仓位超过上限。')}</p>
+    </section>
+    <section className="dr-rules" aria-label="本月规则">
+      <div className="rf-head"><h2 className="rf-h2">本月规则</h2></div>
+      <div className="rf-row"><h3>①美股股票比例</h3><p>{plan
+        ? `本月按正式档 ${plan.target}% 执行，月中不调${plan.review ? `，${plan.review} 复核` : ''}。`
+        : loading ? '核对正式档位中…' : '正式档位暂缺，先不判断。'}</p></div>
+      <div className="rf-row"><h3>②可转债双低　③管理期货 / 谷底回补　④A 股 ETF 择时</h3><p>仅观察，未建仓，模拟组合本月没有对应动作。</p></div>
+      <div className="rf-row"><h3>未来 {EARNINGS_WINDOW} 天财报</h3><Earnings calendar={calendar}/></div>
+      {reports.length > 0 && <div className="rf-row"><h3>最近已披露</h3>
+        <p>{reports.map(r => `${r.name} ${r.date}`).join('、')}。<Link className="rf-link" to="/invest/my-plan#ip-owner-books-title">对照持仓依据</Link></p></div>}
+    </section>
+  </div>
 }

@@ -69,7 +69,9 @@ export function marketFocus(board: Board) {
 
 /** 每日页的一行：QQQ 回撤提醒触发时排在六维读数之前，其余沿用 marketFocus */
 export function dailyFocus(board: Board, qqq?: QqqRiskState | null) {
-  const focus = marketFocus(board)
+  const found = marketFocus(board)
+  // 状态已单独成列，说明里不再重复；负号与全站一致
+  const focus = { ...found, fact: found.fact.replace(' -', ' −'), action: found.action.replace(/^(宽度过半|未过半)，/, '') }
   const reading = board.readings.find(r => r.id === focus.dimension)
   const state = reading ? signalOf(reading, board).status : toneNames[focus.tone]
   if (board.market !== 'qqq') return { ...focus, state, note: null }

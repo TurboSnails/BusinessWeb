@@ -15,14 +15,17 @@ export type LoadedStrategy = Awaited<ReturnType<typeof loadCombinedStrategyDatas
 /** 月内标普收盘距今超过这么多自然日就不下结论（够跨过长周末） */
 const MAX_CLOSE_AGE = 5
 
+/** 均线条件的触发线：看剩余交易日的均价，不是单日收盘 */
+export type TriggerLine = { close: number; threshold: number; remaining: number }
+
 export type MonthEnd =
   | { status: 'unknown'; reason: string }
   /** 月初还没有首个收盘，属正常情况 */
   | { status: 'pending' }
   | { status: 'closed'; asOf: string }
   /** offset：宏观预估与均线条件一升一降正好抵消时的说明 */
-  | { status: 'steady'; asOf: string; remaining: number; offset: string | null }
-  | { status: 'change'; direction: 'down' | 'up'; from: TierId; to: TierId; asOf: string; remaining: number; condition: string }
+  | { status: 'steady'; asOf: string; remaining: number; offset: string | null; line?: TriggerLine | null }
+  | { status: 'change'; direction: 'down' | 'up'; from: TierId; to: TierId; asOf: string; remaining: number; condition: string; line?: TriggerLine | null }
 
 const shift = (tier: TierId, by: 1 | -1): TierId => TIER_ORDER_DEFENSE_LEFT[TIER_ORDER_DEFENSE_LEFT.indexOf(tier) + by] ?? tier
 const rank = (tier: TierId) => TIER_ORDER_DEFENSE_LEFT.indexOf(tier)
@@ -62,6 +65,8 @@ export function monthEndOutlook(file: CompositeFile | null | undefined, official
 
   const line = mtd.threshold
     ? `剩余 ${remaining} 个交易日标普均价低于 ${points(mtd.threshold)} 点就会触发，最新收盘 ${points(mtd.lastClose.value)} 点。` : ''
+  // 只有文字里写了触发点位时才给位置图
+  const trigger = watch?.close && mtd.threshold ? { close: mtd.lastClose.value, threshold: mtd.threshold, remaining } : null
   let average = ''
   if (watch?.close) {
     average = (mtd.below ? '本月至今标普均价已低于 10 个月均线。' : '标普均价接近 10 个月均线。') + line
@@ -71,8 +76,8 @@ export function monthEndOutlook(file: CompositeFile | null | undefined, official
     if (macro) average += `若再次跌破，则为${TIER_LABEL[estimate]}。`
   } else average = `剩余 ${remaining} 个交易日内还可能变化。`
 
-  if (to === official) return { status: 'steady', asOf, remaining, offset: macro ? `${macro}${average}两项抵消时，月底仍为${TIER_LABEL[official]}。` : null }
-  return { status: 'change', direction: rank(to) < rank(official) ? 'down' : 'up', from: official, to, asOf, remaining, condition: macro + average }
+  if (to === official) return { status: 'steady', asOf, remaining, offset: macro ? `${macro}${average}两项抵消时，月底仍为${TIER_LABEL[official]}。` : null, line: trigger }
+  return { status: 'change', direction: rank(to) < rank(official) ? 'down' : 'up', from: official, to, asOf, remaining, condition: macro + average, line: trigger }
 }
 
 /** 「月底可能从 85% 调到 70%」；cap 为自设美股上限（%） */

@@ -30,6 +30,7 @@ describe('月底换档提示', () => {
     expect(monthEndHeadline(out)).toBe('月底可能从 85% 调到 70%')
     expect(monthEndHeadline(out, 60)).toBe('月底可能从 51% 调到 42%')
     expect(out.condition).toContain('剩余 7 个交易日标普均价低于 7,768 点')
+    expect(out.line).toEqual({ close: 7349.2, threshold: 7767.5, remaining: 7 })
     expect(tacticalWatch(f)!.text).toContain('中性（股票 70%）')
   })
 
@@ -41,7 +42,7 @@ describe('月底换档提示', () => {
   it('月中预估档高于正式档、或均线条件解除时提示升档', () => {
     const calm = { ...MTD, below: false, threshold: 6000 }
     const higher = file(x => { x.current.final.tier = 'offense'; x.current.tactical.mtd = calm })
-    expect(monthEndOutlook(higher, 'lean-offense', NOW)).toMatchObject({ status: 'change', direction: 'up', to: 'offense' })
+    expect(monthEndOutlook(higher, 'lean-offense', NOW)).toMatchObject({ status: 'change', direction: 'up', to: 'offense', line: null })
     const recovering = file(x => {
       x.current.final.tier = 'neutral'; x.current.driver = 'tactical'; x.current.tactical.below = true; x.current.tactical.mtd = calm
     })
