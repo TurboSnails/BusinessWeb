@@ -9,6 +9,8 @@ import type { PlanDocument } from '../types'
 import { checkDrawdownLine, type DrawdownLineCheck, type StressResult } from '../../plan/stressTest'
 import { usePriceData, type PriceData } from './usePriceData'
 import { TableWrap } from '../../../components/ui'
+import { Activity } from 'lucide-react'
+import { OwnerFold } from './OwnerFold'
 
 const signed = (n: number | null): string => (n == null ? '—' : `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n * 100).toFixed(1)}%`)
 
@@ -59,14 +61,24 @@ export function useStressCheck(doc: PlanDocument, drawdownLine?: number): { stre
   return { stress, line, prices }
 }
 
-export function StressSection({ doc, title, drawdownLine }: { doc: PlanDocument; title?: React.ReactNode; drawdownLine?: number }): JSX.Element | null {
+export function StressSection({ doc, title, drawdownLine, fold }: {
+  doc: PlanDocument
+  title?: React.ReactNode
+  drawdownLine?: number
+  /** 收成一行标题加结论（我的持仓）；不给就照原样平铺（本机计划） */
+  fold?: { id: string; title: string }
+}): JSX.Element | null {
   const { stress, line, prices } = useStressCheck(doc, drawdownLine)
   if (!stress) return null
   const alwaysProxied = new Set(stress.proxied.map(p => p.name))
   const worst = stress.results.reduce((w, r, i) => ((r.maxDrawdown ?? 0) > (stress.results[w].maxDrawdown ?? 0) ? i : w), 0)
   const rough = stress.betas.filter(b => b.basis !== 'estimated')
   title ??= <h3 className="ip-h3">如果历史重演：按当前金额放回过去的危机</h3>
-  return (
+  const deepest = stress.results[worst]
+  const note = prices.status === 'loading' ? '正在载入历史价格…'
+    : deepest?.maxDrawdown == null ? '历史价格不足，暂时算不出'
+      : `放回「${deepest.scenario.name}」，最大回撤约 ${drop(deepest.maxDrawdown)}${prices.status === 'error' ? '；价格没有载入，按宽基近似' : ''}`
+  const body = (
     <div className="ip-stress">
       {title}
       <p className="ip-muted">期初按金额买入、窗口内不再平衡；当时还没有价格的个股，按所在市场的宽基近似，并按它平时比宽基波动大多少来放大。历史回放不是预测，也不是最坏情形。</p>
@@ -151,4 +163,5 @@ export function StressSection({ doc, title, drawdownLine }: { doc: PlanDocument;
       </details>
     </div>
   )
+  return fold ? <OwnerFold id={fold.id} icon={Activity} title={fold.title} note={note} className="ip-owner-stress" defaultOpen>{body}</OwnerFold> : body
 }

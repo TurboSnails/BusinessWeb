@@ -350,22 +350,6 @@
 
 /* 组合跟踪 */
 .investment-plan .ip-track { margin: 4px 0; --ip-line-portfolio: var(--accent); --ip-line-qqq: var(--accent-warm); --ip-line-spy: var(--system-gray); }
-.investment-plan .ip-track-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 16px; }
-.investment-plan .ip-track-controls .ip-field { margin: 6px 0; }
-.investment-plan .ip-seg { display: inline-flex; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); overflow: hidden; margin: 6px 0; }
-.investment-plan .ip-seg button {
-  min-height: 44px;
-  padding: 6px 12px;
-  border: 0;
-  background: var(--bg-card);
-  color: var(--text-primary);
-  font: inherit;
-  font-size: 0.9rem;
-  cursor: pointer;
-}
-.investment-plan .ip-seg button + button { border-left: 1px solid var(--border-subtle); }
-.investment-plan .ip-seg button[aria-pressed='true'] { background: var(--accent-soft); color: var(--accent-ink); font-weight: 650; }
-.investment-plan .ip-seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .investment-plan .ip-track-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5em, 1fr)); gap: 8px; margin: 10px 0; }
 .investment-plan .ip-track-card { display: grid; gap: 2px; padding: 8px 10px; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); min-width: 0; }
 .investment-plan .ip-track-card span { color: var(--text-secondary); font-size: 0.82rem; }
@@ -411,8 +395,7 @@
 .investment-plan .ip-track-tip[data-side='left'] { transform: translateX(calc(-100% - 12px)); }
 .investment-plan .ip-track-tip time { font-weight: 700; }
 .investment-plan .ip-track-read { display: block; }
-.investment-plan .ip-track-read::before,
-.investment-plan .ip-track-legend li::before {
+.investment-plan .ip-track-read::before{
   content: '';
   display: inline-block;
   width: 10px;
@@ -426,7 +409,6 @@
 .investment-plan [data-series='SPY'] { --ip-line: var(--ip-line-spy); }
 .investment-plan .ip-track-readout { margin: 4px 0; font-size: 0.84rem; display: flex; flex-wrap: wrap; gap: 4px 12px; font-variant-numeric: tabular-nums; }
 .investment-plan .ip-track-readout .ip-track-read { display: inline; }
-.investment-plan .ip-track-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 8px; padding: 0; list-style: none; font-size: 0.84rem; color: var(--text-secondary); }
 .investment-plan .ip-track-table td.is-up { color: var(--up-ink); }
 .investment-plan .ip-track-table td.is-down { color: var(--down-ink); }
 .investment-plan .ip-sort {
@@ -484,15 +466,10 @@
 
 /* 首页：持仓优先，计划工具收在最下方 */
 .investment-plan .ip-disclaimer-line { margin: -8px 0 16px; }
-.investment-plan .ip-holdings { margin: 8px 0 20px; scroll-margin-top: 72px; }
-.investment-plan .ip-holdings .ip-track { margin-top: 0; }
-.investment-plan .ip-holdings .ip-track > .ip-h3:first-child { margin-top: 4px; }
 .investment-plan .ip-tools { margin-top: 28px; }
 .investment-plan .ip-tools > summary { font-size: 1.02rem; }
 .investment-plan .ip-tools .ip-home-first { margin-top: 8px; }
 .investment-plan .ip-details .ip-details { margin: 12px 0; padding: 8px 12px; }
-.investment-plan .ip-holdings + .ip-themes { margin-top: 24px; }
-.investment-plan .ip-themes + .ip-owner-stress { margin-top: 24px; }
 /* 成本与盈亏表 6 列：窄屏在表内横滑，不把名称列挤成一字一行 */
 .investment-plan .ip-pnl-table { min-width: 34em; }
 @media (max-width: 480px) {
@@ -510,36 +487,14 @@
 .investment-plan .ip-kpi small { color: var(--text-secondary); font-size: 0.76rem; line-height: 1.5; font-variant-numeric: tabular-nums; }
 .investment-plan .ip-kpi .is-up { color: var(--up-ink); }
 .investment-plan .ip-kpi .is-down { color: var(--down-ink); }
-.investment-plan .ip-kpi--lead {
-  background: color-mix(in srgb, var(--accent-soft) 50%, var(--bg-card));
-  border-color: color-mix(in srgb, var(--accent) 26%, var(--bg-card));
-}
-.investment-plan .ip-kpi--lead strong { font-size: 1.45rem; }
-.investment-plan .ip-profit-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 12px 0 22px; gap: 10px; }
-.investment-plan .ip-profit-summary .ip-kpi { padding: 16px 18px; gap: 6px; }
-.investment-plan .ip-profit-summary strong { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
 .investment-plan .ip-holdings-table .ip-profit span { display: inline-grid; white-space: nowrap; font-weight: 600; font-variant-numeric: tabular-nums; }
 .investment-plan .ip-holdings-table .ip-profit em { font-size: .77rem; line-height: 1.35; font-style: normal; font-weight: 450; }
 @media (max-width: 740px) {
-  .investment-plan .ip-profit-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px; }
-  .investment-plan .ip-profit-summary .ip-kpi { padding: 10px; gap: 3px; }
-  .investment-plan .ip-profit-summary .ip-kpi:first-child {
-    grid-template-columns: 1fr auto;
-    align-items: center;
-  }
-  .investment-plan .ip-profit-summary .ip-kpi:first-child small { grid-column: 1 / -1; }
-  .investment-plan .ip-profit-summary { margin: 6px 0 10px; }
-  .investment-plan .ip-holdings .owner-seats { margin-top: 6px; }
   .investment-plan .ip-head:has(+ .ip-disclaimer-line) p { font-size: .86rem; line-height: 1.55; }
   .investment-plan .ip-disclaimer-line { margin-bottom: 6px; font-size: .78rem; }
-  .investment-plan .ip-profit-summary .ip-kpi:first-child { grid-column: 1 / -1; }
-  .investment-plan .ip-profit-summary .ip-kpi:not(:first-child) strong { flex-direction: column; font-size: clamp(1rem, 5vw, 1.25rem); }
-  .investment-plan .ip-profit-summary .ip-kpi small { font-size: .72rem; }
 }
 .investment-plan .ip-kpis[data-waiting='true'] .ip-kpi:not(.ip-kpi--lead):not(:nth-last-child(-n + 2)) strong { color: var(--text-secondary); }
-.investment-plan .ip-track-meta { margin: 0 0 4px; font-size: 0.82rem; font-variant-numeric: tabular-nums; }
 .investment-plan .ip-track-wait { margin: 6px 0 4px; padding: 10px 12px; border: 1px dashed var(--border-subtle); border-radius: var(--radius-md); }
-.investment-plan .ip-field--inline { grid-template-columns: auto auto; align-items: center; gap: 8px; }
 
 .investment-plan .ip-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 16px 0 4px; scroll-margin-top: 72px; }
 .investment-plan .ip-filter:focus { outline: none; }
@@ -599,7 +554,6 @@
 .investment-plan .ip-holdings-table tr.is-cash th .ip-holding-name { color: var(--text-primary); font-weight: 650; }
 .investment-plan .ip-holdings-table tfoot th,
 .investment-plan .ip-holdings-table tfoot td { font-weight: 650; border-bottom: 0; border-top: 2px solid var(--border-subtle); }
-.investment-plan .ip-filter-reset { margin: 0 0 8px; }
 
 .investment-plan .ip-note { margin: 2px 0 10px; font-size: 0.84rem; color: var(--text-secondary); }
 .investment-plan .ip-note > summary {
@@ -617,7 +571,6 @@
 
 @media (max-width: 640px) {
   .investment-plan .ip-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .investment-plan .ip-kpi--lead strong { font-size: 1.25rem; }
   /* 持仓表、主题表：卡片里两列排「列名 数值」，比一行一格短一半 */
   .investment-plan .ip-compact-cards.ip-stack-table tfoot { display: block; }
   .investment-plan .ip-holdings-table tfoot th,
@@ -730,7 +683,6 @@
 
 
 /* 仓位控制建议（作者持仓区，压力测试之后）：桌面表 + 手机卡片，窄屏不撑破页面 */
-.investment-plan .ip-owner-stress + .ip-sizing { margin-top: 24px; }
 .investment-plan .ip-tools-hint { margin-left: 4px; color: var(--accent-ink); font-size: 0.88rem; }
 .investment-plan .ip-sizing-kpis { margin: 10px 0 14px; }
 .investment-plan .ip-sizing-kpis .ip-kpi strong { font-size: 0.98rem; }
@@ -880,10 +832,6 @@
   }
 }
 
-/* 作者持仓 · 按新目标评估（2026-12-06） */
-.investment-plan .ip-themes + .ip-owner-valuation,
-.investment-plan .ip-owner-valuation + .ip-owner-books,
-.investment-plan .ip-owner-books + .ip-owner-objective { margin-top: 24px; }
 /* 两本账 */
 .investment-plan .ip-books-table th[scope='row'] { white-space: nowrap; }
 .investment-plan .ip-books-table .ip-code { font-weight: 700; margin-right: 6px; }
@@ -899,11 +847,9 @@
 .investment-plan .ip-books-report { margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--border-subtle); font-size: 0.92em; }
 .investment-plan .ip-book-tag { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 0.8rem; white-space: nowrap; background: var(--bg-secondary); }
 .investment-plan .ip-book-tag.is-swing { background: var(--accent-soft); color: var(--accent); font-weight: 650; }
-.investment-plan .ip-books-over { color: var(--up-ink); }
 /* 加仓前检查清单（我的策略页） */
 .investment-plan.ip-rules-page .ip-rules-todo + .ip-buy-checklist,
 .investment-plan.ip-rules-page .ip-buy-checklist + .ip-owner-rules { margin-top: 28px; }
-.investment-plan .ip-holdings + .ip-owner-rules { margin-top: 24px; }
 /* 持仓表、估值表的公司名链到站内公司页 */
 .investment-plan a.ip-holding-link { color: inherit; text-decoration: none; }
 .investment-plan a.ip-holding-link .ip-code { color: var(--accent); }
@@ -923,7 +869,6 @@
 .investment-plan .ip-valuation-table .ip-val-rich { font-weight: 650; }
 .investment-plan .ip-valuation-table .ip-val-cheap { color: var(--accent); font-weight: 650; }
 .investment-plan .ip-valuation-table td.ip-val-soon { font-weight: 650; }
-.investment-plan .ip-owner-rules + .ip-themes { margin-top: 24px; }
 .investment-plan .ip-rules { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; }
 .investment-plan .ip-rules > li { border-top: 1px solid var(--border-subtle); padding-top: 4px; }
 .investment-plan.ip-rules-page .ip-rules { gap: 16px; }
@@ -941,8 +886,6 @@
 }
 .ip-rules-page .ip-rules .ip-h3 { margin-top: 0; }
 .investment-plan .ip-rules p { margin: 4px 0; line-height: 1.7; }
-.investment-plan .ip-themes + .ip-owner-objective,
-.investment-plan .ip-owner-objective + .ip-owner-stress { margin-top: 24px; }
 .investment-plan .ip-owner-objective th small { display: block; font-weight: 400; color: var(--text-secondary); }
 
 /* /invest/my-rules「我的策略」：这个月要做什么 + 每条规则 */

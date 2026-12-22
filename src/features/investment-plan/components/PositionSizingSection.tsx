@@ -23,6 +23,8 @@ import {
 } from '../positionSizing'
 import { useStressCheck } from './StressSection'
 import { TableWrap } from '../../../components/ui'
+import { SlidersHorizontal } from 'lucide-react'
+import { OwnerFold } from './OwnerFold'
 
 export type SizingLine = { code: string; name: string; theme: string; label: string; target: number; kind?: 'crypto' | 'silver' }
 
@@ -341,11 +343,13 @@ export function PositionSizingSection({
     )
   }
 
+  const overText = `${sized.rows.length} 只里有 ${overCount} 只高于建议上限`
+  const note = research === undefined ? '正在载入研究情景…'
+    : research === null ? `公司研究数据没有载入，暂按目标比例核对：${overText}`
+      : `按半凯利和目标比例试算，${overText}`
+
   return (
-    <section className="ip-sizing" aria-labelledby="ip-sizing-title">
-      <h2 id="ip-sizing-title" className="ip-h2">
-        仓位控制建议
-      </h2>
+    <OwnerFold id="ip-sizing-title" icon={SlidersHorizontal} title="仓位控制" note={note} className="ip-sizing">
       <p className="ip-muted">逐只用半凯利试算，结果以各自的目标比例为限。下方另列彼得·林奇的配置作对照。</p>
 
       <div className="ip-kpis ip-sizing-kpis" data-testid="ip-sizing-kpis">
@@ -368,7 +372,7 @@ export function PositionSizingSection({
       </div>
 
       <p className="ip-muted" data-testid="ip-sizing-summary">
-        这里用研究情景和自填胜率做独立试算，不改动上方的周收益模型。按当前输入，{sized.rows.length} 只里有 {overCount} 只的当前占比高于建议上限。
+        这里用研究情景和自填胜率做独立试算，不改动「半凯利测算」里的周收益模型。按当前输入，{sized.rows.length} 只里有 {overCount} 只的当前占比高于建议上限。
         {marks ? `当前占比与持仓表同步（${marks.label}）` : weights.asOf ? `当前占比按 ${weights.asOf} 收盘价计` : '当前占比在价格载入前按成本计'}
         {weights.costOnly.length ? `，${weights.costOnly.join('、')} 没有价格数据、按成本计` : ''}。
         胜率 50% 时，赔率低于 1 的持仓全凯利为 0；这说明研究页的悲观情景离现价比基准情景更远，不等于必须卖出。
@@ -723,7 +727,7 @@ export function PositionSizingSection({
         </p>
       )}
 
-      <h4 className="ip-sizing-h4">对照作者的持仓</h4>
+      <h3 className="ip-sizing-h4">对照作者的持仓</h3>
       <ul className="ip-sizing-compare" data-testid="ip-sizing-compare">
         <li>
           持仓 {lines.length} 只{lines.some(l => l.kind === 'crypto') ? '（含比特币）' : ''}。林奇说小组合 3–10
@@ -745,6 +749,6 @@ export function PositionSizingSection({
         Handbook of Asset and Liability Management 第 1 卷第 9 章；Pabrai《The Dhandho Investor》（2007）。
       </p>
       </details>
-    </section>
+    </OwnerFold>
   )
 }

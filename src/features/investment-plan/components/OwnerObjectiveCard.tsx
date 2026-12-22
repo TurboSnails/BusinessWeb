@@ -5,6 +5,8 @@ import { OBJECTIVE, OBJ_STATUS_LABEL, type ObjectiveData } from '../../strategy-
 import { OWNER_CAPITAL_USD, OWNER_LINES } from '../ownerPortfolio'
 import { OWNER_RESCORE, rescoreMatches, type OwnerRescore } from '../ownerRescore'
 import { TableWrap } from '../../../components/ui'
+import { Target } from 'lucide-react'
+import { OwnerFold } from './OwnerFold'
 
 type Owner = ObjectiveData['owner']
 type Verdict = Owner['real']
@@ -173,11 +175,10 @@ export function OwnerObjectiveCard({ owner = OWNER_RESCORE, legacy = OBJECTIVE.o
   const gfc = owner.crises.find(c => c.id === 'gfc2008')
   const deepest = owner.crises.reduce((a, b) => (b.mdd < a.mdd ? b : a))
   const legacyGfc = legacy.crises.find(c => c.id === 'gfc2008')
+  const current = rescoreMatches(OWNER_LINES, owner.holdings)
   return (
-    <section className="ip-owner-objective" aria-labelledby="ip-owner-objective-title" data-testid="ip-owner-objective">
-      <h2 id="ip-owner-objective-title" className="ip-h2">
-        对照目标：现在的组合过线吗
-      </h2>
+    <OwnerFold id="ip-owner-objective-title" icon={Target} title="对照目标" className="ip-owner-objective" testId="ip-owner-objective" defaultOpen
+      note={`${headline(owner).replace(/。$/, '')}${current ? '' : '；持仓调整过，待重算'}`}>
       <div className={both ? 'ip-stress-line' : 'ip-stress-line is-breached'} data-testid="ip-objective-verdict">
         <p><strong>{headline(owner)}</strong></p>
         <ul className="ip-objective-points">
@@ -194,7 +195,7 @@ export function OwnerObjectiveCard({ owner = OWNER_RESCORE, legacy = OBJECTIVE.o
       <p className="ip-muted">
         目标（2026-12-06 定）：比一直持有标普 500（SPY），年化多出的要大于回撤加深的，年化最多少 1 个百分点。按 {owner.pricesAsOf} 收盘的持仓快照计算，现金约占 {share0(owner.cashWeight)}。
       </p>
-      {!rescoreMatches(OWNER_LINES, owner.holdings) && <p className="ip-muted" data-testid="ip-objective-stale">这次计算之后持仓又调整过，以上数字待重算。</p>}
+      {!current && <p className="ip-muted" data-testid="ip-objective-stale">这次计算之后持仓又调整过，以上数字待重算。</p>}
       <details className="ip-note" data-testid="ip-objective-more">
         <summary>展开：两种算法对比、危机回放、仓位与回撤读数</summary>
         <ObjectiveDetail
@@ -202,7 +203,7 @@ export function OwnerObjectiveCard({ owner = OWNER_RESCORE, legacy = OBJECTIVE.o
           owner={owner}
           common={owner.common}
           risky="股票和白银"
-          proxyNote="当时还没上市的，用相近指数乘以它自己的波动倍数代替：芯片股用芯片指数，Natera 和 Rocket Lab 用小盘股指数，谷歌用纳指 100，白银用白银期货。2000 年 8 月前没有白银期货数据，按不涨不跌算。这里从 2007 年高点算起、用每天的价格；上面的压力测试只看 2008 年内、按周算，用建仓时的金额，代替办法也不同，所以两处数字不会一样。"
+          proxyNote="当时还没上市的，用相近指数乘以它自己的波动倍数代替：芯片股用芯片指数，Natera 和 Rocket Lab 用小盘股指数，谷歌用纳指 100，白银用白银期货。2000 年 8 月前没有白银期货数据，按不涨不跌算。这里从 2007 年高点算起、用每天的价格；「风险检查」里的压力测试只看 2008 年内、按周算，用建仓时的金额，代替办法也不同，所以两处数字不会一样。"
         />
       </details>
       <details className="ip-note" data-testid="ip-objective-legacy">
@@ -219,6 +220,6 @@ export function OwnerObjectiveCard({ owner = OWNER_RESCORE, legacy = OBJECTIVE.o
           proxyNote="当时还没上市的（Cerebras、比特币、Rocket Lab、Palantir、SoFi 等）用相近指数 × 自己的 β 代替，比特币用纳指 100 代替只是权宜，实际可能更深。"
         />
       </details>
-    </section>
+    </OwnerFold>
   )
 }

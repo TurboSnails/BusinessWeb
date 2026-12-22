@@ -192,9 +192,9 @@ export default function MyPlan(): JSX.Element {
   )
 
   return (
-    <Page className={localView ? 'investment-plan lp-page' : 'investment-plan ip-public'}>
-      <header className="page-head ip-head">
-        <h1 className="visually-hidden">{localView ? '本机计划' : '我的持仓'}</h1>
+    <Page className={localView ? 'investment-plan lp-page' : 'investment-plan ip-public rf'}>
+      <header className={localView ? 'page-head ip-head' : 'rf-top hf-top'}>
+        {localView && <h1 className="visually-hidden">本机计划</h1>}
         {localView ? (
           <div className="lp-heading">
             <div className="lp-device">
@@ -212,11 +212,13 @@ export default function MyPlan(): JSX.Element {
             </nav>
           </div>
         ) : <>
-          <p><span className="ip-public-label">作者模拟组合</span>模拟本金 {OWNER_CAPITAL_USD.toLocaleString('en-US')} 美元，按美东时间 {OWNER_ENTRY?.asOf ?? OWNER_START} 的报价模拟建仓。未执行真实交易。</p>
-        <p className="ip-muted ip-disclaimer-line" data-testid="ip-disclaimer">
-          不构成投资建议，不承诺收益。
-        </p>
-        <p className="ip-muted ip-local-link"><Link to="/invest/returns">我的收益归因</Link> · 本机账本</p>
+          <div>
+            <h1 className="rf-title">我的持仓</h1>
+            <p className="rf-sub">
+              作者模拟组合 · 本金 {OWNER_CAPITAL_USD.toLocaleString('en-US')} 美元 · 按美东时间 {OWNER_ENTRY?.asOf ?? OWNER_START} 的报价模拟建仓 · 未执行真实交易，<span data-testid="ip-disclaimer">不构成投资建议，不承诺收益</span>
+            </p>
+          </div>
+          <Link className="rf-btn" to="/invest/returns" title="打开本机账本的收益归因"><PieChart className="rf-icon" aria-hidden="true" />我的收益归因 · 本机账本</Link>
         </>}
       </header>
 

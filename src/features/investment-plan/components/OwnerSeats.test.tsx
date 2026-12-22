@@ -2,24 +2,29 @@ import { fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter, Route, Routes, useNavigate } from 'react-router-dom'
 import { expect, it } from 'vitest'
 import { ownerMarks } from '../ownerMarks'
-import { OWNER_ENTRY, ownerPlanDocument } from '../ownerPortfolio'
+import { OWNER_ENTRY, OWNER_LINES, ownerPlanDocument } from '../ownerPortfolio'
 import { ModelTrackingView } from './ModelTrackingView'
-import { OwnerSeats, OwnerKellyDetails, ObservationRoom } from './OwnerSeats'
+import { DailyDrivers, FundAllocation, OwnerSeats, OwnerKellyDetails, ObservationRoom } from './OwnerSeats'
+
+const LIST = '仓位列表'
+const seatOf = (name: string) => within(screen.getByRole('group', { name: LIST })).getAllByRole('listitem')
+  .find(row => row.querySelector('summary strong')?.textContent === name)!
 
 it('九个仓位分组，候选与观察名单独立，披露手动覆盖和整股余款', () => {
   const linkFor = (code: string) => ({ href: '/stock/' + code, title: code })
   render(
     <MemoryRouter>
+      <FundAllocation holdings={[]} />
       <OwnerSeats marks={ownerMarks(OWNER_ENTRY, {}, null)} holdings={[]} linkFor={linkFor} />
       <OwnerKellyDetails />
       <ObservationRoom linkFor={linkFor} />
     </MemoryRouter>,
   )
-  const seats = screen.getAllByRole('listitem')
-  expect(seats).toHaveLength(9)
+  expect(screen.getAllByRole('listitem')).toHaveLength(9)
+  const seats = ['定制芯片', '加速芯片', '半导体制造', 'AI 医疗应用', '金融', 'AI 云', '航天', '白银', '中概股'].map(seatOf)
   expect(screen.getByLabelText('资金分配').textContent).toMatch(/已投入.*81%.*中概股预留.*10%.*可用现金.*9%/)
   expect(screen.getByLabelText('资金分配').textContent).not.toContain('NaN')
-  expect(screen.getByLabelText('当日盈亏贡献').textContent).not.toContain('+$0.00')
+  expect(screen.getByRole('group', { name: LIST }).textContent).not.toContain('+$0.00')
   for (const seat of seats) fireEvent.click(seat.querySelector('summary')!)
   expect(screen.getByText(/9.92%/)).toBeTruthy()
   expect(seats[0].textContent).toContain('第二档目标 10%AVGO 60%MRVL 40%预算 $16,000')
@@ -34,10 +39,10 @@ it('九个仓位分组，候选与观察名单独立，披露手动覆盖和整�
   expect(seats[5].textContent).not.toContain('$5,040.00')
   for (const i of [4, 5, 7]) expect(seats[i].textContent).toMatch(/第三档目标 7%.*\$11,200/)
   expect(seats[7].textContent).toContain('金银比反转')
-  expect(seats[1].textContent).toContain('188 股报价 $127.04')
-  expect(seats[7].textContent).toContain('294 份报价 $38.08')
+  expect(seats[1].textContent).toMatch(/188 股成本 \/ 现价\$127\.04 \/ \$127\.04/)
+  expect(seats[7].textContent).toMatch(/294 份成本 \/ 现价\$38\.08 \/ \$38\.08/)
   expect(seats[8].getAttribute('data-tier')).toBe('2')
-  expect(seats[8].textContent).toContain('中概股第二档预留 10%')
+  expect(seats[8].textContent).toContain('第二档预留 10%')
   expect(seats[8].textContent).toContain('四选一 · 待选')
   expect(seats[8].textContent).toContain('$16,000')
   expect(screen.getByLabelText('资金分配').textContent).toContain('$15,872.73')
@@ -46,7 +51,7 @@ it('九个仓位分组，候选与观察名单独立，披露手动覆盖和整�
   )
   expect(within(screen.getByRole('complementary', { name: '观察室' })).getAllByRole('link')).toHaveLength(5)
   expect(screen.getByText('$31,872.73')).toBeTruthy()
-  screen.getByText(/查看各仓胜率/).click()
+  screen.getByText('半凯利测算').click()
   expect(within(screen.getByRole('table', { name: '各仓凯利测算' })).getAllByRole('row')).toHaveLength(9)
 })
 
@@ -54,12 +59,13 @@ it('按实际持有股数合并两只股票的盈亏和分母，待选仓不产�
   const prices = { ...OWNER_ENTRY.prices, AVGO: 366.02, MRVL: 159.13, MSFT: 425.99, GOOG: 261.2 }
   const previousClose = { ...prices, AVGO: 365.02, MRVL: 160.13, MSFT: 424.99, GOOG: 259.2 }
   const marks = ownerMarks(OWNER_ENTRY, {}, { asOf: '2026-12-17 10:00:00', prices, previousClose })
-  const view = (marks: ReturnType<typeof ownerMarks>) => <MemoryRouter><ModelTrackingView doc={ownerPlanDocument()} marks={marks}>
+  const view = (marks: ReturnType<typeof ownerMarks>) => <MemoryRouter><ModelTrackingView doc={ownerPlanDocument()} marks={marks} belowHero={rows => <FundAllocation holdings={rows} />}>
     {rows => <OwnerSeats marks={marks} holdings={rows} linkFor={() => null} />}
   </ModelTrackingView></MemoryRouter>
   const { rerender } = render(view(marks))
-  const list = screen.getByLabelText('当日盈亏贡献')
+  const list = screen.getByRole('group', { name: LIST })
   const labels = () => [...list.querySelectorAll('summary strong')].map(el => el.textContent)
+  fireEvent.click(screen.getByRole('button', { name: '按当日贡献' }))
   expect(labels()[0]).toBe('AI 云')
   expect(labels().slice(-2)).toEqual(['定制芯片', '中概股'])
   expect(screen.getByLabelText('资金分配').textContent).toMatch(/可用现金.*9.92%.*9%.*[+]0.92/)
@@ -67,9 +73,8 @@ it('按实际持有股数合并两只股票的盈亏和分母，待选仓不产�
   fireEvent.click(screen.getByRole('button', { name: '按档位' }))
   expect(labels().slice(0, 2)).toEqual(['加速芯片', 'AI 医疗应用'])
   expect(list.querySelector('details[open] summary strong')?.textContent).toBe('AI 云')
-  fireEvent.click(screen.getByRole('button', { name: '按贡献' }))
-  const seats = ['定制芯片', '加速芯片', '半导体制造', 'AI 医疗应用', '金融', 'AI 云', '航天', '白银', '中概股'].map(name =>
-    within(list).getAllByRole('listitem').find(row => row.querySelector('summary strong')?.textContent === name)!)
+  fireEvent.click(screen.getByRole('button', { name: '按当日贡献' }))
+  const seats = ['定制芯片', '加速芯片', '半导体制造', 'AI 医疗应用', '金融', 'AI 云', '航天', '白银', '中概股'].map(seatOf)
   expect(seats[0].textContent).toMatch(/当日盈亏−\$13.00.*−0.08%.*累计盈亏\+\$13.00.*\+0.08%/)
   expect(seats[5].textContent).toMatch(/当日盈亏\+\$57.00.*\+0.54%.*累计盈亏−\$12.00.*−0.11%/)
   expect(seats[1].textContent).toMatch(/当日盈亏\$0.00.*累计盈亏\$0.00/)
@@ -98,7 +103,7 @@ it('按实际持有股数合并两只股票的盈亏和分母，待选仓不产�
   expect(seats[5].textContent).toContain('目标偏差低配 0.69 个百分点')
 })
 
-it('从公司页返回恢复按档位、多个展开仓位和原证券焦点', () => {
+it('从公司页返回恢复排序、多个展开仓位和原证券焦点', () => {
   function Stock() {
     const navigate = useNavigate()
     return <button onClick={() => navigate(-1)}>返回</button>
@@ -109,11 +114,11 @@ it('从公司页返回恢复按档位、多个展开仓位和原证券焦点', (
       <Route path="/stock/:code" element={<Stock />} />
     </Routes>
   </MemoryRouter>)
-  fireEvent.click(screen.getByText('按档位'))
+  fireEvent.click(screen.getByText('按偏离'))
   for (const label of ['AI 云', '中概股']) fireEvent.click(screen.getAllByText(label)[0].closest('summary')!)
   fireEvent.click(screen.getByRole('link', { name: 'GOOG' }))
   fireEvent.click(screen.getByText('返回'))
-  expect(screen.getByText('按档位').getAttribute('aria-pressed')).toBe('true')
+  expect(screen.getByText('按偏离').getAttribute('aria-pressed')).toBe('true')
   expect([...container.querySelectorAll('details[open] summary strong')].map(el => el.textContent)).toEqual(['AI 云', '中概股'])
   expect(document.activeElement?.textContent).toBe('GOOG')
   window.history.replaceState(null, '')
@@ -130,13 +135,14 @@ it('直接进入半凯利锚点时展开，手动仍可收起', () => {
 it('按盈亏和代码组合筛选，按偏差排序不改变资金分配，预留仓单独查看', () => {
   const prices = { ...OWNER_ENTRY.prices, CBRS: 177.04 }
   const marks = ownerMarks(OWNER_ENTRY, {}, { asOf: '2026-12-17 11:00:00', prices, previousClose: OWNER_ENTRY.prices })
-  render(<MemoryRouter><ModelTrackingView doc={ownerPlanDocument()} marks={marks}>
+  render(<MemoryRouter><ModelTrackingView doc={ownerPlanDocument()} marks={marks} belowHero={rows => <FundAllocation holdings={rows} />}>
     {rows => <OwnerSeats marks={marks} holdings={rows} linkFor={() => null} />}
   </ModelTrackingView></MemoryRouter>)
-  const list = screen.getByLabelText('当日盈亏贡献')
+  const list = screen.getByRole('group', { name: LIST })
   const before = screen.getByLabelText('资金分配').textContent
-  fireEvent.click(screen.getByRole('button', { name: '按偏差' }))
+  fireEvent.click(screen.getByRole('button', { name: '按偏离' }))
   expect(list.querySelector('summary strong')?.textContent).toBe('加速芯片')
+  fireEvent.click(screen.getByRole('button', { name: '筛选与更多' }))
   fireEvent.click(screen.getByRole('button', { name: '盈利 1' }))
   expect(within(list).getAllByRole('listitem')).toHaveLength(1)
   fireEvent.change(screen.getByRole('searchbox', {name:'搜索模拟持仓'}),{target:{value:'tsm'}})
@@ -144,4 +150,23 @@ it('按盈亏和代码组合筛选，按偏差排序不改变资金分配，预�
   fireEvent.click(screen.getByRole('button', { name: '待选 1' }))
   expect(list.querySelector('summary strong')?.textContent).toBe('中概股')
   expect(screen.getByLabelText('资金分配').textContent).toBe(before)
+})
+
+it('当日拉动按盈亏从高到低排；没有报价时照实说明，不画条', () => {
+  const previousClose: Record<string, number> = { ...OWNER_ENTRY.prices, ...Object.fromEntries(OWNER_LINES.map(l => [l.code, Number(l.price)])) }
+  const prices = { ...previousClose, AVGO: previousClose.AVGO + 2, CBRS: previousClose.CBRS - 1 }
+  const marks = ownerMarks(OWNER_ENTRY, {}, { asOf: '2026-12-17 10:00:00', prices, previousClose })
+  const view = (m: typeof marks) => <MemoryRouter><ModelTrackingView doc={ownerPlanDocument()} marks={m} belowHero={rows => <DailyDrivers holdings={rows} marks={m} />} /></MemoryRouter>
+  const { unmount } = render(view(marks))
+  const panel = screen.getByRole('group', { name: '今天谁在拉动' })
+  const rows = within(panel).getAllByRole('listitem').map(r => r.textContent)
+  expect(rows).toHaveLength(8)
+  expect(rows[0]).toBe('定制芯片+$52')
+  expect(rows[7]).toBe('加速芯片−$188')
+  expect(panel.textContent).toContain('2026-12-17 · 美元')
+  unmount()
+  render(view(ownerMarks(OWNER_ENTRY, {}, null)))
+  const empty = screen.getByRole('group', { name: '今天谁在拉动' })
+  expect(within(empty).queryAllByRole('listitem')).toHaveLength(0)
+  expect(empty.textContent).toContain('等待当日报价和昨收价')
 })

@@ -4,6 +4,8 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { TableWrap } from '../../../components/ui'
+import { NotebookPen } from 'lucide-react'
+import { OwnerFold } from './OwnerFold'
 import { OWNER_LINES } from '../ownerPortfolio'
 import { OWNER_BOOK_LABEL, OWNER_THESES, bookTotals } from '../ownerTheses'
 import { daysUntil } from '../ownerValuation'
@@ -54,8 +56,8 @@ export function OwnerBooksSection({ linkFor, today: todayProp }: { linkFor?: (co
   const missing = OWNER_LINES.filter(l => !OWNER_THESES[l.code]).map(l => l.code)
 
   return (
-    <section className="ip-owner-books" aria-labelledby="ip-owner-books-title" data-testid="ip-owner-books">
-      <h2 id="ip-owner-books-title" className="ip-h2">两本账：长线与波段</h2>
+    <OwnerFold id="ip-owner-books-title" icon={NotebookPen} title="两本账" className="ip-owner-books" testId="ip-owner-books"
+      note={`长线 ${count('long')} 只、波段 ${count('swing')} 只，写明买入理由和「什么情况说明我错了」${missing.length ? `；${missing.length} 只还没定` : ''}`}>
       <p data-testid="ip-books-summary">
         长线 {count('long')} 只、目标合计 <strong>{totals.long}%</strong>：不设卖出价，只在偏离目标太多时再平衡，出现「说明我错了」的情况才卖。
         波段 {count('swing')} 只、合计 <strong>{totals.swing}%</strong>：可以设买卖价，到退出规则就走。
@@ -115,6 +117,6 @@ export function OwnerBooksSection({ linkFor, today: todayProp }: { linkFor?: (co
         理由和门槛是草拟的检查点，不是研究结论，作者可以改；每次财报后对照一次。最近财报只列事实，条件是否成立由作者核对原文后判断。{missing.length ? `还没定账本：${missing.join('、')}。` : ''}
         加仓前的检查清单见<Link to="/invest/my-rules#ip-buy-checklist-title">我的策略</Link>。
       </p>
-    </section>
+    </OwnerFold>
   )
 }

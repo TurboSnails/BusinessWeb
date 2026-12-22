@@ -1,11 +1,10 @@
 // 组合跟踪走势图：组合 / QQQ / SPY 三条线，按交易日等距排列。沿用 PutCallChart 的做法：SVG 按容器实际宽度绘制，
 // 悬停 / 点按显示十字线与读数框，键盘 ←→ 逐日、Home / End 到两端、Esc 退出；读数框位置经 ref 写入 CSS 变量。
-import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import React, { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { timeTicks } from '../../us-data-center/putCallHistory'
 
 const PAD_T = 16
 const PAD_B = 28
-const PAD_R = 12
 const FONT = 11
 
 export type ChartLine = { key: string; label: string; values: number[] }
@@ -28,6 +27,7 @@ export function TrackingChart({
   format,
   tickFormat,
   label,
+  compact = false,
 }: {
   dates: string[]
   dateLabel?: (i: number) => string
@@ -38,7 +38,10 @@ export function TrackingChart({
   tickFormat: (v: number) => string
   /** 读屏用的整体描述 */
   label: string
+  /** 铺在重点块里的矮版：横向到边，读数排在图前当图例，组合线下铺渐变 */
+  compact?: boolean
 }): JSX.Element {
+  const fillId = 'ip-fill' + useId().replace(/:/g, '')
   const wrapRef = useRef<HTMLDivElement>(null)
   const tipRef = useRef<HTMLDivElement>(null)
   const [width, setWidth] = useState(760)
@@ -64,8 +67,9 @@ export function TrackingChart({
   useEffect(() => setActive(null), [dates, lines])
 
   const W = width
-  const H = W < 560 ? 240 : 300
-  const PAD_L = W < 560 ? 52 : 64
+  const H = compact ? 190 : W < 560 ? 240 : 300
+  const PAD_L = compact ? (W < 560 ? 48 : 64) : W < 560 ? 52 : 64
+  const PAD_R = compact ? 6 : 12
   const plotW = W - PAD_L - PAD_R
   const plotH = H - PAD_T - PAD_B
   const last = dates.length - 1
@@ -87,11 +91,13 @@ export function TrackingChart({
     return {
       x,
       y,
-      yTicks: niceTicks(lo, hi),
+      yTicks: niceTicks(lo, hi, compact ? 3 : 4),
       paths: lines.map(l => ({ key: l.key, d: path(l.values) })),
+      // 组合线下的渐变，右侧补到边
+      area: compact && lines[0] ? `${path(lines[0].values)}L${W},${y(lines[0].values[last]).toFixed(1)}V${H}H${x(0).toFixed(1)}Z` : null,
       xTicks: timeTicks(dates, W < 480 ? 4 : 6),
     }
-  }, [lines, dates, W, PAD_L, plotW, plotH, last])
+  }, [lines, dates, W, H, PAD_L, plotW, plotH, last, compact])
 
   useLayoutEffect(() => {
     const tip = tipRef.current
@@ -135,8 +141,16 @@ export function TrackingChart({
     </>
   )
 
+  const readoutLine = (
+    <p className="ip-track-readout" aria-live="polite">
+      {active === null && <span className="ip-muted">最新：</span>}
+      {readout}
+    </p>
+  )
+
   return (
     <figure className="ip-track-chart">
+      {compact && readoutLine}
       <div className="ip-track-plot" ref={wrapRef}>
         <svg
           viewBox={`0 0 ${W} ${H}`}
@@ -159,17 +173,30 @@ export function TrackingChart({
         >
           {geo.yTicks.map(t => (
             <g key={`y${t}`}>
-              <line className="ip-chart-grid" x1={PAD_L} x2={W - PAD_R} y1={geo.y(t)} y2={geo.y(t)} />
-              <text className="ip-chart-tick" x={PAD_L - 6} y={geo.y(t) + 4} textAnchor="end" fontSize={FONT}>
+              <line className="ip-chart-grid" x1={compact ? 0 : PAD_L} x2={compact ? W : W - PAD_R} y1={geo.y(t)} y2={geo.y(t)} />
+              <text className="ip-chart-tick" x={PAD_L - 6} y={geo.y(t) + (compact ? -4 : 4)} textAnchor="end" fontSize={FONT}>
                 {tickFormat(t)}
               </text>
             </g>
           ))}
-          {geo.xTicks.map(t => (
+          {compact ? [0, last].slice(0, last > 0 ? 2 : 1).map(i => (
+            <text key={`x${i}`} className="ip-chart-tick" x={geo.x(i) - (i ? 16 : 0)} y={H - 8} textAnchor={last <= 0 ? 'middle' : i ? 'end' : 'start'} fontSize={FONT}>
+              {dates[i].slice(5)}
+            </text>
+          )) : geo.xTicks.map(t => (
             <text key={`x${t.index}`} className="ip-chart-tick" x={geo.x(t.index)} y={H - 8} textAnchor="middle" fontSize={FONT}>
               {t.label}
             </text>
           ))}
+          {geo.area && <>
+            <defs>
+              <linearGradient id={fillId} x1="0" y1="0" x2="0" y2="1">
+                <stop className="ip-track-fill" offset="0" stopOpacity=".32" />
+                <stop className="ip-track-fill" offset="1" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+            <path d={geo.area} fill={`url(#${fillId})`} />
+          </>}
           {geo.paths.map(p => (
             <path key={p.key} className={`ip-track-line ip-track-line--${p.key}`} d={p.d} />
           ))}
@@ -190,10 +217,7 @@ export function TrackingChart({
           </div>
         )}
       </div>
-      <p className="ip-track-readout" aria-live="polite">
-        {active === null && <span className="ip-muted">最新：</span>}
-        {readout}
-      </p>
+      {!compact && readoutLine}
     </figure>
   )
 }

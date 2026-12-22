@@ -1,8 +1,9 @@
 import { sumProfit, withProfit, type ProfitRow } from '../ownerProfit'
 import { ProfitValue } from './ProfitValue'
-import { pct, tone, usd } from './profitFormat'
+import { HoldingsHero, type ChartMode } from './HoldingsHero'
+import { pct, rfTone, tone, usd } from './profitFormat'
 import type { OwnerMarks } from '../ownerMarks'
-// 「我的持仓与收益」：顶部一排关键数字（市值、收益、对比 QQQ / SPY、现金占比、持仓数），走势图，再是一张可排序、可按主题筛选的持仓表。
+// 「我的持仓与收益」：顶部深色块（HoldingsHero），再是持仓。传 children 时由它排仓位列表，并拿到主题筛选、小计和完整表格；不传就直接显示完整表格。
 // 按研究持仓记录的份额从建仓日起买入持有，和同样本金买 QQQ、SPY 比。只读计划文档。
 import React, { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -14,7 +15,6 @@ import { TableWrap } from '../../../components/ui'
 
 const share = (v: number | null | undefined, digits = 1): string => (v === null || v === undefined || !Number.isFinite(v) ? '—' : `${(v * 100).toFixed(digits)}%`)
 const pts = (v: number): string => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v * 100).toFixed(2)}`
-const signedUsd = (v: number): string => (Math.abs(v) < 0.5 ? '$0' : `${v > 0 ? '+' : ''}${usd(v)}`)
 
 type SortKey = 'label' | 'tier' | 'theme' | 'shares' | 'costPrice' | 'price' | 'value' | 'weight' | 'daily' | 'cumulative' | 'ret' | 'contrib'
 const COLUMNS: { key: SortKey; label: string; full: string; num: boolean }[] = [
@@ -75,32 +75,20 @@ function ProfitCells({ daily, cumulative }: Pick<ProfitRow, 'daily' | 'cumulativ
   )
 }
 
-function ProfitSummary({ holdings, marks, value }: { holdings: ProfitRow[]; marks: OwnerMarks; value: number }) {
-  const daily = sumProfit(holdings, 'daily')
-  const cumulative = sumProfit(holdings, 'cumulative')
-  return (
-    <div className="ip-kpis ip-profit-summary" role="group" aria-label="持仓盈亏">
-      <div className="ip-kpi ip-kpi--lead">
-        <span>当前市值</span>
-        <strong>{usd(value, 2)}</strong>
-        <small>{marks.label}</small>
-      </div>
-      <div className="ip-kpi ip-kpi--lead">
-        <span>当日盈亏</span>
-        <strong className={tone(daily?.amount)}><ProfitValue profit={daily} /></strong>
-        <small>{!marks.hasMark ? '等待建仓后首次报价' : !daily ? '缺少昨收价' : marks.asOf.slice(0, 10) + (marks.entryDay ? ' · 从建仓起算' : ' · 较上一交易日收盘')}</small>
-      </div>
-      <div className="ip-kpi ip-kpi--lead" data-testid="ip-track-summary">
-        <span>累计盈亏</span>
-        <strong className={tone(cumulative?.amount)}><ProfitValue profit={cumulative} /></strong>
-        <small>自 {marks.start} 建仓以来</small>
-      </div>
-    </div>
-  )
+/** 交给仓位列表用的主题筛选、筛选小计与完整表格 */
+export type HoldingsTools = {
+  theme: string | null
+  tier: number | null
+  filters: React.ReactNode
+  status: React.ReactNode
+  table: React.ReactNode
+  clear: () => void
 }
 
 export function ModelTrackingView({
   children,
+  belowHero,
+  frame,
   doc,
   marks,
   active = true,
@@ -110,7 +98,11 @@ export function ModelTrackingView({
   pendingSlot,
   linkFor,
 }: {
-  children?: (holdings: ProfitRow[]) => React.ReactNode
+  children?: (holdings: ProfitRow[], tools: HoldingsTools) => React.ReactNode
+  /** 深色块下面一条，不随标签切换 */
+  belowHero?: (holdings: ProfitRow[]) => React.ReactNode
+  /** 把持仓部分放进外层版面（标签页） */
+  frame?: (body: React.ReactNode) => React.ReactNode
   doc: PlanDocument
   marks?: OwnerMarks
   active?: boolean
@@ -133,7 +125,7 @@ export function ModelTrackingView({
   )
   const prices = usePriceData(symbols, active && !marks)
   const [startInput, setStartInput] = useState('')
-  const [mode, setMode] = useState<'usd' | 'index'>('index')
+  const [mode, setMode] = useState<ChartMode>('index')
   const [sort, setSort] = useState<{ key: SortKey; dir: 1 | -1 }>(tiers ? { key: 'tier', dir: 1 } : { key: 'value', dir: -1 })
   const [ownFilter, setOwnFilter] = useState<string | null>(null)
   const [tierFilter, setTierFilter] = useState<number | null>(null)
@@ -162,7 +154,7 @@ export function ModelTrackingView({
 
   const method = (
     <details className="ip-note">
-      <summary>说明</summary>
+      <summary>收益与对比怎么算</summary>
       {marks ? <p>按模拟建仓的整股数跟踪，市值等于股数乘以报价。QQQ 和 SPY 按同期报价投入相同本金。当日盈亏按报价所属的美东交易日计算，建仓当天从建仓价算起，此后与上一交易日收盘价比较。累计盈亏始终按建仓成本计算。组合收益率的分母包含现金。图表起点只影响区间收益、基准对比和贡献。盈亏不含分红、税费和交易成本。</p> : <>
       <p>
         这是按记录份额算的模型组合（纸面组合）：从建仓日起一直持有，不加减仓；价格用本站复权收盘价，分红按再投资算，不算交易费用和税。
@@ -190,15 +182,10 @@ export function ModelTrackingView({
   const ok = result?.state === 'ok' ? result : null
   const s = ok?.summary ?? null
   const recordedTotal = holdings.reduce((a, r) => a + (r.value0 ?? r.value ?? 0), 0)
-  const capital = ok ? ok.capital : recordedTotal
   const navEnd = ok ? ok.nav[ok.nav.length - 1] : recordedTotal
-  const gain = s ? navEnd - capital : 0
-  const totalReturn = s ? s.portfolio.totalReturn : 0
   const cashValue = holdings.filter(r => r.cash).reduce((a, r) => a + (r.value ?? 0), 0)
   const availableCash = cashValue - (pendingSlot?.budgetUsd ?? 0)
   const tableTotal = holdings.reduce((a, r) => a + (r.value ?? 0), 0)
-  const positionCount = holdings.filter(r => !r.cash).length
-  const waiting = !s
 
   const excludedNote =
     result && result.state !== 'no-benchmark' && result.excluded.length > 0 ? (
@@ -215,7 +202,7 @@ export function ModelTrackingView({
   if (!result) {
     chartArea = (
       <p className="ip-muted" role="status">
-        {prices.status === 'error' ? '价格清单没有载入，稍后再试；下面先按建仓时的金额显示。' : '正在载入收盘价…'}
+        {prices.status === 'error' ? '价格清单没有载入，稍后再试；先按建仓时的金额显示。' : '正在载入收盘价…'}
       </p>
     )
   } else if (!ok) {
@@ -241,7 +228,7 @@ export function ModelTrackingView({
   } else if (!s) {
     chartArea = (
       <p className="ip-muted ip-track-wait" role="status" data-testid="ip-track-waiting">
-        {marks ? '等待下一批完整报价后显示收益走势。' : <>{startInput ? `${ok.start} 之后还没有新的收盘价。` : `建仓日 ${ok.start} 之后还没有新的收盘价。`}下一个美股交易日收盘、价格更新后开始跟踪并画走势；上面先显示建仓时的数字。</>}
+        {marks ? '等待下一批完整报价后显示收益走势。' : <>{startInput ? `${ok.start} 之后还没有新的收盘价。` : `建仓日 ${ok.start} 之后还没有新的收盘价。`}下一个美股交易日收盘、价格更新后开始跟踪并画走势；先显示建仓时的数字。</>}
       </p>
     )
   } else {
@@ -250,27 +237,19 @@ export function ModelTrackingView({
       ...BENCHMARKS.map(b => ({ key: b, label: SERIES_LABEL[b], values: ok.bench[b] })),
     ].map(l => (mode === 'index' ? { ...l, values: l.values.map(v => (v / ok.capital) * 100) } : l))
     chartArea = (
-      <>
-        <TrackingChart
-          dates={ok.dates}
-          dateLabel={marks ? i => i === 0 && ok.start === ok.defaultStart ? ok.start + ' 建仓'
-            : i === ok.dates.length - 1 ? marks.asOf : ok.dates[i] + ' 收盘' : undefined}
-          lines={lines}
-          tickFormat={v => (mode === 'index' ? v.toFixed(marks && ok.start === ok.end ? 2 : 0) : v >= 1000 ? `$${(v / 1000).toFixed(0)}k` : `$${v.toFixed(0)}`)}
-          format={(v, l) => {
-            const base = l.values[0]
-            return `${mode === 'index' ? v.toFixed(1) : usd(v)}（${pct(base > 0 ? v / base - 1 : 0)}）`
-          }}
-          label={`组合与 QQQ、SPY 的${mode === 'index' ? '起点 = 100 指数' : '美元市值'}走势：${ok.start} 至 ${ok.end}，共 ${new Set(ok.dates).size} 个交易日。组合 ${pct(s.portfolio.totalReturn, 2)}，QQQ ${pct(s.bench.QQQ.totalReturn, 2)}，SPY ${pct(s.bench.SPY.totalReturn, 2)}。`}
-        />
-        <ul className="ip-track-legend" aria-hidden="true">
-          {lines.map(l => (
-            <li key={l.key} data-series={l.key}>
-              {l.label}
-            </li>
-          ))}
-        </ul>
-      </>
+      <TrackingChart
+        compact
+        dates={ok.dates}
+        dateLabel={marks ? i => i === 0 && ok.start === ok.defaultStart ? ok.start + ' 建仓'
+          : i === ok.dates.length - 1 ? marks.asOf : ok.dates[i] + ' 收盘' : undefined}
+        lines={lines}
+        tickFormat={v => (mode === 'index' ? v.toFixed(marks && ok.start === ok.end ? 2 : 0) : v >= 1000 ? `$${(v / 1000).toFixed(0)}k` : `$${v.toFixed(0)}`)}
+        format={(v, l) => {
+          const base = l.values[0]
+          return `${mode === 'index' ? v.toFixed(1) : usd(v)}（${pct(base > 0 ? v / base - 1 : 0)}）`
+        }}
+        label={`组合与 QQQ、SPY 的${mode === 'index' ? '起点 = 100 指数' : '美元市值'}走势：${ok.start} 至 ${ok.end}，共 ${new Set(ok.dates).size} 个交易日。组合 ${pct(s.portfolio.totalReturn, 2)}，QQQ ${pct(s.bench.QQQ.totalReturn, 2)}，SPY ${pct(s.bench.SPY.totalReturn, 2)}。`}
+      />
     )
   }
 
@@ -330,168 +309,87 @@ export function ModelTrackingView({
       })()
     : null
 
-  return (
-    <section className="ip-track" aria-labelledby="ip-track-title">
-      <h3 id="ip-track-title" className="ip-sr-only">收益：对比 QQQ / SPY</h3>
-      {marks && <ProfitSummary holdings={holdings} marks={marks} value={navEnd} />}
-      {children?.(holdings)}
-      <div className="ip-kpis" data-testid="ip-kpis" data-waiting={waiting ? 'true' : undefined}>
-        {!marks && <div className="ip-kpi ip-kpi--lead">
-          <span>当前市值</span>
-          <strong>{usd(navEnd)}</strong>
-          <small>本金 {usd(capital)}</small>
-        </div>}
-        {(!marks || startInput) && <div className="ip-kpi ip-kpi--lead" data-testid={marks ? 'ip-period-summary' : 'ip-track-summary'}>
-          <span>{marks ? '区间盈亏' : '累计收益'}</span>
-          <strong className={tone(totalReturn)}>
-            {marks ? (gain > 0 ? '+' : '') + usd(gain, 2) : signedUsd(gain)} <em>{pct(totalReturn, 2)}</em>
-          </strong>
-          <small>
-            {s
-              ? `${s.portfolio.annualized !== null ? `年化 ${pct(s.portfolio.annualized)}` : '满一年后显示年化'} · 最大回撤 ${pct(s.portfolio.drawdown.depth)}`
-              : marks ? '等待下一批报价' : '下一个收盘后开始计算'}
-          </small>
-        </div>}
-        {marks && !startInput && <div className="ip-kpi">
-          <span>最大回撤</span>
-          <strong>{s ? pct(s.portfolio.drawdown.depth, 2) : '—'}</strong>
-          <small>{s?.portfolio.annualized != null ? `年化 ${pct(s.portfolio.annualized)}` : '满一年后显示年化'}</small>
-        </div>}
-        {BENCHMARKS.map(b => {
-          const ex = s ? s.portfolio.totalReturn - s.bench[b].totalReturn : null
-          return (
-            <div className="ip-kpi" key={b}>
-              <span>对比 {b}</span>
-              <strong className={tone(ex)}>{ex === null ? '—' : `${pts(ex)} 个百分点`}</strong>
-              <small>{s ? `${b} ${pct(s.bench[b].totalReturn, 2)}，回撤 ${pct(s.bench[b].drawdown.depth)}` : '同一天、同样本金买入'}</small>
-            </div>
-          )
-        })}
-        <div className="ip-kpi">
-          <span>{marks ? '可用现金占当前市值' : pendingSlot?.budgetUsd ? '可用现金占比' : '现金占比'}</span>
-          <strong>{share(navEnd > 0 ? availableCash / navEnd : null, pendingSlot?.budgetUsd ? 2 : 1)}</strong>
-          <small>{usd(availableCash, marks ? 2 : 0)}{pendingSlot?.budgetUsd ? ` · 已扣除${pendingSlot.label}预留` : ''}</small>
-        </div>
-        <div className="ip-kpi">
-          <span>{tiers ? '证券数' : '持仓数'}</span>
-          <strong>{positionCount} 只</strong>
-          <small>{themeList.filter(([, g]) => !g.cash).length} 个主题{cashValue > 0 ? ' + 现金' : ''}</small>
-        </div>
-      </div>
-      <p className="ip-muted ip-track-meta">
-        {ok ? (
-          <>
-            起点 {ok.start}（{startInput ? '你选的日期' : '建仓日'}{startInput && ok.start !== startInput ? '，顺延到下一个交易日' : ''}）· 截至 {marks?.asOf ?? ok.end}{marks && marks.asOf.length > 10 && ' 美东时间'} · 本金{' '}
-            {usd(ok.capital, 2)}
-            {ok.cashUsd > 0 ? `（含现金 ${usd(ok.cashUsd, 2)}）` : ''}。
-            {ok.cappedBy ? ` 有持仓的价格只更新到 ${ok.cappedBy}，整体截至这天。` : ''}
-            {startInput && (marks ? ' 切换区间不影响当日盈亏和建仓以来的累计盈亏。' : ' 换了起点就是假设同样的份额从那天起持有，和实际建仓不同。')}
-          </>
-        ) : (
-          `按建仓时记录的金额：本金 ${usd(recordedTotal, 2)}。`
-        )}
-      </p>
-
-      {/* 建仓后还没有新收盘时起点只能是建仓日，选择器没用，先不显示；自己选过起点的仍保留「回到建仓日」 */}
-      {ok && (s || startInput) && (
-        <div className="ip-track-controls">
-          <label className="ip-field ip-field--inline">
-            <span>起点</span>
-            <input
-              type="date"
-              value={startInput || ok.defaultStart || ok.start}
-              min={marks ? ok.defaultStart ?? undefined : undefined}
-              max={ok.end}
-              onChange={e => {
-                if (marks && !e.target.validity.valid) return
-                setStartInput(e.target.value === ok.defaultStart ? '' : e.target.value)
-              }}
-            />
-          </label>
-          {startInput && (
-            <button type="button" className="tool-btn ip-btn" onClick={() => setStartInput('')}>
-              回到建仓日
-            </button>
-          )}
-          {s && (
-          <div className="ip-seg" role="group" aria-label="纵轴">
-            <button type="button" aria-pressed={mode === 'index'} onClick={() => setMode('index')}>
-              起点 = 100
-            </button>
-            <button type="button" aria-pressed={mode === 'usd'} onClick={() => setMode('usd')}>
-              美元市值
-            </button>
-          </div>
-          )}
-        </div>
-      )}
-      {chartArea}
-
-      {tierGroups.length > 0 && (
-        <div className="ip-tiers" role="group" aria-label="按仓位档位筛选持仓" data-testid="ip-tiers">
-          {tierGroups.map(g => {
-            const drift = g.weight - g.target
-            const slots = new Set(g.rows.map(r => r.slot)).size
-            return (
-              <button
-                key={g.tier}
-                type="button"
-                className="ip-tier-card"
-                data-tier={g.tier}
-                aria-pressed={activeTier === g.tier}
-                onClick={() => pickTier(activeTier === g.tier ? null : g.tier)}
-              >
-                <span className="ip-tier-card__head">
-                  <strong>{g.label}</strong>
-                  <span className="ip-tier-card__target">{slots} 仓 · {g.rows.length} 只证券</span>
-                </span>
-                <span className="ip-tier-card__codes">{g.rows.map(r => r.code).join(' · ')}</span>
-                {/* 进度条满格为 30% */}
-                <svg className="ip-tier-card__bar" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-                  <rect className="ip-tier-card__track" width="100" height="4" rx="2" />
-                  <rect className="ip-tier-card__fill" width={Math.min(100, (g.weight / 30) * 100)} height="4" rx="2" />
-                </svg>
-                <span className="ip-tier-card__sum">
-                  合计 <b>{g.weight.toFixed(1)}%</b>
-                  <span className={Math.abs(drift) >= DRIFT_ALERT_PTS ? 'is-drift' : undefined}>
-                    {' '}
-                    目标 {Number(g.target.toFixed(2))}%{Math.abs(drift) >= 0.5 ? `（${drift > 0 ? '+' : '−'}${Math.abs(drift).toFixed(1)}）` : ''}
-                  </span>
-                </span>
-                {pendingSlot?.tier === g.tier && (
-                  <span className="ip-tier-card__sum">{pendingSlot.label}待选 · 预留 {pendingSlot.target}%</span>
-                )}
-              </button>
-            )
-          })}
-        </div>
-      )}
-
-      <div className="ip-filter" id="ip-holdings-filter" tabIndex={-1} role="group" aria-label="按主题筛选持仓">
-        <span className="ip-filter__label" aria-hidden="true">
-          主题
-        </span>
-        <button
-          type="button"
-          className="ip-chip"
-          aria-pressed={!activeFilter && activeTier === null}
-          onClick={() => {
-            setFilter(null)
-            pickTier(null)
-          }}
-        >
-          全部 <span className="ip-num">{holdings.length}</span>
+  const clear = (): void => {
+    setFilter(null)
+    pickTier(null)
+  }
+  const filters = (
+    <div className="ip-filter" role="group" aria-label="按主题筛选持仓">
+      <span className="ip-filter__label" aria-hidden="true">
+        主题
+      </span>
+      <button
+        type="button"
+        className="ip-chip"
+        aria-pressed={!activeFilter && activeTier === null}
+        onClick={clear}
+      >
+        全部 <span className="ip-num">{holdings.length}</span>
+      </button>
+      {themeList.map(([t, g]) => (
+        <button key={t} type="button" className="ip-chip" aria-pressed={activeFilter === t} onClick={() => setFilter(activeFilter === t ? null : t)}>
+          {t} <span className="ip-num">{g.count}</span>
         </button>
-        {themeList.map(([t, g]) => (
-          <button key={t} type="button" className="ip-chip" aria-pressed={activeFilter === t} onClick={() => setFilter(activeFilter === t ? null : t)}>
-            {t} <span className="ip-num">{g.count}</span>
-          </button>
-        ))}
-      </div>
+      ))}
+    </div>
+  )
+  const status = (
+    <>
       <p className="ip-sr-only" aria-live="polite">
         {filterName ? `只看「${filterName}」：${visible.length} 条` : ''}
       </p>
-
+      {sub && (
+        <div className="hf-status">
+          <p>
+            只看「{filterName}」 {visible.length} 条 · 市值 {usd(sub.value, marks ? 2 : 0)} · 占 {share(sub.weight)}
+            {marks && <> · 当日 <span className={rfTone(sub.daily?.amount)}><ProfitValue profit={sub.daily} /></span> · 累计 <span className={rfTone(sub.cumulative?.amount)}><ProfitValue profit={sub.cumulative} /></span></>}
+          </p>
+          <button type="button" onClick={clear}>显示全部 {holdings.length} 条</button>
+        </div>
+      )}
+    </>
+  )
+  const table = (
+    <>
+        {tierGroups.length > 0 && (
+          <div className="ip-tiers" role="group" aria-label="按仓位档位筛选持仓" data-testid="ip-tiers">
+            {tierGroups.map(g => {
+              const drift = g.weight - g.target
+              const slots = new Set(g.rows.map(r => r.slot)).size
+              return (
+                <button
+                  key={g.tier}
+                  type="button"
+                  className="ip-tier-card"
+                  data-tier={g.tier}
+                  aria-pressed={activeTier === g.tier}
+                  onClick={() => pickTier(activeTier === g.tier ? null : g.tier)}
+                >
+                  <span className="ip-tier-card__head">
+                    <strong>{g.label}</strong>
+                    <span className="ip-tier-card__target">{slots} 仓 · {g.rows.length} 只证券</span>
+                  </span>
+                  <span className="ip-tier-card__codes">{g.rows.map(r => r.code).join(' · ')}</span>
+                  {/* 进度条满格为 30% */}
+                  <svg className="ip-tier-card__bar" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                    <rect className="ip-tier-card__track" width="100" height="4" rx="2" />
+                    <rect className="ip-tier-card__fill" width={Math.min(100, (g.weight / 30) * 100)} height="4" rx="2" />
+                  </svg>
+                  <span className="ip-tier-card__sum">
+                    合计 <b>{g.weight.toFixed(1)}%</b>
+                    <span className={Math.abs(drift) >= DRIFT_ALERT_PTS ? 'is-drift' : undefined}>
+                      {' '}
+                      目标 {Number(g.target.toFixed(2))}%{Math.abs(drift) >= 0.5 ? `（${drift > 0 ? '+' : '−'}${Math.abs(drift).toFixed(1)}）` : ''}
+                    </span>
+                  </span>
+                  {pendingSlot?.tier === g.tier && (
+                    <span className="ip-tier-card__sum">{pendingSlot.label}待选 · 预留 {pendingSlot.target}%</span>
+                  )}
+                </button>
+              )
+            })}
+          </div>
+        )}
       <TableWrap label="持仓明细" className="ip-table-wrap">
         <table className="ip-table ip-track-table ip-holdings-table ip-stack-table ip-compact-cards" data-profit={marks ? true : undefined} data-testid="ip-holdings-table">
           <caption>
@@ -579,28 +477,41 @@ export function ModelTrackingView({
           )}
         </table>
       </TableWrap>
-      {filterName && (
-        <p className="ip-actions ip-filter-reset">
-          <button
-            type="button"
-            className="tool-btn ip-btn"
-            onClick={() => {
-              setFilter(null)
-              pickTier(null)
-            }}
-          >
-            显示全部 {holdings.length} 条
-          </button>
-        </p>
-      )}
+    </>
+  )
+  const body = (
+    <>
+      {children ? children(holdings, { theme: activeFilter, tier: activeTier, filters, status, table, clear }) : <>{filters}{status}{table}</>}
       {excludedNote}
       {noSharesNote}
       {method}
-    </section>
+    </>
+  )
+
+  return (
+    <div className="ip-track">
+      <HoldingsHero
+        marks={marks}
+        holdings={holdings}
+        ok={ok}
+        value={navEnd}
+        recordedTotal={recordedTotal}
+        availableCash={availableCash}
+        reserveLabel={pendingSlot?.budgetUsd ? pendingSlot.label : undefined}
+        securityLabel={tiers ? '证券数' : '持仓数'}
+        themeCount={themeList.filter(([, g]) => !g.cash).length}
+        chart={chartArea}
+        start={startInput}
+        onStart={setStartInput}
+        mode={mode}
+        onMode={setMode}
+      />
+      {belowHero?.(holdings)}
+      {frame ? frame(body) : body}
+    </div>
   )
 }
 
-/** 占比格下的小字：目标占比；偏离超过 DRIFT_ALERT_PTS 个百分点时标出来（价格涨跌带来的偏离，提示是否需要再平衡） */
 function HoldingName({ code, name, link }: { code: string | null; name: string; link: { href: string; title: string } | null }): JSX.Element {
   const body = (
     <>
@@ -611,6 +522,7 @@ function HoldingName({ code, name, link }: { code: string | null; name: string; 
   return link ? <Link className="ip-holding-link" to={link.href} title={link.title}>{body}</Link> : body
 }
 
+/** 占比格下的小字：目标占比；偏离超过 DRIFT_ALERT_PTS 个百分点时标出来（价格涨跌带来的偏离，提示是否需要再平衡） */
 function TargetNote({ actual, target }: { actual: number; target: number }): JSX.Element {
   const drift = actual - target
   const alert = Math.abs(drift) >= DRIFT_ALERT_PTS
