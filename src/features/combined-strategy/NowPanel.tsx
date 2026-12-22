@@ -3,7 +3,9 @@ import React from 'react'
 import { CalendarDays, ClipboardList, Info, Layers3, TriangleAlert } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useEquityCapInput } from '../macro-posture/composite/useEquityCapInput'
-import { OBJECTIVE, findCandidate, worst2008Text } from '../strategy-lab/data/objective-rescore'
+import { OWNER_LINES } from '../investment-plan/ownerPortfolio'
+import { OWNER_RESCORE, rescoreMatches, type OwnerRescore } from '../investment-plan/ownerRescore'
+import { findCandidate, worst2008Text } from '../strategy-lab/data/objective-rescore'
 import CapCalculator from './CapCalculator'
 import { SATELLITE_MAX_PCT } from './decision'
 import { formatSharePct, HEAT_LABEL, resolveExecutable, tierLabel, visibleText } from './labels'
@@ -16,16 +18,29 @@ function officialText(month: string | undefined): string | null {
   return m ? `${m} 月底定档` : null
 }
 
+/** 现组合对照目标的一句话，按两种算法的结果推导 */
+export function ownerVerdict(owner: Pick<OwnerRescore, 'real' | 'pureBeta'>): string {
+  const real = owner.real.status === 'pass'
+  const beta = owner.pureBeta.status === 'pass'
+  if (real && beta) return '两种算法都过线'
+  if (!real && !beta) return '两种算法都不过线'
+  return real
+    ? '按真实走势回测过线，去掉选股成分后不过线，不能算稳稳过线'
+    : '按真实走势回测不过线，只跟着相近指数走反而过线，不能算稳稳过线'
+}
+
 export default function NowPanel({
   data,
   watch = null,
   outdated = false,
   riskLink,
+  owner = OWNER_RESCORE,
 }: {
   data: CombinedStrategyFile
   watch?: TacticalWatch | null
   outdated?: boolean
   riskLink?: React.ReactNode
+  owner?: OwnerRescore
 }): JSX.Element {
   const { current } = data
   const tier = current.macroTier
@@ -33,10 +48,8 @@ export default function NowPanel({
   const official = officialText(current.official?.month)
   const action = current.steps.find(step => step.title === '做法')?.text
   const capInput = useEquityCapInput()
-  // 港股高股息 ETF 实盘（L-098 C2）与你自己的持仓（复算 owner 一节）：读按新目标复算的数据
+  // 港股高股息 ETF 实盘（L-098 C2）读按新目标复算的数据；持仓一行读现组合的重算结果
   const hk = findCandidate('L-098', 'C2')
-  const owner = OBJECTIVE.owner
-  const ownerFails = owner.real.status !== 'pass' && owner.pureBeta.status !== 'pass'
   const gfc = owner.crises.find(c => c.id === 'gfc2008')
   const position = resolveExecutable({
     instruction: current.instruction,
@@ -138,7 +151,7 @@ export default function NowPanel({
           </div>
         </details>
         <details className="cs-now__more" id="cs-allocation">
-          <summary><Layers3 size={17} aria-hidden="true"/>各市场配置与旧组合评估</summary>
+          <summary><Layers3 size={17} aria-hidden="true"/>各市场配置与现组合评估</summary>
           <div className="cs-fold-body">
             <ol className="cs-now__plan" data-testid="cs-now-plan">
               <li data-testid="cs-now-plan-us">
@@ -151,7 +164,8 @@ export default function NowPanel({
                 <strong>卫星：</strong>合计不超过 {SATELLITE_MAX_PCT}%，可以不放。前推还没判的，不投钱。
               </li>
               <li data-testid="cs-now-plan-owner">
-                <strong>旧组合快照（{owner.pricesAsOf}）</strong>按这个标准{ownerFails ? '不过线' : '要另看'}{gfc ? `，2008 那样的危机里可能跌 ${Math.abs(gfc.mdd).toFixed(0)}%` : ''}。
+                <strong>你自己的持仓（{owner.pricesAsOf}）：</strong>{ownerVerdict(owner)}{gfc ? `；2008 那样的危机里估计最深跌 ${Math.abs(gfc.mdd).toFixed(0)}%` : ''}。
+                {!rescoreMatches(OWNER_LINES, owner.holdings) && '之后又调过仓，以上数字待重算。'}
                 {' '}<Link to="/invest/my-plan#ip-owner-objective-title">看评估</Link>
               </li>
             </ol>

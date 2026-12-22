@@ -2,7 +2,9 @@ import React from 'react'
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it } from 'vitest'
-import NowPanel from './NowPanel'
+import { OWNER_LINES } from '../investment-plan/ownerPortfolio'
+import { OWNER_RESCORE } from '../investment-plan/ownerRescore'
+import NowPanel, { ownerVerdict } from './NowPanel'
 import { combinedStrategyFixture, combinedStrategyNoCellFixture } from './fixture'
 
 afterEach(cleanup)
@@ -106,4 +108,41 @@ it('历史读数不沿用当月均线提示，标明换算仅供回看', () => {
   expect(screen.getByText('历史档位换算')).toBeTruthy()
   expect(screen.queryByTestId('cs-now-watch')).toBeNull()
   expect(screen.queryByText('按原档位持有')).toBeNull()
+})
+
+describe('你自己的持仓一行：读现组合的重算结果', () => {
+  const withStatus = (real: 'pass' | 'fail' | 'guard', beta: 'pass' | 'fail' | 'guard') => ({
+    ...OWNER_RESCORE,
+    real: { ...OWNER_RESCORE.real, status: real },
+    pureBeta: { ...OWNER_RESCORE.pureBeta, status: beta },
+  })
+  const row = (): string => screen.getByTestId('cs-now-plan-owner').textContent ?? ''
+
+  it.each([
+    ['pass', 'pass', '两种算法都过线'],
+    ['fail', 'guard', '两种算法都不过线'],
+    ['pass', 'fail', '按真实走势回测过线，去掉选股成分后不过线'],
+    ['fail', 'pass', '按真实走势回测不过线'],
+  ] as const)('%s + %s', (real, beta, want) => {
+    expect(ownerVerdict(withStatus(real, beta))).toContain(want)
+    wrap(<NowPanel data={combinedStrategyFixture()} owner={withStatus(real, beta)} />)
+    expect(row()).toContain(want)
+  })
+
+  it('日期与 2008 级别读数取现组合，链接保留', () => {
+    wrap(<NowPanel data={combinedStrategyFixture()} />)
+    const gfc = OWNER_RESCORE.crises.find(c => c.id === 'gfc2008')!
+    expect(row()).toContain(OWNER_RESCORE.pricesAsOf)
+    expect(row()).toContain(`估计最深跌 ${Math.abs(gfc.mdd).toFixed(0)}%`)
+    expect(within(screen.getByTestId('cs-now-plan-owner')).getByRole('link').getAttribute('href')).toBe('/invest/my-plan#ip-owner-objective-title')
+  })
+
+  it('持仓在重算后变过写明待重算，没变不提示', () => {
+    wrap(<NowPanel data={combinedStrategyFixture()} owner={{ ...OWNER_RESCORE, holdings: { AVGO: 1 } }} />)
+    expect(row()).toContain('待重算')
+    cleanup()
+    const holdings = Object.fromEntries(OWNER_LINES.map(l => [l.code, Number(l.shares)]))
+    wrap(<NowPanel data={combinedStrategyFixture()} owner={{ ...OWNER_RESCORE, holdings }} />)
+    expect(row()).not.toContain('待重算')
+  })
 })
