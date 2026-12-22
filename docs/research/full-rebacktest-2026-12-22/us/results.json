@@ -1,0 +1,7140 @@
+[
+ {
+  "id": "L-007/v2.2",
+  "name": "宏观攻守 v2.2",
+  "window": [
+   "1973-02-05",
+   "2026-11-30"
+  ],
+  "freq": "D",
+  "strategy": {
+   "cagr": 0.101159,
+   "mdd": -0.330016,
+   "mdd_monthly": -0.198153,
+   "vol": 0.11253,
+   "sharpe": 0.512807
+  },
+  "benchmark": {
+   "name": "标普 500 全收益",
+   "cagr": 0.110192,
+   "mdd": -0.552502,
+   "mdd_monthly": -0.509488,
+   "vol": 0.174255,
+   "sharpe": 0.429104
+  },
+  "alt_benchmarks": [
+   {
+    "name": "恒定 60%",
+    "cagr": 0.087539,
+    "mdd": -0.369542,
+    "mdd_monthly": -0.335361,
+    "vol": 0.103191,
+    "sharpe": 0.428604,
+    "d_cagr": 0.01362,
+    "d_mdd": -0.039526,
+    "pass": true
+   },
+   {
+    "name": "恒定 70%",
+    "cagr": 0.093597,
+    "mdd": -0.420384,
+    "mdd_monthly": -0.383082,
+    "vol": 0.120749,
+    "sharpe": 0.428658,
+    "d_cagr": 0.007562,
+    "d_mdd": -0.090368,
+    "pass": true
+   },
+   {
+    "name": "恒定 80%",
+    "cagr": 0.099396,
+    "mdd": -0.46769,
+    "mdd_monthly": -0.427919,
+    "vol": 0.138437,
+    "sharpe": 0.428755,
+    "d_cagr": 0.001763,
+    "d_mdd": -0.137674,
+    "pass": true
+   }
+  ],
+  "same_exposure": {
+   "cagr": 0.092261,
+   "mdd": -0.4093,
+   "mdd_monthly": -0.372639,
+   "vol": 0.116802,
+   "sharpe": 0.428643,
+   "d_cagr": 0.008898,
+   "d_mdd": -0.079284,
+   "pass": true
+  },
+  "d_cagr": -0.009033,
+  "d_mdd": -0.222486,
+  "pass": true,
+  "crisis": {
+   "2008": {
+    "strategy_mdd": -0.211473,
+    "benchmark_mdd": -0.552502
+   },
+   "2020": {
+    "strategy_mdd": -0.330016,
+    "benchmark_mdd": -0.337905
+   },
+   "2022": {
+    "strategy_mdd": -0.137862,
+    "benchmark_mdd": -0.244916
+   },
+   "1973": {
+    "strategy_mdd": -0.143827,
+    "benchmark_mdd": -0.434832
+   },
+   "1987": {
+    "strategy_mdd": -0.235928,
+    "benchmark_mdd": -0.329626
+   },
+   "2000": {
+    "strategy_mdd": -0.197122,
+    "benchmark_mdd": -0.474141
+   },
+   "2025": {
+    "strategy_mdd": -0.150012,
+    "benchmark_mdd": -0.187471
+   },
+   "2015cn": null
+  },
+  "segments": {
+   "first_half": {
+    "cagr": 0.124274,
+    "mdd": -0.235928,
+    "bench_cagr": 0.139603,
+    "bench_mdd": -0.434832,
+    "d_cagr": -0.015329,
+    "d_mdd": -0.198904,
+    "pass": false,
+    "from": "1973-02-05"
+   },
+   "second_half": {
+    "cagr": 0.07852,
+    "mdd": -0.330016,
+    "bench_cagr": 0.081541,
+    "bench_mdd": -0.552502,
+    "d_cagr": -0.00302,
+    "d_mdd": -0.222486,
+    "pass": true,
+    "from": "2000-01-03"
+   },
+   "2015+": {
+    "cagr": 0.095327,
+    "mdd": -0.330016,
+    "bench_cagr": 0.13192,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.036593,
+    "d_mdd": -0.007889,
+    "pass": false,
+    "from": "2014-12-31"
+   },
+   "2020+": {
+    "cagr": 0.089607,
+    "mdd": -0.330016,
+    "bench_cagr": 0.142841,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.053234,
+    "d_mdd": -0.007889,
+    "pass": false,
+    "from": "2019-12-31"
+   },
+   "2023+": {
+    "cagr": 0.143026,
+    "mdd": -0.150012,
+    "bench_cagr": 0.196218,
+    "bench_mdd": -0.187471,
+    "d_cagr": -0.053192,
+    "d_mdd": -0.037459,
+    "pass": false,
+    "from": "2022-12-30"
+   },
+   "1988+": {
+    "cagr": 0.101089,
+    "mdd": -0.330016,
+    "bench_cagr": 0.114001,
+    "bench_mdd": -0.552502,
+    "d_cagr": -0.012912,
+    "d_mdd": -0.222486,
+    "pass": false,
+    "from": "1987-12-31"
+   },
+   "2000+": {
+    "cagr": 0.078171,
+    "mdd": -0.330016,
+    "bench_cagr": 0.081129,
+    "bench_mdd": -0.552502,
+    "d_cagr": -0.002959,
+    "d_mdd": -0.222486,
+    "pass": true,
+    "from": "1999-12-31"
+   },
+   "2011+": {
+    "cagr": 0.103721,
+    "mdd": -0.330016,
+    "bench_cagr": 0.137806,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.034085,
+    "d_mdd": -0.007889,
+    "pass": false,
+    "from": "2010-12-31"
+   }
+  },
+  "robust": {
+   "cost2x": {
+    "cagr": 0.10032,
+    "mdd": -0.330122,
+    "bench_cagr": 0.110192,
+    "bench_mdd": -0.552502,
+    "d_cagr": -0.009872,
+    "d_mdd": -0.22238,
+    "pass": true
+   },
+   "delay_1": {
+    "cagr": 0.100765,
+    "mdd": -0.289974,
+    "bench_cagr": 0.110192,
+    "bench_mdd": -0.552502,
+    "d_cagr": -0.009428,
+    "d_mdd": -0.262528,
+    "pass": true
+   },
+   "drop_best_crisis": {
+    "cagr": 0.109047,
+    "mdd": -0.330016,
+    "d_cagr": -0.021501,
+    "d_mdd": -0.144125,
+    "pass": false,
+    "dropped": [
+     "2007-10-09",
+     "2009-03-09"
+    ]
+   },
+   "drop_2008": {
+    "cagr": 0.109047,
+    "mdd": -0.330016,
+    "d_cagr": -0.021501,
+    "d_mdd": -0.144125,
+    "pass": false
+   }
+  },
+  "placebo_p": 0.060372,
+  "placebo_n": 645,
+  "boot_p_pass": 0.512,
+  "boot_dcagr_q05_50_95": [
+   -0.029784,
+   -0.009555,
+   0.01253
+  ],
+  "avg_exposure": 0.677513,
+  "turnover_per_year": 0.762452,
+  "notes": "次月第 3 个交易日收盘调到目标，每月再平衡；单边 0.10%；NFCI 为现行回推版",
+  "extra": {
+   "sensitivity": {
+    "主口径": {
+     "cagr": 0.101159,
+     "mdd": -0.330016,
+     "d_cagr": -0.009033,
+     "d_mdd": -0.222486,
+     "pass": true,
+     "tier_months_changed": 0
+    },
+    "NFCI 用 ALFRED 当时版本（2011-05 / 2013-01 起）": {
+     "cagr": 0.101305,
+     "mdd": -0.337905,
+     "d_cagr": -0.008887,
+     "d_mdd": -0.214598,
+     "pass": true,
+     "tier_months_changed": 25
+    },
+    "完全不用 NFCI": {
+     "cagr": 0.098125,
+     "mdd": -0.337905,
+     "d_cagr": -0.012067,
+     "d_mdd": -0.214598,
+     "pass": false,
+     "tier_months_changed": 133
+    },
+    "2000 前核心 PCE 用 m−1": {
+     "cagr": 0.10019,
+     "mdd": -0.330016,
+     "d_cagr": -0.010002,
+     "d_mdd": -0.222486,
+     "pass": false,
+     "tier_months_changed": 21
+    },
+    "利率月均值全部晚一个月": {
+     "cagr": 0.101022,
+     "mdd": -0.330016,
+     "d_cagr": -0.00917,
+     "d_mdd": -0.222486,
+     "pass": true,
+     "tier_months_changed": 67
+    },
+    "百分位用「严格小于」": {
+     "cagr": 0.101689,
+     "mdd": -0.330016,
+     "d_cagr": -0.008504,
+     "d_mdd": -0.222486,
+     "pass": true,
+     "tier_months_changed": 6
+    },
+    "初请低点用 53 周": {
+     "cagr": 0.101159,
+     "mdd": -0.330016,
+     "d_cagr": -0.009033,
+     "d_mdd": -0.222486,
+     "pass": true,
+     "tier_months_changed": 0
+    },
+    "10年−3个月用债券等价收益率": {
+     "cagr": 0.101056,
+     "mdd": -0.330016,
+     "d_cagr": -0.009136,
+     "d_mdd": -0.222486,
+     "pass": true,
+     "tier_months_changed": 6
+    },
+    "不做修复确认": {
+     "cagr": 0.098315,
+     "mdd": -0.330016,
+     "d_cagr": -0.011877,
+     "d_mdd": -0.222486,
+     "pass": false,
+     "tier_months_changed": 62
+    },
+    "2011-05 前不用 NFCI，之后用": {
+     "cagr": 0.099105,
+     "mdd": -0.330016,
+     "d_cagr": -0.011087,
+     "d_mdd": -0.222486,
+     "pass": false,
+     "tier_months_changed": 99
+    },
+    "次月首个交易日成交": {
+     "cagr": 0.099527,
+     "mdd": -0.32885,
+     "d_cagr": -0.010551,
+     "d_mdd": -0.223653,
+     "pass": false
+    },
+    "次月第 5 个交易日成交": {
+     "cagr": 0.101549,
+     "mdd": -0.324442,
+     "d_cagr": -0.008753,
+     "d_mdd": -0.22806,
+     "pass": true
+    },
+    "只在换档时交易（平时漂移）": {
+     "cagr": 0.100719,
+     "mdd": -0.330468,
+     "d_cagr": -0.009474,
+     "d_mdd": -0.222035,
+     "pass": true
+    }
+   },
+   "tier_months": {
+    "防守": 124,
+    "偏防守": 75,
+    "中性": 195,
+    "偏进攻": 172,
+    "进攻": 81
+   },
+   "tier_changes": 210
+  }
+ },
+ {
+  "id": "SPEC-CAP80",
+  "name": "宏观攻守 v2.2 × 0.8",
+  "window": [
+   "1973-02-05",
+   "2026-11-30"
+  ],
+  "freq": "D",
+  "strategy": {
+   "cagr": 0.090816,
+   "mdd": -0.266922,
+   "mdd_monthly": -0.156822,
+   "vol": 0.08944,
+   "sharpe": 0.51337
+  },
+  "benchmark": {
+   "name": "标普 500 全收益",
+   "cagr": 0.110192,
+   "mdd": -0.552502,
+   "mdd_monthly": -0.509488,
+   "vol": 0.174255,
+   "sharpe": 0.429104
+  },
+  "alt_benchmarks": [
+   {
+    "name": "恒定 60%",
+    "cagr": 0.087539,
+    "mdd": -0.369542,
+    "mdd_monthly": -0.335361,
+    "vol": 0.103191,
+    "sharpe": 0.428604,
+    "d_cagr": 0.003277,
+    "d_mdd": -0.10262,
+    "pass": true
+   },
+   {
+    "name": "恒定 70%",
+    "cagr": 0.093597,
+    "mdd": -0.420384,
+    "mdd_monthly": -0.383082,
+    "vol": 0.120749,
+    "sharpe": 0.428658,
+    "d_cagr": -0.002781,
+    "d_mdd": -0.153462,
+    "pass": true
+   },
+   {
+    "name": "恒定 80%",
+    "cagr": 0.099396,
+    "mdd": -0.46769,
+    "mdd_monthly": -0.427919,
+    "vol": 0.138437,
+    "sharpe": 0.428755,
+    "d_cagr": -0.00858,
+    "d_mdd": -0.200769,
+    "pass": true
+   }
+  ],
+  "same_exposure": {
+   "cagr": 0.083927,
+   "mdd": -0.338505,
+   "mdd_monthly": -0.306449,
+   "vol": 0.093113,
+   "sharpe": 0.428589,
+   "d_cagr": 0.006889,
+   "d_mdd": -0.071584,
+   "pass": true
+  },
+  "d_cagr": -0.019376,
+  "d_mdd": -0.285581,
+  "pass": false,
+  "crisis": {
+   "2008": {
+    "strategy_mdd": -0.168852,
+    "benchmark_mdd": -0.552502
+   },
+   "2020": {
+    "strategy_mdd": -0.266922,
+    "benchmark_mdd": -0.337905
+   },
+   "2022": {
+    "strategy_mdd": -0.11099,
+    "benchmark_mdd": -0.244916
+   },
+   "1973": {
+    "strategy_mdd": -0.093298,
+    "benchmark_mdd": -0.434832
+   },
+   "1987": {
+    "strategy_mdd": -0.187941,
+    "benchmark_mdd": -0.329626
+   },
+   "2000": {
+    "strategy_mdd": -0.147634,
+    "benchmark_mdd": -0.474141
+   },
+   "2025": {
+    "strategy_mdd": -0.120309,
+    "benchmark_mdd": -0.187471
+   },
+   "2015cn": null
+  },
+  "segments": {
+   "first_half": {
+    "cagr": 0.114659,
+    "mdd": -0.187941,
+    "bench_cagr": 0.139603,
+    "bench_mdd": -0.434832,
+    "d_cagr": -0.024944,
+    "d_mdd": -0.246891,
+    "pass": false,
+    "from": "1973-02-05"
+   },
+   "second_half": {
+    "cagr": 0.067483,
+    "mdd": -0.266922,
+    "bench_cagr": 0.081541,
+    "bench_mdd": -0.552502,
+    "d_cagr": -0.014057,
+    "d_mdd": -0.285581,
+    "pass": false,
+    "from": "2000-01-03"
+   },
+   "2015+": {
+    "cagr": 0.0814,
+    "mdd": -0.266922,
+    "bench_cagr": 0.13192,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.05052,
+    "d_mdd": -0.070983,
+    "pass": false,
+    "from": "2014-12-31"
+   },
+   "2020+": {
+    "cagr": 0.07887,
+    "mdd": -0.266922,
+    "bench_cagr": 0.142841,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.063971,
+    "d_mdd": -0.070983,
+    "pass": false,
+    "from": "2019-12-31"
+   },
+   "2023+": {
+    "cagr": 0.123865,
+    "mdd": -0.120309,
+    "bench_cagr": 0.196218,
+    "bench_mdd": -0.187471,
+    "d_cagr": -0.072352,
+    "d_mdd": -0.067163,
+    "pass": false,
+    "from": "2022-12-30"
+   },
+   "1988+": {
+    "cagr": 0.087602,
+    "mdd": -0.266922,
+    "bench_cagr": 0.114001,
+    "bench_mdd": -0.552502,
+    "d_cagr": -0.026399,
+    "d_mdd": -0.285581,
+    "pass": false,
+    "from": "1987-12-31"
+   },
+   "2000+": {
+    "cagr": 0.067207,
+    "mdd": -0.266922,
+    "bench_cagr": 0.081129,
+    "bench_mdd": -0.552502,
+    "d_cagr": -0.013922,
+    "d_mdd": -0.285581,
+    "pass": false,
+    "from": "1999-12-31"
+   },
+   "2011+": {
+    "cagr": 0.086849,
+    "mdd": -0.266922,
+    "bench_cagr": 0.137806,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.050957,
+    "d_mdd": -0.070983,
+    "pass": false,
+    "from": "2010-12-31"
+   }
+  },
+  "robust": {
+   "cost2x": {
+    "cagr": 0.090131,
+    "mdd": -0.26702,
+    "bench_cagr": 0.110192,
+    "bench_mdd": -0.552502,
+    "d_cagr": -0.020061,
+    "d_mdd": -0.285483,
+    "pass": false
+   },
+   "delay_1": {
+    "cagr": 0.090497,
+    "mdd": -0.234446,
+    "bench_cagr": 0.110192,
+    "bench_mdd": -0.552502,
+    "d_cagr": -0.019695,
+    "d_mdd": -0.318056,
+    "pass": false
+   },
+   "drop_best_crisis": {
+    "cagr": 0.097246,
+    "mdd": -0.266922,
+    "d_cagr": -0.033301,
+    "d_mdd": -0.207219,
+    "pass": false,
+    "dropped": [
+     "2007-10-09",
+     "2009-03-09"
+    ]
+   },
+   "drop_2008": {
+    "cagr": 0.097246,
+    "mdd": -0.266922,
+    "d_cagr": -0.033301,
+    "d_mdd": -0.207219,
+    "pass": false
+   }
+  },
+  "placebo_p": 0.068111,
+  "placebo_n": 645,
+  "boot_p_pass": 0.2575,
+  "boot_dcagr_q05_50_95": [
+   -0.043351,
+   -0.019916,
+   0.004979
+  ],
+  "avg_exposure": 0.542211,
+  "turnover_per_year": 0.627529,
+  "notes": "同上，仓位 × 0.8"
+ },
+ {
+  "id": "L-027/MA10",
+  "name": "单独十个月均线（85% / 70%）",
+  "window": [
+   "1973-02-01",
+   "2026-11-30"
+  ],
+  "freq": "D",
+  "strategy": {
+   "cagr": 0.10182,
+   "mdd": -0.423533,
+   "mdd_monthly": -0.385554,
+   "vol": 0.136184,
+   "sharpe": 0.449809
+  },
+  "benchmark": {
+   "name": "标普 500 全收益",
+   "cagr": 0.110078,
+   "mdd": -0.552502,
+   "mdd_monthly": -0.509488,
+   "vol": 0.174238,
+   "sharpe": 0.428523
+  },
+  "alt_benchmarks": [
+   {
+    "name": "恒定 70%",
+    "cagr": 0.093338,
+    "mdd": -0.417938,
+    "mdd_monthly": -0.380702,
+    "vol": 0.120702,
+    "sharpe": 0.42679,
+    "d_cagr": 0.008482,
+    "d_mdd": 0.005595,
+    "pass": true
+   },
+   {
+    "name": "恒定 80%",
+    "cagr": 0.099168,
+    "mdd": -0.465964,
+    "mdd_monthly": -0.426225,
+    "vol": 0.138395,
+    "sharpe": 0.427327,
+    "d_cagr": 0.002652,
+    "d_mdd": -0.042432,
+    "pass": true
+   },
+   {
+    "name": "恒定 85%",
+    "cagr": 0.10199,
+    "mdd": -0.488759,
+    "mdd_monthly": -0.447995,
+    "vol": 0.147295,
+    "sharpe": 0.42761,
+    "d_cagr": -0.000171,
+    "d_mdd": -0.065226,
+    "pass": true
+   }
+  ],
+  "same_exposure": {
+   "cagr": 0.099707,
+   "mdd": -0.470341,
+   "mdd_monthly": -0.430397,
+   "vol": 0.140077,
+   "sharpe": 0.42738,
+   "d_cagr": 0.002112,
+   "d_mdd": -0.046809,
+   "pass": true
+  },
+  "d_cagr": -0.008259,
+  "d_mdd": -0.12897,
+  "pass": true,
+  "crisis": {
+   "2008": {
+    "strategy_mdd": -0.423533,
+    "benchmark_mdd": -0.552502
+   },
+   "2020": {
+    "strategy_mdd": -0.290533,
+    "benchmark_mdd": -0.337905
+   },
+   "2022": {
+    "strategy_mdd": -0.186008,
+    "benchmark_mdd": -0.244916
+   },
+   "1973": {
+    "strategy_mdd": -0.323461,
+    "benchmark_mdd": -0.434832
+   },
+   "1987": {
+    "strategy_mdd": -0.280137,
+    "benchmark_mdd": -0.329626
+   },
+   "2000": {
+    "strategy_mdd": -0.356171,
+    "benchmark_mdd": -0.474141
+   },
+   "2025": {
+    "strategy_mdd": -0.143989,
+    "benchmark_mdd": -0.187471
+   },
+   "2015cn": null
+  },
+  "segments": {
+   "first_half": {
+    "cagr": 0.128704,
+    "mdd": -0.323461,
+    "bench_cagr": 0.139357,
+    "bench_mdd": -0.434832,
+    "d_cagr": -0.010653,
+    "d_mdd": -0.111371,
+    "pass": false,
+    "from": "1973-02-01"
+   },
+   "second_half": {
+    "cagr": 0.075565,
+    "mdd": -0.423533,
+    "bench_cagr": 0.081541,
+    "bench_mdd": -0.552502,
+    "d_cagr": -0.005975,
+    "d_mdd": -0.12897,
+    "pass": true,
+    "from": "2000-01-03"
+   },
+   "2015+": {
+    "cagr": 0.112226,
+    "mdd": -0.290533,
+    "bench_cagr": 0.13192,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.019694,
+    "d_mdd": -0.047372,
+    "pass": false,
+    "from": "2014-12-31"
+   },
+   "2020+": {
+    "cagr": 0.123249,
+    "mdd": -0.290533,
+    "bench_cagr": 0.142841,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.019593,
+    "d_mdd": -0.047372,
+    "pass": false,
+    "from": "2019-12-31"
+   },
+   "2023+": {
+    "cagr": 0.170529,
+    "mdd": -0.143989,
+    "bench_cagr": 0.196218,
+    "bench_mdd": -0.187471,
+    "d_cagr": -0.025689,
+    "d_mdd": -0.043482,
+    "pass": false,
+    "from": "2022-12-30"
+   },
+   "1988+": {
+    "cagr": 0.101582,
+    "mdd": -0.423533,
+    "bench_cagr": 0.114001,
+    "bench_mdd": -0.552502,
+    "d_cagr": -0.012419,
+    "d_mdd": -0.12897,
+    "pass": false,
+    "from": "1987-12-31"
+   },
+   "2000+": {
+    "cagr": 0.075216,
+    "mdd": -0.423533,
+    "bench_cagr": 0.081129,
+    "bench_mdd": -0.552502,
+    "d_cagr": -0.005913,
+    "d_mdd": -0.12897,
+    "pass": true,
+    "from": "1999-12-31"
+   },
+   "2011+": {
+    "cagr": 0.116169,
+    "mdd": -0.290533,
+    "bench_cagr": 0.137806,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.021637,
+    "d_mdd": -0.047372,
+    "pass": false,
+    "from": "2010-12-31"
+   }
+  },
+  "robust": {
+   "cost2x": {
+    "cagr": 0.101691,
+    "mdd": -0.423646,
+    "bench_cagr": 0.110078,
+    "bench_mdd": -0.552502,
+    "d_cagr": -0.008387,
+    "d_mdd": -0.128856,
+    "pass": true
+   },
+   "delay_1": {
+    "cagr": 0.101389,
+    "mdd": -0.425089,
+    "bench_cagr": 0.110078,
+    "bench_mdd": -0.552502,
+    "d_cagr": -0.008689,
+    "d_mdd": -0.127413,
+    "pass": true
+   },
+   "drop_best_crisis": {
+    "cagr": 0.11638,
+    "mdd": -0.356171,
+    "d_cagr": -0.014044,
+    "d_mdd": -0.11797,
+    "pass": false,
+    "dropped": [
+     "2007-10-09",
+     "2009-03-09"
+    ]
+   },
+   "drop_2008": {
+    "cagr": 0.11638,
+    "mdd": -0.356171,
+    "d_cagr": -0.014044,
+    "d_mdd": -0.11797,
+    "pass": false
+   }
+  },
+  "placebo_p": 0.032508,
+  "placebo_n": 645,
+  "boot_p_pass": 0.602,
+  "boot_dcagr_q05_50_95": [
+   -0.017699,
+   -0.008644,
+   0.001623
+  ],
+  "avg_exposure": 0.809452,
+  "turnover_per_year": 0.233341,
+  "notes": "月均价 < 含当月 10 个月均值 → 70%，否则 85%；次月首个交易日收盘成交"
+ },
+ {
+  "id": "L-027/MA10-1928",
+  "name": "单独十个月均线（长窗口）",
+  "window": [
+   "1928-10-01",
+   "2026-11-30"
+  ],
+  "freq": "D",
+  "strategy": {
+   "cagr": 0.092891,
+   "mdd": -0.714844,
+   "mdd_monthly": -0.710506,
+   "vol": 0.146569,
+   "sharpe": 0.448484
+  },
+  "benchmark": {
+   "name": "标普 500 全收益",
+   "cagr": 0.100188,
+   "mdd": -0.836129,
+   "mdd_monthly": -0.832621,
+   "vol": 0.189108,
+   "sharpe": 0.420588
+  },
+  "alt_benchmarks": [
+   {
+    "name": "恒定 80%",
+    "cagr": 0.089814,
+    "mdd": -0.750577,
+    "mdd_monthly": -0.746413,
+    "vol": 0.150464,
+    "sharpe": 0.421886,
+    "d_cagr": 0.003077,
+    "d_mdd": -0.035733,
+    "pass": true
+   }
+  ],
+  "same_exposure": {
+   "cagr": 0.08998,
+   "mdd": -0.752085,
+   "mdd_monthly": -0.74793,
+   "vol": 0.151037,
+   "sharpe": 0.421866,
+   "d_cagr": 0.002911,
+   "d_mdd": -0.037241,
+   "pass": true
+  },
+  "d_cagr": -0.007297,
+  "d_mdd": -0.121284,
+  "pass": true,
+  "crisis": {
+   "2008": {
+    "strategy_mdd": -0.423533,
+    "benchmark_mdd": -0.552502
+   },
+   "2020": {
+    "strategy_mdd": -0.290533,
+    "benchmark_mdd": -0.337905
+   },
+   "2022": {
+    "strategy_mdd": -0.186008,
+    "benchmark_mdd": -0.244916
+   },
+   "1929": {
+    "strategy_mdd": -0.714844,
+    "benchmark_mdd": -0.836129
+   },
+   "1973": {
+    "strategy_mdd": -0.338076,
+    "benchmark_mdd": -0.449736
+   },
+   "1987": {
+    "strategy_mdd": -0.280137,
+    "benchmark_mdd": -0.329626
+   },
+   "2000": {
+    "strategy_mdd": -0.356171,
+    "benchmark_mdd": -0.474141
+   },
+   "2025": {
+    "strategy_mdd": -0.143989,
+    "benchmark_mdd": -0.187471
+   },
+   "2015cn": null
+  },
+  "segments": {
+   "first_half": {
+    "cagr": 0.075414,
+    "mdd": -0.714844,
+    "bench_cagr": 0.078791,
+    "bench_mdd": -0.836129,
+    "d_cagr": -0.003377,
+    "d_mdd": -0.121284,
+    "pass": true,
+    "from": "1928-10-01"
+   },
+   "second_half": {
+    "cagr": 0.110653,
+    "mdd": -0.423533,
+    "bench_cagr": 0.12201,
+    "bench_mdd": -0.552502,
+    "d_cagr": -0.011357,
+    "d_mdd": -0.12897,
+    "pass": false,
+    "from": "1977-10-31"
+   },
+   "2015+": {
+    "cagr": 0.112226,
+    "mdd": -0.290533,
+    "bench_cagr": 0.13192,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.019694,
+    "d_mdd": -0.047372,
+    "pass": false,
+    "from": "2014-12-31"
+   },
+   "2020+": {
+    "cagr": 0.123249,
+    "mdd": -0.290533,
+    "bench_cagr": 0.142841,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.019593,
+    "d_mdd": -0.047372,
+    "pass": false,
+    "from": "2019-12-31"
+   },
+   "2023+": {
+    "cagr": 0.170529,
+    "mdd": -0.143989,
+    "bench_cagr": 0.196218,
+    "bench_mdd": -0.187471,
+    "d_cagr": -0.025689,
+    "d_mdd": -0.043482,
+    "pass": false,
+    "from": "2022-12-30"
+   },
+   "1973+": {
+    "cagr": 0.101203,
+    "mdd": -0.423533,
+    "bench_cagr": 0.109345,
+    "bench_mdd": -0.552502,
+    "d_cagr": -0.008142,
+    "d_mdd": -0.12897,
+    "pass": true,
+    "from": "1972-12-29"
+   }
+  },
+  "robust": {
+   "cost2x": {
+    "cagr": 0.092756,
+    "mdd": -0.715005,
+    "bench_cagr": 0.100188,
+    "bench_mdd": -0.836129,
+    "d_cagr": -0.007433,
+    "d_mdd": -0.121123,
+    "pass": true
+   },
+   "delay_1": {
+    "cagr": 0.091622,
+    "mdd": -0.722743,
+    "bench_cagr": 0.100188,
+    "bench_mdd": -0.836129,
+    "d_cagr": -0.008566,
+    "d_mdd": -0.113386,
+    "pass": true
+   },
+   "drop_best_crisis": {
+    "cagr": 0.110146,
+    "mdd": -0.423533,
+    "d_cagr": -0.014129,
+    "d_mdd": -0.12897,
+    "pass": false,
+    "dropped": [
+     "1929-09-16",
+     "1932-06-01"
+    ]
+   },
+   "drop_2008": {
+    "cagr": 0.100561,
+    "mdd": -0.714844,
+    "d_cagr": -0.01036,
+    "d_mdd": -0.121284,
+    "pass": false
+   }
+  },
+  "placebo_p": 0.036503,
+  "placebo_n": 1177,
+  "boot_p_pass": 0.7,
+  "boot_dcagr_q05_50_95": [
+   -0.01591,
+   -0.007495,
+   0.000939
+  ],
+  "avg_exposure": 0.802924,
+  "turnover_per_year": 0.248679,
+  "notes": "1928-12 起；1988 前为 ^GSPC + 席勒股息"
+ },
+ {
+  "id": "L-027/MA10-100-70",
+  "name": "十个月均线（100% / 70%，敏感性）",
+  "window": [
+   "1973-02-01",
+   "2026-11-30"
+  ],
+  "freq": "D",
+  "strategy": {
+   "cagr": 0.11001,
+   "mdd": -0.429093,
+   "mdd_monthly": -0.39039,
+   "vol": 0.152919,
+   "sharpe": 0.46509
+  },
+  "benchmark": {
+   "name": "标普 500 全收益",
+   "cagr": 0.110078,
+   "mdd": -0.552502,
+   "mdd_monthly": -0.509488,
+   "vol": 0.174238,
+   "sharpe": 0.428523
+  },
+  "alt_benchmarks": [],
+  "same_exposure": {
+   "cagr": 0.105751,
+   "mdd": -0.518682,
+   "mdd_monthly": -0.476745,
+   "vol": 0.159539,
+   "sharpe": 0.428014,
+   "d_cagr": 0.004259,
+   "d_mdd": -0.089588,
+   "pass": true
+  },
+  "d_cagr": -6.8e-05,
+  "d_mdd": -0.123409,
+  "pass": true,
+  "crisis": {
+   "2008": {
+    "strategy_mdd": -0.429093,
+    "benchmark_mdd": -0.552502
+   },
+   "2020": {
+    "strategy_mdd": -0.337905,
+    "benchmark_mdd": -0.337905
+   },
+   "2022": {
+    "strategy_mdd": -0.199177,
+    "benchmark_mdd": -0.244916
+   },
+   "1973": {
+    "strategy_mdd": -0.347961,
+    "benchmark_mdd": -0.434832
+   },
+   "1987": {
+    "strategy_mdd": -0.329626,
+    "benchmark_mdd": -0.329626
+   },
+   "2000": {
+    "strategy_mdd": -0.369111,
+    "benchmark_mdd": -0.474141
+   },
+   "2025": {
+    "strategy_mdd": -0.155624,
+    "benchmark_mdd": -0.187471
+   },
+   "2015cn": null
+  },
+  "segments": {
+   "first_half": {
+    "cagr": 0.13545,
+    "mdd": -0.347961,
+    "bench_cagr": 0.139357,
+    "bench_mdd": -0.434832,
+    "d_cagr": -0.003907,
+    "d_mdd": -0.086871,
+    "pass": true,
+    "from": "1973-02-01"
+   },
+   "second_half": {
+    "cagr": 0.08513,
+    "mdd": -0.429093,
+    "bench_cagr": 0.081541,
+    "bench_mdd": -0.552502,
+    "d_cagr": 0.00359,
+    "d_mdd": -0.123409,
+    "pass": true,
+    "from": "2000-01-03"
+   },
+   "2015+": {
+    "cagr": 0.123541,
+    "mdd": -0.337905,
+    "bench_cagr": 0.13192,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.008379,
+    "d_mdd": -0.0,
+    "pass": false,
+    "from": "2014-12-31"
+   },
+   "2020+": {
+    "cagr": 0.134702,
+    "mdd": -0.337905,
+    "bench_cagr": 0.142841,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.008139,
+    "d_mdd": -0.0,
+    "pass": false,
+    "from": "2019-12-31"
+   },
+   "2023+": {
+    "cagr": 0.189922,
+    "mdd": -0.155624,
+    "bench_cagr": 0.196218,
+    "bench_mdd": -0.187471,
+    "d_cagr": -0.006296,
+    "d_mdd": -0.031847,
+    "pass": true,
+    "from": "2022-12-30"
+   },
+   "1988+": {
+    "cagr": 0.111824,
+    "mdd": -0.429093,
+    "bench_cagr": 0.114001,
+    "bench_mdd": -0.552502,
+    "d_cagr": -0.002176,
+    "d_mdd": -0.123409,
+    "pass": true,
+    "from": "1987-12-31"
+   },
+   "2000+": {
+    "cagr": 0.084717,
+    "mdd": -0.429093,
+    "bench_cagr": 0.081129,
+    "bench_mdd": -0.552502,
+    "d_cagr": 0.003587,
+    "d_mdd": -0.123409,
+    "pass": true,
+    "from": "1999-12-31"
+   },
+   "2011+": {
+    "cagr": 0.129428,
+    "mdd": -0.337905,
+    "bench_cagr": 0.137806,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.008378,
+    "d_mdd": -0.0,
+    "pass": false,
+    "from": "2010-12-31"
+   }
+  },
+  "robust": {
+   "cost2x": {
+    "cagr": 0.109793,
+    "mdd": -0.429249,
+    "bench_cagr": 0.110078,
+    "bench_mdd": -0.552502,
+    "d_cagr": -0.000285,
+    "d_mdd": -0.123254,
+    "pass": true
+   },
+   "delay_1": {
+    "cagr": 0.109133,
+    "mdd": -0.432175,
+    "bench_cagr": 0.110078,
+    "bench_mdd": -0.552502,
+    "d_cagr": -0.000946,
+    "d_mdd": -0.120327,
+    "pass": true
+   },
+   "drop_best_crisis": {
+    "cagr": 0.125112,
+    "mdd": -0.369111,
+    "d_cagr": -0.005312,
+    "d_mdd": -0.10503,
+    "pass": true,
+    "dropped": [
+     "2007-10-09",
+     "2009-03-09"
+    ]
+   },
+   "drop_2008": {
+    "cagr": 0.125112,
+    "mdd": -0.369111,
+    "d_cagr": -0.005312,
+    "d_mdd": -0.10503,
+    "pass": true
+   }
+  },
+  "placebo_p": 0.010836,
+  "placebo_n": 645,
+  "boot_p_pass": 0.913,
+  "boot_dcagr_q05_50_95": [
+   -0.008232,
+   -0.000167,
+   0.008356
+  ],
+  "avg_exposure": 0.91839,
+  "turnover_per_year": 0.391315,
+  "notes": "非原规则，只作对照"
+ },
+ {
+  "id": "HOLD/SPX",
+  "name": "一直持有标普",
+  "window": [
+   "1973-02-01",
+   "2026-11-30"
+  ],
+  "freq": "D",
+  "strategy": {
+   "cagr": 0.110078,
+   "mdd": -0.552502,
+   "mdd_monthly": -0.509488,
+   "vol": 0.174238,
+   "sharpe": 0.428523
+  },
+  "benchmark": {
+   "name": "标普 500 全收益",
+   "cagr": 0.110078,
+   "mdd": -0.552502,
+   "mdd_monthly": -0.509488,
+   "vol": 0.174238,
+   "sharpe": 0.428523
+  },
+  "alt_benchmarks": [],
+  "same_exposure": {
+   "cagr": 0.110078,
+   "mdd": -0.552502,
+   "mdd_monthly": -0.509488,
+   "vol": 0.174238,
+   "sharpe": 0.428523,
+   "d_cagr": 0.0,
+   "d_mdd": 0.0,
+   "pass": false
+  },
+  "d_cagr": 0.0,
+  "d_mdd": -0.0,
+  "pass": null,
+  "crisis": {
+   "2008": {
+    "strategy_mdd": -0.552502,
+    "benchmark_mdd": -0.552502
+   },
+   "2020": {
+    "strategy_mdd": -0.337905,
+    "benchmark_mdd": -0.337905
+   },
+   "2022": {
+    "strategy_mdd": -0.244916,
+    "benchmark_mdd": -0.244916
+   },
+   "1973": {
+    "strategy_mdd": -0.434832,
+    "benchmark_mdd": -0.434832
+   },
+   "1987": {
+    "strategy_mdd": -0.329626,
+    "benchmark_mdd": -0.329626
+   },
+   "2000": {
+    "strategy_mdd": -0.474141,
+    "benchmark_mdd": -0.474141
+   },
+   "2025": {
+    "strategy_mdd": -0.187471,
+    "benchmark_mdd": -0.187471
+   },
+   "2015cn": null
+  },
+  "segments": {
+   "first_half": {
+    "cagr": 0.139357,
+    "mdd": -0.434832,
+    "bench_cagr": 0.139357,
+    "bench_mdd": -0.434832,
+    "d_cagr": -0.0,
+    "d_mdd": -0.0,
+    "pass": true,
+    "from": "1973-02-01"
+   },
+   "second_half": {
+    "cagr": 0.081541,
+    "mdd": -0.552502,
+    "bench_cagr": 0.081541,
+    "bench_mdd": -0.552502,
+    "d_cagr": 0.0,
+    "d_mdd": -0.0,
+    "pass": true,
+    "from": "2000-01-03"
+   },
+   "2015+": {
+    "cagr": 0.13192,
+    "mdd": -0.337905,
+    "bench_cagr": 0.13192,
+    "bench_mdd": -0.337905,
+    "d_cagr": 0.0,
+    "d_mdd": -0.0,
+    "pass": true,
+    "from": "2014-12-31"
+   },
+   "2020+": {
+    "cagr": 0.142841,
+    "mdd": -0.337905,
+    "bench_cagr": 0.142841,
+    "bench_mdd": -0.337905,
+    "d_cagr": 0.0,
+    "d_mdd": -0.0,
+    "pass": true,
+    "from": "2019-12-31"
+   },
+   "2023+": {
+    "cagr": 0.196218,
+    "mdd": -0.187471,
+    "bench_cagr": 0.196218,
+    "bench_mdd": -0.187471,
+    "d_cagr": 0.0,
+    "d_mdd": 0.0,
+    "pass": true,
+    "from": "2022-12-30"
+   },
+   "1988+": {
+    "cagr": 0.114001,
+    "mdd": -0.552502,
+    "bench_cagr": 0.114001,
+    "bench_mdd": -0.552502,
+    "d_cagr": 0.0,
+    "d_mdd": -0.0,
+    "pass": true,
+    "from": "1987-12-31"
+   },
+   "2000+": {
+    "cagr": 0.081129,
+    "mdd": -0.552502,
+    "bench_cagr": 0.081129,
+    "bench_mdd": -0.552502,
+    "d_cagr": 0.0,
+    "d_mdd": -0.0,
+    "pass": true,
+    "from": "1999-12-31"
+   },
+   "2011+": {
+    "cagr": 0.137806,
+    "mdd": -0.337905,
+    "bench_cagr": 0.137806,
+    "bench_mdd": -0.337905,
+    "d_cagr": 0.0,
+    "d_mdd": -0.0,
+    "pass": true,
+    "from": "2010-12-31"
+   }
+  },
+  "robust": {
+   "cost2x": {
+    "cagr": 0.110078,
+    "mdd": -0.552502,
+    "bench_cagr": 0.110078,
+    "bench_mdd": -0.552502,
+    "d_cagr": 0.0,
+    "d_mdd": -0.0,
+    "pass": true
+   },
+   "delay_1": {
+    "cagr": 0.110078,
+    "mdd": -0.552502,
+    "bench_cagr": 0.110078,
+    "bench_mdd": -0.552502,
+    "d_cagr": 0.0,
+    "d_mdd": -0.0,
+    "pass": true
+   },
+   "drop_best_crisis": {
+    "cagr": 0.130424,
+    "mdd": -0.474141,
+    "d_cagr": 0.0,
+    "d_mdd": -0.0,
+    "pass": true,
+    "dropped": [
+     "2007-10-09",
+     "2009-03-09"
+    ]
+   },
+   "drop_2008": {
+    "cagr": 0.130424,
+    "mdd": -0.474141,
+    "d_cagr": 0.0,
+    "d_mdd": -0.0,
+    "pass": true
+   }
+  },
+  "placebo_p": null,
+  "placebo_n": 0,
+  "boot_p_pass": null,
+  "boot_dcagr_q05_50_95": [
+   -0.0,
+   0.0,
+   0.0
+  ],
+  "avg_exposure": 1.0,
+  "turnover_per_year": 0.0,
+  "notes": "每月首个交易日再平衡；基准自身，不判定"
+ },
+ {
+  "id": "CONST/60",
+  "name": "恒定 60%",
+  "window": [
+   "1973-02-01",
+   "2026-11-30"
+  ],
+  "freq": "D",
+  "strategy": {
+   "cagr": 0.087265,
+   "mdd": -0.366525,
+   "mdd_monthly": -0.332451,
+   "vol": 0.103145,
+   "sharpe": 0.426283
+  },
+  "benchmark": {
+   "name": "标普 500 全收益",
+   "cagr": 0.110078,
+   "mdd": -0.552502,
+   "mdd_monthly": -0.509488,
+   "vol": 0.174238,
+   "sharpe": 0.428523
+  },
+  "alt_benchmarks": [],
+  "same_exposure": {
+   "cagr": 0.087298,
+   "mdd": -0.366807,
+   "mdd_monthly": -0.332714,
+   "vol": 0.103238,
+   "sharpe": 0.426286,
+   "d_cagr": -3.3e-05,
+   "d_mdd": -0.000282,
+   "pass": true
+  },
+  "d_cagr": -0.022813,
+  "d_mdd": -0.185978,
+  "pass": false,
+  "crisis": {
+   "2008": {
+    "strategy_mdd": -0.366525,
+    "benchmark_mdd": -0.552502
+   },
+   "2020": {
+    "strategy_mdd": -0.208966,
+    "benchmark_mdd": -0.337905
+   },
+   "2022": {
+    "strategy_mdd": -0.14778,
+    "benchmark_mdd": -0.244916
+   },
+   "1973": {
+    "strategy_mdd": -0.251107,
+    "benchmark_mdd": -0.434832
+   },
+   "1987": {
+    "strategy_mdd": -0.200779,
+    "benchmark_mdd": -0.329626
+   },
+   "2000": {
+    "strategy_mdd": -0.293777,
+    "benchmark_mdd": -0.474141
+   },
+   "2025": {
+    "strategy_mdd": -0.113321,
+    "benchmark_mdd": -0.187471
+   },
+   "2015cn": null
+  },
+  "segments": {
+   "first_half": {
+    "cagr": 0.115234,
+    "mdd": -0.251107,
+    "bench_cagr": 0.139357,
+    "bench_mdd": -0.434832,
+    "d_cagr": -0.024122,
+    "d_mdd": -0.183725,
+    "pass": false,
+    "from": "1973-02-01"
+   },
+   "second_half": {
+    "cagr": 0.059987,
+    "mdd": -0.366525,
+    "bench_cagr": 0.081541,
+    "bench_mdd": -0.552502,
+    "d_cagr": -0.021554,
+    "d_mdd": -0.185978,
+    "pass": false,
+    "from": "2000-01-03"
+   },
+   "2015+": {
+    "cagr": 0.089792,
+    "mdd": -0.208966,
+    "bench_cagr": 0.13192,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.042128,
+    "d_mdd": -0.128938,
+    "pass": false,
+    "from": "2014-12-31"
+   },
+   "2020+": {
+    "cagr": 0.100355,
+    "mdd": -0.208966,
+    "bench_cagr": 0.142841,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.042487,
+    "d_mdd": -0.128938,
+    "pass": false,
+    "from": "2019-12-31"
+   },
+   "2023+": {
+    "cagr": 0.136125,
+    "mdd": -0.113321,
+    "bench_cagr": 0.196218,
+    "bench_mdd": -0.187471,
+    "d_cagr": -0.060093,
+    "d_mdd": -0.07415,
+    "pass": false,
+    "from": "2022-12-30"
+   },
+   "1988+": {
+    "cagr": 0.083072,
+    "mdd": -0.366525,
+    "bench_cagr": 0.114001,
+    "bench_mdd": -0.552502,
+    "d_cagr": -0.030929,
+    "d_mdd": -0.185978,
+    "pass": false,
+    "from": "1987-12-31"
+   },
+   "2000+": {
+    "cagr": 0.059744,
+    "mdd": -0.366525,
+    "bench_cagr": 0.081129,
+    "bench_mdd": -0.552502,
+    "d_cagr": -0.021385,
+    "d_mdd": -0.185978,
+    "pass": false,
+    "from": "1999-12-31"
+   },
+   "2011+": {
+    "cagr": 0.090669,
+    "mdd": -0.208966,
+    "bench_cagr": 0.137806,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.047137,
+    "d_mdd": -0.128938,
+    "pass": false,
+    "from": "2010-12-31"
+   }
+  },
+  "robust": {
+   "cost2x": {
+    "cagr": 0.087211,
+    "mdd": -0.366616,
+    "bench_cagr": 0.110078,
+    "bench_mdd": -0.552502,
+    "d_cagr": -0.022867,
+    "d_mdd": -0.185886,
+    "pass": false
+   },
+   "delay_1": {
+    "cagr": 0.087265,
+    "mdd": -0.366525,
+    "bench_cagr": 0.110078,
+    "bench_mdd": -0.552502,
+    "d_cagr": -0.022813,
+    "d_mdd": -0.185978,
+    "pass": false
+   },
+   "drop_best_crisis": {
+    "cagr": 0.099259,
+    "mdd": -0.293777,
+    "d_cagr": -0.031165,
+    "d_mdd": -0.180364,
+    "pass": false,
+    "dropped": [
+     "2007-10-09",
+     "2009-03-09"
+    ]
+   },
+   "drop_2008": {
+    "cagr": 0.099259,
+    "mdd": -0.293777,
+    "d_cagr": -0.031165,
+    "d_mdd": -0.180364,
+    "pass": false
+   }
+  },
+  "placebo_p": null,
+  "placebo_n": 0,
+  "boot_p_pass": 0.1025,
+  "boot_dcagr_q05_50_95": [
+   -0.039119,
+   -0.023147,
+   -0.006529
+  ],
+  "avg_exposure": 0.600531,
+  "turnover_per_year": 0.09925,
+  "notes": "每月首个交易日再平衡"
+ },
+ {
+  "id": "CONST/70",
+  "name": "恒定 70%",
+  "window": [
+   "1973-02-01",
+   "2026-11-30"
+  ],
+  "freq": "D",
+  "strategy": {
+   "cagr": 0.093338,
+   "mdd": -0.417938,
+   "mdd_monthly": -0.380702,
+   "vol": 0.120702,
+   "sharpe": 0.42679
+  },
+  "benchmark": {
+   "name": "标普 500 全收益",
+   "cagr": 0.110078,
+   "mdd": -0.552502,
+   "mdd_monthly": -0.509488,
+   "vol": 0.174238,
+   "sharpe": 0.428523
+  },
+  "alt_benchmarks": [],
+  "same_exposure": {
+   "cagr": 0.093364,
+   "mdd": -0.418155,
+   "mdd_monthly": -0.380907,
+   "vol": 0.120779,
+   "sharpe": 0.426792,
+   "d_cagr": -2.6e-05,
+   "d_mdd": -0.000217,
+   "pass": true
+  },
+  "d_cagr": -0.01674,
+  "d_mdd": -0.134565,
+  "pass": false,
+  "crisis": {
+   "2008": {
+    "strategy_mdd": -0.417938,
+    "benchmark_mdd": -0.552502
+   },
+   "2020": {
+    "strategy_mdd": -0.24199,
+    "benchmark_mdd": -0.337905
+   },
+   "2022": {
+    "strategy_mdd": -0.172739,
+    "benchmark_mdd": -0.244916
+   },
+   "1973": {
+    "strategy_mdd": -0.29845,
+    "benchmark_mdd": -0.434832
+   },
+   "1987": {
+    "strategy_mdd": -0.234103,
+    "benchmark_mdd": -0.329626
+   },
+   "2000": {
+    "strategy_mdd": -0.343085,
+    "benchmark_mdd": -0.474141
+   },
+   "2025": {
+    "strategy_mdd": -0.132237,
+    "benchmark_mdd": -0.187471
+   },
+   "2015cn": null
+  },
+  "segments": {
+   "first_half": {
+    "cagr": 0.121601,
+    "mdd": -0.29845,
+    "bench_cagr": 0.139357,
+    "bench_mdd": -0.434832,
+    "d_cagr": -0.017756,
+    "d_mdd": -0.136383,
+    "pass": false,
+    "from": "1973-02-01"
+   },
+   "second_half": {
+    "cagr": 0.065776,
+    "mdd": -0.417938,
+    "bench_cagr": 0.081541,
+    "bench_mdd": -0.552502,
+    "d_cagr": -0.015765,
+    "d_mdd": -0.134565,
+    "pass": false,
+    "from": "2000-01-03"
+   },
+   "2015+": {
+    "cagr": 0.100592,
+    "mdd": -0.24199,
+    "bench_cagr": 0.13192,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.031328,
+    "d_mdd": -0.095915,
+    "pass": false,
+    "from": "2014-12-31"
+   },
+   "2020+": {
+    "cagr": 0.111354,
+    "mdd": -0.24199,
+    "bench_cagr": 0.142841,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.031487,
+    "d_mdd": -0.095915,
+    "pass": false,
+    "from": "2019-12-31"
+   },
+   "2023+": {
+    "cagr": 0.151121,
+    "mdd": -0.132237,
+    "bench_cagr": 0.196218,
+    "bench_mdd": -0.187471,
+    "d_cagr": -0.045096,
+    "d_mdd": -0.055234,
+    "pass": false,
+    "from": "2022-12-30"
+   },
+   "1988+": {
+    "cagr": 0.091118,
+    "mdd": -0.417938,
+    "bench_cagr": 0.114001,
+    "bench_mdd": -0.552502,
+    "d_cagr": -0.022882,
+    "d_mdd": -0.134565,
+    "pass": false,
+    "from": "1987-12-31"
+   },
+   "2000+": {
+    "cagr": 0.065491,
+    "mdd": -0.417938,
+    "bench_cagr": 0.081129,
+    "bench_mdd": -0.552502,
+    "d_cagr": -0.015639,
+    "d_mdd": -0.134565,
+    "pass": false,
+    "from": "1999-12-31"
+   },
+   "2011+": {
+    "cagr": 0.102657,
+    "mdd": -0.24199,
+    "bench_cagr": 0.137806,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.035149,
+    "d_mdd": -0.095915,
+    "pass": false,
+    "from": "2010-12-31"
+   }
+  },
+  "robust": {
+   "cost2x": {
+    "cagr": 0.09329,
+    "mdd": -0.418012,
+    "bench_cagr": 0.110078,
+    "bench_mdd": -0.552502,
+    "d_cagr": -0.016788,
+    "d_mdd": -0.134491,
+    "pass": false
+   },
+   "delay_1": {
+    "cagr": 0.093338,
+    "mdd": -0.417938,
+    "bench_cagr": 0.110078,
+    "bench_mdd": -0.552502,
+    "d_cagr": -0.01674,
+    "d_mdd": -0.134565,
+    "pass": false
+   },
+   "drop_best_crisis": {
+    "cagr": 0.107351,
+    "mdd": -0.343085,
+    "d_cagr": -0.023073,
+    "d_mdd": -0.131056,
+    "pass": false,
+    "dropped": [
+     "2007-10-09",
+     "2009-03-09"
+    ]
+   },
+   "drop_2008": {
+    "cagr": 0.107351,
+    "mdd": -0.343085,
+    "d_cagr": -0.023073,
+    "d_mdd": -0.131056,
+    "pass": false
+   }
+  },
+  "placebo_p": null,
+  "placebo_n": 0,
+  "boot_p_pass": 0.1845,
+  "boot_dcagr_q05_50_95": [
+   -0.029119,
+   -0.017019,
+   -0.004499
+  ],
+  "avg_exposure": 0.700437,
+  "turnover_per_year": 0.086857,
+  "notes": "每月首个交易日再平衡"
+ },
+ {
+  "id": "CONST/80",
+  "name": "恒定 80%",
+  "window": [
+   "1973-02-01",
+   "2026-11-30"
+  ],
+  "freq": "D",
+  "strategy": {
+   "cagr": 0.099168,
+   "mdd": -0.465964,
+   "mdd_monthly": -0.426225,
+   "vol": 0.138395,
+   "sharpe": 0.427327
+  },
+  "benchmark": {
+   "name": "标普 500 全收益",
+   "cagr": 0.110078,
+   "mdd": -0.552502,
+   "mdd_monthly": -0.509488,
+   "vol": 0.174238,
+   "sharpe": 0.428523
+  },
+  "alt_benchmarks": [],
+  "same_exposure": {
+   "cagr": 0.099186,
+   "mdd": -0.466109,
+   "mdd_monthly": -0.426363,
+   "vol": 0.13845,
+   "sharpe": 0.427329,
+   "d_cagr": -1.8e-05,
+   "d_mdd": -0.000145,
+   "pass": true
+  },
+  "d_cagr": -0.01091,
+  "d_mdd": -0.086538,
+  "pass": false,
+  "crisis": {
+   "2008": {
+    "strategy_mdd": -0.465964,
+    "benchmark_mdd": -0.552502
+   },
+   "2020": {
+    "strategy_mdd": -0.274483,
+    "benchmark_mdd": -0.337905
+   },
+   "2022": {
+    "strategy_mdd": -0.197249,
+    "benchmark_mdd": -0.244916
+   },
+   "1973": {
+    "strategy_mdd": -0.34677,
+    "benchmark_mdd": -0.434832
+   },
+   "1987": {
+    "strategy_mdd": -0.266598,
+    "benchmark_mdd": -0.329626
+   },
+   "2000": {
+    "strategy_mdd": -0.389496,
+    "benchmark_mdd": -0.474141
+   },
+   "2025": {
+    "strategy_mdd": -0.150899,
+    "benchmark_mdd": -0.187471
+   },
+   "2015cn": null
+  },
+  "segments": {
+   "first_half": {
+    "cagr": 0.127747,
+    "mdd": -0.34677,
+    "bench_cagr": 0.139357,
+    "bench_mdd": -0.434832,
+    "d_cagr": -0.01161,
+    "d_mdd": -0.088063,
+    "pass": false,
+    "from": "1973-02-01"
+   },
+   "second_half": {
+    "cagr": 0.071302,
+    "mdd": -0.465964,
+    "bench_cagr": 0.081541,
+    "bench_mdd": -0.552502,
+    "d_cagr": -0.010239,
+    "d_mdd": -0.086538,
+    "pass": false,
+    "from": "2000-01-03"
+   },
+   "2015+": {
+    "cagr": 0.111219,
+    "mdd": -0.274483,
+    "bench_cagr": 0.13192,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.020701,
+    "d_mdd": -0.063422,
+    "pass": false,
+    "from": "2014-12-31"
+   },
+   "2020+": {
+    "cagr": 0.12211,
+    "mdd": -0.274483,
+    "bench_cagr": 0.142841,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.020732,
+    "d_mdd": -0.063422,
+    "pass": false,
+    "from": "2019-12-31"
+   },
+   "2023+": {
+    "cagr": 0.166138,
+    "mdd": -0.150899,
+    "bench_cagr": 0.196218,
+    "bench_mdd": -0.187471,
+    "d_cagr": -0.03008,
+    "d_mdd": -0.036573,
+    "pass": false,
+    "from": "2022-12-30"
+   },
+   "1988+": {
+    "cagr": 0.09896,
+    "mdd": -0.465964,
+    "bench_cagr": 0.114001,
+    "bench_mdd": -0.552502,
+    "d_cagr": -0.015041,
+    "d_mdd": -0.086538,
+    "pass": false,
+    "from": "1987-12-31"
+   },
+   "2000+": {
+    "cagr": 0.070975,
+    "mdd": -0.465964,
+    "bench_cagr": 0.081129,
+    "bench_mdd": -0.552502,
+    "d_cagr": -0.010155,
+    "d_mdd": -0.086538,
+    "pass": false,
+    "from": "1999-12-31"
+   },
+   "2011+": {
+    "cagr": 0.114515,
+    "mdd": -0.274483,
+    "bench_cagr": 0.137806,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.023291,
+    "d_mdd": -0.063422,
+    "pass": false,
+    "from": "2010-12-31"
+   }
+  },
+  "robust": {
+   "cost2x": {
+    "cagr": 0.099132,
+    "mdd": -0.466017,
+    "bench_cagr": 0.110078,
+    "bench_mdd": -0.552502,
+    "d_cagr": -0.010947,
+    "d_mdd": -0.086486,
+    "pass": false
+   },
+   "delay_1": {
+    "cagr": 0.099168,
+    "mdd": -0.465964,
+    "bench_cagr": 0.110078,
+    "bench_mdd": -0.552502,
+    "d_cagr": -0.01091,
+    "d_mdd": -0.086538,
+    "pass": false
+   },
+   "drop_best_crisis": {
+    "cagr": 0.115247,
+    "mdd": -0.389496,
+    "d_cagr": -0.015177,
+    "d_mdd": -0.084646,
+    "pass": false,
+    "dropped": [
+     "2007-10-09",
+     "2009-03-09"
+    ]
+   },
+   "drop_2008": {
+    "cagr": 0.115247,
+    "mdd": -0.389496,
+    "d_cagr": -0.015177,
+    "d_mdd": -0.084646,
+    "pass": false
+   }
+  },
+  "placebo_p": null,
+  "placebo_n": 0,
+  "boot_p_pass": 0.42,
+  "boot_dcagr_q05_50_95": [
+   -0.019219,
+   -0.011111,
+   -0.002714
+  ],
+  "avg_exposure": 0.800312,
+  "turnover_per_year": 0.066195,
+  "notes": "每月首个交易日再平衡"
+ },
+ {
+  "id": "L-069/silver2m",
+  "name": "金银比+VIX 双高买白银两个月，平时持有标普",
+  "window": [
+   "2005-09-22",
+   "2026-11-30"
+  ],
+  "freq": "D",
+  "strategy": {
+   "cagr": 0.126972,
+   "mdd": -0.486797,
+   "mdd_monthly": -0.402127,
+   "vol": 0.19729,
+   "sharpe": 0.614842
+  },
+  "benchmark": {
+   "name": "SPY（含息）",
+   "cagr": 0.108477,
+   "mdd": -0.551895,
+   "mdd_monthly": -0.507848,
+   "vol": 0.191257,
+   "sharpe": 0.540637
+  },
+  "alt_benchmarks": [
+   {
+    "name": "^SP500TR",
+    "cagr": 0.109435,
+    "mdd": -0.552502,
+    "mdd_monthly": -0.509488,
+    "vol": 0.192205,
+    "sharpe": 0.543556,
+    "d_cagr": 0.017537,
+    "d_mdd": -0.065706,
+    "pass": true
+   }
+  ],
+  "same_exposure": null,
+  "d_cagr": 0.018495,
+  "d_mdd": -0.065098,
+  "pass": true,
+  "crisis": {
+   "2008": {
+    "strategy_mdd": -0.486797,
+    "benchmark_mdd": -0.551895
+   },
+   "2020": {
+    "strategy_mdd": -0.369211,
+    "benchmark_mdd": -0.337173
+   },
+   "2022": {
+    "strategy_mdd": -0.268264,
+    "benchmark_mdd": -0.244964
+   },
+   "2025": {
+    "strategy_mdd": -0.174806,
+    "benchmark_mdd": -0.187552
+   },
+   "2015cn": null
+  },
+  "segments": {
+   "first_half": {
+    "cagr": 0.086241,
+    "mdd": -0.486797,
+    "bench_cagr": 0.074468,
+    "bench_mdd": -0.551895,
+    "d_cagr": 0.011773,
+    "d_mdd": -0.065098,
+    "pass": true,
+    "from": "2005-09-22"
+   },
+   "second_half": {
+    "cagr": 0.169242,
+    "mdd": -0.369211,
+    "bench_cagr": 0.143572,
+    "bench_mdd": -0.337173,
+    "d_cagr": 0.025671,
+    "d_mdd": 0.032038,
+    "pass": false,
+    "from": "2016-04-27"
+   },
+   "2015+": {
+    "cagr": 0.150246,
+    "mdd": -0.369211,
+    "bench_cagr": 0.130833,
+    "bench_mdd": -0.337173,
+    "d_cagr": 0.019413,
+    "d_mdd": 0.032038,
+    "pass": false,
+    "from": "2014-12-31"
+   },
+   "2020+": {
+    "cagr": 0.197839,
+    "mdd": -0.369211,
+    "bench_cagr": 0.141959,
+    "bench_mdd": -0.337173,
+    "d_cagr": 0.05588,
+    "d_mdd": 0.032038,
+    "pass": true,
+    "from": "2019-12-31"
+   },
+   "2023+": {
+    "cagr": 0.209279,
+    "mdd": -0.174806,
+    "bench_cagr": 0.194946,
+    "bench_mdd": -0.187552,
+    "d_cagr": 0.014333,
+    "d_mdd": -0.012747,
+    "pass": true,
+    "from": "2022-12-30"
+   },
+   "2011+": {
+    "cagr": 0.151221,
+    "mdd": -0.369211,
+    "bench_cagr": 0.136644,
+    "bench_mdd": -0.337173,
+    "d_cagr": 0.014577,
+    "d_mdd": 0.032038,
+    "pass": false,
+    "from": "2010-12-31"
+   }
+  },
+  "robust": {
+   "cost2x": {
+    "cagr": 0.124414,
+    "mdd": -0.488851,
+    "bench_cagr": 0.108477,
+    "bench_mdd": -0.551895,
+    "d_cagr": 0.015938,
+    "d_mdd": -0.063043,
+    "pass": true
+   },
+   "delay_1": {
+    "cagr": 0.131862,
+    "mdd": -0.471125,
+    "bench_cagr": 0.108477,
+    "bench_mdd": -0.551895,
+    "d_cagr": 0.023385,
+    "d_mdd": -0.08077,
+    "pass": true
+   },
+   "drop_best_crisis": {
+    "cagr": 0.166142,
+    "mdd": -0.369211,
+    "d_cagr": 0.003196,
+    "d_mdd": 0.032038,
+    "pass": false,
+    "dropped": [
+     "2007-10-09",
+     "2009-03-09"
+    ]
+   },
+   "drop_2008": {
+    "cagr": 0.166142,
+    "mdd": -0.369211,
+    "d_cagr": 0.003196,
+    "d_mdd": 0.032038,
+    "pass": false
+   }
+  },
+  "placebo_p": 0.058471,
+  "placebo_n": 2000,
+  "boot_p_pass": 0.6835,
+  "boot_dcagr_q05_50_95": [
+   -0.010327,
+   0.016995,
+   0.05572
+  ],
+  "avg_exposure": 1.0,
+  "turnover_per_year": 1.132704,
+  "notes": "信号次日收盘卖 SPY 买 SLV，满两个月的首个交易日收盘换回；每边 0.10%；weight = 白银占比；冻结后按 manager 裁定由次日开盘改为次日收盘",
+  "extra": {
+   "trades": [
+    {
+     "signal": "2008-09-16",
+     "buy": "2008-09-17",
+     "sell": "2008-11-17",
+     "slv": -0.231654,
+     "spy": -0.262801,
+     "vix": 30.299999,
+     "pct": 0.937251
+    },
+    {
+     "signal": "2009-01-28",
+     "buy": "2009-01-29",
+     "sell": "2009-03-30",
+     "slv": 0.043936,
+     "spy": -0.061456,
+     "vix": 39.66,
+     "pct": 0.905714
+    },
+    {
+     "signal": "2015-08-24",
+     "buy": "2015-08-25",
+     "sell": "2015-10-26",
+     "slv": 0.075741,
+     "spy": 0.111102,
+     "vix": 40.740002,
+     "pct": 0.985714
+    },
+    {
+     "signal": "2018-02-05",
+     "buy": "2018-02-06",
+     "sell": "2018-04-06",
+     "slv": -0.017997,
+     "spy": -0.0311,
+     "vix": 37.32,
+     "pct": 0.981349
+    },
+    {
+     "signal": "2018-12-21",
+     "buy": "2018-12-24",
+     "sell": "2019-02-25",
+     "slv": 0.069968,
+     "spy": 0.192797,
+     "vix": 30.110001,
+     "pct": 0.998413
+    },
+    {
+     "signal": "2020-02-27",
+     "buy": "2020-02-28",
+     "sell": "2020-04-28",
+     "slv": -0.095708,
+     "spy": -0.029872,
+     "vix": 39.16,
+     "pct": 0.997619
+    },
+    {
+     "signal": "2020-05-12",
+     "buy": "2020-05-13",
+     "sell": "2020-07-13",
+     "slv": 0.213687,
+     "spy": 0.122959,
+     "vix": 33.040001,
+     "pct": 0.985714
+    },
+    {
+     "signal": "2020-07-13",
+     "buy": "2020-07-14",
+     "sell": "2020-09-14",
+     "slv": 0.401722,
+     "spy": 0.061269,
+     "vix": 32.189999,
+     "pct": 0.95754
+    },
+    {
+     "signal": "2022-05-12",
+     "buy": "2022-05-13",
+     "sell": "2022-07-13",
+     "slv": -0.092723,
+     "spy": -0.052907,
+     "vix": 31.77,
+     "pct": 0.927778
+    },
+    {
+     "signal": "2022-09-26",
+     "buy": "2022-09-27",
+     "sell": "2022-11-28",
+     "slv": 0.135091,
+     "spy": 0.08952,
+     "vix": 32.259998,
+     "pct": 0.922619
+    },
+    {
+     "signal": "2024-08-05",
+     "buy": "2024-08-06",
+     "sell": "2024-10-07",
+     "slv": 0.169415,
+     "spy": 0.090762,
+     "vix": 38.57,
+     "pct": 0.929365
+    },
+    {
+     "signal": "2025-04-03",
+     "buy": "2025-04-04",
+     "sell": "2025-06-04",
+     "slv": 0.152687,
+     "spy": 0.179406,
+     "vix": 30.02,
+     "pct": 0.974206
+    }
+   ],
+   "n": 12,
+   "slv_wins": 7,
+   "mean_excess": 0.03454,
+   "median_excess": 0.022125,
+   "mean_excess_drop_best": 0.00673,
+   "open_fill_0.05pct（冻结时的主口径）": {
+    "cagr": 0.13827,
+    "mdd": -0.415422,
+    "bench_cagr": 0.108477,
+    "bench_mdd": -0.551895,
+    "d_cagr": 0.029793,
+    "d_mdd": -0.136473,
+    "pass": true
+   },
+   "open_fill_0.1pct": {
+    "cagr": 0.136979,
+    "mdd": -0.416591,
+    "bench_cagr": 0.108477,
+    "bench_mdd": -0.551895,
+    "d_cagr": 0.028502,
+    "d_mdd": -0.135303,
+    "pass": true
+   },
+   "open_fill_first_trade_at_close": {
+    "cagr": 0.131403,
+    "mdd": -0.485768,
+    "bench_cagr": 0.108477,
+    "bench_mdd": -0.551895,
+    "d_cagr": 0.022926,
+    "d_mdd": -0.066127,
+    "pass": true
+   }
+  }
+ },
+ {
+  "id": "L-078/B",
+  "name": "现行 v2.2（R2 的被替换对象，同口径）",
+  "window": [
+   "1987-01-02",
+   "2026-05-29"
+  ],
+  "freq": "D",
+  "strategy": {
+   "cagr": 0.101788,
+   "mdd": -0.32885,
+   "mdd_monthly": -0.19348,
+   "vol": 0.123193,
+   "sharpe": 0.597476
+  },
+  "benchmark": {
+   "name": "标普 500 全收益",
+   "cagr": 0.114168,
+   "mdd": -0.552502,
+   "mdd_monthly": -0.509488,
+   "vol": 0.183686,
+   "sharpe": 0.512447
+  },
+  "alt_benchmarks": [
+   {
+    "name": "现行 v2.2（不回补、无管理期货）",
+    "cagr": 0.101788,
+    "mdd": -0.32885,
+    "mdd_monthly": -0.19348,
+    "vol": 0.123193,
+    "sharpe": 0.597476,
+    "d_cagr": 0.0,
+    "d_mdd": 0.0,
+    "pass": false
+   },
+   {
+    "name": "E1（v2.2 + 管理期货）",
+    "cagr": 0.113805,
+    "mdd": -0.328143,
+    "mdd_monthly": -0.198398,
+    "vol": 0.123219,
+    "sharpe": 0.685456,
+    "d_cagr": -0.012017,
+    "d_mdd": 0.000707,
+    "pass": false
+   }
+  ],
+  "same_exposure": {
+   "cagr": 0.093986,
+   "mdd": -0.432498,
+   "mdd_monthly": -0.394456,
+   "vol": 0.132499,
+   "sharpe": 0.510774,
+   "d_cagr": 0.007802,
+   "d_mdd": -0.103648,
+   "pass": true
+  },
+  "d_cagr": -0.01238,
+  "d_mdd": -0.223653,
+  "pass": false,
+  "crisis": {
+   "2008": {
+    "strategy_mdd": -0.211059,
+    "benchmark_mdd": -0.552502
+   },
+   "2020": {
+    "strategy_mdd": -0.32885,
+    "benchmark_mdd": -0.337905
+   },
+   "2022": {
+    "strategy_mdd": -0.142919,
+    "benchmark_mdd": -0.244916
+   },
+   "1987": {
+    "strategy_mdd": -0.23492,
+    "benchmark_mdd": -0.329626
+   },
+   "2000": {
+    "strategy_mdd": -0.200918,
+    "benchmark_mdd": -0.474141
+   },
+   "2025": {
+    "strategy_mdd": -0.144053,
+    "benchmark_mdd": -0.187471
+   },
+   "2015cn": null
+  },
+  "segments": {
+   "first_half": {
+    "cagr": 0.109395,
+    "mdd": -0.23492,
+    "bench_cagr": 0.114465,
+    "bench_mdd": -0.474141,
+    "d_cagr": -0.00507,
+    "d_mdd": -0.239221,
+    "pass": true,
+    "from": "1987-01-02"
+   },
+   "second_half": {
+    "cagr": 0.094233,
+    "mdd": -0.32885,
+    "bench_cagr": 0.113871,
+    "bench_mdd": -0.552502,
+    "d_cagr": -0.019638,
+    "d_mdd": -0.223653,
+    "pass": false,
+    "from": "2006-09-15"
+   },
+   "2015+": {
+    "cagr": 0.098716,
+    "mdd": -0.32885,
+    "bench_cagr": 0.140762,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.042046,
+    "d_mdd": -0.009055,
+    "pass": false,
+    "from": "2014-12-31"
+   },
+   "2020+": {
+    "cagr": 0.100585,
+    "mdd": -0.32885,
+    "bench_cagr": 0.15966,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.059076,
+    "d_mdd": -0.009055,
+    "pass": false,
+    "from": "2019-12-31"
+   },
+   "2023+": {
+    "cagr": 0.177512,
+    "mdd": -0.144053,
+    "bench_cagr": 0.237868,
+    "bench_mdd": -0.187471,
+    "d_cagr": -0.060357,
+    "d_mdd": -0.043419,
+    "pass": false,
+    "from": "2022-12-30"
+   },
+   "2010+": {
+    "cagr": 0.105491,
+    "mdd": -0.32885,
+    "bench_cagr": 0.14495,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.039459,
+    "d_mdd": -0.009055,
+    "pass": false,
+    "from": "2009-12-31"
+   }
+  },
+  "robust": {
+   "cost2x": {
+    "cagr": 0.10095,
+    "mdd": -0.328955,
+    "bench_cagr": 0.114168,
+    "bench_mdd": -0.552502,
+    "d_cagr": -0.013218,
+    "d_mdd": -0.223548,
+    "pass": false
+   },
+   "delay_1": {
+    "cagr": 0.102627,
+    "mdd": -0.290535,
+    "bench_cagr": 0.114168,
+    "bench_mdd": -0.552502,
+    "d_cagr": -0.011541,
+    "d_mdd": -0.261967,
+    "pass": false
+   },
+   "drop_best_crisis": {
+    "cagr": 0.112697,
+    "mdd": -0.32885,
+    "d_cagr": -0.029899,
+    "d_mdd": -0.145291,
+    "pass": false,
+    "dropped": [
+     "2007-10-09",
+     "2009-03-09"
+    ]
+   },
+   "drop_2008": {
+    "cagr": 0.112697,
+    "mdd": -0.32885,
+    "d_cagr": -0.029899,
+    "d_mdd": -0.145291,
+    "pass": false
+   }
+  },
+  "placebo_p": 0.057082,
+  "placebo_n": 472,
+  "boot_p_pass": 0.406,
+  "boot_dcagr_q05_50_95": [
+   -0.035993,
+   -0.013629,
+   0.010044
+  ],
+  "avg_exposure": 0.730529,
+  "turnover_per_year": 0.760969,
+  "notes": "首个交易日成交、0.05%、现金计费",
+  "extra": {
+   "avg_equity": 0.729598,
+   "refill_months": 90
+  }
+ },
+ {
+  "id": "L-078/E1",
+  "name": "只加管理期货（不回补）",
+  "window": [
+   "1987-01-02",
+   "2026-05-29"
+  ],
+  "freq": "D",
+  "strategy": {
+   "cagr": 0.113805,
+   "mdd": -0.328143,
+   "mdd_monthly": -0.198398,
+   "vol": 0.123219,
+   "sharpe": 0.685456
+  },
+  "benchmark": {
+   "name": "标普 500 全收益",
+   "cagr": 0.114168,
+   "mdd": -0.552502,
+   "mdd_monthly": -0.509488,
+   "vol": 0.183686,
+   "sharpe": 0.512447
+  },
+  "alt_benchmarks": [
+   {
+    "name": "现行 v2.2（不回补、无管理期货）",
+    "cagr": 0.101788,
+    "mdd": -0.32885,
+    "mdd_monthly": -0.19348,
+    "vol": 0.123193,
+    "sharpe": 0.597476,
+    "d_cagr": 0.012017,
+    "d_mdd": -0.000707,
+    "pass": true
+   },
+   {
+    "name": "E1（v2.2 + 管理期货）",
+    "cagr": 0.113805,
+    "mdd": -0.328143,
+    "mdd_monthly": -0.198398,
+    "vol": 0.123219,
+    "sharpe": 0.685456,
+    "d_cagr": 0.0,
+    "d_mdd": 0.0,
+    "pass": false
+   }
+  ],
+  "same_exposure": {
+   "cagr": 0.093986,
+   "mdd": -0.432498,
+   "mdd_monthly": -0.394456,
+   "vol": 0.132499,
+   "sharpe": 0.510774,
+   "d_cagr": 0.019819,
+   "d_mdd": -0.104355,
+   "pass": true
+  },
+  "d_cagr": -0.000363,
+  "d_mdd": -0.224359,
+  "pass": true,
+  "crisis": {
+   "2008": {
+    "strategy_mdd": -0.181147,
+    "benchmark_mdd": -0.552502
+   },
+   "2020": {
+    "strategy_mdd": -0.328143,
+    "benchmark_mdd": -0.337905
+   },
+   "2022": {
+    "strategy_mdd": -0.120052,
+    "benchmark_mdd": -0.244916
+   },
+   "1987": {
+    "strategy_mdd": -0.238891,
+    "benchmark_mdd": -0.329626
+   },
+   "2000": {
+    "strategy_mdd": -0.148202,
+    "benchmark_mdd": -0.474141
+   },
+   "2025": {
+    "strategy_mdd": -0.146215,
+    "benchmark_mdd": -0.187471
+   },
+   "2015cn": null
+  },
+  "segments": {
+   "first_half": {
+    "cagr": 0.128091,
+    "mdd": -0.238891,
+    "bench_cagr": 0.114465,
+    "bench_mdd": -0.474141,
+    "d_cagr": 0.013626,
+    "d_mdd": -0.23525,
+    "pass": true,
+    "from": "1987-01-02"
+   },
+   "second_half": {
+    "cagr": 0.099701,
+    "mdd": -0.328143,
+    "bench_cagr": 0.113871,
+    "bench_mdd": -0.552502,
+    "d_cagr": -0.014171,
+    "d_mdd": -0.224359,
+    "pass": false,
+    "from": "2006-09-15"
+   },
+   "2015+": {
+    "cagr": 0.102667,
+    "mdd": -0.328143,
+    "bench_cagr": 0.140762,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.038095,
+    "d_mdd": -0.009762,
+    "pass": false,
+    "from": "2014-12-31"
+   },
+   "2020+": {
+    "cagr": 0.102833,
+    "mdd": -0.328143,
+    "bench_cagr": 0.15966,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.056827,
+    "d_mdd": -0.009762,
+    "pass": false,
+    "from": "2019-12-31"
+   },
+   "2023+": {
+    "cagr": 0.179626,
+    "mdd": -0.146215,
+    "bench_cagr": 0.237868,
+    "bench_mdd": -0.187471,
+    "d_cagr": -0.058242,
+    "d_mdd": -0.041256,
+    "pass": false,
+    "from": "2022-12-30"
+   },
+   "2010+": {
+    "cagr": 0.109606,
+    "mdd": -0.328143,
+    "bench_cagr": 0.14495,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.035344,
+    "d_mdd": -0.009762,
+    "pass": false,
+    "from": "2009-12-31"
+   }
+  },
+  "robust": {
+   "cost2x": {
+    "cagr": 0.112945,
+    "mdd": -0.328249,
+    "bench_cagr": 0.114168,
+    "bench_mdd": -0.552502,
+    "d_cagr": -0.001223,
+    "d_mdd": -0.224253,
+    "pass": true
+   },
+   "delay_1": {
+    "cagr": 0.113905,
+    "mdd": -0.283114,
+    "bench_cagr": 0.114168,
+    "bench_mdd": -0.552502,
+    "d_cagr": -0.000263,
+    "d_mdd": -0.269388,
+    "pass": true
+   },
+   "drop_best_crisis": {
+    "cagr": 0.124186,
+    "mdd": -0.328143,
+    "d_cagr": -0.01841,
+    "d_mdd": -0.145998,
+    "pass": false,
+    "dropped": [
+     "2007-10-09",
+     "2009-03-09"
+    ]
+   },
+   "drop_2008": {
+    "cagr": 0.124186,
+    "mdd": -0.328143,
+    "d_cagr": -0.01841,
+    "d_mdd": -0.145998,
+    "pass": false
+   }
+  },
+  "placebo_p": 0.063425,
+  "placebo_n": 472,
+  "boot_p_pass": 0.717,
+  "boot_dcagr_q05_50_95": [
+   -0.025677,
+   -0.001609,
+   0.023945
+  ],
+  "avg_exposure": 0.85469,
+  "turnover_per_year": 0.772891,
+  "notes": "",
+  "extra": {
+   "avg_equity": 0.729598,
+   "refill_months": 90
+  }
+ },
+ {
+  "id": "L-078/R1",
+  "name": "只回补（无管理期货）",
+  "window": [
+   "1987-01-02",
+   "2026-05-29"
+  ],
+  "freq": "D",
+  "strategy": {
+   "cagr": 0.111407,
+   "mdd": -0.32885,
+   "mdd_monthly": -0.201387,
+   "vol": 0.130598,
+   "sharpe": 0.637393
+  },
+  "benchmark": {
+   "name": "标普 500 全收益",
+   "cagr": 0.114168,
+   "mdd": -0.552502,
+   "mdd_monthly": -0.509488,
+   "vol": 0.183686,
+   "sharpe": 0.512447
+  },
+  "alt_benchmarks": [
+   {
+    "name": "现行 v2.2（不回补、无管理期货）",
+    "cagr": 0.101788,
+    "mdd": -0.32885,
+    "mdd_monthly": -0.19348,
+    "vol": 0.123193,
+    "sharpe": 0.597476,
+    "d_cagr": 0.009619,
+    "d_mdd": 0.0,
+    "pass": true
+   },
+   {
+    "name": "E1（v2.2 + 管理期货）",
+    "cagr": 0.113805,
+    "mdd": -0.328143,
+    "mdd_monthly": -0.198398,
+    "vol": 0.123219,
+    "sharpe": 0.685456,
+    "d_cagr": -0.002398,
+    "d_mdd": 0.000707,
+    "pass": false
+   }
+  ],
+  "same_exposure": {
+   "cagr": 0.097948,
+   "mdd": -0.45703,
+   "mdd_monthly": -0.417722,
+   "vol": 0.142095,
+   "sharpe": 0.511072,
+   "d_cagr": 0.013459,
+   "d_mdd": -0.12818,
+   "pass": true
+  },
+  "d_cagr": -0.002761,
+  "d_mdd": -0.223653,
+  "pass": true,
+  "crisis": {
+   "2008": {
+    "strategy_mdd": -0.211059,
+    "benchmark_mdd": -0.552502
+   },
+   "2020": {
+    "strategy_mdd": -0.32885,
+    "benchmark_mdd": -0.337905
+   },
+   "2022": {
+    "strategy_mdd": -0.142919,
+    "benchmark_mdd": -0.244916
+   },
+   "1987": {
+    "strategy_mdd": -0.23492,
+    "benchmark_mdd": -0.329626
+   },
+   "2000": {
+    "strategy_mdd": -0.223406,
+    "benchmark_mdd": -0.474141
+   },
+   "2025": {
+    "strategy_mdd": -0.144053,
+    "benchmark_mdd": -0.187471
+   },
+   "2015cn": null
+  },
+  "segments": {
+   "first_half": {
+    "cagr": 0.112794,
+    "mdd": -0.23492,
+    "bench_cagr": 0.114465,
+    "bench_mdd": -0.474141,
+    "d_cagr": -0.001671,
+    "d_mdd": -0.239221,
+    "pass": true,
+    "from": "1987-01-02"
+   },
+   "second_half": {
+    "cagr": 0.110022,
+    "mdd": -0.32885,
+    "bench_cagr": 0.113871,
+    "bench_mdd": -0.552502,
+    "d_cagr": -0.003849,
+    "d_mdd": -0.223653,
+    "pass": true,
+    "from": "2006-09-15"
+   },
+   "2015+": {
+    "cagr": 0.113991,
+    "mdd": -0.32885,
+    "bench_cagr": 0.140762,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.026771,
+    "d_mdd": -0.009055,
+    "pass": false,
+    "from": "2014-12-31"
+   },
+   "2020+": {
+    "cagr": 0.124627,
+    "mdd": -0.32885,
+    "bench_cagr": 0.15966,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.035034,
+    "d_mdd": -0.009055,
+    "pass": false,
+    "from": "2019-12-31"
+   },
+   "2023+": {
+    "cagr": 0.180338,
+    "mdd": -0.144053,
+    "bench_cagr": 0.237868,
+    "bench_mdd": -0.187471,
+    "d_cagr": -0.05753,
+    "d_mdd": -0.043419,
+    "pass": false,
+    "from": "2022-12-30"
+   },
+   "2010+": {
+    "cagr": 0.119572,
+    "mdd": -0.32885,
+    "bench_cagr": 0.14495,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.025378,
+    "d_mdd": -0.009055,
+    "pass": false,
+    "from": "2009-12-31"
+   }
+  },
+  "robust": {
+   "cost2x": {
+    "cagr": 0.110511,
+    "mdd": -0.328955,
+    "bench_cagr": 0.114168,
+    "bench_mdd": -0.552502,
+    "d_cagr": -0.003657,
+    "d_mdd": -0.223548,
+    "pass": true
+   },
+   "delay_1": {
+    "cagr": 0.113007,
+    "mdd": -0.290535,
+    "bench_cagr": 0.114168,
+    "bench_mdd": -0.552502,
+    "d_cagr": -0.001161,
+    "d_mdd": -0.261967,
+    "pass": true
+   },
+   "drop_best_crisis": {
+    "cagr": 0.122775,
+    "mdd": -0.32885,
+    "d_cagr": -0.019821,
+    "d_mdd": -0.145291,
+    "pass": false,
+    "dropped": [
+     "2007-10-09",
+     "2009-03-09"
+    ]
+   },
+   "drop_2008": {
+    "cagr": 0.122775,
+    "mdd": -0.32885,
+    "d_cagr": -0.019821,
+    "d_mdd": -0.145291,
+    "pass": false
+   }
+  },
+  "placebo_p": 0.021142,
+  "placebo_n": 472,
+  "boot_p_pass": 0.6835,
+  "boot_dcagr_q05_50_95": [
+   -0.024209,
+   -0.003899,
+   0.017903
+  ],
+  "avg_exposure": 0.781588,
+  "turnover_per_year": 0.806424,
+  "notes": "",
+  "extra": {
+   "avg_equity": 0.780867,
+   "refill_months": 90
+  }
+ },
+ {
+  "id": "L-078/R2",
+  "name": "谷底回补 + 管理期货补位",
+  "window": [
+   "1987-01-02",
+   "2026-05-29"
+  ],
+  "freq": "D",
+  "strategy": {
+   "cagr": 0.122784,
+   "mdd": -0.328143,
+   "mdd_monthly": -0.198398,
+   "vol": 0.130619,
+   "sharpe": 0.715322
+  },
+  "benchmark": {
+   "name": "标普 500 全收益",
+   "cagr": 0.114168,
+   "mdd": -0.552502,
+   "mdd_monthly": -0.509488,
+   "vol": 0.183686,
+   "sharpe": 0.512447
+  },
+  "alt_benchmarks": [
+   {
+    "name": "现行 v2.2（不回补、无管理期货）",
+    "cagr": 0.101788,
+    "mdd": -0.32885,
+    "mdd_monthly": -0.19348,
+    "vol": 0.123193,
+    "sharpe": 0.597476,
+    "d_cagr": 0.020995,
+    "d_mdd": -0.000707,
+    "pass": true
+   },
+   {
+    "name": "E1（v2.2 + 管理期货）",
+    "cagr": 0.113805,
+    "mdd": -0.328143,
+    "mdd_monthly": -0.198398,
+    "vol": 0.123219,
+    "sharpe": 0.685456,
+    "d_cagr": 0.008978,
+    "d_mdd": 0.0,
+    "pass": true
+   }
+  ],
+  "same_exposure": {
+   "cagr": 0.097948,
+   "mdd": -0.45703,
+   "mdd_monthly": -0.417722,
+   "vol": 0.142095,
+   "sharpe": 0.511072,
+   "d_cagr": 0.024836,
+   "d_mdd": -0.128887,
+   "pass": true
+  },
+  "d_cagr": 0.008616,
+  "d_mdd": -0.224359,
+  "pass": true,
+  "crisis": {
+   "2008": {
+    "strategy_mdd": -0.181147,
+    "benchmark_mdd": -0.552502
+   },
+   "2020": {
+    "strategy_mdd": -0.328143,
+    "benchmark_mdd": -0.337905
+   },
+   "2022": {
+    "strategy_mdd": -0.120052,
+    "benchmark_mdd": -0.244916
+   },
+   "1987": {
+    "strategy_mdd": -0.238891,
+    "benchmark_mdd": -0.329626
+   },
+   "2000": {
+    "strategy_mdd": -0.173714,
+    "benchmark_mdd": -0.474141
+   },
+   "2025": {
+    "strategy_mdd": -0.146215,
+    "benchmark_mdd": -0.187471
+   },
+   "2015cn": null
+  },
+  "segments": {
+   "first_half": {
+    "cagr": 0.130892,
+    "mdd": -0.238891,
+    "bench_cagr": 0.114465,
+    "bench_mdd": -0.474141,
+    "d_cagr": 0.016428,
+    "d_mdd": -0.23525,
+    "pass": true,
+    "from": "1987-01-02"
+   },
+   "second_half": {
+    "cagr": 0.114733,
+    "mdd": -0.328143,
+    "bench_cagr": 0.113871,
+    "bench_mdd": -0.552502,
+    "d_cagr": 0.000862,
+    "d_mdd": -0.224359,
+    "pass": true,
+    "from": "2006-09-15"
+   },
+   "2015+": {
+    "cagr": 0.11695,
+    "mdd": -0.328143,
+    "bench_cagr": 0.140762,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.023812,
+    "d_mdd": -0.009762,
+    "pass": false,
+    "from": "2014-12-31"
+   },
+   "2020+": {
+    "cagr": 0.127127,
+    "mdd": -0.328143,
+    "bench_cagr": 0.15966,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.032533,
+    "d_mdd": -0.009762,
+    "pass": false,
+    "from": "2019-12-31"
+   },
+   "2023+": {
+    "cagr": 0.176694,
+    "mdd": -0.146215,
+    "bench_cagr": 0.237868,
+    "bench_mdd": -0.187471,
+    "d_cagr": -0.061174,
+    "d_mdd": -0.041256,
+    "pass": false,
+    "from": "2022-12-30"
+   },
+   "2010+": {
+    "cagr": 0.122654,
+    "mdd": -0.328143,
+    "bench_cagr": 0.14495,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.022296,
+    "d_mdd": -0.009762,
+    "pass": false,
+    "from": "2009-12-31"
+   }
+  },
+  "robust": {
+   "cost2x": {
+    "cagr": 0.121868,
+    "mdd": -0.328249,
+    "bench_cagr": 0.114168,
+    "bench_mdd": -0.552502,
+    "d_cagr": 0.0077,
+    "d_mdd": -0.224253,
+    "pass": true
+   },
+   "delay_1": {
+    "cagr": 0.12346,
+    "mdd": -0.283114,
+    "bench_cagr": 0.114168,
+    "bench_mdd": -0.552502,
+    "d_cagr": 0.009292,
+    "d_mdd": -0.269388,
+    "pass": true
+   },
+   "drop_best_crisis": {
+    "cagr": 0.133587,
+    "mdd": -0.328143,
+    "d_cagr": -0.009009,
+    "d_mdd": -0.145998,
+    "pass": true,
+    "dropped": [
+     "2007-10-09",
+     "2009-03-09"
+    ]
+   },
+   "drop_2008": {
+    "cagr": 0.133587,
+    "mdd": -0.328143,
+    "d_cagr": -0.009009,
+    "d_mdd": -0.145998,
+    "pass": true
+   }
+  },
+  "placebo_p": 0.027484,
+  "placebo_n": 472,
+  "boot_p_pass": 0.91,
+  "boot_dcagr_q05_50_95": [
+   -0.013999,
+   0.007329,
+   0.03096
+  ],
+  "avg_exposure": 0.880073,
+  "turnover_per_year": 0.815527,
+  "notes": "管理期货 = AQR TSMOM 月值缩放到 10% 波动、扣 1.5%/年，月值均摊到日；净值不入库",
+  "extra": {
+   "avg_equity": 0.780867,
+   "refill_months": 90,
+   "episodes": [
+    {
+     "months": "1988-07…1989-03",
+     "n": 9,
+     "R2_over_E1": 0.009073,
+     "R1_over_B": 0.018855,
+     "spx": 0.120458
+    },
+    {
+     "months": "1991-04…1991-09",
+     "n": 6,
+     "R2_over_E1": 0.003179,
+     "R1_over_B": 0.010198,
+     "spx": 0.065604
+    },
+    {
+     "months": "1998-11…1999-09",
+     "n": 11,
+     "R2_over_E1": 0.070057,
+     "R1_over_B": 0.062514,
+     "spx": 0.168265
+    },
+    {
+     "months": "2002-04…2002-04",
+     "n": 1,
+     "R2_over_E1": -0.029473,
+     "R1_over_B": -0.027656,
+     "spx": -0.051522
+    },
+    {
+     "months": "2009-07…2010-03",
+     "n": 9,
+     "R2_over_E1": 0.095364,
+     "R1_over_B": 0.096448,
+     "spx": 0.295735
+    },
+    {
+     "months": "2010-10…2011-05",
+     "n": 8,
+     "R2_over_E1": 0.01035,
+     "R1_over_B": 0.016297,
+     "spx": 0.161957
+    },
+    {
+     "months": "2012-02…2012-08",
+     "n": 7,
+     "R2_over_E1": 0.020273,
+     "R1_over_B": 0.017427,
+     "spx": 0.07537
+    },
+    {
+     "months": "2019-03…2019-05",
+     "n": 3,
+     "R2_over_E1": -0.015745,
+     "R1_over_B": -0.003833,
+     "spx": -0.016275
+    },
+    {
+     "months": "2019-07…2019-12",
+     "n": 6,
+     "R2_over_E1": 0.024435,
+     "R1_over_B": 0.024353,
+     "spx": 0.110128
+    },
+    {
+     "months": "2020-06…2021-04",
+     "n": 11,
+     "R2_over_E1": 0.159316,
+     "R1_over_B": 0.138738,
+     "spx": 0.391994
+    },
+    {
+     "months": "2023-02…2023-10",
+     "n": 9,
+     "R2_over_E1": -0.005723,
+     "R1_over_B": -0.003721,
+     "spx": 0.041522
+    },
+    {
+     "months": "2025-06…2026-03",
+     "n": 10,
+     "R2_over_E1": -0.001807,
+     "R1_over_B": 0.012937,
+     "spx": 0.119155
+    }
+   ],
+   "refill_logadv_per_year_total": 0.008786,
+   "refill_logadv_per_year_best": 0.003297,
+   "signal_months": [
+    "1975-01",
+    "1975-02",
+    "1975-03",
+    "1975-04",
+    "1975-06",
+    "1980-05",
+    "1980-06",
+    "1980-07",
+    "1982-09",
+    "1988-06",
+    "1988-07",
+    "1988-08",
+    "1988-09",
+    "1991-03",
+    "1998-10",
+    "1998-11",
+    "1998-12",
+    "1999-01",
+    "1999-02",
+    "1999-03",
+    "2002-03",
+    "2009-06",
+    "2009-07",
+    "2009-08",
+    "2009-09",
+    "2010-09",
+    "2010-10",
+    "2010-11",
+    "2012-01",
+    "2012-02",
+    "2019-02",
+    "2019-03",
+    "2019-04",
+    "2019-06",
+    "2020-05",
+    "2020-06",
+    "2020-07",
+    "2020-08",
+    "2020-09",
+    "2020-10",
+    "2023-01",
+    "2023-02",
+    "2023-03",
+    "2023-04",
+    "2025-05",
+    "2025-06",
+    "2025-07",
+    "2025-08",
+    "2025-09"
+   ],
+   "adv_vs_B_per_year": {
+    "total": 0.018876,
+    "in_2007_07_2009_12": 0.002352,
+    "refill_part_2009": 0.002324,
+    "mf_part_2008": 0.000464
+   },
+   "drop_2008_vs_B": {
+    "cagr": 0.128097,
+    "mdd": -0.328143,
+    "d_cagr": 0.019477,
+    "d_mdd": -0.000707,
+    "pass": true
+   },
+   "vs_B": {
+    "cagr": 0.122784,
+    "mdd": -0.328143,
+    "bench_cagr": 0.101788,
+    "bench_mdd": -0.32885,
+    "d_cagr": 0.020995,
+    "d_mdd": -0.000707,
+    "pass": true
+   },
+   "vs_E1": {
+    "cagr": 0.122784,
+    "mdd": -0.328143,
+    "bench_cagr": 0.113805,
+    "bench_mdd": -0.328143,
+    "d_cagr": 0.008978,
+    "d_mdd": 0.0,
+    "pass": true
+   },
+   "R1_vs_B": {
+    "cagr": 0.111407,
+    "mdd": -0.32885,
+    "bench_cagr": 0.101788,
+    "bench_mdd": -0.32885,
+    "d_cagr": 0.009619,
+    "d_mdd": 0.0,
+    "pass": true
+   },
+   "refill_only_shift_p_cagr": 0.002088,
+   "mf_fee_stress": {
+    "0.000": {
+     "R2": {
+      "cagr": 0.124438,
+      "mdd": -0.328083,
+      "bench_cagr": 0.114168,
+      "bench_mdd": -0.552502,
+      "d_cagr": 0.01027,
+      "d_mdd": -0.224419,
+      "pass": true
+     },
+     "E1": {
+      "cagr": 0.115872,
+      "mdd": -0.328083,
+      "bench_cagr": 0.114168,
+      "bench_mdd": -0.552502,
+      "d_cagr": 0.001704,
+      "d_mdd": -0.224419,
+      "pass": true
+     }
+    },
+    "0.015": {
+     "R2": {
+      "cagr": 0.122784,
+      "mdd": -0.328143,
+      "bench_cagr": 0.114168,
+      "bench_mdd": -0.552502,
+      "d_cagr": 0.008616,
+      "d_mdd": -0.224359,
+      "pass": true
+     },
+     "E1": {
+      "cagr": 0.113805,
+      "mdd": -0.328143,
+      "bench_cagr": 0.114168,
+      "bench_mdd": -0.552502,
+      "d_cagr": -0.000363,
+      "d_mdd": -0.224359,
+      "pass": true
+     }
+    },
+    "0.030": {
+     "R2": {
+      "cagr": 0.121131,
+      "mdd": -0.328203,
+      "bench_cagr": 0.114168,
+      "bench_mdd": -0.552502,
+      "d_cagr": 0.006963,
+      "d_mdd": -0.224299,
+      "pass": true
+     },
+     "E1": {
+      "cagr": 0.111742,
+      "mdd": -0.328203,
+      "bench_cagr": 0.114168,
+      "bench_mdd": -0.552502,
+      "d_cagr": -0.002426,
+      "d_mdd": -0.224299,
+      "pass": true
+     }
+    },
+    "0.045": {
+     "R2": {
+      "cagr": 0.119481,
+      "mdd": -0.328263,
+      "bench_cagr": 0.114168,
+      "bench_mdd": -0.552502,
+      "d_cagr": 0.005313,
+      "d_mdd": -0.224239,
+      "pass": true
+     },
+     "E1": {
+      "cagr": 0.109682,
+      "mdd": -0.328263,
+      "bench_cagr": 0.114168,
+      "bench_mdd": -0.552502,
+      "d_cagr": -0.004486,
+      "d_mdd": -0.224239,
+      "pass": true
+     }
+    },
+    "0.060": {
+     "R2": {
+      "cagr": 0.117833,
+      "mdd": -0.328323,
+      "bench_cagr": 0.114168,
+      "bench_mdd": -0.552502,
+      "d_cagr": 0.003665,
+      "d_mdd": -0.224179,
+      "pass": true
+     },
+     "E1": {
+      "cagr": 0.107625,
+      "mdd": -0.328323,
+      "bench_cagr": 0.114168,
+      "bench_mdd": -0.552502,
+      "d_cagr": -0.006543,
+      "d_mdd": -0.224179,
+      "pass": true
+     }
+    }
+   },
+   "mf_live_check": {
+    "DBMF": {
+     "months": 83,
+     "start": "2019-07",
+     "aqr_cagr": 0.03688,
+     "fund_cagr": 0.091617,
+     "aqr_vol": 0.102636,
+     "fund_vol": 0.114168,
+     "corr": 0.574246,
+     "extra_drag_same_vol": -0.04618,
+     "aqr_mdd": -0.220561,
+     "fund_mdd": -0.172985
+    },
+    "KMLM": {
+     "months": 65,
+     "start": "2021-01",
+     "aqr_cagr": 0.060413,
+     "fund_cagr": 0.050155,
+     "aqr_vol": 0.095868,
+     "fund_vol": 0.129418,
+     "corr": 0.640057,
+     "extra_drag_same_vol": 0.012346,
+     "aqr_mdd": -0.094536,
+     "fund_mdd": -0.259263
+    },
+    "CTA": {
+     "months": 50,
+     "start": "2022-04",
+     "aqr_cagr": 0.056829,
+     "fund_cagr": 0.107104,
+     "aqr_vol": 0.075349,
+     "fund_vol": 0.163672,
+     "corr": 0.494623,
+     "extra_drag_same_vol": -0.018134,
+     "aqr_mdd": -0.081596,
+     "fund_mdd": -0.173231
+    },
+    "AQMIX": {
+     "months": 196,
+     "start": "2010-02",
+     "aqr_cagr": 0.039376,
+     "fund_cagr": 0.044482,
+     "aqr_vol": 0.098785,
+     "fund_vol": 0.099307,
+     "corr": 0.748173,
+     "extra_drag_same_vol": -0.004781,
+     "aqr_mdd": -0.238449,
+     "fund_mdd": -0.244259
+    },
+    "ASFYX": {
+     "months": 189,
+     "start": "2010-09",
+     "aqr_cagr": 0.0364,
+     "fund_cagr": 0.037308,
+     "aqr_vol": 0.098939,
+     "fund_vol": 0.122765,
+     "corr": 0.640318,
+     "extra_drag_same_vol": 0.002089,
+     "aqr_mdd": -0.238449,
+     "fund_mdd": -0.344372
+    },
+    "WTMF": {
+     "months": 184,
+     "start": "2011-02",
+     "aqr_cagr": 0.03449,
+     "fund_cagr": 0.010947,
+     "aqr_vol": 0.099863,
+     "fund_vol": 0.064095,
+     "corr": 0.324452,
+     "extra_drag_same_vol": 0.027467,
+     "aqr_mdd": -0.238449,
+     "fund_mdd": -0.30028
+    },
+    "RYMFX": {
+     "months": 231,
+     "start": "2007-03",
+     "aqr_cagr": 0.043653,
+     "fund_cagr": 0.013236,
+     "aqr_vol": 0.103973,
+     "fund_vol": 0.088294,
+     "corr": 0.588494,
+     "extra_drag_same_vol": 0.030806,
+     "aqr_mdd": -0.238449,
+     "fund_mdd": -0.304064
+    },
+    "PQTIX": {
+     "months": 148,
+     "start": "2014-02",
+     "aqr_cagr": 0.038434,
+     "fund_cagr": 0.044494,
+     "aqr_vol": 0.10153,
+     "fund_vol": 0.095343,
+     "corr": 0.506309,
+     "extra_drag_same_vol": -0.007156,
+     "aqr_mdd": -0.238449,
+     "fund_mdd": -0.241949
+    },
+    "DBMF+KMLM": {
+     "months": 65,
+     "start": "2021-01",
+     "aqr_cagr": 0.060413,
+     "fund_cagr": 0.076121,
+     "aqr_vol": 0.095868,
+     "fund_vol": 0.112291,
+     "corr": 0.680158,
+     "extra_drag_same_vol": -0.0096,
+     "aqr_mdd": -0.094536,
+     "fund_mdd": -0.188512
+    }
+   }
+  }
+ },
+ {
+  "id": "L-078/R2-nosustain",
+  "name": "R2 去掉「续持」条件",
+  "window": [
+   "1987-01-02",
+   "2026-05-29"
+  ],
+  "freq": "D",
+  "strategy": {
+   "cagr": 0.117275,
+   "mdd": -0.347902,
+   "mdd_monthly": -0.330269,
+   "vol": 0.134307,
+   "sharpe": 0.662674
+  },
+  "benchmark": {
+   "name": "标普 500 全收益",
+   "cagr": 0.114168,
+   "mdd": -0.552502,
+   "mdd_monthly": -0.509488,
+   "vol": 0.183686,
+   "sharpe": 0.512447
+  },
+  "alt_benchmarks": [
+   {
+    "name": "现行 v2.2（不回补、无管理期货）",
+    "cagr": 0.101788,
+    "mdd": -0.32885,
+    "mdd_monthly": -0.19348,
+    "vol": 0.123193,
+    "sharpe": 0.597476,
+    "d_cagr": 0.015487,
+    "d_mdd": 0.019052,
+    "pass": false
+   },
+   {
+    "name": "E1（v2.2 + 管理期货）",
+    "cagr": 0.113805,
+    "mdd": -0.328143,
+    "mdd_monthly": -0.198398,
+    "vol": 0.123219,
+    "sharpe": 0.685456,
+    "d_cagr": 0.00347,
+    "d_mdd": 0.019759,
+    "pass": false
+   }
+  ],
+  "same_exposure": {
+   "cagr": 0.098539,
+   "mdd": -0.460647,
+   "mdd_monthly": -0.421163,
+   "vol": 0.143543,
+   "sharpe": 0.511117,
+   "d_cagr": 0.018736,
+   "d_mdd": -0.112746,
+   "pass": true
+  },
+  "d_cagr": 0.003107,
+  "d_mdd": -0.204601,
+  "pass": true,
+  "crisis": {
+   "2008": {
+    "strategy_mdd": -0.181147,
+    "benchmark_mdd": -0.552502
+   },
+   "2020": {
+    "strategy_mdd": -0.328143,
+    "benchmark_mdd": -0.337905
+   },
+   "2022": {
+    "strategy_mdd": -0.120052,
+    "benchmark_mdd": -0.244916
+   },
+   "1987": {
+    "strategy_mdd": -0.238891,
+    "benchmark_mdd": -0.329626
+   },
+   "2000": {
+    "strategy_mdd": -0.347902,
+    "benchmark_mdd": -0.474141
+   },
+   "2025": {
+    "strategy_mdd": -0.146215,
+    "benchmark_mdd": -0.187471
+   },
+   "2015cn": null
+  },
+  "segments": {
+   "first_half": {
+    "cagr": 0.119149,
+    "mdd": -0.347902,
+    "bench_cagr": 0.114465,
+    "bench_mdd": -0.474141,
+    "d_cagr": 0.004684,
+    "d_mdd": -0.12624,
+    "pass": true,
+    "from": "1987-01-02"
+   },
+   "second_half": {
+    "cagr": 0.115405,
+    "mdd": -0.328143,
+    "bench_cagr": 0.113871,
+    "bench_mdd": -0.552502,
+    "d_cagr": 0.001533,
+    "d_mdd": -0.224359,
+    "pass": true,
+    "from": "2006-09-15"
+   },
+   "2015+": {
+    "cagr": 0.118112,
+    "mdd": -0.328143,
+    "bench_cagr": 0.140762,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.02265,
+    "d_mdd": -0.009762,
+    "pass": false,
+    "from": "2014-12-31"
+   },
+   "2020+": {
+    "cagr": 0.127127,
+    "mdd": -0.328143,
+    "bench_cagr": 0.15966,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.032533,
+    "d_mdd": -0.009762,
+    "pass": false,
+    "from": "2019-12-31"
+   },
+   "2023+": {
+    "cagr": 0.176694,
+    "mdd": -0.146215,
+    "bench_cagr": 0.237868,
+    "bench_mdd": -0.187471,
+    "d_cagr": -0.061174,
+    "d_mdd": -0.041256,
+    "pass": false,
+    "from": "2022-12-30"
+   },
+   "2010+": {
+    "cagr": 0.123466,
+    "mdd": -0.328143,
+    "bench_cagr": 0.14495,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.021484,
+    "d_mdd": -0.009762,
+    "pass": false,
+    "from": "2009-12-31"
+   }
+  },
+  "robust": {
+   "cost2x": {
+    "cagr": 0.116374,
+    "mdd": -0.348724,
+    "bench_cagr": 0.114168,
+    "bench_mdd": -0.552502,
+    "d_cagr": 0.002206,
+    "d_mdd": -0.203778,
+    "pass": true
+   },
+   "delay_1": {
+    "cagr": 0.119337,
+    "mdd": -0.357508,
+    "bench_cagr": 0.114168,
+    "bench_mdd": -0.552502,
+    "d_cagr": 0.005169,
+    "d_mdd": -0.194994,
+    "pass": true
+   },
+   "drop_best_crisis": {
+    "cagr": 0.127819,
+    "mdd": -0.347902,
+    "d_cagr": -0.014777,
+    "d_mdd": -0.12624,
+    "pass": false,
+    "dropped": [
+     "2007-10-09",
+     "2009-03-09"
+    ]
+   },
+   "drop_2008": {
+    "cagr": 0.127819,
+    "mdd": -0.347902,
+    "d_cagr": -0.014777,
+    "d_mdd": -0.12624,
+    "pass": false
+   }
+  },
+  "placebo_p": 0.052854,
+  "placebo_n": 472,
+  "boot_p_pass": 0.8215,
+  "boot_dcagr_q05_50_95": [
+   -0.018123,
+   0.001965,
+   0.0248
+  ],
+  "avg_exposure": 0.885961,
+  "turnover_per_year": 0.806624,
+  "notes": "",
+  "extra": {
+   "avg_equity": 0.788584,
+   "refill_months": 90
+  }
+ },
+ {
+  "id": "L-078/R1-nosustain",
+  "name": "只回补，去掉「续持」条件",
+  "window": [
+   "1987-01-02",
+   "2026-05-29"
+  ],
+  "freq": "D",
+  "strategy": {
+   "cagr": 0.106801,
+   "mdd": -0.36295,
+   "mdd_monthly": -0.345134,
+   "vol": 0.134275,
+   "sharpe": 0.592616
+  },
+  "benchmark": {
+   "name": "标普 500 全收益",
+   "cagr": 0.114168,
+   "mdd": -0.552502,
+   "mdd_monthly": -0.509488,
+   "vol": 0.183686,
+   "sharpe": 0.512447
+  },
+  "alt_benchmarks": [
+   {
+    "name": "现行 v2.2（不回补、无管理期货）",
+    "cagr": 0.101788,
+    "mdd": -0.32885,
+    "mdd_monthly": -0.19348,
+    "vol": 0.123193,
+    "sharpe": 0.597476,
+    "d_cagr": 0.005013,
+    "d_mdd": 0.0341,
+    "pass": false
+   },
+   {
+    "name": "E1（v2.2 + 管理期货）",
+    "cagr": 0.113805,
+    "mdd": -0.328143,
+    "mdd_monthly": -0.198398,
+    "vol": 0.123219,
+    "sharpe": 0.685456,
+    "d_cagr": -0.007004,
+    "d_mdd": 0.034807,
+    "pass": false
+   }
+  ],
+  "same_exposure": {
+   "cagr": 0.098539,
+   "mdd": -0.460647,
+   "mdd_monthly": -0.421163,
+   "vol": 0.143543,
+   "sharpe": 0.511117,
+   "d_cagr": 0.008262,
+   "d_mdd": -0.097698,
+   "pass": true
+  },
+  "d_cagr": -0.007367,
+  "d_mdd": -0.189553,
+  "pass": true,
+  "crisis": {
+   "2008": {
+    "strategy_mdd": -0.211059,
+    "benchmark_mdd": -0.552502
+   },
+   "2020": {
+    "strategy_mdd": -0.32885,
+    "benchmark_mdd": -0.337905
+   },
+   "2022": {
+    "strategy_mdd": -0.142919,
+    "benchmark_mdd": -0.244916
+   },
+   "1987": {
+    "strategy_mdd": -0.23492,
+    "benchmark_mdd": -0.329626
+   },
+   "2000": {
+    "strategy_mdd": -0.36295,
+    "benchmark_mdd": -0.474141
+   },
+   "2025": {
+    "strategy_mdd": -0.144053,
+    "benchmark_mdd": -0.187471
+   },
+   "2015cn": null
+  },
+  "segments": {
+   "first_half": {
+    "cagr": 0.102949,
+    "mdd": -0.36295,
+    "bench_cagr": 0.114465,
+    "bench_mdd": -0.474141,
+    "d_cagr": -0.011516,
+    "d_mdd": -0.111192,
+    "pass": false,
+    "from": "1987-01-02"
+   },
+   "second_half": {
+    "cagr": 0.110667,
+    "mdd": -0.32885,
+    "bench_cagr": 0.113871,
+    "bench_mdd": -0.552502,
+    "d_cagr": -0.003204,
+    "d_mdd": -0.223653,
+    "pass": true,
+    "from": "2006-09-15"
+   },
+   "2015+": {
+    "cagr": 0.11511,
+    "mdd": -0.32885,
+    "bench_cagr": 0.140762,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.025653,
+    "d_mdd": -0.009055,
+    "pass": false,
+    "from": "2014-12-31"
+   },
+   "2020+": {
+    "cagr": 0.124627,
+    "mdd": -0.32885,
+    "bench_cagr": 0.15966,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.035034,
+    "d_mdd": -0.009055,
+    "pass": false,
+    "from": "2019-12-31"
+   },
+   "2023+": {
+    "cagr": 0.180338,
+    "mdd": -0.144053,
+    "bench_cagr": 0.237868,
+    "bench_mdd": -0.187471,
+    "d_cagr": -0.05753,
+    "d_mdd": -0.043419,
+    "pass": false,
+    "from": "2022-12-30"
+   },
+   "2010+": {
+    "cagr": 0.120354,
+    "mdd": -0.32885,
+    "bench_cagr": 0.14495,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.024596,
+    "d_mdd": -0.009055,
+    "pass": false,
+    "from": "2009-12-31"
+   }
+  },
+  "robust": {
+   "cost2x": {
+    "cagr": 0.105918,
+    "mdd": -0.363852,
+    "bench_cagr": 0.114168,
+    "bench_mdd": -0.552502,
+    "d_cagr": -0.00825,
+    "d_mdd": -0.188651,
+    "pass": true
+   },
+   "delay_1": {
+    "cagr": 0.109645,
+    "mdd": -0.373129,
+    "bench_cagr": 0.114168,
+    "bench_mdd": -0.552502,
+    "d_cagr": -0.004523,
+    "d_mdd": -0.179373,
+    "pass": true
+   },
+   "drop_best_crisis": {
+    "cagr": 0.117949,
+    "mdd": -0.36295,
+    "d_cagr": -0.024647,
+    "d_mdd": -0.111192,
+    "pass": false,
+    "dropped": [
+     "2007-10-09",
+     "2009-03-09"
+    ]
+   },
+   "drop_2008": {
+    "cagr": 0.117949,
+    "mdd": -0.36295,
+    "d_cagr": -0.024647,
+    "d_mdd": -0.111192,
+    "pass": false
+   }
+  },
+  "placebo_p": 0.054968,
+  "placebo_n": 472,
+  "boot_p_pass": 0.5415,
+  "boot_dcagr_q05_50_95": [
+   -0.027332,
+   -0.00845,
+   0.01262
+  ],
+  "avg_exposure": 0.789393,
+  "turnover_per_year": 0.79775,
+  "notes": "",
+  "extra": {
+   "avg_equity": 0.788584,
+   "refill_months": 90
+  }
+ },
+ {
+  "id": "L-078/R2-live2021",
+  "name": "R2，2021 年起管理期货用 DBMF/KMLM 实盘",
+  "window": [
+   "1987-01-02",
+   "2026-11-30"
+  ],
+  "freq": "D",
+  "strategy": {
+   "cagr": 0.120322,
+   "mdd": -0.328143,
+   "mdd_monthly": -0.198398,
+   "vol": 0.130848,
+   "sharpe": 0.696698
+  },
+  "benchmark": {
+   "name": "标普 500 全收益",
+   "cagr": 0.111916,
+   "mdd": -0.552502,
+   "mdd_monthly": -0.509488,
+   "vol": 0.183497,
+   "sharpe": 0.501165
+  },
+  "alt_benchmarks": [],
+  "same_exposure": {
+   "cagr": 0.096277,
+   "mdd": -0.457437,
+   "mdd_monthly": -0.418109,
+   "vol": 0.142119,
+   "sharpe": 0.499539,
+   "d_cagr": 0.024044,
+   "d_mdd": -0.129294,
+   "pass": true
+  },
+  "d_cagr": 0.008406,
+  "d_mdd": -0.224359,
+  "pass": true,
+  "crisis": {
+   "2008": {
+    "strategy_mdd": -0.181147,
+    "benchmark_mdd": -0.552502
+   },
+   "2020": {
+    "strategy_mdd": -0.328143,
+    "benchmark_mdd": -0.337905
+   },
+   "2022": {
+    "strategy_mdd": -0.103676,
+    "benchmark_mdd": -0.244916
+   },
+   "1987": {
+    "strategy_mdd": -0.238891,
+    "benchmark_mdd": -0.329626
+   },
+   "2000": {
+    "strategy_mdd": -0.173714,
+    "benchmark_mdd": -0.474141
+   },
+   "2025": {
+    "strategy_mdd": -0.1516,
+    "benchmark_mdd": -0.187471
+   },
+   "2015cn": null
+  },
+  "segments": {
+   "first_half": {
+    "cagr": 0.13283,
+    "mdd": -0.238891,
+    "bench_cagr": 0.117355,
+    "bench_mdd": -0.474141,
+    "d_cagr": 0.015474,
+    "d_mdd": -0.23525,
+    "pass": true,
+    "from": "1987-01-02"
+   },
+   "second_half": {
+    "cagr": 0.107946,
+    "mdd": -0.328143,
+    "bench_cagr": 0.1065,
+    "bench_mdd": -0.552502,
+    "d_cagr": 0.001447,
+    "d_mdd": -0.224359,
+    "pass": true,
+    "from": "2006-12-18"
+   },
+   "2015+": {
+    "cagr": 0.109013,
+    "mdd": -0.328143,
+    "bench_cagr": 0.13192,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.022907,
+    "d_mdd": -0.009762,
+    "pass": false,
+    "from": "2014-12-31"
+   },
+   "2020+": {
+    "cagr": 0.112624,
+    "mdd": -0.328143,
+    "bench_cagr": 0.142841,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.030217,
+    "d_mdd": -0.009762,
+    "pass": false,
+    "from": "2019-12-31"
+   },
+   "2023+": {
+    "cagr": 0.141876,
+    "mdd": -0.1516,
+    "bench_cagr": 0.196218,
+    "bench_mdd": -0.187471,
+    "d_cagr": -0.054341,
+    "d_mdd": -0.035871,
+    "pass": false,
+    "from": "2022-12-30"
+   },
+   "2010+": {
+    "cagr": 0.116858,
+    "mdd": -0.328143,
+    "bench_cagr": 0.138566,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.021708,
+    "d_mdd": -0.009762,
+    "pass": false,
+    "from": "2009-12-31"
+   },
+   "2021+": {
+    "cagr": 0.123185,
+    "mdd": -0.1516,
+    "bench_cagr": 0.136079,
+    "bench_mdd": -0.244916,
+    "d_cagr": -0.012894,
+    "d_mdd": -0.093316,
+    "pass": false,
+    "from": "2020-12-31"
+   }
+  },
+  "robust": {
+   "cost2x": {
+    "cagr": 0.119414,
+    "mdd": -0.328249,
+    "bench_cagr": 0.111916,
+    "bench_mdd": -0.552502,
+    "d_cagr": 0.007499,
+    "d_mdd": -0.224253,
+    "pass": true
+   },
+   "delay_1": {
+    "cagr": 0.121223,
+    "mdd": -0.283114,
+    "bench_cagr": 0.111916,
+    "bench_mdd": -0.552502,
+    "d_cagr": 0.009307,
+    "d_mdd": -0.269388,
+    "pass": true
+   },
+   "drop_best_crisis": {
+    "cagr": 0.130868,
+    "mdd": -0.328143,
+    "d_cagr": -0.008956,
+    "d_mdd": -0.145998,
+    "pass": true,
+    "dropped": [
+     "2007-10-09",
+     "2009-03-09"
+    ]
+   },
+   "drop_2008": {
+    "cagr": 0.130868,
+    "mdd": -0.328143,
+    "d_cagr": -0.008956,
+    "d_mdd": -0.145998,
+    "pass": true
+   }
+  },
+  "placebo_p": null,
+  "placebo_n": 0,
+  "boot_p_pass": 0.9035,
+  "boot_dcagr_q05_50_95": [
+   -0.014086,
+   0.007015,
+   0.03042
+  ],
+  "avg_exposure": 0.881579,
+  "turnover_per_year": 0.80987,
+  "notes": ""
+ },
+ {
+  "id": "L-078/R1-1973",
+  "name": "只回补（1973 起，到 2026-11）",
+  "window": [
+   "1973-02-01",
+   "2026-11-30"
+  ],
+  "freq": "D",
+  "strategy": {
+   "cagr": 0.112026,
+   "mdd": -0.32885,
+   "mdd_monthly": -0.201387,
+   "vol": 0.121961,
+   "sharpe": 0.562753
+  },
+  "benchmark": {
+   "name": "标普 500 全收益",
+   "cagr": 0.110078,
+   "mdd": -0.552502,
+   "mdd_monthly": -0.509488,
+   "vol": 0.174238,
+   "sharpe": 0.428523
+  },
+  "alt_benchmarks": [
+   {
+    "name": "现行 v2.2",
+    "cagr": 0.099527,
+    "mdd": -0.32885,
+    "mdd_monthly": -0.19348,
+    "vol": 0.112487,
+    "sharpe": 0.499746,
+    "d_cagr": 0.012499,
+    "d_mdd": 0.0,
+    "pass": true
+   }
+  ],
+  "same_exposure": {
+   "cagr": 0.09552,
+   "mdd": -0.436069,
+   "mdd_monthly": -0.397835,
+   "vol": 0.127223,
+   "sharpe": 0.426984,
+   "d_cagr": 0.016506,
+   "d_mdd": -0.107219,
+   "pass": true
+  },
+  "d_cagr": 0.001948,
+  "d_mdd": -0.223653,
+  "pass": true,
+  "crisis": {
+   "2008": {
+    "strategy_mdd": -0.211059,
+    "benchmark_mdd": -0.552502
+   },
+   "2020": {
+    "strategy_mdd": -0.32885,
+    "benchmark_mdd": -0.337905
+   },
+   "2022": {
+    "strategy_mdd": -0.142919,
+    "benchmark_mdd": -0.244916
+   },
+   "1973": {
+    "strategy_mdd": -0.152271,
+    "benchmark_mdd": -0.434832
+   },
+   "1987": {
+    "strategy_mdd": -0.23492,
+    "benchmark_mdd": -0.329626
+   },
+   "2000": {
+    "strategy_mdd": -0.223406,
+    "benchmark_mdd": -0.474141
+   },
+   "2025": {
+    "strategy_mdd": -0.144053,
+    "benchmark_mdd": -0.187471
+   },
+   "2015cn": null
+  },
+  "segments": {
+   "first_half": {
+    "cagr": 0.137654,
+    "mdd": -0.23492,
+    "bench_cagr": 0.139357,
+    "bench_mdd": -0.434832,
+    "d_cagr": -0.001702,
+    "d_mdd": -0.199912,
+    "pass": true,
+    "from": "1973-02-01"
+   },
+   "second_half": {
+    "cagr": 0.086965,
+    "mdd": -0.32885,
+    "bench_cagr": 0.081541,
+    "bench_mdd": -0.552502,
+    "d_cagr": 0.005425,
+    "d_mdd": -0.223653,
+    "pass": true,
+    "from": "2000-01-03"
+   },
+   "2015+": {
+    "cagr": 0.107078,
+    "mdd": -0.32885,
+    "bench_cagr": 0.13192,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.024841,
+    "d_mdd": -0.009055,
+    "pass": false,
+    "from": "2014-12-31"
+   },
+   "2020+": {
+    "cagr": 0.111856,
+    "mdd": -0.32885,
+    "bench_cagr": 0.142841,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.030986,
+    "d_mdd": -0.009055,
+    "pass": false,
+    "from": "2019-12-31"
+   },
+   "2023+": {
+    "cagr": 0.149573,
+    "mdd": -0.144053,
+    "bench_cagr": 0.196218,
+    "bench_mdd": -0.187471,
+    "d_cagr": -0.046645,
+    "d_mdd": -0.043419,
+    "pass": false,
+    "from": "2022-12-30"
+   }
+  },
+  "robust": {
+   "cost2x": {
+    "cagr": 0.111095,
+    "mdd": -0.328955,
+    "bench_cagr": 0.110078,
+    "bench_mdd": -0.552502,
+    "d_cagr": 0.001017,
+    "d_mdd": -0.223548,
+    "pass": true
+   },
+   "delay_1": {
+    "cagr": 0.113724,
+    "mdd": -0.290535,
+    "bench_cagr": 0.110078,
+    "bench_mdd": -0.552502,
+    "d_cagr": 0.003645,
+    "d_mdd": -0.261967,
+    "pass": true
+   },
+   "drop_best_crisis": {
+    "cagr": 0.120276,
+    "mdd": -0.32885,
+    "d_cagr": -0.010148,
+    "d_mdd": -0.145291,
+    "pass": false,
+    "dropped": [
+     "2007-10-09",
+     "2009-03-09"
+    ]
+   },
+   "drop_2008": {
+    "cagr": 0.120276,
+    "mdd": -0.32885,
+    "d_cagr": -0.010148,
+    "d_mdd": -0.145291,
+    "pass": false
+   }
+  },
+  "placebo_p": 0.021672,
+  "placebo_n": 645,
+  "boot_p_pass": 0.8495,
+  "boot_dcagr_q05_50_95": [
+   -0.015968,
+   0.001277,
+   0.02153
+  ],
+  "avg_exposure": 0.736606,
+  "turnover_per_year": 0.837096,
+  "notes": ""
+ },
+ {
+  "id": "L-077/K2",
+  "name": "板块轮动 + 管理期货（KF 行业）",
+  "window": [
+   "1987-01-02",
+   "2026-05-29"
+  ],
+  "freq": "D",
+  "strategy": {
+   "cagr": 0.128607,
+   "mdd": -0.370812,
+   "mdd_monthly": -0.2296,
+   "vol": 0.134978,
+   "sharpe": 0.7349
+  },
+  "benchmark": {
+   "name": "标普 500 全收益",
+   "cagr": 0.114168,
+   "mdd": -0.552502,
+   "mdd_monthly": -0.509488,
+   "vol": 0.183686,
+   "sharpe": 0.512447
+  },
+  "alt_benchmarks": [
+   {
+    "name": "现行 v2.2（同口径）",
+    "cagr": 0.101788,
+    "mdd": -0.32885,
+    "mdd_monthly": -0.19348,
+    "vol": 0.123193,
+    "sharpe": 0.597476,
+    "d_cagr": 0.026819,
+    "d_mdd": 0.041963,
+    "pass": false
+   },
+   {
+    "name": "Ken French 全市场",
+    "cagr": 0.113676,
+    "mdd": -0.545655,
+    "mdd_monthly": -0.501719,
+    "vol": 0.181779,
+    "sharpe": 0.513328,
+    "d_cagr": 0.014931,
+    "d_mdd": -0.174843,
+    "pass": true
+   },
+   {
+    "name": "板块轮动 S1 满仓",
+    "cagr": 0.139082,
+    "mdd": -0.448819,
+    "mdd_monthly": -0.40181,
+    "vol": 0.191193,
+    "sharpe": 0.615386,
+    "d_cagr": -0.010474,
+    "d_mdd": -0.078006,
+    "pass": false
+   }
+  ],
+  "same_exposure": {
+   "cagr": 0.093986,
+   "mdd": -0.432498,
+   "mdd_monthly": -0.394456,
+   "vol": 0.132499,
+   "sharpe": 0.510774,
+   "d_cagr": 0.034621,
+   "d_mdd": -0.061686,
+   "pass": true
+  },
+  "d_cagr": 0.014439,
+  "d_mdd": -0.18169,
+  "pass": true,
+  "crisis": {
+   "2008": {
+    "strategy_mdd": -0.133849,
+    "benchmark_mdd": -0.552502
+   },
+   "2020": {
+    "strategy_mdd": -0.370812,
+    "benchmark_mdd": -0.337905
+   },
+   "2022": {
+    "strategy_mdd": -0.114793,
+    "benchmark_mdd": -0.244916
+   },
+   "1987": {
+    "strategy_mdd": -0.256751,
+    "benchmark_mdd": -0.329626
+   },
+   "2000": {
+    "strategy_mdd": -0.159499,
+    "benchmark_mdd": -0.474141
+   },
+   "2025": {
+    "strategy_mdd": -0.184485,
+    "benchmark_mdd": -0.187471
+   },
+   "2015cn": null
+  },
+  "segments": {
+   "first_half": {
+    "cagr": 0.146365,
+    "mdd": -0.256751,
+    "bench_cagr": 0.114465,
+    "bench_mdd": -0.474141,
+    "d_cagr": 0.0319,
+    "d_mdd": -0.21739,
+    "pass": true,
+    "from": "1987-01-02"
+   },
+   "second_half": {
+    "cagr": 0.111124,
+    "mdd": -0.370812,
+    "bench_cagr": 0.113871,
+    "bench_mdd": -0.552502,
+    "d_cagr": -0.002747,
+    "d_mdd": -0.18169,
+    "pass": true,
+    "from": "2006-09-15"
+   },
+   "2015+": {
+    "cagr": 0.102465,
+    "mdd": -0.370812,
+    "bench_cagr": 0.140762,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.038297,
+    "d_mdd": 0.032908,
+    "pass": false,
+    "from": "2014-12-31"
+   },
+   "2020+": {
+    "cagr": 0.115817,
+    "mdd": -0.370812,
+    "bench_cagr": 0.15966,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.043843,
+    "d_mdd": 0.032908,
+    "pass": false,
+    "from": "2019-12-31"
+   },
+   "2023+": {
+    "cagr": 0.136873,
+    "mdd": -0.184485,
+    "bench_cagr": 0.237868,
+    "bench_mdd": -0.187471,
+    "d_cagr": -0.100995,
+    "d_mdd": -0.002986,
+    "pass": false,
+    "from": "2022-12-30"
+   },
+   "2010+": {
+    "cagr": 0.116856,
+    "mdd": -0.370812,
+    "bench_cagr": 0.14495,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.028094,
+    "d_mdd": 0.032908,
+    "pass": false,
+    "from": "2009-12-31"
+   }
+  },
+  "robust": {
+   "cost2x": {
+    "cagr": 0.122947,
+    "mdd": -0.371667,
+    "bench_cagr": 0.114168,
+    "bench_mdd": -0.552502,
+    "d_cagr": 0.008779,
+    "d_mdd": -0.180835,
+    "pass": true
+   },
+   "delay_1": {
+    "cagr": 0.131857,
+    "mdd": -0.290655,
+    "bench_cagr": 0.114168,
+    "bench_mdd": -0.552502,
+    "d_cagr": 0.017689,
+    "d_mdd": -0.261847,
+    "pass": true
+   },
+   "drop_best_crisis": {
+    "cagr": 0.136965,
+    "mdd": -0.370812,
+    "d_cagr": -0.005631,
+    "d_mdd": -0.103329,
+    "pass": true,
+    "dropped": [
+     "2007-10-09",
+     "2009-03-09"
+    ]
+   },
+   "drop_2008": {
+    "cagr": 0.136965,
+    "mdd": -0.370812,
+    "d_cagr": -0.005631,
+    "d_mdd": -0.103329,
+    "pass": true
+   }
+  },
+  "placebo_p": 0.173362,
+  "placebo_n": 472,
+  "boot_p_pass": 0.8055,
+  "boot_dcagr_q05_50_95": [
+   -0.017575,
+   0.013459,
+   0.043873
+  ],
+  "avg_exposure": 0.854701,
+  "turnover_per_year": 2.707032,
+  "notes": "板块腿 0.10% + 0.1%/年（L-037 原规则），管理期货与现金腿 0.05%"
+ },
+ {
+  "id": "L-077/K1",
+  "name": "板块轮动，不加管理期货（KF 行业）",
+  "window": [
+   "1987-01-02",
+   "2026-05-29"
+  ],
+  "freq": "D",
+  "strategy": {
+   "cagr": 0.116679,
+   "mdd": -0.371476,
+   "mdd_monthly": -0.232257,
+   "vol": 0.134889,
+   "sharpe": 0.656481
+  },
+  "benchmark": {
+   "name": "标普 500 全收益",
+   "cagr": 0.114168,
+   "mdd": -0.552502,
+   "mdd_monthly": -0.509488,
+   "vol": 0.183686,
+   "sharpe": 0.512447
+  },
+  "alt_benchmarks": [
+   {
+    "name": "现行 v2.2（同口径）",
+    "cagr": 0.101788,
+    "mdd": -0.32885,
+    "mdd_monthly": -0.19348,
+    "vol": 0.123193,
+    "sharpe": 0.597476,
+    "d_cagr": 0.01489,
+    "d_mdd": 0.042626,
+    "pass": false
+   },
+   {
+    "name": "Ken French 全市场",
+    "cagr": 0.113676,
+    "mdd": -0.545655,
+    "mdd_monthly": -0.501719,
+    "vol": 0.181779,
+    "sharpe": 0.513328,
+    "d_cagr": 0.003003,
+    "d_mdd": -0.174179,
+    "pass": true
+   },
+   {
+    "name": "板块轮动 S1 满仓",
+    "cagr": 0.139082,
+    "mdd": -0.448819,
+    "mdd_monthly": -0.40181,
+    "vol": 0.191193,
+    "sharpe": 0.615386,
+    "d_cagr": -0.022403,
+    "d_mdd": -0.077342,
+    "pass": false
+   }
+  ],
+  "same_exposure": {
+   "cagr": 0.093986,
+   "mdd": -0.432498,
+   "mdd_monthly": -0.394456,
+   "vol": 0.132499,
+   "sharpe": 0.510774,
+   "d_cagr": 0.022693,
+   "d_mdd": -0.061022,
+   "pass": true
+  },
+  "d_cagr": 0.002511,
+  "d_mdd": -0.181026,
+  "pass": true,
+  "crisis": {
+   "2008": {
+    "strategy_mdd": -0.151935,
+    "benchmark_mdd": -0.552502
+   },
+   "2020": {
+    "strategy_mdd": -0.371476,
+    "benchmark_mdd": -0.337905
+   },
+   "2022": {
+    "strategy_mdd": -0.117683,
+    "benchmark_mdd": -0.244916
+   },
+   "1987": {
+    "strategy_mdd": -0.24981,
+    "benchmark_mdd": -0.329626
+   },
+   "2000": {
+    "strategy_mdd": -0.192223,
+    "benchmark_mdd": -0.474141
+   },
+   "2025": {
+    "strategy_mdd": -0.181777,
+    "benchmark_mdd": -0.187471
+   },
+   "2015cn": null
+  },
+  "segments": {
+   "first_half": {
+    "cagr": 0.127578,
+    "mdd": -0.24981,
+    "bench_cagr": 0.114465,
+    "bench_mdd": -0.474141,
+    "d_cagr": 0.013113,
+    "d_mdd": -0.224331,
+    "pass": true,
+    "from": "1987-01-02"
+   },
+   "second_half": {
+    "cagr": 0.105885,
+    "mdd": -0.371476,
+    "bench_cagr": 0.113871,
+    "bench_mdd": -0.552502,
+    "d_cagr": -0.007986,
+    "d_mdd": -0.181026,
+    "pass": true,
+    "from": "2006-09-15"
+   },
+   "2015+": {
+    "cagr": 0.098866,
+    "mdd": -0.371476,
+    "bench_cagr": 0.140762,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.041896,
+    "d_mdd": 0.033572,
+    "pass": false,
+    "from": "2014-12-31"
+   },
+   "2020+": {
+    "cagr": 0.113964,
+    "mdd": -0.371476,
+    "bench_cagr": 0.15966,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.045697,
+    "d_mdd": 0.033572,
+    "pass": false,
+    "from": "2019-12-31"
+   },
+   "2023+": {
+    "cagr": 0.135019,
+    "mdd": -0.181777,
+    "bench_cagr": 0.237868,
+    "bench_mdd": -0.187471,
+    "d_cagr": -0.10285,
+    "d_mdd": -0.005694,
+    "pass": false,
+    "from": "2022-12-30"
+   },
+   "2010+": {
+    "cagr": 0.112995,
+    "mdd": -0.371476,
+    "bench_cagr": 0.14495,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.031955,
+    "d_mdd": 0.033572,
+    "pass": false,
+    "from": "2009-12-31"
+   }
+  },
+  "robust": {
+   "cost2x": {
+    "cagr": 0.111087,
+    "mdd": -0.37233,
+    "bench_cagr": 0.114168,
+    "bench_mdd": -0.552502,
+    "d_cagr": -0.003081,
+    "d_mdd": -0.180173,
+    "pass": true
+   },
+   "delay_1": {
+    "cagr": 0.120592,
+    "mdd": -0.298036,
+    "bench_cagr": 0.114168,
+    "bench_mdd": -0.552502,
+    "d_cagr": 0.006424,
+    "d_mdd": -0.254467,
+    "pass": true
+   },
+   "drop_best_crisis": {
+    "cagr": 0.12558,
+    "mdd": -0.371476,
+    "d_cagr": -0.017016,
+    "d_mdd": -0.102665,
+    "pass": false,
+    "dropped": [
+     "2007-10-09",
+     "2009-03-09"
+    ]
+   },
+   "drop_2008": {
+    "cagr": 0.12558,
+    "mdd": -0.371476,
+    "d_cagr": -0.017016,
+    "d_mdd": -0.102665,
+    "pass": false
+   }
+  },
+  "placebo_p": 0.141649,
+  "placebo_n": 472,
+  "boot_p_pass": 0.6715,
+  "boot_dcagr_q05_50_95": [
+   -0.028059,
+   0.001703,
+   0.030392
+  ],
+  "avg_exposure": 0.73052,
+  "turnover_per_year": 2.697734,
+  "notes": "板块腿 0.10% + 0.1%/年（L-037 原规则），管理期货与现金腿 0.05%"
+ },
+ {
+  "id": "L-077/K2-ETF",
+  "name": "板块轮动 + 管理期货（9 只 SPDR；2021 起 DBMF/KMLM）",
+  "window": [
+   "2000-01-03",
+   "2026-11-30"
+  ],
+  "freq": "D",
+  "strategy": {
+   "cagr": 0.087756,
+   "mdd": -0.294398,
+   "mdd_monthly": -0.198608,
+   "vol": 0.130982,
+   "sharpe": 0.556168
+  },
+  "benchmark": {
+   "name": "标普 500 全收益",
+   "cagr": 0.081541,
+   "mdd": -0.552502,
+   "mdd_monthly": -0.509488,
+   "vol": 0.192266,
+   "sharpe": 0.400618
+  },
+  "alt_benchmarks": [
+   {
+    "name": "现行 v2.2（同口径）",
+    "cagr": 0.076765,
+    "mdd": -0.32885,
+    "mdd_monthly": -0.19064,
+    "vol": 0.124521,
+    "sharpe": 0.49687,
+    "d_cagr": 0.010991,
+    "d_mdd": -0.034452,
+    "pass": true
+   }
+  ],
+  "same_exposure": {
+   "cagr": 0.066727,
+   "mdd": -0.426274,
+   "mdd_monthly": -0.388572,
+   "vol": 0.136239,
+   "sharpe": 0.396447,
+   "d_cagr": 0.021029,
+   "d_mdd": -0.131876,
+   "pass": true
+  },
+  "d_cagr": 0.006216,
+  "d_mdd": -0.258104,
+  "pass": true,
+  "crisis": {
+   "2008": {
+    "strategy_mdd": -0.132658,
+    "benchmark_mdd": -0.552502
+   },
+   "2020": {
+    "strategy_mdd": -0.294398,
+    "benchmark_mdd": -0.337905
+   },
+   "2022": {
+    "strategy_mdd": -0.068288,
+    "benchmark_mdd": -0.244916
+   },
+   "2000": {
+    "strategy_mdd": -0.094128,
+    "benchmark_mdd": -0.474141
+   },
+   "2025": {
+    "strategy_mdd": -0.124249,
+    "benchmark_mdd": -0.187471
+   },
+   "2015cn": null
+  },
+  "segments": {
+   "first_half": {
+    "cagr": 0.07479,
+    "mdd": -0.215609,
+    "bench_cagr": 0.028109,
+    "bench_mdd": -0.552502,
+    "d_cagr": 0.046681,
+    "d_mdd": -0.336894,
+    "pass": true,
+    "from": "2000-01-03"
+   },
+   "second_half": {
+    "cagr": 0.100878,
+    "mdd": -0.294398,
+    "bench_cagr": 0.137748,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.03687,
+    "d_mdd": -0.043506,
+    "pass": false,
+    "from": "2013-06-17"
+   },
+   "2015+": {
+    "cagr": 0.090903,
+    "mdd": -0.294398,
+    "bench_cagr": 0.13192,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.041017,
+    "d_mdd": -0.043506,
+    "pass": false,
+    "from": "2014-12-31"
+   },
+   "2020+": {
+    "cagr": 0.108093,
+    "mdd": -0.294398,
+    "bench_cagr": 0.142841,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.034748,
+    "d_mdd": -0.043506,
+    "pass": false,
+    "from": "2019-12-31"
+   },
+   "2023+": {
+    "cagr": 0.139535,
+    "mdd": -0.135036,
+    "bench_cagr": 0.196218,
+    "bench_mdd": -0.187471,
+    "d_cagr": -0.056682,
+    "d_mdd": -0.052435,
+    "pass": false,
+    "from": "2022-12-30"
+   },
+   "2010+": {
+    "cagr": 0.096361,
+    "mdd": -0.294398,
+    "bench_cagr": 0.138566,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.042205,
+    "d_mdd": -0.043506,
+    "pass": false,
+    "from": "2009-12-31"
+   },
+   "2021+": {
+    "cagr": 0.137289,
+    "mdd": -0.135036,
+    "bench_cagr": 0.136079,
+    "bench_mdd": -0.244916,
+    "d_cagr": 0.00121,
+    "d_mdd": -0.10988,
+    "pass": true,
+    "from": "2020-12-31"
+   }
+  },
+  "robust": {
+   "cost2x": {
+    "cagr": 0.084897,
+    "mdd": -0.294509,
+    "bench_cagr": 0.081541,
+    "bench_mdd": -0.552502,
+    "d_cagr": 0.003357,
+    "d_mdd": -0.257994,
+    "pass": true
+   },
+   "delay_1": {
+    "cagr": 0.099535,
+    "mdd": -0.2726,
+    "bench_cagr": 0.081541,
+    "bench_mdd": -0.552502,
+    "d_cagr": 0.017994,
+    "d_mdd": -0.279903,
+    "pass": true
+   },
+   "drop_best_crisis": {
+    "cagr": 0.098543,
+    "mdd": -0.294398,
+    "d_cagr": -0.022525,
+    "d_mdd": -0.179743,
+    "pass": false,
+    "dropped": [
+     "2007-10-09",
+     "2009-03-09"
+    ]
+   },
+   "drop_2008": {
+    "cagr": 0.098543,
+    "mdd": -0.294398,
+    "d_cagr": -0.022525,
+    "d_mdd": -0.179743,
+    "pass": false
+   }
+  },
+  "placebo_p": 0.086687,
+  "placebo_n": 322,
+  "boot_p_pass": 0.719,
+  "boot_dcagr_q05_50_95": [
+   -0.037102,
+   0.005133,
+   0.04879
+  ],
+  "avg_exposure": 0.840966,
+  "turnover_per_year": 2.630212,
+  "notes": ""
+ },
+ {
+  "id": "L-037/S1",
+  "name": "板块轮动 S1（12−1 月动量前 3）",
+  "window": [
+   "1928-01-03",
+   "2026-10-30"
+  ],
+  "freq": "D",
+  "strategy": {
+   "cagr": 0.126948,
+   "mdd": -0.767552,
+   "mdd_monthly": -0.765501,
+   "vol": 0.185176,
+   "sharpe": 0.556062
+  },
+  "benchmark": {
+   "name": "标普 500 全收益",
+   "cagr": 0.102236,
+   "mdd": -0.836129,
+   "mdd_monthly": -0.832621,
+   "vol": 0.188687,
+   "sharpe": 0.431337
+  },
+  "alt_benchmarks": [
+   {
+    "name": "等权持有全部板块",
+    "cagr": 0.106865,
+    "mdd": -0.830851,
+    "mdd_monthly": -0.829686,
+    "vol": 0.170705,
+    "sharpe": 0.482375,
+    "d_cagr": 0.020083,
+    "d_mdd": -0.063299,
+    "pass": true
+   },
+   {
+    "name": "Ken French 全市场",
+    "cagr": 0.099922,
+    "mdd": -0.84074,
+    "mdd_monthly": -0.83895,
+    "vol": 0.176358,
+    "sharpe": 0.436801,
+    "d_cagr": 0.027026,
+    "d_mdd": -0.073188,
+    "pass": true
+   }
+  ],
+  "same_exposure": {
+   "cagr": 0.102236,
+   "mdd": -0.836129,
+   "mdd_monthly": -0.832621,
+   "vol": 0.188687,
+   "sharpe": 0.431337,
+   "d_cagr": 0.024712,
+   "d_mdd": -0.068577,
+   "pass": true
+  },
+  "d_cagr": 0.024712,
+  "d_mdd": -0.068577,
+  "pass": true,
+  "crisis": {
+   "2008": {
+    "strategy_mdd": -0.448819,
+    "benchmark_mdd": -0.552502
+   },
+   "2020": {
+    "strategy_mdd": -0.380542,
+    "benchmark_mdd": -0.337905
+   },
+   "2022": {
+    "strategy_mdd": -0.197796,
+    "benchmark_mdd": -0.244916
+   },
+   "1929": {
+    "strategy_mdd": -0.767552,
+    "benchmark_mdd": -0.836129
+   },
+   "1973": {
+    "strategy_mdd": -0.46421,
+    "benchmark_mdd": -0.449736
+   },
+   "1987": {
+    "strategy_mdd": -0.352537,
+    "benchmark_mdd": -0.329626
+   },
+   "2000": {
+    "strategy_mdd": -0.407428,
+    "benchmark_mdd": -0.474141
+   },
+   "2025": {
+    "strategy_mdd": -0.230845,
+    "benchmark_mdd": -0.187471
+   },
+   "2015cn": null
+  },
+  "segments": {
+   "first_half": {
+    "cagr": 0.110989,
+    "mdd": -0.767552,
+    "bench_cagr": 0.083581,
+    "bench_mdd": -0.836129,
+    "d_cagr": 0.027407,
+    "d_mdd": -0.068577,
+    "pass": true,
+    "from": "1928-01-03"
+   },
+   "second_half": {
+    "cagr": 0.143137,
+    "mdd": -0.448819,
+    "bench_cagr": 0.121212,
+    "bench_mdd": -0.552502,
+    "d_cagr": 0.021925,
+    "d_mdd": -0.103684,
+    "pass": true,
+    "from": "1977-06-02"
+   },
+   "2015+": {
+    "cagr": 0.138647,
+    "mdd": -0.380542,
+    "bench_cagr": 0.135849,
+    "bench_mdd": -0.337905,
+    "d_cagr": 0.002798,
+    "d_mdd": 0.042637,
+    "pass": false,
+    "from": "2014-12-31"
+   },
+   "2020+": {
+    "cagr": 0.169002,
+    "mdd": -0.380542,
+    "bench_cagr": 0.149857,
+    "bench_mdd": -0.337905,
+    "d_cagr": 0.019145,
+    "d_mdd": 0.042637,
+    "pass": false,
+    "from": "2019-12-31"
+   },
+   "2023+": {
+    "cagr": 0.121382,
+    "mdd": -0.230845,
+    "bench_cagr": 0.21056,
+    "bench_mdd": -0.187471,
+    "d_cagr": -0.089178,
+    "d_mdd": 0.043374,
+    "pass": false,
+    "from": "2022-12-30"
+   },
+   "1973+": {
+    "cagr": 0.131875,
+    "mdd": -0.46421,
+    "bench_cagr": 0.110154,
+    "bench_mdd": -0.552502,
+    "d_cagr": 0.021721,
+    "d_mdd": -0.088292,
+    "pass": true,
+    "from": "1972-12-29"
+   },
+   "1988+": {
+    "cagr": 0.13898,
+    "mdd": -0.448819,
+    "bench_cagr": 0.115139,
+    "bench_mdd": -0.552502,
+    "d_cagr": 0.023841,
+    "d_mdd": -0.103684,
+    "pass": true,
+    "from": "1987-12-31"
+   },
+   "2000+": {
+    "cagr": 0.104591,
+    "mdd": -0.448819,
+    "bench_cagr": 0.082625,
+    "bench_mdd": -0.552502,
+    "d_cagr": 0.021966,
+    "d_mdd": -0.103684,
+    "pass": true,
+    "from": "1999-12-31"
+   },
+   "2011+": {
+    "cagr": 0.142884,
+    "mdd": -0.380542,
+    "bench_cagr": 0.140788,
+    "bench_mdd": -0.337905,
+    "d_cagr": 0.002095,
+    "d_mdd": 0.042637,
+    "pass": false,
+    "from": "2010-12-31"
+   }
+  },
+  "robust": {
+   "cost2x": {
+    "cagr": 0.120934,
+    "mdd": -0.770324,
+    "bench_cagr": 0.102236,
+    "bench_mdd": -0.836129,
+    "d_cagr": 0.018698,
+    "d_mdd": -0.065805,
+    "pass": true
+   },
+   "delay_1": {
+    "cagr": 0.13024,
+    "mdd": -0.774424,
+    "bench_cagr": 0.102236,
+    "bench_mdd": -0.836129,
+    "d_cagr": 0.028004,
+    "d_mdd": -0.061704,
+    "pass": true
+   },
+   "drop_best_crisis": {
+    "cagr": 0.14791,
+    "mdd": -0.524403,
+    "d_cagr": 0.021652,
+    "d_mdd": -0.028099,
+    "pass": true,
+    "dropped": [
+     "1929-09-16",
+     "1932-06-01"
+    ]
+   },
+   "drop_2008": {
+    "cagr": 0.13515,
+    "mdd": -0.767552,
+    "d_cagr": 0.022205,
+    "d_mdd": -0.068577,
+    "pass": true
+   }
+  },
+  "placebo_p": 0.016863,
+  "placebo_n": 1185,
+  "boot_p_pass": 0.7045,
+  "boot_dcagr_q05_50_95": [
+   0.010296,
+   0.024538,
+   0.039118
+  ],
+  "avg_exposure": 1.0,
+  "turnover_per_year": 2.671976,
+  "notes": "KF 行业不可直接买；单边 0.10% + 0.1%/年（原规则）"
+ },
+ {
+  "id": "L-037/S1-1973",
+  "name": "板块轮动 S1（12−1 月动量前 3）（1973 起）",
+  "window": [
+   "1973-02-01",
+   "2026-10-30"
+  ],
+  "freq": "D",
+  "strategy": {
+   "cagr": 0.132189,
+   "mdd": -0.45823,
+   "mdd_monthly": -0.431013,
+   "vol": 0.179116,
+   "sharpe": 0.531802
+  },
+  "benchmark": {
+   "name": "标普 500 全收益",
+   "cagr": 0.110891,
+   "mdd": -0.552502,
+   "mdd_monthly": -0.509488,
+   "vol": 0.173959,
+   "sharpe": 0.433111
+  },
+  "alt_benchmarks": [
+   {
+    "name": "等权持有全部板块",
+    "cagr": 0.115844,
+    "mdd": -0.533509,
+    "mdd_monthly": -0.485706,
+    "vol": 0.161632,
+    "sharpe": 0.480769,
+    "d_cagr": 0.016345,
+    "d_mdd": -0.075279,
+    "pass": true
+   },
+   {
+    "name": "Ken French 全市场",
+    "cagr": 0.111831,
+    "mdd": -0.545655,
+    "mdd_monthly": -0.501719,
+    "vol": 0.170724,
+    "sharpe": 0.442908,
+    "d_cagr": 0.020359,
+    "d_mdd": -0.087425,
+    "pass": true
+   }
+  ],
+  "same_exposure": {
+   "cagr": 0.110891,
+   "mdd": -0.552502,
+   "mdd_monthly": -0.509488,
+   "vol": 0.173959,
+   "sharpe": 0.433111,
+   "d_cagr": 0.021298,
+   "d_mdd": -0.094272,
+   "pass": true
+  },
+  "d_cagr": 0.021298,
+  "d_mdd": -0.094272,
+  "pass": true,
+  "crisis": {
+   "2008": {
+    "strategy_mdd": -0.448819,
+    "benchmark_mdd": -0.552502
+   },
+   "2020": {
+    "strategy_mdd": -0.380542,
+    "benchmark_mdd": -0.337905
+   },
+   "2022": {
+    "strategy_mdd": -0.197796,
+    "benchmark_mdd": -0.244916
+   },
+   "1973": {
+    "strategy_mdd": -0.45823,
+    "benchmark_mdd": -0.434832
+   },
+   "1987": {
+    "strategy_mdd": -0.352537,
+    "benchmark_mdd": -0.329626
+   },
+   "2000": {
+    "strategy_mdd": -0.407428,
+    "benchmark_mdd": -0.474141
+   },
+   "2025": {
+    "strategy_mdd": -0.230845,
+    "benchmark_mdd": -0.187471
+   },
+   "2015cn": null
+  },
+  "segments": {
+   "first_half": {
+    "cagr": 0.158883,
+    "mdd": -0.45823,
+    "bench_cagr": 0.138593,
+    "bench_mdd": -0.434832,
+    "d_cagr": 0.020291,
+    "d_mdd": 0.023398,
+    "pass": false,
+    "from": "1973-02-01"
+   },
+   "second_half": {
+    "cagr": 0.106108,
+    "mdd": -0.448819,
+    "bench_cagr": 0.083861,
+    "bench_mdd": -0.552502,
+    "d_cagr": 0.022247,
+    "d_mdd": -0.103684,
+    "pass": true,
+    "from": "1999-12-17"
+   },
+   "2015+": {
+    "cagr": 0.138647,
+    "mdd": -0.380542,
+    "bench_cagr": 0.135849,
+    "bench_mdd": -0.337905,
+    "d_cagr": 0.002798,
+    "d_mdd": 0.042637,
+    "pass": false,
+    "from": "2014-12-31"
+   },
+   "2020+": {
+    "cagr": 0.169002,
+    "mdd": -0.380542,
+    "bench_cagr": 0.149857,
+    "bench_mdd": -0.337905,
+    "d_cagr": 0.019145,
+    "d_mdd": 0.042637,
+    "pass": false,
+    "from": "2019-12-31"
+   },
+   "2023+": {
+    "cagr": 0.121382,
+    "mdd": -0.230845,
+    "bench_cagr": 0.21056,
+    "bench_mdd": -0.187471,
+    "d_cagr": -0.089178,
+    "d_mdd": 0.043374,
+    "pass": false,
+    "from": "2022-12-30"
+   },
+   "1973+": {
+    "cagr": 0.132189,
+    "mdd": -0.45823,
+    "bench_cagr": 0.110891,
+    "bench_mdd": -0.552502,
+    "d_cagr": 0.021298,
+    "d_mdd": -0.094272,
+    "pass": true,
+    "from": "1973-02-01"
+   },
+   "1988+": {
+    "cagr": 0.13898,
+    "mdd": -0.448819,
+    "bench_cagr": 0.115139,
+    "bench_mdd": -0.552502,
+    "d_cagr": 0.023841,
+    "d_mdd": -0.103684,
+    "pass": true,
+    "from": "1987-12-31"
+   },
+   "2000+": {
+    "cagr": 0.104591,
+    "mdd": -0.448819,
+    "bench_cagr": 0.082625,
+    "bench_mdd": -0.552502,
+    "d_cagr": 0.021966,
+    "d_mdd": -0.103684,
+    "pass": true,
+    "from": "1999-12-31"
+   },
+   "2011+": {
+    "cagr": 0.142884,
+    "mdd": -0.380542,
+    "bench_cagr": 0.140788,
+    "bench_mdd": -0.337905,
+    "d_cagr": 0.002095,
+    "d_mdd": 0.042637,
+    "pass": false,
+    "from": "2010-12-31"
+   }
+  },
+  "robust": {
+   "cost2x": {
+    "cagr": 0.125713,
+    "mdd": -0.462759,
+    "bench_cagr": 0.110891,
+    "bench_mdd": -0.552502,
+    "d_cagr": 0.014822,
+    "d_mdd": -0.089744,
+    "pass": true
+   },
+   "delay_1": {
+    "cagr": 0.141874,
+    "mdd": -0.462354,
+    "bench_cagr": 0.110891,
+    "bench_mdd": -0.552502,
+    "d_cagr": 0.030983,
+    "d_mdd": -0.090148,
+    "pass": true
+   },
+   "drop_best_crisis": {
+    "cagr": 0.147721,
+    "mdd": -0.45823,
+    "d_cagr": 0.016414,
+    "d_mdd": -0.015911,
+    "pass": true,
+    "dropped": [
+     "2007-10-09",
+     "2009-03-09"
+    ]
+   },
+   "drop_2008": {
+    "cagr": 0.147721,
+    "mdd": -0.45823,
+    "d_cagr": 0.016414,
+    "d_mdd": -0.015911,
+    "pass": true
+   }
+  },
+  "placebo_p": 0.035659,
+  "placebo_n": 644,
+  "boot_p_pass": 0.659,
+  "boot_dcagr_q05_50_95": [
+   0.001665,
+   0.021252,
+   0.04189
+  ],
+  "avg_exposure": 1.0,
+  "turnover_per_year": 2.864893,
+  "notes": "KF 行业不可直接买；单边 0.10% + 0.1%/年（原规则）"
+ },
+ {
+  "id": "L-037/S2",
+  "name": "板块轮动 S2（3/6/12 月动量前 3）",
+  "window": [
+   "1928-01-03",
+   "2026-10-30"
+  ],
+  "freq": "D",
+  "strategy": {
+   "cagr": 0.13152,
+   "mdd": -0.764722,
+   "mdd_monthly": -0.758606,
+   "vol": 0.181904,
+   "sharpe": 0.584925
+  },
+  "benchmark": {
+   "name": "标普 500 全收益",
+   "cagr": 0.102236,
+   "mdd": -0.836129,
+   "mdd_monthly": -0.832621,
+   "vol": 0.188687,
+   "sharpe": 0.431337
+  },
+  "alt_benchmarks": [
+   {
+    "name": "等权持有全部板块",
+    "cagr": 0.106865,
+    "mdd": -0.830851,
+    "mdd_monthly": -0.829686,
+    "vol": 0.170705,
+    "sharpe": 0.482375,
+    "d_cagr": 0.024655,
+    "d_mdd": -0.066129,
+    "pass": true
+   },
+   {
+    "name": "Ken French 全市场",
+    "cagr": 0.099922,
+    "mdd": -0.84074,
+    "mdd_monthly": -0.83895,
+    "vol": 0.176358,
+    "sharpe": 0.436801,
+    "d_cagr": 0.031598,
+    "d_mdd": -0.076018,
+    "pass": true
+   }
+  ],
+  "same_exposure": {
+   "cagr": 0.102236,
+   "mdd": -0.836129,
+   "mdd_monthly": -0.832621,
+   "vol": 0.188687,
+   "sharpe": 0.431337,
+   "d_cagr": 0.029284,
+   "d_mdd": -0.071407,
+   "pass": true
+  },
+  "d_cagr": 0.029284,
+  "d_mdd": -0.071407,
+  "pass": true,
+  "crisis": {
+   "2008": {
+    "strategy_mdd": -0.454288,
+    "benchmark_mdd": -0.552502
+   },
+   "2020": {
+    "strategy_mdd": -0.383542,
+    "benchmark_mdd": -0.337905
+   },
+   "2022": {
+    "strategy_mdd": -0.142416,
+    "benchmark_mdd": -0.244916
+   },
+   "1929": {
+    "strategy_mdd": -0.764722,
+    "benchmark_mdd": -0.836129
+   },
+   "1973": {
+    "strategy_mdd": -0.451295,
+    "benchmark_mdd": -0.449736
+   },
+   "1987": {
+    "strategy_mdd": -0.330791,
+    "benchmark_mdd": -0.329626
+   },
+   "2000": {
+    "strategy_mdd": -0.276011,
+    "benchmark_mdd": -0.474141
+   },
+   "2025": {
+    "strategy_mdd": -0.231493,
+    "benchmark_mdd": -0.187471
+   },
+   "2015cn": null
+  },
+  "segments": {
+   "first_half": {
+    "cagr": 0.123577,
+    "mdd": -0.764722,
+    "bench_cagr": 0.083581,
+    "bench_mdd": -0.836129,
+    "d_cagr": 0.039995,
+    "d_mdd": -0.071407,
+    "pass": true,
+    "from": "1928-01-03"
+   },
+   "second_half": {
+    "cagr": 0.13952,
+    "mdd": -0.454288,
+    "bench_cagr": 0.121212,
+    "bench_mdd": -0.552502,
+    "d_cagr": 0.018308,
+    "d_mdd": -0.098215,
+    "pass": true,
+    "from": "1977-06-02"
+   },
+   "2015+": {
+    "cagr": 0.137028,
+    "mdd": -0.383542,
+    "bench_cagr": 0.135849,
+    "bench_mdd": -0.337905,
+    "d_cagr": 0.001179,
+    "d_mdd": 0.045638,
+    "pass": false,
+    "from": "2014-12-31"
+   },
+   "2020+": {
+    "cagr": 0.162341,
+    "mdd": -0.383542,
+    "bench_cagr": 0.149857,
+    "bench_mdd": -0.337905,
+    "d_cagr": 0.012483,
+    "d_mdd": 0.045638,
+    "pass": false,
+    "from": "2019-12-31"
+   },
+   "2023+": {
+    "cagr": 0.10512,
+    "mdd": -0.245341,
+    "bench_cagr": 0.21056,
+    "bench_mdd": -0.187471,
+    "d_cagr": -0.105439,
+    "d_mdd": 0.05787,
+    "pass": false,
+    "from": "2022-12-30"
+   },
+   "1973+": {
+    "cagr": 0.129156,
+    "mdd": -0.454288,
+    "bench_cagr": 0.110154,
+    "bench_mdd": -0.552502,
+    "d_cagr": 0.019002,
+    "d_mdd": -0.098215,
+    "pass": true,
+    "from": "1972-12-29"
+   },
+   "1988+": {
+    "cagr": 0.137,
+    "mdd": -0.454288,
+    "bench_cagr": 0.115139,
+    "bench_mdd": -0.552502,
+    "d_cagr": 0.021861,
+    "d_mdd": -0.098215,
+    "pass": true,
+    "from": "1987-12-31"
+   },
+   "2000+": {
+    "cagr": 0.105345,
+    "mdd": -0.454288,
+    "bench_cagr": 0.082625,
+    "bench_mdd": -0.552502,
+    "d_cagr": 0.022719,
+    "d_mdd": -0.098215,
+    "pass": true,
+    "from": "1999-12-31"
+   },
+   "2011+": {
+    "cagr": 0.137028,
+    "mdd": -0.383542,
+    "bench_cagr": 0.140788,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.00376,
+    "d_mdd": 0.045638,
+    "pass": false,
+    "from": "2010-12-31"
+   }
+  },
+  "robust": {
+   "cost2x": {
+    "cagr": 0.124682,
+    "mdd": -0.767525,
+    "bench_cagr": 0.102236,
+    "bench_mdd": -0.836129,
+    "d_cagr": 0.022446,
+    "d_mdd": -0.068604,
+    "pass": true
+   },
+   "delay_1": {
+    "cagr": 0.114202,
+    "mdd": -0.803288,
+    "bench_cagr": 0.102236,
+    "bench_mdd": -0.836129,
+    "d_cagr": 0.011966,
+    "d_mdd": -0.03284,
+    "pass": true
+   },
+   "drop_best_crisis": {
+    "cagr": 0.137244,
+    "mdd": -0.764722,
+    "d_cagr": 0.025308,
+    "d_mdd": -0.071407,
+    "pass": true,
+    "dropped": [
+     "2000-09-01",
+     "2002-10-09"
+    ]
+   },
+   "drop_2008": {
+    "cagr": 0.140448,
+    "mdd": -0.764722,
+    "d_cagr": 0.027503,
+    "d_mdd": -0.071407,
+    "pass": true
+   }
+  },
+  "placebo_p": 0.011804,
+  "placebo_n": 1185,
+  "boot_p_pass": 0.8805,
+  "boot_dcagr_q05_50_95": [
+   0.014127,
+   0.029089,
+   0.043757
+  ],
+  "avg_exposure": 1.0,
+  "turnover_per_year": 3.02674,
+  "notes": "KF 行业不可直接买；单边 0.10% + 0.1%/年（原规则）"
+ },
+ {
+  "id": "L-037/S2-1973",
+  "name": "板块轮动 S2（3/6/12 月动量前 3）（1973 起）",
+  "window": [
+   "1973-02-01",
+   "2026-10-30"
+  ],
+  "freq": "D",
+  "strategy": {
+   "cagr": 0.129636,
+   "mdd": -0.454288,
+   "mdd_monthly": -0.41925,
+   "vol": 0.171381,
+   "sharpe": 0.534719
+  },
+  "benchmark": {
+   "name": "标普 500 全收益",
+   "cagr": 0.110891,
+   "mdd": -0.552502,
+   "mdd_monthly": -0.509488,
+   "vol": 0.173959,
+   "sharpe": 0.433111
+  },
+  "alt_benchmarks": [
+   {
+    "name": "等权持有全部板块",
+    "cagr": 0.115844,
+    "mdd": -0.533509,
+    "mdd_monthly": -0.485706,
+    "vol": 0.161632,
+    "sharpe": 0.480769,
+    "d_cagr": 0.013791,
+    "d_mdd": -0.079222,
+    "pass": true
+   },
+   {
+    "name": "Ken French 全市场",
+    "cagr": 0.111831,
+    "mdd": -0.545655,
+    "mdd_monthly": -0.501719,
+    "vol": 0.170724,
+    "sharpe": 0.442908,
+    "d_cagr": 0.017805,
+    "d_mdd": -0.091368,
+    "pass": true
+   }
+  ],
+  "same_exposure": {
+   "cagr": 0.110891,
+   "mdd": -0.552502,
+   "mdd_monthly": -0.509488,
+   "vol": 0.173959,
+   "sharpe": 0.433111,
+   "d_cagr": 0.018745,
+   "d_mdd": -0.098215,
+   "pass": true
+  },
+  "d_cagr": 0.018745,
+  "d_mdd": -0.098215,
+  "pass": true,
+  "crisis": {
+   "2008": {
+    "strategy_mdd": -0.454288,
+    "benchmark_mdd": -0.552502
+   },
+   "2020": {
+    "strategy_mdd": -0.383542,
+    "benchmark_mdd": -0.337905
+   },
+   "2022": {
+    "strategy_mdd": -0.142416,
+    "benchmark_mdd": -0.244916
+   },
+   "1973": {
+    "strategy_mdd": -0.43635,
+    "benchmark_mdd": -0.434832
+   },
+   "1987": {
+    "strategy_mdd": -0.330791,
+    "benchmark_mdd": -0.329626
+   },
+   "2000": {
+    "strategy_mdd": -0.276011,
+    "benchmark_mdd": -0.474141
+   },
+   "2025": {
+    "strategy_mdd": -0.231493,
+    "benchmark_mdd": -0.187471
+   },
+   "2015cn": null
+  },
+  "segments": {
+   "first_half": {
+    "cagr": 0.152943,
+    "mdd": -0.43635,
+    "bench_cagr": 0.138593,
+    "bench_mdd": -0.434832,
+    "d_cagr": 0.01435,
+    "d_mdd": 0.001518,
+    "pass": true,
+    "from": "1973-02-01"
+   },
+   "second_half": {
+    "cagr": 0.106798,
+    "mdd": -0.454288,
+    "bench_cagr": 0.083861,
+    "bench_mdd": -0.552502,
+    "d_cagr": 0.022937,
+    "d_mdd": -0.098215,
+    "pass": true,
+    "from": "1999-12-17"
+   },
+   "2015+": {
+    "cagr": 0.137028,
+    "mdd": -0.383542,
+    "bench_cagr": 0.135849,
+    "bench_mdd": -0.337905,
+    "d_cagr": 0.001179,
+    "d_mdd": 0.045638,
+    "pass": false,
+    "from": "2014-12-31"
+   },
+   "2020+": {
+    "cagr": 0.162341,
+    "mdd": -0.383542,
+    "bench_cagr": 0.149857,
+    "bench_mdd": -0.337905,
+    "d_cagr": 0.012483,
+    "d_mdd": 0.045638,
+    "pass": false,
+    "from": "2019-12-31"
+   },
+   "2023+": {
+    "cagr": 0.10512,
+    "mdd": -0.245341,
+    "bench_cagr": 0.21056,
+    "bench_mdd": -0.187471,
+    "d_cagr": -0.105439,
+    "d_mdd": 0.05787,
+    "pass": false,
+    "from": "2022-12-30"
+   },
+   "1973+": {
+    "cagr": 0.129636,
+    "mdd": -0.454288,
+    "bench_cagr": 0.110891,
+    "bench_mdd": -0.552502,
+    "d_cagr": 0.018745,
+    "d_mdd": -0.098215,
+    "pass": true,
+    "from": "1973-02-01"
+   },
+   "1988+": {
+    "cagr": 0.137,
+    "mdd": -0.454288,
+    "bench_cagr": 0.115139,
+    "bench_mdd": -0.552502,
+    "d_cagr": 0.021861,
+    "d_mdd": -0.098215,
+    "pass": true,
+    "from": "1987-12-31"
+   },
+   "2000+": {
+    "cagr": 0.105345,
+    "mdd": -0.454288,
+    "bench_cagr": 0.082625,
+    "bench_mdd": -0.552502,
+    "d_cagr": 0.022719,
+    "d_mdd": -0.098215,
+    "pass": true,
+    "from": "1999-12-31"
+   },
+   "2011+": {
+    "cagr": 0.137028,
+    "mdd": -0.383542,
+    "bench_cagr": 0.140788,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.00376,
+    "d_mdd": 0.045638,
+    "pass": false,
+    "from": "2010-12-31"
+   }
+  },
+  "robust": {
+   "cost2x": {
+    "cagr": 0.122333,
+    "mdd": -0.457285,
+    "bench_cagr": 0.110891,
+    "bench_mdd": -0.552502,
+    "d_cagr": 0.011442,
+    "d_mdd": -0.095218,
+    "pass": true
+   },
+   "delay_1": {
+    "cagr": 0.116506,
+    "mdd": -0.454387,
+    "bench_cagr": 0.110891,
+    "bench_mdd": -0.552502,
+    "d_cagr": 0.005615,
+    "d_mdd": -0.098115,
+    "pass": true
+   },
+   "drop_best_crisis": {
+    "cagr": 0.140285,
+    "mdd": -0.454288,
+    "d_cagr": 0.010654,
+    "d_mdd": -0.098215,
+    "pass": true,
+    "dropped": [
+     "2000-09-01",
+     "2002-10-09"
+    ]
+   },
+   "drop_2008": {
+    "cagr": 0.146233,
+    "mdd": -0.43635,
+    "d_cagr": 0.014926,
+    "d_mdd": -0.037791,
+    "pass": true
+   }
+  },
+  "placebo_p": 0.020155,
+  "placebo_n": 644,
+  "boot_p_pass": 0.769,
+  "boot_dcagr_q05_50_95": [
+   -0.002113,
+   0.018334,
+   0.040809
+  ],
+  "avg_exposure": 1.0,
+  "turnover_per_year": 3.238828,
+  "notes": "KF 行业不可直接买；单边 0.10% + 0.1%/年（原规则）"
+ },
+ {
+  "id": "L-037/S1-ETF",
+  "name": "板块轮动 S1（9 只 SPDR）",
+  "window": [
+   "2000-01-03",
+   "2026-11-30"
+  ],
+  "freq": "D",
+  "strategy": {
+   "cagr": 0.089848,
+   "mdd": -0.461995,
+   "mdd_monthly": -0.409371,
+   "vol": 0.189045,
+   "sharpe": 0.444698
+  },
+  "benchmark": {
+   "name": "标普 500 全收益",
+   "cagr": 0.081541,
+   "mdd": -0.552502,
+   "mdd_monthly": -0.509488,
+   "vol": 0.192266,
+   "sharpe": 0.400618
+  },
+  "alt_benchmarks": [
+   {
+    "name": "等权持有全部板块",
+    "cagr": 0.089541,
+    "mdd": -0.532874,
+    "mdd_monthly": -0.489133,
+    "vol": 0.18053,
+    "sharpe": 0.455429,
+    "d_cagr": 0.000307,
+    "d_mdd": -0.070879,
+    "pass": true
+   },
+   {
+    "name": "Ken French 全市场",
+    "cagr": 0.084569,
+    "mdd": -0.545655,
+    "mdd_monthly": -0.501719,
+    "vol": 0.194571,
+    "sharpe": 0.412577,
+    "d_cagr": 0.005279,
+    "d_mdd": -0.08366,
+    "pass": true
+   }
+  ],
+  "same_exposure": {
+   "cagr": 0.081541,
+   "mdd": -0.552502,
+   "mdd_monthly": -0.509488,
+   "vol": 0.192266,
+   "sharpe": 0.400618,
+   "d_cagr": 0.008307,
+   "d_mdd": -0.090507,
+   "pass": true
+  },
+  "d_cagr": 0.008307,
+  "d_mdd": -0.090507,
+  "pass": true,
+  "crisis": {
+   "2008": {
+    "strategy_mdd": -0.461995,
+    "benchmark_mdd": -0.552502
+   },
+   "2020": {
+    "strategy_mdd": -0.302597,
+    "benchmark_mdd": -0.337905
+   },
+   "2022": {
+    "strategy_mdd": -0.137721,
+    "benchmark_mdd": -0.244916
+   },
+   "2000": {
+    "strategy_mdd": -0.320492,
+    "benchmark_mdd": -0.474141
+   },
+   "2025": {
+    "strategy_mdd": -0.154908,
+    "benchmark_mdd": -0.187471
+   },
+   "2015cn": null
+  },
+  "segments": {
+   "first_half": {
+    "cagr": 0.049665,
+    "mdd": -0.461995,
+    "bench_cagr": 0.028109,
+    "bench_mdd": -0.552502,
+    "d_cagr": 0.021556,
+    "d_mdd": -0.090507,
+    "pass": true,
+    "from": "2000-01-03"
+   },
+   "second_half": {
+    "cagr": 0.131569,
+    "mdd": -0.302597,
+    "bench_cagr": 0.137748,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.00618,
+    "d_mdd": -0.035307,
+    "pass": true,
+    "from": "2013-06-17"
+   },
+   "2015+": {
+    "cagr": 0.12626,
+    "mdd": -0.302597,
+    "bench_cagr": 0.13192,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.005659,
+    "d_mdd": -0.035307,
+    "pass": true,
+    "from": "2014-12-31"
+   },
+   "2020+": {
+    "cagr": 0.165229,
+    "mdd": -0.302597,
+    "bench_cagr": 0.142841,
+    "bench_mdd": -0.337905,
+    "d_cagr": 0.022388,
+    "d_mdd": -0.035307,
+    "pass": true,
+    "from": "2019-12-31"
+   },
+   "2023+": {
+    "cagr": 0.165995,
+    "mdd": -0.170042,
+    "bench_cagr": 0.196218,
+    "bench_mdd": -0.187471,
+    "d_cagr": -0.030223,
+    "d_mdd": -0.017429,
+    "pass": false,
+    "from": "2022-12-30"
+   },
+   "2011+": {
+    "cagr": 0.126338,
+    "mdd": -0.302597,
+    "bench_cagr": 0.137806,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.011468,
+    "d_mdd": -0.035307,
+    "pass": false,
+    "from": "2010-12-31"
+   }
+  },
+  "robust": {
+   "cost2x": {
+    "cagr": 0.086944,
+    "mdd": -0.462981,
+    "bench_cagr": 0.081541,
+    "bench_mdd": -0.552502,
+    "d_cagr": 0.005403,
+    "d_mdd": -0.089521,
+    "pass": true
+   },
+   "delay_1": {
+    "cagr": 0.097258,
+    "mdd": -0.488861,
+    "bench_cagr": 0.081541,
+    "bench_mdd": -0.552502,
+    "d_cagr": 0.015717,
+    "d_mdd": -0.063641,
+    "pass": true
+   },
+   "drop_best_crisis": {
+    "cagr": 0.11506,
+    "mdd": -0.461995,
+    "d_cagr": -0.00227,
+    "d_mdd": -0.090507,
+    "pass": true,
+    "dropped": [
+     "2000-09-01",
+     "2002-10-09"
+    ]
+   },
+   "drop_2008": {
+    "cagr": 0.119961,
+    "mdd": -0.320492,
+    "d_cagr": -0.001107,
+    "d_mdd": -0.153649,
+    "pass": true
+   }
+  },
+  "placebo_p": 0.108359,
+  "placebo_n": 322,
+  "boot_p_pass": 0.8065,
+  "boot_dcagr_q05_50_95": [
+   -0.01791,
+   0.008317,
+   0.034748
+  ],
+  "avg_exposure": 1.0,
+  "turnover_per_year": 2.666584,
+  "notes": "复权价，单边 0.05%"
+ },
+ {
+  "id": "L-037/S2-ETF",
+  "name": "板块轮动 S2（9 只 SPDR）",
+  "window": [
+   "2000-01-03",
+   "2026-11-30"
+  ],
+  "freq": "D",
+  "strategy": {
+   "cagr": 0.080954,
+   "mdd": -0.466621,
+   "mdd_monthly": -0.4195,
+   "vol": 0.181403,
+   "sharpe": 0.410512
+  },
+  "benchmark": {
+   "name": "标普 500 全收益",
+   "cagr": 0.081541,
+   "mdd": -0.552502,
+   "mdd_monthly": -0.509488,
+   "vol": 0.192266,
+   "sharpe": 0.400618
+  },
+  "alt_benchmarks": [
+   {
+    "name": "等权持有全部板块",
+    "cagr": 0.089541,
+    "mdd": -0.532874,
+    "mdd_monthly": -0.489133,
+    "vol": 0.18053,
+    "sharpe": 0.455429,
+    "d_cagr": -0.008588,
+    "d_mdd": -0.066253,
+    "pass": true
+   },
+   {
+    "name": "Ken French 全市场",
+    "cagr": 0.084569,
+    "mdd": -0.545655,
+    "mdd_monthly": -0.501719,
+    "vol": 0.194571,
+    "sharpe": 0.412577,
+    "d_cagr": -0.003615,
+    "d_mdd": -0.079035,
+    "pass": true
+   }
+  ],
+  "same_exposure": {
+   "cagr": 0.081541,
+   "mdd": -0.552502,
+   "mdd_monthly": -0.509488,
+   "vol": 0.192266,
+   "sharpe": 0.400618,
+   "d_cagr": -0.000587,
+   "d_mdd": -0.085882,
+   "pass": true
+  },
+  "d_cagr": -0.000587,
+  "d_mdd": -0.085882,
+  "pass": true,
+  "crisis": {
+   "2008": {
+    "strategy_mdd": -0.466621,
+    "benchmark_mdd": -0.552502
+   },
+   "2020": {
+    "strategy_mdd": -0.311266,
+    "benchmark_mdd": -0.337905
+   },
+   "2022": {
+    "strategy_mdd": -0.137721,
+    "benchmark_mdd": -0.244916
+   },
+   "2000": {
+    "strategy_mdd": -0.350654,
+    "benchmark_mdd": -0.474141
+   },
+   "2025": {
+    "strategy_mdd": -0.175464,
+    "benchmark_mdd": -0.187471
+   },
+   "2015cn": null
+  },
+  "segments": {
+   "first_half": {
+    "cagr": 0.042879,
+    "mdd": -0.466621,
+    "bench_cagr": 0.028109,
+    "bench_mdd": -0.552502,
+    "d_cagr": 0.01477,
+    "d_mdd": -0.085882,
+    "pass": true,
+    "from": "2000-01-03"
+   },
+   "second_half": {
+    "cagr": 0.120418,
+    "mdd": -0.311266,
+    "bench_cagr": 0.137748,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.01733,
+    "d_mdd": -0.026639,
+    "pass": false,
+    "from": "2013-06-17"
+   },
+   "2015+": {
+    "cagr": 0.116519,
+    "mdd": -0.311266,
+    "bench_cagr": 0.13192,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.015401,
+    "d_mdd": -0.026639,
+    "pass": false,
+    "from": "2014-12-31"
+   },
+   "2020+": {
+    "cagr": 0.144361,
+    "mdd": -0.311266,
+    "bench_cagr": 0.142841,
+    "bench_mdd": -0.337905,
+    "d_cagr": 0.001519,
+    "d_mdd": -0.026639,
+    "pass": true,
+    "from": "2019-12-31"
+   },
+   "2023+": {
+    "cagr": 0.131084,
+    "mdd": -0.182676,
+    "bench_cagr": 0.196218,
+    "bench_mdd": -0.187471,
+    "d_cagr": -0.065134,
+    "d_mdd": -0.004795,
+    "pass": false,
+    "from": "2022-12-30"
+   },
+   "2011+": {
+    "cagr": 0.116924,
+    "mdd": -0.311266,
+    "bench_cagr": 0.137806,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.020882,
+    "d_mdd": -0.026639,
+    "pass": false,
+    "from": "2010-12-31"
+   }
+  },
+  "robust": {
+   "cost2x": {
+    "cagr": 0.077704,
+    "mdd": -0.467919,
+    "bench_cagr": 0.081541,
+    "bench_mdd": -0.552502,
+    "d_cagr": -0.003837,
+    "d_mdd": -0.084584,
+    "pass": true
+   },
+   "delay_1": {
+    "cagr": 0.080659,
+    "mdd": -0.487346,
+    "bench_cagr": 0.081541,
+    "bench_mdd": -0.552502,
+    "d_cagr": -0.000882,
+    "d_mdd": -0.065156,
+    "pass": true
+   },
+   "drop_best_crisis": {
+    "cagr": 0.103855,
+    "mdd": -0.466621,
+    "d_cagr": -0.013476,
+    "d_mdd": -0.085882,
+    "pass": false,
+    "dropped": [
+     "2000-09-01",
+     "2002-10-09"
+    ]
+   },
+   "drop_2008": {
+    "cagr": 0.112185,
+    "mdd": -0.350654,
+    "d_cagr": -0.008883,
+    "d_mdd": -0.123487,
+    "pass": true
+   }
+  },
+  "placebo_p": 0.133127,
+  "placebo_n": 322,
+  "boot_p_pass": 0.645,
+  "boot_dcagr_q05_50_95": [
+   -0.027839,
+   -0.00088,
+   0.02664
+  ],
+  "avg_exposure": 1.0,
+  "turnover_per_year": 3.008804,
+  "notes": "复权价，单边 0.05%"
+ },
+ {
+  "id": "L-026/P2",
+  "name": "防守倾斜 P2：70% 全市场 + 30% 低波 10 行业",
+  "window": [
+   "1934-01-02",
+   "2026-10-30"
+  ],
+  "freq": "D",
+  "strategy": {
+   "cagr": 0.112358,
+   "mdd": -0.525441,
+   "mdd_monthly": -0.481986,
+   "vol": 0.145002,
+   "sharpe": 0.566163
+  },
+  "benchmark": {
+   "name": "标普 500 全收益",
+   "cagr": 0.111811,
+   "mdd": -0.552502,
+   "mdd_monthly": -0.509488,
+   "vol": 0.167245,
+   "sharpe": 0.508776
+  },
+  "alt_benchmarks": [
+   {
+    "name": "全市场 M（KF）",
+    "cagr": 0.111625,
+    "mdd": -0.545655,
+    "mdd_monthly": -0.501719,
+    "vol": 0.157793,
+    "sharpe": 0.528386,
+    "d_cagr": 0.000733,
+    "d_mdd": -0.020215,
+    "pass": true
+   }
+  ],
+  "same_exposure": {
+   "cagr": 0.111811,
+   "mdd": -0.552502,
+   "mdd_monthly": -0.509488,
+   "vol": 0.167245,
+   "sharpe": 0.508776,
+   "d_cagr": 0.000548,
+   "d_mdd": -0.027062,
+   "pass": true
+  },
+  "d_cagr": 0.000548,
+  "d_mdd": -0.027062,
+  "pass": true,
+  "crisis": {
+   "2008": {
+    "strategy_mdd": -0.525441,
+    "benchmark_mdd": -0.552502
+   },
+   "2020": {
+    "strategy_mdd": -0.343253,
+    "benchmark_mdd": -0.337905
+   },
+   "2022": {
+    "strategy_mdd": -0.230606,
+    "benchmark_mdd": -0.244916
+   },
+   "1973": {
+    "strategy_mdd": -0.479014,
+    "benchmark_mdd": -0.449736
+   },
+   "1987": {
+    "strategy_mdd": -0.331297,
+    "benchmark_mdd": -0.329626
+   },
+   "2000": {
+    "strategy_mdd": -0.386909,
+    "benchmark_mdd": -0.474141
+   },
+   "2025": {
+    "strategy_mdd": -0.157122,
+    "benchmark_mdd": -0.187471
+   },
+   "2015cn": null
+  },
+  "segments": {
+   "first_half": {
+    "cagr": 0.104362,
+    "mdd": -0.479014,
+    "bench_cagr": 0.101185,
+    "bench_mdd": -0.515274,
+    "d_cagr": 0.003177,
+    "d_mdd": -0.03626,
+    "pass": true,
+    "from": "1934-01-02"
+   },
+   "second_half": {
+    "cagr": 0.120413,
+    "mdd": -0.525441,
+    "bench_cagr": 0.12254,
+    "bench_mdd": -0.552502,
+    "d_cagr": -0.002127,
+    "d_mdd": -0.027062,
+    "pass": true,
+    "from": "1980-06-02"
+   },
+   "2015+": {
+    "cagr": 0.11726,
+    "mdd": -0.343253,
+    "bench_cagr": 0.135849,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.018589,
+    "d_mdd": 0.005348,
+    "pass": false,
+    "from": "2014-12-31"
+   },
+   "2020+": {
+    "cagr": 0.121557,
+    "mdd": -0.343253,
+    "bench_cagr": 0.149857,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.028301,
+    "d_mdd": 0.005348,
+    "pass": false,
+    "from": "2019-12-31"
+   },
+   "2023+": {
+    "cagr": 0.167802,
+    "mdd": -0.157122,
+    "bench_cagr": 0.21056,
+    "bench_mdd": -0.187471,
+    "d_cagr": -0.042758,
+    "d_mdd": -0.030349,
+    "pass": false,
+    "from": "2022-12-30"
+   },
+   "1973+": {
+    "cagr": 0.109871,
+    "mdd": -0.525441,
+    "bench_cagr": 0.110154,
+    "bench_mdd": -0.552502,
+    "d_cagr": -0.000284,
+    "d_mdd": -0.027062,
+    "pass": true,
+    "from": "1972-12-29"
+   },
+   "2012+": {
+    "cagr": 0.134559,
+    "mdd": -0.343253,
+    "bench_cagr": 0.149308,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.014749,
+    "d_mdd": 0.005348,
+    "pass": false,
+    "from": "2011-12-30"
+   }
+  },
+  "robust": {
+   "cost2x": {
+    "cagr": 0.111764,
+    "mdd": -0.526016,
+    "bench_cagr": 0.111811,
+    "bench_mdd": -0.552502,
+    "d_cagr": -4.6e-05,
+    "d_mdd": -0.026486,
+    "pass": true
+   },
+   "delay_1": {
+    "cagr": 0.112074,
+    "mdd": -0.528458,
+    "bench_cagr": 0.111811,
+    "bench_mdd": -0.552502,
+    "d_cagr": 0.000263,
+    "d_mdd": -0.024045,
+    "pass": true
+   },
+   "drop_best_crisis": {
+    "cagr": 0.12113,
+    "mdd": -0.525441,
+    "d_cagr": -0.001339,
+    "d_mdd": -0.027062,
+    "pass": true,
+    "dropped": [
+     "2000-09-01",
+     "2002-10-09"
+    ]
+   },
+   "drop_2008": {
+    "cagr": 0.123316,
+    "mdd": -0.479014,
+    "d_cagr": -0.00016,
+    "d_mdd": -0.03626,
+    "pass": true
+   }
+  },
+  "placebo_p": 0.40395,
+  "placebo_n": 1113,
+  "boot_p_pass": 0.822,
+  "boot_dcagr_q05_50_95": [
+   -0.005323,
+   0.000465,
+   0.006331
+  ],
+  "avg_exposure": 1.0,
+  "turnover_per_year": 0.266949,
+  "notes": "单边 0.10%，低波腿 0.15%/年；安慰剂 = 低波入选名单整体平移",
+  "extra": {
+   "mkt_check": {
+    "corr": 0.998841,
+    "cagr_49w": 0.113003,
+    "cagr_kf_mkt": 0.111986
+   }
+  }
+ },
+ {
+  "id": "L-026/P2-prereg",
+  "name": "P2 预注册窗口 1934–1972",
+  "window": [
+   "1934-01-02",
+   "1972-12-29"
+  ],
+  "freq": "D",
+  "strategy": {
+   "cagr": 0.115802,
+   "mdd": -0.476595,
+   "mdd_monthly": -0.463294,
+   "vol": 0.125298,
+   "sharpe": 0.769778
+  },
+  "benchmark": {
+   "name": "标普 500 全收益",
+   "cagr": 0.114102,
+   "mdd": -0.515274,
+   "mdd_monthly": -0.498285,
+   "vol": 0.157689,
+   "sharpe": 0.631088
+  },
+  "alt_benchmarks": [
+   {
+    "name": "全市场 M（KF）",
+    "cagr": 0.112778,
+    "mdd": -0.510383,
+    "mdd_monthly": -0.494021,
+    "vol": 0.138153,
+    "sharpe": 0.690783,
+    "d_cagr": 0.003024,
+    "d_mdd": -0.033787,
+    "pass": true
+   }
+  ],
+  "same_exposure": {
+   "cagr": 0.114102,
+   "mdd": -0.515274,
+   "mdd_monthly": -0.498285,
+   "vol": 0.157689,
+   "sharpe": 0.631088,
+   "d_cagr": 0.0017,
+   "d_mdd": -0.038679,
+   "pass": true
+  },
+  "d_cagr": 0.0017,
+  "d_mdd": -0.038679,
+  "pass": true,
+  "crisis": {
+   "2015cn": null
+  },
+  "segments": {
+   "first_half": {
+    "cagr": 0.105933,
+    "mdd": -0.476595,
+    "bench_cagr": 0.105358,
+    "bench_mdd": -0.515274,
+    "d_cagr": 0.000575,
+    "d_mdd": -0.038679,
+    "pass": true,
+    "from": "1934-01-02"
+   },
+   "second_half": {
+    "cagr": 0.12576,
+    "mdd": -0.347038,
+    "bench_cagr": 0.122916,
+    "bench_mdd": -0.328223,
+    "d_cagr": 0.002845,
+    "d_mdd": 0.018815,
+    "pass": false,
+    "from": "1953-07-02"
+   }
+  },
+  "robust": {
+   "cost2x": {
+    "cagr": 0.115296,
+    "mdd": -0.47686,
+    "bench_cagr": 0.114102,
+    "bench_mdd": -0.515274,
+    "d_cagr": 0.001194,
+    "d_mdd": -0.038414,
+    "pass": true
+   },
+   "delay_1": {
+    "cagr": 0.115649,
+    "mdd": -0.475763,
+    "bench_cagr": 0.114102,
+    "bench_mdd": -0.515274,
+    "d_cagr": 0.001547,
+    "d_mdd": -0.03951,
+    "pass": true
+   },
+   "drop_best_crisis": {
+    "cagr": 0.125146,
+    "mdd": -0.476595,
+    "d_cagr": -0.002257,
+    "d_mdd": -0.038679,
+    "pass": true,
+    "dropped": [
+     "1934-02-06",
+     "1935-03-14"
+    ]
+   }
+  },
+  "placebo_p": 0.145299,
+  "placebo_n": 467,
+  "boot_p_pass": 0.8855,
+  "boot_dcagr_q05_50_95": [
+   -0.00806,
+   0.001835,
+   0.011095
+  ],
+  "avg_exposure": 1.0,
+  "turnover_per_year": 0.226859,
+  "notes": "单边 0.10%，低波腿 0.15%/年；安慰剂 = 低波入选名单整体平移",
+  "extra": {
+   "mkt_check": {
+    "corr": 0.998841,
+    "cagr_49w": 0.113003,
+    "cagr_kf_mkt": 0.111986
+   }
+  }
+ },
+ {
+  "id": "L-026/P2-1973",
+  "name": "P2（1973 起）",
+  "window": [
+   "1973-02-01",
+   "2026-10-30"
+  ],
+  "freq": "D",
+  "strategy": {
+   "cagr": 0.110932,
+   "mdd": -0.525441,
+   "mdd_monthly": -0.481986,
+   "vol": 0.157843,
+   "sharpe": 0.460488
+  },
+  "benchmark": {
+   "name": "标普 500 全收益",
+   "cagr": 0.110891,
+   "mdd": -0.552502,
+   "mdd_monthly": -0.509488,
+   "vol": 0.173959,
+   "sharpe": 0.433111
+  },
+  "alt_benchmarks": [
+   {
+    "name": "全市场 M（KF）",
+    "cagr": 0.111831,
+    "mdd": -0.545655,
+    "mdd_monthly": -0.501719,
+    "vol": 0.170724,
+    "sharpe": 0.442908,
+    "d_cagr": -0.000899,
+    "d_mdd": -0.020215,
+    "pass": true
+   }
+  ],
+  "same_exposure": {
+   "cagr": 0.110891,
+   "mdd": -0.552502,
+   "mdd_monthly": -0.509488,
+   "vol": 0.173959,
+   "sharpe": 0.433111,
+   "d_cagr": 4.1e-05,
+   "d_mdd": -0.027062,
+   "pass": true
+  },
+  "d_cagr": 4.1e-05,
+  "d_mdd": -0.027062,
+  "pass": true,
+  "crisis": {
+   "2008": {
+    "strategy_mdd": -0.525441,
+    "benchmark_mdd": -0.552502
+   },
+   "2020": {
+    "strategy_mdd": -0.343253,
+    "benchmark_mdd": -0.337905
+   },
+   "2022": {
+    "strategy_mdd": -0.230606,
+    "benchmark_mdd": -0.244916
+   },
+   "1973": {
+    "strategy_mdd": -0.458194,
+    "benchmark_mdd": -0.434832
+   },
+   "1987": {
+    "strategy_mdd": -0.331297,
+    "benchmark_mdd": -0.329626
+   },
+   "2000": {
+    "strategy_mdd": -0.386909,
+    "benchmark_mdd": -0.474141
+   },
+   "2025": {
+    "strategy_mdd": -0.157122,
+    "benchmark_mdd": -0.187471
+   },
+   "2015cn": null
+  },
+  "segments": {
+   "first_half": {
+    "cagr": 0.136309,
+    "mdd": -0.458194,
+    "bench_cagr": 0.138593,
+    "bench_mdd": -0.434832,
+    "d_cagr": -0.002284,
+    "d_mdd": 0.023362,
+    "pass": false,
+    "from": "1973-02-01"
+   },
+   "second_half": {
+    "cagr": 0.086119,
+    "mdd": -0.525441,
+    "bench_cagr": 0.083861,
+    "bench_mdd": -0.552502,
+    "d_cagr": 0.002258,
+    "d_mdd": -0.027062,
+    "pass": true,
+    "from": "1999-12-17"
+   },
+   "2015+": {
+    "cagr": 0.11726,
+    "mdd": -0.343253,
+    "bench_cagr": 0.135849,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.018589,
+    "d_mdd": 0.005348,
+    "pass": false,
+    "from": "2014-12-31"
+   },
+   "2020+": {
+    "cagr": 0.121557,
+    "mdd": -0.343253,
+    "bench_cagr": 0.149857,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.028301,
+    "d_mdd": 0.005348,
+    "pass": false,
+    "from": "2019-12-31"
+   },
+   "2023+": {
+    "cagr": 0.167802,
+    "mdd": -0.157122,
+    "bench_cagr": 0.21056,
+    "bench_mdd": -0.187471,
+    "d_cagr": -0.042758,
+    "d_mdd": -0.030349,
+    "pass": false,
+    "from": "2022-12-30"
+   },
+   "2012+": {
+    "cagr": 0.134559,
+    "mdd": -0.343253,
+    "bench_cagr": 0.149308,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.014749,
+    "d_mdd": 0.005348,
+    "pass": false,
+    "from": "2011-12-30"
+   }
+  },
+  "robust": {
+   "cost2x": {
+    "cagr": 0.110275,
+    "mdd": -0.526016,
+    "bench_cagr": 0.110891,
+    "bench_mdd": -0.552502,
+    "d_cagr": -0.000616,
+    "d_mdd": -0.026486,
+    "pass": true
+   },
+   "delay_1": {
+    "cagr": 0.110555,
+    "mdd": -0.528458,
+    "bench_cagr": 0.110891,
+    "bench_mdd": -0.552502,
+    "d_cagr": -0.000336,
+    "d_mdd": -0.024045,
+    "pass": true
+   },
+   "drop_best_crisis": {
+    "cagr": 0.126309,
+    "mdd": -0.525441,
+    "d_cagr": -0.003322,
+    "d_mdd": -0.027062,
+    "pass": true,
+    "dropped": [
+     "2000-09-01",
+     "2002-10-09"
+    ]
+   },
+   "drop_2008": {
+    "cagr": 0.130081,
+    "mdd": -0.458194,
+    "d_cagr": -0.001226,
+    "d_mdd": -0.015947,
+    "pass": true
+   }
+  },
+  "placebo_p": 0.364341,
+  "placebo_n": 644,
+  "boot_p_pass": 0.729,
+  "boot_dcagr_q05_50_95": [
+   -0.006817,
+   -0.000125,
+   0.006474
+  ],
+  "avg_exposure": 1.0,
+  "turnover_per_year": 0.295316,
+  "notes": "单边 0.10%，低波腿 0.15%/年；安慰剂 = 低波入选名单整体平移",
+  "extra": {
+   "mkt_check": {
+    "corr": 0.998841,
+    "cagr_49w": 0.113003,
+    "cagr_kf_mkt": 0.111986
+   }
+  }
+ },
+ {
+  "id": "L-026/P2-SPX1973",
+  "name": "P2：70% 标普 500 + 30% 低波 10 行业（1973 起）",
+  "window": [
+   "1973-02-01",
+   "2026-10-30"
+  ],
+  "freq": "D",
+  "strategy": {
+   "cagr": 0.110207,
+   "mdd": -0.530493,
+   "mdd_monthly": -0.487691,
+   "vol": 0.16021,
+   "sharpe": 0.452025
+  },
+  "benchmark": {
+   "name": "标普 500 全收益",
+   "cagr": 0.110891,
+   "mdd": -0.552502,
+   "mdd_monthly": -0.509488,
+   "vol": 0.173959,
+   "sharpe": 0.433111
+  },
+  "alt_benchmarks": [
+   {
+    "name": "全市场 M（KF）",
+    "cagr": 0.111831,
+    "mdd": -0.545655,
+    "mdd_monthly": -0.501719,
+    "vol": 0.170724,
+    "sharpe": 0.442908,
+    "d_cagr": -0.001624,
+    "d_mdd": -0.015163,
+    "pass": true
+   }
+  ],
+  "same_exposure": {
+   "cagr": 0.110891,
+   "mdd": -0.552502,
+   "mdd_monthly": -0.509488,
+   "vol": 0.173959,
+   "sharpe": 0.433111,
+   "d_cagr": -0.000684,
+   "d_mdd": -0.02201,
+   "pass": true
+  },
+  "d_cagr": -0.000684,
+  "d_mdd": -0.02201,
+  "pass": true,
+  "crisis": {
+   "2008": {
+    "strategy_mdd": -0.530493,
+    "benchmark_mdd": -0.552502
+   },
+   "2020": {
+    "strategy_mdd": -0.340411,
+    "benchmark_mdd": -0.337905
+   },
+   "2022": {
+    "strategy_mdd": -0.222728,
+    "benchmark_mdd": -0.244916
+   },
+   "1973": {
+    "strategy_mdd": -0.441379,
+    "benchmark_mdd": -0.434832
+   },
+   "1987": {
+    "strategy_mdd": -0.329866,
+    "benchmark_mdd": -0.329626
+   },
+   "2000": {
+    "strategy_mdd": -0.384254,
+    "benchmark_mdd": -0.474141
+   },
+   "2025": {
+    "strategy_mdd": -0.151597,
+    "benchmark_mdd": -0.187471
+   },
+   "2015cn": null
+  },
+  "segments": {
+   "first_half": {
+    "cagr": 0.136678,
+    "mdd": -0.441379,
+    "bench_cagr": 0.138593,
+    "bench_mdd": -0.434832,
+    "d_cagr": -0.001915,
+    "d_mdd": 0.006547,
+    "pass": false,
+    "from": "1973-02-01"
+   },
+   "second_half": {
+    "cagr": 0.084349,
+    "mdd": -0.530493,
+    "bench_cagr": 0.083861,
+    "bench_mdd": -0.552502,
+    "d_cagr": 0.000488,
+    "d_mdd": -0.02201,
+    "pass": true,
+    "from": "1999-12-17"
+   },
+   "2015+": {
+    "cagr": 0.118289,
+    "mdd": -0.340411,
+    "bench_cagr": 0.135849,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.01756,
+    "d_mdd": 0.002507,
+    "pass": false,
+    "from": "2014-12-31"
+   },
+   "2020+": {
+    "cagr": 0.122756,
+    "mdd": -0.340411,
+    "bench_cagr": 0.149857,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.027102,
+    "d_mdd": 0.002507,
+    "pass": false,
+    "from": "2019-12-31"
+   },
+   "2023+": {
+    "cagr": 0.167567,
+    "mdd": -0.151597,
+    "bench_cagr": 0.21056,
+    "bench_mdd": -0.187471,
+    "d_cagr": -0.042993,
+    "d_mdd": -0.035874,
+    "pass": false,
+    "from": "2022-12-30"
+   },
+   "2012+": {
+    "cagr": 0.13515,
+    "mdd": -0.340411,
+    "bench_cagr": 0.149308,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.014158,
+    "d_mdd": 0.002507,
+    "pass": false,
+    "from": "2011-12-30"
+   }
+  },
+  "robust": {
+   "cost2x": {
+    "cagr": 0.109554,
+    "mdd": -0.531062,
+    "bench_cagr": 0.110891,
+    "bench_mdd": -0.552502,
+    "d_cagr": -0.001337,
+    "d_mdd": -0.021441,
+    "pass": true
+   },
+   "delay_1": {
+    "cagr": 0.109832,
+    "mdd": -0.533447,
+    "bench_cagr": 0.110891,
+    "bench_mdd": -0.552502,
+    "d_cagr": -0.001059,
+    "d_mdd": -0.019055,
+    "pass": true
+   },
+   "drop_best_crisis": {
+    "cagr": 0.125462,
+    "mdd": -0.530493,
+    "d_cagr": -0.004169,
+    "d_mdd": -0.02201,
+    "pass": true,
+    "dropped": [
+     "2000-09-01",
+     "2002-10-09"
+    ]
+   },
+   "drop_2008": {
+    "cagr": 0.129555,
+    "mdd": -0.441379,
+    "d_cagr": -0.001753,
+    "d_mdd": -0.032762,
+    "pass": true
+   }
+  },
+  "placebo_p": 0.364341,
+  "placebo_n": 644,
+  "boot_p_pass": 0.8495,
+  "boot_dcagr_q05_50_95": [
+   -0.006157,
+   -0.000748,
+   0.004397
+  ],
+  "avg_exposure": 1.0,
+  "turnover_per_year": 0.294091,
+  "notes": "单边 0.10%，低波腿 0.15%/年；安慰剂 = 低波入选名单整体平移",
+  "extra": {
+   "mkt_check": {
+    "corr": 0.998841,
+    "cagr_49w": 0.113003,
+    "cagr_kf_mkt": 0.111986
+   }
+  }
+ },
+ {
+  "id": "L-026/P2-ETF",
+  "name": "P2 实盘：70% SPY + 30% SPLV",
+  "window": [
+   "2011-06-01",
+   "2026-11-30"
+  ],
+  "freq": "D",
+  "strategy": {
+   "cagr": 0.127051,
+   "mdd": -0.343768,
+   "mdd_monthly": -0.211271,
+   "vol": 0.156678,
+   "sharpe": 0.735465
+  },
+  "benchmark": {
+   "name": "标普 500 全收益",
+   "cagr": 0.137906,
+   "mdd": -0.337905,
+   "mdd_monthly": -0.238673,
+   "vol": 0.172767,
+   "sharpe": 0.737841
+  },
+  "alt_benchmarks": [
+   {
+    "name": "SPY",
+    "cagr": 0.13675,
+    "mdd": -0.337173,
+    "mdd_monthly": -0.239272,
+    "vol": 0.171635,
+    "sharpe": 0.735613,
+    "d_cagr": -0.009699,
+    "d_mdd": 0.006595,
+    "pass": false
+   }
+  ],
+  "same_exposure": {
+   "cagr": 0.137906,
+   "mdd": -0.337905,
+   "mdd_monthly": -0.238673,
+   "vol": 0.172767,
+   "sharpe": 0.737841,
+   "d_cagr": -0.010855,
+   "d_mdd": 0.005863,
+   "pass": false
+  },
+  "d_cagr": -0.010855,
+  "d_mdd": 0.005863,
+  "pass": false,
+  "crisis": {
+   "2020": {
+    "strategy_mdd": -0.343768,
+    "benchmark_mdd": -0.337905
+   },
+   "2022": {
+    "strategy_mdd": -0.216735,
+    "benchmark_mdd": -0.244916
+   },
+   "2025": {
+    "strategy_mdd": -0.151549,
+    "benchmark_mdd": -0.187471
+   },
+   "2015cn": null
+  },
+  "segments": {
+   "first_half": {
+    "cagr": 0.125195,
+    "mdd": -0.168031,
+    "bench_cagr": 0.12549,
+    "bench_mdd": -0.193635,
+    "d_cagr": -0.000295,
+    "d_mdd": -0.025604,
+    "pass": true,
+    "from": "2011-06-01"
+   },
+   "second_half": {
+    "cagr": 0.128913,
+    "mdd": -0.343768,
+    "bench_cagr": 0.150481,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.021567,
+    "d_mdd": 0.005863,
+    "pass": false,
+    "from": "2019-03-04"
+   },
+   "2015+": {
+    "cagr": 0.118173,
+    "mdd": -0.343768,
+    "bench_cagr": 0.13192,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.013747,
+    "d_mdd": 0.005863,
+    "pass": false,
+    "from": "2014-12-31"
+   },
+   "2020+": {
+    "cagr": 0.119923,
+    "mdd": -0.343768,
+    "bench_cagr": 0.142841,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.022918,
+    "d_mdd": 0.005863,
+    "pass": false,
+    "from": "2019-12-31"
+   },
+   "2023+": {
+    "cagr": 0.159879,
+    "mdd": -0.151549,
+    "bench_cagr": 0.196218,
+    "bench_mdd": -0.187471,
+    "d_cagr": -0.036339,
+    "d_mdd": -0.035922,
+    "pass": false,
+    "from": "2022-12-30"
+   }
+  },
+  "robust": {
+   "cost2x": {
+    "cagr": 0.126988,
+    "mdd": -0.343769,
+    "bench_cagr": 0.137906,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.010918,
+    "d_mdd": 0.005864,
+    "pass": false
+   },
+   "delay_1": {
+    "cagr": 0.127051,
+    "mdd": -0.343768,
+    "bench_cagr": 0.137906,
+    "bench_mdd": -0.337905,
+    "d_cagr": -0.010855,
+    "d_mdd": 0.005863,
+    "pass": false
+   },
+   "drop_best_crisis": {
+    "cagr": 0.15311,
+    "mdd": -0.343768,
+    "d_cagr": -0.014593,
+    "d_mdd": 0.005863,
+    "pass": false,
+    "dropped": [
+     "2022-01-03",
+     "2022-10-12"
+    ]
+   }
+  },
+  "placebo_p": null,
+  "placebo_n": 0,
+  "boot_p_pass": 0.312,
+  "boot_dcagr_q05_50_95": [
+   -0.024701,
+   -0.010888,
+   0.003131
+  ],
+  "avg_exposure": 1.0,
+  "turnover_per_year": 0.05622,
+  "notes": "复权价"
+ }
+]

@@ -8,6 +8,7 @@ import type { KlineIndex } from '../strategy-kline/types'
 
 const TIER_SHORT: Record<Tier, string> = { base: '基准', A: 'A', B: 'B', C: 'C', D: 'D' }
 const moved = (r: RankEntry): string | null => {
+  if (r.prevGrade22 != null) return `2026-12-22 从头重测后由 ${r.prevGrade22} 档调到 ${gradeLabel(r)} 档`
   if (r.prevTier16 != null) return `2026-12-16 改为「字母看回测、减号看证据」后由 ${TIER_SHORT[r.prevTier16]} 档调到 ${gradeLabel(r)} 档`
   if (r.prevTier == null) return null
   return r.prevTier === 'new' ? '2026-12-06 新加' : `2026-12-06 由 ${TIER_SHORT[r.prevTier]} 档调到 ${TIER_SHORT[r.tier]} 档`
@@ -91,7 +92,7 @@ export default function StrategyRanking(): JSX.Element {
       <h2 id="lab-ranking-title">全部策略综合排名：先看新目标，再看证据</h2>
       <div className="ss-cover lab-answer">
         <p className="ss-cover__summary" data-testid="lab-ranking-answer">
-          2026-12-16 起分档改成<strong>字母看回测、减号看证据</strong>：A 是回测跑赢一直持有，B 是少赚但少跌得多，C 是没法这样打分，D 是不过线或已知有毛病；带「−」的回测好看但证据不足，卡片上写着缺什么、什么时候能补上。目前港股高股息为 A，可转债双低和五月卖出半仓因风险检验或后续反证为 A−；你在用的谷底回补 + 管理期货是 A−（跑赢持有在统计上还不成立），现行宏观攻守 v2.2 是 B−。回测年化越高的往往越不可靠，带减号的仍需验证。
+          2026-12-16 起分档改成<strong>字母看回测、减号看证据</strong>：A 是回测跑赢一直持有，B 是少赚但少跌得多，C 是没法这样打分，D 是不过线或已知有毛病；带「−」的回测好看但证据不足，卡片上写着缺什么、什么时候能补上。目前港股高股息为 A，可转债双低和五月卖出半仓因风险检验或后续反证为 A−；你在用的谷底回补 + 管理期货是 A−（跑赢持有在统计上还不成立），现行宏观攻守 v2.2 是 B−。2026-12-22 把 A、B、C 级策略从头重测了一遍：比特币均线因对照用错由 A− 降到 D，三地四票因成交时点改正由 A− 降到 B−，几条策略的最大回撤由月末改成按日，比原来深。回测年化越高的往往越不可靠，带减号的仍需验证。
         </p>
       </div>
 

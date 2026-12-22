@@ -4,6 +4,7 @@ import MarketPanel from '../market-radar/market/MarketPanel'
 import { useMarket } from '../market-radar/market/market'
 import { FORWARD_JUDGE } from '../strategy-lab/ObjectiveOverview'
 import { OBJECTIVE } from '../strategy-lab/data/objective-rescore'
+import { RECHECK_AS_OF } from '../strategy-lab/data/rebacktest'
 import FusionPanel from './FusionPanel'
 import TimelinePanel from './TimelinePanel'
 import type { CombinedStrategyFile } from './types'
@@ -17,7 +18,7 @@ export function RescoreRecord(): JSX.Element {
   return (
     <div className="cs-research__rescore" data-testid="cs-research-rescore">
       <p>
-        {OBJECTIVE.asOf} 目标改定后，把已有研究的候选按新目标重新算了一遍（研究登记 {OBJECTIVE.ledger}）：{n.scorable} 个能和一直持有比的候选里，{n.pass} 个过线、{n.guard} 个被年化护栏挡住、{n.fail} 个不过线，另有 {n.unscorable} 个原研究只报夏普或超额、没法打分。
+        {OBJECTIVE.asOf} 目标改定后，把已有研究的候选按新目标重新算了一遍（研究登记 {OBJECTIVE.ledger}）：{n.scorable} 个能和一直持有比的候选里，{n.pass} 个过线、{n.guard} 个被年化护栏挡住、{n.fail} 个不过线，另有 {n.unscorable} 个原研究只报夏普或超额、没法打分。以上已按 {RECHECK_AS_OF} 从头重测的更正重数。
         这只是拿看过的数据做描述：各研究原来的结论一条不改，新过线的写法要另写预注册、用没见过的数据检验才算数。现行规则过线但压在护栏上，所以仓位规则不变，只是美股上限的建议改为不设上限。
       </p>
       <p>正在前推、到时候按事先写定的条件判定：</p>

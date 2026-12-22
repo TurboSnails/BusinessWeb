@@ -1,6 +1,7 @@
 import React from 'react'
 import { TableWrap } from '../../components/ui'
 import data from './data/three-market-sizing.json'
+import RecheckNote from './RecheckNote'
 
 /** L-117 三地分仓位：A 股、港股用本地估值 / 趋势 / 资金面 + 美国 v2.2 四张票定仓位（人民币计）。数字来自 docs/research/three-market-sizing-2026-12-01/results.json（export_ui.py 导出，第二实现一致） */
 
@@ -56,6 +57,7 @@ export default function ThreeMarketSizingStudy(): JSX.Element {
         {data.date} · {data.study} · 预注册 {data.prereg} · C1 {g1.verdict}、C2 {g2.verdict}
       </p>
       <h3 id="lab-three-market-sizing-title">A 股、港股各看自己的估值、趋势、资金面，再参考美国宏观来定仓位，三地组合能不能明显少亏？</h3>
+      <RecheckNote id="L-117" />
 
       <div className="ss-cover lab-answer" data-testid="lab-three-market-sizing-answer">
         <p className="ss-cover__summary">

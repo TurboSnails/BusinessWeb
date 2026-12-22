@@ -19,6 +19,7 @@ import { VERIFIED_OVERVIEW } from '../features/strategy-lab/verified-overview'
 import { VERIFIED as verifiedItems, type VerifiedItem, type VerifiedTab } from './VerifiedStrategies.data'
 import { VerifiedObjectiveCard, VfObjPill, VfTierPill, byTier, shortDelta, verifiedObjective, type VfGroup } from './VerifiedStrategies.objective'
 import { VerifiedRules, VF_TAB_GROUP, adviceTone } from './VerifiedStrategies.rules'
+import RecheckNote from '../features/strategy-lab/RecheckNote'
 import '../styles/combined-strategy.css'
 import '../styles/strategy-spec.css'
 import '../styles/strategy-lab.css'
@@ -154,6 +155,7 @@ export default function VerifiedStrategies(): JSX.Element {
           <Link to={{ search: comparisonParams.toString(), hash: '#verified-glance-title' }}>查看策略对照表</Link>
         </div>
         <VerifiedObjectiveCard o={item.obj} />
+        <RecheckNote id={item.ledger} />
 
         <section className="ss-section vf-step" aria-labelledby="verified-advice-title" data-testid="verified-conclusion">
           <h2 id="verified-advice-title"><span className="vf-step__no">1</span>结论与未采用原因</h2>

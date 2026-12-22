@@ -1,21 +1,52 @@
 // 按新目标复算（L-142）的站内数据：和审计输出一致、判定规则可从数字重算、持仓结果与 RESULTS.md 一致。
 import { describe, expect, it } from 'vitest'
 import scored from '../../../../docs/research/objective-rescore-2026-12-06/outputs/scored.json'
+import { RECHECKS, RECHECK_NOTES } from './rebacktest'
+import us from '../../../../docs/research/full-rebacktest-2026-12-22/us/results.json'
+import cn from '../../../../docs/research/full-rebacktest-2026-12-22/cn/results.json'
+import alt from '../../../../docs/research/full-rebacktest-2026-12-22/alt/results.json'
 import stress from '../../../../docs/research/objective-rescore-2026-12-06/outputs/portfolio-stress.json'
-import { OBJECTIVE, bestOf, candidatesFor, entryObjective, findCandidate, pp, worst2008Text } from './objective-rescore'
+import { OBJECTIVE, OBJECTIVE_RAW, bestOf, candidatesFor, entryObjective, findCandidate, pp, tally, worst2008Text } from './objective-rescore'
+
+// 更正的数字和从头重测的输出一致（L-093 用交叉质询后改定的口径，L-034 / L-036 是换对照，不在这三份里）
+const REPORTS = [us, cn, alt] as unknown as { id: string; strategy: { cagr: number; mdd: number }; benchmark: { cagr: number; mdd: number } }[][]
+const REPORT_ID: Record<string, string> = { 'L-078/R2': 'L-078/R2', 'L-078/R1': 'L-078/R1', 'L-077/K1': 'L-077/K1', 'L-077/K2': 'L-077/K2', 'L-098/C1': 'L-098/C1', 'L-098/C2': 'L-098/C2', 'L-117/C1': 'L-117/C1', 'L-039/K1': 'L-039/K1-all' }
+const recheckedFromReport = RECHECKS.filter(r => {
+  const id = REPORT_ID[`${r.study}/${r.key}`]
+  if (!id) return false
+  const x = REPORTS.flat().find(o => o.id === id)!
+  return [[x.strategy.cagr, r.cagr], [x.strategy.mdd, r.mdd], [x.benchmark.cagr, r.hold.cagr], [x.benchmark.mdd, r.hold.mdd]].some(([a, b]) => Math.abs(a * 100 - b) > 0.0051)
+}).map(r => `${r.study}/${r.key}`)
 
 const judge = (dR: number, dD: number): 'pass' | 'guard' | 'fail' => (dR > dD && dR >= -1 ? 'pass' : dR > dD ? 'guard' : 'fail')
 
 describe('按新目标复算 · 数据文件', () => {
   it('计数：157 行 → 103 能打分，59 过线 / 31 被护栏挡 / 13 不过线，54 没法打分；与审计输出 scored.json 一致', () => {
-    const c = OBJECTIVE.counts
+    const c = OBJECTIVE_RAW.counts
     expect(c).toMatchObject({ rows: 157, scorable: 103, pass: 59, guard: 31, fail: 13, unscorable: 54, passMoreAndShallower: 35, passSlightlyLessButShallower: 21, passDeeperButMore: 3 })
-    expect(OBJECTIVE.candidates).toHaveLength(c.scorable)
-    for (const s of ['pass', 'guard', 'fail'] as const) expect(OBJECTIVE.candidates.filter(x => x.status === s)).toHaveLength(c[s])
+    expect(OBJECTIVE_RAW.candidates).toHaveLength(c.scorable)
+    expect(c).toMatchObject(tally(OBJECTIVE_RAW.candidates))
+    for (const s of ['pass', 'guard', 'fail'] as const) expect(OBJECTIVE_RAW.candidates.filter(x => x.status === s)).toHaveLength(c[s])
     const audit = (scored as { status: string | null }[])
     expect(audit).toHaveLength(c.rows)
     expect(audit.filter(o => o.status === 'pass')).toHaveLength(c.pass)
     expect(audit.filter(o => o.status === 'guard')).toHaveLength(c.guard)
+  })
+
+  it('2026-12-22 更正：只覆盖列出的写法，原始记录不动；过线 56 / 被护栏挡 33 / 不过线 14，没有「不过」改成「过」', () => {
+    expect(OBJECTIVE.counts).toMatchObject({ rows: 157, scorable: 103, pass: 56, guard: 33, fail: 14 })
+    const changed = OBJECTIVE.candidates.filter(c => c.before)
+    expect(changed.map(c => `${c.study}/${c.key}`).sort()).toEqual(RECHECKS.map(r => `${r.study}/${r.key}`).sort())
+    expect(changed.filter(c => c.before!.status !== c.status).map(c => `${c.study}/${c.key}:${c.before!.status}→${c.status}`).sort())
+      .toEqual(['L-034/C1:pass→fail', 'L-036/T2:pass→guard', 'L-039/K1:pass→guard'])
+    for (const r of RECHECKS) {
+      expect(RECHECK_NOTES[r.study], r.study).toBeTruthy()
+      if (!r.comparison) continue
+      expect(r.comparison.dR).toBeCloseTo(r.cagr - r.comparison.cagr, 1)
+      expect(r.comparison.dD).toBeCloseTo(Math.abs(r.mdd) - Math.abs(r.comparison.mdd), 1)
+      expect(r.comparison.pass).toBe(judge(r.comparison.dR, r.comparison.dD) === 'pass')
+    }
+    expect(recheckedFromReport).toEqual([])
   })
 
   it('每个候选的状态都能从年化 / 回撤重算；Δ回撤 = |候选| − |基准|', () => {
@@ -54,9 +85,9 @@ describe('按新目标复算 · 数据文件', () => {
     expect([v22.dR, v22.dD, v22.status]).toEqual([-0.8, -22.3, 'pass'])
     expect(findCandidate('SPEC-CAP80', 'cap80').status).toBe('guard')
     const k2 = findCandidate('L-077', 'K2')
-    expect(pp(k2.dR)).toBe('+1.89')
-    expect(pp(k2.dD)).toBe('−28.05')
-    expect(worst2008Text(k2)).toBe('含 2008 的整段最深 −22.3%')
+    expect(pp(k2.dR)).toBe('+1.44')
+    expect(pp(k2.dD)).toBe('−18.17')
+    expect(worst2008Text(k2)).toBe('含 2008 的整段最深 −37.1%')
     expect(worst2008Text(findCandidate('L-096', 'C1'))).toBe('2008 段最深 −55.2%')
     expect(worst2008Text(findCandidate('L-098', 'C2'))).toBe('窗口不含 2008')
   })

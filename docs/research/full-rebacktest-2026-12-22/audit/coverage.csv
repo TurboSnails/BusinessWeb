@@ -1,0 +1,161 @@
+目录,程度,看过的文件,前视,幸存者与选池,复权与全收益,成本,年化与回撤,统计,结论,第二实现,备注
+agent-kit,只读文档或关键行,common-brief.md integ.py,不适用,不适用,不适用,不适用,不适用,不适用,不适用,不适用,任务书和接入脚本，没有回测
+ah-radar-2026-12-02,人工读过（全部或部分）,SPEC simulate.mjs,ok,不适用,不适用,不适用,不适用,ok,未查,ok,前推；只有合成数据模拟，没有真实收益
+ah-rotation-2026-11-30,人工读过（全部或部分）,引擎与记账部分,ok,未查,未查,issue,ok,未查,未查,未查,M8
+annual-rebalance-2026-12-16,只筛关键行,关键字筛出的行：位移、年化、回撤、成本,未查,未查,未查,未查,未查,未查,未查,未查,没看到明显错误，但不算检查过
+bofa-css-2026-12-01,人工读过（全部或部分）,run.py 第 340–460 行,ok,未查,未查,未查,ok,未查,未查,未查,全样本 z 分是已标明的变体
+bofa-css-v2-2026-12-01,只筛关键行,关键字筛出的行：位移、年化、回撤、成本,未查,未查,未查,未查,未查,未查,未查,未查,没看到明显错误，但不算检查过
+bofa-css-v3-2026-12-17,人工读过（全部或部分）,run.mjs 第 30–90 行,ok,未查,未查,ok,ok,未查,未查,未查,
+btc-gold-ratio-2026-12-21,人工读过（全部或部分）,run.py 第 30–130 行,未查,未查,未查,未查,ok,未查,未查,未查,M2；信号日收盘换仓
+calendar-cn-2026-11-30,人工读过（全部或部分）,run.py replicate.py,ok,ok,ok,issue,ok,ok,ok,ok,M8；中证 1000 在 2014-10 前为回填（已披露）；C1 为 924 种精确排序
+calendar-us-2026-11-30,只筛关键行,关键字筛出的行：位移、年化、回撤、成本,未查,未查,未查,未查,未查,未查,未查,未查,没看到明显错误，但不算检查过
+canary-taa-2026-11-30,只筛关键行,关键字筛出的行：位移、年化、回撤、成本,未查,未查,未查,未查,未查,未查,未查,未查,没看到明显错误，但不算检查过
+cbond-bs-dl-forward-2026-12-06,人工读过（全部或部分）,SPEC check_formula.py（前 90 行）,ok,ok,未查,ok,ok,ok,ok,ok,前推；资格只用已公告日期；Python 与 JS 核对
+cbond-double-low-2026-11-30,人工读过（全部或部分）,common_data.py run.py replicate.py,issue,ok,ok,ok,ok,ok,未查,issue,N8、M12；含退市与强赎券，无幸存者问题；随机 20 只对照，单侧
+cbond-forward-2026-11-30,人工读过（全部或部分）,SPEC check_formula.py（前 60 行）,ok,ok,未查,ok,ok,ok,ok,ok,前推；已避开 N8
+cbond-guide-backtest-2026-12-07,只筛关键行,关键字筛出的行：位移、年化、回撤、成本,未查,未查,未查,未查,未查,未查,未查,未查,没看到明显错误，但不算检查过
+cn-cta-2026-11-30,人工读过（全部或部分）,引擎与记账部分,ok,未查,未查,ok,ok,未查,未查,未查,
+cn-gold-leg-2026-11-30,人工读过（全部或部分）,引擎与记账部分,ok,未查,未查,ok,ok,未查,未查,未查,
+cn-select-frontier-2026-12-06,人工读过（全部或部分）,C2 引擎部分,ok,未查,未查,ok,ok,未查,未查,issue,M12
+cn-timing-frontier-2026-12-06,人工读过（全部或部分）,run.py RESULTS,ok,未查,ok,issue,ok,未查,issue,未查,M1、M8、N12
+cn-us-allocation-2026-11-30,只读文档或关键行,关键行 + L-142 引用,未查,未查,未查,未查,未查,未查,issue,未查,V5
+country-momentum-2026-11-26,人工读过（全部或部分）,引擎与主流程,ok,未查,未查,ok,ok,未查,issue,未查,V3
+cross-market-combo-2026-11-30,只读文档或关键行,关键行 + L-142 引用,未查,未查,未查,未查,未查,未查,issue,未查,V5
+crypto-trend-2026-11-27,人工读过（全部或部分）,run.py replication/,ok,issue,ok,ok,ok,ok,ok,ok,本身口径无误；L-142 引用错见 V1；比特币是事后选出的单一资产
+daily-execution-2026-11-25,人工读过（全部或部分）,run.mjs,ok,ok,ok,issue,ok,ok,ok,issue,N1；自助抽样 Holm 1.0，不显著；没有第二实现，只有审稿
+daily-recheck-2026-11-28,只筛关键行,关键字筛出的行：位移、年化、回撤、成本,未查,未查,未查,未查,未查,未查,未查,未查,没看到明显错误，但不算检查过
+dead-cat-bounce-2026-11-28,只读文档或关键行,关键行,未查,未查,未查,未查,未查,未查,未查,issue,M12
+dead-cat-bounce-us-2026-11-30,只筛关键行,关键字筛出的行：位移、年化、回撤、成本,未查,未查,未查,未查,未查,未查,未查,未查,没看到明显错误，但不算检查过
+defensive-sleeve-us-2026-11-30,只筛关键行,关键字筛出的行：位移、年化、回撤、成本,未查,未查,未查,未查,未查,未查,未查,未查,没看到明显错误，但不算检查过
+defensive-tilt-2026-11-26,人工读过（全部或部分）,run.mjs 第 30–170 行,issue,ok,未查,ok,ok,ok,未查,未查,N9；按漂移后换手收费
+defensive-trend-2026-11-26,只筛关键行,关键字筛出的行：位移、年化、回撤、成本,未查,未查,未查,未查,未查,未查,未查,未查,没看到明显错误，但不算检查过
+divergent-cn-select-2026-11-30,只筛关键行,关键字筛出的行：位移、年化、回撤、成本,未查,未查,未查,未查,未查,未查,未查,未查,没看到明显错误，但不算检查过
+divergent-cn-timing-2026-11-30,人工读过（全部或部分）,check.py ld.py,issue,未查,未查,未查,未查,未查,未查,未查,N7；run.mjs 未读
+divergent-late-cycle-2026-11-30,只筛关键行,关键字筛出的行：位移、年化、回撤、成本,未查,未查,未查,未查,未查,未查,未查,未查,没看到明显错误，但不算检查过
+divergent-rotation-2026-11-30,人工读过（全部或部分）,引擎与主流程,ok,未查,未查,ok,ok,未查,未查,未查,
+divergent-trend-2026-11-30,只筛关键行,关键字筛出的行：位移、年化、回撤、成本,未查,未查,未查,未查,未查,未查,未查,未查,没看到明显错误，但不算检查过
+divergent-vol-2026-11-30,只筛关键行,关键字筛出的行：位移、年化、回撤、成本,未查,未查,未查,未查,未查,未查,未查,未查,没看到明显错误，但不算检查过
+dividend-lowvol-standalone-2026-12-16,人工读过（全部或部分）,run.py SPEC RESULTS,ok,issue,ok,ok,ok,不适用,ok,issue,L-149：2014 年前为回填（已披露）；描述，无 p；单一实现
+dividend-spread-cycle-2026-11-29,人工读过（全部或部分）,run.py（部分）,issue,未查,未查,未查,未查,issue,未查,未查,N6、M9
+dividend-spread-variants-2026-11-30,人工读过（全部或部分）,_base.py run.py（大部分）lv_fuse.py,issue,issue,ok,ok,未查,issue,issue,issue,同 N6；H20269 在 2014 年前回填；p 没用 +1（M9）；探索；无第二实现
+drawdown-control-2026-11-30,只筛关键行,关键字筛出的行：位移、年化、回撤、成本,未查,未查,未查,未查,未查,未查,未查,未查,没看到明显错误，但不算检查过
+erp-rsrs-forward-2026-12-06,人工读过（全部或部分）,SPEC check_formula.py（前 110 行）,ok,ok,ok,ok,ok,未查,ok,ok,前推；t+1 收盘成交
+erp-timing-cn-2026-11-28,只筛关键行,关键字筛出的行：位移、年化、回撤、成本,未查,未查,未查,未查,未查,未查,未查,未查,没看到明显错误，但不算检查过
+etf-adjust-audit-2026-11-30,只筛关键行,关键字筛出的行：位移、年化、回撤、成本,未查,未查,未查,未查,未查,未查,未查,未查,没看到明显错误，但不算检查过
+etf-flow-signal-cn-2026-11-28,只筛关键行,关键字筛出的行：位移、年化、回撤、成本,未查,未查,未查,未查,未查,未查,未查,未查,没看到明显错误，但不算检查过
+etf-hk-cross-frontier-2026-12-06,只筛关键行,关键字筛出的行：位移、年化、回撤、成本,未查,未查,未查,未查,未查,未查,未查,未查,没看到明显错误，但不算检查过
+etf-rotation-cn-2026-11-30,人工读过（全部或部分）,引擎与记账部分,ok,未查,未查,ok,ok,未查,未查,未查,
+etf-timing-confirm-2005-2026-11-28,只读文档或关键行,README RESULTS replication/run.py,issue,ok,未查,未查,未查,ok,未查,ok,L-056 / L-004；15 个指数约等于 1.3 个独立样本；独立 Python 复现；成交同 N4
+etf-timing-lowvol-2026-11-29,人工读过（全部或部分）,run.mjs 部分,issue,未查,未查,未查,未查,未查,未查,未查,N4
+etf-timing-periods-2026-11-29,只筛关键行,关键字筛出的行：位移、年化、回撤、成本,未查,未查,未查,未查,未查,未查,未查,未查,没看到明显错误，但不算检查过
+etf-volume-2026-11-25,只读文档或关键行,只用了 inputs.json,未查,未查,未查,未查,未查,未查,未查,未查,
+etf-y1-vs-l-2026-12-01,只筛关键行,关键字筛出的行：位移、年化、回撤、成本,未查,未查,未查,未查,未查,未查,未查,未查,没看到明显错误，但不算检查过
+execution-audit-cn-2026-11-30,人工读过（全部或部分）,run.py 第 1–900 行,ok,未查,ok,ok,ok,未查,未查,issue,M12
+factor-sleeve-us-2026-11-30,只筛关键行,关键字筛出的行：位移、年化、回撤、成本,未查,未查,未查,未查,未查,未查,未查,未查,没看到明显错误，但不算检查过
+factorlab,人工读过（全部或部分）,DESIGN VALIDATION MULTIPLE-TESTING R10；evaluate.py backtest.py events.py,ok,issue,ok,ok,ok,ok,ok,未查,次日开盘成交；A 股含退市股，港股、美股只有当前上市股（等级 B，已披露）；其余 R1–R15 只看了文件名
+factorlab-confirm-2026Q4,人工读过（全部或部分）,三份 PREREG、CLARIFY、confirm-hk_vqs52.json,ok,issue,ok,ok,ok,ok,issue,issue,L-045：M16。L-043 未解封，无结果可查；A 股 2023-11 以后数据没有读
+factorlab-us-2027Q1,只读文档或关键行,DRAFT-L044-us.md（前 25 行）,不适用,不适用,不适用,不适用,不适用,不适用,不适用,不适用,草稿，没有结果
+forward-review-2026-11-30,人工读过（全部或部分）,SPEC CLARIFY-1 power.py（前 120 行）,ok,ok,ok,ok,ok,ok,ok,未查,只算检验力，不读前推
+gsr-half-silver-2026-11-30,只筛关键行,关键字筛出的行：位移、年化、回撤、成本,未查,未查,未查,未查,未查,未查,未查,未查,没看到明显错误，但不算检查过
+gsr-silver-forward-2026-11-30,只读文档或关键行,SPEC；scripts/lib 计算部分,ok,issue,不适用,ok,ok,不适用,ok,issue,L-069：写法是看过四种退出后挑的，历史只有 12 笔、无 p；无单独第二实现，只有与 L-066 的回放核对
+gsr-vix-bottom-2026-11-29,只筛关键行,关键字筛出的行：位移、年化、回撤、成本,未查,未查,未查,未查,未查,未查,未查,未查,没看到明显错误，但不算检查过
+gsr-vix-event-2026-11-29,人工读过（全部或部分）,引擎与记账部分,ok,未查,未查,ok,ok,未查,未查,未查,
+heat-more-2026-11-26,只筛关键行,关键字筛出的行：位移、年化、回撤、成本,未查,未查,未查,未查,未查,未查,未查,未查,没看到明显错误，但不算检查过
+heat-percentile-2026-12-01,只读文档或关键行,SKIP INTEGRATION,不适用,不适用,不适用,不适用,不适用,不适用,不适用,不适用,按规则跳过，没有计算
+hk-dividend-2026-11-30,人工读过（全部或部分）,run.py replicate.py,ok,ok,ok,ok,issue,ok,ok,ok,分红核对无误；N10；2014-12 至 2016-11 为回填（已披露）
+hk-dividend-etf-cn-2026-11-30,只筛关键行,关键字筛出的行：位移、年化、回撤、成本,未查,未查,未查,未查,未查,未查,未查,未查,没看到明显错误，但不算检查过
+hk-short-south-2026-11-28,只读文档或关键行,关键行,未查,未查,未查,未查,未查,未查,issue,未查,M4
+hk-timing-2026-11-30,只筛关键行,关键字筛出的行：位移、年化、回撤、成本,未查,未查,未查,未查,未查,未查,未查,未查,没看到明显错误，但不算检查过
+insider-buyback-cn-2026-11-28,人工读过（全部或部分）,行情与面板部分,ok,未查,未查,未查,未查,未查,未查,未查,
+l077k2-forward-2026-12-06,人工读过（全部或部分）,SPEC overlap.py（前 175 行）,issue,ok,ok,ok,issue,ok,ok,ok,前推；档位月初才定、收益从上月末起算（M3）；月末回撤见 N11
+late-cycle-2026-11-25,人工读过（全部或部分）,run.mjs,ok,未查,ok,issue,ok,未查,未查,未查,毛口径，同 N1
+late-cycle-frontier-2026-12-06,只筛关键行,关键字筛出的行：位移、年化、回撤、成本,未查,未查,未查,未查,未查,未查,未查,未查,没看到明显错误，但不算检查过
+late-cycle-warning-2026-11-26,人工读过（全部或部分）,run.mjs,ok,未查,ok,issue,issue,未查,issue,未查,N1、N3
+limitdown-forward-2026-11-30,人工读过（全部或部分）,SPEC（前 40 行）check_formula.py（前 70 行）,ok,ok,ok,ok,ok,ok,未查,ok,前推；t+1 收盘成交；代码里断言不读锁箱
+liquidity-2026-11-26,只筛关键行,关键字筛出的行：位移、年化、回撤、成本,未查,未查,未查,未查,未查,未查,未查,未查,没看到明显错误，但不算检查过
+liquidity-defense-2026-11-28,人工读过（全部或部分）,run.py 与第二实现,ok,ok,issue,ok,ok,ok,ok,issue,N14；第二实现照抄同一写法；含退市股；Holm 0.141 不显著；holdout.py 会读锁箱，没打开
+lowvol-broad-2026-12-16,人工读过（全部或部分）,run.py,ok,issue,ok,ok,ok,不适用,issue,issue,M6；四只宽基是今天挑的、滚动窗口重叠（都已披露）；描述，无 p；单一实现
+lowvol-core-cn-2026-11-28,只筛关键行,关键字筛出的行：位移、年化、回撤、成本,未查,未查,未查,未查,未查,未查,未查,未查,没看到明显错误，但不算检查过
+lv-timing-forward-2026-11-30,人工读过（全部或部分）,SPEC export_reference.py check-formula,issue,ok,未查,不适用,ok,不适用,ok,ok,N6；前推，判定规则事先写好；公式有 JS / Python 核对
+macro-masters,只读文档或关键行,9 份 README 开头,不适用,不适用,不适用,不适用,不适用,不适用,不适用,不适用,语录整理，没有回测
+macro-significance-2026-11-25,只筛关键行,关键字筛出的行：位移、年化、回撤、成本,未查,未查,未查,未查,未查,未查,未查,未查,没看到明显错误，但不算检查过
+managed-futures-2026-11-28,只筛关键行,关键字筛出的行：位移、年化、回撤、成本,未查,未查,未查,未查,未查,未查,未查,未查,没看到明显错误，但不算检查过
+market-radar-v2-2026-11-24,人工读过（全部或部分）,lib v2 stage2 r2 r3 r4,ok,ok,ok,issue,issue,未查,未查,未查,信号隔一个月成交；不扣成本、月末回撤；都未采用
+market-radar-view-2026-11-25,人工读过（全部或部分）,README stats.cjs,ok,ok,不适用,不适用,ok,ok,未查,ok,描述；用 Newey–West 处理重叠窗口
+masters-holdings-rebalance-2026-11-22,只读文档或关键行,README PLAN（计算程序在 data-raw/masters-rebalance，未读）,ok,issue,ok,ok,ok,ok,未查,未查,按今天的 13F 选股，有幸存者偏差（已披露）
+minvol-intl-2026-12-05,只筛关键行,关键字筛出的行：位移、年化、回撤、成本,未查,未查,未查,未查,未查,未查,未查,未查,没看到明显错误，但不算检查过
+minvol-intl-v2-2026-12-05,只筛关键行,关键字筛出的行：位移、年化、回撤、成本,未查,未查,未查,未查,未查,未查,未查,未查,没看到明显错误，但不算检查过
+money-credit-cn-2026-11-30,人工读过（全部或部分）,引擎与记账部分,ok,未查,未查,issue,ok,未查,未查,未查,M8
+month-end-close-2026-11-25,只筛关键行,关键字筛出的行：位移、年化、回撤、成本,未查,未查,未查,未查,未查,未查,未查,未查,没看到明显错误，但不算检查过
+multi-asset-2026-11-25,只读文档或关键行,README；引擎 research-py/engines/multi_asset.py 未读,未查,未查,ok,ok,ok,ok,ok,ok,L-021 不通过；独立实现差 3e-15
+multi-factor-combo-2026-12-16,只筛关键行,关键字筛出的行：位移、年化、回撤、成本,未查,未查,未查,未查,未查,未查,未查,未查,没看到明显错误，但不算检查过
+multi-factor-combo-cn-2026-12-16,只筛关键行,关键字筛出的行：位移、年化、回撤、成本,未查,未查,未查,未查,未查,未查,未查,未查,没看到明显错误，但不算检查过
+nasdaq-semis-heat-2026-11-26,只筛关键行,关键字筛出的行：位移、年化、回撤、成本,未查,未查,未查,未查,未查,未查,未查,未查,没看到明显错误，但不算检查过
+objective-rescore-2026-12-06,人工读过（全部或部分）,scripts/ inputs/ outputs/,未查,未查,未查,未查,issue,未查,issue,未查,V1、V3–V5、N3、M1、M4、M5
+offense-defense-rerank-2026-11-30,人工读过（全部或部分）,RESULTS build.py（前 330 行）,不适用,不适用,不适用,不适用,不适用,未查,ok,未查,L-084 只重排已有数字；L-039 在这里用的是真持有（−5.13），与 V1 一致
+offense-trend-breadth-2026-11-26,只读文档或关键行,PREREG-draft DATA-CHECK,不适用,不适用,不适用,不适用,不适用,不适用,不适用,不适用,检验取消，没有计算
+option-hedge-2026-11-26,只筛关键行,关键字筛出的行：位移、年化、回撤、成本,未查,未查,未查,未查,未查,未查,未查,未查,没看到明显错误，但不算检查过
+option-income-us-2026-11-30,只筛关键行,关键字筛出的行：位移、年化、回撤、成本,未查,未查,未查,未查,未查,未查,未查,未查,没看到明显错误，但不算检查过
+option-sentiment-us-2026-11-30,只筛关键行,关键字筛出的行：位移、年化、回撤、成本,未查,未查,未查,未查,未查,未查,未查,未查,没看到明显错误，但不算检查过
+options-calendar-frontier-2026-12-06,只读文档或关键行,SPEC RESULTS replicate.py；run.py 关键行,ok,ok,未查,未查,ok,ok,ok,ok,L-133：10 国首次计算，不计入 Holm；924 种置换；第二实现不导入主实现
+overfit-audit-2026-11-26,只筛关键行,关键字筛出的行：位移、年化、回撤、成本,未查,未查,未查,未查,未查,未查,未查,未查,没看到明显错误，但不算检查过
+overview-backtests-2026-12-16,人工读过（全部或部分）,run.py,ok,未查,ok,ok,ok,未查,未查,未查,
+panic-value-trend-2026-11-27,人工读过（全部或部分）,ASSESS count.mjs（前 130 行）,ok,不适用,不适用,不适用,不适用,不适用,不适用,未查,只数事件，没有收益
+portfolio-modules-2026-11-29,人工读过（全部或部分）,RESULTS diagnose.py,未查,ok,ok,ok,ok,ok,ok,ok,L-061 描述；沿用各研究序列，月末成交问题同 N9；有第二实现
+portfolio-rebalance-explore-2026-11-21,只读文档或关键行,README drawdown-switch（程序在 data-raw/portfolio-explore，只看了 anchor.py 关键行）,ok,issue,issue,ok,ok,ok,未查,未查,事后选股，价格大多不含分红（都已披露）
+portfolio-sizing-2026-11-30,人工读过（全部或部分）,引擎与记账部分,ok,未查,未查,ok,ok,未查,未查,未查,
+position-sizing-2026-12-02,只读文档或关键行,SOURCES,不适用,不适用,不适用,不适用,不适用,不适用,不适用,不适用,引文核对，没有回测
+post-defense-2026-11-25,只筛关键行,关键字筛出的行：位移、年化、回撤、成本,未查,未查,未查,未查,未查,未查,未查,未查,没看到明显错误，但不算检查过
+predictor-zoo-us-2026-11-30,只筛关键行,关键字筛出的行：位移、年化、回撤、成本,未查,未查,未查,未查,未查,未查,未查,未查,没看到明显错误，但不算检查过
+profit-cycle-cn-2026-12-16,只筛关键行,关键字筛出的行：位移、年化、回撤、成本,未查,未查,未查,未查,未查,未查,未查,未查,没看到明显错误，但不算检查过
+qdii-premium-2026-11-30,只筛关键行,关键字筛出的行：位移、年化、回撤、成本,未查,未查,未查,未查,未查,未查,未查,未查,没看到明显错误，但不算检查过
+qqq-spy-pe-2026-12-16,人工读过（全部或部分）,backtest.py ma/backtest.py REVIEW；cross defense dual triple memory 关键行与 README,ok,issue,ok,ok,ok,ok,ok,ok,PE 来源可能有事后修订（已披露）；主检验未通过
+range-compression-2026-11-28,人工读过（全部或部分）,run.mjs,ok,ok,ok,ok,ok,未查,未查,未查,次日收盘成交；C1、C2 没有 p 值
+recent-health-2026-11-30,人工读过（全部或部分）,run.py cn_series.mjs 部分 RESULTS,未查,ok,ok,ok,ok,未查,issue,未查,N5；持有中位 3.49 复现
+refill-shadow-2026-11-30,人工读过（全部或部分）,SPEC（前半）；scripts/lib 全文,issue,ok,ok,未查,未查,未查,ok,未查,M3
+reliability-audit-2026-12-05,人工读过（全部或部分）,统计部分,未查,未查,未查,未查,未查,issue,未查,未查,M10
+return-objective-2026-11-28,只筛关键行,关键字筛出的行：位移、年化、回撤、成本,未查,未查,未查,未查,未查,未查,未查,未查,没看到明显错误，但不算检查过
+robustness-2026-11-25,只筛关键行,关键字筛出的行：位移、年化、回撤、成本,未查,未查,未查,未查,未查,未查,未查,未查,没看到明显错误，但不算检查过
+rotation-frontier-2026-12-06,只筛关键行,关键字筛出的行：位移、年化、回撤、成本,未查,未查,未查,未查,未查,未查,未查,未查,没看到明显错误，但不算检查过
+rotation-generalize-2026-11-30,人工读过（全部或部分）,引擎与记账部分,ok,未查,未查,ok,ok,未查,issue,未查,M5
+sector-early-climb-2026-11-29,只筛关键行,关键字筛出的行：位移、年化、回撤、成本,未查,未查,未查,未查,未查,未查,未查,未查,没看到明显错误，但不算检查过
+sector-rotation-2026-11-26,人工读过（全部或部分）,run.py 引擎与门槛 PREREG,issue,ok,ok,ok,ok,ok,ok,未查,N9
+sell-in-may-intl-2026-11-30,人工读过（全部或部分）,run.py replicate.py,ok,ok,未查,issue,ok,ok,ok,未查,M8；20 国名单按机械规则定；924 种精确排序；只有月末点位；第二实现只查了导入
+semiannual-2026-12-16,人工读过（全部或部分）,run.py 第 20–100 行,未查,未查,未查,ok,ok,未查,未查,未查,
+sentiment-us-2026-11-30,只筛关键行,关键字筛出的行：位移、年化、回撤、成本,未查,未查,未查,未查,未查,未查,未查,未查,没看到明显错误，但不算检查过
+shibor-rotation-cn-2026-12-14,人工读过（全部或部分）,run.py 引擎 RESULTS,ok,未查,未查,ok,ok,未查,issue,ok,M13；Holm m=4，按规则应为 7（C2 0.093 本来就不过）
+spx-qqq-tilt-2026-11-28,只筛关键行,关键字筛出的行：位移、年化、回撤、成本,未查,未查,未查,未查,未查,未查,未查,未查,没看到明显错误，但不算检查过
+stale-scoring-2026-12-01,只筛关键行,关键字筛出的行：位移、年化、回撤、成本,未查,未查,未查,未查,未查,未查,未查,未查,没看到明显错误，但不算检查过
+strategy-optimization-2026-12-16,人工读过（全部或部分）,run.py,ok,未查,ok,ok,ok,未查,未查,未查,
+strategy-optimize-2026-11-30,人工读过（全部或部分）,modules.py run.py replicate.py,issue,ok,ok,ok,issue,ok,ok,issue,N9–N11、M7、M15；K2 的 p 0.262 不显著
+strategy-optimize-r2-2026-11-30,人工读过（全部或部分）,run.py r2common.py replicate,issue,ok,ok,ok,issue,ok,issue,issue,N2、N9；安慰剂只检验回补时点；第二实现共用档位与信号输入
+style-rotation-2026-11-28,人工读过（全部或部分）,run.py confirm.py 与独立复现,ok,ok,ok,ok,ok,ok,ok,ok,平移安慰剂与锁箱块自助都核过；独立复现覆盖锁箱
+theme-pe-cn-2026-11-28,只筛关键行,关键字筛出的行：位移、年化、回撤、成本,未查,未查,未查,未查,未查,未查,未查,未查,没看到明显错误，但不算检查过
+three-market-sizing-2026-12-01,人工读过（全部或部分）,run.py replicate.py,issue,ok,ok,ok,ok,issue,issue,issue,V2、N10；R3 只检验回撤，没检验年化；第二实现共用档位输入，也共用同一成交口径
+three-strategies-2026-12-16,人工读过（全部或部分）,run.py,ok,未查,ok,ok,ok,未查,未查,未查,
+tier-buffer-2026-12-01,只筛关键行,关键字筛出的行：位移、年化、回撤、成本,未查,未查,未查,未查,未查,未查,未查,未查,没看到明显错误，但不算检查过
+tier-switch-tilt-2026-11-28,只筛关键行,关键字筛出的行：位移、年化、回撤、成本,未查,未查,未查,未查,未查,未查,未查,未查,没看到明显错误，但不算检查过
+train-long-backtests,人工读过（全部或部分）,compute.ts README plan-trades.ts macd-signals.ts 关键行,issue,ok,ok,ok,ok,未查,ok,未查,N13；已改按比例复权
+trend-14-2026-11-26,只筛关键行,关键字筛出的行：位移、年化、回撤、成本,未查,未查,未查,未查,未查,未查,未查,未查,没看到明显错误，但不算检查过
+trend-1871-2026-11-26,只筛关键行,关键字筛出的行：位移、年化、回撤、成本,未查,未查,未查,未查,未查,未查,未查,未查,没看到明显错误，但不算检查过
+trend-frontier-2026-12-06,只筛关键行,关键字筛出的行：位移、年化、回撤、成本,未查,未查,未查,未查,未查,未查,未查,未查,没看到明显错误，但不算检查过
+trend-momentum-2026-11-26,人工读过（全部或部分）,主脚本大部分,ok,未查,未查,ok,ok,未查,issue,未查,V4
+trend-offense-cn-2026-11-30,人工读过（全部或部分）,引擎与记账部分,ok,未查,未查,ok,ok,未查,未查,issue,M12
+trend-overlay-2026-11-25,只读文档或关键行,README.md 部分,未查,未查,未查,未查,未查,未查,issue,未查,M11
+turbulence-mf-forward-2026-12-06,人工读过（全部或部分）,INTEGRATION overlap.py（前 120 行）,未查,ok,ok,ok,ok,未查,ok,ok,前推；月末信号的成交日未细查
+vol-defense-frontier-2026-12-06,只筛关键行,关键字筛出的行：位移、年化、回撤、成本,未查,未查,未查,未查,未查,未查,未查,未查,没看到明显错误，但不算检查过
+vol-target-2026-11-25,只筛关键行,关键字筛出的行：位移、年化、回撤、成本,未查,未查,未查,未查,未查,未查,未查,未查,没看到明显错误，但不算检查过
+vol-target-confirm-2026-11-25,只筛关键行,关键字筛出的行：位移、年化、回撤、成本,未查,未查,未查,未查,未查,未查,未查,未查,没看到明显错误，但不算检查过
+weekly-decision-2026-11-28,人工读过（全部或部分）,REPORT describe.mjs（前 220 行）,ok,ok,ok,ok,ok,ok,未查,未查,L-050 描述；t+1 成交，按发布日的数据版本
+y1-forward-2026-12-01,只读文档或关键行,SPEC；scripts 里的 y1-parallel,ok,ok,未查,ok,ok,未查,未查,未查,前推；实现在 etf-strategy-oos
+zhuli-footprint-2026-12-08,人工读过（全部或部分）,R17_run.py RESULTS,ok,ok,ok,ok,ok,ok,ok,issue,M14；次日开盘成交；第二实现有 12 笔边界差异，已解释；不通过
+zhuli-orderflow-2026-12-08,人工读过（全部或部分）,R16_run.py events.py RESULTS；R16_exit、R16_min5 未读,ok,ok,ok,ok,ok,ok,ok,ok,次日开盘成交；不通过
+scripts/lib/macro-posture/,人工读过（全部或部分）,backtest model panel vintages calendar；daily、outer 部分；validate、format 未读,ok,未查,ok,issue,ok,未查,未查,未查,N1
+scripts/lib/combined-strategy/,人工读过（全部或部分）,fusion.mjs matrix.mjs；weekly.mjs 第 1–120 行；其余未读,ok,未查,未查,未查,ok,未查,未查,未查,未见错误；综合策略不扣成本，已披露
+scripts/research/etf-strategy-oos/,人工读过（全部或部分）,strategies.mjs bt-index.mjs bt-r1 y1-parallel broad；bt.mjs、shadow、lowvol-parallel 部分,issue,ok,ok,ok,未查,issue,未查,issue,N4、N5；L-004：15 个指数约 1.3 个独立样本；本身无第二实现，L-056 有
+scripts/lib/refill-shadow.mjs、l077k2-forward.mjs,人工读过（全部或部分）,全文,issue,未查,未查,ok,未查,未查,未查,未查,M3
+scripts/lib/lv-timing-forward.mjs,人工读过（全部或部分）,主要部分,issue,未查,未查,ok,未查,未查,未查,未查,N6
+"scripts/lib/{turbulence-mf,erp-rsrs,cbond-bsdl,limitdown,gsr-silver}-forward.mjs",人工读过（全部或部分）,各读了计算部分，未读全文,未查,未查,未查,未查,未查,未查,未查,未查,读到的部分未见错误，不作 ok
+scripts/lib/cbond-forward.mjs,只筛关键行,只查了到期日条件,ok,未查,未查,未查,未查,未查,未查,未查,只用已公告日期
+scripts/lib/ah-radar-forward.mjs、stress-forward-v3.mjs,未打开,,未查,未查,未查,未查,未查,未查,未查,未查,
+src/features/strategy-lab/data/,人工读过（全部或部分）,strategy-ranking.ts、objective-rescore.json 与来源核对（部分）；其余未读,未查,未查,未查,未查,未查,未查,issue,未查,V1、V2、N2、N5、N10

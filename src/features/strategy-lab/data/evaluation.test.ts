@@ -5,7 +5,7 @@ import { OBJECTIVE } from './objective-rescore'
 import { hasMinus } from './grade'
 
 it('第二对照与持有使用同一收益、回撤和护栏规则，缺数据单列', () => {
-  expect(comparisons).toEqual({ both: 19, holdOnly: 12, unknown: 28 })
+  expect(comparisons).toEqual({ both: 17, holdOnly: 14, unknown: 25 })
   for (const c of OBJECTIVE.candidates) {
     const b = c.comparison
     if (!b) continue

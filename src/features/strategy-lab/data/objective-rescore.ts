@@ -1,9 +1,11 @@
 // 按新目标（2026-12-06 用户确认）复算已有研究的候选：只是描述，不改任何研究的原结论（研究登记簿 L-142）。
+// 2026-12-22 从头重测后有更正，覆盖数字在 rebacktest.ts。
 // 数据由 docs/research/objective-rescore-2026-12-06/scripts/build_site.py 生成，页面只读这个文件，不手抄数字。
 // 新目标：和基准（一直满仓持有：美股标普 500、A / 港股本地指数，单项研究用它替代的指数）比，
 // 年化多出的百分点 > 最大回撤加深的百分点（回撤取正值，变浅记负），且年化不低于基准 − 1 个百分点；不设回撤上限，但报告 2008 级别危机的最深回撤。
 import raw from './objective-rescore.json'
 import { LOWVOL_CANDIDATE } from './lowvol-broad'
+import { recheckOf } from './rebacktest'
 
 export type ObjStatus = 'pass' | 'guard' | 'fail'
 
@@ -24,6 +26,8 @@ export interface ObjCandidate {
   /** 2008 级别危机里的最深回撤（%）：crisis = 研究单列的 2008 段；window = 含 2008 的整段最深（不浅于 2008 那次）；replay = 按指数回放 */
   worstDd2008?: number
   worstDd2008Basis?: 'crisis' | 'window' | 'replay'
+  /** 2026-12-22 更正前的读数；没更正的不填 */
+  before?: { cagr: number; mdd: number; dR: number; dD: number; status: ObjStatus }
 }
 
 interface CagrMdd { cagr: number; mdd: number }
@@ -58,7 +62,36 @@ export interface ObjectiveData {
   }
 }
 
-export const OBJECTIVE = raw as unknown as ObjectiveData
+/** L-142 当时的原始记录，只用来核对，不直接上页面 */
+export const OBJECTIVE_RAW = raw as unknown as ObjectiveData
+
+/** 用 2026-12-22 重测的数字覆盖（rebacktest.ts） */
+function corrected(c: ObjCandidate): ObjCandidate {
+  const r = recheckOf(c.study, c.key)
+  if (!r) return c
+  return {
+    ...c, window: r.window, cagr: r.cagr, mdd: r.mdd, hold: r.hold, dR: r.dR, dD: r.dD, status: r.status,
+    comparison: r.comparison ?? c.comparison,
+    worstDd2008: c.worstDd2008Basis === 'window' ? r.mdd : c.worstDd2008,
+    before: { cagr: c.cagr, mdd: c.mdd, dR: c.dR, dD: c.dD, status: c.status },
+  }
+}
+
+/** 过线、被护栏挡、不过线各多少（从候选重数，更正后仍对得上） */
+export function tally(list: readonly ObjCandidate[]): Pick<ObjectiveData['counts'], 'pass' | 'guard' | 'fail' | 'passMoreAndShallower' | 'passSlightlyLessButShallower' | 'passDeeperButMore'> {
+  const pass = list.filter(c => c.status === 'pass')
+  return {
+    pass: pass.length,
+    guard: list.filter(c => c.status === 'guard').length,
+    fail: list.filter(c => c.status === 'fail').length,
+    passMoreAndShallower: pass.filter(c => c.dR >= 0 && c.dD <= 0).length,
+    passSlightlyLessButShallower: pass.filter(c => c.dR < 0).length,
+    passDeeperButMore: pass.filter(c => c.dR >= 0 && c.dD > 0).length,
+  }
+}
+
+const candidates = OBJECTIVE_RAW.candidates.map(corrected)
+export const OBJECTIVE: ObjectiveData = { ...OBJECTIVE_RAW, candidates, counts: { ...OBJECTIVE_RAW.counts, ...tally(candidates) } }
 
 export const OBJ_STATUS_ORDER: ObjStatus[] = ['pass', 'guard', 'fail']
 export const OBJ_STATUS_LABEL: Record<ObjStatus, string> = { pass: '过线', guard: '被护栏挡', fail: '不过线' }
@@ -111,10 +144,9 @@ export function worst2008Text(c: ObjCandidate): string {
 /** 值得看的过线项（数字从数据文件读） */
 export const NOTABLE_PASSES: { study: string; key: string; note: string }[] = [
   { study: 'L-077', key: 'K2', note: '板块轮动 + 管理期货；原研究判不通过，现按新目标另建前推 L-141（2027-01 起，2029-12 第一次判）。' },
-  { study: 'L-078', key: 'R2', note: '谷底回补 + 管理期货；前推 L-086 进行中；对一直持有的超额 DSR 只有 0.01。' },
+  { study: 'L-078', key: 'R2', note: '谷底回补 + 管理期货；前推 L-086 进行中；对一直持有的超额 DSR 只有 0.01，2010 年以后跑输持有。' },
   { study: 'L-098', key: 'C2', note: '港股高股息 ETF 实盘代替盈富；窗口不含 2008，2008 年高股息指数跌 −49.7%，境内 ETF 每年比指数少约 3 个百分点。' },
-  { study: 'L-093', key: 'C1', note: '可转债双低；回撤比转债指数深 0.7 个百分点，但年化多 7.6；只有 2018 年起的数据，前推进行中。' },
-  { study: 'L-039', key: 'K1', note: 'BTC 200 日均线；只在旧史段，2026-12 起前推三年（2029-12 揭盲），回撤仍有七成以上。' },
+  { study: 'L-093', key: 'C1', note: '可转债双低；回撤比转债指数深 0.8 个百分点，但年化多 7.4；只有 2018 年起的数据，前推进行中。' },
   { study: 'L-096', key: 'C1', note: 'A 股五月卖出半仓；好处主要来自 2008、2015 两次夏季大跌，近几年在付保费。' },
   { study: 'L-137', key: 'C2', note: '沪深 300 + 商品 carry（期货）；超预算探索，只能当线索。' },
 ]

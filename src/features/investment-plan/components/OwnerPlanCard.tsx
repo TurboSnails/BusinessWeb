@@ -1,0 +1,62 @@
+// /invest/my-rules「这笔钱怎么分」：作者 2026-12-22 采用的分配方案。比例和历史数字在 ownerPlan.ts，③④的本月读数用页面已经取到的规则数据。
+import React from 'react'
+import { Link } from 'react-router-dom'
+import { TableWrap } from '../../../components/ui'
+import { pp } from '../../strategy-lab/data/objective-rescore'
+import { OWNER_PLAN, OWNER_PLAN_AS_OF, PLAN_WINDOWS, planPass, refillSplit } from '../ownerPlan'
+import type { useRuleReadings } from './OwnerRulesCard'
+
+const level = ([cagr, mdd]: readonly [number, number]): string => `${cagr.toFixed(2)}% / −${Math.abs(mdd).toFixed(1)}%`
+const gap = (d: readonly [number, number]): string => `${pp(d[0])} / ${pp(d[1]).slice(0, -1)} ${planPass(d) ? '过' : '不过'}`
+
+export function OwnerPlanCard({ readings }: { readings: Pick<ReturnType<typeof useRuleReadings>, 'signals' | 'refill' | 'broad'> }): JSX.Element {
+  const { signals, refill, broad } = readings
+  const stale = (id: string): boolean => signals.find(s => s.id === id)?.tone === 'muted'
+  const now: Record<string, string> = {
+    'us-hold': '标普 500 40%',
+    'us-refill': refill?.next && !stale('rule-refill') ? `${refill.next.t.slice(0, 4)} 年 ${Number(refill.next.t.slice(5, 7))} 月：${refillSplit(refill.next.R2)}` : '等本月读数',
+    cbond: '按最近一次月末名单',
+    'cn-lowvol': '512890 5%',
+    'cn-broad': broad && !stale('rule-broad') ? `${broad.asOf}：${broad.items.length} 只里规则持有 ${broad.items.filter(i => i.holding).length} 只` : '等最新信号',
+  }
+  return (
+    <section className="ip-owner-plan" aria-labelledby="ip-owner-plan-title" data-testid="ip-owner-plan">
+      <div className="rules-head"><h2 id="ip-owner-plan-title" className="ip-h2">这笔钱怎么分</h2></div>
+      <p className="ip-muted">{OWNER_PLAN_AS_OF} 采用，只管按策略管理的那部分钱，不涉及现有个股，也还没有按它下单。每年第一个交易日恢复一次比例。</p>
+      <TableWrap label="策略资金分配">
+        <table className="ip-table ip-stack-table" data-testid="ip-owner-plan-table">
+          <thead><tr><th scope="col">部分</th><th scope="col" className="ip-num">比例</th><th scope="col">怎么做</th><th scope="col">现在</th></tr></thead>
+          <tbody>{OWNER_PLAN.map(p => (
+            <tr key={p.id}>
+              <th scope="row">{p.rule ? <Link to={`#${p.rule}`}>{p.name}</Link> : p.name}</th>
+              <td className="ip-num" data-label="比例">{p.pct}%</td>
+              <td data-label="怎么做">{p.how}</td>
+              <td data-label="现在">{now[p.id]}</td>
+            </tr>
+          ))}</tbody>
+        </table>
+      </TableWrap>
+      <p className="rules-limit">再来一次 2008 年，这套分法约跌 37%；2020 年那种急跌约跌 27%，几乎挡不住。最近十年每年比只买标普少约 2.5 个百分点。</p>
+      <details className="rules-plan-more">
+        <summary>历史结果、为什么规则③只用一半、没算进去的费用</summary>
+        <TableWrap label="方案历史结果">
+          <table className="ip-table ip-stack-table ip-compact-cards" data-testid="ip-owner-plan-history">
+            <thead><tr><th scope="col">起点</th><th scope="col" className="ip-num">方案</th><th scope="col" className="ip-num">同市场一直持有</th><th scope="col" className="ip-num">差（扣真实成本）</th><th scope="col" className="ip-num">A 股、转债没有超额时</th></tr></thead>
+            <tbody>{PLAN_WINDOWS.map(w => (
+              <tr key={w.from}>
+                <th scope="row">{w.from}<small>（{w.note}）</small></th>
+                <td className="ip-num" data-label="方案">{level(w.plan)}</td>
+                <td className="ip-num" data-label="同市场一直持有">{level(w.hold)}</td>
+                <td className="ip-num" data-label="差（扣真实成本）">{gap(w.realCost)}</td>
+                <td className="ip-num" data-label="A 股、转债没有超额时">{gap(w.noExcess)}</td>
+              </tr>
+            ))}</tbody>
+          </table>
+        </TableWrap>
+        <p>数字是人民币计的年化 / 最大回撤，差的单位是百分点。2010 年以后过线靠的是 A 股和转债的超额，没有这份超额就不过。</p>
+        <p>规则③用在全部美股上，2008 段只跌约 24%，但 17 个起点只有 5 个过线；完全不用，17 个都过，2008 段跌约 51%。用一半是看过结果后的折中：过 15 个，2008 段跌约 37%；多数起点靠跌得少过线，年化真正更高的只有约三成。只看年化、能忍受跌一半，就全部持有标普。</p>
+        <p>没有计税，也没有计换汇、场内溢价和购买渠道的费用。管理期货是模拟数据，红利低波 2014 年以前是指数发布前的回填。</p>
+      </details>
+    </section>
+  )
+}

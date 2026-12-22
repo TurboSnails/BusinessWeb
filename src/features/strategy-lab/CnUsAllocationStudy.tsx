@@ -1,6 +1,7 @@
 import React from 'react'
 import { TableWrap } from '../../components/ui'
 import data from './data/cn-us-allocation.json'
+import RecheckNote from './RecheckNote'
 
 /** L-102 人民币投资者在 A 股与美股之间按相对估值 / 12 个月动量倾斜。数字来自 docs/research/cn-us-allocation-2026-11-30/results.json（export_ui.py 导出，第二实现一致） */
 
@@ -53,6 +54,7 @@ export default function CnUsAllocationStudy(): JSX.Element {
         {data.date} · {data.study} · 预注册 {data.prereg} · C1 {data.gates.C1.verdict}、C2 {data.gates.C2.verdict}
       </p>
       <h3 id="lab-cn-us-allocation-title">A 股和美股各拿一半，按谁便宜、谁更强调到七三开，能不能更好？</h3>
+      <RecheckNote id="L-102" />
 
       <div className="ss-cover lab-answer" data-testid="lab-cn-us-allocation-answer">
         <p className="ss-cover__summary">

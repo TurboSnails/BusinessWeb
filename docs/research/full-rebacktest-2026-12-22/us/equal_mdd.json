@@ -1,0 +1,386 @@
+[
+ {
+  "id": "L-078/R1-1973",
+  "window": [
+   "1973-02-01",
+   "2026-11-30"
+  ],
+  "strategy_cagr": 0.112026,
+  "strategy_mdd": -0.32885,
+  "monthly": {
+   "weight": 0.530747,
+   "cagr": 0.082921,
+   "mdd": -0.32885,
+   "excess_cagr": 0.029105
+  },
+  "daily_free": {
+   "weight": 0.540329,
+   "cagr": 0.084299,
+   "mdd": -0.32885,
+   "excess_cagr": 0.027727
+  },
+  "segment": "full"
+ },
+ {
+  "id": "L-078/R1-1973",
+  "window": [
+   "2010-12-31",
+   "2026-11-30"
+  ],
+  "strategy_cagr": 0.113803,
+  "strategy_mdd": -0.32885,
+  "monthly": {
+   "weight": 0.971043,
+   "cagr": 0.13447,
+   "mdd": -0.32885,
+   "excess_cagr": -0.020667
+  },
+  "daily_free": {
+   "weight": 0.969466,
+   "cagr": 0.134393,
+   "mdd": -0.32885,
+   "excess_cagr": -0.02059
+  },
+  "segment": "2011+"
+ },
+ {
+  "id": "L-078/R2",
+  "window": [
+   "1987-01-02",
+   "2026-05-29"
+  ],
+  "strategy_cagr": 0.122784,
+  "strategy_mdd": -0.328143,
+  "monthly": {
+   "weight": 0.529478,
+   "cagr": 0.077945,
+   "mdd": -0.328143,
+   "excess_cagr": 0.044838
+  },
+  "daily_free": {
+   "weight": 0.539067,
+   "cagr": 0.079821,
+   "mdd": -0.328143,
+   "excess_cagr": 0.042963
+  },
+  "segment": "full"
+ },
+ {
+  "id": "L-078/R2",
+  "window": [
+   "2009-12-31",
+   "2026-05-29"
+  ],
+  "strategy_cagr": 0.122654,
+  "strategy_mdd": -0.328143,
+  "monthly": {
+   "weight": 0.968789,
+   "cagr": 0.141076,
+   "mdd": -0.328143,
+   "excess_cagr": -0.018422
+  },
+  "daily_free": {
+   "weight": 0.967095,
+   "cagr": 0.140956,
+   "mdd": -0.328143,
+   "excess_cagr": -0.018302
+  },
+  "segment": "2010+"
+ },
+ {
+  "id": "L-078/R2",
+  "window": [
+   "1987-01-02",
+   "2026-05-29"
+  ],
+  "strategy_cagr": 0.122784,
+  "strategy_mdd": -0.328143,
+  "monthly": {
+   "weight": 0.575649,
+   "cagr": 0.095492,
+   "mdd": -0.328143,
+   "excess_cagr": 0.027292
+  },
+  "segment": "full，对照也放 15% 管理期货"
+ },
+ {
+  "id": "L-007/v2.2",
+  "window": [
+   "1973-02-05",
+   "2026-11-30"
+  ],
+  "strategy_cagr": 0.101159,
+  "strategy_mdd": -0.330016,
+  "monthly": {
+   "weight": 0.526741,
+   "cagr": 0.082883,
+   "mdd": -0.330016,
+   "excess_cagr": 0.018277
+  },
+  "daily_free": {
+   "weight": 0.542413,
+   "cagr": 0.084491,
+   "mdd": -0.330016,
+   "excess_cagr": 0.016669
+  },
+  "segment": "full"
+ },
+ {
+  "id": "L-007/v2.2",
+  "window": [
+   "2010-12-31",
+   "2026-11-30"
+  ],
+  "strategy_cagr": 0.103721,
+  "strategy_mdd": -0.330016,
+  "monthly": {
+   "weight": 0.975097,
+   "cagr": 0.134899,
+   "mdd": -0.330016,
+   "excess_cagr": -0.031178
+  },
+  "daily_free": {
+   "weight": 0.973384,
+   "cagr": 0.134832,
+   "mdd": -0.330016,
+   "excess_cagr": -0.031111
+  },
+  "segment": "2011+"
+ },
+ {
+  "id": "L-027/MA10-100-70",
+  "window": [
+   "1973-02-01",
+   "2026-11-30"
+  ],
+  "strategy_cagr": 0.11001,
+  "strategy_mdd": -0.429093,
+  "monthly": {
+   "weight": 0.722623,
+   "cagr": 0.094678,
+   "mdd": -0.429093,
+   "excess_cagr": 0.015332
+  },
+  "daily_free": {
+   "weight": 0.729781,
+   "cagr": 0.095714,
+   "mdd": -0.429093,
+   "excess_cagr": 0.014296
+  },
+  "segment": "full"
+ },
+ {
+  "id": "L-027/MA10-100-70",
+  "window": [
+   "2010-12-31",
+   "2026-11-30"
+  ],
+  "strategy_cagr": 0.129428,
+  "strategy_mdd": -0.337905,
+  "monthly": {
+   "weight": 1.0,
+   "cagr": 0.137806,
+   "mdd": -0.337905,
+   "excess_cagr": -0.008378
+  },
+  "daily_free": {
+   "weight": 1.0,
+   "cagr": 0.137806,
+   "mdd": -0.337905,
+   "excess_cagr": -0.008378
+  },
+  "segment": "2011+"
+ },
+ {
+  "id": "L-027/MA10",
+  "window": [
+   "1973-02-01",
+   "2026-11-30"
+  ],
+  "strategy_cagr": 0.10182,
+  "strategy_mdd": -0.423533,
+  "monthly": {
+   "weight": 0.711303,
+   "cagr": 0.094009,
+   "mdd": -0.423533,
+   "excess_cagr": 0.007811
+  },
+  "daily_free": {
+   "weight": 0.718669,
+   "cagr": 0.095075,
+   "mdd": -0.423533,
+   "excess_cagr": 0.006745
+  },
+  "segment": "full"
+ },
+ {
+  "id": "L-027/MA10",
+  "window": [
+   "2010-12-31",
+   "2026-11-30"
+  ],
+  "strategy_cagr": 0.116169,
+  "strategy_mdd": -0.290533,
+  "monthly": {
+   "weight": 0.85,
+   "cagr": 0.120388,
+   "mdd": -0.290533,
+   "excess_cagr": -0.004219
+  },
+  "daily_free": {
+   "weight": 0.843158,
+   "cagr": 0.120049,
+   "mdd": -0.290533,
+   "excess_cagr": -0.00388
+  },
+  "segment": "2011+"
+ },
+ {
+  "id": "SPEC-CAP80",
+  "window": [
+   "1973-02-05",
+   "2026-11-30"
+  ],
+  "strategy_cagr": 0.090816,
+  "strategy_mdd": -0.266922,
+  "monthly": {
+   "weight": 0.417327,
+   "cagr": 0.075767,
+   "mdd": -0.266922,
+   "excess_cagr": 0.015049
+  },
+  "daily_free": {
+   "weight": 0.433134,
+   "cagr": 0.077415,
+   "mdd": -0.266922,
+   "excess_cagr": 0.013401
+  },
+  "segment": "full"
+ },
+ {
+  "id": "SPEC-CAP80",
+  "window": [
+   "2010-12-31",
+   "2026-11-30"
+  ],
+  "strategy_cagr": 0.086849,
+  "strategy_mdd": -0.266922,
+  "monthly": {
+   "weight": 0.778945,
+   "cagr": 0.111753,
+   "mdd": -0.266922,
+   "excess_cagr": -0.024904
+  },
+  "daily_free": {
+   "weight": 0.767517,
+   "cagr": 0.111294,
+   "mdd": -0.266922,
+   "excess_cagr": -0.024445
+  },
+  "segment": "2011+"
+ },
+ {
+  "id": "L-078/E1",
+  "window": [
+   "1987-01-02",
+   "2026-05-29"
+  ],
+  "strategy_cagr": 0.113805,
+  "strategy_mdd": -0.328143,
+  "monthly": {
+   "weight": 0.529478,
+   "cagr": 0.077945,
+   "mdd": -0.328143,
+   "excess_cagr": 0.03586
+  },
+  "daily_free": {
+   "weight": 0.539067,
+   "cagr": 0.079821,
+   "mdd": -0.328143,
+   "excess_cagr": 0.033985
+  },
+  "segment": "full"
+ },
+ {
+  "id": "L-078/E1",
+  "window": [
+   "2009-12-31",
+   "2026-05-29"
+  ],
+  "strategy_cagr": 0.109606,
+  "strategy_mdd": -0.328143,
+  "monthly": {
+   "weight": 0.968789,
+   "cagr": 0.141076,
+   "mdd": -0.328143,
+   "excess_cagr": -0.031471
+  },
+  "daily_free": {
+   "weight": 0.967095,
+   "cagr": 0.140956,
+   "mdd": -0.328143,
+   "excess_cagr": -0.03135
+  },
+  "segment": "2010+"
+ },
+ {
+  "id": "L-078/E1",
+  "window": [
+   "1987-01-02",
+   "2026-05-29"
+  ],
+  "strategy_cagr": 0.113805,
+  "strategy_mdd": -0.328143,
+  "monthly": {
+   "weight": 0.575649,
+   "cagr": 0.095492,
+   "mdd": -0.328143,
+   "excess_cagr": 0.018314
+  },
+  "segment": "full，对照也放 15% 管理期货"
+ },
+ {
+  "id": "L-077/K2",
+  "window": [
+   "1987-01-02",
+   "2026-05-29"
+  ],
+  "strategy_cagr": 0.128607,
+  "strategy_mdd": -0.370812,
+  "monthly": {
+   "weight": 0.608087,
+   "cagr": 0.084353,
+   "mdd": -0.370812,
+   "excess_cagr": 0.044254
+  },
+  "daily_free": {
+   "weight": 0.616985,
+   "cagr": 0.086107,
+   "mdd": -0.370812,
+   "excess_cagr": 0.0425
+  },
+  "segment": "full"
+ },
+ {
+  "id": "L-077/K2",
+  "window": [
+   "2009-12-31",
+   "2026-05-29"
+  ],
+  "strategy_cagr": 0.116856,
+  "strategy_mdd": -0.370812,
+  "monthly": {
+   "weight": 1.0,
+   "cagr": 0.14495,
+   "mdd": -0.337905,
+   "excess_cagr": -0.028094
+  },
+  "daily_free": {
+   "weight": 1.0,
+   "cagr": 0.14495,
+   "mdd": -0.337905,
+   "excess_cagr": -0.028094
+  },
+  "segment": "2010+"
+ }
+]

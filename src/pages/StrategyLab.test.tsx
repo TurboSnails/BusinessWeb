@@ -764,7 +764,7 @@ describe('研究中页签', () => {
     const k2 = screen.getByTestId('lab-card-lab-strategy-optimize')
     expect(within(k2).getByTestId('lab-obj-lab-strategy-optimize').textContent).toBe('按新目标 过线 · 2 个候选')
     expect(k2.querySelector('.lab-pill')?.textContent).toBe(LAB_STUDIES.find(s => s.id === 'lab-strategy-optimize')!.statusText)
-    expect(within(screen.getByTestId('lab-card-lab-crypto-l039')).getByTestId('lab-obj-lab-crypto-l039').textContent).toBe('按新目标 过线')
+    expect(within(screen.getByTestId('lab-card-lab-crypto-l039')).getByTestId('lab-obj-lab-crypto-l039').textContent).toBe('按新目标 被护栏挡')
     expect(within(screen.getByTestId('lab-card-lab-dead-cat-bounce-us')).queryByText(/按新目标/)).toBeNull()
     expect(cards.textContent).not.toContain('无法打分')
     expect(cards.querySelectorAll('.lab-obj')).toHaveLength(LAB_STUDIES.filter(s => CARD_OBJECTIVE.has(s.id)).length)

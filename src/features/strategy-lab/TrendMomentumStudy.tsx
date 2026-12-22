@@ -3,6 +3,7 @@ import { TableWrap } from '../../components/ui'
 import { fmtNum } from './LabTable'
 import { pct } from './LateCycleStudy'
 import data from './data/trend-momentum.json'
+import RecheckNote from './RecheckNote'
 
 function signed(value: number, digits = 3): string {
   const body = Math.abs(value).toFixed(digits)
@@ -28,6 +29,7 @@ export default function TrendMomentumStudy(): JSX.Element {
     <article className="ss-section lab-study" id="lab-trend-momentum" aria-labelledby="lab-trend-momentum-title" data-testid="lab-trend-momentum">
       <p className="lab-status">2026-11-26 · 已完成 · L-036 · 两个都「不稳定」 · 不新开页签，方案不变</p>
       <h2 id="lab-trend-momentum-title">多资产「趋势 + 动量」轮动：美股、海外股、国债、黄金</h2>
+      <RecheckNote id="L-036" />
       <div className="ss-cover lab-answer" data-testid="lab-tm-answer">
         <p className="ss-cover__kicker">一句话</p>
         <p className="ss-cover__summary">

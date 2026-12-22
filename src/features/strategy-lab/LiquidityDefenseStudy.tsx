@@ -3,6 +3,7 @@ import { TableWrap } from '../../components/ui'
 import { fmtNum, fmtPct } from './LabTable'
 import LimitdownForwardRecord from './LimitdownForwardRecord'
 import data from './data/liquidity-defense.json'
+import RecheckNote from './RecheckNote'
 
 const signed = (v: number, digits = 3): string => (v < 0 ? `−${Math.abs(v).toFixed(digits)}` : `+${v.toFixed(digits)}`)
 const ROWS = [
@@ -17,6 +18,7 @@ export default function LiquidityDefenseStudy(): JSX.Element {
     <article className="ss-section lab-study" id="lab-liquidity-defense" aria-labelledby="lab-liquidity-defense-title" data-testid="lab-liquidity-defense">
       <p className="lab-status">2026-11-28 · 已完成 · L-047 · C1「{c1.verdict}」、C2「{data.candidates.C2.verdict}」 · 不改仓位规则</p>
       <h2 id="lab-liquidity-defense-title">A 股流动性踩踏防守：跌停潮、冲击成本飙升时减仓</h2>
+      <RecheckNote id="L-047" />
       <div className="ss-cover lab-answer" data-testid="lab-liquidity-defense-answer">
         <p className="ss-cover__kicker">一句话</p>
         <p className="ss-cover__summary">

@@ -174,7 +174,7 @@ describe('CombinedStrategy 页面', () => {
     renderPage({ status: 'ready', data: neutral })
     expect(screen.getByTestId('cs-now-plan-us').textContent).toContain('中性，股票占 60%')
     expect(screen.getByTestId('cs-now-plan-hk').textContent).toContain('高股息指数 ETF 代替恒指')
-    expect(screen.getByTestId('cs-now-plan-hk').textContent).toContain('2014 年以来年化多 4.6 个百分点、最大回撤浅 14.1；窗口不含 2008')
+    expect(screen.getByTestId('cs-now-plan-hk').textContent).toContain('2014 年以来年化多 4.6 个百分点、最大回撤浅 14.5；窗口不含 2008')
     expect(screen.getByTestId('cs-now-plan-satellite').textContent).toContain('合计不超过 5%')
     const owner = screen.getByTestId('cs-now-plan-owner')
     expect(owner.textContent).toContain(`${ownerVerdict(OWNER_RESCORE)}；2008 那样的危机里估计最深跌 ${Math.abs(OWNER_RESCORE.crises.find(c => c.id === 'gfc2008')!.mdd).toFixed(0)}%`)

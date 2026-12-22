@@ -1,6 +1,7 @@
 import React from 'react'
 import { TableWrap } from '../../components/ui'
 import data from './data/strategy-optimize-r2.json'
+import RecheckNote from './RecheckNote'
 
 /** L-078 综合策略优化第二轮。数字来自 docs/research/strategy-optimize-r2-2026-11-30/results.json（export_ui.py 导出，第二实现一致） */
 
@@ -37,6 +38,7 @@ export default function StrategyOptimizeR2Study(): JSX.Element {
         {data.date} · {data.study} · 预注册 {data.prereg} · R2 {data.gates.R2.verdict}、R1 {data.gates.R1.verdict} · 不改综合策略
       </p>
       <h3 id="lab-strategy-optimize-r2-title">综合策略优化第二轮：谷底回补 + 管理期货补位（不借钱）</h3>
+      <RecheckNote id="L-078" />
 
       <div className="ss-cover lab-answer" data-testid="lab-strategy-optimize-r2-answer">
         <p className="ss-cover__summary">

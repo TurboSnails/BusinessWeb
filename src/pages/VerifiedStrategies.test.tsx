@@ -249,7 +249,7 @@ describe('通过检验页', () => {
       'hk-dividend:A:pass',
       'refill:A:pass',
       'calendar-cn:A:pass',
-      'three-market:A:pass',
+      'three-market:B:pass',
       'style:C:none',
       'etf-rotation:D:pass',
       'sector:D:pass',
@@ -258,8 +258,8 @@ describe('通过检验页', () => {
     ])
     // 档位与理由来自综合排名，不在本页另判
     for (const v of VERIFIED) expect(v.obj.tier).toBe(RANKING.find(r => r.id === v.rank)!.tier)
-    // 同字母里不带减号的在前：谷底回补、三地四票是 A−（回测好、证据不足），归到「证据待补」
-    expect(VERIFIED.map(v => gradeLabel(v.obj.rank)).slice(0, 4)).toEqual(['A', 'A−', 'A−', 'A−'])
+    // 同字母里不带减号的在前：谷底回补是 A−、三地四票是 B−（回测好、证据不足），归到「证据待补」
+    expect(VERIFIED.map(v => gradeLabel(v.obj.rank)).slice(0, 4)).toEqual(['A', 'A−', 'A−', 'B−'])
     expect(VERIFIED.filter(v => v.obj.group === 'watch').map(v => v.id)).toEqual(['refill', 'calendar-cn', 'three-market', 'style'])
     expect(DEFAULT_TAB).toBe('hk-dividend')
     renderAt('/invest/verified')

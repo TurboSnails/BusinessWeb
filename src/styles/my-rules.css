@@ -82,6 +82,8 @@
 .rules-etfs small { margin-left:6px; }
 .rules-etfs li > span:last-child { color:var(--text-secondary); }
 .rules-limit { margin:16px 0; padding:14px 18px; background:var(--tone-bad-soft); color:var(--tone-bad); border-radius:10px; line-height:1.7; }
+.rules-plan-more { margin:12px 0; font-size:.9rem; line-height:1.7; }
+.rules-plan-more summary { color:var(--accent-ink); font-weight:600; cursor:pointer; padding:4px 0; }
 @media (max-width:899px) {
   .rules-line .rules-name strong { font-size:.92rem; }
   .rules-line .rules-number b { font-size:1.24rem; }

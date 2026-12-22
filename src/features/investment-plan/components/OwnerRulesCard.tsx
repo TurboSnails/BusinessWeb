@@ -134,7 +134,7 @@ export function monthTodo(input: {
       ...RULES.posture, reading: `${tierLabel ?? ''}：股票 ${suggested}%`, mine: `股票约 ${stocks}%`,
       todo: Math.abs(stocks - suggested) <= 5 ? '不用动' : stocks > suggested ? `股票减到约 ${suggested}%（约卖 ${usd0(((stocks - suggested) / 100) * capital)}）` : `股票加到约 ${suggested}%`,
     })
-  rows.push({ ...RULES.cbond, reading: '每月最便宜的 20 只', mine: '还没建仓', todo: '想开始就分两三个月买进，总额不超过总资金 5%–10%；每月按操作指南换仓' })
+  rows.push({ ...RULES.cbond, reading: '每月最便宜的 20 只', mine: '还没建仓', todo: '想开始就占策略资金的 10%；月末次日开始换仓，最多 3 天换完' })
   const mf = refill?.next?.R2.mf ?? null
   rows.push(mf === null
     ? { ...RULES.refill, reading: '读取中', mine: '管理期货 0%', todo: '等本月配置读出来再看' }
@@ -157,7 +157,7 @@ export function monthTodo(input: {
       mine: '还没建仓',
       todo: action || (broad.hs300Bull === false
         ? `现在是熊市，规则不开新仓：想开始就等牛市里的下一个金叉再买；已经在持有的 ${held.length} 只拿到死叉再卖`
-        : `想开始：A 股这块的钱分 4 份，照规则现在的持仓买这 ${held.length} 只，其余放货币基金；之后金叉买、死叉卖`),
+        : `想开始：规则④的钱分 4 份，照规则现在的持仓买这 ${held.length} 只，其余放货币基金；之后金叉买、死叉卖`),
     })
   }
   return rows
@@ -371,14 +371,14 @@ export function RuleDetails({ title, readings }: { title: string; readings: Read
       {ready?.failedSources?.length ? <p className="rules-caution">缺失来源：{ready.failedSources.join('、')}</p> : null}
       {ready?.current.confidence?.notes?.map(note => <p key={note} className="rules-caution">{note}</p>)}
       <p>用<Link to="/invest/macro-posture">宏观攻守 v2.2</Link>核对美股仓位，选股单独判断。{crypto > 0 && '比特币另计。'}</p>
-      <details><summary>回测与局限</summary><p>2008 年熊市中，规则最大回撤约 −33%，一直满仓约 −55%。历史检验里，每年少赚约 0.8 个百分点。</p></details>
+      <details><summary>回测与局限</summary><p>1973 年以来按日净值，规则年化 10.1%、最大回撤 −33%（2020 年），一直满仓 11.0%、−55%（2008 年）。2008 年那次规则约跌 21%。每年少赚约 0.9 个百分点，刚好压在「最多少 1 个百分点」的线上，所以新分法里不单独用它，只用来定③的股票比例。</p></details>
     </>,
     'rule-cbond': <>
       {premium?.medPremium != null && premium.pctPremium != null && Number.isFinite(premium.medPremium) && Number.isFinite(premium.pctPremium) &&
         <p data-testid="ip-rule-cbond">{premium.date} 转股溢价率中位数 <strong>{fmt1(premium.medPremium)}%</strong>，高于 2018 年以来 {fmt1(premium.pctPremium)}% 的交易日。</p>}
-      <p>模拟组合尚未建仓。作者计划用人民币闲钱，分两三个月配置，额度控制在总资金的 5%–10% 以内。</p>
-      <p>每月按<Link to="/invest/cbond-double-low-guide">可转债双低</Link>名单核对排名靠前的 20 只，遇到强赎公告及时处理。</p>
-      <details><summary>作者原计划的收益假设</summary><p>原计划按年化高于转债指数 4–7 个百分点估算。这个假设未经本页验证，过去的 20% 收益不能外推。</p></details>
+      <p>模拟组合尚未建仓。新分法里它占策略资金的 10%，用人民币闲钱。</p>
+      <p>每月按<Link to="/invest/cbond-double-low-guide">可转债双低</Link>名单核对排名靠前的 20 只，月末次日开始换，最多 3 天换完，拖久了超额会明显变少。遇到强赎公告及时处理。</p>
+      <details><summary>回测与局限</summary><p>2018 年以来年化 12.2%、最大回撤 −22.6%，中证转债 4.8%、−21.9%。分几天成交后，实际预期约 10.8%–11.2%。2022 年以来每年只有约 3%，前推 2029 年 12 月第一次判。</p></details>
     </>,
     'rule-refill': <>
       {refill && <>
@@ -387,15 +387,15 @@ export function RuleDetails({ title, readings }: { title: string; readings: Read
           <span key={label} data-met={met === 1}>{label} <b>{met ? '满足' : '未满足'}</b></span>)}</div>
       </>}
       <p>模拟组合未配置管理期货，中概股预留 {CHINA_RESERVE.target}%，可用现金占建仓本金 {freePct.toFixed(2)}%。</p>
-      <p><Link to="/invest/strategy-lab?tab=forward">谷底回补 + 管理期货补位</Link>仍在验证。按上月末档位配置股票后，管理期货最多占 15%，其余留现金。谷底信号出现后的六个月内，还需核对上月末是否站在十个月均线上。</p>
-      <details><summary>回测与局限</summary><p>1987 年以来，组合年化 12.4%、回撤 −20.6%，单用规则①年化 10.3%。2010 年以后，组合年化 12.8%，低于持有标普的 14.4%。均线续持条件在看到 2002 年假底后补入，去掉后回撤约 −33%。管理期货部分计划 2029 年 11 月评估，谷底回补要等三次大跌。</p></details>
+      <p><Link to="/invest/strategy-lab?tab=forward">谷底回补 + 管理期货补位</Link>仍在验证。按上月末档位配置股票后，管理期货最多占 15%，其余留现金。谷底信号出现后的六个月内，还需核对上月末是否站在十个月均线上。新分法里只用在一半美股上，另一半一直持有标普。</p>
+      <details><summary>回测与局限</summary><p>1987 年以来按日净值，组合年化 12.3%、最大回撤 −32.8%（2020 年），持有标普 11.4%、−55.3%，单用规则①年化 10.2%。以前写的 −20.6% 只看月末，写浅了。2010 年以后每年比持有标普少约 2.2 个百分点。均线续持条件在看到 2002 年假底后补入，去掉后年化 11.7%，只比标普多 0.3。管理期货部分计划 2029 年 11 月评估，谷底回补要等三次大跌。</p></details>
     </>,
     'rule-broad': <>
       {broad && <BroadTable file={broad} stale={quality(broad) === '待更新'} />}
-      <p>模拟组合尚未建仓。<Link to="/lab/etf-timing">宽基 ETF「择时 + 只认金叉」</Link>按四只等额分配，空仓资金放货币基金。</p>
+      <p>模拟组合尚未建仓。<Link to="/lab/etf-timing">宽基 ETF「择时 + 只认金叉」</Link>按四只等额分配，空仓资金放货币基金。新分法里它占策略资金的 5%，另有 5% 一直持有红利低波 ETF（512890）。</p>
       <details><summary>买卖条件与历史局限</summary>
         <p>沪深 300 ETF 与红利 ETF 的比值高于 20 日均线时判为牛市。牛市出现 MACD 金叉，规则在下一交易日开盘买入。熊市不开新仓。确认死叉后，规则在下一交易日开盘卖出。</p>
-        <p>2015 年以来，15 个指数的回撤中位数为 −30.9%，一直持有为 −60.0%，年化分别为 4.7% 和 3.5%。同等平均仓位下波动没有降低。510300 自 2012 年起年化 3.0%，一直持有为 5.4%。只选中证 500 和 1000 是事后筛选，影子运行仍在验证，资金规模也会影响表现。</p>
+        <p>2015 年以来，15 个指数的回撤中位数为 −30.9%，一直持有为 −60.0%，年化分别为 4.7% 和 3.5%；但逐个指数比，年化差的中位数是 −0.15 个百分点，好处是少跌，不是多赚。四只 ETF 合用的成绩随牛熊比值的分母变化很大，2018 年以来年化 4.8% 或 7.9%。同等平均仓位下波动没有降低。510300 自 2012 年起年化 3.0%，一直持有为 5.4%。只选中证 500 和 1000 是事后筛选，影子运行仍在验证，资金规模也会影响表现。</p>
       </details>
     </>,
   }

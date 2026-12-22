@@ -2,6 +2,7 @@ import React from 'react'
 import { TableWrap } from '../../components/ui'
 import data from './data/strategy-optimize.json'
 import SectorMfForwardRecord from './SectorMfForwardRecord'
+import RecheckNote from './RecheckNote'
 
 /** L-077 综合策略组合层优化。数字来自 docs/research/strategy-optimize-2026-11-30/results.json（export_ui.py 导出，第二实现一致） */
 
@@ -24,6 +25,7 @@ export default function StrategyOptimizeStudy(): JSX.Element {
     <article className="ss-section lab-study" id="lab-strategy-optimize" aria-labelledby="lab-strategy-optimize-title" data-testid="lab-strategy-optimize">
       <p className="lab-status">{data.date} · {data.study} · 预注册 {data.prereg} · 不通过（回撤超限）· 不改综合策略</p>
       <h3 id="lab-strategy-optimize-title">综合策略组合优化：把通过检验的模块组合进现行策略</h3>
+      <RecheckNote id="L-077" />
 
       <div className="ss-cover lab-answer" data-testid="lab-strategy-optimize-answer">
         <p className="ss-cover__summary">

@@ -65,7 +65,7 @@ describe('ResearchPanel', () => {
     const n = OBJECTIVE.counts
     expect(rec.textContent).toContain(`${n.scorable} 个能和一直持有比的候选里，${n.pass} 个过线`)
     expect(n.scorable).toBe(103)
-    expect(n.pass).toBe(59)
+    expect(n.pass).toBe(56)
     expect(rec.textContent).toContain('原来的结论一条不改')
     const forward = within(screen.getByTestId('cs-research-rescore-forward')).getAllByRole('listitem').map(li => li.textContent)
     expect(forward.map(t => t?.split(' ')[0])).toEqual(['L-141', 'L-086', 'L-093', 'L-039', 'L-138'])

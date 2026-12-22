@@ -152,7 +152,7 @@ export function ResearchNotes({ summary, backtest, chart }: { summary: Forward['
     <section className="cg-panel" id="cg-record" aria-labelledby="cg-record-title">
       <p className="cg-eyebrow">这套方法靠谱吗</p>
       <h2 id="cg-record-title">过去 9 年的成绩</h2>
-      <p>2018 年 1 月到 2026 年 11 月，这段回测的总收益折合每年 <strong>12.40%</strong>，各年有涨有跌；从高点到低点最多跌了 <strong>22.53%</strong>（2022 年 2 月到 2024 年 6 月）。同期中证转债指数折合每年 4.78%，最多跌 21.85%。全期最深跌幅和指数接近，部分是因为指数 2026 年自己也跌得深；只看到 2025 年底，指数最深只跌了 16.99%。</p>
+      <p>2018 年 1 月到 2026 年 11 月，这段回测的总收益折合每年 <strong>12.40%</strong>，各年有涨有跌；从高点到低点最多跌了 <strong>22.53%</strong>（2022 年 2 月到 2024 年 6 月）。同期中证转债指数折合每年 4.78%，最多跌 21.85%。全期最深跌幅和指数接近，部分是因为指数 2026 年自己也跌得深；只看到 2025 年底，指数最深只跌了 16.99%。2026 年 12 月从头重测，入选资格改用当时已公告的日期，每年是 12.22%；分两三天换完，实际大约 11%。</p>
       {chart}
       <p>研究的结论是「部分成立」：多数年份赚得比指数多，但 2020 年秋到 2021 年初那段双低一度跌了约 21%，指数跌得很少；单看回测前半段，两边各自的最大跌幅差了约 8.4 个百分点，超过了事先定的 6 个。所以从 2026 年 11 月底开始，用新行情记一本模拟账（不是真下单），预计 2029 年 12 月第一次检验，结果不确定就再记两年；漏记太多时只公布记录、不下结论。</p>
       {summary && <p>模拟账{summary.from ? `从 ${dateLabel(summary.from)}收盘算起` : ''}记到 {dateLabel(summary.through)}{summary.days ? `，已走过 ${summary.days} 个交易日` : ''}：双低 {pct(summary.strategy.total)}，中证转债 {pct(summary.hold.total)}。{(summary.months ?? 0) < 12 ? '时间还太短，说明不了什么。' : ''}</p>}

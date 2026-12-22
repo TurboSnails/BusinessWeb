@@ -3,6 +3,7 @@ import { TableWrap } from '../../components/ui'
 import { DataJsonError, loadDataText } from '../../utils/dataJson'
 import { fmtNum, fmtPct } from './LabTable'
 import data from './data/crypto-l039.json'
+import RecheckNote from './RecheckNote'
 
 const { asOf, forward, history, leverageAppendix } = data
 const { base } = history
@@ -171,6 +172,7 @@ export default function CryptoL039Study(): JSX.Element {
     <article className="ss-section lab-study" id="lab-crypto-l039" aria-labelledby="lab-crypto-l039-title">
       <p className="lab-status">2026-11-27</p>
       <h2 id="lab-crypto-l039-title">{data.title}</h2>
+      <RecheckNote id="L-039" />
       <div className="ss-cover lab-answer">
         <p className="ss-cover__summary">
           <strong>{data.title}{data.verdict}</strong>（趋势择时绝对年化波动 {percent(data.verdictRisk.sigma)}，最大回撤 {percent(data.verdictRisk.mdd)}）。

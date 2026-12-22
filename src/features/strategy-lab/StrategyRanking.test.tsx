@@ -63,7 +63,7 @@ describe('策略实验室 · 综合排名', () => {
   })
 
   it('按新目标分档：每行都有一句话理由；引用复算的行写出 Δ年化 / Δ回撤；分档守规则', () => {
-    expect(RANKING_AS_OF).toBe('2026-12-16')
+    expect(RANKING_AS_OF).toBe('2026-12-22')
     for (const r of RANKING) {
       expect(r.objective.length, r.id).toBeGreaterThan(15)
       if (!r.objRef) continue
@@ -75,13 +75,14 @@ describe('策略实验室 · 综合排名', () => {
       if (r.tier === 'A' || r.tier === 'B') expect(c.status, r.id).toBe('pass')
     }
     const tier = (id: string) => RANKING.find(r => r.id === id)!.tier
-    expect(RANKING.filter(r => r.tier === 'A').map(gradeLabel)).toEqual(['A', 'A−', 'A−', 'A−', 'A−', 'A−', 'A−', 'A−', 'A−'])
+    expect(RANKING.filter(r => r.tier === 'A').map(gradeLabel)).toEqual(['A', 'A−', 'A−', 'A−', 'A−', 'A−', 'A−'])
     expect(RANKING.filter(r => r.tier === 'A' && !hasMinus(r)).map(r => r.id)).toEqual(['l098'])
     expect([tier('cap80'), tier('v22'), tier('l004'), tier('l092'), tier('spread')]).toEqual(['D', 'B', 'C', 'D', 'D'])
     expect(gradeLabel(RANKING.find(r => r.id === 'v22')!)).toBe('B−')
     expect(RANKING.filter(r => r.prevTier16).map(r => `${r.id}:${r.prevTier16}→${gradeLabel(r)}`)).toEqual([
-      'l093:B→A−', 'l078:B→A−', 'l004:B→C', 'sellmay:B→A−', 'l117:C→A−', 'l141:C→A−', 'l039:C→A−', 'cny:C→A−',
+      'l093:B→A−', 'l078:B→A−', 'l004:B→C', 'sellmay:B→A−', 'l117:C→B−', 'l141:C→A−', 'l039:C→D', 'cny:C→A−',
     ])
+    expect(RANKING.filter(r => r.prevGrade22).map(r => `${r.id}:${r.prevGrade22}→${gradeLabel(r)}`)).toEqual(['l117:A−→B−', 'l039:A−→D'])
     expect(REVIEW_NOTES.some(n => n.includes('L-142'))).toBe(true)
   })
 
@@ -92,6 +93,7 @@ describe('策略实验室 · 综合排名', () => {
     expect(screen.getByTestId('lab-ranking-obj-cap80').textContent).toContain('由 A 档调到 D 档')
     expect(screen.getByTestId('lab-ranking-obj-l141').textContent).toContain('由 C 档调到 A− 档')
     expect(screen.getByTestId('lab-ranking-answer').textContent).toContain('港股高股息为 A，可转债双低和五月卖出半仓因风险检验或后续反证为 A−')
+    expect(screen.getByTestId('lab-ranking-obj-l039').textContent).toContain('由 A− 档调到 D 档')
     // 带减号的写出缺什么；直接进 D 的写出原因
     expect(screen.getByTestId('lab-ranking-grade-l078').textContent).toBe('A−')
     expect(screen.getByTestId('lab-ranking-gap-l078').textContent).toContain('证据不足')

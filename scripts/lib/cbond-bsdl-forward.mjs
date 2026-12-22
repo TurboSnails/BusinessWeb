@@ -39,7 +39,7 @@ export function addYears(vd, k) {
   return iso(t)
 }
 
-// ---------- 条款解析（与 L-137 cb_terms.py 相同；Python 的「.」不匹配换行，这里用 [^\n]） ----------
+// ---------- 条款解析（与 L-137 cb_terms.py 相同，到期赎回价多读三种写法，见 redeemPrice；Python 的「.」不匹配换行，这里用 [^\n]） ----------
 
 /** 利率说明 → 每年票面利率（%）列表（所有「数字 %」） */
 export const couponRates = (txt) => [...String(txt ?? '').matchAll(/(\d+(?:\.\d+)?)\s*%/g)].map((m) => Number(m[1]))
@@ -63,6 +63,14 @@ export function redeemPrice(clause, rates) {
       return { price: p, parsed: true }
     }
   }
+  // 2026-12-22 改错（CLARIFY.md）：上面两种句式之外的写法。只在「有条件赎回 / 转股期」之前找，避免把强赎触发的 130% 当成到期赎回价。
+  const head = t.replace(/\s+/g, '').split(/有条件赎回|转股期/)[0]
+  const plus = /不含(?:最后一(?:期|年)|当期)|[%％]加当期利息/.test(head) ? last : 0
+  const full = head.match(/(?<!转股价格?的?)(?<!\d)(\d{3}(?:\.\d+)?)[%％]/) // 「上浮115%」指 115 元，不是 215 元
+  const p = full ? Number(full[1]) + plus : 0
+  if (p >= 100 && p <= 135) return { price: p, parsed: true }
+  const up = head.match(/上浮至?(\d{1,2}(?:\.\d+)?)[%％]/) // 「上浮8%」= 108 元
+  if (up) return { price: 100 + Number(up[1]) + plus, parsed: true }
   return { price: 100 + last, parsed: false }
 }
 

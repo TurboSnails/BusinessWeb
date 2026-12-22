@@ -25,7 +25,15 @@ test('条款解析：与 L-137 cb_terms.py 相同', () => {
   assert.deepEqual(redeemPrice('到期赎回：本次可转债到期后，按112元（含最后一期利息）赎回', [1, 2]), { price: 112, parsed: true })
   assert.deepEqual(redeemPrice('到期赎回：本次可转债到期后，按106元（不含最后一期利息）赎回', [1, 2]), { price: 108, parsed: true })
   assert.deepEqual(redeemPrice('没有写', [1, 2.5]), { price: 102.5, parsed: false })
-  assert.deepEqual(redeemPrice('到期赎回\n面值的110%', [1]), { price: 101, parsed: false }) // Python 的「.」不跨换行
+  assert.deepEqual(redeemPrice('到期赎回\n面值的110%', [1]), { price: 110, parsed: true })
+  // 2026-12-22 改错：恒锋、阳谷「上浮115%」与泰坦「票面面值115%」都是 115 元；「上浮8%」是 108 元；不能把强赎触发的 130% 当成赎回价
+  const call = '(2)有条件赎回条款 在转股期内,如果收盘价格不低于当期转股价格的130%(含130%)'
+  assert.deepEqual(redeemPrice(`公司将以本次可转债票面面值上浮115%(含最后一期利息)的价格向投资者赎回。${call}`, [1, 3]), { price: 115, parsed: true })
+  assert.deepEqual(redeemPrice(`将以本次发行可转债的票面面值115%(含最后一期年度利息)的价格向投资者赎回。${call}`, [1, 3]), { price: 115, parsed: true })
+  assert.deepEqual(redeemPrice(`票面面值上浮8%(含最后一期利息)的价格赎回。${call}`, [1, 2]), { price: 108, parsed: true })
+  assert.deepEqual(redeemPrice(`票面面值上浮10%(不含最后一期利息)的价格赎回。${call}`, [1, 2]), { price: 112, parsed: true })
+  assert.deepEqual(redeemPrice('正股收盘价高于当期转股价格的125%,则公司有权赎回', [1, 2]), { price: 102, parsed: false })
+  assert.deepEqual(redeemPrice(call, [1, 2]), { price: 102, parsed: false })
   assert.deepEqual(callTrigger('有条件赎回条款：如果公司股票连续三十个交易日中至少有十五个交易日的收盘价格不低于当期转股价格的130%（含130%）'), { trigger: 130, parsed: true })
   assert.deepEqual(callTrigger('有条件赎回：……收盘价不低于转股价的120%'), { trigger: 120, parsed: true })
   assert.deepEqual(callTrigger('无'), { trigger: 130, parsed: false })

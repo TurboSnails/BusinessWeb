@@ -32,7 +32,7 @@ describe('ObjectivePanel（标准）', () => {
     render(<MemoryRouter><ObjectivePanel /></MemoryRouter>)
     const guard = screen.getByTestId('cs-objective-guard').textContent ?? ''
     expect(guard).toContain('现行规则刚好压在护栏线上')
-    expect(guard).toContain(`按日算年化少 ${Math.abs(v22.dR).toFixed(1)} 个百分点，按月算约少 ${MONTHLY_GAP_PP}`)
+    expect(guard).toContain(`按日算年化少 ${Math.abs(v22.dR).toFixed(1)} 个百分点（扣成本从头重测是 0.9），按月算约少 ${MONTHLY_GAP_PP}`)
     expect(guard).toContain('别再给它叠任何会少赚的降仓手段')
     expect(guard).toContain(`年化会少 ${Math.abs(cap80.dR).toFixed(1)}`)
     expect(screen.getByTestId('cs-objective-source').textContent).toContain(OBJECTIVE.ledger)

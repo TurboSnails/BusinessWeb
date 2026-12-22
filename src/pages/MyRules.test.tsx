@@ -3,6 +3,7 @@ import { MemoryRouter } from 'react-router-dom'
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import MyRules from './MyRules'
+import { OWNER_PLAN, PLAN_WINDOWS, planPass, refillSplit } from '../features/investment-plan/ownerPlan'
 import { monthTodo } from '../features/investment-plan/components/OwnerRulesCard'
 
 afterEach(() => cleanup())
@@ -52,9 +53,25 @@ describe('我的策略页', () => {
     expect(Array.from(document.querySelectorAll('.ip-rules > li'), li => li.id)).toEqual([
       'rule-posture', 'rule-cbond', 'rule-refill', 'rule-broad',
     ])
-    expect(headings).toEqual(['这个月要做什么', '加仓前检查清单', '每条规则怎么用'])
+    expect(headings).toEqual(['这个月要做什么', '这笔钱怎么分', '加仓前检查清单', '每条规则怎么用'])
     expect(within(screen.getByRole('region', { name: '这个月要做什么' })).getAllByRole('listitem')).toHaveLength(4)
     expect(screen.getByRole('link', { name: '我的持仓' }).getAttribute('href')).toBe('/invest/my-plan')
+  })
+
+  it('这笔钱怎么分：40 / 40 / 10 / 5 / 5 合计 100%；规则③那 40% 按本月读数拆开；最坏情况和没算的费用写明', () => {
+    expect(OWNER_PLAN.map(p => p.pct)).toEqual([40, 40, 10, 5, 5])
+    expect(OWNER_PLAN.reduce((sum, p) => sum + p.pct, 0)).toBe(100)
+    expect(refillSplit(READING.next.R2)).toBe('标普 500 34%、DBMF、KMLM 各 3%')
+    expect(refillSplit({ eq: 0.5, mf: 0.15, cash: 0.35 })).toBe('标普 500 20%、DBMF、KMLM 各 3%、现金 14%')
+    // 扣真实成本后四个窗口都过线；没有 A 股、转债超额时只有 2006 年起过
+    expect(PLAN_WINDOWS.map(w => planPass(w.realCost))).toEqual([true, true, true, true])
+    expect(PLAN_WINDOWS.map(w => planPass(w.noExcess))).toEqual([true, false, false, false])
+    render(<MemoryRouter><MyRules /></MemoryRouter>)
+    const plan = within(screen.getByTestId('ip-owner-plan'))
+    expect(within(plan.getByTestId('ip-owner-plan-table')).getAllByRole('row')).toHaveLength(OWNER_PLAN.length + 1)
+    expect(plan.getByText(/约跌 37%/)).toBeTruthy()
+    expect(plan.getByText(/还没有按它下单/)).toBeTruthy()
+    expect(plan.getByRole('link', { name: '美股，按规则③' }).getAttribute('href')).toBe('/#rule-refill')
   })
 
   it('②③④标明仅观察、未建仓，页首说明只有①对应模拟组合', () => {

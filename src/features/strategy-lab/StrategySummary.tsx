@@ -28,6 +28,7 @@ import {
   type EntryObjective,
   type ObjStatus,
 } from './data/objective-rescore'
+import { RECHECK_AS_OF, RECHECK_LEDGER, RECHECK_NOTES, RECHECKS } from './data/rebacktest'
 import '../../styles/strategy-summary.css'
 
 /** 汇总里出现的最大研究登记号（L-xxx），页首说明用，避免写死过时的区间 */
@@ -160,6 +161,7 @@ function EntryRow({ e, simple = false, filter }: { e: StrategyEntry; simple?: bo
       <dl className="sm-entry__body">
         {e.when && e.when !== '—' ? <div><dt>{e.verdict === 'pending' ? '何时有结论' : '什么时候可行'}</dt><dd>{e.when}</dd></div> : null}
         <div><dt>理由</dt><dd>{e.why}</dd></div>
+        {RECHECK_NOTES[e.id] ? <div data-testid="sm-recheck"><dt>更正</dt><dd>{RECHECK_AS_OF}：{RECHECK_NOTES[e.id]}</dd></div> : null}
         {e.next ? <div><dt>下一步</dt><dd>{e.next}</dd></div> : null}
       </dl>
     </li>
@@ -197,7 +199,7 @@ function ObjectiveBlock(): JSX.Element {
   const v22 = findCandidate('L-007', 'v22')
   return (
     <section className="sm-objective" aria-labelledby="sm-objective-title" data-testid="sm-objective">
-      <h3 id="sm-objective-title" className="sm-objective__title">按新目标看：哪些过线（{OBJECTIVE.asOf} 复算，不改原结论）</h3>
+      <h3 id="sm-objective-title" className="sm-objective__title">按新目标看：哪些过线（{OBJECTIVE.asOf} 复算、{RECHECK_AS_OF} 更正，不改原结论）</h3>
       <p>
         新目标：和一直满仓持有基准比（美股是标普 500，A 股、港股是本地指数，单项研究用它替代的指数），<strong>年化多出的百分点要大于最大回撤加深的百分点</strong>（回撤变浅记负数），并且年化最多比基准少 {OBJECTIVE.guardrailPp} 个百分点；不设回撤上限，但每项都要说清 2008 级别危机里最深跌多少。
       </p>
@@ -212,6 +214,21 @@ function ObjectiveBlock(): JSX.Element {
       <p className="sm-objective__sub">字面过线、但不要当真：</p>
       <ul className="sm-notes" data-testid="sm-objective-skip">
         {NOT_SERIOUS.map(x => <li key={x.study}><span><strong>{candLine(x.study, x.key)}。</strong>{x.note}</span><Refs ids={[x.study]} /></li>)}
+      </ul>
+      <p className="sm-objective__sub">{RECHECK_AS_OF} 从头重测后更正的读数（{RECHECK_LEDGER}）；没列出的仍是原研究的口径，其中一部分只看月末回撤：</p>
+      <ul className="sm-notes" data-testid="sm-objective-recheck">
+        {RECHECKS.map(r => {
+          const c = findCandidate(r.study, r.key)
+          return (
+            <li key={`${r.study}/${r.key}`}>
+              <span>
+                <strong>{r.study} {r.key}：</strong>Δ年化 {pp(c.before!.dR)} → {pp(c.dR)}，Δ回撤 {pp(c.before!.dD)} → {pp(c.dD)}
+                {c.before!.status === c.status ? '' : `，${OBJ_STATUS_LABEL[c.before!.status]} → ${OBJ_STATUS_LABEL[c.status]}`}。{r.why}。
+              </span>
+              <Refs ids={[r.study]} />
+            </li>
+          )
+        })}
       </ul>
       <p className="sm-objective__note" data-testid="sm-objective-v22">
         现行宏观攻守 v2.2 正好压在护栏上：按日净值对标普 Δ年化 {pp(v22.dR)}、Δ回撤 {pp(v22.dD)}（按月口径的研究里约少 1.2，越过护栏）。

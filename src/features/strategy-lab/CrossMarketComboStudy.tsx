@@ -1,6 +1,7 @@
 import React from 'react'
 import { TableWrap } from '../../components/ui'
 import data from './data/cross-market-combo.json'
+import RecheckNote from './RecheckNote'
 
 /** L-106 跨市场组合：美股 v2.2 + 港股高股息 + A 股五月卖出（人民币计）。数字来自 docs/research/cross-market-combo-2026-11-30/results.json（export_ui.py 导出，第二实现一致） */
 
@@ -59,6 +60,7 @@ export default function CrossMarketComboStudy(): JSX.Element {
         {data.date} · {data.study} · 预注册 {data.prereg} · C1 {data.gates.C1.verdict}、C2 {data.gates.C2.verdict}
       </p>
       <h3 id="lab-cross-market-combo-title">A 股、港股、美股各拿一块已检验过的策略合在一起，能不能明显少亏？</h3>
+      <RecheckNote id="L-106" />
 
       <div className="ss-cover lab-answer" data-testid="lab-cross-market-combo-answer">
         <p className="ss-cover__summary">

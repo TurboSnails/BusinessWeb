@@ -22,7 +22,7 @@ export default function ObjectivePanel(): JSX.Element {
       </ol>
       <p className="cs-objective__guard" data-testid="cs-objective-guard">
         <strong>现行规则刚好压在护栏线上。</strong>
-        按日算年化少 {Math.abs(v22.dR).toFixed(1)} 个百分点，按月算约少 {MONTHLY_GAP_PP}，已经越线。
+        按日算年化少 {Math.abs(v22.dR).toFixed(1)} 个百分点（扣成本从头重测是 0.9），按月算约少 {MONTHLY_GAP_PP}，已经越线。
         所以别再给它叠任何会少赚的降仓手段：比如再设一道 80% 上限，年化会少 {Math.abs(cap80.dR).toFixed(1)}。
       </p>
       <p className="cs-muted cs-small" data-testid="cs-objective-source">
