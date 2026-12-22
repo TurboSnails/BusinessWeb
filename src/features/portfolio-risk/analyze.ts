@@ -1,4 +1,5 @@
 import { cnCode } from './cnCode'
+import { sumProblem } from './catalog'
 import { byIssuer } from './linked'
 import { isCalendarDate as validDate } from '../../utils/datasetEnvelope'
 import type { Breakdown, Catalog, Coverage, Exposure, Portfolio, Security, Source } from './types'
@@ -50,16 +51,23 @@ export function analyze(portfolio: Portfolio, catalog: Catalog, mergeMarkets = t
     const hw = w(h.value)
     const fund = h.currency === 'USD' ? catalog.funds.get(h.symbol.toUpperCase())
       : h.currency === 'CNY' ? catalog.domestic?.get(cnCode(h.symbol) ?? '') : undefined
+    const code = h.currency === 'CNY' ? cnCode(h.symbol) ?? h.symbol : h.symbol.trim().toUpperCase()
+    const problem = fund ? undefined : catalog.rejected?.get(`${h.currency}:${code}`)
+    if (problem) {
+      unknown += hw
+      cover({ symbol: h.symbol, currency: h.currency, weight: hw, covered: 0, kind: 'rejected', reason: problem })
+      continue
+    }
     if (fund) {
       if (!validDate(fund.asOf)) {
         unknown += hw
-        cover({ symbol: h.symbol, currency: h.currency, weight: hw, covered: 0, kind: 'unknown' })
+        cover({ symbol: h.symbol, currency: h.currency, weight: hw, covered: 0, kind: 'rejected', reason: '持仓日期无效' })
       } else if (fund.asOf > portfolio.asOf) {
         unknown += hw
         cover({ symbol: h.symbol, currency: h.currency, weight: hw, covered: 0, kind: 'future', asOf: fund.asOf })
       } else if (fundWeightSum(fund.members) > 1.00000001) { // 权重和超 1，数据不可信，整只不穿透
         unknown += hw
-        cover({ symbol: h.symbol, currency: h.currency, weight: hw, covered: 0, kind: 'unknown', asOf: fund.asOf })
+        cover({ symbol: h.symbol, currency: h.currency, weight: hw, covered: 0, kind: 'rejected', asOf: fund.asOf, reason: sumProblem(fundWeightSum(fund.members)) })
       } else {
         const members = fund.members.filter(m => Number.isFinite(m.weight) && m.weight > 0)
         const known = Math.min(1, fundWeightSum(members))

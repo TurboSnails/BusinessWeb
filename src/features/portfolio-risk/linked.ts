@@ -1,6 +1,7 @@
 import { isCalendarDate } from '../../utils/datasetEnvelope'
 import { issuerKey } from '../investment-plan/diversification'
 import type { Currency } from '../return-attribution/types'
+import { sumProblem } from './catalog'
 import { cnCode } from './cnCode'
 import { issuerGroups } from './issuers'
 import type { Catalog, Exposure, Fund, Security, Source } from './types'
@@ -20,6 +21,7 @@ function instrument(raw: string, currency: Currency) {
 
 export function extendCatalog(base: Catalog, raw: unknown, detailed=false): Catalog {
   const domestic = new Map<string, Fund>()
+  const rejected = new Map(base.rejected)
   const names = new Map<string, Security>()
   const security: Catalog['security'] = (symbol, currency) => {
     const hit = base.security(symbol, currency)
@@ -32,9 +34,11 @@ export function extendCatalog(base: Catalog, raw: unknown, detailed=false): Cata
   const seen = new Set<string>()
   for (const f of object(raw) && Array.isArray(raw.funds) ? raw.funds : []) {
     if (!object(f) || typeof f.symbol !== 'string' || !/^(15|5[168])\d{4}$/.test(f.symbol)) continue
-    if (seen.has(f.symbol)) { domestic.delete(f.symbol); continue }
+    const reject = (reason: string) => { rejected.set('CNY:' + f.symbol, reason) }
+    if (seen.has(f.symbol)) { domestic.delete(f.symbol); reject('基金清单重复'); continue }
     seen.add(f.symbol)
-    if (!isCalendarDate(f.asOf) || typeof f.name !== 'string' || /中韩|韩国/.test(f.name)
+    if (!isCalendarDate(f.asOf)) { reject('持仓日期无效'); continue }
+    if (typeof f.name !== 'string' || /中韩|韩国/.test(f.name)
       || typeof f.source !== 'string' || !Array.isArray(f.members) || !f.members.length || f.members.length>(detailed?10000:10)) continue
     const {reportedCount,unparsedCount,tailRoundedCount}=f
     if (detailed && (!/-(06-30|12-31)$/.test(f.asOf) ||
@@ -57,7 +61,8 @@ export function extendCatalog(base: Catalog, raw: unknown, detailed=false): Cata
       total += m.weight
       members.push({ security:security(m.symbol,m.currency) ?? {key,name:m.name,symbol:key.slice(3),sector:null}, weight:m.weight })
     }
-    if (members.length !== f.members.length || total>1+1e-10 || total<=0) continue
+    if (members.length !== f.members.length || total<=0) { reject('成分明细无效或重复'); continue }
+    if (total>1+1e-10) { reject(sumProblem(total)); continue }
     const issuers = new Map<string, Fund['members'][number]>()
     for (const row of members) {
       if (!row.weight) continue
@@ -71,7 +76,7 @@ export function extendCatalog(base: Catalog, raw: unknown, detailed=false): Cata
         ? {reportedCount,unparsedCount,tailRoundedCount} : {})})
   }
   for (const f of domestic.values()) for (const m of f.members) names.set(m.security.key,m.security)
-  return { ...base, domestic, security }
+  return { ...base, domestic, rejected, security }
 }
 
 // 先按证券汇总，再按明确的上市关系合并。保留每条路径以便查证和切回证券视图。

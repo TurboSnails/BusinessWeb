@@ -6,8 +6,15 @@ import type { Catalog, Fund, Security } from './types'
 
 const USD_MARKETS = new Set(['us', 'ndx', 'adr'])
 const MARKET_RANK: Record<string, number> = { us: 0, adr: 1, ndx: 2 }
-/** 舍入超额上限（万分之一）：超过则整只基金丢弃；以内则按合计归一。 */
-const SUM_SLACK = 1e-4
+/**
+ * 权重合计允许超出 100% 的上限（0.3%）：以内按合计归一，超过则整只拒绝并记入 rejected。依据：
+ * - 站内存 6 位小数，每只最多差 0.5e-6，504 只最坏合计 0.025%；
+ * - 官方文件自身取整：最粗的只给两位百分数，每只误差在 ±0.005% 内均匀分布（标准差 0.0029%），
+ *   504 只合计的标准差约 0.065%，4 倍约 0.26%。两项相加约 0.29%。
+ * 实测（2026-12-18 清单）：SPY 合计 100.0147%，IYW（两位百分数）100.05%。重复计行、单位错误等通常超出 1% 以上。
+ */
+export const SUM_SLACK = 0.003
+export const sumProblem = (sum: number) => `权重合计 ${(sum * 100).toFixed(2)}%，超过 100%`
 
 const US_TICKER_RE = /^[A-Z][A-Z0-9]{0,9}([.-][A-Z0-9]{1,3})?$/
 const NON_EQUITY_RE =
@@ -155,6 +162,7 @@ export function buildCatalog(etf: unknown, companies: unknown): Catalog {
   }
 
   const funds = new Map<string, Fund>()
+  const rejected = new Map<string, string>()
   const holdings =
     etf && typeof etf === 'object' && (etf as { holdings?: unknown }).holdings && typeof (etf as { holdings: unknown }).holdings === 'object'
       ? ((etf as { holdings: Record<string, unknown> }).holdings)
@@ -166,7 +174,8 @@ export function buildCatalog(etf: unknown, companies: unknown): Catalog {
       // 基金只认原始美元字母代码，不造同指数替代
       if (!symbol || !/^[A-Z][A-Z0-9]{0,9}$/.test(symbol) || !raw || typeof raw !== 'object') continue
       const h = raw as { asOf?: unknown; top?: unknown; all?: unknown }
-      if (typeof h.asOf !== 'string' || !validDate(h.asOf)) continue
+      const reject = (reason: string) => { rejected.set(`USD:${symbol}`, reason) }
+      if (typeof h.asOf !== 'string' || !validDate(h.asOf)) { reject('持仓日期无效'); continue }
 
       const topRows = Array.isArray(h.top) ? parseTop(h.top) : []
       const names = new Map<string, string>()
@@ -183,12 +192,15 @@ export function buildCatalog(etf: unknown, companies: unknown): Catalog {
       } else if (topRows.length > 0) {
         rows = topRows
       } else {
+        // 一行都没有是没取到资料；有行却全部不合格才是数据异常
+        if (Array.isArray(h.top) && h.top.length > 0) reject('成分权重无效')
         continue
       }
-      if (!rows.length || hasDuplicateTickers(rows)) continue
+      if (!rows.length) { reject('成分权重无效'); continue }
+      if (hasDuplicateTickers(rows)) { reject('成分代码重复'); continue }
 
       let sum = rows.reduce((s, r) => s + r.weight, 0)
-      if (sum > 1 + SUM_SLACK) continue
+      if (sum > 1 + SUM_SLACK) { reject(sumProblem(sum)); continue }
       if (sum > 1) {
         rows = rows.map(r => ({ ...r, weight: r.weight / sum }))
         sum = 1
@@ -232,5 +244,5 @@ export function buildCatalog(etf: unknown, companies: unknown): Catalog {
     return undefined
   }
 
-  return { security, funds, sectorAsOf }
+  return { security, funds, rejected, sectorAsOf }
 }

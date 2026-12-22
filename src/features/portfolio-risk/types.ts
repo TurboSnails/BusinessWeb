@@ -14,13 +14,16 @@ export type Catalog = {
   security: (symbol: string, currency: Currency) => Security | undefined
   funds: Map<string, Fund>
   domestic?: Map<string, Fund>
+  /** 有清单但校验不过、不能用来穿透的基金：键为「币种:代码」，值为给读者看的原因 */
+  rejected?: Map<string, string>
   sectorAsOf: string | null
 }
 export type Source = { symbol: string; currency: Currency; viaFund: boolean; weight: number }
 export type Exposure = Security & { weight: number; direct: number; indirect: number; sources: Source[]; listings?: Exposure[]; evidence?: string }
 export type Coverage = Disclosure & {
   symbol: string; currency: Currency; weight: number; covered: number
-  kind: 'full' | 'partial' | 'direct' | 'unknown' | 'future'
+  kind: 'full' | 'partial' | 'direct' | 'unknown' | 'future' | 'rejected'
+  reason?: string
   asOf?: string; count?: number; name?: string; source?: string
 }
 export type Breakdown = {

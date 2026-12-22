@@ -7,7 +7,7 @@ import type { Coverage, Exposure, Portfolio } from './types'
 const labels = { companies: '底层公司', sectors: '行业集中', pair: '两项重合', coverage: '穿透明细' }
 type Tab = keyof typeof labels
 const keyOf = (r: Coverage) => r.currency + ':' + r.symbol
-const coverageLabel = { direct:'直接持有', full:'完整清单', partial:'部分清单', future:'晚于估值日，未采用', unknown:'缺少匹配资料' }
+const coverageLabel = { direct:'直接持有', full:'完整清单', partial:'部分清单', future:'晚于估值日，未采用', unknown:'缺少匹配资料', rejected:'持仓数据异常，未穿透' }
 const label = (c:Exposure) => c.name===c.symbol ? c.symbol : c.name+' · '+c.symbol
 const old = (day:string,asOf:string) => Date.parse(day)-Date.parse(asOf)>30*86400000
 
@@ -142,7 +142,7 @@ function CoverageList({data,asOf,initial}:{data:RiskSummary;asOf:string;initial:
     {onlyGaps && !gaps.length && <p>当前持仓均已穿透。</p>}
     {(onlyGaps?gaps:data.coverage).map(c=><div className="pr-coverage" data-gap={c.weight-c.covered>1e-10} key={keyOf(c)}>
       <span><b>{c.symbol}{c.symbol!=='未识别' && ' · '+c.currency}</b>　{pct(c.weight)}
-        <small>{c.name && <>{c.name} · </>}{coverageLabel[c.kind]}{c.count!==undefined && ' · '+c.count+' 家公司'}
+        <small>{c.name && <>{c.name} · </>}{coverageLabel[c.kind]}{c.reason && ' · '+c.reason}{c.count!==undefined && ' · '+c.count+' 家公司'}
           {c.asOf && <> · <time dateTime={c.asOf}>{c.asOf}</time></>}{c.asOf && old(asOf,c.asOf) && ' · 早于估值日超过 30 天'}</small>
         {c.reportedCount && <small>原表 {c.reportedCount} 项{c.unparsedCount ? ' · 未识别 '+c.unparsedCount+' 项' : ''}{c.tailRoundedCount ? ' · 披露为 0.00% 的 '+c.tailRoundedCount+' 项不估算' : ''}</small>}
         {c.source && c.currency==='USD' && <small><a href={c.source} target="_blank" rel="noopener noreferrer">核对发行人持仓 ↗</a></small>}
@@ -165,8 +165,11 @@ export function RiskReport({data,portfolio,sectorAsOf,separate=false}:{data:Risk
   }
   const [drop,setDrop] = useState(20)
   const largest = data.companies[0], sector = data.sectors[0]
-  const dates = data.coverage.flatMap(c=>c.asOf && c.kind!=='future'?[c.asOf]:[]).sort()
+  const dates = data.coverage.flatMap(c=>c.asOf && c.kind!=='future' && c.kind!=='rejected'?[c.asOf]:[]).sort()
   const lagged = dates.length>0 && old(portfolio.asOf,dates[0])
+  const rejected = data.coverage.filter(c=>c.kind==='rejected').reduce((sum,c)=>sum+c.weight,0)
+  // 数据异常的基金在页面上方单独提示，这里只说其余部分
+  const missing = data.unknown-rejected
   const future = data.coverage.some(c=>c.kind==='future')
   return <>
     <section className="pr-box pr-overview">
@@ -193,8 +196,8 @@ export function RiskReport({data,portfolio,sectorAsOf,separate=false}:{data:Risk
       <div className="pr-note pr-caveat">
         {dates.length>0 && <p>基金持仓日 {dates[0]}{dates.at(-1)!==dates[0] && ' 至 '+dates.at(-1)}{dates.some(d=>d!==portfolio.asOf) && ' · 与估值日有差异，仅作近似估算'}{lagged && ' · 部分清单已超过 30 天'}</p>}
         {future && <p>有基金清单晚于估值日，已排除穿透。</p>}
-        {data.unknown>1e-10 && <p className="pr-gaps"><TriangleAlert size={16} aria-hidden="true"/>
-          <span>还有 <b>{pct(data.unknown)}</b> 未穿透，实际集中度可能更高。</span>
+        {missing>1e-10 && <p className="pr-gaps"><TriangleAlert size={16} aria-hidden="true"/>
+          <span>{rejected>0?'其余持仓还有':'还有'} <b>{pct(missing)}</b> 未穿透，实际集中度可能更高。</span>
           <button onClick={()=>show('coverage','gaps')}>核对来源 ↓</button></p>}
       </div>
     </section>

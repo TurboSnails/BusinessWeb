@@ -1,6 +1,6 @@
 import React from 'react'
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
-import { MemoryRouter, useLocation } from 'react-router-dom'
+import { Link, MemoryRouter, useLocation } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import FinanceNews from './FinanceNews'
 import fixture from '../features/finance-news/__fixtures__/week.sample.json'
@@ -94,6 +94,48 @@ describe('财经热点页', () => {
     act(() => { vi.advanceTimersByTime(300) })
     const params = new URLSearchParams(screen.getByTestId('location').textContent)
     expect(params.get('q')).toBe('美联储 加息')
+  })
+
+  it('搜索框刚出现就输入，不会被首次渲染的收尾动作清空', async () => {
+    // 复现 CI 间歇失败：高负载时，输入会落在「搜索框已进入页面」与「React 执行挂载副作用」之间。
+    // MutationObserver 回调在提交后的微任务里执行，必然早于副作用，每次都能踩中这个窗口。
+    const typed = new Promise<HTMLInputElement>(resolve => {
+      const observer = new MutationObserver(() => {
+        const input = document.querySelector<HTMLInputElement>('input[type="search"]')
+        if (!input) return
+        observer.disconnect()
+        fireEvent.change(input, { target: { value: '美联储 ' } })
+        resolve(input)
+      })
+      observer.observe(document.body, { childList: true, subtree: true })
+    })
+    const env = globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
+    const before = env.IS_REACT_ACT_ENVIRONMENT
+    show()
+    env.IS_REACT_ACT_ENVIRONMENT = false
+    try {
+      const input = await typed
+      await new Promise(resolve => setTimeout(resolve, 20))
+      expect(input.value).toBe('美联储 ')
+    } finally { env.IS_REACT_ACT_ENVIRONMENT = before }
+  })
+
+  it('停顿后关键词写入 URL，输入框里的尾部空格不丢，可接着输入', async () => {
+    show()
+    const input = await screen.findByRole('searchbox', { name: '搜索公司、代码或关键词' })
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+    fireEvent.change(input, { target: { value: '美联储 ' } })
+    act(() => { vi.advanceTimersByTime(300) })
+    expect(new URLSearchParams(screen.getByTestId('location').textContent).get('q')).toBe('美联储')
+    expect(input).toHaveProperty('value', '美联储 ')
+  })
+
+  it('地址里的关键词从外部改变时，输入框跟着变', async () => {
+    render(<MemoryRouter initialEntries={['/invest/news?q=微软']}><FinanceNews /><Link to="/invest/news?q=黄金">换词</Link></MemoryRouter>)
+    const input = await screen.findByRole('searchbox', { name: '搜索公司、代码或关键词' })
+    expect(input).toHaveProperty('value', '微软')
+    fireEvent.click(screen.getByRole('link', { name: '换词' }))
+    expect(input).toHaveProperty('value', '黄金')
   })
 
   it('过期与部分来源失败均显示读者提示', async () => {

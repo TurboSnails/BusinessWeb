@@ -1,4 +1,4 @@
-import { buildCatalog } from './catalog'
+import { buildCatalog, SUM_SLACK } from './catalog'
 import { extendCatalog } from './linked'
 import type { Catalog } from './types'
 
@@ -17,7 +17,7 @@ export function fullCatalog(base:Catalog, raw:unknown, companies:unknown, day:st
     const rows=f.rows
     if (rows.some(r=>!Array.isArray(r)||typeof r[0]!=='string'||typeof r[1]!=='number'||
       !Number.isFinite(r[1])||r[1]<=0||r[1]>1||typeof r[2]!=='string') ||
-      rows.reduce((sum,r)=>sum+r[1],0)>1.0001) continue
+      rows.reduce((sum,r)=>sum+r[1],0)>1+SUM_SLACK) continue
     // 仅在名称同时写明股份类别时处理发行人表中的空格分隔符。
     const all=rows.map(r=>{
       const match=/^([A-Z]{1,5}) ([A-Z])$/.exec(r[0])
@@ -38,5 +38,10 @@ export function fullCatalog(base:Catalog, raw:unknown, companies:unknown, day:st
   const cn=extendCatalog({...base,funds,security},{funds:raw.domestic.funds.filter(
     f=>object(f) && typeof f.asOf==='string' && f.asOf<=day)},true)
   for (const [symbol,f] of cn.domestic??[]) domestic.set(symbol,f)
-  return {...cn,domestic}
+  // 明细合格就用明细；只有摘要与明细都不可用的基金才继续标为数据异常
+  const rejected=new Map([...cn.rejected??[]].filter(([key])=>{
+    const symbol=key.slice(4)
+    return !(key.startsWith('USD:') ? funds : domestic).has(symbol)
+  }))
+  return {...cn,domestic,rejected}
 }

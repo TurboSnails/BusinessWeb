@@ -13,7 +13,7 @@ import {
   ALLOWLIST, applyAllowlist, checkHolidayCoverage, checkRadarScoredStale, checkTabOutputs, checkWorkflows, dispatchDelays, expectedReportPeriod, firesBetween, judgeCollection, judgeDate,
   judgeWorkflow, listScheduledWorkflows, macroRunWarnings, parseCron, radarScoredOverdueDetail, renderMarkdown, runFreshnessCheck, scheduleDelays, US_SCAN_FILES,
 } from './data-freshness-check.mjs'
-import { checkEnvelopes } from './data-freshness-check.mjs'
+import { checkEnvelopes, checkRelease, judgeDeployLag, judgePages } from './data-freshness-check.mjs'
 import { isDatasetEnvelope } from './lib/dataset-envelope.mjs'
 import { envelopeFor, specFor } from './lib/dataset-specs.mjs'
 
@@ -407,7 +407,7 @@ test('Vercel Cron dispatch: vercel.json crons map to workflows, dispatch delays 
 
 test('healthy fixture: no alarm; known source stops are acknowledged, not alarmed', async () => {
   await withRepo(healthyFiles(), async root => {
-    const gh = args => (args[0] === 'api'
+    const gh = args => (args[1]?.includes('/compare/') ? JSON.stringify({ status: 'identical', ahead_by: 0, commits: [] }) : args[0] === 'api'
       ? JSON.stringify([{ path: '.github/workflows/demo.yml', state: 'active', createdAt: '2026-10-01T00:00:00Z' }])
       : JSON.stringify([{ createdAt: '2026-11-13T18:03:00Z', conclusion: 'success', status: 'completed', event: 'schedule', url: 'u' }]))
     const result = await runFreshnessCheck({ root, now: NOW, gh })
@@ -1028,5 +1028,39 @@ test('宏观数据日历巡检看抓取日，不看条目日期', async () => {
     assert.equal(row.status, 'ok')
     const later = await runFreshnessCheck({ root, now: new Date('2026-11-14T16:00:00Z'), skipGh: true })
     assert.equal(later.items.find(i => i.id === 'macroCalendar.fetched').status, 'stale')
+  })
+})
+
+test('发布管线：Pages 连续失败满 3 次才告警，取消与运行中的不计', () => {
+  const run = (hour, conclusion, status = 'completed') => ({ createdAt: `2026-11-14T${hour}:00:00Z`, conclusion, status, url: `u${hour}` })
+  assert.equal(judgePages([run('12', 'success'), run('11', 'failure')]).status, 'ok')
+  assert.equal(judgePages([run('12', null, 'in_progress'), run('11', 'failure'), run('10', 'cancelled'), run('09', 'failure'), run('08', 'success')]).status, 'warn')
+  const down = judgePages([run('12', 'cancelled'), run('11', 'failure'), run('10', 'timed_out'), run('09', 'failure'), run('08', 'success')])
+  assert.equal(down.status, 'stale')
+  assert.match(down.detail, /连续 3 次失败，始于 2026-11-14T09.*上次成功 2026-11-14T08/)
+  assert.match(judgePages([run('11', 'failure'), run('10', 'failure'), run('09', 'failure')]).detail, /至少 3 次/)
+})
+
+test('发布管线：deploy 落后按最早未发布提交的等待时间判断，历史分叉直接告警', () => {
+  const ahead = date => ({ status: 'ahead', ahead_by: 4, commits: [{ commit: { committer: { date } } }] })
+  assert.equal(judgeDeployLag({ status: 'identical' }, NOW).status, 'ok')
+  assert.equal(judgeDeployLag(ahead('2026-11-14T17:30:00Z'), NOW).status, 'ok')
+  const late = judgeDeployLag(ahead('2026-11-14T11:00:00Z'), NOW)
+  assert.equal(late.status, 'stale')
+  assert.match(late.detail, /4 个提交.*12\.5 小时/)
+  assert.equal(judgeDeployLag({ status: 'diverged' }, NOW).status, 'error')
+})
+
+test('发布管线：接口查询失败只提示；故障会进入巡检告警项', async () => {
+  assert.deepEqual(checkRelease(NOW, noGh).map(i => i.status), ['warn', 'warn'])
+  assert.deepEqual(checkRelease(NOW, null), [])
+  await withRepo(healthyFiles(), async root => {
+    const gh = args => {
+      if (args[1].includes('/compare/')) return JSON.stringify({ status: 'ahead', ahead_by: 1, commits: [{ commit: { committer: { date: '2026-11-13T00:00:00Z' } } }] })
+      if (args.includes('pages.yml')) return JSON.stringify(['12', '11', '10'].map(h => ({ createdAt: `2026-11-14T${h}:00:00Z`, conclusion: 'failure', status: 'completed', url: 'u' })))
+      return '[]'
+    }
+    const { alarmIds } = await runFreshnessCheck({ root, now: NOW, gh })
+    assert.deepEqual(alarmIds.filter(id => id.startsWith('release.')), ['release.deploy', 'release.pages'])
   })
 })

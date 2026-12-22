@@ -13,7 +13,13 @@ export function NewsFilters({ filter, onChange, onClear }: {
   const extraActive = filter.asset !== 'all' || filter.signal !== 'all'
   const [moreOpen, setMoreOpen] = useState(extraActive)
   const [query, setQuery] = useState(filter.q)
-  useEffect(() => setQuery(filter.q), [filter.q])
+  // 地址里的关键词变了才同步到输入框；与输入只差首尾空格时（通常就是刚写进地址的那次）保留原样。
+  // 在渲染时比较，不用副作用：副作用在挂载后才执行，会把这之前已输入的内容清空。
+  const [syncedQ, setSyncedQ] = useState(filter.q)
+  if (filter.q !== syncedQ) {
+    setSyncedQ(filter.q)
+    if (filter.q !== query.trim()) setQuery(filter.q)
+  }
   useEffect(() => {
     if (query.trim() === filter.q) return
     const timer = setTimeout(() => onChange({ q: query }), 300)

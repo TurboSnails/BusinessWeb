@@ -67,3 +67,11 @@ it('境内基金同时披露 GOOG 与 GOOGL，分别计入再归到同一公司'
   const cat=extendCatalog(base,{funds:[{...fund,members}]})
   expect(cat.domestic?.get(fund.symbol)?.members.map(m=>[m.security.key,m.weight])).toEqual([['us:GOOGL',0.16]])
 })
+
+it('境内基金清单不合格时写明原因，不静默丢弃',()=>{
+  const why=(patch:object)=>extendCatalog(base,{funds:[{...fund,...patch}]}).rejected?.get('CNY:'+fund.symbol)
+  expect(why({asOf:'2026-02-30'})).toBe('持仓日期无效')
+  expect(why({members:[fund.members[0],fund.members[0]]})).toBe('成分明细无效或重复')
+  expect(why({members:[{...fund.members[0],weight:.6},{...fund.members[0],symbol:'600999',weight:.6}]})).toBe('权重合计 120.00%，超过 100%')
+  expect(why({})).toBeUndefined()
+})
