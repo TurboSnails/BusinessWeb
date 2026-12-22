@@ -35,7 +35,7 @@ export const SITE_UPDATES: readonly SiteUpdate[] = [
     date: '2026-12-22',
     title: '新增 Cerebras（CBRS）档案，持仓公司研究更新到最新财报',
     description: 'CBRS 档案列出客户集中度、现金消耗、解禁和三种情景，证据不足处已注明。台积电、博通、Marvell、Rocket Lab、美国运通、谷歌（两类股共用情景）、微软按最新财报重建情景，原结论留档；Natera 更正毛利率和债务。情景是研究假设，对应 2027 年底，未折现。',
-    href: '/research-notes/us/CBRS',
+    href: '/research-notes/adr/CBRS',
   },
   {
     id: 'fund-lookthrough-fix-2026-12-22',
