@@ -871,3 +871,19 @@
     display: none;
   }
 }
+
+/* 决策信号汇总：来源标签较长时换行，不把结论、方向与依据挤出屏幕 */
+.cd-page .sig-source {
+  white-space: normal;
+}
+
+@media (max-width: 640px) {
+  .cd-page .sig-table tr {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+
+  .cd-page .sig-table th[scope='row'] {
+    min-width: 0;
+    white-space: normal;
+  }
+}

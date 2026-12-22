@@ -75,6 +75,40 @@ describe('companySignals', () => {
     expect(byId(s, 'decision')).toMatchObject({ verdict: '买入', direction: null })
   })
 
+  it('研究早于财报：结论与数字照常显示，不计入方向，也不制造分歧', () => {
+    const why = '研究早于最近财报（财报日 2026-11-17 / 研究日 2026-09-30），更新前仅供参考'
+    const input = { rating: '优先关注', price: 100, scenarios: scen('70', '80'), lynch: { type: '稳健型', attention: '高' }, today: '2026-12-22' }
+    expect(companySignals(input).conflicts).toHaveLength(1)
+    const s = companySignals({ ...input, outdated: { rating: why, scenario: why } })
+    expect(byId(s, 'rating')).toMatchObject({ verdict: '优先关注', direction: null })
+    expect(byId(s, 'scenario')).toMatchObject({ verdict: '基准 -20%', direction: null })
+    expect(byId(s, 'scenario').detail).toContain('基准情景价 80')
+    for (const id of ['rating', 'scenario']) expect(byId(s, id).detail).toContain(why)
+    expect(s.conflicts).toEqual([])
+    expect(s.notes.join()).toContain('可用信号不足：只有林奇分类可参与')
+    // 只有情景过期（评级已由笔记更新）：评级照常计
+    expect(byId(companySignals({ ...input, outdated: { scenario: why } }), 'rating').direction).toBe(1)
+    // 没有可用情景价时不硬加原因
+    expect(byId(companySignals({ rating: '观察', outdated: { scenario: why }, today: '2026-12-22' }), 'scenario').detail).toBe('没有可用的基准情景价')
+  })
+
+  it('可参与信号少于两项时写「可用信号不足」；两项起才说一致或中性', () => {
+    const notes = (over: object) => companySignals({ rating: '未估值', today: '2026-12-22', ...over }).notes.join()
+    expect(notes({})).toContain('可用信号不足：没有信号可参与')
+    expect(notes({ rating: '优先关注' })).toContain('可用信号不足：只有研究评级可参与')
+    expect(notes({ rating: '优先关注' })).not.toMatch(/都偏|没有发现分歧/)
+    const lynch = (attention: string) => ({ lynch: { type: '稳健型', attention } })
+    expect(notes({ rating: '观察', ...lynch('中') })).toContain('都为中性')
+    expect(notes({ rating: '观察', ...lynch('高') })).toContain('只有林奇分类偏积极，其余为中性')
+    expect(notes({ rating: '优先关注', ...lynch('高') })).toContain('都偏积极')
+  })
+
+  it('财报前的回避评级遇到买入决策：仍提示复查，并写明评级是财报前的', () => {
+    const c = companySignals({ rating: '回避', outdated: { rating: 'x' }, decision: { action: 'buy', nextCheck: '2027-01-01', count: 1 }, today: '2026-12-22' }).conflicts
+    expect(c[0]).toContain('财报前的研究评级为回避')
+    expect(c[0]).not.toContain('最新')
+  })
+
   it('买入后评级转为回避时提示复查；方向一致时说明没有分歧', () => {
     expect(companySignals({ rating: '回避', decision: { action: 'buy', nextCheck: '2027-01-01', count: 1 }, today: '2026-10-20' }).conflicts[0]).toContain('最新研究评级为回避')
     const calm = companySignals({ rating: '优先关注', price: 100, scenarios: scen('90', '130'), today: '2026-10-20' })

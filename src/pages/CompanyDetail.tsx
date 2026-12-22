@@ -25,7 +25,7 @@ import { useCandidates } from '../features/candidates/useCandidates'
 import { findCandidate, latestDecision } from '../features/candidates/store'
 import { useToolSources } from '../features/candidates/useToolSources'
 import { companySignals } from '../features/signals/companySignals'
-import { STALE_LABEL, researchDateOf } from '../features/signals/reportFreshness'
+import { outdatedReason, STALE_LABEL, researchDateOf } from '../features/signals/reportFreshness'
 import { useReportDates } from '../features/signals/useReportDates'
 import { autoDcfExclusion } from '../features/dcf/participation'
 import { ReportFreshnessNotice } from '../components/research/HeaderStatus'
@@ -208,13 +208,17 @@ export default function CompanyDetail(): JSX.Element {
   const researchDate = researchDateOf(company.marketRefresh?.originalAsOf ?? company.asOf)
   const scenarioAsOf = researchDate?.date
   const freshness = reportDates.of(company)
-  const staleSuffix = freshness.kind === 'stale' ? ` · ${STALE_LABEL}` : ''
   const researchLabel = researchSourceLabel(scenarioAsOf)
   const firstCoverage = company.researchReport?.startsWith('research/coverage-2026-12-17/')
   const cnRevalued = company.researchReport?.startsWith('research/cn-valuation-2026-12-17/')
   const researchScenarios = company.scenarios ?? scenRowScenarios
   // 页面下方唯一一套情景：专题笔记给了情景价时用笔记三档（与头部情景卡同一套），原研究情景只留一行披露
   const pageScen = resolvePageScenarios({ note, research: researchScenarios, researchAsOf: scenarioAsOf, currency: quoteCurrency || company.marketRefresh?.currency })
+  // 研究早于最近财报：评级与情景各按自己的来源（原研究或专题笔记）判断，过期的只展示、不计方向
+  const outdated = {
+    rating: outdatedReason(freshness, note?.rating ? note.noteDate : undefined),
+    scenario: outdatedReason(freshness, pageScen.source === 'note' ? pageScen.asOf : undefined),
+  }
   const pool = [...company.next, ...company.thesis, ...company.risk, ...activeMetrics.map(([l, v]) => `${l}：${v}`)]
   const pick = (re: RegExp): string | undefined => pool.find(t => re.test(t))
   const dz = company.discipline
@@ -265,6 +269,7 @@ export default function CompanyDetail(): JSX.Element {
     dcf: dcfSummary,
     lynch: lynchInfo && { type: lynchInfo.t, attention: lynchInfo.r, moat: lynchInfo.m ? `护城河财务证据 ${lynchInfo.m.s}/${lynchInfo.m.n} 项通过` : undefined },
     lynchStatus,
+    outdated,
     decision: lastDecision && { action: lastDecision.action, nextCheck: lastDecision.nextCheck, count: candItem?.decisions?.length ?? 0 },
     today: localDay(),
   })
@@ -284,7 +289,7 @@ export default function CompanyDetail(): JSX.Element {
     note,
     companyRating: company.libraryRating ?? company.rating,
   })
-  const modelConflict = scenarioModelConflict({
+  const modelConflict = outdated.scenario ? undefined : scenarioModelConflict({
     bundle: headerBundle,
     // 与信号表 / K 线同一套 pageScen（暂停情景已剥离），勿回读 company.scenarios 极端存档
     research: pickScenarioTriple(pageScen.scenarios, null, quoteCurrency || company.marketRefresh?.currency),
@@ -298,7 +303,7 @@ export default function CompanyDetail(): JSX.Element {
   const refreshedQuote = company.marketRefresh?.tradability === 'unverified' ? undefined : company.marketRefresh
   const reliability = company.valuation ? valuationReliability(company.valuation, refreshedQuote) : null
   const draft = typeof window !== 'undefined' ? loadDraft() : null
-  // 与信号汇总同一条规则：自动 DCF 不参与时，对账表仍列出但不计权、不算方向
+  // 与信号汇总同一条规则：自动 DCF 不参与、或研究三情景早于财报时，对账表仍列出但不计权、不算方向
   const dcfExcluded = autoDcfExclusion(dcfSummary)
   const valuationReconcile = reconcileValuations(
     companyValuationSources({
@@ -313,12 +318,19 @@ export default function CompanyDetail(): JSX.Element {
       dcfRecord: progress.dcf ? { price: progress.dcf.price, currency: progress.dcf.currency, savedAt: progress.dcf.savedAt } : undefined,
       workbench: progress.valuation,
       draft,
-    }).map(s => (s.kind === 'dcf-auto' && dcfExcluded ? { ...s, unreliable: `不参与（${dcfExcluded.short}）` } : s)),
+    }).map(s => (
+      s.kind === 'dcf-auto' && dcfExcluded ? { ...s, unreliable: `不参与（${dcfExcluded.short}）` }
+        : (s.kind === 'research-scenarios' || s.kind === 'note-scenarios') && outdated.scenario ? { ...s, unreliable: `不参与（${outdated.scenario}）` }
+          : s)),
     { price, currency: quoteCurrency || company.marketRefresh?.currency || company.valuation?.currency || null, today },
   )
   const reconcileConflict = valuationReconcile.grade === 'conflict' || valuationReconcile.grade === 'wide'
     ? valuationReconcile.summary
     : undefined
+
+  // 公司库评级早于财报时，与主题研究库的倾向不同只作披露，不算分歧
+  const themeConflict = ratingConflict(rating, themeRating)?.message
+  const signalDisclosures = [pageScen.originalLine, outdated.rating && themeConflict && `${themeConflict}；公司库评级早于最近财报，不计入信号分歧`].filter((x): x is string => !!x)
 
   return scrubMissing(
     <Page variant="reading" className="rn-page cd-page">
@@ -385,7 +397,7 @@ export default function CompanyDetail(): JSX.Element {
           <section id="cd-group-conclusion" className="cd-group cd-group--conclusion" data-cd-group data-cd-title="研究结论" aria-labelledby="cd-group-conclusion-title">
           <h2 id="cd-group-conclusion-title" className="cd-group__title">研究结论</h2>
           <div id="cd-signals" data-cd-title="决策信号汇总">
-            <SignalSummary summary={signals} sources={{ rating: `评级依据：${note?.rating ? noteSourceLabel(note) : researchLabel}${staleSuffix}`, scenario: `${pageScen.label}${staleSuffix}` }} disclosures={pageScen.originalLine ? [pageScen.originalLine] : undefined} extraConflicts={[modelConflict, reconcileConflict, ratingConflict(rating, themeRating)?.message].filter((x): x is string => !!x)} stage={researchStage(company)} own={ownStage(!!lastDecision, !!(progress.dcf || progress.valuation))} />
+            <SignalSummary summary={signals} sources={{ rating: `评级依据：${note?.rating ? noteSourceLabel(note) : researchLabel}${outdated.rating ? ` · ${STALE_LABEL}` : ''}`, scenario: `${pageScen.label}${outdated.scenario ? ` · ${STALE_LABEL}` : ''}` }} disclosures={signalDisclosures} extraConflicts={[modelConflict, reconcileConflict, outdated.rating ? undefined : themeConflict].filter((x): x is string => !!x)} stage={researchStage(company)} own={ownStage(!!lastDecision, !!(progress.dcf || progress.valuation))} />
           </div>
           <ResearchNotice />
           {(company.market === 'us' || company.market === 'cn' || company.market === 'hk' || company.market === 'adr') && (company.researchReport || company.metrics.some(([key]) => key === '圆桌复核日期')) && (
@@ -588,7 +600,7 @@ export default function CompanyDetail(): JSX.Element {
               market: company.market,
               anchor: { price, date: priceAge?.date, days: priceAge?.days, stale: priceAge?.stale, currency: company.marketRefresh?.currency },
               scenarios: pageScen.scenarios,
-              scenarioSource: pageScen.label,
+              scenarioSource: `${pageScen.label}${outdated.scenario ? ' · 财报前' : ''}`,
               dcf: dcfSummary,
             }}
           />

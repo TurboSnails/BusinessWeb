@@ -3,7 +3,7 @@
 import type { CompanyValuation } from '../../features/company-valuation/model'
 import type { DcfSummary } from '../../features/dcf/filter'
 import { autoDcfExclusion } from '../../features/dcf/participation'
-import type { ReportFreshness } from '../../features/signals/reportFreshness'
+import { outdatedReason, type ReportFreshness } from '../../features/signals/reportFreshness'
 import { formatMoneyAmount, pickScenarioTriple, type HeaderScenarioBundle, type PageScenarioSet, type ParsedScenario } from './scenarioPrices'
 
 export type ValuationRoleKind = 'adopted' | 'pending' | 'expired' | 'reference' | 'excluded' | 'own'
@@ -51,12 +51,12 @@ export function valuationRoles(input: {
   const { bundle, valuation, page, price, currency, dcf, freshness } = input
   const out: ValuationRole[] = []
   // 专题笔记晚于财报时，笔记本身是新的，但原研究仍早于财报
-  const researchOutdated = freshness.kind === 'stale' || freshness.kind === 'note'
+  const researchOutdated = !!outdatedReason(freshness)
   const bundleBase = bundle.triple.base?.parsed
   const head = { label: bundle.sourceLabel, base: bundleBase && bundle.triple.base?.display, gap: gapText(pointOf(bundleBase), bundle.price) }
   if (bundle.source === 'note') {
     out.push({ key: 'note', role: freshness.kind === 'stale' ? 'expired' : 'adopted', ...head,
-      note: !bundleBase ? '只给评级，不给情景价' : freshness.kind === 'stale' ? '笔记早于最近财报，页首暂时仍显示它' : '页首、决策信号和 K 线都用这套' })
+      note: !bundleBase ? '只给评级，不给情景价' : freshness.kind === 'stale' ? '笔记早于最近财报，只作参考，不计入信号方向' : '页首、决策信号和 K 线都用这套' })
   } else if (bundle.source === 'valuation') {
     out.push({ key: 'valuation', role: 'adopted', ...head, note: valuationNote(valuation, researchOutdated) })
   } else if (bundle.source === 'valuation-unreliable') {
@@ -71,7 +71,7 @@ export function valuationRoles(input: {
     out.push({
       key: 'research', role: researchOutdated ? 'expired' : only ? 'adopted' : 'reference',
       label: page.label, base: research.display, gap: gapText(researchValue, price),
-      note: `${researchOutdated ? '没有纳入最近财报；' : ''}${only ? '页首、决策信号和 K 线' : '决策信号和 K 线'}${researchOutdated ? '暂时仍按它计算' : '按它计算'}`,
+      note: researchOutdated ? '没有纳入最近财报；只作参考，不计入信号方向' : `${only ? '页首、' : ''}决策信号和 K 线按它计算`,
     })
   }
 

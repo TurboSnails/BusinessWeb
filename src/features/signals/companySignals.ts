@@ -31,6 +31,8 @@ export interface SignalInput {
   /** 林奇数据加载态：与 lynch 缺失配合，区分加载中 / 失败 / 未覆盖 */
   lynchStatus?: 'loading' | 'failed' | 'ready'
   decision?: { action: DecisionAction; nextCheck: string; count: number }
+  /** 研究早于最近财报的原因（reportFreshness 的 outdatedReason）：结论与数字照常显示，但不计入方向 */
+  outdated?: { rating?: string; scenario?: string }
   today: string
 }
 export interface SignalSummary { signals: Signal[]; conflicts: string[]; notes: string[] }
@@ -114,10 +116,20 @@ function lynchSignal(lynch: SignalInput['lynch'], status: SignalInput['lynchStat
   }
 }
 
+const withOutdated = (s: Signal, reason: string | undefined): Signal =>
+  reason ? { ...s, direction: null, detail: `${s.detail}；不参与方向：${reason}` } : s
+
 const NAMES: Record<Signal['id'], string> = { rating: '研究评级', scenario: '三情景', dcf: 'DCF', lynch: '林奇分类', decision: '我的决策' }
 
 export function companySignals(input: SignalInput): SignalSummary {
-  const signals = [ratingSignal(input.rating, input.ratingNote), scenarioSignal(input), dcfSignal(input.dcf), lynchSignal(input.lynch, input.lynchStatus)]
+  const scenario = scenarioSignal(input)
+  const signals = [
+    withOutdated(ratingSignal(input.rating, input.ratingNote), input.outdated?.rating),
+    // 本来就没有可用情景价时保留原说明
+    scenario.direction === null ? scenario : withOutdated(scenario, input.outdated?.scenario),
+    dcfSignal(input.dcf),
+    lynchSignal(input.lynch, input.lynchStatus),
+  ]
   const d = input.decision
   if (d) signals.push({ id: 'decision', label: '我的决策', verdict: DECISION_ACTIONS[d.action], detail: `${d.count} 个版本；下次检查 ${d.nextCheck}`, direction: null })
 
@@ -126,12 +138,18 @@ export function companySignals(input: SignalInput): SignalSummary {
   const conflicts: string[] = []
   if (positive.length && negative.length) conflicts.push(`${positive.join('、')}偏积极，而${negative.join('、')}偏谨慎：先弄清是模型假设、数据时点还是研究结论不同，再决定是否行动。`)
   const bucket = ratingBucket(input.rating)
-  if (d && (d.action === 'buy' || d.action === 'plan-buy' || d.action === 'adjust') && bucket === '回避') conflicts.push(`你最近的决策是「${DECISION_ACTIONS[d.action]}」，但最新研究评级为回避：按决策记录复查证伪条件。`)
+  if (d && (d.action === 'buy' || d.action === 'plan-buy' || d.action === 'adjust') && bucket === '回避') conflicts.push(`你最近的决策是「${DECISION_ACTIONS[d.action]}」，但${input.outdated?.rating ? '财报前的' : '最新'}研究评级为回避：按决策记录复查证伪条件。`)
 
   const notes: string[] = []
   if (input.priceStale) notes.push(`价格锚点${input.priceDate ? ` ${input.priceDate}` : ''}已过期，情景比较仍按旧价；本人 DCF 不据此产生当前方向。`)
   if (d && d.nextCheck <= input.today) notes.push(`决策记录的检查日 ${d.nextCheck} 已到，请到候选池复查。`)
-  if (!positive.length && !negative.length && !conflicts.length) notes.push('可比较的信号不足或都为中性，没有明显方向。')
-  else if (!conflicts.length) notes.push(positive.length ? '有方向的信号都偏积极，没有发现分歧；仍需核对数据时点与假设。' : '有方向的信号都偏谨慎，没有发现分歧。')
+  // 至少两项参与才谈得上一致或分歧
+  const usable = signals.filter(s => s.direction !== null).map(s => NAMES[s.id])
+  const leaning = [...positive, ...negative]
+  if (usable.length < 2) notes.push(`可用信号不足：${usable.length ? `只有${usable[0]}可参与` : '没有信号可参与'}，得不出一致或分歧的结论。`)
+  else if (conflicts.length) return { signals, conflicts, notes }
+  else if (!leaning.length) notes.push('可比较的信号都为中性，没有明显方向。')
+  else if (leaning.length === 1) notes.push(`只有${leaning[0]}${positive.length ? '偏积极' : '偏谨慎'}，其余为中性，没有发现分歧。`)
+  else notes.push(positive.length ? '有方向的信号都偏积极，没有发现分歧；仍需核对数据时点与假设。' : '有方向的信号都偏谨慎，没有发现分歧。')
   return { signals, conflicts, notes }
 }

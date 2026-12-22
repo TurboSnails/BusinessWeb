@@ -60,7 +60,7 @@ export default function SignalSummary({ summary, stage, own, sources, extraConfl
       {conflicts.map(c => <Callout key={c} tone="warn" title="信号分歧" className="sig-callout">{c}</Callout>)}
       {notes.map(n => <p key={n} className="rn-footnote">{n}</p>)}
       {(disclosures ?? []).filter(Boolean).map(d => <p key={d} className="rn-footnote sig-disclosure">{d}</p>)}
-      <p className="rn-footnote">方向按固定规则判断：基准情景涨幅 ≥15%、DCF 安全边际 ≥20% 记为偏积极；基准情景低于现价 5% 以上、DCF 安全边际低于 −10% 记为偏谨慎；林奇分类看同类内关注度。自动 DCF 的合理价低于现价一半、高于现价 2 倍或可信度低时不参与；其他信号数据缺失时也不参与。汇总只帮助发现分歧，不是买卖建议。</p>
+      <p className="rn-footnote">方向按固定规则判断：基准情景涨幅 ≥15%、DCF 安全边际 ≥20% 记为偏积极；基准情景低于现价 5% 以上、DCF 安全边际低于 −10% 记为偏谨慎；林奇分类看同类内关注度。自动 DCF 的合理价低于现价一半、高于现价 2 倍或可信度低时不参与；研究评级、三情景早于最近财报时只作参考、不参与；其他信号数据缺失时也不参与。汇总只帮助发现分歧，不是买卖建议。</p>
     </Card>
   )
 }
