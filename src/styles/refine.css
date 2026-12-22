@@ -19,6 +19,12 @@
   --rf-up-wash: rgb(166 58 43 / 8%);
   --rf-down-wash: rgb(31 122 80 / 8%);
   --rf-hero-accent: #E6CD9A;
+  --rf-hero-text: #F3EFE6;
+  --rf-hero-sub: #A9B5AF;
+  --rf-hero-line: rgb(255 255 255 / 8%);
+  --rf-hero-track: rgb(255 255 255 / 12%);
+  --rf-hero-qqq: #8FB8A8;
+  --rf-hero-spy: #8A9891;
   --rf-shadow: 0 1px 2px rgb(23 33 29 / 4%), 0 14px 34px -20px rgb(23 33 29 / 25%);
   color: var(--rf-text);
   font-variant-numeric: tabular-nums;
@@ -40,7 +46,7 @@
 
 /* 重点块 */
 .rf-hero {
-  position: relative; overflow: hidden; border-radius: 20px; color: #F3EFE6;
+  position: relative; overflow: hidden; border-radius: 20px; color: var(--rf-hero-text);
   background:
     radial-gradient(90% 120% at 100% 0, rgb(201 169 110 / 20%), transparent 55%),
     radial-gradient(70% 90% at 0 100%, rgb(46 107 87 / 20%), transparent 60%),
@@ -48,7 +54,7 @@
   box-shadow: 0 24px 50px -28px rgb(13 23 20 / 80%);
 }
 .rf-hero__body { padding: 28px 30px 24px; }
-.rf-hero .rf-sub { color: #A9B5AF; }
+.rf-hero .rf-sub { color: var(--rf-hero-sub); }
 .rf-hero .rf-link, .rf-hero .rf-icon { color: var(--rf-hero-accent); }
 .rf-hero__title { margin: 6px 0 8px; font-family: var(--font-serif); font-size: 26px; font-weight: 700; line-height: 1.4; }
 .rf-hero__text { margin: 0; color: #D5DBD6; }
@@ -57,15 +63,18 @@
 .rf-hero__big small { color: #C9A96E; font-size: .47em; letter-spacing: -.01em; }
 .rf-hero__big--mid { font-size: 40px; }
 /* 重点块底部的指标格 */
-.rf-hero__cells { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid rgb(255 255 255 / 8%); }
+.rf-hero__cells { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--rf-hero-line); }
 .rf-hero__cells > * { padding: 14px 12px 18px 30px; }
-.rf-hero__cells > * + * { padding-left: 18px; border-left: 1px solid rgb(255 255 255 / 8%); }
+.rf-hero__cells > * + * { padding-left: 18px; border-left: 1px solid var(--rf-hero-line); }
 
 /* 面板 */
 .rf-panel { overflow: hidden; border-radius: 16px; background: var(--bg-card); box-shadow: var(--rf-shadow); }
 .rf-panel--pad { padding: 20px 22px; }
 .rf-panel__head { display: flex; align-items: center; gap: 9px; margin-bottom: 14px; font-size: 15px; font-weight: 600; }
 .rf-panel__head > .rf-sub:last-child { margin-left: auto; font-weight: 400; }
+/* 行式面板的标题栏：左标题右说明，下面直接接 .rf-row */
+.rf-panel__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 14px 22px; font-size: 16px; font-weight: 600; }
+.rf-panel__bar > .rf-sub { font-weight: 400; }
 .rf-grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 
 /* 指标、涨跌、标签 */
@@ -123,6 +132,7 @@ details[open] > summary .rf-chevron { transform: rotate(90deg); }
   .rf-tab { padding: 0 14px; }
   .rf-row { padding: 14px 16px; }
   .rf-panel--pad { padding: 18px 16px; }
+  .rf-panel__bar { padding: 14px 16px; }
   .rf-fold > summary { padding: 16px; }
   .rf-fold__body { padding: 0 16px 16px; }
 }
