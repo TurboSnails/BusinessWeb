@@ -30,19 +30,32 @@ afterEach(() => { cleanup(); vi.clearAllMocks(); vi.useRealTimers() })
 describe('HomeMarket', () => {
   it('标题与固定入口', async () => {
     mount()
-    expect(screen.getByRole('heading', { level: 2 }).textContent).toContain('投资决策仪表盘')
+    expect(screen.getByRole('heading', { level: 2, name: '投资决策仪表盘' })).toBeTruthy()
     expect(screen.getByRole('link', { name: /投资决策仪表盘/ }).getAttribute('href')).toBe('/invest/dashboard')
-    fireEvent.click(screen.getByRole('button', { name: 'A股' }))
+    fireEvent.click(screen.getByRole('tab', { name: 'A股' }))
     expect(screen.getByRole('link', { name: /投资决策仪表盘/ }).getAttribute('href')).toBe('/invest/dashboard?market=cn')
-    fireEvent.click(screen.getByRole('button', { name: 'QQQ' }))
+    fireEvent.click(screen.getByRole('tab', { name: 'QQQ' }))
     expect(screen.getByRole('link', { name: /投资决策仪表盘/ }).getAttribute('href')).toBe('/invest/dashboard?market=us&etf=qqq')
-    fireEvent.click(screen.getByRole('button', { name: 'SPY' }))
+    fireEvent.click(screen.getByRole('tab', { name: 'SPY' }))
     expect(screen.getByRole('link', { name: /全球对照/ }).getAttribute('href')).toBe('/invest/dashboard?market=global')
     expect(screen.getByRole('link', { name: /综合策略/ }).getAttribute('href')).toBe('/invest/strategy')
     expect(screen.getByRole('link', { name: /策略失效监测/ }).getAttribute('href')).toBe('/invest/strategy-health')
     expect(screen.getByRole('link', { name: /宏观攻守 · 美国/ }).getAttribute('href')).toBe('/invest/macro-posture?market=us')
     expect(screen.getByRole('link', { name: /美银临界压力信号（复刻）/ }).getAttribute('href')).toContain('view=stress')
     await waitFor(() => expect(screen.getAllByRole('listitem')).toHaveLength(6))
+  })
+
+  it('市场标签页支持左右键与首尾键，焦点跟随选中项', async () => {
+    mount()
+    const spy = screen.getByRole('tab', { name: 'SPY' })
+    spy.focus()
+    fireEvent.keyDown(spy, { key: 'ArrowRight' })
+    expect(document.activeElement).toBe(screen.getByRole('tab', { name: 'QQQ', selected: true }))
+    fireEvent.keyDown(document.activeElement!, { key: 'End' })
+    expect(document.activeElement).toBe(screen.getByRole('tab', { name: '港股', selected: true }))
+    fireEvent.keyDown(document.activeElement!, { key: 'ArrowRight' })
+    expect(document.activeElement).toBe(screen.getByRole('tab', { name: 'SPY', selected: true }))
+    expect(screen.getByRole('tabpanel', { name: 'SPY' })).toBeTruthy()
   })
 
   it('六维读数带日期并可点进专题', async () => {
@@ -58,7 +71,7 @@ describe('HomeMarket', () => {
     load.mockResolvedValueOnce([data])
     render(<MemoryRouter initialEntries={['/invest?market=qqq']}><HomeMarket/></MemoryRouter>)
     expect(await screen.findByText(/较上周 \+1.5/)).toBeTruthy()
-    expect(screen.getByRole('button',{name:'QQQ'}).getAttribute('aria-pressed')).toBe('true')
+    expect(screen.getByRole('tab', { name: 'QQQ' }).getAttribute('aria-selected')).toBe('true')
   })
 
   it('过期读数标待更新', async () => {
@@ -79,13 +92,13 @@ describe('HomeMarket', () => {
     let slow!: (b: Board[]) => void
     load.mockImplementationOnce(() => new Promise(r => { slow = r }))
     mount()
-    fireEvent.click(screen.getByRole('button', { name: 'QQQ' }))
+    fireEvent.click(screen.getByRole('tab', { name: 'QQQ' }))
     await waitFor(() => expect(screen.getByRole('list').getAttribute('aria-label')).toContain('QQQ'))
     slow([board('us', '旧SPY估值')])
     await tick()
     expect(screen.queryByText(/旧SPY估值/)).toBeNull()
     expect(screen.getByText(/qqq估值/)).toBeTruthy()
-    expect(screen.getByRole('button', { name: 'QQQ' }).getAttribute('aria-pressed')).toBe('true')
+    expect(screen.getByRole('tab', { name: 'QQQ' }).getAttribute('aria-selected')).toBe('true')
   })
 
   it('宏观攻守失败可重试', async () => {
@@ -147,7 +160,7 @@ describe('HomeMarket', () => {
     fireEvent.click(screen.getByRole('button', { name: '关闭' }))
     fireEvent.click(screen.getByRole('button', { name: '需关注 1' }))
     expect(screen.getByText('估值偏高')).toBeTruthy()
-    fireEvent.click(screen.getByRole('button', { name: 'A股' }))
+    fireEvent.click(screen.getByRole('tab', { name: 'A股' }))
     await waitFor(() => expect(screen.getAllByRole('listitem')).toHaveLength(6))
     expect(screen.getByRole('button', { name: '全部 6' }).getAttribute('aria-pressed')).toBe('true')
   })

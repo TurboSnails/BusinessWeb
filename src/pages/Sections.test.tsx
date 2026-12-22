@@ -38,31 +38,35 @@ afterEach(cleanup)
 const open = (url = '/invest') => render(<MemoryRouter initialEntries={[url]}><InvestHub /></MemoryRouter>)
 
 describe('InvestHub', () => {
-  it('首页先展示个人工具再展示市场，作者组合置后，搜索不加载市场区', () => {
+  it('首屏是今天的事与持仓概况，接着市场、个人工具、仓位规则，作者组合置后，搜索不加载市场区', () => {
     const { container } = open()
     const market = container.querySelector('#invest-mandate')!
     const personal = container.querySelector('#invest-personal')!
     const portfolio = container.querySelector('#invest-portfolio')!
-    expect(personal.compareDocumentPosition(market) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
-    expect(market.compareDocumentPosition(portfolio) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    const order = [container.querySelector('.rf-hero')!, screen.getByRole('navigation', { name: '投资分类' }),
+      container.querySelector('.hm-panel')!, personal, container.querySelector('#invest-position-rules')!, portfolio]
+    order.slice(1).forEach((el, i) => expect(order[i].compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING, String(i)).toBeTruthy())
+    expect(container.querySelectorAll('.rf-hero')).toHaveLength(1)
+    expect(screen.getByRole('link', { name: '打开每日决策' }).getAttribute('href')).toBe('/invest/daily')
     expect(market.querySelector('a[href="/invest/dashboard"]')).toBeTruthy()
     expect(market.querySelector('a[href="/invest/strategy"]')).toBeTruthy()
     expect(personal.querySelector('details')).toBeNull()
     expect(screen.getByText('我的持仓').closest('a')?.getAttribute('href')).toBe('/invest/returns')
     expect(screen.getByText('作者模拟持仓').closest('a')?.getAttribute('href')).toBe('/invest/my-plan')
-    expect(screen.getByText('策略失效监测 ↗').closest('a')?.getAttribute('href')).toBe('/invest/strategy-health')
-    expect(screen.getByText('组合底层风险 ↗').closest('a')?.getAttribute('href')).toBe('/invest/portfolio-risk')
+    expect(screen.getByText('策略失效监测').closest('a')?.getAttribute('href')).toBe('/invest/strategy-health')
+    expect(screen.getByText('组合底层风险').closest('a')?.getAttribute('href')).toBe('/invest/portfolio-risk')
     expect(screen.getByText('财报验证').closest('a')?.getAttribute('href')).toBe('/invest/decision-quality')
     expect(screen.queryByText('因子实验室')).toBeNull()
     fireEvent.change(screen.getByRole('searchbox'), {target:{value:'财报验证'}})
     expect(container.querySelector('#invest-mandate')).toBeNull()
+    expect(container.querySelector('.rf-hero')).toBeNull()
     expect(container.querySelector('.inv-list--results a[href="/invest/decision-quality"]')).toBeTruthy()
   })
 
   it('持仓分组可直接到仓位规则和个人工具，保留选定的市场', () => {
     const { container } = open('/invest?section=plan&market=cn')
     const nav = within(screen.getByRole('navigation', { name: '持仓与风控分组导航' }))
-    expect(nav.getAllByRole('link').map(a => a.textContent)).toEqual(['我的投资', '市场信号', '仓位规则', '作者示例'])
+    expect(nav.getAllByRole('link').map(a => a.textContent)).toEqual(['市场信号', '我的投资', '仓位规则', '作者示例'])
     const link = nav.getByRole('link', { name: '仓位规则' })
     expect(link.getAttribute('href')).toBe('/invest?section=plan&market=cn#invest-position-rules')
     fireEvent.click(link)

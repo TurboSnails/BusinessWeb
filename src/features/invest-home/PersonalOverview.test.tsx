@@ -21,7 +21,7 @@ vi.mock('../decision-quality/useReports',async orig=>{
 })
 
 function mount(candidates:ReadResult={status:'empty'}) {
-  return render(<MemoryRouter><PersonalOverview candidates={candidates}><div>市场</div></PersonalOverview></MemoryRouter>)
+  return render(<MemoryRouter><PersonalOverview candidates={candidates}/></MemoryRouter>)
 }
 const link = (name:string|RegExp) => screen.getByRole('link',{name}).getAttribute('href')
 beforeEach(()=>{
@@ -96,11 +96,4 @@ it('持仓占总资产，期末与基准同窗，不泄露金额，过期提示�
   expect(link('我的持仓')).toBe('/invest/returns#positions')
   expect(link('收益归因')).toBe('/invest/returns#performance')
   expect(link('更新估值')).toBe('/invest/returns')
-})
-
-it('「我的投资」排在市场看板之前',()=>{
-  const {container}=mount()
-  const personal=container.querySelector('#invest-personal')!
-  const market=screen.getByText('市场')
-  expect(personal.compareDocumentPosition(market) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
 })

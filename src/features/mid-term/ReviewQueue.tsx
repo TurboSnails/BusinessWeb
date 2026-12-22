@@ -24,14 +24,14 @@ export function ReviewQueue({ monitor, topic, term, clear }: Props) {
   const visible = group.filter(r => !kind || kind === r.alert.kind)
   return <div className="review-queue">
     <div className="queue-head">
-      <div role="group" aria-label="复核状态">
+      <div className="rf-seg" role="group" aria-label="复核状态">
         <button aria-pressed={!done} onClick={() => { setDone(false); setKind('') }}>待复核 {open}</button>
         <button aria-pressed={done} onClick={() => { setDone(true); setKind('') }}>已处理 {rows.length - open}</button>
       </div>
       <small>检查于 {data.day} <button onClick={refresh}>刷新</button></small>
     </div>
     {(status || data.missing.length > 0) && <p role="alert">{status} {data.missing.length > 0 && '行情沿用或滞后 · ' + data.missing.join('、')}</p>}
-    <div className="queue-types" role="group" aria-label="复核原因">
+    <div className="rf-seg queue-types" role="group" aria-label="复核原因">
       <button aria-pressed={!kind} onClick={() => setKind('')}>全部 <b>{group.length}</b></button>
       {Object.entries(kinds).map(([id, text]) => <button key={id} data-kind={id} aria-pressed={kind === id} onClick={() => setKind(id)}>
         {text} <b>{group.filter(r => r.alert.kind === id).length}</b>
@@ -42,7 +42,7 @@ export function ReviewQueue({ monitor, topic, term, clear }: Props) {
       {topic || term || kind ? <>没有匹配的提醒。<button onClick={() => { setKind(''); clear() }}>清空筛选</button></> :
         done ? '还没有已处理的提醒。' : '本次检查没有待复核事项。'}
     </div>}
-    {visible.map(({ alert: a, theme, company }) => {
+    {visible.length > 0 && <div className="rf-panel queue-list">{visible.map(({ alert: a, theme, company }) => {
       const url = a.source.startsWith('https://') ? a.source :
         ['earnings-track.json','corporate-actions.json','kpl-disclosure.json'].includes(a.source) ? dataJsonUrl(a.source) : ''
       return <article className="queue-row" key={a.id} data-kind={a.kind}>
@@ -56,7 +56,7 @@ export function ReviewQueue({ monitor, topic, term, clear }: Props) {
         </div>
         <button onClick={() => toggle(a.id)}>{done ? '恢复待复核' : '标记已处理'}</button>
       </article>
-    })}
+    })}</div>}
     <details className="topic-note">
       <summary>检查范围与数据日期</summary>
       <p>每天随财报日历更新，以 {data.baseline} 的评级为起点。{data.models} 条估值模型按主上市地日末报价检查 2∶1 价格线、基准价与悲观价。距悲观价不足或等于 5% 时提示模型风险，已知拆并股暂停比较。</p>
