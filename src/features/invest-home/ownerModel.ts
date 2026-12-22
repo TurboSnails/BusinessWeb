@@ -44,6 +44,9 @@ function seatsOf(holdings: ProfitRow[]): Seat[] {
   }).sort((a, b) => Math.abs(b.drift) - Math.abs(a.drift))
 }
 
+/** 超过单仓上限的仓位，顶部卡片如实列出 */
+export const overCap = (seats: Seat[]) => seats.filter(seat => seat.actual > SEAT_CAP_PCT + CAP_TOLERANCE)
+
 export function ownerBook(marks: OwnerMarks | undefined, now = new Date()): OwnerBook {
   const none = { daily: null, cumulative: null, seats: [], over: [] }
   if (!marks) return { ...none, status: 'missing', label: '' }
@@ -56,7 +59,7 @@ export function ownerBook(marks: OwnerMarks | undefined, now = new Date()): Owne
   return {
     status: dayDiff(marks.asOf.slice(0, 10), nyClock(now).date) > STALE_DAYS ? 'stale' : 'ready', label: marks.label,
     daily: sumProfit(holdings, 'daily'), cumulative: sumProfit(holdings, 'cumulative'),
-    seats, over: seats.filter(seat => seat.actual > SEAT_CAP_PCT + CAP_TOLERANCE),
+    seats, over: overCap(seats),
   }
 }
 
@@ -111,9 +114,16 @@ export function ownerTasks({ book, calendar, reports, monthEnd, cap = 100, track
   if (book.status === 'missing') tasks.push({ title: '模拟组合行情缺失', note: '暂不判断盈亏和仓位偏离。', to: seats, tone: 'unknown' })
   if (book.status === 'stale') tasks.push({ title: '模拟组合行情已过期', note: book.label + '，仅供回看。', to: seats, tone: 'unknown' })
   if (book.status === 'ready') {
-    if (book.over.length) tasks.push({
-      title: `模拟组合 · ${book.over.length} 个仓位超过 ${SEAT_CAP_PCT}% 上限`,
-      note: book.over.map(s => `${s.label} ${s.actual.toFixed(2)}%`).join('、'), to: seats, tone: 'watch',
+    // 第一档目标就是上限，价格稍涨便会超过：偏离没到提示线的只作关注，不算待复核
+    const list = (rows: Seat[]) => rows.map(s => `${s.label} ${s.actual.toFixed(2)}%`).join('、')
+    const breached = book.over.filter(s => s.drift >= DRIFT_ALERT)
+    const slight = book.over.filter(s => s.drift < DRIFT_ALERT)
+    if (breached.length) tasks.push({
+      title: `模拟组合 · ${breached.length} 个仓位超过 ${SEAT_CAP_PCT}% 上限`, note: list(breached), to: seats, tone: 'watch',
+    })
+    if (slight.length) tasks.push({
+      title: `模拟组合 · ${slight.length} 个仓位略高于 ${SEAT_CAP_PCT}% 上限`,
+      note: `${list(slight)}。略高于 ${SEAT_CAP_PCT}% 上限，属价格波动，加仓前先核对。`, to: seats, tone: 'info',
     })
     const drifted = book.seats.filter(s => Math.abs(s.drift) >= DRIFT_ALERT && !book.over.includes(s))
     if (drifted.length) tasks.push({

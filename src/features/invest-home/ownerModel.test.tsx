@@ -12,7 +12,7 @@ import { emptyLedger } from '../return-attribution/types'
 import type { EarningsTrackFile } from '../research-hub/earningsTrack'
 import { DailyTasks, dailyVerdict } from './DailyTasks'
 import { OwnerDaily } from './OwnerDaily'
-import { ownerBook, ownerCalendar, ownerTasks, recentReports } from './ownerModel'
+import { overCap, ownerBook, ownerCalendar, ownerTasks, recentReports } from './ownerModel'
 
 afterEach(() => { cleanup(); localStorage.clear() })
 
@@ -41,6 +41,18 @@ describe('作者模拟组合', () => {
       const card = document.querySelector(`[data-seat="${seat.label}"]`)!
       expect(card.querySelector('[data-direction]')!.textContent).toContain(Math.abs(seat.drift).toFixed(2))
     }
+  })
+
+  it.each([
+    [15.04, 0, undefined], [15.06, 1, 'info'], [16.49, 1, 'info'], [16.5, 1, 'watch'],
+  ] as const)('第一档仓位 %s%%：列出 %s 个超上限，提示级别 %s', (actual, listed, tone) => {
+    const seats = [{ label: '甲', codes: ['AAA'], target: 15, actual, drift: Number((actual - 15).toFixed(2)) }]
+    const over = overCap(seats)
+    expect(over).toHaveLength(listed)
+    const tasks = ownerTasks({ book: { ...ownerBook(marks, now), seats, over }, calendar: none, reports: [], monthEnd: null })
+    expect(tasks.map(t => t.tone)).toEqual(tone ? [tone] : [])
+    expect(dailyVerdict(tasks, { checking: false, nextReview: null }).tone).toBe(tone === 'watch' ? 'watch' : 'ok')
+    if (tone === 'info') expect(tasks[0].note).toContain('略高于 15% 上限，属价格波动，加仓前先核对')
   })
 
   it('行情缺失或过期不判断偏离，结论写资料不全', () => {
