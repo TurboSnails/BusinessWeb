@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ChevronRight, RefreshCw } from 'lucide-react'
+import { ChartNoAxesCombined, ChevronRight, RefreshCw } from 'lucide-react'
 import { Page } from '../components/ui'
 import { DailyTasks } from '../features/invest-home/DailyTasks'
 import { OwnerDaily } from '../features/invest-home/OwnerDaily'
@@ -71,14 +71,14 @@ function useMarkets(day:string,attempt:number) {
 const dots={risk:'rf-dot rf-dot--bad',watch:'rf-dot rf-dot--warn',support:'rf-dot rf-dot--good',neutral:'rf-dot',unknown:'rf-dot dr-dot--open'}
 
 function Markets({loading,rows,signals}:ReturnType<typeof useMarkets>) {
-  return <section className="rf-section" aria-label="各市场先看什么">
-    <div className="rf-head"><h2 className="rf-h2">各市场先看什么</h2><Link className="rf-link" to="/invest/dashboard?market=global">全球对照<ChevronRight size={15} aria-hidden="true"/></Link></div>
+  return <section className="rf-section rf-panel" aria-label="各市场先看什么">
+    <div className="rf-head"><h2 className="rf-h2 dr-heading"><ChartNoAxesCombined size={19} aria-hidden="true"/>各市场先看什么</h2><Link className="rf-link" to="/invest/dashboard?market=global">全球对照<ChevronRight size={15} aria-hidden="true"/></Link></div>
     {loading?<p role="status">读取四组市场指标…</p>:!rows?.length?<p role="alert">行情暂不可用，请刷新。</p>:
       <ul className="dr-list">{rows.map(({board,focus})=><li key={board.market}>
         <Link className="rf-row dr-market" to={'/invest/dashboard'+deskUrl(board.market)}>
-          <span><b>{titles[board.market]}</b><small>{focus.date??'日期待核对'}</small></span>
-          <span><span><i className={dots[focus.tone]} aria-hidden="true"/>{focus.state}</span><small>{focus.fact}</small></span>
-          <span>{focus.action}{focus.note && <small>{focus.note}</small>}{board.unavailable.length>0 && <small>部分来源暂缺</small>}</span>
+          <span><b>{titles[board.market]}</b><small className="rf-sub">{focus.date??'日期待核对'}</small></span>
+          <span><span><i className={dots[focus.tone]} aria-hidden="true"/>{focus.state}</span><small className="rf-sub">{focus.fact}</small></span>
+          <span>{focus.action}{focus.note && <small className="rf-sub">{focus.note}</small>}{board.unavailable.length>0 && <small className="rf-sub">部分来源暂缺</small>}</span>
           <ChevronRight className="dr-go" size={16} aria-hidden="true"/>
         </Link></li>)}
       </ul>}
