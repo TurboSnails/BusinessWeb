@@ -46,6 +46,13 @@ describe('latestReports：只认已披露', () => {
       history: [{ date: '2026-07-29', epsActual: 4 }, { date: '2026-10-28', epsActual: 5 }, { date: '2026-12-30', epsActual: 5 }, { date: '2026-12-01', epsActual: null }] }), TODAY)
     expect(m.get('US.X')).toEqual({ date: '2026-10-28', period: null })
   })
+  it('窗口外最近披露（持仓公司）也算已披露；更新的追踪结果优先；未来日期不算', () => {
+    const only = (rows: object[]) => ({ ...calendar({ market: 'us', code: 'Y', date: '2027-01-27', result: null, history: [] }), disclosed: rows }) as unknown as EarningsCalendar
+    const row = { market: 'us', code: 'X', name: 'X', date: '2026-10-28', asOf: TODAY, source: 'yahoo' }
+    expect(latestReports(null, only([row]), TODAY).get('US.X')).toEqual({ date: '2026-10-28', period: null })
+    expect(latestReports(track(event({})), only([row]), TODAY).get('US.X')?.date).toBe('2026-11-17')
+    expect(latestReports(null, only([{ ...row, date: '2027-02-03' }]), TODAY).has('US.X')).toBe(false)
+  })
 })
 
 describe('reportFreshness', () => {

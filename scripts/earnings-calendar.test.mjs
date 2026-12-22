@@ -1,13 +1,15 @@
 // 单测：node --test scripts/earnings-calendar.test.mjs（固定样本，不触网）
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { readFileSync } from 'node:fs'
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import {
   yahooSymbol, periodFromEvent, usTime, hkTime, usDateFromRow, confirmedOf, surpriseHistory, historyAt, revenueAt, yahooFields,
   isReportRevenue, consensusOf, yahooRevenueCurrencyOk,
   parseHkPeriod, hkPeriodLabel, parseHkexBoardMeetings, cnPeriodsForWindow, nextCnWindow, cnAppointDate, pickForecasts, forecastNotice,
   expressNotice, cnReportResult, cnConsensus, researchSummary, carryForward, fillFromPrevious, sortItems, eastmoneyAll, zoned, addDays,
-  extraCompany, stillReportingOn,
+  extraCompany, stillReportingOn, followedCompanies, disclosedRecords, main,
 } from './earnings-calendar.mjs'
 
 const fixture = name => readFileSync(new URL(`./fixtures/earnings/${name}`, import.meta.url), 'utf8')
@@ -247,4 +249,60 @@ test('eastmoney paging: stops at the last page, treats code 9201 as empty, throw
   assert.match(urls[0], /pageNumber=1/)
   assert.deepEqual(await eastmoneyAll({ reportName: 'X', fetchText: async () => JSON.stringify({ success: false, code: 9201, message: '返回数据为空' }) }), [])
   await assert.rejects(eastmoneyAll({ reportName: 'X', fetchText: async () => JSON.stringify({ success: false, code: 500, message: 'bad' }) }), /bad/)
+})
+
+// ── 持仓公司：窗口外最近一次披露（2026-12-22：GOOG / GOOGL / NTRA / CBRS 在日历和追踪里都没有已披露记录）──
+const company = (market, code) => ({ market, code, name: `名称${code}` })
+const libraryOf = (...cs) => new Map(cs.map(c => [`${c.market}:${c.code}`, c]))
+const hist = (...rows) => ({ history: rows.map(([date, epsActual]) => ({ date: `${date}T20:00:00Z`, epsEstimate: 1, epsActual, surprisePct: null })) })
+const disclosed = over => disclosedRecords({ followed: [company('us', 'GOOG')], items: [], previous: [], tickers: {}, trackEvents: [], today: '2026-12-22', asOf: '2026-12-22', ...over })
+
+test('followed companies come from the holdings file: share classes pair up, non-company lines and unknown codes drop out', () => {
+  const library = libraryOf(company('us', 'GOOG'), company('us', 'GOOGL'), company('adr', 'CBRS'), company('us', 'SLV'), company('hk', 'NTRA'))
+  const groups = [{ members: [{ code: 'GOOG' }, { code: 'CBRS' }] }, { members: [{ code: 'SLV', kind: 'silver' }, { code: 'NTRA' }] }]
+  assert.deepEqual(followedCompanies(library, groups).map(c => `${c.market}:${c.code}`), ['us:GOOG', 'us:GOOGL', 'adr:CBRS'])
+  // 真实持仓文件能解析，且含代码字段
+  const real = JSON.parse(readFileSync(new URL('../src/features/investment-plan/ownerAllocation.json', import.meta.url), 'utf8')).groups
+  const codes = real.flatMap(g => g.members).filter(m => !m.kind).map(m => m.code)
+  assert.ok(codes.length > 0)
+  assert.equal(followedCompanies(libraryOf(...codes.map(c => company('us', c))), real).length, new Set(codes).size)
+})
+
+test('disclosed: latest past report with an actual EPS; scheduled and future rows never count', () => {
+  const tickers = { GOOG: hist(['2027-02-03', null], ['2026-12-23', 3], ['2026-12-20', null], ['2026-10-28', 2.67], ['2026-07-22', 2.85]) }
+  assert.deepEqual(disclosed({ tickers }), [{ market: 'us', code: 'GOOG', name: '名称GOOG', date: '2026-10-28', asOf: '2026-12-22', source: 'yahoo' }])
+})
+
+test('disclosed: skipped when the calendar or the track already knows an equally recent report, on any US list', () => {
+  const tickers = { GOOG: hist(['2026-10-28', 2.67]) }
+  assert.deepEqual(disclosed({ tickers, items: [{ market: 'us', code: 'GOOG', date: '2027-02-03', result: null, history: [{ date: '2026-10-28', epsActual: 2.67 }] }] }), [])
+  assert.deepEqual(disclosed({ tickers, trackEvents: [{ market: 'ndx', code: 'GOOG', date: '2026-10-27', result: {} }] }), [])
+  // 只有更早的披露、或只有排期：仍要补
+  assert.equal(disclosed({ tickers, trackEvents: [{ market: 'us', code: 'GOOG', date: '2026-07-22', result: {} }, { market: 'us', code: 'GOOG', date: '2027-02-03', result: null }] }).length, 1)
+})
+
+test('disclosed: a failed fetch keeps the previous record, and the date never moves backwards', () => {
+  const previous = [{ market: 'us', code: 'GOOG', name: '旧名', date: '2026-10-28', asOf: '2026-12-01', source: 'yahoo' }]
+  for (const tickers of [undefined, { GOOG: { errors: ['history: timeout'] } }, { GOOG: hist(['2026-07-22', 2.85]) }]) {
+    const [r] = disclosed({ previous, tickers })
+    assert.equal(r.date, '2026-10-28')
+    assert.equal(r.asOf, '2026-12-01', '沿用时保留原取数日期')
+  }
+  assert.equal(disclosed({ previous, tickers: { GOOG: hist(['2026-12-21', 3]) } })[0].date, '2026-12-21')
+})
+
+test('--refresh-disclosed only touches the disclosed section', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'earnings-disclosed-'))
+  try {
+    const out = join(dir, 'calendar.json'), yf = join(dir, 'yf.json')
+    const before = { schemaVersion: 1, generatedAt: '2026-12-21T23:43:52Z', today: '2026-12-22', window: { start: '2026-12-08', end: '2027-02-02' }, sources: { yahoo: { ok: true, url: 'x', fetchedAt: '2026-12-21T23:43:52Z' } }, seasons: {}, items: [{ market: 'us', code: 'ZZZ', name: 'Z', date: '2026-12-10', history: [], result: null }], cnNotices: [] }
+    writeFileSync(out, JSON.stringify(before))
+    const [code] = JSON.parse(readFileSync(new URL('../src/features/investment-plan/ownerAllocation.json', import.meta.url), 'utf8')).groups.flatMap(g => g.members).filter(m => !m.kind).map(m => m.code)
+    // 披露日就是当天，任何已有存档都不会比它新
+    writeFileSync(yf, JSON.stringify({ fetchedAt: '2026-12-22T00:00:00Z', tickers: { [code]: hist(['2099-01-01', 1]) } }))
+    await main(['--refresh-disclosed', '--today', '2099-01-01', '--yf-json', yf, '--out', out])
+    const after = JSON.parse(readFileSync(out, 'utf8'))
+    assert.deepEqual(after.disclosed.map(d => [d.code, d.date]), [[code, '2099-01-01']])
+    for (const k of ['generatedAt', 'today', 'window', 'sources', 'items', 'cnNotices']) assert.deepEqual(after[k], before[k], k)
+  } finally { rmSync(dir, { recursive: true, force: true }) }
 })
