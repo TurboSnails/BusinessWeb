@@ -59,7 +59,7 @@ export function TodayFocus({ hero }: { hero: DailyHero }) {
 }
 
 function Today({ day }: { day: string }) {
-  const { owner, book, value } = useDailyOwner(day)
+  const { owner, book, value } = useDailyOwner(day, { lazyMarkets: true })
   const { tasks, checking, nextReview, primary, result, retry } = useDailyTasks(false, owner)
   const hero = dailyHero({ tasks, checking, nextReview, rules: owner.rules })
   const { rest } = hero

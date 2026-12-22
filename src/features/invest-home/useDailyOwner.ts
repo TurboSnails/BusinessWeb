@@ -42,11 +42,20 @@ function useRules(day: string, attempt: number) {
   return { loading, cap, plan, monthEnd }
 }
 
-/** 四个市场各一行；QQQ 的 200 日线回撤提醒单独读取。signals 为市场红色提醒的名称，没读全时为 null，不能当成没有 */
-function useMarkets(day: string, attempt: number) {
+type Row = { board: Board; focus: ReturnType<typeof dailyFocus> }
+/** 市场红色提醒的名称：已看到的照说；有来源没读到时为 null，不能当成没有 */
+export function marketSignals(rows: Row[] | undefined, qqq: QqqRiskState): string[] | null {
+  const alerts = rows?.filter(r => r.focus.tone === 'risk').map(r => SHORT[r.board.market] + r.focus.state) ?? []
+  const complete = !!rows?.length && rows.every(r => !r.board.unavailable.length) && qqq.status === 'ready'
+  return alerts.length || complete ? alerts : null
+}
+
+/** 四个市场各一行；QQQ 的 200 日线回撤提醒单独读取 */
+function useMarkets(day: string, attempt: number, enabled: boolean) {
   const [boards, setBoards] = useState<Board[] | null>()
   const [qqq, setQqq] = useState<QqqRiskState>({ status: 'loading' })
   useEffect(() => {
+    if (!enabled) return
     const c = new AbortController()
     loadBoards('global', day, c.signal, attempt > 0).then(v => { if (!c.signal.aborted) setBoards(v) })
       .catch(() => { if (!c.signal.aborted) setBoards(null) })
@@ -54,12 +63,10 @@ function useMarkets(day: string, attempt: number) {
       .then(raw => { if (!c.signal.aborted) setQqq(evaluateQqqRisk(raw, new Date())) })
       .catch(() => { if (!c.signal.aborted) setQqq({ status: 'error', message: '' }) })
     return () => c.abort()
-  }, [day, attempt])
+  }, [day, attempt, enabled])
   return useMemo(() => {
     const rows = boards?.map(board => ({ board, focus: dailyFocus(board, qqq) }))
-    const alerts = rows?.filter(r => r.focus.tone === 'risk').map(r => SHORT[r.board.market] + r.focus.state) ?? []
-    const signals = alerts.length || (rows?.length && qqq.status === 'ready') ? alerts : null
-    return { loading: boards === undefined, rows, signals }
+    return { loading: boards === undefined, rows, signals: marketSignals(rows, qqq) }
   }, [boards, qqq])
 }
 export type DailyMarkets = ReturnType<typeof useMarkets>
@@ -72,11 +79,12 @@ export function ownerValue(marks: OwnerMarks | undefined): number | null {
   return result.state === 'ok' && !result.excluded.length ? result.nav.at(-1) ?? null : null
 }
 
-/** attempt 大于 0 表示用户点了刷新，绕过缓存重读 */
-export function useDailyOwner(day: string, attempt = 0) {
+/**
+ * attempt 大于 0 表示用户点了刷新，绕过缓存重读。
+ * lazyMarkets：首页只在没有要处理的事时才需要市场提醒，到那时再读四个市场的数据。
+ */
+export function useDailyOwner(day: string, { attempt = 0, lazyMarkets = false }: { attempt?: number; lazyMarkets?: boolean } = {}) {
   const { loading, cap, plan, monthEnd } = useRules(day, attempt)
-  const markets = useMarkets(day, attempt)
-  const { signals } = markets
   const marks = useOwnerMarks()
   const valuation = useOwnerValuation()
   const track = useEarningsTrack()
@@ -84,11 +92,14 @@ export function useDailyOwner(day: string, attempt = 0) {
   const value = useMemo(() => ownerValue(marks), [marks])
   const calendar = useMemo(() => ownerCalendar(valuation.status === 'done' ? valuation.file : valuation.status === 'loading' ? undefined : null, day), [valuation, day])
   const reports = useMemo(() => recentReports(track.status === 'done' ? track.file : null, day), [track, day])
+  const tasks = useMemo(() => ownerTasks({ book, calendar, reports, monthEnd, cap, trackFailed: track.status === 'error', noPlan: !loading && !plan }),
+    [book, calendar, reports, monthEnd, cap, loading, track.status, plan])
+  const checking = loading || !monthEnd || book.status === 'loading' || calendar.status === 'loading' || track.status === 'loading'
+  const markets = useMarkets(day, attempt, !lazyMarkets || (!checking && !tasks.some(t => t.tone === 'risk' || t.tone === 'watch')))
+  const { signals } = markets
   const owner = useMemo((): OwnerSummary => ({
-    tasks: ownerTasks({ book, calendar, reports, monthEnd, cap, trackFailed: track.status === 'error', noPlan: !loading && !plan }),
-    checking: loading || !monthEnd || book.status === 'loading' || calendar.status === 'loading' || track.status === 'loading',
-    nextReview: plan?.review ?? null,
+    tasks, checking, nextReview: plan?.review ?? null,
     rules: { loading, plan, monthEnd, cap, stocks: ownerTargetShares().stocks, signals },
-  }), [book, calendar, reports, monthEnd, cap, loading, track.status, plan, signals])
+  }), [tasks, checking, loading, plan, monthEnd, cap, signals])
   return { owner, book, value, calendar, reports, plan, loading, markets }
 }

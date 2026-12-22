@@ -368,6 +368,7 @@ export function OwnerSeats({ linkFor, marks, holdings, tools }: { linkFor: Looku
           </>}
         </div>
         {tools?.status}
+        {!full && theme === '现金' && <p className="rf-sub">合计含可用现金；列表只列预留的仓位，可用现金见上方「资金分配」。</p>}
         {!full && narrowed && found > 0 && <div className="hf-status">
           <p>{filter !== '全部' && filter}{filter !== '全部' && key && ' · '}{key && `搜索「${query.trim()}」`}：{found} 个仓位</p>
           <button type="button" onClick={reset}>重置筛选</button>

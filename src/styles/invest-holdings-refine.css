@@ -132,9 +132,9 @@
 /* 折叠小节 */
 .hf-tabpanel .rf-fold h2 { margin: 0; font-family: var(--font-sans); font-size: 16px; font-weight: 600; line-height: 1.6; }
 .hf-fold__note { font-size: 13.5px; }
-.rf-fold__body { min-width: 0; }
-.rf-fold__body > * { max-width: 100%; }
-.rf-fold__body > p + .ui-table-wrap { margin-top: 12px; }
+.hf-tabpanel .rf-fold__body { min-width: 0; }
+.hf-tabpanel .rf-fold__body > * { max-width: 100%; }
+.hf-tabpanel .rf-fold__body > p + .ui-table-wrap { margin-top: 12px; }
 .hf-scroll { overflow-x: auto; margin: 14px 0; }
 .hf-scroll table { min-width: 640px; white-space: nowrap; }
 .hf-watch { display: flex; flex-wrap: wrap; gap: 4px 22px; }
