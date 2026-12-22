@@ -1,0 +1,92 @@
+{
+ "S1": {
+  "p": 0.6453,
+  "gates": {
+   "样本": true,
+   "主读数>0": false,
+   "双倍滑点>0": false,
+   "t≥2.25": false,
+   "Holm": false,
+   "两段都>0": false
+  },
+  "validate_ok": false,
+  "verdict": "不通过"
+ },
+ "S2": {
+  "p": 0.9988,
+  "gates": {
+   "样本": true,
+   "主读数>0": false,
+   "双倍滑点>0": false,
+   "t≥2.25": false,
+   "Holm": false,
+   "两段都>0": false
+  },
+  "validate_ok": false,
+  "verdict": "不通过"
+ },
+ "S3": {
+  "p": 0.4438,
+  "gates": {
+   "样本": true,
+   "主读数>0": true,
+   "双倍滑点>0": false,
+   "t≥2.25": false,
+   "Holm": false
+  },
+  "validate_ok": false,
+  "verdict": "不通过"
+ },
+ "S4": {
+  "p": 1.0,
+  "gates": {
+   "样本": true,
+   "主读数>0": false,
+   "双倍滑点>0": false,
+   "t≥2.25": false,
+   "Holm": false,
+   "两段都>0": false
+  },
+  "validate_ok": false,
+  "verdict": "不通过"
+ },
+ "S5": {
+  "p": 0.9691,
+  "gates": {
+   "样本": true,
+   "主读数>0": false,
+   "双倍滑点>0": false,
+   "t≥2.25": false,
+   "Holm": false
+  },
+  "validate_ok": false,
+  "verdict": "不通过"
+ },
+ "M1": {
+  "p": 0.9131,
+  "gates": {
+   "样本": true,
+   "主读数>0": false,
+   "双倍滑点>0": false,
+   "t≥2.25": false,
+   "Holm": false,
+   "两段都>0": false,
+   "对同仓位静态>0": true
+  },
+  "validate_ok": false,
+  "verdict": "不通过"
+ },
+ "M2": {
+  "p": 0.9998,
+  "gates": {
+   "样本": true,
+   "主读数>0": false,
+   "双倍滑点>0": false,
+   "t≥2.25": false,
+   "Holm": false,
+   "两段都>0": false
+  },
+  "validate_ok": false,
+  "verdict": "不通过"
+ }
+}

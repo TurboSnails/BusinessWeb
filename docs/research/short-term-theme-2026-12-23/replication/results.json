@@ -1,0 +1,492 @@
+{
+  "study": "L-159",
+  "last_price_date": "2023-10-31",
+  "return_units": "decimal",
+  "results": {
+    "S1": {
+      "explore": {
+        "signals": 82,
+        "participating": 62,
+        "fills": 62,
+        "signal_days": 62,
+        "net": -0.00397556652735542,
+        "control": 0.0015630820062821466,
+        "difference": -0.005538648533637567,
+        "hac_t": -0.7512819144617446,
+        "double_slippage_difference": -0.007841161044455739,
+        "hac_bandwidth": 23,
+        "pre_2017": {
+          "signals": 36,
+          "participating": 25,
+          "fills": 25,
+          "signal_days": 25,
+          "net": -0.006185615371002866,
+          "control": -0.001781157727095404,
+          "difference": -0.004404457643907462,
+          "hac_t": -0.43950870468512343,
+          "double_slippage_difference": -0.007315697183477528
+        },
+        "from_2017": {
+          "signals": 46,
+          "participating": 37,
+          "fills": 37,
+          "signal_days": 37,
+          "net": -0.002482290281647685,
+          "control": 0.0038227034477534656,
+          "difference": -0.006304993729401151,
+          "hac_t": -0.6132344481406479,
+          "double_slippage_difference": -0.008196204193765343
+        }
+      },
+      "validate": {
+        "signals": 26,
+        "participating": 17,
+        "fills": 17,
+        "signal_days": 17,
+        "net": -0.02459372195472728,
+        "control": -0.011465181565466748,
+        "difference": -0.013128540389260531,
+        "hac_t": -0.6564114383093007,
+        "hac_bandwidth": 23,
+        "pre_2017": {
+          "signals": 7,
+          "participating": 5,
+          "fills": 5,
+          "signal_days": 5,
+          "net": -0.009738126710522054,
+          "control": -0.009156517747819427,
+          "difference": -0.0005816089627026268,
+          "hac_t": -0.04474288422516459
+        },
+        "from_2017": {
+          "signals": 19,
+          "participating": 12,
+          "fills": 12,
+          "signal_days": 12,
+          "net": -0.030783553306479455,
+          "control": -0.012427124822819796,
+          "difference": -0.01835642848365966,
+          "hac_t": -0.6635092802878031
+        }
+      }
+    },
+    "S2": {
+      "explore": {
+        "signals": 248,
+        "participating": 181,
+        "fills": 172,
+        "signal_days": 63,
+        "net": -0.014134270118792825,
+        "control": 0.006307579050861541,
+        "difference": -0.020441849169654365,
+        "hac_t": -3.006152871971092,
+        "double_slippage_difference": -0.02454823862420464,
+        "hac_bandwidth": 23,
+        "pre_2017": {
+          "signals": 50,
+          "participating": 35,
+          "fills": 33,
+          "signal_days": 15,
+          "net": -0.020522698368744784,
+          "control": 0.020472149725676188,
+          "difference": -0.04099484809442097,
+          "hac_t": -3.2038617041306923,
+          "double_slippage_difference": -0.044805022816355816
+        },
+        "from_2017": {
+          "signals": 198,
+          "participating": 146,
+          "fills": 139,
+          "signal_days": 48,
+          "net": -0.01213788629068284,
+          "control": 0.00188115071498196,
+          "difference": -0.0140190370056648,
+          "hac_t": -1.8600866703391998,
+          "double_slippage_difference": -0.0182179935641574
+        }
+      },
+      "validate": {
+        "signals": 104,
+        "participating": 82,
+        "fills": 78,
+        "signal_days": 38,
+        "net": 0.0002559452900557953,
+        "control": 0.015647077137130663,
+        "difference": -0.015391131847074867,
+        "hac_t": -1.0038442698822352,
+        "hac_bandwidth": 23,
+        "pre_2017": {
+          "signals": 16,
+          "participating": 12,
+          "fills": 11,
+          "signal_days": 8,
+          "net": 0.05482912280694,
+          "control": 0.048124921208119384,
+          "difference": 0.006704201598820618,
+          "hac_t": 0.16899839855687912
+        },
+        "from_2017": {
+          "signals": 88,
+          "participating": 70,
+          "fills": 67,
+          "signal_days": 30,
+          "net": -0.014296902047779994,
+          "control": 0.006986318718200335,
+          "difference": -0.02128322076598033,
+          "hac_t": -1.3350738849131494
+        }
+      }
+    },
+    "S3": {
+      "explore": {
+        "signals": 42,
+        "participating": 64044,
+        "fills": 63613,
+        "signal_days": 42,
+        "target_stock_signals": 64044,
+        "net": 0.0008383874877938626,
+        "control": -2.6148157188392468e-05,
+        "difference": 0.000864535644982255,
+        "hac_t": 0.14732587238913356,
+        "double_slippage_difference": -0.003909500296820513,
+        "hac_bandwidth": 40,
+        "pre_2017": {
+          "signals": 42,
+          "participating": 64044,
+          "fills": 63613,
+          "signal_days": 42,
+          "target_stock_signals": 64044,
+          "net": 0.0008383874877938626,
+          "control": -2.6148157188392468e-05,
+          "difference": 0.000864535644982255,
+          "hac_t": 0.14732587238913356,
+          "double_slippage_difference": -0.003909500296820513
+        },
+        "from_2017": {
+          "signals": 0,
+          "participating": 0,
+          "fills": 0,
+          "signal_days": 0,
+          "target_stock_signals": 0,
+          "net": null,
+          "control": null,
+          "difference": null,
+          "hac_t": null
+        }
+      },
+      "validate": {
+        "signals": 65,
+        "participating": 163281,
+        "fills": 162949,
+        "signal_days": 65,
+        "target_stock_signals": 163281,
+        "net": -0.005335520191579112,
+        "control": -0.0012597271445828615,
+        "difference": -0.00407579304699625,
+        "hac_t": -1.3228489825427425,
+        "hac_bandwidth": 40,
+        "pre_2017": {
+          "signals": 0,
+          "participating": 0,
+          "fills": 0,
+          "signal_days": 0,
+          "target_stock_signals": 0,
+          "net": null,
+          "control": null,
+          "difference": null,
+          "hac_t": null
+        },
+        "from_2017": {
+          "signals": 65,
+          "participating": 163281,
+          "fills": 162949,
+          "signal_days": 65,
+          "target_stock_signals": 163281,
+          "net": -0.005335520191579112,
+          "control": -0.0012597271445828615,
+          "difference": -0.00407579304699625,
+          "hac_t": -1.3228489825427425
+        }
+      }
+    },
+    "S4": {
+      "explore": {
+        "signals": 2492,
+        "participating": 1850,
+        "fills": 1753,
+        "signal_days": 654,
+        "net": -0.01580210145126598,
+        "control": 0.0004388926838409759,
+        "difference": -0.016240994135106955,
+        "hac_t": -9.612986583785776,
+        "double_slippage_difference": -0.020186659279293636,
+        "hac_bandwidth": 21,
+        "pre_2017": {
+          "signals": 1022,
+          "participating": 755,
+          "fills": 718,
+          "signal_days": 274,
+          "net": -0.011097593528528576,
+          "control": 0.0013194115670260456,
+          "difference": -0.012417005095554622,
+          "hac_t": -5.375273335201578,
+          "double_slippage_difference": -0.01628524162533543
+        },
+        "from_2017": {
+          "signals": 1470,
+          "participating": 1095,
+          "fills": 1035,
+          "signal_days": 380,
+          "net": -0.019194299269239788,
+          "control": -0.00019600777403457487,
+          "difference": -0.018998291495205214,
+          "hac_t": -8.20121703090701,
+          "double_slippage_difference": -0.02299978674556876
+        }
+      },
+      "validate": {
+        "signals": 1068,
+        "participating": 810,
+        "fills": 765,
+        "signal_days": 450,
+        "net": -0.015681648323482327,
+        "control": -0.0007640630830404653,
+        "difference": -0.014917585240441861,
+        "hac_t": -7.578193876992565,
+        "hac_bandwidth": 21,
+        "pre_2017": {
+          "signals": 421,
+          "participating": 313,
+          "fills": 301,
+          "signal_days": 182,
+          "net": -0.014233773282562267,
+          "control": 0.0004567886395816617,
+          "difference": -0.014690561922143928,
+          "hac_t": -5.795787242554551
+        },
+        "from_2017": {
+          "signals": 647,
+          "participating": 497,
+          "fills": 464,
+          "signal_days": 268,
+          "net": -0.01666490674679371,
+          "control": -0.001593148954373402,
+          "difference": -0.015071757792420308,
+          "hac_t": -5.339165531127157
+        }
+      }
+    },
+    "S5": {
+      "explore": {
+        "signals": 297,
+        "participating": 4088,
+        "fills": 4050,
+        "signal_days": 244,
+        "target_stock_signals": 4088,
+        "net": -0.0002655310695242994,
+        "control": 0.0061464336445259385,
+        "difference": -0.006411964714050238,
+        "hac_t": -2.2382798700472426,
+        "double_slippage_difference": -0.0113175908710351,
+        "hac_bandwidth": 30,
+        "pre_2017": {
+          "signals": 297,
+          "participating": 4088,
+          "fills": 4050,
+          "signal_days": 244,
+          "target_stock_signals": 4088,
+          "net": -0.0002655310695242994,
+          "control": 0.0061464336445259385,
+          "difference": -0.006411964714050238,
+          "hac_t": -2.2382798700472426,
+          "double_slippage_difference": -0.0113175908710351
+        },
+        "from_2017": {
+          "signals": 0,
+          "participating": 0,
+          "fills": 0,
+          "signal_days": 0,
+          "target_stock_signals": 0,
+          "net": null,
+          "control": null,
+          "difference": null,
+          "hac_t": null
+        }
+      },
+      "validate": {
+        "signals": 423,
+        "participating": 7261,
+        "fills": 7224,
+        "signal_days": 318,
+        "target_stock_signals": 7603,
+        "net": -0.006095321773418296,
+        "control": 0.0011651474431815041,
+        "difference": -0.007260469216599801,
+        "hac_t": -2.7699864739156164,
+        "hac_bandwidth": 30,
+        "pre_2017": {
+          "signals": 0,
+          "participating": 0,
+          "fills": 0,
+          "signal_days": 0,
+          "target_stock_signals": 0,
+          "net": null,
+          "control": null,
+          "difference": null,
+          "hac_t": null
+        },
+        "from_2017": {
+          "signals": 423,
+          "participating": 7261,
+          "fills": 7224,
+          "signal_days": 318,
+          "target_stock_signals": 7603,
+          "net": -0.006095321773418296,
+          "control": 0.0011651474431815041,
+          "difference": -0.007260469216599801,
+          "hac_t": -2.7699864739156164
+        }
+      }
+    },
+    "M1": {
+      "explore": {
+        "signals": 24813,
+        "participating": 18777,
+        "fills": 18533,
+        "signal_days": 2986,
+        "net": 0.0036769136952035848,
+        "control": 0.00691985031349994,
+        "difference": -0.0032429366182963556,
+        "hac_t": -1.194089750345536,
+        "double_slippage_difference": -0.004611780403794113,
+        "difference_vs_static_exposure": 0.00664599819033969,
+        "hac_bandwidth": 80,
+        "pre_2017": {
+          "signals": 10374,
+          "participating": 7242,
+          "fills": 7127,
+          "signal_days": 1466,
+          "net": 0.01174447692422155,
+          "control": 0.01841787343041049,
+          "difference": -0.0066733965061889396,
+          "hac_t": -1.3752777338855764,
+          "double_slippage_difference": -0.008170076799660225,
+          "difference_vs_static_exposure": 0.005022310456908844
+        },
+        "from_2017": {
+          "signals": 14439,
+          "participating": 11535,
+          "fills": 11406,
+          "signal_days": 1520,
+          "net": -0.004104038734888762,
+          "control": -0.0041696904032045646,
+          "difference": 6.565166831580278e-05,
+          "hac_t": 0.02930462330030973,
+          "double_slippage_difference": -0.0011798971693601056,
+          "difference_vs_static_exposure": 0.00821200228060918
+        }
+      },
+      "validate": {
+        "signals": 10482,
+        "participating": 7838,
+        "fills": 7732,
+        "signal_days": 2548,
+        "net": 0.00037329618418755563,
+        "control": 0.002197858287503568,
+        "difference": -0.0018245621033160123,
+        "hac_t": -0.6912479759828203,
+        "difference_vs_static_exposure": 0.0075773046583891635,
+        "hac_bandwidth": 80,
+        "pre_2017": {
+          "signals": 4352,
+          "participating": 3004,
+          "fills": 2952,
+          "signal_days": 1174,
+          "net": 0.005213736921368876,
+          "control": 0.009864572914450347,
+          "difference": -0.004650835993081471,
+          "hac_t": -0.9263327207000684,
+          "difference_vs_static_exposure": 0.006324012521100504
+        },
+        "from_2017": {
+          "signals": 6130,
+          "participating": 4834,
+          "fills": 4780,
+          "signal_days": 1374,
+          "net": -0.00376256802647538,
+          "control": -0.004352886233628563,
+          "difference": 0.0005903182071531829,
+          "hac_t": 0.2787916590250393,
+          "difference_vs_static_exposure": 0.008648167081370886
+        }
+      }
+    },
+    "M2": {
+      "explore": {
+        "signals": 25088,
+        "participating": 17639,
+        "fills": 17573,
+        "signal_days": 2573,
+        "net": 0.0012293744922851988,
+        "control": 0.012926282652756192,
+        "difference": -0.011696908160470993,
+        "hac_t": -3.626476695447479,
+        "double_slippage_difference": -0.015681293290388813,
+        "hac_bandwidth": 80,
+        "pre_2017": {
+          "signals": 10810,
+          "participating": 7261,
+          "fills": 7204,
+          "signal_days": 1199,
+          "net": 0.013300307616155652,
+          "control": 0.025055481698496584,
+          "difference": -0.011755174082340933,
+          "hac_t": -3.0707889173002676,
+          "double_slippage_difference": -0.01609567902695666
+        },
+        "from_2017": {
+          "signals": 14278,
+          "participating": 10378,
+          "fills": 10369,
+          "signal_days": 1374,
+          "net": -0.009304139929491131,
+          "control": 0.002341923369027848,
+          "difference": -0.011646063298518979,
+          "hac_t": -2.3117835448089887,
+          "double_slippage_difference": -0.015319685940938405
+        }
+      },
+      "validate": {
+        "signals": 10725,
+        "participating": 7482,
+        "fills": 7455,
+        "signal_days": 2054,
+        "net": 0.0016579669309830553,
+        "control": 0.013586586440733671,
+        "difference": -0.011928619509750616,
+        "hac_t": -3.153772365548816,
+        "hac_bandwidth": 80,
+        "pre_2017": {
+          "signals": 4533,
+          "participating": 3014,
+          "fills": 2994,
+          "signal_days": 908,
+          "net": 0.020831250010781423,
+          "control": 0.026513432335175006,
+          "difference": -0.005682182324393582,
+          "hac_t": -1.067346947068184
+        },
+        "from_2017": {
+          "signals": 6192,
+          "participating": 4468,
+          "fills": 4461,
+          "signal_days": 1146,
+          "net": -0.013533430133988085,
+          "control": 0.0033443734632879933,
+          "difference": -0.01687780359727608,
+          "hac_t": -3.2291154143153067
+        }
+      }
+    }
+  }
+}
