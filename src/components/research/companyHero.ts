@@ -114,7 +114,7 @@ export function heroStatus(freshness: ReportFreshness | undefined, status: 'load
     case 'current': return { text: '已含最近财报', tone: 'good' }
     case 'note': return { text: '评级已按笔记更新', tone: 'warn' }
     case 'stale': return { text: '财报后未更新', tone: 'warn' }
-    default: return status === 'failed' ? { text: '财报日期没读到，无法确认', tone: 'warn' } : { text: '未知', tone: 'none' }
+    default: return status === 'failed' ? { text: '财报日期没读到，无法确认', tone: 'warn' } : { text: '没查到财报日，未核对', tone: 'none' }
   }
 }
 
