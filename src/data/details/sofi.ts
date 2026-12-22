@@ -1,7 +1,11 @@
 // 2026-10-07 首次覆盖（完整版）：SoFi Technologies。来源与算术见 public/research/sofi-2026-10-07/（SOFI.md、evidence.json）。
 // adr.json 中的 SOFI 行由 scripts/add-sofi-2026-10-07.py 写入；重跑 review-adr-2026-10-07.py 会覆盖 adr.json，之后需再运行该脚本。
 // 情景价、概率与期望收益均为研究假设，不是目标价、回测胜率或交易指令。
+// CBRS 只放证券单位（证券主数据从本文件读取）；研究正文在 coverage202612/holdings.ts。
 export const sofiDetails = `
+@adr:CBRS
+m: 证券单位|美国本土公司普通股，不是存托凭证：美国交易的是直接上市普通股（A 类，纳斯达克；SEC 10-Q 2026-11-12）
+
 @adr:SOFI
 rt: 观察
 h: 观察：经营动量强且有原件支撑（Q2 调整后净收入 +40%、会员 +35%、净利 +61%），但现价 $15.76 对 Base $19 仅 +21%、对 Bear $8 下行 −49%，盈亏比约 0.42:1，远低于 2:1；FY2026 指引需要下半年盈利较上半年 +52%，尚待验证

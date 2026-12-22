@@ -47,183 +47,122 @@
       "market": "adr",
       "code": "TSM",
       "name": "台积电",
-      "sector": "信息技术",
-      "currency": "USD",
       "asOf": "2026-12-21",
+      "currency": "USD",
+      "status": "conditional",
       "price": {
         "value": 358.04,
-        "date": "2026-12-21",
         "currency": "USD",
-        "source": "snap-quote"
+        "date": "2026-12-21",
+        "source": "quote"
       },
       "priceRef": {
         "key": "adr:TSM",
         "closeDate": "2026-12-21"
       },
-      "status": "conditional",
       "value": {
-        "low": 374.79,
-        "base": 515.34,
-        "high": 655.89,
-        "kind": "undated",
-        "date": null,
+        "low": 235.5,
+        "base": 457.6,
+        "high": 626.6,
+        "kind": "future",
+        "date": "2027-12-31",
         "primaryMethod": "PE"
-      },
-      "comparison": {
-        "label": "相对现价差额（估值 / 现价 − 1）",
-        "priceValue": 358.04,
-        "priceDate": "2026-12-21",
-        "low": 0.05,
-        "base": 0.44,
-        "high": 0.83
       },
       "methods": [
         {
           "name": "PE",
           "applicable": true,
-          "reason": "盈利为正（TTM 15.34 USD，前瞻 23.42453 USD），PE 适用；直接按披露前瞻 EPS × 研究情景倍数 (16×/22×/28×) 重算，无隐藏系数",
-          "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
+          "reason": "盈利稳定，用市盈率。没有折现，也没有完成现金流折现交叉验证。",
+          "formula": "每股盈利 × PE × 汇率。报表和报价均用 USD。",
           "inputs": {
-            "quoteSymbol": "TSM",
-            "rawEpsForward": 23.42453,
-            "epsTrailingTwelveMonths": 15.34,
-            "epsForward": 23.42453,
-            "quoteCurrency": "USD",
-            "financialCurrency": "TWD",
-            "priceUsed": 358.04,
-            "multiples": [
-              16,
-              22,
-              28
+            "fiscalYear": "FY2027",
+            "currency": "USD",
+            "fx": 1,
+            "perShare": [
+              15.7,
+              20.8,
+              24.1
             ],
-            "researchBase": "TTM EPS US$15.72/ADS（供应商）；前瞻盈利较 TTM +49%（基准 = 供应商共识 epsForward，悲观 −35 个百分点、乐观 +20 个百分点，研究假设非公司指引）→ EPS US$23.39",
-            "researchMultiple": "22× PE（晶圆代工类假设，单一倍数方法，未校准历史分位）",
-            "quoteAsOf": "2026-12-21",
-            "forecastPeriod": null,
-            "targetDate": null
+            "multiples": [
+              15,
+              22,
+              26
+            ]
           },
-          "values": [
-            374.79,
-            515.34,
-            655.89
-          ],
           "sourceIds": [
-            "yahoo-batch",
-            "universe-adr"
+            "filing-1",
+            "filing-2",
+            "filing-3"
+          ],
+          "values": [
+            235.5,
+            457.6,
+            626.6
           ]
         },
         {
           "name": "PEG",
           "applicable": false,
-          "reason": "增速 61% 过高且可能来自低基数或一次性项目，不机械应用 PEG",
-          "formula": "PE ÷ 增长率百分数；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": 61,
-            "yahooForwardPE": 15.284832
-          },
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
+          "sourceIds": []
         },
         {
           "name": "PB",
           "applicable": false,
-          "reason": "研发、技术与生态主导（含晶圆制造的先进制程溢价），账面值无法反映真实壁垒；不以PB定价",
-          "formula": "普通股 BVPS × 合理 PB（银行/资产型需 ROE/股权成本/减值依据）",
-          "inputs": {
-            "bookValuePerShare": 5.2061195,
-            "yahooPriceToBook": null,
-            "currency": "USD"
-          },
-          "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "Dividend",
-          "applicable": false,
-          "reason": "非金融高股息标的，不以股息率法为主锚",
-          "formula": "每股股息（DPS）÷ 目标股息率（悲观/基准/乐观）",
-          "inputs": {
-            "quoteSymbol": "TSM",
-            "dividendRate": 4.03,
-            "dividendYield": 1.13,
-            "currency": "USD"
-          },
-          "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "DCF",
-          "applicable": true,
-          "reason": "非金融企业可用现金流法；本批次未闭合显式期、再投资、终值与股权桥接，不计数值",
-          "formula": "未来现金流折现并统一债务、现金、少数权益与摊薄股数",
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
           "inputs": {},
           "values": null,
           "sourceIds": []
         }
       ],
-      "quality": "原研究质量证据：经营事实可追溯；2027盈利持续性与价格确定性尚待证据；先进制程晶圆需求、HPC结构与封装产能能否把资本开支转化为自由现金流；本期经营事实有原件可追溯，见财务核读；竞争优势观察点：先进制程晶圆需求、HPC结构与封装产能能否把资本开支转化为自由现金流",
-      "pricing": "2026-12-21 快照的前瞻每股收益为 23.42453 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 374.79 / 515.34 / 655.89 USD，不计算年化回报。",
-      "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 市场共识 23.42453 USD；前瞻每股股息 4.03 USD；验证节点：后续两次业绩披露：HPC收入占比、3nm/2nm利用率、CoWoS扩产、毛利率及资本开支；确切日期待公司公告；研究期限：跟踪至2027年底；先进制程晶圆需求、HPC结构与封装产能能否把资本开支转化为自由现金流，后续两次财报先验证，不能保证持续增长",
-      "risk": "客户AI开支集中、海外工厂折旧及地缘风险；连续两次已披露业绩若同口径经常性营业利润/税前利润同比均≤0，且量价/信用质量未改善，撤回盈利加速论点；若关键口径无法桥接，维持等待证据。此为研究证伪阈值，非管理层指引；客户AI开支集中、海外工厂折旧及地缘风险；压力测试：悲观情景价 374.79 相对现价 +4.7%，为倍数/盈利压力假设而非安全下限，需独立检验再融资与信用风险",
+      "quality": "经营强于旧假设，价格仍取决于 AI 需求能否延续到 2027 年底。",
+      "pricing": "2027 年收入假设 1,850 / 2,200 / 2,400 亿美元，净利率 44% / 49% / 52%。四季度指引中值年化约 2,132 亿美元，三季度净利率约 51%。",
+      "expectations": "若期末股价与报价相同，按基准 22 倍 PE 反推，每股盈利需达到 16.275 USD。基准假设为 20.8，均非市场一致预期。",
+      "risk": "最大反证：AI 客户削减订单，新产能利用率下滑。 毛利率连续两季低于 65%。 地缘政治、关税和汇率。",
       "assumptions": [
-        "主锚采用 PE 方法，三档数值 [374.79, 515.34, 655.89] USD",
-        "因前瞻财务预测与情景倍数兑现时点未做独立现金流期限认证，标记为 undated 条件敏感性，不贴今日内在价值或低估标签",
-        "价格基准：358.04 USD（2026-12-21，snap-quote，非交易所认证收盘）",
-        "财务分母：来自 Yahoo 批量报价原始字段（TTM EPS=15.34，Forward EPS=23.42453，BVPS=5.2061195），按供应商报价证券字段用于 USD 敏感性，非价格÷PE倒推；本轮未逐项独立核实财报币种与ADR/ADS换算，不能仅凭quote.currency认定转换已核实"
+        "2027 年每 ADS 盈利，按 51.86 亿份 ADS 等值（259.32 亿股 ÷ 5）",
+        "报表和报价均用 USD。",
+        "收入 1,850 亿美元、净利率 44%。AI 需求回落，折旧上升。",
+        "收入 2,200 亿美元、净利率 49%。",
+        "收入 2,400 亿美元、净利率 52%。2 纳米顺利放量。"
       ],
       "missing": [
-        "核对同一证券的预测期、每股盈利口径及倍数适用日。",
-        "一手财报原件与交易所公告未在本批次逐家重读（使用冻结行情与原研究底稿）",
-        "DCF 股权自由现金流模型参数与资本开支预测未纳入本批次自动计值",
-        "报价币种USD/财报币种TWD与ADR/ADS每股字段的独立转换桥接待核；供应商比率内部一致不等于一手验证"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "snap-quote",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
-          "url": "src/data/companyMarketSnapshot.json",
+          "id": "filing-1",
+          "title": "台积电 2026Q3 业绩公告与指引（6-K）",
+          "url": "https://www.sec.gov/Archives/edgar/data/0001046179/000104617926000726/a3q26e_withguidancexfinal.htm",
+          "asOf": "2026-10-15"
+        },
+        {
+          "id": "filing-2",
+          "title": "台积电 2026Q3 管理层报告",
+          "url": "https://investor.tsmc.com/english/quarterly-results/2026/q3",
+          "asOf": "2026-10-15"
+        },
+        {
+          "id": "filing-3",
+          "title": "台积电 2026 年 11 月营收（6-K）",
+          "url": "https://www.sec.gov/Archives/edgar/data/0001046179/000104617926000870/tsm-revenue20261210.htm",
+          "asOf": "2026-12-10"
+        },
+        {
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-21/tencent-quotes.json",
           "asOf": "2026-12-21"
-        },
-        {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-21/yahoo-quote-batch.json",
-          "asOf": "2026-12-21"
-        },
-        {
-          "id": "universe-adr",
-          "title": "历史导出，仅供对照。本次取值见方法输入与当期研究情景",
-          "url": "public/research/comprehensive-valuation-2026-10-22/universe-adr.json",
-          "asOf": "2026-10-22"
-        },
-        {
-          "id": "adr-val",
-          "title": "ADR 估值底稿与类别模型（2026-10-20 版本）",
-          "url": "public/research/adr-valuation-2026-10-20/valuation.json",
-          "asOf": "2026-10-20"
-        },
-        {
-          "id": "lynch",
-          "title": "Lynch 增速与分类（原研究，2026-10-20 核验）",
-          "url": "public/data/lynch.json",
-          "asOf": "2026-10-20"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/build-company-valuations-international.py（Orca 国际市场批量脚本）",
-        "note": "已按快照分母和原研究倍数或股息率复算三档。未核定兑现日，未重新认证财务预测。"
-      },
-      "legacy": {
-        "rating": "观察",
-        "headline": "观察（估值初稿，未认证）：业务增长有原件支撑，但不以营收增长推算2027 EPS；7nm以下不是HPC收入占比；估值：晶圆代工类PE 法，基准 US$514.48（+44%）；周期行业：需用中周期盈利估值，TTM / 前瞻低 PE 不自动代表便宜；未取得中周期盈利，评级封顶观察。仅为研究假设，不构成买卖建议。",
-        "note": "旧研究评级与旧价格判断，未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-22 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {
@@ -11554,6 +11493,145 @@
         "rating": "观察",
         "headline": "观察：经营动量强且有原件支撑（Q2 调整后净收入 +40%、会员 +35%、净利 +61%），但现价 $15.76 对 Base $19 仅 +21%、对 Bear $8 下行 −49%，盈亏比约 0.42:1，远低于 2:1；FY2026 指引需要下半年盈利较上半年 +52%，尚待验证",
         "note": "旧研究评级与旧价格判断，未随本轮价格静默改写"
+      }
+    },
+    {
+      "key": "adr:CBRS",
+      "market": "adr",
+      "code": "CBRS",
+      "name": "Cerebras Systems",
+      "asOf": "2026-12-21",
+      "currency": "USD",
+      "status": "conditional",
+      "price": {
+        "value": 141.38,
+        "currency": "USD",
+        "date": "2026-12-21",
+        "source": "quote"
+      },
+      "priceRef": {
+        "key": "adr:CBRS",
+        "closeDate": "2026-12-21"
+      },
+      "value": {
+        "low": 36.4,
+        "base": 124.1,
+        "high": 232.5,
+        "kind": "future",
+        "date": "2027-12-31",
+        "primaryMethod": "PS"
+      },
+      "methods": [
+        {
+          "name": "PS",
+          "applicable": true,
+          "reason": "公司亏损，市盈率不适用，改用每股收入乘市销率。9 月末流动资金没有另加，因为大部分要投进机房。没有折现，也没有做现金流折现模型交叉验证。",
+          "formula": "每股收入 × PS × 汇率。报表和报价均用 USD。",
+          "inputs": {
+            "fiscalYear": "FY2027",
+            "currency": "USD",
+            "fx": 1,
+            "perShare": [
+              4.55,
+              7.3,
+              9.3
+            ],
+            "multiples": [
+              8,
+              17,
+              25
+            ]
+          },
+          "sourceIds": [
+            "filing-1",
+            "filing-2",
+            "filing-3",
+            "filing-4"
+          ],
+          "values": [
+            36.4,
+            124.1,
+            232.5
+          ]
+        },
+        {
+          "name": "PE",
+          "applicable": false,
+          "reason": "尚无稳定的正常化盈利，市盈率不能说明经营价值。",
+          "formula": "",
+          "inputs": {},
+          "values": null,
+          "sourceIds": []
+        },
+        {
+          "name": "PEG",
+          "applicable": false,
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
+          "inputs": {},
+          "values": null,
+          "sourceIds": []
+        },
+        {
+          "name": "PB",
+          "applicable": false,
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
+          "inputs": {},
+          "values": null,
+          "sourceIds": []
+        }
+      ],
+      "quality": "收入有合同支撑，盈利没有。证据偏薄，等四季报和年报。",
+      "pricing": "2027 年收入假设 15 / 23 / 29 亿美元。基准低于管理层“三倍”说法对应的约 28.5 亿，因为它不是正式指引。股数已计入约 0.72 亿股潜在稀释。",
+      "expectations": "若期末股价与报价相同，按基准 17 倍 PS 反推，每股收入需达到 8.316 USD。基准假设为 7.3，均非市场一致预期。",
+      "risk": "最大反证：最大客户占比不降，或 OpenAI 因交付延误行使终止权。 收入连续两个季度环比下滑。二季度已出现过一次 −6.9%。 现金消耗持续快过融资。按三季度速度，78 亿美元现金约够九个季度，但资本开支还在加快。 解禁和认股权证行权继续扩大流通股。",
+      "assumptions": [
+        "2027 年 GAAP 收入 ÷ 摊薄股数（3.12–3.30 亿股）",
+        "报表和报价均用 USD。",
+        "2027 年收入 15 亿美元 ÷ 3.30 亿股。机房交付延后，毛利率停在三成以下。",
+        "2027 年收入 23 亿美元 ÷ 3.15 亿股。约为 2026 年指引的 2.4 倍。",
+        "2027 年收入 29 亿美元 ÷ 3.12 亿股。管理层三倍目标基本兑现。"
+      ],
+      "missing": [
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
+      ],
+      "sources": [
+        {
+          "id": "filing-1",
+          "title": "Cerebras 2026Q3 业绩公告（8-K 附件）",
+          "url": "https://www.sec.gov/Archives/edgar/data/0002021728/000162828026073366/cbrsannouncesfinancialresu.htm",
+          "asOf": "2026-11-12"
+        },
+        {
+          "id": "filing-2",
+          "title": "Cerebras 2026Q3 季报（10-Q）",
+          "url": "https://www.sec.gov/Archives/edgar/data/0002021728/000162828026073494/cbrs-20260930.htm",
+          "asOf": "2026-11-12"
+        },
+        {
+          "id": "filing-3",
+          "title": "Cerebras 2026Q2 季报（10-Q）",
+          "url": "https://www.sec.gov/Archives/edgar/data/0002021728/000162828026056357/cbrs-20260630.htm",
+          "asOf": "2026-06-30"
+        },
+        {
+          "id": "filing-4",
+          "title": "Cerebras 招股书（424B4）",
+          "url": "https://www.sec.gov/Archives/edgar/data/2021728/000162828026035214/cerebras-424b4.htm",
+          "asOf": "2026-05-13"
+        },
+        {
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-21/tencent-quotes.json",
+          "asOf": "2026-12-21"
+        }
+      ],
+      "review": {
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-22 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     }
   ]

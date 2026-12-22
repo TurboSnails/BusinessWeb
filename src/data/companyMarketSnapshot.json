@@ -34497,6 +34497,28 @@
     "mcpStatus": "MCP未取回完整资料；使用独立批量行情，财报未重核",
     "symbol": "SOFI"
   },
+  "adr:CBRS": {
+    "price": 141.38,
+    "currency": "USD",
+    "marketTime": "2026-12-21T16:00:01-05:00",
+    "date": "2026-12-21",
+    "checkedAt": "2026-12-21T22:29:40.698733+00:00",
+    "provider": "腾讯延迟行情",
+    "source": "research/data-refresh-2026-12-21/tencent-quotes.json",
+    "session": "供应商最后报价，非交易所认证收盘",
+    "financialPeriod": null,
+    "financialSource": null,
+    "financialCheckedAt": null,
+    "financialCurrency": null,
+    "trailingPE": null,
+    "forwardPE": 75.42399,
+    "low52": 77.84,
+    "high52": 386.34,
+    "valuationMarketTime": "2026-12-21T16:00:01-05:00",
+    "valuationSource": "research/data-refresh-2026-12-21/yahoo-quote-batch.json",
+    "mcpStatus": "MCP未取回完整资料；使用独立批量行情，财报未重核",
+    "symbol": "CBRS"
+  },
   "ndx:ALNY": {
     "price": 173.27,
     "currency": "USD",

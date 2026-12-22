@@ -1,4 +1,4 @@
-{"schemaVersion":1,"source":[{"id":"company-archive-cn","url":"data/cn.json","fetchedAt":null},{"id":"company-archive-hk","url":"data/hk.json","fetchedAt":null},{"id":"company-archive-us","url":"data/us.json","fetchedAt":null},{"id":"company-archive-adr","url":"data/adr.json","fetchedAt":null}],"asOf":"2026-12-21","asOfByMarket":{"cn":"2026-12-21","hk":"2026-12-21","us":"2026-12-21"},"generatedAt":"2026-12-21T22:29:59.572Z","frequency":"daily","expectedLagDays":3,"calendar":"us","units":{},"currency":null,"status":"complete","version":1,"count":1577,"items":[
+{"schemaVersion":1,"source":[{"id":"company-archive-cn","url":"data/cn.json","fetchedAt":null},{"id":"company-archive-hk","url":"data/hk.json","fetchedAt":null},{"id":"company-archive-us","url":"data/us.json","fetchedAt":null},{"id":"company-archive-adr","url":"data/adr.json","fetchedAt":null}],"asOf":"2026-12-21","asOfByMarket":{"cn":"2026-12-21","hk":"2026-12-21","us":"2026-12-21"},"generatedAt":"2026-12-22T10:34:03.869Z","frequency":"daily","expectedLagDays":3,"calendar":"us","units":{},"currency":null,"status":"complete","version":1,"count":1578,"items":[
 {"c":"MSFT","n":"微软","m":"us","s":"信息技术","p":"wr","q":"weiruan"},
 {"c":"NVDA","n":"英伟达","m":"us","s":"信息技术","p":"ywd","q":"yingweida"},
 {"c":"AVGO","n":"博通","m":"us","s":"信息技术","p":"bt","q":"botong"},
@@ -586,6 +586,7 @@
 {"c":"BTI","n":"英美烟草","m":"adr","s":"日常消费","p":"ymyc","q":"yingmeiyancao"},
 {"c":"ONC","n":"百济神州（BeOne）","m":"adr","s":"医疗保健","p":"bjszbeone","q":"baijishenzhoubeone"},
 {"c":"SOFI","n":"SoFi Technologies","m":"adr","s":"金融"},
+{"c":"CBRS","n":"Cerebras Systems","m":"adr","s":"信息技术"},
 {"c":"00001","n":"长和","m":"hk","s":"综合企业","p":"ch","q":"changhe"},
 {"c":"00002","n":"中电控股","m":"hk","s":"公用事业","p":"zdkg","q":"zhongdiankonggu"},
 {"c":"00003","n":"香港中华煤气","m":"hk","s":"公用事业","p":"xgzhmq","q":"xianggangzhonghuameiqi"},

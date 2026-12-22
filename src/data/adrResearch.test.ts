@@ -12,18 +12,22 @@ beforeAll(async () => {
   companies = await loadCompanies('adr')
 })
 const find = (code: string) => companies.find(c => c.code === code)!
-const generated = () => companies.filter(c => c.code !== 'SOFI') // SOFI 为 2026-10-07 补录的完整版，不在批量复核（66家）内
+// SOFI（2026-10-07）、CBRS（2026-12-22）为单独补录，不在批量复核（66家）内
+const generated = () => companies.filter(c => c.code !== 'SOFI' && c.code !== 'CBRS')
 const metric = (code: string, key: string) => find(code).metrics.find(([k]) => k === key)?.[1] ?? ''
 
 describe('非标普全部分类的原件复核与运行时覆盖', () => {
   it('66家/4分类全部可打开本轮报告，旧detail层不覆盖', () => {
     const audit = read('audit.json')
-    expect(companies).toHaveLength(67)
-    expect(new Set(companies.map(c => c.code)).size).toBe(67)
+    expect(companies).toHaveLength(68)
+    expect(new Set(companies.map(c => c.code)).size).toBe(68)
     expect(audit.categories).toEqual({ 海外龙头: 30, 中概: 21, 新兴市场平台: 13, '新上市/热门': 2 })
     for (const row of audit.companies) {
       const company = find(row.code)
-      expect(company.headline).toContain(row.judgment)
+      // TSM 已按三季报复核：10-07 的结论与情景移入存档行，旧报告文件仍保留
+      const reviewed = row.code === 'TSM'
+      expect(reviewed ? metric(row.code, '上轮结论存档') : company.headline).toContain(row.judgment)
+      if (reviewed) expect(metric(row.code, '上轮情景假设存档')).toMatch(/悲观.*基准.*乐观/)
       expect(company.scenarios).toHaveLength(3)
       // 估值初稿覆盖层给出数字情景价的公司有条件研究门槛（带「不是已认证买入区」声明）；其余仍为 [MISSING]
       const hasDraftPrice = company.scenarios?.every(sc => scenarioPriceText(sc.price).includes('估值初稿'))
@@ -32,8 +36,8 @@ describe('非标普全部分类的原件复核与运行时覆盖', () => {
       expect(company.ratioNote).toMatch(/未完成认证|估值初稿（未认证）|不认证/)
       expect(metric(row.code, '价格锚点')).toMatch(/\d{4}-\d{2}-\d{2}T/)
       expect(metric(row.code, '价格锚点')).toContain('非交易所认证收盘')
-      expect(company.researchReport).toBe(`research/adr-2026-10-07/${row.code}.html`)
-      expect(existsSync(resolve('public', company.researchReport!))).toBe(true)
+      expect(company.researchReport).toBe(reviewed ? 'research/holdings-refresh-2026-12-22/index.html#adr-TSM' : `research/adr-2026-10-07/${row.code}.html`)
+      expect(existsSync(resolve('public', company.researchReport!.split('#')[0]))).toBe(true)
       const report = readFileSync(resolve(directory, `${row.code}.md`), 'utf8')
       expect([...report.matchAll(/^## \d+ ·/gm)]).toHaveLength(15)
       expect(report).toContain(row.filing)
