@@ -1,6 +1,4 @@
 /* 每日决策页（/invest/daily）只管布局，外观来自 refine.css 的变量和 rf-* 类。 */
-/* .rf 的变量只在页面内有效，整页底色只能在这里写出 --rf-bg 的值 */
-body:has(.dr-page) { background: #F5F4F0; }
 .dr-page { padding-bottom: 40px; font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }
 .dr-page :is(p, dl, dd, ul, figure) { margin: 0; }
 .dr-page ul { padding: 0; list-style: none; }
@@ -40,9 +38,12 @@ body:has(.dr-page) { background: #F5F4F0; }
 .dr-two .rf-panel__head { min-height: 36px; }
 .dr-page .dr-metrics { display: flex; flex-wrap: wrap; gap: 12px 30px; margin: 12px 0 16px; }
 .dr-page .dr-positions { margin-bottom: 8px; }
-.dr-positions li { padding: 7px 0; }
-.dr-positions li > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; }
-.dr-positions b { font-weight: 600; }
+.dr-holding { display: flex; align-items: center; gap: 12px; padding: 7px 0; }
+.dr-holding__main { flex: 1; min-width: 0; }
+.dr-holding__line { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; }
+.dr-holding b { color: var(--rf-text); font-weight: 600; }
+.dr-holding small { font-size: 12.5px; }
+.dr-holding b small { display: inline; margin-left: 4px; color: var(--rf-text-small); font-size: 12.5px; font-weight: 400; }
 .dr-bar { display: block; }
 .dr-bar__track { fill: var(--rf-track); }
 .dr-bar__fill { fill: var(--rf-bar); }
@@ -54,6 +55,8 @@ body:has(.dr-page) { background: #F5F4F0; }
 .dr-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; margin-top: 16px; }
 .dr-links small { display: inline; }
 
+/* 窄栏里名称和占比各占一行，免得有的换行有的不换 */
+@media (max-width: 900px) { .dr-holding__line { flex-direction: column; } }
 @media (max-width: 640px) {
   .dr-focus--chart { grid-template-columns: minmax(0, 1fr); }
   .dr-item { grid-template-columns: 58px minmax(0, 1fr) 14px; gap: 10px; }

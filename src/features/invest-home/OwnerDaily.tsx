@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ChevronRight, ListChecks, Wallet } from 'lucide-react'
+import { CompanyIcon } from '../../components/CompanyIcon'
 import type { officialPlan } from '../invest-desk/decision'
 import { pct, usd } from '../investment-plan/components/profitFormat'
 import type { Profit } from '../investment-plan/ownerProfit'
@@ -17,21 +18,28 @@ function ProfitCell({ label, profit }: { label: string; profit: Profit | null })
 /** 细条：深色为当前占比，金色刻度为目标 */
 function DriftBar({ seat, scale }: { seat: Seat; scale: number }) {
   const at = (value: number) => (value / scale * 100).toFixed(1) + '%'
-  return <li>
-    <div><b>{seat.label}</b><span className="rf-sub">{seat.actual.toFixed(2)}% · 目标 {seat.target}% · 偏离 {signed(seat.drift)}</span></div>
+  return <li className="dr-holding">
+    {/* 模拟持仓都在美股；一个仓位有两只时用第一只的图标，代码全部列出 */}
+    <CompanyIcon market="us" code={seat.codes[0]}/>
+    <div className="dr-holding__main"><div className="dr-holding__line"><b>{seat.label} <small>{seat.codes.join('、')}</small></b><span className="rf-sub">{seat.actual.toFixed(2)}% · 目标 {seat.target}% · 偏离 {signed(seat.drift)}</span></div>
     <svg className="dr-bar" width="100%" height="14" aria-hidden="true">
       <rect className="dr-bar__track" y="4" width="100%" height="6" rx="3"/>
       <rect className="dr-bar__fill" y="4" width={at(seat.actual)} height="6" rx="3"/>
       <rect className="dr-bar__mark" x={at(seat.target)} width="2" height="14" rx="1"/>
-    </svg>
+    </svg></div>
   </li>
+}
+
+function ReportRow({ report, note }: { report: Report; note?: string }) {
+  return <li className="dr-holding"><CompanyIcon market="us" code={report.code}/>
+    <span><b>{report.name} <small>{report.code}</small></b><small>{report.date}{report.estimate && '（预计）'}{note && ' · ' + note}</small></span></li>
 }
 
 function Earnings({ calendar }: { calendar: Calendar }) {
   if (calendar.status !== 'ready') return <p>{calendar.status === 'loading' ? '正在读取财报日历…' : '财报日历缺失或过期，请到公司官网核对。'}</p>
   const { soon, next, unknown } = calendar
   return <>
-    {soon.length ? <ul>{soon.map(r => <li key={r.code}>{r.name} {r.date}{r.estimate && '（预计）'} · {r.days ? r.days + ' 天后' : '今天'}</li>)}</ul>
+    {soon.length ? <ul>{soon.map(r => <ReportRow key={r.code} report={r} note={r.days ? r.days + ' 天后' : '今天'}/>)}</ul>
       : <p>没有已知日期的持仓财报。{next && `最近一次是${next.name}，${next.date}${next.estimate ? '（预计）' : ''}。`}</p>}
     {unknown.length > 0 && <p>日期待公布：{unknown.join('、')}。</p>}
   </>
@@ -67,7 +75,8 @@ export function OwnerDaily({ book, calendar, reports, plan, loading = false }: {
       <div className="dr-rule"><h3>②可转债双低　③管理期货 / 谷底回补　④A 股 ETF 择时</h3><p>仅观察，未建仓，模拟组合本月没有对应动作。</p></div>
       <div className="dr-rule"><h3>未来 {EARNINGS_WINDOW} 天财报</h3><Earnings calendar={calendar}/></div>
       {reports.length > 0 && <div className="dr-rule"><h3>最近已披露</h3>
-        <p>{reports.map(r => `${r.name} ${r.date}`).join('、')}。<Link className="rf-link" to="/invest/my-plan#ip-owner-books-title">对照持仓依据</Link></p></div>}
+        <ul>{reports.map(r => <ReportRow key={r.code} report={r}/>)}</ul>
+        <p><Link className="rf-link" to="/invest/my-plan#ip-owner-books-title">对照持仓依据</Link></p></div>}
     </section>
   </div>
 }
