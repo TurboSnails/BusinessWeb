@@ -42,7 +42,7 @@ export function researchDateOf(asOf: string | null | undefined): ResearchDate | 
 export interface LatestReport { date: string; period: string | null }
 
 /**
- * 每家公司最近一次已披露财报：财报追踪里有结果的事件，加上财报日历的历史披露。
+ * 每家公司最近一次已披露财报：财报追踪里有结果的事件，加上财报日历的历史披露与窗口外最近披露（持仓公司）。
  * 键为证券身份（us / ndx / adr 同一只美股算同一家）。只有预期、没有结果的排期不算已披露。
  */
 export function latestReports(track: EarningsTrackFile | null, calendar: EarningsCalendar | null, today: string): Map<string, LatestReport> {
@@ -61,6 +61,7 @@ export function latestReports(track: EarningsTrackFile | null, calendar: Earning
     if (hasReported(item)) add(item, item.appoint?.actual || item.date, item.period)
     for (const h of item.history ?? []) if (h.epsActual !== null) add(item, h.date, null)
   }
+  for (const d of calendar?.disclosed ?? []) add(d, d.date, null)
   return out
 }
 

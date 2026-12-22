@@ -416,6 +416,8 @@ curl -fsS -H "Authorization: Bearer $CRON_SECRET" "https://business-web-black.ve
 
 **失败与空表**：每个源独立；某源失败时保留上次文件里该源的条目和**原来的日期**（条目标 `carried`，`sources[id].ok = false`、`fetchedAt` 保持上次成功时间，连续失败会在新鲜度检查里变成过期）。A 股非披露季（如 11–12 月）预约披露表为空属正常，不是故障。
 
+**持仓公司的窗口外披露（`disclosed`，2026-12-22）**：窗口只到今天前 14 天，披露更早、下次财报又在 42 天之外的公司，以及披露后才入库的公司，在日历条目和财报追踪里都没有记录，公司页只能写「最近财报日未知」（GOOG、GOOGL、NTRA、CBRS）。每天采集时按 `ownerAllocation.json` 的持仓名单（同一发行人的另一类股份一起算）取 Yahoo 历史里最近一次有实际值的披露日，单独写进 `disclosed`；日历或追踪已有同样新的记录时不重复，取数失败时沿用上次且日期不倒退。只存日期，只供公司页和公司库判断研究是否早于财报，不进 `items` 与 `earnings-track.json`，所以不会出现在财报日程、每日决策页或预期对比里。换仓后想立刻补：`node scripts/earnings-calendar.mjs --refresh-disclosed`（只改这一段，不到一分钟）。
+
 ### 财报预期存档 earnings-track.json
 
 日历采集完成后运行 `node scripts/earnings-track.mjs` 追加记录，再运行 `node scripts/verify-earnings-track.mjs`。校验需要完整 Git 历史和 Node 24，逐条对照原始日历与上一版存档。采集或核验失败时不提交这批改动。

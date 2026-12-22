@@ -95,6 +95,8 @@ export interface CnNotice {
 }
 export interface SourceStatus { label: string; url: string; ok: boolean | null; fetchedAt: string | null; error: string | null; skipped?: boolean }
 export interface CnWindow { reportDate: string; period: string; label: string; start: string; end: string }
+/** 持仓公司最近一次已披露财报：披露日早于日历窗口、财报追踪也没存到时才有。只有日期；不是日程，不进 items */
+export interface DisclosedReport { market: EarningsMarket; code: string; name: string; date: string; asOf: string; source: string }
 export interface EarningsCalendar {
   schemaVersion: 1
   generatedAt: string
@@ -103,6 +105,7 @@ export interface EarningsCalendar {
   sources: Record<string, SourceStatus>
   seasons: { cn?: { next: CnWindow | null; rule: string }; hk?: { rule: string } }
   items: EarningsItem[]
+  disclosed?: DisclosedReport[]
   cnNotices: CnNotice[]
 }
 
@@ -115,6 +118,7 @@ export function asEarningsCalendar(v: unknown): EarningsCalendar | null {
     sources: x.sources && typeof x.sources === 'object' ? x.sources : {},
     seasons: x.seasons ?? {},
     cnNotices: Array.isArray(x.cnNotices) ? x.cnNotices : [],
+    disclosed: Array.isArray(x.disclosed) ? x.disclosed.filter(d => d && typeof d.code === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d.date)) : [],
     items: x.items.filter(i => i && typeof i.code === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(i.date)),
   }
 }
