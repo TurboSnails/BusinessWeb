@@ -16,6 +16,7 @@ on:
       - '.github/workflows/kpl-tabs.yml'
       - 'scripts/kpl-*.mjs'
       - 'scripts/lib/stock-flow.mjs'
+      - 'scripts/short-term-*.mjs'
   workflow_dispatch:
 
 permissions:
@@ -69,8 +70,9 @@ jobs:
           }
 
           budget=$(( JOB_MINUTES * 60 - 300 ))
-          for tab in daban lhb plates funds sector-flow abnormal review rank auction disclosure timeline holders irm stock; do
+          for tab in daban lhb plates funds sector-flow abnormal review rank auction disclosure timeline holders irm stock short-term-theme; do
             f="scripts/kpl-$tab.mjs"
+            [ "$tab" = short-term-theme ] && f="scripts/$tab.mjs" # 短线题材页读数：只读上面 review 写好的日线快照
             [ -f "$f" ] || continue
             left=$(( budget - SECONDS ))
             if [ "$left" -lt 60 ]; then echo "::warning::时间预算用完，跳过 $f 及之后的脚本"; echo "$f budget" >> "$RUNNER_TEMP/failed-scripts.txt"; break; fi
@@ -82,7 +84,7 @@ jobs:
         shell: bash
         # 脚本被超时杀掉时可能留下写了一半的文件：解析失败的一律还原成上一版，不提交坏文件
         run: |
-          for f in public/data/kpl-*.json $(git ls-files -m -o --exclude-standard 'data-raw/' | grep '\.json$' || true); do
+          for f in public/data/kpl-*.json public/data/short-term-theme.json $(git ls-files -m -o --exclude-standard 'data-raw/' | grep '\.json$' || true); do
             [ -f "$f" ] || continue
             if ! node -e "JSON.parse(require('fs').readFileSync(process.argv[1], 'utf8'))" "$f" 2>/dev/null; then
               echo "::warning::$f 不是合法 JSON，已还原"
@@ -94,7 +96,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git add -A -- 'public/data/kpl-*.json' 'data-raw/kpl-*' 'data-raw/stock-flow' 2>/dev/null || true
+          git add -A -- 'public/data/kpl-*.json' 'public/data/short-term-theme.json' 'data-raw/kpl-*' 'data-raw/short-term-mood' 'data-raw/stock-flow' 2>/dev/null || true
           if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           # 部署预算：只改了生成时间戳（20 小时内）就不提交——每次推 main 都占一次 Vercel 部署额度（docs/data-maintenance.md「部署预算」）
           gate=0; node scripts/data-commit-gate.mjs || gate=$?

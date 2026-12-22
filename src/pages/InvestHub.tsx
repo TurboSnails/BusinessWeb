@@ -6,7 +6,7 @@ import {
   ChevronRight, CircleCheck, ClipboardCheck, Compass, Cpu, Database, Dna, Factory, FileChartColumn, FlaskConical,
   Gauge, GitCompareArrows, Globe2, Grid3X3, HeartPulse, History, Landmark, Layers, Library, ListChecks, ListFilter,
   Microscope, Network, Newspaper, NotebookPen, PanelTop, PieChart, Radar, RefreshCw, Scale, Search, ShieldCheck,
-  Sparkles, Star, Target, Telescope, Timer, TrendingUp, Wallet, Waves, X, type LucideIcon,
+  Sparkles, Star, Target, Telescope, Timer, TrendingUp, Wallet, Waves, X, type LucideIcon, Zap,
 } from 'lucide-react'
 import { useListReturn } from '../hooks/useListReturn'
 import SmartLink from '../components/SmartLink'
@@ -26,6 +26,7 @@ import '../styles/refine.css'
 import '../styles/invest-home-refine.css'
 
 const TopicDesk = React.lazy(() => import('../features/mid-term/TopicDesk'))
+const ShortTermDesk = React.lazy(() => import('../features/short-term-theme/ShortTermDesk'))
 
 const planSections = [
   // 与页面顺序一致：今天的事与持仓概况在深色块，接着是市场、自己的记录、仓位规则
@@ -42,7 +43,7 @@ const entryIcons: Record<string, LucideIcon> = {
   '/industry-landscape': Factory, '/future-trends': Telescope, '/invest/narrative': Waves,
   '/invest/ai-token-economics': Network, '/invest/mid-term/ai': Sparkles, '/invest/mid-term/oncology': Dna,
   '/invest/mid-term/adas': Car, '/invest/mid-term/robotics': Bot, '/invest/mid-term/cn-semis': Cpu,
-  '/invest/mid-term/biotech-global': Microscope, '/dcf': Calculator, '/invest/comprehensive-valuation': Scale,
+  '/invest/mid-term/biotech-global': Microscope, '/invest/short-term-theme': Zap, '/dcf': Calculator, '/invest/comprehensive-valuation': Scale,
   '/valuation': PanelTop, '/candidates': Star, '/watch': Radar, '/pulse': Globe2, '/monitor': Gauge,
   '/invest/macro-masters': BriefcaseBusiness, '/invest/polymarket': ChartPie, '/daily-analysis': CalendarDays,
   '/sector-rotation': RefreshCw, '/limit-up-analysis': TrendingUp, '/market-mood': Activity, '/ths-mood': ChartColumn,
@@ -369,6 +370,7 @@ export default function InvestHub(): JSX.Element {
                         {group.hint && <p className="rf-sub">{group.hint}</p>}
                       </div>
                       <div className="rf-panel"><GroupEntries group={group} /></div>
+                      {group.id === 'shortterm' && <React.Suspense fallback={null}><ShortTermDesk /></React.Suspense>}
                     </>}
               </section>
             })}

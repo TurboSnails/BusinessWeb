@@ -1,13 +1,13 @@
 import React from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { ArrowUpRight, BookOpen, Bot, BriefcaseBusiness, Building2, ChartLine, Layers, Compass, Flame, FlaskConical, History, Network, Newspaper, Search, X } from 'lucide-react'
+import { ArrowUpRight, BookOpen, Bot, BriefcaseBusiness, Building2, ChartLine, Layers, Compass, Flame, FlaskConical, History, Network, Newspaper, Search, X, Zap } from 'lucide-react'
 import { Page } from '../components/ui'
 import SmartLink from '../components/SmartLink'
 import { INVEST_DESKS, SEARCHABLE_PAGES, investSearchExtras, searchPages, type SearchablePage } from '../data/siteMap'
 import '../styles/directory.css'
 
 const icons: Record<string, typeof Search> = {
-  plan: BriefcaseBusiness, company: Building2, industry: Network, midterm: Flame, market: ChartLine, news: Newspaper, funds: Layers, lab: FlaskConical, library: BookOpen,
+  plan: BriefcaseBusiness, company: Building2, industry: Network, midterm: Flame, shortterm: Zap, market: ChartLine, news: Newspaper, funds: Layers, lab: FlaskConical, library: BookOpen,
 }
 // 旧版 ?section= 参数：估值分析、候选与跟踪已并入公司研究
 const legacySection: Record<string, string> = { tools: 'company', follow: 'company' }

@@ -35,7 +35,7 @@ describe('全站目录', () => {
   it('八个投资工作区各有一个目录分类，旧 section=tools / follow 落到公司研究，旧页名可搜', () => {
     openDirectory()
     const filters = within(screen.getByRole('group', { name: '按用途筛选' }))
-    for (const name of ['持仓与风控', '公司研究', '产业链', '热门题材', '市场观察', '指数与基金', '策略验证', '方法与档案']) expect(filters.getByRole('button', { name })).toBeTruthy()
+    for (const name of ['持仓与风控', '公司研究', '产业链', '热门题材', '短线题材', '市场观察', '指数与基金', '策略验证', '方法与档案']) expect(filters.getByRole('button', { name })).toBeTruthy()
     cleanup()
     const legacy = openDirectory('/directory?section=follow')
     expect(legacy.getByText('候选池')).toBeTruthy()

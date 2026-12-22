@@ -53,7 +53,7 @@ describe('INVEST_GROUPS', () => {
       '/index-panorama/', '/invest/blogger-views',
       '/lab/etf-flow', '/lab/etf-uptrend', '/lab/etf-watch-pool', '/lab/portfolio-rebalance', '/lab/etf-macd-good', '/lab/etf-hs300-timing', '/lab/etf-signal-plans', '/lab/etf-timing',
       '/invest/strategy/spec', '/invest/strategy-lab', '/invest/strategy-health', '/invest/verified', '/invest/us-data', '/invest/bear-market-options', '/invest/cbond-double-low-guide',
-      '/invest/mid-term/ai', '/invest/mid-term/oncology', '/invest/mid-term/adas', '/invest/mid-term/robotics', '/invest/mid-term/cn-semis', '/invest/mid-term/biotech-global',
+      '/invest/mid-term/ai', '/invest/mid-term/oncology', '/invest/mid-term/adas', '/invest/mid-term/robotics', '/invest/mid-term/cn-semis', '/invest/mid-term/biotech-global', '/invest/short-term-theme',
     ].sort())
     expect(new Set(all).size).toBe(all.length)
   })
@@ -80,7 +80,7 @@ describe('INVEST_GROUPS', () => {
   })
 
   it('任务、组和入口各有唯一归属，个人信息和公开持仓分开', () => {
-    expect(INVEST_DESKS.map(d => d.id)).toEqual(['plan', 'company', 'industry', 'midterm', 'market', 'news', 'funds', 'lab', 'library'])
+    expect(INVEST_DESKS.map(d => d.id)).toEqual(['plan', 'company', 'industry', 'midterm', 'shortterm', 'market', 'news', 'funds', 'lab', 'library'])
     expect(new Set(INVEST_GROUPS.map(g => g.id)).size).toBe(INVEST_GROUPS.length)
     expect(paths('personal')).toEqual(['/invest/my-plan?view=local', '/invest/returns', '/invest/portfolio-risk', '/invest/decision-quality', '/money-freedom'])
     expect(paths('portfolio')).toEqual(['/invest/my-plan', '/invest/my-rules', '/investment-plan-2026'])
@@ -90,6 +90,7 @@ describe('INVEST_GROUPS', () => {
     expect(groupIds('company')).toEqual(['research', 'tools', 'candidates'])
     expect(groupIds('industry')).toEqual(['industry'])
     expect(groupIds('midterm')).toEqual(['midterm'])
+    expect(groupIds('shortterm')).toEqual(['shortterm'])
     expect(groupIds('market')).toEqual(['today', 'third-party'])
     expect(groupIds('news')).toEqual(['news', 'events'])
     expect(groupIds('funds')).toEqual(['index', 'funds', 'execution', 'bond-option'])

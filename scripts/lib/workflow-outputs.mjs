@@ -47,6 +47,7 @@ export const WORKFLOW_OUTPUTS = {
       { file: 'public/data/kpl-irm.json', script: 'scripts/kpl-irm.mjs', date: asOf },
       // kpl-stock-<前缀>.json 没有日期，查索引
       { file: 'public/data/kpl-stock.json', script: 'scripts/kpl-stock.mjs', date: asOf },
+      { file: 'public/data/short-term-theme.json', script: 'scripts/short-term-theme.mjs', date: asOf },
     ],
   },
   'ths-tabs': {

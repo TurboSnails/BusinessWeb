@@ -73,6 +73,13 @@ function tab({
 // ---------------------------------------------------------------- 开盘啦
 
 const kpl = {
+  'short-term-theme.json': tab({
+    currency: null,
+    units: {
+      'composite.score|today|prev|groups[].score|items[].rank': '0–100（分位）', 'composite.items[].value': 'amtChg / zt / dt / seal / lb / promo 为比例（0.1 = 10%），top 为板数，amt5 / tov5 为 %',
+      'mood.score|scoreRank': '0–100（分位）', 'mood.prevLimitUpToday|leaders[].fromPeak|stirring.rows[].share|baseShare|ret20': '%',
+    },
+  }),
   'kpl-abnormal.json': tab({
     asOf: p => p?.date, klineFallback: true,
     units: {

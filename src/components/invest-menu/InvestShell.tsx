@@ -33,7 +33,7 @@ export function resolveInvestPlace(pathname: string, search: string, hash: strin
   return here.startsWith('/invest/') ? { deskId: null, path: null, exact: false } : null
 }
 
-/** 九个分类和各自的功能。当前分类默认展开，其余点箭头展开；点分类名进入分类首页 */
+/** 十个分类和各自的功能。当前分类默认展开，其余点箭头展开；点分类名进入分类首页 */
 function InvestMenu({ place, onNavigate }: { place: InvestPlace; onNavigate?: () => void }): JSX.Element {
   const { pathname } = useLocation()
   const [toggled, setToggled] = useState<Record<string, boolean>>({})

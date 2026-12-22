@@ -159,6 +159,17 @@ export const INVEST_DESKS: InvestDesk[] = [
     ],
   },
   {
+    id: 'shortterm', title: '短线题材', compact: '短线', question: '今天短线有多热，资金在炒哪些新题材，哪些短线打法历史上真的有用？',
+    groups: [
+      {
+        id: 'shortterm', title: '回测与今日读数',
+        links: [
+          { path: '/invest/short-term-theme', label: '短线情绪分与打法', short: '今天多热，哪些打法有用', desc: '成交额、涨跌停、封板率、连板、晋级率和成交额 / 换手率前五合成的短线情绪分，冰点买龙头、冰点新题材首板、情绪低谷买恢复卖、预埋下一个题材、中线做 T、缠论买点七条打法的回测结论，加上收盘后的情绪冰点读数、前几个龙头、新启动与有异动的行业' },
+        ],
+      },
+    ],
+  },
+  {
     id: 'market', title: '市场观察', compact: '市场', question: '市场发生了什么，哪些变化值得进一步核实？',
     stages: { today: '行情与宏观', 'third-party': 'A 股情绪' },
     groups: [
@@ -383,6 +394,7 @@ const PAGE_ALIASES: Record<string, string[]> = {
   '/invest/us-data': ['暗池', '期权资金', '美股'],
   '/money-freedom': ['FIRE', '4% 法则', '财务自由'],
   '/first-book': ['正念投资', '书'],
+  '/invest/short-term-theme': ['冰点', '龙头', '打板', '首板', '做T', '缠论', '板块轮动', '湖滨四季', '短线'],
   '/invest/review': ['改进清单', '建站建议', '待办', '决策复盘', '我的决策复盘', '证伪条件', '复查日', '下次复查'],
   '/invest/daily': ['今日投资决策', '每日投资决策', '今日投资事项'],
   '/invest/portfolio-risk': ['组合智能体检', '模拟调仓', '穿透上限', '持仓穿透', '底层风险', 'ETF 重合', '公司敞口', '行业集中度', '重复持仓', '压力测试', '境内ETF穿透', '跨市场同一公司', '历史压力回放', '汇率压力回放', '相关性矩阵', '全持仓穿透'],

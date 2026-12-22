@@ -71,6 +71,32 @@ const FL_CANDS: StrategyLink = { path: FACTOR, hash: 'fl-cands-title' }
 
 export const STRATEGY_SUMMARY: StrategyEntry[] = [
   {
+    id: 'L-160',
+    title: '短线情绪综合分：按热度挑日子、定仓位',
+    market: 'cn',
+    family: '事件与资金',
+    verdict: 'unreliable',
+    verdictText: '探索：两条都不通过',
+    when: '—',
+    why: '成交额变化、涨跌停、封板率、连板、晋级率、成交额与换手率前五合成一个分，分四个阶段。按阶段挑日子追人气股，每投一份少赚 0.17 个百分点；按阶段定市场仓位，比自己的平均仓位年化少 11.1 个百分点，几乎全是一年约 35 倍换手的费用。越活跃时追人气股，亏得越多。',
+    next: '只当「今天有多热」看，不做买卖信号。',
+    link: { path: '/invest/short-term-theme' },
+    date: '2026-12-23',
+  },
+  {
+    id: 'L-159',
+    title: '短线题材、预埋、中线做 T 与缠论三买',
+    market: 'cn',
+    family: '事件与资金',
+    verdict: 'unreliable',
+    verdictText: '探索：七条都不通过',
+    when: '—',
+    why: '扣费后减同类对照：冰点买上上个龙头 −0.30 个百分点、冰点买新题材首板 −2.08、情绪低谷买恢复卖 +0.03、新题材吃一口 −1.63、预埋下一个题材 −0.54、中线票做 T −0.37、缠论日线三买 −1.21。验证区也没有一条过，新题材和筹码干净都没有帮助。',
+    next: '「冰点后等情绪开始回升再买龙头」多 1.92 个百分点（t 1.94），是 55 种补充写法里最好的一个，要用新数据另立一条才能算数。',
+    link: { path: '/invest/short-term-theme' },
+    date: '2026-12-23',
+  },
+  {
     id: 'L-061',
     title: '组合诊断：已通过的几块是不是真分散',
     market: 'multi',

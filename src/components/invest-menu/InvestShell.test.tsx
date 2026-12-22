@@ -38,7 +38,7 @@ describe('resolveInvestPlace', () => {
 })
 
 describe('InvestShell', () => {
-  it('列出九个分类，只展开当前分类，并标出当前页', () => {
+  it('列出十个分类，只展开当前分类，并标出当前页', () => {
     renderAt('/candidates')
     for (const d of INVEST_DESKS) {
       expect(within(menu()).getAllByRole('link', { name: d.title })[0].getAttribute('aria-current')).toBe(d.id === 'company' ? 'true' : null)

@@ -1,0 +1,61 @@
+import { render, screen } from '@testing-library/react'
+import { describe, expect, it } from 'vitest'
+import moodUi from '../../docs/research/mood-composite-2026-12-23/ui.json'
+import ui from '../../docs/research/short-term-theme-2026-12-23/ui.json'
+import reading from '../../public/data/short-term-theme.json'
+import MoodScore, { itemValue } from '../features/short-term-theme/MoodScore'
+import { asMoodVerdict, asReading, asUiData, STRATEGIES } from '../features/short-term-theme/model'
+import { Conclusions, Today } from './ShortTermTheme'
+
+describe('短线题材页', () => {
+  it('结果没出时七张卡都是待算，不出现任何收益数字', () => {
+    const { container } = render(<Conclusions ui={null} />)
+    expect(screen.getAllByText('待算')).toHaveLength(STRATEGIES.length)
+    expect(container.querySelector('table')).toBeNull()
+  })
+
+  it('ui.json 里格式不对的打法仍显示待算', () => {
+    const row = { zone: '探索', n: 100, mean: 1.2, control: 0.2, diff: 1, t: -0.5 }
+    const ui = asUiData({ strategies: [{ id: 'S1', verdict: '探索结果', rows: [row] }, { id: 'S2', verdict: '坏的', rows: [{ zone: '探索', n: '1' }] }] })
+    render(<Conclusions ui={ui} />)
+    expect(screen.getByRole('region', { name: '冰点买上上个龙头回测结果' }).textContent).toContain('+1.00%')
+    expect(screen.getAllByText('待算')).toHaveLength(STRATEGIES.length - 1)
+  })
+
+  it('仓库里的结论七条齐全，每条都有探索和验证两行', () => {
+    const data = asUiData(ui)!
+    expect(data.strategies.map(s => s.id)).toEqual(STRATEGIES.map(s => s.id))
+    for (const s of data.strategies) expect(s.rows.map(r => r.zone)).toEqual(['探索', '验证'])
+    render(<Conclusions ui={data} />)
+    expect(screen.queryByText('待算')).toBeNull()
+    expect(screen.getByText(data.answers[0].q)).toBeTruthy()
+  })
+
+  it('仓库里的读数能解析，页面写明实际用了多少天', () => {
+    const r = asReading(reading)
+    expect(r).not.toBeNull()
+    render(<Today r={r!} />)
+    expect(screen.getByRole('note').textContent).toContain(`实际用了 ${r!.mood.itemDays} 天`)
+    expect(screen.getByRole('note').textContent).toContain(`历史不够 ${r!.coverage.fullWindow} 天`)
+  })
+
+  it('情绪分：九项齐全，写明比了几天，结论写不预测明天，不出现仓位建议', () => {
+    const r = asReading(reading)!, v = asMoodVerdict(moodUi)!
+    const { container } = render(<MoodScore r={r} verdict={v} />)
+    expect(screen.getByRole('region', { name: '情绪分每一项' }).querySelectorAll('tbody tr')).toHaveLength(9)
+    expect(v.stages.map(s => s.name)).toEqual(['低迷', '修复', '活跃', '退潮'])
+    expect(v.stages.map(s => s.name)).toContain(r.composite!.stage)
+    expect(container.textContent).toContain('不预测明天')
+    expect(container.textContent).toContain(`前五名单只有 ${r.composite!.items.find(x => x.key === 'amt5')!.days} 天`)
+    expect(container.textContent).not.toMatch(/建议(买|卖|仓)/)
+  })
+
+  it('成交额或名单晚到时，写明分数是哪一天的；算不出时不放分数', () => {
+    const r = asReading(reading)!
+    const { rerender, container } = render(<MoodScore r={{ ...r, asOf: '2099-01-01' }} verdict={null} />)
+    expect(container.textContent).toContain('2099-01-01 的成交额或前五名单还没到齐')
+    rerender(<MoodScore r={{ ...r, composite: null }} verdict={null} />)
+    expect(container.textContent).toBe('读数的天数还不够，算不出情绪分。')
+    expect([itemValue('amtChg', -0.1117), itemValue('top', 4), itemValue('zt', 0.00584), itemValue('amt5', -6.45), itemValue('dt', null)]).toEqual(['−11.2%', '4 板', '0.58%', '−6.45%', '—'])
+  })
+})

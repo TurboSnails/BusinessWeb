@@ -34,6 +34,7 @@ const EXACT: Record<string, RouteSeo> = {
   '/invest/us-data': { title: '美股数据中心｜公司、行情与资金', noindex: true },
   '/notes': { title: 'ETF 与行业研究笔记', description: '宽基和行业基金的估值与趋势、行业报告、个股研究和交易方案。' },
   '/lab/portfolio-rebalance': { title: '组合再平衡回测｜历史风险与收益比较', noindex: true },
+  '/invest/short-term-theme': { title: '短线题材｜情绪分与七条打法回测', description: '成交额、涨跌停、封板率、连板、晋级率合成的 A 股短线情绪分，加上冰点买龙头、新题材首板、轮动预埋、中线做 T 与缠论买点的回测结论，以及收盘后的情绪冰点、龙头序列和行业异动读数；不构成买卖建议。' },
   '/invest/mid-term/ai': { title: 'AI 主题｜中线题材', description: 'AI 主题的产业逻辑、跟踪指标、失效条件、催化剂与公司研究。' },
   '/invest/mid-term/oncology': { title: '定制抗癌｜中线题材', description: '定制抗癌的产业逻辑、跟踪指标、失效条件、催化剂与公司研究。' },
   '/invest/mid-term/adas': { title: '智能驾驶｜中线题材', description: '智能驾驶的产业逻辑、跟踪指标、失效条件、催化剂与公司研究。' },

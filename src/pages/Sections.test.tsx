@@ -75,7 +75,7 @@ describe('InvestHub', () => {
     expect(screen.getByText('组合风险').closest('a')?.getAttribute('href')).toBe('/invest/portfolio-risk')
   })
 
-  it('切换九个工作区可到达每个入口，包含静态工具和带查询参数的页签', () => {
+  it('切换十个工作区可到达每个入口，包含静态工具和带查询参数的页签', () => {
     const { container } = open()
     const nav = within(screen.getByRole('navigation', { name: '投资分类' }))
     for (const desk of INVEST_DESKS) {
@@ -110,11 +110,11 @@ it('个人规划的旧锚点直达常显工具，搜索仍能直达本机计划'
   expect(screen.getByText('本机计划').closest('a')?.getAttribute('href')).toBe('/invest/my-plan?view=local')
 })
 
-describe('九个工作区', () => {
-  it('导航列出九个工作区，当前项标 aria-current，主入口下方是它的页签', () => {
+describe('十个工作区', () => {
+  it('导航列出十个工作区，当前项标 aria-current，主入口下方是它的页签', () => {
     const { container } = open('/invest?section=company')
     const nav = within(screen.getByRole('navigation', { name: '投资分类' }))
-    expect(nav.getAllByRole('link').map(a => a.getAttribute('aria-label'))).toEqual(['持仓与风控', '公司研究', '产业链', '热门题材', '市场观察', '新闻与事件', '指数与基金', '策略验证', '方法与档案'])
+    expect(nav.getAllByRole('link').map(a => a.getAttribute('aria-label'))).toEqual(['持仓与风控', '公司研究', '产业链', '热门题材', '短线题材', '市场观察', '新闻与事件', '指数与基金', '策略验证', '方法与档案'])
     expect(nav.getByRole('link', { name: '公司研究' }).getAttribute('aria-current')).toBe('page')
     const candidates = container.querySelector('#invest-candidates')!
     const subs = within(candidates.querySelector('.inv-subs')!).getAllByRole('link').map(a => a.getAttribute('href'))
@@ -125,6 +125,7 @@ describe('九个工作区', () => {
   it.each([
     ['industry', '产业链', '/industry-landscape'],
     ['midterm', '热门题材', '/invest/mid-term/ai'],
+    ['shortterm', '短线题材', '/invest/short-term-theme'],
   ])('%s 是独立一级入口，旧公司研究锚点也选中新分类', (id, title, path) => {
     const { container } = open('/invest?section=company')
     const nav = within(screen.getByRole('navigation', { name: '投资分类' }))
