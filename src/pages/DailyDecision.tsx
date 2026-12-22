@@ -12,7 +12,7 @@ import { localDay } from '../utils/date'
 import { loadDataJson } from '../utils/dataJson'
 import { loadBoards, type Board } from '../features/invest-desk/model'
 import { dailyFocus, officialPlan } from '../features/invest-desk/decision'
-import { MID_MONTH_NOTE, monthEndHeadline, monthEndOutlook, officialTier, type LoadedStrategy, type MonthEnd } from '../features/invest-desk/decisionMonthEnd'
+import { MID_MONTH_NOTE, monthEndHeadline, monthEndOutlook, OFFSET_TITLE, officialTier, PENDING_TEXT, type LoadedStrategy, type MonthEnd } from '../features/invest-desk/decisionMonthEnd'
 import { deskUrl } from '../features/invest-desk/topics'
 import { useDeskPosture } from '../features/invest-desk/posture'
 import { loadCombinedStrategyDataset } from '../features/combined-strategy/load'
@@ -46,11 +46,12 @@ type Rules=ReturnType<typeof useRules>
 
 function MonthEndLine({monthEnd,cap}:{monthEnd:MonthEnd;cap:number}) {
   if(monthEnd.status==='unknown') return <small>{monthEnd.reason}，暂不判断月底是否换档。</small>
+  if(monthEnd.status==='pending') return <small>{PENDING_TEXT}</small>
   if(monthEnd.status==='closed') return <small>本月交易日已结束，等待正式定档。</small>
-  if(monthEnd.status==='steady') return <small>截至 {monthEnd.asOf} 收盘，暂无月底换档迹象，剩余 {monthEnd.remaining} 个交易日。</small>
+  if(monthEnd.status==='steady' && !monthEnd.offset) return <small>截至 {monthEnd.asOf} 收盘，暂无月底换档迹象，剩余 {monthEnd.remaining} 个交易日。</small>
   return <div className="dc-month-end" role="note">
-    <b>{monthEndHeadline(monthEnd,cap)}</b>
-    <span>{monthEnd.condition}</span>
+    <b>{monthEnd.status==='steady'?OFFSET_TITLE:monthEndHeadline(monthEnd,cap)}</b>
+    <span>{monthEnd.status==='steady'?monthEnd.offset:monthEnd.condition}</span>
     <small>截至 {monthEnd.asOf} 收盘，剩余 {monthEnd.remaining} 个交易日。{MID_MONTH_NOTE}</small>
   </div>
 }

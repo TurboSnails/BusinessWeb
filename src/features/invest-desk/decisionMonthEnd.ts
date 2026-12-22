@@ -1,5 +1,6 @@
 // 月底会不会换档：是否触发、降到哪一档都以综合策略的 tacticalWatch 为准，这里只负责对照正式档位、
 // 判断数据能不能用，并把条件写成一句话。月中结果只作提示，不改正式档位。
+import { latestReadySession } from '../../../scripts/lib/trading-calendar.mjs'
 import { datasetFreshness, parseDatasetMeta } from '../../utils/datasetEnvelope'
 import { beijingToday, officialFreshness } from '../combined-strategy/freshness'
 import { TIER_EQUITY_SHARE, TIER_LABEL } from '../combined-strategy/labels'
@@ -16,11 +17,15 @@ const MAX_CLOSE_AGE = 5
 
 export type MonthEnd =
   | { status: 'unknown'; reason: string }
+  /** 月初还没有首个收盘，属正常情况 */
+  | { status: 'pending' }
   | { status: 'closed'; asOf: string }
-  | { status: 'steady'; asOf: string; remaining: number; note: string | null }
+  /** offset：宏观预估与均线条件一升一降正好抵消时的说明 */
+  | { status: 'steady'; asOf: string; remaining: number; offset: string | null }
   | { status: 'change'; direction: 'down' | 'up'; from: TierId; to: TierId; asOf: string; remaining: number; condition: string }
 
 const shift = (tier: TierId, by: 1 | -1): TierId => TIER_ORDER_DEFENSE_LEFT[TIER_ORDER_DEFENSE_LEFT.indexOf(tier) + by] ?? tier
+const rank = (tier: TierId) => TIER_ORDER_DEFENSE_LEFT.indexOf(tier)
 const points = (n: number) => Math.round(n).toLocaleString('en-US')
 
 /** 综合策略里当前有效的正式档位；过期、缺失或不是上月底定的返回 null */
@@ -38,25 +43,36 @@ export function monthEndOutlook(file: CompositeFile | null | undefined, official
   const { tactical, final, driver } = file.current
   const mtd = tactical?.mtd
   const today = nyClock(now).date
-  if (!mtd || !final?.tier || tactical.below === null) return { status: 'unknown', reason: '本月均线读数缺失' }
+  if (!final?.tier) return { status: 'unknown', reason: '宏观预估档位缺失' }
+  if (latestReadySession('us', now).slice(0, 7) < today.slice(0, 7)) return { status: 'pending' }
+  if (!mtd || tactical.below === null) return { status: 'unknown', reason: '本月均线读数缺失' }
   const age = dayDiff(mtd.lastClose.date, today)
-  if (mtd.month !== today.slice(0, 7) || !(age >= 0 && age <= MAX_CLOSE_AGE)) return { status: 'unknown', reason: '本月均线读数已过期' }
+  if (mtd.month !== today.slice(0, 7) || !(age >= 0 && age <= MAX_CLOSE_AGE)) return { status: 'unknown', reason: `本月均线读数停在 ${mtd.lastClose.date}` }
   const asOf = mtd.lastClose.date
   const { remaining } = mtd
   if (!(remaining > 0)) return { status: 'closed', asOf }
 
+  // 换档可能来自两处：宏观预估档已不同于正式档；均线条件让预估档再动一档。分开写清楚。
+  const estimate = final.tier
   const watch = tacticalWatch(file)
   const recovering = driver === 'tactical' && tactical.below && !mtd.below
-  const to = watch?.close ? shift(final.tier, -1) : recovering ? shift(final.tier, 1) : final.tier
-  if (to === official) return { status: 'steady', asOf, remaining, note: watch?.text ?? null }
+  const to = watch?.close ? shift(estimate, -1) : recovering ? shift(estimate, 1) : estimate
+  const verb = (a: TierId, b: TierId) => (rank(b) < rank(a) ? '降到' : '升到') + TIER_LABEL[b]
+  const macro = estimate === official ? '' : `宏观预估已从${TIER_LABEL[official]}${verb(official, estimate)}，这部分不取决于均线。`
 
   const line = mtd.threshold
     ? `剩余 ${remaining} 个交易日标普均价低于 ${points(mtd.threshold)} 点就会触发，最新收盘 ${points(mtd.lastClose.value)} 点。` : ''
-  const condition = watch?.close ? (mtd.below ? '本月至今标普均价已低于 10 个月均线。' : '标普均价接近 10 个月均线。') + line
-    : recovering ? `上月因跌破 10 个月均线下调了一档，本月至今均价已回到均线上方。剩余 ${remaining} 个交易日能守住，月底才可能恢复。`
-      : `按目前读数预估为${TIER_LABEL[to]}档，剩余 ${remaining} 个交易日内还可能变化。`
-  const rank = (tier: TierId) => TIER_ORDER_DEFENSE_LEFT.indexOf(tier)
-  return { status: 'change', direction: rank(to) < rank(official) ? 'down' : 'up', from: official, to, asOf, remaining, condition }
+  let average = ''
+  if (watch?.close) {
+    average = (mtd.below ? '本月至今标普均价已低于 10 个月均线。' : '标普均价接近 10 个月均线。') + line
+    if (macro) average = `均线条件若触发，${rank(estimate) < rank(official) ? '再' : '会'}降一档到${TIER_LABEL[to]}。${average}若月底均价回到均线上方，则按宏观预估定为${TIER_LABEL[estimate]}。`
+  } else if (recovering) {
+    average = `上月因跌破 10 个月均线下调了一档，本月至今均价已回到均线上方。剩余 ${remaining} 个交易日能守住，月底才可能恢复${macro && `到${TIER_LABEL[to]}`}。`
+    if (macro) average += `若再次跌破，则为${TIER_LABEL[estimate]}。`
+  } else average = `剩余 ${remaining} 个交易日内还可能变化。`
+
+  if (to === official) return { status: 'steady', asOf, remaining, offset: macro ? `${macro}${average}两项抵消时，月底仍为${TIER_LABEL[official]}。` : null }
+  return { status: 'change', direction: rank(to) < rank(official) ? 'down' : 'up', from: official, to, asOf, remaining, condition: macro + average }
 }
 
 /** 「月底可能从 85% 调到 70%」；cap 为自设美股上限（%） */
@@ -66,3 +82,5 @@ export function monthEndHeadline({ from, to }: Extract<MonthEnd, { status: 'chan
 }
 
 export const MID_MONTH_NOTE = '月中观察不改变正式档位，以月底定档为准。'
+export const OFFSET_TITLE = '宏观与均线方向相反，月底可能不变'
+export const PENDING_TEXT = '本月还没有收盘读数，等首个收盘后再看月底是否换档。'

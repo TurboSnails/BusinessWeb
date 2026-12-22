@@ -1,6 +1,6 @@
 // 每日页的作者模拟组合：持仓、盈亏与占比沿用「我的持仓」的计算，这里只按仓位汇总并整理成待核对事项。
 import { dayDiff, nyClock } from '../combined-strategy/qqqRisk'
-import { MID_MONTH_NOTE, monthEndHeadline, type MonthEnd } from '../invest-desk/decisionMonthEnd'
+import { MID_MONTH_NOTE, monthEndHeadline, OFFSET_TITLE, type MonthEnd } from '../invest-desk/decisionMonthEnd'
 import { latestReport } from '../investment-plan/components/OwnerBooksSectionReport'
 import { TIER_TARGET_PCT } from '../investment-plan/ownerKelly'
 import type { OwnerMarks } from '../investment-plan/ownerMarks'
@@ -108,7 +108,14 @@ export function ownerTasks({ book, calendar, reports, monthEnd, cap = 100, track
   const basis = '/invest/my-plan#ip-owner-books-title'
   const tasks: Task[] = []
   if (monthEnd?.status === 'change') tasks.push({
-    title: monthEndHeadline(monthEnd, cap), note: monthEnd.condition + MID_MONTH_NOTE, to: '/invest/strategy', tone: 'watch',
+    title: monthEndHeadline(monthEnd, cap), note: `截至 ${monthEnd.asOf} 收盘：${monthEnd.condition}${MID_MONTH_NOTE}`, to: '/invest/strategy', tone: 'watch',
+  })
+  if (monthEnd?.status === 'steady' && monthEnd.offset) tasks.push({
+    title: OFFSET_TITLE, note: `截至 ${monthEnd.asOf} 收盘：${monthEnd.offset}`, to: '/invest/strategy', tone: 'info',
+  })
+  // 正式档位本身缺失时只列下面那一条
+  if (monthEnd?.status === 'unknown' && !noPlan) tasks.push({
+    title: '月底换档读数待补充', note: `${monthEnd.reason}，暂不判断月底是否换档。`, to: '/invest/strategy', tone: 'unknown',
   })
   if (noPlan) tasks.push({ title: '美股正式档位待核对', note: '档位缺失或过期，暂不给目标比例。', to: '/invest/strategy', tone: 'unknown' })
   if (book.status === 'missing') tasks.push({ title: '模拟组合行情缺失', note: '暂不判断盈亏和仓位偏离。', to: seats, tone: 'unknown' })

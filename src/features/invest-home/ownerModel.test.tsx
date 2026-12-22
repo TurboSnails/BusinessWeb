@@ -69,6 +69,19 @@ describe('作者模拟组合', () => {
     expect(document.body.textContent).toContain('财报日历缺失或过期')
   })
 
+  it('月底读数缺失列为待补充并写原因；正式档位缺失时不重复；月初不提示；待办写明截至日期', () => {
+    const base = { book: { ...ownerBook(marks, now), seats: [], over: [] }, calendar: none, reports: [] }
+    const unknown = { status: 'unknown' as const, reason: '本月均线读数停在 2026-12-21' }
+    const tasks = ownerTasks({ ...base, monthEnd: unknown })
+    expect(tasks).toMatchObject([{ tone: 'unknown', note: '本月均线读数停在 2026-12-21，暂不判断月底是否换档。' }])
+    expect(dailyVerdict(tasks, { checking: false, nextReview: null }).text).not.toContain('今天没有需要处理的事')
+    expect(ownerTasks({ ...base, monthEnd: unknown, noPlan: true }).map(t => t.title)).toEqual(['美股正式档位待核对'])
+    expect(ownerTasks({ ...base, monthEnd: { status: 'pending' } })).toEqual([])
+    const change = { status: 'change' as const, direction: 'down' as const, from: 'lean-offense' as const, to: 'neutral' as const, asOf: '2026-12-21', remaining: 7, condition: '条件。' }
+    expect(ownerTasks({ ...base, monthEnd: change })[0].note).toMatch(/^截至 2026-12-21 收盘：条件。/)
+    expect(ownerTasks({ ...base, monthEnd: { status: 'steady', asOf: '2026-12-21', remaining: 7, offset: '说明。' } })).toMatchObject([{ tone: 'info' }])
+  })
+
   it('财报日历：14 天内（含当天）列出，未公布单列，过期不当成没有', () => {
     const [a, b, c] = OWNER_LINES.filter(l => !l.kind)
     const file = { schemaVersion: 1, generatedAt: '', asOf: day, spx: null, items: {

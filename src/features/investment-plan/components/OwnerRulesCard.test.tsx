@@ -78,7 +78,10 @@ describe('我的策略卡片', () => {
   it('①月底提示：有风险写条件和截止日，没有迹象、缺数据分别说清', async () => {
     expect(monthEndText({ status: 'change', direction: 'down', from: 'lean-offense', to: 'neutral', asOf: '2026-12-21', remaining: 7, condition: '条件。' }))
       .toBe('条件。数据截至 2026-12-21 收盘。')
-    expect(monthEndText({ status: 'steady', asOf: '2026-12-21', remaining: 7, note: null })).toContain('暂无月底换档迹象')
+    expect(monthEndText({ status: 'steady', asOf: '2026-12-21', remaining: 7, offset: null })).toContain('暂无月底换档迹象')
+    expect(monthEndText({ status: 'steady', asOf: '2026-12-21', remaining: 7, offset: '说明。' })).not.toContain('没有')
+    expect(monthEndText({ status: 'steady', asOf: '2026-12-21', remaining: 7, offset: '说明。' })).not.toContain('暂无')
+    expect(monthEndText({ status: 'pending' })).toContain('本月还没有收盘读数')
     render(<MemoryRouter><OwnerRulesCard fetcher={async () => json(POSTURE)} /></MemoryRouter>)
     const line = await screen.findByTestId('ip-rule-month-end')
     expect(line.textContent).toMatch(/暂不判断.*月中观察不改变正式档位/)
