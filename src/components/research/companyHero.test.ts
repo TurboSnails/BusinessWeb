@@ -69,7 +69,7 @@ describe('heroScenario：哪些数可以当结论突出', () => {
 it('研究状态：过期与未知都写明', () => {
   expect(heroStatus(current).text).toBe('已含最近财报')
   expect(heroStatus(stale)).toEqual({ text: '财报后未更新', tone: 'warn' })
-  expect(heroStatus({ kind: 'unknown' }).text).toBe('未知')
+  expect(heroStatus({ kind: 'unknown' }).text).toBe('没查到财报日，未核对')
   expect(heroStatus({ kind: 'unknown' }, 'failed')).toEqual({ text: '财报日期没读到，无法确认', tone: 'warn' })
   expect(heroStatus(stale, 'loading').text).toBe('正在核对')
 })
