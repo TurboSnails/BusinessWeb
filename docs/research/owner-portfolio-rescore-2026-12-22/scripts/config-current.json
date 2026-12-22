@@ -1,0 +1,46 @@
+{
+ "asOf": "2026-12-21",
+ "end": "2026-12-21",
+ "realStart": "2021-09-01",
+ "commonStart": "2026-05-14",
+ "holdings": {
+  "AVGO": 26,
+  "MRVL": 39,
+  "CBRS": 188,
+  "TSM": 47,
+  "NTRA": 74,
+  "AXP": 38,
+  "GOOG": 23,
+  "MSFT": 11,
+  "RKLB": 293,
+  "SLV": 294
+ },
+ "cash": 31872.73,
+ "realProxy": {
+  "CBRS": "SMH"
+ },
+ "replayProxy": {
+  "AVGO": "SMH",
+  "MRVL": "SMH",
+  "CBRS": "SMH",
+  "NTRA": "IWM",
+  "GOOG": "QQQ",
+  "RKLB": "IWM",
+  "SLV": "SI=F"
+ },
+ "noQqqFallback": [
+  "SLV"
+ ],
+ "pureProxy": {
+  "AVGO": "SMH",
+  "MRVL": "SMH",
+  "CBRS": "SMH",
+  "NTRA": "IWM",
+  "GOOG": "QQQ",
+  "RKLB": "IWM",
+  "SLV": "SI=F",
+  "TSM": "SMH",
+  "AXP": "XLF",
+  "MSFT": "QQQ"
+ }
+}

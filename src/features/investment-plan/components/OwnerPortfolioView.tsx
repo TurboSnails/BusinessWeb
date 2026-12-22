@@ -25,7 +25,7 @@ const OUTLINE = [
   { id: 'ip-owner-valuation-title', label: '估值财报', group: '持仓依据' },
   { id: 'ip-kelly', label: '半凯利测算', group: '持仓依据' },
   { id: 'ip-owner-books-title', label: '两本账', group: '持仓依据' },
-  { id: 'ip-owner-objective-title', label: '旧组合回顾', group: '规则复盘' },
+  { id: 'ip-owner-objective-title', label: '对照目标', group: '规则复盘' },
   { id: 'ip-owner-rules-title', label: '策略规则', group: '规则复盘' },
   { id: 'ip-watch', label: '观察室', group: '规则复盘' },
 ] as const
@@ -99,7 +99,7 @@ export function OwnerPortfolioView(): JSX.Element {
       <OwnerValuationSection marks={marks} linkFor={linkFor} />
       <OwnerKellyDetails />
       <OwnerBooksSection linkFor={linkFor} />
-      <GroupLabel id="ip-group-review" title="规则复盘" hint="旧组合怎么看、现行策略规则" />
+      <GroupLabel id="ip-group-review" title="规则复盘" hint="现组合过不过线、现行策略规则" />
       <OwnerObjectiveCard />
       <section className="ip-owner-rules" aria-labelledby="ip-owner-rules-title">
         <h2 id="ip-owner-rules-title" className="ip-h2">我的策略</h2>

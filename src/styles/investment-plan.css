@@ -954,3 +954,14 @@
 .investment-plan .ip-local-link { font-size: .86rem; margin-block: 12px; }
 .investment-plan .ip-contrib-check { margin: 12px 0 18px; }
 .investment-plan .ip-contrib-check td[data-tone=short] { color: #a43324; font-weight: 600; }
+
+/* 危机回放：原算法对照列与新旧口径说明 */
+.investment-plan .ip-stress-table td.ip-stress-base { min-width: 0; white-space: nowrap; }
+.investment-plan .ip-stress-table td.ip-stress-cover { min-width: 14em; }
+.investment-plan .ip-stress-compare { margin: 10px 0; line-height: 1.7; }
+.investment-plan .ip-owner-objective .ip-stress-line > p { margin: 0; }
+.investment-plan .ip-objective-points { margin: 6px 0 0; padding-left: 1.2em; line-height: 1.7; }
+.investment-plan .ip-objective-wide { min-width: 52em; }
+.investment-plan .ip-objective-crises { min-width: 32em; }
+.investment-plan .ip-objective-wide td:nth-child(n+3),
+.investment-plan .ip-objective-crises td:nth-child(n+3) { white-space: nowrap; }

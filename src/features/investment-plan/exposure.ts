@@ -2,8 +2,10 @@
 // 人民币市值以 mark 为准（可经原币×汇率表折算后写入）；敞口只是把同一批人民币金额换个维度分组。
 // 来源优先级：本人标注 → 研究持仓的交易地 / 公司索引行业 → 按类别名推断 → 未标注。推断与未标注都在页面上写明。
 import { matchRiskAsset, type RiskAssetId } from '../plan/riskContribution'
-import { runAllStressScenarios, type OwnSeries, type StressResult } from '../plan/stressTest'
+import { alignOwnSeries, runAllStressScenarios, runStressScenario, type OwnSeries, type StressResult } from '../plan/stressTest'
+import { STRESS_SCENARIOS } from '../../data/stressScenarios'
 import { classifyAllocation } from './equityShare'
+import { BETA_CONSERVATIVE_HSTECH, estimateBeta, scaleByBeta, type StockBeta } from './exposureBeta'
 import { pnlCnyFen, selectHoldingPnl, type HoldingPnlView } from './holdingMath'
 import { yuanToFen } from './money'
 import type {
@@ -318,7 +320,8 @@ export function selectExposure(doc: PlanDocument, lookup?: SectorLookup): Exposu
 }
 
 // ── 历史情景压力测试（复用投资计划页的 stressTest）：按类别名对到资产；
-// 研究持仓有自己的价格文件（portfolio-prices）就用自己的复权收盘价，窗口起点前还没上市或没有价格文件时才按市场宽基近似 ──
+// 研究持仓有自己的价格文件（portfolio-prices）就用自己的复权收盘价，窗口起点前还没上市或没有价格文件时，
+// 按「市场宽基 × 这只股票的 beta」近似（口径见 exposureBeta.ts）；直接按宽基 1 倍的旧算法保留作对照 ──
 
 const PROXY_NAME: Partial<Record<ExposureMarket, string>> = { cn: 'A股宽基', us: '标普500', hk: '恒生科技' }
 
@@ -330,6 +333,8 @@ export type StressInputRow = {
   own: OwnSeries | null
   /** 现金行：窗口内不涨不跌 */
   cash?: boolean
+  /** 研究持仓里的个股：近似时按 beta 放大；配置类别、黄金不放大 */
+  stock?: boolean
 }
 
 /** 研究持仓 → 它自己的价格序列（由调用方按价格文件提供）；现金行返回 'cash'；没有就 null */
@@ -359,18 +364,54 @@ export function stressInputs(doc: PlanDocument, ownOf?: OwnSeriesOf): StressInpu
     }
     const equity = !!research || classifyAllocation(row.label, row.riskTags ?? []) === 'equity'
     const proxy = equity && e.market ? PROXY_NAME[e.market] ?? null : null
-    rows.push({ name: row.label, weight, proxy, own })
+    rows.push({ name: row.label, weight, proxy, own, ...(research && proxy ? { stock: true } : {}) })
   }
   doc.core.forEach(r => push(r, null))
   doc.research.forEach(r => push(r, r))
   return rows
 }
 
-export function selectStress(doc: PlanDocument, ownOf?: OwnSeriesOf): { results: StressResult[]; proxied: StressInputRow[] } | null {
+/** 近似个股用的倍数 */
+export type BetaRow = StockBeta & { name: string; proxy: string }
+
+export type StressView = {
+  /** 主口径：没有当时价格的个股按「宽基 × beta」 */
+  results: StressResult[]
+  /** 对照：同样的持仓，近似的个股直接按宽基 1 倍 */
+  baseline: StressResult[]
+  /** 完全没有自己价格、每个窗口都靠近似的行 */
+  proxied: StressInputRow[]
+  /** 至少在一个窗口里被放大近似的个股 */
+  betas: BetaRow[]
+}
+
+/** bench：估 beta 的基准价格；没有时所有要近似的个股都用保守取值 */
+export function selectStress(doc: PlanDocument, ownOf?: OwnSeriesOf, bench: OwnSeries | null = null): StressView | null {
   const inputs = stressInputs(doc, ownOf)
   if (!inputs.length) return null
-  const results = runAllStressScenarios(inputs.map(r => ({ name: r.name, weight: r.weight, own: r.own, fallback: r.proxy, cash: r.cash })))
-  if (results.every(r => r.portfolioReturn == null)) return null
-  // 完全没有自己价格、每个窗口都靠近似的行
-  return { results, proxied: inputs.filter(r => r.proxy && !r.own) }
+  const rows = inputs.map(r => ({ name: r.name, weight: r.weight, own: r.own, fallback: r.proxy, cash: r.cash }))
+  const baseline = runAllStressScenarios(rows)
+  if (baseline.every(r => r.portfolioReturn == null)) return null
+  const betas = inputs.map(r => (r.stock ? estimateBeta(r.own, bench, r.proxy === PROXY_NAME.hk ? BETA_CONSERVATIVE_HSTECH : undefined) : null))
+  const scaled = new Set<number>()
+  const results = STRESS_SCENARIOS.map((scenario, k) => {
+    const live = rows.map((row, i) => {
+      const beta = betas[i]
+      if (!beta || (row.own && alignOwnSeries(row.own, scenario.dates))) return row
+      const id = matchRiskAsset(row.fallback ?? '')
+      const series = id && scenario.series[id]
+      if (!series) return row
+      scaled.add(i)
+      return { ...row, own: { dates: scenario.dates, adjClose: scaleByBeta(series, beta.beta) } }
+    })
+    // 哪些用自身价格、哪些是近似，与倍数无关，沿用对照口径的名单
+    const { own, proxied } = baseline[k]
+    return { ...runStressScenario(live, scenario), own, proxied }
+  })
+  return {
+    results,
+    baseline,
+    proxied: inputs.filter(r => r.proxy && !r.own),
+    betas: [...scaled].sort((a, b) => a - b).map(i => ({ name: inputs[i].name, proxy: inputs[i].proxy!, ...betas[i]! })),
+  }
 }

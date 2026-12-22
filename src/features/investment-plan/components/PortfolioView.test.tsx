@@ -68,5 +68,11 @@ describe('PortfolioView', () => {
     expect(notes.textContent).toContain('2008 全球金融危机：0 只用自身价格；没有当时的价格、按宽基近似：博通→标普500')
     expect(notes.textContent).not.toContain('2022')
     expect(within(table).queryByText(/全程近似/)).toBeNull()
+    // 新旧两种口径都在：主列按倍数放大，另有一列是直接按宽基 1 倍的原算法
+    expect(within(table).getByRole('columnheader', { name: /原算法/ })).toBeTruthy()
+    expect(within(table).getByTestId('ip-stress-betas').textContent).toContain('博通：标普500的')
+    const base = gfc.querySelector('.ip-stress-base')!.textContent!
+    const main = gfc.querySelectorAll('td')[2].textContent!
+    expect(parseFloat(main.slice(1))).toBeGreaterThan(parseFloat(base.slice(1)))
   })
 })
