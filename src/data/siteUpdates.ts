@@ -10,6 +10,41 @@ export interface SiteUpdate {
 // 使用中文描述结果和使用方式，不从 Git 提交、构建或日常数据刷新自动生成。
 export const SITE_UPDATES: readonly SiteUpdate[] = [
   {
+    id: 'owner-daily-month-end-2026-12-22',
+    date: '2026-12-22',
+    title: '每日决策按实际持仓给提醒，月末降档提前看得到',
+    description: '每日决策改用作者真实持仓：先列今天要看的事，单只超过上限的按超出多少分「关注」和「待复核」。月末定档前就显示按当前价格会不会降档、差多少，定档日仍以月末收盘为准。只提醒，不自动改档位。',
+    href: '/invest/daily',
+  },
+  {
+    id: 'stress-beta-2026-12-22',
+    date: '2026-12-22',
+    title: '压力测试不再把当年没上市的股票当成大盘',
+    description: '没有当年价格的股票，改按它平时跟随大盘的波动倍数放大后回放。现组合在 2008 年情景的最大回撤从约 −37% 改为约 −50%，原算法并列对照。「对照目标」也换成现在的组合：真实走势过线（含事后选股的优势），去掉选股成分后不过线。',
+    href: '/invest/my-plan',
+  },
+  {
+    id: 'company-research-freshness-2026-12-22',
+    date: '2026-12-22',
+    title: '公司页标出「财报后未更新」，失真的自动估值不再参与判断',
+    description: '最近财报晚于研究日期的公司会标出两个日期，旧情景照常显示，但不计入决策信号的方向。自动 DCF 与现价相差超过 2 倍或可信度低时同样不计入，DCF 页仍可查看。财报日期没有查到的公司不标记，不代表研究是最新的。',
+    href: '/research-notes',
+  },
+  {
+    id: 'holdings-refresh-cbrs-2026-12-22',
+    date: '2026-12-22',
+    title: '新增 Cerebras（CBRS）档案，持仓公司研究更新到最新财报',
+    description: 'CBRS 档案列出客户集中度、现金消耗、解禁和三种情景，证据不足处已注明。台积电、博通、Marvell、Rocket Lab、美国运通、谷歌（两类股共用情景）、微软按最新财报重建情景，原结论留档；Natera 更正毛利率和债务。情景是研究假设，对应 2027 年底，未折现。',
+    href: '/research-notes/us/CBRS',
+  },
+  {
+    id: 'fund-lookthrough-fix-2026-12-22',
+    date: '2026-12-22',
+    title: '修复标普500 ETF 没有被穿透、热点搜索框清空文字',
+    description: '「组合底层风险」恢复穿透 SPY 的成分股，以后基金持仓数据异常会单独注明。「财经热点」搜索框不再偶尔清空刚输入的文字。',
+    href: '/invest/portfolio-risk',
+  },
+  {
     id: 'life-ai-short-drama-2026-12-21',
     date: '2026-12-21',
     title: '自由之路新增「AI 短剧工作台」：用 LibTV 桌面端做短剧的策划',
