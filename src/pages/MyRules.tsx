@@ -3,6 +3,7 @@ import { ArrowUpRight, ClipboardCheck, Wallet } from 'lucide-react'
 import { Page } from '../components/ui'
 import { OwnerBuyChecklist } from '../features/investment-plan/components/OwnerBuyChecklist'
 import { OwnerPlanCard } from '../features/investment-plan/components/OwnerPlanCard'
+import { OwnerPlanDomestic } from '../features/investment-plan/components/OwnerPlanDomestic'
 import { OwnerRulesTodo, RuleDetails, useRuleReadings } from '../features/investment-plan/components/OwnerRulesCard'
 import '../styles/investment-plan.css'
 import '../styles/my-rules.css'
@@ -20,6 +21,7 @@ export default function MyRules(): JSX.Element {
       </header>
       <OwnerRulesTodo readings={readings} />
       <OwnerPlanCard readings={readings} />
+      <OwnerPlanDomestic readings={readings} />
       <OwnerBuyChecklist />
       <RuleDetails readings={readings} title="每条规则怎么用" />
     </Page>

@@ -10,6 +10,13 @@ export interface SiteUpdate {
 // 使用中文描述结果和使用方式，不从 Git 提交、构建或日常数据刷新自动生成。
 export const SITE_UPDATES: readonly SiteUpdate[] = [
   {
+    id: 'domestic-buy-list-2026-12-23',
+    date: '2026-12-23',
+    title: '「我的策略」多了一张 100 万、只在境内买的逐笔清单',
+    description: '在「这笔钱怎么分」下面单独列出每一笔买什么、什么时候买、多少钱：货币基金、红利低波、20 只可转债、标普 ETF 和四只 A 股宽基 ETF。标普 ETF 溢价高于 3% 时先放货币基金，页面会显示最近收盘的溢价。原来的比例、信号和历史数字都没有改。',
+    href: '/invest/my-rules#ip-owner-plan-domestic-title',
+  },
+  {
     id: 'role-portfolio-2026-12-23',
     date: '2026-12-23',
     title: '试了 8 种新的资金分法，现行比例不变',
