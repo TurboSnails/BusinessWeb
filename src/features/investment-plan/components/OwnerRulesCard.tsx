@@ -8,6 +8,8 @@ import { ArrowUp, ChevronRight, RefreshCw } from 'lucide-react'
 import { datasetFreshness, isCalendarDate, parseDatasetMeta } from '../../../utils/datasetEnvelope'
 import { tierDef, useCompositePosture, invalidateCompositeCache } from '../../macro-posture/composite/load'
 import { loadDataJson } from '../../../utils/dataJson'
+import { loadCombinedStrategyDataset } from '../../combined-strategy/load'
+import { MID_MONTH_NOTE, monthEndHeadline, monthEndOutlook, officialTier, type LoadedStrategy, type MonthEnd } from '../../invest-desk/decisionMonthEnd'
 import { CHINA_RESERVE, OWNER_CAPITAL_USD, OWNER_CASH_USD, OWNER_LINES } from '../ownerPortfolio'
 
 /** 建仓目标里股票（不含比特币）和比特币各占多少（%） */
@@ -105,14 +107,17 @@ const fmt1 = (n: number) => n.toLocaleString('zh-CN', { maximumFractionDigits: 1
 const usd0 = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`
 
 // verifying：规则详情里写明「仍在验证」（前推 / 影子运行未到判定期）。行动入口照常给出读数，但要标出来，避免当成已验证的规则。
+// observing：模拟组合还没按这条建仓，只看信号。
 const RULES = {
   posture: { id: 'rule-posture', rule: '① 美股股票比例' },
-  cbond: { id: 'rule-cbond', rule: '② 可转债双低' },
-  refill: { id: 'rule-refill', rule: '③ 管理期货 / 谷底回补', verifying: true },
-  broad: { id: 'rule-broad', rule: '④ A 股 ETF 择时', verifying: true },
+  cbond: { id: 'rule-cbond', rule: '② 可转债双低', observing: true },
+  refill: { id: 'rule-refill', rule: '③ 管理期货 / 谷底回补', verifying: true, observing: true },
+  broad: { id: 'rule-broad', rule: '④ A 股 ETF 择时', verifying: true, observing: true },
 } as const
 
-type Rule = { id: typeof RULES[keyof typeof RULES]['id']; rule: string; verifying?: boolean }
+const OBSERVING = '仅观察 · 未建仓'
+
+type Rule = { id: typeof RULES[keyof typeof RULES]['id']; rule: string; verifying?: boolean; observing?: boolean }
 export type TodoRow = Rule & { reading: string; mine: string; todo: string }
 
 /** 这个月要做什么：每条规则一张卡片（读数没到时写「读取中」） */
@@ -191,13 +196,39 @@ function withQuality(signal: Signal, flag: string): Signal {
   return { ...signal, warning: signal.warning || flag }
 }
 
+/** 月底定档前的一句提示；没有变化迹象时也说清楚，数据不够就不下结论 */
+export function monthEndText(outlook: MonthEnd): string {
+  if (outlook.status === 'unknown') return `${outlook.reason}，暂不判断月底是否换档。`
+  if (outlook.status === 'closed') return '本月交易日已结束，等待正式定档。'
+  if (outlook.status === 'steady') return `截至 ${outlook.asOf} 收盘，暂无月底换档迹象，剩余 ${outlook.remaining} 个交易日。`
+  return `${outlook.condition}数据截至 ${outlook.asOf} 收盘。`
+}
+
+function useOfficialStrategy(fetcher: typeof fetch | undefined, attempt: number) {
+  const [strategy, setStrategy] = useState<LoadedStrategy | null>()
+  useEffect(() => {
+    let alive = true
+    setStrategy(undefined)
+    loadCombinedStrategyDataset(fetcher, attempt > 0).then(
+      data => { if (alive) setStrategy(data) },
+      () => { if (alive) setStrategy(null) },
+    )
+    return () => { alive = false }
+  }, [fetcher, attempt])
+  return strategy
+}
+
 export function useRuleReadings(fetcher?: typeof fetch) {
   const [attempt, setAttempt] = useState(0)
   const posture = useCompositePosture(fetcher, attempt)
   const market = useRuleFile<CbondMarket>('cbond-guide/market.json', fetcher, attempt)
   const record = useRuleFile<RefillFile>('refill-shadow/l086.json', fetcher, attempt)
   const file = useRuleFile<BroadFile>('etf-timing-broad.json', fetcher, attempt)
+  const strategy = useOfficialStrategy(fetcher, attempt)
   const ready = posture.status === 'ready' ? posture.data : null
+  // 两份读数都有结果（成功或失败）之后再判断，避免加载中先报缺失
+  const outlook = posture.status === 'loading' || strategy === undefined ? null : monthEndOutlook(ready, officialTier(strategy))
+  const monthEnd = outlook?.status === 'change' ? monthEndHeadline(outlook) : ''
   const tier = ready ? tierDef(ready, ready.current.final?.tier) : undefined
   const share = ready?.current.final?.equityShare
   const suggested = share != null && Number.isFinite(share) ? Math.round(share * 100) : null
@@ -213,8 +244,8 @@ export function useRuleReadings(fetcher?: typeof fetch) {
     ...RULES.posture, date:ready.current.asOf, value:suggested + '%', label:'占自设股票上限',
     state:tier.label, tone:tier.id === 'defense' ? 'risk' :
       tier.id === 'lean-defense' ? 'watch' : tier.id === 'neutral' ? 'info' : tier.id === 'lean-offense' ? 'mild' : 'support',
-    warning:confidence === 'low' ? confidenceText : undefined,
-    note:[missing && missing + '缺失', '核对模拟股票目标 ' + stocks + '%，白银单列'].filter(Boolean).join(' · '),
+    warning:[outlook?.status === 'change' && (outlook.direction === 'down' ? '月底可能降档' : '月底可能升档'), confidence === 'low' && confidenceText].filter(Boolean).join(' · ') || undefined,
+    note:[monthEnd, missing && missing + '缺失', '核对模拟股票目标 ' + stocks + '%，白银单列'].filter(Boolean).join(' · '),
   }, quality(ready)) : unavailable(RULES.posture, posture.status === 'loading'))
   if (premium && isCalendarDate(premium.date) && premium.medPremium != null && Number.isFinite(premium.medPremium)
     && premium.pctPremium != null && Number.isFinite(premium.pctPremium)) {
@@ -244,7 +275,7 @@ export function useRuleReadings(fetcher?: typeof fetch) {
         (pending.length ? ' · ' + pending.length + ' 只待执行，查看明细' : ' · 无待执行信号') + ' · 模拟组合未建仓',
     }, quality(file) || (mixedDates ? '部分缺失' : '')))
   } else signals.push(unavailable(RULES.broad, file === undefined))
-  return { signals, ready, tier, suggested, stocks, crypto, premium, refill, broad, retry: () => { invalidateCompositeCache(); setAttempt(n => n + 1) } }
+  return { signals, ready, tier, suggested, stocks, crypto, premium, refill, broad, outlook, retry: () => { invalidateCompositeCache(); setAttempt(n => n + 1) } }
 }
 
 type Readings = ReturnType<typeof useRuleReadings>
@@ -275,6 +306,7 @@ export function OwnerRulesTodo({ readings }: { readings: Readings }) {
             <span className="rules-number"><b>{s.value}</b><small>{s.label}</small></span>
             <span className="rules-action">
               <span className="rules-tags"><b className="rules-tag">{s.state}</b>
+                {s.observing && <b className="rules-tag" data-signal="muted">{OBSERVING}</b>}
                 {s.warning && <b className="rules-tag" data-signal="watch">{s.warning}</b>}
               </span>
               <span>{s.note}</span>
@@ -320,13 +352,16 @@ export function OwnerRulesCard({ fetcher, title = '我的策略' }: { fetcher?: 
 
 export function RuleDetails({ title, readings }: { title: string; readings: Readings }) {
   const { hash } = useLocation()
-  const { signals, ready, tier, suggested, stocks, crypto, premium, refill, broad } = readings
+  const { signals, ready, tier, suggested, stocks, crypto, premium, refill, broad, outlook } = readings
   const conditions = refill && [
     ['恐慌', refill.P], ['深跌 ≥ 15%', refill.D], ['波动回落四成', refill.F], ['站回十个月均线', refill.T],
   ] as const
   const freePct = (Number(OWNER_CASH_USD) - CHINA_RESERVE.budgetUsd) / OWNER_CAPITAL_USD * 100
   const body = {
     'rule-posture': <>
+      {outlook && <p className={outlook.status === 'change' ? 'rules-caution' : undefined} data-testid="ip-rule-month-end">
+        {outlook.status === 'change' && <strong>{monthEndHeadline(outlook)}。</strong>}{monthEndText(outlook)}{MID_MONTH_NOTE}
+      </p>}
       {tier && suggested !== null && <p data-testid="ip-rule-posture">
         {ready?.current.asOf} 规则中的股票比例为 <strong>{suggested}%</strong>（占自设股票上限）。模拟股票目标为 {stocks}%（占建仓本金），白银单列。两者的差额不能直接换算成交易金额。
       </p>}
@@ -369,7 +404,8 @@ export function RuleDetails({ title, readings }: { title: string; readings: Read
     </div>
     <ol className="ip-rules">
       {signals.map(s => <li key={s.id} id={s.id} data-signal={s.tone} aria-current={hash === '#' + s.id ? 'location' : undefined}>
-        <div className="rules-head"><h3 className="ip-h3">{s.rule}</h3><b className="rules-tag">{s.state}</b></div>
+        <div className="rules-head"><h3 className="ip-h3">{s.rule}</h3><span className="rules-tags">
+          {s.observing && <b className="rules-tag" data-signal="muted">{OBSERVING}</b>}<b className="rules-tag">{s.state}</b></span></div>
         {(s.value === '—' || s.state === '待更新') && <p className="rules-caution">{s.note}</p>}
         {s.warning === '部分缺失' && <p className="rules-caution">部分数据缺失，需核对来源。</p>}
         {body[s.id]}

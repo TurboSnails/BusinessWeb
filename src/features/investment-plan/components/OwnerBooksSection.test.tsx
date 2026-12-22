@@ -26,8 +26,12 @@ vi.mock('./useOwnerValuation', () => ({
   localToday: () => '2026-12-14',
   useOwnerValuation: () => ({ status: 'done', file: { schemaVersion: 1, generatedAt: '', asOf: '2026-12-14', spx: null, items: { LLL: { status: 'ok', nextEarnings: '2026-12-24' } } } }),
 }))
+const report = vi.hoisted(() => ({ track: { status: 'loading' } as unknown }))
+vi.mock('./OwnerBooksSectionReport', async importOriginal => ({
+  ...await importOriginal<typeof import('./OwnerBooksSectionReport')>(), useEarningsTrack: () => report.track,
+}))
 
-afterEach(() => cleanup())
+afterEach(() => { cleanup(); report.track = { status: 'loading' } })
 
 describe('OwnerBooksSection', () => {
   it('长线在前，汇总、复查日、链接和缺账本提示', () => {
@@ -48,5 +52,26 @@ describe('OwnerBooksSection', () => {
     expect(within(table).getAllByRole('row')[2].textContent).toContain('财报日未公布')
     expect(within(table).getByRole('link', { name: /LLL/ }).getAttribute('href')).toBe('/research-notes/us/LLL')
     expect(screen.getByText(/还没定账本：NNN/)).toBeTruthy()
+  })
+  it('最近财报：列披露日、实际值和预期差，缺的写未收录，条件一律提示人工核对', () => {
+    const forecast = { asOf: '2026-12-01', eps: 2, revenue: 100, currency: 'USD', source: 'yahoo', analysts: 3, revenueAnalysts: 3 }
+    const result = { asOf: '2026-12-10', epsActual: 2.2, revenueActual: null, currency: 'USD', source: 'yahoo', revenuePeriodEnd: null }
+    const base = { market: 'us', code: 'LLL', name: '长线乙', period: null, periodEnd: null }
+    report.track = { status: 'done', file: { schemaVersion: 1, asOf: '2026-12-14', events: [
+      { ...base, date: '2026-09-09', forecasts: [], result: { ...result, asOf: '2026-09-10', epsActual: 9 } },
+      { ...base, date: '2026-12-09', forecasts: [forecast], result },
+    ] } }
+    render(<MemoryRouter><OwnerBooksSection /></MemoryRouter>)
+    const [, long, swing] = screen.getAllByRole('row')
+    expect(long.textContent).toContain('2026-12-09 披露')
+    expect(long.textContent).toContain('营收：实际值站内未收录，披露前预期 100 USD')
+    expect(long.textContent).toContain('每股收益：实际 2.2 USD，高于预期 10.0%')
+    expect(long.textContent).toContain('需人工核对原文')
+    expect(swing.textContent).toContain('站内暂无已披露结果')
+    expect(document.body.textContent).not.toMatch(/已证伪|未证伪|条件成立/)
+    cleanup()
+    report.track = { status: 'error' }
+    render(<MemoryRouter><OwnerBooksSection /></MemoryRouter>)
+    expect(screen.getAllByText('财报结果读取失败')).toHaveLength(2)
   })
 })

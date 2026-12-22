@@ -29,6 +29,15 @@ it('市场与正式档位不可用时保留本机事项，刷新后重新读取'
   expect(loadBoards).toHaveBeenCalledTimes(2)
 })
 
+it('模拟组合排在本机事项之前，没有本机账本也不列为待办',async()=>{
+  render(<MemoryRouter><DailyDecision/></MemoryRouter>)
+  const owner=await screen.findByRole('region',{name:'作者模拟组合'})
+  const local=screen.getByRole('region',{name:'今日投资事项'})
+  expect(owner.compareDocumentPosition(local) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  expect(owner.textContent).toContain('模拟持仓，非实盘')
+  expect(document.body.textContent).not.toContain('还没有收益账本')
+})
+
 it('每日体检沿用同一上限，过期估值标明仅回看，未知不报零',()=>{
   const date='2025-01-10'
   const book=emptyLedger(date)
