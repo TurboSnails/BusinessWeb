@@ -1,15 +1,16 @@
 import React from 'react'
 import { TableWrap } from '../ui'
 import { displayMissing } from '../../utils/format'
-import { groupMetrics, signOf, valueToneOf, type MetricFigure, type MetricGroup, type MetricRow } from './keyMetrics'
+import { growthText, groupMetrics, signOf, valueToneOf, type MetricFigure, type MetricGroup, type MetricRow } from './keyMetrics'
 
 // 公司详情「关键指标」：分组数据表（行情 / 估值 / 财务 / 情景 / 研究复核 / 其他），口径与存档折叠在表下。
 // 拆分规则见 keyMetrics.ts；原文全部保留在数值、变动、备注或子项里。
 
 const MISSING = /^\[MISSING\]$/
 
-function Value({ label, value, change }: { label: string; value?: string; change?: string }): JSX.Element | null {
-  if (!value && !change) return null
+function Value({ label, value: raw, change }: { label: string; value?: string; change?: string }): JSX.Element | null {
+  if (!raw && !change) return null
+  const value = raw && growthText(label, raw)
   const tone = valueToneOf(label, value)
   const chgTone = signOf(change)
   return (

@@ -13,7 +13,8 @@ import CompanyDetailHeader, { CompanyValuationBasis, type CompanyDetailHeaderPro
 import CompanyFold from '../components/research/CompanyFold'
 import CompanyTabs, { COMPANY_TABS, tabButtonId, type CompanyTabId } from '../components/research/CompanyTabs'
 import SignalStrip from '../components/research/SignalStrip'
-import { keyFigures } from '../components/research/companyHero'
+import { reportUnread } from '../components/research/companyHero'
+import { figuresHeading, keyFigures } from '../components/research/keyFigures'
 import { usePrintAll, useCompanyTabs } from '../components/research/useCompanyTabs'
 import CompanyRatings, { hasCompanyRatings } from '../components/research/CompanyRatings'
 import { ResearchBrief } from '../features/research-hub/ResearchBrief'
@@ -425,8 +426,8 @@ export default function CompanyDetail(): JSX.Element {
     } : undefined,
   }
 
-  const figures = keyFigures(activeMetrics)
-  const period = metric(/^财报期/)?.split(/[，；。]/)[0]
+  const figures = keyFigures(activeMetrics, company.market)
+  const heading = figuresHeading(figures)
   const paused = !!company.scenarios?.some(x => isPausedScenarioChange(x.change))
   const oldTag = researchOutdated && researchDate ? `财报前的研究 · ${researchDate.date}` : undefined
   // 旧情景已停用时，结论里的赔率与价位也是旧的，要当面写明
@@ -436,12 +437,20 @@ export default function CompanyDetail(): JSX.Element {
   const triple = pickScenarioTriple(pageScen.scenarios, null, quoteCurrency || company.marketRefresh?.currency)
   const tripleText = [['悲观', triple.bear], ['基准', triple.base], ['乐观', triple.bull]]
     .map(([n, e]) => e && typeof e !== 'string' && e.parsed.kind !== 'none' ? `${n} ${e.display}` : '').filter(Boolean).join(' / ')
-  const scenarioLine = tripleText ? `${tripleText}${outdated.scenario ? '，财报前' : ''}` : paused ? '旧情景待重估，已暂停使用' : '没有可用的情景价'
+  const scenarioLine = tripleText ? `${tripleText}${outdated.scenario ? '，财报前' : ''}${company.valuation?.value?.kind === 'undated' && oneSet && pageScen.source === 'research' ? '，没有兑现日' : ''}` : paused ? '旧情景待重估，已暂停使用' : '没有可用的情景价'
   const lead = roles[0]
-  const rolesLine = lead ? `${ROLE_LABEL[lead.role]}：${lead.label.split(' · ')[0]}${lead.base ? `，基准 ${lead.base}` : ''}${lead.gap ? `，${lead.gap}` : ''}` : '没有可用的估值；行情、研究与核验日期'
+  // 没有兑现日、财报日期没读到时，标题行和信号格都不能把价差当结论
+  const undated = company.valuation?.value?.kind === 'undated'
+  const unread = reportUnread(freshness, reportDates.status)
+  const caution = {
+    rating: unread ? '财报日期没读到' : undefined,
+    scenario: [undated && oneSet && pageScen.source === 'research' && '没有兑现日，只作参考', unread && '财报日期没读到'].filter(Boolean).join('；') || undefined,
+  }
+  const leadLimit = undated && lead?.key === 'valuation' ? '没有兑现日，不和现价比' : unread ? '财报日期没读到，只作参考' : lead?.gap
+  const rolesLine = lead ? `${ROLE_LABEL[lead.role]}：${lead.label.split(' · ')[0]}${lead.base ? `，基准 ${lead.base}` : ''}${leadLimit ? `，${leadLimit}` : ''}` : '没有可用的估值；行情、研究与核验日期'
   const v = company.valuation
   const valuationLine = !v ? '尚未加载综合估值记录' : v.value
-    ? `${v.value.primaryMethod}，低 / 基准 / 高 ${[v.value.low, v.value.base, v.value.high].map(n => n.toLocaleString('en-US', { maximumFractionDigits: 2 })).join(' / ')} ${v.currency}${reliability && !reliability.ok ? '，待核' : researchOutdated ? '，假设来自财报前' : ''}`
+    ? `${v.value.primaryMethod}，低 / 基准 / 高 ${[v.value.low, v.value.base, v.value.high].map(n => n.toLocaleString('en-US', { maximumFractionDigits: 2 })).join(' / ')} ${v.currency}${reliability && !reliability.ok ? '，待核' : researchOutdated ? '，假设来自财报前' : ''}${v.value.kind === 'undated' ? '，没有兑现日' : ''}`
     : `${STATUS_LABEL[v.status]}，暂不给数值估值`
   const dcfLine = dcfSummary?.price != null
     ? `${dcfSummary.source === 'mine' ? '本人' : '自动'} DCF ${dcfSummary.currency ?? ''} ${dcfSummary.price.toFixed(2)}${dcfExcluded ? `，不参与（${dcfExcluded.short}）` : ''}；填七项算自己的合理价`
@@ -470,7 +479,7 @@ export default function CompanyDetail(): JSX.Element {
       <CompanyDetailHeader {...headerProps} />
       {cand.message && <p role="alert" className="rn-warn-text">{cand.message}</p>}
 
-      <SignalStrip signals={signals.signals} dcf={dcfSummary} outdated={outdated} conflicts={conflictCount} />
+      <SignalStrip signals={signals.signals} dcf={dcfSummary} outdated={outdated} caution={caution} conflicts={conflictCount} />
 
       <section id="cd-headline" className="rf-panel rf-panel--pad cd-headline" data-cd-title="一句话结论" data-cd-in="cd-group-conclusion" aria-labelledby="cd-headline-title">
         <div className="rf-panel__head">
@@ -508,7 +517,7 @@ export default function CompanyDetail(): JSX.Element {
           ))}
           {figures.length > 1 && (
             <section className="rf-panel rf-panel--pad" aria-labelledby="cd-figures-title">
-              <h3 id="cd-figures-title" className="rf-panel__head"><BarChart3 className="rf-icon" aria-hidden="true" />{period ? '本季关键数字' : '关键数字'}{(oldTag || period) && <span className="rf-sub">{oldTag ?? period}</span>}</h3>
+              <h3 id="cd-figures-title" className="rf-panel__head"><BarChart3 className="rf-icon" aria-hidden="true" />{oldTag ? '关键数字' : heading.title}<span className="rf-sub">{[heading.period, oldTag].filter(Boolean).join(' · ')}</span></h3>
               <dl className="cd-figures">
                 {figures.map((f, i) => {
                   const up = f.change && !/^[-−]/.test(f.change)

@@ -3,7 +3,6 @@
 import type { ScenarioPrice } from '../../data/scenarioPrice'
 import { outdatedReason, type ReportFreshness } from '../../features/signals/reportFreshness'
 import { formatMoneyAmount, type HeaderScenarioBundle, type ScenarioEntry } from './scenarioPrices'
-import { groupMetrics } from './keyMetrics'
 
 const pointOf = (e: ScenarioEntry | undefined): number | undefined => (e?.parsed.kind === 'point' ? e.parsed.value : undefined)
 
@@ -42,6 +41,8 @@ export interface HeroScenarioInput {
   freshness?: ReportFreshness
   freshnessStatus?: 'loading' | 'ready' | 'failed'
   noteDate?: string
+  /** 综合估值的时点类型；undated：没有兑现日 */
+  timing?: 'present' | 'future' | 'undated'
 }
 
 const CURRENCY_NAME: Record<string, string> = { USD: '美元', HKD: '港元', CNY: '人民币', GBP: '英镑', GBp: '便士', GBX: '便士', EUR: '欧元', JPY: '日元', TWD: '新台币' }
@@ -52,8 +53,13 @@ export function heroOutdated(source: HeaderScenarioBundle['source'], freshness: 
   return freshness && outdatedReason(freshness, source === 'note' ? noteDate : undefined)
 }
 
+/** 财报数据没读到，且这家公司因此判断不出研究新旧 */
+export function reportUnread(freshness: ReportFreshness | undefined, status: HeroScenarioInput['freshnessStatus']): boolean {
+  return status === 'failed' && (freshness === undefined || freshness.kind === 'unknown')
+}
+
 export function heroScenario(input: HeroScenarioInput): HeroScenario {
-  const { bundle, price, priceStale, quoteCurrency, scenarios, freshness, freshnessStatus, noteDate } = input
+  const { bundle, price, priceStale, quoteCurrency, scenarios, freshness, freshnessStatus, noteDate, timing } = input
   const { bear, base, bull } = bundle.triple
   const drawable = [bear, base, bull].map(e => !!e && e.parsed.kind !== 'none')
   if (!drawable.some(Boolean)) return { mode: 'none' }
@@ -74,8 +80,14 @@ export function heroScenario(input: HeroScenarioInput): HeroScenario {
   if (basePoint !== undefined && (basePoint < price * 0.1 || basePoint > price * 10)) {
     return { mode: 'text', reason: '情景价与现价相差 10 倍以上，单位可能不同，不算赔率' }
   }
-  if (heroOutdated(bundle.source, freshness, noteDate)) return { mode: 'muted', reason: '财报前的情景，只作参考，不算赔率' }
+  const outdated = !!heroOutdated(bundle.source, freshness, noteDate)
+  // 没有兑现日就不能和今天的价格比：只列三个价，不画现价位置
+  if (timing === 'undated' && bundle.source === 'valuation') {
+    return { mode: 'text', reason: `没有兑现日，不和现价比较，不算涨跌幅与盈亏比${outdated ? '；情景也早于最近财报，只作参考' : ''}` }
+  }
+  if (outdated) return { mode: 'muted', reason: '财报前的情景，只作参考，不算赔率' }
   if (freshnessStatus === 'loading') return { mode: 'muted', reason: '正在核对最近财报日，核对后再显示赔率' }
+  if (reportUnread(freshness, freshnessStatus)) return { mode: 'muted', reason: '财报日期没读到，无法确认研究是否过期，情景只作参考' }
   if (priceStale) return { mode: 'muted', reason: '现价已过期，重新取价后再看赔率' }
   if (bundle.price !== undefined && Math.abs(bundle.price / price - 1) > 0.005) {
     return { mode: 'muted', reason: `估值记录用的价格是 ${formatMoneyAmount(bundle.price, bundle.currency)}，与页首现价不同，先核对再看赔率` }
@@ -102,7 +114,7 @@ export function heroStatus(freshness: ReportFreshness | undefined, status: 'load
     case 'current': return { text: '已含最近财报', tone: 'good' }
     case 'note': return { text: '评级已按笔记更新', tone: 'warn' }
     case 'stale': return { text: '财报后未更新', tone: 'warn' }
-    default: return { text: status === 'failed' ? '财报日没有读全' : '未知', tone: 'none' }
+    default: return status === 'failed' ? { text: '财报日期没读到，无法确认', tone: 'warn' } : { text: '未知', tone: 'none' }
   }
 }
 
@@ -123,37 +135,4 @@ export function splitPrice(price: number, currency?: string): { prefix: string; 
 export function signedPct(v: number): string {
   const n = Math.abs(v * 100).toFixed(1)
   return n === '0.0' ? '0.0%' : `${v > 0 ? '+' : '−'}${n}%`
-}
-
-export interface KeyFigure { label: string; value: string; change?: string; from?: string }
-
-const VALUE = /^(?:约|≈)?\s?[-+−]?(?:US\$|HK\$|\$)?\d[\d,.]*\s?(?:万亿|亿|万|bn|mn|m|k|%|×|倍)?(?:美元|港元|新台币|人民币|元)?$/
-/** 对比期的旧数只在原表里看，不当本期关键数字 */
-const COMPARE = /上年|去年|同期|上季|上期|前值|此前/
-const CHANGE = /[（(]([+\-−]\d[\d,.]*%)[）)]$/
-
-/** 一句「标签 数值」里的数字；句子太复杂就不拆 */
-function figuresInText(label: string, text: string): KeyFigure[] {
-  const out: KeyFigure[] = []
-  text.split(/[，；。]/).map(s => s.trim()).filter(Boolean).forEach((seg, i) => {
-    const change = seg.match(CHANGE)?.[1]
-    const plain = seg.replace(CHANGE, '').trim()
-    if (i === 0 && VALUE.test(plain)) out.push({ label, value: plain, change })
-    const m = plain.match(/^([^\d\s（()）]{2,10})\s(.+)$/)
-    if (m && VALUE.test(m[2])) out.push({ label: m[1], value: m[2], change })
-  })
-  return out
-}
-
-/** 结论页的几个关键数字：按原表顺序取财务指标，不另算；完整指标与口径仍在关键指标表 */
-export function keyFigures(metrics: readonly (readonly [string, string])[], limit = 4): KeyFigure[] {
-  const rows = groupMetrics(metrics).filter(g => g.id === 'financials').flatMap(g => g.rows)
-  const all = rows.flatMap((r): KeyFigure[] => {
-    if (r.kind === 'text') return figuresInText(r.label, r.note ?? '')
-    return [
-      ...(r.value ? [{ label: r.label, value: r.value, change: r.change }] : []),
-      ...r.parts.map(p => ({ label: p.label, value: p.value, change: p.change, from: r.value ? undefined : r.label })),
-    ]
-  })
-  return all.filter(f => /\d/.test(f.value) && !/MISSING/.test(f.value) && !COMPARE.test(f.label)).slice(0, limit)
 }

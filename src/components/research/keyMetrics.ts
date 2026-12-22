@@ -205,3 +205,8 @@ export const signOf = (text: string | undefined): Tone | undefined =>
 /** 数值本身是否按涨跌着色：只有「同比 / 增长」这类变动指标，净利率为负不算「跌」 */
 export const valueToneOf = (label: string, value: string | undefined): Tone | undefined =>
   value && CHANGE.test(value) && /同比|环比|增长|增速|涨跌/.test(label) ? signOf(value) : undefined
+
+/** 「同比 21.95%」这类增幅的正数补「+」；标签带率、占比（可能是百分点）或下降、亏损（方向不明）时原样 */
+export function growthText(label: string, value: string): string {
+  return /同比|环比|增速/.test(label) && !/率|占比|下降|减少|回落|收窄|扩大|亏/.test(label) && /^\d[\d,.]*%$/.test(value) && parseFloat(value) > 0 ? `+${value}` : value
+}

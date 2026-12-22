@@ -29,10 +29,11 @@ const PINNED_FILE = 'src/pages/__fixtures__/company-valuations-us-pinned.json'
 type ValRecord = { code: string; asOf: string; value: object | null; comparison: { priceValue: number }; methods: object[] }
 const PINNED: ValRecord[] = JSON.parse(readFileSync(resolve(PINNED_FILE), 'utf8')).records
 /** 单个用例改固定样本的三档，或去掉某家的估值记录 */
-let pinPatch: Record<string, { low: number; base: number; high: number }> = {}
+let pinPatch: Record<string, { low: number; base: number; high: number; kind?: string; date?: string }> = {}
+let reportsDown = false
 let dropValuation: string | undefined
 // 三档在记录里出现三处（取值、主方法、相对现价），校验要求一致，一起改
-const patched = (r: ValRecord, v: { low: number; base: number; high: number }) => {
+const patched = (r: ValRecord, v: { low: number; base: number; high: number; kind?: string; date?: string }) => {
   const gap = (n: number) => Math.round((n / r.comparison.priceValue - 1) * 100) / 100
   return {
     value: { ...r.value, ...v },
@@ -82,6 +83,7 @@ beforeEach(() => {
   usMode = 'ok'
   reports = undefined
   pinPatch = {}
+  reportsDown = false
   dropValuation = undefined
   vi.resetModules() // 公司库缓存在模块级，每个用例重新加载
   vi.stubGlobal('scrollTo', () => {})
@@ -89,6 +91,7 @@ beforeEach(() => {
     const rel = String(url).replace(/^.*?data\//, '')
     const injected = reportFile(rel)
     if (injected) return injected
+    if (reportsDown && /^earnings-(track|calendar)\.json$/.test(rel)) return { ok: false, status: 503, json: async () => ({}) } as Response
     if (rel === 'us.json' && usMode === '503') return { ok: false, status: 503, json: async () => ({}) } as Response
     if (rel === 'us.json' && usMode === 'html') return { ok: true, status: 200, json: async () => { throw new SyntaxError("Unexpected token '<'") } } as unknown as Response
     if (rel === 'company-valuations/us.json') return pinnedValuations(fileResponse(rel))
@@ -256,6 +259,32 @@ describe('按投研问题分组', () => {
   }, 20_000)
 })
 
+describe('深色块不把失效的数当结论', () => {
+  const hero = () => document.querySelector('.cd-hero')!
+  it('财报日期没读到：情景淡化，没有涨跌幅与盈亏比，状态格与标题行都写明', async () => {
+    reportsDown = true
+    await renderAt('/research-notes/us/MSFT')
+    await h1('微软')
+    await waitFor(() => expect(hero().textContent).toContain('财报日期没读到，无法确认研究是否过期，情景只作参考'))
+    expect(hero().querySelector('.cd-odds')).toBeNull()
+    expect(hero().querySelector('.rf-up, .rf-down')).toBeNull()
+    expect(hero().querySelector('.cd-scenarios.is-muted')).toBeTruthy()
+    expect(hero().querySelector('.rf-hero__cells')!.textContent).toContain('研究状态财报日期没读到，无法确认')
+    expect(document.querySelector('[data-signal=scenario]')!.textContent).toContain('财报日期没读到')
+    expect(document.getElementById('cd-valuation-roles')!.closest('details')!.querySelector('summary')!.textContent).toMatch(/财报日期没读到，只作参考/)
+  }, 20_000)
+  it('估值没有兑现日：只列三个价，不画现价位置，标题行不给价差', async () => {
+    await renderAt('/research-notes/us/AAPL')
+    await h1('苹果')
+    await waitFor(() => expect(hero().textContent).toContain('没有兑现日，不和现价比较'))
+    expect(hero().querySelectorAll('.cd-scenarios__cell')).toHaveLength(3)
+    expect(hero().querySelector('.cd-odds, .cd-scenarios__rail, .rf-up, .rf-down')).toBeNull()
+    const line = document.getElementById('cd-valuation-roles')!.closest('details')!.querySelector('summary')!.textContent!
+    expect(line).toContain('没有兑现日')
+    expect(line).not.toMatch(/[高低]于现价/)
+  }, 20_000)
+})
+
 describe('标签与锚点', () => {
   const selected = () => document.querySelector('[role=tab][aria-selected=true]')?.textContent
   const visible = () => [...document.querySelectorAll<HTMLElement>('[role=tabpanel]')].filter(p => !p.hidden).map(p => p.id)
@@ -372,7 +401,8 @@ describe('两套估值逐处标来源（财报日未知：维持原有行为）'
 
   it('AAPL（双模型，固定低档在现价之上）：头部偏离与刻度标综合估值；悲观/低档方向相反进信号分歧', async () => {
     // 原研究悲观 $215；把固定样本的低档抬到现价 $342.6 之上，造出「现价低于低档、高于悲观」
-    pinPatch = { AAPL: { low: 360, base: 420, high: 480 } }
+    // 只有写明兑现日的估值才画现价位置
+    pinPatch = { AAPL: { low: 360, base: 420, high: 480, kind: 'future', date: '2027-12-31' } }
     await renderAt('/research-notes/us/AAPL')
     await h1('苹果')
     await waitFor(() => expect(document.querySelector('.cc-levels__caption')).toBeTruthy())
