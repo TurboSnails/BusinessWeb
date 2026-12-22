@@ -51,7 +51,8 @@ export function portfolioTasks(mode:'ledger'|'plan',today:string,catalog?:Catalo
   return tasks
 }
 
-function MacroToday({today}:{today:string}) {
+function MacroToday() {
+  const today=localDay()
   const {data}=useDeskPosture(true,today,0)
   const state=data?.summary
   const usable=!!state?.final && !state.stale && !state.partial
@@ -69,7 +70,8 @@ export type OwnerSummary={tasks:Task[];checking:boolean;nextReview:string|null;r
 /** 首页没有本机记录也没读模拟组合时，不能说成「今天无事」 */
 const NOTHING_LOCAL='本机没有待处理的记录。模拟组合的核对事项见每日决策中心。'
 
-export function DailyTasks({compact=false,owner,children}:{compact?:boolean;owner?:OwnerSummary;children?:ReactNode}) {
+/** 今日事项与核对状态，每日决策页和两个首页共用一份排序 */
+export function useDailyTasks(compact:boolean,owner?:OwnerSummary) {
   const {snapshot}=usePlan()
   const [tick,refresh]=useState(0)
   const today=localDay()
@@ -122,6 +124,11 @@ export function DailyTasks({compact=false,owner,children}:{compact?:boolean;owne
   const primary=local.hasResearch && !local.ledger?'plan':'ledger'
   const checking=(local.enabled && !result) || upcoming.loading || !!owner?.checking
   const nextReview=local.status?.review.next??owner?.nextReview??null
+  return {tasks,checking,nextReview,local,primary,result,retry} as const
+}
+
+export function DailyTasks({compact=false,owner,children}:{compact?:boolean;owner?:OwnerSummary;children?:ReactNode}) {
+  const {tasks,checking,nextReview,local,primary,result,retry}=useDailyTasks(compact,owner)
   if(!compact) return <DailyBoard tasks={tasks} checking={checking} nextReview={nextReview} rules={owner?.rules} candidates={local.items}
     onRetry={result?.problem?retry:undefined} links={{check:riskUrl(primary,'check'),simulate:riskUrl(primary,'simulate'),plan:planLink,ledger:local.noLedger}}>
     {children}</DailyBoard>
@@ -135,7 +142,7 @@ export function DailyTasks({compact=false,owner,children}:{compact?:boolean;owne
     <div className="dc-items">{tasks.slice(0,1).map(task=>
       <Link key={task.title} to={task.to}><span className="dc-badge" data-tone={task.tone}>{TASK_LABEL[task.tone]}</span>
         <span><b>{task.title}</b><small>{task.note}</small></span><ChevronRight size={16}/></Link>)}
-      <MacroToday today={today}/>
+      <MacroToday/>
     </div>
     {result?.problem && <button onClick={retry}>重试穿透数据</button>}
     <div className="dc-shortcuts">

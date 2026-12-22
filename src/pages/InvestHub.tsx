@@ -1,8 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate, useNavigationType } from 'react-router-dom'
 import {
-  Activity, Archive, ArrowLeftRight, ArrowRight, ArrowUpRight, Banknote, BookOpen, Bot, BriefcaseBusiness,
-  Building2, Calculator, CalendarDays, Car, ChartColumn, ChartLine, ChartNoAxesCombined, ChartPie, ChevronDown,
+  Activity, Archive, ArrowLeftRight, Banknote, BookOpen, Bot, BriefcaseBusiness,
+  Building2, Calculator, CalendarDays, Car, ChartColumn, ChartLine, ChartNoAxesCombined, ChartPie,
   ChevronRight, CircleCheck, ClipboardCheck, Compass, Cpu, Database, Dna, Factory, FileChartColumn, Flame, FlaskConical,
   Gauge, GitCompareArrows, Globe2, Grid3X3, HeartPulse, History, Landmark, Layers, Library, ListChecks, ListFilter,
   Microscope, Network, Newspaper, NotebookPen, PanelTop, PieChart, Radar, RefreshCw, Scale, Search, ShieldCheck,
@@ -10,23 +10,25 @@ import {
 } from 'lucide-react'
 import { useListReturn } from '../hooks/useListReturn'
 import SmartLink from '../components/SmartLink'
+import { CompanyIcon } from '../components/CompanyIcon'
 import { Page } from '../components/ui'
 import { INVEST_DESKS, INVEST_GROUPS, SEARCHABLE_PAGES, investSearchExtras, resolveInvestTarget, searchPages, type HubGroup, type HubLink, type SearchablePage } from '../data/siteMap'
 import { isAbsoluteUrl, withBase } from '../data/notesLinks'
 import { OWNER_LINES, OWNER_SLOTS } from '../features/investment-plan/ownerPortfolio'
 import { readLocalCandidates } from '../features/research-review/myReview'
 import { HomeMarket } from '../features/invest-desk/HomeMarket'
+import { HomeHero } from '../features/invest-home/HomeHero'
 import { PersonalOverview } from '../features/invest-home/PersonalOverview'
 import { DEEP_LIMIT, companyCodeHits, deepInvestHits, mergeDeepHits, titleMatches, useCompanyCodes, useDeepIndex, type DeepHit } from '../features/invest-search/deepSearch'
 import '../styles/hub-pages.css'
-import '../styles/invest-hub.css'
-import '../features/invest-home/daily.css'
+import '../styles/refine.css'
+import '../styles/invest-home-refine.css'
 
 const TopicDesk = React.lazy(() => import('../features/mid-term/TopicDesk'))
 
 const planSections = [
-  // 2026-12-21 起先看自己的持仓与复查，再看市场与仓位规则
-  ['personal', '我的投资'], ['mandate', '市场信号'], ['position-rules', '仓位规则'], ['portfolio', '作者示例'],
+  // 与页面顺序一致：今天的事与持仓概况在深色块，接着是市场、自己的记录、仓位规则
+  ['mandate', '市场信号'], ['personal', '我的投资'], ['position-rules', '仓位规则'], ['portfolio', '作者示例'],
 ] as const
 
 const icons: Record<string, LucideIcon> = {
@@ -82,26 +84,30 @@ const searchable = INVEST_DESKS.flatMap(desk => desk.groups.flatMap(group => gro
 const HUB_PATHS: ReadonlySet<string> = new Set([...INVEST_GROUPS.flatMap(g => g.links.map(l => l.path)), '/invest/start'])
 
 function Arrow() {
-  return <ArrowUpRight size={16} aria-hidden="true" />
+  return <ChevronRight className="inv-go" size={16} aria-hidden="true" />
 }
 
-function Entry({ path, title, detail, tag }: { path: string; title: string; detail?: string; tag?: string }) {
+function Entry({ path, title, detail, tag, note }: { path: string; title: string; detail?: string; tag?: string; note?: string }) {
   const Icon = entryIcons[path] ?? (tag ? Archive : Library)
   return (
     <SmartLink to={path} className="inv-entry">
-      <Icon className="inv-symbol" size={21} aria-hidden="true" />
-      <span><strong>{title}{tag && <em>{tag}</em>}</strong>{detail && <small>{detail}</small>}</span>
+      <span className="rf-mono"><Icon className="rf-icon" aria-hidden="true" /></span>
+      <span><strong>{title}{tag && <em className="rf-tag">{tag}</em>}</strong>{detail && <small className="rf-sub">{detail}</small>}
+        {note && <small className="rf-sub">{note}</small>}</span>
       <Arrow />
     </SmartLink>
   )
 }
 
 function DeepEntry({ hit }: { hit: DeepHit }) {
+  const company = hit.path.match(/^\/research-notes\/(us|ndx|adr|hk|cn)\/([^/?#]+)$/)
+  const stock = company ?? hit.path.match(/^\/invest\/us-data\?tab=(stock)&s=([^&]+)$/)
   const body = <>
+    {stock && <CompanyIcon market={company ? stock[1] : 'us'} code={decodeURIComponent(stock[2])} />}
     <span>
-      <strong>{hit.title}{hit.archived && <em>已舍弃</em>}</strong>
-      <small>{[hit.kind, hit.parent && '在「' + hit.parent + '」'].filter(Boolean).join(' · ')}</small>
-      <small>{hit.where}</small>
+      <strong>{hit.title}{hit.archived && <em className="rf-tag">已舍弃</em>}</strong>
+      <small className="rf-sub">{[hit.kind, hit.parent && '在「' + hit.parent + '」'].filter(Boolean).join(' · ')}</small>
+      <small className="rf-sub">{hit.where}</small>
     </span>
     <Arrow />
   </>
@@ -115,28 +121,24 @@ function GroupEntries({ group }: { group: HubGroup }) {
   const subsOf = (path: string) => group.links.filter(l => l.tabOf === path)
   const mains = group.links.filter(l => !l.tabOf && !l.minor)
   const minors = group.links.filter(l => !l.tabOf && l.minor)
-  const row = (l: HubLink) => {
-    if (l.path === '/invest/my-plan') {
-      return <li key={l.path} className="inv-item inv-item--wide">
-        <Link to={l.path} className="inv-entry inv-holdings">
-          <PieChart size={24} aria-hidden="true" />
-          <span><strong>{entryTitle(l)}</strong><small>{l.short}</small></span>
-          <span className="inv-holdings__count">{OWNER_SLOTS.length} 个已配置仓位 · {OWNER_LINES.length} 只证券</span>
-          <ArrowRight size={19} aria-hidden="true" />
-        </Link>
-      </li>
-    }
-    const subs = subsOf(l.path)
-    return <li key={l.path} className="inv-item">
-      <Entry path={l.path} title={entryTitle(l)} detail={entryDetail(l)} tag={l.archived ? '已舍弃' : undefined} />
+  const items = [...mains, ...minors].map(link => ({ link, subs: subsOf(link.path) }))
+  // 两列排布：带页签的入口占整行；落单的一项也占整行，不留空格
+  let half = false
+  const rows = items.map((item, i) => {
+    const next = items[i + 1]
+    const wide = item.subs.length > 0 || (!half && (!next || next.subs.length > 0))
+    const right = half && !wide
+    half = !wide && !half
+    return { ...item, side: wide ? ' inv-item--wide' : right ? ' inv-item--right' : '' }
+  })
+  return <ul className="inv-list">
+    {rows.map(({ link: l, subs, side }) => <li key={l.path} className={'inv-item' + side}>
+      <Entry path={l.path} title={entryTitle(l)} detail={entryDetail(l)} tag={l.archived ? '已舍弃' : undefined}
+        note={l.path === '/invest/my-plan' ? `${OWNER_SLOTS.length} 个已配置仓位 · ${OWNER_LINES.length} 只证券` : undefined} />
       {subs.length > 0 && <ul className="inv-subs" aria-label={l.label + ' 的页签'}>
         {subs.map(s => <li key={s.path}><Entry path={s.path} title={s.label} detail={s.short} /></li>)}
       </ul>}
-    </li>
-  }
-  return <ul className="inv-list">
-    {mains.map(row)}
-    {minors.map(row)}
+    </li>)}
   </ul>
 }
 
@@ -230,19 +232,19 @@ export default function InvestHub(): JSX.Element {
     deepIndex.status === 'error' && '页签与章节暂时没载入',
     company.failed && '公司索引暂时没载入',
   ].filter(Boolean).join('，')
-  const resultList = (items: HubItem[]) => <ul className="inv-list inv-list--results">
+  const resultList = (items: HubItem[]) => <ul className="rf-panel inv-list inv-list--results">
     {items.map(r => <li key={r.path} className="inv-item">
       <Entry path={r.path} title={r.label} detail={[r.group, r.short].filter(Boolean).join(' · ')} tag={r.archived ? '已舍弃' : undefined} />
     </li>)}
   </ul>
   const deepSection = deep.length > 0 && <section className="inv-group inv-deep" aria-label="页签、章节与研究">
-    <h3>页签、章节与研究 <span>{deep.length}</span></h3>
-    <ul className="inv-list inv-list--results">
+    <h3 className="rf-h2">页签、章节与研究 <span className="rf-sub">{deep.length}</span></h3>
+    <ul className="rf-panel inv-list inv-list--results">
       {shown.map((h, i) => <li key={h.path} ref={i === DEEP_LIMIT ? firstAdded : undefined} className="inv-item">
         <DeepEntry hit={h} />
       </li>)}
     </ul>
-    {deep.length > DEEP_LIMIT && <button type="button" className="inv-more" aria-expanded={expanded}
+    {deep.length > DEEP_LIMIT && <button type="button" className="rf-btn inv-more" aria-expanded={expanded}
       onClick={e => {
         const button = e.currentTarget
         setExpanded(!expanded)
@@ -258,36 +260,50 @@ export default function InvestHub(): JSX.Element {
   </section>
 
   return (
-    <Page className="hub-page invest-hub">
-      <div className="inv-mast">
-        <h1>投资</h1>
+    <Page className="rf hub-page invest-hub">
+      <div className="rf-top inv-mast">
+        <div><h1 className="rf-title">投资</h1><p className="rf-sub">先看今天要处理的事，再看持仓和市场</p></div>
         <div className="inv-search">
-          <Search size={17} aria-hidden="true" />
+          <Search className="rf-icon" aria-hidden="true" />
           <input type="search" placeholder="搜公司、代码、工具或研究" aria-label="搜索全部投资页面" value={query} onChange={e => filter(e.target.value)} />
-          {query && <button type="button" aria-label="清空搜索" onClick={() => filter('')}><X size={16} /></button>}
+          {query && <button type="button" aria-label="清空搜索" onClick={() => filter('')}><X size={16} aria-hidden="true" /></button>}
         </div>
-        <nav className="inv-quick" aria-label="投资快捷入口">
-          <Link to="/research-notes"><Building2 size={17} aria-hidden="true" />公司查询</Link>
-          <Link to="/invest/news"><Newspaper size={17} aria-hidden="true" />财经热点</Link>
-          <Link to="/candidates"><ListChecks size={17} aria-hidden="true" />候选池{mine > 0 && <span className="inv-quick__n"> · {mine}</span>}</Link>
-          <Link to="/earnings"><ChartLine size={17} aria-hidden="true" />财报日历</Link>
-          <Link to="/watch"><Layers size={17} aria-hidden="true" />市场快览</Link>
-          <Link to="/invest/start" className="inv-quick__start"><Compass size={17} aria-hidden="true" />入门自测</Link>
+      </div>
+      {desk.id === 'plan' && !results && <HomeHero />}
+      <nav className="rf-panel inv-rail" aria-label="投资分类">
+        {INVEST_DESKS.map(d => {
+          const Icon = icons[d.id]
+          return <Link key={d.id} to={'?section=' + d.id} preventScrollReset aria-label={d.title} aria-current={!results && desk === d ? 'page' : undefined}>
+            <Icon className="rf-icon" aria-hidden="true" /><span>{d.title}</span>
+          </Link>
+        })}
+      </nav>
+      <div className="inv-links inv-quick">
+        <span className="rf-sub" aria-hidden="true">常用</span>
+        <nav aria-label="投资快捷入口">
+          <Link to="/research-notes">公司查询</Link>
+          <Link to="/invest/news">财经热点</Link>
+          <Link to="/candidates">候选池{mine > 0 && <span> · {mine}</span>}</Link>
+          <Link to="/earnings">财报日历</Link>
+          <Link to="/watch">市场快览</Link>
+          <Link to="/invest/start">入门自测</Link>
         </nav>
       </div>
-      <div className="inv-desk">
-        <div className="inv-sidebar">
-          <nav className="inv-rail" aria-label="投资分类">
-            {INVEST_DESKS.map(d => {
-              const Icon = icons[d.id]
-              return <Link key={d.id} to={'?section=' + d.id} preventScrollReset aria-label={d.title} aria-current={!results && desk === d ? 'page' : undefined}>
-                <Icon size={19} aria-hidden="true" /><span>{d.title}</span><ChevronRight size={15} aria-hidden="true" />
-              </Link>
-            })}
-          </nav>
+      <div className="inv-body" ref={list.root} onClickCapture={e => (results || desk.id === 'midterm') && list.remember(e, { expanded })}>
+          <div className="rf-head inv-head">
+            <h2 className="rf-h2">{results ? '搜索结果' : desk.title}</h2>
+            {!results && desk.id === 'plan' && <nav className="inv-links" aria-label="持仓快捷入口">
+              <Link to="/invest/returns">持仓账本</Link>
+              <Link to="/invest/portfolio-risk">组合风险</Link>
+            </nav>}
+            {!results && steps.length > 1 && <nav className="inv-links inv-jump" aria-label={desk.title + '的研究步骤'}>
+              {steps.map((step, i) => <Link key={step.name} to={{ search: '?section=' + desk.id, hash: '#invest-' + step.first }} preventScrollReset><b>{i + 1}</b>{step.name}</Link>)}
+            </nav>}
+          </div>
+          {!results && desk.id !== 'plan' && desk.id !== 'midterm' && <p className="rf-sub inv-question">{desk.question}</p>}
           {!results && desk.groups.length > 1 && (
-            <nav className="inv-index" data-desk={desk.id} aria-label={desk.title + '分组导航'}>
-              <strong>本页目录</strong>
+            <nav className="inv-links inv-index" aria-label={desk.title + '分组导航'}>
+              <strong className="rf-sub">本页目录</strong>
               {desk.id === 'plan' ? planSections.map(([id, title]) => (
                 <Link key={id} to={{ search, hash: '#invest-' + id }} preventScrollReset
                   aria-current={groupId === id ? 'location' : undefined}>{title}</Link>
@@ -295,41 +311,29 @@ export default function InvestHub(): JSX.Element {
                 <Link key={group.id} to={{ search: '?section=' + desk.id, hash: '#invest-' + group.id }}
                   preventScrollReset aria-current={groupId === group.id ? 'location' : undefined}>
                   <span>{group.title}</span>
-                  <span aria-hidden="true">{group.links.length}</span>
+                  <span className="rf-sub" aria-hidden="true">{group.links.length}</span>
                 </Link>
               ))}
             </nav>
           )}
-        </div>
-        <div className="inv-body" ref={list.root} onClickCapture={e => (results || desk.id === 'midterm') && list.remember(e, { expanded })}>
-          <div className="inv-head">
-            <h2>{results ? '搜索结果' : desk.title}</h2>
-            {!results && desk.id === 'plan' && <nav className="inv-account" aria-label="持仓快捷入口">
-              <Link to="/invest/returns"><Wallet size={16} aria-hidden="true" />持仓账本</Link>
-              <Link to="/invest/portfolio-risk"><ShieldCheck size={16} aria-hidden="true" />组合风险</Link>
-            </nav>}
-            {!results && steps.length > 1 && <nav className="inv-jump" aria-label={desk.title + '的研究步骤'}>
-              {steps.map((step, i) => <Link key={step.name} to={{ search: '?section=' + desk.id, hash: '#invest-' + step.first }} preventScrollReset><b>{i + 1}</b>{step.name}</Link>)}
-            </nav>}
-          </div>
           {results ? <>
             <div className="inv-feedback">
-              <p className="inv-note" role="status">{status}</p>
-              {failed && <button type="button" className="btn-ghost" onClick={() => {
+              <p className="rf-sub" role="status">{status}</p>
+              {failed && <button type="button" className="rf-btn" onClick={() => {
                 if (deepIndex.status === 'error') retry()
                 if (company.failed) company.retry()
               }}>重试</button>}
             </div>
             {exact.length > 0 && <section className="inv-group inv-deep" aria-label="证券代码匹配">
-              <h3>证券代码匹配</h3>
-              <ul className="inv-list inv-list--results">
+              <h3 className="rf-h2">证券代码匹配</h3>
+              <ul className="rf-panel inv-list inv-list--results">
                 {exact.map(hit => <li key={hit.path} className="inv-item"><DeepEntry hit={hit} /></li>)}
               </ul>
             </section>}
             {strong.length > 0 && resultList(strong)}
             {deepFirst && deepSection}
             {weak.length > 0 && <>
-              {(strong.length > 0 || deepFirst) && <h3 className="inv-weak">说明里提到</h3>}
+              {(strong.length > 0 || deepFirst) && <h3 className="rf-sub inv-weak">说明里提到</h3>}
               {resultList(weak)}
             </>}
             {!deepFirst && deepSection}
@@ -340,42 +344,37 @@ export default function InvestHub(): JSX.Element {
               </React.Suspense>
             </section>
           ) : <>
-            {desk.id === 'plan' ? <PersonalOverview candidates={candidates}>
-              <div id="invest-mandate">
-                <Link to="/invest/daily" className="inv-daily"><CalendarDays size={18} aria-hidden="true"/>每日决策中心 · 组合体检与模拟调仓 ↗</Link>
-                <HomeMarket />
-              </div>
-            </PersonalOverview> : <p className="inv-question">{desk.question}</p>}
-            {desk.groups.map((group, index) => {
+            {desk.id === 'plan' && <div id="invest-mandate">
+              <HomeMarket><PersonalOverview candidates={candidates} /></HomeMarket>
+            </div>}
+            {desk.groups.map(group => {
               if (group.id === 'personal' || group.id === 'mandate') return null
               const stageIndex = steps.findIndex(step => step.first === group.id)
-              return <section key={group.id} id={'invest-' + group.id} data-tone={index % 5}
+              return <section key={group.id} id={'invest-' + group.id}
                 className={'inv-group inv-category' + (groupId === group.id ? ' is-target' : '')}>
                 {stageIndex >= 0 && <p className="inv-stage"><b>{stageIndex + 1}</b>{steps[stageIndex].name}</p>}
-                <div className="inv-panel">
-                  {group.collapsed
-                    ? <details open={group.id === groupId}>
-                        <summary className="inv-heading">
-                          <span>
-                            <strong>{group.title} · {group.links.length} 项</strong>
-                            {group.hint && <small>{group.hint}</small>}
-                          </span>
-                          <ChevronDown size={18} aria-hidden="true" />
-                        </summary>
-                        <GroupEntries group={group} />
-                      </details>
-                    : <>
-                        <div className="inv-heading">
-                          <h3>{group.title}</h3>
-                          {group.hint && <p>{group.hint}</p>}
-                        </div>
-                        <GroupEntries group={group} />
-                      </>}
-                </div>
+                {group.collapsed
+                  ? <details className="rf-panel rf-fold" open={group.id === groupId}>
+                      <summary>
+                        <span className="rf-mono"><Archive className="rf-icon" aria-hidden="true" /></span>
+                        <span>
+                          <strong>{group.title} · {group.links.length} 项</strong>
+                          {group.hint && <small className="rf-sub">{group.hint}</small>}
+                        </span>
+                        <ChevronRight className="rf-chevron" size={16} aria-hidden="true" />
+                      </summary>
+                      <GroupEntries group={group} />
+                    </details>
+                  : <>
+                      <div className="inv-heading">
+                        <h3 className="rf-h2">{group.title}</h3>
+                        {group.hint && <p className="rf-sub">{group.hint}</p>}
+                      </div>
+                      <div className="rf-panel"><GroupEntries group={group} /></div>
+                    </>}
               </section>
             })}
           </>}
-        </div>
       </div>
     </Page>
   )

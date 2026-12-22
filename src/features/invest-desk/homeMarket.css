@@ -1,160 +1,79 @@
-.hm {
-  --hm-line: var(--border-subtle);
-  display:grid; gap:18px; min-width:0; font-size:14px; line-height:1.5;
-  font-variant-numeric:tabular-nums; overflow-wrap:anywhere;
-}
-.hm [data-tone="risk"] { --ink:#af2930; --wash:#ffebeb; }
-.hm [data-tone="watch"] { --ink:#914700; --wash:#fff0d3; }
-.hm [data-tone="support"] { --ink:#10654e; --wash:#def5e9; }
-.hm [data-tone="mild"] { --ink:#086377; --wash:#ddf4f7; }
-.hm [data-tone="neutral"] { --ink:#2c5896; --wash:#e8f1ff; }
-.hm [data-tone="unknown"] { --ink:#555e6b; --wash:#eef0f3; }
-.hm a { color:var(--accent-ink); text-decoration:none; }
-.hm a:hover { text-decoration:underline; text-underline-offset:4px; }
-.hm :is(a,button):focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
-.hm button { font:inherit; cursor:pointer; }
-.hm :is(.hm-note,.hm-card) button { color:var(--accent-ink); background:none; border:0; min-height:36px; text-decoration:underline; }
-.hm-panel {
-  --pad:20px;
-  --detail:46px;
-  --cols:minmax(0,1fr) 15% 21% 21% 13%;
-  container-type:inline-size;
-  background:var(--bg-card); border:1px solid var(--hm-line); border-radius:16px;
-}
-.hm-head, .hm-head h2 a, .hm-tabs, .hm-filters, .hm-focus-title, .hm-card p, .hm-strategy a {
-  display:flex; align-items:center; flex-wrap:wrap; gap:5px 10px;
-}
-.hm-head { justify-content:space-between; gap:10px; padding:16px var(--pad); }
-.hm-head h2, .hm-rules h3 { margin:0; font-size:1.1rem; }
-.hm-head h2 a { gap:7px; }
-.hm-tabs { gap:2px; background:#f5f4f0; border-radius:10px; padding:3px; }
-.hm-tabs button, .hm-tabs a {
-  min-height:34px; display:grid; place-items:center; padding:4px 13px; border-radius:8px;
-  color:var(--text-secondary); border:0; background:none; font-size:.86rem;
-}
-.hm-tabs a { color:var(--accent-ink); }
-.hm-tabs button:hover { color:var(--accent-ink); background:var(--bg-card); }
-.hm-tabs button[aria-pressed=true] { background:var(--accent-ink); color:white; font-weight:650; }
-.hm .hm-focus {
-  display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; text-align:left;
-  width:calc(100% - 2 * var(--pad)); margin:0 var(--pad); gap:12px;
-  color:var(--ink); border:0; padding:12px 16px; border-radius:10px;
-  background:color-mix(in srgb,var(--wash) 72%,var(--bg-card));
-}
-.hm-focus:hover { background:var(--wash); }
-.hm-focus-title { gap:2px 14px; }
-.hm-focus-title strong { font-size:1.03rem; }
-.hm-focus-title small { color:var(--text-secondary); font-size:.8rem; }
-.hm-action { display:block; margin-top:3px; color:var(--text-primary); }
-.hm-filters { padding:4px var(--pad) 0; gap:0 22px; }
-.hm-filters button {
-  display:flex; gap:6px; align-items:center; color:var(--text-secondary);
-  background:none; border:0; border-bottom:2px solid transparent; padding:11px 0;
-  font-size:.86rem;
-}
-.hm-filters i { width:8px; height:8px; background:var(--ink); border-radius:50%; }
-.hm-filters button[aria-pressed=true], .hm-filters button:hover { color:var(--ink,var(--accent-ink)); }
-.hm-filters button[aria-pressed=true] { font-weight:650; border-color:currentColor; }
-.hm-grid { list-style:none; margin:0; padding:0; }
-.hm-grid li { display:grid; grid-template-columns:minmax(0,1fr) var(--detail); align-items:center; }
-.hm-grid li + li { border-top:1px solid var(--hm-line); }
-.hm-grid li:hover { background:color-mix(in srgb,var(--wash) 30%,var(--bg-card)); }
-.hm-grid button {
-  width:100%; height:100%; background:none; color:var(--text-primary); text-align:left;
-  padding:11px 0 11px var(--pad); border:none;
-}
-.hm-row, .hm-columns { display:grid; grid-template-columns:var(--cols); align-items:center; }
-.hm-columns {
-  position:relative; background:#f8f8f5; padding:7px var(--detail) 7px var(--pad);
-  font-size:.78rem; color:var(--text-secondary); border-block:1px solid var(--hm-line);
-}
-.hm-columns span:nth-child(2), .hm-columns span:nth-child(4), .hm-columns span:nth-child(5) { text-align:center; }
-.hm-columns span:nth-child(3) { text-align:right; }
-.hm-columns span:last-child { position:absolute; right:0; width:var(--detail); text-align:center; }
-.hm-label { display:contents; }
-.hm-label b { grid-area:1/1; font-size:.95rem; }
-.hm-metric { grid-area:2/1; padding-right:12px; }
-.hm-row { row-gap:2px; }
-.hm-trend { grid-area:1/2/3; }
-.hm-value { grid-area:1/3/3; }
-.hm-state { grid-area:1/4/3; }
-.hm-row time { grid-area:1/5/3; }
-.hm-row small, .hm-row time, .hm-card small, .hm-help { font-size:.8rem; color:var(--text-secondary); }
-.hm-trend { display:grid; place-items:center; color:var(--ink); }
-.hm-trend svg { display:block; width:100%; max-width:110px; }
-.hm-value { display:grid; text-align:right; justify-items:end; }
-.hm-value strong { font-size:1.12rem; font-weight:650; margin-right:2px; }
-.hm-state {
-  justify-self:center; text-align:center; max-width:94%; padding:3px 8px;
-  border-radius:6px; color:var(--ink); background:var(--wash); font-size:.8rem; font-weight:610;
-}
-.hm-row time { justify-self:center; }
-.hm-topic { height:100%; display:grid; place-items:center; }
-.hm .hm-topic { color:var(--text-secondary); }
-.hm .hm-topic:hover { color:var(--accent-ink); background:var(--accent-soft); }
-.hm-help { margin:0; padding:7px var(--pad); border-top:1px solid var(--hm-line); }
-.hm .dx-pulse { margin:4px var(--pad) 16px; gap:12px; }
-.hm .dx-pulse > button { padding:10px 14px; background:#f5f8f6; display:flex; flex-wrap:wrap; gap:2px 12px; align-items:center; }
-.hm .dx-pulse b svg:last-child { display:none; }
-.hm .dx-pulse small { width:100%; }
-.hm-note { padding:0 var(--pad); color:var(--text-secondary); }
-.hm-dims[aria-busy=true] { min-height:540px; }
-.hm-side, .hm-strategy { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:10px; }
-.hm-side { background:var(--bg-card); border:1px solid var(--hm-line); border-radius:12px; }
-.hm-card { padding:14px 18px; }
-.hm-card + .hm-card { border-left:1px solid var(--hm-line); }
-.hm-card a { color:var(--text-primary); font-weight:650; font-size:.94rem; }
-.hm-card strong { color:var(--ink); background:var(--wash); padding:2px 7px; border-radius:5px; }
-.hm-card p { margin:6px 0 0; }
-.hm-strategy { grid-template-columns:repeat(4,minmax(0,1fr)); margin-top:6px; }
-.hm-strategy a { gap:7px; font-weight:600; min-height:40px; justify-content:center; }
-.hm-strategy svg { width:17px; height:17px; }
-.hm-strategy a:last-child { color:#914700; }
-@container (max-width:750px) {
-  .hm-head, .hm-dims { --pad:13px; --detail:38px; }
-  .hm-tabs button, .hm-tabs a { padding-inline:10px; }
-  .hm-filters { gap:0 14px; }
-  .hm-dims { --cols:minmax(0,1fr) 13% 21% 21% 15%; }
-}
-@container (max-width:620px) {
-  .hm-head { padding-block:12px; }
-  .hm-tabs { flex:1 0 100%; justify-content:space-between; }
-  .hm-tabs button, .hm-tabs a { flex:auto; padding-inline:3px; min-height:36px; }
-  .hm .hm-focus { grid-template-columns:1fr auto; padding:10px 12px; gap:3px; }
-  .hm-focus > svg:first-child { display:none; }
-  .hm-focus-title { gap:2px 8px; }
-  .hm-focus-title b { font-size:.8rem; }
-  .hm-focus-title strong { font-size:.93rem; }
-  .hm-action { font-size:.83rem; }
-  .hm-filters { gap:0 12px; border-bottom:1px solid var(--hm-line); }
-  .hm-filters button { font-size:.81rem; gap:4px; }
-  .hm-filters i { width:6px; height:6px; }
-  .hm-columns { display:none; }
-  .hm-row { grid-template-columns:minmax(0,1fr) auto; gap:3px 6px; }
-  .hm-label { display:flex; flex-wrap:wrap; gap:4px 7px; align-items:center; grid-area:1/1; }
-  .hm-label b { font-size:.9rem; }
-  .hm-metric { grid-area:2/1; padding:0; }
-  .hm-trend { grid-area:2/2; width:80px; justify-self:end; }
-  .hm-trend svg { height:24px; }
-  .hm-value { display:contents; }
-  .hm-value > span { grid-area:1/2; justify-self:end; }
-  .hm-value small { grid-area:3/2; justify-self:end; }
-  .hm-row time { grid-area:3/1; justify-self:start; }
-  .hm-state { font-size:.74rem; padding:1px 5px; }
-  .hm-row small, .hm-row time { font-size:.76rem; }
-  .hm .dx-pulse { grid-template-columns:minmax(0,1fr); gap:4px; margin-bottom:10px; }
-  .hm .dx-pulse > button { padding:8px 10px; }
-  .hm-help { font-size:.76rem; }
-}
-@container (max-width:400px) {
-  .hm-dims { --detail:32px; }
-  .hm-trend { width:72px; }
-  .hm-value strong { font-size:1rem; }
-  .hm-focus-title small { font-size:.74rem; }
-}
-@media (max-width:639px) {
-  .hm-side { grid-template-columns:1fr; }
-  .hm-card { padding:12px 14px; }
-  .hm-card + .hm-card { border:0; border-top:1px solid var(--hm-line); }
-  .hm-strategy { grid-template-columns:repeat(2,minmax(0,1fr)); }
+/* 首页仪表盘：行式读数。外观来自 refine.css，这里只管布局。 */
+.hm { min-width: 0; margin-top: 8px; }
+.hm button { font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.hm-panel { --hm-cols: minmax(0, 1.5fr) 110px minmax(0, 1fr) minmax(0, 1.35fr) 88px; --hm-end: 48px; }
+.hm-head h2 { margin: 0; font-size: 16px; font-weight: 600; }
+.hm-head h2 a { display: inline-flex; align-items: center; gap: 5px; min-height: 36px; color: inherit; text-decoration: none; }
+.hm-head h2 a:hover, .hm-card a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.hm-switch { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; min-width: 0; }
+.hm .hm-tabs { margin: 0; }
+.hm button.rf-tab { color: var(--rf-text-small); font-size: 14px; }
+.hm button.rf-tab[aria-selected='true'] { color: var(--rf-text); }
+.hm-dims[aria-busy='true'] { min-height: 540px; }
+.hm-note { padding: 14px 22px; border-top: 1px solid var(--rf-line); color: var(--rf-text-small); }
+:is(.hm-note, .hm-card) button { min-height: 36px; padding: 0 6px; border: 0; background: none; color: var(--rf-pine); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+/* 重点结论 */
+.hm-focus { display: grid; grid-template-columns: minmax(0, 1fr) auto 16px; gap: 14px; align-items: center; width: 100%; border-width: 1px 0 0; border-style: solid; background: var(--rf-wash); }
+.hm-focus[data-tone='support'] { background: rgb(31 122 80 / 5%); }
+.hm-focus[data-tone='risk'] { background: rgb(166 58 43 / 5%); }
+.hm-focus > span { display: grid; gap: 2px; }
+.hm-focus b, .hm-gap b { font-size: 15px; font-weight: 600; }
+.hm-focus:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.hm-filters { gap: 0 20px; padding: 4px 22px; border-top: 1px solid var(--rf-line); }
+
+/* 六维读数 */
+.hm-row, .hm-columns { display: grid; grid-template-columns: var(--hm-cols); gap: 14px; align-items: center; }
+.hm-columns { position: relative; padding: 6px var(--hm-end) 6px 22px; border-top: 1px solid var(--rf-line); font-size: 12px; }
+.hm-columns > :nth-child(3) { text-align: right; }
+.hm-columns > :last-child { position: absolute; right: 0; width: var(--hm-end); text-align: center; }
+.hm-grid li { display: grid; grid-template-columns: minmax(0, 1fr) var(--hm-end); border-top: 1px solid var(--rf-line); }
+.hm-grid li:hover { background: var(--rf-wash); }
+.hm-grid button { min-width: 0; padding: 12px 0 12px 22px; border: 0; background: none; }
+.hm-label b { display: block; font-size: 15px; font-weight: 600; }
+.hm-trend { color: #7E8983; }
+[data-tone='support'] .hm-trend { color: var(--rf-down); }
+[data-tone='watch'] .hm-trend { color: #B07A1E; }
+[data-tone='risk'] .hm-trend { color: #A8382A; }
+.hm-trend svg { display: block; width: 110px; height: 34px; }
+.hm-value { text-align: right; }
+.hm-value strong { margin-right: 3px; font-size: 18px; font-weight: 600; letter-spacing: -.01em; }
+.hm-state { font-size: 13px; font-weight: 600; }
+.hm-status small { padding-left: 15px; }
+.hm-topic { display: grid; place-items: center; color: var(--rf-text-small); }
+.hm-topic:hover { color: var(--rf-pine); }
+
+/* 市场情绪、交易热点：dimensionDetail.css 与仪表盘页共用，这里只改首页的样子 */
+.hm .dx-pulse { gap: 14px; margin-top: 14px; }
+.hm .dx-pulse > button { display: flex; flex-wrap: wrap; align-content: flex-start; align-items: baseline; padding: 18px 20px; border: 0; border-radius: 16px; background: var(--bg-card); box-shadow: var(--rf-shadow); }
+.hm .dx-pulse > button > b { width: 100%; gap: 9px; margin-bottom: 10px; color: var(--rf-text); font-size: 15px; font-weight: 600; }
+.hm .dx-pulse b svg:first-child { width: 18px; height: 18px; color: var(--rf-gold); stroke-width: 1.6; }
+.hm .dx-pulse b svg:last-child { color: var(--rf-text-small); }
+.hm .dx-pulse span { margin-right: 10px; }
+.hm .dx-pulse small { display: inline-block; color: var(--rf-text-small); font-size: 12.5px; }
+
+/* 仓位规则与压力信号 */
+.hm-rules > h2 { margin-bottom: 12px; }
+.hm-card .rf-panel__head { margin-bottom: 8px; }
+/* 上下留白只加高可点范围 */
+.hm-card .rf-panel__head a { margin-block: -6px; padding-block: 6px; color: inherit; text-decoration: none; }
+.hm-card strong { margin-right: 8px; font-size: 15px; font-weight: 600; }
+.hm-rules > nav { margin-top: 8px; }
+
+@media (max-width: 640px) {
+  .hm-panel { --hm-end: 40px; }
+  .hm-switch { width: 100%; justify-content: space-between; }
+  .hm .rf-tab { padding: 0 13px; }
+  .hm-switch > .rf-link { order: 2; }
+  .hm-columns, .hm-trend { display: none; }
+  .hm-note, .hm-filters { padding-inline: 16px; }
+  .hm-filters { gap: 0 14px; font-size: 12.5px; }
+  .hm-focus { grid-template-columns: minmax(0, 1fr) 16px; gap: 2px 12px; }
+  .hm-focus time { grid-area: 2 / 1; }
+  .hm-focus svg { grid-area: 1 / 2 / 3; }
+  .hm-grid button { padding: 13px 0 13px 16px; }
+  .hm-row { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; }
+  .hm-value, .hm-row time { text-align: right; }
+  .hm .dx-pulse { grid-template-columns: minmax(0, 1fr); }
+  .hm .dx-pulse > button { padding: 16px; }
 }
