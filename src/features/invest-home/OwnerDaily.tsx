@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { ChevronRight, ListChecks, Wallet } from 'lucide-react'
 import type { officialPlan } from '../invest-desk/decision'
-import { ProfitValue } from '../investment-plan/components/ProfitValue'
+import { pct, usd } from '../investment-plan/components/profitFormat'
 import type { Profit } from '../investment-plan/ownerProfit'
 import { EARNINGS_WINDOW, SEAT_CAP_PCT, signed, type Calendar, type OwnerBook, type Report, type Seat } from './ownerModel'
 
@@ -9,19 +9,20 @@ type Plan = ReturnType<typeof officialPlan>
 const NO_MARK = { loading: '正在读取行情…', missing: '行情暂缺，暂不判断。', stale: '行情已过期，暂不判断。' }
 
 function ProfitCell({ label, profit }: { label: string; profit: Profit | null }) {
-  const tone = !profit || Math.abs(profit.amount) < 1e-9 ? undefined : profit.amount > 0 ? 'rf-up' : 'rf-down'
-  return <div className="rf-metric"><dt className="rf-sub">{label}</dt><dd className={tone}><b><ProfitValue profit={profit}/></b></dd></div>
+  const tone = !profit || Math.abs(profit.amount) < 1e-9 ? '' : profit.amount > 0 ? ' rf-up' : ' rf-down'
+  return <div className="rf-metric rf-metric--lg"><dt className="rf-sub">{label}</dt>
+    <dd>{profit ? <><b className={tone.trim() || undefined}>{profit.amount > 0 && '+'}{usd(profit.amount, 2)}</b><span className={'rf-pill' + tone}>{pct(profit.rate, 2)}</span></> : <b>—</b>}</dd></div>
 }
 
-/** 细条：深色为当前占比，竖线为目标 */
+/** 细条：深色为当前占比，金色刻度为目标 */
 function DriftBar({ seat, scale }: { seat: Seat; scale: number }) {
   const at = (value: number) => (value / scale * 100).toFixed(1) + '%'
-  return <li className="dr-position">
-    <div><b>{seat.label}</b><span>{seat.actual.toFixed(2)}% · 目标 {seat.target}% · 偏离 {signed(seat.drift)}</span></div>
-    <svg className="dr-bar" width="100%" height="10" aria-hidden="true">
-      <rect className="dr-bar__track" y="4" width="100%" height="2"/>
-      <rect className="dr-bar__fill" y="4" width={at(seat.actual)} height="2"/>
-      <rect className="dr-bar__mark" x={at(seat.target)} width="1.5" height="10"/>
+  return <li>
+    <div><b>{seat.label}</b><span className="rf-sub">{seat.actual.toFixed(2)}% · 目标 {seat.target}% · 偏离 {signed(seat.drift)}</span></div>
+    <svg className="dr-bar" width="100%" height="14" aria-hidden="true">
+      <rect className="dr-bar__track" y="4" width="100%" height="6" rx="3"/>
+      <rect className="dr-bar__fill" y="4" width={at(seat.actual)} height="6" rx="3"/>
+      <rect className="dr-bar__mark" x={at(seat.target)} width="2" height="14" rx="1"/>
     </svg>
   </li>
 }
@@ -44,28 +45,28 @@ export function OwnerDaily({ book, calendar, reports, plan, loading = false }: {
   const waiting = book.status === 'ready' ? null : NO_MARK[book.status]
   const seats = book.seats.slice(0, 3)
   const scale = Math.max(18, ...seats.map(s => Math.max(s.actual, s.target) * 1.1))
-  return <div className="rf-section dr-two">
-    <section className="rf-panel dr-portfolio" aria-label="作者模拟组合">
-      <div className="rf-head"><h2 className="rf-h2 dr-heading"><Wallet size={19} aria-hidden="true"/>模拟组合</h2>
-        <Link className="rf-link" to="/invest/my-plan">我的持仓<ChevronRight size={15} aria-hidden="true"/></Link></div>
+  return <div className="rf-grid2 dr-two">
+    <section className="rf-panel rf-panel--pad" aria-label="作者模拟组合">
+      <div className="rf-panel__head"><Wallet className="rf-icon" aria-hidden="true"/><h2>模拟组合</h2>
+        <Link className="rf-link dr-end" to="/invest/my-plan">我的持仓<ChevronRight size={15} aria-hidden="true"/></Link></div>
       <p className="rf-sub">作者模拟持仓，非实盘{book.label && ' · ' + book.label}</p>
-      <dl className="rf-pair dr-metrics">
+      <dl className="dr-metrics">
         <ProfitCell label="当日盈亏" profit={book.daily}/>
         <ProfitCell label="累计盈亏" profit={book.cumulative}/>
       </dl>
-      <h3 className="rf-sub">偏离目标最多<small className="rf-sub">偏离单位：百分点</small></h3>
+      <h3 className="rf-sub">偏离目标最多（百分点）</h3>
       {waiting ? <p>{waiting}</p> : <ul className="dr-positions">{seats.map(seat => <DriftBar key={seat.label} seat={seat} scale={scale}/>)}</ul>}
       <h3 className="rf-sub">超过单仓上限 {SEAT_CAP_PCT}%</h3>
       <p>{waiting ?? (book.over.length ? book.over.map(s => s.label).join('、') + '，占比见上方事项。' : '没有仓位超过上限。')}</p>
     </section>
-    <section className="rf-panel dr-rules" aria-label="本月规则">
-      <div className="rf-head"><h2 className="rf-h2 dr-heading"><ListChecks size={19} aria-hidden="true"/>本月规则</h2></div>
-      <div className="rf-row"><h3>①美股股票比例</h3><p>{plan
+    <section className="rf-panel rf-panel--pad" aria-label="本月规则">
+      <div className="rf-panel__head"><ListChecks className="rf-icon" aria-hidden="true"/><h2>本月规则</h2></div>
+      <div className="dr-rule"><h3>①美股股票比例</h3><p>{plan
         ? `本月按正式档 ${plan.target}% 执行，月中不调${plan.review ? `，${plan.review} 复核` : ''}。`
         : loading ? '核对正式档位中…' : '正式档位暂缺，先不判断。'}</p></div>
-      <div className="rf-row"><h3>②可转债双低　③管理期货 / 谷底回补　④A 股 ETF 择时</h3><p>仅观察，未建仓，模拟组合本月没有对应动作。</p></div>
-      <div className="rf-row"><h3>未来 {EARNINGS_WINDOW} 天财报</h3><Earnings calendar={calendar}/></div>
-      {reports.length > 0 && <div className="rf-row"><h3>最近已披露</h3>
+      <div className="dr-rule"><h3>②可转债双低　③管理期货 / 谷底回补　④A 股 ETF 择时</h3><p>仅观察，未建仓，模拟组合本月没有对应动作。</p></div>
+      <div className="dr-rule"><h3>未来 {EARNINGS_WINDOW} 天财报</h3><Earnings calendar={calendar}/></div>
+      {reports.length > 0 && <div className="dr-rule"><h3>最近已披露</h3>
         <p>{reports.map(r => `${r.name} ${r.date}`).join('、')}。<Link className="rf-link" to="/invest/my-plan#ip-owner-books-title">对照持仓依据</Link></p></div>}
     </section>
   </div>

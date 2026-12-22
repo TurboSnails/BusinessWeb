@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ChartNoAxesCombined, ChevronRight, RefreshCw } from 'lucide-react'
+import { ChevronRight, RefreshCw } from 'lucide-react'
 import { Page } from '../components/ui'
 import { DailyTasks } from '../features/invest-home/DailyTasks'
 import { OwnerDaily } from '../features/invest-home/OwnerDaily'
@@ -72,17 +72,17 @@ const dots={risk:'rf-dot rf-dot--bad',watch:'rf-dot rf-dot--warn',support:'rf-do
 
 function Markets({loading,rows,signals}:ReturnType<typeof useMarkets>) {
   return <section className="rf-section rf-panel" aria-label="各市场先看什么">
-    <div className="rf-head"><h2 className="rf-h2 dr-heading"><ChartNoAxesCombined size={19} aria-hidden="true"/>各市场先看什么</h2><Link className="rf-link" to="/invest/dashboard?market=global">全球对照<ChevronRight size={15} aria-hidden="true"/></Link></div>
-    {loading?<p role="status">读取四组市场指标…</p>:!rows?.length?<p role="alert">行情暂不可用，请刷新。</p>:
-      <ul className="dr-list">{rows.map(({board,focus})=><li key={board.market}>
+    <div className="rf-panel__bar"><h2>各市场先看什么</h2><Link className="rf-link" to="/invest/dashboard?market=global">全球对照<ChevronRight size={15} aria-hidden="true"/></Link></div>
+    {loading?<p className="rf-row" role="status">读取四组市场指标…</p>:!rows?.length?<p className="rf-row" role="alert">行情暂不可用，请刷新。</p>:
+      <ul>{rows.map(({board,focus})=><li key={board.market}>
         <Link className="rf-row dr-market" to={'/invest/dashboard'+deskUrl(board.market)}>
           <span><b>{titles[board.market]}</b><small className="rf-sub">{focus.date??'日期待核对'}</small></span>
-          <span><span><i className={dots[focus.tone]} aria-hidden="true"/>{focus.state}</span><small className="rf-sub">{focus.fact}</small></span>
+          <span><span className="dr-state"><i className={dots[focus.tone]} aria-hidden="true"/>{focus.state}</span><small className="rf-sub">{focus.fact}</small></span>
           <span>{focus.action}{focus.note && <small className="rf-sub">{focus.note}</small>}{board.unavailable.length>0 && <small className="rf-sub">部分来源暂缺</small>}</span>
-          <ChevronRight className="dr-go" size={16} aria-hidden="true"/>
+          <ChevronRight className="rf-chevron" size={16} aria-hidden="true"/>
         </Link></li>)}
       </ul>}
-    <p className="rf-sub dr-foot">沿用仪表盘的六维读数，每个市场列出优先复核的一项，QQQ 另看 200 日线回撤提醒。日期为该指标的观测日，市场提示不改变正式仓位。{!!signals?.length && '红点是市场风险提醒，供复核时参考，不计入上方要处理的事。'}</p>
+    <p className="rf-row rf-sub">沿用仪表盘的六维读数，每个市场列出优先复核的一项，QQQ 另看 200 日线回撤提醒。日期为该指标的观测日，市场提示不改变正式仓位。{!!signals?.length && '红点是市场风险提醒，供复核时参考，不计入上方要处理的事。'}</p>
   </section>
 }
 
@@ -120,7 +120,7 @@ export default function DailyDecision() {
   },[])
   return <Page className="rf dr-page">
     <header className="rf-top"><div><h1 className="rf-title">每日决策</h1><p className="rf-sub">{day} · 先核对模拟组合，再对照策略和市场</p></div>
-      <button type="button" className="rf-link dr-button" onClick={()=>refresh(n=>n+1)}><RefreshCw size={15} aria-hidden="true"/>刷新数据</button></header>
+      <button type="button" className="rf-btn" onClick={()=>refresh(n=>n+1)}><RefreshCw size={15} aria-hidden="true"/>刷新数据</button></header>
     <Today key={day+':'+attempt} day={day} attempt={attempt}/>
   </Page>
 }
