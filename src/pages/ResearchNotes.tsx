@@ -38,6 +38,9 @@ import {
 import { useCompanyList, useLynch, lynchFor, sectorsOf, loadMarketValuations, Market, ListCompany, LynchInfo } from '../data/companies'
 import { ratingBucket } from '../features/signals/companySignals'
 import { RESEARCH_STAGE, researchStage, type ResearchStage } from '../features/signals/maturity'
+import { researchDateText, STALE_LABEL } from '../features/signals/reportFreshness'
+import { useReportDates } from '../features/signals/useReportDates'
+import { localDay } from '../components/DecisionDialog'
 import CompanyCombined from '../components/CompanyCombined'
 import CandidateButton from '../components/CandidateButton'
 import { DcfCell, DcfFilterChips } from '../components/DcfCell'
@@ -90,7 +93,9 @@ const LYNCH_TYPES = ['快速增长型', '稳健型', '缓慢增长型', '周期�
 const LYNCH_TIERS = ['高', '中', '低', '待定'] as const
 const LYNCH_MOATS = ['全部', '宽', '窄'] as const
 const STAGE_FILTERS = ['全部', 'verified', 'draft', 'screen'] as const
-const FILTER_KEYS = ['q', 'rating', 'stage', 'lt', 'lm', 'ly', 'vf', 'dcf', 'sec', 'grp'] as const
+const REPORT_FILTERS = ['all', 'stale', 'unknown'] as const
+const REPORT_FILTER_LABEL: Record<typeof REPORT_FILTERS[number], string> = { all: '全部', stale: STALE_LABEL, unknown: '日期未知' }
+const FILTER_KEYS = ['q', 'rating', 'stage', 'er', 'lt', 'lm', 'ly', 'vf', 'dcf', 'sec', 'grp'] as const
 
 const pickOne = <T extends string>(raw: string | null, allowed: readonly T[], fallback: T): T =>
   (allowed as readonly string[]).includes(raw ?? '') ? (raw as T) : fallback
@@ -116,6 +121,7 @@ export default function ResearchNotes(): JSX.Element {
   const q = params.get('q') ?? ''
   const ratingF = pickOne(params.get('rating'), RATING_FILTERS, '全部')
   const stageF = pickOne(params.get('stage'), STAGE_FILTERS, '全部') as ResearchStage | '全部'
+  const reportF = pickOne(params.get('er'), REPORT_FILTERS, 'all')
   const lTier = pickOne(params.get('lt'), ['全部', ...LYNCH_TIERS] as const, '全部')
   const lMoat = pickOne(params.get('lm'), LYNCH_MOATS, '全部')
   const lType = pickOne(params.get('ly'), ['全部', ...LYNCH_TYPES] as const, '全部')
@@ -138,6 +144,12 @@ export default function ResearchNotes(): JSX.Element {
   // 刚切到林奇视图、数据还没到（含首个渲染帧）时显示加载骨架，不冒充「没有符合条件」
   const lynchPending = needLynch && (lynchState.loading || (!lynchState.failed && Object.keys(lynch).length === 0))
   const cand = useCandidates(inCategory)
+  // 财报新旧：研究日期与最近一次已披露财报比较（features/signals/reportFreshness）
+  const reportDates = useReportDates(localDay(), inCategory && view !== 'overview')
+  const reportKindOf = (c: ListCompany): 'stale' | 'unknown' | 'ok' => {
+    const kind = reportDates.of(c).kind
+    return kind === 'stale' || kind === 'unknown' ? kind : 'ok'
+  }
   const tools = useToolSources()
   const dcfOk = (c: ListCompany): boolean => dcfF === 'all' || matchDcfFilter(dcfF, dcfOf(c.market, c.code, tools))
   const isCand = (c: ListCompany): boolean => hasCandidate(cand.items, c.market, c.code)
@@ -154,16 +166,17 @@ export default function ResearchNotes(): JSX.Element {
   const setQ = (value: string): void => setFilter({ q: value.trim() ? value : null })
   const setRatingF = (value: string): void => setFilter({ rating: value === '全部' ? null : value })
   const setStageF = (value: ResearchStage | '全部'): void => setFilter({ stage: value === '全部' ? null : value })
+  const setReportF = (value: typeof REPORT_FILTERS[number]): void => setFilter({ er: value === 'all' ? null : value })
   const setLTier = (value: string): void => setFilter({ lt: value === '全部' ? null : value })
   const setLMoat = (value: string): void => setFilter({ lm: value === '全部' ? null : value })
   const setLType = (value: string): void => setFilter({ ly: value === '全部' ? null : value })
   const setDcfF = (value: DcfFilterId): void => setFilter({ dcf: value === 'all' ? null : value })
   const setValuationF = (value: ValuationFilter): void => setFilter({ vf: value === 'all' ? null : value })
   const clearListFilters = (): Record<string, string | null> => ({
-    q: null, rating: null, stage: null, lt: null, lm: null, ly: null, vf: null, dcf: null, sec: null, grp: null,
+    q: null, rating: null, stage: null, er: null, lt: null, lm: null, ly: null, vf: null, dcf: null, sec: null, grp: null,
   })
   const resetFilters = (): void => setFilter(clearListFilters())
-  useEffect(() => { setLimit(60) }, [catMarket, progSector, progGroup, q, ratingF, lTier, lMoat, lType, view, dcfF, valuationF])
+  useEffect(() => { setLimit(60) }, [catMarket, progSector, progGroup, q, ratingF, lTier, lMoat, lType, view, dcfF, valuationF, stageF, reportF])
   const setActiveTab = (t: TabId): void => updateParams({ tab: t, n: null }, false)
   // 切换市场时顺带清空筛选，避免上一个市场的评级/类型让新市场列表为空
   const setCatMarket = (m: Market): void => updateParams({ tab: 'companies', m, ...clearListFilters() }, true)
@@ -271,7 +284,7 @@ export default function ResearchNotes(): JSX.Element {
     const alsoSp = ndxList.filter(c => c.market === 'ndx' && usList.some(u => u.code === c.code)).map(c => c.code)
     return `纳指100 页签列出 ${ndxList.length} 只权益证券（GOOGL 与 GOOG 为同一公司两类股）：其中 ${sp} 只与标普500 重合、${ad} 只属于「美股非标普」，直接引用已有研究页；另有 ${nw} 家手工研究，市场标记为 ndx${alsoSp.length ? `（其中 ${alsoSp.join('、')} 已进标普500，标普500 页签另列程序化初筛条目，这里引用手工研究页）` : '，不计入标普500'}。${NDX_ASOF} 当前价格与采集时间逐家公司单列；原财务与模型不是本轮重新认证，估值仍为研究假设，不构成投资建议。`
   }
-  const shownCompanies = secList.filter(c => matchValuationFilter(valuationF, c.valuation, c.marketRefresh) && (ratingF === '全部' || ratingOf(c) === ratingF) && (stageF === '全部' || researchStage(c) === stageF) && (!q.trim() || (c.name + c.code).toLowerCase().includes(q.trim().toLowerCase())))
+  const shownCompanies = secList.filter(c => matchValuationFilter(valuationF, c.valuation, c.marketRefresh) && (ratingF === '全部' || ratingOf(c) === ratingF) && (stageF === '全部' || researchStage(c) === stageF) && (reportF === 'all' || reportDates.status === 'loading' || reportKindOf(c) === reportF) && (!q.trim() || (c.name + c.code).toLowerCase().includes(q.trim().toLowerCase())))
 
   // 导出：公司、代码、评级、结论（当前筛选 / 全部）
   // 列表只带估值核心字段；导出的「综合估值」要完整记录（方法、来源、推导），点击时按市场加载完整估值表（已缓存则不再请求）
@@ -310,6 +323,16 @@ export default function ResearchNotes(): JSX.Element {
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob)
     a.download = `${catMarket}-林奇-${lType}-${lTier}-${lMoat}-${new Date().toISOString().slice(0, 10)}.json`; a.click()
     setTimeout(() => URL.revokeObjectURL(a.href), 1000)
+  }
+  const staleBadge = (c: ListCompany): React.ReactNode => {
+    const f = reportDates.of(c)
+    if (f.kind !== 'stale') return null
+    return (
+      <span className="rn-stale">
+        <span className={badge('orange')}>{STALE_LABEL}</span>
+        <small className="rn-small">财报 {f.report.date} · {researchDateText(f.research)}</small>
+      </span>
+    )
   }
   const chip = (on: boolean): string => (on ? 'ui-chip is-active' : 'ui-chip')
   // 慢加载时不要冒充「共 0 家 · 没有符合条件」（M2）
@@ -381,7 +404,7 @@ export default function ResearchNotes(): JSX.Element {
           rows={lynchShown.slice(0, limit).map(c => {
             const l = lynchOf(c) as LynchInfo
             return [
-              <span>{companyLink(c.market, c.code, `${c.name} ${c.code}`)}</span>,
+              <span>{companyLink(c.market, c.code, `${c.name} ${c.code}`)}{staleBadge(c)}</span>,
               <span className={badge('gray')}>{l.t}</span>,
               <span className={badge(tierTone(l.r))}>{l.r}</span>,
               l.m ? <span className={badge(moatTone(l.m.l))}>{l.m.l.replace('迹象', '')} {l.m.s}/{l.m.n}</span> : '—',
@@ -413,6 +436,16 @@ export default function ResearchNotes(): JSX.Element {
           </button>
         ))}
         <input value={q} onChange={e => setQ(e.target.value)} placeholder="搜索公司名称或代码" aria-label="搜索公司名称或代码" className="rn-search" />
+      </div>
+      <div className="ui-cluster rn-filters--primary" role="group" aria-label="财报新旧">
+        <span className="rn-axis">财报新旧</span>
+        {REPORT_FILTERS.map(id => (
+          <button type="button" key={id} onClick={() => setReportF(id)} className={chip(reportF === id)} aria-pressed={reportF === id} disabled={id !== 'all' && reportDates.status === 'loading'}
+            title={id === 'stale' ? '最近一次财报晚于研究日期，评级与情景价没有纳入' : id === 'unknown' ? '缺研究日期或缺财报日期，无法比较' : undefined}>
+            {REPORT_FILTER_LABEL[id]} <span className="ui-chip__count">{id === 'all' ? secList.length : reportDates.status === 'loading' ? '…' : secList.filter(c => reportKindOf(c) === id).length}</span>
+          </button>
+        ))}
+        {reportDates.status === 'failed' && <span className="rn-small rn-small--inline" role="status">财报日期没有读全，未知可能偏多。</span>}
       </div>
 
       {moreFilterCount > 0 && (
@@ -537,6 +570,7 @@ export default function ResearchNotes(): JSX.Element {
                 const st = researchStage(c)
                 return <span className={badge(st === 'verified' ? 'blue' : 'gray', 'rn-badge-inline')} title={RESEARCH_STAGE[st].desc}>{RESEARCH_STAGE[st].label}</span>
               })()}
+              {staleBadge(c)}
               {catMarket === 'ndx' && (
                 <span className={badge(c.market === 'ndx' ? 'blue' : 'gray', 'rn-badge-inline')}>
                   {c.market === 'ndx' ? '纳指新增' : c.market === 'us' ? '同属标普500' : '美股非标普'}
@@ -848,7 +882,7 @@ export default function ResearchNotes(): JSX.Element {
               <div>
                 {view === 'list' && renderProgress()}
                 {view === 'lynch' && renderLynch()}
-                {view === 'combined' && <CompanyCombined key={catMarket} companies={progList} lynch={lynch} ratingOf={ratingOf} loading={combinedLoading || lynchPending} isCandidate={isCand} onToggleCandidate={toggleCand} />}
+                {view === 'combined' && <CompanyCombined badgeOf={staleBadge} key={catMarket} companies={progList} lynch={lynch} ratingOf={ratingOf} loading={combinedLoading || lynchPending} isCandidate={isCand} onToggleCandidate={toggleCand} />}
                 {view === 'overview' && (<div>
                 <p className="rn-eyebrow">标普500 · 历史研究分组</p>
                 <div className="ui-card rn-card">
@@ -901,7 +935,7 @@ export default function ResearchNotes(): JSX.Element {
               <div>
                 {view === 'list' && (combinedLoading && !progList.length ? emptyHint(0) : renderProgress())}
                 {view === 'lynch' && renderLynch()}
-                {view === 'combined' && <CompanyCombined key={catMarket} companies={progList} lynch={lynch} ratingOf={ratingOf} loading={combinedLoading || lynchPending} isCandidate={isCand} onToggleCandidate={toggleCand} />}
+                {view === 'combined' && <CompanyCombined badgeOf={staleBadge} key={catMarket} companies={progList} lynch={lynch} ratingOf={ratingOf} loading={combinedLoading || lynchPending} isCandidate={isCand} onToggleCandidate={toggleCand} />}
                 {view === 'overview' && (<div>
                 <p className="rn-eyebrow">沪深产业链</p>
                 {cnChains.map(chain => (
@@ -958,7 +992,7 @@ export default function ResearchNotes(): JSX.Element {
               <div>
                 {view === 'list' && renderProgress()}
                 {view === 'lynch' && renderLynch()}
-                {view === 'combined' && <CompanyCombined key={catMarket} companies={progList} lynch={lynch} ratingOf={ratingOf} loading={combinedLoading || lynchPending} isCandidate={isCand} onToggleCandidate={toggleCand} />}
+                {view === 'combined' && <CompanyCombined badgeOf={staleBadge} key={catMarket} companies={progList} lynch={lynch} ratingOf={ratingOf} loading={combinedLoading || lynchPending} isCandidate={isCand} onToggleCandidate={toggleCand} />}
                 {view === 'overview' && (
                   <div className="ui-card rn-card">
                     <h3 className="rn-card-title">港股覆盖说明</h3>
@@ -971,7 +1005,7 @@ export default function ResearchNotes(): JSX.Element {
               <div>
                 {view === 'list' && renderProgress()}
                 {view === 'lynch' && renderLynch()}
-                {view === 'combined' && <CompanyCombined key={catMarket} companies={progList} lynch={lynch} ratingOf={ratingOf} loading={combinedLoading || lynchPending} isCandidate={isCand} onToggleCandidate={toggleCand} />}
+                {view === 'combined' && <CompanyCombined badgeOf={staleBadge} key={catMarket} companies={progList} lynch={lynch} ratingOf={ratingOf} loading={combinedLoading || lynchPending} isCandidate={isCand} onToggleCandidate={toggleCand} />}
                 {view === 'overview' && (
                   <div className="ui-card rn-card">
                     <h3 className="rn-card-title">美股非标普 · 覆盖说明</h3>
@@ -985,7 +1019,7 @@ export default function ResearchNotes(): JSX.Element {
               <div>
                 {view === 'list' && renderProgress()}
                 {view === 'lynch' && renderLynch()}
-                {view === 'combined' && <CompanyCombined key={catMarket} companies={progList} lynch={lynch} ratingOf={ratingOf} loading={combinedLoading || lynchPending} isCandidate={isCand} onToggleCandidate={toggleCand} />}
+                {view === 'combined' && <CompanyCombined badgeOf={staleBadge} key={catMarket} companies={progList} lynch={lynch} ratingOf={ratingOf} loading={combinedLoading || lynchPending} isCandidate={isCand} onToggleCandidate={toggleCand} />}
                 {view === 'overview' && (
                   <div className="ui-card rn-card">
                     <h3 className="rn-card-title">纳指100 · 覆盖说明</h3>

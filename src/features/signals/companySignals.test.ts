@@ -44,8 +44,24 @@ describe('companySignals', () => {
     expect(dcf(-0.15).direction).toBe(-1)
     expect(dcf(-0.05).direction).toBe(0)
     expect(dcf(0.25, { credibility: 'low' }).direction).toBeNull()
+    expect(dcf(0.25, { credibility: 'low' }).detail).toContain('模型可信度低')
     expect(byId(companySignals({ rating: '观察', dcf: { price: null, mos: null, status: 'financial' }, today: '2026-10-20' }), 'dcf').verdict).toBe('金融企业不适用')
     expect(byId(companySignals({ rating: '观察', dcf: { price: null, mos: null, status: 'outlier' }, today: '2026-10-20' }), 'dcf')).toMatchObject({ verdict: '合理价异常，需人工核对', direction: null })
+  })
+
+  it('自动 DCF 偏离现价超过 2 倍（高低两侧）不参与，也不制造分歧；恰好 2 倍仍参与', () => {
+    const run = (price: number, source: 'auto' | 'mine' = 'auto') => companySignals({
+      rating: '优先关注', price: 100, today: '2026-10-20',
+      dcf: { price, mos: price / 100 - 1, source, currency: 'USD', current: 100, currentFresh: true, credibility: 'high' },
+    })
+    expect(byId(run(46), 'dcf')).toMatchObject({ verdict: '偏离现价过大', direction: null })
+    expect(byId(run(46), 'dcf').detail).toContain('合理价 USD 46.00，不参与判断：合理价只有现价的 0.46 倍')
+    expect(run(46).conflicts).toEqual([])
+    expect(byId(run(210), 'dcf')).toMatchObject({ verdict: '偏离现价过大', direction: null })
+    expect(byId(run(50), 'dcf').direction).toBe(-1)
+    expect(run(50).conflicts).toHaveLength(1)
+    expect(byId(run(200), 'dcf').direction).toBe(1)
+    expect(byId(run(46, 'mine'), 'dcf').direction).toBe(-1)
   })
 
   it('有方向的信号相反时列出分歧，并提示过期价格与到期复查', () => {

@@ -25,6 +25,11 @@ import { useCandidates } from '../features/candidates/useCandidates'
 import { findCandidate, latestDecision } from '../features/candidates/store'
 import { useToolSources } from '../features/candidates/useToolSources'
 import { companySignals } from '../features/signals/companySignals'
+import { STALE_LABEL, researchDateOf } from '../features/signals/reportFreshness'
+import { useReportDates } from '../features/signals/useReportDates'
+import { autoDcfExclusion } from '../features/dcf/participation'
+import { ReportFreshnessNotice } from '../components/research/HeaderStatus'
+import { valuationRoles } from '../components/research/valuationRoles'
 import { ownStage, researchStage } from '../features/signals/maturity'
 import { autoDcfOf, dcfOf, toolProgress } from '../features/candidates/links'
 import SignalSummary from '../components/SignalSummary'
@@ -77,6 +82,7 @@ export default function CompanyDetail(): JSX.Element {
   const tools = useToolSources()
   // 财报前瞻：模块级缓存，公司之间切换不重复请求；读不到就不显示徽章
   const { cal: earningsCal } = useEarningsCalendar()
+  const reportDates = useReportDates(localDay())
   usePageSeo(company ? `${company.name}（${company.code}）研究笔记` : undefined, company ? `${company.name}（${company.code}）：${company.headline}`.slice(0, 160) : undefined)
 
   // 主题研究库对同一家的评级：与公司库倾向相反时在「信号分歧」里标出，以公司库为准
@@ -198,11 +204,11 @@ export default function CompanyDetail(): JSX.Element {
   const scenRowScenarios: { name: string; price: ScenarioPrice }[] | undefined = scenRows
     ? scenRows.map(([name], i) => ({ name, price: { status: 'ok', value: scenNums[i], currency: null, fmt: { sym: 'none', group: true } } }))
     : undefined
-  // 原研究情景的日期：行情刷新会把 asOf 改写成「行情 …；原研究：…」，原研究日期取 originalAsOf；
-  // 两者都没有日期时保持缺失，不用行情日期冒充
-  const dateOf = (v?: string): string | undefined => v?.match(/\d{4}-\d{2}-\d{2}/)?.[0]
-  const scenarioAsOf = dateOf(company.marketRefresh?.originalAsOf)
-    || (company.asOf?.startsWith('行情 ') ? undefined : dateOf(company.asOf))
+  // 原研究日期：asOf 里混有行情、核验、财务截至等日期，统一由 researchDateOf 识别；没有研究日或定价日时保持缺失
+  const researchDate = researchDateOf(company.marketRefresh?.originalAsOf ?? company.asOf)
+  const scenarioAsOf = researchDate?.date
+  const freshness = reportDates.of(company)
+  const staleSuffix = freshness.kind === 'stale' ? ` · ${STALE_LABEL}` : ''
   const researchLabel = researchSourceLabel(scenarioAsOf)
   const firstCoverage = company.researchReport?.startsWith('research/coverage-2026-12-17/')
   const cnRevalued = company.researchReport?.startsWith('research/cn-valuation-2026-12-17/')
@@ -292,6 +298,8 @@ export default function CompanyDetail(): JSX.Element {
   const refreshedQuote = company.marketRefresh?.tradability === 'unverified' ? undefined : company.marketRefresh
   const reliability = company.valuation ? valuationReliability(company.valuation, refreshedQuote) : null
   const draft = typeof window !== 'undefined' ? loadDraft() : null
+  // 与信号汇总同一条规则：自动 DCF 不参与时，对账表仍列出但不计权、不算方向
+  const dcfExcluded = autoDcfExclusion(dcfSummary)
   const valuationReconcile = reconcileValuations(
     companyValuationSources({
       company: { name: company.name, code: company.code },
@@ -305,7 +313,7 @@ export default function CompanyDetail(): JSX.Element {
       dcfRecord: progress.dcf ? { price: progress.dcf.price, currency: progress.dcf.currency, savedAt: progress.dcf.savedAt } : undefined,
       workbench: progress.valuation,
       draft,
-    }),
+    }).map(s => (s.kind === 'dcf-auto' && dcfExcluded ? { ...s, unreliable: `不参与（${dcfExcluded.short}）` } : s)),
     { price, currency: quoteCurrency || company.marketRefresh?.currency || company.valuation?.currency || null, today },
   )
   const reconcileConflict = valuationReconcile.grade === 'conflict' || valuationReconcile.grade === 'wide'
@@ -343,11 +351,17 @@ export default function CompanyDetail(): JSX.Element {
         dcfHref={buildDcfLink({ company: company.name, code: company.code, researchMarket: mk, price: dcfPrice, priceDate: priceAge?.date })}
         notesHref={`/research-notes/company/${mk}/${encodeURIComponent(company.code)}/notes`}
         back={back}
+        freshnessNotice={<ReportFreshnessNotice freshness={freshness} status={reportDates.status} />}
+        valuationRoles={valuationRoles({
+          bundle: headerBundle, valuation: company.valuation, page: pageScen, price,
+          currency: quoteCurrency || company.marketRefresh?.currency, dcf: dcfSummary, freshness,
+        })}
         metaDates={{
           priceDate: company.marketRefresh?.priceDate || priceAge?.date,
           checkedAt: company.marketRefresh?.checkedAt,
           scenarioAsOf,
           researchAsOf: scenarioAsOf,
+          researchBasis: researchDate?.basis,
           priceAgeDays: priceAge?.days,
           priceAgeStale: priceAge?.stale,
         }}
@@ -371,7 +385,7 @@ export default function CompanyDetail(): JSX.Element {
           <section id="cd-group-conclusion" className="cd-group cd-group--conclusion" data-cd-group data-cd-title="研究结论" aria-labelledby="cd-group-conclusion-title">
           <h2 id="cd-group-conclusion-title" className="cd-group__title">研究结论</h2>
           <div id="cd-signals" data-cd-title="决策信号汇总">
-            <SignalSummary summary={signals} sources={{ rating: `评级依据：${note?.rating ? noteSourceLabel(note) : researchLabel}`, scenario: pageScen.label }} disclosures={pageScen.originalLine ? [pageScen.originalLine] : undefined} extraConflicts={[modelConflict, reconcileConflict, ratingConflict(rating, themeRating)?.message].filter((x): x is string => !!x)} stage={researchStage(company)} own={ownStage(!!lastDecision, !!(progress.dcf || progress.valuation))} />
+            <SignalSummary summary={signals} sources={{ rating: `评级依据：${note?.rating ? noteSourceLabel(note) : researchLabel}${staleSuffix}`, scenario: `${pageScen.label}${staleSuffix}` }} disclosures={pageScen.originalLine ? [pageScen.originalLine] : undefined} extraConflicts={[modelConflict, reconcileConflict, ratingConflict(rating, themeRating)?.message].filter((x): x is string => !!x)} stage={researchStage(company)} own={ownStage(!!lastDecision, !!(progress.dcf || progress.valuation))} />
           </div>
           <ResearchNotice />
           {(company.market === 'us' || company.market === 'cn' || company.market === 'hk' || company.market === 'adr') && (company.researchReport || company.metrics.some(([key]) => key === '圆桌复核日期')) && (

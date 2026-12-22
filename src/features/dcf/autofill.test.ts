@@ -87,6 +87,13 @@ describe("DCF 自动预填", () => {
     expect(deriveAutoFill({ ...moutai, beta: 0.3 }, riskFree).values.discountRate).toBe("8");
     expect(deriveAutoFill({ ...moutai, beta: 0.3 }, riskFree).sources.discountRate).toContain("合理区间");
   });
+  it("52/53 周财年有两年同标一个年份时，增速按实际间隔年数算，不少算一年", () => {
+    // 例：财年末 2023-12-31 与 2023-01-01 都标成 2023；营收每年 +10%，四个间隔
+    const rev = [146.41, 133.1, 121, 110, 100];
+    const fill = deriveAutoFill({ ...moutai, years: ["2025", "2024", "2023", "2023", "2022"].map((y, i) => [y, rev[i] * YI, 50 * YI, 5 * YI]) as PrefillItem["years"] }, riskFree);
+    expect(fill.values.growth).toBe("10");
+    expect(fill.sources.growth).toContain("近4年");
+  });
   it("未披露利息支出时按无风险利率+2%估算负债成本", () => {
     const fill = deriveAutoFill({ ...moutai, m: "us", ccy: "USD", interest: null, debt: 100 * YI }, riskFree);
     expect(fill.values.interestExpense).toBe(String(Number((100 * 0.062).toFixed(2))));

@@ -125,6 +125,8 @@ export type OuterItem = {
   status: 'warn' | 'clear' | 'info' | 'na'   // B 用 warn/clear/na；C 用 info/na；D 用 na
   /** C 级：相对历史的位置（偏高 / 偏低 / 居中），用于长期风险预算提示 */
   level?: 'high' | 'low' | 'neutral'
+  /** 样本还在积累（来源正常、历史不够长）：现有 / 需要的周数；不是取数失败 */
+  samples?: { have: number; need: number }
   value?: string           // 已格式化读数
   observedOn?: string
   signal?: string          // 现在说明了什么

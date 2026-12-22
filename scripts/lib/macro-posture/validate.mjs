@@ -91,6 +91,7 @@ const outerItem = shape({
   id: nonempty, name: nonempty, grade: oneOf('B', 'C', 'D'), category: nonempty,
   status: oneOf('warn', 'clear', 'info', 'na'), value: optional(nonempty), observedOn: optional(isoDate), signal: optional(nonempty),
   level: optional(oneOf('high', 'low', 'neutral')),
+  samples: optional((v, path) => shape({ have: int, need: int })(v, path) && v.have < v.need),
   uncertainty: shape({ kind: oneOf('历史太短', '授权受限', '修订偏差', '择时力弱', '与核心重复', '尚未接入'), text: nonempty }),
   promote: nonempty, masters: texts, source: optional(nonempty),
 })

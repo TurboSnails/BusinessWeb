@@ -600,18 +600,39 @@ test('outer source loss degrades to na and records failures; long SP500 history 
   assert.ok(!failedSources.includes('ISM 制造业采购经理指数'))
 })
 
-test('equityBondSpread 短样本（<156 周）不分位，返回 na', () => {
-  const bond = {
-    sourceNote: 'test',
-    rows: Array.from({ length: 20 }, (_, i) => {
-      const d = new Date(Date.UTC(2026, 7, 5 + i * 7)).toISOString().slice(0, 10)
-      return [d, 0.5 + i * 0.01, 5000, 18, 4, 'own']
-    }),
-  }
-  const { outer } = buildOuter({ 'us-equity-bond-spread': bond }, {}, '2026-12-01')
-  const item = outer.find(x => x.id === 'equityBondSpread')
+const bondRows = (n, last) => Array.from({ length: n }, (_, i) => [addDays(last, (i - n + 1) * 7), 0.5 + i * 0.001, 5000, 18, 4, 'own'])
+const bondOuter = (bond, asOf = '2026-12-22') => {
+  const { outer, failedSources } = buildOuter({ 'us-equity-bond-spread': bond }, {}, asOf)
+  return { item: outer.find(x => x.id === 'equityBondSpread'), failedSources }
+}
+
+test('股债利差样本不足：写明积累进度，不算取数失败', () => {
+  const { item, failedSources } = bondOuter({ sourceNote: 'test', rows: bondRows(18, '2026-12-18') })
   assert.equal(item.status, 'na')
-  assert.match(item.signal, /暂缺/)
+  assert.deepEqual(item.samples, { have: 18, need: 156 })
+  assert.match(item.signal, /积累中：约需 156 周.*现有 18 周/)
+  assert.equal(item.level, undefined)
+  assert.ok(!failedSources.includes('股债利差'))
+  assert.ok(!failedSources.includes('美股股债利差'))
+})
+
+test('股债利差满 156 周后给分位，差一周仍在积累', () => {
+  assert.deepEqual(bondOuter({ rows: bondRows(155, '2026-12-18') }).item.samples, { have: 155, need: 156 })
+  const full = bondOuter({ rows: bondRows(156, '2026-12-18') })
+  assert.equal(full.item.status, 'info')
+  assert.equal(full.item.samples, undefined)
+  assert.ok(!full.failedSources.includes('股债利差'))
+})
+
+test('股债利差真正取数失败仍要报告：文件缺失、没有行、最新一行过期', () => {
+  for (const bond of [null, { rows: [] }, { rows: bondRows(18, '2026-11-27') }]) {
+    const { item, failedSources } = bondOuter(bond)
+    assert.equal(item.status, 'na')
+    assert.equal(item.samples, undefined)
+    assert.ok(failedSources.includes('股债利差'))
+  }
+  assert.ok(bondOuter(null).failedSources.includes('美股股债利差'))
+  assert.ok(!bondOuter({ rows: bondRows(18, '2026-12-01') }).failedSources.includes('股债利差'), '21 天内不算过期')
 })
 
 test('B warnings expire after 14 days or 21 days for weekly liquidity', () => {

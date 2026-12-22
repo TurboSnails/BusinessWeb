@@ -8,6 +8,7 @@ export default function MethodNotes({ data }: { data: CompositeFile }): JSX.Elem
   const components = data.current.pillars.flatMap(p => p.components)
   const repair = data.current.repair
   const failedLabels = resolveFailedSourceLabels(data.failedSources, data.outer)
+  const accumulating = data.outer.filter(item => item.samples)
 
   return (
     <section className="mp-method" id="mp-method" aria-labelledby="mp-method-title">
@@ -90,6 +91,11 @@ export default function MethodNotes({ data }: { data: CompositeFile }): JSX.Elem
         </p>
         {failedLabels.length > 0 && (
           <p data-testid="mp-failed-sources">部分源本次失效：{failedLabels.join('、')}。</p>
+        )}
+        {accumulating.length > 0 && (
+          <p data-testid="mp-accumulating">
+            样本积累中（不计分，来源正常）：{accumulating.map(item => `${item.name}约需 ${item.samples!.need} 周，现有 ${item.samples!.have} 周`).join('；')}。
+          </p>
         )}
       </div>
     </section>

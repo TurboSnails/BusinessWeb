@@ -86,6 +86,103 @@
   color: var(--warm-ink, var(--text-secondary));
 }
 
+/* 财报新旧提示 */
+.cd-fresh {
+  margin: 0 0 var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm, 8px);
+  color: var(--text-secondary);
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.cd-fresh.is-stale {
+  border-color: var(--accent-warm);
+  border-left-width: 4px;
+  color: var(--text-primary);
+}
+
+.cd-fresh p {
+  margin: 0;
+}
+
+.cd-fresh__title {
+  color: var(--warm-ink, var(--accent-warm));
+  font-size: 0.95rem;
+}
+
+.cd-fresh .rn-link {
+  margin-left: 0.35em;
+}
+
+/* 几套估值怎么看 */
+.cd-roles {
+  margin: 0 0 var(--space-3);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.cd-roles__title {
+  margin: 0 0 var(--space-1);
+  font-weight: 600;
+}
+
+.cd-roles ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cd-roles li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px var(--space-3);
+  padding: var(--space-2) 0;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.cd-roles__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px var(--space-2);
+  min-width: 0;
+}
+
+.cd-roles__value {
+  text-align: right;
+}
+
+.cd-roles__value small {
+  display: block;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+}
+
+.cd-roles__note {
+  grid-column: 1 / -1;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+}
+
+.cd-roles__why {
+  margin: var(--space-1) 0 var(--space-2);
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+}
+
+@media (min-width: 720px) {
+  .cd-roles li {
+    grid-template-columns: minmax(0, 15rem) 8rem minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .cd-roles__note {
+    grid-column: auto;
+  }
+}
+
 /* 折溢价：正文色，不用涨跌色 */
 .cd-premium {
   font-size: 0.9rem;

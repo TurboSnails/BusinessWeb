@@ -1,6 +1,7 @@
 // 公司页「决策信号汇总」：把研究评级、三情景、DCF、林奇分类与本人决策记录放在一起，
 // 标出方向不一致之处。规则固定、可复核，只帮助发现分歧，不是买卖建议。
 import type { DcfSummary } from '../dcf/filter'
+import { autoDcfExclusion } from '../dcf/participation'
 import type { ScenarioPrice } from '../../data/scenarioPrice'
 import { DECISION_ACTIONS, type DecisionAction } from '../candidates/validation'
 import { ratingBucket, type RatingBucket } from './ratingBucket'
@@ -83,14 +84,19 @@ function dcfSignal(dcf: DcfSummary | undefined): Signal {
     const model = dcf?.status === 'financial' && dcf.model ? `改用 PB-ROE：合理价 ${dcf.currency ?? ''} ${dcf.model.fair.toFixed(2)}（不计入 DCF 判断）`.replace(/\s+/g, ' ') : null
     return { id: 'dcf', label: 'DCF', verdict: why, detail: model ?? '可在快速 DCF 或完整 DCF 页自行测算', direction: null }
   }
-  const low = dcf.credibility === 'low'
+  const excluded = autoDcfExclusion(dcf)
+  if (excluded) return {
+    id: 'dcf', label: 'DCF', verdict: excluded.short,
+    detail: `${source}合理价 ${dcf.currency ?? ''} ${dcf.price.toFixed(2)}，不参与判断：${excluded.reason}。可在 DCF 页查看和调整假设`.replace(/\s+/g, ' '),
+    direction: null,
+  }
   const mineComparable = dcf.source !== 'mine' || (dcf.currentFresh === true && dcf.current != null)
   const below = dcf.buyBelow != null && dcf.current != null && dcf.current <= dcf.buyBelow
   return {
     id: 'dcf', label: 'DCF',
     verdict: `安全边际 ${pct(dcf.mos)}`,
-    detail: [`${source}合理价 ${dcf.currency ?? ''} ${dcf.price.toFixed(2)}`.trim(), !mineComparable && '保存时安全边际；缺少同币种新鲜现价，不参与当前判断', below && `现价已低于买入参考价 ${dcf.buyBelow?.toFixed(2)}`, low && '模型可信度低，不参与判断', dcf.savedAt && `保存于 ${dcf.savedAt.slice(0, 10)}`].filter(Boolean).join('；'),
-    direction: low || !mineComparable ? null : dcf.mos >= SIGNAL_RULES.dcfMos ? 1 : dcf.mos < SIGNAL_RULES.dcfDown ? -1 : 0,
+    detail: [`${source}合理价 ${dcf.currency ?? ''} ${dcf.price.toFixed(2)}`.trim(), !mineComparable && '保存时安全边际；缺少同币种新鲜现价，不参与当前判断', below && `现价已低于买入参考价 ${dcf.buyBelow?.toFixed(2)}`, dcf.savedAt && `保存于 ${dcf.savedAt.slice(0, 10)}`].filter(Boolean).join('；'),
+    direction: !mineComparable ? null : dcf.mos >= SIGNAL_RULES.dcfMos ? 1 : dcf.mos < SIGNAL_RULES.dcfDown ? -1 : 0,
   }
 }
 
