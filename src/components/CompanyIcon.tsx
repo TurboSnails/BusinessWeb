@@ -18,7 +18,10 @@ export function CompanyIcon({ market, code, label, large = false }: { market: st
   const [failed, setFailed] = useState<string | null>(null)
   const size = large ? 54 : 42
   const cls = `rf-mono${large ? ' rf-mono--lg' : ''}`
-  if (!key || failed === key) return <span className={cls} aria-hidden="true">{label ?? code}</span>
+  if (!key || failed === key) {
+    const text = label ?? code
+    return <span className={text.length > 5 ? `${cls} rf-mono--long` : cls} aria-hidden="true">{text}</span>
+  }
   return <span className={`${cls} rf-mono--logo`} aria-hidden="true">
     <img src={withBase(`/company-icons/${key}.webp`)} alt="" width={size} height={size} loading="lazy" decoding="async" onError={() => setFailed(key)} />
   </span>

@@ -103,6 +103,9 @@ body:has(.rf) { background: #F5F4F0; }
 /* 公司图标：浅底深字，放代码或线性图标 */
 .rf-mono { display: grid; place-items: center; flex: none; width: 42px; height: 42px; border-radius: 12px; background: #F0F1EE; color: var(--rf-text); font-size: 11px; font-weight: 700; letter-spacing: .02em; }
 .rf-mono--lg { width: 54px; height: 54px; border-radius: 15px; font-size: 13px; }
+/* 六位代码（A 股）缩小一号，不顶到边 */
+.rf-mono--long { font-size: 9.5px; letter-spacing: 0; }
+.rf-mono--lg.rf-mono--long { font-size: 12px; }
 /* 真实公司图标（组件 CompanyIcon）：铺满圆角，细边让白底图标在白面板上也有轮廓 */
 .rf-mono--logo { position: relative; overflow: hidden; background: #FFF; }
 .rf-mono--logo img { display: block; width: 100%; height: 100%; object-fit: cover; }
