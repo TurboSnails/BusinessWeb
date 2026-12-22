@@ -1,0 +1,49 @@
+{
+ "asOf": "2026-12-06",
+ "end": "2026-12-04",
+ "realStart": "2021-09-01",
+ "holdings": {
+  "AVGO": 43,
+  "CBRS": 141,
+  "BTC-USD": 0.2016,
+  "RKLB": 166,
+  "JBHT": 39,
+  "CB": 16,
+  "AXP": 19,
+  "META": 9,
+  "PANW": 12,
+  "PLTR": 30,
+  "INTC": 84,
+  "SOFI": 371,
+  "LEN": 36
+ },
+ "cash": 1370.87,
+ "realProxy": {
+  "CBRS": "SMH"
+ },
+ "replayProxy": {
+  "AVGO": "SMH",
+  "CBRS": "SMH",
+  "BTC-USD": "QQQ",
+  "RKLB": "IWM",
+  "META": "QQQ",
+  "PANW": "IGV",
+  "PLTR": "IGV",
+  "SOFI": "XLF"
+ },
+ "pureProxy": {
+  "AVGO": "SMH",
+  "CBRS": "SMH",
+  "BTC-USD": "QQQ",
+  "RKLB": "IWM",
+  "META": "QQQ",
+  "PANW": "IGV",
+  "PLTR": "IGV",
+  "SOFI": "XLF",
+  "JBHT": "SPY",
+  "CB": "XLF",
+  "AXP": "XLF",
+  "INTC": "SMH",
+  "LEN": "IWM"
+ }
+}

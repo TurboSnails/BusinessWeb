@@ -1,7 +1,8 @@
 // 历史情景压力测试：把持仓按当前金额放回过去的危机窗口。研究持仓用自己的复权收盘价（portfolio-prices），
-// 价格覆盖不到的窗口才按市场宽基近似；现金不涨不跌。「我的计划」组合视图与作者持仓共用。只读。
+// 价格覆盖不到的窗口按「市场宽基 × beta」近似，并列出直接按宽基 1 倍的旧算法作对照；现金不涨不跌。「我的计划」组合视图与作者持仓共用。只读。
 import React, { useMemo } from 'react'
-import { selectStress } from '../exposure'
+import { selectStress, type BetaRow } from '../exposure'
+import { BETA_BENCHMARK } from '../exposureBeta'
 import { isCashRow } from '../tracking'
 import { priceSymbolOf } from '../volatility'
 import type { PlanDocument } from '../types'
@@ -25,6 +26,18 @@ function coverageText(r: StressResult): string {
   return parts.join('，')
 }
 
+const drop = (n: number | null): string => (n == null ? '—' : `−${(n * 100).toFixed(1)}%`)
+
+/** 一只近似个股的倍数说明 */
+function betaText(b: BetaRow): string {
+  const times = `${b.name}：${b.proxy}的 ${b.beta.toFixed(1)} 倍`
+  if (b.raw == null) return `${times}（没有足够的价格可估，用保守值，误差可能很大）`
+  // 实际倍数和估计值不同：被上下限或保守值改过，把原始估计也写出来
+  const raw = Math.abs(b.raw - b.beta) > 1e-9 ? `，原始估计 ${b.raw.toFixed(1)} 倍` : ''
+  if (b.basis === 'estimated') return `${times}（按最近 ${b.weeks} 周估算${raw}）`
+  return `${times}（只有 ${b.weeks} 周数据${raw}，样本短，误差可能很大）`
+}
+
 const pct0 = (n: number): string => `${Math.round(n * 100)}%`
 
 /**
@@ -32,13 +45,16 @@ const pct0 = (n: number): string => `${Math.round(n * 100)}%`
  */
 /** 情景压力测试与回撤线检查（StressSection 与「仓位控制建议」共用；价格读取有会话缓存，两处调用只下载一次） */
 export function useStressCheck(doc: PlanDocument, drawdownLine?: number): { stress: ReturnType<typeof selectStress>; line: DrawdownLineCheck | null; prices: PriceData } {
-  const symbols = useMemo(() => doc.research.map(r => priceSymbolOf(r)).filter((s): s is string => !!s), [doc.research])
+  const symbols = useMemo(() => {
+    const own = doc.research.map(r => priceSymbolOf(r)).filter((s): s is string => !!s)
+    return own.length ? [...own, BETA_BENCHMARK] : own
+  }, [doc.research])
   const prices = usePriceData(symbols, symbols.length > 0)
-  const stress = selectStress(doc, row => {
+  const stress = useMemo(() => selectStress(doc, row => {
     if (isCashRow(row)) return 'cash'
     const sym = priceSymbolOf(row)
     return sym ? prices.book[sym] ?? null : null
-  })
+  }, prices.book[BETA_BENCHMARK] ?? null), [doc, prices.book])
   const line = stress && drawdownLine != null ? checkDrawdownLine(stress.results, drawdownLine) : null
   return { stress, line, prices }
 }
@@ -47,12 +63,21 @@ export function StressSection({ doc, title, drawdownLine }: { doc: PlanDocument;
   const { stress, line, prices } = useStressCheck(doc, drawdownLine)
   if (!stress) return null
   const alwaysProxied = new Set(stress.proxied.map(p => p.name))
+  const worst = stress.results.reduce((w, r, i) => ((r.maxDrawdown ?? 0) > (stress.results[w].maxDrawdown ?? 0) ? i : w), 0)
+  const rough = stress.betas.filter(b => b.basis !== 'estimated')
   title ??= <h3 className="ip-h3">如果历史重演：按当前金额放回过去的危机</h3>
   return (
     <div className="ip-stress">
       {title}
-      <p className="ip-muted">期初按金额买入、窗口内不再平衡；当时还没有价格的个股按所在市场的宽基近似。历史回放不是预测，也不是最坏情形。</p>
-      {prices.status === 'loading' && <p className="ip-muted" role="status">正在载入个股历史价格，载入前先按宽基近似显示…</p>}
+      <p className="ip-muted">期初按金额买入、窗口内不再平衡；当时还没有价格的个股，按所在市场的宽基近似，并按它平时比宽基波动大多少来放大。历史回放不是预测，也不是最坏情形。</p>
+      {prices.status === 'loading' && <p className="ip-muted" role="status">正在载入个股历史价格，载入前先按宽基的保守倍数近似显示…</p>}
+      {prices.status !== 'loading' && stress.betas.length > 0 && (
+        <p className="ip-stress-compare" data-testid="ip-stress-compare">
+          最深一次是「{stress.results[worst].scenario.name}」：<strong>{drop(stress.results[worst].maxDrawdown)}</strong>。
+          {drop(stress.results[worst].maxDrawdown) !== drop(stress.baseline[worst].maxDrawdown) && `如果像原算法那样把这些个股直接当成宽基，只会显示 ${drop(stress.baseline[worst].maxDrawdown)}，低估了风险。`}
+          {rough.length > 0 && `${rough.map(b => b.name).join('、')} 上市时间短或缺少价格，倍数很不可靠，这部分误差大。`}
+        </p>
+      )}
       <TableWrap label="危机回放模拟" className="ip-table-wrap">
         <table className="ip-table ip-stress-table">
           <thead>
@@ -61,11 +86,12 @@ export function StressSection({ doc, title, drawdownLine }: { doc: PlanDocument;
               <th scope="col">窗口</th>
               <th scope="col">组合涨跌</th>
               <th scope="col">最大回撤</th>
+              {stress.betas.length > 0 && <th scope="col">原算法（宽基 1 倍）</th>}
               <th scope="col">数据覆盖</th>
             </tr>
           </thead>
           <tbody>
-            {stress.results.map(r => (
+            {stress.results.map((r, i) => (
               <tr key={r.scenario.id}>
                 <th scope="row">{r.scenario.name}</th>
                 <td className="ip-muted">
@@ -78,7 +104,8 @@ export function StressSection({ doc, title, drawdownLine }: { doc: PlanDocument;
                     {r.maxDrawdown == null ? '—' : `−${(r.maxDrawdown * 100).toFixed(1)}%`}
                     {line && r.maxDrawdown != null && r.maxDrawdown > line.line && <small>超 {pct0(line.line)} 线</small>}
                   </td>
-                <td className="ip-muted">{coverageText(r)}</td>
+                {stress.betas.length > 0 && <td className="ip-muted ip-stress-base">{drop(stress.baseline[i].maxDrawdown)}</td>}
+                <td className="ip-muted ip-stress-cover">{coverageText(r)}</td>
               </tr>
             ))}
           </tbody>
@@ -98,9 +125,13 @@ export function StressSection({ doc, title, drawdownLine }: { doc: PlanDocument;
       <details className="ip-note" data-testid="ip-stress-notes">
         <summary>说明与近似明细</summary>
         <p>
-          窗口事先固定，不按结果挑选。研究持仓用它自己的复权收盘价（价格文件自 2007 年起）；价格覆盖不到那段时间的按所在市场的宽基近似。其他资产在窗口开始时还没有数据就不替代，只算有数据的部分。
-          个股波动通常大于宽基，近似的部分实际回撤可能更深。
+          窗口事先固定，不按结果挑选。研究持仓用它自己的复权收盘价（价格文件自 2007 年起）；价格覆盖不到那段时间的，用所在市场宽基每一期的涨跌乘以倍数，再逐期累计。其他资产在窗口开始时还没有数据就不替代，只算有数据的部分。
         </p>
+        <p>
+          倍数怎么来：用这只股票和标普 500 最近两年（最多 104 周）的周涨跌估算，停牌和断档的周不用；不满 52 周的不低于保守值 2 倍，不满 26 周或没有价格的直接用 2 倍（按恒生科技近似的用 1.5 倍）；一律限制在 1 到 3 倍之间。规则事先定好，不按结果调整。
+          倍数只反映它跟着大盘走的部分，公司自己出问题时会跌得更多。
+        </p>
+        {stress.betas.length > 0 && <ul data-testid="ip-stress-betas">{stress.betas.map(b => <li key={b.name}>{betaText(b)}</li>)}</ul>}
         {stress.proxied.length > 0 && <p>没有自己历史价格、全程近似：{stress.proxied.map(p => `${p.name}→${p.proxy}`).join('、')}。</p>}
         {stress.results.some(r => stockProxied(r, alwaysProxied).length > 0) && (
           <ul data-testid="ip-stress-proxied">

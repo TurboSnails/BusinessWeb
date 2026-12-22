@@ -6,6 +6,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { resetPlanRepositoryForTests } from '../features/investment-plan/repository'
 import { createEmptyPlan, PLAN_KEYS, type PlanDocument, type ResearchPosition } from '../features/investment-plan/types'
 import { DAY0 } from '../features/investment-plan/components/modelPortfolioTestData'
+import { OWNER_RESCORE } from '../features/investment-plan/ownerRescore'
+import { OBJ_STATUS_LABEL } from '../features/strategy-lab/data/objective-rescore'
 import MyPlan from './MyPlan'
 
 vi.mock('../features/investment-plan/ownerPortfolio', async () => (await import('../features/investment-plan/components/modelPortfolioTestData')).fakeOwnerModule())
@@ -31,7 +33,7 @@ const NOW = '2026-11-28T12:00:00.000Z'
 const TOOLS = '计划工具（可选）：预算、配置类别、检查日、复盘、备份'
 const STRESS = '如果历史重演：这些持仓放回过去的危机'
 const SIZING = '仓位控制建议'
-const OBJECTIVE = '旧组合回顾（12 月 4 日）'
+const OBJECTIVE = '对照目标：现在的组合过线吗'
 const VALUATION = '估值与财报：每只的市盈率、组合对比标普 500'
 const BOOKS = '两本账：长线与波段'
 const row = (id: string, label: string, code: string | null, shares: string, usd: string, tag: string): ResearchPosition => ({
@@ -95,10 +97,16 @@ describe('MyPlan 首页布局（作者持仓在上）', () => {
       expect(document.getElementById(id)).toBeTruthy()
     }
     expect(outline()).toEqual(['我的持仓与收益', '仓位分布与风险', STRESS, SIZING, VALUATION, BOOKS, OBJECTIVE, '我的策略', TOOLS])
-    // 2026-12-06 起不再对照 25% 回撤线：压力测试不标超线，改为按新目标评估（两种算法都不过线）
+    // 2026-12-06 起不再对照 25% 回撤线：压力测试不标超线，改为按新目标评估（先给现组合结论，旧组合折叠可查）
     expect(within(screen.getByRole('region', { name: STRESS })).queryByTestId('ip-stress-line')).toBeNull()
     expect(screen.queryByText(/超过 25% 回撤线/)).toBeNull()
-    expect(within(screen.getByRole('region', { name: OBJECTIVE })).getByTestId('ip-objective-verdict').textContent).toContain('两种算法都不过线')
+    const objective = within(screen.getByRole('region', { name: OBJECTIVE }))
+    const verdict = objective.getByTestId('ip-objective-verdict')
+    for (const v of [OWNER_RESCORE.real, OWNER_RESCORE.pureBeta]) expect(verdict.textContent).toContain(OBJ_STATUS_LABEL[v.status])
+    const legacy = objective.getByTestId('ip-objective-legacy') as HTMLDetailsElement
+    expect(legacy.open).toBe(false)
+    expect(verdict.compareDocumentPosition(legacy) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(within(legacy).getByTestId('ip-objective-legacy-verdict').textContent).toContain('两种算法都不过线')
     expect(within(screen.getByRole('region', { name: SIZING })).getByTestId('ip-sizing-kpi-cap').textContent).toContain('不另设')
     const holdings = screen.getByRole('region', { name: '我的持仓与收益' })
     const kpis = within(holdings).getByTestId('ip-kpis')

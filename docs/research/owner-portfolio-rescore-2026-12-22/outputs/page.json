@@ -1,0 +1,96 @@
+{
+ "pricesAsOf": "2026-12-21",
+ "betas": [
+  {
+   "name": "AVGO 博通",
+   "proxy": "标普500",
+   "beta": 2.106224807501529,
+   "raw": 2.106224807501529,
+   "weeks": 104,
+   "basis": "estimated"
+  },
+  {
+   "name": "CBRS Cerebras",
+   "proxy": "标普500",
+   "beta": 3,
+   "raw": 4.100093251252609,
+   "weeks": 31,
+   "basis": "short"
+  },
+  {
+   "name": "NTRA Natera",
+   "proxy": "标普500",
+   "beta": 1.2330900925635733,
+   "raw": 1.2330900925635733,
+   "weeks": 104,
+   "basis": "estimated"
+  },
+  {
+   "name": "RKLB Rocket Lab",
+   "proxy": "标普500",
+   "beta": 2.934190898996954,
+   "raw": 2.934190898996954,
+   "weeks": 104,
+   "basis": "estimated"
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "gfc2008",
+   "mdd": 0.49590855681551693,
+   "ret": -0.4376275973457917,
+   "base": 0.36777244690727307,
+   "proxied": [
+    "AVGO 博通",
+    "CBRS Cerebras",
+    "NTRA Natera",
+    "RKLB Rocket Lab"
+   ],
+   "noData": []
+  },
+  {
+   "id": "crash2015",
+   "mdd": 0.16035952180979351,
+   "ret": -0.11053538688794373,
+   "base": 0.10457945065481244,
+   "proxied": [
+    "CBRS Cerebras",
+    "NTRA Natera",
+    "RKLB Rocket Lab"
+   ],
+   "noData": []
+  },
+  {
+   "id": "covid2020",
+   "mdd": 0.3924704512168389,
+   "ret": -0.37185967646789075,
+   "base": 0.2891763608102065,
+   "proxied": [
+    "CBRS Cerebras",
+    "RKLB Rocket Lab"
+   ],
+   "noData": []
+  },
+  {
+   "id": "hike2022",
+   "mdd": 0.38098294625918805,
+   "ret": -0.33202578312503994,
+   "base": 0.3248344817576718,
+   "proxied": [
+    "CBRS Cerebras"
+   ],
+   "noData": []
+  },
+  {
+   "id": "hstech2122",
+   "mdd": 0.40367814611396036,
+   "ret": -0.19405797591466234,
+   "base": 0.28458679341106685,
+   "proxied": [
+    "CBRS Cerebras",
+    "RKLB Rocket Lab"
+   ],
+   "noData": []
+  }
+ ]
+}

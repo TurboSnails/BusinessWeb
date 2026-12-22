@@ -12,6 +12,8 @@ import realStrategy from '../../public/data/combined-strategy.json'
 import { compositeFixture } from '../features/macro-posture/composite/fixture'
 import { marketReferenceFixture } from '../features/market-radar/market/market.fixture'
 import { radarFixture } from '../features/market-radar/fixture'
+import { ownerVerdict } from '../features/combined-strategy/NowPanel'
+import { OWNER_RESCORE } from '../features/investment-plan/ownerRescore'
 import CombinedStrategy, { COMBINED_STRATEGY_FOOTER, COMBINED_STRATEGY_LEAD } from './CombinedStrategy'
 
 vi.mock('../features/combined-strategy/load', () => ({
@@ -175,7 +177,7 @@ describe('CombinedStrategy 页面', () => {
     expect(screen.getByTestId('cs-now-plan-hk').textContent).toContain('2014 年以来年化多 4.6 个百分点、最大回撤浅 14.1；窗口不含 2008')
     expect(screen.getByTestId('cs-now-plan-satellite').textContent).toContain('合计不超过 5%')
     const owner = screen.getByTestId('cs-now-plan-owner')
-    expect(owner.textContent).toContain('按这个标准不过线，2008 那样的危机里可能跌 60%')
+    expect(owner.textContent).toContain(`${ownerVerdict(OWNER_RESCORE)}；2008 那样的危机里估计最深跌 ${Math.abs(OWNER_RESCORE.crises.find(c => c.id === 'gfc2008')!.mdd).toFixed(0)}%`)
     expect(within(owner).getByRole('link').getAttribute('href')).toBe('/invest/my-plan#ip-owner-objective-title')
   })
 

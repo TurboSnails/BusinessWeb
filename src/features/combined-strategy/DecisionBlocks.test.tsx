@@ -8,6 +8,7 @@ import real from '../../../public/data/combined-strategy.json'
 import { compositeFixture } from '../macro-posture/composite/fixture'
 import { CAP_ROWS, SPX_HOLD, WORST_DRAWDOWN } from '../macro-posture/composite/capComparison'
 import { findCandidate } from '../strategy-lab/data/objective-rescore'
+import { OWNER_RESCORE } from '../investment-plan/ownerRescore'
 import { AUTHOR_VIEW, AUTHOR_VIEW_DATE, authorItemText } from './authorView'
 import ChangePanel from './ChangePanel'
 import EvidencePanel from './EvidencePanel'
@@ -95,7 +96,7 @@ describe('ChangePanel（什么时候会变）', () => {
 })
 
 describe('ViewPanel（我的看法）', () => {
-  it('作者的话逐条和设计稿原文一致，署 2026-12-06', () => {
+  it('作者的话逐条和设计稿原文一致，署 2026-12-06；「你自己的持仓」一条是 2026-12-22 更新的', () => {
     const spec = readFileSync(resolve(__dirname, '../../../docs/superpowers/specs/2026-12-06-strategy-module-redesign-design.md'), 'utf8')
     const section = spec.slice(spec.indexOf('## 作者的话'))
     expect(section).toContain(`**我的看法**（${AUTHOR_VIEW_DATE}）`)
@@ -103,11 +104,23 @@ describe('ViewPanel（我的看法）', () => {
       .filter(line => /^> \d\. /.test(line))
       .map(line => line.replace(/^> \d\. /, '').replace(/\*\*/g, ''))
     expect(original).toHaveLength(6)
-    expect(AUTHOR_VIEW.map(authorItemText)).toEqual(original)
+    const shown = AUTHOR_VIEW.map(authorItemText)
+    const own = original.findIndex(t => t.startsWith('你自己的持仓'))
+    expect(shown.filter((_, i) => i !== own)).toEqual(original.filter((_, i) => i !== own))
+    // 改写的一条：标明更新日期，保留原来的两层意思，读数与现组合重算一致
+    expect(shown[own]).toContain('你自己的持仓（2026-12-22 更新）')
+    expect(shown[own].slice(shown[own].indexOf('你选择保留'))).toBe(original[own].slice(original[own].indexOf('你选择保留')))
+    expect(shown[own]).toContain('押选股能力的赌注')
+    expect(shown[own]).toContain('什么时候会变')
+    expect([OWNER_RESCORE.real.status, OWNER_RESCORE.pureBeta.status]).toEqual(['pass', 'fail'])
+    expect(shown[own]).toContain('按真实走势回测过线，但去掉选股成分后不过线')
+    const tenths = (n: number): string => '零一二三四五六七八九'[Math.round(Math.abs(n) / 10)]
+    expect(shown[own]).toContain(`估计会跌${tenths(OWNER_RESCORE.crises.find(c => c.id === 'gfc2008')!.mdd)}成左右`)
+    expect(shown[own]).toContain(`更坏的情形约${tenths(OWNER_RESCORE.simultaneousWorst)}成`)
 
     render(<ViewPanel />)
     const items = screen.getByTestId('cs-view-list').querySelectorAll('li')
-    expect([...items].map(li => li.textContent)).toEqual(original)
+    expect([...items].map(li => li.textContent)).toEqual(shown)
     expect(screen.getByTestId('cs-view').querySelector('time')?.getAttribute('dateTime')).toBe('2026-12-06')
     // 原文加粗的片段保留加粗
     expect(items[0].querySelector('strong')?.textContent).toBe('仓位比挑什么更重要。')
