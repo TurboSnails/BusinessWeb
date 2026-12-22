@@ -52,6 +52,7 @@ export const FAMILY_TO_RAMP = {
 const EXTRA = {
   '#ffffff': '#FFFFFF', '#fff': '#FFFFFF',
   '#eef2f6': '#F6F3EE', '#e8edf5': '#EFE9DC', '#dde3ec': '#EDE7E0', '#fafaff': '#FDFBF5',
+  '#f8faff': '#FBF9F5', '#fcfdff': '#FDFCF9', '#f4f7fc': '#F6F3EE', '#f5faff': '#F8F5EF', '#f7f9fc': '#F8F5EF',
   '#168575': '#3F8F6E', '#d84a4a': '#C4503F',
 };
 

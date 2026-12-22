@@ -832,7 +832,7 @@
     state.navOpen = true;
     document.body.classList.add('nav-open');
     $('navToggle').setAttribute('aria-expanded', 'true');
-    $('navToggle').setAttribute('aria-label', '关闭指数导航');
+    $('navToggle').setAttribute('aria-label', '关闭指数目录');
     $('scrim').hidden = false;
     var si = $('searchInput'); if (si) si.focus();
   }
@@ -841,7 +841,7 @@
     state.navOpen = false;
     document.body.classList.remove('nav-open');
     $('navToggle').setAttribute('aria-expanded', 'false');
-    $('navToggle').setAttribute('aria-label', '打开指数导航');
+    $('navToggle').setAttribute('aria-label', '打开指数目录');
     $('scrim').hidden = true;
     if (returnFocus) $('navToggle').focus();
   }

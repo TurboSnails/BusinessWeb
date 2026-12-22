@@ -71,6 +71,7 @@ const lastIdx = crumbs.length - 1;
     <meta name="description" content={description} />
     <meta name="robots" content="noindex" />
     <link rel="icon" href={`${mainSite}favicon.svg`} />
+    <link rel="stylesheet" href={`${mainSite}invest-menu/menu.css`} />
     <title>{pageTitle}</title>
   </head>
   <body class="min-h-screen antialiased">
@@ -92,6 +93,11 @@ const lastIdx = crumbs.length - 1;
       </div>
     </header>
 
+    {/* 左侧投资菜单：与主站同一份，由主站 public/invest-menu/menu.js 填充（scripts/build-invest-menu.mjs 生成） */}
+    <div class="ivs">
+    <aside class="ivs__rail" data-invest-rail></aside>
+    <div class="ivs__main">
+    <div class="ivs__bar"><button type="button" class="ivs__open" data-invest-open hidden></button></div>
     <div class:list={['live-chrome', wide && 'live-chrome--wide']}>
       <nav class="live-breadcrumb" aria-label="面包屑" id="live-trail" data-expanded="false">
         <ol class="live-breadcrumb__list" id="live-trail-list">
@@ -124,6 +130,9 @@ const lastIdx = crumbs.length - 1;
     <main class:list={['mx-auto px-4 py-6 sm:px-6 sm:py-8', wide ? 'max-w-7xl' : 'max-w-5xl']}>
       <slot />
     </main>
+    </div>
+    </div>
+    <script is:inline src={`${mainSite}invest-menu/menu.js`} data-current="/train/" data-exact={String(isTrainHome)}></script>
 
     <footer class="live-footer">
       <div class="live-footer__name">Live</div>

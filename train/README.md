@@ -27,8 +27,8 @@ train/
 |---|---|
 | `notes-site/astro.config.mjs` | base / outDir 由构建脚本注入；注册 `theme/palette.mjs` 插件 |
 | `notes-site/src/lib/endpoints.ts` | 固定地址改成两个数据源，可切换；配了 `PUBLIC_TRAIN_SYNC_ENDPOINT` 默认「我们的」，没配默认「朋友的」 |
-| `notes-site/src/layouts/Base.astro` | 页头、面包屑、同组切换条、页脚换成主站样式；数据源切换 |
-| `notes-site/src/styles/our-theme.css` | 【新增】主站色板、字体，覆盖 Tailwind 颜色变量 |
+| `notes-site/src/layouts/Base.astro` | 页头、面包屑、同组切换条、页脚换成主站样式；数据源切换；左侧投资菜单（引用主站 `invest-menu/menu.{css,js}`，由 `scripts/build-invest-menu.mjs` 生成） |
+| `notes-site/src/styles/our-theme.css` | 【新增】主站色板、字体，覆盖 Tailwind 颜色变量；左侧菜单布局、页签与标题字号 |
 | `notes-site/src/pages/index.astro` | 【新增】`/train/` 跳到 Train 策略 |
 | `notes-site/src/pages/lab/etf-review/index.astro` | 页面标题改「Train 策略」；分析报告链接用 `NOTES_SITE` |
 | `notes-site/src/pages/lab/grid-trading/saved.astro` | 分析报告链接用 `NOTES_SITE` |

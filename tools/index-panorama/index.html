@@ -12,6 +12,7 @@
   <meta property="og:title" content="指数全景｜宽基与行业估值分位">
   <meta property="og:description" content="A 股宽基、行业与主题指数的点位与估值分位，另附港股、美股主要宽基作跨境对照；详情含可自定义时段的位置象限与已核实相关 ETF。静态收盘数据包。">
   <meta property="og:url" content="https://business-web-black.vercel.app/index-panorama/">
+  <link rel="stylesheet" href="../invest-menu/menu.css">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="detail.css">
   <link rel="stylesheet" href="position.css">
@@ -20,9 +21,11 @@
   <a class="skip-link" href="#main">跳到主要内容</a>
 
   <header class="topbar" role="banner">
+    <!-- 投资菜单：站内由 ../invest-menu/menu.js 填充（scripts/build-invest-menu.mjs 生成）；file:// 单独预览时没有这个文件，按钮保持隐藏 -->
+    <button type="button" class="ivs__open" data-invest-open="short" hidden></button>
     <button type="button" class="icon-btn nav-toggle" id="navToggle"
-            aria-controls="sidebar" aria-expanded="false" aria-label="打开指数导航">
-      <span aria-hidden="true">☰</span>
+            aria-controls="sidebar" aria-expanded="false" aria-label="打开指数目录">
+      目录
     </button>
     <nav class="hub-trail" aria-label="返回投资">
       <a class="hub-trail__root" href="../invest">投资</a>
@@ -50,6 +53,8 @@
     </div>
   </header>
 
+  <div class="pano-shell">
+  <aside class="ivs__rail" data-invest-rail></aside>
   <div class="layout">
     <aside class="sidebar" id="sidebar" aria-label="指数导航">
       <div class="sidebar-head">
@@ -75,6 +80,8 @@
       <p class="view page-credit">数据源：<a href="https://lishenqi.vip/" target="_blank" rel="noopener">lishenqi.vip</a></p>
     </main>
   </div>
+  </div>
+  <script src="../invest-menu/menu.js" data-current="/invest/index-valuation" data-exact="false"></script>
 
   <dialog class="dialog" id="importDialog" aria-labelledby="importTitle">
     <form method="dialog" class="dialog-inner" id="importForm">

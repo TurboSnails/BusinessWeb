@@ -26,6 +26,8 @@
 | `scripts/index-panorama-sync.mjs` | 源目录 → 发布目录：白名单复制、数据包校验、拒绝退化；`check` 核对两边一致 | — |
 | `.github/workflows/index-panorama.yml` | 工作日定时刷新 | — |
 
+左侧投资菜单引用 `/invest-menu/menu.{css,js}`，与 `/train/` 共用；菜单内容来自站点地图，改了 `siteMap.ts`、`deskIcons.ts` 或 `investMenu.css` 后运行 `node scripts/build-invest-menu.mjs` 重新生成（`scripts/build-invest-menu.test.mjs` 会发现没同步）。
+
 `data-bundle.js` 只在 `public/index-panorama/` 提交一份；源目录里的副本被忽略，刷新前用 `npm run index-panorama:restore` 解包为 Python 管线读取的原格式。发布时校验压缩往返是否逐值一致，`check` 比较解包后的数据。前端代码改在源目录，再 `npm run index-panorama:publish`；`npm run test:scripts` 里的检查会发现两边不一致。
 
 ## ETF 目录

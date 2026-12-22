@@ -476,16 +476,33 @@ table.corr td .n { display: block; font-size: 9px; opacity: .75; font-weight: 40
 .dialog[open].fallback-open { position: fixed; inset: 10vh auto auto 50%; transform: translateX(-50%); z-index: 50; }
 
 /* ---------- 响应式 ---------- */
+/* 四列时每张卡不足 220px，日期和市值会折成三行 */
+@media (max-width: 1360px) {
+  .mainlines { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 1200px) {
   :root { --sidebar-w: 300px; }
   .main { padding: 14px 18px 40px; }
   .mainlines { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .g2 { grid-template-columns: minmax(0, 1fr); }
 }
+/* 左侧投资菜单：1440 起常驻，再窄就收进顶栏的「投资菜单」按钮，给指数目录和表格让位 */
+.topbar > .ivs__open { flex: none; min-height: 38px; padding: 0 12px; font-size: 13px; }
+.pano-shell > .ivs__rail { display: none; }
+@media (min-width: 1440px) {
+  .topbar > .ivs__open { display: none; }
+  .pano-shell { display: grid; grid-template-columns: 216px minmax(0, 1fr); max-width: 1836px; margin: 0 auto; }
+  .pano-shell > .ivs__rail { display: block; --header-offset: var(--topbar-h); padding-left: 16px; }
+}
+@media (min-width: 1440px) and (max-width: 1700px) {
+  :root { --sidebar-w: 288px; }
+  .mainlines { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .g2 { grid-template-columns: minmax(0, 1fr); }
+}
 @media (max-width: 1024px) {
   :root { --topbar-h: 52px; }
   .layout { display: block; }
-  .nav-toggle { display: inline-block; }
+  .nav-toggle { display: inline-block; width: auto; min-height: 38px; padding: 0 10px; border-color: var(--line); border-radius: 12px; font-size: 13px; font-weight: 600; white-space: nowrap; }
   .brand-text small { display: none; }
   .topbar { gap: 8px; padding: 0 10px; }
   .hub-trail { padding-right: 8px; }
@@ -512,9 +529,12 @@ table.corr td .n { display: block; font-size: 9px; opacity: .75; font-weight: 40
 }
 @media (max-width: 560px) {
   .topbar-actions #exportBtn { display: none; }
-  .hub-trail .hub-trail__root, .hub-trail__sep { display: none; }
-  .hub-trail__back span { display: inline; }
-  .hub-trail a { min-height: 44px; }
+  /* 返回投资由「投资」菜单代替，窄顶栏放不下两份 */
+  .ivs__open:not([hidden]) ~ .hub-trail, .brand-mark { display: none; }
+  .topbar > .ivs__open { min-height: 44px; }
+  .nav-toggle { min-height: 44px; }
+  .topbar { gap: 6px; }
+  .brand-text strong { white-space: nowrap; }
   .brand-text strong { font-size: 14px; }
   .page-hd h1 { font-size: 19px; }
   .card-hd .tools { margin-left: 0; justify-content: flex-start; }

@@ -1,0 +1,75 @@
+/* 由 scripts/build-invest-menu.mjs 生成，不要手改 */
+:where(.ivs, .ivs__rail, .ivs__open, .ivs-sheet) {
+  --bg-primary: #FCFAF7; --bg-card: #FFFFFF; --text-primary: #352F2B; --text-secondary: #706861;
+  --accent-soft: rgba(69, 116, 98, 0.10); --accent-ink: #315F4F; --accent-warm: #DB713F; --accent-warm-soft: rgba(219, 113, 63, 0.11); --warm-ink: #9C4D25;
+  --border-subtle: #EDE7E0; --system-gray3: #D7D1C9; --dur-1: 160ms;
+  --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --page-max: 1200px; --ivs-rail: 216px; --ivs-max: 1448px; --header-offset: 65px;
+}
+.ivs__rail, .ivs__rail *, .ivs__open, .ivs-sheet, .ivs-sheet * { box-sizing: border-box; }
+.ivs__rail, .ivs-sheet { color: var(--text-primary); font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif; }
+.ivs__open[hidden], .ivm__body[hidden] { display: none; }
+.ivm__toggle, .ivs-sheet__close { font: inherit; box-shadow: none; }
+.ivs-sheet { border: 0; height: 100%; }
+.ivs-sheet::backdrop { background: rgb(53 47 43 / 45%); }
+.ivs-sheet__title { margin: 6px 8px 12px; font-size: 18px; font-weight: 650; }
+.ui-tones > * {
+  --panel-tint: #e1efe4;
+  --panel-ink: #39775b;
+  --panel-wash: color-mix(in srgb, var(--panel-tint) 32%, var(--bg-card));
+}
+.ui-tones > *:nth-child(4n + 2) {
+  --panel-tint: #fce8cb;
+  --panel-ink: #aa621e;
+}
+.ui-tones > *:nth-child(4n + 3) {
+  --panel-tint: #e2ecfa;
+  --panel-ink: #4b72a4;
+}
+.ui-tones > *:nth-child(4n) {
+  --panel-tint: #efe5f6;
+  --panel-ink: #8858a3;
+}
+/* 投资区左侧菜单。1280 以下菜单收进按钮，正文占满；图标底色沿用首页的四色浅底（.ui-tones）。 */
+.ivs__rail { display: none; }
+.ivs__main { min-width: 0; }
+.ivs__bar { max-width: var(--page-max); margin: 0 auto; padding: 12px 16px 0; }
+.ivs__open { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid var(--border-subtle); border-radius: 12px; background: var(--bg-card); color: var(--text-primary); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.ivs__open svg { color: var(--accent-warm); }
+.ivs__open span { padding-left: 9px; border-left: 1px solid var(--border-subtle); color: var(--text-secondary); font-weight: 500; }
+
+.ivm { font-size: 14px; line-height: 1.5; }
+.ivm ul { margin: 0; padding: 0; list-style: none; }
+.ivm a { color: inherit; text-decoration: none; }
+.ivm__icon { flex: none; width: 28px; height: 28px; padding: 6px; border-radius: 9px; background: var(--panel-tint, #F6EFE4); color: var(--panel-ink, #B0552A); stroke-width: 1.8; }
+.ivm__home, .ivm__title { display: flex; flex: 1; align-items: center; gap: 10px; min-width: 0; min-height: 42px; padding: 0 8px; border-radius: 10px; font-weight: 600; }
+.ivm__home { margin-bottom: 2px; }
+.ivm__row { display: flex; align-items: center; border-radius: 10px; }
+.ivm__row:hover, .ivm__home:hover, .ivm__link:hover { background: rgb(91 64 37 / 5%); }
+.ivm__toggle { display: grid; place-items: center; flex: none; width: 34px; height: 42px; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--text-secondary); cursor: pointer; }
+.ivm__toggle svg { transition: transform var(--dur-1); }
+.ivm__toggle[aria-expanded='true'] svg { transform: rotate(90deg); }
+.ivm__desk[data-current] > .ivm__row { background: var(--accent-soft); color: var(--accent-ink); }
+.ivm__body { margin: 2px 0 10px 21px; padding-left: 14px; border-left: 1px solid var(--border-subtle); }
+.ivm__group { margin: 8px 0 2px 8px; color: var(--text-secondary); font-size: 12px; }
+/* 只有一个入口的组不写组名，用细线隔开 */
+.ivm__body ul + ul { margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--border-subtle); }
+.ivm__link { position: relative; display: flex; align-items: center; min-height: 34px; padding: 3px 8px; border-radius: 8px; font-size: 13.5px; }
+.ivm__link[aria-current] { background: var(--accent-warm-soft); color: var(--warm-ink); font-weight: 650; }
+.ivm__link[aria-current]::before { content: ''; position: absolute; left: -15px; top: 8px; bottom: 8px; width: 2px; border-radius: 2px; background: var(--accent-warm); }
+.ivm :is(a, button):focus-visible, .ivs__open:focus-visible { outline: 2px solid var(--accent-warm); outline-offset: 1px; }
+
+/* 窄屏：从左侧滑出的整高菜单 */
+.ui-dialog.ivs-sheet { position: fixed; inset: 0 auto 0 0; width: min(320px, 86vw); max-width: none; max-height: none; margin: 0; padding: calc(16px + var(--safe-top)) 14px calc(24px + var(--safe-bottom)); border-radius: 0 20px 20px 0; overflow-y: auto; overscroll-behavior: contain; background: var(--bg-primary); }
+.ivs-sheet__close { position: absolute; top: calc(10px + var(--safe-top)); right: 10px; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: var(--text-secondary); cursor: pointer; }
+.ivs-sheet .ivm__link { min-height: 42px; }
+.ivs-sheet .ivm__toggle { width: 44px; height: 44px; }
+
+@media (min-width: 1280px) {
+  .ivs { display: grid; grid-template-columns: var(--ivs-rail) minmax(0, 1fr); gap: 16px; max-width: var(--ivs-max); margin: 0 auto; padding-left: 16px; }
+  .ivs__bar { display: none; }
+  .ivs__rail { display: block; position: sticky; top: var(--header-offset); align-self: start; height: calc(100vh - var(--header-offset)); padding: 18px 12px 84px 0; overflow-y: auto; overscroll-behavior: contain; border-right: 1px solid var(--border-subtle); scrollbar-width: thin; scrollbar-color: transparent transparent; }
+  .ivs__rail:hover { scrollbar-color: var(--system-gray3) transparent; }
+}
+@media (prefers-reduced-motion: reduce) { .ivm__toggle svg { transition: none; } }
+@media print { .ivs { display: block; } .ivs__rail, .ivs__bar { display: none; } }
