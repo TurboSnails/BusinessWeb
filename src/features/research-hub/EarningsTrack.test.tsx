@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { resetDataJsonCache } from '../../utils/dataJson'
 import { EarningsTrack } from './EarningsTrack.tsx'
@@ -35,9 +35,11 @@ describe('EarningsTrack', () => {
     const { rerender } = render(<EarningsTrack market="us" code="AAA" />)
     await screen.findByText('历史披露')
     rerender(<EarningsTrack market="us" code="BBB" />)
-    await waitFor(() => expect(screen.queryByText('历史披露')).toBeNull())
+    // 切换后先经过「加载中」，等新公司的内容出来再判断有没有残留
+    await screen.findByText('无事前预期，也无结果数值。')
+    // 「未来披露」与「高于预期」只有 AAA 有；「历史披露」两家都有，不能用来判断
+    expect(screen.queryByText('未来披露')).toBeNull()
     expect(screen.queryByText('高于预期')).toBeNull()
-    expect(screen.getByText('无事前预期，也无结果数值。')).toBeTruthy()
   })
   it('shows an empty note for unknown stock', async () => {
     serve(body)
