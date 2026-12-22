@@ -491,8 +491,6 @@
 .investment-plan .ip-tools > summary { font-size: 1.02rem; }
 .investment-plan .ip-tools .ip-home-first { margin-top: 8px; }
 .investment-plan .ip-details .ip-details { margin: 12px 0; padding: 8px 12px; }
-.investment-plan .ip-holdings + .ip-themes { margin-top: 24px; }
-.investment-plan .ip-themes + .ip-owner-stress { margin-top: 24px; }
 /* 成本与盈亏表 6 列：窄屏在表内横滑，不把名称列挤成一字一行 */
 .investment-plan .ip-pnl-table { min-width: 34em; }
 @media (max-width: 480px) {
@@ -730,7 +728,6 @@
 
 
 /* 仓位控制建议（作者持仓区，压力测试之后）：桌面表 + 手机卡片，窄屏不撑破页面 */
-.investment-plan .ip-owner-stress + .ip-sizing { margin-top: 24px; }
 .investment-plan .ip-tools-hint { margin-left: 4px; color: var(--accent-ink); font-size: 0.88rem; }
 .investment-plan .ip-sizing-kpis { margin: 10px 0 14px; }
 .investment-plan .ip-sizing-kpis .ip-kpi strong { font-size: 0.98rem; }
@@ -880,10 +877,6 @@
   }
 }
 
-/* 作者持仓 · 按新目标评估（2026-12-06） */
-.investment-plan .ip-themes + .ip-owner-valuation,
-.investment-plan .ip-owner-valuation + .ip-owner-books,
-.investment-plan .ip-owner-books + .ip-owner-objective { margin-top: 24px; }
 /* 两本账 */
 .investment-plan .ip-books-table th[scope='row'] { white-space: nowrap; }
 .investment-plan .ip-books-table .ip-code { font-weight: 700; margin-right: 6px; }
@@ -903,7 +896,6 @@
 /* 加仓前检查清单（我的策略页） */
 .investment-plan.ip-rules-page .ip-rules-todo + .ip-buy-checklist,
 .investment-plan.ip-rules-page .ip-buy-checklist + .ip-owner-rules { margin-top: 28px; }
-.investment-plan .ip-holdings + .ip-owner-rules { margin-top: 24px; }
 /* 持仓表、估值表的公司名链到站内公司页 */
 .investment-plan a.ip-holding-link { color: inherit; text-decoration: none; }
 .investment-plan a.ip-holding-link .ip-code { color: var(--accent); }
@@ -923,7 +915,6 @@
 .investment-plan .ip-valuation-table .ip-val-rich { font-weight: 650; }
 .investment-plan .ip-valuation-table .ip-val-cheap { color: var(--accent); font-weight: 650; }
 .investment-plan .ip-valuation-table td.ip-val-soon { font-weight: 650; }
-.investment-plan .ip-owner-rules + .ip-themes { margin-top: 24px; }
 .investment-plan .ip-rules { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; }
 .investment-plan .ip-rules > li { border-top: 1px solid var(--border-subtle); padding-top: 4px; }
 .investment-plan.ip-rules-page .ip-rules { gap: 16px; }
@@ -941,8 +932,6 @@
 }
 .ip-rules-page .ip-rules .ip-h3 { margin-top: 0; }
 .investment-plan .ip-rules p { margin: 4px 0; line-height: 1.7; }
-.investment-plan .ip-themes + .ip-owner-objective,
-.investment-plan .ip-owner-objective + .ip-owner-stress { margin-top: 24px; }
 .investment-plan .ip-owner-objective th small { display: block; font-weight: 400; color: var(--text-secondary); }
 
 /* /invest/my-rules「我的策略」：这个月要做什么 + 每条规则 */

@@ -1,42 +1,78 @@
-// 作者公开组合按收益、风险承受能力、持仓依据与复盘规则阅读。
+// 作者公开组合：深色重点块和资金分配固定在上面，下面四个标签真正切换内容（收益与持仓 / 风险检查 / 持仓依据 / 规则复盘）。
+// 当前标签由地址里的锚点决定，所以旧锚点、站内链接、前进后退都能用；标签第一次打开时才挂载，之后保留状态。
 // 2026-12-06 起不再用 25% 回撤线：压力测试不标超线，组合层不另设上限，改为按新目标报告（OwnerObjectiveCard）。
-// 对所有访客一样显示，不读本机计划；两块共用一个主题筛选：在主题表或「按主题」环形图点主题，上面的持仓表只看这个主题。
-import React, { useCallback, useMemo, useState } from 'react'
-import InvestmentOutline from '../../../components/InvestmentOutline'
-import { Link } from 'react-router-dom'
+// 对所有访客一样显示，不读本机计划；风险标签里点主题，会切回持仓标签只看这个主题。
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Link, useLocation, useNavigate, useNavigationType } from 'react-router-dom'
+import { savedScroll } from '../../../components/ScrollManager'
 import { holdingLink, useCompanyRefIndex } from '../../master-holdings/links'
 import { CHINA_RESERVE, OWNER_LINES, ownerPlanDocument, ownerTiers } from '../ownerPortfolio'
 import { useOwnerMarks } from './useOwnerMarks'
-import { ObservationRoom, OwnerKellyDetails, OwnerSeats } from './OwnerSeats'
+import { FundAllocation, ObservationRoom, OwnerKellyDetails, OwnerSeats } from './OwnerSeats'
 import { ModelTrackingView } from './ModelTrackingView'
 import { OwnerBooksSection } from './OwnerBooksSection'
+import { OwnerFold } from './OwnerFold'
 import { OwnerObjectiveCard } from './OwnerObjectiveCard'
 import { OwnerValuationSection } from './OwnerValuationSection'
 import { PositionSizingSection, type SizingLine } from './PositionSizingSection'
 import { StressSection } from './StressSection'
 import { ThemeRiskView } from './ThemeRiskView'
+import '../../../styles/refine.css'
+import '../../../styles/invest-holdings-refine.css'
 
-// 先看收益和各仓，再按「风险检查 → 持仓依据 → 规则复盘」往下读；每个小节仍保留原锚点
-const OUTLINE = [
-  { id: 'ip-holdings-title', label: '收益与各仓', group: '收益与持仓' },
-  { id: 'ip-themes-title', label: '集中度', group: '风险检查' },
-  { id: 'ip-owner-stress-title', label: '压力测试', group: '风险检查' },
-  { id: 'ip-sizing-title', label: '仓位控制', group: '风险检查' },
-  { id: 'ip-owner-valuation-title', label: '估值财报', group: '持仓依据' },
-  { id: 'ip-kelly', label: '半凯利测算', group: '持仓依据' },
-  { id: 'ip-owner-books-title', label: '两本账', group: '持仓依据' },
-  { id: 'ip-owner-objective-title', label: '对照目标', group: '规则复盘' },
-  { id: 'ip-owner-rules-title', label: '策略规则', group: '规则复盘' },
-  { id: 'ip-watch', label: '观察室', group: '规则复盘' },
+/** 每个标签：自己的锚点（也是面板 id）与归它管的旧锚点 */
+const TABS = [
+  { id: 'ip-group-holdings', label: '收益与持仓', anchors: ['ip-holdings-title', 'ip-holdings-filter'] },
+  { id: 'ip-group-risk', label: '风险检查', anchors: ['ip-themes-title', 'ip-owner-stress-title', 'ip-sizing-title'] },
+  { id: 'ip-group-basis', label: '持仓依据', anchors: ['ip-owner-valuation-title', 'ip-owner-books-title', 'ip-kelly', 'ip-kelly-title'] },
+  { id: 'ip-group-review', label: '规则复盘', anchors: ['ip-owner-objective-title', 'ip-owner-rules-title', 'ip-watch', 'ip-watch-title'] },
 ] as const
+type TabId = (typeof TABS)[number]['id']
 
-/** 一组相邻章节的起点：轻量标签，不是标题层级（页面 h2 的顺序不变） */
-function GroupLabel({ id, title, hint }: { id: string; title: string; hint: string }): JSX.Element {
-  return (
-    <div id={id} className="invest-group">
-      <p className="invest-group__label">{title}<span>{hint}</span></p>
-    </div>
-  )
+const anchorOf = (hash: string): string => {
+  try {
+    return decodeURIComponent(hash.slice(1))
+  } catch {
+    return hash.slice(1)
+  }
+}
+const tabOf = (anchor: string): TabId | null =>
+  TABS.find(t => t.id === anchor || (t.anchors as readonly string[]).includes(anchor))?.id ?? null
+
+const USER_EVENTS = ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const
+/** 上方内容（估值表、压力测试等）异步填入会把目标挤走，这段时间内保持对齐 */
+const SETTLE_MS = 3000
+
+/** 进入带锚点的地址：展开目标所在的折叠并滚到位。用户一操作就停手；返回时以恢复的滚动位置为准。 */
+function useAnchorReveal(): void {
+  const { hash, key, pathname, search, state } = useLocation()
+  const navigation = useNavigationType()
+  useEffect(() => {
+    const anchor = anchorOf(hash)
+    // 点标签本身只切换内容，不滚动
+    if (!tabOf(anchor) || (navigation === 'PUSH' && state?.keepReadingPosition)) return
+    const target = document.getElementById(anchor)
+    if (!target) return
+    const fold = target.closest('details')
+    if (fold) fold.open = true
+    if (navigation === 'POP' && savedScroll(key, pathname + search) !== null) return
+    if (target.tabIndex === -1 && target.hasAttribute('tabindex')) target.focus({ preventScroll: true })
+    const align = (): void => target.scrollIntoView?.({ block: 'start', behavior: 'instant' })
+    align()
+    if (typeof ResizeObserver === 'undefined') return
+    const observer = new ResizeObserver(align)
+    const stop = (): void => {
+      observer.disconnect()
+      window.clearTimeout(timer)
+      for (const event of USER_EVENTS) window.removeEventListener(event, stop)
+    }
+    const timer = window.setTimeout(stop, SETTLE_MS)
+    for (const event of USER_EVENTS) window.addEventListener(event, stop, { passive: true })
+    observer.observe(document.body)
+    return stop
+    // 每次导航响应一次；同一锚点再点一次 key 也会变
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key, hash])
 }
 
 export function OwnerPortfolioView(): JSX.Element {
@@ -44,6 +80,14 @@ export function OwnerPortfolioView(): JSX.Element {
   const doc = useMemo(() => ownerPlanDocument(), [])
   const tiers = useMemo(() => ownerTiers(), [])
   const [theme, setTheme] = useState<string | null>(null)
+  const { hash, search } = useLocation()
+  const navigate = useNavigate()
+  const active = tabOf(anchorOf(hash)) ?? TABS[0].id
+  const [opened, setOpened] = useState<readonly TabId[]>([active])
+  if (!opened.includes(active)) setOpened([...opened, active])
+  const tabRow = useRef<HTMLDivElement>(null)
+  useAnchorReveal()
+
   // 公司名 → 站内公司页（公司库有的去研究页，没有的美股代码去个股分析）
   const companyIndex = useCompanyRefIndex()
   const linkFor = useCallback((code: string) => {
@@ -54,58 +98,66 @@ export function OwnerPortfolioView(): JSX.Element {
     () => OWNER_LINES.map(l => ({ code: l.code, name: l.name, theme: l.theme, label: `${l.code} ${l.name}`, target: l.target, ...(l.kind ? { kind: l.kind } : {}) })),
     [],
   )
-  // 从下面「仓位分布与风险」点主题：筛选后把焦点移到持仓表上方的筛选栏（顺带滚过去）
-  const pickFromBelow = useCallback((t: string | null) => {
+  const pickTheme = useCallback((t: string | null) => {
     setTheme(t)
-    if (t === null) return
-    requestAnimationFrame(() => {
-      const el = document.getElementById('ip-holdings-filter')
-      if (!el) return
-      el.focus({ preventScroll: true })
-      el.scrollIntoView?.({ block: 'start', behavior: 'smooth' })
-    })
-  }, [])
+    if (t !== null) navigate({ search, hash: '#ip-holdings-filter' })
+  }, [navigate, search])
+
+  const show = (id: TabId): void => {
+    if (id !== active) navigate({ search, hash: '#' + id }, { state: { keepReadingPosition: true } })
+  }
+  const onKeyDown = (event: React.KeyboardEvent): void => {
+    const now = TABS.findIndex(t => t.id === active)
+    const next = event.key === 'ArrowRight' ? (now + 1) % TABS.length
+      : event.key === 'ArrowLeft' ? (now + TABS.length - 1) % TABS.length
+        : event.key === 'Home' ? 0 : event.key === 'End' ? TABS.length - 1 : null
+    if (next === null) return
+    event.preventDefault()
+    show(TABS[next].id)
+    tabRow.current?.querySelectorAll<HTMLButtonElement>('[role=tab]')[next]?.focus()
+  }
+
+  const panels: Record<TabId, () => React.ReactNode> = {
+    'ip-group-holdings': () => null,
+    'ip-group-risk': () => <>
+      <ThemeRiskView marks={marks} doc={doc} allowThemeCaps={false} currency="USD" activeTheme={theme} onThemePick={pickTheme} />
+      <StressSection doc={doc} fold={{ id: 'ip-owner-stress-title', title: '压力测试' }}
+        title={<h3 className="ip-h3">如果历史重演：这些持仓放回过去的危机</h3>} />
+      <PositionSizingSection marks={marks} doc={doc} lines={sizingLines} />
+    </>,
+    'ip-group-basis': () => <>
+      <OwnerValuationSection marks={marks} linkFor={linkFor} />
+      <OwnerBooksSection linkFor={linkFor} />
+      <OwnerKellyDetails />
+    </>,
+    'ip-group-review': () => <>
+      <OwnerObjectiveCard />
+      <OwnerFold id="ip-owner-rules-title" title="我的策略" className="ip-owner-rules" note="这个月要做什么，以及每条规则的读数和代价">
+        <p>宏观攻守 v2.2、可转债双低、谷底回补 + 管理期货补位、A 股 ETF 择时：这个月要做什么、每条的读数和代价，放在单独一页。<Link to="/invest/my-rules">打开「我的策略」</Link></p>
+      </OwnerFold>
+      <ObservationRoom linkFor={linkFor} />
+    </>,
+  }
 
   return (
-    <>
-      <InvestmentOutline label="组合复盘目录" items={OUTLINE} />
-      <section className="ip-holdings" aria-labelledby="ip-holdings-title">
-        <div className="ip-public-heading">
-          <h2 id="ip-holdings-title" className="ip-h2">我的持仓与收益</h2>
-          <nav aria-label="持仓快捷查看">
-            <Link to="#ip-holdings-filter">证券明细</Link>
-            <Link to="#ip-themes-title">仓位分布</Link>
-            <Link to="#ip-owner-stress-title">压力测试</Link>
-          </nav>
-        </div>
-        <ModelTrackingView marks={marks} doc={doc} themeFilter={theme} onThemeFilter={setTheme} tiers={tiers} pendingSlot={CHINA_RESERVE} linkFor={linkFor}>
-          {rows => <OwnerSeats marks={marks} holdings={rows} linkFor={linkFor} />}
-        </ModelTrackingView>
-      </section>
-      <GroupLabel id="ip-group-risk" title="风险检查" hint="集中在哪、历史危机下会怎样、单只该多重" />
-      <ThemeRiskView marks={marks} doc={doc} allowThemeCaps={false} currency="USD" activeTheme={theme} onThemePick={pickFromBelow} />
-      <section className="ip-owner-stress" aria-labelledby="ip-owner-stress-title">
-        <StressSection
-          doc={doc}
-          title={
-            <h2 id="ip-owner-stress-title" className="ip-h2">
-              如果历史重演：这些持仓放回过去的危机
-            </h2>
-          }
-        />
-      </section>
-      <PositionSizingSection marks={marks} doc={doc} lines={sizingLines} />
-      <GroupLabel id="ip-group-basis" title="持仓依据" hint="估值与财报、长线与波段两本账" />
-      <OwnerValuationSection marks={marks} linkFor={linkFor} />
-      <OwnerKellyDetails />
-      <OwnerBooksSection linkFor={linkFor} />
-      <GroupLabel id="ip-group-review" title="规则复盘" hint="现组合过不过线、现行策略规则" />
-      <OwnerObjectiveCard />
-      <section className="ip-owner-rules" aria-labelledby="ip-owner-rules-title">
-        <h2 id="ip-owner-rules-title" className="ip-h2">我的策略</h2>
-        <p>宏观攻守 v2.2、可转债双低、谷底回补 + 管理期货补位、A 股 ETF 择时：这个月要做什么、每条的读数和代价，放在单独一页。<Link to="/invest/my-rules">打开「我的策略」</Link></p>
-      </section>
-      <ObservationRoom linkFor={linkFor} />
-    </>
+    <div className="rf hf">
+      <ModelTrackingView marks={marks} doc={doc} themeFilter={theme} onThemeFilter={setTheme} tiers={tiers} pendingSlot={CHINA_RESERVE} linkFor={linkFor}
+        belowHero={rows => <FundAllocation holdings={rows} />}
+        frame={body => <>
+          <div className="rf-tabs" role="tablist" aria-label="组合复盘" ref={tabRow} onKeyDown={onKeyDown}>
+            {TABS.map(t => (
+              <button key={t.id} type="button" role="tab" id={t.id + '-tab'} className="rf-tab"
+                aria-selected={t.id === active} aria-controls={t.id} tabIndex={t.id === active ? 0 : -1} onClick={() => show(t.id)}>{t.label}</button>
+            ))}
+          </div>
+          {TABS.map(t => (
+            <div key={t.id} id={t.id} role="tabpanel" aria-labelledby={t.id + '-tab'} className="hf-tabpanel" hidden={t.id !== active}>
+              {opened.includes(t.id) && (t.id === 'ip-group-holdings' ? body : panels[t.id]())}
+            </div>
+          ))}
+        </>}>
+        {(rows, tools) => <OwnerSeats marks={marks} holdings={rows} linkFor={linkFor} tools={tools} />}
+      </ModelTrackingView>
+    </div>
   )
 }

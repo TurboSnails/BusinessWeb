@@ -4,7 +4,7 @@ import type { OwnerMarks } from '../ownerMarks'
 // 传 onThemePick 时，主题表的主题名和「按主题」环形图的图例可点，用来筛选上面的持仓表。
 import React, { useMemo, useState } from 'react'
 import { cnyPer } from '../../../utils/fx'
-import { basisCounts, buildSlices, COMPOSITION_VIEWS, valueRows, type CompositionView, type PriceInfo, type Slice } from '../composition'
+import { basisCounts, buildSlices, CASH_SLICE, COMPOSITION_VIEWS, OTHER_SLICE, valueRows, type CompositionView, type PriceInfo, type Slice } from '../composition'
 import { bpsToPercent, fenToYuan } from '../money'
 import { parseCapInput, readThemeCaps, writeThemeCaps } from '../themeCaps'
 import { selectThemeView, UNTAGGED } from '../themes'
@@ -13,6 +13,7 @@ import { isCalendarDaySymbol, priceSymbolOf, readingFromSeries, VOL_TIER_BOUNDS,
 import { DIVERSIFY_BENCHMARKS } from '../diversification'
 import { CompositionDonuts } from './CompositionDonuts'
 import { DiversificationCheck } from './DiversificationCheck'
+import { OwnerFold } from './OwnerFold'
 import { useFxTable, usePriceData } from './usePriceData'
 import { TableWrap } from '../../../components/ui'
 
@@ -185,7 +186,7 @@ export function ThemeRiskView({
         <table className="ip-table ip-theme-table ip-stack-table ip-compact-cards">
           <caption>
             按主题
-            {onThemePick && <span className="ip-caption-note">点主题名筛选上面的持仓</span>}
+            {onThemePick && <span className="ip-caption-note">点主题名只看这类持仓</span>}
           </caption>
           <thead>
             <tr>
@@ -289,11 +290,16 @@ export function ThemeRiskView({
     </>
   )
 
+  // 一句结论：最大的主题（不含现金）和超高波动档各占多少
+  const top = composition.slices.theme.filter(s => s.key !== CASH_SLICE && s.key !== OTHER_SLICE).sort((a, b) => b.share - a.share)[0]
+  const wild = composition.slices.vol.find(s => s.label === VOL_TIER_LABEL.high)
+  const volKnown = Object.values(vol.bySymbol).some(r => r.state === 'ok')
+  const note = pricesPending ? '正在载入收盘价…'
+    : !top ? '还没有可计算金额的持仓'
+      : `${top.label}占 ${top.pctText}%，${!volKnown ? '波动数据暂缺' : wild ? `${wild.label}波动档占 ${wild.pctText}%` : '没有超高波动的持仓'}`
+
   return (
-    <section className="ip-themes" aria-labelledby="ip-themes-title">
-      <h2 id="ip-themes-title" className="ip-h2">
-        仓位分布与风险
-      </h2>
+    <OwnerFold id="ip-themes-title" title="集中度" note={note} className="ip-themes">
       <div className="ip-composition" data-testid="ip-composition">
         <h3 className="ip-h3">持仓构成</h3>
         {pricesPending ? (
@@ -379,6 +385,6 @@ export function ThemeRiskView({
           分档只描述过去一年的价格起伏，不预测未来，也不是买卖建议。
         </p>
       </details>
-    </section>
+    </OwnerFold>
   )
 }

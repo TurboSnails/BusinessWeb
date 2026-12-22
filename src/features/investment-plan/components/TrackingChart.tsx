@@ -28,6 +28,7 @@ export function TrackingChart({
   format,
   tickFormat,
   label,
+  compact = false,
 }: {
   dates: string[]
   dateLabel?: (i: number) => string
@@ -38,6 +39,8 @@ export function TrackingChart({
   tickFormat: (v: number) => string
   /** 读屏用的整体描述 */
   label: string
+  /** 放在标题块里的矮版 */
+  compact?: boolean
 }): JSX.Element {
   const wrapRef = useRef<HTMLDivElement>(null)
   const tipRef = useRef<HTMLDivElement>(null)
@@ -64,8 +67,8 @@ export function TrackingChart({
   useEffect(() => setActive(null), [dates, lines])
 
   const W = width
-  const H = W < 560 ? 240 : 300
-  const PAD_L = W < 560 ? 52 : 64
+  const H = compact ? 176 : W < 560 ? 240 : 300
+  const PAD_L = compact ? 40 : W < 560 ? 52 : 64
   const plotW = W - PAD_L - PAD_R
   const plotH = H - PAD_T - PAD_B
   const last = dates.length - 1
@@ -87,11 +90,11 @@ export function TrackingChart({
     return {
       x,
       y,
-      yTicks: niceTicks(lo, hi),
+      yTicks: niceTicks(lo, hi, compact ? 3 : 4),
       paths: lines.map(l => ({ key: l.key, d: path(l.values) })),
       xTicks: timeTicks(dates, W < 480 ? 4 : 6),
     }
-  }, [lines, dates, W, PAD_L, plotW, plotH, last])
+  }, [lines, dates, W, PAD_L, plotW, plotH, last, compact])
 
   useLayoutEffect(() => {
     const tip = tipRef.current
@@ -165,7 +168,11 @@ export function TrackingChart({
               </text>
             </g>
           ))}
-          {geo.xTicks.map(t => (
+          {compact ? [0, last].slice(0, last > 0 ? 2 : 1).map(i => (
+            <text key={`x${i}`} className="ip-chart-tick" x={geo.x(i)} y={H - 8} textAnchor={last <= 0 ? 'middle' : i ? 'end' : 'start'} fontSize={FONT}>
+              {dates[i].slice(5)}
+            </text>
+          )) : geo.xTicks.map(t => (
             <text key={`x${t.index}`} className="ip-chart-tick" x={geo.x(t.index)} y={H - 8} textAnchor="middle" fontSize={FONT}>
               {t.label}
             </text>

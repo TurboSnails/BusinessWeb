@@ -1,12 +1,13 @@
-import { useEffect, useRef, useState } from 'react'
-import { savedScroll } from '../../../components/ScrollManager'
+import { useEffect, useState, type ReactNode } from 'react'
 import { useListReturn } from '../../../hooks/useListReturn'
 import { sumProfit, type ProfitRow } from '../ownerProfit'
 import { ProfitValue } from './ProfitValue'
-import { tone, usd } from './profitFormat'
+import { pct as profitPct, rfTone, usd } from './profitFormat'
 import type { OwnerMarks } from '../ownerMarks'
-import { Link, useLocation, useNavigationType } from 'react-router-dom'
-import { ArrowUpRight, Binoculars, ChevronDown, Search, X } from 'lucide-react'
+import { Link, useLocation } from 'react-router-dom'
+import { ArrowUpRight, Binoculars, ChevronDown, ChevronRight, Search, X } from 'lucide-react'
+import type { HoldingsTools } from './ModelTrackingView'
+import { OwnerFold } from './OwnerFold'
 import { CHINA_RESERVE, CHINA_OPTIONS, OBSERVATION_ROOM, OWNER_CAPITAL_USD, OWNER_CASH_USD, OWNER_CUTOFF, OWNER_LINES, OWNER_SLOTS, OWNER_TIER_LABEL } from '../ownerPortfolio'
 import { TIER_TARGET_PCT } from '../ownerKelly'
 import '../../../styles/owner-seats.css'
@@ -28,29 +29,30 @@ function seatMetrics(codes: string[], target: number, holdings: ProfitRow[]) {
   const direction = drift === null || pending ? undefined : drift > 0 ? '超配' : drift < 0 ? '低配' : '持平'
   const daily = complete ? sumProfit(rows, 'daily') : null
   const cumulative = complete ? sumProfit(rows, 'cumulative') : null
-  return { value, actualPct, drift, direction, daily, cumulative, pending }
+  return { value, weight, actualPct, drift, direction, daily, cumulative, pending }
 }
 
 type Metrics = ReturnType<typeof seatMetrics>
 
-function SeatMetrics({ label, target, metrics }: { label: string; target: number; metrics: Metrics }) {
+/** 仓位合计；只有一只证券时盈亏已在上一行，不再重复 */
+function SeatMetrics({ label, target, metrics, profit = true }: { label: string; target: number; metrics: Metrics; profit?: boolean }) {
   const { value, actualPct, drift, direction, daily, cumulative, pending } = metrics
   return (
-    <div className="owner-seats__metrics">
+    <div className="hf-seat-metrics">
       <dl aria-label={label + '市值与占比'}>
         <div><dt>当前市值</dt><dd>{value === null ? '—' : usd(value, 2)}</dd></div>
         <div><dt>实际占比</dt><dd>{actualPct === null ? '—' : actualPct + '%'}</dd></div>
       </dl>
-      <dl className="owner-seats__drift">
+      <dl>
         <dt>目标偏差</dt>
         <dd data-direction={direction}>
           {drift === null ? '—' : pending ? `−${target.toFixed(2)} 个百分点（已预留）` : `${direction} ${Math.abs(drift).toFixed(2)} 个百分点`}
         </dd>
       </dl>
-      {pending ? <p className="owner-seats__pending">未建仓，暂不计算盈亏</p> : (
-        <dl className="owner-seats__profit" aria-label={label + '盈亏'}>
-          <div><dt>当日盈亏</dt><dd className={tone(daily?.amount)}><ProfitValue profit={daily} /></dd></div>
-          <div><dt>累计盈亏</dt><dd className={tone(cumulative?.amount)}><ProfitValue profit={cumulative} /></dd></div>
+      {pending ? <p>未建仓，暂不计算盈亏</p> : profit && (
+        <dl aria-label={label + '盈亏'}>
+          <div><dt>当日盈亏</dt><dd className={rfTone(daily?.amount)}><ProfitValue profit={daily} /></dd></div>
+          <div><dt>累计盈亏</dt><dd className={rfTone(cumulative?.amount)}><ProfitValue profit={cumulative} /></dd></div>
         </dl>
       )}
     </div>
@@ -72,51 +74,80 @@ function difference(points: number): string {
   return (points > 0 ? '+' : points < 0 ? '−' : '') + Math.abs(points).toFixed(2)
 }
 
-function Allocation({ total }: { total: number | null }) {
+/** 资金分配：一条比例条加三项实际、目标、偏差与金额，放在深色块下面，不随标签切换 */
+export function FundAllocation({ holdings }: { holdings: ProfitRow[] }) {
+  const metrics = OWNER_SLOTS.map(slot => seatMetrics(slot.lines.map(l => l.code), slot.target, holdings))
+  const total = metrics.length && metrics.every(m => m.value !== null)
+    ? metrics.reduce((sum, m) => sum + m.value!, cash) : null
   const allocation = [
     { label: '已投入', amount: total === null ? null : total - cash, target: investedTarget },
     { label: '中概股预留', amount: CHINA_RESERVE.budgetUsd, target: CHINA_RESERVE.target },
     { label: '可用现金', amount: freeCash, target: freeTarget },
   ]
   return (
-    <div className="seats-funds">
-      {total !== null && total > 0 && <svg className="seats-funds__bar" aria-hidden="true">
+    <div className="hf-funds" role="group" aria-label="资金分配">
+      {total !== null && total > 0 && <svg className="hf-funds__bar" aria-hidden="true">
         {allocation.map(({ label, amount }, i) => {
-          const prior = allocation.slice(0,i).reduce((sum, a) => sum + (a.amount ?? 0), 0)
+          const prior = allocation.slice(0, i).reduce((sum, a) => sum + (a.amount ?? 0), 0)
           return <rect key={label} x={prior / total * 100 + '%'} width={(amount ?? 0) / total * 100 + '%'} height="100%" />
         })}
       </svg>}
-      <table className="owner-seats__allocation" aria-label="资金分配">
-        <thead><tr><th scope="col">资金分配</th><th scope="col">实际</th><th scope="col">目标</th><th scope="col">偏差<small>（百分点）</small></th></tr></thead>
-        <tbody>{allocation.map(({ label, amount, target }) => {
-          const actual = total && amount !== null ? (amount / total * 100).toFixed(2) : null
-          return <tr key={label}>
-            <th scope="row">{label}<span>{amount === null ? '—' : usd(amount, 2)}</span></th>
-            <td>{actual === null ? '—' : actual + '%'}</td>
-            <td>{target}%</td>
-            <td>{actual === null ? '—' : difference(Number(actual) - target)}</td>
-          </tr>
-        })}</tbody>
-      </table>
+      <dl>{allocation.map(({ label, amount, target }) => {
+        const actual = total && amount !== null ? (amount / total * 100).toFixed(2) : null
+        return <div key={label}>
+          <dt>{label}</dt>
+          <dd>
+            <b>{actual === null ? '—' : actual + '%'}</b>
+            <span>目标 {target}% · 偏差 {actual === null ? '—' : difference(Number(actual) - target) + ' 个百分点'} · {amount === null ? '—' : usd(amount, 2)}</span>
+          </dd>
+        </div>
+      })}</dl>
     </div>
   )
 }
 
-function Contribution({ metrics, peak }: { metrics: Metrics; peak: number }) {
-  const amount = metrics.daily?.amount
-  const width = amount && peak ? Math.abs(amount) / peak * 50 : 0
-  return <span className={'owner-seats__amount ' + (tone(amount) ?? '')}>
-    <span className="owner-seats__period">当日</span>
-    {amount == null ? '—' : (amount > 0 ? '+' : '') + usd(amount, 2)}
-    <svg className="owner-seats__bar" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true">
-      <rect x="0" y="2" width="100" height="4" rx="2" fill="var(--text-secondary)" opacity=".12" />
-      <rect x={amount && amount < 0 ? 50 - width : 50} y="2" width={width} height="4" rx="2" fill="currentColor" />
-      <path d="M50 0V8" stroke="var(--text-secondary)" />
+/** 占比条：细线是实际占比，竖线是目标 */
+function WeightLine({ actual, target, scale }: { actual: number | null; target: number; scale: number }) {
+  const at = (n: number) => Math.min(100, n / scale * 100) + '%'
+  return (
+    <svg className="hf-weight" aria-hidden="true">
+      <rect className="hf-weight__track" y="4" width="100%" height="2" />
+      {actual !== null && <rect className="hf-weight__fill" y="4" width={at(actual)} height="2" />}
+      <rect className="hf-weight__mark" x={at(target)} width="1.5" height="10" />
     </svg>
-  </span>
+  )
 }
 
-const seatOrders = { contribution: '按贡献', drift: '按偏差', tier: '按档位' }
+const DRIFT_ALERT_PTS = 1.5
+const points = (n: number) => difference(n * 100)
+
+/** 展开后每只证券一行：股数、成本 / 现价、市值、占比与目标、当日、累计、贡献 */
+function SecurityRow({ line, row, marks, linkFor }: {
+  line: (typeof OWNER_LINES)[number]; row?: ProfitRow; marks?: OwnerMarks; linkFor: Lookup
+}) {
+  const price = row?.price ?? marks?.prices[line.code] ?? null
+  const weight = row?.weight == null ? null : row.weight * 100
+  const drift = weight === null ? 0 : weight - line.target
+  return (
+    <div className="hf-security">
+      <div className="hf-security__name">{asset(linkFor, line.code, line.code)}<small>{line.name} · {line.theme}</small></div>
+      <dl>
+        <div><dt>股数</dt><dd>{line.shares} {line.kind === 'silver' ? '份' : '股'}</dd></div>
+        <div><dt>成本 / 现价</dt><dd>${line.price} / {price === null ? '—' : usd(price, 2)}</dd></div>
+        <div><dt>市值</dt><dd>{row?.value == null ? '—' : usd(row.value, 2)}</dd></div>
+        <div><dt>占比 / 目标</dt><dd>{weight === null ? '—' : weight.toFixed(1) + '%'} / {line.target}%{Math.abs(drift) >= DRIFT_ALERT_PTS && <span className="is-drift"> {drift > 0 ? '↑' : '↓'}{Math.abs(drift).toFixed(1)}</span>}</dd></div>
+        <div><dt>当日盈亏</dt><dd className={rfTone(row?.daily?.amount)}><ProfitValue profit={row?.daily ?? null} /></dd></div>
+        <div><dt>累计盈亏</dt><dd className={rfTone(row?.cumulative?.amount)}><ProfitValue profit={row?.cumulative ?? null} /></dd></div>
+        <div><dt>贡献（百分点）</dt><dd>{row?.contrib == null ? '—' : points(row.contrib)}</dd></div>
+      </dl>
+    </div>
+  )
+}
+
+const CN = ['零', '一', '两', '三', '四', '五', '六', '七', '八', '九', '十']
+const cn = (n: number) => CN[n] ?? n + ' '
+
+const seatOrders = { tier: '按档位', contribution: '按当日贡献', drift: '按偏离' }
 type SeatOrder = keyof typeof seatOrders
 const outcomes = ['全部', '盈利', '亏损', '持平', '待报价', '待选'] as const
 type Outcome = typeof outcomes[number]
@@ -126,18 +157,40 @@ function outcome(metrics: Metrics): Outcome {
   return amount > 0 ? '盈利' : amount < 0 ? '亏损' : '持平'
 }
 
-export function OwnerSeats({ linkFor, marks, holdings }: { linkFor: Lookup; marks?: OwnerMarks; holdings: ProfitRow[] }) {
-  const list = useListReturn<{ order: SeatOrder; filter: Outcome; query: string; open: string[] }, HTMLOListElement>()
-  const [order, setOrder] = useState<SeatOrder>(list.view?.order ?? 'contribution')
+type SeatView = { order: SeatOrder; filter: Outcome; query: string; open: string[]; full?: boolean }
+
+export function OwnerSeats({ linkFor, marks, holdings, tools }: { linkFor: Lookup; marks?: OwnerMarks; holdings: ProfitRow[]; tools?: HoldingsTools }) {
+  const list = useListReturn<SeatView, HTMLDivElement>()
+  const [order, setOrder] = useState<SeatOrder>(list.view?.order ?? 'tier')
   const [filter, setFilter] = useState<Outcome>(list.view?.filter ?? '全部')
   const [query, setQuery] = useState(list.view?.query ?? '')
+  const [open, setOpen] = useState<string[]>(list.view?.open ?? [])
+  const [full, setFull] = useState(list.view?.full ?? false)
+  const [more, setMore] = useState(false)
+  const { hash, key: visit } = useLocation()
+  const theme = tools?.theme ?? null
+  // 直接链到筛选栏时把它展开；从风险标签带着主题过来时只看结果，不用再展开
+  useEffect(() => {
+    if (hash === '#ip-holdings-filter' && !theme) setMore(true)
+    // 只在进入锚点时响应一次
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hash, visit])
+
   const byTier = order === 'tier'
   const seats = OWNER_SLOTS.map(slot => ({
     slot, metrics: seatMetrics(slot.lines.map(l => l.code), slot.target, holdings),
   }))
-  const total = seats.length && seats.every(s => s.metrics.value !== null)
-    ? seats.reduce((sum, s) => sum + s.metrics.value!, cash) : null
-  const peak = Math.max(0, ...seats.map(s => Math.abs(s.metrics.daily?.amount ?? 0)))
+  const scale = Math.max(CHINA_RESERVE.target, 1, ...seats.map(s => Math.max(s.slot.target, Number(s.metrics.actualPct ?? 0)))) * 1.14
+  // 每档合计按全部仓位算，不随筛选变化
+  const tiers = [...new Set([...OWNER_SLOTS.map(s => s.tier), CHINA_RESERVE.tier])].sort().map(tier => {
+    const own = seats.filter(s => s.slot.tier === tier)
+    const known = own.length > 0 && own.every(s => s.metrics.weight !== null)
+    return {
+      tier, slots: own.length, securities: own.reduce((n, s) => n + s.slot.lines.length, 0),
+      target: Number(own.reduce((n, s) => n + s.slot.target, 0).toFixed(2)),
+      weight: known ? own.reduce((n, s) => n + s.metrics.weight!, 0) * 100 : null,
+    }
+  })
   seats.sort((a, b) => {
     if (byTier) return a.slot.tier - b.slot.tier
     if (order === 'drift') {
@@ -149,151 +202,188 @@ export function OwnerSeats({ linkFor, marks, holdings }: { linkFor: Lookup; mark
     return right.amount - left.amount
   })
   const key = query.trim().toUpperCase()
-  const visible = seats.filter(({slot, metrics}) =>
+  const tier = tools?.tier ?? null
+  const visible = seats.filter(({ slot, metrics }) =>
+    (!theme || slot.theme === theme) && (tier === null || slot.tier === tier) &&
     (filter === '全部' || outcome(metrics) === filter) &&
     [slot.label, ...slot.lines.flatMap(l => [l.code, l.name])].some(text => text.toUpperCase().includes(key)))
-  const reserveVisible = (filter === '全部' || filter === '待选') &&
+  const reserveVisible = (!theme || theme === '现金') && (tier === null || tier === CHINA_RESERVE.tier) && (filter === '全部' || filter === '待选') &&
     [CHINA_RESERVE.label, ...CHINA_OPTIONS.flatMap(c => [c.code, c.name])].some(text => text.toUpperCase().includes(key))
+  const found = visible.length + Number(reserveVisible)
+  const reset = () => { setQuery(''); setFilter('全部'); tools?.clear() }
+  const toggle = (label: string) => setOpen(all => all.includes(label) ? all.filter(l => l !== label) : [...all, label])
+  // 展开状态放在组件里：换排序会重排分组，靠浏览器自己记会丢
+  const fold = (label: string) => ({
+    'data-seat': label, open: open.includes(label),
+    onToggle: (e: { currentTarget: HTMLDetailsElement }) => { if (e.currentTarget.open !== open.includes(label)) toggle(label) },
+  })
+  const summary = (label: string) => ({
+    className: 'hf-seat summary-plain',
+    onClick: (e: { preventDefault: () => void }) => { e.preventDefault(); toggle(label) },
+  })
+
+  const items: { tier: number; node: ReactNode }[] = visible.map(({ slot: s, metrics }) => ({ tier: s.tier, node: (
+    <li key={s.label} data-tier={s.tier}>
+      <details {...fold(s.label)}>
+        <summary {...summary(s.label)}>
+          <span className="hf-seat__name"><strong>{s.label}</strong><small>{s.members.map(m => m.code).join(' · ')}</small></span>
+          <span className="hf-seat__weight">
+            <WeightLine actual={metrics.actualPct === null ? null : Number(metrics.actualPct)} target={s.target} scale={scale} />
+            <small>{metrics.actualPct === null ? '—' : metrics.actualPct + '%'} · 目标 {s.target}% · 偏离 {metrics.drift === null ? '—' : difference(metrics.drift)}</small>
+          </span>
+          <span className={'hf-seat__day ' + rfTone(metrics.daily?.amount)}>
+            <small>当日</small>{metrics.daily ? (metrics.daily.amount > 0 ? '+' : '') + usd(metrics.daily.amount, 2) : '—'}
+          </span>
+          <span className={'hf-seat__total ' + rfTone(metrics.cumulative?.amount)}>
+            <small>累计{metrics.cumulative && ' ' + profitPct(metrics.cumulative.rate, 2)}</small>{metrics.cumulative ? (metrics.cumulative.amount > 0 ? '+' : '') + usd(metrics.cumulative.amount, 2) : '—'}
+          </span>
+          <ChevronRight className="rf-chevron" aria-hidden="true" size={16} />
+        </summary>
+        <div className="hf-detail">
+          {s.lines.map(l => <SecurityRow key={l.code} line={l} row={holdings.find(r => r.code === l.code)} marks={marks} linkFor={linkFor} />)}
+          <div className="hf-detail__plan">
+            <small>{OWNER_TIER_LABEL[s.tier]}</small>
+            <b>目标 {s.target}%</b>
+            {s.members.map(m => <span key={m.code}>{m.code}{m.portion < 100 && ' ' + m.portion + '%'}</span>)}
+            <span>预算 {money(OWNER_CAPITAL_USD * s.target / 100)}</span>
+            {s.lines.length > 1 && <span>{s.lines.map(l => l.code + ' ' + money(OWNER_CAPITAL_USD * l.target / 100)).join(' · ')}</span>}
+          </div>
+          <SeatMetrics label={s.label} target={s.target} metrics={metrics} profit={s.lines.length > 1} />
+          {s.manualTier != null && s.halfKelly === 0 && <p>手动保留{OWNER_TIER_LABEL[s.tier]} · 模型值 {pct(s.halfKelly)}</p>}
+          {s.label === '白银' && <p>观察金银比反转，提前布局降息周期。</p>}
+        </div>
+      </details>
+    </li>
+  ) }))
+  if (reserveVisible) items.push({ tier: CHINA_RESERVE.tier, node: (
+    <li key={CHINA_RESERVE.label} data-tier={CHINA_RESERVE.tier}>
+      <details {...fold(CHINA_RESERVE.label)}>
+        <summary {...summary(CHINA_RESERVE.label)}>
+          <span className="hf-seat__name"><strong>{CHINA_RESERVE.label}</strong><small>四选一 · 待选</small></span>
+          <span className="hf-seat__weight">
+            <WeightLine actual={0} target={CHINA_RESERVE.target} scale={scale} />
+            <small>0.00% · 目标 {CHINA_RESERVE.target}% · 偏离 {difference(-CHINA_RESERVE.target)}</small>
+          </span>
+          <span className="hf-seat__day">已预留</span>
+          <span className="hf-seat__total">{money(CHINA_RESERVE.budgetUsd)}<small>未建仓</small></span>
+          <ChevronRight className="rf-chevron" aria-hidden="true" size={16} />
+        </summary>
+        <div className="hf-detail">
+          <div className="hf-detail__plan">
+            <small>{OWNER_TIER_LABEL[CHINA_RESERVE.tier]}</small>
+            <b>预留 {CHINA_RESERVE.target}%</b>
+            {CHINA_OPTIONS.map(c => <Link key={c.code} to={'/research-notes/' + c.market + '/' + c.code}>{c.name}</Link>)}
+          </div>
+          <SeatMetrics label={CHINA_RESERVE.label} target={CHINA_RESERVE.target} metrics={seatMetrics([], CHINA_RESERVE.target, holdings)} />
+          <p>四选一 · 待选，预留 {money(CHINA_RESERVE.budgetUsd)} 计入现金。</p>
+        </div>
+      </details>
+    </li>
+  ) })
+
+  const narrowed = filter !== '全部' || key !== ''
   return (
-    <section className="owner-seats" aria-label="模拟持仓分组">
-      <Allocation total={total} />
-      <div className="owner-seats__head">
-        <h3>当日盈亏贡献</h3>
-        <div role="group" aria-label="仓位排序">
-          {(Object.keys(seatOrders) as SeatOrder[]).map(k =>
-            <button key={k} type="button" aria-pressed={order === k} onClick={() => setOrder(k)}>{seatOrders[k]}</button>)}
+    <section className="rf-section hf-holdings" aria-labelledby="ip-holdings-title">
+      <div className="rf-head">
+        <h2 id="ip-holdings-title" className="rf-h2">{cn(OWNER_SLOTS.length + 1)}个仓位，{cn(OWNER_LINES.length)}只证券</h2>
+        <div className="rf-seg">
+          {full
+            ? <button type="button" onClick={() => setFull(false)}>返回仓位列表</button>
+            : <div className="rf-seg" role="group" aria-label="仓位排序">
+                {(Object.keys(seatOrders) as SeatOrder[]).map(k =>
+                  <button key={k} type="button" aria-pressed={order === k} onClick={() => setOrder(k)}>{seatOrders[k]}</button>)}
+              </div>}
+          <button type="button" className="hf-more" aria-expanded={more} aria-controls="ip-holdings-more" onClick={() => setMore(v => !v)}>
+            更多 <ChevronDown aria-hidden="true" size={14} />
+          </button>
         </div>
       </div>
-      <p className="owner-seats__guide">
-        {marks?.hasMark && <time>报价日 {marks.asOf.slice(0,10)} · </time>}
-        {OWNER_SLOTS.length + 1} 个仓位 · {OWNER_LINES.length} 只证券 · 1 个待选
-        {order === 'drift' && ' · 按实际与目标的偏差绝对值排序，单位为百分点'}
-      </p>
-      <div className="seats-toolbar">
-        <div role="group" aria-label="按当日盈亏筛选仓位">
-          {outcomes.map(label => {
-            const count = label === '全部' ? seats.length + 1 : label === '待选' ? 1 :
-              seats.filter(({ metrics }) => outcome(metrics) === label).length
-            return (count > 0 || filter === label) && <button key={label} type="button" data-outcome={label}
-              aria-pressed={filter === label} onClick={() => setFilter(label)}>{label} {count}</button>
-          })}
-        </div>
-        <div className="seats-search"><Search aria-hidden="true" size={16} />
-          <input type="search" placeholder="仓位、代码或公司" aria-label="搜索模拟持仓" value={query}
-            onChange={e => setQuery(e.target.value)} onKeyDown={e => { if (e.key === 'Escape') setQuery('') }} />
-          {query && <button type="button" aria-label="清空仓位搜索" onClick={() => setQuery('')}><X size={16} /></button>}
-        </div>
-      </div>
-      <div className="owner-seats__columns" aria-hidden="true">
-        <span>仓位</span><span>{byTier ? '档位 / 目标' : order === 'drift' ? '偏差 / 目标' : '实际 / 目标'}</span><span className="owner-seats__wide">当日盈亏</span><span className="owner-seats__wide">累计盈亏</span>
-        <span className="owner-seats__compact">盈亏（美元）</span>
-      </div>
-      <ol className="owner-seats__grid" aria-label="当日盈亏贡献" ref={list.root} onClickCapture={e => {
-        const open = [...e.currentTarget.querySelectorAll<HTMLDetailsElement>('details[open]')].map(el => el.dataset.seat!)
-        list.remember(e, { order, filter, query, open })
-      }}>
-        {visible.map(({ slot: s, metrics }) => (
-          <li key={s.label} data-tier={s.tier}>
-            <details data-seat={s.label} open={list.view?.open.includes(s.label)}>
-              <summary className="summary-plain">
-                <span><strong>{s.label}</strong><small>{s.members.map(m => m.code).join(' · ')}</small></span>
-                <span>{byTier ? OWNER_TIER_LABEL[s.tier] : metrics.drift === null ? '—' : order === 'drift' ? difference(metrics.drift) : metrics.actualPct + '%'} <small>目标 {s.target}%</small></span>
-                <Contribution metrics={metrics} peak={peak} />
-                <span className={'owner-seats__long ' + (tone(metrics.cumulative?.amount) ?? '')}>
-                  <span className="owner-seats__period">累计</span><ProfitValue profit={metrics.cumulative} />
-                </span>
-                <ChevronDown aria-hidden="true" size={16} />
-              </summary>
-              <div className="owner-seats__detail">
-                <div>
-                  <div className="owner-seats__row">
-                    <strong>{s.label}</strong>
-                    <small>{OWNER_TIER_LABEL[s.tier]}</small>
-                    <b>目标 {s.target}%</b>
-                  </div>
-                  <div className="owner-seats__row">
-                    {s.members.map(m => <span key={m.code}>{asset(linkFor, m.code, m.code)}{m.portion < 100 && ' ' + m.portion + '%'}</span>)}
-                    <span className="owner-seats__budget">预算 {money(OWNER_CAPITAL_USD * s.target / 100)}</span>
-                  </div>
-                  {s.lines.length > 1 && <p>{s.lines.map(l => l.code + ' ' + money(OWNER_CAPITAL_USD * l.target / 100)).join(' · ')}</p>}
-                  {marks && s.lines.map(l => (
-                    <p className="owner-seats__mark" key={l.code}>
-                      <span>{s.lines.length > 1 && l.code + ' · '}{l.shares} {l.kind === 'silver' ? '份' : '股'}</span>
-                      <span>报价 ${marks.prices[l.code].toFixed(2)}</span>
-                    </p>
-                  ))}
-                  {s.manualTier != null && s.halfKelly === 0 && <p>手动保留{OWNER_TIER_LABEL[s.tier]} · 模型值 {pct(s.halfKelly)}</p>}
-                  {s.label === '白银' && <p>观察金银比反转，提前布局降息周期。</p>}
-                </div>
-                <SeatMetrics label={s.label} target={s.target} metrics={metrics} />
+      <div id="ip-holdings-filter" className="hf-filter" tabIndex={-1} role="group" aria-label="筛选与显示方式">
+        <div id="ip-holdings-more" className="hf-panel" hidden={!more}>
+          {!full && <>
+            <div className="hf-panel__row">
+              <span aria-hidden="true">当日盈亏</span>
+              <div className="rf-seg" role="group" aria-label="按当日盈亏筛选仓位">
+                {outcomes.map(label => {
+                  const count = label === '全部' ? seats.length + 1 : label === '待选' ? 1 :
+                    seats.filter(({ metrics }) => outcome(metrics) === label).length
+                  return (count > 0 || filter === label) && <button key={label} type="button"
+                    aria-pressed={filter === label} onClick={() => setFilter(label)}>{label} {count}</button>
+                })}
               </div>
-            </details>
-          </li>
-        ))}
-        {reserveVisible && <li className="owner-seats__china" data-tier={CHINA_RESERVE.tier}>
-          <details data-seat={CHINA_RESERVE.label} open={list.view?.open.includes(CHINA_RESERVE.label)}>
-            <summary className="summary-plain">
-              <span><strong>中概股</strong><small>四选一 · 待选</small></span>
-              <span>{byTier ? OWNER_TIER_LABEL[CHINA_RESERVE.tier] : order === 'drift' ? '待选' : '0.00%'}<small>目标 {CHINA_RESERVE.target}%</small></span>
-              <span>已预留<small>{money(CHINA_RESERVE.budgetUsd)}</small></span>
-              <span className="owner-seats__long">未建仓</span>
-              <ChevronDown aria-hidden="true" size={16} />
-            </summary>
-            <div className="owner-seats__detail">
-              <div>
-                <div className="owner-seats__row"><strong>{CHINA_RESERVE.label}</strong><small>{OWNER_TIER_LABEL[CHINA_RESERVE.tier]}</small><b>预留 {CHINA_RESERVE.target}%</b></div>
-                <div className="owner-seats__row">
-                  {CHINA_OPTIONS.map(c => <Link key={c.code} to={'/research-notes/' + c.market + '/' + c.code}>{c.name}</Link>)}
-                </div>
-                <p>四选一 · 待选，预留 {money(CHINA_RESERVE.budgetUsd)} 计入现金。</p>
-              </div>
-              <SeatMetrics label={CHINA_RESERVE.label} target={CHINA_RESERVE.target} metrics={seatMetrics([], CHINA_RESERVE.target, holdings)} />
             </div>
-          </details>
-        </li>}
-      </ol>
-      {!visible.length && !reserveVisible && <p role="status" className="seats-empty">未找到匹配的仓位。
-        <button type="button" onClick={() => { setQuery(''); setFilter('全部') }}>重置筛选</button>
+            <div className="hf-panel__row">
+              <span aria-hidden="true">搜索</span>
+              <div className="hf-search"><Search aria-hidden="true" size={16} />
+                <input type="search" placeholder="仓位、代码或公司" aria-label="搜索模拟持仓" value={query}
+                  onChange={e => setQuery(e.target.value)} onKeyDown={e => { if (e.key === 'Escape') setQuery('') }} />
+                {query && <button type="button" aria-label="清空仓位搜索" onClick={() => setQuery('')}><X size={16} /></button>}
+              </div>
+            </div>
+          </>}
+          {tools && <>
+            {tools.filters}
+            <div className="hf-panel__row">
+              <span aria-hidden="true">显示</span>
+              <div className="rf-seg" role="group" aria-label="持仓显示方式">
+                <button type="button" aria-pressed={!full} onClick={() => setFull(false)}>仓位列表</button>
+                <button type="button" aria-pressed={full} onClick={() => setFull(true)}>完整表格</button>
+              </div>
+            </div>
+          </>}
+        </div>
+        {tools?.status}
+        {!full && narrowed && found > 0 && <div className="hf-status">
+          <p>{filter !== '全部' && filter}{filter !== '全部' && key && ' · '}{key && `搜索「${query.trim()}」`}：{found} 个仓位</p>
+          <button type="button" onClick={reset}>重置筛选</button>
+        </div>}
+      </div>
+      <div role="group" aria-label={full ? '持仓完整表格' : '仓位列表'} ref={list.root}
+        onClickCapture={e => list.remember(e, { order, filter, query, open, full })}>
+        {full ? tools?.table : byTier
+          ? tiers.filter(t => items.some(i => i.tier === t.tier)).map(t => {
+              const drift = t.weight === null ? 0 : t.weight - t.target
+              return <div key={t.tier} className="hf-tier">
+                <div className="hf-tier__head">
+                  <h3>{OWNER_TIER_LABEL[t.tier]}<small>{t.slots} 仓 · {t.securities} 只证券</small></h3>
+                  <span>
+                    合计 {t.weight === null ? '—' : t.weight.toFixed(1) + '%'} · 目标 {t.target}%
+                    {Math.abs(drift) >= 0.5 && <span className={Math.abs(drift) >= DRIFT_ALERT_PTS ? 'is-drift' : undefined}>（{drift > 0 ? '+' : '−'}{Math.abs(drift).toFixed(1)}）</span>}
+                    {t.tier === CHINA_RESERVE.tier && `，另预留${CHINA_RESERVE.label} ${CHINA_RESERVE.target}%`}
+                  </span>
+                </div>
+                <ol>{items.filter(i => i.tier === t.tier).map(i => i.node)}</ol>
+              </div>
+            })
+          : <ol>{items.map(i => i.node)}</ol>}
+      </div>
+      {!full && found === 0 && <p role="status" className="hf-empty">未找到匹配的仓位。
+        <button type="button" onClick={reset}>重置筛选</button>
       </p>}
-      {marks && <p className="owner-seats__quotes">美元报价可能延迟，页面打开时每分钟检查更新。</p>}
-      <details className="owner-seats__method">
+      {!full && <p className="rf-sub hf-guide">
+        点开任一仓位看股数、成本、市值和贡献。竖线是目标占比，偏离单位为百分点。
+        {marks?.hasMark && <>报价日 <time>{marks.asOf.slice(0, 10)}</time>。</>}
+        {marks && '美元报价可能延迟，页面打开时每分钟检查更新。'}主题筛选、搜索和完整表格在「更多」里。
+      </p>}
+      <details className="ip-note">
         <summary>仓位目标与计算口径</summary>
-        <p>每仓目标 · {Array.from(new Set([...OWNER_SLOTS.map(s => s.tier), CHINA_RESERVE.tier])).sort().map(t => OWNER_TIER_LABEL[t] + ' ' + TIER_TARGET_PCT[t] + '%').join('　')}</p>
-        <p className="owner-seats__note">同档每仓预算相同，代码旁的比例为组内分配。实际占比按各仓当前市值除以组合总市值计算，组合总市值含全部现金。目标偏差为实际占比减去目标占比，单位为百分点。各项占比独立四舍五入，合计可能略有出入。模拟持仓成本 <b>{money(OWNER_CAPITAL_USD - cash)}</b>，现金 <b>{money(cash)}</b>。扣除中概股预留后，可用现金 <b>{money(freeCash)}</b>，占本金 {(freeCash / OWNER_CAPITAL_USD * 100).toFixed(2)}%。</p>
+        <p>每仓目标 · {tiers.map(({ tier: t }) => OWNER_TIER_LABEL[t] + ' ' + TIER_TARGET_PCT[t] + '%').join('　')}</p>
+        <p>同档每仓预算相同，代码旁的比例为组内分配。实际占比按各仓当前市值除以组合总市值计算，组合总市值含全部现金。目标偏差为实际占比减去目标占比，单位为百分点。各项占比独立四舍五入，合计可能略有出入。模拟持仓成本 <b>{money(OWNER_CAPITAL_USD - cash)}</b>，现金 <b>{money(cash)}</b>。扣除中概股预留后，可用现金 <b>{money(freeCash)}</b>，占本金 {(freeCash / OWNER_CAPITAL_USD * 100).toFixed(2)}%。</p>
       </details>
     </section>
   )
 }
 
 export function OwnerKellyDetails() {
-  const { hash, key, pathname, search } = useLocation()
-  const navigation = useNavigationType()
-  const panel = useRef<HTMLDetailsElement>(null)
-  const linked = hash === '#ip-kelly'
-  useEffect(() => {
-    const el = panel.current
-    if (!linked || !el || typeof ResizeObserver === 'undefined') return
-    if (navigation === 'POP' && savedScroll(key, pathname + search) !== null) return
-    // 上方的估值表、压力测试异步填入后，保持测算表在目录下方。用户接手即停止。
-    const observer = new ResizeObserver(() => {
-      if (el.open && window.location.hash === hash) el.scrollIntoView({ block: 'start', behavior: 'instant' })
-    })
-    const events = ['wheel', 'touchstart', 'keydown', 'pointerdown']
-    function stop() {
-      observer.disconnect()
-      window.clearTimeout(timer)
-      for (const event of events) window.removeEventListener(event, stop)
-    }
-    const timer = window.setTimeout(stop, 3000)
-    for (const event of events) window.addEventListener(event, stop, { passive: true })
-    observer.observe(document.body)
-    return stop
-  }, [linked, hash, key, pathname, search, navigation])
+  const { hash } = useLocation()
+  const values = OWNER_SLOTS.map(s => s.halfKelly * 100)
   return (
-    <details ref={panel} id="ip-kelly" open={linked || undefined} className="owner-seats__method">
-      <summary>查看各仓胜率、盈亏比与半凯利计算</summary>
+    <OwnerFold id="ip-kelly-title" detailsId="ip-kelly" title="半凯利测算" defaultOpen={hash === '#ip-kelly'}
+      note={values.length
+        ? `${values.length} 个仓位的原始半凯利在 ${Math.min(...values).toFixed(1)}%–${Math.max(...values).toFixed(1)}%，用来分档；附各仓胜率与盈亏比`
+        : '还没有可测算的仓位'}>
       <p>截至 {OWNER_CUTOFF}，最多取 156 个完整周。按复权收盘价计算周收益，排除平周。定制芯片和 AI 云按组内目标比例合成每周收益，每组只算一次。</p>
-      <div className="owner-seats__scroll">
+      <div className="hf-scroll">
         <table className="ip-table" aria-label="各仓凯利测算">
           <thead><tr><th>仓位</th><th>上涨周 / 样本</th><th>周胜率</th><th>平均涨幅</th><th>平均跌幅</th><th>盈亏比</th><th>原始半凯利</th><th>档位</th><th>每仓目标</th></tr></thead>
           <tbody>{OWNER_SLOTS.map(s => <tr key={s.label}>
@@ -305,15 +395,16 @@ export function OwnerKellyDetails() {
       <p>盈亏比 b = 平均涨幅 ÷ 平均跌幅。周胜率 p = 上涨周数 ÷ 有涨跌的周数。半凯利按 max(0, p − (1 − p) ÷ b) ÷ 2 估算。历史周频统计仅用于模拟，未来胜率未知，未计交易费用及税费。</p>
       <p>半凯利用于分档。每档目标按资金计划统一设定，可能高于或低于半凯利测算值。CBRS 的 30 周样本对应模型值为零，按指定第一档配置。定制芯片和中概股指定为第二档，中概股选定前只预留现金。</p>
       <p>数据来自 Yahoo Finance 复权日线。CBRS、MRVL 本次未取得腾讯交叉核对数据。仓位控制中的情景试算独立于本次模拟。</p>
-    </details>
+    </OwnerFold>
   )
 }
 
 export function ObservationRoom({ linkFor }: { linkFor: Lookup }) {
   return (
-    <aside id="ip-watch" className="owner-seats__watch" aria-label="观察室">
-      <div><Binoculars size={17} aria-hidden="true" /><strong>观察室</strong><small>不计入仓位、收益和风险</small></div>
-      <div>{OBSERVATION_ROOM.map(l => <span key={l.code}>{asset(linkFor, l.code, l.code + ' ' + l.name)}<ArrowUpRight size={13} aria-hidden="true" /></span>)}</div>
-    </aside>
+    <OwnerFold id="ip-watch-title" detailsId="ip-watch" title="观察室" icon={<Binoculars size={17} aria-hidden="true" />} note={`${OBSERVATION_ROOM.length} 只在看，不计入仓位、收益和风险`}>
+      <aside className="hf-watch" aria-label="观察室">
+        {OBSERVATION_ROOM.map(l => <span key={l.code}>{asset(linkFor, l.code, l.code + ' ' + l.name)}<ArrowUpRight size={13} aria-hidden="true" /></span>)}
+      </aside>
+    </OwnerFold>
   )
 }

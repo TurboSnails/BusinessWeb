@@ -1,0 +1,170 @@
+/* /invest/my-plan「我的持仓」专用。这里只管布局；颜色、圆角、字号走 refine.css 的变量和 rf-* 类。
+   refine.css 暂时没有的几个颜色集中在 .hf 开头，换外观时改这一处。 */
+.hf {
+  --hf-invested: var(--rf-pine);
+  --hf-reserved: #B9A78C;
+  --hf-cash: #DCD3C6;
+  --hf-on-hero: #F6F2EA;
+  --hf-on-hero-quiet: #BFD0C8;
+  --hf-hero-rule: rgb(255 255 255 / 15%);
+  --hf-chart-qqq: #E7A07F;
+  --hf-chart-spy: #9FB6AC;
+}
+.investment-plan.ip-public > :is(.hf, .hf-top) { width: 100%; max-width: none; }
+.hf-top > div { flex: 1 1 20em; min-width: 0; }
+.hf :is(p, dl, dd, ol) { margin: 0; }
+.hf ol { padding: 0; list-style: none; }
+.hf :is(h2, h3, summary, [tabindex="-1"]) { scroll-margin-top: calc(var(--header-offset) + 16px); }
+.hf [tabindex="-1"]:focus { outline: none; }
+.hf summary { cursor: pointer; list-style: none; }
+.hf summary::-webkit-details-marker { display: none; }
+.hf .rf-chevron { flex: none; }
+.hf em { font-style: normal; }
+
+/* 重点块 */
+.hf-hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 28px; align-items: center; }
+.hf-hero__grid > * { min-width: 0; }
+.hf-hero .rf-hero__big { display: block; margin-top: 2px; }
+.hf-hero .rf-pair { grid-template-columns: repeat(3, auto); margin-top: 14px; }
+.hf-hero .rf-pair strong { display: block; font-size: 19px; font-weight: 600; white-space: nowrap; }
+.hf-hero .rf-pair em { display: block; font-size: 14px; }
+.hf .hf-hero__basis { margin-top: 12px; font-size: 12.5px; }
+.hf .hf-hero__warn { margin-top: 6px; padding-left: 10px; border-left: 2px solid currentColor; font-size: 13px; font-weight: 600; }
+.hf-hero__kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 16px; }
+.hf-hero__kpis strong { display: block; font-size: 16px; font-weight: 600; }
+.hf-hero__more { margin-top: 10px; }
+.hf-hero__more > summary { display: inline-flex; align-items: center; gap: 4px; min-height: 36px; color: var(--hf-on-hero-quiet); font-size: 13px; }
+.hf-hero__more > p { max-width: 62em; margin-top: 6px; }
+.hf-hero__controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; font-size: 13.5px; }
+.hf-hero__controls :is(label, div) { display: inline-flex; align-items: center; gap: 6px 14px; }
+.hf-hero__controls input { min-height: 36px; padding: 4px 8px; border: 1px solid var(--hf-hero-rule); border-radius: var(--radius-sm); background: transparent; color: inherit; font: inherit; color-scheme: dark; }
+.hf-hero__controls button { min-height: 36px; padding: 0; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--hf-on-hero-quiet); font: inherit; cursor: pointer; }
+.hf-hero__controls button[aria-pressed="true"] { border-color: currentColor; color: var(--hf-on-hero); font-weight: 600; }
+.investment-plan .hf-hero .ip-track-chart { margin: 0; --ip-line-portfolio: var(--hf-on-hero); --ip-line-qqq: var(--hf-chart-qqq); --ip-line-spy: var(--hf-chart-spy); }
+.investment-plan .hf-hero .ip-chart-grid { stroke: var(--hf-hero-rule); }
+.investment-plan .hf-hero .ip-chart-tick { fill: var(--hf-on-hero-quiet); }
+.investment-plan .hf-hero .ip-track-dot { stroke: none; }
+.investment-plan .hf-hero .ip-track-cursor { stroke: var(--hf-on-hero-quiet); }
+.investment-plan .hf-hero .ip-track-plot svg:focus-visible { outline-color: var(--hf-on-hero); }
+.investment-plan .hf-hero .ip-track-tip { border-color: var(--hf-hero-rule); background: var(--rf-pine); }
+.investment-plan .hf-hero :is(.ip-muted, .ip-warn) { margin: 0; padding: 0; border: 0; background: none; color: var(--hf-on-hero-quiet); }
+.investment-plan .hf-hero .ip-field input { color: var(--text-primary); }
+
+/* 资金分配 */
+.hf-funds { margin-top: 20px; }
+.hf-funds__bar { display: block; width: 100%; height: 6px; }
+.hf-funds__bar rect:nth-child(1) { fill: var(--hf-invested); }
+.hf-funds__bar rect:nth-child(2) { fill: var(--hf-reserved); }
+.hf-funds__bar rect:nth-child(3) { fill: var(--hf-cash); }
+.hf-funds dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 26px; margin-top: 10px; font-size: 13px; }
+.hf-funds dl > div { display: flex; flex-wrap: wrap; gap: 0 8px; align-items: baseline; }
+.hf-funds dt::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 2px; background: var(--hf-invested); }
+.hf-funds dl > div:nth-child(2) dt::before { background: var(--hf-reserved); }
+.hf-funds dl > div:nth-child(3) dt::before { background: var(--hf-cash); }
+.hf-funds dd { display: contents; }
+.hf-funds dd b { font-weight: 600; }
+.hf-funds dd span { flex-basis: 100%; color: var(--text-secondary); }
+
+/* 标签 */
+.hf-tabpanel { min-height: 40vh; }
+.hf-tabpanel[hidden] { display: none; }
+
+/* 筛选与显示 */
+.hf-more { display: inline-flex; align-items: center; gap: 4px; }
+.hf-more[aria-expanded="true"] svg { transform: rotate(180deg); }
+.hf-panel { display: grid; gap: 4px; margin: 4px 0 12px; padding: 10px 16px; border-radius: var(--radius-md); background: var(--rf-wash); }
+.hf-panel[hidden] { display: none; }
+.hf-panel__row { display: flex; align-items: center; gap: 4px 16px; }
+.hf-panel__row > span:first-child, .investment-plan .hf-panel .ip-filter__label { flex: 0 0 4.5em; margin: 0; color: var(--text-secondary); font-size: 13px; }
+.investment-plan .hf-panel .ip-filter { gap: 6px; margin: 0; padding: 4px 0; }
+.investment-plan .hf-panel .ip-filter__label { flex-basis: calc(4.5em + 10px); }
+.hf-search { display: flex; align-items: center; gap: 6px; flex: 0 1 280px; min-width: 0; padding: 0 10px; border: 1px solid var(--rf-line); border-radius: var(--radius-sm); background: var(--bg-card); color: var(--text-secondary); }
+.hf-search:focus-within { outline: 2px solid var(--rf-pine); outline-offset: 1px; }
+.hf-search input { flex: 1; min-width: 0; min-height: 36px; padding: 0; border: 0; background: none; color: var(--text-primary); font: inherit; }
+.hf .hf-search input:focus-visible { outline: none; }
+.hf-search input::-webkit-search-cancel-button { display: none; }
+.hf-search button { display: grid; place-items: center; min-width: 36px; min-height: 36px; margin-right: -10px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.hf-status { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; font-size: 13.5px; }
+:is(.hf-status, .hf-empty) button { min-height: 36px; padding: 0; border: 0; background: none; color: var(--rf-pine); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+/* 仓位行 */
+.hf-tier__head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; padding: 16px 0 6px; border-bottom: 1px solid var(--rf-line); color: var(--text-secondary); font-size: 13px; }
+.hf-tier__head h3 { margin: 0; font-family: var(--font-sans); font-size: 13px; font-weight: 600; }
+.hf-tier__head h3 small { margin-left: 10px; font-size: 12.5px; font-weight: 400; }
+.hf-holdings li { margin: 0; border-bottom: 1px solid var(--rf-line); }
+.hf-seat { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1.1fr) 16px; gap: 16px; align-items: center; padding: 13px 0; }
+.hf-seat strong { font-size: 15px; font-weight: 600; }
+.hf-seat small { display: block; color: var(--text-secondary); font-size: 12.5px; font-weight: 400; }
+.hf-seat :is(.rf-up, .rf-down) small, .hf-seat:is(.rf-up, .rf-down) small { color: inherit; }
+.hf-seat__day, .hf-seat__total { text-align: right; }
+.hf-weight { display: block; width: 100%; height: 10px; }
+.hf-weight__track { fill: var(--rf-track); }
+.hf-weight__fill { fill: var(--rf-pine); }
+.hf-weight__mark { fill: var(--rf-mark); }
+.hf .is-drift { color: var(--warm-ink); font-weight: 600; }
+
+/* 展开后的证券与仓位计划 */
+.hf-detail { margin: 0 0 14px; padding: 4px 16px 10px; border-radius: var(--radius-md); background: var(--rf-wash); font-size: 13.5px; }
+.hf-security { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 7fr); gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--rf-line); }
+.hf-security dl { display: grid; grid-template-columns: .7fr 1.45fr 1fr 1.1fr 1fr 1fr .9fr; gap: 10px 12px; }
+.hf-security :is(dt, small) { display: block; color: var(--text-secondary); font-size: 12.5px; }
+.hf-security dd em { display: block; font-size: 12.5px; }
+.hf-security__name a, .hf-detail__plan a { display: inline-flex; align-items: center; min-height: 24px; color: var(--rf-pine); font-weight: 600; text-underline-offset: 3px; }
+.hf-detail__plan { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; padding-top: 10px; }
+.hf-detail__plan small { color: var(--text-secondary); font-size: 13px; }
+.hf-detail__plan b { font-weight: 600; }
+.hf-detail > p { margin-top: 6px; color: var(--text-secondary); font-size: 13px; }
+.hf-seat-metrics, .hf-seat-metrics dl { display: flex; flex-wrap: wrap; gap: 2px 20px; }
+.hf-seat-metrics { padding-top: 6px; }
+.hf-seat-metrics dl > div, .hf-seat-metrics dl:not(:has(div)) { display: flex; gap: 6px; }
+.hf-seat-metrics :is(dt, p) { color: var(--text-secondary); }
+.hf-guide { padding-top: 12px; }
+.hf-empty { padding: 20px 0; color: var(--text-secondary); }
+.hf .ip-note { margin-top: 6px; }
+.investment-plan .hf .ip-note > summary { min-height: 36px; }
+
+/* 折叠小节：标题 + 一句结论 */
+.hf-fold { border-bottom: 1px solid var(--rf-line); }
+.investment-plan .hf-fold { margin: 0; }
+.hf-fold > details > summary { display: grid; grid-template-columns: 170px minmax(0, 1fr) 16px; gap: 4px 18px; align-items: baseline; min-height: 44px; padding: 16px 0; }
+.hf-fold h2 { display: flex; align-items: center; gap: 8px; margin: 0; font-family: var(--font-sans); font-size: 15px; font-weight: 600; line-height: 1.6; }
+.hf-fold__note { font-size: 14px; line-height: 1.6; }
+.hf-fold > details > summary > .rf-chevron { align-self: center; }
+.hf-fold__body { min-width: 0; padding: 2px 0 22px; }
+.hf-fold__body > * { max-width: 100%; }
+.hf-scroll { overflow-x: auto; margin: 14px 0; }
+.hf-scroll table { min-width: 640px; white-space: nowrap; }
+.hf-watch { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+.hf-watch span { display: inline-flex; align-items: center; gap: 3px; min-height: 36px; }
+.hf-watch a { color: var(--rf-pine); font-weight: 600; text-underline-offset: 3px; }
+.investment-plan.ip-public .ip-local { max-width: none; }
+
+@media (max-width: 960px) {
+  .hf-security { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .hf-security dl { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .hf-hero__grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .hf-hero__kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hf-hero .rf-pair { grid-template-columns: repeat(2, auto); }
+  .hf-funds dl { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .hf-panel { padding-inline: 12px; }
+  .hf-panel__row { flex-wrap: wrap; }
+  .hf-panel__row > span:first-child { flex-basis: 100%; }
+  .hf-search { flex: 1 1 100%; }
+  .hf-search input { font-size: 16px; }
+  .investment-plan .hf-panel .ip-filter { flex-wrap: wrap; overflow: visible; }
+  .investment-plan .hf-panel .ip-filter__label { flex-basis: 100%; }
+  .hf-seat { grid-template-columns: minmax(0, 1fr) auto 14px; gap: 4px 12px; }
+  .hf-seat__name { grid-area: 1 / 1; }
+  .hf-seat__day { grid-area: 1 / 2; }
+  .hf-seat__weight { grid-area: 2 / 1; }
+  .hf-seat__total { grid-area: 2 / 2; }
+  .hf-seat > .rf-chevron { grid-area: 1 / 3; }
+  .hf-security dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hf-security__name a, .hf-detail__plan a { min-height: 36px; }
+  .hf-fold > details > summary { grid-template-columns: minmax(0, 1fr) 16px; }
+  .hf-fold__note { grid-area: 2 / 1; }
+  .hf-fold > details > summary > .rf-chevron { grid-area: 1 / 2; }
+  .investment-plan .hf :is(.ip-sort, .ip-tag-btn, .ip-tier-badge, .ip-donut__item) { min-height: 36px; }
+}
