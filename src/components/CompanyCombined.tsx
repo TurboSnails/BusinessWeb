@@ -18,12 +18,14 @@ interface Props {
   loading: boolean
   isCandidate?: (company: ListCompany) => boolean
   onToggleCandidate?: (company: ListCompany) => void
+  /** 公司名下的附加标记（财报后未更新） */
+  badgeOf?: (company: ListCompany) => React.ReactNode
 }
 const ratingOrder = ['优先关注', '条件关注', '观察', '回避', '未估值']
 const types = ['快速增长型', '稳健型', '缓慢增长型', '周期型', '困境反转型', '资产型', '数据不足', '未分类']
 const tiers = ['高', '中', '低', '待定'] // 待定：PE 等估值输入缺失
 
-export default function CompanyCombined({ companies, lynch, ratingOf, loading, isCandidate, onToggleCandidate }: Props): JSX.Element {
+export default function CompanyCombined({ companies, lynch, ratingOf, loading, isCandidate, onToggleCandidate, badgeOf }: Props): JSX.Element {
   const [query, setQuery] = useState('')
   const [sector, setSector] = useState('全部')
   const [group, setGroup] = useState('全部') // adr 地区（region）/ cn 主题（theme）
@@ -105,7 +107,7 @@ export default function CompanyCombined({ companies, lynch, ratingOf, loading, i
           <thead><tr>{['公司', '行业', '研究评级', '研究结论', '林奇类型', '同类关注度', '护城河', '关键指标', '林奇判断', 'DCF', ...(onToggleCandidate ? ['候选'] : [])].map(h => <th key={h} scope="col">{h}</th>)}</tr></thead>
           <tbody>{shown.slice(0, limit).map(({ company: c, info: l }) => (
             <tr key={`${c.market}:${c.code}`}>
-              <td className="rn-nowrap"><Link to={`/research-notes/${c.market}/${encodeURIComponent(c.code)}`} onClick={() => { try { sessionStorage.setItem('rn-scroll', String(window.scrollY)) } catch { /* 隐私模式 */ } }} className="rn-link">{c.name} {c.code}</Link>{c.auto && <small className="rn-small">程序化</small>}</td>
+              <td className="rn-nowrap"><Link to={`/research-notes/${c.market}/${encodeURIComponent(c.code)}`} onClick={() => { try { sessionStorage.setItem('rn-scroll', String(window.scrollY)) } catch { /* 隐私模式 */ } }} className="rn-link">{c.name} {c.code}</Link>{c.auto && <small className="rn-small">程序化</small>}{badgeOf?.(c)}</td>
               <td className="rn-nowrap">{c.sector}</td>
               <td className="rn-mid">{c.rating}</td>
               <td className="rn-wide">{c.headline}</td>

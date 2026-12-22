@@ -5,6 +5,8 @@ import type { ScenarioPrice } from '../../data/scenarioPrice'
 import type { CompanyValuation } from '../../features/company-valuation/model'
 import type { NoteOverride } from '../../data/noteOverrides'
 import CandidateButton from '../CandidateButton'
+import { ValuationRolesPanel } from './HeaderStatus'
+import type { ValuationRole } from './valuationRoles'
 import {
   noteSourceLabel,
   pickScenarioTriple,
@@ -18,6 +20,8 @@ import {
 } from './scenarioPrices'
 
 export type CompanyDetailMetaDates = {
+  /** 研究日期只取自定价日时为 pricing，标签改写「研究定价日」 */
+  researchBasis?: 'research' | 'pricing'
   priceDate?: string
   checkedAt?: string
   scenarioAsOf?: string
@@ -55,6 +59,10 @@ export type CompanyDetailHeaderProps = {
   ratingTone?: string
   back: React.ReactNode
   metaDates?: CompanyDetailMetaDates
+  /** 财报新旧提示（ReportFreshnessNotice） */
+  freshnessNotice?: React.ReactNode
+  /** 页面上几套估值各自的角色 */
+  valuationRoles?: readonly ValuationRole[]
 }
 
 function fmtNum(n: number | undefined): string {
@@ -241,7 +249,7 @@ function MetaLine({ meta }: { meta?: CompanyDetailMetaDates }): JSX.Element | nu
     const age = meta.priceAgeDays === 0 ? '今天' : `${meta.priceAgeDays} 天前`
     parts.push(`价格锚点距今 ${age}`)
   }
-  if (researchAsOf) parts.push(`原研究日期 ${researchAsOf}`)
+  if (researchAsOf) parts.push(`${meta.researchBasis === 'pricing' ? '研究定价日' : '原研究日期'} ${researchAsOf}`)
   if (!parts.length) return null
   return (
     <p className={meta.priceAgeStale ? 'cd-meta-line is-stale' : 'cd-meta-line'} role="status">
@@ -257,7 +265,7 @@ export default function CompanyDetailHeader(props: CompanyDetailHeaderProps): JS
     price, currency, scenarios, scenRows, valuation, marketRefresh, note, companyRating,
     isCandidate, onToggleCandidate, candidateLink,
     valuationHref, dcfHref, notesHref, earningsBadge, ratingTone,
-    back, metaDates,
+    back, metaDates, freshnessNotice, valuationRoles = [],
   } = props
 
   const marketLabel = market === 'us' ? '标普500' : market === 'hk' ? '港股' : market === 'adr' ? '美股非标普' : market === 'ndx' ? '纳指100' : '沪深'
@@ -289,6 +297,7 @@ export default function CompanyDetailHeader(props: CompanyDetailHeaderProps): JS
   const otherModelNote = !sameAsResearch && (bundle.source.startsWith('valuation') || (bundle.source === 'note' && !noteDrivesPage)) && researchDrawable
     ? `下方决策信号汇总、K 线图例与研究价位刻度用${researchLabel}，数值与本卡不同，两套各自保留。`
     : undefined
+  const otherLine = otherModelNote && <p className="cd-meta-line cd-scenarios__other" data-research-source={researchLabel}>{otherModelNote}</p>
   const noteEmpty = bundle.source === 'note' && !bundle.triple.base
 
   return (
@@ -322,6 +331,8 @@ export default function CompanyDetailHeader(props: CompanyDetailHeaderProps): JS
         )}
       </div>
 
+      {freshnessNotice}
+      <ValuationRolesPanel roles={valuationRoles} footer={otherLine} />
       <MetaLine meta={metaDates} />
       {timing?.kind === 'future' && <p className="cd-meta-line">情景日期 {timing.date} · 未折现，价差不代表当前折价。</p>}
       {timing?.kind === 'undated' && <p className="cd-meta-line">兑现日未确定 · 仅展示参数变化对价格的影响，不参与现值判断。</p>}
@@ -373,7 +384,7 @@ export default function CompanyDetailHeader(props: CompanyDetailHeaderProps): JS
         <p key={line} className="cd-meta-line cd-scenarios__note" data-note-source={bundle.source === 'note' ? 'note' : 'model'}>{line}</p>
       ))}
 
-      {otherModelNote && <p className="cd-meta-line cd-scenarios__other" data-research-source={researchLabel}>{otherModelNote}</p>}
+      {valuationRoles.length === 0 && otherLine}
 
       {earningsBadge && <div className="cd-earnings">{earningsBadge}</div>}
 
