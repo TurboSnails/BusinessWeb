@@ -1,14 +1,14 @@
 {
  "ths_code": "36:159660",
- "fetched_at": "2026-12-23T04:55:32+08:00",
+ "fetched_at": "2026-12-24T04:49:37+08:00",
  "periods": [
   {
    "start_day": "2026-12-17",
-   "end_day": "2026-12-22",
-   "period_rise": 5.95,
-   "period_change": 0.132,
-   "main_amount_in": 51762479,
-   "duration": 4,
+   "end_day": "2026-12-23",
+   "period_rise": 5.37,
+   "period_change": 0.119,
+   "main_amount_in": 45408770,
+   "duration": 5,
    "has_step_signal": false,
    "step_signal_count": 0,
    "step_signal_dates": [],
