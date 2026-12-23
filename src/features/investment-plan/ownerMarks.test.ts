@@ -33,3 +33,10 @@ it('建仓日从建仓时点算，下一交易日用随行情返回的昨收，�
   expect(ownerMarks(entry, {}, null).dayBase).toBeNull()
   expect(ownerMarks(entry, {}, { ...live, asOf: '2026-12-21 11:00:00' }).dayBase).toBeNull()
 })
+
+it('1 月 4 日缺去年最后的收盘时，不能把多日累计误报为当日盈亏', () => {
+  const book = (dates: string[]) => Object.fromEntries(Object.keys(entry.prices).map(code =>
+    [code, { dates, close: dates.map((_, i) => 100 + i), adjClose: dates.map((_, i) => 100 + i) }]))
+  expect(ownerMarks(entry, book(['2026-12-30','2027-01-04']), null).dayBase).toBeNull()
+  expect(ownerMarks(entry, book(['2026-12-31','2027-01-04']), null).dayBase?.GOOG).toBe(100)
+})

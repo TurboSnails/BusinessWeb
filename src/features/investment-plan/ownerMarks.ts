@@ -1,3 +1,4 @@
+import { previousTradingDay } from '../../../scripts/lib/trading-calendar.mjs'
 import type { PriceSeries } from './modelPortfolio'
 
 export type Quotes = { asOf: string; prices: Record<string, number>; previousClose?: Record<string, number> }
@@ -48,7 +49,7 @@ export function ownerMarks(entry: Quotes, history: Record<string, PriceSeries>, 
   const entryDay = asOf.startsWith(start)
   // 盘中用同批行情的昨收，不能拿可能已过期的日线冒充昨收。收盘后用相邻交易日，
   // 中间有缺项时仅返回上一交易日实际取得的价格，不把多日盈亏算成一天。
-  const previousDay = lastClose && [...byDay.keys()].filter(day => day < lastClose).sort().at(-1)
+  const previousDay = lastClose && previousTradingDay('us', lastClose)
   const previous = quote ? quote.previousClose : previousDay ? byDay.get(previousDay) : null
   const dayBase = !hasMark ? null : entryDay ? entry.prices : previous ?? null
   return { book, opening, prices, label, asOf, hasMark, entryDay, dayBase, start }

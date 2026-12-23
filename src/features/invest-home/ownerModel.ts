@@ -144,7 +144,7 @@ export function ownerTasks({ book, calendar, reports, monthEnd, cap = 100, track
   // 真正要动手的是定档以后：换过档就提示几天，否则月底一过这件事就从页面上消失了
   if (plan && day && !plan.unchanged && plan.previous !== null && daysUntil(day, plan.date) <= TIER_NOTICE_DAYS) tasks.push({
     title: `规则③的股票比例已从 ${plan.previous}% 改为 ${plan.target}%`, note: `${plan.date} 正式定档。${OWNER_PLAN_STARTED ? '只调规则③那部分钱，个股和一直持有的标普不动。' : '这部分还没开始买，不用操作，以后买的时候按新比例。'}`,
-    to: '/invest/my-rules', tone: OWNER_PLAN_STARTED ? 'watch' : 'info',
+    to: '/invest/my-rules', tone: OWNER_PLAN_STARTED ? 'watch' : 'info', kind: 'tier-change',
   })
   // 正式档位本身缺失时只列下面那一条
   if (monthEnd?.status === 'unknown' && !noPlan) tasks.push({

@@ -76,10 +76,10 @@ export function buildInstruction({ macroTier, official }) {
   return `本月正式档位对应你上限的 ${n}%。`
 }
 
-function positionStep({ official, macroTier: cur }) {
+function positionStep({ official, macroTier: cur, acrossYears }) {
   const off = official?.tier ?? null
   const prev = official?.previousTier ?? null
-  const x = official?.month ? monthNum(official.month) : null
+  const x = official?.month ? (acrossYears ? official.month.slice(0, 4) + ' 年 ' : '') + monthNum(official.month) : null
   const offName = tierName(off)
   const prevName = tierName(prev)
   const curName = tierName(cur)
@@ -102,19 +102,20 @@ function positionStep({ official, macroTier: cur }) {
   return `${x} 月底定档为${offName}，对应上限的 ${n}%。`
 }
 
-function nextStep(nextReview) {
+function nextStep(nextReview, acrossYears) {
   const tail = '档位如有变化，在下个月内调整到位；没变就不用动。'
   if (!nextReview) {
     return `每月最后一个交易日收盘后。${tail}`
   }
-  return `${formatDate(nextReview)}收盘后（本月最后一个交易日）。${tail}`
+  return `${acrossYears ? fullDate(nextReview) : formatDate(nextReview)}收盘后（本月最后一个交易日）。${tail}`
 }
 
 export function buildSteps({ macroTier, official, cell, nextReview }) {
+  const acrossYears = official?.month && nextReview && official.month.slice(0, 4) !== nextReview.slice(0, 4)
   return [
-    { title: '仓位', text: positionStep({ official, macroTier }) },
+    { title: '仓位', text: positionStep({ official, macroTier, acrossYears }) },
     { title: '做法', text: !official?.tier ? '等待月末正式定档。' : cell?.action ?? '雷达读数暂缺，先只按仓位执行。' },
-    { title: '下次定档', text: nextStep(nextReview) },
+    { title: '下次定档', text: nextStep(nextReview, acrossYears) },
   ]
 }
 

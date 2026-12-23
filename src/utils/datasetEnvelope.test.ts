@@ -206,3 +206,9 @@ describe('public/data 已登记外壳的文件', () => {
     expect(Object.keys(m?.asOfByMarket ?? {}).sort()).toEqual(['cn', 'hk', 'us'])
   })
 })
+
+it('长假首日收盘早于采集时限仍有效，纽约尚未到明天时拒绝明天的数据', () => {
+  const snapshot = (asOf: string, now: string) => datasetFreshness(meta({ asOf }), new Date(now))
+  expect(snapshot('2027-01-04', '2027-01-04T21:30Z')).toMatchObject({ stale: false, lag: 0, expected: '2026-12-31' })
+  expect(snapshot('2027-01-05', '2027-01-05T01:00Z')).toMatchObject({ stale: true, lag: null })
+})

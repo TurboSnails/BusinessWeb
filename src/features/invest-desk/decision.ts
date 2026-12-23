@@ -1,6 +1,6 @@
 import { isCalendarDate } from '../../utils/datasetEnvelope'
-import { beijingToday, officialFreshness } from '../combined-strategy/freshness'
-import { price, signedPct, type QqqRiskState } from '../combined-strategy/qqqRisk'
+import { confirmedOfficialMonth } from '../combined-strategy/freshness'
+import { nyClock, price, signedPct, type QqqRiskState } from '../combined-strategy/qqqRisk'
 import { HEAT_LABEL, TIER_EQUITY_SHARE, TIER_LABEL } from '../combined-strategy/labels'
 import type { CombinedStrategyFile } from '../combined-strategy/types'
 import { number, stale, statusOf, type Board } from './model'
@@ -90,15 +90,15 @@ export function officialPlan(file: CombinedStrategyFile, posture: PostureSnapsho
   const { official, nextReview, heat, macroTier, steps } = file.current
   const generated = new Date(file.generatedAt)
   const prior = posture.lastOfficial
-  const month = officialFreshness(official?.month, today).expected
-  if (!official?.tier || !Object.hasOwn(TIER_EQUITY_SHARE, official.tier) || official.month !== month ||
+  const month = confirmedOfficialMonth(official, today)
+  if (!month || !official?.tier || !Object.hasOwn(TIER_EQUITY_SHARE, official.tier) ||
       posture.stale || posture.partial || posture.date > today || !prior || prior.date > posture.date ||
       prior.date.slice(0,7) !== month || prior.final !== official.tier ||
-      !Number.isFinite(generated.getTime()) || beijingToday(generated) > today ||
-      beijingToday(generated).slice(0,7) !== today.slice(0,7) || !Number.isFinite(cap) || cap < 0 || cap > 100) return null
+      !Number.isFinite(generated.getTime()) || nyClock(generated).date > today ||
+      nyClock(generated).date < prior.date || !Number.isFinite(cap) || cap < 0 || cap > 100) return null
   const share = TIER_EQUITY_SHARE[official.tier]
   // 只有策略快照与最近日线同步、预估档和正式档相同时，才引用该格的操作提示。
-  const aligned = macroTier === official.tier && posture.final === macroTier && beijingToday(generated) >= posture.date
+  const aligned = macroTier === official.tier && posture.final === macroTier && nyClock(generated).date >= posture.date
   const action = aligned && heat && Object.hasOwn(HEAT_LABEL, heat) && Array.isArray(steps)
     ? steps.find(step => step?.title === '做法')?.text : null
   return {

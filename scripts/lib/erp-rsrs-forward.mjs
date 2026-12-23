@@ -4,7 +4,7 @@
 //   ERP：月末 100 / 乐咕滚动 PE − 10 年国债；60 个月标准分（含当月，样本标准差）≥ +1 为便宜，从月末当天起生效到下个月末。
 //   目标仓位 G_t = max(便宜, RSRS 状态)；第 d 日收益用 G_{d−2}；单边 0.1% × 仓位变动；空仓部分按一年期定存利率 × 日历天数 / 365。
 // 记录（days、erp）只追加、不改写；nav、summary、current、decision、state 每次由 days 推出（确定性）。
-import { addDays, isTradingDay } from './trading-calendar.mjs'
+import { addDays, hasHolidayCalendar, isTradingDay } from './trading-calendar.mjs'
 
 export const STUDY = 'L-140'
 export const SPEC = 'docs/research/erp-rsrs-forward-2026-12-06/SPEC.md'
@@ -386,6 +386,12 @@ export function buildRecord({ previous, warmup, bars, h00300, l057, closedDay, n
   if (!days.length && calendar.length && calendar[0] < base) throw new Error(`预热截止日与基点之间有交易日 ${calendar[0]}`)
 
   for (const d of calendar) {
+    const expected = cal.nextTradingDay(days.at(-1)?.[0] ?? warmupEnd)
+    if (expected < d && hasHolidayCalendar('cn', expected)) {
+      deferred = `${expected} 沪深 300 日线缺失，等待补齐`
+      if (nowMs > deadlineMs(expected, cal.nextTradingDay)) alarms.push(`${expected} 过了时限仍没写入：${deferred}`)
+      break
+    }
     const b = bars.get(d), h = h00300.get(d)
     const limit = deadlineMs(d, cal.nextTradingDay)
     if (!(b?.high > 0 && b?.low > 0 && b?.close > 0) || !(h > 0)) {

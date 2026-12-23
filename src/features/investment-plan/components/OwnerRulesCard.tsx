@@ -9,7 +9,7 @@ import { datasetFreshness, isCalendarDate, parseDatasetMeta } from '../../../uti
 import { tierDef, useCompositePosture, invalidateCompositeCache } from '../../macro-posture/composite/load'
 import { loadDataJson } from '../../../utils/dataJson'
 import { loadCombinedStrategyDataset } from '../../combined-strategy/load'
-import { beijingToday } from '../../combined-strategy/freshness'
+import { monthText } from '../../combined-strategy/freshness'
 import { nyClock } from '../../combined-strategy/qqqRisk'
 import type { CompositeFile } from '../../macro-posture/composite/types'
 import { addDays, isTradingDay } from '../../../../scripts/lib/trading-calendar.mjs'
@@ -60,18 +60,17 @@ function lastReading(file?: RefillFile | null) {
   const w = r?.next?.R2
   if (!r || !w || !r.next || !/^\d{4}-(0[1-9]|1[0-2])$/.test(r.next.t) ||
     ![r.P,r.D,r.F,r.T,r.next.refill].every(flag => flag === 0 || flag === 1) ||
-    ![w.eq, w.mf, w.cash].every(n => Number.isFinite(n) && n >= 0 && n <= 1)) return null
+    ![w.eq, w.mf, w.cash].every(n => Number.isFinite(n) && n >= 0 && n <= 1) ||
+    Math.abs(w.eq + w.mf + w.cash - 1) > 1e-6) return null
   return r
 }
 
 const pct0 = (n: number) => `${Math.round(n * 100)}%`
 
-const monthNo = (ym: string) => Number(ym.slice(5, 7))
-
 /** ③的配置按美股当前月份（纽约时间）核对；过月还没出新配置时返回提示，否则 null */
 export function refillGap(r: RefillReading, now = new Date()): string | null {
   const month = nyClock(now).date.slice(0, 7)
-  return r.next!.t < month ? `${monthNo(month)} 月配置还没公布，上次是 ${monthNo(r.next!.t)} 月的` : null
+  return r.next!.t < month ? `${monthText(month)}配置还没公布，上次是 ${monthText(r.next!.t)}的` : null
 }
 
 /** ③本月该怎么配：股票 / 管理期货 / 现金，加回补信号四个条件亮了几个 */
@@ -97,7 +96,7 @@ function broadReading(file?: BroadFile | null) {
   return file
 }
 
-const md = (date: string) => `${Number(date.slice(5, 7))} 月 ${Number(date.slice(8, 10))} 日`
+const md = (date: string, reference = date) => `${date.slice(0, 4) === reference.slice(0, 4) ? '' : date.slice(0, 4) + ' 年 '}${Number(date.slice(5, 7))} 月 ${Number(date.slice(8, 10))} 日`
 
 /** ④信号只在指定的一个开盘执行：信号日后第一个 A 股交易日 09:30（北京时间）。过了就只等下一份收盘记录，不推断是否成交 */
 export function broadExecution(item: BroadItem, now = new Date()): { day: string; passed: boolean } | null {
@@ -107,20 +106,20 @@ export function broadExecution(item: BroadItem, now = new Date()): { day: string
   return { day, passed: now.getTime() >= Date.parse(`${day}T09:30:00+08:00`) }
 }
 
-const missedText = (day: string) => `原定 ${md(day)}开盘，等下一份收盘记录`
+const missedText = (day: string, signalDay: string) => `原定 ${md(day, signalDay)}开盘，等下一份收盘记录`
 
 const NOT_BOUGHT_SELL = '信号转弱（没买过，不用卖）'
 
 /** ④每只宽基 ETF 一句话：明天要买 / 明天要卖 / 持有中 / 空仓等金叉 */
 export function broadLine(item: BroadItem, asOf: string, built = true, now = new Date()): string {
   const run = broadExecution(item, now)
-  if (run?.passed) return `${item.index}（${item.code}）：${missedText(run.day)}`
+  if (run?.passed) return `${item.index}（${item.code}）：${missedText(run.day, item.date)}`
   if (!built && item.pending === 'sell') return `${item.index}（${item.code}）：${NOT_BOUGHT_SELL}`
-  if (item.pending === 'buy') return `${item.index}（${item.code}）：${md(asOf)}出现金叉，${md(run!.day)}开盘买入`
-  if (item.pending === 'sell') return `${item.index}（${item.code}）：收盘确认死叉，${md(run!.day)}开盘卖出`
+  if (item.pending === 'buy') return `${item.index}（${item.code}）：${md(asOf)}出现金叉，${md(run!.day, item.date)}开盘买入`
+  if (item.pending === 'sell') return `${item.index}（${item.code}）：收盘确认死叉，${md(run!.day, item.date)}开盘卖出`
   if (!item.holding && item.lastSignal?.side === 'sell' && item.lastSignal.date === asOf) return `${item.index}（${item.code}）：${md(asOf)}死叉（旧快照按当天收盘卖出）`
-  if (item.holding) return `${item.index}（${item.code}）：持有中（${item.lastSignal ? `${md(item.lastSignal.date)}金叉买入` : '已持有'}）`
-  return `${item.index}（${item.code}）：空仓，等牛市里的下一个金叉${item.lastSignal?.side === 'sell' ? `（${md(item.lastSignal.date)}死叉卖出）` : ''}`
+  if (item.holding) return `${item.index}（${item.code}）：持有中（${item.lastSignal ? `${md(item.lastSignal.date, asOf)}金叉买入` : '已持有'}）`
+  return `${item.index}（${item.code}）：空仓，等牛市里的下一个金叉${item.lastSignal?.side === 'sell' ? `（${md(item.lastSignal.date, asOf)}死叉卖出）` : ''}`
 }
 
 const fmt1 = (n: number) => n.toLocaleString('zh-CN', { maximumFractionDigits: 1 })
@@ -176,8 +175,8 @@ export function monthTodo(input: {
     const live = broad.items.filter(i => broadExecution(i, now)?.passed === false)
     const buys = live.filter(i => i.pending === 'buy')
     const sells = live.filter(i => i.pending === 'sell')
-    const missed = broad.items.filter(i => broadExecution(i, now)?.passed).map(i => `${i.index}${missedText(broadExecution(i, now)!.day)}`)
-    const when = (list: BroadItem[]) => md(broadExecution(list[0], now)!.day)
+    const missed = broad.items.filter(i => broadExecution(i, now)?.passed).map(i => `${i.index}${missedText(broadExecution(i, now)!.day, i.date)}`)
+    const when = (list: BroadItem[]) => md(broadExecution(list[0], now)!.day, list[0].date)
     const action = [buys.length ? `${when(buys)}开盘买 ${buys.map(i => i.index).join('、')}` : '', sells.length ? broadBuilt ? `${when(sells)}开盘卖出 ${sells.map(i => i.index).join('、')}` : `${sells.map(i => i.index).join('、')}${NOT_BOUGHT_SELL}` : '', ...missed].filter(Boolean).join('；')
     rows.push({
       ...RULES.broad,
@@ -250,7 +249,7 @@ function useOfficialStrategy(fetcher: typeof fetch | undefined, attempt: number)
 
 /** 现在该配的只认本月有效的正式档位；月中预估只出现在月底展望那句 */
 function officialPosture(strategy: LoadedStrategy | null | undefined, file: CompositeFile | null) {
-  const id = officialTier(strategy, beijingToday())
+  const id = officialTier(strategy)
   if (!id) return null
   const def = file ? tierDef(file, id) : undefined
   return { id, label: def?.label ?? tierLabel(id), percent: Math.round((def?.equityShare ?? TIER_EQUITY_SHARE[id]) * 100), month: strategy!.data.current.official!.month }
@@ -410,7 +409,7 @@ export function RuleDetails({ title, readings }: { title: string; readings: Read
         {outlook.status === 'change' && <strong>{monthEndHeadline(outlook)}。</strong>}{monthEndText(outlook)}{MID_MONTH_NOTE}
       </p>}
       {official && <p data-testid="ip-rule-posture">
-        {monthNo(official.month)} 月底正式定下的股票比例为 <strong>{suggested}%</strong>，{POSTURE_SCOPE}。换档时只调规则③里的标普、管理期货和现金，个股不跟着卖。
+        {monthText(official.month)}底正式定下的股票比例为 <strong>{suggested}%</strong>，{POSTURE_SCOPE}。换档时只调规则③里的标普、管理期货和现金，个股不跟着卖。
       </p>}
       {ready?.current.confidence?.level === 'low' && <p className="rules-caution">给股票比例打分的宏观指标把握偏低。这说的是打分准不准，不是月底换不换档，需核对预警与数据来源。</p>}
       {ready?.failedSources?.length ? <p className="rules-caution">缺失来源：{ready.failedSources.join('、')}</p> : null}

@@ -2,11 +2,11 @@
 // 判断数据能不能用，并把条件写成一句话。月中结果只作提示，不改正式档位。
 import { latestReadySession } from '../../../scripts/lib/trading-calendar.mjs'
 import { datasetFreshness, parseDatasetMeta } from '../../utils/datasetEnvelope'
-import { beijingToday, officialFreshness } from '../combined-strategy/freshness'
+import { confirmedOfficialMonth } from '../combined-strategy/freshness'
 import { TIER_EQUITY_SHARE, TIER_LABEL } from '../combined-strategy/labels'
 import type { loadCombinedStrategyDataset } from '../combined-strategy/load'
 import { dayDiff, nyClock } from '../combined-strategy/qqqRisk'
-import { tacticalWatch } from '../combined-strategy/watch'
+import { tacticalWatch, waitingForMonthEndClose } from '../combined-strategy/watch'
 import { TIER_ORDER_DEFENSE_LEFT } from '../macro-posture/composite/labels'
 import type { CompositeFile, TierId } from '../macro-posture/composite/types'
 
@@ -37,10 +37,10 @@ const rank = (tier: TierId) => TIER_ORDER_DEFENSE_LEFT.indexOf(tier)
 const points = (n: number) => Math.round(n).toLocaleString('en-US')
 
 /** 综合策略里当前有效的正式档位；过期、缺失或不是上月底定的返回 null */
-export function officialTier(strategy: LoadedStrategy | null | undefined, today = beijingToday()): TierId | null {
+export function officialTier(strategy: LoadedStrategy | null | undefined, today = nyClock(new Date()).date): TierId | null {
   if (!strategy || strategy.freshness?.stale !== false || strategy.freshness.partial) return null
   const { official } = strategy.data.current
-  return official?.tier && official.month === officialFreshness(official.month, today).expected ? official.tier : null
+  return confirmedOfficialMonth(official, today) ? official.tier : null
 }
 
 export function monthEndOutlook(file: CompositeFile | null | undefined, official: TierId | null, now = new Date()): MonthEnd {
@@ -52,7 +52,12 @@ export function monthEndOutlook(file: CompositeFile | null | undefined, official
   const mtd = tactical?.mtd
   const today = nyClock(now).date
   if (!final?.tier) return { status: 'unknown', reason: '宏观预估档位缺失' }
-  if (latestReadySession('us', now).slice(0, 7) < today.slice(0, 7)) return { status: 'pending' }
+  const month = today.slice(0, 7)
+  const waiting = waitingForMonthEndClose(file, month, now)
+  if (waiting) return { status: 'unknown', reason: waiting }
+  const lastClosed = latestReadySession('us', now, '16:00')
+  const hasFirstClose = lastClosed.slice(0, 7) === month && mtd?.lastClose.date === lastClosed
+  if (!hasFirstClose && latestReadySession('us', now).slice(0, 7) < month) return { status: 'pending' }
   if (!mtd || tactical.below === null) return { status: 'unknown', reason: '本月均线读数缺失' }
   const age = dayDiff(mtd.lastClose.date, today)
   if (mtd.month !== today.slice(0, 7) || !(age >= 0 && age <= MAX_CLOSE_AGE)) return { status: 'unknown', reason: `本月均线读数停在 ${mtd.lastClose.date}` }

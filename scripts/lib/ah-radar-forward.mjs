@@ -11,7 +11,7 @@
 
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { addDays, isTradingDay, latestReadySession } from './trading-calendar.mjs'
+import { addDays, hasHolidayCalendar, isHkHalfDay, isTradingDay, marketDate, latestReadySession } from './trading-calendar.mjs'
 
 export const LEDGER = 'L-125'
 export const SINCE = '2026-12'
@@ -92,7 +92,10 @@ export function beijingDate(iso) {
  * 读数里的任何信息（含美股收盘后的 VIX）都早于这个收盘；判定时取不早于该日的第一个实际收盘。
  */
 export function outcomeFrom(decidedAt, calendar, latestInputDate = null) {
-  let d = addDays(latestReadySession(calendar, new Date(decidedAt)), 1)
+  const now = new Date(decidedAt)
+  const today = marketDate(calendar, now)
+  const close = calendar === 'cn' ? '15:00' : isHkHalfDay(today) ? '12:10' : '16:10'
+  let d = addDays(latestReadySession(calendar, now, close), 1)
   // 再保险：起点必须晚于读数里任何一项观测日
   while (!isTradingDay(calendar, d) || (latestInputDate && d <= latestInputDate)) d = addDays(d, 1)
   return d
@@ -129,9 +132,17 @@ export function readiness(month, market, evaluation) {
   const tech = evaluation.rows.find(r => r.id === 'technical')
   if (!tech?.available || typeof tech.date !== 'string') return { ready: false, reasons: ['技术维度缺失（价格未更新或不足）'] }
   const [weekly, monthly] = tech.date.split(' / ')
-  if (!monthly || monthly.slice(0, 7) !== month) reasons.push(`月线停在 ${monthly ?? '无'}，不是 ${month}`)
-  const lastDay = lastTradingDayOfMonth(month, CALENDAR[market])
-  if (!weekly || weekEnd(weekly) < weekEnd(lastDay)) reasons.push(`周线停在 ${weekly ?? '无'}，月末最后交易日 ${lastDay} 所在周尚未收完`)
+  const calendar = CALENDAR[market]
+  const lastDay = lastTradingDayOfMonth(month, calendar)
+  const knownCalendar = hasHolidayCalendar(calendar, month)
+  if (!monthly || (knownCalendar ? monthly !== lastDay : monthly.slice(0, 7) !== month)) {
+    reasons.push(`月线停在 ${monthly ?? '无'}，等待 ${month} 月末收盘`)
+  }
+  let lastWeeklyClose = weekEnd(lastDay)
+  while (!isTradingDay(calendar, lastWeeklyClose)) lastWeeklyClose = addDays(lastWeeklyClose, -1)
+  if (!weekly || (knownCalendar ? weekly < lastWeeklyClose : weekEnd(weekly) < weekEnd(lastDay))) {
+    reasons.push(`周线停在 ${weekly ?? '无'}，月末最后交易日 ${lastDay} 所在周尚未收完`)
+  }
   return { ready: reasons.length === 0, reasons }
 }
 

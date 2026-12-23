@@ -126,3 +126,18 @@ it('均线与信用修复可同时变动，优先采用计算器的两种结果'
   f.current.tactical.mtd!.below = false
   expect(monthEndOutlook(f, 'defense', NOW)).toMatchObject({ to: 'neutral' })
 })
+
+it('月底收盘已过且数据迟到，说等该日收盘；盘前仍按已有读数', () => {
+  const f = file(x => {
+    Object.assign(x.current.tactical.mtd!, { remaining: 1, lastClose: { date: '2026-12-30', value: 7318 } })
+  }, '2026-12-30')
+  expect(monthEndOutlook(f, 'lean-offense', new Date('2026-12-31T20:30Z')).status).toBe('change')
+  expect(monthEndOutlook(f, 'lean-offense', new Date('2026-12-31T21:05Z'))).toMatchObject({
+    status: 'unknown', reason: expect.stringContaining('等待 2026-12-31 收盘数据'),
+  })
+})
+
+it('1 月首个交易日收盘已到，即使还在采集宽限时间也显示读数', () => {
+  const f = file(x => { Object.assign(x.current.tactical.mtd!, { month: '2027-01', remaining: 18, lastClose: { date: '2027-01-04', value: 7318 } }) }, '2027-01-04')
+  expect(monthEndOutlook(f, 'lean-offense', new Date('2027-01-04T21:30Z')).status).toBe('change')
+})

@@ -86,3 +86,14 @@ describe('QQQ 回撤提醒进入每日页', () => {
     expect(dailyFocus({ ...qqqBoard, market: 'us' }, { status: 'ready', reading: qqqReading }).state).toBe('宽度过半')
   })
 })
+
+it('北京时间已跨年，美东仍在 12 月，刚生成的策略仍可执行 12 月档位', () => {
+  expect(officialPlan({ ...file, generatedAt: '2026-12-31T19:30:00Z' }, posture, '2026-12-31', 100)?.target).toBe(85)
+})
+
+it('跨年夜收盘后已发布并对齐的定档，在 1 月 1 日仍有效', () => {
+  const january = { ...file, generatedAt: '2027-01-01T03:00:00Z', current: { ...file.current,
+    official: { month: '2026-12', tier: 'neutral' as const, previousTier: 'lean-offense' as const } } }
+  const yearEnd = { ...posture, date: '2026-12-31', lastOfficial: { date: '2026-12-31', final: 'neutral' as const } }
+  expect(officialPlan(january, yearEnd, '2027-01-01', 100)?.target).toBe(70)
+})

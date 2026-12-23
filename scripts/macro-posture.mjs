@@ -6,9 +6,10 @@ import { fileURLToPath } from 'node:url'
 import { parseMultpl } from './us-market-data.mjs'
 import { isTradingDay, localParts, MARKETS } from './lib/trading-calendar.mjs'
 import { FRED_SPX, FRED_SPX_URL, makePanel, monthEnd, panelAt, valueAt } from './lib/macro-posture/panel.mjs'
+import { lastUsSession } from './lib/macro-posture/calendar.mjs'
 import { buildCurrent, RULE_VERSION, TIER_DEFS } from './lib/macro-posture/model.mjs'
 import {
-  backtestMonthEnds, buildVintageBacktest, incompleteVintagesDisclosure, MISSING_RECESSION_MARKS, updateLive,
+  backtestMonthEnds, buildVintageBacktest, incompleteVintagesDisclosure, LIVE_SINCE, MISSING_RECESSION_MARKS, updateLive,
   VINTAGE_SOURCE,
 } from './lib/macro-posture/backtest.mjs'
 import { HISTORY_CACHE, loadVintageHistory, loadVintages } from './lib/macro-posture/vintages.mjs'
@@ -336,7 +337,13 @@ export async function refreshMacroPostureWithStats({
   if ((!vintages || incomplete.length) && !failedSources.includes(VINTAGE_SOURCE)) {
     failedSources.push(VINTAGE_SOURCE)
   }
-  const { backtest, historical, returns } = buildVintageBacktest(panel, today, vintages, previousRecessionMarks)
+  const expectedMonthEnd = monthEnd(today, -1)
+  const expectedMonth = expectedMonthEnd.slice(0, 7)
+  // 月初最新月均价尚未到达时，保留已完成月份；已有历史退回或中间断档仍由回测报错。
+  const waitingForAverage = raw.price.at(-1)?.[0].slice(0, 7) === monthEnd(today, -2).slice(0, 7) &&
+    (previous?.timeline?.at(-1)?.d ?? '') < expectedMonth
+  if (waitingForAverage) failedSources.push(`标普 ${expectedMonth} 月均价`)
+  const { backtest, historical, returns } = buildVintageBacktest(panel, waitingForAverage ? expectedMonthEnd : today, vintages, previousRecessionMarks)
   const incompleteLine = vintages ? incompleteVintagesDisclosure(incomplete) : null
   if (incompleteLine) backtest.disclosures.push(incompleteLine)
   if (snapshotNote) backtest.disclosures.push(snapshotNote)
@@ -344,7 +351,14 @@ export async function refreshMacroPostureWithStats({
   // 月末正式定档只在实时版本与宏观序列都完整时冻结进前推记录；否则留到下次运行。
   const tierInputsComplete = vintages && !incomplete.length &&
     !failedSources.includes(VINTAGE_SOURCE) && !failedSources.includes(OPTIONAL_FRED.SP500)
-  const freezable = tierInputsComplete ? historical.at(-1) : undefined
+  const candidate = historical.at(-1)
+  const closeDay = lastUsSession(expectedMonth)
+  const hasMonthEndClose = closeDay && spx.rows.some(([day]) => day === closeDay)
+  const freezable = !waitingForAverage && tierInputsComplete && hasMonthEndClose ? candidate : undefined
+  if (closeDay && !hasMonthEndClose && expectedMonth >= LIVE_SINCE.slice(0, 7) &&
+      !previous?.live?.rows?.some(row => row.d === expectedMonth && row.status === 'official')) {
+    failedSources.push(`标普 ${closeDay} 月末收盘`)
+  }
   const asOf = [...FRED_IDS.filter(id => id !== 'USREC'), 'price']
     .map(id => valueAt(currentPanel[id], today)?.availableOn)
     .concat(outer.map(item => item.observedOn)).filter(Boolean).sort().at(-1) ?? today

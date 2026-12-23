@@ -972,6 +972,9 @@ test('refresh uses published observations now and preserves historical and live 
       status: 'estimate', spxReturn: null, portfolioReturn: null,
     }])
     assert.notEqual(live.rows[0].final, 'offense')
+    await writeFile(join(directory, 'us-market-slices.json'), JSON.stringify({
+      slices: [{ id: 'spx', symbol: '^GSPC', history: [['2027-01-29', 100]] }],
+    }))
     const february = await refresh({ directory, now: new Date('2027-02-01T12:00:00Z'), fetcher })
     const disk = JSON.parse(await readFile(output, 'utf8'))
     assert.deepEqual(disk.backtest.live, february.backtest.live)
@@ -1517,4 +1520,51 @@ test('collectCore falls back to the Shiller snapshot, fills later months from da
   } finally {
     await rm(directory, { recursive: true, force: true })
   }
+})
+
+test('1 月收盘不能把漏了 12-31 的日线标成正式，补到才标', () => {
+  const { panel } = dailyFixture({ from: '2020-01', through: '2027-01' })
+  const dates = ['2026-12-30', '2026-12-31', '2027-01-04', '2027-01-05']
+  for (const missing of [true, false]) {
+    const closes = dates.filter(d => !missing || d !== '2026-12-31').map(d => [d, 100])
+    const { file } = buildDaily({ closes, panel, start: dates[0], generatedAt: '2027-01-06T02:00:00Z', ruleVersion: 'v' })
+    assert.deepEqual(file.rows.filter(r => r[4]).map(r => r[0]), missing ? [] : ['2026-12-31'])
+  }
+})
+
+test('跨年缺月末收盘或月均价时等待，齐备后才冻结', async () => {
+  const directory = await mkdtemp(join(tmpdir(), 'year-end-posture-'))
+  const now = new Date('2027-01-01T12:00:00Z')
+  const full = fixtureFetcher([], 816)
+  const throughNovember = fixtureFetcher([], 815)
+  let hasDecemberAverage = false
+  const fetcher = async url => {
+    const id = new URL(url).searchParams.get('id')
+    if (id === 'SP500') return new Response('observation_date,SP500\n2026-12-30,100')
+    return (hasDecemberAverage || id ? full : throughNovember)(url)
+  }
+  try {
+    await seedVintageFixtures(directory, '2027-01-01')
+    const estimate = updateLive([], '2026-12-30', { tier: 'lean-offense', equityShare: 0.85 }, new Map())
+    await writeFile(join(directory, 'macro-posture.json'), JSON.stringify({ backtest: { live: estimate } }))
+    const options = { now, directory, fetcher, warn: () => {} }
+    const status = file => file.backtest.live.rows.find(r => r.d === '2026-12').status
+    const missingAverage = await refresh(options)
+    assert.equal(status(missingAverage), 'estimate')
+    assert.ok(missingAverage.failedSources.includes('标普 2026-12 月均价'))
+    hasDecemberAverage = true
+    const missingClose = await refresh(options)
+    assert.equal(status(missingClose), 'estimate')
+    assert.ok(missingClose.failedSources.includes('标普 2026-12-31 月末收盘'))
+    await writeFile(join(directory, 'us-market-slices.json'), JSON.stringify({ slices: [{ id: 'spx', symbol: '^GSPC', history: [['2026-12-31', 100]] }] }))
+    assert.equal(status(await refresh(options)), 'official')
+  } finally {
+    await rm(directory, { recursive: true, force: true })
+  }
+})
+
+test('缓存补回跨年迟到的收盘，保留已存在的所有行情', () => {
+  const rows = [['2026-12-30', 100], ['2027-01-04', 105]]
+  assert.deepEqual(extendDailyCache(rows, [['2026-12-30', 99], ['2026-12-31', 101]]),
+    { rows: [rows[0], ['2026-12-31', 101], rows[1]], added: 1 })
 })

@@ -16,7 +16,7 @@ import { createHash } from 'node:crypto';
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { addDays, isTradingDay as libIsTradingDay, localParts } from './lib/trading-calendar.mjs';
+import { addDays, hasHolidayCalendar, isTradingDay as libIsTradingDay, localParts } from './lib/trading-calendar.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 export const LEDGER = join(ROOT, 'public/data/erp-forward/l057.jsonl');
@@ -100,7 +100,7 @@ const okRows = (src) => (src?.ok && Array.isArray(src.rows) ? [...src.rows].sort
 // ---------------------------------------------------------------- 当月数据就绪判断
 /**
  * 决策月 m 的数据：决策日 D、乐咕 PE、中证官网 PE、10 年国债。
- * D = 各源在 m 月内的最大日期；只有它等于日历上的月末交易日，或者月份已过且东财/中证官网已有 m 月之后的数据（证明月份已结束）时才算就绪。
+ * D = 各源在 m 月内的最大日期；只有它等于日历上的月末交易日，或者日历未覆盖此年、月份已过且东财/中证官网已有 m 月之后的数据（证明月份已结束）时才算就绪。
  */
 export function monthData(m, ctx) {
   const { inputs, cnBond, now } = ctx;
@@ -113,7 +113,7 @@ export function monthData(m, ctx) {
   const Dmax = dates.at(-1) ?? null;
   let D = null;
   if (Dmax === Dcal) D = Dcal;
-  else if (today > Dcal && Dmax) {
+  else if (today > Dcal && Dmax && !hasHolidayCalendar('cn', m)) {
     // 月末交易日不是日历上的那天（休市日表未覆盖）：须由东财或中证官网确认——该源在 Dmax 有值、且已有下月数据；
     // Dmax 到月底之间日历上的开市日不超过 MAX_HOLIDAY_GAP 个（春节最长约 4 个，例如 2025-01-28 至 01-31）。否则视为数据缺失。
     const confirms = (rows, mRows) => mRows.at(-1)?.[0] === Dmax && rows.some((r) => r[0] > monthLastDay(m));

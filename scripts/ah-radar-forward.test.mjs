@@ -74,6 +74,9 @@ test('窗口起点：冻结时刻之后第一个收盘；不早于读数观测�
   assert.equal(outcomeFrom('2026-12-31T11:00:00Z', 'cn'), '2027-01-04') // 北京 19:00 已落地；元旦休市
   assert.equal(outcomeFrom('2026-12-31T05:00:00Z', 'cn', '2026-12-31'), '2027-01-04')
   assert.equal(outcomeFrom('2027-01-02T06:00:00Z', 'hk'), '2027-01-04')
+  assert.equal(outcomeFrom('2027-01-04T07:30:00Z', 'cn'), '2027-01-05')
+  assert.equal(outcomeFrom('2026-12-31T05:00:00Z', 'hk'), '2027-01-04')
+  assert.equal(outcomeFrom('2027-01-04T09:00:00Z', 'hk'), '2027-01-05')
 })
 
 test('未就绪：周线未收完 / 月线不是该月 / 技术缺失 → 截止日前等待，不冻结', () => {
@@ -230,4 +233,13 @@ test('判定：段数或对照不足 → 证据不足；差值大且显著 → �
   // 趋势防守 / 等待证据月份不作对照
   assert.equal(judgeMonth(row('2027-01', '趋势防守', 'risk', 6), 0.1).eligible, false)
   assert.equal(judgeMonth(row('2027-01', '等待证据', 'neutral', 3), 0.1).eligible, false)
+})
+
+test('L-125 不用同周或同月的半截行情冒充 12-31 收盘', () => {
+  for (const market of MARKETS) {
+    for (const over of [{ weekly: '2026-12-30' }, { monthly: '2026-12-30' }]) {
+      assert.equal(readiness('2026-12', market, evaluation(over)).ready, false)
+    }
+    assert.equal(readiness('2026-12', market, evaluation()).ready, true)
+  }
 })

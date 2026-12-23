@@ -631,3 +631,9 @@ test('回撤主口径（TODO 5.7）：读 L-014 的 E1 按日净值；第一条�
   assert.match(first.evidence, /年化 10\.3% 对 11\.1%，夏普 0\.59 对 0\.46/)
   assert.match(first.evidence, /其他口径会把回撤算浅（按周记账 −28\.0%、月均价 −20\.0%），不作为预期/)
 })
+
+test('跨年执行清单标明定档与下次复核各自的年份', () => {
+  const steps = buildSteps({ macroTier: 'neutral', official: { month: '2026-12', tier: 'neutral', previousTier: 'lean-offense' }, nextReview: '2027-01-29' })
+  assert.match(steps[0].text, /2026 年 12 月底/)
+  assert.match(steps[2].text, /2027 年 1 月 29 日/)
+})

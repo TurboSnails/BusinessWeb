@@ -259,3 +259,17 @@ test('工作流：只在 main、并发组 market-data-publish、提交用 git-pu
   assert.match(y, /node scripts\/erp-rsrs-forward-record\.mjs/)
   assert.match(y, /public\/data\/erp-rsrs-forward\/l140\.json/)
 })
+
+test('已覆盖日历里的 12-31 整行缺失，不跳到次年伪造上月 ERP；补到后继续', () => {
+  const { bars, hs } = synth()
+  const saved = bars.get('2026-12-31')
+  bars.delete('2026-12-31')
+  const options = { warmup: WARMUP, bars, h00300: hs, l057: new Map([l057Row('2026-12', '2026-12-31')]), closedDay: '2027-01-05', nowMs: at('2027-01-05') }
+  const wait = L.buildRecord(options)
+  assert.equal(wait.record.days.at(-1)[0], '2026-12-30')
+  assert.match(wait.deferred, /2026-12-31/)
+  bars.set('2026-12-31', saved)
+  const done = L.buildRecord({ ...options, previous: wait.record })
+  assert.equal(done.record.days.at(-1)[0], '2027-01-05')
+  assert.deepEqual(L.frozenViolations(wait.record, done.record), [])
+})

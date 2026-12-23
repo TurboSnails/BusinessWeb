@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom'
 import type { Stage } from '../macro/stages'
 import { useEquityCapInput } from '../macro-posture/composite/useEquityCapInput'
 import { resolveExecutable, tierLabel } from './labels'
-import { beijingToday, monthText, officialFreshness } from './freshness'
+import { nyClock } from './qqqRisk'
+import { monthText, officialFreshness, pendingOfficialMonth } from './freshness'
 import { useCombinedStrategy } from './load'
 import '../../styles/verdict-bar.css'
 
@@ -14,7 +15,7 @@ export interface VerdictBarProps {
   hideStage?: boolean
   /** 测试注入 */
   fetcher?: typeof fetch
-  /** 测试注入：北京时间的今天 YYYY-MM-DD */
+  /** 测试注入：美东市场日期 YYYY-MM-DD */
   today?: string
 }
 
@@ -52,9 +53,12 @@ export default function VerdictBar({ stage, hideStage = false, fetcher, today }:
     official: state.data.current.official,
     cap,
   })
-  const instruction = executable.text
   const officialMonth = state.data.current.official?.month ?? null
-  const freshness = officialFreshness(officialMonth, today ?? beijingToday())
+  const marketDay = today ?? nyClock(new Date()).date
+  const freshness = officialFreshness(officialMonth, marketDay)
+  const pending = pendingOfficialMonth(state.data.current.official, marketDay)
+  const confirmed = pending === null
+  const instruction = pending === null ? executable.text : `等待${monthText(pending)}底正式定档，暂不给本月目标比例。`
   const stageLine = stage
     ? `风险预算阶段：${stage.name}。${stage.does[0]}`
     : '按风险预算阶段执行，不随仓位档位变。'
@@ -63,8 +67,8 @@ export default function VerdictBar({ stage, hideStage = false, fetcher, today }:
   const holdTier = executable.kind === 'provisional' ? state.data.current.official?.tier : state.data.current.macroTier
   const holdPct = executable.holdShare != null ? Math.round(cap * executable.holdShare) : null
   const compact = [
-    `综合策略：${tierLabel(holdTier)}`,
-    holdPct != null ? `规则③里股票约 ${holdPct}%` : null,
+    confirmed ? `综合策略：${tierLabel(holdTier)}` : '综合策略：待定档',
+    confirmed && holdPct != null ? `规则③里股票约 ${holdPct}%` : null,
     freshness.stale ? '定档未更新' : null,
   ].filter(Boolean).join(' · ')
 

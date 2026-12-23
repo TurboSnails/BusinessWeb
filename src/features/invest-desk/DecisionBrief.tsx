@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, CircleCheck, CircleHelp, Crosshair, Info, OctagonAlert, TriangleAlert } from 'lucide-react'
 import { loadCombinedStrategyDataset } from '../combined-strategy/load'
-import { beijingToday } from '../combined-strategy/freshness'
+import { nyClock } from '../combined-strategy/qqqRisk'
 import { SCOPE_NOTE } from '../combined-strategy/labels'
 import { readEquityCap } from '../macro-posture/composite/useEquityCapInput'
 import { marketFocus, officialPlan, signalOf, toneNames, type Tone } from './decision'
@@ -34,7 +34,7 @@ function UsPlan({ posture, refresh }: { posture?: PostureSnapshot | null; refres
   }, [refresh])
   const cap = readEquityCap()
   const plan = strategy && strategy.freshness?.stale === false && !strategy.freshness.partial && posture
-    ? officialPlan(strategy.data, posture, beijingToday(), cap) : null
+    ? officialPlan(strategy.data, posture, nyClock(new Date()).date, cap) : null
   if (strategy === undefined || posture === undefined) return <p>正在核对美股正式档位…</p>
   if (!plan) return <div className="idk-focus" data-tone="unknown">
     <Signal tone="unknown">暂不提供仓位比例</Signal>

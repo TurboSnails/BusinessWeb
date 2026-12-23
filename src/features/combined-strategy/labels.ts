@@ -117,8 +117,8 @@ export function resolveExecutable(opts: {
   const fallback = (): ExecutablePosition => ({
     kind: 'fallback',
     text: visibleText(instruction),
-    holdShare: equityShare != null && Number.isFinite(equityShare) ? equityShare : null,
-    holdShareLabel: equityShare != null && Number.isFinite(equityShare) ? '当前档位' : null,
+    holdShare: null,
+    holdShareLabel: null,
     pendingImplied: null,
   })
 

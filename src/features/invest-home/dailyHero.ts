@@ -8,7 +8,7 @@ export const TASK_LABEL = { risk: '超限', watch: '待复核', info: '关注', 
 export type Task = {
   title: string; note: string; to: string; tone: keyof typeof TASK_LABEL
   /** 页面别处另有固定位置的事项，用来避免同一信息出现两次 */
-  kind?: 'month-end' | 'offset' | 'no-plan' | 'month-gap' | 'calendar'
+  kind?: 'tier-change' | 'month-end' | 'offset' | 'no-plan' | 'month-gap' | 'calendar'
 }
 
 export type DailyRules = {
@@ -114,6 +114,12 @@ export function dailyHero({ tasks, checking, nextReview, rules }: {
     state: 'gap', lead: verdict.text, title: top.title, body: [top.kind === 'no-plan' ? NO_PLAN : top.note], line: null,
     link: top.to === STRATEGY ? null : { to: top.to, label: '去补充' },
   }, top, [month])
+
+  const confirmed = tasks.find(t => t.kind === 'tier-change')
+  if (confirmed) return build({
+    state: 'wait', lead: '月底已正式定档', title: confirmed.title, body: [confirmed.note], line: null,
+    link: { to: confirmed.to, label: '查看本月配置' },
+  }, confirmed, [month])
 
   // 月底可能换档：月中什么都不用做，先说这句，再说哪天看、会怎样
   const change = tasks.find(t => t.kind === 'month-end')

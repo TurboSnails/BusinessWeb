@@ -5,7 +5,7 @@ import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { BREAKERS, COMPONENTS, evaluate, PILLARS, TIERS } from './model.mjs'
 import { monthEnd, panelAt, valueAt } from './panel.mjs'
-import { remainingSessions } from './calendar.mjs'
+import { lastUsSession } from './calendar.mjs'
 import { formatDate, formatReading } from './format.mjs'
 import { panelAtVintage, vintageKey } from './vintages.mjs'
 import { writeDatasetFile } from '../dataset-specs.mjs'
@@ -34,12 +34,20 @@ export function mergeDailyCloses(cached = [], recent = []) {
   return [...merged].sort(([a], [b]) => a.localeCompare(b))
 }
 
-/** 只把缓存最后一天之后的新收盘追加进缓存，历史部分保持不变。 */
+/** 追加新行情，也保存迟到的月末收盘；已有缓存行从不改写。 */
 export function extendDailyCache(cached = [], recent = []) {
   const rows = validRows(cached)
+  const first = rows[0]?.[0] ?? ''
   const last = rows.at(-1)?.[0] ?? ''
-  const added = validRows(recent).filter(([date]) => date > last).map(([date, value]) => [date, round2(value)])
-  return { rows: [...rows, ...added], added: added.length }
+  const present = new Set(rows.map(([date]) => date))
+  const added = []
+  for (const [date, value] of validRows(recent)) {
+    if (date < first || present.has(date)) continue
+    if (date <= last && date !== lastUsSession(month(date))) continue
+    present.add(date)
+    added.push([date, round2(value)])
+  }
+  return { rows: added.length ? [...rows, ...added].sort(([a], [b]) => a.localeCompare(b)) : rows, added: added.length }
 }
 
 export function serializeDailyCache({ source, fetchedAt, updatedAt, rows }) {
@@ -96,12 +104,6 @@ export function dailyTactical(average, prior9) {
   if (!Number.isFinite(average) || !Number.isFinite(prior9)) return { below: null, sma10: null }
   const sma10 = (prior9 * 9 + average) / 10
   return { below: average < sma10, sma10 }
-}
-
-function isOfficial(days, i) {
-  if (i < days.length - 1) return month(days[i + 1][0]) !== month(days[i][0])
-  const date = days[i][0]
-  return remainingSessions(date, monthEnd(date)) === 0
 }
 
 function snapshot(result, frame, below) {
@@ -223,11 +225,11 @@ export function buildDaily({
   for (let i = cursor; i < all.length; i += 1) {
     const [date, close] = all[i]
     const key = month(date)
-    if (mtd.key !== key) mtd = { key, sum: 0, count: 0, prior9: priorNine(panel, date) }
+    if (mtd.key !== key) mtd = { key, sum: 0, count: 0, prior9: priorNine(panel, date), finalSession: lastUsSession(key) }
     mtd.sum += close
     mtd.count += 1
     if (i < firstIndex) continue
-    const official = isOfficial(all, i)
+    const official = date === mtd.finalSession
     const last = i === all.length - 1 && currentFrame
     const { below } = dailyTactical(mtd.sum / mtd.count, mtd.prior9)
     // 月末正式定档日按月末日期取版本，其余取当天；与月度实时口径对齐。

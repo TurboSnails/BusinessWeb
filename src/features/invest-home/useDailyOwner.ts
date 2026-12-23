@@ -1,8 +1,7 @@
 // 每日决策页与投资首页深色块共用的数据：同一来源、同一参数，再交给 dailyHero 取舍，两页说法才会一致。
 import { useEffect, useMemo, useState } from 'react'
-import { beijingToday } from '../combined-strategy/freshness'
 import { loadCombinedStrategyDataset } from '../combined-strategy/load'
-import { evaluateQqqRisk, QQQ_PRICES_FILE, type QqqRiskState } from '../combined-strategy/qqqRisk'
+import { evaluateQqqRisk, nyClock, QQQ_PRICES_FILE, type QqqRiskState } from '../combined-strategy/qqqRisk'
 import { dailyFocus, officialPlan } from '../invest-desk/decision'
 import { monthEndOutlook, officialTier, type LoadedStrategy } from '../invest-desk/decisionMonthEnd'
 import { loadBoards, type Board } from '../invest-desk/model'
@@ -33,8 +32,9 @@ function useRules(day: string, attempt: number) {
   }, [attempt])
   const loading = strategy === undefined || data === undefined
   const cap = readEquityCap()
+  const marketDay = nyClock(new Date()).date
   const plan = useMemo(() => strategy?.freshness?.stale === false && !strategy.freshness.partial && data
-    ? officialPlan(strategy.data, data.summary, beijingToday(), cap) : null, [strategy, data, cap])
+    ? officialPlan(strategy.data, data.summary, marketDay, cap) : null, [strategy, data, cap, marketDay])
   const file = composite.status === 'ready' ? composite.data : null
   const monthEnd = useMemo(() => loading || composite.status === 'loading' ? null
     : monthEndOutlook(file, plan ? officialTier(strategy) : null), [loading, composite.status, file, strategy, plan])

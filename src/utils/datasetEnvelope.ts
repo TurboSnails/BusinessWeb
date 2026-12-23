@@ -19,7 +19,7 @@
 //
 // 过渡期读取方一律经 unwrapDataset：有外壳返回 { meta, data }，旧文件（没有外壳）meta 为 null、data 为原样。
 // 生产脚本用 scripts/lib/dataset-envelope.mjs 写外壳，两边的识别规则由测试对齐。
-import { addDays, daysBetween, latestReadySession, tradingDaysBetween } from '../../scripts/lib/trading-calendar.mjs'
+import { addDays, daysBetween, latestReadySession, marketDate, tradingDaysBetween } from '../../scripts/lib/trading-calendar.mjs'
 
 export const DATASET_FREQUENCIES = ['intraday', 'daily', 'weekly', 'monthly', 'quarterly', 'irregular', 'static'] as const
 export const DATASET_CALENDARS = ['cn', 'hk', 'us', 'days'] as const
@@ -187,7 +187,8 @@ function singleDatasetFreshness(meta: Pick<DatasetMeta, 'asOf' | 'expectedLagDay
   if (meta.frequency === 'static') return { asOf: asOf ?? null, expected, lag: null, unit, stale: false, detail: asOf ? `冻结快照，数据日 ${asOf}` : '冻结快照' }
   if (!asOf) return { asOf: null, expected, lag: null, unit, stale: true, detail: '文件没有写数据日期' }
   if (!isCalendarDate(asOf)) return { asOf: null, expected, lag: null, unit, stale: true, detail: '文件没有有效数据日期' }
-  if (asOf > addDays(expected, 3)) return { asOf, expected, lag: null, unit, stale: true, detail: `数据日 ${asOf} 晚于应到日 ${expected}，日期疑似有误` }
+  const latestDate = calendar === 'days' ? addDays(expected, 3) : marketDate(calendar, now)
+  if (asOf > latestDate) return { asOf, expected, lag: null, unit, stale: true, detail: `数据日 ${asOf} 晚于 ${latestDate}，日期疑似有误` }
   const lag = calendar === 'days' ? Math.max(0, daysBetween(asOf, expected)) : tradingDaysBetween(calendar, asOf, expected)
   const stale = lag > max
   const detail = lag === 0

@@ -7,6 +7,7 @@
 // - 对照：H 持有 SPY（主检验）、B 现行（SPY w、BIL 1 − w，次检验）；另报 K1（板块部分 w、BIL 1 − w，不放管理期货）；
 // - 套间成本 0.05% × Σ|目标 − 上月漂移后权重|，前推首月记 0；持有 SPY 不扣；不借钱。
 // 已写入的月末读数与月度收益只追加、不重算。
+import { lastUsSession } from './macro-posture/calendar.mjs'
 import {
   SHARE, addMonth, cagrOf, compound, frozenViolations, lastByMonth, maxDrawdown, monthsBetween, settled, tierFor,
 } from './turbulence-mf-forward.mjs'
@@ -125,12 +126,15 @@ const deadline = m => `${addMonth(m, 1)}-${String(WRITE_DEADLINE_DAY).padStart(2
 export function buildRecord({ previous, closes, liveRows, generatedAt, startReading = START_READING }) {
   const since = addMonth(startReading, 1)
   const last = Object.fromEntries(Object.entries(closes).map(([k, v]) => [k, lastByMonth(v)]))
-  const isSettled = m => settled(closes.spy, m) && SECTORS.every(s => settled(closes[s], m))
+  const isSettled = m => {
+    const day = lastUsSession(m)
+    return ['spy', ...SECTORS].every(s => closes[s].get(day) > 0 && settled(closes[s], m))
+  }
   // 月末价：须与 SPY 的月末是同一天，否则当作缺失
   const price = (s, m) => {
     const spy = last.spy.get(m)
     const row = last[s]?.get(m)
-    return spy && row && row[0] === spy[0] ? row[1] : null
+    return spy && row && row[0] === spy[0] && row[0] === lastUsSession(m) ? row[1] : null
   }
   const readings = (previous?.readings ?? []).map(r => ({ ...r }))
   const months = (previous?.months ?? []).map(r => ({ ...r }))

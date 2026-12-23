@@ -11,7 +11,7 @@ import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
   daysBetween, latestReadySession, recentTradingDays, tradingDaysBetween, addDays,
-  HOLIDAY_COVERAGE_THROUGH, holidayCoverageGaps, localParts, MARKETS,
+  HOLIDAY_COVERAGE_THROUGH, holidayCoverageGaps, localParts, marketDate, MARKETS,
 } from './lib/trading-calendar.mjs'
 import { datasetPayload, isDatasetEnvelope, metaProblems, pickMeta } from './lib/dataset-envelope.mjs'
 import { beijingDay } from './lib/finance-news/wscn.mjs'
@@ -82,6 +82,7 @@ export const ALLOWLIST = [
   { id: 'tabs.kpl-tabs.kpl-funds', observedDate: '2026-11-27', until: '2026-12-31', reason: '主力资金四个排行的源（东财 push2）境外 502，2026-12-04 起有意降级（91e2581f1）：资金历史单独发布到 kpl-funds-history.json，页面保留 11-27 的存档排行' },
   { id: 'envelope.kpl-funds', observedDate: '2026-11-27', until: '2026-12-31', reason: '同上：kpl-funds.json 外壳数据日即页面保留的 11-27 排行快照' },
   { id: 'macro.hk.hkd', observedDate: '2026-11-23', until: '2026-12-15', reason: 'FRED DEXHKUS（美联储 H.10）源本身最新观测即 2026-11-23（2026-12-06 核对 fredgraph.csv），不是抓取失败' },
+  { id: 'envelope.kpl-irm-sun', observedDate: '2026-12-13', until: '2026-12-29', reason: '周日分片：12-20（周日）两个平台都没有任何回复，没有新内容可写；页面按索引读分片，不读这份旧文件。12-27 起休市日零回复会写空分片' },
   // L-139 首个排序日 2026-12-31；在此之前空壳 asOf 停在建档日，不算采集停更
   { id: 'envelope.cbond-bsdl-forward/l139', observedDate: '2026-12-06', until: '2027-01-07', reason: 'L-139 第一个排序日是 2026-12-31，此前 rankings/prices 为空，外壳 asOf 停在 2026-12-06 建档日；12-31 收盘后开始逐日更新' },
 ]
@@ -111,7 +112,7 @@ export function judgeDate({ observed, market = 'cn', unit, max, now, expected })
   if (!observed || !/^\d{4}-\d{2}-\d{2}$/.test(observed)) return { observed: observed ?? null, status: 'error', detail: '缺少有效观测日期' }
   if (unit === 'trading') {
     const exp = expected ?? latestReadySession(calendarOf(market), now)
-    if (observed > addDays(exp, 3)) return { observed, expected: exp, status: 'error', detail: `观测日 ${observed} 晚于应到交易日，日期疑似错误` }
+    if (observed > marketDate(calendarOf(market), now)) return { observed, expected: exp, status: 'error', detail: `观测日 ${observed} 晚于市场当地今天，日期疑似错误` }
     const lag = tradingDaysBetween(calendarOf(market), observed, exp)
     return { observed, expected: exp, lag, unit, max, status: lag > max ? 'stale' : 'ok' }
   }

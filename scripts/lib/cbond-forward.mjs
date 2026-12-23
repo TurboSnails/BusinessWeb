@@ -7,6 +7,8 @@
 // 已写入的名单、漏记月份、债券静态信息、逐日收盘、指数收盘、退出与终值只追加、不改写；
 // 净值、分期收益、汇总与判定每次由这些重新推出（确定性）。
 
+import { addDays, hasHolidayCalendar, isTradingDay } from './trading-calendar.mjs'
+
 export const LEDGER = 'L-093'
 export const SINCE = '2026-11-30' // 第一个排序日
 export const N = 20
@@ -53,7 +55,12 @@ export function monthEnds(calendar, closedDay) {
     const d = calendar[i]
     if (d > closedDay) break
     const next = calendar[i + 1]
-    if ((next && next.slice(0, 7) !== d.slice(0, 7)) || (!next && noWeekdayLeftInMonth(d))) out.push(d)
+    if (next && next.slice(0, 7) === d.slice(0, 7)) continue
+    if (hasHolidayCalendar('cn', d)) {
+      let session = addDays(d, 1)
+      while (!isTradingDay('cn', session)) session = addDays(session, 1)
+      if (isTradingDay('cn', d) && session.slice(0, 7) !== d.slice(0, 7)) out.push(d)
+    } else if (next || noWeekdayLeftInMonth(d)) out.push(d)
   }
   return out
 }

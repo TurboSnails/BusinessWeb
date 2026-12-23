@@ -146,3 +146,15 @@ describe('你自己的持仓一行：读现组合的重算结果', () => {
     expect(row()).not.toContain('待重算')
   })
 })
+
+it('一月未正式冻结时，换算卡不显示月内预估比例', () => {
+  const data = combinedStrategyFixture()
+  data.current.official = { month: '2026-12', tier: null, previousTier: 'lean-offense' }
+  data.current.instruction = '上月底正式档位待确认，暂不给出仓位。'
+  data.current.macroTier = 'neutral'
+  data.current.equityShare = 0.7
+  wrap(<NowPanel data={data}/>)
+  expect(screen.getByTestId('mp-equity-cap-implied').textContent).toBe('暂不换算')
+  expect(screen.getByTestId('cs-now-tier').textContent).toContain('预估')
+  expect(screen.queryByText('2026 年 12 月底定档')).toBeNull()
+})

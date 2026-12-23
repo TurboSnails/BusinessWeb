@@ -68,7 +68,7 @@ describe('VerdictBar', () => {
 
   it('有阶段：展示可执行仓位与阶段动作', async () => {
     localStorage.removeItem('mp-equity-cap')
-    wrap(<VerdictBar fetcher={okFetcher()} stage={STAGES[1]} />)
+    wrap(<VerdictBar fetcher={okFetcher()} stage={STAGES[1]} today="2026-11-25" />)
     await waitFor(() => {
       const text = screen.getByTestId('verdict-bar-equity').textContent ?? ''
       expect(text).toContain('股票放约 85%')
@@ -111,4 +111,19 @@ describe('VerdictBar', () => {
     wrap(<VerdictBar fetcher={okFetcher()} today="2026-12-05" />)
     expect((await screen.findByTestId('verdict-bar-toggle')).textContent).toContain('定档未更新')
   })
+})
+
+it('元旦自动任务还在宽限期，也不能照十二月旧比例执行', async () => {
+  const data = combinedStrategyFixture()
+  data.current.official = { month: '2026-11', tier: 'lean-offense', previousTier: 'lean-offense' }
+  wrap(<VerdictBar fetcher={okFetcher(data)} today="2027-01-01"/>)
+  expect((await screen.findByTestId('verdict-bar-equity')).textContent).toContain('等待')
+  expect(screen.getByTestId('verdict-bar-toggle').textContent).not.toContain('85%')
+})
+
+it('跨年前夜已经收到十二月待定档记录，写明等十二月底', async () => {
+  const data = combinedStrategyFixture()
+  data.current.official = { month: '2026-12', tier: null, previousTier: 'lean-offense' }
+  wrap(<VerdictBar fetcher={okFetcher(data)} today="2026-12-31" />)
+  expect((await screen.findByTestId('verdict-bar-equity')).textContent).toContain('2026 年 12 月底')
 })

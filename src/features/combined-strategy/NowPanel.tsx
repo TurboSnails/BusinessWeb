@@ -1,3 +1,4 @@
+import { monthText } from './freshness'
 import InputDates from './InputDates'
 import React from 'react'
 import { CalendarDays, ClipboardList, Info, Layers3, TriangleAlert } from 'lucide-react'
@@ -14,8 +15,7 @@ import type { TacticalWatch } from './watch'
 
 function officialText(month: string | undefined): string | null {
   if (!month) return null
-  const m = Number(month.slice(5, 7))
-  return m ? `${m} 月底定档` : null
+  return monthText(month) + '底定档'
 }
 
 /** 现组合对照目标的一句话，按两种算法的结果推导 */
@@ -33,29 +33,33 @@ export default function NowPanel({
   data,
   watch = null,
   outdated = false,
+  pendingMonth = null,
+  waiting = null,
   riskLink,
   owner = OWNER_RESCORE,
 }: {
   data: CombinedStrategyFile
   watch?: TacticalWatch | null
   outdated?: boolean
+  pendingMonth?: string | null
+  waiting?: string | null
   riskLink?: React.ReactNode
   owner?: OwnerRescore
 }): JSX.Element {
   const { current } = data
   const tier = current.macroTier
   const share = formatSharePct(current.equityShare)
-  const official = officialText(current.official?.month)
+  const official = current.official?.tier ? officialText(current.official.month) : null
   const action = current.steps.find(step => step.title === '做法')?.text
   const capInput = useEquityCapInput()
   // 港股高股息 ETF 实盘（L-098 C2）读按新目标复算的数据；持仓一行读现组合的重算结果
   const hk = findCandidate('L-098', 'C2')
   const gfc = owner.crises.find(c => c.id === 'gfc2008')
   const position = resolveExecutable({
-    instruction: current.instruction,
+    instruction: pendingMonth ? `等待${monthText(pendingMonth)}底正式定档，暂不给本月目标比例。` : current.instruction,
     macroTier: current.macroTier,
     equityShare: current.equityShare,
-    official: current.official,
+    official: pendingMonth ? null : current.official,
     cap: capInput.cap,
   })
 
@@ -67,14 +71,14 @@ export default function NowPanel({
   const heat = current.heat && HEAT_LABEL[current.heat]
   return (
     <section className="cs-now cs-hero" id="cs-now" aria-labelledby="cs-now-title"
-      data-tier={outdated ? 'none' : current.official?.tier ?? 'none'}>
+      data-tier={outdated || pendingMonth ? 'none' : current.official?.tier ?? 'none'}>
       <div className="cs-hero__top">
-        <h2 id="cs-now-title" className="cs-hero__eyebrow">{outdated ? '历史读数 · 待更新' : '当前执行方案'}</h2>
+        <h2 id="cs-now-title" className="cs-hero__eyebrow">{outdated ? '历史读数 · 待更新' : pendingMonth ? '本月档位待确认' : '当前执行方案'}</h2>
         <span className="cs-hero__chips">
           {official && <span className={provisional ? 'cs-chip cs-chip--tier' : 'cs-chip'}>{official}
             {provisional && ' · ' + tierLabel(current.official?.tier) + ' · ' + formatSharePct(position.holdShare)}</span>}
           <span className={provisional ? 'cs-chip cs-chip--pending' : 'cs-chip cs-chip--tier'} data-testid="cs-now-tier">
-            {provisional && '月中预估 · '}{tierLabel(tier)}{share ? ` · ${share}` : ''}
+            {(provisional || pendingMonth || !current.official?.tier) && '月中预估 · '}{tierLabel(tier)}{share ? ` · ${share}` : ''}
           </span>
         </span>
         {riskLink}
@@ -88,13 +92,14 @@ export default function NowPanel({
             {heat && <span className="cs-heat" data-hot={current.heat === 'hot'}>市场{heat}</span>}
           </div>
           <p className="cs-now__instruction" data-testid="cs-instruction">{position.text}</p>
-          {action && <p className="cs-guidance">{visibleText(action)}</p>}
+          {action && !pendingMonth && <p className="cs-guidance">{visibleText(action)}</p>}
           <div className="cs-review-day">
             <CalendarDays size={16} aria-hidden="true"/>
             {outdated ? '原定复核' : '下次定档'} <b>{current.nextReview || '待确认'}</b>
             <a href="#cs-triggers">查看升降档条件 ↓</a>
           </div>
-          {watch && !outdated && (
+          {waiting && <p role="status">{waiting}，再核对月底档位。</p>}
+          {watch && !pendingMonth && !outdated && (
             <div className={`cs-watch${watch.close ? ' is-close' : ''}`} data-testid="cs-now-watch" role="note">
               <strong className="cs-watch__label">
                 {watch.close ? <TriangleAlert size={16} aria-hidden="true"/> : <Info size={16} aria-hidden="true"/>}
@@ -119,7 +124,7 @@ export default function NowPanel({
               不借钱：只有能确定是股市底部时才考虑加到最多 1.3 倍；目前没有通过检验的底部信号，所以不加。
               {' '}<a href="#cs-return">× 1.3 对照与理由</a>
             </p>
-            <h3 className="cs-now__steps-title">这个月要做的三件事</h3>
+            <h3 className="cs-now__steps-title">{pendingMonth ? '上次记录' : '这个月要做的三件事'}</h3>
             <ol className="cs-now__steps" data-testid="cs-steps">
               {current.steps.map((step, i) => (
                 <li key={step.title} data-testid={`cs-step-${step.title}`}>

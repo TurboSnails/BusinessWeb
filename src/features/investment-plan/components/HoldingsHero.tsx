@@ -59,6 +59,7 @@ export function HoldingsHero({ marks, holdings, ok, value, recordedTotal, availa
   const count = holdings.filter(r => !r.cash).length
   const cashShare = value > 0 ? `${((availableCash / value) * 100).toFixed(reserveLabel ? 2 : 1)}%` : '—'
   const age = marks?.hasMark ? dayDiff(marks.asOf.slice(0, 10), nyClock(new Date()).date) : 0
+  const dailyLabel = age > 0 && marks ? marks.asOf.slice(0, 10) + ' 当日盈亏' : '当日盈亏'
   const warning = !marks ? null
     : !marks.hasMark ? '还没有建仓后的报价，市值按建仓价暂计。'
       : age > STALE_DAYS ? `报价停在 ${marks.asOf.slice(0, 10)}，距今 ${age} 天，可能已过期。` : null
@@ -80,7 +81,7 @@ export function HoldingsHero({ marks, holdings, ok, value, recordedTotal, availa
           {warning && <p className="hf-hero__warn" role="status">{warning}</p>}
           <div className="hf-hero__gains">
             {marks ? <>
-              <div className="rf-metric rf-metric--lg"><Gain label="当日盈亏" amount={signed(daily)} rate={daily} /></div>
+              <div className="rf-metric rf-metric--lg"><Gain label={dailyLabel} amount={signed(daily)} rate={daily} /></div>
               <div className="rf-metric rf-metric--lg" data-testid="ip-track-summary"><Gain label="累计盈亏" amount={signed(cumulative)} rate={cumulative} />
                 {young && days > 0 && <p className="rf-sub" data-testid="ip-young">只记了 {days} 个交易日，看不出好坏</p>}
               </div>

@@ -1,4 +1,6 @@
 // 「月底会不会变档」的一句提醒：只用宏观攻守已算好的月内均线数据，不另算信号。
+import { lastUsSession } from '../../../scripts/lib/macro-posture/calendar.mjs'
+import { latestReadySession } from '../../../scripts/lib/trading-calendar.mjs'
 import { TIER_ORDER_DEFENSE_LEFT } from '../macro-posture/composite/labels'
 import type { CompositeFile, TierId } from '../macro-posture/composite/types'
 import { formatSharePct, tierLabel } from './labels'
@@ -25,6 +27,14 @@ function points(value: number): string {
 function monthDay(iso: string): string {
   const [, m, d] = iso.split('-').map(Number)
   return m && d ? `${m} 月 ${d} 日` : iso
+}
+
+/** 收盘后采集可能迟到，上一交易日的「剩余天数」不能继续当作预测。 */
+export function waitingForMonthEndClose(file: CompositeFile, marketMonth: string, now: Date): string | null {
+  const end = lastUsSession(marketMonth)
+  const close = file.current.tactical?.mtd?.lastClose.date
+  return end && latestReadySession('us', now, '16:00') >= end && (!close || close < end)
+    ? `等待 ${end} 收盘数据` : null
 }
 
 /**

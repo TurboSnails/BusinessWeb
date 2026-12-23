@@ -9,16 +9,16 @@ import NowPanel from './NowPanel'
 import ObjectivePanel from './ObjectivePanel'
 import PositionPanel from './PositionPanel'
 import { QqqRiskLink, QqqRiskView } from './QqqRiskCard'
-import { useQqqRisk } from './qqqRisk'
+import { nyClock, useQqqRisk } from './qqqRisk'
 import ResearchPanel from './ResearchPanel'
 import ReturnObjectivePanel from './ReturnObjectivePanel'
 import RulesPanel from './RulesPanel'
 import ViewPanel from './ViewPanel'
 import WhyPanel from './WhyPanel'
 import { useCompositePosture } from '../macro-posture/composite/load'
-import { beijingToday, officialFreshness } from './freshness'
+import { officialFreshness, pendingOfficialMonth } from './freshness'
 import { useHashReveal } from './useHashReveal'
-import { tacticalWatch } from './watch'
+import { tacticalWatch, waitingForMonthEndClose } from './watch'
 import type { CombinedStrategyState } from './load'
 
 /**
@@ -33,7 +33,6 @@ export default function StrategyView({ state, onRetry }: {
   const composite = useCompositePosture()
   const { retry, ...risk } = useQqqRisk()
   const riskCard = <QqqRiskView state={risk} onRetry={retry}/>
-  const watch = tacticalWatch(composite.status === 'ready' ? composite.data : null)
   useHashReveal(state.status === 'ready')
 
   if (state.status === 'loading') {
@@ -59,11 +58,20 @@ export default function StrategyView({ state, onRetry }: {
   }
 
   const { data, freshness } = state
-  const outdated = !!(freshness?.stale || freshness?.partial || officialFreshness(data.current.official?.month, beijingToday()).stale)
+  const now = new Date()
+  const today = nyClock(now).date
+  const official = data.current.official
+  const { stale } = officialFreshness(official?.month, today)
+  const pendingMonth = pendingOfficialMonth(official, today)
+  const outdated = !!(freshness?.stale || freshness?.partial || stale)
+  const month = today.slice(0, 7)
+  const file = composite.status === 'ready' ? composite.data : null
+  const waiting = file && waitingForMonthEndClose(file, month, now)
+  const watch = !waiting && file?.current.tactical?.mtd?.month === month ? tacticalWatch(file) : null
   return (
     <div className="cs-body">
       <AnchorNav />
-      <NowPanel data={data} watch={watch} outdated={outdated} riskLink={<QqqRiskLink state={risk}/>}/>
+      <NowPanel data={data} watch={watch} pendingMonth={pendingMonth} waiting={waiting} outdated={outdated} riskLink={<QqqRiskLink state={risk}/>}/>
       {riskCard}
       <ObjectivePanel />
       <ChangePanel data={data} outdated={outdated} />

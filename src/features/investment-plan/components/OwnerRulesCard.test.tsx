@@ -114,10 +114,10 @@ describe('我的策略卡片', () => {
 
   it('③按纽约月份核对：过月没有新配置时提示上次是几月的', () => {
     expect(refillGap(READING, new Date('2026-12-31T23:59:00-05:00'))).toBeNull()
-    expect(refillGap(READING, new Date('2027-01-01T00:30:00-05:00'))).toBe('1 月配置还没公布，上次是 12 月的')
-    expect(refillGap(READING, new Date('2027-01-04T09:30:00-05:00'))).toBe('1 月配置还没公布，上次是 12 月的')
+    expect(refillGap(READING, new Date('2027-01-01T00:30:00-05:00'))).toBe('2027 年 1 月配置还没公布，上次是 2026 年 12 月的')
+    expect(refillGap(READING, new Date('2027-01-04T09:30:00-05:00'))).toBe('2027 年 1 月配置还没公布，上次是 2026 年 12 月的')
     const row = monthTodo({ suggested: 85, tierLabel: '偏进攻', refill: READING, now: new Date('2027-01-04T09:30:00-05:00') })[2]
-    expect(row).toMatchObject({ reading: '1 月配置还没公布，上次是 12 月的', todo: '等新配置' })
+    expect(row).toMatchObject({ reading: '2027 年 1 月配置还没公布，上次是 2026 年 12 月的', todo: '等新配置' })
   })
 
   it('④12-24 开盘前算待执行，开盘后只写原定日期、不计数', () => {
@@ -154,4 +154,18 @@ describe('我的策略卡片', () => {
     expect(line.textContent).toMatch(/暂不判断.*月中观察不改变正式档位/)
     expect(line.textContent).not.toContain('调到')
   })
+})
+
+it('12-31 的金叉明确在下一年的首个 A 股交易日执行', () => {
+  const signal = item({ date: '2026-12-31', pending: 'buy' })
+  const line = broadLine(signal, signal.date, false, new Date('2026-12-31T08:00:00Z'))
+  expect(line).toContain('2027 年 1 月 4 日开盘买入')
+})
+
+it('③合计多于 100% 的配置读数不展示', async () => {
+  const invalid = { ...READING, next: { ...READING.next, R2: { eq: 0.85, mf: 0.15, cash: 0.15 } } }
+  const fetcher = async (url: string) => String(url).includes('refill-shadow') ? json({ readings: [invalid] }) : json(MARKET)
+  render(<MemoryRouter><OwnerRulesCard fetcher={fetcher as typeof fetch} /></MemoryRouter>)
+  await screen.findByTestId('ip-rule-cbond')
+  expect(screen.queryByTestId('ip-rule-refill')).toBeNull()
 })

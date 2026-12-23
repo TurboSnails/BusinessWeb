@@ -162,3 +162,12 @@ describe('本机账本是可选入口', () => {
     expect(screen.queryByRole('link', { name: '建一本收益账本' })).toBeNull()
   })
 })
+
+it('刚换的正式比例写进首页重点，避免被「没有需要处理的事」盖住', async () => {
+  const { dailyHero } = await import('./dailyHero')
+  const plan = { guidance: null, tier: '中性' as const, share: 70, target: 70, previous: 85, date: '2026-12-31', unchanged: false, review: '2027-01-29' }
+  const monthEnd = { status: 'pending' as const }
+  const tasks = ownerTasks({ book: { ...ownerBook(marks, now), seats: [], over: [] }, calendar: none, reports: [], monthEnd, plan, day: '2027-01-04' })
+  const hero = dailyHero({ tasks, checking: false, nextReview: plan.review, rules: { loading: false, plan, cap: 100, monthEnd, signals: [] } })
+  expect(hero.title).toContain('已从 85% 改为 70%')
+})

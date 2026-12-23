@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import {
-  START_MONTH, ZERO_SHA, checkDue, decide, e2pD, inputsFromFrozen, lastCalTradingDay, loadFrozen, parseLedger, prevTier, sha256, summarizeLedger, ym,
+  START_MONTH, ZERO_SHA, checkDue, decide, e2pD, inputsFromFrozen, lastCalTradingDay, loadFrozen, monthData, parseLedger, prevTier, sha256, summarizeLedger, ym,
 } from './erp-forward-record.mjs';
 import { buildFrozenWindow, serialize } from './research/erp-forward/build-frozen-window.mjs';
 
@@ -164,12 +164,15 @@ test('漏写：月末后 5 个交易日仍无数据 → missing 行沿用上月�
   assert.equal(parseLedger(appendAll(text, r)).rows.length, 3);
 });
 
-test('月末交易日不在日历上（未列出的休市日）：由东财确认、间隔 ≤ 5 个开市日时按数据实际日期补写', () => {
-  // 假设 2026-12-31 意外休市：数据最后一天 12-30，1 月 4 日起有新数据
+test('已覆盖年份等待实际月末；未覆盖年份保留按数据确认意外休市的规则', () => {
   const inp = inputsWith({ lg: { '2026-12': ['2026-12-30', 12.5] }, em: [['2026-12-30', 1.62], ['2027-01-04', 1.6]], cs: [['2026-12-30', 13.0], ['2027-01-04', 13.1]] });
   const r = decide({ inputs: inp, fr, now: at('2027-01-04T12:00:00Z') });
-  assert.equal(r.status, 'written-late');
-  assert.equal(JSON.parse(r.lines[0]).decision_date, '2026-12-30');
+  assert.equal(r.status, 'overdue');
+  assert.equal(r.lines.length, 0);
+  const unknown = inputsWith({ lg: { '2028-01': ['2028-01-28', 12.5] }, em: [['2028-01-28', 1.62], ['2028-02-01', 1.6]] });
+  const result = monthData('2028-01', { inputs: unknown, cnBond: [], now: at('2028-02-01T12:00:00Z') });
+  assert.equal(result.ready, true);
+  assert.equal(result.D, '2028-01-28');
   // 只有月初零星数据（间隔远超 5 个开市日）不能当作月末
   const sparse = inputsWith({ lg: { '2026-12': ['2026-12-04', 12.5] }, em: [['2026-12-04', 1.62], ['2027-01-04', 1.6]], cs: [['2027-01-04', 13.1]] });
   assert.equal(decide({ inputs: sparse, fr, now: at('2027-01-04T12:00:00Z') }).status, 'overdue');

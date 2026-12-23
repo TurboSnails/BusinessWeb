@@ -1064,3 +1064,9 @@ test('发布管线：接口查询失败只提示；故障会进入巡检告警�
     assert.deepEqual(alarmIds.filter(id => id.startsWith('release.')), ['release.deploy', 'release.pages'])
   })
 })
+
+test('长假首日提前收到的美股收盘有效，未来日期按纽约当地判断', () => {
+  const judge = (observed, now) => judgeDate({ observed, market: 'us', unit: 'trading', max: 0, now: new Date(now) })
+  assert.equal(judge('2027-01-04', '2027-01-04T21:30Z').status, 'ok')
+  assert.equal(judge('2027-01-05', '2027-01-05T01:00Z').status, 'error')
+})
