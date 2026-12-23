@@ -4,17 +4,17 @@
     {
       "id": "legulegu-index-basic-pe",
       "url": "https://legulegu.com/api/stockdata/index-basic-pe",
-      "fetchedAt": "2026-12-23T02:42:46.094Z"
+      "fetchedAt": "2026-12-23T20:11:54.814Z"
     },
     {
       "id": "eniu-hsi-pe",
       "url": "https://eniu.com/chart/peindex/hkhsi/t/all",
-      "fetchedAt": "2026-12-23T02:42:46.094Z"
+      "fetchedAt": "2026-12-23T20:11:54.814Z"
     },
     {
       "id": "hkma-hibor-daily",
       "url": "https://api.hkma.gov.hk/public/market-data-and-statistics/daily-monetary-statistics/daily-figures-interbank-liquidity?pagesize=100&offset=0&sortby=end_of_date&sortorder=desc",
-      "fetchedAt": "2026-12-23T02:42:46.094Z"
+      "fetchedAt": "2026-12-23T20:11:54.814Z"
     },
     {
       "id": "index-history",
@@ -33,7 +33,7 @@
     }
   ],
   "asOf": "2026-11-30",
-  "generatedAt": "2026-12-23T02:42:46.094Z",
+  "generatedAt": "2026-12-23T20:11:54.814Z",
   "frequency": "monthly",
   "expectedLagDays": 45,
   "calendar": "cn",
@@ -74,19 +74,19 @@
         "share": 0.75,
         "inputs": {
           "pe": {
-            "value": 12.69,
-            "date": "2026-12-22",
+            "value": 12.68,
+            "date": "2026-12-23",
             "source": "legulegu:index-basic-pe addTtmPe（沪深300 滚动市盈率）",
-            "percentile": 0.633333
+            "percentile": 0.629167
           },
           "price": {
-            "value": 3964.47,
+            "value": 3929.45,
             "date": "2026-12-23",
             "source": "index-history.json indexes.csi300.monthly"
           },
           "rate": {
             "value": 1.38,
-            "date": "2026-12-22",
+            "date": "2026-12-23",
             "source": "cn-market-data.json series.cnShibor3m（3M Shibor 月末结算值；研究用 FRED，见 CLARIFY-2）"
           },
           "ratePrev3": {
@@ -112,19 +112,19 @@
         "share": 0.5,
         "inputs": {
           "pe": {
-            "value": 12.5,
-            "date": "2026-12-22",
+            "value": 12.7,
+            "date": "2026-12-23",
             "source": "eniu.com/chart/peindex/hkhsi/t/all + data-raw/jixing-global/hk-daily.json 官方日报拼接",
-            "percentile": 0.5875
+            "percentile": 0.604167
           },
           "price": {
-            "value": 22727.59,
-            "date": "2026-12-23",
+            "value": 22214.8,
+            "date": "2026-12-21",
             "source": "index-history.json indexes.hsi.daily → lastByMonth（不用 hsi.monthly，见 CLARIFY-2 / TODO parseMonthly）"
           },
           "rate": {
-            "value": 4.20798,
-            "date": "2026-12-22",
+            "value": 4.15232,
+            "date": "2026-12-23",
             "source": "HKMA daily-figures-interbank-liquidity hibor_fixing_1m → 月末最后营业日（不用月度公报，避免发布滞后）"
           },
           "ratePrev3": {
