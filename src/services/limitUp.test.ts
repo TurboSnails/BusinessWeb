@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
-import { loadLimitUp, previousTradingDate } from './limitUp'
+import { latestOpenDate, loadLimitUp, previousTradingDate } from './limitUp'
 const payload = (date: string) => ({ code: 200, data: { plate_stock: [{ secu_name: '医药', change: .02, plate_stock_up_num: 1, stock_list: [{ secu_code: 'sz000710', secu_name: '贝瑞基因', change: .1, last_px: 10, cmc: 100000000, time: `${date} 09:33:06`, up_num: '4天2板' }] }] } })
 const response = (body: unknown) => new Response(JSON.stringify(body), { headers: { 'content-type': 'application/json' } })
 afterEach(() => vi.useRealTimers())
@@ -46,4 +46,19 @@ it('请求超时显示超时错误，不回退历史日期', async () => {
 })
 it('拒绝非法日历日期', () => {
   expect(() => previousTradingDate('2026-02-31')).toThrow('有效日期')
+})
+
+it('当天 9:30 前先取上一交易日，开盘后取当天；查历史日期不受影响', async () => {
+  const urls: string[] = []
+  const fetcher = (async (url: string) => {
+    urls.push(String(url))
+    return new Response(JSON.stringify({ code: 200, data: { plate_stock: [{ secu_name: '测试板块', stock_list: [] }] } }))
+  }) as unknown as typeof fetch
+  const early = new Date('2026-12-24T07:50:00+08:00'), open = new Date('2026-12-24T09:31:00+08:00')
+  expect(latestOpenDate(early)).toBe('2026-12-23')
+  expect(latestOpenDate(open)).toBe('2026-12-24')
+  expect(await loadLimitUp('2026-12-24', true, undefined, fetcher, early)).toMatchObject({ status: 'closed', dataDate: '2026-12-23' })
+  expect(await loadLimitUp('2026-12-24', true, undefined, fetcher, open)).toMatchObject({ status: 'ready', dataDate: '2026-12-24' })
+  expect(await loadLimitUp('2026-12-22', true, undefined, fetcher, early)).toMatchObject({ status: 'ready', dataDate: '2026-12-22' })
+  expect(urls.map(u => new URL(u, 'https://x').searchParams.get('date'))).toEqual(['20261223', '20261224', '20261222'])
 })

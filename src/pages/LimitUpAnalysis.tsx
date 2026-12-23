@@ -11,7 +11,7 @@ import {
   BarChart2
 } from 'lucide-react'
 import { hasHolidayCalendar } from '../../scripts/lib/trading-calendar.mjs'
-import { loadLimitUp, shanghaiDate, isClosedDate, type LimitUpResult } from '../services/limitUp'
+import { loadLimitUp, shanghaiDate, isBeforeOpen, isClosedDate, type LimitUpResult } from '../services/limitUp'
 import { getLimitUpCache, saveLimitUpCache, readLimitUpView, saveLimitUpView } from '../services/limitUpCache'
 import type { LimitUpConcept, LimitUpStock } from '../types'
 import { EmptyState, Page, TableWrap } from '../components/ui'
@@ -127,8 +127,9 @@ export default function LimitUpAnalysis(): JSX.Element {
       <div role="status" className="ui-callout ui-callout--muted limitup-status">
         <div className="ui-callout__body">
           {isClosedDate(selectedDate) && <div>{selectedDate} 为休市日，使用此前最近的有效交易日数据。</div>}
+          {isBeforeOpen(selectedDate) && <div>今天 9:30 才开盘，先看上一个交易日。</div>}
           {result && <div>数据日期：{result.dataDate || '未取得'} · 获取时间：{new Date(result.fetchedAt).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' })}（北京时间）</div>}
-          {loading ? (result ? '正在刷新，继续显示已有数据…' : '正在获取数据…') : error ? (result ? '刷新失败，继续显示上次成功获取的数据；数据时间见上方。' : '接口失败，尚未取得可展示的数据；这不代表没有涨停股票。') : result?.status === 'empty' ? `${selectedDate} 为交易日，数据源返回空列表，当前暂无板块数据。` : result?.dataDate ? `数据日期：${result.dataDate}${result.status === 'closed' ? '（休市回退）' : ''}` : '休市：此前10个交易日内未找到有效数据。'}
+          {loading ? (result ? '正在刷新，继续显示已有数据…' : '正在获取数据…') : error ? (result ? '刷新失败，继续显示上次成功获取的数据；数据时间见上方。' : '接口失败，尚未取得可展示的数据；这不代表没有涨停股票。') : result?.status === 'empty' ? `${selectedDate} 为交易日，数据源返回空列表，当前暂无板块数据。` : result?.dataDate ? `数据日期：${result.dataDate}${result.status !== 'closed' ? '' : isClosedDate(selectedDate) ? '（休市回退）' : '（上一个交易日）'}` : '休市：此前10个交易日内未找到有效数据。'}
         </div>
       </div>
 

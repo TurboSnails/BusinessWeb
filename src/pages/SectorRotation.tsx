@@ -4,7 +4,7 @@ import PlateRanking from '../features/sector-rotation/PlateRanking'
 import SectorFlow from '../features/sector-rotation/SectorFlow'
 import { loadSectorPayload, readSectorView, saveSectorView, sectorStorageStatus, sectorUpdatedAt } from '../services/sectorCache'
 import { useSectorRefresh } from '../services/useSectorRefresh'
-import { shanghaiDate, isClosedDate, previousTradingDate } from '../services/limitUp'
+import { shanghaiDate, isClosedDate, latestOpenDate } from '../services/limitUp'
 import { Callout, Card, Dialog, EmptyState, Page, TableWrap } from '../components/ui'
 import '../styles/a-share.css'
 import { formatPercent } from '../utils/format'
@@ -67,7 +67,7 @@ function SectorRotationView({ tabs }: { tabs: React.ReactNode }): JSX.Element {
   useEffect(() => {
     if (initialView) return
     const dates: string[] = []
-    let date = shanghaiDate()
+    let date = latestOpenDate()
     for (let count = 0; dates.length < 14 && count < 40; count++) {
       if (!isClosedDate(date)) dates.push(date)
       const previous = new Date(`${date}T00:00:00Z`)
@@ -163,7 +163,7 @@ function SectorRotationView({ tabs }: { tabs: React.ReactNode }): JSX.Element {
   }, [loading, selectedDates, sectorDataByDate, plateRawDataByDate, filterType, sortBy, topN, updatedAt])
 
   useSectorRefresh(loading ? [] : Object.keys(sectorDataByDate), async (latest, signal) => {
-    const currentTradingDate = previousTradingDate(shanghaiDate())
+    const currentTradingDate = latestOpenDate()
     const date = currentTradingDate > latest ? currentTradingDate : latest
     try {
       const result = await fetchSectorData(date, true, signal)

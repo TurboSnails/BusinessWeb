@@ -1,7 +1,8 @@
 // V3 前推净值路径：只读 stress-signal.json 的 v3-20261218 冻结 half，对照 hold。
 // 时点与成本对齐 scripts/lib/stress-policies.mjs simulatePath（收益用已成交仓位，收盘再换昨日目标，单边 10bp）。
-// 禁止回测补写；断档 / 样本不足 / 汇总不一致一律空路径。
+// 禁止回测补写；真断档 / 样本不足 / 汇总不一致一律空路径。
 
+import { previousTradingDay } from '../../../scripts/lib/trading-calendar.mjs'
 import type { PathPoint, PathResult } from './paths'
 
 const RULE = 'v3-20261218'
@@ -67,6 +68,11 @@ function readHalfWeight(weights: unknown): { half: number } | null | undefined {
   return { half }
 }
 
+/** 账本前一行就是上一个交易日：标记是来源漏价造成的误报，收盘其实相连。冻结行不改，这里只核对日期。 */
+function falseGap(prevDate: string | null, date: string): boolean {
+  return prevDate !== null && previousTradingDay('us', date) === prevDate
+}
+
 function readRow(raw: unknown, prevDate: string | null, todayN: number): V3Row | string {
   const row = obj(raw)
   if (!row) return '行不是对象'
@@ -81,7 +87,7 @@ function readRow(raw: unknown, prevDate: string | null, todayN: number): V3Row |
   const close = num(row.close)
   if (close == null || !(close > 0)) return `收盘非法：${date}`
   if (typeof row.gap !== 'boolean') return `缺 gap 标记：${date}`
-  if (row.gap) return `收盘断档：${date}`
+  if (row.gap && !falseGap(prevDate, date)) return `收盘断档：${date}`
   const weights = readHalfWeight(row.weights)
   if (weights === undefined) return `half 仓位非法：${date}`
   return { date, close, gap: row.gap, weights }
@@ -190,5 +196,8 @@ export function v3Path(raw: unknown, today: string): PathResult {
     return fail('hold 路径与 paths.hold 的 total/maxDD 不一致')
   }
 
-  return { points: sim.points, benchmark: BENCHMARK, note: NOTE }
+  const mislabelled = rows.filter(r => r.gap).map(r => r.date)
+  const note = mislabelled.length
+    ? `${NOTE}${mislabelled.join('、')} 因行情来源漏了前一天收盘被误标断档，账本里两天收盘相连，按连续计算。` : NOTE
+  return { points: sim.points, benchmark: BENCHMARK, note }
 }

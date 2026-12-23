@@ -105,10 +105,22 @@ describe('v3Path 手造半仓 vs hold，对照官方 simulatePath', () => {
   it('缺 paths 汇总 → 空路径', () => {
     expect(v3Path({ v3: { ...hand.v3, paths: null } }, '2026-12-22').error).toMatch(/缺 paths/)
   })
-  it('任一 gap → 空路径', () => {
+  it('真断档 → 空路径', () => {
     const raw = structuredClone(hand)
+    raw.v3.rows.splice(1, 1)
     raw.v3.rows[1].gap = true
     expect(v3Path(raw, '2026-12-22')).toMatchObject({ points: [], error: expect.stringMatching(/断档/) })
+  })
+  it('前一行就是上一交易日的断档标记是误报：照常核算，并在说明里写明', () => {
+    const raw = structuredClone(hand)
+    raw.v3.rows[2].gap = true
+    // 断档标记当天不换仓，与账本汇总同一口径
+    const sim = (id: string, fixed: number | null) => simulatePath(raw.v3.rows, id, 10, fixed)!
+    raw.v3.paths = { half: sim('half', null), hold: sim('hold', 1) }
+    const r = v3Path(raw, '2026-12-22')
+    expect(r.error).toBeUndefined()
+    expect(r.points).toHaveLength(3)
+    expect(r.note).toContain('2026-12-22 因行情来源漏了前一天收盘被误标断档')
   })
   it('未来日期和非正收盘都不能参与计算', () => {
     expect(v3Path(hand, TODAY).error).toMatch(/未来日期/)

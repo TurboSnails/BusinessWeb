@@ -1,5 +1,5 @@
 import type { LimitUpConcept } from '../types'
-import { isTradingDay } from '../../scripts/lib/trading-calendar.mjs'
+import { isTradingDay, latestReadySession } from '../../scripts/lib/trading-calendar.mjs'
 import { clsProxy } from './clsProxy'
 
 export function shanghaiDate(now = new Date()): string {
@@ -10,6 +10,13 @@ function dayBefore(date: string): string {
 }
 export function isClosedDate(date: string): boolean {
   return !isTradingDay('cn', date)
+}
+/** 已经开盘的最近一个交易日：交易日 9:30 之前当天还没有数据，用上一交易日 */
+export function latestOpenDate(now = new Date()): string {
+  return latestReadySession('cn', now, '09:30')
+}
+export function isBeforeOpen(date: string, now = new Date()): boolean {
+  return date === shanghaiDate(now) && !isClosedDate(date) && latestOpenDate(now) < date
 }
 export function previousTradingDate(date: string): string {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || (!Number.isFinite(Date.parse(`${date}T00:00:00Z`)) || new Date(`${date}T00:00:00Z`).toISOString().slice(0, 10) !== date)) throw new Error('请选择有效日期')
@@ -45,10 +52,11 @@ function parsePayload(payload: unknown, date: string): LimitUpConcept[] {
   if (dates.size && (dates.size !== 1 || !dates.has(date))) throw new Error(`数据日期不匹配：请求 ${date}，返回 ${Array.from(dates).join('、')}`)
   return concepts
 }
-export async function loadLimitUp(date: string, onlyLimitUp: boolean, signal?: AbortSignal, fetcher: typeof fetch = fetch): Promise<LimitUpResult> {
-  const closed = isClosedDate(date)
-  let target = previousTradingDate(date)
-  // 只在明确休市时向前寻找数据；交易日请求失败绝不按休市处理。
+export async function loadLimitUp(date: string, onlyLimitUp: boolean, signal?: AbortSignal, fetcher: typeof fetch = fetch, now = new Date()): Promise<LimitUpResult> {
+  const beforeOpen = isBeforeOpen(date, now)
+  const closed = isClosedDate(date) || beforeOpen
+  let target = previousTradingDate(beforeOpen ? latestOpenDate(now) : date)
+  // 只在明确休市或当天还没开盘时向前寻找数据；交易日请求失败绝不按休市处理。
   for (let attempt = 0; attempt < (closed ? 10 : 1); attempt++) {
     const controller = new AbortController()
     const abort = () => controller.abort()

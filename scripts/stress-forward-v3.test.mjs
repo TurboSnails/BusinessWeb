@@ -73,6 +73,15 @@ test('延续期不重复建事件，按下一收盘计算21和63日，已冻结�
   assert.equal(partial.events[0].r21,null)
   assert.deepEqual(book.rows.slice(0,32),partial.rows)
 })
+test('来源事后抹掉前一天收盘，账本里那天还在：不算断档，也不清零连续天数',()=>{
+  const book=run(5)
+  const next=input(5)
+  const lost=book.rows.at(-1).date, i=next.axis.indexOf(lost)
+  const axis=next.axis.filter(d=>d!==lost), acwi=next.acwi.filter((_,j)=>j!==i)
+  const row=updateV3(book,{...next,axis,acwi}).rows.at(-1)
+  assert.equal(row.gap,false)
+  assert.equal(row.streak,6)
+})
 test('断档不补成交，不把更晚的日期当成入场或到期日',()=>{
   const book=run(35,11)
   assert.ok(book.rows[11].gap)

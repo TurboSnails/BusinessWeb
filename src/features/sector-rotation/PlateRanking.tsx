@@ -1,16 +1,16 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { Callout, Card, EmptyState, TableWrap } from '../../components/ui'
-import { isClosedDate, loadLimitUp, shanghaiDate } from '../../services/limitUp'
+import { isClosedDate, latestOpenDate, loadLimitUp } from '../../services/limitUp'
 import { getLimitUpCache, saveLimitUpCache } from '../../services/limitUpCache'
 import { buildPlateRanking, HOT_THRESHOLD_PCT, plateDaysOf, type PlateCell, type PlateDay } from './rankMatrix'
 
 const DAYS = 20
 const PAGE_SIZE = 40
 
-/** 最近 DAYS 个交易日（含今天，新到旧），跳过周末与已核实的节假日 */
+/** 最近 DAYS 个交易日（开盘后含今天，新到旧），跳过周末与已核实的节假日 */
 function recentTradingDates(): string[] {
   const dates: string[] = []
-  let date = shanghaiDate()
+  let date = latestOpenDate()
   for (let guard = 0; dates.length < DAYS && guard < 60; guard++) {
     if (!isClosedDate(date)) dates.push(date)
     const prev = new Date(`${date}T00:00:00Z`)

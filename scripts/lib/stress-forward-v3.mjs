@@ -2,6 +2,7 @@
 import { createHash } from 'node:crypto'
 import { isDeepStrictEqual } from 'node:util'
 import { isCalendarDate } from './dataset-envelope.mjs'
+import { previousTradingDay } from './trading-calendar.mjs'
 import { tenMonthTrendOk, ON_WINDOW, THRESHOLD } from './stress-signal.mjs'
 import { columns, votes } from './stress-v3-inputs.mjs'
 import { POLICY_IDS, countVotes, policyWeights, simulatePath } from './stress-policies.mjs'
@@ -100,7 +101,8 @@ export function updateV3(previous, { axis, acwi, primary, latest, sources, now, 
   const date = axis.at(-1), close = acwi.at(-1), prev = book.rows.at(-1)
   if (!live || !date || date < SINCE || date <= (prev?.date ?? '') || !timely(date,now)) return book
   if (!Number.isFinite(close) || close <= 0 || axis.length !== acwi.length || axis.length < 3) return book
-  const gap = Boolean(prev && axis.at(-2) !== prev.date)
+  // 来源事后抹掉前一天收盘时（2026-12-22 雅虎），账本里那天还在，不算断档。
+  const gap = Boolean(prev && axis.at(-2) !== prev.date && previousTradingDay('us', date) !== prev.date)
   const main = primary?.date === date ? {hits:primary.hits, n:primary.n} : null
   const base = latest?.date === date ? {hits:latest.hits, n:latest.n} : null
   const trendOk = prev?.date.slice(0,7) === date.slice(0,7) ? prev.trendOk : tenMonthTrendOk(axis,acwi,axis.length-1)
