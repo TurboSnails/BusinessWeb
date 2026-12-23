@@ -1,0 +1,522 @@
+[
+ {
+  "file": "B-papers.json",
+  "id": "Anarkulova-2022",
+  "verdict": "fix",
+  "problem": "没写清 12% 指拿本国股票的投资者。读者会当成全球分散持股，与总结第 4 条「分散是为了防某一个国家长期低迷」混在一起。",
+  "correct": "finding 改为：「只拿本国股票（分散在很多公司）30 年，估计有 12% 的概率跑不赢通胀；股票拿得久不等于安全。」B-allocation.md 总结第 3 条改为：「39 个发达国家的历史估算，把钱分散在本国股票里拿 30 年，仍有 12% 的概率跑不赢通胀 [Anarkulova-2022]。」",
+  "evidence": "https://ideas.repec.org/a/eee/jfinec/v143y2022i1p409-433.html ：“we estimate a 12% chance that a diversified investor with a 30-year investment horizon will lose relative to inflation”；作者说明 https://corpgov.law.harvard.edu/2021/12/13/stocks-for-the-long-run-evidence-from-a-broad-sample-of-developed-markets ：“a follow-up project that extends our evidence on domestic stocks to a broader set of asset classes (i.e., international stocks…)”"
+ },
+ {
+  "file": "B-papers.json",
+  "id": "WangLiLiu-2017",
+  "verdict": "ok",
+  "problem": "",
+  "correct": "",
+  "evidence": "https://api.openalex.org/works/doi:10.2478/fprj-2017-0006（摘要）与 https://api.crossref.org/works/10.2478/fprj-2017-0006（作者、年份、卷期页）：“produces retirement outcomes inferior to conventional life cycle strategy, and demonstrates significant inferiority when compared to dynamic life cycle strategy”。报告给的 checkedUrl 对脚本返回 403，未在该页核对。"
+ },
+ {
+  "file": "B-papers.json",
+  "id": "Goyal-2024",
+  "verdict": "ok",
+  "problem": "",
+  "correct": "",
+  "evidence": "https://ideas.repec.org/a/oup/rfinst/v37y2024i11p3490-3557..html ：“More than one-third of these new variables no longer have empirical significance even in-sample. Of those that do, half have poor out-of-sample performance.”"
+ },
+ {
+  "file": "B-papers.json",
+  "id": "CampbellThompson-2008",
+  "verdict": "ok",
+  "problem": "",
+  "correct": "",
+  "evidence": "https://www.nber.org/papers/w11468 ：“The out-of-sample predictive power is small, but we find that it is economically meaningful.” 核对的是工作论文摘要，报告已注明；期刊卷期页经 Crossref 核对。"
+ },
+ {
+  "file": "B-papers.json",
+  "id": "Huang-2020",
+  "verdict": "ok",
+  "problem": "",
+  "correct": "",
+  "evidence": "https://ideas.repec.org/a/eee/jfinec/v135y2020i3p774-794.html ：“the TSM strategy is profitable, but its performance is virtually the same as that of a similar strategy that is based on historical sample mean”"
+ },
+ {
+  "file": "B-papers.json",
+  "id": "Zakamulin-2014",
+  "verdict": "ok",
+  "problem": "",
+  "correct": "",
+  "evidence": "https://ideas.repec.org/a/pal/assmgt/v15y2014i4d10.1057_jam.2014.25.html ：“the performance of market timing strategies is highly overstated, to say the least”"
+ },
+ {
+  "file": "B-papers.json",
+  "id": "Cederburg-2020",
+  "verdict": "fix",
+  "problem": "数字正确。caveat 漏了后续的反方论文：DeMiguel、Martín-Utrera、Uppal 2024（Journal of Finance）认为，多因子写法在样本外、扣成本后仍有效。",
+  "correct": "caveat 末尾加：「后续有不同结论：DeMiguel 等 2024 年（Journal of Finance 79(6)，doi.org/10.1111/jofi.13395）把多个因子合在一起、按市场波动调权重，样本外扣成本后仍胜过不调的组合；那是多因子组合，个人只拿指数用不上。」B-allocation.md 信号表「波动率调仓」反面证据格末尾加：「DeMiguel 等 2024 的多因子写法扣成本后仍有效，但个人难以照做」。",
+  "evidence": "https://www.lehigh.edu/~xuy219/research/COWY.pdf ：“the volatility-managed versions outperform in 53 cases… only eight strategies”，“lower CER relative to the original portfolio in 72 of 103 cases”；https://ideas.repec.org/a/bla/jfinan/v79y2024i6p3859-3891.html ：“outperforms its unconditional counterpart even out-of-sample and net of costs”"
+ },
+ {
+  "file": "B-papers.json",
+  "id": "EngstromSharpe-2019",
+  "verdict": "fix",
+  "problem": "两处。① 「10 年减 2 年利差没有预测力」没有限定对象：论文说的是对股票超额收益没有预测力；对经济增速，它的倒挂仍有解释力，只是较弱。② 论文已正式发表，仍写成工作论文。22 个百分点、1972–2018、五段离场期都正确。",
+  "correct": "finding 末句改为：「常用的 10 年减 2 年利差对股票超额收益没有预测力（对经济仍有一些，只是弱于近端利差）。」venue 改为：「Financial Analysts Journal 75(4)，37–49（数字核对自美联储工作论文 2018-055 修订版）」，url 改为 https://doi.org/10.1080/0015198X.2019.1625617 。B-allocation.md 信号表改为：「同一篇：10 年减 2 年利差对股票回报没有预测力。五段离场期太少」。",
+  "evidence": "https://www.federalreserve.gov/econres/feds/files/2018055r1pap.pdf ：“a 22 percent lower average excess return when inverted… neither the level of the 10-year/2-year yield spread nor its inversion dummy has any predictive power”；同文 GDP 回归：“only the dummy, with a coefficient of -2.6, contributes”；期刊信息：https://api.crossref.org/works/10.1080/0015198x.2019.1625617"
+ },
+ {
+  "file": "B-papers.json",
+  "id": "GilchristZakrajsek-2012",
+  "verdict": "ok",
+  "problem": "",
+  "correct": "",
+  "evidence": "https://www.nber.org/papers/w17021 ：“the predictive content of credit spreads is due primarily to movements in the excess bond premium… lead to significant declines in economic activity and equity prices”"
+ },
+ {
+  "file": "B-papers.json",
+  "id": "Boyd-2005",
+  "verdict": "ok",
+  "problem": "",
+  "correct": "",
+  "evidence": "https://www.nber.org/papers/w8092 ：“'good news' for stocks during economic expansions and 'bad news' during economic contractions”"
+ },
+ {
+  "file": "B-papers.json",
+  "id": "Chen-2005",
+  "verdict": "ok",
+  "problem": "",
+  "correct": "",
+  "evidence": "https://ideas.repec.org/p/hkg/wpaper/0511.html ：“not particularly useful for forecasting the returns… can reduce the volatility of the portfolio investment without significantly lowering the average return”"
+ },
+ {
+  "file": "B-papers.json",
+  "id": "Chuang-2024",
+  "verdict": "ok",
+  "problem": "",
+  "correct": "",
+  "evidence": "https://ideas.repec.org/a/eee/pacfin/v84y2024ics0927538x24000295.html ：“only a few complex rules outperform SSEC in different testing sub-periods, and no trading rules outperform GEM… most lucrative rules yield negative returns in the out-of-sample periods once transaction costs were considered”"
+ },
+ {
+  "file": "B-papers.json",
+  "id": "Hansman-2025",
+  "verdict": "ok",
+  "problem": "",
+  "correct": "",
+  "evidence": "https://ideas.repec.org/a/oup/rfinst/v38y2025i5p1502-1544..html ：“arbitrageurs anticipated and bought in advance of a significant causal effect of credit… margin debt contributes to stock market fluctuations”"
+ },
+ {
+  "file": "B-papers.json",
+  "id": "Anarkulova-2024",
+  "verdict": "fix",
+  "problem": "把 55% 回撤写成全股票配置的「代价」，会误导。同一张表里股债平衡组合是 54%，目标日期基金 52%，只拿本国股票 67%，全拿短期国库券也有 42%。论文的意思是各种方案都会大跌，全股票没有明显更糟。caveat 也没提 AQR 的 Asness 公开反对。",
+  "correct": "finding 末句改为：「工作期间最大实际回撤平均 55%，和股债平衡组合（54%）、目标日期基金（52%）差不多，低于只拿本国股票（67%）。」caveat 加：「AQR 创始人 Asness 2024 年公开批评它只是照着历史涨幅买。」advice 改为：「不要让单一国家决定全部结果；换成股债平衡也躲不开五成左右的实际回撤，先问自己能不能承受。」",
+  "evidence": "https://www.aeaweb.org/conference/2025/program/paper/EFddaa8b ：“average maximal drawdowns of 42% for bills, 67% for domestic stocks, 54% for the balanced strategy, 52% for the TDF, and 55% for the optimal strategy”；https://fortune.com/2024/02/16/billionaire-cliff-asness-aqr-paper-only-buy-stocks-not-financial-analysis-finger-painting/ ：“is not financial analysis, it is finger painting”"
+ },
+ {
+  "file": "B-papers.json",
+  "id": "Asness-2011",
+  "verdict": "fix",
+  "problem": "JSON 数字正确，但没说全球组合是 22 国等权，不是市面上按市值加权的全球基金（论文里美国平均占一半）。正文「一个月的急跌里，分散帮助很小」说过头：各国最差单月平均跌 27.0%，同月全球组合平均跌 17.2%；只有美国几乎没帮助（21.4% 对 21.0%）。",
+  "correct": "finding 改为：「全球分散挡不住短期急跌，但能缓解长期低迷：最差五年里，单一国家平均实际亏 57%，22 国等权的全球组合平均亏 39%。」caveat 加：「全球组合是等权的，不等于市值加权的全球基金。」B-allocation.md 改为：「一个月的急跌里仍会一起跌：各国最差单月平均跌 27%，同月全球组合平均跌 17%；美国投资者几乎没得到保护（21.4% 对 21.0%）。」",
+  "evidence": "https://www.aqr.com/-/media/AQR/Documents/Insights/Journal-Article/International-Diversification-Works-Eventually.pdf ：“the average worst five-year return for the local portfolios was –57 percent… for the global portfolios was –39 percent”；“average worst monthly local return was –27.0 percent, whereas the global portfolios produced average monthly returns of –17.2 percent”；“We used an equal-weighted portfolio of all stock market indices”"
+ },
+ {
+  "file": "B-papers.json",
+  "id": "Ritter-2005",
+  "verdict": "ok",
+  "problem": "",
+  "correct": "",
+  "evidence": "https://site.warrington.ufl.edu/ritter/files/2015/04/Economic-growth-and-equity-returns-2005.pdf 第 6 页（看过页面图像，负号无误）：“a correlation of −0.37 with a p-value of 0.16”"
+ },
+ {
+  "file": "B-papers.json",
+  "id": "Molenaar-2024",
+  "verdict": "ok",
+  "problem": "",
+  "correct": "",
+  "evidence": "https://ideas.repec.org/a/taf/ufajxx/v80y2024i3p17-36.html ：“inflation, real rates, and government creditworthiness are important explanatory variables… increases are associated with higher multi-asset portfolio risk”"
+ },
+ {
+  "file": "B-papers.json",
+  "id": "HutchinsonOBrien-2014",
+  "verdict": "fix",
+  "problem": "① 论文统计的是六次全球性危机（1929、1973、1981、1987、2000、2007）的平均，报告写「全球金融危机开始后」，中文读者会当成只有 2008 年那一次。② 已正式发表，仍写成工作论文。",
+  "correct": "finding 改为：「1929、1973、1981、1987、2000、2007 六次全球性危机，平均来看，开始后四年里趋势跟踪的收益只有平时的一半，头两年只有三分之一。」venue 改为：「The Journal of Alternative Investments 17(2)，82–102（数字核对自 2014 年 2 月工作论文）」，url 可改为 https://doi.org/10.3905/jai.2014.17.2.082 。B-allocation.md 改为：「但六次全球性危机平均来看，开始后四年趋势策略的收益只有平时的一半 [HutchinsonOBrien-2014]。」",
+  "evidence": "https://www.ucc.ie/en/media/research/centreforinvestmentresearch/wp/TrendFollowingFeb2014.pdf ：“the Great Depression in 1929, the 1973 Oil Crisis, the Third World Debt crisis of 1981, the Crash of October 1987, the bursting of the Dotcom bubble in 2000, and the Sub-Prime/Euro crisis beginning in 2007”；“twenty four months… one third… forty eight months… half that of no-crisis periods”；期刊信息：https://api.crossref.org/works/10.3905/jai.2014.17.2.082"
+ },
+ {
+  "file": "B-papers.json",
+  "id": "BaurMcDermott-2010",
+  "verdict": "fix",
+  "problem": "advice 和正文把结论用到港股，论文没有支持：摘要没提香港，2009 年 12 月工作论文全文里也搜不到 Hong Kong。中国内地部分正确。",
+  "correct": "advice 改为：「持有 A 股的人不把黄金当成股灾保险；港股这篇论文没有测，不能套用。不因近年涨得多而追加。」B-allocation.md「要不要加黄金」一行改为：「防 A 股大跌：证据不支持；港股没有查到证据。想要另一种资产：另立规则，不挪用现有比例」。",
+  "evidence": "https://ideas.repec.org/a/eee/jbfina/v34y2010i8p1886-1898.html ：“not for Australia, Canada, Japan and large emerging markets such as the BRIC countries”；工作论文 https://www.tcd.ie/triss/assets/PDFs/iiis/iiisdp310.pdf ，全文检索 “Hong Kong” 0 处，表中单列 China"
+ },
+ {
+  "file": "B-papers.json",
+  "id": "DeMiguel-2009",
+  "verdict": "ok",
+  "problem": "",
+  "correct": "",
+  "evidence": "https://ideas.repec.org/a/oup/rfinst/v22y2009i5p1915-1953.html ：“Of the 14 models we evaluate across seven empirical datasets, none is consistently better… around 3000 months for a portfolio with 25 assets”"
+ },
+ {
+  "file": "B-papers.json",
+  "id": "Dichtl-2014",
+  "verdict": "ok",
+  "problem": "",
+  "correct": "",
+  "evidence": "https://ideas.repec.org/a/kap/fmktpm/v28y2014i3p209-231.html ：“all rebalancing strategies outperform a buy-and-hold strategy in terms of Sharpe ratios, Sortino ratios, and Omega measures… only minor economic importance”"
+ },
+ {
+  "file": "B-papers.json",
+  "id": "FinlayZorn-2023",
+  "verdict": "ok",
+  "problem": "",
+  "correct": "",
+  "evidence": "https://corporate.vanguard.com/content/dam/corp/research/pdf/cost_averaging_invest_now_or_temporarily_hold_your_cash.pdf ：“outperforming 68% of the time, but CA is better than remaining completely in cash, having outperformed cash 69% of the time”。附录里新兴市场为 61.6%，可补充。"
+ },
+ {
+  "file": "B-papers.json",
+  "id": "Allen-2024",
+  "verdict": "fix",
+  "problem": "finding 正确。advice「优先选现金分红和估值有约束的方式」不是论文结论：论文只说大公司落后、小公司没有落后，没有检验红利策略。正文「A 股为什么配、配多少」一行也这样引用。",
+  "correct": "advice 改为：「不把 A 股宽基当长期主仓。偏向红利的做法来自本站 L-149，不是这篇论文的结论。」B-allocation.md 该行依据改为：「宽基不作主仓：[Allen-2024]；不因增长加仓：[Ritter-2005]；优先分红：本站 L-149」。",
+  "evidence": "https://ideas.repec.org/a/bla/jfinan/v79y2024i2p993-1054.html ：“lower stock returns than externally listed Chinese, developed, and emerging country firms during 2000 to 2018… small firms show no underperformance”，摘要未涉及分红策略"
+ },
+ {
+  "file": "B-papers.json",
+  "id": "Blitz-2021",
+  "verdict": "ok",
+  "problem": "",
+  "correct": "",
+  "evidence": "https://api.openalex.org/works/doi:10.1057/s41260-021-00218-0（摘要）与 https://api.crossref.org/works/10.1057/s41260-021-00218-0（作者、年份、卷期页）：“low-risk stocks significantly outperform high-risk stocks… low turnover and remains strong when applied to only the largest and most liquid stocks”。样本年份未能核对，报告已注明。"
+ },
+ {
+  "file": "B-papers.json",
+  "id": "LiMaSun-2023",
+  "verdict": "ok",
+  "problem": "",
+  "correct": "",
+  "evidence": "https://www.atlantis-press.com/article/125986714.pdf 表 2：A1 65.95%、A10 4.67%；余额加权后 A1 37.67%、A10 9.41%，高低差 “unadjusted excess return of 0.0921% (t-value 1.85) and an insignificant excess return of 0.0413%… (t-value 1.13)”。全文没有交易成本的内容。"
+ },
+ {
+  "file": "D-papers.json",
+  "id": "barber-odean-2000",
+  "verdict": "ok",
+  "problem": "",
+  "correct": "",
+  "evidence": "https://faculty.haas.berkeley.edu/odean/papers%20current%20versions/individual_investor_performance_final.pdf ：“net annualized geometric mean return of 11.4 percent, and those that trade infrequently earn 18.5 percent”；“three percent in commissions and one percent in bid-ask spread”"
+ },
+ {
+  "file": "D-papers.json",
+  "id": "odean-1998",
+  "verdict": "fix",
+  "problem": "14.8% 和 9.8% 的分母写错。论文只统计有卖出的日子：当天可卖的赚钱仓位里实际卖掉多少。现在的写法像是六年里只有 14.8% 的赚钱股被卖掉。另外，D 报告说没查到补仓的证据，其实这篇就有补仓频率的数据。",
+  "correct": "finding 改为：「在有卖出的日子里，账上赚钱的仓位有 14.8% 被卖掉，亏钱的只有 9.8%；卖掉的赢家之后一年比留着的输家平均多涨 3.4 个百分点。」D-behavior.md「获利了结」第一条同样改。§5「补仓摊平」加：「[odean-1998] 有行为数据：在有买入的日子里，亏钱仓位被加买的比例是 13.5%，赚钱仓位 9.4%。它说明人们爱补仓，没有测补仓之后赚不赚。」",
+  "evidence": "https://faculty.haas.berkeley.edu/odean/papers%20current%20versions/areinvestorsreluctant.pdf ：“PLR 0.098… PGR 0.148”；“On days when no sales take place in an account, no gains or losses, realized or paper, are counted”；“3.4 percent more than it is for losers that are not sold”；“For the entire sample PLPA = 0.135 and PGPA = 0.094”"
+ },
+ {
+  "file": "D-papers.json",
+  "id": "an-2022",
+  "verdict": "fix",
+  "problem": "样本写成「A 股全体家庭账户」，实际数据只来自上海证券交易所，不含深市。「亏约 2500 亿元」是和买入后不动相比的差额，不是账面总亏损，也没写清。",
+  "correct": "sample 改为：「上海证券交易所全部投资者账户的行政数据（约 4000 万户），2012–2015；不含深市」。finding 改为：「2014 年 7 月至 2015 年 12 月，资金最少的 85% 家庭因为主动买卖，比拿着不动少赚约 2500 亿元，最大的 0.5% 多赚约 2540 亿元；2012–2014 年两组只差 1–3%。」D-behavior.md「少动」对应一条改为：「上海市场 2014 年 7 月至 2015 年 12 月：资金最少的 85% 家庭因主动买卖，比拿着不动少赚约 2500 亿元，最大的 0.5% 多赚差不多的钱。」",
+  "evidence": "https://researchonline.lse.ac.uk/id/eprint/113766/1/AnLouShi.pdf ：“daily administrative data from the Shanghai Stock Exchange (SSE) that cover the entire investor population of roughly 40M accounts”；“lose 250B RMB due to active trading (i.e., relative to a buy-and-hold strategy)… the top 0.5% gain 254B RMB”"
+ },
+ {
+  "file": "D-papers.json",
+  "id": "jones-2025",
+  "verdict": "ok",
+  "problem": "",
+  "correct": "",
+  "evidence": "https://api.openalex.org/works/doi:10.1017/S0022109024000085（摘要）与 https://api.crossref.org/works/10.1017/S0022109024000085（作者、年份、卷期页）：“smaller retail investors suffer from poor stock selection abilities and trading costs, while large retail investors’ stock selection abilities are offset by trading costs”"
+ },
+ {
+  "file": "D-papers.json",
+  "id": "bian-2026",
+  "verdict": "fix",
+  "problem": "23.1% 正确。「2015 年前后」太含糊：样本只有 2015 年 5 月 1 日到 7 月 31 日，正好是股灾那三个月，不能当常态。另外漏了和本用户更相关的数字：普通券商两融账户接近平仓线时多卖 11.8%。",
+  "correct": "sample 改为：「中国，2015 年 5–7 月（股灾期间）；清洗后券商两融账户约 7.8 万个、场外配资账户约 5.4 万个」。finding 后半改为：「最接近强平线时，场外配资账户当天比不借钱的账户多卖掉 23.1% 的持仓，普通券商两融账户多卖 11.8%。」D-behavior.md 建议 1 改为：「2015 年股灾那三个月，接近强平线的账户当天比不借钱的账户多卖掉：场外配资 23.1%，普通两融 11.8% [bian-2026]。」",
+  "evidence": "https://researchonline.lse.ac.uk/id/eprint/126110/1/China_Leverage.pdf ：“when Z ∈ (0, 1], the additional selling pressure is 23.1% if the stock appears in a shadow account, compared to 11.8% when it appears in a brokerage account”；“our sample period covers the episode between May 1st to July 31st, 2015”；表 1：N = 77,891 / 53,972"
+ },
+ {
+  "file": "D-papers.json",
+  "id": "akepanidtaworn-2023",
+  "verdict": "ok",
+  "problem": "",
+  "correct": "",
+  "evidence": "https://api.openalex.org/works/doi:10.1111/jofi.13271（摘要）与 https://api.crossref.org/works/10.1111/jofi.13271（作者、年份、卷期页）：“selling decisions underperform substantially, even relative to random-selling strategies”，“portfolios averaging $573 million”"
+ },
+ {
+  "file": "D-papers.json",
+  "id": "kaminski-lo-2014",
+  "verdict": "ok",
+  "problem": "",
+  "correct": "",
+  "evidence": "https://ideas.repec.org/a/eee/finmar/v18y2014icp234-254.html ：“At longer sampling frequencies, certain stop-loss policies can increase expected return while substantially reducing volatility”。样本年份未能核对，报告已注明。"
+ },
+ {
+  "file": "D-papers.json",
+  "id": "fischbacher-2017",
+  "verdict": "fix",
+  "problem": "正文说自动止损止盈让「赚了急着卖、亏了死扛」都减轻，说过头。论文摘要写明：改善全部来自更愿意认亏，卖出赚钱股的比例两组差不多。所以它支持自动止损，不支持「挂止盈能治卖早了」。另外，提醒无效的结果写在工作论文摘要里，期刊版摘要没有。",
+  "correct": "finding 改为：「能预设自动卖出单的一组更愿意认亏，处置效应因此明显减轻；赚钱股卖得早不早，两组差不多。工作论文版还说，只在触价时提醒没有显著改善。」advice 改为：「波段仓下单当天就挂好止损单，不靠提醒；止盈价可以写，但这项实验没有证明它能治卖早了。」D-behavior.md 总结第 2 条末句改为：「实验里，提前设好自动卖出单的人更愿意认亏；只提醒没有显著改善 [fischbacher-2017]。」阶段 7「管住自己」改为：「实验里，能自动止损止盈的人更愿意认亏，但赚钱股卖得早的毛病没有变。」阶段 8 表格改为：「让人更愿意认亏，没有改变赚了急卖」。建议 4 标明实验只支持止损那一半。",
+  "evidence": "https://api.openalex.org/works/doi:10.1093/rfs/hhx016（摘要）与 https://api.crossref.org/works/10.1093/rfs/hhx016（作者、年份、卷期页）：“The reduction was driven by a significant increase in realized losses. The proportion of winners realized was similar in both treatments.”；工作论文 https://ideas.repec.org/p/lmu/muenar/49926.html ：“the automatic selling device treatment significantly reduces the DEs, but the reminder treatment does not”"
+ },
+ {
+  "file": "D-papers.json",
+  "id": "baker-mchale-2013",
+  "verdict": "ok",
+  "problem": "",
+  "correct": "",
+  "evidence": "https://api.openalex.org/works/doi:10.1287/deca.2013.0271（摘要）与 https://api.crossref.org/works/10.1287/deca.2013.0271（作者、年份、卷期页）：“the size of the bet should be shrunk in the presence of this parameter uncertainty”。卷期页为 10(3)，189–199，可补。"
+ },
+ {
+  "file": "D-papers.json",
+  "id": "ivkovic-2008",
+  "verdict": "ok",
+  "problem": "",
+  "correct": "",
+  "evidence": "https://www.nber.org/papers/w10675 ：“their levels of total risk are larger and the Sharpe ratios of their stock portfolios are lower”；期刊版摘要（https://ideas.repec.org/a/cup/jfinqa/v43y2008i03p613-655_00.html ）确实没有这一句。卷期页 43(3)，613–655，DOI 10.1017/S0022109000004233，可补。"
+ },
+ {
+  "file": "D-papers.json",
+  "id": "anton-2021",
+  "verdict": "fix",
+  "problem": "2.8–4.5 个百分点正确，但漏了作者自己写的三个限制：扣费用和交易成本之前；经济衰退期不显著；有迹象显示效果随时间变弱。正文把它当「支持集中的证据」，需要写出来。",
+  "correct": "finding 改为：「基金经理最看好的股票，按不同基准算，每年比市场和自己其他持仓多赚约 2.8–4.5 个百分点（未扣费用和交易成本）；其余多数持仓没有显著超额。」sample 改为：「美国主动股票基金持仓，1983–2018；另有对冲基金样本」。caveat 加：「经济衰退期不显著；扩张期里有随时间变弱的迹象。」D-behavior.md「支持集中的证据」句末加：「（未扣费用；衰退期不显著，近年有变弱迹象）」。",
+  "evidence": "https://personal.lse.ac.uk/polk/research/bestideas.pdf ：“2.8-4.5% per year, easily enough to deliver substantial alpha after fees and trading costs”；“statistically significant during NBER expansions but not during NBER recessions”；“some evidence of the deterioration of the performance of best ideas over time”；“January 1983 to December 2018”"
+ },
+ {
+  "file": "D-papers.json",
+  "id": "bessembinder-2023",
+  "verdict": "ok",
+  "problem": "",
+  "correct": "",
+  "evidence": "https://api.openalex.org/works/doi:10.1080/0015198X.2023.2188870（摘要）与 https://api.crossref.org/works/10.1080/0015198X.2023.2188870（作者、年份、卷期页）：“55.2% of U.S. stocks and 57.4% of non-U.S. stocks, underperform one-month U.S. Treasury bills… top-performing 2.4% of firms account for all”"
+ },
+ {
+  "file": "D-papers.json",
+  "id": "qiao-dam-2020",
+  "verdict": "ok",
+  "problem": "",
+  "correct": "",
+  "evidence": "https://ideas.repec.org/a/eee/finmar/v50y2020ics1386418120300033.html ：“Overnight returns in Chinese stock markets are on average negative… estimate the average T+1 discount at 14 bps”"
+ },
+ {
+  "file": "D-papers.json",
+  "id": "linnainmaa-2010",
+  "verdict": "ok",
+  "problem": "",
+  "correct": "",
+  "evidence": "https://api.openalex.org/works/doi:10.1111/j.1540-6261.2010.01576.x（摘要）与 https://api.crossref.org/works/10.1111/j.1540-6261.2010.01576.x（作者、年份、卷期页）：“these trading patterns can be explained in large part by investors' use of limit orders”。卷期页 65(4)，1473–1506，可补。"
+ },
+ {
+  "file": "D-papers.json",
+  "id": "hayley-2014",
+  "verdict": "ok",
+  "problem": "",
+  "correct": "",
+  "evidence": "https://www.cambridge.org/core/journals/journal-of-financial-and-quantitative-analysis/article/hindsight-effects-in-dollarweighted-returns/4CD3BA8ED6F2806F262C8CB06EB13066 ：“DW returns are low because of this hindsight effect (bad investor timing had very little impact)”"
+ },
+ {
+  "file": "D-papers.json",
+  "id": "chen-gan-2023",
+  "verdict": "ok",
+  "problem": "",
+  "correct": "",
+  "evidence": "https://www.ckgsb.edu.cn/uploads/202304/02/1680408710715188.pdf ：“the annualized buy-and-hold return is 11%, whereas investors’ actual return (dollar-weighted return) is 5.8%”。年份可确认：SSRN 登记 2023 年，DOI 10.2139/ssrn.4406637，「按上传路径推定」可删。"
+ },
+ {
+  "file": "D-papers.json",
+  "id": "barber-2022",
+  "verdict": "ok",
+  "problem": "",
+  "correct": "",
+  "evidence": "https://ideas.repec.org/a/bla/jfinan/v77y2022i6p3141-3190.html ：“Average 20-day abnormal returns are −4.7% for the top stocks purchased each day.”"
+ },
+ {
+  "file": "D-papers.json",
+  "id": "kakhbod-2025",
+  "verdict": "ok",
+  "problem": "",
+  "correct": "",
+  "evidence": "https://www.aeaweb.org/conference/2025/program/paper/i3ry3n4t （2024-12-27 稿）：“28% of finfluencers provide valuable investment advice, leading to average monthly abnormal returns of up to 2.6%… the majority, 55%, are antiskilled… -2.3%”"
+ },
+ {
+  "file": "D-papers.json",
+  "id": "baldinger-2026",
+  "verdict": "ok",
+  "problem": "",
+  "correct": "",
+  "evidence": "https://arxiv.org/pdf/2612.17424 ：“a 7.60-percentage-point increase in their share of purchases”；“36.2 percent of buy-advice answers are followed by a purchase of at least one recommended security within ten trading days”；“I served as an unpaid contractor for Mezzi”"
+ },
+ {
+  "file": "D-papers.json",
+  "id": "mellers-2014",
+  "verdict": "ok",
+  "problem": "",
+  "correct": "",
+  "evidence": "https://api.openalex.org/works/doi:10.1177/0956797614524255（摘要）与 https://api.crossref.org/works/10.1177/0956797614524255（作者、年份、卷期页）：“probability training, team collaboration, and tracking improved both calibration and resolution”"
+ },
+ {
+  "file": "D-papers.json",
+  "id": "urbach-2014",
+  "verdict": "ok",
+  "problem": "",
+  "correct": "",
+  "evidence": "https://api.openalex.org/works/doi:10.1056/NEJMsa1308261（摘要）与 https://api.crossref.org/works/10.1056/NEJMsa1308261（作者、年份、卷期页）：“0.71%… before implementation of a surgical checklist and 0.65%… afterward (…P=0.13)”；101 家医院，109,341 与 106,370 台手术"
+ },
+ {
+  "file": "D-papers.json",
+  "id": "mitchell-1989",
+  "verdict": "ok",
+  "problem": "",
+  "correct": "",
+  "evidence": "https://api.openalex.org/works/doi:10.1002/bdm.3960020103（摘要）与 https://api.crossref.org/works/10.1002/bdm.3960020103（作者、年份、卷期页）：“temporal perspective showed little influence while outcome uncertainty strongly affected the nature of explanations”"
+ },
+ {
+  "file": "D-papers.json",
+  "id": "fama-french-2010",
+  "verdict": "ok",
+  "problem": "",
+  "correct": "",
+  "evidence": "https://api.openalex.org/works/doi:10.1111/j.1540-6261.2010.01598.x（摘要）与 https://api.crossref.org/works/10.1111/j.1540-6261.2010.01598.x（作者、年份、卷期页）：“few funds produce benchmark-adjusted expected returns sufficient to cover their costs”"
+ },
+ {
+  "file": "D-papers.json",
+  "id": "mclean-pontiff-2016",
+  "verdict": "fix",
+  "problem": "数字正确。caveat 漏了重要的后续研究：Jacobs 和 Müller 2020 年查了 39 个市场，只有美国在论文发表后出现可靠的收益下降。所以「发表后打对折」不能当成 A 股、港股的证据。",
+  "correct": "caveat 加：「只看美国。Jacobs、Müller 2020（Journal of Financial Economics 135(1)，doi.org/10.1016/j.jfineco.2019.06.004）查了 39 个市场，只有美国在发表后出现可靠的下降。」D-behavior.md「策略什么时候停」第一条改为：「美国 97 个选股信号的多空组合，在原样本之外收益低 26%，论文发表后低 58% [mclean-pontiff-2016]。另一项研究查了 39 个市场，只有美国有可靠的发表后下降。看到历史超额仍先打对折，这是保守做法（经验值，未检验），不是 A 股、港股的实测。」",
+  "evidence": "https://api.openalex.org/works/doi:10.1111/jofi.12365（摘要）与 https://api.crossref.org/works/10.1111/jofi.12365（作者、年份、卷期页）：“Portfolio returns are 26% lower out-of-sample and 58% lower post-publication”；https://ideas.repec.org/a/eee/jfinec/v135y2020i1p213-230.html ：“the United States is the only country with a reliable post-publication decline in long-short returns”"
+ },
+ {
+  "file": "D-papers.json",
+  "id": "bailey-2014",
+  "verdict": "ok",
+  "problem": "",
+  "correct": "",
+  "evidence": "https://scholarworks.wmich.edu/math_pubs/40/ ：“high simulated performance is easily achievable after backtesting a relatively small number of alternative strategy configurations”。卷期 61(5)，458 页起，可补。"
+ },
+ {
+  "file": "B-allocation.md",
+  "id": "正文-Chuang-2024",
+  "verdict": "fix",
+  "problem": "正文只写「没有一条跑赢创业板指」，漏掉同一句里的反面结果：上证综指上有少数规则跑赢。",
+  "correct": "「2010–2021 年检验 38,456 条规则：没有一条跑赢创业板指，只有少数复杂规则跑赢上证综指，扣成本后多数在样本外亏钱 [Chuang-2024]。」",
+  "evidence": "同 Chuang-2024 条"
+ },
+ {
+  "file": "B-allocation.md",
+  "id": "正文-Molenaar-2024",
+  "verdict": "fix",
+  "problem": "「通胀和实际利率会改变股债相关性」把相关写成因果，论文说的是解释变量。",
+  "correct": "「股债相关性会突然转变，通胀和实际利率是重要的解释因素 [Molenaar-2024]。」",
+  "evidence": "同 Molenaar-2024 条"
+ },
+ {
+  "file": "B-allocation.md",
+  "id": "补充-Boudoukh-Israel-Richardson-2019",
+  "verdict": "ok",
+  "problem": "",
+  "correct": "",
+  "evidence": "https://ideas.repec.org/a/taf/ufajxx/v75y2019i1p17-30.html ：“much less statistical evidence of long-horizon return predictability exists than is implied by research”"
+ },
+ {
+  "file": "B-allocation.md",
+  "id": "补充-Moskowitz-Ooi-Pedersen-2012",
+  "verdict": "ok",
+  "problem": "",
+  "correct": "",
+  "evidence": "https://ideas.repec.org/a/eee/jfinec/v104y2012i2p228-250.html ：“significant “time series momentum”… for each of the 58 liquid instruments we consider”"
+ },
+ {
+  "file": "B-allocation.md",
+  "id": "补充-Moreira-Muir-2017",
+  "verdict": "ok",
+  "problem": "",
+  "correct": "",
+  "evidence": "https://www.nber.org/papers/w22208 ：“substantially increase factor Sharpe ratios”"
+ },
+ {
+  "file": "B-allocation.md",
+  "id": "补充-Adrian-Boyarchenko-Giannone-2019",
+  "verdict": "ok",
+  "problem": "",
+  "correct": "",
+  "evidence": "https://www.aeaweb.org/articles?id=10.1257/aer.20161923 ：“downside risks increase as financial conditions become tighter”"
+ },
+ {
+  "file": "B-allocation.md",
+  "id": "补充-Jiang-Tong-Song-2019",
+  "verdict": "ok",
+  "problem": "",
+  "correct": "",
+  "evidence": "https://ideas.repec.org/a/bla/irvfin/v19y2019i1p191-206.html ：“remain valid under the presence of transaction costs”"
+ },
+ {
+  "file": "B-allocation.md",
+  "id": "补充-Ma-Cao-2023",
+  "verdict": "ok",
+  "problem": "",
+  "correct": "",
+  "evidence": "https://ideas.repec.org/a/eee/finlet/v53y2023ics1544612323000429.html ：“five of nine macroeconomic variables have senior in- and out-of-sample predictability”"
+ },
+ {
+  "file": "B-allocation.md",
+  "id": "补充-Bian-He-Shue-Zhou-2018",
+  "verdict": "ok",
+  "problem": "",
+  "correct": "",
+  "evidence": "https://www.nber.org/papers/w25040 ：“direct evidence of leverage-induced fire sales contributing to a market crash”"
+ },
+ {
+  "file": "B-allocation.md",
+  "id": "补充-Neville-2021",
+  "verdict": "ok",
+  "problem": "",
+  "correct": "",
+  "evidence": "https://scholars.duke.edu/publication/1494610 ：“trend-following provides the most reliable protection during important inflation shocks”"
+ },
+ {
+  "file": "B-allocation.md",
+  "id": "补充-Rattray-2020",
+  "verdict": "ok",
+  "problem": "",
+  "correct": "",
+  "evidence": "https://scholars.duke.edu/publication/1454242 ：“can lead to substantially larger drawdowns than a buy-and-hold strategy”"
+ },
+ {
+  "file": "B-allocation.md",
+  "id": "补充-Kirby-Ostdiek-2012",
+  "verdict": "ok",
+  "problem": "",
+  "correct": "",
+  "evidence": "https://ideas.repec.org/a/cup/jfinqa/v47y2012i02p437-467_00.html ：“题名：Simple Active Portfolio Strategies that Outperform Naïve Diversification”"
+ },
+ {
+  "file": "B-allocation.md",
+  "id": "补充-Brennan-Li-Torous-2005",
+  "verdict": "ok",
+  "problem": "",
+  "correct": "",
+  "evidence": "https://ideas.repec.org/a/oup/revfin/v9y2005i4p509-535..html ：“uninformed individual investors who follow this strategy in purchasing individual stocks to add to an existing portfolio are better off”"
+ },
+ {
+  "file": "B-allocation.md",
+  "id": "补充-Ayres-Nalebuff",
+  "verdict": "ok",
+  "problem": "",
+  "correct": "",
+  "evidence": "https://ianayres.yale.edu/sites/default/files/files/Diversification%20Across%20T%20ime(1).pdf ：“Using stock data going back to 1871… early leverage combined with reduced equity exposure when older can reduce lifetime portfolio risk… (limited to 2:1)。正式发表于 The Journal of Portfolio Management 39(2)，73–86，2013，可补”"
+ },
+ {
+  "file": "D-behavior.md",
+  "id": "正文-Haynes-2009",
+  "verdict": "fix",
+  "problem": "1.5% 降到 0.8% 正确，但没有给链接。",
+  "correct": "在正文「Haynes 2009」加链接 https://doi.org/10.1056/NEJMsa0810119",
+  "evidence": "https://api.openalex.org/works/doi:10.1056/NEJMsa0810119（摘要）与 https://api.crossref.org/works/10.1056/NEJMsa0810119（作者、年份、卷期页）：“The rate of death was 1.5% before the checklist was introduced and declined to 0.8% afterward (P=0.003)”"
+ }
+]

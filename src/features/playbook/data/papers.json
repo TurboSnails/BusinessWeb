@@ -1,0 +1,1085 @@
+[
+ {
+  "id": "Anarkulova-2022",
+  "authors": "Aizhan Anarkulova, Scott Cederburg, Michael S. O'Doherty",
+  "year": 2022,
+  "title": "Stocks for the long run? Evidence from a broad sample of developed markets",
+  "venue": "Journal of Financial Economics 143(1), 409–433",
+  "url": "https://doi.org/10.1016/j.jfineco.2021.06.040",
+  "finding": "只拿本国股票（分散在很多公司）30 年，估计有 12% 的概率跑不赢通胀；股票拿得久不等于安全。",
+  "caveat": "只含发达国家，不含中国；结果来自模拟抽样，且假设未来像这些国家的历史。只看美国会低估风险：这正是论文要纠正的偏差。",
+  "siteRelation": "untested",
+  "checked": "abstract",
+  "stages": [
+   0
+  ]
+ },
+ {
+  "id": "WangLiLiu-2017",
+  "authors": "Luo Wang, Bin Li, Benjamin Liu",
+  "year": 2017,
+  "title": "Understanding the Leveraged Life Cycle Investment Strategy for Defined-Contribution Plan Investors",
+  "venue": "Financial Planning Research Journal 3(2), 12–30",
+  "url": "https://doi.org/10.2478/fprj-2017-0006",
+  "finding": "年轻时借钱买股票的生命周期策略，退休结果不如普通生命周期策略，明显不如动态生命周期策略；降风险的作用也不大。",
+  "caveat": "与 Ayres 和 Nalebuff 的结论相反（他们用 1871 年起美国数据，认为早期加杠杆能降低一生的风险，论文见补充来源）。期刊影响力较小；两边都只用美国数据。",
+  "siteRelation": "agree",
+  "checked": "abstract",
+  "stages": [
+   0
+  ]
+ },
+ {
+  "id": "Boyd-2005",
+  "authors": "John H. Boyd, Jian Hu, Ravi Jagannathan",
+  "year": 2005,
+  "title": "The Stock Market's Reaction to Unemployment News: Why Bad News Is Usually Good for Stocks",
+  "venue": "The Journal of Finance 60(2), 649–672",
+  "url": "https://doi.org/10.1111/j.1540-6261.2005.00742.x",
+  "finding": "失业率上升的消息，在经济扩张期平均利好股票，在收缩期平均利空；同一个数据含义相反。",
+  "caveat": "研究的是公布当时的市场反应，不是几个月后的回报。核对的是 2001 年 NBER 工作论文摘要。",
+  "siteRelation": "untested",
+  "checked": "abstract",
+  "stages": [
+   1
+  ]
+ },
+ {
+  "id": "CampbellThompson-2008",
+  "authors": "John Y. Campbell, Samuel B. Thompson",
+  "year": 2008,
+  "title": "Predicting Excess Stock Returns Out of Sample: Can Anything Beat the Historical Average?",
+  "venue": "Review of Financial Studies 21(4), 1509–1531",
+  "url": "https://doi.org/10.1093/rfs/hhm055",
+  "finding": "限制系数和预测值的正负号后，样本内显著的指标多数能在样本外胜过历史平均；预测力很小，但作者认为有经济意义。",
+  "caveat": "核对的是 2005 年 NBER 工作论文摘要。论文自己也说，真有用的指标也可能长期预测失灵。Goyal-2024 的后续检验明显更悲观。",
+  "siteRelation": "conflict",
+  "checked": "abstract",
+  "stages": [
+   1
+  ]
+ },
+ {
+  "id": "Cederburg-2020",
+  "authors": "Scott Cederburg, Michael S. O'Doherty, Feifei Wang, Xuemin (Sterling) Yan",
+  "year": 2020,
+  "title": "On the performance of volatility-managed portfolios",
+  "venue": "Journal of Financial Economics 138(1), 95–117",
+  "url": "https://doi.org/10.1016/j.jfineco.2020.04.015",
+  "finding": "「波动大就减仓」直接比较时 103 个策略里只赢 53 个，显著更好的只有 8 个；可实时执行的组合写法在 72 个里反而更差。",
+  "caveat": "反对的是 Moreira 和 Muir 2017 年的正面结果。论文检验的是风险调整后收益，不是最大回撤；8 个成功的多为动量类策略。后续有不同结论：DeMiguel 等 2024 年（Journal of Finance）把多个因子合在一起、按市场波动调权重，样本外扣成本后仍胜过不调的组合；那是多因子组合，个人只拿指数用不上。",
+  "siteRelation": "agree",
+  "checked": "fulltext",
+  "stages": [
+   1
+  ]
+ },
+ {
+  "id": "Chen-2005",
+  "authors": "Hongyi Chen",
+  "year": 2005,
+  "title": "How Useful are the E/P Ratio and the Spreads between the E/P Ratio and Interest Rates in Forecasting Hong Kong Stock Market Conditions?",
+  "venue": "香港金融管理局工作论文 0511",
+  "url": "https://ideas.repec.org/p/hkg/wpaper/0511.html",
+  "finding": "恒指盈利收益率及其与利率的差，对恒指总回报的预测作用不大；按极端值进出能降低波动，平均收益没有明显下降。",
+  "caveat": "2005 年的旧研究，早于 2018–2024 年的长熊市；没有找到近十年同题的高质量复制。",
+  "siteRelation": "agree",
+  "checked": "abstract",
+  "stages": [
+   1
+  ]
+ },
+ {
+  "id": "Chuang-2024",
+  "authors": "O-Chia Chuang, Hui-Ching Chuang, Zixuan Wang, Jin Xu",
+  "year": 2024,
+  "title": "Profitability of technical trading rules in the Chinese stock market",
+  "venue": "Pacific-Basin Finance Journal 84, 102278",
+  "url": "https://doi.org/10.1016/j.pacfin.2024.102278",
+  "finding": "检验 38,456 条技术规则：修正「试得多总会碰巧」后，只有少数复杂规则跑赢上证综指，没有一条跑赢创业板指；扣成本后，多数在样本外亏钱。",
+  "caveat": "相反证据：Jiang、Tong、Song 2019 年用 19 年 A 股大盘日线、2.8 万多条规则，认为有不少规则扣成本后仍有效。两篇时段不同，较新的一篇更悲观。",
+  "siteRelation": "agree",
+  "checked": "abstract",
+  "stages": [
+   1
+  ]
+ },
+ {
+  "id": "EngstromSharpe-2019",
+  "authors": "Eric C. Engstrom, Steven A. Sharpe",
+  "year": 2019,
+  "title": "The Near-Term Forward Yield Spread as a Leading Indicator: A Less Distorted Mirror",
+  "venue": "Financial Analysts Journal 75(4)，37–49（数字核对自美联储工作论文修订版）",
+  "url": "https://doi.org/10.1080/0015198X.2019.1625617",
+  "finding": "近端远期利差（市场预期的一年半后短期利率减去现在的短期利率）倒挂后，未来四个季度股票超额收益平均低约 22 个百分点；常用的 10 年减 2 年利差对股票超额收益没有预测力（对经济仍有一些，只是较弱）。",
+  "caveat": "样本里只有五段离场期，次数太少；作者来自美联储，但结果是样本内的。2019 年以后有没有继续有效，本次没有核实。",
+  "siteRelation": "untested",
+  "checked": "fulltext",
+  "stages": [
+   1
+  ]
+ },
+ {
+  "id": "GilchristZakrajsek-2012",
+  "authors": "Simon Gilchrist, Egon Zakrajšek",
+  "year": 2012,
+  "title": "Credit Spreads and Business Cycle Fluctuations",
+  "venue": "American Economic Review 102(4), 1692–1720",
+  "url": "https://doi.org/10.1257/aer.102.4.1692",
+  "finding": "企业债利差能预测经济活动，主要靠扣掉违约风险后剩下的那部分；这部分意外上升后，经济和股价都会明显下跌。",
+  "caveat": "核对的是 2011 年 NBER 工作论文摘要。能预测经济，不等于能按它择时赚钱：站内两种把利差加进规则的写法都没通过。",
+  "siteRelation": "conflict",
+  "checked": "abstract",
+  "stages": [
+   1
+  ]
+ },
+ {
+  "id": "Goyal-2024",
+  "authors": "Amit Goyal, Ivo Welch, Athanasse Zafirov",
+  "year": 2024,
+  "title": "A Comprehensive 2022 Look at the Empirical Performance of Equity Premium Prediction",
+  "venue": "The Review of Financial Studies 37(11), 3490–3557",
+  "url": "https://doi.org/10.1093/rfs/hhae044",
+  "finding": "重查 29 个较新的预测指标和 17 个老指标：超过三分之一的新指标连样本内都不再显著，剩下的有一半样本外表现差，只有少数还算可用。",
+  "caveat": "「少数仍可用」不等于能赚钱，摘要没有给出是哪几个。Campbell-Thompson-2008 认为加上合理限制后仍有小幅预测力。",
+  "siteRelation": "agree",
+  "checked": "abstract",
+  "stages": [
+   1
+  ]
+ },
+ {
+  "id": "Hansman-2025",
+  "authors": "Christopher Hansman, Harrison Hong, Wenxi Jiang, Yu-Jane Liu, Juan-Juan Meng",
+  "year": 2025,
+  "title": "Effects of Credit Expansions on Stock Market Booms and Busts",
+  "venue": "The Review of Financial Studies 38(5), 1502–1544",
+  "url": "https://doi.org/10.1093/rfs/hhaf008",
+  "finding": "A 股放开融资后，融资确实推高了股价，而且有机构提前买入；融资债务会放大股市涨跌。",
+  "caveat": "证明的是融资影响股价，不是「融资余额高就该卖」。只有一次扩容周期。",
+  "siteRelation": "agree",
+  "checked": "abstract",
+  "stages": [
+   1
+  ]
+ },
+ {
+  "id": "Huang-2020",
+  "authors": "Dashan Huang, Jiangyuan Li, Liyao Wang, Guofu Zhou",
+  "year": 2020,
+  "title": "Time series momentum: Is it there?",
+  "venue": "Journal of Financial Economics 135(3), 774–794",
+  "url": "https://doi.org/10.1016/j.jfineco.2019.08.004",
+  "finding": "逐个资产检验，「过去 12 个月涨、下个月继续涨」的证据很弱；策略虽赚钱，但和只按历史平均收益下注差不多。",
+  "caveat": "反驳的是 Moskowitz、Ooi、Pedersen 2012 年的发现（58 个期货品种都有趋势延续）。争议仍在：赚钱是事实，是否来自「趋势可预测」有分歧。",
+  "siteRelation": "conflict",
+  "checked": "abstract",
+  "stages": [
+   1
+  ]
+ },
+ {
+  "id": "Zakamulin-2014",
+  "authors": "Valeriy Zakamulin",
+  "year": 2014,
+  "title": "The real-life performance of market timing with moving average and time-series momentum rules",
+  "venue": "Journal of Asset Management 15(4), 261–278",
+  "url": "https://doi.org/10.1057/jam.2014.25",
+  "finding": "做样本外检验并扣真实成本后，均线和动量择时此前公布的业绩被严重夸大。",
+  "caveat": "摘要没有给具体数字，因此不能说夸大了多少。",
+  "siteRelation": "agree",
+  "checked": "abstract",
+  "stages": [
+   1
+  ]
+ },
+ {
+  "id": "Allen-2024",
+  "authors": "Franklin Allen, Jun Qian, Chenyu Shan, Julie Lei Zhu",
+  "year": 2024,
+  "title": "Dissecting the Long-Term Performance of the Chinese Stock Market",
+  "venue": "Journal of Finance 79(2), 993–1054",
+  "url": "https://doi.org/10.1111/jofi.13312",
+  "finding": "2000–2018 年 A 股公司的股票回报比其他国家上市公司每年低 15.0 个百分点，累计回报低于五年期存款；A 股公司的总资产回报率从上市前一年的 13% 降到上市后一年的 6%。",
+  "caveat": "跑输主要来自市值最大的 30%；最小的 30% 每年反而高 2.22 个百分点，但不显著。样本在注册制全面推行之前。截止 2018 年，之后没有覆盖。",
+  "siteRelation": "untested",
+  "checked": "fulltext",
+  "stages": [
+   2,
+   3
+  ]
+ },
+ {
+  "id": "Anarkulova-2024",
+  "authors": "Aizhan Anarkulova, Scott Cederburg, Michael S. O'Doherty",
+  "year": 2024,
+  "title": "Beyond the Status Quo: A Critical Assessment of Lifecycle Investment Advice",
+  "venue": "工作论文（2024-12-06 版；SSRN 4590406）",
+  "url": "https://doi.org/10.2139/ssrn.4590406",
+  "finding": "模拟中最优的一生配置是本国股票 33%、国际股票 67%、债券 0%；本国占 11% 到 55% 结果都差不多。工作期间最大实际回撤平均 55%，和股债平衡组合（54%）、目标日期基金（52%）差不多，低于只拿本国股票（67%）。",
+  "caveat": "尚未见正式发表版。结论依赖「能一直拿住」；国际股票是否真的分散，争议很大。不含中国。AQR 创始人 Asness 2024 年公开批评它只是照着历史涨幅买。",
+  "siteRelation": "conflict",
+  "checked": "fulltext",
+  "stages": [
+   2
+  ]
+ },
+ {
+  "id": "Asness-2011",
+  "authors": "Clifford S. Asness, Roni Israelov, John M. Liew",
+  "year": 2011,
+  "title": "International Diversification Works (Eventually)",
+  "venue": "Financial Analysts Journal 67(3), 24–38",
+  "url": "https://doi.org/10.2469/faj.v67.n3.1",
+  "finding": "全球分散挡不住短期急跌，但能缓解长期低迷：最差五年里，单一国家平均实际亏 57%，22 国等权的全球组合平均亏 39%。",
+  "caveat": "作者来自资产管理公司 AQR。样本止于 2008 年，不含之后美国长期领先的阶段。全球组合是等权的，不等于市值加权的全球基金。",
+  "siteRelation": "conflict",
+  "checked": "fulltext",
+  "stages": [
+   2
+  ]
+ },
+ {
+  "id": "BaurMcDermott-2010",
+  "authors": "Dirk G. Baur, Thomas K. McDermott",
+  "year": 2010,
+  "title": "Is gold a safe haven? International evidence",
+  "venue": "Journal of Banking & Finance 34(8), 1886–1898",
+  "url": "https://doi.org/10.1016/j.jbankfin.2009.12.008",
+  "finding": "黄金在美国和欧洲主要股市大跌时能避险，但对中国等金砖国家、日本、澳大利亚、加拿大的股市没有这个作用。",
+  "caveat": "样本止于 2009 年，没有覆盖近年黄金大涨。",
+  "siteRelation": "agree",
+  "checked": "abstract",
+  "stages": [
+   2
+  ]
+ },
+ {
+  "id": "Blitz-2021",
+  "authors": "David Blitz, Matthias X. Hanauer, Pim van Vliet",
+  "year": 2021,
+  "title": "The Volatility Effect in China",
+  "venue": "Journal of Asset Management 22(5), 338–349",
+  "url": "https://doi.org/10.1057/s41260-021-00218-0",
+  "finding": "A 股里波动低的股票明显跑赢波动高的股票，在最大、最容易买卖的股票里也成立，换手低。",
+  "caveat": "三位作者都来自资产管理公司 Robeco。比的是低波对高波，不是低波指数对沪深 300。",
+  "siteRelation": "conflict",
+  "checked": "abstract",
+  "stages": [
+   2
+  ]
+ },
+ {
+  "id": "DeMiguel-2009",
+  "authors": "Victor DeMiguel, Lorenzo Garlappi, Raman Uppal",
+  "year": 2009,
+  "title": "Optimal Versus Naive Diversification: How Inefficient is the 1/N Portfolio Strategy?",
+  "venue": "The Review of Financial Studies 22(5), 1915–1953",
+  "url": "https://doi.org/10.1093/rfs/hhm075",
+  "finding": "14 种优化配置方法在 7 组数据里，没有一种能稳定胜过简单平均分；25 个资产要约 3000 个月的数据，优化才可能赢。",
+  "caveat": "Kirby 和 Ostdiek 2012 年认为这与研究设计有关，低换手的波动择时法扣成本后可胜出（见补充来源）。平均分也不一定适合风险差别很大的资产。",
+  "siteRelation": "agree",
+  "checked": "abstract",
+  "stages": [
+   2
+  ]
+ },
+ {
+  "id": "Dichtl-2014",
+  "authors": "Hubert Dichtl, Wolfgang Drobetz, Martin Wambach",
+  "year": 2014,
+  "title": "Where is the value added of rebalancing? A systematic comparison of alternative rebalancing strategies",
+  "venue": "Financial Markets and Portfolio Management 28(3), 209–231",
+  "url": "https://doi.org/10.1007/s11408-014-0231-3",
+  "finding": "定期、按偏离阈值、按区间三类再平衡，风险调整后都胜过放着不管；具体选哪一种差别很小。",
+  "caveat": "赢的是风险调整后收益，不是年化。Rattray 等 2020 年指出，下跌趋势中机械再平衡会加深回撤。",
+  "siteRelation": "agree",
+  "checked": "abstract",
+  "stages": [
+   2
+  ]
+ },
+ {
+  "id": "FinlayZorn-2023",
+  "authors": "Megan Finlay, Josef Zorn",
+  "year": 2023,
+  "title": "Cost averaging: Invest now or temporarily hold your cash?",
+  "venue": "Vanguard 研究报告（基金公司研究，未经同行评审）",
+  "url": "https://corporate.vanguard.com/content/dam/corp/research/pdf/cost_averaging_invest_now_or_temporarily_hold_your_cash.pdf",
+  "finding": "手里有一笔现金时，一次投入在 68% 的情况下一年后胜过分三个月投入；分批又在 69% 的情况下胜过一直拿现金。",
+  "caveat": "不是同行评审论文，而且基金公司希望你尽快投入。没有检验 A 股、港股。学术上 Brennan 等 2005 年给分批买个股找到过支持。",
+  "siteRelation": "untested",
+  "checked": "fulltext",
+  "stages": [
+   2
+  ]
+ },
+ {
+  "id": "HutchinsonOBrien-2014",
+  "authors": "Mark C. Hutchinson, John O'Brien",
+  "year": 2014,
+  "title": "Is this time different? Trend following and financial crises",
+  "venue": "The Journal of Alternative Investments 17(2)，82–102（数字核对自 2014 年 2 月工作论文）",
+  "url": "https://doi.org/10.3905/jai.2014.17.2.082",
+  "finding": "1929、1973、1981、1987、2000、2007 六次全球性危机，平均来看，开始后四年里趋势跟踪的收益只有平时的一半，头两年只有三分之一。",
+  "caveat": "研究由管理期货公司 Aspect Capital 资助。样本到 2013 年，没有覆盖 2022 年。",
+  "siteRelation": "agree",
+  "checked": "fulltext",
+  "stages": [
+   2
+  ]
+ },
+ {
+  "id": "LiMaSun-2023",
+  "authors": "Haiyi Li, Qianya Ma, Hongmin Sun",
+  "year": 2023,
+  "title": "Portfolio Selection Effectiveness Based on Absolute Parity Premium: Evidence from Convertible Bond Factor",
+  "venue": "ICFIED 2023 会议论文集（Atlantis Press），24–38",
+  "url": "https://doi.org/10.2991/978-94-6463-142-5_4",
+  "finding": "转股溢价率最低的一成转债，每周等权换仓年化 65.95%，最高的一成只有 4.67%。",
+  "caveat": "质量偏弱：会议论文，只有三年多，正处转债牛市，全文未见扣交易成本。改按余额加权、扣市场影响后，高低差距不再显著。只检验溢价率，没有检验「双低」。",
+  "siteRelation": "agree",
+  "checked": "fulltext",
+  "stages": [
+   2
+  ]
+ },
+ {
+  "id": "Molenaar-2024",
+  "authors": "Roderick Molenaar, Edouard Sénéchal, Laurens Swinkels, Zhenping Wang",
+  "year": 2024,
+  "title": "Empirical Evidence on the Stock–Bond Correlation",
+  "venue": "Financial Analysts Journal 80(3), 17–36",
+  "url": "https://doi.org/10.1080/0015198X.2024.2317333",
+  "finding": "股债相关性会在长期稳定后突然转变；通胀、实际利率和政府信用是重要解释因素；相关性上升时，组合风险更高。",
+  "caveat": "说明风险怎么变，不提供可交易的切换规则。站内按股债相关或通胀切换防守资产没有通过。",
+  "siteRelation": "agree",
+  "checked": "abstract",
+  "stages": [
+   2
+  ]
+ },
+ {
+  "id": "Ritter-2005",
+  "authors": "Jay R. Ritter",
+  "year": 2005,
+  "title": "Economic growth and equity returns",
+  "venue": "Pacific-Basin Finance Journal 13(5), 489–503",
+  "url": "https://doi.org/10.1016/j.pacfin.2005.07.001",
+  "finding": "人均经济增长快的国家，股票回报并不更高：两者跨国相关系数为 −0.37（p 0.16，不显著）。",
+  "caveat": "只有 16 个国家，正确读法是「没有可靠的正关系」，不是「增长越快越差」。",
+  "siteRelation": "untested",
+  "checked": "fulltext",
+  "stages": [
+   2
+  ]
+ },
+ {
+  "id": "BenDavid-2023",
+  "authors": "Itzhak Ben-David, Francesco Franzoni, Byungwook Kim, Rabih Moussawi",
+  "year": 2023,
+  "title": "Competition for Attention in the ETF Space",
+  "venue": "Review of Financial Studies 36(3), 987–1042",
+  "url": "https://doi.org/10.1093/rfs/hhac048",
+  "finding": "美国行业与主题类 ETF 上市后头五年，经风险调整后每年约亏 6%，累计约亏 30%；全部专门化 ETF 合起来每年 −3.2%（扣费后），宽基 ETF 与零没有显著差别。",
+  "caveat": "亏损不是费用造成的，直接看指数也差不多。上市五年以后跑输明显缩小，不再显著。样本不含 A 股主题 ETF，中国版没找到同等质量的研究。",
+  "siteRelation": "agree",
+  "checked": "fulltext",
+  "stages": [
+   3
+  ]
+ },
+ {
+  "id": "Bessembinder-2023",
+  "authors": "Hendrik Bessembinder, Te-Feng Chen, Goeun Choi, K.C. John Wei",
+  "year": 2023,
+  "title": "Long-Term Shareholder Returns: Evidence from 64,000 Global Stocks",
+  "venue": "Financial Analysts Journal 79(3), 33–63",
+  "url": "https://doi.org/10.1080/0015198X.2023.2188870",
+  "finding": "1990–2020 年，55.2% 的美国股票和 57.4% 的美国以外股票，整段复利回报低于一个月期美国国库券；全球净财富增加的 75.7 万亿美元全部来自表现最好的 2.4% 的公司。",
+  "caveat": "只看了摘要，没有拿到中国单独的数字。结果按每只股票整个样本期一直持有算；讲的是「随便挑一只」的机会，不等于任何选股方法都无效。",
+  "siteRelation": "untested",
+  "checked": "abstract",
+  "stages": [
+   3,
+   6
+  ]
+ },
+ {
+  "id": "Chui-2022",
+  "authors": "Andy C.W. Chui, Avanidhar Subrahmanyam, Sheridan Titman",
+  "year": 2022,
+  "title": "Momentum, Reversals, and Investor Clientele",
+  "venue": "Review of Finance 26(2), 217–255",
+  "url": "https://doi.org/10.1093/rof/rfac010",
+  "finding": "只发 A 股的公司里，动量每月只有 0.27%，不显著；一个月反转（等权）每月 1.2%，很显著（t 4.93）。同一批公司的 B 股有动量，每月 1.15%（t 3.33）。",
+  "caveat": "市值加权的 A 股反转不显著，剔掉最大的 0.5% 公司后才显著。都是多空组合、未扣成本。盈余漂移部分只用 88 家 A+B 股公司：A 股 30 天 0.02%、60 天 2.05%，B 股 3.4% 和近 5%。动量与本站一致；财报漂移与本站不一致，本站 A 股盈余惊喜排序显著（L-038）。",
+  "siteRelation": "agree",
+  "checked": "fulltext",
+  "stages": [
+   3
+  ]
+ },
+ {
+  "id": "Greenwood-2019",
+  "authors": "Robin Greenwood, Andrei Shleifer, Yang You",
+  "year": 2019,
+  "title": "Bubbles for Fama",
+  "venue": "Journal of Financial Economics 131(1), 20–43",
+  "url": "https://econpapers.repec.org/RePEc:eee:jfinec:v:131:y:2019:i:1:p:20-43",
+  "finding": "美国行业两年内自身涨幅和跑赢大盘的幅度都超过 100% 后，未来两年内从高点跌四成以上的概率约 53%（门槛 50% 时是 20%，150% 时是 80%）；任意两年的平均概率是 14%。但这些行业的平均回报并不低。",
+  "caveat": "百分比来自 2017 年 NBER 版；14% 来自 2016 年稿；期刊定稿只核对了摘要。美国这种情形共 40 次，21 次崩。",
+  "siteRelation": "conflict",
+  "checked": "fulltext",
+  "stages": [
+   3
+  ]
+ },
+ {
+  "id": "HuangGuoZhang-2020",
+  "authors": "Jiexiang Huang, Wei Guo, Jin E. Zhang",
+  "year": 2020,
+  "title": "Do stocks outperform bank deposits in China?",
+  "venue": "Pacific-Basin Finance Journal 64",
+  "url": "https://doi.org/10.1016/j.pacfin.2020.101464",
+  "finding": "中国个股的买入持有回报低于一个月期银行存款利率，和美国「多数股票跑输国库券」的结果一致；原因是回报严重偏向少数大赢家。",
+  "caveat": "摘要没有给出跑输的比例，不能引用具体百分比。",
+  "siteRelation": "untested",
+  "checked": "abstract",
+  "stages": [
+   3
+  ]
+ },
+ {
+  "id": "Moskowitz-1999",
+  "authors": "Tobias J. Moskowitz, Mark Grinblatt",
+  "year": 1999,
+  "title": "Do Industries Explain Momentum?",
+  "venue": "Journal of Finance 54(4), 1249–1290",
+  "url": "https://econpapers.repec.org/RePEc:bla:jfinan:v:54:y:1999:i:4:p:1249-1290",
+  "finding": "买入过去涨得好的行业、卖出涨得差的行业，在美国历史上利润很高；控制行业后，个股动量明显变弱。",
+  "caveat": "多空组合，未扣成本。发表二十多年后衰减明显：本站美国板块轮动 2011 年后输给大盘。",
+  "siteRelation": "conflict",
+  "checked": "abstract",
+  "stages": [
+   3
+  ]
+ },
+ {
+  "id": "Altman-2017",
+  "authors": "Edward I. Altman, Małgorzata Iwanicz-Drozdowska, Erkki K. Laitinen, Arto Suvas",
+  "year": 2017,
+  "title": "Financial Distress Prediction in an International Context: A Review and Empirical Analysis of Altman's Z-Score Model",
+  "venue": "Journal of International Financial Management & Accounting 28(2), 131–171",
+  "url": "https://international.vlex.com/vid/financial-distress-prediction-in-855618057",
+  "finding": "通用版 Z-Score 在多数国家判断破产的准确度约 0.75；按国家重新估计并加变量，可以到 0.90 以上。",
+  "caveat": "衡量的是破产分类，不是股票回报。0.75 意味着错判很多。中国单独的数字没看到。金融股不适用。",
+  "siteRelation": "untested",
+  "checked": "abstract",
+  "stages": [
+   4
+  ]
+ },
+ {
+  "id": "Beneish-2022",
+  "authors": "Messod D. Beneish, Patrick Vorst",
+  "year": 2022,
+  "title": "The Cost of Fraud Prediction Errors",
+  "venue": "The Accounting Review 97(6), 91–121",
+  "url": "https://doi.org/10.2308/TAR-2020-0068",
+  "finding": "七种财务造假预测模型里，最好的也是每抓对一家就误报 100 家以上；对投资者来说，只有 M-Score 和门槛设得较高的（会计造假）F-Score 净收益为正。",
+  "caveat": "这里的 F-Score 是 Dechow 等人的造假模型，不是 Piotroski 的九项打分。A 股更差：Chen 与 He 2025 年会议摘要（https://sciforum.net/paper/view/23247，2010–2019 年造假案例）报告两个分数在 A 股都有不同程度的失效。",
+  "siteRelation": "untested",
+  "checked": "abstract",
+  "stages": [
+   4
+  ]
+ },
+ {
+  "id": "Campbell-2011",
+  "authors": "John Y. Campbell, Jens Hilscher, Jan Szilagyi",
+  "year": 2011,
+  "title": "Predicting Financial Distress and the Performance of Distressed Stocks",
+  "venue": "Journal of Investment Management 9(2), 14–34",
+  "url": "https://dash.harvard.edu/server/api/core/bitstreams/7312037c-adfd-6bd4-e053-0100007fdf3b/content",
+  "finding": "失败概率最高的 1% 美国股票，年化比标普 500 少 26 个百分点；风险更高，回报却更低，各种市值和估值档里都一样。",
+  "caveat": "未见 A 股对应研究；A 股退市少、壳有价值，结果可能不同。和同作者 2008 年 Journal of Finance 论文结论一致（摘要已核对）。",
+  "siteRelation": "untested",
+  "checked": "fulltext",
+  "stages": [
+   4
+  ]
+ },
+ {
+  "id": "Chan-2003",
+  "authors": "Louis K.C. Chan, Jason Karceski, Josef Lakonishok",
+  "year": 2003,
+  "title": "The Level and Persistence of Growth Rates",
+  "venue": "Journal of Finance 58(2), 643–684",
+  "url": "https://www.nber.org/papers/w8282",
+  "finding": "只有约 10% 的美国公司能连续十年年化增长超过 18%；利润连续五年高于中位数的公司占 3%，和纯靠运气的 3.1% 一样。分析师最看好的一组，预测每年增长 22.4%，五年实际只有 9.5%。",
+  "caveat": "1951–1998 年，每股口径、含股息再投资；18% 是销售额的十年年化增速，净利润的前一成门槛约 20%。样本止于 1998 年，只算活下来的公司，会偏乐观。销售增长有一点持续性：连续三年高于中位数后再连续三年的占 22.8%，靠运气是 12.5%。A 股没有找到同等质量的对应研究。",
+  "siteRelation": "untested",
+  "checked": "fulltext",
+  "stages": [
+   4
+  ]
+ },
+ {
+  "id": "Cooper-2008",
+  "authors": "Michael J. Cooper, Huseyin Gulen, Michael J. Schill",
+  "year": 2008,
+  "title": "Asset Growth and the Cross-Section of Stock Returns",
+  "venue": "Journal of Finance 63(4), 1609–1651",
+  "url": "https://econpapers.repec.org/RePEc:bla:jfinan:v:63:y:2008:i:4:p:1609-1651",
+  "finding": "美国公司总资产增长越快，之后的股票回报越低；在大公司里也成立。和市净率、市值、过去涨幅、应计放在一起比，它仍然显著。",
+  "caveat": "发表后大幅衰减：本站用公开组合算，低投资组合发表后每年只多 0.65%（t 0.42）。A 股方向相反但很弱。本站数字来自因子实验室第 9 轮。",
+  "siteRelation": "conflict",
+  "checked": "abstract",
+  "stages": [
+   4
+  ]
+ },
+ {
+  "id": "FamaFrench-2000",
+  "authors": "Eugene F. Fama, Kenneth R. French",
+  "year": 2000,
+  "title": "Forecasting Profitability and Earnings",
+  "venue": "Journal of Business 73(2), 161–175",
+  "url": "https://econpapers.repec.org/RePEc:ucp:jnlbus:v:73:y:2000:i:2:p:161-75",
+  "finding": "公司盈利能力每年约有 38% 的偏离会回到正常水平；低于正常水平时、偏离越远时，回得越快。",
+  "caveat": "是平均值，个别公司可以例外；样本较老。没有找到 A 股对应的回归速度。",
+  "siteRelation": "untested",
+  "checked": "abstract",
+  "stages": [
+   4
+  ]
+ },
+ {
+  "id": "LopezLira-2025",
+  "authors": "Alejandro Lopez-Lira, Yuehua Tang, Mingyin Zhu",
+  "year": 2025,
+  "title": "The Memorization Problem: Can We Trust LLMs' Economic Forecasts?",
+  "venue": "arXiv 工作论文 2504.14765",
+  "url": "https://arxiv.org/abs/2504.14765",
+  "finding": "GPT-4o 能背出训练期内的指数点位。只在系统提示里要求它忽略 2010 年以后的信息，它判断 GDP 增速是否高于 2.5%，在 2011 年以后仍有 98.0% 准确。训练截止后只有 6 个季度可测，准确 40%，样本太少，只能当提示。隐去公司名，它仍能认出苹果、Meta、微软全部的电话会。",
+  "caveat": "系统提示和用户提示都写限制时，51 个季度里有 38 个拒答，答了的准确 69%；作者说这也不能证明它没用到记忆。",
+  "siteRelation": "untested",
+  "checked": "fulltext",
+  "stages": [
+   4
+  ]
+ },
+ {
+  "id": "Martineau-2022",
+  "authors": "Charles Martineau",
+  "year": 2022,
+  "title": "Rest in Peace Post-Earnings Announcement Drift",
+  "venue": "Critical Finance Review 11(3–4), 613–646",
+  "url": "https://doi.org/10.1561/104.00000122",
+  "finding": "除微型股以外的美国股票，从 2006 年起，财报超预期后的 60 天里不再继续上涨；最小的那批股票从 2016 年起也没有了。",
+  "caveat": "有争议：2025 年有两篇论文说漂移还在。Subrahmanyam 复核后认为差别来自是否包含微型股：全部股票 t 2.18，剔除微型股后 1.43（只见 UCLA Anderson 的介绍，https://anderson-review.ucla.edu/is-post-earnings-announcement-drift-a-thing-again）。",
+  "siteRelation": "untested",
+  "checked": "fulltext",
+  "stages": [
+   4
+  ]
+ },
+ {
+  "id": "McLeanPontiffWatanabe-2009",
+  "authors": "R. David McLean, Jeffrey Pontiff, Akiko Watanabe",
+  "year": 2009,
+  "title": "Share Issuance and Cross-Sectional Returns: International Evidence",
+  "venue": "Journal of Financial Economics 94(1), 1–17",
+  "url": "https://econpapers.repec.org/RePEc:eee:jfinec:v:94:y:2009:i:1:p:1-17",
+  "finding": "美国以外 41 个国家里，增发股份多的公司之后回报低，显著性和市净率相当、强于市值和动量；作用主要来自增发后跌，不是回购后涨。",
+  "caveat": "摘要没有给出回报幅度，也没有单列中国。本站美国净回购组合发表后每年多 1.16%（t 1.53），已不显著；A 股回购完成后买入没有通过检验。",
+  "siteRelation": "agree",
+  "checked": "abstract",
+  "stages": [
+   4
+  ]
+ },
+ {
+  "id": "NovyMarx-2013",
+  "authors": "Robert Novy-Marx",
+  "year": 2013,
+  "title": "The Other Side of Value: The Gross Profitability Premium",
+  "venue": "Journal of Financial Economics 108(1), 1–28",
+  "url": "https://econpapers.repec.org/RePEc:eee:jfinec:v:108:y:2013:i:1:p:1-28",
+  "finding": "毛利除以总资产，对未来回报的预测力和市净率大致相当；高毛利资产比的公司虽然估值更贵，回报仍然更高。和便宜一起用时，价值策略明显改善，在最大、最好交易的股票里尤其如此。",
+  "caveat": "A 股证据打折：Hou 等人的研究里，毛利/上季总资产多空每月 1.15%（t 3.15），扣掉中国四因子后 0.53%（t 1.35）；本站 A 股只做多每月 0.18%（t 1.0）。本站证据见因子实验室第 2、9 轮。",
+  "siteRelation": "agree",
+  "checked": "abstract",
+  "stages": [
+   4
+  ]
+ },
+ {
+  "id": "Walkshausl-2020",
+  "authors": "Christian Walkshäusl",
+  "year": 2020,
+  "title": "Piotroski's FSCORE: International Evidence",
+  "venue": "Journal of Asset Management 21(2), 106–118",
+  "url": "https://doi.org/10.1057/s41260-020-00157-2",
+  "finding": "2000–2018 年，九项财务打分（F-Score）高的公司比低的公司每年多赚约 10%：美国以外发达市场约 9.9%，新兴市场约 12.0%，大公司里也有。",
+  "caveat": "是高分减低分的多空差，未扣成本；没有单列中国结果。期刊级别一般。只买高分股能拿到多少，要小得多。",
+  "siteRelation": "untested",
+  "checked": "fulltext",
+  "stages": [
+   4
+  ]
+ },
+ {
+  "id": "BenDavid-2013",
+  "authors": "Itzhak Ben-David, John R. Graham, Campbell R. Harvey",
+  "year": 2013,
+  "title": "Managerial Miscalibration",
+  "venue": "Quarterly Journal of Economics 128(4), 1547–1584",
+  "url": "https://www.nber.org/papers/w16215",
+  "finding": "财务高管给出「八成把握」的股市回报区间，实际只有 36% 的时候落在里面；越动荡时越不准。",
+  "caveat": "预测对象是大盘，不是个股；用来说明人写的区间太窄，不能直接算出该放宽多少。",
+  "siteRelation": "untested",
+  "checked": "abstract",
+  "stages": [
+   5
+  ]
+ },
+ {
+  "id": "Bradshaw-2013",
+  "authors": "Mark T. Bradshaw, Lawrence D. Brown, Kelly Huang",
+  "year": 2013,
+  "title": "Do Sell-Side Analysts Exhibit Differential Target Price Forecasting Ability?",
+  "venue": "Review of Accounting Studies 18(4), 930–955",
+  "url": "https://doi.org/10.1007/s11142-012-9216-5",
+  "finding": "分析师 12 个月目标价隐含的回报比实际高 15 个百分点，平均误差 45%；到期时只有 38% 达到目标价，期间曾经碰到过的有 64%。",
+  "caveat": "样本包含两次大跌，偏差可能偏大。谁更准有一点持续性，但经济意义很弱。未见 A 股同口径核对。",
+  "siteRelation": "untested",
+  "checked": "abstract",
+  "stages": [
+   5
+  ]
+ },
+ {
+  "id": "Green-2016",
+  "authors": "Jeremiah Green, John R.M. Hand, X. Frank Zhang",
+  "year": 2016,
+  "title": "Errors and Questionable Judgments in Analysts' DCF Models",
+  "venue": "Review of Accounting Studies 21(2), 596–632",
+  "url": "https://doi.org/10.1007/s11142-016-9352-4",
+  "finding": "120 份美国券商现金流折现模型，每份中位数有 3 个理论或计算错误、4 处可疑判断；每改正一个主要错误，估值平均变动 −2% 到 14%。",
+  "caveat": "另一份 2024 年会议稿（Décaire 与 Graham）里，8,685 份有终值数据的报告平均 71% 来自终值；78,509 份报告的平均折现率 9.1%。",
+  "siteRelation": "untested",
+  "checked": "abstract",
+  "stages": [
+   5
+  ]
+ },
+ {
+  "id": "Hou-2024",
+  "authors": "Kewei Hou, Fang Qiao, Xiaoyan Zhang",
+  "year": 2024,
+  "title": "Finding Anomalies in China",
+  "venue": "工作论文（Ohio State Dice Center WP 2023-02，2024 年 8 月稿）",
+  "url": "https://eng.pbcsf.tsinghua.edu.cn/dfiles/wp6.pdf",
+  "finding": "A 股 454 种选股策略里，市值加权后显著的有 104 种；按多次检验提高门槛后剩 38 种，再扣掉风险因子后一种不剩。",
+  "caveat": "工作论文，不同稿数字略有出入（另一稿为 101 种和 36 种）。把多个信号合起来仍有显著结果，但未必扣得掉成本。另一篇已发表的复制研究（Li 等 2024，Management Science）发现 469 个变量里 83.37% 不显著。",
+  "siteRelation": "agree",
+  "checked": "fulltext",
+  "stages": [
+   5
+  ]
+ },
+ {
+  "id": "Liu-2019",
+  "authors": "Jianan Liu, Robert F. Stambaugh, Yu Yuan",
+  "year": 2019,
+  "title": "Size and Value in China",
+  "venue": "Journal of Financial Economics 134(1), 48–69",
+  "url": "https://doi.org/10.1016/j.jfineco.2019.03.008",
+  "finding": "A 股用盈利收益率（市盈率的倒数）衡量便宜，比市净率有效，后者的作用全被前者包含；最小的 30% 公司股价里含借壳价值，应先剔除。",
+  "caveat": "核对的是 NBER 工作论文摘要。多空组合。注册制后壳价值应当下降，剔除 30% 的界线是否还合适没有定论。本站便宜股排序有效，但只做多没有过线；L-043 锁箱未开，只算部分一致。",
+  "siteRelation": "untested",
+  "checked": "abstract",
+  "stages": [
+   5
+  ]
+ },
+ {
+  "id": "LiuNissimThomas-2002",
+  "authors": "Jing Liu, Doron Nissim, Jacob Thomas",
+  "year": 2002,
+  "title": "Equity Valuation Using Multiples",
+  "venue": "Journal of Accounting Research 40(1), 135–172",
+  "url": "https://econpapers.repec.org/RePEc:bla:joares:v:40:y:2002:i:1:p:135-172",
+  "finding": "解释当前股价最好的倍数是预期利润，其次是历史利润，现金流和净资产并列第三，市销率最差；用预期利润，约一半公司误差在 15% 以内。几乎所有行业都是这个顺序。",
+  "caveat": "它比的是「哪种倍数更贴近现价」，不是「哪种能赚钱」。亏损公司不在样本里。",
+  "siteRelation": "untested",
+  "checked": "abstract",
+  "stages": [
+   5
+  ]
+ },
+ {
+  "id": "McLeanPontiff-2016",
+  "authors": "R. David McLean, Jeffrey Pontiff",
+  "year": 2016,
+  "title": "Does Academic Research Destroy Stock Return Predictability?",
+  "venue": "Journal of Finance 71(1), 5–32",
+  "url": "https://doi.org/10.1111/jofi.12365",
+  "finding": "97 个已发表的选股指标，离开原样本后回报低 26%，发表以后低 58%。",
+  "caveat": "多空组合收益，未扣成本。反面：Jensen、Kelly、Pedersen（2023，Journal of Finance）认为多数因子能复制，在 93 国样本外也有效；但 Hou、Xue、Zhang 复制 447 个指标，64% 不显著。争议多半来自是否让微型股占很大比重。只看美国。Jacobs、Müller 2020 年查了 39 个市场，只有美国在论文发表后出现可靠的收益下降。",
+  "siteRelation": "agree",
+  "checked": "fulltext",
+  "stages": [
+   5,
+   8
+  ]
+ },
+ {
+  "id": "anton-2021",
+  "authors": "Antón, M.; Cohen, R. B.; Polk, C.",
+  "year": 2021,
+  "title": "Best Ideas",
+  "venue": "工作论文，2021 年 4 月稿",
+  "url": "https://personal.lse.ac.uk/polk/research/bestideas.pdf",
+  "finding": "基金经理最看好的股票，按不同基准算，每年比市场和自己其他持仓多赚约 2.8–4.5 个百分点（未扣费用和交易成本）；其余多数持仓没有显著超额。",
+  "caveat": "工作论文；是事后按持仓推断的专业经理最佳想法，不能推到个人。经济衰退期不显著；扩张期里有随时间变弱的迹象。",
+  "siteRelation": "untested",
+  "checked": "fulltext",
+  "stages": [
+   6
+  ]
+ },
+ {
+  "id": "baker-mchale-2013",
+  "authors": "Baker, R. D.; McHale, I. G.",
+  "year": 2013,
+  "title": "Optimal Betting Under Parameter Uncertainty: Improving the Kelly Criterion",
+  "venue": "Decision Analysis",
+  "url": "https://doi.org/10.1287/deca.2013.0271",
+  "finding": "胜率是估计值时，直接套凯利公式在样本外表现变差，应把下注比例缩小；模拟和网球投注数据都支持。",
+  "caveat": "不是股票数据；摘要读自 OpenAlex；股票还有相关性和极端下跌，误差更大。",
+  "siteRelation": "untested",
+  "checked": "abstract",
+  "stages": [
+   6
+  ]
+ },
+ {
+  "id": "barber-2022",
+  "authors": "Barber, B. M.; Huang, X.; Odean, T.; Schwarz, C.",
+  "year": 2022,
+  "title": "Attention-Induced Trading and Returns: Evidence from Robinhood Users",
+  "venue": "Journal of Finance 77(6), 3141–3190",
+  "url": "https://doi.org/10.1111/jofi.13183",
+  "finding": "Robinhood 用户每天买得最集中的股票，之后 20 个交易日平均异常收益 −4.7%。",
+  "caveat": "只看到摘要；是最极端的一小批股票，不是所有热门股；不是中国数据。",
+  "siteRelation": "agree",
+  "checked": "abstract",
+  "stages": [
+   6
+  ]
+ },
+ {
+  "id": "bian-2026",
+  "authors": "Bian, J.; Da, Z.; He, Z.; Lou, D.; Shue, K.; Zhou, H.",
+  "year": 2026,
+  "title": "The Drivers and Implications of Retail Margin Trading",
+  "venue": "Journal of Finance 81(4), 2217–2270",
+  "url": "https://doi.org/10.1111/jofi.70049",
+  "finding": "散户加杠杆与彩票偏好有关；最接近强平线时，场外配资账户当天比不借钱的账户多卖掉 23.1% 的持仓，普通券商两融账户多卖 11.8%。",
+  "caveat": "全文核对的是作者稿；场外配资杠杆远高于普通两融，23.1% 不能套到 1.3 倍的账户；研究的是卖出行为，不是长期收益。样本只有 2015 年 5–7 月，正好是股灾那三个月。",
+  "siteRelation": "agree",
+  "checked": "fulltext",
+  "stages": [
+   6
+  ]
+ },
+ {
+  "id": "ivkovic-2008",
+  "authors": "Ivković, Z.; Sialm, C.; Weisbenner, S.",
+  "year": 2008,
+  "title": "Portfolio Concentration and the Performance of Individual Investors",
+  "venue": "Journal of Financial and Quantitative Analysis",
+  "url": "https://www.nber.org/papers/w10675",
+  "finding": "持股集中的家庭选股好于分散的家庭，大账户更明显；但集中账户总风险更大，夏普比率更低。",
+  "caveat": "核对的是 NBER 工作论文摘要页；夏普更低一句只见于该版本；优势可能来自本地信息，近年未见核实过的复制。",
+  "siteRelation": "untested",
+  "checked": "abstract",
+  "stages": [
+   6
+  ]
+ },
+ {
+  "id": "kakhbod-2025",
+  "authors": "Kakhbod, A.; Kazempour, S.; Livdan, D.; Schürhoff, N.",
+  "year": 2025,
+  "title": "Finfluencers",
+  "venue": "CEPR Discussion Paper 20204",
+  "url": "https://ideas.repec.org/p/cpr/ceprdp/20204.html",
+  "finding": "约 28% 的博主有用（每月异常收益最高 2.6%），55% 照做每月约亏 2.3%；没本事的博主粉丝反而更多。",
+  "caveat": "工作论文，全文核对的是 2024 年 12 月稿；同稿表 3 写 29%/17%/55%；分类靠模型估计；是美国平台。",
+  "siteRelation": "untested",
+  "checked": "fulltext",
+  "stages": [
+   6
+  ]
+ },
+ {
+  "id": "linnainmaa-2010",
+  "authors": "Linnainmaa, J. T.",
+  "year": 2010,
+  "title": "Do Limit Orders Alter Inferences about Investor Performance and Behavior?",
+  "venue": "Journal of Finance",
+  "url": "https://doi.org/10.1111/j.1540-6261.2010.01576.x",
+  "finding": "散户买后就跌、处置效应和逆势买入，很大一部分可以由限价单的机械成交来解释。",
+  "caveat": "摘要读自 OpenAlex；说明行为偏差可能被高估，不说明偏差不存在。",
+  "siteRelation": "untested",
+  "checked": "abstract",
+  "stages": [
+   6
+  ]
+ },
+ {
+  "id": "mitchell-1989",
+  "authors": "Mitchell, D. J.; Russo, J. E.; Pennington, N.",
+  "year": 1989,
+  "title": "Back to the Future: Temporal Perspective in the Explanation of Events",
+  "venue": "Journal of Behavioral Decision Making 2(1), 25–38",
+  "url": "https://doi.org/10.1002/bdm.3960020103",
+  "finding": "假定结果已经确定，会让人给出更长、更具体的解释；站在未来还是过去看，影响很小。",
+  "caveat": "摘要读自 Crossref；没有测决策是否更好，也不是投资；网上流传的提升百分比在摘要里看不到，不引用。",
+  "siteRelation": "untested",
+  "checked": "abstract",
+  "stages": [
+   6
+  ]
+ },
+ {
+  "id": "qiao-dam-2020",
+  "authors": "Qiao, K.; Dam, L.",
+  "year": 2020,
+  "title": "The Overnight Return Puzzle and the \"T+1\" Trading Rule in Chinese Stock Markets",
+  "venue": "Journal of Financial Markets 50, 100534",
+  "url": "https://doi.org/10.1016/j.finmar.2020.100534",
+  "finding": "A 股隔夜收益平均为负；当天买的不能当天卖，使开盘价平均折价约 0.14%。",
+  "caveat": "只看到摘要；有论文主张投资者结构也是原因；折价很小，单独做策略不够付成本。",
+  "siteRelation": "agree",
+  "checked": "abstract",
+  "stages": [
+   6
+  ]
+ },
+ {
+  "id": "urbach-2014",
+  "authors": "Urbach, D. R.; Govindarajan, A.; Saskin, R.; Wilton, A. S.; Baxter, N. N.",
+  "year": 2014,
+  "title": "Introduction of Surgical Safety Checklists in Ontario, Canada",
+  "venue": "New England Journal of Medicine 370(11), 1029–1038",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/24620866/",
+  "finding": "推行手术清单前后，经调整的死亡风险 0.71% 对 0.65%，差别不显著（P=0.13）。",
+  "caveat": "医学证据。Haynes 等 2009 在八家医院看到死亡率 1.5% 降到 0.8%（P=0.003），两者相反；执行质量可能是原因之一。",
+  "siteRelation": "untested",
+  "checked": "abstract",
+  "stages": [
+   6
+  ]
+ },
+ {
+  "id": "akepanidtaworn-2023",
+  "authors": "Akepanidtaworn, K.; Di Mascio, R.; Imas, A.; Schmidt, L.",
+  "year": 2023,
+  "title": "Selling Fast and Buying Slow: Heuristics and Trading Performance of Institutional Investors",
+  "venue": "Journal of Finance 78(6), 3055–3098",
+  "url": "https://doi.org/10.1111/jofi.13271",
+  "finding": "机构经理买入有本事，卖出明显更差，连随机挑一只持仓卖都不如。",
+  "caveat": "只看到摘要，没有引用跑输幅度；是机构数据，不是散户。",
+  "siteRelation": "untested",
+  "checked": "abstract",
+  "stages": [
+   7
+  ]
+ },
+ {
+  "id": "an-2022",
+  "authors": "An, L.; Lou, D.; Shi, D.",
+  "year": 2022,
+  "title": "Wealth Redistribution in Bubbles and Crashes",
+  "venue": "Journal of Monetary Economics 126, 134–153",
+  "url": "https://doi.org/10.1016/j.jmoneco.2022.01.001",
+  "finding": "上海市场 2014 年 7 月至 2015 年 12 月，资金最少的 85% 家庭因为主动买卖，比拿着不动少赚约 2500 亿元，最大的 0.5% 多赚约 2540 亿元；2012–2014 年两组只差 1–3%。",
+  "caveat": "全文核对的是作者 2021 年 10 月稿；是一次特殊的泡沫与崩盘，不能当成常年损失。不含深市。",
+  "siteRelation": "agree",
+  "checked": "fulltext",
+  "stages": [
+   7
+  ]
+ },
+ {
+  "id": "barber-odean-2000",
+  "authors": "Barber, B. M.; Odean, T.",
+  "year": 2000,
+  "title": "Trading Is Hazardous to Your Wealth: The Common Stock Investment Performance of Individual Investors",
+  "venue": "Journal of Finance 55(2), 773–806",
+  "url": "https://faculty.haas.berkeley.edu/odean/papers%20current%20versions/individual_investor_performance_final.pdf",
+  "finding": "交易最多的一组家庭扣费后年化 11.4%，交易最少的一组 18.5%，同期市场 17.9%；扣费前各组差别很小。",
+  "caveat": "当年一买一卖佣金约 3%、价差约 1%，现在低得多，差距不能照搬；换手与收益是相关，不是随机实验。",
+  "siteRelation": "agree",
+  "checked": "fulltext",
+  "stages": [
+   7
+  ]
+ },
+ {
+  "id": "fischbacher-2017",
+  "authors": "Fischbacher, U.; Hoffmann, G.; Schudy, S.",
+  "year": 2017,
+  "title": "The Causal Effect of Stop-Loss and Take-Gain Orders on the Disposition Effect",
+  "venue": "Review of Financial Studies 30(6), 2110–2129",
+  "url": "https://doi.org/10.1093/rfs/hhx016",
+  "finding": "能预设自动卖出单的一组更愿意认亏，处置效应因此明显减轻；赚钱股卖得早不早，两组差不多。工作论文版还说，只在触价时提醒没有显著改善。",
+  "caveat": "证明的是行为改变，没有证明真实市场收益更高。",
+  "siteRelation": "untested",
+  "checked": "abstract",
+  "stages": [
+   7
+  ]
+ },
+ {
+  "id": "jones-2025",
+  "authors": "Jones, C. M.; Shi, D.; Zhang, X.; Zhang, X.",
+  "year": 2025,
+  "title": "Retail Trading and Return Predictability in China",
+  "venue": "Journal of Financial and Quantitative Analysis 60(1), 68–104",
+  "url": "https://doi.org/10.1017/S0022109024000085",
+  "finding": "把中国散户按账户大小分五组：小账户选股差并亏在成本上，大账户能预测收益，但选股优势被交易成本抵消。",
+  "caveat": "只看到摘要；大账户预测力是短期的，不等于长期能赚。",
+  "siteRelation": "agree",
+  "checked": "abstract",
+  "stages": [
+   7
+  ]
+ },
+ {
+  "id": "kaminski-lo-2014",
+  "authors": "Kaminski, K. M.; Lo, A. W.",
+  "year": 2014,
+  "title": "When Do Stop-Loss Rules Stop Losses?",
+  "venue": "Journal of Financial Markets 18, 234–254",
+  "url": "https://doi.org/10.1016/j.finmar.2013.07.001",
+  "finding": "在股指期货买入持有上，用较低频率的数据时，某些止损规则能提高预期收益并明显降低波动。",
+  "caveat": "只对某些规则和频率成立，要靠收益有延续性；不是个股证据。",
+  "siteRelation": "conflict",
+  "checked": "abstract",
+  "stages": [
+   7
+  ]
+ },
+ {
+  "id": "odean-1998",
+  "authors": "Odean, T.",
+  "year": 1998,
+  "title": "Are Investors Reluctant to Realize Their Losses?",
+  "venue": "Journal of Finance 53(5), 1775–1798",
+  "url": "https://faculty.haas.berkeley.edu/odean/papers%20current%20versions/areinvestorsreluctant.pdf",
+  "finding": "在有卖出的日子里，账上赚钱的仓位有 14.8% 被卖掉，亏钱的只有 9.8%；卖掉的赢家之后一年比留着的输家平均多涨 3.4 个百分点。在有买入的日子里，亏钱仓位被加买的比例是 13.5%，赚钱仓位 9.4%。",
+  "caveat": "结果与那段时间的动量有关；Linnainmaa 2010 认为限价单能解释相当一部分处置效应。",
+  "siteRelation": "untested",
+  "checked": "fulltext",
+  "stages": [
+   7
+  ]
+ },
+ {
+  "id": "bailey-2014",
+  "authors": "Bailey, D. H.; Borwein, J. M.; López de Prado, M.; Zhu, Q. J.",
+  "year": 2014,
+  "title": "Pseudo-Mathematics and Financial Charlatanism: The Effects of Backtest Overfitting on Out-of-Sample Performance",
+  "venue": "Notices of the American Mathematical Society",
+  "url": "https://scholarworks.wmich.edu/math_pubs/40/",
+  "finding": "只试不多的几种写法，就很容易得到漂亮的回测；试得越多，过拟合的概率越高。",
+  "caveat": "只看到摘要，没有核对最短回测年限公式。",
+  "siteRelation": "agree",
+  "checked": "abstract",
+  "stages": [
+   8
+  ]
+ },
+ {
+  "id": "baldinger-2026",
+  "authors": "Baldinger, V.",
+  "year": 2026,
+  "title": "From Prompt to Portfolio: Generative AI and Retail Investment",
+  "venue": "arXiv 2612.17424，工作论文",
+  "url": "https://arxiv.org/abs/2612.17424",
+  "finding": "使用 AI 咨询后，买入中被动基金的比例上升 7.6 个百分点；36.2% 的买入建议在十个交易日内至少有一只被照做。",
+  "caveat": "未经同行评审；只有一个平台，用户自愿使用；作者是该平台无薪合作者；没有证明收益更高。",
+  "siteRelation": "untested",
+  "checked": "fulltext",
+  "stages": [
+   8
+  ]
+ },
+ {
+  "id": "chen-gan-2023",
+  "authors": "Chen, Z.; Gan, J.",
+  "year": 2023,
+  "title": "Wealth Destruction on a Massive Scale for Investors? The Wedge between Security and Investor Returns in an Emerging Market",
+  "venue": "工作论文（长江商学院网站；年份按上传路径推定）",
+  "url": "https://www.ckgsb.edu.cn/uploads/202304/02/1680408710715188.pdf",
+  "finding": "A 股 1990–2020 年买入持有年化 11%，资金加权只有 5.8%。",
+  "caveat": "未见正式发表；把公司发股时点也算进去，不是散户账户实测；受 Hayley 2014 指出的计算偏差影响。",
+  "siteRelation": "untested",
+  "checked": "fulltext",
+  "stages": [
+   8
+  ]
+ },
+ {
+  "id": "fama-french-2010",
+  "authors": "Fama, E. F.; French, K. R.",
+  "year": 2010,
+  "title": "Luck versus Skill in the Cross-Section of Mutual Fund Returns",
+  "venue": "Journal of Finance 65(5), 1915–1947",
+  "url": "https://doi.org/10.1111/j.1540-6261.2010.01598.x",
+  "finding": "美国主动股票基金整体接近市场，费用让投资者少赚；能赚回成本的基金很少，扣费前两端才看得到真正的好与差。",
+  "caveat": "只看到摘要；方法对能力分布的假设有争议；不是个人账户。",
+  "siteRelation": "agree",
+  "checked": "abstract",
+  "stages": [
+   8
+  ]
+ },
+ {
+  "id": "hayley-2014",
+  "authors": "Hayley, S.",
+  "year": 2014,
+  "title": "Hindsight Effects in Dollar-Weighted Returns",
+  "venue": "Journal of Financial and Quantitative Analysis 49(1)",
+  "url": "https://www.cambridge.org/core/journals/journal-of-financial-and-quantitative-analysis/article/hindsight-effects-in-dollarweighted-returns/4CD3BA8ED6F2806F262C8CB06EB13066",
+  "finding": "美国主流股票的资金加权收益偏低，主要是过去涨跌影响后续流入造成的计算效应，坏择时影响很小。",
+  "caveat": "没有对中国数据做同样修正；作者后续稿认为基金上的择时损失也被高估，但仍有争议。",
+  "siteRelation": "untested",
+  "checked": "abstract",
+  "stages": [
+   8
+  ]
+ },
+ {
+  "id": "mellers-2014",
+  "authors": "Mellers, B.; Ungar, L.; Baron, J.; 等",
+  "year": 2014,
+  "title": "Psychological Strategies for Winning a Geopolitical Forecasting Tournament",
+  "venue": "Psychological Science 25(5), 1106–1115",
+  "url": "https://doi.org/10.1177/0956797614524255",
+  "finding": "概率训练、小组讨论、把高手编在一起，都能改善预测的校准和分辨力；训练内容包括先看同类事件的比例。",
+  "caveat": "不是投资数据；题目有明确答案和较快反馈，股票没有。",
+  "siteRelation": "untested",
+  "checked": "abstract",
+  "stages": [
+   8
+  ]
+ }
+]

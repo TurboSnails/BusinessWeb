@@ -1,0 +1,491 @@
+[
+  {
+    "id": "Anarkulova-2022",
+    "authors": "Aizhan Anarkulova, Scott Cederburg, Michael S. O'Doherty",
+    "year": 2022,
+    "title": "Stocks for the long run? Evidence from a broad sample of developed markets",
+    "venue": "Journal of Financial Economics 143(1), 409–433",
+    "url": "https://doi.org/10.1016/j.jfineco.2021.06.040",
+    "checkedUrl": "https://ideas.repec.org/a/eee/jfinec/v143y2022i1p409-433.html",
+    "stage": 0,
+    "finding": "分散持有股票 30 年，估计有 12% 的概率跑不赢通胀；股票拿得久不等于安全。",
+    "sample": "39 个发达国家，1841–2019 年，自助抽样模拟",
+    "caveat": "只含发达国家，不含中国；结果来自模拟抽样，且假设未来像这些国家的历史。只看美国会低估风险：这正是论文要纠正的偏差。",
+    "advice": "把「拿 30 年也可能输给通胀」写进规则；五年内要用的钱不放股票（五年是经验值，未检验）。",
+    "site": [],
+    "siteRelation": "untested",
+    "checked": "abstract"
+  },
+  {
+    "id": "WangLiLiu-2017",
+    "authors": "Luo Wang, Bin Li, Benjamin Liu",
+    "year": 2017,
+    "title": "Understanding the Leveraged Life Cycle Investment Strategy for Defined-Contribution Plan Investors",
+    "venue": "Financial Planning Research Journal 3(2), 12–30",
+    "url": "https://doi.org/10.2478/fprj-2017-0006",
+    "checkedUrl": "https://reference-global.com/article/10.2478/fprj-2017-0006?tab=article",
+    "stage": 0,
+    "finding": "年轻时借钱买股票的生命周期策略，退休结果不如普通生命周期策略，明显不如动态生命周期策略；降风险的作用也不大。",
+    "sample": "美国，1900–2011 年，历史与自助抽样模拟",
+    "caveat": "与 Ayres 和 Nalebuff 的结论相反（他们用 1871 年起美国数据，认为早期加杠杆能降低一生的风险，论文见补充来源）。期刊影响力较小；两边都只用美国数据。",
+    "advice": "维持不借钱。需要先回答利率、追加保证金和失业同时发生怎么办，答不出就不借。",
+    "site": [
+      "L-049"
+    ],
+    "siteRelation": "agree",
+    "checked": "abstract"
+  },
+  {
+    "id": "Goyal-2024",
+    "authors": "Amit Goyal, Ivo Welch, Athanasse Zafirov",
+    "year": 2024,
+    "title": "A Comprehensive 2022 Look at the Empirical Performance of Equity Premium Prediction",
+    "venue": "The Review of Financial Studies 37(11), 3490–3557",
+    "url": "https://doi.org/10.1093/rfs/hhae044",
+    "checkedUrl": "https://ideas.repec.org/a/oup/rfinst/v37y2024i11p3490-3557..html",
+    "stage": 1,
+    "finding": "重查 29 个较新的预测指标和 17 个老指标：超过三分之一的新指标连样本内都不再显著，剩下的有一半样本外表现差，只有少数还算可用。",
+    "sample": "美国股市，数据到 2021 年底",
+    "caveat": "「少数仍可用」不等于能赚钱，摘要没有给出是哪几个。Campbell-Thompson-2008 认为加上合理限制后仍有小幅预测力。",
+    "advice": "不因单个估值或宏观指标改总仓位。",
+    "site": [
+      "L-002",
+      "L-090"
+    ],
+    "siteRelation": "agree",
+    "checked": "abstract"
+  },
+  {
+    "id": "CampbellThompson-2008",
+    "authors": "John Y. Campbell, Samuel B. Thompson",
+    "year": 2008,
+    "title": "Predicting Excess Stock Returns Out of Sample: Can Anything Beat the Historical Average?",
+    "venue": "Review of Financial Studies 21(4), 1509–1531",
+    "url": "https://doi.org/10.1093/rfs/hhm055",
+    "checkedUrl": "https://www.nber.org/papers/w11468",
+    "stage": 1,
+    "finding": "限制系数和预测值的正负号后，样本内显著的指标多数能在样本外胜过历史平均；预测力很小，但作者认为有经济意义。",
+    "sample": "美国股市，20 世纪数据（工作论文摘要口径）",
+    "caveat": "核对的是 2005 年 NBER 工作论文摘要。论文自己也说，真有用的指标也可能长期预测失灵。Goyal-2024 的后续检验明显更悲观。",
+    "advice": "估值只用来下调长期回报预期，不用来决定这个月买卖。",
+    "site": [
+      "L-002",
+      "L-090"
+    ],
+    "siteRelation": "conflict",
+    "checked": "abstract"
+  },
+  {
+    "id": "Huang-2020",
+    "authors": "Dashan Huang, Jiangyuan Li, Liyao Wang, Guofu Zhou",
+    "year": 2020,
+    "title": "Time series momentum: Is it there?",
+    "venue": "Journal of Financial Economics 135(3), 774–794",
+    "url": "https://doi.org/10.1016/j.jfineco.2019.08.004",
+    "checkedUrl": "https://ideas.repec.org/a/eee/jfinec/v135y2020i3p774-794.html",
+    "stage": 1,
+    "finding": "逐个资产检验，「过去 12 个月涨、下个月继续涨」的证据很弱；策略虽赚钱，但和只按历史平均收益下注差不多。",
+    "sample": "多类资产（摘要未列数量与年份）",
+    "caveat": "反驳的是 Moskowitz、Ooi、Pedersen 2012 年的发现（58 个期货品种都有趋势延续）。争议仍在：赚钱是事实，是否来自「趋势可预测」有分歧。",
+    "advice": "把趋势信号当成控制大跌的办法，不当成多赚钱的办法。",
+    "site": [
+      "L-055",
+      "L-031",
+      "L-083"
+    ],
+    "siteRelation": "conflict",
+    "checked": "abstract"
+  },
+  {
+    "id": "Zakamulin-2014",
+    "authors": "Valeriy Zakamulin",
+    "year": 2014,
+    "title": "The real-life performance of market timing with moving average and time-series momentum rules",
+    "venue": "Journal of Asset Management 15(4), 261–278",
+    "url": "https://doi.org/10.1057/jam.2014.25",
+    "checkedUrl": "https://ideas.repec.org/a/pal/assmgt/v15y2014i4d10.1057_jam.2014.25.html",
+    "stage": 1,
+    "finding": "做样本外检验并扣真实成本后，均线和动量择时此前公布的业绩被严重夸大。",
+    "sample": "摘要未写明市场与年份",
+    "caveat": "摘要没有给具体数字，因此不能说夸大了多少。",
+    "advice": "看到均线回测，先问有没有扣成本、有没有样本外、晚一个月执行还行不行。",
+    "site": [
+      "L-027",
+      "L-031",
+      "L-083"
+    ],
+    "siteRelation": "agree",
+    "checked": "abstract"
+  },
+  {
+    "id": "Cederburg-2020",
+    "authors": "Scott Cederburg, Michael S. O'Doherty, Feifei Wang, Xuemin (Sterling) Yan",
+    "year": 2020,
+    "title": "On the performance of volatility-managed portfolios",
+    "venue": "Journal of Financial Economics 138(1), 95–117",
+    "url": "https://doi.org/10.1016/j.jfineco.2020.04.015",
+    "checkedUrl": "https://www.lehigh.edu/~xuy219/research/COWY.pdf",
+    "stage": 1,
+    "finding": "「波动大就减仓」直接比较时 103 个策略里只赢 53 个，显著更好的只有 8 个；可实时执行的组合写法在 72 个里反而更差。",
+    "sample": "103 个股票策略（美国市场因子与异象）",
+    "caveat": "反对的是 Moreira 和 Muir 2017 年的正面结果。论文检验的是风险调整后收益，不是最大回撤；8 个成功的多为动量类策略。",
+    "advice": "不按波动率每月调仓；想少跌，直接长期少拿一点股票。",
+    "site": [
+      "L-019",
+      "L-020"
+    ],
+    "siteRelation": "agree",
+    "checked": "fulltext"
+  },
+  {
+    "id": "EngstromSharpe-2019",
+    "authors": "Eric C. Engstrom, Steven A. Sharpe",
+    "year": 2019,
+    "title": "The Near-Term Forward Yield Spread as a Leading Indicator: A Less Distorted Mirror",
+    "venue": "Finance and Economics Discussion Series 2018-055（美联储工作论文，修订版）",
+    "url": "https://doi.org/10.17016/feds.2018.055r1",
+    "checkedUrl": "https://www.federalreserve.gov/econres/feds/files/2018055r1pap.pdf",
+    "stage": 1,
+    "finding": "近端远期利差（市场预期的一年半后短期利率减去现在的短期利率）倒挂后，未来四个季度股票超额收益平均低约 22 个百分点；常用的 10 年减 2 年利差没有预测力。",
+    "sample": "美国，1972–2018 年季度数据，回归剔除 2009–2015 年零利率期",
+    "caveat": "样本里只有五段离场期，次数太少；作者来自美联储，但结果是样本内的。2019 年以后有没有继续有效，本次没有核实。",
+    "advice": "10 年减 2 年倒挂不作为卖出理由；近端利差最多当提醒。",
+    "site": [
+      "L-090"
+    ],
+    "siteRelation": "untested",
+    "checked": "fulltext"
+  },
+  {
+    "id": "GilchristZakrajsek-2012",
+    "authors": "Simon Gilchrist, Egon Zakrajšek",
+    "year": 2012,
+    "title": "Credit Spreads and Business Cycle Fluctuations",
+    "venue": "American Economic Review 102(4), 1692–1720",
+    "url": "https://doi.org/10.1257/aer.102.4.1692",
+    "checkedUrl": "https://www.nber.org/papers/w17021",
+    "stage": 1,
+    "finding": "企业债利差能预测经济活动，主要靠扣掉违约风险后剩下的那部分；这部分意外上升后，经济和股价都会明显下跌。",
+    "sample": "美国企业债二级市场（摘要未列年份）",
+    "caveat": "核对的是 2011 年 NBER 工作论文摘要。能预测经济，不等于能按它择时赚钱：站内两种把利差加进规则的写法都没通过。",
+    "advice": "利差急升时停止加仓并复核规则档位，不自行清仓。",
+    "site": [
+      "L-007",
+      "L-022"
+    ],
+    "siteRelation": "conflict",
+    "checked": "abstract"
+  },
+  {
+    "id": "Boyd-2005",
+    "authors": "John H. Boyd, Jian Hu, Ravi Jagannathan",
+    "year": 2005,
+    "title": "The Stock Market's Reaction to Unemployment News: Why Bad News Is Usually Good for Stocks",
+    "venue": "The Journal of Finance 60(2), 649–672",
+    "url": "https://doi.org/10.1111/j.1540-6261.2005.00742.x",
+    "checkedUrl": "https://www.nber.org/papers/w8092",
+    "stage": 1,
+    "finding": "失业率上升的消息，在经济扩张期平均利好股票，在收缩期平均利空；同一个数据含义相反。",
+    "sample": "美国（摘要未列年份）",
+    "caveat": "研究的是公布当时的市场反应，不是几个月后的回报。核对的是 2001 年 NBER 工作论文摘要。",
+    "advice": "不因单次失业数据买卖；只看规则里已经写好的失业率条件是否触发。",
+    "site": [
+      "L-007"
+    ],
+    "siteRelation": "untested",
+    "checked": "abstract"
+  },
+  {
+    "id": "Chen-2005",
+    "authors": "Hongyi Chen",
+    "year": 2005,
+    "title": "How Useful are the E/P Ratio and the Spreads between the E/P Ratio and Interest Rates in Forecasting Hong Kong Stock Market Conditions?",
+    "venue": "香港金融管理局工作论文 0511",
+    "url": "https://ideas.repec.org/p/hkg/wpaper/0511.html",
+    "checkedUrl": "https://ideas.repec.org/p/hkg/wpaper/0511.html",
+    "stage": 1,
+    "finding": "恒指盈利收益率及其与利率的差，对恒指总回报的预测作用不大；按极端值进出能降低波动，平均收益没有明显下降。",
+    "sample": "香港恒生指数总回报（摘要未列年份）",
+    "caveat": "2005 年的旧研究，早于 2018–2024 年的长熊市；没有找到近十年同题的高质量复制。",
+    "advice": "港股便宜不是加仓理由；港股总比例事先定好，不随市盈率上调。",
+    "site": [
+      "L-117",
+      "L-102"
+    ],
+    "siteRelation": "agree",
+    "checked": "abstract"
+  },
+  {
+    "id": "Chuang-2024",
+    "authors": "O-Chia Chuang, Hui-Ching Chuang, Zixuan Wang, Jin Xu",
+    "year": 2024,
+    "title": "Profitability of technical trading rules in the Chinese stock market",
+    "venue": "Pacific-Basin Finance Journal 84, 102278",
+    "url": "https://doi.org/10.1016/j.pacfin.2024.102278",
+    "checkedUrl": "https://ideas.repec.org/a/eee/pacfin/v84y2024ics0927538x24000295.html",
+    "stage": 1,
+    "finding": "检验 38,456 条技术规则：修正「试得多总会碰巧」后，只有少数复杂规则跑赢上证综指，没有一条跑赢创业板指；扣成本后，多数在样本外亏钱。",
+    "sample": "上证综指与创业板指，2010–2021 年",
+    "caveat": "相反证据：Jiang、Tong、Song 2019 年用 19 年 A 股大盘日线、2.8 万多条规则，认为有不少规则扣成本后仍有效。两篇时段不同，较新的一篇更悲观。",
+    "advice": "A 股择时只留小比例，并继续前推记录；不要再换参数找更好的一条。",
+    "site": [
+      "L-004",
+      "L-018"
+    ],
+    "siteRelation": "agree",
+    "checked": "abstract"
+  },
+  {
+    "id": "Hansman-2025",
+    "authors": "Christopher Hansman, Harrison Hong, Wenxi Jiang, Yu-Jane Liu, Juan-Juan Meng",
+    "year": 2025,
+    "title": "Effects of Credit Expansions on Stock Market Booms and Busts",
+    "venue": "The Review of Financial Studies 38(5), 1502–1544",
+    "url": "https://doi.org/10.1093/rfs/hhaf008",
+    "checkedUrl": "https://ideas.repec.org/a/oup/rfinst/v38y2025i5p1502-1544..html",
+    "stage": 1,
+    "finding": "A 股放开融资后，融资确实推高了股价，而且有机构提前买入；融资债务会放大股市涨跌。",
+    "sample": "中国 A 股，2010–2015 年融资标的分批扩容",
+    "caveat": "证明的是融资影响股价，不是「融资余额高就该卖」。只有一次扩容周期。",
+    "advice": "融资余额只当风险提示：升得快时检查自己有没有借钱、波段仓有没有超限。",
+    "site": [
+      "L-082"
+    ],
+    "siteRelation": "agree",
+    "checked": "abstract"
+  },
+  {
+    "id": "Anarkulova-2024",
+    "authors": "Aizhan Anarkulova, Scott Cederburg, Michael S. O'Doherty",
+    "year": 2024,
+    "title": "Beyond the Status Quo: A Critical Assessment of Lifecycle Investment Advice",
+    "venue": "工作论文（2024-12-06 版；SSRN 4590406）",
+    "url": "https://doi.org/10.2139/ssrn.4590406",
+    "checkedUrl": "https://www.aeaweb.org/conference/2025/program/paper/EFddaa8b",
+    "stage": 2,
+    "finding": "模拟中最优的一生配置是本国股票 33%、国际股票 67%、债券 0%；本国占 11% 到 55% 结果都差不多。代价是工作期间最大实际回撤平均 55%。",
+    "sample": "39 个发达国家，1890–2023 年，以美国家庭为对象模拟",
+    "caveat": "尚未见正式发表版。结论依赖「能一直拿住」；国际股票是否真的分散，争议很大。不含中国。",
+    "advice": "不要让单一国家决定全部结果；先问自己能不能承受腰斩，再谈全股票。",
+    "site": [
+      "L-034",
+      "L-015"
+    ],
+    "siteRelation": "conflict",
+    "checked": "fulltext"
+  },
+  {
+    "id": "Asness-2011",
+    "authors": "Clifford S. Asness, Roni Israelov, John M. Liew",
+    "year": 2011,
+    "title": "International Diversification Works (Eventually)",
+    "venue": "Financial Analysts Journal 67(3), 24–38",
+    "url": "https://doi.org/10.2469/faj.v67.n3.1",
+    "checkedUrl": "https://www.aqr.com/-/media/AQR/Documents/Insights/Journal-Article/International-Diversification-Works-Eventually.pdf",
+    "stage": 2,
+    "finding": "全球分散挡不住短期急跌，但能缓解长期低迷：最差五年里，单一国家平均实际亏 57%，全球组合平均亏 39%。",
+    "sample": "22 个国家，1950–2008 年",
+    "caveat": "作者来自资产管理公司 AQR。样本止于 2008 年，不含之后美国长期领先的阶段。",
+    "advice": "买海外资产是防本国十年不涨，不是防下个月大跌。",
+    "site": [
+      "L-034",
+      "L-102"
+    ],
+    "siteRelation": "conflict",
+    "checked": "fulltext"
+  },
+  {
+    "id": "Ritter-2005",
+    "authors": "Jay R. Ritter",
+    "year": 2005,
+    "title": "Economic growth and equity returns",
+    "venue": "Pacific-Basin Finance Journal 13(5), 489–503",
+    "url": "https://doi.org/10.1016/j.pacfin.2005.07.001",
+    "checkedUrl": "https://site.warrington.ufl.edu/ritter/files/2015/04/Economic-growth-and-equity-returns-2005.pdf",
+    "stage": 2,
+    "finding": "人均经济增长快的国家，股票回报并不更高：两者跨国相关系数为 −0.37（p 0.16，不显著）。",
+    "sample": "16 个国家，1900–2002 年；另有 19 国 1970–2002 年与 13 国 1988–2002 年",
+    "caveat": "只有 16 个国家，正确读法是「没有可靠的正关系」，不是「增长越快越差」。",
+    "advice": "不因「某国经济会增长」提高那里的股票比例。",
+    "site": [
+      "L-102"
+    ],
+    "siteRelation": "untested",
+    "checked": "fulltext"
+  },
+  {
+    "id": "Molenaar-2024",
+    "authors": "Roderick Molenaar, Edouard Sénéchal, Laurens Swinkels, Zhenping Wang",
+    "year": 2024,
+    "title": "Empirical Evidence on the Stock–Bond Correlation",
+    "venue": "Financial Analysts Journal 80(3), 17–36",
+    "url": "https://doi.org/10.1080/0015198X.2024.2317333",
+    "checkedUrl": "https://ideas.repec.org/a/taf/ufajxx/v80y2024i3p17-36.html",
+    "stage": 2,
+    "finding": "股债相关性会在长期稳定后突然转变；通胀、实际利率和政府信用是重要解释因素；相关性上升时，组合风险更高。",
+    "sample": "长期历史数据（摘要未列国家与年份）",
+    "caveat": "说明风险怎么变，不提供可交易的切换规则。站内按股债相关或通胀切换防守资产没有通过。",
+    "advice": "不假设债券一定能对冲股票；也不按相关性来回切换。",
+    "site": [
+      "L-085",
+      "L-030"
+    ],
+    "siteRelation": "agree",
+    "checked": "abstract"
+  },
+  {
+    "id": "HutchinsonOBrien-2014",
+    "authors": "Mark C. Hutchinson, John O'Brien",
+    "year": 2014,
+    "title": "Is this time different? Trend following and financial crises",
+    "venue": "科克大学（University College Cork）工作论文，2014 年 2 月版",
+    "url": "https://www.ucc.ie/en/media/research/centreforinvestmentresearch/wp/TrendFollowingFeb2014.pdf",
+    "checkedUrl": "https://www.ucc.ie/en/media/research/centreforinvestmentresearch/wp/TrendFollowingFeb2014.pdf",
+    "stage": 2,
+    "finding": "全球金融危机开始后的四年里，趋势跟踪的平均收益只有平时的一半，头两年只有三分之一。",
+    "sample": "股指、债券、外汇、商品，1921 年 1 月–2013 年 6 月（剔除 1940 年代）",
+    "caveat": "研究由管理期货公司 Aspect Capital 资助。样本到 2013 年，没有覆盖 2022 年。",
+    "advice": "管理期货只放在规则允许的小比例里，并预先接受连续几年不赚钱。",
+    "site": [
+      "L-055",
+      "L-078"
+    ],
+    "siteRelation": "agree",
+    "checked": "fulltext"
+  },
+  {
+    "id": "BaurMcDermott-2010",
+    "authors": "Dirk G. Baur, Thomas K. McDermott",
+    "year": 2010,
+    "title": "Is gold a safe haven? International evidence",
+    "venue": "Journal of Banking & Finance 34(8), 1886–1898",
+    "url": "https://doi.org/10.1016/j.jbankfin.2009.12.008",
+    "checkedUrl": "https://ideas.repec.org/a/eee/jbfina/v34y2010i8p1886-1898.html",
+    "stage": 2,
+    "finding": "黄金在美国和欧洲主要股市大跌时能避险，但对中国等金砖国家、日本、澳大利亚、加拿大的股市没有这个作用。",
+    "sample": "发达与新兴市场，1979–2009 年",
+    "caveat": "样本止于 2009 年，没有覆盖近年黄金大涨。",
+    "advice": "持有 A 股、港股的人不把黄金当成股灾保险；不因近年涨得多而追加。",
+    "site": [
+      "L-103",
+      "L-158"
+    ],
+    "siteRelation": "agree",
+    "checked": "abstract"
+  },
+  {
+    "id": "DeMiguel-2009",
+    "authors": "Victor DeMiguel, Lorenzo Garlappi, Raman Uppal",
+    "year": 2009,
+    "title": "Optimal Versus Naive Diversification: How Inefficient is the 1/N Portfolio Strategy?",
+    "venue": "The Review of Financial Studies 22(5), 1915–1953",
+    "url": "https://doi.org/10.1093/rfs/hhm075",
+    "checkedUrl": "https://ideas.repec.org/a/oup/rfinst/v22y2009i5p1915-1953.html",
+    "stage": 2,
+    "finding": "14 种优化配置方法在 7 组数据里，没有一种能稳定胜过简单平均分；25 个资产要约 3000 个月的数据，优化才可能赢。",
+    "sample": "7 组实证数据；3000 个月的估计按美国股市参数计算",
+    "caveat": "Kirby 和 Ostdiek 2012 年认为这与研究设计有关，低换手的波动择时法扣成本后可胜出（见补充来源）。平均分也不一定适合风险差别很大的资产。",
+    "advice": "比例用整数写死，不用软件「优化」出小数点。",
+    "site": [
+      "L-021"
+    ],
+    "siteRelation": "agree",
+    "checked": "abstract"
+  },
+  {
+    "id": "Dichtl-2014",
+    "authors": "Hubert Dichtl, Wolfgang Drobetz, Martin Wambach",
+    "year": 2014,
+    "title": "Where is the value added of rebalancing? A systematic comparison of alternative rebalancing strategies",
+    "venue": "Financial Markets and Portfolio Management 28(3), 209–231",
+    "url": "https://doi.org/10.1007/s11408-014-0231-3",
+    "checkedUrl": "https://ideas.repec.org/a/kap/fmktpm/v28y2014i3p209-231.html",
+    "stage": 2,
+    "finding": "定期、按偏离阈值、按区间三类再平衡，风险调整后都胜过放着不管；具体选哪一种差别很小。",
+    "sample": "美国、英国、德国股债组合的历史模拟（摘要未列年份）",
+    "caveat": "赢的是风险调整后收益，不是年化。Rattray 等 2020 年指出，下跌趋势中机械再平衡会加深回撤。",
+    "advice": "每年第一个交易日恢复比例，不必研究最佳日期。",
+    "site": [
+      "L-152",
+      "L-157"
+    ],
+    "siteRelation": "agree",
+    "checked": "abstract"
+  },
+  {
+    "id": "FinlayZorn-2023",
+    "authors": "Megan Finlay, Josef Zorn",
+    "year": 2023,
+    "title": "Cost averaging: Invest now or temporarily hold your cash?",
+    "venue": "Vanguard 研究报告（基金公司研究，未经同行评审）",
+    "url": "https://corporate.vanguard.com/content/dam/corp/research/pdf/cost_averaging_invest_now_or_temporarily_hold_your_cash.pdf",
+    "checkedUrl": "https://corporate.vanguard.com/content/dam/corp/research/pdf/cost_averaging_invest_now_or_temporarily_hold_your_cash.pdf",
+    "stage": 2,
+    "finding": "手里有一笔现金时，一次投入在 68% 的情况下一年后胜过分三个月投入；分批又在 69% 的情况下胜过一直拿现金。",
+    "sample": "MSCI 世界指数，1976–2022 年",
+    "caveat": "不是同行评审论文，而且基金公司希望你尽快投入。没有检验 A 股、港股。学术上 Brennan 等 2005 年给分批买个股找到过支持。",
+    "advice": "目标比例定了就投；怕后悔就分三个月、日期写死。",
+    "site": [],
+    "siteRelation": "untested",
+    "checked": "fulltext"
+  },
+  {
+    "id": "Allen-2024",
+    "authors": "Franklin Allen, Jun (QJ) Qian, Chenyu Shan, Julie Lei Zhu",
+    "year": 2024,
+    "title": "Dissecting the Long-Term Performance of the Chinese Stock Market",
+    "venue": "The Journal of Finance 79(2), 993–1054",
+    "url": "https://doi.org/10.1111/jofi.13312",
+    "checkedUrl": "https://ideas.repec.org/a/bla/jfinan/v79y2024i2p993-1054.html",
+    "stage": 2,
+    "finding": "A 股公司的股票回报低于境外上市的中国公司、发达国家和新兴市场公司；落后主要在大公司，小公司没有落后。",
+    "sample": "中国 A 股与境外上市中国公司等，2000–2018 年",
+    "caveat": "作者归因于投资者情绪、上市退市制度和公司治理，这些可能改善。样本到 2018 年。",
+    "advice": "不把 A 股宽基当长期主仓；A 股部分优先选现金分红和估值有约束的方式。",
+    "site": [
+      "L-102",
+      "L-149"
+    ],
+    "siteRelation": "agree",
+    "checked": "abstract"
+  },
+  {
+    "id": "Blitz-2021",
+    "authors": "David Blitz, Matthias X. Hanauer, Pim van Vliet",
+    "year": 2021,
+    "title": "The Volatility Effect in China",
+    "venue": "Journal of Asset Management 22(5), 338–349",
+    "url": "https://doi.org/10.1057/s41260-021-00218-0",
+    "checkedUrl": "https://ideas.repec.org/a/pal/assmgt/v22y2021i5d10.1057_s41260-021-00218-0.html",
+    "stage": 2,
+    "finding": "A 股里波动低的股票明显跑赢波动高的股票，在最大、最容易买卖的股票里也成立，换手低。",
+    "sample": "中国 A 股（摘要未列年份）",
+    "caveat": "三位作者都来自资产管理公司 Robeco。比的是低波对高波，不是低波指数对沪深 300。",
+    "advice": "红利低波可以小比例长期拿，但不当成防大跌的工具。",
+    "site": [
+      "L-053",
+      "L-149"
+    ],
+    "siteRelation": "conflict",
+    "checked": "abstract"
+  },
+  {
+    "id": "LiMaSun-2023",
+    "authors": "Haiyi Li, Qianya Ma, Hongmin Sun",
+    "year": 2023,
+    "title": "Portfolio Selection Effectiveness Based on Absolute Parity Premium: Evidence from Convertible Bond Factor",
+    "venue": "ICFIED 2023 会议论文集（Atlantis Press），24–38",
+    "url": "https://doi.org/10.2991/978-94-6463-142-5_4",
+    "checkedUrl": "https://www.atlantis-press.com/article/125986714.pdf",
+    "stage": 2,
+    "finding": "转股溢价率最低的一成转债，每周等权换仓年化 65.95%，最高的一成只有 4.67%。",
+    "sample": "中国可转债，2019 年 1 月–2022 年 5 月，816 个交易日",
+    "caveat": "质量偏弱：会议论文，只有三年多，正处转债牛市，全文未见扣交易成本。改按余额加权、扣市场影响后，高低差距不再显著。只检验溢价率，没有检验「双低」。",
+    "advice": "只把它当成方向上的旁证；双低按站内扣成本后的 10.8%–11.2% 预期，不按 60% 多。",
+    "site": [
+      "L-093"
+    ],
+    "siteRelation": "agree",
+    "checked": "fulltext"
+  }
+]

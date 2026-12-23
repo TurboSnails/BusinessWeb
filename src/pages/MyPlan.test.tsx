@@ -122,6 +122,7 @@ describe('MyPlan', () => {
     expect(within(tabs).getAllByRole('link').map(a => [a.getAttribute('href'), a.textContent])).toEqual([
       ['/invest/my-plan', '我的持仓'],
       ['/invest/my-rules', '我的策略'],
+      ['/invest/playbook', '投资分析流程'],
       ['/investment-plan-2026', '2026 投资计划（作者示例）'],
     ])
     expect(within(tabs).getByRole('link', { name: '我的持仓' }).getAttribute('aria-current')).toBe('page')
