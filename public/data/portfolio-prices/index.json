@@ -12,14 +12,14 @@
       "fetchedAt": null
     }
   ],
-  "asOf": "2026-12-21",
-  "generatedAt": "2026-12-23T02:59:48.172Z",
+  "asOf": "2026-12-23",
+  "generatedAt": "2026-12-23T17:12:33.561Z",
   "frequency": "daily",
   "expectedLagDays": 5,
   "calendar": "days",
   "units": {},
   "currency": null,
-  "status": "complete",
+  "status": "partial",
   "items": [
     {
       "symbol": "AVGO",
@@ -28,8 +28,8 @@
       "first": "2009-08-06",
       "last": "2026-12-21",
       "asOf": "2026-12-21",
-      "status": "ok",
-      "crossCheck": "ok",
+      "status": "stale",
+      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
       "dividendStatus": "ok"
     },
     {
@@ -39,8 +39,8 @@
       "first": "2012-05-18",
       "last": "2026-12-21",
       "asOf": "2026-12-21",
-      "status": "ok",
-      "crossCheck": "ok",
+      "status": "stale",
+      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
       "dividendStatus": "ok"
     },
     {
@@ -50,8 +50,8 @@
       "first": "2007-01-03",
       "last": "2026-12-21",
       "asOf": "2026-12-21",
-      "status": "ok",
-      "crossCheck": "ok",
+      "status": "stale",
+      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
       "dividendStatus": "ok"
     },
     {
@@ -61,8 +61,8 @@
       "first": "2007-01-03",
       "last": "2026-12-21",
       "asOf": "2026-12-21",
-      "status": "ok",
-      "crossCheck": "ok",
+      "status": "stale",
+      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
       "dividendStatus": "ok"
     },
     {
@@ -72,8 +72,8 @@
       "first": "2007-01-03",
       "last": "2026-12-21",
       "asOf": "2026-12-21",
-      "status": "ok",
-      "crossCheck": "ok",
+      "status": "stale",
+      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
       "dividendStatus": "none"
     },
     {
@@ -83,8 +83,8 @@
       "first": "2007-01-03",
       "last": "2026-12-21",
       "asOf": "2026-12-21",
-      "status": "ok",
-      "crossCheck": "ok",
+      "status": "stale",
+      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
       "dividendStatus": "ok",
       "holders": [
         {
@@ -101,8 +101,8 @@
       "first": "2021-08-25",
       "last": "2026-12-21",
       "asOf": "2026-12-21",
-      "status": "ok",
-      "crossCheck": "ok",
+      "status": "stale",
+      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
       "dividendStatus": "none"
     },
     {
@@ -112,8 +112,8 @@
       "first": "2021-06-01",
       "last": "2026-12-21",
       "asOf": "2026-12-21",
-      "status": "ok",
-      "crossCheck": "ok",
+      "status": "stale",
+      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
       "dividendStatus": "none"
     },
     {
@@ -123,8 +123,8 @@
       "first": "2020-09-30",
       "last": "2026-12-21",
       "asOf": "2026-12-21",
-      "status": "ok",
-      "crossCheck": "ok",
+      "status": "stale",
+      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
       "dividendStatus": "none"
     },
     {
@@ -134,8 +134,8 @@
       "first": "2010-06-29",
       "last": "2026-12-21",
       "asOf": "2026-12-21",
-      "status": "ok",
-      "crossCheck": "ok",
+      "status": "stale",
+      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
       "dividendStatus": "none"
     },
     {
@@ -145,8 +145,8 @@
       "first": "2021-04-14",
       "last": "2026-12-21",
       "asOf": "2026-12-21",
-      "status": "ok",
-      "crossCheck": "ok",
+      "status": "stale",
+      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
       "dividendStatus": "none"
     },
     {
@@ -156,8 +156,8 @@
       "first": "2021-07-29",
       "last": "2026-12-21",
       "asOf": "2026-12-21",
-      "status": "ok",
-      "crossCheck": "ok",
+      "status": "stale",
+      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
       "dividendStatus": "none"
     },
     {
@@ -167,8 +167,8 @@
       "first": "2007-01-03",
       "last": "2026-12-21",
       "asOf": "2026-12-21",
-      "status": "ok",
-      "crossCheck": "ok",
+      "status": "stale",
+      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
       "dividendStatus": "ok"
     },
     {
@@ -178,8 +178,8 @@
       "first": "2007-01-03",
       "last": "2026-12-21",
       "asOf": "2026-12-21",
-      "status": "ok",
-      "crossCheck": "ok",
+      "status": "stale",
+      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
       "dividendStatus": "ok",
       "holders": [
         {
@@ -194,10 +194,10 @@
       "name": "宝洁",
       "group": "stable",
       "first": "2007-01-03",
-      "last": "2026-12-21",
-      "asOf": "2026-12-21",
+      "last": "2026-12-23",
+      "asOf": "2026-12-23",
       "status": "ok",
-      "crossCheck": "ok",
+      "crossCheck": "unavailable",
       "dividendStatus": "ok"
     },
     {
@@ -205,10 +205,10 @@
       "name": "强生",
       "group": "stable",
       "first": "2007-01-03",
-      "last": "2026-12-21",
-      "asOf": "2026-12-21",
+      "last": "2026-12-23",
+      "asOf": "2026-12-23",
       "status": "ok",
-      "crossCheck": "ok",
+      "crossCheck": "unavailable",
       "dividendStatus": "ok"
     },
     {
@@ -216,10 +216,10 @@
       "name": "沃尔玛",
       "group": "stable",
       "first": "2007-01-03",
-      "last": "2026-12-21",
-      "asOf": "2026-12-21",
+      "last": "2026-12-23",
+      "asOf": "2026-12-23",
       "status": "ok",
-      "crossCheck": "ok",
+      "crossCheck": "unavailable",
       "dividendStatus": "ok"
     },
     {
@@ -227,10 +227,10 @@
       "name": "好市多",
       "group": "stable",
       "first": "2007-01-03",
-      "last": "2026-12-21",
-      "asOf": "2026-12-21",
+      "last": "2026-12-23",
+      "asOf": "2026-12-23",
       "status": "ok",
-      "crossCheck": "ok",
+      "crossCheck": "unavailable",
       "dividendStatus": "ok"
     },
     {
@@ -238,10 +238,10 @@
       "name": "SPDR 黄金 ETF",
       "group": "stable",
       "first": "2007-01-03",
-      "last": "2026-12-21",
-      "asOf": "2026-12-21",
+      "last": "2026-12-23",
+      "asOf": "2026-12-23",
       "status": "ok",
-      "crossCheck": "ok",
+      "crossCheck": "unavailable",
       "dividendStatus": "none"
     },
     {
@@ -249,10 +249,10 @@
       "name": "美国运通",
       "group": "stable",
       "first": "2007-01-03",
-      "last": "2026-12-21",
-      "asOf": "2026-12-21",
+      "last": "2026-12-23",
+      "asOf": "2026-12-23",
       "status": "ok",
-      "crossCheck": "ok",
+      "crossCheck": "unavailable",
       "dividendStatus": "ok",
       "holders": [
         {
@@ -269,8 +269,8 @@
       "first": "2007-01-03",
       "last": "2026-12-21",
       "asOf": "2026-12-21",
-      "status": "ok",
-      "crossCheck": "ok",
+      "status": "stale",
+      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
       "dividendStatus": "ok"
     },
     {
@@ -278,10 +278,10 @@
       "name": "Invesco 纳指 100 ETF",
       "group": "benchmark",
       "first": "2007-01-03",
-      "last": "2026-12-21",
-      "asOf": "2026-12-21",
+      "last": "2026-12-23",
+      "asOf": "2026-12-23",
       "status": "ok",
-      "crossCheck": "ok",
+      "crossCheck": "unavailable",
       "dividendStatus": "ok"
     },
     {
@@ -289,10 +289,10 @@
       "name": "First Trust 纳指 100 精选等权 ETF",
       "group": "benchmark",
       "first": "2007-01-03",
-      "last": "2026-12-21",
-      "asOf": "2026-12-21",
+      "last": "2026-12-23",
+      "asOf": "2026-12-23",
       "status": "ok",
-      "crossCheck": "ok",
+      "crossCheck": "unavailable",
       "dividendStatus": "ok"
     },
     {
@@ -302,8 +302,8 @@
       "first": "2007-01-03",
       "last": "2026-12-21",
       "asOf": "2026-12-21",
-      "status": "ok",
-      "crossCheck": "ok",
+      "status": "stale",
+      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
       "dividendStatus": "ok",
       "holders": [
         {
@@ -325,8 +325,8 @@
       "first": "2007-01-03",
       "last": "2026-12-21",
       "asOf": "2026-12-21",
-      "status": "ok",
-      "crossCheck": "ok",
+      "status": "stale",
+      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
       "dividendStatus": "ok",
       "holders": [
         {
@@ -343,8 +343,8 @@
       "first": "2008-03-19",
       "last": "2026-12-21",
       "asOf": "2026-12-21",
-      "status": "ok",
-      "crossCheck": "ok",
+      "status": "stale",
+      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
       "dividendStatus": "ok",
       "holders": [
         {
@@ -366,8 +366,8 @@
       "first": "2007-01-03",
       "last": "2026-12-21",
       "asOf": "2026-12-21",
-      "status": "ok",
-      "crossCheck": "ok",
+      "status": "stale",
+      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
       "dividendStatus": "ok",
       "holders": [
         {
@@ -384,8 +384,8 @@
       "first": "2007-01-03",
       "last": "2026-12-21",
       "asOf": "2026-12-21",
-      "status": "ok",
-      "crossCheck": "ok",
+      "status": "stale",
+      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
       "dividendStatus": "ok",
       "holders": [
         {
@@ -402,8 +402,8 @@
       "first": "2007-01-03",
       "last": "2026-12-21",
       "asOf": "2026-12-21",
-      "status": "ok",
-      "crossCheck": "ok",
+      "status": "stale",
+      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
       "dividendStatus": "none",
       "holders": [
         {
@@ -420,8 +420,8 @@
       "first": "2007-01-03",
       "last": "2026-12-21",
       "asOf": "2026-12-21",
-      "status": "ok",
-      "crossCheck": "ok",
+      "status": "stale",
+      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
       "dividendStatus": "none",
       "holders": [
         {
@@ -438,8 +438,8 @@
       "first": "2007-01-03",
       "last": "2026-12-21",
       "asOf": "2026-12-21",
-      "status": "ok",
-      "crossCheck": "ok",
+      "status": "stale",
+      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
       "dividendStatus": "ok",
       "holders": [
         {
@@ -456,8 +456,8 @@
       "first": "2007-01-03",
       "last": "2026-12-21",
       "asOf": "2026-12-21",
-      "status": "ok",
-      "crossCheck": "ok",
+      "status": "stale",
+      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
       "dividendStatus": "ok",
       "holders": [
         {
@@ -474,8 +474,8 @@
       "first": "2010-07-15",
       "last": "2026-12-21",
       "asOf": "2026-12-21",
-      "status": "ok",
-      "crossCheck": "ok",
+      "status": "stale",
+      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
       "dividendStatus": "ok",
       "holders": [
         {
@@ -490,10 +490,10 @@
       "name": "伯克希尔 B",
       "group": "stable",
       "first": "2007-01-03",
-      "last": "2026-12-21",
-      "asOf": "2026-12-21",
+      "last": "2026-12-23",
+      "asOf": "2026-12-23",
       "status": "ok",
-      "crossCheck": "ok",
+      "crossCheck": "unavailable",
       "dividendStatus": "none",
       "holders": [
         {
@@ -513,10 +513,10 @@
       "name": "雪佛龙",
       "group": "stable",
       "first": "2007-01-03",
-      "last": "2026-12-21",
-      "asOf": "2026-12-21",
+      "last": "2026-12-23",
+      "asOf": "2026-12-23",
       "status": "ok",
-      "crossCheck": "ok",
+      "crossCheck": "unavailable",
       "dividendStatus": "ok",
       "holders": [
         {
@@ -531,10 +531,10 @@
       "name": "餐饮品牌国际",
       "group": "stable",
       "first": "2014-12-11",
-      "last": "2026-12-21",
-      "asOf": "2026-12-21",
+      "last": "2026-12-23",
+      "asOf": "2026-12-23",
       "status": "ok",
-      "crossCheck": "ok",
+      "crossCheck": "unavailable",
       "dividendStatus": "ok",
       "holders": [
         {
@@ -551,8 +551,8 @@
       "first": "2018-07-26",
       "last": "2026-12-21",
       "asOf": "2026-12-21",
-      "status": "ok",
-      "crossCheck": "ok",
+      "status": "stale",
+      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
       "dividendStatus": "none",
       "holders": [
         {
@@ -567,10 +567,10 @@
       "name": "Direxion 纳指 100 等权 ETF",
       "group": "benchmark",
       "first": "2012-03-21",
-      "last": "2026-12-21",
-      "asOf": "2026-12-21",
+      "last": "2026-12-23",
+      "asOf": "2026-12-23",
       "status": "ok",
-      "crossCheck": "ok",
+      "crossCheck": "unavailable",
       "dividendStatus": "ok"
     },
     {
@@ -578,10 +578,10 @@
       "name": "SPDR 标普 500 ETF",
       "group": "benchmark",
       "first": "2007-01-03",
-      "last": "2026-12-21",
-      "asOf": "2026-12-21",
+      "last": "2026-12-23",
+      "asOf": "2026-12-23",
       "status": "ok",
-      "crossCheck": "ok",
+      "crossCheck": "unavailable",
       "dividendStatus": "ok"
     },
     {
@@ -591,8 +591,8 @@
       "first": "2012-07-20",
       "last": "2026-12-21",
       "asOf": "2026-12-21",
-      "status": "ok",
-      "crossCheck": "ok",
+      "status": "stale",
+      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
       "dividendStatus": "none"
     },
     {
@@ -602,8 +602,8 @@
       "first": "2007-01-03",
       "last": "2026-12-21",
       "asOf": "2026-12-21",
-      "status": "ok",
-      "crossCheck": "ok",
+      "status": "stale",
+      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
       "dividendStatus": "ok"
     },
     {
@@ -613,8 +613,8 @@
       "first": "2007-01-03",
       "last": "2026-12-21",
       "asOf": "2026-12-21",
-      "status": "ok",
-      "crossCheck": "ok",
+      "status": "stale",
+      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
       "dividendStatus": "ok"
     },
     {
@@ -624,8 +624,8 @@
       "first": "2007-01-03",
       "last": "2026-12-21",
       "asOf": "2026-12-21",
-      "status": "ok",
-      "crossCheck": "ok",
+      "status": "stale",
+      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
       "dividendStatus": "ok"
     },
     {
@@ -633,8 +633,8 @@
       "name": "比特币（美元计价）",
       "group": "highVol",
       "first": "2014-09-17",
-      "last": "2026-12-21",
-      "asOf": "2026-12-21",
+      "last": "2026-12-22",
+      "asOf": "2026-12-22",
       "status": "ok",
       "crossCheck": "unavailable",
       "dividendStatus": "none"
@@ -646,8 +646,8 @@
       "first": "2007-01-03",
       "last": "2026-12-21",
       "asOf": "2026-12-21",
-      "status": "ok",
-      "crossCheck": "ok",
+      "status": "stale",
+      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
       "dividendStatus": "none"
     },
     {
@@ -655,8 +655,8 @@
       "name": "Cerebras",
       "group": "highVol",
       "first": "2026-05-14",
-      "last": "2026-12-21",
-      "asOf": "2026-12-21",
+      "last": "2026-12-23",
+      "asOf": "2026-12-23",
       "status": "ok",
       "crossCheck": "unavailable",
       "dividendStatus": "none"
@@ -668,8 +668,8 @@
       "first": "2007-01-03",
       "last": "2026-12-21",
       "asOf": "2026-12-21",
-      "status": "ok",
-      "crossCheck": "ok",
+      "status": "stale",
+      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
       "dividendStatus": "ok"
     },
     {
@@ -679,8 +679,8 @@
       "first": "2015-07-01",
       "last": "2026-12-21",
       "asOf": "2026-12-21",
-      "status": "ok",
-      "crossCheck": "ok",
+      "status": "stale",
+      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
       "dividendStatus": "none"
     },
     {
@@ -690,8 +690,8 @@
       "first": "2025-06-18",
       "last": "2026-12-21",
       "asOf": "2026-12-21",
-      "status": "ok",
-      "crossCheck": "ok",
+      "status": "stale",
+      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
       "dividendStatus": "none"
     },
     {
@@ -699,10 +699,10 @@
       "name": "腾讯控股（ADR）",
       "group": "growth",
       "first": "2010-01-05",
-      "last": "2026-12-21",
-      "asOf": "2026-12-21",
+      "last": "2026-12-23",
+      "asOf": "2026-12-23",
       "status": "ok",
-      "crossCheck": "ok",
+      "crossCheck": "unavailable",
       "dividendStatus": "ok"
     },
     {
@@ -713,7 +713,7 @@
       "last": "2026-12-21",
       "asOf": "2026-12-21",
       "status": "ok",
-      "crossCheck": "ok",
+      "crossCheck": "unavailable",
       "dividendStatus": "ok"
     },
     {
@@ -723,8 +723,8 @@
       "first": "2007-01-03",
       "last": "2026-12-21",
       "asOf": "2026-12-21",
-      "status": "ok",
-      "crossCheck": "ok",
+      "status": "stale",
+      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
       "dividendStatus": "ok"
     },
     {
@@ -734,8 +734,8 @@
       "first": "2007-01-03",
       "last": "2026-12-21",
       "asOf": "2026-12-21",
-      "status": "ok",
-      "crossCheck": "ok",
+      "status": "stale",
+      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
       "dividendStatus": "ok"
     }
   ]

@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-23T02:59:53.367Z",
+ "generatedAt": "2026-12-23T17:12:39.774Z",
  "asOf": "2026-12-23",
  "sources": {
   "stocks": "Yahoo Finance（yfinance 1.8.0）：trailingEps、forwardEps、earningsTimestampStart",
@@ -9,7 +9,7 @@
  "items": {
   "AVGO": {
    "status": "ok",
-   "price": 388.94,
+   "price": 395.42,
    "trailingEps": 9.31,
    "forwardEps": 30.8086,
    "nextEarnings": "2027-03-03",
@@ -17,7 +17,7 @@
   },
   "MRVL": {
    "status": "ok",
-   "price": 161.53,
+   "price": 160.215,
    "trailingEps": 1.6,
    "forwardEps": 8.6533,
    "nextEarnings": "2027-03-04",
@@ -25,23 +25,23 @@
   },
   "CBRS": {
    "status": "ok",
-   "price": 127.89,
-   "trailingEps": -5.17,
-   "forwardEps": 1.8685,
+   "price": 130.59,
+   "trailingEps": -4.67,
+   "forwardEps": 1.8745,
    "nextEarnings": "2027-03-18",
    "nextEarningsEstimate": true
   },
   "TSM": {
    "status": "ok",
-   "price": 347.09,
-   "trailingEps": 15.43,
+   "price": 344.55,
+   "trailingEps": 14.96,
    "forwardEps": 23.4245,
    "nextEarnings": "2027-01-14",
    "nextEarningsEstimate": true
   },
   "NTRA": {
    "status": "ok",
-   "price": 315.39,
+   "price": 310.2625,
    "trailingEps": -1.12,
    "forwardEps": -0.4753,
    "nextEarnings": "2027-02-25",
@@ -49,7 +49,7 @@
   },
   "AXP": {
    "status": "ok",
-   "price": 300.29,
+   "price": 300.71,
    "trailingEps": 17.75,
    "forwardEps": 20.205,
    "nextEarnings": "2027-01-29",
@@ -57,7 +57,7 @@
   },
   "GOOG": {
    "status": "ok",
-   "price": 286.02,
+   "price": 284.2799,
    "trailingEps": 19.38,
    "forwardEps": 15.3984,
    "nextEarnings": "2027-02-03",
@@ -65,7 +65,7 @@
   },
   "MSFT": {
    "status": "ok",
-   "price": 458.91,
+   "price": 457.59,
    "trailingEps": 19.16,
    "forwardEps": 24.2278,
    "nextEarnings": "2027-01-27",
@@ -73,7 +73,7 @@
   },
   "RKLB": {
    "status": "ok",
-   "price": 56.24,
+   "price": 56.275,
    "trailingEps": -0.37,
    "forwardEps": 0.0716,
    "nextEarnings": "2027-02-25",
