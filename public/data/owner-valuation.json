@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-23T20:19:10.014Z",
+ "generatedAt": "2026-12-23T20:30:29.754Z",
  "asOf": "2026-12-23",
  "sources": {
   "prices": "组合行情已确认的拆股调整后收盘价，交易日见每只股票的 priceAsOf",
@@ -60,8 +60,8 @@
   },
   "AXP": {
    "status": "ok",
-   "price": 299.53,
-   "priceAsOf": "2026-12-21",
+   "price": 300.29,
+   "priceAsOf": "2026-12-22",
    "fundamentalsAsOf": "2026-12-23",
    "trailingEps": 17.75,
    "forwardEps": 20.205,
