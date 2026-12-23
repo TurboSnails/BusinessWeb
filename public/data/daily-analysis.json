@@ -4,41 +4,41 @@
     {
       "id": "indices",
       "url": "https://qt.gtimg.cn/q=sh000001,sz399001,sz399006",
-      "fetchedAt": "2026-12-22T08:46:58.142Z"
+      "fetchedAt": "2026-12-23T08:46:52.907Z"
     },
     {
       "id": "limitUp",
-      "url": "https://push2ex.eastmoney.com/getTopicZTPool?ut=7eea3edcaed734bea9cbfc24409ed989&dpt=wz.ztzt&Pageindex=0&pagesize=10000&sort=fbt%3Aasc&date=20261222",
-      "fetchedAt": "2026-12-22T08:46:58.142Z"
+      "url": "https://push2ex.eastmoney.com/getTopicZTPool?ut=7eea3edcaed734bea9cbfc24409ed989&dpt=wz.ztzt&Pageindex=0&pagesize=10000&sort=fbt%3Aasc&date=20261223",
+      "fetchedAt": "2026-12-23T08:46:52.907Z"
     },
     {
       "id": "brokenUp",
-      "url": "https://push2ex.eastmoney.com/getTopicZBPool?ut=7eea3edcaed734bea9cbfc24409ed989&dpt=wz.ztzt&Pageindex=0&pagesize=10000&sort=fbt%3Aasc&date=20261222",
-      "fetchedAt": "2026-12-22T08:46:58.142Z"
+      "url": "https://push2ex.eastmoney.com/getTopicZBPool?ut=7eea3edcaed734bea9cbfc24409ed989&dpt=wz.ztzt&Pageindex=0&pagesize=10000&sort=fbt%3Aasc&date=20261223",
+      "fetchedAt": "2026-12-23T08:46:52.907Z"
     },
     {
       "id": "limitDown",
-      "url": "https://push2ex.eastmoney.com/getTopicDTPool?ut=7eea3edcaed734bea9cbfc24409ed989&dpt=wz.ztzt&Pageindex=0&pagesize=10000&sort=fund%3Aasc&date=20261222",
-      "fetchedAt": "2026-12-22T08:46:58.142Z"
+      "url": "https://push2ex.eastmoney.com/getTopicDTPool?ut=7eea3edcaed734bea9cbfc24409ed989&dpt=wz.ztzt&Pageindex=0&pagesize=10000&sort=fund%3Aasc&date=20261223",
+      "fetchedAt": "2026-12-23T08:46:52.907Z"
     },
     {
       "id": "amountRank",
       "url": "https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/Market_Center.getHQNodeData?node=hs_a&sort=amount&asc=0&num=5&page=1",
-      "fetchedAt": "2026-12-22T08:46:58.142Z"
+      "fetchedAt": "2026-12-23T08:46:52.907Z"
     },
     {
       "id": "turnoverRank",
       "url": "https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/Market_Center.getHQNodeData?node=hs_a&sort=turnoverratio&asc=0&num=5&page=1",
-      "fetchedAt": "2026-12-22T08:46:58.142Z"
+      "fetchedAt": "2026-12-23T08:46:52.907Z"
     },
     {
       "id": "flows",
       "url": "https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/MoneyFlow.ssl_bkzj_bk?paixu=op%2Fturnover&fenlei=0",
-      "fetchedAt": "2026-12-22T08:46:58.142Z"
+      "fetchedAt": "2026-12-23T08:46:52.907Z"
     }
   ],
-  "asOf": "2026-12-22",
-  "generatedAt": "2026-12-22T08:46:58.142Z",
+  "asOf": "2026-12-23",
+  "generatedAt": "2026-12-23T08:46:52.907Z",
   "frequency": "daily",
   "expectedLagDays": 1,
   "calendar": "cn",
@@ -49,6 +49,718 @@
   "currency": "CNY",
   "status": "partial",
   "snapshots": [
+    {
+      "schemaVersion": 1,
+      "dataDate": "2026-12-23",
+      "fetchedAt": "2026-12-23T08:46:52.907Z",
+      "sentiment": {
+        "asOf": "2026-12-23",
+        "breadth": {
+          "status": "ready",
+          "total": 5583,
+          "up": 717,
+          "down": 4814,
+          "flat": 49,
+          "suspended": 3,
+          "buckets": {
+            "limitUp": 32,
+            "above7": 29,
+            "from5To7": 21,
+            "from3To5": 69,
+            "from0To3": 566,
+            "flat": 49,
+            "from0ToMinus3": 2730,
+            "fromMinus3ToMinus5": 1500,
+            "fromMinus5ToMinus7": 425,
+            "belowMinus7": 135,
+            "limitDown": 24
+          },
+          "medianPct": -2.43
+        },
+        "turnover": {
+          "status": "ready",
+          "amount": 13110.17,
+          "vsPreviousPct": -8.58,
+          "vsFiveDayAveragePct": -4.91
+        },
+        "limitUp": {
+          "status": "ready",
+          "yesterdayCount": 31,
+          "averagePct": 1.85,
+          "redRate": 61.29,
+          "reLimitUpCount": 5,
+          "brokenCount": 5,
+          "sealRate": 50
+        },
+        "drawdown": {
+          "status": "ready",
+          "threshold": -5,
+          "count": 3,
+          "consecutiveCount": 2,
+          "stocks": [
+            {
+              "code": "605118",
+              "name": "力鼎光电",
+              "pct": -6.93
+            },
+            {
+              "code": "000985",
+              "name": "大庆华科",
+              "pct": -6.92
+            },
+            {
+              "code": "000736",
+              "name": "中交发展",
+              "pct": -6.39
+            }
+          ]
+        },
+        "weight": {
+          "status": "ready",
+          "indices": [
+            {
+              "symbol": "sh000001",
+              "code": "000001",
+              "name": "上证指数",
+              "change": -0.68
+            },
+            {
+              "symbol": "sz399001",
+              "code": "399001",
+              "name": "深证成指",
+              "change": -1.73
+            },
+            {
+              "symbol": "sh000300",
+              "code": "000300",
+              "name": "沪深300",
+              "change": -0.68
+            },
+            {
+              "symbol": "sh000016",
+              "code": "000016",
+              "name": "上证50",
+              "change": -0.02
+            },
+            {
+              "symbol": "sz399006",
+              "code": "399006",
+              "name": "创业板指",
+              "change": -2.52
+            }
+          ],
+          "blueChips": [
+            {
+              "code": "600519",
+              "name": "贵州茅台",
+              "pct": 0.38
+            },
+            {
+              "code": "300750",
+              "name": "宁德时代",
+              "pct": 0.94
+            },
+            {
+              "code": "600036",
+              "name": "招商银行",
+              "pct": 2.31
+            },
+            {
+              "code": "601318",
+              "name": "中国平安",
+              "pct": 1.18
+            },
+            {
+              "code": "601398",
+              "name": "工商银行",
+              "pct": 0.92
+            },
+            {
+              "code": "601939",
+              "name": "建设银行",
+              "pct": 1.21
+            },
+            {
+              "code": "601288",
+              "name": "农业银行",
+              "pct": 1.21
+            },
+            {
+              "code": "601988",
+              "name": "中国银行",
+              "pct": 0.88
+            },
+            {
+              "code": "601857",
+              "name": "中国石油",
+              "pct": 1.67
+            },
+            {
+              "code": "600028",
+              "name": "中国石化",
+              "pct": 1.91
+            },
+            {
+              "code": "600900",
+              "name": "长江电力",
+              "pct": 0.59
+            },
+            {
+              "code": "601088",
+              "name": "中国神华",
+              "pct": 1.74
+            },
+            {
+              "code": "600030",
+              "name": "中信证券",
+              "pct": 0.2
+            },
+            {
+              "code": "601166",
+              "name": "兴业银行",
+              "pct": 1.27
+            },
+            {
+              "code": "600276",
+              "name": "恒瑞医药",
+              "pct": -0.8
+            },
+            {
+              "code": "600887",
+              "name": "伊利股份",
+              "pct": -0.74
+            },
+            {
+              "code": "000858",
+              "name": "五 粮 液",
+              "pct": -0.01
+            },
+            {
+              "code": "000333",
+              "name": "美的集团",
+              "pct": 1.05
+            },
+            {
+              "code": "000651",
+              "name": "格力电器",
+              "pct": 0.3
+            },
+            {
+              "code": "002594",
+              "name": "比亚迪",
+              "pct": 0.39
+            }
+          ],
+          "averagePct": 0.83,
+          "marketMedianPct": -2.43,
+          "strength": "strong"
+        },
+        "sources": [
+          {
+            "id": "sentimentBreadthCount",
+            "label": "新浪A股总数",
+            "url": "https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/Market_Center.getHQNodeStockCount?node=hs_a",
+            "date": null,
+            "fetchedAt": "2026-12-23T08:46:52.907Z",
+            "status": "undated",
+            "note": "hs_a A股；无源交易日期，仅代表本次采集"
+          },
+          {
+            "id": "sentimentBreadth",
+            "label": "新浪A股分页行情（无交易日期）",
+            "url": "https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/Market_Center.getHQNodeData?node=hs_a&sort=symbol&asc=1&num=80&page=1",
+            "date": null,
+            "fetchedAt": "2026-12-23T08:46:52.907Z",
+            "status": "undated",
+            "note": "hs_a A股；无源交易日期，仅代表本次采集"
+          },
+          {
+            "id": "sentimentYesterday",
+            "label": "东方财富昨日涨停股池",
+            "url": "https://push2ex.eastmoney.com/getYesterdayZTPool?ut=7eea3edcaed734bea9cbfc24409ed989&dpt=wz.ztzt&Pageindex=0&pagesize=10000&sort=zs%3Adesc&date=20261223",
+            "date": "2026-12-23",
+            "fetchedAt": "2026-12-23T08:46:52.907Z",
+            "status": "ready",
+            "note": "读自当日股池存档 data-raw/em-pools/2026-12-23.json（与短线情绪、开盘啦页签同一份）"
+          },
+          {
+            "id": "sentimentWeight",
+            "label": "腾讯主要指数与蓝筹批量行情",
+            "url": "https://qt.gtimg.cn/q=sh000001,sz399001,sh000300,sh000016,sz399006,sh600519,sz300750,sh600036,sh601318,sh601398,sh601939,sh601288,sh601988,sh601857,sh600028,sh600900,sh601088,sh600030,sh601166,sh600276,sh600887,sz000858,sz000333,sz000651,sz002594",
+            "date": "2026-12-23",
+            "fetchedAt": "2026-12-23T08:46:52.907Z",
+            "status": "ready",
+            "note": ""
+          },
+          {
+            "id": "sentimentYesterdayQuotes0",
+            "label": "腾讯昨日涨停股今日行情",
+            "url": "https://qt.gtimg.cn/q=sz000525,sz000573,sz000736,sz000795,sz000796,sz000908,sz000985,sz001325,sz002101,sz002366,sz002406,sz002482,sz002642,sz002662,sz002918,sz003026,sz301268,sh603069,sh603080,sh603178,sh603196,sh603293,sh603352,sh603395,sh603677,sh603696,sh603712,sh603719,sh603755,sh603777,sh605118",
+            "date": "2026-12-23",
+            "fetchedAt": "2026-12-23T08:46:52.907Z",
+            "status": "ready",
+            "note": ""
+          }
+        ]
+      },
+      "session": "closed",
+      "metrics": {
+        "ztCount": 32,
+        "ztOpen": 18,
+        "ztSealRate": 64,
+        "dtCount": 24,
+        "dtOpen": null,
+        "dtSealRate": null,
+        "volume": 13110.17,
+        "upCount": null,
+        "downCount": null,
+        "lbCount": 5,
+        "maxBoard": 5,
+        "lbRate": 15.6
+      },
+      "indices": [
+        {
+          "symbol": "sh000001",
+          "code": "000001",
+          "name": "上证指数",
+          "date": "2026-12-23",
+          "price": 3578.63,
+          "change": -0.68
+        },
+        {
+          "symbol": "sz399001",
+          "code": "399001",
+          "name": "深证成指",
+          "date": "2026-12-23",
+          "price": 10437.29,
+          "change": -1.73
+        },
+        {
+          "symbol": "sz399006",
+          "code": "399006",
+          "name": "创业板指",
+          "date": "2026-12-23",
+          "price": 2227.33,
+          "change": -2.52
+        }
+      ],
+      "upStocks": [
+        {
+          "code": "000795",
+          "name": "英洛华",
+          "boards": 2
+        },
+        {
+          "code": "002005",
+          "name": "德豪润达",
+          "boards": 1
+        },
+        {
+          "code": "002969",
+          "name": "嘉美包装",
+          "boards": 1
+        },
+        {
+          "code": "000573",
+          "name": "粤宏远Ａ",
+          "boards": 5
+        },
+        {
+          "code": "002918",
+          "name": "蒙娜丽莎",
+          "boards": 2
+        },
+        {
+          "code": "603221",
+          "name": "爱丽家居",
+          "boards": 1
+        },
+        {
+          "code": "002104",
+          "name": "恒宝股份",
+          "boards": 1
+        },
+        {
+          "code": "002101",
+          "name": "广东鸿图",
+          "boards": 2
+        },
+        {
+          "code": "605108",
+          "name": "同庆楼",
+          "boards": 1
+        },
+        {
+          "code": "002584",
+          "name": "西陇科学",
+          "boards": 1
+        },
+        {
+          "code": "002519",
+          "name": "银河电子",
+          "boards": 1
+        },
+        {
+          "code": "003043",
+          "name": "华亚智能",
+          "boards": 1
+        },
+        {
+          "code": "002197",
+          "name": "证通电子",
+          "boards": 1
+        },
+        {
+          "code": "603578",
+          "name": "三星新材",
+          "boards": 1
+        },
+        {
+          "code": "301655",
+          "name": "绿控传动",
+          "boards": 1
+        },
+        {
+          "code": "002191",
+          "name": "劲嘉股份",
+          "boards": 1
+        },
+        {
+          "code": "001296",
+          "name": "长江材料",
+          "boards": 1
+        },
+        {
+          "code": "002086",
+          "name": "东方海洋",
+          "boards": 1
+        },
+        {
+          "code": "002017",
+          "name": "东信和平",
+          "boards": 1
+        },
+        {
+          "code": "603307",
+          "name": "扬州金泉",
+          "boards": 1
+        },
+        {
+          "code": "002889",
+          "name": "东方嘉盛",
+          "boards": 1
+        },
+        {
+          "code": "603880",
+          "name": "南卫股份",
+          "boards": 1
+        },
+        {
+          "code": "600467",
+          "name": "好当家",
+          "boards": 1
+        },
+        {
+          "code": "603696",
+          "name": "安记食品",
+          "boards": 2
+        },
+        {
+          "code": "603122",
+          "name": "合富中国",
+          "boards": 1
+        },
+        {
+          "code": "001278",
+          "name": "一彬科技",
+          "boards": 1
+        },
+        {
+          "code": "003012",
+          "name": "东鹏控股",
+          "boards": 1
+        },
+        {
+          "code": "002242",
+          "name": "九阳股份",
+          "boards": 1
+        },
+        {
+          "code": "603335",
+          "name": "迪生力",
+          "boards": 1
+        },
+        {
+          "code": "003039",
+          "name": "顺控发展",
+          "boards": 1
+        },
+        {
+          "code": "002696",
+          "name": "百洋股份",
+          "boards": 1
+        },
+        {
+          "code": "300056",
+          "name": "中创环保",
+          "boards": 1
+        }
+      ],
+      "ladder": [
+        {
+          "boards": 5,
+          "stocks": [
+            {
+              "code": "000573",
+              "name": "粤宏远Ａ",
+              "boards": 5
+            }
+          ]
+        },
+        {
+          "boards": 2,
+          "stocks": [
+            {
+              "code": "000795",
+              "name": "英洛华",
+              "boards": 2
+            },
+            {
+              "code": "002918",
+              "name": "蒙娜丽莎",
+              "boards": 2
+            },
+            {
+              "code": "002101",
+              "name": "广东鸿图",
+              "boards": 2
+            },
+            {
+              "code": "603696",
+              "name": "安记食品",
+              "boards": 2
+            }
+          ]
+        }
+      ],
+      "rankings": {
+        "amount": [
+          {
+            "symbol": "sz300308",
+            "code": "300308",
+            "name": "中际旭创",
+            "date": "2026-12-23",
+            "price": 375.83,
+            "change": -6.38,
+            "amount": 175.47,
+            "turnover": 4.11
+          },
+          {
+            "symbol": "sz300502",
+            "code": "300502",
+            "name": "新易盛",
+            "date": "2026-12-23",
+            "price": 163.45,
+            "change": -6,
+            "amount": 142.47,
+            "turnover": 6.78
+          },
+          {
+            "symbol": "sz002384",
+            "code": "002384",
+            "name": "东山精密",
+            "date": "2026-12-23",
+            "price": 67.35,
+            "change": -5.99,
+            "amount": 80.98,
+            "turnover": 8.44
+          },
+          {
+            "symbol": "sz300750",
+            "code": "300750",
+            "name": "宁德时代",
+            "date": "2026-12-23",
+            "price": 209.72,
+            "change": 0.94,
+            "amount": 79.11,
+            "turnover": 0.88
+          },
+          {
+            "symbol": "sz000158",
+            "code": "000158",
+            "name": "常山北明",
+            "date": "2026-12-23",
+            "price": 19.41,
+            "change": 0.47,
+            "amount": 78.76,
+            "turnover": 25.87
+          }
+        ],
+        "turnover": [
+          {
+            "symbol": "sz301639",
+            "code": "301639",
+            "name": "N优邦科技",
+            "date": "2026-12-23",
+            "price": 82.82,
+            "change": 194.94,
+            "amount": 15.86,
+            "turnover": 80.94
+          },
+          {
+            "symbol": "sz002642",
+            "code": "002642",
+            "name": "荣联科技",
+            "date": "2026-12-23",
+            "price": 12.63,
+            "change": -2.32,
+            "amount": 36.84,
+            "turnover": 43.5
+          },
+          {
+            "symbol": "sz002197",
+            "code": "002197",
+            "name": "证通电子",
+            "date": "2026-12-23",
+            "price": 9.72,
+            "change": 9.95,
+            "amount": 21.96,
+            "turnover": 43.06
+          },
+          {
+            "symbol": "sz002467",
+            "code": "002467",
+            "name": "二六三",
+            "date": "2026-12-23",
+            "price": 6.76,
+            "change": -8.77,
+            "amount": 40.62,
+            "turnover": 42.28
+          },
+          {
+            "symbol": "sz301655",
+            "code": "301655",
+            "name": "绿控传动",
+            "date": "2026-12-23",
+            "price": 21.38,
+            "change": 19.98,
+            "amount": 3.55,
+            "turnover": 37.94
+          }
+        ]
+      },
+      "flows": {
+        "inflow": [
+          {
+            "name": "金融行业",
+            "amount": 45.13
+          },
+          {
+            "name": "家电行业",
+            "amount": 18.25
+          },
+          {
+            "name": "仪器仪表",
+            "amount": 16.01
+          },
+          {
+            "name": "农林牧渔",
+            "amount": 13.69
+          },
+          {
+            "name": "印刷包装",
+            "amount": 5.71
+          }
+        ],
+        "outflow": [
+          {
+            "name": "电子器件",
+            "amount": -50.6
+          },
+          {
+            "name": "电子信息",
+            "amount": -48.21
+          },
+          {
+            "name": "机械行业",
+            "amount": -28.78
+          },
+          {
+            "name": "房地产",
+            "amount": -20.99
+          },
+          {
+            "name": "有色金属",
+            "amount": -19.01
+          }
+        ]
+      },
+      "sources": [
+        {
+          "id": "indices",
+          "label": "腾讯指数行情",
+          "url": "https://qt.gtimg.cn/q=sh000001,sz399001,sz399006",
+          "date": "2026-12-23",
+          "fetchedAt": "2026-12-23T08:46:52.907Z",
+          "status": "ready",
+          "note": ""
+        },
+        {
+          "id": "limitUp",
+          "label": "东方财富涨停股池",
+          "url": "https://push2ex.eastmoney.com/getTopicZTPool?ut=7eea3edcaed734bea9cbfc24409ed989&dpt=wz.ztzt&Pageindex=0&pagesize=10000&sort=fbt%3Aasc&date=20261223",
+          "date": "2026-12-23",
+          "fetchedAt": "2026-12-23T08:46:52.907Z",
+          "status": "ready",
+          "note": "读自当日股池存档 data-raw/em-pools/2026-12-23.json（与短线情绪、开盘啦页签同一份）"
+        },
+        {
+          "id": "brokenUp",
+          "label": "东方财富炸板股池",
+          "url": "https://push2ex.eastmoney.com/getTopicZBPool?ut=7eea3edcaed734bea9cbfc24409ed989&dpt=wz.ztzt&Pageindex=0&pagesize=10000&sort=fbt%3Aasc&date=20261223",
+          "date": "2026-12-23",
+          "fetchedAt": "2026-12-23T08:46:52.907Z",
+          "status": "ready",
+          "note": "读自当日股池存档 data-raw/em-pools/2026-12-23.json（与短线情绪、开盘啦页签同一份）"
+        },
+        {
+          "id": "limitDown",
+          "label": "东方财富跌停股池",
+          "url": "https://push2ex.eastmoney.com/getTopicDTPool?ut=7eea3edcaed734bea9cbfc24409ed989&dpt=wz.ztzt&Pageindex=0&pagesize=10000&sort=fund%3Aasc&date=20261223",
+          "date": "2026-12-23",
+          "fetchedAt": "2026-12-23T08:46:52.907Z",
+          "status": "ready",
+          "note": "读自当日股池存档 data-raw/em-pools/2026-12-23.json（与短线情绪、开盘啦页签同一份）"
+        },
+        {
+          "id": "amountRank",
+          "label": "新浪成交额排名 / 腾讯报价",
+          "url": "https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/Market_Center.getHQNodeData?node=hs_a&sort=amount&asc=0&num=5&page=1",
+          "date": "2026-12-23",
+          "fetchedAt": "2026-12-23T08:46:52.907Z",
+          "status": "ready",
+          "note": ""
+        },
+        {
+          "id": "turnoverRank",
+          "label": "新浪换手率排名 / 腾讯报价",
+          "url": "https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/Market_Center.getHQNodeData?node=hs_a&sort=turnoverratio&asc=0&num=5&page=1",
+          "date": "2026-12-23",
+          "fetchedAt": "2026-12-23T08:46:52.907Z",
+          "status": "ready",
+          "note": ""
+        },
+        {
+          "id": "flows",
+          "label": "新浪行业资金流",
+          "url": "https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/MoneyFlow.ssl_bkzj_bk?paixu=op%2Fturnover&fenlei=0",
+          "date": null,
+          "fetchedAt": "2026-12-23T08:46:52.907Z",
+          "status": "undated",
+          "note": "源未标注交易日期；仅代表本次获取的行业资金流快照，非主力净流入口径"
+        }
+      ]
+    },
     {
       "schemaVersion": 1,
       "dataDate": "2026-12-22",
@@ -51096,684 +51808,6 @@
           "label": "换手率排名（历史回补）",
           "url": "https://www.baostock.com/",
           "date": "2026-09-23",
-          "status": "ready",
-          "note": "按日期回补；已用真实榜单核对（1 个交易日一致）；baostock 沪深为交易所口径；北交所个股由日线成交量按当前流通股本估算，解禁或扩容前的日期可能偏高"
-        },
-        {
-          "id": "flows",
-          "label": "新浪行业资金流",
-          "url": "https://finance.sina.com.cn/",
-          "date": null,
-          "status": "unavailable",
-          "note": "历史回补不含资金流"
-        }
-      ]
-    },
-    {
-      "schemaVersion": 1,
-      "dataDate": "2026-09-22",
-      "fetchedAt": "2026-10-12T10:58:51.435Z",
-      "session": "closed",
-      "metrics": {
-        "ztCount": 63,
-        "ztOpen": 18,
-        "ztSealRate": 77.8,
-        "dtCount": 3,
-        "dtOpen": null,
-        "dtSealRate": null,
-        "volume": null,
-        "upCount": null,
-        "downCount": null,
-        "lbCount": 24,
-        "maxBoard": 6,
-        "lbRate": 23.3
-      },
-      "indices": [
-        {
-          "symbol": "sh000001",
-          "code": "000001",
-          "name": "上证指数",
-          "date": "2026-09-22",
-          "price": 3952.13,
-          "change": 0.06
-        },
-        {
-          "symbol": "sz399001",
-          "code": "399001",
-          "name": "深证成指",
-          "date": "2026-09-22",
-          "price": 13723.74,
-          "change": -0.05
-        },
-        {
-          "symbol": "sz399006",
-          "code": "399006",
-          "name": "创业板指",
-          "date": "2026-09-22",
-          "price": 3399.93,
-          "change": 0.01
-        }
-      ],
-      "upStocks": [
-        {
-          "code": "002290",
-          "name": "禾盛新材",
-          "boards": 1
-        },
-        {
-          "code": "000756",
-          "name": "新华制药",
-          "boards": 2
-        },
-        {
-          "code": "600743",
-          "name": "华远控股",
-          "boards": 2
-        },
-        {
-          "code": "002614",
-          "name": "奥佳华",
-          "boards": 2
-        },
-        {
-          "code": "000607",
-          "name": "华媒控股",
-          "boards": 2
-        },
-        {
-          "code": "000504",
-          "name": "南华生物",
-          "boards": 4
-        },
-        {
-          "code": "001216",
-          "name": "华瓷股份",
-          "boards": 6
-        },
-        {
-          "code": "600770",
-          "name": "综艺股份",
-          "boards": 1
-        },
-        {
-          "code": "603636",
-          "name": "南威软件",
-          "boards": 2
-        },
-        {
-          "code": "600825",
-          "name": "新华传媒",
-          "boards": 2
-        },
-        {
-          "code": "601811",
-          "name": "新华文轩",
-          "boards": 3
-        },
-        {
-          "code": "002303",
-          "name": "美盈森",
-          "boards": 2
-        },
-        {
-          "code": "001234",
-          "name": "泰慕士",
-          "boards": 2
-        },
-        {
-          "code": "605218",
-          "name": "伟时电子",
-          "boards": 1
-        },
-        {
-          "code": "000676",
-          "name": "智度股份",
-          "boards": 1
-        },
-        {
-          "code": "600641",
-          "name": "先导基电",
-          "boards": 1
-        },
-        {
-          "code": "600664",
-          "name": "哈药股份",
-          "boards": 2
-        },
-        {
-          "code": "000560",
-          "name": "我爱我家",
-          "boards": 2
-        },
-        {
-          "code": "001317",
-          "name": "三羊马",
-          "boards": 3
-        },
-        {
-          "code": "002467",
-          "name": "二六三",
-          "boards": 1
-        },
-        {
-          "code": "603020",
-          "name": "爱普股份",
-          "boards": 2
-        },
-        {
-          "code": "001266",
-          "name": "宏英智能",
-          "boards": 1
-        },
-        {
-          "code": "603230",
-          "name": "内蒙新华",
-          "boards": 5
-        },
-        {
-          "code": "002564",
-          "name": "天沃科技",
-          "boards": 1
-        },
-        {
-          "code": "002141",
-          "name": "贤丰控股",
-          "boards": 1
-        },
-        {
-          "code": "603216",
-          "name": "梦天家居",
-          "boards": 1
-        },
-        {
-          "code": "002178",
-          "name": "延华智能",
-          "boards": 2
-        },
-        {
-          "code": "001268",
-          "name": "联合精密",
-          "boards": 1
-        },
-        {
-          "code": "603580",
-          "name": "艾艾精工",
-          "boards": 2
-        },
-        {
-          "code": "603221",
-          "name": "爱丽家居",
-          "boards": 1
-        },
-        {
-          "code": "603598",
-          "name": "引力传媒",
-          "boards": 1
-        },
-        {
-          "code": "001322",
-          "name": "箭牌家居",
-          "boards": 1
-        },
-        {
-          "code": "002313",
-          "name": "日海智能",
-          "boards": 1
-        },
-        {
-          "code": "300324",
-          "name": "旋极信息",
-          "boards": 1
-        },
-        {
-          "code": "002301",
-          "name": "齐心集团",
-          "boards": 1
-        },
-        {
-          "code": "603068",
-          "name": "博通集成",
-          "boards": 3
-        },
-        {
-          "code": "301234",
-          "name": "五洲医疗",
-          "boards": 1
-        },
-        {
-          "code": "920526",
-          "name": "凯华材料",
-          "boards": 1
-        },
-        {
-          "code": "605178",
-          "name": "时空科技",
-          "boards": 1
-        },
-        {
-          "code": "002238",
-          "name": "天威视讯",
-          "boards": 1
-        },
-        {
-          "code": "605398",
-          "name": "新炬网络",
-          "boards": 1
-        },
-        {
-          "code": "601949",
-          "name": "中国出版",
-          "boards": 1
-        },
-        {
-          "code": "002259",
-          "name": "升达林业",
-          "boards": 2
-        },
-        {
-          "code": "002757",
-          "name": "南兴股份",
-          "boards": 1
-        },
-        {
-          "code": "603039",
-          "name": "泛微网络",
-          "boards": 1
-        },
-        {
-          "code": "605179",
-          "name": "一鸣食品",
-          "boards": 1
-        },
-        {
-          "code": "600721",
-          "name": "百花医药",
-          "boards": 2
-        },
-        {
-          "code": "300110",
-          "name": "华仁药业",
-          "boards": 2
-        },
-        {
-          "code": "688781",
-          "name": "视涯科技-UW",
-          "boards": 1
-        },
-        {
-          "code": "001260",
-          "name": "坤泰股份",
-          "boards": 1
-        },
-        {
-          "code": "605058",
-          "name": "澳弘电子",
-          "boards": 1
-        },
-        {
-          "code": "603903",
-          "name": "中持股份",
-          "boards": 1
-        },
-        {
-          "code": "605258",
-          "name": "协和电子",
-          "boards": 1
-        },
-        {
-          "code": "600815",
-          "name": "厦工股份",
-          "boards": 1
-        },
-        {
-          "code": "600403",
-          "name": "大有能源",
-          "boards": 1
-        },
-        {
-          "code": "002768",
-          "name": "国恩股份",
-          "boards": 1
-        },
-        {
-          "code": "002672",
-          "name": "东江环保",
-          "boards": 1
-        },
-        {
-          "code": "000910",
-          "name": "大亚圣象",
-          "boards": 3
-        },
-        {
-          "code": "000595",
-          "name": "新能股份",
-          "boards": 1
-        },
-        {
-          "code": "002912",
-          "name": "中新赛克",
-          "boards": 1
-        },
-        {
-          "code": "600418",
-          "name": "江淮汽车",
-          "boards": 1
-        },
-        {
-          "code": "600503",
-          "name": "华丽家族",
-          "boards": 2
-        },
-        {
-          "code": "600479",
-          "name": "千金药业",
-          "boards": 1
-        }
-      ],
-      "ladder": [
-        {
-          "boards": 6,
-          "stocks": [
-            {
-              "code": "001216",
-              "name": "华瓷股份",
-              "boards": 6
-            }
-          ]
-        },
-        {
-          "boards": 5,
-          "stocks": [
-            {
-              "code": "603230",
-              "name": "内蒙新华",
-              "boards": 5
-            }
-          ]
-        },
-        {
-          "boards": 4,
-          "stocks": [
-            {
-              "code": "000504",
-              "name": "南华生物",
-              "boards": 4
-            }
-          ]
-        },
-        {
-          "boards": 3,
-          "stocks": [
-            {
-              "code": "601811",
-              "name": "新华文轩",
-              "boards": 3
-            },
-            {
-              "code": "001317",
-              "name": "三羊马",
-              "boards": 3
-            },
-            {
-              "code": "603068",
-              "name": "博通集成",
-              "boards": 3
-            },
-            {
-              "code": "000910",
-              "name": "大亚圣象",
-              "boards": 3
-            }
-          ]
-        },
-        {
-          "boards": 2,
-          "stocks": [
-            {
-              "code": "000756",
-              "name": "新华制药",
-              "boards": 2
-            },
-            {
-              "code": "600743",
-              "name": "华远控股",
-              "boards": 2
-            },
-            {
-              "code": "002614",
-              "name": "奥佳华",
-              "boards": 2
-            },
-            {
-              "code": "000607",
-              "name": "华媒控股",
-              "boards": 2
-            },
-            {
-              "code": "603636",
-              "name": "南威软件",
-              "boards": 2
-            },
-            {
-              "code": "600825",
-              "name": "新华传媒",
-              "boards": 2
-            },
-            {
-              "code": "002303",
-              "name": "美盈森",
-              "boards": 2
-            },
-            {
-              "code": "001234",
-              "name": "泰慕士",
-              "boards": 2
-            },
-            {
-              "code": "600664",
-              "name": "哈药股份",
-              "boards": 2
-            },
-            {
-              "code": "000560",
-              "name": "我爱我家",
-              "boards": 2
-            },
-            {
-              "code": "603020",
-              "name": "爱普股份",
-              "boards": 2
-            },
-            {
-              "code": "002178",
-              "name": "延华智能",
-              "boards": 2
-            },
-            {
-              "code": "603580",
-              "name": "艾艾精工",
-              "boards": 2
-            },
-            {
-              "code": "002259",
-              "name": "升达林业",
-              "boards": 2
-            },
-            {
-              "code": "600721",
-              "name": "百花医药",
-              "boards": 2
-            },
-            {
-              "code": "300110",
-              "name": "华仁药业",
-              "boards": 2
-            },
-            {
-              "code": "600503",
-              "name": "华丽家族",
-              "boards": 2
-            }
-          ]
-        }
-      ],
-      "rankings": {
-        "amount": [
-          {
-            "symbol": "sz300308",
-            "code": "300308",
-            "name": "中际旭创",
-            "date": "2026-09-22",
-            "price": 927.72,
-            "change": -1.41,
-            "amount": 223.37,
-            "turnover": 2.12
-          },
-          {
-            "symbol": "sh603986",
-            "code": "603986",
-            "name": "兆易创新",
-            "date": "2026-09-22",
-            "price": 402.1,
-            "change": 2.65,
-            "amount": 205.78,
-            "turnover": 7.59
-          },
-          {
-            "symbol": "sh688008",
-            "code": "688008",
-            "name": "澜起科技",
-            "date": "2026-09-22",
-            "price": 221.83,
-            "change": 5.58,
-            "amount": 169.7,
-            "turnover": 6.53
-          },
-          {
-            "symbol": "sh688825",
-            "code": "688825",
-            "name": "长鑫科技",
-            "date": "2026-09-22",
-            "price": 57.86,
-            "change": 1.72,
-            "amount": 166.98,
-            "turnover": 6.38
-          },
-          {
-            "symbol": "sz002384",
-            "code": "002384",
-            "name": "东山精密",
-            "date": "2026-09-22",
-            "price": 198.12,
-            "change": 1.59,
-            "amount": 161.06,
-            "turnover": 5.72
-          }
-        ],
-        "turnover": [
-          {
-            "symbol": "sz301686",
-            "code": "301686",
-            "name": "中塑股份",
-            "date": "2026-09-22",
-            "price": 433,
-            "change": 683.29,
-            "amount": 23.39,
-            "turnover": 90.03
-          },
-          {
-            "symbol": "sz301520",
-            "code": "301520",
-            "name": "万邦医药",
-            "date": "2026-09-22",
-            "price": 82.38,
-            "change": 0,
-            "amount": 15.42,
-            "turnover": 56.63
-          },
-          {
-            "symbol": "sh601091",
-            "code": "601091",
-            "name": "沈鼓集团",
-            "date": "2026-09-22",
-            "price": 37.98,
-            "change": 0.69,
-            "amount": 43.81,
-            "turnover": 54.2
-          },
-          {
-            "symbol": "sh688837",
-            "code": "688837",
-            "name": "信诺维",
-            "date": "2026-09-22",
-            "price": 52.88,
-            "change": -13.03,
-            "amount": 14.79,
-            "turnover": 53.68
-          },
-          {
-            "symbol": "sh601123",
-            "code": "601123",
-            "name": "马矿股份",
-            "date": "2026-09-22",
-            "price": 18.6,
-            "change": -4.91,
-            "amount": 9.84,
-            "turnover": 52.99
-          }
-        ]
-      },
-      "flows": {
-        "inflow": [],
-        "outflow": []
-      },
-      "sources": [
-        {
-          "id": "indices",
-          "label": "腾讯指数日 K 线",
-          "url": "https://web.ifzq.gtimg.cn/",
-          "date": "2026-09-22",
-          "status": "ready",
-          "note": "历史回补，涨跌幅由相邻收盘价计算"
-        },
-        {
-          "id": "limitUp",
-          "label": "东方财富涨停股池",
-          "url": "https://quote.eastmoney.com/ztb/",
-          "date": "2026-09-22",
-          "status": "ready",
-          "note": "按日期回补，最高板与连板股数已用财联社交叉核验"
-        },
-        {
-          "id": "brokenUp",
-          "label": "东方财富炸板股池",
-          "url": "https://quote.eastmoney.com/ztb/",
-          "date": "2026-09-22",
-          "status": "ready",
-          "note": "按日期回补"
-        },
-        {
-          "id": "limitDown",
-          "label": "东方财富跌停股池",
-          "url": "https://quote.eastmoney.com/ztb/",
-          "date": "2026-09-22",
-          "status": "ready",
-          "note": "按日期回补"
-        },
-        {
-          "id": "amountRank",
-          "label": "baostock 沪深 A 股成交额排名",
-          "url": "https://www.baostock.com/",
-          "date": "2026-09-22",
-          "status": "ready",
-          "note": "按日期回补；已用真实榜单核对（1 个交易日一致）；baostock 不含北交所"
-        },
-        {
-          "id": "turnoverRank",
-          "label": "换手率排名（历史回补）",
-          "url": "https://www.baostock.com/",
-          "date": "2026-09-22",
           "status": "ready",
           "note": "按日期回补；已用真实榜单核对（1 个交易日一致）；baostock 沪深为交易所口径；北交所个股由日线成交量按当前流通股本估算，解禁或扩容前的日期可能偏高"
         },
