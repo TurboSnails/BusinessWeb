@@ -51,6 +51,20 @@ export function tencentPrevClose(quote) {
   return [previousTradingDay('us', date), prev]
 }
 
+/** 一次请求取全部代码的「昨收」。日线接口对 GitHub 常返回 501，批量行情是另一个域名。返回 代码（同 universe.tencent）→ [日期, 收盘] */
+export async function fetchTencentPrevCloses(symbols, { fetchImpl = fetch, warn = console.warn } = {}) {
+  try {
+    const list = symbols.map(s => s.replace(/\.(OQ|N|AM|PS)$/, ''))
+    const response = await fetchImpl('https://qt.gtimg.cn/q=' + list.join(','), { headers: { 'user-agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(20_000) })
+    if (!response.ok) throw new Error(`HTTP ${response.status}`)
+    const rows = [...(await response.text()).matchAll(/v_us[^=]*="([^"]*)"/g)].map(m => m[1].split('~'))
+    return new Map(rows.map(f => ['us' + f[2], tencentPrevClose(f)]).filter(r => r[1]))
+  } catch (e) {
+    warn(`腾讯批量行情读取失败：${errorText(e)}`)
+    return new Map()
+  }
+}
+
 /**
  * 把 Yahoo 缺的日子补成 [日期, 收盘, 复权收盘]。closes：日期 → 不复权原价。
  * 复权价按后一个交易日的复权比例推；后一天若除息，再乘 (1 − 每股分红 ÷ 当日收盘)，与 Yahoo 的算法一致。
@@ -262,6 +276,7 @@ export async function main(args = process.argv.slice(2), options = {}) {
   const priorIndex = await readJson(join(outDir, 'index.json'), { schemaVersion: 1, items: [] })
   const results = []
   let failures = 0
+  let prevCloses
   for (const item of universe) {
     const yf = raw[item.symbol]
     const previous = await readJson(join(outDir, `${item.symbol}.json`), null)
@@ -299,6 +314,11 @@ export async function main(args = process.argv.slice(2), options = {}) {
         } else {
           // 腾讯 fqkline 的结束日等于最新一根日线时不返回这根（收盘后要等到次日才补上）；多查一天，再丢掉 Yahoo 最新日之后的行
           const lastDay = [clean.dates.at(-1), ...missing].sort().at(-1)
+          if (missing.length) {
+            prevCloses ??= await fetchTencentPrevCloses(universe.map(x => x.tencent).filter(Boolean), { fetchImpl, warn })
+            const prev = prevCloses.get(item.tencent)
+            if (prev && !known.has(prev[0])) known.set(...prev)
+          }
           const onQuote = quote => { const prev = tencentPrevClose(quote); if (prev) known.set(...prev) }
           const tencent = await fetchTencentWithFallback(item.tencent, from, nextDay(lastDay), { fetchImpl, sleep, warn, log, onQuote })
           // 更早的缺口：腾讯有、Yahoo 中间没有的交易日；个别几天才补，多了按两家对不上处理

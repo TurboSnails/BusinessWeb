@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { spawnSync } from 'node:child_process'
 import test from 'node:test'
-import { PRICE_HISTORY_START, assessSeries, buildSeries, crossCheck, dividendState, fetchTencentWithFallback, fillSessions, mergeIndex, missingSessions, shouldDropClose, tencentPrevClose, tencentRows, usCloseBefore } from './portfolio-prices.mjs'
+import { PRICE_HISTORY_START, assessSeries, buildSeries, crossCheck, dividendState, fetchTencentPrevCloses, fetchTencentWithFallback, fillSessions, mergeIndex, missingSessions, shouldDropClose, tencentPrevClose, tencentRows, usCloseBefore } from './portfolio-prices.mjs'
 
 test('crossCheck 通过：最近 2 年日期一致且收盘差异 ≤0.5%', () => {
   const rows = [['2025-01-02', 100, 100], ['2025-01-03', 101, 101]]
@@ -306,6 +306,16 @@ test('腾讯实时行情的昨收归到上一交易日；现价等于昨收时�
   assert.deepEqual(tencentPrevClose(quote('2026-12-28 10:00:00', '732.98', '728.70')), ['2026-12-24', 728.7])
   assert.equal(tencentPrevClose(quote('2026-12-23 16:00:00', '728.70', '728.70')), null)
   assert.equal(tencentPrevClose(undefined), null)
+})
+
+test('批量行情一次取全部昨收，代码带交易所后缀对上；接口失败时返回空表不影响采集', async () => {
+  const line = (code, price, prev) => `v_us${code.replace(/\.[A-Z]+$/, '')}="200~X~${code}~${price}~${prev}~${Array(25).fill('0').join('~')}~2026-12-23 15:24:20~0";`
+  let url
+  const fetchImpl = async u => { url = u; return { ok: true, status: 200, text: async () => line('SPY.AM', '733.18', '728.70') + '\n' + line('BRK.B.N', '586.03', '584.17') } }
+  const got = await fetchTencentPrevCloses(['usSPY.AM', 'usBRK.B.N'], { fetchImpl })
+  assert.equal(url, 'https://qt.gtimg.cn/q=usSPY,usBRK.B')
+  assert.deepEqual([...got], [['usSPY.AM', ['2026-12-22', 728.7]], ['usBRK.B.N', ['2026-12-22', 584.17]]])
+  assert.equal((await fetchTencentPrevCloses(['usSPY.AM'], { fetchImpl: async () => ({ ok: false, status: 501 }), warn: () => {} })).size, 0)
 })
 
 test('补缺的收盘：按后一天的复权比例推，后一天除息时与 Yahoo 算法一致，拆股前原价先折算', () => {
