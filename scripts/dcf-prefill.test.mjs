@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { shareUnitFactor } from './lib/sec-facts.mjs'
 import { FX_MAX_LAG_SESSIONS, carryWithFxGap, fxFromTable, loadFx } from './dcf-prefill.mjs'
 import { cleanName, collectHk, dualListedShares, statementCurrency, listingKey, publishNotes, collectUsFacts, yahooSymbol, parseYahooWeekly, parseYahooMonthly, fcfYieldHistory, sicIndustry, parseCompanyLines, parseNdxCodes, parseQuotes, parseWeekly, secShares, tencentSymbol, weeklyBeta, securityMasterMaps, unifyAPlusH, publishItem, cachedDebt, buildTtm, sicFinancialKind } from './dcf-prefill.mjs'
 
@@ -81,6 +82,25 @@ test('SEC series merge tags across years and keep the reporting currency', () =>
   assert.equal(out.latest.shares, 3.9e8)
   assert.ok(out.notes.some(n => n.includes('加权平均稀释股数')))
   assert.throws(() => collectUsFacts({ facts: { dei: {} } }, '2026-10-20'), /US-GAAP/)
+})
+
+test('SEC share count filed without its unit is rescaled from net income / EPS (TEM measured 2026-12-23)', () => {
+  assert.equal(shareUnitFactor(174264, -245028000, -1.41), 1000)
+  assert.equal(shareUnitFactor(174.264, -245028000, -1.41), 1e6)
+  assert.equal(shareUnitFactor(174264000, -245028000, -1.41), 1)
+  assert.equal(shareUnitFactor(1e8, 2e9, 2), 1) // 拆股 10 倍不是单位问题
+  assert.equal(shareUnitFactor(174264, null, -1.41), 1)
+  assert.equal(shareUnitFactor(174264, -245028000, 0), 1)
+  const yr = (y, v) => ({ start: `${y}-01-01`, end: `${y}-12-31`, val: v, filed: `${y + 1}-02-24`, fp: 'FY', form: '10-K' })
+  const out = collectUsFacts({ facts: { 'us-gaap': {
+    Revenues: { units: { USD: [yr(2025, 1271789000)] } },
+    NetCashProvidedByUsedInOperatingActivities: { units: { USD: [yr(2025, -218090000)] } },
+    NetIncomeLoss: { units: { USD: [yr(2025, -245028000)] } },
+    EarningsPerShareDiluted: { units: { 'USD/shares': [yr(2025, -1.41)] } },
+    WeightedAverageNumberOfDilutedSharesOutstanding: { units: { shares: [yr(2025, 174264)] } },
+  } } }, '2026-12-23')
+  assert.equal(out.latest.shares, 174264000)
+  assert.ok(out.notes.some(n => n.includes('少了单位')))
 })
 
 test('HK standardised statements are CNY amounts despite CURRENCY="HKD" (00700 / 01928 / 00388 measured 2026-11-30)', async () => {

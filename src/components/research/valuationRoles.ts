@@ -18,6 +18,8 @@ export interface ValuationRole {
   base?: string
   /** 基准价相对现价，如「高于现价 28%」 */
   gap?: string
+  /** 基准的数值，只在和现价同币种时给出，用来比较几套差多少 */
+  value?: number
   note: string
   /** 综合估值与研究情景同一套 */
   oneSet?: boolean
@@ -55,7 +57,7 @@ export function valuationRoles(input: {
   // 专题笔记晚于财报时，笔记本身是新的，但原研究仍早于财报
   const researchOutdated = !!outdatedReason(freshness)
   const bundleBase = bundle.triple.base?.parsed
-  const head = { label: bundle.sourceLabel, base: bundleBase && bundle.triple.base?.display, gap: gapText(pointOf(bundleBase), bundle.price) }
+  const head = { label: bundle.sourceLabel, base: bundleBase && bundle.triple.base?.display, gap: gapText(pointOf(bundleBase), bundle.price), value: pointOf(bundleBase) }
   if (bundle.source === 'note') {
     out.push({ key: 'note', role: freshness.kind === 'stale' ? 'expired' : 'adopted', ...head,
       note: !bundleBase ? '只给评级，不给情景价' : freshness.kind === 'stale' ? '笔记早于最近财报，只作参考，不计入信号方向' : '页首、决策信号和 K 线都用这套' })
@@ -73,7 +75,7 @@ export function valuationRoles(input: {
     const only = bundle.source === 'research'
     out.push({
       key: 'research', role: researchOutdated ? 'expired' : only ? 'adopted' : 'reference',
-      label: page.label, base: research.display, gap: gapText(researchValue, price),
+      label: page.label, base: research.display, gap: gapText(researchValue, price), value: researchValue,
       note: researchOutdated ? '没有纳入最近财报；只作参考，不计入信号方向' : `${only ? '页首、' : ''}决策信号和 K 线按它计算`,
     })
   }
@@ -83,7 +85,7 @@ export function valuationRoles(input: {
     const mine = dcf.source === 'mine'
     out.push({
       key: 'dcf', role: mine ? 'own' : excluded ? 'excluded' : 'reference', label: mine ? '本人 DCF' : '自动 DCF',
-      base: formatMoneyAmount(dcf.price, dcf.currency), gap: gapText(dcf.price, dcf.current),
+      base: formatMoneyAmount(dcf.price, dcf.currency), gap: gapText(dcf.price, dcf.current), value: !currency || dcf.currency === currency ? dcf.price : undefined,
       note: mine ? `你保存的结果${dcf.savedAt ? `（${dcf.savedAt.slice(0, 10)}）` : ''}` : excluded ? `${excluded.short}，不计入决策信号` : '只按过去的现金流外推，计入决策信号',
     })
   }
@@ -99,5 +101,9 @@ const WHY: Record<ValuationRole['key'], string> = {
 /** 为什么几套数不同；不足两套给了价时返回 undefined */
 export function rolesWhy(roles: readonly ValuationRole[]): string | undefined {
   const priced = roles.filter(r => r.base)
-  return priced.length < 2 ? undefined : `数值不同，是因为算法和日期不同：${priced.map(r => (r.oneSet ? '研究情景用未来盈利预测乘研究倍数' : WHY[r.key])).join('，')}。本站不取平均。`
+  if (priced.length < 2) return undefined
+  const usable = roles.filter(r => r.role !== 'expired' && r.role !== 'excluded' && r.role !== 'pending').flatMap(r => (r.value && r.value > 0 ? [r.value] : []))
+  const times = usable.length > 1 ? Math.max(...usable) / Math.min(...usable) : 1
+  const far = times >= 2 ? `最高和最低差 ${times.toFixed(1)} 倍，先当作不知道，别只拿其中一套决定买卖。` : ''
+  return `数值不同，是因为算法和日期不同：${priced.map(r => (r.oneSet ? '研究情景用未来盈利预测乘研究倍数' : WHY[r.key])).join('，')}。本站不取平均。${far}`
 }

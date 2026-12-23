@@ -47,7 +47,10 @@ const NEW: [string, string, string][] = [
   ['TRI', '汤森路透', '工业'],
 ]
 
+/** details/ndx.ts 里这批研究的情景按 2026-10-06 收盘建立；写明定价日，财报后才能识别出研究已过期 */
+const NDX_RESEARCH_ASOF = `价格锚定 2026-10-06 收盘。${NDX_ASOF}`
+
 export const ndxBase: Company[] = NEW.map(([code, name, sector]) => ({
   code, name, market: 'ndx' as const, sector, batch: '纳指100 新增',
-  rating: '观察', headline: '待补充', metrics: [], thesis: [], risk: [], next: [], asOf: NDX_ASOF,
+  rating: '观察', headline: '待补充', metrics: [], thesis: [], risk: [], next: [], asOf: NDX_RESEARCH_ASOF,
 }))

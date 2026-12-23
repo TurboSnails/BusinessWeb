@@ -10,6 +10,13 @@ export interface SiteUpdate {
 // 使用中文描述结果和使用方式，不从 Git 提交、构建或日常数据刷新自动生成。
 export const SITE_UPDATES: readonly SiteUpdate[] = [
   {
+    id: 'valuation-fixes-2026-12-23',
+    date: '2026-12-23',
+    title: '修正美的、CoreWeave 和 Tempus AI 的估值',
+    description: '美的按三季报和注销回购后的股本重估，2027 年底三档从 27 / 47 / 73 元改为 44 / 65 / 88 元，仍低于现价。CoreWeave 的旧情景早于最近财报，现在标明过期、不计入信号。Tempus AI 的预填股数补回漏掉的千位单位。自动 DCF 多查一项：最近 12 个月自由现金流不到估值起点的三分之二时，可信度最多为中，这次有 9 只股票下调。几套估值差一倍以上时，页面会写明先当作不知道。',
+    href: '/research-notes/cn/000333',
+  },
+  {
     id: 'playbook-2026-12-23',
     date: '2026-12-23',
     title: '新增「投资分析流程」：九步，每步判断什么',

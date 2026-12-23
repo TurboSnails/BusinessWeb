@@ -9,6 +9,8 @@ type Profit = { net: number; core: number }
 export interface Review {
   code: string
   name: string
+  /** 复核日；缺省为首批 24 家的 2026-12-17。报告放在 research/cn-valuation-<复核日>/ */
+  reviewedAt?: string
   shares: number // 亿股，估值股本，不以股本会计科目推算无面值股份
   shareNote: string
   revenue: number
@@ -30,6 +32,8 @@ export interface Review {
   missing: string
 }
 
+const reviewedAt = (r: Review) => r.reviewedAt ?? '2026-12-17'
+export const reportPath = (r: Review) => `research/cn-valuation-${reviewedAt(r)}/index.html#cn-${r.code}`
 export const byCode = new Map(reviews.map(r => [r.code, r]))
 const horizon = '2027-12-31'
 const units = { PE: '正常化归母利润', PB: '普通股权益', PS: '营业收入' }
@@ -71,8 +75,8 @@ export function applyReview(c: Company): Company {
   const zone = `2027 年底条件情景为 ${values.join(' / ')} 元。悲观价不保底，旧价格门槛已停用。`
   return {
     ...c,
-    asOf: '2026-12-17 估值复核，财报截至 2026-09-30，原研究评级保留。',
-    researchReport: `research/cn-valuation-2026-12-17/index.html#cn-${r.code}`,
+    asOf: `${reviewedAt(r)} 估值复核，财报截至 2026-09-30，原研究评级保留。`,
+    researchReport: reportPath(r),
     headline: r.diagnosis,
     thesis: [r.quality, r.bridge],
     growth: [r.triggers[1], r.triggers[2]],
@@ -80,7 +84,7 @@ export function applyReview(c: Company): Company {
     risk: [r.risk, r.triggers[0], '增发、转股、回购注销或股权激励改变每股分母时须重新计算。'],
     calendar: ['2026 年报及随后季度跟踪。' + r.watch, '2027 年底核对情景假设是否兑现。'],
     metrics: [
-      ['研究复核', '2026-12-17 逐家复核。供应商倍数仅供对照，未用于情景定价。'],
+      ['研究复核', `${reviewedAt(r)} 逐家复核。供应商倍数仅供对照，未用于情景定价。`],
       ['2026 年前三季', brief],
       ['滚动盈利复算', earningsText(r)],
       ['估值股本', `${r.shares} 亿股。${r.shareNote}`],
@@ -106,7 +110,7 @@ export function applyReview(c: Company): Company {
 export function reviewValuation(c: Company, asOf: string): CompanyValuation | undefined {
   const r = c.market === 'cn' && byCode.get(c.code)
   const q = c.marketRefresh
-  if (!r || c.researchReport !== `research/cn-valuation-2026-12-17/index.html#cn-${r.code}`) return
+  if (!r || c.researchReport !== reportPath(r)) return
   if (!q || q.currency !== 'CNY' || q.priceDate > asOf || asOf < '2026-12-16') throw new Error(`${r.code} 缺少同日或更早的人民币行情`)
   const m = r.primary
   const [low, base, high] = prices(m, r.shares)
@@ -136,6 +140,6 @@ export function reviewValuation(c: Company, asOf: string): CompanyValuation | un
     assumptions: [r.shareNote, earningsText(r), crossCheck(r), ...r.triggers.map((s, i) => names[i] + '情景下，' + s)],
     missing: [...(expired ? ['2027 年情景已到期，需重新估值。'] : []), r.missing],
     sources: [...r.sources, { id: 'quote', title: '腾讯延迟行情', url: q.source, asOf: q.priceDate }],
-    review: { mode: 'company', by: '公司研究', note: '2026-12-17 核对三期披露。倍数是研究假设，报价刷新仅更新比较结果' },
+    review: { mode: 'company', by: '公司研究', note: `${reviewedAt(r)} 核对三期披露。倍数是研究假设，报价刷新仅更新比较结果` },
   }
 }

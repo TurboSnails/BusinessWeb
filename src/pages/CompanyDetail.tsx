@@ -236,7 +236,7 @@ export default function CompanyDetail(): JSX.Element {
   const scenarioAsOf = researchDate?.date
   const freshness = reportDates.of(company)
   const firstCoverage = company.researchReport?.startsWith('research/coverage-2026-12-17/')
-  const cnRevalued = company.researchReport?.startsWith('research/cn-valuation-2026-12-17/')
+  const cnRevalued = company.researchReport?.startsWith('research/cn-valuation-2026-12-')
   const researchScenarios = company.scenarios ?? scenRowScenarios
   // 综合估值与研究情景三档相同：全页按一套展示，用同一个名称
   const oneSet = sameModelSet({ valuation: company.valuation, scenarios: company.scenarios, scenRows, currency: quoteCurrency || company.marketRefresh?.currency })

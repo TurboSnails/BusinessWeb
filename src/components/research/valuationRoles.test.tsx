@@ -32,11 +32,19 @@ describe('valuationRoles', () => {
     expect(roles[0].note).toContain('用前先核对')
     expect(roles.map(r => r.gap)).toEqual(['高于现价 100%', '高于现价 50%', '低于现价 54%'])
     expect(rolesWhy(roles)).toContain('不取平均')
+    // 过期的原研究、不参与的自动 DCF 不拿来比差距
+    expect(rolesWhy(roles)).not.toContain('先当作不知道')
   })
   it('研究不早于财报：原研究仅参考；数值与页首相同则不重复列', () => {
     const run = (p: PageScenarioSet) => valuationRoles({ bundle: bundle(), valuation, page: p, price: 100, currency: 'USD', freshness: current })
     expect(run(page).map(r => r.role)).toEqual(['adopted', 'reference'])
     expect(run({ ...page, scenarios: [{ name: '基准', price: usd(200) }] }).map(r => r.key)).toEqual(['valuation'])
+  })
+  it('在用的几套差一倍以上：写明先当作不知道；币种不同不比较', () => {
+    const run = (over: object) => rolesWhy(valuationRoles({ bundle: bundle({ triple: { base: point('基准', 65) } }), valuation, page: { ...page, scenarios: [] }, price: 94, currency: 'USD', dcf: { ...dcf, price: 133, current: 94, mos: 0.42, ...over }, freshness: current }))
+    expect(run({})).toContain('最高和最低差 2.0 倍，先当作不知道')
+    expect(run({ price: 120 })).not.toContain('先当作不知道')
+    expect(run({ currency: 'CNY' })).not.toContain('先当作不知道')
   })
   it('只有原研究时：未过期为当前采用，过期照实写；待核估值不写成采用', () => {
     const only = bundle({ source: 'research', triple: { base: point('基准', 150) }, sourceLabel: page.label })

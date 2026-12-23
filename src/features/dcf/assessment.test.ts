@@ -28,6 +28,15 @@ describe("估值判断", () => {
     expect(credibility(null, 0.6).level).toBe("medium");
     expect(credibility(steady, 0.9).reasons.join()).toContain("终值占企业价值 90%");
   });
+  it("最近 12 个月现金流明显低于估值起点：年报再稳也至多为中", () => {
+    const withTtm = (ocf: number) => ({ ...steady, fy: "2025-12-31", ttm: { end: "2026-09-30", ocf: ocf * YI, capex: 20 * YI } }) as unknown as PrefillItem;
+    // 起点 =（TTM + 90 + 80）/ 3：TTM 80 → 起点 83；TTM 40 → 起点 70，只剩 57%
+    expect(credibility(withTtm(100), 0.6).level).toBe("high");
+    const weak = credibility(withTtm(60), 0.6);
+    expect(weak.level).toBe("medium");
+    expect(weak.reasons.join()).toContain("最近 12 个月自由现金流只有估值起点的 57%");
+    expect(credibility(withTtm(10), 0.6)).toMatchObject({ level: "medium" });
+  });
   it("买入参考价按可信度留安全边际，结论随现价位置变化", () => {
     const fair = calculateSheetDcf(input()).price!;
     const cheap = assess(input({ currentPrice: fair * 0.5 }), steady, null)!;

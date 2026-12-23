@@ -106,6 +106,15 @@ export function secShares(dei) {
   const end = latest.map(r => r.end).sort().at(-1)
   return { value: latest.filter(r => r.end === end).reduce((s, r) => s + r.val, 0), date: end, classes: latest.filter(r => r.end === end).length }
 }
+/**
+ * 个别公司申报股数时漏了单位（Tempus AI 的 174,264 实为千股）。用同一财年的净利润 ÷ 每股收益反推股数：
+ * 相差约 1,000 倍或 1,000,000 倍（±30%）才按倍数还原，其他差异（拆股、参与分配的优先股等）一律不动。
+ */
+export function shareUnitFactor(shares, netIncome, eps) {
+  if (!(shares > 0) || !Number.isFinite(netIncome) || !Number.isFinite(eps) || eps === 0) return 1
+  const ratio = netIncome / eps / shares
+  return [1e3, 1e6].find(k => ratio > k * 0.7 && ratio < k * 1.3) ?? 1
+}
 export function collectUsFacts(raw, asOf) {
   const gaap = raw.facts?.['us-gaap']
   if (!gaap) throw new Error('无 US-GAAP 财报（可能为 IFRS 外国发行人）')
@@ -153,7 +162,13 @@ export function collectUsFacts(raw, asOf) {
   if (shares?.classes > 1) notes.push(`股本为 ${shares.classes} 类普通股合计`)
   if (!shares) {
     const diluted = secLatest(gaap, ['WeightedAverageNumberOfDilutedSharesOutstanding'], asOf, false)
-    if (diluted) { shares = { value: diluted.value, date: diluted.periodEnd, classes: 1 }; notes.push('封面未披露流通股数，按最近财年加权平均稀释股数') }
+    if (diluted) {
+      const at = (tags, unit) => tags.map(tag => secAnnual(gaap[tag], asOf, unit).get(diluted.periodEnd)).find(v => v != null)
+      const factor = shareUnitFactor(diluted.value, at(SEC.ni, currency), at(['EarningsPerShareDiluted', 'EarningsPerShareBasicAndDiluted'], `${currency}/shares`))
+      shares = { value: diluted.value * factor, date: diluted.periodEnd, classes: 1 }
+      notes.push('封面未披露流通股数，按最近财年加权平均稀释股数')
+      if (factor > 1) notes.push(`公司申报的股数少了单位，已按净利润 ÷ 每股收益核对后乘以 ${factor.toLocaleString('en-US')}`)
+    }
   }
   const ebit = L(['OperatingIncomeLoss'], false), da = L(['DepreciationDepletionAndAmortization', 'DepreciationAndAmortization', 'DepreciationAmortizationAndAccretionNet'], false)
   return {

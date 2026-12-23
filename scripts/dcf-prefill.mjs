@@ -27,8 +27,9 @@ export const FUNDAMENTAL_TTL_DAYS = 7
  * 缓存结构版本：新增采集字段时加一，旧缓存视为过期重采（过期缓存在重采前照常发布）。
  * 4：缺失负债不再填 0；逐年归母净利润、普通股权益、经营活动已付利息；最新一期报表（TTM 与最新资产负债表）；
  *    港股原报告币种、美股 SIC；金融企业每股股息（4.3～4.6，2026-12-01）
+ * 5：美股股数漏单位时按净利润 ÷ 每股收益还原（Tempus AI，2026-12-23）
  */
-const CACHE_SCHEMA = 4
+const CACHE_SCHEMA = 5
 const YEARS = 5
 const EM_BASE = 'https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/'
 const HK_API = 'https://datacenter.eastmoney.com/securities/api/data/v1/get'

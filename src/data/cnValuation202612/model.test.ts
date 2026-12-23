@@ -2,23 +2,23 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { buildResolvedCompanies } from '../companyShardBuild'
 import { buildCompanyListPayload } from '../companyListBuild'
-import { applyReview, byCode, reviewValuation, rolling } from './model'
+import { applyReview, byCode, reportPath, reviewValuation, rolling } from './model'
 import { reviews } from './records'
 
 const read = async (file: string) => JSON.parse(readFileSync('public/data/' + file, 'utf8'))
-const codes = '000831 002195 002304 002624 300059 300115 300142 300339 301236 600010 600157 600515 600688 600977 600985 601128 601360 601698 603341 603688 688166 688322 688347 688568'.split(' ')
+const codes = '000333 000831 002195 002304 002624 300059 300115 300142 300339 301236 600010 600157 600515 600688 600977 600985 601128 601360 601698 603341 603688 688166 688322 688347 688568'.split(' ')
 
 describe('三季报估值与供应商分母复核', () => {
   it('对齐按代码加载的详情、列表、两种估值、原件和价格刷新', async () => {
     expect(reviews.map(r => r.code).sort()).toEqual(codes)
     const all = await buildResolvedCompanies('cn', read, codes)
     const list = await buildCompanyListPayload('cn', read)
-    const html = readFileSync('public/research/cn-valuation-2026-12-17/index.html', 'utf8')
     for (const r of reviews) {
+      const html = readFileSync('public/' + reportPath(r).split('#')[0], 'utf8')
       const c = all.get(r.code)!
       expect(applyReview(c)).toBe(c)
       expect(applyReview({ ...c, market: 'hk' }).scenarios).toBe(c.scenarios)
-      expect(c.researchReport).toBe('research/cn-valuation-2026-12-17/index.html#cn-' + r.code)
+      expect(c.researchReport).toBe(reportPath(r))
       expect(html).toContain('id="cn-' + r.code + '"')
       expect(r.sources.slice(0, 3).map(s => s.id)).toEqual(['annual', 'prior', 'latest'])
       for (const s of r.sources) {
@@ -50,5 +50,7 @@ describe('三季报估值与供应商分母复核', () => {
     expect(byCode.get('603341')!.shares).toBe((522202644 - 12368293 - 2287500) / 1e8)
     expect(byCode.get('688322')!.shares).toBe((412834732 + 70000) / 1e8)
     expect(byCode.get('601128')!.shares).toBe(3648180954 / 1e8)
+    expect(byCode.get('000333')!.shares).toBe((6831270310 + 650848500) / 1e8)
+    expect(rolling(byCode.get('000333')!)!.core).toBeCloseTo(329.15123, 5)
   })
 })

@@ -2,7 +2,7 @@
 // 全部是确定性规则，不预测走势；阈值写在这里，页面和测试共用。
 import { calculateSheetDcf } from "./engine.ts";
 import type { DcfSheetInput } from "./types.ts";
-import { itemTaxRate, rowFcf, type PrefillItem } from "./autofill.ts";
+import { fcfPeriods, itemTaxRate, rowFcf, type PrefillItem } from "./autofill.ts";
 
 export interface Scenario { key: "bear" | "base" | "bull"; label: string; growth: number; discountRate: number; price: number | null }
 export type Credibility = "high" | "medium" | "low";
@@ -27,6 +27,8 @@ export const ASSESSMENT_RULES = {
   /** 自由现金流波动（变异系数）超过此值视为不稳定 */
   volatileCv: 0.5,
   terminalShareHigh: 0.8,
+  /** 最近 12 个月自由现金流低于起始现金流（近 3 期平均）的这个比例，说明起点偏高，可信度至多为中 */
+  ttmShareLow: 2 / 3,
   /** 合理价 / 现价超过此倍数视为异常：单独标 outlier，不发布可用合理价 */
   outlierMultiple: 3,
 } as const;
@@ -65,6 +67,11 @@ export function credibility(item: PrefillItem | null, terminalShare: number | un
       if (cv > ASSESSMENT_RULES.volatileCv) down("medium", `自由现金流年际波动大（变异系数 ${cv.toFixed(2)}）`);
       else reasons.push(`近 ${fcf.length} 年自由现金流均为正且较稳定`);
     }
+    // 逐年稳定性只看年报；最近 12 个月已明显下滑时，用三期平均起算会高估
+    const periods = fcfPeriods(item);
+    const start = periods.reduce((a, p) => a + p.fcf, 0) / periods.length;
+    if (periods.length >= 2 && periods[0].label.startsWith("TTM") && start > 0 && periods[0].fcf < start * ASSESSMENT_RULES.ttmShareLow)
+      down("medium", periods[0].fcf > 0 ? `最近 12 个月自由现金流只有估值起点的 ${((periods[0].fcf / start) * 100).toFixed(0)}%，按近 ${periods.length} 期平均起算可能偏高` : "最近 12 个月自由现金流为负，按近 3 期平均起算可能偏高");
   } else down("medium", "假设为手动填写，未与财报核对");
   if (terminalShare != null && terminalShare > ASSESSMENT_RULES.terminalShareHigh)
     down("medium", `终值占企业价值 ${(terminalShare * 100).toFixed(0)}%，结果主要取决于远期假设`);
