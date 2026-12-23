@@ -71,7 +71,7 @@ describe('VerdictBar', () => {
     wrap(<VerdictBar fetcher={okFetcher()} stage={STAGES[1]} />)
     await waitFor(() => {
       const text = screen.getByTestId('verdict-bar-equity').textContent ?? ''
-      expect(text).toContain('美股股票仓位约 85%')
+      expect(text).toContain('股票放约 85%')
       expect(text).toContain('你的上限 100%')
       expect(text).toContain('当前档位 85%')
     })
@@ -97,7 +97,7 @@ describe('VerdictBar', () => {
     localStorage.removeItem('mp-equity-cap')
     wrap(<VerdictBar fetcher={okFetcher()} today="2026-11-25" />)
     const toggle = await screen.findByTestId('verdict-bar-toggle')
-    expect(toggle.textContent).toMatch(/^综合策略：\S+ · 美股仓位约 \d+%/)
+    expect(toggle.textContent).toMatch(/^综合策略：\S+ · 规则③里股票约 \d+%/)
     expect(toggle.textContent).not.toContain('定档未更新')
     expect(toggle.getAttribute('aria-expanded')).toBe('false')
     const full = document.getElementById(toggle.getAttribute('aria-controls')!)!

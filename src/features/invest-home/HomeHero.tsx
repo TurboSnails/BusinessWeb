@@ -38,6 +38,7 @@ export function HoldingsSummary({ book, value }: { book: OwnerBook; value: numbe
       {ready && <><Change label="当日" profit={book.daily}/><Change label="累计" profit={book.cumulative}/></>}
       <div className="rf-metric"><dt className="rf-sub">仓位</dt><dd><b>{OWNER_SLOTS.length} 仓 · {OWNER_LINES.length} 只</b></dd></div>
     </dl>
+    {ready && !!book.days && book.days < 250 && <p className="rf-sub">只记了 {book.days} 个交易日，看不出好坏。</p>}
     <Link className="rf-link" to="/invest/my-plan">查看持仓<ChevronRight size={15} aria-hidden="true"/></Link>
   </section>
 }

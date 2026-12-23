@@ -36,6 +36,25 @@ describe('oddsFromScenarios', () => {
   })
 })
 
+describe('现价不低于基准价', () => {
+  it('只有这一种算不出带 aboveBase；现价不高于悲观价、缺价、倒挂都不带', () => {
+    expect(oddsFromScenarios(150, 100, 150)).toMatchObject({ ok: false, aboveBase: true })
+    expect(oddsFromScenarios(180, 100, 150)).toMatchObject({ ok: false, aboveBase: true })
+    for (const o of [oddsFromScenarios(90, 100, 150), oddsFromScenarios(null, 100, 150), oddsFromScenarios(120, 150, 100)]) {
+      expect(o.ok).toBe(false)
+      expect(o).not.toHaveProperty('aboveBase')
+    }
+  })
+  it('建议上限为 0、单独一种状态，手填赔率不算；别的算不出仍按硬上限', () => {
+    const { rows } = sizePositions([
+      row({ code: 'A', weight: 0.04, b: 9, p: 0.9, aboveBase: true }),
+      row({ code: 'B', weight: 0.04 }),
+    ], { themeCap: 1, portfolioCap: 1 })
+    expect(rows[0]).toMatchObject({ suggested: 0, halfKelly: null, status: 'above-base' })
+    expect(rows[1]).toMatchObject({ suggested: 0.05, status: 'within' })
+  })
+})
+
 describe('kellyFraction', () => {
   it('f* = p − (1−p)/b', () => {
     expect(kellyFraction(0.6, 1)).toBeCloseTo(0.2, 12)

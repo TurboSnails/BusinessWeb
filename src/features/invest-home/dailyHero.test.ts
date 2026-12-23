@@ -1,24 +1,32 @@
 import { describe, expect, it } from 'vitest'
 import { MID_MONTH_NOTE, OFFSET_TITLE, PENDING_TEXT, type MonthEnd } from '../invest-desk/decisionMonthEnd'
-import { dailyHero, dailyVerdict, triggerPosition, type DailyRules, type Task } from './dailyHero'
+import { TIER_SCOPE, dailyHero, dailyVerdict, triggerPosition, type DailyRules, type Task } from './dailyHero'
 
-const plan = { guidance: null, tier: '偏进攻', share: 85, target: 85, date: '2026-11-30', unchanged: true, review: '2026-12-31' }
+const plan = { guidance: null, tier: '偏进攻', share: 85, target: 85, previous: 85, date: '2026-11-30', unchanged: true, review: '2026-12-31' }
 const steady: MonthEnd = { status: 'steady', asOf: '2026-12-21', remaining: 7, offset: null }
 const line = { close: 7349.2, threshold: 7767.5, remaining: 7 }
 const change: MonthEnd = { status: 'change', direction: 'down', from: 'lean-offense', to: 'neutral', asOf: '2026-12-21', remaining: 7, condition: '条件。', line }
 const rules = (over: Partial<DailyRules> = {}): DailyRules => ({ loading: false, plan, monthEnd: steady, cap: 100, signals: [], ...over })
 const task = (tone: Task['tone'], title: string, kind?: Task['kind']): Task => ({ title, note: title + '说明。', to: '/x', tone, kind })
-const monthTask = task('watch', '月底可能从 85% 调到 70%', 'month-end')
+const monthTask = task('info', '月底可能从 85% 调到 70%', 'month-end')
 const run = (tasks: Task[], r = rules(), checking = false) => dailyHero({ tasks, checking, nextReview: '2026-12-31', rules: r })
 const text = (h: ReturnType<typeof run>) => [h.lead, h.title, ...h.body, h.official, ...h.notes].join('|')
 
 describe('深色块放哪件事', () => {
-  it('月底换档：条件、对照目标、位置图、正式档位和截至日期都在，另外留意不再重复', () => {
+  it('月底可能换档：先说今天不用操作和哪天再看，条件、位置图、正式档位和截至日期都在，另外留意不再重复', () => {
     const hero = run([monthTask, task('info', '添加关注公司')], rules({ monthEnd: change }))
-    expect(hero).toMatchObject({ state: 'task', title: monthTask.title, body: ['条件。定档后只调规则③那 40%，个股不跟着动。'], line })
+    expect(hero).toMatchObject({ state: 'wait', title: '今天不用操作', lead: '下次看：12 月 31 日美股收盘后', body: [`${monthTask.title}。${TIER_SCOPE}`, '条件。'], line })
+    expect(text(hero)).not.toContain('要先处理')
     expect(hero.official).toBe('正式档位：偏进攻，目标 85%（美股上限 100% × 档位比例 85%）· 2026-11-30 正式定档 · 下次复核 2026-12-31')
     expect(hero.notes.join('')).toBe(`截至 2026-12-21 收盘。${MID_MONTH_NOTE}未设置上限时按 100% 计算。`)
     expect(hero.rest.map(t => t.title)).toEqual(['添加关注公司'])
+  })
+
+  it('资料不全时不说「今天不用操作」，月底换档留在另外留意', () => {
+    const hero = run([task('unknown', '行情缺失'), monthTask], rules({ monthEnd: change }))
+    expect(hero.state).toBe('gap')
+    expect(text(hero)).not.toContain('今天不用操作')
+    expect(hero.rest.map(t => t.title)).toEqual([monthTask.title])
   })
 
   it('没有触发线数据不画图', () => {
@@ -28,9 +36,9 @@ describe('深色块放哪件事', () => {
   it('超限优先：深色块放超限，月底换档完整留在另外留意，正式档位仍在', () => {
     const hero = run([task('risk', '持仓超限'), monthTask], rules({ monthEnd: change }))
     expect(hero).toMatchObject({ title: '持仓超限', line: null, link: { to: '/x' } })
-    expect(hero.lead).toContain('2 件事')
+    expect(hero.lead).toContain('1 件事')
     expect(hero.official).toContain('目标 85%')
-    expect(hero.rest).toMatchObject([{ title: monthTask.title, note: monthTask.note + '定档后只调规则③那 40%，个股不跟着动。' }])
+    expect(hero.rest).toMatchObject([{ title: monthTask.title, note: monthTask.note + TIER_SCOPE }])
   })
 
   it('其他待办优先且月底没有变化时，月底状态写在正式档位下面', () => {

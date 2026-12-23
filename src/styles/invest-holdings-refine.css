@@ -101,6 +101,7 @@
 .hf-seat__name strong { font-size: 15px; }
 .hf-seat small { display: block; color: var(--rf-text-small); font-size: 12.5px; font-weight: 400; }
 .hf-seat__weight span { white-space: nowrap; }
+.hf .hf-account { margin: 0 0 10px; }
 .hf-seat__day, .hf-seat__total { text-align: right; }
 .hf-seat__total .rf-pill { display: block; width: max-content; margin: 2px 0 0 auto; }
 .hf-weight { display: block; width: 100%; height: 14px; }

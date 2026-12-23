@@ -1,7 +1,8 @@
 import { render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, expect, it, vi } from 'vitest'
-import { OWNER_ENTRY, ownerPlanDocument } from '../ownerPortfolio'
+import { OWNER_CAPITAL_USD, OWNER_ENTRY, ownerPlanDocument } from '../ownerPortfolio'
+import { OWNER_RESCORE } from '../ownerRescore'
 import { ownerMarks } from '../ownerMarks'
 import { ModelTrackingView } from './ModelTrackingView'
 
@@ -26,5 +27,17 @@ it('还没有建仓后的报价时照实说明，不给对比和回撤数字', (
   const hero = screen.getByTestId('ip-kpis')
   expect(hero.textContent).toContain('还没有建仓后的报价，市值按建仓价暂计。')
   expect(hero.textContent).toContain('对比 QQQ—')
-  expect(hero.textContent).toContain('最大回撤—')
+  expect(hero.textContent).not.toContain('最大回撤')
+  expect(hero.textContent).not.toContain('看不出好坏')
+})
+
+it('记录不满一年：显示历史最坏一次大跌约亏多少，真实回撤只在口径里，并写明只记了几天', () => {
+  show(quoted())
+  const worst = OWNER_RESCORE.crises.reduce((a, b) => (b.mdd < a.mdd ? b : a))
+  const cell = screen.getByTestId('ip-worst').textContent
+  expect(cell).toContain(`$${(Math.round(OWNER_CAPITAL_USD * -worst.mdd / 10000) * 100).toLocaleString('en-US')}`)
+  expect(cell).toContain(`−${Math.abs(worst.mdd).toFixed(1)}%`)
+  expect(cell).toContain('按历史估算')
+  expect(screen.getByTestId('ip-young').textContent).toMatch(/^只记了 \d+ 个交易日，看不出好坏$/)
+  expect(screen.getByTestId('ip-real-drawdown').textContent).toContain('最多回落')
 })

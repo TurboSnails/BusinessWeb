@@ -1,15 +1,19 @@
 // 每日页的作者模拟组合：持仓、盈亏与占比沿用「我的持仓」的计算，这里只按仓位汇总并整理成待核对事项。
 import { dayDiff, nyClock } from '../combined-strategy/qqqRisk'
 import { MID_MONTH_NOTE, monthEndHeadline, OFFSET_TITLE, type MonthEnd } from '../invest-desk/decisionMonthEnd'
+import { comoveOver } from '../investment-plan/comove'
 import { latestReport } from '../investment-plan/components/OwnerBooksSectionReport'
 import { TIER_TARGET_PCT } from '../investment-plan/ownerKelly'
 import type { OwnerMarks } from '../investment-plan/ownerMarks'
 import { OWNER_LINES, OWNER_SLOTS, ownerPlanDocument } from '../investment-plan/ownerPortfolio'
 import { sumProfit, withProfit, type ProfitRow } from '../investment-plan/ownerProfit'
+import { exitMissing, OWNER_THESES } from '../investment-plan/ownerTheses'
 import { daysUntil, type OwnerValuationFile } from '../investment-plan/ownerValuation'
+import { THESIS_CHECKS, thesisConcerns } from '../investment-plan/thesisChecks'
 import { buildHoldingRows, computeTracking, trackInputs } from '../investment-plan/tracking'
 import type { EarningsTrackFile } from '../research-hub/earningsTrack'
-import type { Task } from './dailyHero'
+import { OWNER_PLAN_STARTED } from '../investment-plan/ownerPlan'
+import type { DailyRules, Task } from './dailyHero'
 
 /** 单个仓位上限（%）：与加仓前检查清单同一条，即第一档目标 */
 export const SEAT_CAP_PCT = TIER_TARGET_PCT[1]
@@ -22,6 +26,8 @@ const STALE_DAYS = 5
 export const EARNINGS_WINDOW = 14
 /** 披露后这么多天内列为待核对 */
 const REVIEW_DAYS = 7
+/** 正式换档后提示多少个自然日 */
+const TIER_NOTICE_DAYS = 10
 
 export type Seat = { label: string; codes: string[]; target: number; actual: number; drift: number }
 export type OwnerBook = {
@@ -32,6 +38,8 @@ export type OwnerBook = {
   /** 按偏离绝对值从大到小；行情缺失时为空 */
   seats: Seat[]
   over: Seat[]
+  /** 建仓以来记了几个交易日；满一年后不再提示 */
+  days?: number
 }
 
 function seatsOf(holdings: ProfitRow[]): Seat[] {
@@ -59,7 +67,7 @@ export function ownerBook(marks: OwnerMarks | undefined, now = new Date()): Owne
   return {
     status: dayDiff(marks.asOf.slice(0, 10), nyClock(now).date) > STALE_DAYS ? 'stale' : 'ready', label: marks.label,
     daily: sumProfit(holdings, 'daily'), cumulative: sumProfit(holdings, 'cumulative'),
-    seats, over: overCap(seats),
+    seats, over: overCap(seats), days: new Set(marks.book.SPY?.dates).size,
   }
 }
 
@@ -96,21 +104,47 @@ export function recentReports(file: EarningsTrackFile | null | undefined, today:
 export const signed = (n: number) => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n).toFixed(2)
 export const driftText = (seat: Seat) => `${seat.actual.toFixed(2)}% / 目标 ${seat.target}%，偏离 ${signed(seat.drift)} 个百分点`
 
-export function ownerTasks({ book, calendar, reports, monthEnd, cap = 100, trackFailed = false, noPlan = false }: {
+/** 先不加仓的持仓合成一条：认错条件碰到或说不清的，加上没写退出办法的波段；说法相同的并在一起 */
+export function holdOffTask(): Task | null {
+  const groups = new Map<string, string[]>()
+  const add = (name: string, text: string) => groups.set(text, [...groups.get(text) ?? [], name])
+  const concerns = thesisConcerns()
+  // 首页只说大类，每家的具体数字点进去看
+  for (const { name, text } of concerns) add(name, text.startsWith('已经碰到') ? '已经碰到认错条件' : text.startsWith('认错条件没写数字') ? '认错条件没写数字，判断不了' : '最近的数字说不清算不算出错')
+  const noExit = OWNER_LINES.filter(l => exitMissing(OWNER_THESES[l.code]))
+  for (const { name } of noExit) add(name, '还没写退出价和到期日')
+  const count = concerns.length + noExit.length
+  if (!count) return null
+  return {
+    title: `先不加仓 · ${count} 只持仓`, note: [...groups].map(([text, names]) => `${names.join('、')}：${text}。`).join('') + '不用因此卖出。',
+    to: '/invest/my-plan#ip-owner-books-title', tone: THESIS_CHECKS.some(c => c.verdict === 'hit') ? 'watch' : 'info',
+  }
+}
+
+export function ownerTasks({ book, calendar, reports, monthEnd, cap = 100, trackFailed = false, noPlan = false, plan = null, day, holdOff = null }: {
   book: OwnerBook; calendar: Calendar; reports: Report[]; monthEnd: MonthEnd | null; cap?: number
   /** 已披露财报读取失败 */
   trackFailed?: boolean
   /** 正式档位缺失或过期 */
   noPlan?: boolean
+  /** 当前正式档位与今天的日期，用来提示刚换过档 */
+  plan?: DailyRules['plan']; day?: string
+  /** holdOffTask() 的结果 */
+  holdOff?: Task | null
 }): Task[] {
   const seats = '/invest/my-plan#ip-holdings-title'
   const basis = '/invest/my-plan#ip-owner-books-title'
   const tasks: Task[] = []
   if (monthEnd?.status === 'change') tasks.push({
-    title: monthEndHeadline(monthEnd, cap), note: `截至 ${monthEnd.asOf} 收盘：${monthEnd.condition}${MID_MONTH_NOTE}`, to: '/invest/strategy', tone: 'watch', kind: 'month-end',
+    title: monthEndHeadline(monthEnd, cap), note: `截至 ${monthEnd.asOf} 收盘：${monthEnd.condition}${MID_MONTH_NOTE}`, to: '/invest/strategy', tone: 'info', kind: 'month-end',
   })
   if (monthEnd?.status === 'steady' && monthEnd.offset) tasks.push({
     title: OFFSET_TITLE, note: `截至 ${monthEnd.asOf} 收盘：${monthEnd.offset}`, to: '/invest/strategy', tone: 'info', kind: 'offset',
+  })
+  // 真正要动手的是定档以后：换过档就提示几天，否则月底一过这件事就从页面上消失了
+  if (plan && day && !plan.unchanged && plan.previous !== null && daysUntil(day, plan.date) <= TIER_NOTICE_DAYS) tasks.push({
+    title: `规则③的股票比例已从 ${plan.previous}% 改为 ${plan.target}%`, note: `${plan.date} 正式定档。${OWNER_PLAN_STARTED ? '只调规则③那部分钱，个股和一直持有的标普不动。' : '这部分还没开始买，不用操作，以后买的时候按新比例。'}`,
+    to: '/invest/my-rules', tone: OWNER_PLAN_STARTED ? 'watch' : 'info',
   })
   // 正式档位本身缺失时只列下面那一条
   if (monthEnd?.status === 'unknown' && !noPlan) tasks.push({
@@ -135,7 +169,12 @@ export function ownerTasks({ book, calendar, reports, monthEnd, cap = 100, track
     if (drifted.length) tasks.push({
       title: `模拟组合 · ${drifted.length} 个仓位偏离目标较多`, note: `${drifted[0].label} ${driftText(drifted[0])}`, to: seats, tone: 'watch',
     })
+    const together = comoveOver(book.seats)
+    if (together) tasks.push({
+      title: `${together.label}合计 ${together.total.toFixed(1)}%，先不再加`, note: `这两类会一起跌，合计超过 ${together.limit}% 就不再加，不用因此卖出。`, to: '/invest/my-plan#ip-themes-title', tone: 'info',
+    })
   }
+  if (holdOff) tasks.push(holdOff)
   const due = reports.filter(r => r.days <= REVIEW_DAYS)
   if (reports.length) tasks.push({
     title: `财报后核对 · ${reports.length} 家`, note: `${reports.map(r => `${r.name} ${r.date}`).join('、')} 已披露，对照「什么情况说明我错了」。`, to: basis, tone: due.length ? 'watch' : 'info',

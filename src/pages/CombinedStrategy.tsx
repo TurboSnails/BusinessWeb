@@ -10,7 +10,7 @@ import '../styles/combined-strategy.css'
 import '../styles/market-radar.css'
 
 export const COMBINED_STRATEGY_LEAD =
-  '美股仓位按月末宏观攻守定档，月中信号只作观察。研究方案尚未纳入现行规则。'
+  '本页的股票比例只用在规则③那部分钱上，个股和一直持有的标普不动。月末定档，月中只观察。'
 
 export const COMBINED_STRATEGY_FOOTER =
   '规则先验设定并公开回测；验证期只作报告、不参与挑选。读数来自公开数据源。描述风险状态与仓位档位，不构成买卖建议。'
@@ -43,6 +43,7 @@ export default function CombinedStrategy(): JSX.Element {
         <LeadText className="cs-head__lead" data-testid="cs-head-lead">
           {COMBINED_STRATEGY_LEAD}
         </LeadText>
+        <p className="cs-head__lead"><Link to="/invest/my-rules#ip-owner-plan-title">看整笔钱怎么分 →</Link></p>
       </header>
 
       <StrategyView state={state} onRetry={retry} />

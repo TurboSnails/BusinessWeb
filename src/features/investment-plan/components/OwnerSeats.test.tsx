@@ -33,7 +33,11 @@ it('九个仓位分组，候选与观察名单独立，披露手动覆盖和整�
   expect(seats[0].textContent).toContain('AVGO $9,600 · MRVL $6,400')
   expect(seats[2].textContent).toContain('第二档目标 10%TSM预算 $16,000')
   expect(document.body.textContent).not.toMatch(/主题参考上限|主题约束|主题限额/)
-  expect(seats[1].textContent).toMatch(/第一档目标 15%.*模型值 0.0%/)
+  expect(seats[1].textContent).toMatch(/第一档目标 15%.*第一档是作者手动给的.*算出来是 0.0%/)
+  // 不点开也能看到的两条提醒，只出现在该出现的仓位
+  expect(seats[1].querySelector('summary')!.textContent).toContain('作者手动给的，公式算出来是 0，证据最弱')
+  expect(seats[7].querySelector('summary')!.textContent).toContain('还没写退出价和到期日，补齐前不加仓')
+  expect(screen.getAllByText(/作者手动给的，公式|补齐前不加仓/)).toHaveLength(2)
   expect(seats[5].textContent).toContain('GOOG 55%MSFT 45%预算 $11,200')
   expect(seats[5].textContent).toContain('GOOG $6,160 · MSFT $5,040')
   expect(seats[5].textContent).not.toContain('$5,040.00')

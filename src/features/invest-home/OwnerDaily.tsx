@@ -69,10 +69,10 @@ export function OwnerDaily({ book, calendar, reports, plan, loading = false }: {
     </section>
     <section className="rf-panel rf-panel--pad" aria-label="本月规则">
       <div className="rf-panel__head"><ListChecks className="rf-icon" aria-hidden="true"/><h2>本月规则</h2></div>
-      <div className="dr-rule"><h3>①美股股票比例</h3><p>{plan
-        ? `本月按正式档 ${plan.target}% 执行，月中不调${plan.review ? `，${plan.review} 复核` : ''}。`
+      <div className="dr-rule"><h3>①③美股股票比例</h3><p>{plan
+        ? `规则③那部分钱里，股票放 ${plan.target}%，月中不调${plan.review ? `，${plan.review} 收盘后再看` : ''}。个股不跟着动。`
         : loading ? '核对正式档位中…' : '正式档位暂缺，先不判断。'}</p></div>
-      <div className="dr-rule"><h3>②可转债双低　③管理期货 / 谷底回补　④A 股 ETF 择时</h3><p>仅观察，未建仓，模拟组合本月没有对应动作。</p></div>
+      <div className="dr-rule"><h3>②可转债双低　④A 股 ETF 择时</h3><p>规则②③④都还没开始买，本月不用操作。</p></div>
       <div className="dr-rule"><h3>未来 {EARNINGS_WINDOW} 天财报</h3><Earnings calendar={calendar}/></div>
       {reports.length > 0 && <div className="dr-rule"><h3>最近已披露</h3>
         <ul>{reports.map(r => <ReportRow key={r.code} report={r}/>)}</ul>

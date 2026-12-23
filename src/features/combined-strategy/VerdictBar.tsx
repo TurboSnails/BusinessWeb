@@ -64,7 +64,7 @@ export default function VerdictBar({ stage, hideStage = false, fetcher, today }:
   const holdPct = executable.holdShare != null ? Math.round(cap * executable.holdShare) : null
   const compact = [
     `综合策略：${tierLabel(holdTier)}`,
-    holdPct != null ? `美股仓位约 ${holdPct}%` : null,
+    holdPct != null ? `规则③里股票约 ${holdPct}%` : null,
     freshness.stale ? '定档未更新' : null,
   ].filter(Boolean).join(' · ')
 

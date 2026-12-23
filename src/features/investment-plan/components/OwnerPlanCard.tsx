@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom'
 import { TableWrap } from '../../../components/ui'
 import { pp } from '../../strategy-lab/data/objective-rescore'
 import { OWNER_PLAN, OWNER_PLAN_AS_OF, PLAN_WINDOWS, planPass, refillSplit } from '../ownerPlan'
-import type { useRuleReadings } from './OwnerRulesCard'
+import { refillGap, type useRuleReadings } from './OwnerRulesCard'
 
 const level = ([cagr, mdd]: readonly [number, number]): string => `${cagr.toFixed(2)}% / −${Math.abs(mdd).toFixed(1)}%`
 const gap = (d: readonly [number, number]): string => `${pp(d[0])} / ${pp(d[1]).slice(0, -1)} ${planPass(d) ? '过' : '不过'}`
@@ -12,9 +12,10 @@ const gap = (d: readonly [number, number]): string => `${pp(d[0])} / ${pp(d[1]).
 export function OwnerPlanCard({ readings }: { readings: Pick<ReturnType<typeof useRuleReadings>, 'signals' | 'refill' | 'broad'> }): JSX.Element {
   const { signals, refill, broad } = readings
   const stale = (id: string): boolean => signals.find(s => s.id === id)?.tone === 'muted'
+  const gapText = refill?.next ? refillGap(refill) : null
   const now: Record<string, string> = {
     'us-hold': '标普 500 40%',
-    'us-refill': refill?.next && !stale('rule-refill') ? `${refill.next.t.slice(0, 4)} 年 ${Number(refill.next.t.slice(5, 7))} 月：${refillSplit(refill.next.R2)}` : '等本月读数',
+    'us-refill': gapText ? `${gapText}：${refillSplit(refill!.next!.R2)}` : refill?.next && !stale('rule-refill') ? `${refill.next.t.slice(0, 4)} 年 ${Number(refill.next.t.slice(5, 7))} 月：${refillSplit(refill.next.R2)}` : '等本月读数',
     cbond: '按最近一次月末名单',
     'cn-lowvol': '512890 5%',
     'cn-broad': broad && !stale('rule-broad') ? `${broad.asOf}：${broad.items.length} 只里规则持有 ${broad.items.filter(i => i.holding).length} 只` : '等最新信号',

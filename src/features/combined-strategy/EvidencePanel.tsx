@@ -1,3 +1,4 @@
+import { SINGLE_RULE_NOTE } from './labels'
 import React, { useState } from 'react'
 import CapComparisonTable from '../macro-posture/composite/CapComparisonTable'
 import { CAGR_GUARD_PP, CAP_ROWS, SPX_HOLD, WORST_DRAWDOWN, pct1, worstDrawdownText } from '../macro-posture/composite/capComparison'
@@ -58,6 +59,7 @@ export default function EvidencePanel({ data }: { data: CombinedStrategyFile }):
       <p className="cs-lead" data-testid="cs-evidence-summary">
         现行规则按 100% 上限回测，最深一次 {pct1(WORST_DRAWDOWN.maxDd)}，一直持有标普是 {pct1(SPX_HOLD.maxDd)}。
         年化收益低于标普。历史样本复核的可信度为「{V22_RELIABILITY.rating}」。
+        <strong>{SINGLE_RULE_NOTE}</strong>
       </p>
 
       {full ? (

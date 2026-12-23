@@ -105,6 +105,8 @@ export function officialPlan(file: CombinedStrategyFile, posture: PostureSnapsho
     guidance: heat && typeof action === 'string' && action ? { label: HEAT_LABEL[heat], action } : null,
     tier: TIER_LABEL[official.tier], share: Math.round(100 * share), target: Math.round(cap * share),
     date: prior.date, unchanged: official.previousTier === official.tier,
+    previous: official.previousTier && Object.hasOwn(TIER_EQUITY_SHARE, official.previousTier)
+      ? Math.round(cap * TIER_EQUITY_SHARE[official.previousTier]) : null,
     review: isCalendarDate(nextReview) && nextReview >= today ? nextReview : null,
   }
 }

@@ -3,7 +3,10 @@
 // 所有比例都是 0~1 的小数（占整个组合，含现金）。
 
 /** 赔率 b 的来源结果：ok 时 b > 0；否则写明为什么算不出 */
-export type Odds = { ok: true; b: number } | { ok: false; reason: string }
+export type Odds = { ok: true; b: number } | { ok: false; reason: string; aboveBase?: true }
+
+/** 现价不低于基准价：按站内估值已经没有上涨空间，只限制加仓，不要求卖出 */
+export const ABOVE_BASE = '已经比估的正常价贵，不加仓'
 
 /**
  * 把研究页三情景压成两种结果算赔率：涨到基准情景价算「赢」，跌到悲观情景价算「输」。
@@ -14,7 +17,7 @@ export function oddsFromScenarios(price: number | null | undefined, bear: number
   if (!ok(price)) return { ok: false, reason: '没有现价' }
   if (!ok(bear) || !ok(base)) return { ok: false, reason: '研究页没有悲观或基准情景价' }
   if (bear >= base) return { ok: false, reason: '悲观情景价不低于基准情景价' }
-  if (price >= base) return { ok: false, reason: '现价已不低于基准情景价' }
+  if (price >= base) return { ok: false, reason: '现价已不低于基准情景价', aboveBase: true }
   if (price <= bear) return { ok: false, reason: '现价已不高于悲观情景价' }
   return { ok: true, b: (base - price) / (price - bear) }
 }
@@ -39,6 +42,8 @@ export type SizingInput = {
   b: number | null
   /** 胜率（主观判断）0~1 */
   p: number
+  /** 现价不低于基准价：建议上限固定为 0，手填的赔率也不算 */
+  aboveBase?: boolean
 }
 
 export type SizingRow = SizingInput & {
@@ -48,10 +53,10 @@ export type SizingRow = SizingInput & {
   themeCap: number
   /** 单只硬上限 = min(档位目标, 主题分摊)，再按组合上限同比例缩小 */
   hardCap: number
-  /** 建议上限 = min(半凯利, 硬上限)；没有赔率时只按硬上限 */
+  /** 建议上限 = min(半凯利, 硬上限)；没有赔率时只按硬上限；现价不低于基准价时为 0 */
   suggested: number
-  /** 当前占比高于建议上限 → over；不知道当前占比 → null */
-  status: 'over' | 'within' | null
+  /** 现价不低于基准价 → above-base；当前占比高于建议上限 → over；不知道当前占比 → null */
+  status: 'above-base' | 'over' | 'within' | null
 }
 
 export type SizingResult = {
@@ -92,11 +97,11 @@ export function sizePositions(inputs: readonly SizingInput[], opts: { themeCap?:
   const capSum = pre.reduce((s, v) => s + v, 0)
   const scale = opts.portfolioCap != null && capSum > opts.portfolioCap && capSum > 0 ? opts.portfolioCap / capSum : 1
   const rows = inputs.map((r, i): SizingRow => {
-    const fullKelly = r.b == null ? null : kellyFraction(r.p, r.b)
+    const fullKelly = r.b == null || r.aboveBase ? null : kellyFraction(r.p, r.b)
     const halfKelly = fullKelly == null ? null : fullKelly / 2
     const hardCap = pre[i] * scale
-    const suggested = halfKelly == null ? hardCap : Math.min(halfKelly, hardCap)
-    const status = r.weight == null ? null : r.weight > suggested + TOLERANCE ? 'over' : 'within'
+    const suggested = r.aboveBase ? 0 : halfKelly == null ? hardCap : Math.min(halfKelly, hardCap)
+    const status = r.aboveBase ? 'above-base' : r.weight == null ? null : r.weight > suggested + TOLERANCE ? 'over' : 'within'
     return { ...r, fullKelly, halfKelly, themeCap: shares[i], hardCap, suggested, status }
   })
   return { rows, portfolioCap: opts.portfolioCap, capSum, scale }

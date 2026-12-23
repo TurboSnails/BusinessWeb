@@ -3,6 +3,8 @@ import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-li
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { THEME_CAPS_KEY } from '../themeCaps'
 import { createEmptyPlan, type Allocation, type PlanDocument, type ResearchPosition } from '../types'
+import { ownerMarks } from '../ownerMarks'
+import { OWNER_ENTRY, OWNER_LINES, ownerPlanDocument } from '../ownerPortfolio'
 import { ThemeRiskView } from './ThemeRiskView'
 
 // 虚构价格：ZZLO 每天 ±0.5%（低波动），ZZHI 每天 ±5%（超高）；ZZNA 不在价格清单里
@@ -111,6 +113,27 @@ describe('ThemeRiskView', () => {
     fireEvent.blur(input)
     expect(screen.getByTestId('ip-theme-成长').className).not.toContain('is-over')
     expect(JSON.parse(localStorage.getItem(THEME_CAPS_KEY)!)).toEqual({})
+    await waitFor(() => expect(screen.queryByText('载入中…')).toBeNull())
+  })
+
+  it('作者持仓：AI 芯片和 AI 云合并显示，并跟 40% 比；本机计划不显示', async () => {
+    // 把芯片股的现价翻倍，合计一定过线；期望值在这里另算
+    const chips = OWNER_LINES.filter(l => l.theme === 'AI趋势·芯片').map(l => l.code)
+    const cloud = OWNER_LINES.filter(l => l.theme === 'AI趋势·云').map(l => l.code)
+    const entry: Record<string, number> = OWNER_ENTRY.prices
+    const prices = Object.fromEntries(Object.entries(entry).map(([c, p]) => [c, chips.includes(c) ? p * 2 : p]))
+    const marks = ownerMarks(OWNER_ENTRY, {}, { asOf: '2026-12-17 10:00:00', prices, previousClose: OWNER_ENTRY.prices })
+    const { unmount } = render(<ThemeRiskView marks={marks} doc={ownerPlanDocument()} allowThemeCaps={false} currency="USD" />)
+    const value = (codes: string[]) => OWNER_LINES.filter(l => codes.includes(l.code)).reduce((s, l) => s + Number(l.shares) * prices[l.code], 0)
+    const all = value(OWNER_LINES.map(l => l.code))
+    const invested = OWNER_LINES.reduce((s, l) => s + Number(l.shares) * entry[l.code], 0)
+    const share = value([...chips, ...cloud]) / (160000 - invested + all) * 100
+    const text = screen.getByTestId('ip-comove').textContent!
+    expect(Math.abs(Number(text.match(/合起来占 ([\d.]+)%/)![1]) - share)).toBeLessThan(0.11)
+    expect(text).toContain('已经超过 40% 这条线，先不再加；不用因此卖出')
+    unmount()
+    render(<ThemeRiskView doc={doc([r('a', 'ZZLO', ['AI趋势·芯片'], '1000.00', 'ZZLO'), r('b', 'ZZHI', ['AI趋势·云'], '2000.00', 'ZZHI')])} />)
+    expect(screen.queryByTestId('ip-comove')).toBeNull()
     await waitFor(() => expect(screen.queryByText('载入中…')).toBeNull())
   })
 })

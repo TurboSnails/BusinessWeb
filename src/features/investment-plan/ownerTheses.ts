@@ -11,6 +11,8 @@ export type OwnerThesis = {
   thesis: string
   /** 长线：什么情况说明我错了；波段：退出规则 */
   check: string
+  /** 波段才有：买入前写好的退出价和到期日。没写就不填，页面会提示 */
+  exit?: { price: string; due: string }
 }
 
 export const OWNER_THESES: Readonly<Record<string, OwnerThesis>> = {
@@ -56,7 +58,7 @@ export const OWNER_THESES: Readonly<Record<string, OwnerThesis>> = {
   },
   AXP: {
     book: 'long',
-    thesis: '高收入客户的消费支付网络，年费和消费额双驱动，是组合里的防守仓。',
+    thesis: '高收入客户的消费支付网络，年费和消费额双驱动。比组合里其他股票稳一些，但大跌时也会跟着跌。',
     check: '持卡人消费额同比增速连续两个季度低于 5%，或核销率明显上升。',
   },
   RKLB: {
@@ -65,6 +67,10 @@ export const OWNER_THESES: Readonly<Record<string, OwnerThesis>> = {
     check: 'Neutron 首飞或复用再推迟一年以上，或发射业务毛利率转负。',
   },
 }
+
+export const EXIT_MISSING = '还没写退出价和到期日，补齐前不加仓'
+/** 波段没写齐退出价和到期日 */
+export const exitMissing = (t: OwnerThesis | undefined): boolean => t?.book === 'swing' && !(t.exit?.price && t.exit.due)
 
 /** 按目标比例汇总两本账（占本金，%） */
 export function bookTotals(lines: readonly { code: string; target: number }[], theses = OWNER_THESES): Record<OwnerBook, number> {

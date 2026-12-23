@@ -5,6 +5,7 @@ import type { OwnerMarks } from '../ownerMarks'
 import React, { useMemo, useState } from 'react'
 import { cnyPer } from '../../../utils/fx'
 import { basisCounts, buildSlices, CASH_SLICE, COMPOSITION_VIEWS, OTHER_SLICE, valueRows, type CompositionView, type PriceInfo, type Slice } from '../composition'
+import { comoveTotals } from '../comove'
 import { bpsToPercent, fenToYuan } from '../money'
 import { parseCapInput, readThemeCaps, writeThemeCaps } from '../themeCaps'
 import { selectThemeView, UNTAGGED } from '../themes'
@@ -175,8 +176,16 @@ export function ThemeRiskView({
   const usdShareOf = new Map(composition.rows.map(r => [r.id, usdTotal > 0 ? Math.round((r.usd / usdTotal) * 10000) : null]))
   const positionShare = (p: (typeof view.positions)[number]): string =>
     usdMode ? pctOf(usdShareOf.get(p.id) ?? null) : p.fen === null ? '没填金额' : pctText(p.bpsOfInvest)
+  // 会一起跌的题材合并看：只对作者持仓（美元口径），本机计划的题材名由用户自己起
+  const together = usdMode ? comoveTotals(lines.map(t => ({ theme: t.tag, share: (t.bpsOfInvest ?? 0) / 100 }))) : []
   const themeTable = (
     <>
+      {together.map(g => (
+        <p key={g.label} className={g.total > g.limit ? 'ip-stress-line is-breached' : 'ip-stress-line'} data-testid="ip-comove">
+          <strong>{g.label}会一起跌，合起来占 {g.total.toFixed(1)}%。</strong>
+          {g.total > g.limit ? `已经超过 ${g.limit}% 这条线，先不再加；不用因此卖出。` : `还没到 ${g.limit}%，到了就不再加。`}
+        </p>
+      ))}
       {overLines.length > 0 && (
         <p className="ip-warn" role="status">
           有 {overLines.length} 个主题超过你设的上限（按占投资资产比较）：
@@ -295,9 +304,10 @@ export function ThemeRiskView({
   const top = composition.slices.theme.filter(s => s.key !== CASH_SLICE && s.key !== OTHER_SLICE).sort((a, b) => b.share - a.share)[0]
   const wild = composition.slices.vol.find(s => s.label === VOL_TIER_LABEL.high)
   const volKnown = Object.values(vol.bySymbol).some(r => r.state === 'ok')
+  const over = together.find(g => g.total > g.limit)
   const note = pricesPending ? '正在载入收盘价…'
     : !top ? '还没有可计算金额的持仓'
-      : `${top.label}占 ${top.pctText}%，${!volKnown ? '波动数据暂缺' : wild ? `${wild.label}波动档占 ${wild.pctText}%` : '没有超高波动的持仓'}`
+      : `${over ? `${over.label}合计 ${over.total.toFixed(1)}%，超过 ${over.limit}%，先不再加；` : `${top.label}占 ${top.pctText}%，`}${!volKnown ? '波动数据暂缺' : wild ? `${wild.label}波动档占 ${wild.pctText}%` : '没有超高波动的持仓'}`
 
   return (
     <OwnerFold id="ip-themes-title" icon={PieChart} title="集中度" note={note} className="ip-themes">

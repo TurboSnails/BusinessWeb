@@ -8,7 +8,8 @@ import { NotebookPen } from 'lucide-react'
 import { TOO_EXPENSIVE, WRONG_EXIT } from '../../plan/decisionLines'
 import { OwnerFold } from './OwnerFold'
 import { OWNER_LINES } from '../ownerPortfolio'
-import { OWNER_BOOK_LABEL, OWNER_THESES, bookTotals } from '../ownerTheses'
+import { EXIT_MISSING, OWNER_BOOK_LABEL, OWNER_THESES, bookTotals, exitMissing } from '../ownerTheses'
+import { needsRecheck, THESIS_CHECKS, THESIS_CHECKS_AS_OF, VERDICT_LABEL } from '../thesisChecks'
 import { daysUntil } from '../ownerValuation'
 import { formatPct, formatValue, type MetricView } from '../../research-hub/earningsTrack'
 import { latestReport, sourceItems, useEarningsTrack, type EarningsTrackState } from './OwnerBooksSectionReport'
@@ -26,11 +27,28 @@ function metricText({ kind, actual, last, surprise }: MetricView): string {
   return `${name}：实际 ${amount(actual.value, actual.currency)}${gap}`
 }
 
-function ReportCell({ code, track }: { code: string; track: EarningsTrackState }) {
-  if (track.status === 'loading') return <span className="ip-muted">读取中</span>
+/** 逐条对照：最近实际值 · 披露日 · 没碰到 / 碰到 / 说不清 / 没有数据 */
+function ThesisChecks({ code, stale }: { code: string; stale: boolean }) {
+  return <>
+    {stale && <strong className="ip-books-line ip-books-stale">有新财报，待重新核对</strong>}
+    {THESIS_CHECKS.filter(c => c.code === code).map(c => (
+      <span key={c.item} className="ip-books-line ip-books-check" data-verdict={c.verdict}>
+        <b>{VERDICT_LABEL[c.verdict]}</b> {c.item}：{c.latest}
+        <a href={c.source} target="_blank" rel="noopener noreferrer">{c.reported} 披露</a>
+      </span>
+    ))}
+  </>
+}
+
+function ReportCell({ code, track, today }: { code: string; track: EarningsTrackState; today: string }) {
   const report = track.status === 'done' ? latestReport(track.file, code) : null
+  const checked = THESIS_CHECKS.some(c => c.code === code)
+  const checks = checked && <ThesisChecks code={code} stale={needsRecheck(code, report?.date ?? null, today)} />
+  if (checked && !report) return checks
+  if (track.status === 'loading') return <span className="ip-muted">读取中</span>
   return (
     <>
+      {checks}
       {report ? (
         <>
           <span className="ip-books-date">最近财报 {report.date} 披露</span>
@@ -38,7 +56,7 @@ function ReportCell({ code, track }: { code: string; track: EarningsTrackState }
           <span className="ip-books-line">{metricText(report.eps)}</span>
         </>
       ) : <span className="ip-muted">{track.status === 'error' ? '财报结果读取失败' : '站内暂无已披露结果'}</span>}
-      <span className="ip-books-line ip-books-source">需人工核对原文：{sourceItems(code)}</span>
+      {!checked && <span className="ip-books-line ip-books-source">需人工核对原文：{sourceItems(code)}</span>}
     </>
   )
 }
@@ -55,13 +73,14 @@ export function OwnerBooksSection({ linkFor, today: todayProp }: { linkFor?: (co
     return ba === bb ? b.target - a.target : ba === 'long' ? -1 : 1
   })
   const missing = OWNER_LINES.filter(l => !OWNER_THESES[l.code]).map(l => l.code)
+  const swingGap = lines.some(l => exitMissing(OWNER_THESES[l.code]))
 
   return (
     <OwnerFold id="ip-owner-books-title" icon={NotebookPen} title="两本账" className="ip-owner-books" testId="ip-owner-books"
       note={`长线 ${count('long')} 只、波段 ${count('swing')} 只，写明买入理由和「什么情况说明我错了」${missing.length ? `；${missing.length} 只还没定` : ''}`}>
       <p data-testid="ip-books-summary">
         长线 {count('long')} 只、目标合计 <strong>{totals.long}%</strong>：不设卖出价，{TOO_EXPENSIVE}，偏离目标太多时再平衡。{WRONG_EXIT}。
-        波段 {count('swing')} 只、合计 <strong>{totals.swing}%</strong>：可以设买卖价，到退出规则就走。
+        波段 {count('swing')} 只、合计 <strong>{totals.swing}%</strong>：可以设买卖价，到退出规则就走{swingGap ? `；现在${EXIT_MISSING}` : ''}。
         每只先定好属于哪本账，不中途换。
       </p>
       <TableWrap label="两本账" className="ip-table-wrap">
@@ -96,10 +115,11 @@ export function OwnerBooksSection({ linkFor, today: todayProp }: { linkFor?: (co
                   <td data-label="买入理由">{t.thesis}</td>
                   <td data-label={t.book === 'long' ? '什么情况说明我错了' : '退出规则'}>
                     {t.check}
-                    {l.kind !== 'silver' && <div className="ip-books-report"><ReportCell code={l.code} track={track} /></div>}
+                    {exitMissing(t) && <strong className="ip-books-line ip-books-stale">{EXIT_MISSING}。</strong>}
+                    {l.kind !== 'silver' && <div className="ip-books-report"><ReportCell code={l.code} track={track} today={today} /></div>}
                   </td>
                   <td data-label="下次复查">
-                    {l.kind === 'silver' ? '按组合检查日复核' : next ? (
+                    {l.kind === 'silver' ? (exitMissing(t) ? '还没定日期' : `到期日 ${t.exit!.due}`) : next ? (
                       <>
                         <span className="ip-books-date">{next}</span>
                         <span className="ip-muted"> 财报后 · {daysUntil(next, today)} 天</span>
@@ -115,7 +135,7 @@ export function OwnerBooksSection({ linkFor, today: todayProp }: { linkFor?: (co
         </table>
       </TableWrap>
       <p className="ip-muted">
-        理由和门槛是草拟的检查点，不是研究结论，作者可以改；每次财报后对照一次。最近财报只列事实，条件是否成立由作者核对原文后判断。{missing.length ? `还没定账本：${missing.join('、')}。` : ''}
+        理由和门槛是草拟的检查点，不是研究结论，作者可以改；每次财报后对照一次。「没碰到、碰到、说不清」是 {THESIS_CHECKS_AS_OF} 按各公司最近一期披露整理的，下次财报后要更新。说不清的先不加仓。{missing.length ? `还没定账本：${missing.join('、')}。` : ''}
         加仓前的检查清单见<Link to="/invest/my-rules#ip-buy-checklist-title">我的策略</Link>。
       </p>
     </OwnerFold>

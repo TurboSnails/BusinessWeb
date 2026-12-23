@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react'
 import { TableWrap } from '../../../components/ui'
 import { loadDataJson } from '../../../utils/dataJson'
 import { BROAD_ETFS, CBOND_COUNT, DOMESTIC_TIERS, PREMIUM_LINE, domesticAmounts, spPremiums, wan, type PremiumReading } from '../ownerPlanDomestic'
-import type { useRuleReadings } from './OwnerRulesCard'
+import { refillGap, type useRuleReadings } from './OwnerRulesCard'
 
 const yuan = (n: number): string => `${Math.round(n).toLocaleString('zh-CN')} 元`
 const line = `${PREMIUM_LINE * 100}%`
@@ -18,7 +18,8 @@ export function OwnerPlanDomestic({ readings, fetcher }: { readings: Pick<Return
     return () => { alive = false }
   }, [fetcher])
   const stale = readings.signals.find(s => s.id === 'rule-refill')?.tone === 'muted'
-  const next = stale ? undefined : readings.refill?.next
+  const gap = readings.refill?.next ? refillGap(readings.refill) : null
+  const next = stale || gap ? undefined : readings.refill?.next
   const a = domesticAmounts(next?.R2.eq ?? 1)
   const month = next ? `${next.t.slice(0, 4)} 年 ${Number(next.t.slice(5, 7))} 月` : ''
   const best = premiums?.[0]
@@ -27,7 +28,7 @@ export function OwnerPlanDomestic({ readings, fetcher }: { readings: Pick<Return
     { id: 'lowvol', when: '开始那天', what: '红利低波 ETF（512890）', amount: yuan(a.lowvol), note: '一次买完，一直持有。' },
     { id: 'cbond', when: '开始那天起，3 天内', what: `可转债双低 ${CBOND_COUNT} 只`, amount: `每只约 ${yuan(a.cbondEach)}，共 ${yuan(a.cbond)}`, note: '用上个月最后一个交易日的名单；1 手 10 张，取最接近的整手。之后每月换一次。' },
     { id: 'hold', when: `标普 ETF 溢价降到 ${line} 以内`, what: '标普 500 ETF，一直持有的部分', amount: yuan(a.hold), note: '从货币基金转出，买当天溢价最低的一只。' },
-    { id: 'refill', when: '同一天', what: '标普 500 ETF，规则③的部分', amount: next ? yuan(a.refillStock) : '等本月读数', note: next ? `按 ${month}的股票比例 ${Math.round(next.R2.eq * 100)}%；买的时候用当月比例。余下 ${wan(a.refillCash)}留在货币基金。` : '按当月股票比例，见下表。' },
+    { id: 'refill', when: '同一天', what: '标普 500 ETF，规则③的部分', amount: next ? yuan(a.refillStock) : gap ? '等新配置' : '等本月读数', note: next ? `按 ${month}的股票比例 ${Math.round(next.R2.eq * 100)}%；买的时候用当月比例。余下 ${wan(a.refillCash)}留在货币基金。` : gap ? `${gap}：股票 ${Math.round(readings.refill!.next!.R2.eq * 100)}%。不按它算金额。` : '按当月股票比例，见下表。' },
     ...BROAD_ETFS.map(e => ({ id: e.code, when: '牛市里出现金叉，下一个交易日', what: `${e.name} ETF（${e.code}）`, amount: yuan(a.broadEach), note: '从货币基金转出；死叉就卖，钱转回去。' })),
   ]
   return (

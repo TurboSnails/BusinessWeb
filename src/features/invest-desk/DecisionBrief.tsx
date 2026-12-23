@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { ArrowUpRight, CircleCheck, CircleHelp, Crosshair, Info, OctagonAlert, TriangleAlert } from 'lucide-react'
 import { loadCombinedStrategyDataset } from '../combined-strategy/load'
 import { beijingToday } from '../combined-strategy/freshness'
+import { SCOPE_NOTE } from '../combined-strategy/labels'
 import { readEquityCap } from '../macro-posture/composite/useEquityCapInput'
 import { marketFocus, officialPlan, signalOf, toneNames, type Tone } from './decision'
 import { headings, type Board } from './model'
@@ -47,7 +48,7 @@ function UsPlan({ posture, refresh }: { posture?: PostureSnapshot | null; refres
         <small>美股上限 {cap}% × {plan.tier}档 {plan.share}%</small>
       </div>
     </div>
-    <small>美股整体目标，非单只 ETF 比例。未设置上限时按 100% 计算。</small>
+    <small>这是规则③那部分钱里的股票比例，{SCOPE_NOTE}未设置上限时按 100% 计算。</small>
     {plan.guidance
       ? <div className="idk-guidance" data-tone={heat}>
           <Signal tone={heat}>市场{plan.guidance.label}</Signal>
@@ -88,7 +89,7 @@ export function DecisionBrief({ boards, posture, refresh }: {
   const us = global || board.market === 'us' || board.market === 'qqq'
   return <section className="idk-decision" aria-label="投资建议">
     <div className="idk-row">
-      <b><Crosshair size={18} aria-hidden="true"/>{us ? '美股目标仓位' : markets[board.market] + ' 投资建议'}</b>
+      <b><Crosshair size={18} aria-hidden="true"/>{us ? '规则③里的股票比例' : markets[board.market] + ' 投资建议'}</b>
       <Link to={us ? '/invest/strategy' : '/invest/my-plan?view=local'}>{us ? '综合策略与上限' : '核对我的计划'} <ArrowUpRight size={14} aria-hidden="true"/></Link>
     </div>
     {us ? <UsPlan posture={posture} refresh={refresh}/> : <>

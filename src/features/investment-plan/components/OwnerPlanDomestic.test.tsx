@@ -1,10 +1,13 @@
 import React from 'react'
 import { cleanup, render, screen, within } from '@testing-library/react'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { DOMESTIC_CAPITAL, DOMESTIC_TIERS, domesticAmounts, spPremiums } from '../ownerPlanDomestic'
 import { OwnerPlanDomestic } from './OwnerPlanDomestic'
+import { OwnerPlanCard } from './OwnerPlanCard'
+import { MemoryRouter } from 'react-router-dom'
 
-afterEach(() => cleanup())
+beforeEach(() => { vi.useFakeTimers({ toFake: ['Date'] }); vi.setSystemTime(new Date('2026-12-24T08:00:00+08:00')) })
+afterEach(() => { cleanup(); vi.useRealTimers() })
 
 const fund = (code: string, close: number | null, iopv: number, tracks = '标普 500', kind = 'etf') => ({ code, name: `基金${code}`, kind, tracks, latest: { date: '2026-12-21', close, iopv } })
 const file = (close: number) => ({ funds: [fund('513500', 2.553, 2.3156), fund('159655', close, 1.7829), fund('513100', 1, 1, '纳斯达克 100'), fund('050025', 1, 1, '标普 500', 'otc'), fund('159612', null, 1.8)] })
@@ -44,5 +47,16 @@ describe('100 万、只在境内买', () => {
     expect(await screen.findByText(/在 3% 以内，可以买/)).toBeTruthy()
     expect(screen.getByText('等本月读数')).toBeTruthy()
     expect(screen.queryByText('340,000 元')).toBeNull()
+  })
+
+  it('跨年过月：纽约 01-04 09:30 还是 12 月配置时，不算金额、写清是上次的', () => {
+    vi.setSystemTime(new Date('2027-01-04T09:30:00-05:00'))
+    render(<OwnerPlanDomestic readings={readings(0.85)} fetcher={fetcher(file(1.8))} />)
+    expect(screen.getByText('等新配置')).toBeTruthy()
+    expect(screen.getByText(/1 月配置还没公布，上次是 12 月的：股票 85%/)).toBeTruthy()
+    expect(screen.queryByText('340,000 元')).toBeNull()
+    cleanup()
+    render(<MemoryRouter><OwnerPlanCard readings={{ ...readings(0.85), broad: null }} /></MemoryRouter>)
+    expect(screen.getByText('1 月配置还没公布，上次是 12 月的：标普 500 34%、DBMF、KMLM 各 3%')).toBeTruthy()
   })
 })

@@ -1,4 +1,5 @@
 // 「我的持仓」顶部的深色重点块：当前市值、当日 / 累计盈亏、走势图、对比 QQQ / SPY、最大回撤、可用现金。
+// 作者持仓的记录不满一年时，回撤数字没有意义，那一格换成「历史上最坏一次大跌重演约亏多少」，真实回撤移到「走势设置与口径」。
 // 走势起点、纵轴写法和口径收在块下面的「走势设置与口径」里。只放算得出来的数字；没有行情或行情过期都写明。
 import React from 'react'
 import { ChevronRight } from 'lucide-react'
@@ -6,7 +7,9 @@ import { dayDiff, nyClock } from '../../combined-strategy/qqqRisk'
 import type { OwnerMarks } from '../ownerMarks'
 import { sumProfit, type Profit, type ProfitRow } from '../ownerProfit'
 import { BENCHMARKS, type TrackingResult } from '../tracking'
+import { OWNER_CAPITAL_USD } from '../ownerPortfolio'
 import { pct, rfTone, usd } from './profitFormat'
+import { ownerWorstReplay } from './StressSection'
 
 export type TrackingOk = Extract<TrackingResult, { state: 'ok' }>
 export type ChartMode = 'usd' | 'index'
@@ -62,6 +65,10 @@ export function HoldingsHero({ marks, holdings, ok, value, recordedTotal, availa
 
   const [whole, cents] = usd(value, marks ? 2 : 0).split('.')
   const period = { amount: gain, rate: totalReturn }
+  // 记录满一年（年化有值）才显示真实回撤；换过走势起点也按建仓以来算
+  const days = marks?.hasMark ? new Set(marks.book.SPY?.dates).size : 0
+  const young = !!marks && s?.portfolio.annualized == null
+  const worst = young ? ownerWorstReplay() : null
 
   return (
     <section aria-labelledby="ip-overview-title" data-testid="ip-kpis" data-waiting={s ? undefined : 'true'}>
@@ -74,7 +81,9 @@ export function HoldingsHero({ marks, holdings, ok, value, recordedTotal, availa
           <div className="hf-hero__gains">
             {marks ? <>
               <div className="rf-metric rf-metric--lg"><Gain label="当日盈亏" amount={signed(daily)} rate={daily} /></div>
-              <div className="rf-metric rf-metric--lg" data-testid="ip-track-summary"><Gain label="累计盈亏" amount={signed(cumulative)} rate={cumulative} /></div>
+              <div className="rf-metric rf-metric--lg" data-testid="ip-track-summary"><Gain label="累计盈亏" amount={signed(cumulative)} rate={cumulative} />
+                {young && days > 0 && <p className="rf-sub" data-testid="ip-young">只记了 {days} 个交易日，看不出好坏</p>}
+              </div>
             </> : (
               <div className="rf-metric rf-metric--lg" data-testid="ip-track-summary">
                 <Gain label="累计收益" amount={signedUsd(gain)} rate={period} />
@@ -99,10 +108,20 @@ export function HoldingsHero({ marks, holdings, ok, value, recordedTotal, availa
               <b>{s ? points(s.portfolio.totalReturn - s.bench[b].totalReturn) : '—'}</b>
             </div>
           ))}
-          <div className="rf-metric">
-            <span className="rf-sub">最大回撤</span>
-            <b>{s ? pct(s.portfolio.drawdown.depth, 2) : '—'}</b>
-          </div>
+          {young ? (
+            <div className="rf-metric" data-testid="ip-worst">
+              <span className="rf-sub">最坏一次大跌重演，约亏</span>
+              {worst ? <>
+                <b>{usd(Math.round(OWNER_CAPITAL_USD * -worst.mdd / 10000) * 100)} <span>（{pct(worst.mdd / 100)}）</span></b>
+                <small className="rf-sub">按历史估算：{worst.label}，本金 {usd(OWNER_CAPITAL_USD)}</small>
+              </> : <><b>—</b><small className="rf-sub">持仓调整过，等重算</small></>}
+            </div>
+          ) : (
+            <div className="rf-metric">
+              <span className="rf-sub">最大回撤</span>
+              <b>{s ? pct(s.portfolio.drawdown.depth, 2) : '—'}</b>
+            </div>
+          )}
           <div className="rf-metric">
             <span className="rf-sub">{marks || reserveLabel ? '可用现金' : '现金占比'}</span>
             <b>{cashShare} · <span>{usd(availableCash, marks ? 2 : 0)}</span></b>
@@ -146,6 +165,7 @@ export function HoldingsHero({ marks, holdings, ok, value, recordedTotal, availa
             {start && (marks ? ' 切换区间不影响当日盈亏和建仓以来的累计盈亏。' : ' 换了起点就是假设同样的份额从那天起持有，和实际建仓不同。')}
           </> : `按建仓时记录的金额：本金 ${usd(recordedTotal, 2)}。`}
         </p>
+        {young && s && <p className="rf-sub" data-testid="ip-real-drawdown">这段记录里，组合从最高点最多回落 {pct(s.portfolio.drawdown.depth, 2)}。时间太短，不代表以后只会跌这么多。</p>}
         <p className="rf-sub">
           {s ? BENCHMARKS.map(b => `${b} ${pct(s.bench[b].totalReturn, 2)}，回撤 ${pct(s.bench[b].drawdown.depth)}`).join('；') : 'QQQ、SPY 按同一天、同样本金买入对比'}。{annual}。
           {securityLabel} {count} 只，{themeCount} 个主题{holdings.some(r => r.cash && r.value) ? ' + 现金' : ''}。

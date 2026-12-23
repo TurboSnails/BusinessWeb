@@ -19,7 +19,7 @@ const LINES: SizingLine[] = [
 const RESEARCH: Record<string, HoldingResearch> = {
   // b = (520 − 400) ÷ (400 − 340) = 2
   MSFT: { scenario: { market: 'us', price: 400, priceDate: '2026-11-27', bear: 340, base: 520 }, lynch: { t: '稳健型', g: 10, rg: 12, pe: 30 } },
-  // 现价高于基准：没有可用情景
+  // 现价高于基准：上限记 0，不给手填
   GOOGL: { scenario: { market: 'us', price: 180, priceDate: '2026-11-27', bear: 100, base: 150 }, lynch: { t: '缓慢增长型', g: -60, rg: 25, pe: 600 } },
   BTC: { scenario: null, lynch: null },
 }
@@ -39,7 +39,7 @@ afterEach(() => {
 })
 
 describe('PositionSizingSection', () => {
-  it('从研究情景算赔率与凯利；没有可用情景的显示原因并可手填赔率', async () => {
+  it('从研究情景算赔率与凯利；没有研究页的可手填赔率', async () => {
     renderIt()
     await waitFor(() => expect(rowOf('MSFT').textContent).toContain('2.00'))
     // p = 50%，b = 2 → 全凯利 25%，半凯利 12.5%；档位 14%（科技合计 23% > 20% → 主题分摊 20 × 14/23 ≈ 12.2%）
@@ -50,15 +50,35 @@ describe('PositionSizingSection', () => {
     expect(msft.textContent).toContain('胜率要高于 33% 凯利才大于 0')
 
     const googl = rowOf('GOOGL')
-    expect(googl.textContent).toContain('没有可用情景')
-    expect(googl.textContent).toContain('现价已不低于基准情景价')
-    expect(googl.textContent).toContain('没有赔率，只按硬上限')
-    fireEvent.change(within(googl).getByRole('spinbutton', { name: 'GOOGL 赔率 b（手填）' }), { target: { value: '3' } })
-    // b = 3，p = 50% → 全凯利 33.3%
-    expect(rowOf('GOOGL').textContent).toContain('33.3%')
-    expect(JSON.parse(localStorage.getItem('ip-position-sizing-v1')!).b).toEqual({ GOOGL: 3 })
+    expect(googl.textContent).toContain('已经比估的正常价贵，不加仓')
+    expect(googl.textContent).toContain('建议上限 0.0%')
+    expect(googl.textContent).not.toContain('只按硬上限')
+    expect(within(googl).queryByRole('spinbutton', { name: /手填/ })).toBeNull()
+    expect(screen.getByTestId('ip-sizing-above-base').textContent).toMatch(/^谷歌：已经比估的正常价贵，不加仓.*不是叫你卖出/)
 
-    expect(rowOf('BTC').textContent).toContain('不是公司，没有研究页情景')
+    const btc = rowOf('BTC')
+    expect(btc.textContent).toContain('不是公司，没有研究页情景')
+    expect(btc.textContent).toContain('没有赔率，只按硬上限')
+    fireEvent.change(within(btc).getByRole('spinbutton', { name: 'BTC 赔率 b（手填）' }), { target: { value: '3' } })
+    // b = 3，p = 50% → 全凯利 33.3%
+    expect(rowOf('BTC').textContent).toContain('33.3%')
+    expect(JSON.parse(localStorage.getItem('ip-position-sizing-v1')!).b).toEqual({ BTC: 3 })
+  })
+
+  it('以前手填过赔率的，现价比正常价贵时也不算数；估值初稿照实标', async () => {
+    localStorage.setItem('ip-position-sizing-v1', JSON.stringify({ p: { GOOGL: 90 }, b: { GOOGL: 9 } }))
+    const research = { ...RESEARCH, MSFT: { ...RESEARCH.MSFT, scenario: { ...RESEARCH.MSFT.scenario!, draft: true } } }
+    render(<MemoryRouter><PositionSizingSection doc={doc} lines={LINES} loadResearch={async () => research} /></MemoryRouter>)
+    await waitFor(() => expect(rowOf('MSFT').textContent).toContain('估值是初稿，还没认证'))
+    expect(rowOf('GOOGL').textContent).toContain('建议上限 0.0%')
+    expect(rowOf('GOOGL').textContent).not.toContain('初稿')
+  })
+
+  it('白银没写退出价和到期日：上限没用满也写明先不加仓', async () => {
+    render(<MemoryRouter><PositionSizingSection doc={doc} lines={[...LINES, { code: 'SLV', name: '白银', theme: '贵金属', label: 'SLV 白银', target: 7 }]} loadResearch={async () => RESEARCH} /></MemoryRouter>)
+    await waitFor(() => expect(rowOf('MSFT').textContent).toContain('2.00'))
+    expect(rowOf('SLV').textContent).toContain('还没写退出价和到期日，补齐前不加仓')
+    expect(rowOf('BTC').textContent).not.toContain('补齐前')
   })
 
   it('胜率是主观输入：改了重算并记在本机', async () => {

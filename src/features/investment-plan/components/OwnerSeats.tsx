@@ -11,7 +11,8 @@ import type { HoldingsTools } from './ModelTrackingView'
 import { OwnerFold } from './OwnerFold'
 import { CHINA_RESERVE, CHINA_OPTIONS, OBSERVATION_ROOM, OWNER_CAPITAL_USD, OWNER_CASH_USD, OWNER_CUTOFF, OWNER_LINES, OWNER_SLOTS, OWNER_TIER_LABEL } from '../ownerPortfolio'
 import { TIER_TARGET_PCT } from '../ownerKelly'
-import { SINGLE_CAP } from '../../plan/decisionLines'
+import { ASSET_CAP_PCT, SINGLE_CAP } from '../../plan/decisionLines'
+import { EXIT_MISSING, exitMissing, OWNER_THESES } from '../ownerTheses'
 import '../../../styles/owner-seats.css'
 
 const money = (n: number) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: Math.round(n * 100) % 100 === 0 ? 0 : 2, maximumFractionDigits: 2 })
@@ -139,6 +140,22 @@ export function DailyDrivers({ holdings, marks }: { holdings: ProfitRow[]; marks
   )
 }
 
+/** 不用点开就要看到的提醒：手动调高的档位、没写退出办法的波段 */
+function seatWarning(s: (typeof OWNER_SLOTS)[number]): string | null {
+  const theses = s.lines.map(l => OWNER_THESES[l.code])
+  if (s.manualTier != null && s.halfKelly === 0) return '作者手动给的，公式算出来是 0' + (theses.some(t => t?.thesis.includes('证据最弱')) ? '，证据最弱' : '')
+  return theses.some(exitMissing) ? EXIT_MISSING : null
+}
+
+/** 单只不超过全部资产的 5%：由最大一只的实际占比倒推这个账户最多占全部资产多少 */
+function AccountShare({ holdings }: { holdings: ProfitRow[] }) {
+  const top = Math.max(0, ...holdings.filter(r => !r.cash).map(r => r.weight ?? 0)) * 100
+  if (top <= ASSET_CAP_PCT) return null
+  return <p className="rf-sub hf-account" data-testid="hf-account-share">
+    这里的比例是股票账户里的。单只还不能超过全部资产的 {ASSET_CAP_PCT}%：最大一只现在占 {top.toFixed(1)}%，所以这个账户最好不超过全部资产的约 {Math.floor(ASSET_CAP_PCT / top * 100)}%。
+  </p>
+}
+
 /** 占比条：绿条是实际占比，金色竖线是目标 */
 function WeightLine({ actual, target, scale }: { actual: number | null; target: number; scale: number }) {
   const at = (n: number) => Math.min(100, n / scale * 100) + '%'
@@ -260,7 +277,7 @@ export function OwnerSeats({ linkFor, marks, holdings, tools }: { linkFor: Looku
       <details {...fold(s.label)}>
         <summary {...summary(s.label)}>
           {s.lines[0] && <CompanyIcon market="us" code={s.lines[0].code} />}
-          <span className="hf-seat__name"><strong>{s.label}</strong><small>{s.lines.map(l => l.code + ' ' + l.name).join(' · ')}</small></span>
+          <span className="hf-seat__name"><strong>{s.label}</strong><small>{s.lines.map(l => l.code + ' ' + l.name).join(' · ')}</small>{seatWarning(s) && <small className="is-drift">{seatWarning(s)}</small>}</span>
           <span className="hf-seat__weight">
             <WeightLine actual={metrics.actualPct === null ? null : Number(metrics.actualPct)} target={s.target} scale={scale} />
             <small>{metrics.actualPct === null ? '—' : metrics.actualPct + '%'} · 目标 {s.target}% · <span>偏离 {metrics.drift === null ? '—' : difference(metrics.drift)}</span></small>
@@ -284,7 +301,7 @@ export function OwnerSeats({ linkFor, marks, holdings, tools }: { linkFor: Looku
             {s.lines.length > 1 && <span>{s.lines.map(l => l.code + ' ' + money(OWNER_CAPITAL_USD * l.target / 100)).join(' · ')}</span>}
           </div>
           <SeatMetrics label={s.label} target={s.target} metrics={metrics} profit={s.lines.length > 1} />
-          {s.manualTier != null && s.halfKelly === 0 && <p>手动保留{OWNER_TIER_LABEL[s.tier]} · 模型值 {pct(s.halfKelly)}</p>}
+          {s.manualTier != null && s.halfKelly === 0 && <p>{OWNER_TIER_LABEL[s.tier]}是作者手动给的，不代表最有把握。公式只看过去 {s.wins + s.losses} 周的涨跌，算出来是 {pct(s.halfKelly)}。</p>}
           {s.label === '白银' && <p>观察金银比反转，提前布局降息周期。</p>}
         </div>
       </details>
@@ -334,6 +351,7 @@ export function OwnerSeats({ linkFor, marks, holdings, tools }: { linkFor: Looku
           </button>
         </div>
       </div>
+      <AccountShare holdings={holdings} />
       <div id="ip-holdings-filter" className="hf-filter" tabIndex={-1} role="group" aria-label="筛选与显示方式">
         <div id="ip-holdings-more" className="rf-panel hf-panel" hidden={!more}>
           {!full && <>

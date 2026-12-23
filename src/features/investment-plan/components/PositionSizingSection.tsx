@@ -9,7 +9,9 @@ import { isCashRow } from '../tracking'
 import { priceSymbolOf } from '../volatility'
 import type { PlanDocument } from '../types'
 import { loadHoldingResearch, type HoldingResearch } from '../holdingResearch'
+import { EXIT_MISSING, exitMissing, OWNER_THESES } from '../ownerTheses'
 import {
+  ABOVE_BASE,
   breakEvenWinRate,
   excessOverSuggested,
   lynchClassRows,
@@ -95,6 +97,11 @@ function currentWeights(doc: PlanDocument, book: Record<string, { dates: readonl
 /** 利润增速为负、收入却在较快增长：林奇分类可能被利润口径带偏，标出来但不改数据 */
 const oddClass = (l: HoldingResearch['lynch']): boolean => !!l && l.g != null && l.g < 0 && l.rg != null && l.rg > 15
 
+/** 高于上限和「比正常价贵」都算要留意 */
+const flagged = (r: SizingRow): boolean => r.status === 'over' || r.status === 'above-base'
+const statusText = (r: SizingRow): string =>
+  r.status === 'above-base' ? ABOVE_BASE : r.status === 'over' ? '高于上限' : r.status === 'within' ? '在范围内' : '—'
+
 type SortMode = 'excess' | 'holdings'
 type ViewRow = { line: SizingLine; row: SizingRow; index: number }
 
@@ -141,6 +148,13 @@ function OddsCell({
             现价 {price(sc?.price ?? null)}，悲观 {price(sc?.bear ?? null)}，基准 {price(sc?.base ?? null)}
           </small>
         </>
+      ) : odds.aboveBase ? (
+        <>
+          <span>没有上涨空间</span>
+          <small>
+            现价 {price(sc?.price ?? null)}，已不低于估的正常价 {price(sc?.base ?? null)}；悲观 {price(sc?.bear ?? null)}
+          </small>
+        </>
       ) : (
         <>
           <span>没有可用情景</span>
@@ -158,6 +172,7 @@ function OddsCell({
           />
         </>
       )}
+      {sc?.draft && <small>这家的估值是初稿，还没认证</small>}
       {be != null && <small>胜率要高于 {pct0(be)} 凯利才大于 0</small>}
     </>
   )
@@ -294,15 +309,17 @@ export function PositionSizingSection({
       weight: weights.byLabel.get(l.label) ?? null,
       b: o.ok ? o.b : stored.b[l.code] ?? null,
       p: (stored.p[l.code] ?? 50) / 100,
+      aboveBase: !o.ok && !!o.aboveBase,
     }
   })
   const sized = sizePositions(inputs, { themeCap, portfolioCap })
-  const overCount = sized.rows.filter(r => r.status === 'over').length
+  const overCount = sized.rows.filter(flagged).length
+  const pricey = lines.filter((_, i) => sized.rows[i].status === 'above-base')
   const priceDate = Object.values(research ?? {}).map(r => r.scenario?.priceDate).filter((d): d is string => !!d).sort().pop()
   const riskyNow = lines.reduce((s, l) => s + (weights.byLabel.get(l.label) ?? 0), 0)
 
   const allView: ViewRow[] = sized.rows.map((row, index) => ({ line: lines[index], row, index }))
-  const filteredView = onlyOver ? allView.filter(x => x.row.status === 'over') : allView
+  const filteredView = onlyOver ? allView.filter(x => flagged(x.row)) : allView
   const viewRows =
     sortMode === 'holdings'
       ? filteredView
@@ -343,7 +360,7 @@ export function PositionSizingSection({
     )
   }
 
-  const overText = `${sized.rows.length} 只里有 ${overCount} 只高于建议上限`
+  const overText = `${sized.rows.length} 只里有 ${overCount} 只高于建议上限${pricey.length ? `，其中 ${pricey.length} 只${ABOVE_BASE}` : ''}`
   const note = research === undefined ? '正在载入研究情景…'
     : research === null ? `公司研究数据没有载入，暂按目标比例核对：${overText}`
       : `按半凯利和目标比例试算，${overText}`
@@ -371,6 +388,11 @@ export function PositionSizingSection({
         </div>
       </div>
 
+      {pricey.length > 0 && (
+        <p className="ip-stress-line is-breached" data-testid="ip-sizing-above-base">
+          {pricey.map(l => l.name).join('、')}：{ABOVE_BASE}。正常价是本站研究页的估计，可能估错；这里只限制加仓，不是叫你卖出。
+        </p>
+      )}
       <p className="ip-muted" data-testid="ip-sizing-summary">
         这里用研究情景和自填胜率做独立试算，不改动「半凯利测算」里的周收益模型。按当前输入，{sized.rows.length} 只里有 {overCount} 只的当前占比高于建议上限。
         {marks ? `当前占比与持仓表同步（${marks.label}）` : weights.asOf ? `当前占比按 ${weights.asOf} 收盘价计` : '当前占比在价格载入前按成本计'}
@@ -389,6 +411,7 @@ export function PositionSizingSection({
           <li>
             胜率 p 是<strong>你的主观判断，不是统计结果</strong>，默认 50%，每只可改；只存在这台设备的浏览器里。
           </li>
+          <li>现价已不低于基准情景价的，赔率没有意义，建议上限直接记 0：不加仓，不要求卖出。</li>
           <li>全凯利 f* = p − (1 − p) ÷ b，算出负数记为 0（不下注）；半凯利 = f* ÷ 2。</li>
           <li>
             每只的硬上限以目标比例为准。{themeCap != null && <>同一主题合计上限为 {pct0(themeCap)}。</>}组合上限
@@ -489,7 +512,7 @@ export function PositionSizingSection({
                   const o = odds[l.code]
                   const be = r.b != null ? breakEvenWinRate(r.b) : null
                   return (
-                    <tr key={l.code} className={r.status === 'over' ? 'is-over' : undefined}>
+                    <tr key={l.code} className={flagged(r) ? 'is-over' : undefined}>
                       <th scope="row">{renderHoldingHead(l)}</th>
                       <td>
                         {pct(r.weight)}
@@ -512,10 +535,11 @@ export function PositionSizingSection({
                       </td>
                       <td>
                         <strong>{pct(r.suggested)}</strong>
-                        {r.halfKelly == null && <small>没有赔率，只按硬上限</small>}
+                        {r.halfKelly == null && r.status !== 'above-base' && <small>没有赔率，只按硬上限</small>}
                       </td>
-                      <td className={r.status === 'over' ? 'ip-stress-breach' : undefined}>
-                        {r.status === 'over' ? '高于上限' : r.status === 'within' ? '在范围内' : '—'}
+                      <td className={flagged(r) ? 'ip-stress-breach' : undefined}>
+                        {statusText(r)}
+                        {exitMissing(OWNER_THESES[l.code]) && <small>{EXIT_MISSING}</small>}
                       </td>
                     </tr>
                   )
@@ -533,19 +557,20 @@ export function PositionSizingSection({
               const o = odds[l.code]
               const be = r.b != null ? breakEvenWinRate(r.b) : null
               return (
-                <li key={l.code} className={r.status === 'over' ? 'ip-sizing-card is-over' : 'ip-sizing-card'} data-testid={`ip-sizing-card-${l.code}`}>
+                <li key={l.code} className={flagged(r) ? 'ip-sizing-card is-over' : 'ip-sizing-card'} data-testid={`ip-sizing-card-${l.code}`}>
                   <div className="ip-sizing-card-head">
                     <div>{renderHoldingHead(l)}</div>
-                    <span className={r.status === 'over' ? 'ip-stress-breach' : undefined}>
-                      {r.status === 'over' ? '高于上限' : r.status === 'within' ? '在范围内' : '—'}
+                    <span className={flagged(r) ? 'ip-stress-breach' : undefined}>
+                      {statusText(r)}
                     </span>
                   </div>
+                  {exitMissing(OWNER_THESES[l.code]) && <small>{EXIT_MISSING}</small>}
                   <div className="ip-sizing-card-main">
                     <div>
                       <span className="ip-muted">当前</span> {pct(r.weight)}
                       <span className="ip-muted"> / 建议上限 </span>
                       <strong>{pct(r.suggested)}</strong>
-                      {r.halfKelly == null && <small>没有赔率，只按硬上限</small>}
+                      {r.halfKelly == null && r.status !== 'above-base' && <small>没有赔率，只按硬上限</small>}
                       <WeightBar weight={r.weight} suggested={r.suggested} code={l.code} />
                     </div>
                     <div>

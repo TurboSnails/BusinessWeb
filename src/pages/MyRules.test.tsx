@@ -1,12 +1,13 @@
 import React from 'react'
 import { MemoryRouter } from 'react-router-dom'
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import MyRules from './MyRules'
 import { OWNER_PLAN, PLAN_WINDOWS, planPass, refillSplit } from '../features/investment-plan/ownerPlan'
 import { monthTodo } from '../features/investment-plan/components/OwnerRulesCard'
 
-afterEach(() => cleanup())
+beforeEach(() => { vi.useFakeTimers({ toFake: ['Date'] }); vi.setSystemTime(new Date('2026-12-05T08:00:00+08:00')) })
+afterEach(() => { cleanup(); vi.useRealTimers() })
 
 const READING = { m: '2026-11', P: 0, D: 0, F: 0, T: 0, S: 0, next: { t: '2026-12', refill: 0, R2: { eq: 0.85, mf: 0.15, cash: 0 } } } as const
 
@@ -36,7 +37,7 @@ describe('我的策略页', () => {
     const unknown = monthTodo({ suggested: null, tierLabel: null, refill: null, broad: { ...broad, hs300Bull: null } })[3]
     expect(unknown).toMatchObject({ reading: '市场状态待核实', todo: '等待市场状态更新' })
     const fresh = { ...broad, items: [...broad.items.slice(0, 3), { ...broad.items[3], pending: 'buy' as const }] }
-    expect(monthTodo({ suggested: 85, tierLabel: '偏进攻', refill: READING, broad: fresh })[3].todo).toBe('下一个交易日开盘买 创业板指')
+    expect(monthTodo({ suggested: 85, tierLabel: '偏进攻', refill: READING, broad: fresh })[3].todo).toBe('12 月 7 日开盘买 创业板指')
   })
 
   it('档位降下来时只调规则③，不叫人卖个股；回补生效时写补满；读数没到写读取中', () => {
@@ -75,9 +76,11 @@ describe('我的策略页', () => {
     expect(plan.getByRole('link', { name: '美股，按规则③' }).getAttribute('href')).toBe('/#rule-refill')
   })
 
-  it('②③④标明仅观察、未建仓，页首说明只有①对应模拟组合', () => {
+  it('②③④标明仅观察、未建仓，页首说明还没有按这些规则买过', () => {
     render(<MemoryRouter><MyRules /></MemoryRouter>)
-    expect(screen.getByText(/只有①对应模拟组合/)).toBeTruthy()
+    const intro = document.querySelector('.rules-intro p')!.textContent!
+    expect(intro).toContain('还没有按它买过')
+    expect(intro).not.toMatch(/只有①|不再单独用/)
     const overview = within(screen.getByRole('region', { name: '这个月要做什么' })).getAllByRole('listitem')
     const details = [...document.querySelectorAll('.ip-rules > li')]
     for (const list of [overview, details]) {

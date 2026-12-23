@@ -22,6 +22,10 @@ vi.mock('../ownerTheses', async importOriginal => {
     },
   }
 })
+vi.mock('../thesisChecks', async importOriginal => ({
+  ...await importOriginal<typeof import('../thesisChecks')>(),
+  THESIS_CHECKS: [{ code: 'LLL', item: '营收下滑', latest: '比上季高、比去年低', reported: '2026-11-12', source: 'https://example.com/r', verdict: 'unclear' }],
+}))
 vi.mock('./useOwnerValuation', () => ({
   localToday: () => '2026-12-14',
   useOwnerValuation: () => ({ status: 'done', file: { schemaVersion: 1, generatedAt: '', asOf: '2026-12-14', spx: null, items: { LLL: { status: 'ok', nextEarnings: '2026-12-24' } } } }),
@@ -66,12 +70,33 @@ describe('OwnerBooksSection', () => {
     expect(long.textContent).toContain('2026-12-09 披露')
     expect(long.textContent).toContain('营收：实际值站内未收录，披露前预期 100 USD')
     expect(long.textContent).toContain('每股收益：实际 2.2 USD，高于预期 10.0%')
-    expect(long.textContent).toContain('需人工核对原文')
+    expect(long.textContent).not.toContain('需人工核对原文')
+    expect(long.textContent).not.toContain('有新财报')
     expect(swing.textContent).toContain('站内暂无已披露结果')
     expect(document.body.textContent).not.toMatch(/已证伪|未证伪|条件成立/)
     cleanup()
     report.track = { status: 'error' }
     render(<MemoryRouter><OwnerBooksSection /></MemoryRouter>)
-    expect(screen.getAllByText('财报结果读取失败')).toHaveLength(2)
+    // 有整理过对照的公司照样显示对照，只有没整理的那只提示读取失败
+    expect(screen.getAllByText('财报结果读取失败')).toHaveLength(1)
+  })
+  it('逐条显示最近实际值、披露日、来源和结果；波段没写退出办法时照实说', () => {
+    render(<MemoryRouter><OwnerBooksSection /></MemoryRouter>)
+    const [, long, swing] = screen.getAllByRole('row')
+    expect(long.textContent).toContain('说不清 营收下滑：比上季高、比去年低')
+    expect(within(long).getByRole('link', { name: '2026-11-12 披露' }).getAttribute('href')).toBe('https://example.com/r')
+    expect(long.textContent).not.toContain('站内暂无已披露结果')
+    expect(swing.textContent).toContain('还没写退出价和到期日，补齐前不加仓')
+    expect(document.body.textContent).toContain('2026-12-22 按各公司最近一期披露整理的，下次财报后要更新')
+  })
+  it('财报追踪里出现比整理日更新的已披露结果：标「有新财报，待重新核对」', () => {
+    const result = { asOf: '2027-01-29', epsActual: 1, revenueActual: null, currency: 'USD', source: 'yahoo', revenuePeriodEnd: null }
+    report.track = { status: 'done', file: { schemaVersion: 1, asOf: '2027-01-29', events: [
+      { market: 'us', code: 'LLL', name: '长线乙', period: null, periodEnd: null, date: '2027-01-28', forecasts: [], result },
+    ] } }
+    render(<MemoryRouter><OwnerBooksSection /></MemoryRouter>)
+    const [, long, swing] = screen.getAllByRole('row')
+    expect(long.textContent).toContain('有新财报，待重新核对')
+    expect(swing.textContent).not.toContain('有新财报')
   })
 })

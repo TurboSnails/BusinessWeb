@@ -3,6 +3,7 @@ import { cleanup, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it } from 'vitest'
 import { ownerMarks } from '../investment-plan/ownerMarks'
+import { OWNER_PLAN_STARTED } from '../investment-plan/ownerPlan'
 import { OWNER_ENTRY, OWNER_LINES, ownerPlanDocument } from '../investment-plan/ownerPortfolio'
 import { ModelTrackingView } from '../investment-plan/components/ModelTrackingView'
 import { OwnerSeats } from '../investment-plan/components/OwnerSeats'
@@ -12,7 +13,7 @@ import { emptyLedger } from '../return-attribution/types'
 import type { EarningsTrackFile } from '../research-hub/earningsTrack'
 import { DailyTasks, dailyVerdict } from './DailyTasks'
 import { OwnerDaily } from './OwnerDaily'
-import { overCap, ownerBook, ownerCalendar, ownerTasks, recentReports } from './ownerModel'
+import { overCap, ownerBook, ownerCalendar, holdOffTask, ownerTasks, recentReports } from './ownerModel'
 
 afterEach(() => { cleanup(); localStorage.clear() })
 
@@ -58,6 +59,18 @@ describe('作者模拟组合', () => {
     }
   })
 
+  it('先不加仓的持仓合成一条，说法相同的并在一起；芯片和云合计超线另列，都不算今天要处理', () => {
+    const task = holdOffTask()!
+    expect(task).toMatchObject({ title: '先不加仓 · 6 只持仓', tone: 'info' })
+    expect(task.note).toMatch(/(^|。)[^。]*台积电[^。]*：认错条件没写数字，判断不了。/)
+    expect(task.note).toMatch(/Cerebras[^。]*：最近的数字说不清算不算出错。/)
+    expect(task.note).toMatch(/白银：还没写退出价和到期日。不用因此卖出。$/)
+    const book = ownerBook(marks, now)
+    const titles = ownerTasks({ book, calendar: none, reports: [], monthEnd: null, holdOff: task })
+    expect(titles.find(t => t.title.startsWith('AI 芯片和 AI 云合计'))).toMatchObject({ tone: 'info' })
+    expect(titles).toContain(task)
+  })
+
   it('行情缺失或过期不判断偏离，结论写资料不全', () => {
     expect(ownerBook(missing, now)).toMatchObject({ status: 'missing', daily: null, seats: [], over: [] })
     const old = ownerBook(marks, new Date(at(12) + 'T20:00:00Z'))
@@ -83,6 +96,16 @@ describe('作者模拟组合', () => {
     const change = { status: 'change' as const, direction: 'down' as const, from: 'lean-offense' as const, to: 'neutral' as const, asOf: '2026-12-21', remaining: 7, condition: '条件。' }
     expect(ownerTasks({ ...base, monthEnd: change })[0].note).toMatch(/^截至 2026-12-21 收盘：条件。/)
     expect(ownerTasks({ ...base, monthEnd: { status: 'steady', asOf: '2026-12-21', remaining: 7, offset: '说明。' } })).toMatchObject([{ tone: 'info' }])
+  })
+
+  it('正式换档后提示几天，没换档或过了期限不提示；还没买入时只作关注', () => {
+    const base = { book: { ...ownerBook(marks, now), seats: [], over: [] }, calendar: none, reports: [], monthEnd: null }
+    const plan = { guidance: null, tier: '中性' as const, share: 70, target: 70, previous: 85, date: '2026-12-31', unchanged: false, review: '2027-01-29' }
+    const [task] = ownerTasks({ ...base, plan, day: '2027-01-04' })
+    expect(task).toMatchObject({ title: '规则③的股票比例已从 85% 改为 70%', tone: OWNER_PLAN_STARTED ? 'watch' : 'info' })
+    if (!OWNER_PLAN_STARTED) expect(task.note).toContain('还没开始买，不用操作')
+    expect(ownerTasks({ ...base, plan, day: '2027-01-15' })).toEqual([])
+    expect(ownerTasks({ ...base, plan: { ...plan, unchanged: true }, day: '2027-01-04' })).toEqual([])
   })
 
   it('财报日历：14 天内（含当天）列出，未公布单列，过期不当成没有', () => {

@@ -4,6 +4,8 @@
 export interface PlanPart { id: string; name: string; pct: number; how: string; rule?: string }
 
 export const OWNER_PLAN_AS_OF = '2026-12-22'
+/** 是否已按这套分法买入。没买之前，换档只改计划数字，页面不提示操作；买入后改成 true */
+export const OWNER_PLAN_STARTED: boolean = false
 
 export const OWNER_PLAN: readonly PlanPart[] = [
   { id: 'us-hold', name: '标普 500，一直持有', pct: 40, how: '买指数基金，不择时。' },

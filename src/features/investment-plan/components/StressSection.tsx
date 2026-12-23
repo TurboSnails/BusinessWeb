@@ -1,6 +1,9 @@
 // 历史情景压力测试：把持仓按当前金额放回过去的危机窗口。研究持仓用自己的复权收盘价（portfolio-prices），
 // 价格覆盖不到的窗口按「市场宽基 × beta」近似，并列出直接按宽基 1 倍的旧算法作对照；现金不涨不跌。「我的计划」组合视图与作者持仓共用。只读。
 import React, { useMemo } from 'react'
+import { Link } from 'react-router-dom'
+import { OWNER_LINES } from '../ownerPortfolio'
+import { OWNER_RESCORE, rescoreMatches } from '../ownerRescore'
 import { selectStress, type BetaRow } from '../exposure'
 import { BETA_BENCHMARK } from '../exposureBeta'
 import { isCashRow } from '../tracking'
@@ -11,6 +14,12 @@ import { usePriceData, type PriceData } from './usePriceData'
 import { TableWrap } from '../../../components/ui'
 import { Activity } from 'lucide-react'
 import { OwnerFold } from './OwnerFold'
+
+/** 作者持仓放回几次历史大跌，最深的一次（mdd 是 −% 数）；之后调过仓、还没重算时返回 null */
+export function ownerWorstReplay(): { label: string; mdd: number } | null {
+  if (!rescoreMatches(OWNER_LINES)) return null
+  return OWNER_RESCORE.crises.reduce((a, b) => (b.mdd < a.mdd ? b : a))
+}
 
 const signed = (n: number | null): string => (n == null ? '—' : `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n * 100).toFixed(1)}%`)
 
@@ -78,14 +87,22 @@ export function StressSection({ doc, title, drawdownLine, fold }: {
   const note = prices.status === 'loading' ? '正在载入历史价格…'
     : deepest?.maxDrawdown == null ? '历史价格不足，暂时算不出'
       : `放回「${deepest.scenario.name}」，最大回撤约 ${drop(deepest.maxDrawdown)}${prices.status === 'error' ? '；价格没有载入，按宽基近似' : ''}`
+  // 这里的情景没有 2000–02 年；「对照目标」里有，而且更深。只有作者持仓（fold）算过
+  const worse = fold ? ownerWorstReplay() : null
+  const deeper = worse && deepest?.maxDrawdown != null && -worse.mdd / 100 > deepest.maxDrawdown ? worse : null
   const body = (
     <div className="ip-stress">
       {title}
+      {deeper && (
+        <p className="ip-stress-line is-breached" data-testid="ip-stress-deeper">
+          下面的表没有包括 {deeper.label}。那次更深，估计最多跌 {Math.abs(deeper.mdd).toFixed(1)}%。<Link to="#ip-owner-objective-title">看「对照目标」里的算法</Link>
+        </p>
+      )}
       <p className="ip-muted">期初按金额买入、窗口内不再平衡；当时还没有价格的个股，按所在市场的宽基近似，并按它平时比宽基波动大多少来放大。历史回放不是预测，也不是最坏情形。</p>
       {prices.status === 'loading' && <p className="ip-muted" role="status">正在载入个股历史价格，载入前先按宽基的保守倍数近似显示…</p>}
       {prices.status !== 'loading' && stress.betas.length > 0 && (
         <p className="ip-stress-compare" data-testid="ip-stress-compare">
-          最深一次是「{stress.results[worst].scenario.name}」：<strong>{drop(stress.results[worst].maxDrawdown)}</strong>。
+          {deeper ? '表里' : ''}最深一次是「{stress.results[worst].scenario.name}」：<strong>{drop(stress.results[worst].maxDrawdown)}</strong>。
           {drop(stress.results[worst].maxDrawdown) !== drop(stress.baseline[worst].maxDrawdown) && `如果像原算法那样把这些个股直接当成宽基，只会显示 ${drop(stress.baseline[worst].maxDrawdown)}，低估了风险。`}
           {rough.length > 0 && `${rough.map(b => b.name).join('、')} 上市时间短或缺少价格，倍数很不可靠，这部分误差大。`}
         </p>
@@ -163,5 +180,5 @@ export function StressSection({ doc, title, drawdownLine, fold }: {
       </details>
     </div>
   )
-  return fold ? <OwnerFold id={fold.id} icon={Activity} title={fold.title} note={note} className="ip-owner-stress" defaultOpen>{body}</OwnerFold> : body
+  return fold ? <OwnerFold id={fold.id} icon={Activity} title={fold.title} note={deeper ? `${note}；${deeper.label}更深，约 ${drop(-deeper.mdd / 100)}` : note} className="ip-owner-stress" defaultOpen>{body}</OwnerFold> : body
 }
