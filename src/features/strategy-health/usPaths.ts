@@ -78,18 +78,23 @@ export function monthlyUS(key:Exclude<Mode,'vt3'>,loaded:LoadedMap,today:string)
   return {basis,benchmark,note:note+(choices?' 同平均仓位取整个窗口的月均仓位，会随新增月份重估。':''),points,cadence:'monthly',mode:'ready',choices}
 }
 
-type PriceArchive={base:string;symbols:string[];rows:(string|number)[][]}
+type PriceArchive={base:string;symbols:string[];rows:(string|number)[][];corrections?:{date:string;symbol:string;value:number;reason:string}[]}
+/** 冻结行不改；后来查实的错（如来源漏记分红）记在 corrections，读取时替换 */
+function correctedRows({rows,symbols,corrections=[]}:PriceArchive) {
+  return rows.map(row=>row.map((v,i)=>i?corrections.find(c=>c.date===row[0]&&c.symbol===symbols[i-1])?.value??v:v))
+}
 export function dailyUS(key:Mode,loaded:LoadedMap,today:string,prices:PriceArchive=us):Forward {
   const [basis,benchmark]=methods[key]
   const note='SPY、BIL、DBMF、KMLM 取 Yahoo Finance 同批美元复权收盘，逐日收益只追加。按上月正式定档从次月首个交易日近似，冻结前已发生的涨跌只作回看。'+
     (key==='vt3'?'按 L-107 的月度近似，每日恒定权重，调仓扣 0.1% 乘仓位变化。基准按整个观察窗匹配平均仓位，会随样本更新，不代表当时可交易的基准。':
-     '首个收益月的期初权重买入持有估算，月内不调仓。月结后以正式记录替换。')
+     '首个收益月的期初权重买入持有估算，月内不调仓。月结后以正式记录替换。')+
+    (prices.corrections?.length?'来源漏记的分红已补回：'+[...new Set(prices.corrections.map(c=>c.date+' '+c.symbol))].join('、')+'。':'')
   const bad=(error:string)=>empty('invalid',basis,benchmark,error,note,'daily')
   const wait=(error:string)=>empty('waiting',basis,benchmark,error,note,'daily')
   if (prices.base!==start || prices.symbols.join()!=='SPY,BIL,DBMF,KMLM') return bad('日线品种或基点错误')
   const days:{date:string;spy:number;cash:number;mf1:number;mf2:number;w:number;target:number;mf:number}[]=[]
   let prev=start
-  for (const [day,spy,cash,mf1,mf2] of prices.rows) {
+  for (const [day,spy,cash,mf1,mf2] of correctedRows(prices)) {
     if (!dateOk(day,today) || day<=prev || !isTradingDay('us',day) || tradingDaysBetween('us',prev,day)!==1 ||
         typeof spy!=='number'||typeof cash!=='number'||typeof mf1!=='number'||typeof mf2!=='number'||
         ![spy,cash,mf1,mf2].every(value)) return bad('美元复权收益错期或缺失')

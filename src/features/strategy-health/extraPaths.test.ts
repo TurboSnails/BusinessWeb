@@ -30,6 +30,11 @@ it('拒收未来、缺交易日与错绑品种，缺正式档位不能出值',()
   expect(dailyUS('macro',loaded,month+'-30',prices).mode).toBe('invalid')
   expect(dailyUS('macro',loaded,'2026-12-03',{...prices,rows:[['2026-12-03',0,0,0,0]]}).mode).toBe('invalid')
   expect(dailyUS('macro',loaded,day,{...prices,symbols:['QQQ']}).mode).toBe('invalid')
+  // 冻结行不动，读取时用改正后的涨跌幅，并在说明里写明
+  const [first]=prices.rows
+  const fixed=dailyUS('macro',loaded,day,{...prices,corrections:[{date:String(first[0]),symbol:'SPY',value:0.5,reason:'漏记分红'}]})
+  expect(fixed.points[1].benchmark).toBeCloseTo(1.5)
+  expect(fixed.note).toContain('来源漏记的分红已补回：'+first[0]+' SPY')
   expect(dailyUS('macro',{},day,prices).points).toEqual([])
 })
 it('首月正式结算后以冻结月净收益代替日估算，错档拒收',()=>{

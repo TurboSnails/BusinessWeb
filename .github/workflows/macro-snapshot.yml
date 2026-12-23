@@ -29,6 +29,10 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '24'
+      # 标普当天收盘先取一次：宏观攻守读 us-market-slices.json，而写它的 market-cycle.yml 排在收盘前，
+      # 不先刷新的话，档位读数每天晚一个交易日，月底定档也要多等一天。两个任务同一并发组，不会同时写。
+      - name: Refresh S&P closes used by macro posture
+        run: node scripts/us-market-slices.mjs || echo "::warning::US market slices refresh failed, macro posture uses the previous closes"
       # 本任务是 macro-cn/us/hk.json 的唯一生产者；market-cycle.json 只由 market-cycle.yml 生产（2026-12-01 去重，TODO 3.5）
       - name: Fetch FRED / Yahoo / Eastmoney data
         run: |
@@ -151,7 +155,7 @@ jobs:
         run: |
           set -euo pipefail
           git add data-raw/strategy-health/us.json data-raw/strategy-health/three.json
-          git add public/data/silver-physical.json public/data/macro-us.json public/data/macro-cn.json public/data/macro-hk.json public/data/index-history.json public/data/macro-posture.json public/data/macro-posture-candidates.json data-raw/macro-posture-vintages/ data-raw/macro-posture-vintage-history/ public/data/macro-posture-market.json data-raw/macro-posture-market/ public/data/macro-posture-daily.json data-raw/macro-posture-daily/ public/data/market-radar.json public/data/market-radar-summary.json public/data/combined-strategy.json data-raw/market-radar/ public/data/vol-target-shadow.json public/data/late-cycle-shadow.json public/data/defensive-tilt-shadow.json data-raw/defensive-tilt-shadow/ public/data/sector-rotation-shadow.json data-raw/sector-rotation-shadow/ public/data/style-rotation-shadow.json data-raw/style-rotation-shadow/ public/data/three-market-votes.json public/data/ah-radar-forward/l125.json public/data/stress-signal.json
+          git add public/data/us-market-slices.json public/data/silver-physical.json public/data/macro-us.json public/data/macro-cn.json public/data/macro-hk.json public/data/index-history.json public/data/macro-posture.json public/data/macro-posture-candidates.json data-raw/macro-posture-vintages/ data-raw/macro-posture-vintage-history/ public/data/macro-posture-market.json data-raw/macro-posture-market/ public/data/macro-posture-daily.json data-raw/macro-posture-daily/ public/data/market-radar.json public/data/market-radar-summary.json public/data/combined-strategy.json data-raw/market-radar/ public/data/vol-target-shadow.json public/data/late-cycle-shadow.json public/data/defensive-tilt-shadow.json data-raw/defensive-tilt-shadow/ public/data/sector-rotation-shadow.json data-raw/sector-rotation-shadow/ public/data/style-rotation-shadow.json data-raw/style-rotation-shadow/ public/data/three-market-votes.json public/data/ah-radar-forward/l125.json public/data/stress-signal.json
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0

@@ -101,3 +101,22 @@ test('parseCloses 按纽约日期取收盘，纽约 17 点前不收当天 K 线'
   assert.deepEqual(parseCloses(body, '^VIX', new Date('2026-11-27T23:00:00Z')), [['2026-11-25', 28.29], ['2026-11-27', 23.81]])
   assert.throws(() => parseCloses(body, 'SPY'), /品种不符/)
 })
+
+test('雅虎漏记的分红补进复权价；来源已调整或没到除息日时不动', () => {
+  const body = (adj, days = ['2026-12-18', '2026-12-21', '2026-12-22', '2026-12-23']) => ({ chart: { result: [{
+    meta: { symbol: 'KMLM' }, timestamp: days.map(d => Date.parse(`${d}T14:30:00Z`) / 1000),
+    indicators: { quote: [{ close: [29.56, 29.56, null, 28.1].slice(0, days.length) }], adjclose: [{ adjclose: adj }] },
+  }] } })
+  const now = new Date('2026-12-24T12:00:00Z')
+  const missing = parseCloses(body([29.56, 29.56, null, 28.1]), 'KMLM', now)
+  assert.deepEqual(missing.map(([d]) => d), ['2026-12-18', '2026-12-21', '2026-12-23'])
+  assert.ok(Math.abs(missing[1][1] - 28.1105) < 1e-9 && Math.abs(missing[0][1] - 28.1105) < 1e-9)
+  assert.equal(missing[2][1], 28.1)
+  // 雅虎补上分红后：前面的价已下调，不重复补
+  assert.deepEqual(parseCloses(body([28.1105, 28.1105, null, 28.1]), 'KMLM', now).map(r => r[1]), [28.1105, 28.1105, 28.1])
+  // 之后又有分红时整段同比缩小，照样认得出 12-22 那笔还没算
+  const later = parseCloses(body([14.78, 14.78, null, 14.05]), 'KMLM', now)
+  assert.ok(Math.abs(later[1][1] / later[2][1] - 28.1105 / 28.1) < 1e-9)
+  // 序列还没到除息日
+  assert.deepEqual(parseCloses(body([29.56, 29.56], ['2026-12-18', '2026-12-21']), 'KMLM', now).map(r => r[1]), [29.56, 29.56])
+})

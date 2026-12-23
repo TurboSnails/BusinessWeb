@@ -26,6 +26,15 @@ export function extend(previous, quotes, now) {
         tradingDaysBetween('us',from,row[0])!==1 || row.slice(1).some(v=>!Number.isFinite(v)||v<=-1)) throw Error('原档错期或有缺口')
     from=row[0]
   }
+  // 雅虎会事后把某天收盘改成空值（2026-12-22）。那天的涨跌幅若已冻结，用同一份序列里前一天的价乘回去就是它的价。
+  // corrections 记冻结行里后来查实的错（冻结行本身不改）：同一天按改正后的涨跌幅算。
+  const corrections=previous?.corrections??[]
+  if (rows.length) {
+    const before=rows.at(-2)?.[0]??base
+    maps.forEach((m,i)=>{
+      if (!m.has(from) && m.has(before)) m.set(from,m.get(before)*(1+(corrections.find(c=>c.date===from&&c.symbol===symbols[i])?.value??rows.at(-1)[i+1])))
+    })
+  }
   for (const day of maps[0].keys()) {
     if (day<=from || day>end) continue
     if (!isTradingDay('us',day) || tradingDaysBetween('us',from,day)!==1) throw Error('交易日缺口 '+day)
@@ -37,7 +46,7 @@ export function extend(previous, quotes, now) {
     from=day
   }
   if (from!==end) throw Error('行情未到应有收盘 '+end)
-  return {base,symbols,source:'Yahoo Finance adjclose · USD',rows}
+  return {base,symbols,source:'Yahoo Finance adjclose · USD',rows,...(corrections.length?{corrections}:{})}
 }
 
 async function quote(symbol,start,now) {
@@ -58,7 +67,7 @@ if (process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
   const now=new Date()
   const prev=existsSync(output)?JSON.parse(readFileSync(output,'utf8')):null
   const quotes={}
-  for (const symbol of symbols) quotes[symbol]=await quote(symbol,prev?.rows.at(-1)?.[0]??base,now)
+  for (const symbol of symbols) quotes[symbol]=await quote(symbol,prev?.rows.at(-2)?.[0]??base,now)
   const next=extend(prev,quotes,now)
   if (next.rows.length!==(prev?.rows.length??0)) {
     const tmp=new URL('us.tmp',output)

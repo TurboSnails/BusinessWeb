@@ -2,6 +2,7 @@
 // 口径与 docs/research/gsr-silver-forward-2026-11-30/SPEC.md 一致：信号与 L-066 相同，
 // 信号日次个交易日收盘买入 SLV（对照同日买入 SPY），买入日加两个月（无对应日取月末），遇休市顺延，到期日收盘卖出。
 // 已写入的日读数与已结算的交易只追加、不重算（复权价会随分红整体变动，重算会产生假的改写告警）。
+import { repairAdjusted } from './yahoo-dividend-gaps.mjs'
 
 export const LEDGER = 'L-069'
 export const SINCE = '2026-12-01'
@@ -172,7 +173,9 @@ export function parseCloses(body, symbol, now = new Date()) {
     const value = values[i]
     if (!Number.isFinite(ts) || !Number.isFinite(value) || value <= 0) return
     const day = nyDate.format(new Date(ts * 1000))
-    if (day < today || (day === today && closedToday)) out.set(day, value)
+    if (day < today || (day === today && closedToday)) out.set(day, { day, adjusted: value, close: close?.[i] })
   })
-  return [...out].sort(([a], [b]) => a.localeCompare(b))
+  const points = [...out.values()].sort((a, b) => a.day.localeCompare(b.day))
+  const prices = values === adjusted ? repairAdjusted(symbol, points) : points.map(p => p.adjusted)
+  return points.map((p, i) => [p.day, prices[i]])
 }

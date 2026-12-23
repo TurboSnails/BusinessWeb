@@ -652,6 +652,9 @@ test('macro-snapshot workflow: shadow step failures are deferred to a final fail
     assert.match(s.body, /SHADOW_FAILED=.*>> "\$GITHUB_ENV"/, `${name}: other failures must be recorded`)
     assert.doesNotMatch(s.body, /::warning::/, `${name}: failures must not be warning-only`)
   }
+  // 档位读数要用当天收盘：标普收盘先刷新，再算宏观攻守，并随本次提交
+  assert.ok(idx('Refresh S&P closes') >= 0 && idx('Refresh S&P closes') < idx('Fetch FRED'))
+  assert.match(steps[idx('Commit if changed')].body, /git add .*us-market-slices\.json/)
   const fail = idx('Fail if a shadow refresh failed')
   assert.equal(fail, steps.length - 1, 'the deferred failure must be the last step')
   assert.ok(idx('Commit if changed') < fail && idx('Deploy GitHub Pages') < fail)
