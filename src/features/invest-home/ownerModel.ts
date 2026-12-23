@@ -171,7 +171,7 @@ export function ownerTasks({ book, calendar, reports, monthEnd, cap = 100, track
     })
     const together = comoveOver(book.seats)
     if (together) tasks.push({
-      title: `${together.label}合计 ${together.total.toFixed(1)}%，先不再加`, note: `这两类会一起跌，合计超过 ${together.limit}% 就不再加，不用因此卖出。`, to: '/invest/my-plan#ip-themes-title', tone: 'info',
+      title: `${together.label}合计约 ${Math.round(together.total)}%，先不再加`, note: `这两类会一起跌，合计超过 ${together.limit}% 就不再加，不用因此卖出。`, to: '/invest/my-plan#ip-themes-title', tone: 'info',
     })
   }
   if (holdOff) tasks.push(holdOff)
