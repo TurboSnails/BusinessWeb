@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { spawnSync } from 'node:child_process'
 import test from 'node:test'
-import { PRICE_HISTORY_START, assessSeries, buildSeries, crossCheck, dividendState, fetchTencentWithFallback, mergeIndex, shouldDropClose, tencentRows } from './portfolio-prices.mjs'
+import { PRICE_HISTORY_START, assessSeries, buildSeries, crossCheck, dividendState, fetchTencentWithFallback, mergeIndex, shouldDropClose, tencentRows, usCloseBefore } from './portfolio-prices.mjs'
 
 test('crossCheck 通过：最近 2 年日期一致且收盘差异 ≤0.5%', () => {
   const rows = [['2025-01-02', 100, 100], ['2025-01-03', 101, 101]]
@@ -264,4 +264,31 @@ test('超过 150KB 时 SPY 与 QQQ 保留不复权 close（QQQ 均线要用）�
   for (const symbol of ['VOO', 'TLT', 'BTC-USD']) assert.equal(shouldDropClose(symbol, 400_000), true, symbol)
   assert.equal(shouldDropClose('VOO', 150_000), false)
   assert.equal(shouldDropClose('VOO', 150_001), true)
+})
+
+test('美股盘中跑到时不收当天那根：收盘后半小时才算数，周末与休市日取上一个交易日', () => {
+  assert.equal(usCloseBefore(new Date('2026-12-23T17:07:00Z')), '2026-12-23') // 美东 12:07，盘中
+  assert.equal(usCloseBefore(new Date('2026-12-23T21:35:00Z')), '2026-12-24') // 美东 16:35，已收盘
+  assert.equal(usCloseBefore(new Date('2026-12-23T03:00:00Z')), '2026-12-23') // 美东 22 日 22:00
+  assert.equal(usCloseBefore(new Date('2026-12-26T12:00:00Z')), '2026-12-25') // 周六；25 日休市，最近收盘是 24 日
+})
+
+test('盘中采集：当天的变动价不写入，也不会让两家核对失败', async () => {
+  const oldCommand = process.env.PORTFOLIO_YF_CMD
+  const oldExitCode = process.exitCode
+  process.env.PORTFOLIO_YF_CMD = 'node scripts/fixtures/fake-yf.mjs'
+  const out = await mkdtemp(join(tmpdir(), 'portfolio-prices-intraday-'))
+  try {
+    // 2024-01-04 盘中价：Yahoo 样例给 102，腾讯给 110
+    const day = [['2024-01-02', '1', '100'], ['2024-01-03', '1', '101'], ['2024-01-04', '1', '110']]
+    const fetchImpl = async url => ({ ok: true, status: 200, text: async () => JSON.stringify({ data: { [new URL(url).searchParams.get('param').split(',')[0]]: { day } } }) })
+    await (await import('./portfolio-prices.mjs')).main(['--out', out], { fetchImpl, sleep: async () => {}, warn: () => {}, now: new Date('2024-01-04T17:00:00Z') })
+    const index = JSON.parse(await readFile(join(out, 'index.json'), 'utf8'))
+    assert.deepEqual(index.items.map(i => [i.status, i.asOf]), Array(3).fill(['ok', '2024-01-03']))
+  } finally {
+    if (oldCommand === undefined) delete process.env.PORTFOLIO_YF_CMD
+    else process.env.PORTFOLIO_YF_CMD = oldCommand
+    process.exitCode = oldExitCode
+    await rm(out, { recursive: true, force: true })
+  }
 })

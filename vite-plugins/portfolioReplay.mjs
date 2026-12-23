@@ -51,8 +51,9 @@ export function makeBundles(recent=false) {
       b.prices[key] = {dates:days,values:v.map(n=>+n.toPrecision(10)),weekly}
     }
   }
-  for (const {symbol,status} of json('public/data/portfolio-prices/index.json').items) {
-    if (status!=='ok' || !/^[A-Z0-9.-]+$/.test(symbol)) continue
+  for (const {symbol} of json('public/data/portfolio-prices/index.json').items) {
+    // 名单里的 stale 只表示最近一次更新没通过核对，文件里仍是上次核对过的日线；历史区间照用，不整只丢掉。
+    if (!/^[A-Z0-9.-]+$/.test(symbol)) continue
     const p = json('public/data/portfolio-prices/'+symbol+'.json')
     if (p.symbol===symbol && p.seriesStatus==='ok' && p.currency==='USD') add('USD:'+symbol,p.dates,p.adjClose)
   }
