@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import type { Datasets, Metric, Reading } from './types'
+import { statusOf } from './model'
 import { normalizeDate, parsePoints, quarterFromName, samplePercentile, usReadings } from './us'
 
 const root = resolve(process.cwd(), 'public/data')
@@ -127,6 +128,16 @@ describe('usReadings · 真实夹具', () => {
     const rank = samplePercentile(v.metrics[0]!.points)!
     expect(v.state).toBe(rank >= .8 ? '估值偏高' : rank <= .2 ? '估值偏低' : '估值中性')
     expect(v.to).toBe('/invest/index-valuation')
+  })
+
+  it('市盈率来源连不上、只剩月中临时值时，两周后就标待更新，不再说贵不贵', () => {
+    const file = (extra: object, last = '2026-11-20') => ({ 'us-market-data': { series: { spxPe: { unit: '倍', frequency: '月频', history: [...Array.from({ length: 30 }, (_, i) => ['2024-' + String(i % 12 + 1).padStart(2, '0') + '-' + (i < 12 ? '01' : i < 24 ? '02' : '03'), 20 + i]), [last, 23.55]], ...extra } } } })
+    const at = (data: Datasets, day: string) => statusOf(byId(usReadings(data), 'valuation'), day)
+    expect(at(file({ refreshError: '来源连接失败' }), '2026-12-03')).not.toBe('待更新')
+    expect(at(file({ refreshError: '来源连接失败' }), '2026-12-24')).toBe('待更新')
+    expect(at(file({}), '2026-12-24')).not.toBe('待更新')
+    // 月初的正式月度值仍按月频
+    expect(at(file({ refreshError: '来源连接失败' }, '2026-12-01'), '2026-12-24')).not.toBe('待更新')
   })
 
   it('宏观只标触发与否，单位不用pp', () => {

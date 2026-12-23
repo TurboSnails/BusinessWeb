@@ -10,6 +10,8 @@ export interface Metric {
   frequency: '日' | '周' | '月' | '季' | '年'
   note: string
   releasedAt?: string
+  /** 超过几天算过期；不填按频率。来源连不上、只剩月中临时值的月频序列要比 62 天短得多 */
+  maxAge?: number
 }
 export interface Reading {
   id: Dimension

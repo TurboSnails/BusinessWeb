@@ -139,6 +139,8 @@ function metricFromUs(
   }
   if (url) m.url = url
   if (releasedAt) m.releasedAt = releasedAt
+  // multpl 的最新一点是当天股价算的临时值；来源连不上时它很快就不准，不能按月频等 62 天
+  if (series?.refreshError && !points[points.length - 1]![0].endsWith('-01')) m.maxAge = 14
   return m
 }
 

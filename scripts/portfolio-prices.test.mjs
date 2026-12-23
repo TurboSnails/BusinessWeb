@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { spawnSync } from 'node:child_process'
 import test from 'node:test'
-import { PRICE_HISTORY_START, assessSeries, buildSeries, crossCheck, dividendState, fetchTencentWithFallback, mergeIndex, shouldDropClose, tencentRows, usCloseBefore } from './portfolio-prices.mjs'
+import { PRICE_HISTORY_START, assessSeries, buildSeries, crossCheck, dividendState, fetchTencentWithFallback, fillSessions, mergeIndex, missingSessions, shouldDropClose, tencentPrevClose, tencentRows, usCloseBefore } from './portfolio-prices.mjs'
 
 test('crossCheck 通过：最近 2 年日期一致且收盘差异 ≤0.5%', () => {
   const rows = [['2025-01-02', 100, 100], ['2025-01-03', 101, 101]]
@@ -285,6 +285,56 @@ test('盘中采集：当天的变动价不写入，也不会让两家核对失�
     await (await import('./portfolio-prices.mjs')).main(['--out', out], { fetchImpl, sleep: async () => {}, warn: () => {}, now: new Date('2024-01-04T17:00:00Z') })
     const index = JSON.parse(await readFile(join(out, 'index.json'), 'utf8'))
     assert.deepEqual(index.items.map(i => [i.status, i.asOf]), Array(3).fill(['ok', '2024-01-03']))
+  } finally {
+    if (oldCommand === undefined) delete process.env.PORTFOLIO_YF_CMD
+    else process.env.PORTFOLIO_YF_CMD = oldCommand
+    process.exitCode = oldExitCode
+    await rm(out, { recursive: true, force: true })
+  }
+})
+
+test('Yahoo 个别交易日缺收盘：找得出缺哪天，缺得多时不逐日补', () => {
+  const rows = ['2026-12-17', '2026-12-18', '2026-12-21', '2026-12-23'].map(d => [d, 100, 100])
+  assert.deepEqual(missingSessions(rows, '2026-12-23', { lookback: 5 }), ['2026-12-22'])
+  assert.deepEqual(missingSessions(rows.slice(0, 1), '2026-12-23', { lookback: 5 }), []) // 缺 4 天：Yahoo 整体有问题
+  assert.deepEqual(missingSessions(rows, '2026-12-23', { lookback: 30 }), ['2026-12-22']) // 上市前的日子不算缺
+})
+
+test('腾讯实时行情的昨收归到上一交易日；现价等于昨收时分不清，不用', () => {
+  const quote = (at, price, prev) => Object.assign([], { 3: price, 4: prev, 30: at })
+  assert.deepEqual(tencentPrevClose(quote('2026-12-23 14:43:10', '732.98', '728.70')), ['2026-12-22', 728.7])
+  assert.deepEqual(tencentPrevClose(quote('2026-12-28 10:00:00', '732.98', '728.70')), ['2026-12-24', 728.7])
+  assert.equal(tencentPrevClose(quote('2026-12-23 16:00:00', '728.70', '728.70')), null)
+  assert.equal(tencentPrevClose(undefined), null)
+})
+
+test('补缺的收盘：按后一天的复权比例推，后一天除息时与 Yahoo 算法一致，拆股前原价先折算', () => {
+  const rows = [['2026-12-21', 100, 98], ['2026-12-23', 100, 100]]
+  const { rows: out, filled } = fillSessions(rows, ['2026-12-22'], new Map([['2026-12-22', 200]]), { splits: [['2026-12-23', 2]], dividends: [['2026-12-23', 2]] })
+  assert.deepEqual(out[1], ['2026-12-22', 100, 98])
+  assert.deepEqual(filled, [['2026-12-22', 200]])
+  assert.deepEqual(fillSessions(rows, ['2026-12-24'], new Map([['2026-12-24', 101]])).rows.at(-1), ['2026-12-24', 101, 101])
+  assert.deepEqual(fillSessions(rows, ['2026-12-22'], new Map()).filled, [])
+})
+
+test('Yahoo 漏掉中间一天：腾讯日线补上且核对通过；下次腾讯取不到日线也不丢', async () => {
+  const oldCommand = process.env.PORTFOLIO_YF_CMD
+  const oldExitCode = process.exitCode
+  // 样例里 2024-01-03 缺收盘
+  process.env.PORTFOLIO_YF_CMD = `node -e 'const r=[["2024-01-02",100,100],["2024-01-04",102,102]];console.log(JSON.stringify(Object.fromEntries(["AVGO","META","MSFT"].map(s=>[s,{rows:r,dividends:[],splits:[],error:null}]))))'`
+  const out = await mkdtemp(join(tmpdir(), 'portfolio-prices-gap-'))
+  try {
+    const day = [['2024-01-02', '1', '100'], ['2024-01-03', '1', '101'], ['2024-01-04', '1', '102']]
+    for (const rows of [day, []]) {
+      const fetchImpl = async url => ({ ok: true, status: 200, text: async () => JSON.stringify({ data: { [new URL(url).searchParams.get('param').split(',')[0]]: { day: rows } } }) })
+      await (await import('./portfolio-prices.mjs')).main(['--out', out], { fetchImpl, sleep: async () => {}, warn: () => {} })
+      const body = JSON.parse(await readFile(join(out, 'AVGO.json'), 'utf8'))
+      assert.deepEqual(body.dates, ['2024-01-02', '2024-01-03', '2024-01-04'])
+      assert.deepEqual(body.adjClose, [100, 101, 102])
+      assert.match(body.sourceDetail.crossCheck, /Yahoo 缺 2024-01-03 收盘/)
+      const index = JSON.parse(await readFile(join(out, 'index.json'), 'utf8'))
+      assert.ok(index.items.every(i => i.status === 'ok'))
+    }
   } finally {
     if (oldCommand === undefined) delete process.env.PORTFOLIO_YF_CMD
     else process.env.PORTFOLIO_YF_CMD = oldCommand

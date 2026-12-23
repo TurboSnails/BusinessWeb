@@ -6,7 +6,7 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { writeDataset } from './lib/dataset-envelope.mjs'
 import { envelopeFor, serializeDataset } from './lib/dataset-specs.mjs'
-import { latestReadySession } from './lib/trading-calendar.mjs'
+import { isTradingDay, latestReadySession, previousTradingDay, recentTradingDays } from './lib/trading-calendar.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const UNIVERSE_FILE = join(ROOT, 'scripts/portfolio-prices/universe.json')
@@ -33,6 +33,42 @@ export function adjustTencentClose(close, date, splits = []) {
     if (split[0] > date) factor *= Number(split[1])
   }
   return close / factor
+}
+
+/** 近 10 个交易日里 Yahoo 没给收盘的日子（2026-12-22 全部美股都是空值）。缺得多说明 Yahoo 整体有问题，不逐日补。 */
+export function missingSessions(rows, through, { lookback = 10, max = 3 } = {}) {
+  const have = new Set(rows.map(r => r[0]))
+  const first = rows[0]?.[0]
+  const missing = recentTradingDays('us', through, lookback).filter(d => first && d > first && !have.has(d)).sort()
+  return missing.length <= max ? missing : []
+}
+
+/** 腾讯实时行情里的「昨收」→ [上一交易日, 收盘]。日线接口常返回空，但同一份响应里带着它。 */
+export function tencentPrevClose(quote) {
+  const date = String(quote?.[30] ?? '').slice(0, 10), price = Number(quote?.[3]), prev = Number(quote?.[4])
+  // 现价等于昨收时，可能是新一天还没开盘、昨收已经换成了当天收盘，分不清是哪天的，不用
+  if (!DAY.test(date) || !(prev > 0) || !(price > 0) || price === prev) return null
+  return [previousTradingDay('us', date), prev]
+}
+
+/**
+ * 把 Yahoo 缺的日子补成 [日期, 收盘, 复权收盘]。closes：日期 → 不复权原价。
+ * 复权价按后一个交易日的复权比例推；后一天若除息，再乘 (1 − 每股分红 ÷ 当日收盘)，与 Yahoo 的算法一致。
+ */
+export function fillSessions(rows, dates, closes, { splits = [], dividends = [] } = {}) {
+  const out = [...rows].sort((a, b) => a[0].localeCompare(b[0]))
+  const filled = []
+  for (const date of [...dates].sort().reverse()) {
+    const raw = Number(closes.get(date))
+    if (!(raw > 0)) continue
+    const close = adjustTencentClose(raw, date, splits)
+    const at = out.findIndex(r => r[0] > date)
+    const next = at < 0 ? null : out[at]
+    const factor = next ? next[2] / next[1] * dividends.filter(d => d[0] > date && d[0] <= next[0]).reduce((f, d) => f * (1 - Number(d[1]) / close), 1) : 1
+    out.splice(at < 0 ? out.length : at, 0, [date, close, close * factor])
+    filled.unshift([date, raw])
+  }
+  return { rows: out, filled }
 }
 
 export function crossCheck(yahooRows, tencentRows, { asOf = null, splits = [] } = {}) {
@@ -144,6 +180,7 @@ export async function tencentRows(symbol, start, end, options = {}) {
           throw e
         }
         const entry = body.data?.[symbol]
+        if (entry?.qt?.[symbol]) options.onQuote?.(entry.qt[symbol])
         daily = entry?.day ?? entry?.qfqday ?? []
         if (!daily.length) {
           warn(`腾讯行情数据为空：HTTP ${response.status}，响应：${text.slice(0, 200)}`)
@@ -228,16 +265,27 @@ export async function main(args = process.argv.slice(2), options = {}) {
   for (const item of universe) {
     const yf = raw[item.symbol]
     const previous = await readJson(join(outDir, `${item.symbol}.json`), null)
-    let reason = yf?.error || (!yf ? 'Yahoo 未返回此代码' : null), tq = [], series = { dates: [], close: [], adjClose: [] }, quality = { status: 'ok' }
+    let reason = yf?.error || (!yf ? 'Yahoo 未返回此代码' : null), tq = [], series = { dates: [], close: [], adjClose: [] }, quality = { status: 'ok' }, filled = []
     let crossCheckStatus = 'ok'
     let crossCheckDescription = null
     if (!reason) {
       try {
         const isCrypto = item.type === 'crypto'
         const before = isCrypto ? utcToday() : usCloseBefore(now)
-        const rows = yf.rows.filter(r => r[0] < before)
-        const clean = buildSeries(rows, { validFrom: item.validFrom })
+        let rows = yf.rows.filter(r => r[0] < before)
+        let clean = buildSeries(rows, { validFrom: item.validFrom })
         if (clean.dates.length < 2) throw new Error('有效日线不足')
+        // 上次补过的先留着：腾讯这次可能取不到，也免得过几天又变回缺口
+        const known = new Map((previous?.sourceDetail?.filled ?? []).filter(r => Array.isArray(r) && DAY.test(r[0])))
+        const have = new Set(rows.map(r => r[0]))
+        const missing = isCrypto ? [] : [...new Set([...known.keys(), ...missingSessions(rows, latestReadySession('us', now, '16:30'))])].filter(d => !have.has(d) && d < before)
+        const patch = () => {
+          const result = fillSessions(rows, missing, known, yf)
+          if (!result.filled.length) return
+          filled = result.filled
+          rows = result.rows
+          clean = buildSeries(rows, { validFrom: item.validFrom })
+        }
         const from = clean.dates.at(-1) < '2024-01-01' ? '2024-01-01' : `${Number(clean.dates.at(-1).slice(0, 4)) - 2}${clean.dates.at(-1).slice(4)}`
         // A supplied collector command is reserved for offline fixtures and integration checks.
         let crossCheck
@@ -250,8 +298,15 @@ export async function main(args = process.argv.slice(2), options = {}) {
           crossCheck = crossCheckRows(rows, tq, clean.dates.at(-1), yf.splits)
         } else {
           // 腾讯 fqkline 的结束日等于最新一根日线时不返回这根（收盘后要等到次日才补上）；多查一天，再丢掉 Yahoo 最新日之后的行
+          const lastDay = [clean.dates.at(-1), ...missing].sort().at(-1)
+          const onQuote = quote => { const prev = tencentPrevClose(quote); if (prev) known.set(...prev) }
+          const tencent = await fetchTencentWithFallback(item.tencent, from, nextDay(lastDay), { fetchImpl, sleep, warn, log, onQuote })
+          // 更早的缺口：腾讯有、Yahoo 中间没有的交易日；个别几天才补，多了按两家对不上处理
+          const gaps = isCrypto ? [] : tencent.rows.map(r => r[0]).filter(d => d > rows[0][0] && d < clean.dates.at(-1) && !have.has(d) && !missing.includes(d) && isTradingDay('us', d))
+          if (gaps.length <= 3) missing.push(...new Set(gaps))
+          for (const [date, close] of tencent.rows) if (missing.includes(date)) known.set(date, close)
+          patch()
           const asOfDay = clean.dates.at(-1)
-          const tencent = await fetchTencentWithFallback(item.tencent, from, nextDay(asOfDay), { fetchImpl, sleep, warn, log })
           if (tencent.unavailable) {
             crossCheckStatus = 'unavailable'
             crossCheckDescription = '交叉核对暂不可用（腾讯无响应），仅 Yahoo'
@@ -262,6 +317,7 @@ export async function main(args = process.argv.slice(2), options = {}) {
             else crossCheckDescription = `腾讯不复权日线，最近 2 年 ${yahooRowsInRecentWindow(rows, clean.dates.at(-1))} 日一致`
           }
         }
+        if (filled.length) crossCheckDescription += `；Yahoo 缺 ${filled.map(r => r[0]).join('、')} 收盘，用腾讯补`
         series = clean
         quality = assessSeries(series, knownEvents[item.symbol] ?? [])
         if (quality.status !== 'ok') reason = quality.statusNote
@@ -274,7 +330,7 @@ export async function main(args = process.argv.slice(2), options = {}) {
     }
     const asOf = series.dates.at(-1)
     const dividendStatus = dividendState(previous, yf.dividends)
-    const body = { schemaVersion: 1, symbol: item.symbol, name: item.name, type: item.type, currency: 'USD', asOf, fetchedAt: new Date().toISOString(), sourceDetail: { prices: 'Yahoo Finance（yfinance 1.8.0），复权收盘价含拆股与分红', crossCheck: crossCheckDescription ?? `腾讯不复权日线，最近 2 年 ${yahooRowsInRecentWindow(yf.rows, asOf)} 日一致` }, seriesStatus: 'ok', dividendStatus, splits: yf.splits ?? [], dividends: yf.dividends ?? [], dates: series.dates, adjClose: series.adjClose, close: series.close }
+    const body = { schemaVersion: 1, symbol: item.symbol, name: item.name, type: item.type, currency: 'USD', asOf, fetchedAt: new Date().toISOString(), sourceDetail: { prices: 'Yahoo Finance（yfinance 1.8.0），复权收盘价含拆股与分红', crossCheck: crossCheckDescription ?? `腾讯不复权日线，最近 2 年 ${yahooRowsInRecentWindow(yf.rows, asOf)} 日一致`, ...(filled.length ? { filled } : {}) }, seriesStatus: 'ok', dividendStatus, splits: yf.splits ?? [], dividends: yf.dividends ?? [], dates: series.dates, adjClose: series.adjClose, close: series.close }
     const bytes = JSON.stringify(body).length
     if (shouldDropClose(item.symbol, bytes)) delete body.close
     writePriceFile(outDir, `${item.symbol}.json`, body)

@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { weightedPe, medianOf, parseMonthly, parseHomTrailingBody, parseHomYearEndBody } from './indexes.mjs'
+import { indexClosedDay, settleMonthly, weightedPe, medianOf, parseMonthly, parseHomTrailingBody, parseHomYearEndBody } from './indexes.mjs'
 import { yahooBarDate } from '../scripts/lib/yahoo-bar-date.mjs'
 
 test('加权 PE 是调和平均：总市值 ÷ 总盈利', () => {
@@ -146,4 +146,24 @@ test('HoM 纳指年末远期 PE：年份标在 12-31，样本过少报错', () =
   assert.equal(r.points.length, 12)
   assert.deepEqual(r.points[0], ['2014-12-31', 15])
   assert.throws(() => parseHomYearEndBody({ series: series.slice(0, 5) }), /不足/)
+})
+
+test('盘中取数：指数只用已收盘的价，A 股、港股、美股各按自己的收盘时间', () => {
+  const morning = new Date('2026-12-23T02:40:00Z') // 北京 10:40，A 股港股盘中，美东 22 日晚
+  assert.equal(indexClosedDay('000300.SS', morning), '2026-12-22')
+  assert.equal(indexClosedDay('^HSI', morning), '2026-12-22')
+  assert.equal(indexClosedDay('^GSPC', morning), '2026-12-22')
+  assert.equal(indexClosedDay('000300.SS', new Date('2026-12-23T07:40:00Z')), '2026-12-23')
+})
+test('月线末行是盘中价时换成最近收盘；已收盘的原样保留', () => {
+  const rows = [['2026-11-30', 4114.32], ['2026-12-23', 3964.47]]
+  const daily = [['2026-12-21', 3990], ['2026-12-22', 3956.55], ['2026-12-23', 3964.47]]
+  assert.deepEqual(settleMonthly(rows, null, '2026-12-22', daily), { rows: [['2026-11-30', 4114.32], ['2026-12-22', 3956.55]], latest: { date: '2026-12-22', value: 3956.55 } })
+  assert.deepEqual(settleMonthly(rows, null, '2026-12-23', []), { rows, latest: { date: '2026-12-23', value: 3964.47 } })
+  // 新月第一个交易日盘中：不写新月，最新收盘是上月最后一天
+  assert.deepEqual(settleMonthly([['2026-12-31', 4000], ['2027-01-04', 4050]], null, '2026-12-31', [['2026-12-31', 4000], ['2027-01-04', 4050]]), { rows: [['2026-12-31', 4000]], latest: { date: '2026-12-31', value: 4000 } })
+  // 来源漏了 12-22：上次存过就沿用，没存过退到 12-21；上次存的若是当天盘中价则不用
+  assert.equal(settleMonthly(rows, null, '2026-12-22', daily.slice(0, 1), { date: '2026-12-22', value: 3956.55 }).latest.value, 3956.55)
+  assert.equal(settleMonthly(rows, null, '2026-12-22', daily.slice(0, 1), { date: '2026-12-23', value: 3964.47 }).latest.value, 3990)
+  assert.throws(() => settleMonthly(rows, null, '2026-12-22', []), /找不到最近一个收盘价/)
 })

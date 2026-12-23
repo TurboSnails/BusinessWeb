@@ -7,6 +7,7 @@ import { readFile, writeFile } from 'node:fs/promises'
 import { spawn } from 'node:child_process'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { latestReadySession } from './lib/trading-calendar.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const OWNER_FILE = resolve(ROOT, 'src/features/investment-plan/ownerAllocation.json')
@@ -31,15 +32,38 @@ export function ownerCodes(source) {
 const num = v => (typeof v === 'number' && Number.isFinite(v) ? v : null)
 const round = (v, d) => (v === null ? null : Math.round(v * 10 ** d) / 10 ** d)
 
-/** 一只股票：Yahoo 原始字段 → 页面用的条目；下次财报日早于今天就当作还没公布（null） */
-export function buildItem(raw, previous, today) {
-  if (!raw || raw.error || num(raw.price) === null) {
-    return previous ? { ...previous, status: 'stale', statusNote: raw?.error ?? 'Yahoo 未返回此代码' } : { status: 'missing', statusNote: raw?.error ?? 'Yahoo 未返回此代码' }
+export function confirmedClose(series, code, through) {
+  if (series?.symbol !== code || series.seriesStatus !== 'ok' || !Array.isArray(series.dates)) return null
+  // 文件过大时不存 close（shouldDropClose）；最后一个交易日之后没有分红，复权价就是收盘价
+  const closes = series.close ?? series.adjClose
+  if (closes?.length !== series.dates.length) return null
+  // 旧采集文件可能在当天盘中生成；即使次日再读取，也不能把那一根升格为收盘。
+  const fetched = new Date(series.fetchedAt)
+  if (!Number.isFinite(fetched.getTime())) return null
+  const observedThrough = latestReadySession('us', fetched, '16:30')
+  for (let i = series.dates.length - 1; i >= 0; i--) {
+    const date = series.dates[i]
+    if (/^\d{4}-\d{2}-\d{2}$/.test(date) && date <= through && date <= observedThrough && date <= series.asOf && num(closes[i]) > 0) {
+      return !series.close && i < series.dates.length - 1 ? null : { price: closes[i], priceAsOf: date }
+    }
+  }
+  return null
+}
+
+/** 收盘与盈利资料各自更新，只有带交易日的旧收盘可以沿用。 */
+export function buildItem(raw, previous, today, close) {
+  const priorPrice = previous?.priceAsOf && num(previous.price) > 0
+    ? { price: previous.price, priceAsOf: previous.priceAsOf } : null
+  const mark = priorPrice && (!close || close.priceAsOf < priorPrice.priceAsOf) ? priorPrice : close
+  const price = { price: round(num(mark?.price), 4), priceAsOf: mark?.priceAsOf ?? null }
+  if (!raw || raw.error) {
+    return { ...previous, ...price, status: previous || mark ? 'stale' : 'missing', statusNote: raw?.error ?? 'Yahoo 未返回此代码' }
   }
   const next = typeof raw.earningsStart === 'string' && raw.earningsStart >= today ? raw.earningsStart : null
   return {
-    status: 'ok',
-    price: round(num(raw.price), 4),
+    status: !mark ? 'missing' : mark === priorPrice ? 'stale' : 'ok',
+    ...(!mark || mark === priorPrice ? { statusNote: '尚无新的已确认收盘价' } : {}),
+    ...price, fundamentalsAsOf: today,
     trailingEps: round(num(raw.trailingEps), 4),
     forwardEps: round(num(raw.forwardEps), 4),
     nextEarnings: next,
@@ -88,7 +112,9 @@ async function readJson(path, fallback) {
 export async function main({ fetchImpl = fetch, now = () => new Date() } = {}) {
   const codes = ownerCodes(await readFile(OWNER_FILE, 'utf8'))
   const previous = await readJson(OUT_FILE, { items: {} })
-  const today = now().toISOString().slice(0, 10)
+  const runAt = now()
+  const today = runAt.toISOString().slice(0, 10)
+  const through = latestReadySession('us', runAt, '16:30')
   const yfCommand = process.env.OWNER_VALUATION_YF_CMD || 'uv run --python 3.12 --with yfinance==1.8.0 python scripts/owner-valuation-yf.py'
   let raw = {}
   let failures = 0
@@ -97,7 +123,12 @@ export async function main({ fetchImpl = fetch, now = () => new Date() } = {}) {
   try { raw = applyAdrProxy(JSON.parse(await runCommand(yfCommand, { symbols }))) } catch (e) { console.error(String(e?.message ?? e)); failures++ }
   const items = {}
   for (const code of codes) {
-    items[code] = buildItem(raw[code], previous.items?.[code], today)
+    let close = null
+    try {
+      const series = await readJson(resolve(ROOT, 'public/data/portfolio-prices', code + '.json'), null)
+      close = confirmedClose(series, code, through)
+    } catch (error) { console.warn(code, error.message) }
+    items[code] = buildItem(raw[code], previous.items?.[code], today, close)
     if (items[code].status !== 'ok') failures++
   }
   let spx = null
@@ -109,9 +140,10 @@ export async function main({ fetchImpl = fetch, now = () => new Date() } = {}) {
   if (!spx) { spx = previous.spx ? { ...previous.spx, stale: true } : null; failures++ }
   const body = {
     schemaVersion: 1,
-    generatedAt: now().toISOString(),
+    generatedAt: runAt.toISOString(),
     asOf: today,
     sources: {
+      prices: '组合行情已确认的拆股调整后收盘价，交易日见每只股票的 priceAsOf',
       stocks: 'Yahoo Finance（yfinance 1.8.0）：trailingEps、forwardEps、earningsTimestampStart',
       spx: `History of Market（historyofmarket.com，CC BY 4.0）：${SPX_URL}`,
     },

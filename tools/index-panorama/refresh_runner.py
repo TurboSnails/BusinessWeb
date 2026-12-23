@@ -182,6 +182,21 @@ ROLLING_TAIL_MAX_DAYS = 14
 ROLLING_HEAD_MAX_DAYS = 14
 
 
+# 换到上一版已合格的同名候选时，允许少掉的很久以前的零星旧观测：2026-12-21 起上证380 的 PE 由 domestic 换成中证官网，
+# 官网偏偏缺 2011-12-28 一天，48 个指数连续三次没能发布。只放行：不超过 2 个、不到旧样本的千分之一、都早于一年；逐条记入报告。
+SWITCH_LOST_MAX = 2
+SWITCH_LOST_MAX_RATIO = 0.001
+SWITCH_LOST_MIN_AGE_DAYS = 365
+
+
+def is_negligible_loss(diff: dict) -> bool:
+    lost = diff["lostInside"]
+    if not lost or not diff["newLast"] or len(lost) > min(SWITCH_LOST_MAX, SWITCH_LOST_MAX_RATIO * diff["oldCount"]):
+        return False
+    last = dt.date.fromisoformat(diff["newLast"])
+    return all((last - dt.date.fromisoformat(d)).days > SWITCH_LOST_MIN_AGE_DAYS for d in lost)
+
+
 def is_replaceable_tail(old_last: str, new_last: str) -> bool:
     """旧末日可视为临时尾点：非周一（周一是网格日），且新末日更晚、相距不超过 ROLLING_TAIL_MAX_DAYS 天。"""
     o, n = dt.date.fromisoformat(old_last), dt.date.fromisoformat(new_last)
@@ -364,6 +379,14 @@ def bundle_gate(old: dict | None, new: dict | None, fd, eps_raw: dict | None) ->
             diff = _series_diff(om, nm, rolling_tail=rolling)
             for d, v in diff["tailReplaced"]:
                 tails.append({"code": code, "field": f, "replaced": [d, v], "newLast": diff["newLast"]})
+            op = ((o.get("availability") or {}).get(f) or {}).get("provider")
+            np_ = ((n.get("availability") or {}).get(f) or {}).get("provider")
+            # 新来源在上一版里已是合格候选：同一指数的另一份完整序列，只是样本数/末日差一点而落选
+            was_ok = any(c.get("provider") == np_ and c.get("status") == "ok" and c.get("count")
+                         for c in ((o.get("availability") or {}).get(f) or {}).get("candidates") or [])
+            dropped = []
+            if f != "eps" and om and op != np_ and was_ok and is_negligible_loss(diff):
+                dropped, diff["lostInside"] = diff["lostInside"], []
             for w in (judge_resampled(diff) if f == "eps" else judge_diff(diff)):
                 problems.append(f"{code}.{f}: {w}")
             if f == "eps":
@@ -373,16 +396,11 @@ def bundle_gate(old: dict | None, new: dict | None, fd, eps_raw: dict | None) ->
                                   "samples": diff["revised"][:3]})
             if diff["headTrim"]:
                 head.append(f"{code}.{f} 最早端裁掉 {len(diff['headTrim'])} 个（{diff['headTrim'][0]}~{diff['headTrim'][-1]}）")
-            op = ((o.get("availability") or {}).get(f) or {}).get("provider")
-            np_ = ((n.get("availability") or {}).get(f) or {}).get("provider")
             if om and op != np_:
-                # 新来源在上一版里已是合格候选（同一指数的另一份完整序列，只是样本数/末日差一点而落选），
-                # 且上面的逐日比较已通过（无区间内丢失、末日不回退）→ 允许切换，只记入报告。
+                # 逐日比较也通过（无区间内丢失、末日不回退）→ 允许切换，只记入报告。
                 # 典型：中证行业指数的 PE 同时有中证官网与 domestic 两份，domestic 某天沿用旧缓存时中证更新而胜出。
-                old_cands = ((o.get("availability") or {}).get(f) or {}).get("candidates") or []
-                was_ok = any(c.get("provider") == np_ and c.get("status") == "ok" and c.get("count") for c in old_cands)
                 if was_ok and not judge_diff(diff):
-                    switched_ok.append(f"{code}.{f}: {op} → {np_}")
+                    switched_ok.append(f"{code}.{f}: {op} → {np_}" + (f"（新来源缺 {'、'.join(dropped)}）" if dropped else ""))
                 else:
                     problems.append(f"{code}.{f}: 来源切换 {op} → {np_}")
         if o.get("componentNum") is not None and n.get("componentNum") is None:
@@ -490,7 +508,8 @@ class Runner:
 
     def run_cmd(self, args: list[str], name: str, timeout: int | None = None) -> tuple[int, str]:
         logf = os.path.join(self.work, f"{name}.log")
-        env = dict(os.environ, PYTHONUNBUFFERED="1", PYTHONDONTWRITEBYTECODE="1")
+        env = dict(os.environ, PYTHONUNBUFFERED="1", PYTHONDONTWRITEBYTECODE="1",
+                   PANORAMA_SOURCE_DIR=os.path.dirname(os.path.abspath(__file__)))
         try:
             with open(logf, "w", encoding="utf-8") as out:
                 rc = subprocess.run([self.python, *args], cwd=self.stage, stdout=out, stderr=subprocess.STDOUT,

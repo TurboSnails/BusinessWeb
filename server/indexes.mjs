@@ -8,6 +8,7 @@ import { SPX_MEMBERS, SPX_ASOF, SPX_SOURCE, SPX_SECTORS } from './sp500Members.m
 import { MAP_SYMBOLS, buildMaps } from './usMaps.mjs'
 import { CSI300_INFO } from './heatmapCnHk.mjs'
 import { yahooBarDate } from '../scripts/lib/yahoo-bar-date.mjs'
+import { latestReadySession } from '../scripts/lib/trading-calendar.mjs'
 const TIMEOUT_MS = 12000
 const UA = { 'User-Agent': 'Mozilla/5.0' }
 
@@ -332,6 +333,34 @@ async function fetchDaily(symbol, years = 5) {
   return parseMonthly(await res.json()).rows
 }
 
+/** 腾讯指数近几日日收盘 */
+async function fetchTencentDaily(code) {
+  const res = await fetch(`https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=${code},day,,,15,qfq`, { headers: UA, signal: AbortSignal.timeout(TIMEOUT_MS) })
+  if (!res.ok) throw new Error(`${code}: HTTP ${res.status}`)
+  const k = (await res.json()).data?.[code]
+  return (k?.day ?? k?.qfqday ?? []).map(r => [r[0], round(Number(r[2]), 2)]).filter(([, v]) => Number.isFinite(v) && v > 0)
+}
+
+const CLOSED_AFTER = { us: '16:30', hk: '16:30', cn: '15:30' }
+/** 指数所在市场最近一个已收盘的交易日。排程常晚几小时，会撞上 A 股、港股盘中 */
+export function indexClosedDay(symbol, now = new Date()) {
+  const market = symbol === '^HSI' ? 'hk' : /\.(SS|SZ)$/.test(symbol) ? 'cn' : 'us'
+  return latestReadySession(market, now, CLOSED_AFTER[market])
+}
+
+/** 末行是盘中价时，换成最近一个已收盘日的收盘；刚进新月、还没有收盘价时只留到上月 */
+export function settleMonthly(rows, latestDate, closed, daily, saved = null) {
+  const date = latestDate ?? rows[rows.length - 1][0]
+  if (date <= closed) return { rows, latest: { date, value: rows[rows.length - 1][1] } }
+  let last = daily.filter(r => r[0] <= closed).at(-1)
+  // 来源漏了某天收盘（2026-12-22 雅虎多个指数为空），上次已经存下更近的收盘就沿用，不往回退
+  if (saved && saved.date <= closed && (!last || saved.date > last[0])) last = [saved.date, saved.value]
+  if (!last) throw new Error('盘中取数，找不到最近一个收盘价')
+  const month = last[0].slice(0, 7)
+  const kept = rows.filter(r => r[0].slice(0, 7) <= month && r[0] <= closed)
+  return { rows: date.slice(0, 7) === month ? [...kept.filter(r => r[0] !== last[0]), last] : kept, latest: { date: last[0], value: last[1] } }
+}
+
 /** 雅虎的 quote 接口要 cookie + crumb */
 async function yahooSession() {
   const r = await fetch('https://fc.yahoo.com', { headers: UA, redirect: 'manual', signal: AbortSignal.timeout(TIMEOUT_MS) })
@@ -358,16 +387,18 @@ export async function fetchQuotes(symbols) {
 }
 
 /** 拉取全部指数；某项失败时沿用 previous 里的旧数据并记入 warnings */
-export async function buildIndexSnapshot(previous = null) {
+export async function buildIndexSnapshot(previous = null, now = new Date()) {
   const warnings = []
   const out = {}
   await Promise.all(INDEXES.map(async ix => {
     const old = previous?.indexes?.[ix.key]
     try {
-      const { rows, latestDate } = ix.tencent ? await fetchTencentMonthly(ix.tencent) : await fetchMonthly(ix.symbol)
-      if (rows.length < 24) throw new Error('历史数据不足')
-      const date = latestDate ?? rows[rows.length - 1][0]
-      out[ix.key] = { symbol: ix.symbol, name: ix.name, group: ix.group, note: ix.note, links: ix.links, priceSource: ix.tencent ? '腾讯证券指数月线（不含分红）' : 'Yahoo Finance 指数月线（不含分红）', latest: { date, value: rows[rows.length - 1][1] }, monthly: rows, fpe: old?.fpe ?? [] }
+      const raw = ix.tencent ? await fetchTencentMonthly(ix.tencent) : await fetchMonthly(ix.symbol)
+      if (raw.rows.length < 24) throw new Error('历史数据不足')
+      const closed = indexClosedDay(ix.symbol, now)
+      const live = (raw.latestDate ?? raw.rows[raw.rows.length - 1][0]) > closed
+      const { rows, latest } = settleMonthly(raw.rows, raw.latestDate, closed, !live ? [] : ix.tencent ? await fetchTencentDaily(ix.tencent) : await fetchDaily(ix.symbol, 0.1), old?.latest)
+      out[ix.key] = { symbol: ix.symbol, name: ix.name, group: ix.group, note: ix.note, links: ix.links, priceSource: ix.tencent ? '腾讯证券指数月线（不含分红）' : 'Yahoo Finance 指数月线（不含分红）', latest, monthly: rows, fpe: old?.fpe ?? [] }
     } catch (e) {
       warnings.push(`${ix.name}：${e instanceof Error ? e.message : '拉取失败'}${old ? '，沿用旧数据' : ''}`)
       if (old) out[ix.key] = old
@@ -459,7 +490,10 @@ export async function buildIndexSnapshot(previous = null) {
     if (previous?.indexes?.[key]?.ref?.manual) { out[key].ref = previous.indexes[key].ref; continue }
     try {
       out[key].ref = { source: cfg.source, points: await fetchSiblis(cfg.ticker), ...(cfg.estimate ? {} : { proxy: true }) }
-      if (cfg.estimate) out[key].daily = await fetchDaily(out[key].symbol)
+      if (cfg.estimate) {
+        const closed = indexClosedDay(out[key].symbol, now)
+        out[key].daily = (await fetchDaily(out[key].symbol)).filter(r => r[0] <= closed)
+      }
     } catch (e) {
       warnings.push(`${out[key].name} 参考序列：${e instanceof Error ? e.message : '拉取失败'}${previous?.indexes?.[key]?.ref ? '，沿用旧数据' : ''}`)
       out[key].ref = previous?.indexes?.[key]?.ref; out[key].daily = previous?.indexes?.[key]?.daily

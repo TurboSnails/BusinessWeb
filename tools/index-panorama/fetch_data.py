@@ -36,6 +36,7 @@ import io
 import json
 import math
 import os
+import subprocess
 import sys
 import tempfile
 import time
@@ -49,6 +50,34 @@ from providers import cni_turn, industry_sw
 from providers.supplemental import CNI_DAILY_URL, CNI_PAGE
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+# refresh_runner 在临时目录执行脚本；共享日历和收盘快照从原工作区只读。
+SOURCE_DIR = os.environ.get("PANORAMA_SOURCE_DIR", HERE)
+
+
+def completed_sessions(now: dt.datetime) -> dict[str, str]:
+    output = subprocess.check_output(["node", os.path.join(SOURCE_DIR, "session-cutoffs.mjs"),
+                                      now.isoformat()], text=True)
+    return json.loads(output)
+
+
+def recent_confirmed_closes(code: str, through: str) -> dict[str, float]:
+    symbol = {"SPX.US": "^GSPC", "NDX.US": "^NDX"}.get(code)
+    if not symbol:
+        return {}
+    path = os.path.join(SOURCE_DIR, "../../public/data/us-market-slices.json")
+    try:
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+    except FileNotFoundError:
+        return {}
+    start = (dt.date.fromisoformat(through) - dt.timedelta(days=30)).isoformat()
+    for row in data.get("slices", []):
+        if row["symbol"] == symbol:
+            return {d: v for d, v in row["history"] if start <= d <= min(through, data["asOf"])
+                    and isinstance(v, (float, int)) and math.isfinite(v) and v > 0}
+    return {}
+
+
 STORE = os.path.join(HERE, "data", "store")
 BUNDLE = os.path.join(HERE, "data-bundle.js")
 MANIFEST = os.path.join(HERE, "data", "manifest.json")
@@ -956,6 +985,8 @@ def build_series(meta: dict, price_rows: list[dict], csi_rows: list[dict], ind_r
             price_src["label"] = "本地历史缓存 + 腾讯证券"
             price_src["method"] = (f"{cache_end}及以前取本仓库只读缓存 replica/data/{meta['cache']}"
                                    f"（缓存原上游未标注、未验证），此后腾讯日K收盘补新（指数不复权）")
+        if "confirmed-us-close" in srcs:
+            price_src["method"] += "；近期与站内美股指数日线重叠的日期采用已确认收盘"
     elif "hsi" in srcs:
         price_src = {"label": "恒生指数公司官网", "url": HSI_DETAIL_PAGE.format(series=hsi_series(meta)), "unit": "点",
                      "method": "官网指数详情页走势图数据 valueHistoryPub 的日收盘（价格指数，"
@@ -1380,7 +1411,7 @@ def with_cni_turn(meta: dict, prices: list[dict], today: str, get: Callable,
 def update_sw_prices(meta: dict, today: str, get: Callable, offline: bool,
                      backfill_since: str) -> tuple[list[dict], list[str]]:
     path = store_path("price", meta["code"])
-    stored = load_store(path, SW_PRICE_COLS, SW_PRICE_NUM)
+    stored = [r for r in load_store(path, SW_PRICE_COLS, SW_PRICE_NUM) if r["date"] <= today]
     if offline:
         return stored, []
     since = max(meta["floor"], backfill_since)
@@ -1393,7 +1424,7 @@ def update_sw_prices(meta: dict, today: str, get: Callable, offline: bool,
         return stored, [f"申万更新失败，保留已有数据：{e}"]
     if not result["prices"]:
         return stored, result["notes"] + ["申万返回空数据，保留已有数据"]
-    merged = merge_rows(stored, merge_rows(result["prices"], result["valuation"]))
+    merged = merge_rows(stored, (r for r in merge_rows(result["prices"], result["valuation"]) if r["date"] <= today))
     write_store(path, merged, SW_PRICE_COLS)
     return merged, result["notes"]
 
@@ -1423,11 +1454,12 @@ def update_prices(meta: dict, today: str, get: Callable, offline: bool, backfill
     warns: list[str] = []
     if not stored:
         stored = load_cache_prices(meta.get("cache"), meta["market"])
+    stored = [r for r in stored if r["date"] <= today]
     if meta.get("hsi") and not meta.get("tsym"):
         return update_hsi_prices(meta, path, stored, today, get, offline)
     if not meta.get("tsym") or offline:
         return stored, warns
-    has_tencent = any(r.get("src") == "tencent" for r in stored)
+    has_tencent = any(r.get("src") in ("tencent", "confirmed-us-close") for r in stored)
     tfloor = turn_floor(today)
     # 旧 store（表头无 turn）只在 A 股补一次最近 TURN_YEARS 年换手；写回后表头带 turn，此后不再重抓，
     # 即使腾讯对某指数不给换手也不会每次全量重拉。抓取失败不写 store，下次再试。
@@ -1441,7 +1473,7 @@ def update_prices(meta: dict, today: str, get: Callable, offline: bool, backfill
         # 首次：从 max(基日, backfill_since) 翻页回补，为缓存期补上腾讯成交额
         since = max(meta["floor"], backfill_since)
     try:
-        fresh = fetch_tencent(meta["tsym"], meta["market"], since, today, get=get)
+        fresh = [r for r in fetch_tencent(meta["tsym"], meta["market"], since, today, get=get) if since <= r["date"] <= today]
     except FetchError as e:
         warns.append(f"腾讯更新失败，保留已有数据：{e}")
         return stored, warns
@@ -1457,11 +1489,14 @@ def update_prices(meta: dict, today: str, get: Callable, offline: bool, backfill
         have = {r["date"] for r in stored if r.get("close") is not None}
         turn_only = [{"date": r["date"], "turn": r.get("turn")} for r in fresh if r["date"] < recent and r["date"] in have]
         fresh = [r for r in fresh if r["date"] >= recent]
-    # 合并顺序：旧腾讯行 < 换手回补 < 新腾讯行 < 缓存行。缓存期点位/成交量保留缓存原值（精度更高、不改历史），
-    # 缓存无成交额/换手字段，merge_rows 不以空覆盖，故腾讯成交额与换手得以保留。
+    # 固定历史缓存保留原精度；滚动采集的旧日线用本轮收盘后的数据覆盖。
     cache_rows = [r for r in stored if r.get("src") == "cache"]
-    tencent_old = [r for r in stored if r.get("src") != "cache"]
-    merged = merge_rows(merge_rows(merge_rows(tencent_old, turn_only), fresh), cache_rows)
+    merged = merge_rows(merge_rows(merge_rows(stored, turn_only), fresh), cache_rows)
+    # 排程曾在盘中落盘。最近 30 天有站内同指数确认日线时，覆盖同日期点位。
+    confirmed = recent_confirmed_closes(meta["code"], today)
+    for row in merged:
+        if row["date"] in confirmed:
+            row.update(close=confirmed[row["date"]], src="confirmed-us-close")
     write_store(path, merged, PRICE_COLS)
     return merged, warns
 
@@ -1481,7 +1516,7 @@ def update_csi(meta: dict, today: str, calendar, calendar_end, get: Callable, of
     if not meta.get("csi"):
         return [], [], 0
     path = store_path("csi", meta["code"])
-    stored = load_store(path, CSI_COLS, set(CSI_COLS))
+    stored = [r for r in load_store(path, CSI_COLS, set(CSI_COLS)) if r["date"] <= today]
     if offline:
         return stored, [], 0
     if stored:
@@ -1495,6 +1530,7 @@ def update_csi(meta: dict, today: str, calendar, calendar_end, get: Callable, of
         fresh, dropped = fetch_csi_perf(meta["csi"], start, today, meta["floor"], calendar, calendar_end, get=get)
     except FetchError as e:
         return stored, [f"中证行情/PE更新失败，保留已有数据：{e}"], 0
+    fresh = [r for r in fresh if r["date"] <= today]
     if not fresh and not stored:
         return [], ["中证接口返回空数据"], dropped
     merged = merge_rows(stored, fresh)
@@ -1556,9 +1592,11 @@ def main(argv=None, get: Callable = http_get) -> int:
         return upstream_get(url, **kwargs)
 
     get = HostBreaker(offline_get if (args.offline or args.enrich_only) else request)
-    today = dt.date.today().isoformat()
+    now = dt.datetime.now(dt.timezone.utc)
+    cutoffs = completed_sessions(now)
+    today = now.date().isoformat()
     only = {c.strip() for c in args.only.split(",") if c.strip()}
-    gen = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+    gen = now.replace(microsecond=0).isoformat().replace("+00:00", "Z")
     run = {"generatedAt": gen, "mode": mode, "networkAllowed": not no_net, "args": vars(args), "indices": {}}
 
     def is_off(m):
@@ -1566,6 +1604,7 @@ def main(argv=None, get: Callable = http_get) -> int:
 
     def daily_result(meta):
         offline = is_off(meta)
+        today = cutoffs[meta["market"]]
         prices, warns = update_prices(meta, today, get, offline, args.since)
         if meta.get("cni_liquidity"):
             prices, cni_warns = with_cni_liquidity(meta, prices, today, get, offline)
@@ -1581,7 +1620,7 @@ def main(argv=None, get: Callable = http_get) -> int:
     for m in INDICES:
         if m.get("cni_turn"):
             rows, w = price_res[m["code"]]
-            rows, turn_warns = with_cni_turn(m, rows, today, turn_get, is_off(m))
+            rows, turn_warns = with_cni_turn(m, rows, cutoffs[m["market"]], turn_get, is_off(m))
             price_res[m["code"]] = (rows, w + turn_warns)
     # 2) A 股交易日历：上证指数可靠日线（缓存+腾讯）
     cal_rows = price_res["000001.SH"][0]
@@ -1601,14 +1640,14 @@ def main(argv=None, get: Callable = http_get) -> int:
         if args.no_csi:
             return (load_store(store_path("csi", m["code"]), CSI_COLS, set(CSI_COLS)), [], 0), \
                    (load_store(store_path("indicator", m["code"]), IND_COLS, set(IND_COLS)), [])
-        return (update_csi(m, today, calendar, calendar_end, get, is_off(m)),
+        return (update_csi(m, cutoffs[m["market"]], calendar, calendar_end, get, is_off(m)),
                 update_indicator(m, get, is_off(m)))
     with ThreadPoolExecutor(max_workers=2) as ex:
         csi_res = dict(zip([m["code"] for m in INDICES], ex.map(do_csi, INDICES)))
 
     # 4) provider：默认只读 data/providers/<name>.json；显式 --collect-providers 才在线 collect
     known = {m["code"] for m in INDICES}
-    a_cal_last = calendar_end or today
+    a_cal_last = calendar_end or cutoffs["A"]
     providers = []
     for name in [x.strip() for x in args.providers.split(",") if x.strip()]:
         if args.collect_providers and not args.offline:
@@ -1633,6 +1672,7 @@ def main(argv=None, get: Callable = http_get) -> int:
     for m in INDICES:
         prices, pw = price_res[m["code"]]
         (crow, cw, dropped), (irow, iw) = csi_res[m["code"]]
+        crow = [r for r in crow if r["date"] <= cutoffs[m["market"]]]
         if not prices and crow:
             # 无腾讯价格（如中证2000）时以中证官网收盘为点位
             prices = [{"date": r["date"], "close": r["close"], "volume": None, "src": "csi"} for r in crow if r.get("close")]

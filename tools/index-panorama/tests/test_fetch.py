@@ -660,5 +660,35 @@ class TestTencentTurnover(unittest.TestCase):
         self.assertIn("未采用", s["sources"]["amt"]["method"])
 
 
+
+
+class TestExchangeClose(unittest.TestCase):
+    def test_us_holiday_early_close_and_other_exchanges(self):
+        for instant, market, expected in [
+            ("2026-12-24T17:59:00+00:00", "US", "2026-12-23"),
+            ("2026-12-24T18:29:00+00:00", "US", "2026-12-23"),
+            ("2026-12-24T18:30:00+00:00", "US", "2026-12-24"),
+            ("2026-12-25T22:00:00+00:00", "US", "2026-12-24"),
+            ("2026-07-06T19:59:00+00:00", "US", "2026-07-02"),
+            ("2026-12-24T06:00:00+00:00", "A", "2026-12-23"),
+            ("2026-12-24T06:00:00+00:00", "HK", "2026-12-24"),
+        ]:
+            with self.subTest(instant=instant, market=market):
+                self.assertEqual(fd.completed_sessions(fd.dt.datetime.fromisoformat(instant))[market], expected)
+
+    def test_refresh_corrects_recent_close_and_rejects_future_bar(self):
+        meta = next(m for m in fd.INDICES if m["code"] == "SPX.US")
+        prior = [{"date": "2026-12-18", "close": 7285.53, "src": "tencent"}]
+        fresh = prior + [{"date": "2026-12-21", "close": 8000, "src": "tencent"}]
+        with tempfile.TemporaryDirectory() as store, mock.patch.object(fd, "STORE", store), \
+                mock.patch.object(fd, "fetch_tencent", return_value=fresh), \
+                mock.patch.object(fd, "recent_confirmed_closes", return_value={"2026-12-18": 7301.33}):
+            path = fd.store_path("price", meta["code"])
+            fd.write_store(path, prior, fd.PRICE_COLS)
+            rows, _ = fd.update_prices(meta, "2026-12-18", None, offline=False)
+            self.assertEqual([(r["date"], r["close"]) for r in rows], [("2026-12-18", 7301.33)])
+            self.assertEqual(fd.load_store(path, fd.PRICE_COLS, fd.PRICE_NUM), rows)
+
+
 if __name__ == "__main__":
     unittest.main()

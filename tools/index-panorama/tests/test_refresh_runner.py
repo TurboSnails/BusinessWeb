@@ -354,6 +354,31 @@ class TestBundleGate(unittest.TestCase):
         g = rr.bundle_gate(mini_bundle(), mini_bundle(pe_provider="csi"), fd, None)
         self.assertTrue(any("来源切换" in p for p in g["problems"]))
 
+    def test_switch_tolerates_one_ancient_gap_only(self):
+        """2026-12-23：上证380 PE 换到中证官网，只缺 2011-12-28 一天，不该拦住全部指数；近期或较多的缺口照旧拒收。"""
+        days = [(dt.date(2011, 1, 3) + dt.timedelta(days=i)).isoformat() for i in range(5000)]
+
+        def bundle(provider, missing=()):
+            b = mini_bundle(pe_provider=provider)
+            s = b["indices"][0]
+            s["d"] = days
+            for f in FIELDS:
+                s[f] = [None] * len(days)
+            s["price"] = [4000.0] * len(days)
+            s["pe"] = [None if d in missing else 13.0 for d in days]
+            for f in ("price", "pe"):
+                s["availability"][f]["count"] = sum(v is not None for v in s[f])
+            s["availability"]["pe"]["candidates"].append({"provider": "csi", "status": "ok", "count": 4999, "selected": False})
+            return b
+
+        def pe_problems(missing, provider="csi"):
+            g = rr.bundle_gate(bundle("domestic"), bundle(provider, missing), fd, None)
+            return [p for p in g["problems"] if ".pe:" in p], g["switched"]
+        self.assertEqual(pe_problems(["2011-12-28"]), ([], ["000300.SH.pe: domestic → csi（新来源缺 2011-12-28）"]))
+        self.assertTrue(pe_problems([days[-30]])[0])  # 近期缺口
+        self.assertTrue(pe_problems(["2011-12-27", "2011-12-28", "2011-12-29"])[0])  # 缺三天
+        self.assertTrue(pe_problems(["2011-12-28"], provider="domestic")[0])  # 没换来源却丢了旧值
+
     def test_revision_recorded_not_rejected(self):
         g = rr.bundle_gate(mini_bundle(), mini_bundle(pe=(12.9, 13.1)), fd, None)
         self.assertTrue(g["ok"], g["problems"])

@@ -45,7 +45,7 @@ export const age = (day: string, when: string) => Math.round((Date.parse(day) - 
 export const staleAfter = { 日: 5, 周: 12, 月: 62, 季: 145, 年: 400 }
 export function stale(metric: Metric, day: string) {
   const last = metric.points.at(-1)
-  return !last || age(day, last[0]) > staleAfter[metric.frequency]
+  return !last || age(day, last[0]) > (metric.maxAge ?? staleAfter[metric.frequency])
 }
 export function change(metric: Metric, day: string) {
   const { points, frequency } = metric
