@@ -53,6 +53,10 @@ jobs:
           key: index-panorama-raw-${{ github.run_id }}
           restore-keys: index-panorama-raw-
 
+      - name: Keep committed accumulations
+        # 逐日累积的 accum_*.json 随数据一起提交，比缓存新；缓存只在整次成功时才存，会用旧文件盖掉它们
+        run: git checkout -- "$APP/data/providers/domestic_raw"
+
       - name: Install dependencies
         run: |
           # requirements-ci.txt：xlrd + playwright（精确版本）。Chromium 只用于原站 EPS 的匿名只读抓取

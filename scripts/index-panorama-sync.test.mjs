@@ -177,6 +177,20 @@ test('compareBundles：蛋卷临时尾点可替换，周一网格与不同来源
   assert.match(compare()[0], /区间内丢失.*2026-11-16/)
 })
 
+test('compareBundles：换到已合格的候选来源时，只放过一年以前的零星缺口（与 runner 门禁一致）', () => {
+  const d = Array.from({ length: 5000 }, (_, i) => new Date(Date.UTC(2011, 0, 3) + i * 86400000).toISOString().slice(0, 10))
+  const make = (provider, missing = []) => ({
+    code: 'A', d, pe: d.map(x => (missing.includes(x) ? null : 1)),
+    availability: { pe: { provider, candidates: [{ provider: 'csi', status: 'ok', count: 4999 }] } },
+  })
+  const compare = (provider, missing) => compareBundles({ indices: [make('domestic')] }, { indices: [make(provider, missing)] })
+  assert.deepEqual(compare('csi', ['2011-12-28']), [])
+  assert.match(compare('domestic', ['2011-12-28'])[0], /区间内丢失/) // 没换来源却丢了旧值
+  assert.match(compare('other', ['2011-12-28'])[0], /区间内丢失/) // 不是上一版的合格候选
+  assert.match(compare('csi', [d.at(-30)])[0], /区间内丢失/) // 近期缺口
+  assert.match(compare('csi', ['2011-12-26', '2011-12-27', '2011-12-28'])[0], /区间内丢失 3/)
+})
+
 test('compareBundles：EPS 重采样允许日期平移，同时限制样本损失', () => {
   const before = { code: 'A', d: ['2026-11-01', '2026-11-06', '2026-11-11', '2026-11-16'], eps: [1, 1, 1, 1] }
   const after = { ...before, d: ['2026-11-02', '2026-11-07', '2026-11-12', '2026-11-17'] }

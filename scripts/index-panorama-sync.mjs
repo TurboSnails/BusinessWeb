@@ -185,6 +185,13 @@ const rollingHistory = (s, field) => {
   return url.includes('danjuanfunds.com/djapi/index_eva/') && url.includes('_history/')
 }
 
+/** 与 refresh_runner.py 的 is_negligible_loss 同步：换到上一版已合格的候选来源时，允许缺不超过 2 个（且不到千分之一）、都早于一年的旧观测。 */
+const negligibleLoss = (old, current, field, missing, total, newLast) => {
+  const from = old.availability?.[field]?.provider, to = current.availability?.[field]?.provider
+  const wasOk = old.availability?.[field]?.candidates?.some(c => c.provider === to && c.status === 'ok' && c.count > 0)
+  return from !== to && wasOk && missing.length <= Math.min(2, total * 0.001) && missing.every(d => dayDiff(d, newLast) > 365)
+}
+
 /** 检查整列、末日和区间内观测，保留 runner 允许的滚动窗口与重采样规则。 */
 export function compareBundles(prev, next) {
   const problems = []
@@ -219,7 +226,7 @@ export function compareBundles(prev, next) {
         if (d < newFirst || (keptFirst && d < keptFirst && dayDiff(newFirst, d) <= 14)) headTrim++
         else if (d <= newLast && !(d === oldLast && replaceTail)) missing.push(d)
       }
-      if (missing.length) problems.push(`${field} 区间内丢失 ${missing.length} 个旧观测（如 ${missing.slice(0, 3).join('、')}）`)
+      if (missing.length && !negligibleLoss(old, current, f, missing, before.length, newLast)) problems.push(`${field} 区间内丢失 ${missing.length} 个旧观测（如 ${missing.slice(0, 3).join('、')}）`)
       if (headTrim && after.length < before.length * 0.9) problems.push(`${field} 最早端被裁 ${headTrim} 个且新样本 ${after.length} < 原 ${before.length} 的 90%`)
     }
   }
