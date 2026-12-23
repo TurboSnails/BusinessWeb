@@ -4,11 +4,11 @@
     {
       "id": "eastmoney-datacenter",
       "url": "https://datacenter-web.eastmoney.com/api/data",
-      "fetchedAt": "2026-12-23T11:50:31.732Z"
+      "fetchedAt": "2026-12-23T15:58:53.655Z"
     }
   ],
   "asOf": "2026-12-23",
-  "generatedAt": "2026-12-23T11:50:31.733Z",
+  "generatedAt": "2026-12-23T15:58:53.656Z",
   "frequency": "intraday",
   "expectedLagDays": 2,
   "calendar": "cn",
@@ -20,13 +20,13 @@
   "data": {
     "schemaVersion": 1,
     "asOf": "2026-12-23",
-    "generatedAt": "2026-12-23T11:50:31.733Z",
-    "checkedAt": "2026-12-23T11:50:31.732Z",
+    "generatedAt": "2026-12-23T15:58:53.656Z",
+    "checkedAt": "2026-12-23T15:58:53.655Z",
     "source": [
       {
         "id": "eastmoney-datacenter",
         "url": "https://datacenter-web.eastmoney.com/api/data",
-        "fetchedAt": "2026-12-23T11:50:31.732Z"
+        "fetchedAt": "2026-12-23T15:58:53.655Z"
       }
     ],
     "coverage": {
@@ -45,7 +45,6 @@
         "113681",
         "118020",
         "118034",
-        "123091",
         "123107",
         "127040",
         "127045",
@@ -178,20 +177,6 @@
       "118034": {
         "name": "晶能转债",
         "status": "clear"
-      },
-      "123091": {
-        "name": "长海转债",
-        "kind": "maturity",
-        "noticeDate": "2026-12-16",
-        "recordDate": "2026-12-22",
-        "paymentDate": "2026-12-23",
-        "lastConvertDate": "2026-12-22",
-        "redeemPrice": 111,
-        "officialUrl": "https://static.cninfo.com.cn/finalpage/2026-12-16/1225730523.PDF",
-        "status": "alert",
-        "lastTradeDate": "2026-12-17",
-        "dateSource": "override",
-        "note": "到期兑付，含税及末期利息"
       },
       "123107": {
         "name": "温氏转债",
