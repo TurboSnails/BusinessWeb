@@ -15,6 +15,7 @@ const point = z.tuple([day, z.number().finite()])
 const metric = z.object({
   label: text, source: text, unit: text, frequency: z.enum(['日','周','月','季','年']),
   points: z.array(point).min(1).max(600), note: text, url: text.optional(), releasedAt: day.optional(),
+  maxAge: z.number().int().positive().max(400).optional(),
 })
 const internal = text.regex(/^\/(?![/\\])[^\\\s]*$/)
 const snapshot = z.object({

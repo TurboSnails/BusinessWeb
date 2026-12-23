@@ -11,7 +11,11 @@ const id = key => key.replace(':', '-')
 const code = key => key.split(':')[1]
 const link = s => `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a>`
 const list = items => `<ul>${items.map(i => `<li>${i}</li>`).join('')}</ul>`
-const at = '2026-12-21'
+// 报价日期跟着行情快照走；9 家不是同一天就停下，免得日期和数字对不上
+const priceDates = [...new Set([...order, 'us:GOOGL'].map(key => snapshot[key].date))]
+if (priceDates.length !== 1) throw new Error(`行情快照日期不一致：${priceDates.join('、')}`)
+const at = priceDates[0]
+const cn = day => `${Number(day.slice(5, 7))} 月 ${Number(day.slice(8, 10))} 日`
 
 const summary = order.map(key => {
   const s = studies.get(key)
@@ -47,7 +51,7 @@ writeFileSync('public/research/holdings-refresh-2026-12-22/index.html', `<!docty
 </style>
 <header id="top"><h1>9 家公司最新财报复核</h1>
 <p class="lead">八家重建情景，其中 Cerebras 是首次建档。Natera 的情景不变，只更正两处数字。GOOGL 与 GOOG 是同一家公司，共用情景。</p>
-<p>材料截至 2026 年 12 月 22 日，报价取 12 月 21 日供应商最后报价。财务数字来自公司公告和监管文件。标明“摘读”“转述”“推算”的内容，证据强度较低。</p>
+<p>材料截至 2026 年 12 月 24 日，报价取 ${cn(at)}供应商最后报价。财务数字来自公司公告和监管文件。标明“摘读”“转述”“推算”的内容，证据强度较低。</p>
 <p class="muted">情景价是研究假设，对应 2027 年底，没有折现，也没有分配概率。悲观价仍可能跌破。</p></header>
 <h2>最新财报</h2><div class="scroll"><table><thead><tr><th>公司</th><th>财报期与披露日</th><th>关键数字</th><th>来源</th></tr></thead><tbody>
 ${summary.map(r => `<tr><td><a href="#${id(r.key)}">${nameOf[r.key]}</a></td><td>${esc(r.period)}</td><td>${esc(r.figures)}</td><td>${link(r.source)}</td></tr>`).join('\n')}

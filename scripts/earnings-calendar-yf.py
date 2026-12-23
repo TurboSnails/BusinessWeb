@@ -130,10 +130,18 @@ def deep(t):
 
     def quarterly_revenue():
         df = t.quarterly_income_stmt
-        if df is None or len(df) == 0 or 'Total Revenue' not in df.index:
+        if df is None or len(df) == 0:
             return []
-        s = df.loc['Total Revenue']
-        return [{'periodEnd': iso(c)[:10], 'value': num(v)} for c, v in s.items() if iso(c) and num(v) is not None]
+        def rows(name):
+            return [{'periodEnd': iso(c)[:10], 'value': num(v)} for c, v in df.loc[name].items() if iso(c) and num(v) is not None]
+
+        if 'Total Revenue' in df.index:
+            return rows('Total Revenue')
+        # 2026-11 起 Yahoo 的季度利润表不再给 Total Revenue，只剩 Operating Revenue。
+        # 多数公司两者相同，保险、零售等不同（PGR 差 13.7%）：和预期接口里的去年同季营收对得上才用，对不上就留空。
+        year_ago = (estimate_row(t.revenue_estimate) or {}).get('yearAgo')
+        found = rows('Operating Revenue') if 'Operating Revenue' in df.index else []
+        return found if year_ago and any(abs(r['value'] / year_ago - 1) <= 0.001 for r in found) else []
 
     grab('info', info)
     grab('calendar', lambda: light(t))

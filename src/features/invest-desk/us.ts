@@ -7,6 +7,15 @@ const MIN_PE_SAMPLE = 24
 const PE_HIGH = 0.8
 const PE_LOW = 0.2
 const SAHM_TRIGGER = 0.5
+/** 几类官方数据发布得慢，按正常发布间隔算过期；写死 62 / 145 天会把「还没到发布日」误报成待更新。 */
+/** FactSet 周报逢感恩节停一期，间隔 14 天，再留 2 天采集 */
+const FACTSET_MAX_AGE = 16
+/** 就业数据记在当月 1 日，次月初公布下一期前最旧约 70 天 */
+const JOBS_MAX_AGE = 75
+/** PCE 记在当月 1 日，次月底公布下一期前最旧约 92 天 */
+const PCE_MAX_AGE = 100
+/** 季末盈利、企业利润约三个月后才有下一季，与市场雷达每股盈利的 200 天一致 */
+const QUARTER_END_MAX_AGE = 200
 
 const isRecord = (v: unknown): v is Record<string, unknown> =>
   typeof v === 'object' && v !== null && !Array.isArray(v)
@@ -106,7 +115,8 @@ function sourceNameAndUrl(series: Record<string, unknown> | null, fallbackName: 
       host = ''
     }
     const name =
-      /multpl/i.test(host) || /multpl/i.test(raw) ? 'multpl'
+      /shiller/i.test(raw) ? 'Shiller 数据'
+      : /multpl/i.test(host) || /multpl/i.test(raw) ? 'multpl'
       : /factset/i.test(host) || /factset/i.test(raw) ? 'FactSet'
       : /finra/i.test(host) || /finra/i.test(raw) ? 'FINRA'
       : /cftc/i.test(host) || /cftc/i.test(raw) ? 'CFTC'
@@ -121,7 +131,7 @@ function sourceNameAndUrl(series: Record<string, unknown> | null, fallbackName: 
 
 function metricFromUs(
   series: Record<string, unknown> | null,
-  opts: { label: string; note: string; sourceFallback: string; unitFallback: string; freqFallback: Metric['frequency'] },
+  opts: { label: string; note: string; sourceFallback: string; unitFallback: string; freqFallback: Metric['frequency']; maxAge?: number },
 ): Metric | null {
   const points = historyPoints(series, false)
   if (!points.length) return null
@@ -139,6 +149,7 @@ function metricFromUs(
   }
   if (url) m.url = url
   if (releasedAt) m.releasedAt = releasedAt
+  if (opts.maxAge) m.maxAge = opts.maxAge
   // multpl 的最新一点是当天股价算的临时值；来源连不上时它很快就不准，不能按月频等 62 天
   if (series?.refreshError && !points[points.length - 1]![0].endsWith('-01')) m.maxAge = 14
   return m
@@ -146,7 +157,7 @@ function metricFromUs(
 
 function metricFromMacro(
   series: Record<string, unknown> | null,
-  opts: { label: string; note: string; sourceFallback: string; unitFallback: string; freqFallback: Metric['frequency'] },
+  opts: { label: string; note: string; sourceFallback: string; unitFallback: string; freqFallback: Metric['frequency']; maxAge?: number },
 ): Metric | null {
   const points = historyPoints(series, true)
   if (!points.length) return null
@@ -167,6 +178,7 @@ function metricFromMacro(
     note: opts.note,
   }
   if (url) m.url = url
+  if (opts.maxAge) m.maxAge = opts.maxAge
   return m
 }
 
@@ -247,6 +259,7 @@ function valuationReading(us: Record<string, unknown> | null): Reading {
     sourceFallback: 'FactSet',
     unitFallback: '倍',
     freqFallback: '周',
+    maxAge: FACTSET_MAX_AGE,
   })
   const cape = metricFromUs(seriesOf(us, 'shillerCape'), {
     label: '标普500 CAPE',
@@ -334,6 +347,7 @@ function macroReading(macro: Record<string, unknown> | null): Reading {
     sourceFallback: 'FRED',
     unitFallback: '百分点',
     freqFallback: '月',
+    maxAge: JOBS_MAX_AGE,
   })
   const unrate = metricFromMacro(seriesOf(macro, 'unrate'), {
     label: '失业率',
@@ -341,6 +355,7 @@ function macroReading(macro: Record<string, unknown> | null): Reading {
     sourceFallback: 'FRED',
     unitFallback: '%',
     freqFallback: '月',
+    maxAge: JOBS_MAX_AGE,
   })
   const corePce = metricFromMacro(seriesOf(macro, 'corePce'), {
     label: '核心PCE同比',
@@ -348,6 +363,7 @@ function macroReading(macro: Record<string, unknown> | null): Reading {
     sourceFallback: 'FRED',
     unitFallback: '%',
     freqFallback: '月',
+    maxAge: PCE_MAX_AGE,
   })
 
   if (!sahm) {
@@ -440,17 +456,17 @@ function liquidityReading(us: Record<string, unknown> | null): Reading {
   }
 }
 
-const RADAR_SOURCES: Record<string, { label: string; frequency: Metric['frequency']; source: string; url: string; note: string }> = {
+const RADAR_SOURCES: Record<string, { label: string; frequency: Metric['frequency']; maxAge: number; source: string; url: string; note: string }> = {
   epsYoy: {
-    label: '标普过去12个月EPS同比 · 近50年', frequency: '季', source: 'Shiller / multpl', url: 'https://shillerdata.com/',
+    label: '标普过去12个月EPS同比 · 近50年', frequency: '季', maxAge: QUARTER_END_MAX_AGE, source: 'Shiller / multpl', url: 'https://shillerdata.com/',
     note: '已实现口径：过去 12 个月每股盈利较去年同期的变化，只取季末月。Shiller 数据之后的月份用 multpl 每股盈利补算，季末后约 3 个月才能拿到。衰退期同比大幅转负（2001 年末 −50.6%，2009 年一季度 −88.6%，2020 年末 −32.5%），随后因基数极低反弹（2010 年二季度 +793%），这几段会拉高纵轴。',
   },
   forwardEps: {
-    label: '前瞻EPS三个月修正', frequency: '周', source: 'FactSet Earnings Insight', url: 'https://advantage.factset.com/',
+    label: '前瞻EPS三个月修正', frequency: '周', maxAge: FACTSET_MAX_AGE, source: 'FactSet Earnings Insight', url: 'https://advantage.factset.com/',
     note: '未来 12 个月预期每股盈利（标普收盘 ÷ FactSet 前瞻市盈率推算）较约 3 个月前的变化。2016 年 12 月起，早年每月取一期。前瞻市盈率只有一位小数，变化值误差约 ±0.5 个百分点。',
   },
   profitGdp: {
-    label: '企业利润占GDP · 近50年', frequency: '季', source: 'FRED · 美国经济分析局', url: 'https://fred.stlouisfed.org/series/CP',
+    label: '企业利润占GDP · 近50年', frequency: '季', maxAge: QUARTER_END_MAX_AGE, source: 'FRED · 美国经济分析局', url: 'https://fred.stlouisfed.org/series/CP',
     note: '全美企业税后利润占名义 GDP 的比例，覆盖范围比标普 500 宽，用来对照盈利是否只集中在大公司。',
   },
 }
@@ -465,7 +481,7 @@ function radarMetrics(data: Datasets): Record<string, Metric> {
     const spec = RADAR_SOURCES[row.id]
     const points = spec ? parsePoints(row.history, 600) : []
     if (!spec || points.length < 2 || row.unit !== '%') continue
-    out[row.id] = { label: spec.label, unit: '%', points, source: spec.source, url: spec.url, frequency: spec.frequency, note: spec.note }
+    out[row.id] = { label: spec.label, unit: '%', points, source: spec.source, url: spec.url, frequency: spec.frequency, maxAge: spec.maxAge, note: spec.note }
   }
   return out
 }
@@ -482,6 +498,7 @@ function earningsReading(us: Record<string, unknown> | null, data: Datasets = {}
     sourceFallback: 'FactSet',
     unitFallback: '%',
     freqFallback: '周',
+    maxAge: FACTSET_MAX_AGE,
   })
   const fwd = metricFromUs(seriesOf(us, 'spxForwardEpsChange'), {
     label: '预期EPS较季末变动',
@@ -489,6 +506,7 @@ function earningsReading(us: Record<string, unknown> | null, data: Datasets = {}
     sourceFallback: 'FactSet',
     unitFallback: '%',
     freqFallback: '周',
+    maxAge: FACTSET_MAX_AGE,
   })
   const thisYear = metricFromUs(seriesOf(us, 'spxEarningsThisYear'), {
     label: '本年盈利增长预期',
@@ -496,6 +514,7 @@ function earningsReading(us: Record<string, unknown> | null, data: Datasets = {}
     sourceFallback: 'FactSet',
     unitFallback: '%',
     freqFallback: '周',
+    maxAge: FACTSET_MAX_AGE,
   })
 
   const radar = radarMetrics(data)

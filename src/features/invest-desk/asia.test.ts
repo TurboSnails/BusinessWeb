@@ -18,6 +18,7 @@ function realDatasets(): Datasets {
     'market-cycle': loadJson('market-cycle'),
     'index-history': loadJson('index-history'),
     'market-cycle-hk-pe-history': loadJson('market-cycle-hk-pe-history'),
+    'market-cycle-auto': loadJson('market-cycle-auto'),
     'cycle-hk-south': loadJson('cycle-hk-south'),
   }
 }
@@ -256,6 +257,20 @@ describe('asiaReadings error fixtures', () => {
     expect(valuation.metrics[0]?.points).toEqual([['2026-01-10', 11]])
     expect(valuation.observation).toMatch(/暂不判高低/)
     expect(valuation.observation).toMatch(/自 2026-01-10 起仅 1 点/)
+  })
+
+  it('恒指市盈率：冻结留档之后的月份用每日采集补上，不改旧月份，不收非官方来源', () => {
+    const official = 'https://www.hsi.com.hk/content/hsi.xlsx'
+    const fact = (observationDate: string, value: number, extra = {}) => ({ metricId: 'pe', market: 'hsi', kind: 'observed', frequency: 'monthly', source: official, observationDate, value, ...extra })
+    const data: Datasets = {
+      'market-cycle-hk-pe-history': { rows: [{ date: '2026-09-30', hsi: 13.79, publishedAt: '2026-10-02', source: 'https://www.hsi.com.hk/a.pdf' }] },
+      'market-cycle-auto': { facts: [fact('2026-11-30', 12.82), fact('2026-09-30', 99), fact('2026-10-30', 13.04),
+        fact('2026-12-31', 88, { source: 'https://eniu.com/x' }), fact('2026-12-31', 77, { market: 'hstech' })] },
+    }
+    const m = asiaReadings('hk', data).find(r => r.id === 'valuation')!.metrics[0]!
+    expect(m.points).toEqual([['2026-09-30', 13.79], ['2026-10-30', 13.04], ['2026-11-30', 12.82]])
+    expect(m.url).toBe(official)
+    expect(m.releasedAt).toBeUndefined()
   })
 
   it('wrong types at file root do not throw', () => {

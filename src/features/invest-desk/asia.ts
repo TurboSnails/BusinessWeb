@@ -7,6 +7,11 @@ const MAX_POINTS = 120
 const MIN_PERCENTILE_N = 24
 const INSUFFICIENT = '资料不足'
 const SAMPLE_THIN = '样本不足'
+/** 月度数据记在当月 1 日，下一期公布前的正常天数：美国利率约 65 天，中国 CPI、货币约 75 天，留几天采集 */
+const RATE_MAX_AGE = 75
+const CN_MONTHLY_MAX_AGE = 85
+/** 美联储汇率表每周一公布到上周五，公布前最旧 10 天，遇假日再晚一两天 */
+const WEEKLY_FX_MAX_AGE = 12
 
 const TO: Record<'valuation' | 'macro' | 'liquidity' | 'earnings', string> = {
   valuation: '/invest/index-valuation',
@@ -163,6 +168,7 @@ function metric(partial: {
   frequency: Freq
   note: string
   releasedAt?: string
+  maxAge?: number
 }): Metric | null {
   const points = normalizePoints(partial.points)
   if (!points.length) return null
@@ -175,6 +181,7 @@ function metric(partial: {
     note: partial.note,
   }
   if (partial.url) m.url = partial.url
+  if (partial.maxAge) m.maxAge = partial.maxAge
   const released = calendarDay(partial.releasedAt)
   if (released) m.releasedAt = released
   return m
@@ -292,6 +299,7 @@ function cnMacro(data: Datasets): Reading {
     points: m1m2All,
     source: '人民银行',
     frequency: '月',
+    maxAge: CN_MONTHLY_MAX_AGE,
     note: 'M1同比减M2同比，官方货币供应口径。辅助观察流动性结构。',
   })
   if (m1m2M && metrics.length < 3) metrics.push(m1m2M)
@@ -303,6 +311,7 @@ function cnMacro(data: Datasets): Reading {
     points: cpi,
     source: '国家统计局',
     frequency: '月',
+    maxAge: CN_MONTHLY_MAX_AGE,
     note: '居民消费价格同比。',
   })
   if (cpiM && metrics.length < 3) metrics.push(cpiM)
@@ -433,6 +442,7 @@ function hkOfficialPe(data: Datasets): { all: Point[]; releasedAt?: string; sour
   let releasedAt: string | undefined
   let sourceUrl: string | undefined
   let newest = ''
+  let liveNewest = ''
   for (const row of file.rows) {
     if (!isRecord(row)) continue
     const day = calendarDay(row.date)
@@ -444,6 +454,20 @@ function hkOfficialPe(data: Datasets): { all: Point[]; releasedAt?: string; sour
     newest = day
     releasedAt = calendarDay(row.publishedAt) ?? undefined
     sourceUrl = typeof row.source === 'string' && row.source.startsWith('https://') ? row.source : undefined
+  }
+  // 留档文件是冻结的 60 个月月报；其后的月份由每日采集写进 market-cycle-auto，同为恒生官网月末 PE。
+  const live = dataset(data, 'market-cycle-auto')
+  for (const fact of Array.isArray(live?.facts) ? live.facts : []) {
+    if (!isRecord(fact) || fact.metricId !== 'pe' || fact.market !== 'hsi' || fact.kind !== 'observed' || fact.frequency !== 'monthly') continue
+    if (typeof fact.source !== 'string' || !fact.source.startsWith('https://www.hsi.com.hk/')) continue
+    const day = calendarDay(fact.observationDate)
+    const pe = finiteNumber(fact.value)
+    if (!day || pe === null || pe <= 0 || day.slice(0, 7) <= newest.slice(0, 7)) continue
+    byDate.set(day, pe)
+    if (day <= liveNewest) continue
+    liveNewest = day
+    releasedAt = undefined
+    sourceUrl = fact.source
   }
   const all = [...byDate.entries()].sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0))
   return { all, releasedAt, sourceUrl }
@@ -472,7 +496,7 @@ function hkValuation(data: Datasets): Reading {
     source: '恒生指数公司',
     url: sourceUrl ?? 'https://www.hsi.com.hk/',
     frequency: '月',
-    note: '恒生指数公司月报公布的月末市盈率。' + note,
+    note: '恒生指数公司公布的月末市盈率。' + note,
     releasedAt,
   })
   if (peM) metrics.push(peM)
@@ -528,6 +552,7 @@ function hkMacro(data: Datasets): Reading {
     source: 'FRED',
     url: 'https://fred.stlouisfed.org/series/FEDFUNDS',
     frequency: '月',
+    maxAge: RATE_MAX_AGE,
     note: '美国联邦基金利率。港元联系汇率下的外部利率环境，非香港本地经济读数。',
   })
   if (fedM) metrics.push(fedM)
@@ -540,6 +565,7 @@ function hkMacro(data: Datasets): Reading {
     source: 'FRED',
     url: 'https://fred.stlouisfed.org/series/DEXHKUS',
     frequency: '日',
+    maxAge: WEEKLY_FX_MAX_AGE,
     note: '联系汇率区间约7.75–7.85。本地汇价锚。',
   })
   if (hkdM && metrics.length < 3) metrics.push(hkdM)

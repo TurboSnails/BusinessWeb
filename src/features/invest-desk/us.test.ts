@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import type { Datasets, Metric, Reading } from './types'
-import { statusOf } from './model'
+import { stale, statusOf } from './model'
 import { normalizeDate, parsePoints, quarterFromName, samplePercentile, usReadings } from './us'
 
 const root = resolve(process.cwd(), 'public/data')
@@ -138,6 +138,30 @@ describe('usReadings · 真实夹具', () => {
     expect(at(file({}), '2026-12-24')).not.toBe('待更新')
     // 月初的正式月度值仍按月频
     expect(at(file({ refreshError: '来源连接失败' }, '2026-12-01'), '2026-12-24')).not.toBe('待更新')
+  })
+
+  it('官方还没到发布日的数据不标待更新，真的漏了一期才标', () => {
+    const readings = usReadings(realData())
+    const late = (label: string, last: string, day: string) => {
+      const m = readings.flatMap(r => r.metrics).find(x => x.label.startsWith(label))!
+      return stale({ ...m, points: [[last, 1]] }, day)
+    }
+    // 11 月失业率要用到 1 月上旬，11 月 PCE 要用到 1 月底
+    expect(late('失业率', '2026-11-01', '2027-01-08')).toBe(false)
+    expect(late('失业率', '2026-11-01', '2027-01-20')).toBe(true)
+    expect(late('核心PCE', '2026-11-01', '2027-01-29')).toBe(false)
+    expect(late('核心PCE', '2026-11-01', '2027-02-15')).toBe(true)
+    // 二季度盈利和企业利润要用到年底
+    expect(late('标普过去12个月EPS', '2026-06-30', '2026-12-31')).toBe(false)
+    expect(late('企业利润占GDP', '2026-06-30', '2027-01-20')).toBe(true)
+    // FactSet 停一期不算断，停两期算
+    expect(late('预期EPS较季末变动', '2026-12-11', '2026-12-24')).toBe(false)
+    expect(late('预期EPS较季末变动', '2026-12-11', '2026-12-28')).toBe(true)
+  })
+
+  it('估值来源换成 Shiller 数据时写明来源名', () => {
+    const file = { series: { spxPe: { unit: '倍', frequency: '月频', source: 'https://shillerdata.com/', history: [['2026-11-01', 25], ['2026-12-01', 26]] } } }
+    expect(byId(usReadings({ 'us-market-data': file }), 'valuation').metrics[0]).toMatchObject({ source: 'Shiller 数据', url: 'https://shillerdata.com/' })
   })
 
   it('宏观只标触发与否，单位不用pp', () => {

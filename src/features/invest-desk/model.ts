@@ -24,7 +24,7 @@ export const inputs: Record<Market, string[]> = {
   us: ['us-market-data', 'macro-us', 'us-market-breadth', 'portfolio-prices/SPY', 'market-radar-summary'],
   qqq: ['us-market-data', 'macro-us', 'us-market-breadth', 'portfolio-prices/QQQ', 'index-history', 'tech-etf-compare', 'earnings-track'],
   cn: ['cn-market-data', 'macro-cn', 'index-history', 'market-cycle-breadth-history', 'return-benchmark-csi300'],
-  hk: ['macro-hk', 'index-history', 'market-cycle-breadth-history', 'market-cycle-hk-pe-history', 'cycle-hk-south', 'market-cycle'],
+  hk: ['macro-hk', 'index-history', 'market-cycle-breadth-history', 'market-cycle-hk-pe-history', 'market-cycle-auto', 'cycle-hk-south', 'market-cycle'],
 }
 export type Board = {
   money?: MoneyCredit
