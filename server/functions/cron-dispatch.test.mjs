@@ -109,16 +109,23 @@ test('duplicate skip: active run always skips; recent success skips only where c
   assert.match(r.body.skipped, /运行中/)
   assert.equal(active.calls.length, 1, 'no POST when skipping')
 
-  const recent = fakeFetch({ runs: [run('2026-11-16T19:00:00Z', 'completed', 'success', 'workflow_dispatch')] }) // 3h20m 前成功
+  const recent = fakeFetch({ runs: [run('2026-11-16T22:00:00Z', 'completed', 'success', 'workflow_dispatch')] }) // 20 分钟前成功
   r = res(); await createCronDispatch({ fetchImpl: recent.impl, env: ENV, now: () => NOW, log: silent })(req('company-refresh.yml'), r)
   assert.equal(r.body.dispatched, false)
-  assert.match(r.body.skipped, /360 分钟内已有成功运行/)
+  assert.match(r.body.skipped, /30 分钟内已有成功运行/)
 
   // 不忽略排程运行的工作流：近期成功的兜底排程照样算
-  const spread = fakeFetch({ runs: [run('2026-11-16T19:00:00Z')] })
+  const spread = fakeFetch({ runs: [run('2026-11-16T22:00:00Z')] })
   r = res(); await createCronDispatch({ fetchImpl: spread.impl, env: ENV, now: () => NOW, log: silent })(req('spread-snapshot.yml'), r)
   assert.equal(r.body.dispatched, false)
-  assert.match(r.body.skipped, /360 分钟内已有成功运行/)
+  assert.match(r.body.skipped, /30 分钟内已有成功运行/)
+
+  // 收盘前手动跑过一次，不能挡掉收盘后的准点派发
+  for (const workflow of ['macro-snapshot.yml', 'company-refresh.yml', 'us-activity-scan.yml']) {
+    const intraday = fakeFetch({ runs: [run('2026-11-16T20:09:00Z', 'completed', 'success', 'workflow_dispatch')] })
+    r = res(); await createCronDispatch({ fetchImpl: intraday.impl, env: ENV, now: () => NOW, log: silent })(req(workflow), r)
+    assert.equal(r.body.dispatched, true, workflow)
+  }
 
   // 每日分析第二次核验不因第一次成功而跳过
   const daily = fakeFetch({ runs: [run('2026-11-16T21:30:00Z')] })
@@ -162,18 +169,18 @@ test('every vercel.json cron-dispatch path names an allowlisted workflow file th
     assert.ok(existsSync(new URL(`../../.github/workflows/${workflow}`, import.meta.url)), `${workflow} missing`)
   }
   assert.deepEqual(dispatched.filter(([w]) => w === 'earnings-calendar.yml').map(([, s]) => s), ['0 23 * * *'])
-  assert.deepEqual(WORKFLOWS['earnings-calendar.yml'], { skipIfSucceededWithinMinutes: 360, ignoreScheduledRuns: true })
+  assert.deepEqual(WORKFLOWS['earnings-calendar.yml'], { skipIfSucceededWithinMinutes: 30, ignoreScheduledRuns: true })
   assert.deepEqual(dispatched.filter(([w]) => w === 'macro-snapshot.yml').map(([, s]) => s), ['0 22 * * 1-5'])
-  assert.deepEqual(WORKFLOWS['macro-snapshot.yml'], { skipIfSucceededWithinMinutes: 360, ignoreScheduledRuns: true })
+  assert.deepEqual(WORKFLOWS['macro-snapshot.yml'], { skipIfSucceededWithinMinutes: 30, ignoreScheduledRuns: true })
   assert.deepEqual(dispatched.filter(([w]) => w === 'us-activity-scan.yml').map(([, s]) => s), ['0 22 * * 1-5'])
-  assert.deepEqual(WORKFLOWS['us-activity-scan.yml'], { skipIfSucceededWithinMinutes: 360, ignoreScheduledRuns: true })
+  assert.deepEqual(WORKFLOWS['us-activity-scan.yml'], { skipIfSucceededWithinMinutes: 30, ignoreScheduledRuns: true })
 })
 
-test('earnings calendar dispatch: a late fallback schedule run (often a no-op) does not block it; a dispatched run within 6 hours does', async () => {
+test('earnings calendar dispatch: a late fallback schedule run (often a no-op) does not block it; a dispatched run within 30 minutes does', async () => {
   const lateFallback = fakeFetch({ runs: [run('2026-11-16T19:00:00Z', 'completed', 'success', 'schedule')] })
   const r0 = res(); await createCronDispatch({ fetchImpl: lateFallback.impl, env: ENV, now: () => NOW, log: silent })(req('earnings-calendar.yml'), r0)
   assert.equal(r0.body.dispatched, true)
-  const recent = fakeFetch({ runs: [run('2026-11-16T19:00:00Z', 'completed', 'success', 'workflow_dispatch')] })
+  const recent = fakeFetch({ runs: [run('2026-11-16T22:00:00Z', 'completed', 'success', 'workflow_dispatch')] })
   let r = res(); await createCronDispatch({ fetchImpl: recent.impl, env: ENV, now: () => NOW, log: silent })(req('earnings-calendar.yml'), r)
   assert.equal(r.body.dispatched, false)
   const old = fakeFetch({ runs: [run('2026-11-15T23:10:00Z')] })
@@ -199,5 +206,5 @@ test('finance news registers both daily slots and a six-hour dispatch deduplicat
   const schedules = crons.filter(cron => new URL(cron.path, 'https://x').searchParams.get('workflow') === 'finance-news.yml')
     .map(cron => cron.schedule)
   assert.deepEqual(schedules, ['30 11 * * *', '30 23 * * *'])
-  assert.deepEqual(WORKFLOWS['finance-news.yml'], { skipIfSucceededWithinMinutes: 360, ignoreScheduledRuns: true })
+  assert.deepEqual(WORKFLOWS['finance-news.yml'], { skipIfSucceededWithinMinutes: 30, ignoreScheduledRuns: true })
 })

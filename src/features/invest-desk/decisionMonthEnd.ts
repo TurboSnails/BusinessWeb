@@ -40,7 +40,7 @@ const points = (n: number) => Math.round(n).toLocaleString('en-US')
 export function officialTier(strategy: LoadedStrategy | null | undefined, today = nyClock(new Date()).date): TierId | null {
   if (!strategy || strategy.freshness?.stale !== false || strategy.freshness.partial) return null
   const { official } = strategy.data.current
-  return confirmedOfficialMonth(official, today) ? official.tier : null
+  return confirmedOfficialMonth(official, today) ? official?.tier ?? null : null
 }
 
 export function monthEndOutlook(file: CompositeFile | null | undefined, official: TierId | null, now = new Date()): MonthEnd {

@@ -208,8 +208,9 @@ test('估值夹具：发行人市值规则 1～6 与倍数（美元口径、只�
 
 test('外壳：screener/us-fundamentals.json 的 asOf 取 edgarCutoff，覆盖率不足记 partial', () => {
   const spec = specFor('public/data/screener/us-fundamentals.json')
-  assert.equal(spec.frequency, 'daily')
-  assert.equal(spec.expectedLagDays, 4)
+  // 目前手工运行、没有页面读取；SCR-3 的定时任务上线后与 dataset-specs 一起改回 daily / 4
+  assert.equal(spec.frequency, 'irregular')
+  assert.equal(spec.expectedLagDays, 45)
   const body = { schema: SCHEMA.fundamentals, market: 'us', edgarCutoff: '2026-12-17', universe: { total: 10, withFinancials: 9, rules: [], coverageLabel: 'full' }, coverage: {}, sectors: [], sectorScheme: 'sic-major', rows: {} }
   const env = envelopeFor('screener/us-fundamentals.json', body, { generatedAt: '2026-12-18T09:00:00.000Z' })
   assert.equal(env.asOf, '2026-12-17')

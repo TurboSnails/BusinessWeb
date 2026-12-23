@@ -6,7 +6,7 @@ name: Update earnings calendar
 # 每个源独立，失败时沿用上次文件里该源的条目与原日期。沿用条目不进入预期存档。
 # 准点触发由 Vercel Cron（vercel.json，UTC 23:00–23:59，每天）调用 workflow_dispatch：美股盘后财报（约 UTC 21:00）已公布、
 # Yahoo 实际 EPS 已更新，且在 A 股 / 港股开盘（北京时间 09:30）之前。下面的 schedule 只作兜底：GitHub 排程常迟到数小时，
-# 若 20 小时内已有本工作流的提交则跳过（反过来，cron-dispatch 见到 6 小时内已成功的运行也不再派发）。
+# 若 20 小时内已有本工作流的提交则跳过（反过来，cron-dispatch 见到 30 分钟内已成功的运行也不再派发）。
 on:
   schedule:
     - cron: '40 23 * * *'

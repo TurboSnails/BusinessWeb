@@ -11,30 +11,36 @@ export const REPO = 'TurboSnails/BusinessWeb'
 export const REF = 'main'
 
 /**
+ * 去重只防同一档短时间内重复派发。原来是 6 小时：2026-12-23 盘中 20:09 手动跑过一次宏观快照，
+ * 收盘后 22 点档因此被跳过，当天收盘价和档位读数没有更新。30 分钟不会伸到冬令时收盘（21:00 UTC）之前。
+ */
+export const RECENT_MINUTES = 30
+
+/**
  * 允许触发的工作流（白名单）。skipIfSucceededWithinMinutes：最近这么多分钟内已有成功运行就不再派发；
  * 0 表示只在已有排队/运行中的同一工作流时跳过（每日分析一天两次核验，第二次不能因第一次成功而跳过）。
  * ignoreScheduledRuns：判断「已有成功运行」时不算 GitHub schedule 触发的运行。用于兜底排程不早于准点触发的工作流：
  * 迟到的兜底排程见到 20 小时内已有提交会直接 exit 0，也记为 success；2026-12-02 财报前瞻的兜底排程迟到约 19 小时、
- * 18:30 空跑，23:00 的准点派发因此被「6 小时内已有成功运行」跳过，当天美股盘后财报（CRM 等）没有更新。
+ * 18:30 空跑，23:00 的准点派发因此被「6 小时内已有成功运行」跳过（当时的去重窗口），当天美股盘后财报（CRM 等）没有更新。
  * 兜底排程真跑了的那种情况，准点再跑一次只是多一次同样的采集（宁可重复也不漏跑）。
  */
 export const WORKFLOWS = Object.freeze({
   'daily-analysis-snapshot.yml': { skipIfSucceededWithinMinutes: 0 },
-  'company-refresh.yml': { skipIfSucceededWithinMinutes: 360, ignoreScheduledRuns: true },
-  'spread-snapshot.yml': { skipIfSucceededWithinMinutes: 360 },
-  'etf-technical.yml': { skipIfSucceededWithinMinutes: 360 },
+  'company-refresh.yml': { skipIfSucceededWithinMinutes: RECENT_MINUTES, ignoreScheduledRuns: true },
+  'spread-snapshot.yml': { skipIfSucceededWithinMinutes: RECENT_MINUTES },
+  'etf-technical.yml': { skipIfSucceededWithinMinutes: RECENT_MINUTES },
   // 宏观温度：工作日美股收盘后；日频指标 7 天阈值，周更会过期
-  'macro-snapshot.yml': { skipIfSucceededWithinMinutes: 360, ignoreScheduledRuns: true },
+  'macro-snapshot.yml': { skipIfSucceededWithinMinutes: RECENT_MINUTES, ignoreScheduledRuns: true },
   // 美股成交量激增与期权异常：期权链只有收盘后到次日开盘前能取到当天的数据，兜底排程常迟到到次日盘中就取不到了
-  'us-activity-scan.yml': { skipIfSucceededWithinMinutes: 360, ignoreScheduledRuns: true },
+  'us-activity-scan.yml': { skipIfSucceededWithinMinutes: RECENT_MINUTES, ignoreScheduledRuns: true },
   // 财报前瞻：每天 UTC 23 点（美股盘后财报已出、亚洲开盘前）；GitHub 兜底排程 23:40
-  'earnings-calendar.yml': { skipIfSucceededWithinMinutes: 360, ignoreScheduledRuns: true },
+  'earnings-calendar.yml': { skipIfSucceededWithinMinutes: RECENT_MINUTES, ignoreScheduledRuns: true },
   // ETF 择时影子运行：工作日 A 股收盘后（UTC 8 点 = 北京 16:00–16:59），次日早上的择时观察邮件读取它的产物
-  'etf-timing-shadow.yml': { skipIfSucceededWithinMinutes: 360 },
+  'etf-timing-shadow.yml': { skipIfSucceededWithinMinutes: RECENT_MINUTES },
   // 统一汇率表：工作日北京 10 点档（中间价 9:15 公布后），当天同花顺 AH 与 DCF 预填按行情日读它
-  'fx-rates.yml': { skipIfSucceededWithinMinutes: 360 },
+  'fx-rates.yml': { skipIfSucceededWithinMinutes: RECENT_MINUTES },
   // 财经热点：每天北京 07:30、19:30 两档（两条 Vercel Cron，各每天一次）；GitHub 兜底晚 40 分钟
-  'finance-news.yml': { skipIfSucceededWithinMinutes: 360, ignoreScheduledRuns: true },
+  'finance-news.yml': { skipIfSucceededWithinMinutes: RECENT_MINUTES, ignoreScheduledRuns: true },
 })
 
 const ACTIVE = new Set(['queued', 'in_progress', 'waiting', 'requested', 'pending'])

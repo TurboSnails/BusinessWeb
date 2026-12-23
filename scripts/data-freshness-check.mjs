@@ -1223,11 +1223,11 @@ export function judgeWorkflow(wf, runs, now, meta = null, failureEvidence = () =
     bump('warn')
     notes.push(`排程 ${dueFire.toISOString().slice(0, 16)}Z 之后 24 小时内没有定时运行（被 GitHub 丢弃或工作流被停用？）`)
   }
-  // Vercel 派发：最近一个已过 DISPATCH_PAIR_MINUTES 的触发前 6 小时到后 2 小时内应有运行（6 小时内已成功时派发端会跳过）
+  // Vercel 派发：最近一个已过 DISPATCH_PAIR_MINUTES 的触发前 30 分钟到后 2 小时内应有运行（30 分钟内已成功时派发端会跳过）
   const dueDispatch = firesBetween(dispatchCrons, new Date(since), new Date(now.getTime() - DISPATCH_PAIR_MINUTES * 60_000)).at(-1)
   if (dueDispatch && !sorted.some(r => {
     const t = Date.parse(r.createdAt)
-    return t >= dueDispatch.getTime() - 6 * 3_600_000 && t <= dueDispatch.getTime() + DISPATCH_PAIR_MINUTES * 60_000
+    return t >= dueDispatch.getTime() - 30 * 60_000 && t <= dueDispatch.getTime() + DISPATCH_PAIR_MINUTES * 60_000
   })) {
     bump('warn')
     notes.push(`Vercel Cron ${dueDispatch.toISOString().slice(0, 16)}Z 前后没有运行（CRON_SECRET／GITHUB_DISPATCH_TOKEN 未配置或派发失败？查 Vercel → Cron Jobs → View Logs）`)

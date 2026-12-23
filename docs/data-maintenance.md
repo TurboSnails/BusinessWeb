@@ -220,7 +220,7 @@ uv run pytest -q tests/test_fq_site.py
 
 - `turbulence-mf-forward`（`data(turbulence-mf-forward)`，L-138）：每月 1–15 日 UTC 23:45、2–16 日 UTC 14:00；只在上月收完且上月末正式定档后写一次（通常每月 1 次提交），其余运行没有变化不提交。
 - `l077k2-forward`（`data(l077k2-forward)`，L-141）：每月 1–15 日 UTC 23:50、2–16 日 UTC 14:05（排在 L-138 之后、同并发组）；只在上月收完且上月末正式定档后写一次（通常每月 1 次提交），其余运行没有变化不提交。
-- `finance-news`（`data(finance-news)`，2026-12-18 起，「财经热点」`/invest/news`；同一次运行还更新「宏观数据日历」`/invest/macro-calendar` 的 `macro-calendar.json`，日历失败不挡新闻）：Vercel Cron 北京 07:30、19:30 各一次准点派发（`cron-dispatch` 6 小时去重），GitHub 排程晚 40 分钟兜底；每档至多 1 次提交与 1 次 Pages 派发，Vercel 按至多 2 个独立数据批次预算。见闻接口全失败时不写文件、工作流失败；单接口失败保留上一版（`carried`）。改分类规则后用 `node scripts/finance-news.mjs --reclassify` 离线重算，不请求源站；首抓或断档用 `--backfill`（快讯最多 45 页）。
+- `finance-news`（`data(finance-news)`，2026-12-18 起，「财经热点」`/invest/news`；同一次运行还更新「宏观数据日历」`/invest/macro-calendar` 的 `macro-calendar.json`，日历失败不挡新闻）：Vercel Cron 北京 07:30、19:30 各一次准点派发（`cron-dispatch` 30 分钟去重），GitHub 排程晚 40 分钟兜底；每档至多 1 次提交与 1 次 Pages 派发，Vercel 按至多 2 个独立数据批次预算。见闻接口全失败时不写文件、工作流失败；单接口失败保留上一版（`carried`）。改分类规则后用 `node scripts/finance-news.mjs --reclassify` 离线重算，不请求源站；首抓或断档用 `--backfill`（快讯最多 45 页）。
 - `erp-rsrs-forward`（`data(erp-rsrs-forward)`）：工作日北京 19:50、23:30 与次日 07:30 各一次，只在有新收盘行时提交（每个交易日约 1 次）；月末那天等 L-057 写入当月 ERP。
 - L-139 转债「模型价 + 双低」前推（`cbond-bsdl-forward.yml`，比 L-093 晚 5 分钟、同并发组）：月末排序要取 121 天的数据中心逐日转债、个股估值表正股收盘与 Shibor 3M，单次约 3–5 分钟；个股估值表当天没更新到 90% 正股就不排序、等下一次（成交日 13:35 是最后一次），证据留档在 `data-raw/cbond-bsdl-forward/raw/`。
 
@@ -273,13 +273,13 @@ uv run pytest -q tests/test_fq_site.py
 
 **重复运行的处理**（GitHub `schedule` 保留为兜底，未删除）：
 
-- 派发前查该工作流最近 10 次运行：已有排队／运行中的 → 跳过；`company-refresh`、`spread-snapshot`、`etf-technical` 6 小时内已有成功运行 → 跳过；`daily-analysis` 只看排队／运行中（一天两次核验，第二次不能因第一次成功跳过）。查询失败时照常派发（宁可重复不漏跑），响应里 `duplicateCheck` 写明原因。
+- 派发前查该工作流最近 10 次运行：已有排队／运行中的 → 跳过；其余工作流 30 分钟内已有成功运行 → 跳过（2026-12-24 前是 6 小时，盘中手动跑一次就会挡掉收盘后的准点更新）；`daily-analysis` 只看排队／运行中（一天两次核验，第二次不能因第一次成功跳过）。查询失败时照常派发（宁可重复不漏跑），响应里 `duplicateCheck` 写明原因。
 - `daily-analysis-snapshot.yml`：幂等（只追加缺失日期、无变化不提交），迟到的兜底排程再跑一次也无害，还顺带回补。
 - `spread-snapshot.yml`、`etf-technical.yml`：生成最新快照，无变化不提交；重复运行无害。
 - `company-refresh.yml`：兜底排程改为与 Vercel 相同的 `0 22 * * 1-5`，并且 **schedule 事件下 20 小时内已有 `data(companies): 行情刷新` 提交就跳过**——否则迟到 6–10 小时的兜底会落在亚洲盘中。2026-12-01 起 `normalize-market-refresh.py` 会把常规收盘前的报价单独放进 `companyMarketSnapshot.json` 的 `live`，不覆盖收盘价；公司库、估值覆盖层与林奇只按收盘价更新。Vercel 未配置时兜底照常运行，盘中运行因此也不会把盘中价写成 close。手动全量刷新目录（无 `AUTO.txt`）仍保护不被覆盖。
 - `company-refresh.yml` 的日期变量 `D` 由 `TZ=Asia/Yerevan` 改为 `TZ=America/New_York`：22:00 UTC 时埃里温已是次日 02:00，周五收盘会被记成周六的目录／快照日期，手动目录检查也会对错日子；纽约日期在 22:00 UTC 正好等于刚收盘的交易日（也是 A/H 股当天）。`AUTO.txt` 标记与 14 天清理逻辑不变。
 
-**巡检**：`scripts/data-freshness-check.mjs` 从 `vercel.json` 读出这些 cron，报告多一列「Vercel Cron 派发 · 近 10 次延迟」（`workflow_dispatch` 运行配对到它之前 2 小时内的触发时刻；Hobby 下含小时内抖动）；准点派发的运行也算「排程已执行」；最近一个触发前 6 小时到后 2 小时内没有任何运行时提示「Vercel Cron … 前后没有运行」。环境变量配好之前，这条提示会一直出现（只是提示，不开告警 issue）。
+**巡检**：`scripts/data-freshness-check.mjs` 从 `vercel.json` 读出这些 cron，报告多一列「Vercel Cron 派发 · 近 10 次延迟」（`workflow_dispatch` 运行配对到它之前 2 小时内的触发时刻；Hobby 下含小时内抖动）；准点派发的运行也算「排程已执行」；最近一个触发前 30 分钟到后 2 小时内没有任何运行时提示「Vercel Cron … 前后没有运行」。环境变量配好之前，这条提示会一直出现（只是提示，不开告警 issue）。
 
 ### 需要人工完成的一次性设置
 
@@ -416,7 +416,7 @@ curl -fsS -H "Authorization: Bearer $CRON_SECRET" "https://business-web-black.ve
 
 **生成**：`node scripts/earnings-calendar.mjs`（约 12 分钟；需要 `uv`，yfinance 固定 `1.8.0`，由 `scripts/earnings-calendar-yf.py` 采集，可用 `EARNINGS_YF_CMD` 覆盖命令）。`--refresh-research` 只按当前公司库离线重建各条目的研究摘要（评级、情景带、验证事项），不重新抓取。单测：`node --test scripts/earnings-calendar.test.mjs`（fixtures 在 `scripts/fixtures/earnings/`）。
 
-**节奏**：工作流 `.github/workflows/earnings-calendar.yml`，同步提交日历与 `public/data/earnings-track.json`（`data(earnings): …`）。准点触发是 Vercel Cron 每天 **23:00 UTC**（北京 07:00，美股盘后财报已公布、A 股 / 港股开盘前）经 `cron-dispatch` 调 `workflow_dispatch`；GitHub schedule **23:40 UTC** 只作兜底，20 小时内已有 `data(earnings)` 提交就跳过（`cron-dispatch` 见到 6 小时内由 `workflow_dispatch` 成功跑完的运行也不再派发；兜底排程的运行不算，见「Vercel Cron 准点触发」的 `ignoreScheduledRuns`）。数据新鲜度检查 `scripts/data-freshness-check.mjs` 的 `earnings.*` 按 `sources.yahoo / hkex / cnAppoint` 的 `fetchedAt` 日期判断，超过 3 个自然日算过期。
+**节奏**：工作流 `.github/workflows/earnings-calendar.yml`，同步提交日历与 `public/data/earnings-track.json`（`data(earnings): …`）。准点触发是 Vercel Cron 每天 **23:00 UTC**（北京 07:00，美股盘后财报已公布、A 股 / 港股开盘前）经 `cron-dispatch` 调 `workflow_dispatch`；GitHub schedule **23:40 UTC** 只作兜底，20 小时内已有 `data(earnings)` 提交就跳过（`cron-dispatch` 见到 30 分钟内由 `workflow_dispatch` 成功跑完的运行也不再派发；兜底排程的运行不算，见「Vercel Cron 准点触发」的 `ignoreScheduledRuns`）。数据新鲜度检查 `scripts/data-freshness-check.mjs` 的 `earnings.*` 按 `sources.yahoo / hkex / cnAppoint` 的 `fetchedAt` 日期判断，超过 3 个自然日算过期。
 
 | 源（`sources` 键） | 提供什么 |
 | --- | --- |

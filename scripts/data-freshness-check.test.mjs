@@ -394,9 +394,10 @@ test('Vercel Cron dispatch: vercel.json crons map to workflows, dispatch delays 
   const missing = judgeWorkflow(wf, [run('2026-11-14T05:30:00Z', 'schedule'), run('2026-11-13T05:10:00Z', 'schedule')], NOW)
   assert.equal(missing.status, 'warn')
   assert.match(missing.detail, /Vercel Cron 2026-11-13T22:00Z/)
-  // 派发端因 6 小时内已成功而跳过时，触发前的运行也算数
-  const skipped = judgeWorkflow(wf, [run('2026-11-13T19:00:00Z', 'workflow_dispatch')], NOW)
+  // 派发端因 30 分钟内已成功而跳过时，触发前的运行也算数；更早的盘中运行不能顶替收盘后那次
+  const skipped = judgeWorkflow(wf, [run('2026-11-13T21:40:00Z', 'workflow_dispatch')], NOW)
   assert.doesNotMatch(skipped.detail ?? '', /Vercel Cron/)
+  assert.match(judgeWorkflow(wf, [run('2026-11-13T19:00:00Z', 'workflow_dispatch')], NOW).detail, /Vercel Cron 2026-11-13T22:00Z/)
   // 没配 Vercel Cron 的工作流：手动 workflow_dispatch 不能顶替定时运行
   const plain = judgeWorkflow({ ...wf, dispatchCrons: [] }, [run('2026-11-14T10:00:00Z', 'workflow_dispatch')], NOW)
   assert.match(plain.detail, /24 小时内没有定时运行/)
