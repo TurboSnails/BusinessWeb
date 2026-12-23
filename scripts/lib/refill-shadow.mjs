@@ -7,6 +7,8 @@
 // - 套间成本 0.05% × Σ|目标 − 上月漂移后权重|，前推首月记 0；持有 SPY 不扣。
 // 已写入的月末读数与月度收益只追加、不重算（复权价会随分红整体变动，重算会产生假的改写告警）。
 
+import { lastUsSession } from './macro-posture/calendar.mjs'
+
 export const LEDGER = 'L-086'
 /** 第一个前推收益月 */
 export const SINCE = '2026-12'
@@ -169,10 +171,15 @@ export function buildRecord({ previous, closes, liveRows, generatedAt, startRead
   const readings = (previous?.readings ?? []).map(r => ({ ...r }))
   const months = (previous?.months ?? []).map(r => ({ ...r }))
   const haveReading = new Set(readings.map(r => r.m))
-  const isSettled = m => settled(closes.gspc, m) && settled(closes.spy, m)
+  const isSettled = m => {
+    const day = lastUsSession(m)
+    return table.get(m)?.lastDay === day && Object.values(closes).every(series => series.get(day) > 0)
+      && settled(closes.gspc, m) && settled(closes.spy, m)
+  }
 
   // 1) 月末读数（按月份顺序，缺档位时停在那里等下一次运行）
-  for (const m of [...table.keys()].filter(x => x >= preFrom).sort()) {
+  const lastMonth = gspcRows.at(-1)?.[0].slice(0, 7) ?? ''
+  for (let m = preFrom; m <= lastMonth; m = addMonth(m, 1)) {
     if (haveReading.has(m)) continue
     if (!isSettled(m)) break
     const sig = signalFields(table.get(m))
@@ -210,7 +217,7 @@ export function buildRecord({ previous, closes, liveRows, generatedAt, startRead
     if (!isSettled(t)) break
     const end = last.spy.get(t)
     const begin = last.spy.get(addMonth(t, -1))
-    if (!end || !begin) break
+    if (begin?.[0] !== lastUsSession(addMonth(t, -1)) || end?.[0] !== lastUsSession(t)) break
     const ret = {}
     let missing = false
     for (const key of ['spy', 'dbmf', 'kmlm', 'bil']) {

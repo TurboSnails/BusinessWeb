@@ -291,6 +291,15 @@ test('tactical distance counts NYSE sessions and solves for the remaining closes
   assert.match(result.distance.tactical, /剩余 5 个交易日均价低于 98 点/)
   assert.match(result.distance.tactical, /最新收盘 90 点（11 月 20 日）/)
   assert.deepEqual(result.final, evaluate(frame).final)
+  const scenario = below => evaluate({ ...frame, tactical: { ...frame.tactical, below } }).final.tier
+  assert.deepEqual(result.tactical.mtd.tiers, { above: scenario(false), below: scenario(true) })
+  const inputs = {
+    sahm: 0.6, payrolls: 0.14, hours: 0, baaLevel: 50, baaChange: 0, nfciCredit: 0,
+  }
+  const components = Object.fromEntries(Object.entries(inputs).map(([key, value]) => [key, { value, observedOn: '2026-10-01' }]))
+  components.nfciCredit.delta = 0
+  const repair = buildCurrent('2026-11-23', { ...frame, components }, [], [])
+  assert.deepEqual(repair.tactical.mtd.tiers, { above: 'neutral', below: 'defense' })
   const last = panelAt(makePanel({ price: price.map(([d, n]) => [monthEnd(d, 1), n]), SP500: [['2026-12-30', 90]] }), '2026-12-30')
   assert.equal(last.tactical.mtd.remaining, 1)
   assert.equal(last.tactical.mtd.threshold, 110)
@@ -1429,9 +1438,9 @@ test('shillerMonthly appends daily-close averages after the snapshot and carries
   const csv = 'date,P,D,E,CPI,GS10\n2026-01,7000,70,,330,4.1\n2026-02,7100,,,331,4.2\n'
   const extra = [['2026-02', 9999], ['2026-03', 7200], ['2027-01', 7300], ['2027-02', 7400]]
   const { price, yield: yields } = shillerMonthly(csv, '2027-02-28', extra)
-  // 快照已有的 2026-02 不被覆盖；之后的月份接上
+  // 快照最后一个月 2026-02 用完整日线更新；之后的月份接上
   assert.deepEqual(price.map(([d]) => d), ['2026-01-01', '2026-02-01', '2026-03-01', '2027-01-01', '2027-02-01'])
-  assert.equal(price[1][1], 7100)
+  assert.equal(price[1][1], 9999)
   // 70 / 7300 = 0.96%：2027-01 距 2026-01 正好 12 个月，仍沿用；2027-02 超过上限，不给股息率
   assert.deepEqual(yields.at(-1), ['2027-01-31', 0.96])
 })
@@ -1448,6 +1457,7 @@ test('monthlyAveragesFromDaily needs every trading day but one, and the last one
   const dec = days('2026-12')
   const closes = [...nov.map((d, i) => [d, 100 + i]), ...dec.slice(0, -1).map(d => [d, 200])]
   const novAvg = Number((nov.reduce((s, _, i) => s + 100 + i, 0) / nov.length).toFixed(2))
+  assert.deepEqual(monthlyAveragesFromDaily(closes.filter(([d]) => d !== nov[5]), '2026-10', '2026-11-30', 0), [])
   // 12 月缺最后一个交易日：停在 11 月
   assert.deepEqual(monthlyAveragesFromDaily(closes, '2026-10', '2026-12-31'), [['2026-11', novAvg]])
   // 11 月缺月中一天仍可用；缺两天不可用
@@ -1485,9 +1495,15 @@ test('collectCore falls back to the Shiller snapshot, fills later months from da
     }
     const notes = []
     const warnings = []
+    const oct = []
+    for (let d = '2026-10-01'; d <= '2026-10-31'; d = addDays(d, 1)) if (isTradingDay('us', d)) oct.push([d, 7654])
+    let currentPrice
     const core = await collectCore('2026-12-01', fetcher, {
+      extraCloses: oct, onCurrentPrice: price => { currentPrice = price },
       dailyDirectory: directory, warn: line => warnings.push(line), onSnapshot: note => notes.push(note),
     })
+    assert.equal(currentPrice.find(([d]) => d === '2026-10-01')[1], 7654)
+    assert.notEqual(core.price.find(([d]) => d === '2026-10-01')[1], 7654)
     assert.ok(FRED_IDS.every(id => Array.isArray(core[id])))
     const expected = Number(((7000 * (nov.length - 1) + 7300) / nov.length).toFixed(2))
     assert.deepEqual(core.price.at(-1), ['2026-11-01', expected])

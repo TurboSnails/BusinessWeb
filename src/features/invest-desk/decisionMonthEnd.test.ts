@@ -27,11 +27,22 @@ describe('月底换档提示', () => {
     const out = monthEndOutlook(f, 'lean-offense', NOW)
     expect(out).toMatchObject({ status: 'change', direction: 'down', to: 'neutral', remaining: 7, asOf: '2026-12-21' })
     if (out.status !== 'change') return
-    expect(monthEndHeadline(out)).toBe('月底可能从 85% 调到 70%')
-    expect(monthEndHeadline(out, 60)).toBe('月底可能从 51% 调到 42%')
+    expect(monthEndHeadline(out)).toBe('月底很可能从 85% 调到 70%')
+    expect(monthEndHeadline(out, 60)).toBe('月底很可能从 51% 调到 42%')
+    expect(out.condition).toContain('平均要再涨约 5.7% 才能避免')
     expect(out.condition).toContain('剩余 7 个交易日标普均价低于 7,768 点')
     expect(out.line).toEqual({ close: 7349.2, threshold: 7767.5, remaining: 7 })
-    expect(tacticalWatch(f)!.text).toContain('中性（股票 70%）')
+    expect(tacticalWatch(f)!.text).toContain('中性（规则③里股票 70%）')
+  })
+
+  it('措辞：离触发线不到 5%、剩余天数多、或还牵涉宏观改档时，只说「可能」', () => {
+    const headline = (edit: (f: CompositeFile) => void) => {
+      const out = monthEndOutlook(file(edit), 'lean-offense', NOW)
+      return out.status === 'change' ? monthEndHeadline(out) : out.status
+    }
+    expect(headline(x => { x.current.tactical.mtd!.threshold = 7500 })).toBe('月底可能从 85% 调到 70%')
+    expect(headline(x => { x.current.tactical.mtd!.remaining = 15 })).toBe('月底可能从 85% 调到 70%')
+    expect(headline(x => { x.current.final.tier = 'neutral' })).toMatch(/^月底可能从 85% 调到/)
   })
 
   it('无风险：门槛离最新收盘还远，不提示换档', () => {
@@ -101,4 +112,17 @@ describe('月底换档提示', () => {
     expect(officialTier({ data, freshness: { ...freshness!, stale: true } }, '2026-12-22')).toBeNull()
     expect(officialTier(null, '2026-12-22')).toBeNull()
   })
+})
+
+it('均线与信用修复可同时变动，优先采用计算器的两种结果', () => {
+  const f = file(x => {
+    x.current.final.tier = 'neutral'
+    x.current.tactical.mtd!.tiers = { above: 'neutral', below: 'defense' }
+  })
+  expect(tacticalWatch(f)?.text).toContain('30%')
+  expect(monthEndOutlook(f, 'neutral', NOW)).toMatchObject({ to: 'defense' })
+  f.current.final.tier = 'defense'
+  f.current.tactical.below = true
+  f.current.tactical.mtd!.below = false
+  expect(monthEndOutlook(f, 'defense', NOW)).toMatchObject({ to: 'neutral' })
 })

@@ -143,3 +143,26 @@ test('回补部分：满 3 段判定；任何一段 R2 / E1 低于 0.95 立即�
   const crash = [...segment('2027-01', REFILL_FLOOR - 0.01)]
   assert.equal(summarize(readingsFor(crash), crash).refill.verdict, 'rejected')
 })
+
+test('跨年已有次月行情，所有品种却都缺 12 月 31 日：读数与收益都停在缺口', () => {
+  const closes = fixture('2026-03-15')
+  for (const series of Object.values(closes)) {
+    series.set('2025-12-30', series.get('2025-12-31'))
+    series.delete('2025-12-31')
+  }
+  const rec = buildRecord({ closes, liveRows: official('2025-11', '2026-03'), startReading: '2025-11', generatedAt: '2026-04-01' })
+  assert.equal(rec.readings.at(-1).m, '2025-11')
+  assert.equal(rec.months.length, 0)
+  // 只有一只基金缺最后一天也要等；补齐后同一份前推记录继续追加。
+  for (const series of Object.values(closes)) series.set('2025-12-31', series.get('2025-12-30'))
+  const price = closes.bil.get('2025-12-31')
+  closes.bil.delete('2025-12-31')
+  const args = { previous: rec, closes, liveRows: official('2025-11', '2026-03'), startReading: '2025-11', generatedAt: '2026-04-01' }
+  const gap = buildRecord(args)
+  assert.deepEqual(gap.readings, rec.readings)
+  assert.deepEqual(gap.months, rec.months)
+  closes.bil.set('2025-12-31', price)
+  const next = buildRecord(args)
+  assert.equal(next.months[0].days[1], '2025-12-31')
+  assert.deepEqual(frozenViolations(rec, next), [])
+})

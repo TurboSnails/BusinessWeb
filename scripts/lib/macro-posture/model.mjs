@@ -280,20 +280,20 @@ export function evaluateWithoutNfci(frame) {
   return evaluateComponents(frame, WITHOUT_NFCI, 0)
 }
 
-function tacticalDistance(regime, mtd) {
+function tacticalDistance(mtd) {
   if (!mtd) return undefined
   const month = Number(mtd.month.slice(5))
   const trigger = `10 个月均线包含本月，所以只要 ${month} 月均价低于前 9 个完整月的均价 ${format(mtd.prior9, '指数')}就会触发战术修正。`
   const observed = `${month} 月已有 ${mtd.days} 个交易日收盘，均价 ${format(mtd.average, '指数')}`
-  const impact = regime === 'defense' ? '月底满足战术条件，防守档维持原档'
-    : regime == null ? '月底满足战术下调条件' : '月底即下调一档'
+  const target = TIERS.find(tier => tier.id === mtd.tiers?.below)
+  const impact = target ? `按当前宏观读数，月底为${target.label}档` : '月底满足战术下调条件'
   const outlook = mtd.threshold == null ? '。本月交易日已结束。'
     : `；剩余 ${mtd.remaining} 个交易日均价低于 ${format(mtd.threshold, '指数')}，${impact}。`
   return `${trigger}${observed}${outlook}最新收盘 ${format(mtd.lastClose.value, '指数')}（${formatDate(mtd.lastClose.date)}）。`
 }
 
-function distance({ regime }, nearest, frame) {
-  const tactical = tacticalDistance(regime.tier, frame.tactical.mtd)
+function distance({ regime }, nearest, mtd) {
+  const tactical = tacticalDistance(mtd)
   const details = { nearest, ...(tactical ? { tactical } : {}) }
   const index = tierIndex(baseTier(regime.score))
   if (index === -1) return details
@@ -382,6 +382,11 @@ function leadingReasons(pillars, frame, readingPrecisions) {
 
 export function buildCurrent(asOf, frame, historical, outer) {
   const { scores, pillars: pillarScores, contributions, ...classified } = evaluate(frame)
+  const tactical = { ...frame.tactical }
+  if (tactical.mtd) {
+    const tier = below => classify(pillarScores, scores, below, frame.components.nfciCredit?.delta).final.tier
+    tactical.mtd = { ...tactical.mtd, tiers: { above: tier(false), below: tier(true) } }
+  }
   const nearest = []
   const readingPrecisions = new Map()
   const recent = historical.slice(-60)
@@ -445,8 +450,8 @@ export function buildCurrent(asOf, frame, historical, outer) {
     ['标普收盘', spx, 'daily'], ['外圈市场数据', latestOuter, 'daily'],
   ].map(([label, day, frequency]) => ({ label, date: day ? formatDate(day, frequency) : '暂无读数', observedOn: day ?? null, frequency }))
   return {
-    asOf, ...classified, tactical: frame.tactical, dates,
+    asOf, ...classified, tactical, dates,
     headline: `${posture}，${shortRisk}，置信度${{ high: '高', medium: '中', low: '低' }[confidence.level]}。`,
-    reasons: leadingReasons(pillars, frame, readingPrecisions), confidence, warnings, distance: distance(classified, closest, frame), pillars,
+    reasons: leadingReasons(pillars, frame, readingPrecisions), confidence, warnings, distance: distance(classified, closest, tactical.mtd), pillars,
   }
 }

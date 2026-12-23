@@ -19,8 +19,7 @@ function goodFriday(year) {
   return dateAt(year, Math.floor(offset / 31), offset % 31 - 1)
 }
 
-export function remainingSessions(lastClose, monthEnd) {
-  const [year, month] = monthEnd.split('-').map(Number)
+function closedDaysOfMonth(year, month) {
   const friday = goodFriday(year)
   // Standard full-day closures. Short sessions still contribute one close.
   // https://www.nyse.com/trade/hours-calendars
@@ -36,6 +35,22 @@ export function remainingSessions(lastClose, monthEnd) {
   }[month] ?? []
   if (friday.getUTCMonth() + 1 === month) closedDays.push(friday.getUTCDate())
 
+  return closedDays
+}
+
+export function lastUsSession(month) {
+  const [year, m] = month.split('-').map(Number)
+  const closed = closedDaysOfMonth(year, m)
+  for (let day = dateAt(year, m + 1, 0).getUTCDate(); day >= 1; day--) {
+    const iso = dateAt(year, m, day).toISOString().slice(0, 10)
+    if (isTradingDay('us', iso) && !closed.includes(day)) return iso
+  }
+  return null
+}
+
+export function remainingSessions(lastClose, monthEnd) {
+  const [year, month] = monthEnd.split('-').map(Number)
+  const closedDays = closedDaysOfMonth(year, month)
   let remaining = 0
   for (let day = Number(lastClose.slice(-2)) + 1; day <= Number(monthEnd.slice(-2)); day += 1) {
     const iso = dateAt(year, month, day).toISOString().slice(0, 10)

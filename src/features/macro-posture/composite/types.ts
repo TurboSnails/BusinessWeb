@@ -75,6 +75,7 @@ export type Current = {
     display: string
     /** 当月尚未结束时，用标普日线算的「月内至今」均价与预估 10 个月均线；仅提示，不改变档位 */
     mtd?: {
+      tiers?: { above: TierId | null; below: TierId | null }
       month: string
       days: number             // 本月已过交易日
       remaining: number        // 本月剩余交易日（按美股交易日历）

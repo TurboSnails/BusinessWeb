@@ -18,6 +18,11 @@ const MAX_CLOSE_AGE = 5
 /** 均线条件的触发线：看剩余交易日的均价，不是单日收盘 */
 export type TriggerLine = { close: number; threshold: number; remaining: number }
 
+/** 涨多少（相对最新收盘）、剩余几天以内算「很可能触发」：SPY 2007 年以来约 5,000 个交易日里，
+ *  之后 10 天均价比当天高出 5% 以上的约占 1.2%，6 天的约 0.7%。只用来定措辞，不参与定档。 */
+const LIKELY_GAP = 0.05
+const LIKELY_DAYS = 10
+
 export type MonthEnd =
   | { status: 'unknown'; reason: string }
   /** 月初还没有首个收盘，属正常情况 */
@@ -25,7 +30,7 @@ export type MonthEnd =
   | { status: 'closed'; asOf: string }
   /** offset：宏观预估与均线条件一升一降正好抵消时的说明 */
   | { status: 'steady'; asOf: string; remaining: number; offset: string | null; line?: TriggerLine | null }
-  | { status: 'change'; direction: 'down' | 'up'; from: TierId; to: TierId; asOf: string; remaining: number; condition: string; line?: TriggerLine | null }
+  | { status: 'change'; direction: 'down' | 'up'; from: TierId; to: TierId; asOf: string; remaining: number; condition: string; line?: TriggerLine | null; likely?: boolean }
 
 const shift = (tier: TierId, by: 1 | -1): TierId => TIER_ORDER_DEFENSE_LEFT[TIER_ORDER_DEFENSE_LEFT.indexOf(tier) + by] ?? tier
 const rank = (tier: TierId) => TIER_ORDER_DEFENSE_LEFT.indexOf(tier)
@@ -58,32 +63,38 @@ export function monthEndOutlook(file: CompositeFile | null | undefined, official
   // 换档可能来自两处：宏观预估档已不同于正式档；均线条件让预估档再动一档。分开写清楚。
   const estimate = final.tier
   const watch = tacticalWatch(file)
-  const recovering = driver === 'tactical' && tactical.below && !mtd.below
-  const to = watch?.close ? shift(estimate, -1) : recovering ? shift(estimate, 1) : estimate
+  const below = mtd.tiers ? mtd.tiers.below : shift(estimate, -1)
+  const above = mtd.tiers ? mtd.tiers.above : shift(estimate, 1)
+  if (!above || !below) return { status: 'unknown', reason: '月底档位读数缺失' }
+  const recovering = tactical.below && !mtd.below && (mtd.tiers ? above !== estimate : driver === 'tactical')
+  const to = watch?.close ? below : recovering ? above : estimate
   const verb = (a: TierId, b: TierId) => (rank(b) < rank(a) ? '降到' : '升到') + TIER_LABEL[b]
   const macro = estimate === official ? '' : `宏观预估已从${TIER_LABEL[official]}${verb(official, estimate)}，这部分不取决于均线。`
 
+  const gap = mtd.threshold ? mtd.threshold / mtd.lastClose.value - 1 : 0
   const line = mtd.threshold
-    ? `剩余 ${remaining} 个交易日标普均价低于 ${points(mtd.threshold)} 点就会触发，最新收盘 ${points(mtd.lastClose.value)} 点。` : ''
+    ? `剩余 ${remaining} 个交易日标普均价低于 ${points(mtd.threshold)} 点就会触发，最新收盘 ${points(mtd.lastClose.value)} 点`
+      + (gap > 0.001 ? `，平均要再涨约 ${(gap * 100).toFixed(1)}% 才能避免。` : '。') : ''
   // 只有文字里写了触发点位时才给位置图
   const trigger = watch?.close && mtd.threshold ? { close: mtd.lastClose.value, threshold: mtd.threshold, remaining } : null
   let average = ''
   if (watch?.close) {
     average = (mtd.below ? '本月至今标普均价已低于 10 个月均线。' : '标普均价接近 10 个月均线。') + line
-    if (macro) average = `均线条件若触发，${rank(estimate) < rank(official) ? '再' : '会'}降一档到${TIER_LABEL[to]}。${average}若月底均价回到均线上方，则按宏观预估定为${TIER_LABEL[estimate]}。`
+    if (macro) average = `均线条件若触发，${rank(estimate) < rank(official) ? '再' : '会'}降${shift(estimate, -1) === to ? '一档' : ''}到${TIER_LABEL[to]}。${average}若月底均价回到均线上方，则按宏观预估定为${TIER_LABEL[estimate]}。`
   } else if (recovering) {
-    average = `上月因跌破 10 个月均线下调了一档，本月至今均价已回到均线上方。剩余 ${remaining} 个交易日能守住，月底才可能恢复${macro && `到${TIER_LABEL[to]}`}。`
+    average = `${mtd.tiers ? '上月标普均价低于 10 个月均线' : '上月因跌破 10 个月均线下调了一档'}，本月至今均价已回到均线上方。剩余 ${remaining} 个交易日能守住，月底才可能恢复${macro && `到${TIER_LABEL[to]}`}。`
     if (macro) average += `若再次跌破，则为${TIER_LABEL[estimate]}。`
   } else average = `剩余 ${remaining} 个交易日内还可能变化。`
 
   if (to === official) return { status: 'steady', asOf, remaining, offset: macro ? `${macro}${average}两项抵消时，月底仍为${TIER_LABEL[official]}。` : null, line: trigger }
-  return { status: 'change', direction: rank(to) < rank(official) ? 'down' : 'up', from: official, to, asOf, remaining, condition: macro + average, line: trigger }
+  return { status: 'change', direction: rank(to) < rank(official) ? 'down' : 'up', from: official, to, asOf, remaining, condition: macro + average, line: trigger,
+    likely: !macro && !!trigger && gap >= LIKELY_GAP && remaining <= LIKELY_DAYS }
 }
 
-/** 「月底可能从 85% 调到 70%」；cap 为自设美股上限（%） */
-export function monthEndHeadline({ from, to }: Extract<MonthEnd, { status: 'change' }>, cap = 100): string {
+/** 「月底很可能从 85% 调到 70%」；离触发线不远时只说「可能」。cap 为自设美股上限（%） */
+export function monthEndHeadline({ from, to, likely }: Extract<MonthEnd, { status: 'change' }>, cap = 100): string {
   const pct = (tier: TierId) => Math.round(cap * TIER_EQUITY_SHARE[tier]) + '%'
-  return `月底可能从 ${pct(from)} 调到 ${pct(to)}`
+  return `月底${likely ? '很可能' : '可能'}从 ${pct(from)} 调到 ${pct(to)}`
 }
 
 export const MID_MONTH_NOTE = '月中观察不改变正式档位，以月底定档为准。'

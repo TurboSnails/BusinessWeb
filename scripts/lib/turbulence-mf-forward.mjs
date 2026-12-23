@@ -9,6 +9,8 @@
 // - 套间成本 0.05% × Σ|目标 − 上月漂移后权重|，前推首月记 0；持有 SPY 不扣。
 // 已写入的月末读数与月度收益只追加、不重算。
 
+import { lastUsSession } from './macro-posture/calendar.mjs'
+
 export const LEDGER = 'L-138'
 /** 第一个前推收益月 */
 export const SINCE = '2027-01'
@@ -217,7 +219,11 @@ export function buildRecord({ previous, closes, liveRows, generatedAt, startRead
   const since = addMonth(startReading, 1)
   const last = Object.fromEntries(Object.entries(closes).map(([k, v]) => [k, lastByMonth(v)]))
   const sectorLast = Object.fromEntries(SECTORS.map(s => [s, last[s]]))
-  const isSettled = m => settled(closes.spy, m) && SECTORS.every(s => settled(closes[s], m))
+  const isSettled = m => {
+    const day = lastUsSession(m)
+    return Object.values(last).every(series => series.get(m)?.[0] === day && series.get(m)[1] > 0)
+      && ['spy', ...SECTORS].every(s => settled(closes[s], m))
+  }
   const readings = (previous?.readings ?? []).map(r => ({ ...r }))
   const months = (previous?.months ?? []).map(r => ({ ...r }))
   const haveReading = new Set(readings.map(r => r.m))
@@ -231,6 +237,7 @@ export function buildRecord({ previous, closes, liveRows, generatedAt, startRead
   const today = generatedAt.slice(0, 10)
   for (const m of [...flags.keys()].filter(x => x >= startReading).sort()) {
     if (haveReading.has(m)) continue
+    if (!isSettled(m) || last.spy.get(addMonth(m, -1))?.[0] !== lastUsSession(addMonth(m, -1))) break
     const tier = tierFor(liveRows, m, { allowEstimate: isSettled(addMonth(m, 1)) })
     if (!tier) break
     const f = flags.get(m)
@@ -252,7 +259,7 @@ export function buildRecord({ previous, closes, liveRows, generatedAt, startRead
     if (!isSettled(t)) break
     const end = last.spy.get(t)
     const begin = last.spy.get(addMonth(t, -1))
-    if (!end || !begin) break
+    if (begin?.[0] !== lastUsSession(addMonth(t, -1)) || end?.[0] !== lastUsSession(t)) break
     const ret = {}
     let missing = false
     for (const key of ['spy', 'dbmf', 'kmlm', 'bil']) {

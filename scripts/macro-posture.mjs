@@ -50,14 +50,17 @@ export const DIVIDEND_CARRY_MONTHS = 12
  * 月均价记在当月 1 日，股息率（年化股息 ÷ 月均价）记在当月月末，均保留两位小数，只到已完成的月份。
  * 与 Multpl 历史逐月比对：月均价 99.5% 的月份相差不到 0.1%，股息率相差不到 0.03 个百分点。
  * 席勒的股息比价格晚几个月公布；缺股息的近月沿用最近一个已知股息（最多 DIVIDEND_CARRY_MONTHS 个月）。
- * extra：快照之后已完成月份的月均价 [[YYYY-MM, 价格]]（由标普日收盘算出），接在快照后面，股息同样沿用。
+ * extra：最后一个快照月（完整日线复核）及其后已完成月份的月均价 [[YYYY-MM, 价格]]（由标普日收盘算出），接在快照后面，股息同样沿用。
  */
 export function shillerMonthly(csv, completeThrough, extra = []) {
   const [header, ...lines] = csv.trim().split(/\r?\n/)
   if (!header.startsWith('date,P,D,')) throw new Error('席勒数据表头不匹配')
   const rows = lines.map(line => line.split(',').slice(0, 3))
-  const lastCsv = rows.filter(([month, rawPrice]) => /^\d{4}-\d{2}$/.test(month) && Number(rawPrice) > 0).at(-1)?.[0] ?? ''
-  for (const [month, value] of extra) if (month > lastCsv) rows.push([month, String(value), ''])
+  const lastRow = rows.filter(([month, rawPrice]) => /^\d{4}-\d{2}$/.test(month) && Number(rawPrice) > 0).at(-1)
+  for (const [month, value] of extra) {
+    if (lastRow && month === lastRow[0]) lastRow[1] = String(value)
+    else if (month > (lastRow?.[0] ?? '')) rows.push([month, String(value), ''])
+  }
   const price = []
   const yields = []
   let known = null
@@ -111,10 +114,10 @@ const nextMonth = month => monthEnd(month, 1).slice(0, 7)
  * afterMonth 之后、completeThrough 以内的完整月份，用标普日收盘算月均价（与席勒同口径：当月各交易日收盘的平均）。
  * 某月缺最后一个交易日或缺一天以上就停在上一个月，不估算。
  */
-export function monthlyAveragesFromDaily(closes, afterMonth, completeThrough) {
+export function monthlyAveragesFromDaily(closes, afterMonth, completeThrough, maxMissing = 1) {
   const byMonth = new Map()
   for (const [date, value] of closes) {
-    if (typeof date !== 'string' || !(value > 0)) continue
+    if (typeof date !== 'string' || !Number.isFinite(value) || value <= 0) continue
     const month = date.slice(0, 7)
     if (month <= afterMonth || monthEnd(month) > completeThrough) continue
     if (!byMonth.has(month)) byMonth.set(month, new Map())
@@ -125,8 +128,8 @@ export function monthlyAveragesFromDaily(closes, afterMonth, completeThrough) {
     const days = byMonth.get(month)
     const expected = []
     for (let d = `${month}-01`; d <= monthEnd(month); d = addDay(d)) if (isTradingDay('us', d)) expected.push(d)
-    if (!days || !expected.length || !days.has(expected.at(-1)) || expected.filter(d => days.has(d)).length < expected.length - 1) break
-    const values = [...days.values()]
+    if (!days || !expected.length || !days.has(expected.at(-1)) || expected.filter(d => days.has(d)).length < expected.length - maxMissing) break
+    const values = expected.filter(d => days.has(d)).map(d => days.get(d))
     out.push([month, Number((values.reduce((sum, v) => sum + v, 0) / values.length).toFixed(2))])
   }
   return out
@@ -178,7 +181,7 @@ async function collectOne(fetcher, id, url, parse) {
  * 快照之后已完成的月份用标普日收盘（本地日线缓存加 FRED）算月均价补齐；最后统一套用 PRICE_CORRECTIONS。
  */
 export async function collectCore(asOf, fetcher, {
-  dailyDirectory = DAILY_CACHE, extraCloses = [], warn = console.warn, onSnapshot = () => {},
+  dailyDirectory = DAILY_CACHE, extraCloses = [], warn = console.warn, onSnapshot = () => {}, onCurrentPrice,
 } = {}) {
   const completeThrough = monthEnd(asOf, -1)
   const fred = id => collectOne(fetcher, id, FRED + id, text => parseFred(text, id))
@@ -198,6 +201,14 @@ export async function collectCore(asOf, fetcher, {
     const closes = [...readDailyRows(dailyDirectory), ...extraCloses, ...(out.SP500 ?? [])]
     const extra = lastCsv ? monthlyAveragesFromDaily(closes, lastCsv, completeThrough) : []
     const snapshot = shillerMonthly(csv, completeThrough, extra)
+    if (onCurrentPrice && lastCsv && failed.some(({ id }) => id === 'price')) {
+      // 回测和前推账本沿用原快照；只给月中实时计算替换最后一个月的临时价格。
+      const last = monthlyAveragesFromDaily(closes, monthEnd(lastCsv, -1).slice(0, 7), monthEnd(lastCsv), 0)
+      if (last.length) {
+        const dailyPrice = shillerMonthly(csv, completeThrough, [...last, ...extra]).price
+        onCurrentPrice(applyPriceCorrections(dailyPrice).price)
+      }
+    }
     const filled = extra.length ? `，${extra[0][0]} 至 ${extra.at(-1)[0]} 用标普日收盘均价补齐` : ''
     for (const { id, error } of failed) {
       if (!snapshot[id].length) throw error
@@ -297,13 +308,15 @@ export async function refreshMacroPostureWithStats({
   const marketDate = localParts(now, MARKETS.us.tz).date
   const local = await readLocal(directory)
   let snapshotNote = null
+  let currentPrice
   const raw = await collectCore(today, fetcher, {
     dailyDirectory, extraCloses: sliceCloses(local[MARKET_SLICES]), onSnapshot: note => { snapshotNote = note },
+    onCurrentPrice: price => { currentPrice = price },
   })
   const spx = mergeSpxCloses(raw.SP500, local[MARKET_SLICES], marketDate, warn)
   const observations = { ...raw, SP500: spx.rows }
   const panel = makePanel(observations)
-  const currentPanel = makePanel(observations, { mode: 'current' })
+  const currentPanel = makePanel({ ...observations, price: currentPrice ?? raw.price }, { mode: 'current' })
   const previous = await readPreviousBacktest(output)
   const previousRecessionMarks = raw.USREC.length ? undefined : previousRecessions(previous)
   const { outer, failedSources } = buildOuter(local, currentPanel, today, spx.url)

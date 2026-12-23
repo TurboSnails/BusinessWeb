@@ -69,6 +69,7 @@ const current = shape({
   tactical: shape({
     below: nullable(boolean), price: nullableNumber, sma10: nullableNumber, display: nonempty,
     mtd: optional(shape({
+      tiers: optional(shape({ above: nullable(tier), below: nullable(tier) })),
       month: isoMonth, days: n => Number.isInteger(n) && n > 0, remaining: int, average: number,
       prior9: number, sma10: number, threshold: nullableNumber, below: boolean,
       lastClose: shape({ date: isoDate, value: number }), source: nonempty, display: nonempty,

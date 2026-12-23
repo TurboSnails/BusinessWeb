@@ -308,7 +308,7 @@ test('instruction / steps：持平、换档、预估分歧、缺失', () => {
   )
 })
 
-test('nextReview：月中、月末当天、已过；official 取时间线最后一月', () => {
+test('nextReview：月中、月末当天、已过；official 只取月份匹配的冻结行', () => {
   // 2026-11-30 是周一且非休市
   assert.equal(lastUsTradingDayOfMonth('2026-11-15'), '2026-11-30')
   assert.equal(nextReviewDate('2026-11-15'), '2026-11-30') // 月中
@@ -318,13 +318,17 @@ test('nextReview：月中、月末当天、已过；official 取时间线最后�
   assert.equal(nextReviewDate('bad'), null)
 
   const timeline = [
-    { d: '2026-09', final: 'neutral' },
-    { d: '2026-10', final: 'lean-offense' },
+    { d: '2026-10', final: 'defense', status: 'estimate' },
+    { d: '2026-09', final: 'neutral', status: 'official' },
+    { d: '2026-10', final: 'lean-offense', status: 'official' },
   ]
-  assert.deepEqual(buildOfficial(timeline), {
+  assert.deepEqual(buildOfficial(timeline, '2026-11-30'), {
     month: '2026-10', tier: 'lean-offense', previousTier: 'neutral',
   })
-  assert.equal(buildOfficial([]), null)
+  const pending = buildOfficial(timeline, '2026-12-01')
+  assert.deepEqual(pending, { month: '2026-11', tier: null, previousTier: 'lean-offense' })
+  assert.doesNotMatch(buildInstruction({ macroTier: 'defense', official: pending }), /%/)
+  assert.doesNotMatch(JSON.stringify(buildSteps({ macroTier: 'defense', official: pending, cell: { action: '调到 30%' } })), /%|按当前读数执行/)
 })
 
 test('rationale 四条：道理原文 + 证据数字；fwd12≤0 去掉「仍涨」', () => {
@@ -570,6 +574,12 @@ test('数据日期（TODO 5.6）：页面日期取计分项里最旧的一项，
 
   const radar = { dimensions: [{ id: 'valuation', score: -1 }, { id: 'crowding', score: -0.5 }], tier: 'neutral' }
   const current = buildCurrent({ posture, radar, matrix: [], today: '2026-11-28', indicators })
+  assert.deepEqual(current.official, { month: '2026-10', tier: null, previousTier: null })
+  const conflicting = { ...posture, backtest: {
+    timeline: [{ d: '2026-10', final: 'offense' }],
+    live: { rows: [{ d: '2026-10', status: 'official', final: 'neutral' }] },
+  } }
+  assert.equal(buildCurrent({ posture: conflicting, radar, matrix: [], today: '2026-11-28' }).official.tier, 'neutral')
   assert.deepEqual(current.inputsAsOf, { date: '2026-06-30', labels: ['家庭股票占比', '家庭现金占比'] })
   assert.deepEqual(current.dates[1], { label: '市场冷热（最旧一项）', date: '2026 年 6 月 30 日' })
 
