@@ -2,15 +2,15 @@
  * 交易前检查单与冷静期：把“规则替代冲动”做成防呆。
  * 只管主动买入与偏离再平衡规则的操作；按规则在检查日做的再平衡不需要走这里。
  */
+import { COOLING_DAYS, SINGLE_CAP, THEME_STOP_PCT } from "./decisionLines";
 
-export const COOLING_HOURS = 48;
-export const COOLING_MS = COOLING_HOURS * 3600 * 1000;
+export const COOLING_MS = COOLING_DAYS * 24 * 3600 * 1000;
 
 export const PRE_TRADE_CHECKS = [
   "今天是预定的检查日，不是因为今天的涨跌临时起意",
-  "这个标的已在候选池跟踪超过 1 个月",
+  `买入后同题材合计还没到 ${THEME_STOP_PCT}%（会因同一件事一起跌的算一个题材）`,
   "已写下证伪条件，以及下季度要核查的事项",
-  "买入后单一标的仍不超过参考总额的 4%~5%",
+  `买入后${SINGLE_CAP}`,
 ] as const;
 
 export type TradeKind = "active-buy" | "off-rule";

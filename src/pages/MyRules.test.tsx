@@ -11,11 +11,11 @@ afterEach(() => cleanup())
 const READING = { m: '2026-11', P: 0, D: 0, F: 0, T: 0, S: 0, next: { t: '2026-12', refill: 0, R2: { eq: 0.85, mf: 0.15, cash: 0 } } } as const
 
 describe('我的策略页', () => {
-  it('这个月要做什么：股票比例一致就不用动，管理期货给出金额，转债写还没建仓', () => {
-    const rows = monthTodo({ suggested: 85, tierLabel: '偏进攻', stocks: 87, refill: READING, capital: 100000, cashUsd: 1000 })
+  it('这个月要做什么：①只管规则③那 40%，管理期货给出金额，转债写还没建仓', () => {
+    const rows = monthTodo({ suggested: 85, tierLabel: '偏进攻', refill: READING, capital: 100000, cashUsd: 1000 })
     expect(rows.map(r => r.rule)).toEqual(['① 美股股票比例', '② 可转债双低', '③ 管理期货 / 谷底回补', '④ A 股 ETF 择时'])
     expect(rows[3]).toMatchObject({ reading: '读取中', mine: '还没建仓' })
-    expect(rows[0]).toMatchObject({ reading: '偏进攻：股票 85%', mine: '股票约 87%', todo: '不用动' })
+    expect(rows[0]).toMatchObject({ reading: '偏进攻：股票 85%', mine: '只管规则③那 40%，不管个股', todo: '规则③那 40% 里股票放 85%，个股不跟着动' })
     expect(rows[1].mine).toBe('还没建仓')
     expect(rows[2]).toMatchObject({ reading: '管理期货 15%，回补没触发', mine: '管理期货 0%，现金约 1%' })
     expect(rows[2].todo).toContain('买管理期货约 $15,000：DBMF、KMLM 各一半')
@@ -27,22 +27,22 @@ describe('我的策略页', () => {
       { ...base, code: '510300', index: '沪深 300', holding: true }, { ...base, code: '510500', index: '中证 500', holding: true },
       { ...base, code: '512100', index: '中证 1000', holding: true }, { ...base, code: '159915', index: '创业板指' },
     ] }
-    const row = monthTodo({ suggested: 85, tierLabel: '偏进攻', stocks: 87, refill: READING, broad })[3]
+    const row = monthTodo({ suggested: 85, tierLabel: '偏进攻', refill: READING, broad })[3]
     expect(row.reading).toBe('牛市；4 只里该持有 3 只（沪深 300、中证 500、中证 1000）')
-    expect(row.todo).toContain('照规则现在的持仓买这 3 只')
-    const bear = monthTodo({ suggested: 85, tierLabel: '偏进攻', stocks: 87, refill: READING, broad: { ...broad, hs300Bull: false } })[3]
+    expect(row.todo).toContain('先放货币基金，等每只下一个金叉再买')
+    const bear = monthTodo({ suggested: 85, tierLabel: '偏进攻', refill: READING, broad: { ...broad, hs300Bull: false } })[3]
     expect(bear.reading).toBe('熊市（不开新仓）；4 只里该持有 3 只（沪深 300、中证 500、中证 1000）')
     expect(bear.todo).toBe('现在是熊市，规则不开新仓：想开始就等牛市里的下一个金叉再买；已经在持有的 3 只拿到死叉再卖')
-    const unknown = monthTodo({ suggested: null, tierLabel: null, stocks: 74, refill: null, broad: { ...broad, hs300Bull: null } })[3]
+    const unknown = monthTodo({ suggested: null, tierLabel: null, refill: null, broad: { ...broad, hs300Bull: null } })[3]
     expect(unknown).toMatchObject({ reading: '市场状态待核实', todo: '等待市场状态更新' })
     const fresh = { ...broad, items: [...broad.items.slice(0, 3), { ...broad.items[3], pending: 'buy' as const }] }
-    expect(monthTodo({ suggested: 85, tierLabel: '偏进攻', stocks: 87, refill: READING, broad: fresh })[3].todo).toBe('下一个交易日开盘买 创业板指')
+    expect(monthTodo({ suggested: 85, tierLabel: '偏进攻', refill: READING, broad: fresh })[3].todo).toBe('下一个交易日开盘买 创业板指')
   })
 
-  it('档位降下来时写出要卖多少；回补生效时写补满；读数没到写读取中', () => {
-    expect(monthTodo({ suggested: 70, tierLabel: '中性', stocks: 87, refill: null, capital: 100000 })[0].todo).toBe('股票减到约 70%（约卖 $17,000）')
-    expect(monthTodo({ suggested: null, tierLabel: null, stocks: 87, refill: null })[0].reading).toBe('读取中')
-    const refill = monthTodo({ suggested: 100, tierLabel: '进攻', stocks: 87, refill: { ...READING, next: { t: '2027-03', refill: 1, R2: { eq: 1, mf: 0, cash: 0 } } } })[2]
+  it('档位降下来时只调规则③，不叫人卖个股；回补生效时写补满；读数没到写读取中', () => {
+    expect(monthTodo({ suggested: 70, tierLabel: '中性', refill: null })[0].todo).toBe('规则③那 40% 里股票放 70%，个股不跟着动')
+    expect(monthTodo({ suggested: null, tierLabel: null, refill: null })[0].reading).toBe('读取中')
+    const refill = monthTodo({ suggested: 100, tierLabel: '进攻', refill: { ...READING, next: { t: '2027-03', refill: 1, R2: { eq: 1, mf: 0, cash: 0 } } } })[2]
     expect(refill).toMatchObject({ reading: '谷底回补生效：股票补满 100%', todo: '股票补到 100%（不借钱）' })
   })
 
@@ -96,10 +96,10 @@ describe('我的策略页', () => {
     ])
   })
 
-  it('加仓前检查清单：六条，按账本展示目标合计', () => {
+  it('加仓前检查清单：七条，按账本展示目标合计', () => {
     render(<MemoryRouter><MyRules /></MemoryRouter>)
     const card = screen.getByTestId('ip-buy-checklist')
-    expect(within(card).getAllByRole('listitem')).toHaveLength(6)
+    expect(within(card).getAllByRole('listitem')).toHaveLength(7)
     expect(card.textContent).toContain('不加杠杆')
     const now = within(card).getByTestId('ip-checklist-now').textContent ?? ''
     expect(now).toContain('长线合计 74%，波段合计 7%')
@@ -124,10 +124,10 @@ describe('我的策略页', () => {
     fireEvent.click(list.getByRole('checkbox', { name: '不加杠杆' }))
     expect(list.getByRole('progressbar').getAttribute('value')).toBe('1')
     fireEvent.click(list.getByRole('button', { name: '只看未核对' }))
-    expect(list.getAllByRole('checkbox')).toHaveLength(5)
+    expect(list.getAllByRole('checkbox')).toHaveLength(6)
     expect(list.queryByRole('checkbox', { name: '不加杠杆' })).toBeNull()
     fireEvent.click(list.getByRole('button', { name: '重置' }))
-    expect(list.getAllByRole('checkbox', { checked: false })).toHaveLength(6)
+    expect(list.getAllByRole('checkbox', { checked: false })).toHaveLength(7)
     expect(list.getByRole('progressbar').getAttribute('value')).toBe('0')
   })
 })

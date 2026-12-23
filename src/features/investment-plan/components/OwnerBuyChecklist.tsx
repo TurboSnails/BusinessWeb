@@ -3,13 +3,13 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { OWNER_LINES } from '../ownerPortfolio'
-import { TIER_TARGET_PCT } from '../ownerKelly'
+import { COOLING_RULE, NO_PRICE_STOP, PREMIUM_RULE, SINGLE_CAP, THEME_CAP, TOO_EXPENSIVE, WRONG_EXIT } from '../../plan/decisionLines'
 import { bookTotals } from '../ownerTheses'
 
 const ITEMS: { title: string; body: React.ReactNode }[] = [
   {
     title: '先定是哪本账',
-    body: <>长线不设卖出价。波段仓买之前写好卖出价或时间止损。定了就不中途换：跌了不把波段改成长线，涨了不把长线当波段卖。</>,
+    body: <>{NO_PRICE_STOP}。长线{TOO_EXPENSIVE}。定了就不中途换：跌了不把波段改成长线，涨了不把长线当波段卖。</>,
   },
   {
     title: '「便宜」要看估值，不看跌了多少',
@@ -17,15 +17,19 @@ const ITEMS: { title: string; body: React.ReactNode }[] = [
   },
   {
     title: '写下买入理由和「什么情况说明我错了」',
-    body: <>一两句理由，加一条下次财报能核对的事实。写不出来就先不买。</>,
+    body: <>一两句理由，加一条下次财报能核对的事实。写不出来就先不买。{WRONG_EXIT}。</>,
   },
   {
-    title: '核对仓位与组内比例',
-    body: <>同档每仓目标比例一致，单个仓位最多占 {TIER_TARGET_PCT[1]}%。同一仓位有多只证券时，按组内比例拆分预算。</>,
+    title: '核对单只和题材上限',
+    body: <>{SINGLE_CAP}。{THEME_CAP}。凯利算出来的档位只能往下调。同一仓位有多只证券时，按组内比例拆分预算。</>,
   },
   {
-    title: '市场低位加仓只走第③条',
-    body: <>按<Link to="#rule-refill">谷底回补规则</Link>核对信号、六个月窗口和十个月均线。回补生效时只用现金，股票最多补到 100%。</>,
+    title: '低位加仓：指数只走第③条，个股看新证据',
+    body: <>按<Link to="#rule-refill">谷底回补规则</Link>核对信号、六个月窗口和十个月均线。回补生效时只用现金，股票最多补到 100%。个股低于成本再买，要有一条上次买入之后才出现的经营证据，而且没超上限。</>,
+  },
+  {
+    title: '等满 3 天，再看溢价',
+    body: <>{COOLING_RULE}，从记下想法那天算起。{PREMIUM_RULE}。完整的 13 道门槛在<Link to="/invest/playbook#pb-gates">投资分析流程</Link>。</>,
   },
   {
     title: '不加杠杆',
@@ -65,7 +69,7 @@ export function OwnerBuyChecklist(): JSX.Element {
           </li>
         })}
       </ol>
-      {left === 0 && <p className="rules-complete">六项已核对。清单只记录检查进度，不生成交易指令。</p>}
+      {left === 0 && <p className="rules-complete">{ITEMS.length} 项已核对。清单只记录检查进度，不生成交易指令。</p>}
     </section>
   )
 }

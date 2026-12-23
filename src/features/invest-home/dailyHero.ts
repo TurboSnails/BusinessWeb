@@ -17,7 +17,6 @@ export type DailyRules = {
   monthEnd: MonthEnd | null
   cap: number
   /** 模拟组合的股票目标（%） */
-  stocks: number
   /** 市场红色提醒的名称；null 表示还没读到，不能说没有 */
   signals: string[] | null
 }
@@ -75,7 +74,7 @@ export function dailyHero({ tasks, checking, nextReview, rules }: {
 }): DailyHero {
   const plan = rules?.plan ?? null
   const monthEnd = plan ? rules!.monthEnd : null
-  const compare = plan ? `定档后再对照模拟股票目标 ${rules!.stocks}%。` : ''
+  const compare = plan ? '定档后只调规则③那 40%，个股不跟着动。' : ''
   const month = quietMonth(monthEnd)
   // 复核日与正式档位那行相同时不再说一遍
   const verdict = dailyVerdict(tasks, { checking, nextReview: nextReview === plan?.review ? null : nextReview, signals: rules?.signals })

@@ -10,6 +10,13 @@ export interface SiteUpdate {
 // 使用中文描述结果和使用方式，不从 Git 提交、构建或日常数据刷新自动生成。
 export const SITE_UPDATES: readonly SiteUpdate[] = [
   {
+    id: 'decision-lines-2026-12-23',
+    date: '2026-12-23',
+    title: '各页的买卖判断线统一成一套',
+    description: '同一个问题以前在不同页面有两三种说法，现在都改成和「投资分析流程」一样。单只不超过个股账户的 15%，也不超过全部资产的 5%，取小的；同题材到 40% 不再加；认错条件触发先减半，10 个交易日内复核，没有新证据就清掉；长线没有价格止损；太贵只停止加仓；所有个股新买入等 3 天；场内溢价超过 3% 先不买。规则①只管规则③那 40%，不再拿它和个股仓位对比。规则④统一为等下一个金叉再开始。策略比例、信号和持仓都没有改。',
+    href: '/invest/my-rules#ip-buy-checklist-title',
+  },
+  {
     id: 'valuation-fixes-2026-12-23',
     date: '2026-12-23',
     title: '修正美的、CoreWeave 和 Tempus AI 的估值',

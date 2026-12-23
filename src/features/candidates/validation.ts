@@ -2,6 +2,7 @@
 // schemaVersion 2（2026-12-01，6.2 候选身份规范化）：条目结构不变，额外要求代码是规范写法、同一证券（主键）只出现一次；
 // 合并重复时备注与决策记录可以超过单条编辑上限（不丢内容）。v1 仍按原规则校验，由 migrate.ts 升级。
 import { candidateIdentity, canonicalCandidateCode } from './identity.js'
+import { SINGLE_CAP } from '../plan/decisionLines.js'
 const object = (value: unknown): value is Record<string, unknown> => !!value && typeof value === 'object' && !Array.isArray(value)
 export type CandidateMarket = 'us' | 'cn' | 'hk' | 'adr' | 'ndx'
 export type ArchiveReason = 'sold' | 'dropped' | 'other'
@@ -89,7 +90,7 @@ export type DecisionRecord = {
 export const PRE_TRADE_CHECKS = [
   { id: 'why', text: '买入理由能用一句话写出来（经营上的，不是「在涨」）' },
   { id: 'drop30', text: '想过买入后跌 30% 自己打算怎么做' },
-  { id: 'position', text: '买入后仓位仍在计划的上限内' },
+  { id: 'position', text: `买入后${SINGLE_CAP}` },
   { id: 'chase', text: '不是因为最近大涨才想买' },
   { id: 'exit', text: '卖出 / 认错的条件已经写下来' },
 ] as const

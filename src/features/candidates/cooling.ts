@@ -2,9 +2,10 @@
 // 纯函数，「现在」一律可注入；日期按本地日历日算（记「准备买入」那天是第 0 天，第 3 天起可以记「买入」）。
 // 只是让冲动先放一放，不是买卖指令：冷静期满了也不代表应该买。
 import { localDay } from '../../utils/date'
+import { COOLING_DAYS } from '../plan/decisionLines'
 import { PRE_TRADE_CHECKS, type DecisionRecord, type PreTradeCheckId } from './validation'
 
-export const COOLING_DAYS = 3
+export { COOLING_DAYS }
 /** 本机偏好：存 'off' 表示关闭冷静期；没有这个键（默认）即开启 */
 export const COOLING_PREF_KEY = 'rn-candidates-cooling'
 /** 跳过理由至少写几个字 */

@@ -1,6 +1,8 @@
 // 选股漏斗：把站内「产业格局 → 主题研究 → 公司研究 → 国家队持仓 → 研究筛出 → 我的候选」串成一条可执行的流程。
 // 选股标准：好公司 + 合理价格。不设盈亏比硬门槛；其余数字来自站内已有规则（护城河通过率、主动额度上限）。
 
+import { COOLING_RULE, SINGLE_CAP, TOO_EXPENSIVE, WRONG_EXIT } from './decisionLines'
+
 export interface ScreeningGate {
   id: string
   step: string
@@ -97,7 +99,7 @@ export const SCREENING_GATES: ScreeningGate[] = [
     link: '我的候选',
     lens: '纪律',
     question: '什么价格、什么事件，我会买入或放弃？',
-    actions: ['备注必写三项：林奇类型、主导变量、什么事件算逻辑证伪', '点「估值」「DCF」确认什么价格算合理，写下等待的价格；候选池和公司研究的「综合分类」都能按 DCF 安全边际筛选', '买入前走一遍「配置与纪律」里的买前检查；单只上限 4% 到 5%，在主动额度内'],
+    actions: ['备注必写三项：林奇类型、主导变量、什么事件算逻辑证伪', '点「估值」「DCF」确认什么价格算合理，写下等待的价格；候选池和公司研究的「综合分类」都能按 DCF 安全边际筛选', `买入前走一遍「投资分析流程」里的 13 道门槛；${SINGLE_CAP}；${COOLING_RULE}`],
     pass: '备注三项写全，估值已做，仓位在额度内',
     out: '带条件的待执行清单'
   },
@@ -109,7 +111,7 @@ export const SCREENING_GATES: ScreeningGate[] = [
     link: '我的候选',
     lens: '纪律',
     question: '买入时写下的逻辑，这一季还成立吗？',
-    actions: ['每个财报季对照主导变量：兑现则继续持有，没兑现则降级回观察', '价格涨到「合理价格」上沿、同类关注度由中变低时，按计划分批兑现，不等故事讲完', '备注里的证伪事件一旦出现，按计划处理；周期象限切换时，重看谨慎类型的持仓'],
+    actions: ['每个财报季对照主导变量：兑现则继续持有，没兑现则降级回观察', `长线涨到「合理价格」上沿：${TOO_EXPENSIVE}；波段按事先写好的价格兑现`, `备注里的证伪事件一旦出现：${WRONG_EXIT}。周期象限切换时，重看谨慎类型的持仓`],
     pass: '每季度复核一次并写下结论：继续 / 降级 / 退出',
     out: '复核记录（回到年度复盘的材料）'
   }
@@ -119,7 +121,7 @@ export interface DisciplineRule { title: string; detail: string }
 
 export const SCREENING_DISCIPLINE: DisciplineRule[] = [
   { title: '风险阶段先于选股', detail: '观察盘宏观阶段为「预警」及以上时，暂停新增主动持仓；漏斗照常跑，只是不下单。' },
-  { title: '逻辑证伪当天处理', detail: '备注里写明的证伪事件一旦发生，按计划处理，不用「改做长线」来解释亏损。' },
+  { title: '逻辑证伪先减半', detail: `${WRONG_EXIT}。不用「改做长线」来解释亏损。` },
   { title: '每季度复核一次', detail: '财报季对照主导变量：兑现则继续，没兑现则降级回观察。看十年是眼光，不是不复核的理由。' },
   { title: '放弃看不懂的高赔率', detail: '宁可错过百倍股，也不进入需要同时承受很多个归零的赌局。找不到合格机会，主动额度就留空。' },
 ]

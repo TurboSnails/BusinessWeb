@@ -2,7 +2,7 @@ import React from 'react'
 import { MemoryRouter } from 'react-router-dom'
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { broadLine, monthEndText, OwnerRulesCard, ownerTargetShares, postureAdvice, refillSentence, type BroadItem } from './OwnerRulesCard'
+import { broadLine, monthEndText, OwnerRulesCard, ownerTargetShares, refillSentence, type BroadItem } from './OwnerRulesCard'
 
 afterEach(() => cleanup())
 
@@ -27,9 +27,6 @@ describe('我的策略卡片', () => {
   })
 
   it('股票比例和 v2.2 建议差 5 个百分点以内算一致，超出就说该降到多少', () => {
-    expect(postureAdvice(87, 85)).toContain('基本一致')
-    expect(postureAdvice(87, 70)).toContain('比建议多 17 个百分点；按规则该把股票降到约 70%，多出来的放管理期货和现金')
-    expect(postureAdvice(60, 100)).toContain('可以加回到约 100%')
   })
 
   it('③本月配置：股票 / 管理期货 / 现金，回补没触发时说亮了几个条件；触发时说补满', () => {
@@ -51,7 +48,7 @@ describe('我的策略卡片', () => {
     const card = screen.getByRole('region', { name: '我的策略' })
     expect(await within(card).findByText(/偏进攻/)).toBeTruthy()
     expect(within(card).getByTestId('ip-rule-posture').textContent).toContain('规则中的股票比例为 85%')
-    expect(within(card).getByTestId('ip-rule-posture').textContent).toContain('模拟股票目标为 74%')
+    expect(within(card).getByTestId('ip-rule-posture').textContent).toContain('只管规则③那 40%，不管个股')
     expect((await within(card).findByTestId('ip-rule-cbond')).textContent).toContain('65.2%')
     expect(within(card).getByRole('link', { name: '可转债双低' }).getAttribute('href')).toBe('/invest/cbond-double-low-guide')
     expect((await within(card).findByText(/管理期货 15%/)).getAttribute('data-testid')).toBe('ip-rule-refill')

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react'
-import { COOLING_HOURS, PRE_TRADE_CHECKS, type PreTradeEntry, type PreTradeState, TRADE_KIND_LABELS, type TradeKind, emptyChecks, evaluatePreTrade, formatRemaining } from '../../plan/preTrade'
+import { PRE_TRADE_CHECKS, type PreTradeEntry, type PreTradeState, TRADE_KIND_LABELS, type TradeKind, emptyChecks, evaluatePreTrade, formatRemaining } from '../../plan/preTrade'
+import { COOLING_DAYS } from '../../plan/decisionLines'
 import { ClipboardCheck, Plus, Trash2 } from 'lucide-react'
 import { type Tone } from '../planFormat'
 import { Card, Note, Pill, useExampleState } from './planUi'
@@ -44,7 +45,7 @@ export const PreTradeChecklist: React.FC = () => {
   return (
     <Card title="交易前检查单与冷静期" icon={<ClipboardCheck size={18} />} accent="var(--system-orange)">
       <p className="plan-lead">
-        只在要「主动买入」或「偏离再平衡规则」时用。想法一产生就登记，从这一刻起算 {COOLING_HOURS} 小时冷静期；检查单全部通过且冷静期结束，才算可以执行。按检查日的规则做再平衡，不需要走这里。示例页不保存登记，刷新即清空；真要买卖时，在候选池给这家公司写决策记录。
+        只在要「主动买入」或「偏离再平衡规则」时用。想法一产生就登记，从这一刻起算 {COOLING_DAYS} 天冷静期；检查单全部通过且冷静期结束，才算可以执行。按检查日的规则做再平衡，不需要走这里。示例页不保存登记，刷新即清空；真要买卖时，在候选池给这家公司写决策记录。
       </p>
       <div className="ui-cluster plan-mb">
         <input
@@ -63,7 +64,7 @@ export const PreTradeChecklist: React.FC = () => {
         <button className="tool-btn tool-btn--primary" onClick={add}><Plus size={14} /> 登记这个想法</button>
       </div>
       {log.length === 0 ? (
-        <Note tone="gray">还没有登记。下次想临时买点什么的时候，先来这里写下它，再等 {COOLING_HOURS} 小时。</Note>
+        <Note tone="gray">还没有登记。下次想临时买点什么的时候，先来这里写下它，再等 {COOLING_DAYS} 天。</Note>
       ) : (
         <div className="ui-stack plan-gap-12">
           {log.map(e => {

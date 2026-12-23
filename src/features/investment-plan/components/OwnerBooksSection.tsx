@@ -5,6 +5,7 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 import { TableWrap } from '../../../components/ui'
 import { NotebookPen } from 'lucide-react'
+import { TOO_EXPENSIVE, WRONG_EXIT } from '../../plan/decisionLines'
 import { OwnerFold } from './OwnerFold'
 import { OWNER_LINES } from '../ownerPortfolio'
 import { OWNER_BOOK_LABEL, OWNER_THESES, bookTotals } from '../ownerTheses'
@@ -59,7 +60,7 @@ export function OwnerBooksSection({ linkFor, today: todayProp }: { linkFor?: (co
     <OwnerFold id="ip-owner-books-title" icon={NotebookPen} title="两本账" className="ip-owner-books" testId="ip-owner-books"
       note={`长线 ${count('long')} 只、波段 ${count('swing')} 只，写明买入理由和「什么情况说明我错了」${missing.length ? `；${missing.length} 只还没定` : ''}`}>
       <p data-testid="ip-books-summary">
-        长线 {count('long')} 只、目标合计 <strong>{totals.long}%</strong>：不设卖出价，只在偏离目标太多时再平衡，出现「说明我错了」的情况才卖。
+        长线 {count('long')} 只、目标合计 <strong>{totals.long}%</strong>：不设卖出价，{TOO_EXPENSIVE}，偏离目标太多时再平衡。{WRONG_EXIT}。
         波段 {count('swing')} 只、合计 <strong>{totals.swing}%</strong>：可以设买卖价，到退出规则就走。
         每只先定好属于哪本账，不中途换。
       </p>

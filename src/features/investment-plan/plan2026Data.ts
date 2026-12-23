@@ -1,5 +1,6 @@
 // 投资计划 2026 页的静态数据：回撤梯度、情景、日历、持仓模板与纪律
 import { type Tone } from './planFormat'
+import { SINGLE_CAP, THEME_CAP } from '../plan/decisionLines'
 
 export const DRAWDOWN_LADDER = [
   { dd: '-15%', step: '检查而不是行动', detail: '确认备用金与压力损失预算；把下面两档的资金来源写清楚' },
@@ -126,7 +127,8 @@ export const RULES = [
   '不借钱、不加杠杆、不融资买入',
   '备用金不投股票，也不用来补仓',
   '主动亏损不动用配置底仓，各管各的',
-  '单一主动标的不超过参考总额的4%到5%',
+  SINGLE_CAP,
+  THEME_CAP,
   '再平衡只在检查日做，用相对偏离阈值判断',
   '没看懂的不买；买入前写好证伪条件',
   '不依据宏观预测买卖（第16章），宏观只用来检查预算'

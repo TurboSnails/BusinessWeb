@@ -33,13 +33,13 @@ describe("evaluatePreTrade", () => {
     expect(s.missing).toEqual([PRE_TRADE_CHECKS[2]]);
   });
 
-  it("勾全但不满 48 小时：cooling，剩余时间随时间递减", () => {
+  it("勾全但不满 3 天：cooling，剩余时间随时间递减", () => {
     const s = evaluatePreTrade(entry(), after(COOLING_MS - 5 * 3600000));
     expect(s.state).toBe("cooling");
     expect(s.remainingMs).toBe(5 * 3600000);
   });
 
-  it("勾全且满 48 小时：ready", () => {
+  it("勾全且满 3 天：ready", () => {
     expect(evaluatePreTrade(entry(), after(COOLING_MS)).state).toBe("ready");
     expect(evaluatePreTrade(entry(), after(COOLING_MS + 1)).remainingMs).toBe(0);
   });

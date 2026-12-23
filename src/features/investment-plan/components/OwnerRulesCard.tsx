@@ -10,6 +10,7 @@ import { tierDef, useCompositePosture, invalidateCompositeCache } from '../../ma
 import { loadDataJson } from '../../../utils/dataJson'
 import { loadCombinedStrategyDataset } from '../../combined-strategy/load'
 import { MID_MONTH_NOTE, monthEndHeadline, monthEndOutlook, OFFSET_TITLE, officialTier, PENDING_TEXT, type LoadedStrategy, type MonthEnd } from '../../invest-desk/decisionMonthEnd'
+import { POSTURE_SCOPE } from '../../plan/decisionLines'
 import { CHINA_RESERVE, OWNER_CAPITAL_USD, OWNER_CASH_USD, OWNER_LINES } from '../ownerPortfolio'
 
 /** 建仓目标里股票（不含比特币）和比特币各占多少（%） */
@@ -20,14 +21,6 @@ export function ownerTargetShares(lines = OWNER_LINES): { stocks: number; crypto
     else if (!line.kind) stocks += line.target
   }
   return { stocks: Number(stocks.toFixed(2)), crypto }
-}
-
-/** v2.2 建议股票比例 vs 实际：差 5 个百分点以内算一致 */
-export function postureAdvice(stocksPct: number, suggestedPct: number): string {
-  const gap = Number((stocksPct - suggestedPct).toFixed(2))
-  if (Math.abs(gap) <= 5) return `你的股票约 ${stocksPct}%，和建议基本一致，不用动。`
-  if (gap > 0) return `你的股票约 ${stocksPct}%，比建议多 ${gap} 个百分点；按规则该把股票降到约 ${suggestedPct}%，多出来的放管理期货和现金（见③）。`
-  return `你的股票约 ${stocksPct}%，比建议少 ${-gap} 个百分点；按规则可以加回到约 ${suggestedPct}%。`
 }
 
 type CbondMarket = { latest?: { date?: string; medPremium?: number; pctPremium?: number } }
@@ -122,17 +115,17 @@ export type TodoRow = Rule & { reading: string; mine: string; todo: string }
 
 /** 这个月要做什么：每条规则一张卡片（读数没到时写「读取中」） */
 export function monthTodo(input: {
-  suggested: number | null; tierLabel: string | null; stocks: number
+  suggested: number | null; tierLabel: string | null
   refill: RefillReading | null; broad?: BroadFile | null; capital?: number; cashUsd?: number
 }): TodoRow[] {
-  const { suggested, tierLabel, stocks, refill, broad = null, capital = OWNER_CAPITAL_USD, cashUsd = Number(OWNER_CASH_USD) } = input
+  const { suggested, tierLabel, refill, broad = null, capital = OWNER_CAPITAL_USD, cashUsd = Number(OWNER_CASH_USD) } = input
   const cashPct = Math.round((cashUsd / capital) * 100)
   const rows: TodoRow[] = []
   rows.push(suggested === null
-    ? { ...RULES.posture, reading: '读取中', mine: `股票约 ${stocks}%`, todo: '等档位读出来再看' }
+    ? { ...RULES.posture, reading: '读取中', mine: POSTURE_SCOPE, todo: '等档位读出来再看' }
     : {
-      ...RULES.posture, reading: `${tierLabel ?? ''}：股票 ${suggested}%`, mine: `股票约 ${stocks}%`,
-      todo: Math.abs(stocks - suggested) <= 5 ? '不用动' : stocks > suggested ? `股票减到约 ${suggested}%（约卖 ${usd0(((stocks - suggested) / 100) * capital)}）` : `股票加到约 ${suggested}%`,
+      ...RULES.posture, reading: `${tierLabel ?? ''}：股票 ${suggested}%`, mine: POSTURE_SCOPE,
+      todo: `规则③那 40% 里股票放 ${suggested}%，个股不跟着动`,
     })
   rows.push({ ...RULES.cbond, reading: '每月最便宜的 20 只', mine: '还没建仓', todo: '想开始就占策略资金的 10%；月末次日开始换仓，最多 3 天换完' })
   const mf = refill?.next?.R2.mf ?? null
@@ -157,7 +150,7 @@ export function monthTodo(input: {
       mine: '还没建仓',
       todo: action || (broad.hs300Bull === false
         ? `现在是熊市，规则不开新仓：想开始就等牛市里的下一个金叉再买；已经在持有的 ${held.length} 只拿到死叉再卖`
-        : `想开始：规则④的钱分 4 份，照规则现在的持仓买这 ${held.length} 只，其余放货币基金；之后金叉买、死叉卖`),
+        : `想开始：规则④的钱分 4 份，先放货币基金，等每只下一个金叉再买、死叉卖`),
     })
   }
   return rows
@@ -171,9 +164,8 @@ export function useMonthTodo(fetcher?: typeof fetch): TodoRow[] {
   const ready = posture.status === 'ready' ? posture.data : null
   const tier = ready ? tierDef(ready, ready.current.final.tier) : undefined
   const share = ready?.current.final.equityShare
-  const rows = monthTodo({ suggested: share == null ? null : Math.round(share * 100), tierLabel: tier?.label ?? null, stocks: ownerTargetShares().stocks, refill, broad })
+  const rows = monthTodo({ suggested: share == null ? null : Math.round(share * 100), tierLabel: tier?.label ?? null, refill, broad })
   // 策略信号和模拟持仓采用不同的配置方法，不据此推算实际交易金额。
-  rows[0].todo = '对照宏观档位与模拟股票比例，白银单列'
   const freePct = (Number(OWNER_CASH_USD) - CHINA_RESERVE.budgetUsd) / OWNER_CAPITAL_USD * 100
   rows[2].mine = `管理期货 0%，中概股预留 ${CHINA_RESERVE.target}%，可用现金 ${freePct.toFixed(2)}%`
   rows[2].todo = '单独核对策略配置，模拟组合保留现金'
@@ -237,17 +229,17 @@ export function useRuleReadings(fetcher?: typeof fetch) {
   const premium = market?.latest
   const refill = lastReading(record)
   const broad = broadReading(file)
-  const { stocks, crypto } = ownerTargetShares()
+  const { crypto } = ownerTargetShares()
   const confidence = ready?.current.confidence?.level
   const confidenceText = confidence ? '置信度' + ({ high:'高', medium:'中', low:'低' })[confidence] : ''
   const missing = ready?.failedSources?.join('、')
   const signals: Signal[] = []
   signals.push(ready && tier && suggested !== null && isCalendarDate(ready.current.asOf) ? withQuality({
-    ...RULES.posture, date:ready.current.asOf, value:suggested + '%', label:'占自设股票上限',
+    ...RULES.posture, date:ready.current.asOf, value:suggested + '%', label:'规则③里的股票比例',
     state:tier.label, tone:tier.id === 'defense' ? 'risk' :
       tier.id === 'lean-defense' ? 'watch' : tier.id === 'neutral' ? 'info' : tier.id === 'lean-offense' ? 'mild' : 'support',
     warning:[outlook?.status === 'change' && (outlook.direction === 'down' ? '月底可能降档' : '月底可能升档'), confidence === 'low' && confidenceText].filter(Boolean).join(' · ') || undefined,
-    note:[monthEnd, missing && missing + '缺失', '核对模拟股票目标 ' + stocks + '%，白银单列'].filter(Boolean).join(' · '),
+    note:[monthEnd, missing && missing + '缺失', POSTURE_SCOPE].filter(Boolean).join(' · '),
   }, quality(ready)) : unavailable(RULES.posture, posture.status === 'loading'))
   if (premium && isCalendarDate(premium.date) && premium.medPremium != null && Number.isFinite(premium.medPremium)
     && premium.pctPremium != null && Number.isFinite(premium.pctPremium)) {
@@ -277,7 +269,7 @@ export function useRuleReadings(fetcher?: typeof fetch) {
         (pending.length ? ' · ' + pending.length + ' 只待执行，查看明细' : ' · 无待执行信号') + ' · 模拟组合未建仓',
     }, quality(file) || (mixedDates ? '部分缺失' : '')))
   } else signals.push(unavailable(RULES.broad, file === undefined))
-  return { signals, ready, tier, suggested, stocks, crypto, premium, refill, broad, outlook, retry: () => { invalidateCompositeCache(); setAttempt(n => n + 1) } }
+  return { signals, ready, tier, suggested, crypto, premium, refill, broad, outlook, retry: () => { invalidateCompositeCache(); setAttempt(n => n + 1) } }
 }
 
 type Readings = ReturnType<typeof useRuleReadings>
@@ -318,7 +310,7 @@ export function OwnerRulesTodo({ readings }: { readings: Readings }) {
         </li>
       })}
     </ol>
-    <p className="ip-muted">模拟本金 {usd0(OWNER_CAPITAL_USD)}。模拟目标按建仓时的总本金计算，与规则采用的股票上限口径不同。</p>
+    <p className="ip-muted">模拟本金 {usd0(OWNER_CAPITAL_USD)}。模拟目标按建仓时的总本金计算；规则①的比例只用在规则③那 40% 上，不用来对比模拟持仓。</p>
   </section>
 }
 
@@ -354,7 +346,7 @@ export function OwnerRulesCard({ fetcher, title = '我的策略' }: { fetcher?: 
 
 export function RuleDetails({ title, readings }: { title: string; readings: Readings }) {
   const { hash } = useLocation()
-  const { signals, ready, tier, suggested, stocks, crypto, premium, refill, broad, outlook } = readings
+  const { signals, ready, tier, suggested, crypto, premium, refill, broad, outlook } = readings
   const conditions = refill && [
     ['恐慌', refill.P], ['深跌 ≥ 15%', refill.D], ['波动回落四成', refill.F], ['站回十个月均线', refill.T],
   ] as const
@@ -365,12 +357,12 @@ export function RuleDetails({ title, readings }: { title: string; readings: Read
         {outlook.status === 'change' && <strong>{monthEndHeadline(outlook)}。</strong>}{monthEndText(outlook)}{MID_MONTH_NOTE}
       </p>}
       {tier && suggested !== null && <p data-testid="ip-rule-posture">
-        {ready?.current.asOf} 规则中的股票比例为 <strong>{suggested}%</strong>（占自设股票上限）。模拟股票目标为 {stocks}%（占建仓本金），白银单列。两者的差额不能直接换算成交易金额。
+        {ready?.current.asOf} 规则中的股票比例为 <strong>{suggested}%</strong>，{POSTURE_SCOPE}。换档时只调规则③里的标普、管理期货和现金，个股不跟着卖。
       </p>}
       {ready?.current.confidence?.level === 'low' && <p className="rules-caution">宏观信号置信度低，需核对预警与数据来源。</p>}
       {ready?.failedSources?.length ? <p className="rules-caution">缺失来源：{ready.failedSources.join('、')}</p> : null}
       {ready?.current.confidence?.notes?.map(note => <p key={note} className="rules-caution">{note}</p>)}
-      <p>用<Link to="/invest/macro-posture">宏观攻守 v2.2</Link>核对美股仓位，选股单独判断。{crypto > 0 && '比特币另计。'}</p>
+      <p>用<Link to="/invest/macro-posture">宏观攻守 v2.2</Link>定规则③里放多少股票，选股单独判断。{crypto > 0 && '比特币另计。'}</p>
       <details><summary>回测与局限</summary><p>1973 年以来按日净值，规则年化 10.1%、最大回撤 −33%（2020 年），一直满仓 11.0%、−55%（2008 年）。2008 年那次规则约跌 21%。每年少赚约 0.9 个百分点，刚好压在「最多少 1 个百分点」的线上，所以新分法里不单独用它，只用来定③的股票比例。</p></details>
     </>,
     'rule-cbond': <>
@@ -414,7 +406,7 @@ export function RuleDetails({ title, readings }: { title: string; readings: Read
       </li>)}
     </ol>
     <p className="rules-limit" data-testid="ip-rule-bottom">
-      <strong>底部加仓只用③的谷底回补</strong>，股票最多补至 100%，不借钱。三种加到 1.3 倍的信号都没通过检验，2002 年和 2008 年 10 月假底时回撤更深。
+      <strong>指数底部加仓只用③的谷底回补</strong>，股票最多补至 100%，不借钱。个股不归这条管，只看新证据和上限。三种加到 1.3 倍的信号都没通过检验，2002 年和 2008 年 10 月假底时回撤更深。
     </p>
   </section>
 }

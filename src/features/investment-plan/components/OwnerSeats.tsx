@@ -11,6 +11,7 @@ import type { HoldingsTools } from './ModelTrackingView'
 import { OwnerFold } from './OwnerFold'
 import { CHINA_RESERVE, CHINA_OPTIONS, OBSERVATION_ROOM, OWNER_CAPITAL_USD, OWNER_CASH_USD, OWNER_CUTOFF, OWNER_LINES, OWNER_SLOTS, OWNER_TIER_LABEL } from '../ownerPortfolio'
 import { TIER_TARGET_PCT } from '../ownerKelly'
+import { SINGLE_CAP } from '../../plan/decisionLines'
 import '../../../styles/owner-seats.css'
 
 const money = (n: number) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: Math.round(n * 100) % 100 === 0 ? 0 : 2, maximumFractionDigits: 2 })
@@ -430,6 +431,7 @@ export function OwnerKellyDetails() {
       </div>
       <p>盈亏比 b = 平均涨幅 ÷ 平均跌幅。周胜率 p = 上涨周数 ÷ 有涨跌的周数。半凯利按 max(0, p − (1 − p) ÷ b) ÷ 2 估算。历史周频统计仅用于模拟，未来胜率未知，未计交易费用及税费。</p>
       <p>半凯利用于分档。每档目标按资金计划统一设定，可能高于或低于半凯利测算值。CBRS 的 30 周样本对应模型值为零，按指定第一档配置。定制芯片和中概股指定为第二档，中概股选定前只预留现金。</p>
+      <p>新买入不许手动调高档位，买入时还要看总上限：{SINGLE_CAP}。已有持仓不因此强制卖出。</p>
       <p>数据来自 Yahoo Finance 复权日线。CBRS、MRVL 本次未取得腾讯交叉核对数据。仓位控制中的情景试算独立于本次模拟。</p>
     </OwnerFold>
   )

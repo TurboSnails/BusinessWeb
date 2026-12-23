@@ -1,9 +1,10 @@
 // 「100 万、只在境内买」的逐笔清单：按 ownerPlan.ts 的比例换算成金额，只是示例，不改方案比例、信号和历史数字。
 // 境内买不到 DBMF、KMLM，那部分放货币基金；标普溢价线用 L-112 事先写定的 3%（docs/research/qdii-premium-2026-11-30/RESULTS.md）。
+import { PREMIUM_LINE_PCT } from '../plan/decisionLines'
 import { OWNER_PLAN } from './ownerPlan'
 
 export const DOMESTIC_CAPITAL = 1_000_000
-export const PREMIUM_LINE = 0.03
+export const PREMIUM_LINE = PREMIUM_LINE_PCT / 100
 export const CBOND_COUNT = 20
 export const BROAD_ETFS = [
   { code: '510300', name: '沪深 300' }, { code: '510500', name: '中证 500' },

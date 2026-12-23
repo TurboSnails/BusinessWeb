@@ -199,7 +199,7 @@ describe('交易前检查单与冷静期', () => {
     for (const box of screen.getAllByRole('checkbox')) fireEvent.click(box)
     fireEvent.change(screen.getByLabelText('证伪条件 腾讯控股'), { target: { value: '云业务毛利率连续两季下滑' } })
     expect(screen.getByText('冷静期中')).toBeTruthy()
-    expect(screen.getByText(/还剩 (47|48) 小时|还剩 1 天 2\d 小时|还剩 2 天/)).toBeTruthy()
+    expect(screen.getByText(/还剩 (71|72) 小时|还剩 2 天 2\d 小时|还剩 3 天/)).toBeTruthy()
   })
 
   it('写下提前执行理由后留痕，状态变为「已提前执行」；示例页刷新后清空', () => {

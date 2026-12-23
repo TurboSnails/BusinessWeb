@@ -8,7 +8,6 @@ import { monthEndOutlook, officialTier, type LoadedStrategy } from '../invest-de
 import { loadBoards, type Board } from '../invest-desk/model'
 import { useDeskPosture } from '../invest-desk/posture'
 import { useEarningsTrack } from '../investment-plan/components/OwnerBooksSectionReport'
-import { ownerTargetShares } from '../investment-plan/components/OwnerRulesCard'
 import { useOwnerMarks } from '../investment-plan/components/useOwnerMarks'
 import { useOwnerValuation } from '../investment-plan/components/useOwnerValuation'
 import type { OwnerMarks } from '../investment-plan/ownerMarks'
@@ -99,7 +98,7 @@ export function useDailyOwner(day: string, { attempt = 0, lazyMarkets = false }:
   const { signals } = markets
   const owner = useMemo((): OwnerSummary => ({
     tasks, checking, nextReview: plan?.review ?? null,
-    rules: { loading, plan, monthEnd, cap, stocks: ownerTargetShares().stocks, signals },
+    rules: { loading, plan, monthEnd, cap, signals },
   }), [tasks, checking, loading, plan, monthEnd, cap, signals])
   return { owner, book, value, calendar, reports, plan, loading, markets }
 }

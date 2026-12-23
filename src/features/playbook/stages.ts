@@ -1,5 +1,6 @@
 // 九个阶段各判断什么。判断线的来源写在 basis：paper 论文、site 本站回测、rule 现行规则、habit 没检验过的经验值。
 // 依据全文：docs/research/analysis-system-2026-12-23/RESULTS.md；改这里时一起改那份文档。
+import { COOLING_RULE, SINGLE_CAP, THEME_CAP, WRONG_EXIT } from '../plan/decisionLines'
 import type { Stage } from './types'
 
 export const BASIS_LABEL = { paper: '论文', site: '本站回测', rule: '现行规则', habit: '经验值，未检验' } as const
@@ -96,8 +97,8 @@ export const STAGES: readonly Stage[] = [
     checks: [
       { q: '认错条件能核对吗？', look: '一个指标、一个数、一个日期', rule: '三样缺一样就不买。', basis: 'habit' },
       { q: '这是补仓吗？', look: '现价是否低于成本，上次买入后有没有新的经营证据', rule: '没有新证据就不补。跌得多不算证据。', basis: 'habit' },
-      { q: '买多少？', look: '单只占比、同题材合计、一起跌一半亏多少元', rule: '单只不超过个股账户的 15%，也不超过全部资产的 5%，取小的。同题材合计到 40% 就不再加。凯利算出来的数只能往下调。', basis: 'habit' },
-      { q: '想法放满 3 天了吗？', look: '记下想法的日期和消息来源', rule: '所有新买入都等 3 天。来自热榜、博主或 AI 的，用财报重写理由。', basis: 'habit' },
+      { q: '买多少？', look: '单只占比、同题材合计、一起跌一半亏多少元', rule: `${SINGLE_CAP}。${THEME_CAP}。凯利算出来的数只能往下调。`, basis: 'habit' },
+      { q: '想法放满 3 天了吗？', look: '记下想法的日期和消息来源', rule: `${COOLING_RULE}。来自热榜、博主或 AI 的，用财报重写理由。`, basis: 'habit' },
       { q: '怎么成交？', look: '市场、溢价、费用', rule: 'A 股不急就等次日开盘。场内美股 ETF 溢价超过 3% 先不买，并写一个复核日，到期换渠道，不硬买。', basis: 'site' },
     ],
     stop: ['要借钱才能买', '买后单只或题材超过上限', '加仓的唯一理由是跌了很多', '想在低位加指数，但规则③没有触发'],
@@ -109,7 +110,7 @@ export const STAGES: readonly Stage[] = [
     id: 7, name: '持有与卖出', question: '什么情况加、减、卖，什么情况什么都不做？', when: '财报后，以及每月一次',
     key: '只为四种原因卖：认错条件触发、波段到价到期、仓位超限、换成明显更好的。',
     checks: [
-      { q: '认错条件触发了吗？', look: '财报里那个事先写好的数', rule: '触发就先减一半，10 个交易日内写完复核。没有新证据推翻它，或到期没写出来，就清掉。', basis: 'habit' },
+      { q: '认错条件触发了吗？', look: '财报里那个事先写好的数', rule: `${WRONG_EXIT}。`, basis: 'habit' },
       { q: '只是价格跌了，经营没变？', look: '财报和行业数据', rule: '长线不动，也不自动补仓。', basis: 'paper' },
       { q: '波段到价或到期了吗？', look: '事先写的目标价、止损价、到期日', rule: '到了就执行，不改成长线。', basis: 'paper' },
       { q: '仓位超限或太贵了？', look: '单只、题材占比；现价要求的增长', rule: '超限就减回上限。太贵只停止加仓，等季度并排比较，不自动卖。', basis: 'habit' },
