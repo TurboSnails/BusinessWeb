@@ -186,6 +186,8 @@ export function refreshDays(today) {
   for (let d = from; d <= today; d = addDays(d, 1)) out.push(d)
   return out
 }
+/** 已过完的休市日，且两个平台都抓全了（没失败、没到页数上限）：零回复是事实，不是漏抓。交易日零回复仍按缺处理 */
+export const quietRestDay = (d, today, platforms) => d < today && !isTradingDay(d) && ['sz', 'sh'].every(p => platforms[p]?.ok && !platforms[p].capped)
 /** 合并：同 id 以新抓到的为准；按回复时间倒序 */
 export function mergeItems(oldItems, fresh) {
   const m = new Map((oldItems ?? []).map((x) => [x.id, x]))

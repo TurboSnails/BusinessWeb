@@ -4,7 +4,7 @@
   {
    "id": "datacenter-web.eastmoney.com",
    "url": "https://datacenter-web.eastmoney.com",
-   "fetchedAt": "2026-12-23T14:54:46.756Z"
+   "fetchedAt": "2026-12-23T22:54:46.285Z"
   },
   {
    "id": "eniu.com",
@@ -53,7 +53,7 @@
   }
  ],
  "asOf": "2026-12-23",
- "generatedAt": "2026-12-23T14:54:46.756Z",
+ "generatedAt": "2026-12-23T22:54:46.285Z",
  "frequency": "daily",
  "expectedLagDays": 7,
  "calendar": "days",
@@ -9038,6 +9038,20 @@
    "fetchedAt": "2026-12-18T10:30:17.241Z"
   },
   {
+   "metricId": "financing_buy",
+   "market": "all",
+   "value": 1384.74,
+   "observationDate": "2026-12-22",
+   "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPTA_RZRQ_LSDB&columns=DIM_DATE,H_RZMRE,S_RZMRE&pageSize=20&pageNumber=1&sortColumns=DIM_DATE&sortTypes=-1&source=WEB",
+   "unit": "亿元",
+   "kind": "observed",
+   "frequency": "daily",
+   "description": "沪深交易所融资买入额合计1384.74亿元人民币（上交所726.19+深交所658.55）；不含北交所；非融资标的内部口径，分母含非融资标的的A股与全部上市基金，也非沪深300成分股专属。交易所官网本次连不上，取东方财富转载的分交易所数据（沪市值已与上交所官方核对一致）：https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPTA_RZRQ_LSDB&columns=DIM_DATE,H_RZMRE,S_RZMRE&pageSize=20&pageNumber=1&sortColumns=DIM_DATE&sortTypes=-1&source=WEB",
+   "availableAt": null,
+   "firstSeenAt": "2026-12-23T22:47:44.696Z",
+   "fetchedAt": "2026-12-23T22:54:46.285Z"
+  },
+  {
    "market": "ndx",
    "observationDate": "2026-11-27",
    "source": "https://historyofmarket.com/api/ndx/forward-pe.json",
@@ -12357,12 +12371,11 @@
   }
  ],
  "issues": [
-  "cn-funding: fetch failed(ETIMEDOUT)",
+  "cn-funding: 2026-12-22: fetch failed(ECONNREFUSED: connect ECONNREFUSED 114.94.127.138:443)；2026-12-21: fetch failed(ECONNREFUSED: connect ECONNREFUSED 114.94.127.138:443)",
   "cn-funding: 无有效事实，保留旧值及原日期(最新观测2026-12-21)",
-  "margin: fetch failed(ETIMEDOUT)，保留旧值及原日期(最新观测2026-12-17)",
-  "cn-turnover: 53周246个真实交易日，两所均具备0日，缺246日（2025-12-15,2025-12-16,2025-12-17,2025-12-18,2025-12-19）；本轮请求7/500，szse连续5次网络失败已熔断（深交所拒绝境外数据中心IP，需在境内/住宅网络运行）；szse 2025-12-15: fetch failed(ETIMEDOUT)；szse 2025-12-16: fetch failed(ETIMEDOUT)；szse 2025-12-17: fetch failed(ETIMEDOUT)",
-  "cn-turnover: 无有效事实，保留旧值及原日期(最新观测2026-12-18)",
-  "szse-etf: fetch failed(ETIMEDOUT)，保留旧值及原日期(最新观测2026-12-21)"
+  "szse-etf: fetch failed(ECONNREFUSED: connect ECONNREFUSED 114.94.127.138:443)，保留旧值及原日期(最新观测2026-12-21)",
+  "cn-turnover: 53周246个真实交易日，两所均具备241日，缺5日（2026-12-14,2026-12-15,2026-12-16,2026-12-17,2026-12-18）；本轮请求7/500，szse连续5次网络失败已熔断（深交所拒绝境外数据中心IP，需在境内/住宅网络运行）；szse 2026-12-14: fetch failed(ECONNREFUSED: connect ECONNREFUSED 114.94.127.138:443)；szse 2026-12-15: fetch failed(ECONNREFUSED: connect ECONNREFUSED 114.94.127.138:443)；szse 2026-12-16: fetch failed(ECONNREFUSED: connect ECONNREFUSED 114.94.127.138:443)",
+  "cn-turnover: 无有效事实，保留旧值及原日期(最新观测2026-12-18)"
  ],
  "erpWindow": {
   "windowStart": "2021-12-24",

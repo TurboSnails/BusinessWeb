@@ -51,6 +51,23 @@ describe('每日分析：真实字段聚合与日期隔离', () => {
     expect(data.sources.find(source => source.id === 'flows')).toMatchObject({ date: null, status: 'undated' })
   })
 
+  it('资金流日期：逐日历史的当日值与快照一致才标日期，对不上仍是未标注', async () => {
+    const withHistory = (date: string) => {
+      const base = fixtureFetch()
+      return (async (input: string) => {
+        const url = new URL(input)
+        if (!url.pathname.includes('ssl_bkzj_zjlrqs')) return base(input)
+        const netamount = url.searchParams.get('bankuai') === '0/new_jrhy' ? '200000000' : '-100000000'
+        return new Response(JSON.stringify([{ opendate: date, netamount }]))
+      }) as typeof fetch
+    }
+    const ok = await buildDailyAnalysis({ fetchImpl: withHistory('2026-10-12'), now: NOW, history: [] })
+    expect(ok.sources.find(source => source.id === 'flows')).toMatchObject({ date: '2026-10-12', status: 'ready' })
+    expect(Object.keys(ok.flows.inflow[0])).toEqual(['name', 'amount'])
+    const old = await buildDailyAnalysis({ fetchImpl: withHistory('2026-10-09'), now: NOW, history: [] })
+    expect(old.sources.find(source => source.id === 'flows')).toMatchObject({ date: null, status: 'undated' })
+  })
+
   it('接口失败是缺失，不会伪装成零跌停或零打开', async () => {
     const data = await buildDailyAnalysis({ fetchImpl: fixtureFetch({ down: new Error('offline') }), now: NOW, history: [] })
     expect(data.metrics.dtCount).toBeNull()
@@ -92,6 +109,19 @@ describe('每日分析：真实字段聚合与日期隔离', () => {
     expect(data.metrics.lbRate).toBe(50)
     const skipped = await buildDailyAnalysis({ fetchImpl: fixtureFetch(), now: NOW, history: [{ ...history[0], dataDate: '2026-10-08' }] })
     expect(skipped.metrics.lbRate).toBeNull()
+  })
+
+  it('跨年后仍按交易日历找上一交易日：2027-01-04 对 2026-12-31', async () => {
+    const day = 20270104
+    const overrides = {
+      indices: quote('sh000001', 100e8, 1, String(day)) + quote('sz399001', 200e8, -2, String(day)) + quote('sz399006', 50e8, 3, String(day)),
+      up: pool([stock('000001', 3), stock('600000', 2)], day), broken: pool([], day), down: pool([], day),
+    }
+    const prev = await buildDailyAnalysis({ fetchImpl: fixtureFetch(), now: NOW, history: [] })
+    const history = [{ ...prev, dataDate: '2026-12-31', upStocks: [{ code: '000001', name: '平安银行', boards: 2 }, { code: '600099', name: '林海股份', boards: 1 }] }]
+    const data = await buildDailyAnalysis({ fetchImpl: fixtureFetch(overrides), now: new Date('2027-01-04T08:00:00Z'), history })
+    expect(data.dataDate).toBe('2027-01-04')
+    expect(data.metrics.lbRate).toBe(50)
   })
 
   it('全市场日期无法确认时失败，不以采集当天冒充交易日期', async () => {

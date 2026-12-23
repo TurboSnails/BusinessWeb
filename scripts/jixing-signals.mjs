@@ -157,7 +157,8 @@ async function fundsInd(asOf) {
   const refreshFrom = cache.length ? addDays(`${lastComplete}-01`, -1).slice(0, 7) : '0000-00' // 刷新最近两个完整月 + 当月
   const from = cache.length ? `${refreshFrom}-01` : '2000-01-01'
   const pages = []
-  for (let page = 1; page <= 20; page++) {
+  // 列表按认购截止日倒序，但深处几页仍夹着近几个月成立的基金，「整页都早于刷新区间」常常不成立，要翻到不足一页的末页；2026-12 共 21 页
+  for (let page = 1; page <= 40; page++) {
     const rows = parseFundIssue(await get(fundUrl(page, 500), 'text', { ...UA, referer: 'https://fund.eastmoney.com/' }))
     pages.push(rows)
     if (fundCoverage(pages, from, 500) === null) break

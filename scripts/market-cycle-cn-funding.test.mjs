@@ -5,7 +5,7 @@ import os from 'node:os'
 import path from 'node:path'
 import {
   parseSseFundingTurnover, parseSzseFundingTurnover, computeCnFinancingRatio, collectCnFunding,
-  parseSseMarginBuys, parseSzseMarginBuy, CN_SSE_MARGIN_URL, collectExchangeMarginBuy,
+  parseSseMarginBuys, parseSzseMarginBuy, CN_SSE_MARGIN_URL, collectExchangeMarginBuy, CN_EM_MARGIN_URL,
 } from './market-cycle-cn-funding.mjs'
 
 const date = '2026-10-16'
@@ -133,7 +133,7 @@ test('collector emits a same-date ratio for every recent margin day so the weekl
   assert.equal(seen.length, 0)
 })
 
-test('an older day whose exchange data is missing is skipped; a newest-day failure is reported; never uses Eastmoney', async () => {
+test('an older day whose exchange data is missing is skipped; a newest-day failure is reported; 备用源也连不上时保留缺口', async () => {
   const older = multiCtx(new Set(['2026-10-15']))
   assert.deepEqual((await collectCnFunding(older.ctx)).filter(f => f.metricId === 'financing_buy_ratio_pct').map(f => f.observationDate), ['2026-10-16', '2026-10-14'])
   assert.equal(older.seen.length, 0)
@@ -143,7 +143,6 @@ test('an older day whose exchange data is missing is skipped; a newest-day failu
   const blocked = multiCtx(new Set(['2026-10-16', '2026-10-15', '2026-10-14']))
   assert.deepEqual(await collectCnFunding(blocked.ctx), [])
   assert.ok(blocked.calls.filter(u => u.includes('1837_xxpl')).length <= 2, 'an unreachable exchange is not retried for every older date')
-  assert.ok(!blocked.calls.some(u => u.includes('eastmoney')))
 })
 
 test('with a cache dir the official raw responses are shared with the 53-week collector and reused', async () => {
@@ -196,4 +195,35 @@ test('深交所网络失败照常抛出，不逐日重试；最近几日都未�
   await assert.rejects(collectExchangeMarginBuy(marginCtx({ '2026-12-04': new Error('fetch failed(ETIMEDOUT)') }, calls)), /ETIMEDOUT/)
   assert.equal(calls.filter(u => u.includes('szse')).length, 1)
   await assert.rejects(collectExchangeMarginBuy(marginCtx({})), /都尚未公布/)
+})
+
+const emBody = (rows) => ({ result: { data: rows.map(([d, h, sz]) => ({ DIM_DATE: `${d} 00:00:00`, H_RZMRE: h, S_RZMRE: sz })) } })
+
+test('深交所连不上时用东财分交易所转载值，沪市值须与上交所官方对得上', async () => {
+  const down = new Error('fetch failed(ETIMEDOUT)')
+  const run = emRow => {
+    const inner = marginCtx({ '2026-12-04': down })
+    return collectExchangeMarginBuy({ ...inner, get: async (url, o) => url === CN_EM_MARGIN_URL ? emBody([emRow]) : inner.get(url, o) })
+  }
+  const first = await collectExchangeMarginBuy(marginCtx({ '2026-12-03': szseMarginDay('2026-12-03', 856.66) }))
+  const m = await run(['2026-12-03', first.sseYi * 1e8, 85666e6])
+  assert.equal(m.source, CN_EM_MARGIN_URL)
+  assert.equal(m.date, '2026-12-03')
+  assert.equal(m.szseYi, 856.66)
+  assert.match(m.description, /东方财富.*已与上交所官方核对一致/)
+  await assert.rejects(run(['2026-12-03', first.sseYi * 1e8 + 5e8, 85666e6]), /不一致/)
+})
+
+test('占比：两所融资接口都连不上时分子走备用源并写明，分母仍只用交易所', async () => {
+  const { ctx } = multiCtx()
+  const official = await collectCnFunding(ctx)
+  const inner = multiCtx().ctx
+  const out = await collectCnFunding({ ...inner, get: async (url, o) => {
+    if (url === CN_EM_MARGIN_URL) return emBody([[date, 70000000000, 51857375394]])
+    if (url === CN_SSE_MARGIN_URL || url.includes('1837_xxpl')) throw new Error('fetch failed(ETIMEDOUT)')
+    return inner.get(url, o)
+  } })
+  assert.equal(out[0].value, official[0].value)
+  assert.equal(out[0].source, CN_EM_MARGIN_URL)
+  assert.match(out[0].description, /上交所、深交所部分因官网连不上/)
 })

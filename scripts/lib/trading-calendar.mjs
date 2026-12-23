@@ -33,6 +33,12 @@ const US_CLOSED = [
  * 2027 CT/077/26 https://www.hkex.com.hk/-/media/HKEX-Market/Services/Circulars-and-Notices/Participant-and-Members-Circulars/SEHK/2026/ce_SEHK_CT_077_2026.pdf
  * 半日市（不进 closed）：2025-01-28 / 12-24 / 12-31；2026-02-16 / 12-24 / 12-31；2027-02-05 / 12-24 / 12-31
  */
+const HK_HALF_DAYS = new Set([
+  '2025-01-28', '2025-12-24', '2025-12-31', '2026-02-16', '2026-12-24', '2026-12-31',
+  '2027-02-05', '2027-12-24', '2027-12-31',
+])
+export const isHkHalfDay = day => HK_HALF_DAYS.has(day)
+
 const HK_CLOSED = [
   ['2025-01-01', '2025-01-01'], ['2025-01-29', '2025-01-31'], ['2025-04-04', '2025-04-04'],
   ['2025-04-18', '2025-04-18'], ['2025-04-21', '2025-04-21'], ['2025-05-01', '2025-05-01'],
@@ -63,6 +69,12 @@ function coverageThroughYear(closed) {
     year = Math.max(year, Number(from.slice(0, 4)), Number(to.slice(0, 4)))
   }
   return year || null
+}
+
+// 缺行情不能当作临时休市；只有未覆盖的年份才沿用调用者原有的推定办法。
+export function hasHolidayCalendar(market, day) {
+  const year = day.slice(0, 4)
+  return MARKETS[market].closed.some(([from, to]) => from.slice(0, 4) <= year && year <= to.slice(0, 4))
 }
 
 /** 各市场假期表覆盖到的最后年份（由 closed 区间推导；空表为 null） */
@@ -132,6 +144,11 @@ export function previousTradingDay(market, date) {
   let d = addDays(date, -1)
   while (!isTradingDay(market, d)) d = addDays(d, -1)
   return d
+}
+
+/** 指定市场当地的日历日期，用于区分已提前到货的行情和未来日期。 */
+export function marketDate(market, now = new Date()) {
+  return localParts(now, marketOf(market).tz).date
 }
 
 /** 截至 now 应已落地的最近一个交易日：当天是交易日且本地时间过了 readyAfter 才算当天 */

@@ -1,11 +1,7 @@
 import type { LimitUpConcept } from '../types'
+import { isTradingDay } from '../../scripts/lib/trading-calendar.mjs'
 import { clsProxy } from './clsProxy'
 
-// 上交所2026休市通知： https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml
-const holidays2026 = [
-  ['2026-01-01', '2026-01-03'], ['2026-02-15', '2026-02-23'], ['2026-04-04', '2026-04-06'],
-  ['2026-05-01', '2026-05-05'], ['2026-06-19', '2026-06-21'], ['2026-09-25', '2026-09-27'], ['2026-10-01', '2026-10-07'],
-]
 export function shanghaiDate(now = new Date()): string {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now)
 }
@@ -13,8 +9,7 @@ function dayBefore(date: string): string {
   const d = new Date(`${date}T00:00:00Z`); d.setUTCDate(d.getUTCDate() - 1); return d.toISOString().slice(0, 10)
 }
 export function isClosedDate(date: string): boolean {
-  const day = new Date(`${date}T00:00:00Z`).getUTCDay()
-  return day === 0 || day === 6 || holidays2026.some(([from, to]) => date >= from && date <= to)
+  return !isTradingDay('cn', date)
 }
 export function previousTradingDate(date: string): string {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || (!Number.isFinite(Date.parse(`${date}T00:00:00Z`)) || new Date(`${date}T00:00:00Z`).toISOString().slice(0, 10) !== date)) throw new Error('请选择有效日期')

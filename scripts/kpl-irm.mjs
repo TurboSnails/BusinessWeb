@@ -10,7 +10,7 @@ import path from 'node:path'
 import { isTradingDay } from './market-mood-lib.mjs'
 import {
   CATS, HEAD_CHARS, KEEP_DAYS, KEYWORDS, LETTER_GROUPS, RULES, addDays, bjFromHttpDate, bjTime, dayFile, mergeItems, mergeLetters, nextTradingDay,
-  parseQuotes, parseSseFeed, parseSseLetters, parseSzPage, parseSzseDiscipline, parseSzseInquiry, parseSzseMeasures, refreshDays, sameContent, summarize,
+  parseQuotes, parseSseFeed, parseSseLetters, parseSzPage, parseSzseDiscipline, parseSzseInquiry, parseSzseMeasures, quietRestDay, refreshDays, sameContent, summarize,
 } from './kpl-irm-lib.mjs'
 import { writeDatasetFile } from './lib/dataset-specs.mjs'
 
@@ -106,7 +106,8 @@ for (const d of days) {
   const old = prev?.version === 1 && prev.date === d ? prev : null
   const mine = fresh.filter((x) => x.at.slice(0, 10) === d)
   const items = mergeItems(old?.items, mine)
-  if (!items.length) continue
+  // 休市日两个平台都抓全了却一条回复也没有：照实写一份空明细（索引不收），否则这个星期几的分片停在上一周、被当成停更
+  if (!items.length && !quietRestDay(d, today, platforms)) continue
   dayData.set(d, { old, items })
 }
 

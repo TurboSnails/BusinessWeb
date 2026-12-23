@@ -577,6 +577,7 @@ PY
 - 手动触发：`launchctl kickstart gui/$(id -u)/com.businessweb.szse-refresh`
 - 卸载：`launchctl bootout gui/$(id -u)/com.businessweb.szse-refresh && rm ~/Library/LaunchAgents/com.businessweb.szse-refresh.plist && rm -rf ~/.businessweb-szse`
 - 两融数据 T+1 早上公布，周五数据下周一才有；成交额基准只认已完整结束的一周（周日之后）。
+- 2026-12-24 起，沪深融资买入额（margin）连不上交易所官网时改用东财分交易所报表 `RPTA_RZRQ_LSDB`，云端也能更新；只在网络失败时启用，上交所官方值拿得到就必须对得上，否则报缺。融资占比、成交额基准和深市 ETF 份额没有同口径备用源，仍只靠本机。
 
 
 ## Cboe Put/Call（2026-11-17 新增）

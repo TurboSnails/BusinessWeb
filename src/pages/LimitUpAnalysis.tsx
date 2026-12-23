@@ -10,6 +10,7 @@ import {
   AlertTriangle,
   BarChart2
 } from 'lucide-react'
+import { hasHolidayCalendar } from '../../scripts/lib/trading-calendar.mjs'
 import { loadLimitUp, shanghaiDate, isClosedDate, type LimitUpResult } from '../services/limitUp'
 import { getLimitUpCache, saveLimitUpCache, readLimitUpView, saveLimitUpView } from '../services/limitUpCache'
 import type { LimitUpConcept, LimitUpStock } from '../types'
@@ -138,7 +139,7 @@ export default function LimitUpAnalysis(): JSX.Element {
         </div>
       )}
 
-      {!selectedDate.startsWith('2026-') && <p className="limitup-note">当前节假日表已核实2026年；其他年份仅识别周末，节假日请另行核实。</p>}
+      {!hasHolidayCalendar('cn', selectedDate) && <p className="limitup-note">{selectedDate.slice(0, 4)} 年的节假日表还没录入，目前只识别周末，节假日请另行核实。</p>}
 
       <PageTabs label="涨停视图" items={VIEWS} value={view} onChange={setView} />
 

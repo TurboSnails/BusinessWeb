@@ -8,6 +8,8 @@ describe('涨停日期和加载状态', () => {
     expect(previousTradingDate('2026-10-02')).toBe('2026-09-30')
     expect(previousTradingDate('2026-09-27')).toBe('2026-09-24')
     expect(previousTradingDate('2026-09-30')).toBe('2026-09-30')
+    expect(previousTradingDate('2027-01-01')).toBe('2026-12-31')
+    expect(previousTradingDate('2027-02-10')).toBe('2027-02-04')
   })
   it('休市请求上一个交易日并返回真实日期', async () => {
     const fetcher = vi.fn<typeof fetch>(async () => response(payload('2026-09-30')))

@@ -270,6 +270,23 @@ test('东财日 K 断连时用腾讯前复权日 K，成交额、换手率和筹
   } finally { fs.rmSync(root, { recursive: true, force: true }) }
 })
 
+test('可转债没有除权：腾讯只返回不复权 day 时照样更新，不沿用旧明细', async () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'kpl-stock-'))
+  try {
+    fs.mkdirSync(path.join(root, 'data-raw/kpl-stock'), { recursive: true })
+    fs.writeFileSync(path.join(root, 'data-raw/kpl-stock/universe.json'), JSON.stringify({ days: { '2026-11-17': [{ code: '111012', name: '样本转债', lists: ['amount'], industry: '' }] } }))
+    const { get } = sourceFixture({ failKline: true, tencent: true })
+    const result = await run({ now, root, get: async (url, attempts) => {
+      const body = await get(url, attempts)
+      return body?.data?.sh111012 ? { code: 0, data: { sh111012: { day: body.data.sh111012.qfqday } } } : body
+    } })
+    assert.equal(result.written, true, result.reason)
+    const detail = JSON.parse(fs.readFileSync(path.join(root, 'public/data/kpl-stock-111.json'))).data['111012']
+    assert.equal(detail.asOf, '2026-11-18')
+    assert.equal(detail.stale, undefined)
+  } finally { fs.rmSync(root, { recursive: true, force: true }) }
+})
+
 test('收盘存档备用根据可比昨收还原除权前后的相对价格，缺成交额和换手率留空', () => {
   const row = (c, p) => new Map([['000001', { c, o: c, h: c, l: c, p }]])
   const days = [

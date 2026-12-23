@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-18",
+ "updatedAt": "2026-12-23",
  "months": [
   {
    "month": "2013-08",
@@ -348,15 +348,15 @@
    "month": "2026-11",
    "equity": 248.68,
    "equityFunds": 90,
-   "unknown": 66,
-   "funds": 233
+   "unknown": 70,
+   "funds": 238
   },
   {
    "month": "2026-12",
-   "equity": 96.86,
-   "equityFunds": 77,
+   "equity": 119.54,
+   "equityFunds": 91,
    "unknown": 7,
-   "funds": 125
+   "funds": 154
   }
  ]
 }

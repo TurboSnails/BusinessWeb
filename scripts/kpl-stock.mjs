@@ -141,7 +141,8 @@ export async function run({ now = new Date(), get: suppliedGet, root = '.', budg
           for (const endpoint of [TENCENT_KLINE_ALTERNATE, TENCENT_KLINE]) {
             try {
               const body = await get(url.replace(TENCENT_KLINE, endpoint), 1)
-                const bars = body?.data?.[symbol]?.qfqday
+                // 可转债没有除权，腾讯只给不复权的 day（即它的前复权）；股票仍只认 qfqday
+                const bars = body?.data?.[symbol]?.qfqday ?? (/^(sh11|sz12)/.test(symbol) ? body?.data?.[symbol]?.day : undefined)
                 if (!Array.isArray(bars) || !bars.length) throw new Error('腾讯未返回前复权日 K')
                 if (needToday && bars.at(-1)?.[0] !== date) throw new Error('腾讯日 K 未到目标日')
               tencentSources.add(endpoint)

@@ -326,7 +326,9 @@ const corporateActionsSpec = {
 // ---------------------------------------------------------------- 全市场选股器（美股 SEC 财报，openspec add-global-screener）
 
 // asOf = edgarCutoff（EDGAR 每日索引连续已核对的最后一个营业日，即状态文件的水位），不是生成时间。
-// 营业日按 SEC（联邦假日）口径，与 NYSE 交易日不同，所以按日历日计滞后：expectedLagDays 4 覆盖周末与 SEC 假日。
+// 营业日按 SEC（联邦假日）口径，与 NYSE 交易日不同，所以按日历日计滞后。
+// 现状（2026-12-24）：没有定时任务，手工运行 scripts/screener-us.mjs；页面也还没有读这两份文件（openspec add-global-screener 的 SCR-3 未做），
+// 所以记 irregular、45 天提醒一次。SCR-3 的工作流上线时改回 daily / 4。
 const SEC_SOURCES = [
   { id: 'sec-edgar-companyfacts', url: 'https://data.sec.gov/api/xbrl/companyfacts/', fetchedAt: null },
   { id: 'sec-edgar-submissions', url: 'https://data.sec.gov/submissions/', fetchedAt: null },
@@ -336,7 +338,7 @@ const SEC_SOURCES = [
 /** 有财报行占比低于它（剔除空壳后）记 partial，与 design 第 5 节覆盖门槛一致 */
 export const SCREENER_MIN_COVERAGE = 0.9
 const screenerSpec = (units, status) => ({
-  shape: 'inline', schemaVersion: 1, frequency: 'daily', calendar: 'days', expectedLagDays: 4, currency: null, indent: 0, units,
+  shape: 'inline', schemaVersion: 1, frequency: 'irregular', calendar: 'days', expectedLagDays: 45, currency: null, indent: 0, units,
   derive: body => ({ asOf: body?.edgarCutoff ?? null, source: SEC_SOURCES, status: status(body) }),
 })
 const screenerFundamentalsSpec = screenerSpec({

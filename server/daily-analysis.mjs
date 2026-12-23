@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { ALL_KINDS, ARCHIVE_DIR, POOL_KINDS, archivedBody, poolUrl as archivePoolUrl, readPoolArchive } from '../scripts/lib/em-pools.mjs'
+import { hasHolidayCalendar, previousTradingDay } from '../scripts/lib/trading-calendar.mjs'
 import { buildMarketSentiment } from './market-sentiment-sources.mjs'
 
 const INDEX_NAMES = { sh000001: '上证指数', sz399001: '深证成指', sz399006: '创业板指' }
@@ -89,22 +90,37 @@ function parseCandidates(body) {
   return body.map(row => row.symbol)
 }
 
+const flowRow = ({ name, amount }) => ({ name, amount })
+
 function parseFlows(body) {
   if (!Array.isArray(body) || !body.length || body.some(row => typeof row?.name !== 'string' || number(row.netamount) === null)) throw new Error('行业资金流格式异常')
-  const rows = body.map(row => ({ name: row.name, amount: round(Number(row.netamount) / 1e8) }))
+  const rows = body.map(row => ({ name: row.name, amount: round(Number(row.netamount) / 1e8), category: row.category, net: Number(row.netamount) }))
   return {
     inflow: rows.filter(row => row.amount > 0).sort((a, b) => b.amount - a.amount).slice(0, 5),
     outflow: rows.filter(row => row.amount < 0).sort((a, b) => a.amount - b.amount).slice(0, 5),
   }
 }
 
-// 与上交所 2026 休市通知一致；未知年份不猜测相邻交易日，晋级率保留缺失。
+// 休市日按仓库交易日历；日历没覆盖的年份不猜相邻交易日，晋级率保留缺失。
 function previousMarketDate(date) {
-  if (!date.startsWith('2026-')) return null
-  const holidays = [['01-01', '01-03'], ['02-15', '02-23'], ['04-04', '04-06'], ['05-01', '05-05'], ['06-19', '06-21'], ['09-25', '09-27'], ['10-01', '10-07']]
-  const d = new Date(`${date}T00:00:00Z`)
-  do { d.setUTCDate(d.getUTCDate() - 1) } while ([0, 6].includes(d.getUTCDay()) || holidays.some(([start, end]) => d.toISOString().slice(5, 10) >= start && d.toISOString().slice(5, 10) <= end))
-  return d.toISOString().slice(0, 10)
+  if (!hasHolidayCalendar('cn', date)) return null
+  const previous = previousTradingDay('cn', date)
+  return hasHolidayCalendar('cn', previous) ? previous : null
+}
+
+/**
+ * 行业资金流快照本身不带日期。同一来源的逐日历史接口带 opendate：页面要展示的每个行业，最新一行都是 dataDate 且净流入与快照一致（差 ≤1 元），
+ * 才认这份快照是 dataDate 的；任何一个对不上、取不到都返回 false（照旧标「未标注日期」）。
+ */
+async function flowsDateConfirmed(get, shown, dataDate) {
+  if (!shown.length || shown.some(row => !/^\w+$/.test(row.category ?? ''))) return false
+  try {
+    const checks = await Promise.all(shown.map(async row => {
+      const latest = (await get(`${SINA}MoneyFlow.ssl_bkzj_zjlrqs?page=1&num=1&sort=opendate&asc=0&bankuai=0%2F${row.category}`))?.[0]
+      return latest?.opendate === dataDate && number(latest.netamount) !== null && Math.abs(Number(latest.netamount) - row.net) <= 1
+    }))
+    return checks.every(Boolean)
+  } catch { return false }
 }
 
 export async function readDailyArchive() {
@@ -178,7 +194,12 @@ export async function buildDailyAnalysis({ fetchImpl = fetch, now = new Date(), 
     result.source.date = rows.length ? dataDate : null
     if (rows.length !== 5) result.source.note = rows.length ? `仅取得 ${rows.length} 只日期匹配的股票` : '未取得日期匹配的报价，榜单已排除'
   }
-  if (flows.value) { flows.source.status = 'undated'; flows.source.note = '源未标注交易日期；仅代表本次获取的行业资金流快照，非主力净流入口径' }
+  if (flows.value) {
+    const confirmed = await flowsDateConfirmed(get, [...flows.value.inflow, ...flows.value.outflow], dataDate)
+    flows.source.status = confirmed ? 'ready' : 'undated'
+    flows.source.date = confirmed ? dataDate : null
+    flows.source.note = confirmed ? '交易日期按同一来源的逐日历史核对；非主力净流入口径' : '源未标注交易日期；仅代表本次获取的行业资金流快照，非主力净流入口径'
+  }
   const sh = indexRows.find(row => row.symbol === 'sh000001'), sz = indexRows.find(row => row.symbol === 'sz399001')
   const boards = new Map()
   for (const row of upStocks ?? []) if (row.boards >= 2) boards.set(row.boards, [...(boards.get(row.boards) ?? []), row])
@@ -213,7 +234,7 @@ export async function buildDailyAnalysis({ fetchImpl = fetch, now = new Date(), 
     indices: indexRows.map(({ amount: _amount, turnover: _turnover, ...row }) => row),
     upStocks: upStocks ?? [],
     ladder: [...boards].sort(([a], [b]) => b - a).map(([height, stocks]) => ({ boards: height, stocks })),
-    rankings, flows: flows.value ?? { inflow: [], outflow: [] }, sources,
+    rankings, flows: { inflow: (flows.value?.inflow ?? []).map(flowRow), outflow: (flows.value?.outflow ?? []).map(flowRow) }, sources,
   }
 }
 

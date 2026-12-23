@@ -62,8 +62,10 @@ export function Rankings({ data }: { data: DailySnapshot }): JSX.Element {
 
 export function SectorFlows({ data }: { data: DailySnapshot }): JSX.Element {
   // undated 资金流只在收盘/盘中快照展示；session=previous 表示采集日历日晚于 dataDate，不能当成该交易日有效资金流。
-  const available = data.session !== 'previous' && data.sources.some(source => source.id === 'flows' && source.status === 'undated')
-  return <Card as="section" title="行业资金流" description={`新浪资金流口径，非主力净流入；来源未标注交易日期。采集时间：${timeText(data.fetchedAt)}（北京时间）。`}>
+  const status = data.sources.find(source => source.id === 'flows')?.status
+  const confirmed = status === 'ready'
+  const available = confirmed || (data.session !== 'previous' && status === 'undated')
+  return <Card as="section" title="行业资金流" description={`新浪资金流口径，非主力净流入；${confirmed ? `交易日 ${data.dataDate}` : '来源未标注交易日期'}。采集时间：${timeText(data.fetchedAt)}（北京时间）。`}>
     {available ? <div className="daily-two-columns">{(['inflow', 'outflow'] as const).map(key => <div key={key}><h3 className="daily-flow-title">{key === 'inflow' ? '净流入前五' : '净流出前五'}</h3>{data.flows[key].length ? <ol className="daily-flow-list">{data.flows[key].map(row => <li key={row.name}><span>{row.name}</span><strong className={key === 'inflow' ? 'daily-up' : 'daily-down'}>{valueText(row.amount, ' 亿')}</strong></li>)}</ol> : <p className="daily-note">当前快照暂无{key === 'inflow' ? '正' : '负'}净流入行业。</p>}</div>)}</div> : <EmptyState title="行业资金流暂不可用">{data.session === 'previous' ? '当前为最近交易日快照，资金流采集日与交易日不一致且源未标注日期，不展示以免误当成当日数据。' : '请稍后刷新。'}</EmptyState>}
   </Card>
 }

@@ -3,7 +3,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {
   A_MAX, classify, cleanText, dayFile, keywordHeat, letterGroup, mergeItems, mergeLetters, nextTradingDay, parseQuotes, parseSseFeed, parseSseLetters,
-  parseSzPage, parseSzItem, parseSzseDiscipline, parseSzseInquiry, parseSzseMeasures, refreshDays, resolveSseTime, slotOf, stripGreeting, summarize,
+  parseSzPage, parseSzItem, parseSzseDiscipline, parseSzseInquiry, parseSzseMeasures, refreshDays, resolveSseTime, slotOf, stripGreeting, summarize, quietRestDay
 } from './kpl-irm-lib.mjs'
 
 // 2026-11-17 15:13 北京 = 07:13 UTC
@@ -145,4 +145,13 @@ test('函件：深交所问询 / 监管措施 / 处分，上交所监管措施�
   const merged = mergeLetters([...sh, sh[0], ...dis])
   assert.equal(merged.length, 3)
   assert.deepEqual(merged.map((x) => x.date), ['2026-11-12', '2026-11-11', '2026-11-06'])
+})
+
+test('休市日零回复：两个平台都抓全才认，交易日、当天、抓取失败或翻页到顶都不认', () => {
+  const ok = { sz: { ok: true, capped: false }, sh: { ok: true, capped: false } }
+  assert.equal(quietRestDay('2026-12-20', '2026-12-21', ok), true)
+  assert.equal(quietRestDay('2026-12-18', '2026-12-21', ok), false)
+  assert.equal(quietRestDay('2026-12-20', '2026-12-20', ok), false)
+  assert.equal(quietRestDay('2026-12-20', '2026-12-21', { ...ok, sh: { ok: false } }), false)
+  assert.equal(quietRestDay('2026-12-20', '2026-12-21', { ...ok, sz: { ok: true, capped: true } }), false)
 })

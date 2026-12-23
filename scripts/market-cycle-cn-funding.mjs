@@ -1,7 +1,10 @@
 import { readFile, writeFile, mkdir, rename } from 'node:fs/promises'
 import path from 'node:path'
 // Financing purchases / total mainland A-share and listed-fund turnover, same session, RMB.
-// Numerator = SSE official margin buy + SZSE official margin buy (not Eastmoney aggregate; excludes BSE).
+// Numerator = SSE official margin buy + SZSE official margin buy (excludes BSE).
+// Network fallback only: Eastmoney's per-exchange table RPTA_RZRQ_LSDB (H_RZMRE / S_RZMRE), a redistribution of the
+// same two exchange figures (checked 2026-12-24: SSE identical on 130/130 sessions, SZSE within its 0.01亿 rounding on
+// 76/76). Never Eastmoney's all-market aggregate (RPTA_RZRQ_LSHJ includes BSE). Turnover denominators have no fallback.
 // A listed bond ETF is a fund in both exchanges' classification; direct bonds, B-shares,
 // preferred shares, repo and options are excluded. Whole-market background for CSI300 —
 // not an on-margin-securities-only ratio.
@@ -118,6 +121,37 @@ export function computeCnFinancingRatio(margin, sse, szse) {
   return { date: margin.date, value, denominatorYi, numeratorYi, sseYi: margin.sseYuan / 1e8, szseYi: margin.szseYuan / 1e8 }
 }
 
+export const CN_EM_MARGIN_URL = 'https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPTA_RZRQ_LSDB&columns=DIM_DATE,H_RZMRE,S_RZMRE&pageSize=20&pageNumber=1&sortColumns=DIM_DATE&sortTypes=-1&source=WEB'
+/** 官方两所之差超过这个数就不认东财转载（深交所按 0.01 亿元公布，取整误差上限 50 万元）。 */
+const EM_TOLERANCE_YUAN = 1e6
+/** Eastmoney per-exchange body → ascending {date, sseYuan, szseYuan}. */
+export function parseEmMargin(body) {
+  const rows = body?.result?.data
+  if (!Array.isArray(rows) || !rows.length) throw new Error('东财分交易所融资无数据')
+  const out = rows.map(r => {
+    const date = String(r?.DIM_DATE ?? '').slice(0, 10)
+    const sseYuan = r?.H_RZMRE, szseYuan = r?.S_RZMRE
+    if (!dateOK(date) || [sseYuan, szseYuan].some(n => typeof n !== 'number' || !Number.isFinite(n) || n <= 0)) throw new Error('东财分交易所融资行无效')
+    return { date, sseYuan, szseYuan }
+  }).sort((a, b) => a.date.localeCompare(b.date))
+  if (new Set(out.map(r => r.date)).size !== out.length) throw new Error('东财分交易所融资日期重复')
+  return out
+}
+/** 只有连不上 / 被拒才走备用源；响应格式不对、尚未公布照常报缺口。 */
+const isNetworkError = e => /fetch failed|HTTP \d|超时|timeout|abort/i.test(e instanceof Error ? e.message : String(e))
+/** 备用源取不到时抛出原始的官方错误。 */
+async function emMarginRows(ctx, cause) {
+  if (!isNetworkError(cause)) throw cause
+  try { return parseEmMargin(await ctx.get(CN_EM_MARGIN_URL, { headers: { Referer: 'https://data.eastmoney.com/' } })) }
+  catch { throw cause }
+}
+/** 上交所官方值拿得到时，同日东财沪市值必须对得上。 */
+function checkAgainstSse(em, sseRows) {
+  const official = sseRows?.find(r => r.date === em.date)
+  if (official && Math.abs(official.valueYuan - em.sseYuan) > EM_TOLERANCE_YUAN) throw new Error(`东财转载的上交所融资买入额与官方不一致（${em.date}）`)
+  return !!official
+}
+
 async function readCached(file) { try { return JSON.parse(await readFile(file, 'utf8')) } catch { return null } }
 async function writeCached(file, value) { await mkdir(path.dirname(file), { recursive: true }); const tmp = `${file}.${process.pid}.funding-${Math.random().toString(36).slice(2)}.tmp`; await writeFile(tmp, JSON.stringify(value)); await rename(tmp, file) }
 
@@ -163,10 +197,29 @@ export const MARGIN_UNPUBLISHED_LOOKBACK = 3
  * 网络失败等其他错误照常抛出，不逐日重试。
  */
 export async function collectExchangeMarginBuy(ctx, { cacheDir } = {}) {
+  let sseRows
+  try {
+    return await officialMarginBuy(ctx, cacheDir, rows => { sseRows = rows })
+  } catch (error) {
+    const rows = await emMarginRows(ctx, error)
+    const em = rows.filter(r => { const age = ageOf(ctx, r.date); return age >= 0 && age <= 14 }).at(-1)
+    if (!em) throw error
+    const checked = checkAgainstSse(em, sseRows)
+    const sseYi = em.sseYuan / 1e8, szseYi = em.szseYuan / 1e8, yi = sseYi + szseYi
+    return {
+      date: em.date, yi, sseYi, szseYi, source: CN_EM_MARGIN_URL,
+      description: `沪深交易所融资买入额合计${yi.toFixed(2)}亿元人民币（上交所${sseYi.toFixed(2)}+深交所${szseYi.toFixed(2)}）；${SCOPE_NOTE}。交易所官网本次连不上，取东方财富转载的分交易所数据${checked ? '（沪市值已与上交所官方核对一致）' : ''}：${CN_EM_MARGIN_URL}`,
+    }
+  }
+}
+
+const ageOf = (ctx, d) => (Date.parse(ctx.now.slice(0, 10)) - Date.parse(d)) / 864e5
+
+async function officialMarginBuy(ctx, cacheDir, onSseRows) {
   const text = await ctx.get(CN_SSE_MARGIN_URL, { as: 'text', headers: { Referer: 'https://www.sse.com.cn/' } })
   const sseRows = parseSseMarginBuys(text)
-  const ageOf = d => (Date.parse(ctx.now.slice(0, 10)) - Date.parse(d)) / 864e5
-  const fresh = sseRows.filter(r => ageOf(r.date) >= 0 && ageOf(r.date) <= 14)
+  onSseRows(sseRows)
+  const fresh = sseRows.filter(r => ageOf(ctx, r.date) >= 0 && ageOf(ctx, r.date) <= 14)
   if (!fresh.length) throw new Error('上交所融资观测为未来或已超14天')
   let newest, sz
   for (const row of fresh.slice(-MARGIN_UNPUBLISHED_LOOKBACK).reverse()) {
@@ -197,22 +250,40 @@ export async function collectExchangeMarginBuy(ctx, { cacheDir } = {}) {
  */
 export async function collectCnFunding(ctx, { cacheDir } = {}) {
   try {
-    const text = await ctx.get(CN_SSE_MARGIN_URL, { as: 'text', headers: { Referer: 'https://www.sse.com.cn/' } })
-    const sseRows = parseSseMarginBuys(text)
-    const ageOf = d => (Date.parse(ctx.now.slice(0, 10)) - Date.parse(d)) / 864e5
-    const margins = [...sseRows].sort((a, b) => b.date.localeCompare(a.date)).filter(r => ageOf(r.date) >= 0 && ageOf(r.date) <= 14)
-    if (!margins.length || ageOf(sseRows.at(-1).date) < 0) throw new Error('融资观测为未来或已超14天')
+    let sseRows, emRows, sseFromEm = false
+    try {
+      sseRows = parseSseMarginBuys(await ctx.get(CN_SSE_MARGIN_URL, { as: 'text', headers: { Referer: 'https://www.sse.com.cn/' } }))
+    } catch (error) {
+      emRows = await emMarginRows(ctx, error)
+      sseRows = emRows.map(r => ({ date: r.date, valueYuan: r.sseYuan }))
+      sseFromEm = true
+    }
+    const margins = [...sseRows].sort((a, b) => b.date.localeCompare(a.date)).filter(r => ageOf(ctx, r.date) >= 0 && ageOf(ctx, r.date) <= 14)
+    if (!margins.length || ageOf(ctx, sseRows.at(-1).date) < 0) throw new Error('融资观测为未来或已超14天')
     const facts = [], failures = []
     for (const sse of margins) {
       try {
         const urls = cnTurnoverUrls(sse.date)
-        const szMargin = await szseMarginBuy(ctx, sse.date, cacheDir)
+        let szMargin, szFromEm = false
+        try { szMargin = await szseMarginBuy(ctx, sse.date, cacheDir) }
+        catch (error) {
+          emRows ??= await emMarginRows(ctx, error)
+          const em = emRows.find(r => r.date === sse.date)
+          if (!em) throw error
+          if (!sseFromEm) checkAgainstSse(em, sseRows)
+          szMargin = { date: em.date, valueYuan: em.szseYuan }
+          szFromEm = true
+        }
+        const viaEm = sseFromEm || szFromEm
+        const marginSources = viaEm
+          ? `融资买入额中${[sseFromEm && '上交所', szFromEm && '深交所'].filter(Boolean).join('、')}部分因官网连不上，取东方财富转载的分交易所数据：${CN_EM_MARGIN_URL}`
+          : `上交所融资：${CN_SSE_MARGIN_URL}；深交所融资：${cnSzseMarginUrl(sse.date)}`
         const sh = await exchangeTurnover(ctx, 'sse', sse.date, cacheDir), sz = await exchangeTurnover(ctx, 'szse', sse.date, cacheDir)
         const ratio = computeCnFinancingRatio({ date: sse.date, sseYuan: sse.valueYuan, szseYuan: szMargin.valueYuan }, sh, sz)
         const common = { market: 'csi300', observationDate: sse.date, kind: 'observed', frequency: 'daily' }
-        const description = `沪深交易所官方融资买入额合计${ratio.numeratorYi.toFixed(2)}亿元人民币（上交所${ratio.sseYi.toFixed(2)}+深交所${ratio.szseYi.toFixed(2)}）÷同日沪深A股与全部上市基金成交额${ratio.denominatorYi.toFixed(2)}亿元人民币×100；沪市主板A ${sh.parts['主板A'].toFixed(2)}+科创板${sh.parts['科创板'].toFixed(2)}+基金${sh.parts['基金'].toFixed(2)}，深市主板A ${sz.parts['主板A股'].toFixed(2)}+创业板A ${sz.parts['创业板A股'].toFixed(2)}+基金${sz.parts['基金'].toFixed(2)}；不含B股、直接债券、优先股、回购、期权，债券ETF仍归基金；${SCOPE_NOTE}。上交所融资：${CN_SSE_MARGIN_URL}；深交所融资：${cnSzseMarginUrl(sse.date)}；沪市分类：${urls.sse}；深市分类：${urls.szse}`
+        const description = `沪深交易所${viaEm ? '' : '官方'}融资买入额合计${ratio.numeratorYi.toFixed(2)}亿元人民币（上交所${ratio.sseYi.toFixed(2)}+深交所${ratio.szseYi.toFixed(2)}）÷同日沪深A股与全部上市基金成交额${ratio.denominatorYi.toFixed(2)}亿元人民币×100；沪市主板A ${sh.parts['主板A'].toFixed(2)}+科创板${sh.parts['科创板'].toFixed(2)}+基金${sh.parts['基金'].toFixed(2)}，深市主板A ${sz.parts['主板A股'].toFixed(2)}+创业板A ${sz.parts['创业板A股'].toFixed(2)}+基金${sz.parts['基金'].toFixed(2)}；不含B股、直接债券、优先股、回购、期权，债券ETF仍归基金；${SCOPE_NOTE}。${marginSources}；沪市分类：${urls.sse}；深市分类：${urls.szse}`
         facts.push(
-          { ...common, metricId: 'financing_buy_ratio_pct', value: round(ratio.value), unit: '%', source: CN_SSE_MARGIN_URL, description },
+          { ...common, metricId: 'financing_buy_ratio_pct', value: round(ratio.value), unit: '%', source: viaEm ? CN_EM_MARGIN_URL : CN_SSE_MARGIN_URL, description },
           { ...common, metricId: 'cn_turnover_yi', value: ratio.denominatorYi, unit: '亿元', source: urls.sse, description },
         )
       } catch (e) {
