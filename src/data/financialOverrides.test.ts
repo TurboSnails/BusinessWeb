@@ -2,6 +2,9 @@ import { describe, expect, it } from 'vitest'
 import { applyFinancialLines, applyFinancialStrings, FINANCIAL_OVERRIDES } from './financialOverrides'
 import { hkDetails } from './details/hk'
 import { cnDetails } from './details/cn'
+import { adrDetails } from './details/adr'
+import { hkValuationDetails } from './details/hkValuation'
+import { adrValuationDetails } from './details/adrValuation'
 import { cnSectorResearch } from './details/cnSectorResearch'
 import { resolveMarket } from './companyCore'
 import { loadCompanyDetails } from './companyDetails'
@@ -12,7 +15,8 @@ const block = (source: string, key: string): string => {
   const end = source.indexOf('\n@', start + 2)
   return source.slice(start, end < 0 ? undefined : end)
 }
-const sourceOf = (key: string): string => (key.startsWith('hk:') ? hkDetails : cnDetails)
+const sourceOf = (key: string): string => (key.startsWith('hk:') ? hkDetails : key.startsWith('adr:') ? adrDetails : cnDetails)
+const valuationOf = (key: string): string => (key.startsWith('hk:') ? hkValuationDetails : adrValuationDetails)
 
 describe('财务覆盖层（冻结生成文件之上的新财报数字）', () => {
   it('每条整行替换都命中冻结文本源：生成文件保持生成器原样，旧行仍在、新行只在覆盖层', () => {
@@ -21,6 +25,18 @@ describe('财务覆盖层（冻结生成文件之上的新财报数字）', () =
       for (const [old, next] of o.lines ?? []) {
         expect(frozen, `${o.key} 旧行缺失：${old.slice(0, 40)}`).toContain(old)
         for (const line of typeof next === 'string' ? [next] : next) expect(frozen).not.toContain(line)
+      }
+    }
+  })
+
+  it('每条片段替换都命中事实层或估值层：生成脚本改了措辞会在这里报错，不会悄悄退回旧结论', () => {
+    const withPhrases = FINANCIAL_OVERRIDES.filter(o => o.phrases?.length)
+    expect(withPhrases.map(o => o.key)).toEqual(['hk:00700', 'adr:PDD'])
+    for (const o of withPhrases) {
+      const both = block(sourceOf(o.key), o.key) + block(valuationOf(o.key), o.key)
+      for (const [old, next] of o.phrases!) {
+        expect(both, `${o.key} 旧片段缺失：${old}`).toContain(old)
+        expect(next.includes(old), `${o.key} 新片段含旧片段，重复套用会叠加`).toBe(false)
       }
     }
   })
@@ -36,7 +52,7 @@ describe('财务覆盖层（冻结生成文件之上的新财报数字）', () =
   })
 
   it('重复套用是幂等的（文本源与分册对象）', () => {
-    for (const source of [hkDetails, cnDetails]) {
+    for (const source of [hkDetails, cnDetails, adrDetails, hkValuationDetails, adrValuationDetails]) {
       const once = applyFinancialLines(source)
       expect(once).not.toBe(source)
       expect(applyFinancialLines(once)).toBe(once)
@@ -63,6 +79,38 @@ describe('财务覆盖层（冻结生成文件之上的新财报数字）', () =
   it('没有覆盖的公司返回同一对象', () => {
     const obj = { profile: '2026H1 收入' }
     expect(applyFinancialStrings('cn:600519', obj)).toBe(obj)
+  })
+})
+
+describe('2026-12-24 三季报核对', () => {
+  it('腾讯、拼多多：公司页换成三季度数字，旧结论只留在存档里，情景价不变', async () => {
+    const [hk, adr] = await Promise.all([loadCompanyDetails('hk'), loadCompanyDetails('adr')])
+    const cases = [
+      { page: hk['hk:00700'], old: 'Q2归属增长0.7%', stale: '2047.85亿', fresh: '2073.36亿元', prices: [346.6, 577.67, 830.4] },
+      { page: adr['adr:PDD'], old: '平台规模增长与普通股净利下降同时存在', stale: 'RMB112.4bn', fresh: '1083.41亿元', prices: [86.93, 160.43, 240.19] },
+    ]
+    for (const { page, old, stale, fresh, prices } of cases) {
+      const metrics = Object.fromEntries(page.metrics!)
+      expect(metrics['上轮结论存档']).toContain(old)
+      const rest = JSON.stringify({ ...page, metrics: page.metrics!.filter(([label]) => label !== '上轮结论存档') })
+      expect(rest).not.toContain(old)
+      expect(rest).not.toContain(stale)
+      expect(page.profile).toContain(fresh)
+      expect(page.headline).toContain('三季度收入')
+      expect(metrics['财报期']).toContain('2026-09-30')
+      expect(metrics['三季报核对日']).toContain('2026-12-24')
+      expect(page.scenarios!.map(s => s.price.value)).toEqual(prices)
+    }
+  })
+
+  it('中芯 H 补单季利润与现金；舜宇没有三季度业绩，数字仍是上半年', async () => {
+    const hk = await loadCompanyDetails('hk')
+    const smic = Object.fromEntries(hk['hk:00981'].metrics!)
+    expect(smic['三季度单季']).toContain('归母净利4.28亿美元')
+    expect(smic['三季度现金']).toContain('11.82亿美元')
+    const sunny = Object.fromEntries(hk['hk:02382'].metrics!)
+    expect(sunny['三季度业绩']).toContain('公司没有发')
+    expect(sunny['原件财务核读']).toContain('H1收入219.05704亿人民币')
   })
 })
 

@@ -7,6 +7,8 @@ import { scenarioPriceText } from './scenarioPrice'
 const directory = 'public/research/hk-2026-10-07'
 const read = (name: string) => JSON.parse(readFileSync(resolve(directory, name), 'utf8'))
 let companies: Company[]
+// 按三季报换过结论的公司（financialOverrides.ts）：10-07 的结论移入存档行
+const judgmentOf = (c: Company) => c.metrics.find(([label]) => label === '上轮结论存档')?.[1] ?? c.headline
 beforeAll(async () => {
   vi.stubGlobal('fetch', async () => ({ ok: true, json: async () => JSON.parse(readFileSync(resolve('public/data/hk.json'), 'utf8')) }))
   companies = await loadCompanies('hk')
@@ -19,9 +21,10 @@ describe('港股本轮研究不会被历史手工页和筛选数据覆盖', () =
     expect(companies.length).toBeGreaterThanOrEqual(127)
     expect(new Set(companies.map(c => c.code)).size).toBe(companies.length)
     expect(audit.companies).toHaveLength(127)
+    expect(companies.filter(c => c.metrics.some(([label]) => label === '上轮结论存档')).map(c => c.code)).toEqual(['00700'])
     for (const row of audit.companies) {
       const company = companies.find(c => c.code === row.code)!
-      expect(company.headline).toContain(row.judgment)
+      expect(judgmentOf(company)).toContain(row.judgment)
       expect(company.metrics.find(([key]) => key === '价格锚点')?.[1]).toMatch(/\d{4}-\d{2}-\d{2}T/)
       expect(company.metrics.find(([key]) => key === '价格锚点')?.[1]).toContain('非交易所认证收盘')
       expect(company.researchReport).toBe(`research/hk-2026-10-07/${row.code}.html`)
@@ -76,7 +79,7 @@ describe('港股本轮研究不会被历史手工页和筛选数据覆盖', () =
     const auditRows = read('audit.json').companies as Array<{ code: string; judgment: string }>
     for (const row of auditRows) {
       const company = companies.find(c => c.code === row.code)!
-      expect(company.headline).toContain(row.judgment)
+      expect(judgmentOf(company)).toContain(row.judgment)
       const model = models[company.code]
       expect(model.certified).toBe(false)
       expect(model.independentMethodsClosed).toBe(false)
