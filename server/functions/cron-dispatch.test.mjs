@@ -165,6 +165,8 @@ test('every vercel.json cron-dispatch path names an allowlisted workflow file th
   assert.deepEqual(WORKFLOWS['earnings-calendar.yml'], { skipIfSucceededWithinMinutes: 360, ignoreScheduledRuns: true })
   assert.deepEqual(dispatched.filter(([w]) => w === 'macro-snapshot.yml').map(([, s]) => s), ['0 22 * * 1-5'])
   assert.deepEqual(WORKFLOWS['macro-snapshot.yml'], { skipIfSucceededWithinMinutes: 360, ignoreScheduledRuns: true })
+  assert.deepEqual(dispatched.filter(([w]) => w === 'us-activity-scan.yml').map(([, s]) => s), ['0 22 * * 1-5'])
+  assert.deepEqual(WORKFLOWS['us-activity-scan.yml'], { skipIfSucceededWithinMinutes: 360, ignoreScheduledRuns: true })
 })
 
 test('earnings calendar dispatch: a late fallback schedule run (often a no-op) does not block it; a dispatched run within 6 hours does', async () => {

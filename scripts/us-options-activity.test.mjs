@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { THRESHOLDS, buildUniverse, parseChain, pickExpirations, rankActivity, summarizeTicker } from './us-options-activity.mjs'
-import { NDX_SNAPSHOT, SP100_SNAPSHOT } from './lib/us-scan-common.mjs'
+import { NDX_SNAPSHOT, SP100_SNAPSHOT, latestUsSession } from './lib/us-scan-common.mjs'
 
 globalThis.fetch = async () => { throw new Error('Network forbidden in offline tests') }
 
@@ -85,4 +85,10 @@ test('rankActivity: unusual ranking, premium ranking, contract list and totals',
   assert.deepEqual(r.totals, { callVolume: 40, putVolume: 20, putCallRatio: 0.5, unusualContracts: 7 })
   assert.equal(THRESHOLDS.minContractVolume, 1000)
   assert.equal(THRESHOLDS.volOiMultiple, 5)
+})
+
+test('最近收盘日按交易日历判断，不依赖行情源那天有没有数据', () => {
+  assert.equal(latestUsSession(new Date('2026-12-23T18:05:00Z')), '2026-12-22') // 纽约 13:05，盘中
+  assert.equal(latestUsSession(new Date('2026-12-23T22:00:00Z')), '2026-12-23') // 纽约 17:00，已收盘
+  assert.equal(latestUsSession(new Date('2027-01-04T11:30:00Z')), '2026-12-31') // 元旦休市加周末
 })

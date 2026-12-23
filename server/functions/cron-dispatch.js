@@ -25,6 +25,8 @@ export const WORKFLOWS = Object.freeze({
   'etf-technical.yml': { skipIfSucceededWithinMinutes: 360 },
   // 宏观温度：工作日美股收盘后；日频指标 7 天阈值，周更会过期
   'macro-snapshot.yml': { skipIfSucceededWithinMinutes: 360, ignoreScheduledRuns: true },
+  // 美股成交量激增与期权异常：期权链只有收盘后到次日开盘前能取到当天的数据，兜底排程常迟到到次日盘中就取不到了
+  'us-activity-scan.yml': { skipIfSucceededWithinMinutes: 360, ignoreScheduledRuns: true },
   // 财报前瞻：每天 UTC 23 点（美股盘后财报已出、亚洲开盘前）；GitHub 兜底排程 23:40
   'earnings-calendar.yml': { skipIfSucceededWithinMinutes: 360, ignoreScheduledRuns: true },
   // ETF 择时影子运行：工作日 A 股收盘后（UTC 8 点 = 北京 16:00–16:59），次日早上的择时观察邮件读取它的产物

@@ -2,7 +2,8 @@
 // 站内公司库索引、指数成分名单（Nasdaq-100 现取，失败退回快照；标普 100 用快照）。
 import { readFile } from 'node:fs/promises'
 import { setTimeout as delay } from 'node:timers/promises'
-import { completedSessions, parseNdxMembers } from '../us-market-breadth.mjs'
+import { parseNdxMembers } from '../us-market-breadth.mjs'
+import { latestReadySession } from './trading-calendar.mjs'
 
 export const YAHOO_HEADERS = {
   'User-Agent': 'Mozilla/5.0',
@@ -68,13 +69,11 @@ export function libraryIndex(companyIndex) {
   return map
 }
 
-/** 最近一个已完整收盘的美股交易日：以 ^GSPC 日线为日历（盘中运行时不把当天算进来） */
-export async function latestUsSession(now = new Date()) {
-  const body = await getJson('https://query2.finance.yahoo.com/v8/finance/chart/%5EGSPC?range=1mo&interval=1d')
-  const sessions = completedSessions(body, '^GSPC', now)
-  if (!sessions.length) throw new Error('No completed US session found')
-  return sessions.at(-1)
-}
+/**
+ * 最近一个已收盘的美股交易日，按交易日历判断（盘中运行时不把当天算进来）。
+ * 不用 ^GSPC 日线：雅虎偶尔漏一天收盘（2026-12-22），日线会停在前一天，当天的扫描就被当成「已做过」跳过。
+ */
+export const latestUsSession = (now = new Date()) => latestReadySession('us', now, '16:30')
 
 const NDX_SOURCE = 'https://indexes.nasdaqomx.com/index/weighting/ndx'
 /** Nasdaq-100 当日收盘成分（纳斯达克官网接口，免密钥）；失败时退回快照 */

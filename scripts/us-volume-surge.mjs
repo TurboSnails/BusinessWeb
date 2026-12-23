@@ -158,7 +158,7 @@ async function main() {
   const force = process.argv.includes('--force')
   const limitArg = process.argv.indexOf('--limit')
   const limit = limitArg > 0 ? Number(process.argv[limitArg + 1]) : Infinity
-  const session = await latestUsSession(now)
+  const session = latestUsSession(now)
   const prior = await readJson(OUTPUT)
   if (prior?.asOf === session && !force) {
     console.log(JSON.stringify({ skipped: true, asOf: session }))
