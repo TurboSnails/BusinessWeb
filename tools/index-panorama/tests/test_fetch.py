@@ -676,6 +676,12 @@ class TestExchangeClose(unittest.TestCase):
             with self.subTest(instant=instant, market=market):
                 self.assertEqual(fd.completed_sessions(fd.dt.datetime.fromisoformat(instant))[market], expected)
 
+    def test_confirmed_close_keeps_provider_name(self):
+        self.assertEqual(fd.price_provider(["cache", "confirmed-us-close", "tencent"]), "cache+tencent")
+        self.assertEqual(fd.price_provider(["confirmed-us-close", "tencent"]), "tencent")
+        self.assertEqual(fd.price_provider([None, "csi"]), "csi")
+        self.assertIsNone(fd.price_provider([None]))
+
     def test_refresh_corrects_recent_close_and_rejects_future_bar(self):
         meta = next(m for m in fd.INDICES if m["code"] == "SPX.US")
         prior = [{"date": "2026-12-18", "close": 7285.53, "src": "tencent"}]

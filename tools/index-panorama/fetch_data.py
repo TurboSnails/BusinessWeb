@@ -957,6 +957,12 @@ def _cand_summary(c: dict, chosen: dict | None) -> dict:
     return out
 
 
+def price_provider(srcs) -> str | None:
+    """点位来源名。用站内确认收盘覆盖的几天仍属腾讯日线这一列，只在 method 里说明；
+    名字变了会被发布门禁当成换来源拦下（2026-12-23 即如此）。"""
+    return "+".join(sorted({"tencent" if x == "confirmed-us-close" else x for x in srcs if x})) or None
+
+
 def build_series(meta: dict, price_rows: list[dict], csi_rows: list[dict], ind_rows: list[dict],
                  since: str, extra_warn: list[str], providers: list[dict] | None = None,
                  until: str | None = None) -> dict:
@@ -1125,7 +1131,7 @@ def build_series(meta: dict, price_rows: list[dict], csi_rows: list[dict], ind_r
     cov = {f: coverage(d, s[f]) for f in FIELDS}
     for f in ("price", "chg"):
         availability[f] = {"status": "ok" if cov[f]["count"] else "unavailable",
-                           "provider": ("derived" if f == "chg" else ("+".join(x for x in srcs if x) or None)),
+                           "provider": ("derived" if f == "chg" else price_provider(srcs)),
                            "frequency": "daily", "unit": sources[f].get("unit"),
                            "reason": "" if cov[f]["count"] else "无可用价格", "candidates": []}
     for f in FIELDS:
