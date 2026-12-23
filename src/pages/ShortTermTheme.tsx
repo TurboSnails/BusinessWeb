@@ -4,16 +4,16 @@ import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { Callout, Card, LoadError, Page, PageDataFreshness, TableWrap } from '../components/ui'
 import InvestmentOutline from '../components/InvestmentOutline'
-import { iceState, STRATEGIES, type Reading, type StrategyResult, type StrategyText, type UiData } from '../features/short-term-theme/model'
+import { iceState, SCANS, STRATEGIES, type Reading, type StrategyResult, type StrategyText, type UiData } from '../features/short-term-theme/model'
 import MoodScore from '../features/short-term-theme/MoodScore'
-import { MOOD_UI, UI, useReading } from '../features/short-term-theme/useReading'
+import { MOOD_UI, SCAN_UI, UI, useReading } from '../features/short-term-theme/useReading'
 import '../styles/short-term-theme.css'
 
 const signed = (x: number | null, d = 2): string => (x == null ? '—' : `${x > 0 ? '+' : ''}${x.toFixed(d)}`.replace('-', '−'))
 const pct = (x: number | null, d = 2): string => (x == null ? '—' : `${signed(x, d)}%`)
 const tone = (x: number | null): string => (x == null || x === 0 ? '' : x > 0 ? 'st-up' : 'st-down')
 
-function StrategyCard({ text, result }: { text: StrategyText; result?: StrategyResult }): JSX.Element {
+function StrategyCard({ text, result, first = '分段', value = '扣成本收益', count = '笔数' }: { text: StrategyText; result?: StrategyResult; first?: string; value?: string; count?: string }): JSX.Element {
   return (
     <Card as="article" id={`st-${text.id}`} title={text.title} label={text.title} className="st-card"
       actions={<span className={`st-verdict${result ? '' : ' is-pending'}`}>{result?.verdict ?? '待算'}</span>}>
@@ -26,7 +26,7 @@ function StrategyCard({ text, result }: { text: StrategyText; result?: StrategyR
         <TableWrap label={`${text.title}回测结果`}>
           <table className="ui-table st-table">
             <thead>
-              <tr><th scope="col">分段</th><th scope="col" className="num">笔数</th><th scope="col" className="num">扣成本收益</th><th scope="col" className="num">对照</th><th scope="col" className="num">差</th><th scope="col" className="num">t</th></tr>
+              <tr><th scope="col">{first}</th><th scope="col" className="num">{count}</th><th scope="col" className="num">{value}</th><th scope="col" className="num">对照</th><th scope="col" className="num">差</th><th scope="col" className="num">t</th></tr>
             </thead>
             <tbody>
               {result.rows.map(r => (
@@ -57,6 +57,22 @@ export function Conclusions({ ui }: { ui: UiData | null }): JSX.Element {
       <p className="st-note">收益是信号日平均、扣完成本。「差」是比对照多赚多少个百分点；t 的绝对值不到 2，多半是运气。</p>
       <div className="st-cards">
         {STRATEGIES.map(s => <StrategyCard key={s.id} text={s} result={ui?.strategies.find(r => r.id === s.id)} />)}
+      </div>
+    </section>
+  )
+}
+
+export function Scan({ ui }: { ui: UiData | null }): JSX.Element {
+  return (
+    <section id="st-scan" className="st-section" aria-labelledby="st-scan-title">
+      <h2 id="st-scan-title">第二批：又测了三条</h2>
+      <p className="st-lead">{ui?.summary ?? '三条都还在算，数字出来后填在卡里。'}</p>
+      {!!ui?.answers.length && <dl className="st-answers">
+        {ui.answers.map(x => <div key={x.q}><dt>{x.q}</dt><dd>{x.a}</dd></div>)}
+      </dl>}
+      <p className="st-note">「差」是扣完成本后比对照多赚多少，对照没扣成本；「等第二天开盘」那条两边都不扣。t 的绝对值不到 2，多半是运气。</p>
+      <div className="st-cards">
+        {SCANS.map(s => <StrategyCard key={s.id} text={s} result={ui?.strategies.find(r => r.id === s.id)} first="跟谁比" {...(s.id === 'B' ? { value: '便宜了', count: '天数' } : {})} />)}
       </div>
     </section>
   )
@@ -143,13 +159,15 @@ export default function ShortTermTheme(): JSX.Element {
         <h1>短线情绪分与打法</h1>
         <p>先看今天短线有多热，再看冰点、龙头、新题材、轮动预埋，加上中线做 T 和缠论：哪些做法历史上真的比「随便买」强。下面是历史回测和收盘后的统计，不是买卖建议。</p>
       </header>
-      <InvestmentOutline label="短线题材目录" items={[{ id: 'st-mood', label: '情绪分' }, { id: 'st-results', label: '打法结论' }, { id: 'st-today', label: '今天的读数' }, { id: 'st-method', label: '说明' }]} />
+      <InvestmentOutline label="短线题材目录" items={[{ id: 'st-mood', label: '情绪分' }, { id: 'st-results', label: '打法结论' }, { id: 'st-scan', label: '第二批' }, { id: 'st-today', label: '今天的读数' }, { id: 'st-method', label: '说明' }]} />
       <section id="st-mood" className="st-section" aria-labelledby="st-mood-title">
         <h2 id="st-mood-title">今天短线有多热</h2>
         {error ? <LoadError detail={error} onRetry={retry} /> : result ? <MoodScore r={result.data} verdict={MOOD_UI} /> : <p className="st-pending" role="status">读取中…</p>}
       </section>
 
       <Conclusions ui={UI} />
+
+      <Scan ui={SCAN_UI} />
 
       <section id="st-today" className="st-section" aria-labelledby="st-today-title">
         <h2 id="st-today-title">今天的读数</h2>

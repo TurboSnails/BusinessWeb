@@ -1,7 +1,7 @@
 // 投资首页「短线题材」分类的首屏：今天的状态 + 七条打法的结论，点进去看明细。
 import { Link } from 'react-router-dom'
-import { iceState, STRATEGIES } from './model'
-import { UI, useReading } from './useReading'
+import { iceState, SCANS, STRATEGIES } from './model'
+import { SCAN_UI, UI, useReading } from './useReading'
 import '../../styles/short-term-theme.css'
 
 const PAGE = '/invest/short-term-theme'
@@ -28,6 +28,14 @@ export default function ShortTermDesk(): JSX.Element {
         {STRATEGIES.map(s => <li key={s.id}>
           <Link to={`${PAGE}#st-${s.id}`}>{s.title}</Link>
           <span className="st-verdict">{UI?.strategies.find(x => x.id === s.id)?.verdict ?? '待算'}</span>
+        </li>)}
+      </ul>
+      <h3 className="rf-h2">第二批三条</h3>
+      {SCAN_UI?.summary && <p className="st-lead">{SCAN_UI.summary}</p>}
+      <ul className="st-verdicts">
+        {SCANS.map(s => <li key={s.id}>
+          <Link to={`${PAGE}#st-${s.id}`}>{s.title}</Link>
+          <span className="st-verdict">{SCAN_UI?.strategies.find(x => x.id === s.id)?.verdict ?? '待算'}</span>
         </li>)}
       </ul>
     </div>

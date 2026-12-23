@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { loadDataset, type DatasetResult } from '../../utils/dataJson'
-import { asMoodVerdict, asReading, asUiData, type Reading } from './model'
+import { asMoodVerdict, asReading, asUiData, SCAN_IDS, type Reading } from './model'
 
 const UI_FILES = import.meta.glob<unknown>('../../../docs/research/short-term-theme-2026-12-23/ui.json', { eager: true, import: 'default' })
 /** 回测结论，构建时打进页面 */
@@ -9,6 +9,10 @@ export const UI = asUiData(Object.values(UI_FILES)[0])
 const MOOD_FILES = import.meta.glob<unknown>('../../../docs/research/mood-composite-2026-12-23/ui.json', { eager: true, import: 'default' })
 /** 情绪分的回测结论 */
 export const MOOD_UI = asMoodVerdict(Object.values(MOOD_FILES)[0])
+
+const SCAN_FILES = import.meta.glob<unknown>('../../../docs/research/short-term-scan-2026-12-23/ui.json', { eager: true, import: 'default' })
+/** 第二批三条的回测结论 */
+export const SCAN_UI = asUiData(Object.values(SCAN_FILES)[0], SCAN_IDS)
 
 export function useReading() {
   const [load, setLoad] = useState<{ result?: DatasetResult<Reading>; error?: string }>({})

@@ -71,6 +71,19 @@ const FL_CANDS: StrategyLink = { path: FACTOR, hash: 'fl-cands-title' }
 
 export const STRATEGY_SUMMARY: StrategyEntry[] = [
   {
+    id: 'L-161',
+    title: '短线第二批：首板低开低吸、等开盘再买、转债周超跌',
+    market: 'cn',
+    family: '事件与资金',
+    verdict: 'unreliable',
+    verdictText: '探索：三条都没有完整通过',
+    when: '—',
+    why: '首板第二天低开 2% 去接，5,322 笔平均扣费后亏 0.69%：当天能涨 0.88%，但当天不能卖，第二天开盘全还回去。转债一周相对正股超跌，扣费后每次赚 0.21%，和同类只差 0.06 个百分点。收跌后等第二天开盘再买，平均便宜 0.19%，但上涨的股票省得更多，所以只是「哪天都该等开盘」的下单习惯。',
+    next: '等开盘买只当下单习惯，不进综合策略。财报超预期又跳空的股票拿 10 天，比相似股票多 1.23 个百分点（t 2.96），但和盈余惊喜因子大半重叠、近一半优势来自 13 笔，只当线索等新数据。',
+    link: { path: '/invest/short-term-theme' },
+    date: '2026-12-23',
+  },
+  {
     id: 'L-160',
     title: '短线情绪综合分：按热度挑日子、定仓位',
     market: 'cn',

@@ -4,8 +4,8 @@ import moodUi from '../../docs/research/mood-composite-2026-12-23/ui.json'
 import ui from '../../docs/research/short-term-theme-2026-12-23/ui.json'
 import reading from '../../public/data/short-term-theme.json'
 import MoodScore, { itemValue } from '../features/short-term-theme/MoodScore'
-import { asMoodVerdict, asReading, asUiData, STRATEGIES } from '../features/short-term-theme/model'
-import { Conclusions, Today } from './ShortTermTheme'
+import { asMoodVerdict, asReading, asUiData, SCAN_IDS, SCANS, STRATEGIES } from '../features/short-term-theme/model'
+import { Conclusions, Scan, Today } from './ShortTermTheme'
 
 describe('短线题材页', () => {
   it('结果没出时七张卡都是待算，不出现任何收益数字', () => {
@@ -29,6 +29,15 @@ describe('短线题材页', () => {
     render(<Conclusions ui={data} />)
     expect(screen.queryByText('待算')).toBeNull()
     expect(screen.getByText(data.answers[0].q)).toBeTruthy()
+  })
+
+  it('第二批三条：没结果时都是待算；有结果时按「跟谁比」分行', () => {
+    const { rerender } = render(<Scan ui={null} />)
+    expect(screen.getAllByText('待算')).toHaveLength(SCANS.length)
+    const row = { zone: '同类股票', n: 10, mean: 0.1, control: null, diff: 0.1, t: 1 }
+    rerender(<Scan ui={asUiData({ strategies: SCAN_IDS.map(id => ({ id, verdict: '不通过', rows: [row] })) }, SCAN_IDS)} />)
+    expect(screen.queryByText('待算')).toBeNull()
+    expect(screen.getByRole('region', { name: '跌的时候想买，等第二天开盘回测结果' }).textContent).toContain('便宜了')
   })
 
   it('仓库里的读数能解析，页面写明实际用了多少天', () => {
