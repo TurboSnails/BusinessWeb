@@ -428,3 +428,37 @@ test('金源失败时铜价可修订，铜金比保留原序列与来源错误',
   assert.deepEqual(result.snapshot.series.copperGold.history, [['2026-11-18', 0.0016]])
   assert.equal(result.snapshot.series.copperGold.refreshError, 'HTTP 429')
 })
+
+test('multpl 连不上时用 Shiller 数据续接标普估值；两边都连不上才标失败', async () => {
+  const header = 'Date,SP500,Dividend,Earnings,Consumer Price Index,Long Interest Rate,Real Price,Real Dividend,Real Earnings,PE10'
+  const months = Array.from({ length: 1300 }, (_, i) => new Date(Date.UTC(2026, 10 - i, 1)).toISOString().slice(0, 10)).reverse()
+  const table = [header, ...months.map(day => `${day},7400,82,${day > '2026-09-01' ? '' : 295},330,5,1,1,1,38.4`)].join('\n')
+  const closes = '<pre>' + ['2026-12-21', '2026-12-22', '2026-12-23'].map(day => `#${day}|7318\n`).join('') + '</pre>'
+  const entry = history => ({ name: 'x（multpl 月表）', unit: '倍', source: 'https://www.multpl.com/', scope: '', frequency: '月频', history })
+  const previous = { series: {
+    spxPe: entry([['2026-09-01', 25.1], ['2026-11-20', 23.55]]), shillerCape: entry([['2026-09-01', 38.5], ['2026-11-20', 36.44]]),
+    spxDividendYield: entry([['2026-09-30', 1.11], ['2026-11-20', 1.17]]),
+  } }
+  const now = new Date('2026-12-23T17:00:00Z')
+  const reader = ok => async url => {
+    if (ok && url.includes('s-and-p-500')) return table
+    if (ok && url.endsWith('/data/SP500')) return closes
+    throw new Error('fetch failed')
+  }
+  const readBinary = async () => { throw new Error('fetch failed') }
+  const { snapshot: { series }, warnings } = await collectUsMarketData(previous, { read: reader(true), readBinary, now })
+  // 12-23 还在盘中，只用到 12-22 的收盘
+  assert.deepEqual(series.spxPe.history, [['2026-09-01', 25.1], ['2026-12-22', 24.81]])
+  assert.equal(series.spxPe.source, 'https://shillerdata.com/')
+  assert.equal(series.spxPe.extendedFrom, '2026-11')
+  assert.equal(series.spxPe.refreshError, undefined)
+  assert.deepEqual(series.shillerCape.history.at(-1), ['2026-12-22', 37.97])
+  assert.deepEqual(series.spxDividendYield.history.at(-1), ['2026-12-22', 1.12])
+  assert.ok(warnings.some(text => text.includes('续接')))
+  // 第二天再续接仍从断更那个月重算
+  const again = await collectUsMarketData({ series }, { read: reader(true), readBinary, now })
+  assert.deepEqual(again.snapshot.series.spxPe.history, series.spxPe.history)
+  const failed = await collectUsMarketData(previous, { read: reader(false), readBinary, now })
+  assert.equal(failed.snapshot.series.spxPe.refreshError, '来源连接失败')
+  assert.deepEqual(failed.snapshot.series.spxPe.history, previous.series.spxPe.history)
+})

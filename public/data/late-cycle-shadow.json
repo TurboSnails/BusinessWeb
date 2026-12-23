@@ -28,7 +28,7 @@
     }
   ],
   "asOf": "2026-11-30",
-  "generatedAt": "2026-12-23T20:11:54.729Z",
+  "generatedAt": "2026-12-23T22:42:29.214Z",
   "frequency": "monthly",
   "expectedLagDays": 45,
   "calendar": "days",
@@ -88,8 +88,8 @@
         "hit": null
       },
       "valuation": {
-        "cape": null,
-        "percentile": null,
+        "cape": 37.88,
+        "percentile": 97.21,
         "percentileSince": "1900-01",
         "source": "market-radar.shillerCape"
       },
@@ -101,8 +101,7 @@
       },
       "macroTier": "lean-offense",
       "missing": [
-        "恐慌利差",
-        "CAPE"
+        "恐慌利差"
       ]
     },
     "missing": [

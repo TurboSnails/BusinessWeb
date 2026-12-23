@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {
   HK_ROWS, parseHsiDir, parseHsiCsv, hsiCsvUrl, parseRoundupTable, nextRoundupMonth, roundupCandidates,
   percentile, pePercentile, stateOf, monthEnds, weekEnds, valuationStats, hkSamples, buildHkRow,
-  parseMultplTable, parseHomForward, buildGlobalRow, parseSinaGc, lastClosedGcDate, parseTreasuryReal, parseBlsCpi, cpiFor, buildGold,
+  parseMultplTable, continuedTable, parseHomForward, buildGlobalRow, parseSinaGc, lastClosedGcDate, parseTreasuryReal, parseBlsCpi, cpiFor, buildGold,
   parseCsiPerfPe, shouldWrite, carryRows, asOfOf,
 } from './jixing-global-lib.mjs'
 
@@ -213,4 +213,16 @@ test('写盘判定与沿用上一份数据', () => {
   const fresh = [{ key: 'a', date: null, pe: null, dy: null }, { key: 'b', date: '2026-11-17', pe: 6, dy: null }]
   const out = carryRows(fresh, prev)
   assert.deepEqual(out.map(r => [r.key, r.pe, r.carried]), [['a', 10, true], ['b', 5, true]])
+})
+
+test('multpl 断更时用站内已接好的标普估值；没接上就返回 null', () => {
+  const history = Array.from({ length: 120 }, (_, i) => [new Date(Date.UTC(2017, i, 1)).toISOString().slice(0, 10), 20 + i / 10])
+  const site = { series: { spxPe: { extendedFrom: '2026-11', history: [...history, ['2026-12-22', 24.76]] } } }
+  const table = continuedTable(site, 'pe', '2026-12-24')
+  assert.deepEqual(table.at(-1), { date: '2026-12-22', value: 24.76, est: true })
+  assert.equal(table.find(p => p.date === '2026-10-01').est, false)
+  assert.equal(continuedTable(site, 'cape', '2026-12-24'), null)
+  assert.equal(continuedTable({ series: { spxPe: { history } } }, 'pe', '2026-12-24'), null)
+  assert.equal(continuedTable({ series: { spxPe: { ...site.series.spxPe, refreshError: '来源连接失败' } } }, 'pe', '2026-12-24'), null)
+  assert.equal(continuedTable(null, 'pe', '2026-12-24'), null)
 })

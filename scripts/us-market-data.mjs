@@ -4,7 +4,8 @@ import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { promisify } from 'node:util'
 import { computeEquityLongShort, parseFinraMargin, parseOfrTimeseries, sharedStrings, unzipEntry } from '../server/macro.mjs'
-import { localParts, MARKETS } from './lib/trading-calendar.mjs'
+import { latestReadySession, localParts, MARKETS } from './lib/trading-calendar.mjs'
+import { extendValuation, parseShillerCsv, settleMonths, SHILLER_CSV_URL, SHILLER_PAGE, VALUATION_KEYS } from './lib/shiller-valuation.mjs'
 import { writeDatasetFile } from './lib/dataset-specs.mjs'
 import { applyFactsetInsight, readFactsetInsight } from './lib/factset-insight.mjs'
 import { NYSE_HISTORICAL_SHORT_SESSIONS, NYSE_SHORT_SESSIONS } from './lib/us-market-calendar.mjs'
@@ -634,8 +635,40 @@ async function fetchCftc(read) {
   }
 }
 
+/** multpl 断更、改用 Shiller 数据续接时换上的名称、来源与说明：续接的月份是本站推算 */
+const continuedSpecs = {
+  shillerCape: { name: '标普 500 周期调整市盈率 CAPE（Shiller 数据推算）', source: SHILLER_PAGE, scope: '标普 500 价格 ÷ 过去 10 年经通胀调整的平均盈利；近月由 Shiller 最新读数按标普收盘价等比换算' },
+  spxPe: { name: '标普 500 过去 12 个月市盈率（Shiller 数据推算）', source: SHILLER_PAGE, scope: '标普 500 价格 ÷ 过去 12 个月实际每股盈利（GAAP）；近月用标普收盘价 ÷ Shiller 数据里最近一期盈利' },
+  spxDividendYield: { name: '标普 500 股息率（Shiller 数据推算）', source: SHILLER_PAGE, scope: '过去 12 个月股息 ÷ 价格；近月用 Shiller 数据里最近一期股息 ÷ 标普收盘价' },
+}
+
 export async function collectUsMarketData(previous, { read = fetchText, readBinary = fetchBinary, now = new Date() } = {}) {
   const beforeNyDay = localParts(now, MARKETS.us.tz).date
+  const warnings = []
+  // multpl 连不上时改用 Shiller 数据加标普日收盘接上断更后的月份；三个指标共用一次下载
+  let shillerInputs
+  const valuation = async (key, slug) => {
+    try {
+      return { [key]: parseMultpl(await read(MULTPL + slug + '/table/by-month')) }
+    } catch (error) {
+      const prior = previous?.series?.[key]
+      if (!prior?.history?.length) throw error
+      const from = prior.extendedFrom ?? prior.history.at(-1)[0].slice(0, 7)
+      try {
+        shillerInputs ??= Promise.all([read(SHILLER_CSV_URL), read(FRED + 'SP500')])
+        const [table, closes] = await shillerInputs
+        const history = extendValuation(key, {
+          rows: parseShillerCsv(table), closes: parseFred(closes, 1).history.filter(([day]) => day < beforeNyDay || day <= latestReadySession('us', now)),
+          previous: prior.history, from,
+        })
+        warnings.push(`${specs[key].name}：multpl ${refreshError(error)}，${from} 起改用 Shiller 数据续接`)
+        return { [key]: { ...record(history), ...continuedSpecs[key], extendedFrom: from, coverage: [from + '-01', beforeNyDay] } }
+      } catch (fallbackError) {
+        warnings.push(`${specs[key].name} 续接失败：${fallbackError.message}`)
+        throw error
+      }
+    }
+  }
   const jobs = {
     'AAII 资产配置': [['retailCash', 'retailStocks'], async () => parseAllocation(await read(ALLOCATION))],
     'AAII 情绪': [['retailBull', 'retailBear'], async () => parseSentiment(await read(SENTIMENT))],
@@ -654,9 +687,9 @@ export async function collectUsMarketData(previous, { read = fetchText, readBina
     'FRED 高收益债利差': [['hyDaily'], async () => ({ hyDaily: parseFred(await read(FRED + 'BAMLH0A0HYM2'), 100) })],
     'Cboe VIX': [['vixDaily'], async () => ({ vixDaily: parseCboeIndex(await read(CBOE_INDEX + 'VIX_History.csv')) })],
     'Cboe SKEW': [['skew'], async () => ({ skew: parseCboeIndex(await read(CBOE_INDEX + 'SKEW_History.csv')) })],
-    'multpl CAPE': [['shillerCape'], async () => ({ shillerCape: parseMultpl(await read(MULTPL + 'shiller-pe/table/by-month')) })],
-    'multpl 市盈率': [['spxPe'], async () => ({ spxPe: parseMultpl(await read(MULTPL + 's-p-500-pe-ratio/table/by-month')) })],
-    'multpl 股息率': [['spxDividendYield'], async () => ({ spxDividendYield: parseMultpl(await read(MULTPL + 's-p-500-dividend-yield/table/by-month')) })],
+    'multpl CAPE': [['shillerCape'], () => valuation('shillerCape', 'shiller-pe')],
+    'multpl 市盈率': [['spxPe'], () => valuation('spxPe', 's-p-500-pe-ratio')],
+    'multpl 股息率': [['spxDividendYield'], () => valuation('spxDividendYield', 's-p-500-dividend-yield')],
     'CNN 恐惧与贪婪': [['fearGreed', ...Object.values(CNN_COMPONENTS).map(([key]) => key)], async () => parseFearGreed(await read(CNN_FEAR_GREED))],
     'FRED Baa − Aaa': [['baaAaa'], async () => {
       const [baa, aaa] = await Promise.all([read(FRED + 'BAA'), read(FRED + 'AAA')])
@@ -684,7 +717,6 @@ export async function collectUsMarketData(previous, { read = fetchText, readBina
   const settled = await Promise.allSettled(entries.map(([, [, load]]) => load()))
   const series = { ...previous?.series }
   const sourceErrors = new Map()
-  const warnings = []
   let sourcesUpdated = 0
   const today = now.toISOString().slice(0, 10)
   for (const key of ['volume', 'volumeRatio']) {
@@ -723,6 +755,7 @@ export async function collectUsMarketData(previous, { read = fetchText, readBina
       // IORB applies on calendar days. Keep the Friday (or holiday-week Thursday)
       // observation so historical SOFR weekly closes can join on the exact date.
       if (key !== 'iorb') updated.history = compactHistory(updated.history, updated.frequency)
+      if (VALUATION_KEYS.includes(key)) updated.history = settleMonths(updated.history)
       series[key] = updated
       accepted = true
     }

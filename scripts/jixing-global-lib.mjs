@@ -333,6 +333,21 @@ export function parseMultplTable(html, today = '9999-12-31') {
   return out
 }
 
+export const CONTINUED_SOURCE = 'Shiller 数据推算'
+const CONTINUED_KEYS = { pe: 'spxPe', cape: 'shillerCape', dy: 'spxDividendYield' }
+
+/**
+ * multpl 断更时，取 us-market-data 里已用 Shiller 数据接好的同一条序列（带 extendedFrom），形状与 parseMultplTable 相同。
+ * 没接上（没有 extendedFrom，或本次刷新也失败）时返回 null，让调用方沿用上一份并标注。
+ */
+export function continuedTable(site, key, today) {
+  const series = site?.series?.[CONTINUED_KEYS[key]]
+  if (!series?.extendedFrom || series.refreshError) return null
+  const out = series.history.filter(([date, value]) => validDate(date) && value > 0 && date <= today)
+    .map(([date, value]) => ({ date, value, est: date.slice(0, 7) >= series.extendedFrom }))
+  return out.length >= 100 ? out : null
+}
+
 /**
  * History of Market forward-pe.json → 升序周度 [{date, value, own:true}]。
  * 只取可再分发的 forwardOwn（HoM 按 ETF 持仓自算的 FY1/FY2 混合预期，日度，按周取最后一天）。

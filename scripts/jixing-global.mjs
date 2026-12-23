@@ -9,7 +9,7 @@ import {
   HK_ROWS, HOM, MULTPL, SINA_GC, BLS_API, BLS_SERIES,
   hsiDirUrl, hsiCsvUrl, parseHsiDir, parseHsiCsv, parseRoundupTable, roundupCandidates, nextRoundupMonth,
   csiPerfUrl, parseCsiPerfPe, hkSamples, buildHkRow,
-  parseMultplTable, parseHomForward, buildGlobalRow,
+  parseMultplTable, continuedTable, CONTINUED_SOURCE, parseHomForward, buildGlobalRow,
   parseSinaGc, lastClosedGcDate, treasuryRealUrl, parseTreasuryReal, parseBlsCpi, buildGold,
   carryRows, shouldWrite, asOfOf, validDate, THRESHOLDS, WINDOWS,
 } from './jixing-global-lib.mjs'
@@ -17,6 +17,7 @@ import { writeDatasetFile } from './lib/dataset-specs.mjs'
 import { inlinePayload } from './lib/dataset-specs-cn-tabs.mjs'
 
 const OUT = fileURLToPath(new URL('../public/data/jixing-global.json', import.meta.url))
+const US_MARKET = fileURLToPath(new URL('../public/data/us-market-data.json', import.meta.url))
 const RAW = fileURLToPath(new URL('../data-raw/jixing-global/', import.meta.url))
 const PDF_PY = fileURLToPath(new URL('./market-cycle-pdf-text.py', import.meta.url))
 const PYTHON = process.env.MARKET_CYCLE_PYTHON || 'python3'
@@ -126,8 +127,15 @@ const GLOBAL_DEFS = [
 async function buildGlobal(today, warn) {
   const rows = []
   const tables = {}
+  const continued = new Set()
+  let site
   for (const k of ['pe', 'cape', 'dy']) {
-    try { tables[k] = parseMultplTable(await get(MULTPL[k]), today) } catch (e) { warn(`multpl ${k}：${msg(e)}`) }
+    try { tables[k] = parseMultplTable(await get(MULTPL[k], { retries: 1 }), today) } catch (e) {
+      // multpl 连不上：用站内 us-market-data 已接好的同一条序列（断更后的月份由 Shiller 数据推算）
+      site ??= await readJson(US_MARKET, null)
+      const table = continuedTable(site, k, today)
+      if (table) { tables[k] = table; continued.add(k) } else warn(`multpl ${k}：${msg(e)}`)
+    }
   }
   // 股息率表的月度日期是月末、市盈率表是月初：按自然月对齐（各取当月最后一个点）
   const dyMap = new Map((tables.dy ?? []).map(p => [p.date.slice(0, 7), p.value]))
@@ -142,7 +150,8 @@ async function buildGlobal(today, warn) {
         const pts = t.map(p => ({ date: p.date, pe: p.value, dy: def.multpl === 'pe' ? dyMap.get(p.date.slice(0, 7)) ?? null : null, est: p.est }))
         const ends = []
         for (const p of pts) { if (ends.length && ends.at(-1).date.slice(0, 7) === p.date.slice(0, 7)) ends[ends.length - 1] = p; else ends.push(p) }
-        rows.push(buildGlobalRow(def, ends, { estimated: !!ends.at(-1)?.est }))
+        const own = continued.has(def.multpl)
+        rows.push(buildGlobalRow(own ? { ...def, source: CONTINUED_SOURCE } : def, ends, { estimated: !!ends.at(-1)?.est, ...(own && { continued: true }) }))
       }
     } catch (e) {
       warn(`${def.key}：${msg(e)}`)
@@ -236,6 +245,7 @@ export async function main({ now = new Date().toISOString() } = {}) {
       { label: '恒生指数公司 Monthly Roundup', url: 'https://www.hsi.com.hk/en-hk/index-resources/monthly-roundup/' },
       { label: '中证指数官网', url: 'https://www.csindex.com.cn/' },
       { label: 'multpl.com', url: 'https://www.multpl.com/' },
+      { label: 'Shiller 数据', url: 'https://shillerdata.com/' },
       { label: 'History of Market（CC BY 4.0）', url: 'https://historyofmarket.com/' },
       { label: '新浪财经 COMEX 黄金', url: 'https://finance.sina.com.cn/futures/quotes/GC.shtml' },
       { label: '美国财政部实际收益率曲线', url: 'https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_real_yield_curve' },

@@ -189,6 +189,15 @@ uv run pytest -q tests/test_fq_site.py
 - 旧脚本动到时再迁移；迁移必须用参数（`retries`、`retryOn`、`retryDelayMs`、`timeoutMs`、`userAgent`、`headers`）还原原有行为，不顺手改请求头、超时与重试次数。已迁移：`memory-prices`、`kpl-lhb`、`qdii-funds`。
 - 单测放 `scripts/lib/http.test.mjs`（已加入 `npm run test:scripts`），注入 `fetchImpl` / `sleepImpl`，不访问网络。
 
+## 标普市盈率、CAPE、股息率的断更续接（2026-12-24）
+
+- 平时取 multpl.com 月表。它连不上时，`scripts/us-market-data.mjs` 用 `scripts/lib/shiller-valuation.mjs` 接上断更后的月份：Shiller 数据（`datasets/s-and-p-500` 的公开 CSV，与 shillerdata.com 的 Excel 逐行一致）加 FRED 标普日收盘。序列的 `extendedFrom` 记从哪个月开始是推算，名称和来源随之换成「Shiller 数据推算」。multpl 恢复后自动换回。
+- 走完的月份只留月均价那一行，当月留最新收盘的一行。原来断更那天（11-20 大跌）的临时读数会一直代表整个 11 月，已改掉。
+- 接之前先和已有历史核对，差太多（市盈率 10%、CAPE 3%、股息率 5%）或盈利太旧（超过 8 个月）就不接，照旧标「来源连接失败」。
+- Shiller 数据 12 月版与仓库里 11 月存档（`data-raw/sp500-backtest/shiller.csv`）对最近一年盈利的季度归属不同：同一个约 295.5 的数，存档记在 2026 年 6 月，新版记在 9 月。没有找到可定案的官方表，所以页面不写盈利截至哪一季；当前市盈率两版算出来一样。
+- 市场雷达的每股盈利同比另有续接：只补 multpl 与存档都没有的季末月，分子分母都用新版数据。
+- 「今天几星」全球表在 multpl 失败时直接读 `us-market-data.json` 里接好的序列。
+
 ## 部署预算（2026-12-01）
 
 **约束**：Vercel Hobby 每天上限 100 次部署；超了以后后续提交显示「Deployment rate limited — retry in 24 hours」，站上数据与代码都停在最后一次成功部署。2026-11-24、11-29、11-30 至 12-01 都撞过（当时每次推 `main` 都建一次部署）。**被 Ignored Build Step（`scripts/vercel-ignore-build.sh`）取消的部署照样计数**（[Vercel 文档](https://vercel.com/docs/project-configuration/project-settings#ignored-build-step)：canceled builds … still count towards your deployment quotas），所以 11-25 加的「只改数据且距上次部署不到 60 分钟就跳过」规则从来没省过额度；12-01 起默认关闭（`VERCEL_SKIP_WINDOW_SECONDS` 默认 0），只保留「只改未被页面引用的 docs → 跳过」（省构建时间）。**现行节流**：生产跟 `deploy` 分支，由 GitHub Actions 把检查通过的 `main` 提交快进推上去（见下「生产部署改跟 deploy 分支」）；`main` 本身不再触发 Vercel 部署。
@@ -252,6 +261,7 @@ uv run pytest -q tests/test_fq_site.py
 | `0 10 * * 1-5` | `spread-snapshot.yml` | 北京 18:00–18:59 | A 股收盘、中债收益率发布之后（需晚于 09:30 UTC） |
 | `0 22 * * 1-5` | `company-refresh.yml` | 纽约 17:00（冬令时）／18:00（夏令时） | 美股 16:00 收盘后，三地市场当天都已收盘；冬令时收盘是 21:00 UTC，所以不用 21 点档 |
 | `0 22 * * 1-5` | `macro-snapshot.yml` | 同上 | 宏观温度日频指标（VIX/利率/HY/Put/Call 等）阈值约 7 天；周更会过期。与行情刷新同窗，GitHub 兜底 `30 22 * * 1-5`，周六 `0 6 * * 6` 再补一轮 |
+| `0 22 * * 1-5` | `us-activity-scan.yml` | 同上 | 成交量激增与期权异常榜（2026-12-24 起）：期权链只有收盘后到次日开盘前取得到当天的数据，GitHub 兜底（`30 22 * * 1-5`、`30 11 * * 2-6`）常迟到到次日盘中，那次必然失败 |
 | `0 8 * * 1-5` | `etf-timing-shadow.yml` | 北京 16:00–16:59 | A 股收盘后记录择时影子运行并刷新 `public/data/etf-timing.json`；次日早上的择时观察邮件读取它（GitHub 兜底 `45 8 * * 1-5`） |
 | `0 2 * * 1-5` | `fx-rates.yml` | 北京 10:00–10:59 | 人民币汇率中间价 9:15 公布之后刷新统一汇率表 `public/data/fx.json`（唯一生产者，2026-12-01 从 `company-refresh` 移出）；当天北京 15:35 起的同花顺 AH 溢价与 UTC 09:30 的 DCF 预填按行情日读它，汇率落后会把产物标 partial（GitHub 兜底 `40 1 * * 1-5`） |
 

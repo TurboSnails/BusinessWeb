@@ -184,7 +184,7 @@ const DEFINITIONS = {
     label: '标普 500 股息率', frequency: 'monthly', direction: 'cold', unit: '%',
     valueText: p => percent(p.value),
     display: p => `标普 500 股息率为 ${percent(p.value)}。`,
-    rule: `标普 500 过去 12 个月股息 ÷ 指数点位，1900 年起，取自 Multpl 月表。股息率越低，股价相对分红越贵；回购增多会让它长期偏低。${displayOnly}`,
+    rule: `标普 500 过去 12 个月股息 ÷ 指数点位，1900 年起，取自 Multpl 月表，断更的月份用 Shiller 数据接上。股息率越低，股价相对分红越贵；回购增多会让它长期偏低。${displayOnly}`,
   },
   buffett: {
     dimension: 'valuation', group: '总量', core: true,

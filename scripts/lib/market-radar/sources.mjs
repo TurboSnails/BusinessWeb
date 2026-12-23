@@ -7,6 +7,7 @@ import { readJson, writeJsonIfChanged } from '../json-io.mjs'
 import { marketSeries, month, parseFrenchMonthly } from '../macro-posture-market/data.mjs'
 import { readMarket } from '../macro-posture-market/components.mjs'
 import { parseFred, parseMultplMonthly } from '../macro-posture-research/fetch.mjs'
+import { parseShillerCsv, SHILLER_CSV_URL } from '../shiller-valuation.mjs'
 import { addDays, ageDays, clean, monthEnd } from '../macro-posture/panel.mjs'
 
 const FRED_SERIES = 'https://fred.stlouisfed.org/series/'
@@ -110,6 +111,18 @@ export async function refreshRadarSources({ cache, fetcher, today, localVix, shi
       cpi.has(month(d)) ? [[d, value * cpi.get(month(d))]] : []))
     sources.supplementalEpsYoy = changeByMonth(nominal, 12, true)
       .filter(point => point.observedOn > shillerEps.at(-1)[0])
+  }
+  // multpl 断更后的季度，用 Shiller 最新数据自己的名义盈利算同比（分子分母取自同一版），只补还没有的季末月。
+  try {
+    const latestShiller = await refresh('shiller-eps', SHILLER_CSV_URL, csv => parseShillerCsv(csv)
+      .flatMap(row => row.earnings ? [[monthEnd(row.month), row.earnings]] : []))
+    const known = sources.supplementalEpsYoy?.at(-1)?.observedOn ?? monthEnd(shillerEps.at(-1)[0])
+    sources.supplementalEpsYoy = [
+      ...(sources.supplementalEpsYoy ?? []),
+      ...changeByMonth(quarterEndEarnings(latestShiller), 12, true).filter(point => point.observedOn > known),
+    ]
+  } catch (error) {
+    warn(`Shiller 盈利续接暂缺：${error.message}`)
   }
   // 新接来源：失败且无缓存时 warn 并返回空，不拖累整体。
   sources.ofrFsi = await refreshOfrFsi({ cache, fetcher, today, warn })

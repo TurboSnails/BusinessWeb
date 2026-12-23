@@ -75,6 +75,7 @@ export function sourceLabel(source: string): string {
     [/finra\.org/, 'FINRA'],
     [/naaim\.org/, 'NAAIM'],
     [/multpl\.com/, 'multpl（席勒数据）'],
+    [/shillerdata\.com/, '席勒数据（近月为推算）'],
     [/finance\.yahoo\.com/, 'Yahoo 财经'],
     [/github\.com\/datasets\/s-and-p-500-companies/, '标普 500 成分股名单（公开数据集）'],
     [/macenews\.com/, 'MaceNews 转述美银调查'],
