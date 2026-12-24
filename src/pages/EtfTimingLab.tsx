@@ -37,14 +37,14 @@ const IDX_NAME: Record<string, string> = { H00300: '沪深300', H00905: '中证5
 const idxName = (r: ResearchRow): string => IDX_NAME[r.code] ?? r.name.replace(/全收益$|收益$/, '')
 const md = (d: string): string => `${Number(d.slice(5, 7))}月${Number(d.slice(8, 10))}日`
 
-/* ---------- 本周结论 ---------- */
+/* ---------- 当前结论 ---------- */
 function Summary({ latest }: { latest: ShadowLatest }): JSX.Element {
   const bull = latest.timing.hs300Bull
   const recent = latest.items.filter(i => isRecent(i.hs.lastSignal, latest.asOf)).length
-  const head = bull === null ? '本周择时数据缺失' : bull ? '本周：偏进攻，出现金叉的可按规则进场' : '本周：偏防守，规则不开新仓'
+  const head = bull === null ? '择时数据缺失' : bull ? '现在：偏进攻，出现金叉的可按规则进场' : '现在：偏防守，规则不开新仓'
   return (
     <section className={`et-summary ${bull ? 'is-bull' : bull === false ? 'is-bear' : ''}`} aria-labelledby="et-summary-title">
-      <p className="et-summary__eyebrow">影子记录 · 截至 {md(latest.asOf)}（周五收盘）</p>
+      <p className="et-summary__eyebrow">影子记录 · 截至 {md(latest.asOf)}收盘</p>
       <h2 id="et-summary-title" className="et-summary__head">{head}</h2>
       <ul className="et-summary__facts">
         <li><strong>{latest.summary.hsHolding}</strong> 只规则持有中<span>此前金叉进场，等死叉离场</span></li>
@@ -58,7 +58,7 @@ function Summary({ latest }: { latest: ShadowLatest }): JSX.Element {
   )
 }
 
-/* ---------- 本周名单（分组） ---------- */
+/* ---------- 当前名单（分组） ---------- */
 function signalText(i: ShadowItem): string {
   const s = i.hs.lastSignal
   if (i.hs.pending) return `下一交易日${i.hs.pending === 'buy' ? '进场' : '离场'}`
@@ -115,20 +115,21 @@ function ShadowSection({ latest, now }: { latest: ShadowLatest; now: Date }): JS
   const flat = latest.items.filter(i => !i.hs.holding && !recentSet.has(i.code)).sort(byCode)
   return (
     <section className="et-section" id="et-shadow" aria-labelledby="et-shadow-title">
-      <h2 id="et-shadow-title">本周名单</h2>
-      <p className="et-lead">冻结名单 {latest.summary.n + latest.summary.missing} 只场内基金（以 ETF 为主，名单版本 {latest.universeVersion ?? '—'}，不按表现增删），每周六按周五收盘记录一次。</p>
-      {stale > 9 && <Callout tone="warn" title={`影子记录已 ${stale} 天未更新`}>最近一次是 {latest.asOf}；每周六自动运行，可能被行情站限流，下次运行会补上。</Callout>}
-      {!latest.complete && <Callout tone="warn" title="本周记录不完整">缺 {latest.summary.missing} 只（行情站限流），不计入事后评估；同一周重跑会覆盖。</Callout>}
+      <h2 id="et-shadow-title">当前名单</h2>
+      <p className="et-lead">冻结名单 {latest.summary.n + latest.summary.missing} 只场内基金（以 ETF 为主，名单版本 {latest.universeVersion ?? '—'}，不按表现增删），每个交易日收盘后记录一次。</p>
+      {stale > 9 && <Callout tone="warn" title={`影子记录已 ${stale} 天未更新`}>最近一次是 {latest.asOf}；每个交易日收盘后自动运行，可能被行情站限流，下次运行会补上。</Callout>}
+      {!latest.complete && <Callout tone="warn" title="这次记录不完整">缺 {latest.summary.missing} 只（行情站限流），不计入事后评估；当天补跑成功会覆盖。</Callout>}
       <StatusGrid items={latest.items} asOf={latest.asOf} isRecent={isRecent} />
       <InlinePriceChart items={latest.items} />
       <div className="et-group" role="region" aria-label="近 7 天新信号">
         <h3>近 7 天新信号 <span className="et-count">{recent.length}</span></h3>
-        {recent.length ? <EtfList items={recent} asOf={latest.asOf} /> : <p className="et-lead">这一周没有新的进场或离场。</p>}
+        {recent.length ? <EtfList items={recent} asOf={latest.asOf} /> : <p className="et-lead">近 7 天没有新的进场或离场。</p>}
       </div>
-      <div className="et-group" role="region" aria-label="规则持有中">
-        <h3>规则持有中（较早进场） <span className="et-count">{holding.length}</span></h3>
+      {/* 上面的方块已经列出全部名字，长名单点开再看 */}
+      <details className="et-group et-group--fold" role="region" aria-label="规则持有中">
+        <summary className="summary-plain"><h3>规则持有中（较早进场） <span className="et-count">{holding.length}</span></h3><span className="et-fold-hint">展开</span></summary>
         {holding.length ? <EtfList items={holding} asOf={latest.asOf} /> : <p className="et-lead">没有。</p>}
-      </div>
+      </details>
       <details className="et-group et-group--fold">
         <summary className="summary-plain"><h3>空仓（近 7 天无信号） <span className="et-count">{flat.length}</span></h3><span className="et-fold-hint">展开</span></summary>
         <EtfList items={flat} asOf={latest.asOf} />
@@ -274,7 +275,7 @@ export default function EtfTimingLab({ now }: { now?: Date } = {}): JSX.Element 
       <nav className="et-toc" aria-label="本页目录">
         <span className="et-toc__group" role="group" aria-label="当前观察">
           <span className="et-toc__label" aria-hidden="true">当前观察</span>
-          <a href="#et-shadow">本周名单</a><a href="#et-y1">并行观察 Y1</a>
+          <a href="#et-shadow">当前名单</a><a href="#et-y1">并行观察 Y1</a>
         </span>
         <span className="et-toc__group" role="group" aria-label="历史验证">
           <span className="et-toc__label" aria-hidden="true">历史验证</span>
@@ -289,10 +290,10 @@ export default function EtfTimingLab({ now }: { now?: Date } = {}): JSX.Element 
       </ol>
 
       {load.state === 'loading' && <p role="status" className="et-lead">正在加载实验数据…</p>}
-      {load.state === 'error' && <Callout tone="danger" title="实验数据暂时无法加载">{load.message}。请稍后刷新；数据由每周六的定时任务生成。</Callout>}
+      {load.state === 'error' && <Callout tone="danger" title="实验数据暂时无法加载">{load.message}。请稍后刷新；数据在每个交易日收盘后自动生成。</Callout>}
       {data && (
         <div className="et-part et-part--now" role="group" aria-labelledby="et-part-now">
-          <p className="et-part__head"><strong id="et-part-now">当前观察</strong><span>影子记录，每周六按周五收盘更新；结果还在积累，不是定论</span></p>
+          <p className="et-part__head"><strong id="et-part-now">当前观察</strong><span>影子记录，每个交易日收盘后更新；结果还在积累，不是定论</span></p>
           {data.latest && <Summary latest={data.latest} />}
           <PageDataFreshness checkedAt={data.generatedAt} dataLabel="影子记录截至" dataDates={[data.latest?.asOf]} researchAsOf={data.research?.generatedAt?.slice(0, 10)} />
           {data.latest ? <ShadowSection latest={data.latest} now={clock} /> : <p className="et-lead">还没有影子运行记录。</p>}
@@ -311,7 +312,7 @@ export default function EtfTimingLab({ now }: { now?: Date } = {}): JSX.Element 
         </div>
       )}
       <div className="et-part et-part--hist" role="group" aria-labelledby="et-part-hist">
-        <p className="et-part__head"><strong id="et-part-hist">历史验证</strong><span>历史回测与样本外检验，已定稿，不随每周记录变化</span></p>
+        <p className="et-part__head"><strong id="et-part-hist">历史验证</strong><span>历史回测与样本外检验，已定稿，不随每天的记录变化</span></p>
         {data ? (data.research ? <ResearchSection r={data.research} /> : <p className="et-lead">长历史检验结果暂缺。</p>) : null}
         <OosSection />
       </div>

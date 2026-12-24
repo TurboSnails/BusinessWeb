@@ -2,6 +2,11 @@
 .th-page, .th-page .mm-card { min-width: 0; max-width: 100%; }
 .th-page .mm-method { overflow-wrap: anywhere; }
 .th-stats { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); margin-bottom: 16px; }
+@media (max-width: 480px) {
+  /* 「+168.56 亿」在两列卡片里要能放进一行 */
+  .th-stats .ui-stat { padding-inline: 12px; }
+  .th-stats .ui-stat__value { font-size: 1.25rem; white-space: nowrap; }
+}
 .th-sub { font-size: 0.95rem; font-weight: 600; margin: 18px 0 8px; color: var(--text-primary); }
 .th-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px; min-width: 0; }
 .th-split > div { min-width: 0; }

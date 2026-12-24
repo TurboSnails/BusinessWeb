@@ -5,7 +5,11 @@ export type Point = { date: string; value: number | null; muted?: boolean }
 
 const DEFAULT_W = 720
 const H = 220
-const PAD = { l: 62, r: 12, t: 12, b: 26 }
+const PAD_BASE = { r: 12, t: 12, b: 26 }
+const MIN_LEFT = 40
+
+/** 11px 字号下一段文字大约多宽：汉字和全角 11px，数字、符号 6.4px */
+const textWidth = (s: string): number => [...s].reduce((w, c) => w + (c.charCodeAt(0) > 0x2e80 ? 11 : 6.4), 0)
 
 const md = (d: string): string => `${Number(d.slice(5, 7))}/${Number(d.slice(8, 10))}`
 
@@ -40,10 +44,12 @@ export default function MoodChart({ points, label, format, tipFormat, refs = [],
   if (!(zeroBase || kind === 'bar') || lo < 0) lo -= pad
   hi += pad
   const n = points.length
+  const ticks = [0, 1 / 3, 2 / 3, 1].map(t => lo + (hi - lo) * t)
+  // 左边留多宽由刻度文字决定：「1196.17 亿」这样的长数字不能被切掉开头
+  const PAD = { ...PAD_BASE, l: Math.max(MIN_LEFT, Math.ceil(Math.max(...ticks.map(t => textWidth(format(t))))) + 8) }
   const step = (W - PAD.l - PAD.r) / Math.max(n, 1)
   const x = (i: number): number => (kind === 'bar' ? PAD.l + step * (i + 0.5) : PAD.l + (n > 1 ? (i / (n - 1)) * (W - PAD.l - PAD.r) : (W - PAD.l - PAD.r) / 2))
   const y = (v: number): number => PAD.t + (1 - (v - lo) / (hi - lo)) * (H - PAD.t - PAD.b)
-  const ticks = [0, 1 / 3, 2 / 3, 1].map(t => lo + (hi - lo) * t)
   // 横轴日期：按实际宽度决定间隔（每个约 48px，最多 7 个），离最后一个太近的不画，避免重叠
   const every = Math.max(1, Math.ceil(n / Math.max(2, Math.min(7, Math.floor((W - PAD.l - PAD.r) / 48)))))
 
@@ -79,12 +85,9 @@ export default function MoodChart({ points, label, format, tipFormat, refs = [],
           </g>
         ))}
         {refs.map(r => (
-          <g key={r.label}>
-            <line className="mm-chart__ref" x1={PAD.l} x2={W - PAD.r} y1={y(r.value)} y2={y(r.value)} />
-            <text className="mm-chart__ref-label" x={W - PAD.r - 4} y={y(r.value) - 4} textAnchor="end">{r.label}</text>
-          </g>
+          <line key={r.label} className="mm-chart__ref" x1={PAD.l} x2={W - PAD.r} y1={y(r.value)} y2={y(r.value)} />
         ))}
-        {points.map((p, i) => ((i % every === 0 && n - 1 - i >= every * 0.6) || i === n - 1) && (
+        {points.map((p, i) => ((i % every === 0 && x(n - 1) - x(i) >= 58) || i === n - 1) && (
           <text key={p.date} className="mm-chart__tick" x={x(i)} y={H - 8} textAnchor={i === n - 1 ? 'end' : i === 0 ? 'start' : 'middle'}>{tick(p.date)}</text>
         ))}
         {kind === 'bar'
@@ -116,6 +119,10 @@ export default function MoodChart({ points, label, format, tipFormat, refs = [],
               ))}
             </>
           )}
+        {/* 参考线的字最后画，带底色描边，不被走势线压住 */}
+        {refs.map(r => (
+          <text key={r.label} className="mm-chart__ref-label" x={W - PAD.r - 4} y={y(r.value) < PAD.t + 14 ? y(r.value) + 13 : y(r.value) - 4} textAnchor="end">{r.label}</text>
+        ))}
         {hp && hover !== null && (
           <g>
             <line className="mm-chart__cross" x1={x(hover)} x2={x(hover)} y1={PAD.t} y2={H - PAD.b} />

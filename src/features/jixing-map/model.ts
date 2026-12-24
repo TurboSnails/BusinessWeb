@@ -70,12 +70,15 @@ export function fromTableRow(r: {
   }
 }
 
+/** 标普500 有三种市盈率，格子里要写明是哪一种，否则会并排出现几个颜色不同的「标普500」 */
+const PE_KIND: Record<string, string> = { spx_fwd: '预测市盈率', spx_ttm: '过去一年市盈率', spx_cape: '十年平均市盈率' }
+
 export function fromGlobalRow(r: { key: string; name: string; valPct: number | null; state: '低估' | '正常' | '高估' | null }, section: 'hk' | 'overseas'): MapCell | null {
   if (!r.state) return null
   const status: ValuationStatus = r.state === '低估' ? 'low' : r.state === '高估' ? 'high' : 'normal'
   return {
     code: r.key,
-    name: r.name,
+    name: PE_KIND[r.key] ? `${r.name}（${PE_KIND[r.key]}）` : r.name,
     group: section,
     pct: r.valPct === null ? null : r.valPct / 100,
     status,

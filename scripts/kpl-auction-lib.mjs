@@ -61,6 +61,40 @@ export function completeBars(bars) {
   return seen.size === EXPECTED_MINUTES.length
 }
 
+/**
+ * 腾讯五日分时 → 与 parseMinutes 相同的结构。腾讯每行是「时间 价格 累计成交量 累计成交额」，相邻两行相减得到每分钟成交额。
+ * 只留 241 个交易分钟：13:00 的重复行、15:01 起的盘后固定价格成交都不算。
+ * 2026-12-24 逐笔核对：09:30、15:00 两根与东财分时的价格和成交额相同。
+ */
+export function parseTencentMinutes(body, symbol) {
+  const node = body?.data?.[symbol]
+  if (body?.code !== 0 || !Array.isArray(node?.data) || !node.data.length) throw new Error('腾讯分时数据为空')
+  const days = {}
+  const prec = new Map()
+  for (const d of node.data) {
+    if (!/^\d{8}$/.test(String(d?.date ?? '')) || !Array.isArray(d.data)) continue
+    const day = `${d.date.slice(0, 4)}-${d.date.slice(4, 6)}-${d.date.slice(6)}`
+    let total = 0
+    const bars = []
+    for (const line of d.data) {
+      const [time, price, , amount] = String(line).trim().split(/\s+/)
+      const t = /^\d{4}$/.test(time ?? '') ? `${time.slice(0, 2)}:${time.slice(2)}` : ''
+      if (!EXPECTED_SET.has(t)) continue
+      const sum = num(amount)
+      // 累计额缺失或变小说明这一天的数据有问题，记成缺失，dayStats 会整天不用
+      bars.push({ t, close: num(price), amount: sum === null || sum < total ? null : Math.round(sum - total) })
+      if (sum !== null) total = sum
+    }
+    if (bars.length) { days[day] = bars; prec.set(day, num(d.prec)) }
+  }
+  const last = Object.keys(days).sort().at(-1)
+  if (!last) throw new Error('腾讯分时数据为空')
+  return { code: symbol.slice(2), name: String(node.qt?.[symbol]?.[1] ?? ''), preClose: prec.get(last), days }
+}
+
+/** 东财市场号（1 = 沪，0 = 深）+ 代码 → 腾讯代码 */
+export const tencentSymbolOf = (secid) => { const [m, code] = String(secid).split('.'); return `${m === '1' ? 'sh' : 'sz'}${code}` }
+
 export const latestDay = (m) => Object.keys(m?.days ?? {}).sort().at(-1) ?? null
 
 /**
@@ -265,10 +299,18 @@ export function historyRow(mkt, all, yzt, { backfilled = false } = {}) {
   }
 }
 
-/** 合并历史：正式运行的记录覆盖回补记录；回补记录不覆盖正式记录 */
+const STOCK_FIELDS = ['n', 'highOpenRate', 'avgAuctionPct', 'avgAfterAuction']
+/**
+ * 合并历史：正式运行的记录覆盖回补记录；回补记录不覆盖正式记录。
+ * 例外：正式记录当天没取到个股（n 为空）时，只把回补的四个个股均值填进去并标 stocksBackfilled，两市金额仍用正式值。
+ */
 export function mergeHistory(history, rows, keep = 250) {
   const map = new Map((history ?? []).map((d) => [d.date, d]))
-  for (const d of rows) { const old = map.get(d.date); if (!old || old.backfilled || !d.backfilled) map.set(d.date, d) }
+  for (const d of rows) {
+    const old = map.get(d.date)
+    if (!old || old.backfilled || !d.backfilled) map.set(d.date, d)
+    else if ((old.n === null || old.stocksBackfilled) && d.n) map.set(d.date, { ...old, ...Object.fromEntries(STOCK_FIELDS.map((k) => [k, d[k]])), stocksBackfilled: true })
+  }
   return [...map.values()].sort((a, b) => a.date.localeCompare(b.date)).slice(-keep)
 }
 

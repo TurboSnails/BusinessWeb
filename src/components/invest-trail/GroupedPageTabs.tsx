@@ -10,6 +10,7 @@ import './groupedPageTabs.css'
  *       当前页所在的分组始终带标记，翻看别的分组不会丢掉「当前在哪」。
  * 宽屏：分组不多（≤4）时各组并排、组名在前，一条看全；分组多（>4，如产业格局 7 组）时
  *       保持「分组行 + 当前组页签」两层，不展开成多行吸顶条。
+ * 组里只有一个同名页签（如「总览」）时，点组名直接打开它，不再重复显示第二行。
  * 页签文字用 shortLabel（没有则 label），全名放 aria-label / title，读屏与按名查找仍是全名。
  * 与 PageTabs 一致，Tab 只停一次，方向键 / Home / End 在可见页签内切换并选中。
  */
@@ -32,6 +33,8 @@ export default function GroupedPageTabs<T extends string>({ items, value, onChan
     if (group) group.items.push(item)
     else groups.push({ name, items: [item] })
   }
+  const soloOf = (g: { name: string; items: TabItem<T>[] }): TabItem<T> | null =>
+    g.items.length === 1 && (g.items[0].shortLabel ?? g.items[0].label) === g.name ? g.items[0] : null
   const activeGroup = groups.find(g => g.items.some(i => i.id === value))?.name ?? groups[0]?.name ?? ''
   // 窄屏下用户翻看的分组；换页后回到当前页所在分组
   const [picked, setPicked] = useState<string | null>(null)
@@ -74,7 +77,11 @@ export default function GroupedPageTabs<T extends string>({ items, value, onChan
                 aria-pressed={g.name === open}
                 aria-controls={`${baseId}-${g.name}`}
                 data-current={g.name === activeGroup || undefined}
-                onClick={() => setPicked(g.name)}
+                onClick={event => {
+                  setPicked(g.name)
+                  const solo = soloOf(g)
+                  if (solo && solo.id !== value) onChange(solo.id, event.detail === 0)
+                }}
               >
                 {g.name}
               </button>
@@ -83,7 +90,7 @@ export default function GroupedPageTabs<T extends string>({ items, value, onChan
         )}
         <div className="gtabs__tabs" role="tablist" aria-label={label}>
           {groups.map(g => (
-            <div key={g.name} id={`${baseId}-${g.name}`} className="gtabs__set" role="presentation" data-open={g.name === open || undefined}>
+            <div key={g.name} id={`${baseId}-${g.name}`} className="gtabs__set" role="presentation" data-open={g.name === open || undefined} data-solo={soloOf(g) ? true : undefined}>
               {g.name && <span className="gtabs__label" aria-hidden="true">{g.name}</span>}
               {g.items.map(item => {
                 const active = item.id === value

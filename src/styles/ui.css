@@ -47,6 +47,16 @@
   clip-path: inset(0 -100vmax);
 }
 
+/* 提示框下面直接接卡片时留出间距，不贴在一起 */
+.page > .ui-callout + .ui-card {
+  margin-top: var(--space-4);
+}
+
+/* 页签紧跟在提示框下面时留出间距，不压住提示框底部 */
+.page > .ui-callout + .page-tabs {
+  margin-top: var(--space-3);
+}
+
 .page > .page-tabs > .page-tabs__inner {
   max-width: none;
   padding: 0;
@@ -792,6 +802,19 @@
     padding: 0;
   }
 
+  /* 指标卡手机上固定两列；卡片里剩下的宽度放不下两个 160px，会变成一列一个 */
+  .ui-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ui-stat {
+    padding-inline: 12px;
+  }
+
+  .ui-stat__value {
+    font-size: 1.3rem;
+  }
+
   .ui-card--flush > .ui-card__head,
   .ui-card--flush > .ui-card__desc {
     padding-left: var(--space-4);
@@ -801,6 +824,15 @@
   .ui-table th,
   .ui-table td {
     padding: 8px 10px;
+  }
+}
+
+/* 手机：卡片标题旁边放切换按钮时，标题一行、按钮一行，都靠左；挤在一行会把按钮折成两排 */
+@media (max-width: 767px) {
+  .ui-card__actions:has(.seg) {
+    flex: 1 1 100%;
+    min-width: 0;
+    margin-left: 0;
   }
 }
 

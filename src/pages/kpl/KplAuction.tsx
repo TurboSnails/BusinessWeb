@@ -79,9 +79,11 @@ function Summary({ d }: { d: Data }): JSX.Element {
     ['平均竞价涨幅', <span key="a" className={tone(top.avgAuctionPct)}>{pct(top.avgAuctionPct)}</span>, <>收盘较竞价 <span className={tone(top.avgAfterAuction)}>{pct(top.avgAfterAuction)}</span></>],
     ['昨日涨停竞价', <span key="y" className={tone(yzt.avgAuctionPct)}>{pct(yzt.avgAuctionPct)}</span>, yzt.n ? `${yzt.n} 只 · 高开 ${yzt.highOpen}` : '无记录'],
   ]
+  // 当天没取到个股：后三格只会是「—」，不列
+  const shown = d.stocks.length ? cells : cells.slice(0, 3)
   return (
     <section className="kd-summary" aria-label="竞价总览">
-      {cells.map(([k, v, sub, cls]) => (
+      {shown.map(([k, v, sub, cls]) => (
         <div key={k} className="kd-summary__cell">
           <span className="kd-summary__label">{k}</span>
           <strong className={`kd-summary__value ${cls ?? ''}`}>{v}</strong>
@@ -168,9 +170,7 @@ function Boards({ d }: { d: Data }): JSX.Element {
   const [kind, setKind] = useState<'industry' | 'concept'>('industry')
   const [min, setMin] = useState<(typeof MINS)[number]['id']>('0')
   const rows = d.boards.filter(b => b.kind === kind && (b.auctionAmount ?? 0) >= Number(min) * 1e8)
-  if (!d.boards.length) {
-    return <Card title="板块竞价" as="section" className="mm-card"><p className="mm-empty">本次没有拿到完整的板块分时，暂不显示。</p></Card>
-  }
+  if (!d.boards.length) return <></>
   return (
     <Card title="板块竞价" as="section" className="mm-card">
       <div className="ka-controls">
@@ -206,12 +206,12 @@ function Closing({ d }: { d: Data }): JSX.Element {
 }
 
 /* ---------- 历史走势 ---------- */
-const METRICS: Array<{ id: string; label: string; pick: (h: HistoryDay) => number | null; format: (v: number) => string; kind?: 'bar'; zero?: boolean; colorBy?: 'sign'; method: string }> = [
+const METRICS: Array<{ id: string; label: string; stock?: true; pick: (h: HistoryDay) => number | null; format: (v: number) => string; kind?: 'bar'; zero?: boolean; colorBy?: 'sign'; method: string }> = [
   { id: 'amount', label: '竞价金额', pick: h => h.auctionAmount, format: v => `${v.toFixed(0)} 亿`, kind: 'bar', method: '两市开盘竞价金额（亿元），柱色按较前一日增减（红增绿减）。' },
   { id: 'share', label: '竞价占比', pick: h => h.auctionShare, format: v => `${v.toFixed(2)}%`, method: '两市竞价金额 ÷ 两市全天成交额。' },
   { id: 'tail', label: '尾盘竞价金额', pick: h => h.closeAuctionAmount, format: v => `${v.toFixed(0)} 亿`, kind: 'bar', method: '两市收盘集合竞价金额（亿元）。' },
-  { id: 'high', label: '高开率', pick: h => h.highOpenRate, format: v => `${v.toFixed(1)}%`, zero: true, method: '成交额前 400 股票中竞价高开（竞价涨幅 > 0）的比例。' },
-  { id: 'avg', label: '平均竞价涨幅', pick: h => h.avgAuctionPct, format: v => `${v.toFixed(2)}%`, kind: 'bar', colorBy: 'sign', method: '成交额前 400 股票竞价涨幅的平均值。' },
+  { id: 'high', label: '高开率', stock: true, pick: h => h.highOpenRate, format: v => `${v.toFixed(1)}%`, zero: true, method: '成交额前 400 股票中竞价高开（竞价涨幅 > 0）的比例。' },
+  { id: 'avg', label: '平均竞价涨幅', stock: true, pick: h => h.avgAuctionPct, format: v => `${v.toFixed(2)}%`, kind: 'bar', colorBy: 'sign', method: '成交额前 400 股票竞价涨幅的平均值。' },
   { id: 'yzt', label: '昨日涨停竞价', pick: h => h.yztAvgAuction, format: v => `${v.toFixed(2)}%`, kind: 'bar', colorBy: 'sign', method: '昨日涨停股今日竞价涨幅的平均值（东财昨日涨停池）。' },
 ]
 function Trend({ d }: { d: Data }): JSX.Element {
@@ -220,7 +220,7 @@ function Trend({ d }: { d: Data }): JSX.Element {
   return (
     <Card title="每日走势" as="section" className="mm-card">
       <Segmented items={METRICS.map(x => ({ id: x.id, label: x.label }))} value={id} onChange={setId} label="走势指标" />
-      <MoodChart points={d.history.map(h => ({ date: h.date, value: m.pick(h), muted: !!h.backfilled }))} label={`${m.label}走势`} format={m.format} kind={m.kind} zeroBase={m.zero} colorBy={m.colorBy} />
+      <MoodChart points={d.history.map(h => ({ date: h.date, value: m.pick(h), muted: !!(h.backfilled || (m.stock && h.stocksBackfilled)) }))} label={`${m.label}走势`} format={m.format} kind={m.kind} zeroBase={m.zero} colorBy={m.colorBy} />
       <p className="mm-method">{m.method} {METHOD.history}</p>
     </Card>
   )
@@ -249,11 +249,14 @@ function AuctionBody({ d }: { d: Data }): JSX.Element {
     <>
       <PageDataFreshness checkedAt={d.generatedAt} dataDates={[d.asOf]} note="收盘后更新" />
       <Summary d={d} />
-      <Morning d={d} />
-      <Distribution d={d} />
+      {d.stocks.length ? <><Morning d={d} /><Distribution d={d} /></> : (
+        <Card title="个股竞价" as="section" className="mm-card">
+          <p className="mm-empty">这一天的个股没取全，先不列。两市和指数的竞价照常看，下个交易日收盘后会再取。</p>
+        </Card>
+      )}
       <Indexes d={d} />
       <Boards d={d} />
-      <Closing d={d} />
+      {d.stocks.length > 0 && <Closing d={d} />}
       <Trend d={d} />
       <Callout title="口径与来源">
         <p>{d.note}</p>

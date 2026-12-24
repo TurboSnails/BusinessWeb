@@ -35,7 +35,7 @@
 .mm-split .is-down, .mm-buckets .is-down { fill: var(--down); }
 .mm-split .is-flat, .mm-buckets .is-flat { fill: var(--system-gray); }
 .mm-split__legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.85rem; color: var(--text-secondary); margin: 8px 0 12px; }
-.mm-buckets { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 4px; align-items: end; }
+.mm-buckets { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; align-items: end; }
 .mm-buckets li { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; }
 .mm-buckets__col { width: 70%; height: 110px; display: block; }
 .mm-buckets__n { font-size: 0.75rem; font-variant-numeric: tabular-nums; }
@@ -63,7 +63,7 @@
 .mm-chart__grid { stroke: var(--border-subtle); stroke-width: 1; }
 .mm-chart__tick { fill: var(--text-tertiary); font-size: 11px; font-variant-numeric: tabular-nums; }
 .mm-chart__ref { stroke: var(--text-tertiary); stroke-width: 1; stroke-dasharray: 4 4; }
-.mm-chart__ref-label { fill: var(--text-secondary); font-size: 11px; }
+.mm-chart__ref-label { fill: var(--text-secondary); font-size: 11px; stroke: var(--bg-card); stroke-width: 4px; stroke-linejoin: round; paint-order: stroke; }
 .mm-chart__line { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .mm-chart__line.is-muted { stroke: var(--text-tertiary); stroke-dasharray: 3 3; }
 .mm-chart__line.is-up { stroke: var(--up); }
@@ -90,6 +90,7 @@
 /* 表格、风向标、权重 */
 .mm-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
 .mm-table th, .mm-table td { padding: 6px 8px; border-bottom: 1px solid var(--border-subtle); text-align: left; }
+.mm-table th { white-space: nowrap; }
 .mm-table .num { text-align: right; font-variant-numeric: tabular-nums; }
 .mm-table small { color: var(--text-tertiary); margin-left: 6px; font-size: 0.75rem; }
 .mm-table a { display: inline-flex; align-items: center; min-height: 32px; padding: 4px 0; }

@@ -17,12 +17,12 @@ const fromTemplate = (t: FreedomInput): Partial<Raw> => ({
 })
 
 const FIELDS: Array<{ key: keyof Raw; label: string; unit: string; hint: string; step?: string }> = [
-  { key: 'monthly', label: 'X 月开销', unit: '元/月', hint: '吃穿用行与娱乐，不含房租/房贷', step: '100' },
-  { key: 'years', label: '年', unit: '年', hint: '还要花钱的年数；480 = 40 年 × 12 个月（30 岁到 70 岁）' },
-  { key: 'childCost', label: 'K 每个孩子的成本', unit: '万元', hint: '从出生到大学毕业' },
-  { key: 'children', label: 'n 小孩数', unit: '个', hint: '没有就填 0' },
-  { key: 'health', label: 'M 健康开销', unit: '万元', hint: '医疗、保险、养老中保险覆盖不到的部分' },
-  { key: 'major', label: 'H 重大投入', unit: '万元', hint: '房、车、赡养父母等；房已还清可不填' },
+  { key: 'monthly', label: '每月开销', unit: '元/月', hint: '吃穿用行与娱乐，不含房租/房贷', step: '100' },
+  { key: 'years', label: '还要花钱多少年', unit: '年', hint: '比如 30 岁到 70 岁，就是 40 年' },
+  { key: 'childCost', label: '每个孩子的成本', unit: '万元', hint: '从出生到大学毕业' },
+  { key: 'children', label: '小孩数', unit: '个', hint: '没有就填 0' },
+  { key: 'health', label: '健康开销', unit: '万元', hint: '医疗、保险、养老中保险覆盖不到的部分' },
+  { key: 'major', label: '重大投入', unit: '万元', hint: '房、车、赡养父母等；房已还清可不填' },
 ]
 
 export default function MoneyFreedom(): JSX.Element {
@@ -63,7 +63,7 @@ export default function MoneyFreedom(): JSX.Element {
     setNotice(`已按收益账本 ${risk.asOf} 的总值填入（证券＋现金，不含账外存款）。`)
   }
   const months = 12 * input.years
-  const dailyFormula = `${months.toLocaleString('zh-CN')}X`
+  const dailyFormula = `${months.toLocaleString('zh-CN')} 个月`
   const ruleDiff = rule - result.daily
 
   const parts: Array<[string, number]> = [['日常生活', result.daily], ['养孩子', result.children], ['健康', result.health], ['重大投入', result.major]]
@@ -71,12 +71,12 @@ export default function MoneyFreedom(): JSX.Element {
   return <Page className="mf-page">
     <PageTitle>财富自由计算器</PageTitle>
     <div className="page-toolbar">
-      <span className="page-toolbar__note">多少钱可以财富自由？公式：12×年数×X + K×n + M + H（年数 40 时就是 480X）。纯本地计算，不会上传任何输入。</span>
+      <span className="page-toolbar__note">多少钱可以财富自由？把这辈子还要花的钱加起来：每月开销 × 还要花钱的月数，再加养孩子、健康和重大投入。只在你的设备上算，不会上传。</span>
     </div>
 
     <section className="mf-card">
       <div className="mf-heading"><div className="mf-badge"><Calculator size={18} /></div>
-        <div><h2>你的自由数字</h2><p>X 为 元/月，K、M、H 为 万元；选一个模板起步，再按自己的情况改。模板只是粗略示例，不是城市平均值。</p></div></div>
+        <div><h2>你的自由数字</h2><p>选一个模板起步，再按自己的情况改。注意每月开销填「元」，其他几项填「万元」。模板只是粗略示例，不是城市平均值。</p></div></div>
       <div className="mf-templates" role="group" aria-label="模板">
         {TEMPLATES.map(t => <button key={t.id} type="button" className="tool-btn" onClick={() => { setRaw(cur => ({ ...cur, ...fromTemplate(t.value) })); setNotice('') }}>{t.label}</button>)}
       </div>
@@ -86,7 +86,7 @@ export default function MoneyFreedom(): JSX.Element {
           <small>{f.hint}</small></label>)}
       </div>
       <div className="mf-total" aria-live="polite">
-        <small>这辈子大约要准备（日常生活按 {dailyFormula}）</small>
+        <small>这辈子大约要准备（日常生活按 {dailyFormula}算）</small>
         <strong>{result.total > 0 ? `${wan(result.total)}元` : '—'}</strong>
         <ul>{parts.map(([name, v]) => <li key={name}><span>{name}</span><b>{wan(v)}</b></li>)}</ul>
       </div>
@@ -95,11 +95,11 @@ export default function MoneyFreedom(): JSX.Element {
     <section className="mf-card">
       <div className="mf-heading"><div><h2>离自由还有多远</h2><p>每月能存下 = 月收入 − 月开销；收益率按复利逐月计算，不含通胀。</p></div></div>
       <div className="mf-form">
-        <label>龄 当前年龄（岁）<input type="number" min="0" value={raw.age} onChange={e => set('age', e.target.value)} placeholder="—" /></label>
-        <label>存 现有储蓄与投资（万元）<input type="number" min="0" value={raw.savings} onChange={e => set('savings', e.target.value)} placeholder="—" />
+        <label>当前年龄（岁）<input type="number" min="0" value={raw.age} onChange={e => set('age', e.target.value)} placeholder="—" /></label>
+        <label>现有储蓄与投资（万元）<input type="number" min="0" value={raw.savings} onChange={e => set('savings', e.target.value)} placeholder="—" />
           <small><button type="button" className="mf-link" onClick={fillFromLedger}>用收益账本的总值填入</button></small></label>
-        <label>薪 税后月收入（元/月）<input type="number" min="0" step="100" value={raw.income} onChange={e => set('income', e.target.value)} placeholder="—" /></label>
-        <label>% 预期年化收益（%）<input type="number" min="0" step="0.5" value={raw.rate} onChange={e => set('rate', e.target.value)} />
+        <label>税后月收入（元/月）<input type="number" min="0" step="100" value={raw.income} onChange={e => set('income', e.target.value)} placeholder="—" /></label>
+        <label>预期年化收益（%）<input type="number" min="0" step="0.5" value={raw.rate} onChange={e => set('rate', e.target.value)} />
           <small>存款类 1–2%，保守投资约 3%，0 表示只存不投</small></label>
       </div>
       <div className="mf-progress">
@@ -109,15 +109,15 @@ export default function MoneyFreedom(): JSX.Element {
       <div className="mf-result">
         <div><small>每月能存下</small><strong className={progress.monthlySaving >= 0 ? 'mf-pos' : 'mf-neg'}>{hasProgress ? `¥${progress.monthlySaving.toLocaleString('zh-CN')}` : '—'}</strong></div>
         <div><small>还需要</small><strong>{hasProgress && progress.yearsNeeded !== null ? `${progress.yearsNeeded.toFixed(1)} 年` : '—'}</strong></div>
-        <div><small>梦想在几岁自由</small><strong>{hasProgress && progress.freedomAge !== null && result.total > 0 ? `${progress.freedomAge.toFixed(1)} 岁` : '—'}</strong></div>
+        <div><small>大约几岁自由</small><strong>{hasProgress && progress.freedomAge !== null && result.total > 0 ? `${progress.freedomAge.toFixed(1)} 岁` : '—'}</strong></div>
       </div>
       {hasProgress && result.total > 0 && progress.yearsNeeded === null && <p className="mf-warn" role="alert">按当前收入与开销存不下钱（或收益不足以覆盖差额），无法达成目标。</p>}
     </section>
 
     <section className="mf-card">
       <h2>另一种算法：4% 法则</h2>
-      <p className="mf-note">年开销 × 25 = 300X。假设每年取出本金的 4% 可以永续，前提是投资长期跑赢 4% 加通胀。它只管日常开销，所以下面只和上面的「日常生活」一项（{dailyFormula}）比。</p>
-      <p className="mf-rule">按你的月开销：<strong>{input.monthly > 0 ? `${wan(rule)}元` : '—'}</strong>{input.monthly > 0 && result.daily > 0 && (Math.abs(ruleDiff) < 0.05 ? `（与 ${dailyFormula} 口径相同）` : `（比 ${dailyFormula} 口径${ruleDiff > 0 ? '多' : '少'} ${wan(Math.abs(ruleDiff))}）`)}</p>
+      <p className="mf-note">年开销 × 25，也就是 300 个月的开销。假设每年取出本金的 4% 可以永续，前提是投资长期跑赢 4% 加通胀。它只管日常开销，所以下面只和上面的「日常生活」一项（{dailyFormula}）比。</p>
+      <p className="mf-rule">按你的月开销：<strong>{input.monthly > 0 ? `${wan(rule)}元` : '—'}</strong>{input.monthly > 0 && result.daily > 0 && (Math.abs(ruleDiff) < 0.05 ? `（和上面按 ${dailyFormula}算的一样）` : `（比上面按 ${dailyFormula}算的${ruleDiff > 0 ? '多' : '少'} ${wan(Math.abs(ruleDiff))}）`)}</p>
     </section>
 
     <div className="mf-actions">

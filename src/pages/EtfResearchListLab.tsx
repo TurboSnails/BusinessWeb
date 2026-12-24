@@ -13,13 +13,13 @@ const META: Record<Kind, { path: string; title: string; file: string; note: stri
     path: '/lab/etf-macd-good',
     title: '创业板择时优选（实验）',
     file: 'etf-macd-good.json',
-    note: '研究筛出的「创业板择时 + 金叉或站上 10 日线（研究编号 Y1）」逐年相对稳定名单。独立入口，不写入复盘。',
+    note: '按「创业板走强，且短线转强或站上 10 日线」这条规则，历史上每年表现较稳的 ETF。不进正式名单。',
   },
   'hs300-timing': {
     path: '/lab/etf-hs300-timing',
     title: '沪深300择时优选（实验）',
     file: 'etf-hs300-timing.json',
-    note: '研究筛出的「只认金叉 + 沪深300择时」名单。独立入口，不写入复盘。',
+    note: '按「沪深300走强，且短线转强」这条规则，历史上每年表现较稳的 ETF。不进正式名单。',
   },
 }
 
@@ -57,25 +57,25 @@ export default function EtfResearchListLab({ kind }: { kind: Kind }): JSX.Elemen
   return (
     <Page title={meta.title}>
       <PageToolbar note={meta.note} />
-      <Callout tone="warn" title="研究名单 · 不是投资建议">不并入 ETF 复盘默认分组，不发 Telegram。历史年化/回撤仅供对照。</Callout>
+      <Callout tone="warn" title="研究名单 · 不是投资建议">名单是用同一段历史挑出来的，看着会比实际好。历史年化和回撤只供对照。</Callout>
       {error && <EmptyState title="无法加载">{error}</EmptyState>}
       {data && (
-        <Card title={`${data.items.length} 只 · 研究快照，截至 ${data.asOf}（手工同步，不随行情更新）`} as="section" description={data.rule}>
-          <TableWrap label={meta.title}>
-            <table>
+        <Card title={`${data.items.length} 只`} as="section" description={`${data.asOf} 挑出来的名单，之后不自动更新，表里的数字也停在那天。`}>
+          <TableWrap label={meta.title} stickyFirst>
+            <table className="ui-table etf-lab-table">
               <thead>
                 <tr>
                   <th scope="col">名称</th>
                   <th scope="col">年化</th>
                   <th scope="col">最大回撤</th>
-                  <th scope="col">卡玛</th>
+                  <th scope="col">年化÷回撤</th>
                   <th scope="col">操作</th>
                 </tr>
               </thead>
               <tbody>
                 {data.items.map(item => (
                   <tr key={item.code}>
-                    <th scope="row">{item.name}<small> {item.code}</small></th>
+                    <th scope="row">{item.name}<small>{item.code}</small></th>
                     <td className="num">{item.annual == null ? '—' : fmtPct(item.annual)}</td>
                     <td className="num">{item.drawdown == null ? '—' : fmtPct(item.drawdown)}</td>
                     <td className="num">{item.calmar == null ? '—' : item.calmar.toFixed(2)}</td>
@@ -89,6 +89,7 @@ export default function EtfResearchListLab({ kind }: { kind: Kind }): JSX.Elemen
               </tbody>
             </table>
           </TableWrap>
+          <details className="etf-lab-rule"><summary>名单怎么挑出来的</summary><p>{data.rule}</p></details>
         </Card>
       )}
     </Page>

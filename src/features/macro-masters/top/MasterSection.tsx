@@ -106,28 +106,8 @@ export default function MasterSection({
       </header>
 
       <div className="tm-master__block">
-        <h3>业绩</h3>
-        <p>{master.record.summary}</p>
-        <p className="tm-muted">{master.record.caveat}</p>
-        {master.record.sources.length > 0 && (
-          <ul className="tm-sources">
-            {master.record.sources.map(source => (
-              <li key={source.url}>
-                <a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a>
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
-
-      <div className="tm-master__block">
         <h3>他怎么看周期</h3>
         <p>{master.cycleView}</p>
-      </div>
-
-      <div className="tm-master__block">
-        <h3>现在他会看的指标</h3>
-        <IndicatorReadings masterSlug={master.slug} readings={readings} />
       </div>
 
       <div className="tm-master__block tm-master__take">
@@ -156,43 +136,72 @@ export default function MasterSection({
         {readings.state === 'ok' && !take && <p className="tm-muted">暂无对照结果</p>}
       </div>
 
-      <div className="tm-master__cols">
+      <details className="tm-master__fold">
+        <summary>现在他会看的指标，今天是多少</summary>
         <div className="tm-master__block">
-          <h3>成功判断</h3>
-          <ul>{master.wins.map(item => <li key={item}>{item}</li>)}</ul>
+          <h3>现在他会看的指标</h3>
+          <IndicatorReadings masterSlug={master.slug} readings={readings} />
         </div>
-        <div className="tm-master__block">
-          <h3>公开失误</h3>
-          <p>{misses ?? '暂无整理'}</p>
-        </div>
-      </div>
+      </details>
 
-      <div className="tm-master__cols">
+      <details className="tm-master__fold">
+        <summary>业绩、看对和看错的</summary>
         <div className="tm-master__block">
-          <h3>你能学的</h3>
-          <ul>{master.learn.map(item => <li key={item}>{item}</li>)}</ul>
+          <h3>业绩</h3>
+          <p>{master.record.summary}</p>
+          <p className="tm-muted">{master.record.caveat}</p>
+          {master.record.sources.length > 0 && (
+            <ul className="tm-sources">
+              {master.record.sources.map(source => (
+                <li key={source.url}>
+                  <a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
-        <div className="tm-master__block">
-          <h3>不要模仿的</h3>
-          <ul>{master.avoid.map(item => <li key={item}>{item}</li>)}</ul>
-        </div>
-      </div>
 
-      <div className="tm-master__block">
-        <h3>推荐材料</h3>
-        <ul className="tm-resources">
-          {master.resources.map(item => (
-            <li key={item.title}>
-              {item.url ? (
-                <a href={item.url} target="_blank" rel="noopener noreferrer">{item.title}</a>
-              ) : (
-                <strong>{item.title}</strong>
-              )}
-              <span className="tm-muted"> — {item.note}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
+        <div className="tm-master__cols">
+          <div className="tm-master__block">
+            <h3>成功判断</h3>
+            <ul>{master.wins.map(item => <li key={item}>{item}</li>)}</ul>
+          </div>
+          <div className="tm-master__block">
+            <h3>公开失误</h3>
+            <p>{misses ?? '暂无整理'}</p>
+          </div>
+        </div>
+      </details>
+
+      <details className="tm-master__fold">
+        <summary>能学什么、不要学什么、看什么书</summary>
+        <div className="tm-master__cols">
+          <div className="tm-master__block">
+            <h3>你能学的</h3>
+            <ul>{master.learn.map(item => <li key={item}>{item}</li>)}</ul>
+          </div>
+          <div className="tm-master__block">
+            <h3>不要模仿的</h3>
+            <ul>{master.avoid.map(item => <li key={item}>{item}</li>)}</ul>
+          </div>
+        </div>
+
+        <div className="tm-master__block">
+          <h3>推荐材料</h3>
+          <ul className="tm-resources">
+            {master.resources.map(item => (
+              <li key={item.title}>
+                {item.url ? (
+                  <a href={item.url} target="_blank" rel="noopener noreferrer">{item.title}</a>
+                ) : (
+                  <strong>{item.title}</strong>
+                )}
+                <span className="tm-muted"> — {item.note}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </details>
 
       <p className="tm-master__detail-link">
         <Link to={`/invest/macro-masters/${master.slug}`}>查看 {name} 的完整方法</Link>

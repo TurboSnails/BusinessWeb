@@ -188,7 +188,7 @@ test('跨来源只按唯一分类的同名板块匹配，保留东财异动代�
   ])
 })
 
-test('腾讯指数备用保留分钟价、日期与昨收，高低和振幅缺失并跳过极值事件', () => {
+test('腾讯指数备用保留分钟价、日期与昨收，有当天收盘行情才补高低和振幅，没有时刻不进时间线', () => {
   const day = (date, price) => ({ date, data: EXPECTED_MINUTES.map(t => `${t.replace(':', '')} ${price} 100 1000`) })
   const sh = 'sh000001'
   const body = { code: 0, data: { [sh]: { data: [day('20261204', 110), day('20261203', 100)] } } }
@@ -198,6 +198,15 @@ test('腾讯指数备用保留分钟价、日期与昨收，高低和振幅缺�
   assert.equal(out.amp, null)
   assert.deepEqual(out.high, { t: null, v: null, pct: null })
   assert.ok(buildEvents({ indices: { sh: out } }).every(e => !/最高|最低/.test(e.title)))
+  // 同一份响应带当天收盘行情：补上最高、最低和振幅，但没有时刻，不进时间线
+  const quote = Array(35).fill('')
+  quote[30] = '20261204161400'; quote[33] = '112'; quote[34] = '99'
+  body.data[sh].qt = { [sh]: quote }
+  const full = tencentIndexDay(body, sh, '2026-12-04', '2026-12-03')
+  assert.deepEqual([full.high, full.low, full.amp], [{ t: null, v: 112, pct: 12 }, { t: null, v: 99, pct: -1 }, 13])
+  assert.ok(buildEvents({ indices: { sh: full } }).every(e => !/最高|最低/.test(e.title)))
+  quote[30] = '20261204143000'
+  assert.equal(tencentIndexDay(body, sh, '2026-12-04', '2026-12-03').amp, null)
   body.data[sh].data[0].data.pop()
   assert.throws(() => tencentIndexDay(body, sh, '2026-12-04', '2026-12-03'), /交易分钟不完整/)
 })

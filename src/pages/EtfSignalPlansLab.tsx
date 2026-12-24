@@ -110,13 +110,16 @@ export default function EtfSignalPlansLab(): JSX.Element {
 
   return (
     <Page title="三方案回测（实验）">
-      <PageToolbar note="创业板择时 / 沪深300择时 / 纯MACD 的研究口径回测。独立实验页，不并入网格主流程；不发提醒。" />
+      <PageToolbar note="输入一只 ETF 的代码，看三种买卖规则在它身上过去表现怎样。不发提醒。" />
       <Callout tone="warn" title="观察中 · 不是买卖指令">
-        满仓进出、单边 0.1% 成本、前 120 根预热。日线与择时比值一律用腾讯日线按分红比例复权（2026-11-30 起；此前为后复权，即加法复权，2026 年有 6 / 8 天择时读数与比例复权相反，见 L-095）。逐年=自然年单独回测（不足 120 交易日不计）；年化需满一年；卡玛=年化÷|最大回撤|。历史统计不代表未来。
+        过去表现好不代表以后也好。
       </Callout>
-      <form className="lab-hub-links lab-hub-links--center" onSubmit={e => { e.preventDefault(); run() }}>
+      <details className="etf-lab-rule"><summary>怎么算的</summary>
+        <p>每次全部买入或全部卖出，买卖各扣 0.1% 成本，上市后前 120 个交易日只用来算指标。日线用腾讯行情按分红比例复权（2026-11-30 起；此前为后复权，即加法复权，2026 年有 6 / 8 天择时读数与比例复权相反，见 L-095）。逐年 = 每个自然年单独回测（不足 120 个交易日不计）；年化要满一年才算。</p>
+      </details>
+      <form className="lab-hub-links lab-hub-links--center etf-lab-form" onSubmit={e => { e.preventDefault(); run() }}>
         <label>代码 <input value={input} onChange={e => setInput(e.target.value)} maxLength={6} inputMode="numeric" /></label>
-        <button type="submit">回测</button>
+        <button type="submit" className="btn-ghost">回测</button>
         {name ? <span>{name}（{code}）</span> : <span className="etf-flow__note">{code}</span>}
       </form>
       {load === 'loading' && <p role="status">拉取日线并回测中…</p>}
@@ -136,8 +139,8 @@ export default function EtfSignalPlansLab(): JSX.Element {
               const yearsOpen = !!openYears[plan.key]
               const signals = [...plan.signals].filter(s => !s.forced).slice(-8).reverse()
               return (
-                <Card key={plan.key} as="section" title={`${plan.name}${isBest ? ' · 全历史卡玛最高' : ''}`}
-                  description={plan.key === 'macd' ? '不择时' : plan.key === 'cyb' ? '创业板÷红利 > 20 日均线为牛 + 金叉或站上 10 日线（Y1）' : '沪深300÷红利 > 20 日均线为牛 + 只认金叉'}>
+                <Card key={plan.key} as="section" title={`${plan.name}${isBest ? ' · 历史上最划算（年化÷回撤最高）' : ''}`}
+                  description={plan.key === 'macd' ? '不看大盘，只看这只 ETF 自己的短线强弱' : plan.key === 'cyb' ? '创业板比红利强时才买；短线转强或站上 10 日线买入' : '沪深300比红利强时才买；短线转强买入'}>
                   {full && (
                     <p className="etf-flow__note">
                       全历史 {full.first} — {full.last} · {full.years.toFixed(1)} 年 · {full.sessions} 根
@@ -148,7 +151,7 @@ export default function EtfSignalPlansLab(): JSX.Element {
                     <Stat className={tone(full?.total)} label="累计收益" value={pct(full?.total, true)} />
                     <Stat className={tone(full?.cagr)} label="年化" value={pct(full?.cagr, true)} />
                     <Stat className={tone(full?.mdd)} label="最大回撤" value={pct(full?.mdd)} />
-                    <Stat label="卡玛" value={num(full?.calmar)} />
+                    <Stat label="年化÷回撤" value={num(full?.calmar)} />
                     <Stat className={tone(full?.hold)} label="一直持有" value={pct(full?.hold, true)} />
                     <Stat
                       label="完成交易"
@@ -170,7 +173,7 @@ export default function EtfSignalPlansLab(): JSX.Element {
                   </p>
                   {yearsOpen && (
                     <TableWrap label={`${plan.name} 年度回测`}>
-                      <table>
+                      <table className="ui-table">
                         <thead>
                           <tr>
                             <th scope="col">年份</th>
@@ -205,7 +208,7 @@ export default function EtfSignalPlansLab(): JSX.Element {
                     </TableWrap>
                   )}
                   <TableWrap label={`${plan.name} 最近信号`}>
-                    <table>
+                    <table className="ui-table">
                       <thead><tr><th>日期</th><th>方向</th><th>价格</th><th>原因</th></tr></thead>
                       <tbody>
                         {signals.length === 0 ? (
@@ -227,7 +230,7 @@ export default function EtfSignalPlansLab(): JSX.Element {
           </div>
           <Card title="三方案快览" as="section">
             <TableWrap label="快览">
-              <table>
+              <table className="ui-table">
                 <thead><tr><th>方案</th><th>持仓</th><th>信号数</th><th>最近</th></tr></thead>
                 <tbody>
                   {recent.map(r => (

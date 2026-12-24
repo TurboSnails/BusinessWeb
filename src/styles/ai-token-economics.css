@@ -235,7 +235,7 @@
   /* 信号表与风险表在手机上改成卡片 */
   .ate-signal-table, .ate-risk-table { min-width: 0 !important; }
   .ate-signal-table thead, .ate-risk-table thead { display: none; }
-  .ate-signal-table tr, .ate-risk-table tr { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: var(--space-3) 0; border-bottom: 1px solid var(--border-subtle); }
+  .ate-signal-table tr, .ate-risk-table tr { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: var(--space-3); border-bottom: 1px solid var(--border-subtle); }
   .ate-signal-table :is(th, td), .ate-risk-table :is(th, td) { display: block; padding: 0; border: 0; }
   .ate-signal-table td:nth-child(2), .ate-signal-table td:nth-child(3), .ate-risk-table td:nth-child(2), .ate-risk-table td:nth-child(3) { grid-column: 1 / -1; min-width: 0 !important; }
   .ate-signal-table td:nth-child(3), .ate-risk-table td:nth-child(2) { font-size: .8rem; color: var(--text-secondary); }

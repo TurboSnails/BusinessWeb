@@ -81,7 +81,7 @@ export function answerOf(ev: PolyEvent): Answer {
   }
   if (ev.shape === 'exclusive') {
     const [a, b] = [...ms].sort((x, y) => (y.price ?? 0) - (x.price ?? 0))
-    const second = b && (b.price ?? 0) >= 0.05 ? `，其次是${outcomeName(b, ev)}（${prob(b.price)}）` : ''
+    const second = b && (b.price ?? 0) >= 0.05 ? `，其次是${outcomeName(b, ev).replace(/^(?=\d)/, ' ')}（${prob(b.price)}）` : ''
     return { text: `最可能的结果：${outcomeName(a, ev)}（${prob(a.price)}）${second}。`, market: a, name: outcomeName(a, ev) }
   }
   const top = Math.max(...ms.map(m => m.price ?? 0))

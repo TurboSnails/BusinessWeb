@@ -92,6 +92,10 @@
 .pm-row__bar b { min-width: 3.2em; font-variant-numeric: tabular-nums; color: var(--text-primary); }
 .pm-row__spark { display: block; width: 64px; height: 20px; margin-left: auto; }
 .pm-row__spark path { fill: none; stroke: var(--text-secondary); stroke-width: 1.4; }
+/* 手机上变化写成「+35.0 个百分点」已经够清楚，小图会和它贴在一起 */
+@media (max-width: 480px) {
+  .pm-rows :is(th, td):nth-child(4) { display: none; }
+}
 .pm-up { color: var(--up-ink); }
 .pm-down { color: var(--down-ink); }
 .pm-flat { color: var(--text-tertiary); }

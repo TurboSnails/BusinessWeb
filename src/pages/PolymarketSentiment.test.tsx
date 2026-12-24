@@ -113,7 +113,7 @@ describe('PolymarketSentiment', () => {
       .toBe('https://polymarket.com/event/us-recession-by-end-of-2026')
 
     const cuts = screen.getByRole('heading', { name: '2027 年美联储降息次数' }).closest('article')!
-    expect(within(cuts).getByText('最可能的结果：0 次（60%），其次是1 次（25%）。')).toBeTruthy()
+    expect(within(cuts).getByText('最可能的结果：0 次（60%），其次是 1 次（25%）。')).toBeTruthy()
     expect(within(cuts).getByText('新开的盘，历史还不够画线。')).toBeTruthy()
     const rows = within(cuts).getByRole('table')
     expect(within(rows).getByRole('rowheader', { name: '2 次' })).toBeTruthy()

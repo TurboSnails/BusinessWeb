@@ -66,7 +66,11 @@
 .gtabs__tab:focus-visible,
 .gtabs__group-btn:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: -2px; }
 
+/* 只有一个同名页签：组名已经是入口，第二行只留给读屏 */
+.gtabs__set[data-solo] .gtabs__label { display: none; }
+.gtabs[data-compact] .gtabs__set[data-solo][data-open] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media (max-width: 767px) {
+  .gtabs__set[data-solo][data-open] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .gtabs[data-compact] .gtabs__inner { padding-inline: 0; }
   .gtabs[data-compact] .gtabs__group-btn { padding-inline: 8px; font-size: .86rem; }
   .gtabs[data-compact] .gtabs__group-btn[data-current]::after { right: 0; }

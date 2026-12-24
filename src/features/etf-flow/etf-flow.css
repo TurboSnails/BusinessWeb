@@ -46,3 +46,15 @@
 }
 
 .etf-flow__plot { position: relative; }
+
+/* ETF 实验名单：名称不拆行、代码放第二行，操作链接不竖排 */
+.etf-lab-table tbody th { white-space: nowrap; font-weight: 600; }
+.etf-lab-table tbody th small { display: block; font-weight: 400; color: var(--text-tertiary); font-size: 0.75rem; }
+.etf-lab-table td { white-space: nowrap; }
+.etf-lab-rule { margin: 12px 0; font-size: 0.875rem; color: var(--text-secondary); line-height: 1.7; }
+.etf-lab-rule p { margin: 6px 0 0; }
+.etf-lab-form { margin-top: 12px; }
+.etf-lab-form input {
+  width: 8em; margin-left: 6px; padding: 8px 10px; font: inherit; font-size: 16px; color: var(--text-primary);
+  background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-sm);
+}

@@ -82,7 +82,10 @@ export function indexDay(parsed, date, prevDate) {
   }
 }
 
-/** 腾讯五日分时有日期和分钟价。只使用已核对的分钟，分钟最高、最低价留空。 */
+/**
+ * 腾讯五日分时有日期和分钟价，没有每分钟的最高、最低价。全天最高、最低取同一份响应里的收盘行情
+ * （行情日期要等于目标日、时间不早于 15:00），只有数值，不知道是几点出现的，t 留空。
+ */
 export function tencentIndexDay(body, symbol, date, prevDate) {
   const node = body?.data?.[symbol]
   if (body?.code !== 0 || !Array.isArray(node?.data)) throw new Error('腾讯指数分时无数据')
@@ -100,8 +103,12 @@ export function tencentIndexDay(body, symbol, date, prevDate) {
     days[day] = bars
   }
   const result = indexDay({ code: symbol, days }, date, prevDate)
-  const missing = { t: null, v: null, pct: null }
-  return { ...result, high: missing, low: { ...missing }, amp: null }
+  const quote = node.qt?.[symbol]
+  const stamp = String(quote?.[30] ?? '')
+  const [hi, lo] = stamp.slice(0, 8) === date.replaceAll('-', '') && stamp.slice(8, 12) >= '1500' ? [num(quote[33]), num(quote[34])] : [null, null]
+  const ok = hi > 0 && lo > 0 && hi >= result.close && lo <= result.close
+  const extreme = v => ({ t: null, v: ok ? v : null, pct: ok ? pctOf(v, result.prevClose) : null })
+  return { ...result, high: extreme(hi), low: extreme(lo), amp: ok ? round(((hi - lo) / result.prevClose) * 100) : null }
 }
 
 /* ---------------- 板块异动 ---------------- */
@@ -257,8 +264,8 @@ export function buildEvents({ indices = null, zt = [], zb = [], groups = null, m
       ev.push({ t: '15:00:00', kind: 'index', title: '收盘', detail: line((d) => d.pct), dir: Math.sign(indices[list[0].id].pct ?? 0) })
       for (const x of list) {
         const d = indices[x.id]
-        if (Number.isFinite(d.high?.v)) ev.push({ t: `${d.high.t}:00`, kind: 'index', title: `${x.name}日内最高`, detail: `${d.high.v.toFixed(2)}（${sign(d.high.pct)}）`, dir: 1 })
-        if (Number.isFinite(d.low?.v)) ev.push({ t: `${d.low.t}:00`, kind: 'index', title: `${x.name}日内最低`, detail: `${d.low.v.toFixed(2)}（${sign(d.low.pct)}）`, dir: -1 })
+        if (d.high?.t && Number.isFinite(d.high.v)) ev.push({ t: `${d.high.t}:00`, kind: 'index', title: `${x.name}日内最高`, detail: `${d.high.v.toFixed(2)}（${sign(d.high.pct)}）`, dir: 1 })
+        if (d.low?.t && Number.isFinite(d.low.v)) ev.push({ t: `${d.low.t}:00`, kind: 'index', title: `${x.name}日内最低`, detail: `${d.low.v.toFixed(2)}（${sign(d.low.pct)}）`, dir: -1 })
       }
     }
   }

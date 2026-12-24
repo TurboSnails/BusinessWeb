@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import {
   EXPECTED_MINUTES, auctionRatio, checkSnapshot, completeBars, dayStats, emptyMarketDay, groupSummary, historyRow, isBj, isRegression, marketDay, mergeHistory, mergeSameDay, num,
-  parseMinutes, parseSnapshotRow, pickCandidates, secidOf, sinaAuctionSnapshot, snapshotCovers, stockRow, topBy,
+  parseMinutes, parseSnapshotRow, parseTencentMinutes, pickCandidates, secidOf, sinaAuctionSnapshot, snapshotCovers, stockRow, tencentSymbolOf, topBy,
 } from './kpl-auction-lib.mjs'
 
 // 合成一天 241 根分钟线：09:30 竞价、09:31…15:00；opts 覆盖关键几根
@@ -228,4 +228,46 @@ test('分时缺失保留 null 指标，降级在同一天不能覆盖已有完�
   const degraded = { asOf: date, market, stocks: [], universe: { failed: 10 }, unavailable: { market: '暂不可用', stocks: '暂不可用' } }
   assert.equal(mergeSameDay(complete, degraded), null)
   assert.deepEqual(mergeSameDay(degraded, complete), { ...complete, boards: undefined, indexes: undefined })
+})
+
+// 腾讯五日分时：时间 价格 累计成交量 累计成交额；多出 13:00 重复行和 15:01 起的盘后固定价格成交
+const tencentDay = (date, prec, { open = 10.2, openAmt = 1e6, close = 10.5, closeAmt = 3e6 } = {}) => {
+  let total = 0
+  const data = []
+  for (const t of EXPECTED_MINUTES) {
+    if (t === '13:01') data.push(`1300 10.30 1 ${total}`)
+    total += t === '09:30' ? openAmt : t === '15:00' ? closeAmt : t === '14:58' || t === '14:59' ? 0 : 2e6
+    data.push(`${t.replace(':', '')} ${t === '09:30' ? open : t === '15:00' ? close : t === '14:59' ? 10.4 : 10.3} 1 ${total}`)
+  }
+  data.push(`1501 ${close} 1 ${total + 9e6}`)
+  return { date: date.replaceAll('-', ''), prec: String(prec), data }
+}
+const tencentBody = (...days) => ({ code: 0, data: { sz000001: { data: days, qt: { sz000001: ['51', '测试'] } } } })
+
+test('parseTencentMinutes：累计额拆成每分钟，与东财口径算出同样的指标', () => {
+  const em = parseMinutes(body([...dayBars('2026-11-16', { close: 10, openAmt: 5e5 }), ...dayBars('2026-11-17')], 10))
+  const tx = parseTencentMinutes(tencentBody(tencentDay('2026-11-17', 10), tencentDay('2026-11-16', 9.9, { close: 10, openAmt: 5e5 })), 'sz000001')
+  assert.equal(tx.preClose, 10)
+  assert.equal(tx.name, '测试')
+  assert.equal(tx.days['2026-11-17'].length, 241)
+  assert.deepEqual(dayStats(tx, '2026-11-17', '2026-11-16', tx.preClose), dayStats(em, '2026-11-17', '2026-11-16', em.preClose))
+})
+
+test('parseTencentMinutes：累计额倒退的一天整天不用；空响应抛错', () => {
+  const day = tencentDay('2026-11-17', 10)
+  day.data[50] = day.data[50].replace(/\d+$/, '5')
+  assert.equal(dayStats(parseTencentMinutes(tencentBody(day), 'sz000001'), '2026-11-17', null, 10), null)
+  assert.throws(() => parseTencentMinutes({ code: 0, data: { sz000001: { data: [] } } }, 'sz000001'), /为空/)
+  assert.throws(() => parseTencentMinutes({ code: 1 }, 'sz000001'), /为空/)
+  assert.equal(tencentSymbolOf('1.600519'), 'sh600519')
+  assert.equal(tencentSymbolOf('0.300750'), 'sz300750')
+})
+
+test('mergeHistory：正式记录缺个股时只补个股均值，两市金额不动', () => {
+  const real = { date: '2026-12-22', auctionAmount: 111.4, n: null, highOpenRate: null, avgAuctionPct: null, avgAfterAuction: null, yztN: null }
+  const back = { date: '2026-12-22', backfilled: true, auctionAmount: 1, n: 400, highOpenRate: 40, avgAuctionPct: 0.1, avgAfterAuction: -1, yztN: null }
+  const [row] = mergeHistory([real], [back])
+  assert.deepEqual(row, { ...real, n: 400, highOpenRate: 40, avgAuctionPct: 0.1, avgAfterAuction: -1, stocksBackfilled: true })
+  const full = { ...real, n: 399, highOpenRate: 50 }
+  assert.deepEqual(mergeHistory([full], [back]), [full])
 })

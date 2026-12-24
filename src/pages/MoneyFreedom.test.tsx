@@ -16,14 +16,14 @@ const field = (label: RegExp) => screen.getByLabelText(label) as HTMLInputElemen
 describe('MoneyFreedom', () => {
   it('公式随年数变化，4% 法则只和日常开销比并写明多或少', () => {
     wrap()
-    fireEvent.change(field(/X 月开销/), { target: { value: '10000' } })
-    expect(screen.getByText(/日常生活按 480X/)).toBeTruthy()
-    expect(screen.getByText(/比 480X 口径少 180 万/)).toBeTruthy()
-    fireEvent.change(field(/^年/), { target: { value: '20' } })
-    expect(screen.getByText(/日常生活按 240X/)).toBeTruthy()
-    expect(screen.getByText(/比 240X 口径多 60 万/)).toBeTruthy()
-    fireEvent.change(field(/^年/), { target: { value: '25' } })
-    expect(screen.getByText(/与 300X 口径相同/)).toBeTruthy()
+    fireEvent.change(field(/每月开销/), { target: { value: '10000' } })
+    expect(screen.getByText(/日常生活按 480 个月算/)).toBeTruthy()
+    expect(screen.getByText(/比上面按 480 个月算的少 180 万/)).toBeTruthy()
+    fireEvent.change(field(/^还要花钱多少年/), { target: { value: '20' } })
+    expect(screen.getByText(/日常生活按 240 个月算/)).toBeTruthy()
+    expect(screen.getByText(/比上面按 240 个月算的多 60 万/)).toBeTruthy()
+    fireEvent.change(field(/^还要花钱多少年/), { target: { value: '25' } })
+    expect(screen.getByText(/和上面按 300 个月算的一样/)).toBeTruthy()
   })
 
   it('用收益账本填入现有储蓄：只在点击时读，换算成万元', () => {

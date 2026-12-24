@@ -25,15 +25,15 @@ export default function EtfWatchPoolLab(): JSX.Element {
 
   return (
     <Page title="行业观察池（实验）">
-      <PageToolbar note="高波动 / 大行业 ETF 观察池。独立入口，不自动写入 ETF 复盘分组，也不发提醒。" />
+      <PageToolbar note="放一批波动大或规模大的行业 ETF，只看规则给它们的信号。不发提醒，也不进正式名单。" />
       <Callout tone="warn" title="只看信号 · 不是优选组合">
-        对照研究导出名单；样本外未证明可提高收益。历史年化/回撤仅供对照，不构成投资建议。
+        没有证据说明照它买能多赚。历史年化和回撤只供对照。
       </Callout>
       {error && <EmptyState title="无法加载">{error}</EmptyState>}
       {data && (
-        <Card title={`${data.items.length} 只 · 研究快照，规则截至 ${data.asOf}（手工同步，不随行情更新）`} as="section" description={data.rule}>
-          <TableWrap label="行业观察池">
-            <table>
+        <Card title={`${data.items.length} 只`} as="section" description={`${data.asOf} 挑出来的名单，之后不自动更新，表里的数字也停在那天。`}>
+          <TableWrap label="行业观察池" stickyFirst>
+            <table className="ui-table etf-lab-table">
               <thead>
                 <tr>
                   <th scope="col">名称</th>
@@ -41,15 +41,15 @@ export default function EtfWatchPoolLab(): JSX.Element {
                   <th scope="col">方案</th>
                   <th scope="col">年化</th>
                   <th scope="col">最大回撤</th>
-                  <th scope="col">卡玛</th>
-                  <th scope="col">上市年</th>
+                  <th scope="col">年化÷回撤</th>
+                  <th scope="col">上市几年</th>
                   <th scope="col">操作</th>
                 </tr>
               </thead>
               <tbody>
                 {data.items.map(item => (
                   <tr key={item.code}>
-                    <th scope="row">{item.name}<small> {item.code}</small></th>
+                    <th scope="row">{item.name}<small>{item.code}</small></th>
                     <td>{item.industry}</td>
                     <td>{PLAN_LABEL[item.plan]}</td>
                     <td className="num">{fmtPct(item.annual)}</td>
@@ -66,6 +66,7 @@ export default function EtfWatchPoolLab(): JSX.Element {
               </tbody>
             </table>
           </TableWrap>
+          <details className="etf-lab-rule"><summary>名单怎么挑出来的</summary><p>{data.rule}</p></details>
         </Card>
       )}
     </Page>

@@ -11,12 +11,12 @@ const okFetch = () => vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, json
 afterEach(() => { cleanup(); vi.unstubAllGlobals() })
 
 describe('择时实验页', () => {
-  it('固定提示 + 本周结论大字 + 三个数字', async () => {
+  it('固定提示 + 当前结论大字 + 三个数字', async () => {
     okFetch()
     renderPage()
     expect(screen.getByText('观察中，未验证，不是买卖指令')).toBeTruthy()
-    expect(await screen.findByRole('heading', { name: '本周：偏防守，规则不开新仓' })).toBeTruthy()
-    const summary = screen.getByRole('region', { name: '本周：偏防守，规则不开新仓' })
+    expect(await screen.findByRole('heading', { name: '现在：偏防守，规则不开新仓' })).toBeTruthy()
+    const summary = screen.getByRole('region', { name: '现在：偏防守，规则不开新仓' })
     expect(summary.textContent).toContain('1 只规则持有中')
     expect(summary.textContent).toContain('1 只近 7 天有新信号')
     expect(summary.textContent).toContain('截至 11月13日')
@@ -57,7 +57,7 @@ describe('择时实验页', () => {
   it('分成「当前观察」与「历史验证」两段，目录沿用并按两段标注', async () => {
     okFetch()
     renderPage()
-    await screen.findByRole('heading', { name: '本周：偏防守，规则不开新仓' })
+    await screen.findByRole('heading', { name: '现在：偏防守，规则不开新仓' })
     const groups = screen.getAllByRole('group').filter(g => g.classList.contains('et-part'))
     expect(groups.map(g => g.getAttribute('aria-labelledby'))).toEqual(['et-part-now', 'et-part-hist'])
     const [cur, hist] = groups

@@ -377,6 +377,11 @@ describe('标签与锚点', () => {
 })
 
 describe('无效地址', () => {
+  it('美股代码写错了分类：自动换到公司所在的地址', async () => {
+    await renderAt('/research-notes/us/TSM')
+    expect(await h1('台积电')).toBeTruthy()
+  }, 20_000)
+
   it('未知市场不回退美股，不打开苹果', async () => {
     await renderAt('/research-notes/invalid/AAPL')
     expect(await h1('无效的公司地址')).toBeTruthy()

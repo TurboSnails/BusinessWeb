@@ -2,6 +2,8 @@
 // 来源（均为公开行情）：
 // - 东财分时 push2his trends2（ndays=5，分钟线带日期）：09:30 那根 = 开盘集合竞价撮合，15:00 那根 = 收盘集合竞价撮合（口径见 kpl-auction-lib.mjs 顶部）；
 //   两市合计用上证综指 1.000001 + 深证综指 0.399106；
+// - 腾讯五日分时（web.ifzq.gtimg.cn，带日期）：个股先用它，东财补缺；指数先用东财，它补缺。东财从 2026-12 起常拒绝连续请求，
+//   个股因此整月为空；两家 09:30、15:00 两根的价格和成交额逐笔相同；
 // - 东财涨停池 / 昨日涨停池（push2ex，带日期）；
 // - 新浪 A 股行情快照（不带日期）只用来挑「成交额前 N」候选股；用分时当日成交额核对快照确属目标交易日，对不上就放弃本次。
 // 历史：data-raw/kpl-auction/history.json；分时可回取近 5 个交易日，首次运行回补（标 backfilled）。
@@ -12,7 +14,7 @@ import { isTradingDay, prevTradingDay } from './market-mood-lib.mjs'
 import { checkPoolBody, createPoolLoader } from './lib/em-pools.mjs'
 import {
   checkSnapshot, dayStats, emptyMarketDay, groupSummary, historyRow, indexRow, isRegression, latestDay, marketDay, mergeHistory, mergeSameDay, parseMinutes,
-  pickCandidates, secidOf, sinaAuctionSnapshot, snapshotCovers, stockRow,
+  parseTencentMinutes, pickCandidates, secidOf, sinaAuctionSnapshot, snapshotCovers, stockRow, tencentSymbolOf,
 } from './kpl-auction-lib.mjs'
 import { loadSinaMarket } from './lib/cn-spot-quotes.mjs'
 import { writeDatasetFile } from './lib/dataset-specs.mjs'
@@ -44,6 +46,10 @@ async function get(url, { kind, headers = {}, signal, tries = 3 } = {}) {
 }
 const minutesUrl = (secid) => `https://push2his.eastmoney.com/api/qt/stock/trends2/get?${new URLSearchParams({ secid, fields1: 'f1,f2,f3,f4,f5,f6,f7,f8,f9,f10,f11,f12,f13', fields2: 'f51,f53,f57', iscr: '0', ndays: '5' })}`
 const minutes = async (secid, opts) => parseMinutes(await get(minutesUrl(secid), opts))
+const tencentMinutes = async (secid, opts) => {
+  const symbol = tencentSymbolOf(secid)
+  return parseTencentMinutes(await get(`https://web.ifzq.gtimg.cn/appstock/app/day/query?code=${symbol}`, { ...opts, headers: { referer: 'https://gu.qq.com/' } }), symbol)
+}
 
 /** 并发拉取，单只失败记为 null（不编造） */
 async function pool(items, fn) {
@@ -78,10 +84,14 @@ const started = Date.now()
 // ---------- 1. 两市合计与主要指数（带日期） ----------
 const [, ...otherIndices] = INDEXES
 const series = new Map(await Promise.all([INDEXES[0], { secid: '0.399106', name: '深证综指' }, ...otherIndices].map(async ix => {
-  try {
-    const m = await minutes(ix.secid)
-    return [ix.secid, latestDay(m) === date ? m : null]
-  } catch (e) { console.log(`${ix.name} 分时暂不可用：${e.message}`); return [ix.secid, null] }
+  for (const [source, read] of [['东财', minutes], ['腾讯', tencentMinutes]]) {
+    try {
+      const m = await read(ix.secid)
+      if (dayStats(m, date, prevDate, m.preClose)) return [ix.secid, m]
+      console.log(`${ix.name} ${source}分时没有完整的 ${date}`)
+    } catch (e) { console.log(`${ix.name} ${source}分时暂不可用：${e.message}`) }
+  }
+  return [ix.secid, null]
 })))
 const sh = series.get('1.000001'), sz = series.get('0.399106')
 const market = marketDay(sh, sz, date, prevDate)
@@ -120,14 +130,15 @@ console.log(`竞价候选股：${cands.length} 只`)
 
 // ---------- 4. 候选股分时 ----------
 const deadline = AbortSignal.timeout(180_000)
-const readMinutes = (c, tries) => {
+const readMinutes = (read, c, tries) => {
   deadline.throwIfAborted()
-  return minutes(secidOf(c.code, c.market), { signal: deadline, tries })
+  return read(secidOf(c.code, c.market), { signal: deadline, tries })
 }
-const mins = await pool(cands, (c) => readMinutes(c, 1))
+const mins = await pool(cands, (c) => readMinutes(tencentMinutes, c, 2))
 if (!deadline.aborted) {
   const missing = cands.flatMap((c, i) => mins[i] ? [] : [{ c, i }])
-  const retried = await pool(missing, ({ c }) => readMinutes(c, 2))
+  if (missing.length) console.log(`腾讯分时缺 ${missing.length} 只，改用东财补`)
+  const retried = await pool(missing, ({ c }) => readMinutes(minutes, c, 1))
   missing.forEach(({ i }, j) => { mins[i] = retried[j] })
 }
 const statsByCode = new Map()
@@ -179,12 +190,13 @@ history = mergeHistory(history, backRows)
 
 const fresh = {
   version: 1, generatedAt: new Date().toISOString(), asOf: date, prevDate,
-  note: '盘后统计，不是买卖建议。竞价数据取自东方财富分时首根（09:30，只含开盘集合竞价撮合）与末根（15:00，只含收盘集合竞价撮合）；拿不到竞价过程中的委托、未成交量和 L2 大单。板块竞价暂不可用，个股行业沿用已有标签或取自东方财富股池，缺失留空。' + [unavailable.market, unavailable.stocks].filter(Boolean).join(''),
+  note: '盘后统计，不是买卖建议。竞价数据取自腾讯、东方财富分时首根（09:30，只含开盘集合竞价撮合）与末根（15:00，只含收盘集合竞价撮合）；拿不到竞价过程中的委托、未成交量和 L2 大单。板块竞价暂不可用，个股行业沿用已有标签或取自东方财富股池，缺失留空。' + [unavailable.market, unavailable.stocks].filter(Boolean).join(''),
   market: { ...marketData, sh: undefined, sz: undefined, shAuction: market?.sh.auctionAmount ?? null, szAuction: market?.sz.auctionAmount ?? null, shCloseAuction: market?.sh.closeAuctionAmount ?? null, szCloseAuction: market?.sz.closeAuctionAmount ?? null },
   universe: { topN: TOP_N, candidates: cands.length, used: result.length, failed, stale, pools: poolsOk, zt: zt.length, yzt: yzt.length, snapshotCheck: { n: snap.n, ok: snap.ok } },
   groups, indexes, boards: [], stocks: result, history, unavailable,
   sources: [
     { id: 'trends', label: '东方财富分时（近 5 个交易日分钟线）', url: 'https://quote.eastmoney.com/' },
+    { id: 'tencent-trends', label: '腾讯分时（近 5 个交易日分钟线）', url: 'https://gu.qq.com/' },
     { id: 'pools', label: '东方财富涨停池 / 昨日涨停池', url: 'https://quote.eastmoney.com/ztb/' },
     { id: 'sina-market', label: '新浪沪深 A 股行情（按成交额选择候选股）', url: 'https://finance.sina.com.cn/' },
   ],

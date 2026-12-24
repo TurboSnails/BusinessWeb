@@ -25,7 +25,7 @@ export type Market = {
   shAuction: number | null; szAuction: number | null; shCloseAuction: number | null; szCloseAuction: number | null
 }
 export type HistoryDay = {
-  date: string; backfilled?: boolean; auctionAmount: number | null; closeAuctionAmount: number | null; dayAmount: number | null
+  date: string; backfilled?: boolean; /** 当天没取到个股、事后用分时补的三项个股均值 */ stocksBackfilled?: boolean; auctionAmount: number | null; closeAuctionAmount: number | null; dayAmount: number | null
   auctionShare: number | null; closeAuctionShare: number | null; n: number | null; highOpenRate: number | null; avgAuctionPct: number | null
   avgAfterAuction: number | null; yztN: number | null; yztAvgAuction: number | null
 }
@@ -82,10 +82,10 @@ export const BUCKETS: Array<{ key: keyof Buckets; label: string; up: boolean | n
 
 /** 页面上写明的口径（与 scripts/kpl-auction-lib.mjs 一致） */
 export const METHOD = {
-  source: '数据来自东方财富分钟线（每根带日期，收盘后可取近 5 个交易日）。实测：每天 09:30 那根只含 9:25 开盘集合竞价的撮合成交，价格即开盘价；15:00 那根只含 14:57–15:00 收盘集合竞价的撮合成交，价格即收盘价；14:58、14:59 两根基本没有成交。',
+  source: '数据来自腾讯和东方财富的分钟线（两家逐笔一致；每根带日期，收盘后可取近 5 个交易日）。实测：每天 09:30 那根只含 9:25 开盘集合竞价的撮合成交，价格即开盘价；15:00 那根只含 14:57–15:00 收盘集合竞价的撮合成交，价格即收盘价；14:58、14:59 两根基本没有成交。',
   auction: '竞价涨幅 = 开盘集合竞价成交价 ÷ 昨收 − 1；竞价金额 = 开盘集合竞价撮合成交额；竞价占比 = 竞价金额 ÷ 全天成交额（不含科创板 / 创业板盘后固定价格交易）；收盘较竞价 = 收盘价 ÷ 竞价成交价 − 1。竞价没有撮合成交的股票，竞价涨幅记为空。',
   ratio: '竞价量比 = 今日竞价金额 ÷ 上一交易日竞价金额（本站口径；开盘啦的竞价量比用的是历史同期均量，本站拿不到）。上一交易日缺数据时为空。',
-  universe: '个股范围：收盘成交额前 400 的沪深 A 股 + 当日涨停股 + 昨日涨停股（东财涨停池），不含北交所。成交额排名取自东财行情列表，并用分时全天成交额逐只核对确属当日；全市场逐只拉分时太慢，所以不覆盖全部 A 股。',
+  universe: '个股范围：收盘成交额前 400 的沪深 A 股 + 当日涨停股 + 昨日涨停股（东财涨停池），不含北交所。成交额排名取自新浪行情列表，并用分时全天成交额逐只核对确属当日；全市场逐只拉分时太慢，所以不覆盖全部 A 股。',
   market: '两市竞价金额 = 上证综指 + 深证综指分时首根成交额（东财指数成交额即沪 / 深全市场合计，不含北交所）；尾盘竞价金额同理取 15:00 那根。',
   boards: '板块竞价用东财板块指数自己的分时：行业为东财行业（申万二级口径，全部约 130 个），概念为当日成交额前 50 的概念板块（剔除昨日涨停、融资融券等统计类板块）。板块竞价金额 = 成分股竞价成交额合计。',
   close: '尾盘竞价：参考价 = 14:59 那根的收盘价（收盘集合竞价开始前最后的连续竞价价格），尾盘竞价涨幅 = 收盘价 ÷ 参考价 − 1，尾盘竞价金额 = 15:00 那根成交额，尾盘占比 = 尾盘竞价金额 ÷ 全天成交额。沪深两市都有收盘集合竞价，这里一并统计（开盘啦「尾盘抢筹」只统计深市）。',

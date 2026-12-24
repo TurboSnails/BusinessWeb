@@ -4,7 +4,7 @@ import {
   AlertTriangle, ArrowLeft, ArrowRight, BarChart3, BookOpen, BookOpenCheck, Building2, Calculator, CalendarClock, CandlestickChart, CheckCircle2, ChevronRight,
   ClipboardCheck, ExternalLink, FileSearch, Gauge, History, Info, Landmark, Layers, LineChart, ListChecks, MessagesSquare, Scale, ShieldAlert, ShieldCheck, Sprout, Table2, Target, TrendingUp, Users,
 } from 'lucide-react'
-import { useCompanyDetailCompanies, useCompanyDetailLynch, lynchFor, Market } from '../data/companies'
+import { loadCompanyListResult, useCompanyDetailCompanies, useCompanyDetailLynch, lynchFor, Market } from '../data/companies'
 import { usePageSeo } from '../components/RouteSeo'
 import { ratingConflict } from '../features/research/rating'
 import { useThemeResearchRating } from '../features/research/companyRatings'
@@ -75,6 +75,7 @@ const brief = (...parts: (string | false | null | undefined)[]): string | undefi
   return text || undefined
 }
 
+const US_MARKETS: Market[] = ['us', 'adr', 'ndx']
 const confirmedText = (c: boolean | null): string => (c === true ? '已确认' : c === false ? '预估' : '确认未知')
 
 export default function CompanyDetail(): JSX.Element {
@@ -87,6 +88,20 @@ export default function CompanyDetail(): JSX.Element {
   const { list, loading, failed, partial, retry } = useCompanyDetailCompanies(mk, validMarket, code)
   const { data: lynchAll, loading: lynchLoading, failed: lynchFailed } = useCompanyDetailLynch(mk, validMarket, code)
   const company = validMarket && code ? list.find(c => c.code === code) : undefined
+  // 美股代码写在了别的美股分类下（如 /us/TSM，实际在 adr）：找得到就换到对的地址
+  const missing = validMarket && !!code && !company && !loading && !failed && !partial
+  useEffect(() => {
+    if (!missing || !code || !US_MARKETS.includes(mk)) return
+    let alive = true
+    void (async () => {
+      for (const other of US_MARKETS.filter(m => m !== mk)) {
+        const found = await loadCompanyListResult(other).then(r => r.list.find(c => c.code.toUpperCase() === code.toUpperCase()), () => undefined)
+        if (!alive) return
+        if (found) { navigate(`/research-notes/${other}/${encodeURIComponent(found.code)}`, { replace: true }); return }
+      }
+    })()
+    return () => { alive = false }
+  }, [missing, code, mk, navigate])
   // 部分数据下切换公司（同一路由组件不会重新挂载）时自动重试一次，恢复后同一 SPA 可找回
   const prevCode = useRef(code)
   useEffect(() => {

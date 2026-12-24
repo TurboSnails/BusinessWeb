@@ -69,6 +69,17 @@ describe('开盘啦 · 竞价尾盘页', () => {
     expect(names(screen.getByRole('region', { name: '尾盘砸盘' }))).toEqual(['砸盘乙000003'])
   })
 
+  it('个股没取全时不列空表和空图，两市金额照常显示', async () => {
+    stub({ ...auctionFixture(), stocks: [] })
+    renderPage()
+    const top = await screen.findByRole('region', { name: '竞价总览' })
+    expect(top.textContent).toContain('111.4 亿')
+    expect(top.textContent).not.toContain('高开率')
+    expect(screen.getByText(/这一天的个股没取全/)).toBeTruthy()
+    expect(screen.queryByRole('list', { name: '竞价涨幅分布' })).toBeNull()
+    expect(screen.queryByRole('group', { name: '尾盘榜单' })).toBeNull()
+  })
+
   it('口径：写明跳过的 L2 字段与回补说明', async () => {
     stub(auctionFixture())
     renderPage()

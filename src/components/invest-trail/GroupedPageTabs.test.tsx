@@ -1,7 +1,8 @@
 import React from 'react'
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import GroupedPageTabs from './GroupedPageTabs'
 import KplTabs from '../../features/market-mood/KplTabs'
 import ThsTabs from '../../features/ths-tabs/ThsTabs'
 import JixingTabs from '../../features/jixing-tabs/JixingTabs'
@@ -120,5 +121,17 @@ describe('行情页签：同址不重复写历史', () => {
     fireEvent.click(screen.getByRole('tab', { name: '持仓两融' }))
     expect(idx()).toContain('/market-mood/')
     expect(screen.getByRole('tab', { name: '持仓两融' }).getAttribute('aria-selected')).not.toBeNull()
+  })
+
+  it('组里只有一个同名页签：点组名直接打开，不用再点第二行', () => {
+    const onChange = vi.fn()
+    const items = [{ id: 'all', label: '总览', group: '总览' }, { id: 'a', label: '价格', group: '需求' }, { id: 'b', label: '用量', group: '需求' }]
+    const { container } = render(<GroupedPageTabs<string> label="维度" items={items} value="a" onChange={onChange} />)
+    expect(container.querySelectorAll('.gtabs__set[data-solo]')).toHaveLength(1)
+    fireEvent.click(screen.getByRole('button', { name: '总览' }))
+    expect(onChange).toHaveBeenCalledWith('all', expect.any(Boolean))
+    onChange.mockClear()
+    fireEvent.click(screen.getByRole('button', { name: '需求' }))
+    expect(onChange).not.toHaveBeenCalled()
   })
 })
