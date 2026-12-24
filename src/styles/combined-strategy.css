@@ -1074,6 +1074,7 @@
   background: var(--bg-elevated, var(--bg-surface, transparent));
 }
 .cs-view h2 { margin-top: 0; }
+.cs-view__later { margin: 0 0 12px; color: var(--text-secondary); }
 .cs-view__date { margin-left: 4px; font-size: 0.85rem; font-weight: 400; color: var(--text-tertiary, var(--text-secondary)); }
 .cs-view__list { margin: 0; padding-left: 1.3em; line-height: 1.85; font-size: 0.98rem; }
 .cs-view__list li { margin: 0 0 10px; }

@@ -118,7 +118,8 @@ describe('ViewPanel（我的看法）', () => {
     expect(shown[own]).toContain(`估计会跌${tenths(OWNER_RESCORE.crises.find(c => c.id === 'gfc2008')!.mdd)}成左右`)
     expect(shown[own]).toContain(`更坏的情形约${tenths(OWNER_RESCORE.simultaneousWorst)}成`)
 
-    render(<ViewPanel />)
+    render(<MemoryRouter><ViewPanel /></MemoryRouter>)
+    expect(screen.getByRole('link', { name: '整笔钱怎么分' }).getAttribute('href')).toBe('/invest/my-rules#ip-owner-plan-title')
     const items = screen.getByTestId('cs-view-list').querySelectorAll('li')
     expect([...items].map(li => li.textContent)).toEqual(shown)
     expect(screen.getByTestId('cs-view').querySelector('time')?.getAttribute('dateTime')).toBe('2026-12-06')

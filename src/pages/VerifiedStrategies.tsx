@@ -19,6 +19,7 @@ import { VERIFIED_OVERVIEW } from '../features/strategy-lab/verified-overview'
 import { VERIFIED as verifiedItems, type VerifiedItem, type VerifiedTab } from './VerifiedStrategies.data'
 import { VerifiedObjectiveCard, VfObjPill, VfTierPill, byTier, shortDelta, verifiedObjective, type VfGroup } from './VerifiedStrategies.objective'
 import { VerifiedRules, VF_TAB_GROUP, adviceTone } from './VerifiedStrategies.rules'
+import { planUse, planUseText } from '../features/strategy-lab/data/plan-use'
 import RecheckNote from '../features/strategy-lab/RecheckNote'
 import '../styles/combined-strategy.css'
 import '../styles/strategy-spec.css'
@@ -50,6 +51,9 @@ const groupCount = (g: VfGroup): number => VERIFIED.filter(x => x.obj.group === 
 export const VERIFIED_LEAD =
   `这 ${VERIFIED.length} 项当初按各自的门槛通过了检验。按现在的标准，${groupCount('keep')} 项仍值得看、${groupCount('watch')} 项证据待补、${groupCount('skip')} 项不建议照做。`
 
+/** 这一项在分钱方案里的位置，从方案读，不另写 */
+const inPlan = (item: VerifiedItem): boolean => planUse(item.rank).inPlan
+
 const isTab = (v: string | null): v is VerifiedTab => VERIFIED.some(x => x.id === v)
 
 /** 有效 tab 优先；缺失或无效时，才按精确 anchor 反查旧短链接所属策略。 */
@@ -69,16 +73,16 @@ function Overview({ item }: { item: VerifiedItem }): JSX.Element {
   const o = VERIFIED_OVERVIEW[item.id]()
   return (
     <section className="ss-section vf-step" aria-labelledby="verified-overview-title" data-testid="verified-overview">
-      <h2 id="verified-overview-title"><span className="vf-step__no">3</span>回测总览</h2>
+      <h2 id="verified-overview-title">以前的成绩</h2>
       <p className="vf-muted">{o.window}</p>
       <TableWrap label={`${item.label}回测总览`}>
-        <table className="cs-table vf-table">
+        <table className="cs-table vf-table vf-ov">
           <thead>
             <tr>
               <th scope="col">写法</th>
-              <th scope="col" className="num">年化</th>
-              <th scope="col" className="num">最大回撤</th>
-              <th scope="col" className="num">夏普</th>
+              <th scope="col" className="num">每年约赚</th>
+              <th scope="col" className="num">最多跌过</th>
+              <th scope="col" className="num">性价比（夏普）</th>
             </tr>
           </thead>
           <tbody>
@@ -151,15 +155,28 @@ export default function VerifiedStrategies(): JSX.Element {
 
       <div ref={panel} className="ss-body lab-panel" role="tabpanel" aria-label={item.label} data-testid={`verified-panel-${tab}`}>
         <div className="vf-reading-head">
-          <strong>{item.label}</strong>
+          <h2>{item.label}</h2>
           <Link to={{ search: comparisonParams.toString(), hash: '#verified-glance-title' }}>查看策略对照表</Link>
         </div>
+        <section className="vf-plain" data-used={inPlan(item) || undefined} aria-label="先说结论" data-testid="verified-plain">
+          <p className="vf-plain__verdict">{item.plain.verdict}</p>
+          <dl>
+            <div><dt>怎么做</dt><dd>{item.plain.does}</dd></div>
+            <div><dt>好处</dt><dd>{item.plain.good}</dd></div>
+            <div><dt>坏处</dt><dd>{item.plain.bad}</dd></div>
+          </dl>
+        </section>
+
+        <Overview item={item} />
+
+        <details className="vf-more" data-testid="verified-more">
+        <summary>详细理由：优点、局限和检验标准（比较专业）</summary>
         <VerifiedObjectiveCard o={item.obj} />
         <section className="ss-section vf-step" aria-labelledby="verified-advice-title" data-testid="verified-conclusion">
-          <h2 id="verified-advice-title"><span className="vf-step__no">1</span>结论与未采用原因</h2>
+          <h2 id="verified-advice-title">结论与未采用原因</h2>
           <p className="vf-status" data-testid="verified-status">
             <span className="vf-status__item" data-on="">检验：通过当初的门槛</span>
-            <span className="vf-status__item">未加入综合策略</span>
+            <span className="vf-status__item" data-on={inPlan(item) ? '' : undefined}>{planUseText(item.rank)}</span>
           </p>
           <div className="vf-advice" data-testid="verified-advice">
             <p className="vf-advice__head"><span className={`vf-tag vf-tag--${adviceTone(item.id)}`}>{item.adviceTag}</span></p>
@@ -176,7 +193,7 @@ export default function VerifiedStrategies(): JSX.Element {
         </section>
 
         <section id="verified-pc-title" className="ss-section vf-step" aria-labelledby="verified-explain-title" data-testid="verified-explain">
-          <h2 id="verified-explain-title"><span className="vf-step__no">2</span>策略原理与优势</h2>
+          <h2 id="verified-explain-title">策略原理与优势</h2>
           <p className="ss-p">{item.explain}</p>
           <p className="vf-muted">登记编号 {item.ledger} · 解决：{item.role}</p>
           <div className="vf-pc__col vf-pc__col--pro" data-testid="verified-pros">
@@ -185,11 +202,10 @@ export default function VerifiedStrategies(): JSX.Element {
           </div>
         </section>
 
-        <Overview item={item} />
+        </details>
 
         <details className="vf-details" data-testid="verified-details">
           <summary>
-            <span className="vf-step__no">4</span>
             <span className="vf-details__title">完整研究与各项检验</span>
             <span className="vf-muted">检验门槛、分段表现、危机表与原始说明</span>
           </summary>

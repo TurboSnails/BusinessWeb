@@ -12,6 +12,7 @@ import { alertViews, currentPair } from '../features/strategy-health/reports'
 import { WatchList } from '../features/strategy-health/WatchList'
 import { useHealthRefresh } from '../features/strategy-health/useHealthRefresh'
 import { ReviewReport } from '../features/strategy-health/ReviewReport'
+import { plainOf } from '../features/strategy-health/plain'
 import { HealthRecord } from '../features/strategy-health/HealthRecord'
 import '../features/strategy-health/strategyHealth.css'
 
@@ -37,20 +38,35 @@ function useReadings() {
   return {rows,retry:()=>{setRows(undefined);refresh(n=>n+1)}}
 }
 
+/** 平时只露出这几个筛选，其余收进「更多筛选」 */
+const MAIN=new Set<string>(['all','paired','waiting','behind'])
+
 function Board({rows}:{rows:Health[]}) {
   const [params,setParams]=useSearchParams()
   const [query,setQuery]=useState('')
   const group=[...groups,...alertViews].find(([key])=>key===params.get('view'))??groups[0]
   const search=query.trim().toLowerCase()
-  const matches=rows.filter(group[2]).filter(({record:r})=>[r.ledger,r.market,r.name,r.id].join(' ').toLowerCase().includes(search))
+  const matches=rows.filter(group[2]).filter(({record:r})=>[r.ledger,r.market,r.name,r.id,plainOf(r).title,plainOf(r).idea].join(' ').toLowerCase().includes(search))
   const selected=params.get('strategy')
-  const active=selected===null ? matches.find(r=>r.warnings.length || r.metrics)?.record.id : selected
+  // 平时全部收起，先看每条的一行结论；只有变差的、或筛到只剩一条时才自动展开
+  const active=selected===null ? (matches.find(r=>r.warnings.length) ?? (matches.length===1 ? matches[0] : undefined))?.record.id : selected
   const fresh=rows.filter(currentPair)
   const alerts=rows.filter(r=>r.warnings.length)
   const recovering=fresh.filter(r=>r.metrics?.drawdown.days)
   const failures=rows.filter(r=>r.failed)
   const invalid=rows.filter(r=>r.problem)
   const review=rows.filter(r=>r.review)
+  // 「全部」里还没成绩、也没出问题的另收一栏，不和有成绩的混在一起
+  const quiet=group[0]==='all' && !search ? matches.filter(r=>!r.metrics && !r.problem && !r.review) : []
+  // 出了问题的排最前，其次是自己方案里在用的，其余保持原来的顺序
+  const rank=(r:Health)=>r.failed || r.review || r.warnings.length || r.problem ? 2 : plainOf(r.record).used ? 1 : 0
+  const shown=matches.filter(r=>!quiet.includes(r)).sort((a,b)=>rank(b)-rank(a))
+  const main=groups.filter(([key])=>MAIN.has(key)), more=groups.filter(([key])=>!MAIN.has(key))
+  const card=(row:Health)=><HealthRecord key={row.record.id} row={row} open={active===row.record.id}
+    toggle={()=>change(group[0],active===row.record.id?'none':row.record.id)}/>
+  const tab=([key,label,test]:(typeof groups)[number])=><button key={key} aria-pressed={key===group[0]} onClick={()=>{setQuery('');change(key)}}>
+    {label}<b>{!fresh.length && (key==='behind'||key==='recovery')?'—':rows.filter(test).length}</b>
+  </button>
   const change=(view:string,id?:string)=>{
     const p=new URLSearchParams()
     if (view!=='all') p.set('view',view)
@@ -58,37 +74,40 @@ function Board({rows}:{rows:Health[]}) {
     setParams(p,{preventScrollReset:true})
   }
   return <>
-    <section className="sh-overview" aria-label="前推监测概况">
-      <strong>{failures.length ? failures.map(r=>r.record.name).join('、')+' 已判定不成立' :
+    <section className="sh-overview" aria-label="总的情况">
+      <strong>{failures.length ? failures.map(r=>plainOf(r.record).title).join('、')+'：已判定没用' :
         review.length ? '有策略到了该复查的日子' : alerts.length ? alerts.length+' 个策略表现变差，要复查' : fresh.length ? '没有策略被判定失效' : '暂时没有成绩可比'}</strong>
-      <p>{fresh.length ? `${fresh.length} 个策略有成绩可比，${recovering.length ? `其中 ${recovering.length} 个还没涨回之前的高点` : '都在各自的高点'}。记录还短，短期落后不算失效。` : '现在看不出哪个落后。短期落后不算失效。'}{invalid.length ? invalid.length+' 个数据还没核对好。' : ''}</p>
-      <div className="shr-controls" role="group" aria-label="预警与自动复盘">
+      <p>{fresh.length ? `${fresh.length} 个策略有成绩可比，${recovering.length ? `其中 ${recovering.length} 个还没涨回之前的高点` : '都在各自的高点'}。记录还短，短期落后不算失效。` : '现在看不出哪个落后。短期落后不算失效。'}{invalid.length ? invalid.length+' 个数据没对上。' : ''}</p>
+      <nav aria-label="监测筛选">{main.map(tab)}
+        <details key={group[0]} open={!MAIN.has(group[0])}><summary>更多筛选</summary><div>{more.map(tab)}</div></details>
+      </nav>
+      <div className="shr-controls" role="group" aria-label="提醒和报告">
         {alertViews.map(([key,label,test])=><button key={key} aria-pressed={key===group[0]}
           onClick={()=>{setQuery('');change(key)}}>{label} <span>{!fresh.length && key==='alerts'?'—':rows.filter(test).length}</span></button>)}
-        <details><summary>预警规则</summary>
-          <p>累计落后默认基准达到 {LIMITS.behind*100} 个百分点、策略回撤达到 {LIMITS.drawdown*100}%，或任一状态持续满 {LIMITS.days} 个自然日，均提示复核。只在有正式净值的观测日判断，不补算休市日。</p>
-          <p>落后从最后一次不落后起算，追平后解除。回撤从前高起算，收复后解除。两种预警分别记录，同一策略只计一条。曾解除的策略可能再次触发。</p>
-          <p>这是站内观察阈值，未经历史校准。页面打开时读取，保持可见时每 30 分钟刷新。已读只记在本机，不改变判定。数据待核时暂停当前提示，等待新记录后再判。</p>
-          <p>站长邮件每天北京时间 8 点时段检查一次，汇总新预警、已通知预警的解除及账本正式否决。收件人由服务端配置，本机已读不影响邮件。</p>
+        <details><summary>什么时候会提醒</summary>
+          <p>比对照少赚 {LIMITS.behind*100} 个百分点，或者从最高点跌 {LIMITS.drawdown*100}%，或者连续 {LIMITS.days} 天没恢复，就提醒复查。追上对照、涨回最高点后就不再提醒，以后还可能再提醒。</p>
+          <p>这几个数是我们自己定的，没有拿历史检验过。页面开着时每 30 分钟更新一次。「已读」只记在这台设备上。</p>
+          <p>站长每天早上 8 点会收到一封汇总邮件。</p>
         </details>
       </div>
-      <nav aria-label="监测筛选">{groups.map(([key,label,test])=>
-        <button key={key} aria-pressed={key===group[0]} onClick={()=>{setQuery('');change(key)}}>
-          {label}<b>{!fresh.length && (key==='behind'||key==='recovery')?'—':rows.filter(test).length}</b>
-        </button>)}</nav>
     </section>
     {group[0]==='recap' && <ReviewReport rows={rows} clearSearch={()=>setQuery('')}/>}
     <div className="sh-tools">
-      <input type="search" aria-label="搜索策略" placeholder="名称、市场或编号，如 L-093" value={query} onChange={e=>setQuery(e.target.value)}/>
-      <span role="status">{group[1]} · {matches.length} 项</span>
+      <input type="search" aria-label="搜索策略" placeholder="搜名字或市场，如 可转债" value={query} onChange={e=>setQuery(e.target.value)}/>
+      <span role="status">{group[1]} · {matches.length} 个</span>
     </div>
-    {matches.length ? matches.map(row=><HealthRecord key={row.record.id} row={row} open={active===row.record.id}
-      toggle={()=>change(group[0],active===row.record.id?'none':row.record.id)}/>) :
-      <p className="sh-empty">{search?'没有符合搜索条件的记录。':group[0]==='alerts'?
-        (fresh.length?'最新可比的正式净值中没有尚未解除的表现预警。':'暂无最新正式净值，无法判断表现预警。'):
-        group[0]==='resolved'?'正式净值中暂无已解除的预警。':group[0]==='behind'||group[0]==='recovery'?
-        (fresh.length?'更新及时的可比记录里暂无符合条件的策略。':'没有更新及时的可比记录，无法判断。'):'此项暂无记录。'}
-        <button onClick={()=>{setQuery('');change('all')}}>查看全部记录</button></p>}
+    {matches.length ? <>
+      {shown.map(card)}
+      {quiet.length>0 && <details key={'quiet'+quiet.some(r=>r.record.id===active)} className="sh-quiet" open={!shown.length || quiet.some(r=>r.record.id===active)}>
+        <summary>还没有成绩的 {quiet.length} 个</summary>
+        <div>{quiet.map(card)}</div>
+      </details>}
+    </> :
+      <p className="sh-empty">{search?'没有搜到。':group[0]==='alerts'?
+        (fresh.length?'现在没有策略表现变差。':'还没有最新成绩，看不出有没有变差。'):
+        group[0]==='resolved'?'还没有变差后又恢复的。':group[0]==='behind'||group[0]==='recovery'?
+        (fresh.length?'现在没有这样的策略。':'没有最新成绩，看不出来。'):'这一类还没有。'}
+        <button onClick={()=>{setQuery('');change('all')}}>看全部</button></p>}
     {group[0]==='alerts' && !search && <WatchList rows={rows}/>}
   </>
 }
@@ -97,17 +116,17 @@ export default function StrategyHealth() {
   const {rows,retry}=useReadings()
   return <Page className="sh-page">
     <header className="sh-header">
-      <div><h1>策略失效监测</h1><p>每个策略定好规则后，从那天起记它的真实表现，看有没有变差。每周、每月自动小结。</p></div>
-      <button disabled={!rows} onClick={retry}><RefreshCw size={15} aria-hidden="true"/>刷新记录</button>
+      <div><h1>策略失效监测</h1><p>每个策略定好规则后，从那天起记它的真实表现，看它比「什么都不做」多赚还是少赚。</p></div>
+      <button disabled={!rows} onClick={retry}><RefreshCw size={15} aria-hidden="true"/>刷新</button>
     </header>
     <div className="sh-tools">
-      <details><summary>如何判断策略是否失效</summary>
-        <p>只有前推账本明确写下的否定结论才标为“前推不成立”。复核日期到达、短期回撤或数据中断都不会改变仓位。原研究是否通过单独列示。</p>
-        <p>累计收益差为同期策略收益减基准收益。连续落后从最近一次累计收益不低于基准的观测日算起。未收复从策略最近高点算起。均按自然日计到最后一个共同观测日，最长等待包含尚未结束的一段。</p>
-        <p>可比净值以已结算的配对记录为准。参考对照包含月中估算、事后匹配基准或与正式检验不同的观察口径。等待结算和暂不展示的记录不计为零收益。可比净值包含标明仅供回看的旧记录，累计落后和回撤未恢复筛选会排除这些记录。账户实际盈亏见收益归因。</p>
+      <details><summary>怎样才算失效</summary>
+        <p>每个策略都事先写好了「什么情况算没用」，到了那个条件才会写「已判定没用」。短期少赚、下跌、数据断了都不算，也不会自动改仓位。</p>
+        <p>「对照」就是什么都不做、一直拿着的结果。标着「只作参考」的，算法和正式检验不一样，不拿来下结论。</p>
+        <p>这里是按规则算出来的成绩，不是你账户里的真钱盈亏。</p>
       </details>
-      <Link to="/invest/strategy-lab?tab=forward">前推日历与研究依据 ↗</Link>
+      <Link to="/invest/strategy-lab?tab=forward">复查日期和研究依据 ↗</Link>
     </div>
-    {rows?<Board rows={rows}/>:<p role="status" className="hold-screen">正在核对各策略的前推记录…</p>}
+    {rows?<Board rows={rows}/>:<p role="status" className="hold-screen">正在读取各策略的成绩…</p>}
   </Page>
 }

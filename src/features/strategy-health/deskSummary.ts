@@ -5,15 +5,15 @@ import type { HealthFocus, HealthSnapshot, HealthView } from './deskTypes'
 
 /** 与 StrategyHealth 页面的 groups 逐条等价。页面与概览共用这一份谓词。 */
 export const groups = [
-  ['all','全部记录',()=>true],
-  ['paired','可比净值',(r:Health)=>!!r.metrics && !r.path?.reference],
-  ['reference','参考对照',(r:Health)=>!!r.metrics && !!r.path?.reference],
-  ['waiting','等待结算',(r:Health)=>!r.problem && r.path?.mode==='waiting'],
-  ['restricted','暂不展示',(r:Health)=>!r.problem && r.path?.mode==='restricted'],
-  ['behind','累计落后',(r:Health)=>r.trailing],
-  ['recovery','回撤未恢复',(r:Health)=>!r.problem && !r.path?.reference && !!r.metrics?.drawdown.days],
-  ['review','需复核',(r:Health)=>r.review],
-  ['data','数据待核',(r:Health)=>r.problem],
+  ['all','全部',()=>true],
+  ['paired','有成绩',(r:Health)=>!!r.metrics && !r.path?.reference],
+  ['reference','只作参考',(r:Health)=>!!r.metrics && !!r.path?.reference],
+  ['waiting','还没成绩',(r:Health)=>!r.problem && r.path?.mode==='waiting'],
+  ['restricted','先不公布',(r:Health)=>!r.problem && r.path?.mode==='restricted'],
+  ['behind','比对照少',(r:Health)=>r.trailing],
+  ['recovery','还没涨回',(r:Health)=>!r.problem && !r.path?.reference && !!r.metrics?.drawdown.days],
+  ['review','该复查了',(r:Health)=>r.review],
+  ['data','数据没对上',(r:Health)=>r.problem],
 ] as const
 
 const test = (key:HealthView) => groups.find(g=>g[0]===key)![2]

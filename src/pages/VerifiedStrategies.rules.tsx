@@ -1,6 +1,7 @@
 // 通过检验页 · 两道关：「检验通过」与「纳入综合策略」分开写；页签按新目标的证据分三组。
 import React from 'react'
 import { Link } from 'react-router-dom'
+import { planUse } from '../features/strategy-lab/data/plan-use'
 import { OBJECTIVE } from '../features/strategy-lab/data/objective-rescore'
 import type { VerifiedItem } from './VerifiedStrategies.data'
 import type { VfGroup, VfObjective } from './VerifiedStrategies.objective'
@@ -17,12 +18,13 @@ export const adviceTone = (id: VerifiedItem['id']): 'go' | 'no' | 'wait' =>
   id === 'refill' ? 'go' : id === 'mf' || id === 'etf-rotation' ? 'no' : 'wait'
 
 export function VerifiedRules({ items }: { items: readonly (VerifiedItem & { obj: VfObjective })[] }): JSX.Element {
+  const used = items.filter(x => planUse(x.rank).inPlan)
   return (
     <section id="vf-objective-title" className="vf-rules" aria-labelledby="vf-rules-title" data-testid="verified-objective">
       <h2 id="vf-rules-title" className="vf-rules__title">检验结果与采用情况</h2>
       <p className="vf-rules__status" data-testid="verified-objective-groups">
         <span>检验：{items.length} 项均通过原定检验</span>
-        <span>采用：均未纳入综合策略</span>
+        <span>采用：{used.length ? `${used.map(x => x.label).join('、')}已放进我的分钱方案，其余 ${items.length - used.length} 项没用` : '都没用'}</span>
         <span>按证据分组 · {OBJECTIVE.asOf}</span>
       </p>
       <details className="vf-rules__more" data-testid="verified-objective-more">

@@ -40,15 +40,15 @@ describe('HealthChart', () => {
     expect(screen.getByRole('button', { name: '前一日' }).hasAttribute('disabled')).toBe(true)
   })
 
-  it('切换到相对净值回吐，读数用回吐值', () => {
+  it('切换到领先少了多少，读数用回吐值', () => {
     render(<HealthChart metrics={m} benchmark="沪深300" />)
     const relNav = m.trail.map(t => 1 + t.relative)
     fireEvent.change(screen.getByRole('slider'), { target: { value: '2' } })
-    fireEvent.click(screen.getByRole('button', { name: '相对净值回吐' }))
+    fireEvent.click(screen.getByRole('button', { name: '领先少了多少' }))
     const want = relNav[2] / Math.max(...relNav.slice(0, 3)) - 1
     expect(screen.getByTestId('shc-sub').textContent).toBe(`−${Math.abs(want * 100).toFixed(2)}%`)
-    expect(within(screen.getByTestId('health-chart-read')).getByText('相对净值回吐')).toBeTruthy()
-    expect(screen.getByRole('button', { name: '相对净值回吐' }).getAttribute('aria-pressed')).toBe('true')
+    expect(within(screen.getByTestId('health-chart-read')).getByText('领先少了多少')).toBeTruthy()
+    expect(screen.getByRole('button', { name: '领先少了多少' }).getAttribute('aria-pressed')).toBe('true')
   })
 
   it('点按图面按横向位置定位日期', () => {

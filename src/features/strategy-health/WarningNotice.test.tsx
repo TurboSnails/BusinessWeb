@@ -9,7 +9,7 @@ afterEach(()=>{cleanup();vi.restoreAllMocks();localStorage.clear()})
 it('同次持续预警保留已读状态，复发或换原因重新提示',()=>{
   const show=(e:Episode)=>render(<WarningNotice id="x" event={e}/>)
   const first=show(event)
-  expect(screen.getByText(/持续满 30 天/)).toBeTruthy()
+  expect(screen.getByText(/连续 30 天没恢复/)).toBeTruthy()
   fireEvent.click(screen.getByRole('button',{name:/标为已读/}))
   first.unmount()
   const second=show({...event,current:-0.04})

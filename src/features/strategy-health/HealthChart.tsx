@@ -9,6 +9,7 @@ const TOP_H = 132
 const SUB_H = 76
 
 type View = 'drawdown' | 'giveback'
+const SUB: Record<View, string> = { drawdown: '离最高点多远', giveback: '领先少了多少' }
 
 const pct = (v: number, signed = false): string => {
   const r = Math.round(v * 10000) / 100
@@ -76,20 +77,20 @@ export function HealthChart({ metrics, benchmark, daily=true }: { metrics: Metri
   const cx = geo.xs[idx]
   const cur = trail[idx]
   const subVal = geo.sub[idx]
-  const subName = view === 'drawdown' ? '策略回撤' : '相对净值回吐'
+  const subName = SUB[view]
   const sliderId = `${uid}-slider`
 
   return (
     <div className="shc-chart" data-testid="health-chart">
       <div className="shc-legend" aria-hidden="true">
-        <span className="shc-key shc-key-strategy">策略</span>
+        <span className="shc-key shc-key-strategy">这条规则</span>
         <span className="shc-key shc-key-bench">{benchmark}</span>
       </div>
       <svg
         className="shc-svg shc-svg-top"
         viewBox={`0 0 ${W} ${TOP_H}`}
         role="img"
-        aria-label={`累计收益：策略与${benchmark}`}
+        aria-label={`累计收益：这条规则与${benchmark}`}
         onPointerDown={pick}
         onPointerMove={e => e.buttons > 0 && pick(e)}
         data-testid="health-chart-top"
@@ -109,7 +110,7 @@ export function HealthChart({ metrics, benchmark, daily=true }: { metrics: Metri
             aria-pressed={view === v}
             onClick={() => setView(v)}
           >
-            {v === 'drawdown' ? '策略回撤' : '相对净值回吐'}
+            {SUB[v]}
           </button>
         ))}
       </div>
@@ -154,15 +155,15 @@ export function HealthChart({ metrics, benchmark, daily=true }: { metrics: Metri
           <dd data-testid="shc-date">{cur.date}</dd>
         </div>
         <div>
-          <dt>策略累计</dt>
+          <dt>这条规则</dt>
           <dd data-testid="shc-strategy">{pct(cur.strategy, true)}</dd>
         </div>
         <div>
-          <dt>{benchmark}累计</dt>
+          <dt>{benchmark}</dt>
           <dd data-testid="shc-benchmark">{pct(cur.benchmark, true)}</dd>
         </div>
         <div>
-          <dt>相对收益</dt>
+          <dt>和对照比</dt>
           <dd data-testid="shc-relative">{pct(cur.relative, true)}</dd>
         </div>
         <div>

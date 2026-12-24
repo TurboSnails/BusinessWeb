@@ -59,7 +59,7 @@ export function change(metric: Metric, day: string) {
   const delta = last[1] - previous[1]
   return { previous, delta, weekly, unit: metric.unit === '%' ? '个百分点' : metric.unit }
 }
-export const number = (n: number) => n.toLocaleString('zh-CN', { maximumFractionDigits: 2 })
+export const number = (n: number) => n.toLocaleString('zh-CN', { maximumFractionDigits: 2 }).replace('-', '−')
 export const signed = (n: number) => Math.abs(n) < 1e-10 ? '0' : (n > 0 ? '+' : '−') + (Math.abs(n) < 0.005 ? '<0.01' : number(Math.abs(n)))
 function safeRun<T>(build: () => T[]): T[] {
   try { return build() } catch { return [] }

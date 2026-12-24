@@ -4,9 +4,9 @@ import type { Episode } from './alertTypes'
 export type Period = 'week' | 'month'
 export const currentPair = (r:Health) => !!r.metrics && !r.problem && !r.path?.reference && r.path?.mode==='ready'
 export const alertViews = [
-  ['alerts','表现预警',(r:Health)=>r.warnings.length>0],
-  ['resolved','曾解除预警',(r:Health)=>r.history.some(e=>e.ended)],
-  ['recap','自动复盘',currentPair],
+  ['alerts','表现变差',(r:Health)=>r.warnings.length>0],
+  ['resolved','变差后恢复',(r:Health)=>r.history.some(e=>e.ended)],
+  ['recap','周报和月报',currentPair],
 ] as const
 
 export function periodStart(date:string, period:Period) {

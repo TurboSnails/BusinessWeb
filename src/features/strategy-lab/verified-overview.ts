@@ -9,6 +9,8 @@ import cal from './data/calendar-cn.json'
 import hkd from './data/hk-dividend.json'
 import tms from './data/three-market-sizing.json'
 
+import { RECHECK_AS_OF, recheckOf } from './data/rebacktest'
+
 export interface OverviewRow {
   label: string
   cagr: string
@@ -37,12 +39,12 @@ function sectorOverview(): Overview {
   return {
     window: '1927–2026 年，每月调仓，扣成本',
     rows: [
-      row('S1：持有过去一年最强的 3 个板块', S1.cand, true),
-      row('S2：按 3、6、12 个月涨幅平均，持有最强 3 个', S2.cand, true),
-      row('11 个板块等权', S1.ew),
+      row('买过去一年最强的 3 个行业', S1.cand, true),
+      row('改看 3、6、12 个月平均，买最强 3 个', S2.cand, true),
+      row('11 个行业平均买', S1.ew),
       row('大盘', S1.mkt),
     ],
-    note: `2011 年以后 S1 年化 ${pct(S1.post2011.cagr)}，大盘 ${pct(S1.post2011.mktCagr)}；年化略高，但波动更大，按夏普反而低 ${Math.abs(S1.dS.mktPost2011).toFixed(3)}。`,
+    note: `2011 年以后每年 ${pct(S1.post2011.cagr)}，大盘 ${pct(S1.post2011.mktCagr)}：看着略高，但晃得更厉害；这是用行业指数算的，换成真能买到的基金反而比大盘少。`,
   }
 }
 
@@ -82,32 +84,42 @@ function styleOverview(): Overview {
 }
 
 function mfOverview(): Overview {
-  const pick = ['C1', 'M13', '现行', '报告项 E1', '全程持有']
-  const rows = pick.flatMap(p => {
+  const pick = { C1: '股票放大到 1.3 倍 + 管理期货', M13: '股票放大到 1.3 倍', 现行: '只按月调，不借钱', '报告项 E1': '不借钱 + 管理期货', 全程持有: '一直拿大盘' }
+  const rows = Object.entries(pick).flatMap(([p, label]) => {
     const r = mf.rows.find(x => x.label.startsWith(p))
-    return r ? [{ label: r.label, cagr: r['年化'], mdd: r['最大回撤'], sharpe: r['夏普'], self: p === 'C1' }] : []
+    return r ? [{ label, cagr: r['年化'], mdd: r['最大回撤'], sharpe: r['夏普'], self: p === 'C1' }] : []
   })
   return {
     window: '1987–2026 年，每月调仓',
     rows,
-    note: 'C1 建立在 v2.2 × 1.3（要借钱）之上；不借钱的 E1 只是报告项。增量主要在 2010 年以前，之后每年只多约 0.34 个百分点。',
+    note: '加管理期货多赚的主要在 2010 年以前，之后每年只多约 0.34 个百分点。跌幅只看月末，按天算会更深。',
   }
 }
 
+/** 2026-12-22 重算过的研究一律用重算后的年化和回撤（按每天的净值），夏普仍是原研究的 */
+type YearDrop = { cagr: number; mdd: number }
+const redone = (study: string, key: string) => {
+  const x = recheckOf(study, key)
+  if (!x) throw new Error(`通过检验：找不到 ${study} ${key} 的重算结果`)
+  return x
+}
+const again = (label: string, x: YearDrop, sharpe: number, self = false): OverviewRow =>
+  ({ label, cagr: pctPts(x.cagr), mdd: pctPts(x.mdd), sharpe: n2(sharpe), self })
+const REDONE = `跌幅按每天算，${RECHECK_AS_OF} 重算过；下面研究正文里的旧数字只看月末，会浅一些。`
+
 function refillOverview(): Overview {
   const m = r2.main
-  const r = (label: string, s: { cagr: number; mdd: number; sharpe: number }, self = false): OverviewRow =>
-    ({ label, cagr: pctPts(s.cagr), mdd: pctPts(s.mdd), sharpe: n2(s.sharpe), self })
+  const R2 = redone('L-078', 'R2'), R1 = redone('L-078', 'R1')
+  if (!R2.comparison) throw new Error('通过检验：L-078 R2 缺现行对照')
   return {
     window: `${r2.window.start} 至 ${r2.window.end}，每月调仓，不借钱`,
     rows: [
-      r('R2：谷底回补 + 管理期货补位', m.R2, true),
-      r('R1：只做谷底回补（不通过）', m.R1),
-      r('现行 + 管理期货补位、不回补', m.E1),
-      r('现行（v2.2，不借钱）', m.B),
-      r('一直持有标普', m.H),
+      again('大跌后补满 + 管理期货', R2, m.R2.sharpe, true),
+      again('只做大跌后补满（没通过）', R1, m.R1.sharpe),
+      again('只按月调', R2.comparison, m.B.sharpe),
+      again('一直拿标普 500', R2.hold, m.H.sharpe),
     ],
-    note: `2010 年以后 R2 年化 ${pctPts(m.R2.post2010)}，现行 ${pctPts(m.B.post2010)}，一直持有标普 ${pctPts(m.H.post2010)}：最近 16 年仍跑不赢持有。`,
+    note: `2010 年以后它每年 ${pctPts(m.R2.post2010)}，只按月调 ${pctPts(m.B.post2010)}，一直拿标普 ${pctPts(m.H.post2010)}：最近 16 年还是比不过一直拿着。${REDONE}`,
   }
 }
 
@@ -146,33 +158,29 @@ function calendarCnOverview(): Overview {
 
 function hkDividendOverview(): Overview {
   const m = hkd.main
-  const r = (label: string, x: { cagr: number; mdd: number; sharpe: number }, self = false): OverviewRow =>
-    ({ label, cagr: pctPts(x.cagr), mdd: pctPts(x.mdd), sharpe: x.sharpe.toFixed(2), self })
+  const C1 = redone('L-098', 'C1'), C2 = redone('L-098', 'C2')
   return {
-    window: `指数 ${m.C1.window.join(' 至 ')}（每年扣 0.60% 费用）；ETF ${m.C2.window.join(' 至 ')}（实盘价格，全部在指数发布后）`,
+    window: `指数 ${C1.window.join(' 至 ')}（每年扣 0.60% 费用）；ETF ${C2.window.join(' 至 ')}（真实价格）`,
     rows: [
-      r('中证港股通高股息全收益', m.C1, true),
-      r('恒指含息（同期）', m.H),
-      r('3110 恒生高股息率 ETF（实盘）', m.C2, true),
-      r('盈富 2800（同期）', m.H2),
+      again('港股高股息指数', C1, m.C1.sharpe, true),
+      again('恒生指数（同期）', C1.hold, m.H.sharpe),
+      again('能买到的高股息 ETF（3110）', C2, m.C2.sharpe, true),
+      again('恒生指数 ETF（2800，同期）', C2.hold, m.H2.sharpe),
     ],
-    note: '超额主要来自 2021–2023 年恒指里科技、内房暴跌那几年；3110 在 2014–2020 年只比盈富多 0.09 个百分点，几乎打平。',
+    note: `多赚的主要来自 2021–2023 年恒指里科技、内房大跌那几年；2014–2020 年几乎打平。${REDONE}`,
   }
 }
 
 function threeMarketOverview(): Overview {
   const m = tms.main
-  const r = (label: string, x: { cagr: number; mdd: number; sharpe: number }, self = false): OverviewRow =>
-    ({ label, cagr: pctPts(x.cagr), mdd: pctPts(x.mdd), sharpe: x.sharpe.toFixed(2), self })
+  const C1 = redone('L-117', 'C1')
   return {
-    window: `${tms.window.join(' 至 ')}，人民币计，月末调仓，扣基金费与调仓成本`,
+    window: `${C1.window.join(' 至 ')}，人民币计，每月调一次，扣掉费用`,
     rows: [
-      r('C1：按票数比例定 A 股、港股仓位', m.C1, true),
-      r('C2：多数票全进全出（不通过）', m.C2),
-      r('固定 43 / 36 / 21', m.B),
-      r('同平均仓位恒定（A 78% / 港 79%）', m.K1),
+      again('A 股、港股看条件定几成', C1, m.C1.sharpe, true),
+      again('比例不变（美 43 / A 36 / 港 21）', C1.hold, m.B.sharpe),
     ],
-    note: '余量很薄：只比同平均仓位多 0.14 个百分点；好处大半来自 2008；2020 年起少亏也少赚。',
+    note: `每年反而少赚 ${Math.abs(C1.dR).toFixed(2)} 个百分点，换来少跌；好处大半来自 2008 年。${REDONE}`,
   }
 }
 

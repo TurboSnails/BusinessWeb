@@ -101,20 +101,25 @@ describe('通过检验页', () => {
     expect(screen.getByTestId('lab-sector-table').textContent).toContain(sector.main.S1.verdict)
   })
 
-  it('每个页签按「结论与未纳入原因 → 这是什么与优点 → 回测总览 → 完整研究」排列，完整研究默认收起', () => {
+  it('每个页签先给大白话结论和成绩表，理由与完整研究默认收起；已采用的写明在方案里', () => {
     vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new Error('offline'))))
     renderAt('/invest/verified?tab=refill')
     const panel = screen.getByTestId('verified-panel-refill')
-    const order = ['verified-advice', 'verified-why', 'verified-explain', 'verified-pros', 'verified-overview', 'verified-details']
+    const order = ['verified-plain', 'verified-overview', 'verified-advice', 'verified-why', 'verified-explain', 'verified-pros', 'verified-details']
       .map(id => screen.getByTestId(id))
     for (let i = 1; i < order.length; i++) {
       expect(order[i - 1].compareDocumentPosition(order[i]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     }
-    expect(within(panel).getAllByRole('heading', { level: 2 }).slice(0, 3).map(h => h.textContent)).toEqual(['1结论与未采用原因', '2策略原理与优势', '3回测总览'])
+    expect(within(panel).getAllByRole('heading', { level: 2 }).slice(0, 4).map(h => h.textContent)).toEqual(['谷底回补 + 管理期货', '以前的成绩', '结论与未采用原因', '策略原理与优势'])
+    expect(screen.getByTestId('verified-status').textContent).toContain('在最终方案里：按月调整的部分')
+    expect(screen.getByTestId('verified-objective-groups').textContent).toContain('谷底回补 + 管理期货已放进我的分钱方案，其余 8 项没用')
+    expect((screen.getByTestId('verified-more') as HTMLDetailsElement).open).toBe(false)
+    // 成绩表用按天重算的数字，不再是只看月末的 −20.55%
     const overview = within(screen.getByTestId('verified-overview')).getAllByRole('row')
-    expect(overview).toHaveLength(6)
-    expect(overview[1].textContent).toContain('12.40%')
-    expect(overview[1].textContent).toContain('−20.55%')
+    expect(overview).toHaveLength(5)
+    expect(overview[1].textContent).toContain('12.28%')
+    expect(overview[1].textContent).toContain('−32.81%')
+    expect(overview[4].textContent).toContain('−55.25%')
     const details = screen.getByTestId('verified-details') as HTMLDetailsElement
     expect(details.open).toBe(false)
     expect(within(details).getByTestId('lab-strategy-optimize-r2')).toBeTruthy()
