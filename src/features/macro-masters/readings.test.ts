@@ -14,7 +14,11 @@ import {
   sanitizePoints,
   weeklyLastObservations,
 } from './readings'
+import { crossAssetCutoff } from './macroContext'
+import type { SeriesMap } from './readings'
 import type { ReadingKey } from './types'
+
+const pick = (s: SeriesMap | undefined): SeriesMap => ({ tenYear: s?.tenYear, hySpread: s?.hySpread, dxy: s?.dxy, wti: s?.wti })
 
 const response = (body: unknown, ok = true) =>
   ({ ok, status: ok ? 200 : 500, json: async () => body }) as Response
@@ -385,6 +389,23 @@ describe('continuousDailySegment / spxVs200dma', () => {
 })
 
 describe('loadReadings', () => {
+  it('有近期逐日值时，「近一个月变化」比到最近一天，不停在月末', async () => {
+    vi.useFakeTimers()
+    vi.setSystemTime(new Date('2026-12-24T07:00:00Z'))
+    const days = (from: string, n: number): [string, number][] => Array.from({ length: n }, (_, i) => [new Date(Date.parse(from) + i * 86_400_000).toISOString().slice(0, 10), 100 + i])
+    const one = (recent?: [string, number][]) => ({ unit: '', latest: { date: '2026-12-23', value: 106 }, history: [['2026-10-31', 100], ['2026-11-30', 104], ['2026-12-23', 106]], recent })
+    const load = async (recent?: [string, number][]) => {
+      const files = fixtureFiles()
+      const macro = files['macro-us.json'] as { series: Record<string, unknown> }
+      const market = files['us-market-data.json'] as { series: Record<string, unknown> }
+      return loadReadings(mockFetch({ ...files,
+        'us-market-data.json': { ...market, series: { ...market.series, tenYearDaily: series(days('2026-10-15', 70)), hyDaily: series(days('2026-10-15', 70)) } },
+        'macro-us.json': { ...macro, series: { ...macro.series, dxy: one(recent), wti: one(recent) } } }))
+    }
+    expect(crossAssetCutoff(pick((await load()).series))).toBe('2026-12-04')
+    expect(crossAssetCutoff(pick((await load(days('2026-10-15', 70))).series))).toBe('2026-12-23')
+  })
+
   it('为每个键产出 Reading 或 null，并计算分位/方向/过期', async () => {
     vi.useFakeTimers()
     vi.setSystemTime(new Date('2026-11-21T20:00:00Z'))

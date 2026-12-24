@@ -30,7 +30,7 @@ it.each(['us','qqq','cn','hk'] as const)('四市场的情绪、榜单与历史�
   render(<MemoryRouter><DimensionDetail board={saved} archived initial="activity" close={vi.fn()}/></MemoryRouter>)
   expect(screen.getByText(/复盘快照/)).toBeTruthy()
   expect(screen.getByRole('dialog').textContent).toContain(saved.activity![0].rows[0].name)
-  fireEvent.click(screen.getByRole('button',{name:'产业主线'}))
+  fireEvent.click(screen.getByRole('button',{name:'哪个行业强'}))
   if(market==='qqq'){
     fireEvent.click(screen.getByRole('button',{name:/FDN/}))
     fireEvent.click(screen.getByText(/查看滚动四周/))
@@ -47,7 +47,7 @@ it('旧快照缺少情绪读数时保留空状态，切换到趋势仍能看到�
   board.daily=[['2026-01-05',100],['2026-01-06',105]]
   render(<MemoryRouter><DimensionDetail board={board} archived initial="mood" close={vi.fn()}/></MemoryRouter>)
   expect(screen.getByText(/没有可供比较/)).toBeTruthy()
-  fireEvent.click(screen.getByRole('button',{name:'趋势与宽度'}))
+  fireEvent.click(screen.getByRole('button',{name:'走势好的股票多不多'}))
   expect(screen.getByText('当前读数').parentElement?.textContent).toContain('105 美元')
 })
 

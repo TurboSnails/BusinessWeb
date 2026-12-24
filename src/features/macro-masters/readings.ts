@@ -1602,12 +1602,12 @@ function buildReadings(input: {
   out.dxy = run(SOURCE_MACRO, () => fromMacro('dxy', m?.dxy, asOf, 'daily', now, {
     unit: '点',
     source: 'https://finance.yahoo.com/quote/DX-Y.NYB/',
-    note: 'ICE 美元指数；本站只存月末值和最新值',
+    note: 'ICE 美元指数；近 70 个交易日为逐日值，更早为月末值',
   }))
   out.wti = run(SOURCE_MACRO, () => fromMacro('wti', m?.wti, asOf, 'daily', now, {
     unit: '美元/桶',
     source: 'https://finance.yahoo.com/quote/CL=F/',
-    note: 'NYMEX WTI 期货主力合约；本站只存月末值和最新值',
+    note: 'NYMEX WTI 期货主力合约；近 70 个交易日为逐日值，更早为月末值',
   }))
   out.indpro6m = run(SOURCE_POSTURE, () => postureReading('indpro6m', posture, 'indpro', asOf, {
     unit: '%',
@@ -1681,9 +1681,11 @@ function macroPoints(series: SeriesData | undefined): Point[] {
   if (!series) return []
   const hist = asPointList(series.history)
   const long = asPointList(series.long)
-  if (hist.malformed || long.malformed) return []
+  const daily = asPointList(series.recent)
+  if (hist.malformed || long.malformed || daily.malformed) return []
   const latest: Point[] = series.latest && Number.isFinite(series.latest.value) ? [[series.latest.date, series.latest.value]] : []
-  return [...long.points, ...hist.points, ...latest]
+  // 排序和同日去重由 sanitizePoints 做
+  return [...long.points, ...hist.points, ...daily.points, ...latest]
 }
 
 /** 同一读数两个来源：取最新观测更晚的那一份整段历史（与 preferNewer 同序：日频文件优先） */

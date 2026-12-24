@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
 import { ChevronRight, Activity, ChartNoAxesColumn } from 'lucide-react'
 import { Dialog } from '../../components/ui/Dialog'
+import { plainStatus } from './plainStatus'
 import { age, change, deltaText, headings, number, signed, stale, staleAfter, statusOf, type Board } from './model'
 import { indices, markets } from './structure'
 import { topics } from './topics'
@@ -131,9 +132,9 @@ export function DimensionDetail({board,initial,initialIndex,close,archived=false
       {archived && <p className="dx-warning">复盘快照 · {day}。时效按保存日计算，专题链接打开最新资料。</p>}
       {r && (focus ? <div className="dx-intro" aria-live="polite">
         <b>{focus.label}</b> {describeMetric(focus,day)}
-        {kind!=='themes' && <small className="dx-intro-note">以上是单项读数。维度判断「{statusOf(r,day)}」及其依据，切回首项「{metrics[0].label}」查看。</small>}
+        {kind!=='themes' && <small className="dx-intro-note">以上是单项读数。维度判断「{plainStatus(statusOf(r,day))}」及其依据，切回首项「{metrics[0].label}」查看。</small>}
       </div> : <div className="dx-intro" aria-live="polite">
-        <b>{statusOf(r,day)}</b> {r.metrics[0] && stale(r.metrics[0],day)?'以下为历史观察。':''}{r.observation}
+        <b>{plainStatus(statusOf(r,day))}</b> {r.metrics[0] && stale(r.metrics[0],day)?'以下为历史观察。':''}{r.observation}
       </div>)}
       {kind==='activity' ? <ActivityLists board={board}/> : leaders ?
         <Leaders metrics={metrics} day={day} select={setIndex}/> :

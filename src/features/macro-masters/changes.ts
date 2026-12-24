@@ -180,7 +180,7 @@ function compare(kind: ChangeKind, points: Point[] | undefined, current: Obs, re
   const before = onOrBefore(points, ref)
   if (!before) return '—'
   if (before[0] === current[0]) return '无新数据'
-  // 日频 / 周频序列：对比日附近没有观测（如美元指数、WTI 本站只存月末值）就不硬比
+  // 日频 / 周频序列：对比日附近没有观测（如只有月末值的序列）就不硬比
   if (gapDays !== undefined && (Date.parse(ref) - Date.parse(before[0])) / DAY > gapDays) return '—'
   return deltaText(kind, before[1], current[1], unit)
 }

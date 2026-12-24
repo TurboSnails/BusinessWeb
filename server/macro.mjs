@@ -212,6 +212,10 @@ export async function fetchCboePutCallDay(date) {
   return parseCboeDaily(await res.text())
 }
 
+/** 除月末值外，再留最近 70 个交易日的逐日值，给「近一个月变化」用 */
+export function packDaily(rows, meta) {
+  return { ...packLong(rows, meta), recent: rows.slice(-70) }
+}
 export function packPutCall(rows) {
   const unique = new Map()
   for (const [date, value] of rows) if (isCalendarDate(date) && Number.isFinite(value) && value >= 0) unique.set(date, [date, value])
@@ -411,10 +415,10 @@ export async function buildSnapshots(previous = null) {
     ccDelinq: async () => pack(await series('DRCCLACBS'), { fred: 'DRCCLACBS', unit: '%', note: '商业银行信用卡贷款逾期率（季调）' }),
     tenYear: async () => pack(await series('DGS10'), { fred: 'DGS10', unit: '%' }),
     saving: async () => pack(await series('PSAVERT'), { fred: 'PSAVERT', unit: '%' }),
-    dxy: async () => packLong(await yahooDaily('DX-Y.NYB'), { source: '雅虎财经 DX-Y.NYB', unit: '', note: 'ICE 美元指数（对一篮子主要货币）' }),
+    dxy: async () => packDaily(await yahooDaily('DX-Y.NYB'), { source: '雅虎财经 DX-Y.NYB', unit: '', note: 'ICE 美元指数（对一篮子主要货币）' }),
     gold: async () => packLong(await yahooDaily('GC%3DF'), { source: '雅虎财经 GC=F', unit: '美元', note: 'COMEX 黄金期货主力合约，美元/盎司' }),
     silver: async () => packLong(await yahooDaily('SI%3DF'), { source: '雅虎财经 SI=F', unit: '美元', note: 'COMEX 白银期货主力合约，美元/盎司' }),
-    wti: async () => packLong(await yahooDaily('CL%3DF'), { source: '雅虎财经 CL=F', unit: '美元', note: 'NYMEX WTI 原油期货主力合约，美元/桶' }),
+    wti: async () => packDaily(await yahooDaily('CL%3DF'), { source: '雅虎财经 CL=F', unit: '美元', note: 'NYMEX WTI 原油期货主力合约，美元/桶' }),
     kre: async () => {
       const [kre, spy] = await Promise.all([yahooWeekly('KRE'), yahooWeekly('SPY')])
       // 走势：每周往回算的连续跑输周数
@@ -475,6 +479,8 @@ export async function buildSnapshots(previous = null) {
       return pack(appendAfter(rows, extra), { fred: 'DEXHKUS', unit: '', note })
     },
     fed: async () => pack(await series('FEDFUNDS'), { fred: 'FEDFUNDS', unit: '%' }),
+    // 有效利率是整月平均、次月才出，加息后一个多月都看不出来；目标区间上限当天就变
+    fedTarget: async () => pack(await series('DFEDTARU'), { fred: 'DFEDTARU', unit: '%', note: '美联储目标区间上限，决议次日生效' }),
     south: async () => {
       const [sh, sz] = await Promise.all([southbound('002'), southbound('004')])
       return pack(rollingSum(addByDate(sh, sz), 20), { source: '东方财富（沪深交易所港股通）', unit: '亿元', note: '近 20 个交易日南向净买入合计（人民币）' })

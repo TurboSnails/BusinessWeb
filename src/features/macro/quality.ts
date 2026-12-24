@@ -66,7 +66,7 @@ const HK: Record<HkKey, Rule> = {
   hsiDd: { maxAge: 14, range: [0, 90] },
   hsi12m: { maxAge: 14, range: [-80, 200] },
   hkd: { maxAge: 10, range: [7.6, 8] },
-  fed: { maxAge: 95, range: [0, 12] },
+  fedTarget: { maxAge: 10, range: [0, 12] },
   south: { maxAge: 10, range: [-3000, 3000] },
 }
 

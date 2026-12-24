@@ -125,6 +125,8 @@ export interface SeriesData {
   history: [string, number][]
   /** 全部月度历史（只有杠杆类指标有），用于长历史图和历史分位 */
   long?: [string, number][]
+  /** 最近 70 个交易日的逐日值（只有美元指数、WTI 有） */
+  recent?: [string, number][]
   /** 仅实时刷新时有：true = 这次刚拉到；false = 这次没拉到，沿用旧值 */
   live?: boolean
 }

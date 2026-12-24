@@ -15,8 +15,8 @@ import { prices, themes, trend, object } from './structure'
 import type { Datasets, Dimension, Market, Metric, Point, Reading } from './types'
 
 export const headings: Record<Dimension, string> = {
-  valuation: '估值水平', macro: '宏观周期', liquidity: '资金与杠杆',
-  earnings: '盈利景气', trend: '趋势与宽度', themes: '产业主线',
+  valuation: '贵不贵', macro: '经济好不好', liquidity: '市场上的钱',
+  earnings: '公司赚不赚钱', trend: '走势好的股票多不多', themes: '哪个行业强',
 }
 export const order = Object.keys(headings) as Dimension[]
 export const regions: Market[] = ['us', 'qqq', 'cn', 'hk']

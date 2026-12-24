@@ -527,7 +527,10 @@ function hkValuation(data: Datasets): Reading {
 
 function hkMacro(data: Datasets): Reading {
   const macro = dataset(data, 'macro-hk')
-  const fedSeries = seriesBlock(macro, 'fed')
+  // 先用目标区间上限：决议次日就变。月均的有效利率次月才出，12 月加了息，月底还会显示「没变」
+  const target = seriesBlock(macro, 'fedTarget')
+  const useTarget = historyAll(target).length > 0
+  const fedSeries = useTarget ? target : seriesBlock(macro, 'fed')
   const fedAll = historyAll(fedSeries)
   const fed = latest(fedAll)
   if (!fed) {
@@ -546,14 +549,14 @@ function hkMacro(data: Datasets): Reading {
       : '外部利率平稳'
   const metrics: Metric[] = []
   const fedM = metric({
-    label: '联邦基金利率（外部）',
+    label: useTarget ? '美联储利率上限（外部）' : '联邦基金利率（外部）',
     unit: typeof fedSeries?.unit === 'string' && fedSeries.unit ? fedSeries.unit : '%',
     points: fedAll,
     source: 'FRED',
-    url: 'https://fred.stlouisfed.org/series/FEDFUNDS',
+    url: 'https://fred.stlouisfed.org/series/' + (useTarget ? 'DFEDTARU' : 'FEDFUNDS'),
     frequency: '月',
-    maxAge: RATE_MAX_AGE,
-    note: '美国联邦基金利率。港元联系汇率下的外部利率环境，非香港本地经济读数。',
+    maxAge: useTarget ? 14 : RATE_MAX_AGE,
+    note: (useTarget ? '美联储目标区间上限，每月取最后一天。' : '美国联邦基金利率。') + '港元联系汇率下的外部利率环境，非香港本地经济读数。',
   })
   if (fedM) metrics.push(fedM)
 
@@ -584,7 +587,7 @@ function hkMacro(data: Datasets): Reading {
   return reading(
     'macro',
     state,
-    `外部联邦基金利率 ${fed[1].toFixed(2)}%（${fed[0]}）${prev ? `，前值 ${prev[1].toFixed(2)}%` : ''}。这项指标只反映港股面对的外部利率环境。`,
+    `${useTarget ? '美联储利率上限' : '外部联邦基金利率'} ${fed[1].toFixed(2)}%（${fed[0]}）${prev ? `，前值 ${prev[1].toFixed(2)}%` : ''}。这项指标只反映港股面对的外部利率环境。`,
     '若FOMC再次降息或加息，按新的外部利率水平改判。本地景气需另看香港数据。',
     metrics,
   )

@@ -123,6 +123,14 @@ describe('asiaReadings with real public/data', () => {
     expect(earnings.metrics[0]?.label).toContain('盈利同比')
   })
 
+  it('加息后按目标区间上限说在升；只有月均利率时才退回月均', () => {
+    const fed = { unit: '%', history: [['2026-10-01', 3.88], ['2026-11-01', 3.88]] }
+    const fedTarget = { unit: '%', history: [['2026-11-30', 4], ['2026-12-23', 4.25]] }
+    const at = (series: object) => asiaReadings('hk', { 'macro-hk': { series } }).find(r => r.id === 'macro')!
+    expect(at({ fed, fedTarget })).toMatchObject({ state: '外部利率抬升', observation: expect.stringContaining('美联储利率上限 4.25%（2026-12-23），前值 4.00%') })
+    expect(at({ fed })).toMatchObject({ state: '外部利率平稳', observation: expect.stringContaining('外部联邦基金利率 3.88%') })
+  })
+
   it('hk frames Fed as external and southbound as HKD complete months', () => {
     const readings = asiaReadings('hk', data)
     expect(readings.map(r => r.id)).toEqual([...IDS])

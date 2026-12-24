@@ -244,9 +244,9 @@ const ASSETS: Array<{ key: SeriesKey; label: string; kind: AssetKind; riskOnWhen
   { key: 'spx', label: '标普 500', kind: 'pct', riskOnWhen: 'up', band: 1 },
   { key: 'hySpread', label: '高收益债利差', kind: 'bp', riskOnWhen: 'down', band: 10 },
   { key: 'tenYear', label: '10 年美债收益率', kind: 'yield', riskOnWhen: 'up', band: 0.05, caveat: '收益率上行也可能来自通胀或期限溢价，不一定是增长乐观。' },
-  { key: 'dxy', label: '美元指数', kind: 'pct', riskOnWhen: 'down', band: 0.5, caveat: '本站只存月末值和最新值，月中只能对比到月末。' },
+  { key: 'dxy', label: '美元指数', kind: 'pct', riskOnWhen: 'down', band: 0.5 },
   { key: 'copperGold', label: '铜金比', kind: 'pct', riskOnWhen: 'up', band: 2, caveat: '连续合约换月、2025 年起 COMEX 铜的关税溢价会扭曲这个比值。' },
-  { key: 'wti', label: 'WTI 原油', kind: 'pct', riskOnWhen: 'up', band: 3, caveat: '减产、地缘冲突等供给冲击会让油价与需求脱钩；本站只存月末值和最新值。' },
+  { key: 'wti', label: 'WTI 原油', kind: 'pct', riskOnWhen: 'up', band: 3, caveat: '减产、地缘冲突等供给冲击会让油价与需求脱钩。' },
 ]
 
 const PAIR_TOLERANCE_DAYS = 4

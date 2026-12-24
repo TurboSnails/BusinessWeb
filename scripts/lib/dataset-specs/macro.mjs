@@ -16,7 +16,7 @@ const seriesOf = body => Object.entries(isRecord(body?.series) ? body.series : {
 
 /** 每个序列的单位（空单位不写） */
 const seriesUnits = (body, fields) => Object.fromEntries(seriesOf(body).flatMap(([key, s]) =>
-  typeof s.unit === 'string' && s.unit ? fields.map(f => [`series.${key}.${f}`, s.unit]) : []))
+  typeof s.unit === 'string' && s.unit ? [...fields, ...(s.recent ? ['recent[][1]'] : [])].map(f => [`series.${key}.${f}`, s.unit]) : []))
 
 // ---------------------------------------------------------------- 宏观快照 macro-{us,cn,hk}
 

@@ -28,7 +28,7 @@ const fpe = (subject: string): Guide => ({
   what: `${subject}股价 ÷ 分析师预计的未来 12 个月每股盈利，数字越大越贵。`,
   high: 'defense', bands: [12, 15, 19, 23], preferBands: true,
   highText: '估值偏贵，未来几年的回报空间相对有限，追高要谨慎。',
-  lowText: '估值不贵，长期买入的性价比较好。',
+  lowText: '按分析师预计的利润算不贵。预计常常落空，别只看这一项就买。',
 })
 const growth = (subject: string): Guide => ({
   what: `${subject}，正数越大说明公司赚钱越快。`,

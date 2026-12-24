@@ -1,15 +1,16 @@
 import { isCalendarDate } from '../../utils/datasetEnvelope'
 import { confirmedOfficialMonth } from '../combined-strategy/freshness'
-import { nyClock, price, signedPct, type QqqRiskState } from '../combined-strategy/qqqRisk'
+import { nyClock, price, type QqqRiskState } from '../combined-strategy/qqqRisk'
 import { HEAT_LABEL, TIER_EQUITY_SHARE, TIER_LABEL } from '../combined-strategy/labels'
 import type { CombinedStrategyFile } from '../combined-strategy/types'
 import { number, stale, statusOf, type Board } from './model'
 import type { PostureSnapshot } from './posture'
+import { plainStatus } from './plainStatus'
 import type { Reading } from './types'
 
 export type Tone = 'risk' | 'watch' | 'support' | 'neutral' | 'unknown'
 export const toneNames: Record<Tone, string> = {
-  risk: '风险预警', watch: '需关注', support: '有利因素', neutral: '中性观察', unknown: '数据不足',
+  risk: '风险预警', watch: '需关注', support: '好消息', neutral: '一般', unknown: '数据不足',
 }
 
 // 按指标的实际含义着色。融资增长、资金净多和行业相对领先都不等于买入信号。
@@ -36,7 +37,7 @@ export function signalOf(r: Reading, board: Board) {
   }
   const last = metric?.points.at(-1)
   const tone = tones[status] ?? 'neutral'
-  return { status, tone, metric, last }
+  return { status, word: plainStatus(status), tone, metric, last }
 }
 
 /** QQQ 回撤提醒读不到或过期时的说明；正常与加载中为 null */
@@ -53,16 +54,16 @@ export function marketFocus(board: Board) {
   const alert = signals.find(s => s.tone === 'risk') ?? signals.find(s => s.tone === 'watch')
   const breadth = signals.find(s => s.id === 'trend' && s.status === '宽度过半')
   const focus = alert ?? breadth
-  if (!focus?.last) return { tone: 'unknown' as const, fact: '关键读数不足', action: '先补齐市场宽度与估值，再评估新增投资。' }
+  if (!focus?.last) return { tone: 'unknown' as const, fact: '有几项数据还没到', action: '等数据到齐再看，先不用做什么。' }
   const { status, tone, metric, last } = focus
-  const fact = (focus.id === 'trend' ? '站上 200 日线' : metric.label) + ' ' + number(last[1]) + metric.unit
+  const fact = focus.id === 'trend' ? number(last[1]) + metric.unit + ' 的股票，价格高过自己近 200 天的平均价' : metric.label.replace('（外部）', '') + ' ' + number(last[1]) + metric.unit
   const actions = {
-    trend: status === '宽度未过半' ? '未过半，检查持仓集中度。占比超过 50% 时再复核。' : '宽度过半，结合盈利和估值核对持仓集中度。',
-    macro: '先检查组合对经济和利率变化的敏感度，复核现金需求。',
-    earnings: '检查重仓公司的盈利下修风险，重新核对估值假设。',
-    liquidity: '检查融资和流动性风险，避免依赖杠杆加仓。',
-    valuation: '复核盈利假设和安全边际，避免只凭短期涨幅追高。',
-    themes: '检查行业集中度和持仓重合度。',
+    trend: status === '宽度未过半' ? '走势好的只是少数公司，先别追高。过了 50% 再看。' : '不是只靠几家大公司在涨。不用做什么。',
+    macro: status === '外部利率抬升' ? '美国加息时，港股会有压力。先别急着加。' : '先看看手里的现金够不够用。',
+    earnings: '看看自己买得最多的几家公司，赚的钱有没有变少。',
+    liquidity: '不要借钱买股票。',
+    valuation: '别因为最近涨得多就去追。',
+    themes: '看看自己的股票是不是都挤在一个行业。',
   }
   return { tone, fact, action: actions[focus.id], date: last[0], dimension: focus.id, index: focus.index }
 }
@@ -70,18 +71,18 @@ export function marketFocus(board: Board) {
 /** 每日页的一行：QQQ 回撤提醒触发时排在六维读数之前，其余沿用 marketFocus */
 export function dailyFocus(board: Board, qqq?: QqqRiskState | null) {
   const found = marketFocus(board)
-  // 状态已单独成列，说明里不再重复；负号与全站一致
-  const focus = { ...found, fact: found.fact.replace(' -', ' −'), action: found.action.replace(/^(宽度过半|未过半)，/, '') }
+  // 负号与全站一致
+  const focus = { ...found, fact: found.fact.replace(' -', ' −') }
   const reading = board.readings.find(r => r.id === focus.dimension)
-  const state = reading ? signalOf(reading, board).status : toneNames[focus.tone]
+  const state = reading ? signalOf(reading, board).word : toneNames[focus.tone]
   if (board.market !== 'qqq') return { ...focus, state, note: null }
   if (qqq?.status !== 'ready' || !qqq.reading.triggered) return { ...focus, state, note: qqqRiskNote(qqq) }
   const { close, dev200, drawdown, date } = qqq.reading
-  const other = focus.tone === 'risk' || focus.tone === 'watch' ? `另需关注：${state}。` : ''
+  const other = focus.tone === 'risk' || focus.tone === 'watch' ? `还有一条：${state}。` : ''
   return {
-    tone: 'risk' as const, state: '回撤提醒', note: null, date,
-    fact: `收盘 ${price(close)}，比 200 日线低 ${(Math.abs(dev200) * 100).toFixed(1)}%`,
-    action: `距近一年最高收盘 ${signedPct(drawdown)}。辅助观察，不改仓位。${other}`,
+    tone: 'risk' as const, state: '跌得有点多', note: null, date,
+    fact: `收盘 ${price(close)}，比近 200 天的平均价低 ${(Math.abs(dev200) * 100).toFixed(1)}%`,
+    action: `比一年里最高时低 ${(Math.abs(drawdown) * 100).toFixed(1)}%。只是提醒，不用改股票比例。${other}`,
   }
 }
 

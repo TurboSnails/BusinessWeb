@@ -30,8 +30,8 @@ function GlobalTable({ boards }: {boards: Board[]}) {
       {boards.map(b => <th key={b.market} scope="col"><Link to={deskUrl(b.market)}>{markets[b.market]} ↗</Link><small>{indices[b.market]}</small></th>)}
     </tr></thead><tbody>{order.map((id, i) => <tr key={id}><th scope="row">{headings[id]}</th>
       {boards.map(b => {
-        const { status, tone, metric: m, last: v } = signalOf(b.readings[i], b)
-        return <td key={b.market} data-tone={tone}><Link to={topics(b.market)[id].to} aria-label={markets[b.market]+headings[id]+'专题'}><Signal tone={tone}>{status}</Signal>{v && <><small>{m.label}</small><b>{number(v[1])}{m.unit}</b><small>{v[0]}</small></>}</Link></td>
+        const { word, tone, metric: m, last: v } = signalOf(b.readings[i], b)
+        return <td key={b.market} data-tone={tone}><Link to={topics(b.market)[id].to} aria-label={markets[b.market]+headings[id]+'专题'}><Signal tone={tone}>{word}</Signal>{v && <><small>{m.label}</small><b>{number(v[1])}{m.unit}</b><small>{v[0]}</small></>}</Link></td>
       })}
     </tr>)}</tbody></table></div>
   </section>

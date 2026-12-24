@@ -6,6 +6,9 @@ const MAX_POINTS = 120
 const MIN_PE_SAMPLE = 24
 const PE_HIGH = 0.8
 const PE_LOW = 0.2
+/** 和指数估值页最上面的卡片同一条线：按十年平均利润算，过去十年里七成时候都没现在贵就算偏贵 */
+const CAPE_HIGH = 0.7
+const CAPE_LOW = 0.3
 const SAHM_TRIGGER = 0.5
 /** 几类官方数据发布得慢，按正常发布间隔算过期；写死 62 / 145 天会把「还没到发布日」误报成待更新。 */
 /** FactSet 周报逢感恩节停一期，间隔 14 天，再留 2 天采集 */
@@ -314,9 +317,15 @@ function valuationReading(us: Record<string, unknown> | null): Reading {
   }
 
   let state: string
+  let capeNote = ''
   if (pct >= PE_HIGH) state = '估值偏高'
   else if (pct <= PE_LOW) state = '估值偏低'
-  else state = '估值中性'
+  else {
+    // 利润冲高的年份，只看最近一年的市盈率会显得一般；再看一眼十年平均利润的算法，免得和指数估值页说反
+    const capeRank = cape ? samplePercentile(lastMonths(parsePoints(seriesOf(us, 'shillerCape')?.history, Infinity), 120)) : null
+    capeNote = capeRank === null || !lastOf(cape) ? '' : `按十年平均利润算（CAPE）${lastOf(cape)![1].toFixed(1)}倍，近十年分位约${Math.round(capeRank * 100)}%`
+    state = capeRank !== null && capeRank >= CAPE_HIGH ? '估值略高' : capeRank !== null && capeRank <= CAPE_LOW ? '估值略低' : '估值中性'
+  }
 
   const pctPct = Math.round(pct * 100)
   return {
@@ -326,6 +335,7 @@ function valuationReading(us: Record<string, unknown> | null): Reading {
       `标普500实际PE ${peVal.toFixed(2)}倍（${peLast[0]}）`,
       `近${n}点有效样本（${ym(from)}至${ym(toDate)}）分位约${pctPct}%`,
       `标准为分位≥${Math.round(PE_HIGH * 100)}%偏高、≤${Math.round(PE_LOW * 100)}%偏低、其余中性`,
+      capeNote,
       longPart,
       fpePart,
     ]),

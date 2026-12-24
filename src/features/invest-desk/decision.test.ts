@@ -1,3 +1,4 @@
+import { plainStatus } from './plainStatus'
 import { describe, expect, it } from 'vitest'
 import { combinedStrategyFixture } from '../combined-strategy/fixture'
 import { dailyFocus, marketFocus, officialPlan, signalOf } from './decision'
@@ -69,21 +70,21 @@ describe('QQQ 回撤提醒进入每日页', () => {
 
   it('触发时排在「宽度过半」之前，并写明不改仓位', () => {
     const focus = dailyFocus(qqqBoard, { status: 'ready', reading: qqqReading })
-    expect(focus).toMatchObject({ tone: 'risk', state: '回撤提醒', date: '2026-12-17' })
-    expect(focus.fact).toBe('收盘 641.20，比 200 日线低 2.8%')
-    expect(focus.action).toContain('辅助观察，不改仓位')
+    expect(focus).toMatchObject({ tone: 'risk', state: '跌得有点多', date: '2026-12-17' })
+    expect(focus.fact).toBe('收盘 641.20，比近 200 天的平均价低 2.8%')
+    expect(focus.action).toContain('比一年里最高时低 10.9%。只是提醒，不用改股票比例')
     const warned = { ...qqqBoard, readings: [breadth, { ...reading('盈利下行'), id: 'earnings' as const }] }
-    expect(dailyFocus(warned, { status: 'ready', reading: qqqReading }).action).toContain('另需关注：盈利下行')
+    expect(dailyFocus(warned, { status: 'ready', reading: qqqReading }).action).toContain('还有一条：赚的钱在变少')
   })
   it('未触发沿用六维读数；过期、读取失败说明暂不判断', () => {
-    expect(dailyFocus(qqqBoard, { status: 'ready', reading: { ...qqqReading, triggered: false } })).toMatchObject({ state: '宽度过半', note: null })
+    expect(dailyFocus(qqqBoard, { status: 'ready', reading: { ...qqqReading, triggered: false } })).toMatchObject({ state: '一半以上走势好', note: null })
     const old = dailyFocus(qqqBoard, { status: 'stale', date: '2026-12-01', ageDays: 17 })
-    expect(old.state).toBe('宽度过半')
+    expect(old.state).toBe('一半以上走势好')
     expect(old.note).toContain('2026-12-01')
     expect(dailyFocus(qqqBoard, { status: 'error', message: 'x' }).note).toContain('暂不判断')
   })
   it('只影响 QQQ 一行', () => {
-    expect(dailyFocus({ ...qqqBoard, market: 'us' }, { status: 'ready', reading: qqqReading }).state).toBe('宽度过半')
+    expect(dailyFocus({ ...qqqBoard, market: 'us' }, { status: 'ready', reading: qqqReading }).state).toBe('一半以上走势好')
   })
 })
 
@@ -96,4 +97,11 @@ it('跨年夜收盘后已发布并对齐的定档，在 1 月 1 日仍有效', (
     official: { month: '2026-12', tier: 'neutral' as const, previousTier: 'lean-offense' as const } } }
   const yearEnd = { ...posture, date: '2026-12-31', lastOfficial: { date: '2026-12-31', final: 'neutral' as const } }
   expect(officialPlan(january, yearEnd, '2027-01-01', 100)?.target).toBe(70)
+})
+
+it('状态换成大白话只影响显示：每个写得出的状态都有说法，着色仍按原状态', () => {
+  for (const s of ['估值中性', '萨姆规则未触发', '融资同比增加', '同比为正', '宽度过半', '南向净流入', '外部利率平稳', '科技跑赢', '超预期参半', '杠杆净空']) expect(plainStatus(s)).not.toBe(s)
+  expect(plainStatus('医疗保健参与度最高')).toBe('医疗保健走势好的最多')
+  expect(plainStatus('待更新')).toBe('待更新')
+  expect(signalOf(reading('估值偏高'), board)).toMatchObject({ status: '估值偏高', word: '偏贵', tone: 'watch' })
 })

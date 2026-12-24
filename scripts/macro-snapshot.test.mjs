@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { drawdown, monthly, parseCsv, subtract, underperformStreak, yoy } from '../server/macro.mjs'
+import { drawdown, monthly, packDaily, parseCsv, subtract, underperformStreak, yoy } from '../server/macro.mjs'
 import { refreshUsLong, spliceEarlyMarginGdp } from './macro-snapshot.mjs'
 
 test('解析 FRED CSV，跳过缺失值', () => {
@@ -9,6 +9,13 @@ test('解析 FRED CSV，跳过缺失值', () => {
 
 test('日度数据按月取最后一个观测', () => {
   assert.deepEqual(monthly([['2026-01-05', 1], ['2026-01-30', 2], ['2026-02-02', 3]]), [['2026-01-30', 2], ['2026-02-02', 3]])
+})
+
+test('美元指数和油价除月末值外，再留最近 70 个交易日的逐日值', () => {
+  const rows = Array.from({ length: 100 }, (_, i) => [new Date(Date.UTC(2026, 0, 1 + i)).toISOString().slice(0, 10), i])
+  const { history, long, recent, latest } = packDaily(rows, { unit: '' })
+  assert.deepEqual([history.length, long.length, recent.length], [4, 4, 70])
+  assert.deepEqual([recent[0][1], recent.at(-1)], [30, [latest.date, latest.value]])
 })
 
 test('同比按 12 个月前同月计算，缺基期的月份不输出', () => {

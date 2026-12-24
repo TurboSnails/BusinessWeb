@@ -26,7 +26,7 @@ function Markets({loading,rows,signals}:DailyMarkets) {
           <ChevronRight className="rf-chevron" size={16} aria-hidden="true"/>
         </Link></li>)}
       </ul>}
-    <p className="rf-row rf-sub">沿用仪表盘的六维读数，每个市场列出优先复核的一项，QQQ 另看 200 日线回撤提醒。日期为该指标的观测日，市场提示不改变正式仓位。{!!signals?.length && '红点是市场风险提醒，供复核时参考，不计入上方要处理的事。'}</p>
+    <p className="rf-row rf-sub">每个市场只挑一条最该看的。日期是这个数的日期。这些都不会改变股票比例。{!!signals?.length && '红点只是提醒，不是今天要做的事。'}</p>
   </section>
 }
 

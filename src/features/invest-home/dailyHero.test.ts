@@ -105,7 +105,7 @@ describe('市场红色提醒与「不用盯盘」', () => {
     const hero = run([], rules({ signals: ['QQQ 回撤提醒'] }))
     expect(hero.state).toBe('clear')
     expect(hero.title).toBe('今天没有需要处理的事。')
-    expect(hero.body.join('')).toContain('QQQ 回撤提醒。属辅助观察，不改仓位，也不列为待办')
+    expect(hero.body.join('')).toContain('QQQ 回撤提醒。只是提醒，不用做什么，也不用改股票比例')
   })
   it('市场读数还没到或读不到：不说不用盯盘', () => {
     expect(run([], rules({ signals: null })).title).toBe('今天没有需要处理的事。')

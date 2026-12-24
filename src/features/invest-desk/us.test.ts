@@ -124,10 +124,21 @@ describe('usReadings · 真实夹具', () => {
     expect(v.observation).toMatch(/≥80%偏高/)
     expect(v.observation).toMatch(/≤20%偏低/)
     expect(v.observation + v.counter).not.toMatch(/20倍|25倍/)
-    expect(['估值偏高', '估值偏低', '估值中性', '仅报读数']).toContain(v.state)
     const rank = samplePercentile(v.metrics[0]!.points)!
-    expect(v.state).toBe(rank >= .8 ? '估值偏高' : rank <= .2 ? '估值偏低' : '估值中性')
+    const cape = samplePercentile(v.metrics[4]!.points.slice(-120))!
+    expect(v.state).toBe(rank >= .8 ? '估值偏高' : rank <= .2 ? '估值偏低' : cape >= .7 ? '估值略高' : cape <= .3 ? '估值略低' : '估值中性')
     expect(v.to).toBe('/invest/index-valuation')
+  })
+
+  it('最近一年的市盈率看着一般、按十年利润算偏贵时，说有点贵，不和指数估值页说反', () => {
+    const months = Array.from({ length: 120 }, (_, i) => `${2017 + Math.floor(i / 12)}-${String(i % 12 + 1).padStart(2, '0')}-01`)
+    const at = (cape: (i: number) => number) => {
+      const series = (f: (i: number) => number) => ({ unit: '倍', frequency: '月频', history: months.map((d, i) => [d, f(i)]) })
+      return byId(usReadings({ 'us-market-data': { series: { spxPe: series(i => i === 119 ? 25 : i % 2 ? 20 : 30), shillerCape: series(cape) } } }), 'valuation')
+    }
+    expect(at(i => 20 + i)).toMatchObject({ state: '估值略高', observation: expect.stringContaining('近十年分位约100%') })
+    expect(at(i => 200 - i).state).toBe('估值略低')
+    expect(at(i => i === 119 ? 25 : i % 2 ? 20 : 30).state).toBe('估值中性')
   })
 
   it('市盈率来源连不上、只剩月中临时值时，两周后就标待更新，不再说贵不贵', () => {

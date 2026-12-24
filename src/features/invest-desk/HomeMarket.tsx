@@ -183,10 +183,10 @@ function MarketReadings({ board, open }: { board: Board; open: (key: DetailKey) 
       })}
     </div>
     <div className="hm-columns rf-sub" aria-hidden="true">
-      <span>维度与指标</span><span>近期走势</span><span>最新读数</span><span>信号状态</span><span>数据日期</span><span>专题</span>
+      <span>看什么</span><span>近期走势</span><span>最新的数</span><span>现在怎样</span><span>数据日期</span><span>专题</span>
     </div>
     <ul className="hm-grid" aria-label={tabName[board.market] + '六维读数 · ' + indices[board.market]}>
-      {visible.map(({ id, status, tone, metric: m, last }) =>
+      {visible.map(({ id, word, tone, metric: m, last }) =>
         <li key={id} data-tone={tone}>
           <button type="button" aria-haspopup="dialog" aria-label={'查看'+headings[id]+'详情'}
             aria-describedby={'hm-reading-' + id} onClick={() => open(id)}>
@@ -194,7 +194,7 @@ function MarketReadings({ board, open }: { board: Board; open: (key: DetailKey) 
               <span className="hm-label"><b>{headings[id]}</b>{last && <small className="rf-sub">{m.label}</small>}</span>
               <span className="hm-trend">{last && <ReadingTrend metric={m} />}</span>
               <span className="hm-value">{last ? <><strong>{number(last[1]).replace('-', '−')}</strong><span className="rf-sub">{m.unit}</span></> : <span className="rf-sub">暂无读数</span>}</span>
-              <span className="hm-status"><span className="hm-state"><Dot tone={tone} />{status}</span>
+              <span className="hm-status"><span className="hm-state"><Dot tone={tone} />{word}</span>
                 {last && tone !== 'unknown' && change(m,board.day) && <small className="rf-sub">{deltaText(m,board.day)}</small>}</span>
               {last && <time className="rf-sub">{last[0]}</time>}
             </span>

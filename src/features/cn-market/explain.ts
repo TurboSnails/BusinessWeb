@@ -4,7 +4,7 @@ const pe = (subject: string): Guide => ({
   what: `${subject}的股价 ÷ 过去 12 个月盈利（滚动市盈率），和它自己近 10 年的历史比较。`,
   high: 'defense',
   highText: '比过去 10 年大部分时间都贵，继续上涨需要盈利跟上，追高要谨慎。',
-  lowText: '比过去 10 年大部分时间都便宜，长期买入的性价比较好。',
+  lowText: '比过去 10 年大部分时间都便宜。便宜不等于马上会涨。',
 })
 const contrarianHeat = (what: string, bands: Guide['bands'], highText: string, lowText: string): Guide => ({ what, high: 'defense', contrarian: true, bands, preferBands: true, highText, lowText })
 const nominal = (what: string): Guide => ({

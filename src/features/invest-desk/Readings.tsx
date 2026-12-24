@@ -73,7 +73,7 @@ export function Readings({ board, previous, archived, children }: { children?: R
   const visible = active ? signals.filter(s => s.tone === active) : signals
   return <>
     <div className="idk-row idk-caption">
-      <h2>六维观察</h2>
+      <h2>从六个方面看</h2>
       <div className="idk-key" role="group" aria-label="按信号筛选观察维度">
         <button type="button" aria-pressed={!active} onClick={() => setFilter(undefined)}>全部 <b>{signals.length}</b></button>
         {(Object.keys(toneNames) as Tone[]).map(tone => {
@@ -85,7 +85,7 @@ export function Readings({ board, previous, archived, children }: { children?: R
         })}
       </div>
     </div>
-    <div className="idk-grid">{visible.map(({ reading: r, status, tone, metric: m, last }) => {
+    <div className="idk-grid">{visible.map(({ reading: r, word, tone, metric: m, last }) => {
       const Icon = icons[r.id]
       const old = previous?.readings.find(x => x.id === r.id)?.metrics.find(item => item.label === m?.label)
       const oldPoint = old?.points.at(-1)
@@ -94,7 +94,7 @@ export function Readings({ board, previous, archived, children }: { children?: R
       return <article key={r.id} className="idk-tile" data-tone={tone}>
         <button type="button" className="idk-topic" aria-haspopup="dialog" onClick={()=>open(r.id)} aria-label={'查看'+headings[r.id]+'详情'}>
         <span className="idk-row idk-tile-head"><b><Icon size={17} aria-hidden="true"/>{headings[r.id]}</b>
-          <Signal tone={tone}>{status}</Signal></span>
+          <Signal tone={tone}>{word}</Signal></span>
         {m && last ? <>
           <span className="idk-label">{m.label}</span>
           <span className="idk-row"><strong>{number(last[1])}<small>{m.unit}</small></strong>{rolling && rolling[0] === last[0] ? <small>滚动 PE {number(rolling[1])} 倍</small> : <Line points={m.points.slice(-40)}/>}</span>

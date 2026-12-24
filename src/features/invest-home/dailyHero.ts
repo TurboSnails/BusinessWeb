@@ -135,7 +135,7 @@ export function dailyHero({ tasks, checking, nextReview, rules }: {
   const title = verdict.text.slice(0, cut)
   const next = verdict.text.slice(cut)
   const alerts = rules?.signals?.length
-    ? `市场有红色提醒：${rules.signals.join('、')}。属辅助观察，不改仓位，也不列为待办，详见下方「各市场先看什么」。` : ''
+    ? `市场有红色提醒：${rules.signals.join('、')}。只是提醒，不用做什么，也不用改股票比例。想看就看下面「各市场先看什么」。` : ''
   const offset = tasks.find(t => t.kind === 'offset')
   if (offset && monthEnd?.status === 'steady' && monthEnd.offset) return build({
     state: 'clear', lead: title + next, title: OFFSET_TITLE, body: ['比例不用改，今天什么都不用做。', alerts].filter(Boolean), why: [monthEnd.offset], line: monthEnd.line ?? null, link: null,

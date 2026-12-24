@@ -1,6 +1,7 @@
 import { MASTER_VIEWS, type MastersView } from './MacroMasters.data'
 import React, { Suspense, lazy, useMemo } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
+import PlainCard from '../components/PlainCard'
 import { Page, PageTabs } from '../components/ui'
 import { buildChanges, useMastersHistory } from '../features/macro-masters/changes'
 import { buildCycleView } from '../features/macro-masters/cycleView'
@@ -13,6 +14,7 @@ import { OverviewJumpProvider } from '../features/macro-masters/OverviewJump'
 import OverviewMasters from '../features/macro-masters/OverviewMasters'
 import OverviewNav from '../features/macro-masters/OverviewNav'
 import OverviewNow from '../features/macro-masters/OverviewNow'
+import { mastersPlain } from '../features/macro-masters/plain'
 import SummaryCard from '../features/macro-posture/composite/SummaryCard'
 import { useReadings } from '../features/macro-masters/readings'
 import TopMasters from './TopMasters'
@@ -24,7 +26,7 @@ export const MACRO_MASTERS_FOOTER =
   '整理自公开访谈、演讲与书信，原话注明出处；各人观点会变，读数只是本站数据的映射，不代表他们本人的判断，也不构成买卖建议。'
 
 export const MACRO_MASTERS_LEAD =
-  '上方是本站综合攻守结论（规则公开、1973 年以来回测），仓位只看它；下方的当前位置、宏观背景、跨资产与九位宏观投资人的读数都是诊断描述，未经回测证实，不构成买卖建议。'
+  '九位有名的投资人，各有一套看市场的方法。这里照他们的方法，把现在的数据对一遍。只供参考，没有验证过照着做能赚钱。'
 
 
 /** 九位全览 / 六位精简版（原顶级投资人页，7.1 并入）/ 大师持仓；视图写进网址 ?view=top、?view=holdings */
@@ -92,6 +94,10 @@ function NineMasters({ tabs }: { tabs: React.ReactNode }): JSX.Element {
         <p>{MACRO_MASTERS_LEAD}</p>
         <p><Link to="/invest/macro-posture">查看本站综合攻守结论与回测</Link></p>
       </header>
+
+      {view && <PlainCard testId="mm-plain" {...mastersPlain(view)}
+        action={<>不用动。股票放多少，只看<Link to="/invest/my-rules">「我的策略」</Link>。</>}
+        note={`数据到 ${view.asOf}。是本站照他们公开讲过的方法对出来的，不是他们本人现在的看法。`} />}
 
       <SummaryCard />
 
