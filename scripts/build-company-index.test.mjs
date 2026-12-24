@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { namePinyin, toIndex, toRefs, serialize } from './build-company-index.mjs'
@@ -49,6 +50,16 @@ test('toRefs 写出复核日期和便宜价；情景不全就不写', () => {
   assert.deepEqual(refs['cn:601899'].w, { d: '2026-12-24', g: 23.67 })
   assert.equal('w' in refs['us:A'], false)
   assert.equal('w' in refs['us:B'], false)
+})
+
+test('没有逐家复核、但专题笔记给过便宜价的公司，用笔记的日期和便宜价', () => {
+  const read = path => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8')).items
+  const [notes, refs] = [read('../src/data/noteOverrides.json'), read('../public/data/company-refs.json')]
+  assert.deepEqual(refs['hk:00981'].w, { d: '2026-12-06', g: 41.3 }) // 中芯国际港股
+  for (const [key, note] of Object.entries(notes)) {
+    if (!refs[key] || !note.rating) continue
+    assert.deepEqual(refs[key].w, note.barValue ? { d: note.noteDate, g: note.barValue } : undefined, key)
+  }
 })
 
 test('toRefs 保留可靠性布尔值，省略未知值', () => {

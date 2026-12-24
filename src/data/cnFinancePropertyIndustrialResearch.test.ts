@@ -30,10 +30,11 @@ describe('金融、房地产、工业复核的证据边界', () => {
         expect(company.discipline?.zone).toContain('2027 年底')
         continue
       }
-      // 三家基建 2026-12-25 按三季报复核：10-07 的结论移进存档行，报告换成新的
-      if (['601186', '601390', '601800'].includes(row.code)) {
+      // 2026-12-25 按三季报复核的（三家基建；德业、海博思创）：10-07 的结论移进存档行，报告换成新的
+      const refreshed = ['601186', '601390', '601800'].includes(row.code) ? 'hk-cheap' : ['605117', '688411'].includes(row.code) ? 'pool' : ''
+      if (refreshed) {
         expect(company.metrics.find(([k]) => k === '上轮结论存档')?.[1]).toContain(cnFinancePropertyIndustrialResearch[row.code].headline)
-        expect(company.researchReport).toBe(`research/hk-cheap-refresh-2026-12-25/index.html#cn-${row.code}`)
+        expect(company.researchReport).toBe(`research/${refreshed}-refresh-2026-12-25/index.html#cn-${row.code}`)
         continue
       }
       expect(company.headline).toContain(cnFinancePropertyIndustrialResearch[row.code].headline)

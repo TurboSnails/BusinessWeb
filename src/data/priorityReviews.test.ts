@@ -11,6 +11,7 @@ import { CN_BIG_REPORT, CN_BIG_REVIEW_DATE, cnBigRows } from './coverage202612/p
 import { BIG_REPORT, BIG_REVIEW_DATE, bigRows } from './coverage202612/priorityBig'
 import { EVENT_REPORT, EVENT_REVIEW_DATE, eventRows, outsideRows } from './coverage202612/priorityEvent'
 import { HK2_REPORT, HK2_REVIEW_DATE, hk2Rows } from './coverage202612/priorityHk2'
+import { POOL_REPORT, POOL_REVIEW_DATE, poolOutsideRows, poolRows } from './coverage202612/priorityPool'
 import { studyValuation } from './coverage202612/valuation'
 import { OUTSIDE_REVIEWS } from '../features/research/outsideReviews'
 import { researchDateOf } from '../features/signals/reportFreshness'
@@ -51,7 +52,7 @@ describe('公司库九家按最新财报复核（「优先关注」五家、跌�
       expect(applyHoldingReview(c), study.key).toBe(c)
     }
     expect(holdingStudies('us').some(s => s.reviewedAt === PRIORITY_REVIEW_DATE)).toBe(false)
-    expect(reviewedStudies('us').length).toBe(holdingStudies('us').length + priorityRows.length + bigRows.filter(s => s.key.startsWith('us:')).length)
+    expect(reviewedStudies('us').length).toBe(holdingStudies('us').length + priorityRows.length + [...bigRows, ...poolRows].filter(s => s.key.startsWith('us:')).length)
   })
 
   it('涨跌空间之比都没到 2:1 的研究门槛，所以没有一家放进「优先关注」', () => {
@@ -157,7 +158,7 @@ describe('A 股九家、美股外国公司四家按最新财报复核', () => {
     }
     const { items } = JSON.parse(readFileSync('src/data/noteOverrides.json', 'utf8')) as { items: Record<string, unknown> }
     expect(items['cn:603596']).toBeTruthy()
-    for (const study of [...priorityRows, ...hkRows, ...cnAdrRows, ...cnBigRows, ...bigRows, ...eventRows]) expect(items[study.key], study.key).toBeUndefined()
+    for (const study of [...priorityRows, ...hkRows, ...cnAdrRows, ...cnBigRows, ...bigRows, ...eventRows, ...hk2Rows, ...poolRows]) expect(items[study.key], study.key).toBeUndefined()
   })
 })
 
@@ -344,5 +345,53 @@ describe('港股第二批十六家，连同六家的 A 股和京东美股', () =
     for (const key of ['hk:00288', 'hk:00992']) expect(priceStudy(byKey.get(key)!), key).toMatchObject({ fx: 7.84, currency: 'HKD' })
     const jd = priceStudy(byKey.get('hk:09618')!).values
     priceStudy(byKey.get('adr:JD')!).values.forEach((v, i) => expect(Math.abs(v / (jd[i] * 2 / 7.84) - 1)).toBeLessThan(0.01))
+  })
+})
+
+describe('主题研究「研究筛出」剩下的十二家', () => {
+  const gateOf = (s: (typeof poolRows)[number]) => { const [low, base] = priceStudy(s).values; return (base + 2 * low) / 3 }
+  const report = readFileSync('public/' + POOL_REPORT, 'utf8')
+
+  it('公司页换成新结论、新情景和新报告，旧结论留档；没有一家到便宜价', () => {
+    expect(poolRows).toHaveLength(11)
+    expect(poolRows.some(s => s.key === 'cn:603596')).toBe(false) // 伯特利沿用 12-06 专题笔记
+    for (const study of poolRows) {
+      const c = pages.get(study.key)!
+      const [low, base, high] = priceStudy(study).values
+      expect([c.headline, c.rating, c.auto], study.key).toEqual([study.headline, study.rating, false])
+      expect(c.researchReport, study.key).toBe(`${POOL_REPORT}#${study.key.replace(':', '-')}`)
+      expect(researchDateOf(c.marketRefresh?.originalAsOf ?? c.asOf), study.key).toEqual({ date: POOL_REVIEW_DATE, basis: 'research' })
+      expect(metric(c, '上轮评级存档'), study.key).toMatch(/^(观察|条件关注)/)
+      expect(applyHoldingReview(c), study.key).toBe(c)
+      const { price, priceDate } = c.marketRefresh!
+      if (priceDate === '2026-12-23') expect(price, study.key).toBeGreaterThan(gateOf(study))
+      expect(studyValuation({ ...c, marketRefresh: { ...c.marketRefresh!, priceDate: '2026-12-23' } }, study, '2026-12-25')!.value, study.key).toMatchObject({ low, base, high })
+      // 「原情景 a / b / c」要和公司页存档的旧情景对得上
+      const old = /^原情景 ([\d.]+) \/ ([\d.]+) \/ ([\d.]+)/.exec(study.change!)?.slice(1).map(Number)
+      const archived = metric(c, '上轮情景假设存档')
+      if (old) for (const n of old) expect(archived, `${study.key} ${n}`).toContain(String(n))
+      else expect(study.change, study.key).toMatch(/^原来没有给情景价/)
+    }
+  })
+
+  it('标题、纪律里写的便宜价和情景算出来的一致，来源齐，报告里都有', () => {
+    for (const study of [...poolRows, ...poolOutsideRows]) {
+      const said = [study.headline, study.discipline.add].map(t => /到 ([\d.]+) (?:港元|元|美元)(?:左右|附近)/.exec(t)?.[1])
+      if (study.rating === '等待证据') expect(said, study.key).toEqual([undefined, undefined])
+      else for (const n of said) expect(Math.abs(Number(n) / gateOf(study) - 1), `${study.key} ${n}`).toBeLessThan(0.02)
+      expect(study.sources.length, study.key).toBeGreaterThanOrEqual(3)
+      expect(study.sources.every(s => s.locator && s.asOf <= study.reviewedAt), study.key).toBe(true)
+      expect(report).toContain(`id="${study.key.replace(':', '-')}"`)
+      expect(report).toContain(study.headline)
+    }
+  })
+
+  it('奥来德不在公司库：只进报告，各页「新结论」的便宜价和日期与报告一致', () => {
+    const [olead] = poolOutsideRows
+    expect(poolOutsideRows).toHaveLength(1)
+    expect(pages.has(olead.key)).toBe(false)
+    const mark = OUTSIDE_REVIEWS.find(r => r.code === '688378')!
+    expect([mark.gate, mark.date, mark.rating]).toEqual([Math.round(gateOf(olead) * 100) / 100, olead.reviewedAt, olead.rating])
+    expect(mark.report).toBe(`${POOL_REPORT}#cn-688378`)
   })
 })

@@ -78,7 +78,7 @@
     }
   ],
   "asOf": "2026-12-23",
-  "generatedAt": "2026-12-24T18:49:22.037Z",
+  "generatedAt": "2026-12-24T19:06:04.283Z",
   "frequency": "daily",
   "expectedLagDays": 3,
   "calendar": "us",
@@ -14098,183 +14098,129 @@
       "market": "hk",
       "code": "02382",
       "name": "舜宇光学科技",
-      "sector": "资讯科技器材",
-      "currency": "HKD",
       "asOf": "2026-12-23",
+      "currency": "HKD",
+      "status": "conditional",
       "price": {
         "value": 65.2,
-        "date": "2026-12-23",
         "currency": "HKD",
-        "source": "snap-quote"
+        "date": "2026-12-23",
+        "source": "quote"
       },
       "priceRef": {
         "key": "hk:02382",
         "closeDate": "2026-12-23"
       },
-      "status": "conditional",
       "value": {
-        "low": 59.35,
-        "base": 79.14,
-        "high": 98.92,
-        "kind": "undated",
-        "date": null,
+        "low": 45.63,
+        "base": 79.56,
+        "high": 120.98,
+        "kind": "future",
+        "date": "2027-12-31",
         "primaryMethod": "PE"
-      },
-      "comparison": {
-        "label": "相对现价差额（估值 / 现价 − 1）",
-        "priceValue": 65.2,
-        "priceDate": "2026-12-23",
-        "low": -0.09,
-        "base": 0.21,
-        "high": 0.52
       },
       "methods": [
         {
           "name": "PE",
           "applicable": true,
-          "reason": "盈利为正（TTM 4.74 HKD，前瞻 4.946032 HKD），PE 适用；直接按披露前瞻 EPS × 研究情景倍数 (12×/16×/20×) 重算，无隐藏系数",
-          "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
+          "reason": "用市盈率。2022–2024 年底账面市盈率是 37.7、63.7、25.7 倍，那几年要么利润特别低，要么市场特别热；2025 年底去掉换股收益是 16.7 倍，今年 10 月最低约 13 倍。基准给 17 倍，悲观 13 倍，乐观 22 倍。",
+          "formula": "每股盈利 × PE × 汇率。按 2026-12-24 的汇率，1 元人民币约合 1.17 港元。汇率变动 5%，其余条件不变时情景价同比例变动。",
           "inputs": {
-            "quoteSymbol": "2382.HK",
-            "rawEpsForward": 4.946032,
-            "epsTrailingTwelveMonths": 4.74,
-            "epsForward": 4.946032,
-            "quoteCurrency": "HKD",
-            "financialCurrency": "CNY",
-            "priceUsed": 65.2,
-            "multiples": [
-              12,
-              16,
-              20
+            "fiscalYear": "FY2027",
+            "currency": "CNY",
+            "fx": 1.17,
+            "perShare": [
+              3,
+              4,
+              4.7
             ],
-            "researchBase": "input.json quotes.forwardEps=4.93877 HKD（2026-10-07 Yahoo 供应商共识，非公司指引；按同一港元报价核对，未另乘财报汇率）×情景系数 1",
-            "researchMultiple": "16× PE；资讯科技器材行业假设，单一倍数方法",
-            "quoteAsOf": "2026-12-23",
-            "forecastPeriod": null,
-            "targetDate": null
+            "multiples": [
+              13,
+              17,
+              22
+            ]
           },
-          "values": [
-            59.35,
-            79.14,
-            98.92
-          ],
           "sourceIds": [
-            "yahoo-batch",
-            "universe-hk"
+            "filing-1",
+            "filing-2",
+            "filing-3",
+            "filing-4"
+          ],
+          "values": [
+            45.63,
+            79.56,
+            120.98
           ]
         },
         {
           "name": "PEG",
           "applicable": false,
-          "reason": "增速 72% 过高且可能来自低基数或一次性项目，不机械应用 PEG",
-          "formula": "PE ÷ 增长率百分数；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": 72,
-            "yahooForwardPE": 13.182283
-          },
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
+          "sourceIds": []
         },
         {
           "name": "PB",
           "applicable": false,
-          "reason": "轻资产/研发与品牌主导，账面值对价值约束弱；不以PB定价",
-          "formula": "普通股 BVPS × 合理 PB（银行/资产型需 ROE/股权成本/减值依据）",
-          "inputs": {
-            "bookValuePerShare": 31.565916,
-            "yahooPriceToBook": null,
-            "currency": "HKD"
-          },
-          "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "Dividend",
-          "applicable": false,
-          "reason": "非金融高股息标的，不以股息率法为主锚",
-          "formula": "每股股息（DPS）÷ 目标股息率（悲观/基准/乐观）",
-          "inputs": {
-            "quoteSymbol": "2382.HK",
-            "dividendRate": 1.21,
-            "dividendYield": 1.78,
-            "currency": "HKD"
-          },
-          "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "DCF",
-          "applicable": true,
-          "reason": "非金融企业可用现金流法；本批次未闭合显式期、再投资、终值与股权桥接，不计数值",
-          "formula": "未来现金流折现并统一债务、现金、少数权益与摊薄股数",
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
           "inputs": {},
           "values": null,
           "sourceIds": []
         }
       ],
-      "quality": "原研究质量证据：中（已核读经营事实）；估值确定性低，未认证；证据可追溯：H1收入219.05704亿人民币、毛利42.68666亿；基本EPS168.03人民币分。；研究优势候选：车载与高端手机镜头结构；商业优势仍须对应持续利润。；待验证护城河：车载与高端手机镜头结构对应的客户、品牌、渠道或成本优势须用车载及手机出货、ASP、毛利及应收核验；缺市占与回报序列，不认证强护城河。",
-      "pricing": "2026-12-23 快照的前瞻每股收益为 4.946032 HKD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 59.35 / 79.14 / 98.92 HKD，不计算年化回报。",
-      "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 市场共识 4.946032 HKD；前瞻每股股息 1.21 HKD；验证节点：下一份业绩是2026年全年业绩，日期待公司公告（上一年是3月30日发布）。；研究期限：研究至2027年底；车载与高端手机镜头结构持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "risk": "经营证伪（研究假设）：下一份可比报告中，车载及手机出货、ASP、毛利及应收所涉及的主营利润同比≤0或相关毛利率同比下滑≥2个百分点时，撤回盈利上行假设；一次性项目先桥接。；现金证伪（研究假设）：未来两份报告中，持续经营现金不足覆盖维持性投入、债务利息和已承诺分派，需下修估值；银行保险券商改核资本充足/偿付能力及可汇回资金。；手机与车载量价分别核对，不能把出货增速直接当EPS增速。；压力测试：悲观情景价 59.35 相对现价 -9.0%，为倍数/盈利压力假设而非安全下限，需独立检验再融资与信用风险",
+      "quality": "价格基本合理。约 57 港元以下才值得重新算。",
+      "pricing": "最近十二个月约 3.72 元（推算）。三档相当于 −19% / +8% / +26%。",
+      "expectations": "若期末股价与报价相同，按基准 17 倍 PE 反推，每股盈利需达到 3.278 CNY。基准假设为 4，均非市场一致预期。",
+      "risk": "最大反证：手机厂继续压价，汽车也压价，每股只赚 3 元。 机器人、相机这块的大客户换供应商。 要分拆汽车业务单独上市，可能摊薄老股东。",
       "assumptions": [
-        "主锚采用 PE 方法，三档数值 [59.35, 79.14, 98.92] HKD",
-        "因前瞻财务预测与情景倍数兑现时点未做独立现金流期限认证，标记为 undated 条件敏感性，不贴今日内在价值或低估标签",
-        "价格基准：65.2 HKD（2026-12-23，snap-quote，非交易所认证收盘）",
-        "财务分母：来自 Yahoo 批量报价原始字段（TTM EPS=4.74，Forward EPS=4.946032，BVPS=31.565916），按供应商报价证券字段用于 HKD 敏感性，非价格÷PE倒推；本轮未逐项独立核实财报币种与ADR/ADS换算，不能仅凭quote.currency认定转换已核实"
+        "2027 年每股盈利，不含一次性收益（约 10.8 亿股）",
+        "按 2026-12-24 的汇率，1 元人民币约合 1.17 港元。汇率变动 5%，其余条件不变时情景价同比例变动。",
+        "手机、汽车一起被压价，机器人这块不再涨。",
+        "手机不涨不跌，汽车和机器人小涨。",
+        "机器人、相机继续大涨，汽车毛利稳住。"
       ],
       "missing": [
-        "核对同一证券的预测期、每股盈利口径及倍数适用日。",
-        "一手财报原件与交易所公告未在本批次逐家重读（使用冻结行情与原研究底稿）",
-        "DCF 股权自由现金流模型参数与资本开支预测未纳入本批次自动计值",
-        "报价币种HKD/财报币种CNY与ADR/ADS每股字段的独立转换桥接待核；供应商比率内部一致不等于一手验证"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "snap-quote",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
-          "url": "src/data/companyMarketSnapshot.json",
+          "id": "filing-1",
+          "title": "舜宇光学 2026 年中期业绩公告",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0826/2026082601115.pdf",
+          "asOf": "2026-08-26"
+        },
+        {
+          "id": "filing-2",
+          "title": "停止发布每月出货量的公告",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0109/2026010900558.pdf",
+          "asOf": "2026-01-09"
+        },
+        {
+          "id": "filing-3",
+          "title": "舜宇光学 2025 年度业绩公告",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033003334.pdf",
+          "asOf": "2026-03-30"
+        },
+        {
+          "id": "filing-4",
+          "title": "2025 年末期股息公告",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033003386.pdf",
+          "asOf": "2026-03-30"
+        },
+        {
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-23/tencent-quotes.json",
           "asOf": "2026-12-23"
-        },
-        {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-23/yahoo-quote-batch.json",
-          "asOf": "2026-12-23"
-        },
-        {
-          "id": "universe-hk",
-          "title": "历史导出，仅供对照。本次取值见方法输入与当期研究情景",
-          "url": "public/research/comprehensive-valuation-2026-10-22/universe-hk.json",
-          "asOf": "2026-10-22"
-        },
-        {
-          "id": "hk-audit",
-          "title": "港股估值底稿与行业模型（2026-10-20 审计版本）",
-          "url": "public/research/hk-valuation-2026-10-20/audit.json",
-          "asOf": "2026-10-20"
-        },
-        {
-          "id": "lynch",
-          "title": "Lynch 增速与分类（原研究，2026-10-20 核验）",
-          "url": "public/data/lynch.json",
-          "asOf": "2026-10-20"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/build-company-valuations-international.py（Orca 国际市场批量脚本）",
-        "note": "已按快照分母和原研究倍数或股息率复算三档。未核定兑现日，未重新认证财务预测。"
-      },
-      "legacy": {
-        "rating": "观察",
-        "headline": "观察（估值初稿（未认证））：手机与车载量价分别核对，不能把出货增速直接当EPS增速。；估值：基准 +21%，ratio 0.78。仅为研究假设，不构成买卖建议。",
-        "note": "旧研究评级与旧价格判断，未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-25 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {

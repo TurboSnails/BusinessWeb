@@ -5,14 +5,15 @@ import { loadCompanies, type Company } from './companies'
 import { BIG_REPORT, bigRows } from './coverage202612/priorityBig'
 import { EVENT_REPORT, eventRows } from './coverage202612/priorityEvent'
 import { HK2_REPORT, hk2Rows } from './coverage202612/priorityHk2'
+import { POOL_REPORT, poolRows } from './coverage202612/priorityPool'
 import { HK_REPORT, hkRows } from './coverage202612/priorityHk'
 import { scenarioPriceText } from './scenarioPrice'
 
 const directory = 'public/research/hk-2026-10-07'
 const read = (name: string) => JSON.parse(readFileSync(resolve(directory, name), 'utf8'))
 let companies: Company[]
-/** 2026-12-24 按最新披露复核、换了情景和报告的：priorityHk.ts 十一家、priorityBig.ts 六家、priorityEvent.ts 药明康德 */
-const REVIEWED = new Map([[hkRows, HK_REPORT], [bigRows, BIG_REPORT], [eventRows, EVENT_REPORT], [hk2Rows, HK2_REPORT]].flatMap(([rows, report]) =>
+/** 2026-12-24 按最新披露复核、换了情景和报告的：priorityHk.ts 十一家、priorityBig.ts 六家、priorityEvent.ts 药明康德、priorityHk2.ts 十六家、priorityPool.ts 舜宇 */
+const REVIEWED = new Map([[hkRows, HK_REPORT], [bigRows, BIG_REPORT], [eventRows, EVENT_REPORT], [hk2Rows, HK2_REPORT], [poolRows, POOL_REPORT]].flatMap(([rows, report]) =>
   (rows as typeof hkRows).filter(s => s.key.startsWith('hk:')).map(s => [s.key.slice(3), report as string] as const)))
 // 换过结论的公司：10-07 的结论移入存档行。腾讯先按三季报换过一次（financialOverrides.ts），10-07 的在「更早结论」行
 const judgmentOf = (c: Company) => (c.metrics.find(([label]) => label.startsWith('上轮存档·更早结论')) ?? c.metrics.find(([label]) => label === '上轮结论存档'))?.[1] ?? c.headline

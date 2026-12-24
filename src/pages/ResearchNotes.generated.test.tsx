@@ -281,10 +281,11 @@ it('两分类40家公司在初始与异步数据都显示原件复核，亏损�
   expect(rows.find(c => c.code === '688772')?.sector).toBe('工业') // 珠海冠宇：中证 工业-电池
   for (const company of rows) {
     expect(company.auto).toBe(false)
-    expect(company.asOf).toContain('2026-10-07')
-    expect(company.metrics.some(([key]) => key === '估值认证')).toBe(true)
+    // 华阳 2026-12-25 按三季报复核：10-07 的结论移进存档行
+    expect(company.code === '002906' ? company.metrics.find(([key]) => key === '上轮研究期别')?.[1] : company.asOf).toContain('2026-10-07')
+    expect(company.metrics.some(([key]) => key === (company.code === '002906' ? '上轮结论存档' : '估值认证'))).toBe(true)
     expect(company.scenarios).toHaveLength(3)
-    expect(findCompany('cn', company.code)?.headline).toBe(company.headline)
+    expect(findCompany('cn', company.code)?.headline).toBe(company.code === '002906' ? company.metrics.find(([key]) => key === '上轮结论存档')?.[1] : company.headline)
   }
   for (const code of ['688326', '002036', '688048', '688052', '688126']) {
     expect(rows.find(c => c.code === code)?.scenarios?.every(s => scenarioPriceText(s.price).includes('[MISSING]'))).toBe(true)

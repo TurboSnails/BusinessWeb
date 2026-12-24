@@ -27,6 +27,7 @@ async function collectCompanies() {
     import { resolveMarket } from './companyCore'
     import { parseValuationDocument, researchAlertReliable } from '../features/company-valuation/model'
     import { hasHoldingReview, reviewedStudies } from './coverage202612/holdings'
+    import { noteOverrideFor } from './noteOverrides'
     export async function collect(markets, readJson) {
       const out = []
       for (const m of markets) {
@@ -37,8 +38,11 @@ async function collectCompanies() {
           const valuation = valuations.get(c.code)
           const refreshed = c.marketRefresh?.tradability === 'unverified' ? undefined : c.marketRefresh
           const v = valuation ? researchAlertReliable(valuation, refreshed) : undefined
+          // 没有逐家复核、但专题笔记给过便宜价的，用笔记的
+          const note = noteOverrideFor(m, c.code)
           out.push({ c: c.code, n: c.name, m: c.market, s: c.sector || '', r: c.rating || '', q: c.marketRefresh, v,
-            w: hasHoldingReview(c) ? { d: reviewedAt.get(m + ':' + c.code), low: c.scenarios?.[0]?.price.value, base: c.scenarios?.[1]?.price.value } : undefined })
+            w: hasHoldingReview(c) ? { d: reviewedAt.get(m + ':' + c.code), low: c.scenarios?.[0]?.price.value, base: c.scenarios?.[1]?.price.value }
+              : note?.rating && note.barValue && note.currency === (c.marketRefresh?.currency ?? note.currency) ? { d: note.noteDate, g: note.barValue } : undefined })
         }
       }
       return out
@@ -108,7 +112,7 @@ export function toIndex(rows) {
   return items
 }
 
-/** 提醒邮件用的参考数据：键 market:code；q 为价位判断所需行情，v 为已知的估值可靠性；w 为最近一次复核：日期 d 与「往上是往下两倍」的价 g */
+/** 提醒邮件用的参考数据：键 market:code；q 为价位判断所需行情，v 为已知的估值可靠性；w 为最近一次复核（逐家复核优先，其次专题笔记）：日期 d 与「往上是往下两倍」的价 g */
 export function toRefs(rows) {
   const items = {}
   for (const r of rows) {
@@ -119,8 +123,8 @@ export function toRefs(rows) {
     const q = r.q && Number.isFinite(r.q.price) && r.q.price > 0 && /^\d{4}-\d{2}-\d{2}$/.test(r.q.priceDate ?? '')
       ? { price: r.q.price, priceDate: r.q.priceDate, ...(r.q.currency ? { currency: r.q.currency } : {}), source: String(r.q.source ?? ''), ...(r.q.tradability ? { tradability: r.q.tradability } : {}) }
       : undefined
-    const w = r.w && /^\d{4}-\d{2}-\d{2}$/.test(r.w.d ?? '') && r.w.low > 0 && r.w.base > r.w.low
-      ? { d: r.w.d, g: Math.round((r.w.base + 2 * r.w.low) / 3 * 100) / 100 }
+    const w = r.w && /^\d{4}-\d{2}-\d{2}$/.test(r.w.d ?? '') && (r.w.g > 0 || (r.w.low > 0 && r.w.base > r.w.low))
+      ? { d: r.w.d, g: r.w.g ?? Math.round((r.w.base + 2 * r.w.low) / 3 * 100) / 100 }
       : undefined
     items[key] = { n: String(r.n || '').trim(), ...(r.r ? { r: String(r.r) } : {}), ...(q ? { q } : {}), ...(typeof r.v === 'boolean' ? { v: r.v } : {}), ...(w ? { w } : {}) }
   }
