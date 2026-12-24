@@ -7,6 +7,7 @@ import { priceStudy, type Study } from './model.ts'
 import { priorityRows } from './priority.ts'
 import { hkRows } from './priorityHk.ts'
 import { cnAdrRows } from './priorityCnAdr.ts'
+import { cnBigRows } from './priorityCnBig.ts'
 
 export const HOLDING_REVIEW_DATE = '2026-12-22'
 export const HOLDING_REPORT = 'research/holdings-refresh-2026-12-22/index.html'
@@ -449,7 +450,7 @@ const checkedOnly: Record<string, NonNullable<Company['evidenceReview']>> = {
 
 export const holdingStudies = (market: Market): HoldingStudy[] => all.filter(s => s.key.startsWith(`${market}:`))
 /** 持仓公司，加上公司库里另外复核的美国九家（priority.ts）、港股十一家（priorityHk.ts）、A 股九家与美股外国公司四家（priorityCnAdr.ts）：套用方式相同 */
-const reviewed: HoldingStudy[] = [...all, ...priorityRows, ...hkRows, ...cnAdrRows]
+const reviewed: HoldingStudy[] = [...all, ...priorityRows, ...hkRows, ...cnAdrRows, ...cnBigRows]
 export const reviewedStudies = (market: Market): HoldingStudy[] => reviewed.filter(s => s.key.startsWith(`${market}:`))
 export const holdingAnchor = (key: string): string => `${reviewed.find(s => s.key === key)?.report ?? HOLDING_REPORT}#${key.replace(':', '-')}`
 
@@ -496,6 +497,19 @@ const OLD_PERIOD: Record<string, string> = {
   'cn:688278': '截至 2026-06-30',
   'cn:688578': '截至 2026-06-30',
   'cn:600299': '截至 2026-06-30',
+  'cn:300750': '截至 2026-06-30',
+  'cn:601899': '截至 2026-06-30',
+  'cn:300308': '截至 2026-06-30',
+  'cn:603993': '截至 2026-06-30',
+  'cn:300502': '截至 2026-06-30',
+  'cn:601600': '截至 2026-06-30',
+  'cn:600362': '截至 2026-06-30',
+  'cn:600489': '截至 2026-06-30',
+  'cn:002648': '截至 2026-06-30',
+  'cn:002001': '截至 2026-06-30',
+  'cn:600522': '截至 2026-06-30',
+  'cn:000807': '截至 2026-06-30',
+  'cn:600741': '截至 2026-06-30',
   'adr:GSK': '截至 2026-06-30',
   'adr:INFY': '截至 2026-06-30',
   'adr:GRAB': '截至 2026-06-30',

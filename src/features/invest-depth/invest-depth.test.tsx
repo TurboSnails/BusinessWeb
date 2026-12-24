@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { MemoryRouter, useLocation } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { SOURCES } from '../../pages/IndustryLandscape.data'
@@ -13,6 +13,7 @@ import {
   AI_TOKEN_GROUP_OF, INDUSTRY_GROUP_OF, INDUSTRY_GROUP_ORDER, TREND_GROUP_OF, TREND_GROUP_ORDER, groupTabItems,
 } from './groups'
 import { INDUSTRY_LABEL, INDUSTRY_RELATION, MID_THEME_LINKS, TREND_LABEL, TREND_RELATION, relatedForIndustry, relatedForTrend } from './relations'
+import ScrollToHash from '../../components/ScrollToHash'
 import ReportToc, { inDocumentOrder, openFoldFor } from './ReportToc'
 import FutureTrendCompany from '../../pages/FutureTrendCompany'
 import { Route, Routes } from 'react-router-dom'
@@ -223,19 +224,16 @@ describe('ReportToc', () => {
   })
 })
 
-describe('公司研究页目录直链', () => {
-  it('?#section-3 异步加载后展开「优势与缺点」，其余原文折叠仍关闭', async () => {
+describe('公司研究页锚点直链', () => {
+  it('?#section-3 异步加载后展开「好在哪、差在哪」，其余收起的块不动', async () => {
     const report = JSON.parse(readFileSync('public/research/future-trends-2026-10-09/companies/listed-688256.json', 'utf8'))
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => report }))
-    window.history.replaceState(null, '', '/#section-3')
     Element.prototype.scrollIntoView = vi.fn()
-    const { container } = render(<MemoryRouter initialEntries={['/future-trends/company/listed-688256']}><Routes><Route path="/future-trends/company/:id" element={<FutureTrendCompany />} /></Routes></MemoryRouter>)
-    await screen.findByRole('heading', { name: '研究说明与来源' })
-    expect(container.querySelector<HTMLDetailsElement>('#section-3 > details')!.open).toBe(true)
-    expect(container.querySelector<HTMLDetailsElement>('#section-4 > details')!.open).toBe(false)
-    expect(container.querySelector<HTMLDetailsElement>('#section-11 > details')!.open).toBe(false)
-    const nav = screen.getByRole('navigation', { name: '报告目录' })
-    expect(within(nav).getAllByRole('group').map(g => g.getAttribute('aria-label'))).toEqual(['结论', '业务证据', '风险反证', '来源'])
+    const { container } = render(<MemoryRouter initialEntries={['/future-trends/company/listed-688256#section-3']}><ScrollToHash /><Routes><Route path="/future-trends/company/:id" element={<FutureTrendCompany />} /></Routes></MemoryRouter>)
+    await screen.findByRole('heading', { name: '好在哪、差在哪' })
+    await waitFor(() => expect(container.querySelector<HTMLDetailsElement>('#ft-good-bad > details')!.open).toBe(true))
     expect(container.querySelectorAll('section details[open]')).toHaveLength(1)
+    // 站内搜索与旧链接指到的小节编号都还在
+    for (const n of [0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14]) expect(container.querySelector(`#section-${n}`)).toBeTruthy()
   })
 })

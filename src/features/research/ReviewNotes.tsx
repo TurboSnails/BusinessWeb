@@ -1,0 +1,37 @@
+import { Link } from 'react-router-dom'
+import PlainCard from '../../components/PlainCard'
+import { gateText, nearCheap, type ReviewedGate, useReviewedGates } from './reviewedGates'
+
+export const reviewPath = (r: ReviewedGate): string => `/research-notes/${r.market}/${encodeURIComponent(r.code)}`
+export const monthDay = (d: string): string => `${Number(d.slice(5, 7))} 月 ${Number(d.slice(8, 10))} 日`
+const percent = (gap: number): string => `${Math.max(1, Math.round(gap * 100))}%`
+
+/** 离便宜价最近的几家好公司；每天跟着报价自动变。只用已有的估价，不改评级 */
+export function NearCheapCard(): JSX.Element | null {
+  const list = useReviewedGates()
+  if (!list) return null
+  const near = nearCheap(list)
+  if (!near.length) return null
+  const arrived = near.filter(r => r.gap! <= 0)
+  const dates = near.map(r => r.priceDate).filter((d): d is string => !!d).sort()
+  return (
+    <PlainCard testId="near-cheap" tone={arrived.length ? 'good' : 'mid'}
+      title={arrived.length ? `${arrived.map(r => r.name).join('、')}跌到便宜价了` : `还没有好公司跌到便宜价，最近的是${near[0].name}`}
+      action={arrived.length ? '先点进去看最新消息和财报，没有变坏再考虑。' : '等。下面是最值得等的几家。'}
+      rows={near.map(r => ({
+        id: r.key,
+        label: <Link className="rn-link" to={reviewPath(r)}>{r.name}</Link>,
+        word: r.gap! <= 0 ? `到价了：现在不到 ${gateText(r)}` : `${gateText(r)}，再跌 ${percent(r.gap!)}`,
+        tone: r.gap! <= 0 ? 'good' : 'mid',
+      }))}
+      note={`便宜价的意思：到了这个价，往上涨的空间是往下跌的两倍。股价截至 ${dates.length ? monthDay(dates[0]) : '最近一天'}，每天更新。`} />
+  )
+}
+
+/** 旧名单里的提醒：这家公司后来按最新财报重看过，以新结论为准 */
+export function NewerReview({ review: r, after }: { review: ReviewedGate | undefined; after: string }): JSX.Element | null {
+  if (!r || r.date <= after) return null
+  const avoid = /^(回避|等待证据)/.test(r.rating)
+  const text = avoid ? '先不碰' : r.gap !== undefined && r.gap <= 0 ? `已经到便宜价（${gateText(r)}）` : `先不买，约 ${gateText(r)}才算便宜`
+  return <small className="ftx-block"><Link to={reviewPath(r)}>{monthDay(r.date)}新结论</Link>：{text}</small>
+}

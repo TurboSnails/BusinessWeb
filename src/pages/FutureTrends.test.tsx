@@ -46,15 +46,16 @@ describe('主题研究（原未来趋势）', () => {
     for (const name of ['机器人与具身智能', '创新药', '航空航天', '新能源', '半导体与先进制造', '新材料', '脑机接口、量子计算与合成生物']) {
       fireEvent.click(screen.getByRole('tab', { name }))
       expect(screen.getByRole('heading', { name: new RegExp(`^${name}中国公司研究`) })).toBeTruthy()
-      expect(screen.getAllByRole('columnheader', { name: '护城河' }).length).toBeGreaterThan(0)
+      expect(screen.getAllByRole('columnheader', { name: '好在哪' }).length).toBeGreaterThan(0)
     }
   })
 
-  it('AI 公司可进入二级研究页，并明确实际胜率未校准', () => {
+  it('AI 公司可进入二级研究页，并写明旧估价没核实', () => {
     render(<MemoryRouter initialEntries={['/future-trends?tab=ai']}><FutureTrends /></MemoryRouter>)
     expect(screen.getAllByText('中际旭创').length).toBeGreaterThan(0)
     expect(screen.getAllByRole('link', { name: '中际旭创' }).every(a => a.getAttribute('href') === '/future-trends/company/listed-300308')).toBe(true)
-    expect(screen.getAllByText('实际胜率：未校准').length).toBeGreaterThan(0)
+    expect(screen.getAllByText(/倍（旧估价，没核实）/).length).toBeGreaterThan(0)
+    expect(document.body.textContent).not.toMatch(/\d{4}-\d{2}-\d{2}T\d|\[MISSING\]/)
   })
 
   it('九个赛道最底部都有海外公司研究', () => {

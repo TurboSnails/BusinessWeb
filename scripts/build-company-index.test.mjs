@@ -40,6 +40,17 @@ test('toIndex 只给含汉字的名称加 p/q，输出字节稳定', () => {
   assert.equal(serialize(items), serialize(toIndex(rows)))
 })
 
+test('toRefs 写出复核日期和便宜价；情景不全就不写', () => {
+  const refs = toRefs([
+    { c: '601899', n: '紫金矿业', m: 'cn', w: { d: '2026-12-24', low: 18.7, base: 33.6 } },
+    { c: 'A', n: '缺基准', m: 'us', w: { d: '2026-12-24', low: 10 } },
+    { c: 'B', n: '没有日期', m: 'us', w: { low: 10, base: 20 } },
+  ])
+  assert.deepEqual(refs['cn:601899'].w, { d: '2026-12-24', g: 23.67 })
+  assert.equal('w' in refs['us:A'], false)
+  assert.equal('w' in refs['us:B'], false)
+})
+
 test('toRefs 保留可靠性布尔值，省略未知值', () => {
   assert.deepEqual(toRefs([
     { c: 'NVDA', n: '英伟达', m: 'us', v: false },

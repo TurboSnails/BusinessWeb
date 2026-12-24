@@ -1,7 +1,7 @@
 import React from 'react'
 import { Link, Navigate, useSearchParams } from 'react-router-dom'
 import FutureCompanyLink from '../components/FutureCompanyLink'
-import { RESEARCH_ASOF, RESEARCH_INDEX, researchForCompany, researchPercent } from '../data/futureTrendsResearch'
+import { RESEARCH_ASOF, RESEARCH_INDEX, researchForCompany } from '../data/futureTrendsResearch'
 import { PageTitle } from '../components/ui/PageTabs'
 import GroupedPageTabs from '../components/invest-trail/GroupedPageTabs'
 import { TREND_GROUP_OF, TREND_GROUP_ORDER, groupTabItems } from '../features/invest-depth/groups'
@@ -12,8 +12,12 @@ import { ADAS_LEVELS, ADAS_PICKS, ADAS_RISK_RULES } from '../data/futureTrendsAd
 import { AI_LEVELS, AI_PICKS, AI_RISK_RULES } from '../data/futureTrendsAiPicks'
 import type { AiLevel, AiPick } from '../data/futureTrendsAiPicks'
 import { CATALOG_UPDATED_AT, FUTURE_TRENDS_ASOF, TRENDS, trendCoverage, TrendCompany } from '../data/futureTrends'
+import { dateLabel, priceLabel } from '../data/futureTrendsPresentation'
+import { plainResearchText } from '../features/future-trends/companyPlain'
 import FutureTrendsCore from './FutureTrendsCore'
 import FutureTrendsSolidState from './FutureTrendsSolidState'
+import { NewerReview } from '../features/research/ReviewNotes'
+import { findReviewed, useReviewedGates } from '../features/research/reviewedGates'
 import { NOTE_OVERRIDE_CODES, NOTE_OVERRIDES_ASOF, SECTOR_PICKS, SECTOR_PICKS_ASOF, US_PICKS, US_PICKS_ASOF } from '../data/futureTrendsSectorPicks'
 import { Page, TableWrap } from '../components/ui'
 import { CORE_ID, SOLID_ID, TREND_TABS } from './FutureTrends.data'
@@ -70,7 +74,7 @@ interface PicksSectionProps {
 export const fromNote = (p: AiPick): boolean => NOTE_OVERRIDE_CODES.includes(p.code) || /(研究|专题)笔记/.test(p.note)
 
 function rosterIntro(rosterAsOf: string, noteHint: string): string {
-  return `名单整理于 ${rosterAsOf}，研究行情日期见各行。研究模型更新于 ${RESEARCH_ASOF}，旧程序化买点、买入评级和固定胜率已撤回。${noteHint}笔记中的盈亏比沿用名单整理时的价格。`
+  return `名单整理于 ${rosterAsOf}，不是买入推荐。估价是 ${RESEARCH_ASOF} 的旧估价，没按最新财报重算。${noteHint}笔记里的倍数按整理名单时的价格算。`
 }
 
 function noteOddsCell(p: AiPick): JSX.Element {
@@ -81,21 +85,22 @@ function noteOddsCell(p: AiPick): JSX.Element {
 
 function PicksSection({ id, title, intro, picks, levels, rules, footer }: PicksSectionProps): JSX.Element {
   const levelOf = new Map(levels.map(l => [l.code, l]))
+  const reviewed = useReviewedGates()
   return <section className="ui-card ftx-card" aria-labelledby={id}>
     <h2 id={id} className="ftx-card__title">{title}</h2>
     <p className="ftx-text">{intro}</p>
     <TableWrap label={title} stickyFirst><table className="ui-table ftx-table">
-      <thead><tr>{['公司 / 代码', '研究行情 / 时间', '名单状态 / 笔记评级', '条件盈亏比 / 保本所需胜率', '护城河', '隐忧'].map(t => <th key={t} scope="col">{t}</th>)}</tr></thead>
-      <tbody>{picks.map(p => { const r = researchForCompany(p.name, p.code); return <tr key={p.code}>
-        <td><FutureCompanyLink name={p.name} code={p.code} /><div className="ftx-code">{p.code}</div></td>
-        <td>{r?.priceText ?? '[MISSING]'}<small className="ftx-block">{r?.priceDate}</small></td>
+      <thead><tr>{['公司', '报价', '评级', '往上空间是往下的几倍', '好在哪', '最怕什么'].map(t => <th key={t} scope="col">{t}</th>)}</tr></thead>
+      <tbody>{picks.map(p => { const r = researchForCompany(p.name, p.code); const review = findReviewed(reviewed, p.code); return <tr key={p.code}>
+        <td><FutureCompanyLink name={p.name} code={p.code} /><div className="ftx-code">{p.code}</div><NewerReview review={review} after={NOTE_OVERRIDES_ASOF} /></td>
+        <td>{r ? priceLabel(r.price, r.currency) : '没有报价'}<small className="ftx-block">{r?.price == null ? '' : dateLabel(r.priceDate)}</small></td>
         {fromNote(p)
           ? <td>{p.tier}<small className="ftx-block">专题笔记 {NOTE_OVERRIDES_ASOF}{levelOf.get(p.code)?.buy ? `：${levelOf.get(p.code)!.buy}` : ''}</small></td>
-          : <td>名单收录{r?.valuationStatus ? <small className="ftx-block">{r.valuationStatus}</small> : null}</td>}
+          : <td>只在名单里，没评级</td>}
         {fromNote(p)
           ? noteOddsCell(p)
-          : <td>{r?.ratio == null ? '待建模／不适用' : `${r.ratio.toFixed(4)}:1（假设）`}<div>保本所需 {researchPercent(r?.breakEven)}</div><div>实际胜率：未校准</div></td>}
-        <td>{r?.moat}</td><td>{r?.concern}</td>
+          : <td>{review && review.date > RESEARCH_ASOF ? '看新结论' : r?.ratio == null ? '还没估过价' : `${r.ratio.toFixed(2)} 倍（旧估价，没核实）`}</td>}
+        <td>{plainResearchText(r?.moat ?? '没查到')}</td><td>{plainResearchText(r?.concern ?? '没查到')}</td>
       </tr> })}</tbody>
     </table></TableWrap>
     {rules.length > 0 && <div className="ftx-split ftx-note"><Bullets title="仓位与风险规则" items={rules} /></div>}

@@ -2,7 +2,7 @@ import React from 'react'
 import '../styles/plain-card.css'
 
 export type PlainTone = 'good' | 'mid' | 'bad' | 'missing'
-export type PlainRow = { id: string; label: string; word: string; tone: PlainTone }
+export type PlainRow = { id: string; label: React.ReactNode; word: string; tone: PlainTone }
 
 /** 页面最上面的大白话卡片：一句结论、要做什么、几行现状。只换说法，不参与计算 */
 export default function PlainCard({ title, action, rows, note, tone = 'mid', testId }: {

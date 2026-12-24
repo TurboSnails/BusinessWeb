@@ -19,14 +19,17 @@ it('研究页优先展现披露来源，档案过期仍保留核验记录，主�
   vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
   try {
     render(<MemoryRouter initialEntries={['/future-trends/company/listed-688256']}><Routes><Route path="/future-trends/company/:id" element={<FutureTrendCompany />} /></Routes></MemoryRouter>)
-    const research = (await screen.findByRole('heading', { name: '研究说明与来源' })).closest('section')!
+    const research = (await screen.findByRole('heading', { name: '资料来源' })).closest('section')!
     expect(within(research).getAllByRole('link').map(a => a.getAttribute('href')).slice(0, 2)).toEqual([
       'https://example.org/disclosure', 'https://github.com/TurboSnails/BusinessWeb/blob/main/public' + current!.url,
     ])
     expect(research.textContent).toContain('1999-01-01 行情档案（站内文件未保留） — 1999 年报价核验')
-    expect(screen.getByText(report.winRate)).toBeTruthy()
-    expect(screen.getByText('原研究理由')).toBeTruthy()
-    expect(screen.getByText('按该报价计算的情景盈亏比')).toBeTruthy()
+    expect(screen.getByText('当时为什么看它：')).toBeTruthy()
+    const text = document.body.textContent!
+    if (report.ratio !== null) expect(text).toContain(report.winRate)
+    // 收起的块默认都不展开；报价不显示成带 T 的原始时间
+    expect(document.querySelectorAll('section details[open]')).toHaveLength(0)
+    expect(screen.getByTestId('trend-company-verdict').textContent).not.toMatch(/\dT\d|MISSING/)
   } finally {
     vi.unstubAllGlobals()
   }

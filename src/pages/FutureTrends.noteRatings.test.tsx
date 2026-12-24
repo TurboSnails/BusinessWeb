@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import FutureTrends, { fromNote } from './FutureTrends'
 import { NOTE_OVERRIDES_ASOF, SECTOR_PICKS, SECTOR_PICKS_ASOF } from '../data/futureTrendsSectorPicks'
@@ -7,7 +7,7 @@ import { AI_PICKS } from '../data/futureTrendsAiPicks'
 import { RESEARCH_ASOF } from '../data/futureTrendsResearch'
 
 describe('研究笔记覆盖的公司在名单表里显示笔记评级', () => {
-  it('百济、传奇按笔记评级；非笔记公司显示名单收录而非研究索引「等待证据」排序结论', () => {
+  it('百济、传奇按笔记评级；非笔记公司写明没评级而非研究索引「等待证据」排序结论', () => {
     const picks = SECTOR_PICKS.biotech.picks
     const beigene = picks.find(p => p.name.startsWith('百济神州'))!
     expect(fromNote(beigene)).toBe(true)
@@ -19,10 +19,9 @@ describe('研究笔记覆盖的公司在名单表里显示笔记评级', () => {
     expect(table.textContent).toContain('高质量不追价')
     expect(table.textContent).toContain(`专题笔记 ${NOTE_OVERRIDES_ASOF}`)
     expect(table.textContent).toContain('≤US$267')
-    expect(table.textContent).toContain('名单收录')
-    expect(table.textContent).toContain('旧程序化买点、买入评级和固定胜率已撤回')
-    expect(table.textContent).toMatch(/研究行情 \/ 时间/)
-    expect(table.textContent).toMatch(/名单状态 \/ 笔记评级/)
+    expect(table.textContent).toContain('只在名单里，没评级')
+    expect(table.textContent).toContain('不是买入推荐')
+    expect(within(table).getAllByRole('columnheader').map(h => h.textContent)).toEqual(['公司', '报价', '评级', '往上空间是往下的几倍', '好在哪', '最怕什么'])
   })
 
   it('AI 名单里的中芯、寒武纪、海光来自半导体笔记', () => {
@@ -83,7 +82,7 @@ describe('名单表显示仓位与风险规则、页脚（不恢复程序化「�
     render(<MemoryRouter initialEntries={['/future-trends?tab=ai']}><FutureTrends /></MemoryRouter>)
     const section = screen.getByRole('heading', { name: /AI 候选公司名单/ }).closest('section')!
     expect(section.textContent).toContain(SECTOR_PICKS_ASOF)
-    expect(section.textContent).toContain('旧程序化买点、买入评级和固定胜率已撤回')
+    expect(section.textContent).toContain('不是买入推荐')
     expect(screen.queryByRole('heading', { name: /综合排序：适合买吗/ })).toBeNull()
   })
 })

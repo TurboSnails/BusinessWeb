@@ -7,6 +7,7 @@ import { priceStudy } from './coverage202612/model'
 import { PRIORITY_REPORT, PRIORITY_REVIEW_DATE, priorityRows } from './coverage202612/priority'
 import { HK_REPORT, HK_REVIEW_DATE, hkRows } from './coverage202612/priorityHk'
 import { CN_ADR_REPORT, CN_ADR_REVIEW_DATE, cnAdrRows } from './coverage202612/priorityCnAdr'
+import { CN_BIG_REPORT, CN_BIG_REVIEW_DATE, cnBigRows } from './coverage202612/priorityCnBig'
 import { studyValuation } from './coverage202612/valuation'
 import { researchDateOf } from '../features/signals/reportFreshness'
 import { ratingBucket } from '../features/signals/companySignals'
@@ -152,6 +153,48 @@ describe('A 股九家、美股外国公司四家按最新财报复核', () => {
     }
     const { items } = JSON.parse(readFileSync('src/data/noteOverrides.json', 'utf8')) as { items: Record<string, unknown> }
     expect(items['cn:603596']).toBeTruthy()
-    for (const study of [...priorityRows, ...hkRows, ...cnAdrRows]) expect(items[study.key], study.key).toBeUndefined()
+    for (const study of [...priorityRows, ...hkRows, ...cnAdrRows, ...cnBigRows]) expect(items[study.key], study.key).toBeUndefined()
+  })
+})
+
+describe('A 股龙头十三家按最新财报复核', () => {
+  const CODES = ['300750', '601899', '300308', '603993', '300502', '601600', '600362', '600489', '002648', '002001', '600522', '000807', '600741']
+
+  it('公司页换成新结论、新情景和新报告；旧评级留档并写明变化', () => {
+    expect(cnBigRows.map(s => s.key)).toEqual(CODES.map(c => `cn:${c}`))
+    for (const study of cnBigRows) {
+      const c = pages.get(study.key)!
+      expect([c.headline, c.rating, c.auto], study.key).toEqual([study.headline, study.rating, false])
+      expect(c.scenarios?.map(s => s.price.value), study.key).toEqual([...priceStudy(study).values])
+      expect(c.researchReport, study.key).toBe(`${CN_BIG_REPORT}#${study.key.replace(':', '-')}`)
+      expect(researchDateOf(c.marketRefresh?.originalAsOf ?? c.asOf), study.key).toEqual({ date: CN_BIG_REVIEW_DATE, basis: 'research' })
+      expect(metric(c, '上轮评级存档'), study.key).toBe('观察')
+      expect(metric(c, '上轮情景假设存档'), study.key).toMatch(/悲观.*基准.*乐观/)
+      expect(metric(c, '与原研究的差异'), study.key).toMatch(study.rating === '观察' ? /评级仍是「观察」：/ : /评级由「观察」上调为「条件关注（好公司，当前价赔率不足）」：/)
+      expect(applyHoldingReview(c), study.key).toBe(c)
+    }
+  })
+
+  it('没有一家到 2:1；最近的三家写明门槛价；估值记录同一套情景；报告有对应段落', () => {
+    const report = readFileSync('public/' + CN_BIG_REPORT, 'utf8')
+    for (const study of cnBigRows) {
+      const c = pages.get(study.key)!
+      const [low, base, high] = priceStudy(study).values
+      const { price, priceDate } = c.marketRefresh!
+      if (priceDate === '2026-12-23') expect((base - price) / (price - low), study.key).toBeLessThan(2)
+      expect(studyValuation({ ...c, marketRefresh: { ...c.marketRefresh!, priceDate: '2026-12-23' } }, study, '2026-12-23')!.value, study.key).toMatchObject({ low, base, high })
+      expect(study.sources.length, study.key).toBeGreaterThanOrEqual(4)
+      expect(study.sources.every(s => s.locator && s.asOf <= study.reviewedAt), study.key).toBe(true)
+      expect(report).toContain(`id="${study.key.replace(':', '-')}"`)
+      expect(report).toContain(study.headline)
+    }
+    const gate = (key: string) => { const [low, base] = priceStudy(cnBigRows.find(s => s.key === key)!).values; return (base + 2 * low) / 3 }
+    const near = cnBigRows.filter(s => s.rating !== '观察')
+    expect(near.map(s => s.key)).toEqual(['cn:300750', 'cn:601899', 'cn:300308'])
+    for (const s of near) {
+      const g = gate(s.key), shown = g < 100 ? g.toFixed(1) : String(Math.round(g))
+      expect(s.headline, s.key).toContain(`${shown} 元左右才够便宜`)
+      expect(report, s.key).toContain(`${shown} 元`)
+    }
   })
 })

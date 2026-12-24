@@ -51,7 +51,7 @@ describe('公司库：财报后未更新', () => {
     expect(marks).toHaveLength(1)
     expect(marks[0].textContent).toMatch(new RegExp(`财报后未更新财报 ${localDay()} · 研究(定价)?日 \\d{4}-\\d{2}-\\d{2}`))
     expect(document.querySelectorAll('a[href*="/research-notes/us/"]').length).toBeGreaterThan(0)
-    expect(document.querySelector('a[href*="/research-notes/us/MSFT"]')).toBeNull()
+    expect(document.querySelector('.rn-company-rows a[href*="/research-notes/us/MSFT"]')).toBeNull()
     await act(async () => { fireEvent.click(group.querySelector('button')!) })
     expect(router.state.location.search).not.toContain('er=')
   }, 90_000)

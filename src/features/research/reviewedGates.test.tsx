@@ -1,0 +1,57 @@
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { render, screen } from '@testing-library/react'
+import { MemoryRouter } from 'react-router-dom'
+import { findReviewed, nearCheap, parseReviewedGates, refKeysOf } from './reviewedGates'
+import { NearCheapCard, NewerReview } from './ReviewNotes'
+
+const q = (price: number, currency = 'CNY', extra = {}) => ({ price, priceDate: '2026-12-23', currency, ...extra })
+const items = {
+  'cn:601899': { n: '紫金矿业', r: '条件关注（好公司，当前价赔率不足）', w: { d: '2026-12-24', g: 23.67 }, q: q(24.86) },
+  'cn:300308': { n: '中际旭创', r: '条件关注（好公司，当前价赔率不足）', w: { d: '2026-12-24', g: 353.6 }, q: q(375.83) },
+  'cn:601600': { n: '中国铝业', r: '观察', w: { d: '2026-12-24', g: 7.7 }, q: q(7.74) },
+  'hk:09999': { n: '网易', r: '条件关注', w: { d: '2026-12-24', g: 170 }, q: q(176, 'HKD') },
+  'adr:NTES': { n: '网易', r: '条件关注', w: { d: '2026-12-24', g: 108 }, q: q(110.7, 'USD') },
+  'us:OLD': { n: '旧结论', r: '条件关注', w: { d: '2026-08-01', g: 99 }, q: q(100, 'USD') },
+  'us:FAR': { n: '还很贵', r: '条件关注', w: { d: '2026-12-24', g: 50 }, q: q(100, 'USD') },
+  'us:HALT': { n: '停牌', r: '条件关注', w: { d: '2026-12-24', g: 50 }, q: q(40, 'USD', { tradability: 'unverified' }) },
+  'us:NOPE': { n: '没重看过', r: '条件关注', q: q(100, 'USD') },
+}
+const list = parseReviewedGates({ items })
+
+afterEach(() => vi.unstubAllGlobals())
+
+describe('重看过的公司离便宜价还有多远', () => {
+  it('只列好公司、结论还新、差 10% 以内的；同一家公司的两种股票只列差得少的', () => {
+    expect(list).toHaveLength(8)
+    expect(nearCheap(list).map(r => r.key)).toEqual(['adr:NTES', 'cn:601899', 'cn:300308'])
+    expect(nearCheap(list, { limit: 1 })).toHaveLength(1)
+    expect(parseReviewedGates({ items: [] })).toEqual([])
+  })
+
+  it('主题研究的代码能对上公司库', () => {
+    expect(refKeysOf('300750 / 3750.HK')).toEqual(['cn:300750', 'hk:03750'])
+    expect(refKeysOf('0700.HK')).toEqual(['hk:00700'])
+    expect(refKeysOf('9988.HK / BABA')).toEqual(['hk:09988', 'us:BABA', 'ndx:BABA', 'adr:BABA'])
+    expect(findReviewed(list, '9999.HK')?.key).toBe('hk:09999')
+    expect(findReviewed(list, '600519')).toBeUndefined()
+  })
+
+  it('旧名单提示新结论：没到价、到价、回避各说各的；比旧名单还早的不提示', () => {
+    const show = (review: ReturnType<typeof findReviewed>, after = '2026-10-09') => render(<MemoryRouter><NewerReview review={review} after={after} /></MemoryRouter>).container.textContent
+    const zijin = findReviewed(list, '601899')!
+    expect(show(zijin)).toBe('12 月 24 日新结论：先不买，约 23.67 元才算便宜')
+    expect(show({ ...zijin, gap: -0.02 })).toContain('已经到便宜价（23.67 元）')
+    expect(show({ ...zijin, rating: '回避' })).toContain('先不碰')
+    expect(show(zijin, '2026-12-24')).toBe('')
+    expect(show(undefined)).toBe('')
+  })
+
+  it('卡片：没有到价时说最近的是谁，点名字进公司页', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ version: 1, items }))))
+    render(<MemoryRouter><NearCheapCard /></MemoryRouter>)
+    expect(await screen.findByText('还没有好公司跌到便宜价，最近的是网易')).toBeTruthy()
+    expect(screen.getByText('23.67 元，再跌 5%')).toBeTruthy()
+    expect(screen.getByRole('link', { name: '中际旭创' }).getAttribute('href')).toBe('/research-notes/cn/300308')
+    expect(screen.getByTestId('near-cheap').textContent).toContain('股价截至 12 月 23 日')
+  })
+})

@@ -1,14 +1,16 @@
-// 由复核数据生成公开报告（美国九家、港股十一家、A 股九家与美股外国公司四家各一份）。用法：node docs/research/priority-refresh-2026-12-24/build-report.mjs
+// 由复核数据生成公开报告（美国九家、港股十一家、A 股九家与美股外国公司四家、A 股龙头十三家各一份）。用法：node docs/research/priority-refresh-2026-12-24/build-report.mjs
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { priceStudy } from '../../../src/data/coverage202612/model.ts'
 import { PRIORITY_REPORT, priorityRows } from '../../../src/data/coverage202612/priority.ts'
 import { HK_REPORT, hkRows } from '../../../src/data/coverage202612/priorityHk.ts'
 import { CN_ADR_REPORT, cnAdrRows } from '../../../src/data/coverage202612/priorityCnAdr.ts'
+import { CN_BIG_REPORT, cnBigRows } from '../../../src/data/coverage202612/priorityCnBig.ts'
 
 const nameOf = { 'us:USB': '合众银行（USB）', 'us:STT': '道富银行（STT）', 'us:CB': '丘博保险（CB）', 'us:RMD': '瑞思迈（RMD）', 'us:GM': '通用汽车（GM）', 'us:NVDA': '英伟达（NVDA）', 'us:ADBE': 'Adobe（ADBE）', 'us:HBAN': '亨廷顿银行（HBAN）', 'us:MTB': '美国制商银行（MTB）',
   'hk:00762': '中国联通（00762）', 'hk:02688': '新奥能源（02688）', 'hk:01044': '恒安国际（01044）', 'hk:00868': '信义玻璃（00868）', 'hk:09988': '阿里巴巴（09988）', 'hk:09999': '网易（09999）', 'hk:01109': '华润置地（01109）', 'hk:00688': '中国海外发展（00688）', 'hk:01928': '金沙中国（01928）', 'hk:02196': '复星医药（02196）', 'hk:01385': '上海复旦（01385）', 'adr:BABA': '阿里巴巴美股（BABA）', 'adr:NTES': '网易美股（NTES）',
-  'cn:002415': '海康威视（002415）', 'cn:002130': '沃尔核材（002130）', 'cn:002602': '世纪华通（002602）', 'cn:603444': '吉比特（603444）', 'cn:600132': '重庆啤酒（600132）', 'cn:603605': '珀莱雅（603605）', 'cn:688278': '特宝生物（688278）', 'cn:688578': '艾力斯（688578）', 'cn:600299': '安迪苏（600299）', 'adr:GSK': '葛兰素史克（GSK）', 'adr:INFY': '印孚瑟斯（INFY）', 'adr:TAL': '好未来（TAL）', 'adr:GRAB': 'Grab（GRAB）' }
+  'cn:002415': '海康威视（002415）', 'cn:002130': '沃尔核材（002130）', 'cn:002602': '世纪华通（002602）', 'cn:603444': '吉比特（603444）', 'cn:600132': '重庆啤酒（600132）', 'cn:603605': '珀莱雅（603605）', 'cn:688278': '特宝生物（688278）', 'cn:688578': '艾力斯（688578）', 'cn:600299': '安迪苏（600299）', 'adr:GSK': '葛兰素史克（GSK）', 'adr:INFY': '印孚瑟斯（INFY）', 'adr:TAL': '好未来（TAL）', 'adr:GRAB': 'Grab（GRAB）',
+  'cn:300750': '宁德时代（300750）', 'cn:601899': '紫金矿业（601899）', 'cn:300308': '中际旭创（300308）', 'cn:603993': '洛阳钼业（603993）', 'cn:300502': '新易盛（300502）', 'cn:601600': '中国铝业（601600）', 'cn:600362': '江西铜业（600362）', 'cn:600489': '中金黄金（600489）', 'cn:002648': '卫星化学（002648）', 'cn:002001': '新和成（002001）', 'cn:600522': '中天科技（600522）', 'cn:000807': '云铝股份（000807）', 'cn:600741': '华域汽车（600741）' }
 const snapshot = JSON.parse(readFileSync('src/data/companyMarketSnapshot.json', 'utf8'))
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const id = key => key.replace(':', '-')
@@ -73,5 +75,10 @@ write({
   out: CN_ADR_REPORT, rows: cnAdrRows, title: '十三家 A 股和美股公司最新财报复核', h1: '九家 A 股、四家美股外国公司最新财报复核', unitName: '人民币元，最后四行为美元',
   lead: '按 10 月的旧估价，这十三家都显得便宜。用最新财报重算以后，没有一家够便宜，都先不买。最接近的是两家：艾力斯要跌到 70 元左右，印孚瑟斯要跌到 11.2 美元左右，往上的空间才是往下的两倍。九家降为「观察」，海康威视、吉比特、艾力斯、印孚瑟斯仍是「条件关注」。旧估价偏高的原因：把涨得最快那几年的倍数套到了变慢的公司上，或者把一次性收益算进了利润。',
   basis: '财务数字来自巨潮资讯和美国证监会的公告原件，股价倍数用年底收盘价除以当年每股盈利推算。A 股三季报都没有审计。',
+})
+write({
+  out: CN_BIG_REPORT, rows: cnBigRows, title: '十三家 A 股龙头最新财报复核', h1: '十三家 A 股龙头最新财报复核', unitName: '人民币元',
+  lead: '市值 500 亿元以上、按 10 月旧估价显得便宜的 A 股公司，一共就这十三家。用最新财报重算以后，没有一家够便宜，但有三家已经不远：紫金矿业要跌到约 23.7 元（现在 24.86 元），中际旭创约 354 元（现在 375.83 元），宁德时代约 193 元（现在 209.72 元）。到了这个价，往上的空间才是往下的两倍。另外十家先不看：市盈率低，多半是因为铜、铝、金、光纤、油价这一年涨得太高，价格一回落，利润就会变少。',
+  basis: '财务数字来自巨潮资讯的公告原件，收入和利润逐家用原件核对过；股价倍数用年底收盘价除以当年每股盈利推算。A 股三季报都没有审计。',
 })
 console.log('ok')

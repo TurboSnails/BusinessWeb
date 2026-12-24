@@ -41,6 +41,7 @@ import { RESEARCH_STAGE, researchStage, type ResearchStage } from '../features/s
 import { researchDateText, STALE_LABEL } from '../features/signals/reportFreshness'
 import { useReportDates } from '../features/signals/useReportDates'
 import { cheapOnes, isCheap, libraryPlain } from '../features/signals/libraryPlain'
+import { NearCheapCard } from '../features/research/ReviewNotes'
 import PlainCard from '../components/PlainCard'
 import { hold } from '../utils/hold'
 import { localDay } from '../components/DecisionDialog'
@@ -680,6 +681,7 @@ export default function ResearchNotes(): JSX.Element {
                 股价每天会更新，评级不会跟着变。点公司名字，能看到结论是哪天写的。
               </>} />
       )}
+      {activeTab === 'companies' && view === 'list' && <NearCheapCard />}
       {activeTab === 'companies' && (
         <div className="rn-info-bar">
           {!combinedLoading && <PageDataFreshness

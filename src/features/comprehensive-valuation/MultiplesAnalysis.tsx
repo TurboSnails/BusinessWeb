@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import PlainFold from '../../components/PlainFold'
 import { isReport, loadReports, type ValuationReport } from '../valuation'
 import { loadLast } from '../valuation/session'
 import { applyMultiple, calculateMultiples, MULTIPLE_LABELS, MULTIPLE_METHODS, researchFromReport, type MultipleMethod, type MultipleRow, type MultipleResearch } from './multiples'
@@ -39,8 +40,7 @@ export default function MultiplesAnalysis({ research, setResearch, inputs, curre
       setError(''); setNotice(`已采用 ${MULTIPLE_LABELS[method]} 三情景价格；分红归零、概率留空，请重新核实。后续修改假设须再次采用。`)
     } catch (e) { setError(e instanceof Error ? e.message : '未能带入情景。'); setNotice('') }
   }
-  return <section id="multiples" className="cv-section" aria-labelledby="cv-multiples-title">
-    <h2 id="cv-multiples-title">PE、PEG、PB 估值分析</h2>
+  return <PlainFold id="multiples" className="cv-section" title="PE、PEG、PB 估值分析" plain="用市盈率、市净率算算大概值多少钱。">
     <p>先解释盈利、增长与净资产，再选择合理倍数。三种方法分别判断，不自动平均；PE 与 PEG 共享 EPS 和增长假设，不算独立证据。</p>
     <div className="cv-import">
       <label>工作台报告<select value={reports.length ? selected : ''} onChange={e => setSelected(e.target.value)}><option value="" disabled>选择本机报告</option>{reports.map((r, i) => <option key={i} value={String(i)}>{r.snapshot.security.name} · {r.snapshot.security.code} · {r.snapshot.asOf}</option>)}</select></label>
@@ -83,5 +83,5 @@ export default function MultiplesAnalysis({ research, setResearch, inputs, curre
     <p>{research.adopted ? `当前已采用 ${MULTIPLE_LABELS[research.adopted]} 情景价。` : '当前乘数假设尚未带入收益表；下方可能保留教学示例或先前手填价格。请核对后点击采用。'}</p>
     <p className="cv-note">现价约束 = 未来价格 ÷ (1 + 要求回报率)^年数，未含分红、税费；不代表确定内在价值。采用按钮只复制该方法的未来价格，绝不把折现后的现价约束当未来卖价。基准日估值需先建立未来假设，才能带入收益表。</p>
     {notice && <p role="status">{notice}</p>}{error && <p role="alert" className="cv-error">{error}</p>}
-  </section>
+  </PlainFold>
 }

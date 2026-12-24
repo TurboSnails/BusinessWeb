@@ -3,28 +3,25 @@ import { Link, useLocation, useParams } from 'react-router-dom'
 import { usePageSeo } from '../components/RouteSeo'
 import { CompanyResearch, RESEARCH_BY_ID, researchPercent, type ResearchSource } from '../data/futureTrendsResearch'
 
-import { presentation, priorityNames, displayText, priceLabel } from '../data/futureTrendsPresentation'
+import { presentation, priorityNames, displayText, percentLabel, priceLabel } from '../data/futureTrendsPresentation'
 import '../styles/future-trends.css'
 import { Page } from '../components/ui'
+import PlainCard from '../components/PlainCard'
+import PlainFold from '../components/PlainFold'
 import { researchSources, type SourceRecord } from '../features/future-trends/researchSources'
-import ReportToc, { type TocGroup } from '../features/invest-depth/ReportToc'
+import { companyVerdict, firstSentence, plainResearchText as plain, splitMetrics } from '../features/future-trends/companyPlain'
+import { monthDay, reviewPath } from '../features/research/ReviewNotes'
+import { findReviewed, useReviewedGates } from '../features/research/reviewedGates'
 
-/** 目录按读者要问的问题分组：先看结论，再核业务证据，最后找风险与反证；编号对应 titles / section-N */
-const TOC_GROUPS: TocGroup[] = [
-  { name: '结论', items: [{ id: 'ft-conclusion', label: '研究结论' }, { id: 'section-8', label: '估值与胜率' }, { id: 'section-9', label: '价格纪律' }] },
-  { name: '业务证据', items: [{ id: 'section-1', label: '业务' }, { id: 'section-2', label: '业务分布与驱动' }, { id: 'section-7', label: '护城河' }, { id: 'section-6', label: '财务' }, { id: 'section-3', label: '优势与缺点' }, { id: 'section-4', label: '行业与周期' }] },
-  { name: '风险反证', items: [{ id: 'section-10', label: '风险与证伪' }, { id: 'section-11', label: '多空交锋' }, { id: 'section-12', label: '口径陷阱' }, { id: 'section-13', label: '验证日历' }] },
-  { name: '来源', items: [{ id: 'section-14', label: '来源与说明' }, { id: 'section-0', label: '研究信息' }] },
-]
+function List({ items }: { items: string[] }): JSX.Element { return <ul>{items.map((x, i) => <li key={i}>{plain(x)}</li>)}</ul> }
 
-const titles = ['研究信息', '公司与赚钱机制', '业务分布与驱动', '优势与缺点', '行业与周期', '综合结论卡', '关键指标及日期', '增长与护城河', '三情景、盈亏比与胜率', '价格与研究纪律', '风险与量化证伪', '多视角与多空交锋', '口径陷阱与缺失证据', '验证日历', '研究说明与来源']
-function List({ items }: { items: string[] }): JSX.Element { return <ul>{items.map((x, i) => <li key={i}>{displayText(x)}</li>)}</ul> }
+/** 收起块里的一小节；section-N 编号不能改，站内搜索和旧链接都指到这里 */
+function Part({ n, title, children }: { n: number; title: string; children: React.ReactNode }): JSX.Element {
+  return <section id={`section-${n}`} className="ft-part"><h3>{title}</h3>{children}</section>
+}
 
-function ResearchSection({ index, children }: { index: number; children: React.ReactNode }): JSX.Element {
-  const supplementary = [0, 3, 4, 11, 12].includes(index)
-  return <section id={`section-${index}`} className="ft-section">{supplementary
-    ? <details><summary>{titles[index]}</summary>{children}</details>
-    : <><h2>{titles[index]}</h2>{children}</>}</section>
+function MetricList({ rows }: { rows: string[][] }): JSX.Element {
+  return <dl className="ft-metrics">{rows.map(([k, v], i) => <div key={i}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
 }
 
 declare const __RESEARCH_QUOTE_FILES__: string[]
@@ -51,6 +48,7 @@ export default function FutureTrendCompany(): JSX.Element {
   const { id = '' } = useParams()
   const summary = RESEARCH_BY_ID.get(id)
   usePageSeo(summary ? `${summary.name}（${summary.code}）｜主题研究` : undefined, summary?.headline)
+  const reviewed = useReviewedGates()
   const [report, setReport] = useState<CompanyResearch | null>(null)
   const [error, setError] = useState('')
   const [attempt, setAttempt] = useState(0)
@@ -68,37 +66,64 @@ export default function FutureTrendCompany(): JSX.Element {
   const d = report
   const money = (v: number | null) => priceLabel(v, summary.currency)
   const percent = (v: number | null) => displayText(researchPercent(v))
+  const review = findReviewed(reviewed, summary.code)
+  const newer = review && review.date > summary.asOf ? review : undefined
+  const verdict = companyVerdict(summary, newer)
+  const metrics = d ? splitMetrics(d.metrics) : null
+  const hasModel = summary.ratio !== null || summary.up !== null
   return <Page className="ft ft-reader">
     <nav aria-label="返回研究列表" className="ui-cluster ft-reader-nav"><Link to={back}>← 返回列表</Link><Link to="/future-trends?tab=core">核心研究</Link><Link to="/future-trends?tab=ai">产业目录</Link></nav>
     <header className="ft-reader-hero"><h1>{summary.name} <small>{summary.code} · {p.industry}</small></h1>
       <span className={`ft-badge ft-badge--${p.priority}`}>{priorityNames[p.priority]}</span>
-      <p><strong>原研究理由</strong>　{displayText(p.reason)}</p><p className="ft-wait"><strong>原研究跟踪条件</strong>　{displayText(p.watch)}</p>
-      <div className="ft-reader-stats"><div><small>报价 · {displayText(summary.priceDate)}</small><strong>{money(summary.price)}</strong></div><div><small>2:1 情景条件价</small><strong>{money(summary.threshold)}</strong></div><div><small>按该报价计算的情景盈亏比</small><strong>{summary.ratio === null ? '暂不适用' : `${summary.ratio.toFixed(2)} : 1`}</strong></div></div>
-      <details id="ft-conclusion" className="ft-method"><summary>研究结论与完成程度</summary><p>{displayText(summary.headline)}</p><p>{summary.rating} · 证据确定性：{summary.certainty}</p><p>{summary.valuationStatus}</p></details>
-      <p className="ft-method">研究日期 {summary.asOf} · {summary.depth}。情景价格与概率沿用原研究假设。报价变化会改变盈亏比，实际胜率尚未校准。</p>
-      <ReportToc groups={TOC_GROUPS} watch={d ? 'ready' : error ? 'error' : 'loading'} />
+      <PlainCard testId="trend-company-verdict" title={verdict.title} action={verdict.action} tone={verdict.tone} rows={verdict.rows}
+        note={newer
+          ? <>这是 {monthDay(newer.date)}按最新财报重看的结果，<Link to={reviewPath(newer)}>点这里看新结论</Link>。下面是 {monthDay(summary.asOf)}的旧研究，和它不一样时以新的为准。</>
+          : `这页是 ${monthDay(summary.asOf)}的旧研究。报价每天更新，估价没有跟着重算。`} />
+      <p><strong>当时为什么看它：</strong>{plain(p.reason)}</p><p><strong>要等什么：</strong>{plain(p.watch)}</p>
     </header>
     {error && <p role="alert">{error} <button className="ft-export" type="button" onClick={() => setAttempt(x => x+1)}>重新加载</button></p>}{!d && !error && <p role="status">正在加载公司分析…</p>}
-    {d && [1,2,7,6,8,9,10,13,3,4,11,12,0,14].map(i => <ResearchSection key={i} index={i}>
-      {i === 0 && <><p>{displayText(d.period)}</p><p>现价：{displayText(d.priceText)}；时间：{displayText(d.priceDate)}（市场当地时间，不统一称收盘）。</p><p>关联趋势：{d.trends.join('；')}。主要盈利驱动：{displayText(d.primaryTrend)}；共同风险：{displayText(d.riskGroup)}。</p></>}
-      {i === 1 && <><p>{displayText(d.profile)}</p><p>{displayText(d.mechanism)}</p></>}
-      {i === 2 && <><List items={d.segments} /><h3>决定结果的变量</h3><List items={d.drivers} /><p>目录角色不等于收入占比；未披露分部比例时不填造占比。</p></>}
-      {i === 3 && <><h3>优势</h3><List items={d.pros} /><h3>缺点与代价</h3><List items={d.cons} /></>}
-      {i === 4 && <List items={d.industry} />}
-      {i === 5 && <><p><strong>{displayText(d.rating)}</strong> · 证据确定性：{displayText(d.certainty)}</p><p>{displayText(d.headline)}</p><p>护城河：{displayText(d.moat)}</p><p>最大隐忧：{displayText(d.concern)}</p><p>估值状态：{displayText(d.valuationStatus)}</p><p>核心是优先长期研究名单，当前未认证买入，不等于建议立即配置。</p></>}
-      {i === 6 && <><div className="ui-table-wrap"><table className="ui-table ft-reader-table"><tbody>{d.metrics.map(([k, v], j) => <tr key={j}><th>{k}</th><td>{displayText(v)}</td></tr>)}</tbody></table></div><details><summary>旧判断与本次调整</summary><List items={d.prior} /></details></>}
-      {i === 7 && <><h3>增长链条</h3><List items={d.growth} /><h3>护城河能否转成现金</h3><List items={d.moatAnalysis} /></>}
-      {i === 8 && <><p><strong>{displayText(d.modelNote)}</strong></p><div className="ui-table-wrap"><table className="ui-table ft-reader-table"><thead><tr>{['情景', '盈利与倍数假设', '隐含价格', '相对现价', '主观概率'].map(x => <th key={x}>{x}</th>)}</tr></thead><tbody>{d.scenarios.map(s => <tr key={s.name}><th>{s.name}</th><td>{displayText(s.assumption)}</td><td>{money(s.price)}</td><td>{d.price && s.price ? percent(s.price / d.price - 1) : '待核实'}</td><td>{s.probability === null ? '—' : `${Math.round(s.probability * 100)}%`}</td></tr>)}</tbody></table></div>
-        <p>条件盈亏比 R = (Base − P) / (P − Bear)：<strong>{d.ratio === null ? '不适用／缺失' : `${d.ratio.toFixed(4)} : 1`}</strong>。{d.price !== null && d.scenarios[1].price !== null && d.price >= d.scenarios[1].price ? '价格锚点已达到或超过基准价，上行不足，不能报正赔率。' : d.price !== null && d.scenarios[0].price !== null && d.price <= d.scenarios[0].price ? '价格锚点已低于悲观价，分母不成立，须重新检查下行情景。' : '仅在 Bear < P < Base 时有效。'}</p>
-        <p>基准上行 {percent(d.up)} · 悲观下行 {percent(d.down === null ? null : -d.down)} · 2:1 条件门槛价 {money(d.threshold)}。</p>
-        <p><strong>{displayText(d.winRate)}</strong></p><p>二点模型保本所需胜率：{percent(d.breakEven)}；期望收益：{d.expected === null ? '待核实' : percent(d.expected)}。</p><p>{displayText(d.probabilityNote)}</p>
-        <h3>独立估值核对</h3><p>{displayText(d.secondMethod)}</p><h3>敏感性</h3><List items={d.sensitivity} /><p>保留未四舍五入值计算；显示小数不代表估值具有同等预测精度。情景价格不含分红、税费与交易成本。</p></>}
-      {i === 9 && <List items={d.discipline} />}
-      {i === 10 && <><p>{displayText(d.concern)}</p><List items={d.falsification} /></>}
-      {i === 11 && <><p>单模型多视角复核；没有独立专家或子代理参与，不以投票代替证据。</p>{d.debate.map(v => <div key={v.perspective}><h3>{v.perspective} · {v.stance}</h3><p>支持：{displayText(v.evidence)}</p><p>反证：{displayText(v.counter)}</p></div>)}<p><strong>综合裁决：</strong>{displayText(d.verdict)}</p></>}
-      {i === 12 && <><h3>口径陷阱</h3><List items={d.pitfalls} /><h3>尚待补充的证据</h3><List items={d.missing} /></>}
-      {i === 13 && <List items={d.calendar} />}
-      {i === 14 && <><p>条件化研究，不是收益保证或个人交易指令。来源仅支持其明确披露的事实；判断、预测和情景价格由分析者承担。未核实项不作为确定事实。</p><ResearchSources sources={d.sources} /><a href={`${import.meta.env.BASE_URL}research/future-trends-2026-10-09/companies/${id}.json`} download>下载完整公司研究 JSON</a></>}
-    </ResearchSection>)}
+    {d && metrics && <>
+      <PlainFold id="ft-business" title="做什么生意" plain={firstSentence(d.profile)}>
+        <Part n={1} title="做什么、靠什么赚钱"><p>{plain(d.profile)}</p><p>{plain(d.mechanism)}</p></Part>
+        <Part n={2} title="分几块业务"><List items={d.segments} /><h4>赚多赚少看什么</h4><List items={d.drivers} /></Part>
+        <Part n={4} title="这个行业怎么样"><List items={d.industry} /></Part>
+      </PlainFold>
+      <PlainFold id="ft-good-bad" title="好在哪、差在哪" plain={`好：${firstSentence(d.pros[0], 30) || '没查到'}`}>
+        <Part n={3} title="好处和坏处"><h4>好处</h4><List items={d.pros} /><h4>坏处</h4><List items={d.cons} /></Part>
+        <Part n={7} title="能不能一直赚下去"><h4>增长靠什么</h4><List items={d.growth} /><h4>别人抢不抢得走</h4><List items={d.moatAnalysis} /></Part>
+        <Part n={11} title="看好和看坏的人各怎么说"><p>两边的话都出自同一次研究，不是几位专家投票。</p>{d.debate.map(v => <div key={v.perspective}><h4>{v.perspective} · {v.stance}</h4><p>支持：{plain(v.evidence)}</p><p>反对：{plain(v.counter)}</p></div>)}<p><strong>合起来看：</strong>{plain(d.verdict)}</p></Part>
+      </PlainFold>
+      <PlainFold id="ft-risk" title="最怕什么" plain={firstSentence(d.concern)}>
+        <Part n={10} title="最怕什么、出现什么就放弃"><p>{plain(d.concern)}</p><List items={d.falsification} /></Part>
+        <Part n={13} title="接下来看哪几天"><List items={d.calendar} /></Part>
+      </PlainFold>
+      <PlainFold id="ft-conclusion" title="财报数字" plain={metrics.missing.length ? `有 ${metrics.missing.length} 项没查到。` : '主要数字都查到了。'}>
+        <Part n={6} title="查到的数字">{!metrics.known.some(([, v]) => v === plain(d.headline)) && <p>{plain(d.headline)}</p>}<MetricList rows={metrics.known} />
+          {metrics.missing.length > 0 && <p><strong>没查到：</strong>{metrics.missing.join('、')}。</p>}
+          {metrics.old.length > 0 && <details><summary>更早的旧资料（没再核，{metrics.old.length} 项）</summary><MetricList rows={metrics.old} /></details>}
+          <details><summary>旧判断和这次改了什么</summary><List items={d.prior} /></details></Part>
+      </PlainFold>
+      <PlainFold id="ft-value" title="便宜价怎么算的" plain={hasModel ? '按最差、一般、最好三种情况估的，还没核实。' : '还没估过价。'}>
+        <Part n={8} title="三种情况各值多少">
+          <p>{plain(d.modelNote)}</p>
+          {hasModel && <><dl className="ft-metrics">{d.scenarios.map(s => <div key={s.name}><dt>{s.name}</dt><dd><strong>{money(s.price)}</strong>{d.price && s.price ? `，比现价 ${percentLabel(s.price / d.price - 1)}` : ''}{s.probability === null ? '' : `，猜的可能性 ${Math.round(s.probability * 100)}%`}<small>{plain(s.assumption)}</small></dd></div>)}</dl>
+            <MetricList rows={[
+              ['按该报价计算的情景盈亏比', d.ratio === null ? '不适用' : `${d.ratio.toFixed(2)} : 1`],
+              ['便宜价', money(d.threshold)],
+              ['概率和平均收益', `${displayText(d.winRate)}${d.expected === null ? '' : `；按这些概率平均下来 ${percentLabel(d.expected)}`}`],
+              ['不亏钱至少要猜对几成', percent(d.breakEven)],
+            ]} />
+            {d.ratio === null && d.price !== null && d.scenarios[1].price !== null && d.price >= d.scenarios[1].price && <p>现在的价已经到了或超过一般情况的价，没有往上的空间。</p>}
+            {d.price !== null && d.scenarios[0].price !== null && d.price <= d.scenarios[0].price && <p>现在的价比最差情况还低，最差情况要重新算。</p>}
+            <details><summary>改一点假设会差多少、概率怎么来的</summary><List items={d.sensitivity} /><p>{displayText(d.probabilityNote)}</p></details></>}
+          <p>{plain(d.secondMethod)}</p></Part>
+        <Part n={9} title="买之前记住"><List items={d.discipline} /></Part>
+      </PlainFold>
+      <PlainFold id="ft-sources" title="资料从哪来、还缺什么" plain={`还缺 ${d.missing.length} 样东西没查到。`}>
+        <Part n={12} title="还缺什么"><List items={d.missing} /><h4>容易看错的地方</h4><List items={d.pitfalls.filter(x => !x.startsWith('[MISSING]'))} /></Part>
+        <Part n={14} title="资料来源"><p>来源只证明它写明的事实；判断和估价是研究的人自己做的，不保证赚钱。</p><ResearchSources sources={d.sources} /><a href={`${import.meta.env.BASE_URL}research/future-trends-2026-10-09/companies/${id}.json`} download>下载完整公司研究 JSON</a></Part>
+        <Part n={0} title="研究信息"><p>{plain(d.period)}</p><p>{summary.depth}；{plain(d.valuationStatus)}。</p><p>相关主题：{d.trends.join('、')}。</p></Part>
+      </PlainFold>
+    </>}
   </Page>
 }

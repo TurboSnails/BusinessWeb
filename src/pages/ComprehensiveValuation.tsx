@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { ArrowUpRight, Download, RotateCcw } from 'lucide-react'
+import PlainFold from '../components/PlainFold'
 import { Page } from '../components/ui'
 import { calculateScenarios, exampleInputs, SCENARIO_NAMES, type ValuationInputs } from '../features/comprehensive-valuation/model'
 import MultiplesAnalysis from '../features/comprehensive-valuation/MultiplesAnalysis'
@@ -48,9 +49,9 @@ function ScenarioCalculator({ inputs, setInputs, currency, setCurrency }: {
     setInputs({ ...inputs, scenarios: inputs.scenarios.map((row, i) => i === index ? { ...row, [field]: value } : row) })
   }
   return (
-    <section id="scenario" className="cv-calculator" aria-labelledby="cv-scenario-title">
+    <PlainFold id="scenario" title="把假设放进三种情景" plain="填三个价钱：坏的、一般的、好的，算算值不值得买。">
       <div className="cv-section-heading">
-        <div><h2 id="cv-scenario-title">把假设放进三种情景</h2><p>手工输入研究假设，即时比较收益与价差比。初始值为教学示例，非真实公司行情。</p></div>
+        <div><p>手工输入研究假设，即时比较收益与价差比。初始值为教学示例，非真实公司行情。</p></div>
         <button type="button" className="cv-button" onClick={() => { setInputs(exampleInputs()); setCurrency('CNY') }}><RotateCcw size={15} aria-hidden="true" />恢复示例</button>
       </div>
       <div className="cv-inputs">
@@ -85,7 +86,7 @@ function ScenarioCalculator({ inputs, setInputs, currency, setCurrency }: {
         </div>
       )}
       <p className="cv-warning">悲观情景不是保底，也不是最大回撤。请另测融资断裂、技术替代、流动性冻结及股权归零；本页不自动给出买卖评级或个人仓位。</p>
-    </section>
+    </PlainFold>
   )
 }
 
@@ -149,16 +150,14 @@ export default function ComprehensiveValuation(): JSX.Element {
         <button type="button" className="cv-button" onClick={() => setDraft(emptyDraft())}>新建研究（清空本页草稿）</button>
       </header>
       <nav className="cv-overview" aria-label="综合估值四维导航">{QUESTIONS.map((q, i) => <a key={q.id} href={`#${q.id}`}><span>{i + 1} / {q.name}</span><strong>{q.title}</strong><small>{q.detail}</small></a>)}</nav>
-      <section id="quality" className="cv-section" aria-labelledby="cv-quality-title">
-        <h2 id="cv-quality-title">买什么：现金与资本回报支撑的好生意</h2>
+      <PlainFold id="quality" className="cv-section" title="买什么：现金与资本回报支撑的好生意" plain="先弄清这家公司靠什么赚钱，能不能一直赚。">
         <div className="cv-two-column"><p>先拆“谁付钱 → 收费方式 → 量价与结构 → 利润 → 再投资与现金”。选出真正控制结果的 2–3 个变量，检验护城河能否变成可持续的每股现金。</p><ul><li>看 ROIC 与 WACC 的利差、持续期和增量回报，不统一套 15% 门槛。</li><li>增长需要再投资；历史高回报不保证新项目也赚钱。</li><li>核对现金转换、债务到期、股权激励与摊薄、回购价格和资本配置。</li></ul></div>
-      </section>
-      <section id="pricing" className="cv-section" aria-labelledby="cv-pricing-title">
-        <h2 id="cv-pricing-title">什么价格：先还原财务，再交叉验证</h2>
+      </PlainFold>
+      <PlainFold id="pricing" className="cv-section" title="什么价格：先还原财务，再交叉验证" plain="换几种算法都算一遍，看结果差多少。">
         <p>选择适用的主锚与辅锚，解释共同假设和分歧。今日内在价值是折现到今天的现金流价值；未来情景价是某个兑现时点的假设交易价格，两者分列。</p>
         <div className="cv-table-wrap ui-table-wrap" role="region" aria-label="估值方法与使用边界，可横向滚动" tabIndex={0}><table className="cv-method-table"><thead><tr><th scope="col">工具</th><th scope="col">怎样用</th><th scope="col">必须核对</th></tr></thead><tbody>{METHODS.map(([name, use, limit]) => <tr key={name}><th scope="row">{name}</th><td>{use}</td><td>{limit}</td></tr>)}</tbody></table></div>
         <p className="cv-note">现金流折现与财报自动采集可进入 <Link to="/dcf">DCF 计算器</Link> / <Link to="/valuation">估值工作台</Link>。下方测算用于比较你已建立的未来情景，不自动生成财报或目标价。</p>
-      </section>
+      </PlainFold>
       <MultiplesAnalysis research={multiples} setResearch={value => setDraft(d => ({ ...d, multiples: value }))} inputs={inputs} currency={currency}
         onImport={value => setDraft(d => ({ ...d, company: value.company, currency: value.currency, multiples: value.research,
           notes: ['', '', '', ''], checked: CHECKS.map(() => false),
@@ -166,23 +165,21 @@ export default function ComprehensiveValuation(): JSX.Element {
         }))}
         onApply={(value, method) => setDraft(d => ({ ...d, inputs: value, multiples: { ...d.multiples, adopted: method } }))} />
       <ScenarioCalculator inputs={inputs} setInputs={setInputs} currency={currency} setCurrency={setCurrency} />
-      <section id="expectations" className="cv-section" aria-labelledby="cv-expectations-title">
-        <h2 id="cv-expectations-title">什么时候：让预期差有证据、有期限</h2>
+      <PlainFold id="expectations" className="cv-section" title="什么时候：让预期差有证据、有期限" plain="写清你和别人想的哪里不一样，哪天能知道对错。">
         <div className="cv-two-column"><div><p>记录有日期的一致预期、你的不同假设、财务传导和验证窗口。缺少共识资料就标缺失，不能把自己的模型当市场预期。</p><p>宏观、利率与行业库存周期作为条件情景。降息可能伴随盈利下修、信用利差上升，不保证估值扩张。</p></div><div className="cv-equation"><strong>价格回报 = EPS 倍数 × PE 倍数 − 1</strong><p>假设 EPS 增长 30%：PE 15 → 25，价格回报 +116.67%；PE 60 → 25，价格回报 −45.83%。</p><small>仅适用于起末正 EPS、同口径情形；这是价格分解，不是预测。总回报还需分红、汇率与费用。</small></div></div>
-      </section>
-      <section id="risk" className="cv-section" aria-labelledby="cv-risk-title">
-        <h2 id="cv-risk-title">买多少：先定义损失预算与退出条件</h2>
+      </PlainFold>
+      <PlainFold id="risk" className="cv-section" title="买多少：先定义损失预算与退出条件" plain="先想好最多亏多少钱，再决定买多少。">
         <p>悲观价不保证损失有限。先独立检验融资断裂、经营与估值同时恶化等尾部，再看组合里有多少公司会因同一风险一起下跌。</p>
         <p className="cv-formula">仓位约束 ≤ min（单标的上限，损失预算 ÷ 压力损失率，流动性上限，行业 / 因子剩余额度）</p>
         <div className="cv-two-column"><ul><li>预算与损失按同一总资产基数；跳空和无法成交可能导致超预算。</li><li>多家同主题公司可能共享风险；危机时不能沿用平时的相关性。</li><li>退出分别记录：论点证伪、赔率不足、组合风险超限、验证期限届满。</li></ul><div><p>凯利只作辅助敏感性工具。二元赌局公式不能直接套用股票三情景；分数凯利也不保证安全，不覆盖已采用策略的仓位上限。</p><p className="cv-note">普通研究不自动给个人比例。项目个人策略仅在明确采用后适用；可结合 <Link to="/investment-plan-2026">投资计划</Link> 核对资金与纪律。</p></div></div>
-      </section>
-      <section id="research-card" className="cv-section" aria-labelledby="cv-card-title">
-        <div className="cv-section-heading"><div><h2 id="cv-card-title">留下一张可复核的研究卡</h2><p>写事实与来源，再写假设、最大反证和下次验证日期。草稿保存在当前浏览器，下载可保存含乘数假设与来源的完整研究卡。</p></div><button type="button" className="cv-button" onClick={download}><Download size={16} aria-hidden="true" />下载研究卡</button></div>
+      </PlainFold>
+      <PlainFold id="research-card" className="cv-section" title="留下一张可复核的研究卡" plain="把想法写下来，以后好对答案。">
+        <div className="cv-section-heading"><div><p>写事实与来源，再写假设、最大反证和下次验证日期。草稿保存在当前浏览器，下载可保存含乘数假设与来源的完整研究卡。</p></div><button type="button" className="cv-button" onClick={download}><Download size={16} aria-hidden="true" />下载研究卡</button></div>
         <label className="cv-company">公司名称 / 代码<input value={company} onChange={e => setCompany(e.target.value)} placeholder="填写你正在研究的公司" /></label>
         <div className="cv-notes">{QUESTIONS.map((q, i) => <label key={q.id}>{q.name} · {q.title}<textarea rows={4} value={notes[i]} onChange={e => setNotes(notes.map((note, j) => i === j ? e.target.value : note))} placeholder="证据与来源日期 / 核心假设 / 最大反证 / 验证阈值与日期" /></label>)}</div>
         <fieldset className="cv-checklist"><legend>导出前自查 · {checked.filter(Boolean).length} / {CHECKS.length}</legend>{CHECKS.map((label, i) => <label key={label}><input type="checkbox" checked={checked[i]} onChange={e => setChecked(checked.map((value, j) => i === j ? e.target.checked : value))} /><span>{label}</span></label>)}</fieldset>
         {exportError && <p role="alert" className="cv-error">{exportError}</p>}
-      </section>
+      </PlainFold>
       <footer className="cv-sources"><h2>方法来源与适用边界</h2><p>用户提出的四维框架经 Codex 与 Claude 讨论整合，嵌入项目五步研究流程；不代表各位投资大师共同采用这一套公式。框架尚未经过策略回测，勾选清单不代表独立审核。</p><p><a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/valquestions/R%26D.htm">Damodaran：研发与估值</a> · <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/valquestions/growth.htm">增长与再投资</a> · <a href="https://www.oaktreecapital.com/insights/memo/thinking-about-macro">Marks：宏观预测</a> · <a href="https://web.stanford.edu/~boyd/papers/kelly.html">凯利与风险约束</a></p><p><Link to="/research-notes?tab=method">查看完整研究标准 →</Link></p><p>本页仅供研究参考，不构成个人投资建议。</p></footer>
     </Page>
   )
