@@ -46,8 +46,8 @@
 .ate-mem-card__blurb { color: var(--text-secondary); font-size: .78rem; overflow-wrap: anywhere; }
 .ate-mem-card__price { margin-top: 6px; font: 650 1.35rem/1.2 var(--font-serif); font-variant-numeric: tabular-nums; }
 .ate-mem-card__chg { display: flex; flex-wrap: wrap; gap: 2px 10px; margin-top: 4px; font-size: .78rem; font-variant-numeric: tabular-nums; }
-.ate-mem-card__chg span[data-tone="up"] { color: var(--up); font-weight: 650; }
-.ate-mem-card__chg span[data-tone="down"] { color: var(--down); font-weight: 650; }
+.ate-mem-card__chg span[data-tone="up"] { color: var(--up-ink); font-weight: 650; }
+.ate-mem-card__chg span[data-tone="down"] { color: var(--down-ink); font-weight: 650; }
 .ate-mem-card__chg span[data-tone="flat"] { color: var(--text-secondary); }
 .ate-mem-spark { display: block; width: 100%; max-width: 120px; height: 28px; margin-top: 6px; }
 .ate-mem-spark path { fill: none; stroke-width: 1.6; vector-effect: non-scaling-stroke; }

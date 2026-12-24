@@ -54,7 +54,7 @@ export const trHoverStyle: React.CSSProperties = {
 export const highlightStyle: React.CSSProperties = {
   background: 'color-mix(in srgb, var(--system-orange) 10%, transparent)', // System Orange low opacity
   fontWeight: '600',
-  color: 'var(--system-orange)',
+  color: 'var(--warm-ink)',
   borderRadius: '6px',
   padding: '4px 8px',
   display: 'inline-block'

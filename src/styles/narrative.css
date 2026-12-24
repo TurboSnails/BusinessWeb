@@ -17,8 +17,8 @@
 .ne-section { margin: 1.75rem 0; }
 .ne-section h2 { font-size: 1.12rem; margin: 0 0 0.35rem; }
 .ne-num { font-variant-numeric: tabular-nums; white-space: nowrap; }
-.ne-tone-up { color: var(--ne-up); }
-.ne-tone-down { color: var(--ne-down); }
+.ne-tone-up { color: var(--up-ink); }
+.ne-tone-down { color: var(--down-ink); }
 .ne-tone-flat { color: var(--ne-muted); }
 .ne-link { background: none; border: 0; padding: 0; color: var(--accent); cursor: pointer; font: inherit; }
 
@@ -28,7 +28,7 @@
 .ne-states { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr)); gap: 0.5rem; margin-bottom: 0.5rem; }
 .ne-states__item { padding: 0.6rem 0.75rem; border-radius: var(--radius-md); background: var(--ne-soft); display: flex; flex-direction: column; }
 .ne-states__item b { font-size: 1.35rem; font-variant-numeric: tabular-nums; }
-.ne-states__item span { color: var(--ne-muted); font-size: 0.85rem; }
+.ne-states__item span { color: var(--text-primary); font-size: 0.85rem; }
 
 /* 阶段徽标 */
 .ne-state { display: inline-block; padding: 0 0.45rem; border-radius: var(--radius-full); font-size: 0.78rem; line-height: 1.6; font-weight: 600; white-space: nowrap; background: var(--system-gray6); color: var(--ne-muted); }
@@ -130,7 +130,7 @@
 .ne-timeline p { margin: 0.15rem 0; font-size: 0.88rem; line-height: 1.55; }
 .ne-tl-tag { display: inline-block; min-width: 2.4rem; margin-right: 0.4rem; font-size: 0.76rem; color: var(--ne-muted); }
 .ne-tl-tag--new { color: var(--system-teal); }
-.ne-tl-tag--worry { color: var(--system-red); }
+.ne-tl-tag--worry { color: var(--up-ink); }
 
 /* 回测 */
 .ne-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.6rem; margin: 0.5rem 0 1rem; }

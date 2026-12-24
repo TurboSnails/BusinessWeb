@@ -146,7 +146,7 @@ export default function InvestmentStrategy(): JSX.Element {
             {/* 双阶段轮动（重点卡片） */}
             <div style={{ ...card, border: '1.5px solid color-mix(in srgb, var(--system-blue) 35%, transparent)', background: 'color-mix(in srgb, var(--system-blue) 4%, transparent)' }}>
               <div style={{ marginBottom: '10px' }}>
-                <span style={badge('color-mix(in srgb, var(--system-blue) 12%, transparent)', 'var(--system-blue)')}>你的独创</span>
+                <span style={badge('color-mix(in srgb, var(--system-blue) 12%, transparent)', 'var(--accent-ink)')}>你的独创</span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '14px' }}>
                 <RefreshCw size={18} color="var(--system-blue)" />

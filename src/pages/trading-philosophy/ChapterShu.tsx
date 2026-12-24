@@ -328,7 +328,7 @@ export function ChapterShu({ expandedTables, setExpandedTables }: {
                   rowBg: 'var(--system-green-light)',
                   borderColor: 'var(--down)',
                   textColor: 'var(--down-ink)',
-                  typeColor: 'var(--down)'
+                  typeColor: 'var(--down-ink)'
                 },
                 {
                   type: '跟随型',
@@ -339,7 +339,7 @@ export function ChapterShu({ expandedTables, setExpandedTables }: {
                   rowBg: 'var(--accent-soft)',
                   borderColor: 'var(--accent)',
                   textColor: 'var(--accent-ink)',
-                  typeColor: 'var(--accent)'
+                  typeColor: 'var(--accent-ink)'
                 },
                 {
                   type: '防守型',
@@ -350,7 +350,7 @@ export function ChapterShu({ expandedTables, setExpandedTables }: {
                   rowBg: 'var(--system-red-light)',
                   borderColor: 'var(--up)',
                   textColor: 'var(--up-ink)',
-                  typeColor: 'var(--up)'
+                  typeColor: 'var(--up-ink)'
                 }
               ].map((row, index) => (
                 <tr
@@ -490,8 +490,8 @@ export function ChapterShu({ expandedTables, setExpandedTables }: {
               <div style={{ color: 'var(--up-ink)' }}>股价小幅阴跌，每天只跌 0.5%，但持续一周。</div>
               <div style={{ marginTop: '12px', marginBottom: '8px', fontWeight: '600', color: 'var(--up-ink)' }}>OBV 表现：</div>
               <div style={{ color: 'var(--up-ink)' }}>OBV 线会连跌 5 天，看起来很吓人。</div>
-              <div style={{ marginTop: '12px', marginBottom: '8px', fontWeight: '600', color: 'var(--down)' }}>识别真相：</div>
-              <div style={{ color: 'var(--down)' }}>看成交量柱状图（VOL）。如果这 5 天的成交量都非常萎缩（地量），说明只有少量恐慌盘被吓出来，主力的大资金根本没动。这种 OBV 的下降是"虚胖"，一旦洗盘结束，股价会迅速收复失地。</div>
+              <div style={{ marginTop: '12px', marginBottom: '8px', fontWeight: '600', color: 'var(--down-ink)' }}>识别真相：</div>
+              <div style={{ color: 'var(--down-ink)' }}>看成交量柱状图（VOL）。如果这 5 天的成交量都非常萎缩（地量），说明只有少量恐慌盘被吓出来，主力的大资金根本没动。这种 OBV 的下降是"虚胖"，一旦洗盘结束，股价会迅速收复失地。</div>
             </div>
           </div>
         </div>
@@ -539,8 +539,8 @@ export function ChapterShu({ expandedTables, setExpandedTables }: {
             }}>
               <div style={{ marginBottom: '8px', fontWeight: '600', color: 'var(--up-ink)' }}>现象：</div>
               <div style={{ color: 'var(--up-ink)' }}>庄家突然制造一根大阴线砸盘，OBV 瞬间出现一个巨大的负值断层。</div>
-              <div style={{ marginTop: '12px', marginBottom: '8px', fontWeight: '600', color: 'var(--down)' }}>识别真相：</div>
-              <div style={{ color: 'var(--down)' }}>看 OBV 是否跌破了前期的重要起爆点（低点）。</div>
+              <div style={{ marginTop: '12px', marginBottom: '8px', fontWeight: '600', color: 'var(--down-ink)' }}>识别真相：</div>
+              <div style={{ color: 'var(--down-ink)' }}>看 OBV 是否跌破了前期的重要起爆点（低点）。</div>
               <div style={{ marginTop: '8px', padding: '8px', background: 'var(--system-green-light)', borderRadius: '6px', color: 'var(--down-ink)' }}>
                 如果股价跌得很惨，但 OBV 指标依然稳在前期平台之上，这叫"量在价先"的逆向运用。说明早期的买入力量（正量能）太强，这一根阴线（负量能）根本无法撼动基本盘。这通常是"挖坑"动作。
               </div>
@@ -593,8 +593,8 @@ export function ChapterShu({ expandedTables, setExpandedTables }: {
               <div style={{ color: 'var(--up-ink)' }}>有时候股价盘中冲高回落，收盘微跌。</div>
               <div style={{ marginTop: '12px', marginBottom: '8px', fontWeight: '600', color: 'var(--up-ink)' }}>OBV 表现：</div>
               <div style={{ color: 'var(--up-ink)' }}>记为负值。</div>
-              <div style={{ marginTop: '12px', marginBottom: '8px', fontWeight: '600', color: 'var(--down)' }}>识别真相：</div>
-              <div style={{ color: 'var(--down)' }}>
+              <div style={{ marginTop: '12px', marginBottom: '8px', fontWeight: '600', color: 'var(--down-ink)' }}>识别真相：</div>
+              <div style={{ color: 'var(--down-ink)' }}>
                 这种带有长上影线的微跌，如果伴随较大的成交量，其实是庄家在向上试盘（看上面的抛压大不大）。虽然 OBV 记了负数，但本质上是多头在探测高位，为后面的真突破做准备。
               </div>
             </div>
@@ -710,7 +710,7 @@ export function ChapterShu({ expandedTables, setExpandedTables }: {
                         <td style={{
                           padding: '12px',
                           fontWeight: '600',
-                          color: row.conclusion.includes('大涨') ? 'var(--down-ink)' : row.conclusion.includes('快跑') ? 'var(--up-ink)' : 'var(--accent-warm)'
+                          color: row.conclusion.includes('大涨') ? 'var(--down-ink)' : row.conclusion.includes('快跑') ? 'var(--up-ink)' : 'var(--warm-ink)'
                         }}>
                           {row.conclusion}
                         </td>
@@ -739,7 +739,7 @@ export function ChapterShu({ expandedTables, setExpandedTables }: {
                 <div style={{ fontWeight: '700', color: 'var(--down-ink)', marginBottom: '8px' }}>
                   强势洗盘逻辑：
                 </div>
-                <div style={{ color: 'var(--down)', lineHeight: '1.8', marginBottom: '12px' }}>
+                <div style={{ color: 'var(--down-ink)', lineHeight: '1.8', marginBottom: '12px' }}>
                   如果炸板当天放出了近期"天量"，OBV 瞬间跳升一个大台阶。接下来的 2-3 天，股价虽然在回调，但 OBV 指标仅仅是小幅回落，依然停留在那个高台阶上。
                 </div>
                 <div style={{

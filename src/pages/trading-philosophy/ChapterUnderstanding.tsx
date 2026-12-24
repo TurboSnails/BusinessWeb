@@ -150,7 +150,7 @@ export function ChapterUnderstanding(): JSX.Element {
         lineHeight: '1.8'
       }}>
         <div style={{ marginBottom: '16px' }}>
-          <div style={{ fontWeight: '600', color: 'var(--up)', marginBottom: '8px' }}>
+          <div style={{ fontWeight: '600', color: 'var(--up-ink)', marginBottom: '8px' }}>
             散户困境:
           </div>
           <div style={{ paddingLeft: '20px', color: 'var(--text-secondary)' }}>
@@ -158,7 +158,7 @@ export function ChapterUnderstanding(): JSX.Element {
           </div>
         </div>
         <div>
-          <div style={{ fontWeight: '600', color: 'var(--down)', marginBottom: '8px' }}>
+          <div style={{ fontWeight: '600', color: 'var(--down-ink)', marginBottom: '8px' }}>
             职业选手路径:
           </div>
           <div style={{ paddingLeft: '20px', color: 'var(--text-secondary)' }}>

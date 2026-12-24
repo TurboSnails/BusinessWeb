@@ -2009,6 +2009,7 @@
 .mp-simulator { border-top: 1px solid var(--border-subtle); padding: 14px 0; }
 .mp-simulator h3 { margin: 0 0 10px; font-size: 1rem; }
 .mp-simulator h3 small { font-size: .81rem; font-weight: 400; color: var(--text-secondary); }
+.mp-simulator button small { font-size: .72rem; }
 .mp-tier-strip { grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0; list-style: none; padding: 0; }
 .mp-tier-strip button {
   display: flex;

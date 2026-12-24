@@ -63,7 +63,8 @@ describe('作者模拟组合', () => {
     const task = holdOffTask()!
     expect(task).toMatchObject({ title: '先不加仓 · 6 只持仓', tone: 'info' })
     expect(task.note).toMatch(/^谷歌[^。]*：花完投资后剩下的现金连续两个季度是负数。2 月 3 日的财报还是这样，就先减一半。/)
-    expect(task.note).toMatch(/台积电（1 月 14 日）、微软（1 月 27 日）[^。]*：认错条件刚写成数字，现在都没碰到，等括号里那天的财报对过再加。现在都不用卖。$/)
+    expect(task.note).toMatch(/。其余 5 只都没碰到认错条件，等下次财报对过再加，最早台积电 1 月 14 日。现在都不用卖。$/)
+    expect(task.note.length).toBeLessThan(110)
     expect(task.note).not.toContain('白银')
     const book = ownerBook(marks, now)
     const titles = ownerTasks({ book, calendar: none, reports: [], monthEnd: null, holdOff: task })

@@ -17,6 +17,52 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/svg+xml" sizes="32x32" href="/favicon-32.svg" />
     <link rel="manifest" href="/manifest.webmanifest" />
+    <script id="reopen">
+      // 网站更新的一两分钟里，个别文件会读到别的版本或读不到，浏览器还可能把坏结果存下来，之后刷新也没用。
+      // 这里先换掉坏缓存再重新打开，一分钟内最多三次；还不行才请人点按钮。入口文件也可能读坏，所以写在页面里。
+      ;(function () {
+        var KEY = 'reopen', WAIT = [0, 3000, 8000], busy = false, urls = []
+        function heal(url) {
+          return fetch(url, { cache: 'force-cache' }).then(function (r) {
+            if (!r.ok || /text\/html/.test(r.headers.get('content-type') || '')) return fetch(url, { cache: 'reload' })
+          }).catch(function () {})
+        }
+        window.__reopen = function (failed, manual) {
+          urls = urls.concat(failed || [])
+          if (busy) return true
+          var last = {}
+          try { last = JSON.parse(sessionStorage.getItem(KEY)) || {} } catch (e) {}
+          var n = !manual && Date.now() - last.t < 60000 ? last.n : 0
+          if (n >= WAIT.length) return false
+          try { sessionStorage.setItem(KEY, JSON.stringify({ n: n + 1, t: Date.now() })) } catch (e) { if (!manual) return false }
+          busy = true
+          setTimeout(function () {
+            var seen = performance.getEntriesByType('resource').map(function (r) { return r.name })
+            var list = urls.concat(seen).filter(function (u, i, all) { return /\/assets\/[^?#]+\.(js|css)$/.test(u) && all.indexOf(u) === i })
+            // 断网时重新打开只会落到浏览器的错误页：先确认能连上，连不上就每 5 秒再试
+            var done = false, open = function () {
+              fetch(location.href, { cache: 'no-store' }).then(function () { location.reload() }, function () { setTimeout(open, 5000) })
+            }
+            var go = function () { if (!done) { done = true; open() } }
+            setTimeout(go, 6000)
+            Promise.all(list.map(heal)).then(go)
+          }, WAIT[n])
+          return true
+        }
+        addEventListener('error', function (e) {
+          var el = e.target, url = el && (el.src || el.href)
+          if (!url || !/^(SCRIPT|LINK)$/.test(el.tagName) || !/\/assets\//.test(url)) return
+          if (window.__reopen([url]) || window.__started || document.getElementById('reopen-tip')) return
+          var tip = document.createElement('p')
+          tip.id = 'reopen-tip'
+          tip.setAttribute('role', 'alert')
+          tip.style.cssText = 'margin:24px;font:16px/1.7 sans-serif'
+          tip.innerHTML = '网站可能正在更新，过一分钟再打开。<button style="font:inherit;padding:8px 16px">再试一次</button>'
+          tip.querySelector('button').onclick = function () { window.__reopen([url], true) }
+          document.body.insertBefore(tip, document.body.firstChild)
+        }, true)
+      })()
+    </script>
     <script type="application/ld+json">
       {"@context":"https://schema.org","@type":"WebSite","name":"Live","url":"https://business-web-black.vercel.app/","inLanguage":"zh-CN","description":"投资 · AI · 独立开发 · 自由生活。《正念投资》作者的长期实验。"}
     </script>

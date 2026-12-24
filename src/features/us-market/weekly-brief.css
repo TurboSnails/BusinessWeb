@@ -13,8 +13,8 @@
 .weekly-brief__obs li[data-lead] { font-size: 1.02rem; }
 .weekly-brief__big { display: inline-block; margin-right: .5rem; font-size: clamp(1.4rem, 3.4vw, 1.9rem); font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; vertical-align: -.1em; }
 /* 美股绿涨红跌；A 股红涨绿跌（同组件两套口径） */
-.weekly-brief[data-market="us"] .weekly-brief__big[data-sign="up"] { color: var(--system-green); }
-.weekly-brief[data-market="us"] .weekly-brief__big[data-sign="down"] { color: var(--system-red); }
+.weekly-brief[data-market="us"] .weekly-brief__big[data-sign="up"] { color: var(--system-green-ink); }
+.weekly-brief[data-market="us"] .weekly-brief__big[data-sign="down"] { color: var(--system-red-ink); }
 .weekly-brief[data-market="cn"] .weekly-brief__big[data-sign="up"] { color: var(--up-ink); }
 .weekly-brief[data-market="cn"] .weekly-brief__big[data-sign="down"] { color: var(--down-ink); }
 .weekly-brief__counter { display: grid; gap: .45rem; padding-top: .75rem; border-top: 1px solid var(--border-subtle); }

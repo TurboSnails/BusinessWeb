@@ -1,16 +1,15 @@
 import React from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App'
-import { reloadOnce } from './components/ErrorBoundary'
+import { reopen } from './utils/reopen'
 import './index.css'
 import './styles/shell.css'
 import './styles/ui.css'
 import './styles/shanshui.css'
 
-// Vite 预加载 chunk 失败（通常是部署后旧文件被删）：刷新一次拿新版本
-window.addEventListener('vite:preloadError', (e) => {
-  if (reloadOnce()) e.preventDefault()
-})
+// Vite 预加载 chunk 失败（通常是部署后旧文件被删）：换掉坏缓存，重新打开拿新版本
+window.__started = true
+window.addEventListener('vite:preloadError', (e) => { reopen(e.payload) })
 
 const root = createRoot(document.getElementById('root') as HTMLElement)
 root.render(

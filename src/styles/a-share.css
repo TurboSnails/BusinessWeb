@@ -100,7 +100,7 @@
 }
 
 .limitup-up {
-  color: var(--up);
+  color: var(--up-ink);
   font-weight: 600;
 }
 
@@ -277,7 +277,7 @@
 
 .sector-pick__pct,
 .sector-up {
-  color: var(--up);
+  color: var(--up-ink);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
@@ -311,7 +311,7 @@
 
 .sector-day__n.is-hot,
 .sector-daybox__n.is-hot {
-  color: var(--up);
+  color: var(--up-ink);
 }
 
 .sector-meta {
@@ -426,7 +426,7 @@
 
 .sector-pick__pct.is-down,
 .sector-up.is-down {
-  color: var(--down);
+  color: var(--down-ink);
 }
 
 .limitup-nowrap {
@@ -482,8 +482,8 @@
 .limitup-sort:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 
 /* 板块轮动 · 资金流向（features/sector-rotation/SectorFlow.tsx） */
-.sf-up { color: var(--up); }
-.sf-down { color: var(--down); }
+.sf-up { color: var(--up-ink); }
+.sf-down { color: var(--down-ink); }
 .sf-controls { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-bottom: var(--space-3); }
 .sf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 760px), 1fr)); gap: var(--space-4); }
 .sf-table, .sf-matrix { font-variant-numeric: tabular-nums; }

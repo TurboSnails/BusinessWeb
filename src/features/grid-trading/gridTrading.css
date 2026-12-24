@@ -46,7 +46,7 @@
 .grid-button-secondary:hover:not(:disabled) { background: var(--accent-soft); }
 .grid-assumption { margin-top: 20px; padding: 13px 15px; border-radius: 12px; background: var(--accent-soft); color: var(--text-secondary); font-size: .83rem; line-height: 1.65; }
 .grid-assumption strong { color: var(--text-primary); }
-.grid-error-text { color: var(--up); font-size: .88rem; }
+.grid-error-text { color: var(--up-ink); font-size: .88rem; }
 .grid-inline-message { color: var(--text-secondary); font-size: .84rem; }
 .grid-result-card > .grid-section-heading { justify-content: space-between; }
 .grid-metrics { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; }
@@ -70,7 +70,7 @@
 .grid-sort-label select { padding: 8px 10px; font-size: .81rem; }
 .grid-icon-button, .grid-text-button { border: 0; background: transparent; color: var(--text-secondary); font: inherit; cursor: pointer; }
 .grid-icon-button { display: inline-flex; align-items: center; gap: 6px; padding: 8px; border-radius: 9px; }
-.grid-text-button { color: var(--up); }
+.grid-text-button { color: var(--up-ink); }
 .grid-table-scroll { overflow-x: auto; }
 .grid-record-table { width: 100%; border-collapse: collapse; font-size: .83rem; white-space: nowrap; }
 .grid-record-table th { padding: 12px 10px; color: var(--text-tertiary); text-align: left; font-size: .75rem; font-weight: 650; }

@@ -37,30 +37,30 @@ export function ChapterExecution(): JSX.Element {
         overflowX: 'auto'
       }}>
         <div style={{ color: 'var(--accent)', marginBottom: '8px' }}># 伪代码逻辑</div>
-        <div style={{ color: 'var(--system-purple)', marginBottom: '8px' }}>def 今日策略():</div>
+        <div style={{ color: 'var(--text-secondary)', marginBottom: '8px' }}>def 今日策略():</div>
         <div style={{ paddingLeft: '20px', marginBottom: '8px' }}>
-          <span style={{ color: 'var(--text-tertiary)' }}>连板率</span> = <span style={{ color: 'var(--down)' }}>统计连板率()</span>
+          <span style={{ color: 'var(--text-tertiary)' }}>连板率</span> = <span style={{ color: 'var(--down-ink)' }}>统计连板率()</span>
         </div>
         <div style={{ paddingLeft: '20px', marginBottom: '8px' }}>
-          <span style={{ color: 'var(--system-purple)' }}>if</span> <span style={{ color: 'var(--text-tertiary)' }}>连板率</span> {'<'} <span style={{ color: 'var(--accent-warm)' }}>25</span>:  <span style={{ color: 'var(--text-secondary)' }}># 市场冰点</span>
+          <span style={{ color: 'var(--text-secondary)' }}>if</span> <span style={{ color: 'var(--text-tertiary)' }}>连板率</span> {'<'} <span style={{ color: 'var(--warm-ink)' }}>25</span>:  <span style={{ color: 'var(--text-secondary)' }}># 市场冰点</span>
         </div>
-        <div style={{ paddingLeft: '40px', marginBottom: '8px', color: 'var(--down)' }}>
+        <div style={{ paddingLeft: '40px', marginBottom: '8px', color: 'var(--down-ink)' }}>
           return "冰点破冰模式 - 新题材首板+机构加持"
         </div>
         <div style={{ paddingLeft: '20px', marginBottom: '8px' }}>
-          <span style={{ color: 'var(--system-purple)' }}>elif</span> <span style={{ color: 'var(--accent-warm)' }}>25</span> {'<='} <span style={{ color: 'var(--text-tertiary)' }}>连板率</span> {'<='} <span style={{ color: 'var(--accent-warm)' }}>45</span>:  <span style={{ color: 'var(--text-secondary)' }}># 市场回暖</span>
+          <span style={{ color: 'var(--text-secondary)' }}>elif</span> <span style={{ color: 'var(--warm-ink)' }}>25</span> {'<='} <span style={{ color: 'var(--text-tertiary)' }}>连板率</span> {'<='} <span style={{ color: 'var(--warm-ink)' }}>45</span>:  <span style={{ color: 'var(--text-secondary)' }}># 市场回暖</span>
         </div>
-        <div style={{ paddingLeft: '40px', marginBottom: '8px', color: 'var(--down)' }}>
+        <div style={{ paddingLeft: '40px', marginBottom: '8px', color: 'var(--down-ink)' }}>
           return "龙头+OBV模式 - 龙头股回踩支撑"
         </div>
         <div style={{ paddingLeft: '20px', marginBottom: '8px' }}>
-          <span style={{ color: 'var(--system-purple)' }}>elif</span> <span style={{ color: 'var(--text-tertiary)' }}>连板率</span> {'>'} <span style={{ color: 'var(--accent-warm)' }}>45</span>:  <span style={{ color: 'var(--text-secondary)' }}># 市场高潮</span>
+          <span style={{ color: 'var(--text-secondary)' }}>elif</span> <span style={{ color: 'var(--text-tertiary)' }}>连板率</span> {'>'} <span style={{ color: 'var(--warm-ink)' }}>45</span>:  <span style={{ color: 'var(--text-secondary)' }}># 市场高潮</span>
         </div>
-        <div style={{ paddingLeft: '40px', marginBottom: '8px', color: 'var(--up)' }}>
+        <div style={{ paddingLeft: '40px', marginBottom: '8px', color: 'var(--up-ink)' }}>
           return "防守模式 - 空仓或只做龙头低吸"
         </div>
         <div style={{ paddingLeft: '20px' }}>
-          <span style={{ color: 'var(--system-purple)' }}>else</span>:
+          <span style={{ color: 'var(--text-secondary)' }}>else</span>:
         </div>
         <div style={{ paddingLeft: '40px', color: 'var(--text-tertiary)' }}>
           return "观望模式 - 等待明确信号"
@@ -83,7 +83,7 @@ export function ChapterExecution(): JSX.Element {
         <p style={{ margin: '0 0 12px', fontWeight: '600', color: 'var(--down-ink)', fontSize: '0.95rem' }}>
           体系未提及如何从全市场选出观察标的，建议建立"策略观察池"：
         </p>
-        <div style={{ color: 'var(--down)', lineHeight: '1.8', fontSize: '0.9rem' }}>
+        <div style={{ color: 'var(--down-ink)', lineHeight: '1.8', fontSize: '0.9rem' }}>
           <div style={{ marginBottom: '8px' }}>
             <strong>每日收盘后条件选股：</strong>
           </div>
@@ -246,7 +246,7 @@ export function ChapterExecution(): JSX.Element {
           <div style={{ fontWeight: '700', color: 'var(--accent-ink)', marginBottom: '4px' }}>
             如果三个问题都是"是" → 符合买入条件
           </div>
-          <div style={{ color: 'var(--up)' }}>
+          <div style={{ color: 'var(--up-ink)' }}>
             如果任何一个是"否" → 继续等待或放弃
           </div>
         </div>
@@ -306,7 +306,7 @@ export function ChapterExecution(): JSX.Element {
           <div style={{ fontWeight: '700', color: 'var(--down-ink)', marginBottom: '8px' }}>
             💡 核心逻辑：
           </div>
-          <div style={{ color: 'var(--down)', fontSize: '0.95rem' }}>
+          <div style={{ color: 'var(--down-ink)', fontSize: '0.95rem' }}>
             "看板块定方向，看量价判筹码，看热度定仓位"
           </div>
         </div>
@@ -426,7 +426,7 @@ export function ChapterExecution(): JSX.Element {
         <p style={{ margin: '0 0 8px', fontWeight: '600', color: 'var(--down-ink)' }}>
           <strong>仓位分配细则:</strong>
         </p>
-        <div style={{ fontFamily: 'monospace', fontSize: '0.85rem', color: 'var(--down)', lineHeight: '1.8' }}>
+        <div style={{ fontFamily: 'monospace', fontSize: '0.85rem', color: 'var(--down-ink)', lineHeight: '1.8' }}>
           <div>总资金: 100,000 RMB</div>
           <div style={{ marginTop: '8px' }}>底仓(40%): 长期持有ROE{'>'}15%的核心资产</div>
           <div>灵活仓(40%): 根据五大策略信号机动操作</div>
@@ -451,9 +451,9 @@ export function ChapterExecution(): JSX.Element {
           gap: '12px'
         }}>
           {[
-            { signal: '五星信号', desc: '冰点+龙头+三重验证', position: '50%', color: 'var(--down)' },
-            { signal: '三星信号', desc: '单一验证通过', position: '10%', color: 'var(--accent-warm)' },
-            { signal: '其他情况', desc: '不符合条件', position: '0%', color: 'var(--up)' }
+            { signal: '五星信号', desc: '冰点+龙头+三重验证', position: '50%', color: 'var(--down-ink)' },
+            { signal: '三星信号', desc: '单一验证通过', position: '10%', color: 'var(--warm-ink)' },
+            { signal: '其他情况', desc: '不符合条件', position: '0%', color: 'var(--up-ink)' }
           ].map((item, index) => (
             <div
               key={index}

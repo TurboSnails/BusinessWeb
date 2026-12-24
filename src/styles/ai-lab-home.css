@@ -16,7 +16,7 @@
 .alh-status--on { background: var(--accent-soft); color: var(--accent-ink); }
 .alh-status--idle { background: var(--bg-secondary); color: var(--text-secondary); }
 .alh-status--off { border-color: var(--border-subtle); background: transparent; color: var(--text-tertiary); }
-.alh-stars { color: var(--accent-warm); font-size: .8125rem; letter-spacing: 1px; white-space: nowrap; }
+.alh-stars { color: var(--warm-ink); font-size: .8125rem; letter-spacing: 1px; white-space: nowrap; }
 
 /* ---------- 正在做 ---------- */
 .alh-now-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); margin: 0; padding: 0; list-style: none; }

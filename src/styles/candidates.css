@@ -160,11 +160,11 @@
 }
 
 .cand-progress .is-good {
-  color: var(--system-green);
+  color: var(--system-green-ink);
 }
 
 .cand-progress .is-bad {
-  color: var(--system-red);
+  color: var(--system-red-ink);
 }
 
 .cand-progress--empty {
@@ -445,7 +445,7 @@
 
 .decision-error {
   margin: var(--space-3) 0 0;
-  color: var(--system-red);
+  color: var(--system-red-ink);
   font-size: 0.82rem;
 }
 

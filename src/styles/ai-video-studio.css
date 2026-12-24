@@ -46,7 +46,7 @@
   font-family: var(--font-mono, ui-monospace, monospace);
   font-size: 0.9375rem;
   letter-spacing: 0.04em;
-  color: var(--accent-warm);
+  color: var(--warm-ink);
 }
 
 .avs-mode__use {
@@ -119,7 +119,7 @@
   border: 1px solid var(--accent-warm);
   border-radius: 50%;
   font-size: 0.8125rem;
-  color: var(--accent-warm);
+  color: var(--warm-ink);
 }
 
 .avs-flow__step strong {
@@ -274,7 +274,7 @@
 .avs-ms__id {
   font-family: var(--font-sans);
   font-size: 1.25rem;
-  color: var(--accent-warm);
+  color: var(--warm-ink);
 }
 
 .avs-ms__item h3 {

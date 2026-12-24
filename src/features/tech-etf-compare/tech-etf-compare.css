@@ -42,7 +42,7 @@
 .tec-dt .usdc-dt__table td, .tec-dt .usdc-dt__table th { white-space: nowrap; }
 .tec-page [data-risk="over"] { color: var(--tec-risk); }
 .tec-page [data-stale="true"] { color: var(--tec-risk); }
-.tec-page td small { display: block; margin-top: 1px; color: var(--text-secondary); font-size: .68rem; font-weight: 400; }
+.tec-page td small { display: block; margin-top: 1px; color: var(--text-secondary); font-size: .72rem; font-weight: 400; }
 
 /* 选基金、区间 */
 .tec-growth { min-width: 0; }
@@ -101,7 +101,7 @@
 /* 持仓 */
 .tec-matrix th, .tec-matrix td { white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; font-size: .78rem; }
 .tec-matrix th[scope="row"], .tec-matrix thead th:first-child { text-align: left; }
-.tec-matrix th[scope="row"] small { margin-left: 4px; color: var(--tec-risk); font-size: .66rem; font-weight: 400; }
+.tec-matrix th[scope="row"] small { margin-left: 4px; color: var(--tec-risk); font-size: .7rem; font-weight: 400; }
 .tec-matrix td[data-level="1"] { background: var(--tec-heat-1); }
 .tec-matrix td[data-level="2"] { background: var(--tec-heat-2); }
 .tec-matrix td[data-level="3"] { background: var(--tec-heat-3); }

@@ -70,9 +70,9 @@ a.book-row:hover {
 }
 
 .book-status-icon.is-done,
-.book-row__status.is-done { color: var(--system-green); }
+.book-row__status.is-done { color: var(--system-green-ink); }
 .book-status-icon.is-draft,
-.book-row__status.is-draft { color: var(--accent-warm); }
+.book-row__status.is-draft { color: var(--warm-ink); }
 .book-status-icon.is-pending,
 .book-row__status.is-pending { color: var(--system-gray); }
 

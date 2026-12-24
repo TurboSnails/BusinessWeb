@@ -121,11 +121,11 @@ rect.kp-heat--n { fill: var(--heat-n); } rect.kp-heat--na { fill: var(--heat-na)
 /* 涨跌幅每格都显示；金额第三行仅在格子高度够时显示（64px 行高可放下名称+两行 12px） */
 .kp-heat__tile span {
   display: block; font-size: 0.75rem; font-variant-numeric: tabular-nums;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text-secondary);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .kp-heat__tile small {
   display: none; font-size: 0.75rem; font-variant-numeric: tabular-nums;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text-secondary);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 @container (min-height: 52px) {
   .kp-heat__tile small { display: block; }

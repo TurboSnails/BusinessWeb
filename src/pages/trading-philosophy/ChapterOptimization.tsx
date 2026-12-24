@@ -63,7 +63,7 @@ export function ChapterOptimization(): JSX.Element {
               <div style={{ fontWeight: '600', color: 'var(--down-ink)', marginBottom: '4px' }}>
                 {index + 1}. {item.title}
               </div>
-              <div style={{ color: 'var(--down)', fontSize: '0.9rem', lineHeight: '1.6' }}>
+              <div style={{ color: 'var(--down-ink)', fontSize: '0.9rem', lineHeight: '1.6' }}>
                 {item.desc}
               </div>
             </div>

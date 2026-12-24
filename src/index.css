@@ -45,10 +45,12 @@
   --system-purple: #8C7B6B;
   --system-pink: var(--accent-warm);
   --system-red: var(--up);
+  --system-red-ink: var(--up-ink);
   --system-red-light: rgba(196, 80, 63, 0.1);
   --system-orange: var(--accent-warm);
   --system-yellow: #D9A441;
   --system-green: var(--down);
+  --system-green-ink: var(--down-ink);
   --system-green-light: rgba(63, 154, 98, 0.1);
   --system-teal: #6E9C94;
   --system-cyan: #7BA3A8;

@@ -142,7 +142,7 @@
   margin: 14px 0;
 }
 .valuation-error {
-  color: var(--up);
+  color: var(--up-ink);
   background: var(--system-red-light);
   padding: 12px 16px;
   border-radius: 10px;

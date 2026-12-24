@@ -1611,24 +1611,36 @@ a.chapter-nav__item:hover {
   outline-offset: 3px;
 }
 
+/* 音符按钮收成贴左边缘的窄条：手机页面左右各留 16px 边距，电脑上左侧菜单也从 16px 处开始，
+   窄条宽 16px 完全落在边距里，不盖住内容和菜单图标（原来 12–56px 的圆按钮会盖住）。
+   贴着屏幕边缘的按钮，手指往外点会被边框挡住，不会点空，16 × 44 也好点 */
 .song-launcher {
   position: fixed;
-  left: max(12px, env(safe-area-inset-left, 0px));
+  left: env(safe-area-inset-left, 0px);
   bottom: calc(24px + env(safe-area-inset-bottom, 0px));
   z-index: 90;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--tap, 44px);
+  width: 16px;
   height: var(--tap, 44px);
+  padding: 0;
   border: 1px solid var(--border-subtle);
-  border-radius: 50%;
+  border-left: 0;
+  border-radius: 0 22px 22px 0;
   background: var(--bg-card);
   color: var(--accent-ink);
   box-shadow: var(--shadow-lg, 0 8px 24px rgb(0 0 0 / 0.14));
   cursor: pointer;
-  opacity: 0.85;
+  opacity: 0.9;
   transition: opacity 0.2s, background-color 0.2s;
+}
+
+.song-launcher svg {
+  width: 12px;
+  height: 12px;
+  margin-left: -2px;
+  flex-shrink: 0;
 }
 
 .song-launcher:hover {
@@ -1669,26 +1681,6 @@ a.chapter-nav__item:hover {
     width: 12px;
     height: 12px;
     margin-right: -2px;
-    flex-shrink: 0;
-  }
-
-  /* 窄屏上把音符按钮收成贴左边缘的窄条：页面左右各留 16px 边距，文字、卡片和可点元素最外到 16px，
-     窄条宽 16px 完全落在边距里，不再盖住内容（原来 12–56px 的圆按钮会盖住目录、链接左侧）。
-     贴着屏幕边缘的按钮，手指往外点会被边框挡住，不会点空，16 × 44 也好点 */
-  .song-launcher {
-    left: env(safe-area-inset-left, 0px);
-    width: 16px;
-    padding: 0;
-    height: var(--tap, 44px);
-    border-left: 0;
-    border-radius: 0 22px 22px 0;
-    opacity: 0.9;
-  }
-
-  .song-launcher svg {
-    width: 12px;
-    height: 12px;
-    margin-left: -2px;
     flex-shrink: 0;
   }
 }

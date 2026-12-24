@@ -159,7 +159,7 @@
 
 .opc-head__no {
   margin-right: 2px;
-  color: var(--accent-warm);
+  color: var(--warm-ink);
 }
 
 .opc-head h2 {
@@ -280,7 +280,7 @@
 }
 
 .opc-shift s {
-  color: var(--text-tertiary);
+  color: var(--text-secondary);
   text-decoration-color: var(--accent-warm);
 }
 
@@ -394,7 +394,7 @@
   margin-left: 8px;
   font-weight: 400;
   font-variant-numeric: tabular-nums;
-  color: var(--accent-warm);
+  color: var(--warm-ink);
 }
 
 .opc-score dd {
@@ -453,7 +453,7 @@
   font-family: var(--font-sans);
   font-size: 1.25rem;
   font-weight: 600;
-  color: var(--accent-warm);
+  color: var(--warm-ink);
 }
 
 .opc-years strong {
@@ -491,7 +491,7 @@
 }
 
 .opc-principles s {
-  color: var(--text-tertiary);
+  color: var(--text-secondary);
   text-decoration-color: var(--accent-warm);
 }
 
@@ -792,7 +792,7 @@
 .opc-gates__id {
   margin-right: 8px;
   font-family: var(--font-sans);
-  color: var(--accent-warm);
+  color: var(--warm-ink);
 }
 
 .opc-gates p {
@@ -865,7 +865,7 @@
   border: 1px solid var(--accent-warm);
   border-radius: var(--radius-sm);
   font-size: 0.8125rem;
-  color: var(--accent-warm);
+  color: var(--warm-ink);
   transform: rotate(-2deg);
 }
 

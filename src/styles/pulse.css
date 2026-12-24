@@ -170,13 +170,13 @@
 .is-hot.pulse-card__rsi,
 .is-hot.pulse-sector-card__rsi {
   background: var(--system-red-light);
-  color: var(--system-red);
+  color: var(--system-red-ink);
 }
 
 .is-cold.pulse-card__rsi,
 .is-cold.pulse-sector-card__rsi {
   background: var(--system-green-light);
-  color: var(--system-green);
+  color: var(--system-green-ink);
 }
 
 .pulse-card__price {
@@ -222,13 +222,13 @@
 }
 
 .pulse-strong { font-weight: 600; }
-.pulse-zt { color: var(--system-red); font-weight: 600; }
+.pulse-zt { color: var(--system-red-ink); font-weight: 600; }
 .pulse-zt--max { font-weight: 700; }
-.pulse-dt { color: var(--system-green); font-weight: 600; }
+.pulse-dt { color: var(--system-green-ink); font-weight: 600; }
 .pulse-vol { color: var(--warm-ink); font-weight: 600; }
 .pulse-accent { color: var(--accent); font-weight: 600; }
-.pulse-zt-text { color: var(--system-red); }
-.pulse-dt-text { color: var(--system-green); }
+.pulse-zt-text { color: var(--system-red-ink); }
+.pulse-dt-text { color: var(--system-green-ink); }
 
 .pulse-review__table td.pulse-flow {
   max-width: 100px;
@@ -261,8 +261,8 @@
   font-weight: 600;
 }
 
-.pulse-sector__group.is-up { color: var(--system-green); }
-.pulse-sector__group.is-down { color: var(--system-red); margin-top: var(--space-5); }
+.pulse-sector__group.is-up { color: var(--system-green-ink); }
+.pulse-sector__group.is-down { color: var(--system-red-ink); margin-top: var(--space-5); }
 
 .pulse-sector__grid {
   display: grid;
@@ -313,8 +313,8 @@
   font-variant-numeric: tabular-nums;
 }
 
-.pulse-sector-card.is-up .pulse-sector-card__pct { color: var(--system-green); }
-.pulse-sector-card.is-down .pulse-sector-card__pct { color: var(--system-red); }
+.pulse-sector-card.is-up .pulse-sector-card__pct { color: var(--system-green-ink); }
+.pulse-sector-card.is-down .pulse-sector-card__pct { color: var(--system-red-ink); }
 
 .pulse-sector-card__meta {
   display: flex;

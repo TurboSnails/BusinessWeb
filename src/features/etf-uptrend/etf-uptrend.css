@@ -3,7 +3,7 @@
   .uptrend .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
   .uptrend .up-muted { color: var(--text-secondary); }
 
-  .up-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 0 0 14px; }
+  .up-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 14px 0; }
   .up-stats > div { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 12px 14px; box-shadow: var(--shadow-sm); min-width: 0; }
   .up-stats dt { font-size: 12px; color: var(--text-secondary); }
   .up-stats dd { margin: 4px 0 0; font-size: 22px; font-weight: 600; color: var(--text-primary); line-height: 1.2; }
@@ -42,7 +42,7 @@
   .up-table th, .up-table td { padding: 10px 8px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--border-subtle); font-variant-numeric: tabular-nums; }
   .up-table th { font-size: 12px; font-weight: 500; color: var(--text-secondary); background: var(--bg-secondary); }
   .up-table .l { text-align: left; }
-  .up-table th button { border: 0; background: none; padding: 0; font: inherit; color: inherit; cursor: pointer; }
+  .up-table th button { min-height: 32px; border: 0; background: none; padding: 0; font: inherit; color: inherit; cursor: pointer; }
   .up-table th button::after { content: ' ↕'; color: var(--system-gray3); }
   .up-table th[aria-sort='descending'], .up-table th[aria-sort='ascending'] { color: var(--accent-ink); }
   .up-table th[aria-sort='descending'] button::after { content: ' ↓'; color: inherit; }
@@ -80,7 +80,7 @@
   .up-btn.primary { border-color: var(--accent); background: var(--accent); color: #fff; }
   .up-btn.primary:hover { background: var(--accent-ink); }
   .up-tag { display: inline-block; margin-right: 4px; border: 1px solid var(--border-subtle); border-radius: 999px; padding: 1px 8px; font-family: var(--font-sans); font-size: 11px; font-weight: 500; color: var(--text-secondary); background: var(--bg-card); }
-  .up-tag.retr { border-color: #fecaca; background: #fef2f2; color: #dc2626; }
+  .up-tag.retr { border-color: #fecaca; background: #fef2f2; color: #b91c1c; }
   .up-tag.new { border-color: #bbf7d0; background: #f0fdf4; color: #15803d; }
   .up-tag.entered { border-color: #bae6fd; background: #f0f9ff; color: #0369a1; }
   .up-table td.pending { text-align: right; font-family: var(--font-sans); }

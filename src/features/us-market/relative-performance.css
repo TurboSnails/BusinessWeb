@@ -7,9 +7,9 @@
   min-width: 0;
 }
 .rel-perf[data-market="us"] .rel-perf__table [data-chg="up"],
-.rel-perf[data-market="us"] .rel-perf__verify [data-chg="up"] { color: var(--system-green); }
+.rel-perf[data-market="us"] .rel-perf__verify [data-chg="up"] { color: var(--system-green-ink); }
 .rel-perf[data-market="us"] .rel-perf__table [data-chg="down"],
-.rel-perf[data-market="us"] .rel-perf__verify [data-chg="down"] { color: var(--system-red); }
+.rel-perf[data-market="us"] .rel-perf__verify [data-chg="down"] { color: var(--system-red-ink); }
 .rel-perf[data-market="cn"] .rel-perf__table [data-chg="up"],
 .rel-perf[data-market="cn"] .rel-perf__verify [data-chg="up"] { color: var(--up-ink); }
 .rel-perf[data-market="cn"] .rel-perf__table [data-chg="down"],

@@ -119,12 +119,13 @@ export function holdOffTask(): Task | null {
   const hit = of('hit')
   const unclear = of('unclear')
   const pending = of('pending')
+  const soonest = pending.filter(c => c.due).sort((a, b) => a.due!.localeCompare(b.due!))[0]
   // 首页只说大类，每家的具体数字点进去看
   const lines = [
     ...hit.map(c => `${c.name}：已经碰到认错条件「${c.item}」，按规矩先减一半，再复核`),
     ...of('hit-new').map(c => `${c.name}：${c.item}。${when(c.due)}还是这样，就先减一半`),
     ...(unclear.length ? [`${names(unclear)}：最近的数字说不清算不算出错`] : []),
-    ...(pending.length ? [`${pending.map(c => c.name + (c.due ? `（${monthDay(c.due)}）` : '')).join('、')}：认错条件刚写成数字，现在都没碰到，等括号里那天的财报对过再加`] : []),
+    ...(pending.length ? [`${count > pending.length ? '其余 ' : ''}${pending.length} 只都没碰到认错条件，等下次财报对过再加${soonest?.due ? `，最早${soonest.name} ${monthDay(soonest.due)}` : ''}`] : []),
     ...(noExit.length ? [`${names(noExit)}：还没写退出价和到期日`] : []),
   ]
   return {

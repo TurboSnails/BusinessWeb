@@ -954,6 +954,14 @@
   }
 }
 
+/* 手机上手指好点：折叠标题和几种文字按钮至少 32px 高（原来 16–27px）。:where() 特异性为 0，各页自己写了高度的照旧 */
+@media (max-width: 767px) {
+  :where(main details > summary) { min-height: 32px; align-content: center; }
+  .ne-link, .lab-textbtn, .lab-text-btn, .etf-note__more, .etf-holdings__more, .etf-broad-metrics,
+  .life-route__toggle, .up-star, .fq-sort, .shc-range { min-height: 32px; }
+  .up-star { min-width: 32px; }
+}
+
 /* ---------- 页头导语：窄屏只显示前 3 行（LeadText） ---------- */
 .lead-clamp__toggle {
   display: none;

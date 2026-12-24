@@ -85,6 +85,9 @@
 .daily-line--up { color: var(--up); }
 .daily-line--down { color: var(--down); }
 .daily-line--accent { color: var(--accent); }
+/* 图例文字用深一档的同色，线条仍用原色 */
+span.daily-line--up { color: var(--up-ink); }
+span.daily-line--down { color: var(--down-ink); }
 .daily-trend { min-width: 1240px; }
 .daily-trend th[scope="row"] { text-align: left; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .daily-trend th[scope="row"] small { display: block; font-size: .7rem; font-weight: 400; color: var(--text-secondary); }
