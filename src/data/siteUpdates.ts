@@ -10,6 +10,13 @@ export interface SiteUpdate {
 // 使用中文描述结果和使用方式，不从 Git 提交、构建或日常数据刷新自动生成。
 export const SITE_UPDATES: readonly SiteUpdate[] = [
   {
+    id: 'valuation-basis-check-2026-12-24',
+    date: '2026-12-24',
+    title: '28 家美国公司的粗略估价可能不准，已经标出来，不再当真',
+    description: '有些公司的估价，是拿别人更乐观的盈利预测，乘上我们原来按较低盈利定的倍数，算出来会虚高。比如高通，这样算好像能涨 63%，用原来的盈利算只有 5%。现在两份盈利差得太多（超过四分之一）时，页面直接写「盈利预测比原研究高太多，未采用」，不再把它当成便宜。这次多标出 28 家，27 家可能偏高、1 家可能偏低。',
+    href: '/research-notes?tab=companies&m=us&vf=unreliable',
+  },
+  {
     id: 'priority-refresh-2026-12-24',
     date: '2026-12-24',
     title: '「值得先看」的五家美国公司，按最新财报重新看过：都不够便宜',

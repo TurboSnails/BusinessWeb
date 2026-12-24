@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { toListValuation } from '../../data/companyList'
 import { researchAlertReliable, compareValuation, hasPresentValuation, parseValuationDocument, matchValuationFilter, valuationReliability, VALUATION_FILTERS, visibleValuationFilters } from './model'
@@ -132,6 +133,35 @@ describe('valuationReliability', () => {
     overPe.value = { ...overPe.value!, low: 50, base: 55, high: 70 }
     overPe.methods[0] = { ...overPe.methods[0], inputs: { epsForward: 1, epsTrailingTwelveMonths: 1 } }
     expect(valuationReliability(overPe).ok).toBe(false)
+  })
+
+  it('换了盈利没换倍数：与原研究的盈利相差超过 25% 才标记，并写明偏高还是偏低', () => {
+    const withBasis = (epsForward: number, research: number | null) => {
+      const r = exampleValuation()
+      r.price.value = 100
+      r.value = { ...r.value!, low: 90, base: 120, high: 150 }
+      r.methods[0] = { ...r.methods[0], inputs: { epsForward, epsTrailingTwelveMonths: 10, researchScenarioEPS: { low: null, base: research, high: null } } }
+      return valuationReliability(r)
+    }
+    expect(withBasis(12.5, 10).ok).toBe(true)
+    expect(withBasis(8, 10).ok).toBe(true)
+    expect(withBasis(20, null).ok).toBe(true)
+    const high = withBasis(15.6, 10)
+    expect(high.ok ? [] : high.reasons.map(r => [r.code, r.short])).toEqual([['basis', '盈利预测比原研究高太多']])
+    expect(high.ok ? '' : high.reasons[0].text).toContain('每股 15.6，原研究定倍数时用的是 10，高了 56%')
+    const low = withBasis(7, 10)
+    expect(low.ok ? [] : low.reasons.map(r => r.short)).toEqual(['盈利预测比原研究低太多'])
+  })
+
+  it('线上数据：标普 500 里盈利口径对不上的都不拿来说便宜', () => {
+    const doc = JSON.parse(readFileSync('public/data/company-valuations/us.json', 'utf8'))
+    const parsed = [...parseValuationDocument(doc, 'us').values()]
+    const mismatched = parsed.filter(r => {
+      const i = r.methods.find(m => m.name === 'PE')?.inputs as { epsForward?: number; researchScenarioEPS?: { base?: number | null } } | undefined
+      return r.value?.kind === 'undated' && r.value.primaryMethod === 'PE' && i?.epsForward && i.researchScenarioEPS?.base
+        && i.epsForward / i.researchScenarioEPS.base > 1.25
+    })
+    expect(mismatched.every(r => !valuationReliability(r).ok)).toBe(true)
   })
 
   it('未来情景与 insufficient 不参与；无现价返回 ok', () => {

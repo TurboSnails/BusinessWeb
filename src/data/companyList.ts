@@ -59,6 +59,8 @@ export function toListValuation(v: CompanyValuation | ValuationCore): ValuationC
     methods: v.methods.filter(m => m.name === 'PE').map(m => {
       const inputs: Record<string, unknown> = {}
       for (const k of PE_INPUTS) if (k in m.inputs) inputs[k] = m.inputs[k]
+      const research = m.inputs.researchScenarioEPS
+      if (isRecord(research) && typeof research.base === 'number') inputs.researchScenarioEPS = { base: research.base }
       return { name: m.name, inputs }
     }),
   }

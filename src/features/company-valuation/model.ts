@@ -57,8 +57,11 @@ export const RELIABILITY_GAP_HIGH = 2
 /** 展示规则，不是投资阈值：现价 / 基准低于此比例则标记相差过大。 */
 export const RELIABILITY_GAP_LOW = 0.5
 
+/** 展示规则，不是投资阈值：估价用的盈利预测与原研究定倍数时用的盈利相差超过此比例则标记（倍数是配着原来那份盈利定的）。 */
+export const RELIABILITY_BASIS_RATIO_MAX = 1.25
+
 export type ValuationReliabilityReason = {
-  code: 'pe' | 'eps' | 'gap'
+  code: 'pe' | 'eps' | 'basis' | 'gap'
   text: string
   short: string
 }
@@ -179,6 +182,19 @@ export function valuationReliability(
           code: 'eps',
           text: '前瞻盈利不到过去 12 个月的 1/3',
           short: '盈利预测跨度过大',
+        })
+      }
+    }
+    // 换了盈利没换倍数：两份盈利的口径或年份常常不同（例如供应商不扣股权激励），直接乘原来的倍数会虚高或虚低
+    const researchEps = recordOf(peInputs.researchScenarioEPS) ? peInputs.researchScenarioEPS.base : null
+    if (finite(epsForward) && epsForward > 0 && finite(researchEps) && researchEps > 0) {
+      const ratio = epsForward / researchEps
+      if (ratio > RELIABILITY_BASIS_RATIO_MAX || ratio < 1 / RELIABILITY_BASIS_RATIO_MAX) {
+        const high = ratio > 1
+        reasons.push({
+          code: 'basis',
+          text: `这里用的盈利预测是每股 ${Number(epsForward.toFixed(2))}，原研究定倍数时用的是 ${Number(researchEps.toFixed(2))}，${high ? '高' : '低'}了 ${Math.round(Math.abs(ratio - 1) * 100)}%。盈利换了、倍数没换，估价可能偏${high ? '高' : '低'}`,
+          short: `盈利预测比原研究${high ? '高' : '低'}太多`,
         })
       }
     }
