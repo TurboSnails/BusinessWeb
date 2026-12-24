@@ -11,6 +11,7 @@ import {
 } from '../../features/jixing-table/model'
 import { filterByQuery } from '../../features/jixing-tabs/search'
 import MoodChart from '../../features/market-mood/MoodChart'
+import { HowTo } from '../../features/jixing-plain/JixingPlain'
 import { loadDataJson } from '../../utils/dataJson'
 import '../../styles/market-mood.css'
 import '../../styles/jixing-table.css'
@@ -249,12 +250,14 @@ function ValuationTable({ data }: { data: JixingTableData }): JSX.Element {
           </table>
         </TableWrap>
       ) : <p className="mm-empty">该分组暂无指数估值。</p>}
+      <HowTo>
       <SampleFootnote>{METHOD.percentile}</SampleFootnote>
       <SampleFootnote>{METHOD.source}</SampleFootnote>
       <SampleFootnote>{METHOD.pbIndustry}</SampleFootnote>
       <ul className="jt-sources mm-method">
         {data.sources.map(source => <li key={source.url}><a href={source.url} target="_blank" rel="noreferrer">{source.label}</a></li>)}
       </ul>
+      </HowTo>
       {detail && <IndexDetail row={detail} close={closeDetail} />}
     </Card>
   )

@@ -8,6 +8,8 @@ import { SampleFootnote } from '../../features/jixing-tabs/StatusBadge'
 import MoodChart from '../../features/market-mood/MoodChart'
 import { METHOD, asJixingStar, bandOf, fix, pct, signed, starTone, type JixingStarData, type NeutralCheckWindow, type NeutralStar, type StarCheck, type StarInput } from '../../features/jixing-star/model'
 import { erpVariantNote } from '../../features/macro/indicatorRegistry'
+import { JixingPlain, HowTo } from '../../features/jixing-plain/JixingPlain'
+import { starPlain } from '../../features/jixing-plain/plain'
 import { loadDataJson } from '../../utils/dataJson'
 import '../../styles/market-mood.css'
 import '../../styles/jixing-star.css'
@@ -86,8 +88,10 @@ function IndustriesCard({ data }: { data: NeutralStar }): JSX.Element {
         </tr>)}</tbody>
       </table>
     </TableWrap>
-    <SampleFootnote>通信服务（50）接续旧版电信业务（08）。2021-12-10 中证行业分类修订，部分行业成分调整，前后估值不完全可比。</SampleFootnote>
-    <SampleFootnote>{METHOD.neutral}</SampleFootnote>
+    <HowTo>
+      <SampleFootnote>通信服务（50）接续旧版电信业务（08）。2021-12-10 中证行业分类修订，部分行业成分调整，前后估值不完全可比。</SampleFootnote>
+      <SampleFootnote>{METHOD.neutral}</SampleFootnote>
+    </HowTo>
   </Card>
 }
 
@@ -117,9 +121,11 @@ function InputsCard({ data }: { data: JixingStarData }): JSX.Element {
         </tr>)}</tbody>
       </table>
     </TableWrap>
+    <HowTo>
     <SampleFootnote>股债性价比 = 盈利收益率 {erp.ey === null ? '—' : `${fix(erp.ey)}%`}（100 ÷ PE）− 10 年期国债收益率 {erp.y10 === null ? '—' : `${fix(erp.y10, 4)}%`}。</SampleFootnote>
     <SampleFootnote>{erpVariantNote('csi-all-share')}</SampleFootnote>
     <SampleFootnote>{METHOD.pct}</SampleFootnote>
+    </HowTo>
   </Card>
 }
 
@@ -224,12 +230,14 @@ export default function JixingStar(): JSX.Element {
       {loading ? <p role="status">正在读取星级数据…</p> : error ? (
         <LoadError reason="星级数据这份读数现在拿不到。" detail={error} onRetry={retry} />
       ) : !data ? <EmptyState title="暂无星级数据">收盘后更新，待公开数据发布。</EmptyState> : <>
+        <JixingPlain plain={starPlain(data)} note={`星星越多越便宜，最多 5.9 颗。数据到 ${(data.neutral ?? data).asOf}，每天收盘后更新一次。`} />
         <Hero data={data} />
         {data.neutral && <IndustriesCard data={data.neutral} />}
         <InputsCard data={data} />
         <HistoryCard data={data} />
         <ChecksCard data={data} />
         <Card as="section" className="mm-card" title="计算方法">
+          <HowTo title="点开看两种算法和数据来源">
           <h3 className="js-sub">行业中性口径</h3>
           <ul className="js-list">
             <li>{METHOD.neutralScope}</li>
@@ -246,6 +254,7 @@ export default function JixingStar(): JSX.Element {
             <li>{METHOD.differ}</li>
           </ul>
           <p className="mm-method">采集时间：{new Date(data.generatedAt).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false })}（北京）。公开来源：{data.sources.map((s, i) => <React.Fragment key={s.url}>{i ? '、' : ''}<a href={s.url} target="_blank" rel="noreferrer">{s.label}</a></React.Fragment>)}。</p>
+          </HowTo>
         </Card>
       </>}
     </Page>

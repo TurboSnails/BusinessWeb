@@ -8,6 +8,8 @@ import { SampleFootnote, StatusBadge } from '../../features/jixing-tabs/StatusBa
 import MoodChart from '../../features/market-mood/MoodChart'
 import { METHOD, asJixingSignals, fmt, pct, signalTone, type Indicator, type JixingSignalsData } from '../../features/jixing-signals/model'
 import { erpVariantNote } from '../../features/macro/indicatorRegistry'
+import { JixingPlain, HowTo } from '../../features/jixing-plain/JixingPlain'
+import { signalsPlain } from '../../features/jixing-plain/plain'
 import { loadDataJson } from '../../utils/dataJson'
 import '../../styles/market-mood.css'
 import '../../styles/jixing-signals.css'
@@ -115,6 +117,7 @@ export default function JixingSignals(): JSX.Element {
       {loading ? <p role="status">正在读取信号板数据…</p> : error ? (
         <LoadError reason="信号板这份读数现在拿不到。" detail={error} onRetry={retry} />
       ) : !data ? <EmptyState title="暂无信号板数据">收盘后采集成功才更新；数据文件缺失或格式异常时不展示。</EmptyState> : <>
+        <JixingPlain plain={signalsPlain(data.indicators)} note={`数据到 ${data.asOf}，每天收盘后更新一次；按月公布的用最近一个月。`} />
         <SummaryLine data={data} />
         <Group title="定量：估值" description="越便宜越接近熊市底部特征；信号为低估 / 正常 / 高估。" items={data.indicators.filter(i => i.group === 'valuation')} />
         <Group title="情绪：资金与参与度" description="越热越接近牛市特征；信号为偏牛 / 中性 / 偏熊。" items={data.indicators.filter(i => i.group === 'mood')} />
@@ -133,12 +136,14 @@ export default function JixingSignals(): JSX.Element {
           <SampleFootnote>{METHOD.news}</SampleFootnote>
         </Card>
         <Card as="section" className="mm-card" title="口径与未纳入项">
+          <HowTo title="点开看算法、数据来源和没收进来的指标">
           <ul className="jsg-notes">
             <li>{METHOD.update}</li>
             <li>{METHOD.pct}</li>
             {METHOD.skipped.map(s => <li key={s}>{s}</li>)}
           </ul>
           <p className="mm-method">采集时间：{new Date(data.generatedAt).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false })}（北京）。公开来源：{data.sources.map((s, i) => <React.Fragment key={s.url}>{i ? '、' : ''}<a href={s.url} target="_blank" rel="noreferrer">{s.label}</a></React.Fragment>)}。</p>
+          </HowTo>
         </Card>
       </>}
     </Page>

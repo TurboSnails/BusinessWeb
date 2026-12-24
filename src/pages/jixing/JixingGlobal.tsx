@@ -8,6 +8,8 @@ import JixingTabs, { JIXING_DISCLAIMER } from '../../features/jixing-tabs/Jixing
 import { SampleFootnote, StatusBadge, VALUATION_STATUS } from '../../features/jixing-tabs/StatusBadge'
 import MoodChart from '../../features/market-mood/MoodChart'
 import { METHOD, PE_CHART_CAP, asJixingGlobal, basisLabel, chartValue, fix, pct, type Gold, type JixingGlobalData, type ValRow, type ValState } from '../../features/jixing-global/model'
+import { JixingPlain, HowTo } from '../../features/jixing-plain/JixingPlain'
+import { globalPlain } from '../../features/jixing-plain/plain'
 import { loadDataJson } from '../../utils/dataJson'
 import '../../styles/market-mood.css'
 import '../../styles/jixing-global.css'
@@ -99,8 +101,10 @@ function ValSection({ rows, title, label, years, method, extra }: { rows: ValRow
       <ValTable rows={rows} label={label} years={years} onPick={setPicked} picked={row.key} />
       <RowChart row={row} />
     </> : <EmptyState title="本节暂无数据">来源本次未取到，其他分区不受影响。</EmptyState>}
-    {method.map(t => <SampleFootnote key={t}>{t}</SampleFootnote>)}
-    {extra}
+    <HowTo>
+      {method.map(t => <SampleFootnote key={t}>{t}</SampleFootnote>)}
+      {extra}
+    </HowTo>
   </Card>
 }
 
@@ -164,6 +168,7 @@ export default function JixingGlobal(): JSX.Element {
       {loading ? <p role="status">正在读取港股全球估值…</p> : error ? (
         <LoadError reason="港股全球这份读数现在拿不到。" detail={error} onRetry={retry} />
       ) : !data ? <EmptyState title="暂无港股全球数据">数据文件缺失、不可用或格式异常时不展示。</EmptyState> : <>
+        <JixingPlain plain={globalPlain([...data.hk.rows, ...data.global.rows], data.gold)} note={`港股和自己过去 ${data.windows.hk} 年比，标普 500 和自己过去 ${data.windows.global} 年比，黄金和自己过去 ${data.windows.gold} 年比。比 ${data.thresholds.high}% 的时候都贵，才算贵。`} />
         <ul className="jx-links">
           <li><Link to="/jixing">今日星级</Link></li>
           <li><Link to="/jixing/table">估值表</Link></li>

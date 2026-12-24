@@ -16,7 +16,8 @@
 @media (max-width: 640px) {
   .plain-card { padding: 16px; }
   .plain-card dl, .plain-card dl:has(> :nth-child(6)) { grid-template-columns: 1fr; gap: 0; }
-  .plain-card dl > div { display: flex; justify-content: space-between; padding: 7px 0; border-radius: 0; background: none; }
+  .plain-card dl > div { display: flex; gap: 12px; justify-content: space-between; padding: 7px 0; border-radius: 0; background: none; }
   .plain-card dl > div + div { border-top: 1px solid var(--border-subtle); }
-  .plain-card dt { font-size: .95rem; }
+  .plain-card dt { flex-shrink: 0; max-width: 60%; font-size: .95rem; }
+  .plain-card dd { text-align: right; }
 }
