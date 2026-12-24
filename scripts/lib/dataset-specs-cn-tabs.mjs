@@ -89,6 +89,8 @@ const kpl = {
     },
   }),
   'kpl-auction.json': tab({
+    // 个股或两市合计没取到就算 partial：2026-12 有三周个股一直是空的，日期照常更新，没人发现
+    partial: p => !nonEmpty(p?.stocks) || Boolean(p?.unavailable?.market),
     units: {
       'market.auctionAmount|closeAuctionAmount|dayAmount': 'CNY', 'stocks[].auctionAmount|dayAmount': 'CNY',
       'history[].auctionAmount|closeAuctionAmount|dayAmount': '亿元（CNY；与顶层同名字段的元不同，待 3.6 统一）',

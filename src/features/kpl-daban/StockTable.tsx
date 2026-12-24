@@ -25,7 +25,7 @@ export type Col<T> = {
  * 个股表：首列（名称代码）吸附，窄屏表格内部横向滚动；点表头排序（再点切换升降序）。
  * expand（可选）：返回该行的展开内容；不为 null 时名称旁出现展开按钮，点开在下一行显示。
  */
-export default function StockTable<T extends { code: string; name: string }>({ label, rows, cols, initial, empty = '今日暂无', expand, expandLabel = '展开' }: {
+export default function StockTable<T extends { code: string; name: string }>({ label, rows, cols: allCols, initial, empty = '今日暂无', expand, expandLabel = '展开' }: {
   label: string
   rows: T[]
   cols: Array<Col<T>>
@@ -36,6 +36,8 @@ export default function StockTable<T extends { code: string; name: string }>({ l
 }): JSX.Element {
   const [sort, setSort] = useState<{ key: string; dir: 'asc' | 'desc' } | null>(initial ?? null)
   const [open, setOpen] = useState<Set<string>>(() => new Set())
+  // 整列都没有数的不列（三行以上才算）；只有给了 sort 取值的列才判断得出来
+  const cols = useMemo(() => rows.length < 3 ? allCols : allCols.filter(c => !c.sort || rows.some(r => { const v = c.sort?.(r); return v !== null && v !== undefined && v !== '' })), [allCols, rows])
   const sorted = useMemo(() => {
     const col = sort && cols.find(c => c.key === sort.key)
     if (!col?.sort || !sort) return rows

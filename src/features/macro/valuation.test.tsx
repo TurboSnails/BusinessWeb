@@ -1,6 +1,9 @@
 import React from 'react'
-import { render, screen, fireEvent } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { render, screen, fireEvent, within } from '@testing-library/react'
+import { MemoryRouter } from 'react-router-dom'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { statsOf, pctTone, type IndexData, type IndexSnapshot } from './valuation'
 import { ValuationView } from './ValuationView'
 
@@ -53,6 +56,25 @@ describe('ValuationView', () => {
     expect(screen.getByRole('heading', { name: '港股' })).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: /纳斯达克 100/, expanded: false }))
     expect(screen.getByRole('img', { name: /Forward PE/ })).toBeTruthy()
+  })
+})
+
+describe('A 股行业指数的市盈率', () => {
+  const industry = (name: string, symbol: string) => ix({ name, symbol, group: 'A 股行业', fpe: [], note: '暂无同口径PE历史。' })
+  afterEach(() => vi.unstubAllGlobals())
+  it('借用估值表的官网滚动市盈率和 10 年分位；没有的仍显示「—」，不列整列为空的成分汇总', async () => {
+    const table = JSON.parse(readFileSync(resolve('public/data/jixing-table.json'), 'utf8'))
+    const row = table.rows.find((r: { code: string }) => r.code === '399975')
+    vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, status: 200, json: async () => table })))
+    render(<MemoryRouter><ValuationView data={{ generatedAt: '2026-10-08', sourceNote: '腾讯', indexes: { csiBroker: industry('证券公司', '399975.SZ'), csiMedicine: industry('全指医药', '000991.SS') } }} /></MemoryRouter>)
+    const region = screen.getByRole('region', { name: 'A 股行业指数估值' })
+    expect(within(region).queryByText('成分汇总滚动 PE')).toBeNull()
+    expect(await within(region).findByText(`${Math.round(row.pePct * 1000) / 10}%`)).toBeTruthy()
+    expect(within(region).getByRole('button', { name: /证券公司/ }).closest('tr')!.textContent).toContain(row.pe.toFixed(1))
+    expect(within(region).getByRole('button', { name: /全指医药/ }).closest('tr')!.textContent).toContain('—')
+    fireEvent.click(within(region).getByRole('button', { name: /证券公司/ }))
+    expect(within(region).getByRole('link', { name: '估值表' }).getAttribute('href')).toBe('/jixing/table?code=399975')
+    expect(within(region).queryByText(/暂无同口径/)).toBeNull()
   })
 })
 

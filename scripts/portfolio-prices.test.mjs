@@ -364,16 +364,22 @@ test('Yahoo 漏掉中间一天：腾讯日线补上且核对通过；下次腾�
   }
 })
 
-test('腾讯日线还没补上最新一天：用同一份响应里的收盘核对；两家价格真对不上时照样拦下', async () => {
+test('腾讯日线还没补上最新一天：用同一份响应或批量行情里的收盘核对；两家价格真对不上时照样拦下', async () => {
   const oldCommand = process.env.PORTFOLIO_YF_CMD
   const oldExitCode = process.exitCode
   process.env.PORTFOLIO_YF_CMD = `node -e 'const r=[["2024-01-02",100,100],["2024-01-03",101,101],["2024-01-04",102,102]];console.log(JSON.stringify(Object.fromEntries(["AVGO","META","MSFT"].map(s=>[s,{rows:r,dividends:[],splits:[],error:null}]))))'`
   try {
-    for (const [last, status] of [['102', 'ok'], ['110', 'stale']]) {
+    // inline：日线响应里带不带行情；不带时（2026-12-24 TCEHY）要再查批量行情
+    for (const [last, status, inline] of [['102', 'ok', true], ['110', 'stale', true], ['102', 'ok', false], ['110', 'stale', false]]) {
       const out = await mkdtemp(join(tmpdir(), 'portfolio-prices-lag-'))
       const fetchImpl = async url => {
+        const full = Object.assign(Array(31).fill('0'), { 3: last, 4: '101', 30: '2024-01-04 16:00:01' })
+        if (String(url).startsWith('https://qt.gtimg.cn/')) {
+          const text = ['AVGO.OQ', 'META.OQ', 'MSFT.OQ'].map(s => `v_us${s.split('.')[0]}="${Object.assign([...full], { 2: s }).join('~')}";`).join('\n')
+          return { ok: true, status: 200, text: async () => text }
+        }
         const symbol = new URL(url).searchParams.get('param').split(',')[0]
-        const quote = Object.assign(Array(31).fill('0'), { 3: last, 4: '101', 30: '2024-01-04 16:00:01' })
+        const quote = inline ? full : []
         return { ok: true, status: 200, text: async () => JSON.stringify({ data: { [symbol]: { day: [['2024-01-02', '1', '100'], ['2024-01-03', '1', '101']], qt: { [symbol]: quote } } } }) }
       }
       try {

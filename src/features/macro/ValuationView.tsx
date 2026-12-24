@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { ChevronRight, RefreshCw } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import FpeChart from './FpeChart'
 import UsValuationHeatmap from './UsValuationHeatmap'
 import LongHistoryChart from './LongHistoryChart'
@@ -10,6 +11,8 @@ import IndexExplorer from '../index-catalog/IndexExplorer'
 import IndexQuality from '../index-catalog/IndexQuality'
 import IndexEtfLinks from '../index-catalog/IndexEtfLinks'
 import { TableWrap } from '../../components/ui'
+import { asJixingTable, type ValuationRow } from '../jixing-table/model'
+import { loadDataJson } from '../../utils/dataJson'
 
 const GROUPS = ['美股', '港股', 'A 股', 'A 股行业']
 const num = (v: number, d = 0) => v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d })
@@ -43,13 +46,19 @@ function Members({ members, indexFwd }: { members: Member[]; indexFwd: number })
   )
 }
 
-function Row({ id, ix, open, onToggle }: { id: string; ix: IndexData; open: boolean; onToggle: () => void }): JSX.Element {
+/** 指数自己没有 PE 历史时，用估值表里中证官网的滚动市盈率（近 10 年分位、30% / 70% 分位对应的市盈率） */
+type OfficialPe = Pick<ValuationRow, 'pe' | 'pePct' | 'peRefs' | 'date' | 'basis'>
+const codeOf = (ix: IndexData): string => ix.symbol.split('.')[0]
+
+function Row({ id, ix, open, onToggle, official, showAgg = true }: { id: string; ix: IndexData; open: boolean; onToggle: () => void; official?: OfficialPe; showAgg?: boolean }): JSX.Element {
   const est = useMemo(() => (ix.ref && !ix.ref.proxy && ix.ref.points.length <= 24 ? estimateFpe(ix.daily ?? ix.monthly, ix.ref.points) : undefined), [ix])
   const s = statsOf(ix, est)
   const detail = useRef<HTMLTableRowElement>(null)
   // 展开后把内容滚到可视区：点最下面的行时，展开的图表不会掉在屏幕外
   useEffect(() => { if (open) detail.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' }) }, [open])
   const f = s.fpe
+  const o = !f && official?.pe != null ? official : undefined
+  const oPct = o?.pePct == null ? undefined : Math.round(o.pePct * 1000) / 10
   return (
     <>
       <tr className={`macro-val__row${open ? ' is-open' : ''}`} onClick={onToggle} style={{ cursor: 'pointer' }}>
@@ -61,15 +70,16 @@ function Row({ id, ix, open, onToggle }: { id: string; ix: IndexData; open: bool
         <td className="macro-val__n">{signed(s.drawdown)}</td>
         <td className="macro-val__n">{signed(s.ret1y)}</td>
         <td className="macro-val__n">{s.pricePct === undefined ? '—' : <ToneBadge tone="gray" label={`${s.pricePct}%`} />}</td>
-        <td className="macro-val__n">{f ? f.value.toFixed(1) : '—'}{f && <div className="macro-muted">{f.kind === 'trailing' ? 'TTM' : 'Forward'} · {f.date}</div>}</td>
-        <td className="macro-val__n">{ix.agg ? pe(ix.agg.ttm) : '—'}</td>
-        <td className="macro-val__n">{f ? (f.pct === undefined ? <span className="macro-muted">覆盖不足 · {f.count} 个观测</span> : <ToneBadge tone={pctTone(f.pct)} label={`${f.pct}%`} />) : '—'}</td>
-        <td className="macro-val__n">{f ? `${f.min.toFixed(1)} – ${f.max.toFixed(1)}` : '—'}{f && <div className="macro-muted">中位 {f.median.toFixed(1)}</div>}</td>
+        <td className="macro-val__n">{f ? f.value.toFixed(1) : o?.pe != null ? o.pe.toFixed(1) : '—'}{f && <div className="macro-muted">{f.kind === 'trailing' ? 'TTM' : 'Forward'} · {f.date}</div>}{o && <div className="macro-muted">官网滚动 · {o.date.slice(5)}</div>}</td>
+        {showAgg && <td className="macro-val__n">{ix.agg ? pe(ix.agg.ttm) : '—'}</td>}
+        <td className="macro-val__n">{oPct !== undefined ? <ToneBadge tone={pctTone(oPct)} label={`${oPct}%`} /> : f ? (f.pct === undefined ? <span className="macro-muted">覆盖不足 · {f.count} 个观测</span> : <ToneBadge tone={pctTone(f.pct)} label={`${f.pct}%`} />) : '—'}</td>
+        <td className="macro-val__n">{f ? `${f.min.toFixed(1)} – ${f.max.toFixed(1)}` : o?.peRefs[0] != null && o.peRefs[1] != null ? `${o.peRefs[0].toFixed(1)} – ${o.peRefs[1].toFixed(1)}` : '—'}{f && <div className="macro-muted">中位 {f.median.toFixed(1)}</div>}{o?.peRefs[0] != null && <div className="macro-muted">平时多在这中间</div>}</td>
       </tr>
       {open && (
         <tr id={`val-${id}`} ref={detail}>
-          <td colSpan={9} className="macro-val__detail">
-            {ix.note && <p className="macro-muted">{ix.note}</p>}
+          <td colSpan={showAgg ? 9 : 8} className="macro-val__detail">
+            {o ? <p className="macro-muted">市盈率用中证指数官网公布的滚动市盈率（总市值 ÷ 最近一年利润），和<Link to={`/jixing/table?code=${codeOf(ix)}`}>估值表</Link>是同一份数据。「近 10 年区间」给的是 30% 到 70% 分位对应的市盈率。{o.basis === 'pb' && '银行、券商的利润随行情大起大落，光看市盈率容易误判，要连市净率一起看。'}</p>
+              : ix.note && <p className="macro-muted">{ix.note}</p>}
             {ix.links && ix.links.length > 0 && <p className="macro-muted">外部查看：{ix.links.map((l, i) => <React.Fragment key={l.url}>{i > 0 && ' · '}<a href={l.url} target="_blank" rel="noreferrer noopener">{l.label}</a></React.Fragment>)}</p>}
             {(ix.ref || ix.refOwn || ix.fpe.length > 0) && <h4>{ix.ref?.kind === 'trailing' ? '滚动 PE（TTM）走势' : 'Forward PE 走势'}</h4>}
             {(ix.ref || ix.refOwn || ix.fpe.length > 0) && <FpeChart own={ix.fpe} refPoints={ix.ref?.points ?? ix.refOwn?.points} est={est} refSource={ix.ref?.source ?? ix.refOwn?.source} label={`${ix.name} ${ix.ref?.kind === 'trailing' ? '滚动 PE' : 'Forward PE'}`} />}
@@ -125,6 +135,15 @@ export function ValuationView({ data: initial, onData, initialIndex }: { initial
       setNotice(`刷新失败：${e instanceof Error ? e.message : '数据源暂时不可用'}，仍显示快照数据`)
     } finally { setBusy(false) }
   }
+  const [official, setOfficial] = useState<Map<string, OfficialPe>>(() => new Map())
+  // 行业指数自己没有 PE 历史，借估值表的官网读数；取不到就照旧显示「—」
+  useEffect(() => {
+    const c = new AbortController()
+    loadDataJson<unknown>('jixing-table.json', { signal: c.signal })
+      .then(body => { const t = asJixingTable(body); if (t && !c.signal.aborted) setOfficial(new Map(t.rows.map(row => [row.code, row]))) })
+      .catch(() => {})
+    return () => c.abort()
+  }, [])
   const entries = Object.entries(data.indexes)
   const pendingIndustry = ['csiMedicine', 'csiBank', 'csiBroker', 'csiConsumption'].filter(key => !data.indexes[key])
   return (
@@ -145,13 +164,14 @@ export function ValuationView({ data: initial, onData, initialIndex }: { initial
       {GROUPS.map(g => {
         const rows = entries.filter(([, ix]) => ix.group === g)
         if (!rows.length) return null
+        const showAgg = rows.some(([, ix]) => ix.agg)
         return (
           <section key={g} aria-label={`${g}指数`}>
             <h3 className="macro-h3">{g}</h3>
             <TableWrap label={`${g}指数估值`} stickyFirst className="macro-table-wrap">
               <table className="macro-table macro-val">
-                <thead><tr><th>指数</th><th>现价</th><th>距历史高点</th><th>近 1 年</th><th>价格 10 年分位</th><th>参考 PE（标明口径）</th><th>成分汇总滚动 PE</th><th>PE 近 10 年分位</th><th>PE 近 10 年区间</th></tr></thead>
-                <tbody>{rows.map(([id, ix]) => <Row key={id} id={id} ix={ix} open={open === id} onToggle={() => setOpen(open === id ? null : id)} />)}</tbody>
+                <thead><tr><th>指数</th><th>现价</th><th>距历史高点</th><th>近 1 年</th><th>价格 10 年分位</th><th>参考 PE（标明口径）</th>{showAgg && <th>成分汇总滚动 PE</th>}<th>PE 近 10 年分位</th><th>PE 近 10 年区间</th></tr></thead>
+                <tbody>{rows.map(([id, ix]) => <Row key={id} id={id} ix={ix} open={open === id} onToggle={() => setOpen(open === id ? null : id)} official={official.get(codeOf(ix))} showAgg={showAgg} />)}</tbody>
               </table>
             </TableWrap>
           </section>

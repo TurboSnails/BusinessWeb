@@ -271,3 +271,12 @@ test('mergeHistory：正式记录缺个股时只补个股均值，两市金额�
   const full = { ...real, n: 399, highOpenRate: 50 }
   assert.deepEqual(mergeHistory([full], [back]), [full])
 })
+
+test('个股为空的文件标 partial，工作流和巡检才会报出来', async () => {
+  const { specFor } = await import('./lib/dataset-specs.mjs')
+  const { derive } = specFor('public/data/kpl-auction.json')
+  const base = { asOf: '2026-12-24', generatedAt: '2026-12-24T08:00:00.000Z', stocks: [{ code: '000001' }], unavailable: { boards: '板块竞价暂不可用。' } }
+  assert.equal(derive(base).status, 'complete')
+  assert.equal(derive({ ...base, stocks: [] }).status, 'partial')
+  assert.equal(derive({ ...base, unavailable: { market: '两市指数分时不齐' } }).status, 'partial')
+})

@@ -324,10 +324,11 @@ export async function main(args = process.argv.slice(2), options = {}) {
         } else {
           // 腾讯 fqkline 的结束日等于最新一根日线时不返回这根（收盘后要等到次日才补上）；多查一天，再丢掉 Yahoo 最新日之后的行
           const lastDay = [clean.dates.at(-1), ...missing].sort().at(-1)
-          if (missing.length) {
+          const loadRecentCloses = async () => {
             recentCloses ??= await fetchTencentCloses(universe.map(x => x.tencent).filter(Boolean), { fetchImpl, warn, now })
             for (const [date, close] of recentCloses.get(item.tencent) ?? []) if (!known.has(date)) known.set(date, close)
           }
+          if (missing.length) await loadRecentCloses()
           const onQuote = quote => { for (const [date, close] of quoteCloses(quote, now)) known.set(date, close) }
           const tencent = await fetchTencentWithFallback(item.tencent, from, nextDay(lastDay), { fetchImpl, sleep, warn, log, onQuote })
           // 更早的缺口：腾讯有、Yahoo 中间没有的交易日；个别几天才补，多了按两家对不上处理
@@ -341,8 +342,12 @@ export async function main(args = process.argv.slice(2), options = {}) {
             crossCheckDescription = '交叉核对暂不可用（腾讯无响应），仅 Yahoo'
           } else {
             tq = tencent.rows.filter(r => r[0] <= asOfDay)
-            // 腾讯日线有时第二天才补上最新一根（2026-12-23 TCEHY）：用同一份响应里的收盘来核对，不当成缺一天
-            if (tq.length && !tq.some(r => r[0] === asOfDay) && known.has(asOfDay)) tq.push([asOfDay, known.get(asOfDay)])
+            // 腾讯日线有时第二天才补上最新一根（2026-12-23 TCEHY）：用行情里的收盘来核对，不当成缺一天。
+            // 同一份响应里的行情也可能是空的，再去批量行情取一次
+            if (tq.length && !tq.some(r => r[0] === asOfDay)) {
+              if (!known.has(asOfDay)) await loadRecentCloses()
+              if (known.has(asOfDay)) tq.push([asOfDay, known.get(asOfDay)])
+            }
             crossCheck = crossCheckRows(rows, tq, asOfDay, yf.splits)
             if (!crossCheck.ok) reason = crossCheck.reason
             else crossCheckDescription = `腾讯不复权日线，最近 2 年 ${yahooRowsInRecentWindow(rows, clean.dates.at(-1))} 日一致`

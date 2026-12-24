@@ -116,6 +116,7 @@ function healthyTabOutputs(day = '2026-11-13') {
       if (f.file.endsWith('cn-market-data.json')) out[f.file] = { series: Object.fromEntries(['cnAmount', 'cnLimitUp', 'cnMarginBalance'].map(k => [k, { history: [[day, 1]] }])) }
       else if (f.file.endsWith('cn-market-slices.json')) out[f.file] = { slices: [{ history: [[day, 1]] }] }
       else if (f.file.endsWith('jixing-daily.json')) out[f.file] = { dates: [day], latest: { asOf: day } }
+      else if (f.file.endsWith('kpl-auction.json')) out[f.file] = { asOf: day, stocks: [{ code: '000001' }] } // 没有个股会标 partial
       else out[f.file] = { asOf: day, date: day, to: day }
     }
   }
