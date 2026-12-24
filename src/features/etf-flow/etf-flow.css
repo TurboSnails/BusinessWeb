@@ -51,6 +51,7 @@
 .etf-lab-table tbody th { white-space: nowrap; font-weight: 600; }
 .etf-lab-table tbody th small { display: block; font-weight: 400; color: var(--text-tertiary); font-size: 0.75rem; }
 .etf-lab-table td { white-space: nowrap; }
+.etf-lab-table tr[data-short] .num { color: var(--text-secondary); font-weight: 400; }
 .etf-lab-rule { margin: 12px 0; font-size: 0.875rem; color: var(--text-secondary); line-height: 1.7; }
 .etf-lab-rule p { margin: 6px 0 0; }
 .etf-lab-form { margin-top: 12px; }

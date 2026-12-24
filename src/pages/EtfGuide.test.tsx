@@ -13,12 +13,23 @@ function articleFor(ticker: string): HTMLElement {
 }
 
 describe('EtfGuide', () => {
-  it('包含视频里提到的六个 ETF，并标记来源', () => {
+  it('最上面先给大白话结论：不会挑就买大盘，加倍和反向的别碰', () => {
     render(<MemoryRouter><EtfGuide /></MemoryRouter>)
+    const card = screen.getByTestId('etf-guide-plain')
+    expect(card.textContent).toContain('不会挑，就买整个大盘')
+    expect(card.textContent).toContain('别碰')
+    expect(within(card).getByRole('link', { name: 'VOO、VTI' }).getAttribute('href')).toBe('#broad')
     for (const t of ['VOO', 'SPMO', 'MAGS', 'SOXX', 'SMH', 'DRAM']) {
       expect(screen.getByRole('heading', { name: t })).toBeTruthy()
     }
-    expect(screen.getAllByText('视频提到').length).toBe(6)
+  })
+
+  it('一眼能看到的文字不用行话', () => {
+    for (const s of ETF_SCHOOLS) {
+      for (const text of [s.idea, ...s.etfs.flatMap(e => [e.focus, e.fit, e.risk])]) {
+        expect(text).not.toMatch(/敞口|久期|回撤|底仓|市值加权|跟踪误差|折溢价|路径依赖|卫星仓位|超额|流动性|信用利差|低波动因子/)
+      }
+    }
   })
 
   it('ticker 不重复，每条都有风险说明', () => {

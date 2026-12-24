@@ -1,14 +1,17 @@
 /* ETF 类型与风险：分层目录 + 紧凑条目（适合 / 风险并排，窄屏上下叠；跟踪、介绍和出处点开看） */
 .etf-guide__related { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 8px 0 0; font-size: 0.9rem; }
 .etf-guide__related span { color: var(--text-secondary); }
+.etf-guide__related { align-items: center; }
 .etf-guide__related a { display: inline-flex; align-items: center; min-height: 32px; }
 .etf-guide__nav { display: grid; gap: 6px; margin-top: 12px; }
 .etf-guide__layer-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
 .etf-guide__layer-name { flex: 0 0 8.5em; font-size: 0.8rem; font-weight: 600; color: var(--accent-ink, var(--accent)); }
-.etf-guide__layer-links { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.etf-guide__layer-links { flex: 1 1 0; display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
 .etf-guide__layer-links a { min-height: 32px; display: inline-flex; align-items: center; }
 .etf-guide__layer-links a:focus-visible,
 .etf-guide__related a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+@media (max-width: 640px) { .etf-guide__layer-nav { display: grid; } }
 
 .etf-layer { margin: 0 0 20px; }
 .etf-layer__head {

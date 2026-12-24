@@ -1,6 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { ETF_DISCLAIMER, ETF_SCHOOLS, type EtfItem, type EtfSchool } from '../data/etfGuide'
+import PlainCard, { type PlainRow } from '../components/PlainCard'
 import { Page } from '../components/ui'
 import '../styles/etf-guide.css'
 
@@ -8,33 +9,41 @@ import '../styles/etf-guide.css'
 const LAYERS: { id: string; label: string; hint: string; schools: string[]; links?: { to: string; text: string }[] }[] = [
   {
     id: 'core',
-    label: '股票核心与风格',
-    hint: '一～四：买整个市场，或按规则偏向某类特征',
+    label: '大盘和分红',
+    hint: '一～四：可以当大头',
     schools: ['broad', 'factor', 'dividend', 'divlowvol'],
-    links: [{ to: '/notes?kind=broad', text: '宽基 ETF 笔记' }],
+    links: [{ to: '/notes?kind=broad', text: '大盘基金笔记' }],
   },
   {
     id: 'scope',
-    label: '主题与区域',
-    hint: '五～七：押一条产业链，或分散到美国之外、投向 A 股港股',
+    label: '行业和国家',
+    hint: '五～七：单个行业少买一点；也可以换个国家买',
     schools: ['theme', 'global', 'cn'],
     links: [
-      { to: '/invest/tech-etf-compare', text: '科技 ETF 比较' },
-      { to: '/notes?kind=sector', text: '行业与主题 ETF 笔记' },
+      { to: '/invest/tech-etf-compare', text: '科技基金比较' },
+      { to: '/notes?kind=sector', text: '行业基金笔记' },
     ],
   },
   {
     id: 'defense',
-    label: '债券与商品',
-    hint: '八～九：压舱石、对冲与分散',
+    label: '债券和黄金',
+    hint: '八～九：放一点，让整体少晃',
     schools: ['bond', 'commodity'],
   },
   {
     id: 'tools',
-    label: '收益增强与杠杆',
-    hint: '十～十一：期权现金流与短线工具，风险结构和前面不同',
+    label: '特殊玩法',
+    hint: '十～十一：不懂就跳过',
     schools: ['income', 'leverage'],
   },
+]
+
+/** 顶部大白话：每行的说法都来自下面对应流派的「适合」与「风险」 */
+const PLAIN_ROWS: PlainRow[] = [
+  { id: 'broad', label: '最省心', word: '整个美国大盘', tone: 'good' },
+  { id: 'tech', label: '涨跌更大', word: '科技股基金', tone: 'mid' },
+  { id: 'theme', label: '只能少买', word: '单个行业、热门主题', tone: 'mid' },
+  { id: 'leverage', label: '别碰', word: '加倍涨跌的、反着买的', tone: 'bad' },
 ]
 
 const shortTitle = (s: EtfSchool): string => s.title.replace(/^[^、]+、/, '').split('：')[0]
@@ -61,8 +70,7 @@ function EtfCard({ etf }: { etf: EtfItem }): JSX.Element {
     <article className="etf-item">
       <header className="etf-item__head">
         <h3>{etf.ticker}</h3>
-        <span className="tag">{etf.fromVideo ? '视频提到' : etf.issuer}</span>
-        <p className="skill-card__alias">{etf.name} · {etf.issuer}</p>
+        <p className="skill-card__alias">{etf.name}</p>
       </header>
       <p className="etf-item__focus">{etf.focus}</p>
       <dl className="etf-item__facts">
@@ -70,7 +78,7 @@ function EtfCard({ etf }: { etf: EtfItem }): JSX.Element {
         <div className="etf-item__risk"><dt>风险</dt><dd>{etf.risk}</dd></div>
       </dl>
       <details className="etf-item__more">
-      <summary>跟踪什么、费用和出处</summary>
+      <summary>它跟着什么走、收费和出处</summary>
       <p className="etf-item__intro"><b>跟踪</b> {etf.tracks}</p>
       <p className="etf-item__intro">{etf.intro}</p>
       {v && sources.length > 0 && (
@@ -120,14 +128,18 @@ export default function EtfGuide(): JSX.Element {
     <Page className="animate-fade-in etf-guide">
       <header className="page-head">
         <h1 className="visually-hidden">ETF 类型与风险</h1>
-        <p>从宽基到因子、红利、主题、债券、商品，每个流派选出主要代表，说明它跟踪什么、适合谁、风险在哪。</p>
-        <p className="etf-guide__sourced">已附出处 {sourcedCount}/{allEtfs.length}</p>
-        <p className="etf-guide__disclaimer">{ETF_DISCLAIMER}</p>
+        <PlainCard
+          testId="etf-guide-plain"
+          title="不会挑，就买整个大盘"
+          action={<>在 <a href="#broad">VOO、VTI</a> 里选一只，长期拿着。看不懂的不买。</>}
+          rows={PLAIN_ROWS}
+          note="大盘也会跌，历史上跌掉过一半。急着用的钱别放进来。"
+        />
         <p className="etf-guide__related">
-          <span>查具体产品：</span>
-          <Link to="/industry-etf">基金清单</Link>
-          <Link to="/invest/tech-etf-compare">科技 ETF 比较</Link>
-          <Link to="/notes">ETF 研究笔记</Link>
+          <span>还想看：</span>
+          <Link to="/industry-etf">国内基金清单</Link>
+          <Link to="/invest/tech-etf-compare">科技基金比较</Link>
+          <Link to="/notes">单只基金笔记</Link>
         </p>
         <nav className="etf-guide__nav" aria-label="ETF 流派目录">
           {layers.map(layer => (
@@ -159,6 +171,10 @@ export default function EtfGuide(): JSX.Element {
           ))}
         </div>
       ))}
+      <footer>
+        <p className="etf-guide__sourced">已附出处 {sourcedCount}/{allEtfs.length}</p>
+        <p className="etf-guide__sourced">{ETF_DISCLAIMER}</p>
+      </footer>
     </Page>
   )
 }

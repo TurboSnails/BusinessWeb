@@ -20,8 +20,8 @@ export interface WatchPool {
 }
 
 export const PLAN_LABEL: Record<Plan, string> = {
-  cyb: '创业板择时',
-  hs: '沪深300择时',
+  cyb: '跟着创业板进出',
+  hs: '跟着沪深 300 进出',
 }
 
 export function asWatchPool(body: unknown): WatchPool | null {
