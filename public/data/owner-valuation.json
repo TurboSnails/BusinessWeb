@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-24T17:14:25.120Z",
+ "generatedAt": "2026-12-24T23:53:27.792Z",
  "asOf": "2026-12-24",
  "sources": {
   "prices": "组合行情已确认的拆股调整后收盘价，交易日见每只股票的 priceAsOf",
@@ -10,8 +10,8 @@
  "items": {
   "AVGO": {
    "status": "ok",
-   "price": 399.65,
-   "priceAsOf": "2026-12-23",
+   "price": 398.38,
+   "priceAsOf": "2026-12-24",
    "fundamentalsAsOf": "2026-12-24",
    "trailingEps": 9.31,
    "forwardEps": 30.8086,
@@ -20,8 +20,8 @@
   },
   "MRVL": {
    "status": "ok",
-   "price": 164.58,
-   "priceAsOf": "2026-12-23",
+   "price": 160.61,
+   "priceAsOf": "2026-12-24",
    "fundamentalsAsOf": "2026-12-24",
    "trailingEps": 1.59,
    "forwardEps": 8.6659,
@@ -30,8 +30,8 @@
   },
   "CBRS": {
    "status": "ok",
-   "price": 130.3,
-   "priceAsOf": "2026-12-23",
+   "price": 131.31,
+   "priceAsOf": "2026-12-24",
    "fundamentalsAsOf": "2026-12-24",
    "trailingEps": -5.2,
    "forwardEps": 1.8745,
@@ -40,8 +40,8 @@
   },
   "TSM": {
    "status": "ok",
-   "price": 349.85,
-   "priceAsOf": "2026-12-23",
+   "price": 348.11,
+   "priceAsOf": "2026-12-24",
    "fundamentalsAsOf": "2026-12-24",
    "trailingEps": 15.43,
    "forwardEps": 23.4245,
@@ -50,8 +50,8 @@
   },
   "NTRA": {
    "status": "ok",
-   "price": 313.49,
-   "priceAsOf": "2026-12-23",
+   "price": 313.89,
+   "priceAsOf": "2026-12-24",
    "fundamentalsAsOf": "2026-12-24",
    "trailingEps": -1.06,
    "forwardEps": -0.5444,
@@ -60,8 +60,8 @@
   },
   "AXP": {
    "status": "ok",
-   "price": 302.54,
-   "priceAsOf": "2026-12-23",
+   "price": 306.66,
+   "priceAsOf": "2026-12-24",
    "fundamentalsAsOf": "2026-12-24",
    "trailingEps": 17.75,
    "forwardEps": 20.205,
@@ -70,8 +70,8 @@
   },
   "GOOG": {
    "status": "ok",
-   "price": 285.5,
-   "priceAsOf": "2026-12-23",
+   "price": 289.2,
+   "priceAsOf": "2026-12-24",
    "fundamentalsAsOf": "2026-12-24",
    "trailingEps": 19.16,
    "forwardEps": 15.4664,
@@ -80,8 +80,8 @@
   },
   "MSFT": {
    "status": "ok",
-   "price": 460.21,
-   "priceAsOf": "2026-12-23",
+   "price": 466.63,
+   "priceAsOf": "2026-12-24",
    "fundamentalsAsOf": "2026-12-24",
    "trailingEps": 19.16,
    "forwardEps": 24.2038,
@@ -90,8 +90,8 @@
   },
   "RKLB": {
    "status": "ok",
-   "price": 57.395,
-   "priceAsOf": "2026-12-23",
+   "price": 56.44,
+   "priceAsOf": "2026-12-24",
    "fundamentalsAsOf": "2026-12-24",
    "trailingEps": -0.37,
    "forwardEps": 0.0716,
