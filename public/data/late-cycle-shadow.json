@@ -28,7 +28,7 @@
     }
   ],
   "asOf": "2026-11-30",
-  "generatedAt": "2026-12-23T22:42:29.214Z",
+  "generatedAt": "2026-12-24T02:52:27.764Z",
   "frequency": "monthly",
   "expectedLagDays": 45,
   "calendar": "days",
@@ -46,7 +46,7 @@
     "H": true,
     "values": {
       "baaChange": null,
-      "volTrend": 0.1909,
+      "volTrend": 0.1728,
       "nearHigh": 0.9521,
       "highsLatest": 24.5,
       "highsMax12": 61.2,
@@ -84,12 +84,12 @@
     "panicValueTrend": {
       "panic": {
         "baaChange": null,
-        "volTrend": 0.1909,
+        "volTrend": 0.1728,
         "hit": null
       },
       "valuation": {
-        "cape": 37.88,
-        "percentile": 97.21,
+        "cape": 38.19,
+        "percentile": 97.34,
         "percentileSince": "1900-01",
         "source": "market-radar.shillerCape"
       },
