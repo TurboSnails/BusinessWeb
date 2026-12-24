@@ -1658,3 +1658,6 @@ details[open] > summary .rn-chev {
   .rn-company-rows .rn-valuation { min-width: 0; }
   .rn-company-rows .rn-sector { display: inline; margin: 0 6px 0 8px; }
 }
+
+/* 公司库大白话卡片里「现在便宜的」公司名：一行放不下就换行，名字之间留空 */
+.rn-plain-cheap { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-bottom: 8px; color: var(--text-primary); }

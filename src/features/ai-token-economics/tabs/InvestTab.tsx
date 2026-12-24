@@ -204,6 +204,7 @@ export default function InvestTab({ snapshot }: { snapshot: Snapshot }): JSX.Ele
         <p>12 月 4 日英伟达向 SEC 递交延迟申报通知（NT 10-Q）：董事会 11 月 8 日起独立调查黄仁勋与 Megaspeed 一名前高管的关系，以及是否违反出口管制；公司确认财务报告内控存在重大缺陷（高管层未树立恰当的基调、未按规定申报利益关系），称以往发布的财报没有因此错报，但撤回了对 2026 财年年报和前两份季报中内控结论的信赖；同时在复查台湾的部分受管制产品出货是否合规，可能面临罚款。公司表示会在延展期内补交 10-Q。<a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm" target="_blank" rel="noopener noreferrer">SEC 原件</a></p>
         <p>经营面（资本开支 +84%、租价上涨）没有因此失效，但现价 138.81 美元已跌破旧模型的悲观价 160 美元，旧赔率作废，低 PE 不能当安全边际。三方一致：补交前评级<b>等待证据</b>。补交且无重述、整改有时间表：按新价格重估，可转观察；逾期、重述或出口复查影响出货与回款：转回避。12 月 10 日是闭门听证，本身不改评级。</p>
         <p><b>后来怎样（{nvdaResult.day.slice(5)}）：</b>{nvdaResult.text}<b>{nvdaResult.so}</b>{nvdaResult.sources.map(s => <React.Fragment key={s.href}> <a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a></React.Fragment>)}</p>
+        <p><b>按新财报重估（12-24）：</b>评级从「等待证据」转为「观察」，先等调查结果。三种情况下 2027 年底的估价是 86.4、195、297 美元，12 月 23 日股价 140.81 美元，涨和跌的空间差不多，所以还不买。上面的表仍是当时的观点，没有改。<Link to="/research-notes/us/NVDA">看完整理由</Link></p>
       </section>
 
       <section className="ate-section" aria-labelledby="ate-inv-split">

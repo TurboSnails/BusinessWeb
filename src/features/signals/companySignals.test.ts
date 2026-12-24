@@ -16,8 +16,19 @@ describe('ratingBucket', () => {
 })
 
 describe('companySignals', () => {
+  it('三情景：往上的空间至少是往下的两倍才算偏积极；没有悲观价或已跌破悲观价时只看往上', () => {
+    const at = (bear: string, base: string) => byId(companySignals({ rating: '观察', price: 100, scenarios: scen(bear, base), today: '2026-12-24' }), 'scenario')
+    expect(at('62 元', '138 元')).toMatchObject({ verdict: '基准 +38%', direction: 0 })
+    expect(at('62 元', '138 元').detail).toContain('往上的空间只有往下的 1.0 倍，不到 2 倍，算中性')
+    expect(at('90 元', '120 元').direction).toBe(1)
+    expect(at('90 元', '120 元').detail).not.toContain('算中性')
+    expect(at('110 元', '140 元').direction).toBe(1)
+    expect(at('[MISSING]（未认证）', '120 元').direction).toBe(1)
+    expect(at('50 元', '90 元').direction).toBe(-1)
+  })
+
   it('情景按现价算基准涨幅；[MISSING] 与口径不符的价格不参与', () => {
-    expect(byId(companySignals({ rating: '观察', price: 100, scenarios: scen('80 元', '120 元（估值初稿）'), today: '2026-10-20' }), 'scenario')).toMatchObject({ verdict: '基准 +20%', direction: 1 })
+    expect(byId(companySignals({ rating: '观察', price: 100, scenarios: scen('80 元', '120 元（估值初稿）'), today: '2026-10-20' }), 'scenario')).toMatchObject({ verdict: '基准 +20%', direction: 0 })
     expect(byId(companySignals({ rating: '观察', price: 100, scenarios: scen('[MISSING]（未认证）', '[MISSING]（未认证）'), today: '2026-10-20' }), 'scenario')).toMatchObject({ verdict: '情景价未认证', direction: null })
     expect(byId(companySignals({ rating: '观察', price: 100, scenarios: [{ name: '中性', price: sp('$5000') }], today: '2026-10-20' }), 'scenario').direction).toBeNull()
     expect(byId(companySignals({ rating: '观察', scenarios: scen('80', '120'), today: '2026-10-20' }), 'scenario').detail).toContain('缺少可交易的最新价')

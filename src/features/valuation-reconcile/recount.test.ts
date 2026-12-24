@@ -43,8 +43,9 @@ describe('估值对账重算（4.1）', () => {
     expect(straddle / both).toBeLessThan(0.6)
     const nvda = samples.find(s => s.key.endsWith(':NVDA'))
     const msft = samples.find(s => s.key.endsWith(':MSFT'))
-    expect(nvda?.research).toBeGreaterThan(400)
-    expect(nvda?.dcf).toBeLessThan(100)
+    // NVDA 2026-12-24 按最新财报重估后基准降到 195，仍是研究在现价上、自动 DCF 在现价下
+    expect(nvda!.research).toBeGreaterThan(nvda!.price)
+    expect(nvda!.dcf).toBeLessThan(nvda!.price)
     expect(msft?.research).toBeGreaterThan(500)
     expect(msft?.dcf).toBeLessThan(300)
     // 给报告用的现算数字（断言本身已锁量级）

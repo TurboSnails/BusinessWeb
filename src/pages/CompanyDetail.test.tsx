@@ -456,13 +456,13 @@ describe('两套估值逐处标来源（财报日未知：维持原有行为）'
     expect(screen.queryByText(/没有发现分歧/)).toBeNull()
   }, 20_000)
 
-  it('NVDA（综合估值待核）：不显示偏离、不判断方向分歧，但下方仍标原研究来源', async () => {
-    await renderAt('/research-notes/us/NVDA')
-    await h1('英伟达')
+  it('HPE（综合估值待核）：不显示偏离、不判断方向分歧，但下方仍标原研究来源', async () => {
+    await renderAt('/research-notes/us/HPE')
+    await h1('慧与')
     await waitFor(() => expect(document.querySelector('.cc-levels__caption')).toBeTruthy())
     expect(document.querySelector('.cd-premium')).toBeNull()
-    expect(text('.cd-scenarios__other')).toContain('原研究情景 · 2026-09-30')
-    expectResearchLabels('2026-09-30')
+    expect(text('.cd-scenarios__other')).toContain('原研究情景 · 2026-09-21')
+    expectResearchLabels('2026-09-21')
     expect(text('.sig-callout')).not.toContain('两套情景')
   }, 20_000)
 

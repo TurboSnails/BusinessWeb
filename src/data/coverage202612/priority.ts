@@ -2,6 +2,7 @@
 // 套用方式与持仓复核相同（holdings.ts 的 applyHoldingReview）：原结论与原情景写进「上轮…存档」。
 // 完整来源与口径：public/research/priority-refresh-2026-12-24/、docs/research/priority-refresh-2026-12-24/。
 import type { HoldingStudy } from './holdings'
+import { cheapRows } from './priorityCheap.ts'
 
 export const PRIORITY_REVIEW_DATE = '2026-12-24'
 export const PRIORITY_REPORT = 'research/priority-refresh-2026-12-24/index.html'
@@ -273,4 +274,5 @@ const rows: Omit<HoldingStudy, 'report' | 'reviewedAt'>[] = [
   },
 ]
 
-export const priorityRows: HoldingStudy[] = rows.map(row => ({ ...row, report: PRIORITY_REPORT, reviewedAt: PRIORITY_REVIEW_DATE }))
+/** 前五家原评级「优先关注」；后面几家原评级「条件关注」，股价跌到旧估价的便宜线以下 */
+export const priorityRows: HoldingStudy[] = [...rows, ...cheapRows].map(row => ({ ...row, report: PRIORITY_REPORT, reviewedAt: PRIORITY_REVIEW_DATE }))

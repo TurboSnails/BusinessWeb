@@ -9,6 +9,10 @@ import { studyValuation } from './coverage202612/valuation'
 import { researchDateOf } from '../features/signals/reportFreshness'
 import { ratingBucket } from '../features/signals/companySignals'
 
+/** 前五家原评级「优先关注」；后四家原评级「条件关注」，股价跌到旧估价的便宜线以下 */
+const FIRST = ['us:USB', 'us:STT', 'us:CB', 'us:RMD', 'us:GM']
+const CHEAP = ['us:NVDA', 'us:ADBE', 'us:HBAN', 'us:MTB']
+
 const pages = new Map<string, Company>()
 const metric = (c: Company, label: string) => c.metrics.find(([k]) => k === label)?.[1] ?? ''
 beforeAll(async () => {
@@ -16,9 +20,9 @@ beforeAll(async () => {
   for (const c of (await buildResolvedCompanies('us', read)).values()) pages.set(`us:${c.code}`, c)
 }, 60_000)
 
-describe('公司库「优先关注」五家按最新财报复核', () => {
+describe('公司库九家按最新财报复核（「优先关注」五家、跌进便宜线的「条件关注」四家）', () => {
   it('公司页换成新结论、新情景和新报告，研究日晚于最近财报', () => {
-    expect(priorityRows.map(s => s.key)).toEqual(['us:USB', 'us:STT', 'us:CB', 'us:RMD', 'us:GM'])
+    expect(priorityRows.map(s => s.key)).toEqual([...FIRST, ...CHEAP])
     for (const study of priorityRows) {
       const c = pages.get(study.key)!
       expect([c.headline, c.rating, c.auto], study.key).toEqual([study.headline, study.rating, false])
@@ -33,20 +37,21 @@ describe('公司库「优先关注」五家按最新财报复核', () => {
   it('旧结论留档，写明降级原因；重复套用不变；不混进持仓名单', () => {
     for (const study of priorityRows) {
       const c = pages.get(study.key)!
-      expect(metric(c, '上轮评级存档'), study.key).toMatch(/^优先/)
+      const old = FIRST.includes(study.key) ? '优先' : '条件关注'
+      expect(metric(c, '上轮评级存档').startsWith(old), study.key).toBe(true)
       expect(metric(c, '上轮结论存档'), study.key).toBeTruthy()
-      expect(metric(c, '与原研究的差异'), study.key).toMatch(/评级由「优先.+」下调为「.+」：/)
+      expect(metric(c, '与原研究的差异'), study.key).toMatch(new RegExp(`评级(由「${old}.*」下调为|仍是)「.+」：`))
       expect(applyHoldingReview(c), study.key).toBe(c)
     }
     expect(holdingStudies('us').some(s => s.reviewedAt === PRIORITY_REVIEW_DATE)).toBe(false)
     expect(reviewedStudies('us').length).toBe(holdingStudies('us').length + priorityRows.length)
   })
 
-  it('涨跌空间之比都不到 1:1，所以没有一家留在「优先关注」', () => {
+  it('涨跌空间之比都没到 2:1 的研究门槛，所以没有一家放进「优先关注」', () => {
     for (const study of priorityRows) {
       const [low, base] = priceStudy(study).values
       const price = pages.get(study.key)!.marketRefresh!.price
-      if (pages.get(study.key)!.marketRefresh!.priceDate === '2026-12-23') expect((base - price) / (price - low), study.key).toBeLessThan(1)
+      if (pages.get(study.key)!.marketRefresh!.priceDate === '2026-12-23') expect((base - price) / (price - low), study.key).toBeLessThan(2)
       expect(ratingBucket(study.rating), study.key).not.toBe('优先关注')
     }
   })

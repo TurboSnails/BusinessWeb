@@ -37,8 +37,9 @@ export interface SignalInput {
 }
 export interface SignalSummary { signals: Signal[]; conflicts: string[]; notes: string[] }
 
-// 估值本身有误差：小幅低于现价算中性，明显低于才记为偏谨慎
-export const SIGNAL_RULES = { scenarioUp: 0.15, scenarioDown: -0.05, dcfMos: 0.2, dcfDown: -0.1 } as const
+// 估值本身有误差：小幅低于现价算中性，明显低于才记为偏谨慎。
+// 三情景要算偏积极，除了基准高出 15%，往上的空间还得至少是往下（到悲观价）的两倍，与公司页「2:1 研究门槛」同一条线
+export const SIGNAL_RULES = { scenarioUp: 0.15, scenarioOdds: 2, scenarioDown: -0.05, dcfMos: 0.2, dcfDown: -0.1 } as const
 const pct = (v: number): string => `${v >= 0 ? '+' : ''}${(v * 100).toFixed(0)}%`
 
 /** 情景价数值（区间取下限）；缺失、非每股价写法或偏离现价 10 倍以上（口径不同）时返回 null */
@@ -71,11 +72,14 @@ function scenarioSignal(input: SignalInput): Signal {
   if (!input.price) return { ...empty, verdict: `基准 ${base}`, detail: '缺少可交易的最新价，无法比较' }
   const up = base / input.price - 1
   const down = bear != null ? bear / input.price - 1 : null
+  // 没有悲观价，或现价已不高于悲观价：没有往下的空间可比，只看往上
+  const odds = up > 0 && down != null && down < 0 ? up / -down : null
+  const thin = up >= SIGNAL_RULES.scenarioUp && odds != null && odds < SIGNAL_RULES.scenarioOdds
   return {
     id: 'scenario', label: '三情景',
     verdict: `基准 ${pct(up)}`,
-    detail: `基准情景价 ${base}${down != null ? `；悲观 ${bear}（${pct(down)}）` : ''}；按现价 ${input.price}`,
-    direction: up >= SIGNAL_RULES.scenarioUp ? 1 : up < SIGNAL_RULES.scenarioDown ? -1 : 0,
+    detail: `基准情景价 ${base}${down != null ? `；悲观 ${bear}（${pct(down)}）` : ''}；按现价 ${input.price}${thin ? `；往上的空间只有往下的 ${odds.toFixed(1)} 倍，不到 ${SIGNAL_RULES.scenarioOdds} 倍，算中性` : ''}`,
+    direction: thin ? 0 : up >= SIGNAL_RULES.scenarioUp ? 1 : up < SIGNAL_RULES.scenarioDown ? -1 : 0,
   }
 }
 

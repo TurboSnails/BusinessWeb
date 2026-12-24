@@ -40,7 +40,7 @@ import { ratingBucket } from '../features/signals/companySignals'
 import { RESEARCH_STAGE, researchStage, type ResearchStage } from '../features/signals/maturity'
 import { researchDateText, STALE_LABEL } from '../features/signals/reportFreshness'
 import { useReportDates } from '../features/signals/useReportDates'
-import { libraryPlain } from '../features/signals/libraryPlain'
+import { cheapOnes, isCheap, libraryPlain } from '../features/signals/libraryPlain'
 import PlainCard from '../components/PlainCard'
 import { hold } from '../utils/hold'
 import { localDay } from '../components/DecisionDialog'
@@ -275,6 +275,8 @@ export default function ResearchNotes(): JSX.Element {
   const secList = progList.filter(c => (progSector === '全部' || c.sector === progSector) && (progGroup === '全部' || groupOf(c) === progGroup))
   // 评级归档规则见 features/signals/companySignals 的 ratingBucket（公司页信号汇总共用）
   const ratingOf = (c: { rating: string }): string => ratingBucket(c.rating)
+  const plainItems = progList.map(c => ({ c, rating: ratingOf(c), kind: reportKindOf(c), cheap: isCheap(c) }))
+  const cheapNow = cheapOnes(plainItems)
   const hkScreenCount = hkList.filter(c => researchStage(c) === 'screen').length
   // 覆盖说明里的家数从列表现算；「初筛」与列表成熟度徽标同口径（features/signals/maturity）
   const usScreenCount = usList.filter(c => researchStage(c) === 'screen').length
@@ -671,9 +673,12 @@ export default function ResearchNotes(): JSX.Element {
       )}
       {activeTab === 'companies' && view === 'list' && (
         combinedLoading || reportDates.status === 'loading'
-          ? <div className="plain-card hold-height" style={hold(339, 217)} role="status">正在数哪些公司的结论还新…</div>
-          : !progPartial && <PlainCard testId="rn-plain" {...libraryPlain(progList.map(c => ({ rating: ratingOf(c), kind: reportKindOf(c) })))}
-              note="股价每天会更新，评级不会跟着变。点公司名字，能看到结论是哪天写的。" />
+          ? <div className="plain-card hold-height" style={hold(351, 244)} role="status">正在数哪些公司的结论还新…</div>
+          : !progPartial && <PlainCard testId="rn-plain" {...libraryPlain(plainItems)}
+              note={<>
+                {cheapNow.length > 0 && <span className="rn-plain-cheap">按现有估价算便宜的：{cheapNow.map(({ c }) => <Link key={c.market + c.code} className="rn-link" to={`/research-notes/${c.market}/${encodeURIComponent(c.code)}`}>{c.name}</Link>)}</span>}
+                股价每天会更新，评级不会跟着变。点公司名字，能看到结论是哪天写的。
+              </>} />
       )}
       {activeTab === 'companies' && (
         <div className="rn-info-bar">

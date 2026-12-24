@@ -84,10 +84,9 @@ describe('补全公司：研究笔记列表与详情', () => {
       expect(company?.metrics.some(([key]) => key === '上轮结论（存档）')).toBe(true)
     }
     expect(list.find(c => c.code === 'PEP')?.ratioNote).toContain('已撤回')
-    for (const code of ['NVDA', 'ORCL']) {
-      expect(list.find(c => c.code === code)?.metrics.some(([key]) => key === '本轮一手现金流证据')).toBe(true)
-    }
-    // MSFT 已被新财报研究接管：同一份证据转为存档，写明期别，数字不丢
+    expect(list.find(c => c.code === 'ORCL')?.metrics.some(([key]) => key === '本轮一手现金流证据')).toBe(true)
+    // MSFT、NVDA 已被新财报研究接管：同一份证据转为存档，写明期别，数字不丢
+    expect(list.find(c => c.code === 'NVDA')?.metrics.some(([key]) => key === '上轮存档·一手现金流证据（截至 2026-07-26）')).toBe(true)
     const archived = list.find(c => c.code === 'MSFT')?.metrics.find(([key]) => key.includes('一手现金流证据'))
     expect(archived?.[0]).toBe('上轮存档·一手现金流证据（截至 2026-06-30）')
     for (const n of ['FY26Q4', '$55.441bn', '$35.802bn', '$19.639bn']) expect(archived?.[1]).toContain(n)

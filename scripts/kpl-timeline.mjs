@@ -121,7 +121,7 @@ const slots = buildSlots({ zt, zb, meta, sh: indices.sh, radar })
 const topBoard = boards?.rows?.[0] ?? null
 const out = {
   version: 1, generatedAt: new Date().toISOString(), date, prevDate,
-  note: '收盘后用公开数据还原的当日盘面时间线，不是盘中直播；不做涨跌原因的文字归因，也不是买卖建议。板块异动只列出与新浪分类同名且类别明确的板块，题材提示来自当日涨停分组。' + (tencentIndices.size ? '腾讯备用分时仅有分钟收盘，日内最高、最低及振幅留空。' : ''),
+  note: '收盘后用公开数据还原的当日盘面时间线，不是盘中直播；不做涨跌原因的文字归因，也不是买卖建议。板块异动只列出与新浪分类同名且类别明确的板块，题材提示来自当日涨停分组。' + (tencentIndices.size ? '指数分时今天取自腾讯，只有每分钟收盘价；最高、最低取当天收盘行情，不知道出现在几点。' : ''),
   // 分钟时间轴三只指数相同（241 根），只存一份
   times: indices[availableIndices[0].id].times,
   indices: availableIndices.map((x) => { const { times: _t, ...d } = indices[x.id]; return { id: x.id, code: x.code, name: x.name, ...d } }),
