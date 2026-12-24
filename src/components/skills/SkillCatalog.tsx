@@ -8,6 +8,7 @@ import DeepenTaskSkillCard from './DeepenTaskSkillCard'
 import KfDeeperSkillCard from './KfDeeperSkillCard'
 import FullstackWorkflowSkillCard from './FullstackWorkflowSkillCard'
 import SubagentRoutingSkillCard from './SubagentRoutingSkillCard'
+import PlainFold from '../PlainFold'
 
 export default function SkillCatalog(): JSX.Element {
   return (
@@ -22,26 +23,23 @@ export default function SkillCatalog(): JSX.Element {
         <a href="#skill-experiment">实验记录</a>
       </nav>
 
-      <section id="thinking-skills" className="hub-group" aria-labelledby="thinking-skills-title">
-        <h2 id="thinking-skills-title">思考与提问</h2>
+      <PlainFold id="thinking-skills" title="思考与提问" plain="共 2 个：让 AI 把问题想得更深">
         <div className="skill-grid">
           <DeepenTaskSkillCard />
           <KfDeeperSkillCard />
         </div>
-      </section>
+      </PlainFold>
 
-      <section id="development-skills" className="hub-group" aria-labelledby="development-skills-title">
-        <h2 id="development-skills-title">开发协作</h2>
+      <PlainFold id="development-skills" title="开发协作" plain="共 4 个：让几个 AI 分工写程序">
         <div className="skill-grid">
           <FullstackWorkflowSkillCard />
           <DevTeamSkillCard />
           <MattWorkflowSkillCard />
           <SubagentRoutingSkillCard />
         </div>
-      </section>
+      </PlainFold>
 
-      <section id="investment-skills" className="hub-group" aria-labelledby="investment-skills-title">
-        <h2 id="investment-skills-title">投资分析</h2>
+      <PlainFold id="investment-skills" title="投资分析" plain={`共 ${INVESTMENT_SKILLS.length} 个：让 AI 帮你查公司、看股票`}>
         <div className="skill-download-actions">
           <a className="skill-download" href={investmentSkillDownloadUrl('investment-analysis-skills.zip')} download="investment-analysis-skills.zip">
             <Download size={16} aria-hidden="true" /> 下载投资分析合集（{INVESTMENT_SKILLS.length} 套 ZIP）
@@ -66,11 +64,9 @@ export default function SkillCatalog(): JSX.Element {
             </article>
           ))}
         </div>
+      </PlainFold>
 
-      </section>
-
-      <section id="video-skills" className="hub-group" aria-labelledby="video-skills-title">
-        <h2 id="video-skills-title">视频创作</h2>
+      <PlainFold id="video-skills" title="视频创作" plain="共 1 个：把创意写成分镜提示词">
         <div className="skill-grid">
           <article className="skill-card">
             <span className="tag">视频提示词 Skill</span>
@@ -93,10 +89,9 @@ export default function SkillCatalog(): JSX.Element {
             </div>
           </article>
         </div>
-      </section>
+      </PlainFold>
 
-      <section id="writing-skills" className="hub-group" aria-labelledby="writing-skills-title">
-        <h2 id="writing-skills-title">小说与写作</h2>
+      <PlainFold id="writing-skills" title="小说与写作" plain={`共 ${WRITING_SKILLS.length} 个：帮你构思和改稿`}>
         <div className="skill-grid">
           {WRITING_SKILLS.map(skill => (
             <article className="skill-card" key={skill.id}>
@@ -123,10 +118,10 @@ export default function SkillCatalog(): JSX.Element {
           </a>
           <a className="skill-guide" href={`${import.meta.env.BASE_URL}ai-skills/writing-skills-README.md`} download="小说与写作Skills-使用说明.md">下载写作使用说明</a>
         </div>
-      </section>
+      </PlainFold>
 
-      <section id="skill-install" className="road__item skill-install" aria-labelledby="skill-install-title">
-        <h2 id="skill-install-title">下载后怎么用</h2>
+      <PlainFold id="skill-install" title="下载后怎么用" plain="解压后整个文件夹放进项目，重开对话再提需求">
+        <div className="skill-install">
         <ol>
           <li>解压 ZIP，保留每套 Skill 的整个文件夹，包括 SKILL.md 和 references。</li>
           <li>放到项目的 <code>.agents/skills/</code>（Codex / Antigravity CLI）、<code>.claude/skills/</code>（Claude Code）、<code>.opencode/skills/</code>（OpenCode）或 <code>.codebuddy/skills/</code>（CodeBuddy Code）目录。</li>
@@ -136,8 +131,8 @@ export default function SkillCatalog(): JSX.Element {
         <p>dev-team 请使用卡片中的初始化命令安装，再通过 Orca 派工；各执行器的登录与额度需自行准备。</p>
         <p>视频提示词构建器的 .skill 为原始打包文件；支持该格式的工具可导入，否则下载 ZIP 按上述目录方式安装。它用于编写提示词，生成视频需另用视频生成工具。</p>
         <a className="skill-guide" href={investmentSkillDownloadUrl('README.md')} download="投资分析Skill-使用说明.md">下载使用说明</a>
-      </section>
-      <p className="skill-disclaimer">这些工具用于辅助研究，AI 输出需核对数据来源与日期，不构成投资建议。</p>
+        </div>
+      </PlainFold>
     </>
   )
 }

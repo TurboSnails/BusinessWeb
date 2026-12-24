@@ -4,9 +4,7 @@
   --cn-base: #eff4fa;
   --cn-high: var(--tone-warn-soft);
   --cn-selected: #c85324;
-  scroll-margin-top: calc(var(--header-offset) + 16px);
 }
-.cn-observation > .idk-row { flex-wrap: wrap; margin: 10px 0; }
 .cn-panels { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap:var(--desk-gap); }
 .cn-panels article { background:var(--bg-card); border:1px solid var(--desk-line); border-radius:var(--radius-lg); padding:clamp(14px,2vw,22px); font-size:14px; }
 .cn-panels h3 { font-size:1rem; margin:0 0 8px; }

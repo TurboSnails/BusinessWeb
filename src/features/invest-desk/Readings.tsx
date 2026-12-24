@@ -1,6 +1,7 @@
 import React, { useId, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Activity, ArrowUpRight, Factory, Globe2, Layers3, Scale, Waves } from 'lucide-react'
+import PlainFold from '../../components/PlainFold'
 import { DimensionDetail, MarketPulse, type DetailKey } from './DimensionDetail'
 import { age, deltaText, headings, number, signed, stale, summarize, type Board } from './model'
 import { topics } from './topics'
@@ -110,13 +111,13 @@ export function Readings({ board, previous, archived, children }: { children?: R
     })}</div>
     {children}
     <MarketPulse board={board} open={open}/>
-    <section className="idk-block"><h2>本周变化</h2>
+    <PlainFold id="desk-week-moves" title="本周变化" plain={moves.length ? `${moves.map(m => headings[m.id]).join('、')}，这 ${moves.length} 方面的数字有变化。` : '最近一周没有可比的变化。'}>
       {moves.length ? moves.map(({metric, id, index, diff}) => <button type="button" key={id} className="idk-change" aria-haspopup="dialog" onClick={()=>open(id,index)}>
         <span>{headings[id]}</span><b>{metric.label}</b><small>{diff.previous[0].slice(5)} → {metric.points.at(-1)?.[0].slice(5)}</small>
         <strong>{signed(diff.delta)}{diff.unit}</strong><ArrowUpRight size={15} aria-hidden="true"/>
       </button>) : <p>最近一周没有可比的变化记录。</p>}
       <small>每维选一项最近变化。日频数据对照 7 至 10 天前，周频对照相隔 5 至 10 天的上期。低频数据见各维度详情。</small>
-    </section>
+    </PlainFold>
     {detail && <DimensionDetail initial={detail.kind} initialIndex={detail.index} board={board} archived={archived} close={()=>setDetail(undefined)}/>}
   </>
 }

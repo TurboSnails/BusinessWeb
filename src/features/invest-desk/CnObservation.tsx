@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { age, number, signed, type Board } from './model'
 import { Signal } from './DecisionBrief'
 import { dividendReference, type CnContext } from './cnContext'
+import PlainFold from '../../components/PlainFold'
 import './cnObservation.css'
 
 const spreadText = (value: number) => (value > 0 ? '+' : '') + value.toFixed(Math.abs(value) < .005 ? 4 : 2)
@@ -79,11 +80,20 @@ function Quadrant({ points, day }: { points: CnContext['quadrant']; day: string 
   </>
 }
 
+/** 收起时的一句话：分红比国债利息多还是少、有没有碰到要小心的线 */
+export function cnObservationPlain(data: CnContext | undefined, day: string): string {
+  const end = '只供参考，不用动仓位。'
+  if (!data?.dividend) return '分红和国债的数据还没凑齐。' + end
+  const { latest: now } = data.dividend
+  if (age(day, now.date) > 5) return `分红和国债的数据停在 ${now.date}，先不看。`
+  const ref = dividendReference(data.dividend)
+  return `买沪深 300 每年拿的分红，比国债利息${now.spread >= 0 ? '多' : '少'} ${number(Math.abs(now.spread))} 个百分点${!ref ? '' : ref.weak ? '，已经碰到要小心的线' : '，没碰到要小心的线'}。${end}`
+}
+
 export function CnObservation({ board }: { board: Board }) {
   const data = board.cnContext
-  return <section id="cn-position" className="cn-observation" aria-label="A 股补充观察">
-    <div className="idk-row"><h2>A 股补充观察</h2><small>独立观察，不调整策略仓位</small></div>
-    <div className="cn-panels">
+  return <PlainFold id="cn-position" title="A 股补充观察" plain={cnObservationPlain(data, board.day)}>
+    <div className="cn-observation cn-panels">
       <article><h3>沪深 300 · 股息差</h3>
         {data?.dividend ? <Dividend data={data.dividend} day={board.day}/> : <p>缺少同日股息与国债数据。</p>}
       </article>
@@ -91,5 +101,5 @@ export function CnObservation({ board }: { board: Board }) {
         {data?.quadrant.length ? <Quadrant key={data.quadrant.at(-1)?.[2]} points={data.quadrant} day={board.day}/> : <p>暂无可配对的历史分位。</p>}
       </article>
     </div>
-  </section>
+  </PlainFold>
 }

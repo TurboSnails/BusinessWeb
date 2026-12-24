@@ -1,5 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
+import PlainCard from '../components/PlainCard'
+import PlainFold from '../components/PlainFold'
 import { Callout, Card, EmptyState, Page, PageToolbar, Stat, StatGrid, TableWrap } from '../components/ui'
 import { loadPlanBundle } from '../features/etf-signal-plans/load-plans'
 import { PlanPriceChart } from '../features/etf-signal-plans/PlanPriceChart'
@@ -17,6 +19,13 @@ const pct = (v?: number, signed = false) => {
 }
 const num = (v?: number) => v == null || !Number.isFinite(v) ? '—' : v.toFixed(2)
 const tone = (v?: number) => (v == null || !Number.isFinite(v) || v === 0 ? undefined : v > 0 ? 'etf-kpi--up' : 'etf-kpi--down')
+
+/** 和一直拿着比：只换说法，数字来自回测结果 */
+function versus(full?: PlanBacktest): string {
+  if (!full || full.hold == null || !Number.isFinite(full.total) || !Number.isFinite(full.hold)) return '行情太短，算不出来'
+  const more = full.total > full.hold ? '比一直拿着赚得多' : full.total < full.hold ? '没有一直拿着赚得多' : '和一直拿着一样'
+  return `${more}（${pct(full.total, true)} 对 ${pct(full.hold, true)}），最多跌过 ${pct(Math.abs(full.mdd))}`
+}
 
 type Bundle = {
   source: string
@@ -112,6 +121,10 @@ export default function EtfSignalPlansLab(): JSX.Element {
   return (
     <Page title="三方案回测（实验）">
       <PageToolbar note="输入一只 ETF 的代码，看三种买卖规则在它身上过去表现怎样。不发提醒。" />
+      {bundle && load === 'ok' && <PlainCard testId="etf-plans-card" title="这是历史测试，照着做不保证赚钱"
+        action="不用照着买卖。想换一只基金，在下面输代码再点「回测」。"
+        rows={bundle.plans.map(p => ({ id: p.key, label: p.name, word: `${versus(bundle.full[p.key])}。现在${p.holding ? '持有' : '空仓'}`, tone: 'mid' as const }))}
+        note={`${name || code} 的全部历史，已扣买卖成本。`} />}
       <Callout tone="warn" title="观察中 · 不是买卖指令">
         过去表现好不代表以后也好。
       </Callout>
@@ -128,9 +141,10 @@ export default function EtfSignalPlansLab(): JSX.Element {
       {bundle && (
         <>
           <p className="etf-flow__foot">行情：{bundle.source}</p>
-          <Card title="价格与信号" as="section" description="粗线段 = 规则认为适合持有的时段；箭头 = 买卖信号">
+          <PlainFold id="etf-plans-chart" title="价格与信号" plain="看价格走势图，图上标了规则什么时候买、什么时候卖。">
+            <p className="etf-flow__note">粗线段 = 规则认为适合持有的时段；箭头 = 买卖信号</p>
             <PlanPriceChart bars={bundle.bars} plans={bundle.plans} name={name || code} />
-          </Card>
+          </PlainFold>
           <div className="lab-stack">
             {bundle.plans.map(plan => {
               const full = bundle.full[plan.key]
@@ -140,7 +154,8 @@ export default function EtfSignalPlansLab(): JSX.Element {
               const yearsOpen = !!openYears[plan.key]
               const signals = [...plan.signals].filter(s => !s.forced).slice(-8).reverse()
               return (
-                <Card key={plan.key} as="section" title={`${plan.name}${isBest ? ' · 历史上最划算（年化÷回撤最高）' : ''}`}
+                <PlainFold key={plan.key} id={`etf-plan-${plan.key}`} title={plan.name} plain={`${versus(full)}。`}>
+                <Card as="section" title={`${plan.name}${isBest ? ' · 历史上最划算（年化÷回撤最高）' : ''}`}
                   description={plan.key === 'macd' ? '不看大盘，只看这只 ETF 自己的短线强弱' : plan.key === 'cyb' ? '创业板比红利强时才买；短线转强或站上 10 日线买入' : '沪深300比红利强时才买；短线转强买入'}>
                   {full && (
                     <p className="etf-flow__note">
@@ -226,10 +241,11 @@ export default function EtfSignalPlansLab(): JSX.Element {
                     </table>
                   </TableWrap>
                 </Card>
+                </PlainFold>
               )
             })}
           </div>
-          <Card title="三方案快览" as="section">
+          <PlainFold id="etf-plans-overview" title="三方案快览" plain={`现在 ${recent.filter(r => r.holding).length} 种规则持有中，${recent.filter(r => !r.holding).length} 种空仓。`}>
             <TableWrap label="快览">
               <table className="ui-table">
                 <thead><tr><th>方案</th><th>持仓</th><th>信号数</th><th>最近</th></tr></thead>
@@ -245,7 +261,7 @@ export default function EtfSignalPlansLab(): JSX.Element {
                 </tbody>
               </table>
             </TableWrap>
-          </Card>
+          </PlainFold>
         </>
       )}
     </Page>

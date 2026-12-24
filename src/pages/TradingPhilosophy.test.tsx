@@ -53,6 +53,20 @@ describe('TradingPhilosophy 章节目录', () => {
     expect(nav.contains(document.activeElement)).toBe(false)
   })
 
+  it('先写明已舍弃和原因；各章收起，从目录点过去会打开', () => {
+    vi.spyOn(window, 'scrollTo').mockImplementation(() => undefined)
+    renderPage()
+    const card = screen.getByTestId('trading-archived-card')
+    expect(card.textContent).toContain('这套方法已舍弃，别照着做')
+    expect(card.textContent).toContain('要天天盯盘')
+    const folds = document.querySelectorAll<HTMLDetailsElement>('details.pf-fold')
+    expect(folds).toHaveLength(10)
+    for (const fold of folds) expect(fold.open).toBe(false)
+    const nav = screen.getByRole('navigation', { name: '章节' })
+    fireEvent.click(screen.getAllByRole('button').find(b => nav.contains(b) && b.textContent?.includes('风险控制'))!)
+    expect(document.querySelector<HTMLDetailsElement>('#tp-risk > details')!.open).toBe(true)
+  })
+
   it('点击章节更新 aria-current 并滚动', () => {
     const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => undefined)
     renderPage()

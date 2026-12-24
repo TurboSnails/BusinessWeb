@@ -1,0 +1,42 @@
+import React from 'react'
+import { cleanup, render, screen } from '@testing-library/react'
+import { MemoryRouter } from 'react-router-dom'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import EtfSignalPlansLab from './EtfSignalPlansLab'
+import { loadPlanBundle } from '../features/etf-signal-plans/load-plans'
+
+vi.mock('../features/etf-signal-plans/load-plans', () => ({ loadPlanBundle: vi.fn() }))
+vi.mock('../features/etf-signal-plans/PlanPriceChart', () => ({ PlanPriceChart: () => <div /> }))
+
+const load = vi.mocked(loadPlanBundle)
+const show = () => render(<MemoryRouter><EtfSignalPlansLab /></MemoryRouter>)
+afterEach(() => { cleanup(); load.mockReset() })
+
+describe('三方案回测', () => {
+  it('数据没到时不出结论', () => {
+    load.mockReturnValue(new Promise(() => {}))
+    show()
+    expect(screen.queryByTestId('etf-plans-card')).toBeNull()
+  })
+
+  it('读取失败时只给失败提示', async () => {
+    load.mockRejectedValue(new Error('网络错误'))
+    show()
+    expect(await screen.findByText('这次没算出来')).toBeTruthy()
+    expect(screen.queryByTestId('etf-plans-card')).toBeNull()
+  })
+
+  it('有数据时先说这是历史测试，三种规则收起', async () => {
+    const bars = Array.from({ length: 300 }, (_, i) => {
+      const close = 1 + Math.sin(i / 9) * 0.1 + i * 0.001
+      return { date: new Date(Date.UTC(2024, 0, 1 + i)).toISOString().slice(0, 10), open: close, high: close * 1.01, low: close * 0.99, close }
+    })
+    const plans = (['cyb', 'hs', 'macd'] as const).map(key => ({ key, name: `方案 ${key}`, holding: false, signals: [], pendingBuy: null, pendingSell: null }))
+    load.mockResolvedValue({ source: '测试', bars, plans, bullR2: () => true, bullH1: () => true } as unknown as Awaited<ReturnType<typeof loadPlanBundle>>)
+    show()
+    const card = await screen.findByTestId('etf-plans-card')
+    expect(card.textContent).toContain('这是历史测试，照着做不保证赚钱')
+    expect(card.textContent).toContain('最多跌过')
+    for (const id of ['etf-plan-cyb', 'etf-plan-hs', 'etf-plan-macd', 'etf-plans-chart']) expect(document.querySelector(`#${id} > details`)).toHaveProperty('open', false)
+  })
+})

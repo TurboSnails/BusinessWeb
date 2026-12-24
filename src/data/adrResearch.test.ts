@@ -23,6 +23,7 @@ const REVIEWED: Record<string, string> = {
   ...Object.fromEntries(['GSK', 'INFY', 'TAL', 'GRAB'].map(code => [code, `research/cn-adr-refresh-2026-12-24/index.html#adr-${code}`])),
   JD: 'research/hk-cheap-refresh-2026-12-25/index.html#adr-JD',
   ...Object.fromEntries(['PDD', 'PBR', 'SKHY', 'SNY'].map(code => [code, `research/big-caps-refresh-2026-12-24/index.html#adr-${code}`])),
+  ...Object.fromEntries(['NVO', 'NU'].map(code => [code, `research/fallen-refresh-2026-12-25/index.html#adr-${code}`])),
 }
 
 describe('非标普全部分类的原件复核与运行时覆盖', () => {

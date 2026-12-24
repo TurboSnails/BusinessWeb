@@ -96,12 +96,14 @@ function Single({ tools, notice, current, market, posture, refresh, ...controls 
       <Headline board={board} {...controls}>
         {!view && <DecisionBrief boards={[board]} posture={posture?.data === null ? null : posture?.data?.summary} refresh={refresh}/>}
       </Headline>
-      {market === 'cn' && (!view || board.cnContext) && <CnObservation board={board}/>}
-      {market === 'cn' && (!view || board.money) && <MoneyCreditPanel data={board.money} day={board.day}/>}
       <Readings board={board} archived={!!view} previous={!view ? history.records[0] : undefined}>
         <GlobalStress signal={board.stress} archived={!!view}/>
         {view ? view.posture && <MacroPostureCard saved={view.posture}/> : posture && <MacroPostureCard live={posture}/>}
       </Readings>
+      {market === 'cn' && <div className="idk-folds">
+        {(!view || board.cnContext) && <CnObservation board={board}/>}
+        {(!view || board.money) && <MoneyCreditPanel data={board.money} day={board.day}/>}
+      </div>}
     </React.Fragment>}
     {!view && <><DeskHealth refresh={refresh}/><AccountRisk/><ScenarioLab/></>}
   </>

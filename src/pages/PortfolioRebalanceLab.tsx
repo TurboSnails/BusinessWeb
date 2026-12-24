@@ -4,6 +4,7 @@ import { loadPriceBook, loadPriceIndex } from '../features/portfolio-rebalance/d
 import { compareSet, runBacktest } from '../features/portfolio-rebalance/engine'
 import { PortfolioForm } from '../features/portfolio-rebalance/components/PortfolioForm'
 import { ConfigSummary } from '../features/portfolio-rebalance/components/ConfigSummary'
+import { Verdict } from '../features/portfolio-rebalance/components/Verdict'
 import { ResultsView } from '../features/portfolio-rebalance/components/ResultsView'
 import {
   REFERENCE_RULE,
@@ -98,7 +99,7 @@ export default function PortfolioRebalanceLab(): JSX.Element {
 
   const scrollToResults = (): void => {
     const scroll = (): void => {
-      const results = document.getElementById('pr-results')
+      const results = document.getElementById('pr-verdict') ?? document.getElementById('pr-results')
       if (results && typeof results.scrollIntoView === 'function') results.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }
     if (typeof window.requestAnimationFrame === 'function') window.requestAnimationFrame(scroll)
@@ -131,6 +132,7 @@ export default function PortfolioRebalanceLab(): JSX.Element {
   return (
     <Page className="portfolio-rebalance-page">
       <PageTitle>组合再平衡回测</PageTitle>
+      {computation && 'comparison' in computation && <Verdict comparison={computation.comparison} input={applied ?? draft} />}
       <header className="pr-intro">
         <p>设定目标权重与再平衡规则，对照不动、等权与纳指 100。看清收益、回撤、调仓代价，以及当前离触发线还有多远。</p>
       </header>

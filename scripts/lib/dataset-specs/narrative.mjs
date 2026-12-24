@@ -1,6 +1,13 @@
 // 市场叙事引擎（scripts/narrative-engine.mjs → public/data/narrative-engine.json）
 import { src } from './common.mjs'
 
+const days = (a, b) => (Date.parse(a) - Date.parse(b)) / 86400_000
+/** 真的缺了一块才算「部分未更新」：跨资产日频没有日期，或比本周落后超过 10 天。这周还没走完不算，页面上另有说明。 */
+function radarBehind(body) {
+  const radar = body.sources?.find(s => s.id === 'market-radar')?.asOf
+  return !radar || days(body.week, radar) > 10
+}
+
 export const exact = {
   'narrative-engine.json': {
     shape: 'inline', schemaVersion: 1, frequency: 'daily', calendar: 'cn', expectedLagDays: 10, currency: 'CNY', indent: 0,
@@ -15,7 +22,7 @@ export const exact = {
     derive: body => ({
       asOf: body.week,
       source: [src('ths-concepts', 'http://q.10jqka.com.cn/gn/'), src('tencent-kline', 'https://web.ifzq.gtimg.cn/appstock/app/fqkline/get'), src('market-radar', 'data-raw/market-radar')],
-      status: body.weekComplete ? 'complete' : 'partial',
+      status: radarBehind(body) ? 'partial' : 'complete',
     }),
   },
 }

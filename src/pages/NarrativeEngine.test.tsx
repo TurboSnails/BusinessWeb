@@ -71,8 +71,20 @@ describe('NarrativeEngine', () => {
     await waitFor(() => expect(screen.getByText(/扩张 1 个、过热 0 个/)).toBeTruthy())
     expect(screen.getByRole('heading', { name: '当前核心主题' })).toBeTruthy()
     expect(screen.getAllByText(/算力租赁/).length).toBeGreaterThan(0)
-    expect(screen.getByText(/恐慌与波动/)).toBeTruthy()
+    expect(screen.getAllByText(/恐慌与波动/).length).toBeGreaterThan(0)
+    const card = screen.getByTestId('ne-card')
+    expect(card.textContent).toContain('现在 1 个题材在涨势里，过热的 0 个')
+    expect(card.textContent).toContain('不能，和瞎猜差不多')
+    expect(document.querySelector('#ne-core details')).toHaveProperty('open', false)
     expect(screen.getAllByText('固态电池').length).toBeGreaterThan(0)
+  })
+
+  it('数据没到、读取失败时不出结论', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response('x', { status: 500 })))
+    render(<MemoryRouter initialEntries={['/invest/narrative']}><NarrativeEngine /></MemoryRouter>)
+    expect(screen.queryByTestId('ne-card')).toBeNull()
+    await screen.findByRole('button', { name: /重试|重新/ })
+    expect(screen.queryByTestId('ne-card')).toBeNull()
   })
 
   it('未来预测：每条带依据、置信度、验证时间与失效条件', async () => {

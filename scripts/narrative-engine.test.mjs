@@ -5,6 +5,7 @@ import {
   shrunk, toWeekly, weekKey, worryTrack, WORRIES, forwardMaxDrawdown, gapQuadrant, predictionStats,
 } from './lib/narrative-engine.mjs'
 import { lastWeekComplete } from './narrative-engine.mjs'
+import { exact } from './lib/dataset-specs/narrative.mjs'
 
 test('parseThsWeekly: price 四元组还原收盘、年份按 sortYear 分配', () => {
   const body = 'quotebridge_v4_line_bk_885556_11_all(' + JSON.stringify({
@@ -180,4 +181,12 @@ test('lastWeekComplete', () => {
   assert.equal(lastWeekComplete('2026-12-14', new Date('2026-12-14T09:00:00Z')), false) // 周一盘后
   assert.equal(lastWeekComplete('2026-12-18', new Date('2026-12-18T09:00:00Z')), true) // 周五 17:00
   assert.equal(lastWeekComplete('2026-12-18', new Date('2026-12-18T06:00:00Z')), false) // 周五 14:00
+})
+
+test('这周还没走完不算「部分未更新」；跨资产数据缺了或落后太久才算', () => {
+  const status = (radar, weekComplete = false) =>
+    exact['narrative-engine.json'].derive({ week: '2026-12-23', weekComplete, sources: [{ id: 'market-radar', asOf: radar }] }).status
+  assert.equal(status('2026-12-18'), 'complete')
+  assert.equal(status('2026-12-01', true), 'partial')
+  assert.equal(status(null, true), 'partial')
 })

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { Signal } from './DecisionBrief'
 import { number, signed } from './model'
 import { difference, gapState, type MoneyCredit } from './moneyCredit'
+import PlainFold from '../../components/PlainFold'
 import './moneyCredit.css'
 
 const items = {
@@ -16,6 +17,7 @@ type Key = keyof typeof items
 const keys = Object.keys(items) as Key[]
 type Rows = MoneyCredit['months']
 const delta = (n?: number) => n === undefined ? '—' : signed(n)
+const tooOld = (last:string, day:string) => Date.parse(day) - Date.parse(last+'-01') > 90*86400000
 const month = (s:string) => s.replace('-',' 年 ') + ' 月'
 
 function summary(rows:Rows) {
@@ -27,6 +29,18 @@ function summary(rows:Rows) {
   const loans = Math.sign(firm) === Math.sign(home) ? `两类贷款增速均${direction(firm)}` :
     `企事业单位贷款增速${direction(firm)}，居民贷款增速${direction(home)}`
   return `与 3 个月前相比，社融脉冲${direction(credit)}，${loans}。`
+}
+
+/** 收起时的一句话：和三个月前比，企业和居民借钱借得多了还是少了 */
+export function moneyCreditPlain(data: MoneyCredit | undefined, day: string): string {
+  const end = '只供参考，不用动仓位。'
+  if (!data) return '这个月的数据还没有。' + end
+  const last = data.months.at(-1)!.month
+  if (data.failed || tooOld(last, day)) return `数据停在 ${month(last)}，先不看。`
+  const firm = difference(data.months, 'firm', 3), home = difference(data.months, 'home', 3)
+  if (firm === undefined || home === undefined) return '借钱的数据还没凑齐。' + end
+  const word = (v: number) => v > 0 ? '快了' : v < 0 ? '慢了' : '没变'
+  return `和 3 个月前比，企业借钱变${word(firm)}，居民借钱变${word(home)}。${end}`.replace(/变没变/g, '没变')
 }
 
 function Chart({ rows, field }: { rows:Rows; field:Key }) {
@@ -67,15 +81,16 @@ function Chart({ rows, field }: { rows:Rows; field:Key }) {
 
 export function MoneyCreditPanel({data,day}:{data?:MoneyCredit;day:string}) {
   const [field,select] = useState<Key>('gap')
-  if (!data) return <section className="idk-block"><h2>货币与信用</h2><p>暂无可用的月度数据，仓位规则不受影响。</p></section>
+  const fold = (children: React.ReactNode) => <PlainFold id="cn-money-credit" title="货币与信用" plain={moneyCreditPlain(data, day)}>{children}</PlainFold>
+  if (!data) return fold(<p>暂无可用的月度数据，仓位规则不受影响。</p>)
   const rows = data.months
   const last = rows.at(-1)!
   const first = rows.findIndex(r => r[field] !== undefined)
-  const late = Date.parse(day) - Date.parse(last.month+'-01') > 90*86400000
+  const late = tooOld(last.month, day)
   const status = gapState(rows)
   const warning = late || data.failed
-  return <section id="cn-money-credit" className="idk-block mc" aria-label="货币与信用">
-    <div className="mc-line"><h2>货币与信用</h2><small>{month(last.month)} · 独立观察，不调整仓位</small></div>
+  return fold(<div className="mc">
+    <small>{month(last.month)} · 独立观察，不调整仓位</small>
     <div className="mc-lead">
       <Signal tone={warning?'unknown':status.tone}>{warning?'数据待更新':'剪刀差 · '+status.label}</Signal>
       <p>{warning?'部分来源未更新，请先核对数据日期。':summary(rows)}</p>
@@ -106,5 +121,5 @@ export function MoneyCreditPanel({data,day}:{data?:MoneyCredit;day:string}) {
         <Link to="/invest/strategy-lab#lab-money-credit-cn">查看择时回测 →</Link>
       </div>
     </details>
-  </section>
+  </div>)
 }

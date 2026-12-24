@@ -1,5 +1,7 @@
 // 市场叙事引擎的七个页签
 import React, { useMemo, useState } from 'react'
+import PlainCard from '../../components/PlainCard'
+import PlainFold from '../../components/PlainFold'
 import { Segmented, TableWrap, type TabItem } from '../../components/ui'
 import { EquityChart, IntensityLine, ScoreBar, Sparkline } from './Charts'
 import {
@@ -34,31 +36,51 @@ function ThemeCard({ t, nameOf }: { t: Theme; nameOf: Map<string, string> }): JS
 
 // ------------------------------------------------------------------ 市场总览
 
+const leadersOf = (data: NarrativeData): Theme[] => data.themes.filter(t => t.state === 'expanding' || t.state === 'overheated').slice(0, 6)
+const namesOf = (list: { name: string }[]): string => list.slice(0, 3).map(t => t.name).join('、')
+
+/** 总览最上面的大白话卡片：只换说法，数字全部来自数据文件 */
+export function OverviewCard({ data }: { data: NarrativeData }): JSX.Element {
+  const count = (s: ThemeState): number => data.overview.stateCounts[s] ?? 0
+  const worry = [...data.worries].sort((a, b) => (b.intensity ?? 0) - (a.intensity ?? 0))[0]
+  const week = data.benchWeek
+  return (
+    <PlainCard testId="ne-card" title={`现在 ${count('expanding') + count('overheated')} 个题材在涨势里，过热的 ${count('overheated')} 个`}
+      action="不用做任何事。这只是研究线索，不是买卖信号。"
+      rows={[
+        { id: 'top', label: '排在前面的', word: namesOf(leadersOf(data)) || '暂时没有', tone: 'mid' },
+        { id: 'worry', label: '市场最担心的', word: worry?.intensity != null ? `${worry.label}（${worry.intensity} 分，满分 100）` : '数据不足', tone: 'mid' },
+        { id: 'week', label: '这周大盘', word: Number.isFinite(week) ? `${week >= 0 ? '涨' : '跌'} ${Math.abs(week * 100).toFixed(1)}%${data.weekComplete ? '' : '（这周还没走完）'}` : '数据不足', tone: 'mid' },
+        { id: 'lead', label: '能不能提早发现新题材', word: data.backtest.lead.lift < 1.1 ? '不能，和瞎猜差不多' : `是瞎猜的 ${data.backtest.lead.lift} 倍`, tone: 'mid' },
+      ]} />
+  )
+}
+
 export function OverviewPanel({ data, nameOf, goTab }: { data: NarrativeData; nameOf: Map<string, string>; goTab(id: string): void }): JSX.Element {
-  const leaders = data.themes.filter(t => t.state === 'expanding' || t.state === 'overheated').slice(0, 6)
+  const leaders = leadersOf(data)
   const emerging = data.themes.filter(t => t.state === 'emerging' || t.state === 'validating').slice(0, 6)
   const worries = data.worries.filter(w => (w.intensity ?? 0) >= 50).slice(0, 4)
+  const { changes, events } = data.overview
   return (
     <div className="ne-panel">
-      <ul className="ne-headline">{data.overview.headline.map(l => <li key={l}>{l}</li>)}</ul>
-      <div className="ne-states" role="list" aria-label="主题生命周期分布">
-        {STATE_ORDER.filter(s => s !== 'dormant').map(s => (
-          <div key={s} role="listitem" className={`ne-states__item ne-state-bg--${s}`}><b>{data.overview.stateCounts[s] ?? 0}</b><span>{STATE_LABEL[s]}</span></div>
-        ))}
-      </div>
+      <PlainFold id="ne-stages" title="各阶段有多少题材" plain={STATE_ORDER.filter(s => s !== 'dormant').map(s => `${STATE_LABEL[s]} ${data.overview.stateCounts[s] ?? 0}`).join('、') + '。'}>
+        <ul className="ne-headline">{data.overview.headline.map(l => <li key={l}>{l}</li>)}</ul>
+        <div className="ne-states" role="list" aria-label="主题生命周期分布">
+          {STATE_ORDER.filter(s => s !== 'dormant').map(s => (
+            <div key={s} role="listitem" className={`ne-states__item ne-state-bg--${s}`}><b>{data.overview.stateCounts[s] ?? 0}</b><span>{STATE_LABEL[s]}</span></div>
+          ))}
+        </div>
+      </PlainFold>
 
-      <section className="ne-section">
-        <h2>当前核心主题</h2>
+      <PlainFold id="ne-core" title="当前核心主题" plain={leaders.length ? `涨势里排在最前的是 ${namesOf(leaders)}。` : '现在没有处在涨势里的题材。'}>
         <p className="ne-hint">扩张或过热、按机会分排序。过热不等于马上结束，看「担忧中心」与「未来预测」里的退潮概率。</p>
         <ul className="ne-cards">{leaders.map(t => <ThemeCard key={t.code} t={t} nameOf={nameOf} />)}</ul>
-      </section>
-      <section className="ne-section">
-        <h2>正在冒头的主题</h2>
+      </PlainFold>
+      <PlainFold id="ne-emerging" title="正在冒头的主题" plain={emerging.length ? `刚起步的有 ${namesOf(emerging)} 等，多数走不远。` : '现在没有刚起步的题材。'}>
         <p className="ne-hint">萌芽 / 验证期：市场刚开始给它定价。历史上多数萌芽会夭折，置信度见「未来预测」。</p>
         <ul className="ne-cards">{emerging.map(t => <ThemeCard key={t.code} t={t} nameOf={nameOf} />)}</ul>
-      </section>
-      <section className="ne-section">
-        <h2>当前市场担忧</h2>
+      </PlainFold>
+      <PlainFold id="ne-worries" title="当前市场担忧" plain={worries.length ? `最担心的是 ${worries.slice(0, 3).map(w => w.label).join('、')}。` : '没有特别突出的大担心。'}>
         {worries.length === 0 ? <p className="ne-empty">没有强度过 50 的宏观担忧。</p> : (
           <ul className="ne-list">
             {worries.map(w => (
@@ -68,28 +90,26 @@ export function OverviewPanel({ data, nameOf, goTab }: { data: NarrativeData; na
         )}
         {data.sectorWorries.length > 0 && <p className="ne-hint">板块担忧（放量下跌、排名垫底）：{data.sectorWorries.slice(0, 6).map(s => s.name).join('、')}</p>}
         <button type="button" className="ne-link" onClick={() => goTab('worries')}>去担忧中心 →</button>
-      </section>
+      </PlainFold>
 
-      <section className="ne-section">
-        <h2>本周最新变化</h2>
-        {data.overview.changes.length === 0 ? <p className="ne-empty">本周没有主题换阶段。</p> : (
+      <PlainFold id="ne-changes" title="本周最新变化" plain={changes.length ? `这周有 ${changes.length} 个题材换了阶段。` : '这周没有题材换阶段。'}>
+        {changes.length === 0 ? <p className="ne-empty">本周没有主题换阶段。</p> : (
           <TableWrap label="本周换阶段的主题">
             <table className="ne-table">
               <thead><tr><th>主题</th><th>上周</th><th>本周</th><th>机会分</th></tr></thead>
-              <tbody>{data.overview.changes.map(c => (
+              <tbody>{changes.map(c => (
                 <tr key={c.code}><td>{c.name}</td><td><StateBadge state={c.from} /></td><td><StateBadge state={c.to} /></td><td className="ne-num">{c.opportunity}</td></tr>
               ))}</tbody>
             </table>
           </TableWrap>
         )}
-      </section>
-      <section className="ne-section">
-        <h2>事件触发重估</h2>
+      </PlainFold>
+      <PlainFold id="ne-events" title="事件触发重估" plain={events.length ? `这周有 ${events.length} 个题材突然大涨或大跌。` : '这周没有题材突然大涨大跌。'}>
         <p className="ne-hint">单周超额超过自身周波动 3 倍的主题（多半有政策、新闻或财报驱动），本周已按新数据重新判定阶段。</p>
-        {data.overview.events.length === 0 ? <p className="ne-empty">本周没有异动主题。</p> : (
-          <ul className="ne-chips">{data.overview.events.map(e => <li key={e.code} className={`ne-chip ne-tone-${tone(e.ex1)}`}>{e.name} {pct(e.ex1)}（{e.sigma}σ，{STATE_LABEL[e.state]}）</li>)}</ul>
+        {events.length === 0 ? <p className="ne-empty">本周没有异动主题。</p> : (
+          <ul className="ne-chips">{events.map(e => <li key={e.code} className={`ne-chip ne-tone-${tone(e.ex1)}`}>{e.name} {pct(e.ex1)}（{e.sigma}σ，{STATE_LABEL[e.state]}）</li>)}</ul>
         )}
-      </section>
+      </PlainFold>
     </div>
   )
 }

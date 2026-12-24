@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { EmptyState } from '../../../components/ui'
-import { dayHeading, previousDay } from '../format'
+import { dayHeading } from '../format'
 import { groupByDay } from '../filters'
 import type { FinanceNewsView, NewsEvent } from '../types'
 import { EventCard } from './EventCard'
@@ -33,17 +33,16 @@ export function DayTimeline({ view, events, total, hasFilter, onClear, toolbar }
   toolbar?: React.ReactNode
 }): JSX.Element {
   const groups = groupByDay(events)
-  const yesterday = previousDay(view.window.to)
   return <section className="fn-section fn-stream" aria-labelledby="fn-timeline-title">
     <div className="fn-section__head">
       <h2 id="fn-timeline-title">按天回看</h2>
-      <p>{hasFilter ? `筛出 ${events.length} 个事件（共 ${total} 个）` : `全部 ${total} 个事件，最近两天默认展开`}</p>
+      <p>{hasFilter ? `筛出 ${events.length} 个事件（共 ${total} 个）` : `全部 ${total} 个事件，点日期展开`}</p>
     </div>
     {toolbar}
     {!groups.length ? <EmptyState title="没有符合条件的事件" action={hasFilter ? <button type="button" className="tool-btn tool-btn--primary" onClick={onClear}>清除筛选</button> : undefined}>
       {hasFilter ? '可以调整市场、题材或搜索词，也可以清除全部筛选。' : '这份周报里暂时没有可显示的事件。'}
     </EmptyState> : <div className="fn-days">
-      {groups.map(group => <DayGroup key={`${group.day}-${hasFilter}`} view={view} day={group.day} events={group.events} defaultOpen={hasFilter || group.day === view.window.to || group.day === yesterday} />)}
+      {groups.map(group => <DayGroup key={`${group.day}-${hasFilter}`} view={view} day={group.day} events={group.events} defaultOpen={hasFilter} />)}
     </div>}
   </section>
 }

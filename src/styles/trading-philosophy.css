@@ -1,3 +1,14 @@
 /* 交易哲学页的表格：第一列是「节奏确定性」「OBV 背离」这类短名称，手机上不按字折行；放不下时表格在 TableWrap 里横滑 */
 .tp-table td:first-child,
 .tp-table th:first-child { white-space: nowrap; }
+
+/* 章节收进折叠块后：标题用折叠块的，里面不再套一层卡片（原样式写在行内，只能强制覆盖） */
+.tp-page .pf-body > section {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  scroll-margin-top: 220px;
+}
+.tp-page .pf-body > section > h2 { display: none; }

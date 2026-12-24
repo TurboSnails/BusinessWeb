@@ -1,8 +1,9 @@
 import React, { useCallback, useMemo } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
+import PlainCard from '../components/PlainCard'
 import { Callout, LoadError, Page } from '../components/ui'
 import { DayTimeline } from '../features/finance-news/components/DayTimeline'
-import { HeadlineList } from '../features/finance-news/components/HeadlineList'
+import { HEADLINE_PREVIEW, HeadlineList } from '../features/finance-news/components/HeadlineList'
 import { HotBoard } from '../features/finance-news/components/HotBoard'
 import { NewsFilters } from '../features/finance-news/components/NewsFilters'
 import { beijingParts, shortDay } from '../features/finance-news/format'
@@ -37,6 +38,10 @@ export default function FinanceNews(): JSX.Element {
         <Link to="/invest/us-data?tab=news">美股英文新闻 <span aria-hidden="true">→</span></Link>
       </nav>
     </header>
+
+    {view && <PlainCard testId="fn-card" rows={[]}
+      title={staleHours > 26 ? '新闻有点旧了，可能漏掉最新的事' : `这一周挑出 ${view.headlines.length} 件要闻`}
+      action={`只是看新闻，不用买卖任何东西。先看下面前 ${Math.min(HEADLINE_PREVIEW, view.headlines.length)} 条就够了。`} />}
 
     {view && <div className="fn-meta">
       <span className="fn-meta__range">{shortDay(view.window.from)}–{shortDay(view.window.to)}</span>

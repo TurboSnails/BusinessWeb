@@ -43,6 +43,22 @@ describe('财经热点页', () => {
     expect(screen.getByRole('heading', { name: '华尔街见闻热榜' })).toBeTruthy()
   })
 
+  it('结论卡在前，要闻先露三条；没数据、读取失败时不出结论', async () => {
+    vi.spyOn(Date, 'now').mockReturnValue(Date.parse(fixture.fetchedAt) + 3_600_000)
+    show()
+    expect(screen.queryByTestId('fn-card')).toBeNull()
+    const lead = await screen.findByRole('region', { name: '本周要闻' })
+    expect(screen.getByTestId('fn-card').textContent).toContain(`这一周挑出 ${fixture.headlines.length} 件要闻`)
+    expect(within(lead).getAllByRole('article')).toHaveLength(3)
+    fireEvent.click(within(lead).getByRole('button', { name: `再看 ${fixture.headlines.length - 3} 条` }))
+    expect(within(lead).getAllByRole('article')).toHaveLength(fixture.headlines.length)
+    cleanup()
+    load.mockRejectedValue(new Error('x'))
+    show()
+    await screen.findByText('财经要闻暂时取不到，请稍后重试。')
+    expect(screen.queryByTestId('fn-card')).toBeNull()
+  })
+
   it('选择美股后只保留美股事件并同步 URL', async () => {
     show()
     await screen.findByRole('heading', { name: '本周要闻' })

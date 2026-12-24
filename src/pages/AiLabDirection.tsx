@@ -7,6 +7,9 @@ import NotFound from './NotFound'
 import SkillCatalog from '../components/skills/SkillCatalog'
 import { Page } from '../components/ui'
 import DropshippingStrategy from '../components/lab/DropshippingStrategy'
+import PlainCard from '../components/PlainCard'
+import PlainFold from '../components/PlainFold'
+import '../styles/guide-plain.css'
 import '../styles/ai-lab-direction.css'
 
 function limitRows(d: LabDirection): Array<[string, string]> {
@@ -112,10 +115,11 @@ function Plan({ d }: { d: LabDirection }): JSX.Element | null {
   )
 }
 
-function Logs({ logs, id }: { logs: LabDirection['logs']; id?: string }): JSX.Element {
+/** bare：外面已经有带标题的收起块，这里不再写标题 */
+function Logs({ logs, bare = false }: { logs: LabDirection['logs']; bare?: boolean }): JSX.Element {
   return (
-    <section id={id} className="lab-dir__logs">
-      <h2>实验日志</h2>
+    <section className="lab-dir__logs">
+      {!bare && <h2>实验日志</h2>}
       {logs.length === 0 ? (
         <p className="lab-dir__empty">还没开始。开始后会在这里公开记录。</p>
       ) : (
@@ -136,6 +140,56 @@ function Logs({ logs, id }: { logs: LabDirection['logs']; id?: string }): JSX.El
   )
 }
 
+function DropshippingCard({ d }: { d: LabDirection }): JSX.Element {
+  return (
+    <PlainCard
+      testId="dropshipping-card"
+      title={d.logs.length === 0 ? '还没开始：先花小钱试 30 天，再决定做不做' : '正在试：按事先写好的条件决定停还是继续'}
+      action="先看清一个平台让不让代发，再列 20 件商品；没看清前不花钱、不上架。"
+      rows={[
+        { id: 'money', label: '准备多少钱', word: '约 2000 元，最多 3000 元', tone: 'mid' },
+        { id: 'loss', label: '亏到多少就停', word: '1000 元', tone: 'mid' },
+        { id: 'time', label: '花多少时间', word: '30 天内不超过 30 小时', tone: 'mid' },
+      ]}
+      note="建议只用一个平台、上 2～3 款商品，先手工做成几单。上面的数字都是打算，还没有实际赚亏记录。"
+    />
+  )
+}
+
+function SkillsCard(): JSX.Element {
+  return (
+    <PlainCard
+      testId="ai-skills-card"
+      title="现成的 AI 做事说明书，免费下载就能用"
+      action="点开你要做的那一类，下载压缩包；装法看「下载后怎么用」。"
+      rows={[
+        { id: 'what', label: '里面是什么', word: '教 AI 按步骤干活的文件', tone: 'mid' },
+        { id: 'first', label: '可以先试', word: '开发团队、投资分析', tone: 'mid' },
+        { id: 'warn', label: '要留意', word: 'AI 说的要自己核对', tone: 'mid' },
+      ]}
+    />
+  )
+}
+
+/** 无货源电商、Skills 工具库两页很长：说明和日志收起来 */
+function Folded({ d, rows, logs }: { d: LabDirection; rows: Array<[string, string]>; logs: LabDirection['logs'] }): JSX.Element {
+  const skills = d.slug === 'ai-skills'
+  return (
+    <>
+      {skills ? <SkillCatalog /> : <DropshippingStrategy />}
+      <PlainFold id="lab-overview" title={skills ? '这个工具库是怎么来的' : '为什么做、花多少、何时停'}
+        plain={skills ? '把自己反复做的事写成说明书，自己先用再分享' : '货由供应商发，自己管卖和售后；能不能赚要靠真实订单'}>
+        <Overview d={d} rows={rows} />
+      </PlainFold>
+      <PlainFold id={skills ? 'skill-experiment' : 'lab-logs'} title="实验日志"
+        plain={logs.length === 0 ? '还没开始，开始后记在这里' : `记了 ${logs.length} 条，最近一条是 ${logs[0].date}`}>
+        <Logs logs={logs} bare />
+      </PlainFold>
+      {skills && <p className="skill-disclaimer">这些工具用于辅助研究，AI 输出需核对数据来源与日期，不构成投资建议。</p>}
+    </>
+  )
+}
+
 export default function AiLabDirection(): JSX.Element {
   const { slug = '' } = useParams()
   const d = findDirection(slug)
@@ -146,9 +200,10 @@ export default function AiLabDirection(): JSX.Element {
   const rows = avoid ? [] : limitRows(d)
   const logs = [...d.logs].sort((a, b) => b.date.localeCompare(a.date))
   const tone = statusTone(d.status)
+  const folded = d.slug === 'ai-skills' || d.slug === 'dropshipping'
 
   return (
-    <Page variant={d.slug === 'dropshipping' ? 'reading' : 'default'} className={`animate-fade-in lab-page lab-dir${avoid ? ' lab-dir--avoid' : ''}`}>
+    <Page variant={d.slug === 'dropshipping' ? 'reading' : 'default'} className={`animate-fade-in lab-page lab-dir${avoid ? ' lab-dir--avoid' : ''}${folded ? ' gp-page' : ''}`}>
       <Link to="/ai" className="lab-back lab-dir__back">← AI实验室</Link>
       <header className="page-head lab-dir__head">
         <h1 data-scene="studio">{d.title}</h1>
@@ -162,20 +217,22 @@ export default function AiLabDirection(): JSX.Element {
           {d.hoursPerWeek !== undefined && <span className="lab-dir__hours">每周 {d.hoursPerWeek} 小时</span>}
         </div>
       </header>
+      {d.slug === 'dropshipping' && <DropshippingCard d={d} />}
+      {d.slug === 'ai-skills' && <SkillsCard />}
 
       {avoid ? (
         <section className="lab-dir__avoid">
           <h2>为什么不做</h2>
           <p>{d.why}</p>
         </section>
+      ) : folded ? (
+        <Folded d={d} rows={rows} logs={logs} />
       ) : (
         <>
-          {d.slug === 'ai-skills' && <SkillCatalog />}
           <Overview d={d} rows={rows} />
           {d.slug === 'free-tools' && <DownloadCard />}
           <Plan d={d} />
-          {d.slug === 'dropshipping' && <DropshippingStrategy />}
-          <Logs logs={logs} id={d.slug === 'ai-skills' ? 'skill-experiment' : undefined} />
+          <Logs logs={logs} />
         </>
       )}
     </Page>

@@ -3,6 +3,7 @@ import { cleanup, render, screen, within } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { afterEach, describe, expect, it } from 'vitest'
 import AiLabDirection from './AiLabDirection'
+import { openFold } from '../components/PlainFold'
 import { INVESTMENT_SKILLS } from '../data/investmentSkills'
 import { WRITING_SKILLS } from '../data/writingSkills'
 
@@ -93,6 +94,25 @@ describe('AiLabDirection', () => {
     expect(screen.getByRole('link', { name: '下载订单记账模板' }).getAttribute('download')).toBe('无货源电商-订单记账模板.csv')
     expect(screen.getByRole('link', { name: '下载完整方案' }).getAttribute('download')).toBe('无货源电商-30天实施方案.md')
     expect(screen.getByText('还没开始。开始后会在这里公开记录。')).toBeTruthy()
+  })
+
+  it('两个长页面先给结论，细节收起、点得开', () => {
+    for (const [path, id, text, fold] of [
+      ['/ai/dropshipping', 'dropshipping-card', '还没开始：先花小钱试 30 天，再决定做不做', 'dropshipping-section-1'],
+      ['/ai/ai-skills', 'ai-skills-card', '现成的 AI 做事说明书，免费下载就能用', 'development-skills'],
+    ]) {
+      const { container, unmount } = at(path)
+      expect(within(screen.getByTestId(id)).getByRole('heading', { name: text })).toBeTruthy()
+      for (const details of container.querySelectorAll<HTMLDetailsElement>('details.pf-fold')) expect(details.open).toBe(false)
+      openFold(fold)
+      expect(container.querySelector<HTMLDetailsElement>(`#${fold} > details`)!.open).toBe(true)
+      unmount()
+    }
+  })
+
+  it('其他方向不加收起块', () => {
+    const { container } = at('/ai/mini-program')
+    expect(container.querySelector('.pf-fold, .plain-card')).toBeNull()
   })
 
   it('不推荐方向：为什么不做，无日志块、无实验边界', () => {

@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
+import PlainCard from '../components/PlainCard'
+import PlainFold, { openFold } from '../components/PlainFold'
 import SmartLink from '../components/SmartLink'
 import { Page } from '../components/ui/Page'
 import { TableWrap } from '../components/ui/TableWrap'
@@ -64,6 +66,15 @@ export default function TrainLongBacktests(): JSX.Element {
       years: median(samples.map(r => r.years)),
     }
   })
+  const tested = summary.filter(s => s.n > 0)
+  const moreCount = tested.filter(s => s.annual! > s.hold!).length
+  const shallowCount = tested.filter(s => s.dd! > s.holdDd!).length
+  const kindName = kind === 'etf' ? '场内基金' : '指数'
+  const showDetail = (key: Plan) => {
+    setPlan(key)
+    openFold('train-results')
+    document.getElementById('train-results')?.scrollIntoView?.()
+  }
   const changeKind = (next: Kind) => {
     setKind(next)
     if (next === 'index' && grid) setPlan('hs')
@@ -71,42 +82,30 @@ export default function TrainLongBacktests(): JSX.Element {
 
   return (
     <Page className="train-long">
-      <header className="train-long__intro">
-        <h1>Train 策略长历史回测</h1>
-        <p>同一套 Train 波段规则，分别在 ETF 等场内基金的真实交易历史和更早的指数行情上复算。对比一直持有，查看换一个年代后收益和回撤如何变化。</p>
-        <div className="train-long__meta">
-          <span>行情截至 {results.end}</span>
-          <span>{results.items.filter(r => r.kind === 'etf').length} 只场内基金</span>
-          <span>{results.items.filter(r => r.kind === 'index').length} 个指数</span>
-          <SmartLink to="/train/">打开原 Train 策略</SmartLink>
-        </div>
-      </header>
+      <h1>Train 策略长历史回测</h1>
+      <PlainCard testId="train-card" title="这是历史测试，照着做不保证赚钱"
+        action={tested.length
+          ? `不用照着买卖。三种买卖规则里，${moreCount} 种比一直拿着赚得多，${shallowCount} 种中途跌得更浅（都按排在中间的那只${kindName}算）。`
+          : '不用照着买卖。现在选的年代样本不够，算不出结果。'}
+        rows={summary.map(s => ({
+          id: s.key, label: plans[s.key].name, tone: 'mid' as const,
+          word: s.n ? `一年约 ${percent(s.annual)}（拿着 ${percent(s.hold)}），最多跌过 ${percent(Math.abs(s.dd!))}（拿着 ${percent(Math.abs(s.holdDd!))}）` : '样本不够',
+        }))}
+        note={`按「${window.label}」的${kindName}算，行情截至 ${results.end}。`} />
 
-      <div className="train-long__filters">
-        <label>行情样本
-          <select value={kind} onChange={e => changeKind(e.target.value as Kind)}>
-            <option value="etf">ETF / 场内基金实际行情</option>
-            <option value="index">指数扩展历史</option>
-          </select>
-        </label>
-        <label>回测窗口
-          <select value={windowId} onChange={e => updateFilter('window', e.target.value === 'all' ? '' : e.target.value)}>
-            {results.windows.map(w => <option key={w.id} value={w.id}>{w.label}</option>)}
-          </select>
-        </label>
-        <label>标的明细
-          <select value={plan} onChange={e => setPlan(e.target.value as Study)}>
-            {planKeys.map(key => <option key={key} value={key}>{plans[key].name}</option>)}
-            {kind === 'etf' && <option value="grid">网格参数模拟</option>}
-          </select>
-        </label>
-        <label>筛选标的
-          <input type="search" value={query} placeholder="名称或代码" onChange={e => setQuery(e.target.value)} />
-        </label>
-      </div>
+      <PlainFold id="train-about" title="这页测的是什么" plain="同一套买卖规则，拿更早年代的行情再算一遍。">
+        <header className="train-long__intro">
+          <p>同一套 Train 波段规则，分别在 ETF 等场内基金的真实交易历史和更早的指数行情上复算。对比一直持有，查看换一个年代后收益和回撤如何变化。</p>
+          <div className="train-long__meta">
+            <span>行情截至 {results.end}</span>
+            <span>{results.items.filter(r => r.kind === 'etf').length} 只场内基金</span>
+            <span>{results.items.filter(r => r.kind === 'index').length} 个指数</span>
+            <SmartLink to="/train/">打开原 Train 策略</SmartLink>
+          </div>
+        </header>
+      </PlainFold>
 
-      <section aria-labelledby="train-summary">
-        <h2 id="train-summary">波段方案总览</h2>
+      <PlainFold id="train-summary" title="波段方案总览" plain={tested.length ? `${tested.map(s => `${plans[s.key].name}：${s.better} / ${s.n} 只比拿着赚得多`).join('；')}。` : '这个年代样本不够。'}>
         {windowId !== 'all' && <label>
           <input type="checkbox" checked={fullOnly} onChange={e => updateFilter('coverage', e.target.checked ? 'full' : '')} /> 只看覆盖整个窗口的标的
         </label>}
@@ -121,13 +120,34 @@ export default function TrainLongBacktests(): JSX.Element {
             </dl>
             <p>{s.n ? `${s.better} / ${s.n} 年化高于持有 · 覆盖中位 ${s.years?.toFixed(1)} 年` : '该窗口缺少可年化样本'}</p>
             {s.n > 0 && <p>{s.both} / {s.n} 同时做到年化更高、回撤更浅</p>}
-            <button type="button" aria-pressed={plan === s.key} onClick={() => setPlan(s.key)} aria-label={`查看${plans[s.key].name}明细`}>查看标的明细</button>
+            <button type="button" aria-pressed={plan === s.key} onClick={() => showDetail(s.key)} aria-label={`查看${plans[s.key].name}明细`}>查看标的明细</button>
           </article>)}
         </div>
-      </section>
+      </PlainFold>
 
-      <section aria-labelledby="train-results">
-        <h2 id="train-results">{grid ? '网格参数模拟' : plans[plan].name} · 标的明细</h2>
+      <PlainFold id="train-results" title={`${grid ? '网格参数模拟' : plans[plan].name} · 标的明细`} plain={`换年代、换基金或指数、按名称查，都在这里。现在有 ${visible.length} 个结果。`}>
+        <div className="train-long__filters">
+          <label>行情样本
+            <select value={kind} onChange={e => changeKind(e.target.value as Kind)}>
+              <option value="etf">ETF / 场内基金实际行情</option>
+              <option value="index">指数扩展历史</option>
+            </select>
+          </label>
+          <label>回测窗口
+            <select value={windowId} onChange={e => updateFilter('window', e.target.value === 'all' ? '' : e.target.value)}>
+              {results.windows.map(w => <option key={w.id} value={w.id}>{w.label}</option>)}
+            </select>
+          </label>
+          <label>标的明细
+            <select value={plan} onChange={e => setPlan(e.target.value as Study)}>
+              {planKeys.map(key => <option key={key} value={key}>{plans[key].name}</option>)}
+              {kind === 'etf' && <option value="grid">网格参数模拟</option>}
+            </select>
+          </label>
+          <label>筛选标的
+            <input type="search" value={query} placeholder="名称或代码" onChange={e => setQuery(e.target.value)} />
+          </label>
+        </div>
         <p className="train-long__note">
           {grid
             ? '每段从首日建仓，模拟价格归一到 4 元，初始投入 1 万元、每格 1,000 元，步长 0.10 元，反弹与回落各 0.02 元。峰值占用本金会随补仓变化，持有对照仅使用初始份额。'
@@ -148,9 +168,10 @@ export default function TrainLongBacktests(): JSX.Element {
             </table>
           </TableWrap>
         ) : <p role="status">当前筛选条件下没有可用回测。可调整窗口、覆盖要求或标的筛选。</p>}
-      </section>
+      </PlainFold>
 
       {selected && !grid && visible.length > 0 && (
+        <PlainFold id="train-plan" title={`单只细看：${selected.name}`} plain="在「标的明细」里点名称可以换一只，这里看它三种规则和每一年。">
         <PlanCards
           code={selected.code}
           name={selected.name}
@@ -159,6 +180,7 @@ export default function TrainLongBacktests(): JSX.Element {
           windowLabel={window.label}
           end={results.end}
         />
+        </PlainFold>
       )}
 
       <details className="train-long__yearly">

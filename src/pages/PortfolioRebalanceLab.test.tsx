@@ -54,6 +54,22 @@ describe('组合再平衡回测页', () => {
     expect(screen.getByRole('heading', { name: '当前离线距离' })).toBeTruthy()
   })
 
+  it('结论卡在结果算出后才出现，结果各块默认收起', async () => {
+    render(<PortfolioRebalanceLab />)
+    expect(screen.queryByTestId('pr-card')).toBeNull()
+    const card = await screen.findByTestId('pr-card')
+    expect(card.textContent).toContain('这是历史测试，照着做不保证赚钱')
+    expect(card.textContent).toContain('中途最多跌过')
+    expect(document.querySelector('#pr-compare > details')).toHaveProperty('open', false)
+  })
+
+  it('价格读取失败时不出结论', async () => {
+    mockedBook.mockRejectedValueOnce(new Error('网络错误'))
+    render(<PortfolioRebalanceLab />)
+    await screen.findByText('所选价格数据暂时无法加载')
+    expect(screen.queryByTestId('pr-card')).toBeNull()
+  })
+
   it('摘要卡默认折叠，展开后计算会收起', async () => {
     render(<PortfolioRebalanceLab />)
     const summary = await screen.findByRole('region', { name: '当前组合与规则' })

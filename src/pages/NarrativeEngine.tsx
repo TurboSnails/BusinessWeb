@@ -5,9 +5,10 @@ import { useSearchParams } from 'react-router-dom'
 import { LoadError, Page, PageDataFreshness, type DatasetFreshnessItem } from '../components/ui'
 import { PageTabs, PageTitle, type TabItem } from '../components/ui/PageTabs'
 import { parseNarrative, type NarrativeData } from '../features/narrative-engine/model'
-import { BacktestPanel, ForecastPanel, GapsPanel, OverviewPanel, ThemesPanel, TimelinePanel, WorriesPanel } from '../features/narrative-engine/Panels'
+import { BacktestPanel, ForecastPanel, GapsPanel, OverviewCard, OverviewPanel, ThemesPanel, TimelinePanel, WorriesPanel } from '../features/narrative-engine/Panels'
 import { datasetErrorText, isAbortError, loadDataset } from '../utils/dataJson'
 import { NARRATIVE_TAB_META } from '../features/narrative-engine/tabMeta'
+import PlainFold from '../components/PlainFold'
 import '../styles/narrative.css'
 
 type TabId = 'overview' | 'themes' | 'worries' | 'gaps' | 'forecast' | 'timeline' | 'backtest'
@@ -52,15 +53,15 @@ export default function NarrativeEnginePage(): JSX.Element {
   return (
     <Page className="ne-page">
       <PageTitle>市场叙事引擎</PageTitle>
-      <header className="ne-hero">
-        <h2>市场在讲什么故事，接下来会怎么讲</h2>
+      {load.state === 'ok' && tab === 'overview' && <OverviewCard data={load.data} />}
+      <PlainFold id="ne-about" title="市场在讲什么故事，接下来会怎么讲" plain="用电脑按固定规则找热门题材和市场担心，只是研究线索，不是买卖信号。">
         <p className="ne-lead">
           {'自动从 300 多个同花顺概念指数里找出正在萌芽、扩张、过热和退潮的主题，用跨资产行情度量七类宏观担忧，'
             + '再把「市场定价」和「趋势证据」对照出预期差。每条预测都写明依据、置信度、验证时间和失效条件，'
             + '按周冻结、到期结算；同一套规则在过去十年逐周回放，只用当时已公开的数据。'}
         </p>
         <p className="ne-how">这是研究线索，不是买卖信号：概念指数不能直接买，生命周期是价格与成交量推断出来的，基本面支持度在 v1 还是代理指标。</p>
-      </header>
+      </PlainFold>
       <PageTabs label="叙事引擎栏目" items={TABS} value={tab} onChange={go} />
       {load.state === 'loading' && <p className="ne-empty" role="status">正在读取叙事引擎数据…</p>}
       {load.state === 'error' && <LoadError reason={load.message} onRetry={() => setRetry(n => n + 1)} />}

@@ -243,3 +243,13 @@
   .idk .idk-key button { font-size:12px; gap:2px; }
   .idk-key .idk-signal svg { width:12px; }
 }
+/* 手机上六个方面每个只占一条：看一眼好坏和数字，点开（弹窗里有走势、日期和专题链接）再看细节 */
+@media(max-width: 640px) {
+  .idk-key { display: none; }
+  .idk .idk-grid { gap: 8px; }
+  .idk-tile :is(.idk-foot,.idk-question,.idk-destination,.idk-spark), .idk .idk-tile a.idk-evidence { display: none; }
+  .idk .idk-tile button.idk-topic { grid-template: auto auto / minmax(0,1fr) auto; align-items: baseline; --tile-pad: 14px; padding: var(--tile-pad) var(--tile-pad) 11px; gap: 9px 12px; }
+  .idk-topic > .idk-tile-head { grid-column: 1/-1; }
+  .idk-topic > .idk-label { margin: 0; }
+  .idk .idk-tile strong { font-size: 20px; white-space: nowrap; }
+}

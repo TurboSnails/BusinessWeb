@@ -45,6 +45,16 @@ describe('Train 长历史回测', () => {
     expect(within(table).queryByText(/2005/)).toBeNull()
   })
 
+  it('第一屏先说这是历史测试，细节收起', () => {
+    render(<MemoryRouter><TrainLongBacktests /></MemoryRouter>)
+    const card = screen.getByTestId('train-card')
+    expect(card.textContent).toContain('这是历史测试，照着做不保证赚钱')
+    expect(card.textContent).toContain('最多跌过')
+    for (const id of ['train-summary', 'train-results', 'train-plan']) expect(document.querySelector(`#${id} > details`)).toHaveProperty('open', false)
+    fireEvent.click(screen.getByRole('button', { name: '查看创业板择时（Y1）明细' }))
+    expect(document.querySelector('#train-results > details')).toHaveProperty('open', true)
+  })
+
   it('2021 年起可直接打开，并切换完整窗口样本', () => {
     render(<MemoryRouter initialEntries={['/invest/train-backtests?window=since2021&coverage=full']}><TrainLongBacktests /></MemoryRouter>)
     expect(screen.getByText('32 / 40 同时做到年化更高、回撤更浅', { selector: 'article:first-child p' })).toBeTruthy()
