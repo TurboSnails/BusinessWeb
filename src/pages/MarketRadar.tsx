@@ -10,7 +10,7 @@ import RadarView from '../features/market-radar/RadarView'
 import '../styles/market-radar.css'
 
 export const MARKET_RADAR_LEAD =
-  '估值与拥挤度决定美股冷热。五维读数独立于宏观攻守，不改变仓位。'
+  '看股市现在热不热：贵不贵、买的人多不多。只供参考，不改变仓位。'
 
 /** A股 / 港股页签的导语 */
 export const MARKET_RADAR_LEAD_AH =

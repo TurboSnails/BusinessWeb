@@ -431,6 +431,11 @@
 .investment-plan .ip-capital { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0 4px; font-weight: 600; }
 .investment-plan .ip-capital input { width: 7em; min-height: 44px; padding: 0 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--bg-card); color: var(--text-primary); font: inherit; font-size: 1.1rem; text-align: right; font-variant-numeric: tabular-nums; }
 .investment-plan .ip-capital input[aria-invalid='true'] { border-color: var(--up); }
+.investment-plan .ip-tax { margin: 8px 0; padding-left: 1.2em; line-height: 1.75; }
+.investment-plan .ip-tax li + li { margin-top: 6px; }
+.investment-plan .ip-tax a { white-space: nowrap; }
+.investment-plan .ip-premium-table { max-width: 34rem; }
+.investment-plan .ip-premium-table th small { display: block; color: var(--text-secondary); font-weight: 400; }
 .investment-plan .ip-capital input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* 窄屏：预览表、主题表、波动表改成一行一张卡片，列名放在每格前面 */

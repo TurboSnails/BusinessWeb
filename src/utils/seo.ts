@@ -69,7 +69,7 @@ const EXACT: Record<string, RouteSeo> = {
   '/invest/bear-market-options': { title: '熊市期权策略对比｜正股定投、卖 Put、LEAPS 杠铃、PMCC 怎么选', description: 'QQQ 上四套熊市方案在 V 型快反、2022 式漫长熊市、死猫跳三种行情下的模型推演成绩单，三条铁律与按市场阶段、账户体量的对照表；附核对：名次主要由股票暴露决定。不构成投资建议。' },
   '/invest/my-rules': { title: '我的策略｜这个月要做什么', description: '作者选用的四条规则：宏观攻守 v2.2 定美股股票比例、可转债双低放卫星、谷底回补 + 管理期货补位、A 股宽基 ETF 择时；每月读数和该做的事。不构成投资建议。', noindex: true },
   '/invest/playbook': { title: '投资分析流程｜九个阶段各判断什么', description: '从定规则、定仓位、找方向、研究公司、估值、下单到卖出和复盘共九步：每步写明判断什么、怎么定、什么时候停，附个股买入前 13 道门槛、有效策略分类、行情对照和论文依据。不构成投资建议。' },
-  '/invest/review': { title: '复盘：还要补什么｜投资与研究改进清单', description: '从投资人和研究者两个角度看本站：税与遗产税、持仓纪律、主题集中度、研究方向与前推记录的改进建议和顺序。不构成投资建议。', noindex: true },
+  '/invest/review': { title: '复盘：还要补什么｜改进清单做到哪了', description: '列过的 8 件改进做到哪了，再按复查日回头看自己写过的投资决定。不构成投资建议。', noindex: true },
   '/invest/cbond-double-low-guide': { title: '可转债双低 · 操作指南', description: '按 L-093 的月末名单换算整手和调仓差额，核对强赎与到期风险，下载调仓日历。' },
   '/invest/fundamental-quant': { title: '基本面量化｜A 股全市场选股器、因子证据与策略回测', description: '用事先写定的基本面规则给全 A 股打分：价值、质量、成长、盈余惊喜等 13 个因子的行业内位置，8 套规则的历史证据、扣成本回测、回撤与月度前推跟踪。' },
   '/invest/bond-fund-report': { title: '债基研究报告｜1—3 年持有', description: '2026 年 10 月债券基金研究报告存档，整理中短债、纯债与二级债基的历史数据和风险。原文数据未逐条复核。', noindex: true },

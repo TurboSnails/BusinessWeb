@@ -189,6 +189,20 @@ export const ROADMAP: RoadmapItem[] = [
   { rank: 8, title: '一页总账 + 三条未建仓规则的建仓日程', why: '把四个池子和家庭资产放在一起看', effort: '半天', needsYou: '填家庭其他资产和真实开支' },
 ]
 
+/** 上面 8 件事现在做到哪了：只写站内能核对到的，没做的照实写 */
+export const PROGRESS_AS_OF = '2026-12-24'
+export type Progress = { what: string; state: 'done' | 'part' | 'todo'; now: string; to?: string; link?: string }
+export const PROGRESS: readonly Progress[] = [
+  { what: '每只持仓写清为什么买、什么时候卖', state: 'done', now: '10 只都写了，什么情况算看错也写成了数字。', to: '/invest/my-plan#ip-owner-books-title', link: '我的持仓' },
+  { what: '一笔钱怎么分、每一笔买多少', state: 'done', now: '分法 12-22 定好了，填上金额就能算出每一笔。还没开始买。', to: '/invest/my-rules', link: '我的策略' },
+  { what: '每个策略什么时候算不灵了', state: 'done', now: '23 个策略都在盯，变差会提醒。', to: '/invest/strategy-health', link: '策略失效监测' },
+  { what: '拿真实走势检查现有持仓', state: 'done', now: '12-22 查过：成绩好看，但主要靠股票挑得准，不能当成稳赢。', to: '/invest/strategy', link: '综合策略' },
+  { what: '税', state: 'part', now: '在哪里买、税差多少写清了。还没有扣完税的收益数字。', to: '/invest/my-rules#ip-owner-plan-domestic-title', link: '税怎么算' },
+  { what: '研究的标准定下来不再改', state: 'part', now: '「多赚的要比多跌的多」从 12-06 用到现在没变，但没有写死用多久。' },
+  { what: '还在观察的策略分出主次', state: 'part', now: '每个都写好了哪天下结论，没有分主次。' },
+  { what: '清理用不上的数据', state: 'todo', now: '还没做。坏掉、停更的数据会自动报警。' },
+]
+
 export type Decision = { q: string; suggestion: string }
 
 /** 需要作者拍板的问题（我的建议写在后面） */

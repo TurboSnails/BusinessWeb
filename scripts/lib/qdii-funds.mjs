@@ -19,6 +19,10 @@ export const QDII_UNIVERSE = [
   { code: '513500', exchange: 'sh', kind: 'etf', tracks: '标普 500', market: 'us', refs: ['docs/research/qdii-premium-2026-11-30/SPEC.md', 'src/features/strategy-lab/data/strategy-ranking.ts', 'src/data/broadEtf.json'] },
   { code: '513100', exchange: 'sh', kind: 'etf', tracks: '纳斯达克 100', market: 'us', refs: ['docs/research/qdii-premium-2026-11-30/SPEC.md', 'src/features/strategy-lab/data/strategy-ranking.ts', 'src/features/strategy-lab/EtfRotationCnStudy.tsx', 'src/data/etfGuide.ts'] },
   { code: '159655', exchange: 'sz', kind: 'etf', tracks: '标普 500', market: 'us', refs: ['src/data/broadEtf.json'] },
+  // 境内能买的标普 500 基金一只不落：溢价各不相同，方案里那笔钱等的是最低的一只
+  { code: '513650', exchange: 'sh', kind: 'etf', tracks: '标普 500', market: 'us', refs: ['src/features/investment-plan/ownerPlanDomestic.ts'] },
+  { code: '159612', exchange: 'sz', kind: 'etf', tracks: '标普 500', market: 'us', refs: ['src/features/investment-plan/ownerPlanDomestic.ts'] },
+  { code: '161125', exchange: 'sz', kind: 'lof', name: '标普500LOF易方达', tracks: '标普 500', market: 'us', refs: ['src/features/investment-plan/ownerPlanDomestic.ts'] },
   { code: '159941', exchange: 'sz', kind: 'etf', tracks: '纳斯达克 100', market: 'us', refs: ['src/data/broadEtf.json', 'src/data/notes.ts'] },
   { code: '513300', exchange: 'sh', kind: 'etf', tracks: '纳斯达克 100', market: 'us', refs: ['src/data/broadEtf.json'] },
   { code: '159632', exchange: 'sz', kind: 'etf', tracks: '纳斯达克 100', market: 'us', refs: ['src/data/broadEtf.json'] },
@@ -36,7 +40,7 @@ export const QDII_UNIVERSE = [
   { code: '513310', exchange: 'sh', kind: 'etf', tracks: '中韩半导体', market: 'other', refs: ['src/data/industryEtf.json'] },
   { code: '159687', exchange: 'sz', kind: 'etf', tracks: '亚太精选', market: 'other', refs: ['src/features/strategy-lab/data/etf-timing-periods.json'] },
   { code: '050025', exchange: null, kind: 'otc', name: '博时标普500ETF联接A', tracks: '标普 500（513500 的联接基金）', market: 'us', refs: ['docs/research/qdii-premium-2026-11-30/SPEC.md', 'src/features/strategy-lab/data/strategy-ranking.ts'] },
-  // QDII-LOF：深交所代码，但腾讯、新浪 2026-12 都查不到场内行情，按场外处理；哪天有了场内行情会自动带出溢价
+  // 160213：深交所代码，但腾讯、新浪 2026-12 都查不到场内行情，按场外处理；哪天有了场内行情会自动带出溢价
   { code: '160213', exchange: 'sz', kind: 'lof', name: '国泰纳斯达克100指数(QDII-LOF)', tracks: '纳斯达克 100（不是 513100 的联接）', market: 'us', refs: ['docs/research/qdii-premium-2026-11-30/SPEC.md'] },
 ]
 

@@ -3,7 +3,7 @@ import { MemoryRouter } from 'react-router-dom'
 import { cleanup, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import ResearchReview from './ResearchReview'
-import { DECISIONS, REVIEW_AS_OF, ROADMAP, ownerExposure } from '../features/research-review/reviewData'
+import { DECISIONS, PROGRESS, REVIEW_AS_OF, ROADMAP, ownerExposure } from '../features/research-review/reviewData'
 
 afterEach(() => cleanup())
 
@@ -28,7 +28,7 @@ describe('复盘页', () => {
   it('渲染五节、建议顺序与拍板问题，并链到持仓 / 策略 / 研究页', () => {
     render(<MemoryRouter><ResearchReview /></MemoryRouter>)
     expect(screen.getByRole('heading', { level: 1, name: '复盘：还要补什么' })).toBeTruthy()
-    for (const h of ['一、投资人视角：真钱这一侧', '二、研究者视角：方向、深度、广度、执行', '三、建议顺序', '四、需要你拍板的', '五、明确不建议做的']) {
+    for (const h of ['一、投资人视角：真钱这一侧', '二、研究者视角：方向、深度、广度、执行', '三、建议顺序', '四、当时要拍板的', '五、明确不建议做的']) {
       expect(screen.getByRole('heading', { level: 2, name: h })).toBeTruthy()
     }
     // 存档日期醒目；目录按分组，每个锚点都能落到页内标题
@@ -37,6 +37,11 @@ describe('复盘页', () => {
     for (const a of outline.querySelectorAll('a[href^="#"]')) expect(document.getElementById(a.getAttribute('href')!.slice(1))).not.toBeNull()
     expect(screen.getAllByRole('row')).toHaveLength(ROADMAP.length + 1)
     for (const d of DECISIONS) expect(screen.getByText(d.q)).toBeTruthy()
+    const rows = screen.getByTestId('rr-progress').querySelectorAll('li')
+    expect(rows).toHaveLength(ROADMAP.length)
+    expect(PROGRESS).toHaveLength(ROADMAP.length)
+    expect([...rows].map(r => r.textContent).join()).toMatch(/做完了.*做了一半.*还没做/)
+    expect(document.querySelector('details.rr-old')!.hasAttribute('open')).toBe(false)
     expect(screen.getByRole('link', { name: '我的持仓' }).getAttribute('href')).toBe('/invest/my-plan')
     expect(screen.getByRole('link', { name: '我的策略' }).getAttribute('href')).toBe('/invest/my-rules')
   })

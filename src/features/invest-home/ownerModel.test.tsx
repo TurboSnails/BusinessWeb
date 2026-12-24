@@ -14,7 +14,7 @@ import type { EarningsTrackFile } from '../research-hub/earningsTrack'
 import { DailyTasks, dailyVerdict } from './DailyTasks'
 import { HomeToday } from './HomeToday'
 import { OwnerDaily } from './OwnerDaily'
-import { overCap, ownerBook, ownerCalendar, holdOffTask, ownerTasks, recentReports, swingExitTasks } from './ownerModel'
+import { overCap, ownerBook, ownerCalendar, holdOffTask, ownerTasks, premiumTask, recentReports, swingExitTasks } from './ownerModel'
 
 afterEach(() => { cleanup(); localStorage.clear() })
 
@@ -86,6 +86,17 @@ describe('作者模拟组合', () => {
     expect(swingExitTasks(missing, '2027-02-09')).toMatchObject([{ title: '模拟组合 · 白银还有 7 天到期', tone: 'info' }])
     expect(swingExitTasks(undefined, '2027-02-16')).toMatchObject([{ title: '模拟组合 · 白银到期，该卖了', tone: 'watch' }])
     expect(ownerTasks({ book: ownerBook(marks, now), calendar: none, reports: [], monthEnd: null, exits: [broken] })[0]).toBe(broken)
+  })
+
+  it('标普基金溢价降到 3% 以内才提醒买；还贵、读不到或读数太旧都不提醒', () => {
+    const fund = (premium: number) => [{ code: '161125', name: '易方达标普 500 LOF', kind: 'lof' as const, date: at(1), premium }]
+    const task = premiumTask(fund(0.029), at(2))!
+    expect(task).toMatchObject({ title: '标普 500 基金不贵了，可以按方案买', tone: 'watch' })
+    expect(task.note).toContain('降到 2.9%，在 3% 以内')
+    expect(premiumTask(fund(0.031), at(2))).toBeNull()
+    expect(premiumTask([], at(2))).toBeNull()
+    expect(premiumTask(fund(0.01), at(9))).toBeNull()
+    expect(ownerTasks({ book: ownerBook(marks, now), calendar: none, reports: [], monthEnd: null, premium: task })[0]).toBe(task)
   })
 
   it('行情缺失或过期不判断偏离，结论写资料不全', () => {

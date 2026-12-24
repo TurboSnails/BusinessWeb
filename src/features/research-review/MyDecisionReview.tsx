@@ -30,7 +30,7 @@ function Row({ row }: { row: ReviewRow }): JSX.Element {
           {latest ? (
             <dl className="mr-fields">
               <dt>上次理由</dt><dd>{latest.why}</dd>
-              <dt>证伪条件</dt><dd>{latest.wrong}</dd>
+              <dt>什么情况算看错（证伪条件）</dt><dd>{latest.wrong}</dd>
               <dt>下次复查日</dt><dd>{latest.nextCheck}</dd>
               <dt>记录时间</dt><dd>{latest.at.slice(0, 10)}{row.recordCount > 1 ? ` · 该公司共 ${row.recordCount} 条记录，此处只看最新一条` : ''}</dd>
             </dl>
@@ -56,7 +56,7 @@ export default function MyDecisionReview({ today = localDay(), read = readLocalC
       <Link className="tool-btn" to="/invest/decision-quality">评估每一条决策，查看反复出现的错误</Link>
       <p className="mr-scope" role="note">
         <Badge tone="up">仅本机</Badge>
-        <span>读取这台设备浏览器里的候选记录，不上传、不同步、不修改；换设备或清除浏览器数据后看到的会不同。只按你自己写下的复查日整理，不计算收益或胜率。</span>
+        <span>只读这台设备上的候选记录，不上传、不修改。换了设备或清了浏览器就看不到。只按复查日排队，不计算收益或胜率。</span>
       </p>
       {result.status === 'unreadable' && (
         <Callout tone="warn" title="读不到本机候选记录">
@@ -65,7 +65,7 @@ export default function MyDecisionReview({ today = localDay(), read = readLocalC
       )}
       {result.status === 'empty' && (
         <Callout tone="info" title="这台设备上还没有候选记录">
-          在<Link to="/candidates">候选池</Link>加入公司并写下理由、证伪条件和下次复查日，这里就会按复查日排好队。
+          在<Link to="/candidates">候选池</Link>加入公司并写下理由、什么情况算看错、哪天再看，这里就会按复查日排好队。
         </Callout>
       )}
       {result.status === 'ok' && BUCKETS.map(b => {
@@ -77,7 +77,7 @@ export default function MyDecisionReview({ today = localDay(), read = readLocalC
           </Card>
         )
       })}
-      <p className="rr-note">每家公司只取最新一条决策记录。下方「作者存档」是 2026-12-08 的作者评估，与这里的个人记录无关。</p>
+      <p className="rr-note">每家公司只取最新一条决策记录。</p>
     </section>
   )
 }

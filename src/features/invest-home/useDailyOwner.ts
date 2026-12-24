@@ -10,13 +10,15 @@ import { useEarningsTrack } from '../investment-plan/components/OwnerBooksSectio
 import { useOwnerMarks } from '../investment-plan/components/useOwnerMarks'
 import { useOwnerValuation } from '../investment-plan/components/useOwnerValuation'
 import type { OwnerMarks } from '../investment-plan/ownerMarks'
+import { OWNER_PLAN_STARTED } from '../investment-plan/ownerPlan'
+import { spPremiums, type PremiumReading } from '../investment-plan/ownerPlanDomestic'
 import { ownerPlanDocument } from '../investment-plan/ownerPortfolio'
 import { computeTracking, trackInputs } from '../investment-plan/tracking'
 import { useCompositePosture } from '../macro-posture/composite/load'
 import { readEquityCap } from '../macro-posture/composite/useEquityCapInput'
 import { loadDataJson } from '../../utils/dataJson'
 import type { OwnerSummary } from './DailyTasks'
-import { holdOffTask, ownerBook, ownerCalendar, ownerTasks, recentReports, swingExitTasks } from './ownerModel'
+import { holdOffTask, ownerBook, ownerCalendar, ownerTasks, premiumTask, recentReports, swingExitTasks } from './ownerModel'
 
 const SHORT = { us: 'SPY ', qqq: 'QQQ ', cn: 'A 股', hk: '港股' }
 
@@ -78,6 +80,19 @@ export function ownerValue(marks: OwnerMarks | undefined): number | null {
   return result.state === 'ok' && !result.excluded.length ? result.nav.at(-1) ?? null : null
 }
 
+/** 还没按方案买之前才需要盯标普基金的溢价；读不到就不提醒，不影响其他内容 */
+function useSpPremium(attempt: number) {
+  const [list, setList] = useState<PremiumReading[]>([])
+  useEffect(() => {
+    if (OWNER_PLAN_STARTED) return
+    let alive = true
+    loadDataJson<unknown>('qdii-funds.json', { fresh: attempt > 0, timeoutMs: 15_000 })
+      .then(body => { if (alive) setList(spPremiums(body)) }).catch(() => {})
+    return () => { alive = false }
+  }, [attempt])
+  return list
+}
+
 /**
  * attempt 大于 0 表示用户点了刷新，绕过缓存重读。
  * lazyMarkets：首页只在没有要处理的事时才需要市场提醒，到那时再读四个市场的数据。
@@ -87,12 +102,13 @@ export function useDailyOwner(day: string, { attempt = 0, lazyMarkets = false }:
   const marks = useOwnerMarks()
   const valuation = useOwnerValuation()
   const track = useEarningsTrack()
+  const premiums = useSpPremium(attempt)
   const book = useMemo(() => ownerBook(marks), [marks])
   const value = useMemo(() => ownerValue(marks), [marks])
   const calendar = useMemo(() => ownerCalendar(valuation.status === 'done' ? valuation.file : valuation.status === 'loading' ? undefined : null, day), [valuation, day])
   const reports = useMemo(() => recentReports(track.status === 'done' ? track.file : null, day), [track, day])
-  const tasks = useMemo(() => ownerTasks({ book, calendar, reports, monthEnd, cap, trackFailed: track.status === 'error', noPlan: !loading && !plan, plan, day, holdOff: holdOffTask(), exits: swingExitTasks(marks, day) }),
-    [day, marks, book, calendar, reports, monthEnd, cap, loading, track.status, plan])
+  const tasks = useMemo(() => ownerTasks({ book, calendar, reports, monthEnd, cap, trackFailed: track.status === 'error', noPlan: !loading && !plan, plan, day, holdOff: holdOffTask(), exits: swingExitTasks(marks, day), premium: premiumTask(premiums, day) }),
+    [premiums, day, marks, book, calendar, reports, monthEnd, cap, loading, track.status, plan])
   const checking = loading || !monthEnd || book.status === 'loading' || calendar.status === 'loading' || track.status === 'loading'
   const markets = useMarkets(day, attempt, !lazyMarkets || (!checking && !tasks.some(t => t.tone === 'risk' || t.tone === 'watch' || t.kind === 'month-end')))
   const { signals } = markets

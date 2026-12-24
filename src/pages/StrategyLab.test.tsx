@@ -86,11 +86,11 @@ describe('研究中页签', () => {
     expect(within(table).getAllByRole('row')).toHaveLength(5)
   })
 
-  it('页签收拢为六个：总览 · 全部研究 · 前推日历 · 研究地图 · 方法与可信度 · 按主题；默认总览', () => {
+  it('页签收拢为六个：总览 · 全部研究 · 哪天出结果 · 研究地图 · 方法与可信度 · 按主题；默认总览', () => {
     renderPage()
     const tabs = screen.getAllByRole('tab').map(t => t.textContent)
     const count = (tab: string): number => LAB_STUDIES.filter(x => x.tab === tab).length
-    expect(tabs).toEqual(['总览', '全部研究', `前推日历 · ${MONITOR_RECORDS.length}`, '研究地图', `方法与可信度 · ${count('audit')}`, `按主题 · ${LAB_STUDIES.length - count('audit')}`])
+    expect(tabs).toEqual(['总览', '全部研究', `哪天出结果 · ${MONITOR_RECORDS.length}`, '研究地图', `方法与可信度 · ${count('audit')}`, `按主题 · ${LAB_STUDIES.length - count('audit')}`])
     expect(screen.getByRole('tab', { name: '总览' }).getAttribute('aria-selected')).toBe('true')
     expect(screen.getByTestId('lab-intro')).toBeTruthy()
     expect(screen.queryByTestId('lab-cards')).toBeNull()
@@ -113,9 +113,12 @@ describe('研究中页签', () => {
     expect(screen.queryByTestId('lab-cards')).toBeNull()
   })
 
-  it('总览默认只展示三个判断，主指标读对应回测，研究细则默认收起', () => {
+  it('总览默认只展示自己方案里在用的五个，主指标读对应回测，研究细则默认收起', () => {
     renderPage()
-    expect(screen.getAllByTestId(/^lab-bcard-/).map(x => x.dataset.testid)).toEqual(['lab-bcard-l098', 'lab-bcard-l152', 'lab-bcard-l092'])
+    expect(screen.getAllByTestId(/^lab-bcard-/).map(x => x.dataset.testid)).toEqual(['l078', 'v22', 'l093', 'l152', 'l004'].map(id => 'lab-bcard-' + id))
+    for (const plan of screen.getAllByTestId(/^lab-plan-/)) expect(plan.dataset.in).toBe('true')
+    fireEvent.click(screen.getByRole('button', { name: '全部 ' + BASKET_ENTRIES.length }))
+    expect(screen.getAllByTestId(/^lab-plan-/).filter(x => x.dataset.in === 'true')).toHaveLength(5)
     for (const id of ['l098', 'l152', 'l092']) {
       const card = screen.getByTestId('lab-bcard-' + id)
       const obj = BASKET_ENTRIES.find(e => e.rank.id === id)!.obj!
@@ -123,8 +126,8 @@ describe('研究中页签', () => {
       expect(card.querySelectorAll('dd')[1].firstChild?.textContent).toBe('−' + Math.abs(obj.mdd).toFixed(2) + '%')
       expect(card.querySelector('details')?.open).toBe(false)
     }
-    expect(screen.getByTestId('lab-bcard-l098').textContent).toContain('优先推荐')
-    expect(screen.getByTestId('lab-bcard-l092').textContent).toContain('可疑，不推荐')
+    expect(screen.getByTestId('lab-bcard-l098').textContent).toContain('成绩最好')
+    expect(screen.getByTestId('lab-bcard-l092').textContent).toContain('靠不住，不要用')
     // 档位高不等于在方案里：每张卡写明在不在最终方案
     expect(screen.getByTestId('lab-plan-l098').textContent).toContain('不在最终方案里')
     expect(screen.getByTestId('lab-plan-l152').textContent).toContain('在最终方案里：拆成两块')
@@ -143,7 +146,7 @@ describe('研究中页签', () => {
     renderPage()
     const row = screen.getByTestId('lab-l156-band3')
     expect(row.closest('details')).toBeNull()
-    expect(row.textContent).toBe('半年＋3%阈值10.53%−12.24%')
+    expect(row.textContent).toBe('半年，偏了 3 个点才调10.53%−12.24%')
     const detail = screen.getByTestId('lab-threshold-details')
     expect(detail.closest('details')?.open).toBe(false)
     expect(detail.textContent).toContain('低于 47% 或高于 53%')
@@ -161,7 +164,7 @@ describe('研究中页签', () => {
       expect(values, rank.id).toEqual([data.hold.cagr, data.hold.mdd].map(n => '(' + n.toFixed(2).replace('-', '−') + '%)'))
     }
     for (const [id, label] of [['l098', '恒指 ETF 2800'], ['l152', '四宽基持有'], ['l092', '沪深300'], ['l117', '被动三地组合']]) {
-      expect(screen.getByTestId('lab-bcard-' + id).querySelector('.lab-choice__results')?.textContent).toContain('基准 ' + label)
+      expect(screen.getByTestId('lab-bcard-' + id).querySelector('.lab-choice__results')?.textContent).toContain('括号里是一直拿着' + label)
     }
   })
 
@@ -177,7 +180,7 @@ describe('研究中页签', () => {
     expect(numbers('spread')).toEqual(['1.61%(0.40%)', '−65.77%(−71.37%)'])
     expect(numbers('l069')).toEqual(['12.59%(10.74%)', '−48.68%(−55.19%)'])
     expect(numbers('factors')).toEqual(['14.77%(7.00%)', '−24.51%(−29.22%)'])
-    fireEvent.change(screen.getByLabelText('按组合部分筛选'), { target: { value: 'cn' } })
+    fireEvent.change(screen.getByLabelText('按市场筛选'), { target: { value: 'cn' } })
     expect(numbers('factors')).toEqual(['21.79%(12.81%)', '−64.13%(−68.65%)'])
     expect(screen.getByTestId('evaluation-factors').textContent).toContain('未扣交易成本')
     expect(screen.getByTestId('evaluation-factors').textContent).toContain('年化 21.79% 对 12.81%')
@@ -223,20 +226,20 @@ describe('研究中页签', () => {
     expect(screen.getByTestId('lab-pick-combo-cn').textContent).toContain('L-147')
     expect(screen.queryByTestId('lab-pick-combo-hk')).toBeNull()
     expect(screen.getByTestId('lab-picks').closest('details')?.open).toBe(false)
-    fireEvent.click(screen.getByText('各市场排名与现行策略对比'))
+    fireEvent.click(screen.getByText('每个市场成绩最好的是哪个'))
     fireEvent.click(screen.getByTestId('lab-pick-top-us'))
     expect(screen.getByRole('tab', { name: '全部研究' }).getAttribute('aria-selected')).toBe('true')
   })
 
-  it('按组合部分筛选，空分类可以恢复', () => {
+  it('按市场筛选，空分类可以恢复', () => {
     renderPage()
-    const filter = screen.getByLabelText('按组合部分筛选')
+    const filter = screen.getByLabelText('按市场筛选')
     fireEvent.change(filter, { target: { value: 'us' } })
     const shown = BASKET_ENTRIES.filter(e => screen.queryByTestId('lab-bcard-' + e.rank.id))
     expect(shown).toEqual(BASKET_ENTRIES.filter(e => e.rank.slot.includes('us')))
     fireEvent.change(filter, { target: { value: 'hk' } })
     fireEvent.click(screen.getByTestId('lab-basket-drop'))
-    fireEvent.click(screen.getByText('查看本部分全部策略'))
+    fireEvent.click(screen.getByText('看这个市场的全部策略'))
     expect(screen.getByTestId('lab-bcard-l098')).toBeTruthy()
   })
 
@@ -248,14 +251,14 @@ describe('研究中页签', () => {
 
   it('总览从回测详情跳到对应排名', () => {
     renderPage()
-    const panel = screen.getByTestId('evaluation-l098')
+    const panel = screen.getByTestId('evaluation-l078')
     fireEvent.click(panel.querySelector('summary')!)
     fireEvent.click(within(panel).getByText('查看综合排名 →'))
     expect(screen.getByRole('tab', { name: '全部研究' }).getAttribute('aria-selected')).toBe('true')
-    expect(document.getElementById('lab-rank-l098')).not.toBeNull()
+    expect(document.getElementById('lab-rank-l078')).not.toBeNull()
   })
 
-  it('前推日历：开头说明只有前推算数，判定按时间排；记录按下一个复核日排', async () => {
+  it('哪天出结果：开头说明只有前推算数，判定按时间排；记录按下一个复核日排', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => new Response('', { status: 404 })))
     renderPage(at('forward'))
     const lead = screen.getByTestId('lab-forward-lead')
@@ -727,10 +730,10 @@ describe('研究中页签', () => {
     expect(screen.getByTestId('lab-heat-more-p49').textContent).toContain(rotHeat.p49.verdict)
   })
 
-  it('旧的监控页签（?tab=monitor）落到前推日历：显示监控面板与纪律说明，不显示研究分组', async () => {
+  it('旧的监控页签（?tab=monitor）落到「哪天出结果」：显示监控面板与纪律说明，不显示研究分组', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => new Response('', { status: 404 })))
     renderPage(at('monitor'))
-    expect(screen.getByRole('tab', { name: /^前推日历/ }).getAttribute('aria-selected')).toBe('true')
+    expect(screen.getByRole('tab', { name: /^哪天出结果/ }).getAttribute('aria-selected')).toBe('true')
     expect(screen.getByTestId('lab-panel-forward')).toBeTruthy()
     expect(screen.getByTestId('mon-discipline').textContent).toContain('不据此临时改规则')
     expect(await screen.findByTestId('mon-load-error')).toBeTruthy()

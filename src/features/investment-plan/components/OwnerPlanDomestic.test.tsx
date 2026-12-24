@@ -1,7 +1,8 @@
+import { readFileSync } from 'node:fs'
 import React from 'react'
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { DOMESTIC_CAPITAL, DOMESTIC_TIERS, domesticAmounts, parseCapital, spPremiums } from '../ownerPlanDomestic'
+import { DOMESTIC_CAPITAL, DOMESTIC_TIERS, SP500_FUNDS, domesticAmounts, parseCapital, spPick, spPremiums } from '../ownerPlanDomestic'
 import { OwnerPlanDomestic } from './OwnerPlanDomestic'
 import { OwnerPlanCard } from './OwnerPlanCard'
 import { MemoryRouter } from 'react-router-dom'
@@ -27,19 +28,38 @@ describe('100 万、只在境内买', () => {
     expect(DOMESTIC_TIERS.map(t => domesticAmounts(t / 100).spTotal)).toEqual([800_000, 740_000, 680_000, 600_000, 520_000])
   })
 
-  it('溢价只取标普 500 场内 ETF，低的在前；缺价格或文件坏了不报错', () => {
+  it('溢价只取标普 500 场内基金，低的在前；缺价格、过期或文件坏了不报错', () => {
     expect(spPremiums(file(1.94)).map(p => p.code)).toEqual(['159655', '513500'])
+    // LOF 没有参考净值，用收盘前最新一份净值；净值太旧或整只过期就不算
+    const lof = (navDate: string, extra = {}) => ({ code: '161125', name: 'LOF', kind: 'lof', tracks: '标普 500', latest: { date: '2026-12-23', close: 3.128, iopv: null, nav: 2.9828, navDate }, ...extra })
+    expect(spPremiums({ funds: [lof('2026-12-22')] })[0].premium).toBeCloseTo(0.0487, 4)
+    expect(spPremiums({ funds: [lof('2026-12-10'), lof('2026-12-22', { stale: true }), lof('2026-12-24')] })).toEqual([])
     expect(spPremiums(null)).toEqual([])
     expect(spPremiums({ funds: 'x' })).toEqual([])
+  })
+
+  it('有 ETF 在 3% 以内就选 ETF；只有 LOF 在 3% 以内才选 LOF；都不到就给最低的', () => {
+    const at = (code: string, kind: 'etf' | 'lof', premium: number) => ({ code, name: code, kind, date: '2026-12-23', premium })
+    expect(spPick([at('161125', 'lof', 0.01), at('513650', 'etf', 0.025)])?.code).toBe('513650')
+    expect(spPick([at('161125', 'lof', 0.02), at('513650', 'etf', 0.05)])?.code).toBe('161125')
+    expect(spPick([at('161125', 'lof', 0.05), at('513650', 'etf', 0.09)])?.code).toBe('161125')
+    expect(spPick([])).toBeUndefined()
+  })
+
+  it('页面盯的基金和每天抓价格的名单一致，一只不漏', () => {
+    const source = readFileSync('scripts/lib/qdii-funds.mjs', 'utf8')
+    const watched = [...source.matchAll(/code: '(\d{6})'[^\n]*kind: '(?:etf|lof)'[^\n]*tracks: '标普 500'/g)].map(m => m[1])
+    expect(watched.sort()).toEqual(Object.keys(SP500_FUNDS).sort())
   })
 
   it('列出每一笔金额；溢价高于 3% 写先不买', async () => {
     render(<OwnerPlanDomestic readings={readings(0.85)} fetcher={fetcher(file(1.94))} />)
     const table = within(screen.getByTestId('ip-owner-plan-domestic-table'))
-    expect(table.getAllByRole('row')).toHaveLength(10)
+    expect(table.getAllByRole('row')).toHaveLength(7)
     for (const text of ['850,000 元', '50,000 元', '400,000 元', '340,000 元', '每只约 5,000 元，共 100,000 元']) expect(table.getByText(text)).toBeTruthy()
-    expect(table.getAllByText('12,500 元')).toHaveLength(4)
-    expect(await screen.findByText(/基金159655（159655）8\.8%，高于 3%，先不买/)).toBeTruthy()
+    expect(table.getByText('每只 12,500 元，共 50,000 元')).toBeTruthy()
+    for (const code of ['510300', '510500', '512100', '159915']) expect(table.getByText(new RegExp(code))).toBeTruthy()
+    expect(await screen.findByText(/先不买，继续等。2026-12-21 收盘，最便宜的是华夏标普 500 ETF（159655），溢价 8\.8%/)).toBeTruthy()
   })
 
   it('自己填金额：每一笔跟着变并记住；钱不够凑齐转债时说清楚；填错按 100 万算', () => {
@@ -64,7 +84,7 @@ describe('100 万、只在境内买', () => {
 
   it('溢价在 3% 以内写可以买；本月读数过期时不给规则③金额', async () => {
     render(<OwnerPlanDomestic readings={readings(0.85, 'muted')} fetcher={fetcher(file(1.8))} />)
-    expect(await screen.findByText(/在 3% 以内，可以买/)).toBeTruthy()
+    expect(await screen.findByText(/^可以买了：华夏标普 500 ETF（159655）/)).toBeTruthy()
     expect(screen.getByText('等本月读数')).toBeTruthy()
     expect(screen.queryByText('340,000 元')).toBeNull()
   })

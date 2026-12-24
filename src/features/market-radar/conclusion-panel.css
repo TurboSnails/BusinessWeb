@@ -148,3 +148,24 @@
   .mr-dims__spark { width: 100%; max-width: 72px; justify-self: center; }
   .mr-dims__driver-btn { min-height: 40px; }
 }
+
+/* 最上面的大白话卡片：一句结论、要不要动、五行现状 */
+.mr-plain { margin-bottom: 14px; padding: 18px 20px; border: 1px solid var(--border-subtle); border-left: 4px solid var(--text-tertiary); border-radius: 14px; background: var(--bg-card); line-height: 1.7; }
+.mr-plain[data-tone='hot'] { border-left-color: var(--tone-bad); }
+.mr-plain[data-tone='cold'] { border-left-color: var(--tone-good); }
+.mr-plain h3 { margin: 0; font-size: 1.4rem; line-height: 1.35; }
+.mr-plain__do { margin: 6px 0 12px; }
+.mr-plain dl { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.mr-plain dl > div { padding: 8px 12px; border-radius: 10px; background: var(--bg-secondary); }
+.mr-plain dt { color: var(--text-secondary); font-size: .85rem; }
+.mr-plain dd { margin: 0; color: var(--text-primary); font-weight: 600; }
+.mr-plain [data-tone='bad'] dd { color: var(--tone-bad); }
+.mr-plain [data-tone='good'] dd { color: var(--tone-good); }
+.mr-plain__history { margin: 12px 0 0; color: var(--text-secondary); font-size: .92rem; }
+@media (max-width: 640px) {
+  .mr-plain { padding: 16px; }
+  .mr-plain dl { grid-template-columns: 1fr; gap: 0; }
+  .mr-plain dl > div { display: flex; justify-content: space-between; padding: 7px 0; border-radius: 0; background: none; }
+  .mr-plain dl > div + div { border-top: 1px solid var(--border-subtle); }
+  .mr-plain dt { font-size: .95rem; }
+}

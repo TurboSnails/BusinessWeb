@@ -113,7 +113,7 @@ import '../styles/strategy-lab-tabs.css'
 export type { LabTab, TopicTab } from './StrategyLab.data'
 
 export const STRATEGY_LAB_LEAD =
-  '推荐代表研究优先级。各策略回测区间不同，历史表现不代表未来收益。'
+  '每个策略过去赚多少、跌多少，有没有放进我的方案。过去赚钱，不代表以后也赚。'
 
 /** 已移到「通过检验」页的研究：旧锚点跳过去。板块轮动已同时放回「研究中 · 轮动」，不再从这里跳走。 */
 const MOVED: Record<string, string> = {
@@ -574,10 +574,10 @@ export default function StrategyLab(): JSX.Element {
 
       <footer className="cs-footer" role="note">
         <p>
-          每项研究都先写预注册，再计算。通过门槛的放在「通过检验」页，多数只做影子跟踪；要写进正式规则，得另做检验，由你决定。
+          每项研究都先写好怎样才算过关，再去算。过关的放在「通过检验」页，大多数只是继续看着，不投钱。
           {' '}<Link to="/invest/strategy/spec">策略说明书</Link>{' · '}<Link to="/invest/factor-lab">因子实验室</Link>
         </p>
-        <p>历史统计，不构成买卖建议。</p>
+        <p>都是过去的数字，不是买卖建议。</p>
       </footer>
     </Page>
   )

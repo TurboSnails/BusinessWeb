@@ -1043,6 +1043,8 @@ button.mr-zoom__key[aria-pressed="false"] i { opacity: 0.35; }
   min-width: 0;
 }
 .mr-ah__summary p { margin: 0 0 6px; line-height: 1.65; overflow-wrap: anywhere; }
+.mr-ah__plain { margin: 4px 0 10px; line-height: 1.65; }
+.mr-ah__plain strong { display: block; font-size: 1.35rem; line-height: 1.4; }
 .mr-ah__state { margin: 0 0 6px; font-size: 1.1rem; color: var(--text-primary); }
 .mr-ah__state-rule { color: var(--text-secondary); font-size: 0.9rem; }
 .mr-ah__short { color: var(--warm-ink, var(--tone-warn)); font-size: 0.88rem; }

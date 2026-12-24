@@ -13,6 +13,7 @@ import { thesisConcerns } from '../investment-plan/thesisChecks'
 import { buildHoldingRows, computeTracking, trackInputs } from '../investment-plan/tracking'
 import type { EarningsTrackFile } from '../research-hub/earningsTrack'
 import { OWNER_PLAN_STARTED } from '../investment-plan/ownerPlan'
+import { PREMIUM_LINE, spPick, type PremiumReading } from '../investment-plan/ownerPlanDomestic'
 import type { DailyRules, Task } from './dailyHero'
 
 /** 单个仓位上限（%）：与加仓前检查清单同一条，即第一档目标 */
@@ -153,7 +154,17 @@ export function swingExitTasks(marks: OwnerMarks | undefined, day: string): Task
   })
 }
 
-export function ownerTasks({ book, calendar, reports, monthEnd, cap = 100, trackFailed = false, noPlan = false, plan = null, day, holdOff = null, exits = [] }: {
+/** 方案里八成的钱在等标普基金变便宜：降到溢价线以内就提醒，读数太旧不提醒 */
+export function premiumTask(list: readonly PremiumReading[], day: string): Task | null {
+  const pick = spPick(list)
+  if (!pick || pick.premium > PREMIUM_LINE || Math.abs(daysUntil(pick.date, day)) > STALE_DAYS) return null
+  return {
+    title: '标普 500 基金不贵了，可以按方案买', to: '/invest/my-rules#ip-owner-plan-domestic-title', tone: 'watch',
+    note: `${pick.name}（${pick.code}）${monthDay(pick.date)}收盘的溢价降到 ${(pick.premium * 100).toFixed(1).replace('-', '−')}%，在 ${PREMIUM_LINE * 100}% 以内。每一笔买多少，点进去看。`,
+  }
+}
+
+export function ownerTasks({ book, calendar, reports, monthEnd, cap = 100, trackFailed = false, noPlan = false, plan = null, day, holdOff = null, exits = [], premium = null }: {
   book: OwnerBook; calendar: Calendar; reports: Report[]; monthEnd: MonthEnd | null; cap?: number
   /** 已披露财报读取失败 */
   trackFailed?: boolean
@@ -165,10 +176,12 @@ export function ownerTasks({ book, calendar, reports, monthEnd, cap = 100, track
   holdOff?: Task | null
   /** swingExitTasks() 的结果 */
   exits?: Task[]
+  /** premiumTask() 的结果 */
+  premium?: Task | null
 }): Task[] {
   const seats = '/invest/my-plan#ip-holdings-title'
   const basis = BOOKS
-  const tasks: Task[] = [...exits]
+  const tasks: Task[] = [...exits, ...(premium ? [premium] : [])]
   if (monthEnd?.status === 'change') tasks.push({
     title: monthEndHeadline(monthEnd, cap), note: `截至 ${monthEnd.asOf} 收盘：${monthEnd.condition}${MID_MONTH_NOTE}`, to: '/invest/strategy', tone: 'info', kind: 'month-end',
   })

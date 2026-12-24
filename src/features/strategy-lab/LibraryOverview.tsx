@@ -13,9 +13,10 @@ import { overviewCopy } from './data/overview-copy'
 import { planUse, planUseText } from './data/plan-use'
 import LowvolBroadCard from './LowvolBroadCard'
 
-const labels = { use: '优先推荐', weak: '回测好，待验证', drop: '可疑，不推荐', verify: '继续验证' }
+const labels = { use: '成绩最好', weak: '成绩好，还没证实', drop: '靠不住，不要用', verify: '还在看' }
 const groups: Basket[] = ['use', 'weak', 'drop', 'verify']
-const featured = ['l098', 'l152', 'l092']
+/** 默认先看自己方案里在用的，按占比从大到小 */
+const IN_PLAN = ['l078', 'v22', 'l093', 'l152', 'l004']
 const pct = (v: number): string => v.toFixed(2).replace('-', '−') + '%'
 
 // 按原研究的基准名称缩写，保留全收益、ETF 和组合等口径差异。
@@ -51,22 +52,22 @@ function StrategyCard({ entry, onOpen, cn }: { entry: BasketEntry; cn: boolean; 
       {obj ? (
         <div className="lab-choice__results">
           <dl data-wide={Math.max(Math.abs(obj.cagr), Math.abs(obj.hold.cagr)) >= 100 || undefined}>
-            <div><dt>年化收益</dt><dd>{pct(obj.cagr)}<small aria-label={`${benchmark} ${pct(obj.hold.cagr)}`}>({pct(obj.hold.cagr)})</small></dd></div>
-            <div><dt>最大回撤</dt><dd>{pct(obj.mdd)}<small aria-label={`${benchmark} ${pct(obj.hold.mdd)}`}>({pct(obj.hold.mdd)})</small></dd></div>
+            <div><dt>平均每年赚</dt><dd>{pct(obj.cagr)}<small aria-label={`${benchmark} ${pct(obj.hold.cagr)}`}>({pct(obj.hold.cagr)})</small></dd></div>
+            <div><dt>最深跌过</dt><dd>{pct(obj.mdd)}<small aria-label={`${benchmark} ${pct(obj.hold.mdd)}`}>({pct(obj.hold.mdd)})</small></dd></div>
           </dl>
           {rank.id === 'l152' && (
-            <table className="lab-rebalance" aria-label="同一时期再平衡方案对比" data-testid="lab-rebalance">
-              <thead><tr><th scope="col">再平衡</th><th scope="col">年化收益</th><th scope="col">最大回撤</th></tr></thead>
+            <table className="lab-rebalance" aria-label="多久调一次，同一段时间对比" data-testid="lab-rebalance">
+              <thead><tr><th scope="col">多久调一次</th><th scope="col">平均每年赚</th><th scope="col">最深跌过</th></tr></thead>
               <tbody>
                 <tr><th scope="row">每年</th><td>{pct(balance.jan.ann)}</td><td>{pct(balance.jan.dd)}</td></tr>
                 <tr data-testid="lab-l155-semi"><th scope="row">每半年</th><td>{pct(balance.semi.ann)}</td><td>{pct(balance.semi.dd)}</td></tr>
-                <tr data-testid="lab-l156-band3"><th scope="row">半年＋3%阈值</th><td>{pct(threshold.close.ann)}</td><td>{pct(threshold.close.dd)}</td></tr>
+                <tr data-testid="lab-l156-band3"><th scope="row">半年，偏了 3 个点才调</th><td>{pct(threshold.close.ann)}</td><td>{pct(threshold.close.dd)}</td></tr>
               </tbody>
             </table>
           )}
-          <small>{obj.window.map(d => d.slice(0, 7)).join(' 至 ')} · 基准 {benchmark}</small>
+          <small>{obj.window.map(d => d.slice(0, 7)).join(' 至 ')} · 括号里是一直拿着{benchmark}</small>
         </div>
-      ) : <p className="lab-choice__results">暂无同口径年化和回撤</p>}
+      ) : <p className="lab-choice__results">还没有能直接比的成绩</p>}
       <p className="lab-choice__reason">{reason}</p>
       <p className="lab-choice__plan" data-in={planUse(rank.id).inPlan} data-testid={`lab-plan-${rank.id}`}>{planUseText(rank.id)}</p>
       <details className="lab-evaluation" data-testid={`evaluation-${rank.id}`} onToggle={event => {
@@ -77,7 +78,7 @@ function StrategyCard({ entry, onOpen, cn }: { entry: BasketEntry; cn: boolean; 
           summary.scrollIntoView?.({ block: 'start' })
         }
       }}>
-        <summary>回测详情</summary>
+        <summary>详细数字</summary>
         {obj && <p>对照 · {obj.hold.label}　年化 {pct(obj.hold.cagr)}，最大回撤 {pct(obj.hold.mdd)}。{entry.obj && worst2008Text(entry.obj)}</p>}
         {extra && <p>{extra.source} · {extra.note}</p>}
         {other && (
@@ -98,17 +99,17 @@ export default function LibraryOverview({ onOpen, onAll, onForward }: {
   onAll(): void
   onForward(): void
 }): JSX.Element {
-  const [filter, setFilter] = useState<Basket | 'featured' | 'all'>('featured')
+  const [filter, setFilter] = useState<Basket | 'plan' | 'all'>('plan')
   const [slot, setSlot] = useState<Slot | 'any'>('any')
   const entries = groups.flatMap(basketEntries).filter(e => slot === 'any' || e.rank.slot.includes(slot))
-  const shown = filter === 'featured'
-    ? featured.flatMap(id => entries.filter(e => e.rank.id === id))
+  const shown = filter === 'plan'
+    ? IN_PLAN.flatMap(id => entries.filter(e => e.rank.id === id))
     : entries.filter(e => filter === 'all' || e.basket === filter)
   return (
     <section className="lab-decisions" aria-label="策略精选" data-testid="lab-intro">
       <div className="lab-decisions__bar">
-        <div className="lab-chips" role="group" aria-label="按推荐结论筛选">
-          <button type="button" className="lab-chip" aria-pressed={filter === 'featured'} onClick={() => { setFilter('featured'); setSlot('any') }}>精选</button>
+        <div className="lab-chips" role="group" aria-label="按结论筛选">
+          <button type="button" className="lab-chip" aria-pressed={filter === 'plan'} onClick={() => { setFilter('plan'); setSlot('any') }}>在我的方案里 {IN_PLAN.length}</button>
           {groups.map(b => (
             <button key={b} type="button" className="lab-chip" aria-pressed={filter === b} data-testid={`lab-basket-${b}`} onClick={() => setFilter(b)}>
               {labels[b]} <span className="lab-chip__count">{entries.filter(e => e.basket === b).length}</span>
@@ -116,20 +117,20 @@ export default function LibraryOverview({ onOpen, onAll, onForward }: {
           ))}
           <button type="button" className="lab-chip" aria-pressed={filter === 'all'} onClick={() => setFilter('all')}>全部 {entries.length}</button>
         </div>
-        <select aria-label="按组合部分筛选" value={slot} onChange={e => {
+        <select aria-label="按市场筛选" value={slot} onChange={e => {
           setSlot(e.target.value as Slot | 'any')
-          if (filter === 'featured') setFilter('all')
+          if (filter === 'plan') setFilter('all')
         }}>
-          <option value="any">全部组合部分</option>
+          <option value="any">全部市场</option>
           {SLOT_ORDER.map(s => <option key={s} value={s}>{SLOT_LABEL[s]}</option>)}
         </select>
       </div>
       <ul className="lab-choices" aria-live="polite">
         {shown.map(entry => <StrategyCard key={entry.rank.id} entry={entry} cn={slot === 'cn'} onOpen={onOpen} />)}
       </ul>
-      {shown.length === 0 && <p role="status">该组合部分暂无匹配策略。 <button type="button" className="lab-textbtn" onClick={() => setFilter('all')}>查看本部分全部策略</button></p>}
+      {shown.length === 0 && <p role="status">这里没有符合的策略。 <button type="button" className="lab-textbtn" onClick={() => setFilter('all')}>看这个市场的全部策略</button></p>}
       <details className="lab-decisions__extra">
-        <summary>各市场排名与现行策略对比</summary>
+        <summary>每个市场成绩最好的是哪个</summary>
         <section className="lab-overview lab-picks" aria-labelledby="lab-picks-title" data-testid="lab-picks">
           <h2 id="lab-picks-title" className="lab-basket__title">各市场历史回测排名第一</h2>
           <p className="lab-overview__hint">每个部分取 A / B 档里排最前的一项：先比字母，同字母不带「−」的在前。排第一只说明历史回测好，不等于要买；最终方案怎么配写在每项下面，比例见<Link to="/invest/my-rules">我的策略</Link>。</p>
@@ -155,7 +156,7 @@ export default function LibraryOverview({ onOpen, onAll, onForward }: {
       </details>
       <footer>
         <button type="button" className="lab-textbtn" onClick={onAll}>全部研究 →</button>
-        <button type="button" className="lab-textbtn" onClick={onForward}>查看验证进度 →</button>
+        <button type="button" className="lab-textbtn" onClick={onForward}>哪天出结果 →</button>
       </footer>
     </section>
   )

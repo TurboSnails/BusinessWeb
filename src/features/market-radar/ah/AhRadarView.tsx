@@ -83,6 +83,11 @@ const stateTone: Record<string, string> = {
   底部候选: 'bottom', 右侧修复候选: 'positive', 趋势持有观察: 'positive', 震荡观察: 'neutral',
 }
 
+const PLAIN_STATE: Record<string, string> = {
+  趋势防守: '走势偏弱', 顶部风险候选: '可能快到顶了', 信号分歧: '有好有坏，看不清', 等待证据: '数据不够，先不下结论',
+  底部候选: '可能快到底了', 右侧修复候选: '可能开始回升', 趋势持有观察: '走势不错', 震荡观察: '没有明显方向',
+}
+
 export function IndexBlock({ view }: { view: AhIndexView }): JSX.Element {
   const [filter, setFilter] = useState<Signal | null>(null)
   const rows = view.rows.filter(row => !filter || row.signal === filter)
@@ -92,6 +97,7 @@ export function IndexBlock({ view }: { view: AhIndexView }): JSX.Element {
       <h2 id={`mr-ah-title-${view.market}`}>{view.label} · 六维读数</h2>
       <div className="mr-ah__summary" data-tone={stateTone[view.state]} data-testid="mr-ah-summary">
         <p className="mr-muted">{view.latest ? `证据最新至 ${view.latest}` : '尚无有效证据日期'}</p>
+        {PLAIN_STATE[view.state] && <p className="mr-ah__plain"><strong>{view.label}现在{PLAIN_STATE[view.state]}</strong>不用跟着它买卖：它能不能猜中涨跌，还没检验过。</p>}
         <h3 className="mr-ah__state" data-testid="mr-ah-state">观察状态：{view.state}</h3>
         <p className="mr-ah__state-rule">{view.stateRule}</p>
         <div className="mr-ah__counts" role="group" aria-label="按信号筛选维度">

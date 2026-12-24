@@ -10,6 +10,13 @@ export interface SiteUpdate {
 // 使用中文描述结果和使用方式，不从 Git 提交、构建或日常数据刷新自动生成。
 export const SITE_UPDATES: readonly SiteUpdate[] = [
   {
+    id: 'cheapest-sp500-fund-2026-12-24',
+    date: '2026-12-24',
+    title: '找到更便宜的标普 500 基金，降到能买时首页会提醒',
+    description: '方案里八成的钱在等标普 500 基金变便宜，以前只盯着两只，漏了三只。现在五只都盯：最便宜的是易方达标普 500 LOF（161125），多付约 4.9%，原来盯的两只要多付 9% 以上。降到 3% 以内，投资首页会直接提醒。旁边还写清了在哪里买、税差多少。「市场雷达」最上面先说热不热、要不要动。「复盘」页写清 8 件改进做到哪了。「研究中」先列自己方案里在用的五个策略，文字都换成了看得懂的话。策略比例、信号和持仓都没有改。',
+    href: '/invest/my-rules#ip-owner-plan-domestic-title',
+  },
+  {
     id: 'truce-and-chip-bill-news-2026-12-24',
     date: '2026-12-24',
     title: '中美休战延到明年 7 月、芯片法案可能被否决，都写进了题材页',
