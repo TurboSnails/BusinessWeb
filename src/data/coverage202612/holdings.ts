@@ -4,6 +4,7 @@
 import type { Company, CompanyScenario, Market } from '../companies'
 import { scenarioPriceText } from '../scenarioPrice.ts'
 import { priceStudy, type Study } from './model.ts'
+import { priorityRows } from './priority.ts'
 
 export const HOLDING_REVIEW_DATE = '2026-12-22'
 export const HOLDING_REPORT = 'research/holdings-refresh-2026-12-22/index.html'
@@ -445,7 +446,10 @@ const checkedOnly: Record<string, NonNullable<Company['evidenceReview']>> = {
 }
 
 export const holdingStudies = (market: Market): HoldingStudy[] => all.filter(s => s.key.startsWith(`${market}:`))
-export const holdingAnchor = (key: string): string => `${HOLDING_REPORT}#${key.replace(':', '-')}`
+/** 持仓公司，加上公司库里「优先关注」的五家（priority.ts）：套用方式相同 */
+const reviewed: HoldingStudy[] = [...all, ...priorityRows]
+export const reviewedStudies = (market: Market): HoldingStudy[] => reviewed.filter(s => s.key.startsWith(`${market}:`))
+export const holdingAnchor = (key: string): string => `${reviewed.find(s => s.key === key)?.report ?? HOLDING_REPORT}#${key.replace(':', '-')}`
 
 export const hasHoldingReview = (c: Company): boolean => c.researchReport === holdingAnchor(`${c.market}:${c.code}`)
 
@@ -459,6 +463,11 @@ const OLD_PERIOD: Record<string, string> = {
   'us:MRVL': '截至 2026-08-01',
   'ndx:RKLB': '截至 2026-06-30',
   'adr:TSM': '截至 2026-06-30',
+  'us:USB': '截至 2026-06-30',
+  'us:STT': '截至 2026-06-30',
+  'us:CB': '截至 2026-06-30',
+  'us:RMD': '截至 2026-06-30',
+  'us:GM': '截至 2026-06-30',
 }
 // 不留档的行：每天自动更新的行情与供应商行；三情景另有专行；成分与板块来源照旧单列
 const NOT_ARCHIVED = /^(?:价格锚点|行情核验时间|研究与模型状态|本轮供应商.*|Bear \/ Base \/ Bull|成分来源|板块来源|结论存档|情景假设存档|研究期别)$/
@@ -510,7 +519,7 @@ export function applyHoldingReview(company: Company): Company {
   if (hasHoldingReview(company)) return company
   const kept = checkedOnly[key]
   if (kept) return { ...company, researchReport: holdingAnchor(key), evidenceReview: kept }
-  const study = all.find(s => s.key === key)
+  const study = reviewed.find(s => s.key === key)
   if (!study) return company
   const { values, currency, fxNote, unit } = priceStudy(study)
   const { model } = study
@@ -531,7 +540,7 @@ export function applyHoldingReview(company: Company): Company {
     profile: study.profile, segments: study.segments, pros: study.pros, cons: study.cons, industry: study.industry,
     thesis: study.thesis, growth: study.growth, moat: study.moat, aiNote: study.aiNote, risk: study.risk, next: study.next,
     bullBear: study.bullBear, calendar: study.calendar, evidenceReview: study.check, scenarios,
-    asOf: `${HOLDING_REVIEW_DATE} ${first ? '首次研究' : '复核'}。${study.period}`,
+    asOf: `${study.reviewedAt} ${first ? '首次研究' : '复核'}。${study.period}`,
     researchReport: holdingAnchor(key), ...(company.researchReport ? { previousReport: company.researchReport } : {}),
     thesisSource: { title: study.sources[0].title, url: study.sources[0].url },
     metrics: [

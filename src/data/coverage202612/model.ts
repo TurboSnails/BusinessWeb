@@ -73,6 +73,6 @@ export async function loadStudies(market: Market): Promise<Map<string, Study>> {
   const rows: Study[] = market === 'hk' ? (await import('./hk.ts')).default
     : market === 'us' ? (await import('./us.ts')).default
     : market === 'cn' ? (await import('./cn.ts')).default : []
-  const { holdingStudies } = await import('./holdings.ts')
-  return new Map([...rows, ...holdingStudies(market)].map(s => [s.key, s]))
+  const { reviewedStudies } = await import('./holdings.ts')
+  return new Map([...rows, ...reviewedStudies(market)].map(s => [s.key, s]))
 }

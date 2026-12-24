@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { resolveMarket } from './companyCore'
+import { reviewedStudies } from './coverage202612/holdings'
 
 /** 通用十列：code|name|batch|rating|price|scen|ratio|thesis|risk|next */
 const PARSE_ROWS = /\bparse\(\s*'[^']+'\s*,\s*\w+\s*,\s*`([\s\S]*?)`\s*\)/g
@@ -55,13 +56,21 @@ describe('医疗第3批合并回归', () => {
       parseRows(core).filter(c => (BATCH3 as readonly string[]).includes(c[0])).map(c => [c[0], c]),
     )
     const { base } = await resolveMarket('us')
+    // 按最新财报复核过的公司，看多理由换成复核后的，不再等于原稿十列
+    const reviewed = new Map(reviewedStudies('us').map(s => [s.key, s]))
     for (const code of BATCH3) {
       const c = base.find(x => x.code === code)
       const cols = srcCols.get(code)!
+      const study = reviewed.get(`us:${code}`)
       expect(c, code).toBeTruthy()
-      expect(c!.thesis.join('；')).toBe(cols[7])
-      expect(c!.next.join('；')).toBe(cols[9])
-      expect(c!.moat?.some(m => /假设|证伪/.test(m)), `${code} o:`).toBe(true)
+      if (study) expect(c!.thesis, code).toEqual(study.thesis)
+      else {
+        expect(c!.thesis.join('；')).toBe(cols[7])
+        expect(c!.next.join('；')).toBe(cols[9])
+      }
+      // 可证伪条件：原稿写在护城河里，复核后写在「什么会推翻判断」
+      if (study) expect(c!.discipline?.invalid, `${code} 推翻条件`).toMatch(/\d/)
+      else expect(c!.moat?.some(m => /假设|证伪/.test(m)), `${code} o:`).toBe(true)
       const block = health.split(`@us:${code}`)[1]?.split('@us:')[0] ?? ''
       const ratio = block.match(/^ratio: 研究日价格 \$([\d.]+) 对 Base \$([\d.]+) \/ Bear \$([\d.]+).*$/m)
       expect(ratio, code).toBeTruthy()

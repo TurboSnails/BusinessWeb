@@ -141,7 +141,7 @@ export function applyCompanyMarketRefresh(company: Company, quote?: MarketRefres
       ? `估值初稿（未认证）；按本轮报价机械复算：基准 ${(100 * (basePrice / quote.price - 1)).toFixed(1)}% / 悲观下行 ${(100 * (1 - bearPrice / quote.price)).toFixed(1)}%，${((basePrice - quote.price) / (quote.price - bearPrice)).toFixed(2)}:1；2:1 研究门槛约 ${currency}${((basePrice + 2 * bearPrice) / 3).toFixed(2)}，未认证为买点，悲观价不是止损保证，本轮不认证可交易赔率。${stale}`
       : `估值初稿（未认证）；新价不满足 Bear < P < Base，赔率不适用，须重新核对盈利、股本与下行情景，本轮不认证可交易赔率。${stale}`
     // 持仓复核页在赔率不适用时也写出门槛，读者能看到差多远
-    if (!(bearPrice < quote.price && quote.price < basePrice) && company.researchReport?.startsWith('research/holdings-refresh-')) ratioNote += `2:1 研究门槛约 ${currency}${((basePrice + 2 * bearPrice) / 3).toFixed(2)}，未认证为买点。`
+    if (!(bearPrice < quote.price && quote.price < basePrice) && /^research\/(?:holdings|priority)-refresh-/.test(company.researchReport ?? '')) ratioNote += `2:1 研究门槛约 ${currency}${((basePrice + 2 * bearPrice) / 3).toFixed(2)}，未认证为买点。`
   }
   else if (bearPrice != null && basePrice != null) {
     ratioNote = bearPrice < quote.price && quote.price < basePrice
