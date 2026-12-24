@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { candidateIdentity } from '../candidates/identity'
 import { latestReports, outdatedReason, reportFreshness, researchDateOf } from './reportFreshness'
 import type { EarningsTrackFile } from '../research-hub/earningsTrack'
 import type { EarningsCalendar } from '../earnings/model'
@@ -52,6 +53,13 @@ describe('latestReports：只认已披露', () => {
     expect(latestReports(null, only([row]), TODAY).get('US.X')).toEqual({ date: '2026-10-28', period: null })
     expect(latestReports(track(event({})), only([row]), TODAY).get('US.X')?.date).toBe('2026-11-17')
     expect(latestReports(null, only([{ ...row, date: '2027-02-03' }]), TODAY).has('US.X')).toBe(false)
+  })
+  it('港股、A 股的官方披露日也算已披露，和别的来源取较新的一天', () => {
+    const cal = { ...calendar({ market: 'hk', code: '00700', date: '2027-03-17', result: null, history: [{ date: '2026-11-19', epsActual: 5 }] }),
+      officialReports: { hk: { '00762': '2026-10-29', '00700': '2026-11-18' }, cn: { '600519': '2026-10-30', '000001': '2027-03-20' } } } as unknown as EarningsCalendar
+    const m = latestReports(null, cal, TODAY)
+    const of = (market: string, code: string) => m.get(candidateIdentity({ market, code }))?.date
+    expect([of('hk', '00762'), of('hk', '00700'), of('cn', '600519'), of('cn', '000001')]).toEqual(['2026-10-29', '2026-11-19', '2026-10-30', undefined])
   })
 })
 

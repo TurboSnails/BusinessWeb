@@ -431,6 +431,8 @@ curl -fsS -H "Authorization: Bearer $CRON_SECRET" "https://business-web-black.ve
 
 **持仓公司的窗口外披露（`disclosed`，2026-12-22）**：窗口只到今天前 14 天，披露更早、下次财报又在 42 天之外的公司，以及披露后才入库的公司，在日历条目和财报追踪里都没有记录，公司页只能写「最近财报日未知」（GOOG、GOOGL、NTRA、CBRS）。每天采集时按 `ownerAllocation.json` 的持仓名单（同一发行人的另一类股份一起算）取 Yahoo 历史里最近一次有实际值的披露日，单独写进 `disclosed`；日历或追踪已有同样新的记录时不重复，取数失败时沿用上次且日期不倒退。只存日期，只供公司页和公司库判断研究是否早于财报，不进 `items` 与 `earnings-track.json`，所以不会出现在财报日程、每日决策页或预期对比里。换仓后想立刻补：`node scripts/earnings-calendar.mjs --refresh-disclosed`（只改这一段，不到一分钟）。
 
+**全部入库公司的最近业绩公布日（`officialReports`，2026-12-24）**：`{ hk, cn, us }`，每个是 `代码 → 日期`，只用来判断研究是不是写在最近一次财报以前，不进 `items` 和 `earnings-track.json`。港股取披露易「业绩公告」三个分类（全市场一次查完，平时看最近 35 天，第一次补 210 天；取不全就报错，不用半截名单）；A 股取东方财富预约披露表里最近两个报告期的实际披露日；美股只补日历和追踪都不知道、或知道的那次已过 100 天的公司，取证监会 8-K 第 2.02 项，对准最近一份 10-Q / 10-K，避开每月经营数据。外国公司交 6-K、没有分项，仍写「日期未知」。三个源各自独立，失败沿用上次，日期不倒退。`--refresh-disclosed` 也会更新这一段。代码：`scripts/lib/hkex-results.mjs`、`scripts/lib/sec-results.mjs`；测试：`scripts/official-reports.test.mjs`。
+
 ### 财报预期存档 earnings-track.json
 
 日历采集完成后运行 `node scripts/earnings-track.mjs` 追加记录，再运行 `node scripts/verify-earnings-track.mjs`。校验需要完整 Git 历史和 Node 24，逐条对照原始日历与上一版存档。采集或核验失败时不提交这批改动。

@@ -106,6 +106,8 @@ export interface EarningsCalendar {
   seasons: { cn?: { next: CnWindow | null; rule: string }; hk?: { rule: string } }
   items: EarningsItem[]
   disclosed?: DisclosedReport[]
+  /** 入库公司最近一次业绩公布日：{ 代码: 日期 }。港股（披露易）、A 股（东方财富）是全部；美股（证监会）只补别处不知道的 */
+  officialReports?: { hk?: Record<string, string>; cn?: Record<string, string>; us?: Record<string, string> }
   cnNotices: CnNotice[]
 }
 

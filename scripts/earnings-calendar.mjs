@@ -9,13 +9,16 @@
 //                近几季 EPS 实际 vs 预期、季度营收。经 scripts/earnings-calendar-yf.py（yfinance）采集。
 //   hkex         港交所披露易「董事会会议通告」综合表（英文版，只列今天及以后的会议日；业绩通常于会议当日或次日公布）。
 //   cnAppoint    东方财富数据中心 RPT_PUBLIC_BS_APPOIN：沪深交易所定期报告预约披露时间（含变更与实际披露日）。
+//   hkexResults  港交所披露易业绩公告（全年 / 中期 / 季度）的公告日，全市场一次查完。只进 officialReports。
+//   secResults   美国证监会 8-K 第 2.02 项的提交日，只查别处不知道最近财报日的美股。只进 officialReports。
+//   cnDisclosed  同 cnAppoint 的表，只取最近两个报告期的实际披露日。只进 officialReports。
 //   cnForecast   东方财富 RPT_PUBLIC_OP_NEWPREDICT：业绩预告。
 //   cnExpress    东方财富 RPT_FCI_PERFORMANCEE：业绩快报。
 //   cnReport     东方财富 RPT_LICO_FN_CPD：已披露定期报告的每股收益、营收与同比。
 //   cnConsensus  东方财富 RPT_WEB_RESPREDICT：机构盈利预测（只有年度 EPS；季报没有一致预期，页面写明）。
 //
 // 用法：node scripts/earnings-calendar.mjs [--today YYYY-MM-DD] [--yf-json 已有的 yfinance 输出] [--skip-yahoo]
-//   --refresh-disclosed 只补「窗口外最近一次披露」（disclosed），其余内容原样保留。
+//   --refresh-disclosed 只补「窗口外最近一次披露」（disclosed：持仓公司；officialReports：全部港股、A 股和缺日期的美股的官方披露日），其余内容原样保留。
 //   EARNINGS_YF_CMD 可覆盖 yfinance 采集命令（默认 uv run --python 3.12 --with yfinance==1.8.0 python scripts/earnings-calendar-yf.py）。
 import { readFile, writeFile, mkdtemp, rm } from 'node:fs/promises'
 import { spawn } from 'node:child_process'
@@ -25,6 +28,9 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { writeJsonIfChanged } from './lib/json-io.mjs'
 import { datasetPayload } from './lib/dataset-envelope.mjs'
 import { envelopeFor } from './lib/dataset-specs.mjs'
+import { fetchHkexResults } from './lib/hkex-results.mjs'
+import { fetchJson, fetchText } from './lib/http.mjs'
+import { fetchSecResults } from './lib/sec-results.mjs'
 import { legacyUsCode, toYahooSymbol } from './lib/security-id.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -34,6 +40,8 @@ const DATASET = 'earnings-calendar.json'
 /** 作者持仓名单：换仓只改这一份，下面的 disclosed 自动跟着变 */
 const HOLDINGS_FILE = join(ROOT, 'src/features/investment-plan/ownerAllocation.json')
 const TRACK_FILE = join(ROOT, 'public/data/earnings-track.json')
+/** 美股代码 → 证监会公司编号（scripts/fetch-sec-tickers.mjs 手动更新） */
+const SEC_TICKERS = join(ROOT, 'data-raw/sec-tickers/company-tickers-exchange.json')
 const YF_SCRIPT = join(ROOT, 'scripts/earnings-calendar-yf.py')
 const MARKETS = ['us', 'ndx', 'adr', 'hk', 'cn']
 export const PAST_DAYS = 14
@@ -51,12 +59,17 @@ const UA = 'Mozilla/5.0 (compatible; personal-research-notebook)'
 export const URLS = {
   yahoo: 'https://finance.yahoo.com/calendar/earnings',
   hkex: 'https://www3.hkexnews.hk/reports/bmn/ebmn.htm',
+  hkexResults: 'https://www1.hkexnews.hk/search/titlesearch.xhtml',
+  secResults: 'https://www.sec.gov/search-filings',
   eastmoney: 'https://datacenter-web.eastmoney.com/api/data/v1/get',
 }
 export const SOURCE_LABEL = {
   yahoo: 'Yahoo Finance（yfinance）',
   hkex: '港交所披露易·董事会会议通告',
+  hkexResults: '港交所披露易·业绩公告',
+  secResults: '美国证监会·业绩公告（8-K）',
   cnAppoint: '东方财富·定期报告预约披露',
+  cnDisclosed: '东方财富·定期报告实际披露',
   cnForecast: '东方财富·业绩预告',
   cnExpress: '东方财富·业绩快报',
   cnReport: '东方财富·业绩报表',
@@ -455,6 +468,20 @@ export function followedCompanies(library, groups) {
   return [...new Set(codes)].map(code => US_MARKETS.map(m => library.get(keyOf(m, code))).find(Boolean)).filter(Boolean)
 }
 
+/** 同一只美股可能记在 us / ndx / adr 任一名单（指数调整后会换），按代码认 */
+const idOf = (market, code) => keyOf(US_MARKETS.includes(market) ? 'us' : market, code)
+/** 日历（含历史）和财报追踪里已经知道的最近披露日 */
+function knownReportDays(items, trackEvents) {
+  const known = new Map()
+  const note = (market, code, day) => { const k = idOf(market, code); if (day && !(known.get(k) >= day)) known.set(k, day) }
+  for (const i of items ?? []) {
+    if (i.result) note(i.market, i.code, i.date)
+    for (const h of i.history ?? []) if (h.epsActual !== null) note(i.market, i.code, h.date)
+  }
+  for (const e of trackEvents ?? []) if (e.result) note(e.market, e.code, e.date)
+  return known
+}
+
 /**
  * 日历只收今天前 14 天到后 42 天。披露早于窗口、下次又还远的公司（或披露后才入库的公司）在 items 和财报追踪里都没有记录，
  * 页面就不知道最近财报是哪天。这里给持仓公司补一条「最近一次已披露」，取 Yahoo 历史里有实际 EPS 的最近一天。
@@ -463,15 +490,7 @@ export function followedCompanies(library, groups) {
  * items（含其历史）或财报追踪已有同样新的披露时不重复；Yahoo 这次没取到时沿用上次，日期不倒退。
  */
 export function disclosedRecords({ followed, items, previous, tickers, trackEvents, today, asOf }) {
-  // 同一只美股可能记在 us / ndx / adr 任一名单（指数调整后会换），按代码认
-  const idOf = (market, code) => keyOf(US_MARKETS.includes(market) ? 'us' : market, code)
-  const known = new Map()
-  const note = (market, code, day) => { const k = idOf(market, code); if (day && !(known.get(k) >= day)) known.set(k, day) }
-  for (const i of items ?? []) {
-    if (i.result) note(i.market, i.code, i.date)
-    for (const h of i.history ?? []) if (h.epsActual !== null) note(i.market, i.code, h.date)
-  }
-  for (const e of trackEvents ?? []) if (e.result) note(e.market, e.code, e.date)
+  const known = knownReportDays(items, trackEvents)
   const before = new Map((previous ?? []).map(p => [idOf(p.market, p.code), p]))
   const out = []
   for (const c of followed) {
@@ -486,6 +505,60 @@ export function disclosedRecords({ followed, items, previous, tickers, trackEven
     out.push(rec)
   }
   return out.sort((a, b) => a.date.localeCompare(b.date) || a.market.localeCompare(b.market) || a.code.localeCompare(b.code))
+}
+
+/**
+ * 港股、A 股全部入库公司「最近一次业绩公布日」（officialReports.{hk,cn} = { 代码: 日期 }；us 只补别处不知道的）：官方公告日，只存日期。
+ * 日历的 items 只管前后几周，这里管「研究是不是写在最近一次财报之前」。日期不倒退；这次没查到的沿用上次。
+ * @param {{ code: string, date: string }[]} rows
+ */
+export function latestReportDays({ codes, rows, previous, today }) {
+  const latest = new Map(Object.entries(previous ?? {}))
+  for (const r of rows) if (r.date <= today && !(latest.get(r.code) >= r.date)) latest.set(r.code, r.date)
+  return Object.fromEntries([...codes].sort().filter(c => latest.has(c)).map(c => [c, latest.get(c)]))
+}
+
+/** 今天以前最近两个法定报告期：年报与一季报可能同时在披露，两期都查 */
+export function cnDisclosedPeriods(today) {
+  const out = []
+  for (let y = Number(today.slice(0, 4)); out.length < 2; y--) for (const md of ['12-31', '09-30', '06-30', '03-31']) {
+    const end = `${y}-${md}`
+    if (end < today && out.length < 2) out.push(end)
+  }
+  return out
+}
+
+/** 这两张表只在这里用，偶尔慢：超时放宽，失败重试两次 */
+const patientText = (url, { headers = {} } = {}) => fetchText(url, { headers: { 'User-Agent': UA, ...headers }, timeoutMs: 45_000 })
+
+async function fetchOfficialReports({ library, items, trackEvents, previous, today, ok, fail }) {
+  const codes = market => [...library.values()].filter(c => c.market === market).map(c => c.code)
+  const out = { hk: previous?.hk ?? {}, cn: previous?.cn ?? {}, us: previous?.us ?? {} }
+  try {
+    // 美股大多已有日期；只补别处不知道、或知道的那次已过一季的
+    const known = knownReportDays(items, trackEvents), { tickers } = JSON.parse(await readFile(SEC_TICKERS, 'utf8'))
+    const missing = [...new Set(US_MARKETS.flatMap(codes))].filter(code => !(known.get(idOf('us', code)) >= addDays(today, -100)) && tickers[code])
+    const { rows, failed } = await fetchSecResults({ companies: missing.map(code => ({ code, cik: tickers[code].cik })), today, fetchJson, sleep })
+    out.us = latestReportDays({ codes: missing, rows, previous: out.us, today })
+    ok('secResults', { rows: rows.length, ...(failed ? { failed } : {}) })
+  } catch (e) { fail('secResults', e) }
+  try {
+    // 第一次把过去七个月补齐（港股最少半年一报），以后只看最近五周
+    const rows = await fetchHkexResults({ from: addDays(today, previous?.hk ? -35 : -210), to: today, fetchText: patientText })
+    out.hk = latestReportDays({ codes: codes('hk'), rows, previous: out.hk, today })
+    ok('hkexResults', { rows: rows.length })
+  } catch (e) { fail('hkexResults', e) }
+  try {
+    const rows = []
+    for (const end of cnDisclosedPeriods(today)) {
+      const page = await eastmoneyByCodes({ reportName: 'RPT_PUBLIC_BS_APPOIN', columns: 'SECURITY_CODE,ACTUAL_PUBLISH_DATE', filter: `(REPORT_DATE='${end}')`, fetchText: patientText }, codes('cn'))
+      rows.push(...page.map(r => ({ code: String(r.SECURITY_CODE), date: cnAppointDate(r).actual })).filter(r => r.date))
+    }
+    if (!rows.length) throw new Error('A 股实际披露日为空')
+    out.cn = latestReportDays({ codes: codes('cn'), rows, previous: out.cn, today })
+    ok('cnDisclosed', { rows: rows.length })
+  } catch (e) { fail('cnDisclosed', e) }
+  return out
 }
 const readTrackEvents = async () => { try { return JSON.parse(await readFile(TRACK_FILE, 'utf8')).events ?? [] } catch { return [] } }
 
@@ -609,6 +682,8 @@ export async function main(argv = process.argv.slice(2)) {
     console.warn(`[earnings] ${SOURCE_LABEL[id]} 失败：${errText(e)}`)
   }
 
+  const sourceRows = ids => Object.fromEntries(ids.map(id => [id, { label: SOURCE_LABEL[id], url: URLS[id] ?? URLS.eastmoney, ...(sources[id] ?? (prev?.sources?.[id] ? { ...prev.sources[id], skipped: true } : { ok: null, fetchedAt: null, error: '本次未运行（窗口内没有需要该源的条目）' })) }]))
+
   const { map: library, lynch } = await loadLibrary()
   const research = c => researchSummary(c, lynchOf(lynch, c))
   if (args.refreshResearch) {
@@ -626,8 +701,10 @@ export async function main(argv = process.argv.slice(2)) {
     if (!prev) throw new Error('没有已有的 earnings-calendar.json')
     const yf = args.yfJson ? JSON.parse(await readFile(resolve(args.yfJson), 'utf8')) : await runYahoo({ start: window.start, end: window.end, us: [], hk: [], deep: followedSymbols })
     const disclosed = disclosedRecords({ followed, items: prevItems, previous: prev.disclosed, tickers: yf.tickers, trackEvents, today, asOf: yf.fetchedAt ? zoned(yf.fetchedAt, 'Asia/Shanghai').day : today })
-    const out = { ...prev, disclosed }
-    console.log(`[earnings] 窗口外最近披露 ${disclosed.map(d => `${d.code} ${d.date}`).join('、') || '无'}：${writeJsonIfChanged(outFile, envelopeFor(DATASET, out)) ? '已写入' : '内容未变'}`)
+    // --yf-json 用于离线重跑，不联网
+    const official = args.yfJson ? null : await fetchOfficialReports({ library, items: prevItems, trackEvents, previous: prev.officialReports, today, ok, fail })
+    const out = { ...prev, disclosed, ...(official ? { sources: { ...prev.sources, ...sourceRows(['hkexResults', 'cnDisclosed', 'secResults']) }, officialReports: official } : {}) }
+    console.log(`[earnings] 窗口外最近披露 ${disclosed.map(d => `${d.code} ${d.date}`).join('、') || '无'}${official ? `；官方披露日 港股 ${Object.keys(official.hk).length} 家、A 股 ${Object.keys(official.cn).length} 家、美股补 ${Object.keys(official.us).length} 家` : ''}：${writeJsonIfChanged(outFile, envelopeFor(DATASET, out)) ? '已写入' : '内容未变'}`)
     return out
   }
   const base = c => ({ market: c.market, code: c.code, name: c.name })
@@ -801,19 +878,21 @@ export async function main(argv = process.argv.slice(2)) {
   const failed = new Set(Object.entries(sources).filter(([, s]) => !s.ok).map(([id]) => id))
   if (args.skipYahoo && !args.yfJson) failed.add('yahoo')
   const merged = sortItems(carryForward(items, prevItems, failed, window))
+  const officialReports = await fetchOfficialReports({ library, items: merged, trackEvents, previous: prev?.officialReports, today, ok, fail })
   const next = nextCnWindow(today)
   const out = {
     schemaVersion: 1,
     generatedAt: nowIso,
     today,
     window,
-    sources: Object.fromEntries(Object.keys(SOURCE_LABEL).map(id => [id, { label: SOURCE_LABEL[id], url: id === 'yahoo' ? URLS.yahoo : id === 'hkex' ? URLS.hkex : URLS.eastmoney, ...(sources[id] ?? (prev?.sources?.[id] ? { ...prev.sources[id], skipped: true } : { ok: null, fetchedAt: null, error: '本次未运行（窗口内没有需要该源的条目）' })) }])),
+    sources: sourceRows(Object.keys(SOURCE_LABEL)),
     seasons: {
       cn: { next: next ?? null, rule: '沪深定期报告法定披露期：年报次年 1–4 月、一季报 4 月、半年报 7–8 月、三季报 10 月；预约披露表通常在窗口开始前数周发布。' },
       hk: { rule: '港股主板：全年业绩须在财年结束后 3 个月内、中期业绩在半年结束后 2 个月内公布（12 月年结公司对应 3 月底与 8 月底）；披露易只列已通告的董事会会议。' },
     },
     items: merged,
     disclosed: disclosedRecords({ followed, items: merged, previous: prev?.disclosed, tickers: yf?.tickers, trackEvents, today, asOf: yahooAsOf }),
+    officialReports,
     cnNotices: notices,
   }
   // 加统一外壳（规则见 scripts/lib/dataset-specs/us.mjs）；除时间戳外没变不写
