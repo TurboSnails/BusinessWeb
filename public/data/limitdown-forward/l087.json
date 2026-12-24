@@ -4,31 +4,31 @@
     {
       "id": "eastmoney-push2-clist",
       "url": "https://push2.eastmoney.com/api/qt/clist/get",
-      "fetchedAt": "2026-12-23T15:11:02.931Z"
+      "fetchedAt": "2026-12-24T15:06:15.851Z"
     },
     {
       "id": "eastmoney-push2ex-dtpool",
       "url": "https://push2ex.eastmoney.com/getTopicDTPool",
-      "fetchedAt": "2026-12-23T15:11:02.931Z"
+      "fetchedAt": "2026-12-24T15:06:15.851Z"
     },
     {
       "id": "eastmoney-push2his-kline",
       "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get",
-      "fetchedAt": "2026-12-23T15:11:02.931Z"
+      "fetchedAt": "2026-12-24T15:06:15.851Z"
     },
     {
       "id": "csindex-H00300",
       "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf",
-      "fetchedAt": "2026-12-23T15:11:02.931Z"
+      "fetchedAt": "2026-12-24T15:06:15.851Z"
     },
     {
       "id": "sina-hq-node",
       "url": "https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/Market_Center.getHQNodeData",
-      "fetchedAt": "2026-12-23T15:11:02.931Z"
+      "fetchedAt": "2026-12-24T15:06:15.851Z"
     }
   ],
-  "asOf": "2026-12-23",
-  "generatedAt": "2026-12-23T15:11:02.931Z",
+  "asOf": "2026-12-24",
+  "generatedAt": "2026-12-24T15:06:15.851Z",
   "frequency": "daily",
   "expectedLagDays": 3,
   "calendar": "cn",
@@ -186,6 +186,14 @@
       5359,
       0,
       24
+    ],
+    [
+      "2026-12-24",
+      0.002799,
+      15,
+      5359,
+      0,
+      14
     ]
   ],
   "missing": [
@@ -260,6 +268,10 @@
     [
       "2026-12-23",
       5928.25
+    ],
+    [
+      "2026-12-24",
+      5928.32
     ]
   ],
   "readingSources": {
@@ -274,35 +286,36 @@
     "2026-12-18": "sina",
     "2026-12-21": "sina",
     "2026-12-22": "sina",
-    "2026-12-23": "sina"
+    "2026-12-23": "sina",
+    "2026-12-24": "sina"
   },
   "readingSourcesNote": "未列出的日期，读数来自东财全市场快照；sina = 当天东财快照取不到，改用新浪全市场快照（规则、样本口径不变，见 CLARIFY-4）",
   "latest": [
-    "2026-12-23",
-    0.004478,
-    24,
+    "2026-12-24",
+    0.002799,
+    15,
     5359,
     0,
-    24
+    14
   ],
   "state": {
-    "asOf": "2026-12-23",
+    "asOf": "2026-12-24",
     "exposureNext": 1,
     "exposureAfter": 1,
     "lastTrigger": null,
     "halfDaysLeft": 0
   },
   "summary": {
-    "through": "2026-12-23",
-    "days": 16,
-    "strategyAnnual": -0.439112,
-    "holdAnnual": -0.439112,
-    "constantAnnual": -0.439112,
+    "through": "2026-12-24",
+    "days": 17,
+    "strategyAnnual": -0.419604,
+    "holdAnnual": -0.419604,
+    "constantAnnual": -0.419604,
     "avgExposure": 1,
     "strategyMaxDrawdown": -0.036048,
     "holdMaxDrawdown": -0.036048,
-    "strategyTotal": -0.036048,
-    "holdTotal": -0.036048,
+    "strategyTotal": -0.036036,
+    "holdTotal": -0.036036,
     "from": "2026-12-01",
     "closedEvents": 0
   },
@@ -413,6 +426,12 @@
       1,
       -0.0068369224,
       -0.0068369224
+    ],
+    [
+      "2026-12-24",
+      1,
+      0.0000118079,
+      0.0000118079
     ]
   ]
 }
