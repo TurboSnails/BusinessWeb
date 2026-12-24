@@ -103,6 +103,21 @@ describe('投资分析流程页', () => {
     expect(container.querySelectorAll('.pb-papers > li')).toHaveLength(PAPERS.filter(p => p.stages.includes(6)).length)
   })
 
+  it('先说结论；七块默认收起、各有一句大白话；锚点指到某一步时打开外层和那一步', () => {
+    const first = render(<MemoryRouter><Playbook /></MemoryRouter>)
+    const use = STRATEGIES.filter(s => s.tier === 'use').length
+    expect(screen.getByTestId('pb-plain').textContent).toContain(`${use} 种`)
+    const folds = [...document.querySelectorAll<HTMLDetailsElement>('section.pf-wrap > details')]
+    expect(folds).toHaveLength(7)
+    expect(folds.some(d => d.open)).toBe(false)
+    for (const d of folds) expect(d.querySelector('.pf-plain')!.textContent).toMatch(/。$/)
+    first.unmount()
+    render(<MemoryRouter initialEntries={['/invest/playbook#pb-stage-4']}><Playbook /></MemoryRouter>)
+    expect(document.querySelector<HTMLDetailsElement>('#pb-stages > details')!.open).toBe(true)
+    expect((document.getElementById('pb-stage-4') as HTMLDetailsElement).open).toBe(true)
+    expect(document.querySelector<HTMLDetailsElement>('#pb-gates > details')!.open).toBe(false)
+  })
+
   it('每条策略都显示有用、失效、数字和可靠度', () => {
     render(<MemoryRouter><StrategyMap /></MemoryRouter>)
     expect(screen.getAllByText('可靠度')).toHaveLength(STRATEGIES.length)

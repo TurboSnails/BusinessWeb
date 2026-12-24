@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { useOverflowFade } from '../../hooks/useOverflowFade'
-import { openFold } from './OverviewFold'
+import { openFold } from '../../components/PlainFold'
 
 const LINKS = [
   { id: 'mm-now', label: '现在的位置' },

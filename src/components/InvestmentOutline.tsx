@@ -64,7 +64,8 @@ export default function InvestmentOutline({ label, items, hideSingleChild = true
         if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
         // 同一个锚点再次点击不会触发 hashchange，定位前先展开目标。
         const target = document.getElementById(item.id)
-        if (target instanceof HTMLDetailsElement) target.open = true
+        const fold = target instanceof HTMLDetailsElement ? target : target?.querySelector<HTMLDetailsElement>(':scope > details[data-outline-open]')
+        if (fold) fold.open = true
       }}
       className={`invest-outline__link${on ? ' is-active' : ''}`}
       aria-current={on ? 'location' : undefined}

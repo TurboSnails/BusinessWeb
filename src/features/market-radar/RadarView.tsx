@@ -1,4 +1,5 @@
 import React from 'react'
+import { openAround, openFold } from '../../components/PlainFold'
 import { LoadError } from '../../components/ui'
 import AnchorNav from './AnchorNav'
 import BacktestPanel from './BacktestPanel'
@@ -44,6 +45,7 @@ function RadarReady({ data }: { data: import('./types').RadarFile }): JSX.Elemen
   function openIndicator(id: string) {
     if (view.expandedId === id) {
       const row = document.getElementById(`mr-ind-${id}`)
+      openAround(row)
       row?.scrollIntoView?.({ block: 'start' })
       row?.querySelector('button')?.focus({ preventScroll: true })
     } else setExpandedId(id)
@@ -51,6 +53,7 @@ function RadarReady({ data }: { data: import('./types').RadarFile }): JSX.Elemen
 
   function inspect(dim: import('./types').RadarDimensionId | null, focus?: RadarFocus) {
     view.inspect(dim, focus)
+    openFold('mr-indicators')
     window.requestAnimationFrame(() => {
       document.getElementById('mr-indicators')?.scrollIntoView?.({ block: 'start' })
     })

@@ -81,18 +81,6 @@
   border-top: 1px solid var(--border-subtle);
 }
 
-/* 收起来的块：标题 + 一句大白话，点开看数字 */
-section.mm-foldwrap { min-width: 0; margin: 0; padding: 0; border-top: 1px solid var(--border-subtle); }
-section.mm-foldwrap + :not(.mm-foldwrap) { border-top: 1px solid var(--border-subtle); padding-top: 20px; }
-.mm-fold__summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; padding: 14px 0; cursor: pointer; list-style: none; }
-.mm-fold__summary::-webkit-details-marker { display: none; }
-.mm-foldwrap .mm-fold__summary h2 { grid-column: 1; margin: 0; font-size: 1.1rem; }
-.mm-fold__plain { grid-column: 1; color: var(--text-secondary); font-size: 0.95rem; line-height: 1.6; }
-.mm-fold__icon { grid-column: 2; grid-row: 1 / span 2; color: var(--text-tertiary); transition: transform 0.2s ease; }
-.mm-fold[open] > .mm-fold__summary .mm-fold__icon { transform: rotate(180deg); }
-.mm-fold__body { padding: 4px 0 24px; }
-@media (prefers-reduced-motion: reduce) { .mm-fold__icon { transition: none; } }
-
 .mm-overview__masters h2,
 .mm-overview__track h2,
 .mm-overview__compare h2 {

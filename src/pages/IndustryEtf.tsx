@@ -1,12 +1,13 @@
 import InvestmentOutline from '../components/InvestmentOutline'
 import React, { useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { SearchX } from 'lucide-react'
+import { ChevronDown, SearchX } from 'lucide-react'
 import { PageTitle } from '../components/ui/PageTabs'
 import { EmptyState, Page } from '../components/ui'
 import { ETF_TECHNICAL_FILE, useEtfTechnicalState } from '../data/etfTechnical'
 import { INDUSTRY_GROUPS, TOTAL_ETF_COUNT } from '../data/industryEtf'
 import '../styles/etf-notes.css'
+import { useMediaQuery } from '../features/master-holdings/useLayout'
 import CrossBorderPremium from '../features/etf-list/CrossBorderPremium'
 import { premiumList, usePremiumFile } from '../features/etf-list/premium'
 import EtfListTable from '../features/etf-list/EtfListTable'
@@ -45,20 +46,30 @@ const SECTION_OPTIONS: SectionOption[] = [
 const groupToSection = (name: string): string =>
   name === '宽基' ? SECTION_BROAD.id : INDUSTRY_GROUPS.find(g => g.name === name)?.id ?? 'all'
 
-function ListSection({ def, views, premiums, sort, onSort, asOf }: {
-  def: SectionDef; views: EtfView[]; premiums: ReadonlyMap<string, number>; sort: SortState; onSort(key: SortKey): void; asOf: string | null
+/** 「2 只往上，8 只没方向，6 只往下」；不判断走势的（货币 ETF）不数 */
+const trendMix = (views: EtfView[]): string =>
+  ([['up', '往上'], ['sideways', '没方向'], ['down', '往下']] as const)
+    .map(([status, word]) => [views.filter(v => v.trend.status === status).length, word] as const)
+    .filter(([n]) => n > 0).map(([n, word]) => `${n} 只${word}`).join('，')
+
+/** open：手机上默认收起，只看标题和走势汇总；筛选、排序过就全部打开。换状态靠外层 key 重建，中间手动开合不受影响 */
+function ListSection({ def, views, premiums, sort, onSort, asOf, open }: {
+  def: SectionDef; views: EtfView[]; premiums: ReadonlyMap<string, number>; sort: SortState; onSort(key: SortKey): void; asOf: string | null; open: boolean
 }): JSX.Element {
   const Heading = def.level === 2 ? 'h2' : 'h3'
+  const mix = trendMix(views)
   return (
     <section id={def.id} className="industry-group-section" aria-labelledby={`${def.id}-title`}>
-      <div className="industry-group-card">
-        <div className="industry-group-header">
+      <details className="industry-group-card" open={open} data-outline-open="">
+        <summary className="summary-plain industry-group-header">
           <Heading id={`${def.id}-title`} className="industry-group-title">{def.title}</Heading>
           <span className="industry-group-count">{views.length} 只</span>
-        </div>
+          <ChevronDown className="industry-group-chevron" size={18} aria-hidden="true" />
+          {mix && <span className="industry-group-mix">{mix}</span>}
+        </summary>
         <EtfListTable label={def.title} views={views} premiums={premiums} sort={sort} onSort={onSort} asOf={asOf} profileLabel={def.profileLabel} />
         {def.note && <p className="etf-other-note etf-section-note">{def.note}</p>}
-      </div>
+      </details>
     </section>
   )
 }
@@ -70,6 +81,9 @@ export default function IndustryEtf(): JSX.Element {
   const [filters, setFilters] = useState<EtfFilters>(DEFAULT_FILTERS)
   const [sort, setSort] = useState<SortState>(null)
   const listRef = useRef<HTMLDivElement>(null)
+  const phone = useMediaQuery('(max-width: 767px)')
+  const touched = sort !== null || filters.q !== '' || filters.section !== 'all' || filters.trend !== 'all'
+  const open = touched || !phone
 
   const views = useMemo(() => joinTech(ROWS, tech), [tech])
   const summary = useMemo(() => summarize(views), [views])
@@ -134,7 +148,7 @@ export default function IndustryEtf(): JSX.Element {
 
       {TOP_SECTIONS.map(def => {
         const rows = bySection(def.id)
-        return rows.length > 0 ? <ListSection key={def.id} def={def} views={rows} premiums={premiums} sort={sort} onSort={onHeaderSort} asOf={summary.asOf} /> : null
+        return rows.length > 0 ? <ListSection key={`${def.id}${open}`} open={open} def={def} views={rows} premiums={premiums} sort={sort} onSort={onHeaderSort} asOf={summary.asOf} /> : null
       })}
 
       {groupViews.length > 0 && (
@@ -147,29 +161,31 @@ export default function IndustryEtf(): JSX.Element {
                 : `显示 ${groupViews.length} 个行业组 · ${industryShown} / ${TOTAL_ETF_COUNT} 只 ETF`}
             </span>
           </div>
-          <p className="etf-other-note etf-section-note">
-            权重日期与行情日期分开标注。前十分组按主要业务归类，可能只覆盖部分成分。指数分组占指数总权重，基金分组占基金净值。计算依据见各只基金的研究笔记。
-          </p>
           {groupViews.map(({ def, rows }) => (
-            <ListSection key={def.id} def={def} views={rows} premiums={premiums} sort={sort} onSort={onHeaderSort} asOf={summary.asOf} />
+            <ListSection key={`${def.id}${open}`} open={open} def={def} views={rows} premiums={premiums} sort={sort} onSort={onHeaderSort} asOf={summary.asOf} />
           ))}
         </section>
       )}
 
       <section id="etf-method" className="industry-group-section" aria-labelledby="etf-method-title">
-        <div className="industry-group-card etf-method">
-          <h2 id="etf-method-title" className="industry-group-title">指标依据</h2>
+        <details key={`method${phone}`} className="industry-group-card etf-method" open={!phone} data-outline-open="">
+          <summary className="summary-plain industry-group-header">
+            <h2 id="etf-method-title" className="industry-group-title">指标依据</h2>
+            <ChevronDown className="industry-group-chevron industry-group-chevron--end" size={18} aria-hidden="true" />
+            <span className="industry-group-mix">「往上」「往下」是怎么算出来的，数字从哪来</span>
+          </summary>
           <ul>
             <li><strong>走势标签</strong>：周线均线多头且日线不是空头为「上升趋势」；周线均线空头且日线不是多头为「下降趋势」；其余为「震荡」。日线与周线方向不一致时，另标「短期转强 / 转弱 / 回调 / 反弹」。货币 ETF 不判断。</li>
             <li><strong>均线</strong>：收盘价 &gt; MA5 &gt; MA10 &gt; MA20 为多头，反之为空头，其余为震荡；K 线不足 20 根不判断。</li>
             <li><strong>MACD</strong>：DIF = EMA12 − EMA26，DEA = EMA9(DIF)，柱 = 2 × (DIF − DEA)；DIF 在 DEA 之上为偏多，之下为偏空。</li>
             <li><strong>RSI</strong>：Wilder 14 周期；≥70 超买，≤30 超卖。债基净值走势平滑，RSI 常年偏高，参考价值有限。</li>
             <li><strong>周线、月线</strong>：由日线聚合，周线按周五收盘完成，月线本月未结束时随行情变化，悬停标签可看是否已完成。</li>
+            <li><strong>行业 ETF 的权重分布</strong>：权重日期与行情日期分开标注。前十分组按主要业务归类，可能只覆盖部分成分。指数分组占指数总权重，基金分组占基金净值。计算依据见各只基金的研究笔记。</li>
             <li><strong>近 20 日</strong>：最近 20 个交易日的收盘价涨跌幅；板块平均为该组 ETF 的简单平均。</li>
             <li><strong>数据来源</strong>：ETF 为腾讯行情前复权日线（无复权数据时用不复权）；场外债基为天天基金披露净值，按实际披露日计算，不用估算净值。</li>
           </ul>
           <p className="etf-other-note">技术指标只描述价格走势，不判断估值高低，也不构成投资建议。<a href={`${import.meta.env.BASE_URL}data/${ETF_TECHNICAL_FILE}`} target="_blank" rel="noopener noreferrer">查看行情复算数据 ↗</a></p>
-        </div>
+        </details>
       </section>
     </Page>
   )

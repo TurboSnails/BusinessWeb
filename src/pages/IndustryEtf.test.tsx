@@ -14,6 +14,17 @@ const mainRows = (root?: HTMLElement) =>
     .filter(r => r.closest('table')?.classList.contains('etf-table') && r.parentElement?.tagName === 'TBODY' && !r.classList.contains('etf-comparison-row'))
 
 describe('IndustryEtf', () => {
+  it('手机上各组默认收起，标题下写走势汇总；一筛选就全部打开', () => {
+    vi.stubGlobal('matchMedia', (query: string) => ({ matches: query.includes('max-width'), addEventListener: () => {}, removeEventListener: () => {} }))
+    renderPage()
+    const folds = () => [...document.querySelectorAll<HTMLDetailsElement>('details.industry-group-card:not(.etf-method)')]
+    expect(folds()).toHaveLength(10)
+    expect(folds().some(d => d.open)).toBe(false)
+    fireEvent.change(screen.getByRole('searchbox'), { target: { value: '芯片' } })
+    expect(folds().length).toBeGreaterThan(0)
+    expect(folds().every(d => d.open)).toBe(true)
+  })
+
   it('显示 7 个行业组与 59 只 ETF，总数与各组数量一致，且行业组为二级分类', () => {
     renderPage()
     expect(screen.getByRole('note').textContent).toMatch(/行业 59（7 组）/)

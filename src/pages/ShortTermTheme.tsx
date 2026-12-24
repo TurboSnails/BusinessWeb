@@ -4,6 +4,8 @@ import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { Callout, Card, LoadError, Page, PageDataFreshness, TableWrap } from '../components/ui'
 import InvestmentOutline from '../components/InvestmentOutline'
+import PlainCard, { type PlainRow } from '../components/PlainCard'
+import More from '../features/short-term-theme/More'
 import { iceState, SCANS, STRATEGIES, type Reading, type StrategyResult, type StrategyText, type UiData } from '../features/short-term-theme/model'
 import MoodScore from '../features/short-term-theme/MoodScore'
 import { MOOD_UI, SCAN_UI, UI, useReading } from '../features/short-term-theme/useReading'
@@ -53,11 +55,12 @@ export function Conclusions({ ui }: { ui: UiData | null }): JSX.Element {
       {!!ui?.answers.length && <dl className="st-answers">
         {ui.answers.map(x => <div key={x.q}><dt>{x.q}</dt><dd>{x.a}</dd></div>)}
       </dl>}
-      <h3>每条怎么测的，结果多少</h3>
-      <p className="st-note">收益是信号日平均、扣完成本。「差」是比对照多赚多少个百分点；t 的绝对值不到 2，多半是运气。</p>
-      <div className="st-cards">
-        {STRATEGIES.map(s => <StrategyCard key={s.id} text={s} result={ui?.strategies.find(r => r.id === s.id)} />)}
-      </div>
+      <More title={`${STRATEGIES.length} 条每条怎么测的，结果多少`}>
+        <p className="st-note">收益是信号日平均、扣完成本。「差」是比对照多赚多少个百分点；t 的绝对值不到 2，多半是运气。</p>
+        <div className="st-cards">
+          {STRATEGIES.map(s => <StrategyCard key={s.id} text={s} result={ui?.strategies.find(r => r.id === s.id)} />)}
+        </div>
+      </More>
     </section>
   )
 }
@@ -70,10 +73,12 @@ export function Scan({ ui }: { ui: UiData | null }): JSX.Element {
       {!!ui?.answers.length && <dl className="st-answers">
         {ui.answers.map(x => <div key={x.q}><dt>{x.q}</dt><dd>{x.a}</dd></div>)}
       </dl>}
-      <p className="st-note">「差」是扣完成本后比对照多赚多少，对照没扣成本；「等第二天开盘」那条两边都不扣。t 的绝对值不到 2，多半是运气。</p>
-      <div className="st-cards">
-        {SCANS.map(s => <StrategyCard key={s.id} text={s} result={ui?.strategies.find(r => r.id === s.id)} first="跟谁比" {...(s.id === 'B' ? { value: '便宜了', count: '天数' } : {})} />)}
-      </div>
+      <More title={`${SCANS.length} 条每条怎么测的，结果多少`}>
+        <p className="st-note">「差」是扣完成本后比对照多赚多少，对照没扣成本；「等第二天开盘」那条两边都不扣。t 的绝对值不到 2，多半是运气。</p>
+        <div className="st-cards">
+          {SCANS.map(s => <StrategyCard key={s.id} text={s} result={ui?.strategies.find(r => r.id === s.id)} first="跟谁比" {...(s.id === 'B' ? { value: '便宜了', count: '天数' } : {})} />)}
+        </div>
+      </More>
     </section>
   )
 }
@@ -93,6 +98,7 @@ export function Today({ r }: { r: Reading }): JSX.Element {
         历史不够 {r.coverage.fullWindow} 天：站内日线只有 {r.coverage.from} 到 {r.coverage.to} 的 {r.coverage.days} 个交易日。四项分位实际用了 {m.itemDays} 天，冰点线实际用了 {m.scoreDays} 天。这个读数会随数据变长而改变，和回测用的 250 天口径不完全一样。
       </Callout>
 
+      <More title={`前几个龙头、新启动的行业（${r.newThemes.length} 个）、有异动的行业（${r.stirring.total} 个）`}>
       <Card as="section" title="前几个龙头" description="每轮行情只留一个总龙头：连板到过 5 板以上（至少 2 天不是一字板）、那一轮里板数最高的股票。等全市场最高板回到 3 板以内才确认。">
         {r.leaders.length ? (
           <TableWrap label="前几个龙头">
@@ -143,22 +149,44 @@ export function Today({ r }: { r: Reading }): JSX.Element {
           </>
         ) : <p className="st-pending">今天没有符合条件的行业。</p>}
       </Card>
+      </More>
     </>
   )
+}
+
+/** 最上面的大白话：每条做法考没考过，只数已有的检验结论 */
+export function plainRows(ui: UiData | null, scan: UiData | null, mood: Reading['composite'] | undefined): PlainRow[] {
+  const passed = (d: UiData | null) => d?.strategies.filter(s => s.verdict === '通过').length ?? 0
+  const row = (id: string, label: string, d: UiData | null): PlainRow =>
+    ({ id, label, word: !d ? '还在算' : passed(d) ? `${passed(d)} 种能用` : '一种都没通过', tone: !d ? 'missing' : passed(d) ? 'good' : 'bad' })
+  return [
+    { id: 'mood', label: '今天短线热不热', word: mood ? `${mood.score.toFixed(0)} 分，${mood.stage}（满分 100）` : '读取中', tone: mood ? 'mid' : 'missing' },
+    row('first', `先试的 ${STRATEGIES.length} 种做法`, ui),
+    row('second', `又试的 ${SCANS.length} 种做法`, scan),
+  ]
 }
 
 export default function ShortTermTheme(): JSX.Element {
   const { result, error, retry } = useReading()
   const { hash } = useLocation()
   useEffect(() => {
-    if (/^#st-\w+$/.test(hash)) document.getElementById(hash.slice(1))?.scrollIntoView?.({ block: 'start' })
+    if (!/^#st-\w+$/.test(hash)) return
+    const target = document.getElementById(hash.slice(1))
+    const fold = target?.closest('details')
+    if (fold) fold.open = true
+    target?.scrollIntoView?.({ block: 'start' })
   }, [hash])
   return (
     <Page className="st-page">
       <header className="st-head">
         <h1>短线情绪分与打法</h1>
-        <p>先看今天短线有多热，再看冰点、龙头、新题材、轮动预埋，加上中线做 T 和缠论：哪些做法历史上真的比「随便买」强。下面是历史回测和收盘后的统计，不是买卖建议。</p>
+        <p>追涨停、买龙头、做 T、缠论这些快进快出的做法，拿过去的数据考一遍，看哪些真的比「随便买」强。不是买卖建议。</p>
       </header>
+      <PlainCard testId="st-plain" tone="bad"
+        title="这些短线做法，过去都不比随便买强"
+        action="不用做短线。本来就想买的股票，等第二天开盘再买，过去平均便宜一点点。"
+        rows={plainRows(UI, SCAN_UI, result?.data.composite)}
+        note="热不热只说今天，不能拿来猜明天。" />
       <InvestmentOutline label="短线题材目录" items={[{ id: 'st-mood', label: '情绪分' }, { id: 'st-results', label: '打法结论' }, { id: 'st-scan', label: '第二批' }, { id: 'st-today', label: '今天的读数' }, { id: 'st-method', label: '说明' }]} />
       <section id="st-mood" className="st-section" aria-labelledby="st-mood-title">
         <h2 id="st-mood-title">今天短线有多热</h2>
@@ -177,6 +205,7 @@ export default function ShortTermTheme(): JSX.Element {
 
       <section id="st-method" className="st-section" aria-labelledby="st-method-title">
         <h2 id="st-method-title">说明</h2>
+        <More title="规则怎么定的，哪些测不了">
         <h3>规则是怎么定的</h3>
         <ul className="st-list">
           <li>先把每条打法写成电脑能照做的规则，定稿之后才看买了会赚多少。定稿前只数过信号出现了几次，避免看着收益改规则。</li>
@@ -189,6 +218,7 @@ export default function ShortTermTheme(): JSX.Element {
         <p>短线说的「题材」是市场临时炒的概念，概念名单大多是事后整理出来的，拿它回测等于提前知道了答案。所以这里用行业分类代替。代价是跨行业的题材会被拆开，看起来像几个小热点甚至看不出来；同一行业里不相干的股票也会被算在一起。回测用申万二级行业（当时的分类），今天的读数用东方财富当前的行业分类，ST 和新股也按当前名称和站内记录近似判断。</p>
         <h3>日线测不了打板</h3>
         <p>每天只有开高低收四个价格，看不到什么时候封板、封单多大、中间开过几次板。所以当天追板、排队打板这类做法这里没有测，测的都是第二天开盘再买的版本。首板股票第二天常常高开，成本已经抬上去了。</p>
+        </More>
       </section>
     </Page>
   )

@@ -23,13 +23,9 @@
 .tec-disclaimer { margin: 10px 0 0; color: var(--text-secondary); font-size: .8rem; }
 .tec-na { color: var(--text-secondary); opacity: .7; font-size: .74rem; }
 
-.tec-glance { margin: 14px 0 8px; padding: 18px 20px; border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); background: var(--bg-card); }
-.tec-glance h2 { margin: 0 0 10px; font-size: 1.2rem; }
 .tec-glance__list { display: grid; gap: 10px; margin: 0; padding-left: 1.2em; line-height: 1.75; }
 .tec-glance__list strong { color: var(--text-primary); }
 
-.tec-section { min-width: 0; margin-top: 28px; }
-.tec-section > h2 { margin: 0 0 6px; font-size: 1.28rem; }
 .tec-sub { margin: 18px 0 4px; font-size: 1.02rem; }
 
 /* 对比表 */
@@ -138,7 +134,6 @@
 .tec-method ul { margin: 0; padding-left: 1.2em; color: var(--text-secondary); line-height: 1.75; }
 
 @media (max-width: 640px) {
-  .tec-glance { padding: 14px 13px; }
   .tec-glance__list { font-size: .9rem; }
   .tec-chart__tip { max-width: 62%; font-size: .72rem; }
 }

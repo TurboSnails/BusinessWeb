@@ -410,6 +410,9 @@
 .ss-section h2:focus { outline-offset: 2px; }
 .ss-section__group { margin-bottom: 8px; color: var(--text-secondary); }
 .ss-fold > summary { padding: 10px 0; font-weight: 600; color: var(--accent-ink); }
+.ss-chapter > summary { padding: 4px 12px; line-height: 1.7; color: var(--text-primary); }
+.ss-body .ss-section:has(> .ss-chapter:not([open])) { margin: 12px 0; }
+.ss-body .ss-section:has(> .ss-chapter) h2 { margin-bottom: 4px; }
 .ss-section [id] { scroll-margin-top: calc(var(--header-offset, 60px) + 18px); }
 .ss-section [id]:is(:target, :focus):not(h2) {
   background-color: var(--cs-watch-bg);

@@ -11,7 +11,7 @@ import {
   scrollToId,
   useExpandSet,
 } from './OverviewExpand'
-import OverviewFold from './OverviewFold'
+import PlainFold from '../../components/PlainFold'
 import { useOverviewJump } from './OverviewJump'
 import { dimensionsPlain } from './plain'
 import { READING_LABELS } from './readings'
@@ -103,7 +103,7 @@ export default function OverviewDimensions({ dimensions }: { dimensions: CycleVi
   }, [dimensions, openOne, registerDim])
 
   return (
-    <OverviewFold id="mm-dim" className="mm-dim" title="八个方面，一个一个看" plain={dimensionsPlain(dimensions)}>
+    <PlainFold id="mm-dim" className="mm-dim" title="八个方面，一个一个看" plain={dimensionsPlain(dimensions)}>
       <CollapseAllButton visible={expand.anyOpen} onClick={expand.collapseAll} />
 
       <TableWrap label="分维度证据表" className="mm-dim__table-wrap">
@@ -184,6 +184,6 @@ export default function OverviewDimensions({ dimensions }: { dimensions: CycleVi
           )
         }))}
       </ul>
-    </OverviewFold>
+    </PlainFold>
   )
 }

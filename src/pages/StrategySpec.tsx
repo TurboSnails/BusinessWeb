@@ -8,7 +8,7 @@ import '../styles/strategy-spec.css'
 
 /** 数字取自现行版 v1.3.4「一、概要」的历史表现一行；换版本时一起核对（有测试） */
 export const SPEC_PLAIN_ROWS: PlainRow[] = [
-  { id: 'annual', label: '过去一年平均赚', word: '10.3%（一直拿着：11.1%）', tone: 'mid' },
+  { id: 'annual', label: '过去平均每年赚', word: '10.3%（一直拿着：11.1%）', tone: 'mid' },
   { id: 'drop', label: '最惨时跌过', word: '33%（一直拿着：55%）', tone: 'good' },
   { id: 'weak', label: '它躲不开的', word: '一个月内的突然大跌', tone: 'bad' },
 ]

@@ -65,12 +65,33 @@ function Block({ block, id, otherItems }: { block: SpecBlock; id?: string; other
 /** 查证用的长章节：先给开头，其余收起；从目录、搜索或链接跳到里面某一条时自动展开 */
 const FOLDED: Record<string, string> = { evidence: '历史数据表', alternatives: '试过但没采用的改动' }
 
-function Section({ section, groupLabel }: { section: SpecSection; groupLabel?: string }): JSX.Element {
+/** 现行版每章先用一句大白话说清，细则点开再看。只给现行版：旧版的规矩可能不一样。换版本改了规则时一起核对 */
+export const CHAPTER_PLAIN: Record<string, string> = {
+  overview: '每个月看一次，按五个档位放股票，平时不动。',
+  scope: '只管买美股的那笔钱，不管 A 股和港股。',
+  tiers: '分五档，最少放三成，最多全放。经济越好，放得越多。',
+  'macro-score': '看工作好不好找、借钱难不难、钱多不多、物价涨得快不快，打一个总分。',
+  breakers: '出现特别坏的情况，直接规定最多只能放多少。',
+  tactical: '月底时，股价比过去十个月的平均还低，就降一档。',
+  repair: '降下来以后，等股价和借钱的情况都变好，再加回一档。',
+  'data-timing': '只用当时已经公布的数，不拿后来才知道的数往回套。',
+  'radar-heat': '市场太热或太冷，只改怎么买，不改放多少。',
+  matrix: '冷热和档位合起来有九种情况，每种都写好了怎么做。',
+  execution: '每个月过完定一次。档位变了，下个月里慢慢调好；没变就不动。',
+  warnings: '有八盏警示灯，只是提醒，不改变放多少。',
+  evidence: '从 1973 年倒着算：比一直拿着少赚一点，跌得浅很多。',
+  alternatives: '试过很多别的办法，都没有换上来。',
+  limits: '它躲不开一个月内的突然大跌，以后也不保证和过去一样。',
+  versioning: '规矩要怎么改、改了怎么记。',
+  'return-objective': '借钱多买的办法：算过，不用。',
+}
+
+function Section({ section, groupLabel, plain }: { section: SpecSection; groupLabel?: string; plain?: string }): JSX.Element {
   const { hash } = useLocation()
   const blocks = section.blocks.map((block, i) => <Block key={i} id={`ss-${section.id}-${i}`} block={block} />)
   const lead = section.blocks.findIndex(block => block.type === 'p' || block.type === 'note') === 0 ? 1 : 0
-  const foldLabel = blocks.length - lead > 2 ? FOLDED[section.id] : undefined
-  const linkedInside = hash.startsWith(`#ss-${section.id}-`) && !hash.endsWith('-title')
+  const foldLabel = !plain && blocks.length - lead > 2 ? FOLDED[section.id] : undefined
+  const linkedInside = (hash.startsWith(`#ss-${section.id}-`) && !hash.endsWith('-title')) || (Boolean(plain) && hash === `#ss-${section.id}`)
   const [open, setOpen] = useState(linkedInside)
   // 在同一次渲染里展开，滚动定位时目标已经可见；之后读者仍可自己收起
   const [seenHash, setSeenHash] = useState(hash)
@@ -83,7 +104,12 @@ function Section({ section, groupLabel }: { section: SpecSection; groupLabel?: s
       {groupLabel ? <p className="ss-section__group" aria-hidden="true">{groupLabel}</p> : null}
       {/* tabIndex=-1：从手机目录跳转后把焦点移到章标题 */}
       <h2 id={`ss-${section.id}-title`} tabIndex={-1}>{section.title}</h2>
-      {foldLabel ? <>
+      {plain ? (
+        <details className="ss-chapter" open={open} onToggle={event => setOpen(event.currentTarget.open)}>
+          <summary>{plain}</summary>
+          {blocks}
+        </details>
+      ) : foldLabel ? <>
         {blocks.slice(0, lead)}
         <details className="ss-fold" open={open} onToggle={event => setOpen(event.currentTarget.open)}>
           <summary>看{foldLabel}（{blocks.length - lead} 段）</summary>
@@ -179,6 +205,9 @@ function useChapterJump() {
   const navigate = useNavigate()
   return useCallback((id: string) => {
     const target = document.getElementById(id)
+    // 同一章再点一次不会触发 hash 变化，收起过的要在这里打开
+    const fold = target?.querySelector<HTMLDetailsElement>(':scope > details.ss-chapter')
+    if (fold) fold.open = true
     if (hash === '#' + id) target?.scrollIntoView?.({ block: 'start' })
     else navigate({ search, hash: '#' + id })
     target?.querySelector<HTMLElement>('h2')?.focus({ preventScroll: true })
@@ -541,7 +570,7 @@ export default function StrategySpecView({ specs }: { specs?: StrategySpec[] }):
             {active.sections.map((section, i) => {
               const label = groupLabels.get(section.id)
               const prev = i > 0 ? groupLabels.get(active.sections[i - 1].id) : undefined
-              return <Section key={section.id} section={section} groupLabel={label !== prev ? label : undefined} />
+              return <Section key={section.id} section={section} groupLabel={label !== prev ? label : undefined} plain={active.status === 'current' ? CHAPTER_PLAIN[section.id] : undefined} />
             })}
           </div>
           <aside className="ss-aside">

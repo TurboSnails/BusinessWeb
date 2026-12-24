@@ -1,6 +1,7 @@
 // 市场雷达最上面那张大白话卡片：只把已经算好的冷热与各维度得分换成一句话，不参与计算，不给仓位。
 import { formatPct1, visibleText } from './labels'
-import type { RadarDimensionId, RadarFile } from './types'
+import type { Leg, StyleShadow } from './StylePanel'
+import type { RadarDimensionId, RadarFile, RadarHeat } from './types'
 
 type Tone = 'good' | 'mid' | 'bad' | 'missing'
 /** 维度得分到这条线才说好或坏，再小就算正常 */
@@ -47,4 +48,18 @@ export function plainRadar(data: RadarFile): PlainRadar {
     }),
     history: historyOf(data),
   }
+}
+
+/** 下面几句给收起来的各块用：只数已有的结果，不另外判断 */
+export function overviewPlain(counts: Record<RadarHeat, number>): string {
+  const total = Object.values(counts).reduce((n, x) => n + x, 0)
+  return `${total} 项里，${counts.hot + counts.warm} 项偏热，${counts.cool + counts.cold} 项偏冷，其余不冷不热。`
+}
+
+const PLAIN_LEG: Record<Leg, string> = { 'V+': '便宜的公司', 'V-': '涨得快的贵公司', 'M+': '最近涨得好的', 'P+': '很赚钱的公司', 'S+': '小公司', MKT: '大公司' }
+
+export function stylePlain(data: StyleShadow | null): string {
+  const us = data?.radar.us
+  if (!us?.r1.length) return '最近一年，哪类公司涨得更好。'
+  return `最近一年，美国涨得最好的是${us.r1.map(l => PLAIN_LEG[l]).join('和')}。只作参考。`
 }

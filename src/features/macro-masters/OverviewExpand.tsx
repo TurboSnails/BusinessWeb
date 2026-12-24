@@ -1,6 +1,6 @@
 import React, { useCallback, useState } from 'react'
 import { ChevronDown, ChevronRight } from 'lucide-react'
-import { openFold } from './OverviewFold'
+import { openFold } from '../../components/PlainFold'
 
 /** 多行展开：id 集合 + 全部收起 / 全部展开 */
 export function useExpandSet(initial: Iterable<string> = []) {

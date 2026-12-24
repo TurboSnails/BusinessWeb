@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react'
+import PlainFold from '../../components/PlainFold'
 import { Segmented } from '../../components/ui'
 import { useOverflowFade } from '../../hooks/useOverflowFade'
 import { useCompositePosture } from '../macro-posture/composite/load'
@@ -189,8 +190,7 @@ export default function BacktestPanel({ data }: { data: RadarFile }): JSX.Elemen
   )
 
   return (
-    <section className="mr-backtest" id="mr-backtest" aria-labelledby="mr-backtest-title">
-      <h2 id="mr-backtest-title">历史检验</h2>
+    <PlainFold className="mr-backtest" id="mr-backtest" title="历史检验" plain="偏热以后，有时涨得少，有时反而涨得多，不能靠它买卖。">
       <p className="mr-muted" data-testid="mr-backtest-intro">
         冷热与五个维度的分数只描述现状，不改变仓位。下面看历史上各种读数之后标普怎么走，以及把五个维度合成一个分数为什么不可用。
       </p>
@@ -296,6 +296,6 @@ export default function BacktestPanel({ data }: { data: RadarFile }): JSX.Elemen
           {bt.disclosures.map(item => <li key={item}>{visibleText(item)}</li>)}
         </ul>
       </details>
-    </section>
+    </PlainFold>
   )
 }

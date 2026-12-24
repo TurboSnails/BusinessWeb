@@ -2,6 +2,7 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 import { ETF_DISCLAIMER, ETF_SCHOOLS, type EtfItem, type EtfSchool } from '../data/etfGuide'
 import PlainCard, { type PlainRow } from '../components/PlainCard'
+import PlainFold, { openFold } from '../components/PlainFold'
 import { Page } from '../components/ui'
 import '../styles/etf-guide.css'
 
@@ -131,7 +132,7 @@ export default function EtfGuide(): JSX.Element {
         <PlainCard
           testId="etf-guide-plain"
           title="不会挑，就买整个大盘"
-          action={<>在 <a href="#broad">VOO、VTI</a> 里选一只，长期拿着。看不懂的不买。</>}
+          action={<>在 <a href="#broad" onClick={() => openFold('broad')}>VOO、VTI</a> 里选一只，长期拿着。看不懂的不买。</>}
           rows={PLAIN_ROWS}
           note="大盘也会跌，历史上跌掉过一半。急着用的钱别放进来。"
         />
@@ -146,7 +147,7 @@ export default function EtfGuide(): JSX.Element {
             <div key={layer.id} className="etf-guide__layer-nav">
               <span className="etf-guide__layer-name">{layer.label}</span>
               <span className="etf-guide__layer-links">
-                {layer.list.map(s => <a key={s.id} href={`#${s.id}`} className="tag">{shortTitle(s)}</a>)}
+                {layer.list.map(s => <a key={s.id} href={`#${s.id}`} onClick={() => openFold(s.id)} className="tag">{shortTitle(s)}</a>)}
               </span>
             </div>
           ))}
@@ -161,13 +162,11 @@ export default function EtfGuide(): JSX.Element {
             {layer.links?.map(l => <Link key={l.to} to={l.to}>{l.text}</Link>)}
           </p>
           {layer.list.map(school => (
-            <section key={school.id} id={school.id} className="hub-group etf-school" aria-labelledby={`${school.id}-title`}>
-              <h2 id={`${school.id}-title`}>{school.title}</h2>
-              <p className="hub-group__hint">{school.idea}</p>
+            <PlainFold key={school.id} id={school.id} className="etf-school" title={school.title} plain={school.idea}>
               <div className="etf-school__list">
                 {school.etfs.map(etf => <EtfCard key={etf.ticker} etf={etf} />)}
               </div>
-            </section>
+            </PlainFold>
           ))}
         </div>
       ))}

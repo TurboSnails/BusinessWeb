@@ -1,5 +1,6 @@
 import React from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
+import { openFold } from '../../components/PlainFold'
 import SharedAnchorNav from '../../components/ui/AnchorNav'
 
 export const RADAR_NAV = [
@@ -17,6 +18,7 @@ export default function AnchorNav(): JSX.Element {
   const { search, hash } = useLocation()
   const navigate = useNavigate()
   function jump(id: string) {
+    openFold(id)
     if (hash === '#' + id) document.getElementById(id)?.scrollIntoView?.()
     else navigate({ search, hash: '#' + id })
   }

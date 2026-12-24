@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef } from 'react'
+import PlainFold, { openAround } from '../../components/PlainFold'
 import { Segmented } from '../../components/ui'
 import { DIMENSION_ORDER, DIMENSION_TITLE } from './labels'
 import IndicatorRow from './IndicatorRow'
@@ -47,6 +48,7 @@ export default function IndicatorTable({
   useEffect(() => {
     if (!expandedId) return
     const el = document.getElementById(`mr-ind-${expandedId}`)
+    openAround(el)
     if (el && typeof el.scrollIntoView === 'function') {
       el.scrollIntoView({ block: 'start' })
       el.querySelector('button')?.focus({ preventScroll: true })
@@ -77,9 +79,7 @@ export default function IndicatorTable({
     ))
 
   return (
-    <section className="mr-indicators" id="mr-indicators" aria-labelledby="mr-indicators-title">
-      <h2 id="mr-indicators-title">指标</h2>
-      <p className="mr-muted">点任一行，看规则、变化和带规则线的历史图。</p>
+    <PlainFold className="mr-indicators" id="mr-indicators" title="指标" plain="一行一项，点开看它怎么算、过去什么样。">
 
       <div className="mr-ind-toolbar" data-testid="mr-ind-toolbar">
         <div className="mr-find">
@@ -185,6 +185,6 @@ export default function IndicatorTable({
         const has = allIndicators.some(i => i.dimension === dimId)
         return has ? <div key={dimId} data-testid={`mr-ind-group-${dimId}`} hidden /> : null
       })}
-    </section>
+    </PlainFold>
   )
 }

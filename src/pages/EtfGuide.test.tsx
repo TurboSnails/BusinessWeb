@@ -1,5 +1,5 @@
 import React from 'react'
-import { render, screen, within } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
 import EtfGuide from './EtfGuide'
@@ -22,6 +22,16 @@ describe('EtfGuide', () => {
     for (const t of ['VOO', 'SPMO', 'MAGS', 'SOXX', 'SMH', 'DRAM']) {
       expect(screen.getByRole('heading', { name: t })).toBeTruthy()
     }
+  })
+
+  it('每一类默认收起；点目录或顶部的 VOO、VTI 会打开对应的一类', () => {
+    render(<MemoryRouter><EtfGuide /></MemoryRouter>)
+    const open = () => [...document.querySelectorAll<HTMLDetailsElement>('.etf-school > details')].filter(d => d.open).map(d => d.parentElement!.id)
+    expect(open()).toEqual([])
+    fireEvent.click(screen.getByRole('link', { name: 'VOO、VTI' }))
+    expect(open()).toEqual(['broad'])
+    fireEvent.click(document.querySelector('.etf-guide__nav a[href="#leverage"]')!)
+    expect(open()).toEqual(['broad', 'leverage'])
   })
 
   it('一眼能看到的文字不用行话', () => {

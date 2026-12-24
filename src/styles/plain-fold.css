@@ -1,0 +1,12 @@
+/* 收起的一块：标题 + 一句大白话，点开看细节（components/PlainFold.tsx） */
+section.pf-wrap { min-width: 0; margin: 0; padding: 0; border-top: 1px solid var(--border-subtle); }
+section.pf-wrap:last-child { margin-bottom: 20px; }
+section.pf-wrap + :not(.pf-wrap) { border-top: 1px solid var(--border-subtle); padding-top: 20px; }
+.pf-summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; padding: 14px 0; cursor: pointer; list-style: none; }
+.pf-summary::-webkit-details-marker { display: none; }
+.pf-wrap .pf-summary h2 { grid-column: 1; margin: 0; font-size: 1.1rem; }
+.pf-plain { grid-column: 1; color: var(--text-secondary); font-size: 0.95rem; line-height: 1.6; }
+.pf-icon { grid-column: 2; grid-row: 1 / span 2; color: var(--text-tertiary); transition: transform 0.2s ease; }
+.pf-fold[open] > .pf-summary .pf-icon { transform: rotate(180deg); }
+.pf-body { padding: 4px 0 24px; }
+@media (prefers-reduced-motion: reduce) { .pf-icon { transition: none; } }

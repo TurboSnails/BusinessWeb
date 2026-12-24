@@ -10,6 +10,13 @@ export interface SiteUpdate {
 // 使用中文描述结果和使用方式，不从 Git 提交、构建或日常数据刷新自动生成。
 export const SITE_UPDATES: readonly SiteUpdate[] = [
   {
+    id: 'short-pages-2026-12-24',
+    date: '2026-12-24',
+    title: '七个长页面在手机上短了一大半，都先说结论',
+    description: '基金介绍、科技基金比较、国内基金清单、策略说明书、短线题材、投资分析流程、市场雷达，以前手机上要翻十几屏。现在每块只留一句大白话，想看数字再点开。科技基金那页的结论是：和 QQQ 比，差不多一半赢、一半输，不用费劲去挑。',
+    href: '/invest/tech-etf-compare',
+  },
+  {
     id: 'plain-masters-2026-12-24',
     date: '2026-12-24',
     title: '「宏观大师」页短了一半多，每块先说一句大白话',

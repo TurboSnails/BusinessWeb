@@ -1,6 +1,6 @@
 import React from 'react'
 import type { ChangesView, ReleaseStatus } from './changes'
-import OverviewFold from './OverviewFold'
+import PlainFold from '../../components/PlainFold'
 import { changesPlain } from './plain'
 
 const STATUS_TEXT: Record<ReleaseStatus, string> = {
@@ -30,7 +30,7 @@ function snapshotLead(view: ChangesView): string {
 
 export default function OverviewChanges({ view }: { view: ChangesView }): JSX.Element {
   return (
-    <OverviewFold id="mm-changes" className="mm-ctx" title="这周、这个月变了什么" plain={changesPlain(view)}>
+    <PlainFold id="mm-changes" className="mm-ctx" title="这周、这个月变了什么" plain={changesPlain(view)}>
       <p className="mm-overview__section-lead">
         {`以 ${view.asOf} 为基准，对比 ${view.weekRef}（一周前）与 ${view.monthRef}（一月前）当天或之前最近的观测。月度宏观数据与上一期比，周列留空。`}
       </p>
@@ -63,6 +63,6 @@ export default function OverviewChanges({ view }: { view: ChangesView }): JSX.El
       <p className="mm-overview__muted mm-ctx__foot">
         对比值取自当前修订版的历史序列；快照里记录的是每天当时看到的观测日与数值，用来判断是新发布还是修订。
       </p>
-    </OverviewFold>
+    </PlainFold>
   )
 }

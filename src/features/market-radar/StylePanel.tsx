@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import PlainFold from '../../components/PlainFold'
 import { TableWrap } from '../../components/ui'
+import { stylePlain } from './plain'
 import { loadDataJson } from '../../utils/dataJson'
 
 const BASE = (import.meta as { env?: Record<string, string | undefined> }).env?.BASE_URL ?? '/'
@@ -86,8 +88,7 @@ export function StyleTable({ data, group }: { data: StyleShadow; group: 'us' | '
 export default function StylePanel(): JSX.Element {
   const load = useStyleShadow()
   return (
-    <section className="mr-style" id="mr-style" aria-labelledby="mr-style-title" data-testid="mr-style">
-      <h2 id="mr-style-title">风格雷达</h2>
+    <PlainFold className="mr-style" id="mr-style" title="风格雷达" plain={stylePlain(load.state === 'ok' ? load.data : null)}>
       <p className="mr-muted">
         上面看的是股市整体冷不冷热，这里看最近哪种风格更强：价值、成长、动量、高盈利、小盘、大盘，用可交易 ETF 的过去 12 个月含息收益排序。
         按过去 12 个月挑风格的规则（R1、R2）在海外与新兴市场历史上都通过了预注册检验，但一直持有价值、动量、高盈利、小盘几乎一样好、换手低得多，所以这里只作展示。
@@ -104,7 +105,7 @@ export default function StylePanel(): JSX.Element {
       ) : (
         <p className="mr-muted" data-testid="mr-style-status">{load.state === 'loading' ? '风格读数加载中…' : '风格读数暂时加载不了'}</p>
       )}
-      <p className="mr-muted">只描述风格强弱，不改变仓位，不构成买卖建议。A 股、港股的风格读数要等因子实验室 12 月锁箱确认之后再加。</p>
-    </section>
+      <p className="mr-muted">只描述风格强弱，不改变仓位，不构成买卖建议。A 股的四条选股规则 12 月 24 日做了最后一次检查，没有一条能用，所以这里没有 A 股；港股也先不加。</p>
+    </PlainFold>
   )
 }

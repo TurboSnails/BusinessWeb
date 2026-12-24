@@ -1,5 +1,7 @@
 import React, { useMemo, useState } from 'react'
+import PlainFold from '../../components/PlainFold'
 import { Segmented } from '../../components/ui'
+import { overviewPlain } from './plain'
 import type { RadarViewMode } from './useRadarView'
 import { DIMENSION_ORDER, DIMENSION_TITLE, HEAT_LABEL, indicatorStatusMark, statusLabel, visibleText } from './labels'
 import type { RadarDimensionId, RadarHeat, RadarIndicator } from './types'
@@ -48,9 +50,8 @@ export default function OverviewPanel({
   }, [indicators, selected])
 
   return (
-    <section className="mr-overview" id="mr-overview" aria-labelledby="mr-overview-title">
+    <PlainFold className="mr-overview" id="mr-overview" title="指标总览" plain={overviewPlain(heatCounts)}>
       <div className="mr-overview__head">
-        <h2 id="mr-overview-title">指标总览</h2>
         <Segmented label="总览范围" items={[{ id: 'core', label: '核心指标' }, { id: 'all', label: '全部指标' }]}
           value={view} onChange={next => { setFilter(null); onView(next) }} />
       </div>
@@ -104,6 +105,6 @@ export default function OverviewPanel({
           )
         })}
       </div>
-    </section>
+    </PlainFold>
   )
 }

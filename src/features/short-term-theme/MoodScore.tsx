@@ -1,6 +1,7 @@
 // 短线情绪分：今天的分与阶段、五组分、近 60 天走势、每项读数，以及回测结论（只描述，不预测）。
 import { useEffect, useRef, useState } from 'react'
 import { Callout, Card, TableWrap } from '../../components/ui'
+import More from './More'
 import type { Composite, MoodVerdict, Reading } from './model'
 
 const STAGE_TEXT: Record<string, string> = {
@@ -99,6 +100,7 @@ export default function MoodScore({ r, verdict }: { r: Reading; verdict: MoodVer
       </div>
       <Card as="section" title={`近 ${c.history.length} 个交易日`}><History rows={c.history} /></Card>
 
+      <More title="每一项今天是多少">
       <Card as="section" title="每一项今天是多少" description="位置：在过去的日子里从低到高排在哪，0 最冷、100 最热。跌停越多位置越低。"><div className="st-block">
         <TableWrap label="情绪分每一项">
           <table className="ui-table st-table st-items">
@@ -111,6 +113,7 @@ export default function MoodScore({ r, verdict }: { r: Reading; verdict: MoodVer
       </div></Card>
 
       <Callout tone="warn">天数比回测短：回测每项都和过去 250 个交易日比，这里涨跌停、封板、连板只有 {days('涨跌停')} 天，前五名单只有 {days('龙头')} 天，成交额 {days('量能')} 天。数据变长后，同一天的分数会有小变化。</Callout>
+      </More>
 
       {verdict && <Card as="section" title="拿它做买卖，历史上有没有用" actions={<span className="st-verdict">{verdict.verdict}</span>} description="2010 年到 2023 年 9 月的 A 股。先定好算法和规则，再算收益，只算一次。"><div className="st-block">
         <dl className="st-answers">{verdict.answers.map(x => <div key={x.q}><dt>{x.q}</dt><dd>{x.a}</dd></div>)}</dl>

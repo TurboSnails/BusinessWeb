@@ -65,3 +65,5 @@
   .st-stage.ui-table th { white-space: normal; }
   .st-items th:first-child, .st-items td:first-child { display: none; }
 }
+.st-more > summary { min-height: 44px; padding: 8px 14px; font-weight: 600; line-height: 1.6; background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-md); }
+.st-more__body { display: flex; flex-direction: column; gap: 14px; padding-top: 14px; }

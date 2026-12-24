@@ -1,5 +1,8 @@
 import InvestmentOutline from '../components/InvestmentOutline'
 import React, { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
+import PlainCard from '../components/PlainCard'
+import PlainFold from '../components/PlainFold'
 import { LoadError, Page, PageDataFreshness, TableWrap, type DatasetFreshnessItem } from '../components/ui'
 import { datasetErrorText, isAbortError, loadDataset } from '../utils/dataJson'
 import CompareTable from '../features/tech-etf-compare/CompareTable'
@@ -8,6 +11,7 @@ import HoldingsSection from '../features/tech-etf-compare/HoldingsSection'
 import {
   GROUP_LABEL, RISK_LIMIT, aumText, parseTechEtfData, pct, pp, signOf, summarize, type FundRow, type TechEtfData,
 } from '../features/tech-etf-compare/data'
+import { crisisPlain, glancePlain, holdingsPlain, notesPlain, plainRows, plainTitle, semisExample, sincePlain } from '../features/tech-etf-compare/plain'
 import '../features/us-data-center/us-data-center.css'
 import '../features/tech-etf-compare/tech-etf-compare.css'
 
@@ -41,8 +45,7 @@ function Glance({ data }: { data: TechEtfData }): JSX.Element {
   const i2009 = data.startDates.findIndex(d => d.date === '2009-03-09')
   const xlk2009 = xlkRow && i2009 >= 0 ? xlkRow.sinceStart[i2009] : null
   const q = s.bench
-  return <section className="tec-glance" aria-labelledby="tec-glance-title">
-    <h2 id="tec-glance-title">一眼看懂</h2>
+  return <>
     <ul className="tec-glance__list">
       <li>
         <strong>近 5 年跑赢 QQQ 的：{s.beat5.length} / {s.beat5.length + s.lag5.length} 只。</strong>
@@ -57,7 +60,7 @@ function Glance({ data }: { data: TechEtfData }): JSX.Element {
       {xlk && <li>
         <strong>但起点很关键：</strong>从 1999 年 3 月 QQQ 上市拿到今天，XLK 年化 {pct(xlk.stat.ann)}、QQQ {pct(xlk.stat.benchAnn)}，XLK 每年{xlk.stat.excess >= 0 ? '多' : '少'} {(Math.abs(xlk.stat.excess) * 100).toFixed(1)} 个百分点；
         {xlk2009 && <>从 2009 年 3 月金融危机底部算起是 {pp(xlk2009.excess)}；</>}
-        近 5 年 {pp(xlkRow?.windows['5y']?.excess)}、近 10 年 {pp(xlkRow?.windows['10y']?.excess)}。{xlkRow && startVerdict(data, xlkRow)}见下方「起点不同，结论不同」。
+        近 5 年 {pp(xlkRow?.windows['5y']?.excess)}、近 10 年 {pp(xlkRow?.windows['10y']?.excess)}。{xlkRow && startVerdict(data, xlkRow)}见「起点不同，结论不同」。
       </li>}
       <li>
         <strong>代价是回撤：</strong>{s.within25.length === 0 ? `表里 ${data.funds.length} 只基金的历史最大回撤全都超过 25%；` : `表里只有 ${s.within25.map(f => f.symbol).join('、')} 的历史最大回撤没超过 25%；`}
@@ -71,7 +74,7 @@ function Glance({ data }: { data: TechEtfData }): JSX.Element {
       </li>
     </ul>
     <p className="tec-disclaimer">以上是历史数据的整理，不预测未来，也不是买卖建议。</p>
-  </section>
+  </>
 }
 
 function SinceStartTable({ data }: { data: TechEtfData }): JSX.Element {
@@ -148,70 +151,67 @@ export default function TechEtfCompare(): JSX.Element {
     <header className="tec-hero">
       <p className="tec-eyebrow">ETF 选品 · 美股科技与成长</p>
       <h2 className="tec-hero__title">科技 ETF 能长期跑赢 QQQ 吗？</h2>
-      <p>把 XLK 和同类的科技、半导体、软件、大盘成长 ETF 放在一起，对比纳指 100（QQQ）：各期收益、超额、回撤、波动和持仓。每个美股交易日收盘后自动更新，收益含分红再投资。</p>
+      <p>QQQ 一次买一百家在纳斯达克上市的大公司。这里把 XLK 等同类基金放在一起，看谁比它赚得多、谁跌得更狠。每个美股交易日收盘后更新，收益算进了分红。</p>
     </header>
     {load.state === 'loading' && <p className="tec-empty" aria-live="polite">正在读取数据…</p>}
     {load.state === 'error' && <LoadError reason={load.message} onRetry={() => setRetry(n => n + 1)} />}
     {load.state === 'ok' && <>
+      <PlainCard testId="tec-plain" title={plainTitle(load.data)}
+        action={<>不用挑。不会选就先<Link to="/invest/etf">买整个大盘</Link>；想多放点科技，QQQ 一只就够，别把钱全放进来。</>}
+        rows={plainRows(load.data)}
+        note="过去赚得多，以后不一定还多。这不是买卖建议。" />
       <PageDataFreshness datasets={[{ label: '价格截至', freshness: load.freshness }]}
         note={load.data.priceFailures.length ? `本次未取到：${load.data.priceFailures.join('；')}（沿用上次）` : undefined} />
       <InvestmentOutline label="科技基金比较目录" items={[
-        { id: 'tec-glance-title', label: '结论' },
-        { id: 'tec-hold-title', label: '持仓敞口' },
-        { id: 'tec-table-title', label: '收益对比' },
-        { id: 'tec-chart-title', label: '走势回撤' },
-        { id: 'tec-crisis-title', label: '压力时期' },
-        { id: 'tec-since-title', label: '起点影响' },
-        { id: 'tec-howto-title', label: '选择标准' },
-        { id: 'tec-notes-title', label: '基金资料' },
+        { id: 'tec-glance', label: '讲细一点' },
+        { id: 'tec-hold', label: '装了什么' },
+        { id: 'tec-table', label: '收益对比' },
+        { id: 'tec-chart', label: '走势' },
+        { id: 'tec-crisis', label: '大跌时' },
+        { id: 'tec-since', label: '哪天买的' },
+        { id: 'tec-howto', label: '怎么选' },
+        { id: 'tec-notes', label: '基金资料' },
       ]} />
-      <Glance data={load.data} />
+      <PlainFold id="tec-glance" title="讲细一点" plain={glancePlain(load.data)}><Glance data={load.data} /></PlainFold>
 
-      <section className="tec-section" aria-labelledby="tec-hold-title">
-        <h2 id="tec-hold-title">持仓</h2>
+      <PlainFold id="tec-hold" title="每只基金装了什么" plain={holdingsPlain(load.data)}>
         <HoldingsSection data={load.data} />
-      </section>
+      </PlainFold>
 
-      <section className="tec-section" aria-labelledby="tec-table-title">
-        <h2 id="tec-table-title">对比表</h2>
+      <PlainFold id="tec-table" title="收益对比表" plain="每只基金一行，点表头可以排序。">
         <p className="tec-lead">点表头排序。年化收益按市价、分红再投资，截至 {load.data.asOf}；「—」表示成立不满这个期限。</p>
         <CompareTable data={load.data} />
-      </section>
+      </PlainFold>
 
-      <section className="tec-section" aria-labelledby="tec-chart-title">
-        <h2 id="tec-chart-title">走势与回撤</h2>
+      <PlainFold id="tec-chart" title="走势与回撤" plain="同一天各放一万美元，看各自变成多少、中间跌过多少。">
         <p className="tec-lead">选几只基金，看同一天投进 $10,000 后各自变成多少，以及一路上最多跌了多少。悬停或点按图表看当周读数。</p>
         <GrowthPanel data={load.data} />
-      </section>
+      </PlainFold>
 
-      <section className="tec-section" aria-labelledby="tec-crisis-title">
-        <h2 id="tec-crisis-title">历次大跌跌了多少</h2>
+      <PlainFold id="tec-crisis" title="历次大跌跌了多少" plain={crisisPlain(load.data)}>
         <p className="tec-lead">逐日收盘计算的最大回撤，红色 = 超过 25%。<sup>*</sup> 表示基金在这轮下跌中途才成立，只算了它经历的那一段。</p>
         <CrisisTable data={load.data} />
-      </section>
+      </PlainFold>
 
-      <section className="tec-section" aria-labelledby="tec-since-title">
-        <h2 id="tec-since-title">起点不同，结论不同</h2>
+      <PlainFold id="tec-since" title="起点不同，结论不同" plain={sincePlain(load.data)}>
         <p className="tec-lead">从表里这些日子买入、一直拿到 {load.data.asOf}，每年比 QQQ 多（+）或少（−）几个百分点。从泡沫顶部买和从底部买，得出的「谁更好」可能相反。</p>
         <SinceStartTable data={load.data} />
-      </section>
+      </PlainFold>
 
-      <section className="tec-section tec-howto" aria-labelledby="tec-howto-title">
-        <h2 id="tec-howto-title">怎么选</h2>
+      <PlainFold id="tec-howto" title="怎么选" plain="先想好跌一半能不能忍，再看赚多少。" className="tec-howto">
         <ol>
-          <li><strong>先看回撤能不能扛。</strong>{summarize(load.data).within25.length === 0 ? '表里每只基金的历史最大回撤都超过 25%。' : `表里只有 ${summarize(load.data).within25.map(f => f.symbol).join('、')} 的历史最大回撤没超过 25%。`}25% 是本页的比较刻度。组合层面的回撤还取决于各类资产的权重及其相关性。</li>
-          <li><strong>再看和 QQQ 重合多少。</strong>比较共同持仓及其权重。即使基金名称不同，也可能集中在同一批公司。</li>
-          <li><strong>看超额是不是稳定。</strong>滚动 5 年胜率接近 50%、中位超额接近 0，说明「跑赢」主要取决于你从哪天开始；只在最近几年领先的，多半是赶上了某几只股票的行情。</li>
-          <li><strong>核对跟踪指数和成本。</strong>只有跟踪标的一致时，费率、跟踪偏差和买卖价差才适合直接比较。</li>
-          <li><strong>别用过去的收益排名挑基金。</strong>半导体近几年最好，但 2000–02 年也跌得最深；规则上先定好仓位上限和再平衡方式，再决定放哪只。</li>
+          <li><strong>先想能不能忍得住跌。</strong>{summarize(load.data).within25.length === 0 ? '表里每只基金都跌掉过四分之一以上。' : `表里只有 ${summarize(load.data).within25.map(f => f.symbol).join('、')} 没跌掉过四分之一。`}少放一点钱，亏的也少一点。</li>
+          <li><strong>看看是不是买重了。</strong>名字不同的基金，装的可能是同几家公司。已经有 QQQ，再买 XLK，等于又买一遍苹果、英伟达和微软。</li>
+          <li><strong>看它是不是一直赢。</strong>只有最近几年赢的，多半是碰上了某几只股票大涨，换个日子买就不一定了。</li>
+          <li><strong>同样的东西，挑收费低的。</strong>两只基金买的公司一样时，才值得比收费。</li>
+          <li><strong>别只看谁过去涨得多。</strong>{semisExample(load.data)}先定好最多放多少钱，再决定买哪只。</li>
         </ol>
         <p className="tec-disclaimer">本页只整理公开数据，不推荐买入或卖出任何一只基金。</p>
-      </section>
+      </PlainFold>
 
-      <section className="tec-section" aria-labelledby="tec-notes-title">
-        <h2 id="tec-notes-title">每只基金是什么</h2>
+      <PlainFold id="tec-notes" title="每只基金是什么" plain={notesPlain(load.data)}>
         <FundNotes data={load.data} />
-      </section>
+      </PlainFold>
 
       <details className="tec-method">
         <summary>口径与数据来源</summary>

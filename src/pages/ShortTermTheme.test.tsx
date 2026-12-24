@@ -5,9 +5,19 @@ import ui from '../../docs/research/short-term-theme-2026-12-23/ui.json'
 import reading from '../../public/data/short-term-theme.json'
 import MoodScore, { itemValue } from '../features/short-term-theme/MoodScore'
 import { asMoodVerdict, asReading, asUiData, SCAN_IDS, SCANS, STRATEGIES } from '../features/short-term-theme/model'
-import { Conclusions, Scan, Today } from './ShortTermTheme'
+import { Conclusions, plainRows, Scan, Today } from './ShortTermTheme'
 
 describe('短线题材页', () => {
+  it('顶部大白话跟着结果变：没结果写还在算，有通过的写几种能用，仓库里的结果是一种都没通过', () => {
+    expect(plainRows(null, null, undefined).map(r => r.word)).toEqual(['读取中', '还在算', '还在算'])
+    const data = asUiData(ui)!, r = asReading(reading)!
+    const words = plainRows(data, null, r.composite).map(x => x.word)
+    expect(words[0]).toBe(`${r.composite!.score.toFixed(0)} 分，${r.composite!.stage}（满分 100）`)
+    expect(words[1]).toBe('一种都没通过')
+    const one = { ...data, strategies: data.strategies.map((s, i) => i ? s : { ...s, verdict: '通过' as const }) }
+    expect(plainRows(one, null, undefined)[1]!.word).toBe('1 种能用')
+  })
+
   it('结果没出时七张卡都是待算，不出现任何收益数字', () => {
     const { container } = render(<Conclusions ui={null} />)
     expect(screen.getAllByText('待算')).toHaveLength(STRATEGIES.length)

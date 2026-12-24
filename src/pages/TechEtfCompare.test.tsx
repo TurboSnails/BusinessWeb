@@ -4,6 +4,8 @@ import { cleanup, fireEvent, render, screen, within } from '@testing-library/rea
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import TechEtfCompare from './TechEtfCompare'
+import { parseTechEtfData, summarize } from '../features/tech-etf-compare/data'
+import { plainRows, plainTitle, sincePlain } from '../features/tech-etf-compare/plain'
 import { resetDataJsonCache } from '../utils/dataJson'
 
 const text = readFileSync(resolve(__dirname, '../../public/data/tech-etf-compare.json'), 'utf8')
@@ -18,12 +20,12 @@ function mount(body = text, ok = true): void {
 describe('科技 ETF 对比页', () => {
   it('摘要、对比表（可排序、可切窗口）、走势图、起点表、大跌表与持仓都渲染', async () => {
     mount()
-    expect(await screen.findByRole('heading', { name: '一眼看懂' })).toBeTruthy()
+    expect(await screen.findByRole('heading', { name: '讲细一点' })).toBeTruthy()
     expect(screen.getByText(/近 5 年跑赢 QQQ 的/)).toBeTruthy()
     const nav = screen.getByRole('navigation', { name: '科技基金比较目录' })
     const anchors = within(nav).getAllByRole('link').map(a => a.getAttribute('href')!.slice(1))
-    expect(anchors).toEqual(screen.getAllByRole('heading', { level: 2 }).map(h => h.id).filter(Boolean))
-    expect(anchors.indexOf('tec-hold-title')).toBeLessThan(anchors.indexOf('tec-table-title'))
+    expect(anchors).toEqual([...document.querySelectorAll('section.pf-wrap')].map(x => x.id))
+    expect(anchors.indexOf('tec-hold')).toBeLessThan(anchors.indexOf('tec-table'))
     const table = screen.getByRole('table', { name: '科技与成长 ETF 对比表' })
     // QQQ 固定在第一行
     expect(within(within(table).getAllByRole('row')[1]!).getByText('QQQ')).toBeTruthy()
@@ -39,9 +41,36 @@ describe('科技 ETF 对比页', () => {
     expect(screen.getByRole('heading', { name: '怎么选' })).toBeTruthy()
   })
 
+  it('最上面先说结论；各块默认收起、先给一句大白话，点目录打开对应的一块', async () => {
+    mount()
+    const card = await screen.findByTestId('tec-plain')
+    const data = parseTechEtfData(JSON.parse(text))
+    expect(card.textContent).toContain(plainTitle(data))
+    const folds = [...document.querySelectorAll<HTMLDetailsElement>('section.pf-wrap > details')]
+    expect(folds).toHaveLength(8)
+    expect(folds.some(d => d.open)).toBe(false)
+    for (const d of folds) expect(d.querySelector('.pf-plain')!.textContent).toMatch(/。$/)
+    fireEvent.click(within(screen.getByRole('navigation', { name: '科技基金比较目录' })).getByRole('link', { name: '大跌时' }))
+    expect(folds.filter(d => d.open).map(d => d.parentElement!.id)).toEqual(['tec-crisis'])
+  })
+
+  it('大白话都来自页面数据：数字对得上，说法跟着数据变', () => {
+    const data = parseTechEtfData(JSON.parse(text))
+    const s = summarize(data)
+    const rows = plainRows(data)
+    expect(rows[0]!.word).toBe(`${s.beat5.length + s.lag5.length} 只里有 ${s.beat5.length} 只`)
+    expect(rows.find(r => r.id === 'worst')!.word).toContain(`${Math.abs(s.bench.drawdown!.dd * 100).toFixed(0)}%`)
+    const flip = (excess: number) => ({ ...data, funds: data.funds.map(f => f.symbol === data.benchmark ? f : { ...f, windows: { ...f.windows, '5y': f.windows['5y'] && { ...f.windows['5y'], excess } } }) })
+    expect(plainTitle(flip(0.02))).toContain('多数基金比 QQQ 赚得多')
+    expect(plainTitle(flip(-0.02))).toContain('没有 QQQ 赚得多')
+    expect(plainRows(flip(-0.02)).some(r => r.id === 'best')).toBe(false)
+    const alwaysAhead = { ...data, funds: data.funds.map(f => ({ ...f, sinceStart: f.sinceStart.map(x => x && { ...x, excess: 0.01 }) })) }
+    expect(sincePlain(alwaysAhead)).not.toContain('输给')
+  })
+
   it('选基金：最多 6 只，取消一只不改其他基金的颜色', async () => {
     mount()
-    await screen.findByRole('heading', { name: '一眼看懂' })
+    await screen.findByRole('heading', { name: '讲细一点' })
     const chip = (s: string) => screen.getByRole('button', { name: s, pressed: undefined }) as HTMLButtonElement
     const smhSlot = chip('SMH').dataset.slot
     fireEvent.click(chip('XLK'))

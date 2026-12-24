@@ -335,7 +335,7 @@ describe('MacroMasters 总览页', () => {
     renderPage()
     const folds = ['mm-now', 'mm-changes', 'mm-macro', 'mm-cross', 'mm-scen', 'mm-dim'].map(id => document.querySelector<HTMLDetailsElement>(`#${id} > details`)!)
     expect(folds.map(d => d.open)).toEqual(folds.map(() => false))
-    for (const d of folds) expect(d.querySelector('.mm-fold__plain')!.textContent, d.textContent!.slice(0, 20)).toMatch(/。$/)
+    for (const d of folds) expect(d.querySelector('.pf-plain')!.textContent, d.textContent!.slice(0, 20)).toMatch(/。$/)
     fireEvent.click(within(screen.getByRole('navigation', { name: '页内导航' })).getByRole('link', { name: '经济和物价' }))
     expect(folds.map(d => d.open)).toEqual([false, false, true, false, false, false])
   })

@@ -1,7 +1,7 @@
 import React from 'react'
 import { Badge } from '../../components/ui'
 import { Panel, PanelCol } from './OverviewExpand'
-import OverviewFold from './OverviewFold'
+import PlainFold from '../../components/PlainFold'
 import { useOverviewJump } from './OverviewJump'
 import { nowPlain } from './plain'
 import type { CycleView } from './types'
@@ -64,7 +64,7 @@ export default function OverviewNow({ view }: { view: CycleView }): JSX.Element 
   const { jumpToDimension } = useOverviewJump()
 
   return (
-    <OverviewFold id="mm-now" className="mm-now" title="现在的位置" plain={nowPlain(view)}>
+    <PlainFold id="mm-now" className="mm-now" title="现在的位置" plain={nowPlain(view)}>
       <div className="mm-now__headline">
         <p className="mm-now__posture">大师规则映射：{posture.label}</p>
         <div className="mm-now__tags">
@@ -129,6 +129,6 @@ export default function OverviewNow({ view }: { view: CycleView }): JSX.Element 
           </PanelCol>
         </Panel>
       </details>
-    </OverviewFold>
+    </PlainFold>
   )
 }

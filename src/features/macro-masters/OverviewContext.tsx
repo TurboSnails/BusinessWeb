@@ -2,7 +2,7 @@ import React from 'react'
 import { Badge } from '../../components/ui'
 import type { CrossAssetView, RecessionView, RegimeView, ScenarioView } from './macroContext'
 import { NYFED_SOURCE } from './macroContext'
-import OverviewFold from './OverviewFold'
+import PlainFold from '../../components/PlainFold'
 import { crossPlain, regimePlain, scenariosPlain } from './plain'
 
 const DIAGNOSTIC_NOTE = '这一块只描述宏观背景，不给仓位；仓位只按上方的宏观攻守 v2.2。'
@@ -18,7 +18,7 @@ function Method({ title = '口径与局限', children }: { title?: string; child
 
 export function OverviewRegime({ regime, recession }: { regime: RegimeView; recession: RecessionView }): JSX.Element {
   return (
-    <OverviewFold id="mm-macro" className="mm-ctx" title="经济和物价" plain={regimePlain(regime, recession)}>
+    <PlainFold id="mm-macro" className="mm-ctx" title="经济和物价" plain={regimePlain(regime, recession)}>
       <p className="mm-overview__section-lead">{DIAGNOSTIC_NOTE}</p>
 
       <div className="mm-ctx__headline">
@@ -68,7 +68,7 @@ export function OverviewRegime({ regime, recession }: { regime: RegimeView; rece
           {recession.caveats.map(text => <li key={text}>{text}</li>)}
         </ul>
       </Method>
-    </OverviewFold>
+    </PlainFold>
   )
 }
 
@@ -78,7 +78,7 @@ const SIGNAL_TONE: Record<CrossAssetView['rows'][number]['signal'], 'accent' | '
 
 export function OverviewCrossAsset({ cross }: { cross: CrossAssetView }): JSX.Element {
   return (
-    <OverviewFold id="mm-cross" className="mm-ctx" title="其他市场怎么看" plain={crossPlain(cross)}>
+    <PlainFold id="mm-cross" className="mm-ctx" title="其他市场怎么看" plain={crossPlain(cross)}>
       <p className="mm-overview__section-lead">
         {cross.cutoff ? `同一截止日 ${cross.cutoff}，对比一个月前（${cross.from}）。` : ''}{cross.summary}
       </p>
@@ -106,7 +106,7 @@ export function OverviewCrossAsset({ cross }: { cross: CrossAssetView }): JSX.El
           <li>持平线：标普 500 ±1%、高收益债利差 ±10 个基点、10 年美债 ±5 个基点、美元指数 ±0.5%、铜金比 ±2%、WTI ±3%。截止日两侧各允许 4 天的观测缺口，配不上的记缺数据。</li>
         </ul>
       </Method>
-    </OverviewFold>
+    </PlainFold>
   )
 }
 
@@ -117,7 +117,7 @@ function formatLevel(value: number): string {
 
 export function OverviewScenarios({ scenarios }: { scenarios: ScenarioView[] }): JSX.Element {
   return (
-    <OverviewFold id="mm-scen" className="mm-ctx" title="接下来的三种可能" plain={scenariosPlain(scenarios)}>
+    <PlainFold id="mm-scen" className="mm-ctx" title="接下来的三种可能" plain={scenariosPlain(scenarios)}>
       <p className="mm-overview__section-lead">
         不给概率。观察线是本站设定的，不是检验过的规则；同一读数可以同时支持一种情景、否定另一种。
       </p>
@@ -148,6 +148,6 @@ export function OverviewScenarios({ scenarios }: { scenarios: ScenarioView[] }):
           )
         })}
       </div>
-    </OverviewFold>
+    </PlainFold>
   )
 }

@@ -22,8 +22,7 @@
 .etf-layer__head strong { font-size: 1rem; color: var(--accent-ink, var(--accent)); }
 .etf-layer__head a { margin-left: auto; }
 .etf-layer__head a + a { margin-left: 0; }
-.etf-school { scroll-margin-top: 90px; margin-bottom: 20px; }
-.etf-school h2 { margin-bottom: 4px; }
+.etf-school { scroll-margin-top: 90px; }
 .etf-school__list { display: grid; gap: 0; border-top: 1px solid var(--border-subtle, #e5e5e0); }
 
 .etf-item { padding: 12px 0; border-bottom: 1px solid var(--border-subtle, #e5e5e0); }

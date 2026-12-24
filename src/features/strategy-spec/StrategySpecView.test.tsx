@@ -3,7 +3,7 @@ import { act, cleanup, fireEvent, render, screen, within } from '@testing-librar
 import { MemoryRouter, useLocation } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { compareSpecs, parseCompare } from './compare'
-import StrategySpecView, { groupSections } from './StrategySpecView'
+import StrategySpecView, { CHAPTER_PLAIN, groupSections } from './StrategySpecView'
 import { STRATEGY_SPECS } from './all'
 import type { StrategySpec } from './types'
 
@@ -367,15 +367,28 @@ describe('说明书速查与检索', () => {
     expect(screen.queryByRole('status')).toBeNull()
   })
 
-  it('查证用的长章节默认收起，从链接跳到里面某一条时自动展开', () => {
+  it('现行版每章先给一句大白话、默认收起；链接到这一章或里面某一条时自动展开', () => {
     renderAt('/invest/strategy/spec')
-    const fold = document.querySelector<HTMLDetailsElement>('#ss-evidence details')!
-    expect(fold.open).toBe(false)
-    expect(document.querySelector('#ss-tiers details')).toBeNull()
+    expect(Object.keys(CHAPTER_PLAIN).sort()).toEqual(base.sections.map(s => s.id).sort())
+    for (const section of base.sections) {
+      const fold = document.querySelector<HTMLDetailsElement>(`#ss-${section.id} > details`)!
+      expect(fold.open, section.id).toBe(false)
+      expect(fold.querySelector('summary')!.textContent).toBe(CHAPTER_PLAIN[section.id])
+    }
+    cleanup()
+    renderAt('/invest/strategy/spec#ss-breakers')
+    expect(document.querySelector<HTMLDetailsElement>('#ss-breakers details')!.open).toBe(true)
     cleanup()
     renderAt('/invest/strategy/spec#ss-evidence-1')
     expect(document.querySelector<HTMLDetailsElement>('#ss-evidence details')!.open).toBe(true)
     expect(document.querySelector<HTMLDetailsElement>('#ss-alternatives details')!.open).toBe(false)
+  })
+
+  it('归档版不套用现行版的一句话，只收起查证用的长章节', () => {
+    renderAt('/invest/strategy/spec?v=1.0.5')
+    expect(screen.getByTestId('ss-archived')).toBeTruthy()
+    expect(document.querySelector('.ss-chapter')).toBeNull()
+    expect(document.querySelector('#ss-tiers details')).toBeNull()
   })
 
   it('归档版与现行版对比，按需隐藏相同章节', () => {
