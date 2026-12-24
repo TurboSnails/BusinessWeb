@@ -14,6 +14,7 @@ import {
   parseConsensus,
   presetById,
 } from './consensus'
+import PlainCard from '../../components/PlainCard'
 import { loadDataJson } from '../../utils/dataJson'
 import './bogle.css'
 
@@ -63,6 +64,9 @@ function Field({
     </div>
   )
 }
+
+/** 和 scenarios 的四种终点一一对应 */
+const PLAIN_SCENARIOS = ['以后还是这么贵', '回到平常价', '比平常便宜两成', '比平常贵四分之一'] as const
 
 export default function BogleView(): JSX.Element {
   const [presets, setPresets] = useState<BoglePreset[]>(FALLBACK_PRESETS)
@@ -150,13 +154,14 @@ export default function BogleView(): JSX.Element {
   return (
     <section className="bogle" aria-labelledby="bogle-title">
       <h2 id="bogle-title" className="visually-hidden">伯格预期收益</h2>
-      <p className="bogle__formula" aria-hidden="true">
-        <strong>R</strong> = DY + g + s ｜ s = (PE<sub>end</sub> / PE<sub>start</sub>)<sup>1/N</sup> − 1
-      </p>
-      <p className="bogle__lead">
-        默认值跟市场走：股息与起点估值用现价，终点用该口径历史中位，增速把分析师明年共识只扛前两年再回到长期名义。
-        改终点估值，看投机项怎么吃掉或放大投资收益。
-      </p>
+      {result && <PlainCard testId="bogle-plain"
+        title={`${preset ? preset.label.split(' · ')[0] : '按你填的数算'}：要是回到平常价，以后 ${input.years} 年平均每年约${result.expectedReturn >= 0 ? '赚' : '亏'} ${Math.abs(result.expectedReturn).toFixed(1)}%`}
+        action="什么都不用做。这是照公式估的，不是预测，更不是说明年会怎样。"
+        rows={scenarios.map((row, i) => ({
+          id: row.label, label: PLAIN_SCENARIOS[i], word: row.result ? `每年 ${fmtPct(row.result.expectedReturn)}` : '算不出',
+          tone: !row.result ? 'missing' as const : row.result.expectedReturn < 0 ? 'bad' as const : 'mid' as const,
+        }))}
+        note={`赚的钱分两块：公司自己赚的，和大家愿意出多贵的价。${spec < 0 ? '现在比平常贵，以后回到平常价，第二块就是亏的。' : '现在不比平常贵，以后回到平常价，第二块不会亏。'}`} />}
 
       <div className="bogle__presets" role="group" aria-label="市场预设">
         {presets.map(p => (
@@ -171,10 +176,20 @@ export default function BogleView(): JSX.Element {
           </button>
         ))}
       </div>
-      <p className="bogle__note">
-        {presetId === 'custom' ? '已改成自定义输入。' : `${preset?.note ?? ''} 数据约 ${preset?.asOf ?? '—'}。`}
-      </p>
-      <p className="bogle__note">{loadNote}{sources.length ? ` 来源：${sources.join('；')}。` : ''}</p>
+      <details className="bogle__how">
+        <summary>这些数怎么来的、公式是什么</summary>
+        <p className="bogle__formula" aria-hidden="true">
+          <strong>R</strong> = DY + g + s ｜ s = (PE<sub>end</sub> / PE<sub>start</sub>)<sup>1/N</sup> − 1
+        </p>
+        <p className="bogle__lead">
+          默认值跟市场走：股息与起点估值用现价，终点用该口径历史中位，增速把分析师明年共识只扛前两年再回到长期名义。
+          改终点估值，看投机项怎么吃掉或放大投资收益。
+        </p>
+        <p className="bogle__note">
+          {presetId === 'custom' ? '已改成自定义输入。' : `${preset?.note ?? ''} 数据约 ${preset?.asOf ?? '—'}。`}
+        </p>
+        <p className="bogle__note">{loadNote}{sources.length ? ` 来源：${sources.join('；')}。` : ''}</p>
+      </details>
 
       <div className="bogle__grid">
         <div className="bogle__inputs">

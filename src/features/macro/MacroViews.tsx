@@ -137,13 +137,13 @@ function AssetStrip({ snap }: { snap: MacroSnapshot }): JSX.Element | null {
             <button key={i.key} type="button" className="macro-asset" aria-haspopup="dialog" aria-label={`${i.name}，点击查看历史曲线`} onClick={() => setOpenKey(i.key)}>
               <span className="macro-muted">{i.name}</span>
               <b className="macro-asset__v">{fmt(d.latest.value, i.digits)}</b>
-              <span className="macro-muted">{c !== undefined && <span className={c >= 0 ? 'macro-up' : 'macro-down'}>近 12 月 {c >= 0 ? '+' : ''}{c.toFixed(0)}%</span>}{p !== undefined && ` · 10 年 ${p}% 分位`}</span>
+              <span className="macro-muted">{c !== undefined && <span className={c >= 0 ? 'macro-up' : 'macro-down'}>近 12 月 {c >= 0 ? '+' : ''}{c.toFixed(0)}%</span>}{p !== undefined && ` · 比 10 年里 ${p}% 的时候贵`}</span>
               <FreshTag snap={snap} d={d} />
             </button>
           )
         })}
       </div>
-      <p className="macro-muted macro-assets__note">参照价格，不参与阶段打分。{gs !== undefined && `金银比 ${gs.toFixed(0)}（越低越偏风险与工业需求）。`}</p>
+      <p className="macro-muted macro-assets__note">只是参考，不影响上面的判断。{gs !== undefined && `现在 1 盎司黄金能换约 ${gs.toFixed(0)} 盎司白银。`}</p>
       {open && <IndicatorModal ind={open} d={snap.series[open.key]} onClose={close} />}
     </section>
   )

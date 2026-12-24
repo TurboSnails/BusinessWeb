@@ -1,0 +1,22 @@
+/* 页面最上面的大白话卡片：一句结论、要不要动、几行现状（市场雷达、宏观攻守共用） */
+.plain-card { margin-bottom: 14px; padding: 18px 20px; border: 1px solid var(--border-subtle); border-left: 4px solid var(--text-tertiary); border-radius: 14px; background: var(--bg-card); line-height: 1.7; }
+.plain-card[data-tone='bad'] { border-left-color: var(--tone-bad); }
+.plain-card[data-tone='good'] { border-left-color: var(--tone-good); }
+.plain-card[data-tone] > h3 { margin: 0; font-size: 1.4rem; line-height: 1.35; }
+.plain-card__do { margin: 6px 0 12px; }
+.plain-card dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 0; }
+/* 六行时排成三列两行，免得最后一个单独掉下来 */
+.plain-card dl:has(> :nth-child(6)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.plain-card dl > div { padding: 8px 12px; border-radius: 10px; background: var(--bg-secondary); }
+.plain-card dt { color: var(--text-secondary); font-size: .85rem; }
+.plain-card dd { margin: 0; color: var(--text-primary); font-weight: 600; }
+.plain-card [data-tone='bad'] dd { color: var(--tone-bad); }
+.plain-card [data-tone='good'] dd { color: var(--tone-good); }
+.plain-card__history { margin: 12px 0 0; color: var(--text-secondary); font-size: .92rem; }
+@media (max-width: 640px) {
+  .plain-card { padding: 16px; }
+  .plain-card dl, .plain-card dl:has(> :nth-child(6)) { grid-template-columns: 1fr; gap: 0; }
+  .plain-card dl > div { display: flex; justify-content: space-between; padding: 7px 0; border-radius: 0; background: none; }
+  .plain-card dl > div + div { border-top: 1px solid var(--border-subtle); }
+  .plain-card dt { font-size: .95rem; }
+}

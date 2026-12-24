@@ -18,6 +18,9 @@ import {
 } from './useEquityCapInput'
 import { capWhyText } from './capComparison'
 import CapComparisonTable from './CapComparisonTable'
+import PlainCard from '../../../components/PlainCard'
+import { monthEndOutlook } from '../../invest-desk/decisionMonthEnd'
+import { plainPosture, plainRows } from './plain'
 
 export { RECOMMENDED_EQUITY_CAP, readEquityCap, writeEquityCap } from './useEquityCapInput'
 
@@ -262,11 +265,18 @@ export default function ConclusionCard({ data }: { data: CompositeFile }): JSX.E
   const strategy = useCombinedStrategy()
   const official = activeOfficial(strategy)
   const lastTier = official?.tier
+  const executable = official && strategy.status === 'ready' ? resolveExecutable({ ...strategy.data.current, cap: capInput.cap }) : null
+  const holdShare = executable && executable.kind !== 'fallback' ? executable.holdShare : null
+  const plain = plainPosture(holdShare == null ? null : Math.round(capInput.cap * holdShare), executable?.kind === 'adjust',
+    official ? monthEndOutlook(data, official.tier) : null, capInput.cap)
   const implied = current.final.equityShare == null || !share ? null : Math.round(capInput.cap * current.final.equityShare)
 
   return (
     <section className="mp-conclusion" id="mp-conclusion" aria-labelledby="mp-conclusion-title">
       <h2 id="mp-conclusion-title" className="visually-hidden">结论</h2>
+      <PlainCard testId="mp-plain" rows={plainRows(data)}
+        title={strategy.status === 'loading' ? '正在读这个月的股票比例…' : plain.title} action={strategy.status === 'loading' ? '稍等一下。' : plain.action}
+        note={<>这个比例只管「按月调整」的那部分钱，个股和一直拿着的标普不动。<Link to="/invest/my-rules#ip-owner-plan-title">看整笔钱怎么分</Link></>} />
       <div className="mp-pair">
         <OfficialPosition official={official} strategy={strategy} cap={capInput.cap} />
         <article className="mp-position mp-position--estimate" data-tier={tier ?? 'none'}>

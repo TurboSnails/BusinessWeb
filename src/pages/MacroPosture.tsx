@@ -13,7 +13,7 @@ import type { Market } from '../features/macro-posture/types'
 import '../styles/macro-posture.css'
 
 export const MACRO_POSTURE_LEAD =
-  '参考九位宏观投资人的公开方法，按月末定档，月中读数仅供观察。'
+  '看美国经济好不好、钱松不松，每月底定一次股票放多少。中间的变化只看不动。方法参考九位宏观投资人公开讲过的做法。'
 
 /** A股 / 港股：宏观指标仍是观察版；顶部另有 L-117 研究规则的仓位读数 */
 export const MACRO_POSTURE_LEAD_LEGACY =

@@ -88,11 +88,11 @@ export function UsSpreadView({ data }: { data: UsSpreadSnapshot }): JSX.Element 
         <section className="macro-hero" aria-label="当前位置">
           <div className="macro-hero__head">
             <span className="macro-muted">100 ÷ 标普500 Forward PE − 10 年期美债收益率 · 截至 {now[0]}</span>
-            <span className="macro-muted">样本不足</span>
+            <span className="macro-muted">数据还太少</span>
           </div>
           <h2 className="macro-hero__name">{now[1].toFixed(2)}<small className="macro-spread__unit"> 个百分点</small></h2>
           <p className="macro-hero__summary">
-            自有 Forward PE 序列自 {breakAt ?? rows[0][0]} 起才可再分发，目前只有 {rows.length} 周（需约 {MIN_LONG_SAMPLE} 周才给分位、分组与回归情景）。当前只展示最新读数，不给分位徽章与长历史对照。
+            照公司未来一年的利润算，买标普比买美国国债每年多拿约 {now[1].toFixed(2)} 个百分点。这份数据从 {breakAt ?? rows[0][0]} 才开始有，只有 {rows.length} 周，还说不清这算多还是算少（要攒够约 {MIN_LONG_SAMPLE} 周）。
           </p>
           <dl className="macro-spread__stats">
             <div><dt>Forward PE</dt><dd>{now[3].toFixed(1)}</dd></div>
@@ -104,15 +104,14 @@ export function UsSpreadView({ data }: { data: UsSpreadSnapshot }): JSX.Element 
           {(ly || lr) && <p className="macro-muted macro-spread__note">Forward PE 序列只更新到 {now[0]}；{ly && `10 年期美债最新为 ${ly.value.toFixed(2)}%（${ly.date}）`}{ly && lr && '，'}{lr && `TIPS 实际利率最新为 ${lr.value.toFixed(2)}%（${lr.date}）`}，没有同期 PE，不拼进序列。</p>}
           {breakAt && (
             <p className="macro-muted macro-spread__note" role="note">
-              {breakAt} 之前的终端授权 Forward PE 历史不可用（接口声明 display only、禁止再分发，本站已撤下）。当前序列为 History of Market 自算 FY1/FY2 混合预期，与旧终端序列口径不同、不拼接。
-              {data.caliberNote ? ` ${data.caliberNote}` : ''}
+              {breakAt} 以前的数据版权方不许转发，本站已撤下。现在这份的算法和以前不同，两段不接在一起。
             </p>
           )}
         </section>
-        <section className="macro-card">
-          <h3>数据</h3>
+        <details className="macro-card">
+          <summary>数据从哪来</summary>
           <p className="macro-muted">{data.sourceNote}。快照生成于 {data.generatedAt.slice(0, 10)}，更新命令：<code>npm run spread:us-update</code>（先跑 <code>npm run index:update</code> 才能拿到新的 Forward PE）。</p>
-        </section>
+        </details>
       </div>
     )
   }
@@ -186,8 +185,7 @@ export function UsSpreadView({ data }: { data: UsSpreadSnapshot }): JSX.Element 
         {(ly || lr) && <p className="macro-muted macro-spread__note">Forward PE 序列只更新到 {now[0]}；{ly && `10 年期美债最新为 ${ly.value.toFixed(2)}%（${ly.date}）`}{ly && lr && '，'}{lr && `TIPS 实际利率最新为 ${lr.value.toFixed(2)}%（${lr.date}）`}，没有同期 PE，不拼进序列。</p>}
         {breakAt && (
           <p className="macro-muted macro-spread__note" role="note">
-            {breakAt} 之前的终端授权 Forward PE 历史不可用（接口声明 display only、禁止再分发，本站已撤下）。当前序列为 History of Market 自算 FY1/FY2 混合预期，与旧终端序列口径不同、不拼接。
-            {data.caliberNote ? ` ${data.caliberNote}` : ''}
+            {breakAt} 以前的数据版权方不许转发，本站已撤下。现在这份的算法和以前不同，两段不接在一起。
           </p>
         )}
       </section>
@@ -351,8 +349,8 @@ export function UsSpreadView({ data }: { data: UsSpreadSnapshot }): JSX.Element 
         </p>
       </section>
 
-      <section className="macro-card">
-        <h3>为什么美股不用通道，改看分位和长期收益</h3>
+      <details className="macro-card">
+        <summary>为什么美股换一种看法、数据从哪来</summary>
         <ul>
           <li><b>回测结果：</b>触及上轨之后 1 年平均 {signed(y1Row?.up)}，低于平时的 {signed(y1Row?.base)}（上涨 {y1Row?.upWin}/{y1Row?.upN} 次）；3 年平均 {signed(y3Row?.up)}，和平时的 {signed(y3Row?.base)} 差不多。2007 年底到 2008 年连续触发上轨，之后一年标普跌了 17%～40%。跌破下轨之后 1 年平均 {signed(y1Row?.down)}，也没有更容易下跌，2022–2023 年几次跌破后一年反而涨了 15%～22%。两条轨都不能当买卖信号。</li>
           <li><b>原因一，美股盈利周期性强：</b>Forward PE 用的是分析师预测，衰退初期预测还没下调，PE 看着便宜（2008 年只有 12～14 倍），息差被抬高，实际是价值陷阱。沪深300 银行权重高，盈利相对平稳，这个问题小得多。</li>
@@ -362,7 +360,7 @@ export function UsSpreadView({ data }: { data: UsSpreadSnapshot }): JSX.Element 
           <li><b>局限：</b>分位和分组用的是全样本，包含了"未来"数据，只能描述历史，不能当实时可得的规则；3 年前瞻收益的样本大量重叠，真正独立的观测只有十来段，相关系数看着比实际更可靠；1990–1997 年的 Forward PE 只有季度数据，按周计数的分位和分组里这段权重偏小，结论更偏向 1998 年以后；指数不含分红（年化少约 1.5～2 个百分点）；Forward PE 与 A 股版的 TTM PE 口径不同，两边数值不能直接比较。</li>
           <li><b>数据：</b>{data.sourceNote}。快照生成于 {data.generatedAt.slice(0, 10)}，更新命令：<code>npm run spread:us-update</code>（先跑 <code>npm run index:update</code> 才能拿到新的 Forward PE）。</li>
         </ul>
-      </section>
+      </details>
     </div>
   )
 }

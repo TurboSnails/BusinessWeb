@@ -6,6 +6,7 @@ import { CN_ERP } from './indicatorRegistry'
 import { useElementWidth } from '../../hooks/useElementWidth'
 import './macro.css'
 import { TableWrap } from '../../components/ui'
+import PlainCard from '../../components/PlainCard'
 
 const W0 = 720
 const PAD = { l: 34, r: 40, t: 12, b: 20 }
@@ -19,6 +20,11 @@ const ZONE: Record<Zone, { tone: Tone; label: string; text: string }> = {
   lower: { tone: 'red', label: '已跌破下轨', text: '股票相对债券处在历史上很贵的位置。' },
   above: { tone: 'gray', label: '中轨与上轨之间', text: '' },
   below: { tone: 'gray', label: '下轨与中轨之间', text: '' },
+}
+
+/** 四种位置的大白话；上下轨都不是买卖信号，所以「要做什么」始终是不用动 */
+const PLAIN_ZONE: Record<Zone, string> = {
+  upper: '和国债比，现在很便宜', lower: '和国债比，现在很贵', above: '和国债比，现在不贵也不便宜', below: '和国债比，现在不贵也不便宜',
 }
 
 function EventTable({ title, hint, events, data, base }: { title: string; hint: string; events: number[]; data: SpreadSnapshot; base: (number | undefined)[] }): JSX.Element {
@@ -126,6 +132,16 @@ function SpreadPanel({ data, name, label, note }: { data: SpreadSnapshot; name: 
 
   return (
     <div className="macro-stack">
+      <PlainCard testId="spread-plain"
+        title={`${label}：${PLAIN_ZONE[zone]}`}
+        action={zone === 'upper' || zone === 'lower' ? '不用因此买卖。这里只说贵不贵，不说接下来涨还是跌。' : '不用动。'}
+        rows={[
+          { id: 'now', label: '买股票比买国债，每年多拿', word: `约 ${now[1].toFixed(1)} 个百分点`, tone: zone === 'upper' ? 'good' : zone === 'lower' ? 'bad' : 'mid' },
+          { id: 'mid', label: '平时多拿', word: `约 ${nowBand.mid.toFixed(1)}`, tone: 'mid' },
+          { id: 'upper', label: '多到这个数，算很便宜', word: nowBand.upper.toFixed(1), tone: 'mid' },
+          { id: 'lower', label: '少到这个数，算很贵', word: nowBand.lower.toFixed(1), tone: 'mid' },
+        ]}
+        note={`「多拿」是照公司现在赚的钱算的，不是到手的钱，也不保证。数据到 ${now[0]}。`} />
       <section className={`macro-hero${z.tone === 'gray' ? '' : ` macro-hero--${z.tone}`}`} aria-label="当前位置">
         <div className="macro-hero__head">
           <span className="macro-muted">{label} 盈利收益率 − 10 年期国债收益率 · 截至 {now[0]}</span>
@@ -185,8 +201,8 @@ function SpreadPanel({ data, name, label, note }: { data: SpreadSnapshot; name: 
         <EventTable title="历次跌破下轨" hint="同样的算法，只统计当前所选序列的历史事件。" events={downs} data={data} base={base} />
       </div>
 
-      <section className="macro-card">
-        <h3>怎么看这张图</h3>
+      <details className="macro-card">
+        <summary>怎么看这张图、数据从哪来</summary>
         <ul>
           <li>息差 = {name} 的盈利收益率（市盈率的倒数）减 10 年期国债收益率。息差高，说明买股票比买国债多拿的回报多；息差低则相反。</li>
           <li>通道 = 最近 {data.window} 个交易日的均值加减 {data.k} 倍标准差，只用当天及之前的数据，没有用到未来的数值。</li>
@@ -196,7 +212,7 @@ function SpreadPanel({ data, name, label, note }: { data: SpreadSnapshot; name: 
           <li data-testid="spread-registry">口径对账（指标注册表）：本站 A 股股债利差的规范口径是{CN_ERP.canonical.name}，{CN_ERP.canonical.formula}；{CN_ERP.variants.map(v => `${v.pages.join('、')}用的「${v.name}」是变体`).join('；')}。同一天几个页面数值不同，是指数和市盈率不同，不是算错。</li>
           <li>数据：{data.sourceNote}，更新于 {data.generatedAt.slice(0, 10)}。更新命令：<code>npm run spread:update</code>。</li>
         </ul>
-      </section>
+      </details>
     </div>
   )
 }

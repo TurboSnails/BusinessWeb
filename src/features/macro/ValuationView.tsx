@@ -148,10 +148,6 @@ export function ValuationView({ data: initial, onData, initialIndex }: { initial
   const pendingIndustry = ['csiMedicine', 'csiBank', 'csiBroker', 'csiConsumption'].filter(key => !data.indexes[key])
   return (
     <div className="macro-stack">
-      <section className="macro-card macro-card--note" role="note">
-        <h3>怎么读这一页</h3>
-        <p>一张表看各大指数<b>现在站在历史的什么位置</b>：离最高点多远、价格在近十年里的分位、PE 在自己近 10 年里的分位（各页统一窗口）。分位高说明相对自己的过去偏贵，<b>不是卖出信号</b>——高估值可以持续很久，它只用来调整长期回报预期和仓位预算。点指数名展开长历史图。</p>
-      </section>
       <div className="page-toolbar">
         <span className="page-toolbar__note" role="status">{notice || `快照更新于 ${data.generatedAt.slice(0, 10)}，可刷新获取实时价格与成分股 PE`}</span>
         <button type="button" className="tool-btn tool-btn--primary" onClick={() => void refresh()} disabled={busy}>
@@ -160,7 +156,8 @@ export function ValuationView({ data: initial, onData, initialIndex }: { initial
       </div>
       <UsValuationHeatmap data={data} />
       <IndexExplorer indexes={data.indexes} />
-      <h2 className="macro-h2">价格位置</h2>
+      <h2 className="macro-h2">每个指数的位置</h2>
+      <p className="macro-muted">「分位」就是比过去百分之多少的时候高，数字越大越贵。点指数名看长期走势图。</p>
       {GROUPS.map(g => {
         const rows = entries.filter(([, ix]) => ix.group === g)
         if (!rows.length) return null

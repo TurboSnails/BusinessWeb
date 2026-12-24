@@ -116,7 +116,7 @@ describe('UsSpreadView', () => {
     render(<UsSpreadView data={snap} />)
     expect(screen.getByRole('heading', { level: 2 }).textContent).toContain(snap.rows.at(-1)![1].toFixed(2))
     expect(screen.getByText(/不拼进序列/)).toBeTruthy()
-    expect(screen.getByText(/终端授权 Forward PE 历史不可用/)).toBeTruthy()
+    expect(screen.getByText(/以前的数据版权方不许转发/)).toBeTruthy()
     expect(screen.getByText(/自有序列起点/)).toBeTruthy()
     expect(screen.getByText(/把 A 股的通道规则原样套到美股/)).toBeTruthy()
     expect(screen.getByText(/换成实际口径/)).toBeTruthy()
@@ -137,7 +137,7 @@ describe('UsSpreadView', () => {
     }
     render(<UsSpreadView data={short} />)
     expect(screen.getByRole('heading', { level: 2 }).textContent).toContain('0.80')
-    expect(screen.getByText('样本不足')).toBeTruthy()
+    expect(screen.getByText('数据还太少')).toBeTruthy()
     expect(screen.queryByText(/把 A 股的通道规则原样套到美股/)).toBeNull()
     expect(screen.queryByText(/如果回到历史中位数/)).toBeNull()
     expect(screen.queryByText(/按息差高低分五组/)).toBeNull()

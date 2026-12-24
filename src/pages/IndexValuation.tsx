@@ -5,6 +5,7 @@ import { PageTabs, PageTitle, Segmented, type TabItem } from '../components/ui/P
 import { LoadError, Page } from '../components/ui'
 import { PageDataFreshness } from '../components/ui/PageDataFreshness'
 import SmartLink from '../components/SmartLink'
+import ValuationPlainCard from '../features/macro/ValuationPlainCard'
 import { ValuationView } from '../features/macro/ValuationView'
 import type { IndexSnapshot } from '../features/macro/valuation'
 import { SpreadView } from '../features/macro/SpreadView'
@@ -37,7 +38,7 @@ export function resetIndexValuationCaches(): void {
 }
 
 export const INDEX_VALUATION_LEAD =
-  '各大指数现在站在自己历史的什么位置，股票相对债券贵不贵，以及用伯格公式把长期预期收益拆成「公司赚的」和「估值加减」。分位高说明相对过去偏贵，不是卖出信号。'
+  '看各大指数现在贵不贵。三个页签：和自己过去比、和买国债比、估算以后每年大概能赚多少。贵不是卖出信号。'
 
 export default function IndexValuation(): JSX.Element {
   const [params, setParams] = useSearchParams()
@@ -121,6 +122,7 @@ export default function IndexValuation(): JSX.Element {
           mkt: id === 'spread' ? (spreadMarket === 'us' ? 'us' : null) : null,
         })}
       />
+      {tab === 'valuation' && <ValuationPlainCard />}
       {tab === 'valuation' && indexes && (
         <PageDataFreshness
           checkedAt={indexes.checkedAt}

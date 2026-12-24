@@ -7,10 +7,20 @@ import { checkQuality, QUALITY_LABEL } from './quality'
 import './risk-summary.css'
 
 const names: Record<string, string> = {
-  sahm: '萨姆规则', claims: '初请失业金', hy: '高收益债利差', vix: 'VIX 波动率',
-  kre: '区域银行跑输标普', dd: '标普距高点回撤',
+  sahm: '失业率突然上升', claims: '每周新失业的人', hy: '差公司借钱多付的利息', vix: '市场恐慌程度（VIX）',
+  kre: '小银行股连续跑输大盘', dd: '标普比最高点跌了',
 }
-const labels = { yellow: '预警', red: '危险', green: '正常', gray: '缺失', blue: '参考' }
+const labels = { yellow: '留意', red: '危险', green: '正常', gray: '缺失', blue: '参考' }
+/** 每个阶段一句结论、一句做什么；完整规则仍按 stages.ts */
+const PLAIN = [
+  { title: '没有出事的苗头', action: '照平时的规则做，不用为它动。' },
+  { title: '有一点出事的苗头', action: '先别新买个股。已经拿着的不用因此卖。' },
+  { title: '出事的苗头不少', action: '不再加个股。该卖的，按买入前写好的条件卖。' },
+  { title: '已经在出事', action: '留着生活用的钱别动。指数按写好的规则分批买，别一次买满。' },
+] as const
+/** 利差换成百分点，其余照原单位 */
+const amount = (id: string, value: number, unit: string): string =>
+  id === 'hy' ? (value / 100).toFixed(2) + ' 个百分点' : value.toLocaleString('zh-CN') + (unit ? ' ' + unit : '')
 
 export function RiskSummary({ snap, compact = false }: { snap: MacroSnapshot; compact?: boolean }) {
   const { stage, score, entered, values } = stageFromSnapshot(snap)
@@ -25,26 +35,25 @@ export function RiskSummary({ snap, compact = false }: { snap: MacroSnapshot; co
   }).sort((a, b) => a.order - b.order)
   const triggers = rows.filter(r => r.tone === 'yellow' || r.tone === 'red')
   const valid = stage && !stageAffected.length
-  const status = !stage ? '信号待补全' : valid ? stage.name : '阶段待核实'
+  const status = !stage ? '信号还没到齐' : valid ? PLAIN[stage.level].title : '数据要先核对'
   const reason = !valid
     ? rows.filter(r => r.tone === 'gray').map(r => r.name + QUALITY_LABEL[r.quality.quality]).join('、') + '，暂缓判断。'
     : triggers.length
-      ? triggers.map(r => r.name + ' ' + labels[r.tone]).join(' · ')
-      : '六项信号均低于预警线。'
+      ? `${SIGNALS.length} 个信号里亮了 ${triggers.length} 个：` + triggers.map(r => r.name).join('、') + '。'
+      : '六个信号都正常。'
   const date = (snap.fetchedAt ?? snap.checkedAt ?? snap.generatedAt).slice(0, 10)
   return <div className={compact ? 'risk-brief' : 'risk-overview'}>
     <section className="risk-summary" data-level={valid ? stage.level : 'unknown'} aria-label="风险预算阶段">
       <div className="risk-line">
-        <span>{compact ? '宏观温度' : '风险预算阶段'}</span>
-        <small>{valid && score + ' 分 · '}{entered}/{SIGNALS.length} 项风险信号</small>
+        <span>{compact ? '宏观温度' : '美国有没有出事的苗头'}</span>
+        <small>{valid ? `阶段：${stage.name}（${score} 分）` : `${entered}/${SIGNALS.length} 个信号有数据`}</small>
       </div>
       <h2>{status}</h2>
       <p className="risk-reason">{reason}</p>
-      <p>仅影响主动额度与备用金，仓位目标看<Link to="/invest/strategy">综合策略</Link>。</p>
+      {valid && <p className="risk-do"><b>要做什么：</b>{PLAIN[stage.level].action}</p>}
+      {!compact && <p>它只管要不要新买个股。股票总共放多少，看<Link to="/invest/strategy">综合策略</Link>。</p>}
       {!compact && valid && <div className="risk-actions">
-        <p><b>当前规则</b>{stage.does[0]}</p>
-        <p><b>避免操作</b>{stage.doesNot[0]}</p>
-        <details><summary>查看完整规则</summary>
+        <details><summary>这个阶段的完整规则</summary>
           <p>{stage.summary}</p>
           <h3>这个阶段做什么</h3><ul>{stage.does.map(t => <li key={t}>{t}</li>)}</ul>
           <h3>这个阶段不做什么</h3><ul>{stage.doesNot.map(t => <li key={t}>{t}</li>)}</ul>
@@ -58,20 +67,20 @@ export function RiskSummary({ snap, compact = false }: { snap: MacroSnapshot; co
       </div>
     </section>
     {!compact && <section className="risk-evidence" aria-label="六项风险信号">
-      <div className="risk-line"><h2>美国风险信号</h2><small>展开查看阈值与来源</small></div>
+      <div className="risk-line"><h2>六个信号</h2><small>点开看多少算危险</small></div>
       {rows.map(({ signal, name, tone, quality, series }) => {
         const unit = signal.unit === 'pp' ? '个百分点' : signal.unit
         const date = series?.latest?.date
         return <details key={signal.id}>
           <summary>
             <span>{name}<small>{date || '无观测日期'}{series && snap.fetchedAt && !series.live ? ' · 沿用旧值' : ''}</small></span>
-            <strong>{values[signal.id] == null ? '—' : values[signal.id].toLocaleString('zh-CN') + ' ' + unit}</strong>
+            <strong>{values[signal.id] == null ? '—' : amount(signal.id, values[signal.id], unit)}</strong>
             <span className={'risk-tag risk-tag--' + tone}>{tone === 'gray' ? QUALITY_LABEL[quality.quality] : labels[tone]}</span>
             <ChevronDown size={15} aria-hidden="true"/>
           </summary>
           {quality.reason && <p>{quality.reason}</p>}
           <p>{signal.name} · {signal.hint}</p>
-          <p>预警 ≥ {signal.yellow} {unit}　危险 ≥ {signal.red} {unit}　来源 {signal.source}</p>
+          <p>到 {amount(signal.id, signal.yellow, unit)} 要留意，到 {amount(signal.id, signal.red, unit)} 算危险。来源 {signal.source}</p>
         </details>
       })}
     </section>}

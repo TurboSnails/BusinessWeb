@@ -7,6 +7,7 @@ import {
   scoreTone,
   visibleText,
 } from './labels'
+import PlainCard from '../../components/PlainCard'
 import { plainRadar } from './plain'
 import RadarShape from './RadarShape'
 import type { RadarDimensionId, RadarFile } from './types'
@@ -155,12 +156,8 @@ export default function ConclusionPanel({
   return (
     <section className="mr-conclusion" id="mr-conclusion" aria-labelledby="mr-conclusion-title">
       <h2 id="mr-conclusion-title" className="visually-hidden">结论</h2>
-      <div className="mr-plain" data-tone={heat ?? 'missing'} data-testid="mr-plain">
-        <h3>{plain.title}</h3>
-        <p className="mr-plain__do"><b>要做什么：</b>什么都不用做。它只量市场热不热，不决定买卖。</p>
-        <dl>{plain.rows.map(r => <div key={r.id} data-tone={r.tone}><dt>{r.label}</dt><dd>{r.word}</dd></div>)}</dl>
-        {plain.history && <p className="mr-plain__history">{plain.history}</p>}
-      </div>
+      <PlainCard testId="mr-plain" tone={heat === 'hot' ? 'bad' : heat === 'cold' ? 'good' : heat ? 'mid' : 'missing'} title={plain.title}
+        action="什么都不用做。它只量市场热不热，不决定买卖。" rows={plain.rows} note={plain.history} />
       <div className="mr-conclusion__grid">
         <div className="mr-conclusion__stack">
           <div className="mr-conclusion__main" data-tone={heat ?? 'missing'} data-testid="mr-conclusion-main">

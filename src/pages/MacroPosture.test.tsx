@@ -262,7 +262,7 @@ describe('MacroPosture 综合指标视图', () => {
     expect(screen.getByTestId('mp-distance-down').textContent).toContain('降一档')
     expect(within(screen.getByTestId('mp-distance-nearest')).getAllByRole('listitem')).toHaveLength(3)
     expect(screen.getByText(MACRO_POSTURE_FOOTER)).toBeTruthy()
-    expect(MACRO_POSTURE_LEAD).toContain('参考九位宏观投资人的公开方法')
+    expect(MACRO_POSTURE_LEAD).toContain('方法参考九位宏观投资人公开讲过的做法')
     expect(MACRO_POSTURE_FOOTER).toContain('九位中只有一位')
   })
 
