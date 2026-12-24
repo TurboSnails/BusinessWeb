@@ -5,6 +5,7 @@ import { riskUrl } from '../portfolio-risk/healthModel'
 import { useDailyTasks } from './DailyTasks'
 import { dailyHero, type DailyHero } from './dailyHero'
 import { useDailyOwner } from './useDailyOwner'
+import { hold } from '../../utils/hold'
 import { useLocalDay } from './useLocalDay'
 
 const TONE: Record<DailyHero['state'], string> = { task: 'watch', checking: 'unknown', gap: 'unknown', clear: 'ok', wait: 'ok' }
@@ -13,7 +14,7 @@ function Card({ day }: { day: string }) {
   const { owner } = useDailyOwner(day, { lazyMarkets: true })
   const { tasks, checking, nextReview, primary, result, retry } = useDailyTasks(true, owner)
   const hero = dailyHero({ tasks, checking, nextReview, rules: owner.rules })
-  return <section className="dc-local" aria-label="今日投资事项">
+  return <section className={hero.state === 'checking' ? 'dc-local hold-height' : 'dc-local'} style={hold(374, 309)} aria-label="今日投资事项">
     <div className="dc-title"><h2><ClipboardCheck size={19} aria-hidden="true"/>今日投资决策</h2>
       <Link to="/invest/daily">看原因和明细 <ArrowUpRight size={16} aria-hidden="true"/></Link>
     </div>

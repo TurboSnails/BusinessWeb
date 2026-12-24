@@ -14,6 +14,7 @@ import type { CandidateMarket } from '../features/candidates/validation'
 import { hasCandidate } from '../features/candidates/store'
 import { useUrlTab } from '../hooks/useUrlTab'
 import { fmtMoney, fmtMultiple, fmtPct } from '../utils/format'
+import { hold } from '../utils/hold'
 import '../styles/radar.css'
 
 type MarketFilter = 'all' | 'cn' | 'hk' | 'us'
@@ -274,7 +275,7 @@ function SideNote({ side, watch }: { side: Exclusion[]; watch: RadarResult['cycl
 export default function Radar(): JSX.Element {
   const [lib, setLib] = useState<PrefillLibrary | null | 'error'>(null)
   const [lynch, setLynch] = useState<Record<string, RadarLynch> | null | 'error'>(null)
-  const [cycle, setCycle] = useState<CycleReport | null>(null)
+  const [cycle, setCycle] = useState<CycleReport | null | undefined>(undefined)
   const [market, setMarket] = useUrlTab<MarketFilter>('market', MARKET_FILTERS, 'all')
   const [lane, setLane] = useUrlTab<Lane>('lane', LANES, 'value')
   const cand = useCandidates(true)
@@ -296,7 +297,7 @@ export default function Radar(): JSX.Element {
       setLynch(ok ? data : 'error')
       note('lynch', freshness, ok ? null : '数据结构异常')
     }).catch((e: unknown) => { if (active) { setLynch('error'); note('lynch', null, datasetErrorText(e)) } })
-    getJson<CycleReport>('market-cycle-report.json').then(b => active && setCycle(b)).catch(() => undefined)
+    getJson<CycleReport>('market-cycle-report.json').then(b => active && setCycle(b)).catch(() => { if (active) setCycle(null) })
     return () => { active = false }
   }, [])
 
@@ -317,10 +318,10 @@ export default function Radar(): JSX.Element {
   return (
     <Page className="radar-page">
       <PageTitle>机会雷达</PageTitle>
-      <PageDataFreshness datasets={[
+      <div className="hold-height" style={hold(63, 40)}><PageDataFreshness datasets={[
         { label: 'DCF 预填库价格', freshness: fresh.lib.freshness, error: fresh.lib.error },
         { label: '林奇分类 PE', freshness: fresh.lynch.freshness, error: fresh.lynch.error },
-      ]} />
+      ]} /></div>
       <section className="radar-intro">
         <p className="radar-summary">先分类，再按公司类型找价值回归与快速增长的线索。这是研究线索，不是买入建议。</p>
         <details className="radar-method">
@@ -336,6 +337,7 @@ export default function Radar(): JSX.Element {
             {lib && lib !== 'error' && ` 预填库更新于 ${lib.generatedAt.slice(0, 10)}；分类与增速来自林奇分类数据。`}
           </p>
         </details>
+        {cycle === undefined && <p className="radar-cycle hold-height" style={hold(119, 68)}>正在读取市场环境…</p>}
         {latest && (
           <p className="radar-cycle">
             市场环境（牛熊周期周报 {latest.weekEnding}）：A股 {latest.markets.csi300?.legacyState ?? '—'} · 恒指 {latest.markets.hsi?.legacyState ?? '—'} · 恒生科技 {latest.markets.hstech?.legacyState ?? '—'}。
@@ -352,7 +354,7 @@ export default function Radar(): JSX.Element {
         ))}
       </div>
 
-      {(lib === null || lynch === null) && !failed && <p role="status">正在加载预填库与分类数据…</p>}
+      {(lib === null || lynch === null) && !failed && <p role="status" className="hold-screen">正在加载预填库与分类数据…</p>}
       {failed && <p role="alert">预填库或分类数据暂时无法加载，请稍后再试。</p>}
 
       {result && (

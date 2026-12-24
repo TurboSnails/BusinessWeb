@@ -65,6 +65,16 @@ describe('财报日历页', () => {
     expect(box.textContent).toContain('不是外部热度')
   })
 
+  it('这一周没有财报时，直接写最近的一批是哪天、哪几家', async () => {
+    vi.stubGlobal('fetch', okFetch(calendar({ items: [
+      item({ code: 'AAA', name: '甲公司', date: '2026-12-08' }), item({ code: 'BBB', name: '乙公司', date: '2026-12-08' }), item({ code: 'CCC', name: '丙公司', date: '2026-12-10' }),
+    ] })))
+    renderPage()
+    const line = await screen.findByText(/最近的一批是/)
+    expect(line.textContent).toBe('最近的一批是 12/8（周二）：甲公司、乙公司。')
+    expect(screen.queryByRole('region', { name: '本周最受关注' })).toBeNull()
+  })
+
   it('A 股淡季：本周没有 A 股条目时说明下一个披露窗口', async () => {
     vi.stubGlobal('fetch', okFetch(calendar()))
     renderPage()

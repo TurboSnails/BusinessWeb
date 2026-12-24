@@ -450,6 +450,8 @@ th[aria-sort='descending'] .etf-sort__icon { color: var(--accent-ink); }
 .etf-name-link:hover,
 .etf-code-link:hover { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
 
+/* 「介绍和笔记」按钮只在手机卡片里用；电脑上各列都直接显示 */
+@media (min-width: 640px) { .etf-more { display: none; } }
 .etf-trend-cell__main { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; }
 .etf-status {
   display: inline-flex;
@@ -741,6 +743,12 @@ th[aria-sort='descending'] .etf-sort__icon { color: var(--accent-ink); }
   .etf-table .etf-chg:nth-child(4) { grid-area: chg; }
   .etf-table .etf-chg:nth-child(5) { grid-area: ret; align-self: start; padding-top: 2px; }
   .etf-table td.etf-chg::before { content: attr(data-label) ' '; color: var(--text-tertiary); font-size: 0.74rem; font-weight: 400; }
+  .etf-table > tbody > tr:not(.is-open, .etf-comparison-row) { grid-template-areas: 'name price' 'name chg' 'trend ret'; padding-bottom: 6px; }
+  .etf-table > tbody > tr:not(.is-open) > :is(.etf-c-profile, .etf-c-note, .etf-c-links) { display: none; }
+  .etf-table .etf-trend-cell { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; }
+  .etf-table .etf-trend-cell__main { flex-basis: 100%; }
+  .etf-table .etf-why[open] { flex-basis: 100%; }
+  .etf-more { display: inline-flex; align-items: center; min-height: 36px; padding: 0; border: 0; background: none; color: var(--accent-ink); font: inherit; font-size: 0.8rem; cursor: pointer; }
   .etf-table .etf-c-profile { grid-area: profile; margin-top: 6px; }
   .etf-table .etf-c-profile strong,
   .etf-table .etf-profile-text { display: inline; margin-right: 6px; }

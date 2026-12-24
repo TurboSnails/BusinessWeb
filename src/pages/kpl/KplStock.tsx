@@ -160,7 +160,7 @@ export default function KplStock(): JSX.Element {
     return () => controller.abort()
   }, [attempt])
   return <Page className="mm-page ks-page"><PageTitle>开盘啦 · 个股</PageTitle><KplTabs /><p className="mm-disclaimer">{KPL_DISCLAIMER}</p>
-    {load.state === 'loading' && <p className="mm-empty">加载中…</p>}
+    {load.state === 'loading' && <p className="mm-empty hold-screen">加载中…</p>}
     {load.state === 'missing' && <EmptyState title="个股数据尚未生成或暂不可用">交易日收盘后，涨停、炸板、龙虎榜与成交额榜齐备才发布；数据未就绪时保留上一份。</EmptyState>}
     {load.state === 'error' && (
       <LoadError reason="个股候选池这份读数现在拿不到。" detail={load.message} onRetry={retry} />

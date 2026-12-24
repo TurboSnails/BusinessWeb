@@ -162,7 +162,7 @@ export default function ShortTermTheme(): JSX.Element {
       <InvestmentOutline label="短线题材目录" items={[{ id: 'st-mood', label: '情绪分' }, { id: 'st-results', label: '打法结论' }, { id: 'st-scan', label: '第二批' }, { id: 'st-today', label: '今天的读数' }, { id: 'st-method', label: '说明' }]} />
       <section id="st-mood" className="st-section" aria-labelledby="st-mood-title">
         <h2 id="st-mood-title">今天短线有多热</h2>
-        {error ? <LoadError detail={error} onRetry={retry} /> : result ? <MoodScore r={result.data} verdict={MOOD_UI} /> : <p className="st-pending" role="status">读取中…</p>}
+        {error ? <LoadError detail={error} onRetry={retry} /> : result ? <MoodScore r={result.data} verdict={MOOD_UI} /> : <p className="st-pending hold-screen" role="status">读取中…</p>}
       </section>
 
       <Conclusions ui={UI} />

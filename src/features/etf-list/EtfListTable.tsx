@@ -26,7 +26,7 @@ export function TrendBadge({ trend }: { trend: Trend }): JSX.Element {
   )
 }
 
-function TrendCell({ view }: { view: EtfView }): JSX.Element {
+function TrendCell({ view, open, onOpen }: { view: EtfView; open: boolean; onOpen: () => void }): JSX.Element {
   const { trend, rec } = view
   return (
     <div className="etf-trend-cell">
@@ -41,6 +41,9 @@ function TrendCell({ view }: { view: EtfView }): JSX.Element {
           <EtfTechCell rec={rec} />
         </details>
       )}
+      <button type="button" className="etf-more" aria-expanded={open} aria-label={`${open ? '收起' : '展开'}${view.displayName}的介绍和笔记`} onClick={onOpen}>
+        {open ? '收起' : '介绍和笔记'}
+      </button>
     </div>
   )
 }
@@ -235,6 +238,13 @@ export default function EtfListTable({ label, views, sort, onSort, asOf, profile
   profileLabel: string
 }): JSX.Element {
   const [expandedCode, setExpandedCode] = useState<string | null>(null)
+  /** 手机上点开过「介绍和笔记」的；电脑上各列一直都在，不看这个 */
+  const [opened, setOpened] = useState<ReadonlySet<string>>(new Set())
+  const toggle = (code: string): void => setOpened(prev => {
+    const next = new Set(prev)
+    if (!next.delete(code)) next.add(code)
+    return next
+  })
   return (
     <TableWrap label={`${label}表格`} stickyFirst className="etf-table-wrap">
       <table className="ui-table etf-table">
@@ -257,9 +267,9 @@ export default function EtfListTable({ label, views, sort, onSort, asOf, profile
         <tbody>
           {views.map(view => (
             <React.Fragment key={`${view.sectionId}-${view.code}`}>
-              <tr>
+              <tr className={opened.has(view.code) ? 'is-open' : undefined}>
                 <NameCell view={view} />
-                <td className="etf-c-trend" data-label="走势"><TrendCell view={view} /></td>
+                <td className="etf-c-trend" data-label="走势"><TrendCell view={view} open={opened.has(view.code)} onOpen={() => toggle(view.code)} /></td>
                 <NumCells view={view} asOf={asOf} />
                 <ProfileCell view={view} expanded={expandedCode === view.code}
                   onToggle={() => setExpandedCode(code => code === view.code ? null : view.code)} />

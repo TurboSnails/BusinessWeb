@@ -220,7 +220,7 @@ export default function KnowledgeWorkspace(props: { api?: KnowledgeApi; initialT
     } catch (e) { sessionStorage.removeItem(cloudTokenKey); setError(errorText(e)) }
     finally { setBusy(false) }
   }
-  if (probing) return null
+  if (probing) return <div role="status" className="container page-loading">正在连接资料库…</div>
   if (!unlocked) return <Page className="kb-page"><div className="ss-card ss-unlock">
     <div className="ss-unlock__scene" aria-hidden="true" />
     <div className="ss-unlock__body">

@@ -10,6 +10,13 @@ export interface SiteUpdate {
 // 使用中文描述结果和使用方式，不从 Git 提交、构建或日常数据刷新自动生成。
 export const SITE_UPDATES: readonly SiteUpdate[] = [
   {
+    id: 'steady-and-shorter-2026-12-24',
+    date: '2026-12-24',
+    title: '页面打开不再乱跳，长页面短了一半，投多少钱可以自己填',
+    description: '以前打开页面时，内容会先冒出来又被顶下去，现在先占好位置再显示。「我的策略」里可以自己填一共打算投多少万元，每一笔买多少会跟着算，只存在你的设备上；钱不够买一手可转债时会写「先不买，放货币基金」。手机上，A 股 ETF 清单先只列名字、走势和涨跌，介绍点开再看；ETF 类型与风险、宏观攻守也短了一半多。财报日历先写作者模拟持仓里谁最早发财报；这一周没有时，直接写下一批是哪天。策略比例、信号和持仓都没有改。',
+    href: '/invest/my-rules#ip-owner-plan-title',
+  },
+  {
     id: 'home-says-it-first-2026-12-24',
     date: '2026-12-24',
     title: '打开首页就知道今天要不要操作',

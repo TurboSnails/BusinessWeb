@@ -28,7 +28,7 @@ export default function UsCompositeView({ state, onRetry }: {
   onRetry?: () => void
 }): JSX.Element {
   if (state.status === 'loading') {
-    return <p className="mp-status" role="status">宏观攻守综合指标加载中…</p>
+    return <p className="mp-status hold-screen" role="status">宏观攻守综合指标加载中…</p>
   }
   if (state.status === 'error') {
     return (

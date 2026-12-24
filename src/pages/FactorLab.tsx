@@ -432,7 +432,7 @@ export default function FactorLab(): JSX.Element {
 
       <div className="ss-body">
         {load.state !== 'ok' ? (
-          <p className="ss-p" data-testid="fl-status">{load.state === 'loading' ? '读数加载中…' : '读数暂时加载不了'}</p>
+          <p className={load.state === 'loading' ? 'ss-p hold-screen' : 'ss-p'} data-testid="fl-status">{load.state === 'loading' ? '读数加载中…' : '读数暂时加载不了'}</p>
         ) : (
           <>
             <BottomLine data={load.data} />

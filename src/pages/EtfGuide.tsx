@@ -66,10 +66,12 @@ function EtfCard({ etf }: { etf: EtfItem }): JSX.Element {
       </header>
       <p className="etf-item__focus">{etf.focus}</p>
       <dl className="etf-item__facts">
-        <div><dt>跟踪</dt><dd>{etf.tracks}</dd></div>
         <div><dt>适合</dt><dd>{etf.fit}</dd></div>
         <div className="etf-item__risk"><dt>风险</dt><dd>{etf.risk}</dd></div>
       </dl>
+      <details className="etf-item__more">
+      <summary>跟踪什么、费用和出处</summary>
+      <p className="etf-item__intro"><b>跟踪</b> {etf.tracks}</p>
       <p className="etf-item__intro">{etf.intro}</p>
       {v && sources.length > 0 && (
         <footer className="etf-item__verify">
@@ -98,6 +100,7 @@ function EtfCard({ etf }: { etf: EtfItem }): JSX.Element {
           </ul>
         </footer>
       )}
+      </details>
     </article>
   )
 }

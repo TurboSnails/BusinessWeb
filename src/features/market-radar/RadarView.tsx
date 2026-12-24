@@ -15,7 +15,7 @@ export default function RadarView({ state, onRetry }: {
   onRetry?: () => void
 }): JSX.Element {
   if (state.status === 'loading') {
-    return <p className="mr-status" role="status">市场雷达加载中…</p>
+    return <p className="mr-status hold-screen" role="status">市场雷达加载中…</p>
   }
   if (state.status === 'error') {
     const stale = state.message === STALE_DATA_MESSAGE

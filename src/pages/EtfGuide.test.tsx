@@ -40,7 +40,7 @@ describe('EtfGuide', () => {
       expect(screen.getAllByRole('heading', { level: 3, name: etf.ticker }).length).toBeGreaterThan(0)
       for (const part of [etf.tracks, etf.fit, etf.risk, etf.intro, etf.focus]) expect(text).toContain(part)
     }
-    expect(screen.getAllByRole('group').length).toBe(4)
+    expect(document.querySelectorAll('.etf-layer').length).toBe(4)
     const hrefs = screen.getAllByRole('link').map(a => a.getAttribute('href'))
     expect(hrefs).toEqual(expect.arrayContaining(['/industry-etf', '/invest/tech-etf-compare', '/notes', '/notes?kind=broad', '/notes?kind=sector']))
   })

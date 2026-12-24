@@ -1,13 +1,13 @@
 import React from 'react'
-import { cleanup, render, screen, within } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { DOMESTIC_CAPITAL, DOMESTIC_TIERS, domesticAmounts, spPremiums } from '../ownerPlanDomestic'
+import { DOMESTIC_CAPITAL, DOMESTIC_TIERS, domesticAmounts, parseCapital, spPremiums } from '../ownerPlanDomestic'
 import { OwnerPlanDomestic } from './OwnerPlanDomestic'
 import { OwnerPlanCard } from './OwnerPlanCard'
 import { MemoryRouter } from 'react-router-dom'
 
 beforeEach(() => { vi.useFakeTimers({ toFake: ['Date'] }); vi.setSystemTime(new Date('2026-12-24T08:00:00+08:00')) })
-afterEach(() => { cleanup(); vi.useRealTimers() })
+afterEach(() => { cleanup(); localStorage.clear(); vi.useRealTimers() })
 
 const fund = (code: string, close: number | null, iopv: number, tracks = '标普 500', kind = 'etf') => ({ code, name: `基金${code}`, kind, tracks, latest: { date: '2026-12-21', close, iopv } })
 const file = (close: number) => ({ funds: [fund('513500', 2.553, 2.3156), fund('159655', close, 1.7829), fund('513100', 1, 1, '纳斯达克 100'), fund('050025', 1, 1, '标普 500', 'otc'), fund('159612', null, 1.8)] })
@@ -40,6 +40,26 @@ describe('100 万、只在境内买', () => {
     for (const text of ['850,000 元', '50,000 元', '400,000 元', '340,000 元', '每只约 5,000 元，共 100,000 元']) expect(table.getByText(text)).toBeTruthy()
     expect(table.getAllByText('12,500 元')).toHaveLength(4)
     expect(await screen.findByText(/基金159655（159655）8\.8%，高于 3%，先不买/)).toBeTruthy()
+  })
+
+  it('自己填金额：每一笔跟着变并记住；钱不够凑齐转债时说清楚；填错按 100 万算', () => {
+    const { unmount } = render(<OwnerPlanDomestic readings={readings(0.85)} fetcher={fetcher(file(1.8))} />)
+    const input = screen.getByLabelText('一共打算投') as HTMLInputElement
+    expect(input.value).toBe('100')
+    fireEvent.change(input, { target: { value: '30' } })
+    const table = within(screen.getByTestId('ip-owner-plan-domestic-table'))
+    expect(table.getByText('每只约 1,500 元，共 30,000 元')).toBeTruthy()
+    expect(table.getByText('120,000 元')).toBeTruthy()
+    fireEvent.change(input, { target: { value: '20' } })
+    expect(table.getByText('先不买，20,000 元放货币基金')).toBeTruthy()
+    expect(table.getByText(/不够买 1 手.*总共约 26 万以上才凑得齐 20 只/)).toBeTruthy()
+    unmount()
+    render(<OwnerPlanDomestic readings={readings(0.85)} fetcher={fetcher(file(1.8))} />)
+    expect((screen.getByLabelText('一共打算投') as HTMLInputElement).value).toBe('20')
+    fireEvent.change(screen.getByLabelText('一共打算投'), { target: { value: 'abc' } })
+    expect(screen.getByRole('status').textContent).toContain('先按 100 万算')
+    expect(screen.getByText('340,000 元')).toBeTruthy()
+    expect([parseCapital('0'), parseCapital(''), parseCapital('1e9'), parseCapital(' 12.5 ')]).toEqual([null, null, null, 125_000])
   })
 
   it('溢价在 3% 以内写可以买；本月读数过期时不给规则③金额', async () => {

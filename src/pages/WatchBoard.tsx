@@ -10,6 +10,7 @@ import { loadDailyAnalysis, loadDailySnapshots } from '../features/daily-analysi
 import type { DailySnapshot } from '../features/daily-analysis/types'
 import RiskBudgetBlock from '../features/risk-budget/RiskBudgetBlock'
 import { MARKET_GROUPS, metricsWithBreadth, moodOf, readQuoteCache, writeQuoteCache, type QuoteCache, type QuoteRow } from '../features/watch/sentiment'
+import { hold } from '../utils/hold'
 import '../styles/watch.css'
 
 const fmt = (n: number, digits = 2): string => n.toLocaleString('zh-CN', { minimumFractionDigits: digits, maximumFractionDigits: digits })
@@ -107,7 +108,7 @@ function MarketsBlock({ groups, loading, data }: {
   const mover = priced.length > 1 && !loading
     ? priced.sort((a, b) => Math.abs(b.changePercent) - Math.abs(a.changePercent))[0] : null
   return (
-    <section className="watch-block watch-markets" aria-label="全球市场">
+    <section className={loading ? 'watch-block watch-markets hold-height' : 'watch-block watch-markets'} style={hold(306, 343)} aria-label="全球市场">
       <BlockHead title="三地指数" note="A 股、港股红涨绿跌 · 美股绿涨红跌" to="/pulse" link="热力图与走势" />
       <div className="watch-quotes">
         {markets.map(({ id, title, redUp, lead, state }) => <div key={id}>
@@ -146,7 +147,7 @@ function AShareBlock({ data, loading, error, onRetry }: {
 }): JSX.Element {
   if (!data) {
     return (
-      <section className="watch-block" aria-label="A股情绪">
+      <section className={loading ? 'watch-block hold-height' : 'watch-block'} style={hold(790, 547)} aria-label="A股情绪">
         <BlockHead title="A股情绪" to="/daily-analysis" link="每日复盘" />
         {loading
           ? <p className="watch-muted" role="status">正在获取 A 股复盘…</p>

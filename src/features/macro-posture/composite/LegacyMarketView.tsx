@@ -256,7 +256,7 @@ export default function LegacyMarketView({
   return (
     <>
       {status === 'loading' && (
-        <p className="mp-status" role="status">宏观攻守数据加载中…</p>
+        <p className="mp-status hold-screen" role="status">宏观攻守数据加载中…</p>
       )}
       {status === 'error' && (
         <LoadError

@@ -227,6 +227,11 @@ export default function CandidatesPanel(): JSX.Element {
       ) : null}
       {state.status === 'ready' ? (
         <>
+          <p className="mp-section-lead" data-testid="mp-candidates-summary">
+            试过 {state.data.candidates.length} 个新指标，{(n => n ? `采用了 ${n} 个，已经并进现在的规则` : '一个都没采用')(state.data.candidates.filter(c => c.verdict === 'adopt').length)}。
+          </p>
+          <details className="mp-expand mp-fold">
+          <summary>看每个指标怎么检验的</summary>
           <div className="mp-candidate-research__prereg">
             <p>{visibleText(state.data.preregistered)}</p>
             <p><strong>对照基准：</strong>{visibleText(state.data.baselineLabel)}</p>
@@ -265,6 +270,7 @@ export default function CandidatesPanel(): JSX.Element {
               </div>
             )
           })}
+          </details>
         </>
       ) : null}
     </section>

@@ -9,6 +9,7 @@ import { useDailyTasks } from './DailyTasks'
 import { dailyHero, TASK_LABEL, type DailyHero, type Task } from './dailyHero'
 import type { OwnerBook } from './ownerModel'
 import { useDailyOwner } from './useDailyOwner'
+import { hold } from '../../utils/hold'
 import { useLocalDay } from './useLocalDay'
 
 const DOT: Record<Task['tone'], string> = {
@@ -26,7 +27,7 @@ function Change({ label, profit }: { label: string; profit: Profit | null }) {
 export function HoldingsSummary({ book, value }: { book: OwnerBook; value: number | null }) {
   const ready = book.status === 'ready'
   const [whole, cents] = value === null ? [] : usd(value, 2).split('.')
-  return <section className="hh-book" aria-label="作者模拟持仓概况">
+  return <section className={book.status === 'loading' ? 'hh-book hold-height' : 'hh-book'} style={hold(199, 206)} aria-label="作者模拟持仓概况">
     <p className="rf-sub">{`作者模拟持仓，非实盘${ready ? ' · ' + book.label : ''}`}</p>
     {!ready || value === null
       ? <p role="status" className="hh-gap">{book.status === 'loading' ? '正在读取行情…'
@@ -50,7 +51,7 @@ export function TodayFocus({ hero }: { hero: DailyHero }) {
     {hero.official && <p className="rf-sub hh-official">{hero.official}</p>}
     {hero.notes.length > 0 && <p className="rf-sub">{hero.notes.join('')}</p>}
   </>
-  return <section className="hh-today" data-state={hero.state} aria-label="今天最重要的事">
+  return <section className={hero.state === 'checking' ? 'hh-today hold-height' : 'hh-today'} style={hold(230, 206)} data-state={hero.state} aria-label="今天最重要的事">
     <div role="status">
       {hero.lead && <p className="rf-tag">{hero.lead}</p>}
       <h2 className="rf-hero__title">{hero.title}</h2>

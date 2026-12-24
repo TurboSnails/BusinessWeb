@@ -54,7 +54,7 @@ describe('我的策略页', () => {
     expect(Array.from(document.querySelectorAll('.ip-rules > li'), li => li.id)).toEqual([
       'rule-posture', 'rule-cbond', 'rule-refill', 'rule-broad',
     ])
-    expect(headings).toEqual(['这个月要做什么', '这笔钱怎么分', '100 万、只在境内买：每一笔买多少', '加仓前检查清单', '每条规则怎么用'])
+    expect(headings).toEqual(['这个月要做什么', '这笔钱怎么分', '只在境内买：每一笔买多少', '加仓前检查清单', '每条规则怎么用'])
     expect(within(screen.getByRole('region', { name: '这个月要做什么' })).getAllByRole('listitem')).toHaveLength(4)
     expect(screen.getByRole('link', { name: '我的持仓' }).getAttribute('href')).toBe('/invest/my-plan')
   })

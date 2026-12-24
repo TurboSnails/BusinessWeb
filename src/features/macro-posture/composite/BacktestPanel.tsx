@@ -72,6 +72,8 @@ export default function BacktestPanel({ data }: { data: CompositeFile }): JSX.El
         本节的收益与回撤按标普月均价、按月记账，适合比较各写法，但会把急跌算浅。回撤主口径是「次月第 3 个交易日收盘成交、按日净值」：现行策略（上限 100%）约 −33%（2020 年 2–3 月），持有标普约 −55%，见<Link to="/invest/strategy#cs-caliber">综合策略 · 回撤按哪个口径</Link>。
       </p>
 
+      <details className="mp-expand mp-fold">
+      <summary>看图表、分档统计和前推记录</summary>
       <h3>时间线</h3>
       <TimelineChart timeline={bt.timeline} />
 
@@ -320,6 +322,7 @@ export default function BacktestPanel({ data }: { data: CompositeFile }): JSX.El
       <ul className="mp-disclosures" data-testid="mp-disclosures">
         {bt.disclosures.map(text => <li key={text}>{text}</li>)}
       </ul>
+      </details>
     </section>
   )
 }

@@ -9,7 +9,8 @@ import {
   MEGA_CAP, shortDay, SLOT_LABEL, staleDays, venueKey, VENUE_NAME, weekDays, weekdayLabel,
   type CnNotice, type EarningsCalendar, type EarningsItem, type Filters, type Slot, type VenueFilter,
 } from '../features/earnings/model'
-import { exchangeDay, exchangeDays, hasReported } from '../features/earnings/nextCompanyEvent'
+import { exchangeDay, exchangeDays, hasReported, nextCompanyEvent } from '../features/earnings/nextCompanyEvent'
+import { OWNER_LINES } from '../features/investment-plan/ownerPortfolio'
 import { venueOf } from '../features/candidates/markets'
 import { useUrlTab } from '../hooks/useUrlTab'
 import { loadDataJson } from '../utils/dataJson'
@@ -64,7 +65,26 @@ function FilterBar({ filters, setFilters, counts }: { filters: Filters; setFilte
   )
 }
 
-function OffSeason({ data, venue }: { data: EarningsCalendar; venue: VenueFilter }): JSX.Element {
+/** 这一周没有时，直接告诉读者下一批是哪天、哪几家 */
+function NextBatch({ data, after, filters, pool }: { data: EarningsCalendar; after: string; filters: Filters; pool: Set<string> }): JSX.Element | null {
+  const later = data.items.filter(i => i.date > after && !hasReported(i) && matches(i, filters, pool))
+  if (!later.length) return null
+  const day = later.reduce((min, i) => (i.date < min ? i.date : min), later[0].date)
+  const names = later.filter(i => i.date === day)
+  const shown = names.slice(0, 5)
+  return <p>最近的一批是 <strong>{shortDay(day)}（{weekdayLabel(day)}）</strong>：{shown.map(i => i.name).join('、')}{names.length > shown.length && ` 等 ${names.length} 家`}。</p>
+}
+
+/** 作者模拟持仓里，接下来最先发财报的是谁 */
+function HoldingNext({ data, now }: { data: EarningsCalendar; now: Date }): JSX.Element | null {
+  const events = OWNER_LINES.flatMap(l => nextCompanyEvent(data, 'us', l.code, now) ?? []).sort((a, b) => a.date.localeCompare(b.date))
+  const first = events[0]
+  if (!first) return null
+  const same = events.filter(e => e.date === first.date)
+  return <p className="ec-holding">作者模拟持仓里最早的是 <strong>{same.map(e => e.name).join('、')}，{shortDay(first.date)}（{weekdayLabel(first.date)}）{first.confirmed ? '' : '，日期还没确认'}</strong>。<Link to="/invest/daily">看每日决策</Link></p>
+}
+
+function OffSeason({ data, venue, next: nextBatch }: { data: EarningsCalendar; venue: VenueFilter; next: React.ReactNode }): JSX.Element {
   const next = data.seasons.cn?.next
   return (
     <div className="ec-empty" role="note">
@@ -78,7 +98,8 @@ function OffSeason({ data, venue }: { data: EarningsCalendar; venue: VenueFilter
           <p>这一周公司库里的港股没有已通告的业绩日。</p>
           <p className="ec-muted">{data.seasons.hk?.rule}</p>
         </>
-      ) : <p>这一周没有收录范围内的财报，或都被筛选条件排除了。</p>}
+      ) : <p>这一周没有要发财报的公司（按现在的筛选）。</p>}
+      {nextBatch}
     </div>
   )
 }
@@ -94,10 +115,9 @@ function WeekView({ data, days, filters, pool, title, localByVenue }: {
   const byDay = groupByDay(shown, days)
   return (
     <>
-      <section className="ec-watch" aria-labelledby="ec-watch-title">
+      {watched.length > 0 && <section className="ec-watch" aria-labelledby="ec-watch-title">
         <h2 id="ec-watch-title">{title}最受关注</h2>
-        <p className="ec-muted">站内口径，不是外部热度：候选池 +3，站内评级优先关注 / 优先跟踪 +2、条件关注 +1，大市值（≥ {MEGA_CAP.USD / 1e8} 亿美元 / ≥ {MEGA_CAP.HKD / 1e12} 万亿港元）+1；至少 1 分，最多 8 家。A 股条目没有市值数据，不计大市值分。</p>
-        {watched.length ? (
+        <details className="ec-fold"><summary>按什么排的</summary><p>站内口径，不是外部热度：候选池 +3，站内评级优先关注 / 优先跟踪 +2、条件关注 +1，大市值（≥ {MEGA_CAP.USD / 1e8} 亿美元 / ≥ {MEGA_CAP.HKD / 1e12} 万亿港元）+1；至少 1 分，最多 8 家。A 股条目没有市值数据，不计大市值分。</p></details>
           <ol className="ec-watch__list">
             {watched.map(i => (
               <li key={`${i.market}:${i.code}`}>
@@ -108,10 +128,11 @@ function WeekView({ data, days, filters, pool, title, localByVenue }: {
               </li>
             ))}
           </ol>
-        ) : <p className="ec-muted">这一周没有符合上述口径的公司。</p>}
-      </section>
+      </section>}
 
-      {shown.length === 0 ? <OffSeason data={data} venue={filters.venue} /> : (
+      {shown.length === 0 ? (
+        <OffSeason data={data} venue={filters.venue} next={<NextBatch data={data} after={days[days.length - 1]} filters={filters} pool={pool} />} />
+      ) : (
         <div className="ec-week" role="list" aria-label="按日财报日历">
           {days.map(day => {
             const slots = byDay.get(day)!
@@ -225,9 +246,11 @@ function CnNoticesView({ data, filters, pool }: { data: EarningsCalendar; filter
 }
 
 function SourceList({ data }: { data: EarningsCalendar }): JSX.Element {
+  const failed = Object.values(data.sources).filter(s => s.ok === false).length
   return (
     <section className="ec-sources" aria-labelledby="ec-sources-title">
-      <h2 id="ec-sources-title" className="ec-h2">数据来源</h2>
+      <details className="ec-fold" open={failed > 0}>
+      <summary><h2 id="ec-sources-title" className="ec-h2">数据来源</h2><span className="ec-muted">{failed ? `${failed} 个本次没取到` : '本次都正常'}</span></summary>
       <ul>
         {Object.entries(data.sources).map(([id, s]) => (
           <li key={id}>
@@ -241,6 +264,7 @@ function SourceList({ data }: { data: EarningsCalendar }): JSX.Element {
         美股、港股的日期与一致预期来自 Yahoo Finance（经 yfinance 采集，Zacks / LSEG 等汇总口径，仅供个人研究）；港股官方会议日来自港交所披露易；A 股来自交易所预约披露表与公司公告（东方财富数据中心整理）。
         「这次要验证什么」、评级、林奇分类与三情景取自本站公司研究页，是研究假设，不是预测。观察，不是买卖指令。
       </p>
+      </details>
     </section>
   )
 }
@@ -298,8 +322,11 @@ export default function Earnings({ now }: { now?: Date } = {}): JSX.Element {
     <Page className="earnings-page">
       <PageTitle>财报日历</PageTitle>
       <section className="ec-intro">
-        <h2>财报日历：日期、一致预期与站内要验证的事</h2>
-        <p>公司库里的公司，加上公司库外市值 ≥ 500 亿美元的美股（标「库外」，只有日期、一致预期与实际结果，没有站内研究），未来六周的财报日（盘前 / 盘后、日期是否已确认）、一致预期、近四季超预期幅度，以及我们自己的研究：站内评级、林奇分类、三情景位置和「这次要验证什么」。只整理事实与研究假设，不预测财报结果，也不是买卖指令。</p>
+        <p>未来六周谁要发财报、市场预计多少、这次该盯什么。不预测结果，也不是买卖建议。</p>
+        <details className="ec-fold">
+          <summary>收录了哪些公司</summary>
+          <p>公司库里的公司，加上公司库外市值 ≥ 500 亿美元的美股（标「库外」，只有日期、一致预期与实际结果，没有站内研究）。每家列出盘前 / 盘后、日期是否已确认、一致预期、近四季超预期幅度，以及站内评级、林奇分类、三情景位置和「这次要验证什么」。</p>
+        </details>
       </section>
 
       {load.state === 'loading' && <p role="status" className="ec-muted">正在加载财报日历…</p>}
@@ -323,6 +350,7 @@ export default function Earnings({ now }: { now?: Date } = {}): JSX.Element {
             </Callout>
           )}
 
+          <HoldingNext data={data} now={clock} />
           <Segmented<View>
             label="视图"
             value={view}

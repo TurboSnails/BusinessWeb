@@ -108,6 +108,6 @@ export default function StrategyHealth() {
       </details>
       <Link to="/invest/strategy-lab?tab=forward">前推日历与研究依据 ↗</Link>
     </div>
-    {rows?<Board rows={rows}/>:<p role="status">正在核对各策略的前推记录…</p>}
+    {rows?<Board rows={rows}/>:<p role="status" className="hold-screen">正在核对各策略的前推记录…</p>}
   </Page>
 }

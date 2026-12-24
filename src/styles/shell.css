@@ -1076,8 +1076,21 @@ a.chapter-nav__item:hover {
 }
 
 /* ---------- 路由懒加载提示 ---------- */
+/* 内容没到之前先占满一屏：页脚和下面的内容不会先露出来、再被顶下去 */
+#main-content,
+.page-loading,
+.hold-screen {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+/* 单块内容按成品高度占位，两个数由 utils/hold.ts 给 */
+.hold-height { min-height: var(--hold-m); }
+@media (min-width: 768px) {
+  .hold-height { min-height: var(--hold-d); }
+}
+
 .page-loading {
-  min-height: 40vh;
   color: var(--text-secondary);
   text-align: center;
   padding-top: 20vh;

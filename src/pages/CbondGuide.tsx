@@ -25,6 +25,8 @@ export default function CbondGuide(): JSX.Element {
   const mayJoin = !!holdings.rankDate && holdings.bonds.length > 0 && !!latestRankDate && latestRankDate <= holdings.rankDate
   const latestRanking = data?.rankings.reduce<typeof data.rankings[number] | null>((latest, r) => !latest || r.rankDate > latest.rankDate ? r : latest, null) ?? null
   const [settings, setSettings] = usePlannerSettings()
+  // 名单和公告都到齐前先占住一屏，免得下面的内容被顶来顶去，也不先闪一下「核查不完整」
+  const loading = forward.kind === 'loading' || alerts.kind === 'loading'
 
   return (
     <Page className="cg-page" title="可转债双低 · 操作指南">
@@ -33,7 +35,7 @@ export default function CbondGuide(): JSX.Element {
           <h2 id="cg-today">今天要做什么</h2>
           <button type="button" onClick={refresh}>刷新</button>
         </div>
-        <div aria-live="polite">
+        <div aria-live="polite" className={loading ? 'hold-screen' : undefined}>
           {forward.kind === 'ready' ? <TodayAction state={state} hasNotice={urgent.length > 0} />
             : <p className="cg-decision">名单{resultText(forward)}，先别操作，等名单核实后再看。</p>}
           <MonthProgress state={state} ready={forward.kind === 'ready'} today={beijingDate(now)} />
@@ -49,7 +51,7 @@ export default function CbondGuide(): JSX.Element {
         <h2 id="cg-urgent">先看这里：有转债发了公告</h2>
         {urgent.map(([code, alert]) => <RiskAlert key={code} code={code} alert={alert} now={now} />)}
       </section>}
-      {(coverage.globallyBlocked || coverage.unknown.size > 0) && <p className="cg-warning" role="status">
+      {alerts.kind !== 'loading' && (coverage.globallyBlocked || coverage.unknown.size > 0) && <p className="cg-warning" role="status">
         <strong>核查不完整。</strong>{alerts.kind === 'ready'
           ? coverage.globallyBlocked ? '强赎公告的检查不是最新的，可能漏掉刚发的公告。' : '部分转债的强赎公告还没核实。'
           : `赎回核查${resultText(alerts)}。`}买入数量已停用{coverage.globallyBlocked ? '' : '（待核实的转债）'}，先去券商核对。

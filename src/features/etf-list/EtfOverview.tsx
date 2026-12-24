@@ -1,6 +1,7 @@
 import React from 'react'
 import { fmtPct } from '../../utils/format'
 import { toneOf } from './EtfListTable'
+import { hold } from '../../utils/hold'
 import type { EtfSummary } from './model'
 
 /** 页顶「一眼看」：今天多少只在涨势、震荡、跌势，近 20 日哪个板块强、哪个弱。只描述走势，不给买卖建议。 */
@@ -12,7 +13,7 @@ export default function EtfOverview({ summary, status, onRetry, onPickGroup }: {
   onPickGroup(name: string): void
 }): JSX.Element {
   if (status === 'loading') {
-    return <section className="etf-overview" aria-label="今日概览"><p className="etf-overview__muted">正在读取最新行情…</p></section>
+    return <section className="etf-overview hold-height" style={hold(893, 512)} aria-label="今日概览"><p className="etf-overview__muted">正在读取最新行情…</p></section>
   }
   if (status === 'error' || summary.counted === 0) {
     return (

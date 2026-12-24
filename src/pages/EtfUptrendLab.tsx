@@ -68,6 +68,7 @@ export default function EtfUptrendLab(): JSX.Element {
         if (!live) return
         const d = asDay(body)
         if (d) setDayCache(c => ({ ...c, [dayKey]: d }))
+        else setError('日快照格式不对')
       })
       .catch(e => { if (live) setError(e instanceof Error ? e.message : '日快照失败') })
     return () => { live = false }
@@ -110,6 +111,8 @@ export default function EtfUptrendLab(): JSX.Element {
   }, [reconOpen, recon])
 
   const day = dayKey ? dayCache[dayKey] : null
+  // 第一份名单到齐前只显示「正在读取」，免得各块先后冒出来
+  const waiting = !error && (loading || !Object.keys(dayCache).length)
   const prev = prevKey ? dayCache[prevKey] : null
   // 只在前一日数据变化时重建，否则下面的 useMemo 每次渲染都会失效
   const prevSet = useMemo(() => prev ? new Set(prev.rows.map(r => r[0])) : null, [prev])
@@ -161,7 +164,7 @@ export default function EtfUptrendLab(): JSX.Element {
     <Page title="ETF 主升浪（实验）" className="uptrend">
       <PageToolbar note="同花顺「主升浪」完整存档：名单、历史上涨区间、AI 上涨原因、倒推历史。来源非自有模型；名单会事后改写。" />
       <Callout tone="warn" title="外部名单 · 观察中">不是自有信号、不是买卖指令。本站未接实时补拉接口，以定时采集存档为准。</Callout>
-      {loading && !error && !index && <p role="status" className="up-loading">正在读取名单…</p>}
+      {waiting && <p role="status" className="up-loading hold-screen">正在读取名单…</p>}
       {error && (
         <LoadError
           reason="ETF 主升浪名单这份读数现在拿不到。"
@@ -170,7 +173,7 @@ export default function EtfUptrendLab(): JSX.Element {
         />
       )}
 
-      {index && meta && (
+      {!waiting && index && meta && (
         <dl className="up-stats" aria-live="polite">
           <div><dt>主升浪 ETF</dt><dd><span className="num">{meta.n.all ?? '—'}</span><small>只</small></dd></div>
           <div><dt>趋势回踩</dt><dd><span className="num">{meta.n.trend_retracement ?? '—'}</span><small>只</small></dd></div>

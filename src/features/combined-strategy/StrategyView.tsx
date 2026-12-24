@@ -38,7 +38,7 @@ export default function StrategyView({ state, onRetry }: {
   if (state.status === 'loading') {
     return (
       <>
-        <p className="cs-status" role="status">综合策略加载中…</p>
+        <p className="cs-status hold-screen" role="status">综合策略加载中…</p>
         {riskCard}
       </>
     )

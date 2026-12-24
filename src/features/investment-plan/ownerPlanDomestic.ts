@@ -1,4 +1,4 @@
-// 「100 万、只在境内买」的逐笔清单：按 ownerPlan.ts 的比例换算成金额，只是示例，不改方案比例、信号和历史数字。
+// 「只在境内买」的逐笔清单（金额可以自己填，默认 100 万）：按 ownerPlan.ts 的比例换算成金额，只是示例，不改方案比例、信号和历史数字。
 // 境内买不到 DBMF、KMLM，那部分放货币基金；标普溢价线用 L-112 事先写定的 3%（docs/research/qdii-premium-2026-11-30/RESULTS.md）。
 import { PREMIUM_LINE_PCT } from '../plan/decisionLines'
 import { OWNER_PLAN } from './ownerPlan'
@@ -6,6 +6,10 @@ import { OWNER_PLAN } from './ownerPlan'
 export const DOMESTIC_CAPITAL = 1_000_000
 export const PREMIUM_LINE = PREMIUM_LINE_PCT / 100
 export const CBOND_COUNT = 20
+/** 1 手 10 张转债大约要多少钱：双低名单里的转债价格多在 80–135 元 */
+export const CBOND_LOT = 1_300
+/** 自己填的本金范围（万元） */
+export const CAPITAL_WAN = { min: 1, max: 100_000 } as const
 export const BROAD_ETFS = [
   { code: '510300', name: '沪深 300' }, { code: '510500', name: '中证 500' },
   { code: '512100', name: '中证 1000' }, { code: '159915', name: '创业板' },
@@ -36,6 +40,12 @@ export function domesticAmounts(eq: number, capital = DOMESTIC_CAPITAL) {
     /** 标普溢价没降、规则④没信号时，先放货币基金的全部金额：和档位无关 */
     parked: hold + refill + broad,
   }
+}
+
+/** 输入框里的「多少万」；填得不对返回 null */
+export function parseCapital(text: string): number | null {
+  const n = Number(text.trim())
+  return text.trim() && Number.isFinite(n) && n >= CAPITAL_WAN.min && n <= CAPITAL_WAN.max ? Math.round(n * 10_000) : null
 }
 
 export interface PremiumReading { code: string; name: string; date: string; premium: number }

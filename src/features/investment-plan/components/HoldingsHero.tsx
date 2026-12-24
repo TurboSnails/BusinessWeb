@@ -9,6 +9,7 @@ import { sumProfit, type Profit, type ProfitRow } from '../ownerProfit'
 import { BENCHMARKS, type TrackingResult } from '../tracking'
 import { OWNER_CAPITAL_USD } from '../ownerPortfolio'
 import { pct, rfTone, usd } from './profitFormat'
+import { hold } from '../../../utils/hold'
 import { ownerWorstReplay } from './StressSection'
 
 export type TrackingOk = Extract<TrackingResult, { state: 'ok' }>
@@ -79,7 +80,7 @@ export function HoldingsHero({ marks, holdings, ok, value, recordedTotal, availa
           <p className="rf-sub">当前市值 · {marks ? marks.label : `本金 ${usd(capital)}`}</p>
           <strong className="rf-hero__big">{whole}{cents && <small>.{cents}</small>}</strong>
           {warning && <p className="hf-hero__warn" role="status">{warning}</p>}
-          <div className="hf-hero__gains">
+          <div className="hf-hero__gains hold-height" style={hold(116, 116)}>
             {marks ? <>
               <div className="rf-metric rf-metric--lg"><Gain label={dailyLabel} amount={signed(daily)} rate={daily} /></div>
               <div className="rf-metric rf-metric--lg" data-testid="ip-track-summary"><Gain label="累计盈亏" amount={signed(cumulative)} rate={cumulative} />

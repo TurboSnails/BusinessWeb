@@ -10,6 +10,7 @@ import { headings, type Board } from './model'
 import type { PostureSnapshot } from './posture'
 import { markets } from './structure'
 import { DimensionDetail } from './DimensionDetail'
+import { hold } from '../../utils/hold'
 import { deskUrl } from './topics'
 
 const icons = { risk: OctagonAlert, watch: TriangleAlert, neutral: Info, support: CircleCheck, unknown: CircleHelp }
@@ -35,7 +36,7 @@ function UsPlan({ posture, refresh }: { posture?: PostureSnapshot | null; refres
   const cap = readEquityCap()
   const plan = strategy && strategy.freshness?.stale === false && !strategy.freshness.partial && posture
     ? officialPlan(strategy.data, posture, nyClock(new Date()).date, cap) : null
-  if (strategy === undefined || posture === undefined) return <p>正在核对美股正式档位…</p>
+  if (strategy === undefined || posture === undefined) return <p className="hold-height" style={hold(222, 200)}>正在核对美股正式档位…</p>
   if (!plan) return <div className="idk-focus" data-tone="unknown">
     <Signal tone="unknown">暂不提供仓位比例</Signal>
     <p>正式档位缺失、过期或与日线不一致。请刷新并核对综合策略，暂不据此调仓。</p>

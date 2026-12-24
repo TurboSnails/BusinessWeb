@@ -135,7 +135,7 @@ function RegionView({ region, ...controls }: { region: Region } & RangeControls)
       <button type="button" disabled={busy} className="idk-refresh" onClick={()=>retry(n=>n+1)}><RefreshCw size={15} aria-hidden="true"/>{empty||missing?'重试':'刷新'}</button>
     </div>
   const notice = <>
-    {busy && <p className="idk-loading" role="status">正在读取市场数据…</p>}
+    {busy && <p className="idk-loading hold-screen" role="status">正在读取市场数据…</p>}
     {empty ? <p role="alert">暂时无法读取市场数据，请重试。已保存的复盘仍可回看。</p>
       : missing > 0 && <p role="status">有 {missing} 份数据暂不可用。其余指标按各自日期展示。</p>}
   </>
