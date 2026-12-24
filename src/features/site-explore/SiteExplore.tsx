@@ -9,6 +9,7 @@ import { loadSiteIndex } from '../site-search/load'
 import { openSitePath } from '../site-search/navigate'
 import type { SiteIndex } from '../site-search/types'
 import { buildExploreGraph, selectSeeds, type ExploreGraph } from './model'
+import { errorText } from '../../utils/errorText'
 import '../knowledge/knowledge.css'
 import './site-explore.css'
 
@@ -50,7 +51,7 @@ export default function SiteExplore(): JSX.Element {
     setState({ status: 'loading' })
     loadAll(revision > 0).then(
       data => { if (active) setState({ status: 'ready', ...data }) },
-      (e: unknown) => { if (active) setState({ status: 'error', message: e instanceof Error ? e.message : String(e) }) },
+      (e: unknown) => { if (active) setState({ status: 'error', message: errorText(e) }) },
     )
     return () => { active = false }
   }, [revision])

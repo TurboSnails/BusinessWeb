@@ -5,6 +5,7 @@ import { Loading, RefreshButton } from './DataChrome'
 import { FLASH_SOURCE_URL, parseFlash, type FlashItem } from './feeds'
 import { usdcUrl } from './api'
 import { PanelGuide } from './PanelGuide'
+import { errorText } from '../../utils/errorText'
 import './feeds.css'
 
 /** 自动刷新间隔：2 分钟；页面在后台（document.hidden）时不请求，回到前台若已超过间隔立即补一次 */
@@ -52,7 +53,7 @@ function useFlashFeed(auto: boolean) {
       setUpdatedAt(new Date())
     } catch (reason: unknown) {
       if (current.signal.aborted) return
-      setError(reason instanceof Error ? reason.message : '快讯暂时取不到')
+      setError(errorText(reason, '快讯暂时取不到'))
     } finally {
       if (!current.signal.aborted) setLoading(false)
     }

@@ -1,13 +1,14 @@
 import React from 'react'
 import { EmptyState } from './Card'
 import { cx } from './Page'
+import { plainErrorText } from '../../utils/errorText'
 
 /** 把 loader 抛出的技术信息收成小字，避免正文直接出现「HTTP 500」 */
 export function loadErrorDetail(message?: string | null): string | undefined {
   if (!message) return undefined
   const http = message.match(/HTTP\s*(\d{3})/i) ?? message.match(/^(\d{3})$/)
   if (http) return `HTTP ${http[1]}`
-  return message
+  return plainErrorText(message)
 }
 
 /** 给读者看的白话原因；技术细节走 detail */

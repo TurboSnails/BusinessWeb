@@ -4,6 +4,7 @@ import { aggregateCandles, combineAmount, combineVolume, fetchHistory, periodKey
 import type { HistoryCandle, HistorySymbol, Period } from './chinaHistory'
 import '../../styles/china-market.css'
 import { useElementWidth } from '../../hooks/useElementWidth'
+import { errorText } from '../../utils/errorText'
 
 const number = (n: number) => n.toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 const chinaDate = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Shanghai' })
@@ -91,7 +92,7 @@ function HistoryCard({ title, symbol, metric = symbol ? 'price' : 'volume' }: { 
           if (active) setResult({ rows: (metric === 'amount' ? combineAmount : combineVolume)(sh.rows, sz.rows, period), fetchedAt: sh.fetchedAt < sz.fetchedAt ? sh.fetchedAt : sz.fetchedAt })
         }
       } catch (e) {
-        if (active) setError(controller.signal.aborted ? '行情请求超时，请重试' : e instanceof Error ? e.message : '行情暂时无法获取')
+        if (active) setError(controller.signal.aborted ? '行情请求超时，请重试' : errorText(e, '行情暂时无法获取'))
       } finally {
         clearTimeout(timer)
         if (active) setLoading(false)

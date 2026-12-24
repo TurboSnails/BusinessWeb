@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { CSI500_CONSTITUENTS } from '../../data/csi500'
 import { HK_INDEX_NAMES } from '../../data/hsi'
 import { fetchHeatmapQuotes } from '../../services/heatmapQuotes'
+import { errorText } from '../../utils/errorText'
 
 // ============ 数据类型 ============
 export interface HeatmapStock {
@@ -245,7 +246,7 @@ export default function IndexHeatmap({ market, tick, active }: Props): JSX.Eleme
       setUpdatedAt(new Date().toLocaleTimeString('zh-CN', { timeZone: 'Asia/Shanghai' }))
     } catch (e) {
       if (request !== requestRef.current) return
-      setError(e instanceof Error ? e.message : '获取失败')
+      setError(errorText(e, '获取失败'))
     } finally {
       if (request === requestRef.current) setLoading(false)
     }

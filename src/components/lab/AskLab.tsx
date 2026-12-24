@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react'
+import { errorText } from '../../utils/errorText'
 import '../../styles/ask-lab.css'
 
 const DAILY_LIMIT = 2
@@ -125,7 +126,7 @@ export default function AskLab(): JSX.Element | null {
       if (!finished) throw new Error('连接中断，请稍后再试')
     } catch (e) {
       setAnswer('')
-      setError(e instanceof Error ? e.message : '请求失败，请稍后再试')
+      setError(errorText(e, '请求失败，请稍后再试'))
     } finally {
       setPhase(null)
     }

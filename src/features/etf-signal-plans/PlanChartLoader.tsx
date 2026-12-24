@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { loadPlanBundle, type PlanBundleBase } from './load-plans'
 import { PlanPriceChart } from './PlanPriceChart'
+import { errorText } from '../../utils/errorText'
 
 type State = { state: 'loading' } | { state: 'error'; message: string } | { state: 'ok'; bundle: PlanBundleBase }
 
@@ -12,7 +13,7 @@ export function PlanChartLoader({ code, name }: { code: string; name: string }):
     setLoad({ state: 'loading' })
     loadPlanBundle(code)
       .then(bundle => { if (live) setLoad({ state: 'ok', bundle }) })
-      .catch((e: unknown) => { if (live) setLoad({ state: 'error', message: e instanceof Error ? e.message : '加载失败' }) })
+      .catch((e: unknown) => { if (live) setLoad({ state: 'error', message: errorText(e, '加载失败') }) })
     return () => { live = false }
   }, [code])
   if (load.state === 'loading') return <p role="status" className="et-lead">正在拉取 {name}（{code}）日线…</p>

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { IpoData, MoversData, PutCallData, SectorData } from './types'
+import { errorText } from '../../utils/errorText'
 
 const API_BASE = (import.meta.env.VITE_API_BASE || '').replace(/\/$/, '')
 
@@ -30,7 +31,7 @@ export function useUsdcQuery<T>(url: string, parse: (value: unknown) => T): { st
     }).then(data => {
       if (!controller.signal.aborted) setState({ status: 'ready', data })
     }).catch((error: unknown) => {
-      if (!controller.signal.aborted) setState({ status: 'error', error: error instanceof Error ? error.message : '数据暂时不可用' })
+      if (!controller.signal.aborted) setState({ status: 'error', error: errorText(error, '数据暂时不可用') })
     })
     return () => controller.abort()
   }, [url, parse, attempt])

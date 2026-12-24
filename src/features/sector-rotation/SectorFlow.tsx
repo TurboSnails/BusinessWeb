@@ -9,6 +9,7 @@ import {
   asSectorFlow, cumulative, dayRanks, dayRatio, pctText, rankings, toneOf, windowRows, yiText,
   type FlowKind, type SectorFlowData, type SortKey, type WindowRow,
 } from './flowModel'
+import { errorText } from '../../utils/errorText'
 
 const KIND_ITEMS: Array<{ id: FlowKind; label: string }> = [{ id: 'industry', label: '行业' }, { id: 'concept', label: '概念' }]
 const WINDOW_ITEMS = [{ id: '1', label: '当日' }, { id: '5', label: '5 日' }, { id: '10', label: '10 日' }, { id: '20', label: '20 日' }]
@@ -88,7 +89,7 @@ export default function SectorFlow(): JSX.Element {
         if (parsed) setData(parsed)
         else setError('板块资金数据格式不对')
       })
-      .catch((e: unknown) => { if (!controller.signal.aborted) setError(e instanceof Error ? e.message : '网络错误') })
+      .catch((e: unknown) => { if (!controller.signal.aborted) setError(errorText(e)) })
     return () => controller.abort()
   }, [attempt])
 

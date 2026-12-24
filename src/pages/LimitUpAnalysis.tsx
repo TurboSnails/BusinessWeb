@@ -15,6 +15,7 @@ import { loadLimitUp, shanghaiDate, isBeforeOpen, isClosedDate, type LimitUpResu
 import { getLimitUpCache, saveLimitUpCache, readLimitUpView, saveLimitUpView } from '../services/limitUpCache'
 import type { LimitUpConcept, LimitUpStock } from '../types'
 import { EmptyState, Page, TableWrap } from '../components/ui'
+import { errorText } from '../utils/errorText'
 import '../styles/a-share.css'
 
 type View = 'ladder' | 'plates'
@@ -69,7 +70,7 @@ export default function LimitUpAnalysis(): JSX.Element {
       saveLimitUpCache(selectedDate, onlyLimitUp, data)
       setConcepts(data.concepts); setResult(data)
     }).catch(err => {
-      if (!controller.signal.aborted) setError(err instanceof Error ? err.message : '数据请求失败')
+      if (!controller.signal.aborted) setError(errorText(err, '数据请求失败'))
     }).finally(() => { if (!controller.signal.aborted) setLoading(false) })
     return () => controller.abort()
   }, [selectedDate, onlyLimitUp, refresh])

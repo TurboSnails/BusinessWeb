@@ -7,6 +7,7 @@ import type { UsIndexResult, UsIndexSymbol, UsPeriod, UsVolumeMetric, VolumePoin
 import '../../styles/china-market.css'
 import '../../styles/us-market.css'
 import { useElementWidth } from '../../hooks/useElementWidth'
+import { errorText } from '../../utils/errorText'
 
 const TITLE = '美股指数 K 线与成交'
 const number = (n: number) => n.toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
@@ -128,7 +129,7 @@ export default function UsMarketCharts() {
     setLoading(true); setError(''); setResult(null)
     fetchUsIndex(symbol, controller.signal, refresh > 0)
       .then(data => { if (active) setResult(data) })
-      .catch(e => { if (active) setError(controller.signal.aborted ? '行情请求超时，请重试' : e instanceof Error ? e.message : '行情暂时无法获取') })
+      .catch(e => { if (active) setError(controller.signal.aborted ? '行情请求超时，请重试' : errorText(e, '行情暂时无法获取')) })
       .finally(() => { clearTimeout(timer); if (active) setLoading(false) })
     return () => { active = false; clearTimeout(timer); controller.abort() }
   }, [symbol, refresh])

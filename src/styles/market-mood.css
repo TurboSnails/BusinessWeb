@@ -1,5 +1,8 @@
 /* 短线情绪页（/market-mood）。A 股习惯：红涨绿跌，用 --up / --down；颜色全部取站点变量，深色模式随变量切换。 */
 .mm-page { display: flex; flex-direction: column; gap: 16px; }
+/* 间距只由 gap 给，不叠加各自的下边距；免责说明排到页尾，先看内容 */
+.mm-page > :is(h1, .gtabs, .page-data-freshness, .plain-card) { margin-bottom: 0; }
+.mm-page > .mm-disclaimer { order: 1; }
 .mm-card { margin: 0; }
 .mm-up { color: var(--up-ink); }
 .mm-down { color: var(--down-ink); }

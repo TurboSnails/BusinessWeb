@@ -16,6 +16,7 @@ import {
   Tag,
   Loader2
 } from 'lucide-react'
+import { errorText } from '../utils/errorText'
 
 interface SectorDetail {
   name: string
@@ -174,7 +175,7 @@ function SectorRotationView({ tabs }: { tabs: React.ReactNode }): JSX.Element {
       setUpdatedAt(sectorUpdatedAt(date))
       setError(null)
     } catch (err) {
-      if (!signal.aborted) setError(`刷新失败，继续显示之前的数据：${err instanceof Error ? err.message : '数据源暂时不可用'}`)
+      if (!signal.aborted) setError(`刷新失败，继续显示之前的数据：${errorText(err, '数据源暂时不可用')}`)
     }
   })
 

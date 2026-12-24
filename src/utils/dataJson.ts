@@ -16,6 +16,7 @@
 // 不会取消底层共享请求——别的调用方可能还在等，下载完的结果也会进缓存供下次使用。
 // 底层请求只受自身超时约束（超时后拒绝并清掉进行中的记录，之后可重试）。
 
+import { plainErrorText } from './errorText'
 import { datasetFreshness, isCalendarDate, unwrapDataset, type DatasetFreshness, type DatasetMeta, type Unwrapped } from './datasetEnvelope'
 
 type Fetcher = typeof fetch
@@ -126,7 +127,12 @@ async function fetchOnceMore(fetcher: Fetcher, url: string, signal: AbortSignal)
   }
   await new Promise(resolve => setTimeout(resolve, RETRY_DELAY_MS))
   if (signal.aborted) throw signal.reason
-  return once()
+  try {
+    return await once()
+  } catch (error) {
+    // 页面会把 message 直接显示出来，断网的英文报错先换成中文；仍是 TypeError，调用方的判断不变
+    throw error instanceof TypeError && !signal.aborted ? new TypeError(plainErrorText(error.message)) : error
+  }
 }
 
 async function request(url: string, kind: Kind, fetcher: Fetcher, timeoutMs: number): Promise<unknown> {
@@ -142,7 +148,7 @@ async function request(url: string, kind: Kind, fetcher: Fetcher, timeoutMs: num
         return await response.json()
       } catch (error) {
         // 拿不到原文就分不清 HTML 回退与损坏，沿用旧口径按「文件缺失」处理（真实浏览器响应走上面的 text() 分支）
-        throw new DataJsonParseError(error instanceof Error ? error.message : String(error), error instanceof SyntaxError)
+        throw new DataJsonParseError(plainErrorText(error instanceof Error ? error.message : String(error)), error instanceof SyntaxError)
       }
     }
     const text = await response.text()
@@ -151,7 +157,7 @@ async function request(url: string, kind: Kind, fetcher: Fetcher, timeoutMs: num
     } catch (error) {
       const startsHtml = /^\s*(?:<!doctype\s+html\b|<(?:html|head|body)\b)/i.test(text)
       const htmlFallback = startsHtml || (/text\/html/i.test(response.headers?.get?.('content-type') ?? '') && /^\s*</.test(text))
-      throw new DataJsonParseError(error instanceof Error ? error.message : String(error), htmlFallback)
+      throw new DataJsonParseError(plainErrorText(error instanceof Error ? error.message : String(error)), htmlFallback)
     }
   } finally {
     clearTimeout(timer)

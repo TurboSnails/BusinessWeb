@@ -7,6 +7,7 @@ import {
   backtestPlan, backtestPlanYearly, yearlySummary,
   type PlanBacktest, type PlanBar, type PlanKey, type PlanResult, type PlanYearly,
 } from '../features/etf-signal-plans/plan-trades'
+import { errorText } from '../utils/errorText'
 import '../features/etf-flow/etf-flow.css'
 
 const pct = (v?: number, signed = false) => {
@@ -78,7 +79,7 @@ export default function EtfSignalPlansLab(): JSX.Element {
       } catch (e) {
         if (!live) return
         setLoad('error')
-        setError(e instanceof Error ? e.message : '加载失败')
+        setError(`${errorText(e, '没有读到行情')}。过一会儿再点「回测」试试。`)
         setBundle(null)
       }
     })()
@@ -123,7 +124,7 @@ export default function EtfSignalPlansLab(): JSX.Element {
         {name ? <span>{name}（{code}）</span> : <span className="etf-flow__note">{code}</span>}
       </form>
       {load === 'loading' && <p role="status">拉取日线并回测中…</p>}
-      {load === 'error' && <EmptyState title="失败">{error}</EmptyState>}
+      {load === 'error' && <EmptyState title="这次没算出来">{error}</EmptyState>}
       {bundle && (
         <>
           <p className="etf-flow__foot">行情：{bundle.source}</p>

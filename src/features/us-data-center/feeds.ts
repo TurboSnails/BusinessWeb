@@ -4,6 +4,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { loadDataJson } from '../../utils/dataJson'
 import type { QueryState } from './api'
+import { errorText } from '../../utils/errorText'
 
 const record = (value: unknown): Record<string, unknown> => {
   if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('数据格式异常')
@@ -248,7 +249,7 @@ export function useStaticData<T>(name: string, parse: (value: unknown) => T): { 
       .then(value => parse(value))
       .then(data => { if (!controller.signal.aborted) setState({ status: 'ready', data }) })
       .catch((error: unknown) => {
-        if (!controller.signal.aborted) setState({ status: 'error', error: error instanceof Error ? error.message : '数据暂时不可用' })
+        if (!controller.signal.aborted) setState({ status: 'error', error: errorText(error, '数据暂时不可用') })
       })
     return () => controller.abort()
   }, [name, parse, attempt])
