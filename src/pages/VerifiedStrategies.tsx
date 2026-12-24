@@ -155,8 +155,6 @@ export default function VerifiedStrategies(): JSX.Element {
           <Link to={{ search: comparisonParams.toString(), hash: '#verified-glance-title' }}>查看策略对照表</Link>
         </div>
         <VerifiedObjectiveCard o={item.obj} />
-        <RecheckNote id={item.ledger} />
-
         <section className="ss-section vf-step" aria-labelledby="verified-advice-title" data-testid="verified-conclusion">
           <h2 id="verified-advice-title"><span className="vf-step__no">1</span>结论与未采用原因</h2>
           <p className="vf-status" data-testid="verified-status">
@@ -174,6 +172,7 @@ export default function VerifiedStrategies(): JSX.Element {
             <h3>主要局限</h3>
             <ul className="ss-list">{item.reasons.map(r => <li key={r}>{r}</li>)}</ul>
           </div>
+          <RecheckNote id={item.ledger} />
         </section>
 
         <section id="verified-pc-title" className="ss-section vf-step" aria-labelledby="verified-explain-title" data-testid="verified-explain">

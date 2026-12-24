@@ -35,6 +35,8 @@ export const WORKFLOWS = Object.freeze({
   'us-activity-scan.yml': { skipIfSucceededWithinMinutes: RECENT_MINUTES, ignoreScheduledRuns: true },
   // 美股成分股宽度：首页与每日页的「站上 200 日线」读它；兜底排程常迟到到次日盘中，收盘读数会晚一天
   'us-market-breadth.yml': { skipIfSucceededWithinMinutes: RECENT_MINUTES, ignoreScheduledRuns: true },
+  // 个股与 ETF 日线：仪表盘的标普、纳指走势和组合回测读它；兜底排程常迟到到次日北京中午，收盘价会晚一天
+  'portfolio-prices.yml': { skipIfSucceededWithinMinutes: RECENT_MINUTES, ignoreScheduledRuns: true },
   // 财报前瞻：每天 UTC 23 点（美股盘后财报已出、亚洲开盘前）；GitHub 兜底排程 23:40
   'earnings-calendar.yml': { skipIfSucceededWithinMinutes: RECENT_MINUTES, ignoreScheduledRuns: true },
   // 自动 DCF 现价：公司行情 22 点档刷新之后；同一并发组，会排在它后面。候选池的「进入买入区」读它，兜底常迟到到北京上午

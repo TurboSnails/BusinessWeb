@@ -6,7 +6,8 @@ import { loadBoards } from '../features/invest-desk/model'
 import { emptyLedger } from '../features/return-attribution/types'
 import { serializeBackup, STORAGE_KEY } from '../features/return-attribution/storage'
 import { saveLimits } from '../features/portfolio-risk/healthModel'
-import { DailyTasks, dailyVerdict, portfolioTasks } from '../features/invest-home/DailyTasks'
+import { dailyVerdict, portfolioTasks } from '../features/invest-home/DailyTasks'
+import { HomeToday } from '../features/invest-home/HomeToday'
 import { CANDIDATES_KEY } from '../features/candidates/store'
 import { example } from '../features/decision-quality/example'
 import { saveBook } from '../features/decision-quality/storage'
@@ -84,13 +85,12 @@ it('每日结论：有事报件数，资料不全不说无事，真没事才说�
   expect(dailyVerdict([t('info'),t('ok')],{checking:false,nextReview:'2027-01-05'})).toEqual({tone:'ok',text:'今天没有需要处理的事，不用盯盘。下次计划检查日 2027-01-05。'})
 })
 
-it('首页精简卡片也给一句结论，事项多于一条时链接写明总数',async()=>{
+it('网站首页也给一句结论，其余事项合成一行',async()=>{
   const {items,book}=example()
   localStorage.setItem(CANDIDATES_KEY,JSON.stringify(items))
   saveBook(book,null)
-  render(<MemoryRouter><DailyTasks compact/></MemoryRouter>)
+  render(<MemoryRouter><HomeToday/></MemoryRouter>)
   const verdict=await screen.findByRole('status')
-  expect(verdict.className).toBe('dc-verdict')
-  expect(verdict.textContent).toMatch(/今天|正在核对|暂无/)
-  expect(screen.getByRole('link',{name:/全部 \d+ 项/}).getAttribute('href')).toBe('/invest/daily')
+  expect(verdict.textContent).toMatch(/今天|正在核对|暂无|投资逻辑复查/)
+  expect(screen.getByRole('link',{name:/另外留意 \d+ 项/}).getAttribute('href')).toBe('/invest/daily')
 })

@@ -61,6 +61,11 @@ function OptionSentiment({ tick }: { tick: number }): JSX.Element | null {
 
 type GroupState = { rows: QuoteRow[]; source: 'live' | 'cache' | 'daily'; at?: string }
 
+/** 开盘前行情源会把涨跌清零，这时的 0.00% 不是「没涨没跌」 */
+const notOpen = (id: string, state: GroupState, q: QuoteRow): boolean =>
+  id !== 'us' && state.source === 'live' && q.changePercent === 0 && !!q.quoteTime && q.quoteTime.slice(-5) < '09:30'
+const change = (id: string, state: GroupState, q: QuoteRow): string => notOpen(id, state, q) ? '还没开盘' : signed(q.changePercent)
+
 function QuoteDate({ state, quote }: { state: GroupState; quote: QuoteRow }) {
   if (state.source !== 'live') return <small className="watch-delayed">
     {state.source === 'daily' ? '复盘快照' : '缓存'} {quote.quoteTime?.slice(5) ?? state.at}
@@ -108,7 +113,7 @@ function MarketsBlock({ groups, loading, data }: {
         {markets.map(({ id, title, redUp, lead, state }) => <div key={id}>
           <b>{lead?.name ?? title}</b>
           {lead ? <>
-            <strong className={`watch-q__chg ${toneClass(lead.changePercent, redUp)}`}>{signed(lead.changePercent)}</strong>
+            <strong className={`watch-q__chg ${toneClass(lead.changePercent, redUp)}`}>{change(id, state, lead)}</strong>
             <span>{fmt(lead.price)}</span>
             <QuoteDate state={state} quote={lead} />
           </> : <p className="watch-muted">{loading ? '加载中…' : '暂未取得'}</p>}
@@ -121,11 +126,11 @@ function MarketsBlock({ groups, loading, data }: {
       {data && <Breadth data={data} />}
       {markets.some(m => m.others.length) && <details className="watch-others">
         <summary>更多指数</summary>
-        {markets.flatMap(({ others, redUp, state }) => others.map(q => (
+        {markets.flatMap(({ id, others, redUp, state }) => others.map(q => (
           <div className="watch-quote-row" key={q.symbol || q.name}>
             <span>{q.name}<QuoteDate state={state} quote={q} /></span>
             <span>{fmt(q.price)}</span>
-            <b className={`watch-q__chg ${toneClass(q.changePercent, redUp)}`}>{signed(q.changePercent)}</b>
+            <b className={`watch-q__chg ${toneClass(q.changePercent, redUp)}`}>{change(id, state, q)}</b>
           </div>
         )))}
       </details>}

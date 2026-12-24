@@ -24,7 +24,7 @@ import { RECENT_STUDIES, recentStudyHref, type RecentStudy } from '../data/recen
 import { publishedPosts } from '../features/blog/catalog'
 import { cnDate, greeting, solarTerm, termLabel } from '../utils/almanac'
 
-const DailyTasks = React.lazy(()=>import('../features/invest-home/DailyTasks').then(m=>({default:m.DailyTasks})))
+const HomeToday = React.lazy(()=>import('../features/invest-home/HomeToday').then(m=>({default:m.HomeToday})))
 
 const TOOL_ICONS: Record<string, LucideIcon> = {
   '/invest/strategy': ChartLine,
@@ -233,7 +233,7 @@ export default function Home(): JSX.Element {
         </>}
       />
 
-      <React.Suspense fallback={<Link to="/invest/daily">每日决策中心</Link>}><DailyTasks compact/></React.Suspense>
+      <React.Suspense fallback={<Link to="/invest/daily">每日决策中心</Link>}><HomeToday/></React.Suspense>
 
       <nav aria-label="浏览栏目" className="home-doors">
         {SECTIONS.map(d => (

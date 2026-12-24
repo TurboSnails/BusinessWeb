@@ -49,6 +49,7 @@
     { "path": "/api/market-data/cron-dispatch?workflow=macro-snapshot.yml", "schedule": "0 22 * * 1-5" },
     { "path": "/api/market-data/cron-dispatch?workflow=us-activity-scan.yml", "schedule": "0 22 * * 1-5" },
     { "path": "/api/market-data/cron-dispatch?workflow=us-market-breadth.yml", "schedule": "0 22 * * 1-5" },
+    { "path": "/api/market-data/cron-dispatch?workflow=portfolio-prices.yml", "schedule": "0 23 * * 1-5" },
     { "path": "/api/market-data/candidate-alerts-digest", "schedule": "0 23 * * 1-5" },
     { "path": "/api/market-data/candidate-alerts-digest?timing=1", "schedule": "0 23 * * 1-5" },
     { "path": "/api/market-data/candidate-alerts-digest?strategy=1", "schedule": "0 0 * * *" },

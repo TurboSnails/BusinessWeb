@@ -1,9 +1,5 @@
-import { tierLabel } from '../macro-posture/composite/timeline/dailyMath'
-import { useDeskPosture } from '../invest-desk/posture'
 import { isArchived } from '../candidates/validation'
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
-import { Link } from 'react-router-dom'
-import { ArrowUpRight, ChevronRight, ClipboardCheck } from 'lucide-react'
 import { localDay } from '../../utils/date'
 import { readLocalCandidates } from '../research-review/myReview'
 import { isDue, rowsOf } from '../decision-quality/model'
@@ -19,7 +15,7 @@ import { pct, summarizeRisk } from '../portfolio-risk/summary'
 import type { Catalog } from '../portfolio-risk/types'
 import { useUpcoming } from './useUpcoming'
 import { DailyBoard } from './DailyBoard'
-import { dailyVerdict, TASK_LABEL, type DailyRules, type Task } from './dailyHero'
+import { dailyVerdict, type DailyRules, type Task } from './dailyHero'
 import './daily.css'
 
 export { dailyVerdict, type Task }
@@ -51,24 +47,8 @@ export function portfolioTasks(mode:'ledger'|'plan',today:string,catalog?:Catalo
   return tasks
 }
 
-function MacroToday() {
-  const today=localDay()
-  const {data}=useDeskPosture(true,today,0)
-  const state=data?.summary
-  const usable=!!state?.final && !state.stale && !state.partial
-  return <Link to="/invest/macro-posture?market=us">
-    <span className="dc-badge" data-tone={usable?'info':'unknown'}>宏观</span>
-    <span><b>美股攻守 · {usable?tierLabel(state.final):data===undefined?'读取中':'待核对'}</b>
-      <small>{state?state.date+' · '+(state.official?'月末正式':'月中预估，仅供观察'):'查看宏观数据与依据'}</small>
-    </span><ChevronRight size={16}/>
-  </Link>
-}
-
 /** 模拟组合的待核对事项，由每日决策页传入，和本机事项一起给结论 */
 export type OwnerSummary={tasks:Task[];checking:boolean;nextReview:string|null;rules?:DailyRules}
-
-/** 首页没有本机记录也没读模拟组合时，不能说成「今天无事」 */
-const NOTHING_LOCAL='本机没有待处理的记录。模拟组合的核对事项见每日决策中心。'
 
 /** 今日事项与核对状态，每日决策页和两个首页共用一份排序 */
 export function useDailyTasks(compact:boolean,owner?:OwnerSummary) {
@@ -127,28 +107,9 @@ export function useDailyTasks(compact:boolean,owner?:OwnerSummary) {
   return {tasks,checking,nextReview,local,primary,result,retry} as const
 }
 
-export function DailyTasks({compact=false,owner,children}:{compact?:boolean;owner?:OwnerSummary;children?:ReactNode}) {
-  const {tasks,checking,nextReview,local,primary,result,retry}=useDailyTasks(compact,owner)
-  if(!compact) return <DailyBoard tasks={tasks} checking={checking} nextReview={nextReview} rules={owner?.rules} candidates={local.items}
+export function DailyTasks({owner,children}:{owner?:OwnerSummary;children?:ReactNode}) {
+  const {tasks,checking,nextReview,local,primary,result,retry}=useDailyTasks(false,owner)
+  return <DailyBoard tasks={tasks} checking={checking} nextReview={nextReview} rules={owner?.rules} candidates={local.items}
     onRetry={result?.problem?retry:undefined} links={{check:riskUrl(primary,'check'),simulate:riskUrl(primary,'simulate'),plan:planLink,ledger:local.noLedger}}>
     {children}</DailyBoard>
-  const verdict=dailyVerdict(tasks,{checking,nextReview})
-  const text=!owner && local.noLedger && verdict.tone==='ok'?NOTHING_LOCAL:verdict.text
-  return <section className="dc-local" aria-label="今日投资事项">
-    <div className="dc-title"><h2><ClipboardCheck size={19}/>今日投资决策</h2>
-      <Link to="/invest/daily">{tasks.length>1?`全部 ${tasks.length} 项`:'每日决策中心'} <ArrowUpRight size={16}/></Link>
-    </div>
-    <p className="dc-verdict" data-tone={verdict.tone} role="status">{text}</p>
-    <div className="dc-items">{tasks.slice(0,1).map(task=>
-      <Link key={task.title} to={task.to}><span className="dc-badge" data-tone={task.tone}>{TASK_LABEL[task.tone]}</span>
-        <span><b>{task.title}</b><small>{task.note}</small></span><ChevronRight size={16}/></Link>)}
-      <MacroToday/>
-    </div>
-    {result?.problem && <button onClick={retry}>重试穿透数据</button>}
-    <div className="dc-shortcuts">
-      <Link to={riskUrl(primary,'check')}>组合智能体检</Link>
-      <Link to={riskUrl(primary,'simulate')}>模拟调仓</Link>
-      <Link to="/invest/daily">查看市场与策略 →</Link>
-    </div>
-  </section>
 }

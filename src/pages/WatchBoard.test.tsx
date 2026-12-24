@@ -69,6 +69,18 @@ describe('观察盘', () => {
     }
   })
 
+  it('港股、A 股开盘前行情源把涨跌清零，写「还没开盘」而不是 0.00%', async () => {
+    const at = (quoteTime: string) => mocks.market.mockImplementation(async (items: Array<{ symbol: string }>) =>
+      items.some(i => i.symbol === 'r_hkHSI') ? [{ symbol: 'r_hkHSI', name: '恒生指数', price: 22593.49, changePercent: 0, quoteTime }] : [])
+    at('2026-12-24 09:00')
+    render(<MemoryRouter><WatchBoard /></MemoryRouter>)
+    expect(await screen.findByText('还没开盘')).toBeTruthy()
+    cleanup()
+    at('2026-12-24 10:30')
+    render(<MemoryRouter><WatchBoard /></MemoryRouter>)
+    expect(await screen.findByText('0.00%')).toBeTruthy()
+  })
+
   it('刷新重新拉取行情与复盘', async () => {
     render(<MemoryRouter><WatchBoard /></MemoryRouter>)
     const button = await screen.findByRole('button', { name: '刷新' })

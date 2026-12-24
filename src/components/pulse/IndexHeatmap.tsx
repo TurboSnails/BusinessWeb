@@ -144,9 +144,13 @@ function blockColor(change: number | null, greenUp = false): string {
 const labelColor = (change: number | null): string => (Math.abs(change || 0) >= COLOR_CAP * 0.45 ? '#ffffff' : '#1f2937')
 
 export function heatmapTextLayout(name: string, pctText: string, rect: Pick<Rect, 'w' | 'h'>): { fontSize: number; showLabel: boolean; showPct: boolean } {
-  const fontSize = Math.max(12, Math.min(16, Math.min(rect.w, rect.h) / 4.2))
-  const showLabel = rect.w >= name.length * fontSize + 8 && rect.h >= fontSize * 1.6
-  const showPct = rect.w >= pctText.length * fontSize * 0.65 + 8 && rect.h >= fontSize * (showLabel ? 2.5 : 1.6)
+  // 汉字占一个字宽，字母约 0.68 个，涨跌幅里的数字和符号约 0.65 个；放不下时先缩小到 12px，再放不下才隐藏
+  const nameWidth = [...name].reduce((sum, ch) => sum + (ch.charCodeAt(0) > 255 ? 1 : 0.68), 0)
+  const pctWidth = pctText.length * 0.65
+  const fontSize = Math.max(12, Math.min(16, Math.min(rect.w, rect.h) / 4.2, (rect.w - 8) / Math.max(nameWidth, pctWidth, 1)))
+  const fits = (width: number) => rect.w - 8 >= width * fontSize - 1e-6
+  const showLabel = fits(nameWidth) && rect.h >= fontSize * 1.6
+  const showPct = fits(pctWidth) && rect.h >= fontSize * (showLabel ? 2.5 : 1.6)
   return { fontSize, showLabel, showPct }
 }
 

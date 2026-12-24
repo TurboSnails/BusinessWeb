@@ -261,8 +261,8 @@ export default function Dcf(): JSX.Element {
   const [query, setQuery] = useState("");
   const [auto, setAuto] = useState<AutoFill | null>(null);
   const [item, setItem] = useState<PrefillItem | null>(null);
-  // 一键估算后默认收起完整参数，手动填写时默认展开
-  const [advanced, setAdvanced] = useState(true);
+  // 完整参数默认收起：多数人只用上面的一键估算；库里没有这家、读不到库或打开存过的公司时才展开
+  const [advanced, setAdvanced] = useState(false);
   const [cycle, setCycle] = useState<CycleReport | null>(null);
   const [candNotice, setCandNotice] = useState("");
 
@@ -286,10 +286,12 @@ export default function Dcf(): JSX.Element {
         const code = initial.form.code.trim();
         const hit = code ? body.items.find((i) => i.c === code && i.m === initial.form.market) : null;
         if (hit) applyItem(hit, body);
+        else if (code) setAdvanced(true);
       })
       .catch((e: unknown) => {
         if (!active) return;
         setLibrary("error");
+        setAdvanced(true);
         setLibraryState((prev) => prev.error ? prev : { freshness: null, error: datasetErrorText(e) });
       });
     return () => {
@@ -381,6 +383,7 @@ export default function Dcf(): JSX.Element {
   }
 
   function load(record: DcfRecord) {
+    setAdvanced(true);
     setForm(fromInput(record.input));
     setError("");
     setNotice(`已载入 ${record.company} 的分析记录，可修改后重新保存`);
@@ -452,7 +455,7 @@ export default function Dcf(): JSX.Element {
           />
           {query.trim() && library && library !== "error" && (
             <ul className="dcf-search__list" aria-label="搜索结果">
-              {matches.length === 0 && <li className="dcf-muted">预填库里没有找到；可直接在下方手动填写。</li>}
+              {matches.length === 0 && <li className="dcf-muted">库里没有这家公司。<button type="button" className="dcf-manual" onClick={() => { setAdvanced(true); setQuery(""); }}>自己填数估算</button></li>}
               {matches.map((item) => (
                 <li key={`${item.m}:${item.c}`}>
                   <button type="button" onClick={() => applyItem(item, library)}>
@@ -859,7 +862,8 @@ export default function Dcf(): JSX.Element {
 
       </details>
 
-      <section className="dcf-card">
+      {/* 还没选公司、也没展开参数时，结果全是空格，先不显示 */}
+      <section className="dcf-card" hidden={!advanced && !form.company.trim() && !form.code.trim() && result.status !== "calculated"}>
         <div className="dcf-head">
           <span className="dcf-badge">
             <Calculator size={18} />

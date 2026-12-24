@@ -132,6 +132,10 @@ export function VerifiedObjectiveCard({ o }: { o: VfObjective }): JSX.Element {
         <VfTierPill rank={o.rank} />
         <span className="vf-objcard__group">{VF_GROUP_LABEL[o.group]}</span>
       </p>
+      {gapText(o.rank) ? <p className="vf-objcard__gap" data-testid="verified-objcard-gap">证据不足：{gapText(o.rank)}</p> : null}
+      <details>
+        <summary>看具体数字和理由</summary>
+        <p className="vf-objcard__reason" data-testid="verified-objcard-reason">{o.reason}</p>
       {c ? (
         <p className="vf-objcard__nums" data-testid="verified-objcard-nums">
           {o.obj && o.obj.total > 1 ? `最好的写法 ${c.key}：` : ''}对{c.hold.label} Δ年化 {pp(c.dR)}、Δ回撤 {pp(c.dD)} 个百分点（{c.window[0] || '全期'}{c.window[1] ? ` 至 ${c.window[1]}` : ''}）；{worst2008Text(c)}
@@ -140,9 +144,8 @@ export function VerifiedObjectiveCard({ o }: { o: VfObjective }): JSX.Element {
       ) : (
         <p className="vf-objcard__nums" data-testid="verified-objcard-nums">原研究只报夏普或月超额，没有年化与回撤对持有的读数，没法按新目标打分。</p>
       )}
-      {gapText(o.rank) ? <p className="vf-objcard__gap" data-testid="verified-objcard-gap">证据不足：{gapText(o.rank)}</p> : null}
-      <p className="vf-objcard__reason" data-testid="verified-objcard-reason">{o.reason}</p>
       <p className="vf-muted">档位说明：{TIER_INFO[o.tier].text} 当初的检验结论不变。</p>
+      </details>
     </section>
   )
 }

@@ -12,6 +12,7 @@ import { serializeBackup, STORAGE_KEY } from '../return-attribution/storage'
 import { emptyLedger } from '../return-attribution/types'
 import type { EarningsTrackFile } from '../research-hub/earningsTrack'
 import { DailyTasks, dailyVerdict } from './DailyTasks'
+import { HomeToday } from './HomeToday'
 import { OwnerDaily } from './OwnerDaily'
 import { overCap, ownerBook, ownerCalendar, holdOffTask, ownerTasks, recentReports, swingExitTasks } from './ownerModel'
 
@@ -158,9 +159,10 @@ describe('本机账本是可选入口', () => {
     expect(screen.getByRole('status').textContent).toBe('今天没有需要处理的事，不用盯盘。下次计划检查日 2026-12-31。')
     expect(screen.getByRole('link', { name: '建一本收益账本' }).getAttribute('href')).toBe('/invest/returns')
   })
-  it('首页精简卡片没读模拟组合，不说今天无事', () => {
-    render(<MemoryRouter><DailyTasks compact /></MemoryRouter>)
-    expect(screen.getByRole('status').textContent).toContain('模拟组合的核对事项见每日决策中心')
+  it('网站首页的资料没读完时只说正在核对，不说今天无事', () => {
+    render(<MemoryRouter><HomeToday /></MemoryRouter>)
+    expect(screen.getByRole('status').textContent).toBe('正在核对今天的事项…')
+    expect(screen.queryByText(/没有需要处理|不用操作/)).toBeNull()
   })
   it('账本损坏仍提示检查；有账本时保留估值提醒，不出现可选入口', () => {
     const owner = { tasks: [], checking: false, nextReview: null }

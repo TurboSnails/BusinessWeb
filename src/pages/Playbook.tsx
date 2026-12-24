@@ -20,9 +20,14 @@ const ITEMS = [
   { id: 'pb-strategies', label: '有效策略' }, { id: 'pb-regimes', label: '行情对照' }, { id: 'pb-lessons', label: '别再试' }, { id: 'pb-papers', label: '论文' },
 ]
 
+const PAPERS_SHOWN = 5
+
 function Papers(): JSX.Element {
   const [stage, setStage] = useState<number | null>(null)
-  const list = PAPERS.filter(p => stage === null || p.stages.includes(stage))
+  const [all, setAll] = useState(false)
+  const matched = PAPERS.filter(p => stage === null || p.stages.includes(stage))
+  // 全部摊开在手机上有二十多屏，先列几篇，要看再展开
+  const list = all ? matched : matched.slice(0, PAPERS_SHOWN)
   return (
     <>
       <div className="rf-seg" role="group" aria-label="按阶段筛选论文">
@@ -39,6 +44,7 @@ function Papers(): JSX.Element {
           </li>
         ))}
       </ul>
+      {matched.length > PAPERS_SHOWN && <p><button type="button" className="rf-btn pb-papers-more" aria-expanded={all} onClick={() => setAll(v => !v)}>{all ? '收起' : `看全部 ${matched.length} 篇`}</button></p>}
     </>
   )
 }

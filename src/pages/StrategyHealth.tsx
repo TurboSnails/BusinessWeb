@@ -59,9 +59,9 @@ function Board({rows}:{rows:Health[]}) {
   }
   return <>
     <section className="sh-overview" aria-label="前推监测概况">
-      <strong>{failures.length ? failures.map(r=>r.record.name).join('、')+' 已有前推不成立记录' :
-        review.length ? '已有策略到达复核节点' : alerts.length ? alerts.length+' 条策略触发表现预警' : fresh.length ? '目前仍在积累前推样本' : '暂无可用于当前比较的净值'}</strong>
-      <p>{fresh.length ? `${fresh.length} 项净值可比，其中 ${recovering.length} 项尚未收复高点。` : '目前无法判断累计落后和回撤恢复情况。'}{invalid.length ? invalid.length+' 项数据待核。' : ''}参考对照单列，不计入累计落后和回撤未恢复。短期落后不等于策略失效。</p>
+      <strong>{failures.length ? failures.map(r=>r.record.name).join('、')+' 已判定不成立' :
+        review.length ? '有策略到了该复查的日子' : alerts.length ? alerts.length+' 个策略表现变差，要复查' : fresh.length ? '没有策略被判定失效' : '暂时没有成绩可比'}</strong>
+      <p>{fresh.length ? `${fresh.length} 个策略有成绩可比，${recovering.length ? `其中 ${recovering.length} 个还没涨回之前的高点` : '都在各自的高点'}。记录还短，短期落后不算失效。` : '现在看不出哪个落后。短期落后不算失效。'}{invalid.length ? invalid.length+' 个数据还没核对好。' : ''}</p>
       <div className="shr-controls" role="group" aria-label="预警与自动复盘">
         {alertViews.map(([key,label,test])=><button key={key} aria-pressed={key===group[0]}
           onClick={()=>{setQuery('');change(key)}}>{label} <span>{!fresh.length && key==='alerts'?'—':rows.filter(test).length}</span></button>)}
@@ -97,7 +97,7 @@ export default function StrategyHealth() {
   const {rows,retry}=useReadings()
   return <Page className="sh-page">
     <header className="sh-header">
-      <div><h1>策略失效监测</h1><p>从规则冻结后开始记账。跟踪预警与恢复，自动生成周报和月报。仅以前推账本确认失效。</p></div>
+      <div><h1>策略失效监测</h1><p>每个策略定好规则后，从那天起记它的真实表现，看有没有变差。每周、每月自动小结。</p></div>
       <button disabled={!rows} onClick={retry}><RefreshCw size={15} aria-hidden="true"/>刷新记录</button>
     </header>
     <div className="sh-tools">

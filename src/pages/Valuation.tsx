@@ -348,7 +348,14 @@ function ValuationWorkspace({ market, code }: { market: string; code: string }) 
             </span>
           </div>
           {!connected && (
-            <div className="valuation-warning">
+            <div className="valuation-quick">
+              <p>想知道一家公司贵不贵，用「一键估算」就行：输入名字，直接出合理价。</p>
+              <Link className="valuation-quick__go" to={dcfLinkFromValuationQuery(query, security)}>去一键估算 →</Link>
+            </div>
+          )}
+          {!connected && (
+            <details className="valuation-warning" open={!!bridge && bridge.kind !== "idle"}>
+              <summary>这个工作台要先在自己电脑上装好估值服务才能用</summary>
               {hostedPage ? (
                 bridge ? (
                   <BridgeSetup
@@ -370,14 +377,8 @@ function ValuationWorkspace({ market, code }: { market: string; code: string }) 
                   <RefreshCw size={14} />
                   {bridge?.kind === "idle" ? "连接本机服务" : "重新连接"}
                 </button>
-                <Link
-                  className="valuation-fallback__link"
-                  to={dcfLinkFromValuationQuery(query, security)}
-                >
-                  不开服务，改用 DCF 计算器手动估值 →
-                </Link>
               </div>
-            </div>
+            </details>
           )}
           {connected && (bridgeOutdated(bridgeVersion) || noCliDetected(backends)) && (
             <NoCliHint outdated={bridgeOutdated(bridgeVersion)} bridgeVersion={bridgeVersion} />
@@ -416,7 +417,7 @@ function ValuationWorkspace({ market, code }: { market: string; code: string }) 
               <Search size={16} />
               {searching ? "查找中…" : "查找公司"}
             </button>
-            <label>
+            {connected && <><label>
               本地 CLI
               <select
                 value={backend}
@@ -471,7 +472,7 @@ function ValuationWorkspace({ market, code }: { market: string; code: string }) 
               onClick={refresh}
             >
               <RefreshCw size={16} />
-            </button>
+            </button></>}
           </div>
           {model === "manual" && (
             <label className="valuation-manual">

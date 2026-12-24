@@ -92,10 +92,13 @@ describe('买入门槛', () => {
 })
 
 describe('投资分析流程页', () => {
-  it('依次是阶段、门槛、建议、策略、行情、教训、论文；论文能按阶段筛', () => {
+  it('依次是阶段、门槛、建议、策略、行情、教训、论文；论文先列 5 篇、能全部展开、能按阶段筛', () => {
     const { container } = render(<MemoryRouter><Playbook /></MemoryRouter>)
     expect(screen.getByRole('heading', { level: 1, name: '投资分析流程' })).toBeTruthy()
     expect(Array.from(container.querySelectorAll('section[id]'), s => s.id)).toEqual(['pb-stages', 'pb-gates', 'pb-advice', 'pb-strategies', 'pb-regimes', 'pb-lessons', 'pb-papers'])
+    expect(container.querySelectorAll('.pb-papers > li')).toHaveLength(5)
+    fireEvent.click(screen.getByRole('button', { name: `看全部 ${PAPERS.length} 篇` }))
+    expect(container.querySelectorAll('.pb-papers > li')).toHaveLength(PAPERS.length)
     fireEvent.click(screen.getByRole('button', { name: /^下单 \d+$/ }))
     expect(container.querySelectorAll('.pb-papers > li')).toHaveLength(PAPERS.filter(p => p.stages.includes(6)).length)
   })

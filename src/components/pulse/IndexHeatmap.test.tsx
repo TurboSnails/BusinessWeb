@@ -76,6 +76,7 @@ describe('指数热力图数据', () => {
   it('文字布局：中等块显示完整短名称，长名称放不下就隐藏', () => {
     expect(heatmapTextLayout('腾讯', '+2.09%', { w: 48, h: 40 })).toEqual({ fontSize: 12, showLabel: true, showPct: false })
     expect(heatmapTextLayout('百度集团-SW', '+2.09%', { w: 48, h: 40 }).showLabel).toBe(false)
+    expect(heatmapTextLayout('GOOGL', '-0.17%', { w: 58, h: 60 })).toMatchObject({ showLabel: true, showPct: true })
     expect(heatmapTextLayout('腾讯控股', '+2.09%', { w: 100, h: 40 })).toEqual({ fontSize: 12, showLabel: true, showPct: true })
   })
 

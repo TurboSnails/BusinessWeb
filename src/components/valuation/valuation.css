@@ -407,9 +407,8 @@
   gap: 8px 16px;
   margin-top: 8px;
 }
-.valuation-fallback__link {
-  color: var(--accent-ink);
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
+/* 没装服务的人先看这条：直接去能用的一键估算 */
+.valuation-quick { margin: 14px 0; padding: 14px 16px; border-radius: 12px; background: var(--accent-soft); }
+.valuation-quick p { margin: 0 0 10px; line-height: 1.6; }
+.valuation-page a.valuation-quick__go { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 10px; background: var(--accent-ink); color: #fff; font-weight: 600; text-decoration: none; }
+details.valuation-warning > summary { min-height: 32px; font-weight: 600; }

@@ -1,8 +1,6 @@
 // 投资首页首屏：左边今天最重要的一件事，右边作者模拟持仓；其余事项折叠在下面一行。取舍全部来自 dailyHero。
-import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ChevronRight, ClipboardCheck } from 'lucide-react'
-import { localDay } from '../../utils/date'
 import { OWNER_LINES, OWNER_SLOTS } from '../investment-plan/ownerPortfolio'
 import { pct, usd } from '../investment-plan/components/profitFormat'
 import type { Profit } from '../investment-plan/ownerProfit'
@@ -11,6 +9,7 @@ import { useDailyTasks } from './DailyTasks'
 import { dailyHero, TASK_LABEL, type DailyHero, type Task } from './dailyHero'
 import type { OwnerBook } from './ownerModel'
 import { useDailyOwner } from './useDailyOwner'
+import { useLocalDay } from './useLocalDay'
 
 const DOT: Record<Task['tone'], string> = {
   risk: 'rf-dot rf-dot--bad', watch: 'rf-dot rf-dot--warn', ok: 'rf-dot rf-dot--good', info: 'rf-dot', unknown: 'rf-dot hh-dot--open',
@@ -98,12 +97,6 @@ function Today({ day }: { day: string }) {
 }
 
 export function HomeHero() {
-  const [day, setDay] = useState(localDay)
-  useEffect(() => {
-    const update = () => setDay(localDay())
-    const timer = window.setInterval(update, 60000)
-    window.addEventListener('focus', update)
-    return () => { window.clearInterval(timer); window.removeEventListener('focus', update) }
-  }, [])
+  const day = useLocalDay()
   return <Today key={day} day={day}/>
 }

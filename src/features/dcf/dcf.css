@@ -300,6 +300,7 @@
   background: var(--bg-card);
   box-shadow: var(--shadow-sm);
 }
+.dcf-search__list .dcf-manual { display: inline-flex; width: auto; min-height: 32px; margin-left: 6px; padding: 0 12px; border: 1px solid var(--border-subtle); border-radius: 8px; color: var(--accent-ink); font-weight: 600; }
 .dcf-search__list li.dcf-muted {
   padding: 8px 10px;
 }
