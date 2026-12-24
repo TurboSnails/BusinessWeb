@@ -6,6 +6,7 @@ import { applyHoldingReview, holdingStudies, reviewedStudies } from './coverage2
 import { priceStudy } from './coverage202612/model'
 import { PRIORITY_REPORT, PRIORITY_REVIEW_DATE, priorityRows } from './coverage202612/priority'
 import { HK_REPORT, HK_REVIEW_DATE, hkRows } from './coverage202612/priorityHk'
+import { CN_ADR_REPORT, CN_ADR_REVIEW_DATE, cnAdrRows } from './coverage202612/priorityCnAdr'
 import { studyValuation } from './coverage202612/valuation'
 import { researchDateOf } from '../features/signals/reportFreshness'
 import { ratingBucket } from '../features/signals/companySignals'
@@ -18,7 +19,7 @@ const pages = new Map<string, Company>()
 const metric = (c: Company, label: string) => c.metrics.find(([k]) => k === label)?.[1] ?? ''
 beforeAll(async () => {
   const read = async (file: string) => JSON.parse(readFileSync(`public/data/${file}`, 'utf8'))
-  for (const market of ['us', 'hk', 'adr'] as const) for (const c of (await buildResolvedCompanies(market, read)).values()) pages.set(`${market}:${c.code}`, c)
+  for (const market of ['us', 'hk', 'adr', 'cn'] as const) for (const c of (await buildResolvedCompanies(market, read)).values()) pages.set(`${market}:${c.code}`, c)
 }, 60_000)
 
 describe('公司库九家按最新财报复核（「优先关注」五家、跌进便宜线的「条件关注」四家）', () => {
@@ -115,5 +116,42 @@ describe('港股十一家按最新披露复核，阿里和网易的美股条目�
       const a = priceStudy(byKey.get(ads)!).values, h = priceStudy(byKey.get(hk)!).values
       a.forEach((v, i) => expect(Math.abs(v / (h[i] * shares / 7.84) - 1), `${ads} ${i}`).toBeLessThan(0.01))
     }
+  })
+})
+
+describe('A 股九家、美股外国公司四家按最新财报复核', () => {
+  const CN = ['002415', '002130', '002602', '603444', '600132', '603605', '688278', '688578', '600299'].map(code => `cn:${code}`)
+
+  it('公司页换成新结论、新情景和新报告；旧评级留档并写明变化', () => {
+    expect(cnAdrRows.map(s => s.key)).toEqual([...CN, 'adr:GSK', 'adr:INFY', 'adr:TAL', 'adr:GRAB'])
+    for (const study of cnAdrRows) {
+      const c = pages.get(study.key)!
+      expect([c.headline, c.rating, c.auto], study.key).toEqual([study.headline, study.rating, false])
+      expect(c.scenarios?.map(s => s.price.value), study.key).toEqual([...priceStudy(study).values])
+      expect(c.researchReport, study.key).toBe(`${CN_ADR_REPORT}#${study.key.replace(':', '-')}`)
+      expect(researchDateOf(c.marketRefresh?.originalAsOf ?? c.asOf), study.key).toEqual({ date: CN_ADR_REVIEW_DATE, basis: 'research' })
+      expect(metric(c, '上轮评级存档'), study.key).toBe('条件关注')
+      expect(metric(c, '上轮情景假设存档'), study.key).toMatch(/悲观.*基准.*乐观/)
+      expect(metric(c, '与原研究的差异'), study.key).toMatch(/评级(由「条件关注」下调为|仍是)「.+」：/)
+      expect(applyHoldingReview(c), study.key).toBe(c)
+    }
+  })
+
+  it('没有一家到 2:1；估值记录同一套情景；来源不晚于复核日；报告有对应段落；伯特利沿用笔记，不重复写', () => {
+    const report = readFileSync('public/' + CN_ADR_REPORT, 'utf8')
+    for (const study of cnAdrRows) {
+      const c = pages.get(study.key)!
+      const [low, base, high] = priceStudy(study).values
+      const { price, priceDate } = c.marketRefresh!
+      if (priceDate === '2026-12-23') expect((base - price) / (price - low), study.key).toBeLessThan(1.1)
+      expect(studyValuation({ ...c, marketRefresh: { ...c.marketRefresh!, priceDate: '2026-12-23' } }, study, '2026-12-23')!.value, study.key).toMatchObject({ low, base, high })
+      expect(study.sources.length, study.key).toBeGreaterThanOrEqual(3)
+      expect(study.sources.every(s => s.locator && s.asOf <= study.reviewedAt), study.key).toBe(true)
+      expect(report).toContain(`id="${study.key.replace(':', '-')}"`)
+      expect(report).toContain(study.headline)
+    }
+    const { items } = JSON.parse(readFileSync('src/data/noteOverrides.json', 'utf8')) as { items: Record<string, unknown> }
+    expect(items['cn:603596']).toBeTruthy()
+    for (const study of [...priorityRows, ...hkRows, ...cnAdrRows]) expect(items[study.key], study.key).toBeUndefined()
   })
 })

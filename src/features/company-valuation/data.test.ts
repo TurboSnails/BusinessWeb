@@ -52,8 +52,8 @@ describe('全公司估值交付数据', () => {
           // 逐家建模的每股数值仍用报表币，独立核对预测财年、报价换算和三档价。
           if (Array.isArray(inputs.perShare)) {
             expect(['PE', 'PS']).toContain(method.name)
-            // 取最接近 2027 年底的财年。OKTA、MRVL、NVDA 的 2028 财年都在 2028 年 1 月底结束（MRVL 为 2027-02 至 2028-01）
-            const fiscalYears: Record<string, string> = { 'us:OKTA': 'FY2028', 'us:MRVL': 'FY2028', 'us:NVDA': 'FY2028' }
+            // 取最接近 2027 年底的财年。OKTA、MRVL、NVDA 的 2028 财年都在 2028 年 1 月底结束（MRVL 为 2027-02 至 2028-01），好未来在 2 月底、印孚瑟斯在 3 月底
+            const fiscalYears: Record<string, string> = { 'us:OKTA': 'FY2028', 'us:MRVL': 'FY2028', 'us:NVDA': 'FY2028', 'adr:INFY': 'FY2028', 'adr:TAL': 'FY2028' }
             expect(inputs.fiscalYear).toBe(fiscalYears[r.key] ?? 'FY2027')
             // 2026-12-24 复核的港股用当天汇率（人民币 1.17、美元 7.84）；更早的研究沿用 1.10 假设
             const hkReviewed = hkRows.some(s => s.key === r.key)

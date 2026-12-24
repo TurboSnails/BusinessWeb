@@ -1,18 +1,20 @@
-// 由复核数据生成公开报告（美国九家、港股十一家各一份）。用法：node docs/research/priority-refresh-2026-12-24/build-report.mjs
+// 由复核数据生成公开报告（美国九家、港股十一家、A 股九家与美股外国公司四家各一份）。用法：node docs/research/priority-refresh-2026-12-24/build-report.mjs
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { priceStudy } from '../../../src/data/coverage202612/model.ts'
 import { PRIORITY_REPORT, priorityRows } from '../../../src/data/coverage202612/priority.ts'
 import { HK_REPORT, hkRows } from '../../../src/data/coverage202612/priorityHk.ts'
+import { CN_ADR_REPORT, cnAdrRows } from '../../../src/data/coverage202612/priorityCnAdr.ts'
 
 const nameOf = { 'us:USB': '合众银行（USB）', 'us:STT': '道富银行（STT）', 'us:CB': '丘博保险（CB）', 'us:RMD': '瑞思迈（RMD）', 'us:GM': '通用汽车（GM）', 'us:NVDA': '英伟达（NVDA）', 'us:ADBE': 'Adobe（ADBE）', 'us:HBAN': '亨廷顿银行（HBAN）', 'us:MTB': '美国制商银行（MTB）',
-  'hk:00762': '中国联通（00762）', 'hk:02688': '新奥能源（02688）', 'hk:01044': '恒安国际（01044）', 'hk:00868': '信义玻璃（00868）', 'hk:09988': '阿里巴巴（09988）', 'hk:09999': '网易（09999）', 'hk:01109': '华润置地（01109）', 'hk:00688': '中国海外发展（00688）', 'hk:01928': '金沙中国（01928）', 'hk:02196': '复星医药（02196）', 'hk:01385': '上海复旦（01385）', 'adr:BABA': '阿里巴巴美股（BABA）', 'adr:NTES': '网易美股（NTES）' }
+  'hk:00762': '中国联通（00762）', 'hk:02688': '新奥能源（02688）', 'hk:01044': '恒安国际（01044）', 'hk:00868': '信义玻璃（00868）', 'hk:09988': '阿里巴巴（09988）', 'hk:09999': '网易（09999）', 'hk:01109': '华润置地（01109）', 'hk:00688': '中国海外发展（00688）', 'hk:01928': '金沙中国（01928）', 'hk:02196': '复星医药（02196）', 'hk:01385': '上海复旦（01385）', 'adr:BABA': '阿里巴巴美股（BABA）', 'adr:NTES': '网易美股（NTES）',
+  'cn:002415': '海康威视（002415）', 'cn:002130': '沃尔核材（002130）', 'cn:002602': '世纪华通（002602）', 'cn:603444': '吉比特（603444）', 'cn:600132': '重庆啤酒（600132）', 'cn:603605': '珀莱雅（603605）', 'cn:688278': '特宝生物（688278）', 'cn:688578': '艾力斯（688578）', 'cn:600299': '安迪苏（600299）', 'adr:GSK': '葛兰素史克（GSK）', 'adr:INFY': '印孚瑟斯（INFY）', 'adr:TAL': '好未来（TAL）', 'adr:GRAB': 'Grab（GRAB）' }
 const snapshot = JSON.parse(readFileSync('src/data/companyMarketSnapshot.json', 'utf8'))
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const id = key => key.replace(':', '-')
 const link = s => `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a>`
 const list = items => `<ul>${items.map(i => `<li>${i}</li>`).join('')}</ul>`
-const unit = s => (s.key.startsWith('hk:') ? '港元' : '美元')
+const unit = s => (s.key.startsWith('hk:') ? '港元' : s.key.startsWith('cn:') ? '元' : '美元')
 const row = s => {
   const price = snapshot[s.key].price, [a, b, c] = priceStudy(s).values
   const room = price > a && price < b ? `往上 ${((b / price - 1) * 100).toFixed(1)}%，往下 ${((1 - a / price) * 100).toFixed(1)}%，${((b - price) / (price - a)).toFixed(2)}:1` : '现价已经高于基准价'
@@ -66,5 +68,10 @@ write({
   out: HK_REPORT, rows: hkRows, title: '十一家港股最新财报复核', h1: '十一家港股最新财报复核', unitName: '港元，美股两行为美元',
   lead: '按 10 月的旧估价，这十一家都显得便宜。用最新财报重算以后，没有一家往上的空间大过往下的空间，所以都先不买。十家降为「观察」，网易仍是「条件关注」。旧估价偏高有三种原因：用了过时的盈利，用了含一次性收益的账面利润，或者套了比历史还高的倍数。',
   basis: '财务数字来自港交所和美国证监会的公告原件，股价倍数用年底收盘价除以当年每股盈利推算。人民币按 1 元 = 1.17 港元、美元按 1 美元 = 7.84 港元换算。',
+})
+write({
+  out: CN_ADR_REPORT, rows: cnAdrRows, title: '十三家 A 股和美股公司最新财报复核', h1: '九家 A 股、四家美股外国公司最新财报复核', unitName: '人民币元，最后四行为美元',
+  lead: '按 10 月的旧估价，这十三家都显得便宜。用最新财报重算以后，没有一家够便宜，都先不买。最接近的是两家：艾力斯要跌到 70 元左右，印孚瑟斯要跌到 11.2 美元左右，往上的空间才是往下的两倍。九家降为「观察」，海康威视、吉比特、艾力斯、印孚瑟斯仍是「条件关注」。旧估价偏高的原因：把涨得最快那几年的倍数套到了变慢的公司上，或者把一次性收益算进了利润。',
+  basis: '财务数字来自巨潮资讯和美国证监会的公告原件，股价倍数用年底收盘价除以当年每股盈利推算。A 股三季报都没有审计。',
 })
 console.log('ok')

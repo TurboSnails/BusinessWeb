@@ -20,6 +20,7 @@ const REVIEWED: Record<string, string> = {
   TSM: 'research/holdings-refresh-2026-12-22/index.html#adr-TSM',
   BABA: 'research/hk-refresh-2026-12-24/index.html#adr-BABA',
   NTES: 'research/hk-refresh-2026-12-24/index.html#adr-NTES',
+  ...Object.fromEntries(['GSK', 'INFY', 'TAL', 'GRAB'].map(code => [code, `research/cn-adr-refresh-2026-12-24/index.html#adr-${code}`])),
 }
 
 describe('非标普全部分类的原件复核与运行时覆盖', () => {
@@ -30,7 +31,7 @@ describe('非标普全部分类的原件复核与运行时覆盖', () => {
     expect(audit.categories).toEqual({ 海外龙头: 30, 中概: 21, 新兴市场平台: 13, '新上市/热门': 2 })
     for (const row of audit.companies) {
       const company = find(row.code)
-      // 这三家已按三季报复核：10-07 的结论与情景移入存档行，旧报告文件仍保留
+      // 这七家已按最新财报复核：10-07 的结论与情景移入存档行，旧报告文件仍保留
       const reviewed = REVIEWED[row.code]
       // PDD 只按三季报换了数字和结论（financialOverrides.ts），情景与报告不变，旧结论同样在存档行
       expect(reviewed || row.code === 'PDD' ? metric(row.code, '上轮结论存档') : company.headline).toContain(row.judgment)
@@ -67,7 +68,7 @@ describe('非标普全部分类的原件复核与运行时覆盖', () => {
     expect(metric('TD', '证券单位')).toContain('普通股')
     expect(metric('ASML', '财报期')).toContain('2026-06-28')
     expect(metric('TD', '财报期')).toContain('2026-07-31')
-    expect(metric('TAL', '财报期')).toContain('2026-05-31')
+    expect(metric('TAL', '财报期')).toContain('2026-08-31')
     expect(metric('DEO', '财报期')).toContain('全年')
     expect(metric('SHOP', '原件财务核读')).toContain('1,063m')
     expect(metric('VIPS', '原件财务核读')).toContain('5.79bn')
