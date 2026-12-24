@@ -51,7 +51,7 @@ export default function TopicDesk() {
   const today = localDay()
   const hits = events.filter(({ theme, event, day }) => (!topic || theme === topic) &&
     [event.what, event.watch, day ?? event.when].some(v => v.toLowerCase().includes(term.trim().toLowerCase())))
-  const known = hits.filter(e => outcomeOf(e.theme.id, e.event.what))
+  const known = hits.filter(e => { const o = outcomeOf(e.theme.id, e.event.what); return o && !o.early })
   const open = hits.filter(e => !known.includes(e))
   const dated = open.filter((e): e is typeof e & { day: string } => e.day !== null).sort((a, b) => a.day.localeCompare(b.day))
   const periods = [

@@ -177,6 +177,15 @@ describe('datasetFreshness', () => {
     expect(freshness.detail).toContain('部分数据未更新')
     expect(freshness.detail).toContain('A 股：')
   })
+  it('北京时间上午 A 股已是当天、美股还是前一天：不误报日期有误', () => {
+    const morning = new Date('2026-12-24T03:40:00Z')
+    const dates = { cn: '2026-12-24', hk: '2026-12-23', us: '2026-12-23' }
+    const freshness = datasetFreshness(meta({ asOf: '2026-12-24', calendar: 'us', asOfByMarket: dates }), morning)
+    expect(freshness).toMatchObject({ asOf: '2026-12-24', stale: false })
+    expect(freshness.detail).not.toContain('疑似有误')
+    // 真写错的未来日期照样报
+    expect(datasetFreshness(meta({ asOf: '2026-12-28', calendar: 'us', asOfByMarket: { ...dates, cn: '2026-12-28' } }), morning).detail).toContain('疑似有误')
+  })
   it('status=partial 即使全局日期最新也明确标出部分未更新', () => {
     expect(datasetFreshness(meta({ status: 'partial' }), now)).toMatchObject({ stale: false, partial: true })
     expect(datasetFreshness(meta({ status: 'partial' }), now).detail).toContain('部分数据未更新')

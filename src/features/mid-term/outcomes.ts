@@ -11,13 +11,30 @@ export interface Outcome {
   so: string
   sources: { label: string; href: string }[]
   waiting?: boolean
+  /** 还没到日子，先记下最新进展：仍排在「今天起」，也继续提醒 */
+  early?: boolean
 }
 
 /** 核对日：没有结果的事项写「到这一天没查到」 */
 export const OUTCOME_DAY = '2026-12-24'
 
+const CHIP_BILL_EVENT = '特朗普决定签不签芯片出口管制法案（S.6088）的期限'
+const chipBillSources = [
+  { label: '美国广播公司 12-22', href: 'https://abcnews.com/Politics/trump-noncommittal-signing-chip-export-control-bill-congress/story?id=139132170' },
+  { label: '美国之音 12-23', href: 'https://www.voachinese.com/a/trump-warns-chip-export-bill-could-trigger-large-scale-trade-war-with-china-20261223/8239213.html' },
+  { label: '期限怎么算', href: 'https://casrai.org/news/us-china-truce-july-2027-bis-affiliates-rule' },
+]
+const chipBillNews = '特朗普还没表态签不签，但口气偏向不签：12-22 说「再看看」，12-23 说这个法案很可能引发大规模贸易战。到 1 月 1 日既不签也不否决，就自动生效。如果否决，国会要在 1 月 3 日换届前推翻，来不及就作废，得等新国会重新通过。'
+
 const outcomes: Record<MidTermTheme['id'], Record<string, Outcome>> = {
   ai: {
+    [CHIP_BILL_EVENT]: {
+      day: '2026-12-24',
+      early: true,
+      text: chipBillNews,
+      so: '签和不签都有可能，先不押结果。12-22 芯片股大跌（费城半导体指数一天跌 5.5%），说明市场怕它生效；真否决了，短期压力会小一些，但新国会可能再来一次。评级不变。',
+      sources: chipBillSources,
+    },
     '英伟达 10-Q 延展期截止（12b-25 规则：原截止日后 5 个日历日）': {
       day: '2026-12-09',
       text: '12-09 补交了季报，以前的数字没有改。但公司自己承认内部管控有重大缺陷：高管没有以身作则，也没有如实上报关系。美国证监会、司法部和商务部都在查。季报还写明，给部分大客户延长了付款时间，应收账款因此变多。',
@@ -95,6 +112,24 @@ const outcomes: Record<MidTermTheme['id'], Record<string, Outcome>> = {
         { label: '审议进度', href: 'https://watch.vote/congress/119/bills/119-s-6088' },
       ],
     },
+    '中美休战、50% 关联方规则暂停、稀土管制暂停同时到期': {
+      day: '2026-12-24',
+      early: true,
+      text: '美国财政部长 12-23 宣布，中美休战再延六个月，到 2027-07-10。中国商务部 12-17 说过会延期，但到 12-24 还没说延到哪天。另外两件要各自发公告才算数：美国的「50% 关联方规则」（被限制的公司持股一半以上的子公司也一起受限）和中国的稀土管制，目前写的还是暂停到 1 月 10 日。路透社还说，中国在考虑收紧稀土出口，用来回应芯片法案。',
+      so: '休战基本不会在 1 月断掉，这是好消息；但子公司受限和稀土这两件还没落实，要等公告。上一次的公告是到期前一天才出的。评级不变。',
+      sources: [
+        { label: '澳洲广播公司 12-24', href: 'https://abc.net.au/news/2026-12-24/us-says-china-trade-truce-extended-for-six-months/107534346' },
+        { label: '50% 规则现行公告（美国联邦公报）', href: 'https://www.federalregister.gov/documents/2026/11/09/2026-22793/extension-of-the-suspension-of-expansion-of-end-user-controls-for-affiliates-of-certain-listed' },
+        { label: '两件公告的期限', href: 'https://casrai.org/news/us-china-truce-july-2027-bis-affiliates-rule' },
+      ],
+    },
+    [CHIP_BILL_EVENT]: {
+      day: '2026-12-24',
+      early: true,
+      text: chipBillNews,
+      so: '生效了，中芯、华虹、长鑫买设备会更难；否决了，这一关先过去，但新国会可能再来一次。两种都有可能，先不押结果，评级不变。',
+      sources: chipBillSources,
+    },
   },
   'biotech-global': {
     'COINS 拟议规则评论截止': {
@@ -114,9 +149,9 @@ const outcomes: Record<MidTermTheme['id'], Record<string, Outcome>> = {
 }
 
 export const outcomeOf = (theme: MidTermTheme['id'], what: string): Outcome | undefined => outcomes[theme][what]
-/** 已经有结果（不含仍在等的） */
+/** 已经有结果（不含仍在等的和只有新进展的） */
 export const settled = (theme: MidTermTheme['id'], what: string): boolean => {
   const found = outcomeOf(theme, what)
-  return Boolean(found && !found.waiting)
+  return Boolean(found && !found.waiting && !found.early)
 }
 export const outcomeKeys = Object.entries(outcomes).flatMap(([theme, items]) => Object.keys(items).map(what => ({ theme: theme as MidTermTheme['id'], what })))

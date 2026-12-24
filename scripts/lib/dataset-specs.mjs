@@ -16,6 +16,11 @@ const shareBehind = (dates, asOf) => {
   return dates.filter(d => !d || d < asOf).length / dates.length
 }
 
+/** 盘中现价只覆盖少数几家，不能拿它当这个市场的数据日；只有盘中价的市场才退回用它。 */
+const settledRows = (rows, marketOf, isLive) => {
+  const settled = new Set(rows.filter(row => !isLive(row)).map(marketOf))
+  return rows.filter(row => !isLive(row) || !settled.has(marketOf(row)))
+}
 const shareBehindByMarket = (rows, marketOf, dateOf) => {
   const dates = marketIsoDates(rows, marketOf, dateOf)
   return Math.max(0, ...Object.keys(dates).map(market => shareBehind(rows.filter(row => {
@@ -206,7 +211,7 @@ const dcfPrefillSpec = {
     'riskFree.*.value': '%', 'items[].beta': '倍',
   },
   derive(body) {
-    const items = Array.isArray(body?.items) ? body.items : []
+    const items = settledRows(Array.isArray(body?.items) ? body.items : [], item => item?.m, item => item?.pxLive === true)
     const asOfByMarket = marketIsoDates(items, item => item?.m, item => item?.pxDate)
     return {
       asOf: maxIsoDate(Object.values(asOfByMarket)),
@@ -227,9 +232,9 @@ const dcfAutoSpec = {
   shape: 'inline', schemaVersion: 1, frequency: 'daily', calendar: 'us', expectedLagDays: 3, currency: null, indent: 0,
   units: { 'items.*[4]': '上市地币种（见 items.*[5]）', 'items.*[6]': 'YYYY-MM-DD（价格日）' },
   derive(body) {
-    const rows = Object.entries(body?.items ?? {})
     const marketOf = ([key]) => key.split(':')[0]
     const dateOf = ([, row]) => (Array.isArray(row) ? row[6] : null)
+    const rows = settledRows(Object.entries(body?.items ?? {}), marketOf, ([, row]) => Array.isArray(row) && row[7] === 1)
     const asOfByMarket = marketIsoDates(rows, marketOf, dateOf)
     return {
       asOf: maxIsoDate(Object.values(asOfByMarket)),

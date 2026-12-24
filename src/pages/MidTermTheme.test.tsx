@@ -3,11 +3,11 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { MemoryRouter } from 'react-router-dom'
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import MidTermTheme from './MidTermTheme'
 import InvestHub from './InvestHub'
 import { briefs, companyAnchor, eventDay } from '../features/mid-term/briefs'
-import { OUTCOME_DAY, outcomeKeys, outcomeOf } from '../features/mid-term/outcomes'
+import { OUTCOME_DAY, outcomeKeys, outcomeOf, settled } from '../features/mid-term/outcomes'
 import { MID_TERM_THEMES, midTermTheme, type MidTermTheme as Theme } from '../data/midTermThemes'
 import { COMPANIES, LAYERS, CALENDAR } from '../features/ai-token-economics/investView'
 
@@ -175,10 +175,28 @@ describe('中线题材', () => {
     expect(rows[0].textContent).toContain('已有结果')
     expect(rows.map(r => r.id)).toContain('mt-event-0')
     expect(new Set(rows.map(r => r.id)).size).toBe(rows.length)
-    expect(rows.find(r => r.textContent?.includes('S.6088）的期限'))?.textContent).toContain('12-24 补充')
+    expect(rows.find(r => r.textContent?.includes('中美休战新的到期日'))?.textContent).toContain('12-24 补充')
     cleanup()
     renderTheme('biotech-global')
     expect(screen.getByText('过期了，还没公布')).toBeTruthy()
+  })
+
+  it('还没到日子的事只写「有新进展」，不算已有结果；日子过了改成待核对', () => {
+    const chip = midTermTheme('cn-semis').catalysts.find(c => c.what.includes('S.6088'))!
+    expect(outcomeOf('cn-semis', chip.what)?.early).toBe(true)
+    expect(settled('cn-semis', chip.what)).toBe(false)
+    const row = () => screen.getAllByRole('row').find(r => r.textContent?.includes(chip.what))!
+    vi.useFakeTimers({ now: new Date('2026-12-28T04:00:00Z'), toFake: ['Date'] })
+    try {
+      renderTheme('cn-semis')
+      expect(row().textContent).toContain('有新进展')
+      cleanup()
+      vi.setSystemTime(new Date('2027-01-03T04:00:00Z'))
+      renderTheme('cn-semis')
+      expect(row().textContent).toContain('日期已过，待核对')
+    } finally {
+      vi.useRealTimers()
+    }
   })
 
   it('热门题材总览支持按产业、公司代码和事件过滤，并定位到对应的详情', async () => {

@@ -198,8 +198,11 @@ function singleDatasetFreshness(meta: Pick<DatasetMeta, 'asOf' | 'expectedLagDay
 }
 
 export function datasetFreshness(meta: DatasetFreshnessMeta, now: Date = new Date()): DatasetFreshness {
-  const base = singleDatasetFreshness(meta, now)
   const dates = meta.asOfByMarket
+  // 混合市场文件的总数据日取各市场里最新的一天，要按那个市场的日历判断：
+  // 北京时间上午 A 股已是 24 日、美股还是 23 日，按美股日历会误报「日期疑似有误」
+  const newest = dates && DATASET_MARKETS.find(market => dates[market] && dates[market] === meta.asOf)
+  const base = singleDatasetFreshness(newest ? { ...meta, calendar: newest } : meta, now)
   const byMarket = dates
     ? Object.fromEntries(DATASET_MARKETS.filter(market => market in dates).map(market => [market, singleDatasetFreshness({
       asOf: dates[market] ?? null,

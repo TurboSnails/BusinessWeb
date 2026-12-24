@@ -227,7 +227,7 @@ export function MidTermThemeView({ theme }: { theme: Theme }): JSX.Element {
             const result = outcomeOf(theme.id, c.what)
             return [
               <strong key="date">{day ?? c.when}
-                {result ? <small className="mt-past" data-done={!result.waiting}>{result.waiting ? '过期了，还没公布' : '已有结果'}</small>
+                {result ? <small className="mt-past" data-done={settled(theme.id, c.what)}>{result.early ? (day && day < today ? '日期已过，待核对' : '有新进展') : result.waiting ? '过期了，还没公布' : '已有结果'}</small>
                   : c.added ? <small className="mt-past">{Number(c.added.slice(5, 7))}-{c.added.slice(8, 10)} 补充</small>
                     : day && day < today && <small className="mt-past">日期已过，待核对</small>}
               </strong>,

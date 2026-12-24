@@ -55,6 +55,17 @@ test('混合市场文件分别记录 CN / HK / US 数据日，不让全局最新
   } })
   assert.deepEqual(auto.asOfByMarket, prefill.asOfByMarket)
 
+  // 盘中只有少数几家有当天现价：不能把当天当成整个市场的数据日，也不能因此把其余公司算成没更新
+  const cnRows = Array.from({ length: 20 }, (_, i) => ({ m: 'cn', c: String(600000 + i), pxDate: i ? '2026-12-23' : '2026-12-24', ...(i ? {} : { pxLive: true }) }))
+  const intraday = envelopeFor('dcf-prefill.json', { items: cnRows })
+  assert.equal(intraday.asOf, '2026-12-23')
+  assert.equal(intraday.status, 'complete')
+  const intradayAuto = envelopeFor('dcf-auto.json', { items: Object.fromEntries(cnRows.map(r => [`cn:${r.c}`, [0, null, null, null, 1, 'CNY', r.pxDate, r.pxLive ? 1 : 0]])) })
+  assert.equal(intradayAuto.asOf, '2026-12-23')
+  assert.equal(intradayAuto.status, 'complete')
+  // 整个市场都只有盘中价时才用它
+  assert.equal(envelopeFor('dcf-prefill.json', { items: [cnRows[0]] }).asOf, '2026-12-24')
+
   const refs = envelopeFor('company-refs.json', { items: {
     'us:AAA': { q: { priceDate: '2026-12-03' } },
     'adr:BBB': { q: { priceDate: '2026-12-02' } },

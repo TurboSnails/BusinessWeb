@@ -10,6 +10,13 @@ export interface SiteUpdate {
 // 使用中文描述结果和使用方式，不从 Git 提交、构建或日常数据刷新自动生成。
 export const SITE_UPDATES: readonly SiteUpdate[] = [
   {
+    id: 'truce-and-chip-bill-news-2026-12-24',
+    date: '2026-12-24',
+    title: '中美休战延到明年 7 月、芯片法案可能被否决，都写进了题材页',
+    description: '中国芯片和 AI 两个题材页，给还没到日子的大事加上了「有新进展」。中美休战：美方 12-23 宣布延到 2027-07-10，但限制子公司的规则和稀土管制还要另发公告才算延期。芯片出口法案：特朗普口气偏向不签，签和不签分别会怎样都写清了。另外修好一个误报：A 股开盘时，选股名单会说「数据日期疑似有误」，其实数据没错。评级、策略比例和持仓都没有改。',
+    href: '/invest/mid-term/cn-semis',
+  },
+  {
     id: 'strategy-pages-plain-words-2026-12-24',
     date: '2026-12-24',
     title: '「策略失效监测」和「通过检验」改成大白话，一眼看出多赚还是少赚',
