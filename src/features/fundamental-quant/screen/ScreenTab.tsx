@@ -2,6 +2,8 @@ import React, { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Search } from 'lucide-react'
 import CandidateButton from '../../../components/CandidateButton'
+import PlainCard from '../../../components/PlainCard'
+import PlainFold from '../../../components/PlainFold'
 import { EmptyState, TableWrap } from '../../../components/ui'
 import { hasCandidate } from '../../candidates/store'
 import { useCandidates } from '../../candidates/useCandidates'
@@ -10,7 +12,7 @@ import { VerdictLegend } from '../VerdictLegend'
 import type { FactorGroup, FactorKey, FactorMeta, PresetKey, PresetMeta, ScreenFile } from '../types'
 import { VERDICT_LABEL } from '../verdict'
 import { researchNotesPath, useCnResearchCodes } from './companyResearch'
-import { buildExposure } from './exposure'
+import { buildExposure, type DistItem } from './exposure'
 import {
   applyScreenFilters, FIRST_ROWS, PAGE_CHUNK, parseScreenFilters, toggleSort,
   writeScreenFilters, type ScreenFilters, type SortKey,
@@ -184,8 +186,7 @@ function ExposurePanel({
   const shortOf = (key: PresetKey) => presetShort(presets.find(p => p.key === key))
   const labelOf = (key: PresetKey) => presets.find(p => p.key === key)?.label ?? key
   return (
-    <section className="fq-exposure" aria-labelledby="fq-exposure-title">
-      <h2 id="fq-exposure-title">当前前 20% 的暴露</h2>
+    <PlainFold id="fq-exposure" className="fq-exposure" title="名单里都是些什么公司" plain={exposurePlain(summary.industry)}>
       <p className="fq-intro">
         本规则进入前 20% 约 {summary.top20Count} 只（主口径股票池 {summary.poolCount} 只）。散户难以全部照做，下面名单用于缩小研究范围，不是买入清单。
       </p>
@@ -250,34 +251,13 @@ function ExposurePanel({
           </tbody>
         </table>
       </TableWrap>
-
-      <h3>前 30 名精简名单</h3>
-      <TableWrap label="当前规则前 30 名">
-        <table className="fq-table fq-table--compact">
-          <thead>
-            <tr>
-              <th scope="col">名次</th>
-              <th scope="col">代码</th>
-              <th scope="col">名称</th>
-              <th scope="col">行业</th>
-              <th scope="col">预设分</th>
-            </tr>
-          </thead>
-          <tbody>
-            {summary.top30.map(row => (
-              <tr key={row.code}>
-                <td>{row.ranks[preset] ?? '—'}</td>
-                <td className="fq-mono">{row.code}</td>
-                <td>{row.name}</td>
-                <td>{row.industry}</td>
-                <td>{formatScore(row.scores[preset])}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </TableWrap>
-    </section>
+    </PlainFold>
   )
+}
+
+function exposurePlain(industry: DistItem[]): string {
+  const first = industry[0]
+  return first ? `${first.label}最多，占 ${(first.topShare * 100).toFixed(0)}%。` : '还没有名单。'
 }
 
 function PresetPicker({
@@ -285,9 +265,9 @@ function PresetPicker({
 }: { presets: PresetMeta[]; value: PresetKey; onChange: (key: PresetKey) => void }): JSX.Element {
   const current = presets.find(p => p.key === value) ?? presets[0]
   return (
-    <section className="fq-presets" aria-labelledby="fq-presets-title">
-      <h2 id="fq-presets-title">排序规则</h2>
-      <p className="fq-intro">每套规则事先写定，切换后按该规则分数从高到低排列。判定来自探索区记录，不是已验证收益。</p>
+    <PlainFold id="fq-presets" className="fq-presets" title="换一套排队规则"
+      plain={current ? `现在用「${current.label}」：${VERDICT_LABEL[current.verdict]}。` : '还没有规则。'}>
+      <p className="fq-intro">每套规则都是事先写好的，点一下就按它重新排队。</p>
       <VerdictLegend />
       <div className="fq-preset-grid" role="list">
         {presets.map(preset => {
@@ -317,7 +297,25 @@ function PresetPicker({
           {current.selectionNote ? <p className="fq-note">选股口径说明：{current.selectionNote}</p> : null}
         </div>
       )}
-    </section>
+    </PlainFold>
+  )
+}
+
+/** 最上面一句话：这些规则到底有没有用。只数判定，不改判定 */
+function ScreenVerdict({ data }: { data: ScreenFile }): JSX.Element {
+  const passed = data.presets.filter(p => p.verdict === 'lockbox_passed')
+  const close = data.presets.filter(p => p.verdict === 'lockbox_weak' || p.verdict === 'lockbox_pending')
+  const rest = data.presets.length - passed.length - close.length
+  return (
+    <PlainCard testId="fq-verdict" tone={passed.length ? 'good' : 'mid'}
+      title={passed.length ? `有 ${passed.length} 套选股规则通过了检验` : '这些选股规则，还没有一套能证明赚钱'}
+      action="只拿来找研究对象。看到不认识的公司，先看它的研究，别照着名单买。"
+      rows={[
+        ...(passed.length ? [{ id: 'passed', label: '通过的', word: passed.map(p => p.label).join('、'), tone: 'good' as const }] : []),
+        ...(close.length ? [{ id: 'close', label: '最接近的', word: `${close.map(p => p.label).join('、')}：方向对，证据不够`, tone: 'mid' as const }] : []),
+        { id: 'rest', label: '没通过或只作比较的', word: `${rest} 套`, tone: 'bad' as const },
+      ]}
+      note={`名单按 ${data.asof} 的数据算，每月初更新一次；财报最新到 ${data.dataSnapshot.latestReportPeriod}。`} />
   )
 }
 
@@ -349,17 +347,14 @@ export function ScreenTab({ data }: { data: ScreenFile }): JSX.Element {
 
   return (
     <div className="fq-screen">
-      <p className="fq-screen-asof" role="status">
-        名单按 {data.asof} 的数据算，每月初更新一次 · 财报最新到 {data.dataSnapshot.latestReportPeriod}
-      </p>
+      <ScreenVerdict data={data} />
       <PresetPicker
         presets={data.presets}
         value={filters.preset}
         onChange={preset => setFilters({ preset, sort: 'score', dir: 'desc' })}
       />
 
-      <section className="fq-screen-filters" aria-labelledby="fq-filter-title">
-        <h2 id="fq-filter-title" className="visually-hidden">筛选</h2>
+      <PlainFold id="fq-filters" className="fq-screen-filters" title="筛一筛" plain="按行业、公司大小挑，或只看站里研究过的。">
         <div className="fq-filter fq-filter--screen">
           <div className="fq-filter-row">
             <fieldset className="fq-categories">
@@ -414,19 +409,6 @@ export function ScreenTab({ data }: { data: ScreenFile }): JSX.Element {
                 {[4, 5, 6, 7, 8].map(n => <option key={n} value={n}>{n} 分及以上</option>)}
               </select>
             </label>
-            <label className="fq-search fq-field">
-              <span>名称 / 代码</span>
-              <span className="fq-search-input">
-                <Search size={17} aria-hidden="true" />
-                <input
-                  type="search"
-                  value={filters.sq}
-                  onChange={e => setFilters({ sq: e.target.value })}
-                  placeholder="如 600519 或 茅台"
-                  aria-label="按名称或代码搜索"
-                />
-              </span>
-            </label>
           </div>
           <fieldset className="fq-categories">
             <legend>标记排除（可选；金融业默认显示）</legend>
@@ -438,10 +420,24 @@ export function ScreenTab({ data }: { data: ScreenFile }): JSX.Element {
           </fieldset>
           <p className="fq-note">百分位只是展示量（行业内，越高越好）；规则本身不做行业中性。</p>
         </div>
-        <div className="fq-filter-result">
-          <p role="status">共 {filtered.length} 只{filters.list === 'top20' ? '（前 20%）' : ''}，先列 {Math.min(limit, filtered.length)} 只</p>
-        </div>
-      </section>
+      </PlainFold>
+
+      <div className="fq-screen-find">
+        <label className="fq-search fq-field">
+          <span>名称 / 代码</span>
+          <span className="fq-search-input">
+            <Search size={17} aria-hidden="true" />
+            <input
+              type="search"
+              value={filters.sq}
+              onChange={e => setFilters({ sq: e.target.value })}
+              placeholder="如 600519 或 茅台"
+              aria-label="按名称或代码搜索"
+            />
+          </span>
+        </label>
+        <p role="status">共 {filtered.length} 只{filters.list === 'top20' ? '（前 20%）' : ''}，先列 {Math.min(limit, filtered.length)} 只</p>
+      </div>
 
       {filtered.length === 0 ? (
         <EmptyState title="没有符合条件的股票">试试放宽行业、市值档或名单范围，或清空搜索。</EmptyState>
@@ -530,8 +526,7 @@ export function ScreenTab({ data }: { data: ScreenFile }): JSX.Element {
 
       <ExposurePanel data={data} rows={allRows} preset={filters.preset} presets={data.presets} />
 
-      <footer className="fq-screen-foot" aria-labelledby="fq-screen-foot-title">
-        <h2 id="fq-screen-foot-title">口径说明</h2>
+      <PlainFold id="fq-rules" className="fq-screen-foot" title="这份名单怎么来的" plain="先排除太小和有风险的，再按规则打分，留前 20%。">
         <ul>
           {data.universe.rules.map(rule => <li key={rule}>股票池：{rule}</li>)}
           <li>主口径在股票池内再剔除流通市值最小 30%；页面默认只显示主口径。</li>
@@ -541,7 +536,7 @@ export function ScreenTab({ data }: { data: ScreenFile }): JSX.Element {
           <li>数据日期 {data.asof}{data.asofNote ? `（${data.asofNote}）` : ''} · 最新报告期参考 {data.dataSnapshot.latestReportPeriod}</li>
         </ul>
         <p>规则排序用于缩小研究范围，不是买入建议。</p>
-      </footer>
+      </PlainFold>
     </div>
   )
 }

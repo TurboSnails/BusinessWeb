@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { ArrowUpRight, Search } from 'lucide-react'
+import PlainFold from '../../../components/PlainFold'
 import {
   BOOKS, CATEGORIES, FACTORS, LYNCH_FIT, METHODS, PROVENANCE_LABELS, RESEARCH_STATUS,
   SOURCES, STRATEGIES, VALIDATION_CHECKS, filterFactors,
@@ -47,20 +48,12 @@ export function HandbookTab(): JSX.Element {
 
   return (
     <div className="fq-handbook">
-      <nav className="fq-nav" aria-label="方法手册页内导航">
-        <a href="#fq-methods">方法与书籍</a>
-        <a href="#fq-factors">因子手册</a>
-        <a href="#fq-strategies">策略规则</a>
-        <a href="#fq-lynch">衔接公司研究</a>
-        <a href="#fq-validation">验证路径</a>
-      </nav>
-
-      <section id="fq-methods" className="fq-section" aria-labelledby="fq-methods-title">
-        <h2 id="fq-methods-title">从书籍到研究方法</h2>
+      <p className="fq-intro">这里是给想动手研究的人看的说明。只想知道能不能用，看「选股器」最上面那句话就够了。</p>
+      <PlainFold id="fq-methods" title="从书籍到研究方法" plain="方法从哪几本书来，本站怎么用。">
         <p className="fq-intro">先把方法变成可核对的定义，再决定是否应用。以下导读依据公开书目、简介、目录及机构研究整理，正文尚未逐章核对；项目规则与原书结论分别标注。</p>
         <div className="fq-books">
-          {BOOKS.map((book, index) => (
-            <details key={book.id} className="fq-book" open={index === 0 ? true : undefined}>
+          {BOOKS.map(book => (
+            <details key={book.id} className="fq-book">
               <summary>
                 <span>
                   <small>{book.role}</small>
@@ -91,16 +84,10 @@ export function HandbookTab(): JSX.Element {
             </article>
           ))}
         </div>
-      </section>
+      </PlainFold>
 
-      <section id="fq-factors" className="fq-section" aria-labelledby="fq-factors-title">
-        <div className="fq-section-head">
-          <div>
-            <h2 id="fq-factors-title">因子手册</h2>
-            <p>每项都说明公式、字段、时间口径与失效情形。指标命中只是研究线索。</p>
-          </div>
-          <span className="fq-label">{FACTORS.length} 项研究定义</span>
-        </div>
+      <PlainFold id="fq-factors" title="因子手册" plain="每个指标怎么算、什么时候会骗人。" defaultOpen={Boolean(query) || category !== '全部'}>
+        <p>每项都说明公式、字段、时间口径与失效情形。指标命中只是研究线索。</p>
         <p className="fq-note">统一口径：财务数据从实际公告时点起可用；报告期不等于可得日。TTM 使用已披露单季数据，累计报表须先转换为单季；价格、市值、币种与股本须对齐。缺失不补零，异常分母单列。</p>
         <div className="fq-filter">
           <label className="fq-search">
@@ -153,10 +140,9 @@ export function HandbookTab(): JSX.Element {
             <button type="button" className="fq-button" onClick={reset}>显示全部因子</button>
           </div>
         )}
-      </section>
+      </PlainFold>
 
-      <section id="fq-strategies" className="fq-section" aria-labelledby="fq-strategies-title">
-        <h2 id="fq-strategies-title">把方法写成策略规则</h2>
+      <PlainFold id="fq-strategies" title="把方法写成策略规则" plain="三套还没验证的规则草稿。">
         <p className="fq-intro">两张策略研究卡，一张单因子实验卡。分位、过滤与调仓都是待检验起点，当前没有历史收益或真实选股名单。</p>
         <details className="fq-common">
           <summary>三张卡共用的股票池与成交约束</summary>
@@ -192,10 +178,9 @@ export function HandbookTab(): JSX.Element {
           ))}
         </div>
         <p className="fq-note">后续对照：先完成综合价值基线，再检验增加 12−1 价格动量是否改善结果，以 6−1 作为参数变体，同时记录成本与换手。当前三张卡均未加入该信号。</p>
-      </section>
+      </PlainFold>
 
-      <section id="fq-lynch" className="fq-section" aria-labelledby="fq-lynch-title">
-        <h2 id="fq-lynch-title">与林奇式公司研究衔接</h2>
+      <PlainFold id="fq-lynch" title="与林奇式公司研究衔接" plain="先看是哪类公司，再看指标准不准。">
         <p className="fq-intro">量化特征帮助组织研究，公司分类帮助解释读数。价值或质量规则会偏向某些类型，未命中不等于公司差。</p>
         <dl className="fq-lynch">
           {LYNCH_FIT.map(([name, description]) => (
@@ -212,10 +197,9 @@ export function HandbookTab(): JSX.Element {
             <Link to="/candidates">我的候选池 <ArrowUpRight size={15} aria-hidden="true" /></Link>
           </div>
         </aside>
-      </section>
+      </PlainFold>
 
-      <section id="fq-validation" className="fq-section" aria-labelledby="fq-validation-title">
-        <h2 id="fq-validation-title">A 股验证路径</h2>
+      <PlainFold id="fq-validation" title="A 股验证路径" plain="从写规则到真跟踪，一共四步。">
         <ol className="fq-roadmap">
           <li><strong>当前：建立方法</strong><span>公式、规则、来源与边界。</span></li>
           <li><strong>接着：核对数据</strong><span>正文核对、历史时点与覆盖审计。</span></li>
@@ -239,10 +223,9 @@ export function HandbookTab(): JSX.Element {
         </fieldset>
         <p className="fq-note">验证后再按证据标记“稳健 / 有条件 / 脆弱 / 不支持”。缺少样本外或关键历史数据时降低结论强度，失败结果同样归档。</p>
         <p className="fq-note">实际的数据、回测引擎与每一轮验证结果在 <Link to="/invest/factor-lab">因子实验室</Link>（A 股、港股、美股）。</p>
-      </section>
+      </PlainFold>
 
-      <footer className="fq-sources" aria-labelledby="fq-sources-title">
-        <h2 id="fq-sources-title">来源与核实范围</h2>
+      <PlainFold id="fq-sources" className="fq-sources" title="来源与核实范围" plain="用到的书和论文，哪些核对过。">
         <p>“方法导读”说明可核材料的研究方向；“项目改编”是本站统一的研究定义；“待验证假设”尚无本地实证。机构公开研究与原书正文分别对待。</p>
         <ul>
           {Object.entries(SOURCES).map(([id, source]) => (
@@ -255,7 +238,7 @@ export function HandbookTab(): JSX.Element {
           ))}
         </ul>
         <p>本页仅供研究与学习参考，不构成个人投资建议。当前为方法库，尚未完成原书逐章核对、A 股策略验证或自动选股。</p>
-      </footer>
+      </PlainFold>
     </div>
   )
 }

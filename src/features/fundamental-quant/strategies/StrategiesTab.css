@@ -1,11 +1,9 @@
 .fq-st { min-width: 0; color: #29352f; }
 .fq-st * { box-sizing: border-box; }
-.fq-st section { min-width: 0; margin-bottom: 2rem; }
 .fq-st h3 { margin: 0 0 .6rem; color: #3f3027; font-size: 1.2rem; }
 .fq-st h4 { margin: 0; color: #3f3027; }
 .fq-st p { line-height: 1.7; }
-.fq-st-reality { padding: 1.1rem 1.2rem; border: 1px solid #d5a89b; border-left: 5px solid #a34c3d; border-radius: 10px; background: #fff8f5; }
-.fq-st-reality > p { margin: .45rem 0; }
+.fq-st-reality .pf-body > p { margin: .45rem 0; }
 .fq-st-reality-note { color: #753b32; font-weight: 650; }
 .fq-st-table-wrap { width: 100%; overflow-x: auto; margin-top: 1rem; border: 1px solid #e2ded8; border-radius: 9px; }
 .fq-st-table { width: 100%; min-width: 850px; border-collapse: collapse; font-size: .86rem; font-variant-numeric: tabular-nums; }
@@ -13,7 +11,6 @@
 .fq-st-table th:first-child { text-align: left; }
 .fq-st-table thead { background: #f5f3f0; }
 .fq-st-table thead small { display: block; color: #6f766f; font-weight: 400; white-space: normal; }
-.fq-st-method { padding: 1rem 1.2rem; background: #f6f5f2; border-radius: 10px; }
 .fq-st-method ul { margin-bottom: 0; padding-left: 1.25rem; line-height: 1.7; }
 .fq-st-method-warning { color: #795326; }
 .fq-st-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 1rem; }
@@ -52,6 +49,5 @@
 .fq-st-error { color: #923e35; }
 @media (max-width: 767px) {
   .fq-st-charts { grid-template-columns: minmax(0, 1fr); }
-  .fq-st-reality { padding: .9rem; }
   .fq-st-card { padding: .85rem; }
 }

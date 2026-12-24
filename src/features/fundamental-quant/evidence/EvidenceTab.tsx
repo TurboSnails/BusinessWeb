@@ -1,4 +1,6 @@
 import { useMemo, useState } from 'react'
+import PlainCard from '../../../components/PlainCard'
+import PlainFold from '../../../components/PlainFold'
 import { useEvidence } from '../data'
 import type { EvidenceItem, EvidenceStats, FactorGroup } from '../types'
 import { annualExcess, cumulativeReturns, evidenceConclusion, relativeExcessDrawdown, rollingMean } from './calculations'
@@ -89,6 +91,8 @@ export function EvidenceTab(): JSX.Element {
   if (load.state === 'error') return <p className="fq-ev-state fq-ev-error" role="alert">因子证据暂时无法读取，请稍后重试。</p>
   if (items.length === 0) return <p className="fq-ev-state">暂无因子证据记录。</p>
 
+  const passed = load.data.items.filter(item => item.verdict === 'lockbox_passed')
+  const close = load.data.items.filter(item => item.verdict === 'lockbox_weak' || item.verdict === 'lockbox_pending')
   const onSort = (key: SortKey): void => {
     setSort(current => current.key === key
       ? { key, direction: current.direction === 'asc' ? 'desc' : 'asc' }
@@ -113,15 +117,18 @@ export function EvidenceTab(): JSX.Element {
 
   return (
     <div className="fq-ev" data-testid="evidence-tab">
-      <section className="fq-ev-intro" aria-labelledby="fq-ev-scope-title">
-        <h3 id="fq-ev-scope-title">先看证据边界</h3>
-        <p><strong>以下是探索区（{load.data.zone.explore}）的历史记录，不是确认结果。</strong>2026-12-24 拿封存的 2023-11 以后的数据确认过一次：盈余惊喜、营收惊喜和四合一组合都是「方向对，证据不够」，没有一条正式通过。</p>
-        <p>验证区：{load.data.zone.validate.replace(/。$/, '')}；锁箱：{load.data.zone.lockbox.replace(/。$/, '')}。</p>
-        <ul>{load.data.method.map(line => <li key={line}>{line}</li>)}</ul>
-        <VerdictLegend />
-      </section>
+      <PlainCard testId="fq-ev-verdict" tone={passed.length ? 'good' : 'mid'}
+        title={passed.length ? `有 ${passed.length} 个选股指标通过了检验` : '还没有哪个选股指标，能证明一直赚钱'}
+        action="看到「低市盈率」「高分红」这类单一指标的选股办法，别直接信。"
+        rows={[
+          ...(passed.length ? [{ id: 'passed', label: '通过的', word: passed.map(i => i.label).join('、'), tone: 'good' as const }] : []),
+          ...(close.length ? [{ id: 'close', label: '最接近的', word: `${close.map(i => i.label).join('、')}：方向对，证据不够`, tone: 'mid' as const }] : []),
+          { id: 'all', label: '一共试过', word: `${items.length} 个`, tone: 'mid' as const },
+        ]}
+        note="「盈余惊喜」「营收惊喜」的意思：公司赚的钱、卖的货，比它自己以往的走势多出一截。" />
 
-      <section aria-labelledby="fq-ev-table-title">
+      <PlainFold id="fq-ev-numbers" title="每个指标的成绩单" plain="点一个指标的名字，下面会画出它的历史。">
+      <section className="fq-ev-block" aria-labelledby="fq-ev-table-title">
         <div className="fq-ev-section-head">
           <div><h3 id="fq-ev-table-title">单因子总表</h3><p>点击因子名称查看序列。缺失数字显示「—」，不按零处理；t ≥ 2、t ≥ 3 用文字标出。</p></div>
           <label>按族筛选
@@ -160,7 +167,7 @@ export function EvidenceTab(): JSX.Element {
         </div>
       </section>
 
-      {selected && <section className="fq-ev-detail" aria-labelledby="fq-ev-detail-title">
+      {selected && <section className="fq-ev-block fq-ev-detail" aria-labelledby="fq-ev-detail-title">
         <div className="fq-ev-section-head">
           <div><h3 id="fq-ev-detail-title">{selected.label}：历史序列</h3><p>{readableNote(selected.verdictNote)}</p></div>
           <div className="fq-ev-toggle" aria-label="净值加权方式">
@@ -187,11 +194,15 @@ export function EvidenceTab(): JSX.Element {
           <AnnualExcessChart data={yearly} weighting={weighting === 'cap' ? '市值加权' : '等权'} />
         </div>
       </section>}
+      </PlainFold>
 
-      <section className="fq-ev-conclusion" aria-labelledby="fq-ev-conclusion-title">
-        <h3 id="fq-ev-conclusion-title">读者结论</h3>
-        <p>{evidenceConclusion(load.data.items)}</p>
-      </section>
+      <PlainFold id="fq-ev-scope" className="fq-ev-intro" title="怎么检验的" plain="先用老数据挑，再用没看过的数据考一次。">
+        <p className="fq-ev-conclusion">{evidenceConclusion(load.data.items)}</p>
+        <p><strong>以下是探索区（{load.data.zone.explore}）的历史记录，不是确认结果。</strong>2026-12-24 拿封存的 2023-11 以后的数据确认过一次：盈余惊喜、营收惊喜和四合一组合都是「方向对，证据不够」，没有一条正式通过。</p>
+        <p>验证区：{load.data.zone.validate.replace(/。$/, '')}；锁箱：{load.data.zone.lockbox.replace(/。$/, '')}。</p>
+        <ul>{load.data.method.map(line => <li key={line}>{line}</li>)}</ul>
+        <VerdictLegend />
+      </PlainFold>
     </div>
   )
 }

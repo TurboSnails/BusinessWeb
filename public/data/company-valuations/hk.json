@@ -52,18 +52,18 @@
       "fetchedAt": null
     },
     {
+      "id": "filing-5",
+      "url": "https://orientink.substack.com/p/tencent-q3-earnings-call-transcript",
+      "fetchedAt": null
+    },
+    {
       "id": "note-override",
       "url": "docs/research/china-biotech-global-2026-12-06.md",
       "fetchedAt": null
     },
     {
-      "id": "filing-5",
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1215/2026121500173.pdf",
-      "fetchedAt": null
-    },
-    {
       "id": "filing-6",
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1210/2026121000568.pdf",
+      "url": "https://www.westmetall.com/en/markdaten.php?action=table&field=LME_Cu_cash",
       "fetchedAt": null
     },
     {
@@ -78,7 +78,7 @@
     }
   ],
   "asOf": "2026-12-23",
-  "generatedAt": "2026-12-24T10:19:56.953Z",
+  "generatedAt": "2026-12-24T13:10:50.556Z",
   "frequency": "daily",
   "expectedLagDays": 3,
   "calendar": "us",
@@ -4813,183 +4813,136 @@
       "market": "hk",
       "code": "00700",
       "name": "腾讯控股",
-      "sector": "软件服务",
-      "currency": "HKD",
       "asOf": "2026-12-23",
+      "currency": "HKD",
+      "status": "conditional",
       "price": {
         "value": 360.6,
-        "date": "2026-12-23",
         "currency": "HKD",
-        "source": "snap-quote"
+        "date": "2026-12-23",
+        "source": "quote"
       },
       "priceRef": {
         "key": "hk:00700",
         "closeDate": "2026-12-23"
       },
-      "status": "conditional",
       "value": {
-        "low": 400.35,
-        "base": 533.81,
-        "high": 667.26,
-        "kind": "undated",
-        "date": null,
+        "low": 269.1,
+        "base": 442.26,
+        "high": 596.7,
+        "kind": "future",
+        "date": "2027-12-31",
         "primaryMethod": "PE"
-      },
-      "comparison": {
-        "label": "相对现价差额（估值 / 现价 − 1）",
-        "priceValue": 360.6,
-        "priceDate": "2026-12-23",
-        "low": 0.11,
-        "base": 0.48,
-        "high": 0.85
       },
       "methods": [
         {
           "name": "PE",
           "applicable": true,
-          "reason": "盈利为正（TTM 28.32 HKD，前瞻 33.362865 HKD），PE 适用；直接按披露前瞻 EPS × 研究情景倍数 (12×/16×/20×) 重算，无隐藏系数",
-          "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
+          "reason": "用市盈率。2022–2025 年底核心市盈率是 25.0、16.4、16.7、19.3 倍，2026 年中间数约 13.6 倍，12 月 4 日最低约 9.8 倍。利润不涨，基准给 14 倍；悲观给 10 倍，和刚出现的低点差不多。",
+          "formula": "每股盈利 × PE × 汇率。按 2026-12-24 的汇率，1 元人民币约合 1.17 港元。汇率变动 5%，其余条件不变时情景价同比例变动。",
           "inputs": {
-            "quoteSymbol": "0700.HK",
-            "rawEpsForward": 33.362865,
-            "epsTrailingTwelveMonths": 28.32,
-            "epsForward": 33.362865,
-            "quoteCurrency": "HKD",
-            "financialCurrency": "CNY",
-            "priceUsed": 360.6,
-            "multiples": [
-              12,
-              16,
-              20
+            "fiscalYear": "FY2027",
+            "currency": "CNY",
+            "fx": 1.17,
+            "perShare": [
+              23,
+              27,
+              30
             ],
-            "researchBase": "input.json quotes.forwardEps=36.1042 HKD（2026-10-07 Yahoo 供应商共识，非公司指引；按同一港元报价核对，未另乘财报汇率）×情景系数 1。对照：三季度折成全年约33.8港元（推算），这一档用的36.1港元高约7%，要靠明年利润回升",
-            "researchMultiple": "16× PE；软件服务行业假设，单一倍数方法",
-            "quoteAsOf": "2026-12-23",
-            "forecastPeriod": null,
-            "targetDate": null
+            "multiples": [
+              10,
+              14,
+              17
+            ]
           },
-          "values": [
-            400.35,
-            533.81,
-            667.26
-          ],
           "sourceIds": [
-            "yahoo-batch",
-            "universe-hk"
+            "filing-1",
+            "filing-2",
+            "filing-3",
+            "filing-4",
+            "filing-5"
+          ],
+          "values": [
+            269.1,
+            442.26,
+            596.7
           ]
         },
         {
           "name": "PEG",
-          "applicable": true,
-          "reason": "利润增速 16%（Lynch 研究口径）；PEG 与 PE 共享增长假设，不作为独立证据；目标 PEG 缺独立依据，未计值",
-          "formula": "PE ÷ 增长率百分数；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": 16,
-            "yahooForwardPE": 10.808424
-          },
+          "applicable": false,
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
+          "sourceIds": []
         },
         {
           "name": "PB",
           "applicable": false,
-          "reason": "软件/平台类的账面权益未必覆盖业务价值，须另核无形资产与投资资产构成；本批次不以PB作为主锚",
-          "formula": "普通股 BVPS × 合理 PB（银行/资产型需 ROE/股权成本/减值依据）",
-          "inputs": {
-            "bookValuePerShare": 157.9835,
-            "yahooPriceToBook": null,
-            "currency": "HKD"
-          },
-          "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "Dividend",
-          "applicable": false,
-          "reason": "非金融高股息标的，不以股息率法为主锚",
-          "formula": "每股股息（DPS）÷ 目标股息率（悲观/基准/乐观）",
-          "inputs": {
-            "quoteSymbol": "0700.HK",
-            "dividendRate": 5.3,
-            "dividendYield": 1.54,
-            "currency": "HKD"
-          },
-          "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "DCF",
-          "applicable": true,
-          "reason": "非金融企业可用现金流法；本批次未闭合显式期、再投资、终值与股权桥接，不计数值",
-          "formula": "未来现金流折现并统一债务、现金、少数权益与摊薄股数",
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
           "inputs": {},
           "values": null,
           "sourceIds": []
         }
       ],
-      "quality": "原研究质量证据：中（已核读经营事实）；估值确定性低，未认证；证据可追溯：三季度收入2073.36亿元，同比+8%；经营利润591.47亿元，同比−7%；归母净利636.12亿元，同比+0.8%；扣掉股权激励、投资损益等之后的归母净利665.19亿元，同比−6%。前三季度收入6085.79亿元，同比+9%；归母净利1777.27亿元，同比+7%；摊薄每股盈利19.354元。；主业还在赚钱：三季度毛利率56%，和上年同期差不多；增值服务毛利率从61%升到64%。；待验证护城河：游戏及营销收入、微信生态变现对应的客户、品牌、渠道或成本优势须用游戏流水、营销毛利、资本开支及调整利润桥接核验；缺市占与回报序列，不认证强护城河。",
-      "pricing": "2026-12-23 快照的前瞻每股收益为 33.362865 HKD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 400.35 / 533.81 / 667.26 HKD，不计算年化回报。",
-      "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 市场共识 33.362865 HKD；前瞻每股股息 5.3 HKD；验证节点：2027-03-17：董事会开会审议2026年全年业绩（公司2026-12-18公告）。重点看AI投入、营销服务毛利率、经营现金。；研究期限：研究至2027年底；先看AI投入什么时候能换回利润。三季度的增速不能直接当2027年的增速。",
-      "risk": "经营这条线已经触发（2026-12-24核对）。原规则是：主营利润同比不增，或相关毛利率降2个百分点以上，就撤回盈利上行的假设。三季度经营利润同比−7%，扣掉股权激励和摊销等也降6%；营销服务毛利率从57%降到52%。所以盈利上行的假设撤回。；现金这条线先记一次。原规则是：连续两份报告经营现金不够用，就下调估值。三季度经营现金只进来26亿元，主要是预付了算力采购款；公司说不算这笔预付，自由现金流是+169亿元。下一份还不够用，就要下调。；三季度收入涨8%，经营利润却降7%，AI投入吃掉了主业的增长；单季自由现金流是−691亿元，账上从净现金变成净负债137亿元。；压力测试：悲观情景价 400.35 相对现价 +11.0%，为倍数/盈利压力假设而非安全下限，需独立检验再融资与信用风险",
+      "quality": "好公司，离便宜不远，但没到。约 327 港元以下才值得重新算。",
+      "pricing": "最近十二个月核心 28.98 元（推算）。三档相当于 −21% / −7% / +4%。基准假设 2026 年第四季度起每季买设备 650 亿元，2027 年折旧加租机器约 1,850 亿元；这两个数是假设，公司没有公布。",
+      "expectations": "若期末股价与报价相同，按基准 14 倍 PE 反推，每股盈利需达到 22.015 CNY。基准假设为 27，均非市场一致预期。",
+      "risk": "最大反证：AI 花的钱收不回来，折旧和租金把利润压到每股 23 元左右。 买不到好芯片，AI 落后。 大股东 Prosus 一直在慢慢卖。",
       "assumptions": [
-        "主锚采用 PE 方法，三档数值 [400.35, 533.81, 667.26] HKD",
-        "因前瞻财务预测与情景倍数兑现时点未做独立现金流期限认证，标记为 undated 条件敏感性，不贴今日内在价值或低估标签",
-        "价格基准：360.6 HKD（2026-12-23，snap-quote，非交易所认证收盘）",
-        "财务分母：来自 Yahoo 批量报价原始字段（TTM EPS=28.32，Forward EPS=33.362865，BVPS=157.9835），按供应商报价证券字段用于 HKD 敏感性，非价格÷PE倒推；本轮未逐项独立核实财报币种与ADR/ADS换算，不能仅凭quote.currency认定转换已核实"
+        "2027 年核心每股盈利（约 91 亿股）",
+        "按 2026-12-24 的汇率，1 元人民币约合 1.17 港元。汇率变动 5%，其余条件不变时情景价同比例变动。",
+        "老本行不涨，AI 亏损快翻倍。",
+        "老本行小涨，AI 花的钱维持在高位。",
+        "AI 开始赚钱，花的钱少于预期，回购恢复。"
       ],
       "missing": [
-        "核对同一证券的预测期、每股盈利口径及倍数适用日。",
-        "一手财报原件与交易所公告未在本批次逐家重读（使用冻结行情与原研究底稿）",
-        "DCF 股权自由现金流模型参数与资本开支预测未纳入本批次自动计值",
-        "报价币种HKD/财报币种CNY与ADR/ADS每股字段的独立转换桥接待核；供应商比率内部一致不等于一手验证"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "snap-quote",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
-          "url": "src/data/companyMarketSnapshot.json",
+          "id": "filing-1",
+          "title": "腾讯 2026 年第三季度业绩公告",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1118/2026111800448.pdf",
+          "asOf": "2026-11-18"
+        },
+        {
+          "id": "filing-2",
+          "title": "腾讯 2026 年中期报告",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0825/2026082500556.pdf",
+          "asOf": "2026-08-25"
+        },
+        {
+          "id": "filing-3",
+          "title": "腾讯 2025 年全年业绩公告",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0318/2026031800388.pdf",
+          "asOf": "2026-03-18"
+        },
+        {
+          "id": "filing-4",
+          "title": "董事会会议日期通知",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1218/2026121801473.pdf",
+          "asOf": "2026-12-18"
+        },
+        {
+          "id": "filing-5",
+          "title": "第三季度电话会（第三方文字稿，不是公司原件）",
+          "url": "https://orientink.substack.com/p/tencent-q3-earnings-call-transcript",
+          "asOf": "2026-11-18"
+        },
+        {
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-23/tencent-quotes.json",
           "asOf": "2026-12-23"
-        },
-        {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-23/yahoo-quote-batch.json",
-          "asOf": "2026-12-23"
-        },
-        {
-          "id": "universe-hk",
-          "title": "历史导出，仅供对照。本次取值见方法输入与当期研究情景",
-          "url": "public/research/comprehensive-valuation-2026-10-22/universe-hk.json",
-          "asOf": "2026-10-22"
-        },
-        {
-          "id": "hk-audit",
-          "title": "港股估值底稿与行业模型（2026-10-20 审计版本）",
-          "url": "public/research/hk-valuation-2026-10-20/audit.json",
-          "asOf": "2026-10-20"
-        },
-        {
-          "id": "lynch",
-          "title": "Lynch 增速与分类（原研究，2026-10-20 核验）",
-          "url": "public/data/lynch.json",
-          "asOf": "2026-10-20"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/build-company-valuations-international.py（Orca 国际市场批量脚本）",
-        "note": "已按快照分母和原研究倍数或股息率复算三档。未核定兑现日，未重新认证财务预测。"
-      },
-      "legacy": {
-        "rating": "观察",
-        "headline": "观察（估值初稿（未认证））：三季度收入涨8%，经营利润却降7%，AI投入吃掉了主业的增长；单季自由现金流是−691亿元，账上从净现金变成净负债137亿元。；估值：基准 +60%，ratio 15.50。仅为研究假设，不构成买卖建议。",
-        "note": "旧研究评级与旧价格判断，未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-24 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {
@@ -6141,184 +6094,136 @@
       "market": "hk",
       "code": "00883",
       "name": "中国海洋石油",
-      "sector": "石油及天然气",
-      "currency": "HKD",
       "asOf": "2026-12-23",
+      "currency": "HKD",
+      "status": "conditional",
       "price": {
         "value": 22.06,
-        "date": "2026-12-23",
         "currency": "HKD",
-        "source": "snap-quote"
+        "date": "2026-12-23",
+        "source": "quote"
       },
       "priceRef": {
         "key": "hk:00883",
         "closeDate": "2026-12-23"
       },
-      "status": "conditional",
       "value": {
-        "low": 31.4,
-        "base": 43.17,
-        "high": 54.94,
-        "kind": "undated",
-        "date": null,
+        "low": 14.16,
+        "base": 23.75,
+        "high": 32.76,
+        "kind": "future",
+        "date": "2027-12-31",
         "primaryMethod": "PE"
-      },
-      "comparison": {
-        "label": "相对现价差额（估值 / 现价 − 1）",
-        "priceValue": 22.06,
-        "priceDate": "2026-12-23",
-        "low": 0.42,
-        "base": 0.96,
-        "high": 1.49
       },
       "methods": [
         {
           "name": "PE",
           "applicable": true,
-          "reason": "盈利为正（TTM 3.31 HKD，前瞻 3.924443 HKD），PE 适用；直接按披露前瞻 EPS × 研究情景倍数 (8×/11×/14×) 重算，无隐藏系数",
-          "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
+          "reason": "用市盈率。港股 2022–2025 年底是 2.9、4.5、6.2、7.4 倍，一年比一年高。基准取 2024、2025 年底的中间，约 7 倍。分红没有算进情景价，每年约 6.8%（税前）要另外加。",
+          "formula": "每股盈利 × PE × 汇率。按 2026-12-24 的汇率，1 元人民币约合 1.17 港元。汇率变动 5%，其余条件不变时情景价同比例变动。",
           "inputs": {
-            "quoteSymbol": "0883.HK",
-            "rawEpsForward": 3.924443,
-            "epsTrailingTwelveMonths": 3.31,
-            "epsForward": 3.924443,
-            "quoteCurrency": "HKD",
-            "financialCurrency": "CNY",
-            "priceUsed": 22.06,
-            "multiples": [
-              8,
-              11,
-              14
+            "fiscalYear": "FY2027",
+            "currency": "CNY",
+            "fx": 1.17,
+            "perShare": [
+              2.2,
+              2.9,
+              3.5
             ],
-            "researchBase": "input.json quotes.forwardEps=3.58058 HKD（2026-10-07 Yahoo 供应商共识，非公司指引；按同一港元报价核对，未另乘财报汇率）×情景系数 1",
-            "researchMultiple": "11× PE；石油及天然气行业假设，单一倍数方法",
-            "quoteAsOf": "2026-12-23",
-            "forecastPeriod": null,
-            "targetDate": null
+            "multiples": [
+              5.5,
+              7,
+              8
+            ]
           },
-          "values": [
-            31.4,
-            43.17,
-            54.94
-          ],
           "sourceIds": [
-            "yahoo-batch",
-            "universe-hk"
+            "filing-1",
+            "filing-2",
+            "filing-3",
+            "filing-4",
+            "filing-5"
+          ],
+          "values": [
+            14.16,
+            23.75,
+            32.76
           ]
         },
         {
           "name": "PEG",
           "applicable": false,
-          "reason": "增速为零或负，PEG 不适用",
-          "formula": "PE ÷ 增长率百分数；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": -11,
-            "yahooForwardPE": 5.6211796
-          },
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
+          "sourceIds": []
         },
         {
           "name": "PB",
-          "applicable": true,
-          "reason": "油气资源资产型，账面值随油价周期波动；目标PB缺中周期ROE依据，未计值",
-          "formula": "普通股 BVPS × 合理 PB（银行/资产型需 ROE/股权成本/减值依据）",
-          "inputs": {
-            "bookValuePerShare": 20.947596,
-            "yahooPriceToBook": null,
-            "currency": "HKD"
-          },
-          "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "Dividend",
           "applicable": false,
-          "reason": "非金融高股息标的，不以股息率法为主锚",
-          "formula": "每股股息（DPS）÷ 目标股息率（悲观/基准/乐观）",
-          "inputs": {
-            "quoteSymbol": "0883.HK",
-            "dividendRate": 1.49,
-            "dividendYield": 6.9,
-            "currency": "HKD"
-          },
-          "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "DCF",
-          "applicable": true,
-          "reason": "非金融企业可用现金流法；本批次未闭合显式期、再投资、终值与股权桥接，不计数值",
-          "formula": "未来现金流折现并统一债务、现金、少数权益与摊薄股数",
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
           "inputs": {},
           "values": null,
           "sourceIds": []
         }
       ],
-      "quality": "原研究质量证据：中（已核读经营事实）；估值确定性低，未认证；证据可追溯：H1油气产量3.987亿桶油当量、销售2061亿人民币；归属利润858亿、基本及摊薄EPS1.81元。；研究优势候选：低成本产量增长；商业优势仍须对应持续利润。；待验证护城河：低成本产量增长对应的客户、品牌、渠道或成本优势须用产量、桶油成本、实现油价和分红覆盖核验；缺市占与回报序列，不认证强护城河。",
-      "pricing": "2026-12-23 快照的前瞻每股收益为 3.924443 HKD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 31.4 / 43.17 / 54.94 HKD，不计算年化回报。",
-      "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 市场共识 3.924443 HKD；前瞻每股股息 1.49 HKD；验证节点：下一财报/董事会日期：待公司公告；下一份经营更新核对产量、桶油成本、实现油价和分红覆盖。；研究期限：研究至2027年底；低成本产量增长持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "risk": "经营证伪（研究假设）：下一份可比报告中，产量、桶油成本、实现油价和分红覆盖所涉及的主营利润同比≤0或相关毛利率同比下滑≥2个百分点时，撤回盈利上行假设；一次性项目先桥接。；现金证伪（研究假设）：未来两份报告中，持续经营现金不足覆盖维持性投入、债务利息和已承诺分派，需下修估值；银行保险券商改核资本充足/偿付能力及可汇回资金。；利润增长同时包含油价和产量，2027情景须独立压力测试低油价及刚性资本投入。；压力测试：悲观情景价 31.4 相对现价 +42.3%，为倍数/盈利压力假设而非安全下限，需独立检验再融资与信用风险",
+      "quality": "公司好，但价格已经差不多合理。往上没多少空间，先不买。",
+      "pricing": "最近十二个月 2.93 元（推算）。三档相当于 −25% / −1% / +19%，对应布伦特约 60、80、95 美元一桶，产量每年多约 3%。油价对利润的影响是推算，公司没有公布。",
+      "expectations": "若期末股价与报价相同，按基准 7 倍 PE 反推，每股盈利需达到 2.694 CNY。基准假设为 2.9，均非市场一致预期。",
+      "risk": "最大反证：中东停火，油价跌回 60 美元左右，每股盈利会少两成多。 海外资产年底可能再记损失。 国际制裁或海外项目出事。",
       "assumptions": [
-        "主锚采用 PE 方法，三档数值 [31.4, 43.17, 54.94] HKD",
-        "因前瞻财务预测与情景倍数兑现时点未做独立现金流期限认证，标记为 undated 条件敏感性，不贴今日内在价值或低估标签",
-        "价格基准：22.06 HKD（2026-12-23，snap-quote，非交易所认证收盘）",
-        "财务分母：来自 Yahoo 批量报价原始字段（TTM EPS=3.31，Forward EPS=3.924443，BVPS=20.947596），按供应商报价证券字段用于 HKD 敏感性，非价格÷PE倒推；本轮未逐项独立核实财报币种与ADR/ADS换算，不能仅凭quote.currency认定转换已核实"
+        "2027 年每股盈利（475.30 亿股）",
+        "按 2026-12-24 的汇率，1 元人民币约合 1.17 港元。汇率变动 5%，其余条件不变时情景价同比例变动。",
+        "中东停火，布伦特跌到 60 美元左右。",
+        "布伦特平均约 80 美元，产量小涨，不再有大额资产损失。",
+        "海峡一直不通，布伦特平均 95 美元。"
       ],
       "missing": [
-        "核对同一证券的预测期、每股盈利口径及倍数适用日。",
-        "一手财报原件与交易所公告未在本批次逐家重读（使用冻结行情与原研究底稿）",
-        "DCF 股权自由现金流模型参数与资本开支预测未纳入本批次自动计值",
-        "报价币种HKD/财报币种CNY与ADR/ADS每股字段的独立转换桥接待核；供应商比率内部一致不等于一手验证",
-        "PB 目标倍数缺同口径 ROE / 股权成本 / 资产减值依据"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "snap-quote",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
-          "url": "src/data/companyMarketSnapshot.json",
+          "id": "filing-1",
+          "title": "中国海油 2026 年第三季度报告",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1030/2026103000586.pdf",
+          "asOf": "2026-10-30"
+        },
+        {
+          "id": "filing-2",
+          "title": "中国海油 2026 年中期业绩",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0826/2026082600422.pdf",
+          "asOf": "2026-08-26"
+        },
+        {
+          "id": "filing-3",
+          "title": "中国海油 2025 年全年业绩",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0326/2026032600500.pdf",
+          "asOf": "2026-03-26"
+        },
+        {
+          "id": "filing-4",
+          "title": "大股东增持完成公告",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1211/2026121101095.pdf",
+          "asOf": "2026-12-11"
+        },
+        {
+          "id": "filing-5",
+          "title": "美国能源信息署短期能源展望",
+          "url": "https://www.eia.gov/outlooks/steo/report/global_oil.php",
+          "asOf": "2026-12-08"
+        },
+        {
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-23/tencent-quotes.json",
           "asOf": "2026-12-23"
-        },
-        {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-23/yahoo-quote-batch.json",
-          "asOf": "2026-12-23"
-        },
-        {
-          "id": "universe-hk",
-          "title": "历史导出，仅供对照。本次取值见方法输入与当期研究情景",
-          "url": "public/research/comprehensive-valuation-2026-10-22/universe-hk.json",
-          "asOf": "2026-10-22"
-        },
-        {
-          "id": "hk-audit",
-          "title": "港股估值底稿与行业模型（2026-10-20 审计版本）",
-          "url": "public/research/hk-valuation-2026-10-20/audit.json",
-          "asOf": "2026-10-20"
-        },
-        {
-          "id": "lynch",
-          "title": "Lynch 增速与分类（原研究，2026-10-20 核验）",
-          "url": "public/data/lynch.json",
-          "asOf": "2026-10-20"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/build-company-valuations-international.py（Orca 国际市场批量脚本）",
-        "note": "已按快照分母和原研究倍数或股息率复算三档。未核定兑现日，未重新认证财务预测。"
-      },
-      "legacy": {
-        "rating": "观察",
-        "headline": "观察（估值初稿（未认证））：利润增长同时包含油价和产量，2027情景须独立压力测试低油价及刚性资本投入。；估值：[MISSING]（悲观价不低于现价，盈亏比异常；保留情景但评级观察）。仅为研究假设，不构成买卖建议。",
-        "note": "旧研究评级与旧价格判断，未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-24 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {
@@ -15204,184 +15109,129 @@
       "market": "hk",
       "code": "02600",
       "name": "中国铝业",
-      "sector": "一般金属及矿石",
-      "currency": "HKD",
       "asOf": "2026-12-23",
+      "currency": "HKD",
+      "status": "conditional",
       "price": {
         "value": 5.93,
-        "date": "2026-12-23",
         "currency": "HKD",
-        "source": "snap-quote"
+        "date": "2026-12-23",
+        "source": "quote"
       },
       "priceRef": {
         "key": "hk:02600",
         "closeDate": "2026-12-23"
       },
-      "status": "conditional",
       "value": {
-        "low": 10.51,
-        "base": 14.45,
-        "high": 18.4,
-        "kind": "undated",
-        "date": null,
+        "low": 3.69,
+        "base": 6.32,
+        "high": 10.53,
+        "kind": "future",
+        "date": "2027-12-31",
         "primaryMethod": "PE"
-      },
-      "comparison": {
-        "label": "相对现价差额（估值 / 现价 − 1）",
-        "priceValue": 5.93,
-        "priceDate": "2026-12-23",
-        "low": 0.77,
-        "base": 1.44,
-        "high": 2.1
       },
       "methods": [
         {
           "name": "PE",
           "applicable": true,
-          "reason": "盈利为正（TTM 1.3 HKD，前瞻 1.3140539 HKD），PE 适用；直接按披露前瞻 EPS × 研究情景倍数 (8×/11×/14×) 重算，无隐藏系数",
-          "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
+          "reason": "用市盈率。港股 2022–2025 年底扣非市盈率是 16.8、9.2、6.0、15.1 倍，平均约是 A 股的 0.69 倍。A 股三档都给 13 倍，港股就都给 9 倍。",
+          "formula": "每股盈利 × PE × 汇率。按 2026-12-24 的汇率，1 元人民币约合 1.17 港元。汇率变动 5%，其余条件不变时情景价同比例变动。",
           "inputs": {
-            "quoteSymbol": "2600.HK",
-            "rawEpsForward": 1.3140539,
-            "epsTrailingTwelveMonths": 1.3,
-            "epsForward": 1.3140539,
-            "quoteCurrency": "HKD",
-            "financialCurrency": "CNY",
-            "priceUsed": 5.93,
-            "multiples": [
-              8,
-              11,
-              14
+            "fiscalYear": "FY2027",
+            "currency": "CNY",
+            "fx": 1.17,
+            "perShare": [
+              0.35,
+              0.6,
+              1
             ],
-            "researchBase": "input.json quotes.forwardEps=1.53688 HKD（2026-10-07 Yahoo 供应商共识，非公司指引；按同一港元报价核对，未另乘财报汇率）×情景系数 1",
-            "researchMultiple": "11× PE；一般金属及矿石行业假设，单一倍数方法",
-            "quoteAsOf": "2026-12-23",
-            "forecastPeriod": null,
-            "targetDate": null
+            "multiples": [
+              9,
+              9,
+              9
+            ]
           },
-          "values": [
-            10.51,
-            14.45,
-            18.4
-          ],
           "sourceIds": [
-            "yahoo-batch",
-            "universe-hk"
+            "filing-1",
+            "filing-2",
+            "filing-3",
+            "filing-4"
+          ],
+          "values": [
+            3.69,
+            6.32,
+            10.53
           ]
         },
         {
           "name": "PEG",
-          "applicable": true,
-          "reason": "利润增速 2%（Lynch 研究口径）；PEG 与 PE 共享增长假设，不作为独立证据；目标 PEG 缺独立依据，未计值",
-          "formula": "PE ÷ 增长率百分数；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": 2,
-            "yahooForwardPE": 4.5127525
-          },
+          "applicable": false,
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
+          "sourceIds": []
         },
         {
           "name": "PB",
-          "applicable": true,
-          "reason": "矿业资产型，受商品价格周期影响；目标PB缺中周期依据，未计值",
-          "formula": "普通股 BVPS × 合理 PB（银行/资产型需 ROE/股权成本/减值依据）",
-          "inputs": {
-            "bookValuePerShare": 5.863165,
-            "yahooPriceToBook": null,
-            "currency": "HKD"
-          },
-          "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "Dividend",
           "applicable": false,
-          "reason": "非金融高股息标的，不以股息率法为主锚",
-          "formula": "每股股息（DPS）÷ 目标股息率（悲观/基准/乐观）",
-          "inputs": {
-            "quoteSymbol": "2600.HK",
-            "dividendRate": 0.49,
-            "dividendYield": 8.23,
-            "currency": "HKD"
-          },
-          "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "DCF",
-          "applicable": true,
-          "reason": "非金融企业可用现金流法；本批次未闭合显式期、再投资、终值与股权桥接，不计数值",
-          "formula": "未来现金流折现并统一债务、现金、少数权益与摊薄股数",
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
           "inputs": {},
           "values": null,
           "sourceIds": []
         }
       ],
-      "quality": "原研究质量证据：中（已核读经营事实）；估值确定性低，未认证；证据可追溯：H1电解铝产量402万吨，同比增长1.26%；冶金氧化铝738万吨，同比下降14.19%。；研究优势候选：铝价及成本优化；商业优势仍须对应持续利润。；待验证护城河：铝价及成本优化对应的客户、品牌、渠道或成本优势须用分部吨成本、价格及现金流核验；缺市占与回报序列，不认证强护城河。",
-      "pricing": "2026-12-23 快照的前瞻每股收益为 1.3140539 HKD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 10.51 / 14.45 / 18.4 HKD，不计算年化回报。",
-      "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 市场共识 1.3140539 HKD；前瞻每股股息 0.49 HKD；验证节点：下一财报/董事会日期：待公司公告；下一份经营更新核对分部吨成本、价格及现金流。；研究期限：研究至2027年底；铝价及成本优化持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "risk": "经营证伪（研究假设）：下一份可比报告中，分部吨成本、价格及现金流所涉及的主营利润同比≤0或相关毛利率同比下滑≥2个百分点时，撤回盈利上行假设；一次性项目先桥接。；现金证伪（研究假设）：未来两份报告中，持续经营现金不足覆盖维持性投入、债务利息和已承诺分派，需下修估值；银行保险券商改核资本充足/偿付能力及可汇回资金。；铝与氧化铝量价方向不同，不以单一金属价格解释集团全部利润。；压力测试：悲观情景价 10.51 相对现价 +77.2%，为倍数/盈利压力假设而非安全下限，需独立检验再融资与信用风险",
+      "quality": "价格差不多合理，不便宜，先不买。",
+      "pricing": "最近十二个月 1.13 元（推算）。三档相当于 −69% / −47% / −12%，对应铝价约 18,800、20,000、22,500 元一吨。",
+      "expectations": "若期末股价与报价相同，按基准 9 倍 PE 反推，每股盈利需达到 0.563 CNY。基准假设为 0.6，均非市场一致预期。",
+      "risk": "最大反证：铝价停在现在的水平，每股盈利只有约 0.35 元。 印尼和中东新产能继续放出来。 年底又提一大笔减值。",
       "assumptions": [
-        "主锚采用 PE 方法，三档数值 [10.51, 14.45, 18.4] HKD",
-        "因前瞻财务预测与情景倍数兑现时点未做独立现金流期限认证，标记为 undated 条件敏感性，不贴今日内在价值或低估标签",
-        "价格基准：5.93 HKD（2026-12-23，snap-quote，非交易所认证收盘）",
-        "财务分母：来自 Yahoo 批量报价原始字段（TTM EPS=1.3，Forward EPS=1.3140539，BVPS=5.863165），按供应商报价证券字段用于 HKD 敏感性，非价格÷PE倒推；本轮未逐项独立核实财报币种与ADR/ADS换算，不能仅凭quote.currency认定转换已核实"
+        "2027 年扣非每股盈利（171.55 亿股）",
+        "按 2026-12-24 的汇率，1 元人民币约合 1.17 港元。汇率变动 5%，其余条件不变时情景价同比例变动。",
+        "铝价停在 12 月 23 日的水平。",
+        "铝价回到约两万元，接近 2024 年的平均价。",
+        "铝价回到 22,500 元左右，氧化铝不再亏钱。"
       ],
       "missing": [
-        "核对同一证券的预测期、每股盈利口径及倍数适用日。",
-        "一手财报原件与交易所公告未在本批次逐家重读（使用冻结行情与原研究底稿）",
-        "DCF 股权自由现金流模型参数与资本开支预测未纳入本批次自动计值",
-        "报价币种HKD/财报币种CNY与ADR/ADS每股字段的独立转换桥接待核；供应商比率内部一致不等于一手验证",
-        "PB 目标倍数缺同口径 ROE / 股权成本 / 资产减值依据"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "snap-quote",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
-          "url": "src/data/companyMarketSnapshot.json",
+          "id": "filing-1",
+          "title": "中国铝业 2026 年第三季度报告",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-10-30/1225645035.PDF",
+          "asOf": "2026-10-30"
+        },
+        {
+          "id": "filing-2",
+          "title": "中国铝业 2026 年半年度报告",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225520152.PDF",
+          "asOf": "2026-08-28"
+        },
+        {
+          "id": "filing-3",
+          "title": "中国铝业 2025 年年度报告",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225048106.PDF",
+          "asOf": "2026-03-28"
+        },
+        {
+          "id": "filing-4",
+          "title": "21 世纪经济报道：铝价为什么跌",
+          "url": "https://www.21jingji.com/article/20261216/herald/a81a6139035c8e43c10d5baf60511d30.html",
+          "asOf": "2026-12-16"
+        },
+        {
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-23/tencent-quotes.json",
           "asOf": "2026-12-23"
-        },
-        {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-23/yahoo-quote-batch.json",
-          "asOf": "2026-12-23"
-        },
-        {
-          "id": "universe-hk",
-          "title": "历史导出，仅供对照。本次取值见方法输入与当期研究情景",
-          "url": "public/research/comprehensive-valuation-2026-10-22/universe-hk.json",
-          "asOf": "2026-10-22"
-        },
-        {
-          "id": "hk-audit",
-          "title": "港股估值底稿与行业模型（2026-10-20 审计版本）",
-          "url": "public/research/hk-valuation-2026-10-20/audit.json",
-          "asOf": "2026-10-20"
-        },
-        {
-          "id": "lynch",
-          "title": "Lynch 增速与分类（原研究，2026-10-20 核验）",
-          "url": "public/data/lynch.json",
-          "asOf": "2026-10-20"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/build-company-valuations-international.py（Orca 国际市场批量脚本）",
-        "note": "已按快照分母和原研究倍数或股息率复算三档。未核定兑现日，未重新认证财务预测。"
-      },
-      "legacy": {
-        "rating": "观察",
-        "headline": "观察（估值初稿（未认证））：铝与氧化铝量价方向不同，不以单一金属价格解释集团全部利润。；估值：[MISSING]（悲观价不低于现价，盈亏比异常；保留情景但评级观察）。仅为研究假设，不构成买卖建议。",
-        "note": "旧研究评级与旧价格判断，未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-24 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {
@@ -16059,183 +15909,143 @@
       "market": "hk",
       "code": "02899",
       "name": "紫金矿业",
-      "sector": "黄金及贵金属",
-      "currency": "HKD",
       "asOf": "2026-12-23",
+      "currency": "HKD",
+      "status": "conditional",
       "price": {
         "value": 24.9,
-        "date": "2026-12-23",
         "currency": "HKD",
-        "source": "snap-quote"
+        "date": "2026-12-23",
+        "source": "quote"
       },
       "priceRef": {
         "key": "hk:02899",
         "closeDate": "2026-12-23"
       },
-      "status": "conditional",
       "value": {
-        "low": 31.28,
-        "base": 43,
-        "high": 54.73,
-        "kind": "undated",
-        "date": null,
+        "low": 16.38,
+        "base": 29.48,
+        "high": 45.81,
+        "kind": "future",
+        "date": "2027-12-31",
         "primaryMethod": "PE"
-      },
-      "comparison": {
-        "label": "相对现价差额（估值 / 现价 − 1）",
-        "priceValue": 24.9,
-        "priceDate": "2026-12-23",
-        "low": 0.26,
-        "base": 0.73,
-        "high": 1.2
       },
       "methods": [
         {
           "name": "PE",
           "applicable": true,
-          "reason": "盈利为正（TTM 2.97 HKD，前瞻 3.909509 HKD），PE 适用；直接按披露前瞻 EPS × 研究情景倍数 (8×/11×/14×) 重算，无隐藏系数",
-          "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
+          "reason": "用市盈率。港股 2022–2025 年底扣非市盈率是 12.8、14.1、10.9、16.9 倍；2022 年最低时是 8.9 倍，2013 年是 9.7 倍。基准给 12 倍，因为明年利润比今年低，不该给利润上涨那几年的倍数。",
+          "formula": "每股盈利 × PE × 汇率。按 2026-12-24 的汇率，1 元人民币约合 1.17 港元。汇率变动 5%，其余条件不变时情景价同比例变动。",
           "inputs": {
-            "quoteSymbol": "2899.HK",
-            "rawEpsForward": 3.909509,
-            "epsTrailingTwelveMonths": 2.97,
-            "epsForward": 3.909509,
-            "quoteCurrency": "HKD",
-            "financialCurrency": "CNY",
-            "priceUsed": 24.9,
-            "multiples": [
-              8,
-              11,
-              14
+            "fiscalYear": "FY2027",
+            "currency": "CNY",
+            "fx": 1.17,
+            "perShare": [
+              1.4,
+              2.1,
+              2.9
             ],
-            "researchBase": "input.json quotes.forwardEps=3.81261 HKD（2026-10-07 Yahoo 供应商共识，非公司指引；按同一港元报价核对，未另乘财报汇率）×情景系数 1",
-            "researchMultiple": "11× PE；黄金及贵金属行业假设，单一倍数方法",
-            "quoteAsOf": "2026-12-23",
-            "forecastPeriod": null,
-            "targetDate": null
+            "multiples": [
+              10,
+              12,
+              13.5
+            ]
           },
-          "values": [
-            31.28,
-            43,
-            54.73
-          ],
           "sourceIds": [
-            "yahoo-batch",
-            "universe-hk"
+            "filing-1",
+            "filing-2",
+            "filing-3",
+            "filing-4",
+            "filing-5",
+            "filing-6"
+          ],
+          "values": [
+            16.38,
+            29.48,
+            45.81
           ]
         },
         {
           "name": "PEG",
           "applicable": false,
-          "reason": "增速 62% 过高且可能来自低基数或一次性项目，不机械应用 PEG",
-          "formula": "PE ÷ 增长率百分数；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": 62,
-            "yahooForwardPE": 6.3690863
-          },
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
+          "sourceIds": []
         },
         {
           "name": "PB",
           "applicable": false,
-          "reason": "供应商无账面每股净资产字段，PB 不适用",
-          "formula": "普通股 BVPS × 合理 PB（银行/资产型需 ROE/股权成本/减值依据）",
-          "inputs": {
-            "bookValuePerShare": 9.384588,
-            "yahooPriceToBook": null,
-            "currency": "HKD"
-          },
-          "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "Dividend",
-          "applicable": false,
-          "reason": "非金融高股息标的，不以股息率法为主锚",
-          "formula": "每股股息（DPS）÷ 目标股息率（悲观/基准/乐观）",
-          "inputs": {
-            "quoteSymbol": "2899.HK",
-            "dividendRate": 0.92,
-            "dividendYield": 3.74,
-            "currency": "HKD"
-          },
-          "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "DCF",
-          "applicable": true,
-          "reason": "非金融企业可用现金流法；本批次未闭合显式期、再投资、终值与股权桥接，不计数值",
-          "formula": "未来现金流折现并统一债务、现金、少数权益与摊薄股数",
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
           "inputs": {},
           "values": null,
           "sourceIds": []
         }
       ],
-      "quality": "原研究质量证据：中（已核读经营事实）；估值确定性低，未认证；证据可追溯：H1基本EPS1.473人民币元、摊薄EPS1.434元；金铜产量与成本仍需分部模型。；研究优势候选：金铜产量和矿山成本；商业优势仍须对应持续利润。；待验证护城河：金铜产量和矿山成本对应的客户、品牌、渠道或成本优势须用矿产量、单位成本、净债务与现金核验；缺市占与回报序列，不认证强护城河。",
-      "pricing": "2026-12-23 快照的前瞻每股收益为 3.909509 HKD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 31.28 / 43 / 54.73 HKD，不计算年化回报。",
-      "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 市场共识 3.909509 HKD；前瞻每股股息 0.92 HKD；验证节点：下一财报/董事会日期：待公司公告；下一份经营更新核对矿产量、单位成本、净债务与现金。；研究期限：研究至2027年底；金铜产量和矿山成本持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "risk": "经营证伪（研究假设）：下一份可比报告中，矿产量、单位成本、净债务与现金所涉及的主营利润同比≤0或相关毛利率同比下滑≥2个百分点时，撤回盈利上行假设；一次性项目先桥接。；现金证伪（研究假设）：未来两份报告中，持续经营现金不足覆盖维持性投入、债务利息和已承诺分派，需下修估值；银行保险券商改核资本充足/偿付能力及可汇回资金。；可转债等摊薄影响已体现，中周期金属价与并购债务不能省略。；压力测试：悲观情景价 31.28 相对现价 +25.6%，为倍数/盈利压力假设而非安全下限，需独立检验再融资与信用风险",
+      "quality": "想买紫金，港股比 A 股划算；但两边都还不够便宜。约 20.7 港元以下，而且金铜不再跌，才值得重新算。",
+      "pricing": "最近十二个月 2.72 元（推算）。三档相当于 −49% / −23% / +7%。基准按 12 月 23 日的金价铜价不变、产量多 7% 左右、成本再涨 5% 来算；2027 年产量目标公司还没公布，产量是假设。",
+      "expectations": "若期末股价与报价相同，按基准 12 倍 PE 反推，每股盈利需达到 1.774 CNY。基准假设为 2.1，均非市场一致预期。",
+      "risk": "最大反证：金铜再跌 15%，每股盈利会掉到 1.4 元左右。 公司自己说全年产铜目标有压力。 几个大矿在政局不稳的地方。",
       "assumptions": [
-        "主锚采用 PE 方法，三档数值 [31.28, 43.0, 54.73] HKD",
-        "因前瞻财务预测与情景倍数兑现时点未做独立现金流期限认证，标记为 undated 条件敏感性，不贴今日内在价值或低估标签",
-        "价格基准：24.9 HKD（2026-12-23，snap-quote，非交易所认证收盘）",
-        "财务分母：来自 Yahoo 批量报价原始字段（TTM EPS=2.97，Forward EPS=3.909509，BVPS=9.384588），按供应商报价证券字段用于 HKD 敏感性，非价格÷PE倒推；本轮未逐项独立核实财报币种与ADR/ADS换算，不能仅凭quote.currency认定转换已核实"
+        "2027 年扣非每股盈利（265.96 亿股）",
+        "按 2026-12-24 的汇率，1 元人民币约合 1.17 港元。汇率变动 5%，其余条件不变时情景价同比例变动。",
+        "金铜比 12 月 23 日再跌约 15%，新矿晚投产。",
+        "金铜停在 12 月 23 日的价，金、铜、锂产量都多一点。",
+        "金铜回到第三季度的价，新矿按时投产。"
       ],
       "missing": [
-        "核对同一证券的预测期、每股盈利口径及倍数适用日。",
-        "一手财报原件与交易所公告未在本批次逐家重读（使用冻结行情与原研究底稿）",
-        "DCF 股权自由现金流模型参数与资本开支预测未纳入本批次自动计值",
-        "报价币种HKD/财报币种CNY与ADR/ADS每股字段的独立转换桥接待核；供应商比率内部一致不等于一手验证"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "snap-quote",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
-          "url": "src/data/companyMarketSnapshot.json",
+          "id": "filing-1",
+          "title": "紫金矿业 2026 年第三季度报告",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-10-24/1225620996.PDF",
+          "asOf": "2026-10-24"
+        },
+        {
+          "id": "filing-2",
+          "title": "紫金矿业 2026 年半年度报告",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-08-22/1225550244.PDF",
+          "asOf": "2026-08-22"
+        },
+        {
+          "id": "filing-3",
+          "title": "紫金矿业 A 股回购进展公告",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-12-02/1225701958.PDF",
+          "asOf": "2026-12-02"
+        },
+        {
+          "id": "filing-4",
+          "title": "Ivanhoe Mines 2026 年第三季度业绩",
+          "url": "https://www.ivanhoemines.com/news-stories/news-release/ivanhoe-mines-issues-2026-third-quarter-financial-results-overview-of-operations-and-exploration-activities/",
+          "asOf": "2026-11-03"
+        },
+        {
+          "id": "filing-5",
+          "title": "世界银行商品价格月度数据",
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+          "asOf": "2026-12-02"
+        },
+        {
+          "id": "filing-6",
+          "title": "Westmetall：伦敦铜现货价",
+          "url": "https://www.westmetall.com/en/markdaten.php?action=table&field=LME_Cu_cash",
           "asOf": "2026-12-23"
         },
         {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-23/yahoo-quote-batch.json",
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-23/tencent-quotes.json",
           "asOf": "2026-12-23"
-        },
-        {
-          "id": "universe-hk",
-          "title": "历史导出，仅供对照。本次取值见方法输入与当期研究情景",
-          "url": "public/research/comprehensive-valuation-2026-10-22/universe-hk.json",
-          "asOf": "2026-10-22"
-        },
-        {
-          "id": "hk-audit",
-          "title": "港股估值底稿与行业模型（2026-10-20 审计版本）",
-          "url": "public/research/hk-valuation-2026-10-20/audit.json",
-          "asOf": "2026-10-20"
-        },
-        {
-          "id": "lynch",
-          "title": "Lynch 增速与分类（原研究，2026-10-20 核验）",
-          "url": "public/data/lynch.json",
-          "asOf": "2026-10-20"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/build-company-valuations-international.py（Orca 国际市场批量脚本）",
-        "note": "已按快照分母和原研究倍数或股息率复算三档。未核定兑现日，未重新认证财务预测。"
-      },
-      "legacy": {
-        "rating": "观察",
-        "headline": "观察（估值初稿（未认证））：可转债等摊薄影响已体现，中周期金属价与并购债务不能省略。；估值：基准 +68%，ratio 34.08。仅为研究假设，不构成买卖建议。",
-        "note": "旧研究评级与旧价格判断，未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-24 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {
@@ -22537,152 +22347,143 @@
       "market": "hk",
       "code": "03750",
       "name": "宁德时代",
-      "sector": "工业工程",
-      "currency": "HKD",
       "asOf": "2026-12-23",
+      "currency": "HKD",
+      "status": "conditional",
       "price": {
         "value": 304,
-        "date": "2026-12-23",
         "currency": "HKD",
-        "source": "snap-quote"
+        "date": "2026-12-23",
+        "source": "quote"
       },
       "priceRef": {
         "key": "hk:03750",
         "closeDate": "2026-12-23"
       },
-      "status": "insufficient",
-      "value": null,
-      "comparison": null,
+      "value": {
+        "low": 170.35,
+        "base": 338.13,
+        "high": 561.6,
+        "kind": "future",
+        "date": "2027-12-31",
+        "primaryMethod": "PE"
+      },
       "methods": [
         {
           "name": "PE",
-          "applicable": false,
-          "reason": "研究情景倍数非 PE 口径或倍数不完整，PE 不作数值主锚",
-          "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
+          "applicable": true,
+          "reason": "用市盈率，和 A 股用一样的倍数。港股 2025 年 5 月才上市，没有足够的历史可以比。",
+          "formula": "每股盈利 × PE × 汇率。按 2026-12-24 的汇率，1 元人民币约合 1.17 港元。汇率变动 5%，其余条件不变时情景价同比例变动。",
           "inputs": {
-            "quoteSymbol": "3750.HK",
-            "rawEpsForward": 25.312681,
-            "epsTrailingTwelveMonths": 21.5,
-            "epsForward": 25.312681,
-            "quoteCurrency": "HKD",
-            "financialCurrency": "CNY",
-            "priceUsed": 304
+            "fiscalYear": "FY2027",
+            "currency": "CNY",
+            "fx": 1.17,
+            "perShare": [
+              11.2,
+              17,
+              24
+            ],
+            "multiples": [
+              13,
+              17,
+              20
+            ]
           },
-          "values": null,
           "sourceIds": [
-            "yahoo-batch"
+            "filing-1",
+            "filing-2",
+            "filing-3",
+            "filing-4",
+            "filing-5",
+            "filing-6"
+          ],
+          "values": [
+            170.35,
+            338.13,
+            561.6
           ]
         },
         {
           "name": "PEG",
           "applicable": false,
-          "reason": "增速 42% 过高且可能来自低基数或一次性项目，不机械应用 PEG",
-          "formula": "PE ÷ 增长率百分数；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": 42,
-            "yahooForwardPE": 12.00979
-          },
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
+          "sourceIds": []
         },
         {
           "name": "PB",
           "applicable": false,
-          "reason": "供应商无账面每股净资产字段，PB 不适用",
-          "formula": "普通股 BVPS × 合理 PB（银行/资产型需 ROE/股权成本/减值依据）",
-          "inputs": {
-            "bookValuePerShare": 98.86894,
-            "yahooPriceToBook": null,
-            "currency": "HKD"
-          },
-          "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "Dividend",
-          "applicable": false,
-          "reason": "非金融高股息标的，不以股息率法为主锚",
-          "formula": "每股股息（DPS）÷ 目标股息率（悲观/基准/乐观）",
-          "inputs": {
-            "quoteSymbol": "3750.HK",
-            "dividendRate": 4.1,
-            "dividendYield": 1.36,
-            "currency": "HKD"
-          },
-          "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "DCF",
-          "applicable": true,
-          "reason": "非金融企业可用现金流法；本批次未闭合显式期、再投资、终值与股权桥接，不计数值",
-          "formula": "未来现金流折现并统一债务、现金、少数权益与摊薄股数",
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
           "inputs": {},
           "values": null,
           "sourceIds": []
         }
       ],
-      "quality": "原研究质量证据：中（已核读2025年报、2026中报、2026三季报原件）；估值确定性低，未认证；证据可追溯：2025年营业收入4237.02亿（+17.04%）、归母净利722.01亿（+42.28%）、经营现金1332.20亿（+37.35%）（2025年度业绩PDF第8页）；2026前三季度收入+56.19%。；资产负债：截至2026-09-30货币资金3698.14亿、交易性金融资产627.80亿，对比短期借款398.98亿、长期借款763.55亿、应付债券527.37亿、一年内到期非流动负债168.71亿（三季报PDF第10-13页），原件派生净现金约2467亿人民币（未扣受限资金，口径待核）。；待验证护城河：公司引用SNE Research称2026年1-5月全球动力电池使用量份额40.2%（+2.2个百分点），引用ICCSINO称H1储能电池出货全球第一（中报PDF第13页）；均为公司引用的第三方口径，未独立核验，且份额领先未阻止三季度单季毛利率下滑，不认证定价权。",
-      "pricing": "现价 304.0 HKD（2026-12-23）；主锚未计值（insufficient）：PE：研究情景倍数非 PE 口径或倍数不完整，PE 不作数值主锚；PEG：增速 42% 过高且可能来自低基数或一次性项目，不机械应用 PEG；PB：供应商无账面每股净资产字段，PB 不适用",
-      "expectations": "前瞻 EPS 市场共识 25.312681 HKD；前瞻每股股息 4.1 HKD；验证节点：下一财报/董事会日期：待公司公告（2025年度业绩于2026-03-10披露，仅作时间参照）；下一份业绩核对第四季度单季毛利率、经营现金、应收与存货。；研究期限：研究至2027年底；三季度单季利润率与经营现金是否修复须由2026年度业绩（预计2027年3月，日期待公司公告）验证，不将前三季度收入增速56%当2027指引。",
-      "risk": "经营证伪（研究假设）：2026年度业绩中第四季度单季归母净利同比≤0，或单季毛利率（营业收入减营业成本）同比再降≥2个百分点时，撤回盈利上行假设；一次性项目先桥接。；现金证伪（研究假设）：2026全年经营现金净流入低于全年购建长期资产付现与已宣派现金分红之和，或应收账款与存货增速连续两期高于收入增速，需下修估值。；第三季度单季毛利率约20.7%（派生，上年同季约25.8%），归母净利增速14.54%远低于收入增速58.58%。",
+      "quality": "公司好，但不该买更贵的那一边。",
+      "pricing": "最近十二个月 17.02 元（推算）。三档相当于 −34% / 0% / +41%。基准的算法：每度电的利润停在第三季度的水平，销量多两成，再扣掉一半没能转给客户的新税，刚好不涨不跌。",
+      "expectations": "若期末股价与报价相同，按基准 17 倍 PE 反推，每股盈利需达到 15.284 CNY。基准假设为 17，均非市场一致预期。",
+      "risk": "最大反证：每度电的利润再掉三成，销量涨也补不回来。 在建产能 764 GWh，比 2025 年全年销量还多，需求一慢就会空转。 美国把它列进「中国军方企业」名单，公司 12 月 18 日已经起诉。",
       "assumptions": [
-        "价格基准：304.0 HKD（2026-12-23，snap-quote，非交易所认证收盘）",
-        "财务分母：来自 Yahoo 批量报价原始字段（TTM EPS=21.5，Forward EPS=25.312681，BVPS=98.86894），按供应商报价证券字段用于 HKD 敏感性，非价格÷PE倒推；本轮未逐项独立核实财报币种与ADR/ADS换算，不能仅凭quote.currency认定转换已核实"
+        "2027 年扣非每股盈利（46.27 亿股）",
+        "按 2026-12-24 的汇率，1 元人民币约合 1.17 港元。汇率变动 5%，其余条件不变时情景价同比例变动。",
+        "打价格战，每度电的利润再少三成多，销量只多一成。",
+        "销量多两成，每度电的利润停在第三季度的水平，新税自己扛一半。",
+        "新税大多转给客户，储能继续大涨，毛利率回到 23% 以上。"
       ],
       "missing": [
-        "缺少满足数据契约的主锚数值与可复算三情景输入",
-        "一手财报原件与交易所公告未在本批次逐家重读（使用冻结行情与原研究底稿）",
-        "DCF 股权自由现金流模型参数与资本开支预测未纳入本批次自动计值",
-        "报价币种HKD/财报币种CNY与ADR/ADS每股字段的独立转换桥接待核；供应商比率内部一致不等于一手验证"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "snap-quote",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
-          "url": "src/data/companyMarketSnapshot.json",
+          "id": "filing-1",
+          "title": "宁德时代 2026 年第三季度报告",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-10-21/1225613175.PDF",
+          "asOf": "2026-10-21"
+        },
+        {
+          "id": "filing-2",
+          "title": "宁德时代 10 月 20 日业绩说明会记录",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-10-21/1225613436.PDF",
+          "asOf": "2026-10-21"
+        },
+        {
+          "id": "filing-3",
+          "title": "宁德时代 2026 年半年度报告",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-07-25/1225441586.PDF",
+          "asOf": "2026-07-25"
+        },
+        {
+          "id": "filing-4",
+          "title": "宁德时代 2025 年年度报告",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-10/1225002214.PDF",
+          "asOf": "2026-03-10"
+        },
+        {
+          "id": "filing-5",
+          "title": "宁德时代回购进展公告",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-12-02/1225704396.PDF",
+          "asOf": "2026-12-02"
+        },
+        {
+          "id": "filing-6",
+          "title": "CnEVPost：1–10 月全球动力电池份额",
+          "url": "https://cnevpost.com/2026/12/02/global-ev-battery-market-share-jan-oct-2026/",
+          "asOf": "2026-12-02"
+        },
+        {
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-23/tencent-quotes.json",
           "asOf": "2026-12-23"
-        },
-        {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-23/yahoo-quote-batch.json",
-          "asOf": "2026-12-23"
-        },
-        {
-          "id": "universe-hk",
-          "title": "原研究公司导出（情景倍数、业务画像与评级；hk 口径）",
-          "url": "public/research/comprehensive-valuation-2026-10-22/universe-hk.json",
-          "asOf": "2026-11-27"
-        },
-        {
-          "id": "hk-audit",
-          "title": "港股估值底稿与行业模型（2026-10-20 审计版本）",
-          "url": "public/research/hk-valuation-2026-10-20/audit.json",
-          "asOf": "2026-10-20"
-        },
-        {
-          "id": "lynch",
-          "title": "Lynch 增速与分类（原研究，2026-10-20 核验）",
-          "url": "public/data/lynch.json",
-          "asOf": "2026-10-20"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/build-company-valuations-international.py（Orca 国际市场批量脚本）",
-        "note": "程序化条件初稿：研究倍数未重估，财务分母取供应商原始字段并严格按披露输入重算；未逐家重读财报，不得标已复核"
-      },
-      "legacy": {
-        "rating": "观察",
-        "headline": "观察（事实已复核，估值待证）：收入高增已由原件证实，但三季度单季毛利率与经营现金急降，H股较A股溢价约24%且较配售价腰斩；正常化盈利与H股定价依据未闭合，不给情景价。",
-        "note": "旧研究评级与旧价格判断，未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-24 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {
@@ -22690,153 +22491,136 @@
       "market": "hk",
       "code": "03993",
       "name": "洛阳钼业",
-      "sector": "一般金属及矿石",
-      "currency": "HKD",
       "asOf": "2026-12-23",
+      "currency": "HKD",
+      "status": "conditional",
       "price": {
         "value": 11.29,
-        "date": "2026-12-23",
         "currency": "HKD",
-        "source": "snap-quote"
+        "date": "2026-12-23",
+        "source": "quote"
       },
       "priceRef": {
         "key": "hk:03993",
         "closeDate": "2026-12-23"
       },
-      "status": "insufficient",
-      "value": null,
-      "comparison": null,
+      "value": {
+        "low": 6.67,
+        "base": 13.64,
+        "high": 22.64,
+        "kind": "future",
+        "date": "2027-12-31",
+        "primaryMethod": "PE"
+      },
       "methods": [
         {
           "name": "PE",
-          "applicable": false,
-          "reason": "研究情景倍数非 PE 口径或倍数不完整，PE 不作数值主锚",
-          "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
+          "applicable": true,
+          "reason": "用市盈率。港股 2022–2025 年底扣非市盈率是 11.5、13.3、8.0、18.3 倍，平均约是 A 股的 0.76 倍。三档直接用 A 股的 10 / 14 / 17 倍乘 0.76。",
+          "formula": "每股盈利 × PE × 汇率。按 2026-12-24 的汇率，1 元人民币约合 1.17 港元。汇率变动 5%，其余条件不变时情景价同比例变动。",
           "inputs": {
-            "quoteSymbol": "3993.HK",
-            "rawEpsForward": 1.890947,
-            "epsTrailingTwelveMonths": 1.44,
-            "epsForward": 1.890947,
-            "quoteCurrency": "HKD",
-            "financialCurrency": "CNY",
-            "priceUsed": 11.29
+            "fiscalYear": "FY2027",
+            "currency": "CNY",
+            "fx": 1.17,
+            "perShare": [
+              0.75,
+              1.1,
+              1.5
+            ],
+            "multiples": [
+              7.6,
+              10.6,
+              12.9
+            ]
           },
-          "values": null,
           "sourceIds": [
-            "yahoo-batch"
+            "filing-1",
+            "filing-2",
+            "filing-3",
+            "filing-4",
+            "filing-5"
+          ],
+          "values": [
+            6.67,
+            13.64,
+            22.64
           ]
         },
         {
           "name": "PEG",
           "applicable": false,
-          "reason": "增速 50% 过高且可能来自低基数或一次性项目，不机械应用 PEG",
-          "formula": "PE ÷ 增长率百分数；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": 50,
-            "yahooForwardPE": 5.9705534
-          },
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
+          "sourceIds": []
         },
         {
           "name": "PB",
-          "applicable": true,
-          "reason": "矿业资产型，受商品价格周期影响；目标PB缺中周期依据，未计值",
-          "formula": "普通股 BVPS × 合理 PB（银行/资产型需 ROE/股权成本/减值依据）",
-          "inputs": {
-            "bookValuePerShare": 5.099426,
-            "yahooPriceToBook": null,
-            "currency": "HKD"
-          },
-          "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "Dividend",
           "applicable": false,
-          "reason": "非金融高股息标的，不以股息率法为主锚",
-          "formula": "每股股息（DPS）÷ 目标股息率（悲观/基准/乐观）",
-          "inputs": {
-            "quoteSymbol": "3993.HK",
-            "dividendRate": 0.44,
-            "dividendYield": 3.88,
-            "currency": "HKD"
-          },
-          "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "DCF",
-          "applicable": true,
-          "reason": "非金融企业可用现金流法；本批次未闭合显式期、再投资、终值与股权桥接，不计数值",
-          "formula": "未来现金流折现并统一债务、现金、少数权益与摊薄股数",
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
           "inputs": {},
           "values": null,
           "sourceIds": []
         }
       ],
-      "quality": "原研究质量证据：中（已核读2025年报、2026中报与三季报原件的经营与财务事实）；估值确定性低：盈利对铜钴价格高度敏感，中周期价格、单位成本与钴配额分配均未取得一手数据，未认证；证据可追溯：2026前三季度归母净利240.20亿元（+68.21%）、加权ROE 26.67%（+8.02个百分点），铜收入524.17亿元、毛利率60.45%。；产量兑现：2025年各产品产量超过指引中值（公司表述），铜产量74.11万吨（+13.99%）；2026前三季度铜产量596,691吨，按年化处于76-82万吨指引区间内。；待验证护城河：公司自称核心是资源禀赋与低成本运营（年报致股东信），原件可证的是铜毛利率60.45%、年产铜74万吨级与全球前十大铜生产商地位（公司自述）；缺C1现金成本曲线位置、储量寿命与同业成本对比的一手数据，不认证强护城河。资源集中在刚果（金），护城河同时是政策风险敞口。",
-      "pricing": "现价 11.29 HKD（2026-12-23）；主锚未计值（insufficient）：PE：研究情景倍数非 PE 口径或倍数不完整，PE 不作数值主锚；PEG：增速 50% 过高且可能来自低基数或一次性项目，不机械应用 PEG；PB：矿业资产型，受商品价格周期影响；目标PB缺中周期依据，未计值",
-      "expectations": "前瞻 EPS 市场共识 1.890947 HKD；前瞻每股股息 0.44 HKD；验证节点：2026-12-03：每手由3,000股改为500股后的并行买卖期结束（2026-11-13生效）；研究日腾讯行情名称“洛阳钼业(五百)”即500股柜台。；研究期限：研究至2027年底；验证2026全年业绩（铜产量能否落在76-82万吨指引内、Q4铜价回落后的利润与现金）、可转债到期偿付、钴库存去化与KFM二期2027年投产，不将2026前三季度+68%外推为2027增速。",
-      "risk": "经营证伪（研究假设）：2026全年业绩中Q4单季铜毛利率较Q3下滑≥8个百分点，或全年铜产量低于76万吨指引下限，撤回“铜量价驱动盈利维持高位”假设。；现金证伪（研究假设）：2026Q4及2027H1经营现金净额合计不足以覆盖同期资本开支（2026前三季度购建长期资产8,096,117千元）与已承诺分红，或钴库存继续上升而销量无改善，需下修估值并重新评估库存可变现净值。；周期高点风险：利润来自铜、钴、钨价格高位（2025年钴均价+42.81%、APT+57.41%；2026H1钴均价25.56美元/磅、同比+94.22%），价格回落时利润同样高弹性向下。",
+      "quality": "往下的空间比往上大，先不买。",
+      "pricing": "最近十二个月 1.37 元（推算）。三档相当于 −45% / −19% / +10%。基准按 12 月 23 日的铜价不变、钴只能卖一部分来算。",
+      "expectations": "若期末股价与报价相同，按基准 10.6 倍 PE 反推，每股盈利需达到 0.910 CNY。基准假设为 1.1，均非市场一致预期。",
+      "risk": "最大反证：刚果再加税或限制铜出口。 铜价再跌 15%，每股盈利可能只有 0.75 元。 钴库存越压越多。",
       "assumptions": [
-        "价格基准：11.29 HKD（2026-12-23，snap-quote，非交易所认证收盘）",
-        "财务分母：来自 Yahoo 批量报价原始字段（TTM EPS=1.44，Forward EPS=1.890947，BVPS=5.099426），按供应商报价证券字段用于 HKD 敏感性，非价格÷PE倒推；本轮未逐项独立核实财报币种与ADR/ADS换算，不能仅凭quote.currency认定转换已核实"
+        "2027 年扣非每股盈利（213.94 亿股）",
+        "按 2026-12-24 的汇率，1 元人民币约合 1.17 港元。汇率变动 5%，其余条件不变时情景价同比例变动。",
+        "铜价再跌约 15%，钴一直不能出口。",
+        "铜价停在 12 月 23 日的水平，铜产量小涨，钴部分恢复出口。",
+        "铜价回到第三季度的水平，钴恢复出口，二期投产。"
       ],
       "missing": [
-        "缺少满足数据契约的主锚数值与可复算三情景输入",
-        "一手财报原件与交易所公告未在本批次逐家重读（使用冻结行情与原研究底稿）",
-        "DCF 股权自由现金流模型参数与资本开支预测未纳入本批次自动计值",
-        "报价币种HKD/财报币种CNY与ADR/ADS每股字段的独立转换桥接待核；供应商比率内部一致不等于一手验证",
-        "PB 目标倍数缺同口径 ROE / 股权成本 / 资产减值依据"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "snap-quote",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
-          "url": "src/data/companyMarketSnapshot.json",
+          "id": "filing-1",
+          "title": "洛阳钼业 2026 年第三季度报告",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-10-24/1225619129.PDF",
+          "asOf": "2026-10-24"
+        },
+        {
+          "id": "filing-2",
+          "title": "洛阳钼业 2026 年半年度报告",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-08-20/1225482748.PDF",
+          "asOf": "2026-08-20"
+        },
+        {
+          "id": "filing-3",
+          "title": "洛阳钼业 2025 年年度报告",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225046687.PDF",
+          "asOf": "2026-03-28"
+        },
+        {
+          "id": "filing-4",
+          "title": "上海有色网：刚果（金）再次暂停钴出口",
+          "url": "https://news.metal.com/newscontent/MURYNEJW44VQ25NCURQOJBKM633VG323DUSAYYI-drc-announces-suspension-of-cobalt-exports-again-from-november-30-to-reassess-the-ban-after-four-months",
+          "asOf": "2026-11-23"
+        },
+        {
+          "id": "filing-5",
+          "title": "Westmetall：伦敦铜现货价",
+          "url": "https://www.westmetall.com/en/markdaten.php?action=table&field=LME_Cu_cash",
           "asOf": "2026-12-23"
         },
         {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-23/yahoo-quote-batch.json",
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-23/tencent-quotes.json",
           "asOf": "2026-12-23"
-        },
-        {
-          "id": "universe-hk",
-          "title": "原研究公司导出（情景倍数、业务画像与评级；hk 口径）",
-          "url": "public/research/comprehensive-valuation-2026-10-22/universe-hk.json",
-          "asOf": "2026-11-27"
-        },
-        {
-          "id": "hk-audit",
-          "title": "港股估值底稿与行业模型（2026-10-20 审计版本）",
-          "url": "public/research/hk-valuation-2026-10-20/audit.json",
-          "asOf": "2026-10-20"
-        },
-        {
-          "id": "lynch",
-          "title": "Lynch 增速与分类（原研究，2026-10-20 核验）",
-          "url": "public/data/lynch.json",
-          "asOf": "2026-10-20"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/build-company-valuations-international.py（Orca 国际市场批量脚本）",
-        "note": "程序化条件初稿：研究倍数未重估，财务分母取供应商原始字段并严格按披露输入重算；未逐家重读财报，不得标已复核"
-      },
-      "legacy": {
-        "rating": "观察",
-        "headline": "观察（事实已复核，估值待证）：2026前三季度归母净利240.20亿元、同比+68.21%，铜量价齐升已由原件证实；但利润处在铜钴钨价格高位，钴受刚果（金）出口配额限制大量积压库存，Q3单季经营现金转负，12亿美元可转债2027-01-24到期且深度价外，研究日前铜价回落约19%（二手），中周期盈利未建立，不认证任何情景价。",
-        "note": "旧研究评级与旧价格判断，未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-24 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {

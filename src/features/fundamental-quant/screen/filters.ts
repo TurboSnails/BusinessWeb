@@ -4,8 +4,8 @@ import { hasFlag } from './format'
 import type { ScreenRow } from './rows'
 
 export const DEFAULT_PRESET: PresetKey = 'cn_multi4'
-/** 先列 50 只（手机上约十屏），点「显示更多」每次加 200 只 */
-export const FIRST_ROWS = 50
+/** 先列 20 只（手机上约三屏），点「显示更多」每次加 200 只 */
+export const FIRST_ROWS = 20
 export const PAGE_CHUNK = 200
 
 export type ListMode = 'top20' | 'all'

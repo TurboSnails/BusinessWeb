@@ -8,6 +8,7 @@ import { priorityRows } from './priority.ts'
 import { hkRows } from './priorityHk.ts'
 import { cnAdrRows } from './priorityCnAdr.ts'
 import { cnBigRows } from './priorityCnBig.ts'
+import { bigRows } from './priorityBig.ts'
 
 export const HOLDING_REVIEW_DATE = '2026-12-22'
 export const HOLDING_REPORT = 'research/holdings-refresh-2026-12-22/index.html'
@@ -449,8 +450,8 @@ const checkedOnly: Record<string, NonNullable<Company['evidenceReview']>> = {
 }
 
 export const holdingStudies = (market: Market): HoldingStudy[] => all.filter(s => s.key.startsWith(`${market}:`))
-/** 持仓公司，加上公司库里另外复核的美国九家（priority.ts）、港股十一家（priorityHk.ts）、A 股九家与美股外国公司四家（priorityCnAdr.ts）：套用方式相同 */
-const reviewed: HoldingStudy[] = [...all, ...priorityRows, ...hkRows, ...cnAdrRows, ...cnBigRows]
+/** 持仓公司，加上公司库里另外复核的美国九家（priority.ts）、港股十一家（priorityHk.ts）、A 股九家与美股外国公司四家（priorityCnAdr.ts）、A 股龙头十三家（priorityCnBig.ts）、大公司十三家与四家 A 股龙头的港股（priorityBig.ts）：套用方式相同 */
+const reviewed: HoldingStudy[] = [...all, ...priorityRows, ...hkRows, ...cnAdrRows, ...cnBigRows, ...bigRows]
 export const reviewedStudies = (market: Market): HoldingStudy[] => reviewed.filter(s => s.key.startsWith(`${market}:`))
 export const holdingAnchor = (key: string): string => `${reviewed.find(s => s.key === key)?.report ?? HOLDING_REPORT}#${key.replace(':', '-')}`
 
@@ -514,6 +515,23 @@ const OLD_PERIOD: Record<string, string> = {
   'adr:INFY': '截至 2026-06-30',
   'adr:GRAB': '截至 2026-06-30',
   'adr:TAL': '截至 2026-05-31',
+  'hk:00700': '截至 2026-06-30',
+  'hk:00883': '截至 2026-06-30',
+  'hk:02899': '截至 2026-06-30',
+  'hk:02600': '截至 2026-06-30',
+  'hk:03750': '截至 2026-09-30',
+  'hk:03993': '截至 2026-09-30',
+  'us:UBER': '截至 2026-06-30',
+  'us:NEM': '截至 2026-06-30',
+  'us:BAC': '截至 2026-06-30',
+  'us:COF': '截至 2026-06-30',
+  'us:SNDK': '截至 2026-07-03',
+  'us:AMAT': '截至 2026-07-26',
+  'us:LRCX': '截至 2026-06-28',
+  'adr:PDD': '截至 2026-06-30',
+  'adr:PBR': '截至 2026-06-30',
+  'adr:SKHY': '截至 2026-06-30',
+  'adr:SNY': '截至 2026-06-30',
 }
 // 不留档的行：每天自动更新的行情与供应商行；三情景另有专行；成分与板块来源照旧单列
 const NOT_ARCHIVED = /^(?:价格锚点|行情核验时间|研究与模型状态|本轮供应商.*|Bear \/ Base \/ Bull|成分来源|板块来源|结论存档|情景假设存档|研究期别)$/

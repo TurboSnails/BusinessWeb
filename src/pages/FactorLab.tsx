@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import PlainFold from '../components/PlainFold'
 import { LeadText, Page, TableWrap } from '../components/ui'
 import '../styles/combined-strategy.css'
 import '../styles/strategy-spec.css'
@@ -237,8 +238,7 @@ function Candidates({ data }: { data: FactorLabData }): JSX.Element | null {
 
 function Rounds({ rounds }: { rounds: Round[] }): JSX.Element {
   return (
-    <section className="ss-section" aria-labelledby="fl-rounds-title">
-      <h2 id="fl-rounds-title">每一轮试了什么</h2>
+    <PlainFold id="fl-rounds" title="每一轮试了什么" plain={`试了 ${rounds.length} 轮，大部分第一关就没过。`}>
       <p className="ss-p">点开一行可以看研究口径的原始记录（含 t 值等统计数字）。</p>
       <ol className="fl-rounds" data-testid="fl-rounds">
         {rounds.map(r => {
@@ -270,7 +270,7 @@ function Rounds({ rounds }: { rounds: Round[] }): JSX.Element {
           )
         })}
       </ol>
-    </section>
+    </PlainFold>
   )
 }
 
@@ -455,18 +455,16 @@ export default function FactorLab(): JSX.Element {
           </>
         )}
 
-        <section className="ss-section" aria-labelledby="fl-steps-title">
-          <h2 id="fl-steps-title">一条规则要过哪几关</h2>
+        <PlainFold id="fl-steps" title="一条规则要过哪几关" plain="一共五关，防止把碰巧好看的当成真本事。">
           <p className="ss-p">关卡设计的目的只有一个：防止把碰巧好看的规则当成真本事。</p>
           <Steps />
-        </section>
+        </PlainFold>
 
         {load.state === 'ok' ? <Rounds rounds={load.data.rounds} /> : null}
 
-        <section className="ss-section" aria-labelledby="fl-terms-title">
-          <h2 id="fl-terms-title">看懂这页的几个词</h2>
+        <PlainFold id="fl-terms" title="看懂这页的几个词" plain="因子、锁箱、候选是什么意思。">
           <Glossary />
-        </section>
+        </PlainFold>
 
         {load.state === 'ok' ? (
           <>

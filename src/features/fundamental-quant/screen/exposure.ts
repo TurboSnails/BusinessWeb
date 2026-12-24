@@ -14,7 +14,6 @@ export interface ExposureSummary {
   industry: DistItem[]
   sizeTier: DistItem[]
   overlap: { keys: PresetKey[]; matrix: number[][] }
-  top30: ScreenRow[]
   top20Count: number
   poolCount: number
 }
@@ -70,22 +69,10 @@ export function buildExposure(rows: ScreenRow[], data: ScreenFile, preset: Prese
     return n
   }))
 
-  const top30 = [...top20]
-    .sort((a, b) => {
-      const ra = a.ranks[preset]
-      const rb = b.ranks[preset]
-      if (ra == null && rb == null) return a.code.localeCompare(b.code)
-      if (ra == null) return 1
-      if (rb == null) return -1
-      return ra - rb || a.code.localeCompare(b.code)
-    })
-    .slice(0, 30)
-
   return {
     industry,
     sizeTier: sizeTier,
     overlap: { keys, matrix },
-    top30,
     top20Count: top20.length,
     poolCount: pool.length,
   }

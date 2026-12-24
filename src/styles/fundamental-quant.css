@@ -1,18 +1,6 @@
 .fq-page { padding-bottom: var(--space-8); }
-.fq-header { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 48px; padding: 28px 0 32px; align-items: start; }
-.fq-header h1 { font: 600 2.1rem/1.4 var(--font-serif); margin: 0 0 16px; }
 .fq-page p { line-height: 1.85; }
-.fq-header p { max-width: 62ch; color: var(--text-secondary); margin-bottom: 0; }
-.fq-header .fq-lead { color: var(--text-primary); font-size: 1.2rem; }
-.fq-status { border-left: 3px solid var(--accent); padding: 8px 0 8px 22px; color: var(--text-secondary); font-size: .88rem; }
-.fq-status svg { color: var(--accent-ink); display: block; margin-bottom: 12px; }
-.fq-status strong { color: var(--text-primary); }
-.fq-status p { margin-block: 10px; }
 .fq-page a { color: var(--accent-ink); text-underline-offset: 4px; }
-.fq-nav { display: flex; flex-wrap: wrap; gap: 0 28px; border-block: 1px solid var(--border-subtle); padding: 8px 0; }
-.fq-nav a { display: inline-flex; align-items: center; min-height: var(--tap); font-size: .92rem; text-decoration: none; }
-.fq-nav a:hover { text-decoration: underline; }
-.fq-section { margin-top: 52px; scroll-margin-top: 150px; }
 .fq-page h2 { font: 600 1.45rem/1.6 var(--font-serif); margin: 0 0 14px; }
 .fq-intro { color: var(--text-secondary); max-width: 78ch; margin-bottom: 24px; }
 .fq-page h3 { font-size: 1.05rem; line-height: 1.7; }
@@ -112,7 +100,6 @@
 .fq-placeholder { color: var(--text-secondary); padding: 28px 0; }
 .fq-mono { font-variant-numeric: tabular-nums; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .92em; }
 
-.fq-screen-asof { margin: 16px 0 0; font-size: .88rem; color: var(--text-secondary); }
 .fq-verdict-legend { margin: 0 0 14px; font-size: .85rem; color: var(--text-secondary); }
 .fq-verdict-legend summary { color: var(--accent-ink); cursor: pointer; min-height: var(--tap); align-content: center; }
 .fq-verdict-legend ul { margin: 8px 0 0; padding-left: 18px; }
@@ -204,13 +191,6 @@
 .fq-screen-foot li { padding: 4px 0; }
 
 @media (max-width: 640px) {
-  .fq-header { grid-template-columns: 1fr; gap: 22px; padding-top: 16px; }
-  .fq-header h1 { font-size: 1.75rem; }
-  .fq-status { padding: 12px 0 12px 18px; }
-  .fq-status svg { display: none; }
-  .fq-status p { margin-block: 4px; }
-  .fq-nav { gap: 0 20px; }
-  .fq-section { margin-top: 36px; }
   .fq-page h2 { font-size: 1.25rem; }
   .fq-methods, .fq-lynch, .fq-exposure__grid { grid-template-columns: 1fr; }
   .fq-book > summary, .fq-strategy > summary { padding: 16px; }

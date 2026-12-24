@@ -10,6 +10,7 @@ import './macro.css'
 import IndexExplorer from '../index-catalog/IndexExplorer'
 import IndexQuality from '../index-catalog/IndexQuality'
 import IndexEtfLinks from '../index-catalog/IndexEtfLinks'
+import PlainFold from '../../components/PlainFold'
 import { TableWrap } from '../../components/ui'
 import { asJixingTable, type ValuationRow } from '../jixing-table/model'
 import { loadDataJson } from '../../utils/dataJson'
@@ -154,9 +155,8 @@ export function ValuationView({ data: initial, onData, initialIndex }: { initial
           <RefreshCw size={15} className={busy ? 'animate-spin' : ''} aria-hidden="true" />{busy ? '正在拉取…' : '刷新最新数据'}
         </button>
       </div>
-      <UsValuationHeatmap data={data} />
-      <IndexExplorer indexes={data.indexes} />
-      <h2 className="macro-h2">每个指数的位置</h2>
+      <div>
+      <PlainFold id="iv-table" title="每个指数现在贵不贵" plain="价格、市盈率，和自己过去十年比。" defaultOpen={Boolean(open)}>
       <p className="macro-muted">「分位」就是比过去百分之多少的时候高，数字越大越贵。点指数名看长期走势图。</p>
       {GROUPS.map(g => {
         const rows = entries.filter(([, ix]) => ix.group === g)
@@ -175,8 +175,14 @@ export function ValuationView({ data: initial, onData, initialIndex }: { initial
         )
       })}
       {pendingIndustry.length > 0 && <p className="macro-muted" role="note">行业指数扩展：医药、银行、证券、主要消费由同一指数采集管线更新；尚有 {pendingIndustry.length} 项未取得有效历史，取得前不显示替代数据。可点击刷新尝试获取。</p>}
-      <section className="macro-card">
-        <h3>数据说明与录入</h3>
+      </PlainFold>
+      <PlainFold id="iv-heatmap" title="哪些公司贵、哪些便宜" plain="一张图：方块越大公司越大，绿的便宜，红的贵。">
+        <UsValuationHeatmap data={data} />
+      </PlainFold>
+      <PlainFold id="iv-compare" title="几个指数比涨跌" plain="挑 2 到 4 个，看谁涨得多。">
+        <IndexExplorer indexes={data.indexes} />
+      </PlainFold>
+      <PlainFold id="iv-notes" title="数据从哪来" plain="各个数字的来源，和不能直接比的地方。">
         <ul>
           <li>价格：{data.sourceNote.split('；')[0]}，月收盘；A股注册指数使用腾讯指数月线，具体观测日期见各指数展开说明。GitHub Action 每周六随宏观数据更新，抓取时间不代表每个字段的实际观测日期。</li>
           <li>NDX、SOX 的 PE：没有免费的指数 PE 接口，所以逐只取成分股的 Forward PE（未来 12 个月预期）和市值，按市值加权汇总。成分股名单是近似的，未与官方名单核对，权重也不是指数的实际权重，读数与官方或 FactSet 口径会有出入，适合和自己的历史比。历史从第一次更新起每月记一个点，满 24 个月才显示分位。</li>
@@ -186,7 +192,8 @@ export function ValuationView({ data: initial, onData, initialIndex }: { initial
           <li>批量补录历史：准备 CSV（表头 <code>month,ndx,sox</code>，每行一个月，如 <code>2024-06,26.1,24.3</code>），运行 <code>npm run index:fpe-import -- 文件.csv</code>。</li>
           <li>局限：指数月线不含分红；分位只和自己的历史比，样本里的利率环境各不相同；不同来源的 Forward PE 口径（盈利预期的算法）不能混用。</li>
         </ul>
-      </section>
+      </PlainFold>
+      </div>
     </div>
   )
 }

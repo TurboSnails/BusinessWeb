@@ -557,13 +557,21 @@ def build_record(entry, asof, snapshot, yahoo, yahoo_checked, yahoo_url, lynch, 
     return record
 
 
-def run_arithmetic_regression_tests(records, research_dates=None):
+def has_own_earnings_model(entry):
+    """情景写成「每股盈利 23 CNY × 10 倍 PE」的，是已按新财报复核、自带盈利假设的公司；
+    重建脚本随后用 studyValuation 覆盖它的估值，本脚本的「供应商 EPS × 研究倍数」口径对它不适用。"""
+    scenarios = entry.get('scenarios') or []
+    return len(scenarios) == 3 and all(re.search(r'×\s*[\d.]+\s*倍', sc.get('multiple', '')) for sc in scenarios)
+
+
+def run_arithmetic_regression_tests(records, research_dates=None, own_model_codes=frozenset()):
     """结构与算术不变量（价格/EPS 批次可变，不锁死绝对目标价）：
     1. 00700 / 00001 / SOFI / 00005 / LYG 必须保持 conditional 与方法类型
     2. SOFI 仍用冻结的 2027 研究 EPS×倍数（与行情无关）
     3. 每条 conditional 的 value 必须等于 method.inputs 复算
+    第 1、2 条只管仍沿用旧研究口径的公司；已按新财报复核的（own_model_codes）由重建脚本换成新情景，不在此锁方法。
     """
-    by_code = {r['code']: r for r in records}
+    by_code = {r['code']: r for r in records if r['code'] not in own_model_codes}
 
     if '00700' in by_code:
         assert by_code['00700']['status'] == 'conditional', '00700 must be conditional'
@@ -668,7 +676,8 @@ def main():
     ]
 
     # Run arithmetic regression tests on generated records
-    run_arithmetic_regression_tests(records, {f'{e["market"]}:{e["code"]}': parse_research_date(e.get('asOf')) for e in universe})
+    run_arithmetic_regression_tests(records, {f'{e["market"]}:{e["code"]}': parse_research_date(e.get('asOf')) for e in universe},
+                                    {e['code'] for e in universe if has_own_earnings_model(e)})
 
     document = {
         'schemaVersion': 1,

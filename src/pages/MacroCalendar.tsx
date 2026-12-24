@@ -1,9 +1,11 @@
 import React, { useCallback, useMemo } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
+import PlainCard from '../components/PlainCard'
+import PlainFold from '../components/PlainFold'
 import { Callout, LoadError, Page, Segmented } from '../components/ui'
 import { beijingParts, dayHeading, shortDay } from '../features/finance-news/format'
 import {
-  REGION_LABEL, filterFromSearch, filterToSearch, groupDays, surprise, withUnit,
+  REGION_LABEL, aheadLine, filterFromSearch, filterToSearch, groupDays, splitNear, surprise, topAhead, withUnit,
   type LevelId, type MacroFilter, type MacroItem, type RegionId, type ViewId,
 } from '../features/macro-calendar/model'
 import { useMacroCalendar } from '../features/macro-calendar/useMacroCalendar'
@@ -46,6 +48,14 @@ function Row({ item }: { item: MacroItem }): JSX.Element {
   </li>
 }
 
+function Day({ group, today }: { group: { day: string; items: MacroItem[] }; today: string }): JSX.Element {
+  const rel = relativeDay(group.day, today)
+  return <section className="mc-day" aria-labelledby={`mc-${group.day}`}>
+    <h2 id={`mc-${group.day}`}>{dayHeading(group.day)}{rel && <span className="mc-day__rel">{rel}</span>}<span className="mc-day__count">{group.items.length} 项</span></h2>
+    <ol className="mc-list">{group.items.map(item => <Row key={item.id} item={item} />)}</ol>
+  </section>
+}
+
 export default function MacroCalendar(): JSX.Element {
   const { state, retry } = useMacroCalendar()
   const [searchParams, setSearchParams] = useSearchParams()
@@ -57,6 +67,8 @@ export default function MacroCalendar(): JSX.Element {
   const calendar = state.status === 'ready' ? state.calendar : null
   const today = beijingParts(new Date().toISOString()).day
   const days = useMemo(() => calendar ? groupDays(calendar.items, filter, today) : [], [calendar, filter, today])
+  const { near, far } = splitNear(days, today)
+  const ahead = calendar ? topAhead(calendar.items, today) : []
   const lastDay = calendar ? [calendar.window.to, ...calendar.items.map(item => item.day)].sort().at(-1)! : ''
   const staleHours = calendar ? Math.floor((Date.now() - Date.parse(calendar.fetchedAt)) / 3_600_000) : 0
 
@@ -80,21 +92,24 @@ export default function MacroCalendar(): JSX.Element {
         {staleHours > 26 && <Callout tone="warn"><p>日历已有 {staleHours} 小时没有更新，最新公布值可能还没进来。</p></Callout>}
         {calendar.status === 'partial' && <Callout tone="warn"><p>本次有部分日期没取到，这几天沿用上次的数据。</p></Callout>}
       </div>}
+      {ahead.length > 0 && <PlainCard testId="mc-ahead" title={`接下来最要紧的 ${ahead.length} 件事`}
+        action="不用提前买卖。那天要是大涨大跌，先看是不是因为这些。"
+        rows={ahead.map(item => ({ id: item.id, label: shortDay(item.day), word: aheadLine(item), tone: 'mid' as const }))} />}
       <div className="mc-controls">
         <Segmented label="时间" items={VIEWS} value={filter.view} onChange={view => update({ view })} />
         <Segmented label="重要程度" items={LEVELS} value={filter.level} onChange={level => update({ level })} />
         <Segmented label="地区" items={REGIONS} value={filter.region} onChange={region => update({ region })} />
       </div>
-      <p className="mc-legend">「只看重要」= 源站标三星及以上的数据和宏观事件（央行、政策、休市等），满分四星。时间「待定」表示源站只给了日期。美联储、欧洲央行议息按官网日程手动补录，源站录入后以源站为准；人民银行没有事先公布的议息日，看每月 20 日的 LPR。</p>
+      <details className="mc-legend"><summary>星星和「待定」是什么意思</summary><p>「只看重要」= 源站标三星及以上的数据和宏观事件（央行、政策、休市等），满分四星。时间「待定」表示源站只给了日期。美联储、欧洲央行议息按官网日程手动补录，源站录入后以源站为准；人民银行没有事先公布的议息日，看每月 20 日的 LPR。</p></details>
       {days.length === 0
         ? <p className="mc-empty">这个筛选下没有{filter.view === 'upcoming' ? '接下来要公布的' : '最近公布的'}数据。<button type="button" className="mc-text-button" onClick={() => setSearchParams(new URLSearchParams(), { replace: true })}>清除筛选</button></p>
-        : days.map(group => {
-          const rel = relativeDay(group.day, today)
-          return <section key={group.day} className="mc-day" aria-labelledby={`mc-${group.day}`}>
-            <h2 id={`mc-${group.day}`}>{dayHeading(group.day)}{rel && <span className="mc-day__rel">{rel}</span>}<span className="mc-day__count">{group.items.length} 项</span></h2>
-            <ol className="mc-list">{group.items.map(item => <Row key={item.id} item={item} />)}</ol>
-          </section>
-        })}
+        : <>
+          {near.map(group => <Day key={group.day} group={group} today={today} />)}
+          {far.length > 0 && <PlainFold id="mc-later" title={filter.view === 'upcoming' ? '再往后的' : '更早公布的'}
+            plain={`${shortDay(far[0].day)}到 ${shortDay(far.at(-1)!.day)}，还有 ${far.reduce((n, g) => n + g.items.length, 0)} 项。`}>
+            {far.map(group => <Day key={group.day} group={group} today={today} />)}
+          </PlainFold>}
+        </>}
       <footer className="mc-footer">数据由华尔街见闻财经日历整理，预期值是市场一致预期，公布后可能修正。高于或低于预期只比较数字大小，不代表利好或利空。</footer>
     </>}
   </Page>

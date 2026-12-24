@@ -65,13 +65,24 @@ describe('基本面量化工作台外壳', () => {
   it('默认选股器页签，可切换到其它页签并写入 tab', () => {
     renderPage()
     expect(screen.getByRole('tab', { name: '选股器' }).getAttribute('aria-selected')).toBe('true')
-    expect(screen.getByRole('heading', { name: '排序规则' })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: '换一套排队规则' })).toBeTruthy()
     fireEvent.click(screen.getByRole('tab', { name: '因子证据' }))
     expect(screen.getByTestId('location').textContent).toContain('tab=evidence')
     expect(screen.getByRole('tabpanel', { name: '因子证据' })).toBeTruthy()
     fireEvent.click(screen.getByRole('tab', { name: '方法手册' }))
     expect(screen.getByTestId('location').textContent).toContain('tab=handbook')
     expect(screen.getByRole('heading', { name: '从书籍到研究方法' })).toBeTruthy()
+  })
+
+  it('最上面先说这些规则有没有用，通过了才会说通过', () => {
+    renderPage()
+    const card = screen.getByTestId('fq-verdict')
+    expect(card.textContent).toContain('还没有一套能证明赚钱')
+    cleanup()
+    const presets = SCREEN_MINI.presets.map((p, i) => i === 0 ? { ...p, verdict: 'lockbox_passed' as const } : p)
+    mockedScreen.mockReturnValue({ state: 'ok', data: { ...SCREEN_MINI, presets } })
+    renderPage()
+    expect(screen.getByTestId('fq-verdict').textContent).toContain('有 1 套选股规则通过了检验')
   })
 
   it('旧 q/category 深链落到方法手册并保持筛选', () => {

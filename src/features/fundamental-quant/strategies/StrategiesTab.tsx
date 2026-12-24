@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
+import PlainCard from '../../../components/PlainCard'
+import PlainFold from '../../../components/PlainFold'
 import { useEvidence, useScreen } from '../data'
 import type { EvidenceItem, EvidenceStats, PresetMeta } from '../types'
 import { annualReturns, cumulativeReturns, drawdownSeries, periodStats, splitAt2017 } from './calculations'
@@ -12,6 +14,12 @@ const LINE_CLASSES = ['fq-st-line-0', 'fq-st-line-1', 'fq-st-line-2', 'fq-st-lin
 
 function magnitude(value: number | null): string {
   return value === null ? '—' : formatPercent(Math.abs(value))
+}
+
+/** −0.62 → 「六成」；只用在最上面的大白话里，精确数字在表里 */
+function inTenths(value: number): string {
+  const n = Math.round(Math.abs(value) * 10)
+  return `${'零一二三四五六七八九十'[Math.min(10, n)]}成`
 }
 
 function MetricRows({ stats }: { stats: EvidenceStats }): JSX.Element {
@@ -92,8 +100,15 @@ export function StrategiesTab(): JSX.Element {
 
   return (
     <div className="fq-st" data-testid="strategies-tab">
-      <section className="fq-st-reality" aria-labelledby="fq-st-reality-title">
-        <h3 id="fq-st-reality-title">先做回撤现实检查</h3>
+      <PlainCard testId="fq-st-verdict" tone="bad"
+        title={`满仓照着买，最惨的时候会亏掉${inTenths(Math.max(...drawdowns))}到${inTenths(Math.min(...drawdowns))}`}
+        action={<>别满仓照着买。跌多少主要看大盘，买多少按<Link to="/invest/my-rules">我的策略</Link>来。</>}
+        rows={[
+          { id: 'market', label: '同一段时间大盘最惨', word: `也亏掉${inTenths(benchmark.all.maxDrawdown ?? 0)}`, tone: 'bad' },
+          { id: 'zone', label: '数字从哪来', word: '拿过去的股价倒着算的，不保证以后也这样', tone: 'mid' },
+        ]} />
+
+      <PlainFold id="fq-st-reality" className="fq-st-reality" title="每套规则跌过多少、赚过多少" plain="跌得和大盘差不多狠，选股挡不住大跌。">
         <p><strong>所有预设前 20% 的历史最大回撤约为 {formatPercent(Math.min(...drawdowns))} 至 {formatPercent(Math.max(...drawdowns))}。</strong>本站 2026-12-06 起不设回撤上限，但要求先看清<strong>最坏会跌多少</strong>：单独满仓持有任何一个预设，都要准备好承受这样的下跌。</p>
         <p>预设的全期绝对回撤来自扣成本日频回测；超额回撤、所有分段数字及股票池基准行均由未扣成本月度分组序列计算，采用市值加权口径。绝对回撤看组合自身亏损，超额回撤看相对股票池净值从历史高点跌落的幅度。</p>
         <div className="fq-st-table-wrap">
@@ -119,23 +134,13 @@ export function StrategiesTab(): JSX.Element {
           </table>
         </div>
         <p className="fq-st-reality-note">绝对回撤主要来自整体市场（股票池本身也有约 {magnitude(benchmark.all.maxDrawdown)} 的回撤），这些规则相对股票池的超额回撤约为 {formatPercent(Math.min(...excessDrawdowns))} 至 {formatPercent(Math.max(...excessDrawdowns))}，其中较大的已超过 25% 的承受线。所以它们管的是选股，回撤要靠仓位管理控制，参见<Link to="/invest/strategy/spec">策略说明书里的仓位规则</Link>。</p>
-      </section>
+      </PlainFold>
 
-      <section className="fq-st-method" aria-labelledby="fq-st-method-title">
-        <h3 id="fq-st-method-title">成本、执行与证据边界</h3>
-        <p>以下是探索区（{load.data.zone.explore}）的历史回测，不是确认结果。</p>
-        <ul>{load.data.method.map(line => <li key={line}>{line}</li>)}</ul>
-        <p className="fq-st-method-warning">探索区结果有挑选偏差，成分事后挑选的规则尤其如此。扣成本也不代表实际可成交收益。</p>
-        <VerdictLegend />
-      </section>
-
-      <section aria-labelledby="fq-st-cards-title">
-        <h3 id="fq-st-cards-title">预设回测卡</h3>
+      <PlainFold id="fq-st-cards" title={`${presets.length} 套规则，一套一套看`} plain="每套用了什么指标、历史上一年赚多少。">
         <div className="fq-st-cards">{presets.map(item => <PresetCard key={item.key} item={item} meta={presetMeta.get(item.key)} />)}</div>
-      </section>
+      </PlainFold>
 
-      <section aria-labelledby="fq-st-compare-title">
-        <h3 id="fq-st-compare-title">净值、回撤与按年收益对比</h3>
+      <PlainFold id="fq-st-compare" title="画成图比一比" plain="挑几套，看每年赚亏和大盘差多少。">
         <p>最多选择 4 个预设；净值、回撤和按年收益均由未扣成本的月度分组收益复利计算，采用市值加权口径。</p>
         <div className="fq-st-picker" aria-label="选择对比预设">
           {presets.map(item => <label key={item.key}>
@@ -158,7 +163,14 @@ export function StrategiesTab(): JSX.Element {
             </table>
           </div>
         </>}
-      </section>
+      </PlainFold>
+
+      <PlainFold id="fq-st-method" className="fq-st-method" title="这些数字怎么算的" plain="扣掉了买卖费用，但真买未必能按这个价成交。">
+        <p>以下是探索区（{load.data.zone.explore}）的历史回测，不是确认结果。</p>
+        <ul>{load.data.method.map(line => <li key={line}>{line}</li>)}</ul>
+        <p className="fq-st-method-warning">探索区结果有挑选偏差，成分事后挑选的规则尤其如此。扣成本也不代表实际可成交收益。</p>
+        <VerdictLegend />
+      </PlainFold>
     </div>
   )
 }

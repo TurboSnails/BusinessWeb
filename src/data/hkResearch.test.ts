@@ -2,16 +2,18 @@ import { readFileSync, existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { beforeAll, describe, expect, it, vi } from 'vitest'
 import { loadCompanies, type Company } from './companies'
+import { BIG_REPORT, bigRows } from './coverage202612/priorityBig'
 import { HK_REPORT, hkRows } from './coverage202612/priorityHk'
 import { scenarioPriceText } from './scenarioPrice'
 
 const directory = 'public/research/hk-2026-10-07'
 const read = (name: string) => JSON.parse(readFileSync(resolve(directory, name), 'utf8'))
 let companies: Company[]
-/** 2026-12-24 按最新披露复核、换了情景和报告的十一家（priorityHk.ts） */
-const REVIEWED = new Set(hkRows.filter(s => s.key.startsWith('hk:')).map(s => s.key.slice(3)))
-// 换过结论的公司（上面十一家，以及 financialOverrides.ts 里的腾讯）：10-07 的结论移入存档行
-const judgmentOf = (c: Company) => c.metrics.find(([label]) => label === '上轮结论存档')?.[1] ?? c.headline
+/** 2026-12-24 按最新披露复核、换了情景和报告的十七家：priorityHk.ts 十一家、priorityBig.ts 六家 */
+const REVIEWED = new Map([[hkRows, HK_REPORT], [bigRows, BIG_REPORT]].flatMap(([rows, report]) =>
+  (rows as typeof hkRows).filter(s => s.key.startsWith('hk:')).map(s => [s.key.slice(3), report as string] as const)))
+// 换过结论的公司：10-07 的结论移入存档行。腾讯先按三季报换过一次（financialOverrides.ts），10-07 的在「更早结论」行
+const judgmentOf = (c: Company) => (c.metrics.find(([label]) => label.startsWith('上轮存档·更早结论')) ?? c.metrics.find(([label]) => label === '上轮结论存档'))?.[1] ?? c.headline
 beforeAll(async () => {
   vi.stubGlobal('fetch', async () => ({ ok: true, json: async () => JSON.parse(readFileSync(resolve('public/data/hk.json'), 'utf8')) }))
   companies = await loadCompanies('hk')
@@ -24,14 +26,14 @@ describe('港股本轮研究不会被历史手工页和筛选数据覆盖', () =
     expect(companies.length).toBeGreaterThanOrEqual(127)
     expect(new Set(companies.map(c => c.code)).size).toBe(companies.length)
     expect(audit.companies).toHaveLength(127)
-    expect(companies.filter(c => c.metrics.some(([label]) => label === '上轮结论存档')).map(c => c.code).sort()).toEqual(['00700', ...REVIEWED].sort())
+    expect(companies.filter(c => c.metrics.some(([label]) => label === '上轮结论存档')).map(c => c.code).sort()).toEqual([...REVIEWED.keys()].sort())
     for (const row of audit.companies) {
       const company = companies.find(c => c.code === row.code)!
       expect(judgmentOf(company)).toContain(row.judgment)
       expect(company.metrics.find(([key]) => key === '价格锚点')?.[1]).toMatch(/\d{4}-\d{2}-\d{2}T/)
       expect(company.metrics.find(([key]) => key === '价格锚点')?.[1]).toContain('非交易所认证收盘')
-      const reviewed = REVIEWED.has(row.code)
-      expect(company.researchReport).toBe(reviewed ? `${HK_REPORT}#hk-${row.code}` : `research/hk-2026-10-07/${row.code}.html`)
+      const reviewed = REVIEWED.get(row.code)
+      expect(company.researchReport).toBe(reviewed ? `${reviewed}#hk-${row.code}` : `research/hk-2026-10-07/${row.code}.html`)
       expect(existsSync(resolve('public', company.researchReport!.split('#')[0]))).toBe(true)
       expect(company.discipline?.zone).toContain(reviewed ? '不是已认证买入区' : '[MISSING]')
       expect(company.scenarios).toHaveLength(3)
@@ -50,7 +52,8 @@ describe('港股本轮研究不会被历史手工页和筛选数据覆盖', () =
       expect(c.auto, code).toBeFalsy()
       expect(c.scenarios, code).toHaveLength(3)
       // 09660 地平线：2026-12-06 智能驾驶研究笔记补了 EV/S 情景（HK$1.74 / 3.10 / 5.34，未认证），其余仍不编造情景价
-      if (code === '09660') expect(c.scenarios!.map(s => scenarioPriceText(s.price))).toEqual(['HK$1.74（研究假设，未认证）', 'HK$3.10（研究假设，未认证）', 'HK$5.34（研究假设，未认证）'])
+      if (REVIEWED.has(code)) expect(c.scenarios!.every(s => scenarioPriceText(s.price).includes('估值初稿')), code).toBe(true) // 宁德、洛钼港股 12-24 已复核
+      else if (code === '09660') expect(c.scenarios!.map(s => scenarioPriceText(s.price))).toEqual(['HK$1.74（研究假设，未认证）', 'HK$3.10（研究假设，未认证）', 'HK$5.34（研究假设，未认证）'])
       else expect(c.scenarios!.every(s => scenarioPriceText(s.price).includes('[MISSING]')), code).toBe(true)
       expect(c.rating, code).not.toMatch(/^未估值/)
     }

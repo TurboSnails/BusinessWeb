@@ -994,12 +994,15 @@
 .cs-objective__guard strong { margin-right:4px; color:var(--cs-watch); }
 
 /* 证据有多硬 */
-.cs-body > :is(.cs-objective,.cs-change,.cs-evidence) {
+.cs-body > :is(.cs-objective,.cs-change,.cs-evidence,.cs-view) {
   background:var(--cs-card-bg); padding:clamp(14px,2vw,24px);
   border:1px solid var(--cs-line); border-radius:14px; min-width:0;
 }
-.cs-body > :is(.cs-objective,.cs-change,.cs-evidence) > h2 { margin:0 0 10px; font-size:1.24rem; }
-.cs-body > :is(.cs-objective,.cs-change,.cs-evidence) > :is(.cs-muted,.cs-lead,.cs-objective__rule) { max-width:none; }
+.cs-body > .cs-change > h2 { margin:0 0 10px; font-size:1.24rem; }
+.cs-body > .cs-change > :is(.cs-muted,.cs-lead) { max-width:none; }
+.cs-body > .pf-wrap .pf-summary { padding:0; }
+.cs-body > .pf-wrap .pf-body { padding:14px 0 0; }
+.cs-body > .pf-wrap .pf-body > :is(.cs-muted,.cs-lead,.cs-objective__rule) { max-width:none; }
 .cs-preview { margin:12px 0; font-variant-numeric:tabular-nums; }
 .cs-preview__head, .cs-preview__head [role="group"], .cs-jumps {
   display:flex; align-items:center; gap:8px; flex-wrap:wrap;
@@ -1065,20 +1068,10 @@
 .cs-change__rules li { margin: 0 0 6px; }
 
 /* 我的看法 */
-.cs-view {
-  min-width: 0;
-  max-width: 52rem;
-  padding: 16px 18px;
-  border-radius: 10px;
-  border: 1px solid var(--border-subtle, #e5e5e0);
-  background: var(--bg-elevated, var(--bg-surface, transparent));
-}
-.cs-view h2 { margin-top: 0; }
 .cs-view__later { margin: 0 0 12px; color: var(--text-secondary); }
-.cs-view__date { margin-left: 4px; font-size: 0.85rem; font-weight: 400; color: var(--text-tertiary, var(--text-secondary)); }
+.cs-view__date { margin: 0 0 8px; font-size: 0.85rem; color: var(--text-tertiary, var(--text-secondary)); }
 .cs-view__list { margin: 0; padding-left: 1.3em; line-height: 1.85; font-size: 0.98rem; }
 .cs-view__list li { margin: 0 0 10px; }
-@media (max-width: 640px) { .cs-view { padding: 12px 14px; } }
 
 /* 细节：默认折叠 */
 .cs-details { min-width: 0; }

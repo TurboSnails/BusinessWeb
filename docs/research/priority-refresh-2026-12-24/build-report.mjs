@@ -1,4 +1,4 @@
-// 由复核数据生成公开报告（美国九家、港股十一家、A 股九家与美股外国公司四家、A 股龙头十三家各一份）。用法：node docs/research/priority-refresh-2026-12-24/build-report.mjs
+// 由复核数据生成公开报告（美国九家、港股十一家、A 股九家与美股外国公司四家、A 股龙头十三家、大公司十三家与四家港股各一份）。用法：node docs/research/priority-refresh-2026-12-24/build-report.mjs
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { priceStudy } from '../../../src/data/coverage202612/model.ts'
@@ -6,11 +6,13 @@ import { PRIORITY_REPORT, priorityRows } from '../../../src/data/coverage202612/
 import { HK_REPORT, hkRows } from '../../../src/data/coverage202612/priorityHk.ts'
 import { CN_ADR_REPORT, cnAdrRows } from '../../../src/data/coverage202612/priorityCnAdr.ts'
 import { CN_BIG_REPORT, cnBigRows } from '../../../src/data/coverage202612/priorityCnBig.ts'
+import { BIG_REPORT, bigRows } from '../../../src/data/coverage202612/priorityBig.ts'
 
 const nameOf = { 'us:USB': '合众银行（USB）', 'us:STT': '道富银行（STT）', 'us:CB': '丘博保险（CB）', 'us:RMD': '瑞思迈（RMD）', 'us:GM': '通用汽车（GM）', 'us:NVDA': '英伟达（NVDA）', 'us:ADBE': 'Adobe（ADBE）', 'us:HBAN': '亨廷顿银行（HBAN）', 'us:MTB': '美国制商银行（MTB）',
   'hk:00762': '中国联通（00762）', 'hk:02688': '新奥能源（02688）', 'hk:01044': '恒安国际（01044）', 'hk:00868': '信义玻璃（00868）', 'hk:09988': '阿里巴巴（09988）', 'hk:09999': '网易（09999）', 'hk:01109': '华润置地（01109）', 'hk:00688': '中国海外发展（00688）', 'hk:01928': '金沙中国（01928）', 'hk:02196': '复星医药（02196）', 'hk:01385': '上海复旦（01385）', 'adr:BABA': '阿里巴巴美股（BABA）', 'adr:NTES': '网易美股（NTES）',
   'cn:002415': '海康威视（002415）', 'cn:002130': '沃尔核材（002130）', 'cn:002602': '世纪华通（002602）', 'cn:603444': '吉比特（603444）', 'cn:600132': '重庆啤酒（600132）', 'cn:603605': '珀莱雅（603605）', 'cn:688278': '特宝生物（688278）', 'cn:688578': '艾力斯（688578）', 'cn:600299': '安迪苏（600299）', 'adr:GSK': '葛兰素史克（GSK）', 'adr:INFY': '印孚瑟斯（INFY）', 'adr:TAL': '好未来（TAL）', 'adr:GRAB': 'Grab（GRAB）',
-  'cn:300750': '宁德时代（300750）', 'cn:601899': '紫金矿业（601899）', 'cn:300308': '中际旭创（300308）', 'cn:603993': '洛阳钼业（603993）', 'cn:300502': '新易盛（300502）', 'cn:601600': '中国铝业（601600）', 'cn:600362': '江西铜业（600362）', 'cn:600489': '中金黄金（600489）', 'cn:002648': '卫星化学（002648）', 'cn:002001': '新和成（002001）', 'cn:600522': '中天科技（600522）', 'cn:000807': '云铝股份（000807）', 'cn:600741': '华域汽车（600741）' }
+  'cn:300750': '宁德时代（300750）', 'cn:601899': '紫金矿业（601899）', 'cn:300308': '中际旭创（300308）', 'cn:603993': '洛阳钼业（603993）', 'cn:300502': '新易盛（300502）', 'cn:601600': '中国铝业（601600）', 'cn:600362': '江西铜业（600362）', 'cn:600489': '中金黄金（600489）', 'cn:002648': '卫星化学（002648）', 'cn:002001': '新和成（002001）', 'cn:600522': '中天科技（600522）', 'cn:000807': '云铝股份（000807）', 'cn:600741': '华域汽车（600741）',
+  'hk:00700': '腾讯控股（00700）', 'adr:PDD': '拼多多（PDD）', 'us:UBER': '优步（UBER）', 'hk:00883': '中国海洋石油（00883）', 'adr:PBR': '巴西石油（PBR）', 'us:NEM': '纽蒙特（NEM）', 'adr:SKHY': 'SK 海力士（SKHY）', 'us:SNDK': '闪迪（SNDK）', 'us:AMAT': '应用材料（AMAT）', 'us:LRCX': '泛林（LRCX）', 'us:BAC': '美国银行（BAC）', 'us:COF': '第一资本（COF）', 'adr:SNY': '赛诺菲（SNY）', 'hk:02899': '紫金矿业港股（02899）', 'hk:03750': '宁德时代港股（03750）', 'hk:03993': '洛阳钼业港股（03993）', 'hk:02600': '中国铝业港股（02600）' }
 const snapshot = JSON.parse(readFileSync('src/data/companyMarketSnapshot.json', 'utf8'))
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const id = key => key.replace(':', '-')
@@ -20,7 +22,7 @@ const unit = s => (s.key.startsWith('hk:') ? '港元' : s.key.startsWith('cn:') 
 const row = s => {
   const price = snapshot[s.key].price, [a, b, c] = priceStudy(s).values
   const room = price > a && price < b ? `往上 ${((b / price - 1) * 100).toFixed(1)}%，往下 ${((1 - a / price) * 100).toFixed(1)}%，${((b - price) / (price - a)).toFixed(2)}:1` : '现价已经高于基准价'
-  return `<tr><td><a href="#${id(s.key)}">${nameOf[s.key]}</a></td><td>${price}${s.key.startsWith('adr:') ? ' 美元' : ''}</td><td>${a}</td><td>${b}</td><td>${c}</td><td>${room}</td><td>${((b + 2 * a) / 3).toFixed(2)}</td></tr>`
+  return `<tr><td><a href="#${id(s.key)}">${nameOf[s.key]}</a></td><td>${price}${s.key.startsWith('adr:') || s.report === BIG_REPORT ? ` ${unit(s)}` : ''}</td><td>${a}</td><td>${b}</td><td>${c}</td><td>${room}</td><td>${((b + 2 * a) / 3).toFixed(2)}</td></tr>`
 }
 const article = s => {
   const v = priceStudy(s).values
@@ -78,7 +80,12 @@ write({
 })
 write({
   out: CN_BIG_REPORT, rows: cnBigRows, title: '十三家 A 股龙头最新财报复核', h1: '十三家 A 股龙头最新财报复核', unitName: '人民币元',
-  lead: '市值 500 亿元以上、按 10 月旧估价显得便宜的 A 股公司，一共就这十三家。用最新财报重算以后，没有一家够便宜，但有三家已经不远：紫金矿业要跌到约 23.7 元（现在 24.86 元），中际旭创约 354 元（现在 375.83 元），宁德时代约 193 元（现在 209.72 元）。到了这个价，往上的空间才是往下的两倍。另外十家先不看：市盈率低，多半是因为铜、铝、金、光纤、油价这一年涨得太高，价格一回落，利润就会变少。',
+  lead: '市值 500 亿元以上、按 10 月旧估价显得便宜的 A 股公司，一共就这十三家。用最新财报重算以后，没有一家够便宜，但有两家已经不远：中际旭创要跌到约 354 元（现在 375.83 元），宁德时代约 193 元（现在 209.72 元）。紫金矿业同一天重算过一次，要跌到约 20.1 元（现在 24.86 元）。到了这个价，往上的空间才是往下的两倍。其余十家先不看：市盈率低，多半是因为铜、铝、金、光纤、油价这一年涨得太高，价格一回落，利润就会变少。',
   basis: '财务数字来自巨潮资讯的公告原件，收入和利润逐家用原件核对过；股价倍数用年底收盘价除以当年每股盈利推算。A 股三季报都没有审计。',
+})
+write({
+  out: BIG_REPORT, rows: bigRows, title: '十三家大公司与四家港股最新财报复核', h1: '十三家大公司、四家 A 股龙头的港股，最新财报复核', unitName: '港股为港元，其余为美元',
+  lead: '市值 800 亿美元以上、按旧估价显得便宜的大公司，一共十三家。用最新财报重算以后，没有一家够便宜。离得最近的是四家：腾讯要跌到约 327 港元（现在 360.6），美国银行约 42 美元（现在 46.89），优步约 54 美元（现在 61.22），拼多多约 79 美元（现在 89.88）。到了这个价，往上的空间才是往下的两倍。存储芯片、造芯片机器、石油和黄金那几家，市盈率低是因为正赶上价格最高的时候。另外四家是 A 股龙头的港股：紫金矿业港股比 A 股便宜，宁德时代港股比 A 股贵约 24%。',
+  basis: '财务数字来自公司公告和监管文件，关键数字回原件抽查过。腾讯和紫金矿业离门槛近，另请人反着查过一遍，两家都因此调低了估价。',
 })
 console.log('ok')

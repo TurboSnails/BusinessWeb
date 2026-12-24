@@ -21,6 +21,7 @@ const REVIEWED: Record<string, string> = {
   BABA: 'research/hk-refresh-2026-12-24/index.html#adr-BABA',
   NTES: 'research/hk-refresh-2026-12-24/index.html#adr-NTES',
   ...Object.fromEntries(['GSK', 'INFY', 'TAL', 'GRAB'].map(code => [code, `research/cn-adr-refresh-2026-12-24/index.html#adr-${code}`])),
+  ...Object.fromEntries(['PDD', 'PBR', 'SKHY', 'SNY'].map(code => [code, `research/big-caps-refresh-2026-12-24/index.html#adr-${code}`])),
 }
 
 describe('非标普全部分类的原件复核与运行时覆盖', () => {
@@ -31,10 +32,10 @@ describe('非标普全部分类的原件复核与运行时覆盖', () => {
     expect(audit.categories).toEqual({ 海外龙头: 30, 中概: 21, 新兴市场平台: 13, '新上市/热门': 2 })
     for (const row of audit.companies) {
       const company = find(row.code)
-      // 这七家已按最新财报复核：10-07 的结论与情景移入存档行，旧报告文件仍保留
+      // 这几家已按最新财报复核：10-07 的结论与情景移入存档行，旧报告文件仍保留
       const reviewed = REVIEWED[row.code]
-      // PDD 只按三季报换了数字和结论（financialOverrides.ts），情景与报告不变，旧结论同样在存档行
-      expect(reviewed || row.code === 'PDD' ? metric(row.code, '上轮结论存档') : company.headline).toContain(row.judgment)
+      // PDD 先按三季报换过一次结论（financialOverrides.ts），再在 12-24 复核：10-07 的结论在「更早结论」行
+      expect(row.code === 'PDD' ? company.metrics.find(([k]) => k.startsWith('上轮存档·更早结论'))?.[1] : reviewed ? metric(row.code, '上轮结论存档') : company.headline, row.code).toContain(row.judgment)
       if (reviewed) expect(metric(row.code, '上轮情景假设存档')).toMatch(/悲观.*基准.*乐观/)
       expect(company.scenarios).toHaveLength(3)
       // 估值初稿覆盖层给出数字情景价的公司有条件研究门槛（带「不是已认证买入区」声明）；其余仍为 [MISSING]

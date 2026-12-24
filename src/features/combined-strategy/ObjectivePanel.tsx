@@ -1,5 +1,6 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
+import PlainFold from '../../components/PlainFold'
 import { OBJECTIVE, findCandidate } from '../strategy-lab/data/objective-rescore'
 import { MONTHLY_GAP_PP } from './decision'
 
@@ -13,8 +14,8 @@ export default function ObjectivePanel(): JSX.Element {
   const guard = OBJECTIVE.guardrailPp
 
   return (
-    <section className="cs-objective" id="cs-objective" aria-labelledby="cs-objective-title" data-testid="cs-objective">
-      <h2 id="cs-objective-title">怎么算一条好规则：多赚的要比多跌的多</h2>
+    <PlainFold id="cs-objective" className="cs-objective" testId="cs-objective" title="怎么算一条好规则"
+      plain="多赚的要比多跌的多，每年也不能少赚太多。现在这条规则刚好及格。">
       <ol className="cs-objective__rule" data-testid="cs-objective-rule">
         <li>和「什么都不做，一直拿着」比：美股比标普 500，A 股、港股比当地指数。</li>
         <li>每年多赚的，要比最惨时多跌的更多。跌得少也算好处。</li>
@@ -29,6 +30,6 @@ export default function ObjectivePanel(): JSX.Element {
         做过的研究都按这个标准重算过（{OBJECTIVE.ledger}，{OBJECTIVE.asOf}）。每项成绩见
         <Link to="/invest/strategy-lab?tab=all">研究中</Link>，当初通过事先检验的见<Link to="/invest/verified">通过检验</Link>。
       </p>
-    </section>
+    </PlainFold>
   )
 }

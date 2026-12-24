@@ -1,5 +1,6 @@
 import { SINGLE_RULE_NOTE } from './labels'
 import React, { useState } from 'react'
+import PlainFold from '../../components/PlainFold'
 import CapComparisonTable from '../macro-posture/composite/CapComparisonTable'
 import { CAGR_GUARD_PP, CAP_ROWS, SPX_HOLD, WORST_DRAWDOWN, pct1, worstDrawdownText } from '../macro-posture/composite/capComparison'
 import CaliberTable from './CaliberTable'
@@ -54,8 +55,8 @@ export default function EvidencePanel({ data }: { data: CombinedStrategyFile }):
   const dsr = V22_RELIABILITY.dsr
 
   return (
-    <section className="cs-evidence" id="cs-evidence" aria-labelledby="cs-evidence-title" data-testid="cs-evidence">
-      <h2 id="cs-evidence-title">靠不靠得住</h2>
+    <PlainFold id="cs-evidence" className="cs-evidence" testId="cs-evidence" title="靠不靠得住"
+      plain={`过去五十多年里，最惨时跌 ${pct1(Math.abs(WORST_DRAWDOWN.maxDd))}，一直拿着标普要跌 ${pct1(Math.abs(SPX_HOLD.maxDd))}；代价是每年少赚一点。`}>
       <p className="cs-lead" data-testid="cs-evidence-summary">
         拿 1973 年以来的历史算：照这条规则做，最惨时跌 {pct1(Math.abs(WORST_DRAWDOWN.maxDd))}；一直拿着标普，最惨时跌 {pct1(Math.abs(SPX_HOLD.maxDd))}。
         每年赚得比标普少一点。这个结论的可信度：{V22_RELIABILITY.rating}。
@@ -98,6 +99,6 @@ export default function EvidencePanel({ data }: { data: CombinedStrategyFile }):
         <summary>跌多深有几种算法（按天、按周、按月）</summary>
         <CaliberTable data={data} />
       </details>
-    </section>
+    </PlainFold>
   )
 }

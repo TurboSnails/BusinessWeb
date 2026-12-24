@@ -118,6 +118,28 @@ export function groupDays(items: MacroItem[], filter: MacroFilter, today: string
   }))
 }
 
+/** 近十天先展开，其余收进折叠块；十天内一项都没有时，至少展开最近的一天 */
+export function splitNear<T extends { day: string }>(days: T[], today: string, within = 10): { near: T[]; far: T[] } {
+  const away = (d: string): number => Math.abs(Date.parse(`${d}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) / 86_400_000
+  const cut = Math.max(1, days.filter(d => away(d.day) <= within).length)
+  return { near: days.slice(0, cut), far: days.slice(cut) }
+}
+
+/** 还没公布的里面星级最高的几件，按时间排；同星级先到的先列 */
+export function topAhead(items: MacroItem[], today: string, limit = 3): MacroItem[] {
+  return items
+    .filter(item => item.day >= today && !item.actual && isKey(item))
+    .sort((a, b) => b.importance - a.importance || a.at.localeCompare(b.at))
+    .slice(0, limit)
+    .sort((a, b) => a.at.localeCompare(b.at))
+}
+
+/** 卡片里的一句话：日期已经单独写了，去掉标题里重复的日期和国名 */
+export function aheadLine(item: MacroItem): string {
+  const title = item.title.replace(/^\d{1,2}月\d{1,2}日[：:]\s*/, '')
+  return title.startsWith(item.country) ? title : `${item.country}：${title}`
+}
+
 function numeric(value: string | null): number | null {
   if (!value) return null
   const n = Number(value.replace(/[,%\s]/g, ''))
