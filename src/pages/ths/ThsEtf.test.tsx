@@ -37,6 +37,18 @@ describe('同花顺 · ETF资金页', () => {
     expect(screen.getByText(/没有给出「预计被动资金净买入」/)).toBeTruthy()
     expect(screen.getByRole('link', { name: '国家队持仓' }).getAttribute('href')).toBe('/invest/national-team')
   })
+  it('顶部卡片说清钱进还是出；缺数时不写成 0；加载失败时不出结论', async () => {
+    stub(etfFixture()); renderPage()
+    expect((await screen.findByTestId('ths-etf-summary')).textContent).toContain('钱净进来 52.00 亿元')
+    cleanup()
+    const x = etfFixture(); x.broad.total.flow1 = null
+    stub(x); renderPage()
+    expect((await screen.findByTestId('ths-etf-summary')).textContent).toContain('11 月 17 日的资金数还算不出来')
+    cleanup()
+    stub(null); renderPage()
+    await screen.findByRole('alert')
+    expect(screen.queryByTestId('ths-etf-summary')).toBeNull()
+  })
   it('深交所缺席：给出说明、仅沪市合计，并标注行情推断日期', async () => {
     const x = etfFixture()
     x.broad.total = { flow1: null, flow5: null, flow20: null, scale: null }

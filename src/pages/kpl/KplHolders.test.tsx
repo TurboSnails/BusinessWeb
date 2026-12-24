@@ -99,6 +99,25 @@ describe('开盘啦 · 持仓两融页', () => {
     expect(within(screen.getByRole('group', { name: '基金持仓视图' })).getByText('减持').closest('button')?.getAttribute('aria-pressed')).toBe('true')
   })
 
+  it('大白话卡片：有数据说净还了多少；没数据说还没有；加载失败不给结论', async () => {
+    stub(holdersFixture())
+    renderPage()
+    const card = await screen.findByTestId('hd-verdict')
+    expect(card.textContent).toContain('融资（借钱买股票）整体在还钱，净还 240.00 亿元')
+    expect(card.textContent).toContain('不是买入信号')
+    expect(document.querySelector('#hd-margin details')?.hasAttribute('open')).toBe(true)
+    expect(document.querySelector('#hd-investors details')?.hasAttribute('open')).toBe(false)
+    cleanup()
+    stub({ ...holdersFixture(), margin: null })
+    renderPage()
+    expect((await screen.findByTestId('hd-verdict')).textContent).toContain('还没有借钱买股的数据')
+    cleanup()
+    stub({}, false)
+    renderPage()
+    await screen.findByRole('alert')
+    expect(screen.queryByTestId('hd-verdict')).toBeNull()
+  })
+
   it('页面与组件没有内联样式和写死的颜色', () => {
     const src = fs.readFileSync(path.resolve(__dirname, 'KplHolders.tsx'), 'utf8')
     expect(src).not.toMatch(/style=\{\{/)

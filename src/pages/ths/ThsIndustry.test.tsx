@@ -37,6 +37,18 @@ describe('同花顺 · 行业景气页', () => {
     expect(screen.getByText(/同花顺「AI 景气度分」/)).toBeTruthy()
     expect(document.body.textContent).not.toMatch(/建议买入|建议卖出|胜率/)
   })
+  it('顶部卡片按得分说最高的行业；没有分数和加载失败时不乱下结论', async () => {
+    stub(industryFixture()); renderPage()
+    expect((await screen.findByTestId('ths-industry-summary')).textContent).toContain('行业打分最高的是半导体')
+    cleanup()
+    const x = industryFixture(); x.industry.rows.forEach(r => { r.score = null })
+    stub(x); renderPage()
+    expect((await screen.findByTestId('ths-industry-summary')).textContent).toContain('行业分数这次算不出来')
+    cleanup()
+    stub(null); renderPage()
+    await screen.findByRole('alert')
+    expect(screen.queryByTestId('ths-industry-summary')).toBeNull()
+  })
   it.each([null, '<!doctype html><html></html>', { version: 1 }])('空文件或 200 HTML 回退显示 LoadError (%j)', async body => {
     stub(body); renderPage()
     expect((await screen.findByRole('alert')).textContent).toContain('数据暂时取不到')

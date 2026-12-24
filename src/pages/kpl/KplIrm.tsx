@@ -2,7 +2,13 @@
 // 每日已回复问答（深交所互动易 + 上证 e 互动）、关键词规则分类、热门公司与当日行情、关键词热度、近 7 天检索，近 30 日问询函 / 监管函。
 // 数据：public/data/kpl-irm.json（索引）+ public/data/kpl-irm-<星期>.json（某一回复日明细），scripts/kpl-irm.mjs 盘后生成。不是买卖建议。
 import React, { useEffect, useMemo, useState } from 'react'
-import { Callout, Card, EmptyState, LoadError, Page, PageDataFreshness, Segmented, TableWrap } from '../../components/ui'
+import { Link } from 'react-router-dom'
+import { Callout, EmptyState, LoadError, Page, PageDataFreshness, Segmented, TableWrap } from '../../components/ui'
+import PlainCard, { type PlainRow } from '../../components/PlainCard'
+import { openFold } from '../../components/PlainFold'
+import MoodFold from '../../features/market-mood/MoodFold'
+import Short from '../../features/kpl-event-plain/Short'
+import { cnDay } from '../../features/kpl-event-plain/text'
 import { PageTitle } from '../../components/ui/PageTabs'
 import KplTabs, { KPL_DISCLAIMER } from '../../features/market-mood/KplTabs'
 import MoodChart from '../../features/market-mood/MoodChart'
@@ -15,6 +21,7 @@ import { isMissingDataError, loadDataJson } from '../../utils/dataJson'
 import '../../styles/market-mood.css'
 import '../../styles/kpl-daban.css'
 import '../../styles/kpl-irm.css'
+import '../../styles/kpl-event-plain.css'
 
 type Load<T> = { state: 'loading' } | { state: 'missing' } | { state: 'error'; message: string } | { state: 'ok'; data: T }
 
@@ -94,7 +101,7 @@ function Hot({ d, s }: { d: Data; s: DaySummary }): JSX.Element {
   ]
   return (
     <>
-      <StockTable label="热门公司列表" rows={s.hot} cols={cols} initial={{ key: 'n', dir: 'desc' }} empty="当天没有问答" />
+      <Short key={s.date} total={s.hot.length} unit="家"><StockTable label="热门公司列表" rows={s.hot} cols={cols} initial={{ key: 'n', dir: 'desc' }} empty="当天没有问答" /></Short>
       {!s.quoteDay && <p className="mm-method">回复日不是交易日，没有当日涨跌。</p>}
       <p className="mm-method">{METHOD.hot}</p>
     </>
@@ -123,12 +130,13 @@ function Keywords({ d, s, onPick }: { d: Data; s: DaySummary; onPick: (kw: strin
 
 /* ---------- 问答检索 ---------- */
 const PAGE = 30
+const FIRST = 5
 function QaList({ d, s, query, setQuery }: { d: Data; s: DaySummary; query: string; setQuery: (q: string) => void }): JSX.Element {
   const load = useJson<IrmDay>(s.file, body => asIrmDay(body, s.date))
   const [cat, setCat] = useState<'all' | CatId>('all')
   const [plat, setPlat] = useState<'all' | Platform>('all')
-  const [limit, setLimit] = useState(PAGE)
-  useEffect(() => { setLimit(PAGE) }, [s.date, cat, plat, query])
+  const [limit, setLimit] = useState(FIRST)
+  useEffect(() => { setLimit(FIRST) }, [s.date, cat, plat, query])
   const filtered = useMemo(() => {
     const items = load.state === 'ok' ? load.data.items : []
     const k = query.trim()
@@ -169,7 +177,7 @@ function QaList({ d, s, query, setQuery }: { d: Data; s: DaySummary; query: stri
           )
         })}
       </ul>
-      {filtered.length > limit && <button type="button" className="ir-more" onClick={() => setLimit(l => l + PAGE)}>再显示 {Math.min(PAGE, filtered.length - limit)} 条</button>}
+      {filtered.length > limit && <button type="button" className="ir-more" onClick={() => setLimit(l => l + PAGE)}>再看 {Math.min(PAGE, filtered.length - limit)} 条</button>}
     </>
   )
 }
@@ -178,14 +186,15 @@ function QaList({ d, s, query, setQuery }: { d: Data; s: DaySummary; query: stri
 function Letters({ d }: { d: Data }): JSX.Element {
   const [g, setG] = useState<string>('all')
   const L = d.letters
-  if (!L) return <Card title="问询函 / 监管函" as="section" className="mm-card"><p className="mm-empty">函件数据暂不可用。</p></Card>
+  const title = '交易所发给公司的函（问询、监管、处分）'
+  if (!L) return <MoodFold id="ir-letters" title={title} plain="这次没取到函件。"><p className="mm-empty">函件数据暂不可用。</p></MoodFold>
   const groups = Object.keys(LETTER_GROUP_LABEL)
   const rows = L.items.filter(x => g === 'all' || x.group === g)
   return (
-    <Card title="问询函 / 监管函" as="section" className="mm-card" description={`${L.from} 至 ${L.to}，两所共 ${L.items.length} 份。`}>
+    <MoodFold id="ir-letters" title={title} plain={`${cnDay(L.from)}到${cnDay(L.to)}两个交易所一共 ${L.items.length} 份。`} description={`问询函 / 监管函：${L.from} 至 ${L.to}，两所共 ${L.items.length} 份。`}>
       <Segmented items={[{ id: 'all', label: `全部 ${L.items.length}` }, ...groups.map(id => ({ id, label: `${LETTER_GROUP_LABEL[id]} ${L.counts[id] ?? 0}` }))]} value={g} onChange={setG} label="函件类型" />
       {rows.length ? (
-        <TableWrap label="函件列表">
+        <Short key={g} total={rows.length} unit="份"><TableWrap label="函件列表">
           <table className="ui-table kd-table ir-letters">
             <thead><tr><th scope="col">日期</th><th scope="col">公司</th><th scope="col">交易所</th><th scope="col">类型</th><th scope="col">标题</th></tr></thead>
             <tbody>
@@ -200,11 +209,11 @@ function Letters({ d }: { d: Data }): JSX.Element {
               ))}
             </tbody>
           </table>
-        </TableWrap>
+        </TableWrap></Short>
       ) : <p className="mm-empty">这段时间没有该类函件。</p>}
       {L.errors.length > 0 && <p className="mm-method">部分来源本次抓取失败（{L.errors.join('、')}），沿用上一次的结果。</p>}
       <p className="mm-method">{METHOD.letters}</p>
-    </Card>
+    </MoodFold>
   )
 }
 
@@ -228,6 +237,26 @@ function Rules({ d }: { d: Data }): JSX.Element {
   )
 }
 
+/* ---------- 最上面的大白话 ---------- */
+function Verdict({ d }: { d: Data }): JSX.Element {
+  const s = d.days[0]
+  const link = (id: string, text: string): React.ReactNode => <Link to={{ hash: `#${id}` }}>{text}</Link>
+  const hot = s.hot[0], kw = s.keywords[0], L = d.letters
+  const rows: PlainRow[] = [
+    { id: 'clarify', label: link('ir-qa', '公司出来否认或澄清'), word: `${s.cats.clarify ?? 0} 条`, tone: 'mid' },
+    { id: 'risk', label: link('ir-qa', '公司提醒有风险'), word: `${s.cats.risk ?? 0} 条`, tone: 'mid' },
+    ...(hot ? [{ id: 'hot', label: link('ir-hot', '回答最多的公司'), word: `${hot.name}（${hot.n} 条）`, tone: 'mid' } as PlainRow] : []),
+    ...(kw ? [{ id: 'kw', label: link('ir-keywords', '问得最多的话题'), word: kw.kw, tone: 'mid' } as PlainRow] : []),
+    { id: 'letters', label: link('ir-letters', '近一个月交易所发函'), word: L ? `${L.items.length} 份` : '没取到', tone: L ? 'mid' : 'missing' },
+  ]
+  return (
+    <PlainCard testId="ir-verdict" rows={rows}
+      title={s.total ? `${cnDay(s.date)}：${s.companies} 家公司回复了股民 ${s.total} 个问题` : `${cnDay(s.date)}：还没有公司回复`}
+      action="想追某个传闻前，先在下面的问答里搜公司名，看它有没有出来否认。这些问答只用来避坑，不是买入信号。"
+      note="分类是按关键词自动分的，可能分错，要点开看原话。" />
+  )
+}
+
 export default function KplIrm(): JSX.Element {
   const load = useJson<Data>('kpl-irm.json', asKplIrm)
   return (
@@ -236,6 +265,7 @@ export default function KplIrm(): JSX.Element {
       <KplTabs />
       <p className="mm-disclaimer">{KPL_DISCLAIMER}</p>
       {load.state === 'loading' && <p className="mm-empty">加载中…</p>}
+      {load.state === 'missing' && <PlainCard testId="ir-verdict" tone="missing" title="还没有今天的数据" action="收盘后再来看。" rows={[]} />}
       {load.state === 'missing' && <EmptyState title="互动问答数据尚未生成">收盘后首次运行数据脚本，这里就会显示当日互动易 / e 互动问答、热门公司和问询函。</EmptyState>}
       {load.state === 'error' && (
         <LoadError reason="互动问答这份读数现在拿不到。" detail={load.message} onRetry={load.retry} />
@@ -249,39 +279,50 @@ function IrmBody({ d }: { d: Data }): JSX.Element {
   const [date, setDate] = useState(d.days[0].date)
   const [query, setQuery] = useState('')
   const s = d.days.find(x => x.date === date) ?? d.days[0]
-  const pick = (kw: string): void => { setQuery(kw); document.getElementById('ir-qa')?.scrollIntoView?.({ behavior: 'smooth', block: 'start' }) }
+  const pick = (kw: string): void => { setQuery(kw); openFold('ir-qa'); document.getElementById('ir-qa')?.scrollIntoView?.({ behavior: 'smooth', block: 'start' }) }
   return (
     <>
       <PageDataFreshness checkedAt={d.generatedAt} dataDates={[d.asOf]} note="收盘后更新" />
-      <Card title="每日互动问答" as="section" className="mm-card" description="按公司回复日期归档；可切换最近 7 天。">
-        <Segmented items={d.days.map(x => ({ id: x.date, label: `${md(x.date)} · ${x.total}` }))} value={s.date} onChange={setDate} label="回复日期" />
-        <Overview d={d} s={s} />
-        {d.history.length > 1 && (
-          <div className="ir-trend">
-            <MoodChart points={d.history.map(h => ({ date: h.date, value: h.total }))} label="每日已回复问答条数" format={v => v.toFixed(0)} kind="bar" zeroBase />
-            <p className="mm-method">每日已回复问答条数（两所合计），从本页开始采集之日起累积。</p>
-          </div>
-        )}
-      </Card>
-      <Card title="热门公司" as="section" className="mm-card" description={`${s.date} 回复条数最多的公司。`}>
-        <Hot d={d} s={s} />
-      </Card>
-      <Card title="关键词热度" as="section" className="mm-card">
-        <Keywords d={d} s={s} onPick={pick} />
-      </Card>
-      <Card id="ir-qa" title="问答明细" as="section" className="mm-card" description={`${s.date} 的已回复问答，可按关键词、平台、分类筛选。`}>
-        <QaList d={d} s={s} query={query} setQuery={setQuery} />
-      </Card>
-      <Letters d={d} />
-      <Card title="分类规则" as="section" className="mm-card">
-        <Rules d={d} />
-      </Card>
-      <Callout title="口径与来源">
-        <p>{d.note}</p>
-        <p>{METHOD.qa}</p>
-        <p>{METHOD.skipped}</p>
-        <p>来源：{d.sources.map((x, i) => <React.Fragment key={x.id}>{i ? '、' : ''}<a href={x.url} target="_blank" rel="noreferrer">{x.label}</a></React.Fragment>)}。</p>
-      </Callout>
+      <Verdict d={d} />
+      <div className="kep-stack">
+        <MoodFold id="ir-overview" title="股民都在问什么"
+          plain={`${cnDay(s.date)}共 ${s.total} 条回复，深交所 ${s.sz} 条、上交所 ${s.sh} 条。可以换日期看。`}
+          description="每日互动问答：按公司回复日期归档；可切换最近 7 天。">
+          <Segmented items={d.days.map(x => ({ id: x.date, label: `${md(x.date)} · ${x.total}` }))} value={s.date} onChange={setDate} label="回复日期" />
+          <Overview d={d} s={s} />
+          {d.history.length > 1 && (
+            <div className="ir-trend">
+              <MoodChart points={d.history.map(h => ({ date: h.date, value: h.total }))} label="每日已回复问答条数" format={v => v.toFixed(0)} kind="bar" zeroBase />
+              <p className="mm-method">每日已回复问答条数（两所合计），从本页开始采集之日起累积。</p>
+            </div>
+          )}
+        </MoodFold>
+        <MoodFold id="ir-hot" title="回答问题最多的公司" defaultOpen
+          plain={s.hot[0] ? `最多的是${s.hot[0].name}，回了 ${s.hot[0].n} 条。回得多不代表股价会涨。` : '当天没有问答。'}
+          description={`热门公司：${s.date} 回复条数最多的公司。`}>
+          <Hot d={d} s={s} />
+        </MoodFold>
+        <MoodFold id="ir-keywords" title="问得最多的话题"
+          plain={s.keywords[0] ? `提到最多的是“${s.keywords[0].kw}”，${s.keywords[0].n} 次。` : '当天提问里没有命中话题词。'}>
+          <Keywords d={d} s={s} onPick={pick} />
+        </MoodFold>
+        <MoodFold id="ir-qa" title="一条条看问和答" plain={`可以按公司名或关键词搜，看公司原话。`}
+          description={`问答明细：${s.date} 的已回复问答，可按关键词、平台、分类筛选。`}>
+          <QaList d={d} s={s} query={query} setQuery={setQuery} />
+        </MoodFold>
+        <Letters d={d} />
+        <MoodFold id="ir-rules" title="问答是怎么分类的" plain={`按关键词自动分成 ${d.rules.cats.length} 类，不代表判断。`}>
+          <Rules d={d} />
+        </MoodFold>
+        <MoodFold id="ir-about" title="数据从哪里来" plain={`数据截至 ${cnDay(d.asOf)}，来自两个交易所的问答平台等。`}>
+          <Callout title="口径与来源">
+            <p>{d.note}</p>
+            <p>{METHOD.qa}</p>
+            <p>{METHOD.skipped}</p>
+            <p>来源：{d.sources.map((x, i) => <React.Fragment key={x.id}>{i ? '、' : ''}<a href={x.url} target="_blank" rel="noreferrer">{x.label}</a></React.Fragment>)}。</p>
+          </Callout>
+        </MoodFold>
+      </div>
     </>
   )
 }

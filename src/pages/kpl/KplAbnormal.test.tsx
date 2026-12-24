@@ -153,6 +153,31 @@ describe('开盘啦 · 异动监管页', () => {
   })
 })
 
+describe('开盘啦 · 异动监管页 · 大白话', () => {
+  it('有数据：第一屏说清哪几类先别碰、各有几只、名单在哪', async () => {
+    stub(abnormalFixture())
+    renderPage()
+    const card = await screen.findByTestId('ab-verdict')
+    const f = abnormalFixture()
+    expect(card.textContent).toContain('先别碰')
+    expect(card.textContent).toContain(`再走一步就严重${f.severeWatch.length} 只`)
+    expect(card.textContent).toContain('不是买入信号')
+    expect(within(card).getByRole('link', { name: '已经严重异动' }).getAttribute('href')).toBe('/market-mood/abnormal#ab-avoid')
+    expect(document.querySelector('#ab-avoid details')?.hasAttribute('open')).toBe(true)
+    expect(document.querySelector('#ab-triggered details')?.hasAttribute('open')).toBe(false)
+  })
+  it('没数据说还没有；加载失败不给结论', async () => {
+    stub(null, 404)
+    renderPage()
+    expect((await screen.findByTestId('ab-verdict')).textContent).toContain('还没有今天的数据')
+    cleanup()
+    stub({ version: 2 })
+    renderPage()
+    expect(await screen.findByText('数据文件格式不对')).toBeTruthy()
+    expect(screen.queryByTestId('ab-verdict')).toBeNull()
+  })
+})
+
 describe('数据模型', () => {
   it('次要部分缺失按空处理；关键字段缺失返回 null', () => {
     const f = abnormalFixture() as Record<string, unknown>

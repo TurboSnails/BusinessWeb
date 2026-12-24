@@ -3,13 +3,16 @@
 // 数据：public/data/kpl-daban.json（scripts/kpl-daban.mjs 收盘后生成）。盘后统计，不是买卖建议。
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Callout, Card, EmptyState, LoadError, Page, PageDataFreshness, Segmented } from '../../components/ui'
+import { EmptyState, LoadError, Page, PageDataFreshness, Segmented } from '../../components/ui'
 import { PageTitle } from '../../components/ui/PageTabs'
 import KplTabs, { KPL_DISCLAIMER } from '../../features/market-mood/KplTabs'
 import MoodChart from '../../features/market-mood/MoodChart'
 import { asKplDaban, METHOD, type Topics, type AuctionRow, type DtRow, type HistoryDay, type KplDaban as Data, type NewRow, type TouchedRow, type ZbRow, type ZtRow } from '../../features/kpl-daban/model'
 import StockTable, { money, num, pct, streakLabel, tone, type Col } from '../../features/kpl-daban/StockTable'
 import HistorySearch from '../../features/kpl-daban/HistorySearch'
+import PlainCard from '../../components/PlainCard'
+import MoodFold from '../../features/market-mood/MoodFold'
+import { dayLabel, Method, NoDataCard } from '../../features/kpl-board/plain'
 import { isMissingDataError, loadDataJson } from '../../utils/dataJson'
 import '../../styles/market-mood.css'
 import '../../styles/kpl-daban.css'
@@ -154,25 +157,36 @@ const VIEWS = [
 ] as const
 type View = (typeof VIEWS)[number]['id']
 
+const leader = (d: Data): ZtRow | undefined => d.zt.reduce<ZtRow | undefined>((best, r) => ((r.boards ?? 0) > (best?.boards ?? 0) ? r : best), undefined)
+
+/** 并列时写「广东鸿图等 2 只」，不让人以为只有一只 */
+const leaderName = (d: Data, lead: ZtRow): string => {
+  const n = d.zt.filter(r => r.boards === lead.boards).length
+  return n > 1 ? `${lead.name}等 ${n} 只` : lead.name
+}
+
 function Lists({ d }: { d: Data }): JSX.Element {
   const [view, setView] = useState<View>('zt')
   const counts: Record<View, number> = { auction: d.auction.length, zt: d.zt.length, zb: d.zb.length, dt: d.dt.length, new: d.newStocks.length, natural: d.zt.filter(r => r.natural).length, touched: d.touched.length }
   const body: Record<View, [React.ReactNode, string]> = {
-    auction: [<StockTable key="a" label="竞价：昨日涨停股今日开盘" rows={d.auction} cols={AUCTION_COLS} initial={{ key: 'open', dir: 'desc' }} empty="昨日没有涨停股记录" />, METHOD.auction],
-    zt: [<StockTable key="z" label="涨停个股" rows={d.zt} cols={ZT_COLS} initial={{ key: 'boards', dir: 'desc' }} expand={r => topicsView(r.topics)} expandLabel="题材" />, `${METHOD.zt} 点名称旁的「题材」查看公司 F10 题材要点（公司资料，不是当日涨停原因）。`],
-    zb: [<StockTable key="b" label="炸板个股" rows={d.zb} cols={ZB_COLS} initial={{ key: 'first', dir: 'asc' }} />, METHOD.zb],
-    dt: [<StockTable key="d" label="跌停个股" rows={d.dt} cols={DT_COLS} initial={{ key: 'days', dir: 'desc' }} />, METHOD.dt],
-    new: [<StockTable key="n" label="新股" rows={d.newStocks} cols={NEW_COLS} initial={{ key: 'list', dir: 'desc' }} />, METHOD.newStocks],
-    natural: [<StockTable key="r" label="自然涨停个股" rows={d.zt.filter(r => r.natural)} cols={ZT_COLS} initial={{ key: 'first', dir: 'asc' }} />, METHOD.natural],
-    touched: [<StockTable key="t" label="曾跌停个股" rows={d.touched} cols={TOUCHED_COLS} initial={{ key: 'rebound', dir: 'desc' }} />, METHOD.touched],
+    auction: [<StockTable key="a" limit={6} label="竞价：昨日涨停股今日开盘" rows={d.auction} cols={AUCTION_COLS} initial={{ key: 'open', dir: 'desc' }} empty="昨日没有涨停股记录" />, METHOD.auction],
+    zt: [<StockTable key="z" limit={6} label="涨停个股" rows={d.zt} cols={ZT_COLS} initial={{ key: 'boards', dir: 'desc' }} expand={r => topicsView(r.topics)} expandLabel="题材" />, `${METHOD.zt} 点名称旁的「题材」查看公司 F10 题材要点（公司资料，不是当日涨停原因）。`],
+    zb: [<StockTable key="b" limit={6} label="炸板个股" rows={d.zb} cols={ZB_COLS} initial={{ key: 'first', dir: 'asc' }} />, METHOD.zb],
+    dt: [<StockTable key="d" limit={6} label="跌停个股" rows={d.dt} cols={DT_COLS} initial={{ key: 'days', dir: 'desc' }} />, METHOD.dt],
+    new: [<StockTable key="n" limit={6} label="新股" rows={d.newStocks} cols={NEW_COLS} initial={{ key: 'list', dir: 'desc' }} />, METHOD.newStocks],
+    natural: [<StockTable key="r" limit={6} label="自然涨停个股" rows={d.zt.filter(r => r.natural)} cols={ZT_COLS} initial={{ key: 'first', dir: 'asc' }} />, METHOD.natural],
+    touched: [<StockTable key="t" limit={6} label="曾跌停个股" rows={d.touched} cols={TOUCHED_COLS} initial={{ key: 'rebound', dir: 'desc' }} />, METHOD.touched],
   }
+  const lead = leader(d)
   return (
-    <Card title="打板" as="section" className="mm-card">
+    <MoodFold id="kb-daban-list" title="打板名单" defaultOpen plain={lead ? `连着涨停最久的是${leaderName(d, lead)}（${lead.boards} 天）。` : '当天没有涨停股。'} description="炸板是涨停后没封住；曾跌停是跌停后又打开。">
       <Segmented items={VIEWS.map(v => ({ id: v.id, label: `${v.label} ${counts[v.id]}` }))} value={view} onChange={setView} label="打板分类" />
       <div className="kd-list">{body[view][0]}</div>
-      <p className="mm-method">{body[view][1]} 点表头可排序。</p>
-      <p className="mm-method">{METHOD.skipped} <Link to="/market-mood">去市场情绪页</Link></p>
-    </Card>
+      <Method>
+        <p className="mm-method">{body[view][1]} 点表头可排序。</p>
+        <p className="mm-method">{METHOD.skipped} <Link to="/market-mood">去市场情绪页</Link></p>
+      </Method>
+    </MoodFold>
   )
 }
 
@@ -183,12 +197,13 @@ function Genes({ d }: { d: Data }): JSX.Element {
   const full = w.fullFrom
     ? `其中 ${w.fullFrom} 起的 ${w.fullDays} 天有炸板名单和次日表现；此前的日子只有每日复盘归档里的涨停名单，只计入涨停次数与连板率。`
     : '暂无带炸板名单和次日表现的记录。'
+  const often = d.zt.reduce<ZtRow | undefined>((best, r) => ((r.gene?.zt ?? 0) > (best?.gene?.zt ?? 0) ? r : best), undefined)
   return (
-    <Card title="个股溢价基因" as="section" className="mm-card" description={`今日涨停股在历史上的涨停次数与次日表现。${window}。`}>
-      <StockTable label="溢价基因" rows={d.zt} cols={GENE_COLS} initial={{ key: 'zt', dir: 'desc' }} />
+    <MoodFold id="kb-daban-gene" title="个股溢价基因" plain={often?.gene ? `今天涨停的股票里，${often.name}有记录以来涨停次数最多（${often.gene.zt} 次）。` : '当天没有记录。'} description={`今日涨停股在历史上的涨停次数与次日表现。${window}。`}>
+      <StockTable label="溢价基因" rows={d.zt} cols={GENE_COLS} initial={{ key: 'zt', dir: 'desc' }} limit={8} />
       <p className="mm-method">{full}样本少时比率波动很大，括号外是比率，小字是次数或分子 / 分母。</p>
       <p className="mm-method">{METHOD.gene}</p>
-    </Card>
+    </MoodFold>
   )
 }
 
@@ -206,11 +221,11 @@ function Trend({ d }: { d: Data }): JSX.Element {
   const [id, setId] = useState('zt')
   const m = METRICS.find(x => x.id === id) ?? METRICS[0]
   return (
-    <Card title="每日走势" as="section" className="mm-card">
+    <MoodFold id="kb-daban-trend" title="每日走势" plain={`当天涨停 ${d.summary.zt} 家，点开和前些天比。`}>
       <Segmented items={METRICS.map(x => ({ id: x.id, label: x.label }))} value={id} onChange={setId} label="走势指标" />
       <MoodChart points={d.history.map(h => ({ date: h.date, value: m.pick(h), muted: !!h.seeded }))} label={`${m.label}走势`} format={m.format} zeroBase />
       <p className="mm-method">{m.method}</p>
-    </Card>
+    </MoodFold>
   )
 }
 
@@ -222,7 +237,7 @@ export default function KplDaban(): JSX.Element {
       <KplTabs />
       <p className="mm-disclaimer">{KPL_DISCLAIMER}</p>
       {load.state === 'loading' && <p className="mm-empty">加载中…</p>}
-      {load.state === 'missing' && <EmptyState title="打板数据尚未生成">交易日收盘后（北京 15:10 之后）首次运行数据脚本，这里就会显示当日涨停、炸板、跌停等列表。</EmptyState>}
+      {load.state === 'missing' && <><NoDataCard /><EmptyState title="打板数据尚未生成">交易日收盘后（北京 15:10 之后）首次运行数据脚本，这里就会显示当日涨停、炸板、跌停等列表。</EmptyState></>}
       {load.state === 'error' && (
         <LoadError reason="打板数据这份读数现在拿不到。" detail={load.message} onRetry={load.retry} />
       )}
@@ -231,19 +246,41 @@ export default function KplDaban(): JSX.Element {
   )
 }
 
+function DabanPlain({ d }: { d: Data }): JSX.Element {
+  const s = d.summary, lead = leader(d)
+  return (
+    <PlainCard testId="kpl-plain" title={`${dayLabel(d.asOf)} ${s.zt} 家涨停，${s.zb} 家没封住`}
+      action="只看不买。打板（追着买刚涨停的股票）没有检验过能赚钱，别跟。"
+      rows={[
+        { id: 'dt', label: '跌停', word: `${s.dt} 家`, tone: 'mid' },
+        { id: 'seal', label: '碰到涨停封住的', word: s.sealRate == null ? '当天没算出来' : `${num(s.sealRate, 1)}%`, tone: s.sealRate == null ? 'missing' : 'mid' },
+        { id: 'lead', label: '连着涨停最久', word: lead ? `${leaderName(d, lead)}，${lead.boards} 天` : '没有', tone: 'mid' },
+        { id: 'auction', label: '昨天涨停的开盘', word: s.auction.avgOpen == null ? '当天没取到' : `平均 ${pct(s.auction.avgOpen)}`, tone: s.auction.avgOpen == null ? 'missing' : 'mid' },
+      ]} />
+  )
+}
+
 function DabanBody({ d }: { d: Data }): JSX.Element {
+  const s = d.summary
   return (
     <>
       <PageDataFreshness checkedAt={d.generatedAt} dataDates={[d.asOf]} note="收盘后更新" />
-      <Summary d={d} />
+      <DabanPlain d={d} />
+      <div className="mm-folds">
       <Lists d={d} />
+      <MoodFold id="kb-daban-summary" title="几个关键数" plain={`涨停 ${s.zt} 家、炸板 ${s.zb} 家、跌停 ${s.dt} 家。`}>
+        <Summary d={d} />
+      </MoodFold>
       <Genes d={d} />
-      <HistorySearch asOf={d.asOf} />
+      <MoodFold id="kb-daban-history" title="涨停历史检索" plain="输入名字、代码或日期，查它以前哪天涨停过。">
+        <HistorySearch asOf={d.asOf} />
+      </MoodFold>
       <Trend d={d} />
-      <Callout title="口径与来源">
-        <p>{d.note} {METHOD.topics}{d.f10 ? `当日 ${d.zt.length} 只涨停股中 ${d.f10.cached} 只有题材要点。` : ''}</p>
-        <p>来源：{d.sources.map((s, i) => <React.Fragment key={s.id}>{i ? '、' : ''}<a href={s.url} target="_blank" rel="noreferrer">{s.label}</a></React.Fragment>)}。另见 <Link to="/market-mood">市场情绪</Link>、<Link to="/limit-up-analysis">涨停板块</Link>。</p>
-      </Callout>
+      <MoodFold id="kb-daban-method" title="口径与来源" plain="收盘后的公开股池，部分名单的规则是本站自己定的。">
+        <p className="mm-method">{d.note} {METHOD.topics}{d.f10 ? `当日 ${d.zt.length} 只涨停股中 ${d.f10.cached} 只有题材要点。` : ''}</p>
+        <p className="mm-method">来源：{d.sources.map((s, i) => <React.Fragment key={s.id}>{i ? '、' : ''}<a href={s.url} target="_blank" rel="noreferrer">{s.label}</a></React.Fragment>)}。另见 <Link to="/market-mood">市场情绪</Link>、<Link to="/limit-up-analysis">涨停板块</Link>。</p>
+      </MoodFold>
+      </div>
     </>
   )
 }

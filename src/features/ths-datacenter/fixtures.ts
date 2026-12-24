@@ -45,11 +45,11 @@ export const datacenterFixture = () => ({
     subNew: { from: '2025-11-18', to: '2026-11-17', count: 3, valid: 2, brokeCount: 1, brokeRate: 50, medianCum: 37.99, medianFirst: 150, rows: [sub('688001', '近新甲', '2026-11-10', 85.98), sub('300002', '破发乙', '2026-06-01', -10), sub('000003', '停牌丙', '2026-05-06', null, { firstPct: null })] },
   },
   lift: {
-    upcoming: { from: '2026-11-18', to: '2026-12-17', count: 2, cap: 1e8, capMissing: 1, byDate: [{ date: '2026-11-18', count: 2, cap: 1e8, capMissing: 1 }], rows: [lift('600001', '2026-11-18'), lift('600002', '2026-11-18', { close: null, cap: null, ratio: 422.49 })] },
+    upcoming: { from: '2026-11-18', to: '2026-12-17', count: 3, cap: 1e8, capMissing: 2, byDate: [{ date: '2026-11-18', count: 3, cap: 1e8, capMissing: 2 }], rows: [lift('600001', '2026-11-18'), lift('600002', '2026-11-18', { close: null, cap: null, ratio: 422.49, halt: true }), lift('600004', '2026-11-18', { close: null, cap: null })] },
     past: { from: '2026-10-19', to: '2026-11-17', count: 1, d1: { n: 1, mean: 0.26, median: 0.26, up: 1 }, d5: { n: 0, mean: null, median: null, up: 0 }, rows: [lift('600003', '2026-11-17', { tDate: '2026-11-17', d1: 0.26, d5: null })] },
   },
   holders: {
-    from: '2026-10-19', to: '2026-11-17', count: 3, incCount: 2, decCount: 1, incAmount: 1e7, decAmount: -3e7, missing: 1,
+    from: '2026-10-19', to: '2026-11-17', count: 3, incCount: 2, decCount: 1, incAmount: 1e7, decAmount: -3e7, missing: 1, est: { inc: 1.4e7, dec: 3e7, estimated: 1, unpriced: 0 },
     rows: [holder('000001', '增持', 1e7), holder('000002', '减持', -3e7), holder('000003', '增持', null)],
     rank: {
       inc: [{ code: '000001', name: '股东1', inc: 1e7, dec: 0, net: 1e7, netRatio: 0.5, count: 1, known: 1, holders: 1, missing: 0 }],

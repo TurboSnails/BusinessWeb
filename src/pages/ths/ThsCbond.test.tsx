@@ -27,6 +27,19 @@ describe('同花顺 · 可转债页', () => {
     expect(screen.getByText(/与同花顺官方无关/)).toBeTruthy()
   })
 
+  it('顶部卡片：涨跌只数由数据算；没数据写还没有；格式不对不出结论', async () => {
+    const f = cbondFixture()
+    stub(f); renderPage()
+    expect((await screen.findByTestId('ths-cbond-summary')).textContent).toContain(`${f.summary.up} 只涨，${f.summary.down} 只跌`)
+    cleanup()
+    stub(null, 404); renderPage()
+    expect((await screen.findByTestId('ths-cbond-summary')).textContent).toContain('还没有今天的数据')
+    cleanup()
+    stub({ version: 2 }); renderPage()
+    await screen.findByText('数据文件格式不对')
+    expect(screen.queryByTestId('ths-cbond-summary')).toBeNull()
+  })
+
   it('分布切换：价格 / 溢价率 / 涨跌', async () => {
     stub(cbondFixture())
     renderPage()

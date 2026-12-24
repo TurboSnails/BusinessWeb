@@ -184,3 +184,46 @@ describe('题材要点与涨停历史检索', () => {
     expect(asKplDaban(dabanFixture())!.zt[0].topics).toBeNull()
   })
 })
+
+describe('KplDaban 大白话', () => {
+  it('有数据：卡片先说结论和只看不买；细节收在折叠块里，点得开', async () => {
+    stub(dabanFixture())
+    renderPage()
+    const card = await screen.findByTestId('kpl-plain')
+    expect(card.querySelector('h3')!.textContent).toMatch(/家涨停，\d+ 家没封住/)
+    expect(card.textContent).toContain('只看不买')
+    const list = screen.getByRole('region', { name: '涨停个股' })
+    expect(within(list).getAllByRole('row').length).toBeLessThanOrEqual(7)
+    const folds = [...document.querySelectorAll<HTMLDetailsElement>('details.pf-fold')]
+    expect(folds.length).toBeGreaterThan(3)
+    expect(folds.filter(d => d.open).length).toBeLessThanOrEqual(1)
+    for (const d of folds) { expect(d.querySelector('.pf-plain')!.textContent!.length).toBeGreaterThan(5); d.open = true; expect(d.querySelector('.pf-body')!.textContent).not.toBe('') }
+  })
+
+  it('没有数据写「还没有今天的数据」；读取失败不下结论', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false, status: 404, headers: { get: () => 'application/json' }, json: async () => null })))
+    renderPage()
+    expect(await screen.findByText('还没有今天的数据')).toBeTruthy()
+    cleanup()
+    vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false, status: 500, headers: { get: () => 'application/json' }, json: async () => null })))
+    renderPage()
+    expect(await screen.findByRole('button', { name: /重试|重新/ })).toBeTruthy()
+    expect(screen.queryByTestId('kpl-plain')).toBeNull()
+  })
+})
+
+describe('个股表先露几行', () => {
+  it('超过上限时露前几行，点「再看 N 条」全部展开，排序仍对全部行生效', async () => {
+    const d = dabanFixture()
+    const base = d.zt[0]
+    d.zt = Array.from({ length: 9 }, (_, i) => ({ ...base, code: `00010${i}`, name: `股${i}`, fund: i })) as typeof d.zt
+    stub(d)
+    renderPage()
+    const table = await screen.findByRole('region', { name: '涨停个股' })
+    expect(within(table).getAllByRole('row')).toHaveLength(7)
+    fireEvent.click(within(table).getByRole('button', { name: /封板资金/ }))
+    expect(within(table).getAllByRole('row')[1].textContent).toContain('股8')
+    fireEvent.click(screen.getByRole('button', { name: '再看 3 条' }))
+    expect(within(table).getAllByRole('row')).toHaveLength(10)
+  })
+})

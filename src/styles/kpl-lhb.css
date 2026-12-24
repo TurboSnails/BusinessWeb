@@ -19,14 +19,8 @@
 .lhb-tag.is-inst { color: var(--accent-ink); border-color: var(--accent); }
 .lhb-tag.is-hk { color: var(--text-primary); }
 .lhb-stocks { color: var(--text-secondary); font-size: 0.82rem; min-width: 10em; }
-.lhb-more {
-  appearance: none; display: inline-flex; align-items: center; min-height: 32px; margin-top: 10px;
-  background: none; border: 1px solid var(--border-primary); border-radius: var(--radius-sm);
-  padding: 4px 12px; font: inherit; font-size: 0.85rem; color: var(--text-secondary); cursor: pointer;
-}
-.lhb-more:hover { color: var(--text-primary); }
 @media (pointer: coarse) {
-  .lhb-name, .lhb-more { min-height: var(--tap); }
+  .lhb-name { min-height: var(--tap); }
 }
 
 /* 展开的席位明细 */

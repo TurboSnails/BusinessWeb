@@ -1,3 +1,4 @@
+import { monthDay } from '../../utils/monthDay'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import PlainCard from '../../components/PlainCard'
@@ -9,7 +10,6 @@ export const reviewPath = (r: ReviewedGate): string => `/research-notes/${r.mark
 export function ReviewLink({ review: r, children }: { review: ReviewedGate; children: ReactNode }): JSX.Element {
   return r.report ? <a href={researchHref(r.report, import.meta.env.BASE_URL)} target="_blank" rel="noreferrer">{children}</a> : <Link to={reviewPath(r)}>{children}</Link>
 }
-export const monthDay = (d: string): string => `${Number(d.slice(5, 7))} 月 ${Number(d.slice(8, 10))} 日`
 const percent = (gap: number): string => `${Math.max(1, Math.round(gap * 100))}%`
 
 /** 离便宜价最近的几家好公司；每天跟着报价自动变。只用已有的估价，不改评级 */

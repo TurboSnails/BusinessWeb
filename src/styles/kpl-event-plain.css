@@ -1,0 +1,25 @@
+/* 开盘啦 龙虎榜 / 异动监管 / 资金 / 财报避雷 / 持仓两融 / 互动问答：收短用的样式 */
+.kep-short { min-width: 0; }
+.kep-short[data-short] tbody > tr:nth-child(n + 7):not(.lhb-detail-row),
+.kep-short[data-short] tbody > tr:nth-child(n + 7):not(.lhb-detail-row) + tr.lhb-detail-row,
+.kep-short[data-short] ul > li:nth-child(n + 7),
+.kep-short[data-short] ol > li:nth-child(n + 7) { display: none; }
+/* 展开行里的小表（席位、营业部明细）不受上面限制 */
+.kep-short[data-short] tr.lhb-detail-row tbody > tr { display: table-row; }
+.kep-more {
+  appearance: none; display: inline-flex; align-items: center; min-height: 32px; margin-top: 10px; padding: 4px 14px;
+  border: 1px solid var(--border-primary); border-radius: var(--radius-full); background: var(--bg-secondary);
+  font: inherit; font-size: 0.85rem; color: var(--text-primary); cursor: pointer;
+}
+.kep-chips { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.kep-chips li { border: 1px solid var(--border-light); border-radius: var(--radius-full); padding: 2px 10px; font-size: 0.85rem; }
+.kep-chips small { margin-left: 4px; color: var(--text-tertiary); }
+.kep-sub { margin: 14px 0 4px; font-size: 0.95rem; }
+.kep-why { margin-top: 10px; }
+.kep-why > summary { min-height: 32px; cursor: pointer; font-size: 0.85rem; color: var(--text-secondary); }
+.plain-card dt a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.kep-stack { min-width: 0; }
+.kep-stack > .plain-card { margin-bottom: 0; }
+@media (pointer: coarse) {
+  .kep-more, .kep-why > summary { min-height: var(--tap); }
+}

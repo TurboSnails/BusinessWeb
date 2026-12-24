@@ -1,7 +1,6 @@
 // 开盘啦 · 打板页「涨停历史检索」：对 public/data/kpl-daban-history.json（scripts/kpl-daban.mjs 导出）做前端搜索，
 // 按名称 / 代码 / 行业 / 日期查找，列出该股历次涨停日期与连板数。功能对照开盘啦 App「涨停复盘搜索」。
 import React, { useEffect, useMemo, useState } from 'react'
-import { Card } from '../../components/ui'
 import { asHistoryExport, METHOD, searchHistory, type HistoryExport } from './model'
 import { loadDataJson } from '../../utils/dataJson'
 
@@ -28,7 +27,8 @@ export default function HistorySearch({ asOf }: { asOf: string }): JSX.Element {
   const hits = useMemo(() => (load.state === 'ok' ? searchHistory(load.data, q, date) : []), [load, q, date])
   const h = load.state === 'ok' ? load.data : null
   return (
-    <Card title="涨停历史检索" as="section" className="mm-card" description={h?.from && h.to ? `收录 ${h.from} 至 ${h.to} 共 ${h.days.length} 个交易日的涨停名单。` : undefined}>
+    <div className="mm-card">
+      {h?.from && h.to && <p className="ui-card__desc">收录 {h.from} 至 {h.to} 共 {h.days.length} 个交易日的涨停名单。</p>}
       {load.state === 'loading' && <p className="mm-empty">加载中…</p>}
       {load.state === 'missing' && <p className="mm-empty">涨停历史尚未生成。</p>}
       {h && (
@@ -57,6 +57,6 @@ export default function HistorySearch({ asOf }: { asOf: string }): JSX.Element {
           <p className="mm-method">{METHOD.search}{h.fullFrom ? ` 浅色日期为补算日（${h.fullFrom} 之前）。` : ''}</p>
         </>
       )}
-    </Card>
+    </div>
   )
 }

@@ -124,6 +124,30 @@ describe('开盘啦 · 龙虎榜页', () => {
   })
 })
 
+describe('开盘啦 · 龙虎榜页 · 大白话', () => {
+  it('有数据：卡片说几只上榜；上榜股票默认打开，其余收起', async () => {
+    stub(lhbFixture())
+    renderPage()
+    const card = await screen.findByTestId('lhb-verdict')
+    expect(card.textContent).toContain('只股票进了大额买卖公开名单（龙虎榜）')
+    expect(card.textContent).toContain('不是买入信号')
+    expect(document.querySelector('#lhb-today details')?.hasAttribute('open')).toBe(true)
+    expect(document.querySelector('#lhb-dept details')?.hasAttribute('open')).toBe(false)
+  })
+  it('没数据说还没有；加载失败不给结论', async () => {
+    const f = lhbFixture()
+    Object.assign(f.latest, { stockCount: 0, stocks: [] })
+    stub(f)
+    renderPage()
+    expect((await screen.findByTestId('lhb-verdict')).textContent).toContain('还没有上榜数据')
+    cleanup()
+    stub(null, false)
+    renderPage()
+    await screen.findByRole('alert')
+    expect(screen.queryByTestId('lhb-verdict')).toBeNull()
+  })
+})
+
 describe('数据模型', () => {
   it('校验关键字段与日期一致；可选列表缺失时补空', () => {
     expect(asKplLhb(lhbFixture())?.latest.stocks.length).toBe(3)

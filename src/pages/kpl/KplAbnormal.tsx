@@ -3,7 +3,11 @@
 // 不是预测，也不是买卖建议。
 import React, { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Callout, Card, EmptyState, LoadError, Page, PageDataFreshness, Segmented, TableWrap } from '../../components/ui'
+import { Callout, EmptyState, LoadError, Page, PageDataFreshness, Segmented, TableWrap } from '../../components/ui'
+import PlainCard, { type PlainRow } from '../../components/PlainCard'
+import MoodFold from '../../features/market-mood/MoodFold'
+import Short from '../../features/kpl-event-plain/Short'
+import { cnDay } from '../../features/kpl-event-plain/text'
 import { PageTitle } from '../../components/ui/PageTabs'
 import KplTabs, { KPL_DISCLAIMER } from '../../features/market-mood/KplTabs'
 import MoodChart from '../../features/market-mood/MoodChart'
@@ -16,6 +20,7 @@ import { isMissingDataError, loadDataJson } from '../../utils/dataJson'
 import '../../styles/market-mood.css'
 import '../../styles/kpl-daban.css'
 import '../../styles/kpl-abnormal.css'
+import '../../styles/kpl-event-plain.css'
 
 type Load = { state: 'loading' } | { state: 'missing' } | { state: 'error'; message: string } | { state: 'ok'; data: Data }
 
@@ -83,12 +88,14 @@ const TRIG_COLS: Array<Col<TriggeredRow>> = [
 ]
 function Triggered({ d }: { d: Data }): JSX.Element {
   return (
-    <Card title="偏离值 · 今日已触发" as="section" className="mm-card" description="按规则计算今日构成异常波动 / 严重异常波动的个股，并与当日实际龙虎榜（交易所公开信息）对照。">
+    <MoodFold id="ab-triggered" title="今天涨跌异常的股票"
+      plain={d.summary.d3up + d.summary.d3down ? `按规则算，三天累计涨得或跌得太猛的：涨 ${d.summary.d3up} 只、跌 ${d.summary.d3down} 只。` : '今天没有股票三天累计涨跌超线。'}
+      description="偏离值（比大盘多涨或多跌了多少）· 今日已触发：按规则计算今日构成异常波动 / 严重异常波动的个股，并与当日实际龙虎榜（交易所公开信息）对照。">
       <IndexLine d={d} />
-      <StockTable label="今日已触发异常波动" rows={d.triggered} cols={TRIG_COLS} initial={{ key: 'tdev', dir: 'desc' }} empty="今日没有按规则触发的个股" />
+      <Short total={d.triggered.length} unit="只"><StockTable label="今日已触发异常波动" rows={d.triggered} cols={TRIG_COLS} initial={{ key: 'tdev', dir: 'desc' }} empty="今日没有按规则触发的个股" /></Short>
       <p className="mm-method">{METHOD.dev}</p>
       <p className="mm-method">{METHOD.reset}</p>
-    </Card>
+    </MoodFold>
   )
 }
 function IndexLine({ d }: { d: Data }): JSX.Element {
@@ -113,14 +120,16 @@ function Near({ d }: { d: Data }): JSX.Element {
   const rows = dir === 'up' ? d.nearUp : d.nearDown
   const total = dir === 'up' ? d.summary.nearUp : d.summary.nearDown
   return (
-    <Card title="下一交易日可能触发（规则估算）" as="section" className="mm-card" description="假设今日按收盘价、下一交易日基准指数持平，个股再涨 / 跌多少会触发 3 日异常波动（也就是会因「连续三个交易日偏离值累计」上龙虎榜）。机械计算，不是预测。">
+    <MoodFold id="ab-near" title="再动一点就会超线的股票"
+      plain={`下一个交易日再涨一些就超线的 ${d.summary.nearUp} 只，再跌一些的 ${d.summary.nearDown} 只。这是算出来的门槛，不是预测。`}
+      description="下一交易日可能触发（规则估算）：假设今日按收盘价、下一交易日基准指数持平，个股再涨 / 跌多少会触发 3 日异常波动（也就是会因「连续三个交易日偏离值累计」上龙虎榜）。机械计算，不是预测。">
       <Segmented items={[{ id: 'up', label: `涨方向 ${d.summary.nearUp}` }, { id: 'down', label: `跌方向 ${d.summary.nearDown}` }]} value={dir} onChange={setDir} label="触发方向" />
       <div className="kd-list">
-        <StockTable key={dir} label={dir === 'up' ? '下一交易日可能触发：涨方向' : '下一交易日可能触发：跌方向'} rows={rows} cols={nearCols(dir === 'up' ? 1 : -1)} initial={{ key: 'need', dir: 'asc' }} empty="没有在涨跌幅限制内能触发的个股" />
+        <Short key={dir} total={rows.length} unit="只"><StockTable label={dir === 'up' ? '下一交易日可能触发：涨方向' : '下一交易日可能触发：跌方向'} rows={rows} cols={nearCols(dir === 'up' ? 1 : -1)} initial={{ key: 'need', dir: 'asc' }} empty="没有在涨跌幅限制内能触发的个股" /></Short>
       </div>
       {total > rows.length && <p className="mm-method">共 {total} 只，按所需涨跌幅从小到大列出前 {rows.length} 只。</p>}
       <p className="mm-method">{METHOD.near}</p>
-    </Card>
+    </MoodFold>
   )
 }
 
@@ -135,10 +144,12 @@ const SEVERE_COLS: Array<Col<SevereRow>> = [
 ]
 function Severe({ d }: { d: Data }): JSX.Element {
   return (
-    <Card title="严重异常波动观察" as="section" className="mm-card" description="下一交易日在涨跌幅限制内就可能构成严重异常波动的个股（同样假设指数持平）。">
-      <StockTable label="严重异常波动观察" rows={d.severeWatch} cols={SEVERE_COLS} initial={{ key: 'd10', dir: 'desc' }} empty="目前没有下一交易日就可能构成严重异常波动的个股" />
+    <MoodFold id="ab-severe" title="快要算严重异动的股票"
+      plain={d.severeWatch.length ? `${d.severeWatch.length} 只，下一个交易日再大涨或大跌就够得上。` : '目前没有下一个交易日就够得上的股票。'}
+      description="严重异常波动观察：下一交易日在涨跌幅限制内就可能构成严重异常波动的个股（同样假设指数持平）。">
+      <Short total={d.severeWatch.length} unit="只"><StockTable label="严重异常波动观察" rows={d.severeWatch} cols={SEVERE_COLS} initial={{ key: 'd10', dir: 'desc' }} empty="目前没有下一交易日就可能构成严重异常波动的个股" /></Short>
       <p className="mm-method">{METHOD.severe}</p>
-    </Card>
+    </MoodFold>
   )
 }
 
@@ -168,17 +179,18 @@ function Suspend({ d }: { d: Data }): JSX.Element {
   const [view, setView] = useState<'today' | 'intraday' | 'resumed'>('today')
   const sp = d.suspend
   return (
-    <Card title="停牌 / 复牌" as="section" className="mm-card">
+    <MoodFold id="ab-suspend" title="停牌和复牌"
+      plain={sp ? `全天停牌 ${sp.today.length} 只，复牌不到 10 天的 ${sp.resumed.length} 只。` : '这次没取到停牌和复牌的信息。'}>
       {!sp ? <p className="mm-empty">停复牌信息本次未取到</p> : (
         <>
           <Segmented items={[{ id: 'today', label: `当日停牌 ${sp.today.length}` }, { id: 'intraday', label: `盘中停牌 ${sp.intraday.length}` }, { id: 'resumed', label: `复牌 10 日内 ${sp.resumed.length}` }]} value={view} onChange={setView} label="停复牌分类" />
           <div className="kd-list">
-            <StockTable key={view} label={{ today: '当日停牌', intraday: '当日盘中停牌', resumed: '复牌 10 日内' }[view]} rows={sp[view]} cols={SUSPEND_COLS[view]} empty="暂无" />
+            <Short key={view} total={sp[view].length} unit="只"><StockTable label={{ today: '当日停牌', intraday: '当日盘中停牌', resumed: '复牌 10 日内' }[view]} rows={sp[view]} cols={SUSPEND_COLS[view]} empty="暂无" /></Short>
           </div>
         </>
       )}
       <p className="mm-method">{METHOD.suspend}</p>
-    </Card>
+    </MoodFold>
   )
 }
 
@@ -188,7 +200,9 @@ function Lhb({ d }: { d: Data }): JSX.Element {
   const [only, setOnly] = useState<'all' | 'miss'>('all')
   const shown = only === 'miss' ? rows.filter(r => r.hit === false) : rows
   return (
-    <Card title="会不会上龙虎榜（盘后版）" as="section" className="mm-card" description="按交易所龙虎榜上榜规则判断今日「按规则应上榜」的条目，并与当日实际龙虎榜逐条对照。下一交易日可能因 3 日偏离累计上榜的个股见上方「下一交易日可能触发」。">
+    <MoodFold id="ab-lhb" title="谁该上龙虎榜（大额买卖公开名单）"
+      plain={available && stats ? `按规则应该上榜 ${stats.predicted} 条，和实际名单对上 ${stats.hit} 条。` : `交易所名单还没公布，先列出按规则算的 ${rows.length} 条。`}
+      description="会不会上龙虎榜（盘后版）：按交易所龙虎榜上榜规则判断今日「按规则应上榜」的条目，并与当日实际龙虎榜逐条对照。下一交易日可能因 3 日偏离累计上榜的个股见上方「下一交易日可能触发」。">
       <p className="ka-index">
         {available && stats
           ? <>今日按规则 {stats.predicted} 条，实际上榜（本页建模的类别）{stats.actual} 条，命中 {stats.hit} 条：准确率 {pct(stats.precision, 1, false)}、覆盖率 {pct(stats.recall, 1, false)}。</>
@@ -198,7 +212,7 @@ function Lhb({ d }: { d: Data }): JSX.Element {
       {available && <Segmented items={[{ id: 'all', label: `全部 ${rows.length}` }, { id: 'miss', label: `未上榜 ${rows.filter(r => r.hit === false).length}` }]} value={only} onChange={setOnly} label="上榜对照筛选" />}
       <div className="kd-list">
         {shown.length ? (
-          <TableWrap label="按规则应上榜与实际对照" stickyFirst className="kd-wrap">
+          <Short key={only} total={shown.length}><TableWrap label="按规则应上榜与实际对照" stickyFirst className="kd-wrap">
             <table className="ui-table kd-table">
               <thead><tr><th scope="col">名称</th><th scope="col">板块</th><th scope="col">规则</th><th scope="col" className="num">数值</th><th scope="col">实际</th></tr></thead>
               <tbody>
@@ -213,7 +227,7 @@ function Lhb({ d }: { d: Data }): JSX.Element {
                 ))}
               </tbody>
             </table>
-          </TableWrap>
+          </TableWrap></Short>
         ) : <p className="mm-empty">暂无</p>}
       </div>
       {missed.length > 0 && (
@@ -222,7 +236,7 @@ function Lhb({ d }: { d: Data }): JSX.Element {
       {noTurnover && <p className="mm-method">这一天是事后补的，行情里没有换手率，「换手率前五」没有算，也没有拿来对比。</p>}
       <p className="mm-method">{METHOD.lhb}</p>
       <p className="mm-method">{METHOD.backtest} 席位明细见 <Link to="/market-mood/lhb">龙虎榜</Link>。</p>
-    </Card>
+    </MoodFold>
   )
 }
 
@@ -234,10 +248,10 @@ function RadarCard({ radar }: { radar: Radar | null }): JSX.Element {
   const points = useMemo(() => (radar && current ? radar.buckets.map(b => ({ date: b.t, value: b.c[String(current.id)] ?? 0 })) : []), [radar, current])
   if (!radar || !current) {
     return (
-      <Card title="盘中异动雷达（盘后回放）" as="section" className="mm-card">
+      <MoodFold id="ab-radar" title="盘中突然拉升或砸盘的记录" plain="这次没有盘中记录。">
         <p className="mm-empty">盘口异动只能在交易日收盘后当天采集，本次还没有数据。</p>
         <p className="mm-method">{METHOD.radar}</p>
-      </Card>
+      </MoodFold>
     )
   }
   const top = radar.top[String(current.id)] ?? []
@@ -249,7 +263,8 @@ function RadarCard({ radar }: { radar: Radar | null }): JSX.Element {
     ...(big ? [{ key: 'amt', label: '合计金额', num: true, render: (r: (typeof top)[number]) => money(r.amount), sort: (r: (typeof top)[number]) => r.amount }] : []),
   ]
   return (
-    <Card title="盘中异动雷达（盘后回放）" as="section" className="mm-card" description={`${radar.date} 东财盘口异动共 ${radar.total} 条。点类型查看分布和事件最多的个股。`}>
+    <MoodFold id="ab-radar" title="盘中突然拉升或砸盘的记录" plain={`${cnDay(radar.date)}盘中一共记到 ${radar.total} 次突然的变化。`}
+      description={`盘中异动雷达（盘后回放）：${radar.date} 东财盘口异动共 ${radar.total} 条。点类型查看分布和事件最多的个股。`}>
       <div className="ka-chips" role="group" aria-label="异动类型">
         {types.map(t => (
           <button key={t.id} type="button" className={`ka-chip ${t.dir > 0 ? 'is-up' : 'is-down'}`} aria-pressed={t.id === current.id} onClick={() => setId(t.id)}>
@@ -259,19 +274,19 @@ function RadarCard({ radar }: { radar: Radar | null }): JSX.Element {
       </div>
       <MoodChart points={points} label={`${current.name}半小时分布`} format={v => v.toFixed(0)} kind="bar" colorBy="sign" tick={t => t} />
       <h3 className="ka-sub">{current.name}次数最多的个股</h3>
-      <StockTable key={current.id} label={`${current.name}个股`} rows={top} cols={cols} initial={{ key: 'n', dir: 'desc' }} />
+      <Short key={current.id} total={top.length} unit="只"><StockTable label={`${current.name}个股`} rows={top} cols={cols} initial={{ key: 'n', dir: 'desc' }} /></Short>
       {radar.timeline.length > 0 && (
         <>
           <h3 className="ka-sub">封板 / 开板时间线（前 {Math.min(radar.timeline.length, 60)} 条）</h3>
-          <ol className="ka-timeline">
+          <Short total={Math.min(radar.timeline.length, 60)}><ol className="ka-timeline">
             {radar.timeline.slice(0, 60).map((e, i) => (
               <li key={`${e.time}|${e.code}|${i}`}><time>{e.time}</time> {e.name} <span className={e.type === 4 ? 'mm-up' : 'mm-down'}>{e.type === 4 ? '封涨停板' : '打开涨停板'}</span>{e.price != null ? ` ${num(e.price, 2)} 元` : ''}</li>
             ))}
-          </ol>
+          </ol></Short>
         </>
       )}
       <p className="mm-method">{METHOD.radar} 半小时分布：09:15 段为集合竞价，11:00 段含 11:00–11:30，14:30 段含收盘集合竞价。</p>
-    </Card>
+    </MoodFold>
   )
 }
 
@@ -313,10 +328,10 @@ function RegulatoryCard({ d }: { d: Data }): JSX.Element {
   const reg = d.regulatory
   if (!reg) {
     return (
-      <Card title="监管问询（近 30 日）" as="section" className="mm-card">
+      <MoodFold id="ab-reg" title="被交易所发函或处罚的公司" plain="这次没取到这部分数据。">
         <EmptyState title="监管问询数据暂缺">{d.regulatoryNote ?? '本次没有取到交易所监管信息，下次收盘后运行时会再试。'}</EmptyState>
         <p className="mm-method">{METHOD.regulatory}</p>
-      </Card>
+      </MoodFold>
     )
   }
   const rows = reg.items.filter(REG_VIEW[view])
@@ -324,7 +339,9 @@ function RegulatoryCard({ d }: { d: Data }): JSX.Element {
   const failed = reg.sources.filter(s => !s.ok)
   const count = (v: RegView): number => reg.items.filter(REG_VIEW[v]).length
   return (
-    <Card title="监管问询（近 30 日）" as="section" className="mm-card" description={`${reg.from} 至 ${reg.to} 沪深交易所公开的问询函、关注函、监管函 / 监管措施与纪律处分，按日期倒序；「今日涨幅」为 ${d.date} 收盘行情。`}>
+    <MoodFold id="ab-reg" title="被交易所发函或处罚的公司"
+      plain={reg.counts ? `近 5 个交易日涉及 ${reg.counts.d5.companies} 家公司。` : `近 30 天一共列出 ${reg.items.length} 条。`}
+      description={`监管问询（近 30 日）：${reg.from} 至 ${reg.to} 沪深交易所公开的问询函、关注函、监管函 / 监管措施与纪律处分，按日期倒序；「今日涨幅」为 ${d.date} 收盘行情。`}>
       <RegCounts reg={reg} />
       <p className="ka-index">
         近 30 日被问询（问询函 / 关注函，含回复公告）的公司 {asked.n} 家，今日 <span className="mm-up">上涨 {asked.up}</span> · <span className="mm-down">下跌 {asked.down}</span>{asked.flat ? ` · 平盘 ${asked.flat}` : ''}{asked.none ? ` · 停牌或无行情 ${asked.none}` : ''}。
@@ -340,7 +357,7 @@ function RegulatoryCard({ d }: { d: Data }): JSX.Element {
       />
       <div className="kd-list">
         {rows.length ? (
-          <TableWrap label="监管问询列表" stickyFirst className="kd-wrap">
+          <Short key={view} total={rows.length}><TableWrap label="监管问询列表" stickyFirst className="kd-wrap">
             <table className="ui-table kd-table ka-reg">
               <thead><tr><th scope="col">名称</th><th scope="col">日期</th><th scope="col">类型</th><th scope="col" className="num">今日涨幅</th><th scope="col" className="num">3 日偏离</th><th scope="col">标题 / 文件</th></tr></thead>
               <tbody>
@@ -360,21 +377,22 @@ function RegulatoryCard({ d }: { d: Data }): JSX.Element {
                 ))}
               </tbody>
             </table>
-          </TableWrap>
+          </TableWrap></Short>
         ) : <p className="mm-empty">近 30 日这一类暂无</p>}
       </div>
       <p className="mm-method">
         来源状态：{reg.sources.map((s, i) => <React.Fragment key={s.id}>{i ? '；' : ''}<a href={s.url} target="_blank" rel="noreferrer">{s.label}</a> {s.ok ? `${s.n ?? '—'} 条` : '未取到'}</React.Fragment>)}。
       </p>
       <p className="mm-method">{METHOD.regulatory}</p>
-    </Card>
+    </MoodFold>
   )
 }
 
 /* ---------- 规则 ---------- */
 function Rules(): JSX.Element {
   return (
-    <Card title="规则（沪深交易所，2026-11 查证）" as="section" className="mm-card">
+    <MoodFold id="ab-rules" title="超线的规则是什么" plain="三天累计比大盘多涨或多跌 20%（主板）或 30%（创业板、科创板），交易所就要公开提示。"
+      description="规则（沪深交易所，2026-11 查证）">
       <TableWrap label="异常波动与龙虎榜规则" stickyFirst>
         <table className="ui-table kd-table">
           <thead><tr><th scope="col">板块</th><th scope="col">基准指数</th><th scope="col">3 日异常波动</th><th scope="col">龙虎榜日榜（各前五）</th><th scope="col">振幅</th><th scope="col">换手率</th></tr></thead>
@@ -383,7 +401,7 @@ function Rules(): JSX.Element {
       </TableWrap>
       <p className="mm-method">严重异常波动（各板块）：10 日内 3 次同向异常波动；10 日偏离累计 +100% / −50%；30 日 +200% / −70%。2026-07-06 起主板 ST 股涨跌幅限制改为 10%，异常波动指标与主板其他股票一致（原为 ±12%）。北交所规则不同，未纳入。</p>
       <ul className="ka-links">{RULE_SOURCES.map(s => <li key={s.url}><a href={s.url} target="_blank" rel="noreferrer">{s.label}</a></li>)}</ul>
-    </Card>
+    </MoodFold>
   )
 }
 
@@ -399,12 +417,59 @@ const METRICS: Array<{ id: string; label: string; pick: (h: HistoryDay) => numbe
 function Trend({ d }: { d: Data }): JSX.Element {
   const [id, setId] = useState('d3up')
   const m = METRICS.find(x => x.id === id) ?? METRICS[0]
+  const prev = d.history.filter(h => h.date < d.date).at(-1)
   return (
-    <Card title="每日走势" as="section" className="mm-card">
+    <MoodFold id="ab-trend" title="这些天是多了还是少了"
+      plain={prev ? `涨跌异常的股票：上一次 ${prev.d3up + prev.d3down} 只，这一次 ${d.summary.d3up + d.summary.d3down} 只。` : '记录还不够两天，暂时比不了。'}>
       <Segmented items={METRICS.map(x => ({ id: x.id, label: x.label }))} value={id} onChange={setId} label="走势指标" />
       <MoodChart points={d.history.map(h => ({ date: h.date, value: m.pick(h), muted: !!h.kline }))} label={`${m.label}走势`} format={v => v.toFixed(0)} zeroBase kind="bar" />
       <p className="mm-method">从本页开始采集之日起逐日累计。偏离值所需的逐日涨跌幅存档{d.archive ? `为 ${d.archive.from} 至 ${d.archive.to} 共 ${d.archive.days} 个交易日，其中 ${d.archive.backfilled} 天由东财日 K 补出` : '尚未建立'}；浅色柱为当日用日 K（而非收盘快照）计算的日子。</p>
-    </Card>
+    </MoodFold>
+  )
+}
+
+/* ---------- 最上面的大白话 ---------- */
+/** 已经够得上严重异常波动的（10 日 / 30 日累计超线，或 10 日内 3 次同向） */
+const severeRows = (d: Data): TriggeredRow[] => d.triggered.filter(r => r.trig.some(t => /^d(10|30)|^same3/.test(t)))
+
+function Verdict({ d }: { d: Data }): JSX.Element {
+  const s = d.summary
+  const severe = severeRows(d).length
+  const watch = d.severeWatch.length
+  const reg = d.regulatory?.counts?.d5.companies
+  const link = (id: string, text: string): React.ReactNode => <Link to={{ hash: `#${id}` }}>{text}</Link>
+  const rows: PlainRow[] = [
+    { id: 'severe', label: link('ab-avoid', '已经严重异动'), word: `${severe} 只`, tone: severe ? 'bad' : 'mid' },
+    { id: 'watch', label: link('ab-avoid', '再走一步就严重'), word: `${watch} 只`, tone: watch ? 'bad' : 'mid' },
+    { id: 'trig', label: link('ab-triggered', '三天涨跌超线'), word: `涨 ${s.d3up} 只、跌 ${s.d3down} 只`, tone: 'mid' },
+    { id: 'reg', label: link('ab-reg', '近 5 天被发函或处罚'), word: reg === undefined ? '没取到' : `${reg} 家`, tone: reg === undefined ? 'missing' : 'mid' },
+    { id: 'suspend', label: link('ab-suspend', '全天停牌'), word: s.suspended === null ? '没取到' : `${s.suspended} 只`, tone: s.suspended === null ? 'missing' : 'mid' },
+  ]
+  return (
+    <PlainCard testId="ab-verdict" tone={severe || watch ? 'bad' : 'mid'} rows={rows}
+      title={severe ? `${cnDay(d.date)}：${severe} 只股票已经严重异动，先别碰` : `${cnDay(d.date)}：没有股票严重异动，三天涨跌超线的 ${s.d3up + s.d3down} 只`}
+      action="严重异动的和快要严重的两类先别碰，这种股票之后通常要停牌核查或发公告。点带下划线的字看名单。这些只用来避坑，不是买入信号。"
+      note="严重异动：短时间里涨得或跌得太离谱，按交易所规则算出来的。" />
+  )
+}
+
+function Names({ rows }: { rows: Array<{ code: string; name: string }> }): JSX.Element {
+  if (!rows.length) return <p className="mm-empty">这一类今天没有</p>
+  const chips = <ul className="kep-chips">{rows.map(r => <li key={r.code}>{r.name}<small>{r.code}</small></li>)}</ul>
+  // 避坑名单不多时整张露出来，别让人漏看
+  return rows.length > 12 ? <Short total={rows.length} unit="只">{chips}</Short> : chips
+}
+
+function Avoid({ d }: { d: Data }): JSX.Element {
+  const severe = severeRows(d)
+  return (
+    <MoodFold id="ab-avoid" title="先别碰的股票名单" defaultOpen
+      plain={severe.length || d.severeWatch.length ? `已经严重异动 ${severe.length} 只，再走一步就严重的 ${d.severeWatch.length} 只。` : '这两类今天都没有。'}>
+      <h3 className="kep-sub">已经严重异动（{severe.length}）</h3>
+      <Names rows={severe} />
+      <h3 className="kep-sub">再走一步就严重（{d.severeWatch.length}）</h3>
+      <Names rows={d.severeWatch} />
+    </MoodFold>
   )
 }
 
@@ -416,6 +481,7 @@ export default function KplAbnormal(): JSX.Element {
       <KplTabs />
       <p className="mm-disclaimer">{KPL_DISCLAIMER}</p>
       {load.state === 'loading' && <p className="mm-empty">加载中…</p>}
+      {load.state === 'missing' && <PlainCard testId="ab-verdict" tone="missing" title="还没有今天的数据" action="收盘后再来看。" rows={[]} />}
       {load.state === 'missing' && <EmptyState title="异动监管数据尚未生成">交易日收盘后（北京 15:10 之后）运行数据脚本，这里就会显示偏离值、停复牌、龙虎榜规则对照和盘口异动。</EmptyState>}
       {load.state === 'error' && (
         <LoadError reason="异动监管这份读数现在拿不到。" detail={load.message} onRetry={load.retry} />
@@ -429,21 +495,27 @@ function Body({ d }: { d: Data }): JSX.Element {
   return (
     <>
       <PageDataFreshness checkedAt={d.generatedAt} dataDates={[d.date]} note="收盘后更新" />
-      <Summary d={d} />
-      <Triggered d={d} />
-      <Near d={d} />
-      <Severe d={d} />
-      <Lhb d={d} />
-      <Suspend d={d} />
-      <RadarCard radar={d.radar} />
-      <RegulatoryCard d={d} />
-      <Rules />
-      <Trend d={d} />
-      <Callout title="口径与来源">
-        <p>{d.note}</p>
-        <p>{METHOD.skipped}</p>
-        <p>来源：{d.sources.map((s, i) => <React.Fragment key={s.id}>{i ? '、' : ''}<a href={s.url} target="_blank" rel="noreferrer">{s.label}</a></React.Fragment>)}。另见 <Link to="/market-mood/lhb">龙虎榜</Link>、<Link to="/market-mood/daban">打板</Link>。</p>
-      </Callout>
+      <Verdict d={d} />
+      <div className="kep-stack">
+        <Avoid d={d} />
+        <Triggered d={d} />
+        <Near d={d} />
+        <Severe d={d} />
+        <Lhb d={d} />
+        <Suspend d={d} />
+        <RadarCard radar={d.radar} />
+        <RegulatoryCard d={d} />
+        <Rules />
+        <Trend d={d} />
+        <MoodFold id="ab-about" title="总数和数据来源" plain={`这次一共查了 ${d.summary.universe} 只股票，这里是各项总数和数据出处。`}>
+          <Summary d={d} />
+          <Callout title="口径与来源">
+            <p>{d.note}</p>
+            <p>{METHOD.skipped}</p>
+            <p>来源：{d.sources.map((s, i) => <React.Fragment key={s.id}>{i ? '、' : ''}<a href={s.url} target="_blank" rel="noreferrer">{s.label}</a></React.Fragment>)}。另见 <Link to="/market-mood/lhb">龙虎榜</Link>、<Link to="/market-mood/daban">打板</Link>。</p>
+          </Callout>
+        </MoodFold>
+      </div>
     </>
   )
 }

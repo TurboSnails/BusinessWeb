@@ -3,12 +3,15 @@
 // 来源东方财富数据中心公开报表与日 K）。只列客观数值与阈值说明，不做评级，不是买卖建议。
 import React, { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Callout, Card, EmptyState, LoadError, Page, PageDataFreshness, Segmented, TableWrap } from '../../components/ui'
+import PlainCard, { type PlainRow } from '../../components/PlainCard'
+import PlainFold from '../../components/PlainFold'
+import { Callout, EmptyState, LoadError, Page, PageDataFreshness, Segmented, TableWrap } from '../../components/ui'
 import { PageTitle } from '../../components/ui/PageTabs'
 import { useUrlTab } from '../../hooks/useUrlTab'
 import ThsTabs, { THS_DISCLAIMER } from '../../features/ths-tabs/ThsTabs'
 import { asThsDatacenter, fixed, md, METHOD, money, pct, shares, tone, type BuybackRow, type CoveredStock, type HolderRank, type HolderRow, type IpoCal, type LiftRow, type ReportsBlock, type StockReport, type SubNew, type ThsDatacenter as Data } from '../../features/ths-datacenter/model'
 import { loadDataJson } from '../../utils/dataJson'
+import MoreRows, { PREVIEW_ROWS } from '../../features/ths-plain/MoreRows'
 import '../../styles/market-mood.css'
 import '../../styles/ths-datacenter.css'
 
@@ -36,19 +39,18 @@ function useData(): { loading: boolean; data: Data | null; error: string | null;
   return { ...state, retry }
 }
 
-/* ---------- 通用表格：首列名称代码吸附，超过 limit 行时可展开 ---------- */
+/* ---------- 通用表格：首列名称代码吸附，超过几行时可展开 ---------- */
 type Col<T> = { key: string; label: string; num?: boolean; render: (r: T) => React.ReactNode; cls?: (r: T) => string }
-function DcTable<T extends { code: string; name: string }>({ label, rows, cols, rowKey, limit = 30, empty = '暂无数据' }: {
+function DcTable<T extends { code: string; name: string }>({ label, rows, cols, rowKey, empty = '暂无数据' }: {
   label: string
   rows: T[]
   cols: Array<Col<T>>
   rowKey: (r: T, i: number) => string
-  limit?: number
   empty?: string
 }): JSX.Element {
   const [all, setAll] = useState(false)
   if (!rows.length) return <p className="mm-empty">{empty}</p>
-  const shown = all ? rows : rows.slice(0, limit)
+  const shown = all ? rows : rows.slice(0, PREVIEW_ROWS)
   return (
     <>
       <TableWrap label={label} stickyFirst>
@@ -69,8 +71,8 @@ function DcTable<T extends { code: string; name: string }>({ label, rows, cols, 
           </tbody>
         </table>
       </TableWrap>
-      {rows.length > limit && (
-        <button type="button" className="dc-more" onClick={() => setAll(v => !v)}>{all ? '收起' : `显示全部 ${rows.length} 条`}</button>
+      {rows.length > PREVIEW_ROWS && (
+        <button type="button" className="dc-more" aria-expanded={all} onClick={() => setAll(v => !v)}>{all ? '收起' : `再看 ${rows.length - PREVIEW_ROWS} 条`}</button>
       )}
     </>
   )
@@ -82,8 +84,7 @@ function TopPanel({ d }: { d: Data }): JSX.Element {
   const s = d.ipo.subNew
   const up = d.lift.upcoming
   const h = d.holders
-  // 净额：任一方向金额缺失（有记录但都没均价）时整体为缺失，不把缺失当 0
-  const net = h.incAmount === null || h.decAmount === null ? null : h.incAmount + h.decAmount
+  const net = holderNet(h)
   const bb = d.buyback
   const planMissing = Math.max(bb.newPlanLowMissing ?? 0, bb.newPlanHighMissing ?? 0)
   return (
@@ -101,12 +102,12 @@ function TopPanel({ d }: { d: Data }): JSX.Element {
       <div className="dc-top__cell">
         <span className="dc-top__label">未来 30 日解禁市值</span>
         <strong className="dc-top__value">{money(up.cap)}</strong>
-        <span className="dc-top__sub">{up.count} 批次{up.capMissing ? ` · ${up.capMissing} 批停牌未计` : ''}</span>
+        <span className="dc-top__sub">{up.count} 批次{up.capMissing ? ` · ${up.capMissing} 批没有股价，没算` : ''}</span>
       </div>
       <div className="dc-top__cell">
-        <span className="dc-top__label">近 30 日股东增减持（有均价）</span>
+        <span className="dc-top__label">近 30 日股东增减持（估算）</span>
         <strong className={`dc-top__value ${tone(net)}`}>{money(net, true)}</strong>
-        <span className="dc-top__sub"><b className="mm-up">增 {money(h.incAmount)}</b> / <b className="mm-down">减 {money(h.decAmount === null ? null : Math.abs(h.decAmount))}</b></span>
+        <span className="dc-top__sub"><b className="mm-up">增 {money(h.est?.inc)}</b> / <b className="mm-down">减 {money(h.est?.dec)}</b></span>
       </div>
       <div className="dc-top__cell">
         <span className="dc-top__label">近 30 日回购公告</span>
@@ -117,11 +118,34 @@ function TopPanel({ d }: { d: Data }): JSX.Element {
   )
 }
 
+/** 近 30 日增减持净额：没公布均价的按收盘价估算。只加有均价的会失真（2026-12-24：187 条卖出里 170 条没有均价）；旧文件没有估算时算不出来 */
+const holderNet = (h: Data['holders']): number | null => (h.est?.inc == null || h.est.dec == null ? null : h.est.inc - h.est.dec)
+
+function Summary({ d }: { d: Data }): JSX.Element {
+  const up = d.lift.upcoming, s = d.ipo.subNew, net = holderNet(d.holders)
+  const peak = up.byDate.reduce<Data['lift']['upcoming']['byDate'][number] | null>((best, x) => (x.cap !== null && (best?.cap == null || x.cap > best.cap) ? x : best), null)
+  const waiting = d.ipo.calendar.filter(r => r.status === '待申购').length
+  const pledged = d.pledge.counts['50']
+  const rows: PlainRow[] = [
+    { id: 'peak', label: '解禁最多的一天', word: peak ? `${md(peak.date)}，${money(peak.cap)}元` : '没有', tone: 'mid' },
+    { id: 'holders', label: '近 30 天大股东', word: net === null ? '金额算不全' : `${net < 0 ? '卖的比买的多' : '买的比卖的多'} ${money(Math.abs(net))}元`, tone: 'mid' },
+    { id: 'broke', label: '新股跌破发行价的', word: s.brokeRate === null ? '—' : `${pct(s.brokeRate, false, 1)}（${s.brokeCount} / ${s.valid} 只）`, tone: 'mid' },
+    { id: 'ipo', label: '等着申购的新股', word: `${waiting} 只`, tone: 'mid' },
+    { id: 'pledge', label: '股份押出去超一半的', word: pledged === undefined ? '—' : `${pledged} 只`, tone: 'mid' },
+  ]
+  return <PlainCard testId="ths-datacenter-summary"
+    title={up.cap === null ? '未来 30 天的解禁金额暂时算不出来' : `未来 30 天有 ${money(up.cap)}元股票解禁（可以开始卖了）`}
+    action="手里有股票的，先点开「限售解禁」看它在不在名单里，再看质押和商誉。这些都不是买入信号。"
+    rows={rows}
+    note={`解禁：以前不能卖的股票可以卖了。质押：股东把股票押出去借钱。大股东没公布成交价的，按收盘价估算。${up.capMissing ? `解禁里有 ${up.capMissing} 批没有股价，没算进去。` : ''}`} />
+}
+
 /* ---------- 新股与次新 ---------- */
 const STATUS_CLS: Record<IpoCal['status'], string> = { 待申购: 'is-wait', 待上市: 'is-pending', 已上市: 'is-listed' }
 function IpoCard({ d }: { d: Data }): JSX.Element {
   const [view, setView] = useUrlTab('ipo', ['cal', 'recent', 'sub'] as const, 'cal')
   const [subSort, setSubSort] = useState<'date' | 'cum' | 'broke'>('date')
+  const [initialOpen] = useState(() => view !== 'cal') // 只看进页时的网址，之后开合归用户
   const s = d.ipo.subNew
   const subRows = useMemo(() => {
     const rows = [...s.rows]
@@ -140,10 +164,11 @@ function IpoCard({ d }: { d: Data }): JSX.Element {
     { key: 'days', label: '上市交易日', num: true, render: r => (r.days === null ? '—' : r.days) },
     { key: 'broke', label: '破发', render: r => (r.broke ? <span className="dc-tag is-down">破发</span> : r.broke === false ? '否' : '—') },
   ]
+  const waiting = d.ipo.calendar.filter(r => r.status === '待申购').length
   return (
-    <Card title="新股与次新" as="section" className="mm-card"
-      description={view === 'cal' ? '申购日历：申购日、发行价、发行市盈率与行业市盈率、中签率、上市日' : view === 'recent' ? `近 30 日上市的新股（${d.ipo.recent.length} 只）` : `${s.from} 以来上市的次新股 ${s.count} 只`}
-      actions={<Segmented items={[{ id: 'cal', label: '申购日历' }, { id: 'recent', label: '近期上市' }, { id: 'sub', label: '次新股' }]} value={view} onChange={setView} label="新股视图" />}>
+    <PlainFold id="ths-dc-ipo" title="新股与次新" defaultOpen={initialOpen} plain={`${waiting} 只新股等着申购${s.brokeRate === null ? '' : `；上市不久的新股里 ${pct(s.brokeRate, false, 1)} 跌破了发行价`}。`}>
+      <Segmented items={[{ id: 'cal', label: '申购日历' }, { id: 'recent', label: '近期上市' }, { id: 'sub', label: '次新股' }]} value={view} onChange={setView} label="新股视图" />
+      <p className="mm-method">{view === 'cal' ? '申购日历：申购日、发行价、发行市盈率（股价相当于一年利润的几倍）与行业市盈率、中签率、上市日' : view === 'recent' ? `近 30 日上市的新股（${d.ipo.recent.length} 只）` : `${s.from} 以来上市的次新股 ${s.count} 只`}</p>
       {view === 'cal' && (
         <>
           <DcTable label="新股申购日历" rows={d.ipo.calendar} rowKey={r => r.code} empty="近 30 日没有新股申购"
@@ -182,7 +207,7 @@ function IpoCard({ d }: { d: Data }): JSX.Element {
           <p className="mm-method">{METHOD.subNew}</p>
         </>
       )}
-    </Card>
+    </PlainFold>
   )
 }
 
@@ -198,7 +223,7 @@ function LiftCard({ d }: { d: Data }): JSX.Element {
     { key: 'shares', label: '解禁股数', num: true, render: r => shares(r.shares) },
     { key: 'ratio', label: '占流通股', num: true, render: r => pct(r.ratio, false) },
     { key: 'tr', label: '占总股本', num: true, render: r => pct(r.totalRatio, false) },
-    { key: 'cap', label: '解禁市值', num: true, render: r => (r.cap === null ? '停牌' : money(r.cap)) },
+    { key: 'cap', label: '解禁市值', num: true, render: r => (r.cap === null ? (r.halt ? '停牌' : '没拿到股价') : money(r.cap)) },
     ...(view === 'past' ? [
       { key: 'd1', label: 'T 日', num: true, render: (r: LiftRow) => pct(r.d1), cls: (r: LiftRow) => tone(r.d1) },
       { key: 'd5', label: '5 日', num: true, render: (r: LiftRow) => pct(r.d5), cls: (r: LiftRow) => tone(r.d5) },
@@ -206,13 +231,15 @@ function LiftCard({ d }: { d: Data }): JSX.Element {
     { key: 'type', label: '限售类型', render: r => <span className="dc-type">{r.type}</span> },
   ]
   return (
-    <Card title="限售解禁" as="section" className="mm-card"
-      description={view === 'up' ? `${up.from} 至 ${up.to}：${up.count} 批次，合计 ${money(up.cap)}` : `${past.from} 至 ${past.to}：${past.count} 批次已解禁`}
-      actions={<Segmented items={[{ id: 'up', label: '未来 30 日' }, { id: 'past', label: '近 30 日已解禁' }]} value={view} onChange={setView} label="解禁区间" />}>
+    <PlainFold id="ths-dc-lift" title="限售解禁" plain={`解禁是以前不能卖的股票可以卖了。未来 30 天 ${up.count} 批，${up.cap === null ? '金额算不出来' : `共 ${money(up.cap)}元`}。`}>
+      <Segmented items={[{ id: 'up', label: '未来 30 日' }, { id: 'past', label: '近 30 日已解禁' }]} value={view} onChange={setView} label="解禁区间" />
+      <p className="mm-method">{view === 'up' ? `${up.from} 至 ${up.to}：${up.count} 批次，合计 ${money(up.cap)}` : `${past.from} 至 ${past.to}：${past.count} 批次已解禁。T 日指解禁当天。`}</p>
       {view === 'up' && up.byDate.length > 0 && (
-        <ul className="dc-days" aria-label="按解禁日汇总">
-          {up.byDate.map(x => <li key={x.date}><span>{md(x.date)}</span><b>{money(x.cap)}</b><small>{x.count} 批{x.capMissing ? `（${x.capMissing} 批停牌）` : ''}</small></li>)}
-        </ul>
+        <MoreRows total={up.byDate.length} unit="天">
+          <ul className="dc-days" aria-label="按解禁日汇总">
+            {up.byDate.map(x => <li key={x.date}><span>{md(x.date)}</span><b>{money(x.cap)}</b><small>{x.count} 批{x.capMissing ? `（${x.capMissing} 批没有股价）` : ''}</small></li>)}
+          </ul>
+        </MoreRows>
       )}
       {view === 'past' && (
         <dl className="dc-stats">
@@ -223,7 +250,7 @@ function LiftCard({ d }: { d: Data }): JSX.Element {
       <Segmented items={[{ id: 'date', label: '按日期' }, { id: 'cap', label: '按解禁市值' }]} value={order} onChange={setOrder} label="解禁排序" />
       <DcTable label={view === 'up' ? '未来 30 日解禁明细' : '近 30 日已解禁明细'} rows={rows} rowKey={(r, i) => `${r.code}-${r.date}-${i}`} cols={cols} empty="区间内没有解禁" />
       <p className="mm-method">{view === 'up' ? METHOD.liftUp : METHOD.liftPast}</p>
-    </Card>
+    </PlainFold>
   )
 }
 
@@ -231,6 +258,7 @@ function LiftCard({ d }: { d: Data }): JSX.Element {
 function HoldersCard({ d }: { d: Data }): JSX.Element {
   const [view, setView] = useUrlTab('chg', ['list', 'inc', 'dec'] as const, 'list')
   const [dir, setDir] = useState<'all' | '增持' | '减持'>('all')
+  const [initialOpen] = useState(() => view !== 'list')
   const h = d.holders
   const list = useMemo(() => (dir === 'all' ? h.rows : h.rows.filter(r => r.dir === dir)), [h.rows, dir])
   const rankCols: Array<Col<HolderRank>> = [
@@ -242,9 +270,9 @@ function HoldersCard({ d }: { d: Data }): JSX.Element {
     { key: 'holders', label: '股东数', num: true, render: r => r.holders },
   ]
   return (
-    <Card title="重要股东增减持" as="section" className="mm-card"
-      description={`${h.from} 至 ${h.to} 公告：增持 ${h.incCount} 条、减持 ${h.decCount} 条；${h.missing} 条未披露均价`}
-      actions={<Segmented items={[{ id: 'list', label: '最新公告' }, { id: 'inc', label: '净增持排行' }, { id: 'dec', label: '净减持排行' }]} value={view} onChange={setView} label="增减持视图" />}>
+    <PlainFold id="ths-dc-holders" title="重要股东增减持" defaultOpen={initialOpen} plain={`大股东买股叫增持、卖股叫减持。近 30 天公告：买 ${h.incCount} 条，卖 ${h.decCount} 条。`}>
+      <Segmented items={[{ id: 'list', label: '最新公告' }, { id: 'inc', label: '净增持排行' }, { id: 'dec', label: '净减持排行' }]} value={view} onChange={setView} label="增减持视图" />
+      <p className="mm-method">{h.from} 至 {h.to} 公告：增持 {h.incCount} 条、减持 {h.decCount} 条；{h.missing} 条未披露均价</p>
       {view === 'list' && (
         <>
           <Segmented items={[{ id: 'all', label: '全部' }, { id: '增持', label: '增持' }, { id: '减持', label: '减持' }]} value={dir} onChange={setDir} label="增减持方向" />
@@ -265,11 +293,11 @@ function HoldersCard({ d }: { d: Data }): JSX.Element {
       )}
       {view !== 'list' && (
         <>
-          <DcTable label={view === 'inc' ? '近 30 日净增持排行' : '近 30 日净减持排行'} rows={view === 'inc' ? h.rank.inc : h.rank.dec} rowKey={r => r.code} cols={rankCols} limit={20} />
+          <DcTable label={view === 'inc' ? '近 30 日净增持排行' : '近 30 日净减持排行'} rows={view === 'inc' ? h.rank.inc : h.rank.dec} rowKey={r => r.code} cols={rankCols} />
           <p className="mm-method">{METHOD.holderRank}</p>
         </>
       )}
-    </Card>
+    </PlainFold>
   )
 }
 
@@ -278,16 +306,16 @@ function RiskCard({ d }: { d: Data }): JSX.Element {
   const [view, setView] = useState<'pledge' | 'goodwill'>('pledge')
   const p = d.pledge, g = d.goodwill
   return (
-    <Card title="股权质押与商誉" as="section" className="mm-card"
-      description={view === 'pledge' ? `中国结算统计日 ${p.date}，共 ${p.total} 只 A 股有质押` : `报告期 ${g.period}，${g.total} 家披露商誉`}
-      actions={<Segmented items={[{ id: 'pledge', label: '质押比例' }, { id: 'goodwill', label: '商誉占净资产' }]} value={view} onChange={setView} label="风险数据" />}>
+    <PlainFold id="ths-dc-risk" title="股权质押与商誉" plain={`${p.counts['50'] ?? '—'} 只股票有一半以上押出去借钱；${g.counts['100'] ?? '—'} 家公司的商誉（收购时多花的钱）比自家净资产还多。`}>
+      <Segmented items={[{ id: 'pledge', label: '质押比例' }, { id: 'goodwill', label: '商誉占净资产' }]} value={view} onChange={setView} label="风险数据" />
+      <p className="mm-method">{view === 'pledge' ? `中国结算统计日 ${p.date}，共 ${p.total} 只 A 股有质押` : `报告期 ${g.period}，${g.total} 家披露商誉。净资产是资产减去欠款后剩下的家底。`}</p>
       {view === 'pledge' ? (
         <>
           <dl className="dc-stats">
             <div><dt>质押比例 ≥ 50%</dt><dd>{p.counts['50'] ?? '—'} 只</dd></div>
             <div><dt>质押比例 ≥ 30%</dt><dd>{p.counts['30'] ?? '—'} 只</dd></div>
           </dl>
-          <DcTable label="质押比例最高的个股" rows={p.rows} rowKey={r => r.code} limit={20}
+          <DcTable label="质押比例最高的个股" rows={p.rows} rowKey={r => r.code}
             cols={[
               { key: 'ratio', label: '质押比例', num: true, render: r => pct(r.ratio, false) },
               { key: 'deals', label: '质押笔数', num: true, render: r => (r.deals === null ? '—' : r.deals) },
@@ -306,7 +334,7 @@ function RiskCard({ d }: { d: Data }): JSX.Element {
             <div><dt>≥ 30%</dt><dd>{g.counts['30'] ?? '—'} 家</dd></div>
             <div><dt>净资产为负（不排行）</dt><dd>{g.negative} 家</dd></div>
           </dl>
-          <DcTable label="商誉占净资产比例最高的公司" rows={g.rows} rowKey={r => r.code} limit={20}
+          <DcTable label="商誉占净资产比例最高的公司" rows={g.rows} rowKey={r => r.code}
             cols={[
               { key: 'ratio', label: '商誉/净资产', num: true, render: r => pct(r.ratio, false) },
               { key: 'gw', label: '商誉', num: true, render: r => money(r.goodwill) },
@@ -317,7 +345,7 @@ function RiskCard({ d }: { d: Data }): JSX.Element {
           <p className="mm-method">{METHOD.goodwill}</p>
         </>
       )}
-    </Card>
+    </PlainFold>
   )
 }
 
@@ -331,7 +359,8 @@ function BuybackCard({ d }: { d: Data }): JSX.Element {
   const rows = useMemo(() => b.rows.filter(r => tab === '全部' || (tab === '其他' ? !BB_MAIN.includes(r.statusLabel) : r.statusLabel === tab)), [b.rows, tab])
   const countOf = (t: BbTab): number => (t === '全部' ? b.count : t === '其他' ? Object.entries(b.counts).filter(([k]) => !BB_MAIN.includes(k)).reduce((s, [, v]) => s + v, 0) : b.counts[t] ?? 0)
   return (
-    <Card title="股票回购" as="section" className="mm-card" description={`${b.from} 至 ${b.to} 有新公告的回购方案 ${b.count} 份`}>
+    <PlainFold id="ths-dc-buyback" title="股票回购" plain={`回购是公司花钱买回自己的股票。近 30 天有 ${b.count} 份回购方案发了新公告。`}>
+      <p className="mm-method">{b.from} 至 {b.to} 有新公告的回购方案 {b.count} 份</p>
       <Segmented items={BB_TABS.map(t => ({ id: t, label: `${t} ${countOf(t)}` }))} value={tab} onChange={setTab} label="回购进度" />
       <DcTable label="回购方案与进展" rows={rows} rowKey={(r, i) => `${r.code}-${r.planDate}-${i}`} empty="该状态下暂无"
         cols={[
@@ -345,7 +374,7 @@ function BuybackCard({ d }: { d: Data }): JSX.Element {
           { key: 'pd', label: '预案公告', render: r => r.planDate ?? '—' },
         ]} />
       <p className="mm-method">{METHOD.buyback}</p>
-    </Card>
+    </PlainFold>
   )
 }
 
@@ -370,11 +399,12 @@ function reportCols(withDate: boolean, closeDate: string | null): Array<Col<Stoc
 function ReportsCard({ r, error }: { r: ReportsBlock | null; error: string | null }): JSX.Element {
   const [view, setView] = useUrlTab('reports', ['day', 'up', 'covered', 'industry'] as const, 'day')
   const [indAll, setIndAll] = useState(false)
+  const [initialOpen] = useState(() => view !== 'day')
   if (!r) {
     return (
-      <Card title="研报评级" as="section" className="mm-card">
+      <PlainFold id="ths-dc-reports" title="研报评级" plain="这次没拿到研报列表。">
         <EmptyState title="暂无研报评级数据">{error ?? '研报列表本次未取到；其他板块不受影响。'}</EmptyState>
-      </Card>
+      </PlainFold>
     )
   }
   const c = r.counts
@@ -386,11 +416,11 @@ function ReportsCard({ r, error }: { r: ReportsBlock | null; error: string | nul
     { key: 'latest', label: '最近一篇', render: x => md(x.latest) },
     { key: 'ind', label: '行业', render: x => x.ind ?? '—' },
   ]
-  const inds = indAll ? r.industries : r.industries.slice(0, 20)
+  const inds = indAll ? r.industries : r.industries.slice(0, PREVIEW_ROWS)
   return (
-    <Card title="研报评级" as="section" className="mm-card"
-      description={`统计日 ${r.day}：个股研报 ${r.dayStock} 篇、行业研报 ${r.dayIndustry} 篇`}
-      actions={<Segmented items={[{ id: 'day', label: '统计日研报' }, { id: 'up', label: '上调与首次' }, { id: 'covered', label: '覆盖最多' }, { id: 'industry', label: '行业研报' }]} value={view} onChange={setView} label="研报视图" />}>
+    <PlainFold id="ths-dc-reports" title="研报评级" defaultOpen={initialOpen} plain={`研报是券商写的分析。${md(r.day)} 有 ${r.dayStock} 篇个股研报，是别人的看法，不是买入信号。`}>
+      <Segmented items={[{ id: 'day', label: '统计日研报' }, { id: 'up', label: '上调与首次' }, { id: 'covered', label: '覆盖最多' }, { id: 'industry', label: '行业研报' }]} value={view} onChange={setView} label="研报视图" />
+      <p className="mm-method">统计日 {r.day}：个股研报 {r.dayStock} 篇、行业研报 {r.dayIndustry} 篇</p>
       <dl className="dc-stats" aria-label="研报统计">
         <div><dt>统计日个股研报</dt><dd>{r.dayStock} 篇</dd><dd className="dc-stats__sub">首次 {c['首次'] ?? 0} · 上调 {c['上调'] ?? 0} · 下调 {c['下调'] ?? 0} · 维持 {c['维持'] ?? 0}{c['未标注'] ? ` · 未标注 ${c['未标注']}` : ''}</dd></div>
         <div><dt>近 7 日 / 近 30 日个股研报</dt><dd>{r.stock7} / {r.stock30} 篇</dd><dd className="dc-stats__sub">{r.w7} / {r.w30} 起</dd></div>
@@ -400,7 +430,7 @@ function ReportsCard({ r, error }: { r: ReportsBlock | null; error: string | nul
       {r.missingDays.length > 0 && <p className="mm-method">窗口内有 {r.missingDays.length} 天没有取到研报列表（{r.missingDays.slice(0, 5).join('、')}{r.missingDays.length > 5 ? ' 等' : ''}），近 30 日计数只按已取到的天计算。</p>}
       {view === 'day' && (
         <>
-          <DcTable label="统计日个股研报" rows={r.rows} rowKey={x => x.id} cols={reportCols(false, r.closeDate)} limit={40} empty="统计日没有个股研报" />
+          <DcTable label="统计日个股研报" rows={r.rows} rowKey={x => x.id} cols={reportCols(false, r.closeDate)} empty="统计日没有个股研报" />
           <p className="mm-method">{METHOD.reportsDay}</p>
           <p className="mm-method">{METHOD.reportsAim}</p>
         </>
@@ -431,19 +461,19 @@ function ReportsCard({ r, error }: { r: ReportsBlock | null; error: string | nul
               </table>
             </TableWrap>
           ) : <p className="mm-empty">近 30 日没有行业研报</p>}
-          {r.industries.length > 20 && <button type="button" className="dc-more" onClick={() => setIndAll(v => !v)}>{indAll ? '收起' : `显示全部 ${r.industries.length} 个行业`}</button>}
+          {r.industries.length > PREVIEW_ROWS && <button type="button" className="dc-more" aria-expanded={indAll} onClick={() => setIndAll(v => !v)}>{indAll ? '收起' : `再看 ${r.industries.length - PREVIEW_ROWS} 个行业`}</button>}
           <p className="mm-method">{METHOD.reportsIndustry}</p>
         </>
       )}
       {r.seed && <p className="mm-method">原始日数据从首次运行起每天累积；{r.seed.from} 至 {r.seed.to} 是首次运行时按发布日一次性补取的（同一接口，可能已包含事后补录的研报）。</p>}
-    </Card>
+    </PlainFold>
   )
 }
 
 export default function ThsDatacenter(): JSX.Element {
   const { loading, data, error, retry } = useData()
   return (
-    <Page className="mm-page">
+    <Page className="mm-page tp-page">
       <PageTitle>同花顺 · 数据中心</PageTitle>
       <ThsTabs />
       <p className="mm-disclaimer">{THS_DISCLAIMER}</p>
@@ -460,18 +490,21 @@ function Body({ d }: { d: Data }): JSX.Element {
   return (
     <>
       <PageDataFreshness checkedAt={d.generatedAt} dataDates={[d.asOf]} note={`质押统计日 ${d.pledge.date}；商誉报告期 ${d.goodwill.period}；公告类数据截至数据日期${d.reports ? `；研报统计日 ${d.reports.day}` : ''}`} />
-      <TopPanel d={d} />
+      <Summary d={d} />
       <IpoCard d={d} />
       <LiftCard d={d} />
       <HoldersCard d={d} />
       <RiskCard d={d} />
       <BuybackCard d={d} />
       <ReportsCard r={d.reports} error={d.reportsError} />
+      <PlainFold id="ths-dc-notes" title="总数、口径与来源" plain="几个总数、数据从哪里来、怎么算的。">
+      <TopPanel d={d} />
       <Callout title="口径与来源">
         <p>{d.note} {METHOD.skip}</p>
         <p>相关页面：<Link to="/market-mood/disclosure">开盘啦 · 财报避雷</Link>（业绩披露、ST 与退市风险、股东人数、大宗交易、机构调研）、<Link to="/market-mood/abnormal">开盘啦 · 异动监管</Link>（停复牌）。</p>
         <p>来源：{d.sources.map((s, i) => <React.Fragment key={s.id}>{i ? '、' : ''}<a href={s.url} target="_blank" rel="noreferrer">{s.label}</a></React.Fragment>)}。</p>
       </Callout>
+      </PlainFold>
     </>
   )
 }

@@ -44,6 +44,19 @@ describe('港股通与AH 页', () => {
     fireEvent.click(within(screen.getByRole('group', { name: '南向历史范围' })).getByText('20 日'))
     expect(screen.getByRole('img', { name: '南向资金每日净买入' })).toBeTruthy()
   })
+  it('顶部卡片：内地钱买卖港股由数据算出', async () => {
+    stub(hkFixture()); renderPage()
+    expect((await screen.findByTestId('ths-hk-summary')).textContent).toContain('11 月 17 日，内地的钱净买入港股 22.04 亿港元')
+  })
+  it('四块都没有时卡片写还没有数据；加载失败时不出结论', async () => {
+    const x = hkFixture(); x.south = null; x.short = null; x.ah = null
+    stub(x); renderPage()
+    expect((await screen.findByTestId('ths-hk-summary')).textContent).toContain('内地的钱买卖港股多少，还没有数')
+    cleanup()
+    stub(null); renderPage()
+    await screen.findByRole('alert')
+    expect(screen.queryByTestId('ths-hk-summary')).toBeNull()
+  })
   it('某一块为空时其余照常显示', async () => {
     const x = hkFixture(); x.short = null; x.ah = null
     stub(x); renderPage()

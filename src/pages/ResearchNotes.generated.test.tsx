@@ -84,13 +84,13 @@ describe('补全公司：研究笔记列表与详情', () => {
       expect(company?.metrics.some(([key]) => key === '上轮结论（存档）')).toBe(true)
     }
     expect(list.find(c => c.code === 'PEP')?.ratioNote).toContain('已撤回')
-    expect(list.find(c => c.code === 'ORCL')?.metrics.some(([key]) => key === '本轮一手现金流证据')).toBe(true)
-    // MSFT、NVDA 已被新财报研究接管：同一份证据转为存档，写明期别，数字不丢
+    // ORCL、MSFT、NVDA 已被新财报研究接管：同一份证据转为存档，写明期别，数字不丢
+    expect(list.find(c => c.code === 'ORCL')?.metrics.some(([key]) => key === '上轮存档·一手现金流证据（截至 2026-08-31）')).toBe(true)
     expect(list.find(c => c.code === 'NVDA')?.metrics.some(([key]) => key === '上轮存档·一手现金流证据（截至 2026-07-26）')).toBe(true)
     const archived = list.find(c => c.code === 'MSFT')?.metrics.find(([key]) => key.includes('一手现金流证据'))
     expect(archived?.[0]).toBe('上轮存档·一手现金流证据（截至 2026-06-30）')
     for (const n of ['FY26Q4', '$55.441bn', '$35.802bn', '$19.639bn']) expect(archived?.[1]).toContain(n)
-    expect(list.find(c => c.code === 'ACN')?.auto).toBe(true)
+    expect(list.find(c => c.code === 'DUK')?.auto).toBe(true)
   })
 
   it('标普列表展示研究边界，覆盖说明可从视图切换打开', async () => {
@@ -123,15 +123,15 @@ describe('补全公司：研究笔记列表与详情', () => {
   it('美股列表包含标普500 补全公司，程序化页标注为「只粗筛过」并可按成熟度筛选', async () => {
     renderAt('/research-notes?tab=category&m=us')
     await waitFor(() => expect(screen.getByText(/再看 \d+ 家（已显示/)).toBeTruthy(), { timeout: 8000 })
-    fireEvent.change(screen.getByPlaceholderText('搜索公司名称或代码'), { target: { value: 'ACN' } })
-    await waitFor(() => expect(screen.getAllByText(/埃森哲/).length).toBeGreaterThan(0))
+    fireEvent.change(screen.getByPlaceholderText('搜索公司名称或代码'), { target: { value: 'DUK' } })
+    await waitFor(() => expect(screen.getAllByText(/杜克能源/).length).toBeGreaterThan(0))
     expect(screen.getAllByText('只粗筛过').length).toBeGreaterThan(0)
     fireEvent.click(screen.getByRole('button', { name: /^数字核对过/ }))
-    await waitFor(() => expect(screen.queryAllByText(/埃森哲/)).toHaveLength(0))
+    await waitFor(() => expect(screen.queryAllByText(/杜克能源/)).toHaveLength(0))
   })
 
   it('补全公司详情页渲染程序化标识、三情景与买入纪律', async () => {
-    renderAt('/research-notes/us/ACN')
+    renderAt('/research-notes/us/DUK')
     await waitFor(() => expect(screen.getAllByText('程序化研究页').length).toBeGreaterThan(0), { timeout: 15000 })
     expect(screen.getAllByText(/Bear/).length).toBeGreaterThan(0)
     expect(screen.getAllByText(/条件价格（研究假设）/).length).toBeGreaterThan(0)
@@ -194,7 +194,7 @@ describe('林奇分组、港股、导出', () => {
   })
 
   it('详情页渲染林奇分类卡与护城河证据', async () => {
-    renderAt('/research-notes/us/ACN')
+    renderAt('/research-notes/us/DUK')
     await waitFor(() => expect(document.querySelector('#cd-lynch')?.textContent).toMatch(/林奇分类：/), { timeout: 8000 })
     expect(screen.getAllByText('定价权').length).toBeGreaterThan(0)
   })

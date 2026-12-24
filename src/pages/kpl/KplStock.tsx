@@ -9,6 +9,7 @@ import { money, num, pct, tone } from '../../features/kpl-daban/StockTable'
 import { isMissingDataError, loadDataJson } from '../../utils/dataJson'
 import { datasetPayload } from '../../utils/datasetEnvelope'
 import { FqProfileCard } from '../../features/fundamental-quant/profile/FqProfileCard'
+import PlainCard from '../../components/PlainCard'
 import '../../styles/market-mood.css'
 import '../../styles/kpl-stock.css'
 
@@ -126,6 +127,8 @@ function StockBody({ data }: { data: StockIndex }): JSX.Element {
   const select = (r: StockRow): void => { const next = new URLSearchParams(params); next.set('code', r.code); setParams(next) }
   return <>
     <PageDataFreshness checkedAt={data.generatedAt} dataDates={[data.asOf]} note="候选池齐备后收盘更新" />
+    {!code && <PlainCard testId="kpl-plain" title="查一只股票：输入名字或代码" action="只看不买。点一只股票，看它最近涨跌和现在贵不贵。"
+      rows={[{ id: 'pool', label: '能查到的股票', word: `${data.stocks.length} 只`, tone: 'mid' }]} />}
     <Card title="股票检索" as="section" className="mm-card">
       <label className="ks-search">代码 / 名称<input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="搜索候选池中的股票" /></label>
       <Segmented items={[...LISTS]} value={list} onChange={setList} label="股票快捷名单" />

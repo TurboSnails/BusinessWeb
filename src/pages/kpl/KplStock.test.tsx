@@ -104,4 +104,17 @@ describe('开盘啦 · 个股', () => {
     expect(source).not.toMatch(/style=\{\{|#[0-9a-fA-F]{3,8}\b|rgba?\(/)
     expect(source).toContain('TableWrap label=')
   })
+
+  it('没选股票时先说怎么用；缺数据时不出这张卡', async () => {
+    stub()
+    renderPage('/market-mood/stock')
+    const card = await screen.findByTestId('kpl-plain')
+    expect(card.textContent).toContain('输入名字或代码')
+    expect(card.textContent).toContain('只看不买')
+    cleanup()
+    vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false, status: 404, json: async () => null })))
+    renderPage('/market-mood/stock')
+    await screen.findByText('个股数据尚未生成或暂不可用')
+    expect(screen.queryByTestId('kpl-plain')).toBeNull()
+  })
 })

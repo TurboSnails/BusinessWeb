@@ -1,4 +1,4 @@
-// 由复核数据生成公开报告（美国九家、港股十一家、A 股九家与美股外国公司四家、A 股龙头十三家、大公司十三家与四家港股、港股第二批十六家、主题研究筛出十二家各一份）。用法：node docs/research/priority-refresh-2026-12-24/build-report.mjs
+// 由复核数据生成公开报告（美国九家、港股十一家、A 股九家与美股外国公司四家、A 股龙头十三家、大公司十三家与四家港股、港股第二批十六家、主题研究筛出十二家、美国软件支付九家各一份）。用法：node docs/research/priority-refresh-2026-12-24/build-report.mjs
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { priceStudy } from '../../../src/data/coverage202612/model.ts'
@@ -10,8 +10,10 @@ import { BIG_REPORT, bigRows } from '../../../src/data/coverage202612/priorityBi
 import { EVENT_REPORT, eventRows, outsideRows } from '../../../src/data/coverage202612/priorityEvent.ts'
 import { HK2_REPORT, hk2Rows } from '../../../src/data/coverage202612/priorityHk2.ts'
 import { POOL_REPORT, poolOutsideRows, poolRows } from '../../../src/data/coverage202612/priorityPool.ts'
+import { SOFTWARE_REPORT, softwareRows } from '../../../src/data/coverage202612/prioritySoftware.ts'
 
 const nameOf = {
+  'us:CRM': '赛富时（CRM）', 'us:INTU': '财捷（INTU）', 'us:ADSK': '欧特克（ADSK）', 'us:NOW': 'ServiceNow（NOW）', 'us:ORCL': '甲骨文（ORCL）', 'us:WDAY': 'Workday（WDAY）', 'us:PYPL': '贝宝（PYPL）', 'us:XYZ': 'Block（XYZ）', 'us:ACN': '埃森哲（ACN）',
   'cn:601138': '工业富联（601138）', 'hk:02382': '舜宇光学（02382）', 'cn:002906': '华阳集团（002906）', 'cn:300014': '亿纬锂能（300014）', 'cn:605117': '德业股份（605117）', 'cn:688411': '海博思创（688411）', 'cn:300408': '三环集团（300408）', 'cn:000960': '锡业股份（000960）', 'cn:002407': '多氟多（002407）', 'cn:688378': '奥来德（688378）', 'us:GLW': '康宁（GLW）', 'us:MDT': '美敦力（MDT）',
   'hk:09618': '京东集团（09618）', 'adr:JD': '京东美股（JD）', 'hk:02618': '京东物流（02618）', 'hk:00780': '同程旅行（00780）', 'hk:00288': '万洲国际（00288）', 'hk:00992': '联想集团（00992）', 'hk:00285': '比亚迪电子（00285）', 'hk:06690': '海尔智家港股（06690）', 'cn:600690': '海尔智家（600690）', 'hk:01099': '国药控股（01099）', 'hk:00175': '吉利汽车（00175）', 'hk:02333': '长城汽车港股（02333）', 'cn:601633': '长城汽车（601633）', 'hk:01772': '赣锋锂业港股（01772）', 'cn:002460': '赣锋锂业（002460）', 'hk:01378': '中国宏桥（01378）', 'hk:00390': '中国中铁港股（00390）', 'cn:601390': '中国中铁（601390）', 'hk:01186': '中国铁建港股（01186）', 'cn:601186': '中国铁建（601186）', 'hk:01800': '中国交建港股（01800）', 'cn:601800': '中国交建（601800）', 'hk:00267': '中信股份（00267）',
   'adr:LEGN': '传奇生物（LEGN）', 'cn:603259': '药明康德（603259）', 'hk:02359': '药明康德港股（02359）', 'us:USB': '合众银行（USB）', 'us:STT': '道富银行（STT）', 'us:CB': '丘博保险（CB）', 'us:RMD': '瑞思迈（RMD）', 'us:GM': '通用汽车（GM）', 'us:NVDA': '英伟达（NVDA）', 'us:ADBE': 'Adobe（ADBE）', 'us:HBAN': '亨廷顿银行（HBAN）', 'us:MTB': '美国制商银行（MTB）',
@@ -109,5 +111,10 @@ write({
   out: POOL_REPORT, rows: [...poolRows, ...poolOutsideRows], title: '主题研究筛出的十二家最新财报复核', h1: '主题研究筛出的十二家，最新财报复核', unitName: 'A 股为元，舜宇为港元，康宁、美敦力为美元', day: '2026 年 12 月 25 日',
   lead: '这十二家是「研究筛出」里按旧估价还算便宜、又没按最新财报重看过的，全部重看了一遍。没有一家够便宜，都先不买。离得最近的是四家，都还差一成多：锡业要跌到约 18 元（现在 20.37），华阳约 20 元（现在 22.96），舜宇约 57 港元（现在 65.2），美敦力约 81 美元（现在 93.34）。德业 12 月 10 日主要工厂着火，损失多少还没说，等有结果再看。多氟多、康宁、奥来德的股价跌了很多，但比算出来的基准价还高。',
   basis: '财务数字来自巨潮资讯、港交所和美国证监会的公告原件，股价倍数用年底收盘价除以当年每股盈利推算。人民币按 1 元 = 1.17 港元换算。A 股三季报都没有审计。',
+})
+write({
+  out: SOFTWARE_REPORT, rows: softwareRows, title: '美国软件和支付公司九家最新财报复核', h1: '美国软件和支付公司九家，最新财报复核', unitName: '美元', day: '2026 年 12 月 25 日',
+  lead: '这九家今年跌了很多，市盈率到了自己多年来最低的一段，看着很便宜。大家怕的是 AI 抢走它们的生意。用最新财报重看以后，没有一家够便宜，都先不买。离得最近的是财捷，要跌到约 241 美元（现在 279），还差一成多：它的盈利最实在，但报税的客户在变少，2 月底和 5 月的财报最要紧。其他几家还差两成左右。便宜的原因各不一样：有的员工股票发得太多，有的借了很多钱，有的主业已经不长了。',
+  basis: '财务数字来自美国证监会网站上的公告原件，少数标明是媒体转述。股价倍数用年底收盘价除以当年每股盈利推算。多数公司自己算的每股盈利没有扣发给员工的股票，各家都写明了口径。',
 })
 console.log('ok')

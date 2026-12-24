@@ -3,12 +3,15 @@
 // 数据：public/data/kpl-review.json（scripts/kpl-review.mjs 收盘后生成）。盘后统计，不是买卖建议。
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Callout, Card, EmptyState, LoadError, Page, PageDataFreshness, Segmented, TableWrap } from '../../components/ui'
+import { EmptyState, LoadError, Page, PageDataFreshness, Segmented, TableWrap } from '../../components/ui'
 import { PageTitle } from '../../components/ui/PageTabs'
 import KplTabs, { KPL_DISCLAIMER } from '../../features/market-mood/KplTabs'
 import MoodChart from '../../features/market-mood/MoodChart'
 import { asKplReview, METHOD, type HistoryDay, type KplReview as Data, type TagStock } from '../../features/kpl-review/model'
 import StockTable, { num, pct, tone, type Col } from '../../features/kpl-daban/StockTable'
+import PlainCard from '../../components/PlainCard'
+import MoodFold from '../../features/market-mood/MoodFold'
+import { dayLabel, NoDataCard } from '../../features/kpl-board/plain'
 import { isMissingDataError, loadDataJson } from '../../utils/dataJson'
 import '../../styles/market-mood.css'
 import '../../styles/kpl-daban.css'
@@ -54,7 +57,7 @@ function Overview({ d }: { d: Data }): JSX.Element {
     { k: '昨日涨停开盘', v: <span className={tone(s.openAvg)}>{pct(s.openAvg)}</span>, sub: `高开占比 ${rateTxt(s.openHighRate)}` },
   ]
   return (
-    <Card title="图解复盘" as="section" className="mm-card" description={`${d.asOf} 收盘后的关键数字，口径见下方各部分。`}>
+    <MoodFold id="kb-review-overview" title="八个关键数字" plain={`涨停 ${s.zt} 家、跌停 ${s.dt} 家，最长连着涨停 ${s.maxBoard ?? '—'} 天。`} description={`${d.asOf} 收盘后的关键数字，口径见下方各部分。`}>
       <div className="rv-overview" role="list" aria-label="复盘总览">
         {cells.map(c => (
           <div key={c.k} className="kd-summary__cell" role="listitem">
@@ -67,7 +70,7 @@ function Overview({ d }: { d: Data }): JSX.Element {
       <p className="rv-links">
         更多：<Link to="/market-mood">市场情绪</Link>（连板天梯、风向标）· <Link to="/market-mood/daban">打板</Link>（涨停 / 炸板 / 跌停列表）· <Link to="/market-mood/plates">板块题材</Link>（板块核心）· <Link to="/market-mood/lhb">龙虎榜</Link>（龙虎榜动向）
       </p>
-    </Card>
+    </MoodFold>
   )
 }
 
@@ -92,7 +95,7 @@ function Effect({ d }: { d: Data }): JSX.Element {
   const s = d.summary, o = d.openDist
   const max = o ? Math.max(1, ...o.buckets.map(b => b.count)) : 1
   return (
-    <Card title="赚钱效应" as="section" className="mm-card">
+    <MoodFold id="kb-review-effect" title="赚钱效应" plain={s.yztAvg === null ? '昨天涨停的股票今天怎样，当天没算出来。' : `昨天涨停的股票，今天平均${s.yztAvg >= 0 ? '涨' : '跌'} ${num(Math.abs(s.yztAvg), 2)}%。`} description="打板成功率就是碰到涨停的股票里，收盘还封住的比例。">
       <dl className="rv-stats">
         <div><dt>打板成功率</dt><dd>{rateTxt(s.sealRate)}<small>{s.zt} / {s.zt + s.zb}</small></dd></div>
         <div><dt>昨日涨停今日盈利率</dt><dd>{rateTxt(s.yztProfit)}<small>昨日涨停 {s.yzt} 家</small></dd></div>
@@ -127,7 +130,7 @@ function Effect({ d }: { d: Data }): JSX.Element {
       ]} />
       <p className="mm-method">{METHOD.effect}</p>
       <p className="mm-method">{METHOD.open}</p>
-    </Card>
+    </MoodFold>
   )
 }
 
@@ -143,16 +146,19 @@ function Highlights({ d }: { d: Data }): JSX.Element {
   const [id, setId] = useState(first?.id ?? '')
   const tag = d.tags.find(t => t.id === id) ?? first
   const ts = d.tagStats
+  const lead = d.tags.reduce<typeof first | undefined>((best, t) => (t.stocks.length > (best?.stocks.length ?? 0) ? t : best), undefined)
   return (
-    <Card title="盘面亮点" as="section" className="mm-card" description="按规则给当日个股打标签；红色标签为正面、绿色为负面。">
+    <>
+    <MoodFold id="kb-review-tags" title="盘面亮点" defaultOpen plain={lead ? `当天「${lead.label}」最多，有 ${lead.stocks.length} 只。` : '当天没有股票符合任何标签。'} description="按规则给当日个股打标签；红色标签为正面、绿色为负面。">
       <Segmented items={d.tags.map(t => ({ id: t.id, label: `${t.label} ${t.stocks.length}` }))} value={tag?.id ?? ''} onChange={setId} label="盘面亮点标签" />
       {tag && (
         <div className="kd-list">
           <p className={`rv-tagdef ${tag.polarity === 'up' ? 'is-up' : 'is-down'}`}><b>{tag.label}</b>：{tag.def}</p>
-          <StockTable label={`${tag.label}个股`} rows={tag.stocks} cols={TAG_COLS} initial={{ key: 'pct', dir: tag.polarity === 'up' ? 'desc' : 'asc' }} empty="今日没有符合该标签的股票" />
+          <StockTable label={`${tag.label}个股`} rows={tag.stocks} cols={TAG_COLS} initial={{ key: 'pct', dir: tag.polarity === 'up' ? 'desc' : 'asc' }} empty="今日没有符合该标签的股票" limit={5} />
         </div>
       )}
-      <h3 className="rv-sub">标签次日表现（历史统计）</h3>
+    </MoodFold>
+    <MoodFold id="kb-review-tagstats" title="这些标签第二天怎样" plain={ts.days ? `这是过去 ${ts.days} 天的统计，不能说明明天会涨。` : '样本还在攒。'}>
       <p className="mm-method">{ts.days ? `样本：${ts.from} 至 ${ts.to} 共 ${ts.days} 个交易日的标签股，在下一交易日的表现。` : '从本页开始采集之日起逐日累积，下一交易日收盘后出现第一批样本。'}</p>
       <TableWrap label="标签次日表现">
         <table className="ui-table kd-table">
@@ -169,7 +175,8 @@ function Highlights({ d }: { d: Data }): JSX.Element {
         </table>
       </TableWrap>
       <p className="mm-method">{METHOD.tagStats}</p>
-    </Card>
+    </MoodFold>
+    </>
   )
 }
 
@@ -177,7 +184,7 @@ function Highlights({ d }: { d: Data }): JSX.Element {
 function Loss({ d }: { d: Data }): JSX.Element {
   const s = d.summary
   return (
-    <Card title="亏钱效应" as="section" className="mm-card">
+    <MoodFold id="kb-review-loss" title="亏钱效应" plain={`昨天涨停、今天跌超 7% 的有 ${s.bigLoss} 只，跌停 ${s.dt} 家。`} description="大面指昨天涨停、今天跌 7% 以上；炸板指涨停后没封住。">
       <dl className="rv-stats">
         <div><dt>大面</dt><dd className={s.bigLoss ? 'mm-down' : undefined}>{s.bigLoss}<small>家</small></dd></div>
         <div><dt>跌停</dt><dd className="mm-down">{s.dt}<small>家</small></dd></div>
@@ -191,7 +198,7 @@ function Loss({ d }: { d: Data }): JSX.Element {
         { id: 'drop7', label: '跌超 7%', pick: h => h.drop7, format: intFmt, kind: 'bar' },
       ]} note="柱色按较前一日增减：红 = 比前一日多，绿 = 比前一日少。" />
       <p className="mm-method">{METHOD.loss} 大幅回撤个股见 <Link to="/market-mood">市场情绪</Link>。</p>
-    </Card>
+    </MoodFold>
   )
 }
 
@@ -200,7 +207,7 @@ function NewHighs({ d }: { d: Data }): JSX.Element {
   const n = d.newHigh, c = d.closes
   const progress = c ? (c.complete ? `快照仓 ${c.from} 至 ${c.to}，共 ${c.days} 个交易日。` : `快照仓回补中：已补 ${c.done} / ${c.universe} 只股票（截至 ${c.end ?? '—'}），补齐后开始计算。`) : ''
   return (
-    <Card title="百日新高" as="section" className="mm-card" description={progress}>
+    <MoodFold id="kb-review-newhigh" title="百日新高" plain={n ? `${n.count} 只股票创了 100 天里的最高价。` : '这项数据还没算好。'} description={progress}>
       {n ? (
         <>
           <dl className="rv-stats">
@@ -230,7 +237,7 @@ function NewHighs({ d }: { d: Data }): JSX.Element {
         </>
       ) : <p className="mm-empty">{c && !c.complete ? '全市场日线快照仓还在回补，补齐后显示百日新高。' : '暂无百日新高数据。'}</p>}
       <p className="mm-method">{METHOD.newHigh}</p>
-    </Card>
+    </MoodFold>
   )
 }
 
@@ -244,11 +251,11 @@ function Intraday({ d }: { d: Data }): JSX.Element | null {
   if (!intra) return null
   const m = INTRA.find(x => x.id === id) ?? INTRA[0]
   return (
-    <Card title="盘中涨停 / 跌停家数" as="section" className="mm-card">
+    <MoodFold id="kb-review-intraday" title="盘中涨停 / 跌停家数" plain={`到收盘：涨停 ${d.summary.zt} 家，跌停 ${d.summary.dt} 家；点开看一天里怎么变的。`}>
       <Segmented items={INTRA.map(x => ({ id: x.id, label: x.label }))} value={id} onChange={setId} label="盘中家数" />
       <MoodChart points={intra.points.map(p => ({ date: p.t, value: p[id] }))} label={`盘中${m.label}累计家数`} format={intFmt} zeroBase tick={t => t} />
       <p className="mm-method">{METHOD.intraday}{intra.missing[id] ? ` 另有 ${intra.missing[id]} 只缺时间，未计入。` : ''}</p>
-    </Card>
+    </MoodFold>
   )
 }
 
@@ -260,7 +267,7 @@ export default function KplReview(): JSX.Element {
       <KplTabs />
       <p className="mm-disclaimer">{KPL_DISCLAIMER}</p>
       {load.state === 'loading' && <p className="mm-empty">加载中…</p>}
-      {load.state === 'missing' && <EmptyState title="复盘数据尚未生成">交易日收盘后（北京 15:10 之后）首次运行数据脚本，这里就会显示赚钱效应、盘面亮点、百日新高等复盘数据。</EmptyState>}
+      {load.state === 'missing' && <><NoDataCard /><EmptyState title="复盘数据尚未生成">交易日收盘后（北京 15:10 之后）首次运行数据脚本，这里就会显示赚钱效应、盘面亮点、百日新高等复盘数据。</EmptyState></>}
       {load.state === 'error' && (
         <LoadError reason="复盘这份读数现在拿不到。" detail={load.message} onRetry={load.retry} />
       )}
@@ -270,20 +277,31 @@ export default function KplReview(): JSX.Element {
 }
 
 function ReviewBody({ d }: { d: Data }): JSX.Element {
+  const s = d.summary
   return (
     <>
       <PageDataFreshness checkedAt={d.generatedAt} dataDates={[d.asOf]} note="收盘后更新" />
+      <PlainCard testId="kpl-plain" title={`${dayLabel(d.asOf)}涨停 ${s.zt} 家，跌停 ${s.dt} 家`}
+        action={s.bigLoss ? `只看不买。昨天涨停的股票里有 ${s.bigLoss} 只今天跌了 7% 以上，别追涨停。` : '只看不买。别追涨停，这些数没有检验过能赚钱。'}
+        rows={[
+          { id: 'zb', label: '涨停后没封住', word: `${s.zb} 家`, tone: 'mid' },
+          { id: 'yzt', label: '昨天涨停的今天', word: s.yztAvg === null ? '当天没算出来' : `平均 ${pct(s.yztAvg)}`, tone: s.yztAvg === null ? 'missing' : 'mid' },
+          { id: 'drop', label: '跌超 7% 的股票', word: `${s.drop7} 家`, tone: 'mid' },
+          { id: 'high', label: '创 100 天新高', word: s.newHigh == null ? '还没算好' : `${s.newHigh} 家`, tone: s.newHigh == null ? 'missing' : 'mid' },
+        ]} />
+      <div className="mm-folds">
       <Overview d={d} />
       <Effect d={d} />
       <Highlights d={d} />
       <Loss d={d} />
       <NewHighs d={d} />
       <Intraday d={d} />
-      <Callout title="口径与来源">
-        <p>{d.note}</p>
-        <p>{METHOD.skipped}</p>
-        <p>来源：{d.sources.map((s, i) => <React.Fragment key={s.id}>{i ? '、' : ''}<a href={s.url} target="_blank" rel="noreferrer">{s.label}</a></React.Fragment>)}。</p>
-      </Callout>
+      <MoodFold id="kb-review-method" title="口径与来源" plain="收盘后的公开数据，规则是本站自己定的。">
+        <p className="mm-method">{d.note}</p>
+        <p className="mm-method">{METHOD.skipped}</p>
+        <p className="mm-method">来源：{d.sources.map((s, i) => <React.Fragment key={s.id}>{i ? '、' : ''}<a href={s.url} target="_blank" rel="noreferrer">{s.label}</a></React.Fragment>)}。</p>
+      </MoodFold>
+      </div>
     </>
   )
 }

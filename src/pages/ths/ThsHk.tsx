@@ -1,13 +1,17 @@
 // 同花顺 · 港股通与AH（/ths-mood/hk）：南向资金、AH 溢价、港股通持股、港股卖空。公开来源、收盘后数据。
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Badge, Callout, Card, EmptyState, LoadError, Page, Segmented, Stat, StatGrid } from '../../components/ui'
+import PlainCard, { type PlainRow } from '../../components/PlainCard'
+import PlainFold from '../../components/PlainFold'
+import { Badge, Callout, EmptyState, LoadError, Page, Segmented, Stat, StatGrid } from '../../components/ui'
 import { PageTitle } from '../../components/ui/PageTabs'
 import ThsTabs, { THS_DISCLAIMER } from '../../features/ths-tabs/ThsTabs'
 import MoodChart from '../../features/market-mood/MoodChart'
 import StockTable, { type Col } from '../../features/kpl-daban/StockTable'
+import MoreRows from '../../features/ths-plain/MoreRows'
 import { METHOD, SKIPPED, ahFxLine, asThsHk, hkd, hkdYi, signed, sumLast, tone, type AhRow, type HoldRow, type ShortRow, type ThsHkData, type TopTrade } from '../../features/ths-hk/model'
 import { loadDataJson } from '../../utils/dataJson'
+import { monthDay } from '../../utils/monthDay'
 import '../../styles/market-mood.css'
 import '../../styles/kpl-daban.css'
 import '../../styles/ths-hk.css'
@@ -50,12 +54,35 @@ const shortCols: Array<Col<ShortRow>> = [
   { key: 'turnover', label: '成交额', num: true, render: r => hkd(r.turnover), sort: r => r.turnover },
 ]
 
+/** 南向净额换成买卖说法 */
+const southWord = (x: number | null): string => x === null ? '算不出来' : `${x < 0 ? '净卖出' : '净买入'} ${hkdYi(Math.abs(x), false)}港元`
+/** 恒生 AH 溢价指数：100 表示两边一样贵 */
+const ahWord = (close: number): string => Math.round(close) === 100 ? '两边差不多贵' : `A 股约${close > 100 ? '贵' : '便宜'} ${Math.round(Math.abs(close - 100))}%`
+
+function Summary({ data }: { data: ThsHkData }): JSX.Element {
+  const { south, ah, holdings, short } = data
+  const net = south ? south.history[south.history.length - 1].net : null
+  const rows: PlainRow[] = [
+    { id: 'south20', label: '内地钱近 20 天', word: south ? southWord(sumLast(south.history, 20)) : '这次没拿到', tone: 'mid' },
+    { id: 'ah', label: '同一公司两地比价', word: ah ? ahWord(ah.index.stats.close) : '这次没拿到', tone: 'mid' },
+    { id: 'short', label: '成交里赌跌的占', word: short ? `${short.market.ratio.toFixed(2)}%` : '这次没拿到', tone: 'mid' },
+    { id: 'hold', label: '内地持股加得最多', word: holdings?.ratioUp[0]?.name ?? '—', tone: 'mid' },
+  ]
+  const dates = [['内地买卖', south?.asOf], ['两地比价', ah?.asOf], ['持股', holdings?.asOf], ['赌跌', short?.asOf]].filter(x => x[1]).map(([k, v]) => `${k} ${v}`).join('，')
+  return <PlainCard testId="ths-hk-summary"
+    title={!south && !ah && !holdings && !short ? '还没有今天的数据' : net === null || !south ? '内地的钱买卖港股多少，还没有数' : `${monthDay(south.asOf)}，内地的钱${net < 0 ? '净卖出' : '净买入'}港股 ${hkdYi(Math.abs(net), false)}港元`}
+    action="只用来看钱往哪儿走，不是买入信号。卖空比例高说明很多人赌它跌，先弄清原因。"
+    rows={rows}
+    note={dates ? `各项日期不一定相同：${dates}。赌跌指卖空（借股票来卖，跌了才赚）。` : undefined} />
+}
+
 function SouthSection({ data }: { data: NonNullable<ThsHkData['south']> }): JSX.Element {
   const [range, setRange] = useState('60')
   const last = data.history[data.history.length - 1]
   const shown = data.history.slice(-Number(range))
   return (
-    <Card title="南向资金（港股通）" as="section" className="mm-card" description={asOfLine(data.asOf)}>
+    <PlainFold id="ths-hk-south" title="南向资金（港股通）" plain={`内地的钱通过港股通买卖港股：近 60 天${southWord(sumLast(data.history, 60))}。`}>
+      <p className="mm-method">{asOfLine(data.asOf)}</p>
       <StatGrid className="th-stats">
         <Stat label="南向净买入" value={<span className={tone(last.net)}>{hkdYi(last.net)}</span>} sub="港元" />
         <Stat label="港股通（沪）" value={<span className={tone(last.netSh)}>{hkdYi(last.netSh)}</span>} />
@@ -72,11 +99,11 @@ function SouthSection({ data }: { data: NonNullable<ThsHkData['south']> }): JSX.
         {([['港股通（沪）十大成交股', data.top10.sh], ['港股通（深）十大成交股', data.top10.sz]] as const).map(([title, rows]) => (
           <div key={title}>
             <h3 className="th-sub">{title}</h3>
-            {rows ? <StockTable label={title} rows={rows} cols={topCols} initial={{ key: 'rank', dir: 'desc' }} /> : <p className="mm-empty">当日该通道休市</p>}
+            {rows ? <MoreRows total={rows.length} unit="只"><StockTable label={title} rows={rows} cols={topCols} initial={{ key: 'rank', dir: 'desc' }} /></MoreRows> : <p className="mm-empty">当日该通道休市</p>}
           </div>
         ))}
       </div>
-    </Card>
+    </PlainFold>
   )
 }
 
@@ -88,7 +115,8 @@ function AhSection({ data }: { data: NonNullable<ThsHkData['ah']> }): JSX.Elemen
   const valid = data.rows.filter(r => r.premium !== null)
   const discount = valid.filter(r => (r.premium as number) < 0).length
   return (
-    <Card title="AH 溢价" as="section" className="mm-card" description={`${asOfLine(data.asOf)} · ${ahFxLine(data.fx)}`}>
+    <PlainFold id="ths-hk-ah" title="AH 溢价" plain={`同一家公司在内地（A 股）和香港（H 股）两个价：按恒生指数算，${ahWord(stats.close)}。`}>
+      <p className="mm-method">{asOfLine(data.asOf)} · {ahFxLine(data.fx)}</p>
       <h3 className="th-sub">恒生沪深港通 AH 股溢价指数（HSAHP）</h3>
       <StatGrid className="th-stats">
         <Stat label="最新收盘" value={stats.close.toFixed(2)} sub={data.index.asOf} />
@@ -100,29 +128,31 @@ function AhSection({ data }: { data: NonNullable<ThsHkData['ah']> }): JSX.Elemen
       <MoodChart label="恒生 AH 股溢价指数走势" points={history.filter(r => r.date > from).map(r => ({ date: r.date, value: r.close }))} format={v => v.toFixed(2)} refs={[{ value: 100, label: 'A、H 同价' }]} />
       <p className="mm-method">{METHOD.ahIndex}</p>
       <h3 className="th-sub">全部 AH 股（{data.rows.length} 只，点表头排序）</h3>
-      <StockTable label="AH 股溢价列表" rows={data.rows.map(r => ({ ...r, code: r.hCode }))} cols={ahCols} initial={{ key: 'premium', dir: 'desc' }} />
+      <MoreRows total={data.rows.length} unit="只"><StockTable label="AH 股溢价列表" rows={data.rows.map(r => ({ ...r, code: r.hCode }))} cols={ahCols} initial={{ key: 'premium', dir: 'desc' }} /></MoreRows>
       <p className="mm-method">{METHOD.ah}</p>
-    </Card>
+    </PlainFold>
   )
 }
 
 function HoldingsSection({ data }: { data: NonNullable<ThsHkData['holdings']> }): JSX.Element {
   return (
-    <Card title="港股通持股变化" as="section" className="mm-card" description={`持股日期：${data.asOf} · 共 ${data.count} 只`}>
+    <PlainFold id="ths-hk-holdings" title="港股通持股变化" plain={data.ratioUp[0] ? `内地投资者手里的港股：${data.ratioUp[0].name}的持股比例加得最多。` : '内地投资者手里的港股：当天没有持股比例增加的。'}>
+      <p className="mm-method">持股日期：{data.asOf} · 共 {data.count} 只。「pp」是百分点。</p>
       <p className="mm-method">{METHOD.holdings}</p>
       <h3 className="th-sub">持股比例增加 Top {data.ratioUp.length}</h3>
-      <StockTable label="港股通持股比例增加排行" rows={data.ratioUp} cols={holdCols} initial={{ key: 'ratioChg', dir: 'desc' }} empty="当日没有持股比例增加的个股" />
+      <MoreRows total={data.ratioUp.length} unit="只"><StockTable label="港股通持股比例增加排行" rows={data.ratioUp} cols={holdCols} initial={{ key: 'ratioChg', dir: 'desc' }} empty="当日没有持股比例增加的个股" /></MoreRows>
       <h3 className="th-sub">持股比例减少 Top {data.ratioDown.length}</h3>
-      <StockTable label="港股通持股比例减少排行" rows={data.ratioDown} cols={holdCols} initial={{ key: 'ratioChg', dir: 'asc' }} empty="当日没有持股比例减少的个股" />
+      <MoreRows total={data.ratioDown.length} unit="只"><StockTable label="港股通持股比例减少排行" rows={data.ratioDown} cols={holdCols} initial={{ key: 'ratioChg', dir: 'asc' }} empty="当日没有持股比例减少的个股" /></MoreRows>
       <h3 className="th-sub">南向重仓（持股市值 Top {data.top.length}）</h3>
-      <StockTable label="港股通持股市值排行" rows={data.top} cols={holdCols} initial={{ key: 'cap', dir: 'desc' }} />
-    </Card>
+      <MoreRows total={data.top.length} unit="只"><StockTable label="港股通持股市值排行" rows={data.top} cols={holdCols} initial={{ key: 'cap', dir: 'desc' }} /></MoreRows>
+    </PlainFold>
   )
 }
 
 function ShortSection({ data }: { data: NonNullable<ThsHkData['short']> }): JSX.Element {
   return (
-    <Card title="港股卖空" as="section" className="mm-card" description={asOfLine(data.asOf)}>
+    <PlainFold id="ths-hk-short" title="港股卖空" plain={`卖空是借股票来卖、赌它跌。全市场成交里占 ${data.market.ratio.toFixed(2)}%。`}>
+      <p className="mm-method">{asOfLine(data.asOf)}</p>
       <StatGrid className="th-stats">
         <Stat label="全市场卖空占比" value={`${data.market.ratio.toFixed(2)}%`} />
         <Stat label="卖空成交额" value={hkd(data.market.short)} sub="港元" />
@@ -131,10 +161,10 @@ function ShortSection({ data }: { data: NonNullable<ThsHkData['short']> }): JSX.
       <MoodChart label="港股全市场卖空占比走势" points={data.history.map(d => ({ date: d.date, value: d.ratio }))} format={v => `${v.toFixed(2)}%`} />
       <p className="mm-method">历史自 {data.since} 起（HKEX 日报表存档可得的最早日期），之后每天累积。</p>
       <h3 className="th-sub">卖空比例最高的 {data.top.length} 只股票</h3>
-      <StockTable label="港股卖空比例排行" rows={data.top} cols={shortCols} initial={{ key: 'ratio', dir: 'desc' }} />
+      <MoreRows total={data.top.length} unit="只"><StockTable label="港股卖空比例排行" rows={data.top} cols={shortCols} initial={{ key: 'ratio', dir: 'desc' }} /></MoreRows>
       <p className="mm-method">{METHOD.short}</p>
       <p className="mm-method">{METHOD.shortLabel}</p>
-    </Card>
+    </PlainFold>
   )
 }
 
@@ -163,24 +193,27 @@ export default function ThsHk(): JSX.Element {
     return () => controller.abort()
   }, [attempt])
   return (
-    <Page className="mm-page th-page">
+    <Page className="mm-page th-page tp-page">
       <PageTitle>同花顺 · 港股通与AH</PageTitle>
       <ThsTabs />
       <p className="mm-disclaimer">{THS_DISCLAIMER}</p>
-      <p className="mm-method">对照同花顺 App 的南下资金、AH 溢价分析、港股通持股与卖空比例异动。港股交易日历与 A 股不同，四块数据各自标注日期；恒指等指数行情见 <Link to="/pulse">股市热力图</Link> 与 <Link to="/monitor">宏观温度</Link>。</p>
       {loading ? <p role="status">正在读取港股通与 AH 数据…</p> : error ? (
         <LoadError reason="港股通与AH这份读数现在拿不到。" detail={error} onRetry={retry} />
       ) : !data ? <EmptyState title="暂无港股通与AH数据">收盘后完整采集成功再更新；数据文件缺失、不可用或格式异常时不展示。</EmptyState> : <>
-        <p className="mm-method">采集时间：{new Date(data.generatedAt).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false })}（北京）。某一块当天采集失败时沿用上一次的结果，以该块标注的日期为准。</p>
+        <Summary data={data} />
         {data.south ? <SouthSection data={data.south} /> : <EmptyState title="南向资金暂缺">来源未返回完整数据。</EmptyState>}
         {data.ah ? <AhSection data={data.ah} /> : <EmptyState title="AH 溢价暂缺">来源未返回完整数据。</EmptyState>}
         {data.holdings ? <HoldingsSection data={data.holdings} /> : <EmptyState title="港股通持股暂缺">来源未返回完整数据。</EmptyState>}
         {data.short ? <ShortSection data={data.short} /> : <EmptyState title="港股卖空暂缺">来源未返回完整数据。</EmptyState>}
+        <PlainFold id="ths-hk-notes" title="口径与未做的部分" plain="数据从哪里来、哪些没做。">
+        <p className="mm-method">对照同花顺 App 的南下资金、AH 溢价分析、港股通持股与卖空比例异动。港股交易日历与 A 股不同，四块数据各自标注日期；恒指等指数行情见 <Link to="/pulse">股市热力图</Link> 与 <Link to="/monitor">宏观温度</Link>。</p>
+        <p className="mm-method">采集时间：{new Date(data.generatedAt).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false })}（北京）。某一块当天采集失败时沿用上一次的结果，以该块标注的日期为准。</p>
         <Callout title="口径与未做的部分">
           <ul className="th-skip">{SKIPPED.map(([what, why]) => <li key={what}><strong>{what}</strong>：{why}</li>)}</ul>
           <p>本页只陈列公开统计，不构成任何买卖依据。</p>
         </Callout>
         <p className="mm-method">公开来源：{data.sources.map(s => <React.Fragment key={s.url}><a href={s.url} target="_blank" rel="noreferrer">{s.label}</a>{' '}</React.Fragment>)}</p>
+        </PlainFold>
       </>}
     </Page>
   )

@@ -25,7 +25,7 @@ export type Col<T> = {
  * 个股表：首列（名称代码）吸附，窄屏表格内部横向滚动；点表头排序（再点切换升降序）。
  * expand（可选）：返回该行的展开内容；不为 null 时名称旁出现展开按钮，点开在下一行显示。
  */
-export default function StockTable<T extends { code: string; name: string }>({ label, rows, cols: allCols, initial, empty = '今日暂无', expand, expandLabel = '展开' }: {
+export default function StockTable<T extends { code: string; name: string }>({ label, rows, cols: allCols, initial, empty = '今日暂无', expand, expandLabel = '展开', limit }: {
   label: string
   rows: T[]
   cols: Array<Col<T>>
@@ -33,9 +33,12 @@ export default function StockTable<T extends { code: string; name: string }>({ l
   empty?: string
   expand?: (r: T) => React.ReactNode | null
   expandLabel?: string
+  /** 可选：先只露前几行（按当前排序），其余用「再看 N 条」展开 */
+  limit?: number
 }): JSX.Element {
   const [sort, setSort] = useState<{ key: string; dir: 'asc' | 'desc' } | null>(initial ?? null)
   const [open, setOpen] = useState<Set<string>>(() => new Set())
+  const [all, setAll] = useState(false)
   // 整列都没有数的不列（三行以上才算）；只有给了 sort 取值的列才判断得出来
   const cols = useMemo(() => rows.length < 3 ? allCols : allCols.filter(c => !c.sort || rows.some(r => { const v = c.sort?.(r); return v !== null && v !== undefined && v !== '' })), [allCols, rows])
   const sorted = useMemo(() => {
@@ -54,6 +57,7 @@ export default function StockTable<T extends { code: string; name: string }>({ l
   if (!rows.length) return <p className="mm-empty">{empty}</p>
   const click = (key: string): void => setSort(s => (s?.key === key ? { key, dir: s.dir === 'desc' ? 'asc' : 'desc' } : { key, dir: 'desc' }))
   return (
+    <>
     <TableWrap label={label} stickyFirst stickyHeader className="kd-wrap">
       <table className="ui-table kd-table">
         <thead>
@@ -70,7 +74,7 @@ export default function StockTable<T extends { code: string; name: string }>({ l
           </tr>
         </thead>
         <tbody>
-          {sorted.map(r => {
+          {(limit && !all ? sorted.slice(0, limit) : sorted).map(r => {
             const extra = expand ? expand(r) : null
             const isOpen = extra !== null && open.has(r.code)
             const toggle = (): void => setOpen(s => { const n = new Set(s); if (n.has(r.code)) n.delete(r.code); else n.add(r.code); return n })
@@ -90,5 +94,7 @@ export default function StockTable<T extends { code: string; name: string }>({ l
         </tbody>
       </table>
     </TableWrap>
+    {!!limit && rows.length > limit && <button type="button" className="kb-more" aria-expanded={all} onClick={() => setAll(v => !v)}>{all ? '收起' : `再看 ${rows.length - limit} 条`}</button>}
+    </>
   )
 }

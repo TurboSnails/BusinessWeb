@@ -70,6 +70,54 @@ export function parseKline(body, asOf) {
 }
 /** 当天收盘价：最后一根 K 线必须是 asOf，否则（停牌、未上市）为 null，不用更早的日子 */
 export const closeOn = (bars, asOf) => (bars?.length && bars.at(-1).date === asOf ? bars.at(-1).close : null)
+
+/** 跟着指数被动进出的基金：持股过 5% 后每次进出都要报，一只就能有上百亿，不是「大股东」的买卖决定 */
+export const isIndexFund = (holder) => /交易型开放式|ETF/i.test(String(holder ?? ''))
+
+/**
+ * 腾讯批量行情（qt.gtimg.cn，GBK 解码后的文本）→ Map(代码 → {price, prev, halt})。只收时间戳是 asOf 的，价格只认 15:00 以后的（本脚本 15:30 后才跑）。
+ * 字段 3 现价、4 昨收（除权日已调整）、6 成交量、30 时间戳。成交量为 0 = 当天停牌。
+ */
+export function parseCloseQuotes(text, asOf) {
+  const out = new Map(), day = asOf.replaceAll('-', '')
+  for (const [, code, body] of String(text).matchAll(/v_(?:sh|sz|bj)(\d{6})="([^"]*)"/g)) {
+    const f = body.split('~'), ts = String(f[30] ?? '')
+    const price = num(f[3]), prev = num(f[4]), volume = num(f[6])
+    if (ts.slice(0, 8) !== day || volume === null) continue
+    if (volume === 0) out.set(code, { price: null, prev, halt: true }) // 停牌股的时间戳停在当天 09:00
+    else if (ts.slice(8, 12) >= '1500' && price !== null && price > 0) out.set(code, { price, prev, halt: false })
+  }
+  return out
+}
+/** 新浪后复权系数（finance.sina.com.cn/realstock/company/<代码>/hfq.js）→ [{date, f}]，按日期从新到旧；date 起（含）用这个系数 */
+export function parseSinaFactors(text) {
+  const m = /=\s*(\{[\s\S]*?\})\s*(?:\/\*|$)/.exec(String(text).trim())
+  let data
+  try { data = JSON.parse(m?.[1] ?? '').data } catch { return null }
+  if (!Array.isArray(data) || !data.length) return null
+  const out = data.map((r) => ({ date: dateOf(r?.d), f: num(r?.f) }))
+  return out.every((r) => r.date && r.f > 0) ? out.sort((a, b) => (a.date < b.date ? 1 : -1)) : null
+}
+/** 不复权收盘 × 复权系数：fqt=2 后复权；fqt=1 前复权（除以最新系数，最后一根等于原始收盘） */
+export function adjustBars(bars, factors, fqt) {
+  if (!bars?.length || !factors?.length) return null
+  const at = (date) => factors.find((x) => x.date <= date)?.f ?? null
+  const base = Number(fqt) === 2 ? 1 : at(bars.at(-1).date)
+  const out = bars.map((b) => ({ date: b.date, close: at(b.date) === null || !base ? null : round(b.close * at(b.date) / base, 4) }))
+  return out.every((b) => b.close !== null) ? out : null
+}
+/**
+ * 日 K 少了 asOf 这一根时用当天收盘行情补上（腾讯日 K 在运行器上常常还停在上一个交易日，2026-12-24 解禁 146 批里 83 批因此没有金额）。
+ * 只在最后一根正好是上一个交易日时补；昨收与最后一根不一致（当天除权、或后复权）时，按「现价 ÷ 昨收」接上，涨跌幅不变。
+ */
+export function withQuote(bars, quote, asOf, fqt = 1) {
+  const last = bars?.at?.(-1)
+  if (!last || last.date !== prevTradingDay(asOf) || !quote || quote.halt || !(quote.prev > 0)) return bars
+  if (Number(fqt) === 2) return [...bars, { date: asOf, close: round(last.close * quote.price / quote.prev, 4) }]
+  const k = quote.prev / last.close
+  const base = Math.abs(k - 1) < 0.0005 ? bars : bars.map((b) => ({ date: b.date, close: round(b.close * k, 4) }))
+  return [...base, { date: asOf, close: quote.price }]
+}
 const pctOf = (a, b) => (a === null || b === null || !(b > 0) ? null : round((a / b - 1) * 100, 2))
 
 /* ---------------- 新股与次新 ---------------- */
@@ -149,10 +197,14 @@ export function liftPerf(bars, date) {
   return { tDate, d1: pctOf(at.get(tDate) ?? null, base), d5: pctOf(at.get(d5Date) ?? null, base) }
 }
 
-/** 解禁市值（元）= 解禁股数 × asOf 收盘价（东财报表里的市值按「最新价」算、不带日期，这里按数据日期重算） */
-export function buildLift(upRows, pastRows, barsByCode, asOf) {
+/** 解禁市值（元）= 解禁股数 × asOf 收盘价（东财报表里的市值按「最新价」算、不带日期，这里按数据日期重算）。收盘价先取日 K，没有再取当天行情；halt = 当天停牌 */
+export function buildLift(upRows, pastRows, barsByCode, asOf, quotes = new Map()) {
   const upFrom = addDays(asOf, 1), upTo = addDays(asOf, WINDOW), pastFrom = addDays(asOf, -WINDOW + 1)
-  const withCap = (r) => { const close = closeOn(barsByCode.get(r.code), asOf); return { ...r, close, cap: close !== null && r.shares !== null ? Math.round(r.shares * 1e4 * close) : null } }
+  const withCap = (r) => {
+    const q = quotes.get(r.code)
+    const close = closeOn(barsByCode.get(r.code), asOf) ?? (q && !q.halt ? q.price : null)
+    return { ...r, close, cap: close !== null && r.shares !== null ? Math.round(r.shares * 1e4 * close) : null, ...(close === null && q?.halt ? { halt: true } : {}) }
+  }
   const upcoming = parseLift(upRows).filter((r) => r.date >= upFrom && r.date <= upTo).map(withCap).sort((a, b) => (a.date === b.date ? (b.cap ?? -1) - (a.cap ?? -1) : a.date < b.date ? -1 : 1))
   const byDate = new Map()
   for (const r of upcoming) { const d = byDate.get(r.date) ?? { date: r.date, count: 0, cap: 0, capMissing: 0 }; d.count++; if (r.cap === null) d.capMissing++; else d.cap += r.cap; byDate.set(r.date, d) }
@@ -173,7 +225,7 @@ export function buildLift(upRows, pastRows, barsByCode, asOf) {
 
 /* ---------------- 重要股东增减持 ---------------- */
 
-/** 增减持明细；金额 = 变动股数 × 公告披露的成交均价；均价未披露（如 ETF 被动调仓、协议转让等）时金额为 null，不用收盘价估算 */
+/** 增减持明细；金额 = 变动股数 × 公告披露的成交均价；均价未披露（如协议转让）时金额为 null，不用收盘价估算。指数基金被动进出的不收 */
 export function parseHolders(rows, asOf) {
   const from = addDays(asOf, -WINDOW + 1)
   return rows
@@ -188,7 +240,7 @@ export function parseHolders(rows, asOf) {
         amount: shares !== null && avg !== null ? Math.round(shares * 1e4 * avg) * sign : null, way: str(r.MARKET) || null,
       }
     })
-    .filter((r) => /^\d{6}$/.test(r.code) && (r.dir === '增持' || r.dir === '减持') && r.notice && r.notice >= from && r.notice <= asOf)
+    .filter((r) => !isIndexFund(r.holder) && /^\d{6}$/.test(r.code) && (r.dir === '增持' || r.dir === '减持') && r.notice && r.notice >= from && r.notice <= asOf)
     .sort((a, b) => (a.notice === b.notice ? Math.abs(b.amount ?? 0) - Math.abs(a.amount ?? 0) : a.notice < b.notice ? 1 : -1))
 }
 
@@ -210,6 +262,25 @@ export function holderRank(list, top = 20) {
   }
 }
 
+/** 买卖总额估算（元）：有均价用均价，没有的用该条记录所列收盘价；连收盘价也没有的只计数。与「市场」页的月度口径一致 */
+function estimateHolders(rows, asOf) {
+  const from = addDays(asOf, -WINDOW + 1)
+  const est = { inc: 0, dec: 0, estimated: 0, unpriced: 0 }, seen = { inc: 0, dec: 0 }, priced = { inc: 0, dec: 0 }
+  for (const r of rows) {
+    const dir = str(r.DIRECTION), notice = dateOf(r.NOTICE_DATE), n = num(r.CHANGE_NUM), avg = num(r.TRADE_AVERAGE_PRICE), price = avg ?? num(r.CLOSE_PRICE)
+    if ((dir !== '增持' && dir !== '减持') || !notice || notice < from || notice > asOf || isIndexFund(r.HOLDER_NAME)) continue
+    const k = dir === '增持' ? 'inc' : 'dec'
+    seen[k]++
+    if (n === null || price === null) { est.unpriced++; continue }
+    if (avg === null) est.estimated++
+    priced[k]++
+    est[k] += Math.abs(n) * 1e4 * price
+  }
+  // 该方向有记录但一条都没有价格 → null（缺失，不当 0）
+  const total = (k) => (seen[k] && !priced[k] ? null : Math.round(est[k]))
+  return { ...est, inc: total('inc'), dec: total('dec') }
+}
+
 export function buildHolders(rows, asOf) {
   const list = parseHolders(rows, asOf)
   // 该方向没有记录 → 0（真实的 0）；有记录但一条都没有金额 → null（缺失，不当 0）
@@ -223,7 +294,7 @@ export function buildHolders(rows, asOf) {
     incCount: list.filter((r) => r.dir === '增持').length, decCount: list.filter((r) => r.dir === '减持').length,
     incAmount: sum('增持'), decAmount: sum('减持'), missing: list.filter((r) => r.amount === null).length,
     incMissing: list.filter((r) => r.dir === '增持' && r.amount === null).length, decMissing: list.filter((r) => r.dir === '减持' && r.amount === null).length,
-    rows: list, rank: holderRank(list),
+    est: estimateHolders(rows, asOf), rows: list, rank: holderRank(list),
   }
 }
 
@@ -301,7 +372,9 @@ export function shouldReplace(prev, next) {
   if (prev.asOf !== next.asOf) return prev.asOf < next.asOf
   const a = prev.quality, b = next.quality
   if (!a || !b) return true
-  return !(b.klineMiss > a.klineMiss)
+  if (b.klineMiss !== a.klineMiss) return b.klineMiss < a.klineMiss
+  // 没拿到收盘价的个数（旧文件没有这一项：当作更差，让新的换上去）
+  return !(b.noClose > (a.noClose ?? Infinity))
 }
 
 /** 历史：每个数据日期一条摘要，同日覆盖 */

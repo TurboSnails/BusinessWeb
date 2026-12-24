@@ -1,16 +1,20 @@
 // 同花顺 · 可转债（/ths-mood/cbond）：对照同花顺 App 可转债专区（转债全景、选债、套利机会、打新债与抢权配债），用东财公开数据在收盘后重做。
 // 数据：public/data/ths-tab-cbond.json（scripts/ths-cbond.mjs 生成）。盘后统计，不是买卖建议。
 import React, { useEffect, useMemo, useState } from 'react'
-import { Callout, Card, EmptyState, LoadError, Page, PageDataFreshness, Segmented } from '../../components/ui'
+import PlainCard, { type PlainRow } from '../../components/PlainCard'
+import PlainFold from '../../components/PlainFold'
+import { Callout, EmptyState, LoadError, Page, PageDataFreshness, Segmented } from '../../components/ui'
 import { PageTitle } from '../../components/ui/PageTabs'
 import ThsTabs, { THS_DISCLAIMER } from '../../features/ths-tabs/ThsTabs'
 import MoodChart from '../../features/market-mood/MoodChart'
 import StockTable, { num, pct, tone, type Col } from '../../features/kpl-daban/StockTable'
+import MoreRows from '../../features/ths-plain/MoreRows'
 import {
   applyFilter, asThsCbond, FILTERS, METHOD, type Bin, type BondRow, type CallRow, type DiscountRow, type DownRow, type FilterId, type HistoryDay,
   type IssueRow, type MaturityRow, type ThsCbond as Data,
 } from '../../features/ths-cbond/model'
 import { isMissingDataError, loadDataJson } from '../../utils/dataJson'
+import { monthDay } from '../../utils/monthDay'
 import '../../styles/market-mood.css'
 import '../../styles/kpl-daban.css'
 import '../../styles/ths-cbond.css'
@@ -42,6 +46,28 @@ function useCbond(): Load & { retry: () => void } {
 const yi = (x: number | null | undefined): string => (x == null ? '—' : `${num(x / 1e8, 2)} 亿`)
 const dateOr = (x: string | null | undefined): string => x ?? '—'
 const days = (hit: number | null, need: number | null, calc: number | null): string => (hit == null ? '—' : `${hit} / ${need ?? '—'}${calc ? `（${calc} 日内）` : ''}`)
+
+/* ---------- 大白话结论 ---------- */
+/** 申购日不早于数据日的新债 */
+const upcoming = (d: Data): IssueRow[] => d.issues.filter(r => r.applyDate !== null && r.applyDate >= d.asOf).sort((a, b) => (a.applyDate as string).localeCompare(b.applyDate as string))
+
+function Summary({ d }: { d: Data }): JSX.Element {
+  const s = d.summary
+  const called = d.call.filter(r => r.status === 'announced')
+  const next = upcoming(d)
+  const rows: PlainRow[] = [
+    { id: 'index', label: '转债整体涨跌', word: pct(d.index.pct), tone: 'mid' },
+    { id: 'median', label: '一半的价格高于', word: `${num(s.medianPrice, 2)} 元`, tone: 'mid' },
+    { id: 'premium', label: '比换成股票平均贵', word: pct(s.avgPremium, 2, false), tone: 'mid' },
+    { id: 'call', label: '公告要提前收回的', word: `${called.length} 只`, tone: called.length ? 'bad' : 'mid' },
+    { id: 'issue', label: '可以申购的新债', word: next.length ? next.slice(0, 2).map(r => `${r.name}（${(r.applyDate as string).slice(5)}）`).join('、') : '没有', tone: 'mid' },
+  ]
+  return <PlainCard testId="ths-cbond-summary"
+    title={`${monthDay(d.asOf)} ${s.count} 只可转债：${s.up} 只涨，${s.down} 只跌`}
+    action={called.length ? '手里有已公告强赎（公司要低价提前收回）的转债，赶紧看公告里的最后日期，别错过卖出或换股。' : '只用来看行情和避坑，不是买入信号。'}
+    rows={rows}
+    note="可转债是可以换成股票的债券。名单和日期点开下面「套利与条款」看。" />
+}
 
 /* ---------- 全景 ---------- */
 function Overview({ d }: { d: Data }): JSX.Element {
@@ -99,11 +125,13 @@ function Distribution({ d }: { d: Data }): JSX.Element {
     pct: <Histogram bins={s.pctBins} label="涨跌幅分布" kind="pct" />,
   }
   return (
-    <Card title="分布" as="section" className="mm-card" description={`${d.asOf} 收盘，${s.count} 只转债。`}>
+    <>
+      <h3 className="cb-subtitle">分布</h3>
+      <p className="mm-method">{d.asOf} 收盘，{s.count} 只转债。</p>
       <Segmented items={DISTS.map(x => ({ ...x }))} value={id} onChange={setId} label="分布类型" />
       <div className="cb-block">{body[id]}</div>
       <p className="mm-method">{METHOD.universe} {METHOD.overview}</p>
-    </Card>
+    </>
   )
 }
 
@@ -119,12 +147,15 @@ const METRICS: Metric[] = [
 function Trend({ d }: { d: Data }): JSX.Element {
   const [id, setId] = useState('index')
   const m = METRICS.find(x => x.id === id) ?? METRICS[0]
+  const last = d.indexHistory[d.indexHistory.length - 1]
+  const first = d.indexHistory[0]
+  const moved = last?.close == null || first?.close == null || first === last ? '' : `，比 ${first.date} ${last.close >= first.close ? '高' : '低'}`
   return (
-    <Card title="全景走势" as="section" className="mm-card">
+    <PlainFold id="ths-cbond-trend" title="全景走势" plain={`转债整体指数 ${num(d.index.close, 2)} 点${moved}。`}>
       <Segmented items={METRICS.map(x => ({ id: x.id, label: x.label }))} value={id} onChange={setId} label="走势指标" />
       <MoodChart points={m.points(d)} label={`${m.label}走势`} format={m.format} />
       <p className="mm-method">{m.note} {METHOD.history}</p>
-    </Card>
+    </PlainFold>
   )
 }
 
@@ -149,14 +180,15 @@ function Screener({ d }: { d: Data }): JSX.Element {
   const [f, setF] = useState<FilterId>('all')
   const rows = useMemo(() => applyFilter(d.rows, f), [d.rows, f])
   return (
-    <Card title="选债" as="section" className="mm-card" description={`全部 ${d.rows.length} 只存续转债，点表头排序。`}>
+    <PlainFold id="ths-cbond-screener" title="选债" plain={`${d.rows.length} 只转债，可以按价格低、溢价低这些条件挑。`}>
+      <p className="mm-method">全部 {d.rows.length} 只存续转债，点表头排序。转股溢价率是转债价格比换成股票值的钱贵多少；「双低」是价格和溢价率加起来低。</p>
       <Segmented items={FILTERS.map(x => ({ ...x }))} value={f} onChange={setF} label="选债筛选" />
       <div className="kd-list">
-        <StockTable key={f} label="选债表" rows={rows} cols={BOND_COLS} initial={f === 'dual' || f === 'all' ? { key: 'dual', dir: 'asc' } : { key: 'premium', dir: 'asc' }} empty="没有符合条件的转债" />
+        <MoreRows key={f} total={rows.length} unit="只"><StockTable label="选债表" rows={rows} cols={BOND_COLS} initial={f === 'dual' || f === 'all' ? { key: 'dual', dir: 'asc' } : { key: 'premium', dir: 'asc' }} empty="没有符合条件的转债" /></MoreRows>
       </div>
       <p className="mm-method">共 {rows.length} 只。{METHOD.dualLow}</p>
       <p className="mm-method">{METHOD.ytm} {METHOD.remain}</p>
-    </Card>
+    </PlainFold>
   )
 }
 
@@ -221,11 +253,12 @@ function Arbitrage({ d }: { d: Data }): JSX.Element {
     maturity: [<StockTable key="m" label="到期与回售" rows={d.maturity} cols={MATURITY_COLS} initial={{ key: 'years', dir: 'asc' }} empty="一年内没有到期或回售期内的转债" />, METHOD.maturity],
   }
   return (
-    <Card title="套利与条款" as="section" className="mm-card" description="收盘后的条款统计，不是交易建议。">
+    <PlainFold id="ths-cbond-clauses" title="套利与条款" plain={`${d.call.filter(r => r.status === 'announced').length} 只公告强赎（公司提前收回），${d.down.filter(r => r.status === 'proposed').length} 只提议下修（把换股价调低）。`}>
+      <p className="mm-method">收盘后的条款统计，不是交易建议。回售是按约定价卖回给公司。</p>
       <Segmented items={ARBS.map(x => ({ id: x.id, label: `${x.label} ${counts[x.id]}` }))} value={id} onChange={setId} label="套利与条款分类" />
-      <div className="kd-list">{body[id][0]}</div>
+      <div className="kd-list"><MoreRows key={id} total={counts[id]} unit="只">{body[id][0]}</MoreRows></div>
       <p className="mm-method">{body[id][1]}</p>
-    </Card>
+    </PlainFold>
   )
 }
 
@@ -253,25 +286,28 @@ const RIGHTS_COLS: Array<Col<IssueRow>> = [
   { key: 'scale', label: '发行规模', num: true, render: r => (r.scale == null ? '—' : `${num(r.scale, 2)} 亿`), sort: r => r.scale },
 ]
 function Issues({ d }: { d: Data }): JSX.Element {
+  const next = upcoming(d)[0]
   return (
-    <Card title="打新债日历" as="section" className="mm-card">
-      <StockTable label="打新债" rows={d.issues} cols={ISSUE_COLS} initial={{ key: 'apply', dir: 'desc' }} empty="最近 45 天没有转债申购" />
+    <PlainFold id="ths-cbond-issues" title="打新债日历" plain={next ? `打新债是申购新发的转债。下一只：${next.name}，${next.applyDate}。` : '打新债是申购新发的转债。现在没有等着申购的。'}>
+      <MoreRows total={d.issues.length} unit="只"><StockTable label="打新债" rows={d.issues} cols={ISSUE_COLS} initial={{ key: 'apply', dir: 'desc' }} empty="最近 45 天没有转债申购" /></MoreRows>
       <p className="mm-method">{METHOD.issues}</p>
       <h3 className="cb-subtitle">抢权配债</h3>
-      <StockTable label="抢权配债" rows={d.rights} cols={RIGHTS_COLS} initial={{ key: 'record', dir: 'asc' }} empty="目前没有股权登记日在今天或之后的已公告发行" />
+      <p className="mm-method">抢权配债：先买股票，好拿到优先认购新转债的资格；股价跌了可能得不偿失。</p>
+      <MoreRows total={d.rights.length} unit="只"><StockTable label="抢权配债" rows={d.rights} cols={RIGHTS_COLS} initial={{ key: 'record', dir: 'asc' }} empty="目前没有股权登记日在今天或之后的已公告发行" /></MoreRows>
       <p className="mm-method">{METHOD.rights}</p>
-    </Card>
+    </PlainFold>
   )
 }
 
 export default function ThsCbond(): JSX.Element {
   const load = useCbond()
   return (
-    <Page className="mm-page cb-page">
+    <Page className="mm-page cb-page tp-page">
       <PageTitle>同花顺 · 可转债</PageTitle>
       <ThsTabs />
       <p className="mm-disclaimer">{THS_DISCLAIMER}</p>
       {load.state === 'loading' && <p className="mm-empty">加载中…</p>}
+      {load.state === 'missing' && <PlainCard testId="ths-cbond-summary" title="还没有今天的数据" action="先不用做什么，等收盘后数据更新再来看。" rows={[]} />}
       {load.state === 'missing' && <EmptyState title="可转债数据尚未生成">交易日收盘后运行数据脚本，这里就会显示转债全景、选债表、条款进度与打新债日历。</EmptyState>}
       {load.state === 'error' && (
         <LoadError reason="可转债这份读数现在拿不到。" detail={load.message} onRetry={load.retry} />
@@ -285,18 +321,23 @@ function CbondBody({ d }: { d: Data }): JSX.Element {
   return (
     <>
       <PageDataFreshness checkedAt={d.generatedAt} dataDates={[d.asOf]} note={d.source === 'snapshot' ? '收盘后更新（当日逐日估值表未出，使用收盘行情快照）' : '收盘后更新'} />
-      <Overview d={d} />
-      <Distribution d={d} />
+      <Summary d={d} />
+      <PlainFold id="ths-cbond-overview" title="全景数字和分布" plain={`价格在 100 元以下的有 ${d.summary.priceBins[0]?.n ?? '—'} 只，可以马上换股套价差的（折价）有 ${d.discount.length} 只。`}>
+        <Overview d={d} />
+        <Distribution d={d} />
+      </PlainFold>
       <Trend d={d} />
       <Screener d={d} />
       <Arbitrage d={d} />
       <Issues d={d} />
+      <PlainFold id="ths-cbond-notes" title="口径与来源" plain="数据从哪里来、怎么算的。">
       <Callout title="口径与来源">
         <p>{d.note}</p>
         <p>{METHOD.clause}</p>
         <p>{METHOD.skipped}</p>
         <p>来源：{d.sources.map((s, i) => <React.Fragment key={s.id}>{i ? '、' : ''}<a href={s.url} target="_blank" rel="noreferrer">{s.label}</a></React.Fragment>)}。</p>
       </Callout>
+      </PlainFold>
     </>
   )
 }

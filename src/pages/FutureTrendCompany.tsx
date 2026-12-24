@@ -10,7 +10,8 @@ import PlainCard from '../components/PlainCard'
 import PlainFold from '../components/PlainFold'
 import { researchSources, type SourceRecord } from '../features/future-trends/researchSources'
 import { companyVerdict, firstSentence, plainResearchText as plain, splitMetrics } from '../features/future-trends/companyPlain'
-import { monthDay, ReviewLink } from '../features/research/ReviewNotes'
+import { ReviewLink } from '../features/research/ReviewNotes'
+import { monthDay } from '../utils/monthDay'
 import { findReviewed, useReviewedGates } from '../features/research/reviewedGates'
 
 function List({ items }: { items: string[] }): JSX.Element { return <ul>{items.map((x, i) => <li key={i}>{plain(x)}</li>)}</ul> }

@@ -96,6 +96,29 @@ describe('开盘啦 · 互动问答页', () => {
   })
 })
 
+describe('开盘啦 · 互动问答页 · 大白话', () => {
+  it('有数据：卡片说清几家公司回了几个问题，明细块收起', async () => {
+    ok()
+    renderPage()
+    const card = await screen.findByTestId('ir-verdict')
+    expect(card.textContent).toMatch(/11 月 17 日：\d+ 家公司回复了股民 3 个问题/)
+    expect(card.textContent).toContain('不是买入信号')
+    expect(document.querySelector('#ir-qa details')?.hasAttribute('open')).toBe(false)
+    fireEvent.click(within(screen.getByRole('list', { name: '关键词热度' })).getByRole('button', { name: /算力/ }))
+    expect(document.querySelector('#ir-qa details')?.hasAttribute('open')).toBe(true)
+  })
+  it('没数据说还没有；加载失败不给结论', async () => {
+    stub({})
+    renderPage()
+    expect((await screen.findByTestId('ir-verdict')).textContent).toContain('还没有今天的数据')
+    cleanup()
+    stub({ 'kpl-irm.json': { body: { version: 2 } } })
+    renderPage()
+    expect(await screen.findByText('数据文件格式不对')).toBeTruthy()
+    expect(screen.queryByTestId('ir-verdict')).toBeNull()
+  })
+})
+
 describe('数据模型', () => {
   it('次要部分缺失按空处理；关键字段缺失返回 null；明细日期必须一致', () => {
     const f = irmFixture()

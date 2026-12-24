@@ -8,8 +8,9 @@
 // 用法：node scripts/ths-datacenter.mjs   （AS_OF=YYYY-MM-DD 可指定数据日期，只用于排查）
 import fs from 'node:fs'
 import path from 'node:path'
-import { addDays, aimCodes, buildBuyback, buildReports, groupReports, okDayFile, pickReportDay, reportDayFile, reportFetchRange, staleReportFiles, withUpside, buildCalendar, buildGoodwill, buildHolders, buildLift, buildPledge, buildSubNew, checkComplete, closeOn, GOODWILL_LINES, latestPeriod, mergeHistory, parseKline, PLEDGE_LINES, secidOf, shouldReplace, SUBNEW_DAYS, targetDay, WINDOW } from './ths-datacenter-lib.mjs'
+import { addDays, adjustBars, aimCodes, buildBuyback, buildReports, groupReports, okDayFile, pickReportDay, reportDayFile, reportFetchRange, staleReportFiles, withUpside, buildCalendar, buildGoodwill, buildHolders, buildLift, buildPledge, buildSubNew, checkComplete, closeOn, GOODWILL_LINES, latestPeriod, mergeHistory, parseKline, parseCloseQuotes, parseSinaFactors, PLEDGE_LINES, secidOf, shouldReplace, SUBNEW_DAYS, targetDay, WINDOW, withQuote } from './ths-datacenter-lib.mjs'
 import { writeDatasetFile } from './lib/dataset-specs.mjs'
+import { tencentSymbolOf } from './lib/em-kline.mjs'
 import { createHostBreaker, createHostPacer, fetchKlineFromUrl, recordedFallbacks, SINA_KLINE } from './lib/cn-quotes-ths.mjs'
 
 const OUT = 'public/data/ths-tab-datacenter.json'
@@ -38,9 +39,14 @@ async function getJson(url) {
 }
 // 日 K：东财 → 腾讯 → 新浪（新浪只补不复权）。按域名限速，连续失败的域名熔断 2 分钟，免得每只股票都等满超时
 const breaker = createHostBreaker({ threshold: 4, cooldownMs: 120_000, log: (m) => console.log(`日 K：${m}`) })
-const pacer = createHostPacer({ 'web.ifzq.gtimg.cn': 250, 'ifzq.gtimg.cn': 250, 'proxy.finance.qq.com': 250, 'money.finance.sina.com.cn': 150 })
+const pacer = createHostPacer({ 'web.ifzq.gtimg.cn': 250, 'ifzq.gtimg.cn': 250, 'proxy.finance.qq.com': 250, 'money.finance.sina.com.cn': 150, 'finance.sina.com.cn': 150 })
 const klineGet = breaker(pacer((u) => getJson(u)))
 const kline = (url) => fetchKlineFromUrl(url, { get: klineGet })
+const sinaText = breaker(pacer(async (u) => {
+  const res = await fetch(u, { headers: { 'user-agent': UA, referer: 'https://finance.sina.com.cn/' }, signal: AbortSignal.timeout(15000) })
+  if (!res.ok) throw new Error(`HTTP ${res.status}`)
+  return res.text()
+}))
 
 /** 取报表：all=true 时分页取完整张并校验行数；否则只取第一页（排行 Top N）。返回 {rows, count} */
 async function report(reportName, { filter = '', sort, dir = '-1', pageSize = 500, all = true }) {
@@ -60,6 +66,16 @@ async function report(reportName, { filter = '', sort, dir = '-1', pageSize = 50
 }
 const countOf = async (reportName, filter, sort) => (await report(reportName, { filter, sort, pageSize: 1, all: false })).count
 
+/** 复权日 K 东财、腾讯都没有时（腾讯不给北交所历史日 K）：不复权收盘 × 新浪复权系数。取不到为 null */
+let sinaUsed = 0
+async function sinaBars(it, rawUrl, fqt, asOf) {
+  try {
+    const raw = parseKline(await kline(rawUrl), asOf)
+    const bars = adjustBars(raw, parseSinaFactors(await sinaText(`https://finance.sina.com.cn/realstock/company/${tencentSymbolOf(it.secid)}/hfq.js`)), fqt)
+    if (bars) sinaUsed++
+    return bars
+  } catch { return null }
+}
 /** 并发取日 K；失败的记为 null（页面显示「—」），不中断整体 */
 async function klines(items, fqt, lmtOf, asOf) {
   const out = new Map()
@@ -67,12 +83,26 @@ async function klines(items, fqt, lmtOf, asOf) {
   const end = asOf.replaceAll('-', '')
   async function worker() {
     for (let it; (it = queue.shift());) {
-      const q = new URLSearchParams({ secid: it.secid, fields1: 'f1,f2,f3', fields2: 'f51,f53', klt: '101', fqt: String(fqt), end, lmt: String(lmtOf(it)) })
-      try { out.set(it.code, parseKline(await kline(`${KLINE}?${q}`), asOf)) } catch { out.set(it.code, null) }
+      const urlOf = (fq) => `${KLINE}?${new URLSearchParams({ secid: it.secid, fields1: 'f1,f2,f3', fields2: 'f51,f53', klt: '101', fqt: String(fq), end, lmt: String(lmtOf(it)) })}`
+      try { out.set(it.code, parseKline(await kline(urlOf(fqt)), asOf)) } catch { out.set(it.code, Number(fqt) ? await sinaBars(it, urlOf(0), fqt, asOf) : null) }
       await sleep(80)
     }
   }
   await Promise.all(Array.from({ length: 4 }, worker))
+  return out
+}
+/** 腾讯批量收盘行情；整批失败时返回已取到的部分（日 K 照旧，不中断） */
+async function closeQuotes(items, asOf) {
+  const out = new Map()
+  const symbols = items.map((it) => tencentSymbolOf(it.secid)).filter(Boolean)
+  for (let i = 0; i < symbols.length; i += 60) {
+    try {
+      const res = await fetch(`https://qt.gtimg.cn/q=${symbols.slice(i, i + 60).join(',')}`, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(15000) })
+      if (!res.ok) throw new Error(`HTTP ${res.status}`)
+      for (const [code, q] of parseCloseQuotes(new TextDecoder('gbk').decode(await res.arrayBuffer()), asOf)) out.set(code, q)
+    } catch (e) { console.log(`腾讯收盘行情第 ${i / 60 + 1} 批失败：${e.message}`) }
+    await sleep(200)
+  }
   return out
 }
 const uniq = (xs) => [...new Map(xs.map((x) => [x.code, x])).values()]
@@ -143,8 +173,10 @@ async function buildReportSection() {
   let section = buildReports(dayFiles, day, repToday)
   // 目标价空间：只对有目标价的个股取 asOf 日 K 收盘（不复权，与目标价同口径）
   const codes = aimCodes(section)
-  const bars = await klines(codes.map((code) => ({ code, secid: secidOf('', code) })), 0, () => 5, asOf)
-  section = withUpside(section, new Map(codes.map((c) => [c, closeOn(bars.get(c), asOf)])), asOf)
+  const items = codes.map((code) => ({ code, secid: secidOf('', code) }))
+  const quotes = await closeQuotes(items, asOf)
+  const bars = await klines(items.filter((it) => !quotes.has(it.code)), 0, () => 5, asOf)
+  section = withUpside(section, new Map(codes.map((c) => [c, quotes.has(c) ? quotes.get(c).price : closeOn(bars.get(c), asOf)])), asOf)
   const seed = readJson(path.join(REP_DIR, 'seed.json'))
   console.log(`研报：取 ${from}~${to}（个股 ${st.hits}、行业 ${ind.hits}），改写 ${changed} 个日文件；统计日 ${day}，目标价收盘 ${codes.length} 只，用时 ${Math.round((Date.now() - t0) / 1000)} 秒`)
   return { ...section, seed: seed?.from ? { from: seed.from, to: seed.to } : null }
@@ -197,11 +229,19 @@ try {
   // 日 K：次新股用后复权（首日收盘为原始价）；解禁用前复权（最新一根即原始收盘）
   const subItems = uniq(ipoSub.rows.filter((r) => /^\d{6}$/.test(r.SECURITY_CODE)).map((r) => ({ code: r.SECURITY_CODE, secid: secidOf(r.SECUCODE, r.SECURITY_CODE), lmt: 260 })))
   const liftItems = uniq([...liftUp.rows, ...liftPast.rows].filter((r) => /^\d{6}$/.test(r.SECURITY_CODE)).map((r) => ({ code: r.SECURITY_CODE, secid: secidOf(r.SECUCODE, r.SECURITY_CODE) })))
+  // 当天收盘行情（批量，请求很少）：还没解禁的只要收盘价，拿到行情就不再逐只取日 K；日 K 停在上一个交易日的用它补最后一根
+  const quotes = await closeQuotes(uniq([...liftItems, ...subItems]), asOf)
+  const pastCodes = new Set(liftPast.rows.map((r) => r.SECURITY_CODE))
   const subBars = await klines(subItems, 2, (it) => it.lmt, asOf)
-  const liftBars = await klines(liftItems, 1, () => 40, asOf)
+  const liftBars = await klines(liftItems.filter((it) => pastCodes.has(it.code) || !quotes.has(it.code)), 1, () => 40, asOf)
+  const klineTotal = subBars.size + liftBars.size
   const missK = [...subBars.values(), ...liftBars.values()].filter((v) => v === null).length
-  if (missK > (subItems.length + liftItems.length) * 0.1) throw new Error(`日 K 失败过多（${missK}）`)
-  const quality = { klineMiss: missK, klineTotal: subItems.length + liftItems.length }
+  if (missK > klineTotal * 0.1) throw new Error(`日 K 失败过多（${missK}）`)
+  for (const [bars, fqt] of [[subBars, 2], [liftBars, 1]]) for (const [code, b] of bars) bars.set(code, withQuote(b, quotes.get(code), asOf, fqt))
+  const noClose = [...subItems.map((it) => [it, subBars]), ...liftItems.map((it) => [it, liftBars])]
+    .filter(([it, bars]) => closeOn(bars.get(it.code), asOf) === null && !quotes.get(it.code)?.halt && !(bars === liftBars && quotes.has(it.code))).length
+  const quality = { klineMiss: missK, klineTotal, noClose }
+  console.log(`收盘行情 ${quotes.size} 只（停牌 ${[...quotes.values()].filter((q) => q.halt).length}），日 K ${klineTotal} 只、失败 ${missK}（用新浪系数复权 ${sinaUsed}），仍没有 ${asOf} 收盘价的 ${noClose} 只`)
   // 同一天已有更完整的一份（日 K 失败更少）、或已发布更晚的日期时，不覆盖（也不改历史）
   if (!shouldReplace(published, { asOf, quality })) {
     console.log(`保留已发布的 ${published.asOf}（日 K 缺 ${published.quality?.klineMiss ?? '?'}），本次 ${asOf} 日 K 缺 ${missK}，不替换`)
@@ -211,7 +251,7 @@ try {
 
   const subNew = buildSubNew(ipoSub.rows, subBars, asOf)
   const recent = subNew.rows.filter((r) => r.listDate >= addDays(asOf, -WINDOW + 1))
-  const lift = buildLift(liftUp.rows, liftPast.rows, liftBars, asOf)
+  const lift = buildLift(liftUp.rows, liftPast.rows, liftBars, asOf, quotes)
   const hold = buildHolders(holders.rows, asOf)
   const pledge = buildPledge(pledgeTop.rows, pd, pledgeCounts, pledgeTop.count)
   const goodwill = buildGoodwill(gwTop.rows, period, gwCounts, gwTop.count + gwNeg, gwNeg)
@@ -237,6 +277,7 @@ try {
       { id: 'goodwill', label: '东方财富数据中心 · 商誉', url: 'https://data.eastmoney.com/sy/' },
       { id: 'buyback', label: '东方财富数据中心 · 股票回购', url: 'https://data.eastmoney.com/gphg/' },
       { id: 'kline', label: '东方财富日 K（push2his，前/后复权收盘价）', url: 'https://quote.eastmoney.com/' },
+      { id: 'tencent-quotes', label: '腾讯行情 · 当天收盘价（日 K 还没更新时补上）', url: 'https://qt.gtimg.cn/' },
       ...(recordedFallbacks().sina ? [{ id: 'sina-kline', label: '新浪日 K（东财、腾讯都取不到时的备用，只补不复权收盘）', url: SINA_KLINE }] : []),
       REPORT_SOURCE,
     ],

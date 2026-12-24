@@ -1,0 +1,13 @@
+/* 开盘啦几个数据页收短后用到的小样式（features/kpl-board/plain.tsx、StockTable 的 limit） */
+.kb-more {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 32px; margin-top: 8px;
+  background: none; border: 1px solid var(--border-primary); border-radius: var(--radius-full);
+  padding: 4px 14px; font: inherit; font-size: 0.85rem; color: var(--text-secondary); cursor: pointer;
+}
+.kb-more:hover { color: var(--text-primary); border-color: var(--text-tertiary); }
+.kb-method { margin-top: 10px; }
+.kb-method > summary { cursor: pointer; min-height: 32px; color: var(--text-tertiary); font-size: 0.85rem; }
+.kb-method > .mm-method:first-of-type { margin-top: 0; }
+@media (pointer: coarse) {
+  .kb-more, .kb-method > summary { min-height: var(--tap); }
+}

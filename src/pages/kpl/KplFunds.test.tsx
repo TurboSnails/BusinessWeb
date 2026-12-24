@@ -29,7 +29,8 @@ describe('盘后资金页 · 双源', () => {
     expect(screen.getByText(/曲线 \/ 当日摘要：2026-12-01/)).toBeTruthy()
     expect(screen.getByText(/个股与行业排行：2026-11-17/)).toBeTruthy()
     expect(screen.getByText(/以下排行取自 2026-11-17 的盘后存档/)).toBeTruthy()
-    expect(screen.getByRole('heading', { name: /个股主力净流入 Top 30 · 归档 2026-11-17/ })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: '大单净买入最多的股票' })).toBeTruthy()
+    expect(screen.getByLabelText('个股主力净流入 Top 30 · 归档 2026-11-17')).toBeTruthy()
     expect(screen.getByText(/主力资金是数据供应商/)).toBeTruthy()
     expect(screen.getByText(/异动、对倒、压单、托单/)).toBeTruthy()
     expect(screen.getByText(/与开盘啦官方无关/)).toBeTruthy()
@@ -114,6 +115,25 @@ describe('盘后资金页 · 双源', () => {
     renderPage()
     expect(fetcher.mock.calls.map(c => String(c[0])).filter(u => u.includes('kpl-funds')).length).toBeGreaterThanOrEqual(2)
     expect(fetcher).toHaveBeenCalledTimes(2)
+  })
+})
+
+describe('盘后资金页 · 大白话', () => {
+  it('有数据：卡片先说当天大单流向；排行块收起且先露结论', async () => {
+    dualOk(); renderPage()
+    const card = await screen.findByTestId('kf-verdict')
+    expect(card.textContent).toContain('12 月 1 日：大单资金（主力资金）整体流出 5.00 亿元')
+    expect(card.textContent).toContain('不是买入信号')
+    expect(document.querySelector('#kf-stock-in details')?.hasAttribute('open')).toBe(false)
+    expect(document.querySelector('#kf-market details')?.hasAttribute('open')).toBe(true)
+    const more = screen.getAllByRole('button', { name: '再看 24 只' })[0]
+    fireEvent.click(more)
+    expect(more.textContent).toBe('收起')
+  })
+  it('两份文件都没有 / 读取失败：不给结论', async () => {
+    stubByUrl({}); renderPage()
+    await screen.findByRole('alert')
+    expect(screen.queryByTestId('kf-verdict')).toBeNull()
   })
 })
 

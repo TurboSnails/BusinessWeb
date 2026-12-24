@@ -130,14 +130,14 @@ describe('公司库列表：精简载荷与全量回退渲染一致', () => {
 
   it('从精简列表进入详情页，详情仍读完整公司数据（分片）', async () => {
     mode = 'slim'
-    const router = await mount('/research-notes?tab=companies&m=us&q=ACN')
-    await waitFor(() => expect(screen.getAllByText(/埃森哲/).length).toBeGreaterThan(0), { timeout: 15_000 })
+    const router = await mount('/research-notes?tab=companies&m=us&q=DUK')
+    await waitFor(() => expect(screen.getAllByText(/杜克能源/).length).toBeGreaterThan(0), { timeout: 15_000 })
     requested = []
-    await router.navigate('/research-notes/us/ACN')
+    await router.navigate('/research-notes/us/DUK')
     await waitFor(() => expect(screen.getAllByText('程序化研究页').length).toBeGreaterThan(0), { timeout: 15_000 })
     expect(screen.getAllByText(/Bear/).length).toBeGreaterThan(0)
     expect(screen.getAllByText(/条件价格（研究假设）/).length).toBeGreaterThan(0)
-    expect(requested.some(u => u.endsWith('data/company/us/ACN.json'))).toBe(true)
+    expect(requested.some(u => u.endsWith('data/company/us/DUK.json'))).toBe(true)
     expect(requested.some(u => u.includes('data/list/'))).toBe(false)
   }, 30_000)
 })

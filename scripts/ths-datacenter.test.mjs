@@ -1,7 +1,7 @@
 // 同花顺数据中心页签计算：缺失值、数据日期、日 K 解析、新股/次新、解禁表现、增减持汇总、质押与商誉、回购进度、历史合并
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { addDays, buildBuyback, buildCalendar, buildGoodwill, buildHolders, buildLift, buildPledge, buildSubNew, checkComplete, closeOn, latestPeriod, liftPerf, mergeHistory, num, parseKline, secidOf, shouldReplace, targetDay } from './ths-datacenter-lib.mjs'
+import { addDays, adjustBars, buildBuyback, buildCalendar, buildGoodwill, buildHolders, buildLift, buildPledge, buildSubNew, checkComplete, closeOn, latestPeriod, liftPerf, mergeHistory, num, parseCloseQuotes, parseKline, parseSinaFactors, secidOf, shouldReplace, targetDay, withQuote } from './ths-datacenter-lib.mjs'
 import { aimCodes, buildReports, compactReport, groupReports, pickReportDay, ratingChangeOf, reportDayFile, reportFetchRange, reportUrl, staleReportFiles, upside, withUpside } from './ths-datacenter-lib.mjs'
 
 const D = '2026-11-17'
@@ -115,6 +115,37 @@ test('解禁：未来/近 30 日分组、按数据日期收盘重算市值、停
   assert.equal(l.past.d5.mean, null)
 })
 
+test('收盘行情：只收数据日期 15:00 以后的，成交量为 0 是停牌；日 K 停在上一个交易日时补最后一根', () => {
+  const qt = (sym, price, prev, vol, ts) => `v_${sym}="51~名字~${sym.slice(2)}~${price}~${prev}~0~${vol}~${'~'.repeat(22)}~${ts}~0";`
+  const q = parseCloseQuotes([qt('sz000001', 11, 10, 500, '20261117161500'), qt('sh600002', 0, 8, 0, '20261117090000'), qt('bj920003', 5, 5, 9, '20261117143000'), qt('sz000004', 5, 5, 9, '20261116161500')].join('\n'), D)
+  assert.deepEqual([...q], [['000001', { price: 11, prev: 10, halt: false }], ['600002', { price: null, prev: 8, halt: true }]])
+  const stale = bars([['2026-11-13', 9.8], ['2026-11-16', 10]])
+  assert.deepEqual(withQuote(stale, q.get('000001'), D).at(-1), { date: D, close: 11 })
+  assert.equal(withQuote(stale, q.get('600002'), D), stale, '停牌不补')
+  assert.equal(withQuote(bars([['2026-11-13', 10]]), q.get('000001'), D).length, 1, '中间缺了交易日的不补')
+  assert.equal(withQuote(null, q.get('000001'), D), null)
+  // 当天除权：昨收 10、最后一根还是除权前的 20，历史按比例折算，涨跌幅仍是 10%
+  assert.deepEqual(withQuote(bars([['2026-11-16', 20]]), q.get('000001'), D), [{ date: '2026-11-16', close: 10 }, { date: D, close: 11 }])
+  // 后复权：历史不动，最后一根按当天涨跌幅接上
+  assert.deepEqual(withQuote(bars([['2026-11-16', 50]]), q.get('000001'), D, 2).at(-1), { date: D, close: 55 })
+  // 没取日 K 的只用行情算金额；停牌的单独标出
+  const row = (code) => ({ SECURITY_CODE: code, SECURITY_NAME_ABBR: 'S' + code, FREE_DATE: '2026-11-18 00:00:00', CURRENT_FREE_SHARES: 100, ABLE_FREE_SHARES: 100, FREE_RATIO: 0.1, TOTAL_RATIO: 0.05, FREE_SHARES_TYPE: '其他', SECURITY_TYPE_CODE: '058001001' })
+  const l = buildLift([row('000001'), row('600002'), row('000009')], [], new Map(), D, q)
+  assert.deepEqual(l.upcoming.rows.map((r) => [r.code, r.cap, r.halt]), [['000001', 11e6, undefined], ['600002', null, true], ['000009', null, undefined]])
+  assert.equal(l.upcoming.capMissing, 2)
+})
+
+test('新浪复权系数：不复权收盘换成后复权 / 前复权；系数格式不对时为 null', () => {
+  const f = parseSinaFactors('var sz001399hfq={"total":3,"data":[{"d":"2026-11-16", "f":"1.5"},{"d":"2026-06-26", "f":"1.0"},{"d":"1900-01-01", "f":"1.0"}]}\n/* Lrkw */')
+  assert.deepEqual(f.map((x) => x.f), [1.5, 1, 1])
+  const raw = bars([['2026-11-13', 15], ['2026-11-16', 10], [D, 11]])
+  assert.deepEqual(adjustBars(raw, f, 2).map((b) => b.close), [15, 15, 16.5])
+  assert.deepEqual(adjustBars(raw, f, 1).map((b) => b.close), [10, 10, 11])
+  assert.equal(parseSinaFactors('<html>'), null)
+  assert.equal(adjustBars(raw, null, 2), null)
+  assert.equal(adjustBars(null, f, 2), null)
+})
+
 test('增减持：只认公告均价，均价缺失时金额为 null；按个股净额排行；公告日晚于数据日期的不计', () => {
   const row = (code, dir, n, avg, notice = D, over = {}) => ({ SECURITY_CODE: code, SECURITY_NAME_ABBR: 'S' + code, HOLDER_NAME: 'H' + code, DIRECTION: dir, CHANGE_NUM: n, AFTER_CHANGE_RATE: 0.5, TRADE_AVERAGE_PRICE: avg, CLOSE_PRICE: 9, NOTICE_DATE: `${notice} 00:00:00`, START_DATE: '2026-11-01 00:00:00', END_DATE: '2026-11-16 00:00:00', MARKET: '二级市场', ...over })
   const h = buildHolders([
@@ -128,6 +159,9 @@ test('增减持：只认公告均价，均价缺失时金额为 null；按个股
   assert.equal(h.missing, 1)
   assert.equal(h.incAmount, 1e7)
   assert.equal(h.decAmount, -4e6)
+  assert.deepEqual(h.est, { inc: 1e7 + 9e5, dec: 4e6, estimated: 1, unpriced: 0 }, '总额估算：没均价的用该行收盘价')
+  const etf = buildHolders([row('000007', '减持', 1e5, null, D, { HOLDER_NAME: '某某基金-半导体设备交易型开放式指数证券投资基金' })], D)
+  assert.deepEqual([etf.count, etf.est.dec], [0, 0], '指数基金被动进出不算大股东买卖')
   assert.deepEqual(h.rank.inc.map((r) => [r.code, r.net, r.count, r.holders, r.netRatio]), [['000001', 8e6, 2, 2, 0]])
   assert.deepEqual(h.rank.dec.map((r) => [r.code, r.net]), [['000002', -2e6]])
 })
@@ -187,6 +221,7 @@ test('汇总里缺失不当 0：增减持金额全缺 → null，回购计划金
   ], D)
   assert.equal(h.incAmount, null)
   assert.equal(h.decAmount, 0, '没有减持记录是真实的 0')
+  assert.deepEqual(h.est, { inc: null, dec: 0, estimated: 0, unpriced: 1 })
   assert.equal(h.incMissing, 1)
   assert.equal(h.rank.inc.length, 0)
   const row = (code, low, high) => ({ DIM_SCODE: code, SECURITYSHORTNAME: code, REPURPROGRESS: '001', UPD: D, DIM_DATE: D, REPURAMOUNTLOWER: low, REPURAMOUNTLIMIT: high })
@@ -209,6 +244,8 @@ test('发布替换：更晚的已发布文件不被历史重跑覆盖；同日�
   assert.equal(shouldReplace(cur, { asOf: D, quality: { klineMiss: 3 } }), false)
   assert.equal(shouldReplace({ asOf: D, quality: { klineMiss: 3 } }, cur), true)
   assert.equal(shouldReplace({ asOf: D }, { asOf: D, quality: { klineMiss: 3 } }), true)
+  assert.equal(shouldReplace({ asOf: D, quality: { klineMiss: 0 } }, { asOf: D, quality: { klineMiss: 0, noClose: 9 } }), true, '旧文件没记缺价个数，让新的换上去')
+  assert.equal(shouldReplace({ asOf: D, quality: { klineMiss: 0, noClose: 2 } }, { asOf: D, quality: { klineMiss: 0, noClose: 9 } }), false)
 })
 
 /* ---------------- 研报评级 ---------------- */

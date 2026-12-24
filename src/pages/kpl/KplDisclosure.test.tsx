@@ -122,3 +122,28 @@ describe('开盘啦 · 财报避雷页', () => {
     expect(asKplDisclosure(disclosureFixture())?.risk?.face.length).toBe(2)
   })
 })
+
+describe('开盘啦 · 财报避雷页 · 大白话', () => {
+  it('有数据：第一屏列出先别碰的几类和数量，链接能到名单', async () => {
+    stub(disclosureFixture())
+    renderPage()
+    const card = await screen.findByTestId('dc-verdict')
+    expect(card.textContent).toContain('这几类先别碰')
+    expect(card.textContent).toContain('不是买入信号')
+    expect(within(card).getByRole('link', { name: '股价不到 1 元' }).getAttribute('href')).toBe('/market-mood/disclosure?risk=face#dc-risk')
+    expect(document.querySelector('#dc-risk details')?.hasAttribute('open')).toBe(true)
+    expect(document.querySelector('#dc-block details')?.hasAttribute('open')).toBe(false)
+    fireEvent.click(within(card).getByRole('link', { name: '股价不到 1 元' }))
+    expect(screen.getByRole('region', { name: '收盘价低于 1 元的个股' })).toBeTruthy()
+  })
+  it('没数据说还没有；加载失败不给结论', async () => {
+    stub({ ...disclosureFixture(), risk: null })
+    renderPage()
+    expect((await screen.findByTestId('dc-verdict')).textContent).toContain('还没有今天的避雷名单')
+    cleanup()
+    stub({}, false)
+    renderPage()
+    await screen.findByRole('alert')
+    expect(screen.queryByTestId('dc-verdict')).toBeNull()
+  })
+})

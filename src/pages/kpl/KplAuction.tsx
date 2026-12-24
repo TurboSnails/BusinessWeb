@@ -3,12 +3,15 @@
 // 数据：public/data/kpl-auction.json（scripts/kpl-auction.mjs 收盘后生成）。盘后统计，不是买卖建议。
 import React, { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Callout, Card, EmptyState, LoadError, Page, PageDataFreshness, Segmented } from '../../components/ui'
+import { EmptyState, LoadError, Page, PageDataFreshness, Segmented } from '../../components/ui'
 import { PageTitle } from '../../components/ui/PageTabs'
 import KplTabs, { KPL_DISCLAIMER } from '../../features/market-mood/KplTabs'
 import MoodChart from '../../features/market-mood/MoodChart'
 import { asKplAuction, BUCKETS, METHOD, type Group, type HistoryDay, type IndexRow, type KplAuction as Data, type StockRow } from '../../features/kpl-auction/model'
 import StockTable, { money, num, pct, tone, type Col } from '../../features/kpl-daban/StockTable'
+import PlainCard from '../../components/PlainCard'
+import MoodFold from '../../features/market-mood/MoodFold'
+import { dayLabel, Method, NoDataCard } from '../../features/kpl-board/plain'
 import { isMissingDataError, loadDataJson } from '../../utils/dataJson'
 import '../../styles/market-mood.css'
 import '../../styles/kpl-daban.css'
@@ -104,7 +107,7 @@ function Distribution({ d }: { d: Data }): JSX.Element {
   const g: Group = d.groups[id]
   const max = Math.max(1, ...BUCKETS.map(b => g.buckets[b.key] ?? 0))
   return (
-    <Card title="竞价高开 / 低开分布" as="section" className="mm-card" description={`共 ${g.n} 只有竞价成交；高开率 ${pct(g.highOpenRate, 1, false)}，平均竞价涨幅 ${pct(g.avgAuctionPct)}，收盘较竞价平均 ${pct(g.avgAfterAuction)}。`}>
+    <MoodFold id="kb-auc-dist" title="竞价高开 / 低开分布" plain={`成交最多的那批股票里，高开 ${d.groups.top.highOpen} 只、低开 ${d.groups.top.lowOpen} 只。`} description={`共 ${g.n} 只有竞价成交；高开率 ${pct(g.highOpenRate, 1, false)}，平均竞价涨幅 ${pct(g.avgAuctionPct)}，收盘较竞价平均 ${pct(g.avgAfterAuction)}。`}>
       <Segmented items={GROUPS.map(x => ({ id: x.id, label: x.label }))} value={id} onChange={setId} label="分布范围" />
       <ul className="mm-buckets ka-buckets" aria-label="竞价涨幅分布">
         {BUCKETS.map(b => {
@@ -122,7 +125,7 @@ function Distribution({ d }: { d: Data }): JSX.Element {
         })}
       </ul>
       <p className="mm-method">{METHOD.universe}</p>
-    </Card>
+    </MoodFold>
   )
 }
 
@@ -145,22 +148,23 @@ function Morning({ d }: { d: Data }): JSX.Element {
   }), [d.stocks])
   const cur = lists[view]
   const label = VIEWS.find(v => v.id === view)?.label ?? ''
+  const big = lists.amount.rows[0]
   return (
-    <Card title="早盘竞价复盘" as="section" className="mm-card">
+    <MoodFold id="kb-auc-morning" title="早盘竞价复盘" defaultOpen plain={big ? `开盘那一下买卖钱最多的是${big.name}（${money(big.auctionAmount)}）。` : '当天没有数据。'} description="竞价是开盘前几分钟大家先报价、9:25 一次成交。">
       <Segmented items={VIEWS.map(v => ({ id: v.id, label: v.label }))} value={view} onChange={setView} label="竞价榜单" />
-      <div className="kd-list"><StockTable key={view} label={label} rows={cur.rows} cols={AUCTION_COLS} initial={{ key: cur.sort, dir: 'desc' }} empty="今日暂无" /></div>
-      <p className="mm-method">{METHOD.auction} 榜单各取前 {LIST_LIMIT}；「竞价爆量」只看竞价金额 ≥ 1000 万的股票。{METHOD.ratio}</p>
-    </Card>
+      <div className="kd-list"><StockTable key={view} label={label} rows={cur.rows} cols={AUCTION_COLS} initial={{ key: cur.sort, dir: 'desc' }} empty="今日暂无" limit={6} /></div>
+      <Method><p className="mm-method">{METHOD.auction} 榜单各取前 {LIST_LIMIT}；「竞价爆量」只看竞价金额 ≥ 1000 万的股票。{METHOD.ratio}</p></Method>
+    </MoodFold>
   )
 }
 
 /* ---------- 指数与板块竞价 ---------- */
 function Indexes({ d }: { d: Data }): JSX.Element {
   return (
-    <Card title="指数竞价" as="section" className="mm-card" description={`上证 ${yiOf(d.market.shAuction)} · 深证 ${yiOf(d.market.szAuction)}（开盘竞价）；上证 ${yiOf(d.market.shCloseAuction)} · 深证 ${yiOf(d.market.szCloseAuction)}（尾盘竞价）`}>
+    <MoodFold id="kb-auc-index" title="指数竞价" plain={d.indexes[0] ? `${d.indexes[0].name}开盘 ${pct(d.indexes[0].auctionPct)}，收盘 ${pct(d.indexes[0].closePct)}。` : '当天没有指数数据。'} description={`上证 ${yiOf(d.market.shAuction)} · 深证 ${yiOf(d.market.szAuction)}（开盘竞价）；上证 ${yiOf(d.market.shCloseAuction)} · 深证 ${yiOf(d.market.szCloseAuction)}（尾盘竞价）`}>
       <StockTable label="指数竞价" rows={d.indexes} cols={INDEX_COLS} empty="暂无指数数据" />
       <p className="mm-method">{METHOD.market}</p>
-    </Card>
+    </MoodFold>
   )
 }
 
@@ -171,15 +175,16 @@ function Boards({ d }: { d: Data }): JSX.Element {
   const [min, setMin] = useState<(typeof MINS)[number]['id']>('0')
   const rows = d.boards.filter(b => b.kind === kind && (b.auctionAmount ?? 0) >= Number(min) * 1e8)
   if (!d.boards.length) return <></>
+  const top = d.boards.filter(b => b.kind === 'industry' && b.auctionPct != null).sort((a, b) => b.auctionPct! - a.auctionPct!)[0]
   return (
-    <Card title="板块竞价" as="section" className="mm-card">
+    <MoodFold id="kb-auc-boards" title="板块竞价" plain={top ? `开盘涨得最多的行业是${top.name}（${pct(top.auctionPct)}）。` : '当天没有行业数据。'}>
       <div className="ka-controls">
         <Segmented items={KINDS.map(k => ({ id: k.id, label: k.label }))} value={kind} onChange={setKind} label="板块类型" />
         <Segmented items={MINS.map(k => ({ id: k.id, label: k.label }))} value={min} onChange={setMin} label="竞价金额门槛" />
       </div>
-      <div className="kd-list"><StockTable key={kind} label={`${kind === 'industry' ? '行业' : '概念'}竞价`} rows={rows} cols={BOARD_COLS} initial={{ key: 'apct', dir: 'desc' }} empty="没有符合门槛的板块" /></div>
+      <div className="kd-list"><StockTable key={kind} label={`${kind === 'industry' ? '行业' : '概念'}竞价`} rows={rows} cols={BOARD_COLS} initial={{ key: 'apct', dir: 'desc' }} empty="没有符合门槛的板块" limit={8} /></div>
       <p className="mm-method">{METHOD.boards} 竞价量比 = 板块今日竞价金额 ÷ 上一交易日竞价金额。点表头可排序。</p>
-    </Card>
+    </MoodFold>
   )
 }
 
@@ -197,11 +202,11 @@ function Closing({ d }: { d: Data }): JSX.Element {
   const cur = lists[view]
   const label = TAILS.find(v => v.id === view)?.label ?? ''
   return (
-    <Card title="尾盘集合竞价" as="section" className="mm-card" description={`两市尾盘竞价 ${yiOf(d.market.closeAuctionAmount)}，占全天 ${pct(d.market.closeAuctionShare, 2, false)}。`}>
+    <MoodFold id="kb-auc-close" title="尾盘集合竞价" plain={`收盘前几分钟成交 ${yiOf(d.market.closeAuctionAmount)}。`} description={`两市尾盘竞价 ${yiOf(d.market.closeAuctionAmount)}，占全天 ${pct(d.market.closeAuctionShare, 2, false)}。`}>
       <Segmented items={TAILS.map(v => ({ id: v.id, label: v.label }))} value={view} onChange={setView} label="尾盘榜单" />
-      <div className="kd-list"><StockTable key={view} label={label} rows={cur.rows} cols={TAIL_COLS} initial={{ key: cur.sort, dir: cur.dir }} empty="今日暂无" /></div>
+      <div className="kd-list"><StockTable key={view} label={label} rows={cur.rows} cols={TAIL_COLS} initial={{ key: cur.sort, dir: cur.dir }} empty="今日暂无" limit={8} /></div>
       <p className="mm-method">{METHOD.close} 各榜取前 50。</p>
-    </Card>
+    </MoodFold>
   )
 }
 
@@ -218,11 +223,11 @@ function Trend({ d }: { d: Data }): JSX.Element {
   const [id, setId] = useState('amount')
   const m = METRICS.find(x => x.id === id) ?? METRICS[0]
   return (
-    <Card title="每日走势" as="section" className="mm-card">
+    <MoodFold id="kb-auc-trend" title="每日走势" plain={`记了 ${d.history.length} 天，可以看开盘成交是变多还是变少。`}>
       <Segmented items={METRICS.map(x => ({ id: x.id, label: x.label }))} value={id} onChange={setId} label="走势指标" />
       <MoodChart points={d.history.map(h => ({ date: h.date, value: m.pick(h), muted: !!(h.backfilled || (m.stock && h.stocksBackfilled)) }))} label={`${m.label}走势`} format={m.format} kind={m.kind} zeroBase={m.zero} colorBy={m.colorBy} />
       <p className="mm-method">{m.method} {METHOD.history}</p>
-    </Card>
+    </MoodFold>
   )
 }
 
@@ -234,7 +239,7 @@ export default function KplAuction(): JSX.Element {
       <KplTabs />
       <p className="mm-disclaimer">{KPL_DISCLAIMER}</p>
       {load.state === 'loading' && <p className="mm-empty">加载中…</p>}
-      {load.state === 'missing' && <EmptyState title="竞价尾盘数据尚未生成">交易日收盘后（北京 15:10 之后）运行数据脚本，这里就会显示当日早盘竞价、板块竞价和尾盘集合竞价。</EmptyState>}
+      {load.state === 'missing' && <><NoDataCard /><EmptyState title="竞价尾盘数据尚未生成">交易日收盘后（北京 15:10 之后）运行数据脚本，这里就会显示当日早盘竞价、板块竞价和尾盘集合竞价。</EmptyState></>}
       {load.state === 'error' && (
         <LoadError reason="竞价尾盘这份读数现在拿不到。" detail={load.message} onRetry={load.retry} />
       )}
@@ -243,28 +248,50 @@ export default function KplAuction(): JSX.Element {
   )
 }
 
+function AuctionPlain({ d }: { d: Data }): JSX.Element {
+  const m = d.market
+  const diff = m.auctionAmount == null || !m.prevAuctionAmount ? null : (m.auctionAmount / m.prevAuctionAmount - 1) * 100
+  const has = d.stocks.length > 0, yzt = d.groups.yzt.avgAuctionPct, rate = d.groups.top.highOpenRate
+  return (
+    <PlainCard testId="kpl-plain" title={m.auctionAmount == null ? `${dayLabel(d.asOf)}的开盘成交没取到` : `${dayLabel(d.asOf)}开盘竞价成交 ${yiOf(m.auctionAmount)}${diff === null ? '' : `，比上一天${diff >= 0 ? '多' : '少'} ${num(Math.abs(diff), 1)}%`}`}
+      action="只看不买。别因为开盘涨得高就追，这些数没有检验过能赚钱。"
+      rows={[
+        { id: 'open', label: '热门股开盘就涨的', word: has && rate != null ? `${num(rate, 1)}%` : '当天没取全', tone: has && rate != null ? 'mid' : 'missing' },
+        { id: 'yzt', label: '昨天涨停的开盘', word: has && yzt != null ? `平均 ${pct(yzt)}` : '当天没取全', tone: has && yzt != null ? 'mid' : 'missing' },
+        { id: 'close', label: '收盘前几分钟成交', word: m.closeAuctionAmount == null ? '当天没取到' : yiOf(m.closeAuctionAmount), tone: m.closeAuctionAmount == null ? 'missing' : 'mid' },
+      ]}
+      note="竞价：开盘前和收盘前几分钟，大家先报价、再一次成交。" />
+  )
+}
+
 function AuctionBody({ d }: { d: Data }): JSX.Element {
   const u = d.universe
   return (
     <>
       <PageDataFreshness checkedAt={d.generatedAt} dataDates={[d.asOf]} note="收盘后更新" />
-      <Summary d={d} />
-      {d.stocks.length ? <><Morning d={d} /><Distribution d={d} /></> : (
-        <Card title="个股竞价" as="section" className="mm-card">
+      <AuctionPlain d={d} />
+      <div className="mm-folds">
+      {d.stocks.length ? <Morning d={d} /> : (
+        <MoodFold id="kb-auc-nostock" title="个股竞价" defaultOpen plain="当天个股数据不全。">
           <p className="mm-empty">这一天的个股没取全，先不列。两市和指数的竞价照常看，下个交易日收盘后会再取。</p>
-        </Card>
+        </MoodFold>
       )}
+      <MoodFold id="kb-auc-summary" title="几个关键数" plain={`开盘竞价占全天成交的 ${pct(d.market.auctionShare, 2, false)}。`}>
+        <Summary d={d} />
+      </MoodFold>
+      {d.stocks.length > 0 && <Distribution d={d} />}
       <Indexes d={d} />
       <Boards d={d} />
       {d.stocks.length > 0 && <Closing d={d} />}
       <Trend d={d} />
-      <Callout title="口径与来源">
-        <p>{d.note}</p>
-        <p>{METHOD.source}</p>
-        <p>本次个股样本 {u.used} 只（候选 {u.candidates}，成交额前 {u.topN}{u.pools ? `、当日涨停 ${u.zt}、昨日涨停 ${u.yzt}` : '；涨停池未取到'}）{u.failed || u.stale ? `，${u.failed + u.stale} 只因分时缺失或停牌未计入` : ''}。</p>
-        <p>{METHOD.skipped}</p>
-        <p>来源：{d.sources.map((s, i) => <React.Fragment key={s.id}>{i ? '、' : ''}<a href={s.url} target="_blank" rel="noreferrer">{s.label}</a></React.Fragment>)}。另见 <Link to="/market-mood/daban">打板</Link>、<Link to="/market-mood/plates">板块题材</Link>。</p>
-      </Callout>
+      <MoodFold id="kb-auc-method" title="口径与来源" plain="只用收盘后的分钟数据，看不到挂单和大单明细。">
+        <p className="mm-method">{d.note}</p>
+        <p className="mm-method">{METHOD.source}</p>
+        <p className="mm-method">本次个股样本 {u.used} 只（候选 {u.candidates}，成交额前 {u.topN}{u.pools ? `、当日涨停 ${u.zt}、昨日涨停 ${u.yzt}` : '；涨停池未取到'}）{u.failed || u.stale ? `，${u.failed + u.stale} 只因分时缺失或停牌未计入` : ''}。</p>
+        <p className="mm-method">{METHOD.skipped}</p>
+        <p className="mm-method">来源：{d.sources.map((s, i) => <React.Fragment key={s.id}>{i ? '、' : ''}<a href={s.url} target="_blank" rel="noreferrer">{s.label}</a></React.Fragment>)}。另见 <Link to="/market-mood/daban">打板</Link>、<Link to="/market-mood/plates">板块题材</Link>。</p>
+      </MoodFold>
+      </div>
     </>
   )
 }

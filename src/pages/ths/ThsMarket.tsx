@@ -1,10 +1,13 @@
 // 同花顺 · 市场（/ths-mood/market）：对照同花顺「市场」分析页的估值、资金供需、利率与风格模块，公开数据盘后更新。
 import React, { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Card, EmptyState, LoadError, Page, Segmented, TableWrap } from '../../components/ui'
+import PlainCard, { type PlainRow } from '../../components/PlainCard'
+import PlainFold from '../../components/PlainFold'
+import { EmptyState, LoadError, Page, Segmented, TableWrap } from '../../components/ui'
 import { PageTitle } from '../../components/ui/PageTabs'
 import ThsTabs, { THS_DISCLAIMER } from '../../features/ths-tabs/ThsTabs'
 import MoodChart from '../../features/market-mood/MoodChart'
+import MoreRows from '../../features/ths-plain/MoreRows'
 import { METHOD, asThsMarket, fix, pct, signedPct, signedYi, tone, yi, zoneClass, type Overseas, type OverseasItem, type ThsMarketData, type ValRow } from '../../features/ths-market/model'
 import { loadDataJson } from '../../utils/dataJson'
 import '../../styles/market-mood.css'
@@ -20,6 +23,36 @@ function quantile(values: number[], q: number): number | null {
   return s[Math.min(s.length - 1, Math.floor(q * (s.length - 1)))]
 }
 
+const short = (name: string): string => name.replace('（整体）', '')
+const names = (rows: ValRow[]): string => (rows.length ? rows.map(r => short(r.name)).join('、') : '没有')
+/** 分位换成大白话；年数跟表里分区用的口径一致 */
+function dearer(r: ValRow): string {
+  const years = r.zoneBasis ?? 10
+  const p = years === 5 ? r.peP5 : r.peP10
+  return p === null ? '历史不够，暂时比不了' : `比 ${years} 年里 ${Math.round(p)}% 的时间贵`
+}
+const zoneCounts = (rows: ValRow[]) => ({ hot: rows.filter(r => r.zone === '危险'), cold: rows.filter(r => r.zone === '机会'), mid: rows.filter(r => r.zone === '合理') })
+const zoneSentence = (rows: ValRow[]): string => {
+  const z = zoneCounts(rows)
+  if (!z.hot.length && !z.cold.length && !z.mid.length) return '现在还比不出贵不贵'
+  return `${z.hot.length} 个很贵，${z.cold.length} 个便宜，${z.mid.length} 个在中间`
+}
+
+function Summary({ data }: { data: ThsMarketData }): JSX.Element {
+  const z = zoneCounts(data.valuation)
+  const { danger, chance } = data.thresholds
+  const main = ['000001', '000300'].flatMap(code => data.valuation.filter(r => r.code === code))
+  const rows: PlainRow[] = [
+    { id: 'hot', label: '很贵的', word: names(z.hot), tone: z.hot.length ? 'bad' : 'mid' },
+    { id: 'cold', label: '便宜的', word: names(z.cold), tone: z.cold.length ? 'good' : 'mid' },
+    ...main.map(r => ({ id: r.code, label: r.name, word: dearer(r), tone: 'mid' as const })),
+  ]
+  return <PlainCard testId="ths-market-summary" title={`${data.valuation.length} 个主要指数：${zoneSentence(data.valuation)}`}
+    action="这只是跟它自己的过去比贵不贵，不告诉你该买还是该卖，也猜不到明天涨跌。"
+    rows={rows}
+    note={`贵不贵看市盈率（股价相当于公司一年利润的几倍）。比过去 ${danger}% 以上的时候都贵算「很贵」，只比 ${chance}% 以内的时候贵算「便宜」。`} />
+}
+
 function ValuationCard({ data }: { data: ThsMarketData }): JSX.Element {
   const [code, setCode] = useState(data.valuation[0].code)
   const row = data.valuation.find(r => r.code === code) ?? data.valuation[0]
@@ -31,8 +64,9 @@ function ValuationCard({ data }: { data: ThsMarketData }): JSX.Element {
     return [...(hi === null ? [] : [{ value: hi, label: `${data.thresholds.danger}% 分位` }]), ...(lo === null ? [] : [{ value: lo, label: `${data.thresholds.chance}% 分位` }])]
   }, [row, data.asOf, data.thresholds])
   const basis = (r: ValRow): string => r.zoneBasis === null ? '' : r.zoneBasis === 5 ? '（按 5 年）' : ''
-  return <Card title="主要指数估值" as="section" className="mm-card" description={`PE 为滚动市盈率（TTM），分区阈值：≥ ${data.thresholds.danger}% 危险，≤ ${data.thresholds.chance}% 机会。`}>
-    <TableWrap label="主要指数估值分位" stickyFirst>
+  return <PlainFold id="ths-market-valuation" title="主要指数估值" plain={`${zoneSentence(data.valuation)}。`}>
+    <p className="mm-method">PE 为滚动市盈率（TTM），分区阈值：≥ {data.thresholds.danger}% 危险，≤ {data.thresholds.chance}% 机会。</p>
+    <MoreRows total={data.valuation.length} unit="个指数"><TableWrap label="主要指数估值分位" stickyFirst>
       <table className="mm-table tm-table">
         <thead><tr>{['指数', 'PE(TTM)', '5 年分位', '10 年分位', '估值区间', 'PB', '股息率', 'PE 数据起点'].map(h => <th key={h} scope="col">{h}</th>)}</tr></thead>
         <tbody>{data.valuation.map(r => <tr key={r.code}>
@@ -46,18 +80,21 @@ function ValuationCard({ data }: { data: ThsMarketData }): JSX.Element {
           <td>{r.since ?? '—'}</td>
         </tr>)}</tbody>
       </table>
-    </TableWrap>
+    </TableWrap></MoreRows>
     <Segmented items={data.valuation.map(r => ({ id: r.code, label: r.name.replace('（整体）', '') }))} value={row.code} onChange={setCode} label="估值曲线指数" />
     <MoodChart label={`${row.name} PE(TTM) 近 10 年周线`} points={row.history.map(([date, value]) => ({ date, value }))} format={v => v.toFixed(2)} refs={refs} tick={ym} />
     <p className="mm-method">参考线为周采样历史的 {data.thresholds.danger}% / {data.thresholds.chance}% 分位值（近似，表中分位按逐日数据计算）。PB 已累积 {row.pbDays} 个交易日{row.pb === null ? '；该指数官网未提供 PB' : ''}。</p>
     <p className="mm-method">{METHOD.valuation(data.thresholds)}</p>
     <p className="mm-method">{METHOD.valuationSource} 沪深300 股债性价比与港美估值位置见 <Link to="/monitor">宏观温度</Link>。</p>
-  </Card>
+  </PlainFold>
 }
 
 function SupplyCard({ data }: { data: ThsMarketData }): JSX.Element {
   const { lift, holder, financing, funds } = data.supply
-  return <Card title="资金供需" as="section" className="mm-card" description="股票供给（解禁、减持、融资）与资金供给（新发基金），金额单位亿元。">
+  const h = holder[holder.length - 1], f = financing[financing.length - 1], n = funds[funds.length - 1]
+  const raised = [f.ipo, f.seo, f.cb].every(v => v === null) ? null : (f.ipo ?? 0) + (f.seo ?? 0) + (f.cb ?? 0)
+  return <>
+    <PlainFold id="ths-market-lift" title="限售解禁" plain={lift.total === null ? '解禁是以前不能卖的股票可以卖了。金额暂时算不出来。' : `未来 30 天有 ${yi(lift.total)}元的股票解禁（以前不能卖的可以卖了）。`}>
     <h3 className="tm-sub">未来 30 日限售解禁（{lift.from} 至 {lift.to}）合计 {yi(lift.total)}</h3>
     {lift.weeks.length ? <TableWrap label="限售解禁按周汇总">
       <table className="mm-table">
@@ -66,19 +103,23 @@ function SupplyCard({ data }: { data: ThsMarketData }): JSX.Element {
       </table>
     </TableWrap> : <p className="mm-empty">未来 30 日没有解禁批次</p>}
     <p className="mm-method">{METHOD.lift}</p>
+    </PlainFold>
 
+    <PlainFold id="ths-market-holder" title="大股东买卖" plain={h.net === null ? `${mmd(h.month)}的金额暂时算不出来。` : `${mmd(h.month)}（增持是买、减持是卖）：${h.net < 0 ? '卖的比买的多' : '买的比卖的多'} ${yi(Math.abs(h.net))}元。`}>
     <h3 className="tm-sub">重要股东增减持（月度净额）</h3>
     <MoodChart label="重要股东增减持月度净额" kind="bar" colorBy="sign" points={holder.map(m => ({ date: `${m.month}-01`, value: m.net }))} format={v => `${v.toFixed(2)} 亿`} tick={ym} />
-    <TableWrap label="重要股东增减持月度汇总">
+    <MoreRows total={holder.length} unit="个月"><TableWrap label="重要股东增减持月度汇总">
       <table className="mm-table">
         <thead><tr>{['月份', '增持', '减持', '净额', '记录', '估算', '无价'].map(h => <th key={h} scope="col">{h}</th>)}</tr></thead>
         <tbody>{holder.map(m => <tr key={m.month}><td>{mmd(m.month)}</td><td className="num">{yi(m.increase)}</td><td className="num">{yi(m.decrease)}</td><td className={`num ${tone(m.net)}`}>{signedYi(m.net)}</td><td className="num">{m.records}</td><td className="num">{m.estimated}</td><td className="num">{m.unpriced}</td></tr>)}</tbody>
       </table>
-    </TableWrap>
+    </TableWrap></MoreRows>
     <p className="mm-method">{METHOD.holder}</p>
+    </PlainFold>
 
+    <PlainFold id="ths-market-financing" title="公司从股市拿钱" plain={raised === null ? `${mmd(f.month)}的金额暂时算不出来。` : `${mmd(f.month)}，靠上市、增发（再发新股）和可转债一共拿了 ${yi(raised)}元。`}>
     <h3 className="tm-sub">市场融资：IPO / 增发 / 可转债</h3>
-    <TableWrap label="市场融资月度汇总">
+    <MoreRows total={financing.length} unit="个月"><TableWrap label="市场融资月度汇总">
       <table className="mm-table">
         <thead><tr>{['月份', 'IPO', '增发', '可转债', '合计'].map(h => <th key={h} scope="col">{h}</th>)}</tr></thead>
         <tbody>{financing.map(m => {
@@ -87,25 +128,31 @@ function SupplyCard({ data }: { data: ThsMarketData }): JSX.Element {
           return <tr key={m.month}><td>{mmd(m.month)}</td><td className="num">{yi(m.ipo)}<small>{m.ipoCount} 家</small></td><td className="num">{yi(m.seo)}<small>{m.seoCount} 家</small></td><td className="num">{yi(m.cb)}<small>{m.cbCount} 只</small></td><td className="num">{yi(total)}</td></tr>
         })}</tbody>
       </table>
-    </TableWrap>
+    </TableWrap></MoreRows>
     <p className="mm-method">{METHOD.financing}</p>
+    </PlainFold>
 
+    <PlainFold id="ths-market-funds" title="新发基金" plain={n.shares === null ? `${mmd(n.month)}的份额还没统计全。` : `${mmd(n.month)}，新成立的基金募了 ${fix(n.shares)} 亿份。`}>
     <h3 className="tm-sub">新发基金规模</h3>
     <MoodChart label="新成立基金月度募集份额" kind="bar" colorBy="sign" zeroBase points={funds.map(m => ({ date: `${m.month}-01`, value: m.shares }))} format={v => `${v.toFixed(2)} 亿份`} tick={ym} />
-    <TableWrap label="新发基金月度汇总">
+    <MoreRows total={funds.length} unit="个月"><TableWrap label="新发基金月度汇总">
       <table className="mm-table">
         <thead><tr>{['月份', '募集份额', '其中偏股', '基金数'].map(h => <th key={h} scope="col">{h}</th>)}</tr></thead>
         <tbody>{funds.map(m => <tr key={m.month}><td>{mmd(m.month)}{m.complete === false ? <small>不完整</small> : null}</td><td className="num">{m.shares === null ? '—' : `${fix(m.shares)} 亿份`}</td><td className="num">{m.equityShares === null ? '—' : `${fix(m.equityShares)} 亿份`}</td><td className="num">{m.funds}</td></tr>)}</tbody>
       </table>
-    </TableWrap>
+    </TableWrap></MoreRows>
     <p className="mm-method">{METHOD.funds}</p>
-  </Card>
+    </PlainFold>
+  </>
 }
 
 function RatesCard({ data }: { data: ThsMarketData }): JSX.Element {
   const t = data.rates.treasury, s = data.rates.shibor
   const lt = t.at(-1), ls = s.at(-1)
-  return <Card title="货币与债市风向" as="section" className="mm-card" description="单位 %，近一年日度。">
+  const first = t[0]
+  const moved = lt?.[1] == null || first?.[1] == null || lt[1] === first[1] ? '' : `，比 ${first[0]} ${lt[1] > first[1] ? '高' : '低'}`
+  return <PlainFold id="ths-market-rates" title="货币与债市风向" plain={lt?.[1] == null ? '借钱的利息这次没拿到。' : `政府借 10 年的钱，年利息 ${fix(lt[1])}%${moved}。`}>
+    <p className="mm-method">单位 %，近一年日度。10 年国债 / 2 年国债是政府借 10 年 / 2 年的利息，Shibor 是银行之间短期借钱的利息。</p>
     <dl className="tm-summary">
       <div><dt>10 年国债</dt><dd>{lt ? fix(lt[1], 4) : '—'}</dd><small>{lt?.[0]}</small></div>
       <div><dt>2 年国债</dt><dd>{lt ? fix(lt[2], 4) : '—'}</dd><small>{lt?.[0]}</small></div>
@@ -115,13 +162,16 @@ function RatesCard({ data }: { data: ThsMarketData }): JSX.Element {
     <MoodChart label="10 年期国债收益率" points={t.map(([date, v]) => ({ date, value: v }))} format={v => `${v.toFixed(3)}%`} tick={ym} />
     <MoodChart label="Shibor 隔夜利率" points={s.map(([date, v]) => ({ date, value: v }))} format={v => `${v.toFixed(3)}%`} tick={ym} />
     <p className="mm-method">{METHOD.rates} 宏观 M2、社融与 LPR 见 <Link to="/monitor">宏观温度</Link>。</p>
-  </Card>
+  </PlainFold>
 }
 
 function StyleCard({ data }: { data: ThsMarketData }): JSX.Element {
   const [id, setId] = useState(data.style[0].id)
   const pair = data.style.find(p => p.id === id) ?? data.style[0]
-  return <Card title="大小盘与成长价值风格" as="section" className="mm-card" description="比值上升 = 分子指数相对更强。">
+  const head = data.style[0]
+  const lead = head.rel20 === null ? '最近谁更强暂时算不出来。' : `近 20 个交易日，${head.rel20 >= 0 ? head.num : head.den} 比 ${head.rel20 >= 0 ? head.den : head.num} 强 ${fix(Math.abs(head.rel20))}%。`
+  return <PlainFold id="ths-market-style" title="大小盘与成长价值风格" plain={lead}>
+    <p className="mm-method">比值上升 = 分子指数相对更强。</p>
     <TableWrap label="风格相对强弱">
       <table className="mm-table">
         <thead><tr>{['对比', '分子 / 分母', '近 20 日', '近 60 日'].map(h => <th key={h} scope="col">{h}</th>)}</tr></thead>
@@ -131,7 +181,7 @@ function StyleCard({ data }: { data: ThsMarketData }): JSX.Element {
     <Segmented items={data.style.map(p => ({ id: p.id, label: p.label }))} value={pair.id} onChange={setId} label="风格曲线" />
     <MoodChart label={`${pair.num} ÷ ${pair.den} 比值（起点 = 100）`} points={pair.series.map(([date, value]) => ({ date, value }))} format={v => v.toFixed(2)} refs={[{ value: 100, label: '起点' }]} tick={ym} />
     <p className="mm-method">{METHOD.style} 正值（红）表示分子跑赢，负值（绿）表示分母跑赢。</p>
-  </Card>
+  </PlainFold>
 }
 
 /** 关联板块：名称 + 当日涨跌幅 + 主力净流入，逐行列出。 */
@@ -168,7 +218,7 @@ function OverseasBody({ o }: { o: Overseas }): JSX.Element {
       本期外盘异动 {o.summary.anomalies} 只；关联板块有效观测 {o.summary.obs} 个，其中当日同向 {o.summary.same} 个。
       {o.boardsTime ? ` 板块数据为 ${o.asOf} ${o.boardsTime}（北京）快照。` : ''}
     </p>
-    {anomalies.length ? <TableWrap label="外盘异动与关联板块">
+    {anomalies.length ? <MoreRows total={anomalies.length} unit="只"><TableWrap label="外盘异动与关联板块">
       <table className="mm-table">
         <thead><tr>{['外盘标的', '日期', '涨跌幅', 'σ 倍数', '关联 A 股板块（当日涨跌 / 主力净流入）', '同向'].map(h => <th key={h} scope="col">{h}</th>)}</tr></thead>
         <tbody>{anomalies.map(i => <tr key={i.symbol}>
@@ -180,11 +230,11 @@ function OverseasBody({ o }: { o: Overseas }): JSX.Element {
           <td className="num">{sameDir(i)}</td>
         </tr>)}</tbody>
       </table>
-    </TableWrap> : <p className="mm-empty">本期没有达到阈值的外盘异动</p>}
+    </TableWrap></MoreRows> : <p className="mm-empty">本期没有达到阈值的外盘异动</p>}
 
     <h3 className="tm-sub">全部映射</h3>
     <Segmented items={[{ id: 'US', label: '美股' }, { id: 'HK', label: '港股' }]} value={market} onChange={id => setMarket(id as 'US' | 'HK')} label="外盘市场" />
-    <TableWrap label="外盘标的与关联 A 股板块">
+    <MoreRows key={market} total={list.length} unit="只"><TableWrap label="外盘标的与关联 A 股板块">
       <table className="mm-table">
         <thead><tr>{['外盘标的', '涨跌幅', 'σ 倍数', '关联板块（当日涨跌）', '关联理由'].map(h => <th key={h} scope="col">{h}</th>)}</tr></thead>
         <tbody>{list.map(i => <tr key={i.symbol}>
@@ -195,16 +245,16 @@ function OverseasBody({ o }: { o: Overseas }): JSX.Element {
           <td className="tm-reason">{i.reason}</td>
         </tr>)}</tbody>
       </table>
-    </TableWrap>
+    </TableWrap></MoreRows>
 
     {o.history.days ? <>
       <h3 className="tm-sub">累计观测（自 {o.history.since} 起 {o.history.days} 个交易日）</h3>
-      {o.history.rows.length ? <TableWrap label="外盘异动累计同向次数">
+      {o.history.rows.length ? <MoreRows total={o.history.rows.length} unit="只"><TableWrap label="外盘异动累计同向次数">
         <table className="mm-table">
           <thead><tr>{['外盘标的', '异动天数', '板块观测', '当日同向'].map(h => <th key={h} scope="col">{h}</th>)}</tr></thead>
           <tbody>{o.history.rows.map(r => <tr key={r.symbol}><th scope="row">{r.name}<small>{r.symbol}</small></th><td className="num">{r.events}</td><td className="num">{r.obs}</td><td className="num">{r.same}</td></tr>)}</tbody>
         </table>
-      </TableWrap> : <p className="mm-empty">累计期内没有外盘异动记录</p>}
+      </TableWrap></MoreRows> : <p className="mm-empty">累计期内没有外盘异动记录</p>}
       <p className="mm-method">样本从上线日开始逐日累积，天数很少时只是个例，不构成统计规律。</p>
     </> : null}
     {o.boardIssues.length ? <p className="mm-method">以下板块名称与映射表不符，已不展示：{o.boardIssues.join('；')}。</p> : null}
@@ -215,9 +265,13 @@ function OverseasBody({ o }: { o: Overseas }): JSX.Element {
 }
 
 function OverseasCard({ data }: { data: ThsMarketData }): JSX.Element {
-  return <Card title="外盘联动" as="section" className="mm-card" description="隔夜美股与当日港股的涨跌，对照本站整理的关联 A 股板块当天表现。">
+  const o = data.overseas
+  const nasdaq = o?.indices.find(i => i.name === '纳斯达克') ?? o?.indices[0]
+  const lead = !o ? '这一块这次没拿到数据。' : `${nasdaq ? `昨晚${nasdaq.name} ${signedPct(nasdaq.pct)}，` : ''}${o.summary.anomalies ? `${o.summary.anomalies} 只外盘股票涨跌得比平时大很多` : '没有哪只外盘股票涨跌特别大'}。`
+  return <PlainFold id="ths-market-overseas" title="外盘联动" plain={lead}>
+    <p className="mm-method">隔夜美股与当日港股的涨跌，对照本站整理的关联 A 股板块当天表现。「异动」指涨跌比它平时大很多。</p>
     {data.overseas ? <OverseasBody o={data.overseas} /> : <EmptyState title="暂无外盘联动数据">{data.overseasError ? `本次未更新：${data.overseasError}` : '本节数据缺失，其余模块不受影响。'}</EmptyState>}
-  </Card>
+  </PlainFold>
 }
 
 export default function ThsMarket(): JSX.Element {
@@ -245,24 +299,26 @@ export default function ThsMarket(): JSX.Element {
     return () => controller.abort()
   }, [attempt])
   return (
-    <Page className="mm-page tm-page">
+    <Page className="mm-page tm-page tp-page">
       <PageTitle>同花顺 · 市场</PageTitle>
       <ThsTabs />
       <p className="mm-disclaimer">{THS_DISCLAIMER}</p>
       {loading ? <p role="status">正在读取市场数据…</p> : error ? (
         <LoadError reason="同花顺市场这份读数现在拿不到。" detail={error} onRetry={retry} />
       ) : !data ? <EmptyState title="暂无市场数据">收盘后完整采集成功再更新；数据文件缺失、不可用或格式异常时不展示。</EmptyState> : <>
-        <p className="mm-method">数据日期：{data.asOf}（盘后） · 采集时间：{new Date(data.generatedAt).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false })}（北京）。所有分区与强弱均为历史统计描述，不构成投资建议。</p>
+        <p className="mm-method">数据日期：{data.asOf}（收盘后）</p>
+        <Summary data={data} />
         <ValuationCard data={data} />
         <SupplyCard data={data} />
         <RatesCard data={data} />
         <StyleCard data={data} />
         <OverseasCard data={data} />
-        <Card title="口径与未纳入项" as="section" className="mm-card">
+        <PlainFold id="ths-market-notes" title="口径与未纳入项" plain={`有 ${METHOD.skipped.length} 类数据这里没放，原因写在里面。`}>
+          <p className="mm-method">采集时间：{new Date(data.generatedAt).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false })}（北京）。所有分区与强弱均为历史统计描述，不构成投资建议。</p>
           <ul className="tm-list">{METHOD.skipped.map(s => <li key={s}>{s}</li>)}</ul>
           <p className="mm-method">站内相关：<Link to="/market-mood">开盘啦 · 市场情绪</Link>（北向、融资余额） · <Link to="/invest/national-team">国家队持仓</Link> · <Link to="/pulse">股市热力图</Link> · <Link to="/monitor">宏观温度</Link>。</p>
           <p className="mm-method">公开来源：{data.sources.map((s, i) => <React.Fragment key={s.url}>{i ? '、' : ''}<a href={s.url} target="_blank" rel="noreferrer">{s.label}</a></React.Fragment>)}。</p>
-        </Card>
+        </PlainFold>
       </>}
     </Page>
   )

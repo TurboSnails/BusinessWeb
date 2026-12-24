@@ -121,3 +121,29 @@ describe('开盘啦 · 人气排行页', () => {
     expect(asKplRank(null)).toBeNull()
   })
 })
+
+describe('KplRank 大白话', () => {
+  it('有数据：卡片先说结论和只看不买；细节收在折叠块里，点得开', async () => {
+    stub(rankFixture())
+    renderPage()
+    const card = await screen.findByTestId('kpl-plain')
+    expect(card.querySelector('h3')!.textContent).toMatch(/看的人最多的是人气甲/)
+    expect(card.textContent).toContain('只看不买')
+
+    const folds = [...document.querySelectorAll<HTMLDetailsElement>('details.pf-fold')]
+    expect(folds.length).toBeGreaterThan(3)
+    expect(folds.filter(d => d.open).length).toBeLessThanOrEqual(1)
+    for (const d of folds) { expect(d.querySelector('.pf-plain')!.textContent!.length).toBeGreaterThan(5); d.open = true; expect(d.querySelector('.pf-body')!.textContent).not.toBe('') }
+  })
+
+  it('没有数据写「还没有今天的数据」；读取失败不下结论', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false, status: 404, headers: { get: () => 'application/json' }, json: async () => null })))
+    renderPage()
+    expect(await screen.findByText('还没有今天的数据')).toBeTruthy()
+    cleanup()
+    vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false, status: 500, headers: { get: () => 'application/json' }, json: async () => null })))
+    renderPage()
+    expect(await screen.findByRole('button', { name: /重试|重新/ })).toBeTruthy()
+    expect(screen.queryByTestId('kpl-plain')).toBeNull()
+  })
+})

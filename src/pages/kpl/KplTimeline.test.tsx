@@ -116,3 +116,29 @@ describe('数据模型', () => {
     expect(src).not.toMatch(/#[0-9a-fA-F]{3,6}\b|rgba?\(/)
   })
 })
+
+describe('KplTimeline 大白话', () => {
+  it('有数据：卡片先说结论和只看不买；细节收在折叠块里，点得开', async () => {
+    stub(timelineFixture())
+    renderPage()
+    const card = await screen.findByTestId('kpl-plain')
+    expect(card.querySelector('h3')!.textContent).toMatch(/上证指数 −0\.50%/)
+    expect(card.textContent).toContain('只看不买')
+    expect(screen.getByText('收盘后还原，不是盘中直播')).toBeTruthy()
+    const folds = [...document.querySelectorAll<HTMLDetailsElement>('details.pf-fold')]
+    expect(folds.length).toBeGreaterThan(3)
+    expect(folds.filter(d => d.open).length).toBeLessThanOrEqual(1)
+    for (const d of folds) { expect(d.querySelector('.pf-plain')!.textContent!.length).toBeGreaterThan(5); d.open = true; expect(d.querySelector('.pf-body')!.textContent).not.toBe('') }
+  })
+
+  it('没有数据写「还没有今天的数据」；读取失败不下结论', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false, status: 404, headers: { get: () => 'application/json' }, json: async () => null })))
+    renderPage()
+    expect(await screen.findByText('还没有今天的数据')).toBeTruthy()
+    cleanup()
+    vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false, status: 500, headers: { get: () => 'application/json' }, json: async () => null })))
+    renderPage()
+    expect(await screen.findByRole('button', { name: /重试|重新/ })).toBeTruthy()
+    expect(screen.queryByTestId('kpl-plain')).toBeNull()
+  })
+})

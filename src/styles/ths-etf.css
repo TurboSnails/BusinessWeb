@@ -12,5 +12,4 @@
 .te-details { margin: 8px 0; }
 .te-details summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
 .te-controls { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 0 0 12px; }
-.te-h2 { font-size: 1.15rem; margin: 24px 0 8px; }
 .te-callout { border-left: 3px solid var(--border-subtle); padding-left: 12px; }

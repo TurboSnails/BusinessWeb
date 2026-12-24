@@ -1,5 +1,6 @@
 // 同花顺 · 市场：纯解析与计算（无网络）。缺值一律 null，不补 0；带日期的源必须对上目标交易日。
 import { isTradingDay, prevTradingDay } from './market-mood-lib.mjs'
+import { isIndexFund } from './ths-datacenter-lib.mjs'
 
 /** 估值分区阈值：PE(TTM) 历史分位 ≥ 80% 危险、≤ 20% 机会，其余合理。 */
 export const DANGER = 80
@@ -198,13 +199,14 @@ export function liftWeeks(rows, target) {
   return { from: addDays(target, 1), to: end, weeks: list, total: list.length && !priced.length ? null : round(priced.reduce((a, w) => a + w.amount, 0)) }
 }
 
-/** 股东增减持：按公告月汇总，亿元。金额 = 变动股数(万股) × 成交均价；均价缺失用该行收盘价估算并计数。 */
+/** 股东增减持：按公告月汇总，亿元。金额 = 变动股数(万股) × 成交均价；均价缺失用该行收盘价估算并计数。
+ * 指数基金跟着指数被动进出的不算：2026-12 一只半导体设备 ETF 就占了 551 亿减持、143 亿增持，不是大股东在卖。 */
 export function holderMonths(rows, target, n = 12) {
   const months = monthList(target, n)
   const acc = Object.fromEntries(months.map(m => [m, { month: m, increase: 0, decrease: 0, incPriced: 0, incUnpriced: 0, decPriced: 0, decUnpriced: 0, records: 0, estimated: 0, unpriced: 0 }]))
   for (const r of rows) {
     const date = ymd(r?.NOTICE_DATE)
-    if (!validDate(date) || date > target) continue
+    if (!validDate(date) || date > target || isIndexFund(r.HOLDER_NAME)) continue
     const m = acc[date.slice(0, 7)]
     if (!m) continue
     const qty = num(r.CHANGE_NUM), avg = num(r.TRADE_AVERAGE_PRICE), close = num(r.CLOSE_PRICE)

@@ -17,7 +17,7 @@ describe('同花顺 · 技术选股页', () => {
     expect(await screen.findByText(/数据日期：2026-11-17/)).toBeTruthy()
     expect(screen.getByRole('tab', { name: '技术选股' }).getAttribute('aria-selected')).toBe('true')
     expect(screen.getByText(/与同花顺官方无关/)).toBeTruthy()
-    expect(screen.getByText('历史统计，不是买卖信号')).toBeTruthy()
+    expect(screen.getAllByText('历史统计，不是买卖信号')).toHaveLength(2) // 顶部卡片和口径块各一处
     expect(screen.getByText(/MA5 > MA10 > MA20 > MA60，且收盘价 > MA5/)).toBeTruthy()
     expect(screen.getByRole('img', { name: '均线多头排列 近 3 日命中家数' })).toBeTruthy()
     const table = screen.getAllByRole('region', { name: '均线多头排列 命中个股' })[0]
@@ -44,7 +44,7 @@ describe('同花顺 · 技术选股页', () => {
   })
   it('当日量能快照：条件切换、量比 / 换手 / 成交额列与口径', async () => {
     stub(screenerFixture()); renderPage()
-    const card = (await screen.findByText('量能条件（当日快照）')).closest('section') as HTMLElement
+    const card = (await screen.findByRole('heading', { name: '成交特别热的股票' })).closest('section') as HTMLElement
     expect(within(card).getByText('放量上涨：2 家')).toBeTruthy()
     expect(within(card).getByText('量比 ≥ 2 且涨幅 ≥ 3%。')).toBeTruthy()
     const table = within(card).getAllByRole('region', { name: '放量上涨 命中个股' })[0]
@@ -55,6 +55,33 @@ describe('同花顺 · 技术选股页', () => {
     fireEvent.click(within(within(card).getByRole('group', { name: '量能预设' })).getByRole('button', { name: /高换手/ }))
     expect(within(card).getByText('高换手 ≥10%：1 家')).toBeTruthy()
     expect(within(card).getByRole('button', { name: /高换手/ }).textContent).toContain('首日采集')
+  })
+  it('顶部大白话卡片：涨跌家数由数据算出；加载失败时不出结论', async () => {
+    const x = screenerFixture()
+    stub(x); renderPage()
+    const card = await screen.findByTestId('ths-screener-summary')
+    const last = x.breadth.at(-1)!
+    expect(card.textContent).toContain(`${last.up} 只涨，${last.down} 只跌`)
+    expect(card.textContent).toContain('历史统计，不是买卖信号')
+    cleanup()
+    const y = screenerFixture(); y.breadth.at(-1)!.up = null
+    stub(y); renderPage()
+    expect((await screen.findByTestId('ths-screener-summary')).textContent).toContain('涨跌家数还没有算出来')
+    cleanup()
+    stub(null); renderPage()
+    await screen.findByRole('alert')
+    expect(screen.queryByTestId('ths-screener-summary')).toBeNull()
+  })
+  it('长名单先露几条，点「再看」展开', async () => {
+    const x = screenerFixture()
+    const bull = x.presets[0]
+    for (let i = 0; i < 6; i++) { const code = `60090${i}`; x.stocks[code] = [...x.stocks['600001']] as typeof x.stocks[string]; bull.hits.push([code, 0.1]) }
+    bull.count = bull.hits.length; bull.eligible = Math.max(bull.eligible, bull.count); bull.history.at(-1)!.count = bull.count
+    stub(x); renderPage()
+    const more = await screen.findByRole('button', { name: '再看 3 只' })
+    fireEvent.click(more)
+    expect(more.getAttribute('aria-expanded')).toBe('true')
+    expect(more.textContent).toBe('收起')
   })
   it('量能快照缺失时只在该区块显示 EmptyState 与原因，其余部分照常', async () => {
     const x = screenerFixture(); x.snapshot = null; x.snapshotNote = '量能快照采集失败（超时），本区块暂缺。'

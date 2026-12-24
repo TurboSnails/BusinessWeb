@@ -12,6 +12,7 @@ import { BIG_REPORT, BIG_REVIEW_DATE, bigRows } from './coverage202612/priorityB
 import { EVENT_REPORT, EVENT_REVIEW_DATE, eventRows, outsideRows } from './coverage202612/priorityEvent'
 import { HK2_REPORT, HK2_REVIEW_DATE, hk2Rows } from './coverage202612/priorityHk2'
 import { POOL_REPORT, POOL_REVIEW_DATE, poolOutsideRows, poolRows } from './coverage202612/priorityPool'
+import { SOFTWARE_REPORT, SOFTWARE_REVIEW_DATE, softwareRows } from './coverage202612/prioritySoftware'
 import { studyValuation } from './coverage202612/valuation'
 import { OUTSIDE_REVIEWS } from '../features/research/outsideReviews'
 import { researchDateOf } from '../features/signals/reportFreshness'
@@ -52,7 +53,7 @@ describe('公司库九家按最新财报复核（「优先关注」五家、跌�
       expect(applyHoldingReview(c), study.key).toBe(c)
     }
     expect(holdingStudies('us').some(s => s.reviewedAt === PRIORITY_REVIEW_DATE)).toBe(false)
-    expect(reviewedStudies('us').length).toBe(holdingStudies('us').length + priorityRows.length + [...bigRows, ...poolRows].filter(s => s.key.startsWith('us:')).length)
+    expect(reviewedStudies('us').length).toBe(holdingStudies('us').length + priorityRows.length + [...bigRows, ...poolRows, ...softwareRows].filter(s => s.key.startsWith('us:')).length)
   })
 
   it('涨跌空间之比都没到 2:1 的研究门槛，所以没有一家放进「优先关注」', () => {
@@ -158,7 +159,7 @@ describe('A 股九家、美股外国公司四家按最新财报复核', () => {
     }
     const { items } = JSON.parse(readFileSync('src/data/noteOverrides.json', 'utf8')) as { items: Record<string, unknown> }
     expect(items['cn:603596']).toBeTruthy()
-    for (const study of [...priorityRows, ...hkRows, ...cnAdrRows, ...cnBigRows, ...bigRows, ...eventRows, ...hk2Rows, ...poolRows]) expect(items[study.key], study.key).toBeUndefined()
+    for (const study of [...priorityRows, ...hkRows, ...cnAdrRows, ...cnBigRows, ...bigRows, ...eventRows, ...hk2Rows, ...poolRows, ...softwareRows]) expect(items[study.key], study.key).toBeUndefined()
   })
 })
 
@@ -393,5 +394,51 @@ describe('主题研究「研究筛出」剩下的十二家', () => {
     const mark = OUTSIDE_REVIEWS.find(r => r.code === '688378')!
     expect([mark.gate, mark.date, mark.rating]).toEqual([Math.round(gateOf(olead) * 100) / 100, olead.reviewedAt, olead.rating])
     expect(mark.report).toBe(`${POOL_REPORT}#cn-688378`)
+  })
+})
+
+describe('美国软件和支付公司九家', () => {
+  const gateOf = (s: (typeof softwareRows)[number]) => { const [low, base] = priceStudy(s).values; return (base + 2 * low) / 3 }
+  const report = readFileSync('public/' + SOFTWARE_REPORT, 'utf8')
+
+  it('公司页换成新结论、新情景和新报告，旧结论留档；没有一家到便宜价', () => {
+    expect(softwareRows).toHaveLength(9)
+    for (const study of softwareRows) {
+      const c = pages.get(study.key)!
+      const [low, base, high] = priceStudy(study).values
+      expect([c.headline, c.rating, c.auto], study.key).toEqual([study.headline, study.rating, false])
+      expect(c.researchReport, study.key).toBe(`${SOFTWARE_REPORT}#${study.key.replace(':', '-')}`)
+      expect(researchDateOf(c.marketRefresh?.originalAsOf ?? c.asOf), study.key).toEqual({ date: SOFTWARE_REVIEW_DATE, basis: 'research' })
+      expect(metric(c, '上轮评级存档'), study.key).toMatch(/^(观察|条件关注)/)
+      expect(applyHoldingReview(c), study.key).toBe(c)
+      const { price, priceDate } = c.marketRefresh!
+      if (priceDate === '2026-12-23') expect(price, study.key).toBeGreaterThan(gateOf(study))
+      expect(studyValuation({ ...c, marketRefresh: { ...c.marketRefresh!, priceDate: '2026-12-23' } }, study, '2026-12-25')!.value, study.key).toMatchObject({ low, base, high })
+      // 「原情景 a / b / c」要和公司页存档的旧情景对得上
+      const old = /^原情景 ([\d.]+) \/ ([\d.]+) \/ ([\d.]+)/.exec(study.change!)!.slice(1).map(Number)
+      for (const n of old) expect(metric(c, '上轮情景假设存档'), `${study.key} ${n}`).toContain(String(n))
+    }
+  })
+
+  it('标题、纪律里写的便宜价和情景算出来的一致，来源齐，报告里都有', () => {
+    for (const study of softwareRows) {
+      for (const text of [study.headline, study.discipline.add]) {
+        const said = Number(/到 ([\d.]+) 美元(?:左右|附近)/.exec(text)?.[1])
+        expect(Math.abs(said / gateOf(study) - 1), `${study.key} ${said}`).toBeLessThan(0.02)
+      }
+      expect(study.sources.length, study.key).toBeGreaterThanOrEqual(3)
+      expect(study.sources.every(s => s.locator && s.asOf <= study.reviewedAt), study.key).toBe(true)
+      expect(report).toContain(`id="${study.key.replace(':', '-')}"`)
+      expect(report).toContain(study.headline)
+    }
+  })
+
+  it('基准倍数不高于公司现在的倍数：不假设市场会重新喜欢软件股', () => {
+    // 现在的倍数 = 12-23 报价 ÷ 情景用的那种每股盈利（最近十二个月；Block 用 2026 年公司目标）
+    const now: Record<string, number> = { CRM: 153.8 / 13.55, INTU: 279 / 19.73, ADSK: 215.8 / 12.34, NOW: 78.08 / 3.79, PYPL: 56.42 / 5.4, XYZ: 73.88 / 4.15, ACN: 223.89 / 14.08 }
+    for (const [code, multiple] of Object.entries(now)) {
+      const study = softwareRows.find(s => s.key === `us:${code}`)!
+      expect(study.model.cases[1].multiple, code).toBeLessThan(multiple + 0.25)
+    }
   })
 })

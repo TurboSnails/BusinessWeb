@@ -152,7 +152,7 @@ async function main() {
   // 资金供需
   const from = `${monthsBack(date, 11)}-01`
   const lift = await emAll({ reportName: 'RPT_LIFT_STAGE', columns: 'SECURITY_CODE,FREE_DATE,LIFT_MARKET_CAP', filter: `(FREE_DATE>'${date}')(FREE_DATE<='${addDays(date, 30)}')`, sortColumns: 'FREE_DATE', sortTypes: '1' })
-  const holder = await emAll({ reportName: 'RPT_SHARE_HOLDER_INCREASE', columns: 'SECURITY_CODE,NOTICE_DATE,DIRECTION,CHANGE_NUM,TRADE_AVERAGE_PRICE,CLOSE_PRICE', filter: `(NOTICE_DATE>='${from}')(NOTICE_DATE<='${date}')`, sortColumns: 'NOTICE_DATE', sortTypes: '-1' }, 80)
+  const holder = await emAll({ reportName: 'RPT_SHARE_HOLDER_INCREASE', columns: 'SECURITY_CODE,HOLDER_NAME,NOTICE_DATE,DIRECTION,CHANGE_NUM,TRADE_AVERAGE_PRICE,CLOSE_PRICE', filter: `(NOTICE_DATE>='${from}')(NOTICE_DATE<='${date}')`, sortColumns: 'NOTICE_DATE', sortTypes: '-1' }, 80)
   const ipo = await emAll({ reportName: 'RPTA_APP_IPOAPPLY', columns: 'SECURITY_CODE,LISTING_DATE,TOTAL_RAISE_FUNDS,ISSUE_PRICE,ISSUE_NUM', filter: `(LISTING_DATE>='${from}')`, sortColumns: 'LISTING_DATE', sortTypes: '-1' })
   const seo = await emAll({ reportName: 'RPT_SEO_DETAIL', columns: 'SECURITY_CODE,ISSUE_LISTING_DATE,TOTAL_RAISE_FUNDS', filter: `(ISSUE_LISTING_DATE>='${from}')`, sortColumns: 'ISSUE_LISTING_DATE', sortTypes: '-1' })
   const cb = await emAll({ reportName: 'RPT_BOND_CB_LIST', columns: 'SECURITY_CODE,VALUE_DATE,ACTUAL_ISSUE_SCALE', filter: `(VALUE_DATE>='${from}')`, sortColumns: 'VALUE_DATE', sortTypes: '-1' })

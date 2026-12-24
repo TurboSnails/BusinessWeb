@@ -23,6 +23,26 @@ describe('同花顺 · 数据中心页', () => {
     expect(screen.getByText(/潜伏日历/)).toBeTruthy()
   })
 
+  it('顶部卡片由数据得出；缺金额不当 0；加载失败时不出结论', async () => {
+    stub(datacenterFixture()); renderPage()
+    const card = await screen.findByTestId('ths-datacenter-summary')
+    expect(card.textContent).toMatch(/未来 30 天有 .+元股票解禁/)
+    expect(card.textContent).toContain('不是买入信号')
+    expect(card.textContent).toContain('卖的比买的多 1600 万元')
+    expect(card.textContent).toContain('解禁里有 2 批没有股价，没算进去')
+    cleanup()
+    const f: Data = datacenterFixture() as Data
+    f.lift.upcoming.cap = null; delete f.holders.est // 旧文件没有估算
+    stub(f); renderPage()
+    const missing = await screen.findByTestId('ths-datacenter-summary')
+    expect(missing.textContent).toContain('解禁金额暂时算不出来')
+    expect(missing.textContent).toContain('金额算不全')
+    cleanup()
+    stub(null); renderPage()
+    await screen.findByRole('alert')
+    expect(screen.queryByTestId('ths-datacenter-summary')).toBeNull()
+  })
+
   it('新股：申购日历缺失值显示「—」，次新股停牌、破发和筛选', async () => {
     stub(datacenterFixture()); renderPage()
     await screen.findByLabelText('数据中心总览')
@@ -47,6 +67,7 @@ describe('同花顺 · 数据中心页', () => {
     const lift = card('限售解禁')
     expect(within(lift).getByText('422.49%')).toBeTruthy()
     expect(within(lift).getAllByText('停牌').length).toBe(1)
+    expect(within(lift).getAllByText('没拿到股价').length).toBe(1) // 没拿到股价不能写成停牌
     fireEvent.click(within(lift).getByText('近 30 日已解禁'))
     const t = within(lift).getByRole('region', { name: '近 30 日已解禁明细' })
     expect(within(t).getAllByText('+0.26%')[0].className).toContain('mm-up')
@@ -93,6 +114,7 @@ describe('同花顺 · 数据中心页', () => {
   it('增减持金额全缺、回购计划金额缺失时显示「—」，不当 0', async () => {
     const f: Data = datacenterFixture() as Data
     f.holders.incAmount = null
+    f.holders.est!.inc = null
     f.buyback.newPlanLow = null
     f.buyback.newPlanHighMissing = 1
     expect(asThsDatacenter(f)).not.toBeNull()

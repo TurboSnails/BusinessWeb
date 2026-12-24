@@ -76,6 +76,7 @@ test('增减持：均价优先，缺失用收盘价估算并计数，无价不�
     { NOTICE_DATE: '2026-11-04', DIRECTION: '减持', CHANGE_NUM: 300, TRADE_AVERAGE_PRICE: null, CLOSE_PRICE: 20 },
     { NOTICE_DATE: '2026-11-05', DIRECTION: '减持', CHANGE_NUM: 300, TRADE_AVERAGE_PRICE: null, CLOSE_PRICE: null },
     { NOTICE_DATE: '2026-11-18', DIRECTION: '减持', CHANGE_NUM: 300, TRADE_AVERAGE_PRICE: 1 },
+    { NOTICE_DATE: '2026-11-06', HOLDER_NAME: '某某基金-某某半导体交易型开放式指数证券投资基金', DIRECTION: '减持', CHANGE_NUM: 9e6, TRADE_AVERAGE_PRICE: null, CLOSE_PRICE: 20 },
   ], T).at(-1)
   assert.deepEqual(m, { month: '2026-11', increase: 0.1, decrease: 0.6, net: -0.5, records: 3, estimated: 1, unpriced: 1 })
 })

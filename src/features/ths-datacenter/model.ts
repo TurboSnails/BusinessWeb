@@ -24,6 +24,8 @@ export type LiftRow = {
   shares: number | null; able: number | null; ratio: number | null; totalRatio: number | null
   close: number | null; cap: number | null
   tDate?: string | null; d1?: number | null; d5?: number | null
+  /** 当天停牌，所以没有金额；没有金额又没有这个标记的，是没拿到股价 */
+  halt?: boolean
 }
 export type PerfStat = { n: number; mean: number | null; median: number | null; up: number }
 export type LiftBlock = {
@@ -39,7 +41,10 @@ export type HolderRow = {
 export type HolderRank = { code: string; name: string; inc: number; dec: number; net: number; netRatio: number | null; count: number; known: number; holders: number; missing: number }
 export type HolderBlock = { from: string; to: string; count: number; incCount: number; decCount: number
   /** 该方向有记录但都没有成交均价时为 null（缺失，不是 0） */
-  incAmount: number | null; decAmount: number | null; missing: number; incMissing?: number; decMissing?: number; rows: HolderRow[]; rank: { inc: HolderRank[]; dec: HolderRank[] } }
+  incAmount: number | null; decAmount: number | null; missing: number; incMissing?: number; decMissing?: number
+  /** 买卖总额估算（元）：没公布均价的按收盘价算。2026-12-25 前生成的文件没有 */
+  est?: { inc: number | null; dec: number | null; estimated: number; unpriced: number }
+  rows: HolderRow[]; rank: { inc: HolderRank[]; dec: HolderRank[] } }
 
 export type PledgeRow = { code: string; name: string; industry: string | null; ratio: number; deals: number | null; shares: number | null; cap: number | null; y1: number | null }
 export type PledgeBlock = { date: string; total: number; counts: Record<string, number>; rows: PledgeRow[] }
@@ -192,9 +197,9 @@ export const md = (d: string | null | undefined): string => (d ? `${Number(d.sli
 export const METHOD = {
   calendar: '申购日在数据日期前 30 天以来的新股（含已公布、尚未申购的）。发行市盈率为发行价对应的摊薄后市盈率；行业市盈率为东方财富报表给出的所属行业市盈率；「相对行业」= 发行市盈率 ÷ 行业市盈率 − 1。中签率为网上发行中签率。尚未定价的新股发行价、市盈率留空。',
   subNew: '次新股：上市不满一年（上市日在数据日期前 365 天以内）。累计涨幅 = 数据日期后复权收盘价 ÷ 发行价 − 1（后复权以上市首日为基准，分红送转已折算进去）；首日涨幅 = 上市首日收盘 ÷ 发行价 − 1；首日以来 = 后复权收盘 ÷ 首日收盘 − 1。破发 = 累计涨幅为负。数据日期当天停牌的个股表现留空，不计入破发率和中位数。',
-  liftUp: '解禁日在数据日期之后 30 个自然日内。解禁股数为本次解禁数量；占流通股比为东方财富口径（解禁股数 ÷ 东方财富记录的流通股数，解禁前流通股很少的首发解禁可能超过 100%），另列占总股本比。解禁市值 = 解禁股数 × 数据日期收盘价（不用报表里不带日期的「最新价」）；数据日期停牌的留空。',
+  liftUp: '解禁日在数据日期之后 30 个自然日内。解禁股数为本次解禁数量；占流通股比为东方财富口径（解禁股数 ÷ 东方财富记录的流通股数，解禁前流通股很少的首发解禁可能超过 100%），另列占总股本比。解禁市值 = 解禁股数 × 数据日期收盘价（不用报表里不带日期的「最新价」）；数据日期停牌、或没拿到股价的不算金额，表里分别写明。',
   liftPast: '解禁日在数据日期前 30 个自然日内（含当天）。T 为解禁日当天或之后第一个交易日，基准为 T 前一个交易日的前复权收盘价：「T 日」= T 收盘相对基准，「5 日」= 从 T 起第 5 个交易日收盘相对基准，尚不足 5 个交易日的留空。这是历史统计，不预示后续走势。',
-  holders: '公告日在数据日期前 30 个自然日内、东方财富「股东增减持」报表收录的重要股东增减持记录（方式为二级市场竞价或大宗交易）。变动占比 = 变动股数 ÷ 总股本。金额 = 变动股数 × 公告披露的成交均价；公告没有披露均价的（如指数基金被动调仓、按月汇总披露）金额留空、不用收盘价估算。同一公告可能分多条披露不同期间的变动。',
+  holders: '公告日在数据日期前 30 个自然日内、东方财富「股东增减持」报表收录的重要股东增减持记录（方式为二级市场竞价或大宗交易）。变动占比 = 变动股数 ÷ 总股本。跟着指数被动进出的基金（ETF）不算大股东，不收。明细里的金额 = 变动股数 × 公告披露的成交均价，没有披露均价的留空；最上面的买卖总额把没有均价的按该条所列收盘价估算，和「市场」页的月度数字口径一致。同一公告可能分多条披露不同期间的变动。',
   holderRank: '按个股汇总近 30 日的增减持金额（增持为正、减持为负），只加有成交均价的记录；一条都没有均价的个股不进排行。「股本占比合计」= 各条变动占总股本比的代数和，不受均价缺失影响。',
   pledge: '中国结算每周公布的股权质押统计（统计日为周五），质押比例 = 质押股数 ÷ 总股本。表中为质押比例最高的 50 只；阈值家数为质押比例 ≥ 50%、≥ 30% 的 A 股数量。只列数值，不做风险评级。',
   goodwill: '取最近一个法定披露截止日已过的报告期（一季报 4/30、半年报 8/31、三季报 10/31）。商誉占净资产 = 期末商誉 ÷ 期末净资产；净资产为负的公司比例没有意义，单列家数、不进排行。阈值家数为比例 ≥ 100%、≥ 50%、≥ 30% 的公司数。只列数值，不做风险评级。',
