@@ -9,7 +9,7 @@ import { OWNER_LINES, OWNER_SLOTS, ownerPlanDocument } from '../investment-plan/
 import { sumProfit, withProfit, type ProfitRow } from '../investment-plan/ownerProfit'
 import { exitMissing, OWNER_THESES } from '../investment-plan/ownerTheses'
 import { daysUntil, type OwnerValuationFile } from '../investment-plan/ownerValuation'
-import { THESIS_CHECKS, thesisConcerns } from '../investment-plan/thesisChecks'
+import { thesisConcerns } from '../investment-plan/thesisChecks'
 import { buildHoldingRows, computeTracking, trackInputs } from '../investment-plan/tracking'
 import type { EarningsTrackFile } from '../research-hub/earningsTrack'
 import { OWNER_PLAN_STARTED } from '../investment-plan/ownerPlan'
@@ -104,24 +104,55 @@ export function recentReports(file: EarningsTrackFile | null | undefined, today:
 export const signed = (n: number) => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n).toFixed(2)
 export const driftText = (seat: Seat) => `${seat.actual.toFixed(2)}% / 目标 ${seat.target}%，偏离 ${signed(seat.drift)} 个百分点`
 
-/** 先不加仓的持仓合成一条：认错条件碰到或说不清的，加上没写退出办法的波段；说法相同的并在一起 */
+const monthDay = (iso: string) => `${Number(iso.slice(5, 7))} 月 ${Number(iso.slice(8, 10))} 日`
+const BOOKS = '/invest/my-plan#ip-owner-books-title'
+
+/** 先不加仓的持仓合成一条：认错条件碰到、说不清或刚写成数字还没对过的，加上没写退出办法的波段；说法相同的并在一起 */
 export function holdOffTask(): Task | null {
-  const groups = new Map<string, string[]>()
-  const add = (name: string, text: string) => groups.set(text, [...groups.get(text) ?? [], name])
   const concerns = thesisConcerns()
-  // 首页只说大类，每家的具体数字点进去看
-  for (const { name, text } of concerns) add(name, text.startsWith('已经碰到') ? '已经碰到认错条件' : text.startsWith('认错条件没写数字') ? '认错条件没写数字，判断不了' : '最近的数字说不清算不算出错')
   const noExit = OWNER_LINES.filter(l => exitMissing(OWNER_THESES[l.code]))
-  for (const { name } of noExit) add(name, '还没写退出价和到期日')
   const count = concerns.length + noExit.length
   if (!count) return null
+  const of = (kind: (typeof concerns)[number]['kind']) => concerns.filter(c => c.kind === kind)
+  const when = (due: string | null) => (due ? `${monthDay(due)}的财报` : '下次财报')
+  const names = (rows: { name: string }[]) => rows.map(r => r.name).join('、')
+  const hit = of('hit')
+  const unclear = of('unclear')
+  const pending = of('pending')
+  // 首页只说大类，每家的具体数字点进去看
+  const lines = [
+    ...hit.map(c => `${c.name}：已经碰到认错条件「${c.item}」，按规矩先减一半，再复核`),
+    ...of('hit-new').map(c => `${c.name}：${c.item}。${when(c.due)}还是这样，就先减一半`),
+    ...(unclear.length ? [`${names(unclear)}：最近的数字说不清算不算出错`] : []),
+    ...(pending.length ? [`${pending.map(c => c.name + (c.due ? `（${monthDay(c.due)}）` : '')).join('、')}：认错条件刚写成数字，现在都没碰到，等括号里那天的财报对过再加`] : []),
+    ...(noExit.length ? [`${names(noExit)}：还没写退出价和到期日`] : []),
+  ]
   return {
-    title: `先不加仓 · ${count} 只持仓`, note: [...groups].map(([text, names]) => `${names.join('、')}：${text}。`).join('') + '不用因此卖出。',
-    to: '/invest/my-plan#ip-owner-books-title', tone: THESIS_CHECKS.some(c => c.verdict === 'hit') ? 'watch' : 'info',
+    title: `先不加仓 · ${count} 只持仓`, note: `${lines.join('。')}。${hit.length ? '其他的不用卖。' : '现在都不用卖。'}`,
+    to: BOOKS, tone: hit.length ? 'watch' : 'info',
   }
 }
 
-export function ownerTasks({ book, calendar, reports, monthEnd, cap = 100, trackFailed = false, noPlan = false, plan = null, day, holdOff = null }: {
+/** 到期前多少个自然日开始提醒 */
+const EXIT_NOTICE_DAYS = 7
+/** 波段到价或到期：只认收盘价，盘中跌破不算；建仓后任何一天收盘跌破都算数 */
+export function swingExitTasks(marks: OwnerMarks | undefined, day: string): Task[] {
+  return OWNER_LINES.flatMap(({ code, name }): Task[] => {
+    const exit = OWNER_THESES[code]?.exit
+    if (!exit) return []
+    const task = (title: string, note: string, tone: Task['tone']): Task[] => [{ title: `模拟组合 · ${title}`, note, to: BOOKS, tone }]
+    const series = marks?.hasMark ? marks.book[code] : undefined
+    const intraday = !!marks && marks.asOf.length > 10 && marks.asOf.slice(11) < '16:00:00'
+    const closes = series ? series.dates.map((date, i) => ({ date, close: series.adjClose[i] })).slice(0, intraday ? -1 : undefined) : []
+    const broken = closes.find(c => c.close < exit.stop)
+    if (broken) return task(`${name}跌到退出价，该卖了`, `${broken.date} 收盘 ${broken.close.toFixed(2)} 美元，低于定好的 ${exit.stop} 美元。`, 'watch')
+    const left = daysUntil(exit.due, day)
+    if (left <= 0) return task(`${name}到期，该卖了`, `定好 ${exit.due} 收盘卖出，不管涨跌。`, 'watch')
+    return left <= EXIT_NOTICE_DAYS ? task(`${name}还有 ${left} 天到期`, `定好 ${exit.due} 收盘卖出，不管涨跌。`, 'info') : []
+  })
+}
+
+export function ownerTasks({ book, calendar, reports, monthEnd, cap = 100, trackFailed = false, noPlan = false, plan = null, day, holdOff = null, exits = [] }: {
   book: OwnerBook; calendar: Calendar; reports: Report[]; monthEnd: MonthEnd | null; cap?: number
   /** 已披露财报读取失败 */
   trackFailed?: boolean
@@ -131,10 +162,12 @@ export function ownerTasks({ book, calendar, reports, monthEnd, cap = 100, track
   plan?: DailyRules['plan']; day?: string
   /** holdOffTask() 的结果 */
   holdOff?: Task | null
+  /** swingExitTasks() 的结果 */
+  exits?: Task[]
 }): Task[] {
   const seats = '/invest/my-plan#ip-holdings-title'
-  const basis = '/invest/my-plan#ip-owner-books-title'
-  const tasks: Task[] = []
+  const basis = BOOKS
+  const tasks: Task[] = [...exits]
   if (monthEnd?.status === 'change') tasks.push({
     title: monthEndHeadline(monthEnd, cap), note: `截至 ${monthEnd.asOf} 收盘：${monthEnd.condition}${MID_MONTH_NOTE}`, to: '/invest/strategy', tone: 'info', kind: 'month-end',
   })

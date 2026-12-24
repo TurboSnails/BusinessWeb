@@ -9,10 +9,10 @@ import { TOO_EXPENSIVE, WRONG_EXIT } from '../../plan/decisionLines'
 import { OwnerFold } from './OwnerFold'
 import { OWNER_LINES } from '../ownerPortfolio'
 import { EXIT_MISSING, OWNER_BOOK_LABEL, OWNER_THESES, bookTotals, exitMissing } from '../ownerTheses'
-import { needsRecheck, THESIS_CHECKS, THESIS_CHECKS_AS_OF, VERDICT_LABEL } from '../thesisChecks'
+import { needsRecheck, newRuleFrom, THESIS_CHECKS, THESIS_CHECKS_AS_OF, VERDICT_LABEL } from '../thesisChecks'
 import { daysUntil } from '../ownerValuation'
 import { formatPct, formatValue, type MetricView } from '../../research-hub/earningsTrack'
-import { latestReport, sourceItems, useEarningsTrack, type EarningsTrackState } from './OwnerBooksSectionReport'
+import { latestReport, useEarningsTrack, type EarningsTrackState } from './OwnerBooksSectionReport'
 import { localToday, useOwnerValuation } from './useOwnerValuation'
 
 type LinkTo = { href: string; title: string } | null
@@ -29,8 +29,10 @@ function metricText({ kind, actual, last, surprise }: MetricView): string {
 
 /** 逐条对照：最近实际值 · 披露日 · 没碰到 / 碰到 / 说不清 / 没有数据 */
 function ThesisChecks({ code, stale }: { code: string; stale: boolean }) {
+  const from = newRuleFrom(code)
   return <>
-    {stale && <strong className="ip-books-line ip-books-stale">有新财报，待重新核对</strong>}
+    {stale ? <strong className="ip-books-line ip-books-stale">有新财报，待重新核对</strong>
+      : from && <strong className="ip-books-line ip-books-stale">有新写的条件，从 {from} 的财报起算，对过之前先不加仓</strong>}
     {THESIS_CHECKS.filter(c => c.code === code).map(c => (
       <span key={c.item} className="ip-books-line ip-books-check" data-verdict={c.verdict}>
         <b>{VERDICT_LABEL[c.verdict]}</b> {c.item}：{c.latest}
@@ -56,7 +58,7 @@ function ReportCell({ code, track, today }: { code: string; track: EarningsTrack
           <span className="ip-books-line">{metricText(report.eps)}</span>
         </>
       ) : <span className="ip-muted">{track.status === 'error' ? '财报结果读取失败' : '站内暂无已披露结果'}</span>}
-      {!checked && <span className="ip-books-line ip-books-source">需人工核对原文：{sourceItems(code)}</span>}
+      {!checked && <span className="ip-books-line ip-books-source">需人工核对原文：核对条件涉及的分部与经营数据</span>}
     </>
   )
 }
@@ -135,7 +137,7 @@ export function OwnerBooksSection({ linkFor, today: todayProp }: { linkFor?: (co
         </table>
       </TableWrap>
       <p className="ip-muted">
-        理由和门槛是草拟的检查点，不是研究结论，作者可以改；每次财报后对照一次。「没碰到、碰到、说不清」是 {THESIS_CHECKS_AS_OF} 按各公司最近一期披露整理的，下次财报后要更新。说不清的先不加仓。{missing.length ? `还没定账本：${missing.join('、')}。` : ''}
+        理由和门槛是草拟的检查点，不是研究结论，作者可以改；每次财报后对照一次。「没碰到、碰到、说不清」是 {THESIS_CHECKS_AS_OF} 按各公司最近一期披露整理的，下次财报后要更新。说不清的先不加仓。12 月 24 日把几家说不清的条件改成了数字，从各家下次财报起算，以前的结论不改。{missing.length ? `还没定账本：${missing.join('、')}。` : ''}
         加仓前的检查清单见<Link to="/invest/my-rules#ip-buy-checklist-title">我的策略</Link>。
       </p>
     </OwnerFold>

@@ -59,7 +59,7 @@ ${summary.map(r => `<tr><td><a href="#${id(r.key)}">${nameOf[r.key]}</a></td><td
 <h2>情景与报价（美元）</h2><div class="scroll"><table><thead><tr><th>公司</th><th>${at} 报价</th><th>悲观</th><th>基准</th><th>乐观</th><th>价差</th></tr></thead><tbody>
 ${order.flatMap(key => key === 'us:GOOG' ? [key, 'us:GOOGL'] : [key]).map(scenarioRow).join('\n')}
 </tbody></table></div>
-<h2>证伪条件的最新读数</h2><div class="scroll"><table><thead><tr><th>公司</th><th>观察条件</th><th>最新实际值</th><th>披露日与来源</th></tr></thead><tbody>
+<h2>证伪条件的最新读数</h2><p>这是 12 月 22 日的写法和读数，保留备查。12 月 24 日已把判断不了的条件改成数字，并补上 Rocket Lab 发射业务毛利率（约 35%）和 Marvell 最大直接客户占比（22%），以<a href="../../invest/my-plan#ip-owner-books-title">我的持仓</a>为准。</p><div class="scroll"><table><thead><tr><th>公司</th><th>观察条件</th><th>最新实际值</th><th>披露日与来源</th></tr></thead><tbody>
 ${checkRows}
 </tbody></table></div>
 ${order.map(key => article(key) + (key === 'us:GOOG' ? sharedClass : '')).join('\n')}

@@ -87,7 +87,7 @@ describe('OwnerBooksSection', () => {
     expect(within(long).getByRole('link', { name: '2026-11-12 披露' }).getAttribute('href')).toBe('https://example.com/r')
     expect(long.textContent).not.toContain('站内暂无已披露结果')
     expect(swing.textContent).toContain('还没写退出价和到期日，补齐前不加仓')
-    expect(document.body.textContent).toContain('2026-12-22 按各公司最近一期披露整理的，下次财报后要更新')
+    expect(document.body.textContent).toContain('2026-12-24 按各公司最近一期披露整理的，下次财报后要更新')
   })
   it('财报追踪里出现比整理日更新的已披露结果：标「有新财报，待重新核对」', () => {
     const result = { asOf: '2027-01-29', epsActual: 1, revenueActual: null, currency: 'USD', source: 'yahoo', revenuePeriodEnd: null }

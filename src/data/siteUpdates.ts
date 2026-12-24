@@ -10,6 +10,13 @@ export interface SiteUpdate {
 // 使用中文描述结果和使用方式，不从 Git 提交、构建或日常数据刷新自动生成。
 export const SITE_UPDATES: readonly SiteUpdate[] = [
   {
+    id: 'numeric-exit-rules-2026-12-24',
+    date: '2026-12-24',
+    title: '每只持仓什么时候该卖，都写成了数字',
+    description: '台积电、微软、迈威尔、Cerebras 和 Rocket Lab 的认错条件以前判断不了，现在都有数字，从各家下次财报起算；正式对过一次之前先不加仓。谷歌新加了一条现金流的条件，按最近两季的数已经碰到，2 月 3 日财报还是这样就先减一半。白银补上了退出规则：收盘跌破 32.64 美元，或到 2027 年 2 月 16 日就卖，每日决策会提醒。另外更正三处：Rocket Lab 发射业务的毛利率、迈威尔 最大客户的占比其实查得到，迈威尔 的收入目标出自公司报送的记录。策略比例、信号和持仓都没有改。',
+    href: '/invest/my-plan#ip-owner-books-title',
+  },
+  {
     id: 'one-valuation-rule-2026-12-24',
     date: '2026-12-24',
     title: '「看着便宜」的名单去掉算不准的，首页更好懂',

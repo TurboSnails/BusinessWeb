@@ -74,10 +74,10 @@ describe('PositionSizingSection', () => {
     expect(rowOf('GOOGL').textContent).not.toContain('初稿')
   })
 
-  it('白银没写退出价和到期日：上限没用满也写明先不加仓', async () => {
+  it('白银写齐退出价和到期日以后，不再提示补齐', async () => {
     render(<MemoryRouter><PositionSizingSection doc={doc} lines={[...LINES, { code: 'SLV', name: '白银', theme: '贵金属', label: 'SLV 白银', target: 7 }]} loadResearch={async () => RESEARCH} /></MemoryRouter>)
     await waitFor(() => expect(rowOf('MSFT').textContent).toContain('2.00'))
-    expect(rowOf('SLV').textContent).toContain('还没写退出价和到期日，补齐前不加仓')
+    expect(rowOf('SLV').textContent).not.toContain('补齐前不加仓')
     expect(rowOf('BTC').textContent).not.toContain('补齐前')
   })
 

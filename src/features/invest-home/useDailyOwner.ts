@@ -16,7 +16,7 @@ import { useCompositePosture } from '../macro-posture/composite/load'
 import { readEquityCap } from '../macro-posture/composite/useEquityCapInput'
 import { loadDataJson } from '../../utils/dataJson'
 import type { OwnerSummary } from './DailyTasks'
-import { holdOffTask, ownerBook, ownerCalendar, ownerTasks, recentReports } from './ownerModel'
+import { holdOffTask, ownerBook, ownerCalendar, ownerTasks, recentReports, swingExitTasks } from './ownerModel'
 
 const SHORT = { us: 'SPY ', qqq: 'QQQ ', cn: 'A 股', hk: '港股' }
 
@@ -91,8 +91,8 @@ export function useDailyOwner(day: string, { attempt = 0, lazyMarkets = false }:
   const value = useMemo(() => ownerValue(marks), [marks])
   const calendar = useMemo(() => ownerCalendar(valuation.status === 'done' ? valuation.file : valuation.status === 'loading' ? undefined : null, day), [valuation, day])
   const reports = useMemo(() => recentReports(track.status === 'done' ? track.file : null, day), [track, day])
-  const tasks = useMemo(() => ownerTasks({ book, calendar, reports, monthEnd, cap, trackFailed: track.status === 'error', noPlan: !loading && !plan, plan, day, holdOff: holdOffTask() }),
-    [day, book, calendar, reports, monthEnd, cap, loading, track.status, plan])
+  const tasks = useMemo(() => ownerTasks({ book, calendar, reports, monthEnd, cap, trackFailed: track.status === 'error', noPlan: !loading && !plan, plan, day, holdOff: holdOffTask(), exits: swingExitTasks(marks, day) }),
+    [day, marks, book, calendar, reports, monthEnd, cap, loading, track.status, plan])
   const checking = loading || !monthEnd || book.status === 'loading' || calendar.status === 'loading' || track.status === 'loading'
   const markets = useMarkets(day, attempt, !lazyMarkets || (!checking && !tasks.some(t => t.tone === 'risk' || t.tone === 'watch' || t.kind === 'month-end')))
   const { signals } = markets

@@ -13,7 +13,7 @@ import { emptyLedger } from '../return-attribution/types'
 import type { EarningsTrackFile } from '../research-hub/earningsTrack'
 import { DailyTasks, dailyVerdict } from './DailyTasks'
 import { OwnerDaily } from './OwnerDaily'
-import { overCap, ownerBook, ownerCalendar, holdOffTask, ownerTasks, recentReports } from './ownerModel'
+import { overCap, ownerBook, ownerCalendar, holdOffTask, ownerTasks, recentReports, swingExitTasks } from './ownerModel'
 
 afterEach(() => { cleanup(); localStorage.clear() })
 
@@ -62,13 +62,28 @@ describe('作者模拟组合', () => {
   it('先不加仓的持仓合成一条，说法相同的并在一起；芯片和云合计超线另列，都不算今天要处理', () => {
     const task = holdOffTask()!
     expect(task).toMatchObject({ title: '先不加仓 · 6 只持仓', tone: 'info' })
-    expect(task.note).toMatch(/(^|。)[^。]*台积电[^。]*：认错条件没写数字，判断不了。/)
-    expect(task.note).toMatch(/Cerebras[^。]*：最近的数字说不清算不算出错。/)
-    expect(task.note).toMatch(/白银：还没写退出价和到期日。不用因此卖出。$/)
+    expect(task.note).toMatch(/^谷歌[^。]*：花完投资后剩下的现金连续两个季度是负数。2 月 3 日的财报还是这样，就先减一半。/)
+    expect(task.note).toMatch(/台积电（1 月 14 日）、微软（1 月 27 日）[^。]*：认错条件刚写成数字，现在都没碰到，等括号里那天的财报对过再加。现在都不用卖。$/)
+    expect(task.note).not.toContain('白银')
     const book = ownerBook(marks, now)
     const titles = ownerTasks({ book, calendar: none, reports: [], monthEnd: null, holdOff: task })
     expect(titles.find(t => t.title.startsWith('AI 芯片和 AI 云合计'))).toMatchObject({ tone: 'info' })
     expect(titles).toContain(task)
+  })
+
+  it('白银到价或到期才提醒：只认收盘价，盘中跌破不算，补齐数据前不判断价格', () => {
+    const at15 = (price: number, time: string) => ownerMarks(OWNER_ENTRY, {}, {
+      asOf: `${at(1)} ${time}`, prices: { ...entry, SLV: price }, previousClose: OWNER_ENTRY.prices,
+    })
+    expect(swingExitTasks(at15(32.64, '16:00:00'), at(1))).toEqual([])
+    expect(swingExitTasks(at15(32.63, '15:00:00'), at(1))).toEqual([])
+    const [broken] = swingExitTasks(at15(32.63, '16:00:01'), at(1))
+    expect(broken).toMatchObject({ title: '模拟组合 · 白银跌到退出价，该卖了', tone: 'watch' })
+    expect(broken.note).toBe(`${at(1)} 收盘 32.63 美元，低于定好的 32.64 美元。`)
+    expect(swingExitTasks(missing, '2027-02-08')).toEqual([])
+    expect(swingExitTasks(missing, '2027-02-09')).toMatchObject([{ title: '模拟组合 · 白银还有 7 天到期', tone: 'info' }])
+    expect(swingExitTasks(undefined, '2027-02-16')).toMatchObject([{ title: '模拟组合 · 白银到期，该卖了', tone: 'watch' }])
+    expect(ownerTasks({ book: ownerBook(marks, now), calendar: none, reports: [], monthEnd: null, exits: [broken] })[0]).toBe(broken)
   })
 
   it('行情缺失或过期不判断偏离，结论写资料不全', () => {
