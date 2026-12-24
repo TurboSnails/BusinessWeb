@@ -341,6 +341,8 @@ export async function main(args = process.argv.slice(2), options = {}) {
             crossCheckDescription = '交叉核对暂不可用（腾讯无响应），仅 Yahoo'
           } else {
             tq = tencent.rows.filter(r => r[0] <= asOfDay)
+            // 腾讯日线有时第二天才补上最新一根（2026-12-23 TCEHY）：用同一份响应里的收盘来核对，不当成缺一天
+            if (tq.length && !tq.some(r => r[0] === asOfDay) && known.has(asOfDay)) tq.push([asOfDay, known.get(asOfDay)])
             crossCheck = crossCheckRows(rows, tq, asOfDay, yf.splits)
             if (!crossCheck.ok) reason = crossCheck.reason
             else crossCheckDescription = `腾讯不复权日线，最近 2 年 ${yahooRowsInRecentWindow(rows, clean.dates.at(-1))} 日一致`

@@ -363,3 +363,30 @@ test('Yahoo 漏掉中间一天：腾讯日线补上且核对通过；下次腾�
     await rm(out, { recursive: true, force: true })
   }
 })
+
+test('腾讯日线还没补上最新一天：用同一份响应里的收盘核对；两家价格真对不上时照样拦下', async () => {
+  const oldCommand = process.env.PORTFOLIO_YF_CMD
+  const oldExitCode = process.exitCode
+  process.env.PORTFOLIO_YF_CMD = `node -e 'const r=[["2024-01-02",100,100],["2024-01-03",101,101],["2024-01-04",102,102]];console.log(JSON.stringify(Object.fromEntries(["AVGO","META","MSFT"].map(s=>[s,{rows:r,dividends:[],splits:[],error:null}]))))'`
+  try {
+    for (const [last, status] of [['102', 'ok'], ['110', 'stale']]) {
+      const out = await mkdtemp(join(tmpdir(), 'portfolio-prices-lag-'))
+      const fetchImpl = async url => {
+        const symbol = new URL(url).searchParams.get('param').split(',')[0]
+        const quote = Object.assign(Array(31).fill('0'), { 3: last, 4: '101', 30: '2024-01-04 16:00:01' })
+        return { ok: true, status: 200, text: async () => JSON.stringify({ data: { [symbol]: { day: [['2024-01-02', '1', '100'], ['2024-01-03', '1', '101']], qt: { [symbol]: quote } } } }) }
+      }
+      try {
+        await (await import('./portfolio-prices.mjs')).main(['--out', out], { fetchImpl, sleep: async () => {}, warn: () => {}, now: new Date('2024-01-05T02:00:00Z') })
+        const index = JSON.parse(await readFile(join(out, 'index.json'), 'utf8')).items
+        // 首次采集就失败的不写进目录
+        if (status === 'ok') assert.deepEqual(index.map(i => [i.status, i.asOf]), Array(3).fill(['ok', '2024-01-04']))
+        else assert.deepEqual(index, [])
+      } finally { await rm(out, { recursive: true, force: true }) }
+    }
+  } finally {
+    if (oldCommand === undefined) delete process.env.PORTFOLIO_YF_CMD
+    else process.env.PORTFOLIO_YF_CMD = oldCommand
+    process.exitCode = oldExitCode
+  }
+})
