@@ -37,6 +37,9 @@ const HK_HALF_DAYS = new Set([
   '2025-01-28', '2025-12-24', '2025-12-31', '2026-02-16', '2026-12-24', '2026-12-31',
   '2027-02-05', '2027-12-24', '2027-12-31',
 ])
+/** 美股 13:00 提前收盘的日子（NYSE 2026–2027 日历）；仍算交易日 */
+const US_EARLY_CLOSES = new Set(['2026-11-27', '2026-12-24', '2027-11-26'])
+export const usCloseTime = day => (US_EARLY_CLOSES.has(day) ? '13:00' : '16:00')
 export const isHkHalfDay = day => HK_HALF_DAYS.has(day)
 
 const HK_CLOSED = [

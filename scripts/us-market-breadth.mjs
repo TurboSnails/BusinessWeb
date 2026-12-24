@@ -94,9 +94,11 @@ export function parseYahooAdjusted(body, symbol, now = new Date(), { fillLatest 
     const date = tradingDate(timestamp)
     if (date < today || (date === today && closedToday)) pricesByDate.set(date, prices[i])
   })
-  if (fillLatest && closedToday && !pricesByDate.has(today) && okPrice(row.meta.regularMarketPrice)
-    && row.timestamp.some(timestamp => Number.isFinite(timestamp) && tradingDate(timestamp) === today)) {
-    pricesByDate.set(today, row.meta.regularMarketPrice)
+  if (fillLatest && Number.isFinite(row.meta.regularMarketTime) && okPrice(row.meta.regularMarketPrice)) {
+    const last = tradingDate(row.meta.regularMarketTime)
+    const finished = last < today || (last === today && closedToday)
+    const listed = row.timestamp.some(timestamp => Number.isFinite(timestamp) && tradingDate(timestamp) === last)
+    if (finished && listed && !pricesByDate.has(last)) pricesByDate.set(last, row.meta.regularMarketPrice)
   }
   return [...pricesByDate].sort(([a], [b]) => a.localeCompare(b))
 }

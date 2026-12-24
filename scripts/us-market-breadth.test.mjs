@@ -89,8 +89,11 @@ test('fillLatest 用正式收盘价补当天留空的日线，没收盘或没开
   assert.deepEqual(parseYahooAdjusted(body, 'QQQ', evening), [['2026-12-22', 99]])
   assert.deepEqual(parseYahooAdjusted(body, 'QQQ', evening, { fillLatest: true }), [['2026-12-22', 99], ['2026-12-23', 677.26]])
   assert.deepEqual(parseYahooAdjusted(body, 'QQQ', new Date('2026-12-23T20:30:00Z'), { fillLatest: true }), [['2026-12-22', 99]])
-  // 过了纽约午夜，meta 已不能证明是哪一天的收盘：不补
-  assert.deepEqual(parseYahooAdjusted(body, 'QQQ', new Date('2026-12-24T12:00:00Z'), { fillLatest: true }), [['2026-12-22', 99]])
+  // 第二天开盘前补跑，meta 里仍是前一天的收盘：照样补
+  assert.deepEqual(parseYahooAdjusted(body, 'QQQ', new Date('2026-12-24T12:00:00Z'), { fillLatest: true }).at(-1), ['2026-12-23', 677.26])
+  // 第二天开盘后 meta 换成了当天盘中价：不能当前一天的收盘
+  body.chart.result[0].meta.regularMarketTime = Date.parse('2026-12-24T15:00:00Z') / 1000
+  assert.deepEqual(parseYahooAdjusted(body, 'QQQ', new Date('2026-12-24T15:01:00Z'), { fillLatest: true }), [['2026-12-22', 99]])
 })
 
 test('requires a complete Nasdaq provider response and retains dual share classes', () => {

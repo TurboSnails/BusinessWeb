@@ -6,7 +6,7 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { writeDataset } from './lib/dataset-envelope.mjs'
 import { envelopeFor, serializeDataset } from './lib/dataset-specs.mjs'
-import { isTradingDay, latestReadySession, previousTradingDay, recentTradingDays } from './lib/trading-calendar.mjs'
+import { isTradingDay, latestReadySession, previousTradingDay, recentTradingDays, usCloseTime } from './lib/trading-calendar.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const UNIVERSE_FILE = join(ROOT, 'scripts/portfolio-prices/universe.json')
@@ -51,14 +51,24 @@ export function tencentPrevClose(quote) {
   return [previousTradingDay('us', date), prev]
 }
 
-/** 一次请求取全部代码的「昨收」。日线接口对 GitHub 常返回 501，批量行情是另一个域名。返回 代码（同 universe.tencent）→ [日期, 收盘] */
-export async function fetchTencentPrevCloses(symbols, { fetchImpl = fetch, warn = console.warn } = {}) {
+/** 当天收盘后，行情里的「现价」就是当天收盘 → [日期, 收盘]。Yahoo 晚上常把当天留空（2026-12-23 全部美股），靠它补。 */
+export function tencentLastClose(quote, now = new Date()) {
+  const [date, time = ''] = String(quote?.[30] ?? '').split(' '), price = Number(quote?.[3])
+  if (!DAY.test(date) || !(price > 0) || date !== latestReadySession('us', now, '16:30') || time < usCloseTime(date)) return null
+  return [date, price]
+}
+
+/** 一份行情里能确定日期的收盘：昨收，收盘后再加当天 */
+const quoteCloses = (quote, now) => [tencentPrevClose(quote), tencentLastClose(quote, now)].filter(Boolean)
+
+/** 一次请求取全部代码的最近收盘。日线接口对 GitHub 常返回 501，批量行情是另一个域名。返回 代码（同 universe.tencent）→ [[日期, 收盘], …] */
+export async function fetchTencentCloses(symbols, { fetchImpl = fetch, warn = console.warn, now = new Date() } = {}) {
   try {
     const list = symbols.map(s => s.replace(/\.(OQ|N|AM|PS)$/, ''))
     const response = await fetchImpl('https://qt.gtimg.cn/q=' + list.join(','), { headers: { 'user-agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(20_000) })
     if (!response.ok) throw new Error(`HTTP ${response.status}`)
     const rows = [...(await response.text()).matchAll(/v_us[^=]*="([^"]*)"/g)].map(m => m[1].split('~'))
-    return new Map(rows.map(f => ['us' + f[2], tencentPrevClose(f)]).filter(r => r[1]))
+    return new Map(rows.map(f => ['us' + f[2], quoteCloses(f, now)]).filter(r => r[1].length))
   } catch (e) {
     warn(`腾讯批量行情读取失败：${errorText(e)}`)
     return new Map()
@@ -276,7 +286,7 @@ export async function main(args = process.argv.slice(2), options = {}) {
   const priorIndex = await readJson(join(outDir, 'index.json'), { schemaVersion: 1, items: [] })
   const results = []
   let failures = 0
-  let prevCloses
+  let recentCloses
   for (const item of universe) {
     const yf = raw[item.symbol]
     const previous = await readJson(join(outDir, `${item.symbol}.json`), null)
@@ -315,11 +325,10 @@ export async function main(args = process.argv.slice(2), options = {}) {
           // 腾讯 fqkline 的结束日等于最新一根日线时不返回这根（收盘后要等到次日才补上）；多查一天，再丢掉 Yahoo 最新日之后的行
           const lastDay = [clean.dates.at(-1), ...missing].sort().at(-1)
           if (missing.length) {
-            prevCloses ??= await fetchTencentPrevCloses(universe.map(x => x.tencent).filter(Boolean), { fetchImpl, warn })
-            const prev = prevCloses.get(item.tencent)
-            if (prev && !known.has(prev[0])) known.set(...prev)
+            recentCloses ??= await fetchTencentCloses(universe.map(x => x.tencent).filter(Boolean), { fetchImpl, warn, now })
+            for (const [date, close] of recentCloses.get(item.tencent) ?? []) if (!known.has(date)) known.set(date, close)
           }
-          const onQuote = quote => { const prev = tencentPrevClose(quote); if (prev) known.set(...prev) }
+          const onQuote = quote => { for (const [date, close] of quoteCloses(quote, now)) known.set(date, close) }
           const tencent = await fetchTencentWithFallback(item.tencent, from, nextDay(lastDay), { fetchImpl, sleep, warn, log, onQuote })
           // 更早的缺口：腾讯有、Yahoo 中间没有的交易日；个别几天才补，多了按两家对不上处理
           const gaps = isCrypto ? [] : tencent.rows.map(r => r[0]).filter(d => d > rows[0][0] && d < clean.dates.at(-1) && !have.has(d) && !missing.includes(d) && isTradingDay('us', d))
