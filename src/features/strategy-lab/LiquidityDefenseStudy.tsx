@@ -3,6 +3,7 @@ import { TableWrap } from '../../components/ui'
 import { fmtNum, fmtPct } from './LabTable'
 import LimitdownForwardRecord from './LimitdownForwardRecord'
 import data from './data/liquidity-defense.json'
+import holdout from './data/liquidity-defense-holdout.json'
 import RecheckNote from './RecheckNote'
 
 const signed = (v: number, digits = 3): string => (v < 0 ? `−${Math.abs(v).toFixed(digits)}` : `+${v.toFixed(digits)}`)
@@ -25,7 +26,10 @@ export default function LiquidityDefenseStudy(): JSX.Element {
           出现跌停潮（当天 5% 以上股票跌停）就把 A 股仓位降到一半、持续一个月：2006–2023 年夏普从 {fmtNum(c1.sharpeB0)} 升到 {fmtNum(c1.sharpe)}，最大回撤从 {fmtPct(c1.maxddB0)} 收窄到 {fmtPct(c1.maxdd)}，前后两段都有效；但时机检验不显著，只判「部分成立」。
         </p>
         <p className="ss-p">
-          流动性踩踏是 A 股特有的下跌方式：大量股票同时封跌停、想卖卖不出，杠杆资金被迫平仓。这里只用全市场汇总量（跌停家数、冲击成本），不选股。t 日收盘出信号，t+1 日收盘调仓，仓位变动扣 0.1%。2023-11 以后的数据留到 12 月锁箱解封后再看。
+          流动性踩踏是 A 股特有的下跌方式：大量股票同时封跌停、想卖卖不出，杠杆资金被迫平仓。这里只用全市场汇总量（跌停家数、冲击成本），不选股。t 日收盘出信号，t+1 日收盘调仓，仓位变动扣 0.1%。2023-11 以后的数据单独留着，2026-12-24 只读了一次。
+        </p>
+        <p className="ss-p" data-testid="lab-liquidity-defense-holdout">
+          没看过的三年（2023-11 至 2026-11）里它没帮上忙：触发 {holdout.candidates.C1.trigger_days} 次，累计赚 {fmtPct(holdout.candidates.C1.cum)}，一直满仓赚 {fmtPct(holdout.candidates.C1.cum_B0)}；最大回撤都是 {fmtPct(holdout.candidates.C1.maxdd)}。2024 年初微盘股踩踏那段反而多亏了一点。只报告，不改原来的「部分成立」。
         </p>
       </div>
       <TableWrap label="两种写法的检验结果" className="lab-wrap">
@@ -75,7 +79,7 @@ export default function LiquidityDefenseStudy(): JSX.Element {
         <li>平均仓位 {Math.round(c1.avgExposure * 100)}%。和一直放 {Math.round(c1.avgExposure * 100)}% 相比，夏普更高、回撤浅 {fmtNum((c1.maxdd - c1.maxddBc) * 100, 1)} 个百分点，所以不只是「少买一点」。</li>
         <li>时机检验的原始 p 是 {fmtNum(c1.p)}，Holm 校正后 {fmtNum(c1.pHolm)}，没到 0.10。18 年里只有几次真正的流动性危机，统计上很难证实。</li>
         <li>C2 冲击成本飙升：2015 年以后变差（后半夏普差 {signed(data.candidates.C2.halves[1])}），大跌段几乎没少亏。</li>
-        <li>按规则放在「研究中」，不改仓位规则。2023-11 以后的数据等 12 月锁箱解封后只读一次；90 天内（2027-02-26 前）不试阈值、持续天数、减仓比例的变体。</li>
+        <li>按规则放在「研究中」，不改仓位规则。2023-11 以后的数据已经读过，不再用它调参数；90 天内（2027-02-26 前）不试阈值、持续天数、减仓比例的变体。</li>
       </ul>
       <h3 className="ss-h3" id="lab-limitdown-forward-title">C1 前推记录（L-087，2026-12-01 起）</h3>
       <p className="ss-p">

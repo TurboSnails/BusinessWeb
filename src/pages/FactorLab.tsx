@@ -63,11 +63,20 @@ const FACTOR_PLAIN: Record<string, string> = {
   高盈利收益率: '挑利润相对市值高、也就是更便宜的公司。',
   净回购: '挑在回购自家股票、流通股在减少的公司。',
 }
-/** 各市场候选下一步什么时候确认 */
+type Outcome = 'pass' | 'weak' | 'fail'
+const OUTCOME_LABEL: Record<Outcome, string> = { pass: '通过', weak: '方向对，证据不够', fail: '没通过' }
+const OUTCOME_PILL: Record<Outcome, string> = { pass: 'pass', weak: 'partial', fail: 'fail' }
+/** 最后一关的结果，只列真的打开锁箱算过的；数字见 docs/research/factorlab-confirm-2026Q4/RESULTS-cn.md 与 confirm-hk_vqs52.json */
+export const OUTCOMES: Record<string, { date: string; result: Outcome; text: string }> = {
+  cn_sue: { date: '2026-12-24', result: 'weak', text: '没看过的三年里，每月比同类股票多赚 0.45%，但忽高忽低，不能排除是运气。2027 年底再判一次。' },
+  cn_sur: { date: '2026-12-24', result: 'weak', text: '没看过的三年里，每月多赚 0.50%，2024 年反而比同类差，不能排除是运气。2027 年底再判一次。' },
+  turnover_vol_20d: { date: '2026-12-24', result: 'fail', text: '没看过的三年里，每月只多赚 0.10%，没到及格线，撤下。' },
+  cn_multi4: { date: '2026-12-24', result: 'weak', text: '没看过的三年里，每月多赚 0.61%，是四条里最好的，但还不能排除是运气，而且要一次买几百只。2027 年底再判一次。' },
+  hk_vqs52: { date: '2026-12-06', result: 'pass', text: '没看过的三年里，每月多赚 0.64%。但港股数据里没有退市的公司，数字偏好看，所以只记账、不用。' },
+}
+/** 还没确认的候选，下一步什么时候 */
 const NEXT_STEP: Record<string, string> = {
-  cn: '2026 年 12 月锁箱解封后一次性确认',
-  hk: '2026-12-06 锁箱确认通过（等权月超额 +0.64%，单边 p 0.020）；港股缺退市股，只进「研究中」，每月前推记账',
-  us_kf: '2027 年 1 月写预注册，一季度解封确认',
+  us_kf: '2027 年 1 月先写好怎样才算通过，一季度再打开封存的数据确认',
 }
 const MODE_LABEL: Record<string, string> = { explore: '探索', validate: '截面验证', confirm: '锁箱确认', forward: '前推' }
 /** R3 → 第 3 轮 */
@@ -155,23 +164,23 @@ function Glossary(): JSX.Element {
 function BottomLine({ data }: { data: FactorLabData }): JSX.Element {
   const trials = Object.values(data.ledger).reduce((n, l) => n + (l?.trials ?? 0), 0)
   const cands = collectCandidates(data.rounds)
-  const soon = cands.filter(c => c.market === 'cn' || c.market === 'hk')
-  const later = cands.filter(c => c.market === 'us_kf')
-  const byMarket = (list: Candidate[], m: string): number => list.filter(c => c.market === m).length
+  const judged = cands.filter(c => OUTCOMES[c.factor])
+  const later = cands.filter(c => !OUTCOMES[c.factor])
+  const count = (r: Outcome): number => judged.filter(c => OUTCOMES[c.factor].result === r).length
   return (
     <section className="fl-bottom" aria-labelledby="fl-bottom-title" data-testid="fl-bottom-line">
       <h2 id="fl-bottom-title" className="fl-bottom__title">一句话结论</h2>
       <p className="fl-bottom__lead">
-        <strong>目前没有任何选股因子被采用，对你现在的持仓没有影响。</strong>
+        <strong>这些选股规则现在一条都不用，你的持仓不用动。</strong>
       </p>
       <ul className="fl-stats">
-        <li className="fl-stat"><span className="fl-stat__value">{data.rounds.length}</span><span className="fl-stat__label">轮挖掘</span></li>
-        <li className="fl-stat"><span className="fl-stat__value">{fmtInt(trials)}</span><span className="fl-stat__label">次试验（全部记账）</span></li>
-        <li className="fl-stat"><span className="fl-stat__value">{soon.length}</span><span className="fl-stat__label">个候选等 12 月确认（A 股 {byMarket(soon, 'cn')}、港股 {byMarket(soon, 'hk')}）</span></li>
-        <li className="fl-stat"><span className="fl-stat__value">{later.length}</span><span className="fl-stat__label">个美股候选排在 2027 年</span></li>
+        <li className="fl-stat"><span className="fl-stat__value">{data.rounds.length}</span><span className="fl-stat__label">轮找规则</span></li>
+        <li className="fl-stat"><span className="fl-stat__value">{fmtInt(trials)}</span><span className="fl-stat__label">次尝试，全部记账</span></li>
+        <li className="fl-stat"><span className="fl-stat__value">{judged.length}</span><span className="fl-stat__label">条做完最后确认：{count('pass')} 条通过、{count('weak')} 条证据不够、{count('fail')} 条没通过</span></li>
+        <li className="fl-stat"><span className="fl-stat__value">{later.length}</span><span className="fl-stat__label">条还没确认，排在 2027 年</span></li>
       </ul>
       <p className="fl-bottom__note">
-        大部分规则没过第一关：在历史上看着能赚钱，扣掉成本、换一批股票或扣掉已知规律后就不剩什么了。候选还要过「锁箱」这最后一关；锁箱只有三年，即使规则真有效，通过的概率也只有一到三成。
+        大部分规则第一关就没过：过去看着能赚钱，扣掉买卖成本、换一批股票再看，就不剩什么了。最后一关用的是平时谁都不看的三年数据；三年太短，规则就算真有用，也只有一到三成机会能证明出来。
       </p>
     </section>
   )
@@ -181,12 +190,13 @@ function Candidates({ data }: { data: FactorLabData }): JSX.Element | null {
   const all = collectCandidates(data.rounds)
   if (!all.length) return null
   const order = (m: string): number => (m === 'cn' ? 0 : m === 'hk' ? 1 : 2)
-  const cands = all.filter(c => c.market !== 'us_kf').sort((a, b) => order(a.market) - order(b.market))
+  const rank = (c: Candidate): number => ({ pass: 0, weak: 1, fail: 2 }[OUTCOMES[c.factor]?.result ?? 'fail'])
+  const cands = all.filter(c => c.market !== 'us_kf').sort((a, b) => order(a.market) - order(b.market) || rank(a) - rank(b))
   const us = all.filter(c => c.market === 'us_kf')
   return (
     <section className="ss-section" aria-labelledby="fl-cands-title">
-      <h2 id="fl-cands-title">候选：还在等最后确认的规则</h2>
-      <p className="ss-p">这些规则过了前面几关，但还没被确认；确认之前不进任何组合。</p>
+      <h2 id="fl-cands-title">走到最后一关的规则</h2>
+      <p className="ss-p">它们过了前面几关。最后一关是拿从没看过的数据再算一次，只许算一次。</p>
       <ul className="fl-cards" data-testid="fl-candidates">
         {cands.map(c => (
           <li key={`${c.market}:${c.factor}`} className="fl-card">
@@ -196,7 +206,12 @@ function Candidates({ data }: { data: FactorLabData }): JSX.Element | null {
             </div>
             <h3 className="fl-card__title">{FACTOR_LABEL[c.factor] ?? c.factor}</h3>
             {FACTOR_PLAIN[c.factor] ? <p className="fl-card__desc">{FACTOR_PLAIN[c.factor]}</p> : null}
-            <p className="fl-card__next">下一步：{NEXT_STEP[c.market] ?? '待定'}</p>
+            {OUTCOMES[c.factor] ? (
+              <p className="fl-card__next">
+                <span className="lab-pill" data-status={OUTCOME_PILL[OUTCOMES[c.factor].result]}>{OUTCOME_LABEL[OUTCOMES[c.factor].result]}</span>
+                {' '}{OUTCOMES[c.factor].text}（{OUTCOMES[c.factor].date} 确认）
+              </p>
+            ) : <p className="fl-card__next">下一步：{NEXT_STEP[c.market] ?? '待定'}</p>}
           </li>
         ))}
         {us.length ? (
@@ -215,7 +230,7 @@ function Candidates({ data }: { data: FactorLabData }): JSX.Element | null {
           </li>
         ) : null}
       </ul>
-      <p className="ss-p lab-rule">港股数据只含当前上市的公司（有幸存者偏差），港股候选即使通过也只放进「研究中」。</p>
+      <p className="ss-p lab-rule">「同类股票」指同一批候选股票的平均。每月多赚的数没有扣买卖成本。</p>
     </section>
   )
 }

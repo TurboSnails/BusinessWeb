@@ -419,6 +419,8 @@ def update_cn(
 
     listed, delisted_skip = codes_to_update(securities, prices, codes)
     lasts = last_trade_dates(prices)
+    # 每只股票的行号只算一次；逐只扫全表（1600 万行）要三四个小时
+    rows_of = prices.groupby(prices["code"].astype(str).str.zfill(6), sort=False).indices
     pit = pit if pit is not None else _load_pit_helpers(market)
 
     request_end = (date.fromisoformat(until) if until else date.today() + timedelta(days=1)).isoformat()
@@ -447,7 +449,7 @@ def update_cn(
             failed.append({"code": code, "reason": str(e)})
             print(f"[cn_update] {code} 下载失败：{e}", file=sys.stderr)
             continue
-        stored = prices[prices["code"].astype(str).str.zfill(6) == code]
+        stored = prices.iloc[rows_of[code]]
         rows, reason, meta = build_incremental_rows(
             code, stored, raw, fac, _sec_row(securities, code), pit, until=until)
         if reason:

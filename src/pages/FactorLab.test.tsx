@@ -2,7 +2,9 @@ import React from 'react'
 import { render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import FactorLab, { FACTOR_LAB_LEAD, type FactorLabData } from './FactorLab'
+import holm from '../../docs/research/factorlab-confirm-2026Q4/holm.json'
+import hk from '../../docs/research/factorlab-confirm-2026Q4/confirm-hk_vqs52.json'
+import FactorLab, { FACTOR_LAB_LEAD, OUTCOMES, type FactorLabData } from './FactorLab'
 
 const sample: FactorLabData = {
   generatedAt: '2026-11-27T00:00:00+00:00',
@@ -64,15 +66,16 @@ describe('因子实验室', () => {
     expect(rounds.textContent).toContain('研究口径原文')
     expect(rounds.textContent).toContain('进行中')
     const bottom = screen.getByTestId('fl-bottom-line')
-    expect(bottom.textContent).toContain('目前没有任何选股因子被采用')
-    expect(bottom.textContent).toContain('4轮挖掘')
-    expect(bottom.textContent).toContain('5次试验')
-    expect(bottom.textContent).toContain('2个候选等 12 月确认（A 股 2、港股 0）')
-    expect(bottom.textContent).toContain('1个美股候选排在 2027 年')
+    expect(bottom.textContent).toContain('现在一条都不用')
+    expect(bottom.textContent).toContain('4轮找规则')
+    expect(bottom.textContent).toContain('5次尝试')
+    expect(bottom.textContent).toContain('2条做完最后确认：0 条通过、2 条证据不够、0 条没通过')
+    expect(bottom.textContent).toContain('1条还没确认，排在 2027 年')
     const cards = screen.getByTestId('fl-candidates')
     expect(cards.querySelectorAll(':scope > li')).toHaveLength(3)
     expect(cards.textContent).toContain('盈余惊喜')
     expect(cards.textContent).toContain('业绩超预期')
+    expect(cards.textContent).toContain('方向对，证据不够')
     expect(cards.textContent).toContain('2027 年 1 月')
     expect(cards.textContent).not.toContain('cn_sue')
     expect(within(screen.getByTestId('fl-glossary')).getAllByRole('term').length).toBeGreaterThanOrEqual(4)
@@ -92,6 +95,15 @@ describe('因子实验室', () => {
     expect(cands.textContent).not.toContain('NW t')
     expect(cands.textContent).not.toContain('cn_sue')
     expect(cands.textContent).not.toContain('K1')
+  })
+
+  it('最后一关的结果与判定记录一致', () => {
+    const word = { 通过: 'pass', '方向一致、证据不足': 'weak', 不通过: 'fail' } as const
+    for (const [factor, r] of Object.entries({ ...holm['L-038'], ...holm['L-043'] })) {
+      expect(OUTCOMES[factor].result, factor).toBe(word[r.verdict as keyof typeof word])
+      expect(OUTCOMES[factor].text, factor).toContain(`${(r.mean * 100).toFixed(2)}%`)
+    }
+    expect(OUTCOMES.hk_vqs52.text).toContain(`${(hk.summary.tmu_ew_mean * 100).toFixed(2)}%`)
   })
 
   it('缺多重检验数据时隐藏「会不会是运气」一节', async () => {

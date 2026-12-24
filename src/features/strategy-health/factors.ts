@@ -168,7 +168,7 @@ function readFactor(spec: Spec, raw: unknown, today: string): Forward {
     total += rows.length
   }
 
-  const rule = '撤下规则是累计满 24 期且累计 NW t 小于 −1，通过与否只看 12 月锁箱确认，前推只作记录'
+  const rule = `撤下规则是累计满 24 期且累计 NW t 小于 −1，前推只作记录${spec.market === 'cn' ? '。A 股三条方向对、证据不够的规则 2027 年底再判一次' : ''}`
   if (total === 0) {
     const late = today.slice(0, 7) > monthAdd(spec.firstDue, 1)
     return out(

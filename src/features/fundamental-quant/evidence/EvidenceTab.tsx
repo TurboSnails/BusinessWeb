@@ -115,7 +115,7 @@ export function EvidenceTab(): JSX.Element {
     <div className="fq-ev" data-testid="evidence-tab">
       <section className="fq-ev-intro" aria-labelledby="fq-ev-scope-title">
         <h3 id="fq-ev-scope-title">先看证据边界</h3>
-        <p><strong>以下是探索区（{load.data.zone.explore}）的历史记录，不是确认结果；2023-11 以后的数据锁在锁箱里，尚未打开。</strong></p>
+        <p><strong>以下是探索区（{load.data.zone.explore}）的历史记录，不是确认结果。</strong>2026-12-24 拿封存的 2023-11 以后的数据确认过一次：盈余惊喜、营收惊喜和四合一组合都是「方向对，证据不够」，没有一条正式通过。</p>
         <p>验证区：{load.data.zone.validate.replace(/。$/, '')}；锁箱：{load.data.zone.lockbox.replace(/。$/, '')}。</p>
         <ul>{load.data.method.map(line => <li key={line}>{line}</li>)}</ul>
         <VerdictLegend />

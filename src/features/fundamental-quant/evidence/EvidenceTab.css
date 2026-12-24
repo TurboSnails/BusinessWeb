@@ -23,7 +23,7 @@
 .fq-ev-sort { border: 0; background: none; padding: 0; color: inherit; font: inherit; cursor: pointer; }
 .fq-ev-significant small { margin-left: .2rem; color: #8a4d16; font-weight: 700; }
 .fq-ev-badge { display: inline-block; padding: .18rem .45rem; border: 1px solid #cbd6d0; border-radius: 5px; background: #f6f8f7; }
-.fq-ev-badge-lockbox_pending { border-color: #ba8c45; background: #fff8e9; }
+.fq-ev-badge-lockbox_pending, .fq-ev-badge-lockbox_weak { border-color: #ba8c45; background: #fff8e9; }
 .fq-ev-badge-lockbox_passed { border-color: #5a947a; background: var(--tone-good-soft); }
 .fq-ev-toggle { display: flex; }
 .fq-ev-toggle button { border-radius: 0; }

@@ -37,6 +37,7 @@ export type Verdict =
   | 'gate2_failed'       // 截面验证未过
   | 'not_incremental'    // 被已有因子解释
   | 'lockbox_pending'    // 已预注册，锁箱确认待做
+  | 'lockbox_weak'       // 锁箱里方向一致、证据不足，继续前推
   | 'lockbox_passed'
   | 'lockbox_failed'
   | 'reference'          // 对照，不参与判定

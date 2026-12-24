@@ -349,7 +349,7 @@ def compose_headline(cn: dict | None, cands: list[dict]) -> tuple[str, str]:
     else:
         dsr = "候选的紧缩夏普未能算出"
 
-    headline = f"{luck}；{pick}，{dsr}；能不能用，只看 12 月锁箱确认和前推。"
+    headline = f"{luck}；{pick}，{dsr}；能不能用，要看没看过的数据和之后的记账。"
     return headline, luck_line
 
 

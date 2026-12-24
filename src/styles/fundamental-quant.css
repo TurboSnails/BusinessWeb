@@ -125,7 +125,8 @@
 .fq-preset.is-active { border-color: var(--accent-ink); box-shadow: inset 0 0 0 1px var(--accent-ink); }
 .fq-verdict { display: inline-flex; align-items: center; gap: 6px; }
 .fq-verdict__text { display: inline-block; padding: 2px 8px; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); font-size: .75rem; line-height: 1.6; color: var(--text-secondary); }
-.fq-verdict[data-verdict=lockbox_pending] .fq-verdict__text { border-style: dashed; color: var(--accent-ink); }
+.fq-verdict[data-verdict=lockbox_pending] .fq-verdict__text,
+.fq-verdict[data-verdict=lockbox_weak] .fq-verdict__text { border-style: dashed; color: var(--accent-ink); }
 .fq-verdict[data-verdict=gate1_failed] .fq-verdict__text,
 .fq-verdict[data-verdict=gate2_failed] .fq-verdict__text,
 .fq-verdict[data-verdict=lockbox_failed] .fq-verdict__text { border-color: var(--text-secondary); }

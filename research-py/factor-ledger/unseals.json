@@ -54,5 +54,49 @@
     "lockbox_path": "factorlab/lockbox.json",
     "ledger_root": "factor-ledger",
     "test_override": false
+  },
+  {
+    "market": "cn",
+    "batch_id": "2026Q4-cn",
+    "preregs": [
+      "001087bd7df1cf8b262d0d619daf71d2d8da8aee",
+      "24ce2039699433d047e1f789bcc8e8a12fcbd54b"
+    ],
+    "candidates": [
+      {
+        "factor": "cn_sue",
+        "source_hash": "5e60044b630a",
+        "params_hash": "2f0d6888b739",
+        "config_hash": "efc06e526d76"
+      },
+      {
+        "factor": "cn_sur",
+        "source_hash": "e4013d23f458",
+        "params_hash": "8f32cce74a31",
+        "config_hash": "efc06e526d76"
+      },
+      {
+        "factor": "turnover_vol_20d",
+        "source_hash": "864ea3375908",
+        "params_hash": "ba71e90221ca",
+        "config_hash": "97643c4fdcb6"
+      },
+      {
+        "factor": "cn_multi4",
+        "source_hash": "005c85c7cbcc",
+        "params_hash": "8181f7de3f67",
+        "config_hash": "efc06e526d76"
+      }
+    ],
+    "unsealed_at": "2026-12-24T09:31:57+00:00",
+    "quarter": "2026Q4",
+    "interval": [
+      "2023-11-01",
+      "2026-11-30"
+    ],
+    "note": "L-038 + L-043 A 股 2026Q4 批次；2026-12-24 manager 执行，datapack status 全部 OK、fin_pit / shares_pit 未重建、因子哈希与冻结值一致、行情补到 2026-12-01",
+    "lockbox_path": "factorlab/lockbox.json",
+    "ledger_root": "factor-ledger",
+    "test_override": false
   }
 ]

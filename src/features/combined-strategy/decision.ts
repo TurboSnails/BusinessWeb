@@ -42,7 +42,7 @@ export interface ChangeItem {
 
 /** 从监控记录里挑出的到期项；日期读记录，「决定什么」是人话转述 */
 const PICKS: { recordId: string; ledger: string; name: string; decides: string }[] = [
-  { recordId: 'factorlab-cn', ledger: 'L-038 / L-043', name: 'A 股选股因子锁箱', decides: '行情补齐后打开锁箱，看这几个因子在没见过的数据上还灵不灵。过了也只是可以考虑，不自动进组合。' },
+  { recordId: 'factorlab-cn', ledger: 'L-038 / L-043', name: 'A 股选股规则再判一次', decides: '2026 年 12 月确认过一次：三条方向对、证据不够，一条不通过。攒满 48 个月再判，过了也只是可以考虑，不自动进组合。' },
   { recordId: 'refill-l086', ledger: 'L-086', name: '谷底回补 + 管理期货补位', decides: '判管理期货那一半是不是真有用。' },
   { recordId: 'crypto-l039', ledger: 'L-039', name: '比特币 200 日均线', decides: '三年揭盲。原研究已判不通过，最好也只算部分成立。' },
   { recordId: 'cbond-l093', ledger: 'L-093', name: '可转债双低轮动', decides: '看它还能不能比转债指数多赚、又不多跌。过了才考虑放进卫星。' },
@@ -55,8 +55,8 @@ const PICKS: { recordId: string; ledger: string; name: string; decides: string }
 const L044: ChangeItem = {
   date: '2027-01',
   ledger: 'L-044',
-  name: '美股文献因子锁箱',
-  decides: '先写好检验办法（预注册），再打开锁着的 2023-11 以后的数据。写之前不看结果。',
+  name: '美股选股规则考一次',
+  decides: '先写好怎么考，再拿没看过的 2023 年 11 月以后的数据考一次。写好之前不看结果。',
   source: '研究登记簿 L-044：计划 2027-01 预注册',
 }
 

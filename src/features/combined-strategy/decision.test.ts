@@ -37,7 +37,7 @@ describe('什么时候会变：时间线', () => {
   it('日期读监控记录里第一个要判的复核，跳过「只描述、不判定」', () => {
     const byLedger = Object.fromEntries(items.map(i => [i.ledger, i.date]))
     expect(byLedger).toEqual({
-      'L-038 / L-043': '2026-12',
+      'L-038 / L-043': '2027-12',
       'L-044': '2027-01',
       'L-039': '2029-12-01',
       'L-086': '2029-12',

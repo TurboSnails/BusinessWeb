@@ -86,8 +86,9 @@ describe('ChangePanel（什么时候会变）', () => {
     const items = screen.getByTestId('cs-change-timeline').querySelectorAll('li')
     const timeline = changeTimeline()
     expect(items).toHaveLength(timeline.length)
-    expect(items[0].textContent).toContain('2026 年 12 月')
-    expect(items[0].textContent).toContain('A 股选股因子锁箱')
+    // A 股选股规则 2026 年 12 月已确认过一次，下一次再判在 2027 年 12 月，不再排第一
+    expect(items[0].textContent).toContain('2027 年 1 月')
+    expect(screen.getByTestId('cs-change-L-038 / L-043').textContent).toContain('2027 年 12 月')
     expect(screen.getByTestId('cs-change-L-141').textContent).toContain('2030 年 1 月')
     expect(screen.getByTestId('cs-change-L-141').textContent).toContain('板块轮动 + 管理期货')
     expect(screen.getByTestId('cs-change-L-044').textContent).toContain('2027 年 1 月')

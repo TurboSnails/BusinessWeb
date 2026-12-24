@@ -5,7 +5,7 @@
 
 ## 待用户处理（会话里提醒）
 
-- [ ] **因子锁箱确认缺原始财报快照**（2026-12-01 登记）：L-038 / L-043（A 股）、L-045（港股）的锁箱确认，卡在本机 `datapack status` 三个冻结文件 MISMATCH——`factor-data/cn/fin_pit.parquet`、`factor-data/cn/shares_pit.parquet`、`factor-data/hk/fin_pit.parquet`（本机 11-27 重新下载，原快照在用户家里那台电脑）。**用户要做的**：在家里那台电脑的仓库里先跑 `cd research-py && uv run python -m factorlab.datapack status` 确认三个文件是 OK，再 `uv run python -m factorlab.datapack pack --out ~/factorlab-datapack.tar`，把包拷到这台 Mac；或者直接在那台电脑上按 RUNBOOK 跑确认。拿到后：`datapack unpack --force` → `datapack status` 全 OK → 补 A 股行情到 2026-11-30 之后（`cn_update`，不重建 fin_pit）、港股 `hk fetch --refresh` → 解封确认 → 写 LEDGER、因子实验室页面与更新说明。11-30 锁箱窗口已结束，行情这一项随时可补。备选（用户不提供原包时）：解封前写 CLARIFY 改用本机快照重新登记哈希，结论标「快照重建」。
+（暂无。因子锁箱确认已于 2026-12-24 在原机器做完：[RESULTS-cn](research/factorlab-confirm-2026Q4/RESULTS-cn.md)。）
 
 ## 进行中 / 接下来做
 
@@ -75,7 +75,8 @@
 ### 因子研究 factorlab
 
 - [ ] 2026-12 上旬（**卡在原始财报快照，见文首「待用户处理」**）：按 RUNBOOK 做锁箱确认，每个候选只确认一次——A 股 L-038 同批加 L-043（K4 按整批 4 个做 Holm），港股 L-045（先 `hk fetch --refresh`，不重建 fin_pit）；结果写 LEDGER、页面与更新说明。
-- [ ] 2026-12 上旬（A 股锁箱解封后）：L-047 跌停潮防守用 2023-11 至 2026-11 留出数据只读一次，同时补算预注册报告项 2（大盘与小盘差别）、报告项 4（两融余额）。
+- [ ] L-047 跌停潮防守：留出期 2026-12-24 已读一次（`holdout.json`，没帮上忙，只报告）。还欠预注册报告项 2（大盘与小盘差别）、报告项 4（两融余额）。
+- [ ] 2027-01 初：A 股、港股因子第一次前推记账（`cn_update` 补到 12 月最后一个交易日之后 → `forward run --market cn`；港股先 `hk fetch --refresh --source tencent` + `hk build` → `forward run --market hk`；财报文件不重建）。同时按 `docs/data-maintenance.md` 跑 `fq_site all`。
 - [ ] R16 盈余公告窗口收益（EAR）：等 12 月确认结束、冻结解除后，给财报提供方加公告日字段再测。
 - [ ] **数据层修复：申万旧版行业 2014 年前非点时**（L-052 审稿发现）：给旧版设启用日、把 2014-02-21 前出现的 2014 版名称标为回填，复核 R6、R11 结论；12 月锁箱确认结束、冻结解除后再改源码。
 
