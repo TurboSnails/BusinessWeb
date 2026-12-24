@@ -74,8 +74,9 @@ const tabIcons = {
   'notes': Layers,
   'watch': Crosshair,
 }
-// 手机上每家公司占一整张卡片，先列 20 家，免得一页太长
-const firstRows = (): number => (typeof window !== 'undefined' && window.matchMedia?.('(max-width: 640px)')?.matches ? 20 : 60)
+// 手机上每家公司占一整张卡片，评级列表先露 5 家、搜索时露 20 家，免得一页太长
+const isPhone = (): boolean => typeof window !== 'undefined' && !!window.matchMedia?.('(max-width: 640px)')?.matches
+const firstRows = (short: boolean): number => (isPhone() ? (short ? 5 : 20) : 60)
 const tabs = TAB_DATA.map(tab => ({ ...tab, icon: tabIcons[tab.id] }))
 
 const marketLabel = (m: Market): string => (m === 'us' ? '标普500' : m === 'hk' ? '港股' : m === 'adr' ? '美股非标普' : m === 'ndx' ? '纳指100' : '沪深')
@@ -160,7 +161,8 @@ export default function ResearchNotes(): JSX.Element {
   const dcfOk = (c: ListCompany): boolean => dcfF === 'all' || matchDcfFilter(dcfF, dcfOf(c.market, c.code, tools))
   const isCand = (c: ListCompany): boolean => hasCandidate(cand.items, c.market, c.code)
   const toggleCand = (c: ListCompany): void => cand.toggle(c.market, c.code)
-  const [limit, setLimit] = useState(firstRows)
+  const shortList = view === 'list' && !q.trim()
+  const [limit, setLimit] = useState(() => firstRows(shortList))
   const updateParams = (patch: Record<string, string | null>, replace = true): void =>
     setParams(prev => {
       const next = new URLSearchParams(prev)
@@ -182,7 +184,7 @@ export default function ResearchNotes(): JSX.Element {
     q: null, rating: null, stage: null, er: null, lt: null, lm: null, ly: null, vf: null, dcf: null, sec: null, grp: null,
   })
   const resetFilters = (): void => setFilter(clearListFilters())
-  useEffect(() => { setLimit(firstRows()) }, [catMarket, progSector, progGroup, q, ratingF, lTier, lMoat, lType, view, dcfF, valuationF, stageF, reportF])
+  useEffect(() => { setLimit(firstRows(shortList)) }, [catMarket, progSector, progGroup, q, ratingF, lTier, lMoat, lType, view, dcfF, valuationF, stageF, reportF, shortList])
   const setActiveTab = (t: TabId): void => updateParams({ tab: t, n: null }, false)
   // 切换市场时顺带清空筛选，避免上一个市场的评级/类型让新市场列表为空
   const setCatMarket = (m: Market): void => updateParams({ tab: 'companies', m, ...clearListFilters() }, true)
@@ -373,7 +375,7 @@ export default function ResearchNotes(): JSX.Element {
     )
   }
 
-  const moreFilterCount = (progSector !== '全部' ? 1 : 0) + (progGroup !== '全部' ? 1 : 0) + (valuationF !== 'all' ? 1 : 0) + (stageF !== '全部' ? 1 : 0)
+  const moreFilterCount = (progSector !== '全部' ? 1 : 0) + (progGroup !== '全部' ? 1 : 0) + (valuationF !== 'all' ? 1 : 0) + (stageF !== '全部' ? 1 : 0) + (reportF !== 'all' ? 1 : 0)
   const valuationLabel = VALUATION_FILTERS.find(f => f.id === valuationF)?.label ?? valuationF
 
   const renderLynch = (): JSX.Element => (
@@ -438,6 +440,7 @@ export default function ResearchNotes(): JSX.Element {
     </>
   )
 
+  const moreStep = isPhone() ? 20 : 100
   const renderProgress = (): JSX.Element => (
     <>
       <div className="ui-cluster rn-filters--primary" role="group" aria-label="搜索与评级">
@@ -449,16 +452,7 @@ export default function ResearchNotes(): JSX.Element {
         ))}
         <input value={q} onChange={e => setQ(e.target.value)} placeholder="搜索公司名称或代码" aria-label="搜索公司名称或代码" className="rn-search" />
       </div>
-      <div className="ui-cluster rn-filters--primary" role="group" aria-label="财报新旧">
-        <span className="rn-axis">财报新旧</span>
-        {REPORT_FILTERS.map(id => (
-          <button type="button" key={id} onClick={() => setReportF(id)} className={chip(reportF === id)} aria-pressed={reportF === id} disabled={id !== 'all' && reportDates.status === 'loading'}
-            title={id === 'stale' ? '最近一次财报晚于研究日期，评级与情景价没有纳入' : id === 'unknown' ? '缺研究日期或缺财报日期，无法比较' : undefined}>
-            {REPORT_FILTER_LABEL[id]} <span className="ui-chip__count">{id === 'all' ? secList.length : reportDates.status === 'loading' ? '…' : secList.filter(c => reportKindOf(c) === id).length}</span>
-          </button>
-        ))}
-        {reportDates.status === 'failed' && <span className="rn-small rn-small--inline" role="status">财报日期没有读全，未知可能偏多。</span>}
-      </div>
+      {reportDates.status === 'failed' && <p className="rn-small" role="status">财报日期没有读全，未知可能偏多。</p>}
 
       {moreFilterCount > 0 && (
         <div className="rn-active-tags" aria-label="已生效筛选">
@@ -491,6 +485,13 @@ export default function ResearchNotes(): JSX.Element {
                 </button>
               </li>
             )}
+            {reportF !== 'all' && (
+              <li>
+                <button type="button" className="rn-active-tag" onClick={() => setReportF('all')} aria-label={`移除财报新旧筛选 ${REPORT_FILTER_LABEL[reportF]}`}>
+                  财报：{REPORT_FILTER_LABEL[reportF]} <span aria-hidden="true">×</span>
+                </button>
+              </li>
+            )}
           </ul>
           <button type="button" className="rn-clear-filters" onClick={resetFilters}>清除筛选</button>
         </div>
@@ -501,7 +502,7 @@ export default function ResearchNotes(): JSX.Element {
           <summary className={`tool-btn rn-more-filters__sum${moreFilterCount > 0 ? ' is-active' : ''} summary-plain`}>
             <SlidersHorizontal size={16} aria-hidden="true" />
             <span>更多筛选{moreFilterCount > 0 ? `（${moreFilterCount}）` : ''}</span>
-            <span className="rn-more-preview">行业{progGroups.length > 0 ? `、${groupLabel}` : ''}、估值、成熟度</span>
+            <span className="rn-more-preview">行业{progGroups.length > 0 ? `、${groupLabel}` : ''}、估值、成熟度、财报新旧</span>
             <ChevronDown size={16} className="rn-chev" aria-hidden="true" />
           </summary>
           <div className="rn-more-filters__body">
@@ -527,6 +528,17 @@ export default function ResearchNotes(): JSX.Element {
                 </div>
               </div>
             )}
+            <div className="ui-cluster rn-filters" role="group" aria-label="财报新旧">
+              <span className="rn-inline-label">财报新旧</span>
+              <div className="ui-cluster">
+                {REPORT_FILTERS.map(id => (
+                  <button type="button" key={id} onClick={() => setReportF(id)} className={chip(reportF === id)} aria-pressed={reportF === id} disabled={id !== 'all' && reportDates.status === 'loading'}
+                    title={id === 'stale' ? '最近一次财报晚于研究日期，评级与情景价没有纳入' : id === 'unknown' ? '缺研究日期或缺财报日期，无法比较' : undefined}>
+                    {REPORT_FILTER_LABEL[id]} <span className="ui-chip__count">{id === 'all' ? secList.length : reportDates.status === 'loading' ? '…' : secList.filter(c => reportKindOf(c) === id).length}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
             <div className="ui-cluster rn-filters">
               <span className="rn-inline-label">估值</span>
               <CompanyValuationFilterChips value={valuationF} onChange={setValuationF} hasPresent={hasPresentValuation(progList)} />
@@ -591,7 +603,7 @@ export default function ResearchNotes(): JSX.Element {
               )}
             </span>,
             <span className={badge(toneOf(c.rating))}>{c.rating.length > 12 ? c.rating.slice(0, 12) + '…' : c.rating}</span>,
-            <span className="rn-cell-wide">{c.headline}</span>,
+            <details className="rn-cell-wide rn-headline"><summary className="summary-plain">{c.headline}</summary></details>,
             <CompanyValuationCell company={c} />,
             <CandidateButton on={isCand(c)} onClick={() => toggleCand(c)} />,
           ])}
@@ -599,16 +611,16 @@ export default function ResearchNotes(): JSX.Element {
         {emptyHint(shownCompanies.length)}
         {shownCompanies.length > limit && (
           <div className="rn-more">
-            <button type="button" onClick={() => setLimit(l => l + 100)} className="tool-btn">显示更多（已显示 {limit} / {shownCompanies.length}）</button>
+            <button type="button" onClick={() => setLimit(l => l + moreStep)} className="tool-btn">再看 {Math.min(moreStep, shownCompanies.length - limit)} 家（已显示 {limit} / {shownCompanies.length}）</button>
           </div>
         )}
         <details className="rn-legend">
           <summary className="rn-legend__sum summary-plain">口径</summary>
           <p className="rn-hint">偏低 / 偏高仅对基准日现值按现价相对基准价显示，区间筛选同理；未定期限与未来情景不作现值判断，可单独筛选。情景区间是模型敏感性，不认证为今日内在价值；待核原因与完整推导可点击查看。原研究评级保留。</p>
+          <p className="rn-footnote">
+            点击公司名称进入该公司的分析页。公司名下面的小标签：「只粗筛过」是程序自动补的，还没细看；「初步估算」是估过价，但没核对最新公告；「数字核对过」是看过公司原文，估价仍是草稿。{(usLoading || cnLoading || hkLoading || adrLoading || ndxNewLoading) ? ' 正在加载补全公司…' : ''}
+          </p>
         </details>
-        <p className="rn-footnote">
-          点击公司名称进入该公司的分析页。公司名下面的小标签：「只粗筛过」是程序自动补的，还没细看；「初步估算」是估过价，但没核对最新公告；「数字核对过」是看过公司原文，估价仍是草稿。{(usLoading || cnLoading || hkLoading || adrLoading || ndxNewLoading) ? ' 正在加载补全公司…' : ''}
-        </p>
       </div>
     </>
   )

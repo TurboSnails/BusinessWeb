@@ -81,7 +81,7 @@ export function answerOf(ev: PolyEvent): Answer {
   }
   if (ev.shape === 'exclusive') {
     const [a, b] = [...ms].sort((x, y) => (y.price ?? 0) - (x.price ?? 0))
-    const second = b && (b.price ?? 0) >= 0.05 ? `，其次是${outcomeName(b, ev).replace(/^(?=\d)/, ' ')}（${prob(b.price)}）` : ''
+    const second = b && (b.price ?? 0) >= 0.05 ? `，其次是${outcomeName(b, ev).replace(/^(?=[\dA-Za-z])/, ' ')}（${prob(b.price)}）` : ''
     return { text: `最可能的结果：${outcomeName(a, ev)}（${prob(a.price)}）${second}。`, market: a, name: outcomeName(a, ev) }
   }
   const top = Math.max(...ms.map(m => m.price ?? 0))
@@ -92,6 +92,15 @@ export function answerOf(ev: PolyEvent): Answer {
   const pivot = ms.reduce((x, y) => (Math.abs((y.price ?? 0) - 0.5) < Math.abs((x.price ?? 0) - 0.5) ? y : x))
   const lead = ev.shape === 'deadline' ? '最接近五五开的时间点' : '最接近五五开的一档'
   return { text: `${lead}：${outcomeName(pivot, ev)}，概率 ${prob(pivot.price)}。`, market: pivot, name: outcomeName(pivot, ev) }
+}
+
+/** 几个字的答案，给页面顶部用 */
+export function shortAnswer(ev: PolyEvent): string {
+  const { market, name } = answerOf(ev)
+  if (!market) return '暂时没有报价'
+  if (ev.shape === 'binary') return `会发生的概率 ${prob(market.price)}`
+  if ((ev.shape === 'ladder' || ev.shape === 'deadline') && (market.price ?? 0) < 0.05) return '基本不会发生'
+  return `${name} ${prob(market.price)}`
 }
 
 const ym = (d: string) => `${Number(d.slice(0, 4))} 年 ${Number(d.slice(5, 7))} 月`

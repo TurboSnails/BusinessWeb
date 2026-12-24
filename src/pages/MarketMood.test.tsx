@@ -192,8 +192,8 @@ describe('开盘啦页的大白话结论', () => {
     ;(f.latest as { composite: number | null }).composite = null
     stub(f)
     renderPage()
-    expect((await screen.findByTestId('kpl-plain')).textContent).toContain('短线情绪今天算不出来')
-    expect(screen.getByText('热度分今天算不出来。')).toBeTruthy()
+    expect((await screen.findByTestId('kpl-plain')).textContent).toContain('短线情绪这次算不出来')
+    expect(screen.getByText('热度分当天算不出来。')).toBeTruthy()
   })
 
   it('读取失败：不出结论', async () => {

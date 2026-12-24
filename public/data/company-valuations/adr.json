@@ -58,7 +58,7 @@
     }
   ],
   "asOf": "2026-12-23",
-  "generatedAt": "2026-12-24T13:10:50.562Z",
+  "generatedAt": "2026-12-24T18:49:22.065Z",
   "frequency": "daily",
   "expectedLagDays": 3,
   "calendar": "us",
@@ -4540,183 +4540,129 @@
       "market": "adr",
       "code": "JD",
       "name": "京东",
-      "sector": "可选消费",
-      "currency": "USD",
       "asOf": "2026-12-23",
+      "currency": "USD",
+      "status": "conditional",
       "price": {
         "value": 26.96,
-        "date": "2026-12-23",
         "currency": "USD",
-        "source": "snap-quote"
+        "date": "2026-12-23",
+        "source": "quote"
       },
       "priceRef": {
         "key": "adr:JD",
         "closeDate": "2026-12-23"
       },
-      "status": "conditional",
       "value": {
-        "low": 37.94,
-        "base": 54.81,
-        "high": 71.67,
-        "kind": "undated",
-        "date": null,
+        "low": 17.77,
+        "base": 35.44,
+        "high": 52.58,
+        "kind": "future",
+        "date": "2027-12-31",
         "primaryMethod": "PE"
-      },
-      "comparison": {
-        "label": "相对现价差额（估值 / 现价 − 1）",
-        "priceValue": 26.96,
-        "priceDate": "2026-12-23",
-        "low": 0.41,
-        "base": 1.03,
-        "high": 1.66
       },
       "methods": [
         {
           "name": "PE",
           "applicable": true,
-          "reason": "盈利为正（TTM 1.63 USD，前瞻 4.215949 USD），PE 适用；直接按披露前瞻 EPS × 研究情景倍数 (9×/13×/17×) 重算，无隐藏系数",
-          "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
+          "reason": "用市盈率。2022–2025 年底核心市盈率是 22.0、9.2、8.2、11.3 倍，现在 10.2 倍。基准给 9.5 倍，悲观 8.5 倍，乐观 11 倍。净现金没有另外加，因为历史倍数里已经包含了。",
+          "formula": "每股盈利 × PE × 汇率。报表和报价均用 USD。",
           "inputs": {
-            "quoteSymbol": "JD",
-            "rawEpsForward": 4.215949,
-            "epsTrailingTwelveMonths": 1.63,
-            "epsForward": 4.215949,
-            "quoteCurrency": "USD",
-            "financialCurrency": "CNY",
-            "priceUsed": 26.96,
-            "multiples": [
-              9,
-              13,
-              17
+            "fiscalYear": "FY2027",
+            "currency": "USD",
+            "fx": 1,
+            "perShare": [
+              2.09,
+              3.73,
+              4.78
             ],
-            "researchBase": "TTM EPS US$1.43/ADS（供应商）；前瞻盈利较 TTM +185%（基准 = 供应商共识 epsForward，悲观 −30 个百分点、乐观 +20 个百分点，研究假设非公司指引）→ EPS US$4.08",
-            "researchMultiple": "13× PE（中概互联网类假设，单一倍数方法，未校准历史分位）",
-            "quoteAsOf": "2026-12-23",
-            "forecastPeriod": null,
-            "targetDate": null
+            "multiples": [
+              8.5,
+              9.5,
+              11
+            ]
           },
-          "values": [
-            37.94,
-            54.81,
-            71.67
-          ],
           "sourceIds": [
-            "yahoo-batch",
-            "universe-adr"
+            "filing-1",
+            "filing-2",
+            "filing-3",
+            "filing-4"
+          ],
+          "values": [
+            17.77,
+            35.44,
+            52.58
           ]
         },
         {
           "name": "PEG",
           "applicable": false,
-          "reason": "增速为零或负，PEG 不适用",
-          "formula": "PE ÷ 增长率百分数；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": -50,
-            "yahooForwardPE": 6.394764
-          },
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
+          "sourceIds": []
         },
         {
           "name": "PB",
           "applicable": false,
-          "reason": "品牌、平台网络与渠道价值主导，账面值约束弱；不以PB定价",
-          "formula": "普通股 BVPS × 合理 PB（银行/资产型需 ROE/股权成本/减值依据）",
-          "inputs": {
-            "bookValuePerShare": 24.580284,
-            "yahooPriceToBook": null,
-            "currency": "USD"
-          },
-          "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "Dividend",
-          "applicable": false,
-          "reason": "非金融高股息标的，不以股息率法为主锚",
-          "formula": "每股股息（DPS）÷ 目标股息率（悲观/基准/乐观）",
-          "inputs": {
-            "quoteSymbol": "JD",
-            "dividendRate": 1,
-            "dividendYield": 3.79,
-            "currency": "USD"
-          },
-          "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "DCF",
-          "applicable": true,
-          "reason": "非金融企业可用现金流法；本批次未闭合显式期、再投资、终值与股权桥接，不计数值",
-          "formula": "未来现金流折现并统一债务、现金、少数权益与摊薄股数",
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
           "inputs": {},
           "values": null,
           "sourceIds": []
         }
       ],
-      "quality": "原研究质量证据：经营事实可追溯；2027盈利持续性与价格确定性尚待证据；零售效率、物流外部客户及投入回报；本期经营事实有原件可追溯，见财务核读；竞争优势观察点：零售效率、物流外部客户及投入回报",
-      "pricing": "2026-12-23 快照的前瞻每股收益为 4.215949 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 37.94 / 54.81 / 71.67 USD，不计算年化回报。",
-      "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 市场共识 4.215949 USD；前瞻每股股息 1 USD；验证节点：后续两次业绩披露：JD Retail利润、物流外部收入、新业务亏损、FCF；确切日期待公司公告；研究期限：跟踪至2027年底；零售效率、物流外部客户及投入回报，后续两次财报先验证，不能保证持续增长",
-      "risk": "外卖/新业务亏损、零售利润率及营运资本；连续两次已披露业绩若同口径经常性营业利润/税前利润同比均≤0，且量价/信用质量未改善，撤回盈利加速论点；若关键口径无法桥接，维持等待证据。此为研究证伪阈值，非管理层指引；外卖/新业务亏损、零售利润率及营运资本；压力测试：悲观情景价 37.94 相对现价 +40.7%，为倍数/盈利压力假设而非安全下限，需独立检验再融资与信用风险",
+      "quality": "不贵，但没到便宜。约 23.6 美元以下才值得重新算。",
+      "pricing": "最近十二个月核心约 8.97 元（推算）。三档相当于 −22% / +39% / +78%。基准假设新业务一年的亏损从约 390 亿元降到约 250 亿元，零售利润大致不变；这是假设，公司没有给数字。",
+      "expectations": "若期末股价与报价相同，按基准 9.5 倍 PE 反推，每股盈利需达到 2.838 USD。基准假设为 3.73，均非市场一致预期。",
+      "risk": "最大反证：外卖停不下来，2027 年还亏近四百亿元。 家电继续掉，老本行利润也开始降。 买下欧洲家电商 Ceconomy，11 月 12 日起并进来，可能拖利润。",
       "assumptions": [
-        "主锚采用 PE 方法，三档数值 [37.94, 54.81, 71.67] USD",
-        "因前瞻财务预测与情景倍数兑现时点未做独立现金流期限认证，标记为 undated 条件敏感性，不贴今日内在价值或低估标签",
-        "价格基准：26.96 USD（2026-12-23，snap-quote，非交易所认证收盘）",
-        "财务分母：来自 Yahoo 批量报价原始字段（TTM EPS=1.63，Forward EPS=4.215949，BVPS=24.580284），按供应商报价证券字段用于 USD 敏感性，非价格÷PE倒推；本轮未逐项独立核实财报币种与ADR/ADS换算，不能仅凭quote.currency认定转换已核实"
+        "2027 年核心每股盈利（约 28 亿股），按 1 份 ADS = 2 股、1 美元 = 6.70 元人民币折成美元",
+        "报表和报价均用 USD。",
+        "外卖照现在这样亏，零售利润掉一成。",
+        "外卖亏损减掉三分之一以上，零售稳住。",
+        "外卖基本停止贴钱，零售利润还在涨。"
       ],
       "missing": [
-        "核对同一证券的预测期、每股盈利口径及倍数适用日。",
-        "一手财报原件与交易所公告未在本批次逐家重读（使用冻结行情与原研究底稿）",
-        "DCF 股权自由现金流模型参数与资本开支预测未纳入本批次自动计值",
-        "报价币种USD/财报币种CNY与ADR/ADS每股字段的独立转换桥接待核；供应商比率内部一致不等于一手验证"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "snap-quote",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
-          "url": "src/data/companyMarketSnapshot.json",
+          "id": "filing-1",
+          "title": "京东集团 2026 年第三季度业绩公告",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1117/2026111700791.pdf",
+          "asOf": "2026-11-17"
+        },
+        {
+          "id": "filing-2",
+          "title": "京东集团 2025 年全年业绩公告",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0305/2026030501420.pdf",
+          "asOf": "2026-03-05"
+        },
+        {
+          "id": "filing-3",
+          "title": "京东集团 2026 年中期业绩公告",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0813/2026081300917.pdf",
+          "asOf": "2026-08-13"
+        },
+        {
+          "id": "filing-4",
+          "title": "第三季度电话会文字稿（媒体转述，不是公司原件）",
+          "url": "https://www.investing.com/news/transcripts/earnings-call-transcript-jdcom-posts-q3-2026-revenue-beat-as-shares-slip-93CH-5032940",
+          "asOf": "2026-11-17"
+        },
+        {
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-23/tencent-quotes.json",
           "asOf": "2026-12-23"
-        },
-        {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-23/yahoo-quote-batch.json",
-          "asOf": "2026-12-23"
-        },
-        {
-          "id": "universe-adr",
-          "title": "历史导出，仅供对照。本次取值见方法输入与当期研究情景",
-          "url": "public/research/comprehensive-valuation-2026-10-22/universe-adr.json",
-          "asOf": "2026-10-22"
-        },
-        {
-          "id": "adr-val",
-          "title": "ADR 估值底稿与类别模型（2026-10-20 版本）",
-          "url": "public/research/adr-valuation-2026-10-20/valuation.json",
-          "asOf": "2026-10-20"
-        },
-        {
-          "id": "lynch",
-          "title": "Lynch 增速与分类（原研究，2026-10-20 核验）",
-          "url": "public/data/lynch.json",
-          "asOf": "2026-10-20"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/build-company-valuations-international.py（Orca 国际市场批量脚本）",
-        "note": "已按快照分母和原研究倍数或股息率复算三档。未核定兑现日，未重新认证财务预测。"
-      },
-      "legacy": {
-        "rating": "观察",
-        "headline": "观察（估值初稿，未认证）：零售利润、物流与新业务投入拆开；H1不能当单季；USD51.1bn不要误读脚注为151.1bn；估值：中概互联网类PE 法，基准 US$52.98（+97%）；数据不稳定标记。仅为研究假设，不构成买卖建议。",
-        "note": "旧研究评级与旧价格判断，未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-25 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {

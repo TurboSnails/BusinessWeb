@@ -17,6 +17,8 @@ import GpuRentTab from '../features/ai-token-economics/tabs/GpuRentTab'
 import MemoryTab from '../features/ai-token-economics/tabs/MemoryTab'
 import LabsTab from '../features/ai-token-economics/tabs/LabsTab'
 import InvestTab from '../features/ai-token-economics/tabs/InvestTab'
+import PlainOverview from '../features/ai-token-economics/PlainOverview'
+import { openFold } from '../components/PlainFold'
 import MethodNotes from '../features/ai-token-economics/MethodNotes'
 import { AteNavProvider, type AteNavigate } from '../features/ai-token-economics/nav'
 import { ATE_TABS, LEGACY_TABS, type AteTab } from '../features/ai-token-economics/tabIds'
@@ -25,6 +27,9 @@ import '../styles/ai-token-economics.css'
 
 /** 总览 / 需求与价格 / 产业链 / 研究结论四组，十一个页签 id 与 ?tab= 不变；窄屏先列出四组再展开组内页签 */
 const TAB_ITEMS: TabItem<AteTab>[] = ATE_TAB_META.map(({ id, label, shortLabel }) => ({ id, label, shortLabel, group: AI_TOKEN_GROUP_OF[id] }))
+
+/** 总览的长摘要：总览页收在「四个问题的答案」里 */
+const LEAD = 'Token 用量在各个公开窗口仍以每年数倍的速度增长，但企业样本最近几期明显减速；单价在跌，GPU 租价在涨。AI 云的增速与积压订单仍在上升，前沿实验室开始分化：Anthropic 增速回落，OpenAI 年化收入 9–11 月停在约 500 亿美元。'
 
 /** 页头的相关栏目：AI 算力 / AI 应用的产业格局与主题研究，加 AI 中线题材（本页自己的链接去掉） */
 const HEADER_LINKS: RelatedLink[] = [...relatedForIndustry('ai'), ...relatedForIndustry('aiapp'), ...relatedForTrend('ai'), ...relatedForTrend('aiapp')]
@@ -93,7 +98,7 @@ export default function AiTokenEconomics(): JSX.Element {
     if (mode === 'hash' && location.hash) {
       requestAnimationFrame(() => {
         const el = hashTarget(location.hash)
-        if (el) { openAncestors(el); scrollToEl(el) } else scrollToEl(panelRef.current, false)
+        if (el) { openAncestors(el); openFold(el.id); scrollToEl(el) } else scrollToEl(panelRef.current, false)
       })
       return
     }
@@ -110,17 +115,17 @@ export default function AiTokenEconomics(): JSX.Element {
       <GroupedPageTabs label="分析维度" value={tab} onChange={t => navigate(t)} items={TAB_ITEMS} />
 
       <div className="ate-intro">
-        {/* 手机上维度导航先于长说明；离开总览后摘要折叠，日期与风险提示始终可见 */}
+        {/* 手机上维度导航先于长说明；总览先出大白话卡片，离开总览后摘要折叠 */}
         {tab === 'overview'
-          ? <p className="ate-lead">Token 用量在各个公开窗口仍以每年数倍的速度增长，但企业样本最近几期明显减速；单价在跌，GPU 租价在涨。AI 云的增速与积压订单仍在上升，前沿实验室开始分化：Anthropic 增速回落，OpenAI 年化收入 9–11 月停在约 500 亿美元。</p>
-          : <details className="ate-intro__more"><summary>总览摘要</summary><p className="ate-lead">Token 用量在各个公开窗口仍以每年数倍的速度增长，但企业样本最近几期明显减速；单价在跌，GPU 租价在涨。AI 云的增速与积压订单仍在上升，前沿实验室开始分化：Anthropic 增速回落，OpenAI 年化收入 9–11 月停在约 500 亿美元。</p></details>}
+          ? <PlainOverview snapshot={snapshot} history={history} />
+          : <details className="ate-intro__more"><summary>总览摘要</summary><p className="ate-lead">{LEAD}</p></details>}
         <p className="ate-note" role="note">公司数字附出处，未上市公司多为媒体援引；Ramp 是美国企业样本，花费按标价估算。研究参考，不构成买卖建议；口径与来源见页底「数据与方法」。</p>
         <RelatedLinks links={HEADER_LINKS} />
       </div>
 
       <AteNavProvider value={navigate}>
         <div ref={panelRef} className="ate-tabpanel" role="tabpanel" id="ate-tabpanel" aria-label={TAB_ITEMS.find(t => t.id === tab)?.label}>
-          {tab === 'overview' && <OverviewTab snapshot={snapshot} history={history} />}
+          {tab === 'overview' && <OverviewTab snapshot={snapshot} history={history} lead={LEAD} />}
           {tab === 'usage' && <UsageTab history={history} />}
           {tab === 'openrouter' && <OpenRouterTab />}
           {tab === 'rivals' && <RivalsTab snapshot={snapshot} history={history} />}

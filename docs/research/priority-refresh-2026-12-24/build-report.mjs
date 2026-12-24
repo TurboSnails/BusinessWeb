@@ -1,4 +1,4 @@
-// 由复核数据生成公开报告（美国九家、港股十一家、A 股九家与美股外国公司四家、A 股龙头十三家、大公司十三家与四家港股各一份）。用法：node docs/research/priority-refresh-2026-12-24/build-report.mjs
+// 由复核数据生成公开报告（美国九家、港股十一家、A 股九家与美股外国公司四家、A 股龙头十三家、大公司十三家与四家港股、港股第二批十六家各一份）。用法：node docs/research/priority-refresh-2026-12-24/build-report.mjs
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { priceStudy } from '../../../src/data/coverage202612/model.ts'
@@ -8,8 +8,11 @@ import { CN_ADR_REPORT, cnAdrRows } from '../../../src/data/coverage202612/prior
 import { CN_BIG_REPORT, cnBigRows } from '../../../src/data/coverage202612/priorityCnBig.ts'
 import { BIG_REPORT, bigRows } from '../../../src/data/coverage202612/priorityBig.ts'
 import { EVENT_REPORT, eventRows, outsideRows } from '../../../src/data/coverage202612/priorityEvent.ts'
+import { HK2_REPORT, hk2Rows } from '../../../src/data/coverage202612/priorityHk2.ts'
 
-const nameOf = { 'adr:LEGN': '传奇生物（LEGN）', 'cn:603259': '药明康德（603259）', 'hk:02359': '药明康德港股（02359）', 'us:USB': '合众银行（USB）', 'us:STT': '道富银行（STT）', 'us:CB': '丘博保险（CB）', 'us:RMD': '瑞思迈（RMD）', 'us:GM': '通用汽车（GM）', 'us:NVDA': '英伟达（NVDA）', 'us:ADBE': 'Adobe（ADBE）', 'us:HBAN': '亨廷顿银行（HBAN）', 'us:MTB': '美国制商银行（MTB）',
+const nameOf = {
+  'hk:09618': '京东集团（09618）', 'adr:JD': '京东美股（JD）', 'hk:02618': '京东物流（02618）', 'hk:00780': '同程旅行（00780）', 'hk:00288': '万洲国际（00288）', 'hk:00992': '联想集团（00992）', 'hk:00285': '比亚迪电子（00285）', 'hk:06690': '海尔智家港股（06690）', 'cn:600690': '海尔智家（600690）', 'hk:01099': '国药控股（01099）', 'hk:00175': '吉利汽车（00175）', 'hk:02333': '长城汽车港股（02333）', 'cn:601633': '长城汽车（601633）', 'hk:01772': '赣锋锂业港股（01772）', 'cn:002460': '赣锋锂业（002460）', 'hk:01378': '中国宏桥（01378）', 'hk:00390': '中国中铁港股（00390）', 'cn:601390': '中国中铁（601390）', 'hk:01186': '中国铁建港股（01186）', 'cn:601186': '中国铁建（601186）', 'hk:01800': '中国交建港股（01800）', 'cn:601800': '中国交建（601800）', 'hk:00267': '中信股份（00267）',
+  'adr:LEGN': '传奇生物（LEGN）', 'cn:603259': '药明康德（603259）', 'hk:02359': '药明康德港股（02359）', 'us:USB': '合众银行（USB）', 'us:STT': '道富银行（STT）', 'us:CB': '丘博保险（CB）', 'us:RMD': '瑞思迈（RMD）', 'us:GM': '通用汽车（GM）', 'us:NVDA': '英伟达（NVDA）', 'us:ADBE': 'Adobe（ADBE）', 'us:HBAN': '亨廷顿银行（HBAN）', 'us:MTB': '美国制商银行（MTB）',
   'hk:00762': '中国联通（00762）', 'hk:02688': '新奥能源（02688）', 'hk:01044': '恒安国际（01044）', 'hk:00868': '信义玻璃（00868）', 'hk:09988': '阿里巴巴（09988）', 'hk:09999': '网易（09999）', 'hk:01109': '华润置地（01109）', 'hk:00688': '中国海外发展（00688）', 'hk:01928': '金沙中国（01928）', 'hk:02196': '复星医药（02196）', 'hk:01385': '上海复旦（01385）', 'adr:BABA': '阿里巴巴美股（BABA）', 'adr:NTES': '网易美股（NTES）',
   'cn:002415': '海康威视（002415）', 'cn:002130': '沃尔核材（002130）', 'cn:002602': '世纪华通（002602）', 'cn:603444': '吉比特（603444）', 'cn:600132': '重庆啤酒（600132）', 'cn:603605': '珀莱雅（603605）', 'cn:688278': '特宝生物（688278）', 'cn:688578': '艾力斯（688578）', 'cn:600299': '安迪苏（600299）', 'adr:GSK': '葛兰素史克（GSK）', 'adr:INFY': '印孚瑟斯（INFY）', 'adr:TAL': '好未来（TAL）', 'adr:GRAB': 'Grab（GRAB）',
   'cn:300750': '宁德时代（300750）', 'cn:601899': '紫金矿业（601899）', 'cn:300308': '中际旭创（300308）', 'cn:603993': '洛阳钼业（603993）', 'cn:300502': '新易盛（300502）', 'cn:601600': '中国铝业（601600）', 'cn:600362': '江西铜业（600362）', 'cn:600489': '中金黄金（600489）', 'cn:002648': '卫星化学（002648）', 'cn:002001': '新和成（002001）', 'cn:600522': '中天科技（600522）', 'cn:000807': '云铝股份（000807）', 'cn:600741': '华域汽车（600741）',
@@ -24,7 +27,7 @@ const unit = s => (s.key.startsWith('hk:') ? '港元' : s.key.startsWith('cn:') 
 const row = s => {
   const price = snapshot[s.key].price, [a, b, c] = priceStudy(s).values
   const room = price > a && price < b ? `往上 ${((b / price - 1) * 100).toFixed(1)}%，往下 ${((1 - a / price) * 100).toFixed(1)}%，${((b - price) / (price - a)).toFixed(2)}:1` : '现价已经高于基准价'
-  return `<tr><td><a href="#${id(s.key)}">${nameOf[s.key]}</a></td><td>${price}${s.key.startsWith('adr:') || [BIG_REPORT, EVENT_REPORT].includes(s.report) ? ` ${unit(s)}` : ''}</td><td>${a}</td><td>${b}</td><td>${c}</td><td>${room}</td><td>${((b + 2 * a) / 3).toFixed(2)}</td></tr>`
+  return `<tr><td><a href="#${id(s.key)}">${nameOf[s.key]}</a></td><td>${price}${s.key.startsWith('adr:') || [BIG_REPORT, EVENT_REPORT, HK2_REPORT].includes(s.report) ? ` ${unit(s)}` : ''}</td><td>${a}</td><td>${b}</td><td>${c}</td><td>${room}</td><td>${((b + 2 * a) / 3).toFixed(2)}</td></tr>`
 }
 const article = s => {
   const v = priceStudy(s).values
@@ -42,7 +45,7 @@ ${list(s.model.cases.map((c, i) => `<strong>${['悲观', '基准', '乐观'][i]}
 // ponytail: 阿里、网易的美股和港股同一份结论，正文只写一次；美股只留锚点和一句话
 const twin = s => `<article id="${id(s.key)}"><h2>${nameOf[s.key]}</h2><p class="lead">${esc(s.headline)}</p><p>${esc(s.metrics[0][1])}。正文见 <a href="#${id(TWIN[s.key])}">${nameOf[TWIN[s.key]]}</a>。</p><p>${esc(s.change)}</p>
 ${list(s.model.cases.map((c, i) => `<strong>${['悲观', '基准', '乐观'][i]} ${priceStudy(s).values[i]} 美元</strong>　每份 ADS ${c.driver} 美元 × ${c.multiple} 倍。`))}<p><a href="#top">回到顶部</a></p></article>`
-const TWIN = { 'adr:BABA': 'hk:09988', 'adr:NTES': 'hk:09999' }
+const TWIN = { 'adr:BABA': 'hk:09988', 'adr:NTES': 'hk:09999', 'adr:JD': 'hk:09618' }
 
 function write({ out, rows, title, h1, lead, basis, unitName, day = '2026 年 12 月 24 日' }) {
   const dates = [...new Set(rows.map(s => snapshot[s.key].date))]
@@ -94,5 +97,10 @@ write({
   out: EVENT_REPORT, rows: [...eventRows, ...outsideRows], title: '药明康德、传奇生物最新复核', h1: '事情变了，单独重算：药明康德、传奇生物', unitName: 'A 股为元，港股为港元，美股为美元', day: '2026 年 12 月 25 日',
   lead: '两家都不便宜，先不买。药明康德的订单一年多了三成六，生意很好，但 A 股要跌到约 110 元（现在 155.5）才够便宜；美国的限制名单本该 12 月 18 日前公布，到 12 月 24 日没有查到；港股比 A 股还贵约 9%。传奇生物的股价从高点跌了一半多，但对手的同类药 12 月 22 日刚获批，旧算法的 17 美元不能再用，跌到约 13.5 美元（现在 16.9）才够便宜。',
   basis: '收入、利润、一次性收益、订单和药品销售回公告原件核对过。名单有没有公布，查了联邦公报、白宫预算办公室网站和公司公告。',
+})
+write({
+  out: HK2_REPORT, rows: hk2Rows, title: '港股第二批十六家最新财报复核', h1: '港股第二批十六家，连同六家的 A 股和京东美股，最新财报复核', unitName: 'A 股为元，港股为港元，美股为美元', day: '2026 年 12 月 25 日',
+  lead: '按 10 月的旧估价，这十六家港股现价比最差的情景还低，显得非常便宜。用最新财报重算以后，没有一家够便宜，都先不买。离得最近的是四家，都还差约一成：京东物流要跌到约 8.6 港元（现在 9.49），长城汽车港股约 5.3 港元（现在 5.93），吉利约 12.8 港元（现在 14.47），京东约 93 港元（现在 107）。同程旅行正被立案调查，等有结果再看。旧估价偏高，是因为拿市场预测的利润乘了行业通用的倍数，没有查过每家公司自己的历史。六家同时有 A 股的，港股都比 A 股便宜，想买也该买港股那边。',
+  basis: '财务数字来自港交所的公告原件，股价倍数用年底收盘价除以当年每股盈利推算。人民币按 1 元 = 1.17 港元、美元按 1 美元 = 7.84 港元、1 美元 = 6.70 元换算。A 股和港股的三季报都没有审计。',
 })
 console.log('ok')

@@ -18,6 +18,19 @@ const renderPage = (tab?: string) => render(<MemoryRouter initialEntries={[`/inv
 const tabByName = (name: string) => screen.getByRole('tab', { name })
 
 describe('AI 降价与利润页', () => {
+  it('总览最上面先说结论和要做什么，下面四块收起', () => {
+    renderPage()
+    const card = screen.getByTestId('ate-plain').textContent ?? ''
+    expect(card).toMatch(/AI 还在越用越多|没有再增加/)
+    expect(card).toContain('要做什么')
+    expect(card).toContain(`${latest.tokenUsage > 0 ? '多了' : '少了'} ${(Math.abs(latest.tokenUsage) * 100).toFixed(1)}%`)
+    const folds = [...document.querySelectorAll<HTMLDetailsElement>('details.pf-fold')]
+    expect(folds).toHaveLength(4)
+    expect(folds.every(d => !d.open)).toBe(true)
+    fireEvent.click(folds[0]!.querySelector('summary')!)
+    expect(folds[0]!.open).toBe(true)
+  })
+
   it('页首简短说明口径，完整来源在页底「数据与方法」', () => {
     const { container } = renderPage()
     expect(screen.getByRole('note').textContent).toContain('花费按标价估算')

@@ -1,11 +1,14 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Segmented } from '../components/ui/PageTabs'
 import CompanyComparison from '../components/future-trends/CompanyComparison'
+import PlainCard from '../components/PlainCard'
 import { POOL, downloadJson } from '../data/futureTrendsPool'
 import { RESEARCH_ASOF, RESEARCH_BY_KEY, RESEARCH_INDEX } from '../data/futureTrendsResearch'
 import { byPriority, poolBucket } from '../data/futureTrendsPresentation'
 import type { ResearchSummary } from '../data/futureTrendsResearch'
+import { NewerReview } from '../features/research/ReviewNotes'
+import { findReviewed, supersededBy, useReviewedGates } from '../features/research/reviewedGates'
 import '../styles/future-trends.css'
 import { PageDataFreshness } from '../components/ui/PageDataFreshness'
 const views = [
@@ -14,15 +17,24 @@ const views = [
   { id: '4', label: '全部观察', bucket: null },
 ] as const
 
-const companies = POOL.flatMap(entry => {
+const pool = POOL.flatMap(entry => {
   const research = RESEARCH_BY_KEY.get(entry.key)
   return research ? [{ market: entry.market, research, bucket: poolBucket(research) }] : []
 })
-const buyableInPool = companies.filter(entry => entry.bucket === 'buy').length
 const buyableResearch = RESEARCH_INDEX.filter(research => poolBucket(research) === 'buy').length
+// 手机上先露几家（和 future-trends.css 里的 nth-child 一致）
+const FIRST_ROWS = 6
 
 export default function FutureTrendsPool({ loading = false, action, filter, toolbar }: { loading?: boolean; action?: (r: ResearchSummary) => React.ReactNode; filter?: (r: ResearchSummary) => boolean; toolbar?: React.ReactNode } = {}): JSX.Element {
   const [params, setParams] = useSearchParams()
+  const [all, setAll] = useState(false)
+  const reviewed = useReviewedGates()
+  // 旧研究过了关、但后来按新财报重看还不够便宜的，不再算过关
+  const superseded = pool.filter(entry => entry.bucket === 'buy' && supersededBy(reviewed, entry.research.code, RESEARCH_ASOF))
+  const companies = pool.map(entry => superseded.includes(entry) ? { ...entry, bucket: 'rich' as const } : entry)
+  const passed = companies.filter(entry => entry.bucket === 'buy')
+  const buyableInPool = passed.length
+  const twoToOne = passed.filter(entry => (entry.research.ratio ?? 0) >= 2)
   if (loading) return <p className="cand-buyable" role="status">正在加载…</p>
 
   const active = views.find(item => item.id === params.get('view')) ?? views[0]
@@ -47,19 +59,36 @@ export default function FutureTrendsPool({ loading = false, action, filter, tool
   const rawPage = Number(params.get('page'))
   const page = Number.isInteger(rawPage) && rawPage > 0 ? Math.min(rawPage,pages) : 1
   function paginate(n: number) { const next = new URLSearchParams(params); next.set('page',String(n)); setParams(next) }
+  const newerNote = (r: ResearchSummary) => {
+    const found = findReviewed(reviewed, r.code)
+    return found && found.date > RESEARCH_ASOF ? <NewerReview review={found} after={RESEARCH_ASOF} /> : null
+  }
+  const onPage = rows.slice((page-1)*20,page*20)
+  const showAll = all || !!search || onPage.length <= FIRST_ROWS
+  const moreFiltersOn = sort !== 'priority' || (params.get('dcf') ?? 'all') !== 'all'
   return <div className="ft">
+    <PlainCard testId="ft-plain" title={buyableInPool ? `现在有 ${buyableInPool} 家公司过了价格测算这一关` : '现在没有公司过价格测算这一关'}
+      action="只当研究线索：点开公司核对风险和报价日期，不要照着买。"
+      rows={[
+        { id: 'two', label: '其中估出的上涨空间是下跌空间 2 倍以上', word: twoToOne.length ? `${twoToOne.length} 家` : '没有', tone: 'mid' },
+        ...(superseded.length ? [{ id: 'newer', label: '以前过关、按新财报重看后不够便宜的', word: `${superseded.length} 家`, tone: 'bad' as const }] : []),
+        { id: 'watch', label: '一共在观察', word: `${RESEARCH_INDEX.length} 家`, tone: 'mid' },
+      ]}
+      note="涨跌空间是研究草稿估出来的，还没有别人复核过。按新财报重看过的公司，以新结论为准。" />
     <PageDataFreshness checkedAt={rows.map(r => r.priceCheckedAt).filter(Boolean).sort().at(-1)} dataLabel="行情日期" dataDates={rows.map(r => r.priceDate)} researchAsOf={RESEARCH_ASOF} note="盈亏比按各公司的报价计算，盈利假设和情景价格沿用原研究。" />
 
-    <header className="ft-heading"><div><h2>研究筛出</h2><p>在已入围公司中，筛选情景盈亏比 ≥ 0.75 且假设期望收益 ≥ 20% 的公司。期望收益采用主观概率。点开公司可核对原始假设、风险和报价日期。</p></div><button className="ft-export" type="button" onClick={() => downloadJson(`未来趋势候选研究-${RESEARCH_ASOF}.json`, rows)}>导出筛选结果 JSON</button></header>
-    <p className="cand-buyable">入围池满足情景门槛 {buyableInPool} 家（研究全量 {buyableResearch} 家），共观察 {RESEARCH_INDEX.length} 家公司。</p>
+    <header className="ft-heading"><h2>研究筛出</h2><button className="ft-export" type="button" onClick={() => downloadJson(`未来趋势候选研究-${RESEARCH_ASOF}.json`, rows)}>导出筛选结果 JSON</button></header>
     <div className="ft-views" role="group" aria-label="候选优先级">{views.map(({ id: v, label: t, bucket: b }) => <button key={v} type="button" aria-pressed={active.id === v} onClick={() => change('view',v)}>{t}<span>{b ? matches.filter(x => x.bucket === b).length : matches.length}</span></button>)}</div>
-    {toolbar}
-    <div className="ft-toolbar"><Segmented label="市场" value={market} onChange={v => change('market',v)} items={['全部','中国','海外'].map(id => ({id,label:id}))} /><label className="ft-sort">排序<select aria-label="排序" value={sort} onChange={e => change('sort',e.target.value)}><option value="priority">研究跟踪顺序</option><option value="ratio">情景盈亏比</option><option value="space">基准价格空间</option></select></label><label className="ft-search"><span className="visually-hidden">搜索公司或代码</span><input type="search" name="company" autoComplete="off" spellCheck={false} placeholder="公司名称或代码…" value={query} onChange={e => change('q',e.target.value)} /></label></div>
+    <div className="ft-toolbar"><Segmented label="市场" value={market} onChange={v => change('market',v)} items={['全部','中国','海外'].map(id => ({id,label:id}))} /><label className="ft-search"><span className="visually-hidden">搜索公司或代码</span><input type="search" name="company" autoComplete="off" spellCheck={false} placeholder="公司名称或代码…" value={query} onChange={e => change('q',e.target.value)} /></label></div>
+    <details className="ft-method ft-more-filters" open={moreFiltersOn}><summary>更多筛选：按估值挑、换排序</summary>{toolbar}<label className="ft-sort">排序<select aria-label="排序" value={sort} onChange={e => change('sort',e.target.value)}><option value="priority">研究跟踪顺序</option><option value="ratio">情景盈亏比</option><option value="space">基准价格空间</option></select></label></details>
     <div className="ft-results"><h3>{active.label}</h3><span role="status" aria-live="polite">{rows.length} 家{pages > 1 ? ` · 第 ${page} / ${pages} 页` : ''}</span></div>
-    <CompanyComparison rows={rows.slice((page-1)*20,page*20)} action={action} />
+    <div className={showAll ? 'ft-list is-all' : 'ft-list'}>
+      <CompanyComparison rows={onPage} action={action} note={newerNote} fold />
+      {!showAll && <button type="button" className="ft-export ft-list__more" onClick={() => setAll(true)}>再看 {onPage.length - FIRST_ROWS} 家</button>}
     {!rows.length && <div className="ft-empty"><p>没有找到匹配公司。</p><button className="ft-export" type="button" onClick={() => { const next = new URLSearchParams(params); ['market','q','sort','page','dcf'].forEach(k => next.delete(k)); next.set('view','4'); setParams(next) }}>查看全部观察公司</button></div>}
     {pages > 1 && <nav className="ft-pagination" aria-label="候选池分页"><button type="button" disabled={page === 1} onClick={() => paginate(page-1)}>上一页</button><span>{page} / {pages}</span><button type="button" disabled={page === pages} onClick={() => paginate(page+1)}>下一页</button></nav>}
+    </div>
     <p className="ft-method"><Link to="/future-trends?tab=solid-state#solid-core-review">固态电池 40 家公司的筛选依据</Link></p>
-    <details className="ft-method"><summary>研究范围与计算口径</summary><p>625 家上市公司可查询，另有 26 家非上市或状态待核公司保留产业观察页。65 家（核心 12 家 + 入围候选 53 家）有公司披露摘录、情景草稿与主观概率，其余为初筛；所有情景尚待独立估值复核。实际胜率未经校准。</p><p>盈亏比 R=(基准价−现价)/(现价−悲观价)，仅悲观价＜现价＜基准价时有效。2:1 条件价=(基准价+2×悲观价)/3。悲观情景不是最大损失，条件价不等于合理价值。</p></details>
+    <details className="ft-method"><summary>研究范围与计算口径</summary><p>在已入围公司中，筛选情景盈亏比 ≥ 0.75 且假设期望收益 ≥ 20% 的公司。期望收益采用主观概率。点开公司可核对原始假设、风险和报价日期。</p><p className="cand-buyable">入围池满足情景门槛 {buyableInPool} 家（研究全量 {buyableResearch} 家{superseded.length > 0 && `；另有 ${superseded.length} 家后来按新财报重看还不够便宜，已放到「其余入围公司」`}），共观察 {RESEARCH_INDEX.length} 家公司。</p><p>625 家上市公司可查询，另有 26 家非上市或状态待核公司保留产业观察页。65 家（核心 12 家 + 入围候选 53 家）有公司披露摘录、情景草稿与主观概率，其余为初筛；所有情景尚待独立估值复核。实际胜率未经校准。</p><p>盈亏比 R=(基准价−现价)/(现价−悲观价)，仅悲观价＜现价＜基准价时有效。2:1 条件价=(基准价+2×悲观价)/3。悲观情景不是最大损失，条件价不等于合理价值。</p></details>
   </div>
 }

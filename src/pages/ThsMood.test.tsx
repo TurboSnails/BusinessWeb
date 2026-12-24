@@ -123,9 +123,9 @@ describe('同花顺页的大白话结论', () => {
     stub(f)
     renderPage()
     const card = await screen.findByTestId('ths-plain')
-    expect(card.textContent).toContain('短线情绪今天算不出来')
-    expect(card.textContent).toContain('涨跌家数今天没取到')
-    expect(screen.getByText('情绪分今天算不出来。')).toBeTruthy()
+    expect(card.textContent).toContain('短线情绪这次算不出来')
+    expect(card.textContent).toContain('涨跌家数当天没取到')
+    expect(screen.getByText('情绪分当天算不出来。')).toBeTruthy()
   })
 
   it('读取中和读取失败：不出结论', async () => {

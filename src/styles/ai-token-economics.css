@@ -143,7 +143,7 @@
 .ate-kpis dd.ate-kpis__sub { font: 400 .78rem/1.5 var(--font-sans); color: var(--text-secondary); }
 
 .ate-sources { margin: var(--space-4) 0; }
-.ate-sources summary, .ate-page details > summary { cursor: pointer; min-height: var(--tap); display: flex; align-items: center; color: var(--accent-ink); }
+.ate-sources summary, .ate-page details:not(.pf-fold) > summary { cursor: pointer; min-height: var(--tap); display: flex; align-items: center; color: var(--accent-ink); }
 .ate-commentary { padding-left: 18px; font-size: .9rem; }
 .ate-commentary li { margin-bottom: 6px; }
 .ate-commentary time { color: var(--text-secondary); font-variant-numeric: tabular-nums; }

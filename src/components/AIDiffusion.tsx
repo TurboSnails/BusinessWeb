@@ -1,3 +1,4 @@
+import PlainFold from './PlainFold'
 import { TableWrap } from './ui'
 import React from 'react'
 import {
@@ -48,6 +49,7 @@ export default function AIDiffusion(): JSX.Element {
         AI行情扩散 - 核心标的推荐
       </h2>
 
+      <PlainFold id="ml-background" title="市场背景" plain="原文看法：热度正从算力扩散到终端和应用。">
       <div style={{
         background: 'var(--accent-soft)',
         padding: '20px',
@@ -65,11 +67,10 @@ export default function AIDiffusion(): JSX.Element {
           <strong>时间节点</strong>：2026年1月，数据截至最新交易日
         </p>
       </div>
+      </PlainFold>
 
       {/* 一、AI基础设施 */}
-      <h3 style={{ fontSize: '1.4rem', marginTop: '32px', marginBottom: '16px', color: 'var(--text-primary)' }}>
-        📊 一、AI基础设施延伸：电力与液冷
-      </h3>
+      <PlainFold id="ml-infra" title="📊 一、AI基础设施延伸：电力与液冷" plain="数据中心耗电越来越大，原文列了 5 只做散热和电力设备的公司。">
       <p style={{ marginBottom: '16px', color: 'var(--text-secondary)' }}>
         <strong>投资逻辑</strong>：GB300等高功耗服务器使单机柜功率向100kW迈进，液冷和电力已成数据中心刚需
       </p>
@@ -109,11 +110,10 @@ export default function AIDiffusion(): JSX.Element {
       <p style={{ marginTop: '12px', color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
         <strong>补充标的</strong>：科华数据(002335)、飞荣达(300602)
       </p>
+      </PlainFold>
 
       {/* 二、AI终端 */}
-      <h3 style={{ fontSize: '1.4rem', marginTop: '48px', marginBottom: '16px', color: 'var(--text-primary)' }}>
-        📱 二、AI终端爆发：AI眼镜 + AI手机
-      </h3>
+      <PlainFold id="ml-device" title="📱 二、AI终端爆发：AI眼镜 + AI手机" plain="原文列了眼镜 5 只、手机 4 只，看好新产品上市。">
 
       <h4 style={{ fontSize: '1.2rem', marginTop: '24px', marginBottom: '12px', color: 'var(--text-secondary)' }}>
         （1）AI眼镜赛道（5只）
@@ -190,11 +190,10 @@ export default function AIDiffusion(): JSX.Element {
       <p style={{ marginTop: '12px', color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
         <strong>港股补充</strong>：小米集团(1810.HK)、联想集团(0992.HK)
       </p>
+      </PlainFold>
 
       {/* 三、垂直应用 */}
-      <h3 style={{ fontSize: '1.4rem', marginTop: '48px', marginBottom: '16px', color: 'var(--text-primary)' }}>
-        🏥 三、AI+垂直行业应用：医疗与金融
-      </h3>
+      <PlainFold id="ml-app" title="🏥 三、AI+垂直行业应用：医疗与金融" plain="原文列了 5 只已经在医院、金融里收费的公司。">
       <p style={{ marginBottom: '16px', color: 'var(--text-secondary)' }}>
         <strong>投资逻辑</strong>：AI从"能说话"转向"能解决问题"，医疗影像与金融风控变现最清晰
       </p>
@@ -234,11 +233,10 @@ export default function AIDiffusion(): JSX.Element {
       <p style={{ marginTop: '12px', color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
         <strong>补充标的</strong>：迈瑞医疗(300760)、润达医疗(603108)
       </p>
+      </PlainFold>
 
       {/* 四、硬科技 */}
-      <h3 style={{ fontSize: '1.4rem', marginTop: '48px', marginBottom: '16px', color: 'var(--text-primary)' }}>
-        🔬 四、硬科技补涨：半导体国产替代 + 智能驾驶
-      </h3>
+      <PlainFold id="ml-hard" title="🔬 四、硬科技补涨：半导体国产替代 + 智能驾驶" plain="原文列了芯片 5 只、智能驾驶 4 只。">
 
       <h4 style={{ fontSize: '1.2rem', marginTop: '24px', marginBottom: '12px', color: 'var(--text-secondary)' }}>
         （1）半导体国产替代（5只）
@@ -315,11 +313,10 @@ export default function AIDiffusion(): JSX.Element {
       <p style={{ marginTop: '12px', color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
         <strong>港股补充</strong>：小鹏汽车(9868.HK)、蔚来(9866.HK)
       </p>
+      </PlainFold>
 
       {/* 投资策略 */}
-      <h3 style={{ fontSize: '1.4rem', marginTop: '48px', marginBottom: '16px', color: 'var(--text-primary)' }}>
-        💡 投资策略建议
-      </h3>
+      <PlainFold id="ml-plan" title="💡 投资策略建议" plain="原文的分配：电力液冷 30%、应用 25%、终端 25%、芯片和智驾 20%。">
       <h4 style={{ fontSize: '1.2rem', marginTop: '24px', marginBottom: '12px', color: 'var(--text-secondary)' }}>
         配置权重（参考）
       </h4>
@@ -360,11 +357,10 @@ export default function AIDiffusion(): JSX.Element {
           <strong>业绩验证后</strong>：半导体设备股，关注Q1财报订单数据
         </li>
       </ul>
+      </PlainFold>
 
       {/* 风险提示 */}
-      <h3 style={{ fontSize: '1.4rem', marginTop: '48px', marginBottom: '16px', color: 'var(--text-primary)' }}>
-        ⚠️ 风险提示
-      </h3>
+      <PlainFold id="ml-risk" title="⚠️ 风险提示" plain="价格偏高、中美摩擦、生意不及预期。">
       <TableWrap label="风险提示">
         <table style={tableStyle}>
           <thead>
@@ -387,11 +383,10 @@ export default function AIDiffusion(): JSX.Element {
           </tbody>
         </table>
       </TableWrap>
+      </PlainFold>
 
       {/* 后续跟踪 */}
-      <h3 style={{ fontSize: '1.4rem', marginTop: '48px', marginBottom: '16px', color: 'var(--text-primary)' }}>
-        📈 后续跟踪重点
-      </h3>
+      <PlainFold id="ml-watch" title="📈 后续跟踪重点" plain="原文说要盯订单、新品发布和公司财报。">
       <ul style={{ lineHeight: '2', paddingLeft: '24px' }}>
         <li style={{ marginBottom: '12px' }}>
           <strong>基建维度</strong>：关注字节/腾讯数据中心招标公告，跟踪英维克/曙光月度订单披露
@@ -406,6 +401,7 @@ export default function AIDiffusion(): JSX.Element {
           <strong>硬科技维度</strong>：北方华创先进制程设备验证进度，德赛西威L3级域控制器定点公告
         </li>
       </ul>
+      </PlainFold>
 
       <div style={{
         marginTop: '48px',

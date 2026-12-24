@@ -123,7 +123,7 @@ const netease: Row = {
 }
 
 /** 每股人民币盈利换成每份 ADS 的美元盈利；倍数和假设不变 */
-const asAds = (row: Row, key: string, shares: number, note: string, change: string): Row => ({
+export const asAds = (row: Row, key: string, shares: number, note: string, change: string): Row => ({
   ...row, key, change,
   metrics: [['和港股的关系', note], ...row.metrics],
   model: {

@@ -1661,3 +1661,15 @@ details[open] > summary .rn-chev {
 
 /* 公司库大白话卡片里「现在便宜的」公司名：一行放不下就换行，名字之间留空 */
 .rn-plain-cheap { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-bottom: 8px; color: var(--text-primary); }
+
+/* 一句话结论：电脑照常全显；手机先露两行，点一下看全 */
+.rn-headline > summary { display: block; list-style: none; cursor: auto; }
+.rn-headline > summary::-webkit-details-marker { display: none; }
+@media (max-width: 640px) {
+  .rn-headline > summary { cursor: pointer; }
+  .rn-headline:not([open]) > summary { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .rn-views { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .rn-views button { justify-content: center; text-align: center; }
+  .rn-views svg,
+  .rn-views small { display: none; }
+}

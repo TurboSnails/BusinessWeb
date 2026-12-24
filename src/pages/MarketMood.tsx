@@ -78,7 +78,7 @@ function TopPanel({ l, hsPrev }: { l: MoodLatest; hsPrev: number | null }): JSX.
 function Composite({ l }: { l: MoodLatest }): JSX.Element {
   const v = l.composite ?? 0
   return (
-    <MoodFold id="mm-composite" title="综合强度" plain={heatOf(l) ? `热度分 ${num(l.composite)}（满分 100），${heatOf(l)}。` : '热度分今天算不出来。'}>
+    <MoodFold id="mm-composite" title="综合强度" plain={heatOf(l) ? `热度分 ${num(l.composite)}（满分 100），${heatOf(l)}。` : '热度分当天算不出来。'}>
       <div className="mm-thermo">
         <svg className="mm-thermo__bar" viewBox="0 0 100 8" preserveAspectRatio="none" role="img" aria-label={`综合强度 ${num(l.composite)}，${l.zone}`}>
           <rect className="mm-thermo__track" x="0" y="0" width="100" height="8" rx="4" />
@@ -137,7 +137,7 @@ function LimitUpPerf({ l }: { l: MoodLatest }): JSX.Element {
     ['一板', l.boards.b1, null], ['二板', l.boards.b2, l.rates.r12], ['三板', l.boards.b3, l.rates.r23], ['四板', l.boards.b4, l.rates.r34], ['高度板', l.boards.high, l.rates.rHigh],
   ]
   return (
-    <MoodFold id="mm-perf" title="涨停表现" plain={l.perf.zt === null ? `连着涨停最久的是 ${l.boards.max} 天。` : `昨天涨停的股票，今天平均 ${pct(l.perf.zt)}。`} description={`最高 ${l.boards.max} 板；连板率 = 今日 n 板家数 ÷ 昨日 n−1 板家数`}>
+    <MoodFold id="mm-perf" title="涨停表现" plain={l.perf.zt === null ? `连着涨停最久的是 ${l.boards.max} 天。` : `前一天涨停的股票，当天平均 ${pct(l.perf.zt)}。`} description={`最高 ${l.boards.max} 板；连板率 = 今日 n 板家数 ÷ 昨日 n−1 板家数`}>
       <div className="mm-boards">
         {rows.map(([name, n, r]) => (
           <div key={name} className="mm-boards__cell">
@@ -226,7 +226,7 @@ function Volume({ m }: { m: MarketMood }): JSX.Element {
   }, [m, market])
   const label = MARKETS.find(x => x.key === market)!.label
   return (
-    <MoodFold id="mm-volume" title="市场量能" defaultOpen={view === 'today'} plain={`今天一共成交 ${money(m.latest.amount.total)}。`} actions={<Segmented items={[{ id: 'history', label: '历史量能' }, { id: 'today', label: '当日' }]} value={view} onChange={setView} label="量能视图" />}>
+    <MoodFold id="mm-volume" title="市场量能" defaultOpen={view === 'today'} plain={`当天一共成交 ${money(m.latest.amount.total)}。`} actions={<Segmented items={[{ id: 'history', label: '历史量能' }, { id: 'today', label: '当日' }]} value={view} onChange={setView} label="量能视图" />}>
       {view === 'today' ? <IntradayView l={m.latest} /> : (
         <>
           <div className="mm-volume__controls">
@@ -284,7 +284,7 @@ function LbExtra({ l }: { l: MoodLatest }): JSX.Element {
 /* ---------- 大幅回撤 ---------- */
 function Retreat({ l }: { l: MoodLatest }): JSX.Element {
   return (
-    <MoodFold id="mm-retreat" title={`大幅回撤 ${l.retreat ?? 0} 只`} plain={l.retreat ? `${l.retreat} 只股票当天冲高后大跌回落。` : l.retreat === 0 ? '今天没有冲高后大跌的股票。' : '这个数今天没取到。'}>
+    <MoodFold id="mm-retreat" title={`大幅回撤 ${l.retreat ?? 0} 只`} plain={l.retreat ? `${l.retreat} 只股票当天冲高后大跌回落。` : l.retreat === 0 ? '当天没有冲高后大跌的股票。' : '这个数当天没取到。'}>
       {l.retreatStocks.length ? (
         <TableWrap label="大幅回撤个股">
           <table className="mm-table">
@@ -305,7 +305,7 @@ function Retreat({ l }: { l: MoodLatest }): JSX.Element {
 /* ---------- 风向标 ---------- */
 function VaneCard({ l }: { l: MoodLatest }): JSX.Element {
   return (
-    <MoodFold id="mm-vane" title="风向标" plain={l.vane.length ? `涨停最多的行业是${l.vane[0].sector}（${l.vane[0].count} 家）。` : '今天没有数据。'}>
+    <MoodFold id="mm-vane" title="风向标" plain={l.vane.length ? `涨停最多的行业是${l.vane[0].sector}（${l.vane[0].count} 家）。` : '当天没有数据。'}>
       {l.vane.length ? (
         <div className="mm-vane">
           {l.vane.map(v => (
@@ -325,7 +325,7 @@ function VaneCard({ l }: { l: MoodLatest }): JSX.Element {
 function WeightCard({ l }: { l: MoodLatest }): JSX.Element {
   const w = l.weight
   return (
-    <MoodFold id="mm-weight" title="权重表现" plain={w?.avg != null ? `大公司股票平均 ${pct(w.avg)}，全部股票正中间那只 ${pct(l.medianPct)}。` : '今天没有数据。'} description={w?.avg != null ? <>权重股平均 <b className={tone(w.avg)}>{pct(w.avg)}</b>，全市场中位数 <b className={tone(l.medianPct)}>{pct(l.medianPct)}</b></> : undefined}>
+    <MoodFold id="mm-weight" title="权重表现" plain={w?.avg != null ? `大公司股票平均 ${pct(w.avg)}，全部股票正中间那只 ${pct(l.medianPct)}。` : '当天没有数据。'} description={w?.avg != null ? <>权重股平均 <b className={tone(w.avg)}>{pct(w.avg)}</b>，全市场中位数 <b className={tone(l.medianPct)}>{pct(l.medianPct)}</b></> : undefined}>
       {w ? (
         <>
           <ul className="mm-indices">{w.indices.map(i => <li key={i.symbol}><span>{i.name}</span><b className={tone(i.pct)}>{pct(i.pct)}</b></li>)}</ul>
@@ -431,7 +431,7 @@ function MoodBody({ m }: { m: MarketMood }): JSX.Element {
   return (
     <>
       <PageDataFreshness checkedAt={m.generatedAt} dataDates={[l.date]} note="收盘后更新" />
-      <PlainCard testId="kpl-plain" title={heat ? `短线情绪${heat}` : '短线情绪今天算不出来'} action={SHORT_TERM_ACTION}
+      <PlainCard testId="kpl-plain" title={heat ? `短线情绪${heat}` : '短线情绪这次算不出来'} action={SHORT_TERM_ACTION}
         rows={moodRows({ up: l.up, down: l.down, zt: l.zt, dt: l.dt, amount: l.amount.total, change: hsPrev === null ? '' : `沪深两市${amountChange(l.amount.total - l.amount.bj, hsPrev)}` })}
         note={`${l.date} 收盘后的数字。${heat ? `热度分 ${num(l.composite)}，满分 100，越高越热。` : ''}`} />
       <div className="mm-folds">
@@ -441,9 +441,9 @@ function MoodBody({ m }: { m: MarketMood }): JSX.Element {
       <LimitUpPerf l={l} />
       <TodayVsYesterday l={l} prev={prev} />
       <Volume m={m} />
-      <HistoryChart m={m} id="mm-mood" title="活跃股走势" plain={l.mood === null ? '今天算不出来。' : `昨天冲过涨停的股票，今天平均 ${pct(l.mood)}（${l.moodStatus}）。`} pick={d => d.mood} format={v => `${v.toFixed(1)}%`} refs={[{ value: 2, label: '活跃 2%' }, { value: -1, label: '冰点 −1%' }]} method={METHOD.mood} />
-      <HistoryChart m={m} id="mm-lb" title="连板强度" plain={l.lbStrength === null ? '今天算不出来。' : `连着涨停的股票强弱分 ${num(l.lbStrength)}（满分 100）。`} pick={d => d.lbStrength} format={v => v.toFixed(0)} refs={[{ value: 75, label: '偏热 75' }, { value: 25, label: '偏冷 25' }]} method={METHOD.lb} extra={<LbExtra l={l} />} />
-      <HistoryChart m={m} id="mm-zt" title="涨停家数" plain={`今天 ${l.zt} 只涨停，点开看最近每天的数。`} pick={d => d.zt} format={v => v.toFixed(0)} method="每日涨停家数（含 ST）。" />
+      <HistoryChart m={m} id="mm-mood" title="活跃股走势" plain={l.mood === null ? '当天算不出来。' : `前一天冲过涨停的股票，当天平均 ${pct(l.mood)}（${l.moodStatus}）。`} pick={d => d.mood} format={v => `${v.toFixed(1)}%`} refs={[{ value: 2, label: '活跃 2%' }, { value: -1, label: '冰点 −1%' }]} method={METHOD.mood} />
+      <HistoryChart m={m} id="mm-lb" title="连板强度" plain={l.lbStrength === null ? '当天算不出来。' : `连着涨停的股票强弱分 ${num(l.lbStrength)}（满分 100）。`} pick={d => d.lbStrength} format={v => v.toFixed(0)} refs={[{ value: 75, label: '偏热 75' }, { value: 25, label: '偏冷 25' }]} method={METHOD.lb} extra={<LbExtra l={l} />} />
+      <HistoryChart m={m} id="mm-zt" title="涨停家数" plain={`当天 ${l.zt} 只涨停，点开看最近每天的数。`} pick={d => d.zt} format={v => v.toFixed(0)} method="每日涨停家数（含 ST）。" />
       <HistoryChart m={m} id="mm-height" title="连板高度" plain={`连着涨停最久的股票是 ${l.boards.max} 天。`} pick={d => d.boards.max} format={v => `${v.toFixed(0)}板`} method="每日最高连板数（市场高标）。" />
       <Retreat l={l} />
       <VaneCard l={l} />

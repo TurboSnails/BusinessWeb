@@ -4,6 +4,7 @@ import { capexGuideSum, capexSum, latestOf } from '../industry'
 import { REVENUE } from '../series'
 import { pctSigned, yi } from '../parts'
 import { TabLink } from '../nav'
+import PlainFold from '../../../components/PlainFold'
 import { TableWrap } from '../../../components/ui'
 
 export type CheckStatus = '已出现' | '部分出现' | '未出现' | '数据不足'
@@ -57,8 +58,7 @@ export default function DangerCheck({ snapshot }: { snapshot: Snapshot }): JSX.E
   ]
   const hit = rows.filter(r => r.status === '已出现').length, part = rows.filter(r => r.status === '部分出现').length
   return (
-    <section className="ate-section" aria-labelledby="ate-risk">
-      <h2 id="ate-risk">危险组合核对：三个条件现在怎样</h2>
+    <PlainFold id="ate-risk" className="ate-section" title="危险组合核对：三个条件现在怎样" plain={`三个条件里，${hit} 个已经出现，${part} 个部分出现。`}>
       <p>需求与回报脱节，通常表现为三件事同时发生：终端付费放缓、降价吃掉用量增长、算力投入仍然激进。下表按最新数据逐条判定。</p>
       <TableWrap label="危险组合核对" className="ate-table-wrap">
         <table className="ate-risk-table">
@@ -74,6 +74,6 @@ export default function DangerCheck({ snapshot }: { snapshot: Snapshot }): JSX.E
         </table>
       </TableWrap>
       <p>{hit === 3 ? '三个条件都已出现。' : `目前 ${hit} 条已出现、${part} 条部分出现。`}第一条只能用 OpenAI 一家的年化收入做代理，Anthropic、三大云、Snowflake、Databricks、Fireworks 的收入仍在高速增长，所以还不能说整条产业链已经脱节。接下来要看：Oracle 12 月中旬的季报（RPO 与 OCI 增速）、Ramp 下一期是否继续用量减速、OpenAI 12 月的年化收入、微软与 Google 2027 年 1 月底的季报，以及 Anthropic 上市后的首份季报。实验室的承诺与利润见 <TabLink tab="labs" section="ate-labs-growth">前沿实验室</TabLink>。</p>
-    </section>
+    </PlainFold>
   )
 }

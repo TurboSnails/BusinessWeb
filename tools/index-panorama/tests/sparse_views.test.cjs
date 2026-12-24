@@ -378,3 +378,25 @@ test('温度计：单期 PE 不给分位、冷热与历史位置结论；无 PE 
   assert.match(t0, /没有市盈率观测，不作历史位置描述/);
   assert.match(t0, /区间分位<\/div><div class="pd-v2"><span class="pd-muted">未取得/);
 });
+
+// ---------- 首页大白话卡片与收起的块 ----------
+test('首页卡片：先说几只偏贵、几只偏便宜和要做什么；各块默认收起并留一句话', () => {
+  const html = renderHome([S0, S1, S2, S2b, HK, REF]);
+  assert.match(html, /data-testid="pano-plain"/);
+  assert.match(html, /和近 10 年比：\d+ 只指数偏贵，\d+ 只偏便宜/);
+  assert.match(html, /要做什么：/);
+  for (const k of ['main', 'heat', 'cross', 'overlay', 'corr']) assert.match(html, new RegExp('<details class="home-fold" data-fold="' + k + '"><summary>'), k);
+  assert.doesNotMatch(html, /id="ovChart"/, '收起时不画图，打开后再画');
+});
+
+test('首页卡片：一只都算不出时如实说；数据包为空时不出卡片', () => {
+  assert.match(renderHome([S0]), /现在算不出哪些指数贵、哪些便宜/);
+  assert.doesNotMatch(renderHome([]), /pano-plain|偏贵/);
+});
+
+test('首页全景榜：默认只露前 8 只，并给「再看 N 只」', () => {
+  const many = Array.from({ length: 11 }, (_, i) => fixture('X' + i + '.SH', '样本' + i, '核心宽基', DATES, { price: priceCol() }));
+  const html = renderHome(many);
+  assert.match(html, /data-action="rank-more" aria-expanded="false">再看 3 只</);
+  assert.equal((html.match(/<tr data-action="open"/g) || []).length, 8);
+});

@@ -10,6 +10,7 @@ import { CN_ADR_REPORT, CN_ADR_REVIEW_DATE, cnAdrRows } from './coverage202612/p
 import { CN_BIG_REPORT, CN_BIG_REVIEW_DATE, cnBigRows } from './coverage202612/priorityCnBig'
 import { BIG_REPORT, BIG_REVIEW_DATE, bigRows } from './coverage202612/priorityBig'
 import { EVENT_REPORT, EVENT_REVIEW_DATE, eventRows, outsideRows } from './coverage202612/priorityEvent'
+import { HK2_REPORT, HK2_REVIEW_DATE, hk2Rows } from './coverage202612/priorityHk2'
 import { studyValuation } from './coverage202612/valuation'
 import { OUTSIDE_REVIEWS } from '../features/research/outsideReviews'
 import { researchDateOf } from '../features/signals/reportFreshness'
@@ -296,5 +297,52 @@ describe('事情变了、单独重算的公司', () => {
     expect(legn.headline).toContain('13.5 美元左右才够便宜')
     const report = readFileSync('public/' + EVENT_REPORT, 'utf8')
     for (const t of ['id="adr-LEGN"', legn.headline, String(gate)]) expect(report).toContain(t)
+  })
+})
+
+describe('港股第二批十六家，连同六家的 A 股和京东美股', () => {
+  const TWINS = [['hk:06690', 'cn:600690'], ['hk:02333', 'cn:601633'], ['hk:01772', 'cn:002460'], ['hk:00390', 'cn:601390'], ['hk:01186', 'cn:601186'], ['hk:01800', 'cn:601800']]
+  const gateOf = (s: (typeof hk2Rows)[number]) => { const [low, base] = priceStudy(s).values; return (base + 2 * low) / 3 }
+
+  it('公司页换成新结论、新情景和新报告，旧结论留档；没有一家到便宜价', () => {
+    const report = readFileSync('public/' + HK2_REPORT, 'utf8')
+    expect(hk2Rows.filter(s => s.key.startsWith('hk:'))).toHaveLength(16)
+    expect(hk2Rows).toHaveLength(16 + TWINS.length + 1)
+    for (const study of hk2Rows) {
+      const c = pages.get(study.key)!
+      const [low, base, high] = priceStudy(study).values
+      expect([c.headline, c.rating, c.auto], study.key).toEqual([study.headline, study.rating, false])
+      expect(c.researchReport, study.key).toBe(`${HK2_REPORT}#${study.key.replace(':', '-')}`)
+      expect(researchDateOf(c.marketRefresh?.originalAsOf ?? c.asOf), study.key).toEqual({ date: HK2_REVIEW_DATE, basis: 'research' })
+      expect(metric(c, '上轮评级存档'), study.key).toBe('观察')
+      expect(metric(c, '与原研究的差异'), study.key).toMatch(/^原/)
+      expect(applyHoldingReview(c), study.key).toBe(c)
+      const { price, priceDate } = c.marketRefresh!
+      if (priceDate === '2026-12-23') expect(price, study.key).toBeGreaterThan(gateOf(study))
+      expect(studyValuation({ ...c, marketRefresh: { ...c.marketRefresh!, priceDate: '2026-12-23' } }, study, '2026-12-25')!.value, study.key).toMatchObject({ low, base, high })
+      expect(study.sources.length, study.key).toBeGreaterThanOrEqual(3)
+      expect(study.sources.every(s => s.locator && s.asOf <= study.reviewedAt), study.key).toBe(true)
+      expect(report).toContain(`id="${study.key.replace(':', '-')}"`)
+      expect(report).toContain(study.headline)
+    }
+  })
+
+  it('标题、纪律里写的便宜价和情景算出来的一致', () => {
+    for (const study of hk2Rows) {
+      const said = [study.headline, study.discipline.add].map(t => /到 ([\d.]+) (?:港元|元|美元)(?:左右|附近)/.exec(t)?.[1])
+      if (study.rating === '等待证据') { expect(said, study.key).toEqual([undefined, undefined]); continue }
+      for (const n of said) expect(Math.abs(Number(n) / gateOf(study) - 1), `${study.key} ${n}`).toBeLessThan(0.02)
+    }
+  })
+
+  it('同一家公司两边共用一套盈利；港股按 1.17（万洲、联想按 7.84）换算，京东美股一份等于两股', () => {
+    const byKey = new Map(hk2Rows.map(s => [s.key, s]))
+    for (const [hk, cn] of TWINS) {
+      expect(byKey.get(hk)!.model.cases.map(c => c.driver), hk).toEqual(byKey.get(cn)!.model.cases.map(c => c.driver))
+      expect(priceStudy(byKey.get(hk)!), hk).toMatchObject({ fx: 1.17, currency: 'HKD' })
+    }
+    for (const key of ['hk:00288', 'hk:00992']) expect(priceStudy(byKey.get(key)!), key).toMatchObject({ fx: 7.84, currency: 'HKD' })
+    const jd = priceStudy(byKey.get('hk:09618')!).values
+    priceStudy(byKey.get('adr:JD')!).values.forEach((v, i) => expect(Math.abs(v / (jd[i] * 2 / 7.84) - 1)).toBeLessThan(0.01))
   })
 })

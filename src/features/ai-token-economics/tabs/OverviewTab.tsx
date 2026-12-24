@@ -7,6 +7,7 @@ import { GrowthLadder, pctSigned, times, yi, type LadderRow } from '../parts'
 import { TabLink } from '../nav'
 import type { AteTab } from '../tabIds'
 import DangerCheck from './DangerCheck'
+import PlainFold from '../../../components/PlainFold'
 import { TableWrap } from '../../../components/ui'
 
 type Dir = '上升' | '高增长' | '减速' | '持平' | '分化' | '下降' | '上涨'
@@ -31,7 +32,7 @@ function yearAgo(list: Array<{ date: string; valueB: number }>, date: string): {
 }
 
 /** 总览：四个问题的答案卡、各维度最新读数、产业链增速阶梯、危险组合核对 */
-export default function OverviewTab({ snapshot, history }: { snapshot: Snapshot; history: Snapshot[] }): JSX.Element {
+export default function OverviewTab({ snapshot, history, lead }: { snapshot: Snapshot; history: Snapshot[]; lead: string }): JSX.Element {
   const g12 = yearMultiple('Google', '每月处理 token（全部产品）')!
   const orLast = OPENROUTER.totals[OPENROUTER.totals.length - 1]
   const orYear = OPENROUTER.totals.find(r => r.week >= new Date(Date.parse(`${orLast.week}T00:00:00Z`) - 364 * 864e5).toISOString().slice(0, 10))!
@@ -116,8 +117,8 @@ export default function OverviewTab({ snapshot, history }: { snapshot: Snapshot;
 
   return (
     <>
-      <section className="ate-section" aria-labelledby="ate-ov">
-        <h2 id="ate-ov">四个问题的答案</h2>
+      <PlainFold id="ate-ov" className="ate-section" title="四个问题的答案" plain={`用量还在涨；${implied < 0 ? '单价在跌' : '单价没有再跌'}；云公司还在提速；两家头部 AI 公司走势不一样。`}>
+        <p className="ate-lead">{lead}</p>
         <div className="ate-answers">
           {answers.map(a => (
             <article className="ate-answer-card" key={a.id} aria-labelledby={`ans-${a.id}`}>
@@ -129,10 +130,9 @@ export default function OverviewTab({ snapshot, history }: { snapshot: Snapshot;
           ))}
         </div>
         <p className="ate-note">产业链含义：需求端与云端都很强，最先承压的是要用降价换份额的模型公司；它们的收入能否重新加速，决定云厂商的积压订单能否如期变成收入。中间层（推理平台、数据平台）收入在加速，但 Snowflake 的毛利率已被 AI 工作负载摊薄。据此对芯片、云、模型、应用各层与公司的研究评级见 <TabLink tab="invest">投资建议</TabLink>。</p>
-      </section>
+      </PlainFold>
 
-      <section className="ate-section" aria-labelledby="ate-signals">
-        <h2 id="ate-signals">各维度的最新读数</h2>
+      <PlainFold id="ate-signals" className="ate-section" title="各维度的最新读数" plain={`${signals.length} 项里，${signals.filter(s => s.dir === '上升' || s.dir === '高增长').length} 项在加快或快速增长，其余在放慢、下降或分化。`}>
         <TableWrap label="各维度最新读数" className="ate-table-wrap">
           <table className="ate-signal-table">
             <thead><tr><th>维度</th><th>最新</th><th>对比</th><th>方向</th></tr></thead>
@@ -147,13 +147,12 @@ export default function OverviewTab({ snapshot, history }: { snapshot: Snapshot;
           </table>
         </TableWrap>
         <p className="ate-note">点维度名进入对应页签。“方向”比较的是增速本身：上升 = 增速比之前高，减速 = 仍在增长但增速回落，分化 = 同一层的公司走势相反。</p>
-      </section>
+      </PlainFold>
 
-      <section className="ate-section" aria-labelledby="ate-chain">
-        <h2 id="ate-chain">沿着产业链看增速</h2>
+      <PlainFold id="ate-chain" className="ate-section" title="沿着产业链看增速" plain="用量和新公司一年涨好几倍；大云公司涨得慢一些，但盘子大得多。">
         <p>把每一层最新的增速放在一起：Token 量和新兴公司一年几倍到十几倍，越往产业链上游的大型云增速越低、但基数大得多。年度倍数会掩盖近期变化，所以实验室等行尾另写了近期走势；口径不同（同比、按时长折算、披露下限）的行只能看量级，不能排名。</p>
         <GrowthLadder title="各层最新增速" rows={ladder} note={<>同比 = 与一年前同期比；折年 = 两次披露之间的增长按时长折算成一年；下限 = 公司只说“超过”这个数。悬停一行看区间。</>} />
-      </section>
+      </PlainFold>
 
       <DangerCheck snapshot={snapshot} />
     </>

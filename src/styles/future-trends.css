@@ -85,3 +85,16 @@ section.ft-part { background: transparent; border-radius: 0; margin: 0; padding:
 .ft-metrics dd { margin: 2px 0 0; }
 .ft-metrics dd small { display: block; color: var(--text-secondary); font-size: 0.85rem; }
 .ft-reader-hero .plain-card { margin-top: 12px; }
+
+/* 研究筛出：手机上先露几家、每家只露一行，点开才看细节 */
+.ft-brief,.ft-unfold,.ft-list__more {display:none}
+.ft-more-filters .ft-sort {display:inline-flex;margin:8px 0 0}
+@media(max-width:767px){
+  .ft-brief {display:block;margin-top:4px;font-size:13px;color:var(--text-primary);font-variant-numeric:tabular-nums}
+  .ft-unfold {display:block;width:100%;min-height:var(--tap,44px);padding:0;border:0;background:none;color:var(--accent-ink);font:inherit;text-align:left;cursor:pointer}
+  .ft-table--fold tr {padding-bottom:4px}
+  .ft-table--fold tr:not(.is-open) td {display:none}
+  .ft-list:not(.is-all) .ft-table tbody tr:nth-child(n+7) {display:none}
+  .ft-list:not(.is-all) .ft-pagination {display:none}
+  .ft-list__more {display:block;width:100%;min-height:var(--tap,44px);margin:12px 0}
+}

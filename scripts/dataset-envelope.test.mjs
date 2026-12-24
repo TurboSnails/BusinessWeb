@@ -66,6 +66,19 @@ test('混合市场文件分别记录 CN / HK / US 数据日，不让全局最新
   // 整个市场都只有盘中价时才用它
   assert.equal(envelopeFor('dcf-prefill.json', { items: [cnRows[0]] }).asOf, '2026-12-24')
 
+  // 收盘后：行情快照里没有的少数几家由脚本自取当天收盘价，比快照早一天；其余公司不算没更新
+  const ahead = n => Array.from({ length: 40 }, (_, i) => ({ m: 'cn', c: String(600000 + i), pxDate: i < n ? '2026-12-24' : '2026-12-23', ...(i < n ? { pxSrc: 'live' } : {}) }))
+  const autoOf = rows => ({ items: Object.fromEntries(rows.map(r => [`cn:${r.c}`, [0, null, null, null, 1, 'CNY', r.pxDate, 0]])) })
+  for (const file of [envelopeFor('dcf-prefill.json', { items: ahead(3) }), envelopeFor('dcf-auto.json', autoOf(ahead(3)))]) {
+    assert.equal(file.asOf, '2026-12-23')
+    assert.equal(file.status, 'complete')
+  }
+  // 当天价已经占到一成以上，说明快照在更新：数据日跟上，剩下的才算没更新
+  for (const file of [envelopeFor('dcf-prefill.json', { items: ahead(30) }), envelopeFor('dcf-auto.json', autoOf(ahead(30)))]) {
+    assert.equal(file.asOf, '2026-12-24')
+    assert.equal(file.status, 'partial')
+  }
+
   const refs = envelopeFor('company-refs.json', { items: {
     'us:AAA': { q: { priceDate: '2026-12-03' } },
     'adr:BBB': { q: { priceDate: '2026-12-02' } },

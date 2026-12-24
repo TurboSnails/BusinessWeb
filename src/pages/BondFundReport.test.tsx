@@ -1,6 +1,6 @@
 import React from 'react'
 import { MemoryRouter } from 'react-router-dom'
-import { cleanup, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import BondFundReport, { BOND_REPORT_DATE } from './BondFundReport'
 import reportHtml from '../content/bond-fund-recommendation.html?raw'
@@ -17,6 +17,19 @@ describe('债基推荐报告存档页', () => {
     expect(links.length).toBeGreaterThanOrEqual(3)
     for (const h of document.querySelectorAll('article h2')) expect(h.id).toMatch(/^bond-report-sec-\d+$/)
     for (const a of links) expect(document.getElementById(a.getAttribute('href')!.slice(1))).not.toBeNull()
+  })
+
+  it('最上面先说结论和要做什么；原文分块收起，点开能看', () => {
+    render(<MemoryRouter><BondFundReport /></MemoryRouter>)
+    const card = screen.getByTestId('bond-plain').textContent ?? ''
+    expect(card).toContain('旧报告')
+    expect(card).toContain('别直接照着买')
+    const folds = [...document.querySelectorAll<HTMLDetailsElement>('details.bond-fold')]
+    expect(folds).toHaveLength(8)
+    expect(folds.every(d => !d.open)).toBe(true)
+    expect(folds[2]!.textContent).toContain('原报告列了 4 只短期债券基金')
+    fireEvent.click(folds[2]!.querySelector('summary')!)
+    expect(folds[2]!.open).toBe(true)
   })
 
   it('原文标题与文字一字不少（只补了 id）', () => {

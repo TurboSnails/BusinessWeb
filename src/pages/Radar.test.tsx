@@ -123,3 +123,46 @@ describe('机会雷达页：估值偏高得离谱的公司另列', () => {
     expect(screen.getByRole('button', { name: /价值回归/ }).textContent).toContain('0')
   })
 })
+
+describe('机会雷达页：最上面的结论与手机先露几家', () => {
+  it('读到数据后说清几家过检查、要做什么', async () => {
+    render(<MemoryRouter><Radar /></MemoryRouter>)
+    const card = await screen.findByTestId('radar-plain')
+    expect(card.textContent).toMatch(/现在有 \d+ 家公司过了检查/)
+    expect(card.textContent).toContain('不是买入建议')
+  })
+
+  it('按最新财报仔细看过的公司，写出新结论，并在上面数出还不够便宜的几家', async () => {
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+      const refs = { items: { 'cn:000001': { n: '稳价', r: '观察', w: { d: '2026-12-25', g: 18 }, q: { price: 30, priceDate: '2026-12-23', currency: 'CNY' } } } }
+      const body = url.includes('dcf-prefill') ? lib : url.includes('lynch.json') ? lynch : url.includes('company-refs') ? refs : null
+      return new Response(body ? JSON.stringify(body) : '', { status: body ? 200 : 404 })
+    }))
+    render(<MemoryRouter><Radar /></MemoryRouter>)
+    expect((await screen.findByRole('link', { name: '12 月 25 日新结论' })).closest('small')!.textContent).toContain('先不买，约 18 元才算便宜')
+    expect(screen.getByTestId('radar-plain').textContent).toContain('其中按最新财报仔细看过、还不够便宜的1 家')
+  })
+
+  it('读取中与读取失败时不给结论', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response('', { status: 404 })))
+    render(<MemoryRouter><Radar /></MemoryRouter>)
+    expect(screen.queryByTestId('radar-plain')).toBeNull()
+    expect(await screen.findByRole('alert')).toBeTruthy()
+    expect(screen.queryByTestId('radar-plain')).toBeNull()
+  })
+
+  it('手机上名单先露 3 家，「再看」后全部列出', async () => {
+    vi.stubGlobal('matchMedia', (q: string) => ({ matches: q.includes('max-width: 640px'), media: q, addEventListener: () => {}, removeEventListener: () => {} }))
+    const items = ['1', '2', '3', '4', '5'].map(i => item(`00001${i}`, `稳价${i}`, { px: 30 }))
+    const types = Object.fromEntries(items.map(x => [`cn:${x.c}`, lynch['cn:000001']]))
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+      const body = url.includes('dcf-prefill') ? { ...lib, items } : url.includes('lynch.json') ? types : null
+      return new Response(body ? JSON.stringify(body) : '', { status: body ? 200 : 404 })
+    }))
+    render(<MemoryRouter><Radar /></MemoryRouter>)
+    const list = await screen.findByRole('list', { name: '价值回归公司列表' })
+    expect(within(list).getAllByRole('heading', { level: 4 })).toHaveLength(3)
+    fireEvent.click(screen.getByRole('button', { name: '再看 2 家' }))
+    expect(within(list).getAllByRole('heading', { level: 4 })).toHaveLength(5)
+  })
+})

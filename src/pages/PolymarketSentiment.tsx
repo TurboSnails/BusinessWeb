@@ -1,11 +1,12 @@
 // Polymarket 预测市场：市场在押什么、概率怎么变过来的、原盘链接。
 // 数据：public/data/polymarket-sentiment.json（scripts/polymarket-sentiment.mjs，含每个合约的周度概率历史）
 import React, { useEffect, useState } from 'react'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, ChevronDown } from 'lucide-react'
+import PlainCard from '../components/PlainCard'
 import { LoadError, Page, PageDataFreshness, type DatasetFreshnessItem } from '../components/ui'
 import { PageTitle } from '../components/ui/PageTabs'
 import { parsePolymarketSentiment, type PolyEvent, type PolyMarket, type PolymarketSentiment } from '../features/polymarket/model'
-import { answerOf, cleanHistory, isSettled, monthChange, outcomeName, prob, pts, trendText, type Point } from '../features/polymarket/read'
+import { answerOf, cleanHistory, isSettled, monthChange, outcomeName, prob, pts, shortAnswer, trendText, type Point } from '../features/polymarket/read'
 import { datasetErrorText, isAbortError, loadDataset } from '../utils/dataJson'
 import '../styles/polymarket.css'
 
@@ -99,16 +100,19 @@ function Question({ ev, asOf }: { ev: PolyEvent; asOf: string }) {
   const trend = trendText(answer.market, asOf)
   return (
     <article className="pm-q">
-      <header className="pm-q__head">
-        <div>
-          <h3>{ev.labelZh ?? ev.title}</h3>
-          {ev.labelZh && <p className="pm-q__en" lang="en">{ev.title}</p>}
-        </div>
+      <details>
+      <summary className="summary-plain pm-q__head">
+        <h3>{ev.labelZh ?? ev.title}</h3>
+        <span className="pm-q__answer">{answer.text}</span>
+        <ChevronDown className="pm-q__icon" size={18} aria-hidden="true" />
+      </summary>
+      <div className="pm-q__body">
+      <div className="pm-q__source">
+        {ev.labelZh && <p className="pm-q__en" lang="en">{ev.title}</p>}
         <a className="pm-q__link" href={ev.url} target="_blank" rel="noopener noreferrer" aria-label={`在 Polymarket 查看：${ev.labelZh ?? ev.title}`}>
           Polymarket <ArrowUpRight size={14} aria-hidden="true" />
         </a>
-      </header>
-      <p className="pm-q__answer">{answer.text}</p>
+      </div>
       {answer.market && (
         <>
           {trend && <p className="pm-q__trend"><span>变化</span>{answer.name && ev.shape !== 'binary' ? `「${answer.name}」` : ''}{trend}</p>}
@@ -117,7 +121,23 @@ function Question({ ev, asOf }: { ev: PolyEvent; asOf: string }) {
       )}
       {ev.shape !== 'binary' && <Rows ev={ev} asOf={asOf} />}
       {ev.endDate && <p className="pm-q__end">结算日 {ev.endDate}</p>}
+      </div>
+      </details>
     </article>
+  )
+}
+
+/** 最上面的大白话：头一个还没定的问题做结论，再列几个。只换说法，不参与计算 */
+function Summary({ data }: { data: PolymarketSentiment }) {
+  const open = data.groups.map(g => g.events.filter(ev => !isSettled(ev)))
+  const [first, ...rest] = [...(open[0] ?? []).slice(0, 3), ...open.slice(1).flatMap(list => list.slice(0, 2))]
+  const total = open.reduce((n, list) => n + list.length, 0)
+  return (
+    <PlainCard testId="pm-plain"
+      title={first ? `${first.labelZh ?? first.title}：市场押「${shortAnswer(first)}」` : '眼下没有还没定的问题'}
+      action="不用做什么。这是别人下注的看法，会变，也会错，不能照着买卖。"
+      rows={rest.map(ev => ({ id: ev.slug, label: ev.labelZh ?? ev.title, word: shortAnswer(ev), tone: 'mid' as const }))}
+      note={total ? `还没定的问题一共 ${total} 个，下面点开看。` : undefined} />
   )
 }
 
@@ -149,7 +169,7 @@ export default function PolymarketSentimentPage(): JSX.Element {
         <h2>预测市场在押什么</h2>
         <p>
           Polymarket 上有人用真钱押注这些问题，价格就是市场认为的概率。
-          每张卡写明市场现在的答案、这个概率是怎么变过来的，点右上角去 Polymarket 看原盘。
+          点开一个问题，看它怎么变过来的，也能去 Polymarket 看原盘。
         </p>
       </header>
 
@@ -159,6 +179,7 @@ export default function PolymarketSentimentPage(): JSX.Element {
         const asOf = load.data.fetchedAt.slice(0, 10)
         return (
           <>
+            <Summary data={load.data} />
             <PageDataFreshness datasets={[{ label: '上次抓取', freshness: load.freshness }]} />
             {load.data.groups.map(g => {
               const open = g.events.filter(ev => !isSettled(ev))

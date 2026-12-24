@@ -5,6 +5,7 @@ import { useLocation } from 'react-router-dom'
 import { Callout, Card, LoadError, Page, PageDataFreshness, TableWrap } from '../components/ui'
 import InvestmentOutline from '../components/InvestmentOutline'
 import PlainCard, { type PlainRow } from '../components/PlainCard'
+import PlainFold, { openAround } from '../components/PlainFold'
 import More from '../features/short-term-theme/More'
 import { iceState, SCANS, STRATEGIES, type Reading, type StrategyResult, type StrategyText, type UiData } from '../features/short-term-theme/model'
 import MoodScore from '../features/short-term-theme/MoodScore'
@@ -46,10 +47,14 @@ function StrategyCard({ text, result, first = '分段', value = '扣成本收益
   )
 }
 
+const passed = (d: UiData | null): number => d?.strategies.filter(s => s.verdict === '通过').length ?? 0
+/** 收起时的一句：考出几种、过了几种 */
+const tried = (d: UiData | null): string => (!d?.strategies.length ? '还没有数据。'
+  : passed(d) ? `试了 ${d.strategies.length} 种，${passed(d)} 种通过。只看不买。` : `试了 ${d.strategies.length} 种，一种都没通过。只看不买。`)
+
 export function Conclusions({ ui }: { ui: UiData | null }): JSX.Element {
   return (
-    <section id="st-results" className="st-section" aria-labelledby="st-results-title">
-      <h2 id="st-results-title">结论：七条打法</h2>
+    <PlainFold id="st-results" className="st-section" title="结论：七条打法" plain={tried(ui)}>
       <p className="st-lead">{ui?.summary ?? '七条打法的回测还在算。下面先写明每条的做法，数字出来后填在同一张卡里。'}</p>
       {ui?.asOf && <p className="st-note">结果生成于 {ui.asOf}</p>}
       {!!ui?.answers.length && <dl className="st-answers">
@@ -61,14 +66,13 @@ export function Conclusions({ ui }: { ui: UiData | null }): JSX.Element {
           {STRATEGIES.map(s => <StrategyCard key={s.id} text={s} result={ui?.strategies.find(r => r.id === s.id)} />)}
         </div>
       </More>
-    </section>
+    </PlainFold>
   )
 }
 
 export function Scan({ ui }: { ui: UiData | null }): JSX.Element {
   return (
-    <section id="st-scan" className="st-section" aria-labelledby="st-scan-title">
-      <h2 id="st-scan-title">第二批：又测了三条</h2>
+    <PlainFold id="st-scan" className="st-section" title="第二批：又测了三条" plain={tried(ui)}>
       <p className="st-lead">{ui?.summary ?? '三条都还在算，数字出来后填在卡里。'}</p>
       {!!ui?.answers.length && <dl className="st-answers">
         {ui.answers.map(x => <div key={x.q}><dt>{x.q}</dt><dd>{x.a}</dd></div>)}
@@ -79,7 +83,7 @@ export function Scan({ ui }: { ui: UiData | null }): JSX.Element {
           {SCANS.map(s => <StrategyCard key={s.id} text={s} result={ui?.strategies.find(r => r.id === s.id)} first="跟谁比" {...(s.id === 'B' ? { value: '便宜了', count: '天数' } : {})} />)}
         </div>
       </More>
-    </section>
+    </PlainFold>
   )
 }
 
@@ -155,15 +159,27 @@ export function Today({ r }: { r: Reading }): JSX.Element {
 }
 
 /** 最上面的大白话：每条做法考没考过，只数已有的检验结论 */
-export function plainRows(ui: UiData | null, scan: UiData | null, mood: Reading['composite'] | undefined): PlainRow[] {
-  const passed = (d: UiData | null) => d?.strategies.filter(s => s.verdict === '通过').length ?? 0
+export function plainRows(ui: UiData | null, scan: UiData | null, mood: Reading['composite'] | undefined, failed = false): PlainRow[] {
   const row = (id: string, label: string, d: UiData | null): PlainRow =>
     ({ id, label, word: !d ? '还在算' : passed(d) ? `${passed(d)} 种能用` : '一种都没通过', tone: !d ? 'missing' : passed(d) ? 'good' : 'bad' })
   return [
-    { id: 'mood', label: '今天短线热不热', word: mood ? `${mood.score.toFixed(0)} 分，${mood.stage}（满分 100）` : '读取中', tone: mood ? 'mid' : 'missing' },
+    { id: 'mood', label: '今天短线热不热', word: mood ? `${mood.score.toFixed(0)} 分，${mood.stage}（满分 100）` : failed || mood === null ? '还没有数据' : '读取中', tone: mood ? 'mid' : 'missing' },
     row('first', `先试的 ${STRATEGIES.length} 种做法`, ui),
     row('second', `又试的 ${SCANS.length} 种做法`, scan),
   ]
+}
+
+/** 卡片的结论和要做什么，跟着两批检验结果走；没有任何做法通过时只能说「只看不买」 */
+export function plainConclusion(ui: UiData | null, scan: UiData | null): { title: string; action: string; tone: 'bad' | 'mid' | 'missing' } {
+  const n = passed(ui) + passed(scan)
+  if (n) return { title: `有 ${n} 种短线做法通过了检验`, action: '通过检验不等于会赚钱。这一页只看不买，先打开下面看清是哪几种。', tone: 'mid' }
+  if (!ui?.strategies.length || !scan?.strategies.length) return { title: '这些短线做法还没有完整结果', action: '只看不买，等结果出齐。', tone: 'missing' }
+  const habit = scan.strategies.some(s => s.id === 'B' && s.verdict === '只当下单习惯')
+  return {
+    title: '这些短线做法，过去都不比随便买强',
+    action: `只看不买，不用做短线。${habit ? '本来就想买的股票，等第二天开盘再买，过去平均便宜一点点。' : ''}`,
+    tone: 'bad',
+  }
 }
 
 export default function ShortTermTheme(): JSX.Element {
@@ -172,40 +188,42 @@ export default function ShortTermTheme(): JSX.Element {
   useEffect(() => {
     if (!/^#st-\w+$/.test(hash)) return
     const target = document.getElementById(hash.slice(1))
-    const fold = target?.closest('details')
-    if (fold) fold.open = true
+    openAround(target?.querySelector(':scope > details') ?? target)
     target?.scrollIntoView?.({ block: 'start' })
   }, [hash])
+  const card = plainConclusion(UI, SCAN_UI)
+  const r = result?.data
+  const moodPlain = r?.composite ? `${r.composite.score.toFixed(0)} 分，${r.composite.stage}。只说今天热不热，猜不了明天。`
+    : error || r ? '还没有数据。' : '读取中…'
+  const todayPlain = r ? `${r.asOf} 收盘：涨停 ${r.mood.limitUp} 只、跌停 ${r.mood.limitDown} 只。只看不买。`
+    : error ? '还没有数据。' : '读取中…'
   return (
     <Page className="st-page">
       <header className="st-head">
         <h1>短线情绪分与打法</h1>
         <p>追涨停、买龙头、做 T、缠论这些快进快出的做法，拿过去的数据考一遍，看哪些真的比「随便买」强。不是买卖建议。</p>
       </header>
-      <PlainCard testId="st-plain" tone="bad"
-        title="这些短线做法，过去都不比随便买强"
-        action="不用做短线。本来就想买的股票，等第二天开盘再买，过去平均便宜一点点。"
-        rows={plainRows(UI, SCAN_UI, result?.data.composite)}
+      <PlainCard testId="st-plain" tone={card.tone === 'missing' ? 'mid' : card.tone}
+        title={card.title}
+        action={card.action}
+        rows={plainRows(UI, SCAN_UI, r?.composite, !!error)}
         note="热不热只说今天，不能拿来猜明天。" />
       <InvestmentOutline label="短线题材目录" items={[{ id: 'st-mood', label: '情绪分' }, { id: 'st-results', label: '打法结论' }, { id: 'st-scan', label: '第二批' }, { id: 'st-today', label: '今天的读数' }, { id: 'st-method', label: '说明' }]} />
-      <section id="st-mood" className="st-section" aria-labelledby="st-mood-title">
-        <h2 id="st-mood-title">今天短线有多热</h2>
+      <div className="st-folds">
+      <PlainFold id="st-mood" className="st-section" title="今天短线有多热" plain={moodPlain} defaultOpen={!!error}>
         {error ? <LoadError detail={error} onRetry={retry} /> : result ? <MoodScore r={result.data} verdict={MOOD_UI} /> : <p className="st-pending hold-screen" role="status">读取中…</p>}
-      </section>
+      </PlainFold>
 
       <Conclusions ui={UI} />
 
       <Scan ui={SCAN_UI} />
 
-      <section id="st-today" className="st-section" aria-labelledby="st-today-title">
-        <h2 id="st-today-title">今天的读数</h2>
+      <PlainFold id="st-today" className="st-section" title="今天的读数" plain={todayPlain}>
         {result && <PageDataFreshness datasets={[{ label: '收盘数据', freshness: result.freshness }]} />}
         {error ? <LoadError detail={error} onRetry={retry} /> : result ? <Today r={result.data} /> : <p className="st-pending" role="status">读取中…</p>}
-      </section>
+      </PlainFold>
 
-      <section id="st-method" className="st-section" aria-labelledby="st-method-title">
-        <h2 id="st-method-title">说明</h2>
-        <More title="规则怎么定的，哪些测不了">
+      <PlainFold id="st-method" className="st-section" title="说明" plain="先定规则再看收益；当天追涨停这类没法测。">
         <h3>规则是怎么定的</h3>
         <ul className="st-list">
           <li>先把每条打法写成电脑能照做的规则，定稿之后才看买了会赚多少。定稿前只数过信号出现了几次，避免看着收益改规则。</li>
@@ -218,8 +236,8 @@ export default function ShortTermTheme(): JSX.Element {
         <p>短线说的「题材」是市场临时炒的概念，概念名单大多是事后整理出来的，拿它回测等于提前知道了答案。所以这里用行业分类代替。代价是跨行业的题材会被拆开，看起来像几个小热点甚至看不出来；同一行业里不相干的股票也会被算在一起。回测用申万二级行业（当时的分类），今天的读数用东方财富当前的行业分类，ST 和新股也按当前名称和站内记录近似判断。</p>
         <h3>日线测不了打板</h3>
         <p>每天只有开高低收四个价格，看不到什么时候封板、封单多大、中间开过几次板。所以当天追板、排队打板这类做法这里没有测，测的都是第二天开盘再买的版本。首板股票第二天常常高开，成本已经抬上去了。</p>
-        </More>
-      </section>
+      </PlainFold>
+      </div>
     </Page>
   )
 }

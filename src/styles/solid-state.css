@@ -22,6 +22,9 @@
 .solid-company summary { cursor: pointer; }
 .solid-company summary strong { font-size: 1.1rem; margin-right: 12px; }
 .solid-company summary span { font-size: .88rem; }
+.solid-fold { scroll-margin-top: 100px; }
+.solid-fold h3 { font-size: 1rem; margin: 0 0 6px; }
+.solid-fold p { margin: 10px 0; }
 .solid-meta a { display: inline-block; margin-right: 12px; }
 .solid-sources { padding-left: 20px; font-size: .88rem; }
 .solid-sources li { padding: 8px 0; scroll-margin-top: 100px; }

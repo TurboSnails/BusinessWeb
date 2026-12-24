@@ -1,11 +1,13 @@
-import { render, screen } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { render, screen, waitFor } from '@testing-library/react'
+import { MemoryRouter } from 'react-router-dom'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import moodUi from '../../docs/research/mood-composite-2026-12-23/ui.json'
 import ui from '../../docs/research/short-term-theme-2026-12-23/ui.json'
 import reading from '../../public/data/short-term-theme.json'
 import MoodScore, { itemValue } from '../features/short-term-theme/MoodScore'
 import { asMoodVerdict, asReading, asUiData, SCAN_IDS, SCANS, STRATEGIES } from '../features/short-term-theme/model'
-import { Conclusions, plainRows, Scan, Today } from './ShortTermTheme'
+import ShortTermTheme, { Conclusions, plainConclusion, plainRows, Scan, Today } from './ShortTermTheme'
+import { resetDataJsonCache } from '../utils/dataJson'
 
 describe('短线题材页', () => {
   it('顶部大白话跟着结果变：没结果写还在算，有通过的写几种能用，仓库里的结果是一种都没通过', () => {
@@ -76,5 +78,40 @@ describe('短线题材页', () => {
     rerender(<MoodScore r={{ ...r, composite: null }} verdict={null} />)
     expect(container.textContent).toBe('读数的天数还不够，算不出情绪分。')
     expect([itemValue('amtChg', -0.1117), itemValue('top', 4), itemValue('zt', 0.00584), itemValue('amt5', -6.45), itemValue('dt', null)]).toEqual(['−11.2%', '4 板', '0.58%', '−6.45%', '—'])
+  })
+})
+
+describe('短线题材页：收起后的结论', () => {
+  afterEach(() => { vi.unstubAllGlobals(); resetDataJsonCache() })
+  const page = () => render(<MemoryRouter><ShortTermTheme /></MemoryRouter>)
+  const plain = (id: string) => document.querySelector(`#${id} .pf-plain`)!.textContent
+
+  it('卡片结论跟着检验结果走，没通过时写明只看不买', () => {
+    expect(plainConclusion(null, null)).toMatchObject({ title: '这些短线做法还没有完整结果', tone: 'missing' })
+    const data = asUiData(ui)!
+    expect(plainConclusion(data, data)).toMatchObject({ title: '这些短线做法，过去都不比随便买强', action: '只看不买，不用做短线。' })
+    const one = { ...data, strategies: data.strategies.map((s, i) => i ? s : { ...s, verdict: '通过' }) }
+    expect(plainConclusion(one, data).title).toBe('有 1 种短线做法通过了检验')
+    expect(plainConclusion(one, data).action).toContain('只看不买')
+  })
+
+  it('有数据：五块都收着，每块一句写出结果', async () => {
+    resetDataJsonCache()
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify(reading), { status: 200 })))
+    page()
+    expect(plain('st-mood')).toBe('读取中…')
+    await waitFor(() => expect(plain('st-today')).toContain(`涨停 ${reading.mood.limitUp} 只、跌停 ${reading.mood.limitDown} 只。只看不买。`))
+    for (const id of ['st-mood', 'st-results', 'st-scan', 'st-today', 'st-method']) expect(document.querySelector<HTMLDetailsElement>(`#${id} > details`)!.open).toBe(false)
+    expect(plain('st-results')).toContain('一种都没通过。只看不买。')
+  })
+
+  it('读取失败：写还没有数据，重试按钮不藏起来', async () => {
+    resetDataJsonCache()
+    vi.stubGlobal('fetch', vi.fn(async () => new Response('', { status: 500 })))
+    page()
+    await waitFor(() => expect(plain('st-mood')).toBe('还没有数据。'), { timeout: 5000 })
+    expect(plain('st-today')).toBe('还没有数据。')
+    expect(screen.getByTestId('st-plain').textContent).toContain('还没有数据')
+    expect(document.querySelector<HTMLDetailsElement>('#st-mood > details')!.open).toBe(true)
   })
 })

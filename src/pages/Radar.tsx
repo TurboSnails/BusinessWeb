@@ -5,7 +5,10 @@ import { Link } from 'react-router-dom'
 import { Page, PageDataFreshness, TableWrap } from '../components/ui'
 import { PageTitle } from '../components/ui/PageTabs'
 import CandidateButton from '../components/CandidateButton'
+import PlainCard, { type PlainRow } from '../components/PlainCard'
 import SignalReview from '../components/SignalReview'
+import { NewerReview } from '../features/research/ReviewNotes'
+import { notCheap, useReviewedGates, type ReviewedGate } from '../features/research/reviewedGates'
 import { buildAutoDcf } from '../features/dcf/autoDcf'
 import type { PrefillItem, PrefillLibrary } from '../features/dcf/autofill'
 import { buildRadar, dcfHeldOut, RADAR_BOOK, RADAR_RULES, RADAR_VERSION, type Check, type Exclusion, type Lane, type RadarLynch, type RadarResult, type RadarRow, type SideGroup } from '../features/dcf/radar'
@@ -90,7 +93,9 @@ function ExcludedList({ list }: { list: Exclusion[] }): JSX.Element {
   )
 }
 
-function LaneTable({ lane, rows, inPool, toggle }: { lane: Lane; rows: RadarRow[]; inPool: (r: RadarRow) => boolean; toggle: (r: RadarRow) => void }): JSX.Element {
+type ReviewOf = (r: RadarRow) => ReviewedGate | undefined
+
+function LaneTable({ lane, rows, inPool, toggle, reviewOf }: { lane: Lane; rows: RadarRow[]; inPool: (r: RadarRow) => boolean; toggle: (r: RadarRow) => void; reviewOf: ReviewOf }): JSX.Element {
   return (
     <TableWrap label={`${LANE[lane].title}公司列表`} className="radar-table-wrap" stickyHeader>
       <table className={`radar-table radar-table--${lane}`}>
@@ -114,6 +119,7 @@ function LaneTable({ lane, rows, inPool, toggle }: { lane: Lane; rows: RadarRow[
                 <Link className="radar-company-name" to={companyHref(r.venue, r.item.c)}>{r.item.n}</Link>
                 <small className="radar-company-code">{r.item.c} · {MARKET_NAME[r.item.m]}</small>
                 <small className="radar-company-meta">{r.lynch.t}{r.item.ind ? ` · ${r.item.ind}` : ''} · <Dates r={r} /></small>
+                <NewerReview review={reviewOf(r)} after="" />
               </td>
               {lane === 'value' && r.dcf ? (
                 <>
@@ -192,10 +198,15 @@ function CheckLine({ c }: { c: Check }): JSX.Element {
   return <li><span className="radar-card__mark" aria-hidden="true">{mark}</span> <strong>{c.label}{pts}</strong>{c.pass === null ? '（数据不足）' : c.pass === false ? '（未通过）' : ''}：{c.detail}</li>
 }
 
-function LaneCards({ lane, rows, inPool, toggle }: { lane: Lane; rows: RadarRow[]; inPool: (r: RadarRow) => boolean; toggle: (r: RadarRow) => void }): JSX.Element {
+const FIRST_CARDS = 3
+
+function LaneCards({ lane, rows, inPool, toggle, reviewOf, first }: { lane: Lane; rows: RadarRow[]; inPool: (r: RadarRow) => boolean; toggle: (r: RadarRow) => void; reviewOf: ReviewOf; first?: number }): JSX.Element {
+  const [all, setAll] = useState(false)
+  const shown = all || !first ? rows : rows.slice(0, first)
   return (
+    <>
     <ol className="radar-cards" aria-label={`${LANE[lane].title}公司列表`}>
-      {rows.map((r, i) => {
+      {shown.map((r, i) => {
         // 关键标记：计分项与加减分里实际起作用的（通过且有分值）；必要条件在榜上一定都通过，收进「全部检查」
         const flags = [...r.checks, ...r.overlay].filter(c => c.pass === true && c.points !== 0)
         const all = [...r.gates, ...r.checks, ...r.overlay]
@@ -212,6 +223,7 @@ function LaneCards({ lane, rows, inPool, toggle }: { lane: Lane; rows: RadarRow[
               {r.item.c} · {MARKET_NAME[r.item.m]} · {r.lynch.t} · {LANE[lane].title}{r.item.ind ? ` · ${r.item.ind}` : ''}
               <span className="radar-card__score">得分 <b>{r.score}</b></span>
             </p>
+            <NewerReview review={reviewOf(r)} after="" />
             <CardMetrics r={r} />
             {flags.length > 0 && <div className="radar-signals radar-card__flags">{flags.map(c => <CheckChip key={c.id} c={c} />)}</div>}
             <details className="radar-card__checks">
@@ -223,6 +235,8 @@ function LaneCards({ lane, rows, inPool, toggle }: { lane: Lane; rows: RadarRow[
         )
       })}
     </ol>
+    {shown.length < rows.length && <button type="button" className="tool-btn radar-more" onClick={() => setAll(true)}>再看 {rows.length - shown.length} 家</button>}
+    </>
   )
 }
 
@@ -313,6 +327,9 @@ export default function Radar(): JSX.Element {
   // 按证券身份判断：同一只美股无论存成 us / ndx / adr 都算已在池中（candMarket 只决定新加入时记哪个分组）
   const inPool = (r: RadarRow) => hasCandidate(cand.items, candMarket(r), r.item.c)
   const total = (m: MarketFilter) => (result ? [...result.value, ...result.growth].filter(r => !dcfHeldOut(r) && (m === 'all' || r.item.m === m)).length : 0)
+  // 名单是电脑按规则筛的；其中有些公司已经按最新财报仔细看过，结论写在公司名下面
+  const reviewed = useReviewedGates()
+  const reviewOf: ReviewOf = r => reviewed?.find(g => g.code === r.item.c && (['us', 'ndx', 'adr'].includes(g.market) ? 'us' : g.market) === r.item.m)
   const failed = lib === 'error' || lynch === 'error'
 
   return (
@@ -322,8 +339,25 @@ export default function Radar(): JSX.Element {
         { label: 'DCF 预填库价格', freshness: fresh.lib.freshness, error: fresh.lib.error },
         { label: '林奇分类 PE', freshness: fresh.lynch.freshness, error: fresh.lynch.error },
       ]} /></div>
+      {result && (() => {
+        const value = shortlist(result.value).length, growth = shortlist(result.growth).length
+        const pricey = [...shortlist(result.value), ...shortlist(result.growth)].filter(r => { const g = reviewOf(r); return !!g && notCheap(g) }).length
+        const all = total('all')
+        // 大盘这一行只照抄周报里的状态
+        const weak = latest ? ([['A股', 'csi300'], ['恒指', 'hsi'], ['恒生科技', 'hstech']] as const).filter(([, k]) => latest.markets[k]?.legacyState === '趋势防守').map(([n]) => n) : []
+        const rows: PlainRow[] = [
+          { id: 'value', label: '好公司跌便宜了（价值回归）', word: `${value} 家`, tone: 'mid' },
+          { id: 'growth', label: '长得快、价不贵（快速增长）', word: `${growth} 家`, tone: 'mid' },
+          ...(pricey ? [{ id: 'pricey', label: '其中按最新财报仔细看过、还不够便宜的', word: `${pricey} 家`, tone: 'bad' as const }] : []),
+          ...(latest ? [{ id: 'cycle', label: `大盘（${latest.weekEnding} 周报）`, word: weak.length ? `${weak.join('、')}偏弱` : '没有提示偏弱', tone: weak.length ? 'bad' as const : 'mid' as const }] : []),
+        ]
+        return (
+          <PlainCard testId="radar-plain" title={all ? `${market === 'all' ? '' : `${MARKET_NAME[market]}里`}现在有 ${all} 家公司过了检查` : '现在没有公司过检查'}
+            action={`这是研究线索，不是买入建议。点公司名看依据，再自己决定。${weak.length ? '偏弱的市场，便宜也要分批买、留足现金。' : ''}`} rows={rows} />
+        )
+      })()}
+
       <section className="radar-intro">
-        <p className="radar-summary">先分类，再按公司类型找价值回归与快速增长的线索。这是研究线索，不是买入建议。</p>
         <details className="radar-method">
           <summary className="summary-plain">方法与范围</summary>
           <h2>先分类，再按类型找机会</h2>
@@ -336,14 +370,14 @@ export default function Radar(): JSX.Element {
             范围是沪深300、恒指、恒生科技、纳指100及研究公司。每条检查都写明依据，缺数据就排除并写明原因，不补数。这是研究线索，不是买入建议；能力圈因人而异，书和本站都没有统一的行业清单，雷达不评，请自己判断看不看得懂。
             {lib && lib !== 'error' && ` 预填库更新于 ${lib.generatedAt.slice(0, 10)}；分类与增速来自林奇分类数据。`}
           </p>
+          {cycle === undefined && <p className="radar-cycle hold-height" style={hold(119, 68)}>正在读取市场环境…</p>}
+          {latest && (
+            <p className="radar-cycle">
+              市场环境（牛熊周期周报 {latest.weekEnding}）：A股 {latest.markets.csi300?.legacyState ?? '—'} · 恒指 {latest.markets.hsi?.legacyState ?? '—'} · 恒生科技 {latest.markets.hstech?.legacyState ?? '—'}。
+              {Object.values(latest.markets).some(m => m.legacyState === '趋势防守') ? '处于趋势防守的市场，即使个股便宜也宜分批、留足现金。' : ''}
+            </p>
+          )}
         </details>
-        {cycle === undefined && <p className="radar-cycle hold-height" style={hold(119, 68)}>正在读取市场环境…</p>}
-        {latest && (
-          <p className="radar-cycle">
-            市场环境（牛熊周期周报 {latest.weekEnding}）：A股 {latest.markets.csi300?.legacyState ?? '—'} · 恒指 {latest.markets.hsi?.legacyState ?? '—'} · 恒生科技 {latest.markets.hstech?.legacyState ?? '—'}。
-            {Object.values(latest.markets).some(m => m.legacyState === '趋势防守') ? '处于趋势防守的市场，即使个股便宜也宜分批、留足现金。' : ''}
-          </p>
-        )}
       </section>
 
       <div className="ui-cluster radar-filters" role="group" aria-label="市场">
@@ -375,12 +409,12 @@ export default function Radar(): JSX.Element {
                 <LaneIntro lane={lane} />
               </details>
             ) : <LaneIntro lane={lane} />}
-            {rows.length === 0 ? <p>当前没有符合条件的公司。</p> : (narrow ? <LaneCards lane={lane} rows={rows} inPool={inPool} toggle={r => cand.toggle(candMarket(r), r.item.c)} /> : <LaneTable lane={lane} rows={rows} inPool={inPool} toggle={r => cand.toggle(candMarket(r), r.item.c)} />)}
+            {rows.length === 0 ? <p>当前没有符合条件的公司。</p> : (narrow ? <LaneCards key={`${lane}-${market}`} first={FIRST_CARDS} lane={lane} rows={rows} inPool={inPool} reviewOf={reviewOf} toggle={r => cand.toggle(candMarket(r), r.item.c)} /> : <LaneTable lane={lane} rows={rows} inPool={inPool} reviewOf={reviewOf} toggle={r => cand.toggle(candMarket(r), r.item.c)} />)}
             {held.length > 0 && (
               <details className="radar-side">
                 <summary>这个估值可能算高了，先不当便宜（{held.length} 家）</summary>
                 <p className="radar-muted">自动算出的合理价比现价高出一倍以上，多半是算偏了，所以不放进上面的名单。</p>
-                {narrow ? <LaneCards lane={lane} rows={held} inPool={inPool} toggle={r => cand.toggle(candMarket(r), r.item.c)} /> : <LaneTable lane={lane} rows={held} inPool={inPool} toggle={r => cand.toggle(candMarket(r), r.item.c)} />}
+                {narrow ? <LaneCards lane={lane} rows={held} inPool={inPool} reviewOf={reviewOf} toggle={r => cand.toggle(candMarket(r), r.item.c)} /> : <LaneTable lane={lane} rows={held} inPool={inPool} reviewOf={reviewOf} toggle={r => cand.toggle(candMarket(r), r.item.c)} />}
               </details>
             )}
             {excluded.length > 0 && (
@@ -405,12 +439,15 @@ export default function Radar(): JSX.Element {
         </p>
       </details>
 
-      <p className="radar-muted radar-foot">
+      <details className="radar-side radar-foot">
+        <summary>这些数字是怎么算的</summary>
+        <p className="radar-muted">
         规则：自动 DCF 采用近 3 年平均自由现金流、营收增速（上限 15%）、CAPM 折现率与三阶段模型，买入参考价按可信度在合理价上留 20%（高）/ 30%（中）安全边际；
         “比自己过去便宜”指自由现金流收益率高于近 5 年 {RADAR_RULES.historyPct}% 以上的月份（财报按约 4 个月后公开对齐）。
         快速增长门槛与站内林奇分类一致：有效增速（近一年与两年年化取低）≥{RADAR_RULES.fastGrowth}%、营收增速 ≥{RADAR_RULES.fastRevenue}%；增速超过 {RADAR_RULES.extrapolateCap}% 按 {RADAR_RULES.extrapolateCap}% 计算价格条件，超过 {RADAR_RULES.lowBase}% 标为低基数待核。
         PE 与增速口径不一定同期：PE 为行情日期，多数增速沿用原研究、核验日期缺失，已在每行注明；增速按新财报重算过的公司在同分时排前。金融业不进快速增长线，也没有自动 DCF。
-      </p>
+        </p>
+      </details>
 
       <SignalReview />
     </Page>

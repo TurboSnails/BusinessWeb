@@ -16,6 +16,7 @@ describe('SignalReview', () => {
     respond({ [y]: { schemaVersion: 1, snapshots: { [`${y}-10-20`]: {} } } })
     render(<SignalReview />)
     expect(await screen.findByText(new RegExp(`台账从 ${y}-10-20 开始记录，目前 1 期`))).toBeTruthy()
+    expect(document.querySelector('.pf-plain')?.textContent).toContain(`记录时间还太短，看不出有没有用，${y}-11-17 之后才有第一次结果`)
   })
 
   it('满 28 天后按市场列出各信号组表现', async () => {
@@ -38,5 +39,24 @@ describe('SignalReview', () => {
     await screen.findByText(/台账从/)
     const urls = (fetch as unknown as { mock: { calls: [string][] } }).mock.calls.map(c => c[0])
     expect(urls).toEqual([expect.stringContaining(`signal-ledger-${LEDGER_FIRST_YEAR}.json`)])
+  })
+
+  it('收起时一句话说出雷达挑中的公司比同市场好还是差', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date(`${LEDGER_FIRST_YEAR + 1}-03-01T00:00:00Z`))
+    const y = new Date().getFullYear()
+    const rows = (up: number) => Object.fromEntries(Array.from({ length: 10 }, (_, i) => [`cn:A${i}`, [i < 5 ? up : 100, 0, null, null, null, i < 5 ? 1 : -1]]))
+    respond({ [String(y)]: { schemaVersion: 1, snapshots: { [`${y}-01-10`]: rows(100), [`${y}-02-20`]: rows(110) } } })
+    render(<SignalReview />)
+    await screen.findByRole('heading', { name: '信号复盘：这些信号事后有没有用' })
+    expect(document.querySelector('.pf-plain')?.textContent).toBe('暂时看着有点用。只记了 41 天：雷达挑中的公司比同市场平均，A股好 5.0%。')
+    expect(document.querySelector('details')?.open).toBe(false)
+  })
+
+  it('读取失败时只提示读不到，不给结论', async () => {
+    respond({})
+    render(<SignalReview />)
+    expect(await screen.findByText('信号台账暂时无法加载。')).toBeTruthy()
+    expect(document.querySelector('.pf-plain')).toBeNull()
   })
 })

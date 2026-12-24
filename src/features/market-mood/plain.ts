@@ -12,7 +12,7 @@ export function amountChange(now: number | null, prev: number | null): string {
 }
 
 export const riseFall = (up: number | null, down: number | null): string =>
-  up === null || down === null ? '涨跌家数今天没取到' : `${up} 家涨、${down} 家跌`
+  up === null || down === null ? '涨跌家数当天没取到' : `${up} 家涨、${down} 家跌`
 
 export function moodRows({ up, down, zt, dt, amount, change }: {
   up: number | null; down: number | null; zt: number; dt: number; amount: number | null; change: string
@@ -20,7 +20,7 @@ export function moodRows({ up, down, zt, dt, amount, change }: {
   return [
     { id: 'breadth', label: '股票涨跌', word: riseFall(up, down), tone: up === null || down === null ? 'missing' : 'mid' },
     { id: 'limit', label: '涨停和跌停', word: `${zt} 家涨停、${dt} 家跌停`, tone: 'mid' },
-    { id: 'amount', label: '买卖的钱', word: amount === null ? '今天没取到' : `${money(amount)}${change && `，${change}`}`, tone: amount === null ? 'missing' : 'mid' },
+    { id: 'amount', label: '买卖的钱', word: amount === null ? '当天没取到' : `${money(amount)}${change && `，${change}`}`, tone: amount === null ? 'missing' : 'mid' },
   ]
 }
 

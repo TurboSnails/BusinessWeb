@@ -4,9 +4,11 @@ import FutureTrends from './FutureTrends'
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom'
 import FutureTrendsPool from './FutureTrendsPool'
 import { POOL } from '../data/futureTrendsPool'
+import { CORE } from '../data/futureTrendsCore'
 import { RESEARCH_BY_KEY } from '../data/futureTrendsResearch'
 import { poolBucket } from '../data/futureTrendsPresentation'
 import { TRENDS } from '../data/futureTrends'
+import * as gates from '../features/research/reviewedGates'
 
 // 每日行情刷新会改海外入围公司的现价与情景赔率，「满足情景门槛」的海外家数随之在 0～7 之间变化（11-12 前为 0 家）。
 // 23 家海外入围公司的行情与赔率字段固定为测试最后修改时（2026-11-20 行情刷新后）的数据，其余字段与其他公司仍用真实数据。
@@ -64,7 +66,7 @@ describe('主题研究（原未来趋势）', () => {
       fireEvent.click(screen.getByRole('tab', { name: tab }))
       // 表格外壳（TableWrap）也是 region，这里只看页面板块 section
       const sections = screen.getAllByRole('region').filter(r => r.tagName === 'SECTION')
-      expect(sections[sections.length - 1].getAttribute('aria-labelledby'), tab).toMatch(/-us-picks$/)
+      expect(sections[sections.length - 1].getAttribute('aria-labelledby'), tab).toMatch(/-us-picks-title$/)
       expect(screen.getByRole('heading', { name: new RegExp(`^${title}海外公司研究`) })).toBeTruthy()
     }
   })
@@ -82,6 +84,46 @@ describe('主题研究（原未来趋势）', () => {
     expect(screen.getByRole('button', { name: /^满足情景门槛/ }).textContent).toBe(`满足情景门槛${count}`)
     fireEvent.click(screen.getByRole('button', { name: /^其余入围公司/ }))
     expect(screen.getByRole('table').querySelectorAll('tbody tr').length).toBeGreaterThan(0)
+  })
+
+  it('研究筛出顶部先说几家过关；每家理由点开再看，超过 6 家可「再看」；读取中不给结论', () => {
+    const view = render(<MemoryRouter initialEntries={['/candidates?tab=research&view=4']}><FutureTrendsPool loading /></MemoryRouter>)
+    expect(screen.queryByTestId('ft-plain')).toBeNull()
+    view.unmount()
+    render(<MemoryRouter initialEntries={['/candidates?tab=research&view=4']}><FutureTrendsPool /></MemoryRouter>)
+    expect(screen.getByTestId('ft-plain').textContent).toMatch(/现在有 \d+ 家公司过了价格测算这一关/)
+    const unfold = screen.getAllByRole('button', { name: /^看理由和隐忧/ })[0]
+    fireEvent.click(unfold)
+    expect(unfold.getAttribute('aria-expanded')).toBe('true')
+    expect(unfold.closest('tr')!.classList.contains('is-open')).toBe(true)
+    fireEvent.click(screen.getByRole('button', { name: '再看 14 家' }))
+    expect(document.querySelector('.ft-list')!.classList.contains('is-all')).toBe(true)
+  })
+
+  it('研究筛出：旧研究过关、后来按新财报重看还不够便宜的，不算过关，并写出新结论', () => {
+    const page = () => render(<MemoryRouter initialEntries={['/candidates?tab=research']}><FutureTrendsPool /></MemoryRouter>)
+    const passed = () => Number(/现在有 (\d+) 家/.exec(screen.getByTestId('ft-plain').textContent!)![1])
+    const view = page()
+    const before = passed()
+    view.unmount()
+    // 行情每天在变，过关名单也会变：挑当天排在过关名单里的一家
+    const picked = POOL.map(e => RESEARCH_BY_KEY.get(e.key)!).find(r => r && poolBucket(r) === 'buy' && gates.refKeysOf(r.code).length)!
+    const [market, code] = gates.refKeysOf(picked.code)[0].split(':')
+    const fresh = { key: `${market}:${code}`, market, code, name: picked.name, rating: '条件关注', date: '2026-12-24', gate: 90, price: 100, priceDate: '2026-12-23', currency: 'CNY', gap: 0.1 }
+    const spy = vi.spyOn(gates, 'useReviewedGates').mockReturnValue([fresh])
+    const next = page()
+    expect(passed()).toBe(before - 1)
+    expect(screen.getByTestId('ft-plain').textContent).toContain('以前过关、按新财报重看后不够便宜的1 家')
+    expect(screen.queryByRole('link', { name: '12 月 24 日新结论' })).toBeNull()
+    fireEvent.change(screen.getByRole('searchbox'), { target: { value: picked.name } })
+    fireEvent.click(screen.getByRole('button', { name: /^其余入围公司/ }))
+    expect(screen.getByRole('link', { name: '12 月 24 日新结论' }).closest('small')!.textContent).toContain('先不买，约 90 元才算便宜')
+    next.unmount()
+    // 新结论也说到价了：照旧算过关
+    spy.mockReturnValue([{ ...fresh, price: 80, gap: -0.125 }])
+    page()
+    expect(passed()).toBe(before)
+    spy.mockRestore()
   })
 
   it('候选池已独立成页：页签里不再有候选池，旧链接 ?tab=pool 带着筛选跳到 /candidates', () => {
@@ -182,7 +224,7 @@ describe('固态电池专题', () => {
     expect(screen.getByRole('heading', { name: /三情景与赔率/ })).toBeTruthy()
     expect(screen.getByText('本报告仅供研究参考，不构成个人投资建议。')).toBeTruthy()
     fireEvent.click(screen.getByRole('tab', { name: '新能源' }))
-    expect(screen.queryByRole('heading', { name: '固态电池', level: 2 })).toBeNull()
+    expect(screen.queryByText('本报告仅供研究参考，不构成个人投资建议。')).toBeNull()
     fireEvent.click(screen.getByRole('tab', { name: '固态电池' }))
     expect(screen.getByRole('heading', { name: '固态电池' })).toBeTruthy()
   })
@@ -198,5 +240,53 @@ describe('固态电池专题', () => {
     fireEvent.change(screen.getByRole('combobox', { name: '产业环节' }), { target: { value: '电芯制造' } })
     expect(screen.getByRole('status').textContent).toMatch(/^显示 0 \/ /)
     expect(screen.getByText(/未找到匹配公司/)).toBeTruthy()
+  })
+})
+
+describe('主题研究：先说结论，其余收起', () => {
+  const open = (url: string) => render(<MemoryRouter initialEntries={[url]}><FutureTrends /></MemoryRouter>)
+  const folds = () => [...document.querySelectorAll<HTMLDetailsElement>('details.pf-fold')]
+
+  it('核心页签写明不是买入信号，名单来历默认收着', () => {
+    open('/future-trends')
+    const card = screen.getByTestId('ft-core-plain').textContent
+    expect(card).toContain('先跟踪 6 家，备选 2 家')
+    expect(card).toContain('不是买入信号')
+    expect(folds().map(d => d.open)).toEqual([false])
+    fireEvent.click(folds()[0].querySelector('summary')!)
+    expect(folds()[0].open).toBe(true)
+  })
+
+  it('核心页签：后来按新财报重看过的写出新结论，旧的「2 倍」不再算数', () => {
+    const view = open('/future-trends')
+    const twice = () => /能涨的够能跌的 2 倍(\d+ 家|没有)/.exec(screen.getByTestId('ft-core-plain').textContent!)![1]
+    const before = parseInt(twice()) || 0
+    view.unmount()
+    const r = CORE.map(x => x.research).find(x => (x.ratio ?? 0) >= 2 && gates.refKeysOf(x.code).length)
+    if (!r) return // 当天的旧估价里没有一家到 2 倍，就没有要改口的
+    const [market, code] = gates.refKeysOf(r.code)[0].split(':')
+    const spy = vi.spyOn(gates, 'useReviewedGates').mockReturnValue([{ key: `${market}:${code}`, market, code, name: r.name, rating: '条件关注', date: '2026-12-24', gate: 90, price: 100, priceDate: '2026-12-23', currency: 'CNY', gap: 0.1 }])
+    open('/future-trends')
+    expect(parseInt(twice()) || 0).toBe(before - 1)
+    expect(screen.getByTestId('ft-core-plain').textContent).toContain('后来按最新财报重看过的1 家，以新结论为准')
+    expect(screen.getByRole('link', { name: '12 月 24 日新结论' }).closest('small')!.textContent).toContain('先不买')
+    spy.mockRestore()
+  })
+
+  it('赛道页签：结论写环节和公司数，每个环节收着且原锚点还在', () => {
+    open('/future-trends?tab=ai')
+    const ai = TRENDS.find(t => t.id === 'ai')!
+    expect(screen.getByTestId('ft-trend-plain').textContent).toContain(`这个赛道分 ${ai.chain.length} 个环节`)
+    expect(folds().every(d => !d.open)).toBe(true)
+    for (const id of ['ai-chain-0', 'ai-picks', 'ai-us-picks']) expect(document.querySelector(`#${id} > details.pf-fold`), id).toBeTruthy()
+  })
+
+  it('固态电池：先写还不到买的时候，各节收着且目录锚点对得上', () => {
+    open('/future-trends?tab=solid-state')
+    expect(screen.getByTestId('solid-plain').textContent).toContain('还不到买的时候')
+    expect(folds().every(d => !d.open)).toBe(true)
+    for (const a of within(screen.getByRole('navigation', { name: '固态电池专题索引' })).getAllByRole('link')) {
+      expect(document.querySelector(`${a.getAttribute('href')} > details.pf-fold`), a.textContent!).toBeTruthy()
+    }
   })
 })

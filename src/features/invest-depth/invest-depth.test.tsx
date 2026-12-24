@@ -135,7 +135,7 @@ describe('AI Token：分组页签', () => {
 })
 
 describe('AI Token：首屏顺序', () => {
-  it('维度导航在长说明之前；非总览时摘要折叠，提示仍可见，总览则直接展开', () => {
+  it('维度导航在长说明之前；非总览时摘要折叠，提示仍可见，总览换成大白话卡片', () => {
     const { container, unmount } = at('/invest/ai-token-economics?tab=middle&seg=data', <AiTokenEconomics />)
     const tabs = container.querySelector('.gtabs')!
     const intro = container.querySelector('.ate-intro')!
@@ -147,7 +147,7 @@ describe('AI Token：首屏顺序', () => {
     unmount()
     const again = at('/invest/ai-token-economics', <AiTokenEconomics />)
     expect(again.container.querySelector('.ate-intro__more')).toBeNull()
-    expect(again.container.querySelector('.ate-intro > .ate-lead')).toBeTruthy()
+    expect(again.container.querySelector('.ate-intro [data-testid="ate-plain"]')).toBeTruthy()
   })
 })
 

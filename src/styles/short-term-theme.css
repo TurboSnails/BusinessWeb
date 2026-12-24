@@ -4,8 +4,9 @@
 .st-head p, .st-lead, .st-section p { line-height: 1.7; }
 .st-head p, .st-note, .st-pending, .st-code { color: var(--text-secondary); }
 .st-note, .st-code { font-size: 0.82rem; }
-.st-section { display: flex; flex-direction: column; gap: 14px; scroll-margin-top: 120px; }
-.st-section h2, .st-section h3, .st-section p { margin: 0; }
+.st-section { scroll-margin-top: 120px; }
+.st-section .pf-body { display: flex; flex-direction: column; gap: 14px; }
+.st-section h3, .st-section p { margin: 0; }
 .st-up { color: var(--up-ink); }
 .st-down { color: var(--down-ink); }
 .st-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: 14px; }

@@ -52,8 +52,7 @@ export function Picker(): JSX.Element {
   }, [pick])
   const a = pick.phase ? PHASE_ANSWER[pick.phase] : null
   return (
-    <section className="bo-section bo-picker" aria-labelledby="bo-picker-title" data-testid="bo-picker">
-      <h2 id="bo-picker-title" className="bo-h2">先问你两个问题</h2>
+    <>
       <p className="bo-p">不用懂期权也能答。选完下面会告诉你：原作者在这种情况下会怎么做，以及我们复算后想提醒你的一件事。</p>
 
       <fieldset className="bo-q">
@@ -98,7 +97,7 @@ export function Picker(): JSX.Element {
           <button type="button" className="bo-textbtn" onClick={() => setPick({ phase: null, size: null })}>重新选</button>
         )}
       </div>
-    </section>
+    </>
   )
 }
 

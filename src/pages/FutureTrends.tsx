@@ -20,6 +20,8 @@ import { NewerReview } from '../features/research/ReviewNotes'
 import { findReviewed, useReviewedGates } from '../features/research/reviewedGates'
 import { NOTE_OVERRIDE_CODES, NOTE_OVERRIDES_ASOF, SECTOR_PICKS, SECTOR_PICKS_ASOF, US_PICKS, US_PICKS_ASOF } from '../data/futureTrendsSectorPicks'
 import { Page, TableWrap } from '../components/ui'
+import PlainCard from '../components/PlainCard'
+import PlainFold from '../components/PlainFold'
 import { CORE_ID, SOLID_ID, TREND_TABS } from './FutureTrends.data'
 
 /** 12 个入口按产业方向分组：核心是总览；页签 id 即 ?tab= 的值，不随分组改变 */
@@ -86,8 +88,8 @@ function noteOddsCell(p: AiPick): JSX.Element {
 function PicksSection({ id, title, intro, picks, levels, rules, footer }: PicksSectionProps): JSX.Element {
   const levelOf = new Map(levels.map(l => [l.code, l]))
   const reviewed = useReviewedGates()
-  return <section className="ui-card ftx-card" aria-labelledby={id}>
-    <h2 id={id} className="ftx-card__title">{title}</h2>
+  const noted = picks.filter(fromNote).length
+  return <PlainFold id={id} title={title} plain={`列了 ${picks.length} 家公司，${noted ? `其中 ${noted} 家有评级` : '都还没评级'}。不是买入推荐。`}>
     <p className="ftx-text">{intro}</p>
     <TableWrap label={title} stickyFirst><table className="ui-table ftx-table">
       <thead><tr>{['公司', '报价', '评级', '往上空间是往下的几倍', '好在哪', '最怕什么'].map(t => <th key={t} scope="col">{t}</th>)}</tr></thead>
@@ -105,7 +107,7 @@ function PicksSection({ id, title, intro, picks, levels, rules, footer }: PicksS
     </table></TableWrap>
     {rules.length > 0 && <div className="ftx-split ftx-note"><Bullets title="仓位与风险规则" items={rules} /></div>}
     <p className="ftx-muted ftx-small">{footer}</p>
-  </section>
+  </PlainFold>
 }
 
 function AiPicks(): JSX.Element {
@@ -165,39 +167,45 @@ export default function FutureTrends(): JSX.Element {
       <GroupedPageTabs label="主题研究赛道" value={id} onChange={setId} items={GROUPED_TABS} />
       <PageDataFreshness checkedAt={RESEARCH_INDEX.map(r => r.priceCheckedAt).filter(Boolean).sort().at(-1)} dataLabel="行情日期" dataDates={RESEARCH_INDEX.map(r => r.priceDate)} researchAsOf={RESEARCH_ASOF} note="候选研究池汇总；不同公司行情日期可能不同。" />
       <div>
-        {id !== CORE_ID && id !== SOLID_ID && <p role="note" className="ftx-note">产业目录基于 {FUTURE_TRENDS_ASOF} 的名单，业务说明与来源更新于 {CATALOG_UPDATED_AT}。一手报告链接到发行人原件，页码按 PDF 文件计。核对资料供进一步阅读，已查阅的原件仅支持其中披露的事项。点击公司名查看研究，或前往<Link to="/candidates?tab=research">候选池</Link>。</p>}
 
         {id === SOLID_ID ? <><RelatedLinks links={relatedForTrend(id)} /><FutureTrendsSolidState /></> : id === CORE_ID ? <FutureTrendsCore /> : (<>
-        <p className="ftx-note">十个赛道 · {coverage.segments} 个细分环节 · {coverage.companies} 个公司或主体 · {coverage.entries} 条业务关联（跨环节可重复）</p>
-        <section className="ui-card ftx-card" aria-labelledby="trend-name">
-          <h2 id="trend-name" className="ftx-trend-title">{trend.name}</h2>
-          <p className="ftx-lead">{trend.oneLine}</p>
+        <PlainCard testId="ft-trend-plain"
+          title={`这个赛道分 ${trend.chain.length} 个环节，列了 ${selectedCoverage.companies} 家公司`}
+          action="只是产业名单，不是买入信号。先点开你关心的那个环节看。"
+          rows={[
+            { id: 'stage', label: '现在到哪一步', word: trend.stage, tone: 'mid' },
+            { id: 'asof', label: '名单是哪天整理的', word: FUTURE_TRENDS_ASOF, tone: 'mid' },
+          ]} />
+
+        <PlainFold id={`${trend.id}-about`} title={trend.name} plain={trend.oneLine}>
+          <p role="note" className="ftx-note">产业目录基于 {FUTURE_TRENDS_ASOF} 的名单，业务说明与来源更新于 {CATALOG_UPDATED_AT}。一手报告链接到发行人原件，页码按 PDF 文件计。核对资料供进一步阅读，已查阅的原件仅支持其中披露的事项。点击公司名查看研究，或前往<Link to="/candidates?tab=research">候选池</Link>。</p>
+          <p className="ftx-note">十个赛道 · {coverage.segments} 个细分环节 · {coverage.companies} 个公司或主体 · {coverage.entries} 条业务关联（跨环节可重复）</p>
           <p className="ftx-muted ftx-small">{selectedCoverage.segments} 个环节 · {selectedCoverage.companies} 个公司或主体。直接业务、多元业务、研发验证、间接配套说明业务关联程度，不代表已核实收入占比或收益排名。</p>
           <p className="ftx-text"><strong>阶段：</strong>{trend.stage}</p>
           <p className="ftx-text"><strong>谁受益：</strong>{trend.why}</p>
           <p className="ftx-muted ftx-small">对应书中：{trend.book}</p>
           <RelatedLinks links={relatedForTrend(trend.id)} />
-        </section>
-
-        <nav aria-label="产业链环节索引" className="ui-card ftx-card ui-link-chips">
-          {trend.chain.map((l, index) => <a key={l.link} href={`#${trend.id}-chain-${index}`}>{l.link}</a>)}
-        </nav>
+          <nav aria-label="产业链环节索引" className="ui-link-chips">
+            {trend.chain.map((l, index) => <a key={l.link} href={`#${trend.id}-chain-${index}`}>{l.link}</a>)}
+          </nav>
+        </PlainFold>
         {trend.chain.map((l, index) => (
-          <section key={l.link} id={`${trend.id}-chain-${index}`} className="ui-card ftx-card" aria-label={l.link}>
-            <h3 className="ftx-card__title">{l.link}</h3>
+          <PlainFold key={l.link} id={`${trend.id}-chain-${index}`} title={l.link} plain={`中国 ${l.cn.length} 家、海外 ${l.us.length} 家公司。`}>
             <p className="ftx-lead">{l.desc}</p>
             <p className="ftx-small"><strong>本环节验证：</strong>{l.verify}</p>
             <div className="ftx-two">
               <Companies title="中国（含港股、中概）" list={l.cn} />
               <Companies title="海外（美股、ADR 及其他市场）" list={l.us} />
             </div>
-          </section>
+          </PlainFold>
         ))}
 
-        <section className="ui-card ftx-card ftx-split">
-          <Bullets title="该查什么（验证指标）" items={trend.verify} />
-          <Bullets title="主要风险" items={trend.risks} />
-        </section>
+        <PlainFold id={`${trend.id}-checks`} title="该查什么、有什么风险" plain={`${trend.verify.length} 个要盯的指标，${trend.risks.length} 条风险。`}>
+          <div className="ftx-split">
+            <Bullets title="该查什么（验证指标）" items={trend.verify} />
+            <Bullets title="主要风险" items={trend.risks} />
+          </div>
+        </PlainFold>
         {trend.id === 'ai' && <AiPicks />}
         {trend.id === 'adas' && <AdasPicks />}
         <SectorPicksSection id={trend.id} />

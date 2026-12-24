@@ -109,12 +109,12 @@ describe('补全公司：研究笔记列表与详情', () => {
 
   it('沪深列表加载补全数据，支持搜索与评级筛选、分页', async () => {
     renderAt('/research-notes?tab=category&m=cn')
-    await waitFor(() => expect(screen.getByText(/显示更多/)).toBeTruthy(), { timeout: 8000 })
+    await waitFor(() => expect(screen.getByText(/再看 \d+ 家（已显示/)).toBeTruthy(), { timeout: 8000 })
     expect(screen.getByText(/这里是作者的个人研究笔记/).textContent).toContain('数据口径和核验状态见各页说明')
     const box = screen.getByPlaceholderText('搜索公司名称或代码') as HTMLInputElement
     fireEvent.change(box, { target: { value: '宁德时代' } })
     await waitFor(() => expect(screen.getAllByText(/宁德时代/).length).toBeGreaterThan(0))
-    expect(screen.queryByText(/显示更多/)).toBeNull()
+    expect(screen.queryByText(/再看 \d+ 家（已显示/)).toBeNull()
     fireEvent.change(box, { target: { value: '' } })
     fireEvent.click(screen.getByRole('button', { name: /^回避 \d+/ }))
     await waitFor(() => expect(screen.queryAllByText(/^回避/).length).toBeGreaterThan(0))
@@ -122,7 +122,7 @@ describe('补全公司：研究笔记列表与详情', () => {
 
   it('美股列表包含标普500 补全公司，程序化页标注为「只粗筛过」并可按成熟度筛选', async () => {
     renderAt('/research-notes?tab=category&m=us')
-    await waitFor(() => expect(screen.getByText(/显示更多/)).toBeTruthy(), { timeout: 8000 })
+    await waitFor(() => expect(screen.getByText(/再看 \d+ 家（已显示/)).toBeTruthy(), { timeout: 8000 })
     fireEvent.change(screen.getByPlaceholderText('搜索公司名称或代码'), { target: { value: 'ACN' } })
     await waitFor(() => expect(screen.getAllByText(/埃森哲/).length).toBeGreaterThan(0))
     expect(screen.getAllByText('只粗筛过').length).toBeGreaterThan(0)
@@ -214,7 +214,7 @@ describe('林奇分组、港股、导出', () => {
 
   it('切换市场后筛选被重置：沪深选「优先关注」再切到美股非标普仍有公司', async () => {
     renderAt('/research-notes?tab=category&m=cn')
-    await waitFor(() => expect(screen.getByText(/显示更多/)).toBeTruthy(), { timeout: 8000 })
+    await waitFor(() => expect(screen.getByText(/再看 \d+ 家（已显示/)).toBeTruthy(), { timeout: 8000 })
     fireEvent.click(screen.getByRole('button', { name: /^优先关注 \d+/ }))
     fireEvent.click(screen.getByRole('button', { name: '美股非标普' }))
     await waitFor(() => expect(screen.getAllByText(/台积电/).length).toBeGreaterThan(0), { timeout: 8000 })
@@ -359,6 +359,19 @@ describe('页面结构：公司库优先，旧链接可用', () => {
     expect(screen.getByText('配置表（300 万示例）')).toBeTruthy()
     expect(screen.queryByText('被动层 · 压舱石（五格等权）')).toBeNull()
   })
+})
+
+describe('公司库手机上先露几家', () => {
+  it('评级列表先露 5 家，「再看」一次多 20 家；搜索时露 20 家', async () => {
+    vi.stubGlobal('matchMedia', (q: string) => ({ matches: q.includes('max-width: 640px'), media: q, addEventListener: () => {}, removeEventListener: () => {} }))
+    renderAt('/research-notes?tab=companies&m=cn')
+    const rows = () => document.querySelectorAll('.rn-company-rows tbody tr').length
+    fireEvent.click(await screen.findByRole('button', { name: /^再看 20 家（已显示 5 / }, { timeout: 8000 }))
+    expect(rows()).toBe(25)
+    fireEvent.change(screen.getByPlaceholderText('搜索公司名称或代码'), { target: { value: '中国' } })
+    await waitFor(() => expect(rows()).toBe(20))
+    vi.stubGlobal('matchMedia', undefined)
+  }, 20_000)
 })
 
 describe('公司库首屏压缩：更多筛选与 URL 参数', () => {

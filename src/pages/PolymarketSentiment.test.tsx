@@ -124,5 +124,28 @@ describe('PolymarketSentiment', () => {
     expect(screen.queryByText(/今天漂得够狠/)).toBeNull()
     expect(screen.queryByText(/盘口深度/)).toBeNull()
   })
-})
 
+  it('最上面先说市场押什么；每个问题默认收着', async () => {
+    render(<MemoryRouter><PolymarketSentiment /></MemoryRouter>)
+    const card = await screen.findByTestId('pm-plain')
+    expect(card.textContent).toContain('2026 年底前美国衰退：市场押「会发生的概率 12%」')
+    expect(card.textContent).toContain('2027 年美联储降息次数0 次 60%')
+    expect(card.textContent).toContain('不能照着买卖')
+    expect([...document.querySelectorAll<HTMLDetailsElement>('.pm-q > details')].map(d => d.open)).toEqual([false, false, false])
+  })
+
+  it('一个问题都没有时写眼下没有，不编结论', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ ...fixture, groups: fixture.groups.map(g => ({ ...g, events: [] })) }), { status: 200 })))
+    render(<MemoryRouter><PolymarketSentiment /></MemoryRouter>)
+    const card = await screen.findByTestId('pm-plain')
+    expect(card.textContent).toContain('眼下没有还没定的问题')
+    expect(card.textContent).not.toContain('市场押')
+  })
+
+  it('读取失败时只给失败提示，不放结论卡', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response('', { status: 500 })))
+    render(<MemoryRouter><PolymarketSentiment /></MemoryRouter>)
+    await screen.findByRole('button', { name: /重试|重新/ }, { timeout: 5000 })
+    expect(screen.queryByTestId('pm-plain')).toBeNull()
+  })
+})

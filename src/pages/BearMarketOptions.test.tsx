@@ -9,6 +9,21 @@ const renderPage = () => render(<MemoryRouter><BearMarketOptions /></MemoryRoute
 afterEach(() => { cleanup(); try { window.localStorage.clear() } catch { /* 无存储时忽略 */ } })
 
 describe('熊市期权策略对比', () => {
+  it('最上面先说结论和要做什么，各块收起、点开能看', () => {
+    renderPage()
+    const card = screen.getByTestId('bo-plain').textContent ?? ''
+    expect(card).toContain('没有哪种做法总是最好')
+    expect(card).toContain('要做什么')
+    expect(card).toContain('长期看涨权，赚 10.7%')
+    expect(card).toContain('看涨权收租，赚 31.2%')
+    expect(card).toContain('卖保险，最多亏 5.6%')
+    const folds = [...document.querySelectorAll<HTMLDetailsElement>('details.pf-fold')]
+    expect(folds).toHaveLength(8)
+    expect(folds.every(d => !d.open)).toBe(true)
+    fireEvent.click(folds[0]!.querySelector('summary')!)
+    expect(folds[0]!.open).toBe(true)
+  })
+
   it('四套方案、三条铁律都在页上', () => {
     renderPage()
     for (const p of PLANS) expect(screen.getByTestId(`bo-plan-${p.id}`).textContent).toContain(p.name)

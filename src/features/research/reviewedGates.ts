@@ -84,3 +84,12 @@ export function useReviewedGates(): ReviewedGate[] | null {
   }, [])
   return list
 }
+
+/** 新结论还没说「便宜」：没到便宜价，或者先不碰 */
+export const notCheap = (r: ReviewedGate): boolean => !(r.gap !== undefined && r.gap <= 0) || /^(回避|等待证据)/.test(r.rating)
+
+/** 旧研究之后又按新财报重看过、结论还不是「便宜」的：旧估价不再算数 */
+export function supersededBy(list: readonly ReviewedGate[] | null, code: string, after: string): ReviewedGate | undefined {
+  const r = findReviewed(list, code)
+  return r && r.date > after && notCheap(r) ? r : undefined
+}

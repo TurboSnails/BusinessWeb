@@ -16,10 +16,19 @@ const shareBehind = (dates, asOf) => {
   return dates.filter(d => !d || d < asOf).length / dates.length
 }
 
-/** 盘中现价只覆盖少数几家，不能拿它当这个市场的数据日；只有盘中价的市场才退回用它。 */
-const settledRows = (rows, marketOf, isLive) => {
+/**
+ * 一个市场的数据日看大多数公司，不看跑在前面的少数几家：
+ * 盘中现价不算（整个市场都只有盘中价时才用它）；行情快照里没有、由脚本自取报价的十几家会比快照早一天，占比不超过一成时也不算。
+ */
+const settledRows = (rows, marketOf, isLive, dateOf) => {
   const settled = new Set(rows.filter(row => !isLive(row)).map(marketOf))
-  return rows.filter(row => !isLive(row) || !settled.has(marketOf(row)))
+  const kept = rows.filter(row => !isLive(row) || !settled.has(marketOf(row)))
+  const byMarket = Map.groupBy(kept, marketOf)
+  return [...byMarket.values()].flatMap(group => {
+    const dates = group.map(dateOf).filter(Boolean).sort().reverse()
+    const main = dates[Math.floor(group.length * PARTIAL_SHARE)] ?? dates.at(-1)
+    return group.filter(row => !dateOf(row) || dateOf(row) <= main)
+  })
 }
 const shareBehindByMarket = (rows, marketOf, dateOf) => {
   const dates = marketIsoDates(rows, marketOf, dateOf)
@@ -211,7 +220,7 @@ const dcfPrefillSpec = {
     'riskFree.*.value': '%', 'items[].beta': '倍',
   },
   derive(body) {
-    const items = settledRows(Array.isArray(body?.items) ? body.items : [], item => item?.m, item => item?.pxLive === true)
+    const items = settledRows(Array.isArray(body?.items) ? body.items : [], item => item?.m, item => item?.pxLive === true, item => item?.pxDate)
     const asOfByMarket = marketIsoDates(items, item => item?.m, item => item?.pxDate)
     return {
       asOf: maxIsoDate(Object.values(asOfByMarket)),
@@ -234,7 +243,7 @@ const dcfAutoSpec = {
   derive(body) {
     const marketOf = ([key]) => key.split(':')[0]
     const dateOf = ([, row]) => (Array.isArray(row) ? row[6] : null)
-    const rows = settledRows(Object.entries(body?.items ?? {}), marketOf, ([, row]) => Array.isArray(row) && row[7] === 1)
+    const rows = settledRows(Object.entries(body?.items ?? {}), marketOf, ([, row]) => Array.isArray(row) && row[7] === 1, dateOf)
     const asOfByMarket = marketIsoDates(rows, marketOf, dateOf)
     return {
       asOf: maxIsoDate(Object.values(asOfByMarket)),

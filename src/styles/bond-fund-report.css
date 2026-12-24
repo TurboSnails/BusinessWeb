@@ -1,16 +1,4 @@
 .bond-report-page { max-width: var(--page-max); }
-.bond-report-notice {
-  margin: 12px 0 20px;
-  padding: 12px 16px;
-  border: 1px solid color-mix(in srgb, var(--accent-warm) 30%, var(--border-subtle));
-  border-left: 3px solid var(--accent-warm);
-  border-radius: var(--radius-md);
-  background: var(--accent-warm-soft);
-  color: var(--warm-ink);
-  font-size: 0.875rem;
-}
-.bond-report-notice__head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0 0 6px; font-size: 0.9375rem; }
-.bond-report-notice__age { color: var(--warm-ink); font-size: 0.8125rem; font-weight: 600; }
 .bond-report h2[id] { scroll-margin-top: calc(var(--header-offset, 64px) + 64px); }
 .bond-report {
   color: var(--text-primary);
@@ -26,7 +14,11 @@
 .bond-report .warnbox { padding: 12px 16px; border-radius: var(--radius-md); margin: 16px 0; font-size: 0.875rem; }
 .bond-report .callout { border: 1px solid color-mix(in srgb, var(--accent) 25%, var(--border-subtle)); border-left: 3px solid var(--accent); background: var(--accent-soft); color: var(--accent-ink); }
 .bond-report .warnbox { border: 1px solid color-mix(in srgb, var(--accent-warm) 30%, var(--border-subtle)); border-left: 3px solid var(--accent-warm); background: var(--accent-warm-soft); color: var(--warm-ink); }
-.bond-report section { margin: 16px 0; padding: 18px 20px; border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); background: var(--bg-card); }
+.bond-report section { margin: 12px 0; padding: 0 20px; border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); background: var(--bg-card); }
+.bond-report .bond-fold h3 { grid-column: 1; margin: 0; font-size: 1.125rem; }
+.bond-report .bond-fold > .pf-summary h2 { grid-column: 1; margin: 0; }
+.bond-report .bond-fold .warnbox, .bond-report .bond-fold .callout { margin-top: 0; }
+.bond-report .bond-fold .pf-body { padding-bottom: 14px; }
 .bond-report h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; color: var(--text-primary); font-size: 1.125rem; }
 .bond-report h2 .tag { padding: 2px 8px; border-radius: var(--radius-full); background: var(--accent-soft); color: var(--accent-ink); font-family: var(--font-sans); font-size: 0.75rem; font-weight: 600; }
 .bond-report .lead { margin: 0 0 14px; color: var(--text-secondary); font-size: 0.875rem; }
@@ -48,6 +40,6 @@
 .bond-report footer { margin-top: 24px; color: var(--text-secondary); font-size: 0.75rem; text-align: center; }
 @media (max-width: 640px) {
   .bond-report .wrap { padding: 8px 0 32px; }
-  .bond-report section { padding: 14px 12px; }
+  .bond-report section { padding: 0 12px; }
   .bond-report h2 { flex-wrap: wrap; }
 }

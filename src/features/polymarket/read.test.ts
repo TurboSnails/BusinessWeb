@@ -42,7 +42,7 @@ describe('answerOf', () => {
   it('是否 / 互斥 / 台阶各有读法', () => {
     expect(answerOf(ev('binary', [m('Yes', 0.335)])).text).toBe('市场认为会发生的概率是 34%。')
     expect(answerOf(ev('exclusive', [m('Apple', 0.435), m('NVIDIA', 0.225), m('Amazon', 0.03)])).text)
-      .toBe('最可能的结果：Apple（44%），其次是NVIDIA（23%）。')
+      .toBe('最可能的结果：Apple（44%），其次是 NVIDIA（23%）。')
     const ladder = ev('ladder', [m('Above 3%', 0.8), m('Above 4%', 0.45), m('Above 5%', 0.1)])
     expect(answerOf(ladder).text).toBe('最接近五五开的一档：高于 4%，概率 45%。')
     expect(answerOf(ev('ladder', [m('Above 6%', 0.01), m('Above 8%', 0.004)])).text).toMatch(/都不到 5%/)
