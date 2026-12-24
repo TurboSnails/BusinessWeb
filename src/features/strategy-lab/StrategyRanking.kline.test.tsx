@@ -57,7 +57,8 @@ describe('排名卡 · 买卖与仓位图入口', () => {
   it('点开才请求轨迹和行情并挂载图表，同页一次只展开一张，URL 写 ?chart=', async () => {
     render(<StrategyRanking />)
     fireEvent.click(await screen.findByTestId(`kline-toggle-${A}`))
-    expect(await screen.findByTestId('kline-canvas')).toBeTruthy()
+    // 本文件第一次挂载要现载入图表组件，机器忙时会超过默认的 1 秒
+    expect(await screen.findByTestId('kline-canvas', {}, { timeout: 5000 })).toBeTruthy()
     expect(api.track).toHaveBeenCalledTimes(1)
     expect(api.bars).toHaveBeenCalledTimes(1)
     expect(window.location.search).toBe(`?chart=${A}`)

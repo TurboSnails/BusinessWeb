@@ -8,11 +8,11 @@ export const OWNER_PLAN_AS_OF = '2026-12-22'
 export const OWNER_PLAN_STARTED: boolean = false
 
 export const OWNER_PLAN: readonly PlanPart[] = [
-  { id: 'us-hold', name: '标普 500，一直持有', pct: 40, how: '买指数基金，不择时。' },
-  { id: 'us-refill', name: '美股，按月调整', pct: 40, how: '规则①定股票比例，空出来的最多 15% 放管理期货；谷底回补生效时补满股票。', rule: 'rule-refill' },
-  { id: 'cbond', name: '可转债双低', pct: 10, how: '每月最低 20 只；月末次日开始换，最多 3 天换完。', rule: 'rule-cbond' },
+  { id: 'us-hold', name: '标普 500，一直持有', pct: 40, how: '买指数基金，涨跌都不动。' },
+  { id: 'us-refill', name: '美股，按月调整', pct: 40, how: '第①条定放多少股票，空出来的最多 15% 买管理期货；第③条说补仓时，股票补满。', rule: 'rule-refill' },
+  { id: 'cbond', name: '便宜的可转债', pct: 10, how: '每月买最便宜的 20 只；月底第二天开始换，最多 3 天换完。', rule: 'rule-cbond' },
   { id: 'cn-lowvol', name: '红利低波 ETF（512890）', pct: 5, how: '一直持有。' },
-  { id: 'cn-broad', name: 'A 股四只宽基，按规则④', pct: 5, how: '金叉买、死叉卖，空仓放货币基金。', rule: 'rule-broad' },
+  { id: 'cn-broad', name: 'A 股四只指数基金', pct: 5, how: '按第④条的信号买卖，没买时放货币基金。', rule: 'rule-broad' },
 ]
 
 /** 过线：年化多出的 > 回撤加深的，且年化最多少 1 个百分点。hold = 同市场同比例一直持有 */

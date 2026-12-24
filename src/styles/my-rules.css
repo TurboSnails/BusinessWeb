@@ -74,6 +74,7 @@
 .ip-rules-page .ip-rules details { margin-top:12px; padding-top:9px; border-top:1px solid var(--mr-line); color:var(--text-secondary); font-size:.88rem; }
 .ip-rules-page .ip-rules summary { color:var(--accent-ink); font-weight:600; cursor:pointer; padding:4px 0; }
 .ip-rules-page .ip-rules .rules-caution { padding:8px 12px; background:var(--tone-warn-soft); color:var(--tone-warn); border-radius:7px; font-size:.87rem; }
+.ip-rules-page .ip-rules .rules-plain { margin:0 0 10px; color:var(--text-primary); font-weight:600; }
 .rules-conditions { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
 .rules-conditions span { padding:6px 10px; font-size:.85rem; background:#f3f5f7; color:#555e6b; border-radius:6px; }
 .rules-conditions [data-met=true] { color:var(--tone-good); background:var(--tone-good-soft); }

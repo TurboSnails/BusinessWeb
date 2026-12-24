@@ -8,6 +8,7 @@ import { ETF_TECHNICAL_FILE, useEtfTechnicalState } from '../data/etfTechnical'
 import { INDUSTRY_GROUPS, TOTAL_ETF_COUNT } from '../data/industryEtf'
 import '../styles/etf-notes.css'
 import CrossBorderPremium from '../features/etf-list/CrossBorderPremium'
+import { premiumList, usePremiumFile } from '../features/etf-list/premium'
 import EtfListTable from '../features/etf-list/EtfListTable'
 import EtfListToolbar, { type SectionOption } from '../features/etf-list/EtfListToolbar'
 import EtfOverview, { EtfHowToRead } from '../features/etf-list/EtfOverview'
@@ -44,8 +45,8 @@ const SECTION_OPTIONS: SectionOption[] = [
 const groupToSection = (name: string): string =>
   name === '宽基' ? SECTION_BROAD.id : INDUSTRY_GROUPS.find(g => g.name === name)?.id ?? 'all'
 
-function ListSection({ def, views, sort, onSort, asOf }: {
-  def: SectionDef; views: EtfView[]; sort: SortState; onSort(key: SortKey): void; asOf: string | null
+function ListSection({ def, views, premiums, sort, onSort, asOf }: {
+  def: SectionDef; views: EtfView[]; premiums: ReadonlyMap<string, number>; sort: SortState; onSort(key: SortKey): void; asOf: string | null
 }): JSX.Element {
   const Heading = def.level === 2 ? 'h2' : 'h3'
   return (
@@ -55,7 +56,7 @@ function ListSection({ def, views, sort, onSort, asOf }: {
           <Heading id={`${def.id}-title`} className="industry-group-title">{def.title}</Heading>
           <span className="industry-group-count">{views.length} 只</span>
         </div>
-        <EtfListTable label={def.title} views={views} sort={sort} onSort={onSort} asOf={asOf} profileLabel={def.profileLabel} />
+        <EtfListTable label={def.title} views={views} premiums={premiums} sort={sort} onSort={onSort} asOf={asOf} profileLabel={def.profileLabel} />
         {def.note && <p className="etf-other-note etf-section-note">{def.note}</p>}
       </div>
     </section>
@@ -64,6 +65,8 @@ function ListSection({ def, views, sort, onSort, asOf }: {
 
 export default function IndustryEtf(): JSX.Element {
   const { map: tech, status, retry } = useEtfTechnicalState()
+  const premiumFile = usePremiumFile()
+  const premiums = useMemo(() => new Map(premiumList(premiumFile.data?.data).map(p => [p.code, p.premium])), [premiumFile.data])
   const [filters, setFilters] = useState<EtfFilters>(DEFAULT_FILTERS)
   const [sort, setSort] = useState<SortState>(null)
   const listRef = useRef<HTMLDivElement>(null)
@@ -96,7 +99,7 @@ export default function IndustryEtf(): JSX.Element {
 
       <EtfOverview summary={summary} status={status} onRetry={retry} onPickGroup={pickGroup} />
       <EtfHowToRead />
-      <CrossBorderPremium />
+      <CrossBorderPremium state={premiumFile} />
 
       <InvestmentOutline label="基金清单目录" items={[
         { id: 'etf-filter', label: '筛选' },
@@ -131,7 +134,7 @@ export default function IndustryEtf(): JSX.Element {
 
       {TOP_SECTIONS.map(def => {
         const rows = bySection(def.id)
-        return rows.length > 0 ? <ListSection key={def.id} def={def} views={rows} sort={sort} onSort={onHeaderSort} asOf={summary.asOf} /> : null
+        return rows.length > 0 ? <ListSection key={def.id} def={def} views={rows} premiums={premiums} sort={sort} onSort={onHeaderSort} asOf={summary.asOf} /> : null
       })}
 
       {groupViews.length > 0 && (
@@ -148,7 +151,7 @@ export default function IndustryEtf(): JSX.Element {
             权重日期与行情日期分开标注。前十分组按主要业务归类，可能只覆盖部分成分。指数分组占指数总权重，基金分组占基金净值。计算依据见各只基金的研究笔记。
           </p>
           {groupViews.map(({ def, rows }) => (
-            <ListSection key={def.id} def={def} views={rows} sort={sort} onSort={onHeaderSort} asOf={summary.asOf} />
+            <ListSection key={def.id} def={def} views={rows} premiums={premiums} sort={sort} onSort={onHeaderSort} asOf={summary.asOf} />
           ))}
         </section>
       )}

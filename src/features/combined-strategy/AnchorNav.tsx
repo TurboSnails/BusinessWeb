@@ -3,12 +3,12 @@ import InvestmentOutline from '../../components/InvestmentOutline'
 
 /** 决定页只导航五块 + 细节；细节里各节的旧锚点（#cs-rules 等）仍可直达，进页时自动展开 */
 export const STRATEGY_NAV = [
-  { id: 'cs-now', label: '当前规则', group: '现行读数' },
-  { id: 'cs-objective', label: '标准', group: '决策条件' },
-  { id: 'cs-change', label: '什么时候会变', group: '决策条件' },
-  { id: 'cs-evidence', label: '证据有多硬', group: '证据与回测' },
-  { id: 'cs-view', label: '我的看法', group: '证据与回测' },
-  { id: 'cs-details', label: '规则与依据', group: '证据与回测' },
+  { id: 'cs-now', label: '现在怎么做', group: '现在怎么做' },
+  { id: 'cs-objective', label: '怎么算好规则', group: '什么时候改' },
+  { id: 'cs-change', label: '什么时候会变', group: '什么时候改' },
+  { id: 'cs-evidence', label: '靠不靠得住', group: '靠不靠得住' },
+  { id: 'cs-view', label: '我的看法', group: '靠不靠得住' },
+  { id: 'cs-details', label: '规则与依据', group: '靠不靠得住' },
 ] as const
 
 /** 收在「细节」里的旧分区（顺序即页面顺序） */

@@ -12,28 +12,28 @@ function CapPreview(): JSX.Element {
   return (
     <div className="cs-preview">
       <div className="cs-preview__head">
-        <h3>仓位上限回测</h3>
+        <h3>如果限制股票最多放多少</h3>
         <div role="group" aria-label="选择回测上限">
           {CAP_ROWS.map(row => <button key={row.cap} type="button" aria-pressed={sample.cap === row.cap}
             onClick={() => setSample(row)}>{row.cap}%</button>)}
         </div>
       </div>
-      <p className="cs-small">1973–2026 年 · 按日净值，与持有标普 500 对照。切换回测不会修改你的仓位上限。</p>
+      <p className="cs-small">点上面的数字，看 1973–2026 年照这个上限做的结果。只是看看，不会改你的设置。</p>
       <dl className="cs-preview__figures" aria-live="polite">
         <div>
-          <dt>年化收益</dt>
+          <dt>平均每年赚</dt>
           <dd>{pct1(sample.cagr)}</dd>
           <dd>标普 {pct1(SPX_HOLD.cagr)}</dd>
         </div>
         <div>
-          <dt>最大回撤</dt>
+          <dt>最惨时跌</dt>
           <dd>{pct1(sample.maxDd)}</dd>
           <dd>标普 {pct1(SPX_HOLD.maxDd)}</dd>
         </div>
         <div data-pass={sample.guardOk}>
-          <dt>年化差距</dt>
-          <dd>{sample.guardOk ? '达标' : '超出限制'}</dd>
-          <dd>比标普{sample.dCagrPp < 0 ? '少' : '多'} {Math.abs(sample.dCagrPp).toFixed(1)} 个百分点</dd>
+          <dt>和标普比</dt>
+          <dd>{sample.guardOk ? '及格' : '不及格'}</dd>
+          <dd>每年{sample.dCagrPp < 0 ? '少' : '多'}赚 {Math.abs(sample.dCagrPp).toFixed(1)} 个百分点</dd>
         </div>
       </dl>
       <details className="cs-research-fold">
@@ -55,16 +55,16 @@ export default function EvidencePanel({ data }: { data: CombinedStrategyFile }):
 
   return (
     <section className="cs-evidence" id="cs-evidence" aria-labelledby="cs-evidence-title" data-testid="cs-evidence">
-      <h2 id="cs-evidence-title">证据有多硬</h2>
+      <h2 id="cs-evidence-title">靠不靠得住</h2>
       <p className="cs-lead" data-testid="cs-evidence-summary">
-        现行规则按 100% 上限回测，最深一次 {pct1(WORST_DRAWDOWN.maxDd)}，一直持有标普是 {pct1(SPX_HOLD.maxDd)}。
-        年化收益低于标普。历史样本复核的可信度为「{V22_RELIABILITY.rating}」。
+        拿 1973 年以来的历史算：照这条规则做，最惨时跌 {pct1(Math.abs(WORST_DRAWDOWN.maxDd))}；一直拿着标普，最惨时跌 {pct1(Math.abs(SPX_HOLD.maxDd))}。
+        每年赚得比标普少一点。这个结论的可信度：{V22_RELIABILITY.rating}。
         <strong>{SINGLE_RULE_NOTE}</strong>
       </p>
 
       {full ? (
         <details className="cs-research-fold cs-history">
-          <summary>查看历史回撤、可信度和局限</summary>
+          <summary>最惨的几次、可信度和缺点</summary>
           <ul className="cs-evidence__facts" data-testid="cs-evidence-facts">
             <li data-testid="cs-evidence-backtest">
               <strong>回测：</strong>1973–2026 年，按日净值，年化 {pct1(full.cagr)}、最大回撤 {pct1(full.maxDd)}；
@@ -91,11 +91,11 @@ export default function EvidencePanel({ data }: { data: CombinedStrategyFile }):
 
       <CapPreview />
       <p className="cs-muted" data-testid="cs-evidence-caps">
-        守住「年化最多少 {CAGR_GUARD_PP} 个百分点」的只有 {CAP_ROWS.filter(r => r.guardOk).map(r => `${r.cap}%`).join('、')}。压得越低，回撤越浅，少赚越多。
+        及格线是每年最多少赚 {CAGR_GUARD_PP} 个百分点，只有 {CAP_ROWS.filter(r => r.guardOk).map(r => `${r.cap}%`).join('、')} 及格。限制得越低，跌得越少，也少赚得越多。
       </p>
 
       <details className="cs-evidence__more" data-testid="cs-evidence-caliber">
-        <summary>回撤按哪个口径算（按日、按月、按周、月均价对照）</summary>
+        <summary>跌多深有几种算法（按天、按周、按月）</summary>
         <CaliberTable data={data} />
       </details>
     </section>

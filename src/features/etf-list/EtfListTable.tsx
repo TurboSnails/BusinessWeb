@@ -4,6 +4,7 @@ import EtfTechCell from '../../components/EtfTechCell'
 import { TableWrap } from '../../components/ui'
 import { fmtNum, fmtPct } from '../../utils/format'
 import EtfDocumentRemark from '../../pages/EtfDocumentRemark'
+import { PRICEY } from './premium'
 import {
   SORT_LABEL, ariaSort, shortDate,
   type BroadMetrics, type EtfView, type SortKey, type SortState, type Trend,
@@ -26,7 +27,7 @@ export function TrendBadge({ trend }: { trend: Trend }): JSX.Element {
   )
 }
 
-function TrendCell({ view, open, onOpen }: { view: EtfView; open: boolean; onOpen: () => void }): JSX.Element {
+function TrendCell({ view, premium, open, onOpen }: { view: EtfView; premium?: number; open: boolean; onOpen: () => void }): JSX.Element {
   const { trend, rec } = view
   return (
     <div className="etf-trend-cell">
@@ -34,6 +35,7 @@ function TrendCell({ view, open, onOpen }: { view: EtfView; open: boolean; onOpe
         <TrendBadge trend={trend} />
         {trend.hint && <span className="etf-status__hint">{trend.hint}</span>}
       </div>
+      {premium != null && premium > PRICEY && <span className="etf-status__pricey">现在加价 {fmtPct(premium, { ratio: true, digits: 1 })}，先别买</span>}
       {rec && (
         <details className="etf-why">
           <summary>为什么</summary>
@@ -229,9 +231,11 @@ function LinksCell({ view }: { view: EtfView }): JSX.Element {
 }
 
 /** 一个分组的表格；所有分组共用同一套列和排序状态 */
-export default function EtfListTable({ label, views, sort, onSort, asOf, profileLabel }: {
+export default function EtfListTable({ label, views, premiums, sort, onSort, asOf, profileLabel }: {
   label: string
   views: EtfView[]
+  /** 海外基金比净值贵多少，按代码取；没读到就不显示 */
+  premiums?: ReadonlyMap<string, number>
   sort: SortState
   onSort(key: SortKey): void
   asOf: string | null
@@ -269,7 +273,7 @@ export default function EtfListTable({ label, views, sort, onSort, asOf, profile
             <React.Fragment key={`${view.sectionId}-${view.code}`}>
               <tr className={opened.has(view.code) ? 'is-open' : undefined}>
                 <NameCell view={view} />
-                <td className="etf-c-trend" data-label="走势"><TrendCell view={view} open={opened.has(view.code)} onOpen={() => toggle(view.code)} /></td>
+                <td className="etf-c-trend" data-label="走势"><TrendCell view={view} premium={premiums?.get(view.code)} open={opened.has(view.code)} onOpen={() => toggle(view.code)} /></td>
                 <NumCells view={view} asOf={asOf} />
                 <ProfileCell view={view} expanded={expandedCode === view.code}
                   onToggle={() => setExpandedCode(code => code === view.code ? null : view.code)} />

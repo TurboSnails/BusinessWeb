@@ -119,19 +119,19 @@ describe('CombinedStrategy 页面', () => {
     expect(retry).toHaveBeenCalledTimes(1)
   })
 
-  it('分组目录：现行读数 → 决策条件 → 证据与回测，小节按页面顺序', () => {
+  it('分组目录：现在怎么做 → 什么时候改 → 靠不靠得住，小节按页面顺序', () => {
     renderPage()
     const nav = screen.getByRole('navigation', { name: '综合策略目录' })
     const links = within(nav).getAllByRole('link')
     const groups = links.filter(a => a.classList.contains('invest-outline__group'))
     expect(groups.map(a => [a.textContent, a.getAttribute('href')])).toEqual([
-      ['现行读数', '#cs-now'],
-      ['决策条件', '#cs-objective'],
-      ['证据与回测', '#cs-evidence'],
+      ['现在怎么做', '#cs-now'],
+      ['什么时候改', '#cs-objective'],
+      ['靠不靠得住', '#cs-evidence'],
     ])
     // jsdom 没有布局，当前段落在最后一组；小节行只列这一组
     expect(links.filter(a => !a.classList.contains('invest-outline__group')).map(a => [a.textContent, a.getAttribute('href')])).toEqual([
-      ['证据有多硬', '#cs-evidence'],
+      ['靠不靠得住', '#cs-evidence'],
       ['我的看法', '#cs-view'],
       ['规则与依据', '#cs-details'],
     ])

@@ -779,10 +779,24 @@ th[aria-sort='descending'] .etf-sort__icon { color: var(--accent-ink); }
 .etf-method > .etf-other-note { padding: 0 18px; }
 .etf-method strong { color: var(--text-primary); }
 
-.etf-premium { padding: 0 18px; font-size: .86rem; line-height: 1.6; }
+/* 海外基金有没有加价：两组名单并排，手机上一列 */
+.etf-pricey h3 { margin: 0; font-family: var(--font-sans); font-size: .95rem; font-weight: 600; }
+.etf-pricey .etf-overview__muted { margin: 4px 0 8px; }
+.etf-pricey__list { margin: 0; padding: 0; list-style: none; }
+.etf-pricey__list li { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid var(--border-subtle); font-size: .9rem; }
+.etf-pricey__list small { margin-left: 6px; color: var(--text-secondary); font-size: .78rem; }
+.etf-pricey__list b { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+.etf-pricey__list.is-pricey b, .etf-status__pricey { color: var(--warm-ink); }
+.etf-status__pricey { font-size: .8rem; font-weight: 600; }
+@media (max-width: 767px) {
+  .etf-pricey__list li { padding: 5px 0; }
+  .etf-pricey__list:not(.is-pricey) { display: flex; flex-wrap: wrap; gap: 2px 14px; }
+  .etf-pricey__list:not(.is-pricey) li { gap: 5px; padding: 2px 0; border-top: 0; font-size: .85rem; }
+  .etf-pricey__list:not(.is-pricey) small { display: none; }
+}
+
+.etf-premium { margin-top: 14px; font-size: .86rem; line-height: 1.6; }
 .etf-premium summary { padding: 6px 0; cursor: pointer; }
-.etf-premium summary::after { content: '＋'; margin-left: auto; }
-.etf-premium[open] summary::after { content: '−'; }
 .etf-premium p { margin: 0 0 10px; color: var(--text-secondary); }
 .etf-premium ul { padding: 0; margin: 0 0 12px; list-style: none; }
 .etf-premium li {

@@ -134,7 +134,7 @@ export function OwnerPortfolioView(): JSX.Element {
     'ip-group-review': () => <>
       <OwnerObjectiveCard />
       <OwnerFold id="ip-owner-rules-title" icon={ListChecks} title="我的策略" className="ip-owner-rules" note="这个月要做什么，以及每条规则的读数和代价">
-        <p>宏观攻守 v2.2、可转债双低、谷底回补 + 管理期货补位、A 股 ETF 择时：这个月要做什么、每条的读数和代价，放在单独一页。<Link to="/invest/my-rules">打开「我的策略」</Link></p>
+        <p>美股放多少、可转债买哪些、大跌时补不补仓、A 股基金买还是卖：四条规则这个月怎么说，放在单独一页。<Link to="/invest/my-rules">打开「我的策略」</Link></p>
       </OwnerFold>
       <ObservationRoom linkFor={linkFor} />
     </>,

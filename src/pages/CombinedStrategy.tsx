@@ -10,10 +10,10 @@ import '../styles/combined-strategy.css'
 import '../styles/market-radar.css'
 
 export const COMBINED_STRATEGY_LEAD =
-  '本页的股票比例只用在按月调整的那部分钱上，个股和一直持有的标普不动。月末定档，月中只观察。'
+  '这一页只管「按月调整」的那部分钱：这个月股票放多少。每月底定一次，中间只看不动。个股和一直拿着的标普不归它管。'
 
 export const COMBINED_STRATEGY_FOOTER =
-  '规则先验设定并公开回测；验证期只作报告、不参与挑选。读数来自公开数据源。描述风险状态与仓位档位，不构成买卖建议。'
+  '规则是先写好、再拿历史数据检验的，结果都公开。数据来自公开来源。不构成买卖建议。'
 
 function SpecEntry(): JSX.Element {
   const spec = currentSpec()

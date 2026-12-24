@@ -43,7 +43,7 @@ export function OwnerPlanDomestic({ readings, fetcher }: { readings: Pick<Return
   const rows: { id: string; when: string; what: string; amount: string; note: string }[] = [
     { id: 'cash', when: '开始那天', what: '货币基金（如 511880、511990）', amount: yuan(a.parked), note: `等着买标普的 ${wan(a.parked - a.broad)}，加规则④的 ${wan(a.broad)}。` },
     { id: 'lowvol', when: '开始那天', what: '红利低波 ETF（512890）', amount: yuan(a.lowvol), note: '一次买完，一直持有。' },
-    { id: 'cbond', when: '开始那天起，3 天内', what: `可转债双低 ${CBOND_COUNT} 只`, amount: bondsShort ? `先不买，${yuan(a.cbond)}放货币基金` : `每只约 ${yuan(a.cbondEach)}，共 ${yuan(a.cbond)}`, note: bondsShort ? `每只只能分到 ${yuan(a.cbondEach)}，不够买 1 手（约 ${yuan(CBOND_LOT)}）。总共约 ${wan(CBOND_LOT * CBOND_COUNT * 10)}以上才凑得齐 ${CBOND_COUNT} 只。` : '用上个月最后一个交易日的名单；1 手 10 张，取最接近的整手。之后每月换一次。' },
+    { id: 'cbond', when: '开始那天起，3 天内', what: `便宜的可转债 ${CBOND_COUNT} 只`, amount: bondsShort ? `先不买，${yuan(a.cbond)}放货币基金` : `每只约 ${yuan(a.cbondEach)}，共 ${yuan(a.cbond)}`, note: bondsShort ? `每只只能分到 ${yuan(a.cbondEach)}，不够买 1 手（约 ${yuan(CBOND_LOT)}）。总共约 ${wan(CBOND_LOT * CBOND_COUNT * 10)}以上才凑得齐 ${CBOND_COUNT} 只。` : '用上个月最后一个交易日的名单；1 手 10 张，取最接近的整手。之后每月换一次。' },
     { id: 'hold', when: `标普基金溢价降到 ${line} 以内`, what: '标普 500 基金，一直持有的部分', amount: yuan(a.hold), note: '从货币基金转出，买哪只看下面的表。' },
     { id: 'refill', when: '同一天', what: '标普 500 基金，按月调整的部分', amount: next ? yuan(a.refillStock) : gap ? '等新配置' : '等本月读数', note: next ? `按 ${month}的股票比例 ${Math.round(next.R2.eq * 100)}%；买的时候用当月比例。余下 ${wan(a.refillCash)}留在货币基金。` : gap ? `${gap}：股票 ${Math.round(readings.refill!.next!.R2.eq * 100)}%。不按它算金额。` : '按当月股票比例，见下表。' },
     { id: 'broad', when: '谁先出现买入信号，下一个交易日就买谁', what: `A 股四只 ETF：${BROAD_ETFS.map(e => `${e.name}（${e.code}）`).join('、')}`, amount: `每只 ${yuan(a.broadEach)}，共 ${yuan(a.broad)}`, note: '信号看上面第④条。从货币基金转出；出现卖出信号就卖，钱转回去。' },
@@ -103,7 +103,7 @@ export function OwnerPlanDomestic({ readings, fetcher }: { readings: Pick<Return
             <thead><tr><th scope="col">股票比例</th><th scope="col" className="ip-num">标普合计</th><th scope="col" className="ip-num">留在货币基金</th></tr></thead>
             <tbody>{DOMESTIC_TIERS.map(t => {
               const x = domesticAmounts(t / 100, capital)
-              return <tr key={t}><th scope="row">{t}%{t === 100 ? '（或谷底回补生效）' : ''}</th><td className="ip-num" data-label="标普合计">{wan(x.spTotal)}</td><td className="ip-num" data-label="留在货币基金">{wan(x.refillCash)}</td></tr>
+              return <tr key={t}><th scope="row">{t}%{t === 100 ? '（或第③条补仓生效）' : ''}</th><td className="ip-num" data-label="标普合计">{wan(x.spTotal)}</td><td className="ip-num" data-label="留在货币基金">{wan(x.refillCash)}</td></tr>
             })}</tbody>
           </table>
         </TableWrap>

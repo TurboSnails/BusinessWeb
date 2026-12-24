@@ -36,7 +36,7 @@ const withCaliber = (): CombinedStrategyFile => ({
   caliber: (real as unknown as CombinedStrategyFile).caliber,
 })
 
-describe('EvidencePanel（证据有多硬）', () => {
+describe('EvidencePanel（靠不靠得住）', () => {
   it('回测、最坏一次、可信度、局限：数字读上限对照与复核数据，和按新目标复算一致', () => {
     const full = CAP_ROWS.find(r => r.cap === 100)!
     const v22 = findCandidate('L-007', 'v22')
@@ -47,7 +47,7 @@ describe('EvidencePanel（证据有多硬）', () => {
     expect(WORST_DRAWDOWN.trough.slice(0, 4)).toBe('2020')
 
     render(<MemoryRouter><EvidencePanel data={withCaliber()} /></MemoryRouter>)
-    expect(screen.getByTestId('cs-evidence-summary').textContent).toContain('最深一次 −33.0%，一直持有标普是 −55.3%')
+    expect(screen.getByTestId('cs-evidence-summary').textContent).toContain('照这条规则做，最惨时跌 33.0%；一直拿着标普，最惨时跌 55.3%')
     const backtest = screen.getByTestId('cs-evidence-backtest').textContent ?? ''
     expect(backtest).toContain('1973–2026 年，按日净值，年化 10.3%、最大回撤 −33.0%')
     expect(backtest).toContain('一直持有标普 11.1% / −55.3%')
@@ -61,7 +61,7 @@ describe('EvidencePanel（证据有多硬）', () => {
     expect(rel).toContain('历史 6 次熊市里有效 4 次')
     expect(rel).toContain('L-128')
     expect(screen.getByTestId('cs-evidence-limit').textContent).toContain('2000、2008 两次大熊市')
-    expect(screen.getByTestId('cs-evidence-caps').textContent).toContain('守住「年化最多少 1 个百分点」的只有 100%')
+    expect(screen.getByTestId('cs-evidence-caps').textContent).toContain('及格线是每年最多少赚 1 个百分点，只有 100% 及格')
     expect(screen.getByTestId('cap-compare')).toBeTruthy()
     // 回撤口径表收在折叠里，旧锚点 #cs-caliber 仍在
     const caliber = screen.getByTestId('cs-evidence-caliber') as HTMLDetailsElement
@@ -136,6 +136,6 @@ it('回测上限只改变历史对照与高亮，不写入个人上限', () => {
   fireEvent.click(sample)
   expect(sample.getAttribute('aria-pressed')).toBe('true')
   expect(screen.getByTestId('cap-compare').querySelector('tr.is-highlight th')?.textContent).toBe('70%')
-  expect(screen.getByText('超出限制')).toBeTruthy()
+  expect(screen.getByText('不及格')).toBeTruthy()
   expect(localStorage.getItem('mp-equity-cap')).toBe(cap)
 })

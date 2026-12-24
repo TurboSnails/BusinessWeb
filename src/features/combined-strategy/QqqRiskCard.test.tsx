@@ -41,29 +41,29 @@ describe('QqqRiskView 展示', () => {
     render(<QqqRiskView state={{ status: 'ready', reading: reading() }} onRetry={noop} />)
     const card = screen.getByTestId('cs-qqq')
     expect(card.tagName).toBe('ASIDE')
-    expect(screen.getByRole('complementary', { name: 'QQQ 回撤风险提醒' })).toBe(card)
+    expect(screen.getByRole('complementary', { name: '纳指 100（QQQ）走弱提醒' })).toBe(card)
     const status = screen.getByTestId('cs-qqq-status')
     expect(status.dataset.triggered).toBe('false')
-    expect(status.textContent).toContain('未触发')
+    expect(status.textContent).toContain('没走弱')
     expect(status.textContent).toContain('这不代表安全')
     expect(status.textContent).not.toMatch(/(?<!不代表)安全/)
     const facts = screen.getByTestId('cs-qqq-facts').textContent ?? ''
     expect(facts).toContain('2026-12-14')
     expect(facts).toContain('631.80')
-    expect(facts).toContain('200 日线600.00 +5.3%')
-    expect(facts).toContain('250 日线 · 参照580.00 +8.9%')
+    expect(facts).toContain('近 200 天平均价600.00 +5.3%')
+    expect(facts).toContain('近 250 天平均价（参考）580.00 +8.9%')
     expect(facts).toContain('−2.8%')
-    expect(facts).toContain('高点 2026-11-03')
+    expect(facts).toContain('最高在 2026-11-03')
     expect(screen.getByTestId('cs-qqq-intraday').textContent).toContain('盘中价已剔除')
   })
 
-  it('已触发：提醒趋势偏弱、留意回撤', () => {
+  it('已触发：提醒在走弱，但不叫人卖', () => {
     render(<QqqRiskView state={{ status: 'ready', reading: reading({ close: 590, dev200: 590 / 600 - 1, triggered: true, droppedIntraday: false }) }} onRetry={noop} />)
     const status = screen.getByTestId('cs-qqq-status')
     expect(status.dataset.triggered).toBe('true')
     expect(status.className).toContain('cs-qqq__status--warn')
-    expect(status.textContent).toContain('已触发')
-    expect(status.textContent).toContain('趋势偏弱，留意回撤')
+    expect(status.textContent).toContain('在走弱')
+    expect(status.textContent).toContain('可能还会跌。只是提醒，不用因此卖')
     expect(screen.getByTestId('cs-qqq-facts').textContent).toContain('−1.7%')
     expect(screen.queryByTestId('cs-qqq-intraday')).toBeNull()
   })
@@ -75,13 +75,13 @@ describe('QqqRiskView 展示', () => {
     expect(ev.open).toBe(false)
     const text = ev.textContent ?? ''
     for (const s of [
-      '2000-04 至 2026-11', '前一交易日收盘', '短债', '单边成本 0.1%',
-      '一直持有 年化 7.65%，按日收盘最大回撤 −81.70%',
-      '200 日线 年化 8.16%，最大回撤 −39.03%',
-      '250 日线 年化 7.85%，最大回撤 −31.75%（按月末算 −25.64%）',
-      '不能保证回撤小于 30%',
-      '从 2004-12 算起，200 日线年化 9.49%，一直持有 14.58%，会错过反弹',
-      '回测按月末信号换仓', '不预测会跌多少', '不会自动调仓',
+      '2000-04 至 2026-11', '前一天收盘', '短期国债', '每次买或卖扣 0.1%',
+      '一直拿着，每年赚 7.65%，最深跌 81.70%',
+      '按 200 天平均价卖，每年赚 8.16%，最深跌 39.03%',
+      '按 250 天平均价卖，每年赚 7.85%，最深跌 31.75%（只看月底是 25.64%）',
+      '也可能跌超过 30%',
+      '从 2004-12 算起，按 200 天平均价每年赚 9.49%，一直拿着赚 14.58%，会错过反弹',
+      '这里的历史只在月底换',
     ]) expect(text).toContain(s)
     expect(ev.querySelector('a')).toBeNull()
     const all = screen.getByTestId('cs-qqq').textContent ?? ''

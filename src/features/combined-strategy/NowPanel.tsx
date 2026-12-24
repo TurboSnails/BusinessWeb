@@ -65,7 +65,7 @@ export default function NowPanel({
 
   const provisional = position.kind === 'provisional'
   const title = {
-    hold: '按原档位持有', adjust: '本月按新档位调整',
+    hold: '不用动，照原来的拿着', adjust: '本月按新档位调整',
     provisional: '维持正式档位，等月末确认', fallback: '核对策略读数',
   }[position.kind]
   const heat = current.heat && HEAT_LABEL[current.heat]
@@ -73,7 +73,7 @@ export default function NowPanel({
     <section className="cs-now cs-hero" id="cs-now" aria-labelledby="cs-now-title"
       data-tier={outdated || pendingMonth ? 'none' : current.official?.tier ?? 'none'}>
       <div className="cs-hero__top">
-        <h2 id="cs-now-title" className="cs-hero__eyebrow">{outdated ? '历史读数 · 待更新' : pendingMonth ? '本月档位待确认' : '当前执行方案'}</h2>
+        <h2 id="cs-now-title" className="cs-hero__eyebrow">{outdated ? '历史读数 · 待更新' : pendingMonth ? '本月档位待确认' : '这个月怎么做'}</h2>
         <span className="cs-hero__chips">
           {official && <span className={provisional ? 'cs-chip cs-chip--tier' : 'cs-chip'}>{official}
             {provisional && ' · ' + tierLabel(current.official?.tier) + ' · ' + formatSharePct(position.holdShare)}</span>}
@@ -96,7 +96,7 @@ export default function NowPanel({
           <div className="cs-review-day">
             <CalendarDays size={16} aria-hidden="true"/>
             {outdated ? '原定复核' : '下次定档'} <b>{current.nextReview || '待确认'}</b>
-            <a href="#cs-triggers">查看升降档条件 ↓</a>
+            <a href="#cs-triggers">什么情况会变 ↓</a>
           </div>
           {waiting && <p role="status">{waiting}，再核对月底档位。</p>}
           {watch && !pendingMonth && !outdated && (
@@ -113,7 +113,7 @@ export default function NowPanel({
 
       <div className="cs-now__folds">
         <details className="cs-now__more" data-testid="cs-now-more" id="cs-actions">
-          <summary><ClipboardList size={17} aria-hidden="true"/>本月执行清单与纪律</summary>
+          <summary><ClipboardList size={17} aria-hidden="true"/>这个月的三件事和规矩</summary>
           <div className="cs-fold-body">
             <p className="cs-now__scope" data-testid="cs-now-scope">
               这是按月调整的那部分钱里的股票比例，{SCOPE_NOTE}主动额度和备用金另按
@@ -156,7 +156,7 @@ export default function NowPanel({
           </div>
         </details>
         <details className="cs-now__more" id="cs-allocation">
-          <summary><Layers3 size={17} aria-hidden="true"/>各市场配置与现组合评估</summary>
+          <summary><Layers3 size={17} aria-hidden="true"/>各个市场怎么放、我的持仓怎么样</summary>
           <div className="cs-fold-body">
             <ol className="cs-now__plan" data-testid="cs-now-plan">
               <li data-testid="cs-now-plan-us">

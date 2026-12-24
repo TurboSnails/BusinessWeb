@@ -14,7 +14,7 @@ import {
 } from './qqqRisk'
 
 const pct = (v: number): string => `${v.toFixed(2)}%`
-const mdd = (v: number): string => `−${Math.abs(v).toFixed(2)}%`
+const mdd = (v: number): string => `${Math.abs(v).toFixed(2)}%`
 
 function Facts({ r }: { r: QqqRiskReading }): JSX.Element {
   return (
@@ -24,16 +24,16 @@ function Facts({ r }: { r: QqqRiskReading }): JSX.Element {
         <dd>{price(r.close)}</dd>
       </div>
       <div>
-        <dt>{MAIN_WINDOW} 日线</dt>
+        <dt>近 {MAIN_WINDOW} 天平均价</dt>
         <dd>{price(r.ma200)} <span className="cs-qqq__dev">{signedPct(r.dev200)}</span></dd>
       </div>
       <div>
-        <dt>{REF_WINDOW} 日线 · 参照</dt>
+        <dt>近 {REF_WINDOW} 天平均价（参考）</dt>
         <dd>{price(r.ma250)} <span className="cs-qqq__dev">{signedPct(r.dev250)}</span></dd>
       </div>
       <div>
-        <dt>距近一年最高收盘</dt>
-        <dd>{signedPct(r.drawdown)} <span className="cs-qqq__date">高点 {r.highDate}</span></dd>
+        <dt>比近一年最高时</dt>
+        <dd>{signedPct(r.drawdown)} <span className="cs-qqq__date">最高在 {r.highDate}</span></dd>
       </div>
     </dl>
   )
@@ -42,21 +42,21 @@ function Facts({ r }: { r: QqqRiskReading }): JSX.Element {
 function Evidence(): JSX.Element {
   return (
     <details className="cs-qqq__more" data-testid="cs-qqq-evidence">
-      <summary>依据与局限</summary>
+      <summary>过去照这个信号卖，结果怎样</summary>
       <p className="cs-small">
-        研究区间 {E.period}。每月底看前一交易日收盘，低于均线就全部换成短债，否则持有 QQQ，单边成本 {E.costPct}%。
+        用 {E.period} 的数据算，每月底看前一天收盘，低于平均价就全换成短期国债，否则拿着 QQQ，每次买或卖扣 {E.costPct}%。
       </p>
       <ul className="cs-qqq__list">
-        <li>一直持有 年化 {pct(E.hold.cagr)}，按日收盘最大回撤 {mdd(E.hold.mddDaily)}</li>
-        <li>{MAIN_WINDOW} 日线 年化 {pct(E.ma200.cagr)}，最大回撤 {mdd(E.ma200.mddDaily)}</li>
-        <li>{REF_WINDOW} 日线 年化 {pct(E.ma250.cagr)}，最大回撤 {mdd(E.ma250.mddDaily)}（按月末算 {mdd(E.ma250.mddMonthly)}）</li>
+        <li>一直拿着，每年赚 {pct(E.hold.cagr)}，最深跌 {mdd(E.hold.mddDaily)}</li>
+        <li>按 {MAIN_WINDOW} 天平均价卖，每年赚 {pct(E.ma200.cagr)}，最深跌 {mdd(E.ma200.mddDaily)}</li>
+        <li>按 {REF_WINDOW} 天平均价卖，每年赚 {pct(E.ma250.cagr)}，最深跌 {mdd(E.ma250.mddDaily)}（只看月底是 {mdd(E.ma250.mddMonthly)}）</li>
       </ul>
       <p className="cs-small">
-        均线不能保证回撤小于 30%。
-        从 {E.since2004.start} 算起，{MAIN_WINDOW} 日线年化 {pct(E.since2004.ma200Cagr)}，一直持有 {pct(E.since2004.holdCagr)}，会错过反弹。
+        照它卖也可能跌超过 30%。
+        从 {E.since2004.start} 算起，按 {MAIN_WINDOW} 天平均价每年赚 {pct(E.since2004.ma200Cagr)}，一直拿着赚 {pct(E.since2004.holdCagr)}，会错过反弹。
       </p>
       <p className="cs-small cs-muted">
-        这里看每天的收盘，回测按月末信号换仓，两者不是一回事。不预测会跌多少，也不会自动调仓。
+        上面的提醒看每天收盘，这里的历史只在月底换，两者不是一回事。
       </p>
     </details>
   )
@@ -85,11 +85,11 @@ function riskTone(state: QqqRiskState) {
 
 export function QqqRiskLink({ state }: { state: QqqRiskState }) {
   const tone = riskTone(state)
-  const label = tone === 'risk' ? '回撤预警' : tone === 'neutral' ? '未触发' :
+  const label = tone === 'risk' ? '在走弱' : tone === 'neutral' ? '没走弱' :
     state.status === 'loading' ? '读取中' : '待更新'
   return <a className="cs-risk-link" data-signal={tone} href="#cs-qqq">
     {tone === 'risk' ? <OctagonAlert size={15} aria-hidden="true"/> : <Info size={15} aria-hidden="true"/>}
-    QQQ {label} ↓
+    纳指 100 {label} ↓
   </a>
 }
 
@@ -125,9 +125,9 @@ export function QqqRiskView({ state, onRetry }: { state: QqqRiskState; onRetry: 
           data-triggered={r.triggered ? 'true' : 'false'}
         >
           {r.triggered ? (
-            <><OctagonAlert size={18} aria-hidden="true"/><strong>已触发</strong> 收盘在 {MAIN_WINDOW} 日线下，趋势偏弱，留意回撤</>
+            <><OctagonAlert size={18} aria-hidden="true"/><strong>在走弱</strong> 价格跌到近 {MAIN_WINDOW} 天平均价下面，可能还会跌。只是提醒，不用因此卖。</>
           ) : (
-            <><Info size={18} aria-hidden="true"/><strong>未触发</strong> 收盘仍在 {MAIN_WINDOW} 日线上，这不代表安全</>
+            <><Info size={18} aria-hidden="true"/><strong>没走弱</strong> 价格还在近 {MAIN_WINDOW} 天平均价上面，但这不代表安全。</>
           )}
         </p>
         <Facts r={r} />
@@ -141,8 +141,8 @@ export function QqqRiskView({ state, onRetry }: { state: QqqRiskState; onRetry: 
   return (
     <aside className="cs-qqq" data-signal={riskTone(state)} id="cs-qqq" aria-labelledby="cs-qqq-title" data-testid="cs-qqq" aria-busy={state.status === 'loading'}>
       <div className="cs-qqq__head">
-        <h2 id="cs-qqq-title">QQQ 回撤风险提醒</h2>
-        <span className="cs-qqq__tag">辅助观察 · 不改仓位</span>
+        <h2 id="cs-qqq-title">纳指 100（QQQ）走弱提醒</h2>
+        <span className="cs-qqq__tag">只看看，不改股票比例</span>
       </div>
       {body}
       <Evidence />

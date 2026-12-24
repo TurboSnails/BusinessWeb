@@ -41,20 +41,20 @@ describe('我的策略卡片', () => {
   it('股票比例和 v2.2 建议差 5 个百分点以内算一致，超出就说该降到多少', () => {
   })
 
-  it('③本月配置：股票 / 管理期货 / 现金，回补没触发时说亮了几个条件；触发时说补满', () => {
-    expect(refillSentence(READING)).toBe('2026 年 12 月按这条：股票 85%、管理期货 15%（DBMF、KMLM 各一半）。谷底回补没触发（四个条件亮了 0 个：恐慌、深跌 15% 以上、波动回落四成、站回十个月均线，要全亮）。')
-    expect(refillSentence({ ...READING, P: 1, D: 1, next: { t: '2027-03', refill: 1, R2: { eq: 1, mf: 0, cash: 0 } } })).toBe('2027 年 3 月按这条：股票 100%。谷底回补正在生效：股票补满到 100%。')
+  it('③本月配置：股票 / 管理期货 / 现金，不用补仓时说满足了几个条件；触发时说补满', () => {
+    expect(refillSentence(READING)).toBe('2026 年 12 月按这条：股票 85%、管理期货 15%（DBMF、KMLM 各一半）。还不用补仓：要四个条件都满足，现在满足 0 个。')
+    expect(refillSentence({ ...READING, P: 1, D: 1, next: { t: '2027-03', refill: 1, R2: { eq: 1, mf: 0, cash: 0 } } })).toBe('2027 年 3 月按这条：股票 100%。大跌后的补仓正在生效：股票补满到 100%。')
   })
 
-  it('④每只宽基 ETF 一句话：金叉次日买、当天死叉卖、持有中、空仓等金叉', () => {
+  it('④每只宽基 ETF 一句话：买入信号次日买、当天卖出信号、持有中、没拿着等信号', () => {
     expect(broadLine(item({ pending: 'sell', holding: true }), '2026-12-04')).toContain('12 月 7 日开盘卖出')
-    expect(broadLine(item({ pending: 'buy' }), '2026-12-04')).toBe('沪深 300（510300）：12 月 4 日出现金叉，12 月 7 日开盘买入')
-    expect(broadLine(item({ lastSignal: { date: '2026-12-04', side: 'sell' } }), '2026-12-04')).toBe('沪深 300（510300）：12 月 4 日死叉（旧快照按当天收盘卖出）')
-    expect(broadLine(BROAD.items[0], '2026-12-04')).toBe('沪深 300（510300）：持有中（11 月 27 日金叉买入）')
-    expect(broadLine(BROAD.items[1], '2026-12-04')).toBe('创业板指（159915）：空仓，等牛市里的下一个金叉（11 月 20 日死叉卖出）')
+    expect(broadLine(item({ pending: 'buy' }), '2026-12-04')).toBe('沪深 300（510300）：12 月 4 日出现买入信号，12 月 7 日开盘买入')
+    expect(broadLine(item({ lastSignal: { date: '2026-12-04', side: 'sell' } }), '2026-12-04')).toBe('沪深 300（510300）：12 月 4 日出现卖出信号（旧记录按当天收盘卖出）')
+    expect(broadLine(BROAD.items[0], '2026-12-04')).toBe('沪深 300（510300）：持有中（11 月 27 日按信号买入）')
+    expect(broadLine(BROAD.items[1], '2026-12-04')).toBe('创业板指（159915）：没拿着，等牛市里下一次买入信号（11 月 20 日按信号卖出）')
   })
 
-  it('读当前档位、转债溢价率和③本月配置，底部加仓只用谷底回补', async () => {
+  it('读当前档位、转债溢价率和③本月配置，大跌加仓只看第③条', async () => {
     const fetcher = vi.fn(async (url: string) => (String(url).includes('macro-posture') ? json(POSTURE) : String(url).includes('refill-shadow') ? json(REFILL) : String(url).includes('etf-timing-broad') ? json(BROAD) : json(MARKET))) as unknown as typeof fetch
     render(<MemoryRouter><OwnerRulesCard fetcher={fetcher} /></MemoryRouter>)
     const card = screen.getByRole('region', { name: '我的策略' })
@@ -62,13 +62,13 @@ describe('我的策略卡片', () => {
     expect(within(card).getByTestId('ip-rule-posture').textContent).toContain('11 月底正式定下的股票比例为 85%')
     expect(within(card).getByTestId('ip-rule-posture').textContent).toContain('只管按月调整的那 40%，不管个股')
     expect((await within(card).findByTestId('ip-rule-cbond')).textContent).toContain('65.2%')
-    expect(within(card).getByRole('link', { name: '可转债双低' }).getAttribute('href')).toBe('/invest/cbond-double-low-guide')
+    expect(within(card).getByRole('link', { name: '最便宜的 20 只名单' }).getAttribute('href')).toBe('/invest/cbond-double-low-guide')
     expect((await within(card).findByText(/管理期货 15%/)).getAttribute('data-testid')).toBe('ip-rule-refill')
-    expect(within(card).getByRole('link', { name: '谷底回补 + 管理期货补位' }).getAttribute('href')).toBe('/invest/strategy-lab?tab=forward')
+    expect(within(card).getByRole('link', { name: '还在验证' }).getAttribute('href')).toBe('/invest/strategy-lab?tab=forward')
     expect(within(card).queryByText(/513530/)).toBeNull()
-    expect((await within(card).findByText(/持有中（11 月 27 日金叉买入）/))).toBeTruthy()
+    expect((await within(card).findByText(/持有中（11 月 27 日按信号买入）/))).toBeTruthy()
     expect(within(card).getByTestId('ip-rule-broad').textContent).toContain('牛市')
-    expect(within(card).getByTestId('ip-rule-bottom').textContent).toContain('底部加仓只用③的谷底回补')
+    expect(within(card).getByTestId('ip-rule-bottom').textContent).toContain('大跌时想加仓，只看第③条')
   })
 
   it('ETF 只筛出同日待执行项，异日快照标为待核实', async () => {
@@ -159,7 +159,7 @@ describe('我的策略卡片', () => {
   })
 })
 
-it('12-31 的金叉明确在下一年的首个 A 股交易日执行', () => {
+it('12-31 的买入信号明确在下一年的首个 A 股交易日执行', () => {
   const signal = item({ date: '2026-12-31', pending: 'buy' })
   const line = broadLine(signal, signal.date, false, new Date('2026-12-31T08:00:00Z'))
   expect(line).toContain('2027 年 1 月 4 日开盘买入')

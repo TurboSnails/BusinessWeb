@@ -34,7 +34,7 @@ export default function ChangePanel({
       <TriggersPanel embedded />
 
       <details className="cs-research-fold">
-        <summary>研究验证时间表 · {timeline.length} 项</summary>
+        <summary>哪些研究什么时候出结果 · {timeline.length} 项</summary>
         <p className="cs-muted">这些是唯一真正没见过的数据。到期前不投钱，判过了也只是「可以考虑」，改不改由你定。</p>
         <ol className="cs-timeline" data-testid="cs-change-timeline">
           {timeline.map(item => (
@@ -50,7 +50,7 @@ export default function ChangePanel({
         </ol>
       </details>
       <details className="cs-research-fold">
-        <summary>什么情况下会建议改现行规则</summary>
+        <summary>什么情况下该换掉这条规则</summary>
         <ul className="cs-change__rules" data-testid="cs-change-downgrade">
           {DOWNGRADE_RULES.map(line => <li key={line}>{line}</li>)}
         </ul>
