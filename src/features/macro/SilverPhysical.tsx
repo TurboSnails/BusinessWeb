@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react'
 import { Segmented } from '../../components/ui/PageTabs'
 import { PageDataFreshness } from '../../components/ui/PageDataFreshness'
 import { TableWrap } from '../../components/ui'
+import PlainFold from '../../components/PlainFold'
 import { datasetErrorText, isAbortError, loadDataset } from '../../utils/dataJson'
 import { isCalendarDate, type DatasetFreshness } from '../../utils/datasetEnvelope'
 import { responsiveHeight, useElementWidth } from '../../hooks/useElementWidth'
@@ -496,12 +497,16 @@ export default function SilverPhysical(): JSX.Element {
   const premLatest = premAll.at(-1)
   const premPrev = premAll.length > 1 ? premAll.at(-2) : undefined
 
+  const gap = premLatest?.exMed
+  const plain = status === 'loading' ? '正在读取白银数据。'
+    : status === 'error' ? '数据没读到，两张图暂缺。'
+      : gap === undefined ? '暂时没有上海和纽约的比价。'
+        : `扣掉税后，上海银价比纽约${gap >= 0 ? '贵' : '便宜'} ${fmtPct(Math.abs(gap))}。只作背景，不用做事。${freshness?.stale ? '数据偏旧。' : ''}`
+
   return (
-    <section className="silver-phys" aria-label="白银实物市场">
-      <header className="silver-phys__head">
-        <h2>白银实物市场</h2>
-        <p className="macro-muted">参照价格旁的实物背景，不参与阶段打分。</p>
-      </header>
+    <PlainFold id="silver-physical" title="白银实物市场" plain={plain}>
+    <div className="silver-phys">
+      <p className="macro-muted">参照价格旁的实物背景，不参与阶段打分。</p>
       {status === 'loading' && <p className="macro-muted" role="status">正在加载白银实物数据…</p>}
       {status === 'error' && <p className="macro-muted" role="status">{error ?? '数据读取失败'}，两张图暂缺。</p>}
       {status !== 'loading' && (
@@ -550,6 +555,7 @@ export default function SilverPhysical(): JSX.Element {
         <p>租赁利率突然上升，通常意味着伦敦市场上能借到的实物白银变紧。上海溢价持续走高，说明中国实物需求强、进口窗口打开。含税溢价里大约有 13 个百分点是增值税，看趋势比盯绝对值更有用。</p>
         <p>这些读数与站长持有白银相关（模拟组合里白银单列），只作背景，不参与阶段打分，也不构成买卖指令。</p>
       </div>
-    </section>
+    </div>
+    </PlainFold>
   )
 }

@@ -22,6 +22,7 @@ const dots: Record<Tone, string> = {
   risk: 'rf-dot rf-dot--bad', watch: 'rf-dot rf-dot--warn', support: 'rf-dot rf-dot--good', neutral: 'rf-dot', unknown: 'rf-dot hm-dot--open',
 }
 const Dot = ({ tone }: { tone: Tone }) => <i className={dots[tone]} aria-hidden="true" />
+const SHOWN = 2
 type Slot = { boards?: Board[]; failed?: boolean }
 
 /** children 放在仪表盘与仓位规则之间 */
@@ -162,7 +163,10 @@ function MarketReadings({ board, open }: { board: Board; open: (key: DetailKey) 
   const links = topics(board.market)
   const signals = board.readings.map(r => ({ ...signalOf(r, board), id: r.id, metrics: r.metrics }))
   const filter = signals.some(s => s.tone === requestedTone) ? requestedTone : undefined
-  const visible = signals.filter(s => !filter || filter === s.tone)
+  const matched = signals.filter(s => !filter || filter === s.tone)
+  const [all, setAll] = useState(false)
+  // 筛选时全部列出；默认只露前两项
+  const visible = filter || all ? matched : matched.slice(0, SHOWN)
   return <>
     {focus.dimension && <button className="rf-row hm-focus" data-tone={focus.tone} type="button" aria-haspopup="dialog"
       onClick={() => open(focus.dimension)}>
@@ -203,6 +207,9 @@ function MarketReadings({ board, open }: { board: Board; open: (key: DetailKey) 
             title={links[id].title}><ArrowUpRight size={16} aria-hidden="true" /></Link>
         </li>)}
     </ul>
+    {!filter && signals.length > SHOWN && <button type="button" className="rf-row hm-more" aria-expanded={all} onClick={() => setAll(v => !v)}>
+      {all ? `收起，只看前 ${SHOWN} 项` : `再看 ${signals.length - SHOWN} 项：${signals.slice(SHOWN).map(s => headings[s.id]).join('、')}`}
+    </button>}
     <p className="rf-row rf-sub hm-help">点击查看历史走势 · 小图各自缩放，最多显示 30 期</p>
   </>
 }

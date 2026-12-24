@@ -207,7 +207,9 @@ function outcome(metrics: Metrics): Outcome {
   return amount > 0 ? '盈利' : amount < 0 ? '亏损' : '持平'
 }
 
-type SeatView = { order: SeatOrder; filter: Outcome; query: string; open: string[]; full?: boolean }
+type SeatView = { order: SeatOrder; filter: Outcome; query: string; open: string[]; full?: boolean; all?: boolean }
+/** 没在搜、没在筛时先露这么多个仓位 */
+const SHOWN_SEATS = 3
 
 export function OwnerSeats({ linkFor, marks, holdings, tools }: { linkFor: Lookup; marks?: OwnerMarks; holdings: ProfitRow[]; tools?: HoldingsTools }) {
   const list = useListReturn<SeatView, HTMLDivElement>()
@@ -217,6 +219,7 @@ export function OwnerSeats({ linkFor, marks, holdings, tools }: { linkFor: Looku
   const [open, setOpen] = useState<string[]>(list.view?.open ?? [])
   const [full, setFull] = useState(list.view?.full ?? false)
   const [more, setMore] = useState(false)
+  const [all, setAll] = useState(list.view?.all ?? false)
   const { hash, key: visit } = useLocation()
   const theme = tools?.theme ?? null
   // 直接链到筛选栏时把它展开；从风险标签带着主题过来时只看结果，不用再展开
@@ -335,6 +338,8 @@ export function OwnerSeats({ linkFor, marks, holdings, tools }: { linkFor: Looku
   ) })
 
   const narrowed = filter !== '全部' || key !== ''
+  const clipped = !narrowed && !theme && tier === null && items.length > SHOWN_SEATS
+  const shown = clipped && !all ? items.slice(0, SHOWN_SEATS) : items
   return (
     <section className="rf-section hf-holdings" aria-labelledby="ip-holdings-title">
       <div className="rf-head">
@@ -394,9 +399,9 @@ export function OwnerSeats({ linkFor, marks, holdings, tools }: { linkFor: Looku
         </div>}
       </div>
       <div role="group" aria-label={full ? '持仓完整表格' : '仓位列表'} ref={list.root}
-        onClickCapture={e => list.remember(e, { order, filter, query, open, full })}>
+        onClickCapture={e => list.remember(e, { order, filter, query, open, full, all })}>
         {full ? <div className="rf-panel rf-panel--pad">{tools?.table}</div> : byTier
-          ? tiers.filter(t => items.some(i => i.tier === t.tier)).map(t => {
+          ? tiers.filter(t => shown.some(i => i.tier === t.tier)).map(t => {
               const drift = t.weight === null ? 0 : t.weight - t.target
               return <div key={t.tier} className="rf-panel hf-tier">
                 <div className="rf-panel__bar">
@@ -407,11 +412,14 @@ export function OwnerSeats({ linkFor, marks, holdings, tools }: { linkFor: Looku
                     {t.tier === CHINA_RESERVE.tier && `，另预留${CHINA_RESERVE.label} ${CHINA_RESERVE.target}%`}
                   </span>
                 </div>
-                <ol>{items.filter(i => i.tier === t.tier).map(i => i.node)}</ol>
+                <ol>{shown.filter(i => i.tier === t.tier).map(i => i.node)}</ol>
               </div>
             })
-          : items.length > 0 && <ol className="rf-panel">{items.map(i => i.node)}</ol>}
+          : shown.length > 0 && <ol className="rf-panel">{shown.map(i => i.node)}</ol>}
       </div>
+      {!full && clipped && <button type="button" className="rf-btn hf-all" aria-expanded={all} onClick={() => setAll(v => !v)}>
+        {all ? `收起，只看前 ${SHOWN_SEATS} 个` : `再看 ${items.length - SHOWN_SEATS} 个仓位`}
+      </button>}
       {!full && found === 0 && <p role="status" className="hf-empty">未找到匹配的仓位。
         <button type="button" onClick={reset}>重置筛选</button>
       </p>}

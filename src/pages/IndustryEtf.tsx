@@ -4,19 +4,20 @@ import { Link } from 'react-router-dom'
 import { ChevronDown, SearchX } from 'lucide-react'
 import { PageTitle } from '../components/ui/PageTabs'
 import { EmptyState, Page } from '../components/ui'
+import PlainCard, { type PlainRow } from '../components/PlainCard'
 import { ETF_TECHNICAL_FILE, useEtfTechnicalState } from '../data/etfTechnical'
 import { INDUSTRY_GROUPS, TOTAL_ETF_COUNT } from '../data/industryEtf'
 import '../styles/etf-notes.css'
 import { useMediaQuery } from '../features/master-holdings/useLayout'
 import CrossBorderPremium from '../features/etf-list/CrossBorderPremium'
-import { premiumList, usePremiumFile } from '../features/etf-list/premium'
+import { PRICEY, premiumList, usePremiumFile } from '../features/etf-list/premium'
 import EtfListTable from '../features/etf-list/EtfListTable'
 import EtfListToolbar, { type SectionOption } from '../features/etf-list/EtfListToolbar'
 import EtfOverview, { EtfHowToRead } from '../features/etf-list/EtfOverview'
 import {
   BOND_FUNDS, DEFAULT_FILTERS, OTHER_ETFS, SECTION_BOND, SECTION_BROAD, SECTION_OTHER,
   buildRows, filterRows, joinTech, matchesQuery, matchesSection, nextSort, sortRows, summarize,
-  type EtfFilters, type EtfView, type SortKey, type SortState, type TrendStatus,
+  type EtfFilters, type EtfSummary, type EtfView, type SortKey, type SortState, type TrendStatus,
 } from '../features/etf-list/model'
 
 const ROWS = buildRows()
@@ -52,6 +53,22 @@ const trendMix = (views: EtfView[]): string =>
     .map(([status, word]) => [views.filter(v => v.trend.status === status).length, word] as const)
     .filter(([n]) => n > 0).map(([n, word]) => `${n} 只${word}`).join('，')
 
+/** 页顶结论：行情没读到时不下结论 */
+function TodayCard({ summary, status, premium }: { summary: EtfSummary; status: 'loading' | 'ready' | 'error'; premium: PlainRow }): JSX.Element {
+  if (status === 'loading') return <PlainCard testId="etf-plain" tone="missing" title="正在读取最新行情…" action="等数据读完再看。" rows={[]} />
+  const { counted, up, sideways, down, groups } = summary
+  if (status === 'error' || counted === 0) {
+    return <PlainCard testId="etf-plain" tone="missing" title="最新行情没读到，现在看不出涨跌" action="先别按这页下判断，过一会儿再来看。" rows={[premium]} />
+  }
+  const rows: PlainRow[] = groups.length > 1 ? [
+    { id: 'strong', label: '近 20 日最强', word: groups[0].name, tone: 'mid' },
+    { id: 'weak', label: '近 20 日最弱', word: groups[groups.length - 1].name, tone: 'mid' },
+  ] : []
+  return <PlainCard testId="etf-plain" title={`${counted} 只场内基金：${up} 只往上，${sideways} 只没方向，${down} 只往下`}
+    action="这页只看走势，不用照着买卖。要买海外基金，先看有没有加价。" rows={[...rows, premium]}
+    note={`数据到 ${summary.asOf}。走势不代表贵不贵。`} />
+}
+
 /** open：手机上默认收起，只看标题和走势汇总；筛选、排序过就全部打开。换状态靠外层 key 重建，中间手动开合不受影响 */
 function ListSection({ def, views, premiums, sort, onSort, asOf, open }: {
   def: SectionDef; views: EtfView[]; premiums: ReadonlyMap<string, number>; sort: SortState; onSort(key: SortKey): void; asOf: string | null; open: boolean
@@ -78,6 +95,12 @@ export default function IndustryEtf(): JSX.Element {
   const { map: tech, status, retry } = useEtfTechnicalState()
   const premiumFile = usePremiumFile()
   const premiums = useMemo(() => new Map(premiumList(premiumFile.data?.data).map(p => [p.code, p.premium])), [premiumFile.data])
+  const priceyCount = [...premiums.values()].filter(p => p > PRICEY).length
+  const premiumRow: PlainRow = { id: 'premium', label: '海外基金加价', ...(
+    premiumFile.loading && !premiumFile.data ? { word: '正在读取', tone: 'missing' as const }
+      : premiumFile.error || premiums.size === 0 ? { word: '没读到，看不出', tone: 'missing' as const }
+        : priceyCount ? { word: `${priceyCount} 只在加价卖，先别买`, tone: 'bad' as const }
+          : { word: '没有明显加价', tone: 'good' as const }) }
   const [filters, setFilters] = useState<EtfFilters>(DEFAULT_FILTERS)
   const [sort, setSort] = useState<SortState>(null)
   const listRef = useRef<HTMLDivElement>(null)
@@ -111,9 +134,10 @@ export default function IndustryEtf(): JSX.Element {
         各类 ETF 的区别见<Link to="/invest/etf">类型与风险</Link>。仅供研究，不构成投资建议。
       </p>
 
+      <TodayCard summary={summary} status={status} premium={premiumRow} />
       <EtfOverview summary={summary} status={status} onRetry={retry} onPickGroup={pickGroup} />
-      <EtfHowToRead />
       <CrossBorderPremium state={premiumFile} />
+      <EtfHowToRead />
 
       <InvestmentOutline label="基金清单目录" items={[
         { id: 'etf-filter', label: '筛选' },

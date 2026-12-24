@@ -1,15 +1,4 @@
-.silver-phys {
-  display: grid;
-  gap: 16px;
-  min-width: 0;
-  max-width: 100%;
-  padding: 16px 18px;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  background: var(--bg-card);
-}
-.silver-phys__head h2 { margin: 0 0 4px; font-size: 1.1rem; font-weight: 600; font-family: var(--font-serif); }
-.silver-phys__head p { margin: 0; }
+.silver-phys { display: grid; gap: 16px; min-width: 0; max-width: 100%; }
 .silver-phys__block { display: grid; gap: 8px; min-width: 0; }
 .silver-phys__title h3 { margin: 0 0 4px; font-size: 1rem; font-weight: 600; }
 .silver-phys__title--row {

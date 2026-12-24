@@ -30,6 +30,7 @@ vi.mock('../utils/dataJson', async importOriginal => {
 })
 
 const NOW = '2026-11-28T12:00:00.000Z'
+const SPLIT = '钱分在哪、今天谁在拉动'
 const TOOLS = '计划工具（可选）：预算、配置类别、检查日、复盘、备份'
 const STRESS = '压力测试'
 const SIZING = '仓位控制'
@@ -112,7 +113,7 @@ describe('MyPlan 首页布局（作者持仓在上）', () => {
     for (const id of ['ip-themes-title', 'ip-owner-stress-title', 'ip-sizing-title', 'ip-owner-valuation-title', 'ip-owner-books-title', 'ip-owner-objective-title', 'ip-owner-rules-title']) {
       expect(document.getElementById(id)).toBeTruthy()
     }
-    expect(outline()).toEqual(['我的持仓与收益', '一个仓位，三只证券', ...RISK_TITLES, ...BASIS_TITLES, ...REVIEW_TITLES, TOOLS])
+    expect(outline()).toEqual(['我的持仓与收益', SPLIT, '一个仓位，三只证券', ...RISK_TITLES, ...BASIS_TITLES, ...REVIEW_TITLES, TOOLS])
     // 2026-12-06 起不再对照 25% 回撤线：压力测试不标超线，改为按新目标评估（先给现组合结论，旧组合折叠可查）
     expect(within(screen.getByRole('region', { name: STRESS, hidden: true })).queryByTestId('ip-stress-line')).toBeNull()
     expect(screen.queryByText(/超过 25% 回撤线/)).toBeNull()
@@ -147,7 +148,7 @@ describe('MyPlan 首页布局（作者持仓在上）', () => {
     renderPage()
     visitAll()
     showTable()
-    expect(outline()).toEqual(['我的持仓与收益', '一个仓位，三只证券', ...RISK_TITLES, ...BASIS_TITLES, ...REVIEW_TITLES, TOOLS])
+    expect(outline()).toEqual(['我的持仓与收益', SPLIT, '一个仓位，三只证券', ...RISK_TITLES, ...BASIS_TITLES, ...REVIEW_TITLES, TOOLS])
     await waitFor(() => expect(bodyRows()).toHaveLength(4))
     expect(holdingsTable().textContent).not.toContain('ZZZ 本机样例')
     expect(screen.getByRole('table', { name: /^按主题/, hidden: true }).textContent).not.toContain('本机主题')

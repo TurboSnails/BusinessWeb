@@ -15,6 +15,7 @@ import {
   rowKeyHandlers,
   useExpandSet,
 } from './OverviewExpand'
+import PlainFold from '../../components/PlainFold'
 import { MASTERS } from './masters'
 import type { CycleView, Lean, MasterTake, TakeItem } from './types'
 
@@ -222,11 +223,8 @@ export default function OverviewMasters({
 
   if (staticOnly || !takes) {
     return (
-      <section id="mm-masters" className="mm-overview__masters" aria-labelledby="mm-masters-title">
-        <div className="mm-section__head">
-          <h2 id="mm-masters-title">九位大师：现在怎么看，靠不靠谱</h2>
-          {headActions}
-        </div>
+      <PlainFold id="mm-masters" className="mm-overview__masters" title="九位大师：现在怎么看，靠不靠谱" plain="数据还没到。可以先点开看每一位的方法。">
+        <div className="mm-section__head">{headActions}</div>
         <p className="mm-overview__section-lead">{SECTION_LEAD} 读数尚未就绪时，先看适合回答的问题与方法入口。</p>
         <ul className="mm-overview__master-list">
           {MASTERS.map(master => (
@@ -238,7 +236,7 @@ export default function OverviewMasters({
             />
           ))}
         </ul>
-      </section>
+      </PlainFold>
     )
   }
 
@@ -247,12 +245,12 @@ export default function OverviewMasters({
     items: takes.filter(t => t.mode === mode),
   })).filter(g => g.items.length > 0)
 
+  const size = (mode: MasterTake['mode']) => takes.filter(t => t.mode === mode).length
+  const plain = `${takes.length} 位里，${size('rule')} 位有写明的规则，${size('checklist')} 位能一条条对数据，${size('reference')} 位只能当线索看。`
+
   return (
-    <section id="mm-masters" className="mm-overview__masters" aria-labelledby="mm-masters-title">
-      <div className="mm-section__head">
-        <h2 id="mm-masters-title">九位大师：现在怎么看，靠不靠谱</h2>
-        {headActions}
-      </div>
+    <PlainFold id="mm-masters" className="mm-overview__masters" title="九位大师：现在怎么看，靠不靠谱" plain={plain}>
+      <div className="mm-section__head">{headActions}</div>
       <p className="mm-overview__section-lead">{SECTION_LEAD}</p>
       {groups.map(group => (
         <div key={group.mode} className="mm-overview__master-group">
@@ -270,6 +268,6 @@ export default function OverviewMasters({
           </ul>
         </div>
       ))}
-    </section>
+    </PlainFold>
   )
 }

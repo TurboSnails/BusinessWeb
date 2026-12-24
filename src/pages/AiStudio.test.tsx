@@ -1,5 +1,5 @@
 import React from 'react'
-import { cleanup, render, screen, within } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import AiStudio from './AiStudio'
@@ -61,7 +61,7 @@ describe('AiStudio', () => {
   it('候选方向：进行中之外的推荐方向按数据排序成行，带匹配度和状态', () => {
     wrap()
     const section = screen.getByRole('heading', { level: 2, name: /候选方向/ }).closest('section') as HTMLElement
-    const mainList = section.querySelector(':scope > .alh-rows') as HTMLElement
+    const mainList = section.querySelector('.pf-body > .alh-rows') as HTMLElement
     const links = within(mainList).getAllByRole('link')
     const candidates = recommendedDirections().filter(d => d.status !== '进行中')
     expect(links.map(a => a.getAttribute('href'))).toEqual(candidates.map(d => `/ai/${d.slug}`))
@@ -73,7 +73,7 @@ describe('AiStudio', () => {
     const { container } = wrap()
     const hrefs = [
       ...within(container.querySelector('#lab-now') as HTMLElement).getAllByRole('link'),
-      ...within(container.querySelector('#lab-directions > .alh-rows') as HTMLElement).getAllByRole('link'),
+      ...within(container.querySelector('#lab-directions .pf-body > .alh-rows') as HTMLElement).getAllByRole('link'),
     ].map(a => a.getAttribute('href'))
     expect([...hrefs].sort()).toEqual(recommendedDirections().map(d => `/ai/${d.slug}`).sort())
   })
@@ -122,6 +122,19 @@ describe('AiStudio', () => {
     const tocIds = ['lab-now', 'lab-works', 'lab-directions', 'lab-principle', ...(hasAsk ? ['lab-ask'] : [])]
     expect(within(toc).getAllByRole('link').map(a => a.getAttribute('href'))).toEqual(tocIds.map(id => `#${id}`))
     expect(toc.compareDocumentPosition(container.querySelector('#lab-now') as Node) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  })
+
+  it('最上面一张卡片说清在做什么，下面各块默认收起、点得开', () => {
+    const { container } = wrap()
+    const card = screen.getByTestId('lab-plain')
+    const running = recommendedDirections().filter(d => d.status === '进行中')
+    expect(card.textContent).toContain(`现在有 ${running.length} 个方向在做，${LAB_SHOWCASE.length} 个作品能直接用`)
+    for (const d of running) expect(card.textContent).toContain(d.title)
+    const folds = [...container.querySelectorAll<HTMLDetailsElement>('details.pf-fold')]
+    expect(folds.length).toBeGreaterThanOrEqual(4)
+    expect(folds.some(f => f.open)).toBe(false)
+    fireEvent.click(folds[0].querySelector('summary')!)
+    expect(folds[0].open).toBe(true)
   })
 
   it('方向排序说明匹配的是作者自身条件', () => {

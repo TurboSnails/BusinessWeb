@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it } from 'vitest'
 import { ownerMarks } from '../investment-plan/ownerMarks'
@@ -39,6 +39,7 @@ describe('作者模拟组合', () => {
     render(<MemoryRouter><ModelTrackingView doc={ownerPlanDocument()} marks={marks}>
       {rows => <OwnerSeats marks={marks} holdings={rows} linkFor={() => null} />}
     </ModelTrackingView></MemoryRouter>)
+    fireEvent.click(screen.getByRole('button', { name: /再看 \d+ 个仓位/ }))
     for (const seat of book.seats) {
       const card = document.querySelector(`[data-seat="${seat.label}"]`)!
       expect(card.querySelector('[data-direction]')!.textContent).toContain(Math.abs(seat.drift).toFixed(2))

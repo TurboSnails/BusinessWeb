@@ -51,6 +51,19 @@ describe('今天几星 · 今日星级', () => {
     expect(document.body.textContent).not.toMatch(/建议买入|建议卖出|定投建议/)
   })
 
+  it('星级和结论一直露着，下面的长内容收起并各说一句', async () => {
+    stub(starFixture()); const { container } = renderPage()
+    await screen.findByText('4.6')
+    expect(screen.getByTestId('jx-plain').textContent).toContain('A 股现在 4.6 星')
+    expect(screen.getByText('4.6').closest('details')).toBeNull()
+    const folds = [...container.querySelectorAll<HTMLDetailsElement>('details.pf-fold')]
+    expect(folds).toHaveLength(5)
+    expect(folds.some(f => f.open)).toBe(false)
+    for (const id of ['js-industries', 'js-inputs', 'js-history']) {
+      expect(container.querySelector(`#${id} .pf-plain`)?.textContent).toMatch(/。$/)
+    }
+  })
+
   it('兼容旧文件并以中证全指口径回退', async () => {
     const { neutral, ...legacy } = starFixture()
     expect(neutral).toBeDefined()
@@ -72,6 +85,7 @@ describe('今天几星 · 今日星级', () => {
     stub(null, false); renderPage()
     expect((await screen.findByRole('alert')).textContent).toContain('数据暂时取不到')
     expect(screen.getByRole('button', { name: '重试' })).toBeTruthy()
+    expect(screen.queryByTestId('jx-plain')).toBeNull()
   })
 
   it('校验器拒绝越界星级、字符串数字与历史末日不等于数据日', () => {

@@ -501,7 +501,13 @@ export default function CompanyDetail(): JSX.Element {
           <BookOpen className="rf-icon" aria-hidden="true" /><h2 id="cd-headline-title">一句话结论</h2>
           {headlineTag && <span className="rf-sub"><span className="rf-dot rf-dot--warn" aria-hidden="true" />{headlineTag}</span>}
         </div>
-        <p className="rf-lead">{displayMissing(company.headline)}</p>
+        <p className="rf-lead">{displayMissing(company.plainLead ?? company.headline)}</p>
+        {company.plainLead && (
+          <details className="cd-more">
+            <summary className="summary-plain">原来的研究写法<ChevronRight className="rf-chevron" size={14} aria-hidden="true" /></summary>
+            <p className="rf-sub">{displayMissing(company.headline)}</p>
+          </details>
+        )}
         {company.certainty && <p className="rf-sub"><strong>确定性：</strong>{company.certainty}</p>}
         {company.duration && <p className="rf-sub"><strong>增长可持续期限：</strong>{company.duration}</p>}
         <details className="cd-more">

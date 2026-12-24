@@ -102,6 +102,8 @@ describe('SilverPhysical', () => {
     render(<SilverPhysical />)
     const region = await screen.findByRole('region', { name: '白银实物市场' })
     await waitFor(() => expect(within(region).getAllByText(/最新/).length).toBe(2))
+    expect(region.querySelector('.pf-plain')?.textContent).toMatch(/^扣掉税后，上海银价比纽约(贵|便宜) \d/)
+    expect(region.querySelector('details')!.open).toBe(false)
     expect(within(region).getAllByText('1.96%').length).toBeGreaterThan(0)
     expect(within(region).getAllByText('1.50%').length).toBeGreaterThan(0)
     expect(within(region).getAllByText(/SIH27→SIK27/).length).toBeGreaterThan(0)

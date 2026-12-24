@@ -16,6 +16,8 @@ import { applySplitAdjust } from './splitAdjust'
 import { applyInitialThesis } from './initialTheses'
 import { applyCoverage, loadStudies } from './coverage202612/model'
 import { applyHoldingReview, hasHoldingReview } from './coverage202612/holdings'
+import { withReadableName } from './readableNames'
+import { plainLeadOf } from './plainLead'
 
 const split = (s: string): string[] => (s ? s.split('；').map(x => x.trim()).filter(Boolean) : [])
 
@@ -569,6 +571,14 @@ const refreshMarket: Apply = c => {
   return applyCompanyMarketRefresh(applySplitAdjust(c, quote?.date), quote)
 }
 
+// 最后一步：没按最新财报重看过的公司配一句大白话（重看过的自己就写得明白）
+const withPlainLead: Apply = c => {
+  const plainLead = hasHoldingReview(c) ? undefined : plainLeadOf(c)
+  if (c.plainLead === plainLead) return c
+  const { plainLead: _old, ...rest } = c
+  return plainLead ? { ...rest, plainLead } : rest
+}
+
 export interface ResolvedMarket {
   base: Company[] // 手工研究页（不含程序化补全）
   merge: (generated: Company[]) => Company[] // 叠加程序化补全公司
@@ -582,10 +592,10 @@ export const resolveMarket = async (market: Market, opts?: { codes?: readonly st
   ])
   const withDetails = (list: Company[]): Company[] => list.map(c => (details[c.market + ':' + c.code] ? { ...c, ...details[c.market + ':' + c.code] } : c))
   const base =
-    market === 'us' ? withDetails(usBase).map(applySp500Reassessment).map(applySectorFactReview).map(applyHoldingReview).map(applySectorTaxonomy).map(refreshMarket).map(applyNoteRating)
-    : market === 'cn' ? withDetails(selectedCnBase).map(applyCnReassessment).map(applyCnSectorResearch).map(applySectorTaxonomy).map(refreshMarket).map(applyNoteRating)
+    market === 'us' ? withDetails(usBase).map(applySp500Reassessment).map(applySectorFactReview).map(applyHoldingReview).map(applySectorTaxonomy).map(refreshMarket).map(withReadableName).map(applyNoteRating).map(withPlainLead)
+    : market === 'cn' ? withDetails(selectedCnBase).map(applyCnReassessment).map(applyCnSectorResearch).map(applySectorTaxonomy).map(refreshMarket).map(withReadableName).map(applyNoteRating).map(withPlainLead)
     // 纳指100 新增（不在标普500 / 美股非标普池内）的公司，全部为手工研究页
-    : market === 'ndx' ? withDetails(ndxBase).map(applyHoldingReview).map(applySectorTaxonomy).map(refreshMarket).map(applyNoteRating)
+    : market === 'ndx' ? withDetails(ndxBase).map(applyHoldingReview).map(applySectorTaxonomy).map(refreshMarket).map(withReadableName).map(applyNoteRating).map(withPlainLead)
     : []
   const merge = (generated: Company[]): Company[] => {
     const map = new Map(base.map(c => [c.code, c]))
@@ -597,7 +607,7 @@ export const resolveMarket = async (market: Market, opts?: { codes?: readonly st
       map.set(g.code, applyCoverage(row, studies.get(g.market + ':' + g.code)))
     }
     // base 里已套过持仓复核的行不再过旧覆盖层，否则新结论会被 10 月的结论盖回去
-    return Array.from(map.values()).map(c => hasHoldingReview(c) ? c : applySectorFactReview(applySp500Reassessment(c))).map(applyCnReassessment).map(applyCnSectorResearch).map(applyHoldingReview).map(applySectorTaxonomy).map(refreshMarket).map(applyNoteRating).map(applyInitialThesis)
+    return Array.from(map.values()).map(c => hasHoldingReview(c) ? c : applySectorFactReview(applySp500Reassessment(c))).map(applyCnReassessment).map(applyCnSectorResearch).map(applyHoldingReview).map(applySectorTaxonomy).map(refreshMarket).map(withReadableName).map(applyNoteRating).map(applyInitialThesis).map(withPlainLead)
   }
   return { base, merge }
 }

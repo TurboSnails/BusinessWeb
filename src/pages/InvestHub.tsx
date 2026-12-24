@@ -352,10 +352,10 @@ export default function InvestHub(): JSX.Element {
               return <section key={group.id} id={'invest-' + group.id}
                 className={'inv-group inv-category' + (groupId === group.id ? ' is-target' : '')}>
                 {stageIndex >= 0 && <p className="inv-stage"><b>{stageIndex + 1}</b>{steps[stageIndex].name}</p>}
-                {group.collapsed
+                {group.collapsed || group.id === 'portfolio'
                   ? <details className="rf-panel rf-fold" open={group.id === groupId}>
                       <summary>
-                        <span className="rf-mono"><Archive className="rf-icon" aria-hidden="true" /></span>
+                        <span className="rf-mono">{group.collapsed ? <Archive className="rf-icon" aria-hidden="true" /> : <PieChart className="rf-icon" aria-hidden="true" />}</span>
                         <span>
                           <strong>{group.title} · {group.links.length} 项</strong>
                           {group.hint && <small className="rf-sub">{group.hint}</small>}

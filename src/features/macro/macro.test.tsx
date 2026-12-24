@@ -74,6 +74,23 @@ describe('宏观指标规则', () => {
 })
 
 describe('宏观温度页面', () => {
+  it('总览：异常的信号露在外面，正常的收起；参照价格等各块默认收起', () => {
+    const { container } = render(<MemoryRouter><OverviewView snap={snapshot} cn={null} /></MemoryRouter>)
+    const signals = screen.getByRole('region', { name: '六项风险信号' })
+    const normal = signals.querySelector<HTMLDetailsElement>('details.risk-normal')
+    if (normal) {
+      expect(normal.open).toBe(false)
+      expect(normal.querySelector('.risk-tag--red, .risk-tag--yellow, .risk-tag--gray')).toBeNull()
+    }
+    for (const tag of signals.querySelectorAll('.risk-tag--red, .risk-tag--yellow, .risk-tag--gray')) {
+      expect(tag.closest('.risk-normal')).toBeNull()
+    }
+    const folds = [...container.querySelectorAll<HTMLDetailsElement>('details.pf-fold')]
+    expect(folds.length).toBeGreaterThanOrEqual(3)
+    expect(folds.some(f => f.open)).toBe(false)
+    expect(container.querySelector('#macro-assets .pf-plain')?.textContent).toContain('只作参考')
+  })
+
   it('四个主入口兼容原市场链接，切换后恢复上次选择的地区', async () => {
     renderAt('/monitor?tab=cn')
     const nav = within(screen.getByRole('tablist', { name: '宏观温度栏目' }))
@@ -81,7 +98,7 @@ describe('宏观温度页面', () => {
     expect(screen.getByRole('button', { name: '中国宏观' }).getAttribute('aria-pressed')).toBe('true')
     fireEvent.click(nav.getByRole('tab', { name: '风险总览' }))
     const signals = await screen.findByRole('region', { name: '六项风险信号' })
-    expect(signals.querySelectorAll('details')).toHaveLength(6)
+    expect(signals.querySelectorAll('details:not(.risk-normal)')).toHaveLength(6)
     fireEvent.click(nav.getByRole('tab', { name: '地区数据' }))
     expect(screen.getByRole('button', { name: '中国宏观' }).getAttribute('aria-pressed')).toBe('true')
   })

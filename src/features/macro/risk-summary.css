@@ -54,9 +54,11 @@
   list-style: none;
 }
 .risk-evidence summary::-webkit-details-marker { display: none; }
+.risk-evidence .risk-normal > summary { display: block; color: var(--accent-ink); }
+.risk-evidence .risk-normal[open] > summary svg { transform: none; }
 .risk-evidence summary:hover { color: var(--accent-ink); }
 .risk-evidence summary small { font-weight: 400; margin-top: 2px; display: block; }
-.risk-evidence details[open] svg { transform: rotate(180deg); }
+.risk-evidence details[open] > summary svg { transform: rotate(180deg); }
 .risk-evidence p { font-size: 13px; margin: 0 0 8px; }
 .risk-tag { padding: 3px 8px; border-radius: 5px; font-size: 12px; }
 .risk-tag--green { background: var(--tone-good-soft); color: var(--tone-good); }

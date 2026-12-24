@@ -12,7 +12,7 @@ export type ListMarketRefresh = Pick<NonNullable<Company['marketRefresh']>, 'che
 
 /**
  * 公司库列表读到的全部字段：
- * - 展示 / 搜索 / 链接：code、name、market、headline、rating
+ * - 展示 / 搜索 / 链接：code、name、market、headline、plainLead、rating
  * - 筛选与计数：sector、theme、region（分组）、rating（评级归档）、batch（覆盖说明里的成分补入计数）
  * - 成熟度（researchStage）：auto、reviewed、researchReport、scenarios（price）
  * - 估值格子与估值筛选：valuation（ValuationCore）、marketRefresh
@@ -21,7 +21,7 @@ export type ListMarketRefresh = Pick<NonNullable<Company['marketRefresh']>, 'che
  * - 综合筛选视图的导出：asOf
  * 完整 Company 结构上兼容它，所以全量回退路径的结果可以直接当列表用。
  */
-export type ListCompany = Pick<Company, 'code' | 'name' | 'market' | 'sector' | 'batch' | 'theme' | 'region' | 'rating' | 'headline' | 'asOf' | 'auto' | 'reviewed' | 'researchReport'> & {
+export type ListCompany = Pick<Company, 'code' | 'name' | 'market' | 'sector' | 'batch' | 'theme' | 'region' | 'rating' | 'headline' | 'plainLead' | 'asOf' | 'auto' | 'reviewed' | 'researchReport'> & {
   scenarios?: { name: string; price: ScenarioPrice }[]
   marketRefresh?: ListMarketRefresh
   valuation?: ValuationCore
@@ -43,7 +43,7 @@ export interface CompanyListPayload {
   companies: ListCompany[]
 }
 
-const LIST_KEYS = ['code', 'name', 'market', 'sector', 'batch', 'theme', 'region', 'rating', 'headline', 'asOf', 'auto', 'reviewed', 'researchReport'] as const
+const LIST_KEYS = ['code', 'name', 'market', 'sector', 'batch', 'theme', 'region', 'rating', 'headline', 'plainLead', 'asOf', 'auto', 'reviewed', 'researchReport'] as const
 
 /** 只保留 PE 可信度判定需要的盈利输入和旧提醒锚点失效标记 */
 const PE_INPUTS = ['epsForward', 'epsTrailingTwelveMonths', 'retiredResearchAnchor'] as const

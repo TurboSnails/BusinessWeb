@@ -7,6 +7,7 @@ import { ModelTrackingView } from './ModelTrackingView'
 import { DailyDrivers, FundAllocation, OwnerSeats, OwnerKellyDetails, ObservationRoom } from './OwnerSeats'
 
 const LIST = '仓位列表'
+const showAll = () => fireEvent.click(screen.getByRole('button', { name: /再看 \d+ 个仓位/ }))
 const seatOf = (name: string) => within(screen.getByRole('group', { name: LIST })).getAllByRole('listitem')
   .find(row => row.querySelector('summary strong')?.textContent === name)!
 
@@ -20,6 +21,9 @@ it('九个仓位分组，候选与观察名单独立，披露手动覆盖和整�
       <ObservationRoom linkFor={linkFor} />
     </MemoryRouter>,
   )
+  // 默认只露前 3 个仓位，点开才是全部
+  expect(screen.getAllByRole('listitem')).toHaveLength(3)
+  showAll()
   expect(screen.getAllByRole('listitem')).toHaveLength(9)
   const seats = ['定制芯片', '加速芯片', '半导体制造', 'AI 医疗应用', '金融', 'AI 云', '航天', '白银', '中概股'].map(seatOf)
   expect(screen.getByLabelText('资金分配').textContent).toMatch(/已投入.*81%.*中概股预留.*10%.*可用现金.*9%/)
@@ -66,6 +70,7 @@ it('按实际持有股数合并两只股票的盈亏和分母，待选仓不产�
     {rows => <OwnerSeats marks={marks} holdings={rows} linkFor={() => null} />}
   </ModelTrackingView></MemoryRouter>
   const { rerender } = render(view(marks))
+  showAll()
   const list = screen.getByRole('group', { name: LIST })
   const labels = () => [...list.querySelectorAll('summary strong')].map(el => el.textContent)
   fireEvent.click(screen.getByRole('button', { name: '按当日贡献' }))
@@ -118,6 +123,7 @@ it('从公司页返回恢复排序、多个展开仓位和原证券焦点', () =
     </Routes>
   </MemoryRouter>)
   fireEvent.click(screen.getByText('按偏离'))
+  showAll()
   for (const label of ['AI 云', '中概股']) fireEvent.click(screen.getAllByText(label)[0].closest('summary')!)
   fireEvent.click(screen.getByRole('link', { name: 'GOOG' }))
   fireEvent.click(screen.getByText('返回'))
@@ -172,4 +178,17 @@ it('当日拉动按盈亏从高到低排；没有报价时照实说明，不画�
   const empty = screen.getByRole('group', { name: '今天谁在拉动' })
   expect(within(empty).queryAllByRole('listitem')).toHaveLength(0)
   expect(empty.textContent).toContain('等待当日报价和昨收价')
+})
+
+it('默认露前 3 个仓位；搜索能搜到收起的仓位，清空后仍只露 3 个', () => {
+  render(<MemoryRouter><OwnerSeats holdings={[]} linkFor={() => null} /></MemoryRouter>)
+  const list = screen.getByRole('group', { name: LIST })
+  expect(within(list).getAllByRole('listitem')).toHaveLength(3)
+  expect(screen.getByRole('button', { name: '再看 6 个仓位' }).getAttribute('aria-expanded')).toBe('false')
+  fireEvent.click(screen.getByRole('button', { name: /筛选与更多/ }))
+  fireEvent.change(screen.getByRole('searchbox', { name: '搜索模拟持仓' }), { target: { value: '白银' } })
+  expect(seatOf('白银')).toBeTruthy()
+  expect(screen.queryByRole('button', { name: /个仓位$/ })).toBeNull()
+  fireEvent.click(screen.getByRole('button', { name: '清空仓位搜索' }))
+  expect(within(list).getAllByRole('listitem')).toHaveLength(3)
 })

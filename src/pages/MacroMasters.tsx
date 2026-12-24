@@ -2,6 +2,8 @@ import { MASTER_VIEWS, type MastersView } from './MacroMasters.data'
 import React, { Suspense, lazy, useMemo } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import PlainCard from '../components/PlainCard'
+import PlainFold from '../components/PlainFold'
+import { tierDef, useCompositePosture } from '../features/macro-posture/composite/load'
 import { Page, PageTabs } from '../components/ui'
 import { buildChanges, useMastersHistory } from '../features/macro-masters/changes'
 import { buildCycleView } from '../features/macro-masters/cycleView'
@@ -76,6 +78,15 @@ function NineMasters({ tabs }: { tabs: React.ReactNode }): JSX.Element {
   const view = readings.state === 'ok' ? buildCycleView(map) : null
   const series = useMemo(() => (readings.state === 'ok' ? readings.series ?? {} : {}), [readings])
   const history = useMastersHistory()
+  const composite = useCompositePosture()
+  let compositePlain = composite.status === 'error' ? '这份结论暂时读不到。' : '正在读取…'
+  if (composite.status === 'ready') {
+    const { final } = composite.data.current
+    const tier = tierDef(composite.data, final.tier)
+    compositePlain = tier && final.equityShare != null && Number.isFinite(final.equityShare)
+      ? `本站另算的结果是「${tier.label}」：股票放到你自己上限的 ${Number((final.equityShare * 100).toFixed(1))}%。`
+      : '证据不够，暂时不给股票该放多少。'
+  }
   const context = useMemo(() => {
     if (readings.state !== 'ok') return null
     const regime = buildRegime(readings.readings, series)
@@ -101,7 +112,9 @@ function NineMasters({ tabs }: { tabs: React.ReactNode }): JSX.Element {
         action={<>不用动。股票放多少，只看<Link to="/invest/my-rules">「我的策略」</Link>。</>}
         note={`数据到 ${view.asOf}。是本站照他们公开讲过的方法对出来的，不是他们本人现在的看法。`} />}
 
-      <SummaryCard />
+      <PlainFold id="mm-composite" title="本站自己的攻守结论" plain={compositePlain}>
+        <SummaryCard />
+      </PlainFold>
 
       <OverviewJumpProvider>
         <OverviewNav ready={Boolean(changes)} />

@@ -41,6 +41,22 @@ export function RiskSummary({ snap, compact = false }: { snap: MacroSnapshot; co
     : triggers.length
       ? `${SIGNALS.length} 个信号里亮了 ${triggers.length} 个：` + triggers.map(r => r.name).join('、') + '。'
       : '六个信号都正常。'
+  const normal = rows.filter(r => r.tone === 'green')
+  const evidence = ({ signal, name, tone, quality, series }: typeof rows[number]) => {
+    const unit = signal.unit === 'pp' ? '个百分点' : signal.unit
+    const date = series?.latest?.date
+    return <details key={signal.id}>
+      <summary>
+        <span>{name}<small>{date || '无观测日期'}{series && snap.fetchedAt && !series.live ? ' · 沿用旧值' : ''}</small></span>
+        <strong>{values[signal.id] == null ? '—' : amount(signal.id, values[signal.id], unit)}</strong>
+        <span className={'risk-tag risk-tag--' + tone}>{tone === 'gray' ? QUALITY_LABEL[quality.quality] : labels[tone]}</span>
+        <ChevronDown size={15} aria-hidden="true"/>
+      </summary>
+      {quality.reason && <p>{quality.reason}</p>}
+      <p>{signal.name} · {signal.hint}</p>
+      <p>到 {amount(signal.id, signal.yellow, unit)} 要留意，到 {amount(signal.id, signal.red, unit)} 算危险。来源 {signal.source}</p>
+    </details>
+  }
   const date = (snap.fetchedAt ?? snap.checkedAt ?? snap.generatedAt).slice(0, 10)
   return <div className={compact ? 'risk-brief' : 'risk-overview'}>
     <section className="risk-summary" data-level={valid ? stage.level : 'unknown'} aria-label="风险预算阶段">
@@ -68,21 +84,11 @@ export function RiskSummary({ snap, compact = false }: { snap: MacroSnapshot; co
     </section>
     {!compact && <section className="risk-evidence" aria-label="六项风险信号">
       <div className="risk-line"><h2>六个信号</h2><small>点开看多少算危险</small></div>
-      {rows.map(({ signal, name, tone, quality, series }) => {
-        const unit = signal.unit === 'pp' ? '个百分点' : signal.unit
-        const date = series?.latest?.date
-        return <details key={signal.id}>
-          <summary>
-            <span>{name}<small>{date || '无观测日期'}{series && snap.fetchedAt && !series.live ? ' · 沿用旧值' : ''}</small></span>
-            <strong>{values[signal.id] == null ? '—' : amount(signal.id, values[signal.id], unit)}</strong>
-            <span className={'risk-tag risk-tag--' + tone}>{tone === 'gray' ? QUALITY_LABEL[quality.quality] : labels[tone]}</span>
-            <ChevronDown size={15} aria-hidden="true"/>
-          </summary>
-          {quality.reason && <p>{quality.reason}</p>}
-          <p>{signal.name} · {signal.hint}</p>
-          <p>到 {amount(signal.id, signal.yellow, unit)} 要留意，到 {amount(signal.id, signal.red, unit)} 算危险。来源 {signal.source}</p>
-        </details>
-      })}
+      {rows.filter(r => r.tone !== 'green').map(evidence)}
+      {normal.length > 0 && <details className="risk-normal">
+        <summary>{normal.length === rows.length ? `${normal.length} 个信号都正常` : `另外 ${normal.length} 个信号正常`}，点开看</summary>
+        {normal.map(evidence)}
+      </details>}
     </section>}
   </div>
 }

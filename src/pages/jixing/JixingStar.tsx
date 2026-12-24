@@ -5,6 +5,7 @@ import { Badge, Card, EmptyState, LoadError, Page, Segmented, TableWrap } from '
 import { PageTitle } from '../../components/ui/PageTabs'
 import JixingTabs, { JIXING_DISCLAIMER } from '../../features/jixing-tabs/JixingTabs'
 import { SampleFootnote } from '../../features/jixing-tabs/StatusBadge'
+import PlainFold from '../../components/PlainFold'
 import MoodChart from '../../features/market-mood/MoodChart'
 import { METHOD, asJixingStar, bandOf, fix, pct, signed, starTone, type JixingStarData, type NeutralCheckWindow, type NeutralStar, type StarCheck, type StarInput } from '../../features/jixing-star/model'
 import { erpVariantNote } from '../../features/macro/indicatorRegistry'
@@ -72,7 +73,10 @@ function Hero({ data }: { data: JixingStarData }): JSX.Element {
 function IndustriesCard({ data }: { data: NeutralStar }): JSX.Element {
   const sample = (metric: NeutralStar['industries'][number]['pe']): string =>
     metric.start ? `${metric.start}（${metric.n} 周）` : '—'
-  return <Card as="section" className="mm-card" title="一级行业估值分位" description={`${data.asOf} · ${data.count}/${data.industries.length} 个行业参与计算`}>
+  const ranked = data.industries.filter(r => r.cheapness !== null).sort((a, b) => b.cheapness! - a.cheapness!)
+  const plain = ranked.length > 1 ? `${ranked.length} 个大行业里，最便宜的是${ranked[0].name}，最贵的是${ranked[ranked.length - 1].name}。` : '能比较的行业不够。'
+  return <PlainFold id="js-industries" title="一级行业估值分位" plain={plain}>
+    <p className="mm-method">{`${data.asOf} · ${data.count}/${data.industries.length} 个行业参与计算`}</p>
     <TableWrap label="一级行业估值分位" stickyFirst>
       <table className="mm-table js-table">
         <thead><tr>{['行业', 'PE(TTM)', 'PE 分位', 'PB', 'PB 分位', '便宜度', 'PE 样本起点', 'PB 样本起点'].map(h => <th key={h} scope="col">{h}</th>)}</tr></thead>
@@ -92,7 +96,7 @@ function IndustriesCard({ data }: { data: NeutralStar }): JSX.Element {
       <SampleFootnote>通信服务（50）接续旧版电信业务（08）。2021-12-10 中证行业分类修订，部分行业成分调整，前后估值不完全可比。</SampleFootnote>
       <SampleFootnote>{METHOD.neutral}</SampleFootnote>
     </HowTo>
-  </Card>
+  </PlainFold>
 }
 
 function InputsCard({ data }: { data: JixingStarData }): JSX.Element {
@@ -103,7 +107,9 @@ function InputsCard({ data }: { data: JixingStarData }): JSX.Element {
     { key: 'pb', name: <>沪深市场 PB <Link to="/jixing/signals">信号板</Link></>, i: pb, value: fix(pb.value), median: fix(pb.median), hint: '越低越便宜' },
     { key: 'erp', name: <>股债性价比 <Link to="/jixing/signals">信号板</Link></>, i: erp, value: erp.value === null ? '—' : `${fix(erp.value)} 个百分点`, median: erp.median === null ? '—' : `${fix(erp.median)} 个百分点`, hint: '越高越便宜' },
   ]
-  return <Card as="section" className="mm-card" title="中证全指口径的三项输入" description={`同一交易日 ${data.asOf} 的数据；分位窗口为滚动近 ${data.params.windowYears} 年（不足时为已有全部历史）。`}>
+  const plain = pe.pct === null ? '市盈率的历史位置暂时没有数据。' : `整个市场的市盈率，比近 ${data.params.windowYears} 年里 ${Math.round(pe.pct)}% 的日子高。`
+  return <PlainFold id="js-inputs" title="中证全指口径的三项输入" plain={plain}>
+    <p className="mm-method">{`同一交易日 ${data.asOf} 的数据；分位窗口为滚动近 ${data.params.windowYears} 年（不足时为已有全部历史）。`}</p>
     <ul className="jx-links">
       <li><Link to="/jixing/table?code=000985">估值表 · 中证全指</Link></li>
       <li><Link to="/jixing/signals">牛熊信号板 · 股债性价比 / PB</Link></li>
@@ -126,7 +132,7 @@ function InputsCard({ data }: { data: JixingStarData }): JSX.Element {
     <SampleFootnote>{erpVariantNote('csi-all-share')}</SampleFootnote>
     <SampleFootnote>{METHOD.pct}</SampleFootnote>
     </HowTo>
-  </Card>
+  </PlainFold>
 }
 
 const RANGES = [{ id: '1', label: '近 1 年' }, { id: '3', label: '近 3 年' }, { id: '5', label: '近 5 年' }, { id: 'all', label: '全部' }]
@@ -144,7 +150,11 @@ function HistoryCard({ data }: { data: JixingStarData }): JSX.Element {
   }, [data, neutral, range])
   const inputPts = useMemo(() => data.inputsWeekly.map(p => ({ date: p[0], value: p[Number(inp)] as number | null })), [data, inp])
   const label = RANGES.find(r => r.id === range)?.label ?? ''
-  return <Card as="section" className="mm-card" title="历史星级" description={`自 ${neutral?.history[0]?.[0] ?? data.since.star ?? '—'} 起${neutral ? '按周采样' : '逐个交易日'}，点按或移动到图上读取星级。`}>
+  const main = data.neutral ?? data
+  const yearAgo = main.history.filter(p => p[0] <= back(main.asOf, 1)).at(-1)
+  const plain = typeof yearAgo?.[1] === 'number' ? `一年前是 ${yearAgo[1].toFixed(1)} 星，现在是 ${main.star.toFixed(1)} 星。` : '可以看星级以前是多少。'
+  return <PlainFold id="js-history" title="历史星级" plain={plain}>
+    <p className="mm-method">{`自 ${neutral?.history[0]?.[0] ?? data.since.star ?? '—'} 起${neutral ? '按周采样' : '逐个交易日'}，点按或移动到图上读取星级。`}</p>
     {data.neutral && <Segmented items={BASES} value={basis} onChange={setBasis} label="历史星级口径" />}
     <Segmented items={RANGES} value={range} onChange={setRange} label="历史星级区间" />
     <MoodChart
@@ -156,7 +166,7 @@ function HistoryCard({ data }: { data: JixingStarData }): JSX.Element {
     <h3 className="js-sub">输入的历史（周采样）</h3>
     <Segmented items={INPUTS} value={inp} onChange={setInp} label="输入历史曲线" />
     <MoodChart label={`${INPUTS.find(i => i.id === inp)?.label} 周线`} points={inputPts} format={v => (inp === '3' ? `${v.toFixed(1)}` : v.toFixed(2))} tipFormat={v => (inp === '3' ? `${v.toFixed(2)} 个百分点` : v.toFixed(2))} tick={yy} />
-  </Card>
+  </PlainFold>
 }
 
 function checkValue(star: number | null, ref: StarCheck): string {
@@ -176,7 +186,11 @@ function checkWindow(window: NeutralCheckWindow | null): string {
 
 function ChecksCard({ data }: { data: JixingStarData }): JSX.Element {
   const neutral = new Map(data.neutral?.checks.map(row => [row.date, row]))
-  return <Card as="section" className="mm-card" title="与螺丝钉星级对照" description="参考值来自公开文章及用户的小程序观察。偏差为本站星级减去参考星级，单位为星。">
+  const last = data.checks.at(-1)
+  const own = last ? neutral.get(last.date)?.star ?? last.star : null
+  const plain = last && own !== null ? `最近一次对照（${last.date}）：别人给 ${last.ref}，本站算 ${own.toFixed(1)} 星。` : '和别人公开的星级对一对。'
+  return <PlainFold id="js-checks" title="与螺丝钉星级对照" plain={plain}>
+    <p className="mm-method">参考值来自公开文章及用户的小程序观察。偏差为本站星级减去参考星级，单位为星。</p>
     <TableWrap label="星级对照" stickyFirst>
       <table className="mm-table js-table">
         <thead><tr>{['日期', '螺丝钉参考星级', '行业中性星级', '行业中性样本窗口', '中证全指口径星级'].map(h => <th key={h} scope="col">{h}</th>)}</tr></thead>
@@ -195,7 +209,7 @@ function ChecksCard({ data }: { data: JixingStarData }): JSX.Element {
       </table>
     </TableWrap>
     <SampleFootnote>{METHOD.differ}</SampleFootnote>
-  </Card>
+  </PlainFold>
 }
 
 export default function JixingStar(): JSX.Element {
@@ -236,7 +250,7 @@ export default function JixingStar(): JSX.Element {
         <InputsCard data={data} />
         <HistoryCard data={data} />
         <ChecksCard data={data} />
-        <Card as="section" className="mm-card" title="计算方法">
+        <PlainFold id="js-method" title="计算方法" plain="两种算法：一种不让银行地产拉偏，一种看整个市场。每天收盘后算一次。">
           <HowTo title="点开看两种算法和数据来源">
           <h3 className="js-sub">行业中性口径</h3>
           <ul className="js-list">
@@ -255,7 +269,7 @@ export default function JixingStar(): JSX.Element {
           </ul>
           <p className="mm-method">采集时间：{new Date(data.generatedAt).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false })}（北京）。公开来源：{data.sources.map((s, i) => <React.Fragment key={s.url}>{i ? '、' : ''}<a href={s.url} target="_blank" rel="noreferrer">{s.label}</a></React.Fragment>)}。</p>
           </HowTo>
-        </Card>
+        </PlainFold>
       </>}
     </Page>
   )

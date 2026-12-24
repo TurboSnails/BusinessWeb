@@ -14,6 +14,12 @@ vi.mock('../features/macro-posture/composite/SummaryCard', () => ({
   default: () => <section aria-label="本站宏观攻守结论"><h2>本站宏观攻守结论</h2></section>,
 }))
 
+const composite = vi.hoisted(() => ({ state: { status: 'loading' } as unknown }))
+vi.mock('../features/macro-posture/composite/load', async orig => ({
+  ...(await orig<typeof import('../features/macro-posture/composite/load')>()),
+  useCompositePosture: () => composite.state,
+}))
+
 vi.mock('../features/macro-masters/changes', async () => {
   const actual = await vi.importActual<typeof import('../features/macro-masters/changes')>('../features/macro-masters/changes')
   return { ...actual, useMastersHistory: vi.fn(() => ({ status: 'error' })) }
@@ -459,5 +465,28 @@ describe('六位精简版（原顶级投资人页）并入宏观大师', () => {
     mockOk()
     renderPage()
     expect(screen.getByRole('tab', { name: '九位全览' }).getAttribute('aria-selected')).toBe('true')
+  })
+})
+
+describe('收起的长内容', () => {
+  const plain = (id: string) => document.querySelector(`#${id} > details:not([open]) > summary`)!.textContent
+
+  it('攻守结论和九位大师默认收起，各有一句结果', () => {
+    mockOk()
+    composite.state = { status: 'ready', data: { tiers: [{ id: 'neutral', label: '中性' }], current: { final: { tier: 'neutral', equityShare: 0.7 } } } }
+    renderPage()
+    expect(plain('mm-composite')).toContain('本站另算的结果是「中性」：股票放到你自己上限的 70%。')
+    expect(plain('mm-masters')).toMatch(/9 位里，\d+ 位有写明的规则/)
+  })
+
+  it.each([
+    [{ status: 'loading' }, '正在读取…'], [{ status: 'error', message: 'x' }, '这份结论暂时读不到。'],
+  ])('攻守结论没读到时不给比例 %#', (state, text) => {
+    mockedUse.mockReturnValue({ state: 'loading' })
+    composite.state = state
+    renderPage()
+    expect(plain('mm-composite')).toContain(text)
+    expect(plain('mm-composite')).not.toContain('%')
+    expect(plain('mm-masters')).toContain('数据还没到')
   })
 })

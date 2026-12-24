@@ -19,6 +19,7 @@ const board = (market: Board['market'], label: string, date = '2026-12-17', opts
 })
 const tick = () => new Promise(r => setTimeout(r, 0))
 const mount = () => render(<MemoryRouter><HomeMarket /></MemoryRouter>)
+const expand = async () => fireEvent.click(await screen.findByRole('button', { name: /^再看 4 项/ }))
 
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ['Date'] }); vi.setSystemTime(new Date(2026, 11, 18, 12))
@@ -42,7 +43,8 @@ describe('HomeMarket', () => {
     expect(screen.getByRole('link', { name: /策略失效监测/ }).getAttribute('href')).toBe('/invest/strategy-health')
     expect(screen.getByRole('link', { name: /宏观攻守 · 美国/ }).getAttribute('href')).toBe('/invest/macro-posture?market=us')
     expect(screen.getByRole('link', { name: /美银临界压力信号（复刻）/ }).getAttribute('href')).toContain('view=stress')
-    await waitFor(() => expect(screen.getAllByRole('listitem')).toHaveLength(6))
+    await expand()
+    expect(screen.getAllByRole('listitem')).toHaveLength(6)
   })
 
   it('市场标签页支持左右键与首尾键，焦点跟随选中项', async () => {
@@ -58,9 +60,20 @@ describe('HomeMarket', () => {
     expect(screen.getByRole('tabpanel', { name: 'SPY' })).toBeTruthy()
   })
 
+  it('默认只露前两项读数，按钮写明还有哪几项', async () => {
+    mount()
+    const more = await screen.findByRole('button', { name: /^再看 4 项：/ })
+    expect(screen.getAllByRole('listitem')).toHaveLength(2)
+    fireEvent.click(more)
+    expect(screen.getAllByRole('listitem')).toHaveLength(6)
+    fireEvent.click(screen.getByRole('button', { name: '收起，只看前 2 项' }))
+    expect(screen.getAllByRole('listitem')).toHaveLength(2)
+  })
+
   it('六维读数带日期并可点进专题', async () => {
     mount()
-    await waitFor(() => expect(screen.getAllByRole('listitem')).toHaveLength(6))
+    await expand()
+    expect(screen.getAllByRole('listitem')).toHaveLength(6)
     expect(screen.getByRole('link', { name: /贵不贵专题/ }).getAttribute('href')).toContain('/invest/index-valuation')
     expect(screen.getAllByText('2026-12-17')).toHaveLength(6)
   })
@@ -77,7 +90,8 @@ describe('HomeMarket', () => {
   it('过期读数标待更新', async () => {
     load.mockImplementation(async (m: Board['market']) => [board(m, 'x', '2026-11-01')])
     mount()
-    await waitFor(() => expect(screen.getAllByText('待更新')).toHaveLength(6))
+    await expand()
+    expect(screen.getAllByText('待更新')).toHaveLength(6)
   })
 
   it('加载失败给重试，重试后恢复', async () => {
@@ -85,7 +99,8 @@ describe('HomeMarket', () => {
     mount()
     const retry = await screen.findByRole('button', { name: '重试六维读数' })
     fireEvent.click(retry)
-    await waitFor(() => expect(screen.getAllByRole('listitem')).toHaveLength(6))
+    await expand()
+    expect(screen.getAllByRole('listitem')).toHaveLength(6)
   })
 
   it('快速切换时旧请求不覆盖新市场', async () => {
@@ -126,6 +141,7 @@ describe('HomeMarket', () => {
 
   it('六张卡片原地打开，关闭后可以继续选其他维度',async()=>{
     mount()
+    await expand()
     const buttons = await screen.findAllByRole('button',{name:/^查看.+详情$/})
     expect(buttons).toHaveLength(6)
     for(const button of buttons) {
@@ -140,7 +156,8 @@ describe('HomeMarket', () => {
 
   it('不出现金额与账户字样', async () => {
     mount()
-    await waitFor(() => expect(screen.getAllByRole('listitem')).toHaveLength(6))
+    await expand()
+    expect(screen.getAllByRole('listitem')).toHaveLength(6)
     expect(document.body.textContent).not.toMatch(/账户|示例|复盘历史|历史快照|¥/)
   })
 
@@ -161,7 +178,8 @@ describe('HomeMarket', () => {
     fireEvent.click(screen.getByRole('button', { name: '需关注 1' }))
     expect(screen.getByText('偏贵')).toBeTruthy()
     fireEvent.click(screen.getByRole('tab', { name: 'A股' }))
-    await waitFor(() => expect(screen.getAllByRole('listitem')).toHaveLength(6))
+    await expand()
+    expect(screen.getAllByRole('listitem')).toHaveLength(6)
     expect(screen.getByRole('button', { name: '全部 6' }).getAttribute('aria-pressed')).toBe('true')
   })
 

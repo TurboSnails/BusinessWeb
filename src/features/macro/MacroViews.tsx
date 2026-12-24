@@ -16,6 +16,7 @@ import { QUALITY_LABEL, checkHkQuality, checkQuality, type QualityReport, type Q
 import { qualityItemName } from './qualityNames'
 import './macro.css'
 import { TableWrap } from '../../components/ui'
+import PlainFold from '../../components/PlainFold'
 
 const TONE_LABEL: Record<Tone, string> = { green: '正常', yellow: '警惕', red: '危险', blue: '信息', gray: '背景' }
 const TONE_ICON: Record<Tone, React.ElementType> = { green: CheckCircle2, yellow: AlertTriangle, red: OctagonAlert, blue: Minus, gray: Minus }
@@ -129,7 +130,7 @@ function AssetStrip({ snap }: { snap: MacroSnapshot }): JSX.Element | null {
   }
   const gs = snap.series.gold && snap.series.silver ? snap.series.gold.latest.value / snap.series.silver.latest.value : undefined
   return (
-    <section aria-label="参照价格">
+    <PlainFold id="macro-assets" title="参照价格" plain={`${items.map(i => `${i.name} ${fmt(snap.series[i.key].latest.value, i.digits)}`).join('，')}。只作参考。`}>
       <div className="macro-assets">
         {items.map(i => {
           const d = snap.series[i.key], c = change(d), p = percentileOf(d.long, d.latest.value)
@@ -145,7 +146,7 @@ function AssetStrip({ snap }: { snap: MacroSnapshot }): JSX.Element | null {
       </div>
       <p className="macro-muted macro-assets__note">只是参考，不影响上面的判断。{gs !== undefined && `现在 1 盎司黄金能换约 ${gs.toFixed(0)} 盎司白银。`}</p>
       {open && <IndicatorModal ind={open} d={snap.series[open.key]} onClose={close} />}
-    </section>
+    </PlainFold>
   )
 }
 
@@ -176,7 +177,7 @@ export function OverviewView({ snap, cn, hk = null, onRefresh }: { snap: MacroSn
   return (
     <div className="macro-stack">
       <RiskSummary snap={snap} />
-      <details className="macro-disclosure">
+      <details className="macro-disclosure" open={quality.issues.length > 0}>
         <summary>数据体检与来源 · {quality.issues.length ? quality.issues.length + ' 项需核实' : '读数正常'}</summary>
         <DataStamp snap={snap} />
         <QualityLine report={quality} />
@@ -207,14 +208,13 @@ export function OverviewView({ snap, cn, hk = null, onRefresh }: { snap: MacroSn
         )}
       </details>
       <CycleSummary cn={cn} />
-      <section className="macro-card macro-card--note" aria-label="使用原则">
-        <h3>这页怎么用</h3>
+      <PlainFold id="macro-usage" title="这页怎么用" plain="它只管风险放多少，不告诉你哪天买卖。每月看一次就够。">
         <ul>
           <li>宏观温度决定<b>风险预算</b>（能承受多大回撤、主动额度用不用），不决定买卖时点。</li>
           <li>阶段只看美国的六项信号：美国衰退与信用事件对全球资产的冲击最大；中国读数用来理解 A 股的基本面背景；港股只给恒指位置、港元汇率和南向资金这几项能自动拉到的读数，不含香港自己的 GDP 和通胀。</li>
           <li>任何阶段都<b>不做空、不加杠杆</b>；再平衡只在检查日按阈值做。每月更新一次就够了。</li>
         </ul>
-      </section>
+      </PlainFold>
     </div>
   )
 }

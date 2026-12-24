@@ -15,6 +15,7 @@ import { POOL_REPORT, POOL_REVIEW_DATE, poolOutsideRows, poolRows } from './cove
 import { SOFTWARE_REPORT, SOFTWARE_REVIEW_DATE, softwareRows } from './coverage202612/prioritySoftware'
 import { FIN_REPORT, FIN_REVIEW_DATE, finRows } from './coverage202612/priorityFin'
 import { FALLEN_REPORT, FALLEN_REVIEW_DATE, fallenRows } from './coverage202612/priorityFallen'
+import { COND_REPORT, COND_REVIEW_DATE, condRows } from './coverage202612/priorityCond'
 import { studyValuation } from './coverage202612/valuation'
 import { OUTSIDE_REVIEWS } from '../features/research/outsideReviews'
 import { researchDateOf } from '../features/signals/reportFreshness'
@@ -161,7 +162,7 @@ describe('A 股九家、美股外国公司四家按最新财报复核', () => {
     }
     const { items } = JSON.parse(readFileSync('src/data/noteOverrides.json', 'utf8')) as { items: Record<string, unknown> }
     expect(items['cn:603596']).toBeTruthy()
-    for (const study of [...priorityRows, ...hkRows, ...cnAdrRows, ...cnBigRows, ...bigRows, ...eventRows, ...hk2Rows, ...poolRows, ...softwareRows, ...finRows, ...fallenRows]) expect(items[study.key], study.key).toBeUndefined()
+    for (const study of [...priorityRows, ...hkRows, ...cnAdrRows, ...cnBigRows, ...bigRows, ...eventRows, ...hk2Rows, ...poolRows, ...softwareRows, ...finRows, ...fallenRows, ...condRows]) expect(items[study.key], study.key).toBeUndefined()
   })
 })
 
@@ -447,7 +448,7 @@ describe('美国软件和支付公司九家', () => {
 
 describe('各批复核的关键数字', () => {
   it('每一行都能在公司页看到：名字里带「现价」「市值」会被当成过期数字收起来', () => {
-    for (const study of [...priorityRows, ...hkRows, ...cnAdrRows, ...cnBigRows, ...bigRows, ...eventRows, ...hk2Rows, ...poolRows, ...softwareRows, ...finRows, ...fallenRows]) {
+    for (const study of [...priorityRows, ...hkRows, ...cnAdrRows, ...cnBigRows, ...bigRows, ...eventRows, ...hk2Rows, ...poolRows, ...softwareRows, ...finRows, ...fallenRows, ...condRows]) {
       const labels = new Set(pages.get(study.key)!.metrics.map(([k]) => k))
       expect(study.metrics.map(([k]) => k).filter(k => !labels.has(k)), study.key).toEqual([])
     }
@@ -555,6 +556,72 @@ describe('跌了很多的美国大公司九家', () => {
       const [bear, base] = study.model.cases.map(c => c.multiple)
       expect(base, study.key).toBeLessThanOrEqual(mid)
       expect(bear, study.key).toBeLessThan(past[0])
+    }
+  })
+})
+
+describe('评级还写着「条件关注」的港股和外国公司十一家', () => {
+  const gateOf = (s: (typeof condRows)[number]) => { const [low, base] = priceStudy(s).values; return (base + 2 * low) / 3 }
+  const report = readFileSync('public/' + COND_REPORT, 'utf8')
+  /** 2022–2025 年底的倍数（和各家模型同一口径；携程剔掉 2025 年卖股份的钱，亏钱的年份不算） */
+  const YEAR_END: Record<string, number[]> = {
+    'hk:09961': [12.2, 17.6, 17.9], 'adr:TCOM': [12.2, 17.6, 17.9], 'hk:01024': [20, 8.8, 11.7], 'hk:06618': [73, 26, 15.8, 23],
+    'hk:02331': [38.8, 15.5, 13.3, 14.8], 'hk:02313': [25.6, 24.1, 14.0, 14.2], 'hk:00914': [8.5, 8.7, 13.3, 13.8], 'cn:600585': [9.6, 12.0, 17.0, 15.2],
+    'hk:00836': [12.7, 5.6, 6.6, 5.9], 'hk:02057': [21.7, 13.9, 11.7, 12.7], 'adr:ZTO': [21.7, 13.9, 11.7, 12.7],
+    'hk:09626': [29], 'adr:BILI': [29], 'adr:ASML': [36.3, 34.4, 34.7, 36.8], 'adr:SAP': [37.6, 52.3, 33.6],
+  }
+  /** 水泥在利润低谷，悲观那年的盈利已经压得很低，倍数按正常年份的中间给，不要求低于每一年年底 */
+  const TROUGH = ['hk:00914', 'cn:600585']
+
+  it('公司页换成新结论、新情景和新报告，旧结论留档；没有一家到便宜价', () => {
+    expect(condRows.map(s => s.key)).toEqual(Object.keys(YEAR_END))
+    for (const study of condRows) {
+      const c = pages.get(study.key)!
+      const [low, base, high] = priceStudy(study).values
+      expect([c.headline, c.rating, c.auto], study.key).toEqual([study.headline, study.rating, false])
+      expect(c.plainLead, study.key).toBeUndefined()
+      expect(c.researchReport, study.key).toBe(`${COND_REPORT}#${study.key.replace(':', '-')}`)
+      expect(researchDateOf(c.marketRefresh?.originalAsOf ?? c.asOf), study.key).toEqual({ date: COND_REVIEW_DATE, basis: 'research' })
+      expect(applyHoldingReview(c), study.key).toBe(c)
+      const was = /评级(?:由|仍是)「([^」]+)」/.exec(study.change!)?.[1]
+      expect(was, study.key).toBeTruthy()
+      expect(metric(c, '上轮评级存档'), study.key).toContain(was)
+      const { price, priceDate } = c.marketRefresh!
+      if (priceDate === '2026-12-23') expect(price, study.key).toBeGreaterThan(gateOf(study))
+      expect(studyValuation({ ...c, marketRefresh: { ...c.marketRefresh!, priceDate: '2026-12-23' } }, study, '2026-12-25')!.value, study.key).toMatchObject({ low, base, high })
+      const old = /^原情景 ([\d.,]+) \/ ([\d.,]+) \/ ([\d.,]+)/.exec(study.change!)!.slice(1).map(n => Number(n.replace(/,/g, '')))
+      for (const n of old) expect(metric(c, '上轮情景假设存档').replace(/,/g, ''), `${study.key} ${n}`).toContain(String(n))
+    }
+  })
+
+  it('标题、纪律里写的便宜价和情景算出来的一致，来源齐，报告里都有', () => {
+    for (const study of condRows) {
+      for (const text of [study.headline, study.discipline.add]) {
+        const said = Number(/到 ([\d.,]+) (?:美元|港元|元)(?:左右|附近)/.exec(text)![1].replace(/,/g, ''))
+        expect(Math.abs(said / gateOf(study) - 1), `${study.key} ${said}`).toBeLessThan(0.02)
+      }
+      expect(study.sources.length, study.key).toBeGreaterThanOrEqual(3)
+      expect(study.sources.every(s => s.locator && s.asOf <= study.reviewedAt), study.key).toBe(true)
+      expect(report).toContain(`id="${study.key.replace(':', '-')}"`)
+      expect(report).toContain(study.headline)
+    }
+  })
+
+  it('不靠市场重新喜欢它：基准倍数不高于过去几年年底的中间，悲观倍数低于每一年年底', () => {
+    for (const study of condRows) {
+      const past = [...YEAR_END[study.key]].sort((a, b) => a - b)
+      const mid = (past[Math.floor((past.length - 1) / 2)] + past[Math.ceil((past.length - 1) / 2)]) / 2
+      const [bear, base] = study.model.cases.map(c => c.multiple)
+      expect(base, study.key).toBeLessThanOrEqual(mid)
+      expect(bear, study.key).toBeLessThanOrEqual(TROUGH.includes(study.key) ? mid : past[0])
+    }
+  })
+
+  it('两地上市的盈利假设是同一套，只换货币', () => {
+    const eps = (key: string) => condRows.find(s => s.key === key)!.model.cases.map(c => c.driver)
+    expect(eps('hk:00914')).toEqual(eps('cn:600585'))
+    for (const [h, a] of [['hk:09961', 'adr:TCOM'], ['hk:02057', 'adr:ZTO'], ['hk:09626', 'adr:BILI']]) {
+      eps(h).forEach((v, i) => expect(eps(a)[i], `${a} ${i}`).toBeCloseTo(v / 6.7, 2))
     }
   })
 })

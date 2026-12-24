@@ -1,4 +1,6 @@
 import React, { useEffect, useMemo, useState, useRef } from 'react'
+import PlainCard from '../components/PlainCard'
+import PlainFold, { openFold } from '../components/PlainFold'
 import ChapterNav from '../components/ChapterNav'
 import ChapterComments from '../components/ChapterComments'
 import { BookAudioProvider, useBookAudio } from '../components/BookAudio'
@@ -378,6 +380,7 @@ function ChapterRow({ no, title, status, file, showStatus = false }: { no?: stri
     : <div className="book-row is-disabled" aria-disabled="true">{inner}</div>
 }
 
+const PATH_PREVIEW = 4
 const chapterHref = (file: string): string => `/first-book/read/${encodeURIComponent(file)}`
 const knownBookFiles = new Set([...EXTRA_FILES, ...PARTS.flatMap(p => p.chapters), ...REVIEW_FILES].map(c => c.file))
 const AUDIO_CHAPTERS = [EXTRA_FILES[0], ...PARTS.flatMap(p => p.chapters)]
@@ -418,19 +421,23 @@ const READING_PATHS = [
 function BookReviews(): JSX.Element {
   const location = useLocation()
   useEffect(() => {
-    if (location.hash === '#book-comments') document.getElementById('book-comments')?.scrollIntoView?.({ block: 'start' })
+    if (location.hash === '#book-comments') {
+      openFold('book-comments')
+      document.getElementById('book-comments')?.scrollIntoView?.({ block: 'start' })
+    }
   }, [location.hash])
 
-  return <section id="book-comments" className="book-end-comments" aria-label="《正念投资》书评">
+  return <PlainFold id="book-comments" className="book-end-comments" title="读者书评" plain="看别人怎么说，或者写下你的感受和建议。">
     <p>欢迎留下对《正念投资》的感受、问题或修改建议。</p>
     {import.meta.env.BASE_URL === '/' ? <ChapterComments slug="正念投资.md" title="全书书评" /> : <a className="book-secondary-link" href="https://business-web-black.vercel.app/first-book/slow-is-fast#book-comments">前往正式站查看和提交书评 <ArrowRight size={15} aria-hidden="true" /></a>}
-  </section>
+  </PlainFold>
 }
 
 function BookDashboard(): JSX.Element {
   const audio = useBookAudio()
   const [pathId, setPathId] = useState('simple')
   const [query, setQuery] = useState('')
+  const [allSteps, setAllSteps] = useState(false)
   const [lastFile] = useState(() => readPreference(LAST_CHAPTER_KEY))
   const bodyChapters = useMemo(() => [...EXTRA_FILES, ...PARTS.flatMap(p => p.chapters)], [])
   const lastChapter = bodyChapters.find(c => c.file === lastFile)
@@ -444,6 +451,8 @@ function BookDashboard(): JSX.Element {
   return <>
     <Page className="book-page">
       <Link to="/first-book" className="book-back"><ArrowLeft size={15} aria-hidden="true" /> 返回我的书</Link>
+      <PlainCard testId="book-plain" title="这本书说：把注意力还给生活，把投资交给规则。" rows={[]}
+        action={<>从一张家庭资金表开始。先在<a href="#book-paths-title">「从你眼前的问题开始」</a>选一条适合现在的路。</>} />
       <section className="book-intro" aria-labelledby="book-title">
         <div className="book-cover" aria-hidden="true">
           <span className="book-cover__spine">普通人用规则代替盯盘的投资方法</span>
@@ -475,16 +484,17 @@ function BookDashboard(): JSX.Element {
           <p>不必从第一页一路读完，先选一条适合现在的路。</p>
         </div>
         <div className="book-paths__choices" role="group" aria-label="选择阅读路线">
-          {READING_PATHS.map(path => <button key={path.id} type="button" aria-pressed={path.id === pathId} onClick={() => setPathId(path.id)}>{path.title}</button>)}
+          {READING_PATHS.map(path => <button key={path.id} type="button" aria-pressed={path.id === pathId} onClick={() => { setPathId(path.id); setAllSteps(false) }}>{path.title}</button>)}
         </div>
         <div className="book-paths__content" aria-live="polite">
           <p className="book-paths__description">{readingPath.description}</p>
           <ol className="book-paths__steps">
-            {readingPath.files.map(file => {
+            {readingPath.files.map((file, index) => {
               const chapter = bodyChapters.find(c => c.file === file)!
-              return <li key={file}><Link to={chapterHref(file)}><span>{chapter.no}</span>{chapter.title}<ArrowRight size={14} aria-hidden="true" /></Link></li>
+              return <li key={file} hidden={!allSteps && index >= PATH_PREVIEW}><Link to={chapterHref(file)}><span>{chapter.no}</span>{chapter.title}<ArrowRight size={14} aria-hidden="true" /></Link></li>
             })}
           </ol>
+          {!allSteps && readingPath.files.length > PATH_PREVIEW && <button type="button" className="book-paths__more" onClick={() => setAllSteps(true)}>再看 {readingPath.files.length - PATH_PREVIEW} 篇</button>}
           <p className="book-paths__outcome">{readingPath.outcome}</p>
         </div>
       </section>
@@ -502,10 +512,10 @@ function BookDashboard(): JSX.Element {
         {search && <p className="book-search-result" role="status">找到 {matchCount} 篇{matchCount === 0 ? '，试试“配置”“财报”或“生活”。' : ''}</p>}
         {extraChapters.length > 0 && <div className="book-contents__opening">{extraChapters.map(ch => <ChapterRow key={ch.file} {...ch} />)}</div>}
         {visibleParts.map(part => (
-          <section key={part.id} className="book-part" aria-labelledby={`part-${part.id}`}>
-            <div className="book-part__heading"><h3 id={`part-${part.id}`} className="book-part__title">{part.title}</h3><p className="book-part__sub">{part.subtitle}</p></div>
+          <PlainFold key={`${part.id}${search ? '-search' : ''}`} id={`part-${part.id}`} title={part.title} plain={part.subtitle}
+            className="book-part" defaultOpen={!!search || part.id === 'opening'}>
             <div className="book-rows">{part.chapters.map(ch => <ChapterRow key={ch.file} {...ch} />)}</div>
-          </section>
+          </PlainFold>
         ))}
       </section>
 

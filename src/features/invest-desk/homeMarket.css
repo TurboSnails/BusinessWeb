@@ -77,3 +77,5 @@
   .hm .dx-pulse { grid-template-columns: minmax(0, 1fr); }
   .hm .dx-pulse > button { padding: 16px; }
 }
+
+.hm-more { width: 100%; border-width: 1px 0 0; border-style: solid; background: transparent; color: inherit; font: inherit; font-size: 13px; font-weight: 600; line-height: 1.6; text-align: center; cursor: pointer; }

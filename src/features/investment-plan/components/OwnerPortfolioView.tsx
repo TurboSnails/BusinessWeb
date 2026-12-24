@@ -8,6 +8,9 @@ import { savedScroll } from '../../../components/ScrollManager'
 import { holdingLink, useCompanyRefIndex } from '../../master-holdings/links'
 import { CHINA_RESERVE, OWNER_LINES, ownerPlanDocument, ownerTiers } from '../ownerPortfolio'
 import { useOwnerMarks } from './useOwnerMarks'
+import PlainCard from '../../../components/PlainCard'
+import PlainFold from '../../../components/PlainFold'
+import { sumProfit, type ProfitRow } from '../ownerProfit'
 import { DailyDrivers, FundAllocation, ObservationRoom, OwnerKellyDetails, OwnerSeats } from './OwnerSeats'
 import { ModelTrackingView } from './ModelTrackingView'
 import { OwnerBooksSection } from './OwnerBooksSection'
@@ -74,6 +77,16 @@ function useAnchorReveal(): void {
     // 每次导航响应一次；同一锚点再点一次 key 也会变
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key, hash])
+}
+
+/** 收起时的一句话：今天哪只赚得最多、哪只亏得最多（金额） */
+function driversPlain(rows: ProfitRow[]): string {
+  const known = rows.flatMap(r => !r.cash && r.daily ? [{ name: r.name, amount: r.daily.amount }] : []).sort((a, b) => b.amount - a.amount)
+  if (!known.length) return '今天的涨跌还没有算出来。点开看钱分在哪。'
+  const up = known[0], down = known[known.length - 1]
+  // 英文名两边和中文之间留空格
+  const said = (name: string) => `${/^[A-Za-z0-9]/.test(name) ? ' ' : ''}${name}${/[A-Za-z0-9]$/.test(name) ? ' ' : ''}`
+  return [up.amount > 0 && `今天帮忙最多的是${said(up.name)}`.trim(), down.amount < 0 && `拖累最多的是${said(down.name)}`.trim()].filter(Boolean).join('，') + (up.amount > 0 || down.amount < 0 ? '。' : '今天没有涨跌。')
 }
 
 export function OwnerPortfolioView(): JSX.Element {
@@ -143,7 +156,17 @@ export function OwnerPortfolioView(): JSX.Element {
   return (
     <div className="hf">
       <ModelTrackingView marks={marks} doc={doc} themeFilter={theme} onThemeFilter={setTheme} tiers={tiers} pendingSlot={CHINA_RESERVE} linkFor={linkFor}
-        belowHero={rows => <div className="rf-grid2 hf-summary"><FundAllocation holdings={rows} /><DailyDrivers holdings={rows} marks={marks} /></div>}
+        aboveHero={(summary, rows) => {
+          const total = sumProfit(rows, 'cumulative')
+          if (!marks?.hasMark || !summary || total?.rate == null) return null
+          const gap = (summary.portfolio.totalReturn - summary.bench.QQQ.totalReturn) * 100
+          return <PlainCard testId="mp-plain" tone="mid" rows={[]}
+            title={`模拟组合到现在${total.amount < 0 ? '亏了' : '赚了'} ${Math.abs(total.rate * 100).toFixed(2)}%，比只买纳指基金（QQQ）${gap < 0 ? '少' : '多'} ${Math.abs(gap).toFixed(2)} 个百分点`}
+            action="不用做任何事。这是作者的模拟记录，不是叫你照着买。" />
+        }}
+        belowHero={rows => <div><PlainFold id="ip-holdings-summary" title="钱分在哪、今天谁在拉动" plain={driversPlain(rows)}>
+          <div className="rf-grid2 hf-summary"><FundAllocation holdings={rows} /><DailyDrivers holdings={rows} marks={marks} /></div>
+        </PlainFold></div>}
         frame={body => <>
           <div className="rf-tabs" role="tablist" aria-label="组合复盘" ref={tabRow} onKeyDown={onKeyDown}>
             {TABS.map(t => (

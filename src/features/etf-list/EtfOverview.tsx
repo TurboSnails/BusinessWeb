@@ -1,7 +1,7 @@
 import React from 'react'
+import PlainFold from '../../components/PlainFold'
 import { fmtPct } from '../../utils/format'
 import { toneOf } from './EtfListTable'
-import { hold } from '../../utils/hold'
 import type { EtfSummary } from './model'
 
 /** 页顶「一眼看」：今天多少只在涨势、震荡、跌势，近 20 日哪个板块强、哪个弱。只描述走势，不给买卖建议。 */
@@ -13,22 +13,17 @@ export default function EtfOverview({ summary, status, onRetry, onPickGroup }: {
   onPickGroup(name: string): void
 }): JSX.Element {
   if (status === 'loading') {
-    return <section className="etf-overview hold-height" style={hold(893, 512)} aria-label="今日概览"><p className="etf-overview__muted">正在读取最新行情…</p></section>
+    return <p className="etf-overview__muted" role="status">正在读取最新行情…</p>
   }
   if (status === 'error' || summary.counted === 0) {
-    return (
-      <section className="etf-overview" aria-label="今日概览">
-        <p className="etf-overview__muted">最新行情暂时没读到，表格里的走势和涨跌会显示「—」。<button type="button" className="etf-linkbtn" onClick={onRetry}>重试</button></p>
-      </section>
-    )
+    return <p className="etf-overview__muted">最新行情暂时没读到，表格里的走势和涨跌会显示「—」。<button type="button" className="etf-linkbtn" onClick={onRetry}>重试</button></p>
   }
   const { counted, up, sideways, down, na, groups } = summary
   const maxAbs = Math.max(...groups.map(g => Math.abs(g.avg20)), 0.1)
   const seg = (n: number) => `${(n / counted) * 100}%`
   return (
-    <section className="etf-overview" aria-labelledby="etf-overview-title">
+    <PlainFold id="etf-overview" title="今天一眼看" plain={groups.length > 1 ? `近 20 日${groups[0].name}最强，${groups[groups.length - 1].name}最弱。` : '各板块近 20 日的涨跌。'}>
       <div className="etf-overview__head">
-        <h2 id="etf-overview-title" className="etf-overview__title">今天一眼看</h2>
         <span className="etf-overview__asof">
           {summary.session.kind === 'intraday'
             ? <>数据为 <strong>{summary.asOf} 盘中</strong>（北京时间 {summary.session.time} 取数，不是收盘价）</>
@@ -93,7 +88,7 @@ export default function EtfOverview({ summary, status, onRetry, onPickGroup }: {
         </div>
       </div>
       <p className="etf-overview__muted">不计场外债基（按披露净值）和货币 ETF（不看走势）。走势只说明价格往哪个方向走，不代表贵不贵，也不是买卖建议。</p>
-    </section>
+    </PlainFold>
   )
 }
 

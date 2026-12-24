@@ -26,6 +26,7 @@ describe('海外基金有没有加价', () => {
     expect(screen.getByText('+14.9%')).toBeTruthy()
     expect(screen.getByText('价格正常（1 只）')).toBeTruthy()
     expect(container.textContent).not.toContain('场外联接')
+    expect(container.querySelector('.pf-plain')?.textContent).toBe('2 只里 1 只在加价卖，这些先别买。')
   })
 
   it('没有加价时直接说都正常，不出现「先别买」', async () => {

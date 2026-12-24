@@ -8,8 +8,6 @@
 .alh-toc a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 var(--space-4); border: 1px solid var(--border-subtle); border-radius: var(--radius-full); background: var(--bg-card); color: var(--text-secondary); font-size: .875rem; font-weight: 600; text-decoration: none; transition: border-color var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out); }
 .alh-toc a:hover { border-color: var(--accent); color: var(--accent-ink); }
 
-.alh-section { margin-top: var(--space-8); }
-.alh-section > .ss-h { margin-bottom: var(--space-4); }
 
 /* ---------- 状态与星级（与详情页共用约定） ---------- */
 .alh-status { display: inline-flex; align-items: center; padding: 2px 8px; border: 1px solid transparent; border-radius: var(--radius-full); font-size: .75rem; font-weight: 600; line-height: 1.5; white-space: nowrap; }
@@ -83,7 +81,8 @@
 .alh-row:hover .alh-row__go { color: var(--accent-ink); }
 .alh-rows--muted { margin-top: var(--space-3); background: transparent; }
 .alh-rows--muted .alh-row__main b { color: var(--text-secondary); }
-.alh-section .ss-fold { margin-top: var(--space-4); }
+.lab-page > .plain-card { margin-top: var(--space-4); }
+.alh-fold .ss-fold { margin-top: var(--space-4); }
 
 /* ---------- 商业原理与实验规则 ---------- */
 .alh-method { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--space-5); align-items: start; }

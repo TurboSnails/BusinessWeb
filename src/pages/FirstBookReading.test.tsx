@@ -52,12 +52,24 @@ describe('正念投资阅读体验', () => {
     expect(contents.queryByText('初稿完成')).toBeNull()
   })
 
+  it('开头一张卡片说这本书讲什么；目录按部分收起，只开第一部分，搜索时全开', () => {
+    const { container } = renderBook()
+    expect(screen.getByTestId('book-plain').textContent).toContain('把注意力还给生活，把投资交给规则')
+    const folds = () => [...container.querySelectorAll<HTMLDetailsElement>('#book-contents details.pf-fold')]
+    expect(folds().map(f => f.open)).toEqual(folds().map((_, i) => i === 0))
+    fireEvent.change(screen.getByRole('searchbox'), { target: { value: '估值' } })
+    expect(folds().every(f => f.open)).toBe(true)
+  })
+
   it('按问题选择路线，并能进入研究实战', () => {
     const { container } = renderBook()
     expect(container.querySelectorAll('.book-paths__steps li')).toHaveLength(10)
     fireEvent.click(screen.getByRole('button', { name: '研究一家公司' }))
     expect(screen.getByRole('button', { name: '研究一家公司' }).getAttribute('aria-pressed')).toBe('true')
     const links = within(container.querySelector('.book-paths') as HTMLElement)
+    // 先露前 4 篇，其余点「再看」展开
+    expect(links.queryByRole('link', { name: /一家公司，从看懂到决定/ })).toBeNull()
+    fireEvent.click(links.getByRole('button', { name: '再看 4 篇' }))
     expect(links.getByRole('link', { name: /一家公司，从看懂到决定/ }).getAttribute('href')).toBe(href('专题-一家公司从研究到决定.md'))
   })
 
@@ -119,6 +131,7 @@ describe('正念投资阅读体验', () => {
     fireEvent.click(screen.getByRole('link', { name: '返回全书目录' }))
     await screen.findByRole('heading', { name: '全书书评' })
     const reviews = view.container.querySelector('#book-comments')!
+    expect(reviews.querySelector('details')).toBeTruthy()
     expect(reviews.closest('.book-page, .book-contents, .reader-layout')).toBeNull()
     expect(reviews.previousElementSibling?.classList.contains('book-page')).toBe(true)
     expect(reviews.parentElement?.lastElementChild).toBe(reviews)

@@ -1,7 +1,7 @@
 import React from 'react'
+import PlainFold from '../../components/PlainFold'
 import { dataJsonUrl } from '../../utils/dataJson'
 import { fmtNum, fmtPct } from '../../utils/format'
-import { hold } from '../../utils/hold'
 import { PREMIUM_FILE, PRICEY, premiumList, type Premium, type PremiumState } from './premium'
 
 const yuan = (n: number) => fmtNum(n, { digits: 4, trim: true })
@@ -62,16 +62,18 @@ function PremiumGroup({ title, note, list, pricey }: { title: string; note: stri
 /** 海外基金现在有没有加价卖：先给结论和两组名单，逐只的净值依据收在下面 */
 export default function CrossBorderPremium({ state }: { state: PremiumState }): JSX.Element {
   const { data, loading, error, retry } = state
-  if (loading && !data) return <section className="etf-overview etf-pricey hold-height" style={hold(1043, 748)} aria-label="海外基金有没有加价"><p className="etf-overview__muted" role="status">正在读取海外基金的价格…</p></section>
-  if (error || !data) return <section className="etf-overview etf-pricey" aria-label="海外基金有没有加价"><p className="etf-overview__muted" role="alert">没读到海外基金的价格，现在看不出有没有加价。<button className="etf-linkbtn" type="button" onClick={retry}>重试</button></p></section>
+  if (loading && !data) return <p className="etf-overview__muted" role="status">正在读取海外基金的价格…</p>
+  if (error || !data) return <p className="etf-overview__muted" role="alert">没读到海外基金的价格，现在看不出有没有加价。<button className="etf-linkbtn" type="button" onClick={retry}>重试</button></p>
   const list = premiumList(data.data)
   const pricey = list.filter(p => p.premium > PRICEY)
   const fair = list.filter(p => p.premium <= PRICEY)
   const asOf = list.map(p => p.date).sort().at(-1)
   const worst = pricey[0]
-  return <section className="etf-overview etf-pricey" aria-labelledby="etf-pricey-title">
+  const plain = list.length === 0 ? '暂时看不出有没有加价。'
+    : worst ? `${list.length} 只里 ${pricey.length} 只在加价卖，这些先别买。`
+      : `${list.length} 只都没有明显加价。`
+  return <PlainFold id="etf-pricey" title="买海外基金，先看有没有加价" plain={plain} className="etf-pricey">
     <div className="etf-overview__head">
-      <h2 id="etf-pricey-title" className="etf-overview__title">买海外基金，先看有没有加价</h2>
       {asOf && <span className="etf-overview__asof">按 <strong>{asOf}</strong> 收盘价算</span>}
     </div>
     {list.length === 0
@@ -89,5 +91,5 @@ export default function CrossBorderPremium({ state }: { state: PremiumState }): 
       <summary>每只是怎么算的</summary>
       <Readings data={data} />
     </details>
-  </section>
+  </PlainFold>
 }

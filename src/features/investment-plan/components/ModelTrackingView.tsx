@@ -7,7 +7,7 @@ import type { OwnerMarks } from '../ownerMarks'
 // 按研究持仓记录的份额从建仓日起买入持有，和同样本金买 QQQ、SPY 比。只读计划文档。
 import React, { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { BENCHMARKS, buildHoldingRows, computeTracking, trackInputs } from '../tracking'
+import { BENCHMARKS, buildHoldingRows, computeTracking, trackInputs, type TrackingResult } from '../tracking'
 import type { PlanDocument } from '../types'
 import { TrackingChart, type ChartLine } from './TrackingChart'
 import { usePriceData } from './usePriceData'
@@ -87,6 +87,7 @@ export type HoldingsTools = {
 
 export function ModelTrackingView({
   children,
+  aboveHero,
   belowHero,
   frame,
   doc,
@@ -99,6 +100,8 @@ export function ModelTrackingView({
   linkFor,
 }: {
   children?: (holdings: ProfitRow[], tools: HoldingsTools) => React.ReactNode
+  /** 深色块上面的大白话结论；算不出收益时传 null */
+  aboveHero?: (summary: Extract<TrackingResult, { state: 'ok' }>['summary'], holdings: ProfitRow[]) => React.ReactNode
   /** 深色块下面一条，不随标签切换 */
   belowHero?: (holdings: ProfitRow[]) => React.ReactNode
   /** 把持仓部分放进外层版面（标签页） */
@@ -490,6 +493,8 @@ export function ModelTrackingView({
 
   return (
     <div className="ip-track">
+      {/* 自己换过起点时，比较的是另一段时间，结论不再适用 */}
+      {aboveHero?.(startInput ? null : s, holdings)}
       <HoldingsHero
         marks={marks}
         holdings={holdings}

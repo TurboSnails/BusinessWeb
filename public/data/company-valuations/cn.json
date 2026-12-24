@@ -148,7 +148,7 @@
     }
   ],
   "asOf": "2026-12-23",
-  "generatedAt": "2026-12-24T20:27:07.411Z",
+  "generatedAt": "2026-12-24T21:46:16.307Z",
   "frequency": "daily",
   "expectedLagDays": 3,
   "calendar": "us",
@@ -107693,258 +107693,136 @@
       "market": "cn",
       "code": "600585",
       "name": "海螺水泥",
-      "sector": "原材料",
-      "currency": "CNY",
       "asOf": "2026-12-23",
+      "currency": "CNY",
+      "status": "conditional",
       "price": {
         "value": 17.99,
-        "date": "2026-12-23",
         "currency": "CNY",
-        "source": "snap-cn"
+        "date": "2026-12-23",
+        "source": "quote"
       },
       "priceRef": {
         "key": "cn:600585",
         "closeDate": "2026-12-23"
       },
-      "status": "conditional",
       "value": {
-        "low": 6.52,
-        "base": 13.34,
-        "high": 20.76,
+        "low": 10,
+        "base": 16.2,
+        "high": 23.2,
         "kind": "future",
         "date": "2027-12-31",
         "primaryMethod": "PE"
-      },
-      "comparison": {
-        "label": "2027-12-31 未折现情景相对报价的差额比例",
-        "priceValue": 17.99,
-        "priceDate": "2026-12-23",
-        "low": -0.6376,
-        "base": -0.2585,
-        "high": 0.154
       },
       "methods": [
         {
           "name": "PE",
           "applicable": true,
-          "reason": "按原研究的盈利和市盈率逐档复算，目标日为 2027-12-31，未折现。",
-          "formula": "扣非滚动每股收益 × max(0.15, 1 + 2027 年增长假设) × 市盈率",
+          "reason": "用市盈率。A 股 2022–2025 年底扣掉一次性的是 9.6、12.0、17.0、15.2 倍。基准给 13.5 倍；悲观 12.5 倍，看着不低，是因为那时利润已经压得很低，公司手里还有现金；乐观 14.5 倍。分红没有另外加。",
+          "formula": "每股盈利 × PE × 汇率。报表和报价均用 CNY。",
           "inputs": {
-            "coreTTM": 5291864000,
-            "capYi": 924.01,
-            "auditPrice": 17.51,
-            "koufeiEps0": 1.002808829341674,
-            "growthPercent": {
-              "low": -35,
-              "base": -5,
-              "high": 15
-            },
-            "approxSharesYi": 52.770416904625925,
-            "researchHorizon": "2027-12-31",
-            "eps2027": [
-              0.6518257390720881,
-              0.9526683878745902,
-              1.1532301537429248
+            "fiscalYear": "FY2027",
+            "currency": "CNY",
+            "fx": 1,
+            "perShare": [
+              0.8,
+              1.2,
+              1.6
             ],
-            "researchMultiples": {
-              "low": 10,
-              "base": 14,
-              "high": 18
-            },
-            "researchPricesUnrounded": {
-              "low": 6.518257390720881,
-              "base": 13.337357430244262,
-              "high": 20.758142767372647
-            },
-            "vendorSensitivity": {
-              "quoteSymbol": "600585.SS",
-              "rawEpsForward": 1.35801,
-              "quotedShares": 3999702579,
-              "epsTrailingTwelveMonths": 0.87,
-              "epsForward": 1.35801,
-              "researchMultiples": {
-                "low": 10,
-                "base": 14,
-                "high": 18
-              },
-              "researchScenarioEPS": {
-                "low": null,
-                "base": null,
-                "high": null
-              },
-              "yahooTrailingPE": 20.67816,
-              "yahooForwardPE": 13.247324,
-              "priceUsed": 17.99,
-              "dcfPrefillAnnualEPS": 1.54,
-              "dcfPrefillFY": "2025-12-31",
-              "dcfPrefillFcfYieldMedianPct": 5.84,
-              "researchBase": "扣非 TTM 每股 1.003 元（52.92 亿元 ÷ 52.77 亿股），2027E 盈利假设 -5%（研究假设，非公司指引）→ EPS 0.953 元",
-              "researchMultiple": "14× PE（水泥 / 建材类假设，未校准历史分位）",
-              "quoteAsOf": "2026-12-23",
-              "forecastPeriod": null,
-              "targetDate": null,
-              "kind": "undated",
-              "values": [
-                13.58,
-                19.01,
-                24.44
-              ],
-              "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）"
-            },
-            "retiredResearchAnchor": true,
-            "horizonChecks": []
+            "multiples": [
+              12.5,
+              13.5,
+              14.5
+            ]
           },
-          "values": [
-            6.52,
-            13.34,
-            20.76
-          ],
           "sourceIds": [
-            "research-report",
-            "research-audit",
-            "yahoo-batch"
+            "filing-1",
+            "filing-2",
+            "filing-3",
+            "filing-4",
+            "filing-5"
+          ],
+          "values": [
+            10,
+            16.2,
+            23.2
           ]
         },
         {
           "name": "PEG",
           "applicable": false,
-          "reason": "利润增速 -49%（Lynch 研究口径）为零或负，PEG 不适用",
-          "formula": "PE ÷ EPS 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": -49,
-            "yahooForwardPE": 13.247324,
-            "currentForwardPEComputed": 13.25
-          },
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
+          "sourceIds": []
         },
         {
           "name": "PB",
-          "applicable": true,
-          "reason": "周期资产型（化工/有色/非金属材料产能）；目标PB需中周期ROE依据，原研究未给出，未计值",
-          "formula": "普通股 BVPS × 合理 PB（银行/保险用稳态PB=(ROE−g)/(CoE−g)，须有同口径依据）",
-          "inputs": {
-            "bookValuePerShare": 36.327,
-            "yahooPriceToBook": null,
-            "researchMultiples": null,
-            "researchBvpSubstitute": null,
-            "currency": "CNY"
-          },
-          "values": null,
-          "sourceIds": [
-            "yahoo-batch",
-            "research-cn"
-          ]
-        },
-        {
-          "name": "DCF",
-          "applicable": true,
-          "reason": "dcf-prefill 有 5 年 OCF/资本开支原值，β 0.3（其中 4 年简式FCF为正），数据可支撑 FCFF/FCFE 构建；但本轮无逐家依据的显性期增长、再投资率、利润率路径与 WACC/Ke 假设（不硬设统一折现率与永续增长），故只评估适用性、不计值",
-          "formula": "FCFF/WACC 或 FCFE/股权成本：显式期增长+利润率+再投资+税+终值（终值增长配再投资）+净债务/少数权益桥",
-          "inputs": {
-            "covered": true,
-            "ocfCapexYears": 5,
-            "simpleFcfPositiveYears": 4,
-            "beta": 0.3,
-            "fcfYieldMedianPct": 5.84
-          },
-          "values": null,
-          "sourceIds": [
-            "dcf-prefill"
-          ]
-        },
-        {
-          "name": "SOTP",
           "applicable": false,
-          "reason": "未见需分部加总的控股折价/多元资产证据；SOTP 无额外依据，不硬凑 NAV",
-          "formula": "各分部适用价值（PE/PB/NAV/中周期）→ 一次股权桥：扣总部成本与亏损业务投入，不重复扣债/加现金",
-          "inputs": {
-            "segmentsFromResearch": [
-              "42.5级水泥",
-              "32.5级水泥",
-              "熟料",
-              "骨料及机制砂",
-              "商品混凝土"
-            ],
-            "bridgeClosed": false
-          },
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "research-cn"
-          ]
+          "sourceIds": []
         }
       ],
-      "quality": "原研究口径（未重核）：中：当期盈利与现金有披露支持，持续性与估值容错待核；水泥熟料龙头，42.5级水泥53.9%，毛利19%；待验证的护城河：水泥熟料龙头，42.5级水泥53.9%，毛利19%；需份额、客户认证、成本或定价权证据，行业地位标签本身不构成证明。ROIC 0.9% 可作旁证。",
-      "pricing": "按原研究的盈利和市盈率逐档复算，目标日为 2027-12-31，未折现。三档分别为 6.52 / 13.34 / 20.76 元。原稿写于 2026-10-07，仅作条件情景参考。",
-      "expectations": "原稿按市值和当时股价估算股本，扣非滚动每股收益为 1.003 元，三档增长假设为 -35% / -5% / 15%。参考股本为 52.7704 亿股，基准每股收益约 0.953 元。",
-      "risk": "下一份财报验证：水泥价格、销量、扣非；若扣非同比转负或亏损扩大，下修盈利假设。现金验证：若累计经营现金净额低于归母或转负，撤回高现金转化假设；经营现金不等于自由现金流。营收-11%、扣非-55%：需求下滑与价格战",
+      "quality": "熬得住，但看不到什么时候好。A 股约 12 元以下才值得重新算；同一家公司，港股便宜。",
+      "pricing": "最近十二个月约 0.69 元（推算）。基准 1.2 元是「正常年份能赚的」：2023–2026 年平均约 1.3 元，因为用量还在少，再打九折。券商预测 2027 年约 0.98 元，比基准低。",
+      "expectations": "若期末股价与报价相同，按基准 13.5 倍 PE 反推，每股盈利需达到 1.333 CNY。基准假设为 1.2，均非市场一致预期。",
+      "risk": "最大反证：水泥价再跌 20 元一吨，全年就可能不赚钱。 分红靠老本，2027 年以后不一定还有。 长期存款和理财里有没有问题，外人看不清。",
       "assumptions": [
-        "三档市盈率为 10 / 14 / 18 倍，沿用研究假设。",
-        "供应商前瞻 EPS 为 1.35801 元，约为原稿基准的 1.43 倍。预测财年未明确，旧测算仅留作对照。"
+        "2027 年每股盈利，扣掉一次性的（约 52.2 亿股）",
+        "报表和报价均用 CNY。",
+        "价格战不停，一吨只赚四十几元毛利。",
+        "超产的厂关掉一些，一吨毛利回到五十多元。",
+        "关厂真的见效，海外继续涨，一吨毛利过 60 元。"
       ],
       "missing": [
-        "快照股数 39.9970 亿股，原稿参考股本 52.7704 亿股，需核对转增、增发及跨市场总股本",
-        "一手财报与公司公告未在本批次逐家重读（仅供应商 TTM/前瞻 EPS、BVPS 与原研究导出）",
-        "DCF 辅锚未计值：缺逐家依据的显性期增长/再投资率/WACC-Ke 假设（不硬设统一折现率与永续增长）",
-        "PB 目标倍数缺同口径 ROE/股权成本依据（辅锚未计值）",
-        "需用最新财报及摊薄股本复核原稿的盈利和倍数。"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "snap-cn",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情，供应商最后报价，非交易所认证收盘）",
-          "url": "src/data/companyMarketSnapshot.json",
+          "id": "filing-1",
+          "title": "海螺水泥 2026 年第三季度报告",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1028/2026102800523_c.pdf",
+          "asOf": "2026-10-28"
+        },
+        {
+          "id": "filing-2",
+          "title": "海螺水泥 2026 年中期业绩公告",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0826/2026082601668_c.pdf",
+          "asOf": "2026-08-26"
+        },
+        {
+          "id": "filing-3",
+          "title": "海螺水泥 2025 年全年业绩公告",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0324/2026032401305_c.pdf",
+          "asOf": "2026-03-24"
+        },
+        {
+          "id": "filing-4",
+          "title": "海螺水泥股东会通函：分红规划修订",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1116/2026111600737_c.pdf",
+          "asOf": "2026-11-16"
+        },
+        {
+          "id": "filing-5",
+          "title": "国家统计局：12 月中旬水泥价格（媒体转载）",
+          "url": "https://news.cnfol.com/guoneicaijing/20261224/32453794.shtml",
+          "asOf": "2026-12-24"
+        },
+        {
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-23/tencent-quotes.json",
           "asOf": "2026-12-23"
-        },
-        {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（原始 trailingEps/forwardEps/bookValue、前瞻一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-23/yahoo-quote-batch.json",
-          "asOf": "2026-12-23"
-        },
-        {
-          "id": "research-cn",
-          "title": "历史导出，仅供对照。本次取值见方法输入与当期研究情景",
-          "url": "research/comprehensive-valuation-2026-10-22/universe-cn.json",
-          "asOf": "2026-10-22"
-        },
-        {
-          "id": "lynch",
-          "title": "Lynch 分类与增速（原研究；PE 行情字段 2026-10-20 核验，分类未按新报表重认证）",
-          "url": "public/data/lynch.json",
-          "asOf": "2026-10-20"
-        },
-        {
-          "id": "dcf-prefill",
-          "title": "DCF 预填库（东财多年财报原值：收入/经营现金流/资本开支，交叉核对口径）",
-          "url": "public/data/dcf-prefill.json",
-          "asOf": "2026-12-23"
-        },
-        {
-          "id": "research-report",
-          "title": "原研究及三档假设",
-          "url": "research/cn-itucd-2026-10-07/600585.md",
-          "asOf": "2026-10-07"
-        },
-        {
-          "id": "research-audit",
-          "title": "原始计算底稿（按代码查找）",
-          "url": "research/cn-itucd-2026-10-07/audit.json",
-          "asOf": "2026-10-07"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/lib/valuation-cn-horizon.mjs",
-        "note": "已核原稿期限和三档算术，未重新认证盈利预测及当前价值。"
-      },
-      "legacy": {
-        "rating": "观察",
-        "headline": "观察：水泥熟料龙头，42.5级水泥53.9%，毛利19%；营收-11%、扣非-55%：需求下滑与价格战。扣非 TTM PE 17.5×，赔率 不成立：现价 ≥ 基准价。",
-        "discipline": "条件研究门槛 P ≤ 8.79 元，按 (Base+2×Bear)/3 反推；是研究假设，不是已认证买入区，悲观价不保证最大损失。",
-        "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-25 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {

@@ -1,6 +1,8 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Blocks, Calculator, Compass, Download, FlaskConical, GraduationCap, Grid3x3, Lightbulb, ListChecks, MessagesSquare, PanelsTopLeft, Sparkles, type LucideIcon } from 'lucide-react'
+import { ArrowRight, Blocks, Calculator, Download, GraduationCap, Grid3x3, ListChecks, PanelsTopLeft, type LucideIcon } from 'lucide-react'
+import PlainCard from '../components/PlainCard'
+import PlainFold from '../components/PlainFold'
 import AskLab from '../components/lab/AskLab'
 import LabDirectionTile, { LabStars, LabStatus } from '../components/lab/LabDirectionTile'
 import { LAB_DIRECTIONS, LAB_PRINCIPLE, LAB_SHOWCASE, avoidedDirections, findDirection, recommendedDirections, type LabDirection } from '../data/aiLab'
@@ -8,7 +10,7 @@ import '../styles/hub-pages.css'
 import '../styles/ai-studio.css'
 import '../styles/lab-paths.css'
 import '../styles/ai-lab-home.css'
-import { Fold, InkHero, Page, SectionHead } from '../components/ui'
+import { Fold, InkHero, Page } from '../components/ui'
 
 const WORK_ICONS: Record<string, LucideIcon> = {
   '/ai/ai-skills': Blocks, '/valuation': Calculator, '/grid-trading': Grid3x3, '/about': PanelsTopLeft,
@@ -63,21 +65,25 @@ export default function AiStudio(): JSX.Element {
         </>}
       />
 
+      <PlainCard testId="lab-plain" title={`现在有 ${running.length} 个方向在做，${LAB_SHOWCASE.length} 个作品能直接用`}
+        action={<>想用现成的东西，点开<a href="#lab-works">「作品与下载」</a>。其他的看看就行。</>}
+        rows={running.map(d => ({ id: d.slug, label: d.title, word: d.hoursPerWeek === undefined ? '进行中' : `每周 ${d.hoursPerWeek} 小时`, tone: 'mid' }))} />
+
       <nav className="alh-toc" aria-label="AI实验室页内目录">
         {toc.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
       </nav>
 
       {/* 1. 正在做 */}
-      <section id="lab-now" className="alh-section" aria-labelledby="lab-now-title">
-        <SectionHead title={<><FlaskConical aria-hidden="true" />正在做</>} titleId="lab-now-title" aside="一次只推进少数几个方向，每个都写明每周投入和最近一次进展。" />
+      <PlainFold id="lab-now" title="正在做" className="alh-fold" plain={running.length ? `在做的是${running.map(d => d.title).join('、')}。` : '现在没有进行中的方向。'}>
+        <p className="ss-note">一次只推进少数几个方向，每个都写明每周投入和最近一次进展。</p>
         <ul className="alh-now-grid">
           {running.map(d => <RunningCard key={d.slug} direction={d} />)}
         </ul>
-      </section>
+      </PlainFold>
 
       {/* 2. 作品与下载 */}
-      <section id="lab-works" className="alh-section" aria-labelledby="lab-works-title">
-        <SectionHead title={<><Sparkles aria-hidden="true" />作品与下载</>} titleId="lab-works-title" aside="已经做出来、能直接用的东西。" />
+      <PlainFold id="lab-works" title="作品与下载" className="alh-fold" plain={`${LAB_SHOWCASE.length} 个做好的作品，还有可下载的工具和一份学习路线。`}>
+        <p className="ss-note">已经做出来、能直接用的东西。</p>
         <ul className="alh-works ui-tones">
           {LAB_SHOWCASE.map(s => {
             const Icon = WORK_ICONS[s.path] ?? Blocks
@@ -143,15 +149,11 @@ export default function AiStudio(): JSX.Element {
             <span className="alh-learning__go">进入学习计划 <ArrowRight size={14} aria-hidden="true" /></span>
           </Link>
         </section>
-      </section>
+      </PlainFold>
 
       {/* 3. 候选方向：作者个人选择 */}
-      <section id="lab-directions" className="alh-section" aria-labelledby="lab-directions-title">
-        <SectionHead
-          title={<><Compass aria-hidden="true" />候选方向</>}
-          titleId="lab-directions-title"
-          aside="还没开始的方向，按我的技能和时间排序，点开可看每个方向的假设与日志。"
-        />
+      <PlainFold id="lab-directions" title="候选方向" className="alh-fold" plain={`${candidates.length} 个方向还没开始做，${avoided.length} 个我不做。`}>
+        <p className="ss-note">还没开始的方向，按我的技能和时间排序，点开可看每个方向的假设与日志。</p>
         <ul className="alh-rows">
           {candidates.map(d => <LabDirectionTile key={d.slug} direction={d} />)}
         </ul>
@@ -161,11 +163,11 @@ export default function AiStudio(): JSX.Element {
             {avoided.map(d => <LabDirectionTile key={d.slug} direction={d} />)}
           </ul>
         </Fold>
-      </section>
+      </PlainFold>
 
       {/* 4. 商业原理 + 实验规则 */}
-      <section id="lab-principle" className="alh-section" aria-labelledby="lab-principle-title">
-        <SectionHead title={<><Lightbulb aria-hidden="true" />商业原理</>} titleId="lab-principle-title" aside="我为什么这样做，以及每个实验怎样开始和停止。" />
+      <PlainFold id="lab-principle" title="商业原理" className="alh-fold" plain="一次只开一个新实验，到期看数据，决定继续还是停。">
+        <p className="ss-note">我为什么这样做，以及每个实验怎样开始和停止。</p>
         <div className="alh-method">
           <div className="alh-method__main">
             <blockquote className="alh-quote">{LAB_PRINCIPLE.statement}</blockquote>
@@ -224,15 +226,13 @@ export default function AiStudio(): JSX.Element {
             </ol>
           </section>
         </div>
-
-      </section>
+      </PlainFold>
 
       {/* 5. 试问 AI：仅在配置可用时显示 */}
       {hasAsk && (
-        <section id="lab-ask" className="alh-section ai-ask" aria-labelledby="lab-ask-title">
-          <SectionHead title={<><MessagesSquare aria-hidden="true" />试问 AI</>} titleId="lab-ask-title" />
+        <PlainFold id="lab-ask" title="试问 AI" className="alh-fold ai-ask" plain="有问题可以在这里问 AI。">
           <AskLab />
-        </section>
+        </PlainFold>
       )}
     </Page>
   )

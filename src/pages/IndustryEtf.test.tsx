@@ -253,6 +253,19 @@ describe('IndustryEtf 概览与交互', () => {
     expect(overview.textContent).toContain('不是买卖建议')
   })
 
+  it('最上面的结论卡片：有行情时数几只往上往下，没读到时不下结论', async () => {
+    stubData()
+    renderPage()
+    expect(screen.getByTestId('etf-plain').textContent).toContain('正在读取')
+    await waitFor(() => expect(screen.getByTestId('etf-plain').textContent).toContain('4 只场内基金：1 只往上，2 只没方向，1 只往下'))
+    cleanup()
+    clearEtfTechnicalCache()
+    vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false, status: 500, text: async () => '', json: async () => ({}) })))
+    renderPage()
+    await waitFor(() => expect(screen.getByTestId('etf-plain').textContent).toContain('最新行情没读到'))
+    expect(screen.getByTestId('etf-plain').textContent).not.toContain('只往上')
+  })
+
   it('每只 ETF 一个走势标签，带依据；价格与涨跌右对齐着色', async () => {
     stubData()
     renderPage()

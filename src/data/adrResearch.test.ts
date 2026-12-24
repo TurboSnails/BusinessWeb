@@ -24,6 +24,7 @@ const REVIEWED: Record<string, string> = {
   JD: 'research/hk-cheap-refresh-2026-12-25/index.html#adr-JD',
   ...Object.fromEntries(['PDD', 'PBR', 'SKHY', 'SNY'].map(code => [code, `research/big-caps-refresh-2026-12-24/index.html#adr-${code}`])),
   ...Object.fromEntries(['NVO', 'NU'].map(code => [code, `research/fallen-refresh-2026-12-25/index.html#adr-${code}`])),
+  ...Object.fromEntries(['TCOM', 'ZTO', 'BILI', 'ASML', 'SAP'].map(code => [code, `research/cond-refresh-2026-12-25/index.html#adr-${code}`])),
 }
 
 describe('非标普全部分类的原件复核与运行时覆盖', () => {
@@ -69,7 +70,7 @@ describe('非标普全部分类的原件复核与运行时覆盖', () => {
     expect(metric('ONC', '证券单位')).toContain('1 ADS = 13 股普通股')
     expect(metric('ITUB', '证券单位')).toContain('优先股')
     expect(metric('TD', '证券单位')).toContain('普通股')
-    expect(metric('ASML', '财报期')).toContain('2026-06-28')
+    expect(metric('ASML', '财报期')).toContain('2026-09-27') // 12-25 换成第三季度
     expect(metric('TD', '财报期')).toContain('2026-07-31')
     expect(metric('TAL', '财报期')).toContain('2026-08-31')
     expect(metric('DEO', '财报期')).toContain('全年')

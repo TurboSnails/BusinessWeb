@@ -11,6 +11,14 @@ export default function TriggersPanel({ embedded = false }: { embedded?: boolean
   const distance = composite.status === 'ready' ? composite.data.current.distance : null
   const file = composite.status === 'ready' ? composite.data : null
 
+  const nearest = distance && (
+    <ul>
+      {distance.nearest.map(item => (
+        <li key={item.componentId}>{visibleText(item.text)}</li>
+      ))}
+    </ul>
+  )
+
   return (
     <section
       className={`cs-triggers${embedded ? ' cs-triggers--embedded' : ''}`}
@@ -50,14 +58,17 @@ export default function TriggersPanel({ embedded = false }: { embedded?: boolean
           ) : null}
           </div>
 
-          <div className="cs-triggers__block cs-triggers__block--nearest" data-testid="cs-triggers-nearest">
-            <h3 className="cs-triggers__heading">离翻档最近的指标</h3>
-            <ul>
-              {distance.nearest.map(item => (
-                <li key={item.componentId}>{visibleText(item.text)}</li>
-              ))}
-            </ul>
-          </div>
+          {embedded ? (
+            <details className="cs-research-fold" data-testid="cs-triggers-nearest">
+              <summary>离翻档最近的指标 · {distance.nearest.length} 个</summary>
+              {nearest}
+            </details>
+          ) : (
+            <div className="cs-triggers__block cs-triggers__block--nearest" data-testid="cs-triggers-nearest">
+              <h3 className="cs-triggers__heading">离翻档最近的指标</h3>
+              {nearest}
+            </div>
+          )}
 
           <p className="cs-triggers__note" data-testid="cs-triggers-note">{CHANGE_NOTE}</p>
         </div>

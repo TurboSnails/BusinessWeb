@@ -603,7 +603,7 @@ export default function ResearchNotes(): JSX.Element {
               )}
             </span>,
             <span className={badge(toneOf(c.rating))}>{c.rating.length > 12 ? c.rating.slice(0, 12) + '…' : c.rating}</span>,
-            <details className="rn-cell-wide rn-headline"><summary className="summary-plain">{c.headline}</summary></details>,
+            <details className="rn-cell-wide rn-headline"><summary className="summary-plain">{c.plainLead ?? c.headline}</summary>{c.plainLead && <p className="rn-headline__orig">原来的写法：{c.headline}</p>}</details>,
             <CompanyValuationCell company={c} />,
             <CandidateButton on={isCand(c)} onClick={() => toggleCand(c)} />,
           ])}

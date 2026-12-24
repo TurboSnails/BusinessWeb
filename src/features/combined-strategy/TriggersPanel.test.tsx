@@ -31,6 +31,15 @@ describe('TriggersPanel', () => {
     expect(screen.getByTestId('cs-triggers-note').textContent).toContain('雷达的冷热变化不触发调仓')
   })
 
+  it('放在「什么时候会变」里时，升降档和固定说明一直露着，最近指标收起', () => {
+    mocked.mockReturnValue({ status: 'ready', data: compositeFixture() })
+    render(<TriggersPanel embedded />)
+    const nearest = screen.getByTestId('cs-triggers-nearest') as HTMLDetailsElement
+    expect(nearest.open).toBe(false)
+    expect(nearest.textContent).toContain('萨姆规则')
+    for (const id of ['cs-triggers-down', 'cs-triggers-up', 'cs-triggers-note']) expect(screen.getByTestId(id).closest('details')).toBeNull()
+  })
+
   it('distance 缺失显示暂缺', () => {
     mocked.mockReturnValue({ status: 'error', message: 'x' })
     render(<TriggersPanel />)

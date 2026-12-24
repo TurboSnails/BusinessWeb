@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import PlainFold from '../components/PlainFold'
-import { Callout, Card, Page, Segmented } from '../components/ui'
+import { Callout, Page, Segmented } from '../components/ui'
 import { localToday, reviewStatus } from '../features/invest-start/checks'
 import {
   BETWEEN_CHECKS, DISCLAIMER, PRIVACY_NOTE, REF, RISK_NOTE, ROUTE_INFO, ROUTE_STEPS, chapterHref,
@@ -102,6 +102,14 @@ export default function StartHere(): JSX.Element {
   const orphanStartStatus = orphanStartReview ? reviewStatus(orphanStartReview, today) : null
   const planReview = planDoc?.review ? reviewStatus(planDoc.review, today) : null
 
+  const steps = groups.flatMap(g => g.steps)
+  const stepsDone = steps.filter(s => state.steps[s.id]?.checked).length
+  const routePlain = `一共 ${steps.length} 步，你勾了 ${stepsDone} 步。${firstOpenStep ? `下一步：${firstOpenStep.title}。` : '都勾完了。'}`
+  const activeReview = planDoc ? planReview : planExists ? null : startReviewActive
+  const reviewPlain = activeReview
+    ? activeReview.due ? `检查日 ${activeReview.due} 到了，该核对了。` : `下次检查是 ${activeReview.next}，还有 ${activeReview.daysToNext} 天。`
+    : planExists ? '检查日在「我的计划」里管。' : '还没定哪天检查。点开定一个日子。'
+
   // 一句话下一步
   let nextLine: React.ReactNode
   if (!complete) {
@@ -155,15 +163,15 @@ export default function StartHere(): JSX.Element {
         <p>先确认该不该投，再决定投什么、投多少、什么时候检查。</p>
       </header>
 
-      <Callout tone="warn" title="不构成投资建议，不承诺收益" className="is-disclaimer">
-        <p>{DISCLAIMER}</p>
-        <p>{RISK_NOTE}</p>
-      </Callout>
-
       <section className="is-next-step" aria-labelledby="is-next-title">
         <h2 id="is-next-title" className="is-next-step__title">你的下一步</h2>
         <p aria-live="polite">{nextLine}</p>
       </section>
+
+      <Callout tone="warn" title="不构成投资建议，不承诺收益" className="is-disclaimer">
+        <p>{DISCLAIMER}</p>
+        <p>{RISK_NOTE}</p>
+      </Callout>
 
       {result.safetyWarning && (
         <div role="alert" className="is-redline">
@@ -224,10 +232,7 @@ export default function StartHere(): JSX.Element {
       />
       {planExistsNote && <Callout tone="info">{planExistsNote}</Callout>}
 
-      <section id="start-route" className="is-section" aria-labelledby="is-route-title">
-        <h2 id="is-route-title" className="is-h2">
-          {complete ? `路线清单：${ROUTE_INFO[shownRoute].title}` : '先打底学习路径'}
-        </h2>
+      <PlainFold id="start-route" className="is-section" title={complete ? `路线清单：${ROUTE_INFO[shownRoute].title}` : '先打底学习路径'} plain={routePlain}>
         <p className="is-muted">勾选只是你自己记下「做过了」，不代表资金审核或投资许可；勾选只存在这台设备上。</p>
         {complete && (
           <div className="is-route-tabs">
@@ -245,13 +250,13 @@ export default function StartHere(): JSX.Element {
           steps={state.steps}
           onToggle={(id, checked) => update(s => ({ ...s, steps: { ...s.steps, [id]: { checked, at: new Date().toISOString() } } }))}
         />
-      </section>
+      </PlainFold>
 
-      <Card as="section" id="start-emergency" className="is-section-card" title="应急金临时算式" label="应急金临时算式">
+      <PlainFold id="start-emergency" title="应急金临时算式" plain="填上每月要花多少，就能算出应急金要存多少。填的数不保存。">
         <EmergencyCalc />
-      </Card>
+      </PlainFold>
 
-      <Card as="section" id="start-review" className="is-section-card" title="检查日" label="检查日">
+      <PlainFold id="start-review" title="检查日" plain={reviewPlain}>
         <p className="is-muted">
           每季度或每半年核对一次资金用途、产品与比例，达到事先定的调整条件才调整（<Link to={chapterHref(REF.openingFourSteps)}>开篇四步③</Link>）。
           书里有两种触发方式：到期就调回目标，或偏离超过带宽（事先定的偏离范围，按目标的相对比例算）才调，由你事先选一种（<Link to={chapterHref(REF.s8_2)}>8.2</Link>）。
@@ -289,7 +294,7 @@ export default function StartHere(): JSX.Element {
             return next
           })} />
         )}
-      </Card>
+      </PlainFold>
 
       <section className="is-section" aria-label="我的计划摘要">
         <PlanSummaryCard snapshot={planSnap} today={today} />
@@ -308,8 +313,7 @@ export default function StartHere(): JSX.Element {
         <Glossary />
       </PlainFold>
 
-      <section className="is-section is-privacy" aria-labelledby="is-privacy-title">
-        <h2 id="is-privacy-title" className="is-h2">本机记录</h2>
+      <PlainFold id="is-privacy" className="is-privacy" title="本机记录" plain="答过的题和勾过的步骤只存在这台设备上，不上传。想清掉点开这里。">
         <p>{PRIVACY_NOTE}</p>
         <p className="is-muted">自测进度与「我的计划」是两份本机记录；清除本页只清自测，不会清除我的计划。</p>
         {deleteFailed && (
@@ -335,7 +339,7 @@ export default function StartHere(): JSX.Element {
             <button type="button" className="tool-btn is-btn" onClick={() => setConfirmClear(true)}>清除本页在这台设备上的记录</button>
           )}
         </div>
-      </section>
+      </PlainFold>
     </Page>
   )
 }

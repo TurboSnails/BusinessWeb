@@ -68,6 +68,16 @@ describe('StartHere', () => {
     expect(localStorage.getItem(START_KEY)).toBeNull()
   })
 
+  it('长内容默认收起，收起时各有一句结果；第一题一直露着', () => {
+    renderPage()
+    const summary = (id: string) => document.querySelector(`#${id} > details:not([open]) > summary`)!.textContent
+    expect(summary('start-route')).toMatch(/一共 \d+ 步，你勾了 0 步。下一步：/)
+    expect(summary('start-emergency')).toContain('应急金要存多少')
+    expect(summary('start-review')).toContain('还没定哪天检查')
+    expect(summary('is-privacy')).toContain('不上传')
+    expect(document.getElementById('start-assessment')!.closest('details')).toBeNull()
+  })
+
   it('未答完：不给路线与入市比例，只给先打底学习路径', () => {
     renderPage()
     expect(resultRegion().textContent).toContain('还没完成自测')

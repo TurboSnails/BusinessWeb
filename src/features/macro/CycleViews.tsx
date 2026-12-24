@@ -1,3 +1,4 @@
+import PlainFold from '../../components/PlainFold'
 import React, { useId, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { clientXToSvgX } from '../macro-posture/composite/timeline/chartMath'
@@ -688,8 +689,8 @@ export function CycleSummary({ cn }: { cn: MacroSnapshot<CnKey> | null }): JSX.E
   const pmi = cn?.series.pmi?.history, ppi = cn?.series.ppi?.history
   const inv = pmi?.length && ppi?.length ? inventoryReading(pmi, ppi) : null
   return (
-    <section className="macro-card" aria-label="周期位置">
-      <div className="macro-card__head"><h3>周期位置（大致范围）</h3><Link to="/monitor?tab=cycles">看理由与时间轴 →</Link></div>
+    <PlainFold id="cycle-summary" title="周期位置（大致范围）" plain={`A 股：${CN_MID.now.verdict.split('，')[0]}。只看大概位置，不是买卖信号。`}>
+      <p className="macro-muted"><Link to="/monitor?tab=cycles">看理由与时间轴 →</Link></p>
       <ul className="macro-mini">
         <li><span className="macro-mini__row macro-mini__row--static"><span>康波</span><b>{KONDRATIEFF.now.verdict}</b></span></li>
         <li><span className="macro-mini__row macro-mini__row--static"><span>美股长周期</span><b>{US_SECULAR.now.verdict.split('：')[0]}</b></span></li>
@@ -698,7 +699,7 @@ export function CycleSummary({ cn }: { cn: MacroSnapshot<CnKey> | null }): JSX.E
         {inv && <li><span className="macro-mini__row macro-mini__row--static"><span>库存周期（{inv.latest.month}）</span><b>{inv.latest.phase}</b></span></li>}
       </ul>
       <p className="macro-muted">经验框架，置信度低，不用于择时，不是买卖信号。</p>
-    </section>
+    </PlainFold>
   )
 }
 

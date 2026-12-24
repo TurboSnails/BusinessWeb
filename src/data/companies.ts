@@ -47,6 +47,7 @@ export interface Company {
   rating: string // 条件化评级（专题笔记覆盖的公司为笔记评级，见 noteOverrides.applyNoteRating）
   libraryRating?: string // 被专题笔记评级覆盖前的公司库评级（仅两者不同时存在，公司页小字披露）
   headline: string // 一句话结论
+  plainLead?: string // 还没按最新财报重看过的公司：用已有数字拼的大白话结论（见 plainLead.ts），原结论仍在 headline
   metrics: [string, string][] // 关键指标
   thesis: string[] // 核心逻辑
   thesisSource?: { title: string; url: `https://${string}` } // 经营假设所依据的公司披露，与行情和估值时点独立

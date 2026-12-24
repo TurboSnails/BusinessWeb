@@ -15,6 +15,7 @@ import { poolRows } from './priorityPool.ts'
 import { softwareRows } from './prioritySoftware.ts'
 import { finRows } from './priorityFin.ts'
 import { fallenRows } from './priorityFallen.ts'
+import { condRows } from './priorityCond.ts'
 
 export const HOLDING_REVIEW_DATE = '2026-12-22'
 export const HOLDING_REPORT = 'research/holdings-refresh-2026-12-22/index.html'
@@ -456,8 +457,8 @@ const checkedOnly: Record<string, NonNullable<Company['evidenceReview']>> = {
 }
 
 export const holdingStudies = (market: Market): HoldingStudy[] => all.filter(s => s.key.startsWith(`${market}:`))
-/** 持仓公司，加上公司库里另外复核的美国九家（priority.ts）、港股十一家（priorityHk.ts）、A 股九家与美股外国公司四家（priorityCnAdr.ts）、A 股龙头十三家（priorityCnBig.ts）、大公司十三家与四家 A 股龙头的港股（priorityBig.ts）、事情变了单独重算的（priorityEvent.ts）、港股第二批十六家连同 A 股和美股（priorityHk2.ts）、主题研究筛出剩下的十一家（priorityPool.ts）、美国软件支付九家（prioritySoftware.ts）、港股大银行保险券商十四家连同 A 股（priorityFin.ts）、跌了很多的美国大公司九家（priorityFallen.ts）：套用方式相同 */
-const reviewed: HoldingStudy[] = [...all, ...priorityRows, ...hkRows, ...cnAdrRows, ...cnBigRows, ...bigRows, ...eventRows, ...hk2Rows, ...poolRows, ...softwareRows, ...finRows, ...fallenRows]
+/** 持仓公司，加上公司库里另外复核的美国九家（priority.ts）、港股十一家（priorityHk.ts）、A 股九家与美股外国公司四家（priorityCnAdr.ts）、A 股龙头十三家（priorityCnBig.ts）、大公司十三家与四家 A 股龙头的港股（priorityBig.ts）、事情变了单独重算的（priorityEvent.ts）、港股第二批十六家连同 A 股和美股（priorityHk2.ts）、主题研究筛出剩下的十一家（priorityPool.ts）、美国软件支付九家（prioritySoftware.ts）、港股大银行保险券商十四家连同 A 股（priorityFin.ts）、跌了很多的美国大公司九家（priorityFallen.ts）、评级还是「条件关注」的港股和外国公司十一家（priorityCond.ts）：套用方式相同 */
+const reviewed: HoldingStudy[] = [...all, ...priorityRows, ...hkRows, ...cnAdrRows, ...cnBigRows, ...bigRows, ...eventRows, ...hk2Rows, ...poolRows, ...softwareRows, ...finRows, ...fallenRows, ...condRows]
 export const reviewedStudies = (market: Market): HoldingStudy[] => reviewed.filter(s => s.key.startsWith(`${market}:`))
 export const holdingAnchor = (key: string): string => `${reviewed.find(s => s.key === key)?.report ?? HOLDING_REPORT}#${key.replace(':', '-')}`
 
@@ -518,6 +519,21 @@ const OLD_PERIOD: Record<string, string> = {
   'cn:000807': '截至 2026-06-30',
   'cn:600741': '截至 2026-06-30',
   'adr:GSK': '截至 2026-06-30',
+  'hk:09961': '截至 2026-06-30',
+  'adr:TCOM': '截至 2026-06-30',
+  'hk:01024': '截至 2026-06-30',
+  'hk:06618': '截至 2026-06-30',
+  'hk:02331': '截至 2026-06-30',
+  'hk:02313': '截至 2026-06-30',
+  'hk:00914': '截至 2026-06-30',
+  'cn:600585': '截至 2026-06-30',
+  'hk:00836': '截至 2026-06-30',
+  'hk:02057': '截至 2026-06-30',
+  'adr:ZTO': '截至 2026-06-30',
+  'hk:09626': '截至 2026-06-30',
+  'adr:BILI': '截至 2026-06-30',
+  'adr:ASML': '截至 2026-06-30',
+  'adr:SAP': '截至 2026-06-30',
   'adr:INFY': '截至 2026-06-30',
   'adr:GRAB': '截至 2026-06-30',
   'adr:TAL': '截至 2026-05-31',
