@@ -12,6 +12,7 @@ import { ndxBase } from './ndx100'
 import marketSnapshot from './companyMarketSnapshot.json'
 import { applyCompanyMarketRefresh, type MarketRefreshQuote } from './companyMarketRefresh'
 import { applyNoteRating } from './noteOverrides'
+import { applySplitAdjust } from './splitAdjust'
 import { applyInitialThesis } from './initialTheses'
 import { applyCoverage, loadStudies } from './coverage202612/model'
 import { applyHoldingReview, hasHoldingReview } from './coverage202612/holdings'
@@ -563,7 +564,10 @@ const cnSectorOf = async (market: Market, codes?: readonly string[]): Promise<Ap
   market === 'cn' ? (await import('./cnSectorResearch')).loadApplyCnSectorResearch(codes) : c => c
 
 const currentMarket = marketSnapshot as Record<string, MarketRefreshQuote>
-const refreshMarket: Apply = c => applyCompanyMarketRefresh(c, currentMarket[`${c.market}:${c.code}`])
+const refreshMarket: Apply = c => {
+  const quote = currentMarket[`${c.market}:${c.code}`]
+  return applyCompanyMarketRefresh(applySplitAdjust(c, quote?.date), quote)
+}
 
 export interface ResolvedMarket {
   base: Company[] // 手工研究页（不含程序化补全）

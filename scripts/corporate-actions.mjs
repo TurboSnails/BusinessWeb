@@ -4,7 +4,7 @@
 // 运行：node scripts/corporate-actions.mjs [--all] [--budget N] [--out public/data/corporate-actions.json]
 //   默认每次刷新 450 只「最久没核对」的（超过 5 天才算到期），company-refresh.yml 每个工作日跑一次，约 4 个工作日轮完一遍；
 //   --all 无视到期与额度全量刷新（本地首跑、换源后用）。单只失败保留上次成功的事件并记 err；失败占比超过一成标 partial。
-import { readFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { readDataset } from './lib/dataset-envelope.mjs'
@@ -16,6 +16,7 @@ import {
   buildEntry,
   coverage,
   diffCorporateActions,
+  recentSplits,
   parseEastmoneyBonus,
   parseYahooEvents,
   pickDue,
@@ -23,6 +24,8 @@ import {
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 export const DEFAULT_OUT = join(ROOT, 'public/data/corporate-actions.json')
+/** 近期拆股小表，公司库构建时用来折算旧情景价（src/data/splitAdjust.ts） */
+export const SPLITS_OUT = join(ROOT, 'src/data/companySplits.json')
 const MASTER = join(ROOT, 'public/data/security-master.json')
 const CHART = 'https://query1.finance.yahoo.com/v8/finance/chart/'
 export const EASTMONEY_BONUS = 'https://emweb.securities.eastmoney.com/PC_HSF10/BonusFinancing/PageAjax'
@@ -140,6 +143,7 @@ export async function run({
   fetchImpl = fetch,
   now = new Date(),
   out = DEFAULT_OUT,
+  splitsOut = out === DEFAULT_OUT ? SPLITS_OUT : null,
   log = console.log,
   sleep = ms => new Promise(r => setTimeout(r, ms)),
   all = false,
@@ -217,6 +221,7 @@ export async function run({
     { id: 'eastmoney-bonus-financing', url: `${EASTMONEY_BONUS}?code={SH|SZ}{code}`, fetchedAt: lastEmFetch },
   ]
   const written = writeDatasetFile(out, payload, { asOf: stats.oldestCheck, source, status })
+  if (splitsOut) writeFileSync(splitsOut, `${JSON.stringify(recentSplits(securities), null, 1)}\n`)
   log(`${written ? '已写入' : '内容未变'} ${out}：本次 ${due.length} 只（成功 ${ok}、失败 ${failed}、东财备用 ${backupUsed}、交叉告警 ${warned}）；覆盖 ${stats.covered}/${stats.universe}，有拆股 ${stats.withSplits}、有分红 ${stats.withDividends}，最旧核对日 ${stats.oldestCheck}，status=${status}`)
   return { ok: ok > 0 || due.length === 0, written, status, stats, failed, backupUsed, warned }
 }

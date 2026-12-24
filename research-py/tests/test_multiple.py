@@ -91,7 +91,7 @@ def test_headline_reports_both_luck_and_pick_warning():
     assert "8 个对 0–4" in headline
     assert "过拟合概率 0.64" in headline and "高于 0.5" in headline
     assert "0.66–0.71" in headline and "0.95" in headline
-    assert "锁箱确认和前推" in headline
+    assert "没看过的数据和之后的记账" in headline
     assert "0.8" not in headline.replace("0.8 个", "")
     assert "预期约 0.8 个" in luck_line
 

@@ -16,6 +16,7 @@ import {
   parseEastmoneyBonus,
   parseYahooEvents,
   pickDue,
+  recentSplits,
   splitFactor,
 } from './lib/corporate-actions.mjs'
 import { eastmoneyBonusCode, loadUniverse, resolveEvents, run } from './corporate-actions.mjs'
@@ -243,4 +244,16 @@ test('最旧条目失败：coverage.oldestCheck 只看 lastSuccessfulAt，attemp
   }
   assert.equal(coverage(data, ['US.OLD', 'US.NEW']).oldestCheck, '2026-11-10')
   assert.equal(coverage(data, ['US.OLD', 'US.NEW']).errors, 1)
+})
+
+test('近期拆股小表：A 股送转与美股整数、3:2 拆股保留；分拆出新公司和更早的拆股剔除', () => {
+  const s = rows => ({ s: rows })
+  assert.deepEqual(recentSplits({
+    'US.SNDK': s([['2024-01-02', 2, 1], ['2026-11-20', 8, 1]]),
+    'US.CTVA': s([['2026-10-01', 6665, 1000]]),
+    'US.AAA': s([['2026-10-02', 3, 2]]),
+    'US.BBB': s([['2026-10-02', 1, 10]]),
+    'CN.SH.603596': s([['2026-05-11', 1.48, 1], ['2026-11-10', 1.42, 1]]),
+    'HK.00001': s([]),
+  }), { 'us:SNDK': [['2026-11-20', 8]], 'us:AAA': [['2026-10-02', 1.5]], 'us:BBB': [['2026-10-02', 0.1]], 'cn:603596': [['2026-11-10', 1.42]] })
 })

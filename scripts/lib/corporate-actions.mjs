@@ -207,3 +207,23 @@ export function coverage(data, ids) {
     oldestCheck: rows.map(r => successfulAt(r)).filter(Boolean).sort()[0] ?? null,
   }
 }
+
+/** 公司库最早一批研究写在 2026-09 下旬，更早的拆股研究时已经算进去了 */
+export const RECENT_SPLITS_SINCE = '2026-09-01'
+
+/**
+ * 近期真正的拆股 / 送转（公司库用来折算旧情景价）：{ 'us:SNDK': [['2026-11-20', 8]] }。
+ * 分拆出新公司时 Yahoo 也记成「拆股」（如 6665:1000），价格变低是因为业务分走了，不能按股数折算，剔除：
+ * 美股港股只认整数、整数分之一和 3:2 这类半整数；A 股送转比例本来就是小数，全部保留。
+ */
+export function recentSplits(securities, since = RECENT_SPLITS_SINCE) {
+  const whole = n => Math.abs(n - Math.round(n)) < 1e-6
+  const out = {}
+  for (const id of Object.keys(securities).sort()) {
+    const [venue, ...rest] = id.split('.')
+    const rows = (securities[id].s ?? []).filter(([day, n, m]) => day >= since && n > 0 && m > 0 && n !== m
+      && (venue === 'CN' || whole((2 * n) / m) || whole((2 * m) / n)))
+    if (rows.length) out[`${venue.toLowerCase()}:${rest.at(-1)}`] = rows.map(([day, n, m]) => [day, n / m])
+  }
+  return out
+}

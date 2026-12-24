@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 // @ts-ignore
 import { resolve } from 'node:path'
 import { beforeAll, describe, expect, it, vi } from 'vitest'
-import { buildCompanyListPayload, LIST_MARKETS } from './companyListBuild'
+import { withNoteScenarios, buildCompanyListPayload, LIST_MARKETS } from './companyListBuild'
 import { listPayloadDatasetMeta, parseCompanyListPayload, toListCompany, type CompanyListPayload } from './companyList'
 import { companyDatasetMeta, loadCompaniesResult, type Company, type Market } from './companies'
 import { scenarioOf } from '../features/investment-plan/holdingResearch'
@@ -43,7 +43,7 @@ describe('公司库精简列表载荷', () => {
     const slim = parseCompanyListPayload(payloads[m], m)!
     expect(slim).not.toBeNull()
     expect(slim.map(c => c.code)).toEqual(full[m]!.map(c => c.code))
-    expect(slim).toEqual(JSON.parse(JSON.stringify(full[m]!.map(toListCompany))))
+    expect(slim).toEqual(JSON.parse(JSON.stringify(full[m]!.map(c => toListCompany(withNoteScenarios(c))))))
   })
 
   it.each(LIST_MARKETS.map(m => [m]))('%s：成熟度、评级归档、估值格子与全部估值筛选的结果不变', (m) => {
@@ -92,7 +92,7 @@ describe('公司库精简列表载荷', () => {
 describe('候选池 / 大师持仓 / 持仓研究改读列表载荷后结果不变', () => {
   it.each(LIST_MARKETS.map(m => [m]))('%s：情景名称、行情来源、估值日期与持仓情景逐家一致', (m) => {
     const slim = parseCompanyListPayload(payloads[m], m)!
-    full[m]!.forEach((c, i) => {
+    full[m]!.map(withNoteScenarios).forEach((c, i) => {
       const s = slim[i]
       expect(s.scenarios?.map(x => x.name)).toEqual(c.scenarios?.length ? c.scenarios.map(x => x.name) : undefined)
       expect(s.marketRefresh?.source).toBe(c.marketRefresh?.source)
