@@ -114,5 +114,6 @@ it('压力信号直达不依赖其余美股数据，单源失败也可返回仪�
   await screen.findByText(/压力信号读数暂时拿不到/)
   expect(screen.getByRole('region',{name:'美银临界压力信号（复刻）'})).toBeTruthy()
   expect(screen.getByRole('link',{name:'返回投资决策仪表盘'}).getAttribute('href')).toBe('/invest/dashboard')
-  expect(fetcher.mock.calls.map(([url])=>url)).toEqual([expect.stringContaining('stress-signal.json')])
+  // 503 会自动再试一次，所以只看请求了哪些文件
+  expect([...new Set(fetcher.mock.calls.map(([url])=>url))]).toEqual([expect.stringContaining('stress-signal.json')])
 })

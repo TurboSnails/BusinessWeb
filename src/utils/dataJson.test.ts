@@ -108,6 +108,8 @@ describe('loadDataJson', () => {
   it('does not cache failures, so a retry requests again', async () => {
     const spy = vi.fn()
       .mockResolvedValueOnce(new Response('missing', { status: 404 }))
+      // 断线会自动再试一次，两次都失败才算这次读取失败
+      .mockRejectedValueOnce(new TypeError('Failed to fetch'))
       .mockRejectedValueOnce(new TypeError('Failed to fetch'))
       .mockResolvedValueOnce(new Response('{"ok":true}', { status: 200 }))
     const fetcher = spy as unknown as typeof fetch
@@ -116,7 +118,26 @@ describe('loadDataJson', () => {
     await expect(first).rejects.toMatchObject({ status: 404 })
     await expect(loadDataJson('x.json', { fetcher })).rejects.toThrow('Failed to fetch')
     await expect(loadDataJson('x.json', { fetcher })).resolves.toEqual({ ok: true })
-    expect(spy).toHaveBeenCalledTimes(3)
+    expect(spy).toHaveBeenCalledTimes(4)
+  })
+
+  it('断线或网关临时出错自动再请求一次；再失败才报错，404 不重试', async () => {
+    const ok = () => new Response('{"n":1}', { status: 200 })
+    const run = (...steps: (() => Response)[]) => {
+      const spy = vi.fn(async () => (steps.length > 1 ? steps.shift()! : steps[0])())
+      return { spy, result: loadDataJson('a.json', { fetcher: spy as unknown as typeof fetch }) }
+    }
+    const offline = () => { throw new TypeError('Failed to fetch') }
+    const dropped = run(offline, ok)
+    await expect(dropped.result).resolves.toEqual({ n: 1 })
+    expect(dropped.spy).toHaveBeenCalledTimes(2)
+    await expect(run(() => new Response('', { status: 503 }), ok).result).resolves.toEqual({ n: 1 })
+    const dead = run(offline)
+    await expect(dead.result).rejects.toThrow('Failed to fetch')
+    expect(dead.spy).toHaveBeenCalledTimes(2)
+    const gone = run(() => new Response('', { status: 404 }), ok)
+    await expect(gone.result).rejects.toMatchObject({ status: 404 })
+    expect(gone.spy).toHaveBeenCalledTimes(1)
   })
 
   it('does not cache invalid JSON', async () => {
@@ -294,6 +315,7 @@ describe('loadDataset', () => {
       .mockResolvedValueOnce(new Response(JSON.stringify({ ...meta, data: [{ code: 1 }] }), { status: 200 }))
       .mockResolvedValueOnce(new Response(JSON.stringify({ ...meta, asOf: '27/11/2026', data: [] }), { status: 200 }))
       .mockResolvedValueOnce(new Response('{"items":', { status: 200, headers: { 'content-type': 'application/json' } }))
+      .mockResolvedValueOnce(new Response('', { status: 503 }))
       .mockResolvedValueOnce(new Response('', { status: 503 })) as unknown as typeof fetch
     const errors: DatasetLoadError[] = []
     for (const name of ['a.json', 'b.json', 'c.json', 'd.json', 'e.json', 'f.json']) await loadDataset(name, rows, { fetcher, now }).catch((e: DatasetLoadError) => errors.push(e))

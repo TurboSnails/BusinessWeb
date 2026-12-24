@@ -4,6 +4,7 @@
 // 各自 fetch 会让手机上下载和解析都翻倍。这里统一：
 // - 同一文件并发请求只发一次，调用方共享同一个进行中的请求；
 // - 解析后的结果在本次页面会话内缓存（按条数有界，最久未用者先出）；
+// - 断线或网关临时出错自动再试一次，仍失败才报错；
 // - 失败不缓存，下一次调用（LoadError 的重试按钮）会重新请求；
 // - HTTP 层用 cache:'no-cache'：每次向服务器按 ETag 确认，未变走 304，不重复下载，部署后也能拿到新文件。
 //
@@ -108,11 +109,31 @@ function untilAborted<T>(promise: Promise<T>, signal: AbortSignal | undefined): 
 
 type Kind = 'json' | 'text'
 
+/** 断线重试前等多久 */
+export const RETRY_DELAY_MS = 400
+
+/**
+ * 网络抖一下（连接断开，浏览器报 TypeError）或网关临时出错（502 / 503 / 504）时，自动再请求一次。
+ * 不重试的话，页面会把一次断线说成「档位缺失」，直到用户手动刷新。超时、404 和内容损坏不重试。
+ */
+async function fetchOnceMore(fetcher: Fetcher, url: string, signal: AbortSignal): Promise<Response> {
+  const once = () => fetcher(url, { cache: 'no-cache', signal })
+  try {
+    const response = await once()
+    if (![502, 503, 504].includes(response.status)) return response
+  } catch (error) {
+    if (!(error instanceof TypeError) || signal.aborted) throw error
+  }
+  await new Promise(resolve => setTimeout(resolve, RETRY_DELAY_MS))
+  if (signal.aborted) throw signal.reason
+  return once()
+}
+
 async function request(url: string, kind: Kind, fetcher: Fetcher, timeoutMs: number): Promise<unknown> {
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(new DOMException('请求超时', 'TimeoutError')), timeoutMs)
   try {
-    const response = await fetcher(url, { cache: 'no-cache', signal: controller.signal })
+    const response = await fetchOnceMore(fetcher, url, controller.signal)
     if (!response.ok) throw new DataJsonError(`HTTP ${response.status}`, response.status)
     if (kind === 'text') return await response.text()
     // 只有 json() 的响应（部分测试替身、旧适配层）照旧直接解析
