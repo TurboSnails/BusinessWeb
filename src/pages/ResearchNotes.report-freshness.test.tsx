@@ -10,7 +10,7 @@ import { localDay } from '../components/DecisionDialog'
 
 // 财报日期用注入的数据：只有这一家「今天」披露，其余没有任何财报记录，不依赖线上读数
 const event = {
-  market: 'us', code: 'AAPL', name: '苹果', date: localDay(), period: 'FY2099Q1', periodEnd: null, forecasts: [],
+  market: 'us', code: 'GRMN', name: '佳明', date: localDay(), period: 'FY2099Q1', periodEnd: null, forecasts: [],
   result: { asOf: localDay(), epsActual: 1, revenueActual: null, currency: 'USD', source: 'test', revenuePeriodEnd: null },
 }
 const INJECTED: Record<string, unknown> = {

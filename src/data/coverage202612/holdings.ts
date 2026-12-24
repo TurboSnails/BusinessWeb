@@ -17,6 +17,7 @@ import { finRows } from './priorityFin.ts'
 import { fallenRows } from './priorityFallen.ts'
 import { condRows } from './priorityCond.ts'
 import { leadRows } from './priorityLead.ts'
+import { topRows } from './priorityTop.ts'
 
 export const HOLDING_REVIEW_DATE = '2026-12-22'
 export const HOLDING_REPORT = 'research/holdings-refresh-2026-12-22/index.html'
@@ -458,8 +459,8 @@ const checkedOnly: Record<string, NonNullable<Company['evidenceReview']>> = {
 }
 
 export const holdingStudies = (market: Market): HoldingStudy[] => all.filter(s => s.key.startsWith(`${market}:`))
-/** 持仓公司，加上公司库里另外复核的美国九家（priority.ts）、港股十一家（priorityHk.ts）、A 股九家与美股外国公司四家（priorityCnAdr.ts）、A 股龙头十三家（priorityCnBig.ts）、大公司十三家与四家 A 股龙头的港股（priorityBig.ts）、事情变了单独重算的（priorityEvent.ts）、港股第二批十六家连同 A 股和美股（priorityHk2.ts）、主题研究筛出剩下的十一家（priorityPool.ts）、美国软件支付九家（prioritySoftware.ts）、港股大银行保险券商十四家连同 A 股（priorityFin.ts）、跌了很多的美国大公司九家（priorityFallen.ts）、评级还是「条件关注」的港股和外国公司十一家（priorityCond.ts）、公司库里按旧估价写着「可以留意」「先查清楚」的美股和外国公司十八家（priorityLead.ts）：套用方式相同 */
-const reviewed: HoldingStudy[] = [...all, ...priorityRows, ...hkRows, ...cnAdrRows, ...cnBigRows, ...bigRows, ...eventRows, ...hk2Rows, ...poolRows, ...softwareRows, ...finRows, ...fallenRows, ...condRows, ...leadRows]
+/** 持仓公司，加上公司库里另外复核的美国九家（priority.ts）、港股十一家（priorityHk.ts）、A 股九家与美股外国公司四家（priorityCnAdr.ts）、A 股龙头十三家（priorityCnBig.ts）、大公司十三家与四家 A 股龙头的港股（priorityBig.ts）、事情变了单独重算的（priorityEvent.ts）、港股第二批十六家连同 A 股和美股（priorityHk2.ts）、主题研究筛出剩下的十一家（priorityPool.ts）、美国软件支付九家（prioritySoftware.ts）、港股大银行保险券商十四家连同 A 股（priorityFin.ts）、跌了很多的美国大公司九家（priorityFallen.ts）、评级还是「条件关注」的港股和外国公司十一家（priorityCond.ts）、公司库里按旧估价写着「可以留意」「先查清楚」的美股和外国公司十八家（priorityLead.ts）、市值最大的美国公司十八家（priorityTop.ts）：套用方式相同 */
+const reviewed: HoldingStudy[] = [...all, ...priorityRows, ...hkRows, ...cnAdrRows, ...cnBigRows, ...bigRows, ...eventRows, ...hk2Rows, ...poolRows, ...softwareRows, ...finRows, ...fallenRows, ...condRows, ...leadRows, ...topRows]
 export const reviewedStudies = (market: Market): HoldingStudy[] => reviewed.filter(s => s.key.startsWith(`${market}:`))
 export const holdingAnchor = (key: string): string => `${reviewed.find(s => s.key === key)?.report ?? HOLDING_REPORT}#${key.replace(':', '-')}`
 
@@ -656,6 +657,24 @@ const OLD_PERIOD: Record<string, string> = {
   'adr:SE': '截至 2026-06-30',
   'adr:PAGS': '截至 2026-06-30',
   'adr:STNE': '截至 2026-06-30',
+  'us:AAPL': '截至 2026-06-27',
+  'us:AMZN': '截至 2026-06-30',
+  'us:META': '截至 2026-06-30',
+  'us:TSLA': '截至 2026-06-30',
+  'us:BRK.B': '截至 2026-06-30',
+  'us:WMT': '截至 2026-07-31',
+  'us:LLY': '截至 2026-06-30',
+  'us:JPM': '截至 2026-06-30',
+  'us:V': '截至 2026-06-30',
+  'us:MA': '截至 2026-06-30',
+  'us:JNJ': '截至 2026-06-28',
+  'us:XOM': '截至 2026-06-30',
+  'us:COST': '截至 2026-08-30',
+  'us:MU': '截至 2026-09-03',
+  'us:ABBV': '截至 2026-06-30',
+  'us:AMD': '截至 2026-06-27',
+  'us:NFLX': '截至 2026-06-30',
+  'us:CSCO': '截至 2026-07-25',
 }
 // 不留档的行：每天自动更新的行情与供应商行；三情景另有专行；成分与板块来源照旧单列
 const NOT_ARCHIVED = /^(?:价格锚点|行情核验时间|研究与模型状态|本轮供应商.*|Bear \/ Base \/ Bull|成分来源|板块来源|结论存档|情景假设存档|研究期别)$/
@@ -722,6 +741,9 @@ export function applyHoldingReview(company: Company): Company {
       `${s.name}${/\d/.test(s.prob ?? '') ? `（概率 ${s.prob}）` : ''}：${s.assumption}`, s.multiple && `倍数 ${s.multiple}`, scenarioPriceText(s.price), s.trigger && `触发：${s.trigger}`,
     ].filter(Boolean).join('；')).join(' / ')
   const first = key === 'adr:CBRS'
+  // 旧评级有一部分每晚随股价重算（港股、外国公司的旧覆盖层），存档要留复核那天的，以「与原研究的差异」里写的为准。
+  const was = /评级(?:由|仍是)「([^」（]+)/.exec(study.change)?.[1]
+  const oldRating = was && !company.rating.includes(was) ? was : company.rating
   const [low, base] = values
   return {
     ...company, auto: false, rating: study.rating, headline: study.headline, certainty: study.certainty, duration: study.duration,
@@ -734,7 +756,7 @@ export function applyHoldingReview(company: Company): Company {
     metrics: [
       ['财报期', study.period], ...study.metrics,
       ['与原研究的差异', study.change], ['预测依据', model.bridge], ['股本及货币', `${model.unit}。${fxNote}`], ['估值方法', model.rationale],
-      ...(first ? [] : [['上轮评级存档', company.rating], ['上轮结论存档', company.headline], ['上轮情景假设存档', oldScenarios || '原记录未给出情景'], ['上轮研究期别', company.asOf], ...archiveOld(company, OLD_PERIOD[key])] as [string, string][]),
+      ...(first ? [] : [['上轮评级存档', oldRating], ['上轮结论存档', company.headline], ['上轮情景假设存档', oldScenarios || '原记录未给出情景'], ['上轮研究期别', company.asOf], ...archiveOld(company, OLD_PERIOD[key])] as [string, string][]),
       ...company.metrics.filter(([k]) => /^(成分|板块)来源$/.test(k)),
     ],
     pitfalls: [...study.pitfalls, '情景价对应 2027 年底，未折现，未计股息、税费和交易成本。盈利和倍数是研究假设，没有分配概率，悲观价也可能跌破。'],

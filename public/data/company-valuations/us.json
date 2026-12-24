@@ -68,7 +68,7 @@
     }
   ],
   "asOf": "2026-12-23",
-  "generatedAt": "2026-12-24T22:37:58.083Z",
+  "generatedAt": "2026-12-24T22:59:05.857Z",
   "frequency": "daily",
   "expectedLagDays": 3,
   "calendar": "us",
@@ -2108,179 +2108,136 @@
       "market": "us",
       "code": "MU",
       "name": "美光科技",
-      "sector": "信息技术",
-      "currency": "USD",
       "asOf": "2026-12-23",
+      "currency": "USD",
+      "status": "conditional",
       "price": {
         "value": 771.03,
-        "date": "2026-12-23",
         "currency": "USD",
-        "source": "snap-us"
+        "date": "2026-12-23",
+        "source": "quote"
       },
       "priceRef": {
         "key": "us:MU",
         "closeDate": "2026-12-23"
       },
-      "status": "insufficient",
-      "value": null,
-      "comparison": null,
+      "value": {
+        "low": 427.5,
+        "base": 795,
+        "high": 1178,
+        "kind": "future",
+        "date": "2027-12-31",
+        "primaryMethod": "PE"
+      },
       "methods": [
         {
           "name": "PE",
           "applicable": true,
-          "reason": "研究情景倍数不是 PE 口径或缺失：悲观 研究假设标注为旧模型、未按本轮事实重建；基准 研究假设标注为旧模型、未按本轮事实重建；乐观 研究假设标注为旧模型、未按本轮事实重建",
-          "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
+          "reason": "用市盈率，而且是「最赚钱的时候只给很低的倍数」。能比的只有 2022 年底的约 6 倍，另外几年不是亏钱就是刚恢复。基准 5.3 倍；悲观 4.5 倍；乐观 6.2 倍。和 SK 海力士、闪迪的算法一样。两次独立计算差得很多（约 390 和 584 美元），这里偏向后者再压低一点，所以把握不大。",
+          "formula": "每股盈利 × PE × 汇率。报表和报价均用 USD。",
           "inputs": {
-            "quoteSymbol": "MU",
-            "rawEpsForward": 205.7411,
-            "epsTrailingTwelveMonths": 107.25,
-            "epsForward": 205.7411,
-            "researchMultiples": {
-              "low": null,
-              "base": null,
-              "high": null
-            },
-            "researchScenarioEPS": {
-              "low": null,
-              "base": null,
-              "high": null
-            },
-            "forwardYearBound": false,
-            "researchScenarioCount": 3,
-            "yahooTrailingPE": 7.189091,
-            "yahooForwardPE": 3.747574,
-            "priceUsed": 771.03,
-            "dcfPrefillAnnualEPS": 75.15,
-            "dcfPrefillFY": "2026-09-03"
+            "fiscalYear": "FY2027",
+            "currency": "USD",
+            "fx": 1,
+            "perShare": [
+              95,
+              150,
+              190
+            ],
+            "multiples": [
+              4.5,
+              5.3,
+              6.2
+            ]
           },
-          "values": null,
           "sourceIds": [
-            "yahoo-batch",
-            "research-us"
+            "filing-1",
+            "filing-2",
+            "filing-3",
+            "filing-4",
+            "filing-5"
+          ],
+          "values": [
+            427.5,
+            795,
+            1178
           ]
         },
         {
           "name": "PEG",
           "applicable": false,
-          "reason": "增速 878% 过高且可能来自低基数或一次性项目，不机械应用 PEG",
-          "formula": "PE ÷ 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": 878,
-            "yahooForwardPE": 3.747574,
-            "currentForwardPEComputed": 3.75
-          },
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
+          "sourceIds": []
         },
         {
           "name": "PB",
           "applicable": false,
-          "reason": "轻资产，无形资产与商誉占比高，账面值对价值约束弱；不以PB定价",
-          "formula": "普通股 BVPS × 合理 PB（需 ROE/股权成本依据）",
-          "inputs": {
-            "bookValuePerShare": 162.288,
-            "yahooPriceToBook": null,
-            "currency": "USD"
-          },
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "DCF",
-          "applicable": true,
-          "reason": "有预取历史财报（FY 2026-09-03，5 年）、股数与资产负债项，可作输入；缺显式预测期、再投资率与终值假设，本批次不计值",
-          "formula": "FCFF 显式期现值 + 终值；股权价 = (EV − 债务 + 现金 − 少数权益) ÷ 摊薄股数",
-          "inputs": {
-            "fy": "2026-09-03",
-            "cash": 62493000000,
-            "debt": 2792000000,
-            "minorityInterest": null,
-            "shares": 1130655076,
-            "beta": 1.983
-          },
-          "values": null,
-          "sourceIds": [
-            "dcf-prefill"
-          ]
+          "sourceIds": []
         }
       ],
-      "quality": "原研究口径（未重核）：低（周期股，利润由存储价格决定）；毛利率 86.8%（Q4），GAAP 净利率约 69.5%（37.701/54.229，本轮计算），处于高景气水平；存储寡头格局提供一定价格纪律，但价格周期性不变",
-      "pricing": "现价 771.03（2026-12-23）；PE 不计数值：研究情景倍数不是 PE 口径或缺失：悲观 研究假设标注为旧模型、未按本轮事实重建；基准 研究假设标注为旧模型、未按本轮事实重建；乐观 研究假设标注为旧模型、未按本轮事实重建；PEG：增速 878% 过高且可能来自低基数或一次性项目，不机械应用 PEG；PB：轻资产，无形资产与商誉占比高，账面值对价值约束弱；不以PB定价",
-      "expectations": "前瞻 EPS 一致预期 205.74（供应商口径）；验证节点：FY27Q1 指引执行、毛利率、资本开支与存储价格；旧估值需重新校准；持续期：Q4 EPS 已继续环比上升；FY27Q1 指引给出，但不证明 2027 年底周期风险消失",
-      "risk": "存储合约价下跌（验证：行业价格数据，本页 [MISSING]）；毛利率环比下降（验证：FY27Q1 及后续财报）；净利率 约 69.5%、毛利率 86.8%（Q4）处于高水平，不能据此认定永久盈利平台",
+      "quality": "7 倍不是便宜，是大家怕好日子到头。约 550 美元以下才值得重新算。",
+      "pricing": "现在一季约 40 美元。基准按前两季每季约 42 美元、下半年跌价算，是 150 美元；悲观春天就开始跌价，95；乐观一直不跌，190。市场预测 180 美元，我们取得低。",
+      "expectations": "若期末股价与报价相同，按基准 5.3 倍 PE 反推，每股盈利需达到 145.477 USD。基准假设为 150，均非市场一致预期。",
+      "risk": "最大反证：2027 年春天起合同价往下掉，一年盈利少一半以上。 客户砍单，长期合同重新谈价。 中国再收紧，更多机构不许买它的货。",
       "assumptions": [
-        "价格 771.03（2026-12-23，供应商最后报价）",
-        "原研究资料日期：2026-09-21（原文：腾讯自选股 westock，时点 2026-09-21）"
+        "2026 年 12 月到 2027 年 11 月这一年的每股盈利，扣掉员工股票（约 11.1 亿股）",
+        "报表和报价均用 USD。",
+        "合同价从春天开始大跌。",
+        "上半年走平，下半年慢慢跌。",
+        "长期合同守住价钱，全年不跌。"
       ],
       "missing": [
-        "DCF 缺显式预测期、再投资与终值假设，未计值",
-        "PE 敏感性未计值：研究情景倍数不是 PE 口径或缺失：悲观 研究假设标注为旧模型、未按本轮事实重建；基准 研究假设标注为旧模型、未按本轮事实重建；乐观 研究假设标注为旧模型、未按本轮事实重建",
-        "一手财报与公司公告未在本批次逐家重读（仅供应商 TTM/前瞻 EPS 与原研究）",
-        "DCF、FCF 与资本开支未纳入本批次自动计值"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "snap-us",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情，供应商最后报价）",
-          "url": "src/data/companyMarketSnapshot.json",
+          "id": "filing-1",
+          "title": "美光 2027 财年第一季度业绩公告",
+          "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000042/a2027q1ex991-pressrelease.htm",
+          "asOf": "2026-12-17"
+        },
+        {
+          "id": "filing-2",
+          "title": "美光 2027 财年第一季度季报",
+          "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000044/mu-20261203.htm",
+          "asOf": "2026-12-18"
+        },
+        {
+          "id": "filing-3",
+          "title": "美光 2026 财年年报",
+          "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/mu-20260903.htm",
+          "asOf": "2026-10-09"
+        },
+        {
+          "id": "filing-4",
+          "title": "电话会（媒体转述）",
+          "url": "https://www.aol.com/articles/micron-mu-q1-2027-earnings-172926000.html",
+          "asOf": "2026-12-17"
+        },
+        {
+          "id": "filing-5",
+          "title": "市场预测（StockAnalysis）",
+          "url": "https://stockanalysis.com/stocks/mu/forecast/",
+          "asOf": "2026-12-25"
+        },
+        {
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-23/tencent-quotes.json",
           "asOf": "2026-12-23"
-        },
-        {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（EPS、BVPS、前瞻 EPS 一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-23/yahoo-quote-batch.json",
-          "asOf": "2026-12-23"
-        },
-        {
-          "id": "research-us",
-          "title": "原研究公司导出（情景倍数与评级，未重估；us 口径）",
-          "url": "research/comprehensive-valuation-2026-10-22/universe-us.json",
-          "asOf": "2026-09-21"
-        },
-        {
-          "id": "lynch",
-          "title": "Lynch 增速与分类（原研究，PE 行情字段 2026-10-20 核验）",
-          "url": "data/lynch.json",
-          "asOf": "2026-10-20"
-        },
-        {
-          "id": "dcf-prefill",
-          "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
-          "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
-        },
-        {
-          "id": "dcf-auto",
-          "title": "DCF 旧自动值（字段口径未核，仅存档）",
-          "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/build-company-valuations-us.py（Orca 批量脚本）",
-        "note": "程序化条件初稿：研究倍数未重估，财务分母取供应商口径；未逐家重读财报，不得标已复核"
-      },
-      "legacy": {
-        "rating": "观察（周期高点，不追）",
-        "headline": "9/30 已披露 FY26Q4：收入 $54.229bn、GAAP EPS $32.87；全年 EPS $74.33。原 $1,065.08 历史价格对应全年 GAAP PE 约 14.33×，旧 24.1× 已过期；高景气周期的持续性仍待验证",
-        "discipline": "历史模型（本轮未认证）：合理买入区 $380–420（由 (720−P)/(P−240)=2 反推约 $400，约 TTM EPS 9×）；当前不在区间",
-        "dcfAuto": [
-          0,
-          654.499,
-          392.699,
-          "l",
-          771.03,
-          "USD",
-          "2026-12-23",
-          0
-        ],
-        "dcfAutoNote": "旧 DCF 自动值原始数组，字段口径未核，不计入本轮估值",
-        "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-25 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {
@@ -2468,207 +2425,136 @@
       "market": "us",
       "code": "AAPL",
       "name": "苹果",
-      "sector": "信息技术",
-      "currency": "USD",
       "asOf": "2026-12-23",
+      "currency": "USD",
+      "status": "conditional",
       "price": {
         "value": 342.43,
-        "date": "2026-12-23",
         "currency": "USD",
-        "source": "snap-us"
+        "date": "2026-12-23",
+        "source": "quote"
       },
       "priceRef": {
         "key": "us:AAPL",
         "closeDate": "2026-12-23"
       },
-      "status": "conditional",
       "value": {
-        "low": 264.32,
-        "base": 348.91,
-        "high": 391.2,
-        "kind": "undated",
-        "date": null,
+        "low": 168.51,
+        "base": 280.8,
+        "high": 370.8,
+        "kind": "future",
+        "date": "2027-12-31",
         "primaryMethod": "PE"
-      },
-      "comparison": {
-        "label": "敏感性价相对现价差额（估值 / 现价 − 1，未定期限）",
-        "priceValue": 342.43,
-        "priceDate": "2026-12-23",
-        "low": -0.23,
-        "base": 0.02,
-        "high": 0.14
       },
       "methods": [
         {
           "name": "PE",
           "applicable": true,
-          "reason": "盈利为正（TTM 8.97、前瞻 10.57），可用 PE；倍数沿用原研究情景（悲观/基准/乐观 25×/33×/37×，未重估）",
-          "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
+          "reason": "用市盈率。2022–2025 年底是 21.3、31.4、37.1、36.4 倍，中间约 34 倍。基准给 30 倍，因为明年涨得慢；悲观 20.5 倍，是 2023 年 1 月最低那天的倍数；乐观 36 倍。",
+          "formula": "每股盈利 × PE × 汇率。报表和报价均用 USD。",
           "inputs": {
-            "quoteSymbol": "AAPL",
-            "rawEpsForward": 10.57294,
-            "epsTrailingTwelveMonths": 8.97,
-            "epsForward": 10.57294,
-            "researchMultiples": {
-              "low": 25,
-              "base": 33,
-              "high": 37
-            },
-            "researchScenarioEPS": {
-              "low": 8.6,
-              "base": 9.6,
-              "high": 10.8
-            },
-            "forwardYearBound": false,
-            "researchScenarioCount": 3,
-            "yahooTrailingPE": 38.175026,
-            "yahooForwardPE": 32.387398,
-            "priceUsed": 342.43,
-            "dcfPrefillAnnualEPS": 9.1,
-            "dcfPrefillFY": "2026-09-26",
-            "researchBase": "原研究假设（未重估）：2027E EPS 9.6（TTM 8.72 +10%，研究假设）× 33×",
-            "researchMultiple": "33× PE",
-            "quoteAsOf": "2026-12-23",
-            "forecastPeriod": null,
-            "targetDate": null,
-            "researchPeriodLabel": "2027E EPS"
+            "fiscalYear": "FY2027",
+            "currency": "USD",
+            "fx": 1,
+            "perShare": [
+              8.22,
+              9.36,
+              10.3
+            ],
+            "multiples": [
+              20.5,
+              30,
+              36
+            ]
           },
-          "values": [
-            264.32,
-            348.91,
-            391.2
-          ],
           "sourceIds": [
-            "yahoo-batch",
-            "research-us"
+            "filing-1",
+            "filing-2",
+            "filing-3",
+            "filing-4",
+            "filing-5"
+          ],
+          "values": [
+            168.51,
+            280.8,
+            370.8
           ]
         },
         {
           "name": "PEG",
-          "applicable": true,
-          "reason": "利润增速 20%（Lynch 研究口径，非独立一致预期）；PEG 与 PE 共享增长假设，不作为独立证据；目标 PEG 无同口径依据，未计值",
-          "formula": "PE ÷ 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": 20,
-            "yahooForwardPE": 32.387398,
-            "currentForwardPEComputed": 32.39
-          },
+          "applicable": false,
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
+          "sourceIds": []
         },
         {
           "name": "PB",
           "applicable": false,
-          "reason": "轻资产，无形资产与商誉占比高，账面值对价值约束弱；不以PB定价",
-          "formula": "普通股 BVPS × 合理 PB（需 ROE/股权成本依据）",
-          "inputs": {
-            "bookValuePerShare": 7.713,
-            "yahooPriceToBook": null,
-            "currency": "USD"
-          },
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "DCF",
-          "applicable": true,
-          "reason": "有预取历史财报（FY 2026-09-26，5 年）、股数与资产负债项，可作输入；缺显式预测期、再投资率与终值假设，本批次不计值",
-          "formula": "FCFF 显式期现值 + 终值；股权价 = (EV − 债务 + 现金 − 少数权益) ÷ 摊薄股数",
-          "inputs": {
-            "fy": "2026-09-26",
-            "cash": 36305000000,
-            "debt": 80111000000,
-            "minorityInterest": null,
-            "shares": 14532182000,
-            "beta": 0.969
-          },
-          "values": null,
-          "sourceIds": [
-            "dcf-prefill"
-          ]
+          "sourceIds": []
         }
       ],
-      "quality": "原研究口径（未重核）：中—高（营收连续 3 季 +16% 左右）；营收同比 +7.9%、+15.7%、+16.6%、+16.4%：FQ1 起增速翻倍，且连续三季维持；封闭生态与 20 亿级终端用户，转换成本高",
-      "pricing": "2026-12-23 快照的前瞻每股收益为 10.57294 USD，未标明预测财年与财季范围。原稿写有 2027E EPS，只说明盈利期间。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 264.32 / 348.91 / 391.2 USD，不计算年化回报。",
-      "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 一致预期 10.57（供应商口径）；验证节点：FQ4 财报（通常 10 月底–11 月初，具体日期待公告）：营收增速、毛利率、服务；持续期：增长能否持续到 2027 年底取决于换机周期与服务；本次未取到分部数据，先按 +10% 利润增速假设",
-      "risk": "营收同比回落到 +12% 以下（验证：下季财报，通常 10 月底–11 月初）；毛利率低于 49%；TTM PE 37.8×，在 IT 大盘股里偏高，且需要 +10% 以上的利润增速维持；压力：悲观价 264.32 相对现价 -22.8%，倍数压缩情景而非下限，另需检融资与股权稀释",
+      "quality": "好公司，价格太贵。约 206 美元以下才值得重新算。",
+      "pricing": "2026 财年去掉退回的关税约 8.82 美元。基准按收入涨 7%、净利率 26.5%、股数 145 亿算，是 9.36 美元，多约 6%；悲观收入涨 2%，乐观涨 11%。市场预测 9.43 美元。",
+      "expectations": "若期末股价与报价相同，按基准 30 倍 PE 反推，每股盈利需达到 11.414 USD。基准假设为 9.36，均非市场一致预期。",
+      "risk": "最大反证：手机换机一淡，利润不涨，市盈率从 38 倍掉回 30 倍以下。 内存继续涨价，毛利率守不住 45%。 谷歌的搜索费被法院叫停。",
       "assumptions": [
-        "PE 倍数取原研究情景（25×/33×/37×，未重估，研究假设）",
-        "分母为 Yahoo 前瞻 EPS（10.57，一致预期口径，待与公司披露核对），非价格÷PE 倒推",
-        "悲观/乐观仅改变倍数，EPS 不变（不等于原研究的 EPS 与倍数同时下修/上修情景）",
-        "方法分歧：原研究基准 EPS 假设 9.6（未重估）与前瞻一致预期 10.57 相差 +10.1%；本批次采用一致预期口径，原研究 EPS 口径未采用",
-        "价格 342.43（2026-12-23，供应商最后报价）",
-        "原研究资料日期：2026-09-21（原文：腾讯自选股 westock，时点 2026-09-21）"
+        "2027 财年（到 2027 年 9 月）账面每股盈利，员工股票已经扣掉",
+        "报表和报价均用 USD。",
+        "手机换机转淡，内存涨价压低毛利。",
+        "收入涨 7%，毛利率守在目标里。",
+        "收入涨一成以上，服务继续快涨。"
       ],
       "missing": [
-        "核对同一证券的预测期、每股盈利口径及倍数适用日。",
-        "DCF 缺显式预测期、再投资与终值假设，未计值",
-        "一手财报与公司公告未在本批次逐家重读（仅供应商 TTM/前瞻 EPS 与原研究）",
-        "DCF、FCF 与资本开支未纳入本批次自动计值"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "snap-us",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情，供应商最后报价）",
-          "url": "src/data/companyMarketSnapshot.json",
+          "id": "filing-1",
+          "title": "苹果 2026 财年第四季度业绩公告",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000024/a8-kex991q4202609262026.htm",
+          "asOf": "2026-11-02"
+        },
+        {
+          "id": "filing-2",
+          "title": "苹果 2026 财年年报",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+          "asOf": "2026-11-03"
+        },
+        {
+          "id": "filing-3",
+          "title": "苹果 2026 财年第三季度业绩公告",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000018/a8-kex991q3202606272026.htm",
+          "asOf": "2026-07-30"
+        },
+        {
+          "id": "filing-4",
+          "title": "电话会：下一季目标（媒体转述）",
+          "url": "https://9to5mac.com/2026/11/02/apple-forecasts-its-biggest-revenue-quarter-ever-despite-supply-constraints/",
+          "asOf": "2026-11-02"
+        },
+        {
+          "id": "filing-5",
+          "title": "市场预测（GNG Research）",
+          "url": "https://www.gngresearch.com/stock/AAPL/forecast/",
           "asOf": "2026-12-23"
         },
         {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（EPS、BVPS、前瞻 EPS 一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-23/yahoo-quote-batch.json",
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-23/tencent-quotes.json",
           "asOf": "2026-12-23"
-        },
-        {
-          "id": "research-us",
-          "title": "历史导出，仅供对照。本次取值见方法输入与当期研究情景",
-          "url": "research/comprehensive-valuation-2026-10-22/universe-us.json",
-          "asOf": "2026-10-22"
-        },
-        {
-          "id": "lynch",
-          "title": "Lynch 增速与分类（原研究，PE 行情字段 2026-10-20 核验）",
-          "url": "data/lynch.json",
-          "asOf": "2026-10-20"
-        },
-        {
-          "id": "dcf-prefill",
-          "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
-          "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
-        },
-        {
-          "id": "dcf-auto",
-          "title": "DCF 旧自动值（字段口径未核，仅存档）",
-          "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/build-company-valuations-us.py（Orca 批量脚本）",
-        "note": "已按快照分母和原研究倍数或股息率复算三档。未核定兑现日，未重新认证财务预测。"
-      },
-      "legacy": {
-        "rating": "观察（质量好，价格在基准之上）",
-        "headline": "营收 +16.4%、净利 +27.1%、毛利率 50.1%，最近三个季度营收连续 +16% 左右；但 $329 对应 TTM PE 37.8×，基准情景价 $317，2:1 要 $250 以下",
-        "discipline": "合理买入区 $240–260（约 TTM EPS 27.5–30×，由 (317−P)/(P−215)=2 反推约 $249）；当前不在区间",
-        "dcfAuto": [
-          0,
-          125.4,
-          100.32,
-          "h",
-          342.43,
-          "USD",
-          "2026-12-23",
-          0
-        ],
-        "dcfAutoNote": "旧 DCF 自动值原始数组，字段口径未核，不计入本轮估值",
-        "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-25 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {
@@ -4478,207 +4364,129 @@
       "market": "us",
       "code": "CSCO",
       "name": "思科",
-      "sector": "信息技术",
-      "currency": "USD",
       "asOf": "2026-12-23",
+      "currency": "USD",
+      "status": "conditional",
       "price": {
         "value": 131.09,
-        "date": "2026-12-23",
         "currency": "USD",
-        "source": "snap-us"
+        "date": "2026-12-23",
+        "source": "quote"
       },
       "priceRef": {
         "key": "us:CSCO",
         "closeDate": "2026-12-23"
       },
-      "status": "conditional",
       "value": {
-        "low": 114.94,
-        "base": 163.33,
-        "high": 187.53,
-        "kind": "undated",
-        "date": null,
+        "low": 55.5,
+        "base": 92,
+        "high": 135.2,
+        "kind": "future",
+        "date": "2027-12-31",
         "primaryMethod": "PE"
-      },
-      "comparison": {
-        "label": "敏感性价相对现价差额（估值 / 现价 − 1，未定期限）",
-        "priceValue": 131.09,
-        "priceDate": "2026-12-23",
-        "low": -0.12,
-        "base": 0.25,
-        "high": 0.43
       },
       "methods": [
         {
           "name": "PE",
           "applicable": true,
-          "reason": "盈利为正（TTM 3.76、前瞻 6.05），可用 PE；倍数沿用原研究情景（悲观/基准/乐观 19×/27×/31×，未重估）",
-          "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
+          "reason": "用市盈率。2022–2025 年底账面是 16.9、16.5、23.3、30.2 倍，中间约 20 倍，基准就用 20 倍；悲观 15 倍，比每个年底都低，比 2022 年最低那天的 13.9 倍高；乐观 26 倍。",
+          "formula": "每股盈利 × PE × 汇率。报表和报价均用 USD。",
           "inputs": {
-            "quoteSymbol": "CSCO",
-            "rawEpsForward": 6.04935,
-            "epsTrailingTwelveMonths": 3.76,
-            "epsForward": 6.04935,
-            "researchMultiples": {
-              "low": 19,
-              "base": 27,
-              "high": 31
-            },
-            "researchScenarioEPS": {
-              "low": 3.3,
-              "base": 3.9,
-              "high": 4.6
-            },
-            "forwardYearBound": false,
-            "researchScenarioCount": 3,
-            "yahooTrailingPE": 34.86436,
-            "yahooForwardPE": 21.670097,
-            "priceUsed": 131.09,
-            "dcfPrefillAnnualEPS": 3.37,
-            "dcfPrefillFY": "2026-07-25",
-            "researchBase": "原研究假设（未重估）：2027E EPS 3.9（最新季年化 3.88，研究假设）× 27×",
-            "researchMultiple": "27× PE",
-            "quoteAsOf": "2026-12-23",
-            "forecastPeriod": null,
-            "targetDate": null,
-            "researchPeriodLabel": "2027E EPS"
+            "fiscalYear": "FY2027",
+            "currency": "USD",
+            "fx": 1,
+            "perShare": [
+              3.7,
+              4.6,
+              5.2
+            ],
+            "multiples": [
+              15,
+              20,
+              26
+            ]
           },
-          "values": [
-            114.94,
-            163.33,
-            187.53
-          ],
           "sourceIds": [
-            "yahoo-batch",
-            "research-us"
+            "filing-1",
+            "filing-2",
+            "filing-3",
+            "filing-4"
+          ],
+          "values": [
+            55.5,
+            92,
+            135.2
           ]
         },
         {
           "name": "PEG",
           "applicable": false,
-          "reason": "增速 45% 过高且可能来自低基数或一次性项目，不机械应用 PEG",
-          "formula": "PE ÷ 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": 45,
-            "yahooForwardPE": 21.670097,
-            "currentForwardPEComputed": 21.67
-          },
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
+          "sourceIds": []
         },
         {
           "name": "PB",
           "applicable": false,
-          "reason": "轻资产，无形资产与商誉占比高，账面值对价值约束弱；不以PB定价",
-          "formula": "普通股 BVPS × 合理 PB（需 ROE/股权成本依据）",
-          "inputs": {
-            "bookValuePerShare": 13.115,
-            "yahooPriceToBook": null,
-            "currency": "USD"
-          },
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "DCF",
-          "applicable": true,
-          "reason": "有预取历史财报（FY 2026-07-25，5 年）、股数与资产负债项，可作输入；缺显式预测期、再投资率与终值假设，本批次不计值",
-          "formula": "FCFF 显式期现值 + 终值；股权价 = (EV − 债务 + 现金 − 少数权益) ÷ 摊薄股数",
-          "inputs": {
-            "fy": "2026-07-25",
-            "cash": 7778000000,
-            "debt": 21375000000,
-            "minorityInterest": null,
-            "shares": 3942448184,
-            "beta": 0.962
-          },
-          "values": null,
-          "sourceIds": [
-            "dcf-prefill"
-          ]
+          "sourceIds": []
         }
       ],
-      "quality": "原研究口径（未重核）：中—高；营收同比逐季加速：+7.5%、+9.7%、+12.0%、+17.6%；利润增速更快（净利 +51%）；企业网络装机基数与 CCIE 认证生态，转换成本高",
-      "pricing": "2026-12-23 快照的前瞻每股收益为 6.04935 USD，未标明预测财年与财季范围。原稿写有 2027E EPS，只说明盈利期间。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 114.94 / 163.33 / 187.53 USD，不计算年化回报。",
-      "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 一致预期 6.05（供应商口径）；验证节点：FQ1 财报（通常 11 月中旬，具体日期待公告）：营收增速、数据中心订单、毛利率；持续期：增速能否维持取决于 AI 网络/园区订单；披露 [MISSING]",
-      "risk": "营收增速回落到 10% 以下（验证：FQ1 财报，通常 11 月中旬）；毛利率低于 61%；负债/资产 61.2%，流动比率 0.93；旧页：Splunk 整合与负债风险；压力：悲观价 114.94 相对现价 -12.3%，倍数压缩情景而非下限，另需检融资与股权稀释",
+      "quality": "好转是真的，价格也付过了。约 68 美元以下才值得重新算。",
+      "pricing": "今年财年目标 4.38–4.44 美元。基准按收入再涨约 6% 算，2027 年是 4.6 美元；悲观大云公司停单，3.7；乐观 AI 订单继续超预期，5.2。",
+      "expectations": "若期末股价与报价相同，按基准 20 倍 PE 反推，每股盈利需达到 6.554 USD。基准假设为 4.6，均非市场一致预期。",
+      "risk": "最大反证：大云公司停单，收入退回每年涨 5%。 内存继续涨价，毛利率再降。 市场重新按十几倍给价。",
       "assumptions": [
-        "PE 倍数取原研究情景（19×/27×/31×，未重估，研究假设）",
-        "分母为 Yahoo 前瞻 EPS（6.05，一致预期口径，待与公司披露核对），非价格÷PE 倒推",
-        "悲观/乐观仅改变倍数，EPS 不变（不等于原研究的 EPS 与倍数同时下修/上修情景）",
-        "方法分歧：原研究基准 EPS 假设 3.9（未重估）与前瞻一致预期 6.05 相差 +55.1%；本批次采用一致预期口径，原研究 EPS 口径未采用",
-        "价格 131.09（2026-12-23，供应商最后报价）",
-        "原研究资料日期：2026-09-21（原文：腾讯自选股 westock，时点 2026-09-21）"
+        "2027 年账面每股盈利，员工股票已经扣掉（约 39.5 亿股）",
+        "报表和报价均用 USD。",
+        "大云公司停单，毛利率继续降。",
+        "订单慢下来，收入涨 6% 左右。",
+        "AI 订单继续超预期。"
       ],
       "missing": [
-        "核对同一证券的预测期、每股盈利口径及倍数适用日。",
-        "DCF 缺显式预测期、再投资与终值假设，未计值",
-        "一手财报与公司公告未在本批次逐家重读（仅供应商 TTM/前瞻 EPS 与原研究）",
-        "DCF、FCF 与资本开支未纳入本批次自动计值"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "snap-us",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情，供应商最后报价）",
-          "url": "src/data/companyMarketSnapshot.json",
+          "id": "filing-1",
+          "title": "思科 2027 财年第一季度业绩公告",
+          "url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000170/exhibit991pressrelease-q1f.htm",
+          "asOf": "2026-11-12"
+        },
+        {
+          "id": "filing-2",
+          "title": "思科 2027 财年第一季度季报",
+          "url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000185/csco-20261024.htm",
+          "asOf": "2026-11-17"
+        },
+        {
+          "id": "filing-3",
+          "title": "第一财季幻灯片",
+          "url": "https://s21.q4cdn.com/812015656/files/doc_earnings/2027/q1/presentation/Q1-27-Earnings-Slides.pdf",
+          "asOf": "2026-11-12"
+        },
+        {
+          "id": "filing-4",
+          "title": "市场预测（StockAnalysis）",
+          "url": "https://stockanalysis.com/stocks/csco/forecast/",
+          "asOf": "2026-12-25"
+        },
+        {
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-23/tencent-quotes.json",
           "asOf": "2026-12-23"
-        },
-        {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（EPS、BVPS、前瞻 EPS 一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-23/yahoo-quote-batch.json",
-          "asOf": "2026-12-23"
-        },
-        {
-          "id": "research-us",
-          "title": "历史导出，仅供对照。本次取值见方法输入与当期研究情景",
-          "url": "research/comprehensive-valuation-2026-10-22/universe-us.json",
-          "asOf": "2026-10-22"
-        },
-        {
-          "id": "lynch",
-          "title": "Lynch 增速与分类（原研究，PE 行情字段 2026-10-20 核验）",
-          "url": "data/lynch.json",
-          "asOf": "2026-10-20"
-        },
-        {
-          "id": "dcf-prefill",
-          "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
-          "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
-        },
-        {
-          "id": "dcf-auto",
-          "title": "DCF 旧自动值（字段口径未核，仅存档）",
-          "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/build-company-valuations-us.py（Orca 批量脚本）",
-        "note": "已按快照分母和原研究倍数或股息率复算三档。未核定兑现日，未重新认证财务预测。"
-      },
-      "legacy": {
-        "rating": "观察（基本面改善超出旧页，价格未给折价）",
-        "headline": "营收同比 +7.5%→+9.7%→+12.0%→+17.6% 逐季加速、净利 +51%，旧页所用数据落后两个季度；股价较 9/21 反而 −2.3%，TTM PE 32×，基准 −2%，2:1 要 $77 以下",
-        "discipline": "合理买入区 $72–82（由 (105−P)/(P−63)=2 反推约 $77，约 TTM EPS 22–25×）；当前不在区间",
-        "dcfAuto": [
-          0,
-          44.1997,
-          35.3597,
-          "h",
-          131.09,
-          "USD",
-          "2026-12-23",
-          0
-        ],
-        "dcfAutoNote": "旧 DCF 自动值原始数组，字段口径未核，不计入本轮估值",
-        "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-25 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {
@@ -5694,207 +5502,129 @@
       "market": "us",
       "code": "AMD",
       "name": "超威半导体",
-      "sector": "信息技术",
-      "currency": "USD",
       "asOf": "2026-12-23",
+      "currency": "USD",
+      "status": "conditional",
       "price": {
         "value": 487.62,
-        "date": "2026-12-23",
         "currency": "USD",
-        "source": "snap-us"
+        "date": "2026-12-23",
+        "source": "quote"
       },
       "priceRef": {
         "key": "us:AMD",
         "closeDate": "2026-12-23"
       },
-      "status": "conditional",
       "value": {
-        "low": 528.18,
-        "base": 880.31,
-        "high": 968.34,
-        "kind": "undated",
-        "date": null,
+        "low": 153,
+        "base": 422.4,
+        "high": 716,
+        "kind": "future",
+        "date": "2027-12-31",
         "primaryMethod": "PE"
-      },
-      "comparison": {
-        "label": "敏感性价相对现价差额（估值 / 现价 − 1，未定期限）",
-        "priceValue": 487.62,
-        "priceDate": "2026-12-23",
-        "low": 0.08,
-        "base": 0.81,
-        "high": 0.99
       },
       "methods": [
         {
           "name": "PE",
           "applicable": true,
-          "reason": "盈利为正（TTM 4.68、前瞻 17.61），可用 PE；倍数沿用原研究情景（悲观/基准/乐观 30×/50×/55×，未重估）",
-          "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
+          "reason": "用市盈率。2022–2025 年底是 18.5、55.6、36.5、51.4 倍，中间 44 倍，那些高倍数是盈利很少的年份。基准给 32 倍；悲观 18 倍，比每个年底都低；乐观 40 倍。",
+          "formula": "每股盈利 × PE × 汇率。报表和报价均用 USD。",
           "inputs": {
-            "quoteSymbol": "AMD",
-            "rawEpsForward": 17.60615,
-            "epsTrailingTwelveMonths": 4.68,
-            "epsForward": 17.60615,
-            "researchMultiples": {
-              "low": 30,
-              "base": 50,
-              "high": 55
-            },
-            "researchScenarioEPS": {
-              "low": 6,
-              "base": 10,
-              "high": 13.5
-            },
-            "forwardYearBound": false,
-            "researchScenarioCount": 3,
-            "yahooTrailingPE": 104.192314,
-            "yahooForwardPE": 27.696005,
-            "priceUsed": 487.62,
-            "dcfPrefillAnnualEPS": 2.64,
-            "dcfPrefillFY": "2025-12-27",
-            "researchBase": "原研究假设（未重估）：2027E EPS 10.0（最新季年化 5.5 ×1.8，研究假设）× 50×",
-            "researchMultiple": "50× PE",
-            "quoteAsOf": "2026-12-23",
-            "forecastPeriod": null,
-            "targetDate": null,
-            "researchPeriodLabel": "2027E EPS"
+            "fiscalYear": "FY2027",
+            "currency": "USD",
+            "fx": 1,
+            "perShare": [
+              8.5,
+              13.2,
+              17.9
+            ],
+            "multiples": [
+              18,
+              32,
+              40
+            ]
           },
-          "values": [
-            528.18,
-            880.31,
-            968.34
-          ],
           "sourceIds": [
-            "yahoo-batch",
-            "research-us"
+            "filing-1",
+            "filing-2",
+            "filing-3",
+            "filing-4"
+          ],
+          "values": [
+            153,
+            422.4,
+            716
           ]
         },
         {
           "name": "PEG",
           "applicable": false,
-          "reason": "增速 128% 过高且可能来自低基数或一次性项目，不机械应用 PEG",
-          "formula": "PE ÷ 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": 128,
-            "yahooForwardPE": 27.696005,
-            "currentForwardPEComputed": 27.7
-          },
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
+          "sourceIds": []
         },
         {
           "name": "PB",
           "applicable": false,
-          "reason": "轻资产，无形资产与商誉占比高，账面值对价值约束弱；不以PB定价",
-          "formula": "普通股 BVPS × 合理 PB（需 ROE/股权成本依据）",
-          "inputs": {
-            "bookValuePerShare": 41.701,
-            "yahooPriceToBook": null,
-            "currency": "USD"
-          },
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "DCF",
-          "applicable": true,
-          "reason": "有预取历史财报（FY 2025-12-27，5 年）、股数与资产负债项，可作输入；缺显式预测期、再投资率与终值假设，本批次不计值",
-          "formula": "FCFF 显式期现值 + 终值；股权价 = (EV − 债务 + 现金 − 少数权益) ÷ 摊薄股数",
-          "inputs": {
-            "fy": "2025-12-27",
-            "cash": 7404000000,
-            "debt": 7953000000,
-            "minorityInterest": null,
-            "shares": 1640087251,
-            "beta": 1.689
-          },
-          "values": null,
-          "sourceIds": [
-            "dcf-prefill"
-          ]
+          "sourceIds": []
         }
       ],
-      "quality": "原研究口径（未重核）：低—中（产品放量可见，估值对执行零容错）；营收同比 +35.6%、+34.1%、+37.8%、+50.1%，增速仍在加速；净利率 13.4%→19.9%；CPU 份额提升基于性能/能效与生态；GPU 生态相对 CUDA 仍在追赶 [判断]",
-      "pricing": "2026-12-23 快照的前瞻每股收益为 17.60615 USD，未标明预测财年与财季范围。原稿写有 2027E EPS，只说明盈利期间。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 528.18 / 880.31 / 968.34 USD，不计算年化回报。",
-      "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 一致预期 17.61（供应商口径）；验证节点：FQ3 财报（通常 11 月初，具体日期待公告）：数据中心收入环比、毛利率、Helios 出货；持续期：取决于数据中心 GPU/机架放量，2027 年底存在兑现风险",
-      "risk": "数据中心收入环比连续两季不增（验证：FQ3 财报，通常 11 月初）；毛利率低于 48%；价格 $608，PE 156×（年化 110×），要求多年高增长全部兑现；压力：悲观价 528.18 相对现价 +8.3%，倍数压缩情景而非下限，另需检融资与股权稀释",
+      "quality": "生意在变大，价格走在前面太多。约 243 美元以下才值得重新算。",
+      "pricing": "最近十二个月扣掉员工股票约 5.4 美元。基准按收入约 900 亿美元算，是 13.2 美元；悲观收入停在 680 亿，8.5；乐观 1,120 亿，17.9。市场预测 17.65 美元，没有扣员工股票。",
+      "expectations": "若期末股价与报价相同，按基准 32 倍 PE 反推，每股盈利需达到 15.238 USD。基准假设为 13.2，均非市场一致预期。",
+      "risk": "最大反证：大客户推迟盖机房，2027 年收入停在现在的水平。 客户没钱付，担保的钱要它出。 出口法案签了，中国的生意没了。",
       "assumptions": [
-        "PE 倍数取原研究情景（30×/50×/55×，未重估，研究假设）",
-        "分母为 Yahoo 前瞻 EPS（17.61，一致预期口径，待与公司披露核对），非价格÷PE 倒推",
-        "悲观/乐观仅改变倍数，EPS 不变（不等于原研究的 EPS 与倍数同时下修/上修情景）",
-        "方法分歧：原研究基准 EPS 假设 10（未重估）与前瞻一致预期 17.61 相差 +76.1%；本批次采用一致预期口径，原研究 EPS 口径未采用",
-        "价格 487.62（2026-12-23，供应商最后报价）",
-        "原研究资料日期：2026-09-21（原文：腾讯自选股 westock，时点 2026-09-21）"
+        "2027 年公司自己算的每股盈利，再扣掉员工股票（约 17.3 亿股，算进一部分送给客户的股票）",
+        "报表和报价均用 USD。",
+        "大客户推迟，收入停在现在的水平。",
+        "收入约 900 亿美元，新芯片按时出货。",
+        "两个大客户全按计划提货。"
       ],
       "missing": [
-        "核对同一证券的预测期、每股盈利口径及倍数适用日。",
-        "DCF 缺显式预测期、再投资与终值假设，未计值",
-        "一手财报与公司公告未在本批次逐家重读（仅供应商 TTM/前瞻 EPS 与原研究）",
-        "DCF、FCF 与资本开支未纳入本批次自动计值"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "snap-us",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情，供应商最后报价）",
-          "url": "src/data/companyMarketSnapshot.json",
+          "id": "filing-1",
+          "title": "AMD 2026 年第三季度业绩公告",
+          "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000188/q32026991.htm",
+          "asOf": "2026-11-03"
+        },
+        {
+          "id": "filing-2",
+          "title": "AMD 2026 年第三季度季报",
+          "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000191/amd-20260926.htm",
+          "asOf": "2026-11-04"
+        },
+        {
+          "id": "filing-3",
+          "title": "出口法案的报道（媒体转述）",
+          "url": "https://finance.yahoo.com/technology/ai/articles/congress-passed-bill-meant-tighten-110501795.html",
+          "asOf": "2026-12-22"
+        },
+        {
+          "id": "filing-4",
+          "title": "市场预测（StockAnalysis）",
+          "url": "https://stockanalysis.com/stocks/amd/forecast/",
+          "asOf": "2026-12-25"
+        },
+        {
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-23/tencent-quotes.json",
           "asOf": "2026-12-23"
-        },
-        {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（EPS、BVPS、前瞻 EPS 一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-23/yahoo-quote-batch.json",
-          "asOf": "2026-12-23"
-        },
-        {
-          "id": "research-us",
-          "title": "历史导出，仅供对照。本次取值见方法输入与当期研究情景",
-          "url": "research/comprehensive-valuation-2026-10-22/universe-us.json",
-          "asOf": "2026-10-22"
-        },
-        {
-          "id": "lynch",
-          "title": "Lynch 增速与分类（原研究，PE 行情字段 2026-10-20 核验）",
-          "url": "data/lynch.json",
-          "asOf": "2026-10-20"
-        },
-        {
-          "id": "dcf-prefill",
-          "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
-          "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
-        },
-        {
-          "id": "dcf-auto",
-          "title": "DCF 旧自动值（字段口径未核，仅存档）",
-          "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/build-company-valuations-us.py（Orca 批量脚本）",
-        "note": "已按快照分母和原研究倍数或股息率复算三档。未核定兑现日，未重新认证财务预测。"
-      },
-      "legacy": {
-        "rating": "观察（估值透支）",
-        "headline": "营收 +50%、净利 +163%，增速很强；但 $608 对应 TTM PE 156×（最新季年化 110×），基准情景价 $500，2:1 要 $287 以下",
-        "discipline": "合理买入区 $270–300（由 (500−P)/(P−180)=2 反推约 $287，约最新季年化 EPS 52×）；当前不在区间",
-        "dcfAuto": [
-          0,
-          30.3743,
-          18.2246,
-          "l",
-          487.62,
-          "USD",
-          "2026-12-23",
-          0
-        ],
-        "dcfAutoNote": "旧 DCF 自动值原始数组，字段口径未核，不计入本轮估值",
-        "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-25 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {
@@ -9033,207 +8763,129 @@
       "market": "us",
       "code": "LLY",
       "name": "礼来",
-      "sector": "医疗保健",
-      "currency": "USD",
       "asOf": "2026-12-23",
+      "currency": "USD",
+      "status": "conditional",
       "price": {
         "value": 1329.23,
-        "date": "2026-12-23",
         "currency": "USD",
-        "source": "snap-us"
+        "date": "2026-12-23",
+        "source": "quote"
       },
       "priceRef": {
         "key": "us:LLY",
         "closeDate": "2026-12-23"
       },
-      "status": "conditional",
       "value": {
-        "low": 1222.27,
-        "base": 1527.84,
-        "high": 1731.55,
-        "kind": "undated",
-        "date": null,
+        "low": 925,
+        "base": 1464.75,
+        "high": 2160,
+        "kind": "future",
+        "date": "2027-12-31",
         "primaryMethod": "PE"
-      },
-      "comparison": {
-        "label": "敏感性价相对现价差额（估值 / 现价 − 1，未定期限）",
-        "priceValue": 1329.23,
-        "priceDate": "2026-12-23",
-        "low": -0.08,
-        "base": 0.15,
-        "high": 0.3
       },
       "methods": [
         {
           "name": "PE",
           "applicable": true,
-          "reason": "盈利为正（TTM 30.98、前瞻 50.93），可用 PE；倍数沿用原研究情景（悲观/基准/乐观 24×/30×/34×，未重估）；部分倍数单位省略，按假设文本的 EPS 口径视为 PE",
-          "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
+          "reason": "用市盈率。2022–2025 年底是 46.1、92.2、59.4、44.4 倍，那时收入一年涨四成多。以后涨幅减半，基准只给 31.5 倍；悲观 25 倍，比 2022 年 2 月最低那天的 31.8 倍还低；乐观 40 倍。两次独立计算的便宜价约 1,050 和 1,160 美元，取中间。",
+          "formula": "每股盈利 × PE × 汇率。报表和报价均用 USD。",
           "inputs": {
-            "quoteSymbol": "LLY",
-            "rawEpsForward": 50.92784,
-            "epsTrailingTwelveMonths": 30.98,
-            "epsForward": 50.92784,
-            "researchMultiples": {
-              "low": 24,
-              "base": 30,
-              "high": 34
-            },
-            "researchScenarioEPS": {
-              "low": 38,
-              "base": 47,
-              "high": 58
-            },
-            "forwardYearBound": false,
-            "researchScenarioCount": 3,
-            "yahooTrailingPE": 42.906067,
-            "yahooForwardPE": 26.100262,
-            "priceUsed": 1329.23,
-            "dcfPrefillAnnualEPS": 21.94,
-            "dcfPrefillFY": "2025-12-31",
-            "researchBase": "原研究假设（未重估）：2027E EPS $47.00：FY26 指引兑现、orforglipron 降糖获批并放量、retatrutide 2027 Q1 提交",
-            "researchMultiple": "30×",
-            "quoteAsOf": "2026-12-23",
-            "forecastPeriod": null,
-            "targetDate": null,
-            "researchPeriodLabel": "2027E EPS"
+            "fiscalYear": "FY2027",
+            "currency": "USD",
+            "fx": 1,
+            "perShare": [
+              37,
+              46.5,
+              54
+            ],
+            "multiples": [
+              25,
+              31.5,
+              40
+            ]
           },
-          "values": [
-            1222.27,
-            1527.84,
-            1731.55
-          ],
           "sourceIds": [
-            "yahoo-batch",
-            "research-us"
+            "filing-1",
+            "filing-2",
+            "filing-3",
+            "filing-4"
+          ],
+          "values": [
+            925,
+            1464.75,
+            2160
           ]
         },
         {
           "name": "PEG",
           "applicable": false,
-          "reason": "增速 51% 过高且可能来自低基数或一次性项目，不机械应用 PEG",
-          "formula": "PE ÷ 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": 51,
-            "yahooForwardPE": 26.100262,
-            "currentForwardPEComputed": 26.1
-          },
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
+          "sourceIds": []
         },
         {
           "name": "PB",
           "applicable": false,
-          "reason": "研发与管线价值主导，账面值对价值约束弱；不以PB定价",
-          "formula": "普通股 BVPS × 合理 PB（需 ROE/股权成本依据）",
-          "inputs": {
-            "bookValuePerShare": 45.187,
-            "yahooPriceToBook": null,
-            "currency": "USD"
-          },
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "DCF",
-          "applicable": true,
-          "reason": "有预取历史财报（FY 2025-12-31，5 年）、股数与资产负债项，可作输入；缺显式预测期、再投资率与终值假设，本批次不计值",
-          "formula": "FCFF 显式期现值 + 终值；股权价 = (EV − 债务 + 现金 − 少数权益) ÷ 摊薄股数",
-          "inputs": {
-            "fy": "2025-12-31",
-            "cash": 4885000000,
-            "debt": 46986000000,
-            "minorityInterest": 57500000,
-            "shares": 940745031,
-            "beta": 0.598
-          },
-          "values": null,
-          "sourceIds": [
-            "dcf-prefill"
-          ]
+          "sourceIds": []
         }
       ],
-      "quality": "原研究口径（未重核）：中（盈利质量高，GAAP 与调整后仅差约 5%；风险在 BD 强度和定价趋势）；代谢领域管线深度，销量 +60% 对冲价格下降；代谢领域管线深度（替尔泊肽、orforglipron、retatrutide）与大规模产能扩建（另追加 $4.5bn 印第安纳产能）",
-      "pricing": "2026-12-23 快照的前瞻每股收益为 50.92784 USD，未标明预测财年与财季范围。原稿写有 2027E EPS，只说明盈利期间。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 1222.27 / 1527.84 / 1731.55 USD，不计算年化回报。",
-      "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 一致预期 50.93（供应商口径）；验证节点：Q3 业绩约 2026-10-29：收入隐含约 $22.7bn；orforglipron 处方医生数；降糖适应症 FDA 决定；IPR&D 强度；持续期：现价定价 2027 年 EPS $47+；FY2026 指引兑现后取决于口服接棒，隐含 H2 增速放缓至约 +25%",
-      "risk": "Q2 含 $3.03/股 IPR&D 属持续 BD 成本，不可当一次性剔除；orforglipron 爬坡与降糖适应症决定；实际价格 −13%，海外 −36%；orforglipron Q2 仅 $98m，爬坡低于预期；压力：悲观价 1222.27 相对现价 -8.0%，倍数压缩情景而非下限，另需检融资与股权稀释",
+      "quality": "好公司，价格已经算进很多好消息。约 1,105 美元以下才值得重新算。",
+      "pricing": "今年目标每股 35–36 美元。基准按收入涨两成、价钱继续降算，是 46.5 美元；悲观收入只涨一成，乐观涨近三成。市场预测 50.89 美元，我们取得低。",
+      "expectations": "若期末股价与报价相同，按基准 31.5 倍 PE 反推，每股盈利需达到 42.198 USD。基准假设为 46.5，均非市场一致预期。",
+      "risk": "最大反证：降价比多卖更快，收入涨幅掉到一成。 减肥药片卖不动。 同类药出现新的副作用。",
       "assumptions": [
-        "PE 倍数取原研究情景（24×/30×/34×，未重估，研究假设）",
-        "分母为 Yahoo 前瞻 EPS（50.93，一致预期口径，待与公司披露核对），非价格÷PE 倒推",
-        "悲观/乐观仅改变倍数，EPS 不变（不等于原研究的 EPS 与倍数同时下修/上修情景）",
-        "方法分歧：原研究基准 EPS 假设 47（未重估）与前瞻一致预期 50.93 相差 +8.4%；本批次采用一致预期口径，原研究 EPS 口径未采用",
-        "价格 1329.23（2026-12-23，供应商最后报价）",
-        "原研究资料日期：2026-09-21（原文：价格锚定 2026-09-21/22 美股收盘）"
+        "2027 年公司自己算的每股盈利，买新药项目的钱当成每年都有（约 8.9 亿股）",
+        "报表和报价均用 USD。",
+        "价钱降得更多，收入只涨一成。",
+        "收入涨两成，继续买新药项目。",
+        "药片放量，美国以外继续快涨。"
       ],
       "missing": [
-        "核对同一证券的预测期、每股盈利口径及倍数适用日。",
-        "DCF 缺显式预测期、再投资与终值假设，未计值",
-        "一手财报与公司公告未在本批次逐家重读（仅供应商 TTM/前瞻 EPS 与原研究）",
-        "DCF、FCF 与资本开支未纳入本批次自动计值"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "snap-us",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情，供应商最后报价）",
-          "url": "src/data/companyMarketSnapshot.json",
+          "id": "filing-1",
+          "title": "礼来 2026 年第三季度业绩公告",
+          "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000104/q326lillysalesandearningsp.htm",
+          "asOf": "2026-10-29"
+        },
+        {
+          "id": "filing-2",
+          "title": "礼来 2026 年第三季度季报",
+          "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000108/lly-20260930.htm",
+          "asOf": "2026-10-29"
+        },
+        {
+          "id": "filing-3",
+          "title": "分红提高和 300 亿美元回购",
+          "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000127/lly-20261207.htm",
+          "asOf": "2026-12-07"
+        },
+        {
+          "id": "filing-4",
+          "title": "市场预测（StockAnalysis）",
+          "url": "https://stockanalysis.com/stocks/lly/forecast/",
+          "asOf": "2026-12-21"
+        },
+        {
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-23/tencent-quotes.json",
           "asOf": "2026-12-23"
-        },
-        {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（EPS、BVPS、前瞻 EPS 一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-23/yahoo-quote-batch.json",
-          "asOf": "2026-12-23"
-        },
-        {
-          "id": "research-us",
-          "title": "历史导出，仅供对照。本次取值见方法输入与当期研究情景",
-          "url": "research/comprehensive-valuation-2026-10-22/universe-us.json",
-          "asOf": "2026-10-22"
-        },
-        {
-          "id": "lynch",
-          "title": "Lynch 增速与分类（原研究，PE 行情字段 2026-10-20 核验）",
-          "url": "data/lynch.json",
-          "asOf": "2026-10-20"
-        },
-        {
-          "id": "dcf-prefill",
-          "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
-          "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
-        },
-        {
-          "id": "dcf-auto",
-          "title": "DCF 旧自动值（字段口径未核，仅存档）",
-          "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/build-company-valuations-us.py（Orca 批量脚本）",
-        "note": "已按快照分母和原研究倍数或股息率复算三档。未核定兑现日，未重新认证财务预测。"
-      },
-      "legacy": {
-        "rating": "条件关注",
-        "headline": "条件关注：买的是替尔泊肽双引擎的量价扩张 + orforglipron 与 retatrutide 接棒；高质量高估值组里罕见接近 1:1，但不足 2:1",
-        "discipline": "回调至 Bear 区间 $910–1,050，或验证使 2027 EPS 预期上修至 $50+，Base/Bear 可达约 2:1",
-        "dcfAuto": [
-          3,
-          null,
-          null,
-          null,
-          1329.23,
-          "USD",
-          "2026-12-23",
-          0
-        ],
-        "dcfAutoNote": "旧 DCF 自动值原始数组，字段口径未核，不计入本轮估值",
-        "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-25 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {
@@ -9449,206 +9101,129 @@
       "market": "us",
       "code": "ABBV",
       "name": "艾伯维",
-      "sector": "医疗保健",
-      "currency": "USD",
       "asOf": "2026-12-23",
+      "currency": "USD",
+      "status": "conditional",
       "price": {
         "value": 290.74,
-        "date": "2026-12-23",
         "currency": "USD",
-        "source": "snap-us"
+        "date": "2026-12-23",
+        "source": "quote"
       },
       "priceRef": {
         "key": "us:ABBV",
         "closeDate": "2026-12-23"
       },
-      "status": "conditional",
       "value": {
-        "low": 259.76,
-        "base": 292.22,
-        "high": 308.46,
-        "kind": "undated",
-        "date": null,
+        "low": 152.55,
+        "base": 238.7,
+        "high": 297,
+        "kind": "future",
+        "date": "2027-12-31",
         "primaryMethod": "PE"
-      },
-      "comparison": {
-        "label": "敏感性价相对现价差额（估值 / 现价 − 1，未定期限）",
-        "priceValue": 290.74,
-        "priceDate": "2026-12-23",
-        "low": -0.11,
-        "base": 0.01,
-        "high": 0.06
       },
       "methods": [
         {
           "name": "PE",
           "applicable": true,
-          "reason": "盈利为正（TTM 5.82、前瞻 16.23），可用 PE；倍数沿用原研究情景（悲观/基准/乐观 16×/18×/19×，未重估）；部分倍数单位省略，按假设文本的 EPS 口径视为 PE；注意：基准倍数与现价前瞻 PE 几乎相同，结论等同现价，不构成独立估值",
-          "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
+          "reason": "用市盈率。2022–2025 年底是 11.7、13.9、17.6、22.8 倍，中间约 15.8 倍。基准 15.5 倍；悲观 11.3 倍，比每个年底都低；乐观 18 倍。每年还要付合伙人约 2 美元，没有另外扣，扣掉的话基准价再低约 33 美元。",
+          "formula": "每股盈利 × PE × 汇率。报表和报价均用 USD。",
           "inputs": {
-            "quoteSymbol": "ABBV",
-            "rawEpsForward": 16.23469,
-            "epsTrailingTwelveMonths": 5.82,
-            "epsForward": 16.23469,
-            "researchMultiples": {
-              "low": 16,
-              "base": 18,
-              "high": 19
-            },
-            "researchScenarioEPS": {
-              "low": 12.8,
-              "base": 13.97,
-              "high": 15
-            },
-            "forwardYearBound": false,
-            "researchScenarioCount": 3,
-            "yahooTrailingPE": 49.955322,
-            "yahooForwardPE": 17.908566,
-            "priceUsed": 290.74,
-            "dcfPrefillAnnualEPS": 2.39,
-            "dcfPrefillFY": "2025-12-31",
-            "researchBase": "原研究假设（未重估）：正常化 EPS $13.97（FY26 指引中值）",
-            "researchMultiple": "18×",
-            "quoteAsOf": "2026-12-23",
-            "forecastPeriod": null,
-            "targetDate": null
+            "fiscalYear": "FY2027",
+            "currency": "USD",
+            "fx": 1,
+            "perShare": [
+              13.5,
+              15.4,
+              16.5
+            ],
+            "multiples": [
+              11.3,
+              15.5,
+              18
+            ]
           },
-          "values": [
-            259.76,
-            292.22,
-            308.46
-          ],
           "sourceIds": [
-            "yahoo-batch",
-            "research-us"
+            "filing-1",
+            "filing-2",
+            "filing-3",
+            "filing-4"
+          ],
+          "values": [
+            152.55,
+            238.7,
+            297
           ]
         },
         {
           "name": "PEG",
           "applicable": false,
-          "reason": "增速 340% 过高且可能来自低基数或一次性项目，不机械应用 PEG",
-          "formula": "PE ÷ 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": 340,
-            "yahooForwardPE": 17.908566,
-            "currentForwardPEComputed": 17.91
-          },
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
+          "sourceIds": []
         },
         {
           "name": "PB",
           "applicable": false,
-          "reason": "研发与管线价值主导，账面值对价值约束弱；不以PB定价",
-          "formula": "普通股 BVPS × 合理 PB（需 ROE/股权成本依据）",
-          "inputs": {
-            "bookValuePerShare": -2.593,
-            "yahooPriceToBook": null,
-            "currency": "USD"
-          },
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "DCF",
-          "applicable": true,
-          "reason": "有预取历史财报（FY 2025-12-31，5 年）、股数与资产负债项，可作输入；缺显式预测期、再投资率与终值假设，本批次不计值",
-          "formula": "FCFF 显式期现值 + 终值；股权价 = (EV − 债务 + 现金 − 少数权益) ÷ 摊薄股数",
-          "inputs": {
-            "fy": "2025-12-31",
-            "cash": 10774000000,
-            "debt": 64503000000,
-            "minorityInterest": 45000000,
-            "shares": 1767616306,
-            "beta": 0.367
-          },
-          "values": null,
-          "sourceIds": [
-            "dcf-prefill"
-          ]
+          "sourceIds": []
         }
       ],
-      "quality": "原研究口径（未重核）：中；增长产品强劲，Q2 FCF $31.14 亿；Skyrizi 和 Rinvoq 覆盖多种免疫疾病。医生的使用经验和已有的保险报销安排，可能让同类新药更难争取原有患者。",
-      "pricing": "2026-12-23 快照的前瞻每股收益为 16.23469 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 259.76 / 292.22 / 308.46 USD，不计算年化回报。",
-      "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 一致预期 16.23（供应商口径）；验证节点：下季度：Skyrizi/Rinvoq 增量覆盖、神经科学增速、Apogee 交割与稀释、净杠杆路径；持续期：FY2026 Adjusted EPS 指引 $13.87–14.07（中值 $13.97）；增长延续但不提前资本化 Apogee 远期收益",
-      "risk": "增长产品增速放缓，而 Apogee 并表、IPR&D 与融资成本先兑现，盈利质量和估值容忍度同步下降；债务约 $707 亿、股东权益为负；Apogee 收购稀释；压力：悲观价 259.76 相对现价 -10.7%，倍数压缩情景而非下限，另需检融资与股权稀释",
+      "quality": "生意好转了，价格也涨够了。约 181 美元以下才值得重新算。",
+      "pricing": "今年目标 13.95–13.99 美元。基准按收入涨 8% 算，是 15.4 美元；悲观几乎不涨，13.5；乐观收入涨 11%，16.5。市场预测 16.23 美元。",
+      "expectations": "若期末股价与报价相同，按基准 15.5 倍 PE 反推，每股盈利需达到 18.757 USD。基准假设为 15.4，均非市场一致预期。",
+      "risk": "最大反证：两款主力药涨幅掉到一成以下，市场重新按 15 倍给价。 再做大收购，借款更多。 政府要砍主力药的价。",
       "assumptions": [
-        "PE 倍数取原研究情景（16×/18×/19×，未重估，研究假设）",
-        "分母为 Yahoo 前瞻 EPS（16.23，一致预期口径，待与公司披露核对），非价格÷PE 倒推",
-        "悲观/乐观仅改变倍数，EPS 不变（不等于原研究的 EPS 与倍数同时下修/上修情景）",
-        "方法分歧：原研究基准 EPS 假设 13.97（未重估）与前瞻一致预期 16.23 相差 +16.2%；本批次采用一致预期口径，原研究 EPS 口径未采用",
-        "价格 290.74（2026-12-23，供应商最后报价）",
-        "原研究资料日期：2026-09-21（原文：价格锚定 2026-09-21/22 美股收盘）"
+        "2027 年公司自己算的每股盈利，员工股票已经扣掉（约 17.7 亿股）",
+        "报表和报价均用 USD。",
+        "主力药涨得慢，老药和医美继续少。",
+        "收入涨 8%，主力药还在涨两成。",
+        "收入涨一成以上，借款变少。"
       ],
       "missing": [
-        "核对同一证券的预测期、每股盈利口径及倍数适用日。",
-        "DCF 缺显式预测期、再投资与终值假设，未计值",
-        "一手财报与公司公告未在本批次逐家重读（仅供应商 TTM/前瞻 EPS 与原研究）",
-        "DCF、FCF 与资本开支未纳入本批次自动计值"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "snap-us",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情，供应商最后报价）",
-          "url": "src/data/companyMarketSnapshot.json",
+          "id": "filing-1",
+          "title": "艾伯维 2026 年第三季度业绩公告",
+          "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000033/abbv-20260930xexhibit991.htm",
+          "asOf": "2026-10-30"
+        },
+        {
+          "id": "filing-2",
+          "title": "艾伯维 2026 年第三季度季报",
+          "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000037/abbv-20260930.htm",
+          "asOf": "2026-11-03"
+        },
+        {
+          "id": "filing-3",
+          "title": "艾伯维 2025 年业绩公告",
+          "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000004/abbv-20251231xexhibit991.htm",
+          "asOf": "2026-02-04"
+        },
+        {
+          "id": "filing-4",
+          "title": "市场预测（StockAnalysis）",
+          "url": "https://stockanalysis.com/stocks/abbv/forecast/",
+          "asOf": "2026-12-22"
+        },
+        {
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-23/tencent-quotes.json",
           "asOf": "2026-12-23"
-        },
-        {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（EPS、BVPS、前瞻 EPS 一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-23/yahoo-quote-batch.json",
-          "asOf": "2026-12-23"
-        },
-        {
-          "id": "research-us",
-          "title": "历史导出，仅供对照。本次取值见方法输入与当期研究情景",
-          "url": "research/comprehensive-valuation-2026-10-22/universe-us.json",
-          "asOf": "2026-10-22"
-        },
-        {
-          "id": "lynch",
-          "title": "Lynch 增速与分类（原研究，PE 行情字段 2026-10-20 核验）",
-          "url": "data/lynch.json",
-          "asOf": "2026-10-20"
-        },
-        {
-          "id": "dcf-prefill",
-          "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
-          "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
-        },
-        {
-          "id": "dcf-auto",
-          "title": "DCF 旧自动值（字段口径未核，仅存档）",
-          "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/build-company-valuations-us.py（Orca 批量脚本）",
-        "note": "已按快照分母和原研究倍数或股息率复算三档。未核定兑现日，未重新认证财务预测。"
-      },
-      "legacy": {
-        "rating": "高位观察",
-        "headline": "高位观察：买的是 Skyrizi、Rinvoq 与神经科学能否持续填补 Humira、Imbruvica 的下滑，同时控制 Apogee 收购稀释和杠杆",
-        "discipline": "现价 Base 低于现价，首次介入赔率不成立；等价格给出更高安全边际",
-        "dcfAuto": [
-          0,
-          226.155,
-          180.924,
-          "h",
-          290.74,
-          "USD",
-          "2026-12-23",
-          0
-        ],
-        "dcfAutoNote": "旧 DCF 自动值原始数组，字段口径未核，不计入本轮估值",
-        "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-25 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {
@@ -10664,206 +10239,136 @@
       "market": "us",
       "code": "JNJ",
       "name": "强生",
-      "sector": "医疗保健",
-      "currency": "USD",
       "asOf": "2026-12-23",
+      "currency": "USD",
+      "status": "conditional",
       "price": {
         "value": 256.17,
-        "date": "2026-12-23",
         "currency": "USD",
-        "source": "snap-us"
+        "date": "2026-12-23",
+        "source": "quote"
       },
       "priceRef": {
         "key": "us:JNJ",
         "closeDate": "2026-12-23"
       },
-      "status": "conditional",
       "value": {
-        "low": 224.9,
-        "base": 258.64,
-        "high": 269.88,
-        "kind": "undated",
-        "date": null,
+        "low": 139.05,
+        "base": 178.2,
+        "high": 219.24,
+        "kind": "future",
+        "date": "2027-12-31",
         "primaryMethod": "PE"
-      },
-      "comparison": {
-        "label": "敏感性价相对现价差额（估值 / 现价 − 1，未定期限）",
-        "priceValue": 256.17,
-        "priceDate": "2026-12-23",
-        "low": -0.12,
-        "base": 0.01,
-        "high": 0.05
       },
       "methods": [
         {
           "name": "PE",
           "applicable": true,
-          "reason": "盈利为正（TTM 6.59、前瞻 11.25），可用 PE；倍数沿用原研究情景（悲观/基准/乐观 20×/23×/24×，未重估）；部分倍数单位省略，按假设文本的 EPS 口径视为 PE；注意：基准倍数与现价前瞻 PE 几乎相同，结论等同现价，不构成独立估值",
-          "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
+          "reason": "用市盈率。2022–2025 年底是 17.4、15.8、14.5、19.2 倍，中间约 16.6 倍。基准 16.5 倍，扣掉滑石粉剩 16.2；悲观 14.2 倍，扣掉后剩 13.5；乐观 19.2 倍，扣掉后剩 18.9。",
+          "formula": "每股盈利 × PE × 汇率。报表和报价均用 USD。",
           "inputs": {
-            "quoteSymbol": "JNJ",
-            "rawEpsForward": 11.2451,
-            "epsTrailingTwelveMonths": 6.59,
-            "epsForward": 11.2451,
-            "researchMultiples": {
-              "low": 20,
-              "base": 23,
-              "high": 24
-            },
-            "researchScenarioEPS": {
-              "low": 10.8,
-              "base": 11.58,
-              "high": 12.4
-            },
-            "forwardYearBound": false,
-            "researchScenarioCount": 3,
-            "yahooTrailingPE": 38.872536,
-            "yahooForwardPE": 22.78059,
-            "priceUsed": 256.17,
-            "dcfPrefillAnnualEPS": 11.13,
-            "dcfPrefillFY": "2025-12-28",
-            "researchBase": "原研究假设（未重估）：正常化 EPS $11.58：新药与 MedTech 延续，成熟资产下降可控",
-            "researchMultiple": "23×",
-            "quoteAsOf": "2026-12-23",
-            "forecastPeriod": null,
-            "targetDate": null
+            "fiscalYear": "FY2027",
+            "currency": "USD",
+            "fx": 1,
+            "perShare": [
+              10.3,
+              11,
+              11.6
+            ],
+            "multiples": [
+              13.5,
+              16.2,
+              18.9
+            ]
           },
-          "values": [
-            224.9,
-            258.64,
-            269.88
-          ],
           "sourceIds": [
-            "yahoo-batch",
-            "research-us"
+            "filing-1",
+            "filing-2",
+            "filing-3",
+            "filing-4",
+            "filing-5"
+          ],
+          "values": [
+            139.05,
+            178.2,
+            219.24
           ]
         },
         {
           "name": "PEG",
           "applicable": false,
-          "reason": "增速为零或负，PEG 不适用",
-          "formula": "PE ÷ 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": -36,
-            "yahooForwardPE": 22.78059,
-            "currentForwardPEComputed": 22.78
-          },
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
+          "sourceIds": []
         },
         {
           "name": "PB",
           "applicable": false,
-          "reason": "研发与管线价值主导，账面值对价值约束弱；不以PB定价",
-          "formula": "普通股 BVPS × 合理 PB（需 ROE/股权成本依据）",
-          "inputs": {
-            "bookValuePerShare": 33.87,
-            "yahooPriceToBook": null,
-            "currency": "USD"
-          },
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "DCF",
-          "applicable": true,
-          "reason": "有预取历史财报（FY 2025-12-28，5 年）、股数与资产负债项，可作输入；缺显式预测期、再投资率与终值假设，本批次不计值",
-          "formula": "FCFF 显式期现值 + 终值；股权价 = (EV − 债务 + 现金 − 少数权益) ÷ 摊薄股数",
-          "inputs": {
-            "fy": "2025-12-28",
-            "cash": 16910000000,
-            "debt": 50290000000,
-            "minorityInterest": null,
-            "shares": 2407310266,
-            "beta": 0.413
-          },
-          "values": null,
-          "sourceIds": [
-            "dcf-prefill"
-          ]
+          "sourceIds": []
         }
       ],
-      "quality": "原研究口径（未重核）：中（现金流质量高，但 Base 低于现价）；创新制药与 MedTech 双引擎，经营现金流 86.16 亿、FCF 72.95 亿，现金流质量优异；医院引入某类介入或外科器械后，医生操作习惯和库存规格会绑在同一体系上，再换供应商往往要重新培训与验证，强生的器械业务可能因此获得替换阻力。",
-      "pricing": "2026-12-23 快照的前瞻每股收益为 11.2451 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 224.9 / 258.64 / 269.88 USD，不计算年化回报。",
-      "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 一致预期 11.25（供应商口径）；验证节点：Q3 财报 2026-10-13：Stelara 降幅、新药与 MedTech 净增量、FCF 与净债务；持续期：FY2026 adjusted operational EPS 指引 $11.50–11.65；新药组合可延续，成熟资产侵蚀可控是前提",
-      "risk": "Stelara 侵蚀快于预期；诉讼与特殊项目扩大；在增速未上修时高位 PE 压缩；Stelara 约 −55%，成熟资产侵蚀；诉讼与特殊项目扰动；压力：悲观价 224.9 相对现价 -12.2%，倍数压缩情景而非下限，另需检融资与股权稀释",
+      "quality": "稳，但是贵。约 152 美元以下才值得重新算。",
+      "pricing": "基准 11 美元就是公司给的明年目标中间；悲观销售只涨 3%，是 10.3；乐观销售涨 7%，是 11.6。滑石粉每股约 3.7 美元，已经从倍数里扣掉，悲观按多赔一倍扣。",
+      "expectations": "若期末股价与报价相同，按基准 16.2 倍 PE 反推，每股盈利需达到 15.813 USD。基准假设为 11，均非市场一致预期。",
+      "risk": "最大反证：市场重新按 16 倍给价，股价要掉三成。 滑石粉和解谈不成，赔得更多。 再做大收购，每股又被拉低。",
       "assumptions": [
-        "PE 倍数取原研究情景（20×/23×/24×，未重估，研究假设）",
-        "分母为 Yahoo 前瞻 EPS（11.25，一致预期口径，待与公司披露核对），非价格÷PE 倒推",
-        "悲观/乐观仅改变倍数，EPS 不变（不等于原研究的 EPS 与倍数同时下修/上修情景）",
-        "方法分歧：原研究基准 EPS 假设 11.58（未重估）与前瞻一致预期 11.25 相差 -2.9%；本批次采用一致预期口径，原研究 EPS 口径未采用",
-        "价格 256.17（2026-12-23，供应商最后报价）",
-        "原研究资料日期：2026-09-21（原文：价格锚定 2026-09-21/22 美股收盘）"
+        "2027 年公司自己算的每股盈利，员工股票已经扣掉（约 24.4 亿股）",
+        "报表和报价均用 USD。",
+        "销售只涨 3%，官司多赔一倍。",
+        "明年刚好做到公司目标。",
+        "新药超预期，销售涨 7%。"
       ],
       "missing": [
-        "核对同一证券的预测期、每股盈利口径及倍数适用日。",
-        "DCF 缺显式预测期、再投资与终值假设，未计值",
-        "一手财报与公司公告未在本批次逐家重读（仅供应商 TTM/前瞻 EPS 与原研究）",
-        "DCF、FCF 与资本开支未纳入本批次自动计值"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "snap-us",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情，供应商最后报价）",
-          "url": "src/data/companyMarketSnapshot.json",
+          "id": "filing-1",
+          "title": "强生 2026 年第三季度业绩公告",
+          "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000189/a2026q3exhibit991.htm",
+          "asOf": "2026-10-13"
+        },
+        {
+          "id": "filing-2",
+          "title": "强生 2026 年第三季度季报",
+          "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000197/jnj-20260927.htm",
+          "asOf": "2026-10-21"
+        },
+        {
+          "id": "filing-3",
+          "title": "下调今年目标的公告",
+          "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000201/jnj-20261201.htm",
+          "asOf": "2026-12-01"
+        },
+        {
+          "id": "filing-4",
+          "title": "投资者日：2027 年目标",
+          "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000207/a2026ebrpressrelease1282.htm",
+          "asOf": "2026-12-08"
+        },
+        {
+          "id": "filing-5",
+          "title": "市场预测（StockAnalysis）",
+          "url": "https://stockanalysis.com/stocks/jnj/forecast/",
+          "asOf": "2026-12-22"
+        },
+        {
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-23/tencent-quotes.json",
           "asOf": "2026-12-23"
-        },
-        {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（EPS、BVPS、前瞻 EPS 一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-23/yahoo-quote-batch.json",
-          "asOf": "2026-12-23"
-        },
-        {
-          "id": "research-us",
-          "title": "历史导出，仅供对照。本次取值见方法输入与当期研究情景",
-          "url": "research/comprehensive-valuation-2026-10-22/universe-us.json",
-          "asOf": "2026-10-22"
-        },
-        {
-          "id": "lynch",
-          "title": "Lynch 增速与分类（原研究，PE 行情字段 2026-10-20 核验）",
-          "url": "data/lynch.json",
-          "asOf": "2026-10-20"
-        },
-        {
-          "id": "dcf-prefill",
-          "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
-          "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
-        },
-        {
-          "id": "dcf-auto",
-          "title": "DCF 旧自动值（字段口径未核，仅存档）",
-          "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/build-company-valuations-us.py（Orca 批量脚本）",
-        "note": "已按快照分母和原研究倍数或股息率复算三档。未核定兑现日，未重新认证财务预测。"
-      },
-      "legacy": {
-        "rating": "高位观察",
-        "headline": "高位观察：买的是创新制药与 MedTech 双引擎能否以新药、多发性骨髓瘤组合和器械创新覆盖 Stelara 等成熟资产侵蚀；业务质量高但现价无安全边际",
-        "discipline": "现价 Base 低于现价，首次介入赔率不成立",
-        "dcfAuto": [
-          0,
-          197.712,
-          158.17,
-          "h",
-          256.17,
-          "USD",
-          "2026-12-23",
-          0
-        ],
-        "dcfAutoNote": "旧 DCF 自动值原始数组，字段口径未核，不计入本轮估值",
-        "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-25 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {
@@ -20297,210 +19802,129 @@
       "market": "us",
       "code": "JPM",
       "name": "摩根大通",
-      "sector": "金融",
-      "currency": "USD",
       "asOf": "2026-12-23",
+      "currency": "USD",
+      "status": "conditional",
       "price": {
         "value": 308.99,
-        "date": "2026-12-23",
         "currency": "USD",
-        "source": "snap-us"
+        "date": "2026-12-23",
+        "source": "quote"
       },
       "priceRef": {
         "key": "us:JPM",
         "closeDate": "2026-12-23"
       },
-      "status": "conditional",
       "value": {
-        "low": 332.82,
-        "base": 371.22,
-        "high": 409.62,
-        "kind": "undated",
-        "date": null,
+        "low": 166.25,
+        "base": 278.4,
+        "high": 384.25,
+        "kind": "future",
+        "date": "2027-12-31",
         "primaryMethod": "PE"
-      },
-      "comparison": {
-        "label": "敏感性价相对现价差额（估值 / 现价 − 1，未定期限）",
-        "priceValue": 308.99,
-        "priceDate": "2026-12-23",
-        "low": 0.08,
-        "base": 0.2,
-        "high": 0.33
       },
       "methods": [
         {
           "name": "PE",
           "applicable": true,
-          "reason": "盈利为正（TTM 23.96、前瞻 25.60），可用 PE；倍数沿用原研究情景（悲观/基准/乐观 13×/14.5×/16×，未重估）；部分倍数单位省略，按假设文本的 EPS 口径视为 PE",
-          "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
+          "reason": "用市盈率。2022–2025 年底是 11.1、10.5、12.1、16.1 倍，中间约 11.6 倍，基准就用它；悲观 9.5 倍，比每个年底都低，比 2022 年最低那天的 8.4 倍高；乐观 14.5 倍。若以后大家都肯给 14 倍，基准约 336 美元，便宜价也只到约 223。",
+          "formula": "每股盈利 × PE × 汇率。报表和报价均用 USD。",
           "inputs": {
-            "quoteSymbol": "JPM",
-            "rawEpsForward": 25.6014,
-            "epsTrailingTwelveMonths": 23.96,
-            "epsForward": 25.6014,
-            "researchMultiples": {
-              "low": 13,
-              "base": 14.5,
-              "high": 16
-            },
-            "researchScenarioEPS": {
-              "low": 21,
-              "base": 24.5,
-              "high": 27.3
-            },
-            "forwardYearBound": false,
-            "researchScenarioCount": 3,
-            "yahooTrailingPE": 12.896077,
-            "yahooForwardPE": 12.069262,
-            "priceUsed": 308.99,
-            "dcfPrefillAnnualEPS": 21.48,
-            "dcfPrefillFY": "2025-12-31",
-            "researchBase": "原研究假设（未重估）：正常化 EPS $24.5：交易投行自峰值正常化，被 NII 与财富管理托住",
-            "researchMultiple": "14.5×",
-            "quoteAsOf": "2026-12-23",
-            "forecastPeriod": null,
-            "targetDate": null
+            "fiscalYear": "FY2027",
+            "currency": "USD",
+            "fx": 1,
+            "perShare": [
+              17.5,
+              24,
+              26.5
+            ],
+            "multiples": [
+              9.5,
+              11.6,
+              14.5
+            ]
           },
-          "values": [
-            332.82,
-            371.22,
-            409.62
-          ],
           "sourceIds": [
-            "yahoo-batch",
-            "research-us"
+            "filing-1",
+            "filing-2",
+            "filing-3",
+            "filing-4"
+          ],
+          "values": [
+            166.25,
+            278.4,
+            384.25
           ]
         },
         {
           "name": "PEG",
-          "applicable": true,
-          "reason": "利润增速 20%（Lynch 研究口径，非独立一致预期）；PEG 与 PE 共享增长假设，不作为独立证据；目标 PEG 无同口径依据，未计值",
-          "formula": "PE ÷ 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": 20,
-            "yahooForwardPE": 12.069262,
-            "currentForwardPEComputed": 12.07
-          },
-          "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
-        },
-        {
-          "name": "PB",
-          "applicable": true,
-          "reason": "银行/保险的目标PB取决于可持续ROE、股权成本与监管资本；原研究未给出这三项的同口径依据",
-          "formula": "普通股 BVPS × 合理 PB（需 ROE/股权成本依据）",
-          "inputs": {
-            "bookValuePerShare": 132.297,
-            "yahooPriceToBook": null,
-            "currency": "USD"
-          },
-          "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "DCF",
           "applicable": false,
-          "reason": "金融公司以利息与监管资本为经营要素，不以 FCFF 估值；需股权现金流或 PB-ROE/EV-NBV 口径，本批次不适用",
-          "formula": "FCFF 显式期现值 + 终值；股权价 = (EV − 债务 + 现金 − 少数权益) ÷ 摊薄股数",
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
           "inputs": {},
           "values": null,
           "sourceIds": []
         },
         {
-          "name": "PB-ROE",
-          "applicable": true,
-          "reason": "ROE 可由 TTM EPS÷BVPS 推导作比率参考，但目标 PB 需股权成本与可持续增长依据；本批次缺失",
-          "formula": "行业辅锚，需对应口径的分母与倍数依据（本批次未计值）",
-          "inputs": {
-            "longName": "JP Morgan Chase & Co.",
-            "bookValuePerShare": 132.297
-          },
+          "name": "PB",
+          "applicable": false,
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
+          "sourceIds": []
         }
       ],
-      "quality": "原研究口径（未重核）：中高；资本最厚：CET1 14.1%、TLAC 5,900 亿；股息连续第 15 年上调（+10% 至 $1.65）；大企业做交易承销、发债或日常现金管理时，往往希望同一家银行也能放贷和管账户。摩根大通把投行、市场与零售存款放在同一套客户关系里，客户切换要重谈多条业务线，因此更可能长期留下。",
-      "pricing": "2026-12-23 快照的前瞻每股收益为 25.6014 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 332.82 / 371.22 / 409.62 USD，不计算年化回报。",
-      "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 一致预期 25.60（供应商口径）；验证节点：2026-10-13 Q3（盘前）；11 月初 FOMC；信用卡利率上限立法；持续期：2026E 共识 EPS $24.2–24.8；交易/投行自峰值正常化但被 NII 与财富管理托住",
-      "risk": "信用卡利率上限立法直接打击卡组合利润率（含新收购 Apple Card）；宏观风险相撞（地缘推高油价、通胀反复）→ 交易与投行峰值回落叠加信用成本正常化；Q2 约 $56 亿税前一次性收益不可年化（GAAP EPS 与剔除后差 25%）；TTM 15.1× PE 系统性高估便宜程度；压力：悲观价 332.82 相对现价 +7.7%，倍数压缩情景而非下限，另需检融资与股权稀释",
+      "quality": "好银行，价格还是贵。约 204 美元以下才值得重新算。",
+      "pricing": "最近十二个月去掉一次性约 23.06 美元。基准按收入涨 5%、费用涨 7%、坏账略升算，是 24 美元；悲观坏账翻倍，17.5；乐观交易和上市都忙，26.5。市场预测 25.60 美元。",
+      "expectations": "若期末股价与报价相同，按基准 11.6 倍 PE 反推，每股盈利需达到 26.637 USD。基准假设为 24，均非市场一致预期。",
+      "risk": "最大反证：经济变差，坏账翻倍，盈利少四分之一以上。 降息太快，利息收入变少。 Dimon 离开。",
       "assumptions": [
-        "PE 倍数取原研究情景（13×/14.5×/16×，未重估，研究假设）",
-        "分母为 Yahoo 前瞻 EPS（25.60，一致预期口径，待与公司披露核对），非价格÷PE 倒推",
-        "悲观/乐观仅改变倍数，EPS 不变（不等于原研究的 EPS 与倍数同时下修/上修情景）",
-        "方法分歧：原研究基准 EPS 假设 24.5（未重估）与前瞻一致预期 25.60 相差 +4.5%；本批次采用一致预期口径，原研究 EPS 口径未采用",
-        "价格 308.99（2026-12-23，供应商最后报价）",
-        "原研究资料日期：2026-09-22（原文：价格锚定 2026-09-22 美股收盘（第三方，需以交易所记录核验））"
+        "2027 年账面每股盈利，去掉一次性（约 26.3 亿股）",
+        "报表和报价均用 USD。",
+        "经济变差，坏账翻倍。",
+        "收入涨 5%，坏账略升。",
+        "交易和上市生意一直忙，回购恢复。"
       ],
       "missing": [
-        "核对同一证券的预测期、每股盈利口径及倍数适用日。",
-        "行业辅锚 PB-ROE 缺输入，未计值",
-        "一手财报与公司公告未在本批次逐家重读（仅供应商 TTM/前瞻 EPS 与原研究）",
-        "DCF、FCF 与资本开支未纳入本批次自动计值",
-        "PB 目标倍数缺同口径 ROE/股权成本依据"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "snap-us",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情，供应商最后报价）",
-          "url": "src/data/companyMarketSnapshot.json",
+          "id": "filing-1",
+          "title": "摩根大通 2026 年第三季度业绩公告",
+          "url": "https://www.sec.gov/Archives/edgar/data/19617/000162828026065582/a3q26erfexhibit991narrative.htm",
+          "asOf": "2026-10-13"
+        },
+        {
+          "id": "filing-2",
+          "title": "第三季度演示稿",
+          "url": "https://www.sec.gov/Archives/edgar/data/19617/000162828026065616/a3q26_earningsxpresentat.htm",
+          "asOf": "2026-10-13"
+        },
+        {
+          "id": "filing-3",
+          "title": "财务负责人交接公告",
+          "url": "https://www.sec.gov/Archives/edgar/data/19617/000001961726000407/jpmcpressrelease11172026.htm",
+          "asOf": "2026-11-17"
+        },
+        {
+          "id": "filing-4",
+          "title": "市场预测（StockAnalysis）",
+          "url": "https://stockanalysis.com/stocks/jpm/forecast/",
+          "asOf": "2026-12-25"
+        },
+        {
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-23/tencent-quotes.json",
           "asOf": "2026-12-23"
-        },
-        {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（EPS、BVPS、前瞻 EPS 一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-23/yahoo-quote-batch.json",
-          "asOf": "2026-12-23"
-        },
-        {
-          "id": "research-us",
-          "title": "历史导出，仅供对照。本次取值见方法输入与当期研究情景",
-          "url": "research/comprehensive-valuation-2026-10-22/universe-us.json",
-          "asOf": "2026-10-22"
-        },
-        {
-          "id": "lynch",
-          "title": "Lynch 增速与分类（原研究，PE 行情字段 2026-10-20 核验）",
-          "url": "data/lynch.json",
-          "asOf": "2026-10-20"
-        },
-        {
-          "id": "dcf-auto",
-          "title": "DCF 旧自动值（字段口径未核，仅存档）",
-          "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/build-company-valuations-us.py（Orca 批量脚本）",
-        "note": "已按快照分母和原研究倍数或股息率复算三档。未核定兑现日，未重新认证财务预测。"
-      },
-      "legacy": {
-        "rating": "中性观察",
-        "headline": "中性观察：Q2 是史上最强季度但约四分之一利润是一次性的；Base/Bear 0.05× 未达 2:1，好公司、贵价格",
-        "discipline": "股价进入 $270–290（Bear 区间上沿 + 2027E $25 × 11.5×），或 Q3/Q4 证实 ROTCE 剔除一次性后仍可站稳 22%+",
-        "dcfAuto": [
-          1,
-          null,
-          null,
-          null,
-          308.99,
-          "USD",
-          "2026-12-23",
-          0,
-          "pbroe",
-          261.732,
-          209.386,
-          "h"
-        ],
-        "dcfAutoNote": "旧 DCF 自动值原始数组，字段口径未核，不计入本轮估值",
-        "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-25 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {
@@ -26331,206 +25755,129 @@
       "market": "us",
       "code": "V",
       "name": "维萨",
-      "sector": "金融",
-      "currency": "USD",
       "asOf": "2026-12-23",
+      "currency": "USD",
+      "status": "conditional",
       "price": {
         "value": 440.76,
-        "date": "2026-12-23",
         "currency": "USD",
-        "source": "snap-us"
+        "date": "2026-12-23",
+        "source": "quote"
       },
       "priceRef": {
         "key": "us:V",
         "closeDate": "2026-12-23"
       },
-      "status": "conditional",
       "value": {
-        "low": 411.62,
-        "base": 497.37,
-        "high": 583.12,
-        "kind": "undated",
-        "date": null,
+        "low": 303.6,
+        "base": 400.4,
+        "high": 474.3,
+        "kind": "future",
+        "date": "2027-12-31",
         "primaryMethod": "PE"
-      },
-      "comparison": {
-        "label": "敏感性价相对现价差额（估值 / 现价 − 1，未定期限）",
-        "priceValue": 440.76,
-        "priceDate": "2026-12-23",
-        "low": -0.07,
-        "base": 0.13,
-        "high": 0.32
       },
       "methods": [
         {
           "name": "PE",
           "applicable": true,
-          "reason": "盈利为正（TTM 12.45、前瞻 17.15），可用 PE；倍数沿用原研究情景（悲观/基准/乐观 24×/29×/34×，未重估）；部分倍数单位省略，按假设文本的 EPS 口径视为 PE",
-          "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
+          "reason": "用市盈率。2022–2025 年底是 27.7、29.7、31.4、30.6 倍，中间约 30 倍。基准 28 倍，因为退给银行的钱涨得比收入快；悲观 23 倍，比今年 3 月最低那天的 24.9 倍低；乐观 31 倍。",
+          "formula": "每股盈利 × PE × 汇率。报表和报价均用 USD。",
           "inputs": {
-            "quoteSymbol": "V",
-            "rawEpsForward": 17.15065,
-            "epsTrailingTwelveMonths": 12.45,
-            "epsForward": 17.15065,
-            "researchMultiples": {
-              "low": 24,
-              "base": 29,
-              "high": 34
-            },
-            "researchScenarioEPS": {
-              "low": 11.5,
-              "base": 12.6,
-              "high": 14
-            },
-            "forwardYearBound": false,
-            "researchScenarioCount": 3,
-            "yahooTrailingPE": 35.402412,
-            "yahooForwardPE": 25.699318,
-            "priceUsed": 440.76,
-            "dcfPrefillAnnualEPS": 50.09,
-            "dcfPrefillFY": "2026-09-30",
-            "researchBase": "原研究假设（未重估）：EPS $12.6",
-            "researchMultiple": "29×",
-            "quoteAsOf": "2026-12-23",
-            "forecastPeriod": null,
-            "targetDate": null
+            "fiscalYear": "FY2027",
+            "currency": "USD",
+            "fx": 1,
+            "perShare": [
+              13.2,
+              14.3,
+              15.3
+            ],
+            "multiples": [
+              23,
+              28,
+              31
+            ]
           },
-          "values": [
-            411.62,
-            497.37,
-            583.12
-          ],
           "sourceIds": [
-            "yahoo-batch",
-            "research-us"
+            "filing-1",
+            "filing-2",
+            "filing-3",
+            "filing-4"
+          ],
+          "values": [
+            303.6,
+            400.4,
+            474.3
           ]
         },
         {
           "name": "PEG",
-          "applicable": true,
-          "reason": "利润增速 21%（Lynch 研究口径，非独立一致预期）；PEG 与 PE 共享增长假设，不作为独立证据；目标 PEG 无同口径依据，未计值",
-          "formula": "PE ÷ 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": 21,
-            "yahooForwardPE": 25.699318,
-            "currentForwardPEComputed": 25.7
-          },
-          "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
-        },
-        {
-          "name": "PB",
-          "applicable": true,
-          "reason": "银行/保险的目标PB取决于可持续ROE、股权成本与监管资本；原研究未给出这三项的同口径依据",
-          "formula": "普通股 BVPS × 合理 PB（需 ROE/股权成本依据）",
-          "inputs": {
-            "bookValuePerShare": 19.167,
-            "yahooPriceToBook": null,
-            "currency": "USD"
-          },
-          "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "DCF",
           "applicable": false,
-          "reason": "金融公司以利息与监管资本为经营要素，不以 FCFF 估值；需股权现金流或 PB-ROE/EV-NBV 口径，本批次不适用",
-          "formula": "FCFF 显式期现值 + 终值；股权价 = (EV − 债务 + 现金 − 少数权益) ÷ 摊薄股数",
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
           "inputs": {},
           "values": null,
           "sourceIds": []
         },
         {
-          "name": "PB-ROE",
-          "applicable": true,
-          "reason": "ROE 可由 TTM EPS÷BVPS 推导作比率参考，但目标 PB 需股权成本与可持续增长依据；本批次缺失",
-          "formula": "行业辅锚，需对应口径的分母与倍数依据（本批次未计值）",
-          "inputs": {
-            "longName": "Visa Inc.",
-            "bookValuePerShare": 19.167
-          },
+          "name": "PB",
+          "applicable": false,
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
+          "sourceIds": []
         }
       ],
-      "quality": "原研究口径（未重核）：中高；高质量全球支付网络，利润池稳固；接受 Visa 的商户越多，持卡人出行和跨境消费时使用这张卡就越方便。庞大的持卡人群又让商户有理由继续受理，即便他们同时接受其他支付方式。",
-      "pricing": "2026-12-23 快照的前瞻每股收益为 17.15065 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 411.62 / 497.37 / 583.12 USD，不计算年化回报。",
-      "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 一致预期 17.15（供应商口径）；验证节点：激励率、诉讼结算、服务收入；持续期：取决于跨境与增值服务增长",
-      "risk": "客户激励增速超交易增速；交换费诉讼；跨境需求放缓；客户激励连续快于交易增长、交换费诉讼费用反复；压力：悲观价 411.62 相对现价 -6.6%，倍数压缩情景而非下限，另需检融资与股权稀释",
+      "quality": "好公司，刚涨完。约 336 美元以下才值得重新算。",
+      "pricing": "2026 财年扣掉官司的钱约 12.6 美元。基准按收入涨 11%、继续回购算，是 14.3 美元；悲观收入涨 7%，13.2；乐观涨 13.5%，15.3。市场预测 15.04 美元，没有扣官司的钱。",
+      "expectations": "若期末股价与报价相同，按基准 28 倍 PE 反推，每股盈利需达到 15.741 USD。基准假设为 14.3，均非市场一致预期。",
+      "risk": "最大反证：新法律让商店能选别的网络，过路费被压低。 官司输了，要拆开借记卡生意。 经济变差，跨国旅行先少。",
       "assumptions": [
-        "PE 倍数取原研究情景（24×/29×/34×，未重估，研究假设）",
-        "分母为 Yahoo 前瞻 EPS（17.15，一致预期口径，待与公司披露核对），非价格÷PE 倒推",
-        "悲观/乐观仅改变倍数，EPS 不变（不等于原研究的 EPS 与倍数同时下修/上修情景）",
-        "方法分歧：原研究基准 EPS 假设 12.6（未重估）与前瞻一致预期 17.15 相差 +36.1%；本批次采用一致预期口径，原研究 EPS 口径未采用",
-        "价格 440.76（2026-12-23，供应商最后报价）",
-        "原研究资料日期：2026-09-22（原文：价格锚定 2026-09-22 美股收盘（第三方，需以交易所记录核验））"
+        "2027 财年（到 2027 年 9 月）公司自己算的每股盈利，再扣每年约 0.70 美元的官司钱（约 18.65 亿股）",
+        "报表和报价均用 USD。",
+        "收入只涨 7%，新法律压低过路费。",
+        "收入涨 11%，继续回购。",
+        "跨国刷卡加快，官司都没有坏结果。"
       ],
       "missing": [
-        "核对同一证券的预测期、每股盈利口径及倍数适用日。",
-        "行业辅锚 PB-ROE 缺输入，未计值",
-        "一手财报与公司公告未在本批次逐家重读（仅供应商 TTM/前瞻 EPS 与原研究）",
-        "DCF、FCF 与资本开支未纳入本批次自动计值",
-        "PB 目标倍数缺同口径 ROE/股权成本依据"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "snap-us",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情，供应商最后报价）",
-          "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-23"
+          "id": "filing-1",
+          "title": "维萨 2026 财年第四季度业绩公告",
+          "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000126/q42026earningsrelease.htm",
+          "asOf": "2026-10-27"
         },
         {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（EPS、BVPS、前瞻 EPS 一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-23/yahoo-quote-batch.json",
-          "asOf": "2026-12-23"
+          "id": "filing-2",
+          "title": "维萨 2026 财年年报",
+          "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000134/v-20260930.htm",
+          "asOf": "2026-11-05"
         },
         {
-          "id": "research-us",
-          "title": "历史导出，仅供对照。本次取值见方法输入与当期研究情景",
-          "url": "research/comprehensive-valuation-2026-10-22/universe-us.json",
-          "asOf": "2026-10-22"
+          "id": "filing-3",
+          "title": "维萨 2025 财年业绩公告",
+          "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316125000077/q42025earningsrelease.htm",
+          "asOf": "2025-10-28"
         },
         {
-          "id": "lynch",
-          "title": "Lynch 增速与分类（原研究，PE 行情字段 2026-10-20 核验）",
-          "url": "data/lynch.json",
-          "asOf": "2026-10-20"
-        },
-        {
-          "id": "dcf-auto",
-          "title": "DCF 旧自动值（字段口径未核，仅存档）",
-          "url": "data/dcf-auto.json",
+          "id": "filing-4",
+          "title": "市场预测（StockAnalysis）",
+          "url": "https://stockanalysis.com/stocks/v/forecast/",
           "asOf": "2026-12-24"
+        },
+        {
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-23/tencent-quotes.json",
+          "asOf": "2026-12-23"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/build-company-valuations-us.py（Orca 批量脚本）",
-        "note": "已按快照分母和原研究倍数或股息率复算三档。未核定兑现日，未重新认证财务预测。"
-      },
-      "legacy": {
-        "rating": "观察",
-        "headline": "高质量支付网络，Base/Bear 0.04×，未达约 2× 首次介入门槛",
-        "discipline": "约 2× 赔率所需理论价格低于 $305.8（静态阈值，非买入指令）",
-        "dcfAuto": [
-          4,
-          null,
-          null,
-          "l",
-          440.76,
-          "USD",
-          "2026-12-23",
-          0
-        ],
-        "dcfAutoNote": "旧 DCF 自动值原始数组，字段口径未核，不计入本轮估值",
-        "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-25 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {
@@ -26538,204 +25885,129 @@
       "market": "us",
       "code": "MA",
       "name": "万事达卡",
-      "sector": "金融",
-      "currency": "USD",
       "asOf": "2026-12-23",
+      "currency": "USD",
+      "status": "conditional",
       "price": {
         "value": 673.37,
-        "date": "2026-12-23",
         "currency": "USD",
-        "source": "snap-us"
+        "date": "2026-12-23",
+        "source": "quote"
       },
       "priceRef": {
         "key": "us:MA",
         "closeDate": "2026-12-23"
       },
-      "status": "conditional",
       "value": {
-        "low": 556.51,
-        "base": 695.63,
-        "high": 811.57,
-        "kind": "undated",
-        "date": null,
+        "low": 512.5,
+        "base": 697.5,
+        "high": 836.5,
+        "kind": "future",
+        "date": "2027-12-31",
         "primaryMethod": "PE"
-      },
-      "comparison": {
-        "label": "敏感性价相对现价差额（估值 / 现价 − 1，未定期限）",
-        "priceValue": 673.37,
-        "priceDate": "2026-12-23",
-        "low": -0.17,
-        "base": 0.03,
-        "high": 0.21
       },
       "methods": [
         {
           "name": "PE",
           "applicable": true,
-          "reason": "盈利为正（TTM 19.11、前瞻 23.19），可用 PE；倍数沿用原研究情景（悲观/基准/乐观 24×/30×/35×，未重估）；部分倍数单位省略，按假设文本的 EPS 口径视为 PE",
-          "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
+          "reason": "用市盈率。2022–2025 年底是 32.7、34.8、36.1、33.6 倍，中间约 34 倍。基准 31 倍，因为跨国刷卡在变慢；悲观 25 倍，比今年 6 月最低那天的 26.4 倍低一点；乐观 35 倍。两次独立计算的便宜价约 543 和 600 美元，取中间。",
+          "formula": "每股盈利 × PE × 汇率。报表和报价均用 USD。",
           "inputs": {
-            "quoteSymbol": "MA",
-            "rawEpsForward": 23.18772,
-            "epsTrailingTwelveMonths": 19.11,
-            "epsForward": 23.18772,
-            "researchMultiples": {
-              "low": 24,
-              "base": 30,
-              "high": 35
-            },
-            "researchScenarioEPS": {
-              "low": 17.5,
-              "base": 19,
-              "high": 21
-            },
-            "forwardYearBound": false,
-            "researchScenarioCount": 3,
-            "yahooTrailingPE": 35.236523,
-            "yahooForwardPE": 29.03994,
-            "priceUsed": 673.37,
-            "researchBase": "原研究假设（未重估）：EPS $19.0",
-            "researchMultiple": "30×",
-            "quoteAsOf": "2026-12-23",
-            "forecastPeriod": null,
-            "targetDate": null
+            "fiscalYear": "FY2027",
+            "currency": "USD",
+            "fx": 1,
+            "perShare": [
+              20.5,
+              22.5,
+              23.9
+            ],
+            "multiples": [
+              25,
+              31,
+              35
+            ]
           },
-          "values": [
-            556.51,
-            695.63,
-            811.57
-          ],
           "sourceIds": [
-            "yahoo-batch",
-            "research-us"
+            "filing-1",
+            "filing-2",
+            "filing-3",
+            "filing-4"
+          ],
+          "values": [
+            512.5,
+            697.5,
+            836.5
           ]
         },
         {
           "name": "PEG",
-          "applicable": true,
-          "reason": "利润增速 22%（Lynch 研究口径，非独立一致预期）；PEG 与 PE 共享增长假设，不作为独立证据；目标 PEG 无同口径依据，未计值",
-          "formula": "PE ÷ 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": 22,
-            "yahooForwardPE": 29.03994,
-            "currentForwardPEComputed": 29.04
-          },
-          "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
-        },
-        {
-          "name": "PB",
-          "applicable": true,
-          "reason": "银行/保险的目标PB取决于可持续ROE、股权成本与监管资本；原研究未给出这三项的同口径依据",
-          "formula": "普通股 BVPS × 合理 PB（需 ROE/股权成本依据）",
-          "inputs": {
-            "bookValuePerShare": 7.743,
-            "yahooPriceToBook": null,
-            "currency": "USD"
-          },
-          "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "DCF",
           "applicable": false,
-          "reason": "金融公司以利息与监管资本为经营要素，不以 FCFF 估值；需股权现金流或 PB-ROE/EV-NBV 口径，本批次不适用",
-          "formula": "FCFF 显式期现值 + 终值；股权价 = (EV − 债务 + 现金 − 少数权益) ÷ 摊薄股数",
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
           "inputs": {},
           "values": null,
           "sourceIds": []
         },
         {
-          "name": "PB-ROE",
-          "applicable": true,
-          "reason": "ROE 可由 TTM EPS÷BVPS 推导作比率参考，但目标 PB 需股权成本与可持续增长依据；本批次缺失",
-          "formula": "行业辅锚，需对应口径的分母与倍数依据（本批次未计值）",
-          "inputs": {
-            "longName": "Mastercard Incorporated",
-            "bookValuePerShare": 7.743
-          },
+          "name": "PB",
+          "applicable": false,
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
+          "sourceIds": []
         }
       ],
-      "quality": "原研究口径（未重核）：中高；网络定价与增值服务利润转化；万事达卡能在交易授权环节向发卡行提供欺诈识别服务。如果能减少盗刷，又不误拒正常交易，银行就有理由继续使用这些服务。",
-      "pricing": "2026-12-23 快照的前瞻每股收益为 23.18772 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 556.51 / 695.63 / 811.57 USD，不计算年化回报。",
-      "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 一致预期 23.19（供应商口径）；验证节点：激励率、诉讼、服务利润转化；持续期：取决于增值服务转化利润",
-      "risk": "返利激励；诉讼扩大；服务增长未转成利润；返利激励 +22% 快于网络收入；诉讼；权益受累计回购影响，PB/ROE 不宜机械比较（期末权益 $5,606m）；压力：悲观价 556.51 相对现价 -17.4%，倍数压缩情景而非下限，另需检融资与股权稀释",
+      "quality": "好公司，价格不便宜。约 574 美元以下才值得重新算。",
+      "pricing": "最近十二个月 19.71 美元。基准按收入涨一成多、继续回购算，是 22.5 美元；悲观收入涨 7%，20.5；乐观涨 13.5%，23.9。市场预测 23.18 美元。",
+      "expectations": "若期末股价与报价相同，按基准 31 倍 PE 反推，每股盈利需达到 21.722 USD。基准假设为 22.5，均非市场一致预期。",
+      "risk": "最大反证：跨国刷卡继续变慢，市场只给 25 倍。 英国和欧洲的官司要赔大钱。 新法律压低过路费。",
       "assumptions": [
-        "PE 倍数取原研究情景（24×/30×/35×，未重估，研究假设）",
-        "分母为 Yahoo 前瞻 EPS（23.19，一致预期口径，待与公司披露核对），非价格÷PE 倒推",
-        "悲观/乐观仅改变倍数，EPS 不变（不等于原研究的 EPS 与倍数同时下修/上修情景）",
-        "方法分歧：原研究基准 EPS 假设 19（未重估）与前瞻一致预期 23.19 相差 +22.0%；本批次采用一致预期口径，原研究 EPS 口径未采用",
-        "价格 673.37（2026-12-23，供应商最后报价）",
-        "原研究资料日期：2026-09-22（原文：价格锚定 2026-09-22 美股收盘（第三方，需以交易所记录核验））"
+        "2027 年公司自己算的每股盈利，员工股票已经扣掉（约 8.63 亿股）",
+        "报表和报价均用 USD。",
+        "跨国刷卡继续变慢，收入只涨 7%。",
+        "收入涨一成多，继续回购。",
+        "跨国刷卡重新加快，官司没有坏结果。"
       ],
       "missing": [
-        "核对同一证券的预测期、每股盈利口径及倍数适用日。",
-        "行业辅锚 PB-ROE 缺输入，未计值",
-        "一手财报与公司公告未在本批次逐家重读（仅供应商 TTM/前瞻 EPS 与原研究）",
-        "DCF、FCF 与资本开支未纳入本批次自动计值",
-        "PB 目标倍数缺同口径 ROE/股权成本依据"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "snap-us",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情，供应商最后报价）",
-          "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-23"
+          "id": "filing-1",
+          "title": "万事达 2026 年第三季度业绩公告",
+          "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000122/ma09302026-exx991xearnings.htm",
+          "asOf": "2026-10-29"
         },
         {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（EPS、BVPS、前瞻 EPS 一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-23/yahoo-quote-batch.json",
-          "asOf": "2026-12-23"
+          "id": "filing-2",
+          "title": "万事达 2026 年第三季度季报",
+          "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000124/ma-20260930.htm",
+          "asOf": "2026-10-29"
         },
         {
-          "id": "research-us",
-          "title": "历史导出，仅供对照。本次取值见方法输入与当期研究情景",
-          "url": "research/comprehensive-valuation-2026-10-22/universe-us.json",
-          "asOf": "2026-10-22"
+          "id": "filing-3",
+          "title": "分红提高和 160 亿美元回购",
+          "url": "https://s25.q4cdn.com/479285134/files/doc_news/Mastercard-Board-of-Directors-Announces-Quarterly-Dividend-and-16-Billion-Share-Repurchase-Program-2026.pdf",
+          "asOf": "2026-12-01"
         },
         {
-          "id": "lynch",
-          "title": "Lynch 增速与分类（原研究，PE 行情字段 2026-10-20 核验）",
-          "url": "data/lynch.json",
-          "asOf": "2026-10-20"
-        },
-        {
-          "id": "dcf-auto",
-          "title": "DCF 旧自动值（字段口径未核，仅存档）",
-          "url": "data/dcf-auto.json",
+          "id": "filing-4",
+          "title": "市场预测（StockAnalysis）",
+          "url": "https://stockanalysis.com/stocks/ma/forecast/",
           "asOf": "2026-12-24"
+        },
+        {
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-23/tencent-quotes.json",
+          "asOf": "2026-12-23"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/build-company-valuations-us.py（Orca 批量脚本）",
-        "note": "已按快照分母和原研究倍数或股息率复算三档。未核定兑现日，未重新认证财务预测。"
-      },
-      "legacy": {
-        "rating": "观察",
-        "headline": "全球支付网络与增值服务双引擎，Base/Bear 0.10×，未达约 2× 首次介入门槛",
-        "discipline": "约 2× 赔率静态价格阈值 $470，非买入指令，届时需更新 EPS/PE",
-        "dcfAuto": [
-          4,
-          null,
-          null,
-          "l",
-          673.37,
-          "USD",
-          "2026-12-23",
-          0
-        ],
-        "dcfAutoNote": "旧 DCF 自动值原始数组，字段口径未核，不计入本轮估值",
-        "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-25 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {
@@ -28746,182 +28018,129 @@
       "market": "us",
       "code": "BRK.B",
       "name": "伯克希尔·哈撒韦",
-      "sector": "金融",
-      "currency": "USD",
       "asOf": "2026-12-23",
+      "currency": "USD",
+      "status": "conditional",
       "price": {
         "value": 585.42,
-        "date": "2026-12-23",
         "currency": "USD",
-        "source": "snap-us"
+        "date": "2026-12-23",
+        "source": "quote"
       },
       "priceRef": {
         "key": "us:BRK.B",
         "closeDate": "2026-12-23"
       },
-      "status": "insufficient",
-      "value": null,
-      "comparison": null,
+      "value": {
+        "low": 399.75,
+        "base": 481.5,
+        "high": 588,
+        "kind": "future",
+        "date": "2027-12-31",
+        "primaryMethod": "PE"
+      },
       "methods": [
         {
           "name": "PE",
           "applicable": true,
-          "reason": "研究情景倍数不是 PE 口径或缺失：悲观 倍数非 PE 口径（—）；基准 倍数非 PE 口径（—）；乐观 倍数非 PE 口径（—）",
-          "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
+          "reason": "用市盈率。2022–2025 年底是 22.1、20.8、20.6、24.4 倍，中间约 21.5 倍。基准 21.4 倍；悲观 19.5 倍，比每个年底都低，比 2022 年最低那天的 18.9 倍高一点；乐观 24 倍。另用净资产核对：基准价约是 2027 年底净资产的 1.25 倍，偏严。",
+          "formula": "每股盈利 × PE × 汇率。报表和报价均用 USD。",
           "inputs": {
-            "quoteSymbol": "BRK-B",
-            "rawEpsForward": 22.81662,
-            "epsTrailingTwelveMonths": 36.13,
-            "epsForward": 22.81662,
-            "researchMultiples": {
-              "low": null,
-              "base": null,
-              "high": null
-            },
-            "researchScenarioEPS": {
-              "low": null,
-              "base": null,
-              "high": null
-            },
-            "forwardYearBound": false,
-            "researchScenarioCount": 3,
-            "yahooTrailingPE": 16.203154,
-            "yahooForwardPE": 25.657612,
-            "priceUsed": 585.42,
-            "dcfPrefillAnnualEPS": 71130.48,
-            "dcfPrefillFY": "2025-12-31"
+            "fiscalYear": "FY2027",
+            "currency": "USD",
+            "fx": 1,
+            "perShare": [
+              20.5,
+              22.5,
+              24.5
+            ],
+            "multiples": [
+              19.5,
+              21.4,
+              24
+            ]
           },
-          "values": null,
           "sourceIds": [
-            "yahoo-batch",
-            "research-us"
+            "filing-1",
+            "filing-2",
+            "filing-3",
+            "filing-4"
+          ],
+          "values": [
+            399.75,
+            481.5,
+            588
           ]
         },
         {
           "name": "PEG",
-          "applicable": true,
-          "reason": "利润增速 14%（Lynch 研究口径，非独立一致预期）；PEG 与 PE 共享增长假设，不作为独立证据；目标 PEG 无同口径依据，未计值",
-          "formula": "PE ÷ 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": 14,
-            "yahooForwardPE": 25.657612,
-            "currentForwardPEComputed": 25.66
-          },
-          "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
-        },
-        {
-          "name": "PB",
-          "applicable": true,
-          "reason": "银行/保险的目标PB取决于可持续ROE、股权成本与监管资本；原研究未给出这三项的同口径依据",
-          "formula": "普通股 BVPS × 合理 PB（需 ROE/股权成本依据）",
-          "inputs": {
-            "bookValuePerShare": 536413,
-            "yahooPriceToBook": null,
-            "currency": "USD"
-          },
-          "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "DCF",
           "applicable": false,
-          "reason": "金融公司以利息与监管资本为经营要素，不以 FCFF 估值；需股权现金流或 PB-ROE/EV-NBV 口径，本批次不适用",
-          "formula": "FCFF 显式期现值 + 终值；股权价 = (EV − 债务 + 现金 − 少数权益) ÷ 摊薄股数",
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
           "inputs": {},
           "values": null,
           "sourceIds": []
         },
         {
-          "name": "PB-ROE",
-          "applicable": true,
-          "reason": "ROE 可由 TTM EPS÷BVPS 推导作比率参考，但目标 PB 需股权成本与可持续增长依据；本批次缺失",
-          "formula": "行业辅锚，需对应口径的分母与倍数依据（本批次未计值）",
-          "inputs": {
-            "longName": "Berkshire Hathaway Inc. New",
-            "bookValuePerShare": 536413
-          },
+          "name": "PB",
+          "applicable": false,
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
+          "sourceIds": []
         }
       ],
-      "quality": "原研究口径（未重核）：中高；归属股东权益 $747,910m；巨额现金与短债提供缓冲；保险浮存金可以在赔付前被低成本使用，再叠加铁路、能源等需要持续资本的经营资产，使集团更可能按自己的节奏配置资金。伯克希尔这种结构是否始终转化为优于同业的资本成本优势，仍取决于承保是否长期赚钱。",
-      "pricing": "现价 585.42（2026-12-23）；PE 不计数值：研究情景倍数不是 PE 口径或缺失：悲观 倍数非 PE 口径（—）；基准 倍数非 PE 口径（—）；乐观 倍数非 PE 口径（—）；PEG：利润增速 14%（Lynch 研究口径，非独立一致预期）；PEG 与 PE 共享增长假设，不作为独立证据；目标 PEG 无同口径依据，未计值；PB：银行/保险的目标PB取决于可持续ROE、股权成本与监管资本；原研究未给出这三项的同口径依据",
-      "expectations": "前瞻 EPS 一致预期 22.82（供应商口径）；验证节点：承保结果、现金回报、实体利润；持续期：长期",
-      "risk": "权益投资回撤；配置回报低于预期；GAAP 盈利被投资组合市值波动抬高，不能年化推 PE",
+      "quality": "最稳的公司之一，但不便宜。约 427 美元以下才值得重新算。",
+      "pricing": "最近十二个月约 21.95 美元。基准按保险少赚一点、铁路和工厂多赚一点算，是 22.5 美元；悲观保险少赚一半，20.5；乐观 24.5。现金的利息已经算在里面，没有另外加现金。",
+      "expectations": "若期末股价与报价相同，按基准 21.4 倍 PE 反推，每股盈利需达到 27.356 USD。基准假设为 22.5，均非市场一致预期。",
+      "risk": "最大反证：大灾一来，保险亏钱，主业利润再少一成。 新总裁高价买公司。 电力公司山火官司还没赔完。",
       "assumptions": [
-        "价格 585.42（2026-12-23，供应商最后报价）",
-        "原研究资料日期：2026-09-22（原文：价格锚定 2026-09-22 美股收盘（第三方，需以交易所记录核验））"
+        "2027 年主业每股盈利，不算手里股票涨跌（约 21.1 亿股）",
+        "报表和报价均用 USD。",
+        "大灾多，保险少赚一半，利息变少。",
+        "保险少赚一点，铁路工厂补上。",
+        "现金用出去，主业涨一成。"
       ],
       "missing": [
-        "行业辅锚 PB-ROE 缺输入，未计值",
-        "PE 敏感性未计值：研究情景倍数不是 PE 口径或缺失：悲观 倍数非 PE 口径（—）；基准 倍数非 PE 口径（—）；乐观 倍数非 PE 口径（—）",
-        "一手财报与公司公告未在本批次逐家重读（仅供应商 TTM/前瞻 EPS 与原研究）",
-        "DCF、FCF 与资本开支未纳入本批次自动计值"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "snap-us",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情，供应商最后报价）",
-          "url": "src/data/companyMarketSnapshot.json",
+          "id": "filing-1",
+          "title": "伯克希尔 2026 年第三季度业绩公告",
+          "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526452530/brka-ex99_1.htm",
+          "asOf": "2026-11-07"
+        },
+        {
+          "id": "filing-2",
+          "title": "伯克希尔 2026 年第三季度季报",
+          "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526452412/brka-20260930.htm",
+          "asOf": "2026-11-09"
+        },
+        {
+          "id": "filing-3",
+          "title": "接班人公告",
+          "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312525314935/d10933dex991.htm",
+          "asOf": "2025-12-08"
+        },
+        {
+          "id": "filing-4",
+          "title": "市场预测（StockAnalysis）",
+          "url": "https://stockanalysis.com/stocks/brk.b/forecast/",
+          "asOf": "2026-12-25"
+        },
+        {
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-23/tencent-quotes.json",
           "asOf": "2026-12-23"
-        },
-        {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（EPS、BVPS、前瞻 EPS 一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-23/yahoo-quote-batch.json",
-          "asOf": "2026-12-23"
-        },
-        {
-          "id": "research-us",
-          "title": "原研究公司导出（情景倍数与评级，未重估；us 口径）",
-          "url": "research/comprehensive-valuation-2026-10-22/universe-us.json",
-          "asOf": "2026-09-22"
-        },
-        {
-          "id": "lynch",
-          "title": "Lynch 增速与分类（原研究，PE 行情字段 2026-10-20 核验）",
-          "url": "data/lynch.json",
-          "asOf": "2026-10-20"
-        },
-        {
-          "id": "dcf-auto",
-          "title": "DCF 旧自动值（字段口径未核，仅存档）",
-          "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/build-company-valuations-us.py（Orca 批量脚本）",
-        "note": "程序化条件初稿：研究倍数未重估，财务分母取供应商口径；未逐家重读财报，不得标已复核"
-      },
-      "legacy": {
-        "rating": "观察",
-        "headline": "账面价值锚定的稳健复合体，但静态 Base 上行约 0.30%，赔率约 0.02× 未过约 2:1 门槛",
-        "discipline": "现价 Base≈现价，无合理买入区",
-        "dcfAuto": [
-          1,
-          null,
-          null,
-          null,
-          585.42,
-          "USD",
-          "2026-12-23",
-          0,
-          "pbroe",
-          1279560,
-          null,
-          "l"
-        ],
-        "dcfAutoNote": "旧 DCF 自动值原始数组，字段口径未核，不计入本轮估值",
-        "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-25 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {
@@ -28929,206 +28148,136 @@
       "market": "us",
       "code": "AMZN",
       "name": "亚马逊",
-      "sector": "可选消费",
-      "currency": "USD",
       "asOf": "2026-12-23",
+      "currency": "USD",
+      "status": "conditional",
       "price": {
         "value": 273.24,
-        "date": "2026-12-23",
         "currency": "USD",
-        "source": "snap-us"
+        "date": "2026-12-23",
+        "source": "quote"
       },
       "priceRef": {
         "key": "us:AMZN",
         "closeDate": "2026-12-23"
       },
-      "status": "conditional",
       "value": {
-        "low": 240.49,
-        "base": 295.15,
-        "high": 349.8,
-        "kind": "undated",
-        "date": null,
+        "low": 182.78,
+        "base": 277.8,
+        "high": 383.76,
+        "kind": "future",
+        "date": "2027-12-31",
         "primaryMethod": "PE"
-      },
-      "comparison": {
-        "label": "敏感性价相对现价差额（估值 / 现价 − 1，未定期限）",
-        "priceValue": 273.24,
-        "priceDate": "2026-12-23",
-        "low": -0.12,
-        "base": 0.08,
-        "high": 0.28
       },
       "methods": [
         {
           "name": "PE",
           "applicable": true,
-          "reason": "盈利为正（TTM 12.37、前瞻 10.93），可用 PE；倍数沿用原研究情景（悲观/基准/乐观 22×/27×/32×，未重估）；部分倍数单位省略，按假设文本的 EPS 口径视为 PE",
-          "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
+          "reason": "用市盈率。2022–2025 年底去掉股票投资涨跌约 81、54、38.5、38.1 倍，前两年利润太薄，不能当准。基准 30 倍，因为花的钱比收回来的多；悲观 26 倍，乐观 36 倍。若悲观用 33 倍、基准用 38 倍，便宜价会到约 271 美元，所以这家很看你信不信机房能赚回来。",
+          "formula": "每股盈利 × PE × 汇率。报表和报价均用 USD。",
           "inputs": {
-            "quoteSymbol": "AMZN",
-            "rawEpsForward": 10.93135,
-            "epsTrailingTwelveMonths": 12.37,
-            "epsForward": 10.93135,
-            "researchMultiples": {
-              "low": 22,
-              "base": 27,
-              "high": 32
-            },
-            "researchScenarioEPS": {
-              "low": 7.5,
-              "base": 9.5,
-              "high": 12
-            },
-            "forwardYearBound": false,
-            "researchScenarioCount": 3,
-            "yahooTrailingPE": 22.088924,
-            "yahooForwardPE": 24.995996,
-            "priceUsed": 273.24,
-            "dcfPrefillAnnualEPS": 7.18,
-            "dcfPrefillFY": "2025-12-31",
-            "researchBase": "原研究假设（未重估）：EPS $9.50",
-            "researchMultiple": "27×",
-            "quoteAsOf": "2026-12-23",
-            "forecastPeriod": null,
-            "targetDate": null
+            "fiscalYear": "FY2027",
+            "currency": "USD",
+            "fx": 1,
+            "perShare": [
+              7.03,
+              9.26,
+              10.66
+            ],
+            "multiples": [
+              26,
+              30,
+              36
+            ]
           },
-          "values": [
-            240.49,
-            295.15,
-            349.8
-          ],
           "sourceIds": [
-            "yahoo-batch",
-            "research-us"
+            "filing-1",
+            "filing-2",
+            "filing-3",
+            "filing-4",
+            "filing-5"
+          ],
+          "values": [
+            182.78,
+            277.8,
+            383.76
           ]
         },
         {
           "name": "PEG",
           "applicable": false,
-          "reason": "增速 75% 过高且可能来自低基数或一次性项目，不机械应用 PEG",
-          "formula": "PE ÷ 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": 75,
-            "yahooForwardPE": 24.995996,
-            "currentForwardPEComputed": 25
-          },
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
+          "sourceIds": []
         },
         {
           "name": "PB",
           "applicable": false,
-          "reason": "品牌与渠道价值主导，账面值约束弱；不以PB定价",
-          "formula": "普通股 BVPS × 合理 PB（需 ROE/股权成本依据）",
-          "inputs": {
-            "bookValuePerShare": 56.757,
-            "yahooPriceToBook": null,
-            "currency": "USD"
-          },
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "DCF",
-          "applicable": true,
-          "reason": "有预取历史财报（FY 2025-12-31，5 年）、股数与资产负债项，可作输入；缺显式预测期、再投资率与终值假设，本批次不计值",
-          "formula": "FCFF 显式期现值 + 终值；股权价 = (EV − 债务 + 现金 − 少数权益) ÷ 摊薄股数",
-          "inputs": {
-            "fy": "2025-12-31",
-            "cash": 55783000000,
-            "debt": 181267000000,
-            "minorityInterest": null,
-            "shares": 10813138306,
-            "beta": 1.206
-          },
-          "values": null,
-          "sourceIds": [
-            "dcf-prefill"
-          ]
+          "sourceIds": []
         }
       ],
-      "quality": "原研究口径（未重核）：中；AWS 增长与利润改善明显，云基础设施转换成本与平台规模形成壁垒；企业工作负载迁出 AWS 往往要重做架构、权限和运维流程，已上线客户更倾向在原平台继续扩容，而不是平行搬迁。",
-      "pricing": "2026-12-23 快照的前瞻每股收益为 10.93135 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 240.49 / 295.15 / 349.8 USD，不计算年化回报。",
-      "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 一致预期 10.93（供应商口径）；验证节点：季度 CFO、现金 CAPEX、AWS 利润；持续期：至 2027 年底中等确定性",
-      "risk": "资本开支现金回收慢；云服务竞争降价；平台反垄断与监管；上半年经营现金流 $71.4bn 低于现金资本开支 $98.4bn，简化 FCF 约 −$27.0bn；压力：悲观价 240.49 相对现价 -12.0%，倍数压缩情景而非下限，另需检融资与股权稀释",
+      "quality": "生意强，价格不便宜。约 215 美元以下才值得重新算。",
+      "pricing": "最近十二个月去掉股票投资涨跌约 7.32 美元。基准按云收入再涨 38%、每 100 元赚 35 元（现在 38.7，机房成本会变重），网店和广告赚约 506 亿美元算，是 9.26 美元。",
+      "expectations": "若期末股价与报价相同，按基准 30 倍 PE 反推，每股盈利需达到 9.108 USD。基准假设为 9.26，均非市场一致预期。",
+      "risk": "最大反证：机房建好了，客户用得没有想的多，成本已经压上去。 云的利润率从 38% 掉到 30% 以下。 美国监管告它垄断，案子还没开庭（媒体转述）。",
       "assumptions": [
-        "PE 倍数取原研究情景（22×/27×/32×，未重估，研究假设）",
-        "分母为 Yahoo 前瞻 EPS（10.93，一致预期口径，待与公司披露核对），非价格÷PE 倒推",
-        "悲观/乐观仅改变倍数，EPS 不变（不等于原研究的 EPS 与倍数同时下修/上修情景）",
-        "方法分歧：原研究基准 EPS 假设 9.5（未重估）与前瞻一致预期 10.93 相差 +15.1%；本批次采用一致预期口径，原研究 EPS 口径未采用",
-        "价格 273.24（2026-12-23，供应商最后报价）",
-        "原研究资料日期：2026-09-23（原文：价格锚定 2026-09-23/24/28 收盘或盘中（各批不同，见指标））"
+        "2027 年每股盈利，去掉股票投资涨跌，员工股票已经扣掉（约 110.5 亿股）",
+        "报表和报价均用 USD。",
+        "云涨 28%，机房成本把利润率压到 29%。",
+        "云涨 38%，利润率 35%。",
+        "云涨 45%，利润率守住 38%。"
       ],
       "missing": [
-        "核对同一证券的预测期、每股盈利口径及倍数适用日。",
-        "DCF 缺显式预测期、再投资与终值假设，未计值",
-        "一手财报与公司公告未在本批次逐家重读（仅供应商 TTM/前瞻 EPS 与原研究）",
-        "DCF、FCF 与资本开支未纳入本批次自动计值"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "snap-us",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情，供应商最后报价）",
-          "url": "src/data/companyMarketSnapshot.json",
+          "id": "filing-1",
+          "title": "亚马逊 2026 年第三季度业绩公告",
+          "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000038/amzn-20260930xex991.htm",
+          "asOf": "2026-10-29"
+        },
+        {
+          "id": "filing-2",
+          "title": "亚马逊 2026 年第三季度季报",
+          "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm",
+          "asOf": "2026-10-30"
+        },
+        {
+          "id": "filing-3",
+          "title": "亚马逊 2026 年第二季度业绩公告",
+          "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000024/amzn-20260630xex991.htm",
+          "asOf": "2026-07-30"
+        },
+        {
+          "id": "filing-4",
+          "title": "亚马逊 2025 年业绩公告",
+          "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000002/amzn-20251231xex991.htm",
+          "asOf": "2026-02-05"
+        },
+        {
+          "id": "filing-5",
+          "title": "市场预测（GNG Research）",
+          "url": "https://www.gngresearch.com/stock/AMZN/forecast/",
           "asOf": "2026-12-23"
         },
         {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（EPS、BVPS、前瞻 EPS 一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-23/yahoo-quote-batch.json",
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-23/tencent-quotes.json",
           "asOf": "2026-12-23"
-        },
-        {
-          "id": "research-us",
-          "title": "历史导出，仅供对照。本次取值见方法输入与当期研究情景",
-          "url": "research/comprehensive-valuation-2026-10-22/universe-us.json",
-          "asOf": "2026-10-22"
-        },
-        {
-          "id": "lynch",
-          "title": "Lynch 增速与分类（原研究，PE 行情字段 2026-10-20 核验）",
-          "url": "data/lynch.json",
-          "asOf": "2026-10-20"
-        },
-        {
-          "id": "dcf-prefill",
-          "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
-          "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
-        },
-        {
-          "id": "dcf-auto",
-          "title": "DCF 旧自动值（字段口径未核，仅存档）",
-          "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/build-company-valuations-us.py（Orca 批量脚本）",
-        "note": "已按快照分母和原研究倍数或股息率复算三档。未核定兑现日，未重新认证财务预测。"
-      },
-      "legacy": {
-        "rating": "观察",
-        "headline": "观察，等待现金回报验证：AWS 增长与利润改善明显，但资本开支与投资重估收益令 GAAP PE 难以代表核心盈利",
-        "discipline": "2:1 数学参考价 ≤ 约 $195.5，仅模型敏感性，不构成合理买入区；实际分批买入区 [MISSING]",
-        "dcfAuto": [
-          2,
-          null,
-          null,
-          null,
-          273.24,
-          "USD",
-          "2026-12-23",
-          0
-        ],
-        "dcfAutoNote": "旧 DCF 自动值原始数组，字段口径未核，不计入本轮估值",
-        "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-25 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {
@@ -33240,179 +32389,136 @@
       "market": "us",
       "code": "TSLA",
       "name": "特斯拉",
-      "sector": "可选消费",
-      "currency": "USD",
       "asOf": "2026-12-23",
+      "currency": "USD",
+      "status": "conditional",
       "price": {
         "value": 394.02,
-        "date": "2026-12-23",
         "currency": "USD",
-        "source": "snap-us"
+        "date": "2026-12-23",
+        "source": "quote"
       },
       "priceRef": {
         "key": "us:TSLA",
         "closeDate": "2026-12-23"
       },
-      "status": "insufficient",
-      "value": null,
-      "comparison": null,
+      "value": {
+        "low": 18.88,
+        "base": 117.7,
+        "high": 372.6,
+        "kind": "future",
+        "date": "2027-12-31",
+        "primaryMethod": "PE"
+      },
       "methods": [
         {
           "name": "PE",
           "applicable": true,
-          "reason": "研究情景倍数不是 PE 口径或缺失：缺悲观/基准/乐观中至少一项",
-          "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
+          "reason": "用市盈率，但只能勉强用。2022–2025 年底是 34、58、198、416 倍，中间 128 倍，差得太远，没有真正的参照。基准 110 倍、乐观 180 倍已经把无人车的期望算进去；悲观 32 倍，是 2023 年 1 月最低那天的水平。",
+          "formula": "每股盈利 × PE × 汇率。报表和报价均用 USD。",
           "inputs": {
-            "quoteSymbol": "TSLA",
-            "rawEpsForward": 2.15426,
-            "epsTrailingTwelveMonths": 0.95,
-            "epsForward": 2.15426,
-            "researchMultiples": {
-              "low": null,
-              "base": null,
-              "high": null
-            },
-            "researchScenarioEPS": {
-              "low": null,
-              "base": null,
-              "high": null
-            },
-            "forwardYearBound": false,
-            "researchScenarioCount": 0,
-            "yahooTrailingPE": 414.75787,
-            "yahooForwardPE": 182.90271,
-            "priceUsed": 394.02,
-            "dcfPrefillAnnualEPS": 0.96,
-            "dcfPrefillFY": "2025-12-31"
+            "fiscalYear": "FY2027",
+            "currency": "USD",
+            "fx": 1,
+            "perShare": [
+              0.59,
+              1.07,
+              2.07
+            ],
+            "multiples": [
+              32,
+              110,
+              180
+            ]
           },
-          "values": null,
           "sourceIds": [
-            "yahoo-batch",
-            "research-us"
+            "filing-1",
+            "filing-2",
+            "filing-3",
+            "filing-4",
+            "filing-5"
+          ],
+          "values": [
+            18.88,
+            117.7,
+            372.6
           ]
         },
         {
           "name": "PEG",
           "applicable": false,
-          "reason": "增速为零或负，PEG 不适用",
-          "formula": "PE ÷ 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": -37,
-            "yahooForwardPE": 182.90271,
-            "currentForwardPEComputed": 182.9
-          },
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
+          "sourceIds": []
         },
         {
           "name": "PB",
           "applicable": false,
-          "reason": "品牌与渠道价值主导，账面值约束弱；不以PB定价",
-          "formula": "普通股 BVPS × 合理 PB（需 ROE/股权成本依据）",
-          "inputs": {
-            "bookValuePerShare": 22.588,
-            "yahooPriceToBook": null,
-            "currency": "USD"
-          },
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "DCF",
-          "applicable": true,
-          "reason": "有预取历史财报（FY 2025-12-31，5 年）、股数与资产负债项，可作输入；缺显式预测期、再投资率与终值假设，本批次不计值",
-          "formula": "FCFF 显式期现值 + 终值；股权价 = (EV − 债务 + 现金 − 少数权益) ÷ 摊薄股数",
-          "inputs": {
-            "fy": "2025-12-31",
-            "cash": 17853000000,
-            "debt": 7956000000,
-            "minorityInterest": 546000000,
-            "shares": 3952757946,
-            "beta": 1.55
-          },
-          "values": null,
-          "sourceIds": [
-            "dcf-prefill"
-          ]
+          "sourceIds": []
         }
       ],
-      "quality": "原研究口径（未重核）：低；车辆/电池/能效工程、安装车队与数据反馈、充电生态；电动车买家可在车辆、充电网络与软件更新之间形成使用习惯；车队数据也有助于迭代辅助驾驶。不过软件与 Robotaxi 能否规模化赚钱，目前仍偏可能，不宜当成已兑现优势。",
-      "pricing": "现价 394.02（2026-12-23）；PE 不计数值：研究情景倍数不是 PE 口径或缺失：缺悲观/基准/乐观中至少一项；PEG：增速为零或负，PEG 不适用；PB：品牌与渠道价值主导，账面值约束弱；不以PB定价",
-      "expectations": "前瞻 EPS 一致预期 2.15（供应商口径）；验证节点：汽车毛利、FCF、FSD 确认收入、监管；持续期：情景是假设，非公司 2027 指引",
-      "risk": "监管准入与事故责任；价格竞争；资本开支吞噬现金；经营利润率仍薄（Q2 约 1.4%，Q3 营业利润 $0.718bn，同比 −56%）；Q2 自由现金流为负，Q3 转为 +$1.5bn，单季转正不代表全年；订阅数不是已确认 FSD 收入或 Robotaxi 利润",
+      "quality": "这不是便不便宜的问题，是信不信故事。约 52 美元以下才有利润撑着。",
+      "pricing": "最近十二个月账面 0.91 美元。基准按收入 1,067 亿美元、每 100 元赚 3.6 元算，是 1.07 美元；悲观收入不涨、赚得更薄；乐观收入 1,200 亿、每 100 元赚 7 元。市场预测 2.15 美元，没有扣员工股票。",
+      "expectations": "若期末股价与报价相同，按基准 110 倍 PE 反推，每股盈利需达到 3.582 USD。基准假设为 1.07，均非市场一致预期。",
+      "risk": "最大反证：无人车一直扩不开，市场改按车企给价，股价可能只剩零头。 监管要求召回或停用自动驾驶。 花的钱继续加，手里现金变少。",
       "assumptions": [
-        "价格 394.02（2026-12-23，供应商最后报价）",
-        "原研究资料日期：2026-09-23（原文：价格锚定 2026-09-23/24/28 收盘或盘中（各批不同，见指标））"
+        "2027 年账面每股盈利，不算比特币和 SpaceX 股票涨跌（约 35.7 亿股）",
+        "报表和报价均用 USD。",
+        "车继续少卖，市场改按普通成长公司给价。",
+        "收入涨一成，无人车慢慢铺开。",
+        "车的利润恢复，无人车开始赚钱。"
       ],
       "missing": [
-        "DCF 缺显式预测期、再投资与终值假设，未计值",
-        "PE 敏感性未计值：研究情景倍数不是 PE 口径或缺失：缺悲观/基准/乐观中至少一项",
-        "一手财报与公司公告未在本批次逐家重读（仅供应商 TTM/前瞻 EPS 与原研究）",
-        "DCF、FCF 与资本开支未纳入本批次自动计值"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "snap-us",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情，供应商最后报价）",
-          "url": "src/data/companyMarketSnapshot.json",
+          "id": "filing-1",
+          "title": "特斯拉 2026 年第三季度更新",
+          "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066738/exhibit9914.htm",
+          "asOf": "2026-10-21"
+        },
+        {
+          "id": "filing-2",
+          "title": "特斯拉 2026 年第三季度季报",
+          "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066775/tsla-20260930.htm",
+          "asOf": "2026-10-22"
+        },
+        {
+          "id": "filing-3",
+          "title": "特斯拉 2025 年第四季度更新",
+          "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026003837/exhibit991.htm",
+          "asOf": "2026-01-28"
+        },
+        {
+          "id": "filing-4",
+          "title": "和 SpaceX 的合并谈判终止",
+          "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026077532/tsla-20261207.htm",
+          "asOf": "2026-12-07"
+        },
+        {
+          "id": "filing-5",
+          "title": "市场预测（GNG Research）",
+          "url": "https://www.gngresearch.com/stock/TSLA/forecast/",
           "asOf": "2026-12-23"
         },
         {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（EPS、BVPS、前瞻 EPS 一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-23/yahoo-quote-batch.json",
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-23/tencent-quotes.json",
           "asOf": "2026-12-23"
-        },
-        {
-          "id": "research-us",
-          "title": "原研究公司导出（情景倍数与评级，未重估；us 口径）",
-          "url": "research/comprehensive-valuation-2026-10-22/universe-us.json",
-          "asOf": "2026-09-23"
-        },
-        {
-          "id": "lynch",
-          "title": "Lynch 增速与分类（原研究，PE 行情字段 2026-10-20 核验）",
-          "url": "data/lynch.json",
-          "asOf": "2026-10-20"
-        },
-        {
-          "id": "dcf-prefill",
-          "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
-          "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
-        },
-        {
-          "id": "dcf-auto",
-          "title": "DCF 旧自动值（字段口径未核，仅存档）",
-          "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/build-company-valuations-us.py（Orca 批量脚本）",
-        "note": "程序化条件初稿：研究倍数未重估，财务分母取供应商口径；未逐家重读财报，不得标已复核"
-      },
-      "legacy": {
-        "rating": "风险优先于叙事",
-        "headline": "不追价（2026-12-06 智能驾驶研究笔记，价格 2026-12-04）：分部粗算情景 $120 / $210 / $520，现价 $410.65 高于基准 $210，已接近「Robotaxi 在 2030 年做到数百亿美元利润」的情景；买的是 FSD/Robotaxi/机器人未来规模化盈利的选择权，不以汽车制造业 PE 判断为便宜",
-        "discipline": "研究门槛 ≤$150（=(基准+2×悲观)÷3，研究笔记分部粗算，未认证）；现价 $410.65 远高于门槛，情景价不是目标价",
-        "dcfAuto": [
-          0,
-          15.7901,
-          11.0531,
-          "m",
-          394.02,
-          "USD",
-          "2026-12-23",
-          0
-        ],
-        "dcfAutoNote": "旧 DCF 自动值原始数组，字段口径未核，不计入本轮估值",
-        "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-25 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {
@@ -49214,189 +48320,129 @@
       "market": "us",
       "code": "COST",
       "name": "开市客",
-      "sector": "日常消费",
-      "currency": "USD",
       "asOf": "2026-12-23",
+      "currency": "USD",
+      "status": "conditional",
       "price": {
         "value": 1046.57,
-        "date": "2026-12-23",
         "currency": "USD",
-        "source": "snap-us"
+        "date": "2026-12-23",
+        "source": "quote"
       },
       "priceRef": {
         "key": "us:COST",
         "closeDate": "2026-12-23"
       },
-      "status": "insufficient",
-      "value": null,
-      "comparison": null,
+      "value": {
+        "low": 663.4,
+        "base": 900,
+        "high": 1175,
+        "kind": "future",
+        "date": "2027-12-31",
+        "primaryMethod": "PE"
+      },
       "methods": [
         {
           "name": "PE",
-          "applicable": false,
-          "reason": "原模型已暂停，更新供应商盈利不能重新启用原研究倍数。旧参数仅供追溯，需重新核定盈利口径、倍数依据和兑现日。",
-          "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
+          "applicable": true,
+          "reason": "用市盈率。2022–2025 年底是 34.7、46.6、55.3、47.4 倍，中间 47 倍。基准 40 倍，因为会员涨得慢了；悲观 31 倍，比每个年底都低；乐观 50 倍。市场一直肯给它四十多倍，所以这个价可能要等很久。",
+          "formula": "每股盈利 × PE × 汇率。报表和报价均用 USD。",
           "inputs": {
-            "quoteSymbol": "COST",
-            "rawEpsForward": 25.06429,
-            "epsTrailingTwelveMonths": 21.92,
-            "epsForward": 25.06429,
-            "researchMultiples": {
-              "low": 12.5,
-              "base": 32.7,
-              "high": 37.6
-            },
-            "researchScenarioEPS": {
-              "low": 17.65,
-              "base": 22.37,
-              "high": 25.65
-            },
-            "forwardYearBound": false,
-            "researchScenarioCount": 3,
-            "yahooTrailingPE": 47.74498,
-            "yahooForwardPE": 41.75542,
-            "priceUsed": 1046.57,
-            "dcfPrefillAnnualEPS": 20.79,
-            "dcfPrefillFY": "2026-08-30",
-            "researchBase": "原研究假设（未重估）：2027E EPS 22.37（归一化 TTM ×1.08，增速取最新季营收同比的 0.7 倍并限 −5%~+20%）× 32.7×",
-            "researchMultiple": "32.7× PE",
-            "quoteAsOf": "2026-12-23",
-            "forecastPeriod": null,
-            "targetDate": null,
-            "archivedValues": [
-              313.3,
-              819.6,
-              942.42
+            "fiscalYear": "FY2027",
+            "currency": "USD",
+            "fx": 1,
+            "perShare": [
+              21.4,
+              22.5,
+              23.5
             ],
-            "retiredResearchAnchor": true
+            "multiples": [
+              31,
+              40,
+              50
+            ]
           },
-          "values": null,
           "sourceIds": [
-            "yahoo-batch",
-            "research-us"
+            "filing-1",
+            "filing-2",
+            "filing-3",
+            "filing-4"
+          ],
+          "values": [
+            663.4,
+            900,
+            1175
           ]
         },
         {
           "name": "PEG",
-          "applicable": true,
-          "reason": "利润增速 14%（Lynch 研究口径，非独立一致预期）；PEG 与 PE 共享增长假设，不作为独立证据；目标 PEG 无同口径依据，未计值",
-          "formula": "PE ÷ 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": 14,
-            "yahooForwardPE": 41.75542,
-            "currentForwardPEComputed": 41.76
-          },
+          "applicable": false,
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
+          "sourceIds": []
         },
         {
           "name": "PB",
           "applicable": false,
-          "reason": "品牌与渠道价值主导，账面值约束弱；不以PB定价",
-          "formula": "普通股 BVPS × 合理 PB（需 ROE/股权成本依据）",
-          "inputs": {
-            "bookValuePerShare": 53.776,
-            "yahooPriceToBook": null,
-            "currency": "USD"
-          },
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "DCF",
-          "applicable": true,
-          "reason": "有预取历史财报（FY 2026-08-30，5 年）、股数与资产负债项，可作输入；缺显式预测期、再投资率与终值假设，本批次不计值",
-          "formula": "FCFF 显式期现值 + 终值；股权价 = (EV − 债务 + 现金 − 少数权益) ÷ 摊薄股数",
-          "inputs": {
-            "fy": "2026-08-30",
-            "cash": 22333000000,
-            "debt": 6161000000,
-            "minorityInterest": null,
-            "shares": 443773236,
-            "beta": 0.464
-          },
-          "values": null,
-          "sourceIds": [
-            "dcf-prefill"
-          ]
+          "sourceIds": []
         }
       ],
-      "quality": "原研究口径（未重核）：中—高；最新季营收同比 +11.1%（近四季 +8% → +9% → +12% → +11%），保持正增长；会员费与规模采购",
-      "pricing": "原模型已暂停，更新供应商盈利不能重新启用原研究倍数。旧参数仅供追溯，需重新核定盈利口径、倍数依据和兑现日。",
-      "expectations": "旧研究的假设与验证节点只供回看。更新模型后再比较报价。",
-      "risk": "估值对增长预期敏感，关税与消费环境；营收同比回落到 6% 以下（验证：下一季财报，约 2026-12 月（按上年同期披露日推算，待公告））；归一化 TTM PE 44.5× 高于同板块中位 20.8×",
+      "quality": "好公司，太贵。约 742 美元以下才值得重新算。",
+      "pricing": "2026 财年去掉一次性约 20.45 美元。基准按收入涨 9% 算，是 22.5 美元，多约一成；悲观收入涨 6.5%，21.4；乐观涨 11%，23.5。市场预测 22.76 美元，里面有一次性的 0.73。",
+      "expectations": "若期末股价与报价相同，按基准 40 倍 PE 反推，每股盈利需达到 26.164 USD。基准假设为 22.5，均非市场一致预期。",
+      "risk": "最大反证：市场只肯给 30 多倍，盈利照涨股价也会跌两三成。 会员续费率往下掉。 关税让进货变贵。",
       "assumptions": [
-        "原模型留档，旧三档与价差均不再参与定价。"
+        "2027 财年（到 2027 年 8 月）账面每股盈利，去掉一次性，员工股票已经扣掉（约 4.44 亿股）",
+        "报表和报价均用 USD。",
+        "会员涨得更慢，利润率不再变高。",
+        "收入涨 9%，利润率稳住。",
+        "网上和新店都快涨，会员回升。"
       ],
       "missing": [
-        "原模型已暂停，更新供应商盈利不能重新启用原研究倍数",
-        "DCF 缺显式预测期、再投资与终值假设，未计值",
-        "一手财报与公司公告未在本批次逐家重读（仅供应商 TTM/前瞻 EPS 与原研究）",
-        "DCF、FCF 与资本开支未纳入本批次自动计值"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "snap-us",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情，供应商最后报价）",
-          "url": "src/data/companyMarketSnapshot.json",
+          "id": "filing-1",
+          "title": "开市客 2027 财年第一季度业绩公告",
+          "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000181/costex9918-k121026.htm",
+          "asOf": "2026-12-10"
+        },
+        {
+          "id": "filing-2",
+          "title": "开市客第一季度补充材料",
+          "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000181/costex9928-k121026.htm",
+          "asOf": "2026-12-10"
+        },
+        {
+          "id": "filing-3",
+          "title": "开市客 2027 财年第一季度季报",
+          "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000185/cost-20261122.htm",
+          "asOf": "2026-12-16"
+        },
+        {
+          "id": "filing-4",
+          "title": "市场预测（StockAnalysis）",
+          "url": "https://stockanalysis.com/stocks/cost/forecast/",
+          "asOf": "2026-12-15"
+        },
+        {
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-23/tencent-quotes.json",
           "asOf": "2026-12-23"
-        },
-        {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（EPS、BVPS、前瞻 EPS 一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-23/yahoo-quote-batch.json",
-          "asOf": "2026-12-23"
-        },
-        {
-          "id": "research-us",
-          "title": "历史导出，仅供对照。本次取值见方法输入与当期研究情景",
-          "url": "research/comprehensive-valuation-2026-10-22/universe-us.json",
-          "asOf": "2026-10-22"
-        },
-        {
-          "id": "lynch",
-          "title": "Lynch 增速与分类（原研究，PE 行情字段 2026-10-20 核验）",
-          "url": "data/lynch.json",
-          "asOf": "2026-10-20"
-        },
-        {
-          "id": "dcf-prefill",
-          "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
-          "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
-        },
-        {
-          "id": "dcf-auto",
-          "title": "DCF 旧自动值（字段口径未核，仅存档）",
-          "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/build-company-valuations-us.py（Orca 批量脚本）",
-        "note": "原模型已暂停，更新供应商盈利不能重新启用原研究倍数。旧参数仅供追溯，需重新核定盈利口径、倍数依据和兑现日。"
-      },
-      "legacy": {
-        "rating": "观察",
-        "headline": "观察：TTM PE 44.5×（板块中位 20.8×），基准 -21% ÷ 悲观 −76%，不成立；最新季营收 +11.1%、毛利率 12.7%",
-        "discipline": "合理买入区 $371–410（由 (Base−P)/(P−Bear)=2 反推约 $390）；当前不在区间",
-        "dcfAuto": [
-          0,
-          534.604,
-          427.683,
-          "h",
-          1046.57,
-          "USD",
-          "2026-12-23",
-          0
-        ],
-        "dcfAutoNote": "旧 DCF 自动值原始数组，字段口径未核，不计入本轮估值",
-        "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-25 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {
@@ -67864,189 +66910,136 @@
       "market": "us",
       "code": "META",
       "name": "Meta（脸书）",
-      "sector": "通信服务",
-      "currency": "USD",
       "asOf": "2026-12-23",
+      "currency": "USD",
+      "status": "conditional",
       "price": {
         "value": 730.22,
-        "date": "2026-12-23",
         "currency": "USD",
-        "source": "snap-us"
+        "date": "2026-12-23",
+        "source": "quote"
       },
       "priceRef": {
         "key": "us:META",
         "closeDate": "2026-12-23"
       },
-      "status": "insufficient",
-      "value": null,
-      "comparison": null,
+      "value": {
+        "low": 286.08,
+        "base": 641.13,
+        "high": 873.36,
+        "kind": "future",
+        "date": "2027-12-31",
+        "primaryMethod": "PE"
+      },
       "methods": [
         {
           "name": "PE",
-          "applicable": false,
-          "reason": "原模型已暂停，更新供应商盈利不能重新启用原研究倍数。旧参数仅供追溯，需重新核定盈利口径、倍数依据和兑现日。",
-          "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
+          "applicable": true,
+          "reason": "用市盈率。2022–2025 年底是 14.0、23.8、24.5、22.2 倍，中间约 23 倍。基准 21 倍，因为钱都拿去建机房了；悲观 12 倍，比每个年底都低，比 2022 年 11 月最低那天的 8.5 倍高；乐观 24 倍。",
+          "formula": "每股盈利 × PE × 汇率。报表和报价均用 USD。",
           "inputs": {
-            "quoteSymbol": "META",
-            "rawEpsForward": 35.55798,
-            "epsTrailingTwelveMonths": 29.31,
-            "epsForward": 35.55798,
-            "researchMultiples": {
-              "low": 10.3,
-              "base": 22.5,
-              "high": 25.8
-            },
-            "researchScenarioEPS": {
-              "low": 21.24,
-              "base": 31.75,
-              "high": 39.07
-            },
-            "forwardYearBound": false,
-            "researchScenarioCount": 3,
-            "yahooTrailingPE": 24.913681,
-            "yahooForwardPE": 20.536037,
-            "priceUsed": 730.22,
-            "dcfPrefillAnnualEPS": 23.49,
-            "dcfPrefillFY": "2025-12-31",
-            "researchBase": "原研究假设（未重估）：2027E EPS 31.75（归一化 TTM ×1.20，增速取最新季营收同比的 0.7 倍并限 −5%~+20%）× 22.5×",
-            "researchMultiple": "22.5× PE",
-            "quoteAsOf": "2026-12-23",
-            "forecastPeriod": null,
-            "targetDate": null,
-            "archivedValues": [
-              366.25,
-              800.05,
-              917.4
+            "fiscalYear": "FY2027",
+            "currency": "USD",
+            "fx": 1,
+            "perShare": [
+              23.84,
+              30.53,
+              36.39
             ],
-            "retiredResearchAnchor": true
+            "multiples": [
+              12,
+              21,
+              24
+            ]
           },
-          "values": null,
           "sourceIds": [
-            "yahoo-batch",
-            "research-us"
+            "filing-1",
+            "filing-2",
+            "filing-3",
+            "filing-4",
+            "filing-5"
+          ],
+          "values": [
+            286.08,
+            641.13,
+            873.36
           ]
         },
         {
           "name": "PEG",
-          "applicable": true,
-          "reason": "利润增速 30%（Lynch 研究口径，非独立一致预期）；PEG 与 PE 共享增长假设，不作为独立证据；目标 PEG 无同口径依据，未计值",
-          "formula": "PE ÷ 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": 30,
-            "yahooForwardPE": 20.536037,
-            "currentForwardPEComputed": 20.54
-          },
+          "applicable": false,
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
+          "sourceIds": []
         },
         {
           "name": "PB",
           "applicable": false,
-          "reason": "网络与内容资产带来大量商誉与无形资产；账面值约束弱，不以PB定价",
-          "formula": "普通股 BVPS × 合理 PB（需 ROE/股权成本依据）",
-          "inputs": {
-            "bookValuePerShare": 106.567,
-            "yahooPriceToBook": null,
-            "currency": "USD"
-          },
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "DCF",
-          "applicable": true,
-          "reason": "有预取历史财报（FY 2025-12-31，5 年）、股数与资产负债项，可作输入；缺显式预测期、再投资率与终值假设，本批次不计值",
-          "formula": "FCFF 显式期现值 + 终值；股权价 = (EV − 债务 + 现金 − 少数权益) ÷ 摊薄股数",
-          "inputs": {
-            "fy": "2025-12-31",
-            "cash": 11222000000,
-            "debt": 83664000000,
-            "minorityInterest": null,
-            "shares": 2574000000,
-            "beta": 1.369
-          },
-          "values": null,
-          "sourceIds": [
-            "dcf-prefill"
-          ]
+          "sourceIds": []
         }
       ],
-      "quality": "原研究口径（未重核）：中—高；最新季营收同比 +28.0%（近四季 +26% → +24% → +33% → +28%），增速处于较高水平；社交网络效应",
-      "pricing": "原模型已暂停，更新供应商盈利不能重新启用原研究倍数。旧参数仅供追溯，需重新核定盈利口径、倍数依据和兑现日。",
-      "expectations": "旧研究的假设与验证节点只供回看。更新模型后再比较报价。",
-      "risk": "2026Q2 含 $2.4bn 法律诉讼费用；全年资本开支指引 $130–145bn。收入增长不等于利润同比增长；资本开支指引不等于当季支出或 FCF。；资本开支高企与 Reality Labs 亏损，监管风险；净利率 26.1%（去年同期 38.6%，-12.5pt）",
+      "quality": "广告强，价格没有把花钱的风险算进去。约 404 美元以下才值得重新算。",
+      "pricing": "最近十二个月去掉一次性约 29.77 美元。基准按收入涨 18%、费用涨 24% 算，是 30.53 美元，几乎不涨；悲观收入涨一成，乐观涨 24%。市场预测 33.71，我们把机房成本算得更重。",
+      "expectations": "若期末股价与报价相同，按基准 21 倍 PE 反推，每股盈利需达到 34.772 USD。基准假设为 30.53，均非市场一致预期。",
+      "risk": "最大反证：2027 年继续加钱建机房，利润不涨反跌。 青少年的官司继续输，又要赔一大笔。 经济变差，广告先被砍。",
       "assumptions": [
-        "原模型留档，旧三档与价差均不再参与定价。"
+        "2027 年每股盈利，去掉一次性的和解和税，员工股票已经扣掉（约 26 亿股）",
+        "报表和报价均用 USD。",
+        "收入只涨一成，费用涨 22%。",
+        "收入涨 18%，费用涨 24%。",
+        "收入涨 24%，利润率守住 36%。"
       ],
       "missing": [
-        "原模型已暂停，更新供应商盈利不能重新启用原研究倍数",
-        "DCF 缺显式预测期、再投资与终值假设，未计值",
-        "一手财报与公司公告未在本批次逐家重读（仅供应商 TTM/前瞻 EPS 与原研究）",
-        "DCF、FCF 与资本开支未纳入本批次自动计值"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "snap-us",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情，供应商最后报价）",
-          "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-23"
+          "id": "filing-1",
+          "title": "Meta 2026 年第三季度业绩公告",
+          "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066700/meta-09302026xexhibit991.htm",
+          "asOf": "2026-10-21"
         },
         {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（EPS、BVPS、前瞻 EPS 一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-23/yahoo-quote-batch.json",
-          "asOf": "2026-12-23"
-        },
-        {
-          "id": "research-us",
-          "title": "历史导出，仅供对照。本次取值见方法输入与当期研究情景",
-          "url": "research/comprehensive-valuation-2026-10-22/universe-us.json",
+          "id": "filing-2",
+          "title": "Meta 2026 年第三季度季报",
+          "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm",
           "asOf": "2026-10-22"
         },
         {
-          "id": "lynch",
-          "title": "Lynch 增速与分类（原研究，PE 行情字段 2026-10-20 核验）",
-          "url": "data/lynch.json",
-          "asOf": "2026-10-20"
+          "id": "filing-3",
+          "title": "Meta 发行 150 亿美元债券的公告",
+          "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526450074/d166273d8k.htm",
+          "asOf": "2026-11-05"
         },
         {
-          "id": "dcf-prefill",
-          "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
-          "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "id": "filing-4",
+          "title": "Meta 2025 年业绩公告",
+          "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003832/meta-12312025xexhibit991.htm",
+          "asOf": "2026-01-28"
         },
         {
-          "id": "dcf-auto",
-          "title": "DCF 旧自动值（字段口径未核，仅存档）",
-          "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "id": "filing-5",
+          "title": "市场预测（GNG Research）",
+          "url": "https://www.gngresearch.com/stock/META/forecast/",
+          "asOf": "2026-12-23"
+        },
+        {
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-23/tencent-quotes.json",
+          "asOf": "2026-12-23"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/build-company-valuations-us.py（Orca 批量脚本）",
-        "note": "原模型已暂停，更新供应商盈利不能重新启用原研究倍数。旧参数仅供追溯，需重新核定盈利口径、倍数依据和兑现日。"
-      },
-      "legacy": {
-        "rating": "观察",
-        "headline": "观察：TTM PE 27.8×（板块中位 17.1×），基准 -3% ÷ 悲观 −71%，不成立；最新季营收 +28.0%、毛利率 81.4%",
-        "discipline": "合理买入区 $364–402（由 (Base−P)/(P−Bear)=2 反推约 $383）；当前不在区间",
-        "dcfAuto": [
-          0,
-          217.816,
-          152.471,
-          "m",
-          730.22,
-          "USD",
-          "2026-12-23",
-          0
-        ],
-        "dcfAutoNote": "旧 DCF 自动值原始数组，字段口径未核，不计入本轮估值",
-        "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-25 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {
@@ -69577,179 +68570,136 @@
       "market": "us",
       "code": "NFLX",
       "name": "奈飞",
-      "sector": "通信服务",
-      "currency": "USD",
       "asOf": "2026-12-23",
+      "currency": "USD",
+      "status": "conditional",
       "price": {
         "value": 64.75,
-        "date": "2026-12-23",
         "currency": "USD",
-        "source": "snap-us"
+        "date": "2026-12-23",
+        "source": "quote"
       },
       "priceRef": {
         "key": "us:NFLX",
         "closeDate": "2026-12-23"
       },
-      "status": "insufficient",
-      "value": null,
-      "comparison": null,
+      "value": {
+        "low": 47.28,
+        "base": 85.78,
+        "high": 120,
+        "kind": "future",
+        "date": "2027-12-31",
+        "primaryMethod": "PE"
+      },
       "methods": [
         {
           "name": "PE",
           "applicable": true,
-          "reason": "研究情景倍数不是 PE 口径或缺失：缺悲观/基准/乐观中至少一项",
-          "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
+          "reason": "用市盈率。2022–2025 年底是 29.6、40.6、45.0、37.1 倍，那时涨得快。基准只给 23.5 倍，比现在的 22 倍略高；悲观 15.5 倍，接近 2022 年 5 月最低那天的 15.1 倍；乐观 30 倍。两次独立计算的便宜价是约 59 和 62.3 美元，取中间。",
+          "formula": "每股盈利 × PE × 汇率。报表和报价均用 USD。",
           "inputs": {
-            "quoteSymbol": "NFLX",
-            "rawEpsForward": 3.7584,
-            "epsTrailingTwelveMonths": 3.47,
-            "epsForward": 3.7584,
-            "researchMultiples": {
-              "low": null,
-              "base": null,
-              "high": null
-            },
-            "researchScenarioEPS": {
-              "low": null,
-              "base": null,
-              "high": null
-            },
-            "forwardYearBound": false,
-            "researchScenarioCount": 0,
-            "yahooTrailingPE": 18.659943,
-            "yahooForwardPE": 17.228075,
-            "priceUsed": 64.75,
-            "dcfPrefillAnnualEPS": 2.67,
-            "dcfPrefillFY": "2025-12-31"
+            "fiscalYear": "FY2027",
+            "currency": "USD",
+            "fx": 1,
+            "perShare": [
+              3.05,
+              3.65,
+              4
+            ],
+            "multiples": [
+              15.5,
+              23.5,
+              30
+            ]
           },
-          "values": null,
           "sourceIds": [
-            "yahoo-batch",
-            "research-us"
+            "filing-1",
+            "filing-2",
+            "filing-3",
+            "filing-4",
+            "filing-5"
+          ],
+          "values": [
+            47.28,
+            85.78,
+            120
           ]
         },
         {
           "name": "PEG",
-          "applicable": true,
-          "reason": "利润增速 35%（Lynch 研究口径，非独立一致预期）；PEG 与 PE 共享增长假设，不作为独立证据；目标 PEG 无同口径依据，未计值",
-          "formula": "PE ÷ 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": 35,
-            "yahooForwardPE": 17.228075,
-            "currentForwardPEComputed": 17.23
-          },
+          "applicable": false,
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
+          "sourceIds": []
         },
         {
           "name": "PB",
           "applicable": false,
-          "reason": "网络与内容资产带来大量商誉与无形资产；账面值约束弱，不以PB定价",
-          "formula": "普通股 BVPS × 合理 PB（需 ROE/股权成本依据）",
-          "inputs": {
-            "bookValuePerShare": 7.132,
-            "yahooPriceToBook": null,
-            "currency": "USD"
-          },
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "DCF",
-          "applicable": true,
-          "reason": "有预取历史财报（FY 2025-12-31，5 年）、股数与资产负债项，可作输入；缺显式预测期、再投资率与终值假设，本批次不计值",
-          "formula": "FCFF 显式期现值 + 终值；股权价 = (EV − 债务 + 现金 − 少数权益) ÷ 摊薄股数",
-          "inputs": {
-            "fy": "2025-12-31",
-            "cash": 8194275000,
-            "debt": 15132394000,
-            "minorityInterest": null,
-            "shares": 4106325903,
-            "beta": 0.895
-          },
-          "values": null,
-          "sourceIds": [
-            "dcf-prefill"
-          ]
+          "sourceIds": []
         }
       ],
-      "quality": "原研究口径（未重核）：公告事实已核实；持续盈利、事件失败价值及旧估值未认证；保留原业务研究方向；已确认的公告事实见本轮证据；内容与用户规模",
-      "pricing": "现价 64.75（2026-12-23）；PE 不计数值：研究情景倍数不是 PE 口径或缺失：缺悲观/基准/乐观中至少一项；PEG：利润增速 35%（Lynch 研究口径，非独立一致预期）；PEG 与 PE 共享增长假设，不作为独立证据；目标 PEG 无同口径依据，未计值；PB：网络与内容资产带来大量商誉与无形资产；账面值约束弱，不以PB定价",
-      "expectations": "前瞻 EPS 一致预期 3.76（供应商口径）；验证节点：桥接终止费税后影响、拆股后的稀释股数、内容投入及订阅/广告收入，重建持续 EPS 与 FCF。；持续期：旧增长期限未认证；需完成持续盈利或并购后桥接",
-      "risk": "持续盈利或并购后估值尚未认证；旧数值不可作为确定安全边际。；内容成本与竞争加剧；2026Q1 官方股东信：收到 WBD 交易终止费 $2.8bn，计入利息及其他收益；推高季度 EPS 与经营现金流。旧 TTM EPS 不能未经桥接直接当作可持续归一化盈利，终止费现金流也不可逐年重复。",
+      "quality": "离便宜不远了。约 60 美元以下、而且 2027 年目标不差，才值得重新算。",
+      "pricing": "最近十二个月去掉华纳赔偿约 2.95 美元。基准按 2027 年收入涨 11%、每 100 元赚 32 元多、股数继续减少算，是 3.65 美元；悲观收入涨 7%，乐观涨 13%。市场预测 3.76 美元。",
+      "expectations": "若期末股价与报价相同，按基准 23.5 倍 PE 反推，每股盈利需达到 2.755 USD。基准假设为 3.65，均非市场一致预期。",
+      "risk": "最大反证：涨价涨不动，收入增速掉到个位数。 再去做大收购，背上很多债。 YouTube 继续抢走看电视的时间。",
       "assumptions": [
-        "价格 64.75（2026-12-23，供应商最后报价）",
-        "原研究资料日期：2026-10-05（原文：2026-10-05 公告及口径增补）"
+        "2027 年账面每股盈利，去掉一次性，员工股票已经扣掉（约 40.6 亿股）",
+        "报表和报价均用 USD。",
+        "涨价涨不动，收入只涨 7%，利润率 29%。",
+        "收入涨 11%，利润率 32% 多，继续回购。",
+        "广告重新加快，收入涨 13%。"
       ],
       "missing": [
-        "DCF 缺显式预测期、再投资与终值假设，未计值",
-        "PE 敏感性未计值：研究情景倍数不是 PE 口径或缺失：缺悲观/基准/乐观中至少一项",
-        "一手财报与公司公告未在本批次逐家重读（仅供应商 TTM/前瞻 EPS 与原研究）",
-        "DCF、FCF 与资本开支未纳入本批次自动计值"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "snap-us",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情，供应商最后报价）",
-          "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-23"
-        },
-        {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（EPS、BVPS、前瞻 EPS 一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-23/yahoo-quote-batch.json",
-          "asOf": "2026-12-23"
-        },
-        {
-          "id": "research-us",
-          "title": "原研究公司导出（情景倍数与评级，未重估；us 口径）",
-          "url": "research/comprehensive-valuation-2026-10-22/universe-us.json",
-          "asOf": "2026-10-05"
-        },
-        {
-          "id": "lynch",
-          "title": "Lynch 增速与分类（原研究，PE 行情字段 2026-10-20 核验）",
-          "url": "data/lynch.json",
+          "id": "filing-1",
+          "title": "奈飞 2026 年第三季度致股东信",
+          "url": "https://www.sec.gov/Archives/edgar/data/1065280/000106528026000290/ex991_q326.htm",
           "asOf": "2026-10-20"
         },
         {
-          "id": "dcf-prefill",
-          "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
-          "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "id": "filing-2",
+          "title": "奈飞 2026 年第三季度季报",
+          "url": "https://www.sec.gov/Archives/edgar/data/1065280/000106528026000291/nflx-20260930.htm",
+          "asOf": "2026-10-21"
         },
         {
-          "id": "dcf-auto",
-          "title": "DCF 旧自动值（字段口径未核，仅存档）",
-          "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "id": "filing-3",
+          "title": "奈飞 2025 年第四季度致股东信",
+          "url": "https://www.sec.gov/Archives/edgar/data/1065280/000106528026000033/ex991_q425.htm",
+          "asOf": "2026-01-20"
+        },
+        {
+          "id": "filing-4",
+          "title": "10 月 21 日下跌的报道（媒体转述）",
+          "url": "https://northeasttimes.com/2026/10/21/netflix-shares-fall-to-two-year-low-after-slower-growth-and-ad-forecast-cut/",
+          "asOf": "2026-10-21"
+        },
+        {
+          "id": "filing-5",
+          "title": "市场预测（GNG Research）",
+          "url": "https://www.gngresearch.com/stock/NFLX/forecast/",
+          "asOf": "2026-12-23"
+        },
+        {
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-23/tencent-quotes.json",
+          "asOf": "2026-12-23"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/build-company-valuations-us.py（Orca 批量脚本）",
-        "note": "程序化条件初稿：研究倍数未重估，财务分母取供应商口径；未逐家重读财报，不得标已复核"
-      },
-      "legacy": {
-        "rating": "观察（待重建）",
-        "headline": "观察（待重建）：TTM 含 $2.8bn 交易终止费；旧归一化盈利外推暂不认证",
-        "discipline": "旧买入区暂停认证，待重建悲观与基准价值",
-        "dcfAuto": [
-          0,
-          53.6158,
-          37.531,
-          "m",
-          64.75,
-          "USD",
-          "2026-12-23",
-          0
-        ],
-        "dcfAutoNote": "旧 DCF 自动值原始数组，字段口径未核，不计入本轮估值",
-        "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-25 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {
@@ -85080,189 +84030,129 @@
       "market": "us",
       "code": "WMT",
       "name": "沃尔玛",
-      "sector": "日常消费",
-      "currency": "USD",
       "asOf": "2026-12-23",
+      "currency": "USD",
+      "status": "conditional",
       "price": {
         "value": 123.35,
-        "date": "2026-12-23",
         "currency": "USD",
-        "source": "snap-us"
+        "date": "2026-12-23",
+        "source": "quote"
       },
       "priceRef": {
         "key": "us:WMT",
         "closeDate": "2026-12-23"
       },
-      "status": "insufficient",
-      "value": null,
-      "comparison": null,
+      "value": {
+        "low": 56.4,
+        "base": 88.48,
+        "high": 121.32,
+        "kind": "future",
+        "date": "2027-12-31",
+        "primaryMethod": "PE"
+      },
       "methods": [
         {
           "name": "PE",
-          "applicable": false,
-          "reason": "原模型已暂停，更新供应商盈利不能重新启用原研究倍数。旧参数仅供追溯，需重新核定盈利口径、倍数依据和兑现日。",
-          "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
+          "applicable": true,
+          "reason": "用市盈率。2022–2025 年底是 22.5、23.7、36.0、42.2 倍，中间约 30 倍。基准 28 倍，因为老店涨得慢了；悲观 20 倍，比每个年底都低；乐观 36 倍，没有用最高的 42 倍。",
+          "formula": "每股盈利 × PE × 汇率。报表和报价均用 USD。",
           "inputs": {
-            "quoteSymbol": "WMT",
-            "rawEpsForward": 3.2283,
-            "epsTrailingTwelveMonths": 2.76,
-            "epsForward": 3.2283,
-            "researchMultiples": {
-              "low": 12.5,
-              "base": 29.7,
-              "high": 34.1
-            },
-            "researchScenarioEPS": {
-              "low": 2.35,
-              "base": 2.89,
-              "high": 3.22
-            },
-            "forwardYearBound": false,
-            "researchScenarioCount": 3,
-            "yahooTrailingPE": 44.692028,
-            "yahooForwardPE": 38.20896,
-            "priceUsed": 123.35,
-            "dcfPrefillAnnualEPS": 2.76,
-            "dcfPrefillFY": "2026-01-31",
-            "researchBase": "原研究假设（未重估）：2027E EPS 2.89（归一化 TTM ×1.04，增速取最新季营收同比的 0.7 倍并限 −5%~+20%）× 29.7×",
-            "researchMultiple": "29.7× PE",
-            "quoteAsOf": "2026-12-23",
-            "forecastPeriod": null,
-            "targetDate": null,
-            "archivedValues": [
-              40.35,
-              95.88,
-              110.09
+            "fiscalYear": "FY2028",
+            "currency": "USD",
+            "fx": 1,
+            "perShare": [
+              2.82,
+              3.16,
+              3.37
             ],
-            "retiredResearchAnchor": true
+            "multiples": [
+              20,
+              28,
+              36
+            ]
           },
-          "values": null,
           "sourceIds": [
-            "yahoo-batch",
-            "research-us"
+            "filing-1",
+            "filing-2",
+            "filing-3",
+            "filing-4"
+          ],
+          "values": [
+            56.4,
+            88.48,
+            121.32
           ]
         },
         {
           "name": "PEG",
           "applicable": false,
-          "reason": "增速为零或负，PEG 不适用",
-          "formula": "PE ÷ 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": -8,
-            "yahooForwardPE": 38.20896,
-            "currentForwardPEComputed": 38.21
-          },
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
+          "sourceIds": []
         },
         {
           "name": "PB",
           "applicable": false,
-          "reason": "品牌与渠道价值主导，账面值约束弱；不以PB定价",
-          "formula": "普通股 BVPS × 合理 PB（需 ROE/股权成本依据）",
-          "inputs": {
-            "bookValuePerShare": 12.369,
-            "yahooPriceToBook": null,
-            "currency": "USD"
-          },
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "DCF",
-          "applicable": true,
-          "reason": "有预取历史财报（FY 2026-01-31，5 年）、股数与资产负债项，可作输入；缺显式预测期、再投资率与终值假设，本批次不计值",
-          "formula": "FCFF 显式期现值 + 终值；股权价 = (EV − 债务 + 现金 − 少数权益) ÷ 摊薄股数",
-          "inputs": {
-            "fy": "2026-01-31",
-            "cash": 13432000000,
-            "debt": 50443000000,
-            "minorityInterest": 6245000000,
-            "shares": 7918469898,
-            "beta": 0.589
-          },
-          "values": null,
-          "sourceIds": [
-            "dcf-prefill"
-          ]
+          "sourceIds": []
         }
       ],
-      "quality": "原研究口径（未重核）：中—高；最新季营收同比 +5.9%（近四季 +6% → +6% → +7% → +6%），保持正增长；规模与低价",
-      "pricing": "原模型已暂停，更新供应商盈利不能重新启用原研究倍数。旧参数仅供追溯，需重新核定盈利口径、倍数依据和兑现日。",
-      "expectations": "旧研究的假设与验证节点只供回看。更新模型后再比较报价。",
-      "risk": "估值较高，关税与消费环境；营收同比回落到 1% 以下（验证：下一季财报，约 2026-12 月（按上年同期披露日推算，待公告））；流动比率 0.77，短期偿债缓冲不足",
+      "quality": "好公司，太贵。约 67 美元以下才值得重新算。",
+      "pricing": "本财年目标 2.84–2.89 美元。基准按收入涨 4.5%、净利率 3.18% 算，是 3.16 美元，多约一成；悲观收入涨 3%、净利率 2.9%；乐观收入涨 5.5%。市场预测 3.23 美元。",
+      "expectations": "若期末股价与报价相同，按基准 28 倍 PE 反推，每股盈利需达到 4.405 USD。基准假设为 3.16，均非市场一致预期。",
+      "risk": "最大反证：美国老店涨不到 3%，市场不再给 43 倍。 工资和运费涨，利润率退回去。 网上扩张要一直花钱。",
       "assumptions": [
-        "原模型留档，旧三档与价差均不再参与定价。"
+        "2028 财年（到 2028 年 1 月）公司自己算的每股盈利，员工股票已经扣掉（约 78.8 亿股）",
+        "报表和报价均用 USD。",
+        "老店只涨一点，网上扩张压低利润率。",
+        "收入涨 4.5%，广告和会员费多赚一点。",
+        "老店回到 4%，广告继续快涨。"
       ],
       "missing": [
-        "原模型已暂停，更新供应商盈利不能重新启用原研究倍数",
-        "DCF 缺显式预测期、再投资与终值假设，未计值",
-        "一手财报与公司公告未在本批次逐家重读（仅供应商 TTM/前瞻 EPS 与原研究）",
-        "DCF、FCF 与资本开支未纳入本批次自动计值"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "snap-us",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情，供应商最后报价）",
-          "url": "src/data/companyMarketSnapshot.json",
+          "id": "filing-1",
+          "title": "沃尔玛 2027 财年第三季度业绩公告",
+          "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000168/earningsreleasefy27q3.htm",
+          "asOf": "2026-11-19"
+        },
+        {
+          "id": "filing-2",
+          "title": "沃尔玛 2027 财年第三季度季报",
+          "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/wmt-20261031.htm",
+          "asOf": "2026-11-30"
+        },
+        {
+          "id": "filing-3",
+          "title": "沃尔玛 2026 财年业绩公告",
+          "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000032/earningsreleasefy26q4.htm",
+          "asOf": "2026-02-19"
+        },
+        {
+          "id": "filing-4",
+          "title": "市场预测（GNG Research）",
+          "url": "https://www.gngresearch.com/stock/WMT/forecast/",
           "asOf": "2026-12-23"
         },
         {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（EPS、BVPS、前瞻 EPS 一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-23/yahoo-quote-batch.json",
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-23/tencent-quotes.json",
           "asOf": "2026-12-23"
-        },
-        {
-          "id": "research-us",
-          "title": "历史导出，仅供对照。本次取值见方法输入与当期研究情景",
-          "url": "research/comprehensive-valuation-2026-10-22/universe-us.json",
-          "asOf": "2026-10-22"
-        },
-        {
-          "id": "lynch",
-          "title": "Lynch 增速与分类（原研究，PE 行情字段 2026-10-20 核验）",
-          "url": "data/lynch.json",
-          "asOf": "2026-10-20"
-        },
-        {
-          "id": "dcf-prefill",
-          "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
-          "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
-        },
-        {
-          "id": "dcf-auto",
-          "title": "DCF 旧自动值（字段口径未核，仅存档）",
-          "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/build-company-valuations-us.py（Orca 批量脚本）",
-        "note": "原模型已暂停，更新供应商盈利不能重新启用原研究倍数。旧参数仅供追溯，需重新核定盈利口径、倍数依据和兑现日。"
-      },
-      "legacy": {
-        "rating": "观察",
-        "headline": "观察：TTM PE 38.6×（板块中位 20.8×），基准 -20% ÷ 悲观 −72%，不成立；最新季营收 +5.9%、毛利率 26.1%",
-        "discipline": "合理买入区 $46–51（由 (Base−P)/(P−Bear)=2 反推约 $48）；当前不在区间",
-        "dcfAuto": [
-          0,
-          36.0451,
-          25.2315,
-          "m",
-          123.35,
-          "USD",
-          "2026-12-23",
-          0
-        ],
-        "dcfAutoNote": "旧 DCF 自动值原始数组，字段口径未核，不计入本轮估值",
-        "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-25 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {
@@ -85969,157 +84859,136 @@
       "market": "us",
       "code": "XOM",
       "name": "埃克森美孚",
-      "sector": "能源",
-      "currency": "USD",
       "asOf": "2026-12-23",
+      "currency": "USD",
+      "status": "conditional",
       "price": {
         "value": 159.18,
-        "date": "2026-12-23",
         "currency": "USD",
-        "source": "snap-us"
+        "date": "2026-12-23",
+        "source": "quote"
       },
       "priceRef": {
         "key": "us:XOM",
         "closeDate": "2026-12-23"
       },
-      "status": "insufficient",
-      "value": null,
-      "comparison": null,
+      "value": {
+        "low": 74.88,
+        "base": 123.42,
+        "high": 172.5,
+        "kind": "future",
+        "date": "2027-12-31",
+        "primaryMethod": "PE"
+      },
       "methods": [
         {
           "name": "PE",
-          "applicable": false,
-          "reason": "原模型已暂停，更新供应商盈利不能重新启用原研究倍数。旧参数仅供追溯，需重新核定盈利口径、倍数依据和兑现日。",
-          "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
+          "applicable": true,
+          "reason": "用市盈率。2022–2025 年底是 7.8、10.5、13.8、17.2 倍，中间约 12.2 倍，基准 12.1 倍。悲观 10.4 倍：油价低的年份倍数不会很低，2022 年底的 7.8 倍是油价最高的时候，不拿来配低盈利；乐观 13.8 倍。",
+          "formula": "每股盈利 × PE × 汇率。报表和报价均用 USD。",
           "inputs": {
-            "quoteSymbol": "XOM",
-            "rawEpsForward": 12.18206,
-            "epsTrailingTwelveMonths": 9.89,
-            "epsForward": 12.18206,
-            "researchMultiples": {
-              "low": 9.7,
-              "base": 18.4,
-              "high": 21.2
-            },
-            "researchScenarioEPS": {
-              "low": 5.44,
-              "base": 9.32,
-              "high": 11.5
-            },
-            "forwardYearBound": false,
-            "researchScenarioCount": 3,
-            "yahooTrailingPE": 16.095045,
-            "yahooForwardPE": 13.066754,
-            "priceUsed": 159.18,
-            "researchBase": "原研究假设（未重估）：2027E EPS 9.32（归一化 TTM ×1.20，增速取最新季营收同比的 0.7 倍并限 −5%~+20%）× 18.4×",
-            "researchMultiple": "18.4× PE",
-            "quoteAsOf": "2026-12-23",
-            "forecastPeriod": null,
-            "targetDate": null,
-            "archivedValues": [
-              118.17,
-              224.15,
-              258.26
+            "fiscalYear": "FY2027",
+            "currency": "USD",
+            "fx": 1,
+            "perShare": [
+              7.2,
+              10.2,
+              12.5
             ],
-            "retiredResearchAnchor": true
+            "multiples": [
+              10.4,
+              12.1,
+              13.8
+            ]
           },
-          "values": null,
           "sourceIds": [
-            "yahoo-batch",
-            "research-us"
+            "filing-1",
+            "filing-2",
+            "filing-3",
+            "filing-4",
+            "filing-5"
+          ],
+          "values": [
+            74.88,
+            123.42,
+            172.5
           ]
         },
         {
           "name": "PEG",
           "applicable": false,
-          "reason": "增速 41% 过高且可能来自低基数或一次性项目，不机械应用 PEG",
-          "formula": "PE ÷ 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": 41,
-            "yahooForwardPE": 13.066754,
-            "currentForwardPEComputed": 13.07
-          },
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
+          "sourceIds": []
         },
         {
           "name": "PB",
-          "applicable": true,
-          "reason": "资源与资产型，账面值受油价/周期影响大；目标PB缺中周期ROE依据，未计值",
-          "formula": "普通股 BVPS × 合理 PB（需 ROE/股权成本依据）",
-          "inputs": {
-            "bookValuePerShare": 65.157,
-            "yahooPriceToBook": null,
-            "currency": "USD"
-          },
-          "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "DCF",
           "applicable": false,
-          "reason": "缺预取财报或股数，无法复算 DCF 输入，本批次不适用",
-          "formula": "FCFF 显式期现值 + 终值；股权价 = (EV − 债务 + 现金 − 少数权益) ÷ 摊薄股数",
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
           "inputs": {},
           "values": null,
           "sourceIds": []
         }
       ],
-      "quality": "原研究口径（未重核）：低；最新季营收同比 +42.3%（近四季 -5% → -1% → +2% → +42%），增速处于较高水平；规模与一体化",
-      "pricing": "原模型已暂停，更新供应商盈利不能重新启用原研究倍数。旧参数仅供追溯，需重新核定盈利口径、倍数依据和兑现日。",
-      "expectations": "旧研究的假设与验证节点只供回看。更新模型后再比较报价。",
-      "risk": "油价与资本开支；营收同比回落到 21% 以下（验证：下一季财报，约 2026-11 月（按上年同期披露日推算，待公告））；毛利率 41.6%（去年同期 44.4%，-2.8pt）",
+      "quality": "好油企，但在大年里不便宜。约 91 美元以下才值得重新算。",
+      "pricing": "最近十二个月 11.47 美元，那时油价平均约 86 美元、炼油利润特别高。基准按油价约 80 美元算，是 10.2 美元；悲观约 62 美元，7.2；乐观 90 美元出头，12.5。油价每差 10 美元，每股约差 1.75（推算）。市场预测 2027 年 12.18。",
+      "expectations": "若期末股价与报价相同，按基准 12.1 倍 PE 反推，每股盈利需达到 13.155 USD。基准假设为 10.2，均非市场一致预期。",
+      "risk": "最大反证：战争结束，油价回到 60 多美元，盈利少四成。 炼油利润掉回一桶 16 美元。 哈萨克斯坦等地的官司（媒体转述）。",
       "assumptions": [
-        "原模型留档，旧三档与价差均不再参与定价。"
+        "平常油价下的每股盈利，不是今年这种高油价（约 39.9 亿股）",
+        "报表和报价均用 USD。",
+        "战争结束，油价回到约 62 美元。",
+        "油价约 80 美元，炼油利润回落。",
+        "中东供应一直紧，油价 90 美元以上。"
       ],
       "missing": [
-        "原模型已暂停，更新供应商盈利不能重新启用原研究倍数",
-        "一手财报与公司公告未在本批次逐家重读（仅供应商 TTM/前瞻 EPS 与原研究）",
-        "DCF、FCF 与资本开支未纳入本批次自动计值",
-        "PB 目标倍数缺同口径 ROE/股权成本依据"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "snap-us",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情，供应商最后报价）",
-          "url": "src/data/companyMarketSnapshot.json",
+          "id": "filing-1",
+          "title": "埃克森 2026 年第三季度业绩公告",
+          "url": "https://www.sec.gov/Archives/edgar/data/2115436/000211543626000018/livef8k3q26991.htm",
+          "asOf": "2026-10-30"
+        },
+        {
+          "id": "filing-2",
+          "title": "第三季度数据附件",
+          "url": "https://www.sec.gov/Archives/edgar/data/2115436/000211543626000018/livef8k3q26992.htm",
+          "asOf": "2026-10-30"
+        },
+        {
+          "id": "filing-3",
+          "title": "埃克森 2026 年第三季度季报",
+          "url": "https://www.sec.gov/Archives/edgar/data/2115436/000211543626000020/xom-20260930.htm",
+          "asOf": "2026-11-02"
+        },
+        {
+          "id": "filing-4",
+          "title": "2030 年计划",
+          "url": "https://corporate.exxonmobil.com/news/news-releases/2025/1209-exxonmobil-raises-2030-plan-transformation",
+          "asOf": "2025-12-09"
+        },
+        {
+          "id": "filing-5",
+          "title": "市场预测（StockAnalysis）",
+          "url": "https://stockanalysis.com/stocks/xom/forecast/",
+          "asOf": "2026-12-25"
+        },
+        {
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-23/tencent-quotes.json",
           "asOf": "2026-12-23"
-        },
-        {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（EPS、BVPS、前瞻 EPS 一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-23/yahoo-quote-batch.json",
-          "asOf": "2026-12-23"
-        },
-        {
-          "id": "research-us",
-          "title": "历史导出，仅供对照。本次取值见方法输入与当期研究情景",
-          "url": "research/comprehensive-valuation-2026-10-22/universe-us.json",
-          "asOf": "2026-10-22"
-        },
-        {
-          "id": "lynch",
-          "title": "Lynch 增速与分类（原研究，PE 行情字段 2026-10-20 核验）",
-          "url": "data/lynch.json",
-          "asOf": "2026-10-20"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/build-company-valuations-us.py（Orca 批量脚本）",
-        "note": "原模型已暂停，更新供应商盈利不能重新启用原研究倍数。旧参数仅供追溯，需重新核定盈利口径、倍数依据和兑现日。"
-      },
-      "legacy": {
-        "rating": "观察",
-        "headline": "观察：TTM PE 20.8×（板块中位 16.1×），基准 +6% ÷ 悲观 −67% ≈ 0.10:1（数据稳定性存疑，见劣势）；最新季营收 +42.3%、毛利率 41.6%",
-        "discipline": "合理买入区 $88–97（由 (Base−P)/(P−Bear)=2 反推约 $92）；当前不在区间",
-        "dcfAuto": null,
-        "dcfAutoNote": "旧 DCF 自动值原始数组，字段口径未核，不计入本轮估值",
-        "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-25 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {

@@ -119,8 +119,8 @@ describe('专题笔记有情景价：全页一套情景数', () => {
 })
 
 describe('没有笔记情景的公司：保持原研究情景', () => {
-  it('AAPL（无笔记、头部用综合估值，两套数值不同）：两套提示保留，信号表、刻度与对账仍标原研究情景', async () => {
-    await ready('/research-notes/us/AAPL')
+  it('GRMN（无笔记、头部用综合估值，两套数值不同）：两套提示保留，信号表、刻度与对账仍标原研究情景', async () => {
+    await ready('/research-notes/us/GRMN')
     expect(text('.cd-scenarios__other')).toBe('下方决策信号汇总、K 线图例与研究价位刻度用原研究情景 · 2026-09-21，数值与本卡不同，两套各自保留。')
     expect(text('.sig-source')).toContain('原研究情景 · 2026-09-21')
     expect(text('.cc-levels__caption')).toContain('三情景：原研究情景 · 2026-09-21')

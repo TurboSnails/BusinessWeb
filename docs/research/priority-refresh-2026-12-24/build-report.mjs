@@ -1,4 +1,4 @@
-// 由复核数据生成公开报告（美国九家、港股十一家、A 股九家与美股外国公司四家、A 股龙头十三家、大公司十三家与四家港股、港股第二批十六家、主题研究筛出十二家、美国软件支付九家、大银行保险券商十四家、跌了很多的美国大公司九家、评级还是「条件关注」的港股和外国公司十一家、按旧估价写着「可以留意」「先查清楚」的美股和外国公司十八家各一份）。用法：node docs/research/priority-refresh-2026-12-24/build-report.mjs
+// 由复核数据生成公开报告（美国九家、港股十一家、A 股九家与美股外国公司四家、A 股龙头十三家、大公司十三家与四家港股、港股第二批十六家、主题研究筛出十二家、美国软件支付九家、大银行保险券商十四家、跌了很多的美国大公司九家、评级还是「条件关注」的港股和外国公司十一家、按旧估价写着「可以留意」「先查清楚」的美股和外国公司十八家、市值最大的美国公司十八家各一份）。用法：node docs/research/priority-refresh-2026-12-24/build-report.mjs
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { priceStudy } from '../../../src/data/coverage202612/model.ts'
@@ -15,8 +15,10 @@ import { FIN_REPORT, finRows } from '../../../src/data/coverage202612/priorityFi
 import { FALLEN_REPORT, fallenRows } from '../../../src/data/coverage202612/priorityFallen.ts'
 import { COND_REPORT, condRows } from '../../../src/data/coverage202612/priorityCond.ts'
 import { LEAD_REPORT, leadRows } from '../../../src/data/coverage202612/priorityLead.ts'
+import { TOP_REPORT, topRows } from '../../../src/data/coverage202612/priorityTop.ts'
 
 const nameOf = {
+  'us:AAPL': '苹果（AAPL）', 'us:AMZN': '亚马逊（AMZN）', 'us:META': 'Meta（META）', 'us:TSLA': '特斯拉（TSLA）', 'us:BRK.B': '伯克希尔（BRK.B）', 'us:WMT': '沃尔玛（WMT）', 'us:LLY': '礼来（LLY）', 'us:JPM': '摩根大通（JPM）', 'us:V': '维萨（V）', 'us:MA': '万事达（MA）', 'us:JNJ': '强生（JNJ）', 'us:XOM': '埃克森美孚（XOM）', 'us:COST': '开市客（COST）', 'us:MU': '美光（MU）', 'us:ABBV': '艾伯维（ABBV）', 'us:AMD': 'AMD（AMD）', 'us:NFLX': '奈飞（NFLX）', 'us:CSCO': '思科（CSCO）',
   'us:CFG': '公民金融（CFG）', 'us:RF': '地区金融（RF）', 'us:PNC': 'PNC 金融（PNC）', 'us:TFC': '特鲁斯特银行（TFC）', 'us:PRU': '保德信金融（PRU）', 'us:SMCI': '超微电脑（SMCI）', 'us:APTV': '安波福（APTV）', 'us:LEN': '莱纳房屋（LEN）', 'us:NVR': 'NVR 房屋（NVR）', 'us:FIS': '富达信息（FIS）', 'ndx:ALNY': 'Alnylam 制药（ALNY）', 'adr:VALE': '淡水河谷（VALE）', 'adr:VIPS': '唯品会（VIPS）', 'adr:MNSO': '名创优品（MNSO）', 'adr:EDU': '新东方美股（EDU）', 'hk:09901': '新东方港股（09901）', 'adr:SE': 'Sea（SE）', 'adr:PAGS': 'PagSeguro（PAGS）', 'adr:STNE': 'StoneCo（STNE）',
   'hk:09961': '携程港股（09961）', 'adr:TCOM': '携程美股（TCOM）', 'hk:01024': '快手（01024）', 'hk:06618': '京东健康（06618）', 'hk:02331': '李宁（02331）', 'hk:02313': '申洲国际（02313）', 'hk:00914': '海螺水泥港股（00914）', 'cn:600585': '海螺水泥（600585）', 'hk:00836': '华润电力（00836）', 'hk:02057': '中通快递港股（02057）', 'adr:ZTO': '中通快递美股（ZTO）', 'hk:09626': '哔哩哔哩港股（09626）', 'adr:BILI': '哔哩哔哩美股（BILI）', 'adr:ASML': '阿斯麦（ASML）', 'adr:SAP': 'SAP（SAP）',
   'us:BKNG': '缤客（BKNG）', 'us:ZTS': '硕腾（ZTS）', 'us:BSX': '波士顿科学（BSX）', 'adr:NVO': '诺和诺德（NVO）', 'us:CVS': 'CVS 健康（CVS）', 'adr:NU': 'Nubank（NU）', 'us:KKR': 'KKR（KKR）', 'us:MS': '摩根士丹利（MS）', 'us:GS': '高盛（GS）',
@@ -144,5 +146,10 @@ write({
   out: LEAD_REPORT, rows: leadRows, title: '旧估价说「可以留意」的美股和外国公司十八家最新财报复核', h1: '旧估价说「可以留意」或「先查清楚」的美股和外国公司十八家，最新财报复核', unitName: '港股为港元，其余为美元', day: '2026 年 12 月 25 日',
   lead: '这十八家在公司库里看着便宜，是因为用的还是 10 月的旧估价。用最新财报重看以后，没有一家够便宜，都先不买。离得最近的是新东方，美股要跌到约 43.4 美元（现在 45.40），港股约 34 港元（现在 35.74），只差约 5%，要等 1 月的财报。FIS 差约 7%，安波福差约一成，都要先看欠的钱能不能还下来。四家银行和一家保险公司今年都涨多了，要跌两到三成；盖房子的两家还在往下走；超微电脑跌得多，但钱收不回来、案子没结。两家巴西公司市盈率只有四到六倍，低得有原因：放出去的贷款越来越多还不上。',
   basis: '财务数字来自美国证监会和港交所的公告原件，少数标明是媒体转述。三档由两边独立各算一遍。股价倍数用年底收盘价除以当年每股盈利推算。换算按 1 美元 = 6.70 元 = 7.84 港元 = 5.652 雷亚尔。',
+})
+write({
+  out: TOP_REPORT, rows: topRows, title: '市值最大的美国公司十八家最新财报复核', h1: '市值最大的美国公司十八家，最新财报复核', unitName: '美元', day: '2026 年 12 月 25 日',
+  lead: '大家最常看的十八家美国大公司，用最新财报重看以后，没有一家够便宜，都先不买。十八家里有十三家，现在的价钱比「一切正常」时算出来的还高。离得最近的是奈飞，要跌到约 60 美元（现在 64.75），只差约 7%，要等 1 月说 2027 年的目标。万事达差约一成半，礼来差约一成七。苹果、沃尔玛、开市客都是好公司，但一年只多赚几个点到一成，市盈率却有 38 到 48 倍。亚马逊看着 22 倍，是假便宜，四成利润来自手里股票涨价。美光 7 倍市盈率也不是便宜，是大家怕涨价的好日子到头。特斯拉的价钱九成押在还没有收入的无人车和机器人上。',
+  basis: '财务数字来自美国证监会网站上的公告原件，少数标明是媒体转述。三档由两边独立各算一遍。股价倍数用年底收盘价除以当年每股盈利推算；公司自己算的每股盈利和账面不一样的，各家都写明了口径。这些公司大多一起涨跌，买几家不等于分散。',
 })
 console.log('ok')

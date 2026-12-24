@@ -24,7 +24,7 @@ const fileResponse = (rel: string): Response => {
 }
 
 // 每日行情刷新会改现价与估值价位，「两套估值方向相反」这类场景会随之消失。
-// AAPL 的估值记录与行情报价固定为测试写定时（2026-11-20 刷新后）的数据，其余公司仍用真实数据。
+// GRMN（佳明，一家还留着旧研究的公司） 的估值记录与行情报价固定为测试写定时（2026-12-23 刷新后）的数据，其余公司仍用真实数据。
 const PINNED_FILE = 'src/pages/__fixtures__/company-valuations-us-pinned.json'
 type ValRecord = { code: string; asOf: string; value: object | null; comparison: { priceValue: number }; methods: object[] }
 const PINNED: ValRecord[] = JSON.parse(readFileSync(resolve(PINNED_FILE), 'utf8')).records
@@ -274,8 +274,8 @@ describe('深色块不把失效的数当结论', () => {
     expect(document.getElementById('cd-valuation-roles')!.closest('details')!.querySelector('summary')!.textContent).toMatch(/财报日期没读到，只作参考/)
   }, 20_000)
   it('综合估值没有兑现日：重点块改放研究三档，和一句话结论同一套；综合估值只留一句', async () => {
-    await renderAt('/research-notes/us/AAPL')
-    await h1('苹果')
+    await renderAt('/research-notes/us/GRMN')
+    await h1('佳明')
     await waitFor(() => expect(hero().querySelector('.cd-scenarios')?.getAttribute('data-source')).toBe('research'))
     expect(hero().querySelectorAll('.cd-scenarios__cell')).toHaveLength(3)
     const other = hero().querySelector('.cd-hero__other')!
@@ -405,12 +405,12 @@ describe('两套估值逐处标来源（财报日未知：维持原有行为）'
     expect(text('.cc-levels__caption')).toContain(`三情景：${label}`)
   }
 
-  it('AAPL（双模型，固定低档在现价之上）：头部偏离与刻度标综合估值；悲观/低档方向相反进信号分歧', async () => {
-    // 原研究悲观 $215；把固定样本的低档抬到现价 $342.6 之上，造出「现价低于低档、高于悲观」
+  it('GRMN（双模型，固定低档在现价之上）：头部偏离与刻度标综合估值；悲观/低档方向相反进信号分歧', async () => {
+    // 原研究悲观 $171；把固定样本的低档抬到现价 $281.4 之上，造出「现价低于低档、高于悲观」
     // 只有写明兑现日的估值才画现价位置
-    pinPatch = { AAPL: { low: 360, base: 420, high: 480, kind: 'future', date: '2027-12-31' } }
-    await renderAt('/research-notes/us/AAPL')
-    await h1('苹果')
+    pinPatch = { GRMN: { low: 290, base: 320, high: 360, kind: 'future', date: '2027-12-31' } }
+    await renderAt('/research-notes/us/GRMN')
+    await h1('佳明')
     await waitFor(() => expect(document.querySelector('.cc-levels__caption')).toBeTruthy())
     expect(text('.cd-premium')).toMatch(/现价低于基准情景价 \d+\.\d%（综合估值 · \d{4}-\d{2}-\d{2}）/)
     expect(text('.cd-scenarios__title')).toMatch(/综合估值/)
@@ -420,7 +420,7 @@ describe('两套估值逐处标来源（财报日未知：维持原有行为）'
     expectResearchLabels('2026-09-21')
     const conflicts = text('.sig-callout')
     expect(conflicts).toMatch(srcVal)
-    expect(conflicts).toMatch(/现价低于低档 \$360.*原研究情景 · 2026-09-21：悲观 \$215 距现价 −\d+\.\d%（现价高于悲观）/)
+    expect(conflicts).toMatch(/现价低于低档 \$290.*原研究情景 · 2026-09-21：悲观 \$171 距现价 −\d+\.\d%（现价高于悲观）/)
   }, 20_000)
 
   // 三档相同就是一套：研究日期写进名称，不再称「原研究」，也不提示两套并存
@@ -444,15 +444,15 @@ describe('两套估值逐处标来源（财报日未知：维持原有行为）'
     for (const old of ['原研究情景', '原研究三情景', '原研究日期', '两套各自保留', '综合估值 · 20', `原研究：${date}`]) expect(document.body.textContent).not.toContain(old)
   }, 20_000)
 
-  it('AAPL（双模型）：基准方向相反（+ 对 −）复用信号分歧，评级旁标原研究来源', async () => {
-    await renderAt('/research-notes/us/AAPL')
-    await h1('苹果')
+  it('GRMN（双模型）：基准方向相反（+ 对 −）复用信号分歧，评级旁标原研究来源', async () => {
+    await renderAt('/research-notes/us/GRMN')
+    await h1('佳明')
     await waitFor(() => expect(document.querySelector('.cc-levels__caption')).toBeTruthy())
-    expect(text('.cd-premium')).toMatch(/现价低于基准情景价 1\.8%（综合估值 · /)
+    expect(text('.cd-premium')).toMatch(/现价低于基准情景价 5\.6%（综合估值 · /)
     expectResearchLabels('2026-09-21')
     const conflicts = text('.sig-callout')
-    expect(conflicts).toContain('现价低于基准 $348.9 1.8%')
-    expect(conflicts).toContain('原研究情景 · 2026-09-21：基准 $317 距现价 −7.5%（现价高于基准）')
+    expect(conflicts).toContain('现价低于基准 $298.07 5.6%')
+    expect(conflicts).toContain('原研究情景 · 2026-09-21：基准 $276 距现价 −1.9%（现价高于基准）')
     // 追加分歧后，不再保留「没有发现分歧」的说明
     expect(screen.queryByText(/没有发现分歧/)).toBeNull()
   }, 20_000)
@@ -468,9 +468,9 @@ describe('两套估值逐处标来源（财报日未知：维持原有行为）'
   }, 20_000)
 
   it('单模型（没有综合估值记录）：头部即原研究，不出现双模型提示与分歧', async () => {
-    dropValuation = 'AAPL'
-    await renderAt('/research-notes/us/AAPL')
-    await h1('苹果')
+    dropValuation = 'GRMN'
+    await renderAt('/research-notes/us/GRMN')
+    await h1('佳明')
     expect(text('.cd-premium')).toContain('（原研究情景 · 2026-09-21）')
     expect(document.querySelector('.cd-scenarios__other')).toBeNull()
     expect(text('.sig-source')).toContain('原研究情景 · 2026-09-21')
@@ -506,11 +506,11 @@ describe('研究早于最近财报：照常显示，不计入方向', () => {
   }))
 
   it('过期：评级与三情景不参与并写明两个日期，不再制造分歧；对账不计权，图例标财报前', async () => {
-    // 固定日期：AAPL 原研究 2026-09-21，财报在其后
+    // 固定日期：GRMN 原研究 2026-09-21，财报在其后
     const reported = '2026-10-29'
-    reports = [{ market: 'us', code: 'AAPL', name: '苹果', date: reported }]
-    await renderAt('/research-notes/us/AAPL')
-    await h1('苹果')
+    reports = [{ market: 'us', code: 'GRMN', name: '佳明', date: reported }]
+    await renderAt('/research-notes/us/GRMN')
+    await h1('佳明')
     await waitFor(() => expect(document.querySelector('[data-freshness="stale"]')).toBeTruthy(), { timeout: 10_000 })
     await waitFor(() => expect(document.querySelector('.cc-levels__caption')).toBeTruthy())
     const why = new RegExp(`研究早于最近财报（财报日 ${reported} / 研究(定价)?日 \\d{4}-\\d{2}-\\d{2}），更新前仅供参考`)
