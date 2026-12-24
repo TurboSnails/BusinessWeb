@@ -10,7 +10,7 @@ import '../styles/combined-strategy.css'
 import '../styles/market-radar.css'
 
 export const COMBINED_STRATEGY_LEAD =
-  '本页的股票比例只用在规则③那部分钱上，个股和一直持有的标普不动。月末定档，月中只观察。'
+  '本页的股票比例只用在按月调整的那部分钱上，个股和一直持有的标普不动。月末定档，月中只观察。'
 
 export const COMBINED_STRATEGY_FOOTER =
   '规则先验设定并公开回测；验证期只作报告、不参与挑选。读数来自公开数据源。描述风险状态与仓位档位，不构成买卖建议。'

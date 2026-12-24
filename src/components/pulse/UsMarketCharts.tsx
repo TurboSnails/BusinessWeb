@@ -67,7 +67,7 @@ function CandlePlot({ rows, title, period, previousClose }: { rows: HistoryCandl
       <span>{periodLabel(row.date, period)}<small> 截至 {row.date}{isOngoing(row.date, period) ? ' · 进行中' : ''}</small></span>
       <span className="china-chart__ohlc">开 {number(row.open)}　高 {number(row.high)}　低 {number(row.low)}　收 <b className={tone}>{number(row.close)}</b>　<span title="本期收盘价相对上一期收盘价的变化；缺少上一期数据时显示 —" className={tone}>涨跌幅 {changeText(change)}</span></span>
     </div>
-    <svg className="china-chart__plot" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${title}K线图，单位点；红涨绿跌`} onPointerMove={onPointerMove}>
+    <svg className="china-chart__plot" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${title}K线图，单位点；绿涨红跌`} onPointerMove={onPointerMove}>
       <Axes min={min} max={max} digits={0} dates={rows.map(r => r.date)} x={x} selected={selected} w={W} />
       {rows.map((r, i) => <g key={r.date} className={r.close >= r.open ? 'china-chart__up' : 'china-chart__down'}>
         <title>{r.date} 开 {r.open} 高 {r.high} 低 {r.low} 收 {r.close} 涨跌幅 {changeText(changeAt(i))}</title>
@@ -162,7 +162,7 @@ export default function UsMarketCharts() {
     </div>
     <div className="us-market__panels">
       <div className="us-market__panel" role="group" aria-label={`${index.label} K 线`}>
-        <div className="china-chart__toolbar"><span className="us-market__panel-label">{index.label} · 点 · 红涨绿跌</span></div>
+        <div className="china-chart__toolbar"><span className="us-market__panel-label">{index.label} · 点 · 绿涨红跌</span></div>
         {status(`${index.label}行情`) ?? (visible.length > 0 && <CandlePlot key={plotKey} rows={visible} title={index.label} period={period}
           previousClose={candles[candles.length - visible.length - 1]?.close} />)}
       </div>

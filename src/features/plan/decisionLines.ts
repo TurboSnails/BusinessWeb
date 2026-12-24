@@ -24,4 +24,4 @@ export const NO_PRICE_STOP = '长线没有价格止损，只看经营条件；�
 export const TOO_EXPENSIVE = '太贵只停止加仓，季度并排比较时再决定，不自动卖'
 export const PREMIUM_RULE = `场内溢价超过 ${PREMIUM_LINE_PCT}% 先不买，并写一个复核日`
 export const COOLING_RULE = `所有个股新买入都等 ${COOLING_DAYS} 天`
-export const POSTURE_SCOPE = '只管规则③那 40%，不管个股'
+export const POSTURE_SCOPE = '只管按月调整的那 40%，不管个股'

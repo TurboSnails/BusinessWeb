@@ -211,9 +211,9 @@ describe('研究中页签', () => {
       expect(better, p.slot).toEqual([])
       expect(screen.getByTestId(`lab-pick-top-${p.slot}`).textContent).toContain(p.top!.name)
     }
-    expect(screen.getByTestId('lab-pick-mine-us').textContent).toContain('③')
+    expect(screen.getByTestId('lab-pick-mine-us').textContent).toContain('按月调整')
     expect(screen.getByTestId('lab-pick-mine-cn').textContent).toContain('④')
-    expect(screen.getByTestId('lab-pick-mine-us').textContent).toBe('最终方案：标普 500 一直持有 40%，规则③ 40%（股票比例由规则①定）')
+    expect(screen.getByTestId('lab-pick-mine-us').textContent).toBe('最终方案：标普 500 一直持有 40%，按月调整 40%（股票比例由规则①定）')
     expect(screen.getByTestId('lab-pick-mine-satellite').textContent).toContain('10%')
     expect(screen.getByTestId('lab-pick-mine-hk').textContent).toContain('没有配置')
     const us = screen.getByTestId('lab-pick-combo-us').textContent ?? ''

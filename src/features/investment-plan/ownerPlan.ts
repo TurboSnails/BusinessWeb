@@ -9,7 +9,7 @@ export const OWNER_PLAN_STARTED: boolean = false
 
 export const OWNER_PLAN: readonly PlanPart[] = [
   { id: 'us-hold', name: '标普 500，一直持有', pct: 40, how: '买指数基金，不择时。' },
-  { id: 'us-refill', name: '美股，按规则③', pct: 40, how: '规则①定股票比例，空出来的最多 15% 放管理期货；谷底回补生效时补满股票。', rule: 'rule-refill' },
+  { id: 'us-refill', name: '美股，按月调整', pct: 40, how: '规则①定股票比例，空出来的最多 15% 放管理期货；谷底回补生效时补满股票。', rule: 'rule-refill' },
   { id: 'cbond', name: '可转债双低', pct: 10, how: '每月最低 20 只；月末次日开始换，最多 3 天换完。', rule: 'rule-cbond' },
   { id: 'cn-lowvol', name: '红利低波 ETF（512890）', pct: 5, how: '一直持有。' },
   { id: 'cn-broad', name: 'A 股四只宽基，按规则④', pct: 5, how: '金叉买、死叉卖，空仓放货币基金。', rule: 'rule-broad' },
@@ -26,7 +26,7 @@ export const PLAN_WINDOWS: readonly PlanWindow[] = [
 
 export const planPass = ([dR, dD]: readonly [number, number]): boolean => dR > dD && dR >= -1
 
-/** 规则③那 40% 本月拆成什么：股票 / 管理期货 / 现金（占整笔钱的 %） */
+/** 按月调整的那 40% 本月拆成什么：股票 / 管理期货 / 现金（占整笔钱的 %） */
 export function refillSplit(w: { eq: number; mf: number; cash: number }): string {
   const share = OWNER_PLAN.find(p => p.id === 'us-refill')!.pct
   const fmt = (n: number): string => `${Number((n * share).toFixed(1))}%`

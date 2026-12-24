@@ -51,7 +51,7 @@ export function tacticalWatch(file: CompositeFile | null | undefined): TacticalW
   if (!next || next === final.tier) return null
   const share = formatSharePct(file.tiers.find(t => t.id === next)?.equityShare)
   const step = oneTierDown(final.tier) === next ? '降一档到' : '降到'
-  const target = `月底${step}${tierLabel(next)}${share ? `（规则③里股票 ${share}）` : ''}`
+  const target = `月底${step}${tierLabel(next)}${share ? `（按月调整的钱里股票放 ${share}）` : ''}`
   const month = Number(mtd.month.slice(5, 7))
   const monthText = month ? `${month} 月` : '本月'
 

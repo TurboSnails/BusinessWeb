@@ -60,7 +60,7 @@ describe('我的策略卡片', () => {
     const card = screen.getByRole('region', { name: '我的策略' })
     expect(await within(card).findByText(/偏进攻/)).toBeTruthy()
     expect(within(card).getByTestId('ip-rule-posture').textContent).toContain('11 月底正式定下的股票比例为 85%')
-    expect(within(card).getByTestId('ip-rule-posture').textContent).toContain('只管规则③那 40%，不管个股')
+    expect(within(card).getByTestId('ip-rule-posture').textContent).toContain('只管按月调整的那 40%，不管个股')
     expect((await within(card).findByTestId('ip-rule-cbond')).textContent).toContain('65.2%')
     expect(within(card).getByRole('link', { name: '可转债双低' }).getAttribute('href')).toBe('/invest/cbond-double-low-guide')
     expect((await within(card).findByText(/管理期货 15%/)).getAttribute('data-testid')).toBe('ip-rule-refill')

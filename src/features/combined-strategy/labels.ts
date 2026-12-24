@@ -1,4 +1,3 @@
-import { POSTURE_SCOPE } from '../plan/decisionLines'
 import type { Heat, MacroSide } from './types'
 import type { TierId } from '../macro-posture/composite/types'
 
@@ -99,8 +98,8 @@ export type ExecutablePosition = {
 
 export const SINGLE_RULE_NOTE = '这是只用这一条规则的历史；现在的资金分法遇到 2008 约跌 37%–40%。'
 
-/** 全站同一口径：这个比例只用在规则③那部分钱上 */
-export const SCOPE_NOTE = `${POSTURE_SCOPE}；一直持有的标普也不动。`
+/** 全站同一口径：这个比例只用在按月调整的那部分钱上 */
+export const SCOPE_NOTE = '个股和一直持有的标普都不动。'
 
 /**
  * 按 buildInstruction 三种情况组装可执行仓位文案（绝对值 + 乘式）。
@@ -136,7 +135,7 @@ export function resolveExecutable(opts: {
     return {
       kind: 'hold',
       text: visibleText(
-        `规则③那部分钱里，股票放约 ${implied}%（你的上限 ${cap}% × 当前档位 ${sharePct}），本月不用调。${SCOPE_NOTE}`,
+        `按月调整的那部分钱里，股票放约 ${implied}%（你的上限 ${cap}% × 当前档位 ${sharePct}），本月不用调。${SCOPE_NOTE}`,
       ),
       holdShare: n,
       holdShareLabel: '当前档位',
@@ -154,7 +153,7 @@ export function resolveExecutable(opts: {
     return {
       kind: 'adjust',
       text: visibleText(
-        `本月内把规则③那部分钱里的股票调到约 ${implied}%（上限 ${cap}% × 新档位 ${sharePct}），上月约 ${prevImplied}%。${SCOPE_NOTE}`,
+        `本月内把按月调整的那部分钱里的股票调到约 ${implied}%（上限 ${cap}% × 新档位 ${sharePct}），上月约 ${prevImplied}%。${SCOPE_NOTE}`,
       ),
       holdShare: n,
       holdShareLabel: '新档位',
@@ -172,7 +171,7 @@ export function resolveExecutable(opts: {
     return {
       kind: 'provisional',
       text: visibleText(
-        `规则③那部分钱里的股票先保持约 ${holdImplied}%（上限 ${cap}% × 官方档位 ${offPct}）；按目前数据，月底可能变为约 ${pending}%，等月底定档再调。${SCOPE_NOTE}`,
+        `按月调整的那部分钱里的股票先保持约 ${holdImplied}%（上限 ${cap}% × 官方档位 ${offPct}）；按目前数据，月底可能变为约 ${pending}%，等月底定档再调。${SCOPE_NOTE}`,
       ),
       holdShare: k,
       holdShareLabel: '官方档位',

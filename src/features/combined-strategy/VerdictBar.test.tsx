@@ -97,7 +97,7 @@ describe('VerdictBar', () => {
     localStorage.removeItem('mp-equity-cap')
     wrap(<VerdictBar fetcher={okFetcher()} today="2026-11-25" />)
     const toggle = await screen.findByTestId('verdict-bar-toggle')
-    expect(toggle.textContent).toMatch(/^综合策略：\S+ · 规则③里股票约 \d+%/)
+    expect(toggle.textContent).toMatch(/^综合策略：\S+ · 按月调整的钱里股票约 \d+%/)
     expect(toggle.textContent).not.toContain('定档未更新')
     expect(toggle.getAttribute('aria-expanded')).toBe('false')
     const full = document.getElementById(toggle.getAttribute('aria-controls')!)!

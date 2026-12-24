@@ -27,7 +27,7 @@ export default function ChangePanel({
       <p className="cs-lead" data-testid="cs-change-position">
         {outdated ? '上次读数为' : current.official?.tier !== current.macroTier ? '月中预估为' : '现在是'}{tierLabel(current.macroTier)}{share ? `，股票占 ${share}` : ''}
         {cell ? `，九种状态里的「${visibleText(cell.name)}」` : ''}。
-        这只是规则③那部分钱里的比例。每月月末看一次，档位变了，下个月内调到位。
+        这只是按月调整的那部分钱里的比例。每月月末看一次，档位变了，下个月内调到位。
         {' '}<a href="#cs-position">完整的位置读数</a>
       </p>
 

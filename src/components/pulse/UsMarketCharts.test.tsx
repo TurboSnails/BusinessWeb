@@ -40,7 +40,7 @@ it('默认标普 500 日线；可切换指数、周期与成交口径', async ()
   const f = stubFetch()
   render(<UsMarketCharts />)
   const card = screen.getByRole('region', { name: '美股指数 K 线与成交' })
-  await within(card).findByRole('img', { name: '标普 500K线图，单位点；红涨绿跌' })
+  await within(card).findByRole('img', { name: '标普 500K线图，单位点；绿涨红跌' })
   const query = new URL(f.mock.calls.find(([u]) => String(u).includes('grid-market'))![0], 'http://localhost').searchParams
   expect([query.get('kind'), query.get('symbol')]).toEqual(['candles', 'us^GSPC'])
   // 最后一根：开 6090 收 6095，相对上一根 6085 涨 0.16%
@@ -53,7 +53,7 @@ it('默认标普 500 日线；可切换指数、周期与成交口径', async ()
   expect(within(card).getByText(/指数成交量是该指数成分股的合计成交量/)).toBeTruthy()
 
   fireEvent.click(within(card).getByRole('button', { name: '纳斯达克综合' }))
-  await within(card).findByRole('img', { name: '纳斯达克综合K线图，单位点；红涨绿跌' })
+  await within(card).findByRole('img', { name: '纳斯达克综合K线图，单位点；绿涨红跌' })
   expect(within(card).getByRole('button', { name: '纳斯达克综合' }).getAttribute('aria-pressed')).toBe('true')
   expect(within(volume).getByText('80.00 亿股', { selector: 'strong' })).toBeTruthy()
   expect(within(card).getByText(/纳斯达克综合（\^IXIC）/)).toBeTruthy()
@@ -95,7 +95,7 @@ it('指数接口失败时显示错误与重试，重试成功后出图；Cboe �
   expect(within(card).getByRole('img', { name: '全美股票成交量柱状图，单位亿股' })).toBeTruthy()
   fail = false
   fireEvent.click(within(card).getByRole('button', { name: '重试' }))
-  await within(card).findByRole('img', { name: '标普 500K线图，单位点；红涨绿跌' })
+  await within(card).findByRole('img', { name: '标普 500K线图，单位点；绿涨红跌' })
   expect(within(card).queryByRole('alert')).toBeNull()
 })
 

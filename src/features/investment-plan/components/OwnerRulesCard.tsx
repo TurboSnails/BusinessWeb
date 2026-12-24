@@ -154,7 +154,7 @@ export function monthTodo(input: {
     ? { ...RULES.posture, reading: unconfirmed ? '正式档位待确认' : '读取中', mine: POSTURE_SCOPE, todo: unconfirmed ? '等正式定档再看' : '等档位读出来再看' }
     : {
       ...RULES.posture, reading: `${tierLabel ?? ''}：股票 ${suggested}%`, mine: POSTURE_SCOPE,
-      todo: `规则③那 40% 里股票放 ${suggested}%，个股不跟着动`,
+      todo: `按月调整的那 40% 里，股票放 ${suggested}%，个股不跟着动`,
     })
   rows.push({ ...RULES.cbond, reading: '每月最便宜的 20 只', mine: '还没建仓', todo: '想开始就占策略资金的 10%；月末次日开始换仓，最多 3 天换完' })
   const mf = refill?.next?.R2.mf ?? null
@@ -279,13 +279,13 @@ export function useRuleReadings(fetcher?: typeof fetch) {
   const postureWarning = [outlook?.status === 'change' && (outlook.direction === 'down' ? '月底可能降档' : '月底可能升档'), confidenceText].filter(Boolean).join(' · ') || undefined
   const postureNote = [monthEnd, missing && missing + '缺失', POSTURE_SCOPE].filter(Boolean).join(' · ')
   if (official) signals.push(withQuality({
-    ...RULES.posture, date:official.month + ' 月底定档', value:official.percent + '%', label:'规则③里的股票比例',
+    ...RULES.posture, date:official.month + ' 月底定档', value:official.percent + '%', label:'按月调整的钱里，股票占',
     state:official.label, tone:official.id === 'defense' ? 'risk' :
       official.id === 'lean-defense' ? 'watch' : official.id === 'neutral' ? 'info' : official.id === 'lean-offense' ? 'mild' : 'support',
     warning:postureWarning, note:postureNote,
   }, ready ? quality(ready) : ''))
   else if (strategy === undefined) signals.push(unavailable(RULES.posture, true))
-  else signals.push({ ...RULES.posture, date:'', tone:'muted', state:'待确认', value:'待确认', label:'规则③里的股票比例',
+  else signals.push({ ...RULES.posture, date:'', tone:'muted', state:'待确认', value:'待确认', label:'按月调整的钱里，股票占',
     note:'本月的正式档位还没确认，先不按任何比例调。' })
   if (premium && isCalendarDate(premium.date) && premium.medPremium != null && Number.isFinite(premium.medPremium)
     && premium.pctPremium != null && Number.isFinite(premium.pctPremium)) {
@@ -361,7 +361,7 @@ export function OwnerRulesTodo({ readings }: { readings: Readings }) {
         </li>
       })}
     </ol>
-    <p className="ip-muted">模拟本金 {usd0(OWNER_CAPITAL_USD)}。模拟目标按建仓时的总本金计算；规则①的比例只用在规则③那 40% 上，不用来对比模拟持仓。</p>
+    <p className="ip-muted">模拟本金 {usd0(OWNER_CAPITAL_USD)}。模拟目标按建仓时的总本金计算；规则①的比例只用在按月调整的那 40% 上，不用来对比模拟持仓。</p>
   </section>
 }
 
@@ -409,12 +409,12 @@ export function RuleDetails({ title, readings }: { title: string; readings: Read
         {outlook.status === 'change' && <strong>{monthEndHeadline(outlook)}。</strong>}{monthEndText(outlook)}{MID_MONTH_NOTE}
       </p>}
       {official && <p data-testid="ip-rule-posture">
-        {monthText(official.month)}底正式定下的股票比例为 <strong>{suggested}%</strong>，{POSTURE_SCOPE}。换档时只调规则③里的标普、管理期货和现金，个股不跟着卖。
+        {monthText(official.month)}底正式定下的股票比例为 <strong>{suggested}%</strong>，{POSTURE_SCOPE}。换档时只调这 40% 里的标普、管理期货和现金，个股不跟着卖。
       </p>}
       {ready?.current.confidence?.level === 'low' && <p className="rules-caution">给股票比例打分的宏观指标把握偏低。这说的是打分准不准，不是月底换不换档，需核对预警与数据来源。</p>}
       {ready?.failedSources?.length ? <p className="rules-caution">缺失来源：{ready.failedSources.join('、')}</p> : null}
       {ready?.current.confidence?.notes?.map(note => <p key={note} className="rules-caution">{note.replace(/置信度/g, '宏观打分的把握')}</p>)}
-      <p>用<Link to="/invest/macro-posture">宏观攻守 v2.2</Link>定规则③里放多少股票，选股单独判断。{crypto > 0 && '比特币另计。'}</p>
+      <p>用<Link to="/invest/macro-posture">宏观攻守 v2.2</Link>定这 40% 里放多少股票，选股单独判断。{crypto > 0 && '比特币另计。'}</p>
       <details><summary>回测与局限</summary><p><strong>{SINGLE_RULE_NOTE}</strong></p><p>1973 年以来按日净值，规则年化 10.1%、最大回撤 −33%（2020 年），一直满仓 11.0%、−55%（2008 年）。2008 年那次规则约跌 21%。每年少赚约 0.9 个百分点，刚好压在「最多少 1 个百分点」的线上，所以新分法里不单独用它，只用来定③的股票比例。</p></details>
     </>,
     'rule-cbond': <>

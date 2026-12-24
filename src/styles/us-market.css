@@ -2,5 +2,8 @@
 .us-market { margin-bottom: var(--space-5); }
 .us-market__panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
 .us-market__panel { min-width: 0; }
+/* 美股绿涨红跌，和同页热力图一致 */
+.us-market .china-chart__up { color: var(--system-green-ink); }
+.us-market .china-chart__down { color: var(--system-red-ink); }
 .us-market__panel-label { font-size: .75rem; color: var(--text-secondary); }
 @media (max-width: 960px) { .us-market__panels { grid-template-columns: minmax(0, 1fr); } }

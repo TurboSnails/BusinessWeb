@@ -32,7 +32,7 @@ describe('月底换档提示', () => {
     expect(out.condition).toContain('平均要再涨约 5.7% 才能避免')
     expect(out.condition).toContain('剩余 7 个交易日标普均价低于 7,768 点')
     expect(out.line).toEqual({ close: 7349.2, threshold: 7767.5, remaining: 7 })
-    expect(tacticalWatch(f)!.text).toContain('中性（规则③里股票 70%）')
+    expect(tacticalWatch(f)!.text).toContain('中性（按月调整的钱里股票放 70%）')
   })
 
   it('措辞：离触发线不到 5%、剩余天数多、或还牵涉宏观改档时，只说「可能」', () => {

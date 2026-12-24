@@ -16,7 +16,7 @@ describe('resolveExecutable', () => {
       official: { tier: 'lean-offense', previousTier: 'lean-offense' },
     })
     expect(r.kind).toBe('hold')
-    expect(r.text).toBe('规则③那部分钱里，股票放约 68%（你的上限 80% × 当前档位 85%），本月不用调。' + SCOPE_NOTE)
+    expect(r.text).toBe('按月调整的那部分钱里，股票放约 68%（你的上限 80% × 当前档位 85%），本月不用调。' + SCOPE_NOTE)
     expect(r.holdShare).toBe(0.85)
     expect(r.pendingImplied).toBeNull()
   })
@@ -30,7 +30,7 @@ describe('resolveExecutable', () => {
       cap: 80,
     })
     expect(r.kind).toBe('adjust')
-    expect(r.text).toBe('本月内把规则③那部分钱里的股票调到约 68%（上限 80% × 新档位 85%），上月约 56%。' + SCOPE_NOTE)
+    expect(r.text).toBe('本月内把按月调整的那部分钱里的股票调到约 68%（上限 80% × 新档位 85%），上月约 56%。' + SCOPE_NOTE)
     expect(r.holdShare).toBe(0.85)
     expect(r.holdShareLabel).toBe('新档位')
   })
@@ -45,7 +45,7 @@ describe('resolveExecutable', () => {
     })
     expect(r.kind).toBe('provisional')
     expect(r.text).toBe(
-      '规则③那部分钱里的股票先保持约 56%（上限 80% × 官方档位 70%）；按目前数据，月底可能变为约 68%，等月底定档再调。' + SCOPE_NOTE,
+      '按月调整的那部分钱里的股票先保持约 56%（上限 80% × 官方档位 70%）；按目前数据，月底可能变为约 68%，等月底定档再调。' + SCOPE_NOTE,
     )
     expect(r.holdShare).toBe(0.7)
     expect(r.holdShareLabel).toBe('官方档位')

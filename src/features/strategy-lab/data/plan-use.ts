@@ -11,8 +11,8 @@ const pct = (id: string): string => {
 }
 
 const USE: Record<string, PlanUse> = {
-  l078: { inPlan: true, text: `规则③，占 ${pct('us-refill')}；另有 ${pct('us-hold')} 一直持有标普 500。` },
-  v22: { inPlan: true, text: '只用来定规则③的股票比例，不单独下单。' },
+  l078: { inPlan: true, text: `按月调整的部分，占 ${pct('us-refill')}；另有 ${pct('us-hold')} 一直持有标普 500。` },
+  v22: { inPlan: true, text: '只用来定按月调整那部分的股票比例，不单独下单。' },
   l093: { inPlan: true, text: `规则②，占 ${pct('cbond')}。` },
   l152: { inPlan: true, text: `拆成两块：红利低波 ETF 一直持有 ${pct('cn-lowvol')}，规则④ ${pct('cn-broad')}，每年恢复一次比例。` },
   l004: { inPlan: true, text: `规则④，占 ${pct('cn-broad')}。` },
@@ -30,7 +30,7 @@ export function planUseText(rankId: string): string {
 
 /** 总览「各市场历史回测排名第一」每一部分现在用什么 */
 export const PLAN_BY_SLOT = {
-  us: `标普 500 一直持有 ${pct('us-hold')}，规则③ ${pct('us-refill')}（股票比例由规则①定）`,
+  us: `标普 500 一直持有 ${pct('us-hold')}，按月调整 ${pct('us-refill')}（股票比例由规则①定）`,
   cn: `红利低波 ETF 一直持有 ${pct('cn-lowvol')}，规则④ ${pct('cn-broad')}`,
   hk: '没有配置',
   satellite: `规则②可转债双低 ${pct('cbond')}`,

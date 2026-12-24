@@ -46,7 +46,7 @@ export default function CapCalculator({
 
   return (
     <div className="cs-cap mp-equity-cap" data-testid="mp-equity-cap">
-      <p className="cs-cap__kicker">{outdated ? '历史档位换算' : '规则③里的股票比例'}</p>
+      <p className="cs-cap__kicker">{outdated ? '历史档位换算' : '按月调整的钱里，股票占'}</p>
       <p className="cs-cap__value" data-testid="mp-equity-cap-implied" aria-live="polite">
         {implied == null ? (
           <span className="cs-cap__na">暂不换算</span>
@@ -59,7 +59,7 @@ export default function CapCalculator({
         )}
       </p>
       {implied != null && <div className="cs-allocation">
-        <meter min={0} max={100} value={implied} aria-label="规则③里的股票比例" />
+        <meter min={0} max={100} value={implied} aria-label="按月调整的钱里，股票占" />
         <span>股票 {implied}%</span><span>管理期货或现金 {100 - implied}%</span>
       </div>}
       {!outdated && position.pendingImplied != null ? (
@@ -98,7 +98,7 @@ export default function CapCalculator({
         </p>
       )}
       <p id={hintId} className="cs-cap__def">
-        按规则③那部分钱换算，不是你全部的美股。上限保存在当前浏览器，与宏观攻守页共用。
+        只算按月调整的那部分钱，不是你全部的美股。上限保存在当前浏览器，与宏观攻守页共用。
       </p>
       <details className="cs-cap__why">
         <summary data-testid="mp-equity-cap-recommend">
@@ -108,7 +108,7 @@ export default function CapCalculator({
         </summary>
         <p>
           建议{RECOMMENDED_CAP_TEXT}。{capWhyText()}
-          这里的回撤已经算上了规则在大熊市及时降仓，规则失效时会更深。自己设过上限的，按你自己的值换算。这里只管规则③那部分钱，三地股票合计的读数见「我的计划」。
+          这里的回撤已经算上了规则在大熊市及时降仓，规则失效时会更深。自己设过上限的，按你自己的值换算。这里只管按月调整的那部分钱，三地股票合计的读数见「我的计划」。
           {' '}<Link to="/invest/strategy/spec">依据</Link>
         </p>
         <CapComparisonTable />

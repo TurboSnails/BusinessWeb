@@ -39,7 +39,7 @@ export function OwnerPlanCard({ readings }: { readings: Pick<ReturnType<typeof u
       </TableWrap>
       <p className="rules-limit">再来一次 2008 年，这套分法约跌 37%–40%；2020 年那种急跌约跌 27%，几乎挡不住。最近十年每年比只买标普少约 2.5 个百分点。</p>
       <details className="rules-plan-more">
-        <summary>历史结果、为什么规则③只用一半、没算进去的费用</summary>
+        <summary>历史结果、为什么按月调整的只用一半、没算进去的费用</summary>
         <TableWrap label="方案历史结果">
           <table className="ip-table ip-stack-table ip-compact-cards" data-testid="ip-owner-plan-history">
             <thead><tr><th scope="col">起点</th><th scope="col" className="ip-num">方案</th><th scope="col" className="ip-num">同市场一直持有</th><th scope="col" className="ip-num">差（扣真实成本）</th><th scope="col" className="ip-num">A 股、转债没有超额时</th></tr></thead>

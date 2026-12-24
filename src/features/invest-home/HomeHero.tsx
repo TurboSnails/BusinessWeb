@@ -1,7 +1,7 @@
 // 投资首页首屏：左边今天最重要的一件事，右边作者模拟持仓；其余事项折叠在下面一行。取舍全部来自 dailyHero。
 import { Link } from 'react-router-dom'
 import { ChevronRight, ClipboardCheck } from 'lucide-react'
-import { OWNER_LINES, OWNER_SLOTS } from '../investment-plan/ownerPortfolio'
+import { OWNER_LINES } from '../investment-plan/ownerPortfolio'
 import { pct, usd } from '../investment-plan/components/profitFormat'
 import type { Profit } from '../investment-plan/ownerProfit'
 import { riskUrl } from '../portfolio-risk/healthModel'
@@ -36,7 +36,7 @@ export function HoldingsSummary({ book, value }: { book: OwnerBook; value: numbe
       : <p className="rf-hero__big rf-hero__big--mid">{whole}<small>.{cents}</small></p>}
     <dl className="hh-metrics">
       {ready && <><Change label="当日" profit={book.daily}/><Change label="累计" profit={book.cumulative}/></>}
-      <div className="rf-metric"><dt className="rf-sub">仓位</dt><dd><b>{OWNER_SLOTS.length} 仓 · {OWNER_LINES.length} 只</b></dd></div>
+      <div className="rf-metric"><dt className="rf-sub">持有</dt><dd><b>{OWNER_LINES.length} 只</b></dd></div>
     </dl>
     {ready && !!book.days && book.days < 250 && <p className="rf-sub">只记了 {book.days} 个交易日，看不出好坏。</p>}
     <Link className="rf-link" to="/invest/my-plan">查看持仓<ChevronRight size={15} aria-hidden="true"/></Link>

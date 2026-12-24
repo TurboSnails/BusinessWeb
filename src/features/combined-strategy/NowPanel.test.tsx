@@ -23,7 +23,7 @@ describe('NowPanel', () => {
     expect(title).toContain('当前档位 85%')
     expect(title).toContain('本月不用调')
     expect(screen.getByTestId('mp-equity-cap-recommend').textContent).toBe('上限为什么建议 100%（不设上限）')
-    expect(screen.getByTestId('cs-now-scope').textContent).toContain('这是规则③那部分钱里的股票比例')
+    expect(screen.getByTestId('cs-now-scope').textContent).toContain('这是按月调整的那部分钱里的股票比例')
     expect(within(screen.getByTestId('cs-now-scope')).getByRole('link', { name: '风险预算阶段' }).getAttribute('href')).toBe('/monitor?tab=method')
     expect(screen.getByTestId('cs-steps').textContent).toContain('10 月底定档为偏进攻')
     expect(screen.getByTestId('cs-step-仓位').querySelector('strong')?.textContent).toBe('仓位')
@@ -38,7 +38,7 @@ describe('NowPanel', () => {
   it('偏热时显示纪律与损失预期，不偏热时不显示', () => {
     wrap(<NowPanel data={combinedStrategyFixture()} />)
     const box = screen.getByTestId('cs-discipline')
-    expect(box.textContent).toContain('规则③那部分钱大约跌 17%')
+    expect(box.textContent).toContain('按月调整的那部分钱大约跌 17%')
     expect(box.textContent).toContain('不融资')
     expect(within(box).getByRole('link', { name: '说明书第十章' }).getAttribute('href')).toBe('/invest/strategy/spec')
     cleanup()

@@ -116,7 +116,7 @@ export default function NowPanel({
           <summary><ClipboardList size={17} aria-hidden="true"/>本月执行清单与纪律</summary>
           <div className="cs-fold-body">
             <p className="cs-now__scope" data-testid="cs-now-scope">
-              这是规则③那部分钱里的股票比例，{SCOPE_NOTE}主动额度和备用金另按
+              这是按月调整的那部分钱里的股票比例，{SCOPE_NOTE}主动额度和备用金另按
               <Link to="/monitor?tab=method">风险预算阶段</Link>
               执行。
             </p>
@@ -139,7 +139,7 @@ export default function NowPanel({
               <details className="cs-discipline" data-testid="cs-discipline">
                 <summary>
                   <strong className="cs-discipline__label">偏热时的纪律</strong>
-                  标普跌 20% 时，按建议的不设上限（100%），规则③那部分钱大约跌 17%（自设上限 70% 约 12%）。规则不会提前躲开。
+                  标普跌 20% 时，按建议的不设上限（100%），按月调整的那部分钱大约跌 17%（自设上限 70% 约 12%）。规则不会提前躲开。
                 </summary>
                 <ul className="cs-discipline__list">
                   <li>不融资，不用杠杆 ETF。</li>
@@ -160,7 +160,7 @@ export default function NowPanel({
           <div className="cs-fold-body">
             <ol className="cs-now__plan" data-testid="cs-now-plan">
               <li data-testid="cs-now-plan-us">
-                <strong>美股（规则③那部分钱）：</strong>按宏观攻守定档，月内读数为{tierLabel(tier)}{share ? `，股票占 ${share}` : ''}。作者不另设上限，月底定档后下个月调到位。
+                <strong>美股（按月调整的那部分钱）：</strong>按宏观攻守定档，月内读数为{tierLabel(tier)}{share ? `，股票占 ${share}` : ''}。作者不另设上限，月底定档后下个月调到位。
               </li>
               <li data-testid="cs-now-plan-hk">
                 <strong>港股：</strong>用高股息指数 ETF 代替恒指。{hk.window[0].slice(0, 4)} 年以来年化多 {hk.dR.toFixed(1)} 个百分点、最大回撤浅 {Math.abs(hk.dD).toFixed(1)}；{worst2008Text(hk)}。

@@ -12,11 +12,11 @@ afterEach(() => { cleanup(); vi.useRealTimers() })
 const READING = { m: '2026-11', P: 0, D: 0, F: 0, T: 0, S: 0, next: { t: '2026-12', refill: 0, R2: { eq: 0.85, mf: 0.15, cash: 0 } } } as const
 
 describe('我的策略页', () => {
-  it('这个月要做什么：①只管规则③那 40%，管理期货给出金额，转债写还没建仓', () => {
+  it('这个月要做什么：①只管按月调整的那 40%，管理期货给出金额，转债写还没建仓', () => {
     const rows = monthTodo({ suggested: 85, tierLabel: '偏进攻', refill: READING, capital: 100000, cashUsd: 1000 })
     expect(rows.map(r => r.rule)).toEqual(['① 美股股票比例', '② 可转债双低', '③ 管理期货 / 谷底回补', '④ A 股 ETF 择时'])
     expect(rows[3]).toMatchObject({ reading: '读取中', mine: '还没建仓' })
-    expect(rows[0]).toMatchObject({ reading: '偏进攻：股票 85%', mine: '只管规则③那 40%，不管个股', todo: '规则③那 40% 里股票放 85%，个股不跟着动' })
+    expect(rows[0]).toMatchObject({ reading: '偏进攻：股票 85%', mine: '只管按月调整的那 40%，不管个股', todo: '按月调整的那 40% 里，股票放 85%，个股不跟着动' })
     expect(rows[1].mine).toBe('还没建仓')
     expect(rows[2]).toMatchObject({ reading: '管理期货 15%，回补没触发', mine: '管理期货 0%，现金约 1%' })
     expect(rows[2].todo).toContain('买管理期货约 $15,000：DBMF、KMLM 各一半')
@@ -41,7 +41,7 @@ describe('我的策略页', () => {
   })
 
   it('档位降下来时只调规则③，不叫人卖个股；回补生效时写补满；读数没到写读取中', () => {
-    expect(monthTodo({ suggested: 70, tierLabel: '中性', refill: null })[0].todo).toBe('规则③那 40% 里股票放 70%，个股不跟着动')
+    expect(monthTodo({ suggested: 70, tierLabel: '中性', refill: null })[0].todo).toBe('按月调整的那 40% 里，股票放 70%，个股不跟着动')
     expect(monthTodo({ suggested: null, tierLabel: null, refill: null })[0].reading).toBe('读取中')
     const refill = monthTodo({ suggested: 100, tierLabel: '进攻', refill: { ...READING, next: { t: '2027-03', refill: 1, R2: { eq: 1, mf: 0, cash: 0 } } } })[2]
     expect(refill).toMatchObject({ reading: '谷底回补生效：股票补满 100%', todo: '股票补到 100%（不借钱）' })
@@ -59,7 +59,7 @@ describe('我的策略页', () => {
     expect(screen.getByRole('link', { name: '我的持仓' }).getAttribute('href')).toBe('/invest/my-plan')
   })
 
-  it('这笔钱怎么分：40 / 40 / 10 / 5 / 5 合计 100%；规则③那 40% 按本月读数拆开；最坏情况和没算的费用写明', () => {
+  it('这笔钱怎么分：40 / 40 / 10 / 5 / 5 合计 100%；按月调整的那 40% 按本月读数拆开；最坏情况和没算的费用写明', () => {
     expect(OWNER_PLAN.map(p => p.pct)).toEqual([40, 40, 10, 5, 5])
     expect(OWNER_PLAN.reduce((sum, p) => sum + p.pct, 0)).toBe(100)
     expect(refillSplit(READING.next.R2)).toBe('标普 500 34%、DBMF、KMLM 各 3%')
@@ -73,7 +73,7 @@ describe('我的策略页', () => {
     expect(plan.getByText(/约跌 37%–40%/)).toBeTruthy()
     expect(plan.getByText(/三个主候选都没过/)).toBeTruthy()
     expect(plan.getByText(/还没有按它下单/)).toBeTruthy()
-    expect(plan.getByRole('link', { name: '美股，按规则③' }).getAttribute('href')).toBe('/#rule-refill')
+    expect(plan.getByRole('link', { name: '美股，按月调整' }).getAttribute('href')).toBe('/#rule-refill')
   })
 
   it('②③④标明仅观察、未建仓，页首说明还没有按这些规则买过', () => {

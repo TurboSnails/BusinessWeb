@@ -44,7 +44,7 @@ export function OwnerPlanDomestic({ readings, fetcher }: { readings: Pick<Return
     { id: 'lowvol', when: '开始那天', what: '红利低波 ETF（512890）', amount: yuan(a.lowvol), note: '一次买完，一直持有。' },
     { id: 'cbond', when: '开始那天起，3 天内', what: `可转债双低 ${CBOND_COUNT} 只`, amount: bondsShort ? `先不买，${yuan(a.cbond)}放货币基金` : `每只约 ${yuan(a.cbondEach)}，共 ${yuan(a.cbond)}`, note: bondsShort ? `每只只能分到 ${yuan(a.cbondEach)}，不够买 1 手（约 ${yuan(CBOND_LOT)}）。总共约 ${wan(CBOND_LOT * CBOND_COUNT * 10)}以上才凑得齐 ${CBOND_COUNT} 只。` : '用上个月最后一个交易日的名单；1 手 10 张，取最接近的整手。之后每月换一次。' },
     { id: 'hold', when: `标普 ETF 溢价降到 ${line} 以内`, what: '标普 500 ETF，一直持有的部分', amount: yuan(a.hold), note: '从货币基金转出，买当天溢价最低的一只。' },
-    { id: 'refill', when: '同一天', what: '标普 500 ETF，规则③的部分', amount: next ? yuan(a.refillStock) : gap ? '等新配置' : '等本月读数', note: next ? `按 ${month}的股票比例 ${Math.round(next.R2.eq * 100)}%；买的时候用当月比例。余下 ${wan(a.refillCash)}留在货币基金。` : gap ? `${gap}：股票 ${Math.round(readings.refill!.next!.R2.eq * 100)}%。不按它算金额。` : '按当月股票比例，见下表。' },
+    { id: 'refill', when: '同一天', what: '标普 500 ETF，按月调整的部分', amount: next ? yuan(a.refillStock) : gap ? '等新配置' : '等本月读数', note: next ? `按 ${month}的股票比例 ${Math.round(next.R2.eq * 100)}%；买的时候用当月比例。余下 ${wan(a.refillCash)}留在货币基金。` : gap ? `${gap}：股票 ${Math.round(readings.refill!.next!.R2.eq * 100)}%。不按它算金额。` : '按当月股票比例，见下表。' },
     ...BROAD_ETFS.map(e => ({ id: e.code, when: '牛市里出现金叉，下一个交易日', what: `${e.name} ETF（${e.code}）`, amount: yuan(a.broadEach), note: '从货币基金转出；死叉就卖，钱转回去。' })),
   ]
   return (
@@ -77,16 +77,16 @@ export function OwnerPlanDomestic({ readings, fetcher }: { readings: Pick<Return
         <summary>股票比例变了改多少、为什么等到 {line}、管理期货怎么办</summary>
         <TableWrap label="各档位境内金额">
           <table className="ip-table ip-stack-table ip-compact-cards" data-testid="ip-owner-plan-domestic-tiers">
-            <thead><tr><th scope="col">规则③股票比例</th><th scope="col" className="ip-num">标普合计</th><th scope="col" className="ip-num">规则③留在货币基金</th></tr></thead>
+            <thead><tr><th scope="col">股票比例</th><th scope="col" className="ip-num">标普合计</th><th scope="col" className="ip-num">留在货币基金</th></tr></thead>
             <tbody>{DOMESTIC_TIERS.map(t => {
               const x = domesticAmounts(t / 100, capital)
-              return <tr key={t}><th scope="row">{t}%{t === 100 ? '（或谷底回补生效）' : ''}</th><td className="ip-num" data-label="标普合计">{wan(x.spTotal)}</td><td className="ip-num" data-label="规则③留在货币基金">{wan(x.refillCash)}</td></tr>
+              return <tr key={t}><th scope="row">{t}%{t === 100 ? '（或谷底回补生效）' : ''}</th><td className="ip-num" data-label="标普合计">{wan(x.spTotal)}</td><td className="ip-num" data-label="留在货币基金">{wan(x.refillCash)}</td></tr>
             })}</tbody>
           </table>
         </TableWrap>
         <p>2014 年以来每月定投标普 ETF，溢价超过 {line} 就暂停、降回来再补买，和照常买几乎打平，最长等过 6 个月。一次性买入差别更大：溢价超过 8% 时买，之后 12 个月平均因溢价回落少赚 9.5%，但只有 5 次。这一轮从 2026 年 7 月起一直偏高，可能等得更久。</p>
         <p>场外标普 500 基金替代不了：2026-12-22 只有摩根标普 500A（017641）能买，每天限 1 元，其余都暂停申购。</p>
-        <p>境内买不到 DBMF 和 KMLM，规则③里放管理期货的钱改放货币基金，慢熊里会比原方案多跌一些。</p>
+        <p>境内买不到 DBMF 和 KMLM，原来放管理期货的钱改放货币基金，慢熊里会比原方案多跌一些。</p>
         <p>金额没有扣佣金，也没有按 100 份整数倍取整。</p>
       </details>
     </section>
