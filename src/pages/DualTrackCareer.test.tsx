@@ -1,5 +1,5 @@
 import React from 'react'
-import { render, screen, within } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
 import DualTrackCareer from './DualTrackCareer'
@@ -50,4 +50,16 @@ describe('自由之路 · 回国后的双线发展', () => {
     render(<MemoryRouter><LifeLab /></MemoryRouter>)
     expect(screen.getByRole('link', { name: /12 个月路线/ }).getAttribute('href')).toBe('/life/dual-track')
   })
+})
+
+it('第一屏先说结论，章节默认收起、能点开', () => {
+  cleanup()
+  const { container } = render(<MemoryRouter><DualTrackCareer /></MemoryRouter>)
+  expect(container.querySelector('[data-testid="dt-card"]')?.textContent).toContain('还没开始')
+  const folds = [...container.querySelectorAll<HTMLDetailsElement>('details.pf-fold')]
+  expect(folds.length).toBeGreaterThan(5)
+  expect(folds.filter(f => f.open)).toHaveLength(0)
+  const fold = container.querySelector<HTMLDetailsElement>('#dt-strategy > details')!
+  fireEvent.click(fold.querySelector('summary')!)
+  expect(fold.open).toBe(true)
 })

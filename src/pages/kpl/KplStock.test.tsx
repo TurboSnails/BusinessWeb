@@ -51,6 +51,27 @@ describe('开盘啦 · 个股', () => {
     expect(await screen.findByText('股票不在本页候选池')).toBeTruthy()
   })
 
+  it('选中后先给大白话卡片，详情收起，名单只露几条但搜得到', async () => {
+    const f = stockFixture()
+    for (let i = 1; i <= 5; i++) f.index.stocks.push({ ...f.index.stocks[1], code: `00000${i + 1}`, name: `样本${i}` })
+    stub(f)
+    renderPage()
+    const card = await screen.findByTestId('kpl-plain')
+    expect(card.textContent).toContain('浦发银行：近 20 个交易日涨了 5.00%')
+    expect(card.textContent).toContain('比过去 60% 的日子贵')
+    expect(card.textContent).toContain('只看不买')
+    for (const name of ['区间统计', '月度收益率', '筹码分布（估算大家买入成本）', '历史估值带']) {
+      expect(screen.getByRole('region', { name }).querySelector('details')!.open).toBe(false)
+    }
+    expect(screen.getByRole('region', { name: '筹码分布（估算大家买入成本）' }).textContent).toContain('估算平均买入价 10.45 元')
+    expect(screen.queryByRole('button', { name: /样本5/ })).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: '再看 3 条' }))
+    expect(screen.getByRole('button', { name: /样本5/ })).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: '收起' }))
+    fireEvent.change(screen.getByRole('searchbox'), { target: { value: '样本' } })
+    expect(screen.getByRole('button', { name: /样本5/ })).toBeTruthy()
+  })
+
   it('未入池深链不会发起分片请求', async () => {
     const fetcher = stub()
     renderPage('/market-mood/stock?code=999999')
@@ -67,6 +88,7 @@ describe('开盘啦 · 个股', () => {
     stub(f)
     renderPage()
     expect(await screen.findByText('亏损，PE 不适用')).toBeTruthy()
+    expect(screen.getByTestId('kpl-plain').textContent).toContain('亏钱，这个比不了')
     expect(screen.getByRole('img', { name: 'PB 历史估值' })).toBeTruthy()
     expect(screen.queryByRole('img', { name: 'PE(TTM) 历史估值' })).toBeNull()
     expect(screen.getByText('筹码模型暂不可用')).toBeTruthy()
@@ -85,6 +107,7 @@ describe('开盘啦 · 个股', () => {
     renderPage()
     expect(await screen.findByText('个股详情暂不可用')).toBeTruthy()
     expect(screen.getByRole('searchbox')).toBeTruthy()
+    expect(screen.queryByTestId('kpl-plain')).toBeNull()
   })
 
   it('运行时校验拒绝坏字段、重复证券、未来日期、错码和不守恒筹码', () => {

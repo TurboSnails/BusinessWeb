@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Card, EmptyState, TableWrap } from '../../components/ui'
+import { EmptyState, TableWrap } from '../../components/ui'
+import PlainFold from '../../components/PlainFold'
+import { monthDay } from '../../utils/monthDay'
 import { fetchHistory } from '../../components/pulse/chinaHistory'
 import { backfillBoards, loadBoardCache, type BoardBackfill } from './backfill'
 import { buildTrend, candlesToChanges, deltaOf, type IndexChanges, type TrendMetric, type TrendRow, type TrendSymbol } from './trend'
@@ -120,7 +122,12 @@ export function TrendSection({ snapshots, selected, onSelect }: { snapshots: Dai
   const rows = useMemo(() => buildTrend(snapshots, backfill, days, boards), [snapshots, backfill, days, boards])
   const enough = (key: TrendMetric) => rows.filter(row => row[key] !== null).length >= 2
   const cell = (row: TrendRow, i: number, k: TrendMetric, suffix = '') => <td>{valueText(row[k], suffix)}<Delta rows={rows} index={i} k={k} /></td>
-  return <Card as="section" title="多日对比" description="每个交易日一行，▲▼ 为较前一交易日的变化；当天没收盘时只累计到此刻，不和前一天比。历史日期由东方财富股池按日期回补（已用财联社交叉核验），之后每天收盘自动归档。量能暂无可靠历史来源，显示 —；标「回补」的日期只有指数涨跌与连板数、最高板。">
+  const at = rows.findIndex(row => row.date === selected)
+  const count = at < 0 ? null : rows[at].ztCount, delta = at < 0 ? null : deltaOf(rows, at, 'ztCount')
+  const plain = count === null ? '把最近几个交易日的涨停、成交额放在一起比。'
+    : `${monthDay(selected)}涨停 ${count} 只${delta === null ? '' : delta === 0 ? '，和前一个交易日一样多' : `，比前一个交易日${delta > 0 ? '多' : '少'} ${Math.abs(delta)} 只`}。点开看最近 ${days} 天。`
+  return <PlainFold id="daily-trend" title="多日对比" plain={plain}>
+    <p className="daily-note">每个交易日一行，▲▼ 为较前一交易日的变化；当天没收盘时只累计到此刻，不和前一天比。历史日期由东方财富股池按日期回补（已用财联社交叉核验），之后每天收盘自动归档。量能暂无可靠历史来源，显示 —；标「回补」的日期只有指数涨跌与连板数、最高板。</p>
     <div className="daily-trend__toolbar" role="group" aria-label="对比天数">{RANGES.map(range => <button key={range} type="button" aria-pressed={days === range} onClick={() => setDays(range)}>近 {range} 日</button>)}</div>
     {enough('maxBoard') || enough('ztCount')
       ? <div className="daily-sparks">
@@ -142,5 +149,5 @@ export function TrendSection({ snapshots, selected, onSelect }: { snapshots: Dai
       <RankCell picks={row.amountTop} unit="亿" label="成交额前五" /><RankCell picks={row.turnoverTop} unit="%" label="换手率前五" />
       <td className="daily-trend__names">{row.inflow.join('、') || '—'}</td><td className="daily-trend__names">{row.outflow.join('、') || '—'}</td>
     </tr>)}</tbody></table></TableWrap>
-  </Card>
+  </PlainFold>
 }

@@ -13,6 +13,7 @@ import { eventRows } from './priorityEvent.ts'
 import { hk2Rows } from './priorityHk2.ts'
 import { poolRows } from './priorityPool.ts'
 import { softwareRows } from './prioritySoftware.ts'
+import { finRows } from './priorityFin.ts'
 
 export const HOLDING_REVIEW_DATE = '2026-12-22'
 export const HOLDING_REPORT = 'research/holdings-refresh-2026-12-22/index.html'
@@ -454,8 +455,8 @@ const checkedOnly: Record<string, NonNullable<Company['evidenceReview']>> = {
 }
 
 export const holdingStudies = (market: Market): HoldingStudy[] => all.filter(s => s.key.startsWith(`${market}:`))
-/** 持仓公司，加上公司库里另外复核的美国九家（priority.ts）、港股十一家（priorityHk.ts）、A 股九家与美股外国公司四家（priorityCnAdr.ts）、A 股龙头十三家（priorityCnBig.ts）、大公司十三家与四家 A 股龙头的港股（priorityBig.ts）、事情变了单独重算的（priorityEvent.ts）、港股第二批十六家连同 A 股和美股（priorityHk2.ts）、主题研究筛出剩下的十一家（priorityPool.ts）、美国软件支付九家（prioritySoftware.ts）：套用方式相同 */
-const reviewed: HoldingStudy[] = [...all, ...priorityRows, ...hkRows, ...cnAdrRows, ...cnBigRows, ...bigRows, ...eventRows, ...hk2Rows, ...poolRows, ...softwareRows]
+/** 持仓公司，加上公司库里另外复核的美国九家（priority.ts）、港股十一家（priorityHk.ts）、A 股九家与美股外国公司四家（priorityCnAdr.ts）、A 股龙头十三家（priorityCnBig.ts）、大公司十三家与四家 A 股龙头的港股（priorityBig.ts）、事情变了单独重算的（priorityEvent.ts）、港股第二批十六家连同 A 股和美股（priorityHk2.ts）、主题研究筛出剩下的十一家（priorityPool.ts）、美国软件支付九家（prioritySoftware.ts）、港股大银行保险券商十四家连同 A 股（priorityFin.ts）：套用方式相同 */
+const reviewed: HoldingStudy[] = [...all, ...priorityRows, ...hkRows, ...cnAdrRows, ...cnBigRows, ...bigRows, ...eventRows, ...hk2Rows, ...poolRows, ...softwareRows, ...finRows]
 export const reviewedStudies = (market: Market): HoldingStudy[] => reviewed.filter(s => s.key.startsWith(`${market}:`))
 export const holdingAnchor = (key: string): string => `${reviewed.find(s => s.key === key)?.report ?? HOLDING_REPORT}#${key.replace(':', '-')}`
 
@@ -581,6 +582,34 @@ const OLD_PERIOD: Record<string, string> = {
   'us:PYPL': '截至 2026-06-30',
   'us:XYZ': '截至 2026-06-30',
   'us:ACN': '截至 2026-05-31',
+  'hk:02318': '截至 2026-06-30',
+  'cn:601318': '截至 2026-06-30',
+  'hk:02601': '截至 2026-06-30',
+  'cn:601601': '截至 2026-06-30',
+  'hk:02628': '截至 2026-06-30',
+  'cn:601628': '截至 2026-06-30',
+  'hk:01336': '截至 2026-06-30',
+  'cn:601336': '截至 2026-06-30',
+  'hk:01398': '截至 2026-06-30',
+  'cn:601398': '截至 2026-06-30',
+  'hk:01288': '截至 2026-06-30',
+  'cn:601288': '截至 2026-06-30',
+  'hk:03988': '截至 2026-06-30',
+  'cn:601988': '截至 2026-06-30',
+  'hk:00939': '截至 2026-06-30',
+  'cn:601939': '截至 2026-06-30',
+  'hk:03328': '截至 2026-06-30',
+  'cn:601328': '截至 2026-06-30',
+  'hk:03968': '截至 2026-06-30',
+  'cn:600036': '截至 2026-06-30',
+  'hk:01658': '截至 2026-06-30',
+  'cn:601658': '截至 2026-06-30',
+  'hk:06030': '截至 2026-06-30',
+  'cn:600030': '截至 2026-06-30',
+  'hk:06881': '截至 2026-06-30',
+  'cn:601881': '截至 2026-06-30',
+  'hk:03908': '截至 2026-06-30',
+  'cn:601995': '截至 2026-06-30',
 }
 // 不留档的行：每天自动更新的行情与供应商行；三情景另有专行；成分与板块来源照旧单列
 const NOT_ARCHIVED = /^(?:价格锚点|行情核验时间|研究与模型状态|本轮供应商.*|Bear \/ Base \/ Bull|成分来源|板块来源|结论存档|情景假设存档|研究期别)$/

@@ -1,5 +1,7 @@
 .daily-analysis { display: flex; flex-direction: column; gap: var(--space-4); }
-.daily-analysis .page-toolbar, .daily-analysis .ui-card { margin-bottom: 0; }
+.daily-analysis .page-toolbar, .daily-analysis .ui-card, .daily-analysis .plain-card { margin-bottom: 0; }
+.daily-folds { min-width: 0; }
+.daily-folds .daily-note { margin: 0 0 10px; }
 .daily-analysis .tool-btn { gap: 6px; }
 .daily-dateline, .daily-dateline > div { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .daily-dateline { justify-content: space-between; }
@@ -9,7 +11,6 @@
 .daily-date-picker { display: flex; gap: 8px; align-items: center; color: var(--text-secondary); font-size: .82rem; }
 .daily-date-picker select { min-height: 38px; max-width: 100%; padding: 6px 10px; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); background: var(--bg-card); color: var(--text-primary); font: inherit; }
 .daily-market { display: grid; grid-template-columns: minmax(210px, 1.1fr) minmax(0, 2fr); column-gap: 28px; }
-.daily-market > .ui-card__head { grid-column: 1 / -1; }
 .daily-market__amount { display: flex; flex-direction: column; justify-content: center; gap: 9px; }
 .daily-market__amount > span { color: var(--text-secondary); font-size: .8rem; line-height: 1.5; }
 .daily-market__amount > strong { font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 600; font-variant-numeric: tabular-nums; }

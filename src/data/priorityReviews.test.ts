@@ -13,6 +13,7 @@ import { EVENT_REPORT, EVENT_REVIEW_DATE, eventRows, outsideRows } from './cover
 import { HK2_REPORT, HK2_REVIEW_DATE, hk2Rows } from './coverage202612/priorityHk2'
 import { POOL_REPORT, POOL_REVIEW_DATE, poolOutsideRows, poolRows } from './coverage202612/priorityPool'
 import { SOFTWARE_REPORT, SOFTWARE_REVIEW_DATE, softwareRows } from './coverage202612/prioritySoftware'
+import { FIN_REPORT, FIN_REVIEW_DATE, finRows } from './coverage202612/priorityFin'
 import { studyValuation } from './coverage202612/valuation'
 import { OUTSIDE_REVIEWS } from '../features/research/outsideReviews'
 import { researchDateOf } from '../features/signals/reportFreshness'
@@ -159,7 +160,7 @@ describe('A 股九家、美股外国公司四家按最新财报复核', () => {
     }
     const { items } = JSON.parse(readFileSync('src/data/noteOverrides.json', 'utf8')) as { items: Record<string, unknown> }
     expect(items['cn:603596']).toBeTruthy()
-    for (const study of [...priorityRows, ...hkRows, ...cnAdrRows, ...cnBigRows, ...bigRows, ...eventRows, ...hk2Rows, ...poolRows, ...softwareRows]) expect(items[study.key], study.key).toBeUndefined()
+    for (const study of [...priorityRows, ...hkRows, ...cnAdrRows, ...cnBigRows, ...bigRows, ...eventRows, ...hk2Rows, ...poolRows, ...softwareRows, ...finRows]) expect(items[study.key], study.key).toBeUndefined()
   })
 })
 
@@ -439,6 +440,65 @@ describe('美国软件和支付公司九家', () => {
     for (const [code, multiple] of Object.entries(now)) {
       const study = softwareRows.find(s => s.key === `us:${code}`)!
       expect(study.model.cases[1].multiple, code).toBeLessThan(multiple + 0.25)
+    }
+  })
+})
+
+describe('各批复核的关键数字', () => {
+  it('每一行都能在公司页看到：名字里带「现价」「市值」会被当成过期数字收起来', () => {
+    for (const study of [...priorityRows, ...hkRows, ...cnAdrRows, ...cnBigRows, ...bigRows, ...eventRows, ...hk2Rows, ...poolRows, ...softwareRows, ...finRows]) {
+      const labels = new Set(pages.get(study.key)!.metrics.map(([k]) => k))
+      expect(study.metrics.map(([k]) => k).filter(k => !labels.has(k)), study.key).toEqual([])
+    }
+  })
+})
+
+describe('大银行、保险、券商十四家，港股和 A 股两边', () => {
+  const gateOf = (s: (typeof finRows)[number]) => { const [low, base] = priceStudy(s).values; return (base + 2 * low) / 3 }
+  const report = readFileSync('public/' + FIN_REPORT, 'utf8')
+
+  it('公司页换成新结论、新情景和新报告，旧结论留档；没有一家到便宜价', () => {
+    expect(finRows).toHaveLength(28)
+    for (const study of finRows) {
+      const c = pages.get(study.key)!
+      const [low, base, high] = priceStudy(study).values
+      expect([c.headline, c.rating, c.auto], study.key).toEqual([study.headline, study.rating, false])
+      expect(c.researchReport, study.key).toBe(`${FIN_REPORT}#${study.key.replace(':', '-')}`)
+      expect(researchDateOf(c.marketRefresh?.originalAsOf ?? c.asOf), study.key).toEqual({ date: FIN_REVIEW_DATE, basis: 'research' })
+      expect(metric(c, '上轮评级存档'), study.key).toMatch(/^(观察|条件关注)/)
+      expect(applyHoldingReview(c), study.key).toBe(c)
+      const { price, priceDate } = c.marketRefresh!
+      if (priceDate === '2026-12-23') expect(price, study.key).toBeGreaterThan(gateOf(study))
+      expect(studyValuation({ ...c, marketRefresh: { ...c.marketRefresh!, priceDate: '2026-12-23' } }, study, '2026-12-25')!.value, study.key).toMatchObject({ low, base, high })
+      // 写了「原情景 a / b / c」的要和公司页存档的旧情景对得上；没写的必须说明原来没有
+      const old = /^原情景 ([\d.]+) \/ ([\d.]+) \/ ([\d.]+)/.exec(study.change!)?.slice(1).map(Number)
+      if (old) for (const n of old) expect(metric(c, '上轮情景假设存档'), `${study.key} ${n}`).toContain(String(n))
+      else expect(study.change, study.key).toMatch(/^原来没有给情景价/)
+    }
+  })
+
+  it('标题、纪律里写的便宜价和情景算出来的一致，来源齐，报告里都有', () => {
+    for (const study of finRows) {
+      for (const text of [study.headline, study.discipline.add]) {
+        const [, said, unit] = /到 ([\d.]+) (港元|元)(?:左右|附近)/.exec(text)!
+        expect(Math.abs(Number(said) / gateOf(study) - 1), `${study.key} ${said}`).toBeLessThan(0.02)
+        expect(unit, study.key).toBe(study.key.startsWith('hk:') ? '港元' : '元')
+      }
+      expect(study.sources.length, study.key).toBeGreaterThanOrEqual(3)
+      expect(study.sources.every(s => s.locator && s.asOf <= study.reviewedAt), study.key).toBe(true)
+      expect(report).toContain(`id="${study.key.replace(':', '-')}"`)
+      expect(report).toContain(study.headline)
+    }
+  })
+
+  it('同一家公司两边用同一套利润，只有倍数不同；港股行折成港元', () => {
+    for (let i = 0; i < finRows.length; i += 2) {
+      const [h, a] = [finRows[i], finRows[i + 1]]
+      expect([h.key.slice(0, 3), a.key.slice(0, 3)]).toEqual(['hk:', 'cn:'])
+      expect(a.model.cases.map(c => c.driver), a.key).toEqual(h.model.cases.map(c => c.driver))
+      expect([h.model.fx, a.model.fx], a.key).toEqual([1.17, undefined])
+      // A 股那一行不能留下港股的价格、税后分红的话
+      expect(JSON.stringify([a.headline, a.metrics, a.bullBear, a.check.stress, a.discipline.add]), a.key).not.toMatch(/港元|港股通/)
     }
   })
 })

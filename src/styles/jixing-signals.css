@@ -1,30 +1,23 @@
 /* 今天几星 · 牛熊信号板 */
-.jsg-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 12px; }
-.jsg-item { background: var(--bg-secondary); border-radius: var(--radius-md); padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.jsg-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 6px; align-items: start; }
+.jsg-item { background: var(--bg-secondary); border-radius: var(--radius-md); min-width: 0; }
+.jsg-item__summary { display: flex; flex-direction: column; gap: 0; padding: 6px 10px; cursor: pointer; list-style: none; }
+.jsg-item__summary::-webkit-details-marker { display: none; }
 .jsg-item__head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .jsg-item__name { margin: 0; font-size: 0.95rem; }
-.jsg-item__value { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
-.jsg-item__value strong { font-size: 1.5rem; font-variant-numeric: tabular-nums; }
-.jsg-item__value span, .jsg-item__pct { color: var(--text-secondary); font-size: 0.82rem; margin: 0; }
+.jsg-item__hint { margin: 0; color: var(--text-secondary); font-size: 0.82rem; }
+.jsg-item__tag { display: inline-flex; flex: none; align-items: center; gap: 6px; }
+.jsg-folds .jsg-desc { margin-top: 0; }
+.jsg-item__value { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 7px; }
+.jsg-item__value strong { font-size: 1rem; font-variant-numeric: tabular-nums; }
+.jsg-item__value span, .jsg-item__pct { color: var(--text-secondary); font-size: 0.8rem; margin: 0; }
+.jsg-item__icon { color: var(--text-tertiary); }
+.jsg-item details[open] .jsg-item__icon { transform: rotate(180deg); }
+.jsg-item__body { display: flex; flex-direction: column; gap: 4px; padding: 0 12px 12px; }
 .jsg-item__extra { margin: 4px 0 0; display: flex; flex-direction: column; gap: 2px; font-size: 0.82rem; }
 .jsg-item__extra div { display: flex; justify-content: space-between; gap: 12px; }
 .jsg-item__extra dt { color: var(--text-secondary); }
 .jsg-item__extra dd { margin: 0; font-variant-numeric: tabular-nums; text-align: right; }
-.jsg-item__toggle {
-  align-self: flex-start;
-  margin-top: 8px;
-  display: inline-flex;
-  align-items: center;
-  min-height: 32px;
-  background: none;
-  border: 1px solid var(--border-primary);
-  border-radius: var(--radius-full);
-  color: var(--text-secondary);
-  font-size: 0.8rem;
-  padding: 6px 12px;
-  cursor: pointer;
-}
-.jsg-item__toggle:hover { color: var(--text-primary); }
 .jsg-page .jx-links a,
 .jsg-item .jx-links a {
   display: inline-flex;
@@ -32,7 +25,6 @@
   min-height: 32px;
 }
 @media (pointer: coarse) {
-  .jsg-item__toggle { min-height: var(--tap); }
   .jsg-page .jx-links a,
   .jsg-item .jx-links a { min-height: var(--tap); }
 }
@@ -44,3 +36,4 @@
 .jsg-news li { margin-bottom: 0.6em; }
 .jsg-news time { display: inline-block; min-width: 6.5em; color: var(--text-secondary); margin-right: 0.5em; font-variant-numeric: tabular-nums; }
 .jsg-news__src { display: block; font-size: 0.8rem; color: var(--text-tertiary); margin-top: 0.15em; }
+.jsg-folds .jx-how { margin-top: 0; }

@@ -4,6 +4,9 @@ import { ArrowLeft } from 'lucide-react'
 import '../styles/hub-pages.css'
 import '../styles/one-person-company.css'
 import { AnchorNav, Note, Page } from '../components/ui'
+import PlainCard from '../components/PlainCard'
+import PlainFold from '../components/PlainFold'
+import '../styles/guide-plain.css'
 import { localDay } from '../utils/date'
 import {
   ADVANTAGES, BUSINESS_LINES, CAPABILITY_GAP, COURSE_STAGES, DAILY_HOURS, DEMAND_TRIAL, DEMAND_TRIAL_BUDGET,
@@ -26,12 +29,12 @@ const SECTIONS = [
 
 const CN_NUM = ['一', '二', '三', '四', '五', '六', '七']
 
-function Chapter({ id, no, title, children }: { id: string; no: number; title: string; children?: React.ReactNode }): JSX.Element {
+function Chapter({ id, no, title, plain, lead, children }: { id: string; no: number; title: string; plain: string; lead?: React.ReactNode; children: React.ReactNode }): JSX.Element {
   return (
-    <div className="opc-head">
-      <h2 id={`${id}-title`}><span className="opc-head__no" aria-hidden="true">{CN_NUM[no - 1]}、</span>{title}</h2>
-      {children && <p>{children}</p>}
-    </div>
+    <PlainFold id={id} title={`${CN_NUM[no - 1]}、${title}`} plain={plain}>
+      {lead && <div className="opc-head"><p>{lead}</p></div>}
+      {children}
+    </PlainFold>
   )
 }
 
@@ -48,38 +51,36 @@ export default function OnePersonCompany(): JSX.Element {
   const stage = currentStage()
   const course = courseStatus(localDay())
   return (
-    <Page className="hub-page opc-page">
+    <Page className="hub-page opc-page gp-page">
       <Link className="opc-back" to="/life"><ArrowLeft size={16} aria-hidden="true" />自由之路</Link>
       <header className="page-head opc-hero">
         <h1 data-scene="journey">我的一人公司</h1>
+      </header>
+
+      <PlainCard
+        testId="opc-card"
+        title="不辞职，用 24 周学着开一人公司"
+        action={course.next
+          ? <>下一步上第 {course.next.week} 课「{course.next.title}」：{course.nextDoing ?? course.next.task}</>
+          : <>24 课已全部上完。</>}
+        rows={[
+          { id: 'done', label: '课上到哪', word: `${course.done} / ${course.total} 课`, tone: 'mid' },
+          { id: 'customer', label: '客户', word: '一个都还没有', tone: 'mid' },
+          { id: 'time', label: '每周投入', word: '8–10 小时', tone: 'mid' },
+        ]}
+        note={<>进度记录于 {course.asOf}{course.stale && '，之后还没更新'}。</>}
+      />
+
+      <AnchorNav items={SECTIONS} label="本页目录" classPrefix="opc-toc" />
+
+      <PlainFold id="opc-about" title="这页是什么" plain="写给自己的经营笔记：为什么做、打算怎么做">
         <p>建立一家低固定成本、多项目探索、由 AI 驱动的个人商业公司。上班是为了有一天不上班；真到了那一天，时间要去哪儿？我不想等攒够钱才想——不辞职，每周挤出 8–10 小时，花 24 周学三样东西，把自己会的事慢慢变成品牌、产品和一点点收入。</p>
         <Note>
           <p>截至 {course.asOf} 已上完 {course.done} 课，一个客户都还没有。战略 {STRATEGY_VERSION}（2026-12-13）写的是打算，不是成绩；走到哪、卡在哪，我会回来照实改。</p>
         </Note>
-      </header>
+      </PlainFold>
 
-      <section className="opc-journey" aria-label="24 周走到哪了">
-        <p className="opc-journey__now">
-          <strong>{course.next ? `下一课 · 第 ${course.next.week} 周` : '已结课'}</strong>
-          <span>{course.next ? <>「{course.next.title}」：{course.nextDoing ?? course.next.task}</> : '24 课已全部上完。'}{course.stale && <>（进度记录于 {course.asOf}，之后还没更新）</>}</span>
-        </p>
-        <ol className="opc-dots">
-          {COURSE_STAGES.map(s => (
-            <li key={s.no} className={s.no === stage.no ? 'is-current' : undefined}>
-              <span className="opc-dots__row" aria-hidden="true">
-                {s.weeks.map(w => <i key={w.week} className={`is-${weekState(w.week)}`} />)}
-              </span>
-              <span className="opc-dots__label">{s.title}</span>
-            </li>
-          ))}
-        </ol>
-        <p className="opc-journey__count">已上完 {course.done} 课，还剩 {course.total - course.done} 课</p>
-      </section>
-
-      <AnchorNav items={SECTIONS} label="本页目录" classPrefix="opc-toc" />
-
-      <section id="opc-why" className="opc-section" aria-labelledby="opc-why-title">
-        <Chapter id="opc-why" no={1} title="如果只能学三样东西">工具每个月都在换，这三样不会。</Chapter>
+      <Chapter id="opc-why" no={1} title="如果只能学三样东西" plain="学当导演、商人、老板这三样" lead={<>工具每个月都在换，这三样不会。</>}>
         <ol className="opc-roles">
           {THREE_ROLES.map(r => (
             <li key={r.name}>
@@ -106,12 +107,9 @@ export default function OnePersonCompany(): JSX.Element {
           ))}
         </dl>
         <p className="opc-fine">{CAPABILITY_GAP}</p>
-      </section>
+</Chapter>
 
-      <section id="opc-what" className="opc-section" aria-labelledby="opc-what-title">
-        <Chapter id="opc-what" no={2} title="六个值得探索的方向">
-          匹配分是主观战略评估：能力、启动成本、变现路径和积累价值，不是盈利概率。不同时重投入，先小规模试，哪件有人付钱，时间和钱就往哪边挪。
-        </Chapter>
+      <Chapter id="opc-what" no={2} title="六个值得探索的方向" plain={`${BUSINESS_LINES.length} 个方向先小试，哪个有人付钱做哪个`} lead={<>匹配分是主观战略评估：能力、启动成本、变现路径和积累价值，不是盈利概率。不同时重投入，先小规模试，哪件有人付钱，时间和钱就往哪边挪。</>}>
         <div className="opc-lines">
           {BUSINESS_LINES.map((b, i) => (
             <article key={b.name} className="opc-line">
@@ -132,12 +130,9 @@ export default function OnePersonCompany(): JSX.Element {
             {STRATEGY_V1.map(s => <div key={s.key}><dt>{s.key}</dt><dd>{s.value}</dd></div>)}
           </dl>
         </details>
-      </section>
+</Chapter>
 
-      <section id="opc-radar" className="opc-section" aria-labelledby="opc-radar-title">
-        <Chapter id="opc-radar" no={3} title="建立个人商机雷达">
-          把商业机会当作可持续研究的对象，而不是等待灵感。围绕需求缺口、体验提升、技术进步、成本优势、信息差与结构性变化开展研究。
-        </Chapter>
+      <Chapter id="opc-radar" no={3} title="建立个人商机雷达" plain="像研究股票一样，持续找赚钱机会" lead={<>把商业机会当作可持续研究的对象，而不是等待灵感。围绕需求缺口、体验提升、技术进步、成本优势、信息差与结构性变化开展研究。</>}>
         <p className="opc-flywheel" aria-label="商机流程">
           {OPPORTUNITY_FLOW.map(s => <span key={s}>{s}</span>)}
         </p>
@@ -161,10 +156,26 @@ export default function OnePersonCompany(): JSX.Element {
           ))}
         </ul>
         <p className="opc-fine">发现需求 ≈ 寻找低估资产；MVP ≈ 试探仓位；付费模式验证后再扩大投入；逻辑失效及时退出。</p>
-      </section>
+</Chapter>
 
-      <section id="opc-course" className="opc-section" aria-labelledby="opc-course-title">
-        <Chapter id="opc-course" no={4} title="24 周怎么走">每周至少交一样能拿给别人看的东西。先发出去，再看要不要改，不囤工具，也不囤资料。</Chapter>
+      <Chapter id="opc-course" no={4} title="24 周怎么走" plain={`已上完 ${course.done} 课，还剩 ${course.total - course.done} 课`} lead={<>每周至少交一样能拿给别人看的东西。先发出去，再看要不要改，不囤工具，也不囤资料。</>}>
+        <section className="opc-journey" aria-label="24 周走到哪了">
+          <p className="opc-journey__now">
+            <strong>{course.next ? `下一课 · 第 ${course.next.week} 周` : '已结课'}</strong>
+            <span>{course.next ? <>「{course.next.title}」：{course.nextDoing ?? course.next.task}</> : '24 课已全部上完。'}{course.stale && <>（进度记录于 {course.asOf}，之后还没更新）</>}</span>
+          </p>
+          <ol className="opc-dots">
+            {COURSE_STAGES.map(s => (
+              <li key={s.no} className={s.no === stage.no ? 'is-current' : undefined}>
+                <span className="opc-dots__row" aria-hidden="true">
+                  {s.weeks.map(w => <i key={w.week} className={`is-${weekState(w.week)}`} />)}
+                </span>
+                <span className="opc-dots__label">{s.title}</span>
+              </li>
+            ))}
+          </ol>
+          <p className="opc-journey__count">已上完 {course.done} 课，还剩 {course.total - course.done} 课</p>
+        </section>
         <ol className="opc-stages">
           {COURSE_STAGES.map(s => {
             const isNow = s.no === stage.no
@@ -204,10 +215,9 @@ export default function OnePersonCompany(): JSX.Element {
             {DESK_NOTES.map(n => <li key={n}>{n}</li>)}
           </ul>
         </aside>
-      </section>
+</Chapter>
 
-      <section id="opc-pipeline" className="opc-section" aria-labelledby="opc-pipeline-title">
-        <Chapter id="opc-pipeline" no={5} title="第一条生产线：投资研究">我最想做好的不是「AI 自动出视频」，而是一份份经得起回头看的研究。研究稿是母本，文章、图表、视频都从它长出来，说的话不能比它更满。这也是「投资数据与研究工具」这条线的母稿生产线。</Chapter>
+      <Chapter id="opc-pipeline" no={5} title="第一条生产线：投资研究" plain={`先把投资研究做好，过 ${QUALITY_GATES.length} 道关才发`} lead={<>我最想做好的不是「AI 自动出视频」，而是一份份经得起回头看的研究。研究稿是母本，文章、图表、视频都从它长出来，说的话不能比它更满。这也是「投资数据与研究工具」这条线的母稿生产线。</>}>
         <blockquote className="opc-motto">用数据解释市场，用证据检验观点，用概率面对未来。</blockquote>
         <ol className="opc-flow">
           {PIPELINE_STEPS.map((s, i) => (
@@ -246,12 +256,9 @@ export default function OnePersonCompany(): JSX.Element {
         <ol className="opc-plan">
           {FOUR_WEEK_PLAN.map(p => <li key={p.week}><span>第 {p.week} 周</span><p>{p.action}</p></li>)}
         </ol>
-      </section>
+</Chapter>
 
-      <section id="opc-trial" className="opc-section" aria-labelledby="opc-trial-title">
-        <Chapter id="opc-trial" no={6} title={DEMAND_TRIAL.title}>
-          听人说有人靠 AI 翻亚马逊评论找到了没人做的细分需求。我不卖货，就把这个办法用在离我最近的地方：投资工具的差评、投诉和求助帖。这是商机雷达的第一次实操。
-        </Chapter>
+      <Chapter id="opc-trial" no={6} title={DEMAND_TRIAL.title} plain={`${DEMAND_TRIAL.status}：看别人抱怨什么，找需求`} lead={<>听人说有人靠 AI 翻亚马逊评论找到了没人做的细分需求。我不卖货，就把这个办法用在离我最近的地方：投资工具的差评、投诉和求助帖。这是商机雷达的第一次实操。</>}>
         <p className="opc-trial__status"><span>{DEMAND_TRIAL.status}</span>{DEMAND_TRIAL.question}</p>
         <ul className="opc-targets opc-trial__budget" aria-label="实验上限">
           {DEMAND_TRIAL_BUDGET.map(b => <li key={b.item}><strong>{b.limit}</strong><span>{b.item}</span></li>)}
@@ -283,10 +290,9 @@ export default function OnePersonCompany(): JSX.Element {
         <p className="opc-fine">
           为什么先挑投资工具、不做亚马逊：我每天在用，<Link to="/invest">投资</Link>栏目里本来就有一堆工具；不压货，也不垫钱；挖出来的需求能直接接到「投资数据与研究工具」和「AI 垂直行业软件」两条线上。不管结果怎样，都算 2027 年「至少 10 次真实市场验证」的第 1 个，不通过就照实写不通过。这也是第 11–12 周「需求挖掘」「商业机会验证」的提前练习。
         </p>
-      </section>
+</Chapter>
 
-      <section id="opc-days" className="opc-section" aria-labelledby="opc-days-title">
-        <Chapter id="opc-days" no={7} title="经营节奏与三年目标">工资还是主业，这些都在下班和周末里。下面时间分配是「将来每天有 {DAILY_HOURS} 小时经营时间」的示例；现在每周约 8–10 小时，比例先照这个练。</Chapter>
+      <Chapter id="opc-days" no={7} title="经营节奏与三年目标" plain="工资还是主业，目标分三年走" lead={<>工资还是主业，这些都在下班和周末里。下面时间分配是「将来每天有 {DAILY_HOURS} 小时经营时间」的示例；现在每周约 8–10 小时，比例先照这个练。</>}>
         <div className="opc-two">
           <div>
             <h3 className="opc-sub">每天 {DAILY_HOURS} 小时时，大概这么分</h3>
@@ -341,7 +347,7 @@ export default function OnePersonCompany(): JSX.Element {
           </ol>
         </div>
         <p className="opc-fine">真要收钱之前，还得先查清楚：证券投资咨询和金融广告的监管、数据能不能再分发、AI 生成的素材能不能商用。</p>
-      </section>
+</Chapter>
     </Page>
   )
 }

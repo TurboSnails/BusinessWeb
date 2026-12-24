@@ -1,4 +1,4 @@
-// 由复核数据生成公开报告（美国九家、港股十一家、A 股九家与美股外国公司四家、A 股龙头十三家、大公司十三家与四家港股、港股第二批十六家、主题研究筛出十二家、美国软件支付九家各一份）。用法：node docs/research/priority-refresh-2026-12-24/build-report.mjs
+// 由复核数据生成公开报告（美国九家、港股十一家、A 股九家与美股外国公司四家、A 股龙头十三家、大公司十三家与四家港股、港股第二批十六家、主题研究筛出十二家、美国软件支付九家、大银行保险券商十四家各一份）。用法：node docs/research/priority-refresh-2026-12-24/build-report.mjs
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { priceStudy } from '../../../src/data/coverage202612/model.ts'
@@ -11,8 +11,10 @@ import { EVENT_REPORT, eventRows, outsideRows } from '../../../src/data/coverage
 import { HK2_REPORT, hk2Rows } from '../../../src/data/coverage202612/priorityHk2.ts'
 import { POOL_REPORT, poolOutsideRows, poolRows } from '../../../src/data/coverage202612/priorityPool.ts'
 import { SOFTWARE_REPORT, softwareRows } from '../../../src/data/coverage202612/prioritySoftware.ts'
+import { FIN_REPORT, finRows } from '../../../src/data/coverage202612/priorityFin.ts'
 
 const nameOf = {
+  'hk:02318': '中国平安港股（02318）', 'cn:601318': '中国平安（601318）', 'hk:02601': '中国太保港股（02601）', 'cn:601601': '中国太保（601601）', 'hk:02628': '中国人寿港股（02628）', 'cn:601628': '中国人寿（601628）', 'hk:01336': '新华保险港股（01336）', 'cn:601336': '新华保险（601336）', 'hk:01398': '工商银行港股（01398）', 'cn:601398': '工商银行（601398）', 'hk:01288': '农业银行港股（01288）', 'cn:601288': '农业银行（601288）', 'hk:03988': '中国银行港股（03988）', 'cn:601988': '中国银行（601988）', 'hk:00939': '建设银行港股（00939）', 'cn:601939': '建设银行（601939）', 'hk:03328': '交通银行港股（03328）', 'cn:601328': '交通银行（601328）', 'hk:03968': '招商银行港股（03968）', 'cn:600036': '招商银行（600036）', 'hk:01658': '邮储银行港股（01658）', 'cn:601658': '邮储银行（601658）', 'hk:06030': '中信证券港股（06030）', 'cn:600030': '中信证券（600030）', 'hk:06881': '中国银河港股（06881）', 'cn:601881': '中国银河（601881）', 'hk:03908': '中金公司港股（03908）', 'cn:601995': '中金公司（601995）',
   'us:CRM': '赛富时（CRM）', 'us:INTU': '财捷（INTU）', 'us:ADSK': '欧特克（ADSK）', 'us:NOW': 'ServiceNow（NOW）', 'us:ORCL': '甲骨文（ORCL）', 'us:WDAY': 'Workday（WDAY）', 'us:PYPL': '贝宝（PYPL）', 'us:XYZ': 'Block（XYZ）', 'us:ACN': '埃森哲（ACN）',
   'cn:601138': '工业富联（601138）', 'hk:02382': '舜宇光学（02382）', 'cn:002906': '华阳集团（002906）', 'cn:300014': '亿纬锂能（300014）', 'cn:605117': '德业股份（605117）', 'cn:688411': '海博思创（688411）', 'cn:300408': '三环集团（300408）', 'cn:000960': '锡业股份（000960）', 'cn:002407': '多氟多（002407）', 'cn:688378': '奥来德（688378）', 'us:GLW': '康宁（GLW）', 'us:MDT': '美敦力（MDT）',
   'hk:09618': '京东集团（09618）', 'adr:JD': '京东美股（JD）', 'hk:02618': '京东物流（02618）', 'hk:00780': '同程旅行（00780）', 'hk:00288': '万洲国际（00288）', 'hk:00992': '联想集团（00992）', 'hk:00285': '比亚迪电子（00285）', 'hk:06690': '海尔智家港股（06690）', 'cn:600690': '海尔智家（600690）', 'hk:01099': '国药控股（01099）', 'hk:00175': '吉利汽车（00175）', 'hk:02333': '长城汽车港股（02333）', 'cn:601633': '长城汽车（601633）', 'hk:01772': '赣锋锂业港股（01772）', 'cn:002460': '赣锋锂业（002460）', 'hk:01378': '中国宏桥（01378）', 'hk:00390': '中国中铁港股（00390）', 'cn:601390': '中国中铁（601390）', 'hk:01186': '中国铁建港股（01186）', 'cn:601186': '中国铁建（601186）', 'hk:01800': '中国交建港股（01800）', 'cn:601800': '中国交建（601800）', 'hk:00267': '中信股份（00267）',
@@ -31,7 +33,7 @@ const unit = s => (s.key.startsWith('hk:') ? '港元' : s.key.startsWith('cn:') 
 const row = s => {
   const price = snapshot[s.key].price, [a, b, c] = priceStudy(s).values
   const room = price > a && price < b ? `往上 ${((b / price - 1) * 100).toFixed(1)}%，往下 ${((1 - a / price) * 100).toFixed(1)}%，${((b - price) / (price - a)).toFixed(2)}:1` : '现价已经高于基准价'
-  return `<tr><td><a href="#${id(s.key)}">${nameOf[s.key]}</a></td><td>${price}${s.key.startsWith('adr:') || [BIG_REPORT, EVENT_REPORT, HK2_REPORT, POOL_REPORT].includes(s.report) ? ` ${unit(s)}` : ''}</td><td>${a}</td><td>${b}</td><td>${c}</td><td>${room}</td><td>${((b + 2 * a) / 3).toFixed(2)}</td></tr>`
+  return `<tr><td><a href="#${id(s.key)}">${nameOf[s.key]}</a></td><td>${price}${s.key.startsWith('adr:') || [BIG_REPORT, EVENT_REPORT, HK2_REPORT, POOL_REPORT, FIN_REPORT].includes(s.report) ? ` ${unit(s)}` : ''}</td><td>${a}</td><td>${b}</td><td>${c}</td><td>${room}</td><td>${((b + 2 * a) / 3).toFixed(2)}</td></tr>`
 }
 const article = s => {
   const v = priceStudy(s).values
@@ -116,5 +118,10 @@ write({
   out: SOFTWARE_REPORT, rows: softwareRows, title: '美国软件和支付公司九家最新财报复核', h1: '美国软件和支付公司九家，最新财报复核', unitName: '美元', day: '2026 年 12 月 25 日',
   lead: '这九家今年跌了很多，市盈率到了自己多年来最低的一段，看着很便宜。大家怕的是 AI 抢走它们的生意。用最新财报重看以后，没有一家够便宜，都先不买。离得最近的是财捷，要跌到约 241 美元（现在 279），还差一成多：它的盈利最实在，但报税的客户在变少，2 月底和 5 月的财报最要紧。其他几家还差两成左右。便宜的原因各不一样：有的员工股票发得太多，有的借了很多钱，有的主业已经不长了。',
   basis: '财务数字来自美国证监会网站上的公告原件，少数标明是媒体转述。股价倍数用年底收盘价除以当年每股盈利推算。多数公司自己算的每股盈利没有扣发给员工的股票，各家都写明了口径。',
+})
+write({
+  out: FIN_REPORT, rows: finRows, title: '大银行、保险、券商十四家最新财报复核', h1: '大银行、保险、券商十四家，港股和 A 股两边，最新财报复核', unitName: 'A 股为元，港股为港元', day: '2026 年 12 月 25 日',
+  lead: '这十四家市盈率只有四到八倍（港股），看着都很便宜。用最新财报重看以后，没有一家够便宜，都先不买。大银行今年涨多了，利润却几乎不长，要跌三到四成才够便宜。保险公司的利润靠股市，去年和今年上半年赚得多是股市送的，要看主业利润。券商更明显：成交额比 6 月少了一半，利润还没跌完。离得最近的是中国银河 A 股，要跌到约 10.3 元（现在 11.06），可同一家公司的港股只要一半价钱。十四家里只有招商银行的港股比 A 股贵，其余十三家都是港股便宜。',
+  basis: '财务数字来自港交所的公告原件，股价倍数用年底收盘价除以当年每股盈利推算。人民币按 1 元 = 1.17 港元换算。三季报都没有审计。银行、保险、券商一起涨跌，几家加起来只能算一个仓位。',
 })
 console.log('ok')

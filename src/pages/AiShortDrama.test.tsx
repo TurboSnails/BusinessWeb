@@ -1,5 +1,5 @@
 import React from 'react'
-import { render, screen, within } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
 import AiShortDrama from './AiShortDrama'
@@ -53,4 +53,16 @@ describe('自由之路 · AI 短剧工作台', () => {
       expect(a.getAttribute('rel')).toContain('noopener')
     }
   })
+})
+
+it('第一屏先说结论，章节默认收起、能点开', () => {
+  cleanup()
+  const { container } = render(<MemoryRouter><AiShortDrama /></MemoryRouter>)
+  expect(container.querySelector('[data-testid="asd-card"]')?.textContent).toContain('还只是计划')
+  const folds = [...container.querySelectorAll<HTMLDetailsElement>('details.pf-fold')]
+  expect(folds.length).toBeGreaterThan(5)
+  expect(folds.filter(f => f.open)).toHaveLength(0)
+  const fold = container.querySelector<HTMLDetailsElement>('#asd-place > details')!
+  fireEvent.click(fold.querySelector('summary')!)
+  expect(fold.open).toBe(true)
 })

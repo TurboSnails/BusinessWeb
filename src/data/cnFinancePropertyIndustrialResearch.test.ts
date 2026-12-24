@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { beforeAll, describe, expect, it, vi } from 'vitest'
 import { loadCompanies, type Company } from './companies'
+import { finRows } from './coverage202612/priorityFin'
 import { cnFinancePropertyIndustrialResearch } from './details/cnFinancePropertyIndustrialResearch'
 import { scenarioPriceText } from './scenarioPrice'
 
@@ -30,8 +31,8 @@ describe('金融、房地产、工业复核的证据边界', () => {
         expect(company.discipline?.zone).toContain('2027 年底')
         continue
       }
-      // 2026-12-25 按三季报复核的（三家基建；德业、海博思创）：10-07 的结论移进存档行，报告换成新的
-      const refreshed = ['601186', '601390', '601800'].includes(row.code) ? 'hk-cheap' : ['605117', '688411'].includes(row.code) ? 'pool' : ''
+      // 2026-12-25 按三季报复核的（三家基建；德业、海博思创；十四家大银行、保险、券商）：10-07 的结论移进存档行，报告换成新的
+      const refreshed = ['601186', '601390', '601800'].includes(row.code) ? 'hk-cheap' : ['605117', '688411'].includes(row.code) ? 'pool' : finRows.some(s => s.key === `cn:${row.code}`) ? 'fin' : ''
       if (refreshed) {
         expect(company.metrics.find(([k]) => k === '上轮结论存档')?.[1]).toContain(cnFinancePropertyIndustrialResearch[row.code].headline)
         expect(company.researchReport).toBe(`research/${refreshed}-refresh-2026-12-25/index.html#cn-${row.code}`)
@@ -58,7 +59,9 @@ describe('金融、房地产、工业复核的证据边界', () => {
     expect(models['601128'].independentMethodsClosed).toBe(false)
     expect(findCompany('cn', '000001')?.metrics.find(([k]) => k === '现金流口径')?.[1]).toContain('禁止将金融OCF')
     expect(findCompany('cn', '000001')?.ratioNote).toContain('不认证')
-    expect(findCompany('cn', '601628')?.metrics.find(([k]) => k === '原件专项核读')?.[1]).toContain('228.6%不等于承保')
+    // 国寿 12-25 换了新结论：10-07 核读的事实照样留在存档行，新结论改用四年平均利润
+    expect(findCompany('cn', '601628')?.metrics.find(([k]) => k.startsWith('上轮存档·原件专项核读'))?.[1]).toContain('228.6%不等于承保')
+    expect(findCompany('cn', '601628')?.metrics.find(([k]) => k === '按 12-23 股价算')?.[1]).toContain('四年平均')
   })
 
   it('保留关键跨页、单位与已完成注销修正，不复活地产旧价格', async () => {

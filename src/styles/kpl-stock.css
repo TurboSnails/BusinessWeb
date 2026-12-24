@@ -32,3 +32,4 @@
   .ks-stats { gap: 8px; }
   .ks-stats dd { font-size: 0.98rem; }
 }
+.ks-folds { min-width: 0; }

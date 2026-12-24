@@ -58,6 +58,34 @@ describe('新版每日分析', () => {
     expect(await screen.findByText('暂未取得复盘数据')).toBeTruthy()
     expect(screen.getByRole('button', { name: /刷新数据/ })).toBeTruthy()
     expect(screen.queryByRole('region', { name: '涨跌停与连板' })).toBeNull()
+    expect(screen.queryByTestId('daily-plain')).toBeNull()
+  })
+
+  it('大白话卡片按当天数据下结论；缺的写「没拿到」，各块收起只留一句', async () => {
+    const before = dailySnapshot('2026-10-09'); before.metrics.volume = 16000
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => new Response(JSON.stringify(String(url).includes('/api/daily-analysis') ? dailySnapshot() : { schemaVersion: 1, snapshots: [before] }))))
+    mount()
+    await screen.findByRole('option', { name: /2026-10-09/ })
+    const card = screen.getByTestId('daily-plain')
+    expect(card.textContent).toContain('10 月 12 日：涨停 69 只，跌停 8 只，成交比前一天少')
+    expect(card.textContent).toContain('上涨 / 下跌没拿到')
+    expect(card.textContent).toContain('少 622 亿元')
+    expect(screen.getByRole('region', { name: '市场概况' }).querySelector('details')!.open).toBe(true)
+    const stats = screen.getByRole('region', { name: '涨跌停与连板' })
+    expect(stats.querySelector('details')!.open).toBe(false)
+    expect(stats.textContent).toContain('涨停 69 只、跌停 8 只，连续涨停的有 13 只。')
+    fireEvent.change(screen.getByRole('combobox', { name: '查看交易日' }), { target: { value: '2026-10-09' } })
+    expect(screen.getByTestId('daily-plain').textContent).toContain('你在看 10 月 9 日的历史记录')
+  })
+
+  it('盘中数据写明还会变，也不和前一天比成交额', async () => {
+    const live = dailySnapshot(); live.session = 'intraday'; live.metrics.upCount = 3000; live.metrics.downCount = 2000
+    respond(live); mount()
+    const card = await screen.findByTestId('daily-plain')
+    expect(card.textContent).toContain('10 月 12 日盘中：上涨的股票比下跌的多')
+    expect(card.textContent).toContain('现在是盘中，还会变')
+    expect(card.textContent).toContain('3000 家 / 2000 家')
+    expect(card.textContent).toContain('还没收盘，不比')
   })
 
   it('超时后恢复刷新按钮，不会永久停留在加载状态', async () => {

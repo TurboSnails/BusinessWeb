@@ -51,7 +51,8 @@ function withCurrency(value: string, sentence: string, market: string): string |
   if (found.length !== 1) return null
   // 港股页的「亿元」要写明是人民币还是港元
   if (/元$/.test(value)) return found[0] === '人民币' ? `${value}人民币` : /元$/.test(found[0]) ? `${value.slice(0, -1)}${found[0]}` : null
-  return /[万亿]$/.test(value) ? `${value}${found[0]}` : null
+  // A 股页都是人民币，写「亿元」就够，和旁边写全了的数字一致
+  return /[万亿]$/.test(value) ? `${value}${market === 'cn' && found[0] === '人民币' ? '元' : found[0]}` : null
 }
 
 const CN_QUARTER: Record<string, number> = { 一: 1, 二: 2, 三: 3, 四: 4 }

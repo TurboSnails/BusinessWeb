@@ -1,4 +1,4 @@
-import { klinesFromCloseArchive } from './kpl-stock-lib.mjs'
+import { klinesFromCloseArchive, tencentExtras } from './kpl-stock-lib.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { num, validDate, snapshotAllowed, parseKline, parseKlines, intervalStats, monthlyReturns, cyq, quantile, valuationBand, parseValuation, mergeUniverse, parseTop, parseLhb } from './kpl-stock-lib.mjs'
@@ -117,7 +117,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { run } from './kpl-stock.mjs'
 const now = new Date('2026-11-18T10:30:00Z')
-function sourceFixture({ failKline = false, tencent = false, tencentPrimaryUnavailable = false, loss = false, absentLhb = false } = {}) {
+function sourceFixture({ failKline = false, tencent = false, tencentPrimaryUnavailable = false, turnover = false, loss = false, absentLhb = false } = {}) {
   let active = 0, max = 0, fullKlines = 0
   const rows = Array.from({ length: 160 }, (_, i) => ({ symbol: `sz${String(i + 1).padStart(6, '0')}`, name: `样本${i}`, amount: 1e10 - i, trade: 10, changepercent: 0 }))
   const get = async raw => {
@@ -138,7 +138,8 @@ function sourceFixture({ failKline = false, tencent = false, tencentPrimaryUnava
         assert.ok(tencent, '备用接口也不可用')
         if (tencentPrimaryUnavailable && url.hostname === 'ifzq.gtimg.cn') throw new Error('HTTP 501')
         const symbol = url.searchParams.get('param').split(',')[0]
-        return { code: 0, data: { [symbol]: { qfqday: [['2026-11-17', '10', '10', '10', '10', '100'], ['2026-11-18', '10', '11', '11', '10', '100']] } } }
+        const extra = turnover && url.pathname.includes('/newfqkline/') ? [{}, '2.5', '10.5', ''] : []
+        return { code: 0, data: { [symbol]: { qfqday: [['2026-11-17', '10', '10', '10', '10', '100', ...extra], ['2026-11-18', '10', '11', '11', '10', '100', ...extra]] } } }
       }
       const isLhb = url.searchParams.get('reportName') === 'RPT_DAILYBILLBOARD_DETAILSNEW'
       const code = url.searchParams.get('filter').match(/SECURITY_CODE="(\d+)"/)?.[1]
@@ -253,7 +254,7 @@ test('龙虎榜未发布时照常发布并标记 lhbPending，之后的运行补
   } finally { fs.rmSync(root, { recursive: true, force: true }) }
 })
 
-test('东财日 K 断连时用腾讯前复权日 K，成交额、换手率和筹码数据留空', async () => {
+test('东财日 K 断连、腾讯只剩旧地址时用前复权日 K，成交额、换手率和筹码数据留空', async () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'kpl-stock-'))
   try {
     const { get } = sourceFixture({ failKline: true, tencent: true, tencentPrimaryUnavailable: true })
@@ -268,6 +269,56 @@ test('东财日 K 断连时用腾讯前复权日 K，成交额、换手率和筹
     assert.equal(detail.klineSource, 'tencent')
     assert.equal(detail.chips, null)
   } finally { fs.rmSync(root, { recursive: true, force: true }) }
+})
+
+test('腾讯新地址带换手率和成交额：筹码、平均换手、成交额都算得出；同一天重跑能把空的补上', async () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'kpl-stock-'))
+  try {
+    const read = () => JSON.parse(fs.readFileSync(path.join(root, 'public/data/kpl-stock-000.json'))).data['000001']
+    assert.equal((await run({ now, root, get: sourceFixture({ failKline: true, tencent: true }).get })).written, true)
+    assert.equal(read().chips, null)
+    const second = await run({ now, root, get: sourceFixture({ failKline: true, tencent: true, turnover: true }).get })
+    assert.equal(second.written, true, second.reason)
+    assert.equal(second.reused, 0)
+    const detail = read()
+    assert.equal(detail.klineSource, 'tencent')
+    assert.equal(detail.chips.days, 2)
+    assert.equal(detail.chips.clampedDays, 1) // 第一天高低都是 10，均价 10.5 被限定回 10
+    const third = await run({ now, root, get: sourceFixture({ failKline: true, tencent: true, turnover: true }).get })
+    assert.equal(third.reused, 100)
+  } finally { fs.rmSync(root, { recursive: true, force: true }) }
+})
+
+test('新地址被临时拒绝：歇一下再问，补得回换手率；一直被拒绝就退回旧地址，不没完没了地等', async () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'kpl-stock-'))
+  try {
+    const chips = () => Object.values(JSON.parse(fs.readFileSync(path.join(root, 'public/data/kpl-stock-000.json'))).data).filter(d => d.chips).length
+    const asked = new Map()
+    const refuse = (get, times) => async (url, attempts) => {
+      if (url.includes('/newfqkline/')) {
+        const symbol = new URL(url).searchParams.get('param').split(',')[0], n = (asked.get(symbol) ?? 0) + 1
+        asked.set(symbol, n)
+        if (n <= times) throw new Error('HTTP 501')
+      }
+      return get(url, attempts)
+    }
+    const always = await run({ now, root, get: refuse(sourceFixture({ failKline: true, tencent: true, turnover: true }).get, Infinity) })
+    assert.equal(always.written, true, always.reason)
+    assert.equal(chips(), 0)
+    // 每只股票最多问 3 轮 × 2 个地址；连着 5 只都不行以后，每只只问一轮（最多 6 只同时在途）
+    assert.ok([...asked.values()].filter(n => n > 2).length <= 11, String([...asked.values()].filter(n => n > 2).length))
+    asked.clear()
+    const second = await run({ now, root, get: refuse(sourceFixture({ failKline: true, tencent: true, turnover: true }).get, 2) })
+    assert.equal(second.written, true, second.reason)
+    assert.equal(chips(), 100)
+  } finally { fs.rmSync(root, { recursive: true, force: true }) }
+})
+
+test('腾讯附加列：万元换成元；科创板成交量是股，换回手；旧地址没有这两列就留空', () => {
+  // 600519、688981 在 2026-12-24 的真实行
+  assert.deepEqual(tencentExtras(['2026-12-24', '1529.57', '1526.75', '1538.00', '1518.00', '20362.00', {}, '0.16', '310797.32', '']), { lots: null, amount: 3107973200, turnover: 0.16 })
+  assert.deepEqual(tencentExtras(['2026-12-24', '111.62', '113.50', '113.59', '109.50', '30630174.00', {}, '1.53', '342925.93', '0.00', '0.00']), { lots: 306302, amount: 3429259300, turnover: 1.53 })
+  assert.deepEqual(tencentExtras(['2026-12-24', '1529.57', '1526.75', '1538.00', '1518.00', '20362.00']), { lots: null, amount: null, turnover: null })
 })
 
 test('可转债没有除权：腾讯只返回不复权 day 时照样更新，不沿用旧明细', async () => {

@@ -6,14 +6,15 @@ import { BIG_REPORT, bigRows } from './coverage202612/priorityBig'
 import { EVENT_REPORT, eventRows } from './coverage202612/priorityEvent'
 import { HK2_REPORT, hk2Rows } from './coverage202612/priorityHk2'
 import { POOL_REPORT, poolRows } from './coverage202612/priorityPool'
+import { FIN_REPORT, finRows } from './coverage202612/priorityFin'
 import { HK_REPORT, hkRows } from './coverage202612/priorityHk'
 import { scenarioPriceText } from './scenarioPrice'
 
 const directory = 'public/research/hk-2026-10-07'
 const read = (name: string) => JSON.parse(readFileSync(resolve(directory, name), 'utf8'))
 let companies: Company[]
-/** 2026-12-24 按最新披露复核、换了情景和报告的：priorityHk.ts 十一家、priorityBig.ts 六家、priorityEvent.ts 药明康德、priorityHk2.ts 十六家、priorityPool.ts 舜宇 */
-const REVIEWED = new Map([[hkRows, HK_REPORT], [bigRows, BIG_REPORT], [eventRows, EVENT_REPORT], [hk2Rows, HK2_REPORT], [poolRows, POOL_REPORT]].flatMap(([rows, report]) =>
+/** 2026-12-24 按最新披露复核、换了情景和报告的：priorityHk.ts 十一家、priorityBig.ts 六家、priorityEvent.ts 药明康德、priorityHk2.ts 十六家、priorityPool.ts 舜宇、priorityFin.ts 十四家 */
+const REVIEWED = new Map([[hkRows, HK_REPORT], [bigRows, BIG_REPORT], [eventRows, EVENT_REPORT], [hk2Rows, HK2_REPORT], [poolRows, POOL_REPORT], [finRows, FIN_REPORT]].flatMap(([rows, report]) =>
   (rows as typeof hkRows).filter(s => s.key.startsWith('hk:')).map(s => [s.key.slice(3), report as string] as const)))
 // 换过结论的公司：10-07 的结论移入存档行。腾讯先按三季报换过一次（financialOverrides.ts），10-07 的在「更早结论」行
 const judgmentOf = (c: Company) => (c.metrics.find(([label]) => label.startsWith('上轮存档·更早结论')) ?? c.metrics.find(([label]) => label === '上轮结论存档'))?.[1] ?? c.headline
@@ -78,7 +79,7 @@ describe('港股本轮研究不会被历史手工页和筛选数据覆盖', () =
     expect(find('02015').metrics.find(([k]) => k === '原件财务核读')?.[1]).toContain('2026放右')
     expect(find('09961').pitfalls?.join(' ')).toContain('罚款35.21亿')
     expect(find('09866').pitfalls?.join(' ')).toContain('交割后预期持股30%')
-    expect(find('00939').metrics.find(([k]) => k === '研究复核')?.[1]).toContain('实际4.62%')
+    expect(find('00939').metrics.find(([k]) => k === '上轮结论存档')?.[1]).toContain('实际4.62%') // 12-25 换了新结论，旧结论留档
   })
 
   it('数值草案不能冒充完整两方法估值，缺少价格者保持缺失', () => {

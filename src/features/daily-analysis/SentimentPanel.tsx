@@ -1,4 +1,5 @@
-import { Card, Stat, StatGrid } from '../../components/ui'
+import { Stat, StatGrid } from '../../components/ui'
+import PlainFold from '../../components/PlainFold'
 import { valueText } from './Panels'
 import type { DailySnapshot, MarketBreadth, MarketSentiment, SentimentError, SentimentIncomplete } from './types'
 
@@ -48,13 +49,17 @@ function Breadth({ block }: { block: MarketSentiment['breadth'] }): JSX.Element 
 export function SentimentPanel({ data }: { data: DailySnapshot }): JSX.Element {
   const s = data.sentiment
   if (!s) {
-    return <Card as="section" title="市场情绪" description="涨跌统计、市场量能、涨停表现、大幅回撤与权重表现。">
+    return <PlainFold id="daily-sentiment" title="市场情绪" plain="这一天没拿到这项数据。">
+      <p className="daily-note">涨跌统计、市场量能、涨停表现、大幅回撤与权重表现。</p>
       <p className="sentiment-unavailable">这个交易日的快照没有市场情绪数据（该功能上线前归档的快照不含此项），不补算、不编造。</p>
-    </Card>
+    </PlainFold>
   }
   const { turnover, limitUp, drawdown, weight } = s
+  const plain = failed(s.breadth) ? '涨跌家数没拿到，点开看其它几项。'
+    : `上涨 ${s.breadth.up} 家、下跌 ${s.breadth.down} 家${s.breadth.medianPct === null ? '' : `，排在正中间的那只股票${s.breadth.medianPct > 0 ? '涨' : s.breadth.medianPct < 0 ? '跌' : '平'} ${Math.abs(s.breadth.medianPct).toFixed(2)}%`}。`
   return (
-    <Card as="section" title="市场情绪" description={`全部由公开行情自算，数据日期 ${s.asOf}。各块独立取数，某一块失败不影响其它块。`}>
+    <PlainFold id="daily-sentiment" title="市场情绪" plain={plain}>
+      <p className="daily-note">全部由公开行情自算，数据日期 {s.asOf}。各块独立取数，某一块失败不影响其它块。</p>
       <Breadth block={s.breadth} />
 
       <div className="sentiment-grid">
@@ -109,6 +114,6 @@ export function SentimentPanel({ data }: { data: DailySnapshot }): JSX.Element {
           </>
         )}
       </section>
-    </Card>
+    </PlainFold>
   )
 }

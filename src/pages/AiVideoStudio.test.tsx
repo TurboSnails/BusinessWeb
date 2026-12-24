@@ -1,5 +1,5 @@
 import React from 'react'
-import { render, screen, within } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
 import AiVideoStudio from './AiVideoStudio'
@@ -41,4 +41,16 @@ describe('自由之路 · AI 视频工作室', () => {
     const cited = new Set([...MODELS_A, ...MODELS_B].flatMap(r => r.refs))
     for (const n of cited) expect(document.getElementById(`avs-ref-${n}`)).toBeTruthy()
   })
+})
+
+it('第一屏先说结论，章节默认收起、能点开', () => {
+  cleanup()
+  const { container } = render(<MemoryRouter><AiVideoStudio /></MemoryRouter>)
+  expect(container.querySelector('[data-testid="avs-card"]')?.textContent).toContain('还只是一份设计图')
+  const folds = [...container.querySelectorAll<HTMLDetailsElement>('details.pf-fold')]
+  expect(folds.length).toBeGreaterThan(5)
+  expect(folds.filter(f => f.open)).toHaveLength(0)
+  const fold = container.querySelector<HTMLDetailsElement>('#avs-strategy > details')!
+  fireEvent.click(fold.querySelector('summary')!)
+  expect(fold.open).toBe(true)
 })

@@ -24,8 +24,32 @@ const sentimentBreadth = z.object({
     z.object({ status: z.literal('error'), quick: quickBreadth }),
   ]),
 })
+// 完整的情绪面，每日复盘页「市场情绪」用。哪一块对不上就整份不带，不影响快照其它数据
+const pctValue = z.number().finite().nullable()
+const sentimentStock = z.object({ code: z.string().regex(/^\d{6}$/), name: z.string().max(80), pct: z.number().finite() })
+const sentimentFailed = z.object({ status: z.literal('error'), reason: z.string().max(500), quick: quickBreadth.optional() })
+const BUCKET_KEYS = ['limitUp', 'above7', 'from5To7', 'from3To5', 'from0To3', 'flat', 'from0ToMinus3', 'fromMinus3ToMinus5', 'fromMinus5ToMinus7', 'belowMinus7', 'limitDown'] as const
+const sentimentFull = z.object({
+  asOf: date,
+  sources: z.array(z.object({ id: z.string().max(80), label: z.string().max(100), url: z.string().url().startsWith('https://'), date: date.nullable(), status: z.enum(['ready', 'partial', 'unavailable', 'undated']), note: z.string().max(500), fetchedAt: z.string().max(40) })).max(20),
+  breadth: z.discriminatedUnion('status', [
+    z.object({
+      status: z.literal('ready'), total: stockCount, up: stockCount, down: stockCount, flat: stockCount, suspended: stockCount, medianPct: pctValue,
+      buckets: z.object(Object.fromEntries(BUCKET_KEYS.map(k => [k, stockCount])) as Record<typeof BUCKET_KEYS[number], typeof stockCount>),
+    }),
+    z.object({ status: z.literal('incomplete'), reason: z.string().max(500), expected: stockCount, received: stockCount.nullable(), quick: quickBreadth.optional() }),
+    sentimentFailed,
+  ]),
+  turnover: z.discriminatedUnion('status', [z.object({ status: z.literal('ready'), amount: z.number().finite().nonnegative(), vsPreviousPct: pctValue, vsFiveDayAveragePct: pctValue }), sentimentFailed]),
+  limitUp: z.discriminatedUnion('status', [z.object({ status: z.literal('ready'), yesterdayCount: stockCount, averagePct: pctValue, redRate: rate, reLimitUpCount: stockCount, brokenCount: stockCount, sealRate: rate }), sentimentFailed]),
+  drawdown: z.discriminatedUnion('status', [z.object({ status: z.literal('ready'), threshold: z.number().finite(), count: stockCount, consecutiveCount: stockCount.nullable(), stocks: z.array(sentimentStock).max(10000) }), sentimentFailed]),
+  weight: z.discriminatedUnion('status', [z.object({
+    status: z.literal('ready'), indices: z.array(z.object({ symbol: z.string().max(20), code: z.string().max(20), name: z.string().max(80), change: z.number().finite() })).max(20), blueChips: z.array(sentimentStock).max(100),
+    averagePct: pctValue, marketMedianPct: pctValue, strength: z.enum(['strong', 'weak', 'equal']).nullable(),
+  }), sentimentFailed]),
+})
 export const snapshotSchema = z.object({
-  sentiment: sentimentBreadth.optional().catch(undefined),
+  sentiment: z.unknown().optional(),
   quickBreadth: quickBreadth.optional().catch(undefined),
   schemaVersion: z.literal(1), dataDate: date, fetchedAt: z.string().datetime(), session: z.enum(['intraday', 'closed', 'previous']),
   metrics: z.object({ ztCount: count, ztOpen: count, ztSealRate: rate, dtCount: count, dtOpen: count, dtSealRate: rate, volume: amount, upCount: count, downCount: count, lbCount: count, maxBoard: count, lbRate: rate }),
@@ -34,7 +58,10 @@ export const snapshotSchema = z.object({
   rankings: z.object({ amount: z.array(index.extend({ amount, turnover: amount })).max(5), turnover: z.array(index.extend({ amount, turnover: amount })).max(5) }),
   flows: z.object({ inflow: z.array(flow).max(5), outflow: z.array(flow).max(5) }),
   sources: z.array(z.object({ id: z.enum(['indices', 'limitUp', 'brokenUp', 'limitDown', 'amountRank', 'turnoverRank', 'flows']), label: z.string().max(100), url: z.string().url().startsWith('https://'), date: date.nullable(), status: z.enum(['ready', 'partial', 'unavailable', 'undated']), note: z.string().max(500) })).min(1).max(7),
-}).transform(({ sentiment, ...snapshot }) => {
+}).transform(({ sentiment: raw, ...rest }): DailySnapshot => {
+  const sentiment = sentimentBreadth.safeParse(raw).data
+  const full = sentimentFull.safeParse(raw).data
+  const snapshot = full && full.asOf === rest.dataDate ? { ...rest, sentiment: full } : rest
   // 情绪面单独采集。只采用同一交易日、家数能核对的完整统计，不跨来源拼接单边数据。
   const { metrics } = snapshot
   if (metrics.upCount !== null || metrics.downCount !== null || sentiment?.asOf !== snapshot.dataDate) return snapshot
@@ -49,10 +76,11 @@ export function mergeSnapshots(...groups: DailySnapshot[][]): DailySnapshot[] {
   const rows = new Map<string, DailySnapshot>()
   for (const snapshot of groups.flat()) {
     const previous = rows.get(snapshot.dataDate)
-    // 同一份快照在旧版本缓存中可能没有保留涨跌家数。
+    // 同一份快照在旧版本缓存中可能没有保留涨跌家数或市场情绪。
     const restored = previous && previous.fetchedAt === snapshot.fetchedAt
-      && previous.metrics.upCount === null && previous.metrics.downCount === null
-      && snapshot.metrics.upCount !== null && snapshot.metrics.downCount !== null
+      && ((previous.metrics.upCount === null && previous.metrics.downCount === null
+        && snapshot.metrics.upCount !== null && snapshot.metrics.downCount !== null)
+        || (!previous.sentiment && !!snapshot.sentiment))
     if (!previous || restored || canReplaceSnapshot(previous, snapshot)) rows.set(snapshot.dataDate, snapshot)
   }
   return [...rows.values()].sort((a, b) => b.dataDate.localeCompare(a.dataDate)).slice(0, 60)

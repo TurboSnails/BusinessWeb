@@ -23,6 +23,16 @@ export function parseKlines(body, code, date) {
   if (rows.some(r => [r.open, r.close, r.high, r.low].some(v => v !== null && v < 0) || (r.high !== null && r.low !== null && r.high < r.low))) throw new Error(`${code} K 线价格异常`)
   return rows
 }
+/**
+ * 腾讯 newfqkline 的行：第 8 列换手率（%）、第 9 列成交额（万元）；旧地址没有这两列，返回空。
+ * 成交量多数是手，科创板给的是股：用成交额 ÷ 成交量和收盘价比，差一百倍的就是股，换回手。
+ */
+export function tencentExtras(row) {
+  const close = Number(row[2]), volume = Number(row[5]), turnover = Number(row[7]), wan = Number(row[8])
+  if (row[7] == null || row[7] === '' || !Number.isFinite(turnover) || turnover < 0 || !(wan > 0)) return { lots: null, amount: null, turnover: null }
+  const amount = Math.round(wan * 1e4), perUnit = volume > 0 ? amount / volume : NaN
+  return { lots: perUnit < close * 10 ? Math.round(volume / 100) : null, amount, turnover }
+}
 /** 由存档的收盘及除权可比昨收重建相对最新价的历史。缺日即截断，缺量额不估算。 */
 export function klinesFromCloseArchive(days, code, date) {
   const rows = []

@@ -6,6 +6,7 @@ import { loadDailyAnalysis, loadDailySnapshots } from '../features/daily-analysi
 import { BoardLadder, DataNotes, MarketOverview, MarketStats, Rankings, SectorFlows, timeText } from '../features/daily-analysis/Panels'
 import { SentimentPanel } from '../features/daily-analysis/SentimentPanel'
 import { TrendSection } from '../features/daily-analysis/TrendSection'
+import { DayCard } from '../features/daily-analysis/DayCard'
 import '../styles/daily-analysis.css'
 
 export default function DailyAnalysis(): JSX.Element {
@@ -55,6 +56,8 @@ export default function DailyAnalysis(): JSX.Element {
     {data && <p className="daily-note" role="status">采集时间：{timeText(data.fetchedAt)}（北京时间）{loading ? '。正在更新，继续显示已有快照…' : '。'}</p>}
     {error && <div className="ui-callout ui-callout--warn" role="alert">{error}</div>}
     {data ? <>
+      <DayCard data={data} previous={snapshots.find(snapshot => snapshot.dataDate < data.dataDate)} history={selected !== 'latest'} stale={/获取失败|获取超时/.test(error ?? '')} />
+      <div className="daily-folds">
       <MarketOverview data={data} />
       <TrendSection snapshots={snapshots} selected={data.dataDate} onSelect={date => { setSelected(date); window.scrollTo?.({ top: 0 }) }} />
       <MarketStats data={data} />
@@ -62,6 +65,7 @@ export default function DailyAnalysis(): JSX.Element {
       <BoardLadder data={data} />
       <Rankings data={data} />
       <SectorFlows data={data} />
+      </div>
       <DataNotes data={data} />
     </> : <EmptyState title={loading ? '正在获取自动复盘…' : '暂未取得复盘数据'}>{loading ? '正在核验行情日期和各项统计。' : '请刷新重试，也可以前往历史旧版查看原有手工记录。'}</EmptyState>}
   </Page>

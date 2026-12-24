@@ -1,0 +1,21 @@
+/* 长篇教程 / 计划页：大白话卡片 + 一章一块收起（components/PlainCard、PlainFold） */
+.gp-page .page-head { margin-bottom: 12px; padding-bottom: 8px; }
+.gp-page .plain-card { margin-top: 12px; }
+.gp-page .plain-card dd { min-width: 0; overflow-wrap: anywhere; }
+.gp-page section.pf-wrap { scroll-margin-top: 112px; }
+.gp-page .pf-body > .opc-head { margin-bottom: 16px; }
+.gp-page .pf-body > :first-child,
+.gp-page .pf-body .learning-document > :first-child { margin-top: 0; }
+.gp-page .pf-body .opc-journey { margin-top: 0; }
+.learning-page .learning-progress { margin: 12px 0; padding: 16px; }
+.gp-weeks > summary { padding: 6px 0; color: var(--accent-ink); cursor: pointer; }
+.gp-day { margin: 16px 0; }
+.gp-day summary { cursor: pointer; }
+.gp-day summary h3 { display: inline; margin: 0; }
+.gp-day .learning-days { margin-top: 6px; }
+.gp-day .learning-check { margin: 0; }
+
+@media (max-width: 640px) {
+  .gp-page .skill-guide-toc { margin: 12px 0; padding: 10px 14px; }
+  .gp-page .skill-guide-toc ol { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
+}

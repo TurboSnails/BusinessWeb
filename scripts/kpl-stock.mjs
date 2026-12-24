@@ -12,11 +12,15 @@ import { datasetPayload } from './lib/dataset-envelope.mjs'
 import { TENCENT_KLINE, fetchTencentRows, tencentToEmKlines } from './lib/em-kline.mjs'
 import { envelopeFor } from './lib/dataset-specs.mjs'
 import { parseCloses, snapshotComplete } from './kpl-review-lib.mjs'
-import { cyq, intervalStats, klinesFromCloseArchive, mergeUniverse, monthlyReturns, num, parseKlines, parseLhb, parseTop, parseValuation, snapshotAllowed, valuationBand } from './kpl-stock-lib.mjs'
+import { cyq, intervalStats, klinesFromCloseArchive, mergeUniverse, monthlyReturns, num, parseKlines, parseLhb, parseTop, parseValuation, snapshotAllowed, tencentExtras, valuationBand } from './kpl-stock-lib.mjs'
 
 const OUT = 'public/data/kpl-stock.json', RAW = 'data-raw/kpl-stock'
 const API = 'https://datacenter-web.eastmoney.com/api/data/v1/get'
 const TENCENT_KLINE_ALTERNATE = TENCENT_KLINE.replace('web.ifzq.gtimg.cn', 'ifzq.gtimg.cn')
+// newfqkline 比 fqkline 多换手率（第 8 列，%）和成交额（第 9 列，万元），但问多了会成段拒绝：
+// 取整段历史时先歇一下再问两轮，还不行才退回只有价量的旧地址（那样筹码分布会是空的）
+const withTurnover = endpoint => endpoint.replace('/fqkline/', '/newfqkline/')
+const TURNOVER_ENDPOINTS = [withTurnover(TENCENT_KLINE_ALTERNATE), withTurnover(TENCENT_KLINE)]
 const KLINE_QUALITY = { 'review-closes': 0, tencent: 1, eastmoney: 2 }
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/130.0 Safari/537.36'
 const read = (file, fallback = null) => { try { return JSON.parse(fs.readFileSync(file, 'utf8')) } catch { return fallback } }
@@ -25,7 +29,7 @@ const shardFile = code => `kpl-stock-${code.slice(0, 3)}.json`
 // 只在确定发布后取整压缩。历史分位始终在原始日频数值上计算。
 const encode = value => JSON.stringify(value, (_k, v) => typeof v === 'number' ? Math.round(v * 1e6) / 1e6 : v)
 
-export async function run({ now = new Date(), get: suppliedGet, root = '.', budgetMs = 420_000 } = {}) {
+export async function run({ now = new Date(), get: suppliedGet, root = '.', budgetMs = 420_000, pauseMs = suppliedGet ? 0 : 1500 } = {}) {
   const started = performance.now(), date = new Date(now.getTime() + 8 * 3600_000).toISOString().slice(0, 10)
   if (!snapshotAllowed(date, now)) return { written: false, reason: `${date} 非受支持交易日或北京 15:10 前` }
   const deadline = AbortSignal.timeout(budgetMs), network = new AbortController()
@@ -110,6 +114,8 @@ export async function run({ now = new Date(), get: suppliedGet, root = '.', budg
     let tencentCount = 0, archiveCount = 0
     let eastmoneyFailures = 0, eastmoneyRetryAt = 0
     let tencentFailures = 0, tencentRetryAt = 0
+    // 连着几只股票歇过再问还是不行，就当这一轮取不到换手率，不再等，免得把时间耗光
+    let turnoverMisses = 0
     const tencentSources = new Set()
     const kline = async (code, latestOnly, needToday) => {
       const begin = latestOnly ? date.replaceAll('-', '') : fromKline
@@ -138,7 +144,15 @@ export async function run({ now = new Date(), get: suppliedGet, root = '.', budg
         }, { get: async url => {
           const symbol = new URL(url).searchParams.get('param')?.split(',')[0]
           let last
-          for (const endpoint of [TENCENT_KLINE_ALTERNATE, TENCENT_KLINE]) {
+          // 只核对最新一天时用不到换手率，先问旧地址，把新地址的次数留给整段历史
+          const rounds = latestOnly || turnoverMisses >= 5 ? 1 : 3
+          const attempts = latestOnly ? [TENCENT_KLINE, ...TURNOVER_ENDPOINTS]
+            : [...Array.from({ length: rounds }, (_, i) => [...(i ? [pauseMs * i] : []), ...TURNOVER_ENDPOINTS]).flat(), TENCENT_KLINE]
+          for (const endpoint of attempts) {
+            if (typeof endpoint === 'number') {
+              if (performance.now() - started < budgetMs * 0.7) await new Promise(r => setTimeout(r, endpoint))
+              continue
+            }
             try {
               const body = await get(url.replace(TENCENT_KLINE, endpoint), 1)
                 // 可转债没有除权，腾讯只给不复权的 day（即它的前复权）；股票仍只认 qfqday
@@ -146,16 +160,19 @@ export async function run({ now = new Date(), get: suppliedGet, root = '.', budg
                 if (!Array.isArray(bars) || !bars.length) throw new Error('腾讯未返回前复权日 K')
                 if (needToday && bars.at(-1)?.[0] !== date) throw new Error('腾讯日 K 未到目标日')
               tencentSources.add(endpoint)
+              if (!latestOnly) turnoverMisses = endpoint === TENCENT_KLINE ? turnoverMisses + 1 : 0
               return body
             } catch (e) { last = e }
           }
           throw last
         } })
         const available = fields.split(',').filter(f => f !== 'f57' && f !== 'f61').join(',')
+        const extras = new Map(raw.map(r => [r[0], tencentExtras(r)]))
         const klines = tencentToEmKlines(raw, available, { needPrev: latestOnly && raw.length > 1 }).map(line => {
-          const cells = line.split(',')
-          cells.splice(6, 0, '-')
-          return [...cells, '-'].join(',')
+          const cells = line.split(','), extra = extras.get(cells[0])
+          if (extra?.lots) cells[5] = String(extra.lots)
+          cells.splice(6, 0, extra?.amount ?? '-')
+          return [...cells, extra?.turnover ?? '-'].join(',')
         })
         const rows = parseKlines({ data: { code, klines } }, code, date)
         if (needToday && rows.at(-1).date !== date) throw new Error('腾讯日 K 未到目标日')
@@ -192,7 +209,9 @@ export async function run({ now = new Date(), get: suppliedGet, root = '.', budg
           const latest = rows.at(-1)
           if (!(latest.close > 0)) throw new Error(`${stock.code} 收盘价无效`)
           let detail
-          if (old?.asOf === latest.date && KLINE_QUALITY[old.klineSource ?? 'eastmoney'] >= KLINE_QUALITY[source]) { detail = { ...old }; delete detail.stale; reused++ }
+          // 腾讯旧地址没有换手率，筹码是空的：同一天重跑时再取一次，看能不能补上
+          const complete = old?.chips || old?.klineSource !== 'tencent' || source !== 'tencent'
+          if (old?.asOf === latest.date && complete && KLINE_QUALITY[old.klineSource ?? 'eastmoney'] >= KLINE_QUALITY[source]) { detail = { ...old }; delete detail.stale; reused++ }
           else {
             const history = latestOnly ? await kline(stock.code, false, stock.lists.length > 0) : { rows, source }
             detail = { code: stock.code, name: stock.name, asOf: latest.date, close: latest.close, pct: latest.pct, industry: '', concepts: [], intervals: intervalStats(history.rows), months: monthlyReturns(history.rows, latest.date), chips: cyq(history.rows), klineSource: history.source, valuation: null, valuationReason: null }

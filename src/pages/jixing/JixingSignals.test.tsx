@@ -40,10 +40,20 @@ describe('今天几星 · 牛熊信号板', () => {
     const broken = screen.getByText('新股破发率（近 60 个交易日）').closest('li')!
     expect(within(broken).getByText('不判')).toBeTruthy()
     expect(within(broken).getByText('0.0%')).toBeTruthy()
-    const btn = within(buffett).getByRole('button', { name: '查看历史' })
-    fireEvent.click(btn)
-    expect(btn.getAttribute('aria-expanded')).toBe('true')
+    // 每个指标默认只占一小行，点开才画历史图
+    const detail = buffett.querySelector('details')!
+    expect(detail.open).toBe(false)
+    expect(within(buffett).queryByRole('img', { name: '巴菲特指标 历史' })).toBeNull()
+    detail.open = true
+    fireEvent(detail, new Event('toggle'))
     expect(within(buffett).getByRole('img', { name: '巴菲特指标 历史' })).toBeTruthy()
+    expect(detail.querySelector('summary')!.textContent).toContain('比近 10 年 56.8% 的时候高')
+    // 两组默认打开并各有一句结果；计数和口径收着
+    const valuation = screen.getByRole('region', { name: '定量：估值' })
+    expect(valuation.querySelector('details')!.open).toBe(true)
+    expect(valuation.textContent).toContain('2 项里便宜 2 项、一般 0 项、贵 0 项')
+    expect(screen.getByRole('region', { name: '情绪：资金与参与度' }).textContent).toContain('3 项里偏热 1 项、不冷不热 0 项、偏冷 1 项，不判 1 项')
+    expect(screen.getByRole('region', { name: '信号计数' }).querySelector('details')!.open).toBe(false)
     expect(screen.getByText(/老基金规模/)).toBeTruthy()
     expect(screen.getByText(/限购基金占比/)).toBeTruthy()
     expect(screen.getByRole('heading', { name: '市场消息' })).toBeTruthy()
@@ -52,10 +62,24 @@ describe('今天几星 · 牛熊信号板', () => {
     expect(document.body.textContent).not.toMatch(/建议买入|建议卖出|定投建议/)
   })
 
+  it('市场消息先露 3 条，点「再看」露出其余', async () => {
+    const data = signalsFixture()
+    const news = [1, 2, 3, 4, 5].map(n => ({ date: `2024-09-0${6 - n}`, title: `消息${n}`, url: `https://www.gov.cn/${n}`, source: '中国政府网' }))
+    renderPage({ ...data, news })
+    const box = await screen.findByRole('region', { name: '市场消息' })
+    expect(box.textContent).toContain('共 5 条政策消息，最新一条是 2024 年 9 月 5 日的。')
+    expect(within(box).queryByRole('link', { name: '消息4' })).toBeNull()
+    expect(box.querySelector('details')!.open).toBe(false)
+    fireEvent.click(within(box).getByRole('button', { name: '再看 2 条' }))
+    expect(within(box).getByRole('link', { name: '消息5' })).toBeTruthy()
+  })
+
   it('数据缺失时显示 LoadError 与重试', async () => {
     renderPage(null, false)
     expect((await screen.findByRole('alert')).textContent).toContain('数据暂时取不到')
     expect(screen.getByRole('button', { name: '重试' })).toBeTruthy()
+    expect(screen.queryByTestId('jx-plain')).toBeNull()
+    expect(screen.queryByRole('region', { name: '定量：估值' })).toBeNull()
   })
 
   it('校验器拒绝未知信号、晚于数据日的日期与字符串数字', () => {

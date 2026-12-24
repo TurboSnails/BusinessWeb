@@ -48,3 +48,24 @@ it('存储不可写时明确提示进度未保存', () => {
   fireEvent.click(screen.getByRole('checkbox', { name: 'Day 1 已完成' }))
   expect(screen.getByRole('alert').textContent).toContain('无法保存')
 })
+
+const openIds = (root: ParentNode) => [...root.querySelectorAll<HTMLDetailsElement>('details.pf-fold')].filter(f => f.open).map(f => f.parentElement!.id)
+
+it('没有进度只展开第一周；每天的正文收起、勾选框露在外面', () => {
+  const { container } = wrap()
+  expect(screen.getByTestId('roadmap-card').textContent).toContain('现在学第 1 周')
+  expect(openIds(container)).toEqual(['5-week-1typescript-与-web-基础'])
+  const box = screen.getByRole('checkbox', { name: 'Day 1 已完成' })
+  expect(box.closest('.gp-day')).toBeTruthy()
+  expect(box.closest('.gp-day details')).toBeNull()
+})
+
+it('按进度展开当前那一周；勾选过程中不自动收起', () => {
+  localStorage.setItem('businessweb.ai-fullstack-progress.v1', JSON.stringify(['day-15']))
+  const { container } = wrap()
+  expect(screen.getByTestId('roadmap-card').textContent).toContain('现在学第 3 周')
+  expect(openIds(container)).toEqual(['7-week-3nextjs-应用开发'])
+  fireEvent.click(screen.getByRole('checkbox', { name: 'Day 22 已完成' }))
+  expect(screen.getByTestId('roadmap-card').textContent).toContain('现在学第 4 周')
+  expect(openIds(container)).toEqual(['7-week-3nextjs-应用开发'])
+})

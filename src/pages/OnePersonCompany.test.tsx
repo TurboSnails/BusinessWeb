@@ -1,5 +1,5 @@
 import React from 'react'
-import { render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
 import OnePersonCompany from './OnePersonCompany'
@@ -40,7 +40,8 @@ describe('OnePersonCompany 页面', () => {
     wrap()
     expect(screen.getByRole('heading', { level: 1, name: '我的一人公司' })).toBeTruthy()
     expect(screen.getByRole('link', { name: '自由之路' }).getAttribute('href')).toBe('/life')
-    expect(screen.getByText(/「视觉设计与审美」/)).toBeTruthy()
+    expect(screen.getByTestId('opc-card').textContent).toContain('「视觉设计与审美」')
+    expect(document.getElementById('opc-course')!.textContent).toContain('「视觉设计与审美」')
     expect(screen.queryByText(/这周在学/)).toBeNull()
   })
 
@@ -87,4 +88,16 @@ describe('OnePersonCompany 页面', () => {
     expect(text).toMatch('一个客户都还没有')
     expect(text).toMatch('不是收益承诺')
   })
+})
+
+it('第一屏先说结论，章节默认收起、能点开', () => {
+  cleanup()
+  const { container } = render(<MemoryRouter><OnePersonCompany /></MemoryRouter>)
+  expect(container.querySelector('[data-testid="opc-card"]')?.textContent).toContain('不辞职')
+  const folds = [...container.querySelectorAll<HTMLDetailsElement>('details.pf-fold')]
+  expect(folds.length).toBeGreaterThan(5)
+  expect(folds.filter(f => f.open)).toHaveLength(0)
+  const fold = container.querySelector<HTMLDetailsElement>('#opc-why > details')!
+  fireEvent.click(fold.querySelector('summary')!)
+  expect(fold.open).toBe(true)
 })

@@ -9,7 +9,9 @@ import { money, num, pct, tone } from '../../features/kpl-daban/StockTable'
 import { isMissingDataError, loadDataJson } from '../../utils/dataJson'
 import { datasetPayload } from '../../utils/datasetEnvelope'
 import { FqProfileCard } from '../../features/fundamental-quant/profile/FqProfileCard'
-import PlainCard from '../../components/PlainCard'
+import PlainCard, { type PlainRow } from '../../components/PlainCard'
+import PlainFold from '../../components/PlainFold'
+import { dayLabel, Method, useMore } from '../../features/kpl-board/plain'
 import '../../styles/market-mood.css'
 import '../../styles/kpl-stock.css'
 
@@ -70,29 +72,62 @@ function Valuation({ band: b, label }: { band: Band; label: string }): JSX.Eleme
     {b.status !== 'loss' && <MoodChart points={b.points} label={`${label} 历史估值`} format={v => `${num(v, 2)}倍`} refs={b.levels.flatMap((value, i) => value === null ? [] : [{ value, label: `${LEVEL_NAMES[i]} ${num(value, 2)}` }])} />}
   </section>
 }
+const moved = (x: number): string => (x > 0 ? `涨了 ${pct(x, 2, false)}` : x < 0 ? `跌了 ${pct(-x, 2, false)}` : '没涨没跌')
+/** 现在贵不贵：只把历史分位换个说法。亏钱的公司没有市盈率可比 */
+function dear(b: Band | undefined): string | null {
+  if (!b) return null
+  if (b.status === 'loss') return '亏钱，这个比不了'
+  return b.status === 'ok' && b.percentile !== null ? `比过去 ${Math.floor(b.percentile)}% 的日子贵` : null
+}
+function Summary({ d }: { d: StockDetail }): JSX.Element {
+  const near = d.intervals.find(r => r.days === 20)
+  const change = near?.change ?? null, drawdown = near?.drawdown ?? null
+  const row = (id: string, label: string, word: string | null): PlainRow => ({ id, label, word: word ?? '没拿到', tone: word === null ? 'missing' : 'mid' })
+  const v = d.valuation
+  return <PlainCard testId="kpl-plain" title={`${d.name}：${change === null ? '近 20 个交易日涨跌算不了' : `近 20 个交易日${moved(change)}`}`}
+    action="只看不买。下面是过去的数，不代表以后会涨还是会跌。"
+    rows={[
+      row('day', `${dayLabel(d.asOf)}这一天`, d.pct === null ? null : moved(d.pct)),
+      row('near', '近 20 个交易日', change === null ? null : pct(change)),
+      row('fall', '这期间最多跌过', drawdown === null ? null : pct(drawdown, 2, false)),
+      row('pe', '按赚的钱算，现在', dear(v?.pe)),
+      row('pb', '按公司家底算，现在', dear(v?.pb)),
+    ]}
+    note={v?.pe.from && v.pe.date ? `贵不贵是和 ${v.pe.from.slice(0, 4)} 年以来的自己比，算到 ${dayLabel(v.pe.date)}。` : undefined} />
+}
 function Detail({ d }: { d: StockDetail }): JSX.Element {
-  return <>
-    <Card title={`${d.name} ${d.code}`} as="section" className="mm-card" description={`日 K 截至 ${d.asOf} · ${d.industry || '行业资料暂缺'}`}>
+  const span = (days: number): string => {
+    const change = d.intervals.find(r => r.days === days)?.change ?? null
+    return `近 ${days} 日${change === null ? '算不了' : moved(change)}`
+  }
+  const rose = d.months.filter(m => m.value !== null && m.value > 0).length, sank = d.months.filter(m => m.value !== null && m.value < 0).length
+  const pe = dear(d.valuation?.pe), pb = dear(d.valuation?.pb)
+  return <div className="ks-folds">
+    <PlainFold id="ks-company" title={`${d.name} ${d.code}`} plain={`${d.industry || '行业资料暂缺'}；收盘价 ${num(d.close, 2)} 元。`}>
+      <p className="mm-method">日 K 截至 {d.asOf} · {d.industry || '行业资料暂缺'}</p>
       <p className="ks-quote">前复权收盘 <strong>{num(d.close, 2)} 元</strong><span className={tone(d.pct)}>{pct(d.pct)}</span></p>
       {d.concepts.length > 0 && <p className="mm-method">所属概念：{d.concepts.join('、')}</p>}
-    </Card>
-    <Card title="区间统计" as="section" className="mm-card">
+    </PlainFold>
+    <PlainFold id="ks-interval" title="区间统计" plain={`${span(5)}，${span(60)}，${span(250)}。`}>
       <TableWrap label="区间统计表"><table className="ks-table"><thead><tr><th>区间</th><th>涨幅</th><th>最大回撤</th><th>振幅</th><th>平均换手</th><th>成交额合计</th></tr></thead>
         <tbody>{d.intervals.map(r => <tr key={r.days}><th scope="row" title={`${r.from ?? '基期不足'} 至 ${r.to ?? '—'}`}>{r.days} 日</th><td className={tone(r.change)}>{pct(r.change)}</td><td>{pct(r.drawdown, 2, false)}</td><td>{pct(r.amplitude, 2, false)}</td><td>{pct(r.avgTurnover, 2, false)}</td><td>{money(r.amount)}</td></tr>)}</tbody></table></TableWrap>
+      <p className="mm-method">最大回撤是这段时间里从高点最多跌了多少；振幅是最高和最低差多少；换手是有多少股份换了主人。</p>
       <p className="mm-method">{METHOD.interval}</p>
-    </Card>
-    <Card title="月度收益率" as="section" className="mm-card">
+    </PlainFold>
+    <PlainFold id="ks-months" title="月度收益率" plain={d.months.length ? `图里 ${d.months.length} 个月，${rose} 个月涨、${sank} 个月跌。` : '没拿到每个月的涨跌。'}>
       <MoodChart points={d.months} label="月度收益率" kind="bar" colorBy="sign" format={v => pct(v)} tick={date => date.slice(2, 7)} />
       {d.months.some(m => m.partial) && <p className="mm-method">当前月未结束，月内收益截至 {d.asOf}。</p>}
       <p className="mm-method">{METHOD.months}</p>
-    </Card>
-    <Card title="筹码分布（CYQ）" as="section" className="mm-card"><Chips detail={d} /><p className="mm-method">{METHOD.chips}</p><p className="mm-method">{METHOD.chipsStats}</p></Card>
-    <Card title="历史估值带" as="section" className="mm-card">
+    </PlainFold>
+    <PlainFold id="ks-chips" title="筹码分布（估算大家买入成本）" plain={d.chips ? `估算平均买入价 ${num(d.chips.average, 2)} 元，约 ${pct(d.chips.profit, 0, false)} 的股份现在是赚钱的。` : '数据不全，没法估。'}>
+      <Chips detail={d} /><Method><p className="mm-method">{METHOD.chips}</p><p className="mm-method">{METHOD.chipsStats}</p></Method>
+    </PlainFold>
+    <PlainFold id="ks-valuation" title="历史估值带" plain={pe === null && pb === null ? '没拿到估值历史。' : `市盈率（股价是一年赚的钱的几倍）：${pe ?? '没拿到'}；市净率（股价是公司家底的几倍）：${pb ?? '没拿到'}。`}>
       {d.valuation ? <><Valuation band={d.valuation.pe} label="PE(TTM)" /><Valuation band={d.valuation.pb} label="PB" /></> : <EmptyState title="估值历史暂不可用">{d.valuationReason ?? '公开估值报告暂缺。'}</EmptyState>}
       {d.valuation && d.valuationReason && <p className="mm-method">{d.valuationReason}</p>}
       <p className="mm-method">{METHOD.valuation}</p>
-    </Card>
-  </>
+    </PlainFold>
+  </div>
 }
 const LISTS = [{ id: 'all', label: '全部' }, { id: 'zt', label: '今日涨停' }, { id: 'zb', label: '今日炸板' }, { id: 'lhb', label: '龙虎榜' }, { id: 'amount', label: '成交额前列' }] as const
 type List = typeof LISTS[number]['id']
@@ -124,17 +159,22 @@ function StockBody({ data }: { data: StockIndex }): JSX.Element {
   const q = query.trim().toLowerCase()
   const matches = data.stocks.filter(r => q ? r.code.includes(q) || r.name.toLowerCase().includes(q) : list === 'all' || r.lists.includes(list))
   if (!q && list === 'amount') matches.sort((a, b) => (a.rank ?? 101) - (b.rank ?? 101))
-  const select = (r: StockRow): void => { const next = new URLSearchParams(params); next.set('code', r.code); setParams(next) }
+  // 选中股票后名单收短：选中的排最前，只露几条；正在搜索时照常全部显示
+  const short = !!code && !q
+  const { shown, button, reset } = useMore(short ? [...matches].sort((a, b) => Number(b.code === code) - Number(a.code === code)) : matches, 4)
+  const select = (r: StockRow): void => { const next = new URLSearchParams(params); next.set('code', r.code); setQuery(''); reset(); setParams(next) }
   return <>
     <PageDataFreshness checkedAt={data.generatedAt} dataDates={[data.asOf]} note="候选池齐备后收盘更新" />
     {!code && <PlainCard testId="kpl-plain" title="查一只股票：输入名字或代码" action="只看不买。点一只股票，看它最近涨跌和现在贵不贵。"
       rows={[{ id: 'pool', label: '能查到的股票', word: `${data.stocks.length} 只`, tone: 'mid' }]} />}
+    {row && load?.code === row.code && load.state === 'ok' && <Summary d={load.data} />}
     <Card title="股票检索" as="section" className="mm-card">
       <label className="ks-search">代码 / 名称<input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="搜索候选池中的股票" /></label>
-      <Segmented items={[...LISTS]} value={list} onChange={setList} label="股票快捷名单" />
-      <p className="mm-method">{data.asOf} 候选池共 {data.stocks.length} 只 · 当前列表 {matches.length} 只。输入关键词时检索全部保留股票。</p>
-      {matches.length ? <ul className="ks-results">{matches.map(r => <li key={r.code}><button type="button" className={code === r.code ? 'is-selected' : ''} onClick={() => select(r)} aria-pressed={code === r.code}><span>{r.name} <small>{r.code}{r.date < data.asOf ? ` · 行情 ${r.date}` : ''}</small></span><span className={tone(r.pct)}>{pct(r.pct)}</span></button></li>)}</ul> : <EmptyState title="股票不在本页候选池">可切换快捷名单或清空搜索；完整市场检索暂未提供。</EmptyState>}
-      <p className="mm-method">{METHOD.universe}</p>
+      <Segmented items={[...LISTS]} value={list} onChange={id => { setList(id); reset() }} label="股票快捷名单" />
+      <p className="mm-method ks-count">{data.asOf} 候选池共 {data.stocks.length} 只 · 当前列表 {matches.length} 只。输入关键词时检索全部保留股票。</p>
+      {matches.length ? <ul className="ks-results">{(short ? shown : matches).map(r => <li key={r.code}><button type="button" className={code === r.code ? 'is-selected' : ''} onClick={() => select(r)} aria-pressed={code === r.code}><span>{r.name} <small>{r.code}{r.date < data.asOf ? ` · 行情 ${r.date}` : ''}</small></span><span className={tone(r.pct)}>{pct(r.pct)}</span></button></li>)}</ul> : <EmptyState title="股票不在本页候选池">可切换快捷名单或清空搜索；完整市场检索暂未提供。</EmptyState>}
+      {short && matches.length > 0 && button}
+      <Method><p className="mm-method">{METHOD.universe}</p></Method>
     </Card>
     {code && !row && <EmptyState title="股票不在本页候选池">{code} 未被最近的候选池收录，或已因 600 只上限移出。</EmptyState>}
     {row && (load?.code !== row.code || load.state === 'loading') && <p className="mm-empty">正在加载个股详情…</p>}
