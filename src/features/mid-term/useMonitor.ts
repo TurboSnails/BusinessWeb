@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
-import { MID_TERM_THEMES } from '../../data/midTermThemes'
+import { MID_TERM_THEMES, type MidTermTheme } from '../../data/midTermThemes'
 import { loadDataJson } from '../../utils/dataJson'
 import { isCalendarDate } from '../../utils/datasetEnvelope'
+import { settled } from './outcomes'
 import { REVIEW_DAY } from './review'
 
 export const kinds = { risk: '风险提示', report: '新财报', price: '价格跨线', event: '事件到期' }
@@ -50,7 +51,8 @@ export function useMonitor() {
       loadDataJson<Snapshot>('theme-monitor/latest.json', { signal: controller.signal, fresh: true, timeoutMs: 12000 })
         .then(validate).then(snapshot => {
           if (controller.signal.aborted) return
-          setData(snapshot)
+          // 事件已经核对出结果，就不再催着复核
+          setData({ ...snapshot, alerts: snapshot.alerts.filter(a => a.kind !== 'event' || !settled(a.topic as MidTermTheme['id'], a.title)) })
           setFailed(false)
         }).catch(() => { if (!controller.signal.aborted) setFailed(true) })
     }

@@ -15,15 +15,18 @@ const boardStock = z.object({ code: z.string().regex(/^\d{6}$/), name: z.string(
 const index = z.object({ symbol: z.string().regex(/^(sh|sz|bj)\d{6}$/), code: z.string().regex(/^\d{6}$/), name: z.string().max(80), date, price: z.number().positive(), change: z.number().finite() })
 const flow = z.object({ name: z.string().max(80), amount: z.number().finite() })
 const stockCount = z.number().int().min(0).max(100000)
+const quickBreadth = z.object({ up: stockCount, flat: stockCount, down: stockCount })
 const sentimentBreadth = z.object({
   asOf: date,
-  breadth: z.object({
-    status: z.literal('ready'), up: stockCount, down: stockCount,
-    flat: stockCount, suspended: stockCount, total: stockCount,
-  }),
+  breadth: z.discriminatedUnion('status', [
+    z.object({ status: z.literal('ready'), up: stockCount, down: stockCount, flat: stockCount, suspended: stockCount, total: stockCount }),
+    z.object({ status: z.literal('incomplete'), quick: quickBreadth }),
+    z.object({ status: z.literal('error'), quick: quickBreadth }),
+  ]),
 })
 export const snapshotSchema = z.object({
   sentiment: sentimentBreadth.optional().catch(undefined),
+  quickBreadth: quickBreadth.optional().catch(undefined),
   schemaVersion: z.literal(1), dataDate: date, fetchedAt: z.string().datetime(), session: z.enum(['intraday', 'closed', 'previous']),
   metrics: z.object({ ztCount: count, ztOpen: count, ztSealRate: rate, dtCount: count, dtOpen: count, dtSealRate: rate, volume: amount, upCount: count, downCount: count, lbCount: count, maxBoard: count, lbRate: rate }),
   indices: z.array(index).max(3), upStocks: z.array(boardStock).max(10000),
@@ -35,6 +38,8 @@ export const snapshotSchema = z.object({
   // 情绪面单独采集。只采用同一交易日、家数能核对的完整统计，不跨来源拼接单边数据。
   const { metrics } = snapshot
   if (metrics.upCount !== null || metrics.downCount !== null || sentiment?.asOf !== snapshot.dataDate) return snapshot
+  // 明细没取完时只带上沪深两市的家数，另放一个字段，不冒充全市场
+  if (sentiment.breadth.status !== 'ready') return { ...snapshot, quickBreadth: sentiment.breadth.quick }
   const { total, up, down, flat, suspended } = sentiment.breadth
   if (!total || up + down + flat + suspended !== total) return snapshot
   return { ...snapshot, metrics: { ...metrics, upCount: up, downCount: down } }

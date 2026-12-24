@@ -5,6 +5,7 @@ import { MID_TERM_THEMES as themes } from '../../data/midTermThemes'
 import { localDay } from '../../utils/date'
 import { REVIEW_DAY, review, reviewLabel } from './review'
 import { briefs, companyAnchor, eventDay, matchesCompany } from './briefs'
+import { outcomeOf } from './outcomes'
 import { useMonitor } from './useMonitor'
 import { ReviewQueue } from './ReviewQueue'
 import './topic-desk.css'
@@ -50,10 +51,13 @@ export default function TopicDesk() {
   const today = localDay()
   const hits = events.filter(({ theme, event, day }) => (!topic || theme === topic) &&
     [event.what, event.watch, day ?? event.when].some(v => v.toLowerCase().includes(term.trim().toLowerCase())))
-  const dated = hits.filter((e): e is typeof e & { day: string } => e.day !== null).sort((a, b) => a.day.localeCompare(b.day))
+  const known = hits.filter(e => outcomeOf(e.theme.id, e.event.what))
+  const open = hits.filter(e => !known.includes(e))
+  const dated = open.filter((e): e is typeof e & { day: string } => e.day !== null).sort((a, b) => a.day.localeCompare(b.day))
   const periods = [
     { id: 'upcoming', short: '今天起', label: '今天及以后', items: dated.filter(e => e.day >= today) },
-    { id: 'range', short: '区间或待定', label: '时间范围或待公告', items: hits.filter(e => !e.day) },
+    { id: 'range', short: '区间或待定', label: '时间范围或待公告', items: open.filter(e => !e.day) },
+    { id: 'done', short: '已有结果', label: '已核对的结果', items: known },
     { id: 'past', short: '待回查', label: '计划日期已过，需核对结果', items: dated.filter(e => e.day < today).reverse() },
   ]
   const queue = view.id === 'review'
@@ -125,7 +129,7 @@ export default function TopicDesk() {
         <h3>{label} · {items.length}</h3>
         <div className="rf-panel">{items.map(({ theme, index, event, day }) => <Link className="topic-result" key={theme.id + index} to={theme.path + '#mt-event-' + index}>
           <span><strong>{day ?? event.when}</strong><small>{theme.title}</small></span>
-          <span>{event.what}<small>{event.watch}</small></span><ChevronRight size={16} aria-hidden="true" />
+          <span>{event.what}<small>{outcomeOf(theme.id, event.what)?.so ?? event.watch}</small></span><ChevronRight size={16} aria-hidden="true" />
         </Link>)}</div>
       </section>) : <div className="rf-panel topic-list">{matches.map(({ theme, company: c, item }) => <Link className="topic-result topic-result--company" key={theme.id + c.code} to={theme.path + '#' + companyAnchor(c.code)}>
         <CompanyIcon market={marketOf(c)} code={c.code.split(' / ')[0]} label={c.code.split(' / ')[0].replace('.HK', '')} />

@@ -109,12 +109,14 @@ export function broadExecution(item: BroadItem, now = new Date()): { day: string
 const missedText = (day: string, signalDay: string) => `原定 ${md(day, signalDay)}开盘，等下一份收盘记录`
 
 const NOT_BOUGHT_SELL = '信号转弱（没买过，不用卖）'
+/** 没建仓时的卖出信号：过没过那个开盘都一样，没有东西可卖 */
+const nothingToSell = (item: BroadItem, built: boolean) => !built && item.pending === 'sell'
 
 /** ④每只宽基 ETF 一句话：明天要买 / 明天要卖 / 持有中 / 空仓等金叉 */
 export function broadLine(item: BroadItem, asOf: string, built = true, now = new Date()): string {
   const run = broadExecution(item, now)
+  if (nothingToSell(item, built)) return `${item.index}（${item.code}）：${NOT_BOUGHT_SELL}`
   if (run?.passed) return `${item.index}（${item.code}）：${missedText(run.day, item.date)}`
-  if (!built && item.pending === 'sell') return `${item.index}（${item.code}）：${NOT_BOUGHT_SELL}`
   if (item.pending === 'buy') return `${item.index}（${item.code}）：${md(asOf)}出现金叉，${md(run!.day, item.date)}开盘买入`
   if (item.pending === 'sell') return `${item.index}（${item.code}）：收盘确认死叉，${md(run!.day, item.date)}开盘卖出`
   if (!item.holding && item.lastSignal?.side === 'sell' && item.lastSignal.date === asOf) return `${item.index}（${item.code}）：${md(asOf)}死叉（旧快照按当天收盘卖出）`
@@ -172,12 +174,12 @@ export function monthTodo(input: {
     rows.push({ ...RULES.broad, reading: '市场状态待核实', mine: '还没建仓', todo: '等待市场状态更新' })
   } else {
     const held = broad.items.filter(i => (i.holding && i.pending !== 'sell') || i.pending === 'buy')
-    const live = broad.items.filter(i => broadExecution(i, now)?.passed === false)
+    const live = broad.items.filter(i => broadExecution(i, now)?.passed === false || nothingToSell(i, broadBuilt))
     const buys = live.filter(i => i.pending === 'buy')
     const sells = live.filter(i => i.pending === 'sell')
-    const missed = broad.items.filter(i => broadExecution(i, now)?.passed).map(i => `${i.index}${missedText(broadExecution(i, now)!.day, i.date)}`)
+    const missed = broad.items.filter(i => !live.includes(i) && broadExecution(i, now)?.passed).map(i => `${i.index}：${missedText(broadExecution(i, now)!.day, i.date)}`)
     const when = (list: BroadItem[]) => md(broadExecution(list[0], now)!.day, list[0].date)
-    const action = [buys.length ? `${when(buys)}开盘买 ${buys.map(i => i.index).join('、')}` : '', sells.length ? broadBuilt ? `${when(sells)}开盘卖出 ${sells.map(i => i.index).join('、')}` : `${sells.map(i => i.index).join('、')}${NOT_BOUGHT_SELL}` : '', ...missed].filter(Boolean).join('；')
+    const action = [buys.length ? `${when(buys)}开盘买 ${buys.map(i => i.index).join('、')}` : '', sells.length ? broadBuilt ? `${when(sells)}开盘卖出 ${sells.map(i => i.index).join('、')}` : `${sells.map(i => i.index).join('、')}：${NOT_BOUGHT_SELL}` : '', ...missed].filter(Boolean).join('；')
     rows.push({
       ...RULES.broad,
       reading: `${broad.hs300Bull === false ? '熊市（不开新仓）' : '牛市'}；${broad.items.length} 只里该持有 ${held.length} 只${held.length ? `（${held.map(i => i.index).join('、')}）` : ''}`,
@@ -305,11 +307,11 @@ export function useRuleReadings(fetcher?: typeof fetch) {
   if (broad) {
     const sameDay = broad.items.filter(i => i.date === broad.asOf && i.pending)
     const pending = sameDay.filter(i => !broadExecution(i)!.passed)
-    const missed = sameDay.length - pending.length
     const count = broad.items.filter(i => i.holding).length
     const known = typeof broad.hs300Bull === 'boolean'
     const mixedDates = broad.items.some(item => item.date !== broad.asOf)
     const built = !RULES.broad.observing
+    const missed = sameDay.filter(i => !pending.includes(i) && !nothingToSell(i, built)).length
     const selling = pending.some(i => i.pending === 'sell')
     signals.push(withQuality({
       ...RULES.broad, date:broad.asOf, value:count + ' / ' + broad.items.length, label:'规则持有 ETF',
@@ -378,7 +380,7 @@ export function BroadTable({ file, stale, built = !RULES.broad.observing }: { fi
     </div>
     <ul className="rules-etfs">{(pendingOnly ? pending : file.items).map(item => {
       const unknown = !known || stale || item.date !== file.asOf
-      const missed = !unknown && broadExecution(item)?.passed
+      const missed = !unknown && !nothingToSell(item, built) && broadExecution(item)?.passed
       const tone = unknown || missed ? 'muted' : item.pending === 'sell' ? (built ? 'risk' : 'muted') : item.pending === 'buy' ? 'support' : item.holding ? 'info' : 'muted'
       const status = unknown ? '待核实' : missed ? '等新记录' : item.pending === 'sell' ? (built ? '待卖出' : '信号转弱') : item.pending === 'buy' ? (built ? '待买入' : '出现买入信号') : item.holding ? '持有' : '空仓'
       const detail = unknown ? '快照 ' + item.date + '，需核实后再看信号。' : broadLine(item, file.asOf, built).split('：').slice(1).join('：')

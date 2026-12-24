@@ -1,7 +1,7 @@
 .idk-account {
   display: grid; gap: 10px; min-width: 0; box-sizing: border-box;
-  padding: 14px 16px; background: var(--bg-card);
-  border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);
+  padding: 16px clamp(16px, 1.7vw, 21px); background: var(--bg-card);
+  border: 1px solid var(--desk-line, var(--border-subtle)); border-radius: 15px;
   color: var(--text-primary, inherit); font-size: 14px; line-height: 1.6;
   font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
 }

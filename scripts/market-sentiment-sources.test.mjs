@@ -141,6 +141,7 @@ test('实时接口：全市场没在时限内取完就先返回其余部分，�
   assert.ok(Date.now() - started < 1500)
   assert.notEqual(result.sentiment.breadth.status, 'ready')
   assert.match(result.sentiment.breadth.reason, /没取完.*上涨 15 只、平盘 3 只、下跌 12 只/)
+  assert.deepEqual(result.sentiment.breadth.quick, { up: 15, flat: 3, down: 12 })
   assert.equal(result.sentiment.weight.status, 'ready')
   assert.equal(result.metrics.ztCount, (await buildDailyAnalysis({ fetchImpl: base, now: new Date('2026-10-21T08:00:00Z'), history: [] })).metrics.ztCount)
 })

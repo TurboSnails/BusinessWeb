@@ -4,7 +4,7 @@ import { MemoryRouter } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { RiskSummary } from '../features/macro/RiskSummary'
 import WatchBoard from './WatchBoard'
-import { metricsWithBreadth, moodOf } from '../features/watch/sentiment'
+import { breadthIsPartial, metricsWithBreadth, moodOf } from '../features/watch/sentiment'
 import { type MacroSnapshot } from '../features/macro/indicators'
 import { resetMacroSnapshotCache } from '../features/macro/useMacroSnapshot'
 import type { DailySnapshot } from '../features/daily-analysis/types'
@@ -189,6 +189,18 @@ describe('metricsWithBreadth', () => {
     expect(metricsWithBreadth({ ...snapshot, metrics: own, sentiment: { breadth } as unknown as typeof snapshot.sentiment })).toEqual(own)
     expect(metricsWithBreadth({ ...snapshot, metrics: nulls, sentiment: { breadth: { status: 'error' } } as unknown as typeof snapshot.sentiment })).toEqual(nulls)
     expect(metricsWithBreadth({ ...snapshot, metrics: nulls })).toEqual(nulls)
+  })
+  it('全市场明细没取完：先用沪深两市的家数，并写明范围', async () => {
+    const { snapshotSchema } = await vi.importActual<typeof import('../features/daily-analysis/data')>('../features/daily-analysis/data')
+    const sources = [{ id: 'indices', label: '指数', url: 'https://qt.gtimg.cn/', date: snapshot.dataDate, status: 'ready', note: '' }]
+    const raw = { ...snapshot, sources, metrics: nulls, sentiment: { asOf: snapshot.dataDate, breadth: { status: 'incomplete', reason: '没取完', expected: 5583, received: null, quick: { up: 2978, flat: 230, down: 2016 } } } }
+    const parsed = snapshotSchema.parse(raw)
+    expect(parsed.metrics.upCount).toBeNull()
+    expect(metricsWithBreadth(parsed)).toMatchObject({ upCount: 2978, downCount: 2016 })
+    expect(breadthIsPartial(parsed)).toBe(true)
+    // 存进本机再读出来仍在；没有 quick 的旧数据照旧算缺
+    expect(snapshotSchema.parse(JSON.parse(JSON.stringify(parsed))).quickBreadth).toEqual({ up: 2978, flat: 230, down: 2016 })
+    expect(snapshotSchema.parse({ ...raw, sentiment: { ...raw.sentiment, breadth: { status: 'error', reason: '超时' } } }).quickBreadth).toBeUndefined()
   })
 })
 

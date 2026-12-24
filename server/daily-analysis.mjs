@@ -146,7 +146,7 @@ export function parseTencentCounts(text) {
     if (![up, flat, down].every(n => Number.isInteger(n) && n >= 0) || !total || up + flat + down !== total) return null
     sum[0] += up; sum[1] += flat; sum[2] += down
   }
-  return `先看沪深合计：上涨 ${sum[0]} 只、平盘 ${sum[1]} 只、下跌 ${sum[2]} 只（腾讯统计，不含北交所）。`
+  return { up: sum[0], flat: sum[1], down: sum[2] }
 }
 
 export async function buildDailyAnalysis({ fetchImpl = fetch, now = new Date(), history, sentimentOptions = {}, poolArchive = null, live = null } = {}) {
@@ -178,7 +178,10 @@ export async function buildDailyAnalysis({ fetchImpl = fetch, now = new Date(), 
     try { result = await collectSinaMarket({ get: url => get(url, 'json', marketLimit), workers: live.workers, pageSize: live.pageSize }) }
     catch (error) { result = { status: 'error', reason: error.message } }
     if (result.status === 'ready') return result
-    return { ...result, reason: `${marketLimit.aborted ? LIVE_LATE : `${result.reason}。`}${await counts ?? ''}` }
+    // quick 给观察盘直接用；页面要写明不含北交所
+    const quick = await counts
+    const text = quick ? `先看沪深合计：上涨 ${quick.up} 只、平盘 ${quick.flat} 只、下跌 ${quick.down} 只（腾讯统计，不含北交所）。` : ''
+    return { ...result, reason: `${marketLimit.aborted ? LIVE_LATE : `${result.reason}。`}${text}`, ...(quick && { quick }) }
   })() : undefined
   const poolUrl = pools.poolUrl
   const rankUrl = sort => `${SINA}Market_Center.getHQNodeData?${new URLSearchParams({ node: 'hs_a', sort, asc: '0', num: '5', page: '1' })}`

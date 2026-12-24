@@ -32,8 +32,15 @@
 .mt-brief details[open] { margin-bottom: 0; }
 .mt-page .invest-outline__scroll { justify-content: space-between; }
 .mt-table { margin-top: 12px; max-width: 100%; }
-.mt-meta span { display: inline-block; margin-left: 4px; }
+.mt-meta span { display: inline-block; }
 .mt-past { display: block; color: var(--mt-risk); }
+.mt-past[data-done="true"] { color: var(--accent-ink); }
+.mt-outcome p { margin: 0 0 6px; }
+.mt-outcome b { margin-right: 8px; color: var(--accent-ink); }
+.mt-outcome__src { color: var(--text-secondary); font-size: 12px; }
+.mt-outcome__src a { display: inline-block; margin-left: 8px; }
+.mt-outcome details { color: var(--text-secondary); }
+.mt-page .mt-outcome summary { padding: 4px 0; font-size: 12px; }
 .mt-page :is(tr, .mt-co)[id] { scroll-margin-top: calc(var(--header-offset) + 66px); }
 .mt-page :is(tr, .mt-co)[data-target] { outline: 2px solid var(--accent); outline-offset: -2px; background: var(--accent-soft); }
 .mt-search { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin: 14px 0 10px; font-size: .86rem; color: var(--text-secondary); }
@@ -273,6 +280,8 @@
 @media (min-width: 768px) {
   .mt-table th:first-child { width: 21%; }
   .mt-table th:nth-child(2):nth-last-child(3) { width: 12%; }
+  .mt-table:has(.mt-outcome) th:nth-child(1) { width: 17%; }
+  .mt-table:has(.mt-outcome) th:nth-child(2) { width: 27%; }
 }
 @media (max-width: 767px) {
   .mt-page .invest-outline__link { padding-inline: 3px; font-size: .84rem; }
@@ -289,6 +298,7 @@
   .mt-table tbody tr { padding: 12px; border-top: 1px solid var(--border-subtle); background: var(--bg-card); }
   .mt-table tbody td { padding: 2px 7px 2px 0; white-space: normal; font-size: .87rem; text-wrap: pretty; }
   .mt-table tbody td:first-child { color: var(--accent-ink); }
+  .mt-table tbody td:nth-child(3):has(.mt-outcome)::before { content: none; }
   .mt-table tbody td:nth-child(n+3)::before { content: attr(data-label); color: var(--text-secondary); font-weight: 600; margin-right: 8px; }
   .mt-past { display: inline; margin-left: 8px; }
 }

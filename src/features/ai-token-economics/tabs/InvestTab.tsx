@@ -12,7 +12,10 @@ import {
 } from '../investView'
 import { useCompanyQuotes, type CompanyQuote, type CompanyQuotes } from '../companyQuotes'
 import { OWNER_LINES } from '../../investment-plan/ownerPortfolio'
+import { outcomeOf } from '../../mid-term/outcomes'
 import { TableWrap } from '../../../components/ui'
+
+const nvdaResult = outcomeOf('ai', CALENDAR[0].what)!
 
 const STANCE_TONE: Record<Stance, string> = { 偏多: 'up', 中性: 'flat', 偏空: 'warn' }
 const RATING_TONE: Record<Rating, string> = { 买入: 'up', 持有: 'up', 观察: 'flat', 等待证据: 'wait', 回避: 'warn' }
@@ -160,7 +163,7 @@ export default function InvestTab({ snapshot }: { snapshot: Snapshot }): JSX.Ele
           <ol>
             <li><b>新增 AI 敞口先看两类：</b>有现金牛、利润可审计的平台（微软、Alphabet，持有；微软接近买入门槛），以及上游瓶颈里旧模型赔率超过 2:1 的台积电、ASML、泛林（观察，优先重估，重估通过再升级）。</li>
             <li><b>不追：</b>高杠杆的新兴算力云（CoreWeave 回避）、估值已透支的应用（派拓网络、CrowdStrike 上行不足，Palantir 远期 PE 70 倍）、周期高点的存储（美光）。</li>
-            <li><b>等事件：</b>英伟达在补交 10-Q 前不定方向（见下）；Oracle 12 月中旬季报决定大型云和新兴云的口径。</li>
+            <li><b>等事件：</b>英伟达在补交 10-Q 前不定方向（见下）；Oracle 12 月中旬季报决定大型云和新兴云的口径。两件都已有结果，见下面的「验证日历」。</li>
             <li><b>“危险组合”现在 {danger.hit} 条已出现、{danger.part} 条部分出现</b>（<TabLink tab="overview" section="ate-risk">总览</TabLink>，随数据实时判定）。三条都出现时，本页所有偏多结论都要下调。</li>
           </ol>
         </div>
@@ -200,6 +203,7 @@ export default function InvestTab({ snapshot }: { snapshot: Snapshot }): JSX.Ele
         <h2 id="ate-inv-nvda">英伟达：先等 10-Q</h2>
         <p>12 月 4 日英伟达向 SEC 递交延迟申报通知（NT 10-Q）：董事会 11 月 8 日起独立调查黄仁勋与 Megaspeed 一名前高管的关系，以及是否违反出口管制；公司确认财务报告内控存在重大缺陷（高管层未树立恰当的基调、未按规定申报利益关系），称以往发布的财报没有因此错报，但撤回了对 2026 财年年报和前两份季报中内控结论的信赖；同时在复查台湾的部分受管制产品出货是否合规，可能面临罚款。公司表示会在延展期内补交 10-Q。<a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm" target="_blank" rel="noopener noreferrer">SEC 原件</a></p>
         <p>经营面（资本开支 +84%、租价上涨）没有因此失效，但现价 138.81 美元已跌破旧模型的悲观价 160 美元，旧赔率作废，低 PE 不能当安全边际。三方一致：补交前评级<b>等待证据</b>。补交且无重述、整改有时间表：按新价格重估，可转观察；逾期、重述或出口复查影响出货与回款：转回避。12 月 10 日是闭门听证，本身不改评级。</p>
+        <p><b>后来怎样（{nvdaResult.day.slice(5)}）：</b>{nvdaResult.text}<b>{nvdaResult.so}</b>{nvdaResult.sources.map(s => <React.Fragment key={s.href}> <a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a></React.Fragment>)}</p>
       </section>
 
       <section className="ate-section" aria-labelledby="ate-inv-split">
@@ -220,7 +224,12 @@ export default function InvestTab({ snapshot }: { snapshot: Snapshot }): JSX.Ele
         <TableWrap label="验证日历" className="ate-table-wrap">
           <table className="ate-inv-cal">
             <thead><tr><th>时间</th><th>看什么</th><th>会改变什么</th></tr></thead>
-            <tbody>{CALENDAR.map(c => <tr key={c.what}><th scope="row">{c.when}</th><td>{c.what}</td><td>{c.changes}</td></tr>)}</tbody>
+            <tbody>{CALENDAR.map((c, i) => {
+              const result = outcomeOf('ai', c.what)
+              return <tr key={c.what}><th scope="row">{c.when}</th><td>{c.what}</td><td>{c.changes}
+                {result && <><br /><b>已有结果：</b>{result.so}<Link to={`/invest/mid-term/ai#mt-event-${i}`}>看详情</Link></>}
+              </td></tr>
+            })}</tbody>
           </table>
         </TableWrap>
       </section>

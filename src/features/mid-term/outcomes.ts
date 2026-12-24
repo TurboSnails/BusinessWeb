@@ -1,0 +1,122 @@
+import type { MidTermTheme } from '../../data/midTermThemes'
+
+/**
+ * 计划事件的实际结果：时间过了就核对，写三句话——发生了什么、对原判断意味着什么、出处。
+ * 只记录结果，不改原研究的结论和评级；改评级走下一次复核。
+ * waiting：期限已过但还没结果（例如名单没公布），页面仍提示继续等。
+ */
+export interface Outcome {
+  day: string
+  text: string
+  so: string
+  sources: { label: string; href: string }[]
+  waiting?: boolean
+}
+
+/** 核对日：没有结果的事项写「到这一天没查到」 */
+export const OUTCOME_DAY = '2026-12-24'
+
+const outcomes: Record<MidTermTheme['id'], Record<string, Outcome>> = {
+  ai: {
+    '英伟达 10-Q 延展期截止（12b-25 规则：原截止日后 5 个日历日）': {
+      day: '2026-12-09',
+      text: '12-09 补交了季报，以前的数字没有改。但公司自己承认内部管控有重大缺陷：高管没有以身作则，也没有如实上报关系。美国证监会、司法部和商务部都在查。季报还写明，给部分大客户延长了付款时间，应收账款因此变多。',
+      so: '按时补交、没改旧数字，都做到了；但公司说整改要多久还说不准，「有时间表」这一条没做到。评级还是「等待证据」，不转回避，也不转观察。',
+      sources: [
+        { label: '英伟达季报（美国证监会）', href: 'https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000101/nvda-20261025.htm' },
+        { label: 'CNBC', href: 'https://www.cnbc.com/2026/12/09/nvidia-files-delayed-10-q-after-jensen-huang-return.html' },
+      ],
+    },
+    '黄仁勋出席众议院情报委员会闭门听证': {
+      day: '2026-12-10',
+      text: '听证按时开了，内容不公开。会后有几位共和党议员说不满意他的回答。没有新的财务数字。',
+      so: '没有能核实的新财务事实，评级不变。',
+      sources: [{ label: 'CNBC', href: 'https://www.cnbc.com/2026/12/10/nvidia-jensen-huang-capitol-hill-classified.html' }],
+    },
+    'Oracle 季报：RPO 与 OCI 增速': {
+      day: '2026-12-14',
+      text: '云基础设施（OCI）收入 100 亿美元，比去年多 146%。已签还没做的订单（RPO）6,380 亿美元，比上季少 260 亿。一个季度花了 308 亿美元建设，自由现金流是 −244 亿美元。',
+      so: '「订单比上季少」发生了，云收入却还在加速，一坏一好。对大型云和新兴云继续谨慎，评级不变。',
+      sources: [{ label: '甲骨文季报解读', href: 'https://everymegawatt.com/oracle-q2-fy27-earnings-rpo-638b-fcf-burn' }],
+    },
+    'Ramp 下一期 Tokenomics；OpenAI 12 月年化收入': {
+      day: '2026-12-18',
+      text: '到 12-18 那一周，企业花在 AI 上的钱比四周前多 0.6%，用量多 10.4%。OpenAI 11 月底的年化收入约 500 亿美元，从 9 月底起没怎么涨；12 月的数字还没有。',
+      so: '花费止住了下跌，但 OpenAI 还没重新增长。两个条件只满足一个，先不上调。',
+      sources: [
+        { label: 'Ramp', href: 'https://ramp.com/data/ai-index' },
+        { label: 'OpenAI 收入报道', href: 'https://www.thebrief.news/en/standard/article/50558/openais-revenue-reaches-a-50-billion-run-rate-but-growth-stalls' },
+      ],
+    },
+  },
+  oncology: {
+    'BillionToOne Northstar Clear MRD 上市': {
+      day: '2026-12-15',
+      text: '12-15 按时上市，只要抽一管血。公司自己的肠癌对照研究里，和需要肿瘤组织的方法 96% 一致。刚上市时还没有美国医保付费，公司预计 2027 年只带来少量收入。',
+      so: 'Natera 多了一个对手，但一年内影响应该不大。医保一旦同意付费，要重新看。',
+      sources: [
+        { label: '公司公告', href: 'https://www.biospace.com/press-releases/billiontoone-launches-northstar-clear-an-ultrasensitive-tissue-free-mrd-test-with-proven-performance-against-both-exome-and-genome-based-tissue-informed-testing' },
+        { label: '三季度电话会摘要', href: 'https://www.tradingkey.com/news/transcripts/262283448-' },
+      ],
+    },
+  },
+  adas: {
+    '欧盟对特斯拉 FSD（监督版）表决': {
+      day: '2026-12-15',
+      text: '投票通过，达到了 15 国、65% 人口的门槛。欧盟委员会还要正式批准，预计在 1 月。有的国家法律要求手不离方向盘，就算能卖，那里也用不了。',
+      so: '「推迟或否决」没有发生，欧洲这一关比原来想的顺。正式批准前还不算落地。',
+      sources: [
+        { label: 'investingLive', href: 'https://investinglive.com/stocks/tesla-wins-eu-vote-on-assisted-driving-after-three-concessions-final-nod-due-in-january/' },
+        { label: '各国规定', href: 'https://www.goodcarbadcar.net/tesla-assisted-driving-eu-vote-december-2026/' },
+      ],
+    },
+  },
+  robotics: {},
+  'cn-semis': {
+    '摩尔线程解禁 1.86 亿股（39.55%）': {
+      day: '2026-12-11',
+      text: '解禁当天收 285.05 元，比前一天涨 4.6%。五个交易日后（12-11）收 346.10 元，比解禁前高 27%。大宗交易的折价没查到。',
+      so: '没有因为解禁大跌，也没跌破 175 元，所以还不到重新评估的时候。',
+      sources: [{ label: '腾讯行情', href: 'https://gu.qq.com/sh688795' }],
+    },
+    '沐曦解禁 1,092 万股': {
+      day: '2026-12-23',
+      text: '解禁当天收 412.69 元，跌 3.6%。五个交易日后（12-23）收 390.55 元，比解禁前低 8.8%。大宗交易的折价没查到。',
+      so: '有卖压，但不算大跌。价格仍高于原研究的基准价，评级不变。',
+      sources: [{ label: '腾讯行情', href: 'https://gu.qq.com/sh688802' }],
+    },
+    '美国国防法案表决（含 MATCH Act、Chip Security Act 等）': {
+      day: '2026-12-21',
+      text: '国防法案卡住了，芯片条款被单独拿出来，变成 S.6088。两院都通过了（众议院 331 比 0），12-21 已送到特朗普那里，到 12-24 还没签。条文写明：关键设备（包括所有浸没式光刻机）对中国管制，被限制的工厂买不到；维修要先拿许可，不是一律禁止。荷兰、日本等国要在 150 天内跟上，最多再延 90 天。',
+      so: '还没成为法律，原来写的「禁止维修」也没有出现，评级先不变。签字以后，最该看维修许可批不批、荷兰跟不跟。',
+      sources: [
+        { label: '法案全文', href: 'https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm' },
+        { label: '众议院公告', href: 'https://chinaselectcommittee.house.gov/media/press-releases/house-passes-moolenaar-backed-export-control-legislation' },
+        { label: '审议进度', href: 'https://watch.vote/congress/119/bills/119-s-6088' },
+      ],
+    },
+  },
+  'biotech-global': {
+    'COINS 拟议规则评论截止': {
+      day: '2026-12-07',
+      text: '征求意见已经结束。美国患者团体 NHC 要求缩小限制范围，不要把普通的新药研发也管进去。业界对公开交易股票的提法没查到。最终规则依法要在 2027-03-13 前出来。',
+      so: '还没有定论，等最终规则。',
+      sources: [{ label: 'NHC 意见书', href: 'https://nationalhealthcouncil.org/letters-comments/nhc-comments-on-proposed-outbound-investment-security-program-regulations-implementing-the-coins-act/' }],
+    },
+    'OMB 首批 BIOSECURE「受关注生物技术公司」名单': {
+      day: OUTCOME_DAY,
+      waiting: true,
+      text: `法定期限 12-18 已过。到 ${OUTCOME_DAY}，美国联邦公报上还没有这份名单，新闻里也没查到。`,
+      so: '风险没有解除，药明系的风险折价先保留，等名单出来再改。',
+      sources: [{ label: '联邦公报检索', href: 'https://www.federalregister.gov/documents/search?conditions%5Bterm%5D=%22biotechnology+companies+of+concern%22&order=newest' }],
+    },
+  },
+}
+
+export const outcomeOf = (theme: MidTermTheme['id'], what: string): Outcome | undefined => outcomes[theme][what]
+/** 已经有结果（不含仍在等的） */
+export const settled = (theme: MidTermTheme['id'], what: string): boolean => {
+  const found = outcomeOf(theme, what)
+  return Boolean(found && !found.waiting)
+}
+export const outcomeKeys = Object.entries(outcomes).flatMap(([theme, items]) => Object.keys(items).map(what => ({ theme: theme as MidTermTheme['id'], what })))

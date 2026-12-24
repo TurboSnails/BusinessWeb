@@ -179,9 +179,12 @@ test('当日量能：两指数分钟成交额累加，与上一交易日同一�
   assert.equal(broken['2026-11-17'], undefined) // 空成交额不当 0
 })
 
-test('休市表覆盖年份：只覆盖已录入的年份', () => {
+test('休市表覆盖年份：跟全站共用一份，跨年不断档；没录入的年份仍拒绝', () => {
   assert.equal(calendarCovers('2026-11-17'), true)
-  assert.equal(calendarCovers('2027-01-04'), false)
+  assert.equal(calendarCovers('2027-01-04'), true)
+  assert.equal(prevTradingDay('2027-01-04'), '2026-12-31')
+  assert.equal(prevTradingDay('2027-02-15'), '2027-02-04') // 春节 2-5 至 2-13，2-14 是周日
+  assert.equal(calendarCovers('2028-01-04'), false)
   assert.equal(calendarCovers('2025-12-31'), false)
 })
 

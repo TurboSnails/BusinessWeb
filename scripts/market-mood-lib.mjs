@@ -2,9 +2,11 @@
 // 开盘啦的综合强度、连板强度、活跃股数值在它的服务器上计算，安装包里没有算法；这里的公式是本站自定，页面上写明口径。
 // 只做盘后统计，不做盘中预测，不构成投资建议。
 import { computeBreadth } from '../server/market-sentiment.mjs'
+import { hasHolidayCalendar, isTradingDay as isCalendarTradingDay } from './lib/trading-calendar.mjs'
 
 export const RETREAT_MIN = 7 // 大幅回撤：较当日最高价回落 ≥ 7 个百分点（以昨收为基数）
 export const BIG_RISE = 7 // 「大涨」口径：当日涨幅或最高涨幅 ≥ 7%
+
 export const MOOD_HOT = 2 // 活跃股平均涨幅 ≥ 2% 视为短线活跃（开盘啦页面注释同口径）
 export const MOOD_ICE = -1 // ≤ −1% 视为冰点
 export const LB_HOT = 75 // 连板强度 > 75 偏热、< 25 偏冷（开盘啦页面注释同口径）
@@ -14,14 +16,10 @@ const round = (x, n = 2) => (x === null || x === undefined || !Number.isFinite(x
 const mean = (xs) => { const v = xs.filter((x) => Number.isFinite(x)); return v.length ? v.reduce((s, x) => s + x, 0) / v.length : null }
 const rate = (part, total) => (total > 0 ? round((part / total) * 100, 1) : null)
 /** 把 v 从 [lo, hi] 线性映射到 [0, 100] 并截断 */
-// 上交所 2026 年休市安排（同 src/services/limitUp.ts）；之后的年份需要补充，缺失时只按周末判断
-const HOLIDAYS = [
-  ['2026-01-01', '2026-01-03'], ['2026-02-15', '2026-02-23'], ['2026-04-04', '2026-04-06'],
-  ['2026-05-01', '2026-05-05'], ['2026-06-19', '2026-06-21'], ['2026-09-25', '2026-09-27'], ['2026-10-01', '2026-10-07'],
-]
+// 休市表全站只留一份：scripts/lib/trading-calendar.mjs。以前这里另抄了一份只到 2026 年，跨年后依赖它的短线脚本会全部跳过。
 /** 休市表是否覆盖 date 所在年份：不覆盖时 isTradingDay 只能按周末判断，依赖精确交易日的脚本应拒绝运行 */
-export const calendarCovers = (d) => HOLIDAYS.some(([a]) => a.slice(0, 4) === String(d).slice(0, 4))
-export const isTradingDay = (d) => ![0, 6].includes(new Date(`${d}T00:00:00Z`).getUTCDay()) && !HOLIDAYS.some(([a, b]) => d >= a && d <= b)
+export const calendarCovers = (d) => hasHolidayCalendar('cn', String(d))
+export const isTradingDay = (d) => isCalendarTradingDay('cn', d)
 /** date 之前最近的交易日 */
 export function prevTradingDay(date) {
   let t = Date.parse(`${date}T00:00:00Z`)

@@ -9,7 +9,7 @@ import { useMacroSnapshot } from '../features/macro/useMacroSnapshot'
 import { loadDailyAnalysis, loadDailySnapshots } from '../features/daily-analysis/data'
 import type { DailySnapshot } from '../features/daily-analysis/types'
 import RiskBudgetBlock from '../features/risk-budget/RiskBudgetBlock'
-import { MARKET_GROUPS, metricsWithBreadth, moodOf, readQuoteCache, writeQuoteCache, type QuoteCache, type QuoteRow } from '../features/watch/sentiment'
+import { MARKET_GROUPS, breadthIsPartial, metricsWithBreadth, moodOf, readQuoteCache, writeQuoteCache, type QuoteCache, type QuoteRow } from '../features/watch/sentiment'
 import { hold } from '../utils/hold'
 import '../styles/watch.css'
 
@@ -87,7 +87,7 @@ function Breadth({ data }: { data: DailySnapshot }) {
       <rect className="watch-breadth__up" width={share} height="8" />
     </svg>
     <div className="watch-breadth__text">
-      <span className="is-red">上涨 {up}</span><span>不含平盘</span><span className="is-green">下跌 {down}</span>
+      <span className="is-red">上涨 {up}</span><span>{breadthIsPartial(data) ? '沪深两市，不含平盘' : '不含平盘'}</span><span className="is-green">下跌 {down}</span>
     </div>
   </div>
 }

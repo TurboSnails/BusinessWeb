@@ -3,9 +3,14 @@ import type { DailySnapshot } from '../daily-analysis/types'
 /** 指标里没有涨跌家数、但情绪面的涨跌统计已就绪时，用后者补上，避免明明有数据却不展示 */
 export function metricsWithBreadth(s: DailySnapshot): DailySnapshot['metrics'] {
   const b = s.sentiment?.breadth
-  if (s.metrics.upCount !== null || s.metrics.downCount !== null || !b || b.status !== 'ready') return s.metrics
-  return { ...s.metrics, upCount: b.up, downCount: b.down }
+  if (s.metrics.upCount !== null || s.metrics.downCount !== null) return s.metrics
+  if (b?.status === 'ready') return { ...s.metrics, upCount: b.up, downCount: b.down }
+  return s.quickBreadth ? { ...s.metrics, upCount: s.quickBreadth.up, downCount: s.quickBreadth.down } : s.metrics
 }
+
+/** 现在用的家数是不是只有沪深两市（盘中全市场明细没取完） */
+export const breadthIsPartial = (s: DailySnapshot): boolean =>
+  s.metrics.upCount === null && s.sentiment?.breadth.status !== 'ready' && Boolean(s.quickBreadth)
 
 export type Mood = '偏热' | '中性' | '偏冷' | '数据不足'
 

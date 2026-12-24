@@ -13,7 +13,8 @@ const icons = { valuation: Scale, macro: Globe2, liquidity: Waves, earnings: Fac
 
 function Line({ points, large = false }: { points: Point[]; large?: boolean }) {
   const id = useId().replace(/:/g, '')
-  if (points.length < 2) return null
+  // 小图少于 3 个点只会画成一条斜线，看着像在涨，不画
+  if (points.length < (large ? 2 : 3)) return null
   const values = points.map(p => p[1])
   const min = Math.min(...values), max = Math.max(...values)
   const w = large ? 560 : 116, h = large ? 132 : 46

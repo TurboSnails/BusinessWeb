@@ -6,6 +6,7 @@ import { Page } from '../components/ui'
 import { midTermTheme, type MidTermTheme as Theme, type ThemeCompany, type ThemeLink } from '../data/midTermThemes'
 import { RATING_GROUP_ORDER, type RatingGroup } from '../features/research/rating'
 import { briefs, companyAnchor, eventDay, matchesCompany } from '../features/mid-term/briefs'
+import { OUTCOME_DAY, outcomeOf, settled } from '../features/mid-term/outcomes'
 import { localDay } from '../utils/date'
 import { REVIEW_DAY, review, reviewLabel, type Review } from '../features/mid-term/review'
 import { useMonitor } from '../features/mid-term/useMonitor'
@@ -29,7 +30,7 @@ function LinkGrid({ items, label }: { items: ThemeLink[]; label: string }): JSX.
   )
 }
 
-function Table({ label, head, rows, events }: { events?: boolean; label: string; head: string[]; rows: ReactNode[][] }): JSX.Element {
+function Table({ label, head, rows, events }: { /** 每行对应的事件序号，用来定位 */ events?: number[]; label: string; head: string[]; rows: ReactNode[][] }): JSX.Element {
   const { hash } = useLocation()
   return (
     <div className="mt-table" role="region" aria-label={label}>
@@ -45,9 +46,9 @@ function Table({ label, head, rows, events }: { events?: boolean; label: string;
         </thead>
         <tbody>
           {rows.map((row, i) => (
-            <tr key={i} id={events ? `mt-event-${i}` : undefined} data-target={events && hash === `#mt-event-${i}` || undefined}>
+            <tr key={i} id={events ? `mt-event-${events[i]}` : undefined} data-target={events && hash === `#mt-event-${events[i]}` || undefined}>
               {row.map((cell, j) => (
-                <td key={j} data-label={head[j]}>{cell}</td>
+                <td key={j} data-label={events && j === 2 ? '看什么' : head[j]}>{cell}</td>
               ))}
             </tr>
           ))}
@@ -171,6 +172,10 @@ export function MidTermThemeView({ theme }: { theme: Theme }): JSX.Element {
   const brief = briefs[theme.id]
   const today = localDay()
   const ratings = theme.companies.map(c => review(theme.id, c))
+  const done = theme.catalysts.filter(c => settled(theme.id, c.what)).length
+  // 有结果的放最前，其次是后来补充的，其余按原顺序
+  const rank = (i: number) => outcomeOf(theme.id, theme.catalysts[i].what) ? 0 : theme.catalysts[i].added ? 1 : 2
+  const order = theme.catalysts.map((_, i) => i).sort((a, b) => rank(a) - rank(b) || a - b)
   return (
     <Page className="mt-page" variant="reading">
       <header className="mt-head">
@@ -208,16 +213,31 @@ export function MidTermThemeView({ theme }: { theme: Theme }): JSX.Element {
       </div>
 
       <Section id="mt-calendar" title="催化剂时间表">
-        <p className="mt-meta">原研究列出 {theme.catalysts.length} 项计划，时间与结果以正式公告为准。</p>
+        <p className="mt-meta">
+          原研究列出 {theme.catalysts.filter(c => !c.added).length} 项计划，时间与结果以正式公告为准。
+          {done > 0 && <span>已有结果 {done} 项，核对到 {OUTCOME_DAY}。结果只作记录，不改评级。</span>}
+        </p>
         <Table
-          events
+          events={order}
           label={`${theme.title}催化剂时间表`}
-          head={['时间', '事件', '看什么']}
-          rows={theme.catalysts.map(c => {
+          head={['时间', '事件', done ? '结果，或者看什么' : '看什么']}
+          rows={order.map(i => {
+            const c = theme.catalysts[i]
             const day = eventDay(c.when, theme.asOf)
+            const result = outcomeOf(theme.id, c.what)
             return [
-              <strong key="date">{day ?? c.when}{day && day < today && <small className="mt-past">日期已过，待核对</small>}</strong>,
-              c.what, c.watch,
+              <strong key="date">{day ?? c.when}
+                {result ? <small className="mt-past" data-done={!result.waiting}>{result.waiting ? '过期了，还没公布' : '已有结果'}</small>
+                  : c.added ? <small className="mt-past">{Number(c.added.slice(5, 7))}-{c.added.slice(8, 10)} 补充</small>
+                    : day && day < today && <small className="mt-past">日期已过，待核对</small>}
+              </strong>,
+              c.what,
+              result ? <div key="result" className="mt-outcome">
+                <p>{result.text}</p>
+                <p><b>对判断的影响</b>{result.so}</p>
+                <p className="mt-outcome__src">出处 {result.sources.map(s => <a key={s.href} href={s.href} target="_blank" rel="noreferrer">{s.label} ↗</a>)}</p>
+                <details><summary>原计划看什么</summary>{c.watch}</details>
+              </div> : c.watch,
             ]
           })}
         />

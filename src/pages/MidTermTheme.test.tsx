@@ -7,6 +7,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 import MidTermTheme from './MidTermTheme'
 import InvestHub from './InvestHub'
 import { briefs, companyAnchor, eventDay } from '../features/mid-term/briefs'
+import { OUTCOME_DAY, outcomeKeys, outcomeOf } from '../features/mid-term/outcomes'
 import { MID_TERM_THEMES, midTermTheme, type MidTermTheme as Theme } from '../data/midTermThemes'
 import { COMPANIES, LAYERS, CALENDAR } from '../features/ai-token-economics/investView'
 
@@ -28,7 +29,7 @@ describe('中线题材', () => {
     const layers = screen.getByRole('region', { name: 'AI 主题分层观点' })
     expect(within(layers).getAllByRole('row')).toHaveLength(LAYERS.length + 1)
     const calendar = screen.getByRole('region', { name: 'AI 主题催化剂时间表' })
-    expect(within(calendar).getAllByRole('row')).toHaveLength(CALENDAR.length + 1)
+    expect(within(calendar).getAllByRole('row')).toHaveLength(CALENDAR.length + midTermTheme('ai').catalysts.filter(c => c.added).length + 1)
     for (const c of COMPANIES.filter((x) => x.rating === '持有')) {
       expect(within(screen.getByRole('region', { name: 'AI 主题相关公司' })).getByText(c.name)).toBeTruthy()
     }
@@ -154,6 +155,30 @@ describe('中线题材', () => {
       const ids = t.companies.map(c => companyAnchor(c.code))
       expect(new Set(ids).size).toBe(ids.length)
     }
+  })
+
+  it('事件结果：每条都对得上计划事件，写清影响和出处；有结果的不再催着核对', () => {
+    for (const { theme, what } of outcomeKeys) {
+      const result = outcomeOf(theme, what)!
+      expect(midTermTheme(theme).catalysts.some(c => c.what === what), what).toBe(true)
+      expect(result.day <= OUTCOME_DAY).toBe(true)
+      expect(result.so.length).toBeGreaterThan(5)
+      expect(result.sources.every(s => s.href.startsWith('https://'))).toBe(true)
+    }
+    // 后来补充的只能加在末尾：前面的序号被提醒和链接引用
+    for (const t of MID_TERM_THEMES) {
+      const first = t.catalysts.findIndex(c => c.added)
+      if (first >= 0) expect(t.catalysts.slice(first).every(c => c.added)).toBe(true)
+    }
+    renderTheme('cn-semis')
+    const rows = within(screen.getByRole('region', { name: '中国半导体突破催化剂时间表' })).getAllByRole('row').slice(1)
+    expect(rows[0].textContent).toContain('已有结果')
+    expect(rows.map(r => r.id)).toContain('mt-event-0')
+    expect(new Set(rows.map(r => r.id)).size).toBe(rows.length)
+    expect(rows.find(r => r.textContent?.includes('S.6088）的期限'))?.textContent).toContain('12-24 补充')
+    cleanup()
+    renderTheme('biotech-global')
+    expect(screen.getByText('过期了，还没公布')).toBeTruthy()
   })
 
   it('热门题材总览支持按产业、公司代码和事件过滤，并定位到对应的详情', async () => {

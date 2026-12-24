@@ -10,6 +10,13 @@ export interface SiteUpdate {
 // 使用中文描述结果和使用方式，不从 Git 提交、构建或日常数据刷新自动生成。
 export const SITE_UPDATES: readonly SiteUpdate[] = [
   {
+    id: 'theme-events-have-results-2026-12-24',
+    date: '2026-12-24',
+    title: '热门题材里过期的事件都补上了结果，还多了一件要盯的大事',
+    description: '六个热门题材页列了很多「到那天要看什么」，有 11 件日期已过却没写结果。现在逐件查清：发生了什么、对判断有什么影响、出处在哪；有一件到期还没公布，也照实写了。新加一件：美国国会通过了更严的芯片出口管制法案，特朗普要在 2027-01-01 前决定签不签，会影响中国芯片题材。A 股行业指数补上了市盈率和它在近十年里的高低。市场快览盘中不再写「涨跌家数暂缺」，先用沪深两市的家数。短线数据用的假期表已补到 2027 年，元旦后不会停更。评级、策略比例、信号和持仓都没有改。',
+    href: '/invest?section=midterm&view=events&period=done',
+  },
+  {
     id: 'auction-back-and-phone-tables-2026-12-24',
     date: '2026-12-24',
     title: '竞价尾盘的个股数据恢复，手机上的表格和图表不再挤成一团',

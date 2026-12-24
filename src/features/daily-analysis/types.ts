@@ -23,6 +23,8 @@ export interface DailySnapshot {
     volume: number | null; upCount: number | null; downCount: number | null
     lbCount: number | null; maxBoard: number | null; lbRate: number | null
   }
+  /** 全市场明细没取完时的沪深两市家数，不含北交所；有全市场家数时不带这个字段 */
+  quickBreadth?: QuickBreadth
   indices: DailyIndex[]
   upStocks: BoardStock[]
   ladder: Array<{ boards: number; stocks: BoardStock[] }>
@@ -37,8 +39,10 @@ export interface SentimentSource extends Omit<DailySource, 'id'> {
   id: string
   fetchedAt: string
 }
-export interface SentimentError { status: 'error'; reason: string }
-export interface SentimentIncomplete { status: 'incomplete'; reason: string; expected: number; received: number | null }
+/** 盘中全市场明细没取完时，先顶上的沪深两市涨跌家数（腾讯，不含北交所） */
+export interface QuickBreadth { up: number; flat: number; down: number }
+export interface SentimentError { status: 'error'; reason: string; quick?: QuickBreadth }
+export interface SentimentIncomplete { status: 'incomplete'; reason: string; expected: number; received: number | null; quick?: QuickBreadth }
 export interface SentimentStock { code: string; name: string; pct: number }
 export interface MarketBreadth {
   status: 'ready'
