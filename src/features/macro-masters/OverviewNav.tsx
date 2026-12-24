@@ -1,18 +1,20 @@
 import React, { useEffect, useState } from 'react'
 import { useOverflowFade } from '../../hooks/useOverflowFade'
+import { openFold } from './OverviewFold'
 
 const LINKS = [
   { id: 'mm-now', label: '现在的位置' },
-  { id: 'mm-changes', label: '周 / 月变化' },
-  { id: 'mm-macro', label: '宏观背景' },
-  { id: 'mm-cross', label: '跨资产' },
-  { id: 'mm-scen', label: '情景' },
-  { id: 'mm-dim', label: '分维度的证据' },
+  { id: 'mm-changes', label: '变了什么' },
+  { id: 'mm-macro', label: '经济和物价' },
+  { id: 'mm-cross', label: '其他市场' },
+  { id: 'mm-scen', label: '三种可能' },
+  { id: 'mm-dim', label: '八个方面' },
   { id: 'mm-masters', label: '九位大师' },
   { id: 'mm-compare', label: '指标对照' },
 ] as const
 
-export default function OverviewNav(): JSX.Element {
+/** ready：读数到了、各块都画出来以后再开始跟踪滚动位置 */
+export default function OverviewNav({ ready }: { ready: boolean }): JSX.Element {
   const [active, setActive] = useState<string>(LINKS[0].id)
   const { ref, sync } = useOverflowFade<HTMLElement>()
 
@@ -38,7 +40,7 @@ export default function OverviewNav(): JSX.Element {
     )
     for (const section of sections) observer.observe(section)
     return () => observer.disconnect()
-  }, [])
+  }, [ready])
 
   useEffect(() => { sync() }, [sync, active])
 
@@ -53,6 +55,7 @@ export default function OverviewNav(): JSX.Element {
           <a
             key={id}
             href={`#${id}`}
+            onClick={() => openFold(id)}
             className={`mm-overview__toc-link${active === id ? ' is-active' : ''}`}
             aria-current={active === id ? 'location' : undefined}
           >

@@ -1,5 +1,6 @@
 import React, { useCallback, useState } from 'react'
 import { ChevronDown, ChevronRight } from 'lucide-react'
+import { openFold } from './OverviewFold'
 
 /** 多行展开：id 集合 + 全部收起 / 全部展开 */
 export function useExpandSet(initial: Iterable<string> = []) {
@@ -123,6 +124,7 @@ export function flashElement(el: HTMLElement | null): void {
 }
 
 export function scrollToId(id: string): void {
+  openFold(id)
   const el = document.getElementById(id)
   if (!el || typeof el.scrollIntoView !== 'function') return
   el.scrollIntoView({ behavior: 'smooth', block: 'start' })

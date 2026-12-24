@@ -168,7 +168,7 @@ describe('MacroMasters 总览页', () => {
     expect(screen.getByText(MACRO_MASTERS_LEAD)).toBeTruthy()
     expect(screen.getByText(MACRO_MASTERS_FOOTER)).toBeTruthy()
     expect(screen.queryByRole('heading', { name: '现在的位置' })).toBeNull()
-    expect(screen.queryByRole('heading', { name: '分维度的证据' })).toBeNull()
+    expect(screen.queryByRole('heading', { name: '八个方面，一个一个看' })).toBeNull()
     const mastersSection = screen.getByRole('heading', { name: '九位大师：现在怎么看，靠不靠谱' }).closest('section')!
     expect(screen.queryByRole('heading', { name: '这九位靠不靠谱' })).toBeNull()
     for (const master of MASTERS) {
@@ -211,7 +211,7 @@ describe('MacroMasters 总览页', () => {
     expect(screen.getByText(/数据快照 2026-11-20/)).toBeTruthy()
     expect(screen.getByRole('navigation', { name: '页内导航' })).toBeTruthy()
 
-    const dimRoot = screen.getByRole('heading', { name: '分维度的证据' }).closest('section')!
+    const dimRoot = screen.getByRole('heading', { name: '八个方面，一个一个看' }).closest('section')!
     const dimTable = within(dimRoot).getByRole('region', { name: '分维度证据表' })
     for (const dim of expected.dimensions) {
       expect(within(dimTable).getByText(dim.name)).toBeTruthy()
@@ -303,7 +303,10 @@ describe('MacroMasters 总览页', () => {
     fireEvent.change(screen.getByLabelText('谁在看'), { target: { value: 'all' } })
     const supportBtn = screen.getAllByRole('button').find(el => el.className.includes('mm-now__evidence-link') && el.textContent?.includes('趋势：'))
     expect(supportBtn).toBeTruthy()
+    const fold = document.querySelector<HTMLDetailsElement>('#mm-dim > details')!
+    expect(fold.open).toBe(false)
     fireEvent.click(supportBtn!)
+    expect(fold.open).toBe(true)
     expect(document.getElementById('mm-dim-row-trend')?.getAttribute('aria-expanded')).toBe('true')
   })
 
@@ -327,6 +330,16 @@ describe('MacroMasters 总览页', () => {
     expect(document.body.textContent).toMatch(/6\.74\s*万亿美元/)
   })
 
+  it('各块默认收起，先给一句大白话；点页内导航会打开对应的一块', () => {
+    mockOk()
+    renderPage()
+    const folds = ['mm-now', 'mm-changes', 'mm-macro', 'mm-cross', 'mm-scen', 'mm-dim'].map(id => document.querySelector<HTMLDetailsElement>(`#${id} > details`)!)
+    expect(folds.map(d => d.open)).toEqual(folds.map(() => false))
+    for (const d of folds) expect(d.querySelector('.mm-fold__plain')!.textContent, d.textContent!.slice(0, 20)).toMatch(/。$/)
+    fireEvent.click(within(screen.getByRole('navigation', { name: '页内导航' })).getByRole('link', { name: '经济和物价' }))
+    expect(folds.map(d => d.open)).toEqual([false, false, true, false, false, false])
+  })
+
   it('这是怎么判的展开为三栏面板', () => {
     mockOk()
     renderPage()
@@ -344,7 +357,7 @@ describe('宏观背景、跨资产、情景与周 / 月变化（2026-12-02）', 
   it('四象限、衰退概率、跨资产同截止日、情景表都用页面读数；不给仓位', () => {
     mockOk()
     renderPage()
-    const macro = screen.getByRole('heading', { name: '宏观背景：增长 × 通胀' }).closest('section')!
+    const macro = screen.getByRole('heading', { name: '经济和物价' }).closest('section')!
     expect(within(macro).getByText(/仓位只按上方的宏观攻守 v2\.2/)).toBeTruthy()
     expect(within(macro).getByText('过热', { selector: '.mm-ctx__state' })).toBeTruthy()
     expect(within(macro).getByText(/工业生产半年年化增速 1\.19%（2026 年 10 月），增长向上/)).toBeTruthy()
@@ -352,13 +365,13 @@ describe('宏观背景、跨资产、情景与周 / 月变化（2026-12-02）', 
     expect(within(macro).getByText(/2027 年 11 月处于衰退的概率约 14\.2%，上月 11\.18%/)).toBeTruthy()
     expect(within(macro).getByRole('link', { name: '纽约联储说明' }).getAttribute('href')).toContain('newyorkfed.org')
 
-    const cross = screen.getByRole('heading', { name: '跨资产确认' }).closest('section')!
+    const cross = screen.getByRole('heading', { name: '其他市场怎么看' }).closest('section')!
     expect(within(cross).getByText(/同一截止日 2026-11-20，对比一个月前（2026-10-20）/)).toBeTruthy()
     const rows = within(cross).getByRole('list', { name: '跨资产一个月变化' })
     expect(within(rows).getAllByText('避险').length).toBeGreaterThanOrEqual(4)
     expect(within(rows).getByText('持平')).toBeTruthy()
 
-    const scen = screen.getByRole('heading', { name: /三种情景/ }).closest('section')!
+    const scen = screen.getByRole('heading', { name: '接下来的三种可能' }).closest('section')!
     for (const name of ['软着陆', '再通胀', '衰退']) expect(within(scen).getByRole('heading', { name: new RegExp(`^${name}`) })).toBeTruthy()
     expect(within(scen).getByText(/不给概率/)).toBeTruthy()
     expect(within(scen).queryByText(/概率为|可能性 \d/)).toBeNull()

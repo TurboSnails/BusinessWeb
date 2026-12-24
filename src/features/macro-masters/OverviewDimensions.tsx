@@ -11,7 +11,9 @@ import {
   scrollToId,
   useExpandSet,
 } from './OverviewExpand'
+import OverviewFold from './OverviewFold'
 import { useOverviewJump } from './OverviewJump'
+import { dimensionsPlain } from './plain'
 import { READING_LABELS } from './readings'
 import type { CycleView, DimensionView, Horizon } from './types'
 
@@ -101,11 +103,8 @@ export default function OverviewDimensions({ dimensions }: { dimensions: CycleVi
   }, [dimensions, openOne, registerDim])
 
   return (
-    <section id="mm-dim" className="mm-dim" aria-labelledby="mm-dim-title">
-      <div className="mm-section__head">
-        <h2 id="mm-dim-title">分维度的证据</h2>
-        <CollapseAllButton visible={expand.anyOpen} onClick={expand.collapseAll} />
-      </div>
+    <OverviewFold id="mm-dim" className="mm-dim" title="八个方面，一个一个看" plain={dimensionsPlain(dimensions)}>
+      <CollapseAllButton visible={expand.anyOpen} onClick={expand.collapseAll} />
 
       <TableWrap label="分维度证据表" className="mm-dim__table-wrap">
         <table className="ui-table mm-dim__table">
@@ -185,6 +184,6 @@ export default function OverviewDimensions({ dimensions }: { dimensions: CycleVi
           )
         }))}
       </ul>
-    </section>
+    </OverviewFold>
   )
 }

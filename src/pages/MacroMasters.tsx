@@ -104,7 +104,7 @@ function NineMasters({ tabs }: { tabs: React.ReactNode }): JSX.Element {
       <SummaryCard />
 
       <OverviewJumpProvider>
-        <OverviewNav />
+        <OverviewNav ready={Boolean(changes)} />
 
         {loading && (
           <p className="mm-overview__status" role="status">读数加载中，当前位置稍后给出。</p>

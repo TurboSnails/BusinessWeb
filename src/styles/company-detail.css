@@ -448,6 +448,7 @@
 .cd-toc__summary {
   display: flex;
   align-items: center;
+  gap: 6px;
   min-height: 40px;
   padding: 0 12px;
   cursor: pointer;
@@ -461,12 +462,12 @@
 }
 
 .cd-toc__summary::before {
-  content: '▸ ';
+  content: '▸';
   color: var(--text-secondary);
 }
 
 .cd-toc--mobile[open] > .cd-toc__summary::before {
-  content: '▾ ';
+  content: '▾';
 }
 
 .cd-toc__heading {

@@ -559,7 +559,7 @@ export default function CompanyDetail(): JSX.Element {
             </div>
           </CompanyFold>
           {hasReport && (
-            <CompanyFold title={company.researchReport ? '本轮事实复核与估值初稿' : '本轮公告复核'} icon={FileSearch} summary={brief(company.evidenceReview?.finding) ?? '核对了哪些原件、还缺什么，附完整报告'}>
+            <CompanyFold title={company.researchReport ? '本轮事实复核与估值初稿' : '本轮公告复核'} icon={FileSearch} summary={brief([company.evidenceReview?.question, company.evidenceReview?.finding].join('')) ?? '核对了哪些原件、还缺什么，附完整报告'}>
             <Card id="cd-research-report" title={company.researchReport ? '公司研究 · 本轮事实复核与估值初稿' : '腾讯自选股投研专家团 · 本轮公告复核'}>
               {company.evidenceReview ? <>
                 <p className="rn-text"><strong>{company.evidenceReview.question}</strong></p>
