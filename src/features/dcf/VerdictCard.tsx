@@ -8,7 +8,7 @@ import type { PeerStats } from "./peers.ts";
 export interface MarketContext { label: string; state: string; trend: string; zone: string; weekEnding: string }
 
 /** 三情景区间图：灰带是悲观到乐观，竖线是基准，虚线是买入参考价，三角是现价。用百分比坐标保持自适应且不写内联样式。 */
-function RangeChart({ a, price, currency }: { a: Assessment; price: number | null; currency: Currency }): JSX.Element | null {
+function RangeChart({ a, price, currency, excluded }: { a: Assessment; price: number | null; currency: Currency; excluded?: boolean }): JSX.Element | null {
   const [bear, base, bull] = a.scenarios.map((s) => s.price);
   if (base == null) return null;
   const points = [bear, base, bull, price, a.buyBelow].filter((v): v is number => v != null && v > 0);
@@ -24,7 +24,7 @@ function RangeChart({ a, price, currency }: { a: Assessment; price: number | nul
       {bear != null && bull != null && <rect x={x(bear)} y="34" width={`${(((bull - bear) / (hi - lo)) * 100).toFixed(2)}%`} height="20" rx="4" className="dcf-range__band" />}
       {a.buyBelow != null && a.buyBelow > 0 && <>
         <line x1={x(a.buyBelow)} x2={x(a.buyBelow)} y1="28" y2="60" className="dcf-range__buy" />
-        {label(a.buyBelow, `买入参考 ${formatPrice(a.buyBelow, currency)}`, 76)}
+        {label(a.buyBelow, `买入参考 ${formatPrice(a.buyBelow, currency)}${excluded ? "（不参与判断）" : ""}`, 76)}
       </>}
       <line x1={x(base)} x2={x(base)} y1="30" y2="58" className="dcf-range__base" />
       {label(base, `基准 ${formatPrice(base, currency)}`, 20)}
@@ -55,15 +55,18 @@ const fmt1 = (v: number | null) => (v == null ? "—" : `${v.toFixed(1)}%`);
 
 export interface CandidateAction { inPool: boolean; onAdd(): void; onRemove(): void }
 
-export function VerdictCard({ a, currency, price, impliedGrowth, growth, market, history, peers, onPeer, candidate }: {
+export function VerdictCard({ a, currency, price, impliedGrowth, growth, market, history, peers, onPeer, candidate, excluded, warning }: {
   a: Assessment; currency: Currency; price: number | null; impliedGrowth: number | null; growth: number | null; market: MarketContext | null;
   history?: PrefillItem["fyh"] | null; peers?: PeerStats | null; onPeer?(code: string): void; candidate?: CandidateAction | null;
+  /** 自动预填假设下 autoDcfExclusion 判为不参与：改结论、买入参考价标明 */
+  excluded?: boolean; warning?: string | null;
 }): JSX.Element {
   const shown = peers ? [...peers.rows.slice(0, 5), ...(peers.rank > 5 ? [peers.self] : [])] : [];
   return (
-    <div className={`dcf-verdict-card is-${a.tone}`}>
-      <p className="dcf-verdict-card__lead">{a.verdict}</p>
-      {!a.outlier && <RangeChart a={a} price={price} currency={currency} />}
+    <div className={`dcf-verdict-card is-${excluded ? "caution" : a.tone}`}>
+      <p className="dcf-verdict-card__lead">{excluded ? "这个估值多半算偏了，别当买点。" : a.verdict}</p>
+      {warning && <p>{warning}</p>}
+      {!a.outlier && <RangeChart a={a} price={price} currency={currency} excluded={excluded} />}
       {!a.outlier && <p className="dcf-range__legend" aria-hidden="true">
         <span><i className="is-band" />悲观～乐观</span><span><i className="is-base" />基准合理价</span><span><i className="is-buy" />买入参考价</span><span><i className="is-price" />现价 {formatPrice(price, currency)}</span>
       </p>}
@@ -78,7 +81,7 @@ export function VerdictCard({ a, currency, price, impliedGrowth, growth, market,
         <div className="dcf-scenario is-buy">
           <small>买入参考价</small>
           <strong>{formatPrice(a.buyBelow, currency)}</strong>
-          <small>{a.outlier ? "异常结果不参与候选提醒或研究筛选" : `基准价留 ${a.requiredMargin * 100}% 安全边际`}</small>
+          <small>{a.outlier ? "异常结果不参与候选提醒或研究筛选" : excluded ? "不参与判断" : `基准价留 ${a.requiredMargin * 100}% 安全边际`}</small>
         </div>
       </div>
       <div className="dcf-verdict-card__facts">

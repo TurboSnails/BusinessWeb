@@ -128,3 +128,22 @@ describe('candidateAlerts', () => {
     })
   })
 })
+
+describe('进入买入区：自动 DCF 不参与时不提醒', () => {
+  it('恰好 2 倍提醒，超过 2 倍或可信度低不提醒', () => {
+    const tools = auto([['cn:600519', { fair: 150, current: 75 }], ['cn:000001', { fair: 151, current: 75 }], ['cn:000002', { current: 75, credibility: 'low' }]])
+    expect(candidateAlerts([item('600519'), item('000001'), item('000002')], tools, TODAY).map(a => a.code)).toEqual(['600519'])
+  })
+  it('本人 DCF 不受倍数限制', () => {
+    const tools: ToolSources = {
+      dcf: [{ market: 'cn', code: '600519', savedAt: '2026-10-19T00:00:00.000Z', input: { currency: 'CNY' }, result: { price: 500, mos: 4 } } as never],
+      valuation: [], grid: [], auto: auto([['cn:600519', { current: 75, priceDate: TODAY }]]).auto,
+    }
+    expect(candidateAlerts([item('600519')], tools, TODAY).map(a => a.kind)).toEqual(['buy-zone'])
+  })
+  it('以前按自动 DCF 买入价存下的提醒照常判断', () => {
+    const alert: CandidateAlertRule = { kind: 'price-below', threshold: 80, currency: 'CNY', anchor: { type: 'dcf-buy-below', value: 80, asOf: '2026-10-01' }, enabled: true, createdAt: '2026-10-01T00:00:00.000Z' }
+    const tools = auto([['cn:600519', { fair: 900, current: 75, priceDate: TODAY }]])
+    expect(candidateAlerts([item('600519', { alert })], tools, TODAY).map(a => a.kind)).toEqual(['price-hit'])
+  })
+})

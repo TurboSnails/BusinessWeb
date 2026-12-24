@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildRadar, lynchKeyOf, radarLedgerMap, stressPeCeiling, type RadarLynch } from "./radar";
+import { buildRadar, dcfHeldOut, lynchKeyOf, radarLedgerMap, stressPeCeiling, type RadarLynch } from "./radar";
 import type { AutoDcf } from "./autoDcf";
 import type { PrefillItem } from "./autofill";
 import { researchKeysOf } from "../candidates/identity";
@@ -158,5 +158,15 @@ describe("机会雷达·巴菲特加减分与排序", () => {
   it("没有林奇分类的公司排除并写明原因", () => {
     const x = buildRadar([item("NONE")], new Map(), {});
     expect(x.side[0]).toMatchObject({ group: "nodata", reason: expect.stringMatching(/没有林奇分类/) });
+  });
+});
+
+describe("价值线里自动 DCF 不参与判断的公司只影响页面分组", () => {
+  const r = buildRadar([item("EDGE"), item("HIGH")], new Map([["cn:EDGE", dcf(20)], ["cn:HIGH", dcf(20.1)]]), { "cn:EDGE": ly("稳健型"), "cn:HIGH": ly("稳健型") });
+  it("恰好 2 倍留在名单，超过 2 倍另列", () => {
+    expect(r.value.filter(dcfHeldOut).map((x) => x.item.c)).toEqual(["HIGH"]);
+  });
+  it("台账照旧记两家", () => {
+    expect([...radarLedgerMap(r).keys()].sort()).toEqual(["cn:EDGE", "cn:HIGH"]);
   });
 });

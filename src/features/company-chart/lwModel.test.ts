@@ -42,7 +42,7 @@ describe('研究价位线选择（沿用 levelsModel 的守卫，并用图表最
     market: 'us',
     anchor: { price: 100, currency: 'USD', date: '2026-11-13' },
     scenarios: [{ name: '悲观', price: sp('$70') }, { name: '基准', price: sp('$120') }, { name: '乐观', price: sp('$200') }],
-    dcf: { status: 'ok', source: 'auto', currency: 'USD', price: 110, buyBelow: 80, mos: null },
+    dcf: { status: 'ok', source: 'auto', currency: 'USD', price: 110, current: 100, buyBelow: 80, mos: null },
   }
   it('可比较的价位全部画出，带简称', () => {
     const m = chartLevels(base, 'USD', 101)

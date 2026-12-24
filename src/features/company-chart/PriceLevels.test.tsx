@@ -64,7 +64,7 @@ describe('PriceLevels 状态', () => {
     const { container } = renderLevels({
       market: 'hk', anchor: { price: 50, currency: 'HKD' },
       scenarios: scen('40 元', 'HK$60', 'HK$70'),
-      dcf: { price: 9, mos: null, source: 'auto', buyBelow: 7, status: 'ok', currency: 'USD' },
+      dcf: { price: 9, current: 8, mos: null, source: 'auto', buyBelow: 7, status: 'ok', currency: 'USD' },
     })
     const bear = screen.getByText('悲观情景').closest('div')!
     expect(bear?.textContent).toContain('币种不同（人民币 vs 价格锚点港元），不比较')
@@ -77,12 +77,22 @@ describe('PriceLevels 状态', () => {
 })
 
 describe('buildPriceLevels', () => {
+  it('自动 DCF 不参与时不画买入参考价线并标明；恰好 2 倍与本人 DCF 照画', () => {
+    const run = (over: object) => buildPriceLevels({ market: 'us', anchor: { price: 100 }, dcf: { price: 200, mos: 1, source: 'auto', current: 100, buyBelow: 140, status: 'ok', credibility: 'medium', currency: 'USD', ...over } })
+    expect(run({}).levels.map(l => l.key)).toContain('dcf-buy')
+    for (const over of [{ price: 201 }, { credibility: 'low' }]) {
+      const levels = run(over).levels
+      expect(levels.map(l => l.key)).toEqual(['dcf-fair'])
+      expect(levels[0].note).toContain('不参与判断')
+    }
+    expect(run({ price: 900, source: 'mine' }).levels.map(l => l.key)).toContain('dcf-buy')
+  })
   it('相差 10 倍以上视为口径不同', () => {
     const m = buildPriceLevels({ market: 'cn', anchor: { price: 10 }, scenarios: scen('500 元', '12 元', '15 元') })
     expect(m.levels.find(l => l.key === 'bear')).toMatchObject({ comparable: false, reason: expect.stringContaining('10 倍') })
   })
   it('只有 DCF：只画 DCF 刻度，不补情景价', () => {
-    const m = buildPriceLevels({ market: 'us', anchor: { price: 100, currency: 'USD' }, dcf: { price: 130, mos: 0.3, source: 'auto', buyBelow: 95, status: 'ok', credibility: 'medium', currency: 'USD' } })
+    const m = buildPriceLevels({ market: 'us', anchor: { price: 100, currency: 'USD' }, dcf: { price: 130, current: 100, mos: 0.3, source: 'auto', buyBelow: 95, status: 'ok', credibility: 'medium', currency: 'USD' } })
     expect(m.levels.map(l => l.key)).toEqual(['dcf-buy', 'dcf-fair'])
     expect(m.levels[0]).toMatchObject({ note: '可信度中', change: expect.closeTo(-0.05, 5) })
   })

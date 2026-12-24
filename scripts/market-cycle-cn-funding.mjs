@@ -124,10 +124,16 @@ export function computeCnFinancingRatio(margin, sse, szse) {
 export const CN_EM_MARGIN_URL = 'https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPTA_RZRQ_LSDB&columns=DIM_DATE,H_RZMRE,S_RZMRE&pageSize=20&pageNumber=1&sortColumns=DIM_DATE&sortTypes=-1&source=WEB'
 /** 官方两所之差超过这个数就不认东财转载（深交所按 0.01 亿元公布，取整误差上限 50 万元）。 */
 const EM_TOLERANCE_YUAN = 1e6
-/** Eastmoney per-exchange body → ascending {date, sseYuan, szseYuan}. */
+/**
+ * Eastmoney per-exchange body → ascending {date, sseYuan, szseYuan}.
+ * 深交所比上交所晚公布：最新一天常见「沪市有值、深市 null」（2026-12-24 早上的 12-23 行）。
+ * 缺一边的行只是还没公布，跳过、用两所都有的最近一日；其余无效值照常报错。
+ */
 export function parseEmMargin(body) {
-  const rows = body?.result?.data
-  if (!Array.isArray(rows) || !rows.length) throw new Error('东财分交易所融资无数据')
+  const all = body?.result?.data
+  if (!Array.isArray(all) || !all.length) throw new Error('东财分交易所融资无数据')
+  const rows = all.filter(r => !(r && (r.H_RZMRE === null || r.S_RZMRE === null)))
+  if (!rows.length) throw new Error('东财分交易所融资两所都有值的日期一天也没有')
   const out = rows.map(r => {
     const date = String(r?.DIM_DATE ?? '').slice(0, 10)
     const sseYuan = r?.H_RZMRE, szseYuan = r?.S_RZMRE
@@ -139,11 +145,14 @@ export function parseEmMargin(body) {
 }
 /** 只有连不上 / 被拒才走备用源；响应格式不对、尚未公布照常报缺口。 */
 const isNetworkError = e => /fetch failed|HTTP \d|超时|timeout|abort/i.test(e instanceof Error ? e.message : String(e))
-/** 备用源取不到时抛出原始的官方错误。 */
+/** 备用源也取不到时，抛出原始的官方错误，并带上备用源自己的原因。 */
 async function emMarginRows(ctx, cause) {
   if (!isNetworkError(cause)) throw cause
   try { return parseEmMargin(await ctx.get(CN_EM_MARGIN_URL, { headers: { Referer: 'https://data.eastmoney.com/' } })) }
-  catch { throw cause }
+  catch (error) {
+    const why = m => m instanceof Error ? m.message : String(m)
+    throw new Error(`${why(cause)}（备用源东财：${why(error)}）`, { cause })
+  }
 }
 /** 上交所官方值拿得到时，同日东财沪市值必须对得上。 */
 function checkAgainstSse(em, sseRows) {

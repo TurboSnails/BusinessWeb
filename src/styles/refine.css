@@ -62,6 +62,10 @@
 .rf-hero :is(h1, h2, h3) { color: inherit; }
 .rf-hero__title { margin: 6px 0 8px; font-size: 26px; font-weight: 700; line-height: 1.4; }
 .rf-hero__text { margin: 0; color: var(--rf-hero-soft); }
+/* 结论的依据：默认收起（首页、每日页共用） */
+.rf-why { margin-top: 10px; }
+.rf-why > summary { width: fit-content; padding: 4px 0; font-size: 14px; font-weight: 600; cursor: pointer; }
+.rf-why > .rf-sub { margin: 6px 0 0; }
 /* 大数字：整数部分细体，小数部分用 <small> */
 .rf-hero__big { font-size: 58px; font-weight: 300; line-height: 1.1; letter-spacing: -.04em; }
 .rf-hero__big small { color: var(--rf-hero-accent); font-size: .47em; letter-spacing: -.01em; }

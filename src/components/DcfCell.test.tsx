@@ -2,7 +2,7 @@ import React from 'react'
 import { render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
-import { DcfCell } from './DcfCell'
+import { DcfCell, DcfFilterChips } from './DcfCell'
 import type { ToolSources } from '../features/candidates/links'
 
 const tools = (priceDate: string): ToolSources => ({
@@ -47,5 +47,14 @@ describe('DcfCell 本人保存记录', () => {
     expect(link.className).toContain('is-na')
     expect(link.textContent).toContain('PB-ROE')
     expect(link.getAttribute('title')).toContain('金融企业不适用 DCF')
+  })
+})
+
+describe('DCF 筛选按钮旁的说明', () => {
+  it('只在按贵不贵筛选时出现', () => {
+    const { rerender } = render(<DcfFilterChips value="all" onChange={() => {}} />)
+    expect(screen.queryByText(/这里不列/)).toBeNull()
+    rerender(<DcfFilterChips value="buy" onChange={() => {}} />)
+    expect(screen.getByText(/这里不列/)).toBeTruthy()
   })
 })

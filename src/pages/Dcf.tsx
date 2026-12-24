@@ -1,4 +1,4 @@
-import { Page, PageDataFreshness } from '../components/ui'
+import { Page, PageDataFreshness, TableWrap } from '../components/ui'
 import { useEffect, useState } from "react";
 import { datasetErrorText, loadDataJson, loadDataset } from "../utils/dataJson";
 import type { DatasetFreshness } from "../utils/datasetEnvelope";
@@ -46,6 +46,7 @@ import { useCandidates } from "../features/candidates/useCandidates";
 import type { CandidateMarket } from "../features/candidates/validation";
 import { findCandidate, hasCandidate } from "../features/candidates/store";
 import { VerdictCard, type MarketContext } from "../features/dcf/VerdictCard";
+import { AUTO_DCF_MAX_MULTIPLE, autoDcfExclusion } from "../features/dcf/participation";
 import { FinancialCard } from "../features/dcf/FinancialCard";
 import { MethodNotes } from "../features/dcf/MethodNotes";
 import { valueFinancial } from "../features/dcf/financialModel";
@@ -330,6 +331,14 @@ export default function Dcf(): JSX.Element {
     : rawResult;
   const sensitivity = assessment?.outlier ? null : calculateSensitivity(input);
   const current = item && item.c === input.code ? item : null;
+  // 假设一项没动过的自动预填，和公司页用同一条「能不能用」规则；动过的保留原结论，偏高时只加提醒
+  const pristine = !!auto && !!current && current.m === input.market && current.ccy === input.currency
+    && form.moneyUnit === "yi" && form.shareUnit === "yi"
+    && NUMERIC_FIELDS.every((k) => form.values[k] === (auto.values[k as AutoField] ?? ""));
+  const fair = assessment && !assessment.outlier && input.currentPrice && input.currentPrice > 0 ? rawResult.price : null;
+  const excluded = pristine && fair != null
+    && !!autoDcfExclusion({ source: "auto", price: fair, current: input.currentPrice, credibility: assessment!.credibility });
+  const warning = !pristine && fair != null && fair / input.currentPrice! > AUTO_DCF_MAX_MULTIPLE ? "比现价高出一倍以上，先核对假设。" : null;
   const market = marketContext(cycle, current);
   const peers = current && library && library !== "error" ? peerStats(library.items, current) : null;
   const finValuation = current?.fin && library && library !== "error" ? valueFinancial(current, library.riskFree) : null;
@@ -337,7 +346,7 @@ export default function Dcf(): JSX.Element {
   const candMarket: CandidateMarket | null = current ? (current.m === "us" && !current.g.includes("研究公司") ? "ndx" : current.m) : null;
   const inPool = !!candMarket && hasCandidate(cand.items, candMarket, current!.c);
   const candidateNote = () => assessment
-    ? `DCF ${new Date().toISOString().slice(0, 10)}：基准 ${formatPrice(assessment.scenarios[1].price, input.currency)}，买入参考 ${formatPrice(assessment.buyBelow, input.currency)}（可信度${CREDIBILITY_LABEL[assessment.credibility]}，增速 ${input.growth}%、折现 ${input.discountRate}%）`
+    ? `DCF ${new Date().toISOString().slice(0, 10)}：基准 ${formatPrice(assessment.scenarios[1].price, input.currency)}，买入参考 ${formatPrice(assessment.buyBelow, input.currency)}${excluded ? "（不参与判断）" : ""}（可信度${CREDIBILITY_LABEL[assessment.credibility]}，增速 ${input.growth}%、折现 ${input.discountRate}%）`
     : "";
   const key = makeDcfKey(input);
   const existing = records.find((r) => r.key === key) ?? null;
@@ -527,6 +536,8 @@ export default function Dcf(): JSX.Element {
           </div>
           <VerdictCard
             a={assessment}
+            excluded={excluded}
+            warning={warning}
             currency={input.currency}
             price={input.currentPrice}
             impliedGrowth={implied}
@@ -903,6 +914,7 @@ export default function Dcf(): JSX.Element {
         </div>
 
         {result.cashflows.length > 0 && (
+          <TableWrap label="逐年自由现金流">
           <table className="dcf-table">
             <thead>
               <tr>
@@ -921,6 +933,7 @@ export default function Dcf(): JSX.Element {
               </tr>
             </tbody>
           </table>
+          </TableWrap>
         )}
 
         {result.warnings.length > 0 && (

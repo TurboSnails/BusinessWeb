@@ -121,7 +121,7 @@ test('duplicate skip: active run always skips; recent success skips only where c
   assert.match(r.body.skipped, /30 分钟内已有成功运行/)
 
   // 收盘前手动跑过一次，不能挡掉收盘后的准点派发
-  for (const workflow of ['macro-snapshot.yml', 'company-refresh.yml', 'us-activity-scan.yml']) {
+  for (const workflow of ['macro-snapshot.yml', 'company-refresh.yml', 'us-activity-scan.yml', 'us-market-breadth.yml']) {
     const intraday = fakeFetch({ runs: [run('2026-11-16T20:09:00Z', 'completed', 'success', 'workflow_dispatch')] })
     r = res(); await createCronDispatch({ fetchImpl: intraday.impl, env: ENV, now: () => NOW, log: silent })(req(workflow), r)
     assert.equal(r.body.dispatched, true, workflow)
@@ -172,6 +172,9 @@ test('every vercel.json cron-dispatch path names an allowlisted workflow file th
   assert.deepEqual(WORKFLOWS['earnings-calendar.yml'], { skipIfSucceededWithinMinutes: 30, ignoreScheduledRuns: true })
   assert.deepEqual(dispatched.filter(([w]) => w === 'macro-snapshot.yml').map(([, s]) => s), ['0 22 * * 1-5'])
   assert.deepEqual(WORKFLOWS['macro-snapshot.yml'], { skipIfSucceededWithinMinutes: 30, ignoreScheduledRuns: true })
+  // 自动 DCF 用公司行情快照里的收盘价，必须排在 22 点档的公司行情之后
+  assert.deepEqual(dispatched.filter(([w]) => w === 'dcf-prefill.yml').map(([, s]) => s), ['0 23 * * 1-5'])
+  assert.deepEqual(dispatched.filter(([w]) => w === 'us-market-breadth.yml').map(([, s]) => s), ['0 22 * * 1-5'])
   assert.deepEqual(dispatched.filter(([w]) => w === 'us-activity-scan.yml').map(([, s]) => s), ['0 22 * * 1-5'])
   assert.deepEqual(WORKFLOWS['us-activity-scan.yml'], { skipIfSucceededWithinMinutes: 30, ignoreScheduledRuns: true })
 })

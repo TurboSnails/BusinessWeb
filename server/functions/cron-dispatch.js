@@ -33,8 +33,12 @@ export const WORKFLOWS = Object.freeze({
   'macro-snapshot.yml': { skipIfSucceededWithinMinutes: RECENT_MINUTES, ignoreScheduledRuns: true },
   // 美股成交量激增与期权异常：期权链只有收盘后到次日开盘前能取到当天的数据，兜底排程常迟到到次日盘中就取不到了
   'us-activity-scan.yml': { skipIfSucceededWithinMinutes: RECENT_MINUTES, ignoreScheduledRuns: true },
+  // 美股成分股宽度：首页与每日页的「站上 200 日线」读它；兜底排程常迟到到次日盘中，收盘读数会晚一天
+  'us-market-breadth.yml': { skipIfSucceededWithinMinutes: RECENT_MINUTES, ignoreScheduledRuns: true },
   // 财报前瞻：每天 UTC 23 点（美股盘后财报已出、亚洲开盘前）；GitHub 兜底排程 23:40
   'earnings-calendar.yml': { skipIfSucceededWithinMinutes: RECENT_MINUTES, ignoreScheduledRuns: true },
+  // 自动 DCF 现价：公司行情 22 点档刷新之后；同一并发组，会排在它后面。候选池的「进入买入区」读它，兜底常迟到到北京上午
+  'dcf-prefill.yml': { skipIfSucceededWithinMinutes: RECENT_MINUTES, ignoreScheduledRuns: true },
   // ETF 择时影子运行：工作日 A 股收盘后（UTC 8 点 = 北京 16:00–16:59），次日早上的择时观察邮件读取它的产物
   'etf-timing-shadow.yml': { skipIfSucceededWithinMinutes: RECENT_MINUTES },
   // 统一汇率表：工作日北京 10 点档（中间价 9:15 公布后），当天同花顺 AH 与 DCF 预填按行情日读它

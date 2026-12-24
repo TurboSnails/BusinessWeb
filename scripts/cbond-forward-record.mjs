@@ -14,10 +14,10 @@ import { fileURLToPath } from 'node:url'
 import { readJson } from './lib/json-io.mjs'
 import { writeDatasetFile } from './lib/dataset-specs.mjs'
 import { cbondArchivePlan, createRawLog, digestEntry, reportRawArchive, writeRawArchive } from './lib/raw-archive.mjs'
+import { fetchCbondCalendar } from './lib/cbond-calendar.mjs'
 import {
-  EM_KLINE_HOSTS, calendarUrl,
   SINCE, STALE_DAYS, bondInfo, buildRanking, codesToWatch, complete, day10, derive, emptyRecord, endKind, frozenViolations, indexRowsToAppend,
-  lastTradeDate, listedCount, neededCodes, num, parseCsindex, parseDailyRows, parseKlineCloses, parseKlineDates, pendingRankDates,
+  lastTradeDate, listedCount, neededCodes, num, parseCsindex, parseDailyRows, pendingRankDates,
   pendingRecoveries, priceDaysToFetch, successorOf, weekdaysBetween,
 } from './lib/cbond-forward.mjs'
 
@@ -76,19 +76,6 @@ async function dailyRows(filter, date = null, tag = null) {
 const byDate = (d) => dailyRows(`(DATE='${d}')`, d, `daily:${d}`)
 const byCode = (c) => dailyRows(`(zcode="${c}")`, null, `code:${c}`)
 
-async function calendarAndEm() {
-  const errors = []
-  for (const host of EM_KLINE_HOSTS) {
-    try {
-      const body = await req(calendarUrl(host), { referer: 'https://quote.eastmoney.com/', tag: 'calendar', tries: 2 })
-      return { cal: parseKlineDates(body), em: parseKlineCloses(body) }
-    } catch (error) {
-      errors.push(`${new URL(host).host} ${error.message}`)
-    }
-  }
-  throw new Error(`交易日历（东财 000832 日线）各域名都失败：${errors.join(' | ')}`)
-}
-
 async function csindex(from, to) {
   const url = `https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=000832&startDate=${from.replaceAll('-', '')}&endDate=${to.replaceAll('-', '')}`
   return parseCsindex(await req(url, { referer: 'https://www.csindex.com.cn/', tag: 'csindex' }))
@@ -111,7 +98,7 @@ async function main() {
     return
   }
 
-  const { cal, em } = await calendarAndEm()
+  const { cal, em } = await fetchCbondCalendar(req)
   // 最近一个已收盘的交易日：日历最后一天是今天且未到 15:10 时，取前一个
   const lastBar = cal.at(-1)
   const closedDay = lastBar < today || minutes >= 15 * 60 + 10 ? lastBar : cal.at(-2)

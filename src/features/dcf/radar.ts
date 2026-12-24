@@ -5,6 +5,7 @@
 import { autoDcfKey, type AutoDcf } from "./autoDcf.ts";
 import type { PrefillItem } from "./autofill.ts";
 import { researchKeysOf } from "../candidates/identity.ts";
+import { autoDcfExclusion } from "./participation.ts";
 
 /** 规则版本：信号台账按版本解读雷达列（第 1 版为“DCF + 历史 + 同行”的加分信号数） */
 export const RADAR_VERSION = 2;
@@ -259,6 +260,10 @@ export function buildRadar(items: PrefillItem[], auto: Map<string, AutoDcf>, lyn
   out.growth.sort(order);
   return out;
 }
+
+/** 只用于页面分组：价值线里自动 DCF 不参与判断的公司另列一组。不改入选、打分与台账 */
+export const dcfHeldOut = (r: RadarRow): boolean =>
+  r.lane === "value" && !!r.dcf && !!autoDcfExclusion({ source: "auto", price: r.dcf.fair, current: r.dcf.current, credibility: r.dcf.credibility });
 
 /** 信号台账的雷达列（第 2 版）：-1 不在雷达，1 价值回归，2 快速增长 */
 export const RADAR_LEDGER_CODE: Record<Lane, number> = { value: 1, growth: 2 };

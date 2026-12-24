@@ -48,3 +48,19 @@ describe('anchorOptions 的期限口径', () => {
     expect(evaluatePriceAlert(rule, obs, '2026-12-16', true).status).toBe('hit')
   })
 })
+
+describe('anchorOptions：自动 DCF 不参与判断', () => {
+  const dcf = (over: object) => ({ buyBelow: 40, currency: 'CNY', credibility: 'medium', priceDate: '2026-12-16', fair: 50, current: 25, ...over })
+  const run = (over: object) => anchorOptions({ valuation: base().valuation, autoDcf: dcf(over), price: 25, today: '2026-12-16' })
+  it('恰好 2 倍照常作锚点；超过 2 倍或可信度低：不作锚点、不对账、给一句说明', () => {
+    expect(run({}).options.map(o => o.type)).toContain('dcf-buy-below')
+    expect(run({}).dcfNote).toBeUndefined()
+    for (const over of [{ fair: 51 }, { credibility: 'low' }]) {
+      const b = run(over)
+      expect(b.options.map(o => o.type)).toEqual(['research-bear', 'research-base'])
+      expect(b.reconcile).toBeNull()
+      expect(b.conflictNote).toBeUndefined()
+      expect(b.dcfNote).toContain('不拿它当条件价')
+    }
+  })
+})

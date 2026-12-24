@@ -1,6 +1,7 @@
 // 「今日待处理」的单家公司规则：纯函数，只依赖 validation / priceAlert / ratingBucket，不读 DOM、localStorage。
 // 站内（alerts.ts 从本机工具记录取数）与服务端每日提醒邮件（server/functions/candidate-alerts-digest.js）共用这一份规则。
 // 规则固定、可复核，不是买卖建议。服务端看不到本机保存的 DCF，所以不传 dcf，「进入买入区」「DCF 过期」不会出现在邮件里。
+import { autoDcfExclusion } from '../dcf/participation.js'
 import { ratingBucket } from '../signals/ratingBucket.js'
 import { DIRECTION_TEXT, evaluatePriceAlert, type PriceObservation } from './priceAlert.js'
 import { ALERT_ANCHOR_LABEL, isArchived, type CandidateAlertRule, type CandidateItem, type DecisionRecord } from './validation.js'
@@ -38,10 +39,12 @@ export const priceHitText = (rule: CandidateAlertRule, o: PriceObservation): str
 /** DCF 判断所需的最少字段（DcfSummary 的子集） */
 export interface AlertDcfInput {
   source?: 'mine' | 'auto'
+  /** 合理价：判断自动 DCF 能不能用 */
+  price?: number | null
   current?: number | null
   currentFresh?: boolean
   buyBelow?: number | null
-  credibility?: string | null
+  credibility?: 'high' | 'medium' | 'low' | null
   mos: number | null
   savedAt?: string
 }
@@ -71,7 +74,7 @@ export function itemAlerts(item: CandidateItem, { today, observations, dcf, rati
   }
   if (latest && isReviewDue(item, today)) out.push({ ...base, kind: 'review', nextCheck: latest.nextCheck, text: `决策记录的检查日 ${latest.nextCheck} 已到：对照证伪条件复查` })
 
-  const belowBuy = dcf?.buyBelow != null && dcf.current != null && dcf.current <= dcf.buyBelow && dcf.credibility !== 'low'
+  const belowBuy = dcf?.buyBelow != null && dcf.current != null && dcf.current <= dcf.buyBelow && !autoDcfExclusion(dcf)
   const mineCheap = dcf?.source === 'mine' && dcf.currentFresh === true && dcf.current != null && dcf.mos != null && dcf.mos >= ALERT_RULES.dcfMos
   if (belowBuy || mineCheap) {
     const why = belowBuy ? `现价 ${dcf?.current} 低于自动 DCF 买入参考价 ${fmtNum(dcf?.buyBelow)}` : `本人 DCF 安全边际 ${pct(dcf!.mos!)}`

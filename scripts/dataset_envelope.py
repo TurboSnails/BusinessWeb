@@ -81,6 +81,20 @@ def max_date(values):
     return max(dates) if dates else None
 
 
+MARKET_OF = {'cn': 'cn', 'hk': 'hk', 'us': 'us', 'adr': 'us', 'ndx': 'us'}
+
+
+def market_dates(entries):
+    """按市场的最新数据日 {cn, hk, us}，与 scripts/lib/dataset-envelope.mjs 的 marketIsoDates 同一口径。
+    entries：[('cn:600519', '2026-12-23'), …]；某市场没有任何日期时为 None，没有该市场的条目时不列。"""
+    dates = {}
+    for key, date in entries:
+        market = MARKET_OF.get(key.split(':')[0])
+        if market:
+            dates[market] = max_date([dates.get(market), date])
+    return {m: dates[m] for m in ('cn', 'hk', 'us') if m in dates}
+
+
 def write_json(path, value, compact=False, indent=2):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)

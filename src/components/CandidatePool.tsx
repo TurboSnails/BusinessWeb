@@ -109,7 +109,7 @@ function snapshotOf(company: Company | undefined, rating: string, p: ToolProgres
 }
 
 /** 一家候选可用的收盘价与条件价来源（纯计算，供提醒对话框与决策记录预填） */
-function alertContext(item: CandidateItem, company: Company | undefined, tools: ToolSources, today: string): { anchors: AnchorOption[]; conflictNote?: string; timingNote?: string; price?: PriceObservation; currency: 'CNY' | 'HKD' | 'USD' } {
+function alertContext(item: CandidateItem, company: Company | undefined, tools: ToolSources, today: string): { anchors: AnchorOption[]; conflictNote?: string; timingNote?: string; dcfNote?: string; price?: PriceObservation; currency: 'CNY' | 'HKD' | 'USD' } {
   const currency = VENUE_CURRENCY[venueOf(item.market)]
   const auto = autoDcfOf(item.market, item.code, tools)
   const refreshed = company?.marketRefresh?.tradability === 'unverified' ? undefined : company?.marketRefresh
@@ -125,6 +125,7 @@ function alertContext(item: CandidateItem, company: Company | undefined, tools: 
     anchors: bundle.options,
     conflictNote: bundle.conflictNote,
     timingNote: bundle.timingNote,
+    dcfNote: bundle.dcfNote,
     currency,
     price: pickObservation(observations, wanted, today) ?? price,
   }
@@ -548,7 +549,7 @@ export default function CandidatePool({ items, companies, companiesLoading = fal
         const d = describe(item)
         const ctx = alertContext(item, companyOf(item), tools, today)
         return <CandidateAlertDialog key={alerting ?? ''} open onClose={() => setAlerting(null)} name={`${d.name || item.code} ${item.code}`} rule={item.alert}
-          anchors={ctx.anchors} conflictNote={ctx.conflictNote} timingNote={ctx.timingNote} price={ctx.price} currency={ctx.currency} cloud={state === 'synced' || state === 'syncing'} today={today} onSave={rule => onAlert(item, rule)} />
+          anchors={ctx.anchors} conflictNote={ctx.conflictNote} timingNote={ctx.timingNote} dcfNote={ctx.dcfNote} price={ctx.price} currency={ctx.currency} cloud={state === 'synced' || state === 'syncing'} today={today} onSave={rule => onAlert(item, rule)} />
       })()}
       {narrow
         ? <p className="cand-foot">点「展开」看备注、研究结论、估值与排序；备注 Enter 或点别处保存，Esc 放弃。仅为个人研究清单，不构成投资建议。</p>

@@ -1,5 +1,6 @@
 // 候选池「触及条件价」规则：纯函数，不读 DOM / localStorage，日后服务端定时任务可直接复用。
 // 只按收盘价判断；行情过期、币种不同、盘中价都不比较，并说明原因。这是复核提示，不是买卖信号。
+import { autoDcfExclusion } from '../dcf/participation.js'
 import { reconcileValuations, type Reconciliation } from '../valuation-reconcile/reconcile.js'
 import { thresholdInRange, validAlertRule, ALERT_ANCHOR_LABEL } from './validation.js'
 import type { AlertAnchor, AlertAnchorType, AlertCurrency, AlertDirection, CandidateAlertRule } from './validation.js'
@@ -117,6 +118,8 @@ export interface AnchorBundle {
   conflictNote?: string
   /** 研究估值是未来未折现价或期限未定义时的说明：二者都不作预填锚点、不参与现值对账 */
   timingNote?: string
+  /** 自动 DCF 这次不参与判断时的说明：不作条件价锚点，也不参与对账 */
+  dcfNote?: string
 }
 
 const isCurrency = (c: string): c is AlertCurrency => c === 'CNY' || c === 'HKD' || c === 'USD'
@@ -124,7 +127,13 @@ const ok = (n: number | null | undefined): n is number => typeof n === 'number' 
 
 /** 可选的条件价锚点：研究悲观/基准与自动 DCF 买入参考价；两套相对现价方向相反时带对账说明，不再静默并排 */
 export function anchorOptions(input: AnchorInputs): AnchorBundle {
-  const { valuation, valuationReliable, autoDcf } = input
+  const { valuation, valuationReliable } = input
+  const credibility = input.autoDcf?.credibility
+  const excluded = input.autoDcf ? autoDcfExclusion({
+    source: 'auto', price: input.autoDcf.fair, current: input.autoDcf.current,
+    credibility: credibility === 'high' || credibility === 'medium' || credibility === 'low' ? credibility : null,
+  }) : null
+  const autoDcf = excluded ? undefined : input.autoDcf
   const out: AnchorOption[] = []
   const v = valuation?.value
   const future = v?.kind === 'future'
@@ -175,7 +184,7 @@ export function anchorOptions(input: AnchorInputs): AnchorBundle {
       }
     }
   }
-  return { options: out, reconcile, ...(conflictNote ? { conflictNote } : {}), ...(timingNote ? { timingNote } : {}) }
+  return { options: out, reconcile, ...(conflictNote ? { conflictNote } : {}), ...(timingNote ? { timingNote } : {}), ...(excluded ? { dcfNote: `这次的自动估值靠不住（${excluded.short}），不拿它当条件价。` } : {}) }
 }
 
 /** 手动锚点：以当时现价作参照（用于合理性检查），日期为当天 */

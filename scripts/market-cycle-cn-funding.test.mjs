@@ -5,8 +5,7 @@ import os from 'node:os'
 import path from 'node:path'
 import {
   parseSseFundingTurnover, parseSzseFundingTurnover, computeCnFinancingRatio, collectCnFunding,
-  parseSseMarginBuys, parseSzseMarginBuy, CN_SSE_MARGIN_URL, collectExchangeMarginBuy, CN_EM_MARGIN_URL,
-} from './market-cycle-cn-funding.mjs'
+  parseSseMarginBuys, parseSzseMarginBuy, CN_SSE_MARGIN_URL, collectExchangeMarginBuy, CN_EM_MARGIN_URL, parseEmMargin } from './market-cycle-cn-funding.mjs'
 
 const date = '2026-10-16'
 const sse = () => ({ sqlId: 'COMMON_SSE_SJ_SCGM_C', result: [
@@ -226,4 +225,20 @@ test('占比：两所融资接口都连不上时分子走备用源并写明，�
   assert.equal(out[0].value, official[0].value)
   assert.equal(out[0].source, CN_EM_MARGIN_URL)
   assert.match(out[0].description, /上交所、深交所部分因官网连不上/)
+})
+
+test('东财最新一天只有沪市、深市还没公布：跳过这行，用两所都有的最近一日', async () => {
+  const rows = [['2026-12-23', 67452741132, null], ['2026-12-22', 72618540003, 65855060059]]
+  assert.deepEqual(parseEmMargin(emBody(rows)), [{ date: '2026-12-22', sseYuan: 72618540003, szseYuan: 65855060059 }])
+  assert.throws(() => parseEmMargin(emBody([rows[0]])), /一天也没有/)
+  assert.throws(() => parseEmMargin(emBody([['2026-12-22', 72618540003, 0]])), /行无效/)
+  assert.throws(() => parseEmMargin(emBody([['2026-12-22', 72618540003, '65855060059']])), /行无效/)
+})
+
+test('官方和备用源都取不到时，两边的原因都写出来', async () => {
+  const inner = marginCtx({ '2026-12-04': new Error('fetch failed(ETIMEDOUT)') })
+  await assert.rejects(collectExchangeMarginBuy({ ...inner, get: async (url, o) => {
+    if (url === CN_EM_MARGIN_URL) throw new Error('HTTP 502')
+    return inner.get(url, o)
+  } }), /ETIMEDOUT.*备用源东财：HTTP 502/)
 })

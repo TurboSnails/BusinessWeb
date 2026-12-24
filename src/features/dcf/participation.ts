@@ -1,4 +1,4 @@
-// 自动 DCF 能不能在公司页的「决策信号汇总」与「估值对账」里算一票。规则先定，不随结果调整：
+// 自动 DCF 能不能用来下判断（公司页信号与对账、买入提醒、筛选、条件价、雷达页、价位线都用这一份）。规则先定，不随结果调整：
 // 合理价 ÷ 现价在 1/2 到 2 倍之内（含两端）才参与，高估与低估按同一倍数处理。
 // 2 倍沿用估值对账「超过 2 倍算分歧过大」的既有门槛。不改 DCF 参数去贴合股价；DCF 页照常可看。
 // 本人保存的 DCF 用的是自己的假设，不受此限。
@@ -7,7 +7,7 @@ import type { DcfSummary } from './filter.ts'
 export const AUTO_DCF_MAX_MULTIPLE = 2
 
 /** 自动 DCF 不参与判断的原因；可以参与、或不是自动 DCF 时返回 null */
-export function autoDcfExclusion(dcf: DcfSummary | undefined): { short: string; reason: string } | null {
+export function autoDcfExclusion(dcf: Partial<DcfSummary> | undefined): { short: string; reason: string } | null {
   if (!dcf || dcf.source === 'mine' || dcf.price == null) return null
   const ratio = dcf.current != null && dcf.current > 0 ? dcf.price / dcf.current : null
   if (ratio == null) return { short: '缺少现价', reason: '缺少现价，无法判断是否可用' }

@@ -12,7 +12,7 @@ const item = (c: string, n: string, extra: Record<string, unknown> = {}) => ({
   fyh: { now: 26, pct: 90, med: 10, lo: 5, hi: 27, n: 60 }, ...extra,
 })
 const moat = { s: 5, n: 6, l: '宽护城河迹象', i: [['盈利持续', true, '三个 TTM 窗口利润 30/29/28'], ['财务稳健', true, '资产负债率 20%']] }
-const lib = { schemaVersion: 1, generatedAt: '2026-11-14T00:00:00Z', riskFree: { cn: { value: 1.8, date: '2026-11-13', label: '' }, us: { value: 4, date: '2026-11-13', label: '' } }, universe: 3, issues: [], items: [item('000001', '稳价'), item('000002', '快增'), item('000003', '周期顶')] }
+const lib = { schemaVersion: 1, generatedAt: '2026-11-14T00:00:00Z', riskFree: { cn: { value: 1.8, date: '2026-11-13', label: '' }, us: { value: 4, date: '2026-11-13', label: '' } }, universe: 3, issues: [], items: [item('000001', '稳价', { px: 30 }), item('000002', '快增'), item('000003', '周期顶')] }
 const lynch = {
   'cn:000001': { t: '稳健型', pe: 10, g: 10, c: 9, rg: 6, w: [], f: [], m: moat },
   'cn:000002': { t: '快速增长型', pe: 18, g: 30, c: 32, rg: 25, w: [], f: [], m: moat, peAsOf: '2026-11-13' },
@@ -107,5 +107,19 @@ describe('机会雷达页', () => {
     render(<MemoryRouter initialEntries={['/radar?market=xx&lane=yy']}><Radar /></MemoryRouter>)
     expect(await screen.findByRole('link', { name: '稳价' })).toBeTruthy()
     expect(screen.getByRole('button', { name: /全部/ }).getAttribute('aria-pressed')).toBe('true')
+  })
+})
+
+describe('机会雷达页：估值偏高得离谱的公司另列', () => {
+  it('不进正式名单和计数，单独一组写明原因', async () => {
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+      const body = url.includes('dcf-prefill') ? { ...lib, items: [item('000001', '稳价', { px: 25 })] } : url.includes('lynch.json') ? lynch : null
+      return new Response(body ? JSON.stringify(body) : '', { status: body ? 200 : 404 })
+    }))
+    render(<MemoryRouter><Radar /></MemoryRouter>)
+    const summary = await screen.findByText('这个估值可能算高了，先不当便宜（1 家）')
+    expect(within(summary.closest('details')!).getByRole('link', { name: '稳价' })).toBeTruthy()
+    expect(screen.getByText('当前没有符合条件的公司。')).toBeTruthy()
+    expect(screen.getByRole('button', { name: /价值回归/ }).textContent).toContain('0')
   })
 })

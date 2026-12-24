@@ -17,7 +17,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from dataset_envelope import max_date as dataset_max_date, payload as dataset_payload, rewrap as dataset_rewrap  # noqa: E402
+from dataset_envelope import market_dates as dataset_market_dates, max_date as dataset_max_date, payload as dataset_payload, rewrap as dataset_rewrap  # noqa: E402
 from dataset_envelope import write_enveloped  # noqa: E402
 
 def merge_macro_series_entry(before, incoming, completed_at, *, market, key):
@@ -523,7 +523,9 @@ def main(argv=None):
     pe_dates = [entry.get('peAsOf') for entry in lynch.values()]
     lynch_as_of = dataset_max_date(pe_dates)
     behind = sum(1 for d in pe_dates if not d or (lynch_as_of and d < lynch_as_of))
+    # 分市场日期也要跟着更新：只改 asOf 时，机会雷达会一直写「PE 停在 2026-11-30」（2026-12-24 发现）
     save(lynch_path, dataset_rewrap(lynch_doc, lynch, asOf=lynch_as_of,
+                                    asOfByMarket=dataset_market_dates((key, entry.get('peAsOf')) for key, entry in lynch.items()),
                                     status='partial' if pe_dates and behind / len(pe_dates) > 0.1 else 'complete'))
 
     for name in ['meta', 'etf']:

@@ -44,14 +44,20 @@ export function HoldingsSummary({ book, value }: { book: OwnerBook; value: numbe
 }
 
 export function TodayFocus({ hero }: { hero: DailyHero }) {
+  // 今天不用动：依据收起来，只留结论；有事、核对中或资料不全时照常摊开
+  const quiet = hero.state === 'wait' || hero.state === 'clear'
+  const basis = <>
+    {hero.why.map(text => <p key={text} className="rf-sub">{text}</p>)}
+    {hero.official && <p className="rf-sub hh-official">{hero.official}</p>}
+    {hero.notes.length > 0 && <p className="rf-sub">{hero.notes.join('')}</p>}
+  </>
   return <section className="hh-today" data-state={hero.state} aria-label="今天最重要的事">
     <div role="status">
       {hero.lead && <p className="rf-tag">{hero.lead}</p>}
       <h2 className="rf-hero__title">{hero.title}</h2>
     </div>
     {hero.body.map(text => <p key={text} className="rf-hero__text">{here(text)}</p>)}
-    {hero.official && <p className="rf-sub hh-official">{hero.official}</p>}
-    {hero.notes.length > 0 && <p className="rf-sub">{hero.notes.join('')}</p>}
+    {quiet && hero.official ? <details className="rf-why"><summary>为什么这么说</summary>{basis}</details> : basis}
     <p className="hh-links">
       {hero.link && <Link className="rf-link" to={hero.link.to}>{hero.link.label}<ChevronRight size={15} aria-hidden="true"/></Link>}
       <Link className="rf-link" to="/invest/daily">打开每日决策<ChevronRight size={15} aria-hidden="true"/></Link>

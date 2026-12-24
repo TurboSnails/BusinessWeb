@@ -24,6 +24,16 @@ test('公司库：数组放进 data，数据日取最新行情日，来源列出
   assert.deepEqual([stale.calendar, stale.currency, stale.status], ['hk', 'HKD', 'partial'])
 })
 
+test('林奇文件的分市场日期与条目一致：Python 行情刷新只改 asOf 时，页面会一直写「PE 停在旧日期」', () => {
+  const doc = JSON.parse(readFileSync(new URL('../public/data/lynch.json', import.meta.url), 'utf8'))
+  const derived = envelopeFor('lynch.json', doc.data).asOfByMarket
+  assert.deepEqual(doc.asOfByMarket, derived)
+  const code = "import json,sys; sys.path.insert(0, sys.argv[1]); from dataset_envelope import market_dates; d = json.load(sys.stdin); print(json.dumps(market_dates((k, v.get('peAsOf')) for k, v in d['data'].items())))"
+  const py = spawnSync('python3', ['-I', '-c', code, fileURLToPath(new URL('.', import.meta.url))], { input: JSON.stringify(doc), encoding: 'utf8' })
+  assert.equal(py.status, 0, py.stderr)
+  assert.deepEqual(JSON.parse(py.stdout), derived)
+})
+
 test('混合市场文件分别记录 CN / HK / US 数据日，不让全局最新日掩盖落后市场', () => {
   const lynch = envelopeFor('lynch.json', {
     'us:AAA': { peAsOf: '2026-12-03' },

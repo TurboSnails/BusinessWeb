@@ -62,6 +62,8 @@ function Hero({ hero, rules }: { hero: DailyHero; rules?: DailyRules }) {
             {lead && <p className={state === 'gap' ? 'rf-sub' : 'rf-tag'}>{lead}</p>}
           </div>
           {body.map(text => <p className="rf-hero__text" key={text}>{text}</p>)}
+          {hero.why.length > 0 && <details className="rf-why"><summary>为什么这么说</summary>
+            {hero.why.map(text => <p className="rf-sub" key={text}>{text}</p>)}</details>}
           {link && <Link className="rf-link" to={link.to}>{link.label}<ChevronRight size={15} aria-hidden="true"/></Link>}
         </div>
         {line && <TriggerChart line={line}/>}

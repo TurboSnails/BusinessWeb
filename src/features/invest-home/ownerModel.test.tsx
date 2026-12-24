@@ -102,7 +102,7 @@ describe('作者模拟组合', () => {
     const base = { book: { ...ownerBook(marks, now), seats: [], over: [] }, calendar: none, reports: [], monthEnd: null }
     const plan = { guidance: null, tier: '中性' as const, share: 70, target: 70, previous: 85, date: '2026-12-31', unchanged: false, review: '2027-01-29' }
     const [task] = ownerTasks({ ...base, plan, day: '2027-01-04' })
-    expect(task).toMatchObject({ title: '规则③的股票比例已从 85% 改为 70%', tone: OWNER_PLAN_STARTED ? 'watch' : 'info' })
+    expect(task).toMatchObject({ title: '计划里的股票比例已从 85% 改为 70%', tone: OWNER_PLAN_STARTED ? 'watch' : 'info' })
     if (!OWNER_PLAN_STARTED) expect(task.note).toContain('还没开始买，不用操作')
     expect(ownerTasks({ ...base, plan, day: '2027-01-15' })).toEqual([])
     expect(ownerTasks({ ...base, plan: { ...plan, unchanged: true }, day: '2027-01-04' })).toEqual([])

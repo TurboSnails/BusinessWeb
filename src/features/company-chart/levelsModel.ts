@@ -2,6 +2,7 @@
 // 规则：不补默认值；缺什么就不画什么；币种不一致或数值偏离 10 倍以上（疑似口径不同）时不比较。
 import type { Market } from '../../data/companies'
 import type { DcfSummary } from '../dcf/filter'
+import { autoDcfExclusion } from '../dcf/participation'
 import { scenarioPriceText, type ScenarioPrice } from '../../data/scenarioPrice'
 
 export type Currency = 'USD' | 'CNY' | 'HKD'
@@ -98,8 +99,10 @@ export function buildPriceLevels(input: PriceLevelsInput): PriceLevelsModel {
   if (dcf && (!dcf.status || dcf.status === 'ok')) {
     const ccy = normalizeCurrency(dcf.currency)
     const who = dcf.source === 'mine' ? '本人 DCF' : '自动 DCF'
-    if (dcf.buyBelow != null && Number.isFinite(dcf.buyBelow) && dcf.buyBelow > 0) raw.push({ key: 'dcf-buy', label: `${who}买入参考价`, value: dcf.buyBelow, currency: ccy, note: dcf.credibility ? `可信度${dcf.credibility === 'high' ? '高' : dcf.credibility === 'medium' ? '中' : '低'}` : undefined })
-    if (dcf.price != null && Number.isFinite(dcf.price) && dcf.price > 0) raw.push({ key: 'dcf-fair', label: `${who}合理价`, value: dcf.price, currency: ccy })
+    // 不参与判断的自动 DCF 不画买入参考价线；合理价照画并标明
+    const excluded = autoDcfExclusion(dcf)
+    if (!excluded && dcf.buyBelow != null && Number.isFinite(dcf.buyBelow) && dcf.buyBelow > 0) raw.push({ key: 'dcf-buy', label: `${who}买入参考价`, value: dcf.buyBelow, currency: ccy, note: dcf.credibility ? `可信度${dcf.credibility === 'high' ? '高' : dcf.credibility === 'medium' ? '中' : '低'}` : undefined })
+    if (dcf.price != null && Number.isFinite(dcf.price) && dcf.price > 0) raw.push({ key: 'dcf-fair', label: `${who}合理价`, value: dcf.price, currency: ccy, ...(excluded ? { note: `不参与判断：${excluded.short}` } : {}) })
   }
 
   const levels: PriceLevel[] = raw.map(r => {

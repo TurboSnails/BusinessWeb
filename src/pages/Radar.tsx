@@ -8,7 +8,7 @@ import CandidateButton from '../components/CandidateButton'
 import SignalReview from '../components/SignalReview'
 import { buildAutoDcf } from '../features/dcf/autoDcf'
 import type { PrefillItem, PrefillLibrary } from '../features/dcf/autofill'
-import { buildRadar, RADAR_BOOK, RADAR_RULES, RADAR_VERSION, type Check, type Exclusion, type Lane, type RadarLynch, type RadarResult, type RadarRow, type SideGroup } from '../features/dcf/radar'
+import { buildRadar, dcfHeldOut, RADAR_BOOK, RADAR_RULES, RADAR_VERSION, type Check, type Exclusion, type Lane, type RadarLynch, type RadarResult, type RadarRow, type SideGroup } from '../features/dcf/radar'
 import { useCandidates } from '../features/candidates/useCandidates'
 import type { CandidateMarket } from '../features/candidates/validation'
 import { hasCandidate } from '../features/candidates/store'
@@ -302,13 +302,16 @@ export default function Radar(): JSX.Element {
 
   const result = useMemo(() => (lib && lib !== 'error' && lynch && lynch !== 'error' ? buildRadar(lib.items, buildAutoDcf(lib), lynch) : null), [lib, lynch])
   const byMarket = <T extends { item: PrefillItem }>(xs: T[]) => xs.filter(r => market === 'all' || r.item.m === market)
-  const rows = result ? byMarket(result[lane]) : []
+  // DCF 不参与判断的公司不进正式短名单，单独一组
+  const shortlist = (xs: RadarRow[]) => byMarket(xs).filter(r => !dcfHeldOut(r))
+  const rows = result ? shortlist(result[lane]) : []
+  const held = result ? byMarket(result[lane]).filter(dcfHeldOut) : []
   const excluded = result ? byMarket(result.excluded.filter(e => e.group === lane)) : []
   const latest = cycle?.records?.[0]
   const candMarket = (r: RadarRow): CandidateMarket => (r.item.m === 'us' && !r.item.g.includes('研究公司') ? 'ndx' : r.item.m)
   // 按证券身份判断：同一只美股无论存成 us / ndx / adr 都算已在池中（candMarket 只决定新加入时记哪个分组）
   const inPool = (r: RadarRow) => hasCandidate(cand.items, candMarket(r), r.item.c)
-  const total = (m: MarketFilter) => (result ? [...result.value, ...result.growth].filter(r => m === 'all' || r.item.m === m).length : 0)
+  const total = (m: MarketFilter) => (result ? [...result.value, ...result.growth].filter(r => !dcfHeldOut(r) && (m === 'all' || r.item.m === m)).length : 0)
   const failed = lib === 'error' || lynch === 'error'
 
   return (
@@ -357,7 +360,7 @@ export default function Radar(): JSX.Element {
           <div className="ui-cluster radar-lanes" role="group" aria-label="主线">
             {LANES.map(l => (
               <button key={l} type="button" className={lane === l ? 'ui-chip is-active' : 'ui-chip'} aria-pressed={lane === l} onClick={() => setLane(l)}>
-                {LANE[l].title} <span className="ui-chip__count">{byMarket(result[l]).length}</span>
+                {LANE[l].title} <span className="ui-chip__count">{shortlist(result[l]).length}</span>
               </button>
             ))}
           </div>
@@ -371,6 +374,13 @@ export default function Radar(): JSX.Element {
               </details>
             ) : <LaneIntro lane={lane} />}
             {rows.length === 0 ? <p>当前没有符合条件的公司。</p> : (narrow ? <LaneCards lane={lane} rows={rows} inPool={inPool} toggle={r => cand.toggle(candMarket(r), r.item.c)} /> : <LaneTable lane={lane} rows={rows} inPool={inPool} toggle={r => cand.toggle(candMarket(r), r.item.c)} />)}
+            {held.length > 0 && (
+              <details className="radar-side">
+                <summary>这个估值可能算高了，先不当便宜（{held.length} 家）</summary>
+                <p className="radar-muted">自动算出的合理价比现价高出一倍以上，多半是算偏了，所以不放进上面的名单。</p>
+                {narrow ? <LaneCards lane={lane} rows={held} inPool={inPool} toggle={r => cand.toggle(candMarket(r), r.item.c)} /> : <LaneTable lane={lane} rows={held} inPool={inPool} toggle={r => cand.toggle(candMarket(r), r.item.c)} />}
+              </details>
+            )}
             {excluded.length > 0 && (
               <details className="radar-side">
                 <summary>属于这条主线、但没通过必要条件的 {excluded.length} 家及原因</summary>

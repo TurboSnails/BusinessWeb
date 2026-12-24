@@ -69,12 +69,11 @@ describe('辅助函数', () => {
   it('预填来源：悲观价、基准价、自动 DCF 买入参考价，都带日期；缺日期的 DCF 不给', () => {
     const bundle = anchorOptions({
       valuation: { currency: 'CNY', asOf: '2026-11-13', value: { low: 22.5, base: 30, date: null, primaryMethod: 'PE' } },
-      autoDcf: { buyBelow: 16.7, currency: 'CNY', credibility: 'low', priceDate: '2026-11-13', fair: 20, current: 25 },
+      autoDcf: { buyBelow: 16.7, currency: 'CNY', credibility: 'medium', priceDate: '2026-11-13', fair: 20, current: 25 },
       price: 25, today: '2026-11-13',
     })
     expect(bundle.options.map(o => [o.type, o.value, o.asOf])).toEqual([['research-bear', 22.5, '2026-11-13'], ['research-base', 30, '2026-11-13'], ['dcf-buy-below', 16.7, '2026-11-13']])
     expect(bundle.options[0].researchVersion).toBe('valuation:2026-11-13:PE')
-    expect(bundle.options[2].note).toContain('可信度低')
     expect(bundle.reconcile?.grade).toBe('conflict')
     expect(bundle.conflictNote).toMatch(/方向相反/)
     expect(bundle.options.find(o => o.type === 'research-base')?.note).toContain('相对现价方向相反')

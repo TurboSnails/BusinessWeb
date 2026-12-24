@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { dcfLink, dcfOf, type ToolSources } from '../features/candidates/links'
 import type { CandidateMarket } from '../features/candidates/validation'
 import { autoDcfExclusion } from '../features/dcf/participation'
-import { DCF_FILTERS, type DcfFilterId } from '../features/dcf/filter'
+import { DCF_FILTERS, dcfFilterNote, type DcfFilterId } from '../features/dcf/filter'
 import { fmtNum, fmtPct } from '../utils/format'
 import '../styles/research.css'
 
@@ -54,6 +54,7 @@ export function DcfFilterChips({ value, onChange, className }: { value: DcfFilte
           {f.id === 'all' ? 'DCF：全部' : f.label}
         </button>
       ))}
+      {dcfFilterNote(value) && <small>{dcfFilterNote(value)}</small>}
     </span>
   )
 }

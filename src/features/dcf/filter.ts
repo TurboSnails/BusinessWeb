@@ -1,6 +1,7 @@
 // 按 DCF 筛选公司。DCF 来源：本人保存的记录优先，否则用预填库的自动估值；安全边际按最新股价计算。
 import type { AutoStatus } from './autofill.ts'
 import type { Credibility } from './assessment.ts'
+import { autoDcfExclusion } from './participation.ts'
 
 export type DcfFilterId = 'all' | 'done' | 'none' | 'mos0' | 'mos20' | 'buy' | 'mine'
 
@@ -13,6 +14,10 @@ export const DCF_FILTERS: Array<{ id: DcfFilterId; label: string }> = [
   { id: 'buy', label: '低于买入参考价' },
   { id: 'mine', label: '我算过的' },
 ]
+
+/** 按贵不贵筛选时，旁边说明为什么有些公司没列进来；其他筛选返回空 */
+export const dcfFilterNote = (filter: DcfFilterId): string | null =>
+  filter === 'buy' || filter === 'mos0' || filter === 'mos20' ? '自动估值偏得太离谱或靠不住的公司，这里不列。' : null
 
 export interface DcfSummary {
   /** 合理价 */
@@ -40,6 +45,7 @@ export function matchDcfFilter(filter: DcfFilterId, dcf: DcfSummary | undefined)
   if (!dcf || !has) return false
   if (filter === 'done') return true
   if (filter === 'mine') return dcf.source === 'mine'
+  if (autoDcfExclusion(dcf)) return false
   if (filter === 'buy') return dcf.buyBelow != null && dcf.current != null && dcf.current <= dcf.buyBelow
   if (dcf.source === 'mine' && dcf.currentFresh !== true) return false
   if (dcf.mos === null || !Number.isFinite(dcf.mos)) return false

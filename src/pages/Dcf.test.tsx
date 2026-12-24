@@ -2,6 +2,7 @@ import { cleanup, fireEvent, render, screen, within } from "@testing-library/rea
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import Dcf, { dcfPriceRelation } from "./Dcf";
 import { loadDcfRecords } from "../features/dcf";
+import { buildAutoDcf } from "../features/dcf/autoDcf";
 
 function fill(label: string, value: string) {
   fireEvent.change(screen.getByLabelText(label), { target: { value } });
@@ -186,6 +187,32 @@ describe("现金流折现估值页", () => {
     const growthField = screen.getByLabelText("五年成长率 (%)").closest(".dcf-field") as HTMLElement;
     fireEvent.click(within(growthField).getByRole("button", { name: "恢复" }));
     expect((screen.getByLabelText("五年成长率 (%)") as HTMLInputElement).value).toBe("11");
+  });
+
+  it("自动预填且合理价偏高时不当买点；改过假设则保留原结论并提醒核对；估值数值不变", async () => {
+    const YI = 1e8;
+    const riskFree = { cn: { value: 1.8, date: "2026-11-13", label: "中国10年期国债" }, us: { value: 4, date: "2026-11-13", label: "美国10年期国债" } };
+    const base = { m: "cn" as const, c: "000001", n: "稳价", g: ["沪深300"], px: 25, pxDate: "2026-11-13", ccy: "CNY" as const, fy: "2025-12-31", ind: "食品饮料",
+      years: [["2025", 100 * YI, 30 * YI, 2 * YI], ["2024", 95 * YI, 29 * YI, 2 * YI], ["2023", 90 * YI, 28 * YI, 2 * YI]],
+      cash: 50 * YI, inv: 0, debt: 0, shares: 10 * YI, interest: 0, pretax: 40 * YI, tax: 8 * YI, ebitda: 40 * YI, ni: 30 * YI, beta: 0.8, betaRaw: 0.8, betaWeeks: 104, src: "https://example.com", at: "2026-11-14" };
+    const library = { schemaVersion: 1, generatedAt: "2026-11-14T00:00:00Z", universe: 1, issues: [], riskFree, items: [base] };
+    // 写进 dcf-auto.json 的数值仍是原样：买入参考价照算，页面层的处理不回写
+    const summary = [...buildAutoDcf(library as never).values()][0];
+    expect(summary.fair! / 25).toBeGreaterThan(2);
+    expect(summary.buyBelow).toBeCloseTo(summary.fair! * 0.8);
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify(library), { status: 200 })));
+    render(<Dcf />);
+    fireEvent.change(await screen.findByLabelText("搜索股票名称或代码"), { target: { value: "稳价" } });
+    await screen.findByText(/共 1 家/);
+    fireEvent.click(screen.getByRole("button", { name: /稳价/ }));
+    const lead = () => document.querySelector(".dcf-verdict-card__lead")!.textContent;
+    expect(lead()).toBe("这个估值多半算偏了，别当买点。");
+    expect(document.querySelector(".dcf-verdict-card")!.className).toContain("is-caution");
+    expect(screen.getByText("不参与判断", { selector: "small" })).toBeTruthy();
+    expect(screen.queryByText(/先核对假设/)).toBeNull();
+    fill("期望折现率 (%)", String(Number((screen.getByLabelText("期望折现率 (%)") as HTMLInputElement).value) + 0.1));
+    expect(lead()).toContain("值得深入研究");
+    expect(screen.getByText("比现价高出一倍以上，先核对假设。")).toBeTruthy();
   });
 
   it("金融股页面展示 PB-ROE 与估值口径，不生成 DCF 结论", async () => {

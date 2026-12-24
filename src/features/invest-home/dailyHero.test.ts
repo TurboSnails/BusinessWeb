@@ -15,7 +15,7 @@ const text = (h: ReturnType<typeof run>) => [h.lead, h.title, ...h.body, h.offic
 describe('深色块放哪件事', () => {
   it('月底可能换档：先说今天不用操作和哪天再看，条件、位置图、正式档位和截至日期都在，另外留意不再重复', () => {
     const hero = run([monthTask, task('info', '添加关注公司')], rules({ monthEnd: change }))
-    expect(hero).toMatchObject({ state: 'wait', title: '今天不用操作', lead: '下次看：12 月 31 日美股收盘后', body: [`${monthTask.title}。${TIER_SCOPE}`, '条件。'], line })
+    expect(hero).toMatchObject({ state: 'wait', title: '今天不用操作', lead: '下次看：12 月 31 日美股收盘后', body: [`${monthTask.title}。${TIER_SCOPE}`], why: ['条件。'], line })
     expect(text(hero)).not.toContain('要先处理')
     expect(hero.official).toBe('正式档位：偏进攻，目标 85%（美股上限 100% × 档位比例 85%）· 2026-11-30 正式定档 · 下次复核 2026-12-31')
     expect(hero.notes.join('')).toBe(`截至 2026-12-21 收盘。${MID_MONTH_NOTE}未设置上限时按 100% 计算。`)
@@ -48,7 +48,7 @@ describe('深色块放哪件事', () => {
   it('宏观与均线抵消：没有待办时用它作标题，并说明今天无事', () => {
     const offset = task('info', OFFSET_TITLE, 'offset')
     const hero = run([offset, task('info', '其他')], rules({ monthEnd: { ...steady, offset: '两项抵消。', line } }))
-    expect(hero).toMatchObject({ state: 'clear', title: OFFSET_TITLE, body: ['两项抵消。'], line })
+    expect(hero).toMatchObject({ state: 'clear', title: OFFSET_TITLE, body: ['比例不用改，今天什么都不用做。'], why: ['两项抵消。'], line })
     expect(hero.lead).toContain('今天没有需要处理的事')
     expect(hero.notes[0]).toContain('剩余 7 个交易日')
     expect(hero.rest.map(t => t.title)).toEqual(['其他'])

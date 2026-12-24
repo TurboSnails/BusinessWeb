@@ -5,7 +5,7 @@ import CandidateButton from './CandidateButton'
 import { DcfCell } from './DcfCell'
 import { useToolSources } from '../features/candidates/useToolSources'
 import { dcfOf, toolProgress } from '../features/candidates/links'
-import { DCF_FILTERS, matchDcfFilter, type DcfFilterId } from '../features/dcf/filter'
+import { DCF_FILTERS, dcfFilterNote, matchDcfFilter, type DcfFilterId } from '../features/dcf/filter'
 import { Card, TableWrap } from './ui'
 import LynchMetrics from './research/LynchMetrics'
 import '../styles/research.css'
@@ -96,6 +96,7 @@ export default function CompanyCombined({ companies, lynch, ratingOf, loading, i
           </select>
         </label>
         <button type="button" onClick={reset} className="tool-btn">重置筛选</button>
+        {dcfFilterNote(dcfF) && <small className="rn-small">{dcfFilterNote(dcfF)}</small>}
       </div>
       <div className="ui-cluster rn-filters">
         <span aria-live="polite" className="rn-pool-status">符合筛选 {shown.length} / 全部 {rows.length} 家{loading ? ' · 公司数据加载中…' : ''}</span>
