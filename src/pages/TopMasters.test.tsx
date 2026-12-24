@@ -210,4 +210,28 @@ describe('TopMasters 精选页', () => {
     expect(screen.getByRole('link', { name: '查看九位完整版' })).toBeTruthy()
     expect(screen.getByText(TOP_MASTERS_DISCLAIMER)).toBeTruthy()
   })
+
+  it('大白话结论：有数据时先说几位偏小心，每位收起时说一句现在怎么看', () => {
+    mockOk()
+    renderPage()
+    const card = screen.getByTestId('tm-plain')
+    expect(card.querySelector('h3')!.textContent).toMatch(/4 位能对数据的大师/)
+    expect(card.textContent).toContain('股票放多少，只看「我的策略」')
+    const soros = document.querySelector('#tm-soros > details > summary')!
+    expect(soros.textContent).toContain('现在：只讲方法，本站不替 TA 下结论。')
+    expect(document.querySelectorAll('details.pf-fold[open]')).toHaveLength(0)
+    fireEvent.click(within(screen.getByRole('navigation', { name: '页内导航' })).getByRole('link', { name: '乔治·索罗斯' }))
+    expect(document.querySelector<HTMLDetailsElement>('#tm-soros > details')!.open).toBe(true)
+  })
+
+  it('大白话结论：加载中和失败时不出结论', () => {
+    mockedUse.mockReturnValue({ state: 'loading' })
+    renderPage()
+    expect(screen.queryByTestId('tm-plain')).toBeNull()
+    cleanup()
+    mockedUse.mockReturnValue({ state: 'error', message: '网络中断' })
+    renderPage()
+    expect(screen.queryByTestId('tm-plain')).toBeNull()
+    expect(document.querySelector('#tm-soros > details > summary')!.textContent).toContain('数据这次没读到')
+  })
 })

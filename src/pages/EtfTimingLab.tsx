@@ -1,5 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
+import PlainCard from '../components/PlainCard'
+import PlainFold, { openFold } from '../components/PlainFold'
 import { Callout, Card, Page, PageDataFreshness, Segmented, TableWrap } from '../components/ui'
 import { PageTitle } from '../components/ui/PageTabs'
 import {
@@ -38,22 +40,22 @@ const idxName = (r: ResearchRow): string => IDX_NAME[r.code] ?? r.name.replace(/
 const md = (d: string): string => `${Number(d.slice(5, 7))}月${Number(d.slice(8, 10))}日`
 
 /* ---------- 当前结论 ---------- */
+const recentCount = (latest: ShadowLatest): number => latest.items.filter(i => isRecent(i.hs.lastSignal, latest.asOf)).length
+
 function Summary({ latest }: { latest: ShadowLatest }): JSX.Element {
   const bull = latest.timing.hs300Bull
-  const recent = latest.items.filter(i => isRecent(i.hs.lastSignal, latest.asOf)).length
-  const head = bull === null ? '择时数据缺失' : bull ? '现在：偏进攻，出现金叉的可按规则进场' : '现在：偏防守，规则不开新仓'
+  const head = bull === null ? '择时数据缺失' : bull ? '现在：偏进攻，规则允许开新仓' : '现在：偏防守，规则不开新仓'
   return (
-    <section className={`et-summary ${bull ? 'is-bull' : bull === false ? 'is-bear' : ''}`} aria-labelledby="et-summary-title">
-      <p className="et-summary__eyebrow">影子记录 · 截至 {md(latest.asOf)}收盘</p>
-      <h2 id="et-summary-title" className="et-summary__head">{head}</h2>
-      <ul className="et-summary__facts">
-        <li><strong>{latest.summary.hsHolding}</strong> 只规则持有中<span>此前金叉进场，等死叉离场</span></li>
-        <li><strong>{recent}</strong> 只近 7 天有新信号<span>进场或离场</span></li>
-        <li><strong>{latest.summary.n - latest.summary.hsHolding}</strong> 只空仓<span>共 {latest.summary.n} 只</span></li>
-      </ul>
-      <p className="et-summary__note">
-        主规则看「沪深300÷红利」比值是否在 20 日均线上方（{bull === null ? '无数据' : bull ? '在上方' : '在下方'}）；对照组「创业板÷红利」{latest.timing.cybBull === null ? '无数据' : latest.timing.cybBull ? '在上方' : '在下方'}。这只是规则的机械状态，不是持仓建议。
-      </p>
+    <section className="et-summary" aria-label={head}>
+      <PlainCard title={head} tone={bull === false ? 'bad' : bull ? 'good' : 'missing'}
+        action="你不用做任何事。这页只记录规则怎么走，不是买卖指令。"
+        rows={[
+          { id: 'hold', label: '规则持有中', word: `${latest.summary.hsHolding} 只`, tone: 'mid' },
+          { id: 'flat', label: '空仓', word: `${latest.summary.n - latest.summary.hsHolding} 只（共 ${latest.summary.n} 只）`, tone: 'mid' },
+          { id: 'recent', label: '近 7 天有变化', word: `${recentCount(latest)} 只`, tone: 'mid' },
+          { id: 'proof', label: '这条规则灵不灵', word: '还没验证完', tone: 'mid' },
+        ]}
+        note={`影子记录截至 ${md(latest.asOf)}收盘。`} />
     </section>
   )
 }
@@ -106,19 +108,28 @@ function InlinePriceChart({ items }: { items: ShadowItem[] }): JSX.Element {
   )
 }
 
-function ShadowSection({ latest, now }: { latest: ShadowLatest; now: Date }): JSX.Element {
+/** 数据旧了或缺了一部分：放在结论下面直接看得到 */
+function ShadowWarnings({ latest, now }: { latest: ShadowLatest; now: Date }): JSX.Element {
   const stale = staleDays(latest.asOf, now)
+  return (
+    <>
+      {stale > 9 && <Callout tone="warn" title={`影子记录已 ${stale} 天未更新`}>最近一次是 {latest.asOf}；每个交易日收盘后自动运行，可能被行情站限流，下次运行会补上。</Callout>}
+      {!latest.complete && <Callout tone="warn" title="这次记录不完整">缺 {latest.summary.missing} 只（行情站限流），不计入事后评估；当天补跑成功会覆盖。</Callout>}
+    </>
+  )
+}
+
+function ShadowSection({ latest }: { latest: ShadowLatest }): JSX.Element {
   const byCode = (a: ShadowItem, b: ShadowItem): number => a.code.localeCompare(b.code)
   const recent = latest.items.filter(i => isRecent(i.hs.lastSignal, latest.asOf)).sort(byCode)
   const recentSet = new Set(recent.map(i => i.code))
   const holding = latest.items.filter(i => i.hs.holding && !recentSet.has(i.code)).sort(byCode)
   const flat = latest.items.filter(i => !i.hs.holding && !recentSet.has(i.code)).sort(byCode)
+  const { n, hsHolding } = latest.summary
   return (
-    <section className="et-section" id="et-shadow" aria-labelledby="et-shadow-title">
-      <h2 id="et-shadow-title">当前名单</h2>
+    <PlainFold id="et-shadow" title="当前名单" plain={`共 ${n} 只：${hsHolding} 只持有、${n - hsHolding} 只空仓，近 7 天有 ${recent.length} 只变了。`}>
+    <div className="et-stack">
       <p className="et-lead">冻结名单 {latest.summary.n + latest.summary.missing} 只场内基金（以 ETF 为主，名单版本 {latest.universeVersion ?? '—'}，不按表现增删），每个交易日收盘后记录一次。</p>
-      {stale > 9 && <Callout tone="warn" title={`影子记录已 ${stale} 天未更新`}>最近一次是 {latest.asOf}；每个交易日收盘后自动运行，可能被行情站限流，下次运行会补上。</Callout>}
-      {!latest.complete && <Callout tone="warn" title="这次记录不完整">缺 {latest.summary.missing} 只（行情站限流），不计入事后评估；当天补跑成功会覆盖。</Callout>}
       <StatusGrid items={latest.items} asOf={latest.asOf} isRecent={isRecent} />
       <InlinePriceChart items={latest.items} />
       <div className="et-group" role="region" aria-label="近 7 天新信号">
@@ -134,7 +145,8 @@ function ShadowSection({ latest, now }: { latest: ShadowLatest; now: Date }): JS
         <summary className="summary-plain"><h3>空仓（近 7 天无信号） <span className="et-count">{flat.length}</span></h3><span className="et-fold-hint">展开</span></summary>
         <EtfList items={flat} asOf={latest.asOf} />
       </details>
-    </section>
+    </div>
+    </PlainFold>
   )
 }
 
@@ -192,8 +204,8 @@ function ResearchSection({ r }: { r: Research }): JSX.Element {
   const fail = r.results.filter(x => !pass.includes(x))
   const cols = 4 + (showOthers ? OTHERS.length : 0)
   return (
-    <section className="et-section" id="et-long" aria-labelledby="et-long-title">
-      <h2 id="et-long-title">长历史检验：2011 年起，15 个指数</h2>
+    <PlainFold id="et-long" title="长历史检验：2011 年起，15 个指数" plain={`只算部分通过：大跌时少亏和长期不吃亏，两项都做到的只有 ${v.both} / ${v.total} 个指数。`}>
+    <div className="et-stack">
       <div className="et-verdict-box">
         <p className="et-verdict-box__head">部分通过：两项都过 {v.both} / {v.total}</p>
         <div className="et-verdict-box__bars">
@@ -232,15 +244,16 @@ function ResearchSection({ r }: { r: Research }): JSX.Element {
         </table>
       </TableWrap>
       <p className="et-lead">中证全收益指数（含分红），信号次日收盘成交，单边成本 0.1%；生成于 {r.generatedAt.slice(0, 10)}。「验收」按全期判定，与所选区间无关。{r.errors.length > 0 && ` 本次未取到：${r.errors.join('、')}。`} <a href={LONG_DOC} target="_blank" rel="noreferrer">完整报告</a></p>
-    </section>
+    </div>
+    </PlainFold>
   )
 }
 
 /* ---------- 样本外结论 ---------- */
 function OosSection(): JSX.Element {
   return (
-    <section className="et-section" id="et-oos" aria-labelledby="et-oos-title">
-      <h2 id="et-oos-title">另一个开源项目三套 ETF 规则的样本外检验</h2>
+    <PlainFold id="et-oos" title="另一个开源项目三套 ETF 规则的样本外检验" plain="换一段新行情再试：两套挑名单的办法不采用，这一条还在观察。">
+    <div className="et-stack">
       <p className="et-lead">复现后只用切分点之前的数据挑选、冻结名单，看切分点之后的表现（{OOS_ASOF}，76 只 ETF 等权平均；超额 = 策略年化 − 一直持有年化，单位：百分点）。</p>
       <div className="et-verdicts">
         {OOS_VERDICTS.map(x => <Card key={x.title} title={x.title} className={`et-verdict et-verdict--${x.tone}`}><p>{x.text}</p></Card>)}
@@ -255,9 +268,12 @@ function OosSection(): JSX.Element {
         </TableWrap>
       </details>
       <p className="et-lead">局限：34 只用新浪日线（拆分已复权、分红未复权）；样本外仅 2～4 年且 ETF 间高度相关。<a href={OOS_DOC} target="_blank" rel="noreferrer">完整报告与方法</a></p>
-    </section>
+    </div>
+    </PlainFold>
   )
 }
+
+const bullWord = (bull: boolean | null): string => (bull === null ? '数据缺失' : bull ? '偏进攻' : '偏防守')
 
 export default function EtfTimingLab({ now }: { now?: Date } = {}): JSX.Element {
   const load = useEtfTiming()
@@ -266,13 +282,16 @@ export default function EtfTimingLab({ now }: { now?: Date } = {}): JSX.Element 
   return (
     <Page className="etf-timing-page">
       <PageTitle>择时实验：择时＋只认金叉（观察中）</PageTitle>
-      <header className="et-intro">
-        <p className="et-tag">实验 · 观察中</p>
-        <h2>择时＋只认金叉</h2>
-        <p>「沪深300÷红利」比值在 20 日均线上方时，MACD 金叉次日进场；在下方时不开新仓；本页冻结实验按死叉当日收盘离场。规则④的宽基执行版在死叉确认后次日开盘离场。目标是<strong>降低回撤</strong>，正在按事先写定的标准逐步检验。</p>
-      </header>
+      {load.state === 'loading' && <p role="status" className="et-lead">正在加载实验数据…</p>}
+      {load.state === 'error' && <Callout tone="danger" title="实验数据暂时无法加载">{load.message}。请稍后刷新；数据在每个交易日收盘后自动生成。</Callout>}
+      {data?.latest && <Summary latest={data.latest} />}
+      {data?.latest && <ShadowWarnings latest={data.latest} now={clock} />}
       <Callout tone="danger" title="观察中，未验证，不是买卖指令">历史统计不代表未来；页面只记录规则的机械状态，供事后检验。不构成投资建议。</Callout>
-      <nav className="et-toc" aria-label="本页目录">
+      {/* 原生锚点跳转不一定触发自动展开，点目录时直接打开 */}
+      <nav className="et-toc" aria-label="本页目录" onClick={e => {
+        const href = (e.target as Element).closest('a')?.getAttribute('href')
+        if (href) openFold(href.slice(1))
+      }}>
         <span className="et-toc__group" role="group" aria-label="当前观察">
           <span className="et-toc__label" aria-hidden="true">当前观察</span>
           <a href="#et-shadow">当前名单</a><a href="#et-y1">并行观察 Y1</a>
@@ -283,30 +302,35 @@ export default function EtfTimingLab({ now }: { now?: Date } = {}): JSX.Element 
         </span>
         <a href="#et-more">相关</a>
       </nav>
-      <ol className="et-steps" aria-label="验证进度">
-        <li className="is-partial"><strong>① 长历史检验</strong><span>部分通过</span></li>
-        <li className="is-running"><strong>② 影子运行 6～12 个月</strong><span>进行中</span></li>
-        <li><strong>③ 是否用于牛熊周期观察</strong><span>未开始</span></li>
-      </ol>
-
-      {load.state === 'loading' && <p role="status" className="et-lead">正在加载实验数据…</p>}
-      {load.state === 'error' && <Callout tone="danger" title="实验数据暂时无法加载">{load.message}。请稍后刷新；数据在每个交易日收盘后自动生成。</Callout>}
+      <PlainFold id="et-rule" title="这条规则是什么、验证到哪一步" plain="想少亏一些的买卖规则，历史检验只算部分通过，现在还在记录。">
+        <div className="et-stack">
+          <header className="et-intro">
+            <p className="et-tag">实验 · 观察中</p>
+            <h3>择时＋只认金叉</h3>
+            <p>「沪深300÷红利」比值在 20 日均线上方时，MACD 金叉次日进场；在下方时不开新仓；本页冻结实验按死叉当日收盘离场。规则④的宽基执行版在死叉确认后次日开盘离场。目标是<strong>降低回撤</strong>，正在按事先写定的标准逐步检验。</p>
+          </header>
+          {data?.latest && <p className="et-lead">主规则看「沪深300÷红利」比值是否在 20 日均线上方（{data.latest.timing.hs300Bull === null ? '无数据' : data.latest.timing.hs300Bull ? '在上方' : '在下方'}）；对照组「创业板÷红利」{data.latest.timing.cybBull === null ? '无数据' : data.latest.timing.cybBull ? '在上方' : '在下方'}。这只是规则的机械状态，不是持仓建议。</p>}
+          <ol className="et-steps" aria-label="验证进度">
+            <li className="is-partial"><strong>① 长历史检验</strong><span>部分通过</span></li>
+            <li className="is-running"><strong>② 影子运行 6～12 个月</strong><span>进行中</span></li>
+            <li><strong>③ 是否用于牛熊周期观察</strong><span>未开始</span></li>
+          </ol>
+        </div>
+      </PlainFold>
       {data && (
         <div className="et-part et-part--now" role="group" aria-labelledby="et-part-now">
           <p className="et-part__head"><strong id="et-part-now">当前观察</strong><span>影子记录，每个交易日收盘后更新；结果还在积累，不是定论</span></p>
-          {data.latest && <Summary latest={data.latest} />}
           <PageDataFreshness checkedAt={data.generatedAt} dataLabel="影子记录截至" dataDates={[data.latest?.asOf]} researchAsOf={data.research?.generatedAt?.slice(0, 10)} />
-          {data.latest ? <ShadowSection latest={data.latest} now={clock} /> : <p className="et-lead">还没有影子运行记录。</p>}
+          {data.latest ? <ShadowSection latest={data.latest} /> : <p className="et-lead">还没有影子运行记录。</p>}
           {data.history.length > 1 && (
-            <section className="et-section" aria-labelledby="et-history">
-              <h2 id="et-history">历次记录</h2>
+            <PlainFold id="et-history" title="历次记录" plain={`一共记了 ${data.history.length} 次，最近一次${bullWord(data.history[data.history.length - 1].hs300Bull)}。`}>
               <TableWrap label="影子运行历次记录">
                 <table className="ui-table et-rtable">
                   <thead><tr><th scope="col">截至</th><th scope="col">沪深300 比值</th><th scope="col">规则持有</th><th scope="col">完整</th></tr></thead>
-                  <tbody>{[...data.history].reverse().map(h => <tr key={h.asOf}><th scope="row">{h.asOf}</th><td>{h.hs300Bull === null ? '—' : h.hs300Bull ? '偏进攻' : '偏防守'}</td><td>{h.hsHolding} / {h.n}</td><td>{h.complete ? '是' : `缺 ${h.missing}`}</td></tr>)}</tbody>
+                  <tbody>{[...data.history].reverse().map(h => <tr key={h.asOf}><th scope="row">{h.asOf}</th><td>{h.hs300Bull === null ? '—' : bullWord(h.hs300Bull)}</td><td>{h.hsHolding} / {h.n}</td><td>{h.complete ? '是' : `缺 ${h.missing}`}</td></tr>)}</tbody>
                 </table>
               </TableWrap>
-            </section>
+            </PlainFold>
           )}
           <Y1ParallelSection y1={data.y1Parallel} />
         </div>
@@ -316,14 +340,13 @@ export default function EtfTimingLab({ now }: { now?: Date } = {}): JSX.Element 
         {data ? (data.research ? <ResearchSection r={data.research} /> : <p className="et-lead">长历史检验结果暂缺。</p>) : null}
         <OosSection />
       </div>
-      <section className="et-section" id="et-more" aria-labelledby="et-more-title">
-        <h2 id="et-more-title">相关</h2>
+      <PlainFold id="et-more" title="相关" plain="另一页的同类结论，还有这页的代码和数据。">
         <ul className="et-links">
           <li><Link to="/monitor?tab=market-cycle">牛熊周期</Link>：站内「趋势防守」规则的样本内回测，结论相近——回撤降低、没有择时能力。</li>
           <li><a href={SCRIPTS} target="_blank" rel="noreferrer">脚本与数据</a>：策略代码、回测、影子运行与冻结名单，可复跑。</li>
           <li>验证标准与进度记录在本站仓库的「投资工具优化」待办文档里。</li>
         </ul>
-      </section>
+      </PlainFold>
     </Page>
   )
 }

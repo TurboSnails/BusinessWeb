@@ -94,16 +94,6 @@
 }
 
 /* —— 现在怎么看 —— */
-.tm-now {
-  margin: 0 0 28px;
-  padding-top: 8px;
-}
-
-.tm-now h2 {
-  margin: 0 0 14px;
-  font-size: 1.35rem;
-}
-
 .tm-status,
 .tm-empty {
   margin: 12px 0;
@@ -220,22 +210,11 @@
 }
 
 /* —— 每位一节 —— */
-.tm-master {
-  margin: 0 0 36px;
-  padding-top: 8px;
-  border-top: 1px solid var(--border-subtle);
-}
-
 .tm-master__head {
   display: flex;
   gap: 14px;
   align-items: flex-start;
   margin-bottom: 16px;
-}
-
-.tm-master__head h2 {
-  margin: 0 0 4px;
-  font-size: 1.4rem;
 }
 
 .tm-master__role {

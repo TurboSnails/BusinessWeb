@@ -58,3 +58,33 @@ describe('EtfUptrendLab 页签键盘', () => {
     expect(screen.getByRole('tab', { name: /全部/ }).getAttribute('aria-selected')).toBe('true')
   })
 })
+
+describe('EtfUptrendLab 顶部结论', () => {
+  const renderPage = () => render(<MemoryRouter><EtfUptrendLab /></MemoryRouter>)
+
+  it('读到名单后先说结论，名单与口径收起', async () => {
+    stubFetch()
+    renderPage()
+    const card = await screen.findByTestId('up-plain')
+    expect(card.textContent).toContain('同花顺认为有 2 只 ETF 正在大涨阶段')
+    expect(card.textContent).toContain('你不用做任何事')
+    expect(document.querySelector('#up-snapshot > details .pf-plain')?.textContent).toBe('2026-11-26 这天共 2 只，点开可以按代码或名称搜。')
+    expect(document.querySelector<HTMLDetailsElement>('#up-snapshot > details')!.open).toBe(false)
+    expect(document.querySelector<HTMLDetailsElement>('#up-limit > details')!.open).toBe(false)
+  })
+
+  it('没有存档时不出结论卡片', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, status: 200, json: async () => ({ ...INDEX, days: [] }) })))
+    renderPage()
+    expect(await screen.findByRole('alert')).toBeTruthy()
+    expect(screen.queryByTestId('up-plain')).toBeNull()
+  })
+
+  it('读取失败时不出结论卡片', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false, status: 500, json: async () => ({}) })))
+    renderPage()
+    expect(screen.queryByTestId('up-plain')).toBeNull()
+    expect(await screen.findByRole('alert')).toBeTruthy()
+    expect(screen.queryByTestId('up-plain')).toBeNull()
+  })
+})

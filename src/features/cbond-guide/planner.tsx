@@ -188,7 +188,7 @@ export function PositionPlanner(props: Props) {
             : `买入后可用现金 ${money(actual.cash)}，占当前估算资金 ${pct(actual.cash / actual.portfolio)}。卖出金额已扣、买入金额已含估算佣金。`}
         </p>}
         {target.length === 0 && <p>目前没有可预览的名单。</p>}
-        {groups.map(group => <Checklist key={group.title} title={group.title} rows={group.rows} />)}
+        {groups.map(group => <Checklist key={group.title} title={group.title} rows={group.rows} limit={group.title === '续持' ? 0 : 3} />)}
       </section>
     </>
   )

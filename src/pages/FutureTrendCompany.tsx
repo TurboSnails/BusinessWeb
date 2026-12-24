@@ -10,7 +10,7 @@ import PlainCard from '../components/PlainCard'
 import PlainFold from '../components/PlainFold'
 import { researchSources, type SourceRecord } from '../features/future-trends/researchSources'
 import { companyVerdict, firstSentence, plainResearchText as plain, splitMetrics } from '../features/future-trends/companyPlain'
-import { monthDay, reviewPath } from '../features/research/ReviewNotes'
+import { monthDay, ReviewLink } from '../features/research/ReviewNotes'
 import { findReviewed, useReviewedGates } from '../features/research/reviewedGates'
 
 function List({ items }: { items: string[] }): JSX.Element { return <ul>{items.map((x, i) => <li key={i}>{plain(x)}</li>)}</ul> }
@@ -77,7 +77,7 @@ export default function FutureTrendCompany(): JSX.Element {
       <span className={`ft-badge ft-badge--${p.priority}`}>{priorityNames[p.priority]}</span>
       <PlainCard testId="trend-company-verdict" title={verdict.title} action={verdict.action} tone={verdict.tone} rows={verdict.rows}
         note={newer
-          ? <>这是 {monthDay(newer.date)}按最新财报重看的结果，<Link to={reviewPath(newer)}>点这里看新结论</Link>。下面是 {monthDay(summary.asOf)}的旧研究，和它不一样时以新的为准。</>
+          ? <>这是 {monthDay(newer.date)}按最新财报重看的结果，<ReviewLink review={newer}>点这里看新结论</ReviewLink>。下面是 {monthDay(summary.asOf)}的旧研究，和它不一样时以新的为准。</>
           : `这页是 ${monthDay(summary.asOf)}的旧研究。报价每天更新，估价没有跟着重算。`} />
       <p><strong>当时为什么看它：</strong>{plain(p.reason)}</p><p><strong>要等什么：</strong>{plain(p.watch)}</p>
     </header>

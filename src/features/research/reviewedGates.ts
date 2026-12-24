@@ -2,6 +2,7 @@
 // （scripts/build-company-index.mjs 生成，和公司页同一套情景），用来列「离便宜最近的几家」，以及提醒旧页面已经有新结论。
 import { useEffect, useState } from 'react'
 import { loadDataJson } from '../../utils/dataJson'
+import { OUTSIDE_REVIEWS } from './outsideReviews'
 
 export interface ReviewedGate {
   key: string
@@ -18,6 +19,8 @@ export interface ReviewedGate {
   currency?: string
   /** 还要跌多少才到便宜价；已经到了就是 0 或负数 */
   gap?: number
+  /** 没有公司页的，指到研究报告 */
+  report?: string
 }
 
 type RefItem = { n?: unknown; r?: unknown; w?: { d?: unknown; g?: unknown }; q?: { price?: unknown; priceDate?: unknown; currency?: unknown; tradability?: unknown } }
@@ -68,13 +71,13 @@ export function findReviewed(list: readonly ReviewedGate[] | null, code: string)
   return keys.map(k => list.find(r => r.key === k)).find(Boolean)
 }
 
-/** 会话内共享缓存；读不到时是 null，页面其余部分照常 */
+/** 公司库的新结论，加上不在公司库里的几家。会话内共享缓存；读不到时是 null，页面其余部分照常 */
 export function useReviewedGates(): ReviewedGate[] | null {
   const [list, setList] = useState<ReviewedGate[] | null>(null)
   useEffect(() => {
     let alive = true
     loadDataJson('company-refs.json').then(
-      body => { if (alive) setList(parseReviewedGates(body)) },
+      body => { if (alive) setList([...parseReviewedGates(body), ...OUTSIDE_REVIEWS]) },
       () => { /* 读不到就不提示 */ },
     )
     return () => { alive = false }

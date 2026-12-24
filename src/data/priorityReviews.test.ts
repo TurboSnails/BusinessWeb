@@ -9,7 +9,9 @@ import { HK_REPORT, HK_REVIEW_DATE, hkRows } from './coverage202612/priorityHk'
 import { CN_ADR_REPORT, CN_ADR_REVIEW_DATE, cnAdrRows } from './coverage202612/priorityCnAdr'
 import { CN_BIG_REPORT, CN_BIG_REVIEW_DATE, cnBigRows } from './coverage202612/priorityCnBig'
 import { BIG_REPORT, BIG_REVIEW_DATE, bigRows } from './coverage202612/priorityBig'
+import { EVENT_REPORT, EVENT_REVIEW_DATE, eventRows, outsideRows } from './coverage202612/priorityEvent'
 import { studyValuation } from './coverage202612/valuation'
+import { OUTSIDE_REVIEWS } from '../features/research/outsideReviews'
 import { researchDateOf } from '../features/signals/reportFreshness'
 import { ratingBucket } from '../features/signals/companySignals'
 
@@ -154,7 +156,7 @@ describe('A 股九家、美股外国公司四家按最新财报复核', () => {
     }
     const { items } = JSON.parse(readFileSync('src/data/noteOverrides.json', 'utf8')) as { items: Record<string, unknown> }
     expect(items['cn:603596']).toBeTruthy()
-    for (const study of [...priorityRows, ...hkRows, ...cnAdrRows, ...cnBigRows, ...bigRows]) expect(items[study.key], study.key).toBeUndefined()
+    for (const study of [...priorityRows, ...hkRows, ...cnAdrRows, ...cnBigRows, ...bigRows, ...eventRows]) expect(items[study.key], study.key).toBeUndefined()
   })
 })
 
@@ -250,5 +252,49 @@ describe('十三家大公司、四家 A 股龙头的港股按最新财报复核'
       expect(h.model.cases.map(c => c.driver), hk).toEqual(a.model.cases.map(c => c.driver))
       expect(priceStudy(h), hk).toMatchObject({ fx: 1.17, currency: 'HKD' })
     }
+  })
+})
+
+describe('事情变了、单独重算的公司', () => {
+  it('药明康德：公司页换成新结论和新报告，旧结论留档；两边都没到便宜价，门槛价与标题一致', () => {
+    const report = readFileSync('public/' + EVENT_REPORT, 'utf8')
+    expect(eventRows.map(s => s.key)).toEqual(['cn:603259', 'hk:02359'])
+    for (const study of eventRows) {
+      const c = pages.get(study.key)!
+      const [low, base, high] = priceStudy(study).values
+      expect([c.headline, c.rating, c.auto], study.key).toEqual([study.headline, study.rating, false])
+      expect(c.researchReport, study.key).toBe(`${EVENT_REPORT}#${study.key.replace(':', '-')}`)
+      expect(researchDateOf(c.marketRefresh?.originalAsOf ?? c.asOf), study.key).toEqual({ date: EVENT_REVIEW_DATE, basis: 'research' })
+      expect(metric(c, '上轮评级存档'), study.key).toBe('观察')
+      expect(metric(c, '上轮情景假设存档'), study.key).toMatch(/悲观.*基准.*乐观/)
+      expect(applyHoldingReview(c), study.key).toBe(c)
+      const { price, priceDate } = c.marketRefresh!
+      if (priceDate === '2026-12-23') expect((base - price) / (price - low), study.key).toBeLessThan(0.2)
+      expect(studyValuation({ ...c, marketRefresh: { ...c.marketRefresh!, priceDate: '2026-12-23' } }, study, '2026-12-25')!.value, study.key).toMatchObject({ low, base, high })
+      expect(study.sources.length, study.key).toBeGreaterThanOrEqual(4)
+      expect(study.sources.every(s => s.locator && s.asOf <= study.reviewedAt), study.key).toBe(true)
+      expect(report).toContain(`id="${study.key.replace(':', '-')}"`)
+      expect(report).toContain(study.headline)
+    }
+    const [low, base] = priceStudy(eventRows[0]).values
+    expect(Math.round((base + 2 * low) / 3)).toBe(110)
+    expect(eventRows[0].headline).toContain('110 元左右才够便宜')
+    expect(eventRows[1].model.cases.map(c => c.driver)).toEqual(eventRows[0].model.cases.map(c => c.driver))
+  })
+
+  it('传奇生物不在公司库：只进报告，各页「新结论」的便宜价和日期与报告一致，没到便宜价', () => {
+    const [legn] = outsideRows
+    expect(outsideRows).toHaveLength(1)
+    expect([...pages.keys()].filter(k => k.endsWith(':LEGN'))).toEqual([])
+    const [low, base, high] = priceStudy(legn).values
+    const gate = Math.round((base + 2 * low) / 3 * 100) / 100
+    const mark = OUTSIDE_REVIEWS.find(r => r.code === 'LEGN')!
+    expect([mark.gate, mark.date, mark.rating]).toEqual([gate, legn.reviewedAt, legn.rating])
+    expect(mark.report).toBe(`${EVENT_REPORT}#adr-LEGN`)
+    expect(high).toBeGreaterThan(base)
+    expect((base - 16.9) / (16.9 - low)).toBeLessThan(0.5)
+    expect(legn.headline).toContain('13.5 美元左右才够便宜')
+    const report = readFileSync('public/' + EVENT_REPORT, 'utf8')
+    for (const t of ['id="adr-LEGN"', legn.headline, String(gate)]) expect(report).toContain(t)
   })
 })

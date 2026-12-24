@@ -3,14 +3,15 @@ import { resolve } from 'node:path'
 import { beforeAll, describe, expect, it, vi } from 'vitest'
 import { loadCompanies, type Company } from './companies'
 import { BIG_REPORT, bigRows } from './coverage202612/priorityBig'
+import { EVENT_REPORT, eventRows } from './coverage202612/priorityEvent'
 import { HK_REPORT, hkRows } from './coverage202612/priorityHk'
 import { scenarioPriceText } from './scenarioPrice'
 
 const directory = 'public/research/hk-2026-10-07'
 const read = (name: string) => JSON.parse(readFileSync(resolve(directory, name), 'utf8'))
 let companies: Company[]
-/** 2026-12-24 按最新披露复核、换了情景和报告的十七家：priorityHk.ts 十一家、priorityBig.ts 六家 */
-const REVIEWED = new Map([[hkRows, HK_REPORT], [bigRows, BIG_REPORT]].flatMap(([rows, report]) =>
+/** 2026-12-24 按最新披露复核、换了情景和报告的：priorityHk.ts 十一家、priorityBig.ts 六家、priorityEvent.ts 药明康德 */
+const REVIEWED = new Map([[hkRows, HK_REPORT], [bigRows, BIG_REPORT], [eventRows, EVENT_REPORT]].flatMap(([rows, report]) =>
   (rows as typeof hkRows).filter(s => s.key.startsWith('hk:')).map(s => [s.key.slice(3), report as string] as const)))
 // 换过结论的公司：10-07 的结论移入存档行。腾讯先按三季报换过一次（financialOverrides.ts），10-07 的在「更早结论」行
 const judgmentOf = (c: Company) => (c.metrics.find(([label]) => label.startsWith('上轮存档·更早结论')) ?? c.metrics.find(([label]) => label === '上轮结论存档'))?.[1] ?? c.headline
@@ -68,7 +69,8 @@ describe('港股本轮研究不会被历史手工页和筛选数据覆盖', () =
     const find = (code: string) => companies.find(c => c.code === code)!
     expect(find('00823').rating).toBe('观察')
     expect(find('00823').metrics.find(([k]) => k === '原件财务核读')?.[1]).toContain('DPU2.5361')
-    for (const code of ['02269', '02359']) expect(find(code).headline).toContain('事实已复核')
+    expect(find('02269').headline).toContain('事实已复核')
+    expect(find('02359').metrics.find(([k]) => k === '上轮结论存档')?.[1]).toContain('事实已复核') // 12-25 换了新结论，旧结论留档
     expect(find('00823').headline).toContain('观察')
     expect(find('00241').metrics.find(([k]) => k === '财报期')?.[1]).toContain('2026-03-31的全年')
     expect(find('02015').metrics.find(([k]) => k === '原件财务核读')?.[1]).toContain('2026放右')

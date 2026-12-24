@@ -1,5 +1,6 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
+import PlainFold, { openFold } from '../../../components/PlainFold'
 import SummaryCard from '../../macro-posture/composite/SummaryCard'
 import { masterBySlug } from '../masters'
 import type { ReadingsState } from '../readings'
@@ -21,10 +22,7 @@ export default function ConsensusPanel({
   const summary = takes ? consensusSummary(takes) : ''
 
   return (
-    <section id="tm-now" className="tm-now" aria-labelledby="tm-now-title">
-      <h2 id="tm-now-title">现在怎么看</h2>
-      <SummaryCard />
-
+    <>
       {readings.state === 'loading' && (
         <p className="tm-status" role="status">大师读数加载中，六位一览稍后给出。</p>
       )}
@@ -41,7 +39,11 @@ export default function ConsensusPanel({
           <Link to="/invest/macro-masters">九位完整版</Link>
           。
         </p>
-      ) : (
+      ) : null}
+
+      <PlainFold id="tm-now" title="现在怎么看" plain={summary || '本站自己的结论，和六位的逐个对照。'}>
+      <SummaryCard />
+      {masters.length > 0 && (
         <>
           <ol className="tm-glance" aria-label="六位一览">
             {masters.map(master => {
@@ -52,7 +54,7 @@ export default function ConsensusPanel({
                   <div className="tm-glance__meta">
                     <span className="tm-rank" aria-label={`第 ${master.rank} 名`}>{master.rank}</span>
                     <div>
-                      <a className="tm-glance__name" href={`#tm-${master.slug}`}>
+                      <a className="tm-glance__name" href={`#tm-${master.slug}`} onClick={() => openFold(`tm-${master.slug}`)}>
                         {profile?.name ?? master.slug}
                       </a>
                       <p className="tm-glance__role">{master.role}</p>
@@ -74,6 +76,7 @@ export default function ConsensusPanel({
           {summary && <p className="tm-consensus" data-testid="tm-consensus">{summary}</p>}
         </>
       )}
-    </section>
+      </PlainFold>
+    </>
   )
 }

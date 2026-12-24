@@ -4,17 +4,18 @@
 // 来源：东财日 K（个股 + 基准指数，带日期）、新浪全市场行情（当日收盘快照，无日期，只在交易日 15:10 后当天使用）、
 //       东财数据中心停复牌报表（带日期）、东财盘口异动（无日期，只在交易日收盘后当天采集）、本站龙虎榜数据（只读）。
 // 存档：data-raw/kpl-abnormal/days/<日期>.json 每日全市场逐只涨跌幅（偏离值窗口用），保留最近约 45 个交易日；
-//       缺存档（首次运行或漏跑）时改用东财日 K 逐只补齐（约 5000 次请求、3～4 分钟）。
+//       缺存档（首次运行或漏跑）时先用本站当天的资金、日线快照拼出来，拼不出才用东财日 K 逐只补齐（约 5000 次请求、3～4 分钟）。
+// 漏跑：排程拖过半夜、当天还没收盘时，自动补上一个交易日（2026-12-24 就是这样空了一天）。
 // 用法：node scripts/kpl-abnormal.mjs
 //       DATE=YYYY-MM-DD node scripts/kpl-abnormal.mjs  只用带日期的来源（日 K、停复牌报表）补出指定交易日，不采集无日期快照
 import fs from 'node:fs'
 import path from 'node:path'
 import { toEastmoneySecid } from './lib/security-id.mjs'
-import { calendarCovers, isTradingDay } from './market-mood-lib.mjs'
+import { calendarCovers, isTradingDay, prevTradingDay } from './market-mood-lib.mjs'
 import {
   BOARDS, HISTORY_DAYS, actualFromLhbDay, actualFromLhbLatest, boardOfCode, buildAbnormal, buildSuspend, canReplaceOut, compareLhb, dayRecord, delistName,
   indexReturns, mergeHistory, parseChanges, parseKline, predictLhb, replaceRecord, sinaBar, summarizeRadar, tradingDaysBack,
-  REG_DAYS, REG_KEEP_DAYS, addDays, attachToday, mergeReg, parseCninfoReplies, parseSseReg, parseSzseDiscipline, parseSzseInquiry, parseSzseMeasures, regCounts,
+  barsFromSnapshots, targetDay, REG_DAYS, REG_KEEP_DAYS, addDays, attachToday, mergeReg, parseCninfoReplies, parseSseReg, parseSzseDiscipline, parseSzseInquiry, parseSzseMeasures, regCounts,
 } from './kpl-abnormal-lib.mjs'
 import { EM_PUSH2EX_UT } from './lib/eastmoney.mjs'
 import { writeDatasetFile } from './lib/dataset-specs.mjs'
@@ -29,6 +30,7 @@ const KEEP_RAW = HISTORY_DAYS + 5
 const SINA = 'https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/'
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36'
 
+const readJson = (f) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')) } catch { return null } }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 async function getRaw(url, { kind = 'json', headers = {} } = {}) {
   for (let attempt = 0; ; attempt++) {
@@ -55,8 +57,11 @@ async function get(url, opts = {}) {
 const bjNow = () => { const bj = new Date(Date.now() + 8 * 3600_000); return { day: bj.toISOString().slice(0, 10), minutes: bj.getUTCHours() * 60 + bj.getUTCMinutes() } }
 const { day: bjToday, minutes } = bjNow()
 const envDate = process.env.DATE ?? ''
-const datedOnly = /^\d{4}-\d{2}-\d{2}$/.test(envDate)
-const date = datedOnly ? envDate : bjToday
+const envOk = /^\d{4}-\d{2}-\d{2}$/.test(envDate)
+const target = envOk || !calendarCovers(bjToday) ? { date: envOk ? envDate : bjToday, catchUp: false } : targetDay({ today: bjToday, minutes, have: readJson(OUT)?.date })
+const datedOnly = envOk || target.catchUp
+const date = target.date
+if (target.catchUp) console.log(`${bjToday} 还没收盘，补上一个交易日 ${date}`)
 if (!calendarCovers(date)) { console.log(`${date} 所在年份不在休市表内（scripts/market-mood-lib.mjs），无法确定交易日，跳过`); process.exit(0) }
 if (!isTradingDay(date)) { console.log(`${date} 非交易日，跳过`); process.exit(0) }
 if (datedOnly && date > bjToday) { console.log(`${date} 晚于今天，跳过`); process.exit(0) }
@@ -66,7 +71,9 @@ const live = !datedOnly
 // 无日期快照取回后再核一次：仍是同一个北京日期的交易日且在 15:10 之后（防止跨过午夜把次日数据记成前一天）
 const stillLive = () => { const n = bjNow(); return n.day === date && n.minutes >= 15 * 60 + 10 }
 
-const klineUrl = (secid, lmt) => `https://push2his.eastmoney.com/api/qt/stock/kline/get?${new URLSearchParams({ secid, fields1: 'f1,f2,f3', fields2: 'f51,f53,f54,f55,f56,f57,f61', klt: '101', fqt: '1', end: date.replaceAll('-', ''), lmt: String(lmt) })}`
+// 指数只要日期和收盘：列少了，东财连不上时才能改用腾讯（成交额、换手率腾讯日 K 没有）
+const INDEX_FIELDS = 'f51,f53'
+const klineUrl = (secid, lmt, fields2 = 'f51,f53,f54,f55,f56,f57,f61') => `https://push2his.eastmoney.com/api/qt/stock/kline/get?${new URLSearchParams({ secid, fields1: 'f1,f2,f3', fields2, klt: '101', fqt: '1', end: date.replaceAll('-', ''), lmt: String(lmt) })}`
 const emHeaders = { referer: 'https://quote.eastmoney.com/' }
 
 /* ---------- 基准指数 ---------- */
@@ -74,20 +81,29 @@ const days = tradingDaysBack(date, HISTORY_DAYS).reverse() // 从远到近，含
 if (!calendarCovers(days[0])) { console.log(`${days[0]} 所在年份不在休市表内，偏离值窗口无法确定，跳过`); process.exit(0) }
 const idxByDay = new Map(days.map((d) => [d, {}]))
 for (const [id, b] of Object.entries(BOARDS)) {
-  const m = indexReturns(await get(klineUrl(b.index.secid, HISTORY_DAYS + 5), { headers: emHeaders }))
+  const m = indexReturns(await get(klineUrl(b.index.secid, HISTORY_DAYS + 5, INDEX_FIELDS), { headers: emHeaders }))
   if (!m.has(date)) { console.log(`${date} ${b.index.name} 日 K 尚无当日数据，跳过`); process.exit(0) }
   for (const d of days) idxByDay.get(d)[id] = m.get(d) ?? null
 }
 
 /* ---------- 逐日存档 ---------- */
-const readJson = (f) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')) } catch { return null } }
 const saved = new Map()
 for (const d of days) { const r = readJson(path.join(RAW, `${d}.json`)); if (r?.date === d && r.s) saved.set(d, r) }
 const savedToday = saved.get(date) ?? null
 saved.delete(date)
 // 30 日窗口 + 当日：最近 31 个交易日必须齐全，否则用日 K 逐只补齐
 const need = days.slice(-32, -1)
-const sweep = datedOnly || need.some((d) => !saved.has(d))
+const readText = (f) => { try { return fs.readFileSync(f, 'utf8') } catch { return null } }
+const closesOf = (d) => readText(`data-raw/kpl-review/closes/${d}.csv`)
+const snapshotBars = (d) => { const prevDate = prevTradingDay(d); return barsFromSnapshots({ date: d, closes: closesOf(d), prevDate, prevCloses: closesOf(prevDate), flow: readText(`data-raw/stock-flow/${d}.tsv`) }) }
+const filled = new Map() // 用本站快照拼出来的那几天
+for (const d of need.filter((x) => !saved.has(x))) {
+  const b = snapshotBars(d)
+  if (b) filled.set(d, { ...dayRecord(d, idxByDay.get(d), b), source: 'snapshot', backfilled: true })
+}
+const dayBars = datedOnly ? snapshotBars(date) : null
+const sweep = (datedOnly && !dayBars) || need.some((d) => !saved.has(d) && !filled.has(d))
+if (filled.size || dayBars) console.log(`用本站快照补：${[...filled.keys(), ...(dayBars ? [date] : [])].join('、')}`)
 
 // 新浪全市场：总数 → 分页（每页 80）→ 再核总数，任何一页不足都放弃本次
 async function sinaMarket() {
@@ -119,7 +135,7 @@ async function codeList() {
 
 let bars = []
 let todayMiss = []
-const records = new Map(saved)
+const records = new Map([...saved, ...filled])
 if (sweep) {
   const list = await codeList()
   console.log(`逐只补日 K：${list.length} 只${datedOnly ? '（DATE 模式）' : '（存档不全）'}`)
@@ -147,14 +163,16 @@ if (sweep) {
   todayMiss = miss
   for (const d of days.slice(0, -1)) {
     const rec = { date: d, idx: idxByDay.get(d), s: perDay.get(d), backfilled: true, ...(miss.length ? { miss } : {}) }
-    if (replaceRecord(saved.get(d), rec)) records.set(d, rec) // 已有存档同等或更完整时保留已有的
+    if (replaceRecord(records.get(d), rec)) records.set(d, rec) // 已有存档同等或更完整时保留已有的
   }
+} else if (dayBars) {
+  bars = dayBars
 } else {
   bars = (await sinaMarket()).map(sinaBar).filter(Boolean).filter((b) => !delistName(b.name))
   if (!stillLive()) { console.log(`新浪快照取回时已不在 ${date} 收盘后的当天，放弃（无日期快照不能记到别的日期）`); process.exit(0) }
   if (bars.length < 4000) throw new Error(`新浪当日有成交的沪深 A 股只有 ${bars.length} 只`)
 }
-const todayRec = { ...dayRecord(date, idxByDay.get(date), bars), source: sweep ? 'kline' : 'sina', ...(todayMiss.length ? { miss: todayMiss } : {}) }
+const todayRec = { ...dayRecord(date, idxByDay.get(date), bars), source: sweep ? 'kline' : dayBars ? 'snapshot' : 'sina', ...(todayMiss.length ? { miss: todayMiss } : {}) }
 records.set(date, todayRec)
 // 同一天已有更完整的存档或输出时不覆盖（例如重跑时日 K 失败比上次多）
 const prev = readJson(OUT)
@@ -184,7 +202,9 @@ else actualByDate.delete(date)
 const res = buildAbnormal({ date, history, bars, actualByDate, todayActual })
 const names = new Map(bars.map((b) => [b.code, b.name]))
 const idxToday = idxByDay.get(date)
-const lhb = compareLhb(predictLhb(bars, idxToday, res.d3Hits), todayActual, names)
+// 快照里没有换手率：换手率前五这一条算不了，实际榜里也不拿来比
+const noTurnover = bars.every((b) => b.turnover === null)
+const lhb = compareLhb(predictLhb(bars, idxToday, res.d3Hits), todayActual, names, noTurnover ? ['turn'] : [])
 
 /* ---------- 停牌 / 复牌（东财数据中心，带日期） ---------- */
 let suspend = null
@@ -369,7 +389,7 @@ const out = {
   triggered: res.triggered,
   nearUp, nearDown,
   severeWatch: res.severeWatch.slice(0, 80),
-  lhb: { available: lhb.available, rows: lhb.rows, missed: lhb.missed, stats: lhb.stats, backtest: res.backtest },
+  lhb: { available: lhb.available, rows: lhb.rows, missed: lhb.missed, stats: lhb.stats, backtest: res.backtest, ...(noTurnover ? { noTurnover: true } : {}) },
   suspend,
   radar,
   regulatory,
@@ -378,7 +398,7 @@ const out = {
   archive: { from: history.find((h) => !h.unknown)?.date ?? null, to: date, days: history.filter((h) => !h.unknown).length, backfilled: history.filter((h) => h.backfilled).length, missing: todayMiss.length, gapDays: history.filter((h) => h.unknown || h.miss?.length).length },
   sources: [
     { id: 'kline', label: '东方财富日 K（个股前复权收盘价、基准指数）', url: 'https://quote.eastmoney.com/' },
-    ...(sweep ? [] : [{ id: 'sina', label: '新浪 A 股全市场行情（当日收盘）', url: 'https://finance.sina.com.cn/' }]),
+    ...(sweep || dayBars ? [] : [{ id: 'sina', label: '新浪 A 股全市场行情（当日收盘）', url: 'https://finance.sina.com.cn/' }]),
     { id: 'suspend', label: '东方财富数据中心 · 停复牌信息', url: 'https://data.eastmoney.com/tfpxx/' },
     { id: 'changes', label: '东方财富 · 盘口异动', url: 'https://quote.eastmoney.com/changes/' },
     { id: 'lhb', label: '本站龙虎榜（东方财富数据中心每日上榜明细）', url: 'https://data.eastmoney.com/stock/lhb.html' },
@@ -395,4 +415,4 @@ if (regFresh.length) {
   fs.writeFileSync(REG_RAW, JSON.stringify({ version: 1, updatedAt: new Date().toISOString(), from: keepFrom, to: bjToday, items: regItems }))
 }
 writeDatasetFile(OUT, out) // 统一外壳（scripts/lib/dataset-specs-cn-tabs.mjs）
-console.log(JSON.stringify({ date, mode: sweep ? 'kline' : 'sina', ...summary, lhb: lhb.stats, backtest: res.backtest }))
+console.log(JSON.stringify({ date, mode: todayRec.source, ...summary, lhb: lhb.stats, backtest: res.backtest }))

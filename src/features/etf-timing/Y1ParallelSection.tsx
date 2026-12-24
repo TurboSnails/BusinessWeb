@@ -1,6 +1,7 @@
 // /lab/etf-timing「并行观察：朋友的创业板择时规则（Y1）」一节（L-123 前推并行记录）。
 // 只陈述记录里的机械状态，不作买卖依据；y1Parallel 缺失（第一次运行前）时只显示说明。
 import React from 'react'
+import PlainFold from '../../components/PlainFold'
 import type { Y1LOnly, Y1Parallel, Y1Signal } from './model'
 
 const Y1_SPEC = 'https://github.com/TurboSnails/BusinessWeb/blob/main/docs/research/y1-forward-2026-12-01/SPEC.md'
@@ -38,10 +39,13 @@ export function Y1ParallelSection({ y1 }: { y1: Y1Parallel | null }): JSX.Elemen
   const l = y1?.status === 'running' ? y1.latest : null
   const differ = l ? l.signals.filter(s => !s.lSame) : []
   const same = l ? l.signals.filter(s => s.lSame) : []
+  const plain = l
+    ? `朋友那条规则现在${l.cybBull === null ? '缺数据' : l.cybBull ? '偏进攻' : '偏防守'}，持有 ${l.y1Holding} / ${l.n} 只；只记录，不照着做。`
+    : y1?.status === 'error' ? '这份记录暂时读不出来。' : '还没有第一份记录；只记录，不照着做。'
   return (
-    <section className="et-section et-y1" id="et-y1" aria-labelledby="et-y1-title">
+    <PlainFold id="et-y1" title="并行观察：朋友的创业板择时规则（Y1）" plain={plain}>
+    <div className="et-stack">
       <p className="et-tag">并行观察 · 只记录，不作买卖依据</p>
-      <h2 id="et-y1-title">并行观察：朋友的创业板择时规则（Y1）</h2>
       {!l && (
         <p className="et-lead">
           {y1?.status === 'error' ? '并行记录暂时读不出来，影子运行本身不受影响；下一次运行后会恢复。' : '记录从 2026-11-30 收盘开始，第一份数据会在下一次影子运行后出现。'}
@@ -83,6 +87,7 @@ export function Y1ParallelSection({ y1 }: { y1: Y1Parallel | null }): JSX.Elemen
         </>
       )}
       <Explainer />
-    </section>
+    </div>
+    </PlainFold>
   )
 }

@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { act, cleanup, render, waitFor } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, waitFor } from '@testing-library/react'
 import { MemoryRouter, Route, Routes, useNavigate } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import PlainFold from './PlainFold'
@@ -54,6 +54,27 @@ describe('ScrollToHash', () => {
       view.unmount()
     }
     Element.prototype.scrollIntoView = original
+  })
+
+  it('点同一页的 #锚点 每次都先打开那一块，不只第一次；网址没变也管用', () => {
+    const view = render(
+      <MemoryRouter>
+        <a href="#a">去甲</a><a href="#inside-b">去乙里面</a><a href="https://example.com/#a">别的网站</a>
+        <PlainFold id="a" title="甲" plain="一句话。"><p>内容</p></PlainFold>
+        <PlainFold id="b" title="乙" plain="一句话。"><p id="inside-b">内容</p></PlainFold>
+        <ScrollToHash />
+      </MemoryRouter>,
+    )
+    const a = document.querySelector<HTMLDetailsElement>('#a > details')!, b = document.querySelector<HTMLDetailsElement>('#b > details')!
+    fireEvent.click(view.getByText('别的网站'))
+    expect([a.open, b.open]).toEqual([false, false])
+    fireEvent.click(view.getByText('去甲'))
+    expect([a.open, b.open]).toEqual([true, false])
+    fireEvent.click(view.getByText('去乙里面'))
+    expect([a.open, b.open]).toEqual([true, true])
+    a.open = false
+    fireEvent.click(view.getByText('去甲'))
+    expect(a.open).toBe(true)
   })
 
   it('异步挂载后滚到 hash 目标', async () => {

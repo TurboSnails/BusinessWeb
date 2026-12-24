@@ -17,8 +17,10 @@ describe('择时实验页', () => {
     expect(screen.getByText('观察中，未验证，不是买卖指令')).toBeTruthy()
     expect(await screen.findByRole('heading', { name: '现在：偏防守，规则不开新仓' })).toBeTruthy()
     const summary = screen.getByRole('region', { name: '现在：偏防守，规则不开新仓' })
-    expect(summary.textContent).toContain('1 只规则持有中')
-    expect(summary.textContent).toContain('1 只近 7 天有新信号')
+    expect(summary.textContent).toContain('规则持有中1 只')
+    expect(summary.textContent).toContain('空仓2 只（共 3 只）')
+    expect(summary.textContent).toContain('近 7 天有变化1 只')
+    expect(summary.textContent).toContain('你不用做任何事')
     expect(summary.textContent).toContain('截至 11月13日')
     expect(document.body.textContent).not.toMatch(/建议买入|建议卖出|立即买|立即卖/)
   })
@@ -73,6 +75,42 @@ describe('择时实验页', () => {
     renderPage()
     expect(await screen.findByText('实验数据暂时无法加载')).toBeTruthy()
     expect(screen.getByText('「MACD 优秀」名单：不采用')).toBeTruthy()
+  })
+
+  it('收起的每一块用一句话说结果', async () => {
+    okFetch()
+    renderPage()
+    await screen.findByRole('heading', { name: '现在：偏防守，规则不开新仓' })
+    const plain = (id: string) => document.querySelector(`#${id} > details.pf-fold .pf-plain`)?.textContent
+    expect(plain('et-shadow')).toBe('共 3 只：1 只持有、2 只空仓，近 7 天有 1 只变了。')
+    expect(plain('et-long')).toMatch(/两项都做到的只有 \d+ \/ \d+ 个指数/)
+    expect(document.querySelector<HTMLDetailsElement>('#et-shadow > details')!.open).toBe(false)
+  })
+
+  it('点目录直接打开对应的收起块', async () => {
+    okFetch()
+    renderPage()
+    await screen.findByRole('heading', { name: '现在：偏防守，规则不开新仓' })
+    for (const label of ['当前名单', '并行观察 Y1', '长历史检验', '样本外检验', '相关']) {
+      const link = within(screen.getByRole('navigation', { name: '本页目录' })).getByRole('link', { name: label })
+      fireEvent.click(link)
+      expect(document.querySelector<HTMLDetailsElement>(`${link.getAttribute('href')} > details`)!.open).toBe(true)
+    }
+  })
+
+  it('没有记录时不给偏攻偏守的结论', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, json: async () => ({ ...fixture(), latest: null }) })))
+    renderPage()
+    expect(await screen.findByText('还没有影子运行记录。')).toBeTruthy()
+    expect(screen.queryByText(/现在：偏/)).toBeNull()
+  })
+
+  it('读取中与读取失败都不先闪结论', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false, status: 404, json: async () => ({}) })))
+    renderPage()
+    expect(screen.queryByText(/现在：偏/)).toBeNull()
+    expect(await screen.findByText('实验数据暂时无法加载')).toBeTruthy()
+    expect(screen.queryByText(/现在：偏/)).toBeNull()
   })
 
   it('记录过期超过 9 天时提示', async () => {

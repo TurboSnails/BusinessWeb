@@ -430,5 +430,33 @@ describe('MasterHoldings', () => {
     card.focus()
     expect(document.activeElement).toBe(card)
   })
+
+  it('大白话结论：先说持仓是哪天的、不用照着买，三块默认收起', async () => {
+    renderPage()
+    const card = screen.getByTestId('mh-plain')
+    expect(card.textContent).toContain('这是 2026-09-30 那天的持仓，不是现在的')
+    expect(card.textContent).toContain('不用照着买')
+    expect(card.textContent).toContain('3 位都是最新的')
+    expect(card.textContent).toContain('AAPL（2 位）')
+    expect(await within(card).findByText('1 家')).toBeTruthy()
+    expect(screen.getByText('价值组里拿的人最多的是 AAPL，2 位都有。')).toBeTruthy()
+    expect(document.querySelectorAll('details.pf-fold[open]')).toHaveLength(0)
+    await userEvent.setup().click(within(screen.getByRole('navigation', { name: '页内目录' })).getByRole('link', { name: '③ 每人持仓' }))
+    expect(document.querySelector<HTMLDetailsElement>('#mh-masters > details')!.open).toBe(true)
+  })
+
+  it('大白话结论：公司库读取中和读不到时不报价格结果', async () => {
+    mockedCompanies.mockImplementation(() => Promise.reject(new Error('HTTP 500')))
+    renderPage()
+    expect(within(screen.getByTestId('mh-plain')).getByText('还在读')).toBeTruthy()
+    expect(await within(screen.getByTestId('mh-plain')).findByText('这次读不到')).toBeTruthy()
+  })
+
+  it('大白话结论：持仓没读到时不出结论', () => {
+    mockedHoldings.mockReturnValue({ state: 'error', message: 'HTTP 404' })
+    renderPage()
+    expect(screen.queryByTestId('mh-plain')).toBeNull()
+  })
+
 })
 

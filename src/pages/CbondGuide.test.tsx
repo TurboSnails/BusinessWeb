@@ -276,4 +276,43 @@ describe('操作指南', () => {
     expect(screen.getByText(/本期调仓窗口已过/)).toBeTruthy()
     expect(screen.queryByText(/^\d+ 张$/)).toBeNull()
   })
+
+  it('顶部卡片用大白话说结论，说明部分默认收起且每块有一句结果', async () => {
+    mockData()
+    open()
+    const card = await screen.findByTestId('cg-plain')
+    expect(within(card).getByRole('heading', { name: '不用换仓，但有公告要看' })).toBeTruthy()
+    await waitFor(() => expect(card.textContent).toContain('公告提醒2 只发了公告'))
+    await waitFor(() => expect(card.textContent).toContain('转债贵不贵很贵'))
+    const folds = [...document.querySelectorAll<HTMLDetailsElement>('details.pf-fold')]
+    expect(folds.map(d => d.parentElement!.id)).toEqual(['cg-market', 'cg-calendar', 'cg-intro', 'cg-beginner', 'cg-why', 'cg-rules', 'cg-faq', 'cg-record', 'cg-closing'])
+    expect(folds.every(d => !d.open)).toBe(true)
+    expect(document.querySelector('#cg-market .pf-plain')?.textContent).toBe('现在很贵：2018 年以来有 100% 的交易日不比现在贵。')
+  })
+
+  it('点页内目录直接打开对应的收起块', async () => {
+    mockData()
+    open()
+    await screen.findByTestId('cg-plain')
+    const nav = within(screen.getByRole('navigation', { name: '本页目录' }))
+    for (const [label, id] of [['市场位置', 'cg-market'], ['原理', 'cg-why'], ['过去成绩', 'cg-record']]) {
+      fireEvent.click(nav.getByRole('link', { name: label }))
+      expect(document.querySelector<HTMLDetailsElement>(`#${id} > details`)!.open).toBe(true)
+    }
+  })
+
+  it('名单和行情读不到时，不给「不用换仓」或贵贱结论', async () => {
+    mockData({ forward: FAIL, market: FAIL })
+    open()
+    expect(await screen.findByText(/名单数据尚未发布/)).toBeTruthy()
+    expect(screen.queryByTestId('cg-plain')).toBeNull()
+    await waitFor(() => expect(document.querySelector('#cg-market .pf-plain')?.textContent).toBe('行情这会儿读不到，换仓安排不受影响。'))
+  })
+
+  it('读取中不出结论卡片', () => {
+    vi.stubGlobal('fetch', vi.fn(() => new Promise<Response>(() => {})))
+    open()
+    expect(screen.queryByTestId('cg-plain')).toBeNull()
+    expect(document.querySelector('#cg-market .pf-plain')?.textContent).toBe('行情还在读取。')
+  })
 })

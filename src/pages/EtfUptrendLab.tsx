@@ -1,6 +1,9 @@
 import InvestmentOutline from '../components/InvestmentOutline'
 import React, { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { ChevronDown } from 'lucide-react'
+import PlainCard from '../components/PlainCard'
+import PlainFold from '../components/PlainFold'
 import { Callout, TableWrap, LoadError, Page, PageToolbar } from '../components/ui'
 import {
   asDay, asDetailMap, asIndex, asReconstructed, bit, filterRows, latestPeriod, loadFilters, loadSort, loadWatch,
@@ -162,8 +165,6 @@ export default function EtfUptrendLab(): JSX.Element {
 
   return (
     <Page title="ETF 主升浪（实验）" className="uptrend">
-      <PageToolbar note="同花顺「主升浪」完整存档：名单、历史上涨区间、AI 上涨原因、倒推历史。来源非自有模型；名单会事后改写。" />
-      <Callout tone="warn" title="外部名单 · 观察中">不是自有信号、不是买卖指令。本站未接实时补拉接口，以定时采集存档为准。</Callout>
       {waiting && <p role="status" className="up-loading hold-screen">正在读取名单…</p>}
       {error && (
         <LoadError
@@ -174,14 +175,22 @@ export default function EtfUptrendLab(): JSX.Element {
       )}
 
       {!waiting && index && meta && (
-        <dl className="up-stats" aria-live="polite">
-          <div><dt>主升浪 ETF</dt><dd><span className="num">{meta.n.all ?? '—'}</span><small>只</small></dd></div>
-          <div><dt>趋势回踩</dt><dd><span className="num">{meta.n.trend_retracement ?? '—'}</span><small>只</small></dd></div>
-          <div><dt>新入池</dt><dd><span className="num">{meta.n.new_pool ?? '—'}</span><small>只</small></dd></div>
-          <div><dt>来源截止日</dt><dd><span className="num">{meta.asof ?? '未知'}</span></dd></div>
-          <div><dt>采集时间</dt><dd><span className="num small">{fmtT(meta.at)}</span></dd></div>
-        </dl>
+        <div className="up-summary" aria-live="polite">
+          <PlainCard testId="up-plain"
+            title={meta.n.all == null ? '这天名单有多少只还不清楚' : `同花顺认为有 ${meta.n.all} 只 ETF 正在大涨阶段`}
+            action="你不用做任何事。这是别人家的名单，不是买卖指令。"
+            rows={[
+              { id: 'retr', label: '涨途中回落（趋势回踩）', word: `${meta.n.trend_retracement ?? '—'} 只`, tone: 'mid' },
+              { id: 'new', label: '刚收进名单（新入池）', word: `${meta.n.new_pool ?? '—'} 只`, tone: 'mid' },
+              ...(prevSet && day ? [{ id: 'change', label: '比上一份', word: `新进 ${day.rows.filter(r => !prevSet.has(r[0])).length} 只、移出 ${gone.length} 只`, tone: 'mid' as const }] : []),
+              { id: 'asof', label: '数据到哪天', word: meta.asof ?? '未知', tone: 'mid' },
+            ]}
+            note={`采集时间 ${fmtT(meta.at)}。`} />
+        </div>
       )}
+
+      <PageToolbar note="同花顺「主升浪」完整存档：名单、历史上涨区间、AI 上涨原因、倒推历史。来源非自有模型；名单会事后改写。" />
+      <Callout tone="warn" title="外部名单 · 观察中">不是自有信号、不是买卖指令。本站未接实时补拉接口，以定时采集存档为准。</Callout>
 
       <div className="up-banners">
         {lr?.status === 'failed' && (
@@ -204,7 +213,8 @@ export default function EtfUptrendLab(): JSX.Element {
         ]} />
       )}
       {day && (
-        <section id="up-snapshot" className="up-card" aria-label="名单">
+        <PlainFold id="up-snapshot" title="当天名单" plain={`${meta?.asof ?? dayKey} 这天共 ${day.rows.length} 只，点开可以按代码或名称搜。`}>
+        <div role="region" aria-label="名单">
           <div
             className="up-tabs"
             role="tablist"
@@ -356,16 +366,18 @@ export default function EtfUptrendLab(): JSX.Element {
                 : `较上一份快照（${prev.d}）没有移出。`)
               : ''}
           </p>
-        </section>
+        </div>
+        </PlainFold>
       )}
 
-      <section className="up-card up-recon up-recon--spaced" aria-labelledby="recon-title">
-        <details open={reconOpen} onToggle={e => setReconOpen((e.target as HTMLDetailsElement).open)}>
-          <summary>
+      <section className="pf-wrap up-recon" aria-labelledby="recon-title">
+        <details className="pf-fold" open={reconOpen} onToggle={e => setReconOpen((e.target as HTMLDetailsElement).open)}>
+          <summary className="summary-plain pf-summary">
             <h2 id="recon-title">倒推历史</h2>
-            <span>开始采集之前的日子：用同花顺现在的区间数据倒推，不是当天的真实名单</span>
+            <span className="pf-plain">开始采集之前的日子：用同花顺现在的区间数据倒推，不是当天的真实名单</span>
+            <ChevronDown className="pf-icon" size={18} strokeWidth={2} aria-hidden="true" />
           </summary>
-          <div id="recon-body">
+          <div id="recon-body" className="pf-body">
             {!recon && reconOpen && <p className="up-muted">加载中…</p>}
             {recon && (
               <>
@@ -443,8 +455,7 @@ export default function EtfUptrendLab(): JSX.Element {
         </details>
       </section>
 
-      <section id="up-limit" className="up-notes">
-        <h2>口径与限制</h2>
+      <PlainFold id="up-limit" title="口径与限制" plain="名单是别人家的，可能事后改，本站没有独立核实。" className="up-notes">
         <ul>
           <li>「来源截止日」取在池 ETF 当前上涨区间截止日的最大值；快照按它命名（行情日）。周末再采只覆盖同一行情日。</li>
           <li>今日涨幅、盘中累计涨幅等需登录指标，这里不采集也不冒充。</li>
@@ -453,7 +464,7 @@ export default function EtfUptrendLab(): JSX.Element {
           <li>自选只存本机。名单与倒推历史由站点定期更新，刷新页面即可看到最新快照。</li>
           <li>来源：{index?.source_page ? <a href={index.source_page} target="_blank" rel="noopener noreferrer">同花顺 ETF 主升浪</a> : '同花顺 ETF 主升浪'}；定时约北京时间 {(index?.schedule.times ?? ['23:30', '07:00']).join('、')}。</li>
         </ul>
-      </section>
+      </PlainFold>
     </Page>
   )
 }

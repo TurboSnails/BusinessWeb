@@ -1,7 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { PageTabs, PageTitle } from '../components/ui/PageTabs'
 import { useUrlTab } from '../hooks/useUrlTab'
+import PlainCard from '../components/PlainCard'
 import LimitUpLadder from '../features/limit-up/LimitUpLadder'
+import { limitUpPlain } from '../features/limit-up/plain'
 import { buildLadder } from '../features/limit-up/ladder'
 import {
   
@@ -80,6 +82,7 @@ export default function LimitUpAnalysis(): JSX.Element {
   // - up_limit=0: 返回所有股票（包括非涨停）
   // 所以不需要在前端再次过滤，直接使用API返回的数据
   const filteredConcepts = concepts
+  const tiers = buildLadder(filteredConcepts, onlyLimitUp)
 
   const currentConcept = selectedConcept
     ? filteredConcepts.find(c => c.name === selectedConcept) || filteredConcepts[0]
@@ -125,6 +128,8 @@ export default function LimitUpAnalysis(): JSX.Element {
         </button>
       </div>
 
+      {tiers.length > 0 && <PlainCard testId="limitup-plain" {...limitUpPlain(tiers, filteredConcepts, result?.dataDate ?? null)} action="不用跟着买卖。这是短线情绪，只当参考。" />}
+
       <div role="status" className="ui-callout ui-callout--muted limitup-status">
         <div className="ui-callout__body">
           {isClosedDate(selectedDate) && <div>{selectedDate} 为休市日，使用此前最近的有效交易日数据。</div>}
@@ -146,7 +151,7 @@ export default function LimitUpAnalysis(): JSX.Element {
       <PageTabs label="涨停视图" items={VIEWS} value={view} onChange={setView} />
 
       {view === 'ladder' && filteredConcepts.length > 0 && (
-        <LimitUpLadder tiers={buildLadder(filteredConcepts, onlyLimitUp)} onPickConcept={name => { setSelectedConcept(name); setView('plates') }} />
+        <LimitUpLadder tiers={tiers} onPickConcept={name => { setSelectedConcept(name); setView('plates') }} />
       )}
 
       {/* 概念分类标签 */}

@@ -132,3 +132,23 @@ it('板块明细表头可排序，复制本板块写入剪贴板', async () => {
   await act(async () => fireEvent.click(screen.getByRole('button', { name: '复制本板块' })))
   expect(writeText).toHaveBeenCalledWith('贝瑞基因(000710)、平安银行(000001)')
 })
+
+describe('涨停页的大白话结论', () => {
+  it('有数据：先说几只涨停、最多几天，梯队按层收起', async () => {
+    await show('2026-09-30', valid)
+    const card = screen.getByTestId('limitup-plain')
+    expect(card.textContent).toContain('1 只股票涨停，最多连着涨停 2 天')
+    expect(card.textContent).toContain('不用跟着买卖。这是短线情绪，只当参考。')
+    expect(card.textContent).toContain('医药（1 只）')
+    expect(screen.getByText('连着涨停 2 天：贝瑞基因。')).toBeTruthy()
+    expect(document.querySelectorAll('details.pf-fold[open]')).toHaveLength(0)
+  })
+
+  it('空列表和接口失败都不出结论', async () => {
+    await show('2026-09-30', { code: 200, data: { plate_stock: [] } })
+    expect(screen.queryByTestId('limitup-plain')).toBeNull()
+    cleanup(); sessionStorage.clear()
+    await show('2026-09-30', { error: '失败' }, 502)
+    expect(screen.queryByTestId('limitup-plain')).toBeNull()
+  })
+})

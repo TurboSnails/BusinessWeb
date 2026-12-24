@@ -1,6 +1,6 @@
 import { cleanup, render } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
-import { RiskAlert } from './parts'
+import { Checklist, RiskAlert } from './parts'
 import type { BondAlert } from './types'
 
 afterEach(cleanup)
@@ -74,3 +74,21 @@ describe('RiskAlert 边界', () => {
     expect(text).not.toContain('15:00 前可卖出')
   })
 })
+
+describe('清单先露几只', () => {
+  const rows = Array.from({ length: 5 }, (_, i) => ({ code: `11000${i}`, name: `转债${i}`, price: 100, priceDate: '2026-12-01', label: '预览' }))
+
+  it('超过上限的收进「点开看」，一只不少', () => {
+    const { container } = render(<Checklist title="预览" rows={rows} limit={3} />)
+    expect(container.querySelector('details > summary')?.textContent).toBe('还有 2 只，点开看')
+    expect(container.querySelectorAll('li')).toHaveLength(5)
+    expect(container.querySelectorAll('details li')).toHaveLength(2)
+  })
+
+  it('上限为 0 时整组收起', () => {
+    const { container } = render(<Checklist title="续持" rows={rows} limit={0} />)
+    expect(container.querySelector('details > summary')?.textContent).toBe('5 只都在这里，点开看')
+    expect(container.querySelectorAll('details li')).toHaveLength(5)
+  })
+})
+

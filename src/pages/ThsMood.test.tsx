@@ -102,3 +102,37 @@ describe('同花顺页签', () => {
     expect(within(tabs).getByRole('tab', { name: '市场情绪' }).getAttribute('aria-selected')).toBe('true')
   })
 })
+
+describe('同花顺页的大白话结论', () => {
+  it('有数据：先说冷热和要做什么，每块收起时说出结果', async () => {
+    stub(thsFixture())
+    renderPage()
+    const card = await screen.findByTestId('ths-plain')
+    expect(card.textContent).toContain('短线情绪偏热')
+    expect(card.textContent).toContain('不用跟着买卖。这是短线情绪，只当参考。')
+    expect(card.textContent).toContain('3000 家涨、2000 家跌')
+    expect(card.textContent).toContain('1.50 万亿，比上一天多 500 亿')
+    expect(screen.getByText('情绪分 72（满分 100），偏热，比前一段时间高。')).toBeTruthy()
+    expect(document.querySelectorAll('details.pf-fold[open]')).toHaveLength(0)
+  })
+
+  it('没有情绪分和涨跌家数：明说算不出来，不给冷热结论', async () => {
+    const f = thsFixture()
+    Object.assign(f.latest, { up: null, down: null })
+    Object.assign(f.latest.emotionInfo, { value: null })
+    stub(f)
+    renderPage()
+    const card = await screen.findByTestId('ths-plain')
+    expect(card.textContent).toContain('短线情绪今天算不出来')
+    expect(card.textContent).toContain('涨跌家数今天没取到')
+    expect(screen.getByText('情绪分今天算不出来。')).toBeTruthy()
+  })
+
+  it('读取中和读取失败：不出结论', async () => {
+    stub({}, false)
+    renderPage()
+    expect(screen.queryByTestId('ths-plain')).toBeNull()
+    expect(await screen.findByText('市场情绪数据暂不可用')).toBeTruthy()
+    expect(screen.queryByTestId('ths-plain')).toBeNull()
+  })
+})

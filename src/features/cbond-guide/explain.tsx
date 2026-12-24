@@ -1,3 +1,4 @@
+import PlainFold, { openFold } from '../../components/PlainFold'
 import { tradingDaysBetween } from '../../../scripts/lib/trading-calendar.mjs'
 import { FAQ, PAINS, PROFIT_SOURCES, RULES, TIE_POINTS, TYPICAL, YEARLY } from './content'
 import type { guideState } from './model'
@@ -54,17 +55,18 @@ export function MonthProgress({ state, ready, today }: { state: State; ready: bo
 
 export function Intro() {
   return (
-    <section className="cg-intro" aria-labelledby="cg-intro-title">
+    <PlainFold id="cg-intro" title="平时不用盯盘，每月换一次" plain="手里拿 20 只，每个月底按新名单换一换。">
+    <div className="cg-stack">
       <p className="cg-eyebrow">给第一次买转债的你</p>
-      <h2 id="cg-intro-title">平时不用盯盘，每月换一次</h2>
       <p className="cg-lead">
         手里一直拿着 20 只「价格不高、又跟得上股票」的可转债，每个月底按名单换一换。
         不用猜涨跌，也不用懂复杂的公式。下面讲清楚它挑的是什么、怎么买卖，以及过去的成绩。
       </p>
       <nav className="cg-nav" aria-label="本页目录">
-        {NAV.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
+        {NAV.map(([id, label]) => <a key={id} href={`#${id}`} onClick={() => openFold(id)}>{label}</a>)}
       </nav>
-    </section>
+    </div>
+    </PlainFold>
   )
 }
 
@@ -101,9 +103,9 @@ export function Principle({ example }: { example: Ranking | null }) {
   const typical = picks.find(p => p[2] != null && p[2] >= 100 && p[2] <= 130)
   const cheap = picks.find(p => p[2] != null && p[2] < 100 && p[3] >= 20)
   return (
-    <section className="cg-panel cg-prose" id="cg-why" aria-labelledby="cg-why-title">
+    <PlainFold id="cg-why" title="双低想挑什么样的转债" plain="挑价格不高、又跟得上股票的 20 只，但不保本。">
+    <div className="cg-stack cg-prose">
       <p className="cg-eyebrow">原理</p>
-      <h2 id="cg-why-title">双低想挑什么样的转债</h2>
       <p>可转债是上市公司借的钱，但多给了你一个权利：可以按约定价格把债换成公司的股票。所以它有两副面孔——</p>
       <div className="cg-duo">
         <div><strong>像债</strong><p>公司不出事，到期按约定还本付息，一般是 100 多元一张。如果公司能按约还钱，价格离这个数越近通常越抗跌，但这不是保底价。</p></div>
@@ -132,15 +134,16 @@ export function Principle({ example }: { example: Ranking | null }) {
       <ul className="cg-cards cg-cards--pain" role="list">
         {PAINS.map(item => <li key={item.title}><strong>{item.title}</strong><p>{item.body}</p></li>)}
       </ul>
-    </section>
+    </div>
+    </PlainFold>
   )
 }
 
 export function Rules() {
   return (
-    <section className="cg-panel" id="cg-rules" aria-labelledby="cg-rules-title">
+    <PlainFold id="cg-rules" title="买卖规则，就这几条" plain="每月底挑 20 只、每只放一样多的钱，下一个交易日换，中间不动。">
+    <div className="cg-stack">
       <p className="cg-eyebrow">交易策略</p>
-      <h2 id="cg-rules-title">买卖规则，就这几条</h2>
       <ol className="cg-rules" role="list">
         {RULES.map((rule, i) => (
           <li key={rule.title}>
@@ -150,15 +153,16 @@ export function Rules() {
         ))}
       </ol>
       <p className="cg-meta">这些是规则的全部要点。名单按这几条自动排；强赎提醒来自公告；张数另按整手和佣金估算。历史回测按换仓日收盘价成交、按成交金额扣单边 0.15% 成本；以前的回测用「最后 10 个交易日不入选」，现在用排名当天已知的日期和 13 个工作日，两者略有不同。你实际成交的价格、佣金和整手限制也会让结果有出入。</p>
-    </section>
+    </div>
+    </PlainFold>
   )
 }
 
 export function Faq({ market }: { market: Market | null }) {
   return (
-    <section className="cg-panel" id="cg-faq" aria-labelledby="cg-faq-title">
+    <PlainFold id="cg-faq" title="常见问题" plain="平时不用盯盘；买几只、亏了怎么办也在这里回答。">
+    <div className="cg-stack">
       <p className="cg-eyebrow">你可能想问</p>
-      <h2 id="cg-faq-title">常见问题</h2>
       <div className="cg-faq">
         <details className="cg-qa">
           <summary>现在是好时候开始吗？</summary>
@@ -173,7 +177,8 @@ export function Faq({ market }: { market: Market | null }) {
           </details>
         ))}
       </div>
-    </section>
+    </div>
+    </PlainFold>
   )
 }
 
@@ -230,12 +235,11 @@ export function YearlyChart() {
 
 export function Closing() {
   return (
-    <section className="cg-closing" aria-labelledby="cg-closing-title">
-      <h2 id="cg-closing-title">最后说一句</h2>
-      <p>
+    <PlainFold id="cg-closing" title="最后说一句" plain="这条规则还在观察中，动手前先想想自己能亏多少。">
+      <p className="cg-closing">
         这是一条有历史证据、但还在观察中的规则。我们从 2026 年 11 月底开始用新行情记一本模拟账（不是真下单），
         预计 2029 年 12 月第一次检验；结果不确定，就再记两年。动手之前，先想想自己能承受多少下跌。拿不准，可以先等等。
       </p>
-    </section>
+    </PlainFold>
   )
 }

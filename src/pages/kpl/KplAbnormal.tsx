@@ -184,7 +184,7 @@ function Suspend({ d }: { d: Data }): JSX.Element {
 
 /* ---------- 会不会上龙虎榜 ---------- */
 function Lhb({ d }: { d: Data }): JSX.Element {
-  const { rows, missed, stats, backtest, available } = d.lhb
+  const { rows, missed, stats, backtest, available, noTurnover } = d.lhb
   const [only, setOnly] = useState<'all' | 'miss'>('all')
   const shown = only === 'miss' ? rows.filter(r => r.hit === false) : rows
   return (
@@ -219,6 +219,7 @@ function Lhb({ d }: { d: Data }): JSX.Element {
       {missed.length > 0 && (
         <p className="mm-method">实际上榜但规则没判出：{missed.map((m, i) => <React.Fragment key={`${m.code}|${m.cat}`}>{i ? '、' : ''}{m.name}（{m.code}，{CAT_LABEL[m.cat] ?? m.cat}）</React.Fragment>)}。常见原因是并列时交易所按更多位小数排序、换手率口径不同。</p>
       )}
+      {noTurnover && <p className="mm-method">这一天是事后补的，行情里没有换手率，「换手率前五」没有算，也没有拿来对比。</p>}
       <p className="mm-method">{METHOD.lhb}</p>
       <p className="mm-method">{METHOD.backtest} 席位明细见 <Link to="/market-mood/lhb">龙虎榜</Link>。</p>
     </Card>

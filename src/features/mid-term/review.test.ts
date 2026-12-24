@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest'
 import { MID_TERM_THEMES, midTermTheme } from '../../data/midTermThemes'
-import { reprice, review, reviewLabel, REVIEW_DAY } from './review'
+import { OUTSIDE_REVIEWS } from '../research/outsideReviews'
+import { newerReview, reachedNow, reprice, review, reviewLabel, REVIEW_DAY } from './review'
 
 it('复核覆盖各题材，报价来自正确市场且不晚于复核日，合并概念股独立列为待核', () => {
   const entries = MID_TERM_THEMES.flatMap(t => t.companies.map(c => review(t.id, c)))
@@ -34,4 +35,27 @@ it('同一公司按题材与上市地分别评估，不将 A 股价格套入港�
   expect(lookup('robotics','TSLA').model).toBeUndefined()
   expect(lookup('adas','TSLA').model?.base).toBe(210)
   expect(lookup('biotech-global','2269.HK').model).toBeUndefined()
+})
+it('是否到便宜价按每天的新报价重算；更早的报价不用；公司库有新结论就听新结论', () => {
+  const theme = midTermTheme('biotech-global')
+  const item = review(theme.id, theme.companies.find(c => c.code === 'LEGN')!)
+  const line = item.model!.threshold
+  expect(item.reached).toBe(false)
+  expect(reachedNow(item)).toBe(false)
+  expect(reachedNow(item, undefined, { LEGN: { day: '2026-12-22', value: line - 0.1 } })).toBe(true)
+  expect(reachedNow(item, undefined, { LEGN: { day: item.primary!.date, value: line - 0.1 } })).toBe(false)
+  expect(reachedNow(item, undefined, { LEGN: { day: '2026-12-22', value: item.model!.bear * 1.01 } })).toBe(false)
+  const newer = { key: 'us:LEGN', market: 'us', code: 'LEGN', name: '传奇生物', rating: '观察', date: '2026-12-24', gate: 10, gap: 0.4 }
+  expect(reachedNow(item, newer, { LEGN: { day: '2026-12-22', value: line - 0.1 } })).toBe(false)
+  expect(reachedNow(item, { ...newer, gap: -0.01 })).toBe(true)
+  expect(reachedNow(item, { ...newer, gap: -0.01, rating: '回避' })).toBe(false)
+})
+it('单独重算过、不在公司库的：用每天的报价看到没到新的便宜价，旧的便宜价不再算数', () => {
+  const theme = MID_TERM_THEMES.find(t => t.companies.some(c => c.code === 'LEGN'))!
+  const legn = theme.companies.find(c => c.code === 'LEGN')!
+  const item = review(theme.id, legn)
+  const at = (value: number) => ({ LEGN: { day: '2026-12-24', value } })
+  const check = (value: number) => reachedNow(item, newerReview(OUTSIDE_REVIEWS, legn, at(value)), at(value))
+  expect(newerReview(OUTSIDE_REVIEWS, legn)?.gap).toBeUndefined()
+  expect([check(16.9), check(13.6), check(13.4)]).toEqual([false, false, true])
 })

@@ -9,6 +9,7 @@ import { hkRows } from './priorityHk.ts'
 import { cnAdrRows } from './priorityCnAdr.ts'
 import { cnBigRows } from './priorityCnBig.ts'
 import { bigRows } from './priorityBig.ts'
+import { eventRows } from './priorityEvent.ts'
 
 export const HOLDING_REVIEW_DATE = '2026-12-22'
 export const HOLDING_REPORT = 'research/holdings-refresh-2026-12-22/index.html'
@@ -450,8 +451,8 @@ const checkedOnly: Record<string, NonNullable<Company['evidenceReview']>> = {
 }
 
 export const holdingStudies = (market: Market): HoldingStudy[] => all.filter(s => s.key.startsWith(`${market}:`))
-/** 持仓公司，加上公司库里另外复核的美国九家（priority.ts）、港股十一家（priorityHk.ts）、A 股九家与美股外国公司四家（priorityCnAdr.ts）、A 股龙头十三家（priorityCnBig.ts）、大公司十三家与四家 A 股龙头的港股（priorityBig.ts）：套用方式相同 */
-const reviewed: HoldingStudy[] = [...all, ...priorityRows, ...hkRows, ...cnAdrRows, ...cnBigRows, ...bigRows]
+/** 持仓公司，加上公司库里另外复核的美国九家（priority.ts）、港股十一家（priorityHk.ts）、A 股九家与美股外国公司四家（priorityCnAdr.ts）、A 股龙头十三家（priorityCnBig.ts）、大公司十三家与四家 A 股龙头的港股（priorityBig.ts）、事情变了单独重算的（priorityEvent.ts）：套用方式相同 */
+const reviewed: HoldingStudy[] = [...all, ...priorityRows, ...hkRows, ...cnAdrRows, ...cnBigRows, ...bigRows, ...eventRows]
 export const reviewedStudies = (market: Market): HoldingStudy[] => reviewed.filter(s => s.key.startsWith(`${market}:`))
 export const holdingAnchor = (key: string): string => `${reviewed.find(s => s.key === key)?.report ?? HOLDING_REPORT}#${key.replace(':', '-')}`
 
@@ -532,6 +533,8 @@ const OLD_PERIOD: Record<string, string> = {
   'adr:PBR': '截至 2026-06-30',
   'adr:SKHY': '截至 2026-06-30',
   'adr:SNY': '截至 2026-06-30',
+  'cn:603259': '截至 2026-06-30',
+  'hk:02359': '截至 2026-06-30',
 }
 // 不留档的行：每天自动更新的行情与供应商行；三情景另有专行；成分与板块来源照旧单列
 const NOT_ARCHIVED = /^(?:价格锚点|行情核验时间|研究与模型状态|本轮供应商.*|Bear \/ Base \/ Bull|成分来源|板块来源|结论存档|情景假设存档|研究期别)$/

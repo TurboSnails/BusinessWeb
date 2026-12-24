@@ -1,12 +1,27 @@
+import PlainCard from '../components/PlainCard'
+import PlainFold from '../components/PlainFold'
 import { Page } from '../components/ui'
 import { calendarEvents, downloadCalendar } from '../features/cbond-guide/ics'
 import { alertCoverage, beijingDate, guideState, modelHoldings, rankingBonds, urgentAlerts } from '../features/cbond-guide/model'
 import { Closing, Faq, Intro, MonthProgress, Principle, Rules, YearlyChart } from '../features/cbond-guide/explain'
 import { BeginnerNotes, dateLabel, ResearchNotes, RiskAlert, timeLabel, TodayAction } from '../features/cbond-guide/parts'
-import { MarketPosition } from '../features/cbond-guide/market'
+import { MarketPosition, valuation } from '../features/cbond-guide/market'
 import { PositionPlanner, usePlannerSettings } from '../features/cbond-guide/planner'
 import { resultText, useGuideData } from '../features/cbond-guide/useGuideData'
 import '../features/cbond-guide/cbond-guide.css'
+
+/** 大白话结论：每种状态一句话，细节由 TodayAction 说 */
+const STATE_TITLE: Record<ReturnType<typeof guideState>['key'], string> = {
+  'before-close': '今天收盘后出新名单',
+  'waiting-list': '还在等新名单',
+  'list-ready': '要换仓了',
+  'rebalance-today': '今天要换仓',
+  'window-passed': '这次换仓时间过了',
+  'missed': '这个月不换',
+  'late': '这个月先不换',
+  'holding': '现在不用换仓',
+  'unconfirmed': '日期没确认，先别动',
+}
 
 export default function CbondGuide(): JSX.Element {
   const { forward, alerts, backtest, market, now, checked, refresh } = useGuideData()
@@ -28,6 +43,13 @@ export default function CbondGuide(): JSX.Element {
   // 名单和公告都到齐前先占住一屏，免得下面的内容被顶来顶去，也不先闪一下「核查不完整」
   const loading = forward.kind === 'loading' || alerts.kind === 'loading'
 
+  const alertWord = alerts.kind === 'loading' ? '读取中'
+    : urgent.length > 0 ? `${urgent.length} 只发了公告`
+      : alerts.kind !== 'ready' ? '暂时读不到'
+        : coverage.globallyBlocked || coverage.unknown.size > 0 ? '还没查全' : '没有'
+  const marketWord = marketData ? valuation(marketData.latest.pctDoubleLow).label : market.kind === 'loading' ? '读取中' : '暂时看不到'
+  const execDate = state.schedule?.execDate
+
   return (
     <Page className="cg-page" title="可转债双低 · 操作指南">
       <section className="cg-today" aria-labelledby="cg-today">
@@ -36,7 +58,16 @@ export default function CbondGuide(): JSX.Element {
           <button type="button" onClick={refresh}>刷新</button>
         </div>
         <div aria-live="polite" className={loading ? 'hold-screen' : undefined}>
-          {forward.kind === 'ready' ? <TodayAction state={state} hasNotice={urgent.length > 0} />
+          {forward.kind === 'ready' ? <PlainCard testId="cg-plain"
+            title={!state.schedule ? STATE_TITLE.unconfirmed
+              : state.key === 'holding' && urgent.length > 0 ? '不用换仓，但有公告要看' : STATE_TITLE[state.key]}
+            tone={inWindow ? 'bad' : state.key === 'holding' && urgent.length === 0 ? 'good' : 'mid'}
+            action={<TodayAction state={state} hasNotice={urgent.length > 0} />}
+            rows={[
+              { id: 'exec', label: '换仓日', word: execDate ? `${Number(execDate.slice(5, 7))}月${Number(execDate.slice(8, 10))}日` : '待确认', tone: 'mid' },
+              { id: 'alert', label: '公告提醒', word: alertWord, tone: urgent.length > 0 ? 'bad' : 'mid' },
+              { id: 'market', label: '转债贵不贵', word: marketWord, tone: 'mid' },
+            ]} />
             : <p className="cg-decision">名单{resultText(forward)}，先别操作，等名单核实后再看。</p>}
           <MonthProgress state={state} ready={forward.kind === 'ready'} today={beijingDate(now)} />
           <p className="cg-meta">
@@ -56,20 +87,19 @@ export default function CbondGuide(): JSX.Element {
           ? coverage.globallyBlocked ? '强赎公告的检查不是最新的，可能漏掉刚发的公告。' : '部分转债的强赎公告还没核实。'
           : `赎回核查${resultText(alerts)}。`}买入数量已停用{coverage.globallyBlocked ? '' : '（待核实的转债）'}，先去券商核对。
       </p>}
-      <MarketPosition market={marketData} loading={market.kind === 'loading'} />
       <PositionPlanner settings={settings} onSettings={setSettings} holdings={holdings.bonds} pending={pending}
         holdingRank={holdings.rankDate} inWindow={inWindow} holding={state.key === 'holding'} mayJoin={mayJoin}
         nextExecution={state.schedule?.execDate ?? null} alerts={risks} {...coverage} />
-      <section className="cg-panel" aria-labelledby="cg-calendar">
-        <div className="cg-heading">
-          <h2 id="cg-calendar">加到日历</h2>
-          <button type="button" onClick={() => downloadCalendar(now)} disabled={!calendar.length}>下载日历</button>
+      <MarketPosition market={marketData} loading={market.kind === 'loading'} />
+      <PlainFold id="cg-calendar" title="加到日历" plain={calendar.length ? `可以把 ${calendar.length} 期换仓提醒存进手机日历。` : '接下来的换仓日期还没确认。'}>
+        <div className="cg-stack">
+          <p><button type="button" onClick={() => downloadCalendar(now)} disabled={!calendar.length}>下载日历</button></p>
+          <p>{calendar.length ? `导出已确认日期的 ${calendar.length} 期。排序日 17:00 提醒查名单，成交日 09:30 提醒在 15:00 前完成。` : '接下来的调仓日期待确认。'}</p>
+          <p>网页只在打开时提醒，强赎请同时开券商 App 的转债提醒。</p>
         </div>
-        <p>{calendar.length ? `导出已确认日期的 ${calendar.length} 期。排序日 17:00 提醒查名单，成交日 09:30 提醒在 15:00 前完成。` : '接下来的调仓日期待确认。'}</p>
-        <p>网页只在打开时提醒，强赎请同时开券商 App 的转债提醒。</p>
-      </section>
+      </PlainFold>
       <Intro />
-      <BeginnerNotes key={settings.mode} initial={settings.mode === 'first'} />
+      <BeginnerNotes />
       <Principle example={latestRanking} />
       <Rules />
       <Faq market={marketData} />

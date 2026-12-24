@@ -1,11 +1,13 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
+import PlainFold from '../../../components/PlainFold'
 import { LEAN_LABELS, LeanChip, MODE_HINTS, ModeChip, PostureChip, TEMPERATURE_LABELS } from '../chips'
 import { masterBySlug } from '../masters'
 import ReadingCell from '../ReadingCell'
 import type { ReadingsState } from '../readings'
 import type { MasterTake, TakeItem } from '../types'
 import type { TopMaster } from '../top'
+import { takePlain } from './plain'
 
 function TakeItems({ take, temperature }: { take: MasterTake; temperature: boolean }): JSX.Element {
   const showLean = take.mode !== 'reference'
@@ -17,7 +19,7 @@ function TakeItems({ take, temperature }: { take: MasterTake; temperature: boole
           <p className="tm-take-items__head">
             <strong>{item.label}</strong>
             {showLean && <LeanChip lean={item.lean} labels={labels} />}
-            <span className="tm-muted">{item.basis === 'own' ? '他本人的说法' : '本站自定'}</span>
+            <span className="tm-muted">{item.basis === 'own' ? 'TA 本人的说法' : '本站自定'}</span>
           </p>
           <p>{item.text}</p>
         </li>
@@ -95,23 +97,26 @@ export default function MasterSection({
   const temperature = master.slug === 'marks'
   const misses = profile?.track.misses
 
+  const plain = readings.state === 'loading' ? '数据还在读。'
+    : readings.state === 'error' ? '数据这次没读到，可以先看 TA 的方法。'
+      : take ? `现在：${takePlain(take).word}。` : '暂时没有对照结果。'
+
   return (
-    <section id={`tm-${master.slug}`} className="tm-master" aria-labelledby={`tm-${master.slug}-title`}>
+    <PlainFold id={`tm-${master.slug}`} title={name} plain={plain}>
       <header className="tm-master__head">
         <span className="tm-rank tm-rank--lg" aria-label={`第 ${master.rank} 名`}>{master.rank}</span>
         <div>
-          <h2 id={`tm-${master.slug}-title`}>{name}</h2>
           <p className="tm-master__role">{master.role}</p>
         </div>
       </header>
 
       <div className="tm-master__block">
-        <h3>他怎么看周期</h3>
+        <h3>TA 怎么看周期</h3>
         <p>{master.cycleView}</p>
       </div>
 
       <div className="tm-master__block tm-master__take">
-        <h3>按他方法的判断</h3>
+        <h3>按 TA 方法的判断</h3>
         {readings.state === 'loading' && <p className="tm-status" role="status">读数加载中</p>}
         {readings.state === 'error' && <p className="tm-muted">读数暂时无法加载，无法对照</p>}
         {readings.state === 'ok' && take && (
@@ -119,11 +124,11 @@ export default function MasterSection({
             <div className="tm-glance__chips">
               <ModeChip mode={take.mode} />
               {take.mode === 'rule' && take.posture && (
-                <PostureChip posture={take.posture} prefix="按他的规则：" />
+                <PostureChip posture={take.posture} prefix="按 TA 的规则：" />
               )}
             </div>
             <p className="tm-glance__headline">{take.headline}</p>
-            <p className="tm-muted">{MODE_HINTS[take.mode]}这是本站读数对照他公开方法的结果，不是他本人现在的观点。</p>
+            <p className="tm-muted">{MODE_HINTS[take.mode]}这是本站读数对照 TA 公开方法的结果，不是 TA 本人现在的观点。</p>
             <TakeItems take={take} temperature={temperature} />
             {take.missing && (
               <p className="tm-muted">
@@ -137,9 +142,9 @@ export default function MasterSection({
       </div>
 
       <details className="tm-master__fold">
-        <summary>现在他会看的指标，今天是多少</summary>
+        <summary>现在 TA 会看的指标，今天是多少</summary>
         <div className="tm-master__block">
-          <h3>现在他会看的指标</h3>
+          <h3>现在 TA 会看的指标</h3>
           <IndicatorReadings masterSlug={master.slug} readings={readings} />
         </div>
       </details>
@@ -206,6 +211,6 @@ export default function MasterSection({
       <p className="tm-master__detail-link">
         <Link to={`/invest/macro-masters/${master.slug}`}>查看 {name} 的完整方法</Link>
       </p>
-    </section>
+    </PlainFold>
   )
 }

@@ -3,12 +3,16 @@ import { useState, type ReactNode } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 import { Page } from '../components/ui'
+import PlainCard from '../components/PlainCard'
+import PlainFold from '../components/PlainFold'
 import { midTermTheme, type MidTermTheme as Theme, type ThemeCompany, type ThemeLink } from '../data/midTermThemes'
 import { RATING_GROUP_ORDER, type RatingGroup } from '../features/research/rating'
 import { briefs, companyAnchor, eventDay, matchesCompany } from '../features/mid-term/briefs'
 import { OUTCOME_DAY, outcomeOf, settled } from '../features/mid-term/outcomes'
 import { localDay } from '../utils/date'
-import { REVIEW_DAY, review, reviewLabel, type Review } from '../features/mid-term/review'
+import { newerReview, reachedNow, REVIEW_DAY, review, reviewLabel, type Review } from '../features/mid-term/review'
+import { NewerReview } from '../features/research/ReviewNotes'
+import { useReviewedGates, type ReviewedGate } from '../features/research/reviewedGates'
 import { useMonitor } from '../features/mid-term/useMonitor'
 import ThemeNews from '../features/finance-news/ThemeNews'
 import '../styles/mid-term.css'
@@ -58,15 +62,6 @@ function Table({ label, head, rows, events }: { /** 每行对应的事件序号�
   )
 }
 
-function Section({ id, title, children }: { id?: string; title: string; children: ReactNode }): JSX.Element {
-  return (
-    <section id={id} className="mt-section" aria-label={title}>
-      <h2>{title}</h2>
-      {children}
-    </section>
-  )
-}
-
 /** 每组的颜色、记号和大白话：颜色只是辅助，记号与文字也能区分（色弱、黑白打印都能读） */
 const GROUP_INFO: Record<RatingGroup, { name: string; mark: string; hint: string }> = {
   priority: { name: '重点研究', mark: '★', hint: '优先核对增长假设与估值。' },
@@ -79,18 +74,20 @@ const GROUP_INFO: Record<RatingGroup, { name: string; mark: string; hint: string
   unrated: { name: '等待证据', mark: '—', hint: '需补充独立报价或事件证据。' },
 }
 
-function ReviewCard({ item, original, asOf }: { item: Review; original: ThemeCompany; asOf: string }) {
+function ReviewCard({ item, original, asOf, newer }: { item: Review; original: ThemeCompany; asOf: string; newer?: ReviewedGate }) {
   const { primary, others, reason, source, model, anchor } = item
   const pct = (v: number) => (v * 100).toFixed(1) + '%'
   return <>
     {primary && <p className="mt-price">复核时 <b>{primary.currency} {primary.value}</b> · {primary.date}{others.length > 0 && ' · ' + primary.code}</p>}
-    <strong className="mt-line" data-met={item.reached}>{reviewLabel(item)}</strong>
+    {newer ? <p className="mt-line"><NewerReview review={newer} after={REVIEW_DAY} /></p>
+      : <strong className="mt-line" data-met={item.reached}>{reviewLabel(item)}</strong>}
     <p className="mt-co__note">{reason}</p>
     <details className="mt-basis">
       <summary>报价、模型与原评级</summary>
       {primary && [primary, ...others].map(q => <p key={q.code}>
         <a href={q.url} target="_blank" rel="noreferrer">{q.source} · {q.code} ↗</a> {q.currency} {q.value}<br/>{q.time.replace('T', ' ')}
       </p>)}
+      {newer && <p>本题材旧算法：{reviewLabel(item)}</p>}
       {model && primary && <>
         <p>{anchor || '原情景 ' + asOf} · {primary.currency}<br/>
           悲观 {model.bear} / 基准 {model.base}{model.bull !== undefined && ' / 乐观 ' + model.bull}</p>
@@ -102,9 +99,8 @@ function ReviewCard({ item, original, asOf }: { item: Review; original: ThemeCom
   </>
 }
 
-function CompanyBoard({ theme }: { theme: Theme }): JSX.Element {
+function CompanyBoard({ theme, gates, monitor: { pending, data } }: { theme: Theme; gates: ReviewedGate[] | null; monitor: ReturnType<typeof useMonitor> }): JSX.Element {
   const { hash } = useLocation()
-  const { pending, data } = useMonitor()
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState<RatingGroup | ''>('')
   const records = theme.companies.map(c => ({ c, item: review(theme.id, c) }))
@@ -129,7 +125,7 @@ function CompanyBoard({ theme }: { theme: Theme }): JSX.Element {
         待复核 · {reminder.title} →
       </Link>}
       {quote && item.primary && quote.day > item.primary.date && <p className="mt-price">跟踪报价 {item.primary.currency} {quote.value} · {quote.day}</p>}
-      <ReviewCard item={item} original={c} asOf={theme.asOf.slice(0,10)}/>
+      <ReviewCard item={item} original={c} asOf={theme.asOf.slice(0,10)} newer={newerReview(gates, c, data?.quotes)}/>
       {c.to && (
         <Link to={c.to} className="mt-co__link" aria-label={`${c.name}的公司分析`}>
           公司分析 →
@@ -168,51 +164,72 @@ function CompanyBoard({ theme }: { theme: Theme }): JSX.Element {
   )
 }
 
+/** 去掉原文里的句末标点，拼进一句话 */
+const bare = (text: string) => text.replace(/[。；，]+$/, '')
+
 export function MidTermThemeView({ theme }: { theme: Theme }): JSX.Element {
   const brief = briefs[theme.id]
   const today = localDay()
-  const ratings = theme.companies.map(c => review(theme.id, c))
+  const gates = useReviewedGates()
+  const monitor = useMonitor()
+  const cheap = theme.companies.filter(c => reachedNow(review(theme.id, c), newerReview(gates, c, monitor.data?.quotes), monitor.data?.quotes))
   const done = theme.catalysts.filter(c => settled(theme.id, c.what)).length
   // 有结果的放最前，其次是后来补充的，其余按原顺序
   const rank = (i: number) => outcomeOf(theme.id, theme.catalysts[i].what) ? 0 : theme.catalysts[i].added ? 1 : 2
   const order = theme.catalysts.map((_, i) => i).sort((a, b) => rank(a) - rank(b) || a - b)
+  // 日期定了、还没出结果的里面最近的一件
+  const next = theme.catalysts
+    .map(c => ({ c, day: eventDay(c.when, theme.asOf) }))
+    .filter((e): e is typeof e & { day: string } => !!e.day && e.day >= today && !settled(theme.id, e.c.what))
+    .sort((a, b) => a.day.localeCompare(b.day))[0]
+  const nextText = next ? `${Number(next.day.slice(5, 7))} 月 ${Number(next.day.slice(8))} 日，${bare(next.c.what)}` : ''
+  const priceDay = monitor.data?.day ?? REVIEW_DAY
+  const overdue = theme.catalysts.filter(c => outcomeOf(theme.id, c.what)?.waiting).length
+  const stance = (s: string) => theme.layers?.filter(l => l.stance === s).map(l => l.name).join('、')
   return (
     <Page className="mt-page" variant="reading">
       <header className="mt-head">
         <h1>{theme.title}</h1>
         <p className="mt-meta">原研究 {theme.asOf} <span>观察期 {theme.window}</span></p>
       </header>
-      <InvestmentOutline label="题材研究目录" items={[
-        { id: 'mt-thesis', label: '判断' },
-        { id: 'mt-check', label: '指标与风险' },
-        { id: 'mt-calendar', label: '事件' },
-        { id: 'mt-news', label: '新闻' },
-        { id: 'mt-companies', label: '公司' },
-        { id: 'mt-sectors', label: '产业' },
-        { id: 'mt-more', label: '资料' },
-      ]} />
       <section id="mt-thesis" className="mt-brief" aria-label="核心逻辑">
-        <h2>{brief.focus}</h2>
-        <p><strong>重点跟踪</strong>{brief.watch}</p>
-        <p className="mt-risk"><strong>风险条件</strong>{brief.risk}</p>
-        <a className="mt-review-jump" href="#mt-companies">评级复核 {REVIEW_DAY} · {ratings.filter(x => x.changed).length} 条调整 · {ratings.filter(x => x.reached).length} 条价格达线 ↓</a>
+        <PlainCard
+          testId="mt-plain"
+          title={!gates ? `${theme.companies.length} 个公司和基金，先看清楚再动` : cheap.length ? `${cheap.map(c => c.name).join('、')}到过便宜价，还要再查` : `${theme.companies.length} 个里，没有一个到便宜价`}
+          action={gates && cheap.length ? '先不急着买。价格是按旧财报算的，点开看还缺什么证据。' : '先不买。等价格跌下来，或者下面的事有了好结果，再看。'}
+          tone={gates && !cheap.length ? 'bad' : 'mid'}
+          rows={[
+            { id: 'focus', label: '最该弄清楚', word: brief.focus, tone: 'mid' },
+            { id: 'watch', label: '盯着看', word: brief.watch, tone: 'mid' },
+            { id: 'risk', label: '出现这个就算看错', word: brief.risk, tone: 'bad' },
+            ...(nextText ? [{ id: 'next', label: '下一件大事', word: nextText, tone: 'mid' as const }] : []),
+          ]}
+          note={`价格看到 ${Number(priceDay.slice(5, 7))} 月 ${Number(priceDay.slice(8))} 日，每天自动更新。`}
+        />
         <details>
           <summary>查看原研究判断 · {theme.asOf.slice(0,10)}</summary>
           <p className="mt-thesis">{theme.thesis}</p>
         </details>
       </section>
-      <div id="mt-check" className="mt-two">
-        {[{ title: '跟踪指标', items: theme.indicators }, { title: '失效条件', items: theme.invalidation }].map(({ title, items }) =>
-          <Section key={title} title={title}>
-            <ul className="mt-list">{items.slice(0, 2).map(t => <li key={t}>{t}</li>)}</ul>
-            {items.length > 2 && <details>
-              <summary>其余 {items.length - 2} 条{title}</summary>
-              <ul className="mt-list">{items.slice(2).map(t => <li key={t}>{t}</li>)}</ul>
-            </details>}
-          </Section>)}
-      </div>
+      <InvestmentOutline label="题材研究目录" items={[
+        { id: 'mt-companies', label: '公司' },
+        { id: 'mt-calendar', label: '大事' },
+        { id: 'mt-check', label: '指标与风险' },
+        { id: 'mt-news', label: '新闻' },
+        { id: 'mt-more', label: '资料' },
+      ]} />
 
-      <Section id="mt-calendar" title="催化剂时间表">
+      <PlainFold id="mt-companies" title="相关公司" plain={`${theme.companies.length} 个，${!gates ? '' : cheap.length ? `只有 ${cheap.length} 个到过便宜价。` : '都还不够便宜。'}按「该等什么」分好组了。`}>
+        <p className="mt-meta">复核 {REVIEW_DAY} · 供应商最后报价见各条记录。标了「新结论」的，以最新重算的为准；其余沿用原题材模型，按交易币种复算。仅供研究参考，不构成个人投资建议。</p>
+        <details className="mt-rules"><summary>评级与 2∶1 价格线怎么算？</summary>
+          <p>基准上涨空间 ÷ 悲观下跌空间。价格线为（基准价 + 2 × 悲观价）÷ 3。股价超出两者之间的区间时不报比例。距悲观价的下行不足或等于 5% 时，分母过小，单列待复核。</p>
+          <p>达线仅供筛查，经营、财报和政策条件仍须验证。调整按评级分组变化统计。标有公司披露的记录已补充经营依据，其余沿用原研究假设。情景价为敏感性测算，悲观价不代表保底。</p>
+        </details>
+        <CompanyBoard key={theme.id} theme={theme} gates={gates} monitor={monitor} />
+        <details className="mt-valuation"><summary>历史估值说明 · {theme.asOf.slice(0,10)}</summary>{theme.valuation}</details>
+      </PlainFold>
+
+      <PlainFold id="mt-calendar" title="接下来的大事" plain={[nextText && `最近的是 ${nextText}`, done && `${done} 件已经有结果`, overdue && `${overdue} 件过期了还没公布`].filter(Boolean).join('；') + '。'}>
         <p className="mt-meta">
           原研究列出 {theme.catalysts.filter(c => !c.added).length} 项计划，时间与结果以正式公告为准。
           {done > 0 && <span>已有结果 {done} 项，核对到 {OUTCOME_DAY}。结果只作记录，不改评级。</span>}
@@ -241,28 +258,20 @@ export function MidTermThemeView({ theme }: { theme: Theme }): JSX.Element {
             ]
           })}
         />
-      </Section>
+      </PlainFold>
 
-      <Section id="mt-news" title="本周相关新闻">
-        <ThemeNews theme={theme.id} />
-      </Section>
-
-      <Section id="mt-companies" title="相关公司">
-        <p className="mt-meta">复核 {REVIEW_DAY} · 供应商最后报价见各条记录。沿用原题材模型，按交易币种复算。仅供研究参考，不构成个人投资建议。</p>
-        <details className="mt-rules"><summary>评级与 2∶1 价格线怎么算？</summary>
-          <p>基准上涨空间 ÷ 悲观下跌空间。价格线为（基准价 + 2 × 悲观价）÷ 3。股价超出两者之间的区间时不报比例。距悲观价的下行不足或等于 5% 时，分母过小，单列待复核。</p>
-          <p>达线仅供筛查，经营、财报和政策条件仍须验证。调整按评级分组变化统计。标有公司披露的记录已补充经营依据，其余沿用原研究假设。情景价为敏感性测算，悲观价不代表保底。</p>
-        </details>
-        <CompanyBoard key={theme.id} theme={theme} />
-        <details className="mt-valuation"><summary>历史估值说明 · {theme.asOf.slice(0,10)}</summary>{theme.valuation}</details>
-      </Section>
-
-      <Section id="mt-sectors" title="细分方向">
-        <LinkGrid items={theme.directions} label={`${theme.title}细分方向`} />
-      </Section>
+      <PlainFold id="mt-check" title="盯哪些数字，什么算看错" plain={`${theme.indicators.length} 个要盯的数字，${theme.invalidation.length} 种要认错的情况。`}>
+        <div className="mt-two">
+          {[{ title: '跟踪指标', items: theme.indicators }, { title: '失效条件', items: theme.invalidation }].map(({ title, items }) =>
+            <section key={title} className="mt-section" aria-label={title}>
+              <h3>{title}</h3>
+              <ul className="mt-list">{items.map(t => <li key={t}>{t}</li>)}</ul>
+            </section>)}
+        </div>
+      </PlainFold>
 
       {theme.layers && (
-        <Section title="分层观点">
+        <PlainFold id="mt-layers" title="产业链每一层怎么看" plain={[stance('偏多') && `看好：${stance('偏多')}`, stance('偏空') && `不看好：${stance('偏空')}`].filter(Boolean).join('。') + '。'}>
           <Table
             label={`${theme.title}分层观点`}
             head={['产业层', '观点', '主要依据', '改判条件']}
@@ -275,12 +284,18 @@ export function MidTermThemeView({ theme }: { theme: Theme }): JSX.Element {
               l.flip,
             ])}
           />
-        </Section>
+        </PlainFold>
       )}
 
-      <Section id="mt-more" title="资料与延伸阅读">
+      <PlainFold id="mt-news" title="本周相关新闻" plain="自动从财经热点里挑出来的，看个大概就行。">
+        <ThemeNews theme={theme.id} />
+      </PlainFold>
+
+      <PlainFold id="mt-more" title="想看得更细" plain="各个细分方向和资料的入口。">
+        <LinkGrid items={theme.directions} label={`${theme.title}细分方向`} />
+        <h3 className="mt-sub">资料与延伸阅读</h3>
         <LinkGrid items={theme.entries} label={`${theme.title}其它入口`} />
-      </Section>
+      </PlainFold>
 
       <p className="mt-source">来源：{theme.source}</p>
     </Page>

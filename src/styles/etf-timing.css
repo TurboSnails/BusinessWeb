@@ -1,12 +1,12 @@
 /* /lab/etf-timing 择时实验页：大字结论 → 分组名单 → 对比表；小字不小于 13px、不用最浅灰 */
 .etf-timing-page { --et-pass: var(--accent-ink); --et-pass-bg: var(--accent-soft); --et-fail: var(--warm-ink, #8A4B2A); --et-fail-bg: var(--accent-warm-soft); }
 
-.et-intro { display: grid; gap: 6px; margin-bottom: 14px; }
+.et-intro { display: grid; gap: 6px; }
 .et-tag { margin: 0; color: var(--warm-ink); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.04em; }
-.et-intro h2 { margin: 0; font-size: 1.6rem; line-height: 1.3; }
+.et-intro h3 { margin: 0; font-size: 1.15rem; line-height: 1.3; }
 .et-intro p:last-child { margin: 0; max-width: 46em; color: var(--text-secondary); font-size: 1rem; line-height: 1.8; }
 
-.et-toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
+.et-toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
 .et-toc a { padding: 6px 12px; min-height: 36px; display: inline-flex; align-items: center; border: 1px solid var(--border-subtle); border-radius: 999px; background: var(--bg-card); color: var(--text-primary); font-size: 0.875rem; text-decoration: none; }
 .et-toc a:hover { border-color: var(--accent); }
 .et-toc a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -19,7 +19,7 @@
 .et-part--hist .et-part__head strong { color: var(--text-primary); }
 @media (max-width: 640px) { .et-toc__group { border-right: 0; padding-right: 0; margin-right: 0; } }
 
-.et-steps { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.et-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .et-steps li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--bg-card); font-size: 0.875rem; }
 .et-steps li span { color: var(--text-secondary); white-space: nowrap; }
 .et-steps li.is-partial { border-color: var(--accent-warm); }
@@ -28,22 +28,8 @@
 .et-steps li.is-running span { color: var(--et-pass); font-weight: 600; }
 @media (max-width: 640px) { .et-steps { grid-template-columns: 1fr; } .et-steps li { padding: 8px 12px; } }
 
-/* 本周结论 */
-.et-summary { margin-top: 20px; padding: 20px 22px; border-radius: var(--radius-lg, 14px); border: 1px solid var(--border-subtle); background: var(--bg-card); display: grid; gap: 12px; }
-.et-summary.is-bear { border-left: 5px solid var(--accent-warm); }
-.et-summary.is-bull { border-left: 5px solid var(--accent); }
-.et-summary__eyebrow { margin: 0; color: var(--text-secondary); font-size: 0.875rem; }
-.et-summary__head { margin: 0; font-size: 1.45rem; line-height: 1.35; }
-.et-summary__facts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.et-summary__facts li { display: grid; gap: 2px; padding: 10px 12px; border-radius: var(--radius-md); background: var(--bg-primary); font-size: 0.9375rem; }
-.et-summary__facts strong { font-size: 1.6rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
-.et-summary__facts span { color: var(--text-secondary); font-size: 0.8125rem; }
-.et-summary__note { margin: 0; color: var(--text-secondary); font-size: 0.9375rem; line-height: 1.75; }
-@media (max-width: 640px) { .et-summary { padding: 16px; } .et-summary__head { font-size: 1.25rem; } .et-summary__facts { grid-template-columns: 1fr; } .et-summary__facts li { grid-template-columns: auto 1fr; align-items: baseline; column-gap: 8px; } .et-summary__facts span { grid-column: 1 / -1; } }
-
-/* 通用区块 */
-.et-section { margin-top: 36px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; min-width: 0; scroll-margin-top: 72px; }
-.et-section > h2 { margin: 0; font-size: 1.25rem; }
+/* 通用：收起块里的内容间距 */
+.et-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; min-width: 0; }
 .et-lead { margin: 0; color: var(--text-secondary); font-size: 0.9375rem; line-height: 1.75; }
 
 /* 分组名单 */
@@ -177,8 +163,6 @@
 }
 
 /* 并行观察：朋友规则 Y1（L-123，只记录） */
-.et-y1 { padding: 18px 20px; border: 1px dashed var(--border-subtle); border-radius: var(--radius-lg, 14px); background: var(--bg-card); }
-.et-y1 > h2 { margin-top: -6px; }
 .et-y1__facts { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .et-y1__facts li { display: grid; gap: 2px; align-content: start; padding: 10px 12px; border-radius: var(--radius-md); background: var(--bg-primary); min-width: 0; }
 .et-y1__facts span, .et-y1__facts small { color: var(--text-secondary); font-size: 0.8125rem; }
@@ -194,4 +178,4 @@
 .et-y1__note p { margin: 0; max-width: 52em; color: var(--text-secondary); font-size: 0.9375rem; line-height: 1.8; }
 .et-y1__note strong { color: var(--text-primary); }
 .et-y1__links { display: flex; flex-wrap: wrap; gap: 6px 16px; }
-@media (max-width: 640px) { .et-y1 { padding: 14px; } .et-y1__facts { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .et-y1__facts { grid-template-columns: 1fr; } }

@@ -77,6 +77,38 @@ export function parseKline(body, lmt) {
   return { code: String(d.code ?? ''), name: typeof d.name === 'string' ? d.name.trim() : '', bars }
 }
 
+/**
+ * 本站当天已经存好的快照 → 当日行情，漏跑的那天不用再向外逐只取约 5000 次：
+ *   data-raw/kpl-review/closes/<日期>.csv（开、高、低、收；除权等昨收有变时多一列昨收）：价格都用它，昨收默认取上一交易日同一份文件的收盘
+ *   data-raw/stock-flow/<日期>.tsv：只取名称和成交额（万元）。它的现价是收盘前几分钟的，和收盘价差几分钱，不能用来算涨跌
+ * 文件头日期对不上、或不足 4000 只时返回 null；快照里没有换手率，留空。
+ */
+export function barsFromSnapshots({ date, closes, prevDate, prevCloses, flow }) {
+  const parse = (csv, day) => (csv?.startsWith(`# date=${day} `) ? new Map(csv.trim().split('\n').slice(1).map((l) => { const f = l.split(','); return [f[0], f.slice(1).map(num)] })) : null)
+  const today = parse(closes, date), before = parse(prevCloses, prevDate)
+  if (!today || !before || !flow?.startsWith(`#date\t${date}\t`)) return null
+  const info = new Map(flow.trim().split('\n').slice(2).map((l) => { const f = l.split('\t'); return [f[0], { name: f[1].trim(), price: num(f[2]), pct: num(f[3]), amount: num(f[4]) }] }))
+  const bars = []
+  for (const [code, [, high, low, close, ownPrev]] of today) {
+    const board = boardOfCode(code), it = info.get(code)
+    if (!board || !it || !(close > 0) || !(it.amount > 0) || delistName(it.name)) continue
+    // 刚复牌的上一交易日没有收盘：用资金快照自己的现价和涨跌幅倒推昨收（两个数是同一时刻的）
+    const prev = ownPrev ?? before.get(code)?.[3] ?? (it.price > 0 && it.pct !== null ? round2(it.price / (1 + it.pct / 100)) : null)
+    bars.push({ code, name: it.name, board, close, prev, high, low, volume: null, amount: it.amount * 1e4, turnover: null, ret: noLimitName(it.name) || !(prev > 0) ? null : round((close / prev - 1) * 100, 4) })
+  }
+  return bars.length < 4000 ? null : bars
+}
+
+/**
+ * 这次该算哪一天。正常：北京当天收盘后算当天。没到收盘（排程迟到、拖过了半夜）而上一个交易日还没算过：
+ * 只用带日期的来源补上一个交易日，不然那天就一直空着。
+ */
+export function targetDay({ today, minutes, have, trading = isTradingDay(today) }) {
+  if (trading && minutes >= 15 * 60 + 10) return { date: today, catchUp: false }
+  const last = prevTradingDay(today)
+  return (have ?? '') < last ? { date: last, catchUp: true } : { date: today, catchUp: false }
+}
+
 /** 指数日 K → Map(date → 涨跌幅%)，用收盘价相邻两日之比 */
 export function indexReturns(body) {
   const p = parseKline(body, 0)
@@ -310,9 +342,10 @@ export function predictLhb(bars, idx, d3Hits) {
 }
 
 /** 规则判断 vs 实际上榜：每条标命中；另列实际上榜但规则没判出的（只看本页建模的类别） */
-export function compareLhb(predicted, actual, names = new Map()) {
+/** skip：这天没法算的条件（例如没有换手率时的 turn），实际榜里也不拿来比 */
+export function compareLhb(predicted, actual, names = new Map(), skip = []) {
   if (!actual) return { available: false, rows: predicted.map((p) => ({ ...p, hit: null })), missed: [], stats: null }
-  const modeled = new Set(['devup', 'devdown', 'pctup', 'pctdown', 'amp', 'turn', 'd3up', 'd3down'])
+  const modeled = new Set(['devup', 'devdown', 'pctup', 'pctdown', 'amp', 'turn', 'd3up', 'd3down'].filter((c) => !skip.includes(c)))
   const rows = predicted.map((p) => ({ ...p, hit: !!actual.get(p.code)?.has(p.cat) }))
   const key = new Set(predicted.map((p) => `${p.code}|${p.cat}`))
   const missed = []

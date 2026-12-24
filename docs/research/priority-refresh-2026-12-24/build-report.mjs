@@ -7,13 +7,15 @@ import { HK_REPORT, hkRows } from '../../../src/data/coverage202612/priorityHk.t
 import { CN_ADR_REPORT, cnAdrRows } from '../../../src/data/coverage202612/priorityCnAdr.ts'
 import { CN_BIG_REPORT, cnBigRows } from '../../../src/data/coverage202612/priorityCnBig.ts'
 import { BIG_REPORT, bigRows } from '../../../src/data/coverage202612/priorityBig.ts'
+import { EVENT_REPORT, eventRows, outsideRows } from '../../../src/data/coverage202612/priorityEvent.ts'
 
-const nameOf = { 'us:USB': '合众银行（USB）', 'us:STT': '道富银行（STT）', 'us:CB': '丘博保险（CB）', 'us:RMD': '瑞思迈（RMD）', 'us:GM': '通用汽车（GM）', 'us:NVDA': '英伟达（NVDA）', 'us:ADBE': 'Adobe（ADBE）', 'us:HBAN': '亨廷顿银行（HBAN）', 'us:MTB': '美国制商银行（MTB）',
+const nameOf = { 'adr:LEGN': '传奇生物（LEGN）', 'cn:603259': '药明康德（603259）', 'hk:02359': '药明康德港股（02359）', 'us:USB': '合众银行（USB）', 'us:STT': '道富银行（STT）', 'us:CB': '丘博保险（CB）', 'us:RMD': '瑞思迈（RMD）', 'us:GM': '通用汽车（GM）', 'us:NVDA': '英伟达（NVDA）', 'us:ADBE': 'Adobe（ADBE）', 'us:HBAN': '亨廷顿银行（HBAN）', 'us:MTB': '美国制商银行（MTB）',
   'hk:00762': '中国联通（00762）', 'hk:02688': '新奥能源（02688）', 'hk:01044': '恒安国际（01044）', 'hk:00868': '信义玻璃（00868）', 'hk:09988': '阿里巴巴（09988）', 'hk:09999': '网易（09999）', 'hk:01109': '华润置地（01109）', 'hk:00688': '中国海外发展（00688）', 'hk:01928': '金沙中国（01928）', 'hk:02196': '复星医药（02196）', 'hk:01385': '上海复旦（01385）', 'adr:BABA': '阿里巴巴美股（BABA）', 'adr:NTES': '网易美股（NTES）',
   'cn:002415': '海康威视（002415）', 'cn:002130': '沃尔核材（002130）', 'cn:002602': '世纪华通（002602）', 'cn:603444': '吉比特（603444）', 'cn:600132': '重庆啤酒（600132）', 'cn:603605': '珀莱雅（603605）', 'cn:688278': '特宝生物（688278）', 'cn:688578': '艾力斯（688578）', 'cn:600299': '安迪苏（600299）', 'adr:GSK': '葛兰素史克（GSK）', 'adr:INFY': '印孚瑟斯（INFY）', 'adr:TAL': '好未来（TAL）', 'adr:GRAB': 'Grab（GRAB）',
   'cn:300750': '宁德时代（300750）', 'cn:601899': '紫金矿业（601899）', 'cn:300308': '中际旭创（300308）', 'cn:603993': '洛阳钼业（603993）', 'cn:300502': '新易盛（300502）', 'cn:601600': '中国铝业（601600）', 'cn:600362': '江西铜业（600362）', 'cn:600489': '中金黄金（600489）', 'cn:002648': '卫星化学（002648）', 'cn:002001': '新和成（002001）', 'cn:600522': '中天科技（600522）', 'cn:000807': '云铝股份（000807）', 'cn:600741': '华域汽车（600741）',
   'hk:00700': '腾讯控股（00700）', 'adr:PDD': '拼多多（PDD）', 'us:UBER': '优步（UBER）', 'hk:00883': '中国海洋石油（00883）', 'adr:PBR': '巴西石油（PBR）', 'us:NEM': '纽蒙特（NEM）', 'adr:SKHY': 'SK 海力士（SKHY）', 'us:SNDK': '闪迪（SNDK）', 'us:AMAT': '应用材料（AMAT）', 'us:LRCX': '泛林（LRCX）', 'us:BAC': '美国银行（BAC）', 'us:COF': '第一资本（COF）', 'adr:SNY': '赛诺菲（SNY）', 'hk:02899': '紫金矿业港股（02899）', 'hk:03750': '宁德时代港股（03750）', 'hk:03993': '洛阳钼业港股（03993）', 'hk:02600': '中国铝业港股（02600）' }
-const snapshot = JSON.parse(readFileSync('src/data/companyMarketSnapshot.json', 'utf8'))
+// 传奇生物不在公司库，行情快照里没有：报价单独写在这里（Yahoo 日线收盘）
+const snapshot = { 'adr:LEGN': { price: 16.9, date: '2026-12-23' }, ...JSON.parse(readFileSync('src/data/companyMarketSnapshot.json', 'utf8')) }
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const id = key => key.replace(':', '-')
 const link = s => `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a>`
@@ -22,7 +24,7 @@ const unit = s => (s.key.startsWith('hk:') ? '港元' : s.key.startsWith('cn:') 
 const row = s => {
   const price = snapshot[s.key].price, [a, b, c] = priceStudy(s).values
   const room = price > a && price < b ? `往上 ${((b / price - 1) * 100).toFixed(1)}%，往下 ${((1 - a / price) * 100).toFixed(1)}%，${((b - price) / (price - a)).toFixed(2)}:1` : '现价已经高于基准价'
-  return `<tr><td><a href="#${id(s.key)}">${nameOf[s.key]}</a></td><td>${price}${s.key.startsWith('adr:') || s.report === BIG_REPORT ? ` ${unit(s)}` : ''}</td><td>${a}</td><td>${b}</td><td>${c}</td><td>${room}</td><td>${((b + 2 * a) / 3).toFixed(2)}</td></tr>`
+  return `<tr><td><a href="#${id(s.key)}">${nameOf[s.key]}</a></td><td>${price}${s.key.startsWith('adr:') || [BIG_REPORT, EVENT_REPORT].includes(s.report) ? ` ${unit(s)}` : ''}</td><td>${a}</td><td>${b}</td><td>${c}</td><td>${room}</td><td>${((b + 2 * a) / 3).toFixed(2)}</td></tr>`
 }
 const article = s => {
   const v = priceStudy(s).values
@@ -42,18 +44,18 @@ const twin = s => `<article id="${id(s.key)}"><h2>${nameOf[s.key]}</h2><p class=
 ${list(s.model.cases.map((c, i) => `<strong>${['悲观', '基准', '乐观'][i]} ${priceStudy(s).values[i]} 美元</strong>　每份 ADS ${c.driver} 美元 × ${c.multiple} 倍。`))}<p><a href="#top">回到顶部</a></p></article>`
 const TWIN = { 'adr:BABA': 'hk:09988', 'adr:NTES': 'hk:09999' }
 
-function write({ out, rows, title, h1, lead, basis, unitName }) {
+function write({ out, rows, title, h1, lead, basis, unitName, day = '2026 年 12 月 24 日' }) {
   const dates = [...new Set(rows.map(s => snapshot[s.key].date))]
   if (dates.length !== 1) throw new Error(`行情快照日期不一致：${dates.join('、')}`)
   mkdirSync(dirname(`public/${out}`), { recursive: true })
   writeFileSync(`public/${out}`, `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${title}｜2026 年 12 月 24 日</title>
+<title>${title}｜${day}</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:992px;color:#152e38;background:#f5f7f6;font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;padding:28px 20px 64px;overflow-wrap:anywhere}a{color:#006c60;text-underline-offset:4px}h1,h2,h3{line-height:1.35}h1{font-size:clamp(28px,5vw,40px)}h2{font-size:25px;margin:0 0 8px}h3{font-size:18px;margin:20px 0 6px}.lead{font-size:18px}.muted{color:#536971;font-size:14px}ul{padding-left:1.3em;margin:6px 0}li{margin:6px 0}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px;overflow-wrap:normal}th,td{border-bottom:1px solid #ccd8d6;padding:9px 8px;text-align:left;vertical-align:top}article{margin-top:32px;background:#fff;padding:20px;border-radius:10px}
 </style>
 <header id="top"><h1>${h1}</h1>
 <p class="lead">${lead}</p>
-<p>材料截至 2026 年 12 月 24 日，报价取 ${dates[0]} 供应商最后报价。${basis}标明“媒体转述”“推算”的内容，证据强度较低。</p>
+<p>材料截至 ${day}，报价取 ${dates[0]} 供应商最后报价。${basis}标明“媒体转述”“推算”的内容，证据强度较低。</p>
 <p class="muted">情景价是研究假设，对应 2027 年底，没有折现，也没有分配概率。悲观价仍可能跌破。</p></header>
 <h2>价格放在一起看（${unitName}）</h2><div class="scroll"><table><thead><tr><th>公司</th><th>${dates[0]} 报价</th><th>悲观</th><th>基准</th><th>乐观</th><th>往上和往下的空间</th><th>到这个价，往上是往下的两倍</th></tr></thead><tbody>
 ${rows.map(row).join('\n')}
@@ -87,5 +89,10 @@ write({
   out: BIG_REPORT, rows: bigRows, title: '十三家大公司与四家港股最新财报复核', h1: '十三家大公司、四家 A 股龙头的港股，最新财报复核', unitName: '港股为港元，其余为美元',
   lead: '市值 800 亿美元以上、按旧估价显得便宜的大公司，一共十三家。用最新财报重算以后，没有一家够便宜。离得最近的是四家：腾讯要跌到约 327 港元（现在 360.6），美国银行约 42 美元（现在 46.89），优步约 54 美元（现在 61.22），拼多多约 79 美元（现在 89.88）。到了这个价，往上的空间才是往下的两倍。存储芯片、造芯片机器、石油和黄金那几家，市盈率低是因为正赶上价格最高的时候。另外四家是 A 股龙头的港股：紫金矿业港股比 A 股便宜，宁德时代港股比 A 股贵约 24%。',
   basis: '财务数字来自公司公告和监管文件，关键数字回原件抽查过。腾讯和紫金矿业离门槛近，另请人反着查过一遍，两家都因此调低了估价。',
+})
+write({
+  out: EVENT_REPORT, rows: [...eventRows, ...outsideRows], title: '药明康德、传奇生物最新复核', h1: '事情变了，单独重算：药明康德、传奇生物', unitName: 'A 股为元，港股为港元，美股为美元', day: '2026 年 12 月 25 日',
+  lead: '两家都不便宜，先不买。药明康德的订单一年多了三成六，生意很好，但 A 股要跌到约 110 元（现在 155.5）才够便宜；美国的限制名单本该 12 月 18 日前公布，到 12 月 24 日没有查到；港股比 A 股还贵约 9%。传奇生物的股价从高点跌了一半多，但对手的同类药 12 月 22 日刚获批，旧算法的 17 美元不能再用，跌到约 13.5 美元（现在 16.9）才够便宜。',
+  basis: '收入、利润、一次性收益、订单和药品销售回公告原件核对过。名单有没有公布，查了联邦公报、白宫预算办公室网站和公司公告。',
 })
 console.log('ok')

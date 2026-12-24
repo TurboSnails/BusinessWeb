@@ -1,0 +1,27 @@
+// 两个市场情绪页最上面卡片与折叠块的大白话。只把页面已有的数换个说法，不参与计算。
+import type { PlainRow } from '../../components/PlainCard'
+
+export const SHORT_TERM_ACTION = '不用跟着买卖。这是短线情绪，只当参考。'
+
+const money = (x: number): string => (x >= 10000 ? `${(x / 10000).toFixed(2)} 万亿` : `${Math.round(x)} 亿`)
+
+/** 「比上一天多 500 亿」；没有上一天时返回空串 */
+export function amountChange(now: number | null, prev: number | null): string {
+  if (now === null || prev === null) return ''
+  return now === prev ? '和上一天一样多' : `比上一天${now > prev ? '多' : '少'} ${money(Math.abs(now - prev))}`
+}
+
+export const riseFall = (up: number | null, down: number | null): string =>
+  up === null || down === null ? '涨跌家数今天没取到' : `${up} 家涨、${down} 家跌`
+
+export function moodRows({ up, down, zt, dt, amount, change }: {
+  up: number | null; down: number | null; zt: number; dt: number; amount: number | null; change: string
+}): PlainRow[] {
+  return [
+    { id: 'breadth', label: '股票涨跌', word: riseFall(up, down), tone: up === null || down === null ? 'missing' : 'mid' },
+    { id: 'limit', label: '涨停和跌停', word: `${zt} 家涨停、${dt} 家跌停`, tone: 'mid' },
+    { id: 'amount', label: '买卖的钱', word: amount === null ? '今天没取到' : `${money(amount)}${change && `，${change}`}`, tone: amount === null ? 'missing' : 'mid' },
+  ]
+}
+
+export { money }

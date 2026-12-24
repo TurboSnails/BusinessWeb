@@ -1,8 +1,14 @@
+import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import PlainCard from '../../components/PlainCard'
+import { researchHref } from './archive'
 import { gateText, nearCheap, type ReviewedGate, useReviewedGates } from './reviewedGates'
 
 export const reviewPath = (r: ReviewedGate): string => `/research-notes/${r.market}/${encodeURIComponent(r.code)}`
+/** 去看新结论：有公司页的进公司页，没有的打开研究报告 */
+export function ReviewLink({ review: r, children }: { review: ReviewedGate; children: ReactNode }): JSX.Element {
+  return r.report ? <a href={researchHref(r.report, import.meta.env.BASE_URL)} target="_blank" rel="noreferrer">{children}</a> : <Link to={reviewPath(r)}>{children}</Link>
+}
 export const monthDay = (d: string): string => `${Number(d.slice(5, 7))} 月 ${Number(d.slice(8, 10))} 日`
 const percent = (gap: number): string => `${Math.max(1, Math.round(gap * 100))}%`
 
@@ -33,5 +39,5 @@ export function NewerReview({ review: r, after }: { review: ReviewedGate | undef
   if (!r || r.date <= after) return null
   const avoid = /^(回避|等待证据)/.test(r.rating)
   const text = avoid ? '先不碰' : r.gap !== undefined && r.gap <= 0 ? `已经到便宜价（${gateText(r)}）` : `先不买，约 ${gateText(r)}才算便宜`
-  return <small className="ftx-block"><Link to={reviewPath(r)}>{monthDay(r.date)}新结论</Link>：{text}</small>
+  return <small className="ftx-block"><ReviewLink review={r}>{monthDay(r.date)}新结论</ReviewLink>：{text}</small>
 }

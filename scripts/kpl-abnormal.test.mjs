@@ -5,7 +5,7 @@ import {
   missCount, parseChanges, parseKline, predictLhb, reasonCat, replaceRecord, replay, sinaBar, summarizeRadar, tradingDaysBetween, windowDev,
 } from './kpl-abnormal-lib.mjs'
 import {
-  attachToday, mergeReg, parseCninfoReplies, parseSseReg, parseSzseDiscipline, parseSzseInquiry, parseSzseMeasures, regCounts, regKind, regText, szDocLink,
+  attachToday, mergeReg, parseCninfoReplies, parseSseReg, parseSzseDiscipline, parseSzseInquiry, parseSzseMeasures, regCounts, regKind, regText, szDocLink, targetDay, barsFromSnapshots,
 } from './kpl-abnormal-lib.mjs'
 
 // 用收盘价构造序列：r、i 都按相邻收盘价之比（与脚本一致）
@@ -358,4 +358,35 @@ test('监管问询：近 5 / 20 个交易日计数与今日表现', () => {
   assert.equal(t[0].pct, 3.14)
   assert.equal(t[0].dev3, null)
   assert.equal(attachToday([it('2026-11-18', 'inquiry', '000009')], new Map(), undefined)[0].pct, null)
+})
+
+test('排程拖过半夜：当天没收盘而上一个交易日还空着，就补上一个交易日', () => {
+  // 2026-12-24 的真实情形：北京 12-25 01:23 才跑到，产物停在 12-23
+  assert.deepEqual(targetDay({ today: '2026-12-25', minutes: 83, have: '2026-12-23' }), { date: '2026-12-24', catchUp: true })
+  assert.deepEqual(targetDay({ today: '2026-12-25', minutes: 83, have: '2026-12-24' }), { date: '2026-12-25', catchUp: false })
+  assert.deepEqual(targetDay({ today: '2026-12-25', minutes: 1000, have: '2026-12-23' }), { date: '2026-12-25', catchUp: false }) // 收盘后算当天，缺的那天由存档补齐
+  assert.deepEqual(targetDay({ today: '2026-12-26', minutes: 1000, have: '2026-12-24' }), { date: '2026-12-25', catchUp: true }) // 周六补周五
+})
+
+test('漏跑的那天用本站快照拼当日行情：价格只认收盘那份，换手率留空', () => {
+  const pad = ['600', '601', '603', '605'].flatMap((h) => Array.from({ length: 1000 }, (_, i) => `${h}${String(i).padStart(3, '0')}`))
+  const csv = (day, rows) => [`# date=${day} source=sina fields=code,open,high,low,close,prev?`, ...rows, ...pad.map((c) => `${c},10,10.2,9.8,10`)].join('\n')
+  const flow = ['#date\t2026-12-24\tsina-list', 'code\tname\tprice\tpct\tamount\tmain\tindustry', '000012\t南玻A\t2.88\t-1\t5000\t\t', '300398\t飞凯材料\t27.05\t0.895\t5000\t\t', '000020\t深华发A\t8.6\t-1.602\t100\t\t', '301001\tN新股\t30\t50\t800\t\t', '000046\t*ST泛海\t0\t0\t0\t\t', '920121\t北交所\t23.56\t0.341\t90\t\t', ...pad.map((c) => `${c}\t甲\t10\t0\t100\t\t`)].join('\n')
+  const today = csv('2026-12-24', ['000012,2.93,2.94,2.84,2.89', '300398,26.96,27.38,26.45,27.05,26.81', '000020,8.73,8.79,8.52,8.62', '301001,20,31,20,30', '920121,23.44,23.78,23.26,23.56,23.48'])
+  const before = csv('2026-12-23', ['000012,2.95,2.96,2.9,2.92', '300398,27,27.3,26.8,26.9'])
+  const args = { date: '2026-12-24', closes: today, prevDate: '2026-12-23', prevCloses: before, flow }
+  const by = new Map(barsFromSnapshots(args).map((b) => [b.code, b]))
+  assert.equal(by.size, 4004)
+  assert.deepEqual([by.get('000012').close, by.get('000012').prev, by.get('000012').ret], [2.89, 2.92, -1.0274]) // 不用资金快照里收盘前的 2.88
+  assert.deepEqual([by.get('300398').prev, by.get('300398').ret, by.get('300398').amount, by.get('300398').turnover], [26.81, 0.8952, 5e7, null]) // 除权：昨收用文件里那一列
+  assert.equal(by.get('000020').prev, 8.74) // 刚复牌：上一交易日没有收盘，用现价和涨跌幅倒推
+  assert.equal(by.get('301001').ret, null) // 新股不设涨跌幅限制
+  assert.equal(barsFromSnapshots({ ...args, prevDate: '2026-12-22' }), null)
+  assert.equal(barsFromSnapshots({ ...args, flow: null }), null)
+})
+
+test('没有换手率的那天：换手率条件不拿来对比', () => {
+  const actual = new Map([['600000', new Set(['turn', 'devup'])]])
+  const r = compareLhb([{ code: '600000', cat: 'devup' }], actual, new Map(), ['turn'])
+  assert.deepEqual([r.stats.actual, r.stats.hit, r.missed.length], [1, 1, 0])
 })

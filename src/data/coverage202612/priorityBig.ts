@@ -697,11 +697,11 @@ const rows: Row[] = [
   },
 ]
 
-/** A 股龙头的港股：盈利、业务、风险共用 A 股那份结论；倍数、价格、结论按港股自己写 */
-const asHk = (aKey: string, key: string, patch: Pick<Row, 'rating' | 'headline' | 'change' | 'bullBear' | 'check' | 'discipline' | 'pitfalls'> & {
+/** 港股条目：盈利、业务、风险共用 A 股那份结论；倍数、价格、结论按港股自己写 */
+export const asHk = (aShare: HoldingStudy, key: string, patch: Pick<Row, 'rating' | 'headline' | 'change' | 'bullBear' | 'check' | 'discipline' | 'pitfalls'> & {
   relation: string; pe: string; metric?: [string, string]; multiples: [number, number, number]; rationale: string; thesis?: string[]
 }): Row => {
-  const { report: _r, reviewedAt: _d, ...a } = cnBigRows.find(s => s.key === aKey)!
+  const { report: _r, reviewedAt: _d, ...a } = aShare
   const { relation, pe, metric, multiples, rationale, thesis, ...own } = patch
   return {
     ...a, ...own, key, thesis: thesis ?? a.thesis,
@@ -712,10 +712,12 @@ const asHk = (aKey: string, key: string, patch: Pick<Row, 'rating' | 'headline' 
     },
   }
 }
-const SAME = '同一家公司，每股赚的钱一样。盈利假设和 A 股共用，倍数按港股自己的历史价格算，再换成港元'
+export const SAME = '同一家公司，每股赚的钱一样。盈利假设和 A 股共用，倍数按港股自己的历史价格算，再换成港元'
+
+const cn = (code: string) => cnBigRows.find(s => s.key === `cn:${code}`)!
 
 const hkTwins: Row[] = [
-  asHk('cn:601899', 'hk:02899', {
+  asHk(cn('601899'), 'hk:02899', {
     rating: GOOD, relation: `${SAME}。港股 24.90 港元约合 21.30 元，比 A 股便宜约 14%`,
     headline: '和 A 股紫金矿业是同一家公司，港股便宜约 14%。看着只有 8 倍市盈率，但金价和铜价已经跌了，明年每股利润要少两成多。跌到 20.7 港元左右才够便宜，现在差约 17%。',
     pe: '账面 2.69 元，扣非 2.72 元，推算。按 24.90 港元算是 7.9 倍和 7.8 倍',
@@ -727,7 +729,7 @@ const hkTwins: Row[] = [
     discipline: { add: '价格到 20.7 港元附近，而且金价铜价没有再跌，再重算。', trim: '价格接近乐观情景。', invalid: '金铜再跌 15%，或产量连续两季下降。', position: '和 A 股紫金是同一家公司，两边加起来只算一只；也和其他金、铜公司一起涨跌。' },
     pitfalls: ['8 倍市盈率用的是金铜最高价时的利润。', '港股一直比 A 股便宜，今年下跌时差距还拉大了，不能指望它一定补上。', '内地个人经港股通买，分红要扣 20% 的税。'],
   }),
-  asHk('cn:300750', 'hk:03750', {
+  asHk(cn('300750'), 'hk:03750', {
     rating: GOOD, relation: `${SAME}。港股 304 港元约合 260 元，比 A 股贵约 24%`,
     headline: '和 A 股宁德时代是同一家公司，但港股贵了约 24%。想买这家公司，A 股更划算。港股要跌到 226 港元左右才够便宜，现在差约四分之一。',
     pe: '账面 18.95 元，扣非 17.02 元，推算。按 304 港元算是 13.7 倍和 15.3 倍',
@@ -739,7 +741,7 @@ const hkTwins: Row[] = [
     discipline: { add: '价格到 226 港元附近，而且不比 A 股贵，再重算。', trim: '价格接近乐观情景。', invalid: '毛利率跌破 18%，或一季扣非净利低于 150 亿元。', position: '和 A 股宁德是同一家公司，两边加起来只算一只。' },
     pitfalls: ['港股流通的股票少，价格容易比 A 股高，也容易一下子掉回来。', '账上现金里有一大块是还没付给供应商的货款。'],
   }),
-  asHk('cn:603993', 'hk:03993', {
+  asHk(cn('603993'), 'hk:03993', {
     rating: '观察', relation: `${SAME}。港股 11.29 港元约合 9.66 元，比 A 股便宜约 23%`,
     headline: '和 A 股洛阳钼业是同一家公司，港股便宜约 23%，7 倍市盈率。但铜价 9 月底以来跌了约 18%，刚果从 11 月 30 日起又不让钴出口。往下的空间比往上大，先不买。',
     pe: '账面 1.41 元，扣非 1.37 元，推算。按 11.29 港元算是 6.8 倍和 7.0 倍',
@@ -751,7 +753,7 @@ const hkTwins: Row[] = [
     discipline: { add: '价格接近下面的门槛，而且钴恢复出口，再重算。', trim: '价格接近乐观情景。', invalid: '刚果限制铜出口，或一季扣非净利低于 40 亿元。', position: '和 A 股洛钼是同一家公司，也和其他金、铜公司一起涨跌，要合并看。' },
     pitfalls: ['收入两千多亿元，大部分是买进卖出，赚不了多少。', '港股比 A 股便宜是常态，不是现在才便宜。'],
   }),
-  asHk('cn:601600', 'hk:02600', {
+  asHk(cn('601600'), 'hk:02600', {
     rating: '观察', relation: `${SAME}。港股 5.93 港元约合 5.07 元，比 A 股便宜约 34%`,
     headline: '和 A 股中国铝业是同一家公司，港股便宜约 34%，看着不到 5 倍市盈率。但铝价 9 月底以来跌了 21%，照现在的铝价，利润会少一大半。先不买。',
     pe: '账面 1.15 元，扣非 1.13 元，推算。按 5.93 港元算是 4.4 倍和 4.5 倍',

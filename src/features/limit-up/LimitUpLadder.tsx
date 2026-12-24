@@ -1,7 +1,14 @@
 import React, { useState } from 'react'
 import { Copy } from 'lucide-react'
+import PlainFold from '../../components/PlainFold'
 import { EmptyState } from '../../components/ui'
 import { ladderCopyText, type LadderTier } from './ladder'
+
+/** 收起时列前几只的名字，免得要点开才知道是谁 */
+function tierPlain({ boards, stocks }: LadderTier): string {
+  const names = stocks.slice(0, 3).map(s => s.name).join('、')
+  return `${boards > 1 ? `连着涨停 ${boards} 天` : '第一天涨停'}：${names}${stocks.length > 3 ? ' 等' : ''}。`
+}
 
 export default function LimitUpLadder({ tiers, onPickConcept }: { tiers: LadderTier[]; onPickConcept(name: string): void }): JSX.Element {
   const [copied, setCopied] = useState<'ok' | 'fail' | ''>('')
@@ -24,8 +31,7 @@ export default function LimitUpLadder({ tiers, onPickConcept }: { tiers: LadderT
       </div>
       <div className="limitup-ladder__tiers">
         {tiers.map(tier => (
-          <div key={tier.boards} className="limitup-tier">
-            <div className="limitup-tier__label"><strong>{tier.boards}</strong>板<span>{tier.stocks.length} 只</span></div>
+          <PlainFold key={tier.boards} id={`limitup-tier-${tier.boards}`} title={`${tier.boards} 板 · ${tier.stocks.length} 只`} plain={tierPlain(tier)}>
             <ul className="limitup-tier__stocks">
               {tier.stocks.map(s => (
                 <li key={s.code} className="limitup-tier__stock" title={s.description || undefined}>
@@ -37,7 +43,7 @@ export default function LimitUpLadder({ tiers, onPickConcept }: { tiers: LadderT
                 </li>
               ))}
             </ul>
-          </div>
+          </PlainFold>
         ))}
       </div>
     </section>

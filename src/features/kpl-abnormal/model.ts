@@ -70,7 +70,7 @@ export type KplAbnormal = {
   nearUp: NearRow[]
   nearDown: NearRow[]
   severeWatch: SevereRow[]
-  lhb: { available: boolean; rows: LhbRow[]; missed: LhbMissed[]; stats: LhbStats | null; backtest: Backtest | null }
+  lhb: { available: boolean; rows: LhbRow[]; missed: LhbMissed[]; stats: LhbStats | null; backtest: Backtest | null; /** 这一天的行情里没有换手率（漏跑后用快照补的） */ noTurnover?: boolean }
   suspend: Suspend | null
   radar: Radar | null
   regulatory: Regulatory | null
@@ -129,6 +129,7 @@ export function asKplAbnormal(body: unknown): KplAbnormal | null {
       missed: list<LhbMissed>(lhb.missed),
       stats: isObj(lhb.stats) ? (lhb.stats as LhbStats) : null,
       backtest: isObj(lhb.backtest) ? (lhb.backtest as Backtest) : null,
+      noTurnover: lhb.noTurnover === true,
     },
     suspend: sp ? { today: list<SuspendRow>(sp.today), intraday: list<SuspendRow>(sp.intraday), resumed: list<SuspendRow>(sp.resumed) } : null,
     radar: radar ? { ...radar, buckets: Array.isArray(radar.buckets) ? radar.buckets : [], top: isObj(radar.top) ? radar.top : {}, timeline: Array.isArray(radar.timeline) ? radar.timeline : [] } : null,

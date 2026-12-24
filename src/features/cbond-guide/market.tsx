@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import PlainFold from '../../components/PlainFold'
 import TimeSeriesChart from '../ai-token-economics/TimeSeriesChart'
 import type { TsSeries } from '../ai-token-economics/series'
 import type { Market } from './types'
@@ -7,7 +8,7 @@ import '../../styles/ai-token-economics.css'
 const display = (value: number) => value.toLocaleString('zh-CN', { maximumFractionDigits: 1 })
 const percent = (value: number) => `${display(value)}%`
 
-function valuation(pct: number) {
+export function valuation(pct: number) {
   if (pct < 20) return { label: '便宜', tone: 'low' }
   if (pct < 70) return { label: '正常', tone: 'typical' }
   if (pct < 90) return { label: '偏贵', tone: 'high' }
@@ -169,11 +170,15 @@ function MarketReadings({ market: { latest, history } }: { market: Market }) {
 }
 
 export function MarketPosition({ market, loading }: { market: Market | null; loading: boolean }) {
+  const plain = market
+    ? `现在${valuation(market.latest.pctDoubleLow).label}：2018 年以来有 ${percent(market.latest.pctDoubleLow)} 的交易日不比现在贵。`
+    : loading ? '行情还在读取。' : '行情这会儿读不到，换仓安排不受影响。'
   return (
-    <section className="cg-panel cg-market" id="cg-market" aria-labelledby="cg-market-title">
-      <h2 id="cg-market-title">转债市场现在在什么位置</h2>
-      {market ? <MarketReadings market={market} />
-        : <p role="status">{loading ? '正在读取市场行情…' : '市场行情暂时看不到。你可以稍后点「刷新」再看，今天的操作安排照常显示。'}</p>}
-    </section>
+    <PlainFold className="cg-market" id="cg-market" title="转债市场现在在什么位置" plain={plain}>
+      <div className="cg-stack">
+        {market ? <MarketReadings market={market} />
+          : <p role="status">{loading ? '正在读取市场行情…' : '市场行情暂时看不到。你可以稍后点「刷新」再看，今天的操作安排照常显示。'}</p>}
+      </div>
+    </PlainFold>
   )
 }

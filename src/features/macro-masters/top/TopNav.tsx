@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react'
+import { openFold } from '../../../components/PlainFold'
 import { useOverflowFade } from '../../../hooks/useOverflowFade'
 import { masterBySlug } from '../masters'
 import type { TopMaster } from '../top'
@@ -48,6 +49,7 @@ export default function TopNav({ masters }: { masters: readonly TopMaster[] }): 
           <a
             key={id}
             href={`#${id}`}
+            onClick={() => openFold(id)}
             className={`tm-toc__link${active === id ? ' is-active' : ''}`}
             aria-current={active === id ? 'location' : undefined}
           >

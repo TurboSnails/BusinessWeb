@@ -4,6 +4,9 @@
 .mm-page > :is(h1, .gtabs, .page-data-freshness, .plain-card) { margin-bottom: 0; }
 .mm-page > .mm-disclaimer { order: 1; }
 .mm-card { margin: 0; }
+/* 收起的各块紧挨着排，只靠细线分开 */
+.mm-folds { min-width: 0; }
+.mm-fold__actions { display: flex; flex-wrap: wrap; margin-bottom: 10px; }
 .mm-up { color: var(--up-ink); }
 .mm-down { color: var(--down-ink); }
 .mm-empty { color: var(--text-secondary); margin: 8px 0; }

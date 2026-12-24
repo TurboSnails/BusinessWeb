@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
+import PlainFold from '../../components/PlainFold'
 import { TableWrap } from '../../components/ui'
 import { FEES } from './allocation'
 import { beijingDate, beijingTime, covered, type guideState } from './model'
@@ -18,7 +19,7 @@ export function timeLabel(instant: Date) {
 export function TodayAction({ state, hasNotice = false }: { state: ReturnType<typeof guideState>; hasNotice?: boolean }) {
   const { key, schedule } = state
   const notice = hasNotice && <> 有转债发了公告，先<a href="#cg-urgent">看公告提醒</a>。</>
-  if (!schedule) return <p className="cg-decision">交易日历待确认。先保留现有仓位，等交易日确认后再核对下期安排。{notice}</p>
+  if (!schedule) return <span>交易日历待确认。先保留现有仓位，等交易日确认后再核对下期安排。{notice}</span>
   const r = dateLabel(schedule.rankDate)
   const e = dateLabel(schedule.execDate)
   const messages = {
@@ -32,7 +33,7 @@ export function TodayAction({ state, hasNotice = false }: { state: ReturnType<ty
     'holding': `这个月不用换仓。下次 ${r} 收盘后出名单，${e} 15:00 前换仓。`,
     'unconfirmed': '交易日历待确认。',
   }
-  return <p className="cg-decision" data-state={key}>{messages[key]}{notice}</p>
+  return <span data-state={key}>{messages[key]}{notice}</span>
 }
 
 const alertNames = { redeem: '已公告强赎', maturity: '到期赎回', credit: '信用风险', delist: '退市风险' }
@@ -103,11 +104,24 @@ function CopyCode({ code }: { code: string }) {
   )
 }
 
-export function Checklist({ title, rows }: { title: string; rows: ChecklistRow[] }) {
+/** limit：先露出几只，其余点开看（名单名次不变） */
+export function Checklist({ title, rows, limit = rows.length }: { title: string; rows: ChecklistRow[]; limit?: number }) {
   if (!rows.length) return null
+  const rest = rows.slice(limit)
   return (
     <section className="cg-list">
       <h3>{title} <small>{rows.length} 只</small></h3>
+      {limit > 0 && <ChecklistItems rows={rows.slice(0, limit)} />}
+      {rest.length > 0 && <details className="cg-details">
+        <summary>{limit > 0 ? `还有 ${rest.length} 只，点开看` : `${rest.length} 只都在这里，点开看`}</summary>
+        <ChecklistItems rows={rest} />
+      </details>}
+    </section>
+  )
+}
+
+function ChecklistItems({ rows }: { rows: ChecklistRow[] }) {
+  return (
       <ul>
         {rows.map(row => (
           <li key={row.code}>
@@ -125,22 +139,20 @@ export function Checklist({ title, rows }: { title: string; rows: ChecklistRow[]
           </li>
         ))}
       </ul>
-    </section>
   )
 }
 
-export function BeginnerNotes({ initial }: { initial: boolean }) {
+export function BeginnerNotes() {
   return (
-    <details className="cg-details" open={initial}>
-      <summary>第一次买之前</summary>
-      <ul>
+    <PlainFold id="cg-beginner" title="第一次买之前" plain="先看券商让不让买：一般要有 10 万元、做股票满 2 年。">
+      <ul className="cg-notes">
         <li>先确认券商权限。个人投资者一般需在开通前 20 个交易日日均资产至少 10 万元，并参与证券交易满 2 年，以券商核验为准。<a href="https://www.sse.com.cn/lawandrules/sselawsrules2025/bond/convertible/trading/c/c_20250606_10782994.shtml">上交所通知</a>、<a href="https://docs.static.szse.cn/www/lawrules/rule/memberty/W020250327575720498353.pdf">深交所通知</a>。</li>
         <li>在券商 App 搜代码。1 手是 10 张，转债面值通常为 100 元/张，页面报价按每张，金额等于价格乘张数。</li>
         <li>先卖后买，用限价单。部分成交就按成交回报更新张数和可用现金；遇到停牌、未成交或超时，先核对订单和公告。</li>
         <li>强赎是发行人提前按公告价格赎回剩余转债。过了交易和转股期限，持有人可能只能按赎回价兑付，低于当时的市价。</li>
         <li>分散到 20 只可降低单只信用风险。只用亏得起的专项资金，别借钱。</li>
       </ul>
-    </details>
+    </PlainFold>
   )
 }
 
@@ -149,16 +161,17 @@ const FORWARD = '/invest/strategy-lab#lab-cbond-double-low-forward'
 
 export function ResearchNotes({ summary, backtest, chart }: { summary: Forward['summary']; backtest: Backtest | null; chart?: ReactNode }) {
   return (
-    <section className="cg-panel" id="cg-record" aria-labelledby="cg-record-title">
+    <PlainFold id="cg-record" title="过去 9 年的成绩" plain="回测每年约 12.40%，中途最多跌过 22.53%；还在观察中。">
+    <div className="cg-stack">
       <p className="cg-eyebrow">这套方法靠谱吗</p>
-      <h2 id="cg-record-title">过去 9 年的成绩</h2>
       <p>2018 年 1 月到 2026 年 11 月，这段回测的总收益折合每年 <strong>12.40%</strong>，各年有涨有跌；从高点到低点最多跌了 <strong>22.53%</strong>（2022 年 2 月到 2024 年 6 月）。同期中证转债指数折合每年 4.78%，最多跌 21.85%。全期最深跌幅和指数接近，部分是因为指数 2026 年自己也跌得深；只看到 2025 年底，指数最深只跌了 16.99%。2026 年 12 月从头重测，入选资格改用当时已公告的日期，每年是 12.22%；分两三天换完，实际大约 11%。</p>
       {chart}
       <p>研究的结论是「部分成立」：多数年份赚得比指数多，但 2020 年秋到 2021 年初那段双低一度跌了约 21%，指数跌得很少；单看回测前半段，两边各自的最大跌幅差了约 8.4 个百分点，超过了事先定的 6 个。所以从 2026 年 11 月底开始，用新行情记一本模拟账（不是真下单），预计 2029 年 12 月第一次检验，结果不确定就再记两年；漏记太多时只公布记录、不下结论。</p>
       {summary && <p>模拟账{summary.from ? `从 ${dateLabel(summary.from)}收盘算起` : ''}记到 {dateLabel(summary.through)}{summary.days ? `，已走过 ${summary.days} 个交易日` : ''}：双低 {pct(summary.strategy.total)}，中证转债 {pct(summary.hold.total)}。{(summary.months ?? 0) < 12 ? '时间还太短，说明不了什么。' : ''}</p>}
       {backtest && <details className="cg-details"><summary>小资金照着做，能拿到多少</summary><BacktestResults data={backtest} /></details>}
       <p><Link to={RESEARCH}>查看完整研究</Link> · <Link to={FORWARD}>看每月名单和模拟账</Link></p>
-    </section>
+    </div>
+    </PlainFold>
   )
 }
 

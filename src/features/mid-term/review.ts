@@ -1,6 +1,7 @@
 import type { MidTermTheme, ThemeCompany } from '../../data/midTermThemes'
 import { COMPANIES } from '../ai-token-economics/investView'
 import { ratingGroup } from '../research/rating'
+import { findReviewed, type ReviewedGate } from '../research/reviewedGates'
 import quotes from './quotes-2026-12-18.json'
 
 export const REVIEW_DAY = '2026-12-18'
@@ -189,4 +190,24 @@ export function reviewLabel({ model, fragile }: Review) {
   if (fragile && model.ratio !== null) return '接近悲观价，比例失真'
   if (model.ratio === null) return model.state
   return model.ratio.toFixed(2) + '∶1 · ' + model.state
+}
+
+type Latest = Record<string, { day: string; value: number }>
+
+/** 本次复核之后又重算过的（公司库，或单独重算的），以新结论为准。单独重算的没有自带报价，用本题材每天更新的 */
+export const newerReview = (gates: readonly ReviewedGate[] | null, c: ThemeCompany, latest?: Latest): ReviewedGate | undefined => {
+  const found = findReviewed(gates, c.code)
+  if (!found || found.date <= REVIEW_DAY) return undefined
+  const now = latest?.[found.code]
+  return found.gap === undefined && now ? { ...found, gap: 1 - found.gate / now.value } : found
+}
+
+/** 现在算不算到便宜价：有新结论看新结论；没有才拿本题材的旧模型，配每天自动更新的报价重算 */
+export function reachedNow(item: Review, newer?: ReviewedGate, latest?: Latest): boolean {
+  if (newer) return newer.gap !== undefined && newer.gap <= 0 && !/^(回避|等待证据)/.test(newer.rating)
+  const { primary, model } = item
+  const now = primary && latest?.[primary.code]
+  if (!primary || !model || !now || now.day <= primary.date) return item.reached
+  const next = reprice(now.value, primary.currency, [primary.currency, model.bear, model.base, model.bull])
+  return !!next && next.downside < -0.05 && next.ratio !== null && next.ratio >= 2
 }

@@ -1,5 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
+import PlainCard from '../components/PlainCard'
+import PlainFold, { openFold } from '../components/PlainFold'
 import { z } from 'zod'
 import { Callout, LoadError, Page, PageDataFreshness, plainLoadReason } from '../components/ui'
 import { companyDatasetMeta, loadCompanyListResult } from '../data/companies'
@@ -16,6 +18,7 @@ import MasterSwitcher from '../features/master-holdings/MasterSwitcher'
 import MasterCards, { CHECK_FAILED_HINT, FRESHNESS_LABEL, GroupDates, MasterHeader, fmtShares, todayLocal } from '../features/master-holdings/MasterCards'
 import PicksTable from '../features/master-holdings/PicksTable'
 import { buildPicks } from '../features/master-holdings/picks'
+import { crossPlain, holdingsCard, mastersPlain, picksPlain, type PriceState } from '../features/master-holdings/plain'
 import type { MasterEntry, MasterHoldingsPayload } from '../features/master-holdings/types'
 import { loadDataset } from '../utils/dataJson'
 import type { DatasetMeta } from '../utils/datasetEnvelope'
@@ -97,7 +100,7 @@ function ExampleLine({ data }: { data: MasterHoldingsPayload }): JSX.Element | n
 }
 
 /** 页首日期：同一报告期时一句话说清；混合季度只写最新一期与落后的人，各一次 */
-function HeadDates({ data, meta, today }: { data: MasterHoldingsPayload; meta: DatasetMeta; today: string }): JSX.Element {
+function HeadDates({ data, today }: { data: MasterHoldingsPayload; today: string }): JSX.Element {
   const filed = data.masters.filter(m => m.status !== 'no-filing' && m.period)
   const missing = data.masters.filter(m => m.status === 'no-filing' || !m.period)
   const rows = filed.map(m => ({ m, f: freshnessOf(m, data.checkedAt, today) }))
@@ -108,8 +111,6 @@ function HeadDates({ data, meta, today }: { data: MasterHoldingsPayload; meta: D
   const behind = rows.filter(r => r.m.period !== latest)
   const notLatestLevel = atLatest.filter(r => r.f.level !== 'latest')
   const filedDates = [...new Set(filed.map(m => m.filedAt).filter((d): d is string => !!d))].sort()
-  const failed = data.masters.filter(m => m.checkStatus === 'failed' || m.status === 'error')
-  const partialOnly = !failed.length && meta.status === 'partial'
   const nextPeriod = latestOf(filed.map(m => m.nextPeriod))
   const nextDeadline = latestOf(filed.map(m => m.nextDeadline))
 
@@ -129,8 +130,17 @@ function HeadDates({ data, meta, today }: { data: MasterHoldingsPayload; meta: D
         申报日 {filedDates.length > 1 ? `${filedDates[0]} 至 ${filedDates[filedDates.length - 1]}` : filedDates[0] ?? '—'} · 核验 {data.checkedAt.slice(0, 10)}
       </p>
       <p className="mh-head__next">下一期：报告期末 {nextPeriod ?? '—'}，申报截止 {nextDeadline ?? '—'}（遇周末或联邦假日顺延）</p>
+    </>
+  )
+}
+
+/** 核验异常不收起来，一打开就能看到 */
+function HeadWarnings({ data, meta }: { data: MasterHoldingsPayload; meta: DatasetMeta }): JSX.Element {
+  const failed = data.masters.filter(m => m.checkStatus === 'failed' || m.status === 'error')
+  return (
+    <>
       {failed.length > 0 && <p className="mh-warn" role="note">{CHECK_FAILED_HINT}：{failed.map(m => m.name).join('、')}</p>}
-      {partialOnly && <p className="mh-warn" role="note">部分机构本次{CHECK_FAILED_HINT}</p>}
+      {!failed.length && meta.status === 'partial' && <p className="mh-warn" role="note">部分机构本次{CHECK_FAILED_HINT}</p>}
     </>
   )
 }
@@ -231,6 +241,11 @@ function Overview({ data, meta, today, hrefFor }: { data: MasterHoldingsPayload;
   )
   const marketsReady = companies.state === 'ok' && !companies.partial && sp500Set != null
 
+  const priceState: PriceState = companies.state !== 'ok' ? companies.state : companies.partial ? 'partial' : 'ok'
+  const periods = data.masters.filter(m => m.status !== 'no-filing' && m.period)
+  const latest = periods.map(m => m.period as string).sort().at(-1)
+  const behind = periods.filter(m => m.period !== latest || freshnessOf(m, data.checkedAt, today).level !== 'latest').length
+  const card = holdingsCard(data.masters, picks, priceState, behind)
   const dataDateText = companies.state === 'ok' && companies.dataDates.length ? companies.dataDates.join('、') : null
   const priceNote = companies.state === 'ok'
     ? `站内评级与门槛价随公司库实时对接（公司库数据日期 ${dataDateText ?? '未标注'}；每行现价下方标出各自的行情日），和持仓真实日不是同一天。`
@@ -244,23 +259,28 @@ function Overview({ data, meta, today, hrefFor }: { data: MasterHoldingsPayload;
     <>
       <header className="page-head mh-head">
         <h1>大师持仓 · 13F 季度快照</h1>
-        <HeadDates data={data} meta={meta} today={today} />
-        <Callout tone="warn" className="mh-head__note">{MASTER_HOLDINGS_NOTE}</Callout>
-        <ExampleLine data={data} />
       </header>
+      <PlainCard testId="mh-plain" title={card.title} rows={card.rows}
+        action="不用照着买。想研究哪家公司，点开下面第一块看价格。" />
+      <HeadWarnings data={data} meta={meta} />
 
       <PageDataFreshness
         checkedAt={data.checkedAt}
         note={dataDateText ? `公司库数据日期 ${dataDateText}` : undefined}
       />
       <nav className="mh-nav" aria-label="页内目录">
-        <a href="#mh-picks">① 优中选优</a>
-        <a href="#mh-cross">② 跨大师汇总</a>
-        <a href="#mh-masters">③ 每人持仓</a>
+        {[['mh-about', '日期和说明'], ['mh-picks', '① 优中选优'], ['mh-cross', '② 跨大师汇总'], ['mh-masters', '③ 每人持仓']].map(([id, label]) => (
+          <a key={id} href={`#${id}`} onClick={() => openFold(id)}>{label}</a>
+        ))}
       </nav>
 
-      <section className="mh-section" aria-labelledby="mh-picks">
-        <h2 id="mh-picks">① 优中选优（价值组）</h2>
+      <PlainFold id="mh-about" title="日期和要注意的" plain="大师每三个月才公开一次持仓，公开时已经晚了一个多月。">
+        <HeadDates data={data} today={today} />
+        <Callout tone="warn" className="mh-head__note">{MASTER_HOLDINGS_NOTE}</Callout>
+        <ExampleLine data={data} />
+      </PlainFold>
+
+      <PlainFold id="mh-picks" title="① 优中选优（价值组）" plain={picksPlain(picks, priceState)}>
         <GroupDates masters={valueMasters} checkedAt={data.checkedAt} today={today} />
         <p className="mh-lead">{priceNote}</p>
         <PicksTable
@@ -270,18 +290,16 @@ function Overview({ data, meta, today, hrefFor }: { data: MasterHoldingsPayload;
           marketsReady={marketsReady}
         />
         {candidates.message && <p className="mh-lead" role="status">{candidates.message}</p>}
-      </section>
+      </PlainFold>
 
-      <section className="mh-section" aria-labelledby="mh-cross">
-        <h2 id="mh-cross">② 跨大师汇总</h2>
+      <PlainFold id="mh-cross" title="② 跨大师汇总" plain={crossPlain(data.masters)}>
         <CrossSummary masters={data.masters} checkedAt={data.checkedAt} today={today} />
-      </section>
+      </PlainFold>
 
-      <section className="mh-section" aria-labelledby="mh-masters">
-        <h2 id="mh-masters">③ 每人持仓</h2>
+      <PlainFold id="mh-masters" title="③ 每人持仓" plain={mastersPlain(data.masters)}>
         <p className="mh-lead">各人申报日不同，每张卡片写的是各自那一期的日期。点开一位，看这位这一季在做什么、仓位地图与全部持仓。条形颜色表示本季动作：★新进、▲加仓、▼减仓、=持平，灰色为其余合并。</p>
         <MasterCards masters={data.masters} checkedAt={data.checkedAt} today={today} hrefFor={hrefFor} footer={<Deceased data={data} />} />
-      </section>
+      </PlainFold>
     </>
   )
 }

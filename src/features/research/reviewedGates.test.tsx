@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
+import { OUTSIDE_REVIEWS } from './outsideReviews'
 import { findReviewed, nearCheap, parseReviewedGates, refKeysOf } from './reviewedGates'
 import { NearCheapCard, NewerReview } from './ReviewNotes'
 
@@ -44,6 +45,11 @@ describe('重看过的公司离便宜价还有多远', () => {
     expect(show({ ...zijin, rating: '回避' })).toContain('先不碰')
     expect(show(zijin, '2026-12-24')).toBe('')
     expect(show(undefined)).toBe('')
+  })
+
+  it('不在公司库的新结论：链接指到研究报告，不指到不存在的公司页', () => {
+    render(<MemoryRouter><NewerReview review={OUTSIDE_REVIEWS[0]} after="2026-12-18" /></MemoryRouter>)
+    expect(screen.getByRole('link', { name: '12 月 25 日新结论' }).getAttribute('href')).toContain('/research/event-refresh-2026-12-25/index.html#adr-LEGN')
   })
 
   it('卡片：没有到价时说最近的是谁，点名字进公司页', async () => {

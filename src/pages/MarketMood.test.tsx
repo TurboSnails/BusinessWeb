@@ -174,3 +174,40 @@ describe('融资余额长期范围', () => {
     expect(asMarginHistory('<html>')).toBeNull()
   })
 })
+
+describe('开盘啦页的大白话结论', () => {
+  it('有数据：先说冷热和要做什么，各块默认收起', async () => {
+    stub(moodFixture())
+    renderPage()
+    const card = await screen.findByTestId('kpl-plain')
+    expect(card.querySelector('h3')!.textContent).toMatch(/^短线情绪(偏热|偏冷|不冷不热)$/)
+    expect(card.textContent).toContain('不用跟着买卖。这是短线情绪，只当参考。')
+    expect(card.textContent).toContain('沪深两市比上一天多 400 亿')
+    expect(screen.getByText('2 只股票当天冲高后大跌回落。')).toBeTruthy()
+    expect(document.querySelectorAll('details.pf-fold[open]')).toHaveLength(0)
+  })
+
+  it('没有热度分：明说算不出来', async () => {
+    const f = moodFixture()
+    ;(f.latest as { composite: number | null }).composite = null
+    stub(f)
+    renderPage()
+    expect((await screen.findByTestId('kpl-plain')).textContent).toContain('短线情绪今天算不出来')
+    expect(screen.getByText('热度分今天算不出来。')).toBeTruthy()
+  })
+
+  it('读取失败：不出结论', async () => {
+    stub({}, false)
+    renderPage()
+    expect(screen.queryByTestId('kpl-plain')).toBeNull()
+    expect(await screen.findByRole('button', { name: '重试' })).toBeTruthy()
+    expect(screen.queryByTestId('kpl-plain')).toBeNull()
+  })
+
+  it('?view=today 时量能这一块直接打开', async () => {
+    stub(moodFixture())
+    renderPage('/?view=today')
+    await screen.findByTestId('kpl-plain')
+    expect(document.querySelector<HTMLDetailsElement>('#mm-volume > details')!.open).toBe(true)
+  })
+})

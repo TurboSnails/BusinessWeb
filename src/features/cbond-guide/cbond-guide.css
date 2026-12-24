@@ -24,17 +24,20 @@
   outline: 2px solid var(--accent-ink);
   outline-offset: 2px;
 }
-.cg-today, .cg-panel, .cg-alerts, .cg-page > .cg-details {
+.cg-today, .cg-panel, .cg-alerts {
   max-width: none;
   margin: 0 0 16px;
 }
-.cg-today, .cg-panel {
+.cg-panel {
   border: 1px solid var(--border-subtle);
   background: var(--bg-card);
   padding: clamp(14px, 3vw, 26px);
   border-radius: 10px;
 }
-.cg-today { border-top: 3px solid var(--accent); }
+.cg-today .plain-card { margin: 8px 0 0; }
+.cg-today .plain-card__do { margin: 6px 0 12px; }
+.cg-stack > * + * { margin-top: 10px; }
+.cg-notes { margin: 0; padding-left: 1.2em; line-height: 1.8; }
 .cg-heading, .cg-controls, .cg-inputs {
   display: flex;
   flex-wrap: wrap;
@@ -113,24 +116,12 @@
   --cg-strategy: #2F7A4D;
   --cg-index: #D9A441;
 }
-.cg-intro, .cg-closing { max-width: none; margin: 0 0 16px; }
-.cg-intro {
-  padding: clamp(18px, 4vw, 34px);
-  border-radius: 14px;
-  border: 1px solid var(--border-subtle);
-  background:
-    radial-gradient(circle at 100% 0%, var(--accent-warm-soft), transparent 55%),
-    linear-gradient(180deg, var(--bg-card), var(--bg-primary));
-}
-.cg-intro > * + * { margin-top: 12px; }
-.cg-intro h2 { font: 700 clamp(1.35rem, 3.4vw, 1.9rem)/1.35 var(--font-serif); }
 .cg-eyebrow {
   color: var(--warm-ink);
   font-size: .82rem;
   letter-spacing: .08em;
   font-weight: 650;
 }
-.cg-panel > .cg-eyebrow + h2 { margin-top: 2px; }
 .cg-lead { font-size: 1.04rem; line-height: 1.85; max-width: 46rem; }
 .cg-steps, .cg-rules, .cg-cards { list-style: none; margin: 0; padding: 0; }
 .cg-month-progress { margin: 12px 0; }
@@ -275,14 +266,7 @@
 .cg-bar--strategy { fill: var(--cg-strategy); }
 .cg-bar--index { fill: var(--cg-index); stroke: var(--warm-ink); stroke-width: .75; }
 
-.cg-closing {
-  padding: clamp(16px, 3vw, 26px);
-  border-radius: 14px;
-  background: color-mix(in srgb, var(--accent-warm) 9%, var(--bg-card));
-  border: 1px solid var(--border-subtle);
-}
-.cg-closing h2 { font-family: var(--font-serif); }
-.cg-closing p { margin-top: 8px; line-height: 1.9; }
+.cg-closing { line-height: 1.9; }
 
 @media (max-width: 640px) {
   .cg-duo { grid-template-columns: 1fr; }

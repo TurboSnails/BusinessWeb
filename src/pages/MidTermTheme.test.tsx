@@ -24,8 +24,10 @@ describe('中线题材', () => {
     renderTheme('ai')
     expect(screen.getByRole('heading', { level: 1, name: 'AI 主题' })).toBeTruthy()
     const headings = screen.getAllByRole('heading', { level: 2 }).map(h => h.textContent)
-    expect(headings.slice(0, 3)).toEqual([briefs.ai.focus, '跟踪指标', '失效条件'])
-    expect(headings.indexOf('相关公司')).toBeGreaterThan(headings.indexOf('催化剂时间表'))
+    expect(headings).toEqual(['相关公司', '接下来的大事', '盯哪些数字，什么算看错', '产业链每一层怎么看', '本周相关新闻', '想看得更细'])
+    const plain = within(screen.getByTestId('mt-plain'))
+    for (const text of [briefs.ai.focus, briefs.ai.watch, briefs.ai.risk]) expect(plain.getByText(text)).toBeTruthy()
+    expect(screen.getByText('看好：芯片设计 / IP、代工 / 设备 / EDA。不看好：新兴算力云、模型公司。')).toBeTruthy()
     const layers = screen.getByRole('region', { name: 'AI 主题分层观点' })
     expect(within(layers).getAllByRole('row')).toHaveLength(LAYERS.length + 1)
     const calendar = screen.getByRole('region', { name: 'AI 主题催化剂时间表' })
@@ -34,6 +36,26 @@ describe('中线题材', () => {
       expect(within(screen.getByRole('region', { name: 'AI 主题相关公司' })).getByText(c.name)).toBeTruthy()
     }
     expect(screen.getByRole('link', { name: /分层观点与公司评级/ }).getAttribute('href')).toBe('/invest/ai-token-economics?tab=invest')
+  })
+
+  it('便宜不便宜以公司库的新结论为准；没读到新结论之前不下判断', async () => {
+    const q = (price: number) => ({ price, priceDate: '2026-12-23', currency: 'USD' })
+    const items: Record<string, unknown> = {
+      'us:MSFT': { n: '微软', r: '条件关注', w: { d: '2026-12-22', g: 424 }, q: q(460.21) },
+      'us:LRCX': { n: '泛林', r: '观察', w: { d: '2026-12-24', g: 131.67 }, q: q(181.28) },
+      'adr:TSM': { n: '台积电', r: '观察', w: { d: '2026-12-22', g: 309.53 }, q: q(349.85) },
+    }
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => String(url).includes('company-refs') ? new Response(JSON.stringify({ items })) : new Response('', { status: 404 })))
+    try {
+      renderTheme('ai')
+      const card = screen.getByTestId('mt-plain')
+      expect(card.textContent).toContain('先看清楚再动')
+      expect(await within(card).findByText('8 个里，没有一个到便宜价')).toBeTruthy()
+      expect(screen.getAllByText(/约 424 美元才算便宜/)).toHaveLength(1)
+      expect(screen.getAllByText(/本题材旧算法/)).toHaveLength(3)
+    } finally {
+      vi.unstubAllGlobals()
+    }
   })
 
   it('相关公司按评级分组上色：持有在「持有逻辑跟踪」、回避单列，开头的计数与卡片数一致', () => {
