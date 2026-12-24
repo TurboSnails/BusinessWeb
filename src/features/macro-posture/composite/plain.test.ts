@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { MonthEnd } from '../../invest-desk/decisionMonthEnd'
 import { compositeFixture } from './fixture'
-import { plainPosture, plainRows } from './plain'
+import { backtestPlain, candidatesPlain, pillarsPlain, plainPosture, plainRows, tacticalPlain } from './plain'
 
 const change: MonthEnd = { status: 'change', direction: 'down', from: 'lean-offense', to: 'neutral', asOf: '2026-12-23', remaining: 5, condition: '', likely: true }
 
@@ -29,5 +29,23 @@ describe('plainRows', () => {
     ])
     file.current.tactical.below = null
     expect(plainRows(file).at(-1)?.word).toBe('暂时没有数据')
+  })
+})
+
+describe('收起各块的一句大白话', () => {
+  it('数四个方面的好坏；走势和紧急规则分开说', () => {
+    expect(pillarsPlain([{ score: 0.4 }, { score: 0.33 }, { score: 0 }, { score: 0 }])).toBe('看四个方面：2 个还不错，2 个一般。')
+    expect(pillarsPlain([{ score: 0.4 }, { score: -0.5 }, { score: null }, { score: 0 }])).toBe('看四个方面：1 个还不错，1 个在变差，1 个一般，1 个没有数据。')
+    const { tactical, breakers } = compositeFixture().current
+    const off = breakers.map(b => ({ ...b, active: false }))
+    expect(tacticalPlain({ tactical: { ...tactical, below: false, mtd: undefined }, breakers: off })).toBe('标普走势没叫减仓；没有紧急情况。')
+    expect(tacticalPlain({ tactical: { ...tactical, below: true }, breakers: off.map((b, i) => ({ ...b, active: i === 0 })) })).toBe('标普比过去十个月的平均还低，这个月已经降了一档；有 1 条紧急规则生效。')
+  })
+
+  it('回测和候选指标：数字来自数据，缺数据不编', () => {
+    expect(backtestPlain({ cagr: 0.099, maxDd: -0.224 }, { cagr: 0.11, maxDd: -0.489 })).toBe('过去每年比一直拿着少赚约 1.1 个百分点，最惨时跌得少很多。')
+    expect(backtestPlain(undefined, undefined)).toBe('过去照这个做法，结果怎么样。')
+    expect(candidatesPlain({ candidates: [{ verdict: 'adopt' }, { verdict: 'reject' }] })).toBe('试过 2 个新指标，用上了 1 个。')
+    expect(candidatesPlain({ candidates: [{ verdict: 'reject' }] })).toBe('试过 1 个新指标，一个都没用上。')
   })
 })

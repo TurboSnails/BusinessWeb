@@ -2,6 +2,7 @@
 // 认可分开两本账后加的。清单是固定的，长线和波段合计按 ownerPortfolio / ownerTheses 现算。
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
+import PlainFold from '../../../components/PlainFold'
 import { OWNER_LINES } from '../ownerPortfolio'
 import { COOLING_RULE, NO_PRICE_STOP, PREMIUM_RULE, SINGLE_CAP, THEME_CAP, TOO_EXPENSIVE, WRONG_EXIT } from '../../plan/decisionLines'
 import { bookTotals } from '../ownerTheses'
@@ -43,9 +44,8 @@ export function OwnerBuyChecklist(): JSX.Element {
   const [remaining, setRemaining] = useState(false)
   const left = ITEMS.length - done.length
   return (
-    <section className="ip-buy-checklist" aria-labelledby="ip-buy-checklist-title" data-testid="ip-buy-checklist">
+    <PlainFold id="ip-buy-checklist" title="加仓前检查清单" plain={`个股加仓前先过 ${ITEMS.length} 条，有一条过不了就先不加。`} className="ip-buy-checklist" testId="ip-buy-checklist">
       <div className="rules-head">
-        <h2 id="ip-buy-checklist-title" className="ip-h2">加仓前检查清单</h2>
         <div className="rules-tools">
           <span role="status">已核对 {done.length} / {ITEMS.length}</span>
           <progress aria-label="检查进度" value={done.length} max={ITEMS.length} />
@@ -70,6 +70,6 @@ export function OwnerBuyChecklist(): JSX.Element {
         })}
       </ol>
       {left === 0 && <p className="rules-complete">{ITEMS.length} 项已核对。清单只记录检查进度，不生成交易指令。</p>}
-    </section>
+    </PlainFold>
   )
 }

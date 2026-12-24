@@ -1,6 +1,8 @@
 import React from 'react'
+import PlainFold from '../../../components/PlainFold'
 import { Badge } from '../../../components/ui'
 import { formatPricePoint } from './labels'
+import { tacticalPlain } from './plain'
 import type { Current } from './types'
 
 function MtdFormula({ mtd }: { mtd: NonNullable<Current['tactical']['mtd']> }): JSX.Element | null {
@@ -28,8 +30,7 @@ export default function TacticalBreakers({ current }: { current: Current }): JSX
   const active = current.breakers.filter(b => b.active)
   const mtd = current.tactical?.mtd
   return (
-    <section className="mp-tactical" id="mp-tactical" aria-labelledby="mp-tactical-title">
-      <h2 id="mp-tactical-title">战术修正与熔断</h2>
+    <PlainFold className="mp-tactical" id="mp-tactical" title="战术修正与熔断" plain={tacticalPlain(current)}>
       <div className="mp-tactical__grid">
         <article className="mp-tactical__card" data-tone={current.tactical.below ? 'risk' :
           mtd?.below ? 'watch' : current.tactical.below == null ? 'unknown' : 'good'}>
@@ -75,6 +76,6 @@ export default function TacticalBreakers({ current }: { current: Current }): JSX
           </details>
         </article>
       </div>
-    </section>
+    </PlainFold>
   )
 }

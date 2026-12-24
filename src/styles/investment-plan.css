@@ -868,9 +868,6 @@
 .investment-plan .ip-books-stale { margin-top: 4px; color: var(--accent); }
 .investment-plan .ip-book-tag { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 0.8rem; white-space: nowrap; background: var(--bg-secondary); }
 .investment-plan .ip-book-tag.is-swing { background: var(--accent-soft); color: var(--accent); font-weight: 650; }
-/* 加仓前检查清单（我的策略页） */
-.investment-plan.ip-rules-page .ip-rules-todo + .ip-buy-checklist,
-.investment-plan.ip-rules-page .ip-buy-checklist + .ip-owner-rules { margin-top: 28px; }
 /* 持仓表、估值表的公司名链到站内公司页 */
 .investment-plan a.ip-holding-link { color: inherit; text-decoration: none; }
 .investment-plan a.ip-holding-link .ip-code { color: var(--accent); }

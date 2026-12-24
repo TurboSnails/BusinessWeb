@@ -1,9 +1,11 @@
 import { useEffect } from 'react'
 import { useLocation, useNavigationType } from 'react-router-dom'
+import { openAround, openFold } from './PlainFold'
 import { savedScroll } from './ScrollManager'
 
 /**
  * 异步内容渲染后补一次 hash 定位（原生定位时常目标尚未挂载）。
+ * 目标在收起的 <details> 里时先打开，否则滚不过去。
  * 不拦截同页锚点点击：hash 变化时再滚，已有的 scroll-margin-top / 返回键行为照旧。
  * 返回 / 前进 / 刷新（POP）时若 ScrollManager 记有该条目的位置，以恢复位置为准，不再跳到锚点。
  */
@@ -27,6 +29,8 @@ export default function ScrollToHash(): null {
     const scroll = (): boolean => {
       const el = document.getElementById(id)
       if (!el) return false
+      openFold(id)
+      openAround(el)
       el.scrollIntoView()
       done = true
       return true

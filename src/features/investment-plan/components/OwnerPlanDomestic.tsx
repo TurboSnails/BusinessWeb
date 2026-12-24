@@ -1,5 +1,6 @@
 // /invest/my-rules「只在境内买」：填多少钱，就把上面的方案换算成一笔一笔的金额。独立一块，不写回方案、规则信号或持仓。
 import React, { useEffect, useState } from 'react'
+import PlainFold from '../../../components/PlainFold'
 import { TableWrap } from '../../../components/ui'
 import { loadDataJson } from '../../../utils/dataJson'
 import { BROAD_ETFS, CAPITAL_WAN, CBOND_COUNT, CBOND_LOT, DOMESTIC_CAPITAL, DOMESTIC_TIERS, PREMIUM_LINE, SP500_FUNDS, domesticAmounts, parseCapital, spPick, spPremiums, wan, type PremiumReading } from '../ownerPlanDomestic'
@@ -14,6 +15,14 @@ const readSaved = (): string => {
     const saved = localStorage.getItem(CAPITAL_KEY) ?? ''
     return parseCapital(saved) ? saved : String(DOMESTIC_CAPITAL / 10_000)
   } catch { return String(DOMESTIC_CAPITAL / 10_000) }
+}
+
+export function domesticPlain(premiums: PremiumReading[] | undefined): string {
+  if (!premiums) return '正在看标普 500 基金现在贵不贵。'
+  const pick = spPick(premiums)
+  if (!pick) return '没读到标普 500 基金的价格，买之前先在券商软件里看。'
+  return pick.premium <= PREMIUM_LINE ? `可以买标普 500 基金了，${pick.name}只贵 ${pct(pick.premium)}。`
+    : `先不买标普 500 基金：最便宜的也贵了 ${pct(pick.premium)}，等降到 ${line} 以内。`
 }
 
 export function OwnerPlanDomestic({ readings, fetcher }: { readings: Pick<ReturnType<typeof useRuleReadings>, 'signals' | 'refill'>; fetcher?: typeof fetch }): JSX.Element {
@@ -49,8 +58,7 @@ export function OwnerPlanDomestic({ readings, fetcher }: { readings: Pick<Return
     { id: 'broad', when: '谁先出现买入信号，下一个交易日就买谁', what: `A 股四只 ETF：${BROAD_ETFS.map(e => `${e.name}（${e.code}）`).join('、')}`, amount: `每只 ${yuan(a.broadEach)}，共 ${yuan(a.broad)}`, note: '信号看上面第④条。从货币基金转出；出现卖出信号就卖，钱转回去。' },
   ]
   return (
-    <section className="ip-owner-plan-domestic" aria-labelledby="ip-owner-plan-domestic-title" data-testid="ip-owner-plan-domestic">
-      <div className="rules-head"><h2 id="ip-owner-plan-domestic-title" className="ip-h2">只在境内买：每一笔买多少</h2></div>
+    <PlainFold id="ip-owner-plan-domestic" title="只在境内买：每一笔买多少" plain={domesticPlain(premiums)} testId="ip-owner-plan-domestic">
       <div className="ip-capital">
         <label htmlFor="ip-capital-input">一共打算投</label>
         <input id="ip-capital-input" type="text" inputMode="decimal" value={text} aria-invalid={!typed} aria-describedby="ip-capital-note" onChange={e => change(e.target.value)} />
@@ -113,6 +121,6 @@ export function OwnerPlanDomestic({ readings, fetcher }: { readings: Pick<Return
         <p>境内买不到 DBMF 和 KMLM，原来放管理期货的钱改放货币基金，慢熊里会比原方案多跌一些。</p>
         <p>金额没有扣佣金，也没有按 100 份整数倍取整。</p>
       </details>
-    </section>
+    </PlainFold>
   )
 }

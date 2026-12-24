@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react'
+import React from 'react'
 import { ChevronDown } from 'lucide-react'
 import '../styles/plain-fold.css'
 
@@ -13,36 +13,21 @@ export function openAround(el: Element | null | undefined): void {
   for (let p = el?.closest('details'); p; p = p.parentElement?.closest('details')) p.open = true
 }
 
-function hashTarget(): HTMLElement | null {
-  const raw = window.location.hash.slice(1)
-  if (!raw) return null
-  try { return document.getElementById(decodeURIComponent(raw)) } catch { return null }
-}
-
 /**
  * 收起来的一块：标题下面先用一句大白话说结果，点开才看数字。
- * 网址的 #锚点 指到这一块（或块里的任何东西）时自动打开。
+ * 网址的 #锚点 指到这一块（或块里的任何东西）时，由 ScrollToHash 打开再滚过去。
  */
-export default function PlainFold({ id, title, plain, className, defaultOpen = false, children }: {
+export default function PlainFold({ id, title, plain, className, defaultOpen = false, testId, children }: {
   id: string
   title: string
   plain: string
   className?: string
   defaultOpen?: boolean
+  testId?: string
   children: React.ReactNode
 }): JSX.Element {
-  const ref = useRef<HTMLElement | null>(null)
-  useEffect(() => {
-    const sync = (): void => {
-      const target = hashTarget()
-      if (target && ref.current?.contains(target)) openFold(id)
-    }
-    sync()
-    window.addEventListener('hashchange', sync)
-    return () => window.removeEventListener('hashchange', sync)
-  }, [id])
   return (
-    <section ref={ref} id={id} className={`pf-wrap ${className ?? ''}`.trim()} aria-labelledby={`${id}-title`}>
+    <section id={id} className={`pf-wrap ${className ?? ''}`.trim()} aria-labelledby={`${id}-title`} data-testid={testId}>
       <details className="pf-fold" open={defaultOpen} data-outline-open="">
         <summary className="summary-plain pf-summary">
           <h2 id={`${id}-title`}>{title}</h2>

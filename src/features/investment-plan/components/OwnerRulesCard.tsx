@@ -5,6 +5,7 @@
 import React, { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { ArrowUp, ChevronRight, RefreshCw } from 'lucide-react'
+import PlainFold from '../../../components/PlainFold'
 import { datasetFreshness, isCalendarDate, parseDatasetMeta } from '../../../utils/datasetEnvelope'
 import { tierDef, useCompositePosture, invalidateCompositeCache } from '../../macro-posture/composite/load'
 import { loadDataJson } from '../../../utils/dataJson'
@@ -456,9 +457,8 @@ export function RuleDetails({ title, readings }: { title: string; readings: Read
       </details>
     </>,
   }
-  return <section className="ip-owner-rules" aria-labelledby="ip-owner-rules-title" data-testid="ip-owner-rules">
+  return <PlainFold id="ip-owner-rules" title={title} plain={`${signals.length} 条规则各看什么、什么时候动、有什么毛病。`} className="ip-owner-rules" testId="ip-owner-rules">
     <div className="rules-head">
-      <h2 id="ip-owner-rules-title" className="ip-h2">{title}</h2>
       <Link to="#ip-rules-todo-title">回到本月概览 <ArrowUp size={14} aria-hidden="true" /></Link>
     </div>
     <ol className="ip-rules">
@@ -474,5 +474,5 @@ export function RuleDetails({ title, readings }: { title: string; readings: Read
     <p className="rules-limit" data-testid="ip-rule-bottom">
       <strong>大跌时想加仓，只看第③条</strong>，股票最多补到 100%，不借钱。个股不归这条管，只看新证据和上限。借钱加到 1.3 倍的三种办法都没通过检验：2002 年和 2008 年 10 月看着像见底、其实没有，会亏得更多。
     </p>
-  </section>
+  </PlainFold>
 }

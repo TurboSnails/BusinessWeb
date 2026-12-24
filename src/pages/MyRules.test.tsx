@@ -99,6 +99,14 @@ describe('我的策略页', () => {
     ])
   })
 
+  it('细节三块默认收起，标题下面各有一句大白话', () => {
+    render(<MemoryRouter><MyRules /></MemoryRouter>)
+    const folds = [...document.querySelectorAll<HTMLDetailsElement>('section.pf-wrap > details')]
+    expect(folds.map(d => d.parentElement!.id)).toEqual(['ip-owner-plan-domestic', 'ip-buy-checklist', 'ip-owner-rules'])
+    expect(folds.some(d => d.open)).toBe(false)
+    for (const d of folds) expect(d.querySelector('.pf-plain')!.textContent).toMatch(/。$/)
+  })
+
   it('加仓前检查清单：七条，按账本展示目标合计', () => {
     render(<MemoryRouter><MyRules /></MemoryRouter>)
     const card = screen.getByTestId('ip-buy-checklist')

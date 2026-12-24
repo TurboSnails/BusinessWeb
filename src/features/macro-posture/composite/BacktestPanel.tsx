@@ -1,8 +1,10 @@
 import React, { useMemo } from 'react'
 import { Link } from 'react-router-dom'
+import PlainFold from '../../../components/PlainFold'
 import { TableWrap } from '../../../components/ui'
 import { formatNum1, formatNum2, formatPct1, formatSharePct, singleSpreadLabel, TIER_ORDER_DEFENSE_LEFT } from './labels'
 import TimelineChart from './TimelineChart'
+import { backtestPlain } from './plain'
 import type { Backtest, CompositeFile, LiveRow, TierId, Variant } from './types'
 
 const TIER_LABEL: Record<TierId, string> = {
@@ -60,8 +62,7 @@ export default function BacktestPanel({ data }: { data: CompositeFile }): JSX.El
   const defenseExplain = useMemo(() => defenseNote(bt.tiers), [bt.tiers])
 
   return (
-    <section className="mp-backtest" id="mp-backtest" aria-labelledby="mp-backtest-title">
-      <h2 id="mp-backtest-title">回测</h2>
+    <PlainFold className="mp-backtest" id="mp-backtest" title="回测" plain={backtestPlain(conservative, buyhold)}>
       <p className="mp-section-lead" data-testid="mp-backtest-summary">
         {bt.start} 至 {bt.end}，共 {bt.months} 个月。
         {conservative && buyhold ? (
@@ -323,6 +324,6 @@ export default function BacktestPanel({ data }: { data: CompositeFile }): JSX.El
         {bt.disclosures.map(text => <li key={text}>{text}</li>)}
       </ul>
       </details>
-    </section>
+    </PlainFold>
   )
 }

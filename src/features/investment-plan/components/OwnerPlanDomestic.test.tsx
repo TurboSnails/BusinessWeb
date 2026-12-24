@@ -3,7 +3,7 @@ import React from 'react'
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { DOMESTIC_CAPITAL, DOMESTIC_TIERS, SP500_FUNDS, domesticAmounts, parseCapital, spPick, spPremiums } from '../ownerPlanDomestic'
-import { OwnerPlanDomestic } from './OwnerPlanDomestic'
+import { OwnerPlanDomestic, domesticPlain } from './OwnerPlanDomestic'
 import { OwnerPlanCard } from './OwnerPlanCard'
 import { MemoryRouter } from 'react-router-dom'
 
@@ -36,6 +36,13 @@ describe('100 万、只在境内买', () => {
     expect(spPremiums({ funds: [lof('2026-12-10'), lof('2026-12-22', { stale: true }), lof('2026-12-24')] })).toEqual([])
     expect(spPremiums(null)).toEqual([])
     expect(spPremiums({ funds: 'x' })).toEqual([])
+  })
+
+  it('收起时的一句话：贵就写先不买，降到线内写可以买，没数据写没读到', () => {
+    const at = (premium: number) => [{ code: '161125', name: '易方达标普 500 LOF', kind: 'lof' as const, date: '2026-12-23', premium }]
+    expect(domesticPlain(at(0.049))).toBe('先不买标普 500 基金：最便宜的也贵了 4.9%，等降到 3% 以内。')
+    expect(domesticPlain(at(0.02))).toBe('可以买标普 500 基金了，易方达标普 500 LOF只贵 2.0%。')
+    expect(domesticPlain([])).toContain('没读到')
   })
 
   it('有 ETF 在 3% 以内就选 ETF；只有 LOF 在 3% 以内才选 LOF；都不到就给最低的', () => {

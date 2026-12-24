@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { act, cleanup, render, waitFor } from '@testing-library/react'
 import { MemoryRouter, Route, Routes, useNavigate } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import PlainFold from './PlainFold'
 import ScrollToHash from './ScrollToHash'
 
 afterEach(() => {
@@ -36,6 +37,25 @@ function HashClicker(): JSX.Element {
 }
 
 describe('ScrollToHash', () => {
+  it('目标在收起的块里时先打开：指到块本身、标题、块里的内容都行；别的块不动', () => {
+    const original = Element.prototype.scrollIntoView
+    Element.prototype.scrollIntoView = vi.fn()
+    for (const hash of ['#a', '#a-title', '#inside']) {
+      const view = render(
+        <MemoryRouter initialEntries={[`/x${hash}`]}>
+          <PlainFold id="a" title="甲" plain="一句话。"><details><summary>更细</summary><p id="inside">内容</p></details></PlainFold>
+          <PlainFold id="b" title="乙" plain="一句话。"><p>内容</p></PlainFold>
+          <ScrollToHash />
+        </MemoryRouter>,
+      )
+      expect(document.querySelector<HTMLDetailsElement>('#a > details')!.open, hash).toBe(true)
+      expect(document.querySelector<HTMLDetailsElement>('#b > details')!.open, hash).toBe(false)
+      expect(document.getElementById('inside')!.closest('details')!.open).toBe(hash === '#inside')
+      view.unmount()
+    }
+    Element.prototype.scrollIntoView = original
+  })
+
   it('异步挂载后滚到 hash 目标', async () => {
     const scrollIntoView = vi.fn()
     const original = Element.prototype.scrollIntoView

@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import PlainFold from '../components/PlainFold'
 import { Callout, Card, Page, Segmented } from '../components/ui'
 import { localToday, reviewStatus } from '../features/invest-start/checks'
 import {
@@ -294,21 +295,18 @@ export default function StartHere(): JSX.Element {
         <PlanSummaryCard snapshot={planSnap} today={today} />
       </section>
 
-      <section className="is-section" aria-labelledby="is-notyet-title">
-        <h2 id="is-notyet-title" className="is-h2">这些先别开</h2>
+      <PlainFold id="is-notyet" title="这些先别开" plain="刚开始用不到的页面，看多了容易乱动。">
         <p className="is-muted">先打底和省心路线用不到下面这些页面；它们没有错，只是和检查日规则无关。</p>
         <NotYet />
-      </section>
+      </PlainFold>
 
-      <section className="is-section" aria-labelledby="is-legend-title">
-        <h2 id="is-legend-title" className="is-h2">站内数字怎么看</h2>
+      <PlainFold id="is-legend" title="站内数字怎么看" plain="分清哪些是规则，哪些只是看看。">
         <Legend />
-      </section>
+      </PlainFold>
 
-      <section className="is-section" aria-labelledby="is-glossary-title">
-        <h2 id="is-glossary-title" className="is-h2">常见词</h2>
+      <PlainFold id="is-glossary" title="常见词" plain="看不懂的词，到这里查。">
         <Glossary />
-      </section>
+      </PlainFold>
 
       <section className="is-section is-privacy" aria-labelledby="is-privacy-title">
         <h2 id="is-privacy-title" className="is-h2">本机记录</h2>

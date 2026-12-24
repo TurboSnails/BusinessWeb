@@ -1,4 +1,5 @@
 import React from 'react'
+import PlainFold from '../../../components/PlainFold'
 import { TableWrap } from '../../../components/ui'
 import { formatSharePct, resolveFailedSourceLabels, TIER_ORDER_DEFENSE_LEFT } from './labels'
 import type { CompositeFile } from './types'
@@ -11,8 +12,7 @@ export default function MethodNotes({ data }: { data: CompositeFile }): JSX.Elem
   const accumulating = data.outer.filter(item => item.samples)
 
   return (
-    <section className="mp-method" id="mp-method" aria-labelledby="mp-method-title">
-      <h2 id="mp-method-title">方法说明与免责声明</h2>
+    <PlainFold className="mp-method" id="mp-method" title="方法说明与免责声明" plain="分数怎么算、每一档放多少股票。">
       <p className="mp-section-lead">
         规则版本 {data.ruleVersion}。阈值与仓位来自本站公开规则，不在页面里另写死数。
       </p>
@@ -98,6 +98,6 @@ export default function MethodNotes({ data }: { data: CompositeFile }): JSX.Elem
           </p>
         )}
       </div>
-    </section>
+    </PlainFold>
   )
 }

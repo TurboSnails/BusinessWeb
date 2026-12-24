@@ -1,5 +1,6 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
+import PlainFold from '../../../components/PlainFold'
 import { Badge } from '../../../components/ui'
 import { MASTERS } from '../../macro-masters/masters'
 import { buildCycleView } from '../../macro-masters/cycleView'
@@ -54,13 +55,19 @@ function buildSummary(takes: MasterTake[], siteTier: TierId | null): string {
   return `${total} 位里：规则明确的 ${rules.length} 位中 ${same} 位与本站同向、${opposite} 位反向；其余只能逐项对照，其中${checklistTone}。`
 }
 
+function mastersPlain(readings: ReturnType<typeof useReadings>): string {
+  if (readings.state !== 'ok') return '把九位大师的做法放在一起对照，只作参考。'
+  const counts = buildCycleView(readings.readings).masters.map(leanCounts)
+  const caution = counts.reduce((n, c) => n + c.caution, 0), support = counts.reduce((n, c) => n + c.support, 0)
+  return `对照大师们的做法，${caution > support ? '该小心的信号多一些' : caution < support ? '可以乐观的信号多一些' : '小心和乐观的信号一样多'}。只作参考。`
+}
+
 export default function MastersOutlook({ siteTier }: { siteTier: TierId | null }): JSX.Element {
   const readings = useReadings()
 
   return (
-    <section className="mp-masters" id="mp-masters" aria-labelledby="mp-masters-title">
+    <PlainFold className="mp-masters" id="mp-masters" title="大师怎么看" plain={mastersPlain(readings)}>
       <div className="mp-masters__head">
-        <h2 id="mp-masters-title">大师怎么看</h2>
         <Link to="/invest/macro-masters">打开宏观大师</Link>
       </div>
 
@@ -104,6 +111,6 @@ export default function MastersOutlook({ siteTier }: { siteTier: TierId | null }
           </>
         )
       })()}
-    </section>
+    </PlainFold>
   )
 }

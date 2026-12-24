@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import PlainFold from '../../../components/PlainFold'
 import { Badge } from '../../../components/ui'
 import type { OuterItem } from './types'
 
@@ -103,8 +104,7 @@ export default function OuterRing({ items }: { items: OuterItem[] }): JSX.Elemen
   const others = b.filter(i => i.status !== 'warn' && (filter === 'all' || i.status === filter))
 
   return (
-    <section className="mp-outer" id="mp-outer" aria-labelledby="mp-outer-title">
-      <h2 id="mp-outer-title">外圈（不计票）</h2>
+    <PlainFold className="mp-outer" id="mp-outer" title="外圈（不计票）" plain={`${b.length} 盏预警灯亮了 ${lit.length} 盏。只是提醒，不改股票比例。`}>
       <p className="mp-section-lead">
         B 级预警影响置信度；C 级作背景；D 级待接入。都不改最终档位。
       </p>
@@ -155,6 +155,6 @@ export default function OuterRing({ items }: { items: OuterItem[] }): JSX.Elemen
           {d.map(item => <BackgroundRow key={item.id} item={item} />)}
         </ul>
       </details>
-    </section>
+    </PlainFold>
   )
 }

@@ -1,7 +1,9 @@
 import React from 'react'
+import PlainFold from '../../../components/PlainFold'
 import { Badge, TableWrap } from '../../../components/ui'
 import { useCandidates } from './candidates'
 import { formatNum2, formatPct1 } from './labels'
+import { candidatesPlain } from './plain'
 import type { CandidateMetrics, CandidateResult, CandidatesFile, PillarId } from './types'
 
 const PILLAR_LABEL: Record<PillarId | 'cap', string> = {
@@ -219,8 +221,7 @@ function CombinedResult({ data, combined, testId }: { data: CandidatesFile; comb
 export default function CandidatesPanel(): JSX.Element {
   const state = useCandidates()
   return (
-    <section className="mp-candidate-research" id="mp-candidates" aria-labelledby="mp-candidates-title">
-      <h2 id="mp-candidates-title">候选指标检验</h2>
+    <PlainFold className="mp-candidate-research" id="mp-candidates" title="候选指标检验" plain={candidatesPlain(state.status === 'ready' ? state.data : null)}>
       {state.status === 'loading' ? <p className="mp-status" role="status">候选指标检验加载中…</p> : null}
       {state.status === 'error' ? (
         <p className="mp-muted" role="status" data-testid="mp-candidates-error">候选指标检验暂时无法读取，不影响本页其他结论。</p>
@@ -273,6 +274,6 @@ export default function CandidatesPanel(): JSX.Element {
           </details>
         </>
       ) : null}
-    </section>
+    </PlainFold>
   )
 }

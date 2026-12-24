@@ -1,6 +1,8 @@
 import React, { useId, useState } from 'react'
+import PlainFold from '../../../components/PlainFold'
 import { Badge } from '../../../components/ui'
 import { formatContributionSum, formatNum2, scoreBadge, toneClass } from './labels'
+import { pillarsPlain } from './plain'
 import type { ComponentState, Pillar } from './types'
 
 const SCORE_MIN = -2
@@ -202,8 +204,7 @@ function PillarCard({ pillar }: { pillar: Pillar }): JSX.Element {
 export default function PillarsSection({ pillars }: { pillars: Pillar[] }): JSX.Element {
   const sumLine = formatContributionSum(pillars.map(p => p.contribution))
   return (
-    <section className="mp-pillars" id="mp-pillars" aria-labelledby="mp-pillars-title">
-      <h2 id="mp-pillars-title">四根支柱</h2>
+    <PlainFold className="mp-pillars" id="mp-pillars" title="四根支柱" plain={pillarsPlain(pillars)}>
       {sumLine ? (
         <p className="mp-pillars__sum" data-testid="mp-contribution-sum">
           综合分 = 各支柱贡献之和：
@@ -213,6 +214,6 @@ export default function PillarsSection({ pillars }: { pillars: Pillar[] }): JSX.
       <div className="mp-pillars__grid">
         {pillars.map(pillar => <PillarCard key={pillar.id} pillar={pillar} />)}
       </div>
-    </section>
+    </PlainFold>
   )
 }
