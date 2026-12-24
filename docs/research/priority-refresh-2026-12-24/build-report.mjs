@@ -1,4 +1,4 @@
-// 由复核数据生成公开报告（美国九家、港股十一家、A 股九家与美股外国公司四家、A 股龙头十三家、大公司十三家与四家港股、港股第二批十六家、主题研究筛出十二家、美国软件支付九家、大银行保险券商十四家、跌了很多的美国大公司九家、评级还是「条件关注」的港股和外国公司十一家各一份）。用法：node docs/research/priority-refresh-2026-12-24/build-report.mjs
+// 由复核数据生成公开报告（美国九家、港股十一家、A 股九家与美股外国公司四家、A 股龙头十三家、大公司十三家与四家港股、港股第二批十六家、主题研究筛出十二家、美国软件支付九家、大银行保险券商十四家、跌了很多的美国大公司九家、评级还是「条件关注」的港股和外国公司十一家、按旧估价写着「可以留意」「先查清楚」的美股和外国公司十八家各一份）。用法：node docs/research/priority-refresh-2026-12-24/build-report.mjs
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { priceStudy } from '../../../src/data/coverage202612/model.ts'
@@ -14,8 +14,10 @@ import { SOFTWARE_REPORT, softwareRows } from '../../../src/data/coverage202612/
 import { FIN_REPORT, finRows } from '../../../src/data/coverage202612/priorityFin.ts'
 import { FALLEN_REPORT, fallenRows } from '../../../src/data/coverage202612/priorityFallen.ts'
 import { COND_REPORT, condRows } from '../../../src/data/coverage202612/priorityCond.ts'
+import { LEAD_REPORT, leadRows } from '../../../src/data/coverage202612/priorityLead.ts'
 
 const nameOf = {
+  'us:CFG': '公民金融（CFG）', 'us:RF': '地区金融（RF）', 'us:PNC': 'PNC 金融（PNC）', 'us:TFC': '特鲁斯特银行（TFC）', 'us:PRU': '保德信金融（PRU）', 'us:SMCI': '超微电脑（SMCI）', 'us:APTV': '安波福（APTV）', 'us:LEN': '莱纳房屋（LEN）', 'us:NVR': 'NVR 房屋（NVR）', 'us:FIS': '富达信息（FIS）', 'ndx:ALNY': 'Alnylam 制药（ALNY）', 'adr:VALE': '淡水河谷（VALE）', 'adr:VIPS': '唯品会（VIPS）', 'adr:MNSO': '名创优品（MNSO）', 'adr:EDU': '新东方美股（EDU）', 'hk:09901': '新东方港股（09901）', 'adr:SE': 'Sea（SE）', 'adr:PAGS': 'PagSeguro（PAGS）', 'adr:STNE': 'StoneCo（STNE）',
   'hk:09961': '携程港股（09961）', 'adr:TCOM': '携程美股（TCOM）', 'hk:01024': '快手（01024）', 'hk:06618': '京东健康（06618）', 'hk:02331': '李宁（02331）', 'hk:02313': '申洲国际（02313）', 'hk:00914': '海螺水泥港股（00914）', 'cn:600585': '海螺水泥（600585）', 'hk:00836': '华润电力（00836）', 'hk:02057': '中通快递港股（02057）', 'adr:ZTO': '中通快递美股（ZTO）', 'hk:09626': '哔哩哔哩港股（09626）', 'adr:BILI': '哔哩哔哩美股（BILI）', 'adr:ASML': '阿斯麦（ASML）', 'adr:SAP': 'SAP（SAP）',
   'us:BKNG': '缤客（BKNG）', 'us:ZTS': '硕腾（ZTS）', 'us:BSX': '波士顿科学（BSX）', 'adr:NVO': '诺和诺德（NVO）', 'us:CVS': 'CVS 健康（CVS）', 'adr:NU': 'Nubank（NU）', 'us:KKR': 'KKR（KKR）', 'us:MS': '摩根士丹利（MS）', 'us:GS': '高盛（GS）',
   'hk:02318': '中国平安港股（02318）', 'cn:601318': '中国平安（601318）', 'hk:02601': '中国太保港股（02601）', 'cn:601601': '中国太保（601601）', 'hk:02628': '中国人寿港股（02628）', 'cn:601628': '中国人寿（601628）', 'hk:01336': '新华保险港股（01336）', 'cn:601336': '新华保险（601336）', 'hk:01398': '工商银行港股（01398）', 'cn:601398': '工商银行（601398）', 'hk:01288': '农业银行港股（01288）', 'cn:601288': '农业银行（601288）', 'hk:03988': '中国银行港股（03988）', 'cn:601988': '中国银行（601988）', 'hk:00939': '建设银行港股（00939）', 'cn:601939': '建设银行（601939）', 'hk:03328': '交通银行港股（03328）', 'cn:601328': '交通银行（601328）', 'hk:03968': '招商银行港股（03968）', 'cn:600036': '招商银行（600036）', 'hk:01658': '邮储银行港股（01658）', 'cn:601658': '邮储银行（601658）', 'hk:06030': '中信证券港股（06030）', 'cn:600030': '中信证券（600030）', 'hk:06881': '中国银河港股（06881）', 'cn:601881': '中国银河（601881）', 'hk:03908': '中金公司港股（03908）', 'cn:601995': '中金公司（601995）',
@@ -37,7 +39,7 @@ const unit = s => (s.key.startsWith('hk:') ? '港元' : s.key.startsWith('cn:') 
 const row = s => {
   const price = snapshot[s.key].price, [a, b, c] = priceStudy(s).values
   const room = price > a && price < b ? `往上 ${((b / price - 1) * 100).toFixed(1)}%，往下 ${((1 - a / price) * 100).toFixed(1)}%，${((b - price) / (price - a)).toFixed(2)}:1` : '现价已经高于基准价'
-  return `<tr><td><a href="#${id(s.key)}">${nameOf[s.key]}</a></td><td>${price}${s.key.startsWith('adr:') || [BIG_REPORT, EVENT_REPORT, HK2_REPORT, POOL_REPORT, FIN_REPORT, COND_REPORT].includes(s.report) ? ` ${unit(s)}` : ''}</td><td>${a}</td><td>${b}</td><td>${c}</td><td>${room}</td><td>${((b + 2 * a) / 3).toFixed(2)}</td></tr>`
+  return `<tr><td><a href="#${id(s.key)}">${nameOf[s.key]}</a></td><td>${price}${s.key.startsWith('adr:') || [BIG_REPORT, EVENT_REPORT, HK2_REPORT, POOL_REPORT, FIN_REPORT, COND_REPORT, LEAD_REPORT].includes(s.report) ? ` ${unit(s)}` : ''}</td><td>${a}</td><td>${b}</td><td>${c}</td><td>${room}</td><td>${((b + 2 * a) / 3).toFixed(2)}</td></tr>`
 }
 const article = s => {
   const v = priceStudy(s).values
@@ -54,8 +56,8 @@ ${list(s.model.cases.map((c, i) => `<strong>${['悲观', '基准', '乐观'][i]}
 }
 // ponytail: 阿里、网易的美股和港股同一份结论，正文只写一次；美股只留锚点和一句话
 const twin = s => `<article id="${id(s.key)}"><h2>${nameOf[s.key]}</h2><p class="lead">${esc(s.headline)}</p><p>${esc(s.metrics[0][1])}。正文见 <a href="#${id(TWIN[s.key])}">${nameOf[TWIN[s.key]]}</a>。</p><p>${esc(s.change)}</p>
-${list(s.model.cases.map((c, i) => `<strong>${['悲观', '基准', '乐观'][i]} ${priceStudy(s).values[i]} 美元</strong>　每份 ADS ${c.driver} 美元 × ${c.multiple} 倍。`))}<p><a href="#top">回到顶部</a></p></article>`
-const TWIN = { 'adr:BABA': 'hk:09988', 'adr:NTES': 'hk:09999', 'adr:JD': 'hk:09618', 'adr:TCOM': 'hk:09961', 'adr:ZTO': 'hk:02057', 'adr:BILI': 'hk:09626' }
+${list(s.model.cases.map((c, i) => `<strong>${['悲观', '基准', '乐观'][i]} ${priceStudy(s).values[i]} ${unit(s)}</strong>　${s.key.startsWith('hk:') ? '每股港股' : '每份 ADS'} ${c.driver} 美元 × ${c.multiple} 倍。`))}<p><a href="#top">回到顶部</a></p></article>`
+const TWIN = { 'adr:BABA': 'hk:09988', 'adr:NTES': 'hk:09999', 'adr:JD': 'hk:09618', 'adr:TCOM': 'hk:09961', 'adr:ZTO': 'hk:02057', 'adr:BILI': 'hk:09626', 'hk:09901': 'adr:EDU' }
 
 function write({ out, rows, title, h1, lead, basis, unitName, day = '2026 年 12 月 24 日' }) {
   const dates = [...new Set(rows.map(s => snapshot[s.key].date))]
@@ -137,5 +139,10 @@ write({
   out: COND_REPORT, rows: condRows, title: '评级还写着「条件关注」的十一家最新财报复核', h1: '公司库里还写着「条件关注」的港股和外国公司十一家，最新财报复核', unitName: 'A 股为元，港股为港元，美股为美元', day: '2026 年 12 月 25 日',
   lead: '公司库里有六十二家还写着「条件关注」，但结论早于最新财报。这一批先看港股和外国公司十一家。用最新财报重看以后，没有一家够便宜，都先不买。离得最近的是中通快递，美股要跌到约 19.9 美元（现在 21.03），港股约 156 港元（现在 166.3），差约 6%，要等 3 月的件量目标。京东健康差一成半，它手里的现金占股价七成，但不分给股东。快手看着像白送，其实利润快没了，把握也最小。其余几家差两成上下；海螺水泥和华润电力现价比算出来的合理价还高。这十一家原来都写「条件关注」，现在只剩中通还是，其余十家改成「观察」。',
   basis: '财务数字来自港交所和美国证监会的公告原件，少数标明是媒体转述。三档由两边独立各算一遍。股价倍数用年底收盘价除以当年每股盈利推算。人民币按 1 元 = 1.17 港元、美元按 1 美元 = 7.84 港元、1 美元 = 6.70 元、欧元按 1 欧元 = 1.0678 美元换算。',
+})
+write({
+  out: LEAD_REPORT, rows: leadRows, title: '旧估价说「可以留意」的美股和外国公司十八家最新财报复核', h1: '旧估价说「可以留意」或「先查清楚」的美股和外国公司十八家，最新财报复核', unitName: '港股为港元，其余为美元', day: '2026 年 12 月 25 日',
+  lead: '这十八家在公司库里看着便宜，是因为用的还是 10 月的旧估价。用最新财报重看以后，没有一家够便宜，都先不买。离得最近的是新东方，美股要跌到约 43.4 美元（现在 45.40），港股约 34 港元（现在 35.74），只差约 5%，要等 1 月的财报。FIS 差约 7%，安波福差约一成，都要先看欠的钱能不能还下来。四家银行和一家保险公司今年都涨多了，要跌两到三成；盖房子的两家还在往下走；超微电脑跌得多，但钱收不回来、案子没结。两家巴西公司市盈率只有四到六倍，低得有原因：放出去的贷款越来越多还不上。',
+  basis: '财务数字来自美国证监会和港交所的公告原件，少数标明是媒体转述。三档由两边独立各算一遍。股价倍数用年底收盘价除以当年每股盈利推算。换算按 1 美元 = 6.70 元 = 7.84 港元 = 5.652 雷亚尔。',
 })
 console.log('ok')

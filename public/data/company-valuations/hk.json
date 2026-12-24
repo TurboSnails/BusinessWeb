@@ -78,7 +78,7 @@
     }
   ],
   "asOf": "2026-12-23",
-  "generatedAt": "2026-12-24T21:46:16.361Z",
+  "generatedAt": "2026-12-24T22:37:58.140Z",
   "frequency": "daily",
   "expectedLagDays": 3,
   "calendar": "us",
@@ -21257,152 +21257,129 @@
       "market": "hk",
       "code": "09901",
       "name": "新东方",
-      "sector": "支援服务",
-      "currency": "HKD",
       "asOf": "2026-12-23",
+      "currency": "HKD",
+      "status": "conditional",
       "price": {
         "value": 35.74,
-        "date": "2026-12-23",
         "currency": "HKD",
-        "source": "snap-quote"
+        "date": "2026-12-23",
+        "source": "quote"
       },
       "priceRef": {
         "key": "hk:09901",
         "closeDate": "2026-12-23"
       },
-      "status": "insufficient",
-      "value": null,
-      "comparison": null,
+      "value": {
+        "low": 28.68,
+        "base": 44.69,
+        "high": 62.09,
+        "kind": "future",
+        "date": "2027-12-31",
+        "primaryMethod": "PE"
+      },
       "methods": [
         {
           "name": "PE",
-          "applicable": false,
-          "reason": "研究情景倍数非 PE 口径或倍数不完整，PE 不作数值主锚",
-          "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
+          "applicable": true,
+          "reason": "用市盈率。2023–2025 年底账面是 71.1、34.7、24.1 倍，那是刚从低谷恢复的时候，不能照搬；2022 年亏钱不算。基准给 15 倍，里面算进了大约一半能动用的现金，没有另外加；悲观 11.8 倍，比今年最低那天的 17 倍低很多；乐观 18 倍。两次独立计算的便宜价是 41.8 和 44.6 美元，取中间。",
+          "formula": "每股盈利 × PE × 汇率。按 2026-12-24 的汇率，1 美元约合 7.84 港元。汇率变动 5%，其余条件不变时情景价同比例变动。",
           "inputs": {
-            "quoteSymbol": "9901.HK",
-            "rawEpsForward": 3.9054935,
-            "epsTrailingTwelveMonths": 2.41,
-            "epsForward": 3.9054935,
-            "quoteCurrency": "HKD",
-            "financialCurrency": "USD",
-            "priceUsed": 35.74
+            "fiscalYear": "FY2027",
+            "currency": "USD",
+            "fx": 7.84,
+            "perShare": [
+              0.31,
+              0.38,
+              0.44
+            ],
+            "multiples": [
+              11.8,
+              15,
+              18
+            ]
           },
-          "values": null,
           "sourceIds": [
-            "yahoo-batch"
+            "filing-1",
+            "filing-2",
+            "filing-3",
+            "filing-4"
+          ],
+          "values": [
+            28.68,
+            44.69,
+            62.09
           ]
         },
         {
           "name": "PEG",
-          "applicable": true,
-          "reason": "利润增速 21%（Lynch 研究口径）；PEG 与 PE 共享增长假设，不作为独立证据；目标 PEG 缺独立依据，未计值",
-          "formula": "PE ÷ 增长率百分数；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": 21,
-            "yahooForwardPE": 9.151213
-          },
+          "applicable": false,
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
+          "sourceIds": []
         },
         {
           "name": "PB",
           "applicable": false,
-          "reason": "供应商无账面每股净资产字段，PB 不适用",
-          "formula": "普通股 BVPS × 合理 PB（银行/资产型需 ROE/股权成本/减值依据）",
-          "inputs": {
-            "bookValuePerShare": 21.496222,
-            "yahooPriceToBook": null,
-            "currency": "HKD"
-          },
-          "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "Dividend",
-          "applicable": false,
-          "reason": "非金融高股息标的，不以股息率法为主锚",
-          "formula": "每股股息（DPS）÷ 目标股息率（悲观/基准/乐观）",
-          "inputs": {
-            "quoteSymbol": "9901.HK",
-            "dividendRate": 1.25,
-            "dividendYield": 3.53,
-            "currency": "HKD"
-          },
-          "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "DCF",
-          "applicable": true,
-          "reason": "非金融企业可用现金流法；本批次未闭合显式期、再投资、终值与股权桥接，不计数值",
-          "formula": "未来现金流折现并统一债务、现金、少数权益与摊薄股数",
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
           "inputs": {},
           "values": null,
           "sourceIds": []
         }
       ],
-      "quality": "原研究质量证据：中（GAAP盈利、现金流与股东回报均有原件支持）；估值确定性低：只有收入指引、没有公司利润指引，两种独立估值方法尚未闭合，未认证；证据可追溯：FY2026收入+15.5%、归母净利+27.8%、经营现金流10.27亿美元；1Q FY2027收入+23.1%、归母净利+13.5%，收入增速高于全年指引上限18%。；资产负债表与股东回报：无借款，现金类资产约56.19亿美元（扣递延收入后约34.98亿，自算）；FY2027已承诺股息约3亿美元加回购2亿美元，按研究日市值计约6.4%（自算）。；待验证护城河：“新东方”品牌、全国75所学校与1,459个学习中心的线下网络、约44,200名教师，以及家庭服务平台“新东方之家”（公司称1Q末已服务逾167.8万个家庭，公司自述）可能构成获客与交叉销售优势；原件没有市场份额数据，教育分部利润率约23.4%只有一年分部口径，缺多年ROIC与续班率序列，不认证强护城河。",
-      "pricing": "现价 35.74 HKD（2026-12-23）；主锚未计值（insufficient）：PE：研究情景倍数非 PE 口径或倍数不完整，PE 不作数值主锚；PEG：利润增速 21%（Lynch 研究口径）；PEG 与 PE 共享增长假设，不作为独立证据；目标 PEG 缺独立依据，未计值；PB：供应商无账面每股净资产字段，PB 不适用",
-      "expectations": "前瞻 EPS 市场共识 3.9054935 HKD；前瞻每股股息 1.25 HKD；验证节点：下一财报/董事会日期：2Q FY2027（截至2026-11-30）业绩待公司公告（参考：上年同期于2026-01-28披露、董事会日期公告2026-01-06），届时核对收入是否落在指引区间、非GAAP经营利润率与递延收入。；研究期限：研究至2027年底；FY2027收入指引64.54–66.80亿美元（+14%–18%）、非GAAP经营利润率能否延续FY2026的13.0%并继续提升、东方甄选占比上升对综合利润率的稀释，待2Q–4Q FY2027业绩验证，不将1Q（暑期旺季）增速当全年指引。",
-      "risk": "经营证伪（研究假设）：FY2027任一季度收入增速跌破全年指引下限14%，或全年非GAAP经营利润率低于FY2026的13.0%，撤回利润率改善假设；先剔除一次性重组费用（4Q FY2026曾有内部管理重组费用，原件未量化）。；现金证伪（研究假设）：未来两份报告中递延收入同比转为下降，或经营现金流减资本开支不足以覆盖已承诺的3亿美元股息与2亿美元回购，需下修股东回报假设与估值。；增长结构偏向低利润率业务：1Q营业成本+28.1%、销售费用+30.7%，快于收入；综合经营利润率同比下降0.4个百分点；出国留学咨询FY2026收入-1.0%。",
+      "quality": "这一批里离便宜最近的一家。约 34 港元以下、而且利润率不再往下，才值得重新算。",
+      "pricing": "最近十二个月 3.20 美元（推算）。三档相当于 −3% / +19% / +38%。市场预测换成同一算法约 4.0 美元，基准取得低约 6%。",
+      "expectations": "若期末股价与报价相同，按基准 15 倍 PE 反推，每股盈利需达到 0.304 USD。基准假设为 0.38，均非市场一致预期。",
+      "risk": "最大反证：监管又收紧校外培训，利润一下掉一大截。 出国的人变少，最赚钱的一块往下走。 网点开得太快，教室坐不满。",
       "assumptions": [
-        "价格基准：35.74 HKD（2026-12-23，snap-quote，非交易所认证收盘）",
-        "财务分母：来自 Yahoo 批量报价原始字段（TTM EPS=2.41，Forward EPS=3.9054935，BVPS=21.496222），按供应商报价证券字段用于 HKD 敏感性，非价格÷PE倒推；本轮未逐项独立核实财报币种与ADR/ADS换算，不能仅凭quote.currency认定转换已核实"
+        "2027 年账面每股盈利，按 1 份美股 = 10 股港股、1 美元 = 7.84 港元换算",
+        "按 2026-12-24 的汇率，1 美元约合 7.84 港元。汇率变动 5%，其余条件不变时情景价同比例变动。",
+        "出国业务不涨，新网点坐不满，利润率往下。",
+        "收入涨一成多，利润率持平，股数减少。",
+        "中小学和大学生业务继续涨两成，利润率变高。"
       ],
       "missing": [
-        "缺少满足数据契约的主锚数值与可复算三情景输入",
-        "一手财报原件与交易所公告未在本批次逐家重读（使用冻结行情与原研究底稿）",
-        "DCF 股权自由现金流模型参数与资本开支预测未纳入本批次自动计值",
-        "报价币种HKD/财报币种USD与ADR/ADS每股字段的独立转换桥接待核；供应商比率内部一致不等于一手验证"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "snap-quote",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
-          "url": "src/data/companyMarketSnapshot.json",
+          "id": "filing-1",
+          "title": "新东方 2027 财年第一季度业绩稿",
+          "url": "https://www.sec.gov/Archives/edgar/data/1372920/000119312526435034/d70385dex991.htm",
+          "asOf": "2026-10-28"
+        },
+        {
+          "id": "filing-2",
+          "title": "新东方 2026 财年第四季度及全年业绩稿",
+          "url": "https://www.sec.gov/Archives/edgar/data/1372920/000119312526322173/d148153dex991.htm",
+          "asOf": "2026-07-29"
+        },
+        {
+          "id": "filing-3",
+          "title": "电话会记录（媒体转述）",
+          "url": "https://www.fool.com/earnings/call-transcripts/2026/10/28/new-oriental-edu-q1-2027-earnings-call-transcript/",
+          "asOf": "2026-10-28"
+        },
+        {
+          "id": "filing-4",
+          "title": "10 月 28 日大跌的报道（媒体转述）",
+          "url": "https://www.tikr.com/blog/new-oriental-sinks-12-as-cfo-calls-flat-margin-an-anticipated-consequence-of-scaling-new-businesses",
+          "asOf": "2026-10-28"
+        },
+        {
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-23/tencent-quotes.json",
           "asOf": "2026-12-23"
-        },
-        {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-23/yahoo-quote-batch.json",
-          "asOf": "2026-12-23"
-        },
-        {
-          "id": "universe-hk",
-          "title": "原研究公司导出（情景倍数、业务画像与评级；hk 口径）",
-          "url": "public/research/comprehensive-valuation-2026-10-22/universe-hk.json",
-          "asOf": "2026-11-27"
-        },
-        {
-          "id": "hk-audit",
-          "title": "港股估值底稿与行业模型（2026-10-20 审计版本）",
-          "url": "public/research/hk-valuation-2026-10-20/audit.json",
-          "asOf": "2026-10-20"
-        },
-        {
-          "id": "lynch",
-          "title": "Lynch 增速与分类（原研究，2026-10-20 核验）",
-          "url": "public/data/lynch.json",
-          "asOf": "2026-10-20"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/build-company-valuations-international.py（Orca 国际市场批量脚本）",
-        "note": "程序化条件初稿：研究倍数未重估，财务分母取供应商原始字段并严格按披露输入重算；未逐家重读财报，不得标已复核"
-      },
-      "legacy": {
-        "rating": "观察",
-        "headline": "观察（事实已复核，估值待证）：FY2026（截至2026-05-31）收入56.61亿美元（+15.5%）、归母净利4.75亿（+27.8%），1Q FY2027收入+23.1%但经营利润率20.0%略低于上年同期20.4%，增量主要来自东方甄选电商与新教育业务；账上现金类资产约56.2亿美元、无借款，但其中21.2亿为预收学费（递延收入）。盈利与现金真实，估值仍只做了一种方法，故维持观察；这只是研究判断，不构成买卖建议。",
-        "note": "旧研究评级与旧价格判断，未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-25 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {

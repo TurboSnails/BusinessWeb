@@ -136,7 +136,7 @@ describe('公司库列表：精简载荷与全量回退渲染一致', () => {
     await router.navigate('/research-notes/us/DUK')
     await waitFor(() => expect(screen.getAllByText('程序化研究页').length).toBeGreaterThan(0), { timeout: 15_000 })
     expect(screen.getAllByText(/Bear/).length).toBeGreaterThan(0)
-    expect(screen.getAllByText(/条件价格（研究假设）/).length).toBeGreaterThan(0)
+    expect(screen.getAllByText(/多便宜才考虑/).length).toBeGreaterThan(0)
     expect(requested.some(u => u.endsWith('data/company/us/DUK.json'))).toBe(true)
     expect(requested.some(u => u.includes('data/list/'))).toBe(false)
   }, 30_000)

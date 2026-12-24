@@ -5,6 +5,7 @@ import type { ScenarioPrice } from '../../data/scenarioPrice'
 import type { CompanyValuation } from '../../features/company-valuation/model'
 import type { NoteOverride } from '../../data/noteOverrides'
 import type { ReportFreshness } from '../../features/signals/reportFreshness'
+import { ChevronRight } from 'lucide-react'
 import CandidateButton from '../CandidateButton'
 import { CompanyIcon } from '../CompanyIcon'
 import { heroOutdated, heroScenario, heroStatus, signedPct, splitPrice, splitRating, type HeroScenario } from './companyHero'
@@ -482,23 +483,26 @@ export function CompanyValuationBasis(props: CompanyDetailHeaderProps): JSX.Elem
   return (
     <section id="cd-valuation-roles" className="cd-basis" data-cd-title="几套估值怎么看" aria-label="估值依据与日期">
       <ValuationRolesPanel roles={valuationRoles} footer={other} />
-      <p className="cd-scenarios__title">
-        {bundle.title}
-        <span className="cd-scenarios__disc"> · 模型假设，不是目标价</span>
-      </p>
-      {bundle.source !== 'valuation-unreliable' && (
-        <p className="cd-premium" data-base={bundle.baseValue !== undefined ? String(bundle.baseValue) : undefined} data-source={bundle.source}>
-          <span>{bundle.premiumLabel}</span>
-          <span className="cd-premium__src">（{bundle.sourceLabel}）</span>
+      <details className="cd-more">
+        <summary className="summary-plain">价格是哪天的、怎么算的<ChevronRight className="rf-chevron" size={14} aria-hidden="true" /></summary>
+        <p className="cd-scenarios__title">
+          {bundle.title}
+          <span className="cd-scenarios__disc"> · 模型假设，不是目标价</span>
         </p>
-      )}
-      {freshness?.kind !== 'stale' && freshness?.kind !== 'note' && freshnessNotice}
-      <MetaLine meta={metaDates && { ...metaDates, oneSet }} />
-      {timing?.kind === 'future' && <p className="cd-meta-line">情景日期 {timing.date} · 未折现，价差不代表当前折价。</p>}
-      {timing?.kind === 'undated' && <p className="cd-meta-line">兑现日未确定 · 仅展示参数变化对价格的影响，不参与现值判断。</p>}
-      {bundle.noteLines?.filter(line => !(noteEmpty && line === note?.scope)).map(line => (
-        <p key={line} className="cd-meta-line cd-scenarios__note" data-note-source={bundle.source === 'note' ? 'note' : 'model'}>{line}</p>
-      ))}
+        {bundle.source !== 'valuation-unreliable' && (
+          <p className="cd-premium" data-base={bundle.baseValue !== undefined ? String(bundle.baseValue) : undefined} data-source={bundle.source}>
+            <span>{bundle.premiumLabel}</span>
+            <span className="cd-premium__src">（{bundle.sourceLabel}）</span>
+          </p>
+        )}
+        {freshness?.kind !== 'stale' && freshness?.kind !== 'note' && freshnessNotice}
+        <MetaLine meta={metaDates && { ...metaDates, oneSet }} />
+        {timing?.kind === 'future' && <p className="cd-meta-line">情景日期 {timing.date} · 未折现，价差不代表当前折价。</p>}
+        {timing?.kind === 'undated' && <p className="cd-meta-line">兑现日未确定 · 仅展示参数变化对价格的影响，不参与现值判断。</p>}
+        {bundle.noteLines?.filter(line => !(noteEmpty && line === note?.scope)).map(line => (
+          <p key={line} className="cd-meta-line cd-scenarios__note" data-note-source={bundle.source === 'note' ? 'note' : 'model'}>{line}</p>
+        ))}
+      </details>
       {valuationRoles.length === 0 && other}
     </section>
   )

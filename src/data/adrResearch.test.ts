@@ -25,6 +25,7 @@ const REVIEWED: Record<string, string> = {
   ...Object.fromEntries(['PDD', 'PBR', 'SKHY', 'SNY'].map(code => [code, `research/big-caps-refresh-2026-12-24/index.html#adr-${code}`])),
   ...Object.fromEntries(['NVO', 'NU'].map(code => [code, `research/fallen-refresh-2026-12-25/index.html#adr-${code}`])),
   ...Object.fromEntries(['TCOM', 'ZTO', 'BILI', 'ASML', 'SAP'].map(code => [code, `research/cond-refresh-2026-12-25/index.html#adr-${code}`])),
+  ...Object.fromEntries(['VALE', 'VIPS', 'MNSO', 'EDU', 'SE', 'PAGS', 'STNE'].map(code => [code, `research/lead-refresh-2026-12-25/index.html#adr-${code}`])),
 }
 
 describe('非标普全部分类的原件复核与运行时覆盖', () => {
@@ -75,7 +76,7 @@ describe('非标普全部分类的原件复核与运行时覆盖', () => {
     expect(metric('TAL', '财报期')).toContain('2026-08-31')
     expect(metric('DEO', '财报期')).toContain('全年')
     expect(metric('SHOP', '原件财务核读')).toContain('1,063m')
-    expect(metric('VIPS', '原件财务核读')).toContain('5.79bn')
+    expect(metric('VIPS', '上轮存档·原件财务核读（截至 2026-06-30）')).toContain('5.79bn') // 12-25 换成第三季度，旧数留档
     // 10-07 复核的「等待证据」在 2026-10-20 估值初稿中统一记为回避；其余公司不因供应商 EPS 为负而机械回避
     for (const code of ['CPNG', 'NIO', 'LI', 'SPCX']) expect(find(code).rating).toBe('回避')
     // XPEV：2026-12-06 智能驾驶研究笔记按 P/S 重建情景（5.5 / 9.9 / 18.0），按同一阶梯从情景重算为观察

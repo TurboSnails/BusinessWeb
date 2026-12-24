@@ -48,9 +48,9 @@ describe('ndx 九家手工研究页 thesis/next 真实合并', () => {
     }
   })
 
-  it('loadCompanyDetails + resolveMarket 合并后其余八家 thesis/next 非空，且不改评级与三情景价', () => {
+  it('loadCompanyDetails + resolveMarket 合并后其余七家 thesis/next 非空，且不改评级与三情景价', () => {
     for (const code of CODES) {
-      if (code === 'RKLB') continue // 2026-12-22 按三季报与铱星收购重建情景，见 holdingReviews.test.ts
+      if (code === 'RKLB' || code === 'ALNY') continue // 按三季报重建过情景：RKLB 见 holdingReviews.test.ts，ALNY 见 priorityReviews.test.ts
       const key = `ndx:${code}`
       const fromDetails = details[key]
       const company = companies.find(c => c.code === code)!

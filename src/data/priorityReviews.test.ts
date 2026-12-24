@@ -16,6 +16,7 @@ import { SOFTWARE_REPORT, SOFTWARE_REVIEW_DATE, softwareRows } from './coverage2
 import { FIN_REPORT, FIN_REVIEW_DATE, finRows } from './coverage202612/priorityFin'
 import { FALLEN_REPORT, FALLEN_REVIEW_DATE, fallenRows } from './coverage202612/priorityFallen'
 import { COND_REPORT, COND_REVIEW_DATE, condRows } from './coverage202612/priorityCond'
+import { LEAD_REPORT, LEAD_REVIEW_DATE, leadRows } from './coverage202612/priorityLead'
 import { studyValuation } from './coverage202612/valuation'
 import { OUTSIDE_REVIEWS } from '../features/research/outsideReviews'
 import { researchDateOf } from '../features/signals/reportFreshness'
@@ -29,7 +30,7 @@ const pages = new Map<string, Company>()
 const metric = (c: Company, label: string) => c.metrics.find(([k]) => k === label)?.[1] ?? ''
 beforeAll(async () => {
   const read = async (file: string) => JSON.parse(readFileSync(`public/data/${file}`, 'utf8'))
-  for (const market of ['us', 'hk', 'adr', 'cn'] as const) for (const c of (await buildResolvedCompanies(market, read)).values()) pages.set(`${market}:${c.code}`, c)
+  for (const market of ['us', 'hk', 'adr', 'cn', 'ndx'] as const) for (const c of (await buildResolvedCompanies(market, read)).values()) pages.set(`${market}:${c.code}`, c)
 }, 60_000)
 
 describe('公司库九家按最新财报复核（「优先关注」五家、跌进便宜线的「条件关注」四家）', () => {
@@ -56,7 +57,7 @@ describe('公司库九家按最新财报复核（「优先关注」五家、跌�
       expect(applyHoldingReview(c), study.key).toBe(c)
     }
     expect(holdingStudies('us').some(s => s.reviewedAt === PRIORITY_REVIEW_DATE)).toBe(false)
-    expect(reviewedStudies('us').length).toBe(holdingStudies('us').length + priorityRows.length + [...bigRows, ...poolRows, ...softwareRows, ...fallenRows].filter(s => s.key.startsWith('us:')).length)
+    expect(reviewedStudies('us').length).toBe(holdingStudies('us').length + priorityRows.length + [...bigRows, ...poolRows, ...softwareRows, ...fallenRows, ...leadRows].filter(s => s.key.startsWith('us:')).length)
   })
 
   it('涨跌空间之比都没到 2:1 的研究门槛，所以没有一家放进「优先关注」', () => {
@@ -162,7 +163,7 @@ describe('A 股九家、美股外国公司四家按最新财报复核', () => {
     }
     const { items } = JSON.parse(readFileSync('src/data/noteOverrides.json', 'utf8')) as { items: Record<string, unknown> }
     expect(items['cn:603596']).toBeTruthy()
-    for (const study of [...priorityRows, ...hkRows, ...cnAdrRows, ...cnBigRows, ...bigRows, ...eventRows, ...hk2Rows, ...poolRows, ...softwareRows, ...finRows, ...fallenRows, ...condRows]) expect(items[study.key], study.key).toBeUndefined()
+    for (const study of [...priorityRows, ...hkRows, ...cnAdrRows, ...cnBigRows, ...bigRows, ...eventRows, ...hk2Rows, ...poolRows, ...softwareRows, ...finRows, ...fallenRows, ...condRows, ...leadRows]) expect(items[study.key], study.key).toBeUndefined()
   })
 })
 
@@ -447,8 +448,12 @@ describe('美国软件和支付公司九家', () => {
 })
 
 describe('各批复核的关键数字', () => {
+  it('旧研究的存档行都写明是截至哪天的数，不会露出 undefined', () => {
+    for (const c of pages.values()) expect(c.metrics.filter(([k, v]) => /undefined/.test(k + v)).map(([k]) => k), `${c.market}:${c.code}`).toEqual([])
+  })
+
   it('每一行都能在公司页看到：名字里带「现价」「市值」会被当成过期数字收起来', () => {
-    for (const study of [...priorityRows, ...hkRows, ...cnAdrRows, ...cnBigRows, ...bigRows, ...eventRows, ...hk2Rows, ...poolRows, ...softwareRows, ...finRows, ...fallenRows, ...condRows]) {
+    for (const study of [...priorityRows, ...hkRows, ...cnAdrRows, ...cnBigRows, ...bigRows, ...eventRows, ...hk2Rows, ...poolRows, ...softwareRows, ...finRows, ...fallenRows, ...condRows, ...leadRows]) {
       const labels = new Set(pages.get(study.key)!.metrics.map(([k]) => k))
       expect(study.metrics.map(([k]) => k).filter(k => !labels.has(k)), study.key).toEqual([])
     }
@@ -623,5 +628,68 @@ describe('评级还写着「条件关注」的港股和外国公司十一家', (
     for (const [h, a] of [['hk:09961', 'adr:TCOM'], ['hk:02057', 'adr:ZTO'], ['hk:09626', 'adr:BILI']]) {
       eps(h).forEach((v, i) => expect(eps(a)[i], `${a} ${i}`).toBeCloseTo(v / 6.7, 2))
     }
+  })
+})
+
+describe('按旧估价写着「可以留意」「先查清楚」的美股和外国公司十八家', () => {
+  const gateOf = (s: (typeof leadRows)[number]) => { const [low, base] = priceStudy(s).values; return (base + 2 * low) / 3 }
+  const report = readFileSync('public/' + LEAD_REPORT, 'utf8')
+  /** 2022–2025 年底的倍数（和各家模型同一口径，亏钱的年份不算） */
+  const YEAR_END: Record<string, number[]> = {
+    'us:CFG': [8.1, 8.5, 13.5, 15.1], 'us:RF': [9.5, 9.2, 11.0, 11.6], 'us:PNC': [11.4, 11.0, 14.0, 12.6], 'us:TFC': [8.7, 10.3, 11.8, 12.9], 'us:PRU': [9.6, 8.9, 9.4, 7.8],
+    'us:SMCI': [15.5, 24.9, 15.9, 17.4], 'us:APTV': [27.3, 18.5, 9.7, 9.7], 'us:LEN': [5.8, 10.9, 9.5, 12.9], 'us:NVR': [9.4, 15.1, 16.1, 16.7], 'us:FIS': [10.2, 9.7, 15.5, 11.6],
+    'ndx:ALNY': [171], 'adr:VALE': [4.2, 8.7, 6.2, 7.1], 'adr:VIPS': [8.8, 7.5, 5.9, 7.3], 'adr:MNSO': [31.4, 19.4, 20.1, 14.0],
+    'adr:EDU': [71.1, 34.7, 24.1], 'hk:09901': [71.1, 34.7, 24.1], 'adr:SE': [162, 143, 50.6], 'adr:PAGS': [10.1, 11.9, 5.8, 7.4], 'adr:STNE': [37.2, 18.0, 6.8, 8.3],
+  }
+
+  it('公司页换成新结论、新情景和新报告，旧结论留档；没有一家到便宜价', () => {
+    expect(leadRows.map(s => s.key)).toEqual(Object.keys(YEAR_END))
+    for (const study of leadRows) {
+      const c = pages.get(study.key)!
+      const [low, base, high] = priceStudy(study).values
+      expect([c.headline, c.rating, c.auto], study.key).toEqual([study.headline, study.rating, false])
+      expect(c.plainLead, study.key).toBeUndefined()
+      expect(c.researchReport, study.key).toBe(`${LEAD_REPORT}#${study.key.replace(':', '-')}`)
+      expect(researchDateOf(c.marketRefresh?.originalAsOf ?? c.asOf), study.key).toEqual({ date: LEAD_REVIEW_DATE, basis: 'research' })
+      expect(applyHoldingReview(c), study.key).toBe(c)
+      const was = /评级(?:由|仍是)「([^」]+)」/.exec(study.change!)?.[1]
+      expect(was, study.key).toBeTruthy()
+      expect(metric(c, '上轮评级存档'), study.key).toContain(was)
+      const { price, priceDate } = c.marketRefresh!
+      if (priceDate === '2026-12-23') expect(price, study.key).toBeGreaterThan(gateOf(study))
+      expect(studyValuation({ ...c, marketRefresh: { ...c.marketRefresh!, priceDate: '2026-12-23' } }, study, '2026-12-25')!.value, study.key).toMatchObject({ low, base, high })
+      // 新东方港股原来没有情景价
+      if (study.key === 'hk:09901') { expect(study.change).toMatch(/^原来没有给情景价/); continue }
+      const old = /^原情景 ([\d.,]+) \/ ([\d.,]+) \/ ([\d.,]+)/.exec(study.change!)!.slice(1).map(n => Number(n.replace(/,/g, '')))
+      for (const n of old) expect(metric(c, '上轮情景假设存档').replace(/,/g, ''), `${study.key} ${n}`).toContain(String(n))
+    }
+  })
+
+  it('标题、纪律里写的便宜价和情景算出来的一致，来源齐，报告里都有', () => {
+    for (const study of leadRows) {
+      for (const text of [study.headline, study.discipline.add]) {
+        const said = Number(/到 ([\d.,]+) (?:美元|港元)(?:左右|附近)/.exec(text)![1].replace(/,/g, ''))
+        expect(Math.abs(said / gateOf(study) - 1), `${study.key} ${said}`).toBeLessThan(0.02)
+      }
+      expect(study.sources.length, study.key).toBeGreaterThanOrEqual(3)
+      expect(study.sources.every(s => s.locator && s.asOf <= study.reviewedAt), study.key).toBe(true)
+      expect(report).toContain(`id="${study.key.replace(':', '-')}"`)
+      expect(report).toContain(study.headline)
+    }
+  })
+
+  it('不靠市场重新喜欢它：基准倍数不高于过去几年年底的中间，悲观倍数低于每一年年底', () => {
+    for (const study of leadRows) {
+      const past = [...YEAR_END[study.key]].sort((a, b) => a - b)
+      const mid = (past[Math.floor((past.length - 1) / 2)] + past[Math.ceil((past.length - 1) / 2)]) / 2
+      const [bear, base] = study.model.cases.map(c => c.multiple)
+      expect(base, study.key).toBeLessThanOrEqual(mid)
+      expect(bear, study.key).toBeLessThan(past[0])
+    }
+  })
+
+  it('新东方两地股票的盈利假设是同一套，10 股港股算 1 份美股', () => {
+    const eps = (key: string) => leadRows.find(s => s.key === key)!.model.cases.map(c => c.driver)
+    eps('hk:09901').forEach((v, i) => expect(v * 10).toBeCloseTo(eps('adr:EDU')[i], 6))
   })
 })

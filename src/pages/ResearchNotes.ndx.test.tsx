@@ -52,7 +52,8 @@ describe('纳指100：单独分类', () => {
       expect(c.bullBear?.verdict).toBeTruthy()
       expect((c.segments || []).length).toBeGreaterThanOrEqual(3)
       expect((c.risk || []).length).toBeGreaterThanOrEqual(3)
-      expect(c.pitfalls?.some(x => x.includes('[MISSING]'))).toBe(true)
+      // ALNY 12-25 按第三季度重看过，缺的数写在关键数字「没有查到」一行
+      expect(c.pitfalls?.some(x => x.includes('[MISSING]')) || c.metrics.some(([k]) => k === '没有查到'), c.code).toBe(true)
     }
   })
 
@@ -131,7 +132,7 @@ describe('纳指100：单独分类', () => {
 
   it('新增公司详情页可打开，标注纳指100，且显示三情景与免责边界', async () => {
     renderAt('/research-notes/ndx/ALNY')
-    await waitFor(() => expect(screen.getAllByText(/条件价格（研究假设）/).length).toBeGreaterThan(0), { timeout: 8000 })
+    await waitFor(() => expect(screen.getAllByText(/多便宜才考虑/).length).toBeGreaterThan(0), { timeout: 8000 })
     expect(screen.getAllByText(/ALNY · 纳指100/).length).toBeGreaterThan(0)
     expect(screen.queryByText('程序化研究页')).toBeNull()
     expect(screen.getAllByText(/Bear/).length).toBeGreaterThan(0)

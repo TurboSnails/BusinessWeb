@@ -71,9 +71,13 @@ const isMarket = (m: string | undefined): m is Market => !!m && (MARKETS as read
 
 /** 折叠行上的一句：缺数据的占位不当作结论 */
 const brief = (...parts: (string | false | null | undefined)[]): string | undefined => {
-  const text = parts.filter((p): p is string => !!p && !/\[MISSING\]/.test(p)).join('；')
+  // 前面几段自带的句号先去掉，免得拼出「。；」
+  const text = parts.filter((p): p is string => !!p && !/\[MISSING\]/.test(p)).map((p, i, all) => (i < all.length - 1 ? p.replace(/[。；]+$/, '') : p)).join('；')
   return text || undefined
 }
+
+/** 表里每格都写「（估值初稿）」太挤：格子里去掉，表下面统一说一次 */
+const noDraft = (text: string): string => text.replace(/（(?:估值初稿|旧情景)[^）]*）$/, '')
 
 const US_MARKETS: Market[] = ['us', 'adr', 'ndx']
 const confirmedText = (c: boolean | null): string => (c === true ? '已确认' : c === false ? '预估' : '确认未知')
@@ -148,8 +152,8 @@ export default function CompanyDetail(): JSX.Element {
     </div>
   )
 
-  const DataTable = ({ label, heads, rows }: { label: string; heads?: string[]; rows: React.ReactNode[][] }): JSX.Element => (
-    <TableWrap label={label}>
+  const DataTable = ({ label, heads, rows, stack }: { label: string; heads?: string[]; rows: React.ReactNode[][]; /** 手机上怎么叠成小卡片，见 invest-company-refine.css 的 .cd-stack */ stack: 'seg' | 'scen5' | 'scen4' | 'pair' }): JSX.Element => (
+    <TableWrap label={label} className={`cd-stack cd-stack--${stack}`}>
       <table className="ui-table rn-table rn-table--top">
         {heads && <thead><tr>{heads.map(h => <th key={h} scope="col">{h}</th>)}</tr></thead>}
         <tbody>{rows.map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j}>{scrubMissing(c)}</td>)}</tr>)}</tbody>
@@ -267,21 +271,29 @@ export default function CompanyDetail(): JSX.Element {
   const pool = [...company.next, ...company.thesis, ...company.risk, ...activeMetrics.map(([l, v]) => `${l}：${v}`)]
   const pick = (re: RegExp): string | undefined => pool.find(t => re.test(t))
   const dz = company.discipline
-  const discipline: [string, string | undefined][] = [
-    ['条件价格（研究假设）', dz?.zone || pick(/买入区|买入观察|观察买入|买入区间|首次关注|重仓区|核心买入/)],
-    ['加仓条件（研究假设）', dz?.add || pick(/确认加仓|加仓|突破|确认.{0,6}(后|才)/)],
-    ['减仓 / 止盈', dz?.trim || pick(/减仓|止盈|兑现|卖出区|首减/)],
-    ['失效条件', dz?.invalid || company.risk.find(t => /证伪|失效|跌破|连续|低于|恶化/.test(t)) || company.risk[0]],
-    ['仓位原则', dz?.position || pick(/仓位|建议仓位|不超过|上限/)],
+  // 旧情景停用以后，照旧价位写的买卖线也不能再当真
+  const paused = !!company.scenarios?.some(x => isPausedScenarioChange(x.change))
+  const discipline: [string, string | undefined][] = paused ? [
+    ['多便宜才考虑', '旧估价已经停用，等按最新财报重新算'],
+    ['什么时候再看', '按最新财报重新算完以后'],
+    ['什么时候卖', undefined],
+    ['什么情况说明看错了', dz?.invalid || company.risk.find(t => /证伪|失效|跌破|连续|低于|恶化/.test(t)) || company.risk[0]],
+    ['放多少钱', undefined],
+  ] : [
+    ['多便宜才考虑', dz?.zone || pick(/买入区|买入观察|观察买入|买入区间|首次关注|重仓区|核心买入/)],
+    ['什么时候再看', dz?.add || pick(/确认加仓|加仓|突破|确认.{0,6}(后|才)/)],
+    ['什么时候卖', dz?.trim || pick(/减仓|止盈|兑现|卖出区|首减/)],
+    ['什么情况说明看错了', dz?.invalid || company.risk.find(t => /证伪|失效|跌破|连续|低于|恶化/.test(t)) || company.risk[0]],
+    ['放多少钱', dz?.position || pick(/仓位|建议仓位|不超过|上限/)],
   ]
   // 缺项时按研究标准补默认条款，并明确标注（不冒充公司专属结论）
   // 用 pageScen（已剥离暂停存档），避免把「待重估」极端乐观价写进默认减仓条款
   const bullScenario = pageScen.scenarios?.find(x => x.name === '乐观' || x.name === '牛市') ?? pageScen.scenarios?.[2]
   const bullOk = bullScenario?.price.status === 'ok' ? scenarioPriceText(bullScenario.price) : undefined
   const bullPrice = bullOk || (!pageScen.scenarios?.length && scenRows ? `${scenRows[2][1]}` : undefined)
-  const std = '（按研究标准默认条款）'
-  if (!discipline[2][1]) discipline[2][1] = `${bullPrice ? `接近乐观情景价 ${bullPrice}，或` : ''}盈利预期不再改善、赔率变差时分批处理${std}`
-  if (!discipline[4][1] && /观察|回避|暂不|等待|不追|谨慎/.test(rating)) discipline[4][1] = `赔率未达约 2:1，按研究标准只放候选池跟踪，不建仓${std}`
+  const std = '（默认做法）'
+  if (!discipline[2][1] && !paused) discipline[2][1] = `${bullPrice ? `涨到接近乐观价 ${bullPrice}，或者` : ''}赚的钱不再变多时，分批卖${std}`
+  if (!discipline[4][1] && /观察|回避|暂不|等待|不追|谨慎/.test(rating)) discipline[4][1] = `先放观察名单，不买${std}`
   const disciplineFilled = discipline.filter(d => d[1]).length
   const completeness: [string, boolean][] = [
     ['公司简介', !!company.profile],
@@ -443,7 +455,6 @@ export default function CompanyDetail(): JSX.Element {
 
   const figures = keyFigures(activeMetrics, company.market)
   const heading = figuresHeading(figures)
-  const paused = !!company.scenarios?.some(x => isPausedScenarioChange(x.change))
   const oldTag = researchOutdated && researchDate ? `财报前的研究 · ${researchDate.date}` : undefined
   // 旧情景已停用时，结论里的赔率与价位也是旧的，要当面写明
   const headlineTag = oldTag ?? (paused ? `旧情景已停用，文中赔率与价位待重估${researchDate ? ` · ${researchDate.date}` : ''}` : undefined)
@@ -562,8 +573,8 @@ export default function CompanyDetail(): JSX.Element {
           )}
           {(bulls.length > 0 || bears.length > 0) && (
             <div className="rf-grid2">
-              {points('看多', bulls, <TrendingUp className="rf-icon" aria-hidden="true" />)}
-              {points('看空与证伪', bears, <ShieldCheck className="rf-icon" aria-hidden="true" />)}
+              {points('好的地方', bulls, <TrendingUp className="rf-icon" aria-hidden="true" />)}
+              {points('要担心的', bears, <ShieldCheck className="rf-icon" aria-hidden="true" />)}
             </div>
           )}
           <CompanyFold title="决策信号汇总" icon={Gauge} defaultOpen={conflictCount > 0} summary={conflictCount ? `有 ${conflictCount} 处信号分歧` : brief(signals.notes[0]) ?? '各信号的结论、依据与方向'}>
@@ -572,7 +583,7 @@ export default function CompanyDetail(): JSX.Element {
             </div>
           </CompanyFold>
           {hasReport && (
-            <CompanyFold title={company.researchReport ? '本轮事实复核与估值初稿' : '本轮公告复核'} icon={FileSearch} summary={brief([company.evidenceReview?.question, company.evidenceReview?.finding].join('')) ?? '核对了哪些原件、还缺什么，附完整报告'}>
+            <CompanyFold title={company.researchReport ? '这次查了什么' : '这次核对了哪些公告'} icon={FileSearch} summary={brief([company.evidenceReview?.question, company.evidenceReview?.finding].join('')) ?? '核对了哪些原件、还缺什么，附完整报告'}>
             <Card id="cd-research-report" title={company.researchReport ? '公司研究 · 本轮事实复核与估值初稿' : '腾讯自选股投研专家团 · 本轮公告复核'}>
               {company.evidenceReview ? <>
                 <p className="rn-text"><strong>{company.evidenceReview.question}</strong></p>
@@ -592,8 +603,8 @@ export default function CompanyDetail(): JSX.Element {
           <nav className="rf-panel cd-next-links" aria-label="继续看">
             {([
               ['company-scenarios', LineChart, '估值与情景', scenarioLine],
-              ['cd-earnings-track', CalendarClock, '财报预期追踪', earningsText],
-              ['cd-discipline', ClipboardCheck, '纪律、后续验证与数据口径', (paused ? undefined : brief(company.next[0])) ?? (paused ? '价位待重估；含验证日历与口径说明' : '买入纪律、验证日历与口径说明')],
+              ['cd-earnings-track', CalendarClock, '财报和预期', earningsText],
+              ['cd-discipline', ClipboardCheck, '多少钱才考虑、接下来看什么', (paused ? undefined : brief(company.next[0])) ?? (paused ? '价位待重估；含验证日历与口径说明' : '买入纪律、验证日历与口径说明')],
             ] as const).map(([id, Icon, title, text]) => (
               <a key={id} className="rf-row" href={`#${id}`}>
                 <span className="rf-mono" aria-hidden="true"><Icon className="rf-icon" /></span>
@@ -614,7 +625,9 @@ export default function CompanyDetail(): JSX.Element {
           <Card id="cd-profile" title="公司简介与业务分布">
             {company.profile ? <p className="rn-text">{displayMissing(company.profile)}</p> : <p className="rn-text">{pending('公司简介')}</p>}
             {company.segments
-              ? <DataTable label="业务分布" heads={['业务 / 分部', '占比', '说明']} rows={company.segments.map(r => [r.name, <span className="rn-nowrap">{r.share || '—'}</span>, r.note || ''])} />
+              ? !company.segments.some(r => r.share && !/^(—|\[MISSING\])/.test(r.share)) && new Set(company.segments.map(r => r.note ?? '')).size === 1
+                ? <p className="rn-text">主要业务：{company.segments.map(r => r.name).join('、')}。各占多少还没查到。</p>
+                : <DataTable stack="seg" label="业务分布" heads={['业务 / 分部', '占比', '说明']} rows={company.segments.map(r => [r.name, <span className="rn-nowrap">{r.share || '—'}</span>, r.note || ''])} />
               : pending('业务分布')}
           </Card>
           </CompanyFold>
@@ -675,7 +688,7 @@ export default function CompanyDetail(): JSX.Element {
               </Card>
             )
           })()}</CompanyFold>}
-          <CompanyFold title="财报预期追踪" icon={CalendarClock} summary={earningsText}>
+          <CompanyFold title="财报和预期" icon={CalendarClock} summary={earningsText}>
             <EarningsTrack market={company.market} code={company.code} onSummary={onEarningsSummary} />
           </CompanyFold>
           <CompanyFold title="财务历史" icon={History} defaultOpen summary={historyText}>
@@ -691,8 +704,8 @@ export default function CompanyDetail(): JSX.Element {
             </CompanyFold>
           )}
 
-          <CompanyFold title="增长与护城河 / 核心逻辑" icon={BookOpenCheck} summary={brief(company.thesis[0]) ?? '待补充'}>
-          <Card id="cd-thesis" title="增长与护城河 / 核心逻辑">
+          <CompanyFold title="靠什么赚钱，能不能守住" icon={BookOpenCheck} summary={brief(company.thesis[0]) ?? '待补充'}>
+          <Card id="cd-thesis" title="靠什么赚钱，能不能守住">
             {company.thesis.length > 0 ? company.thesis.map((t, i) => row(t, i)) : pending('')}
             {company.thesisSource && (
               <p className="rn-footnote">
@@ -721,35 +734,33 @@ export default function CompanyDetail(): JSX.Element {
           <CompanyFold title="几套估值怎么看" icon={Scale} defaultOpen summary={rolesLine}>
             <CompanyValuationBasis {...headerProps} />
           </CompanyFold>
-          <CompanyFold title="三情景估值" icon={LineChart} defaultOpen summary={scenarioLine}>
-          <Card title="三情景估值" id="company-scenarios">
+          <CompanyFold title="好、中、坏三种情况值多少" icon={LineChart} defaultOpen summary={scenarioLine}>
+          <Card title="好、中、坏三种情况值多少" id="company-scenarios">
             {pageScen.source === 'research' && company.scenarios?.some(s => isPausedScenarioChange(s.change)) && (
-              <p className="rn-footnote">标注「待重估」的价格仅供查阅历史假设，已从本页的估值信号、图表和估值对账中排除。</p>
+              <p className="rn-footnote">这是以前算的旧价，已经停用，只留着给你查，页面别处都没有用它。</p>
             )}
             {pageScen.source === 'note' && !pageScen.researchMatches ? (
               <>
-                <DataTable label="三情景估值" heads={['情景', '情景价', '相对价格锚点', '来源']}
+                <DataTable label="三种情况值多少" stack="scen4" heads={['情况', '值多少', '和现价比', '来源']}
                   rows={(pageScen.scenarios ?? []).map(r => [
                     <span className="rn-nowrap">{r.name}</span>,
-                    <strong className="rn-strong rn-nowrap">{scenarioPriceText(r.price)}</strong>,
+                    <strong className="rn-strong rn-nowrap">{noDraft(scenarioPriceText(r.price))}</strong>,
                     <span className="rn-nowrap">{price && r.price.value ? `${r.price.value >= price ? '+' : ''}${((r.price.value / price - 1) * 100).toFixed(1)}%` : '—'}</span>,
                     <span className="rn-small-metrics">{pageScen.label}</span>,
                   ])} />
                 {pageScen.originalLine && <p className="rn-footnote cd-scenarios-original">{pageScen.originalLine}。</p>}
               </>
             ) : company.scenarios ? (
-              <DataTable label="三情景估值" heads={['情景（概率）', '盈利与倍数假设', '隐含价', '相对现价', '触发 / 证伪']}
+              <DataTable label="三种情况值多少" stack="scen5" heads={['情况', '假设', '值多少', '和现价比', '看到什么算数']}
                 rows={company.scenarios.map(r => [
-                  <span className="rn-nowrap">{r.name}{r.prob ? `（${r.prob}）` : ''}</span>,
-                  <span className="rn-cell-wide">{r.assumption}{r.multiple && (firstCoverage || cnRevalued
-                    ? <><br /><strong>{r.multiple}</strong></>
-                    : `；倍数 ${r.multiple}`)}</span>,
-                  <strong className="rn-strong rn-nowrap">{scenarioPriceText(r.price)}</strong>,
-                  <span className="rn-nowrap">{r.change}</span>,
+                  <span className="rn-nowrap">{r.name}{r.prob && r.prob !== '—' ? `（${r.prob}）` : ''}</span>,
+                  <span className="rn-cell-wide">{r.assumption}{r.multiple && <><br /><strong>{r.multiple}</strong></>}</span>,
+                  <strong className="rn-strong rn-nowrap">{noDraft(scenarioPriceText(r.price))}</strong>,
+                  <span className="rn-nowrap">{isPausedScenarioChange(r.change) ? '停用了' : noDraft(r.change)}</span>,
                   <span className="rn-small-metrics">{r.trigger}</span>,
                 ])} />
             ) : scenRows ? (
-              <DataTable label="三情景估值" heads={['情景', '隐含价', '相对价格锚点', '触发 / 证伪方向']} rows={scenRows} />
+              <DataTable label="三种情况值多少" stack="scen4" heads={['情况', '值多少', '和现价比', '看到什么算数']} rows={scenRows} />
             ) : (
               scenText ? <p className="rn-text">{displayMissing(scenText)}</p> : pending('三情景估值表')
             )}
@@ -758,11 +769,11 @@ export default function CompanyDetail(): JSX.Element {
               ? '按 2027 年底的盈利、普通股权益或收入假设除以估值股本，再乘对应倍数。情景价未折现，不含股息和交易成本。'
               : firstCoverage
               ? '情景价对应 2027 年底，按每股盈利乘市盈率或每股收入乘市销率估算，并按股价币种列示。未计股息和交易费用，未折现至今日。'
-              : '情景价 = 正常化 EPS × 合理倍数，为研究假设，不是目标价；概率与期望收益如有，也不是历史回测胜率。'}</p>
+              : '算法：每股能赚多少 × 给多少倍。每股盈利和倍数都是研究假设，价格是估算的初稿，不是目标价，也不保证能到。'}</p>
           </Card>
           </CompanyFold>
           {valuationReconcile.sources.length > 0 && (
-            <CompanyFold title="估值对账" icon={ListChecks} defaultOpen={!!reconcileConflict} summary={brief(GRADE_LABEL[valuationReconcile.grade], `${valuationReconcile.sources.length} 个来源，${valuationReconcile.sources.filter(x => x.weight > 0).length} 个计权`)}>
+            <CompanyFold title="几种算法对不对得上" icon={ListChecks} defaultOpen={!!reconcileConflict} summary={brief(GRADE_LABEL[valuationReconcile.grade], `${valuationReconcile.sources.length} 个来源，${valuationReconcile.sources.filter(x => x.weight > 0).length} 个计权`)}>
               <ReconcileCard rec={valuationReconcile} />
             </CompanyFold>
           )}
@@ -770,12 +781,12 @@ export default function CompanyDetail(): JSX.Element {
           <CompanyFold title={`综合估值 · ${v ? STATUS_LABEL[v.status] : '等待数据'}`} icon={Landmark} summary={valuationLine}>
             <CompanyValuationDetail company={company} note={note} oneSet={oneSet && pageScen.source === 'research'} />
           </CompanyFold>
-          <CompanyFold title="快速 DCF（简版）" icon={Calculator} summary={dcfLine}>
+          <CompanyFold title="自己按现金流算一算" icon={Calculator} summary={dcfLine}>
           <div id="cd-quick-dcf" data-cd-title="快速 DCF（简版）">
             <QuickDcf market={company.market} code={company.code} name={company.name} price={dcfPrice} priceDate={priceAge?.date} />
           </div>
           </CompanyFold>
-          <CompanyFold title="价格走势与情景价位" icon={CandlestickChart} summary={price ? `现价 ${price.toLocaleString('en-US', { maximumFractionDigits: 2 })}（${priceAge?.date ?? '日期待核'}），日线、周线与研究价位` : '日线、周线与研究价位'}>
+          <CompanyFold title="股价走势" icon={CandlestickChart} summary={price ? `现价 ${price.toLocaleString('en-US', { maximumFractionDigits: 2 })}（${priceAge?.date ?? '日期待核'}），日线、周线与研究价位` : '日线、周线与研究价位'}>
           <CompanyChartSection
             market={company.market}
             code={company.code}
@@ -799,17 +810,17 @@ export default function CompanyDetail(): JSX.Element {
           </>)}
 
           {group(COMPANY_TABS[3].id, '风险与反证', <>
-          <CompanyFold title="风险与证伪" icon={ShieldAlert} defaultOpen summary={company.risk.length ? `${company.risk.length} 条，先看能推翻结论的` : '待补充'}>
-          <Card id="cd-risk" title="风险与证伪">
+          <CompanyFold title="最可能看错在哪" icon={ShieldAlert} defaultOpen summary={company.risk.length ? `${company.risk.length} 条，先看第一条` : '待补充'}>
+          <Card id="cd-risk" title="最可能看错在哪">
             {company.risk.length > 0 ? company.risk.map((t, i) => row(t, i, true)) : pending('')}
           </Card>
           </CompanyFold>
 
-          <CompanyFold title="多空交锋" icon={MessagesSquare} defaultOpen summary={brief(company.bullBear?.verdict) ?? '本页未做多空对抗检验'}>
-          <Card id="cd-bullbear" title="多空交锋">
+          <CompanyFold title="正反两面" icon={MessagesSquare} defaultOpen summary={brief(company.bullBear?.verdict) ?? '本页未做多空对抗检验'}>
+          <Card id="cd-bullbear" title="正反两面">
             {company.bullBear ? (
               <>
-                {([['多头最强论点', company.bullBear.bull], ['空头最强论点', company.bullBear.bear], ['裁决', company.bullBear.verdict]] as const).map(([name, text]) => (
+                {([['看好的理由', company.bullBear.bull], ['担心的理由', company.bullBear.bear], ['结论', company.bullBear.verdict]] as const).map(([name, text]) => (
                   <div key={name} className="rn-bullbear">
                     <span className="rf-tag">{name}</span>
                     <p>{displayMissing(text)}</p>
@@ -823,16 +834,16 @@ export default function CompanyDetail(): JSX.Element {
           </>)}
 
           {group(COMPANY_TABS[4].id, '决策与跟踪', <>
-          <CompanyFold title="结论与买入纪律" icon={Target} defaultOpen summary={brief(discipline[0][1]) ?? '条件价格待补充'}>
-          <Card id="cd-discipline" title="结论与买入纪律">
-            <DataTable label="买入纪律" rows={discipline.map(([label, text]) => [<span className="rn-nowrap">{label}</span>, text || pending('')])} />
-            <p className="rn-footnote">价位均为条件化研究区间，不是交易指令；未列出的项按“最终返回标准”尚待补充。</p>
+          <CompanyFold title="多少钱才考虑" icon={Target} defaultOpen summary={(discipline[0][1]?.startsWith('约 ') ? discipline[0][1].split('：')[0] : brief(discipline[0][1])) ?? '还没有算出来'}>
+          <Card id="cd-discipline" title="多少钱才考虑">
+            <DataTable stack="pair" label="多少钱才考虑" rows={discipline.filter(d => d[1] || !paused).map(([label, text]) => [<span className="rn-nowrap">{label}</span>, text || pending('')])} />
+            <p className="rn-footnote">这些价位是研究用的假设，不是叫你买卖。</p>
           </Card>
           </CompanyFold>
 
-          <CompanyFold title="后续验证 / 操作参考" icon={ClipboardCheck} defaultOpen summary={brief(company.calendar?.[0]) ?? brief(company.next[0]) ?? '待补充'}>
-          <Card id="cd-next" title="后续验证 / 操作参考">
-            {(company.next.length > 0 || company.calendar) ? [...company.next, ...(company.calendar || [])].map((t, i) => (
+          <CompanyFold title="接下来看什么" icon={ClipboardCheck} defaultOpen summary={brief(company.calendar?.[0]) ?? brief(company.next[0]) ?? '待补充'}>
+          <Card id="cd-next" title="接下来看什么">
+            {(company.next.length > 0 || company.calendar) ? [...company.next, ...(company.calendar || [])].filter(t => !paused || !/买入区|买入观察|(加仓|减仓).*[$¥]/.test(t)).map((t, i) => (
               <div key={i} className="rn-check">
                 <ArrowRight size={16} aria-hidden="true" />
                 <span>{displayMissing(t)}</span>
@@ -842,16 +853,16 @@ export default function CompanyDetail(): JSX.Element {
           </CompanyFold>
 
           {(company.pitfalls || company.aiNote) && (
-            <CompanyFold title="口径与陷阱" icon={AlertTriangle} summary={brief(company.pitfalls?.[0]) ?? brief(company.aiNote)}>
-            <Card id="cd-pitfalls" title="口径与陷阱">
+            <CompanyFold title="容易看错的地方" icon={AlertTriangle} summary={brief(company.pitfalls?.[0]) ?? brief(company.aiNote)}>
+            <Card id="cd-pitfalls" title="容易看错的地方">
               {(company.pitfalls || []).map((t, i) => row(t, i, true))}
               {company.aiNote && row(`AI 的位置：${company.aiNote}`, 99)}
             </Card>
             </CompanyFold>
           )}
 
-          <CompanyFold title="数据口径" icon={Info} summary={`行情 ${priceAge?.date ?? '日期待核'}，研究 ${researchDate?.date ?? '日期未知'}`}>
-          <Card id="cd-asof" title="数据口径">
+          <CompanyFold title="数据是哪天的" icon={Info} summary={`行情 ${priceAge?.date ?? '日期待核'}，研究 ${researchDate?.date ?? '日期未知'}`}>
+          <Card id="cd-asof" title="数据是哪天的">
             <p className="rn-text">{displayMissing(oneSet ? company.asOf.replace('。原研究：', '。研究：') : company.asOf)}</p>
             <p className="rn-text">收录批次：{company.batch}</p>
             {company.url && (

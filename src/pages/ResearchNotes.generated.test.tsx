@@ -136,7 +136,7 @@ describe('补全公司：研究笔记列表与详情', () => {
     renderAt('/research-notes/us/DUK')
     await waitFor(() => expect(screen.getAllByText('程序化研究页').length).toBeGreaterThan(0), { timeout: 15000 })
     expect(screen.getAllByText(/Bear/).length).toBeGreaterThan(0)
-    expect(screen.getAllByText(/条件价格（研究假设）/).length).toBeGreaterThan(0)
+    expect(screen.getAllByText(/多便宜才考虑/).length).toBeGreaterThan(0)
   }, 20_000)
 
   it('比亚迪详情页显示本轮复核并替换程序化结论', async () => {
@@ -224,7 +224,7 @@ describe('林奇分组、港股、导出', () => {
 
   it('美股非标普原件复核页：台积电列明估值缺口与完整来源，隐藏旧筛选卡', async () => {
     renderAt('/research-notes/adr/TSM')
-    await waitFor(() => expect(screen.getAllByText(/条件价格（研究假设）/).length).toBeGreaterThan(0), { timeout: 8000 })
+    await waitFor(() => expect(screen.getAllByText(/多便宜才考虑/).length).toBeGreaterThan(0), { timeout: 8000 })
     expect(screen.queryByText('程序化研究页')).toBeNull()
     // 估值缺口：情景未折现、未认证；上一轮列的待补证据仍可查
     expect(document.querySelector('#company-scenarios')?.textContent).toMatch(/悲观.*基准.*乐观/s)
@@ -238,14 +238,14 @@ describe('林奇分组、港股、导出', () => {
 
   it('港股手工研究页：建设银行详情页有三情景与买入区，且不再标程序化', async () => {
     renderAt('/research-notes/hk/00939')
-    await waitFor(() => expect(screen.getAllByText(/条件价格（研究假设）/).length).toBeGreaterThan(0), { timeout: 8000 })
+    await waitFor(() => expect(screen.getAllByText(/多便宜才考虑/).length).toBeGreaterThan(0), { timeout: 8000 })
     expect(screen.queryByText('程序化研究页')).toBeNull()
     expect(screen.getAllByText(/Bear/).length).toBeGreaterThan(0)
   })
 
   it('补充覆盖的公司：必和必拓使用本轮原件证据，历史第三方结论不覆盖', async () => {
     renderAt('/research-notes/adr/BHP')
-    await waitFor(() => expect(screen.getAllByText(/条件价格（研究假设）/).length).toBeGreaterThan(0), { timeout: 8000 })
+    await waitFor(() => expect(screen.getAllByText(/多便宜才考虑/).length).toBeGreaterThan(0), { timeout: 8000 })
     expect(screen.queryByText('程序化研究页')).toBeNull()
     expect(screen.getAllByText(/原件财务核读/).length).toBeGreaterThan(0)
     expect(screen.getByRole('link', { name: '查看本轮完整报告与一手来源' }).getAttribute('href')).toContain('adr-2026-10-07/BHP.html')
@@ -253,7 +253,7 @@ describe('林奇分组、港股、导出', () => {
 
   it('补充覆盖的港股：药明康德详情页可打开', async () => {
     renderAt('/research-notes/hk/02359')
-    await waitFor(() => expect(screen.getAllByText(/条件价格（研究假设）/).length).toBeGreaterThan(0), { timeout: 8000 })
+    await waitFor(() => expect(screen.getAllByText(/多便宜才考虑/).length).toBeGreaterThan(0), { timeout: 8000 })
     expect(screen.queryByText('程序化研究页')).toBeNull()
   })
 })
@@ -404,7 +404,7 @@ describe('研究页不构成买卖建议（与书的立场一致）', () => {
     expect(screen.getAllByRole('note').some(n => /不是买卖建议/.test(n.textContent ?? ''))).toBe(true)
     cleanup()
     renderAt('/research-notes/adr/TSM')
-    await waitFor(() => expect(screen.getAllByText(/条件价格（研究假设）/).length).toBeGreaterThan(0), { timeout: 8000 })
+    await waitFor(() => expect(screen.getAllByText(/多便宜才考虑/).length).toBeGreaterThan(0), { timeout: 8000 })
     expect(screen.getAllByRole('note').some(n => /盈亏比只比较情景价差/.test(n.textContent ?? ''))).toBe(true)
     expect(screen.queryByText(/小仓位/)).toBeNull()
   })
