@@ -6,6 +6,8 @@ import EtfTrendRemark from './EtfTrendRemark'
 
 /** 超过这么多字就先收起，点「展开」看全文 */
 const CLAMP_CHARS = 64
+/** 笔记写了超过这么多天就算过期：只留日期，原话点开才看，免得和今天的走势标签打架 */
+const STALE_DAYS = 45
 
 const localToday = (): string => new Date().toLocaleDateString('sv-SE')
 
@@ -33,6 +35,7 @@ export default function EtfDocumentRemark({ code, today }: { code: string; today
   const { date, text } = parseRemark(remark)
   const ref = today ?? localToday()
   const age = date ? daysBetween(date, ref) : null
+  const stale = age != null && age > STALE_DAYS
   const long = text.length > CLAMP_CHARS
   return (
     <div className="etf-note">
@@ -41,10 +44,10 @@ export default function EtfDocumentRemark({ code, today }: { code: string; today
           {shortDate(date, ref)} 笔记{age != null && age > 0 ? ` · ${age} 天前` : ''}
         </span>
       )}
-      <span className={`etf-note__text${long && !open ? ' is-clamped' : ''}`}><EtfTrendRemark remark={text} /></span>
-      {long && (
+      {(!stale || open) && <span className={`etf-note__text${long && !open ? ' is-clamped' : ''}`}><EtfTrendRemark remark={text} /></span>}
+      {(long || stale) && (
         <button type="button" className="etf-note__more" aria-expanded={open} onClick={() => setOpen(v => !v)}>
-          {open ? '收起' : '展开'}
+          {open ? '收起' : stale ? '已过期，看当时怎么说' : '展开'}
         </button>
       )}
     </div>

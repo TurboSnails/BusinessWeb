@@ -69,7 +69,7 @@ function TodayCard({ summary, status, premium }: { summary: EtfSummary; status: 
     note={`数据到 ${summary.asOf}。走势不代表贵不贵。`} />
 }
 
-/** open：手机上默认收起，只看标题和走势汇总；筛选、排序过就全部打开。换状态靠外层 key 重建，中间手动开合不受影响 */
+/** open：默认收起，只看标题和走势汇总（电脑上宽基那组开着）；筛选、排序过就全部打开。换状态靠外层 key 重建，中间手动开合不受影响 */
 function ListSection({ def, views, premiums, sort, onSort, asOf, open }: {
   def: SectionDef; views: EtfView[]; premiums: ReadonlyMap<string, number>; sort: SortState; onSort(key: SortKey): void; asOf: string | null; open: boolean
 }): JSX.Element {
@@ -106,7 +106,7 @@ export default function IndustryEtf(): JSX.Element {
   const listRef = useRef<HTMLDivElement>(null)
   const phone = useMediaQuery('(max-width: 767px)')
   const touched = sort !== null || filters.q !== '' || filters.section !== 'all' || filters.trend !== 'all'
-  const open = touched || !phone
+  const openOf = (id: string): boolean => touched || (!phone && id === TOP_SECTIONS[0].id)
 
   const views = useMemo(() => joinTech(ROWS, tech), [tech])
   const summary = useMemo(() => summarize(views), [views])
@@ -172,7 +172,7 @@ export default function IndustryEtf(): JSX.Element {
 
       {TOP_SECTIONS.map(def => {
         const rows = bySection(def.id)
-        return rows.length > 0 ? <ListSection key={`${def.id}${open}`} open={open} def={def} views={rows} premiums={premiums} sort={sort} onSort={onHeaderSort} asOf={summary.asOf} /> : null
+        return rows.length > 0 ? <ListSection key={`${def.id}${openOf(def.id)}`} open={openOf(def.id)} def={def} views={rows} premiums={premiums} sort={sort} onSort={onHeaderSort} asOf={summary.asOf} /> : null
       })}
 
       {groupViews.length > 0 && (
@@ -186,13 +186,13 @@ export default function IndustryEtf(): JSX.Element {
             </span>
           </div>
           {groupViews.map(({ def, rows }) => (
-            <ListSection key={`${def.id}${open}`} open={open} def={def} views={rows} premiums={premiums} sort={sort} onSort={onHeaderSort} asOf={summary.asOf} />
+            <ListSection key={`${def.id}${openOf(def.id)}`} open={openOf(def.id)} def={def} views={rows} premiums={premiums} sort={sort} onSort={onHeaderSort} asOf={summary.asOf} />
           ))}
         </section>
       )}
 
       <section id="etf-method" className="industry-group-section" aria-labelledby="etf-method-title">
-        <details key={`method${phone}`} className="industry-group-card etf-method" open={!phone} data-outline-open="">
+        <details className="industry-group-card etf-method" data-outline-open="">
           <summary className="summary-plain industry-group-header">
             <h2 id="etf-method-title" className="industry-group-title">指标依据</h2>
             <ChevronDown className="industry-group-chevron industry-group-chevron--end" size={18} aria-hidden="true" />

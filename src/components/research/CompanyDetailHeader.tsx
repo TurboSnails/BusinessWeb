@@ -317,10 +317,29 @@ function Odds({ view, note, currency, bearLabel }: { bearLabel: string; view: He
         <div className="rf-metric rf-metric--lg"><dt className="rf-sub">盈亏比</dt><dd><b>{o.ratio === null ? '—' : `${o.ratio.toFixed(2)} : 1`}</b></dd></div>
       </dl>
       <p className="rf-sub">
-        {o.note && `${o.note}。`}2:1 研究门槛{note?.rating && note.bar ? ` ${note.bar}` : `约 ${formatMoneyAmount(Number(o.threshold.toFixed(2)), currency)}`}，未认证为买点
+        {o.note && `${o.note}。`}便宜价{note?.rating && note.bar ? ` ${note.bar}` : `约 ${formatMoneyAmount(Number(o.threshold.toFixed(2)), currency)}`}：到了这里，往上的空间才有往下的两倍。不等于可以买
       </p>
     </>
   )
+}
+
+/**
+ * 重点块放哪套估价：程序另算的综合估值没有兑现日、或待核没采用时，改放研究里的三档，
+ * 和下面「一句话结论」用同一套数；综合估值只留一句，推导仍在估值标签。
+ */
+function heroBundleOf(props: CompanyDetailHeaderProps, model: ReturnType<typeof headerModel>): { bundle: HeaderScenarioBundle; swapped: boolean } {
+  const { bundle, twoSets, timing, researchTriple, researchLabel } = model
+  const swapped = twoSets && bundle.source !== 'note' && (bundle.source === 'valuation-unreliable' || timing?.kind === 'undated')
+  if (!swapped) return { bundle, swapped }
+  const base = researchTriple.base?.parsed
+  return {
+    swapped,
+    bundle: {
+      source: 'research', title: bundle.title, triple: researchTriple, price: props.price,
+      baseValue: base?.kind === 'point' ? base.value : undefined,
+      premiumLabel: '', currency: props.currency, sourceLabel: researchLabel,
+    },
+  }
 }
 
 export default function CompanyDetailHeader(props: CompanyDetailHeaderProps): JSX.Element {
@@ -329,7 +348,11 @@ export default function CompanyDetailHeader(props: CompanyDetailHeaderProps): JS
     isCandidate, onToggleCandidate, candidateLink, valuationHref, dcfHref, notesHref, nextReport, ratingTone,
     back, metaDates, freshnessNotice, freshness, freshnessStatus, unverified, researchTag,
   } = props
-  const { bundle, researchLabel, researchTriple, twoSets, timing, noteEmpty } = headerModel(props)
+  const model = headerModel(props)
+  const { researchLabel, researchTriple, twoSets, noteEmpty } = model
+  const { bundle, swapped } = heroBundleOf(props, model)
+  const timing = swapped ? undefined : model.timing
+  const spare = swapped ? model.bundle : null
   // 只有一套情景时统一叫「悲观 / 基准 / 乐观」，与三情景表同名
   const { bear, bull } = bundle.triple
   const shown = bundle.oneSet ? { ...bundle.triple, bear: bear && { ...bear, label: '悲观' }, bull: bull && { ...bull, label: '乐观' } } : bundle.triple
@@ -341,7 +364,7 @@ export default function CompanyDetailHeader(props: CompanyDetailHeaderProps): JS
   const big = price !== undefined ? splitPrice(price, currency) : null
   const priceDate = dateOnly(metaDates?.priceDate)
   const researchAsOf = dateOnly(metaDates?.researchAsOf)
-  const lead = timing?.kind === 'future' ? `对应 ${timing.date}，未折现，不是目标价` : timing?.kind === 'undated' ? '没有兑现日，不作现值判断，不是目标价' : '研究假设，不是目标价'
+  const lead = timing?.kind === 'future' ? `估的是 ${timing.date} 的价，不是目标价` : timing?.kind === 'undated' ? '没写哪年能到，不和现在比，不是目标价' : '研究时的假设，不是目标价'
   const report = freshness?.report
 
   return (
@@ -389,7 +412,7 @@ export default function CompanyDetailHeader(props: CompanyDetailHeaderProps): JS
 
           <div className="cd-hero__right">
             {alert && freshnessNotice}
-            <p className="rf-sub">{noteEmpty ? noteSourceLabel(note!) : bundle.source === 'none' ? '情景价' : `${sourceName(bundle)}${bundle.source === 'valuation-unreliable' ? '待核' : ''} · ${lead}`}</p>
+            <p className="rf-sub">{noteEmpty ? noteSourceLabel(note!) : bundle.source === 'none' ? '估价' : `${sourceName(bundle)}${bundle.source === 'valuation-unreliable' ? '待核' : ''} · ${lead}`}</p>
             {bundle.source === 'valuation-unreliable' ? (
               <div className="cd-scenarios cd-scenarios--unreliable" data-source="valuation-unreliable" role="status">
                 <p className="cd-scenarios__unreliable-body">
@@ -397,6 +420,10 @@ export default function CompanyDetailHeader(props: CompanyDetailHeaderProps): JS
                   低 {displayOf(bundle.triple.bear?.parsed)}{' / '}基准 {displayOf(bundle.triple.base?.parsed)}{' / '}高 {displayOf(bundle.triple.bull?.parsed)}
                   {' · '}<a className="rn-link" href="#company-valuation">查看推导</a>
                 </p>
+              </div>
+            ) : bundle.source === 'none' ? (
+              <div className="cd-scenarios" data-source="none" role="status">
+                <p className="cd-scenarios__empty">还没有能用的估价，说不准贵还是便宜。</p>
               </div>
             ) : noteEmpty ? (
               <div className="cd-scenarios" data-source="note" role="status">
@@ -416,7 +443,13 @@ export default function CompanyDetailHeader(props: CompanyDetailHeaderProps): JS
             )}
             {view.reason && bundle.source !== 'valuation-unreliable' && <p className="rf-sub cd-hero__why">{view.reason}。</p>}
             <Odds view={view} note={note} currency={bundle.currency} bearLabel={shown.bear?.label ?? '悲观'} />
-            {twoSets && researchTriple.base && (
+            {spare && (
+              <p className="rf-sub cd-hero__other">
+                程序另算了一套：低 {displayOf(spare.triple.bear?.parsed)} / 基准 {displayOf(spare.triple.base?.parsed)} / 高 {displayOf(spare.triple.bull?.parsed)}。
+                {(spare.unreliableReasons ?? []).map(r => r.short).join('；') || '没写哪年能到这个价'}，没有采用。<a className="rn-link" href="#company-valuation">怎么算的</a>
+              </p>
+            )}
+            {!swapped && twoSets && researchTriple.base && (
               <p className="rf-sub cd-hero__other">
                 页面另有{researchLabel}，基准 {researchTriple.base.display}{outdated ? '，同样早于最近财报' : ''}；两套不合并。<a className="rn-link" href="#cd-valuation-roles">怎么看</a>
               </p>

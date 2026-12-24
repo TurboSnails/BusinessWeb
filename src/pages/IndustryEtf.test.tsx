@@ -25,6 +25,15 @@ describe('IndustryEtf', () => {
     expect(folds().every(d => d.open)).toBe(true)
   })
 
+  it('电脑上只开宽基那一组，其余先看汇总；一筛选就全部打开', () => {
+    renderPage()
+    const folds = () => [...document.querySelectorAll<HTMLDetailsElement>('details.industry-group-card:not(.etf-method)')]
+    expect(folds().filter(d => d.open).map(d => d.parentElement?.id)).toEqual(['broad-etf'])
+    fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'ETF' } })
+    expect(folds().length).toBeGreaterThan(1)
+    expect(folds().every(d => d.open)).toBe(true)
+  })
+
   it('显示 7 个行业组与 59 只 ETF，总数与各组数量一致，且行业组为二级分类', () => {
     renderPage()
     expect(screen.getByRole('note').textContent).toMatch(/行业 59（7 组）/)
@@ -73,7 +82,8 @@ describe('IndustryEtf', () => {
     expect(within(section).queryByRole('columnheader', { name: /费用/ })).toBeNull()
     expect(within(section).queryByRole('columnheader', { name: '选择理由' })).toBeNull()
     expect(within(section).getByRole('columnheader', { name: '研究笔记' })).toBeTruthy()
-    // 笔记判断前面写清笔记日期和距今天数，避免当成今天的看法
+    // 笔记判断前面写清笔记日期和距今天数，避免当成今天的看法；过了 45 天原话先收起，点开才看
+    fireEvent.click(await within(row).findByRole('button', { name: '已过期，看当时怎么说' }))
     await waitFor(() => expect(row.textContent).toMatch(/10-14 笔记( · \d+ 天前)?短期震荡偏强；这是最新文档判断。/))
     expect(within(row).getByTitle(/数据基准是 2026-10-14 收盘/)).toBeTruthy()
     expect(row.textContent).not.toContain('与510310、510330')

@@ -13,8 +13,7 @@ export function ReportFreshnessNotice({ freshness: f, status }: { freshness: Rep
     return (
       <div className="cd-fresh is-stale" role="status" data-freshness="stale">
         <p className="cd-fresh__title"><strong>{STALE_LABEL}</strong></p>
-        <p>{reportText(f.report)}，{researchDateText(f.research)}{f.noteDate ? `，专题笔记 ${f.noteDate}` : ''}。</p>
-        <p>评级和情景价都没有纳入这份财报，只作参考，不计入信号方向。文中的「最新季」也可能已过时。{link}</p>
+        <p>评级和估价都没算进{f.report ? ` ${f.report.date}${f.report.period ? `（${f.report.period}）` : ''} 的` : '最近的'}财报，只作参考；文中的「最新季」也可能已过时。{link}</p>
       </div>
     )
   }

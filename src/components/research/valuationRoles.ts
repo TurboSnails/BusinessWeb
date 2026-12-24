@@ -57,23 +57,26 @@ export function valuationRoles(input: {
   // 专题笔记晚于财报时，笔记本身是新的，但原研究仍早于财报
   const researchOutdated = !!outdatedReason(freshness)
   const bundleBase = bundle.triple.base?.parsed
+  const research = pickScenarioTriple(page.source === 'research' ? page.scenarios : null, null, currency).base
+  // 综合估值没有兑现日或待核时，页首改放研究三档（CompanyDetailHeader 的 heroBundleOf 同一条件）
+  const heroIsResearch = !bundle.oneSet && !!research && research.parsed.kind !== 'none'
+    && (bundle.source === 'valuation-unreliable' || (bundle.source === 'valuation' && valuation?.value?.kind === 'undated'))
   const head = { label: bundle.sourceLabel, base: bundleBase && bundle.triple.base?.display, gap: gapText(pointOf(bundleBase), bundle.price), value: pointOf(bundleBase) }
   if (bundle.source === 'note') {
     out.push({ key: 'note', role: freshness.kind === 'stale' ? 'expired' : 'adopted', ...head,
       note: !bundleBase ? '只给评级，不给情景价' : freshness.kind === 'stale' ? '笔记早于最近财报，只作参考，不计入信号方向' : '页首、决策信号和 K 线都用这套' })
   } else if (bundle.source === 'valuation') {
-    out.push({ key: 'valuation', role: researchOutdated ? 'check' : 'adopted', ...head,
+    out.push({ key: 'valuation', role: heroIsResearch ? 'reference' : researchOutdated ? 'check' : 'adopted', ...head,
       ...(bundle.oneSet ? { oneSet: true, note: `页首、决策信号和 K 线都用这套；${valuationNote(valuation, researchOutdated)}`.replace('；页首情景卡用这套', '') } : { note: valuationNote(valuation, researchOutdated) }) })
   } else if (bundle.source === 'valuation-unreliable') {
     out.push({ key: 'valuation', role: 'pending', ...head, note: (bundle.unreliableReasons ?? []).map(r => r.short).join('；') || '估值输入待核' })
   }
 
-  const research = pickScenarioTriple(page.source === 'research' ? page.scenarios : null, null, currency).base
   const researchValue = pointOf(research?.parsed)
   const same = pointOf(bundleBase) !== undefined && researchValue !== undefined && Math.abs(pointOf(bundleBase)! - researchValue) < 0.005
   if (research && research.parsed.kind !== 'none' && (bundle.source === 'research' || !same)) {
-    const only = bundle.source === 'research'
-    out.push({
+    const only = bundle.source === 'research' || heroIsResearch
+    out[heroIsResearch ? 'unshift' : 'push']({
       key: 'research', role: researchOutdated ? 'expired' : only ? 'adopted' : 'reference',
       label: page.label, base: research.display, gap: gapText(researchValue, price), value: researchValue,
       note: researchOutdated ? '没有纳入最近财报；只作参考，不计入信号方向' : `${only ? '页首、' : ''}决策信号和 K 线按它计算`,

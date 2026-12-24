@@ -83,7 +83,11 @@ const toCache = (got) => ({
  * 持仓：本次取到的写进缓存，取不到的沿用缓存里上一次的完整持仓（标 stale + 原因）。
  * 返回页面要的摘要、算重合度用的完整持仓表、新缓存。
  */
-export function mergeHoldings(fresh, cache) {
+/** 沿用的持仓在多少天内仍算最新：按季、按月末公布的在下一期出来前都算，每天公布的只容一个长周末加一天 */
+const reuseDays = entry => /季度/.test(entry.source ?? '') ? 160 : /月末/.test(entry.source ?? '') ? 50 : 5
+const isStale = (entry, today) => !entry.asOf || (Date.parse(today) - Date.parse(entry.asOf)) / 864e5 > reuseDays(entry)
+
+export function mergeHoldings(fresh, cache, today = new Date().toISOString().slice(0, 10)) {
   const funds = { ...(cache?.funds ?? {}) }
   const summary = {}
   const full = {}
@@ -99,8 +103,8 @@ export function mergeHoldings(fresh, cache) {
       // 两只基准额外存全部持仓 [代码, 权重]（约 10KB）：「我的计划」虚假分散检查按全量算重合，不再只用前 15 大
       ...(FULL_LIST_FUNDS.has(fund.symbol) ? { all: fullList(full[fund.symbol]) } : {}),
       asOf: entry.asOf, source: entry.source, sourceUrl: entry.sourceUrl,
-      stale: !ok,
-      ...(!ok ? { staleReason: got?.error ?? '本次未取到' } : {}),
+      stale: !ok && isStale(entry, today),
+      ...(!ok && isStale(entry, today) ? { staleReason: got?.error ?? '本次未取到' } : {}),
     }
   }
   return { summary, full, cache: { schemaVersion: 1, note: '各基金公司官网持仓的完整列表（[代码, 权重, 名称, 行业?]），scripts/tech-etf-compare.mjs 写入；取不到时沿用这里', funds } }

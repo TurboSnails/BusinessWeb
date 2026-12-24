@@ -1,0 +1,36 @@
+import React from 'react'
+import { cleanup, render } from '@testing-library/react'
+import { afterEach, describe, expect, it } from 'vitest'
+import SignalStrip from './SignalStrip'
+import { companySignals } from '../../features/signals/companySignals'
+import type { DcfSummary } from '../../features/dcf/filter'
+import type { ScenarioPrice } from '../../data/scenarioPrice'
+
+afterEach(cleanup)
+
+const usd = (value: number): ScenarioPrice => ({ status: 'ok', value, currency: 'USD' }) as ScenarioPrice
+const dcf = { price: 125, current: 100, mos: 0.2, source: 'auto', currency: 'USD', credibility: 'high' } as unknown as DcfSummary
+
+function cells(input: Partial<Parameters<typeof companySignals>[0]>, d?: DcfSummary) {
+  const { signals } = companySignals({ rating: '观察', price: 100, today: '2026-12-25', dcf: d, ...input })
+  render(<SignalStrip signals={signals} dcf={d} outdated={{}} conflicts={0} />)
+  return Object.fromEntries([...document.querySelectorAll('[data-signal]')].map(e => [e.getAttribute('data-signal'), e.textContent]))
+}
+
+describe('SignalStrip', () => {
+  it('用大白话写：比现在高低多少，方向写看着不错、一般、要小心', () => {
+    const c = cells({ scenarios: [{ name: '悲观', price: usd(90) }, { name: '基准', price: usd(130) }], lynch: { type: '缓慢增长型', attention: '低' } }, dcf)
+    expect(c.rating).toBe('本站的看法观察一般')
+    expect(c.scenario).toBe('按正常情况估比现在高 30%看着不错')
+    // 合理价 125、现价 100：安全边际 20%，等于比现在高 25%
+    expect(c.dcf).toBe('按现金流算 · $125比现在高 25%看着不错')
+    expect(c.lynch).toBe('公司类型缓慢增长型 · 关注度低要小心')
+  })
+  it('估得比现在低、没有估价都照实写', () => {
+    expect(cells({ scenarios: [{ name: '基准', price: usd(80) }] }).scenario).toBe('按正常情况估比现在低 20%要小心')
+    cleanup()
+    const none = cells({})
+    expect(none.scenario).toBe('按正常情况估没有估价不算数')
+    expect(none.dcf).toContain('不算数')
+  })
+})

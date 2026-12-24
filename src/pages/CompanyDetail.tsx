@@ -114,7 +114,7 @@ export default function CompanyDetail(): JSX.Element {
   // 财报前瞻：模块级缓存，公司之间切换不重复请求；读不到就不显示徽章
   const { cal: earningsCal } = useEarningsCalendar()
   const reportDates = useReportDates(localDay())
-  usePageSeo(company ? `${company.name}（${company.code}）研究笔记` : undefined, company ? `${company.name}（${company.code}）：${company.headline}`.slice(0, 160) : undefined)
+  usePageSeo(company ? `${company.name}（${company.code}）研究笔记` : undefined, company ? `${company.name}（${company.code}）：${company.plainLead ?? company.headline}`.slice(0, 160) : undefined)
 
   // 主题研究库对同一家的评级：与公司库倾向相反时在「信号分歧」里标出，以公司库为准
   const themeRating = useThemeResearchRating(company)
@@ -488,13 +488,18 @@ export default function CompanyDetail(): JSX.Element {
     </section>
   ) : null
 
+  const outlook = (
+    <>
+      {company.certainty && <p className="rf-sub"><strong>确定性：</strong>{company.certainty}</p>}
+      {company.duration && <p className="rf-sub"><strong>增长可持续期限：</strong>{company.duration}</p>}
+    </>
+  )
+
   return scrubMissing(
     <Page className="rf rn-page cd-page">
       <div className="cd-body" key={companyKey} ref={mainRef} onClick={onAnchorClick}>
       <CompanyDetailHeader {...headerProps} />
       {cand.message && <p role="alert" className="rn-warn-text">{cand.message}</p>}
-
-      <SignalStrip signals={signals.signals} dcf={dcfSummary} outdated={outdated} caution={caution} conflicts={conflictCount} />
 
       <section id="cd-headline" className="rf-panel rf-panel--pad cd-headline" data-cd-title="一句话结论" data-cd-in="cd-group-conclusion" aria-labelledby="cd-headline-title">
         <div className="rf-panel__head">
@@ -506,10 +511,10 @@ export default function CompanyDetail(): JSX.Element {
           <details className="cd-more">
             <summary className="summary-plain">原来的研究写法<ChevronRight className="rf-chevron" size={14} aria-hidden="true" /></summary>
             <p className="rf-sub">{displayMissing(company.headline)}</p>
+            {outlook}
           </details>
         )}
-        {company.certainty && <p className="rf-sub"><strong>确定性：</strong>{company.certainty}</p>}
-        {company.duration && <p className="rf-sub"><strong>增长可持续期限：</strong>{company.duration}</p>}
+        {!company.plainLead && outlook}
         <details className="cd-more">
           <summary className="summary-plain">{company.ratioNote ? '盈亏比说明与研究完整度' : '研究完整度'} {done}/{completeness.length}<ChevronRight className="rf-chevron" size={14} aria-hidden="true" /></summary>
           {company.ratioNote && <p className="rf-sub"><strong>盈亏比：</strong>{displayMissing(company.ratioNote)}</p>}
@@ -521,6 +526,8 @@ export default function CompanyDetail(): JSX.Element {
           </div>
         </details>
       </section>
+
+      <SignalStrip signals={signals.signals} dcf={dcfSummary} outdated={outdated} caution={caution} conflicts={conflictCount} />
 
       <CompanyTabs value={tab} onChange={selectTab} />
       <div className="cd-layout">

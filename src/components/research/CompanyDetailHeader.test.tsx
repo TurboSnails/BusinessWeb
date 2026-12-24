@@ -86,14 +86,27 @@ describe('CompanyDetailHeader', () => {
     expect(bar.querySelectorAll('.cd-scenarios__amt').length).toBe(3)
   })
 
-  it('有综合估值时折溢价与刻度都用估值基准，不混用研究情景', () => {
+  it('综合估值没写哪年兑现：重点块放研究三档，综合估值只留一句', () => {
+    render(
+      <MemoryRouter>
+        <CompanyDetailHeader {...base} price={260} currency="USD" valuation={valuation}
+          scenarios={[{ name: '悲观', price: sp('$215') }, { name: '基准', price: sp('$317') }, { name: '乐观', price: sp('$400') }]} />
+      </MemoryRouter>,
+    )
+    const bar = screen.getByRole('img', { name: /现价/ })
+    expect(bar.getAttribute('data-source')).toBe('research')
+    expect(bar.textContent).toContain('$317')
+    expect(document.querySelector('.cd-hero__other')!.textContent).toBe('程序另算了一套：低 $280 / 基准 $348.9 / 高 $420。没写哪年能到这个价，没有采用。怎么算的')
+  })
+
+  it('综合估值写了兑现日：折溢价与刻度都用估值基准，不混用研究情景', () => {
     render(
       <MemoryRouter>
         <CompanyDetailHeader
           {...base}
           price={342.56}
           currency="USD"
-          valuation={valuation}
+          valuation={{ ...valuation, value: { ...valuation.value!, kind: 'future', date: '2027-12-31' } }}
           marketRefresh={{
             price: 342.56,
             priceDate: '2026-11-20',
@@ -214,18 +227,18 @@ describe('CompanyDetailHeader', () => {
     expect(screen.getByText('现价 300').closest('.cd-scenarios__price')?.getAttribute('data-align')).toBe('center')
   })
 
-  it('缺情景时显示未取得且不画轨道', () => {
+  it('没有能用的估价：只写一句话，不摆三个「未取得」也不画轨道', () => {
     render(
       <MemoryRouter>
         <CompanyDetailHeader {...base} price={100} currency="CNY" scenarios={[]} />
       </MemoryRouter>,
     )
-    expect(screen.getAllByText('未取得').length).toBeGreaterThanOrEqual(3)
-    expect(screen.getByText(/无可绘制数值/)).toBeTruthy()
-    expect(screen.queryByRole('img')?.querySelector('.cd-scenarios__rail')).toBeNull()
+    expect(screen.getByText('还没有能用的估价，说不准贵还是便宜。')).toBeTruthy()
+    expect(document.querySelectorAll('.cd-hero .cd-scenarios__cell')).toHaveLength(0)
+    expect(document.querySelector('.cd-scenarios__rail')).toBeNull()
   })
 
-  it('综合估值不可信：无折溢价文字、无刻度条，卡片写综合估值待核', () => {
+  it('综合估值不可信：无折溢价文字；重点块放研究三档，综合估值写明为什么没采用', () => {
     const unreliable = {
       ...valuation,
       code: 'NVDA',
@@ -259,11 +272,10 @@ describe('CompanyDetailHeader', () => {
     )
     expect(screen.getByText(/情景价位 · 综合估值待核/)).toBeTruthy()
     expect(screen.queryByText(/现价高于基准情景价|现价低于基准情景价|现价接近基准情景价/)).toBeNull()
-    expect(screen.queryByRole('img')).toBeNull()
-    expect(document.querySelector('.cd-scenarios__rail')).toBeNull()
-    expect(screen.getByText(/现价与基准相差过大/)).toBeTruthy()
-    expect(screen.getByRole('link', { name: '查看推导' }).getAttribute('href')).toBe('#company-valuation')
-    expect(screen.queryByText('$80')).toBeNull()
-    expect(screen.getByText(/\$464\.95/)).toBeTruthy()
+    expect(screen.getByRole('img').getAttribute('data-source')).toBe('research')
+    expect(screen.getByText('$80')).toBeTruthy()
+    const other = document.querySelector('.cd-hero__other')!
+    expect(other.textContent).toMatch(/基准 \$464\.95 .*现价与基准相差过大.*没有采用/)
+    expect(screen.getByRole('link', { name: '怎么算的' }).getAttribute('href')).toBe('#company-valuation')
   })
 })

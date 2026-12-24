@@ -24,20 +24,23 @@ const current: ReportFreshness = { kind: 'current', research: { ...research, dat
 const dcf = { price: 46, current: 100, mos: -0.54, source: 'auto' as const, currency: 'USD', credibility: 'high' as const }
 
 describe('valuationRoles', () => {
-  it('财报后未更新：综合估值标「在用，待核对」，原研究已过期，偏离过大的自动 DCF 不参与', () => {
+  it('财报后未更新：页首用的原研究排第一、标已过期；没有兑现日的综合估值仅参考；偏离过大的自动 DCF 不参与', () => {
     const roles = valuationRoles({ bundle: bundle(), valuation, page, price: 100, currency: 'USD', dcf, freshness: stale })
-    expect(roles.map(r => [r.key, r.role])).toEqual([['valuation', 'check'], ['research', 'expired'], ['dcf', 'excluded']])
-    expect(roles[0].note).toContain('不能当作今天的合理价')
-    expect(roles[1].note).toBe('没有纳入最近财报；只作参考，不计入信号方向')
-    expect(roles[0].note).toContain('用前先核对')
-    expect(roles.map(r => r.gap)).toEqual(['高于现价 100%', '高于现价 50%', '低于现价 54%'])
+    expect(roles.map(r => [r.key, r.role])).toEqual([['research', 'expired'], ['valuation', 'reference'], ['dcf', 'excluded']])
+    expect(roles[1].note).toContain('不能当作今天的合理价')
+    expect(roles[0].note).toBe('没有纳入最近财报；只作参考，不计入信号方向')
+    expect(roles[1].note).toContain('用前先核对')
+    expect(roles.map(r => r.gap)).toEqual(['高于现价 50%', '高于现价 100%', '低于现价 54%'])
     expect(rolesWhy(roles)).toContain('不取平均')
     // 过期的原研究、不参与的自动 DCF 不拿来比差距
     expect(rolesWhy(roles)).not.toContain('先当作不知道')
   })
   it('研究不早于财报：原研究仅参考；数值与页首相同则不重复列', () => {
-    const run = (p: PageScenarioSet) => valuationRoles({ bundle: bundle(), valuation, page: p, price: 100, currency: 'USD', freshness: current })
-    expect(run(page).map(r => r.role)).toEqual(['adopted', 'reference'])
+    const dated = { value: { ...valuation.value, kind: 'future', date: '2027-12-31' } } as unknown as CompanyValuation
+    const run = (p: PageScenarioSet, v = dated) => valuationRoles({ bundle: bundle(), valuation: v, page: p, price: 100, currency: 'USD', freshness: current })
+    expect(run(page).map(r => [r.key, r.role])).toEqual([['valuation', 'adopted'], ['research', 'reference']])
+    // 综合估值没写哪年兑现：页首改用原研究
+    expect(run(page, valuation).map(r => [r.key, r.role])).toEqual([['research', 'adopted'], ['valuation', 'reference']])
     expect(run({ ...page, scenarios: [{ name: '基准', price: usd(200) }] }).map(r => r.key)).toEqual(['valuation'])
   })
   it('在用的几套差一倍以上：写明先当作不知道；币种不同不比较', () => {
@@ -50,7 +53,7 @@ describe('valuationRoles', () => {
     const only = bundle({ source: 'research', triple: { base: point('基准', 150) }, sourceLabel: page.label })
     expect(valuationRoles({ bundle: only, page, price: 100, freshness: current })[0].role).toBe('adopted')
     expect(valuationRoles({ bundle: only, page, price: 100, freshness: stale })[0].role).toBe('expired')
-    expect(valuationRoles({ bundle: bundle({ source: 'valuation-unreliable' }), page, price: 100, freshness: current })[0].role).toBe('pending')
+    expect(valuationRoles({ bundle: bundle({ source: 'valuation-unreliable' }), page, price: 100, freshness: current }).map(r => [r.key, r.role])).toEqual([['research', 'adopted'], ['valuation', 'pending']])
   })
   it('专题笔记早于财报也算过期；没有任何估值时不显示面板', () => {
     const note = bundle({ source: 'note', sourceLabel: '专题笔记 · 2026-12-06' })
@@ -63,10 +66,10 @@ describe('valuationRoles', () => {
 })
 
 describe('ReportFreshnessNotice', () => {
-  it('未更新时写出财报日与研究日', () => {
+  it('未更新时写出是哪份财报没算进去（研究日在下方四格里）', () => {
     render(<ReportFreshnessNotice freshness={stale} status="ready" />)
     const text = screen.getByRole('status').textContent
-    for (const part of ['财报后未更新', '2026-11-17（FY2027Q3）', '研究日 2026-09-30', '最新季']) expect(text).toContain(part)
+    for (const part of ['财报后未更新', '2026-11-17（FY2027Q3）', '最新季']) expect(text).toContain(part)
   })
   it('缺日期写未知，不标未更新', () => {
     render(<ReportFreshnessNotice freshness={{ kind: 'unknown', report }} status="ready" />)

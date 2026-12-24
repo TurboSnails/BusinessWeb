@@ -273,15 +273,16 @@ describe('深色块不把失效的数当结论', () => {
     expect(document.querySelector('[data-signal=scenario]')!.textContent).toContain('财报日期没读到')
     expect(document.getElementById('cd-valuation-roles')!.closest('details')!.querySelector('summary')!.textContent).toMatch(/财报日期没读到，只作参考/)
   }, 20_000)
-  it('估值没有兑现日：只列三个价，不画现价位置，标题行不给价差', async () => {
+  it('综合估值没有兑现日：重点块改放研究三档，和一句话结论同一套；综合估值只留一句', async () => {
     await renderAt('/research-notes/us/AAPL')
     await h1('苹果')
-    await waitFor(() => expect(hero().textContent).toContain('没有兑现日，不和现价比较'))
+    await waitFor(() => expect(hero().querySelector('.cd-scenarios')?.getAttribute('data-source')).toBe('research'))
     expect(hero().querySelectorAll('.cd-scenarios__cell')).toHaveLength(3)
-    expect(hero().querySelector('.cd-odds, .cd-scenarios__rail, .rf-up, .rf-down')).toBeNull()
+    const other = hero().querySelector('.cd-hero__other')!
+    expect(other.textContent).toMatch(/程序另算了一套：低 .+ \/ 基准 .+ \/ 高 .+没写哪年能到这个价，没有采用/)
+    expect(other.querySelector('a')!.getAttribute('href')).toBe('#company-valuation')
     const line = document.getElementById('cd-valuation-roles')!.closest('details')!.querySelector('summary')!.textContent!
-    expect(line).toContain('没有兑现日')
-    expect(line).not.toMatch(/[高低]于现价/)
+    expect(line).toMatch(/原研究情景|研究情景/)
   }, 20_000)
 })
 
@@ -523,9 +524,9 @@ describe('研究早于最近财报：照常显示，不计入方向', () => {
     expect(text('.cc-levels__list')).toContain('基准') // 刻度保留
     expect(text('#cd-reconcile')).not.toMatch(/各方法一致/)
     expect(text('[data-valuation="research"]')).toContain('只作参考，不计入信号方向')
-    // 综合估值沿用同一份旧倍数：不标「当前采用」，对账也不计权并写明原因
+    // 综合估值沿用同一份旧倍数、又没有兑现日：只作参考，不标「当前采用」，对账也不计权并写明原因
     const used = document.querySelector('[data-valuation="valuation"]')!
-    expect(used.textContent).toContain('在用，待核对')
+    expect(used.textContent).toContain('仅参考')
     expect(document.body.textContent).not.toContain('当前采用')
     const row = [...document.querySelectorAll('#cd-reconcile tbody tr')].find(tr => tr.textContent?.startsWith('研究估值'))!
     expect(row.textContent).toContain('不计权')

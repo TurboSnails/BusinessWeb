@@ -140,7 +140,7 @@ test('持仓缓存：本次取到的写入，取不到的沿用上次并标 stal
     XLK: { error: 'HTTP 503' },
     QQQ: { asOf: '2026-11-27', source: 'Invesco', sourceUrl: 'u', fetchedAt: 't', holdings: [{ ticker: 'AAPL', name: 'Apple', weight: 0.09 }] },
   }
-  const { summary, full, cache: next } = mergeHoldings(fresh, cache)
+  const { summary, full, cache: next } = mergeHoldings(fresh, cache, '2026-12-04')
   assert.equal(summary.XLK.stale, true)
   assert.equal(summary.XLK.staleReason, 'HTTP 503')
   assert.equal(summary.XLK.asOf, '2026-11-26')
@@ -149,6 +149,17 @@ test('持仓缓存：本次取到的写入，取不到的沿用上次并标 stal
   assert.equal(full.XLK.length, 2)
   assert.deepEqual(next.funds.QQQ.rows, [['AAPL', 0.09, 'Apple']])
   assert.deepEqual(next.funds.XLK, cache.funds.XLK)
+})
+
+test('一次没取到：月末才公布的持仓在下一期出来前不算旧，每天公布的过 5 天才算旧', () => {
+  const row = { sourceUrl: 'u', fetchedAt: 't', rows: [['AAPL', 0.2, 'Apple']] }
+  const cache = { funds: { VGT: { ...row, asOf: '2026-11-30', source: 'Vanguard 持仓（月末）' }, XLK: { ...row, asOf: '2026-12-23', source: 'State Street 每日持仓' } } }
+  const failed = { VGT: { error: 'HTTP 403' }, XLK: { error: 'HTTP 503' } }
+  const at = today => { const { summary } = mergeHoldings(failed, cache, today); return [summary.VGT.stale, summary.XLK.stale] }
+  assert.deepEqual(at('2026-12-24'), [false, false])
+  assert.deepEqual(at('2026-12-31'), [false, true])
+  assert.deepEqual(at('2027-01-25'), [true, true])
+  assert.equal(mergeHoldings(failed, cache, '2026-12-24').summary.VGT.staleReason, undefined)
 })
 
 test('外壳：有价格失败或持仓沿用时 partial；工作流接线与其余快照同一次提交', () => {
