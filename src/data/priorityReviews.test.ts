@@ -5,6 +5,7 @@ import { buildResolvedCompanies } from './companyShardBuild'
 import { applyHoldingReview, holdingStudies, reviewedStudies } from './coverage202612/holdings'
 import { priceStudy } from './coverage202612/model'
 import { PRIORITY_REPORT, PRIORITY_REVIEW_DATE, priorityRows } from './coverage202612/priority'
+import { HK_REPORT, HK_REVIEW_DATE, hkRows } from './coverage202612/priorityHk'
 import { studyValuation } from './coverage202612/valuation'
 import { researchDateOf } from '../features/signals/reportFreshness'
 import { ratingBucket } from '../features/signals/companySignals'
@@ -17,7 +18,7 @@ const pages = new Map<string, Company>()
 const metric = (c: Company, label: string) => c.metrics.find(([k]) => k === label)?.[1] ?? ''
 beforeAll(async () => {
   const read = async (file: string) => JSON.parse(readFileSync(`public/data/${file}`, 'utf8'))
-  for (const c of (await buildResolvedCompanies('us', read)).values()) pages.set(`us:${c.code}`, c)
+  for (const market of ['us', 'hk', 'adr'] as const) for (const c of (await buildResolvedCompanies(market, read)).values()) pages.set(`${market}:${c.code}`, c)
 }, 60_000)
 
 describe('公司库九家按最新财报复核（「优先关注」五家、跌进便宜线的「条件关注」四家）', () => {
@@ -68,6 +69,51 @@ describe('公司库九家按最新财报复核（「优先关注」五家、跌�
       expect(study.sources.every(s => s.locator && s.asOf <= study.reviewedAt), study.key).toBe(true)
       expect(report).toContain(`id="${study.key.replace(':', '-')}"`)
       expect(report).toContain(study.headline)
+    }
+  })
+})
+
+describe('港股十一家按最新披露复核，阿里和网易的美股条目同步', () => {
+  const HK = ['00762', '02688', '01044', '00868', '09988', '09999', '01109', '00688', '01928', '02196', '01385'].map(code => `hk:${code}`)
+
+  it('公司页换成新结论、新情景和港股报告；旧评级留档并写明变化', () => {
+    expect(hkRows.map(s => s.key)).toEqual([...HK, 'adr:BABA', 'adr:NTES'])
+    for (const study of hkRows) {
+      const c = pages.get(study.key)!
+      expect([c.headline, c.rating, c.auto], study.key).toEqual([study.headline, study.rating, false])
+      expect(c.scenarios?.map(s => s.price.value), study.key).toEqual([...priceStudy(study).values])
+      expect(c.researchReport, study.key).toBe(`${HK_REPORT}#${study.key.replace(':', '-')}`)
+      expect(researchDateOf(c.marketRefresh?.originalAsOf ?? c.asOf), study.key).toEqual({ date: HK_REVIEW_DATE, basis: 'research' })
+      expect(metric(c, '上轮评级存档'), study.key).toBe(study.key === 'adr:NTES' ? '观察' : '条件关注')
+      expect(metric(c, '与原研究的差异'), study.key).toMatch(/评级(由「.+」(下调|改)为|仍是)「.+」：/)
+      expect(applyHoldingReview(c), study.key).toBe(c)
+    }
+  })
+
+  it('没有一家往上的空间大过往下；估值记录同一套情景；来源不晚于复核日；报告有对应段落', () => {
+    const report = readFileSync('public/' + HK_REPORT, 'utf8')
+    for (const study of hkRows) {
+      const c = pages.get(study.key)!
+      const [low, base, high] = priceStudy(study).values
+      const { price, priceDate } = c.marketRefresh!
+      if (priceDate === '2026-12-23') expect((base - price) / (price - low), study.key).toBeLessThan(1)
+      expect(studyValuation({ ...c, marketRefresh: { ...c.marketRefresh!, priceDate: '2026-12-23' } }, study, '2026-12-23')!.value, study.key).toMatchObject({ low, base, high })
+      expect(study.sources.length, study.key).toBeGreaterThanOrEqual(3)
+      expect(study.sources.every(s => s.locator && s.asOf <= study.reviewedAt), study.key).toBe(true)
+      expect(report).toContain(`id="${study.key.replace(':', '-')}"`)
+      expect(report).toContain(study.headline)
+    }
+  })
+
+  it('汇率写明：人民币按 1.17、美元按 7.84 换港元；旧研究的 1.10 不变；美股每份 ADS 与港股同一套盈利', () => {
+    const byKey = new Map(hkRows.map(s => [s.key, s]))
+    expect(priceStudy(byKey.get('hk:00762')!)).toMatchObject({ fx: 1.17, currency: 'HKD' })
+    expect(priceStudy(byKey.get('hk:01928')!)).toMatchObject({ fx: 7.84, currency: 'HKD' })
+    const { fx: _fx, ...old } = byKey.get('hk:00762')!.model
+    expect(priceStudy({ ...byKey.get('hk:00762')!, model: old }).fx).toBe(1.1)
+    for (const [ads, hk, shares] of [['adr:BABA', 'hk:09988', 8], ['adr:NTES', 'hk:09999', 5]] as const) {
+      const a = priceStudy(byKey.get(ads)!).values, h = priceStudy(byKey.get(hk)!).values
+      a.forEach((v, i) => expect(Math.abs(v / (h[i] * shares / 7.84) - 1), `${ads} ${i}`).toBeLessThan(0.01))
     }
   })
 })

@@ -37,7 +37,7 @@ export function studyValuation(c: Company, study: Study, asOf: string): CompanyV
       name: model.method, applicable: true, reason: model.rationale,
       formula: `${unit} × ${model.method} × 汇率。${fxNote}`,
       inputs: {
-        fiscalYear: key === 'us:OKTA' || key === 'us:MRVL' ? 'FY2028' : 'FY2027',
+        fiscalYear: ['us:OKTA', 'us:MRVL', 'us:NVDA'].includes(key) ? 'FY2028' : 'FY2027',
         currency: model.currency, fx, perShare: model.cases.map(r => r.driver), multiples: model.cases.map(r => r.multiple),
       },
       sourceIds: evidence.map(s => s.id), values,

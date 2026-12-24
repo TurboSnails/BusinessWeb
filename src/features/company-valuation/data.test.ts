@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { parseValuationDocument } from './model'
 import type { CompanyValuation } from './model'
 import type { Market } from '../../data/companies'
+import { hkRows } from '../../data/coverage202612/priorityHk'
 
 describe('全公司估值交付数据', () => {
   for (const market of ['us', 'cn', 'hk', 'adr', 'ndx'] as Market[]) {
@@ -51,11 +52,13 @@ describe('全公司估值交付数据', () => {
           // 逐家建模的每股数值仍用报表币，独立核对预测财年、报价换算和三档价。
           if (Array.isArray(inputs.perShare)) {
             expect(['PE', 'PS']).toContain(method.name)
-            // 取最接近 2027 年底的财年。OKTA、MRVL 的 2028 财年都在 2028 年 1 月底结束（MRVL 为 2027-02 至 2028-01）
-            const fiscalYears: Record<string, string> = { 'us:OKTA': 'FY2028', 'us:MRVL': 'FY2028' }
+            // 取最接近 2027 年底的财年。OKTA、MRVL、NVDA 的 2028 财年都在 2028 年 1 月底结束（MRVL 为 2027-02 至 2028-01）
+            const fiscalYears: Record<string, string> = { 'us:OKTA': 'FY2028', 'us:MRVL': 'FY2028', 'us:NVDA': 'FY2028' }
             expect(inputs.fiscalYear).toBe(fiscalYears[r.key] ?? 'FY2027')
-            const fx = inputs.currency === r.currency ? 1 : 1.1
-            if (fx !== 1) expect([inputs.currency, r.currency]).toEqual(['CNY', 'HKD'])
+            // 2026-12-24 复核的港股用当天汇率（人民币 1.17、美元 7.84）；更早的研究沿用 1.10 假设
+            const hkReviewed = hkRows.some(s => s.key === r.key)
+            const fx = inputs.currency === r.currency ? 1 : !hkReviewed ? 1.1 : inputs.currency === 'USD' ? 7.84 : 1.17
+            if (fx !== 1) expect([inputs.currency, r.currency]).toEqual([hkReviewed && inputs.currency === 'USD' ? 'USD' : 'CNY', 'HKD'])
             expect(inputs.fx).toBe(fx)
             const drivers = inputs.perShare
             const multiples = inputs.multiples as number[]

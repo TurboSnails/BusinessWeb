@@ -16,6 +16,12 @@ const find = (code: string) => companies.find(c => c.code === code)!
 const generated = () => companies.filter(c => c.code !== 'SOFI' && c.code !== 'CBRS')
 const metric = (code: string, key: string) => find(code).metrics.find(([k]) => k === key)?.[1] ?? ''
 
+const REVIEWED: Record<string, string> = {
+  TSM: 'research/holdings-refresh-2026-12-22/index.html#adr-TSM',
+  BABA: 'research/hk-refresh-2026-12-24/index.html#adr-BABA',
+  NTES: 'research/hk-refresh-2026-12-24/index.html#adr-NTES',
+}
+
 describe('非标普全部分类的原件复核与运行时覆盖', () => {
   it('66家/4分类全部可打开本轮报告，旧detail层不覆盖', () => {
     const audit = read('audit.json')
@@ -24,8 +30,8 @@ describe('非标普全部分类的原件复核与运行时覆盖', () => {
     expect(audit.categories).toEqual({ 海外龙头: 30, 中概: 21, 新兴市场平台: 13, '新上市/热门': 2 })
     for (const row of audit.companies) {
       const company = find(row.code)
-      // TSM 已按三季报复核：10-07 的结论与情景移入存档行，旧报告文件仍保留
-      const reviewed = row.code === 'TSM'
+      // 这三家已按三季报复核：10-07 的结论与情景移入存档行，旧报告文件仍保留
+      const reviewed = REVIEWED[row.code]
       // PDD 只按三季报换了数字和结论（financialOverrides.ts），情景与报告不变，旧结论同样在存档行
       expect(reviewed || row.code === 'PDD' ? metric(row.code, '上轮结论存档') : company.headline).toContain(row.judgment)
       if (reviewed) expect(metric(row.code, '上轮情景假设存档')).toMatch(/悲观.*基准.*乐观/)
@@ -37,7 +43,7 @@ describe('非标普全部分类的原件复核与运行时覆盖', () => {
       expect(company.ratioNote).toMatch(/未完成认证|估值初稿（未认证）|不认证/)
       expect(metric(row.code, '价格锚点')).toMatch(/\d{4}-\d{2}-\d{2}T/)
       expect(metric(row.code, '价格锚点')).toContain('非交易所认证收盘')
-      expect(company.researchReport).toBe(reviewed ? 'research/holdings-refresh-2026-12-22/index.html#adr-TSM' : `research/adr-2026-10-07/${row.code}.html`)
+      expect(company.researchReport).toBe(reviewed ?? `research/adr-2026-10-07/${row.code}.html`)
       expect(existsSync(resolve('public', company.researchReport!.split('#')[0]))).toBe(true)
       const report = readFileSync(resolve(directory, `${row.code}.md`), 'utf8')
       expect([...report.matchAll(/^## \d+ ·/gm)]).toHaveLength(15)

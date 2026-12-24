@@ -68,7 +68,7 @@
     }
   ],
   "asOf": "2026-12-23",
-  "generatedAt": "2026-12-24T09:00:12.668Z",
+  "generatedAt": "2026-12-24T10:31:42.627Z",
   "frequency": "daily",
   "expectedLagDays": 3,
   "calendar": "us",
@@ -231,7 +231,7 @@
           "reason": "用市盈率。过去几个财年末都在 38 倍以上，那时增长刚开始，现在不能照搬。基准用现在的倍数，约 15 倍；悲观用 12 倍，接近 2026-12-15 低点 119.22 美元对应的倍数。没有折现，也没有做现金流折现模型交叉验证。",
           "formula": "每股盈利 × PE × 汇率。报表和报价均用 USD。",
           "inputs": {
-            "fiscalYear": "FY2027",
+            "fiscalYear": "FY2028",
             "currency": "USD",
             "fx": 1,
             "perShare": [

@@ -18,6 +18,8 @@ export interface Study extends Narrative {
   model: {
     method: 'PE' | 'PS'
     currency: ScenarioCurrency
+    /** 报表币换交易币的汇率。只有新一批港股复核会写；不写时人民币换港元沿用旧研究的 1.10 */
+    fx?: number
     unit: string
     bridge: string
     rationale: string
@@ -32,10 +34,12 @@ const names = ['悲观', '基准', '乐观']
 // 先用报表币计算每股价值，只在这里转换一次。汇率是研究假设，不能用来换算供应商已折算的倍数。
 export function priceStudy({ key, model }: Study) {
   const currency = key.startsWith('hk:') ? 'HKD' : key.startsWith('cn:') ? 'CNY' : 'USD'
-  const fx = currency === model.currency ? 1 : currency === 'HKD' && model.currency === 'CNY' ? 1.10 : null
+  const fx = currency === model.currency ? 1 : model.fx ?? (currency === 'HKD' && model.currency === 'CNY' ? 1.10 : null)
   if (!fx) throw new Error(`缺少汇率假设 ${key} ${model.currency}/${currency}`)
   const unit = model.method === 'PE' ? '每股盈利' : '每股收入'
-  const fxNote = fx === 1 ? `报表和报价均用 ${currency}。` : '按研究假设 1 元人民币折合 1.10 港元。汇率变动 5%，其余条件不变时情景价同比例变动。'
+  const fxNote = fx === 1 ? `报表和报价均用 ${currency}。`
+    : model.fx ? `按 2026-12-24 的汇率，1 ${model.currency === 'USD' ? '美元' : '元人民币'}约合 ${fx.toFixed(2)} 港元。汇率变动 5%，其余条件不变时情景价同比例变动。`
+      : '按研究假设 1 元人民币折合 1.10 港元。汇率变动 5%，其余条件不变时情景价同比例变动。'
   const values = model.cases.map(c => Math.round(c.driver * c.multiple * fx * 100) / 100)
   if (values.length !== 3 || values.some((v, i) => !Number.isFinite(v) || v <= 0 || (i > 0 && v <= values[i - 1]))) {
     throw new Error(`情景价或顺序有误 ${key}`)

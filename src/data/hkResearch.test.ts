@@ -2,12 +2,15 @@ import { readFileSync, existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { beforeAll, describe, expect, it, vi } from 'vitest'
 import { loadCompanies, type Company } from './companies'
+import { HK_REPORT, hkRows } from './coverage202612/priorityHk'
 import { scenarioPriceText } from './scenarioPrice'
 
 const directory = 'public/research/hk-2026-10-07'
 const read = (name: string) => JSON.parse(readFileSync(resolve(directory, name), 'utf8'))
 let companies: Company[]
-// 按三季报换过结论的公司（financialOverrides.ts）：10-07 的结论移入存档行
+/** 2026-12-24 按最新披露复核、换了情景和报告的十一家（priorityHk.ts） */
+const REVIEWED = new Set(hkRows.filter(s => s.key.startsWith('hk:')).map(s => s.key.slice(3)))
+// 换过结论的公司（上面十一家，以及 financialOverrides.ts 里的腾讯）：10-07 的结论移入存档行
 const judgmentOf = (c: Company) => c.metrics.find(([label]) => label === '上轮结论存档')?.[1] ?? c.headline
 beforeAll(async () => {
   vi.stubGlobal('fetch', async () => ({ ok: true, json: async () => JSON.parse(readFileSync(resolve('public/data/hk.json'), 'utf8')) }))
@@ -21,15 +24,16 @@ describe('港股本轮研究不会被历史手工页和筛选数据覆盖', () =
     expect(companies.length).toBeGreaterThanOrEqual(127)
     expect(new Set(companies.map(c => c.code)).size).toBe(companies.length)
     expect(audit.companies).toHaveLength(127)
-    expect(companies.filter(c => c.metrics.some(([label]) => label === '上轮结论存档')).map(c => c.code)).toEqual(['00700'])
+    expect(companies.filter(c => c.metrics.some(([label]) => label === '上轮结论存档')).map(c => c.code).sort()).toEqual(['00700', ...REVIEWED].sort())
     for (const row of audit.companies) {
       const company = companies.find(c => c.code === row.code)!
       expect(judgmentOf(company)).toContain(row.judgment)
       expect(company.metrics.find(([key]) => key === '价格锚点')?.[1]).toMatch(/\d{4}-\d{2}-\d{2}T/)
       expect(company.metrics.find(([key]) => key === '价格锚点')?.[1]).toContain('非交易所认证收盘')
-      expect(company.researchReport).toBe(`research/hk-2026-10-07/${row.code}.html`)
-      expect(existsSync(resolve('public', company.researchReport!))).toBe(true)
-      expect(company.discipline?.zone).toContain('[MISSING]')
+      const reviewed = REVIEWED.has(row.code)
+      expect(company.researchReport).toBe(reviewed ? `${HK_REPORT}#hk-${row.code}` : `research/hk-2026-10-07/${row.code}.html`)
+      expect(existsSync(resolve('public', company.researchReport!.split('#')[0]))).toBe(true)
+      expect(company.discipline?.zone).toContain(reviewed ? '不是已认证买入区' : '[MISSING]')
       expect(company.scenarios).toHaveLength(3)
       expect(company.ratioNote).toMatch(/不认证|未认证/)
       const report = readFileSync(resolve(directory, `${row.code}.md`), 'utf8')
