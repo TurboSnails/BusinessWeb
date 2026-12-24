@@ -9,7 +9,7 @@ import { datasetFreshness, isCalendarDate, parseDatasetMeta } from '../../../uti
 import { tierDef, useCompositePosture, invalidateCompositeCache } from '../../macro-posture/composite/load'
 import { loadDataJson } from '../../../utils/dataJson'
 import { loadCombinedStrategyDataset } from '../../combined-strategy/load'
-import { monthText } from '../../combined-strategy/freshness'
+import { awaitingOfficial, beijingToday, monthText } from '../../combined-strategy/freshness'
 import { nyClock } from '../../combined-strategy/qqqRisk'
 import type { CompositeFile } from '../../macro-posture/composite/types'
 import { addDays, isTradingDay } from '../../../../scripts/lib/trading-calendar.mjs'
@@ -280,6 +280,7 @@ export function useRuleReadings(fetcher?: typeof fetch) {
   const monthEnd = outlook?.status === 'change' ? monthEndHeadline(outlook) : ''
   const official = officialPosture(strategy, ready)
   const suggested = official?.percent ?? null
+  const awaiting = strategy && !official ? awaitingOfficial(strategy.data.current.official, nyClock(new Date()).date, beijingToday()) : null
   const premium = market?.latest
   const refill = lastReading(record)
   const broad = broadReading(file)
@@ -297,8 +298,8 @@ export function useRuleReadings(fetcher?: typeof fetch) {
     warning:postureWarning, note:postureNote,
   }, ready ? quality(ready) : ''))
   else if (strategy === undefined) signals.push(unavailable(RULES.posture, true))
-  else signals.push({ ...RULES.posture, date:'', tone:'muted', state:'待确认', value:'待确认', label:'按月调整的钱里，股票占',
-    note:'本月的正式档位还没确认，先不按任何比例调。' })
+  else signals.push({ ...RULES.posture, date:'', tone:'muted', state:awaiting ? '等结果' : '待确认', value:awaiting ? '等结果' : '待确认', label:'按月调整的钱里，股票占',
+    note:awaiting ? `月底的结果还没出来，先不用调，${awaiting.ready}再看。` : '本月的正式档位还没确认，先不按任何比例调。' })
   if (premium && isCalendarDate(premium.date) && premium.medPremium != null && Number.isFinite(premium.medPremium)
     && premium.pctPremium != null && Number.isFinite(premium.pctPremium)) {
     const high = premium.pctPremium >= 90
@@ -464,7 +465,7 @@ export function RuleDetails({ title, readings }: { title: string; readings: Read
       {signals.map(s => <li key={s.id} id={s.id} data-signal={s.tone} aria-current={hash === '#' + s.id ? 'location' : undefined}>
         <div className="rules-head"><h3 className="ip-h3">{s.rule}</h3><span className="rules-tags">
           {s.observing && <b className="rules-tag" data-signal="muted">{OBSERVING}</b>}<b className="rules-tag">{s.state}</b></span></div>
-        {(s.value === '—' || s.state === '待更新' || s.state === '待确认') && <p className="rules-caution">{s.note}</p>}
+        {(s.value === '—' || s.state === '待更新' || s.state === '待确认' || s.state === '等结果') && <p className="rules-caution">{s.note}</p>}
         {s.warning === '部分缺失' && <p className="rules-caution">部分数据缺失，需核对来源。</p>}
         <p className="rules-plain">{PLAIN[s.id]}</p>
         {body[s.id]}

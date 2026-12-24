@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useCombinedStrategy } from '../../combined-strategy/load'
-import { beijingToday, officialFreshness } from '../../combined-strategy/freshness'
+import { awaitingOfficial, beijingToday, officialFreshness } from '../../combined-strategy/freshness'
 import { resolveExecutable, tierLabel as officialLabel } from '../../combined-strategy/labels'
 import {
   CONFIDENCE_LABEL,
@@ -19,6 +19,7 @@ import {
 import { capWhyText } from './capComparison'
 import CapComparisonTable from './CapComparisonTable'
 import PlainCard from '../../../components/PlainCard'
+import { nyClock } from '../../combined-strategy/qqqRisk'
 import { monthEndOutlook } from '../../invest-desk/decisionMonthEnd'
 import { plainPosture, plainRows } from './plain'
 
@@ -268,7 +269,8 @@ export default function ConclusionCard({ data }: { data: CompositeFile }): JSX.E
   const executable = official && strategy.status === 'ready' ? resolveExecutable({ ...strategy.data.current, cap: capInput.cap }) : null
   const holdShare = executable && executable.kind !== 'fallback' ? executable.holdShare : null
   const plain = plainPosture(holdShare == null ? null : Math.round(capInput.cap * holdShare), executable?.kind === 'adjust',
-    official ? monthEndOutlook(data, official.tier) : null, capInput.cap)
+    official ? monthEndOutlook(data, official.tier) : null, capInput.cap,
+    strategy.status === 'ready' ? awaitingOfficial(strategy.data.current.official, nyClock(new Date()).date, beijingToday())?.ready : null)
   const implied = current.final.equityShare == null || !share ? null : Math.round(capInput.cap * current.final.equityShare)
 
   return (

@@ -101,15 +101,15 @@ for (const target of [70, 85]) {
     await waitFor(() => {
       expect(localPlan.textContent).toContain('建立你的投资计划')
       expect(rules.querySelector('.rules-list')?.getAttribute('aria-busy')).toBe('false')
-      expect(home.querySelector('.hh-official')?.textContent).toMatch(pending ? /待核对|暂不显示目标比例/ : new RegExp('目标 ' + official + '%'))
-      expect(daily.querySelector('.rf-hero__cells')?.textContent).toContain(pending ? '待核对' : '目标 ' + official + '%')
+      expect(home.querySelector('.hh-official')?.textContent).toMatch(pending ? /12 月底的还没出来/ : new RegExp('目标 ' + official + '%'))
+      expect(daily.querySelector('.rf-hero__cells')?.textContent).toContain(pending ? '等结果' : '目标 ' + official + '%')
       expect(strategy.querySelector('[data-testid="mp-equity-cap-implied"]')?.textContent).toContain(pending ? '暂不换算' : official + '%')
       expect(plan.querySelector('[data-testid="ip-kpis"]')?.textContent).toContain(close)
     })
     if (frozen) expect(strategy.querySelector('#cs-now')?.textContent).not.toMatch(/待确认|11 月底正式定档/)
     if (pending) expect(strategy.querySelector('[data-testid="cs-instruction"]')?.textContent).toContain('2026 年 12 月底')
     const rule = rules.querySelector('.rules-list li:first-child')!.textContent!
-    expect(rule).toContain(pending ? '待确认' : official + '%')
+    expect(rule).toContain(pending ? '等结果' : official + '%')
     const allocation = rules.querySelector('[data-testid="ip-owner-plan-table"] tr:nth-child(2) td:last-child')!.textContent!
     if (close.startsWith('2027-01')) expect(allocation).toContain('2027 年 1 月：标普 500 ' + (target === 70 ? 28 : 34) + '%')
     else if (stage.now.startsWith('2027')) expect(allocation).toContain('2027 年 1 月配置还没公布')
@@ -117,6 +117,14 @@ for (const target of [70, 85]) {
     if (frozen && target === 70) {
       expect(home.querySelector('h2')?.textContent).toContain('已从 85% 改为 70%')
       expect(daily.textContent).toContain('已从 85% 改为 70%')
+    }
+    if (pending) {
+      expect(rule).toContain('先不用调，1 月 2 日中午再看')
+      expect(daily.textContent).toContain('先不变，1 月 2 日中午再看')
+    }
+    if (pending || stage.now.includes('T20:00')) for (const el of [home, daily]) {
+      expect(el.textContent).toContain('12 月底的结果还没出来')
+      expect(el.textContent).toContain('下次看：1 月 2 日中午')
     }
     if (stage.now.includes('T20:00')) {
       for (const el of [home, daily, rules]) expect(el.textContent).toContain('等待 2026-12-31 收盘数据')

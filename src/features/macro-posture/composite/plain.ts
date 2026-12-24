@@ -23,10 +23,10 @@ export function plainRows({ current }: CompositeFile): PlainRow[] {
   return [...rows, { id: 'trend', label: '标普走势', word: below == null ? '暂时没有数据' : below ? '偏弱' : '正常', tone: below == null ? 'missing' : below ? 'bad' : 'good' }]
 }
 
-/** percent：正式档位按你的上限换算后的股票比例；没有正式档位时为 null。adjust：这个月刚换档 */
-export function plainPosture(percent: number | null, adjust: boolean, outlook: MonthEnd | null, cap: number): { title: string; action: string } {
-  if (percent === null) return { title: '这个月的股票比例还没定', action: '先不动，等月底定好的结果更新。' }
-  const next = outlook?.status === 'change' ? `${monthEndHeadline(outlook, cap)}，等月底定了再调，不用提前动。`
+/** ready：月底已收盘、结果还没出来时，写哪天能看到。percent：正式档位按你的上限换算后的股票比例；没有正式档位时为 null。adjust：这个月刚换档 */
+export function plainPosture(percent: number | null, adjust: boolean, outlook: MonthEnd | null, cap: number, ready: string | null = null): { title: string; action: string } {
+  if (percent === null) return { title: '这个月的股票比例还没定', action: ready ? `先不动，${ready}再来看。` : '先不动，等月底定好的结果更新。' }
+  const next = ready ? `月底的结果还没出来，${ready}再来看。` : outlook?.status === 'change' ? `${monthEndHeadline(outlook, cap)}，等月底定了再调，不用提前动。`
     : outlook?.status === 'steady' ? '照现在看，月底不用变。' : '月底再看一次。'
   return {
     title: adjust ? `股票调到 ${percent}%` : `股票放 ${percent}%，现在不用动`,

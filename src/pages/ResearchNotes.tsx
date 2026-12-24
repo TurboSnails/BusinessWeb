@@ -40,6 +40,9 @@ import { ratingBucket } from '../features/signals/companySignals'
 import { RESEARCH_STAGE, researchStage, type ResearchStage } from '../features/signals/maturity'
 import { researchDateText, STALE_LABEL } from '../features/signals/reportFreshness'
 import { useReportDates } from '../features/signals/useReportDates'
+import { libraryPlain } from '../features/signals/libraryPlain'
+import PlainCard from '../components/PlainCard'
+import { hold } from '../utils/hold'
 import { localDay } from '../components/DecisionDialog'
 import CompanyCombined from '../components/CompanyCombined'
 import CandidateButton from '../components/CandidateButton'
@@ -70,6 +73,8 @@ const tabIcons = {
   'notes': Layers,
   'watch': Crosshair,
 }
+// 手机上每家公司占一整张卡片，先列 20 家，免得一页太长
+const firstRows = (): number => (typeof window !== 'undefined' && window.matchMedia?.('(max-width: 640px)')?.matches ? 20 : 60)
 const tabs = TAB_DATA.map(tab => ({ ...tab, icon: tabIcons[tab.id] }))
 
 const marketLabel = (m: Market): string => (m === 'us' ? '标普500' : m === 'hk' ? '港股' : m === 'adr' ? '美股非标普' : m === 'ndx' ? '纳指100' : '沪深')
@@ -154,7 +159,7 @@ export default function ResearchNotes(): JSX.Element {
   const dcfOk = (c: ListCompany): boolean => dcfF === 'all' || matchDcfFilter(dcfF, dcfOf(c.market, c.code, tools))
   const isCand = (c: ListCompany): boolean => hasCandidate(cand.items, c.market, c.code)
   const toggleCand = (c: ListCompany): void => cand.toggle(c.market, c.code)
-  const [limit, setLimit] = useState(60)
+  const [limit, setLimit] = useState(firstRows)
   const updateParams = (patch: Record<string, string | null>, replace = true): void =>
     setParams(prev => {
       const next = new URLSearchParams(prev)
@@ -176,7 +181,7 @@ export default function ResearchNotes(): JSX.Element {
     q: null, rating: null, stage: null, er: null, lt: null, lm: null, ly: null, vf: null, dcf: null, sec: null, grp: null,
   })
   const resetFilters = (): void => setFilter(clearListFilters())
-  useEffect(() => { setLimit(60) }, [catMarket, progSector, progGroup, q, ratingF, lTier, lMoat, lType, view, dcfF, valuationF, stageF, reportF])
+  useEffect(() => { setLimit(firstRows()) }, [catMarket, progSector, progGroup, q, ratingF, lTier, lMoat, lType, view, dcfF, valuationF, stageF, reportF])
   const setActiveTab = (t: TabId): void => updateParams({ tab: t, n: null }, false)
   // 切换市场时顺带清空筛选，避免上一个市场的评级/类型让新市场列表为空
   const setCatMarket = (m: Market): void => updateParams({ tab: 'companies', m, ...clearListFilters() }, true)
@@ -190,8 +195,12 @@ export default function ResearchNotes(): JSX.Element {
       const raw = sessionStorage.getItem('rn-scroll')
       sessionStorage.removeItem('rn-scroll')
       if (arrival.pop && raw) {
-        const parsed = JSON.parse(raw) as { y?: number; key?: string } | number
-        if (typeof parsed === 'object' && parsed && parsed.key === arrival.listKey) y = Number(parsed.y) || 0
+        const parsed = JSON.parse(raw) as { y?: number; key?: string; limit?: number } | number
+        if (typeof parsed === 'object' && parsed && parsed.key === arrival.listKey) {
+          y = Number(parsed.y) || 0
+          // 之前点过「显示更多」的，回来时也要列出同样多，才滚得到原位
+          if (Number(parsed.limit) > 0) setLimit(Number(parsed.limit))
+        }
       }
     } catch { /* 隐私模式或旧格式忽略 */ }
     window.scrollTo(0, y)
@@ -199,8 +208,8 @@ export default function ResearchNotes(): JSX.Element {
 
   const hint = (children: React.ReactNode): JSX.Element => <p className="rn-hint">{children}</p>
 
-  const Table = ({ heads, rows, label }: { heads: string[]; rows: React.ReactNode[][]; label?: string }): JSX.Element => (
-    <TableWrap label={label ?? heads.join(' / ')} stickyHeader>
+  const Table = ({ heads, rows, label, className }: { heads: string[]; rows: React.ReactNode[][]; label?: string; className?: string }): JSX.Element => (
+    <TableWrap label={label ?? heads.join(' / ')} stickyHeader className={className}>
       <table className="ui-table rn-table">
         <thead>
           <tr>{heads.map(h => <th key={h} scope="col">{h}</th>)}</tr>
@@ -561,6 +570,7 @@ export default function ResearchNotes(): JSX.Element {
 
       <div className="ui-card rn-card">
         <Table
+          className="rn-company-rows"
           heads={['公司', '评级', '一句话结论', '估值', '候选']}
           rows={shownCompanies.slice(0, limit).map(c => [
             <span>
@@ -594,7 +604,7 @@ export default function ResearchNotes(): JSX.Element {
           <p className="rn-hint">偏低 / 偏高仅对基准日现值按现价相对基准价显示，区间筛选同理；未定期限与未来情景不作现值判断，可单独筛选。情景区间是模型敏感性，不认证为今日内在价值；待核原因与完整推导可点击查看。原研究评级保留。</p>
         </details>
         <p className="rn-footnote">
-          点击公司名称进入该公司的分析页。成熟度：初筛＝程序化补全或没有可用情景价；情景草案＝有情景价但未逐家核读最新公告；事实已复核＝已核读公司原件，估值仍是未认证草案。能否据此决策，取决于你自己的估值与决策记录。{(usLoading || cnLoading || hkLoading || adrLoading || ndxNewLoading) ? ' 正在加载补全公司…' : ''}
+          点击公司名称进入该公司的分析页。公司名下面的小标签：「只粗筛过」是程序自动补的，还没细看；「初步估算」是估过价，但没核对最新公告；「数字核对过」是看过公司原文，估价仍是草稿。{(usLoading || cnLoading || hkLoading || adrLoading || ndxNewLoading) ? ' 正在加载补全公司…' : ''}
         </p>
       </div>
     </>
@@ -609,7 +619,7 @@ export default function ResearchNotes(): JSX.Element {
           state={{ from: listUrl }}
           onClick={() => {
             try {
-              sessionStorage.setItem('rn-scroll', JSON.stringify({ y: window.scrollY, key: listKeyOf(params) }))
+              sessionStorage.setItem('rn-scroll', JSON.stringify({ y: window.scrollY, key: listKeyOf(params), limit }))
             } catch { /* ignore */ }
           }}
           className="rn-link"
@@ -659,6 +669,12 @@ export default function ResearchNotes(): JSX.Element {
           <StockLookup />
         </Suspense>
       )}
+      {activeTab === 'companies' && view === 'list' && (
+        combinedLoading || reportDates.status === 'loading'
+          ? <div className="plain-card hold-height" style={hold(339, 217)} role="status">正在数哪些公司的结论还新…</div>
+          : !progPartial && <PlainCard testId="rn-plain" {...libraryPlain(progList.map(c => ({ rating: ratingOf(c), kind: reportKindOf(c) })))}
+              note="股价每天会更新，评级不会跟着变。点公司名字，能看到结论是哪天写的。" />
+      )}
       {activeTab === 'companies' && (
         <div className="rn-info-bar">
           {!combinedLoading && <PageDataFreshness
@@ -671,7 +687,7 @@ export default function ResearchNotes(): JSX.Element {
             <Link to="/candidates" className="rn-link"><Star size={14} aria-hidden="true" /> 我的候选池 · <span aria-live="polite">{cand.items.length}</span> 家</Link>
             <Link to="/earnings" className="rn-link"><CalendarClock size={14} aria-hidden="true" /> 财报日历</Link>
           </div>
-          <details className="rn-info-bar__note">
+          {view !== 'list' && <details className="rn-info-bar__note">
             <summary className="rn-info-bar__note-sum summary-plain">
               <Info size={15} aria-hidden="true" />
               <span>行情更新不代表评级更新</span>
@@ -679,7 +695,7 @@ export default function ResearchNotes(): JSX.Element {
               <ChevronDown size={14} className="rn-chev" aria-hidden="true" />
             </summary>
             <p>打开公司详情，分别核对财报、行情和研究日期。模型假设需逐家复核。我的候选池可进估值、DCF、网格；财报日历列未来六周公司库财报日与这次要验证的事。</p>
-          </details>
+          </details>}
         </div>
       )}
 

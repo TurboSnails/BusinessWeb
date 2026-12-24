@@ -1,12 +1,12 @@
-// 研究结论的成熟度：网站研究只到「事实已复核」，能否据此决策取决于本人估值与决策记录。
+// 研究结论的成熟度：网站研究只到「数字核对过」，能否据此决策取决于本人估值与决策记录。
 import type { Company } from '../../data/companies'
 import { scenarioPriceForCalc } from '../../data/scenarioPrice'
 
 export type ResearchStage = 'screen' | 'draft' | 'verified'
 export const RESEARCH_STAGE: Record<ResearchStage, { label: string; desc: string }> = {
-  screen: { label: '初筛', desc: '程序化补全或只有结论，没有可用的情景价' },
-  draft: { label: '情景草案', desc: '有情景价，但未逐家核读最新公告' },
-  verified: { label: '事实已复核', desc: '已核读公司原件；估值仍是未认证的草案' },
+  screen: { label: '只粗筛过', desc: '程序化补全或只有结论，没有可用的情景价' },
+  draft: { label: '初步估算', desc: '有情景价，但未逐家核读最新公告' },
+  verified: { label: '数字核对过', desc: '已核读公司原件；估值仍是未认证的草案' },
 }
 
 // 只看情景价：公司库精简载荷的 scenarios 只带 price

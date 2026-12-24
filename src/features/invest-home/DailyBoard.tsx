@@ -3,6 +3,7 @@ import { hold } from '../../utils/hold'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { ChevronRight } from 'lucide-react'
+import { tierReadyText } from '../combined-strategy/freshness'
 import { ALERT_LABEL } from '../candidates/alerts'
 import type { CandidateItem } from '../candidates/validation'
 import type { TriggerLine } from '../invest-desk/decisionMonthEnd'
@@ -36,12 +37,12 @@ function TriggerChart({ line }: { line: TriggerLine }) {
 }
 
 /** 重点块底部四格：正式档位始终可见，读不到就写明 */
-function cells({ loading, plan, monthEnd }: DailyRules): [string, string][] {
+function cells({ loading, plan, monthEnd, awaiting }: DailyRules): [string, string][] {
   const none = loading ? '核对中…' : '—'
   const asOf = !plan ? none : !monthEnd ? '核对中…' : 'asOf' in monthEnd ? monthEnd.asOf : monthEnd.status === 'pending' ? '待首个收盘' : '待补充'
   return [
-    ['正式档位', plan ? `${plan.tier} · 目标 ${plan.target}%` : loading ? '核对中…' : '待核对'],
-    ['定档日', plan?.date ?? none], ['下次复核', plan ? plan.review ?? '待定' : none], ['数据截至', asOf],
+    ['正式档位', plan ? `${plan.tier} · 目标 ${plan.target}%` : loading ? '核对中…' : awaiting ? '等结果' : '待核对'],
+    ['定档日', plan?.date ?? none], ['下次看', plan ? plan.review ? tierReadyText(plan.review.slice(0, 7)) : '待定' : awaiting?.ready ?? none], ['数据截至', asOf],
   ]
 }
 

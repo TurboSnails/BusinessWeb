@@ -15,9 +15,9 @@ const text = (h: ReturnType<typeof run>) => [h.lead, h.title, ...h.body, h.offic
 describe('深色块放哪件事', () => {
   it('月底可能换档：先说今天不用操作和哪天再看，条件、位置图、正式档位和截至日期都在，另外留意不再重复', () => {
     const hero = run([monthTask, task('info', '添加关注公司')], rules({ monthEnd: change }))
-    expect(hero).toMatchObject({ state: 'wait', title: '今天不用操作', lead: '下次看：12 月 31 日美股收盘后', body: [`${monthTask.title}。${TIER_SCOPE}`], why: ['条件。'], line })
+    expect(hero).toMatchObject({ state: 'wait', title: '今天不用操作', lead: '下次看：1 月 2 日中午', body: [`${monthTask.title}。${TIER_SCOPE}`], why: ['条件。'], line })
     expect(text(hero)).not.toContain('要先处理')
-    expect(hero.official).toBe('正式档位：偏进攻，目标 85%（美股上限 100% × 档位比例 85%）· 2026-11-30 正式定档 · 下次复核 2026-12-31')
+    expect(hero.official).toBe('正式档位：偏进攻，目标 85%（美股上限 100% × 档位比例 85%）· 2026-11-30 正式定档 · 下次看 1 月 2 日中午')
     expect(hero.notes.join('')).toBe(`截至 2026-12-21 收盘。${MID_MONTH_NOTE}未设置上限时按 100% 计算。`)
     expect(hero.rest.map(t => t.title)).toEqual(['添加关注公司'])
   })
@@ -54,6 +54,15 @@ describe('深色块放哪件事', () => {
     expect(hero.rest.map(t => t.title)).toEqual(['其他'])
   })
 
+  it('月底收盘到结果上线之间：说哪天能看到，不说资料出了问题；过了日子还没有才算缺', () => {
+    const awaiting = { month: '2026-12', ready: '1 月 2 日中午' }
+    const noPlan = task('unknown', '美股正式档位待核对', 'no-plan')
+    const hero = run([noPlan], rules({ plan: null, monthEnd: { status: 'unknown', reason: '正式档位缺失或过期' }, awaiting }))
+    expect(hero).toMatchObject({ state: 'wait', lead: '下次看：1 月 2 日中午', title: '12 月底的结果还没出来', official: '正式档位：12 月底的还没出来。', rest: [] })
+    expect(run([task('watch', '白银到期'), noPlan], rules({ plan: null, awaiting })).title).toBe('白银到期')
+    expect(run([noPlan], rules({ plan: null, awaiting: null })).state).toBe('gap')
+  })
+
   it('读数停更：写待补充的事项，不说今天无事', () => {
     const hero = run([task('unknown', '月底换档读数待补充', 'month-gap')], rules({ monthEnd: { status: 'unknown', reason: '停在 2026-12-21' } }))
     expect(hero).toMatchObject({ state: 'gap', title: '月底换档读数待补充', line: null, rest: [] })
@@ -82,7 +91,8 @@ describe('深色块放哪件事', () => {
     expect(hero.state).toBe('clear')
     expect(hero.title).toBe('今天没有需要处理的事，不用盯盘。')
     expect(hero.body.join('')).toContain(words)
-    expect(text(hero).match(/2026-12-31/g)!.length).toBe(monthEnd.status === 'closed' ? 2 : 1)
+    // 哪天再看只说一遍
+    expect(text(hero).match(/1 月 2 日中午/g)).toHaveLength(1)
   })
 
   it('读数没到齐：不先下结论，也不让次要事项占住深色块；超限除外', () => {

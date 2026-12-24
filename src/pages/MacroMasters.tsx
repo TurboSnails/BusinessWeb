@@ -20,6 +20,7 @@ import { useReadings } from '../features/macro-masters/readings'
 import TopMasters from './TopMasters'
 
 const MasterHoldings = lazy(() => import('./MasterHoldings'))
+import { hold } from '../utils/hold'
 import '../styles/macro-masters.css'
 
 export const MACRO_MASTERS_FOOTER =
@@ -95,6 +96,7 @@ function NineMasters({ tabs }: { tabs: React.ReactNode }): JSX.Element {
         <p><Link to="/invest/macro-posture">查看本站综合攻守结论与回测</Link></p>
       </header>
 
+      {loading && <div className="plain-card hold-height" style={hold(523, 365)}><p className="plain-card__do" role="status">正在读大师们看的数据…</p></div>}
       {view && <PlainCard testId="mm-plain" {...mastersPlain(view)}
         action={<>不用动。股票放多少，只看<Link to="/invest/my-rules">「我的策略」</Link>。</>}
         note={`数据到 ${view.asOf}。是本站照他们公开讲过的方法对出来的，不是他们本人现在的看法。`} />}

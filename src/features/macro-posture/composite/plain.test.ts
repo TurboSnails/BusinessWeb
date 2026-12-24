@@ -12,6 +12,8 @@ describe('plainPosture', () => {
     expect(plainPosture(85, false, { status: 'unknown', reason: '宏观读数已过期' }, 100).action).toBe('月底再看一次。')
     expect(plainPosture(70, true, null, 100)).toEqual({ title: '股票调到 70%', action: '这个月里调好。月底再看一次。' })
     expect(plainPosture(null, false, null, 100).title).toBe('这个月的股票比例还没定')
+    expect(plainPosture(85, false, null, 100, '1 月 2 日中午').action).toBe('月底的结果还没出来，1 月 2 日中午再来看。')
+    expect(plainPosture(null, false, null, 100, '1 月 2 日中午').action).toBe('先不动，1 月 2 日中午再来看。')
   })
 })
 

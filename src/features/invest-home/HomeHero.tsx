@@ -27,7 +27,7 @@ function Change({ label, profit }: { label: string; profit: Profit | null }) {
 export function HoldingsSummary({ book, value }: { book: OwnerBook; value: number | null }) {
   const ready = book.status === 'ready'
   const [whole, cents] = value === null ? [] : usd(value, 2).split('.')
-  return <section className={book.status === 'loading' ? 'hh-book hold-height' : 'hh-book'} style={hold(199, 206)} aria-label="作者模拟持仓概况">
+  return <section className={book.status === 'loading' ? 'hh-book hold-height' : 'hh-book'} style={hold(179, 206)} aria-label="作者模拟持仓概况">
     <p className="rf-sub">{`作者模拟持仓，非实盘${ready ? ' · ' + book.label : ''}`}</p>
     {!ready || value === null
       ? <p role="status" className="hh-gap">{book.status === 'loading' ? '正在读取行情…'

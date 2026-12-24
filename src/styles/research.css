@@ -1638,3 +1638,23 @@ details[open] > summary .rn-chev {
 .rn-lm__asof + .rn-lm__phase {
   margin-left: 4px;
 }
+
+/* 公司库：手机上每家公司一张小卡片，不用左右滑就能看到结论和估价 */
+@media (max-width: 640px) {
+  .rn-company-rows.ui-table-wrap { max-height: none; overflow: visible; border: 0; border-radius: 0; background: none; }
+  .rn-company-rows .rn-table,
+  .rn-company-rows tbody { display: block; }
+  .rn-company-rows thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .rn-company-rows tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; padding: 14px 4px; border-bottom: 1px solid var(--border-subtle); }
+  .rn-company-rows tbody tr:last-child { border-bottom: 0; }
+  .rn-company-rows .ui-table td,
+  .rn-company-rows .rn-table td { min-width: 0; padding: 0; border: 0; }
+  .rn-company-rows tbody td:nth-child(1),
+  .rn-company-rows tbody td:nth-child(2),
+  .rn-company-rows tbody td:nth-child(3) { grid-column: 1 / -1; }
+  .rn-company-rows tbody td:nth-child(3) { color: var(--text-primary); }
+  .rn-company-rows tbody td:nth-child(5) { align-self: center; }
+  .rn-company-rows .rn-cell-wide,
+  .rn-company-rows .rn-valuation { min-width: 0; }
+  .rn-company-rows .rn-sector { display: inline; margin: 0 6px 0 8px; }
+}

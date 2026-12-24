@@ -59,7 +59,7 @@ describe('补全公司：研究笔记列表与详情', () => {
       const links = screen.getAllByRole('link', { name: /^估值 / })
       expect(links.length).toBeGreaterThan(0)
       expect(links.every(link => !/(低估|高估|低于区间|高于区间|接近基准)/.test(link.textContent ?? ''))).toBe(true)
-      expect(links.some(link => /未定期限敏感性|估值待核/.test(link.textContent ?? ''))).toBe(true)
+      expect(links.some(link => /粗略估价|估值待核/.test(link.textContent ?? ''))).toBe(true)
     })
   }, 20_000)
 
@@ -121,13 +121,13 @@ describe('补全公司：研究笔记列表与详情', () => {
     await waitFor(() => expect(screen.queryAllByText(/^回避/).length).toBeGreaterThan(0))
   })
 
-  it('美股列表包含标普500 补全公司，程序化页标注为「初筛」并可按成熟度筛选', async () => {
+  it('美股列表包含标普500 补全公司，程序化页标注为「只粗筛过」并可按成熟度筛选', async () => {
     renderAt('/research-notes?tab=category&m=us')
     await waitFor(() => expect(screen.getByText(/显示更多/)).toBeTruthy(), { timeout: 8000 })
     fireEvent.change(screen.getByPlaceholderText('搜索公司名称或代码'), { target: { value: 'ACN' } })
     await waitFor(() => expect(screen.getAllByText(/埃森哲/).length).toBeGreaterThan(0))
-    expect(screen.getAllByText('初筛').length).toBeGreaterThan(0)
-    fireEvent.click(screen.getByRole('button', { name: /^事实已复核/ }))
+    expect(screen.getAllByText('只粗筛过').length).toBeGreaterThan(0)
+    fireEvent.click(screen.getByRole('button', { name: /^数字核对过/ }))
     await waitFor(() => expect(screen.queryAllByText(/埃森哲/)).toHaveLength(0))
   })
 
@@ -377,9 +377,9 @@ describe('公司库首屏压缩：更多筛选与 URL 参数', () => {
     renderAt('/research-notes?tab=category&m=us')
     await waitFor(() => expect(screen.getByPlaceholderText('搜索公司名称或代码')).toBeTruthy(), { timeout: 8000 })
     fireEvent.click(screen.getByText(/^更多筛选/))
-    fireEvent.click(screen.getByRole('button', { name: /^事实已复核/ }))
+    fireEvent.click(screen.getByRole('button', { name: /^数字核对过/ }))
     await waitFor(() => expect(screen.getByText(/更多筛选（1）/)).toBeTruthy())
-    expect(screen.getByRole('button', { name: /移除成熟度筛选 事实已复核/ })).toBeTruthy()
+    expect(screen.getByRole('button', { name: /移除成熟度筛选 数字核对过/ })).toBeTruthy()
   })
 })
 

@@ -52,7 +52,7 @@ it('undated未定期限：金额仅展示，不称情景偏高低、不高亮', 
 
   const { rerender } = render(<MemoryRouter><CompanyValuationCell company={{ ...company, valuation: { ...valuation, price: { ...valuation.price, value: 95 } } }} /></MemoryRouter>)
   const linkWithin = screen.getByRole('link', { name: /估值 TEST/ })
-  expect(linkWithin.textContent).toContain('未定期限敏感性')
+  expect(linkWithin.textContent).toContain('粗略估价，没写到哪年')
   expect(linkWithin.textContent).not.toMatch(/情景偏低|情景偏高|低估|高估/)
   expect(linkWithin.textContent).toContain('基准 100')
   expect(linkWithin.classList.contains('is-fair')).toBe(true)
@@ -61,13 +61,13 @@ it('undated未定期限：金额仅展示，不称情景偏高低、不高亮', 
 
   rerender(<MemoryRouter><CompanyValuationCell company={{ ...company, valuation: { ...valuation, price: { ...valuation.price, value: 80 } } }} /></MemoryRouter>)
   const linkBelow = screen.getByRole('link', { name: /估值 TEST/ })
-  expect(linkBelow.textContent).toContain('未定期限敏感性')
+  expect(linkBelow.textContent).toContain('粗略估价，没写到哪年')
   expect(linkBelow.classList.contains('is-fair')).toBe(true)
   expect(linkBelow.classList.contains('is-muted')).toBe(true)
 
   rerender(<MemoryRouter><CompanyValuationCell company={{ ...company, valuation: { ...valuation, price: { ...valuation.price, value: 130 } } }} /></MemoryRouter>)
   const linkAbove = screen.getByRole('link', { name: /估值 TEST/ })
-  expect(linkAbove.textContent).toContain('未定期限敏感性')
+  expect(linkAbove.textContent).toContain('粗略估价，没写到哪年')
   expect(linkAbove.classList.contains('is-fair')).toBe(true)
   expect(linkAbove.classList.contains('is-muted')).toBe(true)
 })
@@ -78,7 +78,7 @@ it('future未来情景：明确目标日期与相对现价空间，不称今日�
   valuation.price.value = 80
   render(<MemoryRouter><CompanyValuationCell company={{ ...company, valuation }} /></MemoryRouter>)
   const link = screen.getByRole('link', { name: /估值 TEST/ })
-  expect(link.textContent).toContain('2027-12-31情景目标 相对现价空间 +25.0%')
+  expect(link.textContent).toContain('估到 2027-12-31，比现价高 25.0%')
   expect(link.textContent).not.toMatch(/今日低估|低估|高估/)
   expect(link.classList.contains('is-fair')).toBe(true)
   expect(link.classList.contains('is-muted')).toBe(true)
@@ -91,8 +91,8 @@ it('insufficient证据不足：显示简短待核原因，title保留完整缺�
   valuation.missing = ['PE主锚未计值：研究倍数缺失', '未取得有效现金流预测']
   render(<MemoryRouter><CompanyValuationCell company={{ ...company, valuation }} /></MemoryRouter>)
   const link = screen.getByRole('link', { name: /估值 TEST/ })
-  expect(link.textContent).toContain('等待证据')
-  expect(link.textContent).toContain('研究倍数待核')
+  expect(link.textContent).toContain('还没法估价')
+  expect(link.textContent).toContain('该按几倍估价还没定')
   expect(link.getAttribute('title')).toContain('PE主锚未计值：研究倍数缺失；未取得有效现金流预测')
   expect(link.classList.contains('is-waiting')).toBe(true)
   expect(link.classList.contains('is-muted')).toBe(true)

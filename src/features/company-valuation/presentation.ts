@@ -15,14 +15,14 @@ const fmt = (v: number) => v.toLocaleString('zh-CN', { maximumFractionDigits: 2 
 // Short labels from explicit missing cues only. Generic "未逐家重读"/DCF "桥接未纳入" and
 // healthy method reasons never match, so they are never shown as a data error.
 const BEFORE_EXTREME: [RegExp, string][] = [
-  [/币种.*(桥接|转换|换算)|(桥接|转换|换算).*币种|ADR|ADS|每股.*换算|股份.*(换算|折算)/, '币种/股份换算待核'],
-  [/冲突|相差/, '前瞻盈利口径待核'],
-  [/撤回/, '原模型已撤回'],
-  [/不为正/, '盈利输入待核'],
-  [/分部价值|少数股东/, '分部/少数股东桥接待核'],
-  [/倍数(缺|非单调|不是)/, '研究倍数待核'],
+  [/币种.*(桥接|转换|换算)|(桥接|转换|换算).*币种|ADR|ADS|每股.*换算|股份.*(换算|折算)/, '币种或股数换算待核对'],
+  [/冲突|相差/, '几份盈利预测对不上'],
+  [/撤回/, '原来的算法已作废'],
+  [/不为正/, '利润不是正数，算不了'],
+  [/分部价值|少数股东/, '子公司部分还没算清'],
+  [/倍数(缺|非单调|不是)/, '该按几倍估价还没定'],
 ]
-const AFTER_EXTREME: [RegExp, string][] = [[/预测财年|预测年度|未绑定/, '预测年度待绑定']]
+const AFTER_EXTREME: [RegExp, string][] = [[/预测财年|预测年度|未绑定/, '用哪年的利润还没写明']]
 function evidenceNote(record: ValuationCore): string | null {
   const hit = (cues: [RegExp, string][]) => cues.find(([p]) => record.missing.some(t => p.test(t)))?.[1]
   const found = hit(BEFORE_EXTREME) ?? hit(AFTER_EXTREME)
@@ -35,7 +35,7 @@ export function getValuationPresentation(record: ValuationCore, refreshed?: Valu
   const base = { current: c.current, priceDate: c.priceDate, evidenceNote: evidenceNote(record) }
   const v = record.value
   if (!v || record.status === 'insufficient') {
-    return { ...base, headline: '等待证据', positionLabel: null, tone: 'waiting', emphasis: 'muted', basisLabel: '暂无数值估值', timingLabel: '等待证据' }
+    return { ...base, headline: '还没法估价', positionLabel: null, tone: 'waiting', emphasis: 'muted', basisLabel: '暂无数值估值', timingLabel: '等待证据' }
   }
   const timingLabel = v.kind === 'future' ? `${v.date}目标` : v.kind === 'undated' ? '未定期限' : '基准日估值'
   const basisLabel = `基准 ${fmt(v.base)} ${record.currency} · 区间 ${fmt(v.low)}–${fmt(v.high)}`
@@ -46,7 +46,7 @@ export function getValuationPresentation(record: ValuationCore, refreshed?: Valu
   if (v.kind === 'future') {
     // Room vs current price: base / current - 1. Not a statement about today's value.
     const room = Number(((v.base / c.current - 1) * 100).toFixed(1))
-    return { ...base, headline: `${v.date}情景目标 相对现价空间 ${room > 0 ? '+' : ''}${room.toFixed(1)}%`, positionLabel: null, tone: 'fair', emphasis: 'muted', basisLabel, timingLabel }
+    return { ...base, headline: `估到 ${v.date}，${room === 0 ? '和现价差不多' : `比现价${room > 0 ? '高' : '低'} ${Math.abs(room).toFixed(1)}%`}`, positionLabel: null, tone: 'fair', emphasis: 'muted', basisLabel, timingLabel }
   }
   if (!(v.base > 0)) return waiting('基准不可比')
   const reliability = valuationReliability(record, quote)
@@ -55,7 +55,7 @@ export function getValuationPresentation(record: ValuationCore, refreshed?: Valu
   }
   // undated：金额仅展示，不称情景偏高低、不高亮区间位置
   if (v.kind === 'undated') {
-    return { ...base, headline: '未定期限敏感性', positionLabel: null, tone: 'fair', emphasis: 'muted', basisLabel, timingLabel }
+    return { ...base, headline: '粗略估价，没写到哪年', positionLabel: null, tone: 'fair', emphasis: 'muted', basisLabel, timingLabel }
   }
   // Discount/premium denominator is base: current / base - 1.
   const ratio = c.current / v.base

@@ -12,7 +12,7 @@ const quote = (price: number, extra: object = {}) => ({ price, priceDate: '2026-
 describe('getValuationPresentation', () => {
   it('未定期限：金额仅展示，不称情景偏高低、不高亮区间', () => {
     const p = getValuationPresentation(undated(), quote(95))
-    expect(p.headline).toBe('未定期限敏感性')
+    expect(p.headline).toBe('粗略估价，没写到哪年')
     expect(p.headline).not.toMatch(/情景偏低|情景偏高|低估|高估/)
     expect(p.positionLabel).toBeNull()
     expect(p.tone).toBe('fair')
@@ -25,9 +25,9 @@ describe('getValuationPresentation', () => {
   })
   it('未定期限区间外也不高亮、不标位置', () => {
     const below = getValuationPresentation(undated(), quote(80))
-    expect([below.headline, below.positionLabel, below.tone, below.emphasis]).toEqual(['未定期限敏感性', null, 'fair', 'muted'])
+    expect([below.headline, below.positionLabel, below.tone, below.emphasis]).toEqual(['粗略估价，没写到哪年', null, 'fair', 'muted'])
     const above = getValuationPresentation(undated(), quote(150))
-    expect([above.headline, above.positionLabel, above.tone, above.emphasis]).toEqual(['未定期限敏感性', null, 'fair', 'muted'])
+    expect([above.headline, above.positionLabel, above.tone, above.emphasis]).toEqual(['粗略估价，没写到哪年', null, 'fair', 'muted'])
   })
   it('present可称低估/高估；精度内零值为接近基准', () => {
     expect(getValuationPresentation(exampleValuation(), quote(80)).headline).toBe('低估 20.0%')
@@ -62,7 +62,7 @@ describe('getValuationPresentation', () => {
     r.value = { ...r.value!, kind: 'future', date: '2028-10-22' }
     const p = getValuationPresentation(r, quote(80))
     expect(p.headline).toContain('2028-10-22')
-    expect(p.headline).toContain('+25.0%')
+    expect(p.headline).toContain('比现价高 25.0%')
     expect(p.headline).not.toMatch(/低估|高估/)
     expect(p.positionLabel).toBeNull()
     expect(p.emphasis).toBe('muted')
@@ -72,7 +72,7 @@ describe('getValuationPresentation', () => {
     const r = exampleValuation()
     r.status = 'insufficient'; r.value = null
     const p = getValuationPresentation(r)
-    expect([p.headline, p.positionLabel, p.tone, p.emphasis]).toEqual(['等待证据', null, 'waiting', 'muted'])
+    expect([p.headline, p.positionLabel, p.tone, p.emphasis]).toEqual(['还没法估价', null, 'waiting', 'muted'])
     const np = undated(); np.price = { ...np.price, value: null, date: null }
     const q = getValuationPresentation(np)
     expect([q.headline, q.current, q.priceDate, q.positionLabel, q.tone]).toEqual(['缺少现价', null, null, null, 'waiting'])
@@ -87,13 +87,13 @@ describe('getValuationPresentation', () => {
   it('证据提示是具体短标签，按优先级最多一条，不返回长段原文', () => {
     const r = undated()
     r.missing = ['一手财报与公司公告未在本批次逐家重读', '前瞻EPS预测财年未绑定，仅为未定期限敏感性', '报价币种USD/财报币种CNY的独立转换桥接待核', 'PE目标倍数缺同口径依据']
-    expect(getValuationPresentation(r).evidenceNote).toBe('币种/股份换算待核')
+    expect(getValuationPresentation(r).evidenceNote).toBe('币种或股数换算待核对')
     r.missing = ['一手财报与公司公告未在本批次逐家重读', 'PE目标倍数缺同口径依据', '前瞻EPS预测财年未绑定']
-    expect(getValuationPresentation(r).evidenceNote).toBe('研究倍数待核')
+    expect(getValuationPresentation(r).evidenceNote).toBe('该按几倍估价还没定')
     r.missing = ['一手财报与公司公告未在本批次逐家重读', '前瞻EPS预测财年未绑定']
-    expect(getValuationPresentation(r).evidenceNote).toBe('预测年度待绑定')
+    expect(getValuationPresentation(r).evidenceNote).toBe('用哪年的利润还没写明')
     r.missing = ['一致预期前瞻EPS与原研究基准EPS相差9倍，口径冲突']
-    expect(getValuationPresentation(r).evidenceNote).toBe('前瞻盈利口径待核')
+    expect(getValuationPresentation(r).evidenceNote).toBe('几份盈利预测对不上')
   })
   it('反例：只有DCF通用缺项/普遍未重读不显示币种待核；正常方法reason含倍数不被误判', () => {
     const r = undated()
@@ -110,14 +110,14 @@ describe('getValuationPresentation', () => {
   it('insufficient的证据提示来自其缺项', () => {
     const r = exampleValuation(); r.status = 'insufficient'; r.value = null
     r.missing = ['PE主锚未计值：研究倍数缺失']
-    expect(getValuationPresentation(r).evidenceNote).toBe('研究倍数待核')
+    expect(getValuationPresentation(r).evidenceNote).toBe('该按几倍估价还没定')
     r.missing = ['其他原因']
     expect(getValuationPresentation(r).evidenceNote).toBe('关键证据待补')
   })
   it('真实记录回归：cn:000001撤回优先于分部/少数股东', () => {
     const r = exampleValuation(); r.status = 'insufficient'; r.value = null
     r.missing = ['原研究已撤回稳态PB模型（本轮不认证赔率，不恢复原模型）：PB 主锚不得复用撤回数值', '一手财报与公司公告未在本批次逐家重读', 'SOTP/NAV 行业锚未计值：分部价值、少数股东、母公司现金与控股折价桥接未闭合，输入待核']
-    expect(getValuationPresentation(r).evidenceNote).toBe('原模型已撤回')
+    expect(getValuationPresentation(r).evidenceNote).toBe('原来的算法已作废')
   })
   it('真实记录回归：三六零 / 英伟达不可信显示估值待核，不宣告错误', () => {
     const qihoo = getValuationPresentation(fixtureQihoo360())
@@ -136,9 +136,9 @@ describe('getValuationPresentation', () => {
   it('可信记录仍可用缺项短标签；不可信时证据注记取可靠性 short', () => {
     const r = undated()
     r.missing = ['报价币种USD/财报币种CNY转换桥接待核', '前瞻预测财年未绑定']
-    expect(getValuationPresentation(r, quote(95)).evidenceNote).toBe('币种/股份换算待核')
+    expect(getValuationPresentation(r, quote(95)).evidenceNote).toBe('币种或股数换算待核对')
     r.missing = ['前瞻预测财年未绑定']
-    expect(getValuationPresentation(r, quote(95)).evidenceNote).toBe('预测年度待绑定')
+    expect(getValuationPresentation(r, quote(95)).evidenceNote).toBe('用哪年的利润还没写明')
     const gap = undated(1, 1, 2)
     gap.methods[0] = { ...gap.methods[0], inputs: { epsForward: 5, epsTrailingTwelveMonths: 5, bvps: 1 } }
     gap.missing = ['报价币种USD/财报币种CNY转换桥接待核']

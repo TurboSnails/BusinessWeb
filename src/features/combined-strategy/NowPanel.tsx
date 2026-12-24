@@ -1,4 +1,4 @@
-import { monthText } from './freshness'
+import { monthText, tierReadyText } from './freshness'
 import InputDates from './InputDates'
 import React from 'react'
 import { CalendarDays, ClipboardList, Info, Layers3, TriangleAlert } from 'lucide-react'
@@ -96,6 +96,7 @@ export default function NowPanel({
           <div className="cs-review-day">
             <CalendarDays size={16} aria-hidden="true"/>
             {outdated ? '原定复核' : '下次定档'} <b>{current.nextReview || '待确认'}</b>
+            {!outdated && current.nextReview && <span>（{tierReadyText(current.nextReview.slice(0, 7))}能看到结果）</span>}
             <a href="#cs-triggers">什么情况会变 ↓</a>
           </div>
           {waiting && <p role="status">{waiting}，再核对月底档位。</p>}

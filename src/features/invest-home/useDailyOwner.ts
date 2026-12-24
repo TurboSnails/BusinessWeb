@@ -1,5 +1,6 @@
 // 每日决策页与投资首页深色块共用的数据：同一来源、同一参数，再交给 dailyHero 取舍，两页说法才会一致。
 import { useEffect, useMemo, useState } from 'react'
+import { awaitingOfficial, beijingToday } from '../combined-strategy/freshness'
 import { loadCombinedStrategyDataset } from '../combined-strategy/load'
 import { evaluateQqqRisk, nyClock, QQQ_PRICES_FILE, type QqqRiskState } from '../combined-strategy/qqqRisk'
 import { dailyFocus, officialPlan } from '../invest-desk/decision'
@@ -40,7 +41,8 @@ function useRules(day: string, attempt: number) {
   const file = composite.status === 'ready' ? composite.data : null
   const monthEnd = useMemo(() => loading || composite.status === 'loading' ? null
     : monthEndOutlook(file, plan ? officialTier(strategy) : null), [loading, composite.status, file, strategy, plan])
-  return { loading, cap, plan, monthEnd }
+  const awaiting = strategy ? awaitingOfficial(strategy.data.current.official, marketDay, beijingToday()) : null
+  return { loading, cap, plan, monthEnd, awaiting }
 }
 
 type Row = { board: Board; focus: ReturnType<typeof dailyFocus> }
@@ -98,7 +100,7 @@ function useSpPremium(attempt: number) {
  * lazyMarkets：首页只在没有要处理的事时才需要市场提醒，到那时再读四个市场的数据。
  */
 export function useDailyOwner(day: string, { attempt = 0, lazyMarkets = false }: { attempt?: number; lazyMarkets?: boolean } = {}) {
-  const { loading, cap, plan, monthEnd } = useRules(day, attempt)
+  const { loading, cap, plan, monthEnd, awaiting } = useRules(day, attempt)
   const marks = useOwnerMarks()
   const valuation = useOwnerValuation()
   const track = useEarningsTrack()
@@ -112,9 +114,10 @@ export function useDailyOwner(day: string, { attempt = 0, lazyMarkets = false }:
   const checking = loading || !monthEnd || book.status === 'loading' || calendar.status === 'loading' || track.status === 'loading'
   const markets = useMarkets(day, attempt, !lazyMarkets || (!checking && !tasks.some(t => t.tone === 'risk' || t.tone === 'watch' || t.kind === 'month-end')))
   const { signals } = markets
+  const { month: awaitMonth = '', ready = '' } = awaiting ?? {}
   const owner = useMemo((): OwnerSummary => ({
     tasks, checking, nextReview: plan?.review ?? null,
-    rules: { loading, plan, monthEnd, cap, signals },
-  }), [tasks, checking, loading, plan, monthEnd, cap, signals])
+    rules: { loading, plan, monthEnd, cap, signals, awaiting: ready ? { month: awaitMonth, ready } : null },
+  }), [tasks, checking, loading, plan, monthEnd, cap, signals, awaitMonth, ready])
   return { owner, book, value, calendar, reports, plan, loading, markets }
 }
