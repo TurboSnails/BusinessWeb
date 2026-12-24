@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { collectSinaMarket } from '../server/market-sentiment-sources.mjs'
-import { buildDailyAnalysis } from '../server/daily-analysis.mjs'
+import { buildDailyAnalysis, parseTencentCounts } from '../server/daily-analysis.mjs'
 import { canReplaceSnapshot } from '../src/features/daily-analysis/quality.mjs'
 import { BLUE_CHIP_SYMBOLS, WEIGHT_INDEX_SYMBOLS } from '../server/market-sentiment.mjs'
 
@@ -123,4 +123,28 @@ test('Beijing 920 codes use Tencent bj symbols, and stale cohort quotes are reje
   assert.equal(stale.sentiment.limitUp.status, 'error')
   assert.equal(stale.sentiment.drawdown.status, 'error')
   assert.equal(stale.sentiment.weight.status, 'ready')
+})
+
+test('实时接口：全市场没在时限内取完就先返回其余部分，涨跌统计改写腾讯的沪深家数', async () => {
+  const base = fixtureFetch()
+  const fetchImpl = (url, options) => {
+    const text = String(url)
+    if (text.includes('bkqtRank_A')) return Promise.resolve(new Response('v_bkqtRank_A_sh="A~A~10~2~8~20~1";\nv_bkqtRank_A_sz="A~A~5~1~4~10~1";'))
+    if (text.includes('StockCount')) return new Promise((_, reject) => {
+      if (options.signal.aborted) reject(options.signal.reason)
+      else options.signal.addEventListener('abort', () => reject(options.signal.reason), { once: true })
+    })
+    return base(url, options)
+  }
+  const started = Date.now()
+  const result = await buildDailyAnalysis({ fetchImpl, now: new Date('2026-10-21T08:00:00Z'), history: [], live: { deadlineMs: 2000, marketMs: 60, workers: 12, pageSize: 100 } })
+  assert.ok(Date.now() - started < 1500)
+  assert.notEqual(result.sentiment.breadth.status, 'ready')
+  assert.match(result.sentiment.breadth.reason, /没取完.*上涨 15 只、平盘 3 只、下跌 12 只/)
+  assert.equal(result.sentiment.weight.status, 'ready')
+  assert.equal(result.metrics.ztCount, (await buildDailyAnalysis({ fetchImpl: base, now: new Date('2026-10-21T08:00:00Z'), history: [] })).metrics.ztCount)
+})
+test('腾讯涨跌家数：加总对不上就不用', () => {
+  assert.equal(parseTencentCounts('v_bkqtRank_A_sh="A~A~10~2~8~21~1";v_bkqtRank_A_sz="A~A~5~1~4~10~1";'), null)
+  assert.equal(parseTencentCounts(''), null)
 })

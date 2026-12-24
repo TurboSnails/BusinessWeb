@@ -550,7 +550,7 @@ function SectorRotationView({ tabs }: { tabs: React.ReactNode }): JSX.Element {
       <PageTitle>板块轮动</PageTitle>
       {tabs}
       <Callout tone="muted" className="sector-gap">
-        这里只反映最近的价格强弱，不说明主题值不值得持有。涨得快的板块往往已经反映了预期，追涨容易买在高位。要研究一个主题，先看书第31章的三个问题，仓位只放主动额度（第9章）。不构成投资建议。
+        只看最近谁涨得多，不说明值不值得买；涨得快的往往已经贵了，追进去容易买在高位。要研究一个主题，先看书第31章的三个问题，仓位只放主动额度（第9章）。不构成投资建议。
       </Callout>
 
       {/* 筛选栏 */}
@@ -622,6 +622,8 @@ function SectorRotationView({ tabs }: { tabs: React.ReactNode }): JSX.Element {
             }
 
             return (
+              <>
+              <p className="sector-howto">只列当天有涨停股的板块，按板块涨跌幅排；大盘大跌那天，这里也可能全是跌的。下面一排小方块是前后 7 个交易日每天的涨停只数，从新到旧，框起来的是这一天。</p>
               <Card flush className="sector-gap">
                 <TableWrap label="板块轮动排名" stickyFirst>
                   <table className="ui-table sector-table">
@@ -632,7 +634,7 @@ function SectorRotationView({ tabs }: { tabs: React.ReactNode }): JSX.Element {
                       </tr>
                     </thead>
                     <tbody>
-                      {Array.from({ length: topN }, (_, rankIndex) => {
+                      {Array.from({ length: Math.min(topN, Math.max(...validDates.map(d => sectorDataByDate[d].length))) }, (_, rankIndex) => {
                         const rank = rankIndex + 1
                         return (
                           <tr key={rank}>
@@ -677,6 +679,7 @@ function SectorRotationView({ tabs }: { tabs: React.ReactNode }): JSX.Element {
                   </table>
                 </TableWrap>
               </Card>
+              </>
             )
           })()}
 

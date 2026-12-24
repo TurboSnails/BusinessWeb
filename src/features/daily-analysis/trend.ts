@@ -10,6 +10,8 @@ export const trendMetrics: TrendMetric[] = ['ztCount', 'ztSealRate', 'ztOpen', '
 export interface TrendRow extends Record<TrendMetric, number | null> {
   date: string
   backfilled: boolean
+  /** 盘中快照：成交额、涨停数都只累计到此刻，不能和前一天全天比 */
+  intraday: boolean
   index: { sh: number | null; sz: number | null; cy: number | null }
   inflow: string[]
   outflow: string[]
@@ -42,7 +44,7 @@ export function buildTrend(snapshots: DailySnapshot[], backfill: IndexChanges, d
     const change = (symbol: TrendSymbol) => snapshot
       ? snapshot.indices.find(index => index.symbol === symbol)?.change ?? null
       : backfill[date]?.[symbol] ?? null
-    const row = { date, backfilled: !snapshot, index: { sh: change('sh000001'), sz: change('sz399001'), cy: change('sz399006') },
+    const row = { date, backfilled: !snapshot, intraday: snapshot?.session === 'intraday', index: { sh: change('sh000001'), sz: change('sz399001'), cy: change('sz399006') },
       inflow: snapshot?.flows.inflow.slice(0, 2).map(flow => flow.name) ?? [], outflow: snapshot?.flows.outflow.slice(0, 2).map(flow => flow.name) ?? [],
       amountTop: picks(snapshot, 'amount'), turnoverTop: picks(snapshot, 'turnover') }
     const filled = Object.fromEntries(trendMetrics.map(key => [key, snapshot?.metrics[key] ?? null]))
@@ -51,8 +53,9 @@ export function buildTrend(snapshots: DailySnapshot[], backfill: IndexChanges, d
   })
 }
 
-/** 与相邻更早一天的差值；任一侧缺失返回 null。 */
+/** 与相邻更早一天的差值；任一侧缺失、或有一侧是盘中数时返回 null。 */
 export function deltaOf(rows: TrendRow[], index: number, key: TrendMetric): number | null {
+  if (rows[index]?.intraday || rows[index + 1]?.intraday) return null
   const current = rows[index]?.[key], previous = rows[index + 1]?.[key]
   return current == null || previous == null ? null : round(current - previous)
 }

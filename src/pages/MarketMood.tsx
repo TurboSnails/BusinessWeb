@@ -112,7 +112,7 @@ function Breadth({ l }: { l: MoodLatest }): JSX.Element {
               <svg className="mm-buckets__col" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true">
                 <rect className={b.up === null ? 'is-flat' : b.up ? 'is-up' : 'is-down'} x="0" y={100 - Math.max((n / max) * 100, n ? 2 : 0)} width="10" height={Math.max((n / max) * 100, n ? 2 : 0)} rx="1.5" />
               </svg>
-              <span className="mm-buckets__label">{b.label}</span>
+              <span className="mm-buckets__label">{b.label.split('~').map((part, i) => <React.Fragment key={part}>{i > 0 && <>~<wbr /></>}{part}</React.Fragment>)}</span>
             </li>
           )
         })}

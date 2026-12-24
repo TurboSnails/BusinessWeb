@@ -7,6 +7,7 @@
 
 .lhb-filters { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 10px; }
 .lhb-table td { vertical-align: top; }
+.lhb-table .num, .lhb-seat-table .num { white-space: nowrap; }
 .lhb-table tr.is-open > td { background: var(--bg-secondary); }
 .lhb-name {
   appearance: none; display: inline-flex; align-items: center; gap: 2px; min-height: 32px;
@@ -51,6 +52,7 @@
 @media (max-width: 640px) {
   .lhb-top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lhb-top__value { font-size: 1.25rem; }
+  .lhb-name { min-width: 6em; }
   .lhb-seats { grid-template-columns: 1fr; }
   .lhb-rank { grid-template-columns: 1fr; }
 }

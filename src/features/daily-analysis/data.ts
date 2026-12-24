@@ -72,6 +72,16 @@ const archiveSchema = z.object({ schemaVersion: z.literal(1), snapshots: z.array
  */
 export type DailyArchiveMode = 'full' | 'latest'
 
+const SOURCE_NAME: Record<DailySnapshot['sources'][number]['id'], string> = {
+  indices: '大盘指数', limitUp: '涨停', brokenUp: '炸板', limitDown: '跌停', amountRank: '成交额排名', turnoverRank: '换手率排名', flows: '行业资金',
+}
+
+/** 写清是哪几块没取到，别让人以为整页都不能看 */
+function missingText(sources: DailySnapshot['sources']): string | null {
+  const missing = sources.filter(source => source.status === 'unavailable' || source.status === 'partial').map(source => SOURCE_NAME[source.id])
+  return missing.length ? `${missing.join('、')}这次没取全，过一会儿刷新再看；其余数据可以正常看。` : null
+}
+
 export async function loadDailyAnalysis(
   signal: AbortSignal,
   { archive: mode = 'full' }: { archive?: DailyArchiveMode } = {},
@@ -116,8 +126,6 @@ export async function loadDailyAnalysis(
   try { localStorage.setItem(CACHE_KEY, JSON.stringify(snapshots)) } catch { /* 无法缓存不影响已取得的数据。 */ }
   const liveError = live.status === 'rejected'
     ? '最新数据获取失败，继续显示已保存的复盘；请稍后刷新。'
-    : live.value.sources.some(source => source.status === 'unavailable' || source.status === 'partial')
-      ? '部分行情源暂不可用或数据不完整，已优先保留同日已取得的数据；请查看采集时间并稍后刷新。'
-      : null
+    : missingText(live.value.sources)
   return { snapshots, liveError }
 }

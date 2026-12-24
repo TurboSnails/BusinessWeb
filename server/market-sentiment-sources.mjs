@@ -8,10 +8,10 @@ const retry = async run => {
     try { return await run() } catch (error) { if (attempt >= 2) throw error }
   }
 }
-async function mapPages(items, run) {
+async function mapPages(items, run, workers = 4) {
   let cursor = 0, failure
   const results = Array(items.length)
-  await Promise.all(Array.from({ length: Math.min(4, items.length) }, async () => {
+  await Promise.all(Array.from({ length: Math.min(workers, items.length) }, async () => {
     while (cursor < items.length && !failure) {
       const index = cursor++
       // Settle every worker before returning, including after one page fails.
@@ -25,7 +25,7 @@ async function mapPages(items, run) {
 
 // Coverage follows Sina's hs_a universe; accept Beijing symbols if supplied.
 // Never treat a short page, capped endpoint or changing count as a complete market.
-export async function collectSinaMarket({ get, initialTotal, minTotal = 4000, maxTotal = 8000, pageSize = 80 }) {
+export async function collectSinaMarket({ get, initialTotal, minTotal = 4000, maxTotal = 8000, pageSize = 80, workers = 4 }) {
   const parseCount = body => {
     if (!['string', 'number'].includes(typeof body) || !/^\d+$/.test(String(body))) throw new Error('新浪全市场总数格式异常')
     return Number(body)
@@ -43,7 +43,7 @@ export async function collectSinaMarket({ get, initialTotal, minTotal = 4000, ma
         const pct = finiteNumber(row.changepercent), price = finiteNumber(row.trade)
         return { code: row.symbol.slice(2), name: row.name, pct: price === null || price <= 0 ? null : pct }
       })
-    }))
+    }), workers)
   } catch (error) { return { status: 'incomplete', reason: error.message, expected: total, received: null } }
   const rows = pages.flat()
   const finalTotal = parseCount(await retry(() => get(countUrl)))
@@ -51,7 +51,7 @@ export async function collectSinaMarket({ get, initialTotal, minTotal = 4000, ma
   return { status: 'ready', rows }
 }
 
-export async function buildMarketSentiment({ get, poolUrl, parsePool, parseQuotes, dataDate, today, fetchedAt, history, previousDates, up, broken, down, indexRows, blueChipSymbols = BLUE_CHIP_SYMBOLS, drawdownThreshold = DRAWDOWN_THRESHOLD }) {
+export async function buildMarketSentiment({ get, poolUrl, parsePool, parseQuotes, dataDate, today, fetchedAt, history, previousDates, up, broken, down, indexRows, blueChipSymbols = BLUE_CHIP_SYMBOLS, marketRun, drawdownThreshold = DRAWDOWN_THRESHOLD }) {
   // Nested provenance keeps the legacy seven-source schema valid in existing clients.
   const sources = []
   const collect = async (id, label, url, parser, kind) => {
@@ -73,7 +73,7 @@ export async function buildMarketSentiment({ get, poolUrl, parsePool, parseQuote
   const marketPromise = (async () => {
     try {
       if (dataDate !== today) throw new Error('新浪全市场行情无日期，不能用于历史交易日')
-      const value = await collectSinaMarket({ get })
+      const value = await (marketRun ?? collectSinaMarket({ get }))
       for (const source of breadthSources) {
         source.status = value.status === 'ready' ? 'undated' : 'partial'
         source.note = value.reason ?? 'hs_a A股；无源交易日期，仅代表本次采集'

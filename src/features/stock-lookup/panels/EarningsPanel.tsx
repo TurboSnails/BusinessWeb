@@ -149,7 +149,7 @@ function RevisionTable({ estimates }: { estimates: EarningsEstimate[] }): JSX.El
           </tbody>
         </table>
       </TableWrap>
-      <p className="sl-muted">正数表示预期被调高。鼠标停在数字上可看当时的预期值。</p>
+      <p className="sl-muted">正数表示预期被调高，负数表示被调低。</p>
     </>
   )
 }

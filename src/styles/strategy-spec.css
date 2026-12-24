@@ -409,6 +409,7 @@
 }
 .ss-section h2:focus { outline-offset: 2px; }
 .ss-section__group { margin-bottom: 8px; color: var(--text-secondary); }
+.ss-fold > summary { padding: 10px 0; font-weight: 600; color: var(--accent-ink); }
 .ss-section [id] { scroll-margin-top: calc(var(--header-offset, 60px) + 18px); }
 .ss-section [id]:is(:target, :focus):not(h2) {
   background-color: var(--cs-watch-bg);

@@ -77,7 +77,7 @@ function Spark({ label, rows, keys, unit }: { label: string; rows: TrendRow[]; k
   }
   const row = ordered[active], newestIndex = last - active
   return <figure className="daily-spark"><figcaption>{label}<small>{unit}</small></figcaption>
-    <p className="daily-spark__readout" aria-live="polite"><time dateTime={row.date}>{row.date.slice(5)}</time>
+    <p className="daily-spark__readout" aria-live="polite"><time dateTime={row.date}>{row.date.slice(5)}{row.intraday ? ' 到此刻' : ''}</time>
       {keys.map(({ key, cls, name }) => {
         const delta = deltaOf(rows, newestIndex, key)
         return <span key={key} className={cls}>{name ? `${name} ` : ''}<strong>{valueText(row[key])}</strong>{delta !== null && delta !== 0 && <small className={delta > 0 ? 'daily-up' : 'daily-down'}>{delta > 0 ? '▲' : '▼'}{valueText(Math.abs(delta))}</small>}</span>
@@ -120,7 +120,7 @@ export function TrendSection({ snapshots, selected, onSelect }: { snapshots: Dai
   const rows = useMemo(() => buildTrend(snapshots, backfill, days, boards), [snapshots, backfill, days, boards])
   const enough = (key: TrendMetric) => rows.filter(row => row[key] !== null).length >= 2
   const cell = (row: TrendRow, i: number, k: TrendMetric, suffix = '') => <td>{valueText(row[k], suffix)}<Delta rows={rows} index={i} k={k} /></td>
-  return <Card as="section" title="多日对比" description="每个交易日一行，▲▼ 为较前一交易日的变化。历史日期由东方财富股池按日期回补（已用财联社交叉核验），之后每天收盘自动归档。量能暂无可靠历史来源，显示 —；标「回补」的日期只有指数涨跌与连板数、最高板。">
+  return <Card as="section" title="多日对比" description="每个交易日一行，▲▼ 为较前一交易日的变化；当天没收盘时只累计到此刻，不和前一天比。历史日期由东方财富股池按日期回补（已用财联社交叉核验），之后每天收盘自动归档。量能暂无可靠历史来源，显示 —；标「回补」的日期只有指数涨跌与连板数、最高板。">
     <div className="daily-trend__toolbar" role="group" aria-label="对比天数">{RANGES.map(range => <button key={range} type="button" aria-pressed={days === range} onClick={() => setDays(range)}>近 {range} 日</button>)}</div>
     {enough('maxBoard') || enough('ztCount')
       ? <div className="daily-sparks">

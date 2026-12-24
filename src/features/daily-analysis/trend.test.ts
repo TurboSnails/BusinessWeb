@@ -53,6 +53,16 @@ describe('deltaOf', () => {
   })
 })
 
+describe('盘中快照', () => {
+  it('当天没收盘时只累计到此刻，不和前一天全天比', () => {
+    const today = { ...snap('2026-10-12', { volume: 4230 }), session: 'intraday' as const }
+    const rows = buildTrend([today, snap('2026-10-09', { volume: 13110 }), snap('2026-10-08', { volume: 12000 })], {}, 5)
+    expect(rows[0].intraday).toBe(true)
+    expect(deltaOf(rows, 0, 'volume')).toBeNull()
+    expect(deltaOf(rows, 1, 'volume')).toBe(1110)
+  })
+})
+
 describe('candlesToChanges', () => {
   it('用相邻收盘价计算日涨跌幅，首根没有前收所以不输出', () => {
     const c = (date: string, close: number) => ({ date, open: close, close, high: close, low: close, volume: 1 })

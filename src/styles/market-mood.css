@@ -39,7 +39,7 @@
 .mm-buckets li { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; }
 .mm-buckets__col { width: 70%; height: 110px; display: block; }
 .mm-buckets__n { font-size: 0.75rem; font-variant-numeric: tabular-nums; }
-.mm-buckets__label { font-size: 0.75rem; color: var(--text-tertiary); white-space: nowrap; }
+.mm-buckets__label { font-size: 0.75rem; line-height: 1.3; min-height: 2.6em; color: var(--text-secondary); text-align: center; }
 
 /* 涨停表现 */
 .mm-boards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
@@ -108,7 +108,8 @@
   .mm-boards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .mm-perf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mm-vane { grid-template-columns: 1fr; }
-  .mm-buckets__label { font-size: 0.75rem; }
+  .mm-buckets { gap: 2px; }
+  .mm-buckets__n, .mm-buckets__label { letter-spacing: -0.05em; }
 }
 
 /* 页内 small 默认不低于 12px；触屏下筛选分段与展开按钮拉到 --tap */

@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { ALL_KINDS, ARCHIVE_DIR, POOL_KINDS, archivedBody, poolUrl as archivePoolUrl, readPoolArchive } from '../scripts/lib/em-pools.mjs'
 import { hasHolidayCalendar, previousTradingDay } from '../scripts/lib/trading-calendar.mjs'
-import { buildMarketSentiment } from './market-sentiment-sources.mjs'
+import { buildMarketSentiment, collectSinaMarket } from './market-sentiment-sources.mjs'
 
 const INDEX_NAMES = { sh000001: '上证指数', sz399001: '深证成指', sz399006: '创业板指' }
 const SINA = 'https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/'
@@ -130,17 +130,39 @@ export async function readDailyArchive() {
   } catch { return [] }
 }
 
-export async function buildDailyAnalysis({ fetchImpl = fetch, now = new Date(), history, sentimentOptions = {}, poolArchive = null } = {}) {
+/**
+ * 网页实时接口用的时限：函数跑在美国，逐页取全市场（约 5,500 只）原来要近 30 秒，经常整个超时，页面只能显示「获取失败」。
+ * 现在全市场和其他来源同时开始、每页 100 只（新浪上限）、12 路并行；全市场最多等 7 秒，整个接口最多 8.5 秒（页面等 10 秒）。
+ * 没取完就先返回已有的部分，涨跌统计那块改写腾讯的沪深涨跌家数。归档脚本不传 live，照旧慢慢取全。
+ */
+const LIVE = { deadlineMs: 8500, marketMs: 7000, workers: 12, pageSize: 100 }
+const LIVE_LATE = '全市场明细这次没取完，稍后刷新再看。'
+
+/** 腾讯沪深 A 股涨跌家数：一次请求就有，不含北交所，也没有交易日期，只在盘中明细没取完时顶上 */
+export function parseTencentCounts(text) {
+  const sum = [0, 0, 0]
+  for (const market of ['sh', 'sz']) {
+    const [up, flat, down, total] = (new RegExp(`v_bkqtRank_A_${market}="([^"]*)"`).exec(text)?.[1] ?? '').split('~').slice(2, 6).map(number)
+    if (![up, flat, down].every(n => Number.isInteger(n) && n >= 0) || !total || up + flat + down !== total) return null
+    sum[0] += up; sum[1] += flat; sum[2] += down
+  }
+  return `先看沪深合计：上涨 ${sum[0]} 只、平盘 ${sum[1]} 只、下跌 ${sum[2]} 只（腾讯统计，不含北交所）。`
+}
+
+export async function buildDailyAnalysis({ fetchImpl = fetch, now = new Date(), history, sentimentOptions = {}, poolArchive = null, live = null } = {}) {
   const today = shanghaiDate(now)
   const fetchedAt = now.toISOString()
   const sources = []
   // poolArchive：当日股池存档（readPoolArchive 的结果；'repo' = 读仓库 data-raw）。默认不读——Vercel 实时接口与单测都现取，
   // 归档脚本 scripts/daily-analysis-snapshot.mjs 传 'repo'。
   const pools = createPoolSource(today, poolArchive === 'repo' ? readPoolArchive(today, { root: REPO_ROOT }) : poolArchive ?? null)
-  const get = async (url, kind = 'json') => {
+  const overall = live ? AbortSignal.timeout(live.deadlineMs) : null
+  const marketLimit = live ? AbortSignal.timeout(live.marketMs) : null
+  const get = async (url, kind = 'json', limit = overall) => {
     const archived = pools.archived(url)
     if (archived) return archived
-    const response = await fetchImpl(url, { headers: { 'User-Agent': 'Mozilla/5.0', Referer: 'https://finance.sina.com.cn/' }, signal: AbortSignal.timeout(7000), redirect: 'error' })
+    const signal = limit ? AbortSignal.any([limit, AbortSignal.timeout(7000)]) : AbortSignal.timeout(7000)
+    const response = await fetchImpl(url, { headers: { 'User-Agent': 'Mozilla/5.0', Referer: 'https://finance.sina.com.cn/' }, signal, redirect: 'error' })
     if (!response.ok) throw new Error(`数据源 HTTP ${response.status}`)
     return kind === 'quotes' ? new TextDecoder('gb18030').decode(await response.arrayBuffer()) : response.json()
   }
@@ -150,6 +172,14 @@ export async function buildDailyAnalysis({ fetchImpl = fetch, now = new Date(), 
     try { return { source, value: parser(await get(url, kind)) } }
     catch (error) { source.note = error instanceof Error ? error.message : '数据源暂时不可用'; return { source, value: null } }
   }
+  const marketRun = live ? (async () => {
+    const counts = get('https://qt.gtimg.cn/q=bkqtRank_A_sh,bkqtRank_A_sz', 'quotes').then(parseTencentCounts, () => null)
+    let result
+    try { result = await collectSinaMarket({ get: url => get(url, 'json', marketLimit), workers: live.workers, pageSize: live.pageSize }) }
+    catch (error) { result = { status: 'error', reason: error.message } }
+    if (result.status === 'ready') return result
+    return { ...result, reason: `${marketLimit.aborted ? LIVE_LATE : `${result.reason}。`}${await counts ?? ''}` }
+  })() : undefined
   const poolUrl = pools.poolUrl
   const rankUrl = sort => `${SINA}Market_Center.getHQNodeData?${new URLSearchParams({ node: 'hs_a', sort, asc: '0', num: '5', page: '1' })}`
   const [indices, up, broken, down, amount, turnover, flows] = await Promise.all([
@@ -213,7 +243,7 @@ export async function buildDailyAnalysis({ fetchImpl = fetch, now = new Date(), 
   const previousDates = []
   for (let date = previousDate; date && previousDates.length < 5; date = previousMarketDate(date)) previousDates.push(date)
   const sentiment = await buildMarketSentiment({ get, poolUrl, parsePool, parseQuotes,
-    dataDate, today, fetchedAt, history: archives, previousDates, up, broken, down, indexRows,
+    marketRun, dataDate, today, fetchedAt, history: archives, previousDates, up, broken, down, indexRows,
     blueChipSymbols: sentimentOptions.blueChipSymbols, drawdownThreshold: sentimentOptions.drawdownThreshold })
   // 读自存档且已就绪的股池来源注明出处（现取的保持原样）
   for (const source of [...sources, ...(sentiment?.sources ?? [])]) {
@@ -244,8 +274,9 @@ export async function handleDailyAnalysis(req, res, builder = buildDailyAnalysis
   if (req.method === 'OPTIONS') return res.status(204).end()
   if (req.method !== 'GET') { res.setHeader('Allow', 'GET, OPTIONS'); return res.status(405).json({ error: '只支持 GET 请求' }) }
   try {
-    const snapshot = await builder()
-    res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=60, stale-while-revalidate=120')
+    const snapshot = await builder({ live: LIVE })
+    // 10 分钟内的旧结果先给出去、后台再更新（页面写着采集时间，盘中每分钟会再取一次）
+    res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=60, stale-while-revalidate=600')
     return res.status(200).json(snapshot)
   } catch {
     res.setHeader('Cache-Control', 'no-store')

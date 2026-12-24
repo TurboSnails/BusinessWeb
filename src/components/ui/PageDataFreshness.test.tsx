@@ -35,7 +35,7 @@ describe('PageDataFreshness datasets', () => {
       freshness: datasetFreshness({ asOf: '2026-11-27', calendar: 'us', expectedLagDays: 3, status: 'partial' }, now),
     }]} />)
     expect(screen.getByText('部分数据未更新')).toBeTruthy()
-    expect(screen.getByRole('note').textContent).toContain('部分数据未更新；数据日 2026-11-27，已是最新')
+    expect(screen.getByRole('note').textContent).toContain('部分数据未更新，其余是最新的（数据日 2026-11-27）')
     unmount()
 
     render(<PageDataFreshness datasets={[{

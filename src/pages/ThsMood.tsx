@@ -139,7 +139,7 @@ function Distribution({ l }: { l: ThsLatest }): JSX.Element {
             <li key={b.key}>
               <span className="mm-buckets__n">{n}</span>
               <svg className="mm-buckets__col" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true"><rect className={b.up === null ? 'is-flat' : b.up ? 'is-up' : 'is-down'} x="0" y={100 - h} width="10" height={h} rx="1.5" /></svg>
-              <span className="mm-buckets__label">{b.label}</span>
+              <span className="mm-buckets__label">{b.label.split('~').map((part, i) => <React.Fragment key={part}>{i > 0 && <>~<wbr /></>}{part}</React.Fragment>)}</span>
             </li>
           )
         })}

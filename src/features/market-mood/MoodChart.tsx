@@ -70,7 +70,7 @@ export default function MoodChart({ points, label, format, tipFormat, refs = [],
 
   return (
     <figure className="mm-chart" ref={boxRef}>
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby={`${uid}-t`} onPointerMove={onMove} onPointerLeave={() => setHover(null)}>
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby={`${uid}-t`} onPointerDown={onMove} onPointerMove={onMove} onPointerLeave={e => { if (e.pointerType !== 'touch') setHover(null) }}>
         <title id={`${uid}-t`}>{label}</title>
         {ticks.map(t => (
           <g key={t}>
@@ -124,7 +124,7 @@ export default function MoodChart({ points, label, format, tipFormat, refs = [],
         )}
       </svg>
       <figcaption className="mm-chart__caption" aria-live="polite">
-        {hp ? <><b>{hp.date}</b> {hp.value === null ? '—' : (tipFormat ?? format)(hp.value)}{hp.muted ? '（补算）' : ''}</> : '把鼠标移到图上查看数值'}
+        {hp ? <><b>{hp.date}</b> {hp.value === null ? '—' : (tipFormat ?? format)(hp.value)}{hp.muted ? '（补算）' : ''}</> : '点一下图，看当天数值'}
       </figcaption>
     </figure>
   )

@@ -12,6 +12,11 @@
 .nt-stat__label { color: var(--text-secondary); font-size: 0.8rem; }
 .nt-stat__value { font-family: var(--font-serif); font-size: 1.7rem; font-weight: 600; line-height: 1.25; font-variant-numeric: tabular-nums; }
 .nt-stat__sub { color: var(--text-secondary); font-size: 0.8rem; }
+@media (max-width: 640px) {
+  .nt-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .nt-stat { padding: 10px 12px; }
+  .nt-stat__value { font-size: 1.35rem; }
+}
 
 /* 变化率 */
 .nt-delta { font-variant-numeric: tabular-nums; white-space: nowrap; }

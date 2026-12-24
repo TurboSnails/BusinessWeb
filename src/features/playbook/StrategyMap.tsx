@@ -32,12 +32,12 @@ function Row({ row }: { row: StrategyRow }): JSX.Element {
     <li className="rf-row pb-strategy">
       <div className="pb-strategy__head"><strong>{to ? <Link to={to}>{row.title}</Link> : row.title}</strong><span className="pb-tier"><i className={DOT[row.tier]} aria-hidden="true" />{TIER_LABEL[row.tier]}</span></div>
       <p>{row.action}</p>
-      <dl>
+      <details className="pb-strategy__more"><summary>什么时候有用、什么时候失效</summary><dl>
         <div><dt>有用</dt><dd>{row.worksWhen}</dd></div>
         <div><dt>失效</dt><dd>{row.failsWhen}</dd></div>
         <div><dt>数字</dt><dd>{row.numbers}</dd></div>
         <div><dt>可靠度</dt><dd>{row.confidence}</dd></div>
-      </dl>
+      </dl></details>
     </li>
   )
 }

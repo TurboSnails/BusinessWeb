@@ -62,13 +62,34 @@ function Block({ block, id, otherItems }: { block: SpecBlock; id?: string; other
   )
 }
 
+/** 查证用的长章节：先给开头，其余收起；从目录、搜索或链接跳到里面某一条时自动展开 */
+const FOLDED: Record<string, string> = { evidence: '历史数据表', alternatives: '试过但没采用的改动' }
+
 function Section({ section, groupLabel }: { section: SpecSection; groupLabel?: string }): JSX.Element {
+  const { hash } = useLocation()
+  const blocks = section.blocks.map((block, i) => <Block key={i} id={`ss-${section.id}-${i}`} block={block} />)
+  const lead = section.blocks.findIndex(block => block.type === 'p' || block.type === 'note') === 0 ? 1 : 0
+  const foldLabel = blocks.length - lead > 2 ? FOLDED[section.id] : undefined
+  const linkedInside = hash.startsWith(`#ss-${section.id}-`) && !hash.endsWith('-title')
+  const [open, setOpen] = useState(linkedInside)
+  // 在同一次渲染里展开，滚动定位时目标已经可见；之后读者仍可自己收起
+  const [seenHash, setSeenHash] = useState(hash)
+  if (hash !== seenHash) {
+    setSeenHash(hash)
+    if (linkedInside) setOpen(true)
+  }
   return (
     <section className="ss-section" data-tone={sectionTone(section.id)} id={`ss-${section.id}`} aria-labelledby={`ss-${section.id}-title`}>
       {groupLabel ? <p className="ss-section__group" aria-hidden="true">{groupLabel}</p> : null}
       {/* tabIndex=-1：从手机目录跳转后把焦点移到章标题 */}
       <h2 id={`ss-${section.id}-title`} tabIndex={-1}>{section.title}</h2>
-      {section.blocks.map((block, i) => <Block key={i} id={`ss-${section.id}-${i}`} block={block} />)}
+      {foldLabel ? <>
+        {blocks.slice(0, lead)}
+        <details className="ss-fold" open={open} onToggle={event => setOpen(event.currentTarget.open)}>
+          <summary>看{foldLabel}（{blocks.length - lead} 段）</summary>
+          {blocks.slice(lead)}
+        </details>
+      </> : blocks}
     </section>
   )
 }

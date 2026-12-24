@@ -45,6 +45,15 @@ describe('toSectors', () => {
   })
 })
 
+describe('toSectors 不列的板块', () => {
+  it('没有涨跌幅的不当成 0%，ST 和「其他」不进排名', () => {
+    const rows = toSectors([
+      { secu_name: '其他', change: null }, { secu_name: '缺数板块', change: null }, { secu_name: 'ST股', change: 0.09 }, { secu_name: '食品饮料', change: '-0.0138' },
+    ], '2026-12-23', 10)
+    expect(rows.map(r => [r.rank, r.name, r.changePercent])).toEqual([[1, '食品饮料', -1.38]])
+  })
+})
+
 describe('parseSectorPayload', () => {
   it('格式不符返回 null', () => {
     expect(parseSectorPayload({ code: 500 }, '2026-10-20', 'concept', 10)).toBeNull()

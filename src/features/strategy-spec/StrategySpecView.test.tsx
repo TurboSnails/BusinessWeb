@@ -367,6 +367,17 @@ describe('说明书速查与检索', () => {
     expect(screen.queryByRole('status')).toBeNull()
   })
 
+  it('查证用的长章节默认收起，从链接跳到里面某一条时自动展开', () => {
+    renderAt('/invest/strategy/spec')
+    const fold = document.querySelector<HTMLDetailsElement>('#ss-evidence details')!
+    expect(fold.open).toBe(false)
+    expect(document.querySelector('#ss-tiers details')).toBeNull()
+    cleanup()
+    renderAt('/invest/strategy/spec#ss-evidence-1')
+    expect(document.querySelector<HTMLDetailsElement>('#ss-evidence details')!.open).toBe(true)
+    expect(document.querySelector<HTMLDetailsElement>('#ss-alternatives details')!.open).toBe(false)
+  })
+
   it('归档版与现行版对比，按需隐藏相同章节', () => {
     renderAt('/invest/strategy/spec?v=1.0.0')
     fireEvent.click(screen.getByRole('button', { name: '与现行版本对比' }))

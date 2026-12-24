@@ -12,7 +12,7 @@ import { VERDICT_LABEL } from '../verdict'
 import { researchNotesPath, useCnResearchCodes } from './companyResearch'
 import { buildExposure } from './exposure'
 import {
-  applyScreenFilters, PAGE_CHUNK, parseScreenFilters, toggleSort,
+  applyScreenFilters, FIRST_ROWS, PAGE_CHUNK, parseScreenFilters, toggleSort,
   writeScreenFilters, type ScreenFilters, type SortKey,
 } from './filters'
 import {
@@ -331,7 +331,7 @@ export function ScreenTab({ data }: { data: ScreenFile }): JSX.Element {
     () => applyScreenFilters(allRows, filters, { researchedCodes: researchCodes }),
     [allRows, filters, researchCodes],
   )
-  const [limit, setLimit] = useState(PAGE_CHUNK)
+  const [limit, setLimit] = useState(FIRST_ROWS)
   const [expanded, setExpanded] = useState<string | null>(null)
   const visible = filtered.slice(0, limit)
   const factorMeta = useMemo(() => {
@@ -341,7 +341,7 @@ export function ScreenTab({ data }: { data: ScreenFile }): JSX.Element {
 
   const filterKey = JSON.stringify(filters)
   useEffect(() => {
-    setLimit(PAGE_CHUNK)
+    setLimit(FIRST_ROWS)
     setExpanded(null)
   }, [filterKey])
 
@@ -350,9 +350,7 @@ export function ScreenTab({ data }: { data: ScreenFile }): JSX.Element {
   return (
     <div className="fq-screen">
       <p className="fq-screen-asof" role="status">
-        数据日期 {data.asof}
-        {data.asofNote ? `（${data.asofNote}）` : ''}
-        {' · '}最新报告期参考 {data.dataSnapshot.latestReportPeriod}
+        名单按 {data.asof} 的数据算，每月初更新一次 · 财报最新到 {data.dataSnapshot.latestReportPeriod}
       </p>
       <PresetPicker
         presets={data.presets}
@@ -441,7 +439,7 @@ export function ScreenTab({ data }: { data: ScreenFile }): JSX.Element {
           <p className="fq-note">百分位只是展示量（行业内，越高越好）；规则本身不做行业中性。</p>
         </div>
         <div className="fq-filter-result">
-          <p role="status">显示 {filtered.length} 只{filters.list === 'top20' ? '（前 20%）' : ''} · 已渲染 {Math.min(limit, filtered.length)} 只</p>
+          <p role="status">共 {filtered.length} 只{filters.list === 'top20' ? '（前 20%）' : ''}，先列 {Math.min(limit, filtered.length)} 只</p>
         </div>
       </section>
 

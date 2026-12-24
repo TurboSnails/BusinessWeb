@@ -102,7 +102,7 @@ describe('选股器', () => {
     renderPage()
     // 默认 cn_multi4 前 20%：宁德、茅台
     const statuses = screen.getAllByRole('status')
-    expect(statuses.some(el => /显示 2 只/.test(el.textContent ?? ''))).toBe(true)
+    expect(statuses.some(el => /共 2 只/.test(el.textContent ?? ''))).toBe(true)
     const table = within(screen.getByRole('region', { name: '选股结果表' })).getByRole('table')
     const bodyText = within(table).getAllByRole('row').map(r => r.textContent).join('|')
     expect(bodyText).toContain('宁德时代')

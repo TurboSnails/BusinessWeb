@@ -97,7 +97,7 @@ describe('新版每日分析', () => {
     respond(partial)
     fireEvent.click(screen.getByRole('button', { name: /刷新数据/ }))
     await waitFor(() => expect(screen.getByRole('button', { name: /刷新数据/ }).hasAttribute('disabled')).toBe(false))
-    expect(await screen.findByRole('alert')).toBeTruthy()
+    expect((await screen.findByRole('alert')).textContent).toMatch(/^涨停、成交额排名这次没取全/)
     expect(within(screen.getByRole('region', { name: '涨跌停与连板' })).getByText('69')).toBeTruthy()
   })
 

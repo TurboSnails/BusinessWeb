@@ -29,6 +29,9 @@ export function GuideLink({ id, children }: { id: string; children: React.ReactN
     <Link to={{ search, hash: '#' + id }} onClick={event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
       const target = document.getElementById(id)
+      // 目标在收起的长章节里：先展开，才能滚过去、拿到焦点
+      const fold = target?.closest('details')
+      if (fold) fold.open = true
       if (hash === '#' + id) target?.scrollIntoView?.({ block: 'start' })
       const focus = target?.querySelector<HTMLElement>('h2') ?? target
       focus?.focus({ preventScroll: true })

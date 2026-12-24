@@ -78,7 +78,11 @@ function hasCompletedClose(meta, today, now) {
     && Number.isFinite(meta.regularMarketTime) && meta.regularMarketTime >= period.end
 }
 
-export function parseYahooAdjusted(body, symbol, now = new Date()) {
+/**
+ * Yahoo 收盘后几小时常把当天的日线留空，收盘价只在 meta 里。fillLatest 打开时，用这个正式收盘价补最后一天
+ * （最后一天的复权价就等于收盘价）。前推记录的脚本不开，保持原来的记录时点。
+ */
+export function parseYahooAdjusted(body, symbol, now = new Date(), { fillLatest = false } = {}) {
   const row = chartRow(body, symbol)
   const prices = row.indicators?.adjclose?.[0]?.adjclose
   if (!Array.isArray(prices) || prices.length !== row.timestamp.length) throw new Error('Missing adjusted closing-price history')
@@ -90,6 +94,10 @@ export function parseYahooAdjusted(body, symbol, now = new Date()) {
     const date = tradingDate(timestamp)
     if (date < today || (date === today && closedToday)) pricesByDate.set(date, prices[i])
   })
+  if (fillLatest && closedToday && !pricesByDate.has(today) && okPrice(row.meta.regularMarketPrice)
+    && row.timestamp.some(timestamp => Number.isFinite(timestamp) && tradingDate(timestamp) === today)) {
+    pricesByDate.set(today, row.meta.regularMarketPrice)
+  }
   return [...pricesByDate].sort(([a], [b]) => a.localeCompare(b))
 }
 
@@ -294,7 +302,7 @@ async function fetchBars(symbols, sessions, now) {
           bars.set(symbol, cached)
           continue
         }
-        const adjusted = parseYahooAdjusted(await chart(symbol), symbol, now).filter(([d]) => needed.has(d))
+        const adjusted = parseYahooAdjusted(await chart(symbol), symbol, now, { fillLatest: true }).filter(([d]) => needed.has(d))
         bars.set(symbol, adjusted)
         if (adjusted.length === needed.size) await writeJson(path, adjusted)
       } catch {

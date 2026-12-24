@@ -159,15 +159,22 @@ export function toHotStocks(plate: RawPlate): HotStock[] | null {
     .slice(0, 20)
 }
 
+/** ST 股和「其他」不是题材，轮动表和板块排行都不列 */
+export const NOT_A_THEME = /ST|^其他$/i
+
+/** 财联社没给涨跌幅的不参加排名，不当成 0% */
+const hasChange = (plate: RawPlate): boolean => [plate.change_percent, plate.change, plate.changePercent].some(v => v !== null && v !== undefined && v !== '')
+
 /** 转成按涨跌幅排序的前 N 名 */
 export function toSectors(plates: RawPlate[], date: string, topN: number): SectorData[] {
   return plates
+    .filter(hasChange)
     .map(plate => {
       const name = plate.secu_name || plate.name || plate.plate_name || ''
       const code = plate.secu_code || plate.code || plate.plate_code || ''
       return { name: String(name).trim(), code: String(code).trim(), changePercent: plateChangePercent(plate), rank: 0, date }
     })
-    .filter(sector => sector.name.length > 0)
+    .filter(sector => sector.name.length > 0 && !NOT_A_THEME.test(sector.name))
     .sort((a, b) => b.changePercent - a.changePercent)
     .map((sector, index) => ({ ...sector, rank: index + 1 }))
     .slice(0, topN)

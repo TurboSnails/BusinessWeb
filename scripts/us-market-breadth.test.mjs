@@ -81,6 +81,18 @@ test('waits until 16:00 New York time on an early close and excludes stale post-
   assert.deepEqual(parseYahooAdjusted(fresh, 'AAPL', afterFour), [['2026-11-25', 99], ['2026-11-27', 100]])
 })
 
+test('fillLatest 用正式收盘价补当天留空的日线，没收盘或没开这个选项就不补', () => {
+  const body = currentChart('QQQ', '2026-12-22T14:30:00Z', '2026-12-23T14:30:00Z', '2026-12-23T21:00:00Z')
+  body.chart.result[0].indicators.adjclose[0].adjclose = [99, null]
+  body.chart.result[0].meta.regularMarketPrice = 677.26
+  const evening = new Date('2026-12-24T01:53:00Z')
+  assert.deepEqual(parseYahooAdjusted(body, 'QQQ', evening), [['2026-12-22', 99]])
+  assert.deepEqual(parseYahooAdjusted(body, 'QQQ', evening, { fillLatest: true }), [['2026-12-22', 99], ['2026-12-23', 677.26]])
+  assert.deepEqual(parseYahooAdjusted(body, 'QQQ', new Date('2026-12-23T20:30:00Z'), { fillLatest: true }), [['2026-12-22', 99]])
+  // 过了纽约午夜，meta 已不能证明是哪一天的收盘：不补
+  assert.deepEqual(parseYahooAdjusted(body, 'QQQ', new Date('2026-12-24T12:00:00Z'), { fillLatest: true }), [['2026-12-22', 99]])
+})
+
 test('requires a complete Nasdaq provider response and retains dual share classes', () => {
   const aaData = [{ Symbol: 'GOOG' }, { Symbol: 'GOOGL' }, ...Array.from({ length: 99 }, (_, i) => ({ Symbol: `S${i}` }))]
   const parsed = parseNdxMembers({ aaData, iTotalRecords: 101, iTotalDisplayRecords: 101 })

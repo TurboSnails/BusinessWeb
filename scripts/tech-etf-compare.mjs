@@ -145,7 +145,7 @@ export async function main(args = process.argv.slice(2)) {
   const failures = []
   for (const fund of FUNDS) {
     try {
-      let rows = parseYahooAdjusted(await chart(fund.symbol, offline), fund.symbol, now)
+      let rows = parseYahooAdjusted(await chart(fund.symbol, offline), fund.symbol, now, { fillLatest: true })
       if (fund.validFrom) rows = rows.filter(([d]) => d >= fund.validFrom)
       if (rows.length < 250) throw new Error(`有效日线只有 ${rows.length} 条`)
       series[fund.symbol] = makeSeries(rows)
@@ -165,6 +165,11 @@ export async function main(args = process.argv.slice(2)) {
 
   const bench = series[BENCH]
   const asOf = bench.last
+  // 白天跑时 Yahoo 偶尔把前一天的日线留空：不让已经发布的日期倒退
+  if (!offline && previous?.asOf > asOf) {
+    console.log(`价格只到 ${asOf}，比已发布的 ${previous.asOf} 旧，这次不改`)
+    return
+  }
   const funds = []
   for (const fund of FUNDS) {
     const s = series[fund.symbol]

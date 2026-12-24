@@ -1,3 +1,4 @@
+import { NOT_A_THEME } from './classify'
 import type { LimitUpConcept } from '../../types'
 
 /** 某板块在某个交易日的表现（只含当天有涨停股的板块） */
@@ -7,14 +8,13 @@ export type PlateRankRow = { name: string; cells: Array<PlateCell | null> }
 export type PlateRanking = { dates: string[]; rows: PlateRankRow[] }
 
 export const HOT_THRESHOLD_PCT = 1
-const EXCLUDED = /ST|^其他$/i
 
 /** 概念列表 → 按板块名索引的当日表现；去掉 ST 与「其他」 */
 export function plateDaysOf(concepts: LimitUpConcept[]): Map<string, PlateDay> {
   const map = new Map<string, PlateDay>()
   for (const c of concepts) {
     const name = c.name.trim()
-    if (!name || EXCLUDED.test(name)) continue
+    if (!name || NOT_A_THEME.test(name)) continue
     map.set(name, { change: c.changePercent, count: c.stocks.length, codes: c.stocks.map(s => s.code) })
   }
   return map

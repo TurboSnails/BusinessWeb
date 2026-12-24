@@ -70,7 +70,7 @@ export default function LineChart({ periods, series, format, label }: {
           </li>
         ))}
       </ul>
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby={`${uid}-t`} onPointerMove={onMove} onPointerLeave={() => setHover(null)}>
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby={`${uid}-t`} onPointerDown={onMove} onPointerMove={onMove} onPointerLeave={e => { if (e.pointerType !== 'touch') setHover(null) }}>
         <title id={`${uid}-t`}>{label}</title>
         {ticks.map(t => (
           <g key={t}>
@@ -92,7 +92,7 @@ export default function LineChart({ periods, series, format, label }: {
         )}
       </svg>
       <figcaption className="nt-chart__caption" aria-live="polite">
-        {hover === null ? '把鼠标移到图上查看各期数值' : (
+        {hover === null ? '点一下图，看各期数值' : (
           <>
             <b>{periods[hover]}</b>
             {shown.map(s => (

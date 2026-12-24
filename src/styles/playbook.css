@@ -74,6 +74,7 @@
 .pb-strategy { display: grid; gap: 6px; }
 .pb-strategy__head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 14px; }
 .pb-tier { font-size: 13px; white-space: nowrap; }
+.pb-strategy__more > summary { min-height: 36px; padding: 6px 0; font-size: 13.5px; color: var(--rf-text-small); cursor: pointer; }
 .pb-strategy dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 22px; margin: 4px 0 0; font-size: 13.5px; line-height: 1.65; }
 .pb-strategy dl > div { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 8px; }
 .pb-strategy dt { color: var(--rf-text-small); }

@@ -155,7 +155,7 @@ export default function PositionMap({ master, refs, onOther }: {
         <p className="mh-map__info" aria-live="polite">
           {activeTile
             ? <><strong>{activeTile.info.title}</strong><span>{activeTile.info.detail}</span>{activeTile.info.linkText && <span className="mh-map__go">点击{activeTile.info.linkText} →</span>}</>
-            : <span>把鼠标移到方块上，或用 Tab 键逐个查看公司名、市值和本季动作；点击进入个股页。</span>}
+            : <span>一个方块是一只股票，越大占得越多。点一下看这只股票的详情。</span>}
         </p>
       </div>
     </div>

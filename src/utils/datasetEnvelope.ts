@@ -212,7 +212,7 @@ export function datasetFreshness(meta: DatasetFreshnessMeta, now: Date = new Dat
   const partial = meta.status === 'partial' || staleMarkets.length > 0
   if (!byMarket && !partial) return base
   const detail = partial
-    ? ['部分数据未更新', ...staleMarkets.map(market => `${MARKET_LABEL[market]}：${byMarket![market]!.detail}`), ...(staleMarkets.length ? [] : [base.detail])].join('；')
+    ? !staleMarkets.length && !base.stale ? `部分数据未更新，其余是最新的（数据日 ${base.asOf}）` : ['部分数据未更新', ...staleMarkets.map(market => `${MARKET_LABEL[market]}：${byMarket![market]!.detail}`), ...(staleMarkets.length ? [] : [base.detail])].join('；')
     : base.detail
   return { ...base, stale: base.stale || staleMarkets.length > 0, partial, byMarket, detail }
 }
