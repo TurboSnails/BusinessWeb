@@ -67,7 +67,8 @@ describe('金融、房地产、工业复核的证据边界', () => {
     expect(models['601229'].bvps).toBe(18.12)
     expect(models['601328'].bvps).toBe(13.22)
     expect(models['601128'].independentMethodsClosed).toBe(false)
-    expect(findCompany('cn', '000001')?.metrics.find(([k]) => k === '现金流口径')?.[1]).toContain('禁止将金融OCF')
+    // 平安银行 12-26 换了新结论：旧口径留在存档行
+    expect(findCompany('cn', '000001')?.metrics.find(([k]) => k.startsWith('上轮存档·现金流口径'))?.[1]).toContain('禁止将金融OCF')
     expect(findCompany('cn', '000001')?.ratioNote).toContain('不认证')
     // 国寿 12-25 换了新结论：10-07 核读的事实照样留在存档行，新结论改用四年平均利润
     expect(findCompany('cn', '601628')?.metrics.find(([k]) => k.startsWith('上轮存档·原件专项核读'))?.[1]).toContain('228.6%不等于承保')

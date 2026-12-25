@@ -33,15 +33,15 @@ describe('专题笔记覆盖查找表', () => {
     const smic = noteRecord('hk', '00981')!
     expect(smic).toMatchObject({ rating: '条件关注', scenarios: [30.3, 63.2, 101.1], bar: '≤HK$41.3', currency: 'HKD', noteDate: '2026-12-06' })
     expect(noteOverrideFor('adr', 'ONC')).toMatchObject({ rating: '高质量不追价', scenarios: [209, 384, 570], bar: '≤US$267' })
-    expect(noteOverrideFor('cn', '002920')).toMatchObject({ rating: '观察', scenarios: [54.6, 89.8, 141], bar: '≤66 元' })
+    expect(noteOverrideFor('cn', '601689')).toMatchObject({ rating: '不追价', scenarios: [28.8, 43.5, 66.2], bar: '≤33.7 元' })
     // 百济 H：估值层（HK$ 情景）+ notes.py（评级）合并
     expect(noteOverrideFor('hk', '06160')).toMatchObject({ rating: '高质量不追价', scenarios: [125.1, 229.8, 341.1], bar: '≤HK$161' })
     expect(noteOverrideKeys().length).toBeGreaterThan(30)
   })
 
   it('笔记之后又按最新财报重算过的公司不再套笔记，只留档', () => {
-    for (const [m, c] of [['hk', '00981'], ['cn', '688981'], ['cn', '603596']]) {
-      expect(noteRecord(m, c)?.superseded, c).toBe('2026-12-25')
+    for (const [m, c] of [['hk', '00981'], ['cn', '688981'], ['cn', '603596'], ['cn', '300124']]) {
+      expect(noteRecord(m, c)?.superseded, c).toMatch(/^2026-12-2[56]$/)
       expect(noteOverrideFor(m, c), c).toBeUndefined()
       expect(noteOverrideKeys()).not.toContain(`${m}:${c}`)
     }
@@ -81,7 +81,7 @@ describe('情景价位卡按专题笔记', () => {
   })
 
   it('公司库评级与笔记不同：卡内写明', () => {
-    const bundle = resolveHeaderScenarioBundle({ price: 30, currency: 'CNY', note: noteOverrideFor('cn', '300124'), companyRating: '观察' })
+    const bundle = resolveHeaderScenarioBundle({ price: 30, currency: 'CNY', note: noteOverrideFor('cn', '688019'), companyRating: '观察' })
     expect(bundle.noteLines).toContain('公司库评级「观察」，本页按专题笔记评级')
   })
 

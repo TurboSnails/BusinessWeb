@@ -17,6 +17,8 @@ import { NEAR_REPORT, NEAR_REVIEW_DATE } from './coverage202612/priorityNear'
 import { nearRows } from './coverage202612/priorityNearRows'
 import { MID_REPORT, MID_REVIEW_DATE } from './coverage202612/priorityMid'
 import { midRows } from './coverage202612/priorityMidRows'
+import { LATE_REPORT, LATE_REVIEW_DATE } from './coverage202612/priorityLate'
+import { lateRows } from './coverage202612/priorityLateRows'
 import type { HoldingStudy } from './coverage202612/holdings'
 import { studyValuation } from './coverage202612/valuation'
 import { researchDateOf } from '../features/signals/reportFreshness'
@@ -115,6 +117,25 @@ const BATCHES: Batch[] = [
       'cn:000513': [16.16, 17.19, 17.5, 15.23],
     },
     noOld: ['cn:600517', 'cn:000088', 'cn:600820', 'cn:600233', 'cn:600875'],
+    cheap: [],
+  },
+  {
+    name: '旧估价看着不贵的四十家', rows: lateRows, report: LATE_REPORT, date: LATE_REVIEW_DATE,
+    // 有几家 2022 年利润在最高处、倍数在最低处，那年不列
+    yearEnd: {
+      'us:QCOM': [17.2, 15, 14.2], 'us:HPE': [7.9, 7.9, 10.7, 12.4], 'us:TEL': [15.7, 20.8, 18.9, 26], 'us:NTAP': [11.4, 15.8, 18, 14.8],
+      'us:KEY': [9.07, 12.52, 14.78, 13.76], 'us:FITB': [9.51, 9.55, 12.55, 12.86], 'us:GPN': [10.66, 12.19, 9.7, 6.33], 'us:EBAY': [10.09, 10.29, 12.69, 15.78],
+      'us:ADI': [17.1, 19.7, 33.3, 34.8], 'us:NXPI': [15, 21.5, 21.4, 27.3], 'us:TXN': [24.1, 36.1, 31.8], 'us:TER': [37, 39.1, 48.9],
+      'us:PODD': [230.0, 78.9, 80.6, 57.2], 'us:DXCM': [130.2, 81.6, 47.4, 31.8], 'us:ABT': [20.6, 24.8, 24.2, 24.3], 'us:SYK': [26.2, 28.3, 29.5, 25.8],
+      'cn:002920': [56.38, 49.01, 31.41, 29.75], 'cn:603049': [12.06], 'cn:601233': [1.0, 1.03, 0.78, 1.08], 'cn:600988': [74.88, 26.91, 15.28, 19.41],
+      'hk:00823': [18.75, 15.99, 12.51, 12.76], 'hk:00522': [40.93, 72.02, 64.54], 'hk:03888': [60.89, 27.26, 17.52], 'hk:00857': [4.58, 6.07, 8.53],
+      'cn:601857': [6.9, 9.44, 11.78], 'cn:600276': [72.08, 69.67, 47.39, 53.33], 'cn:300015': [76.39, 42, 39.88, 32.6], 'cn:600196': [33.27, 28.68, 30.23],
+      'cn:300832': [31.77, 39.71, 32.36, 28.27], 'cn:300124': [54.52, 41.51, 39.08, 41.19], 'cn:600406': [25.95, 25.8, 27.42, 22.62], 'cn:000001': [5.98, 5.44, 5.51],
+      'cn:603816': [22.73, 16.15, 17.42, 15.51], 'us:ATO': [20.01, 19, 20.39, 22.47], 'us:LNT': [19.72, 18.19, 19.45, 20.19], 'us:AOS': [18.23, 21.64, 18.29, 17.37],
+      'us:BRO': [21.88, 26.57, 18.71], 'us:DG': [23.1, 18, 14.8, 19.4], 'us:CL': [26.5, 24.7, 25.3, 21.4], 'us:LMT': [17.9, 16.3, 17.4, 17],
+      'us:UNP': [18.3, 20.5, 19.8],
+    },
+    noOld: ['cn:600406'],
     cheap: [],
   },
 ]

@@ -456,9 +456,9 @@ describe('两套估值逐处标来源（财报日未知：维持原有行为）'
     expect(screen.queryByText(/没有互相打架/)).toBeNull()
   }, 20_000)
 
-  it('HPE（综合估值待核）：不显示偏离、不判断方向分歧，但下方仍标原研究来源', async () => {
-    await renderAt('/research-notes/us/HPE')
-    await h1('慧与')
+  it('KLAC（综合估值待核）：不显示偏离、不判断方向分歧，但下方仍标原研究来源', async () => {
+    await renderAt('/research-notes/us/KLAC')
+    await h1('科磊')
     await waitFor(() => expect(document.querySelector('.cc-levels__caption')).toBeTruthy())
     expect(document.querySelector('.cd-premium')).toBeNull()
     expect(text('.cd-scenarios__other')).toContain('原研究情景 · 2026-09-21')

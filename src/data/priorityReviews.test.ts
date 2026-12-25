@@ -174,7 +174,7 @@ describe('A 股九家、美股外国公司四家按最新财报复核', () => {
       expect(report).toContain(study.headline)
     }
     const { items } = JSON.parse(readFileSync('src/data/noteOverrides.json', 'utf8')) as { items: Record<string, { superseded?: string } | undefined> }
-    expect(Object.keys(items).filter(key => items[key]?.superseded).sort()).toEqual(['cn:603596', 'cn:688347', 'cn:688981', 'hk:00981', 'hk:01347', 'hk:09880'])
+    expect(Object.keys(items).filter(key => items[key]?.superseded).sort()).toEqual(['cn:002920', 'cn:300124', 'cn:600276', 'cn:603596', 'cn:688347', 'cn:688981', 'hk:00981', 'hk:01347', 'hk:09880'])
     for (const study of [...priorityRows, ...hkRows, ...cnAdrRows, ...cnBigRows, ...bigRows, ...eventRows, ...hk2Rows, ...poolRows, ...softwareRows, ...finRows, ...fallenRows, ...condRows, ...leadRows, ...topRows, ...plainRows, ...ucondRows, ...radarRows, ...blueRows, ...lastRows, ...laterRows]) expect(!items[study.key] || items[study.key]!.superseded === study.reviewedAt, study.key).toBe(true)
   })
 })

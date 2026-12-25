@@ -82,10 +82,10 @@ describe('港股本轮研究不会被历史手工页和筛选数据覆盖', () =
   it('extra.ts中的REIT/药明历史结论不会复活；财年、列序与处罚修正保留', () => {
     const find = (code: string) => companies.find(c => c.code === code)!
     expect(find('00823').rating).toBe('观察')
-    expect(find('00823').metrics.find(([k]) => k === '原件财务核读')?.[1]).toContain('DPU2.5361')
+    expect(find('00823').metrics.find(([k]) => k.startsWith('上轮存档·原件财务核读'))?.[1]).toContain('DPU2.5361')
     expect(find('02269').headline).toContain('事实已复核')
     expect(find('02359').metrics.find(([k]) => k === '上轮结论存档')?.[1]).toContain('事实已复核') // 12-25 换了新结论，旧结论留档
-    expect(find('00823').headline).toContain('观察')
+    expect(find('00823').metrics.find(([k]) => k === '上轮结论存档')?.[1]).toContain('观察') // 12-26 换了新结论，旧结论留档
     expect(find('00241').metrics.find(([k]) => k.startsWith('上轮存档·财报期'))?.[1]).toContain('2026-03-31的全年')
     expect(find('02015').metrics.find(([k]) => k === '原件财务核读')?.[1]).toContain('2026放右')
     expect(find('09961').pitfalls?.join(' ')).toContain('罚款 35.21 亿')

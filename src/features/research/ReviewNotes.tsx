@@ -25,7 +25,7 @@ export function ReviewLink({ review: r, children }: { review: ReviewedGate; chil
   return r.report ? <a href={researchHref(r.report, import.meta.env.BASE_URL)} target="_blank" rel="noreferrer">{children}</a> : <Link to={reviewPath(r)}>{children}</Link>
 }
 /** 粗算挑出来的公司，逐家细看后的结果（2026-12-25 第二十一、二十二批） */
-const ROUGH_TRACK = '前五批排在最前面的一百一十六家（美国上市 46 家、A 股 64 家、港股 6 家），逐家细看以后没有一家够便宜。所以这里只说明下一批先看谁。'
+const ROUGH_TRACK = '前六批排在最前面的一百五十六家（美国上市 70 家、A 股 76 家、港股 10 家），逐家细看以后没有一家够便宜。所以这里只说明下一批先看谁。'
 const percent = (gap: number): string => `${Math.max(1, Math.round(gap * 100))}%`
 
 /** 离便宜价最近的几家好公司；每天跟着报价自动变。只用已有的估价，不改评级 */

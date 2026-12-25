@@ -68,8 +68,8 @@ const CASES: Case[] = [
   { market: 'hk', code: '01801', bar: '≤HK$66.7', header: ['HK$54', 'HK$92', 'HK$139'], nums: ['54', '92', '139'], ccy: 'HKD', original: { line: '原研究情景 2026-10-07：悲观 / 基准 / 乐观 HK$24.25 / HK$40.42 / HK$58.1，已由专题笔记覆盖，本页不再使用', nums: ['24.25', '40.42', '58.1'] } },
   { market: 'adr', code: 'ONC', bar: '≤US$267', header: ['$209', '$384', '$570'], nums: ['209', '384', '570'], ccy: 'USD' },
   {
-    market: 'cn', code: '002920', bar: '≤66 元', header: ['54.6 元', '89.8 元', '141 元'], nums: ['54.6', '89.8', '141'], ccy: 'CNY',
-    original: { line: '原研究情景 2026-10-07：悲观 / 基准 / 乐观 50.27 元 / 103.22 元 / 168.9 元，已由专题笔记覆盖，本页不再使用', nums: ['50.27', '103.22', '168.9'] },
+    market: 'cn', code: '601689', bar: '≤33.7 元', header: ['28.8 元', '43.5 元', '66.2 元'], nums: ['28.8', '43.5', '66.2'], ccy: 'CNY',
+    original: { line: '原研究情景 2026-10-07：悲观 / 基准 / 乐观 14.5 元 / 34.41 元 / 66.52 元，已由专题笔记覆盖，本页不再使用', nums: ['14.5', '34.41', '66.52'] },
   },
 ]
 
@@ -138,8 +138,11 @@ describe('没有笔记情景的公司：保持原研究情景', () => {
     expect(text('.cd-scenarios, .sig-table, .cc-levels, #cd-reconcile, #company-scenarios')).not.toContain('专题笔记')
   }, 30_000)
 
-  it('cn:600276（笔记只指 H 股）：本页 A 股不套笔记情景', async () => {
-    await ready('/research-notes/cn/600276')
+  it('cn:688235（笔记只指 H 股）：本页 A 股不套笔记情景', async () => {
+    // 百济神州 A 股没有可用的三档价，页面不画价位刻度
+    await renderAt('/research-notes/cn/688235')
+    await screen.findByRole('heading', { level: 1 }, { timeout: 15_000 })
+    await waitFor(() => expect(document.querySelector('.sig-source, #company-scenarios')).toBeTruthy(), { timeout: 10_000 })
     expect(text('.sig-source')).not.toContain('专题笔记')
     expect(text('.cc-levels__caption')).not.toContain('专题笔记')
     expect(text('#cd-reconcile')).not.toContain('专题笔记三情景')
@@ -165,17 +168,17 @@ describe('resolvePageScenarios', () => {
   })
 
   it('笔记有情景：三档换成笔记，原研究一行披露', () => {
-    const s = resolvePageScenarios({ note: noteOverrideFor('cn', '002920'), research, researchAsOf: '2026-10-07', currency: 'CNY' })
+    const s = resolvePageScenarios({ note: noteOverrideFor('cn', '601689'), research, researchAsOf: '2026-10-07', currency: 'CNY' })
     expect(s.source).toBe('note')
-    expect(s.scenarios?.map(x => x.price.value)).toEqual([54.6, 89.8, 141])
-    expect(s.label).toBe('专题笔记 · 2026-12-06 · 2:1 研究门槛 ≤66 元')
+    expect(s.scenarios?.map(x => x.price.value)).toEqual([28.8, 43.5, 66.2])
+    expect(s.label).toBe('专题笔记 · 2026-12-06 · 2:1 研究门槛 ≤33.7 元')
     expect(s.asOf).toBe('2026-12-06')
     expect(s.originalLine).toBe('原研究情景 2026-10-07：悲观 / 基准 / 乐观 50.27 元 / 103.22 元 / 168.9 元，已由专题笔记覆盖，本页不再使用')
   })
 
   it('原研究已撤回（[MISSING]）：不披露第二套', () => {
     const missing = research.map(r => ({ name: r.name, price: { status: 'missing' as const, value: null, currency: null, note: '撤回旧情景价格' } }))
-    const s = resolvePageScenarios({ note: noteOverrideFor('cn', '002920'), research: missing, researchAsOf: '2026-10-07', currency: 'CNY' })
+    const s = resolvePageScenarios({ note: noteOverrideFor('cn', '601689'), research: missing, researchAsOf: '2026-10-07', currency: 'CNY' })
     expect(s.originalLine).toBeUndefined()
   })
 })
