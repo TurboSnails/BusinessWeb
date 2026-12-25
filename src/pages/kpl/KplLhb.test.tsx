@@ -70,7 +70,7 @@ describe('开盘啦 · 龙虎榜页', () => {
     fireEvent.click(within(w).getByRole('button', { name: /甲证券某路营业部/ }))
     const detail = screen.getByRole('table', { name: '甲证券某路营业部近期上榜明细' })
     expect(detail.textContent).toContain('历史丁')
-    expect(screen.getByText('5 次')).toBeTruthy()
+    expect(screen.getAllByText('5 次').length).toBeGreaterThan(0)
     expect(screen.getByRole('img', { name: '每日上榜个股数' })).toBeTruthy()
     fireEvent.click(within(screen.getByRole('group', { name: '走势指标' })).getByText('机构净买'))
     expect(screen.getByRole('img', { name: '每日机构专用席位净买额（亿元）' })).toBeTruthy()

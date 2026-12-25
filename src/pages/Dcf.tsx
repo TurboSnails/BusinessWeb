@@ -427,7 +427,7 @@ export default function Dcf(): JSX.Element {
 
   return (
     <Page className="dcf-page">
-      <PageTitle>现金流折现估值（含 WACC）</PageTitle>
+      <PageTitle>算算一家公司值多少钱</PageTitle>
       <PageDataFreshness datasets={[{ label: "预填库价格", freshness: libraryState.freshness, error: libraryState.error }]} />
       <div className="page-toolbar">
         <span className="page-toolbar__note">

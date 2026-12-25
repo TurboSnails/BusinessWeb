@@ -281,7 +281,7 @@ export default function EtfTimingLab({ now }: { now?: Date } = {}): JSX.Element 
   const data = load.state === 'ok' ? load.data : null
   return (
     <Page className="etf-timing-page">
-      <PageTitle>择时实验：择时＋只认金叉（观察中）</PageTitle>
+      <PageTitle>择时实验（还在观察）</PageTitle>
       {load.state === 'loading' && <p role="status" className="et-lead">正在加载实验数据…</p>}
       {load.state === 'error' && <Callout tone="danger" title="实验数据暂时无法加载">{load.message}。请稍后刷新；数据在每个交易日收盘后自动生成。</Callout>}
       {data?.latest && <Summary latest={data.latest} />}

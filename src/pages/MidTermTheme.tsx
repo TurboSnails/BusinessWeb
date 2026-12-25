@@ -201,7 +201,7 @@ export function MidTermThemeView({ theme }: { theme: Theme }): JSX.Element {
           rows={[
             { id: 'focus', label: '最该弄清楚', word: brief.focus, tone: 'mid' },
             { id: 'watch', label: '盯着看', word: brief.watch, tone: 'mid' },
-            { id: 'risk', label: '出现这个就算看错', word: brief.risk, tone: 'bad' },
+            { id: 'risk', label: '看错的信号', word: brief.risk, tone: 'bad' },
             ...(nextText ? [{ id: 'next', label: '下一件大事', word: nextText, tone: 'mid' as const }] : []),
           ]}
           note={`价格看到 ${Number(priceDay.slice(5, 7))} 月 ${Number(priceDay.slice(8))} 日，每天自动更新。`}

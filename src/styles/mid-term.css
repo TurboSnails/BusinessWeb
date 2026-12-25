@@ -274,7 +274,7 @@
   .mt-table:has(.mt-outcome) th:nth-child(2) { width: 27%; }
 }
 @media (max-width: 767px) {
-  .mt-page .invest-outline__link { padding-inline: 3px; font-size: .84rem; }
+  .mt-page .invest-outline__link { padding-inline: 8px; font-size: .84rem; }
   .mt-two .mt-section { margin-top: 14px; }
   .mt-page .mt-table table, .mt-table tbody, .mt-table tr, .mt-table td {
     display: block;

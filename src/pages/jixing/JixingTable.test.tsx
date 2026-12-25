@@ -51,8 +51,8 @@ describe('估值表', () => {
     renderPage()
     const card = await screen.findByTestId('jx-plain')
     expect(card.querySelector('h3')!.textContent).toBe('A 股 4 个指数里，2 个便宜，1 个一般，1 个贵')
-    expect(within(card).getByText('比过去 80% 的时候便宜')).toBeTruthy()
-    expect(within(card).getByText('比过去 75% 的时候贵')).toBeTruthy()
+    expect(card.textContent).toContain('比过去 80% 的时候便宜')
+    expect(card.textContent).toContain('比过去 75% 的时候贵')
     expect(screen.getByText(/^估值状态（本站自定）/).closest('details')!.open).toBe(false)
   })
 

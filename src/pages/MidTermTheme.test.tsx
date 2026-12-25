@@ -26,7 +26,7 @@ describe('中线题材', () => {
     const headings = screen.getAllByRole('heading', { level: 2 }).map(h => h.textContent)
     expect(headings).toEqual(['相关公司', '接下来的大事', '盯哪些数字，什么算看错', '产业链每一层怎么看', '本周相关新闻', '想看得更细'])
     const plain = within(screen.getByTestId('mt-plain'))
-    for (const text of [briefs.ai.focus, briefs.ai.watch, briefs.ai.risk]) expect(plain.getByText(text)).toBeTruthy()
+    for (const text of [briefs.ai.focus, briefs.ai.watch, briefs.ai.risk]) expect(plain.getByText((_, el) => el?.tagName === 'DD' && el.textContent === text)).toBeTruthy()
     expect(screen.getByText('看好：芯片设计 / IP、代工 / 设备 / EDA。不看好：新兴算力云、模型公司。')).toBeTruthy()
     const layers = screen.getByRole('region', { name: 'AI 主题分层观点' })
     expect(within(layers).getAllByRole('row')).toHaveLength(LAYERS.length + 1)
@@ -50,7 +50,7 @@ describe('中线题材', () => {
       renderTheme('ai')
       const card = screen.getByTestId('mt-plain')
       expect(card.textContent).toContain('先看清楚再动')
-      expect(await within(card).findByText('8 个里，没有一个到便宜价')).toBeTruthy()
+      expect(await within(card).findByRole('heading', { name: '8 个里，没有一个到便宜价' })).toBeTruthy()
       expect(screen.getAllByText(/约 424 美元才算便宜/)).toHaveLength(1)
       expect(screen.getAllByText(/本题材旧算法/)).toHaveLength(3)
     } finally {

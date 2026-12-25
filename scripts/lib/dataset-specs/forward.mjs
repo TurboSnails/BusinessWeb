@@ -150,6 +150,10 @@ const limitdownSpec = ledgerSpec({
   ],
 })
 
+// 转债收盘和中证转债指数分两处取，指数常晚几小时。账算到哪天就写哪天，免得「数据日」跑到净值末日前面，被当成记录中断
+const cbondAsOf = b => rowsOf(b?.daily).at(-1)?.[0]
+  ?? maxIsoDate([...rowsOf(b?.prices).map(r => (Array.isArray(r) ? r[0] : null)), ...rowsOf(b?.rankings).map(r => r?.rankDate)])
+
 // L-093：月末名单 + 逐日持有转债收盘（面板「逐日记账」按 3 个交易日判滞后；名单日在逐日收盘开始前充当数据日）
 const cbondSpec = ledgerSpec({
   frequency: 'daily', calendar: 'cn', expectedLagDays: 3, currency: 'CNY',
@@ -157,7 +161,7 @@ const cbondSpec = ledgerSpec({
     'rankings[].picks[][2]': 'CNY（转债收盘）', 'rankings[].picks[][3]': '%（转股溢价率）', 'rankings[].picks[][4]': '双低值（收盘 + 溢价率 %）',
     'prices[][1].*': 'CNY（转债收盘）', 'index[][1]': '点（中证转债 000832）', 'params.cost': 'ratio', 'params.cashAnnual': 'ratio',
   },
-  asOf: b => maxIsoDate([...rowsOf(b?.prices).map(r => (Array.isArray(r) ? r[0] : null)), ...rowsOf(b?.rankings).map(r => r?.rankDate)]),
+  asOf: cbondAsOf,
   source: b => [
     src('eastmoney-datacenter', 'https://datacenter-web.eastmoney.com/api/data', fetched(b)),
     src('eastmoney-push2his-kline', 'https://push2his.eastmoney.com/api/qt/stock/kline/get', fetched(b)),
@@ -174,7 +178,7 @@ const cbondBsdlSpec = ledgerSpec({
     'rankings[].picks[][8]': 'ratio（年化波动率）', 'rankings[].shibor[1]': 'ratio（Shibor 3M）',
     'prices[][1].*': 'CNY（转债收盘）', 'index[][1]': '点（中证转债 000832）', 'params.cost': 'ratio', 'params.cashAnnual': 'ratio',
   },
-  asOf: b => maxIsoDate([...rowsOf(b?.prices).map(r => (Array.isArray(r) ? r[0] : null)), ...rowsOf(b?.rankings).map(r => r?.rankDate)]),
+  asOf: cbondAsOf,
   source: b => [
     src('eastmoney-datacenter', 'https://datacenter-web.eastmoney.com/api/data', fetched(b)),
     src('eastmoney-push2his-kline', 'https://push2his.eastmoney.com/api/qt/stock/kline/get', fetched(b)),
