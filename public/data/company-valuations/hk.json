@@ -8,7 +8,7 @@
     },
     {
       "id": "yahoo-batch",
-      "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
+      "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
       "fetchedAt": null
     },
     {
@@ -53,7 +53,7 @@
     },
     {
       "id": "quote",
-      "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+      "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
       "fetchedAt": null
     },
     {
@@ -97,8 +97,8 @@
       "fetchedAt": null
     }
   ],
-  "asOf": "2026-12-24",
-  "generatedAt": "2026-12-25T19:52:16.262Z",
+  "asOf": "2026-12-25",
+  "generatedAt": "2026-12-25T22:30:19.090Z",
   "frequency": "daily",
   "expectedLagDays": 3,
   "calendar": "us",
@@ -119,7 +119,7 @@
       "name": "长和",
       "sector": "综合企业",
       "currency": "HKD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 64.2,
         "date": "2026-12-24",
@@ -168,7 +168,7 @@
             ],
             "researchBase": "input.json quotes.forwardEps=6.6475 HKD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 1",
             "researchMultiple": "10× PE；综合企业行业假设，单一倍数方法",
-            "quoteAsOf": "2026-12-24",
+            "quoteAsOf": "2026-12-25",
             "forecastPeriod": null,
             "targetDate": null
           },
@@ -219,7 +219,7 @@
           "inputs": {
             "quoteSymbol": "0001.HK",
             "dividendRate": 2.35,
-            "dividendYield": 3.67,
+            "dividendYield": 3.66,
             "currency": "HKD"
           },
           "values": null,
@@ -238,7 +238,7 @@
         }
       ],
       "quality": "原研究质量证据：中（已核读经营事实）；估值确定性低，未认证；证据可追溯：H1按IFRS16前口径基础净利125.92亿港元、报告归属利润267.85亿；IFRS16后分别125.81亿与268.01亿。；研究优势候选：港口吞吐、屈臣氏同店与电讯整合后的持续利润；商业优势仍须对应持续利润。；待验证护城河：港口吞吐、屈臣氏同店与电讯整合后的持续利润对应的客户、品牌、渠道或成本优势须用剔除处置的分部EBIT、英国电讯整合成本核验；缺市占与回报序列，不认证强护城河。",
-      "pricing": "2026-12-24 快照的前瞻每股收益为 6.82829 HKD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 54.63 / 68.28 / 81.94 HKD，不计算年化回报。",
+      "pricing": "2026-12-25 快照的前瞻每股收益为 6.82829 HKD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 54.63 / 68.28 / 81.94 HKD，不计算年化回报。",
       "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 市场共识 6.82829 HKD；前瞻每股股息 2.35 HKD；验证节点：下一财报/董事会日期：待公司公告；下一份经营更新核对剔除处置的分部EBIT、英国电讯整合成本。；研究期限：研究至2027年底；港口吞吐、屈臣氏同店与电讯整合后的持续利润持续性待下一报告验证，不将H1/Q2增速当2027指引。",
       "risk": "经营证伪（研究假设）：下一份可比报告中，剔除处置的分部EBIT、英国电讯整合成本所涉及的主营利润同比≤0或相关毛利率同比下滑≥2个百分点时，撤回盈利上行假设；一次性项目先桥接。；现金证伪（研究假设）：未来两份报告中，持续经营现金不足覆盖维持性投入、债务利息和已承诺分派，需下修估值；银行保险券商改核资本充足/偿付能力及可汇回资金。；保留基础经营改善，撤回将报告利润增长直接外推的判断；必须分列IFRS16和英国电讯调整。；压力测试：悲观情景价 54.63 相对现价 -14.9%，为倍数/盈利压力假设而非安全下限，需独立检验再融资与信用风险",
       "assumptions": [
@@ -257,13 +257,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-hk",
@@ -302,7 +302,7 @@
       "name": "中电控股",
       "sector": "公用事业",
       "currency": "HKD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 76.7,
         "date": "2026-12-24",
@@ -334,12 +334,12 @@
         {
           "name": "PE",
           "applicable": true,
-          "reason": "盈利为正（TTM 4.27 HKD，前瞻 4.63755 HKD），PE 适用；直接按披露前瞻 EPS × 研究情景倍数 (8×/10×/12×) 重算，无隐藏系数",
+          "reason": "盈利为正（TTM 4.28 HKD，前瞻 4.63755 HKD），PE 适用；直接按披露前瞻 EPS × 研究情景倍数 (8×/10×/12×) 重算，无隐藏系数",
           "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
           "inputs": {
             "quoteSymbol": "0002.HK",
             "rawEpsForward": 4.63755,
-            "epsTrailingTwelveMonths": 4.27,
+            "epsTrailingTwelveMonths": 4.28,
             "epsForward": 4.63755,
             "quoteCurrency": "HKD",
             "financialCurrency": "HKD",
@@ -351,7 +351,7 @@
             ],
             "researchBase": "input.json quotes.forwardEps=5.05251 HKD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 1",
             "researchMultiple": "10× PE；公用事业行业假设，单一倍数方法",
-            "quoteAsOf": "2026-12-24",
+            "quoteAsOf": "2026-12-25",
             "forecastPeriod": null,
             "targetDate": null
           },
@@ -421,14 +421,14 @@
         }
       ],
       "quality": "原研究质量证据：中（已核读经营事实）；估值确定性低，未认证；证据可追溯：H1营运盈利57.33亿港元，总盈利59.97亿；收入428.56亿与同期428.54亿基本持平。；研究优势候选：香港管制回报与澳洲零售发电盈利；商业优势仍须对应持续利润。；待验证护城河：香港管制回报与澳洲零售发电盈利对应的客户、品牌、渠道或成本优势须用香港营运利润、澳洲贡献与持续经营现金核验；缺市占与回报序列，不认证强护城河。",
-      "pricing": "2026-12-24 快照的前瞻每股收益为 4.63755 HKD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 37.1 / 46.38 / 55.65 HKD，不计算年化回报。",
+      "pricing": "2026-12-25 快照的前瞻每股收益为 4.63755 HKD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 37.1 / 46.38 / 55.65 HKD，不计算年化回报。",
       "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 市场共识 4.63755 HKD；前瞻每股股息 2.52 HKD；验证节点：下一财报/董事会日期：待公司公告；下一份经营更新核对香港营运利润、澳洲贡献与持续经营现金。；研究期限：研究至2027年底；香港管制回报与澳洲零售发电盈利持续性待下一报告验证，不将H1/Q2增速当2027指引。",
       "risk": "经营证伪（研究假设）：下一份可比报告中，香港营运利润、澳洲贡献与持续经营现金所涉及的主营利润同比≤0或相关毛利率同比下滑≥2个百分点时，撤回盈利上行假设；一次性项目先桥接。；现金证伪（研究假设）：未来两份报告中，持续经营现金不足覆盖维持性投入、债务利息和已承诺分派，需下修估值；银行保险券商改核资本充足/偿付能力及可汇回资金。；盈利改善主要来自结构和成本，不能描述为收入高速增长；处置电厂收益需单列。；压力测试：悲观情景价 37.1 相对现价 -51.6%，为倍数/盈利压力假设而非安全下限，需独立检验再融资与信用风险",
       "assumptions": [
         "主锚采用 PE 方法，三档数值 [37.1, 46.38, 55.65] HKD",
         "因前瞻财务预测与情景倍数兑现时点未做独立现金流期限认证，标记为 undated 条件敏感性，不贴今日内在价值或低估标签",
         "价格基准：76.7 HKD（2026-12-24，snap-quote，非交易所认证收盘）",
-        "财务分母：来自 Yahoo 批量报价原始字段（TTM EPS=4.27，Forward EPS=4.63755，BVPS=43.722），按供应商报价证券字段用于 HKD 敏感性，非价格÷PE倒推；本轮未逐项独立核实财报币种与ADR/ADS换算，不能仅凭quote.currency认定转换已核实"
+        "财务分母：来自 Yahoo 批量报价原始字段（TTM EPS=4.28，Forward EPS=4.63755，BVPS=43.722），按供应商报价证券字段用于 HKD 敏感性，非价格÷PE倒推；本轮未逐项独立核实财报币种与ADR/ADS换算，不能仅凭quote.currency认定转换已核实"
       ],
       "missing": [
         "核对同一证券的预测期、每股盈利口径及倍数适用日。",
@@ -441,13 +441,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-hk",
@@ -484,7 +484,7 @@
       "market": "hk",
       "code": "00003",
       "name": "香港中华煤气",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -606,7 +606,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -621,7 +621,7 @@
       "market": "hk",
       "code": "00005",
       "name": "汇丰控股",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -743,7 +743,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -760,7 +760,7 @@
       "name": "电能实业",
       "sector": "公用事业",
       "currency": "HKD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 64.7,
         "date": "2026-12-24",
@@ -809,7 +809,7 @@
             ],
             "researchBase": "input.json quotes.forwardEps=3.0549 HKD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 1",
             "researchMultiple": "10× PE；公用事业行业假设，单一倍数方法",
-            "quoteAsOf": "2026-12-24",
+            "quoteAsOf": "2026-12-25",
             "forecastPeriod": null,
             "targetDate": null
           },
@@ -879,7 +879,7 @@
         }
       ],
       "quality": "原研究质量证据：中（已核读经营事实）；估值确定性低，未认证；证据可追溯：H1净利147.04亿港元，同比383%，公告明确由出售UKPN及UK Rails推动；中期股息0.78港元。；研究优势候选：出售资产回款后的现金再配置；商业优势仍须对应持续利润。；待验证护城河：出售资产回款后的现金再配置对应的客户、品牌、渠道或成本优势须用持续投资组合利润、净现金与再投资回报核验；缺市占与回报序列，不认证强护城河。",
-      "pricing": "2026-12-24 快照的前瞻每股收益为 3.0649 HKD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 24.52 / 30.65 / 36.78 HKD，不计算年化回报。",
+      "pricing": "2026-12-25 快照的前瞻每股收益为 3.0649 HKD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 24.52 / 30.65 / 36.78 HKD，不计算年化回报。",
       "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 市场共识 3.0649 HKD；前瞻每股股息 2.82 HKD；验证节点：下一财报/董事会日期：待公司公告；下一份经营更新核对持续投资组合利润、净现金与再投资回报。；研究期限：研究至2027年底；出售资产回款后的现金再配置持续性待下一报告验证，不将H1/Q2增速当2027指引。",
       "risk": "经营证伪（研究假设）：下一份可比报告中，持续投资组合利润、净现金与再投资回报所涉及的主营利润同比≤0或相关毛利率同比下滑≥2个百分点时，撤回盈利上行假设；一次性项目先桥接。；现金证伪（研究假设）：未来两份报告中，持续经营现金不足覆盖维持性投入、债务利息和已承诺分派，需下修估值；银行保险券商改核资本充足/偿付能力及可汇回资金。；处置利润不能支持383%的持续增长；须估算出售后每年失去的投资收益与再投资回报。；压力测试：悲观情景价 24.52 相对现价 -62.1%，为倍数/盈利压力假设而非安全下限，需独立检验再融资与信用风险",
       "assumptions": [
@@ -899,13 +899,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-hk",
@@ -944,7 +944,7 @@
       "name": "恒基地产",
       "sector": "地产",
       "currency": "HKD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 28.72,
         "date": "2026-12-24",
@@ -993,7 +993,7 @@
             ],
             "researchBase": "input.json quotes.forwardEps=1.86149 HKD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 1",
             "researchMultiple": "11× PE；地产行业假设，单一倍数方法",
-            "quoteAsOf": "2026-12-24",
+            "quoteAsOf": "2026-12-25",
             "forecastPeriod": null,
             "targetDate": null
           },
@@ -1044,7 +1044,7 @@
           "inputs": {
             "quoteSymbol": "0012.HK",
             "dividendRate": 1.26,
-            "dividendYield": 4.45,
+            "dividendYield": 4.4,
             "currency": "HKD"
           },
           "values": null,
@@ -1063,7 +1063,7 @@
         }
       ],
       "quality": "原研究质量证据：中（已核读经营事实）；估值确定性低，未认证；证据可追溯：H1基础利润50.71亿港元、基础EPS1.05；物业重估亏损9.81亿，报告归母40.90亿。；研究优势候选：住宅交付和租赁现金流；商业优势仍须对应持续利润。；待验证护城河：住宅交付和租赁现金流对应的客户、品牌、渠道或成本优势须用剔除收地利润、租金、未确认销售及净负债核验；缺市占与回报序列，不认证强护城河。",
-      "pricing": "2026-12-24 快照的前瞻每股收益为 1.86834 HKD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 14.95 / 20.55 / 26.16 HKD，不计算年化回报。",
+      "pricing": "2026-12-25 快照的前瞻每股收益为 1.86834 HKD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 14.95 / 20.55 / 26.16 HKD，不计算年化回报。",
       "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 市场共识 1.86834 HKD；前瞻每股股息 1.26 HKD；验证节点：下一财报/董事会日期：待公司公告；下一份经营更新核对剔除收地利润、租金、未确认销售及净负债。；研究期限：研究至2027年底；住宅交付和租赁现金流持续性待下一报告验证，不将H1/Q2增速当2027指引。",
       "risk": "经营证伪（研究假设）：下一份可比报告中，剔除收地利润、租金、未确认销售及净负债所涉及的主营利润同比≤0或相关毛利率同比下滑≥2个百分点时，撤回盈利上行假设；一次性项目先桥接。；现金证伪（研究假设）：未来两份报告中，持续经营现金不足覆盖维持性投入、债务利息和已承诺分派，需下修估值；银行保险券商改核资本充足/偿付能力及可汇回资金。；基础利润仍包含政府收地收益，不等于全部经常盈利；开发、租赁与投资分别估值。；压力测试：悲观情景价 14.95 相对现价 -47.9%，为倍数/盈利压力假设而非安全下限，需独立检验再融资与信用风险",
       "assumptions": [
@@ -1083,13 +1083,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-hk",
@@ -1128,7 +1128,7 @@
       "name": "新鸿基地产",
       "sector": "地产",
       "currency": "HKD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 106.4,
         "date": "2026-12-24",
@@ -1177,7 +1177,7 @@
             ],
             "researchBase": "input.json quotes.forwardEps=8.79647 HKD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 1",
             "researchMultiple": "11× PE；地产行业假设，单一倍数方法",
-            "quoteAsOf": "2026-12-24",
+            "quoteAsOf": "2026-12-25",
             "forecastPeriod": null,
             "targetDate": null
           },
@@ -1228,7 +1228,7 @@
           "inputs": {
             "quoteSymbol": "0016.HK",
             "dividendRate": 3.91,
-            "dividendYield": 3.7,
+            "dividendYield": 3.67,
             "currency": "HKD"
           },
           "values": null,
@@ -1247,7 +1247,7 @@
         }
       ],
       "quality": "原研究质量证据：中（已核读经营事实）；估值确定性低，未认证；证据可追溯：截至2026-06的全年基础利润228.50亿港元、基础EPS7.89；报告归母214.26亿、EPS7.39，全年股息3.91。；研究优势候选：香港售楼交付与经常性租金；商业优势仍须对应持续利润。；待验证护城河：香港售楼交付与经常性租金对应的客户、品牌、渠道或成本优势须用年度基础利润桥接、香港及内地租赁贡献核验；缺市占与回报序列，不认证强护城河。",
-      "pricing": "2026-12-24 快照的前瞻每股收益为 8.77797 HKD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 70.22 / 96.56 / 122.89 HKD，不计算年化回报。",
+      "pricing": "2026-12-25 快照的前瞻每股收益为 8.77797 HKD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 70.22 / 96.56 / 122.89 HKD，不计算年化回报。",
       "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 市场共识 8.77797 HKD；前瞻每股股息 3.91 HKD；验证节点：下一财报/董事会日期：待公司公告；下一份经营更新核对年度基础利润桥接、香港及内地租赁贡献。；研究期限：研究至2027年底；香港售楼交付与经常性租金持续性待下一报告验证，不将H1/Q2增速当2027指引。",
       "risk": "经营证伪（研究假设）：下一份可比报告中，年度基础利润桥接、香港及内地租赁贡献所涉及的主营利润同比≤0或相关毛利率同比下滑≥2个百分点时，撤回盈利上行假设；一次性项目先桥接。；现金证伪（研究假设）：未来两份报告中，持续经营现金不足覆盖维持性投入、债务利息和已承诺分派，需下修估值；银行保险券商改核资本充足/偿付能力及可汇回资金。；修正财年与半年混用；基础利润还要桥接个别减值及售楼时点，不用重估损益解释全部差异。；压力测试：悲观情景价 70.22 相对现价 -34.0%，为倍数/盈利压力假设而非安全下限，需独立检验再融资与信用风险",
       "assumptions": [
@@ -1267,13 +1267,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-hk",
@@ -1310,7 +1310,7 @@
       "market": "hk",
       "code": "00027",
       "name": "银河娱乐",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -1453,7 +1453,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -1470,7 +1470,7 @@
       "name": "港铁公司",
       "sector": "旅游及消闲设施",
       "currency": "HKD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 31.16,
         "date": "2026-12-24",
@@ -1519,7 +1519,7 @@
             ],
             "researchBase": "input.json quotes.forwardEps=1.60534 HKD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 1",
             "researchMultiple": "13× PE；旅游及消闲设施行业假设，单一倍数方法",
-            "quoteAsOf": "2026-12-24",
+            "quoteAsOf": "2026-12-25",
             "forecastPeriod": null,
             "targetDate": null
           },
@@ -1570,7 +1570,7 @@
           "inputs": {
             "quoteSymbol": "0066.HK",
             "dividendRate": 1.31,
-            "dividendYield": 4.21,
+            "dividendYield": 4.2,
             "currency": "HKD"
           },
           "values": null,
@@ -1589,7 +1589,7 @@
         }
       ],
       "quality": "原研究质量证据：中（已核读经营事实）；估值确定性低，未认证；证据可追溯：H1收入262.31亿港元，经常业务利润34.34亿、物业开发利润122.33亿、股东净利158.72亿。；研究优势候选：铁路客流与沿线物业兑现；商业优势仍须对应持续利润。；待验证护城河：铁路客流与沿线物业兑现对应的客户、品牌、渠道或成本优势须用经常业务利润、物业结算与建设资本开支核验；缺市占与回报序列，不认证强护城河。",
-      "pricing": "2026-12-24 快照的前瞻每股收益为 1.60986 HKD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 16.1 / 20.93 / 25.76 HKD，不计算年化回报。",
+      "pricing": "2026-12-25 快照的前瞻每股收益为 1.60986 HKD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 16.1 / 20.93 / 25.76 HKD，不计算年化回报。",
       "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 市场共识 1.60986 HKD；前瞻每股股息 1.31 HKD；验证节点：下一财报/董事会日期：待公司公告；下一份经营更新核对经常业务利润、物业结算与建设资本开支。；研究期限：研究至2027年底；铁路客流与沿线物业兑现持续性待下一报告验证，不将H1/Q2增速当2027指引。",
       "risk": "经营证伪（研究假设）：下一份可比报告中，经常业务利润、物业结算与建设资本开支所涉及的主营利润同比≤0或相关毛利率同比下滑≥2个百分点时，撤回盈利上行假设；一次性项目先桥接。；现金证伪（研究假设）：未来两份报告中，持续经营现金不足覆盖维持性投入、债务利息和已承诺分派，需下修估值；银行保险券商改核资本充足/偿付能力及可汇回资金。；净利翻倍主要是物业结算，经常业务只增长1.3%；铁路回报与地产结算分开。；压力测试：悲观情景价 16.1 相对现价 -48.3%，为倍数/盈利压力假设而非安全下限，需独立检验再融资与信用风险",
       "assumptions": [
@@ -1608,13 +1608,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-hk",
@@ -1653,7 +1653,7 @@
       "name": "恒隆地产",
       "sector": "地产",
       "currency": "HKD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 6.03,
         "date": "2026-12-24",
@@ -1702,7 +1702,7 @@
             ],
             "researchBase": "input.json quotes.forwardEps=0.61027 HKD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 1",
             "researchMultiple": "11× PE；地产行业假设，单一倍数方法",
-            "quoteAsOf": "2026-12-24",
+            "quoteAsOf": "2026-12-25",
             "forecastPeriod": null,
             "targetDate": null
           },
@@ -1753,7 +1753,7 @@
           "inputs": {
             "quoteSymbol": "0101.HK",
             "dividendRate": 0.52,
-            "dividendYield": 8.64,
+            "dividendYield": 8.63,
             "currency": "HKD"
           },
           "values": null,
@@ -1772,7 +1772,7 @@
         }
       ],
       "quality": "原研究质量证据：中（已核读经营事实）；估值确定性低，未认证；证据可追溯：H1总收入61.13亿港元，其中租赁49.23亿；基础净利14.36亿，同比下降10%。；研究优势候选：内地高端商场客流与租赁收入；商业优势仍须对应持续利润。；待验证护城河：内地高端商场客流与租赁收入对应的客户、品牌、渠道或成本优势须用内地同店租金、空置率、资本化利息及基础利润核验；缺市占与回报序列，不认证强护城河。",
-      "pricing": "2026-12-24 快照的前瞻每股收益为 0.59502 HKD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 4.76 / 6.55 / 8.33 HKD，不计算年化回报。",
+      "pricing": "2026-12-25 快照的前瞻每股收益为 0.59502 HKD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 4.76 / 6.55 / 8.33 HKD，不计算年化回报。",
       "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 市场共识 0.59502 HKD；前瞻每股股息 0.52 HKD；验证节点：下一财报/董事会日期：待公司公告；下一份经营更新核对内地同店租金、空置率、资本化利息及基础利润。；研究期限：研究至2027年底；内地高端商场客流与租赁收入持续性待下一报告验证，不将H1/Q2增速当2027指引。",
       "risk": "经营证伪（研究假设）：下一份可比报告中，内地同店租金、空置率、资本化利息及基础利润所涉及的主营利润同比≤0或相关毛利率同比下滑≥2个百分点时，撤回盈利上行假设；一次性项目先桥接。；现金证伪（研究假设）：未来两份报告中，持续经营现金不足覆盖维持性投入、债务利息和已承诺分派，需下修估值；银行保险券商改核资本充足/偿付能力及可汇回资金。；租金上升与净利下降并存，融资及资本化利息是核心桥接，不能用租金增速外推EPS。；压力测试：悲观情景价 4.76 相对现价 -21.1%，为倍数/盈利压力假设而非安全下限，需独立检验再融资与信用风险",
       "assumptions": [
@@ -1792,13 +1792,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-hk",
@@ -1835,7 +1835,7 @@
       "market": "hk",
       "code": "00175",
       "name": "吉利汽车",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -1957,7 +1957,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -1972,7 +1972,7 @@
       "market": "hk",
       "code": "00241",
       "name": "阿里健康",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -2094,7 +2094,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -2109,7 +2109,7 @@
       "market": "hk",
       "code": "00267",
       "name": "中信股份",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -2224,7 +2224,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -2241,7 +2241,7 @@
       "name": "金蝶国际",
       "sector": "软件服务",
       "currency": "HKD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 8.715,
         "date": "2026-12-24",
@@ -2290,7 +2290,7 @@
             ],
             "researchBase": "input.json quotes.forwardEps=0.272144 HKD（2026-10-07 Yahoo 供应商共识，非公司指引；按同一港元报价核对，未另乘财报汇率）×情景系数 1",
             "researchMultiple": "16× PE；软件服务行业假设，单一倍数方法",
-            "quoteAsOf": "2026-12-24",
+            "quoteAsOf": "2026-12-25",
             "forecastPeriod": null,
             "targetDate": null
           },
@@ -2344,7 +2344,7 @@
         }
       ],
       "quality": "原研究质量证据：中（已核读经营事实）；估值确定性低，未认证；证据可追溯：H1收入36.25422亿人民币，归属利润5449.7万元；云收入31.16191亿，占86.0%，AI原生产品收入约2.96亿。；研究优势候选：云订阅ARR与续费向盈利兑现；商业优势仍须对应持续利润。；待验证护城河：云订阅ARR与续费向盈利兑现对应的客户、品牌、渠道或成本优势须用ARR增速、续费率、订阅现金回款与调整利润桥接核验；缺市占与回报序列，不认证强护城河。",
-      "pricing": "2026-12-24 快照的前瞻每股收益为 0.27746046 HKD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 3.33 / 4.44 / 5.55 HKD，不计算年化回报。",
+      "pricing": "2026-12-25 快照的前瞻每股收益为 0.27746046 HKD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 3.33 / 4.44 / 5.55 HKD，不计算年化回报。",
       "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 市场共识 0.27746046 HKD；验证节点：下一财报/董事会日期：待公司公告；下一份经营更新核对ARR增速、续费率、订阅现金回款与调整利润桥接。；研究期限：研究至2027年底；云订阅ARR与续费向盈利兑现持续性待下一报告验证，不将H1/Q2增速当2027指引。",
       "risk": "经营证伪（研究假设）：下一份可比报告中，ARR增速、续费率、订阅现金回款与调整利润桥接所涉及的主营利润同比≤0或相关毛利率同比下滑≥2个百分点时，撤回盈利上行假设；一次性项目先桥接。；现金证伪（研究假设）：未来两份报告中，持续经营现金不足覆盖维持性投入、债务利息和已承诺分派，需下修估值；银行保险券商改核资本充足/偿付能力及可汇回资金。；首次转盈需要持续现金验证；AI已是可量化收入变量，但不能外推189%增速。；压力测试：悲观情景价 3.33 相对现价 -61.8%，为倍数/盈利压力假设而非安全下限，需独立检验再融资与信用风险",
       "assumptions": [
@@ -2364,13 +2364,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-hk",
@@ -2407,7 +2407,7 @@
       "market": "hk",
       "code": "00285",
       "name": "比亚迪电子",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -2522,7 +2522,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -2537,7 +2537,7 @@
       "market": "hk",
       "code": "00288",
       "name": "万洲国际",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -2659,7 +2659,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -2676,7 +2676,7 @@
       "name": "华润啤酒",
       "sector": "食物饮品",
       "currency": "HKD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 23.32,
         "date": "2026-12-24",
@@ -2725,7 +2725,7 @@
             ],
             "researchBase": "input.json quotes.forwardEps=2.05019 HKD（2026-10-07 Yahoo 供应商共识，非公司指引；按同一港元报价核对，未另乘财报汇率）×情景系数 1",
             "researchMultiple": "13× PE；食物饮品行业假设，单一倍数方法",
-            "quoteAsOf": "2026-12-24",
+            "quoteAsOf": "2026-12-25",
             "forecastPeriod": null,
             "targetDate": null
           },
@@ -2776,7 +2776,7 @@
           "inputs": {
             "quoteSymbol": "0291.HK",
             "dividendRate": 1.03,
-            "dividendYield": 4.41,
+            "dividendYield": 4.43,
             "currency": "HKD"
           },
           "values": null,
@@ -2795,7 +2795,7 @@
         }
       ],
       "quality": "原研究质量证据：中（已核读经营事实）；估值确定性低，未认证；证据可追溯：H1营业额242.40亿人民币、归母51.69亿；基本EPS1.59元，同期1.78元。；研究优势候选：高端啤酒结构与渠道效率；商业优势仍须对应持续利润。；待验证护城河：高端啤酒结构与渠道效率对应的客户、品牌、渠道或成本优势须用啤酒销量、吨价、白酒库存与分部利润核验；缺市占与回报序列，不认证强护城河。",
-      "pricing": "2026-12-24 快照的前瞻每股收益为 2.0075 HKD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 20.08 / 26.1 / 32.12 HKD，不计算年化回报。",
+      "pricing": "2026-12-25 快照的前瞻每股收益为 2.0075 HKD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 20.08 / 26.1 / 32.12 HKD，不计算年化回报。",
       "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 市场共识 2.0075 HKD；前瞻每股股息 1.03 HKD；验证节点：下一财报/董事会日期：待公司公告；下一份经营更新核对啤酒销量、吨价、白酒库存与分部利润。；研究期限：研究至2027年底；高端啤酒结构与渠道效率持续性待下一报告验证，不将H1/Q2增速当2027指引。",
       "risk": "经营证伪（研究假设）：下一份可比报告中，啤酒销量、吨价、白酒库存与分部利润所涉及的主营利润同比≤0或相关毛利率同比下滑≥2个百分点时，撤回盈利上行假设；一次性项目先桥接。；现金证伪（研究假设）：未来两份报告中，持续经营现金不足覆盖维持性投入、债务利息和已承诺分派，需下修估值；银行保险券商改核资本充足/偿付能力及可汇回资金。；收入微增而归母下降，啤酒结构升级必须抵消白酒与费用拖累才能成立。；压力测试：悲观情景价 20.08 相对现价 -13.9%，为倍数/盈利压力假设而非安全下限，需独立检验再融资与信用风险",
       "assumptions": [
@@ -2815,13 +2815,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-hk",
@@ -2858,7 +2858,7 @@
       "market": "hk",
       "code": "00300",
       "name": "美的集团",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -2973,7 +2973,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -2990,7 +2990,7 @@
       "name": "东方海外国际",
       "sector": "工用运输",
       "currency": "HKD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 151.8,
         "date": "2026-12-24",
@@ -3022,12 +3022,12 @@
         {
           "name": "PE",
           "applicable": true,
-          "reason": "盈利为正（TTM 15.28 HKD，前瞻 13.626462 HKD），PE 适用；直接按披露前瞻 EPS × 研究情景倍数 (8×/11×/14×) 重算，无隐藏系数",
+          "reason": "盈利为正（TTM 15.23 HKD，前瞻 13.626462 HKD），PE 适用；直接按披露前瞻 EPS × 研究情景倍数 (8×/11×/14×) 重算，无隐藏系数",
           "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
           "inputs": {
             "quoteSymbol": "0316.HK",
             "rawEpsForward": 13.626462,
-            "epsTrailingTwelveMonths": 15.28,
+            "epsTrailingTwelveMonths": 15.23,
             "epsForward": 13.626462,
             "quoteCurrency": "HKD",
             "financialCurrency": "USD",
@@ -3039,7 +3039,7 @@
             ],
             "researchBase": "input.json quotes.forwardEps=8.28427 HKD（2026-10-07 Yahoo 供应商共识，非公司指引；按同一港元报价核对，未另乘财报汇率）×情景系数 1",
             "researchMultiple": "11× PE；工用运输行业假设，单一倍数方法",
-            "quoteAsOf": "2026-12-24",
+            "quoteAsOf": "2026-12-25",
             "forecastPeriod": null,
             "targetDate": null
           },
@@ -3090,7 +3090,7 @@
           "inputs": {
             "quoteSymbol": "0316.HK",
             "dividendRate": 7.57,
-            "dividendYield": 5.01,
+            "dividendYield": 4.99,
             "currency": "HKD"
           },
           "values": null,
@@ -3109,14 +3109,14 @@
         }
       ],
       "quality": "原研究质量证据：中（已核读经营事实）；估值确定性低，未认证；证据可追溯：H1收入51.73277亿美元、股东归属利润7.27950亿美元，同期9.54229亿。；研究优势候选：箱量与有效运价；商业优势仍须对应持续利润。；待验证护城河：箱量与有效运价对应的客户、品牌、渠道或成本优势须用运价、单箱成本、船舶资本开支和订单交付核验；缺市占与回报序列，不认证强护城河。",
-      "pricing": "2026-12-24 快照的前瞻每股收益为 13.626462 HKD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 109.01 / 149.89 / 190.77 HKD，不计算年化回报。",
+      "pricing": "2026-12-25 快照的前瞻每股收益为 13.626462 HKD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 109.01 / 149.89 / 190.77 HKD，不计算年化回报。",
       "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 市场共识 13.626462 HKD；前瞻每股股息 7.57 HKD；验证节点：下一财报/董事会日期：待公司公告；下一份经营更新核对运价、单箱成本、船舶资本开支和订单交付。；研究期限：研究至2027年底；箱量与有效运价持续性待下一报告验证，不将H1/Q2增速当2027指引。",
       "risk": "经营证伪（研究假设）：下一份可比报告中，运价、单箱成本、船舶资本开支和订单交付所涉及的主营利润同比≤0或相关毛利率同比下滑≥2个百分点时，撤回盈利上行假设；一次性项目先桥接。；现金证伪（研究假设）：未来两份报告中，持续经营现金不足覆盖维持性投入、债务利息和已承诺分派，需下修估值；银行保险券商改核资本充足/偿付能力及可汇回资金。；收入增长而利润下降，需拆运价、成本及船舶投入，低PE不证明中周期便宜。；压力测试：悲观情景价 109.01 相对现价 -28.2%，为倍数/盈利压力假设而非安全下限，需独立检验再融资与信用风险",
       "assumptions": [
         "主锚采用 PE 方法，三档数值 [109.01, 149.89, 190.77] HKD",
         "因前瞻财务预测与情景倍数兑现时点未做独立现金流期限认证，标记为 undated 条件敏感性，不贴今日内在价值或低估标签",
         "价格基准：151.8 HKD（2026-12-24，snap-quote，非交易所认证收盘）",
-        "财务分母：来自 Yahoo 批量报价原始字段（TTM EPS=15.28，Forward EPS=13.626462，BVPS=164.76643），按供应商报价证券字段用于 HKD 敏感性，非价格÷PE倒推；本轮未逐项独立核实财报币种与ADR/ADS换算，不能仅凭quote.currency认定转换已核实"
+        "财务分母：来自 Yahoo 批量报价原始字段（TTM EPS=15.23，Forward EPS=13.626462，BVPS=164.76643），按供应商报价证券字段用于 HKD 敏感性，非价格÷PE倒推；本轮未逐项独立核实财报币种与ADR/ADS换算，不能仅凭quote.currency认定转换已核实"
       ],
       "missing": [
         "核对同一证券的预测期、每股盈利口径及倍数适用日。",
@@ -3130,13 +3130,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-hk",
@@ -3173,7 +3173,7 @@
       "market": "hk",
       "code": "00322",
       "name": "康师傅控股",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -3316,7 +3316,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -3333,7 +3333,7 @@
       "name": "中国石油化工股份",
       "sector": "石油及天然气",
       "currency": "HKD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 4.64,
         "date": "2026-12-24",
@@ -3382,7 +3382,7 @@
             ],
             "researchBase": "input.json quotes.forwardEps=0.489583 HKD（2026-10-07 Yahoo 供应商共识，非公司指引；按同一港元报价核对，未另乘财报汇率）×情景系数 1",
             "researchMultiple": "11× PE；石油及天然气行业假设，单一倍数方法",
-            "quoteAsOf": "2026-12-24",
+            "quoteAsOf": "2026-12-25",
             "forecastPeriod": null,
             "targetDate": null
           },
@@ -3433,7 +3433,7 @@
           "inputs": {
             "quoteSymbol": "0386.HK",
             "dividendRate": 0.24,
-            "dividendYield": 5.27,
+            "dividendYield": 5.28,
             "currency": "HKD"
           },
           "values": null,
@@ -3452,7 +3452,7 @@
         }
       ],
       "quality": "原研究质量证据：中（已核读经营事实）；估值确定性低，未认证；证据可追溯：H1归母256.27亿人民币、扣非252.73亿，基本EPS0.212元；经营现金624.99亿。；研究优势候选：炼油化工价差与销售网络；商业优势仍须对应持续利润。；待验证护城河：炼油化工价差与销售网络对应的客户、品牌、渠道或成本优势须用分部经营利润、炼化价差和扣非现金覆盖核验；缺市占与回报序列，不认证强护城河。",
-      "pricing": "2026-12-24 快照的前瞻每股收益为 0.47791255 HKD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 3.82 / 5.26 / 6.69 HKD，不计算年化回报。",
+      "pricing": "2026-12-25 快照的前瞻每股收益为 0.47791255 HKD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 3.82 / 5.26 / 6.69 HKD，不计算年化回报。",
       "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 市场共识 0.47791255 HKD；前瞻每股股息 0.24 HKD；验证节点：下一财报/董事会日期：待公司公告；下一份经营更新核对分部经营利润、炼化价差和扣非现金覆盖。；研究期限：研究至2027年底；炼油化工价差与销售网络持续性待下一报告验证，不将H1/Q2增速当2027指引。",
       "risk": "经营证伪（研究假设）：下一份可比报告中，分部经营利润、炼化价差和扣非现金覆盖所涉及的主营利润同比≤0或相关毛利率同比下滑≥2个百分点时，撤回盈利上行假设；一次性项目先桥接。；现金证伪（研究假设）：未来两份报告中，持续经营现金不足覆盖维持性投入、债务利息和已承诺分派，需下修估值；银行保险券商改核资本充足/偿付能力及可汇回资金。；保留法定和扣非差异，炼化价差与上游油价方向可能相反，采用分部及中周期估值。；压力测试：悲观情景价 3.82 相对现价 -17.7%，为倍数/盈利压力假设而非安全下限，需独立检验再融资与信用风险",
       "assumptions": [
@@ -3473,13 +3473,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-hk",
@@ -3516,7 +3516,7 @@
       "market": "hk",
       "code": "00388",
       "name": "香港交易所",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -3638,7 +3638,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -3653,7 +3653,7 @@
       "market": "hk",
       "code": "00390",
       "name": "中国中铁",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -3768,7 +3768,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -3783,7 +3783,7 @@
       "market": "hk",
       "code": "00522",
       "name": "ASMPT（芯片封装设备）",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -3926,7 +3926,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -3941,7 +3941,7 @@
       "market": "hk",
       "code": "00669",
       "name": "创科实业",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -4056,7 +4056,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -4071,7 +4071,7 @@
       "market": "hk",
       "code": "00688",
       "name": "中国海外发展",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -4186,7 +4186,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -4201,7 +4201,7 @@
       "market": "hk",
       "code": "00700",
       "name": "腾讯控股",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -4323,7 +4323,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -4340,7 +4340,7 @@
       "name": "中国电信",
       "sector": "电讯",
       "currency": "HKD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 4.465,
         "date": "2026-12-24",
@@ -4389,7 +4389,7 @@
             ],
             "researchBase": "input.json quotes.forwardEps=0.393703 HKD（2026-10-07 Yahoo 供应商共识，非公司指引；按同一港元报价核对，未另乘财报汇率）×情景系数 1",
             "researchMultiple": "10× PE；电讯行业假设，单一倍数方法",
-            "quoteAsOf": "2026-12-24",
+            "quoteAsOf": "2026-12-25",
             "forecastPeriod": null,
             "targetDate": null
           },
@@ -4440,7 +4440,7 @@
           "inputs": {
             "quoteSymbol": "0728.HK",
             "dividendRate": 0.29,
-            "dividendYield": 6.53,
+            "dividendYield": 6.48,
             "currency": "HKD"
           },
           "values": null,
@@ -4459,7 +4459,7 @@
         }
       ],
       "quality": "原研究质量证据：中（已核读经营事实）；估值确定性低，未认证；证据可追溯：H1股东归属利润195.88亿人民币，同期230.17亿；基本及摊薄EPS0.21元，同期0.25元。；研究优势候选：云网业务和移动宽带变现；商业优势仍须对应持续利润。；待验证护城河：云网业务和移动宽带变现对应的客户、品牌、渠道或成本优势须用服务收入、云利润、资本开支与股息现金覆盖核验；缺市占与回报序列，不认证强护城河。",
-      "pricing": "2026-12-24 快照的前瞻每股收益为 0.39212707 HKD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 3.14 / 3.92 / 4.71 HKD，不计算年化回报。",
+      "pricing": "2026-12-25 快照的前瞻每股收益为 0.39212707 HKD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 3.14 / 3.92 / 4.71 HKD，不计算年化回报。",
       "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 市场共识 0.39212707 HKD；前瞻每股股息 0.29 HKD；验证节点：下一财报/董事会日期：待公司公告；下一份经营更新核对服务收入、云利润、资本开支与股息现金覆盖。；研究期限：研究至2027年底；云网业务和移动宽带变现持续性待下一报告验证，不将H1/Q2增速当2027指引。",
       "risk": "经营证伪（研究假设）：下一份可比报告中，服务收入、云利润、资本开支与股息现金覆盖所涉及的主营利润同比≤0或相关毛利率同比下滑≥2个百分点时，撤回盈利上行假设；一次性项目先桥接。；现金证伪（研究假设）：未来两份报告中，持续经营现金不足覆盖维持性投入、债务利息和已承诺分派，需下修估值；银行保险券商改核资本充足/偿付能力及可汇回资金。；云网增长不能直接替代集团盈利下降，需要可比口径与资本开支回报解释。；压力测试：悲观情景价 3.14 相对现价 -29.7%，为倍数/盈利压力假设而非安全下限，需独立检验再融资与信用风险",
       "assumptions": [
@@ -4479,13 +4479,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-hk",
@@ -4522,7 +4522,7 @@
       "market": "hk",
       "code": "00762",
       "name": "中国联通",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -4630,7 +4630,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -4645,7 +4645,7 @@
       "market": "hk",
       "code": "00780",
       "name": "同程旅行",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -4767,7 +4767,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -4782,7 +4782,7 @@
       "market": "hk",
       "code": "00836",
       "name": "华润电力",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -4897,7 +4897,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -4912,7 +4912,7 @@
       "market": "hk",
       "code": "00857",
       "name": "中国石油股份",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -5062,7 +5062,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -5077,7 +5077,7 @@
       "market": "hk",
       "code": "00868",
       "name": "信义玻璃",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -5192,7 +5192,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -5209,7 +5209,7 @@
       "name": "中升控股",
       "sector": "专业零售",
       "currency": "HKD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 1.46,
         "date": "2026-12-24",
@@ -5318,13 +5318,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-hk",
@@ -5361,7 +5361,7 @@
       "market": "hk",
       "code": "00883",
       "name": "中国海洋石油",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -5483,7 +5483,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -5498,7 +5498,7 @@
       "market": "hk",
       "code": "00914",
       "name": "海螺水泥",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -5620,7 +5620,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -5635,7 +5635,7 @@
       "market": "hk",
       "code": "00939",
       "name": "建设银行",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -5743,7 +5743,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -5758,7 +5758,7 @@
       "market": "hk",
       "code": "00941",
       "name": "中国移动",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -5873,7 +5873,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -5890,7 +5890,7 @@
       "name": "龙湖集团",
       "sector": "地产",
       "currency": "HKD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 3.45,
         "date": "2026-12-24",
@@ -5961,7 +5961,7 @@
           "inputs": {
             "quoteSymbol": "0960.HK",
             "dividendRate": 0.08,
-            "dividendYield": 2.29,
+            "dividendYield": 2.31,
             "currency": "HKD"
           },
           "values": null,
@@ -6000,13 +6000,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-hk",
@@ -6045,7 +6045,7 @@
       "name": "信义光能",
       "sector": "工业工程",
       "currency": "HKD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 1.795,
         "date": "2026-12-24",
@@ -6094,7 +6094,7 @@
             ],
             "researchBase": "input.json quotes.forwardEps=0.17047 HKD（2026-10-07 Yahoo 供应商共识，非公司指引；按同一港元报价核对，未另乘财报汇率）×情景系数 1",
             "researchMultiple": "11× PE；工业工程行业假设，单一倍数方法",
-            "quoteAsOf": "2026-12-24",
+            "quoteAsOf": "2026-12-25",
             "forecastPeriod": null,
             "targetDate": null
           },
@@ -6145,7 +6145,7 @@
           "inputs": {
             "quoteSymbol": "0968.HK",
             "dividendRate": 0.01,
-            "dividendYield": 0.58,
+            "dividendYield": 0.57,
             "currency": "HKD"
           },
           "values": null,
@@ -6164,7 +6164,7 @@
         }
       ],
       "quality": "原研究质量证据：中（已核读经营事实）；估值确定性低，未认证；证据可追溯：H1收入84.301亿人民币，同比下降22.9%；归属3900万元，同比下降94.8%；基本EPS0.43人民币分。；研究优势候选：销量和生产成本效率；商业优势仍须对应持续利润。；待验证护城河：销量和生产成本效率对应的客户、品牌、渠道或成本优势须用玻璃售价、成本、开工率和库存核验；缺市占与回报序列，不认证强护城河。",
-      "pricing": "2026-12-24 快照的前瞻每股收益为 0.15331 HKD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 1.23 / 1.69 / 2.15 HKD，不计算年化回报。",
+      "pricing": "2026-12-25 快照的前瞻每股收益为 0.15331 HKD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 1.23 / 1.69 / 2.15 HKD，不计算年化回报。",
       "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 市场共识 0.15331 HKD；前瞻每股股息 0.01 HKD；验证节点：下一财报/董事会日期：待公司公告；下一份经营更新核对玻璃售价、成本、开工率和库存。；研究期限：研究至2027年底；销量和生产成本效率持续性待下一报告验证，不将H1/Q2增速当2027指引。",
       "risk": "经营证伪（研究假设）：下一份可比报告中，玻璃售价、成本、开工率和库存所涉及的主营利润同比≤0或相关毛利率同比下滑≥2个百分点时，撤回盈利上行假设；一次性项目先桥接。；现金证伪（研究假设）：未来两份报告中，持续经营现金不足覆盖维持性投入、债务利息和已承诺分派，需下修估值；银行保险券商改核资本充足/偿付能力及可汇回资金。；光伏玻璃近盈亏平衡，产量增长若伴随售价下降不能恢复利润；币种及分钱单位需纠正。；压力测试：悲观情景价 1.23 相对现价 -31.5%，为倍数/盈利压力假设而非安全下限，需独立检验再融资与信用风险",
       "assumptions": [
@@ -6184,13 +6184,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-hk",
@@ -6227,7 +6227,7 @@
       "market": "hk",
       "code": "00981",
       "name": "中芯国际",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -6351,7 +6351,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -6366,7 +6366,7 @@
       "market": "hk",
       "code": "00992",
       "name": "联想集团",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -6481,7 +6481,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -6496,7 +6496,7 @@
       "market": "hk",
       "code": "01024",
       "name": "快手-W",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -6618,7 +6618,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -6635,7 +6635,7 @@
       "name": "长江基建集团",
       "sector": "公用事业",
       "currency": "HKD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 71.4,
         "date": "2026-12-24",
@@ -6684,7 +6684,7 @@
             ],
             "researchBase": "input.json quotes.forwardEps=3.30177 HKD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 1",
             "researchMultiple": "10× PE；公用事业行业假设，单一倍数方法",
-            "quoteAsOf": "2026-12-24",
+            "quoteAsOf": "2026-12-25",
             "forecastPeriod": null,
             "targetDate": null
           },
@@ -6735,7 +6735,7 @@
           "inputs": {
             "quoteSymbol": "1038.HK",
             "dividendRate": 2.63,
-            "dividendYield": 3.69,
+            "dividendYield": 3.68,
             "currency": "HKD"
           },
           "values": null,
@@ -6754,7 +6754,7 @@
         }
       ],
       "quality": "原研究质量证据：中（已核读经营事实）；估值确定性低，未认证；证据可追溯：H1净利212.52亿港元，同比389%；EPS8.43港元，公告明确出售UKPN及UK Rails贡献重大。；研究优势候选：受监管资产运营与资产配置；商业优势仍须对应持续利润。；待验证护城河：受监管资产运营与资产配置对应的客户、品牌、渠道或成本优势须用剔除处置的投资利润、净债务和再投资回报核验；缺市占与回报序列，不认证强护城河。",
-      "pricing": "2026-12-24 快照的前瞻每股收益为 3.5118 HKD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 28.09 / 35.12 / 42.14 HKD，不计算年化回报。",
+      "pricing": "2026-12-25 快照的前瞻每股收益为 3.5118 HKD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 28.09 / 35.12 / 42.14 HKD，不计算年化回报。",
       "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 市场共识 3.5118 HKD；前瞻每股股息 2.63 HKD；验证节点：下一财报/董事会日期：待公司公告；下一份经营更新核对剔除处置的投资利润、净债务和再投资回报。；研究期限：研究至2027年底；受监管资产运营与资产配置持续性待下一报告验证，不将H1/Q2增速当2027指引。",
       "risk": "经营证伪（研究假设）：下一份可比报告中，剔除处置的投资利润、净债务和再投资回报所涉及的主营利润同比≤0或相关毛利率同比下滑≥2个百分点时，撤回盈利上行假设；一次性项目先桥接。；现金证伪（研究假设）：未来两份报告中，持续经营现金不足覆盖维持性投入、债务利息和已承诺分派，需下修估值；银行保险券商改核资本充足/偿付能力及可汇回资金。；剔除处置收益重建持续投资利润；净现金339亿港元的未来回报仍属待验证配置。；压力测试：悲观情景价 28.09 相对现价 -60.7%，为倍数/盈利压力假设而非安全下限，需独立检验再融资与信用风险",
       "assumptions": [
@@ -6774,13 +6774,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-hk",
@@ -6817,7 +6817,7 @@
       "market": "hk",
       "code": "01044",
       "name": "恒安国际",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -6932,7 +6932,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -6947,7 +6947,7 @@
       "market": "hk",
       "code": "01088",
       "name": "中国神华",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -7069,7 +7069,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -7086,7 +7086,7 @@
       "name": "石药集团",
       "sector": "药品及生物科技",
       "currency": "HKD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 8.365,
         "date": "2026-12-24",
@@ -7157,7 +7157,7 @@
           "inputs": {
             "quoteSymbol": "1093.HK",
             "dividendRate": 0.36,
-            "dividendYield": 4.38,
+            "dividendYield": 4.32,
             "currency": "HKD"
           },
           "values": null,
@@ -7194,13 +7194,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-hk",
@@ -7237,7 +7237,7 @@
       "market": "hk",
       "code": "01099",
       "name": "国药控股",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -7345,7 +7345,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -7360,7 +7360,7 @@
       "market": "hk",
       "code": "01109",
       "name": "华润置地",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -7475,7 +7475,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -7492,7 +7492,7 @@
       "name": "长实集团",
       "sector": "地产",
       "currency": "HKD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 50.95,
         "date": "2026-12-24",
@@ -7541,7 +7541,7 @@
             ],
             "researchBase": "input.json quotes.forwardEps=3.8204 HKD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 1",
             "researchMultiple": "11× PE；地产行业假设，单一倍数方法",
-            "quoteAsOf": "2026-12-24",
+            "quoteAsOf": "2026-12-25",
             "forecastPeriod": null,
             "targetDate": null
           },
@@ -7592,7 +7592,7 @@
           "inputs": {
             "quoteSymbol": "1113.HK",
             "dividendRate": 1.8,
-            "dividendYield": 3.55,
+            "dividendYield": 3.53,
             "currency": "HKD"
           },
           "values": null,
@@ -7611,7 +7611,7 @@
         }
       ],
       "quality": "原研究质量证据：中（已核读经营事实）；估值确定性低，未认证；证据可追溯：H1基础利润66.40亿港元；联营减值60.23亿、英国合资处置收益97.87亿，归属86.83亿。；研究优势候选：物业、酒店和基础设施现金；商业优势仍须对应持续利润。；待验证护城河：物业、酒店和基础设施现金对应的客户、品牌、渠道或成本优势须用持续租金与酒店利润、处置收益和母公司现金核验；缺市占与回报序列，不认证强护城河。",
-      "pricing": "2026-12-24 快照的前瞻每股收益为 3.8137 HKD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 30.51 / 41.95 / 53.39 HKD，不计算年化回报。",
+      "pricing": "2026-12-25 快照的前瞻每股收益为 3.8137 HKD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 30.51 / 41.95 / 53.39 HKD，不计算年化回报。",
       "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 市场共识 3.8137 HKD；前瞻每股股息 1.8 HKD；验证节点：下一财报/董事会日期：待公司公告；下一份经营更新核对持续租金与酒店利润、处置收益和母公司现金。；研究期限：研究至2027年底；物业、酒店和基础设施现金持续性待下一报告验证，不将H1/Q2增速当2027指引。",
       "risk": "经营证伪（研究假设）：下一份可比报告中，持续租金与酒店利润、处置收益和母公司现金所涉及的主营利润同比≤0或相关毛利率同比下滑≥2个百分点时，撤回盈利上行假设；一次性项目先桥接。；现金证伪（研究假设）：未来两份报告中，持续经营现金不足覆盖维持性投入、债务利息和已承诺分派，需下修估值；银行保险券商改核资本充足/偿付能力及可汇回资金。；明确桥接减值、重估及处置，37.8%的法定增长不能当经常性增速。；压力测试：悲观情景价 30.51 相对现价 -40.1%，为倍数/盈利压力假设而非安全下限，需独立检验再融资与信用风险",
       "assumptions": [
@@ -7631,13 +7631,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-hk",
@@ -7676,7 +7676,7 @@
       "name": "兖矿能源",
       "sector": "煤炭",
       "currency": "HKD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 11.91,
         "date": "2026-12-24",
@@ -7708,12 +7708,12 @@
         {
           "name": "PE",
           "applicable": true,
-          "reason": "盈利为正（TTM 1.39 HKD，前瞻 1.8353233 HKD），PE 适用；直接按披露前瞻 EPS × 研究情景倍数 (8×/11×/14×) 重算，无隐藏系数",
+          "reason": "盈利为正（TTM 1.4 HKD，前瞻 1.8353233 HKD），PE 适用；直接按披露前瞻 EPS × 研究情景倍数 (8×/11×/14×) 重算，无隐藏系数",
           "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
           "inputs": {
             "quoteSymbol": "1171.HK",
             "rawEpsForward": 1.8353233,
-            "epsTrailingTwelveMonths": 1.39,
+            "epsTrailingTwelveMonths": 1.4,
             "epsForward": 1.8353233,
             "quoteCurrency": "HKD",
             "financialCurrency": "CNY",
@@ -7725,7 +7725,7 @@
             ],
             "researchBase": "input.json quotes.forwardEps=1.42361 HKD（2026-10-07 Yahoo 供应商共识，非公司指引；按同一港元报价核对，未另乘财报汇率）×情景系数 1",
             "researchMultiple": "11× PE；煤炭行业假设，单一倍数方法",
-            "quoteAsOf": "2026-12-24",
+            "quoteAsOf": "2026-12-25",
             "forecastPeriod": null,
             "targetDate": null
           },
@@ -7776,7 +7776,7 @@
           "inputs": {
             "quoteSymbol": "1171.HK",
             "dividendRate": 0.6,
-            "dividendYield": 4.99,
+            "dividendYield": 5.04,
             "currency": "HKD"
           },
           "values": null,
@@ -7795,14 +7795,14 @@
         }
       ],
       "quality": "原研究质量证据：中（已核读经营事实）；估值确定性低，未认证；证据可追溯：H1归属78.74971亿人民币，同比57.20%；经营现金121.19389亿，同比下降4.11%；注销限制股628524股。；研究优势候选：产量增长和海外矿成本；商业优势仍须对应持续利润。；待验证护城河：产量增长和海外矿成本对应的客户、品牌、渠道或成本优势须用煤价、销量、单位成本和净负债核验；缺市占与回报序列，不认证强护城河。",
-      "pricing": "2026-12-24 快照的前瞻每股收益为 1.8353233 HKD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 14.68 / 20.19 / 25.69 HKD，不计算年化回报。",
+      "pricing": "2026-12-25 快照的前瞻每股收益为 1.8353233 HKD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 14.68 / 20.19 / 25.69 HKD，不计算年化回报。",
       "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 市场共识 1.8353233 HKD；前瞻每股股息 0.6 HKD；验证节点：下一财报/董事会日期：待公司公告；下一份经营更新核对煤价、销量、单位成本和净负债。；研究期限：研究至2027年底；产量增长和海外矿成本持续性待下一报告验证，不将H1/Q2增速当2027指引。",
       "risk": "经营证伪（研究假设）：下一份可比报告中，煤价、销量、单位成本和净负债所涉及的主营利润同比≤0或相关毛利率同比下滑≥2个百分点时，撤回盈利上行假设；一次性项目先桥接。；现金证伪（研究假设）：未来两份报告中，持续经营现金不足覆盖维持性投入、债务利息和已承诺分派，需下修估值；银行保险券商改核资本充足/偿付能力及可汇回资金。；利润与现金方向相反须解释营运资金；已读限制股注销不等于全部股份变动闭合。；压力测试：悲观情景价 14.68 相对现价 +23.3%，为倍数/盈利压力假设而非安全下限，需独立检验再融资与信用风险",
       "assumptions": [
         "主锚采用 PE 方法，三档数值 [14.68, 20.19, 25.69] HKD",
         "因前瞻财务预测与情景倍数兑现时点未做独立现金流期限认证，标记为 undated 条件敏感性，不贴今日内在价值或低估标签",
         "价格基准：11.91 HKD（2026-12-24，snap-quote，非交易所认证收盘）",
-        "财务分母：来自 Yahoo 批量报价原始字段（TTM EPS=1.39，Forward EPS=1.8353233，BVPS=9.25769），按供应商报价证券字段用于 HKD 敏感性，非价格÷PE倒推；本轮未逐项独立核实财报币种与ADR/ADS换算，不能仅凭quote.currency认定转换已核实"
+        "财务分母：来自 Yahoo 批量报价原始字段（TTM EPS=1.4，Forward EPS=1.8353233，BVPS=9.25769），按供应商报价证券字段用于 HKD 敏感性，非价格÷PE倒推；本轮未逐项独立核实财报币种与ADR/ADS换算，不能仅凭quote.currency认定转换已核实"
       ],
       "missing": [
         "核对同一证券的预测期、每股盈利口径及倍数适用日。",
@@ -7816,13 +7816,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-hk",
@@ -7861,7 +7861,7 @@
       "name": "中国生物制药",
       "sector": "药品及生物科技",
       "currency": "HKD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 6.295,
         "date": "2026-12-24",
@@ -7875,8 +7875,8 @@
       "status": "conditional",
       "value": {
         "low": 3.9,
-        "base": 5.2,
-        "high": 6.49,
+        "base": 5.21,
+        "high": 6.51,
         "kind": "undated",
         "date": null,
         "primaryMethod": "PE"
@@ -7893,13 +7893,13 @@
         {
           "name": "PE",
           "applicable": true,
-          "reason": "盈利为正（TTM 0.15 HKD，前瞻 0.3247183 HKD），PE 适用；直接按披露前瞻 EPS × 研究情景倍数 (12×/16×/20×) 重算，无隐藏系数",
+          "reason": "盈利为正（TTM 0.15 HKD，前瞻 0.32534102 HKD），PE 适用；直接按披露前瞻 EPS × 研究情景倍数 (12×/16×/20×) 重算，无隐藏系数",
           "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
           "inputs": {
             "quoteSymbol": "1177.HK",
-            "rawEpsForward": 0.3247183,
+            "rawEpsForward": 0.32534102,
             "epsTrailingTwelveMonths": 0.15,
-            "epsForward": 0.3247183,
+            "epsForward": 0.32534102,
             "quoteCurrency": "HKD",
             "financialCurrency": "CNY",
             "priceUsed": 6.295,
@@ -7910,14 +7910,14 @@
             ],
             "researchBase": "input.json quotes.forwardEps=0.314922 HKD（2026-10-07 Yahoo 供应商共识，非公司指引；按同一港元报价核对，未另乘财报汇率）×情景系数 1",
             "researchMultiple": "16× PE；药品及生物科技行业假设，单一倍数方法",
-            "quoteAsOf": "2026-12-24",
+            "quoteAsOf": "2026-12-25",
             "forecastPeriod": null,
             "targetDate": null
           },
           "values": [
             3.9,
-            5.2,
-            6.49
+            5.21,
+            6.51
           ],
           "sourceIds": [
             "yahoo-batch",
@@ -7931,7 +7931,7 @@
           "formula": "PE ÷ 增长率百分数；目标价=EPS × 目标 PEG × 增长百分数",
           "inputs": {
             "growthPercent": -33,
-            "yahooForwardPE": 19.386034
+            "yahooForwardPE": 19.348928
           },
           "values": null,
           "sourceIds": [
@@ -7961,7 +7961,7 @@
           "inputs": {
             "quoteSymbol": "1177.HK",
             "dividendRate": 0.14,
-            "dividendYield": 2.21,
+            "dividendYield": 2.23,
             "currency": "HKD"
           },
           "values": null,
@@ -7980,14 +7980,14 @@
         }
       ],
       "quality": "原研究质量证据：中（已核读经营事实）；估值确定性低，未认证；证据可追溯：H1收入194.4亿人民币；报告归属34.3亿、基础33.4亿；剔除科兴股息后的基础同期17.4亿。；研究优势候选：创新药销售及产品结构；商业优势仍须对应持续利润。；待验证护城河：创新药销售及产品结构对应的客户、品牌、渠道或成本优势须用创新药产品销售、研发现金及归一化利润核验；缺市占与回报序列，不认证强护城河。",
-      "pricing": "2026-12-24 快照的前瞻每股收益为 0.3247183 HKD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 3.9 / 5.2 / 6.49 HKD，不计算年化回报。",
-      "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 市场共识 0.3247183 HKD；前瞻每股股息 0.14 HKD；验证节点：下一财报/董事会日期：待公司公告；下一份经营更新核对创新药产品销售、研发现金及归一化利润。；研究期限：研究至2027年底；创新药销售及产品结构持续性待下一报告验证，不将H1/Q2增速当2027指引。",
+      "pricing": "2026-12-25 快照的前瞻每股收益为 0.32534102 HKD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 3.9 / 5.21 / 6.51 HKD，不计算年化回报。",
+      "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 市场共识 0.32534102 HKD；前瞻每股股息 0.14 HKD；验证节点：下一财报/董事会日期：待公司公告；下一份经营更新核对创新药产品销售、研发现金及归一化利润。；研究期限：研究至2027年底；创新药销售及产品结构持续性待下一报告验证，不将H1/Q2增速当2027指引。",
       "risk": "经营证伪（研究假设）：下一份可比报告中，创新药产品销售、研发现金及归一化利润所涉及的主营利润同比≤0或相关毛利率同比下滑≥2个百分点时，撤回盈利上行假设；一次性项目先桥接。；现金证伪（研究假设）：未来两份报告中，持续经营现金不足覆盖维持性投入、债务利息和已承诺分派，需下修估值；银行保险券商改核资本充足/偿付能力及可汇回资金。；92.3%增长采用剔除同期科兴股息基数，与基础净利增长8.1%并列，不能混用。；压力测试：悲观情景价 3.9 相对现价 -38.0%，为倍数/盈利压力假设而非安全下限，需独立检验再融资与信用风险",
       "assumptions": [
-        "主锚采用 PE 方法，三档数值 [3.9, 5.2, 6.49] HKD",
+        "主锚采用 PE 方法，三档数值 [3.9, 5.21, 6.51] HKD",
         "因前瞻财务预测与情景倍数兑现时点未做独立现金流期限认证，标记为 undated 条件敏感性，不贴今日内在价值或低估标签",
         "价格基准：6.295 HKD（2026-12-24，snap-quote，非交易所认证收盘）",
-        "财务分母：来自 Yahoo 批量报价原始字段（TTM EPS=0.15，Forward EPS=0.3247183，BVPS=2.1443439），按供应商报价证券字段用于 HKD 敏感性，非价格÷PE倒推；本轮未逐项独立核实财报币种与ADR/ADS换算，不能仅凭quote.currency认定转换已核实"
+        "财务分母：来自 Yahoo 批量报价原始字段（TTM EPS=0.15，Forward EPS=0.32534102，BVPS=2.1443439），按供应商报价证券字段用于 HKD 敏感性，非价格÷PE倒推；本轮未逐项独立核实财报币种与ADR/ADS换算，不能仅凭quote.currency认定转换已核实"
       ],
       "missing": [
         "核对同一证券的预测期、每股盈利口径及倍数适用日。",
@@ -8000,13 +8000,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-hk",
@@ -8043,7 +8043,7 @@
       "market": "hk",
       "code": "01186",
       "name": "中国铁建",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -8158,7 +8158,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -8175,7 +8175,7 @@
       "name": "华润万象生活",
       "sector": "地产",
       "currency": "HKD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 39.44,
         "date": "2026-12-24",
@@ -8207,12 +8207,12 @@
         {
           "name": "PE",
           "applicable": true,
-          "reason": "盈利为正（TTM 2.05 HKD，前瞻 2.4346235 HKD），PE 适用；直接按披露前瞻 EPS × 研究情景倍数 (8×/11×/14×) 重算，无隐藏系数",
+          "reason": "盈利为正（TTM 2.04 HKD，前瞻 2.4346235 HKD），PE 适用；直接按披露前瞻 EPS × 研究情景倍数 (8×/11×/14×) 重算，无隐藏系数",
           "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
           "inputs": {
             "quoteSymbol": "1209.HK",
             "rawEpsForward": 2.4346235,
-            "epsTrailingTwelveMonths": 2.05,
+            "epsTrailingTwelveMonths": 2.04,
             "epsForward": 2.4346235,
             "quoteCurrency": "HKD",
             "financialCurrency": "CNY",
@@ -8224,7 +8224,7 @@
             ],
             "researchBase": "input.json quotes.forwardEps=2.4765 HKD（2026-10-07 Yahoo 供应商共识，非公司指引；按同一港元报价核对，未另乘财报汇率）×情景系数 1",
             "researchMultiple": "11× PE；地产行业假设，单一倍数方法",
-            "quoteAsOf": "2026-12-24",
+            "quoteAsOf": "2026-12-25",
             "forecastPeriod": null,
             "targetDate": null
           },
@@ -8275,7 +8275,7 @@
           "inputs": {
             "quoteSymbol": "1209.HK",
             "dividendRate": 1.26,
-            "dividendYield": 3.2,
+            "dividendYield": 3.19,
             "currency": "HKD"
           },
           "values": null,
@@ -8294,14 +8294,14 @@
         }
       ],
       "quality": "原研究质量证据：中（已核读经营事实）；估值确定性低，未认证；证据可追溯：H1收入92.16785亿人民币、毛利35.06632亿；基本及摊薄EPS98.1人民币分。；研究优势候选：商场运营与物业管理现金；商业优势仍须对应持续利润。；待验证护城河：商场运营与物业管理现金对应的客户、品牌、渠道或成本优势须用商业同店利润、应收及第三方项目现金核验；缺市占与回报序列，不认证强护城河。",
-      "pricing": "2026-12-24 快照的前瞻每股收益为 2.4346235 HKD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 19.48 / 26.78 / 34.08 HKD，不计算年化回报。",
+      "pricing": "2026-12-25 快照的前瞻每股收益为 2.4346235 HKD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 19.48 / 26.78 / 34.08 HKD，不计算年化回报。",
       "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 市场共识 2.4346235 HKD；前瞻每股股息 1.26 HKD；验证节点：下一财报/董事会日期：待公司公告；下一份经营更新核对商业同店利润、应收及第三方项目现金。；研究期限：研究至2027年底；商场运营与物业管理现金持续性待下一报告验证，不将H1/Q2增速当2027指引。",
       "risk": "经营证伪（研究假设）：下一份可比报告中，商业同店利润、应收及第三方项目现金所涉及的主营利润同比≤0或相关毛利率同比下滑≥2个百分点时，撤回盈利上行假设；一次性项目先桥接。；现金证伪（研究假设）：未来两份报告中，持续经营现金不足覆盖维持性投入、债务利息和已承诺分派，需下修估值；银行保险券商改核资本充足/偿付能力及可汇回资金。；补齐旧页缺失经营数据；轻资产性质需应收和商业外拓现金验证。；压力测试：悲观情景价 19.48 相对现价 -50.6%，为倍数/盈利压力假设而非安全下限，需独立检验再融资与信用风险",
       "assumptions": [
         "主锚采用 PE 方法，三档数值 [19.48, 26.78, 34.08] HKD",
         "因前瞻财务预测与情景倍数兑现时点未做独立现金流期限认证，标记为 undated 条件敏感性，不贴今日内在价值或低估标签",
         "价格基准：39.44 HKD（2026-12-24，snap-quote，非交易所认证收盘）",
-        "财务分母：来自 Yahoo 批量报价原始字段（TTM EPS=2.05，Forward EPS=2.4346235，BVPS=8.113257），按供应商报价证券字段用于 HKD 敏感性，非价格÷PE倒推；本轮未逐项独立核实财报币种与ADR/ADS换算，不能仅凭quote.currency认定转换已核实"
+        "财务分母：来自 Yahoo 批量报价原始字段（TTM EPS=2.04，Forward EPS=2.4346235，BVPS=8.113257），按供应商报价证券字段用于 HKD 敏感性，非价格÷PE倒推；本轮未逐项独立核实财报币种与ADR/ADS换算，不能仅凭quote.currency认定转换已核实"
       ],
       "missing": [
         "核对同一证券的预测期、每股盈利口径及倍数适用日。",
@@ -8315,13 +8315,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-hk",
@@ -8358,7 +8358,7 @@
       "market": "hk",
       "code": "01211",
       "name": "比亚迪股份",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -8473,7 +8473,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -8488,7 +8488,7 @@
       "market": "hk",
       "code": "01288",
       "name": "农业银行",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -8603,7 +8603,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -8618,7 +8618,7 @@
       "market": "hk",
       "code": "01299",
       "name": "友邦保险",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -8740,7 +8740,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -8755,7 +8755,7 @@
       "market": "hk",
       "code": "01336",
       "name": "新华保险",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -8863,7 +8863,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -8878,7 +8878,7 @@
       "market": "hk",
       "code": "01347",
       "name": "华虹宏力",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -9014,7 +9014,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -9029,7 +9029,7 @@
       "market": "hk",
       "code": "01378",
       "name": "中国宏桥",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -9151,7 +9151,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -9166,7 +9166,7 @@
       "market": "hk",
       "code": "01385",
       "name": "上海复旦",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -9281,7 +9281,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -9296,7 +9296,7 @@
       "market": "hk",
       "code": "01398",
       "name": "工商银行",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -9411,7 +9411,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -9426,7 +9426,7 @@
       "market": "hk",
       "code": "01658",
       "name": "邮储银行",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -9534,7 +9534,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -9549,7 +9549,7 @@
       "market": "hk",
       "code": "01772",
       "name": "赣锋锂业",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -9671,7 +9671,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -9688,7 +9688,7 @@
       "name": "东方甄选",
       "sector": "媒体及娱乐",
       "currency": "HKD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 26.84,
         "date": "2026-12-24",
@@ -9720,12 +9720,12 @@
         {
           "name": "PE",
           "applicable": true,
-          "reason": "盈利为正（TTM 0.58 HKD，前瞻 1.2101737 HKD），PE 适用；直接按披露前瞻 EPS × 研究情景倍数 (8×/11×/14×) 重算，无隐藏系数",
+          "reason": "盈利为正（TTM 0.57 HKD，前瞻 1.2101737 HKD），PE 适用；直接按披露前瞻 EPS × 研究情景倍数 (8×/11×/14×) 重算，无隐藏系数",
           "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
           "inputs": {
             "quoteSymbol": "1797.HK",
             "rawEpsForward": 1.2101737,
-            "epsTrailingTwelveMonths": 0.58,
+            "epsTrailingTwelveMonths": 0.57,
             "epsForward": 1.2101737,
             "quoteCurrency": "HKD",
             "financialCurrency": "CNY",
@@ -9737,7 +9737,7 @@
             ],
             "researchBase": "input.json quotes.forwardEps=1.07976 HKD（2026-10-07 Yahoo 供应商共识，非公司指引；按同一港元报价核对，未另乘财报汇率）×情景系数 1",
             "researchMultiple": "11× PE；媒体及娱乐行业假设，单一倍数方法",
-            "quoteAsOf": "2026-12-24",
+            "quoteAsOf": "2026-12-25",
             "forecastPeriod": null,
             "targetDate": null
           },
@@ -9791,14 +9791,14 @@
         }
       ],
       "quality": "原研究质量证据：中（已核读经营事实）；估值确定性低，未认证；证据可追溯：截至2026-05的全年收入57.01007亿人民币；期内利润5.43870亿，摊薄EPS0.51元。；研究优势候选：自营产品和直播流量变现；商业优势仍须对应持续利润。；待验证护城河：自营产品和直播流量变现对应的客户、品牌、渠道或成本优势须用自营收入、核心利润、获客及退货率核验；缺市占与回报序列，不认证强护城河。",
-      "pricing": "2026-12-24 快照的前瞻每股收益为 1.2101737 HKD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 9.68 / 13.31 / 16.94 HKD，不计算年化回报。",
+      "pricing": "2026-12-25 快照的前瞻每股收益为 1.2101737 HKD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 9.68 / 13.31 / 16.94 HKD，不计算年化回报。",
       "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 市场共识 1.2101737 HKD；验证节点：下一财报/董事会日期：待公司公告；下一份经营更新核对自营收入、核心利润、获客及退货率。；研究期限：研究至2027年底；自营产品和直播流量变现持续性待下一报告验证，不将H1/Q2增速当2027指引。",
       "risk": "经营证伪（研究假设）：下一份可比报告中，自营收入、核心利润、获客及退货率所涉及的主营利润同比≤0或相关毛利率同比下滑≥2个百分点时，撤回盈利上行假设；一次性项目先桥接。；现金证伪（研究假设）：未来两份报告中，持续经营现金不足覆盖维持性投入、债务利息和已承诺分派，需下修估值；银行保险券商改核资本充足/偿付能力及可汇回资金。；纠正五月财年；极低基数导致数千百分比增长不宜外推。；压力测试：悲观情景价 9.68 相对现价 -63.9%，为倍数/盈利压力假设而非安全下限，需独立检验再融资与信用风险",
       "assumptions": [
         "主锚采用 PE 方法，三档数值 [9.68, 13.31, 16.94] HKD",
         "因前瞻财务预测与情景倍数兑现时点未做独立现金流期限认证，标记为 undated 条件敏感性，不贴今日内在价值或低估标签",
         "价格基准：26.84 HKD（2026-12-24，snap-quote，非交易所认证收盘）",
-        "财务分母：来自 Yahoo 批量报价原始字段（TTM EPS=0.58，Forward EPS=1.2101737，BVPS=6.2250595），按供应商报价证券字段用于 HKD 敏感性，非价格÷PE倒推；本轮未逐项独立核实财报币种与ADR/ADS换算，不能仅凭quote.currency认定转换已核实"
+        "财务分母：来自 Yahoo 批量报价原始字段（TTM EPS=0.57，Forward EPS=1.2101737，BVPS=6.2250595），按供应商报价证券字段用于 HKD 敏感性，非价格÷PE倒推；本轮未逐项独立核实财报币种与ADR/ADS换算，不能仅凭quote.currency认定转换已核实"
       ],
       "missing": [
         "核对同一证券的预测期、每股盈利口径及倍数适用日。",
@@ -9811,13 +9811,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-hk",
@@ -9854,7 +9854,7 @@
       "market": "hk",
       "code": "01800",
       "name": "中国交通建设",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -9969,7 +9969,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -9986,7 +9986,7 @@
       "name": "信达生物",
       "sector": "药品及生物科技",
       "currency": "HKD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 85.35,
         "date": "2026-12-24",
@@ -10021,7 +10021,7 @@
             ],
             "researchBase": "input.json quotes.forwardEps=2.52629 HKD（2026-10-07 Yahoo 供应商共识，非公司指引；按同一港元报价核对，未另乘财报汇率）×情景系数 1",
             "researchMultiple": "16× PE；药品及生物科技行业假设，单一倍数方法",
-            "quoteAsOf": "2026-12-24",
+            "quoteAsOf": "2026-12-25",
             "forecastPeriod": null,
             "targetDate": null,
             "archivedValues": [
@@ -10094,13 +10094,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-hk",
@@ -10143,7 +10143,7 @@
       "market": "hk",
       "code": "01810",
       "name": "小米集团-W",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -10272,7 +10272,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -10289,7 +10289,7 @@
       "name": "百威亚太",
       "sector": "食物饮品",
       "currency": "HKD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 6.19,
         "date": "2026-12-24",
@@ -10321,12 +10321,12 @@
         {
           "name": "PE",
           "applicable": true,
-          "reason": "盈利为正（TTM 0.33 HKD，前瞻 0.34996587 HKD），PE 适用；直接按披露前瞻 EPS × 研究情景倍数 (10×/13×/16×) 重算，无隐藏系数",
+          "reason": "盈利为正（TTM 0.32 HKD，前瞻 0.34996587 HKD），PE 适用；直接按披露前瞻 EPS × 研究情景倍数 (10×/13×/16×) 重算，无隐藏系数",
           "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
           "inputs": {
             "quoteSymbol": "1876.HK",
             "rawEpsForward": 0.34996587,
-            "epsTrailingTwelveMonths": 0.33,
+            "epsTrailingTwelveMonths": 0.32,
             "epsForward": 0.34996587,
             "quoteCurrency": "HKD",
             "financialCurrency": "USD",
@@ -10338,7 +10338,7 @@
             ],
             "researchBase": "input.json quotes.forwardEps=0.373922 HKD（2026-10-07 Yahoo 供应商共识，非公司指引；按同一港元报价核对，未另乘财报汇率）×情景系数 1",
             "researchMultiple": "13× PE；食物饮品行业假设，单一倍数方法",
-            "quoteAsOf": "2026-12-24",
+            "quoteAsOf": "2026-12-25",
             "forecastPeriod": null,
             "targetDate": null
           },
@@ -10389,7 +10389,7 @@
           "inputs": {
             "quoteSymbol": "1876.HK",
             "dividendRate": 0.44,
-            "dividendYield": 7.2,
+            "dividendYield": 7.15,
             "currency": "HKD"
           },
           "values": null,
@@ -10408,14 +10408,14 @@
         }
       ],
       "quality": "原研究质量证据：中（已核读经营事实）；估值确定性低，未认证；证据可追溯：H1收入31.71亿美元，报告增长1.1%，有机下降1.4%；销量下降2.2%，正常化EBITDA率29.2%。；研究优势候选：高端渠道和区域销量；商业优势仍须对应持续利润。；待验证护城河：高端渠道和区域销量对应的客户、品牌、渠道或成本优势须用中国及韩国销量、吨价、EBITDA和现金核验；缺市占与回报序列，不认证强护城河。",
-      "pricing": "2026-12-24 快照的前瞻每股收益为 0.34996587 HKD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 3.5 / 4.55 / 5.6 HKD，不计算年化回报。",
+      "pricing": "2026-12-25 快照的前瞻每股收益为 0.34996587 HKD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 3.5 / 4.55 / 5.6 HKD，不计算年化回报。",
       "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 市场共识 0.34996587 HKD；前瞻每股股息 0.44 HKD；验证节点：下一财报/董事会日期：待公司公告；下一份经营更新核对中国及韩国销量、吨价、EBITDA和现金。；研究期限：研究至2027年底；高端渠道和区域销量持续性待下一报告验证，不将H1/Q2增速当2027指引。",
       "risk": "经营证伪（研究假设）：下一份可比报告中，中国及韩国销量、吨价、EBITDA和现金所涉及的主营利润同比≤0或相关毛利率同比下滑≥2个百分点时，撤回盈利上行假设；一次性项目先桥接。；现金证伪（研究假设）：未来两份报告中，持续经营现金不足覆盖维持性投入、债务利息和已承诺分派，需下修估值；银行保险券商改核资本充足/偿付能力及可汇回资金。；报告和有机增速方向不同必须并列；区域组合和费用比简单高端化叙事重要。；压力测试：悲观情景价 3.5 相对现价 -43.5%，为倍数/盈利压力假设而非安全下限，需独立检验再融资与信用风险",
       "assumptions": [
         "主锚采用 PE 方法，三档数值 [3.5, 4.55, 5.6] HKD",
         "因前瞻财务预测与情景倍数兑现时点未做独立现金流期限认证，标记为 undated 条件敏感性，不贴今日内在价值或低估标签",
         "价格基准：6.19 HKD（2026-12-24，snap-quote，非交易所认证收盘）",
-        "财务分母：来自 Yahoo 批量报价原始字段（TTM EPS=0.33，Forward EPS=0.34996587，BVPS=5.853689），按供应商报价证券字段用于 HKD 敏感性，非价格÷PE倒推；本轮未逐项独立核实财报币种与ADR/ADS换算，不能仅凭quote.currency认定转换已核实"
+        "财务分母：来自 Yahoo 批量报价原始字段（TTM EPS=0.32，Forward EPS=0.34996587，BVPS=5.853689），按供应商报价证券字段用于 HKD 敏感性，非价格÷PE倒推；本轮未逐项独立核实财报币种与ADR/ADS换算，不能仅凭quote.currency认定转换已核实"
       ],
       "missing": [
         "核对同一证券的预测期、每股盈利口径及倍数适用日。",
@@ -10428,13 +10428,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-hk",
@@ -10471,7 +10471,7 @@
       "market": "hk",
       "code": "01898",
       "name": "中煤能源",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -10579,7 +10579,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -10596,7 +10596,7 @@
       "name": "中远海控",
       "sector": "工用运输",
       "currency": "HKD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 18.28,
         "date": "2026-12-24",
@@ -10645,7 +10645,7 @@
             ],
             "researchBase": "input.json quotes.forwardEps=1.47303 HKD（2026-10-07 Yahoo 供应商共识，非公司指引；按同一港元报价核对，未另乘财报汇率）×情景系数 1",
             "researchMultiple": "11× PE；工用运输行业假设，单一倍数方法",
-            "quoteAsOf": "2026-12-24",
+            "quoteAsOf": "2026-12-25",
             "forecastPeriod": null,
             "targetDate": null
           },
@@ -10696,7 +10696,7 @@
           "inputs": {
             "quoteSymbol": "1919.HK",
             "dividendRate": 0.99,
-            "dividendYield": 5.44,
+            "dividendYield": 5.45,
             "currency": "HKD"
           },
           "values": null,
@@ -10715,7 +10715,7 @@
         }
       ],
       "quality": "原研究质量证据：中（已核读经营事实）；估值确定性低，未认证；证据可追溯：H1收入1119.21748亿人民币、归属133.92738亿，同期175.27589亿；基本EPS0.88元。；研究优势候选：箱量、运价与码头收益；商业优势仍须对应持续利润。；待验证护城河：箱量、运价与码头收益对应的客户、品牌、渠道或成本优势须用单箱收入、成本、新船交付和现金分红核验；缺市占与回报序列，不认证强护城河。",
-      "pricing": "2026-12-24 快照的前瞻每股收益为 1.808146 HKD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 14.47 / 19.89 / 25.31 HKD，不计算年化回报。",
+      "pricing": "2026-12-25 快照的前瞻每股收益为 1.808146 HKD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 14.47 / 19.89 / 25.31 HKD，不计算年化回报。",
       "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 市场共识 1.808146 HKD；前瞻每股股息 0.99 HKD；验证节点：下一财报/董事会日期：待公司公告；下一份经营更新核对单箱收入、成本、新船交付和现金分红。；研究期限：研究至2027年底；箱量、运价与码头收益持续性待下一报告验证，不将H1/Q2增速当2027指引。",
       "risk": "经营证伪（研究假设）：下一份可比报告中，单箱收入、成本、新船交付和现金分红所涉及的主营利润同比≤0或相关毛利率同比下滑≥2个百分点时，撤回盈利上行假设；一次性项目先桥接。；现金证伪（研究假设）：未来两份报告中，持续经营现金不足覆盖维持性投入、债务利息和已承诺分派，需下修估值；银行保险券商改核资本充足/偿付能力及可汇回资金。；收入略增但净利下滑，运价正常化和新船供给决定2027下行。；压力测试：悲观情景价 14.47 相对现价 -20.8%，为倍数/盈利压力假设而非安全下限，需独立检验再融资与信用风险",
       "assumptions": [
@@ -10736,13 +10736,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-hk",
@@ -10779,7 +10779,7 @@
       "market": "hk",
       "code": "01928",
       "name": "金沙中国有限公司",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -10894,7 +10894,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -10909,7 +10909,7 @@
       "market": "hk",
       "code": "01929",
       "name": "周大福",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -11031,7 +11031,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -11048,7 +11048,7 @@
       "name": "北京汽车",
       "sector": "汽车",
       "currency": "HKD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 0.445,
         "date": "2026-12-24",
@@ -11066,12 +11066,12 @@
         {
           "name": "PE",
           "applicable": false,
-          "reason": "TTM EPS 为负（-0.24 HKD），持续盈利 PE 不适用；不以前瞻 EPS 替代正常化盈利",
+          "reason": "TTM EPS 为负（-0.25 HKD），持续盈利 PE 不适用；不以前瞻 EPS 替代正常化盈利",
           "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
           "inputs": {
             "quoteSymbol": "1958.HK",
             "rawEpsForward": -0.4964538,
-            "epsTrailingTwelveMonths": -0.24,
+            "epsTrailingTwelveMonths": -0.25,
             "epsForward": -0.4964538,
             "quoteCurrency": "HKD",
             "financialCurrency": "CNY",
@@ -11122,15 +11122,15 @@
         }
       ],
       "quality": "原研究质量证据：低（持续盈利/现金和估值尚未闭合）；证据可追溯：H1收入577.25704亿人民币、归属亏损15.93893亿；基本及摊薄EPS亏损0.20元。；研究优势候选：豪华合资利润和自主转型；商业优势仍须对应持续利润。；待验证护城河：豪华合资利润和自主转型对应的客户、品牌、渠道或成本优势须用合资利润、收到股息、自主亏损与现金核验；缺市占与回报序列，不认证强护城河。",
-      "pricing": "现价 0.445 HKD（2026-12-24）；主锚未计值（insufficient）：PE：TTM EPS 为负（-0.24 HKD），持续盈利 PE 不适用；不以前瞻 EPS 替代正常化盈利；PEG：TTM EPS 为负或缺失，PEG 无意义；PB：供应商无账面每股净资产字段，PB 不适用",
+      "pricing": "现价 0.445 HKD（2026-12-24）；主锚未计值（insufficient）：PE：TTM EPS 为负（-0.25 HKD），持续盈利 PE 不适用；不以前瞻 EPS 替代正常化盈利；PEG：TTM EPS 为负或缺失，PEG 无意义；PB：供应商无账面每股净资产字段，PB 不适用",
       "expectations": "前瞻 EPS 市场共识 -0.4964538 HKD；验证节点：下一财报/董事会日期：待公司公告；下一份经营更新核对合资利润、收到股息、自主亏损与现金。；研究期限：研究至2027年底；豪华合资利润和自主转型持续性待下一报告验证，不将H1/Q2增速当2027指引。",
       "risk": "经营证伪（研究假设）：下一份可比报告中，合资利润、收到股息、自主亏损与现金所涉及的主营利润同比≤0或相关毛利率同比下滑≥2个百分点时，撤回盈利上行假设；一次性项目先桥接。；现金证伪（研究假设）：未来两份报告中，持续经营现金不足覆盖维持性投入、债务利息和已承诺分派，需下修估值；银行保险券商改核资本充足/偿付能力及可汇回资金。；已以正式中期报表替换补充公告；权益法合资利润与收到股息不同，持续亏损待改善。",
       "assumptions": [
         "价格基准：0.445 HKD（2026-12-24，snap-quote，非交易所认证收盘）",
-        "财务分母：来自 Yahoo 批量报价原始字段（TTM EPS=-0.24，Forward EPS=-0.4964538，BVPS=7.7372627），按供应商报价证券字段用于 HKD 敏感性，非价格÷PE倒推；本轮未逐项独立核实财报币种与ADR/ADS换算，不能仅凭quote.currency认定转换已核实"
+        "财务分母：来自 Yahoo 批量报价原始字段（TTM EPS=-0.25，Forward EPS=-0.4964538，BVPS=7.7372627），按供应商报价证券字段用于 HKD 敏感性，非价格÷PE倒推；本轮未逐项独立核实财报币种与ADR/ADS换算，不能仅凭quote.currency认定转换已核实"
       ],
       "missing": [
-        "盈利未闭合：TTM EPS (-0.24) 或前瞻 EPS (-0.4964538) 为负或缺失，无法建立持续盈利主锚估值",
+        "盈利未闭合：TTM EPS (-0.25) 或前瞻 EPS (-0.4964538) 为负或缺失，无法建立持续盈利主锚估值",
         "底稿审查缺项：缺少正TTM盈利与正向前瞻EPS，无法建立可核验PE估值",
         "一手财报原件与交易所公告未在本批次逐家重读（使用冻结行情与原研究底稿）",
         "DCF 股权自由现金流模型参数与资本开支预测未纳入本批次自动计值",
@@ -11141,13 +11141,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-hk",
@@ -11186,7 +11186,7 @@
       "name": "九龙仓置业",
       "sector": "地产",
       "currency": "HKD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 33.1,
         "date": "2026-12-24",
@@ -11204,12 +11204,12 @@
         {
           "name": "PE",
           "applicable": false,
-          "reason": "TTM EPS 为负（-0.68 HKD），持续盈利 PE 不适用；不以前瞻 EPS 替代正常化盈利",
+          "reason": "TTM EPS 为负（-0.67 HKD），持续盈利 PE 不适用；不以前瞻 EPS 替代正常化盈利",
           "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
           "inputs": {
             "quoteSymbol": "1997.HK",
             "rawEpsForward": 2.22066,
-            "epsTrailingTwelveMonths": -0.68,
+            "epsTrailingTwelveMonths": -0.67,
             "epsForward": 2.22066,
             "quoteCurrency": "HKD",
             "financialCurrency": "HKD",
@@ -11257,7 +11257,7 @@
           "inputs": {
             "quoteSymbol": "1997.HK",
             "dividendRate": 1.6,
-            "dividendYield": 4.88,
+            "dividendYield": 4.83,
             "currency": "HKD"
           },
           "values": null,
@@ -11276,15 +11276,15 @@
         }
       ],
       "quality": "原研究质量证据：中（已核读经营事实）；估值确定性低，未认证；证据可追溯：H1基础净利33.11亿港元，经常核心31.78亿；法定归属亏损1.76亿；基础EPS1.09港元。；研究优势候选：核心商场租金与融资成本；商业优势仍须对应持续利润。；待验证护城河：核心商场租金与融资成本对应的客户、品牌、渠道或成本优势须用海港城租金、基础利润、债务与股息覆盖核验；缺市占与回报序列，不认证强护城河。",
-      "pricing": "现价 33.1 HKD（2026-12-24）；主锚未计值（insufficient）：PE：TTM EPS 为负（-0.68 HKD），持续盈利 PE 不适用；不以前瞻 EPS 替代正常化盈利；PEG：TTM EPS 为负或缺失，PEG 无意义；PB：资产型，账面值有一定约束力但受资产减值与流动性影响大；目标PB缺同口径依据，未计值",
+      "pricing": "现价 33.1 HKD（2026-12-24）；主锚未计值（insufficient）：PE：TTM EPS 为负（-0.67 HKD），持续盈利 PE 不适用；不以前瞻 EPS 替代正常化盈利；PEG：TTM EPS 为负或缺失，PEG 无意义；PB：资产型，账面值有一定约束力但受资产减值与流动性影响大；目标PB缺同口径依据，未计值",
       "expectations": "前瞻 EPS 市场共识 2.22066 HKD；前瞻每股股息 1.6 HKD；验证节点：下一财报/董事会日期：待公司公告；下一份经营更新核对海港城租金、基础利润、债务与股息覆盖。；研究期限：研究至2027年底；核心商场租金与融资成本持续性待下一报告验证，不将H1/Q2增速当2027指引。",
       "risk": "经营证伪（研究假设）：下一份可比报告中，海港城租金、基础利润、债务与股息覆盖所涉及的主营利润同比≤0或相关毛利率同比下滑≥2个百分点时，撤回盈利上行假设；一次性项目先桥接。；现金证伪（研究假设）：未来两份报告中，持续经营现金不足覆盖维持性投入、债务利息和已承诺分派，需下修估值；银行保险券商改核资本充足/偿付能力及可汇回资金。；不用法定亏损机械回避，也不将高派息反推出全部正常EPS；地产重估独立压力测试。",
       "assumptions": [
         "价格基准：33.1 HKD（2026-12-24，snap-quote，非交易所认证收盘）",
-        "财务分母：来自 Yahoo 批量报价原始字段（TTM EPS=-0.68，Forward EPS=2.22066，BVPS=59.235），按供应商报价证券字段用于 HKD 敏感性，非价格÷PE倒推；本轮未逐项独立核实财报币种与ADR/ADS换算，不能仅凭quote.currency认定转换已核实"
+        "财务分母：来自 Yahoo 批量报价原始字段（TTM EPS=-0.67，Forward EPS=2.22066，BVPS=59.235），按供应商报价证券字段用于 HKD 敏感性，非价格÷PE倒推；本轮未逐项独立核实财报币种与ADR/ADS换算，不能仅凭quote.currency认定转换已核实"
       ],
       "missing": [
-        "盈利未闭合：TTM EPS (-0.68) 或前瞻 EPS (2.22066) 为负或缺失，无法建立持续盈利主锚估值",
+        "盈利未闭合：TTM EPS (-0.67) 或前瞻 EPS (2.22066) 为负或缺失，无法建立持续盈利主锚估值",
         "底稿审查缺项：供应商 TTM EPS 为负，与 10-07 原件复核口径冲突，可能含公允价值/减值等非现金项目，待核读",
         "一手财报原件与交易所公告未在本批次逐家重读（使用冻结行情与原研究底稿）",
         "DCF 股权自由现金流模型参数与资本开支预测未纳入本批次自动计值",
@@ -11295,13 +11295,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-hk",
@@ -11340,7 +11340,7 @@
       "name": "理想汽车-W",
       "sector": "汽车",
       "currency": "HKD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 48.82,
         "date": "2026-12-24",
@@ -11433,13 +11433,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-hk",
@@ -11476,7 +11476,7 @@
       "market": "hk",
       "code": "02020",
       "name": "安踏体育",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -11598,7 +11598,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -11613,7 +11613,7 @@
       "market": "hk",
       "code": "02057",
       "name": "中通快递-W",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -11735,7 +11735,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -11750,7 +11750,7 @@
       "market": "hk",
       "code": "02196",
       "name": "复星医药",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -11865,7 +11865,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -11882,7 +11882,7 @@
       "name": "广汽集团",
       "sector": "汽车",
       "currency": "HKD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 1.91,
         "date": "2026-12-24",
@@ -11900,12 +11900,12 @@
         {
           "name": "PE",
           "applicable": false,
-          "reason": "TTM EPS 为负（-1.29 HKD），持续盈利 PE 不适用；不以前瞻 EPS 替代正常化盈利",
+          "reason": "TTM EPS 为负（-1.27 HKD），持续盈利 PE 不适用；不以前瞻 EPS 替代正常化盈利",
           "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
           "inputs": {
             "quoteSymbol": "2238.HK",
             "rawEpsForward": -0.75947374,
-            "epsTrailingTwelveMonths": -1.29,
+            "epsTrailingTwelveMonths": -1.27,
             "epsForward": -0.75947374,
             "quoteCurrency": "HKD",
             "financialCurrency": "CNY",
@@ -11956,15 +11956,15 @@
         }
       ],
       "quality": "原研究质量证据：低（持续盈利/现金和估值尚未闭合）；证据可追溯：H1收入465.00339亿人民币、毛亏19.75123亿，同期毛亏18.49475亿。；研究优势候选：自主新能源与合资转型；商业优势仍须对应持续利润。；待验证护城河：自主新能源与合资转型对应的客户、品牌、渠道或成本优势须用自主单车利润、合资贡献、存货及现金核验；缺市占与回报序列，不认证强护城河。",
-      "pricing": "现价 1.91 HKD（2026-12-24）；主锚未计值（insufficient）：PE：TTM EPS 为负（-1.29 HKD），持续盈利 PE 不适用；不以前瞻 EPS 替代正常化盈利；PEG：TTM EPS 为负或缺失，PEG 无意义；PB：供应商无账面每股净资产字段，PB 不适用",
+      "pricing": "现价 1.91 HKD（2026-12-24）；主锚未计值（insufficient）：PE：TTM EPS 为负（-1.27 HKD），持续盈利 PE 不适用；不以前瞻 EPS 替代正常化盈利；PEG：TTM EPS 为负或缺失，PEG 无意义；PB：供应商无账面每股净资产字段，PB 不适用",
       "expectations": "前瞻 EPS 市场共识 -0.75947374 HKD；验证节点：下一财报/董事会日期：待公司公告；下一份经营更新核对自主单车利润、合资贡献、存货及现金。；研究期限：研究至2027年底；自主新能源与合资转型持续性待下一报告验证，不将H1/Q2增速当2027指引。",
       "risk": "经营证伪（研究假设）：下一份可比报告中，自主单车利润、合资贡献、存货及现金所涉及的主营利润同比≤0或相关毛利率同比下滑≥2个百分点时，撤回盈利上行假设；一次性项目先桥接。；现金证伪（研究假设）：未来两份报告中，持续经营现金不足覆盖维持性投入、债务利息和已承诺分派，需下修估值；银行保险券商改核资本充足/偿付能力及可汇回资金。；先证明自主经营毛利修复，合资权益利润不能掩盖自身营业毛亏。",
       "assumptions": [
         "价格基准：1.91 HKD（2026-12-24，snap-quote，非交易所认证收盘）",
-        "财务分母：来自 Yahoo 批量报价原始字段（TTM EPS=-1.29，Forward EPS=-0.75947374，BVPS=11.317435），按供应商报价证券字段用于 HKD 敏感性，非价格÷PE倒推；本轮未逐项独立核实财报币种与ADR/ADS换算，不能仅凭quote.currency认定转换已核实"
+        "财务分母：来自 Yahoo 批量报价原始字段（TTM EPS=-1.27，Forward EPS=-0.75947374，BVPS=11.317435），按供应商报价证券字段用于 HKD 敏感性，非价格÷PE倒推；本轮未逐项独立核实财报币种与ADR/ADS换算，不能仅凭quote.currency认定转换已核实"
       ],
       "missing": [
-        "盈利未闭合：TTM EPS (-1.29) 或前瞻 EPS (-0.75947374) 为负或缺失，无法建立持续盈利主锚估值",
+        "盈利未闭合：TTM EPS (-1.27) 或前瞻 EPS (-0.75947374) 为负或缺失，无法建立持续盈利主锚估值",
         "底稿审查缺项：缺少正TTM盈利与正向前瞻EPS，无法建立可核验PE估值",
         "一手财报原件与交易所公告未在本批次逐家重读（使用冻结行情与原研究底稿）",
         "DCF 股权自由现金流模型参数与资本开支预测未纳入本批次自动计值",
@@ -11975,13 +11975,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-hk",
@@ -12018,7 +12018,7 @@
       "market": "hk",
       "code": "02313",
       "name": "申洲国际",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -12133,7 +12133,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -12148,7 +12148,7 @@
       "market": "hk",
       "code": "02318",
       "name": "中国平安",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -12270,7 +12270,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -12287,7 +12287,7 @@
       "name": "蒙牛乳业",
       "sector": "食物饮品",
       "currency": "HKD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 21.76,
         "date": "2026-12-24",
@@ -12336,7 +12336,7 @@
             ],
             "researchBase": "input.json quotes.forwardEps=1.6802 HKD（2026-10-07 Yahoo 供应商共识，非公司指引；按同一港元报价核对，未另乘财报汇率）×情景系数 1",
             "researchMultiple": "13× PE；食物饮品行业假设，单一倍数方法",
-            "quoteAsOf": "2026-12-24",
+            "quoteAsOf": "2026-12-25",
             "forecastPeriod": null,
             "targetDate": null
           },
@@ -12406,7 +12406,7 @@
         }
       ],
       "quality": "原研究质量证据：中（已核读经营事实）；估值确定性低，未认证；证据可追溯：H1收入447.94932亿人民币、毛利182.57855亿；分部及销量价格桥接仍待补。；研究优势候选：产品结构与渠道效率；商业优势仍须对应持续利润。；待验证护城河：产品结构与渠道效率对应的客户、品牌、渠道或成本优势须用销量、吨价、原奶成本和库存核验；缺市占与回报序列，不认证强护城河。",
-      "pricing": "2026-12-24 快照的前瞻每股收益为 1.6982028 HKD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 16.98 / 22.08 / 27.17 HKD，不计算年化回报。",
+      "pricing": "2026-12-25 快照的前瞻每股收益为 1.6982028 HKD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 16.98 / 22.08 / 27.17 HKD，不计算年化回报。",
       "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 市场共识 1.6982028 HKD；前瞻每股股息 0.6 HKD；验证节点：下一财报/董事会日期：待公司公告；下一份经营更新核对销量、吨价、原奶成本和库存。；研究期限：研究至2027年底；产品结构与渠道效率持续性待下一报告验证，不将H1/Q2增速当2027指引。",
       "risk": "经营证伪（研究假设）：下一份可比报告中，销量、吨价、原奶成本和库存所涉及的主营利润同比≤0或相关毛利率同比下滑≥2个百分点时，撤回盈利上行假设；一次性项目先桥接。；现金证伪（研究假设）：未来两份报告中，持续经营现金不足覆盖维持性投入、债务利息和已承诺分派，需下修估值；银行保险券商改核资本充足/偿付能力及可汇回资金。；收入增长须验证奶源成本和销售费用，品牌优势不足以认证可持续EPS。；压力测试：悲观情景价 16.98 相对现价 -22.0%，为倍数/盈利压力假设而非安全下限，需独立检验再融资与信用风险",
       "assumptions": [
@@ -12426,13 +12426,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-hk",
@@ -12469,7 +12469,7 @@
       "market": "hk",
       "code": "02331",
       "name": "李宁",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -12591,7 +12591,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -12606,7 +12606,7 @@
       "market": "hk",
       "code": "02333",
       "name": "长城汽车",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -12728,7 +12728,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -12745,7 +12745,7 @@
       "name": "保诚",
       "sector": "保险",
       "currency": "HKD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 95.7,
         "date": "2026-12-24",
@@ -12767,9 +12767,9 @@
           "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
           "inputs": {
             "quoteSymbol": "2378.HK",
-            "rawEpsForward": 10.7343,
+            "rawEpsForward": 10.699301,
             "epsTrailingTwelveMonths": 11.11,
-            "epsForward": 10.7343,
+            "epsForward": 10.699301,
             "quoteCurrency": "HKD",
             "financialCurrency": "USD",
             "priceUsed": 95.7
@@ -12786,7 +12786,7 @@
           "formula": "PE ÷ 增长率百分数；目标价=EPS × 目标 PEG × 增长百分数",
           "inputs": {
             "growthPercent": 70,
-            "yahooForwardPE": 8.915346
+            "yahooForwardPE": 8.9445095
           },
           "values": null,
           "sourceIds": [
@@ -12816,7 +12816,7 @@
           "inputs": {
             "quoteSymbol": "2378.HK",
             "dividendRate": 2.18,
-            "dividendYield": 2.34,
+            "dividendYield": 2.27,
             "currency": "HKD"
           },
           "values": null,
@@ -12836,11 +12836,11 @@
       ],
       "quality": "原研究质量证据：中（已核读经营事实）；估值确定性低，未认证；证据可追溯：H1调整营运税后利润15.23亿美元，IFRS税后利润9.95亿美元；相应EPS58.4及37.9美分。；研究优势候选：亚洲及非洲新业务价值；商业优势仍须对应持续利润。；待验证护城河：亚洲及非洲新业务价值对应的客户、品牌、渠道或成本优势须用NBV、自由盈余、偿付能力和现金汇回核验；缺市占与回报序列，不认证强护城河。",
       "pricing": "现价 95.7 HKD（2026-12-24）；主锚未计值（insufficient）：PE：银行/金融类优先采用股息率法或普通股 PB-ROE，单一 PE 无法反映资产质量与资本约束；PEG：增速 70% 过高且可能来自低基数或一次性项目，不机械应用 PEG；PB：目标PB受内含价值与负债端贴现率影响，账面值约束弱；未计值",
-      "expectations": "前瞻 EPS 市场共识 10.7343 HKD；前瞻每股股息 2.18 HKD；验证节点：下一财报/董事会日期：待公司公告；下一份经营更新核对NBV、自由盈余、偿付能力和现金汇回。；研究期限：研究至2027年底；亚洲及非洲新业务价值持续性待下一报告验证，不将H1/Q2增速当2027指引。",
+      "expectations": "前瞻 EPS 市场共识 10.699301 HKD；前瞻每股股息 2.18 HKD；验证节点：下一财报/董事会日期：待公司公告；下一份经营更新核对NBV、自由盈余、偿付能力和现金汇回。；研究期限：研究至2027年底；亚洲及非洲新业务价值持续性待下一报告验证，不将H1/Q2增速当2027指引。",
       "risk": "经营证伪（研究假设）：下一份可比报告中，NBV、自由盈余、偿付能力和现金汇回所涉及的主营利润同比≤0或相关毛利率同比下滑≥2个百分点时，撤回盈利上行假设；一次性项目先桥接。；现金证伪（研究假设）：未来两份报告中，持续经营现金不足覆盖维持性投入、债务利息和已承诺分派，需下修估值；银行保险券商改核资本充足/偿付能力及可汇回资金。；调整经营增长与法定净利下降并列，使用自由盈余和新业务价值检查。",
       "assumptions": [
         "价格基准：95.7 HKD（2026-12-24，snap-quote，非交易所认证收盘）",
-        "财务分母：来自 Yahoo 批量报价原始字段（TTM EPS=11.11，Forward EPS=10.7343，BVPS=61.785454），按供应商报价证券字段用于 HKD 敏感性，非价格÷PE倒推；本轮未逐项独立核实财报币种与ADR/ADS换算，不能仅凭quote.currency认定转换已核实"
+        "财务分母：来自 Yahoo 批量报价原始字段（TTM EPS=11.11，Forward EPS=10.699301，BVPS=61.785454），按供应商报价证券字段用于 HKD 敏感性，非价格÷PE倒推；本轮未逐项独立核实财报币种与ADR/ADS换算，不能仅凭quote.currency认定转换已核实"
       ],
       "missing": [
         "金融/银行股息率 < 3.0% 或缺少可提取目标股息率，且普通股 PB-ROE 缺乏同口径已核实的 BVPS、可持续 ROE、CoE 及折算桥接",
@@ -12855,13 +12855,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-hk",
@@ -12898,7 +12898,7 @@
       "market": "hk",
       "code": "02382",
       "name": "舜宇光学科技",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -13013,7 +13013,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -13030,7 +13030,7 @@
       "name": "中银香港",
       "sector": "银行",
       "currency": "HKD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 44.82,
         "date": "2026-12-24",
@@ -13115,7 +13115,7 @@
           "inputs": {
             "quoteSymbol": "2388.HK",
             "dividendRate": 2.13,
-            "dividendYield": 4.75,
+            "dividendYield": 4.74,
             "currency": "HKD",
             "targetYields": [
               7,
@@ -13124,7 +13124,7 @@
             ],
             "researchBase": "yahoo-quote-batch.json 2388.HK dividendRate=2.13 HKD/股 × 1（供应商前瞻年化股息，非公司指引）；currency=HKD，financialCurrency=HKD，股息已为报价币种、汇率1，不再按财报币种折算；最新价股息率 4.75%；是否含特别股息未经公司公告核验",
             "researchMultiple": "目标股息率 5%（单一股息率方法，研究假设）",
-            "quoteAsOf": "2026-12-24",
+            "quoteAsOf": "2026-12-25",
             "forecastPeriod": null,
             "targetDate": null
           },
@@ -13149,7 +13149,7 @@
         }
       ],
       "quality": "原研究质量证据：中（已核读经营事实）；估值确定性低，未认证；证据可追溯：H1归属237.39亿港元、EPS2.2453港元；净经营收入399.03亿，ROE13.18%。；研究优势候选：香港存款网络和跨境业务；商业优势仍须对应持续利润。；待验证护城河：香港存款网络和跨境业务对应的客户、品牌、渠道或成本优势须用息差、信用损失、普通股ROE及CET1核验；缺市占与回报序列，不认证强护城河。",
-      "pricing": "2026-12-24 快照的年化股息为 2.13 HKD，未标明股息所属期间及是否含特别股息。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 30.43 / 42.6 / 53.25 HKD，不计算年化回报。",
+      "pricing": "2026-12-25 快照的年化股息为 2.13 HKD，未标明股息所属期间及是否含特别股息。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 30.43 / 42.6 / 53.25 HKD，不计算年化回报。",
       "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 市场共识 4.43487 HKD；前瞻每股股息 2.13 HKD；验证节点：下一财报/董事会日期：待公司公告；下一份经营更新核对息差、信用损失、普通股ROE及CET1。；研究期限：研究至2027年底；香港存款网络和跨境业务持续性待下一报告验证，不将H1/Q2增速当2027指引。",
       "risk": "经营证伪（研究假设）：下一份可比报告中，息差、信用损失、普通股ROE及CET1所涉及的主营利润同比≤0或相关毛利率同比下滑≥2个百分点时，撤回盈利上行假设；一次性项目先桥接。；现金证伪（研究假设）：未来两份报告中，持续经营现金不足覆盖维持性投入、债务利息和已承诺分派，需下修估值；银行保险券商改核资本充足/偿付能力及可汇回资金。；归属增长伴随收入下降，信用拨备和一次性项目需桥接；资本总比率25.71%。；压力测试：悲观情景价 30.43 相对现价 -32.1%，为倍数/盈利压力假设而非安全下限，需独立检验再融资与信用风险",
       "assumptions": [
@@ -13170,13 +13170,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-hk",
@@ -13213,7 +13213,7 @@
       "market": "hk",
       "code": "02600",
       "name": "中国铝业",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -13328,7 +13328,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -13343,7 +13343,7 @@
       "market": "hk",
       "code": "02601",
       "name": "中国太保",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -13451,7 +13451,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -13466,7 +13466,7 @@
       "market": "hk",
       "code": "02618",
       "name": "京东物流",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -13581,7 +13581,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -13596,7 +13596,7 @@
       "market": "hk",
       "code": "02628",
       "name": "中国人寿",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -13704,7 +13704,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -13719,7 +13719,7 @@
       "market": "hk",
       "code": "02688",
       "name": "新奥能源",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -13834,7 +13834,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -13849,7 +13849,7 @@
       "market": "hk",
       "code": "02899",
       "name": "紫金矿业",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -13978,7 +13978,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -13995,7 +13995,7 @@
       "name": "中国建材",
       "sector": "建筑",
       "currency": "HKD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 2.69,
         "date": "2026-12-24",
@@ -14066,7 +14066,7 @@
           "inputs": {
             "quoteSymbol": "3323.HK",
             "dividendRate": 0.17,
-            "dividendYield": 6.33,
+            "dividendYield": 6.39,
             "currency": "HKD"
           },
           "values": null,
@@ -14105,13 +14105,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-hk",
@@ -14148,7 +14148,7 @@
       "market": "hk",
       "code": "03328",
       "name": "交通银行",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -14256,7 +14256,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -14271,7 +14271,7 @@
       "market": "hk",
       "code": "03606",
       "name": "福耀玻璃",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -14442,7 +14442,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -14457,7 +14457,7 @@
       "market": "hk",
       "code": "03690",
       "name": "美团-W",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -14579,7 +14579,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -14596,7 +14596,7 @@
       "name": "翰森制药",
       "sector": "药品及生物科技",
       "currency": "HKD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 34.12,
         "date": "2026-12-24",
@@ -14618,9 +14618,9 @@
           "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
           "inputs": {
             "quoteSymbol": "3692.HK",
-            "rawEpsForward": 1.380088,
+            "rawEpsForward": 1.390557,
             "epsTrailingTwelveMonths": 1.23,
-            "epsForward": 1.380088,
+            "epsForward": 1.390557,
             "quoteCurrency": "HKD",
             "financialCurrency": "CNY",
             "priceUsed": 34.12,
@@ -14631,13 +14631,13 @@
             ],
             "researchBase": "input.json quotes.forwardEps=1.31581 HKD（2026-10-07 Yahoo 供应商共识，非公司指引；按同一港元报价核对，未另乘财报汇率）×情景系数 1",
             "researchMultiple": "16× PE；药品及生物科技行业假设，单一倍数方法",
-            "quoteAsOf": "2026-12-24",
+            "quoteAsOf": "2026-12-25",
             "forecastPeriod": null,
             "targetDate": null,
             "archivedValues": [
-              16.56,
-              22.08,
-              27.6
+              16.69,
+              22.25,
+              27.81
             ],
             "retiredResearchAnchor": true
           },
@@ -14654,7 +14654,7 @@
           "formula": "PE ÷ 增长率百分数；目标价=EPS × 目标 PEG × 增长百分数",
           "inputs": {
             "growthPercent": 27,
-            "yahooForwardPE": 24.72306
+            "yahooForwardPE": 24.536928
           },
           "values": null,
           "sourceIds": [
@@ -14705,7 +14705,7 @@
       "quality": "原研究质量证据：中（已核读经营事实）；估值确定性低，未认证；证据可追溯：H1收入83.04007亿人民币，同比增长11.7%；公司说明净利增长由创新药收入及其他收益共同推动。；研究优势候选：创新产品商业销售；商业优势仍须对应持续利润。；待验证护城河：创新产品商业销售对应的客户、品牌、渠道或成本优势须用产品销售、研发现金及投资收益桥接核验；缺市占与回报序列，不认证强护城河。",
       "pricing": "2026-12-06 的《创新药研究笔记》已替换原研究三档。请见公司页专题情景，笔记未单独核定综合估值兑现日。旧参数仅供追溯，需重新核定盈利口径、倍数依据和兑现日。",
       "expectations": "旧研究的假设与验证节点只供回看。更新模型后再比较报价。",
-      "risk": "经营证伪（研究假设）：下一份可比报告中，产品销售、研发现金及投资收益桥接所涉及的主营利润同比≤0或相关毛利率同比下滑≥2个百分点时，撤回盈利上行假设；一次性项目先桥接。；现金证伪（研究假设）：未来两份报告中，持续经营现金不足覆盖维持性投入、债务利息和已承诺分派，需下修估值；银行保险券商改核资本充足/偿付能力及可汇回资金。；投资收益与主营产品增长分开，净利35.8%不能直接当产品盈利增长。；压力测试：悲观情景价 16.56 相对现价 -51.5%，为倍数/盈利压力假设而非安全下限，需独立检验再融资与信用风险",
+      "risk": "经营证伪（研究假设）：下一份可比报告中，产品销售、研发现金及投资收益桥接所涉及的主营利润同比≤0或相关毛利率同比下滑≥2个百分点时，撤回盈利上行假设；一次性项目先桥接。；现金证伪（研究假设）：未来两份报告中，持续经营现金不足覆盖维持性投入、债务利息和已承诺分派，需下修估值；银行保险券商改核资本充足/偿付能力及可汇回资金。；投资收益与主营产品增长分开，净利35.8%不能直接当产品盈利增长。；压力测试：悲观情景价 16.69 相对现价 -51.1%，为倍数/盈利压力假设而非安全下限，需独立检验再融资与信用风险",
       "assumptions": [
         "原模型留档，旧三档与价差均不再参与定价。"
       ],
@@ -14720,13 +14720,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-hk",
@@ -14769,7 +14769,7 @@
       "market": "hk",
       "code": "03888",
       "name": "金山软件",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -14905,7 +14905,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -14920,7 +14920,7 @@
       "market": "hk",
       "code": "03908",
       "name": "中金公司",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -15049,7 +15049,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -15064,7 +15064,7 @@
       "market": "hk",
       "code": "03968",
       "name": "招商银行",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -15179,7 +15179,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -15194,7 +15194,7 @@
       "market": "hk",
       "code": "03988",
       "name": "中国银行",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -15302,7 +15302,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -15317,7 +15317,7 @@
       "market": "hk",
       "code": "06030",
       "name": "中信证券",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -15439,7 +15439,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -15456,7 +15456,7 @@
       "name": "众安在线",
       "sector": "保险",
       "currency": "HKD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 8.045,
         "date": "2026-12-24",
@@ -15566,13 +15566,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-hk",
@@ -15609,7 +15609,7 @@
       "market": "hk",
       "code": "06098",
       "name": "碧桂园服务",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -15724,7 +15724,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -15741,7 +15741,7 @@
       "name": "百济神州",
       "sector": "药品及生物科技",
       "currency": "HKD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 273.6,
         "date": "2026-12-24",
@@ -15764,7 +15764,7 @@
           "inputs": {
             "quoteSymbol": "6160.HK",
             "rawEpsForward": 8.461014,
-            "epsTrailingTwelveMonths": 4.7,
+            "epsTrailingTwelveMonths": 4.69,
             "epsForward": 8.461014,
             "quoteCurrency": "HKD",
             "financialCurrency": "USD",
@@ -15820,7 +15820,7 @@
       "risk": "经营证伪（研究假设）：下一份可比报告中，核心产品销售、经营盈亏及净现金所涉及的主营利润同比≤0或相关毛利率同比下滑≥2个百分点时，撤回盈利上行假设；一次性项目先桥接。；现金证伪（研究假设）：未来两份报告中，持续经营现金不足覆盖维持性投入、债务利息和已承诺分派，需下修估值；银行保险券商改核资本充足/偿付能力及可汇回资金。；旧页以TTM亏损机械回避不再充分；需产品商业利润、研发与美元港元口径重建。",
       "assumptions": [
         "价格基准：273.6 HKD（2026-12-24，snap-quote，非交易所认证收盘）",
-        "财务分母：来自 Yahoo 批量报价原始字段（TTM EPS=4.7，Forward EPS=8.461014，BVPS=30.790115），按供应商报价证券字段用于 HKD 敏感性，非价格÷PE倒推；本轮未逐项独立核实财报币种与ADR/ADS换算，不能仅凭quote.currency认定转换已核实"
+        "财务分母：来自 Yahoo 批量报价原始字段（TTM EPS=4.69，Forward EPS=8.461014，BVPS=30.790115），按供应商报价证券字段用于 HKD 敏感性，非价格÷PE倒推；本轮未逐项独立核实财报币种与ADR/ADS换算，不能仅凭quote.currency认定转换已核实"
       ],
       "missing": [
         "缺少满足数据契约的主锚数值与可复算三情景输入",
@@ -15833,13 +15833,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-hk",
@@ -15878,7 +15878,7 @@
       "name": "中国飞鹤",
       "sector": "食物饮品",
       "currency": "HKD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 3.175,
         "date": "2026-12-24",
@@ -15927,7 +15927,7 @@
             ],
             "researchBase": "input.json quotes.forwardEps=0.286628 HKD（2026-10-07 Yahoo 供应商共识，非公司指引；按同一港元报价核对，未另乘财报汇率）×情景系数 1",
             "researchMultiple": "13× PE；食物饮品行业假设，单一倍数方法",
-            "quoteAsOf": "2026-12-24",
+            "quoteAsOf": "2026-12-25",
             "forecastPeriod": null,
             "targetDate": null
           },
@@ -15978,7 +15978,7 @@
           "inputs": {
             "quoteSymbol": "6186.HK",
             "dividendRate": 0.21,
-            "dividendYield": 6.66,
+            "dividendYield": 6.67,
             "currency": "HKD"
           },
           "values": null,
@@ -15997,7 +15997,7 @@
         }
       ],
       "quality": "原研究质量证据：中（已核读经营事实）；估值确定性低，未认证；证据可追溯：H1收入93.62363亿人民币、毛利58.00076亿；基本EPS0.10元，同期0.11元。；研究优势候选：品牌和渠道效率；商业优势仍须对应持续利润。；待验证护城河：品牌和渠道效率对应的客户、品牌、渠道或成本优势须用销量、渠道库存、费用率和现金分红核验；缺市占与回报序列，不认证强护城河。",
-      "pricing": "2026-12-24 快照的前瞻每股收益为 0.2624912 HKD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 2.62 / 3.41 / 4.2 HKD，不计算年化回报。",
+      "pricing": "2026-12-25 快照的前瞻每股收益为 0.2624912 HKD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 2.62 / 3.41 / 4.2 HKD，不计算年化回报。",
       "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 市场共识 0.2624912 HKD；前瞻每股股息 0.21 HKD；验证节点：下一财报/董事会日期：待公司公告；下一份经营更新核对销量、渠道库存、费用率和现金分红。；研究期限：研究至2027年底；品牌和渠道效率持续性待下一报告验证，不将H1/Q2增速当2027指引。",
       "risk": "经营证伪（研究假设）：下一份可比报告中，销量、渠道库存、费用率和现金分红所涉及的主营利润同比≤0或相关毛利率同比下滑≥2个百分点时，撤回盈利上行假设；一次性项目先桥接。；现金证伪（研究假设）：未来两份报告中，持续经营现金不足覆盖维持性投入、债务利息和已承诺分派，需下修估值；银行保险券商改核资本充足/偿付能力及可汇回资金。；婴幼儿奶粉收入小增而EPS下降，渠道费用、库存和人口趋势不能省略。；压力测试：悲观情景价 2.62 相对现价 -17.5%，为倍数/盈利压力假设而非安全下限，需独立检验再融资与信用风险",
       "assumptions": [
@@ -16017,13 +16017,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-hk",
@@ -16060,7 +16060,7 @@
       "market": "hk",
       "code": "06618",
       "name": "京东健康",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -16182,7 +16182,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -16197,7 +16197,7 @@
       "market": "hk",
       "code": "06690",
       "name": "海尔智家",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -16312,7 +16312,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -16327,7 +16327,7 @@
       "market": "hk",
       "code": "06862",
       "name": "海底捞",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -16449,7 +16449,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -16464,7 +16464,7 @@
       "market": "hk",
       "code": "06881",
       "name": "中国银河",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -16586,7 +16586,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -16601,7 +16601,7 @@
       "market": "hk",
       "code": "09618",
       "name": "京东集团-SW",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -16716,7 +16716,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -16731,7 +16731,7 @@
       "market": "hk",
       "code": "09626",
       "name": "哔哩哔哩-W",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -16846,7 +16846,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -16861,7 +16861,7 @@
       "market": "hk",
       "code": "09633",
       "name": "农夫山泉",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -16983,7 +16983,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -17000,7 +17000,7 @@
       "name": "万国数据-SW",
       "sector": "软件服务",
       "currency": "HKD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 13.3,
         "date": "2026-12-24",
@@ -17049,7 +17049,7 @@
             ],
             "researchBase": "input.json quotes.forwardEps=0.231787 HKD（2026-10-07 Yahoo 供应商共识，非公司指引；按同一港元报价核对，未另乘财报汇率）×情景系数 1",
             "researchMultiple": "16× PE；软件服务行业假设，单一倍数方法",
-            "quoteAsOf": "2026-12-24",
+            "quoteAsOf": "2026-12-25",
             "forecastPeriod": null,
             "targetDate": null
           },
@@ -17103,7 +17103,7 @@
         }
       ],
       "quality": "原研究质量证据：中（已核读经营事实）；估值确定性低，未认证；证据可追溯：Q2收入30.880亿人民币，同比增长6.5%；净利8.376亿、调整EBITDA14.060亿；利用率79.2%。；研究优势候选：机柜交付、上架与海外需求；商业优势仍须对应持续利润。；待验证护城河：机柜交付、上架与海外需求对应的客户、品牌、渠道或成本优势须用利用率、租金、资本开支、债务与调整EBITDA核验；缺市占与回报序列，不认证强护城河。",
-      "pricing": "2026-12-24 快照的前瞻每股收益为 0.13316081 HKD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 1.6 / 2.13 / 2.66 HKD，不计算年化回报。",
+      "pricing": "2026-12-25 快照的前瞻每股收益为 0.13316081 HKD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 1.6 / 2.13 / 2.66 HKD，不计算年化回报。",
       "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 市场共识 0.13316081 HKD；验证节点：下一财报/董事会日期：待公司公告；下一份经营更新核对利用率、租金、资本开支、债务与调整EBITDA。；研究期限：研究至2027年底；机柜交付、上架与海外需求持续性待下一报告验证，不将H1/Q2增速当2027指引。",
       "risk": "经营证伪（研究假设）：下一份可比报告中，利用率、租金、资本开支、债务与调整EBITDA所涉及的主营利润同比≤0或相关毛利率同比下滑≥2个百分点时，撤回盈利上行假设；一次性项目先桥接。；现金证伪（研究假设）：未来两份报告中，持续经营现金不足覆盖维持性投入、债务利息和已承诺分派，需下修估值；银行保险券商改核资本充足/偿付能力及可汇回资金。；最新Q2替换Q1；净利转正与EBITDA仅增长2.5%不同，处置及重估桥接仍关键。；压力测试：悲观情景价 1.6 相对现价 -88.0%，为倍数/盈利压力假设而非安全下限，需独立检验再融资与信用风险",
       "assumptions": [
@@ -17123,13 +17123,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-hk",
@@ -17168,7 +17168,7 @@
       "name": "蔚来-SW",
       "sector": "汽车",
       "currency": "HKD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 20.82,
         "date": "2026-12-24",
@@ -17186,12 +17186,12 @@
         {
           "name": "PE",
           "applicable": false,
-          "reason": "TTM EPS 为负（-0.39 HKD），持续盈利 PE 不适用；不以前瞻 EPS 替代正常化盈利",
+          "reason": "TTM EPS 为负（-0.41 HKD），持续盈利 PE 不适用；不以前瞻 EPS 替代正常化盈利",
           "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
           "inputs": {
             "quoteSymbol": "9866.HK",
             "rawEpsForward": 0.88711214,
-            "epsTrailingTwelveMonths": -0.39,
+            "epsTrailingTwelveMonths": -0.41,
             "epsForward": 0.88711214,
             "quoteCurrency": "HKD",
             "financialCurrency": "CNY",
@@ -17242,15 +17242,15 @@
         }
       ],
       "quality": "原研究质量证据：低（持续盈利/现金和估值尚未闭合）；证据可追溯：Q2收入321.369亿人民币，车辆毛利18.5%；法定净亏5.28亿、调整净利2610万元；现金等合计567亿含受限资金。；研究优势候选：三品牌交付及成本改进；商业优势仍须对应持续利润。；待验证护城河：三品牌交付及成本改进对应的客户、品牌、渠道或成本优势须用车辆毛利、交付、现金消耗与股本核验；缺市占与回报序列，不认证强护城河。",
-      "pricing": "现价 20.82 HKD（2026-12-24）；主锚未计值（insufficient）：PE：TTM EPS 为负（-0.39 HKD），持续盈利 PE 不适用；不以前瞻 EPS 替代正常化盈利；PEG：TTM EPS 为负或缺失，PEG 无意义；PB：供应商无账面每股净资产字段，PB 不适用",
+      "pricing": "现价 20.82 HKD（2026-12-24）；主锚未计值（insufficient）：PE：TTM EPS 为负（-0.41 HKD），持续盈利 PE 不适用；不以前瞻 EPS 替代正常化盈利；PEG：TTM EPS 为负或缺失，PEG 无意义；PB：供应商无账面每股净资产字段，PB 不适用",
       "expectations": "前瞻 EPS 市场共识 0.88711214 HKD；验证节点：下一财报/董事会日期：待公司公告；下一份经营更新核对车辆毛利、交付、现金消耗与股本。；研究期限：研究至2027年底；三品牌交付及成本改进持续性待下一报告验证，不将H1/Q2增速当2027指引。",
       "risk": "经营证伪（研究假设）：下一份可比报告中，车辆毛利、交付、现金消耗与股本所涉及的主营利润同比≤0或相关毛利率同比下滑≥2个百分点时，撤回盈利上行假设；一次性项目先桥接。；现金证伪（研究假设）：未来两份报告中，持续经营现金不足覆盖维持性投入、债务利息和已承诺分派，需下修估值；银行保险券商改核资本充足/偿付能力及可汇回资金。；最新Q2替换Q1；9月28日签订吉利换电充电交易协议，交割有条件，不能当已完成或全部现金注资。",
       "assumptions": [
         "价格基准：20.82 HKD（2026-12-24，snap-quote，非交易所认证收盘）",
-        "财务分母：来自 Yahoo 批量报价原始字段（TTM EPS=-0.39，Forward EPS=0.88711214，BVPS=2.1408188），按供应商报价证券字段用于 HKD 敏感性，非价格÷PE倒推；本轮未逐项独立核实财报币种与ADR/ADS换算，不能仅凭quote.currency认定转换已核实"
+        "财务分母：来自 Yahoo 批量报价原始字段（TTM EPS=-0.41，Forward EPS=0.88711214，BVPS=2.1408188），按供应商报价证券字段用于 HKD 敏感性，非价格÷PE倒推；本轮未逐项独立核实财报币种与ADR/ADS换算，不能仅凭quote.currency认定转换已核实"
       ],
       "missing": [
-        "盈利未闭合：TTM EPS (-0.39) 或前瞻 EPS (0.88711214) 为负或缺失，无法建立持续盈利主锚估值",
+        "盈利未闭合：TTM EPS (-0.41) 或前瞻 EPS (0.88711214) 为负或缺失，无法建立持续盈利主锚估值",
         "底稿审查缺项：缺少正TTM盈利与正向前瞻EPS，无法建立可核验PE估值",
         "一手财报原件与交易所公告未在本批次逐家重读（使用冻结行情与原研究底稿）",
         "DCF 股权自由现金流模型参数与资本开支预测未纳入本批次自动计值",
@@ -17261,13 +17261,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-hk",
@@ -17306,7 +17306,7 @@
       "name": "小鹏集团-W",
       "sector": "汽车",
       "currency": "HKD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 38.48,
         "date": "2026-12-24",
@@ -17328,9 +17328,9 @@
           "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
           "inputs": {
             "quoteSymbol": "9868.HK",
-            "rawEpsForward": -1.1140835,
+            "rawEpsForward": -1.3461426,
             "epsTrailingTwelveMonths": -2.13,
-            "epsForward": -1.1140835,
+            "epsForward": -1.3461426,
             "quoteCurrency": "HKD",
             "financialCurrency": "CNY",
             "priceUsed": 38.48
@@ -17347,7 +17347,7 @@
           "formula": "PE ÷ 增长率百分数；目标价=EPS × 目标 PEG × 增长百分数",
           "inputs": {
             "growthPercent": null,
-            "yahooForwardPE": -34.5396
+            "yahooForwardPE": -28.58538
           },
           "values": null,
           "sourceIds": [
@@ -17381,14 +17381,14 @@
       ],
       "quality": "原研究质量证据：低（持续盈利/现金和估值尚未闭合）；证据可追溯：Q2收入197.4亿人民币、净亏13.4亿；车辆毛利12.1%、集团毛利20.7%。；研究优势候选：新品放量和技术合作；商业优势仍须对应持续利润。；待验证护城河：新品放量和技术合作对应的客户、品牌、渠道或成本优势须用车辆毛利、合作收入桥接和现金核验；缺市占与回报序列，不认证强护城河。",
       "pricing": "现价 38.48 HKD（2026-12-24）；主锚未计值（insufficient）：PE：TTM EPS 为负（-2.13 HKD），持续盈利 PE 不适用；不以前瞻 EPS 替代正常化盈利；PEG：TTM EPS 为负或缺失，PEG 无意义；PB：供应商无账面每股净资产字段，PB 不适用",
-      "expectations": "前瞻 EPS 市场共识 -1.1140835 HKD；验证节点：下一财报/董事会日期：待公司公告；下一份经营更新核对车辆毛利、合作收入桥接和现金。；研究期限：研究至2027年底；新品放量和技术合作持续性待下一报告验证，不将H1/Q2增速当2027指引。",
+      "expectations": "前瞻 EPS 市场共识 -1.3461426 HKD；验证节点：下一财报/董事会日期：待公司公告；下一份经营更新核对车辆毛利、合作收入桥接和现金。；研究期限：研究至2027年底；新品放量和技术合作持续性待下一报告验证，不将H1/Q2增速当2027指引。",
       "risk": "经营证伪（研究假设）：下一份可比报告中，车辆毛利、合作收入桥接和现金所涉及的主营利润同比≤0或相关毛利率同比下滑≥2个百分点时，撤回盈利上行假设；一次性项目先桥接。；现金证伪（研究假设）：未来两份报告中，持续经营现金不足覆盖维持性投入、债务利息和已承诺分派，需下修估值；银行保险券商改核资本充足/偿付能力及可汇回资金。；技术服务及授权可提高集团毛利，不能误称整车毛利20.7%。",
       "assumptions": [
         "价格基准：38.48 HKD（2026-12-24，snap-quote，非交易所认证收盘）",
-        "财务分母：来自 Yahoo 批量报价原始字段（TTM EPS=-2.13，Forward EPS=-1.1140835，BVPS=16.336374），按供应商报价证券字段用于 HKD 敏感性，非价格÷PE倒推；本轮未逐项独立核实财报币种与ADR/ADS换算，不能仅凭quote.currency认定转换已核实"
+        "财务分母：来自 Yahoo 批量报价原始字段（TTM EPS=-2.13，Forward EPS=-1.3461426，BVPS=16.336374），按供应商报价证券字段用于 HKD 敏感性，非价格÷PE倒推；本轮未逐项独立核实财报币种与ADR/ADS换算，不能仅凭quote.currency认定转换已核实"
       ],
       "missing": [
-        "盈利未闭合：TTM EPS (-2.13) 或前瞻 EPS (-1.1140835) 为负或缺失，无法建立持续盈利主锚估值",
+        "盈利未闭合：TTM EPS (-2.13) 或前瞻 EPS (-1.3461426) 为负或缺失，无法建立持续盈利主锚估值",
         "底稿审查缺项：缺少正TTM盈利与正向前瞻EPS，无法建立可核验PE估值",
         "一手财报原件与交易所公告未在本批次逐家重读（使用冻结行情与原研究底稿）",
         "DCF 股权自由现金流模型参数与资本开支预测未纳入本批次自动计值",
@@ -17399,13 +17399,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-hk",
@@ -17444,7 +17444,7 @@
       "name": "百度集团-W",
       "sector": "媒体及娱乐",
       "currency": "HKD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 62.05,
         "date": "2026-12-24",
@@ -17467,7 +17467,7 @@
           "inputs": {
             "quoteSymbol": "9888.HK",
             "rawEpsForward": 6.348856,
-            "epsTrailingTwelveMonths": 3.16,
+            "epsTrailingTwelveMonths": 3.19,
             "epsForward": 6.348856,
             "quoteCurrency": "HKD",
             "financialCurrency": "CNY",
@@ -17515,7 +17515,7 @@
           "inputs": {
             "quoteSymbol": "9888.HK",
             "dividendRate": 0.86,
-            "dividendYield": 1.38,
+            "dividendYield": 1.39,
             "currency": "HKD"
           },
           "values": null,
@@ -17539,7 +17539,7 @@
       "risk": "经营证伪（研究假设）：下一份可比报告中，核心广告、云经营利润和资本开支所涉及的主营利润同比≤0或相关毛利率同比下滑≥2个百分点时，撤回盈利上行假设；一次性项目先桥接。；现金证伪（研究假设）：未来两份报告中，持续经营现金不足覆盖维持性投入、债务利息和已承诺分派，需下修估值；银行保险券商改核资本充足/偿付能力及可汇回资金。；AI收入增长必须与整体广告下滑及资本投入对照，管理层定义不等于独立分部净利。",
       "assumptions": [
         "价格基准：62.05 HKD（2026-12-24，snap-quote，非交易所认证收盘）",
-        "财务分母：来自 Yahoo 批量报价原始字段（TTM EPS=3.16，Forward EPS=6.348856，BVPS=117.967255），按供应商报价证券字段用于 HKD 敏感性，非价格÷PE倒推；本轮未逐项独立核实财报币种与ADR/ADS换算，不能仅凭quote.currency认定转换已核实"
+        "财务分母：来自 Yahoo 批量报价原始字段（TTM EPS=3.19，Forward EPS=6.348856，BVPS=117.967255），按供应商报价证券字段用于 HKD 敏感性，非价格÷PE倒推；本轮未逐项独立核实财报币种与ADR/ADS换算，不能仅凭quote.currency认定转换已核实"
       ],
       "missing": [
         "底稿审查缺项：供应商 TTM EPS 为负，与 10-07 原件复核口径冲突，可能含公允价值/减值等非现金项目，待核读",
@@ -17552,13 +17552,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-hk",
@@ -17595,7 +17595,7 @@
       "market": "hk",
       "code": "09961",
       "name": "携程集团-S",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -17717,7 +17717,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -17732,7 +17732,7 @@
       "market": "hk",
       "code": "09987",
       "name": "百胜中国",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -17861,7 +17861,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -17876,7 +17876,7 @@
       "market": "hk",
       "code": "09988",
       "name": "阿里巴巴-W",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -17991,7 +17991,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -18006,7 +18006,7 @@
       "market": "hk",
       "code": "09992",
       "name": "泡泡玛特",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -18128,7 +18128,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -18143,7 +18143,7 @@
       "market": "hk",
       "code": "09999",
       "name": "网易",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -18251,7 +18251,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -18268,7 +18268,7 @@
       "name": "药明生物",
       "sector": "药品及生物科技",
       "currency": "HKD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 52.5,
         "date": "2026-12-24",
@@ -18291,7 +18291,7 @@
           "inputs": {
             "quoteSymbol": "2269.HK",
             "rawEpsForward": 2.2093556,
-            "epsTrailingTwelveMonths": 1.38,
+            "epsTrailingTwelveMonths": 1.33,
             "epsForward": 2.2093556,
             "quoteCurrency": "HKD",
             "financialCurrency": "CNY",
@@ -18303,7 +18303,7 @@
             ],
             "researchBase": "input.json quotes.forwardEps=2.16901 HKD（2026-10-07 Yahoo 供应商共识，非公司指引；按同一港元报价核对，未另乘财报汇率）×情景系数 1",
             "researchMultiple": "16× PE；医疗保健行业假设，单一倍数方法",
-            "quoteAsOf": "2026-12-24",
+            "quoteAsOf": "2026-12-25",
             "forecastPeriod": null,
             "targetDate": null,
             "archivedValues": [
@@ -18376,13 +18376,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-hk",
@@ -18425,7 +18425,7 @@
       "market": "hk",
       "code": "02359",
       "name": "药明康德",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -18554,7 +18554,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -18569,7 +18569,7 @@
       "market": "hk",
       "code": "00823",
       "name": "领展房产基金",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -18698,7 +18698,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -18715,7 +18715,7 @@
       "name": "商汤",
       "sector": "软件服务",
       "currency": "HKD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 0.995,
         "date": "2026-12-24",
@@ -18807,13 +18807,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-hk",
@@ -18852,7 +18852,7 @@
       "name": "MiniMax（AI 大模型）",
       "sector": "软件服务",
       "currency": "HKD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 258.8,
         "date": "2026-12-24",
@@ -18944,13 +18944,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-hk",
@@ -18989,7 +18989,7 @@
       "name": "极兔速递",
       "sector": "工用运输",
       "currency": "HKD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 8.32,
         "date": "2026-12-24",
@@ -19082,13 +19082,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-hk",
@@ -19125,7 +19125,7 @@
       "market": "hk",
       "code": "01698",
       "name": "腾讯音乐",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -19247,7 +19247,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -19264,7 +19264,7 @@
       "name": "潍柴动力",
       "sector": "工业工程",
       "currency": "HKD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 21.2,
         "date": "2026-12-24",
@@ -19287,7 +19287,7 @@
           "inputs": {
             "quoteSymbol": "2338.HK",
             "rawEpsForward": 2.7835345,
-            "epsTrailingTwelveMonths": 1.68,
+            "epsTrailingTwelveMonths": 1.66,
             "epsForward": 2.7835345,
             "quoteCurrency": "HKD",
             "financialCurrency": "CNY",
@@ -19335,7 +19335,7 @@
           "inputs": {
             "quoteSymbol": "2338.HK",
             "dividendRate": 1.2,
-            "dividendYield": 5.72,
+            "dividendYield": 5.65,
             "currency": "HKD"
           },
           "values": null,
@@ -19359,7 +19359,7 @@
       "risk": "经营证伪（研究假设）：FY2026全年或2027年中报中扣非归母利润同比≤0，或发动机分部利润率较1H2026的约14.6%再下滑≥2个百分点时，撤回盈利上行假设；处置股权收益等一次性项目先桥接剔除。；现金证伪（研究假设）：未来两份报告中经营现金减购建长期资产不足覆盖现金分红（2026中期股息约44.67亿元），或应收账款增速持续显著高于收入增速（9M2026应收+22.5%对收入+6.2%，自算）时，下修估值与分红可持续性判断。；Q3单季收入+1.0%、归母-8.6%，增速明显放缓；9M利润增长含13.02亿元非流动资产处置收益。",
       "assumptions": [
         "价格基准：21.2 HKD（2026-12-24，snap-quote，非交易所认证收盘）",
-        "财务分母：来自 Yahoo 批量报价原始字段（TTM EPS=1.68，Forward EPS=2.7835345，BVPS=12.897788），按供应商报价证券字段用于 HKD 敏感性，非价格÷PE倒推；本轮未逐项独立核实财报币种与ADR/ADS换算，不能仅凭quote.currency认定转换已核实"
+        "财务分母：来自 Yahoo 批量报价原始字段（TTM EPS=1.66，Forward EPS=2.7835345，BVPS=12.897788），按供应商报价证券字段用于 HKD 敏感性，非价格÷PE倒推；本轮未逐项独立核实财报币种与ADR/ADS换算，不能仅凭quote.currency认定转换已核实"
       ],
       "missing": [
         "缺少满足数据契约的主锚数值与可复算三情景输入",
@@ -19372,13 +19372,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-hk",
@@ -19417,7 +19417,7 @@
       "name": "智谱",
       "sector": "软件服务",
       "currency": "HKD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 471,
         "date": "2026-12-24",
@@ -19435,12 +19435,12 @@
         {
           "name": "PE",
           "applicable": false,
-          "reason": "TTM EPS 为负（-11.64 HKD），持续盈利 PE 不适用；不以前瞻 EPS 替代正常化盈利",
+          "reason": "TTM EPS 为负（-11.2 HKD），持续盈利 PE 不适用；不以前瞻 EPS 替代正常化盈利",
           "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
           "inputs": {
             "quoteSymbol": "2513.HK",
             "rawEpsForward": -12.18274,
-            "epsTrailingTwelveMonths": -11.64,
+            "epsTrailingTwelveMonths": -11.2,
             "epsForward": -12.18274,
             "quoteCurrency": "HKD",
             "financialCurrency": "CNY",
@@ -19491,15 +19491,15 @@
         }
       ],
       "quality": "原研究质量证据：低（持续盈利/现金和估值尚未闭合）；证据可追溯：H1收入953.892百万元，同比+399.7%；云端部署毛利率由-0.4%转为24.6%。；资金补充：7月至9月股权配售与可转债净额合计约HK$706亿（31,374.95+15,664.13+23,610.24百万港元，按各公告），短期流动性压力低于融资前。；待验证护城河：公司以GLM系列迭代速度、单位Token推理成本（公司称较年初下降80%，未经独立核验）及国产芯片推理集群为优势候选；但H1企业级通用大模型收入下降54.6%、部分私有化客户迁移至API，说明客户转换成本低；缺市占率、付费留存与定价序列，不认证强护城河。",
-      "pricing": "现价 471.0 HKD（2026-12-24）；主锚未计值（insufficient）：PE：TTM EPS 为负（-11.64 HKD），持续盈利 PE 不适用；不以前瞻 EPS 替代正常化盈利；PEG：TTM EPS 为负或缺失，PEG 无意义；PB：软件/平台类的账面权益未必覆盖业务价值，须另核无形资产与投资资产构成；本批次不以PB作为主锚",
+      "pricing": "现价 471.0 HKD（2026-12-24）；主锚未计值（insufficient）：PE：TTM EPS 为负（-11.2 HKD），持续盈利 PE 不适用；不以前瞻 EPS 替代正常化盈利；PEG：TTM EPS 为负或缺失，PEG 无意义；PB：软件/平台类的账面权益未必覆盖业务价值，须另核无形资产与投资资产构成；本批次不以PB作为主锚",
       "expectations": "前瞻 EPS 市场共识 -12.18274 HKD；验证节点：2027-01-07：上市满12个月，全部现有股东（含创始人、员工平台、Legend Capital及美团相关SII）锁定期届满（来源：配发结果公告PDF物理页11-14）。；研究期限：研究至2027年底；云端API收入能否在毛利率爬升下持续高增、研发与算力投入能否收敛，以及2027-09-16可转债到期前现金是否足以偿付，待2026年报与2027中报验证；不将H1同比+399.7%外推为2027指引。",
       "risk": "经营证伪（研究假设）：2026年报或2027中报中，开放平台及API收入环比下降，或云端部署毛利率较H1的24.6%回落≥5个百分点，撤回量价齐升假设。；现金证伪（研究假设）：下一份报告中经营现金净流出继续扩大且期末现金+未动用募资不足以覆盖201.4亿元人民币可转债本金及银行借款，需按信用压力情景重估；不得以融资总额替代可用现金。；持续亏损：H1期内亏损20.72亿元、经营现金净流出33.74亿元，研发费用为收入的2.2倍。",
       "assumptions": [
         "价格基准：471.0 HKD（2026-12-24，snap-quote，非交易所认证收盘）",
-        "财务分母：来自 Yahoo 批量报价原始字段（TTM EPS=-11.64，Forward EPS=-12.18274，BVPS=11.640556），按供应商报价证券字段用于 HKD 敏感性，非价格÷PE倒推；本轮未逐项独立核实财报币种与ADR/ADS换算，不能仅凭quote.currency认定转换已核实"
+        "财务分母：来自 Yahoo 批量报价原始字段（TTM EPS=-11.2，Forward EPS=-12.18274，BVPS=11.640556），按供应商报价证券字段用于 HKD 敏感性，非价格÷PE倒推；本轮未逐项独立核实财报币种与ADR/ADS换算，不能仅凭quote.currency认定转换已核实"
       ],
       "missing": [
-        "盈利未闭合：TTM EPS (-11.64) 或前瞻 EPS (-12.18274) 为负或缺失，无法建立持续盈利主锚估值",
+        "盈利未闭合：TTM EPS (-11.2) 或前瞻 EPS (-12.18274) 为负或缺失，无法建立持续盈利主锚估值",
         "一手财报原件与交易所公告未在本批次逐家重读（使用冻结行情与原研究底稿）",
         "DCF 股权自由现金流模型参数与资本开支预测未纳入本批次自动计值",
         "报价币种HKD/财报币种CNY与ADR/ADS每股字段的独立转换桥接待核；供应商比率内部一致不等于一手验证"
@@ -19509,13 +19509,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-hk",
@@ -19552,7 +19552,7 @@
       "market": "hk",
       "code": "03750",
       "name": "宁德时代",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -19681,7 +19681,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -19696,7 +19696,7 @@
       "market": "hk",
       "code": "03993",
       "name": "洛阳钼业",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -19818,7 +19818,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -19833,7 +19833,7 @@
       "market": "hk",
       "code": "06181",
       "name": "老铺黄金",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -19962,7 +19962,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -19979,7 +19979,7 @@
       "name": "地平线机器人",
       "sector": "软件服务",
       "currency": "HKD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 3.62,
         "date": "2026-12-24",
@@ -20071,13 +20071,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-hk",
@@ -20116,7 +20116,7 @@
       "name": "零跑汽车",
       "sector": "汽车",
       "currency": "HKD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 28.8,
         "date": "2026-12-24",
@@ -20208,13 +20208,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-hk",
@@ -20251,7 +20251,7 @@
       "market": "hk",
       "code": "09901",
       "name": "新东方",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -20366,7 +20366,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -20383,7 +20383,7 @@
       "name": "天数智芯",
       "sector": "半导体",
       "currency": "HKD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 45.36,
         "date": "2026-12-24",
@@ -20475,13 +20475,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-hk",
@@ -20518,7 +20518,7 @@
       "market": "hk",
       "code": "00148",
       "name": "建滔集团",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -20654,7 +20654,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -20669,7 +20669,7 @@
       "market": "hk",
       "code": "01729",
       "name": "汇聚科技",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -20777,7 +20777,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -20792,7 +20792,7 @@
       "market": "hk",
       "code": "01888",
       "name": "建滔积层板",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -20935,7 +20935,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -20950,7 +20950,7 @@
       "market": "hk",
       "code": "02018",
       "name": "瑞声科技",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -21058,7 +21058,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -21073,7 +21073,7 @@
       "market": "hk",
       "code": "02475",
       "name": "立讯精密",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -21209,7 +21209,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -21224,7 +21224,7 @@
       "market": "hk",
       "code": "02476",
       "name": "胜宏科技",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -21332,7 +21332,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -21347,7 +21347,7 @@
       "market": "hk",
       "code": "02525",
       "name": "禾赛-W",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -21462,7 +21462,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -21477,7 +21477,7 @@
       "market": "hk",
       "code": "02577",
       "name": "英诺赛科",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -21609,7 +21609,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -21624,7 +21624,7 @@
       "market": "hk",
       "code": "02706",
       "name": "海致科技集团",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -21756,7 +21756,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -21771,7 +21771,7 @@
       "market": "hk",
       "code": "03308",
       "name": "中际旭创",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -21907,7 +21907,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -21922,7 +21922,7 @@
       "market": "hk",
       "code": "03317",
       "name": "迅策",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -22052,7 +22052,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -22067,7 +22067,7 @@
       "market": "hk",
       "code": "03896",
       "name": "金山云",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -22184,7 +22184,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -22199,7 +22199,7 @@
       "market": "hk",
       "code": "06082",
       "name": "壁仞科技",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -22352,7 +22352,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -22367,7 +22367,7 @@
       "market": "hk",
       "code": "06809",
       "name": "澜起科技",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -22482,7 +22482,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -22497,7 +22497,7 @@
       "market": "hk",
       "code": "06869",
       "name": "长飞光纤光缆",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -22612,7 +22612,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -22627,7 +22627,7 @@
       "market": "hk",
       "code": "09678",
       "name": "云知声",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -22751,7 +22751,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -22766,7 +22766,7 @@
       "market": "hk",
       "code": "09880",
       "name": "优必选",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "HKD",
       "status": "conditional",
       "price": {
@@ -22905,7 +22905,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],

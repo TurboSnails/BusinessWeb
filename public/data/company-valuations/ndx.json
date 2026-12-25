@@ -28,12 +28,12 @@
     },
     {
       "id": "quote",
-      "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+      "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
       "fetchedAt": null
     },
     {
       "id": "yahoo-batch",
-      "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
+      "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
       "fetchedAt": null
     },
     {
@@ -47,8 +47,8 @@
       "fetchedAt": null
     }
   ],
-  "asOf": "2026-12-24",
-  "generatedAt": "2026-12-25T21:15:44.608Z",
+  "asOf": "2026-12-25",
+  "generatedAt": "2026-12-25T22:30:18.952Z",
   "frequency": "daily",
   "expectedLagDays": 3,
   "calendar": "us",
@@ -67,7 +67,7 @@
       "market": "ndx",
       "code": "ALNY",
       "name": "Alnylam（罕见病药）",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "USD",
       "status": "conditional",
       "price": {
@@ -189,7 +189,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -206,7 +206,7 @@
       "name": "Astera Labs（芯片）",
       "sector": "信息技术",
       "currency": "USD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 207.05,
         "date": "2026-12-24",
@@ -264,7 +264,7 @@
             "dcfPrefillFY": "2025-12-31",
             "researchBase": "原研究假设（未重估）：Scorpio 放量，2027 营收约 US$27 亿、非 GAAP 净利率 38%：EPS US$5.60 × 55×",
             "researchMultiple": "55× PE",
-            "quoteAsOf": "2026-12-24",
+            "quoteAsOf": "2026-12-25",
             "forecastPeriod": null,
             "targetDate": null
           },
@@ -326,7 +326,7 @@
         }
       ],
       "quality": "原研究口径（未重核）：中：订单与指引强，但客户集中于少数云厂商与 GPU 平台，估值对增速容错极低；高毛利：Q2 GAAP 毛利率 73.3%、非 GAAP 73.7%，营收近四季环比持续抬升（US$2.71 亿 → 3.08 亿 → 3.92 亿）；技术与生态：重定时器与交换芯片已进入主流 AI 服务器参考设计，客户认证周期长、转换成本高",
-      "pricing": "2026-12-24 快照的前瞻每股收益为 7.23386 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 253.19 / 397.86 / 470.2 USD，不计算年化回报。",
+      "pricing": "2026-12-25 快照的前瞻每股收益为 7.23386 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 253.19 / 397.86 / 470.2 USD，不计算年化回报。",
       "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 一致预期 7.23（供应商口径）；验证节点：2026Q3 财报：待公告（按往年节奏约 11 月初）；验证营收是否 ≥ US$5.4 亿、毛利率、Q4 指引；持续期：Scorpio 放量可见度到 2027 年；增速从 +104% 回落是确定的，关键看回落后的基数",
       "risk": "Q3 营收低于 US$5.4 亿（验证：2026Q3 财报，约 11 月初，待公告）；非 GAAP 毛利率跌破 70%（验证：Q3 财报）；估值透支：TTM GAAP PE 193×，按 Q3 指引中值年化非 GAAP EPS 约 4.74 的 PE 约 82×；压力：悲观价 253.19 相对现价 +22.3%，倍数压缩情景而非下限，另需检融资与股权稀释",
       "assumptions": [
@@ -347,8 +347,8 @@
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、前瞻 EPS 一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "research-ndx",
@@ -384,7 +384,7 @@
       "name": "可口可乐欧洲太平洋",
       "sector": "日常消费",
       "currency": "USD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 116.32,
         "date": "2026-12-24",
@@ -440,7 +440,7 @@
             "priceUsed": 116.32,
             "researchBase": "原研究假设（未重估）：2026 指引兑现，2027 可比 EPS €4.76（+7%）× 20×",
             "researchMultiple": "20× PE",
-            "quoteAsOf": "2026-12-24",
+            "quoteAsOf": "2026-12-25",
             "forecastPeriod": null,
             "targetDate": null
           },
@@ -493,7 +493,7 @@
         }
       ],
       "quality": "原研究口径（未重核）：高（业务）/ 中（价格）：软饮需求稳定、现金流可预期，但历史倍数分位未取到 [MISSING]，且受汇率影响；业务稳：H1 日调整销量 +2.2%，FX 中性营收 +6.1%，可比营业利润 FX 中性 +8.1%；授权与规模：可口可乐系统的区域独家装瓶与分销权，规模优势使单位成本与渠道谈判占优",
-      "pricing": "2026-12-24 快照的前瞻每股收益为 5.5598617 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 94.52 / 111.2 / 122.32 USD，不计算年化回报。",
+      "pricing": "2026-12-25 快照的前瞻每股收益为 5.5598617 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 94.52 / 111.2 / 122.32 USD，不计算年化回报。",
       "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 一致预期 5.56（供应商口径）；验证节点：2026Q3 交易更新：待公告（按往年节奏约 10 月底至 11 月初）；验证销量、全年指引；持续期：现金流与回购可见度到 2027 年底；增速以中个位数为主，不是高增长",
       "risk": "H2 日调整销量转负（验证：2026Q3 交易更新，约 10 月底至 11 月初，待公告）；全年营业利润增速指引由 ~7% 下调（验证：Q3 更新）；杠杆偏高：2026-07-03 净债务 €102.84 亿；2025 年底净债务/可比 EBITDA 为 2.7×（公司口径，年报日期）；半年 EBITDA 不能直接年化出杠杆；压力：悲观价 94.52 相对现价 -18.7%，倍数压缩情景而非下限，另需检融资与股权稀释",
       "assumptions": [
@@ -513,8 +513,8 @@
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、前瞻 EPS 一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "research-ndx",
@@ -542,7 +542,7 @@
       "market": "ndx",
       "code": "CRWV",
       "name": "CoreWeave（出租 AI 机房）",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "USD",
       "status": "conditional",
       "price": {
@@ -673,7 +673,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -690,7 +690,7 @@
       "name": "Ferrovial（高速公路和机场）",
       "sector": "工业",
       "currency": "USD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 62.63,
         "date": "2026-12-24",
@@ -746,7 +746,7 @@
             "priceUsed": 62.63,
             "researchBase": "原研究假设（未重估）：美国管理车道增长兑现，EPS €0.95 × 55×",
             "researchMultiple": "55× PE",
-            "quoteAsOf": "2026-12-24",
+            "quoteAsOf": "2026-12-25",
             "forecastPeriod": null,
             "targetDate": null
           },
@@ -799,7 +799,7 @@
         }
       ],
       "quality": "原研究口径（未重核）：中：现金回报稳定、407 ETR 分红确定，但净利受资产出售时点扰动大，估值需分部 NAV 验证；现金回收强：H1 北美高速公路分红 €3.57 亿，407 ETR 批准 Q3 派息 CAD 5.5 亿；特许经营权：407 ETR 与美国管理车道为多年期特许经营，定价与经营权壁垒强",
-      "pricing": "2026-12-24 快照的前瞻每股收益为 1.4341356 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 64.54 / 78.88 / 86.05 USD，不计算年化回报。",
+      "pricing": "2026-12-25 快照的前瞻每股收益为 1.4341356 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 64.54 / 78.88 / 86.05 USD，不计算年化回报。",
       "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 一致预期 1.43（供应商口径）；验证节点：2026Q3 交易更新：待公告（按往年节奏约 11 月初）；验证建筑项目与 EBITDA 增速；持续期：美国管理车道与 407 ETR 现金流可见度到 2027 年底；净利是否扣除出售收益是主要口径问题",
       "risk": "建筑板块出现项目减值（验证：2026Q3 交易更新，约 11 月初，待公告）；407 ETR 派息被削减（验证：公告与 407 ETR 季度披露）；净利波动大：H1 净利 €2.58 亿，对比上年 €5.40 亿（含资产轮动收益），TTM 净利难代表经常性盈利；压力：悲观价 64.54 相对现价 +3.0%，倍数压缩情景而非下限，另需检融资与股权稀释",
       "assumptions": [
@@ -820,8 +820,8 @@
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、前瞻 EPS 一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "research-ndx",
@@ -851,7 +851,7 @@
       "name": "Strategy（买比特币的公司）",
       "sector": "信息技术",
       "currency": "USD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 65.9,
         "date": "2026-12-24",
@@ -965,8 +965,8 @@
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、前瞻 EPS 一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "research-ndx",
@@ -1000,7 +1000,7 @@
       "market": "ndx",
       "code": "NBIS",
       "name": "Nebius（出租 AI 机房）",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "USD",
       "status": "conditional",
       "price": {
@@ -1131,7 +1131,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -1146,7 +1146,7 @@
       "market": "ndx",
       "code": "RKLB",
       "name": "Rocket Lab（火箭）",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "USD",
       "status": "conditional",
       "price": {
@@ -1270,7 +1270,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -1287,7 +1287,7 @@
       "name": "汤森路透",
       "sector": "工业",
       "currency": "USD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 102.19,
         "date": "2026-12-24",
@@ -1343,7 +1343,7 @@
             "priceUsed": 102.19,
             "researchBase": "原研究假设（未重估）：指引兑现，2027 EPS US$4.50 × 25×（FCF 交叉：每股 FCF 约 US$5.3 × 21× ≈ US$111）",
             "researchMultiple": "25× PE",
-            "quoteAsOf": "2026-12-24",
+            "quoteAsOf": "2026-12-25",
             "forecastPeriod": null,
             "targetDate": null,
             "researchPeriodLabel": "2027 EPS"
@@ -1397,7 +1397,7 @@
         }
       ],
       "quality": "原研究口径（未重核）：中—高：订阅收入占比高、续约率稳，但 AI 替代的长期风险没有被财务数据排除；增长在加速：营收同比 +3.4% → +5.2% → +9.8% → +9.5%，三大业务有机增速升至 10%（公司 2026Q2 公告）；内容与数据：Westlaw 等权威法律内容库，积累数十年，对手难以复制",
-      "pricing": "2026-12-24 快照的前瞻每股收益为 4.69446 USD，未标明预测财年与财季范围。原稿写有 2027 EPS，只说明盈利期间。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 79.81 / 117.36 / 140.83 USD，不计算年化回报。",
+      "pricing": "2026-12-25 快照的前瞻每股收益为 4.69446 USD，未标明预测财年与财季范围。原稿写有 2027 EPS，只说明盈利期间。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 79.81 / 117.36 / 140.83 USD，不计算年化回报。",
       "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 一致预期 4.69（供应商口径）；验证节点：2026Q3 财报：待公告（按往年节奏约 11 月初）；验证有机增速、调整后 EBITDA 利润率、2026 指引；持续期：订阅与合同收入可见度到 2027 年底；增长约 8–10%，不是高增长",
       "risk": "三大业务有机增速降到 9% 以下（验证：2026Q3 财报，约 11 月初，待公告）；调整后 EBITDA 利润率低于 38%（验证：Q3 财报）；AI 替代风险：股价较高点 −40% 反映市场对生成式 AI 压低法律与研究信息定价的担忧，财务数据尚未显示恶化；压力：悲观价 79.81 相对现价 -21.9%，倍数压缩情景而非下限，另需检融资与股权稀释",
       "assumptions": [
@@ -1418,8 +1418,8 @@
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、前瞻 EPS 一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "research-ndx",

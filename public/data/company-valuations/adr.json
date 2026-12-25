@@ -23,7 +23,7 @@
     },
     {
       "id": "quote",
-      "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+      "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
       "fetchedAt": null
     },
     {
@@ -33,7 +33,7 @@
     },
     {
       "id": "yahoo-batch",
-      "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
+      "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
       "fetchedAt": null
     },
     {
@@ -62,8 +62,8 @@
       "fetchedAt": null
     }
   ],
-  "asOf": "2026-12-24",
-  "generatedAt": "2026-12-25T21:16:29.332Z",
+  "asOf": "2026-12-25",
+  "generatedAt": "2026-12-25T22:30:19.113Z",
   "frequency": "daily",
   "expectedLagDays": 3,
   "calendar": "us",
@@ -82,7 +82,7 @@
       "market": "adr",
       "code": "TSM",
       "name": "台积电",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "USD",
       "status": "conditional",
       "price": {
@@ -197,7 +197,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -212,7 +212,7 @@
       "market": "adr",
       "code": "ASML",
       "name": "阿斯麦",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "USD",
       "status": "conditional",
       "price": {
@@ -327,7 +327,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -342,7 +342,7 @@
       "market": "adr",
       "code": "NVO",
       "name": "诺和诺德",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "USD",
       "status": "conditional",
       "price": {
@@ -457,7 +457,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -472,7 +472,7 @@
       "market": "adr",
       "code": "SAP",
       "name": "SAP（企业软件）",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "USD",
       "status": "conditional",
       "price": {
@@ -587,7 +587,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -604,7 +604,7 @@
       "name": "丰田汽车",
       "sector": "可选消费",
       "currency": "USD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 221.43,
         "date": "2026-12-24",
@@ -653,7 +653,7 @@
             ],
             "researchBase": "TTM EPS US$22.69/ADS（供应商）；前瞻盈利较 TTM -30%（基准 = 供应商共识 epsForward，悲观 −30 个百分点、乐观 +20 个百分点，研究假设非公司指引）→ EPS US$15.78",
             "researchMultiple": "8× PE（汽车整车类假设，单一倍数方法，未校准历史分位）",
-            "quoteAsOf": "2026-12-24",
+            "quoteAsOf": "2026-12-25",
             "forecastPeriod": null,
             "targetDate": null
           },
@@ -704,7 +704,7 @@
           "inputs": {
             "quoteSymbol": "TM",
             "dividendRate": 6.25,
-            "dividendYield": 2.87,
+            "dividendYield": 2.82,
             "currency": "USD"
           },
           "values": null,
@@ -723,7 +723,7 @@
         }
       ],
       "quality": "原研究质量证据：经营事实可追溯；2027盈利持续性与价格确定性尚待证据；混动结构、销量和地域定价推动利润，金融业务须单独估值；本期经营事实有原件可追溯，见财务核读；竞争优势观察点：混动结构、销量和地域定价推动利润，金融业务须单独估值",
-      "pricing": "2026-12-24 快照的前瞻每股收益为 15.78 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 94.68 / 126.24 / 173.58 USD，不计算年化回报。",
+      "pricing": "2026-12-25 快照的前瞻每股收益为 15.78 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 94.68 / 126.24 / 173.58 USD，不计算年化回报。",
       "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 市场共识 15.78 USD；前瞻每股股息 6.25 USD；验证节点：后续两次业绩披露：销量、汽车营业利润、汇率敏感性、金融信用成本；确切日期待公司公告；研究期限：跟踪至2027年底；混动结构、销量和地域定价推动利润，金融业务须单独估值，后续两次财报先验证，不能保证持续增长",
       "risk": "关税、日元、材料和质量召回；连续两次已披露业绩若同口径经常性营业利润/税前利润同比均≤0，且量价/信用质量未改善，撤回盈利加速论点；若关键口径无法桥接，维持等待证据。此为研究证伪阈值，非管理层指引；关税、日元、材料和质量召回；压力测试：悲观情景价 94.68 相对现价 -57.2%，为倍数/盈利压力假设而非安全下限，需独立检验再融资与信用风险",
       "assumptions": [
@@ -743,13 +743,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-adr",
@@ -788,7 +788,7 @@
       "name": "索尼",
       "sector": "可选消费",
       "currency": "USD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 26.56,
         "date": "2026-12-24",
@@ -837,7 +837,7 @@
             ],
             "researchBase": "TTM EPS US$1.20/ADS（供应商）；前瞻盈利较 TTM -1%（基准 = 供应商共识 epsForward，悲观 −25 个百分点、乐观 +20 个百分点，研究假设非公司指引）→ EPS US$1.19",
             "researchMultiple": "18× PE（消费电子 / 娱乐类假设，单一倍数方法，未校准历史分位）",
-            "quoteAsOf": "2026-12-24",
+            "quoteAsOf": "2026-12-25",
             "forecastPeriod": null,
             "targetDate": null
           },
@@ -888,7 +888,7 @@
           "inputs": {
             "quoteSymbol": "SONY",
             "dividendRate": 0.19,
-            "dividendYield": 0.71,
+            "dividendYield": 0.7,
             "currency": "USD"
           },
           "values": null,
@@ -907,7 +907,7 @@
         }
       ],
       "quality": "原研究质量证据：经营事实可追溯；2027盈利持续性与价格确定性尚待证据；游戏服务、音乐版权复购与传感器结构驱动利润；本期经营事实有原件可追溯，见财务核读；竞争优势观察点：游戏服务、音乐版权复购与传感器结构驱动利润",
-      "pricing": "2026-12-24 快照的前瞻每股收益为 1.19 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 16.66 / 21.42 / 27.37 USD，不计算年化回报。",
+      "pricing": "2026-12-25 快照的前瞻每股收益为 1.19 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 16.66 / 21.42 / 27.37 USD，不计算年化回报。",
       "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 市场共识 1.19 USD；前瞻每股股息 0.19 USD；验证节点：后续两次业绩披露：G&NS利润、音乐利润、I&SS毛利率、分拆后持续经营EPS；确切日期待公司公告；研究期限：跟踪至2027年底；游戏服务、音乐版权复购与传感器结构驱动利润，后续两次财报先验证，不能保证持续增长",
       "risk": "游戏硬件周期、影视项目波动及金融分拆口径；连续两次已披露业绩若同口径经常性营业利润/税前利润同比均≤0，且量价/信用质量未改善，撤回盈利加速论点；若关键口径无法桥接，维持等待证据。此为研究证伪阈值，非管理层指引；游戏硬件周期、影视项目波动及金融分拆口径；压力测试：悲观情景价 16.66 相对现价 -37.3%，为倍数/盈利压力假设而非安全下限，需独立检验再融资与信用风险",
       "assumptions": [
@@ -927,13 +927,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-adr",
@@ -972,7 +972,7 @@
       "name": "阿斯利康",
       "sector": "医疗保健",
       "currency": "USD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 178.47,
         "date": "2026-12-24",
@@ -1021,7 +1021,7 @@
             ],
             "researchBase": "TTM EPS US$6.69/ADS（供应商）；前瞻盈利较 TTM +70%（基准 = 供应商共识 epsForward，悲观 −25 个百分点、乐观 +20 个百分点，研究假设非公司指引）→ EPS US$11.34",
             "researchMultiple": "15× PE（大型制药类假设，单一倍数方法，未校准历史分位）",
-            "quoteAsOf": "2026-12-24",
+            "quoteAsOf": "2026-12-25",
             "forecastPeriod": null,
             "targetDate": null
           },
@@ -1072,7 +1072,7 @@
           "inputs": {
             "quoteSymbol": "AZN",
             "dividendRate": 3.2,
-            "dividendYield": 1.84,
+            "dividendYield": 1.79,
             "currency": "USD"
           },
           "values": null,
@@ -1091,7 +1091,7 @@
         }
       ],
       "quality": "原研究质量证据：经营事实可追溯；2027盈利持续性与价格确定性尚待证据；新药上市、适应症扩展和地域渗透推动增长；本期经营事实有原件可追溯，见财务核读；竞争优势观察点：新药上市、适应症扩展和地域渗透推动增长",
-      "pricing": "2026-12-24 快照的前瞻每股收益为 11.25333 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 123.79 / 168.8 / 213.81 USD，不计算年化回报。",
+      "pricing": "2026-12-25 快照的前瞻每股收益为 11.25333 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 123.79 / 168.8 / 213.81 USD，不计算年化回报。",
       "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 市场共识 11.25333 USD；前瞻每股股息 3.2 USD；验证节点：后续两次业绩披露：产品收入、恒汇率增长、reported/core EPS桥接、研发；确切日期待公司公告；研究期限：跟踪至2027年底；新药上市、适应症扩展和地域渗透推动增长，后续两次财报先验证，不能保证持续增长",
       "risk": "专利到期、临床失败、合规与核心EPS调整；连续两次已披露业绩若同口径经常性营业利润/税前利润同比均≤0，且量价/信用质量未改善，撤回盈利加速论点；若关键口径无法桥接，维持等待证据。此为研究证伪阈值，非管理层指引；专利到期、临床失败、合规与核心EPS调整；压力测试：悲观情景价 123.79 相对现价 -30.6%，为倍数/盈利压力假设而非安全下限，需独立检验再融资与信用风险",
       "assumptions": [
@@ -1110,13 +1110,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-adr",
@@ -1155,7 +1155,7 @@
       "name": "诺华",
       "sector": "医疗保健",
       "currency": "USD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 152.55,
         "date": "2026-12-24",
@@ -1204,7 +1204,7 @@
             ],
             "researchBase": "TTM EPS US$6.60/ADS（供应商）；前瞻盈利较 TTM +49%（基准 = 供应商共识 epsForward，悲观 −25 个百分点、乐观 +20 个百分点，研究假设非公司指引）→ EPS US$9.80",
             "researchMultiple": "15× PE（大型制药类假设，单一倍数方法，未校准历史分位）",
-            "quoteAsOf": "2026-12-24",
+            "quoteAsOf": "2026-12-25",
             "forecastPeriod": null,
             "targetDate": null
           },
@@ -1255,7 +1255,7 @@
           "inputs": {
             "quoteSymbol": "NVS",
             "dividendRate": 4.74,
-            "dividendYield": 3.17,
+            "dividendYield": 3.11,
             "currency": "USD"
           },
           "values": null,
@@ -1274,7 +1274,7 @@
         }
       ],
       "quality": "原研究质量证据：经营事实可追溯；2027盈利持续性与价格确定性尚待证据；核心药物推广、适应症扩张与研发效率推动收入；本期经营事实有原件可追溯，见财务核读；竞争优势观察点：核心药物推广、适应症扩张与研发效率推动收入",
-      "pricing": "2026-12-24 快照的前瞻每股收益为 9.94595 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 109.41 / 149.19 / 188.97 USD，不计算年化回报。",
+      "pricing": "2026-12-25 快照的前瞻每股收益为 9.94595 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 109.41 / 149.19 / 188.97 USD，不计算年化回报。",
       "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 市场共识 9.94595 USD；前瞻每股股息 4.74 USD；验证节点：后续两次业绩披露：产品销量、core/IFRS盈利桥接、FCF、专利时间；确切日期待公司公告；研究期限：跟踪至2027年底；核心药物推广、适应症扩张与研发效率推动收入，后续两次财报先验证，不能保证持续增长",
       "risk": "专利损失、单品集中与收购整合；连续两次已披露业绩若同口径经常性营业利润/税前利润同比均≤0，且量价/信用质量未改善，撤回盈利加速论点；若关键口径无法桥接，维持等待证据。此为研究证伪阈值，非管理层指引；专利损失、单品集中与收购整合；压力测试：悲观情景价 109.41 相对现价 -28.3%，为倍数/盈利压力假设而非安全下限，需独立检验再融资与信用风险",
       "assumptions": [
@@ -1293,13 +1293,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-adr",
@@ -1336,7 +1336,7 @@
       "market": "adr",
       "code": "SNY",
       "name": "赛诺菲",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "USD",
       "status": "conditional",
       "price": {
@@ -1451,7 +1451,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -1466,7 +1466,7 @@
       "market": "adr",
       "code": "GSK",
       "name": "葛兰素史克",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "USD",
       "status": "conditional",
       "price": {
@@ -1581,7 +1581,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -1598,7 +1598,7 @@
       "name": "壳牌",
       "sector": "能源",
       "currency": "USD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 98.05,
         "date": "2026-12-24",
@@ -1611,9 +1611,9 @@
       },
       "status": "conditional",
       "value": {
-        "low": 79.76,
-        "base": 113.94,
-        "high": 148.12,
+        "low": 79.45,
+        "base": 113.5,
+        "high": 147.55,
         "kind": "undated",
         "date": null,
         "primaryMethod": "PE"
@@ -1624,19 +1624,19 @@
         "priceDate": "2026-12-24",
         "low": -0.19,
         "base": 0.16,
-        "high": 0.51
+        "high": 0.5
       },
       "methods": [
         {
           "name": "PE",
           "applicable": true,
-          "reason": "盈利为正（TTM 11.52 USD，前瞻 11.39376 USD），PE 适用；直接按披露前瞻 EPS × 研究情景倍数 (7×/10×/13×) 重算，无隐藏系数",
+          "reason": "盈利为正（TTM 11.52 USD，前瞻 11.35011 USD），PE 适用；直接按披露前瞻 EPS × 研究情景倍数 (7×/10×/13×) 重算，无隐藏系数",
           "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
           "inputs": {
             "quoteSymbol": "SHEL",
-            "rawEpsForward": 11.39376,
+            "rawEpsForward": 11.35011,
             "epsTrailingTwelveMonths": 11.52,
-            "epsForward": 11.39376,
+            "epsForward": 11.35011,
             "quoteCurrency": "USD",
             "financialCurrency": "USD",
             "priceUsed": 98.05,
@@ -1647,14 +1647,14 @@
             ],
             "researchBase": "TTM EPS US$9.06/ADS（供应商）；前瞻盈利较 TTM +16%（基准 = 供应商共识 epsForward，悲观 −30 个百分点、乐观 +20 个百分点，研究假设非公司指引）→ EPS US$10.48",
             "researchMultiple": "10× PE（石油天然气类假设，单一倍数方法，未校准历史分位）",
-            "quoteAsOf": "2026-12-24",
+            "quoteAsOf": "2026-12-25",
             "forecastPeriod": null,
             "targetDate": null
           },
           "values": [
-            79.76,
-            113.94,
-            148.12
+            79.45,
+            113.5,
+            147.55
           ],
           "sourceIds": [
             "yahoo-batch",
@@ -1668,7 +1668,7 @@
           "formula": "PE ÷ 增长率百分数；目标价=EPS × 目标 PEG × 增长百分数",
           "inputs": {
             "growthPercent": 124,
-            "yahooForwardPE": 8.605588
+            "yahooForwardPE": 8.638683
           },
           "values": null,
           "sourceIds": [
@@ -1698,7 +1698,7 @@
           "inputs": {
             "quoteSymbol": "SHEL",
             "dividendRate": 3.12,
-            "dividendYield": 3.28,
+            "dividendYield": 3.19,
             "currency": "USD"
           },
           "values": null,
@@ -1717,14 +1717,14 @@
         }
       ],
       "quality": "原研究质量证据：经营事实可追溯；2027盈利持续性与价格确定性尚待证据；LNG产销和综合业务现金流提供穿越周期能力；本期经营事实有原件可追溯，见财务核读；竞争优势观察点：LNG产销和综合业务现金流提供穿越周期能力",
-      "pricing": "2026-12-24 快照的前瞻每股收益为 11.39376 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 79.76 / 113.94 / 148.12 USD，不计算年化回报。",
-      "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 市场共识 11.39376 USD；前瞻每股股息 3.12 USD；验证节点：后续两次业绩披露：LNG产量、realised价格、CFFO、现金资本开支、净债务；确切日期待公司公告；研究期限：跟踪至2027年底；LNG产销和综合业务现金流提供穿越周期能力，后续两次财报先验证，不能保证持续增长",
-      "risk": "油气价格下行、项目成本和资产减值；连续两次已披露业绩若同口径经常性营业利润/税前利润同比均≤0，且量价/信用质量未改善，撤回盈利加速论点；若关键口径无法桥接，维持等待证据。此为研究证伪阈值，非管理层指引；油气价格下行、项目成本和资产减值；压力测试：悲观情景价 79.76 相对现价 -18.7%，为倍数/盈利压力假设而非安全下限，需独立检验再融资与信用风险",
+      "pricing": "2026-12-25 快照的前瞻每股收益为 11.35011 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 79.45 / 113.5 / 147.55 USD，不计算年化回报。",
+      "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 市场共识 11.35011 USD；前瞻每股股息 3.12 USD；验证节点：后续两次业绩披露：LNG产量、realised价格、CFFO、现金资本开支、净债务；确切日期待公司公告；研究期限：跟踪至2027年底；LNG产销和综合业务现金流提供穿越周期能力，后续两次财报先验证，不能保证持续增长",
+      "risk": "油气价格下行、项目成本和资产减值；连续两次已披露业绩若同口径经常性营业利润/税前利润同比均≤0，且量价/信用质量未改善，撤回盈利加速论点；若关键口径无法桥接，维持等待证据。此为研究证伪阈值，非管理层指引；油气价格下行、项目成本和资产减值；压力测试：悲观情景价 79.45 相对现价 -19.0%，为倍数/盈利压力假设而非安全下限，需独立检验再融资与信用风险",
       "assumptions": [
-        "主锚采用 PE 方法，三档数值 [79.76, 113.94, 148.12] USD",
+        "主锚采用 PE 方法，三档数值 [79.45, 113.5, 147.55] USD",
         "因前瞻财务预测与情景倍数兑现时点未做独立现金流期限认证，标记为 undated 条件敏感性，不贴今日内在价值或低估标签",
         "价格基准：98.05 USD（2026-12-24，snap-quote，非交易所认证收盘）",
-        "财务分母：来自 Yahoo 批量报价原始字段（TTM EPS=11.52，Forward EPS=11.39376，BVPS=69.268），按供应商报价证券字段用于 USD 敏感性，非价格÷PE倒推；本轮未逐项独立核实财报币种与ADR/ADS换算，不能仅凭quote.currency认定转换已核实"
+        "财务分母：来自 Yahoo 批量报价原始字段（TTM EPS=11.52，Forward EPS=11.35011，BVPS=69.268），按供应商报价证券字段用于 USD 敏感性，非价格÷PE倒推；本轮未逐项独立核实财报币种与ADR/ADS换算，不能仅凭quote.currency认定转换已核实"
       ],
       "missing": [
         "核对同一证券的预测期、每股盈利口径及倍数适用日。",
@@ -1737,13 +1737,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-adr",
@@ -1782,7 +1782,7 @@
       "name": "道达尔能源",
       "sector": "能源",
       "currency": "USD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 84.92,
         "date": "2026-12-24",
@@ -1831,7 +1831,7 @@
             ],
             "researchBase": "TTM EPS US$7.99/ADS（供应商）；前瞻盈利较 TTM +37%（基准 = 供应商共识 epsForward，悲观 −30 个百分点、乐观 +20 个百分点，研究假设非公司指引）→ EPS US$10.95",
             "researchMultiple": "10× PE（石油天然气类假设，单一倍数方法，未校准历史分位）",
-            "quoteAsOf": "2026-12-24",
+            "quoteAsOf": "2026-12-25",
             "forecastPeriod": null,
             "targetDate": null
           },
@@ -1882,7 +1882,7 @@
           "inputs": {
             "quoteSymbol": "TTE",
             "dividendRate": 3.84,
-            "dividendYield": 4.62,
+            "dividendYield": 4.52,
             "currency": "USD"
           },
           "values": null,
@@ -1901,7 +1901,7 @@
         }
       ],
       "quality": "原研究质量证据：经营事实可追溯；2027盈利持续性与价格确定性尚待证据；上游产量、LNG和电力组合提高多元现金流；本期经营事实有原件可追溯，见财务核读；竞争优势观察点：上游产量、LNG和电力组合提高多元现金流",
-      "pricing": "2026-12-24 快照的前瞻每股收益为 12.17288 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 85.21 / 121.73 / 158.25 USD，不计算年化回报。",
+      "pricing": "2026-12-25 快照的前瞻每股收益为 12.17288 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 85.21 / 121.73 / 158.25 USD，不计算年化回报。",
       "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 市场共识 12.17288 USD；前瞻每股股息 3.84 USD；验证节点：后续两次业绩披露：产量、adjusted net income与IFRS、现金流、净债务；确切日期待公司公告；研究期限：跟踪至2027年底；上游产量、LNG和电力组合提高多元现金流，后续两次财报先验证，不能保证持续增长",
       "risk": "商品周期、项目执行和低碳投入回报；连续两次已披露业绩若同口径经常性营业利润/税前利润同比均≤0，且量价/信用质量未改善，撤回盈利加速论点；若关键口径无法桥接，维持等待证据。此为研究证伪阈值，非管理层指引；商品周期、项目执行和低碳投入回报；压力测试：悲观情景价 85.21 相对现价 +0.3%，为倍数/盈利压力假设而非安全下限，需独立检验再融资与信用风险",
       "assumptions": [
@@ -1921,13 +1921,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-adr",
@@ -1966,7 +1966,7 @@
       "name": "英国石油",
       "sector": "能源",
       "currency": "USD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 43.45,
         "date": "2026-12-24",
@@ -2015,7 +2015,7 @@
             ],
             "researchBase": "TTM EPS US$2.02/ADS（供应商）；前瞻盈利较 TTM +178%（基准 = 供应商共识 epsForward，悲观 −30 个百分点、乐观 +20 个百分点，研究假设非公司指引）→ EPS US$5.62",
             "researchMultiple": "10× PE（石油天然气类假设，单一倍数方法，未校准历史分位）",
-            "quoteAsOf": "2026-12-24",
+            "quoteAsOf": "2026-12-25",
             "forecastPeriod": null,
             "targetDate": null
           },
@@ -2066,7 +2066,7 @@
           "inputs": {
             "quoteSymbol": "BP",
             "dividendRate": 2.08,
-            "dividendYield": 4.87,
+            "dividendYield": 4.78,
             "currency": "USD"
           },
           "values": null,
@@ -2085,7 +2085,7 @@
         }
       ],
       "quality": "原研究质量证据：经营事实可追溯；2027盈利持续性与价格确定性尚待证据；上游产量、成本重整和资本配置能否恢复现金；本期经营事实有原件可追溯，见财务核读；竞争优势观察点：上游产量、成本重整和资本配置能否恢复现金",
-      "pricing": "2026-12-24 快照的前瞻每股收益为 6.2797 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 43.96 / 62.8 / 81.64 USD，不计算年化回报。",
+      "pricing": "2026-12-25 快照的前瞻每股收益为 6.2797 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 43.96 / 62.8 / 81.64 USD，不计算年化回报。",
       "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 市场共识 6.2797 USD；前瞻每股股息 2.08 USD；验证节点：后续两次业绩披露：underlying RC利润桥接、净债务、CFFO、资本开支；确切日期待公司公告；研究期限：跟踪至2027年底；上游产量、成本重整和资本配置能否恢复现金，后续两次财报先验证，不能保证持续增长",
       "risk": "较高负债、减值、处置收益及能源转型投资；连续两次已披露业绩若同口径经常性营业利润/税前利润同比均≤0，且量价/信用质量未改善，撤回盈利加速论点；若关键口径无法桥接，维持等待证据。此为研究证伪阈值，非管理层指引；较高负债、减值、处置收益及能源转型投资；压力测试：悲观情景价 43.96 相对现价 +1.2%，为倍数/盈利压力假设而非安全下限，需独立检验再融资与信用风险",
       "assumptions": [
@@ -2105,13 +2105,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-adr",
@@ -2148,7 +2148,7 @@
       "market": "adr",
       "code": "HSBC",
       "name": "汇丰控股",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "USD",
       "status": "conditional",
       "price": {
@@ -2270,7 +2270,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -2287,7 +2287,7 @@
       "name": "三菱日联金融",
       "sector": "金融",
       "currency": "USD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 19.04,
         "date": "2026-12-24",
@@ -2358,7 +2358,7 @@
           "inputs": {
             "quoteSymbol": "MUFG",
             "dividendRate": 0.6,
-            "dividendYield": 3.16,
+            "dividendYield": 3.14,
             "currency": "USD"
           },
           "values": null,
@@ -2397,13 +2397,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-adr",
@@ -2442,7 +2442,7 @@
       "name": "三井住友金融",
       "sector": "金融",
       "currency": "USD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 22.14,
         "date": "2026-12-24",
@@ -2513,7 +2513,7 @@
           "inputs": {
             "quoteSymbol": "SMFG",
             "dividendRate": 0.67,
-            "dividendYield": 3.03,
+            "dividendYield": 3,
             "currency": "USD"
           },
           "values": null,
@@ -2552,13 +2552,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-adr",
@@ -2597,7 +2597,7 @@
       "name": "多伦多道明银行",
       "sector": "金融",
       "currency": "USD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 109.85,
         "date": "2026-12-24",
@@ -2667,8 +2667,8 @@
           "formula": "每股股息（DPS）÷ 目标股息率（悲观/基准/乐观）",
           "inputs": {
             "quoteSymbol": "TD",
-            "dividendRate": 3.2,
-            "dividendYield": 2.98,
+            "dividendRate": 3.23,
+            "dividendYield": 2.94,
             "currency": "USD"
           },
           "values": null,
@@ -2688,7 +2688,7 @@
       ],
       "quality": "原研究质量证据：经营事实可追溯；2027盈利持续性与价格确定性尚待证据；加拿大银行、财富业务和美国业务整改后的盈利；本期经营事实有原件可追溯，见财务核读；竞争优势观察点：加拿大银行、财富业务和美国业务整改后的盈利",
       "pricing": "现价 109.85 USD（2026-12-24）；主锚未计值（insufficient）：PE：银行/金融类优先采用股息率法或普通股 PB-ROE，单一 PE 无法反映资产质量与资本约束；PEG：增速为零或负，PEG 不适用；PB：旧 numericDraft 缺乏同口径已核实的 BVPS、可持续 ROE、CoE 及 ADR 汇率/换股比例桥接，且供应商 BVPS 存在 ADR 折算歧义，不能直接作为可复算模型，估值置空并解释",
-      "expectations": "前瞻 EPS 市场共识 8.808109 USD；前瞻每股股息 3.2 USD；验证节点：后续两次业绩披露：reported/adjusted EPS桥接、美国资产、费用、CET1；确切日期待公司公告；研究期限：跟踪至2027年底；加拿大银行、财富业务和美国业务整改后的盈利，后续两次财报先验证，不能保证持续增长",
+      "expectations": "前瞻 EPS 市场共识 8.808109 USD；前瞻每股股息 3.23 USD；验证节点：后续两次业绩披露：reported/adjusted EPS桥接、美国资产、费用、CET1；确切日期待公司公告；研究期限：跟踪至2027年底；加拿大银行、财富业务和美国业务整改后的盈利，后续两次财报先验证，不能保证持续增长",
       "risk": "反洗钱整改、美国资产上限、处置/罚款一次性项目；连续两次已披露业绩若同口径经常性营业利润/税前利润同比均≤0，且量价/信用质量未改善，撤回盈利加速论点；若关键口径无法桥接，维持等待证据。此为研究证伪阈值，非管理层指引；反洗钱整改、美国资产上限、处置/罚款一次性项目",
       "assumptions": [
         "价格基准：109.85 USD（2026-12-24，snap-quote，非交易所认证收盘）",
@@ -2705,13 +2705,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-adr",
@@ -2750,7 +2750,7 @@
       "name": "加拿大皇家银行",
       "sector": "金融",
       "currency": "USD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 183.25,
         "date": "2026-12-24",
@@ -2820,8 +2820,8 @@
           "formula": "每股股息（DPS）÷ 目标股息率（悲观/基准/乐观）",
           "inputs": {
             "quoteSymbol": "RY",
-            "dividendRate": 5.22,
-            "dividendYield": 2.91,
+            "dividendRate": 5.26,
+            "dividendYield": 2.87,
             "currency": "USD"
           },
           "values": null,
@@ -2841,7 +2841,7 @@
       ],
       "quality": "原研究质量证据：经营事实可追溯；2027盈利持续性与价格确定性尚待证据；银行、财富与资本市场的收入多元化；本期经营事实有原件可追溯，见财务核读；竞争优势观察点：银行、财富与资本市场的收入多元化",
       "pricing": "现价 183.25 USD（2026-12-24）；主锚未计值（insufficient）：PE：银行/金融类优先采用股息率法或普通股 PB-ROE，单一 PE 无法反映资产质量与资本约束；PEG：金融企业盈利受息差与信贷周期驱动，不机械适用 PEG；PB：银行/保险/金融的目标PB取决于可持续ROE、股权成本与监管资本；原研究未给出这三项的同口径依据",
-      "expectations": "前瞻 EPS 市场共识 12.739766 USD；前瞻每股股息 5.22 USD；验证节点：后续两次业绩披露：分部利润、信用成本、CET1、reported/adjusted EPS；确切日期待公司公告；研究期限：跟踪至2027年底；银行、财富与资本市场的收入多元化，后续两次财报先验证，不能保证持续增长",
+      "expectations": "前瞻 EPS 市场共识 12.739766 USD；前瞻每股股息 5.26 USD；验证节点：后续两次业绩披露：分部利润、信用成本、CET1、reported/adjusted EPS；确切日期待公司公告；研究期限：跟踪至2027年底；银行、财富与资本市场的收入多元化，后续两次财报先验证，不能保证持续增长",
       "risk": "信用损失、住房风险及并购整合；连续两次已披露业绩若同口径经常性营业利润/税前利润同比均≤0，且量价/信用质量未改善，撤回盈利加速论点；若关键口径无法桥接，维持等待证据。此为研究证伪阈值，非管理层指引；信用损失、住房风险及并购整合",
       "assumptions": [
         "价格基准：183.25 USD（2026-12-24，snap-quote，非交易所认证收盘）",
@@ -2860,13 +2860,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-adr",
@@ -2905,7 +2905,7 @@
       "name": "Shopify（开网店软件）",
       "sector": "信息技术",
       "currency": "USD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 179.99,
         "date": "2026-12-24",
@@ -2954,7 +2954,7 @@
             ],
             "researchBase": "TTM EPS US$1.49/ADS（供应商）；前瞻盈利较 TTM +65%（基准 = 供应商共识 epsForward，悲观 −35 个百分点、乐观 +20 个百分点，研究假设非公司指引）→ EPS US$2.46",
             "researchMultiple": "32× PE（全球互联网 / 平台成长类假设，单一倍数方法，未校准历史分位）",
-            "quoteAsOf": "2026-12-24",
+            "quoteAsOf": "2026-12-25",
             "forecastPeriod": null,
             "targetDate": null
           },
@@ -3008,7 +3008,7 @@
         }
       ],
       "quality": "原研究质量证据：经营事实可追溯；2027盈利持续性与价格确定性尚待证据；GMV、支付渗透和商户订阅推动增长；本期经营事实有原件可追溯，见财务核读；竞争优势观察点：GMV、支付渗透和商户订阅推动增长",
-      "pricing": "2026-12-24 快照的前瞻每股收益为 2.46587 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 54.25 / 78.91 / 103.57 USD，不计算年化回报。",
+      "pricing": "2026-12-25 快照的前瞻每股收益为 2.46587 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 54.25 / 78.91 / 103.57 USD，不计算年化回报。",
       "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 市场共识 2.46587 USD；验证节点：后续两次业绩披露：GMV、merchant/subscription收入、FCF、SBC、投资损益；确切日期待公司公告；研究期限：跟踪至2027年底；GMV、支付渗透和商户订阅推动增长，后续两次财报先验证，不能保证持续增长",
       "risk": "商户消费周期、支付低毛利结构、SBC与投资重估；连续两次已披露业绩若同口径经常性营业利润/税前利润同比均≤0，且量价/信用质量未改善，撤回盈利加速论点；若关键口径无法桥接，维持等待证据。此为研究证伪阈值，非管理层指引；商户消费周期、支付低毛利结构、SBC与投资重估；压力测试：悲观情景价 54.25 相对现价 -69.9%，为倍数/盈利压力假设而非安全下限，需独立检验再融资与信用风险",
       "assumptions": [
@@ -3027,13 +3027,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-adr",
@@ -3072,7 +3072,7 @@
       "name": "Spotify（听歌软件）",
       "sector": "通信服务",
       "currency": "USD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 621.6,
         "date": "2026-12-24",
@@ -3104,12 +3104,12 @@
         {
           "name": "PE",
           "applicable": true,
-          "reason": "盈利为正（TTM 16.4 USD，前瞻 17.17143 USD），PE 适用；直接按披露前瞻 EPS × 研究情景倍数 (22×/32×/42×) 重算，无隐藏系数",
+          "reason": "盈利为正（TTM 16.41 USD，前瞻 17.17143 USD），PE 适用；直接按披露前瞻 EPS × 研究情景倍数 (22×/32×/42×) 重算，无隐藏系数",
           "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
           "inputs": {
             "quoteSymbol": "SPOT",
             "rawEpsForward": 17.17143,
-            "epsTrailingTwelveMonths": 16.4,
+            "epsTrailingTwelveMonths": 16.41,
             "epsForward": 17.17143,
             "quoteCurrency": "USD",
             "financialCurrency": "EUR",
@@ -3121,7 +3121,7 @@
             ],
             "researchBase": "TTM EPS US$17.02/ADS（供应商）；前瞻盈利较 TTM +1%（基准 = 供应商共识 epsForward，悲观 −35 个百分点、乐观 +20 个百分点，研究假设非公司指引）→ EPS US$17.18",
             "researchMultiple": "32× PE（全球互联网 / 平台成长类假设，单一倍数方法，未校准历史分位）",
-            "quoteAsOf": "2026-12-24",
+            "quoteAsOf": "2026-12-25",
             "forecastPeriod": null,
             "targetDate": null
           },
@@ -3175,14 +3175,14 @@
         }
       ],
       "quality": "原研究质量证据：经营事实可追溯；2027盈利持续性与价格确定性尚待证据；付费用户、ARPU、版权结构和广告变现；本期经营事实有原件可追溯，见财务核读；竞争优势观察点：付费用户、ARPU、版权结构和广告变现",
-      "pricing": "2026-12-24 快照的前瞻每股收益为 17.17143 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 377.77 / 549.49 / 721.2 USD，不计算年化回报。",
+      "pricing": "2026-12-25 快照的前瞻每股收益为 17.17143 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 377.77 / 549.49 / 721.2 USD，不计算年化回报。",
       "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 市场共识 17.17143 USD；验证节点：后续两次业绩披露：付费用户、ARPU、毛利率、operating income及FCF；确切日期待公司公告；研究期限：跟踪至2027年底；付费用户、ARPU、版权结构和广告变现，后续两次财报先验证，不能保证持续增长",
       "risk": "版权成本、广告周期、工资税与SBC波动；连续两次已披露业绩若同口径经常性营业利润/税前利润同比均≤0，且量价/信用质量未改善，撤回盈利加速论点；若关键口径无法桥接，维持等待证据。此为研究证伪阈值，非管理层指引；版权成本、广告周期、工资税与SBC波动；压力测试：悲观情景价 377.77 相对现价 -39.2%，为倍数/盈利压力假设而非安全下限，需独立检验再融资与信用风险",
       "assumptions": [
         "主锚采用 PE 方法，三档数值 [377.77, 549.49, 721.2] USD",
         "因前瞻财务预测与情景倍数兑现时点未做独立现金流期限认证，标记为 undated 条件敏感性，不贴今日内在价值或低估标签",
         "价格基准：621.6 USD（2026-12-24，snap-quote，非交易所认证收盘）",
-        "财务分母：来自 Yahoo 批量报价原始字段（TTM EPS=16.4，Forward EPS=17.17143，BVPS=47.779053），按供应商报价证券字段用于 USD 敏感性，非价格÷PE倒推；本轮未逐项独立核实财报币种与ADR/ADS换算，不能仅凭quote.currency认定转换已核实"
+        "财务分母：来自 Yahoo 批量报价原始字段（TTM EPS=16.41，Forward EPS=17.17143，BVPS=47.779053），按供应商报价证券字段用于 USD 敏感性，非价格÷PE倒推；本轮未逐项独立核实财报币种与ADR/ADS换算，不能仅凭quote.currency认定转换已核实"
       ],
       "missing": [
         "核对同一证券的预测期、每股盈利口径及倍数适用日。",
@@ -3195,13 +3195,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-adr",
@@ -3238,7 +3238,7 @@
       "market": "adr",
       "code": "ARM",
       "name": "Arm 控股",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "USD",
       "status": "conditional",
       "price": {
@@ -3360,7 +3360,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -3377,7 +3377,7 @@
       "name": "本田汽车",
       "sector": "可选消费",
       "currency": "USD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 35.36,
         "date": "2026-12-24",
@@ -3448,7 +3448,7 @@
           "inputs": {
             "quoteSymbol": "HMC",
             "dividendRate": 1.3,
-            "dividendYield": 3.73,
+            "dividendYield": 3.69,
             "currency": "USD"
           },
           "values": null,
@@ -3486,13 +3486,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-adr",
@@ -3531,7 +3531,7 @@
       "name": "埃尼",
       "sector": "能源",
       "currency": "USD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 52.33,
         "date": "2026-12-24",
@@ -3580,7 +3580,7 @@
             ],
             "researchBase": "TTM EPS US$2.86/ADS（供应商）；前瞻盈利较 TTM +129%（基准 = 供应商共识 epsForward，悲观 −30 个百分点、乐观 +20 个百分点，研究假设非公司指引）→ EPS US$6.56",
             "researchMultiple": "10× PE（石油天然气类假设，单一倍数方法，未校准历史分位）",
-            "quoteAsOf": "2026-12-24",
+            "quoteAsOf": "2026-12-25",
             "forecastPeriod": null,
             "targetDate": null
           },
@@ -3631,7 +3631,7 @@
           "inputs": {
             "quoteSymbol": "E",
             "dividendRate": 2.47,
-            "dividendYield": 4.77,
+            "dividendYield": 4.72,
             "currency": "USD"
           },
           "values": null,
@@ -3650,7 +3650,7 @@
         }
       ],
       "quality": "原研究质量证据：经营事实可追溯；2027盈利持续性与价格确定性尚待证据；油气产量和天然气组合提供经营现金；本期经营事实有原件可追溯，见财务核读；竞争优势观察点：油气产量和天然气组合提供经营现金",
-      "pricing": "2026-12-24 快照的前瞻每股收益为 6.85693 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 48 / 68.57 / 89.14 USD，不计算年化回报。",
+      "pricing": "2026-12-25 快照的前瞻每股收益为 6.85693 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 48 / 68.57 / 89.14 USD，不计算年化回报。",
       "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 市场共识 6.85693 USD；前瞻每股股息 2.47 USD；验证节点：后续两次业绩披露：产量、adjusted/IFRS利润、现金资本开支与净债务；确切日期待公司公告；研究期限：跟踪至2027年底；油气产量和天然气组合提供经营现金，后续两次财报先验证，不能保证持续增长",
       "risk": "商品价格、化工亏损及伙伴出售/项目融资；连续两次已披露业绩若同口径经常性营业利润/税前利润同比均≤0，且量价/信用质量未改善，撤回盈利加速论点；若关键口径无法桥接，维持等待证据。此为研究证伪阈值，非管理层指引；商品价格、化工亏损及伙伴出售/项目融资；压力测试：悲观情景价 48.0 相对现价 -8.3%，为倍数/盈利压力假设而非安全下限，需独立检验再融资与信用风险",
       "assumptions": [
@@ -3671,13 +3671,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-adr",
@@ -3716,7 +3716,7 @@
       "name": "加拿大国家铁路",
       "sector": "工业",
       "currency": "USD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 123.35,
         "date": "2026-12-24",
@@ -3765,7 +3765,7 @@
             ],
             "researchBase": "TTM EPS US$5.64/ADS（供应商）；前瞻盈利较 TTM +12%（基准 = 供应商共识 epsForward，悲观 −20 个百分点、乐观 +20 个百分点，研究假设非公司指引）→ EPS US$6.32",
             "researchMultiple": "19× PE（铁路运输类假设，单一倍数方法，未校准历史分位）",
-            "quoteAsOf": "2026-12-24",
+            "quoteAsOf": "2026-12-25",
             "forecastPeriod": null,
             "targetDate": null
           },
@@ -3815,8 +3815,8 @@
           "formula": "每股股息（DPS）÷ 目标股息率（悲观/基准/乐观）",
           "inputs": {
             "quoteSymbol": "CNI",
-            "dividendRate": 2.53,
-            "dividendYield": 2.11,
+            "dividendRate": 2.55,
+            "dividendYield": 2.07,
             "currency": "USD"
           },
           "values": null,
@@ -3835,8 +3835,8 @@
         }
       ],
       "quality": "原研究质量证据：经营事实可追溯；2027盈利持续性与价格确定性尚待证据；货运量、价格及营运效率推动现金流；本期经营事实有原件可追溯，见财务核读；竞争优势观察点：货运量、价格及营运效率推动现金流",
-      "pricing": "2026-12-24 快照的前瞻每股收益为 6.4136763 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 96.21 / 121.86 / 147.51 USD，不计算年化回报。",
-      "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 市场共识 6.4136763 USD；前瞻每股股息 2.53 USD；验证节点：后续两次业绩披露：RTM、price/mix、operating ratio、FCF；确切日期待公司公告；研究期限：跟踪至2027年底；货运量、价格及营运效率推动现金流，后续两次财报先验证，不能保证持续增长",
+      "pricing": "2026-12-25 快照的前瞻每股收益为 6.4136763 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 96.21 / 121.86 / 147.51 USD，不计算年化回报。",
+      "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 市场共识 6.4136763 USD；前瞻每股股息 2.55 USD；验证节点：后续两次业绩披露：RTM、price/mix、operating ratio、FCF；确切日期待公司公告；研究期限：跟踪至2027年底；货运量、价格及营运效率推动现金流，后续两次财报先验证，不能保证持续增长",
       "risk": "宏观需求、天气、劳动和资本开支；连续两次已披露业绩若同口径经常性营业利润/税前利润同比均≤0，且量价/信用质量未改善，撤回盈利加速论点；若关键口径无法桥接，维持等待证据。此为研究证伪阈值，非管理层指引；宏观需求、天气、劳动和资本开支；压力测试：悲观情景价 96.21 相对现价 -22.0%，为倍数/盈利压力假设而非安全下限，需独立检验再融资与信用风险",
       "assumptions": [
         "主锚采用 PE 方法，三档数值 [96.21, 121.86, 147.51] USD",
@@ -3856,13 +3856,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-adr",
@@ -3901,7 +3901,7 @@
       "name": "劳埃德银行",
       "sector": "金融",
       "currency": "USD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 4.8,
         "date": "2026-12-24",
@@ -3986,7 +3986,7 @@
           "inputs": {
             "quoteSymbol": "LYG",
             "dividendRate": 0.22,
-            "dividendYield": 4.63,
+            "dividendYield": 4.54,
             "currency": "USD",
             "targetYields": [
               7,
@@ -3995,7 +3995,7 @@
             ],
             "researchBase": "维持供应商前瞻年化股息 US$0.22/ADS（dividendRate，现价股息率 4.03%）；是否含特别股息未经公司公告核验",
             "researchMultiple": "目标股息率 5.0%（银行 / 券商股息率法假设，单一方法，未校准历史分位）",
-            "quoteAsOf": "2026-12-24",
+            "quoteAsOf": "2026-12-25",
             "forecastPeriod": null,
             "targetDate": null
           },
@@ -4020,7 +4020,7 @@
         }
       ],
       "quality": "原研究质量证据：经营事实可追溯；2027盈利持续性与价格确定性尚待证据；英国存贷款利差、费用及业务数字化；本期经营事实有原件可追溯，见财务核读；竞争优势观察点：英国存贷款利差、费用及业务数字化",
-      "pricing": "2026-12-24 快照的年化股息为 0.22 USD，未标明股息所属期间及是否含特别股息。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 3.14 / 4.4 / 5.5 USD，不计算年化回报。",
+      "pricing": "2026-12-25 快照的年化股息为 0.22 USD，未标明股息所属期间及是否含特别股息。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 3.14 / 4.4 / 5.5 USD，不计算年化回报。",
       "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 市场共识 0.58859 USD；前瞻每股股息 0.22 USD；验证节点：后续两次业绩披露：NIM、汽车金融拨备、RoTE、CET1及普通股BVPS；确切日期待公司公告；研究期限：跟踪至2027年底；英国存贷款利差、费用及业务数字化，后续两次财报先验证，不能保证持续增长",
       "risk": "按揭竞争、汽车金融赔偿、信用成本与资本限制；连续两次已披露业绩若同口径经常性营业利润/税前利润同比均≤0，且量价/信用质量未改善，撤回盈利加速论点；若关键口径无法桥接，维持等待证据。此为研究证伪阈值，非管理层指引；按揭竞争、汽车金融赔偿、信用成本与资本限制；压力测试：悲观情景价 3.14 相对现价 -34.6%，为倍数/盈利压力假设而非安全下限，需独立检验再融资与信用风险",
       "assumptions": [
@@ -4042,13 +4042,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-adr",
@@ -4085,7 +4085,7 @@
       "market": "adr",
       "code": "BABA",
       "name": "阿里巴巴",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "USD",
       "status": "conditional",
       "price": {
@@ -4200,7 +4200,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -4215,7 +4215,7 @@
       "market": "adr",
       "code": "PDD",
       "name": "拼多多",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "USD",
       "status": "conditional",
       "price": {
@@ -4330,7 +4330,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -4345,7 +4345,7 @@
       "market": "adr",
       "code": "JD",
       "name": "京东",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "USD",
       "status": "conditional",
       "price": {
@@ -4460,7 +4460,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -4477,7 +4477,7 @@
       "name": "百度",
       "sector": "通信服务",
       "currency": "USD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 63.41,
         "date": "2026-12-24",
@@ -4548,7 +4548,7 @@
           "inputs": {
             "quoteSymbol": "BIDU",
             "dividendRate": 0.88,
-            "dividendYield": 1.42,
+            "dividendYield": 1.39,
             "currency": "USD"
           },
           "values": null,
@@ -4585,13 +4585,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-adr",
@@ -4628,7 +4628,7 @@
       "market": "adr",
       "code": "NTES",
       "name": "网易",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "USD",
       "status": "conditional",
       "price": {
@@ -4736,7 +4736,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -4751,7 +4751,7 @@
       "market": "adr",
       "code": "TCOM",
       "name": "携程",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "USD",
       "status": "conditional",
       "price": {
@@ -4873,7 +4873,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -4888,7 +4888,7 @@
       "market": "adr",
       "code": "YUMC",
       "name": "百胜中国",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "USD",
       "status": "conditional",
       "price": {
@@ -5017,7 +5017,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -5034,7 +5034,7 @@
       "name": "蔚来",
       "sector": "可选消费",
       "currency": "USD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 2.66,
         "date": "2026-12-24",
@@ -5127,13 +5127,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-adr",
@@ -5172,7 +5172,7 @@
       "name": "小鹏汽车",
       "sector": "可选消费",
       "currency": "USD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 9.63,
         "date": "2026-12-24",
@@ -5264,13 +5264,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-adr",
@@ -5309,7 +5309,7 @@
       "name": "理想汽车",
       "sector": "可选消费",
       "currency": "USD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 12.46,
         "date": "2026-12-24",
@@ -5402,13 +5402,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-adr",
@@ -5445,7 +5445,7 @@
       "market": "adr",
       "code": "ZTO",
       "name": "中通快递",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "USD",
       "status": "conditional",
       "price": {
@@ -5567,7 +5567,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -5584,7 +5584,7 @@
       "name": "贝壳",
       "sector": "房地产",
       "currency": "USD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 19.05,
         "date": "2026-12-24",
@@ -5633,7 +5633,7 @@
             ],
             "researchBase": "TTM EPS US$0.59/ADS（供应商）；前瞻盈利较 TTM +114%（基准 = 供应商共识 epsForward，悲观 −35 个百分点、乐观 +20 个百分点，研究假设非公司指引）→ EPS US$1.26",
             "researchMultiple": "14× PE（房产交易服务类假设，单一倍数方法，未校准历史分位）",
-            "quoteAsOf": "2026-12-24",
+            "quoteAsOf": "2026-12-25",
             "forecastPeriod": null,
             "targetDate": null
           },
@@ -5684,7 +5684,7 @@
           "inputs": {
             "quoteSymbol": "BEKE",
             "dividendRate": 0.28,
-            "dividendYield": 1.53,
+            "dividendYield": 1.45,
             "currency": "USD"
           },
           "values": null,
@@ -5703,7 +5703,7 @@
         }
       ],
       "quality": "原研究质量证据：经营事实可追溯；2027盈利持续性与价格确定性尚待证据；存量房交易和家装渗透影响服务利润；本期经营事实有原件可追溯，见财务核读；竞争优势观察点：存量房交易和家装渗透影响服务利润",
-      "pricing": "2026-12-24 快照的前瞻每股收益为 1.3479536 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 13.48 / 18.87 / 24.26 USD，不计算年化回报。",
+      "pricing": "2026-12-25 快照的前瞻每股收益为 1.3479536 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 13.48 / 18.87 / 24.26 USD，不计算年化回报。",
       "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 市场共识 1.3479536 USD；前瞻每股股息 0.28 USD；验证节点：后续两次业绩披露：存量/新房GTV、收入确认、家装利润和FCF；确切日期待公司公告；研究期限：跟踪至2027年底；存量房交易和家装渗透影响服务利润，后续两次财报先验证，不能保证持续增长",
       "risk": "地产成交下降、垫资、家装履约与新业务投入；连续两次已披露业绩若同口径经常性营业利润/税前利润同比均≤0，且量价/信用质量未改善，撤回盈利加速论点；若关键口径无法桥接，维持等待证据。此为研究证伪阈值，非管理层指引；地产成交下降、垫资、家装履约与新业务投入；压力测试：悲观情景价 13.48 相对现价 -29.2%，为倍数/盈利压力假设而非安全下限，需独立检验再融资与信用风险",
       "assumptions": [
@@ -5724,13 +5724,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-adr",
@@ -5767,7 +5767,7 @@
       "market": "adr",
       "code": "TME",
       "name": "腾讯音乐",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "USD",
       "status": "conditional",
       "price": {
@@ -5889,7 +5889,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -5904,7 +5904,7 @@
       "market": "adr",
       "code": "VIPS",
       "name": "唯品会",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "USD",
       "status": "conditional",
       "price": {
@@ -6019,7 +6019,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -6034,7 +6034,7 @@
       "market": "adr",
       "code": "BILI",
       "name": "哔哩哔哩",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "USD",
       "status": "conditional",
       "price": {
@@ -6149,7 +6149,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -6164,7 +6164,7 @@
       "market": "adr",
       "code": "MNSO",
       "name": "名创优品",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "USD",
       "status": "conditional",
       "price": {
@@ -6286,7 +6286,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -6303,7 +6303,7 @@
       "name": "华住",
       "sector": "可选消费",
       "currency": "USD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 53.48,
         "date": "2026-12-24",
@@ -6352,7 +6352,7 @@
             ],
             "researchBase": "TTM EPS US$1.34/ADS（供应商）；前瞻盈利较 TTM +137%（基准 = 供应商共识 epsForward，悲观 −25 个百分点、乐观 +20 个百分点，研究假设非公司指引）→ EPS US$3.17",
             "researchMultiple": "15× PE（中概消费 / 服务类假设，单一倍数方法，未校准历史分位）",
-            "quoteAsOf": "2026-12-24",
+            "quoteAsOf": "2026-12-25",
             "forecastPeriod": null,
             "targetDate": null
           },
@@ -6403,7 +6403,7 @@
           "inputs": {
             "quoteSymbol": "HTHT",
             "dividendRate": 2.17,
-            "dividendYield": 4.19,
+            "dividendYield": 4.06,
             "currency": "USD"
           },
           "values": null,
@@ -6422,7 +6422,7 @@
         }
       ],
       "quality": "原研究质量证据：经营事实可追溯；2027盈利持续性与价格确定性尚待证据；加盟扩张、RevPAR和直营成本带来利润；本期经营事实有原件可追溯，见财务核读；竞争优势观察点：加盟扩张、RevPAR和直营成本带来利润",
-      "pricing": "2026-12-24 快照的前瞻每股收益为 3.2100606 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 35.31 / 48.15 / 60.99 USD，不计算年化回报。",
+      "pricing": "2026-12-25 快照的前瞻每股收益为 3.2100606 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 35.31 / 48.15 / 60.99 USD，不计算年化回报。",
       "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 市场共识 3.2100606 USD；前瞻每股股息 2.17 USD；验证节点：后续两次业绩披露：RevPAR、ADR/入住率、开店、经营现金与租赁；确切日期待公司公告；研究期限：跟踪至2027年底；加盟扩张、RevPAR和直营成本带来利润，后续两次财报先验证，不能保证持续增长",
       "risk": "旅游需求、租赁杠杆、海外酒店和季节性；连续两次已披露业绩若同口径经常性营业利润/税前利润同比均≤0，且量价/信用质量未改善，撤回盈利加速论点；若关键口径无法桥接，维持等待证据。此为研究证伪阈值，非管理层指引；旅游需求、租赁杠杆、海外酒店和季节性；压力测试：悲观情景价 35.31 相对现价 -34.0%，为倍数/盈利压力假设而非安全下限，需独立检验再融资与信用风险",
       "assumptions": [
@@ -6442,13 +6442,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-adr",
@@ -6485,7 +6485,7 @@
       "market": "adr",
       "code": "FUTU",
       "name": "富途",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "USD",
       "status": "conditional",
       "price": {
@@ -6607,7 +6607,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -6622,7 +6622,7 @@
       "market": "adr",
       "code": "TAL",
       "name": "好未来",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "USD",
       "status": "conditional",
       "price": {
@@ -6737,7 +6737,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -6752,7 +6752,7 @@
       "market": "adr",
       "code": "EDU",
       "name": "新东方",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "USD",
       "status": "conditional",
       "price": {
@@ -6867,7 +6867,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -6882,7 +6882,7 @@
       "market": "adr",
       "code": "GRAB",
       "name": "Grab（东南亚打车外卖）",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "USD",
       "status": "conditional",
       "price": {
@@ -6997,7 +6997,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -7012,7 +7012,7 @@
       "market": "adr",
       "code": "SE",
       "name": "Sea（虾皮购物）",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "USD",
       "status": "conditional",
       "price": {
@@ -7127,7 +7127,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -7144,7 +7144,7 @@
       "name": "MercadoLibre（拉美网购）",
       "sector": "可选消费",
       "currency": "USD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 1529.8,
         "date": "2026-12-24",
@@ -7193,7 +7193,7 @@
             ],
             "researchBase": "TTM EPS US$36.77/ADS（供应商）；前瞻盈利较 TTM +54%（基准 = 供应商共识 epsForward，悲观 −35 个百分点、乐观 +20 个百分点，研究假设非公司指引）→ EPS US$56.65",
             "researchMultiple": "32× PE（全球互联网 / 平台成长类假设，单一倍数方法，未校准历史分位）",
-            "quoteAsOf": "2026-12-24",
+            "quoteAsOf": "2026-12-25",
             "forecastPeriod": null,
             "targetDate": null
           },
@@ -7247,7 +7247,7 @@
         }
       ],
       "quality": "原研究质量证据：经营事实可追溯；2027盈利持续性与价格确定性尚待证据；电商渗透、物流效率、支付和信贷增长；本期经营事实有原件可追溯，见财务核读；竞争优势观察点：电商渗透、物流效率、支付和信贷增长",
-      "pricing": "2026-12-24 快照的前瞻每股收益为 52.96475 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 1165.22 / 1694.87 / 2224.52 USD，不计算年化回报。",
+      "pricing": "2026-12-25 快照的前瞻每股收益为 52.96475 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 1165.22 / 1694.87 / 2224.52 USD，不计算年化回报。",
       "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 市场共识 52.96475 USD；验证节点：后续两次业绩披露：GMV、TPV、信用组合、NPL、营业利润和现金；确切日期待公司公告；研究期限：跟踪至2027年底；电商渗透、物流效率、支付和信贷增长，后续两次财报先验证，不能保证持续增长",
       "risk": "信用损失、汇率、竞争与资本需求；连续两次已披露业绩若同口径经常性营业利润/税前利润同比均≤0，且量价/信用质量未改善，撤回盈利加速论点；若关键口径无法桥接，维持等待证据。此为研究证伪阈值，非管理层指引；信用损失、汇率、竞争与资本需求；压力测试：悲观情景价 1165.22 相对现价 -23.8%，为倍数/盈利压力假设而非安全下限，需独立检验再融资与信用风险",
       "assumptions": [
@@ -7266,13 +7266,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-adr",
@@ -7309,7 +7309,7 @@
       "market": "adr",
       "code": "NU",
       "name": "Nubank（巴西手机银行）",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "USD",
       "status": "conditional",
       "price": {
@@ -7424,7 +7424,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -7441,7 +7441,7 @@
       "name": "Coupang（韩国网购）",
       "sector": "可选消费",
       "currency": "USD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 18.44,
         "date": "2026-12-24",
@@ -7533,13 +7533,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-adr",
@@ -7576,7 +7576,7 @@
       "market": "adr",
       "code": "INFY",
       "name": "印孚瑟斯",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "USD",
       "status": "conditional",
       "price": {
@@ -7691,7 +7691,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -7708,7 +7708,7 @@
       "name": "HDFC 银行",
       "sector": "金融",
       "currency": "USD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 28.16,
         "date": "2026-12-24",
@@ -7779,7 +7779,7 @@
           "inputs": {
             "quoteSymbol": "HDB",
             "dividendRate": 0.41,
-            "dividendYield": 1.42,
+            "dividendYield": 1.45,
             "currency": "USD"
           },
           "values": null,
@@ -7818,13 +7818,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-adr",
@@ -7863,7 +7863,7 @@
       "name": "ICICI 银行",
       "sector": "金融",
       "currency": "USD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 37.1,
         "date": "2026-12-24",
@@ -7934,7 +7934,7 @@
           "inputs": {
             "quoteSymbol": "IBN",
             "dividendRate": 0.25,
-            "dividendYield": 0.68,
+            "dividendYield": 0.67,
             "currency": "USD"
           },
           "values": null,
@@ -7973,13 +7973,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-adr",
@@ -8016,7 +8016,7 @@
       "market": "adr",
       "code": "VALE",
       "name": "淡水河谷",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "USD",
       "status": "conditional",
       "price": {
@@ -8131,7 +8131,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -8146,7 +8146,7 @@
       "market": "adr",
       "code": "PBR",
       "name": "巴西石油",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "USD",
       "status": "conditional",
       "price": {
@@ -8261,7 +8261,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -8278,7 +8278,7 @@
       "name": "伊塔乌联合银行",
       "sector": "金融",
       "currency": "USD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 6.97,
         "date": "2026-12-24",
@@ -8349,7 +8349,7 @@
           "inputs": {
             "quoteSymbol": "ITUB",
             "dividendRate": 0.17,
-            "dividendYield": 2.48,
+            "dividendYield": 2.45,
             "currency": "USD"
           },
           "values": null,
@@ -8388,13 +8388,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-adr",
@@ -8431,7 +8431,7 @@
       "market": "adr",
       "code": "STNE",
       "name": "StoneCo（巴西支付）",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "USD",
       "status": "conditional",
       "price": {
@@ -8546,7 +8546,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -8561,7 +8561,7 @@
       "market": "adr",
       "code": "PAGS",
       "name": "PagSeguro（巴西支付）",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "USD",
       "status": "conditional",
       "price": {
@@ -8676,7 +8676,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -8691,7 +8691,7 @@
       "market": "adr",
       "code": "SKHY",
       "name": "SK 海力士",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "USD",
       "status": "conditional",
       "price": {
@@ -8813,7 +8813,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -8830,7 +8830,7 @@
       "name": "SpaceX（火箭和卫星上网）",
       "sector": "工业",
       "currency": "USD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 155.15,
         "date": "2026-12-24",
@@ -8922,13 +8922,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-adr",
@@ -8967,7 +8967,7 @@
       "name": "必和必拓",
       "sector": "材料",
       "currency": "USD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 76.24,
         "date": "2026-12-24",
@@ -9016,7 +9016,7 @@
             ],
             "researchBase": "TTM EPS US$3.86/ADS（供应商）；前瞻盈利较 TTM +24%（基准 = 供应商共识 epsForward，悲观 −35 个百分点、乐观 +20 个百分点，研究假设非公司指引）→ EPS US$4.78",
             "researchMultiple": "10× PE（矿业类假设，单一倍数方法，未校准历史分位）",
-            "quoteAsOf": "2026-12-24",
+            "quoteAsOf": "2026-12-25",
             "forecastPeriod": null,
             "targetDate": null
           },
@@ -9067,7 +9067,7 @@
           "inputs": {
             "quoteSymbol": "BHP",
             "dividendRate": 3.96,
-            "dividendYield": 5.24,
+            "dividendYield": 5.19,
             "currency": "USD"
           },
           "values": null,
@@ -9086,7 +9086,7 @@
         }
       ],
       "quality": "原研究质量证据：经营事实可追溯；2027盈利持续性与价格确定性尚待证据；资源产量、成本和铜需求决定穿越周期现金；本期经营事实有原件可追溯，见财务核读；竞争优势观察点：资源产量、成本和铜需求决定穿越周期现金",
-      "pricing": "2026-12-24 快照的前瞻每股收益为 4.8155 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 33.71 / 48.16 / 62.6 USD，不计算年化回报。",
+      "pricing": "2026-12-25 快照的前瞻每股收益为 4.8155 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 33.71 / 48.16 / 62.6 USD，不计算年化回报。",
       "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 市场共识 4.8155 USD；前瞻每股股息 3.96 USD；验证节点：后续两次业绩披露：铁矿/铜产量、unit cost、FCF、钾肥项目及净债务；确切日期待公司公告；研究期限：跟踪至2027年底；资源产量、成本和铜需求决定穿越周期现金，后续两次财报先验证，不能保证持续增长",
       "risk": "矿价、矿山安全、项目开支及合资权益；连续两次已披露业绩若同口径经常性营业利润/税前利润同比均≤0，且量价/信用质量未改善，撤回盈利加速论点；若关键口径无法桥接，维持等待证据。此为研究证伪阈值，非管理层指引；矿价、矿山安全、项目开支及合资权益；压力测试：悲观情景价 33.71 相对现价 -55.8%，为倍数/盈利压力假设而非安全下限，需独立检验再融资与信用风险",
       "assumptions": [
@@ -9106,13 +9106,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-adr",
@@ -9151,7 +9151,7 @@
       "name": "力拓",
       "sector": "材料",
       "currency": "USD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 78.29,
         "date": "2026-12-24",
@@ -9200,7 +9200,7 @@
             ],
             "researchBase": "TTM EPS US$7.32/ADS（供应商）；前瞻盈利较 TTM +17%（基准 = 供应商共识 epsForward，悲观 −35 个百分点、乐观 +20 个百分点，研究假设非公司指引）→ EPS US$8.56",
             "researchMultiple": "10× PE（矿业类假设，单一倍数方法，未校准历史分位）",
-            "quoteAsOf": "2026-12-24",
+            "quoteAsOf": "2026-12-25",
             "forecastPeriod": null,
             "targetDate": null
           },
@@ -9251,7 +9251,7 @@
           "inputs": {
             "quoteSymbol": "RIO",
             "dividendRate": 4.65,
-            "dividendYield": 5.95,
+            "dividendYield": 5.94,
             "currency": "USD"
           },
           "values": null,
@@ -9270,7 +9270,7 @@
         }
       ],
       "quality": "原研究质量证据：经营事实可追溯；2027盈利持续性与价格确定性尚待证据；产量、品位、成本和新矿投产影响现金流；本期经营事实有原件可追溯，见财务核读；竞争优势观察点：产量、品位、成本和新矿投产影响现金流",
-      "pricing": "2026-12-24 快照的前瞻每股收益为 7.96478 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 55.75 / 79.65 / 103.54 USD，不计算年化回报。",
+      "pricing": "2026-12-25 快照的前瞻每股收益为 7.96478 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 55.75 / 79.65 / 103.54 USD，不计算年化回报。",
       "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 市场共识 7.96478 USD；前瞻每股股息 4.65 USD；验证节点：后续两次业绩披露：Pilbara产量、实现价格、FCF、Simandou进度和债务；确切日期待公司公告；研究期限：跟踪至2027年底；产量、品位、成本和新矿投产影响现金流，后续两次财报先验证，不能保证持续增长",
       "risk": "中国需求、项目延误、环保和并购资本；连续两次已披露业绩若同口径经常性营业利润/税前利润同比均≤0，且量价/信用质量未改善，撤回盈利加速论点；若关键口径无法桥接，维持等待证据。此为研究证伪阈值，非管理层指引；中国需求、项目延误、环保和并购资本；压力测试：悲观情景价 55.75 相对现价 -28.8%，为倍数/盈利压力假设而非安全下限，需独立检验再融资与信用风险",
       "assumptions": [
@@ -9290,13 +9290,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-adr",
@@ -9335,7 +9335,7 @@
       "name": "联合利华",
       "sector": "日常消费",
       "currency": "USD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 65.86,
         "date": "2026-12-24",
@@ -9384,7 +9384,7 @@
             ],
             "researchBase": "TTM EPS US$4.87/ADS（供应商）；前瞻盈利较 TTM -23%（基准 = 供应商共识 epsForward，悲观 −20 个百分点、乐观 +20 个百分点，研究假设非公司指引）→ EPS US$3.75",
             "researchMultiple": "19× PE（必选消费类假设，单一倍数方法，未校准历史分位）",
-            "quoteAsOf": "2026-12-24",
+            "quoteAsOf": "2026-12-25",
             "forecastPeriod": null,
             "targetDate": null
           },
@@ -9435,7 +9435,7 @@
           "inputs": {
             "quoteSymbol": "UL",
             "dividendRate": 2.09,
-            "dividendYield": 3.25,
+            "dividendYield": 3.17,
             "currency": "USD"
           },
           "values": null,
@@ -9454,7 +9454,7 @@
         }
       ],
       "quality": "原研究质量证据：经营事实可追溯；2027盈利持续性与价格确定性尚待证据；真实销量、价格和产品结构推动持续经营增长；本期经营事实有原件可追溯，见财务核读；竞争优势观察点：真实销量、价格和产品结构推动持续经营增长",
-      "pricing": "2026-12-24 快照的前瞻每股收益为 3.868272 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 58.02 / 73.5 / 88.97 USD，不计算年化回报。",
+      "pricing": "2026-12-25 快照的前瞻每股收益为 3.868272 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 58.02 / 73.5 / 88.97 USD，不计算年化回报。",
       "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 市场共识 3.868272 USD；前瞻每股股息 2.09 USD；验证节点：后续两次业绩披露：USG量价、分部利润、持续经营EPS、现金分派覆盖；确切日期待公司公告；研究期限：跟踪至2027年底；真实销量、价格和产品结构推动持续经营增长，后续两次财报先验证，不能保证持续增长",
       "risk": "品牌份额、冰淇淋分拆比较口径、FX和重组；连续两次已披露业绩若同口径经常性营业利润/税前利润同比均≤0，且量价/信用质量未改善，撤回盈利加速论点；若关键口径无法桥接，维持等待证据。此为研究证伪阈值，非管理层指引；品牌份额、冰淇淋分拆比较口径、FX和重组；压力测试：悲观情景价 58.02 相对现价 -11.9%，为倍数/盈利压力假设而非安全下限，需独立检验再融资与信用风险",
       "assumptions": [
@@ -9474,13 +9474,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-adr",
@@ -9519,7 +9519,7 @@
       "name": "帝亚吉欧",
       "sector": "日常消费",
       "currency": "USD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 98.5,
         "date": "2026-12-24",
@@ -9568,7 +9568,7 @@
             ],
             "researchBase": "TTM EPS US$3.12/ADS（供应商）；前瞻盈利较 TTM +130%（基准 = 供应商共识 epsForward，悲观 −20 个百分点、乐观 +20 个百分点，研究假设非公司指引）→ EPS US$7.19",
             "researchMultiple": "19× PE（必选消费类假设，单一倍数方法，未校准历史分位）",
-            "quoteAsOf": "2026-12-24",
+            "quoteAsOf": "2026-12-25",
             "forecastPeriod": null,
             "targetDate": null
           },
@@ -9619,7 +9619,7 @@
           "inputs": {
             "quoteSymbol": "DEO",
             "dividendRate": 2,
-            "dividendYield": 2.07,
+            "dividendYield": 2.03,
             "currency": "USD"
           },
           "values": null,
@@ -9638,7 +9638,7 @@
         }
       ],
       "quality": "原研究质量证据：经营事实可追溯；2027盈利持续性与价格确定性尚待证据；品牌价格、渠道去库存与销量恢复决定利润；本期经营事实有原件可追溯，见财务核读；竞争优势观察点：品牌价格、渠道去库存与销量恢复决定利润",
-      "pricing": "2026-12-24 快照的前瞻每股收益为 7.07557 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 106.13 / 134.44 / 162.74 USD，不计算年化回报。",
+      "pricing": "2026-12-25 快照的前瞻每股收益为 7.07557 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 106.13 / 134.44 / 162.74 USD，不计算年化回报。",
       "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 市场共识 7.07557 USD；前瞻每股股息 2 USD；验证节点：后续两次业绩披露：有机量价、地区销售、库存、FCF和净债务；确切日期待公司公告；研究期限：跟踪至2027年底；品牌价格、渠道去库存与销量恢复决定利润，后续两次财报先验证，不能保证持续增长",
       "risk": "经销商库存、美国需求、净债务与财年错位；连续两次已披露业绩若同口径经常性营业利润/税前利润同比均≤0，且量价/信用质量未改善，撤回盈利加速论点；若关键口径无法桥接，维持等待证据。此为研究证伪阈值，非管理层指引；经销商库存、美国需求、净债务与财年错位；压力测试：悲观情景价 106.13 相对现价 +7.7%，为倍数/盈利压力假设而非安全下限，需独立检验再融资与信用风险",
       "assumptions": [
@@ -9657,13 +9657,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-adr",
@@ -9702,7 +9702,7 @@
       "name": "英美烟草",
       "sector": "日常消费",
       "currency": "USD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 59.01,
         "date": "2026-12-24",
@@ -9751,7 +9751,7 @@
             ],
             "researchBase": "TTM EPS US$3.90/ADS（供应商）；前瞻盈利较 TTM +34%（基准 = 供应商共识 epsForward，悲观 −15 个百分点、乐观 +20 个百分点，研究假设非公司指引）→ EPS US$5.24",
             "researchMultiple": "10× PE（烟草类假设，单一倍数方法，未校准历史分位）",
-            "quoteAsOf": "2026-12-24",
+            "quoteAsOf": "2026-12-25",
             "forecastPeriod": null,
             "targetDate": null
           },
@@ -9802,7 +9802,7 @@
           "inputs": {
             "quoteSymbol": "BTI",
             "dividendRate": 3.34,
-            "dividendYield": 5.87,
+            "dividendYield": 5.66,
             "currency": "USD"
           },
           "values": null,
@@ -9821,7 +9821,7 @@
         }
       ],
       "quality": "原研究质量证据：经营事实可追溯；2027盈利持续性与价格确定性尚待证据；定价、燃烧类现金与新品类盈亏平衡；本期经营事实有原件可追溯，见财务核读；竞争优势观察点：定价、燃烧类现金与新品类盈亏平衡",
-      "pricing": "2026-12-24 快照的前瞻每股收益为 5.19747 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 41.58 / 51.97 / 62.37 USD，不计算年化回报。",
+      "pricing": "2026-12-25 快照的前瞻每股收益为 5.19747 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 41.58 / 51.97 / 62.37 USD，不计算年化回报。",
       "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 市场共识 5.19747 USD；前瞻每股股息 3.34 USD；验证节点：后续两次业绩披露：销量/价格、新品类利润、adjusted/IFRS EPS、FCF；确切日期待公司公告；研究期限：跟踪至2027年底；定价、燃烧类现金与新品类盈亏平衡，后续两次财报先验证，不能保证持续增长",
       "risk": "销量下滑、监管、美国资产减值及分红覆盖；连续两次已披露业绩若同口径经常性营业利润/税前利润同比均≤0，且量价/信用质量未改善，撤回盈利加速论点；若关键口径无法桥接，维持等待证据。此为研究证伪阈值，非管理层指引；销量下滑、监管、美国资产减值及分红覆盖；压力测试：悲观情景价 41.58 相对现价 -29.5%，为倍数/盈利压力假设而非安全下限，需独立检验再融资与信用风险",
       "assumptions": [
@@ -9841,13 +9841,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-adr",
@@ -9886,7 +9886,7 @@
       "name": "百济神州（BeOne）",
       "sector": "医疗保健",
       "currency": "USD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 452.53,
         "date": "2026-12-24",
@@ -9977,13 +9977,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-adr",
@@ -10022,7 +10022,7 @@
       "name": "SoFi（网上银行）",
       "sector": "金融",
       "currency": "USD",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "price": {
         "value": 13.36,
         "date": "2026-12-24",
@@ -10146,13 +10146,13 @@
           "id": "snap-quote",
           "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
           "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
+          "asOf": "2026-12-25"
         },
         {
           "id": "universe-adr",
@@ -10189,7 +10189,7 @@
       "market": "adr",
       "code": "CBRS",
       "name": "Cerebras（AI 芯片）",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "USD",
       "status": "conditional",
       "price": {
@@ -10320,7 +10320,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -10335,7 +10335,7 @@
       "market": "adr",
       "code": "SNOW",
       "name": "Snowflake（企业数据软件）",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "USD",
       "status": "conditional",
       "price": {
@@ -10466,7 +10466,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "https://qt.gtimg.cn/q=usSNOW",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -10481,7 +10481,7 @@
       "market": "adr",
       "code": "MDB",
       "name": "MongoDB（数据库软件）",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "USD",
       "status": "conditional",
       "price": {
@@ -10612,7 +10612,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "https://qt.gtimg.cn/q=usMDB",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
@@ -10627,7 +10627,7 @@
       "market": "adr",
       "code": "ANT",
       "name": "Anthropic（AI 大模型）",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "currency": "USD",
       "status": "conditional",
       "price": {
@@ -10751,7 +10751,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "https://qt.gtimg.cn/q=usANT",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
