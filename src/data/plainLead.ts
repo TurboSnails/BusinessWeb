@@ -6,7 +6,7 @@ import { noteOverrideFor } from './noteOverrides'
 import { ratingBucket } from '../features/signals/ratingBucket'
 import { isPausedScenarioChange } from './scenarioPrice'
 import { recentReviewOf, type RecentReview } from './recentReview'
-import { roughPriceOf, type RoughMiss, type RoughPrice } from './roughPrice'
+import { pastYearPeOf, roughPriceOf, type RoughMiss, type RoughPrice } from './roughPrice'
 
 /** 上次估的悲观价和基准价；停用、缺价、只有一头、和股价不是同一种钱时都不能拿来比 */
 function lastEstimate(c: Company, currency: string | undefined): { bear: number; base: number } | null {
@@ -30,7 +30,7 @@ const MISS: Record<RoughMiss, string> = {
   loss: '先不买。最近一年没赚到钱，没法按盈利算它值多少。',
   years: '先看着。过去几年赚的钱忽多忽少，算不准多少钱才便宜，还没有仔细看过。',
   spike: '先看着。最近一年利润比前三年平均多了六成以上，照现在的利润算会显得太便宜；要先弄清这么多利润能不能留住。',
-  slump: '先看着。最近一年利润还不到前三年平均的四成，先等它稳住。',
+  slump: '先看着。最近一年利润比前几年少了一大半，先等它稳住。',
 }
 
 const money = (value: number, currency: string): string => `${Number(value.toPrecision(3))} ${UNIT[currency] ?? currency}`
@@ -71,10 +71,10 @@ function verdict(c: Company, price: number): string {
   return up >= 2 * down ? `可以留意，先别急着买。${gap}；估价旧了，要先看新财报。` : `先不买。${gap}，不够划算。`
 }
 
-function priceFacts(mr: NonNullable<Company['marketRefresh']>): string {
+function priceFacts(c: Company, mr: NonNullable<Company['marketRefresh']>): string {
   const facts: string[] = []
-  const pe = mr.trailingPE
-  if (pe != null && pe > 0) facts.push(pe >= 100 ? '股价超过过去一年利润的 100 倍，很贵' : `股价约是过去一年利润的 ${pe < 10 ? Math.round(pe * 10) / 10 : Math.round(pe)} 倍`)
+  const pe = pastYearPeOf(c)
+  if (pe) facts.push(pe >= 100 ? '股价超过过去一年利润的 100 倍，很贵' : `股价约是过去一年利润的 ${pe < 10 ? Math.round(pe * 10) / 10 : Math.round(pe)} 倍`)
   if (mr.high52 && mr.high52 > 0) {
     const off = 1 - mr.price / mr.high52
     if (off >= 0.2) facts.push(`比一年里最高的时候低 ${pct(off)}%`)
@@ -87,7 +87,7 @@ export function plainLeadOf(c: Company): string | undefined {
   const mr = c.marketRefresh
   // 没有核实过的股价就不下结论
   if (!mr || !(mr.price > 0) || mr.tradability === 'unverified') return undefined
-  return verdict(c, mr.price) + priceFacts(mr)
+  return verdict(c, mr.price) + priceFacts(c, mr)
 }
 
 /** 公司页股价下面那一行：先说买不买，再说差多少。c 要是公司库合并后的（plainLead 已经配好） */

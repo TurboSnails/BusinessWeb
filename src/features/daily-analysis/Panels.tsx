@@ -9,7 +9,7 @@ const tone = (value: number) => value > 0 ? 'daily-up' : value < 0 ? 'daily-down
 export function MarketOverview({ data }: { data: DailySnapshot }): JSX.Element {
   const indicesOk = data.sources.some(source => source.id === 'indices' && (source.status === 'ready' || source.status === 'partial'))
   const sh = indicesOk ? data.indices.find(index => index.symbol === 'sh000001' && index.date === data.dataDate) : undefined
-  const plain = sh ? `上证指数${sh.change > 0 ? '涨' : sh.change < 0 ? '跌' : '平'} ${valueText(Math.abs(sh.change), '%')}，收在 ${valueText(sh.price)} 点。` : '指数没拿到。'
+  const plain = sh ? `上证指数${sh.change > 0 ? '涨' : sh.change < 0 ? '跌' : '平'} ${valueText(Math.abs(sh.change), '%')}，${data.session === 'intraday' ? '盘中到了' : '收在'} ${valueText(sh.price)} 点。` : '指数没拿到。'
   return <PlainFold id="daily-market" title="市场概况" plain={plain} defaultOpen><div className="daily-market">
     <div className="daily-market__amount"><span>沪深两市成交额</span><strong>{valueText(indicesOk ? data.metrics.volume : null)}<small> 亿元</small></strong><span>沪深指数成交额合计，不重复叠加创业板</span></div>
     <div className="daily-indices">{['sh000001', 'sz399001', 'sz399006'].map(symbol => {

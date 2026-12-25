@@ -48,9 +48,9 @@ describe('没重看过的公司配一句大白话', () => {
   it('有电脑粗算的，用粗算的便宜价说话，写清是粗算、用到哪期财报', () => {
     const avy = (price: number, over: Partial<Company> = {}) => plainLeadOf(make({ code: 'AVY', price, mr: { trailingPE: null, high52: null }, ...over }))
     const gate = roughPriceOf(make({ code: 'AVY' }))!.gate!
-    expect(avy(gate * 1.25)).toMatch(/^先不买。和它自己过去四年比，约 \d+ 美元以下才算便宜，还要再跌约 20%。这是电脑用到 2026 年 \d+ 月的财报粗算的，误差常有两成。$/)
+    expect(avy(gate * 1.25)).toMatch(/^先不买。和它自己过去四年比，约 \d+ 美元以下才算便宜，还要再跌约 20%。这是电脑用到 2026 年 \d+ 月的财报粗算的，误差常有两成。股价约是过去一年利润的 \d+(\.\d)? 倍。$/)
     expect(avy(gate * 0.9)).toMatch(/^看着便宜，先别急着买。.*现在已经到了；便宜往往有原因，要先看最新财报。/)
-    expect(avy(gate * 0.9, { rating: '回避' })).toBe('先别碰。上次看完的结论是避开。')
+    expect(avy(gate * 0.9, { rating: '回避' })).toMatch(/^先别碰。上次看完的结论是避开。/)
     expect(avy(gate * 0.9, { name: '*ST测试' })).toMatch(/^先别碰。这只股票挂着 ST/)
   })
 

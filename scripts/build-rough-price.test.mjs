@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { cnInput, usInput } from './build-rough-price.mjs'
+import { cnInput, cumulativeInput, epsUnit, usInput } from './build-rough-price.mjs'
 
 test('A 股：主业利润算最近十二个月，年底倍数用当年总市值除以当年利润', () => {
   const m = row => new Map([['600000', row]])
@@ -20,4 +20,19 @@ test('美股：最近一季太旧就不算', () => {
   const prices = { decembers: { 2025: 20 }, splits: [] }
   assert.deepEqual(usInput(facts, prices, '2026-12-24'), { period: '2026-09-30', ttm: 4, annual: { 2025: 1 }, yearEndPe: { 2025: 20 } })
   assert.equal(usInput(facts, prices, '2027-06-01'), null)
+})
+
+test('SEC 每股盈利：优先取「美元/股」，不被多年前误填的单位挡住', () => {
+  assert.deepEqual(epsUnit({ pure: [{ val: 9 }], 'USD/shares': [{ val: 1 }] }), [{ val: 1 }])
+  assert.deepEqual(epsUnit({ USD: [{ val: 1 }], 'CAD/shares': [{ val: 2 }, { val: 3 }] }), [{ val: 2 }, { val: 3 }])
+  assert.equal(epsUnit(undefined), undefined)
+})
+
+test('港股：人民币每股盈利按年底汇率和港元股价比；财报太旧不算', () => {
+  const rows = [{ end: '2026-06-30', kind: 'h1', eps: 0.6 }, { end: '2025-12-31', kind: 'fy', eps: 1 }, { end: '2025-06-30', kind: 'h1', eps: 0.5 }]
+  const prices = { decembers: { 2025: 11 }, splits: [] }, fx = { decembers: { 2025: 1.1 }, last: 1.17 }
+  const r = cumulativeInput(rows, prices, '2026-12-24', fx)
+  assert.ok(Math.abs(r.ttm - 1.1) < 1e-9)
+  assert.ok(Math.abs(r.yearEndPe[2025] - 10) < 1e-9)
+  assert.equal(cumulativeInput(rows, prices, '2027-03-01', fx), null)
 })

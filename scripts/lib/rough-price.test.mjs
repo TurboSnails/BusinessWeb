@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { epsPeriods, fiscalYearOf, lastFourQuarters, roughPrice, steadyTtm } from './rough-price.mjs'
+import { epsPeriods, fiscalYearOf, lastFourQuarters, roughPrice, steadyTtm, cumulativeEps } from './rough-price.mjs'
 
 const steady = { ttm: 5, annual: { 2019: 3, 2020: 3.2, 2021: 3.6, 2022: 4, 2023: 4.4, 2024: 4.7, 2025: 5 }, yearEndPe: { 2022: 15, 2023: 16, 2024: 18, 2025: 14 } }
 const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} ≠ ${b}`)
@@ -27,6 +27,8 @@ test('算不准的说清楚为什么，不硬给数', () => {
   assert.deepEqual(roughPrice({ ...steady, ttm: -1 }), { why: 'loss' })
   assert.deepEqual(roughPrice({ ...steady, ttm: 9 }), { why: 'spike' })
   assert.deepEqual(roughPrice({ ...steady, ttm: 1 }), { why: 'slump' })
+  // 最近两年已经塌了，三年平均也跟着低：看前五年中间值
+  assert.deepEqual(roughPrice({ ttm: 0.5, annual: { 2020: 0.9, 2021: 1.27, 2022: 1.34, 2023: 1.22, 2024: 0.4, 2025: 0.4 }, yearEndPe: { 2021: 30, 2022: 23, 2023: 15, 2025: 34 } }), { why: 'slump' })
   assert.deepEqual(roughPrice({ ...steady, yearEndPe: { 2024: 18, 2025: 14 } }), { why: 'years' })
   assert.deepEqual(roughPrice({ ...steady, yearEndPe: { 2022: 200, 2023: 180, 2024: 18, 2025: 14 } }), { why: 'years' })
 })
@@ -58,4 +60,23 @@ test('每股盈利：按披露日换算拆股，年报那一季用全年减三�
 test('财年归到日历年', () => {
   assert.equal(fiscalYearOf('2026-01-31'), 2025)
   assert.equal(fiscalYearOf('2026-06-30'), 2026)
+})
+
+test('东财累计每股盈利：最近十二个月 = 上个全年 + 今年累计 − 去年同期；拆股前的按比例换算', () => {
+  const row = (end, kind, eps) => ({ end, kind, eps })
+  const rows = [row('2026-09-30', 'q3', 3.3), row('2026-06-30', 'h1', 2), row('2026-03-31', 'q1', 0.9),
+    row('2025-12-31', 'fy', 8), row('2025-09-30', 'q3', 5.8), row('2025-06-30', 'h1', 3.6), row('2025-03-31', 'q1', 1.6), row('2024-12-31', 'fy', 6)]
+  const r = cumulativeEps(rows, [{ date: '2026-02-10', ratio: 2 }])
+  assert.equal(r.period, '2026-09-30')
+  assert.ok(Math.abs(r.ttm - (4 + 3.3 - 2.9)) < 1e-9)
+  assert.deepEqual(r.annual, { 2025: 4, 2024: 3 })
+  assert.deepEqual(r.quarters.map(v => Math.round(v * 100) / 100), [1.1, 0.9, 1.1, 1.3])
+})
+
+test('东财累计每股盈利：只出半年报的算得出十二个月，拆不出四季；缺去年同期就不算', () => {
+  const row = (end, kind, eps) => ({ end, kind, eps })
+  const rows = [row('2026-09-30', 'h1', 5), row('2026-03-31', 'fy', 9), row('2025-09-30', 'h1', 4), row('2025-03-31', 'fy', 8)]
+  assert.deepEqual(cumulativeEps(rows), { period: '2026-09-30', ttm: 10, annual: { 2025: 9, 2024: 8 }, quarters: undefined })
+  assert.equal(cumulativeEps(rows.filter(r => r.end !== '2025-09-30')), null)
+  assert.equal(cumulativeEps([]), null)
 })

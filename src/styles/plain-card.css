@@ -3,6 +3,8 @@
 .plain-card[data-tone='bad'] { border-left-color: var(--tone-bad); }
 .plain-card[data-tone='good'] { border-left-color: var(--tone-good); }
 .plain-card[data-tone] > h3 { margin: 0; font-size: 1.4rem; line-height: 1.35; }
+/* 换行只在标点和空格处，不把一个词拆到两行；一段太长放不下时才从中间断 */
+.plain-card > h3, .plain-card dd { word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }
 .plain-card__do { margin: 6px 0 12px; }
 .plain-card dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 0; }
 /* 六行时排成三列两行，免得最后一个单独掉下来 */

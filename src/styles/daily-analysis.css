@@ -36,7 +36,7 @@
 .daily-ladder__row > strong > small { font-size: .75rem; font-weight: 400; color: var(--text-secondary); }
 .daily-ladder__row > div { display: flex; flex-wrap: wrap; gap: 8px; }
 .daily-stock-chip { display: inline-flex; gap: 8px; align-items: center; padding: 7px 10px; border-radius: var(--radius-sm); background: var(--bg-secondary); font-size: .82rem; }
-.daily-stock-chip small { color: var(--text-secondary); font-size: .7rem; font-variant-numeric: tabular-nums; }
+.daily-stock-chip small { color: var(--text-secondary); font-size: .75rem; font-variant-numeric: tabular-nums; }
 .daily-table { min-width: 280px; }
 .daily-table td:not(:first-child), .daily-table th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
 .daily-table td small, .daily-sources td small { display: block; margin-top: 3px; color: var(--text-secondary); font-size: .72rem; font-weight: 400; white-space: normal; }
@@ -125,7 +125,7 @@ span.daily-line--down { color: var(--down-ink); }
 .sentiment-line { margin: 0 0 8px; font-size: .88rem; color: var(--text-secondary); line-height: 1.6; }
 .sentiment-chips { list-style: none; margin: 0 0 8px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .sentiment-chips li { display: inline-flex; gap: 6px; align-items: baseline; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); font-size: .8rem; font-variant-numeric: tabular-nums; }
-.sentiment-chips small { color: var(--text-secondary); }
+.sentiment-chips small { color: var(--text-secondary); font-size: .75rem; }
 
 .daily-stock-chip small,
 .daily-table td small,

@@ -357,7 +357,6 @@
 
 .ui-chip.is-active .ui-chip__count,
 .ui-chip[aria-pressed='true'] .ui-chip__count {
-  opacity: 0.85;
   color: var(--accent-ink);
 }
 
@@ -368,7 +367,6 @@
 
 .ui-chip__count {
   font-size: 0.78rem;
-  opacity: 0.75;
   font-variant-numeric: tabular-nums;
 }
 
@@ -986,12 +984,14 @@
   }
 }
 
+/* 电脑上文字按钮至少 24px，鼠标不用瞄 */
+:where(.lab-textbtn, .lab-text-btn, .etf-note__more, .life-route__toggle, .up-star, .fq-sort, .kd-sortbtn, .mh-sort) { min-width: 24px; min-height: 24px; }
 /* 手机上手指好点：折叠标题和几种文字按钮至少 32px 高（原来 16–27px）。:where() 特异性为 0，各页自己写了高度的照旧 */
 @media (max-width: 767px) {
   :where(main details > summary) { min-height: 32px; align-content: center; }
   .ne-link, .lab-textbtn, .lab-text-btn, .etf-note__more, .etf-holdings__more, .etf-broad-metrics,
   .life-route__toggle, .up-star, .fq-sort, .shc-range { min-height: 32px; }
-  .up-star { min-width: 32px; }
+  .up-star, .fq-sort, .kd-sortbtn { min-width: 32px; }
 }
 
 /* ---------- 页头导语：窄屏只显示前 3 行（LeadText） ---------- */

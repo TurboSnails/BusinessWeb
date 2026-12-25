@@ -8,6 +8,7 @@ export const ROUGH_RULES = Object.freeze({
   slumpShare: 0.6, // 那年利润不到前后两年较高者的六成，年底倍数不算数
   cap: 1.2, capPower: 0.7, // 最近一年利润高过前三年平均 1.2 倍以上的部分打折
   spike: 1.6, slump: 0.4, // 高过前三年平均 1.6 倍、或不到四成：不粗算
+  slumpFive: 0.5, // 不到前五年中间值的一半也不粗算：细看过的五家对照（中海外、海螺两地、铁建、五粮液），粗算全都偏低 12%–48%
   peKnee: 20, peSlope: 0.5, // 往年倍数高过 20 倍的部分只算一半
   baseShare: 0.92, bearShare: 0.92, bearCap: 0.75,
   dropMin: 0.12, dropMax: 0.45, dropShare: 0.75, // 坏年份：过去最差一年跌幅的四分之三，限 12%–45%
@@ -46,7 +47,8 @@ export function roughPrice({ ttm, annual, yearEndPe }, rules = ROUGH_RULES) {
   if (!(avg > 0)) return { why: 'years' }
   const heat = ttm / avg
   if (heat > rules.spike) return { why: 'spike' }
-  if (heat < rules.slump) return { why: 'slump' }
+  const five = years.slice(-5).map(y => annual[y])
+  if (heat < rules.slump || (five.length >= 4 && ttm < rules.slumpFive * median(five))) return { why: 'slump' }
   const drops = years.slice(1).map((y, i) => [annual[years[i]], annual[y]]).filter(([a]) => a > 0).map(([a, b]) => Math.max(-1, b / a - 1))
   const drop = Math.min(rules.dropMax, Math.max(rules.dropMin, -Math.min(...drops) * rules.dropShare))
   const squeeze = m => m <= rules.peKnee ? m : rules.peKnee + (m - rules.peKnee) * rules.peSlope
@@ -90,3 +92,28 @@ export function lastFourQuarters({ quarters, years }) {
 
 /** 财年归到日历年：6 月及以后结束算当年，之前结束算上一年 */
 export const fiscalYearOf = end => Number(end.slice(0, 4)) - (Number(end.slice(5, 7)) < 6 ? 1 : 0)
+
+// ---------- 东财 F10：按累计报告期给的每股盈利 ----------
+/**
+ * rows: [{ end, kind: 'q1'|'h1'|'q3'|'fy', eps }]，新的在前；报告期在拆股之前的按比例换算。
+ * 最近十二个月 = 上个全年 + 今年累计 − 去年同期。四季都拆得出来时另给 quarters（挡一次性的钱要用）；半年报公司没有。
+ */
+export function cumulativeEps(rows, splits = []) {
+  const list = rows.map(r => ({ ...r, eps: r.eps / splits.filter(s => r.end < s.date).reduce((x, s) => x * s.ratio, 1) }))
+  const last = list[0]
+  if (!last) return null
+  const annual = {}
+  for (const r of list) if (r.kind === 'fy') annual[fiscalYearOf(r.end)] ??= r.eps
+  const kinds = ['q1', 'h1', 'q3', 'fy'], gone = { q1: 91, h1: 183, q3: 274, fy: 365 } // 累计到这一期，离财年开始多少天
+  const near = (kind, end, back) => list.find(r => r.kind === kind && Math.abs(days(r.end, end) - back) <= 20)
+  /** 到 end 这一期为止、本财年逐季的每股盈利；缺一期就没有 */
+  const split = (kind, end) => {
+    const sums = kinds.slice(0, kinds.indexOf(kind) + 1).map(k => near(k, end, gone[kind] - gone[k])?.eps)
+    return sums.includes(undefined) ? null : sums.map((v, i) => v - (sums[i - 1] ?? 0))
+  }
+  if (last.kind === 'fy') return { period: last.end, ttm: last.eps, annual, quarters: split('fy', last.end) ?? undefined }
+  const prior = near(last.kind, last.end, 365), fy = near('fy', last.end, gone[last.kind])
+  if (!prior || !fy) return null
+  const before = split('fy', fy.end), done = split(last.kind, last.end)
+  return { period: last.end, ttm: fy.eps + last.eps - prior.eps, annual, quarters: before && done ? [...before.slice(done.length), ...done] : undefined }
+}

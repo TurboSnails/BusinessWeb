@@ -62,7 +62,7 @@ export default function SignalSummary({ summary, stage, own, sources, extraConfl
       {(disclosures ?? []).filter(Boolean).map(d => <p key={d} className="rn-footnote sig-disclosure">{d}</p>)}
       <details className="sig-rules">
         <summary>「看着不错」「要小心」是怎么判的</summary>
-        <p className="rn-footnote">按正常情况估：比现价高 15% 以上、而且往上的空间至少是往下的两倍，算「看着不错」；比现价低 5% 以上，算「要小心」。按现金流算：合理价比现价高出四分之一以上（安全边际 20%）算「看着不错」，明显低于现价算「要小心」；算出来不到现价一半、超过两倍，或把握太低，就不算数。公司类型：看它在同类公司里值不值得关注。写在最近一次财报之前的看法和估价只作参考，不算数。这张表只帮你看出哪里说法不一样，不是买卖建议。</p>
+        <p className="rn-footnote">按正常情况估：比现价高 15% 以上、而且往上的空间至少是往下的两倍，算「看着不错」；比现价低 5% 以上，算「要小心」。按现金流算：合理价比现价高 20% 以上算「看着不错」，比现价低 10% 以上算「要小心」；算出来不到现价一半、超过两倍，或把握太低，就不算数。公司类型：看它在同类公司里值不值得关注。写在最近一次财报之前的看法和估价只作参考，不算数。这张表只帮你看出哪里说法不一样，不是买卖建议。</p>
       </details>
     </Card>
   )

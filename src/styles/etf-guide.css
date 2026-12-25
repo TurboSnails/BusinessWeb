@@ -62,7 +62,7 @@
   overflow-wrap: anywhere; word-break: break-word;
 }
 .etf-item__verify-sources a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.etf-item__verify-asof { color: var(--text-secondary); opacity: 0.9; }
+.etf-item__verify-asof { color: var(--text-secondary); }
 @media (min-width: 900px) {
   .etf-item__facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 }

@@ -121,10 +121,10 @@ export function heroStatus(freshness: ReportFreshness | undefined, status: 'load
   }
 }
 
-/** 「条件关注（好公司，当前价赔率不足）」→ 档位与说明；拆不开就整句当档位 */
+/** 「条件关注（好公司，当前价赔率不足）」→ 档位与说明（「赔率不足」换成大白话）；拆不开就整句当档位 */
 export function splitRating(rating: string): { label: string; note?: string } {
   const m = rating.trim().match(/^([^（(；;：:]{1,14})[（(](.+)[）)]$/)
-  return m ? { label: m[1].trim(), note: m[2].trim() } : { label: rating.trim() || '未评级' }
+  return m ? { label: m[1].trim(), note: m[2].trim().replace('当前价赔率不足', '现在还不够便宜') } : { label: rating.trim() || '未评级' }
 }
 
 /** 大数字：整数部分与小数部分分开，币种符号在前或在后 */

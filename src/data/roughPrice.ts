@@ -10,15 +10,32 @@ export type RoughMiss = 'loss' | 'years' | 'spike' | 'slump'
 /** gate：到这个价才大概算便宜；period：用到哪一期财报 */
 export type RoughPrice = { period: string } & ({ gate: number; why?: undefined } | { gate?: undefined; why: RoughMiss })
 
-interface RoughFile { basis: Partial<Record<'cn' | 'us', string>>; items: Record<string, { g?: number; why?: string; d: string }> }
+interface RoughItem { g?: number; why?: string; /** 最近十二个月每股盈利（报价币种）；亏损没有 */ e?: number; d: string }
+interface RoughFile { basis: Partial<Record<'cn' | 'hk' | 'us' | 'adr', string>>; items: Record<string, RoughItem> }
+type Quoted = Pick<Company, 'market' | 'code' | 'marketRefresh'>
 const MAX_AGE_DAYS = 200
 
-/** 粗算以后又送股、拆股的，按除权日折算；财报太旧（超过二百天）就不再用 */
-export function roughPriceOf(c: Pick<Company, 'market' | 'code' | 'marketRefresh'>, file: RoughFile = rough as unknown as RoughFile, table: SplitTable = splits as unknown as SplitTable): RoughPrice | undefined {
+/** 找到这家的粗算；粗算以后又送股、拆股的给出折算比例；财报太旧（超过二百天）就不再用 */
+function itemOf(c: Quoted, file: RoughFile, table: SplitTable): { item: RoughItem; factor: number } | undefined {
   const item = file.items[`${c.market}:${c.code}`], day = c.marketRefresh?.priceDate
   if (!item || !day || (Date.parse(day) - Date.parse(item.d)) / 86400e3 > MAX_AGE_DAYS) return undefined
-  if (!item.g) return item.why ? { period: item.d, why: item.why as RoughMiss } : undefined
-  const venue = c.market === 'cn' ? 'cn' : 'us', since = file.basis[venue]
+  const venue = c.market === 'ndx' ? 'us' : c.market, since = file.basis[venue]
   const factor = since ? (table[`${venue}:${c.code}`] ?? []).filter(([d]) => d > since && d <= day).reduce((f, [, n]) => f * n, 1) : 1
-  return { period: item.d, gate: Number((item.g / factor).toPrecision(4)) }
+  return { item, factor }
+}
+
+const FILE = rough as unknown as RoughFile, TABLE = splits as unknown as SplitTable
+
+export function roughPriceOf(c: Quoted, file: RoughFile = FILE, table: SplitTable = TABLE): RoughPrice | undefined {
+  const at = itemOf(c, file, table)
+  if (at?.item.g) return { period: at.item.d, gate: Number((at.item.g / at.factor).toPrecision(4)) }
+  return at?.item.why ? { period: at.item.d, why: at.item.why as RoughMiss } : undefined
+}
+
+/** 股价是过去一年利润的几倍：按财报自己算（去掉离谱的一季）；没有财报数的才用行情商的。最近一年没赚钱、或行情商的和财报对不上，不写 */
+export function pastYearPeOf(c: Quoted, file: RoughFile = FILE, table: SplitTable = TABLE): number | undefined {
+  const mr = c.marketRefresh, at = itemOf(c, file, table)
+  if (!mr || !(mr.price > 0) || at?.item.why === 'loss') return undefined
+  if (at?.item.e) return mr.price / (at.item.e / at.factor)
+  return mr.trailingPE && mr.trailingPE > 0 ? mr.trailingPE : undefined
 }

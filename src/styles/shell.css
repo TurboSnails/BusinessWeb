@@ -1152,7 +1152,6 @@ a.chapter-nav__item:hover {
   font-weight: 600;
   letter-spacing: 0.02em;
   white-space: nowrap;
-  opacity: 0.8;
   pointer-events: none;
   user-select: none;
 }

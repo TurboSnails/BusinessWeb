@@ -75,7 +75,7 @@ it('研究状态：过期与未知都写明', () => {
 })
 
 it('评级与价格拆分', () => {
-  expect(splitRating('条件关注（好公司，当前价赔率不足）')).toEqual({ label: '条件关注', note: '好公司，当前价赔率不足' })
+  expect(splitRating('条件关注（好公司，当前价赔率不足）')).toEqual({ label: '条件关注', note: '好公司，现在还不够便宜' })
   expect(splitRating('H 股：条件关注；A 股：不追价')).toEqual({ label: 'H 股：条件关注；A 股：不追价' })
   expect(splitPrice(458.76, 'USD')).toEqual({ prefix: '$', whole: '458', fraction: '.76', suffix: '' })
   expect(splitPrice(1500.93, 'CNY')).toEqual({ prefix: '', whole: '1,500', fraction: '.93', suffix: '元' })

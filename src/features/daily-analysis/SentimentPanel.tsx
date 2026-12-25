@@ -55,7 +55,7 @@ export function SentimentPanel({ data }: { data: DailySnapshot }): JSX.Element {
     </PlainFold>
   }
   const { turnover, limitUp, drawdown, weight } = s
-  const plain = failed(s.breadth) ? '涨跌家数没拿到，点开看其它几项。'
+  const plain = failed(s.breadth) ? (data.quickBreadth ? `沪深上涨 ${data.quickBreadth.up} 家、下跌 ${data.quickBreadth.down} 家；更细的点开看。` : '涨跌家数没拿到，点开看其它几项。')
     : `上涨 ${s.breadth.up} 家、下跌 ${s.breadth.down} 家${s.breadth.medianPct === null ? '' : `，排在正中间的那只股票${s.breadth.medianPct > 0 ? '涨' : s.breadth.medianPct < 0 ? '跌' : '平'} ${Math.abs(s.breadth.medianPct).toFixed(2)}%`}。`
   return (
     <PlainFold id="daily-sentiment" title="市场情绪" plain={plain}>

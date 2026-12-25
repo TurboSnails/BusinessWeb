@@ -23,7 +23,7 @@
 .mt-page .invest-outline__scroll { justify-content: space-between; }
 .mt-table { margin-top: 12px; max-width: 100%; }
 .mt-meta span { display: inline-block; }
-.mt-past { display: block; color: var(--mt-risk); }
+.mt-past { display: block; color: var(--mt-risk); font-size: .75rem; }
 .mt-past[data-done="true"] { color: var(--accent-ink); }
 .mt-outcome p { margin: 0 0 6px; }
 .mt-outcome b { margin-right: 8px; color: var(--accent-ink); }

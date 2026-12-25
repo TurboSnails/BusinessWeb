@@ -10,8 +10,8 @@ const read = async (p: string): Promise<unknown> => { try { return JSON.parse(re
 const refs = (JSON.parse(readFileSync('public/data/company-refs.json', 'utf8')) as { items: Record<string, { w?: { d: string; g: number }; x?: unknown }> }).items
 
 const make = (over: Partial<Company> = {}, price = 50): Company => ({
-  code: '000001', name: '测试', market: 'cn', sector: '工业', batch: '', rating: '观察', headline: '', metrics: [], thesis: [], risk: [], next: [], asOf: '',
-  researchReport: 'research/cn-valuation-2026-12-17/index.html#cn-000001',
+  code: '999998', name: '测试', market: 'cn', sector: '工业', batch: '', rating: '观察', headline: '', metrics: [], thesis: [], risk: [], next: [], asOf: '',
+  researchReport: 'research/cn-valuation-2026-12-17/index.html#cn-999998',
   scenarios: [20, 38, 60].map((value, i) => ({ name: ['悲观', '基准', '乐观'][i], price: { status: 'ok' as const, value, currency: 'CNY' as const }, change: '', logic: '' })) as unknown as Company['scenarios'],
   marketRefresh: { checkedAt: '2026-12-24', priceDate: '2026-12-24', price, currency: 'CNY', source: '', originalAsOf: '' },
   ...over,

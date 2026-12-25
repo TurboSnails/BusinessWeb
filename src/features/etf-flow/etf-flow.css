@@ -1,5 +1,6 @@
 .etf-flow__wrap { position: relative; margin: 8px 0 4px; }
 .etf-flow__ranges { margin-bottom: 10px; }
+@media (max-width: 480px) { .etf-flow__ranges .seg__btn { padding-inline: 11px; } }
 .etf-flow__chart { width: 100%; height: auto; display: block; touch-action: none; }
 .etf-flow__ov { width: 100%; height: auto; display: block; margin-top: 2px; touch-action: none; cursor: grab; }
 .etf-flow__ax { fill: var(--text-secondary, #6b675c); font-size: 11px; }
@@ -47,6 +48,7 @@
 
 /* ETF 实验名单：名称不拆行、代码放第二行，操作链接不竖排 */
 .etf-lab-table tbody th { white-space: nowrap; font-weight: 600; }
+@media (max-width: 480px) { .etf-lab-table tbody th { white-space: normal; min-width: 7.5em; } }
 .etf-lab-table tbody th small { display: block; font-weight: 400; color: var(--text-tertiary); font-size: 0.75rem; }
 .etf-lab-table td { white-space: nowrap; }
 .etf-lab-table tr[data-short] .num { color: var(--text-secondary); font-weight: 400; }

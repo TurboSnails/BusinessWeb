@@ -132,6 +132,8 @@
 /* Prevent rank and industry columns from wrapping */
 .fq-table--compact td:nth-child(1), .fq-table--compact th:nth-child(1) { white-space: nowrap; min-width: 36px; }
 .fq-table--compact td:nth-child(4), .fq-table--compact th:nth-child(4) { white-space: nowrap; }
+/* 名称四个字一行放得下，「有研究」小标签不拆开 */
+.fq-table:not(.fq-table--compact) td:nth-child(2) { min-width: 7.2em; }
 .fq-table:not(.fq-table--compact) td:nth-child(3), .fq-table:not(.fq-table--compact) th:nth-child(3) { white-space: nowrap; }
 .fq-score { white-space: nowrap; }
 .fq-num { font-variant-numeric: tabular-nums; text-align: right; }
@@ -141,7 +143,7 @@
 .fq-row:hover, .fq-row.is-open { background: var(--accent-soft); }
 .fq-row-flags { color: var(--text-secondary); font-size: .75rem; }
 .fq-research-badge {
-  display: inline-block; margin-left: 4px; padding: 1px 6px;
+  display: inline-block; margin-left: 4px; padding: 1px 6px; white-space: nowrap;
   border: 1px solid var(--border-subtle); border-radius: var(--radius-sm);
   font-size: .72rem; line-height: 1.5; color: var(--accent-ink); text-decoration: none;
   vertical-align: middle;

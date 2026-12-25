@@ -18,8 +18,8 @@ function plainVerdict(s: Signal, dcf: DcfSummary | undefined): string {
     if (m) return vsNow(Number(m[1]) / 100)
     return s.verdict === '情景价未认证' ? '旧估价停用了' : s.verdict === '没有情景' ? '没有估价' : s.verdict
   }
-  // 安全边际 = 1 − 现价 ÷ 合理价，换算成合理价比现价高多少
-  if (s.id === 'dcf' && s.verdict.startsWith('安全边际') && dcf?.mos != null && dcf.mos < 1) return vsNow(1 / (1 - dcf.mos) - 1)
+  // 站内的「安全边际」= 合理价 ÷ 现价 − 1（features/dcf/filter.ts），本来就是「比现在高多少」，不用再换算
+  if (s.id === 'dcf' && s.verdict.startsWith('安全边际') && dcf?.mos != null) return vsNow(dcf.mos)
   return s.verdict
 }
 

@@ -188,6 +188,13 @@ def snapshot_record(symbol, quotes, live, previous):
         return {**{k: v for k, v in previous.items() if k != 'live'}, 'live': live[symbol]}
     return None
 
+def trusted_pe(price, trailing, own_eps):
+    """雅虎的市盈率和自己按财报算的（报价 ÷ 最近十二个月每份盈利）差出四成以上：两边总有一边错，不写。"""
+    if not trailing or not own_eps or not price:
+        return trailing
+    return trailing if 0.6 <= trailing / (price / own_eps) <= 1.6 else None
+
+
 def apply_lynch_quote(entry, q):
     """林奇条目只换行情字段（PE、核验时间）；分类、增速、护城河输入不动。
 
@@ -286,6 +293,8 @@ def main(argv=None):
                                   provider='腾讯延迟行情', source=PREFIX + 'tencent-quotes.json',
                                   session='供应商最后报价，非交易所认证收盘')
 
+    # 外国公司每份存托凭证最近十二个月盈利（scripts/build-rough-price.mjs 每季算一次）
+    own_eps = {key[4:]: item.get('e') for key, item in read(ROOT / 'src/data/roughPrice.json')['items'].items() if key.startswith('adr:')}
     for symbol in list(quotes):
         q = quotes[symbol]
         if dt.date.fromisoformat(q['date']) > AUDIT_DATE + dt.timedelta(days=1) or not q['currency']:
@@ -305,6 +314,7 @@ def main(argv=None):
                  valuationMarketTime=stamp(live.get('regularMarketTime'), live.get('exchangeTimezoneName', 'UTC')),
                  valuationSource=PREFIX + 'yahoo-quote-batch.json',
                  mcpStatus='资料已取回，第三方字段待原件核实' if info else 'MCP未取回完整资料；使用独立批量行情，财报未重核')
+        q['trailingPE'] = trusted_pe(q['price'], q['trailingPE'], own_eps.get(symbol))
         if q['financialPeriod'] and q['financialPeriod'] > args.date:
             q['financialPeriod'] = None
             q['mcpStatus'] = '供应商报告期晚于核验日，未采纳该期间'

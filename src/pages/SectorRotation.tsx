@@ -373,13 +373,9 @@ function SectorRotationView({ tabs }: { tabs: React.ReactNode }): JSX.Element {
   const getCountColor = (count: number): string => {
     if (count === 0) return 'var(--text-tertiary)' // 灰色
     if (count === 1) return '#ffffff' // 白色
-    if (count === 2) return 'var(--accent-warm)' // 浅黄色
-    if (count === 3) return 'var(--accent-warm)' // 橙色
-    if (count === 4) return 'var(--accent-warm)' // 橙红色
-    if (count === 5) return 'var(--up)' // 红色
-    if (count === 6) return 'var(--up)' // 深红色
-    if (count >= 7) return 'var(--up-ink)' // 最深红色
-    return 'var(--text-tertiary)'
+    if (count <= 4) return 'var(--warm-ink)' // 深橙色，白字看得清
+    if (count <= 6) return 'var(--up)' // 红色
+    return 'var(--up-ink)' // 最深红色
   }
 
   // 获取最近7天的日期列表（用于显示涨停板数量）

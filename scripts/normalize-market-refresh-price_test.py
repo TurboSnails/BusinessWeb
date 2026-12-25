@@ -51,5 +51,15 @@ class IntradayTest(unittest.TestCase):
         self.assertNotIn('live', normalize.snapshot_record('000001.SZ', quotes, live, previous))
 
 
+class TrustedPeTest(unittest.TestCase):
+    def test_drops_vendor_pe_that_disagrees_with_filings(self):
+        # 富途 2026-12-24：雅虎写 26.6 倍，按财报每份赚 10.09 美元只有 9.1 倍
+        self.assertIsNone(normalize.trusted_pe(91.78, 26.6, 10.09))
+        self.assertEqual(normalize.trusted_pe(100, 21, 5), 21)
+        # 没有自己的数、或雅虎没给，照旧
+        self.assertEqual(normalize.trusted_pe(100, 300, None), 300)
+        self.assertIsNone(normalize.trusted_pe(100, None, 5))
+
+
 if __name__ == '__main__':
     unittest.main()
