@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>可转债 · 折价收窄以后</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f4f2;color:#17343c;font:15px/1.65 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{margin:26px auto;max-width:940px;padding:0 16px}h1,h2,p{margin:5px 0}h1{font-size:clamp(24px,4vw,34px)}h2{font-size:18px}small,p{font-size:13px;color:#536974}header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}select{font:inherit;padding:7px;border:1px solid #b7cec8;color:inherit;background:white;border-radius:8px}section{background:white;padding:19px;border:1px solid #e1e5e0;border-radius:16px;margin:16px 0}.box{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;color:#b8d8d6;background:#173f43;border-radius:12px;padding:14px;margin-top:16px;font-size:13px}.box b{display:block;font-size:24px;color:white}.plot{display:grid;grid-template-columns:130px 1fr 70px;align-items:center;gap:8px;margin:10px 0}.rail{background:linear-gradient(90deg,#f1f3f3 49.8%,#9bacb1 49.8%,#9bacb1 50.2%,#f1f3f3 50.2%);height:16px;position:relative}.rail div{position:absolute;height:100%}.scroll{overflow:auto;max-height:382px}table{border-collapse:collapse;min-width:100%;white-space:nowrap;text-align:right;font-size:13px}th,td{padding:7px;border-bottom:1px solid #dde5e5}th{position:sticky;top:0;background:#eff3f2}td:first-child,th:first-child{text-align:left}
+@media(max-width:560px){section{padding:12px}main{padding:0 10px}.plot{font-size:13px;grid-template-columns:95px 1fr 57px}.box{padding:11px;font-size:12px}.box b{font-size:21px}select{font-size:14px}}
+</style>
+<main><small>转股起始日　/　L-212　·　历史模拟</small>
+<header><h1>折价收窄，转债就赚钱吗？</h1>
+<select id="period" aria-label="持有阶段"><option value="pre">转股开始前五日</option><option value="post">转股开始后五日</option></select></header>
+<p>以开始转股日收盘为分界。每组各自按买入前一日筛选，买卖单边费用 0.15%。</p>
+<section><h2>三组五日收益 · 入场日等权</h2><div id="bars"></div>
+<p>每组上行为扣费净收益，下行为净收益减相似券毛收益。未买到记零。高平价指转股价值至少 130 元，可能与折价组重叠。</p></section>
+<section><header><h2>拆开看每只折价券</h2><select id="screen" aria-label="筛选交易"><option value="all">全部成交</option><option value="narrow">持有期折价收窄</option><option value="loss">折价收窄但亏损</option></select></header>
+<div class="box" id="stats"></div><p id="desc"></p>
+<div class="scroll"><table><thead><tr><th>买入日</th><th>代码</th><th>信号溢价</th><th>买入溢价</th><th>卖出溢价</th><th>转股价值变化</th><th>转债净收益</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p>按净收益从低到高排列。溢价为负表示折价。这里要求买入时仍有折价，且退出时溢价率高于买入时。转股价值变化包含转股价调整。</p></section>
+<small>六条规则未达预设观察门槛。分组比较使用同日可比券，个别收盘价不能证明可足额成交。</small></main>
+<script>
+const [data,summary]=INSERTDATA,$=x=>document.getElementById(x),pct=x=>(x*100).toFixed(2)+'%';
+function bar(text,v){return '<div class="plot"><span>'+text+'</span><div class="rail"><div style="width:'+Math.abs(v)*2500+'%;'+(v<0?'right:50%;background:#bd5838':'left:50%;background:#15776f')+'"></div></div><span style="text-align:right">'+pct(v)+'</span></div>'}
+function render(){
+ const t=$('period').value,f=$('screen').value,items=data.filter(r=>r.stage===t);
+ $('bars').innerHTML=['All','Discount','High'].map((k,i)=>{const s=summary[t+k];return bar(['全部','负溢价','高平价'][i]+' · '+s.n+' 只',s.net)+bar('相对相似券',s.B.diff)}).join('');
+ const a=items.filter(x=>f==='all'||(x.narrowed&&(f==='narrow'||x.net<0))).sort((a,b)=>a.net-b.net);
+ $('stats').innerHTML=[['当前笔数',a.length],['净盈利',a.filter(x=>x.net>0).length],['转股价值下跌',a.filter(x=>x.conversion<0).length]].map(([k,v])=>'<div>'+k+'<b>'+v+'</b></div>').join('');
+ const y=items.filter(x=>x.narrowed);
+ $('desc').textContent=items.length+' 笔已成交，其中 '+y.length+' 笔持有期间折价收窄，这里面有 '+y.filter(x=>x.net<0).length+' 笔仍然亏损。';
+ $('rows').innerHTML=a.map(x=>'<tr><td>'+x.entry+'</td><td>'+x.code+'</td>'+[x.premium,x.prem_buy,x.prem_exit,x.conversion,x.net].map(v=>'<td style="color:'+(v<0?'#a94e30':'#14675e')+'">'+pct(v)+'</td>').join('')+'</tr>').join('');document.querySelector('.scroll').scrollTop=0}
+$('period').onchange=$('screen').onchange=render;render()
+</script></html>
