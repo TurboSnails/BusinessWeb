@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>新转债的月末五天 · L-207</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f6f6f1;color:#172d38;font:15px/1.65 system-ui,sans-serif;font-variant-numeric:tabular-nums;max-width:1050px;padding:32px 4% 64px}
+h1,h2,p{margin:.45em 0}h1{font-size:clamp(27px,4vw,39px);line-height:1.18;letter-spacing:-.03em}h2{font-size:19px}
+small,.hint,label{color:#53666a;font-size:13px}header{display:flex;justify-content:space-between;align-items:center;font-weight:650;color:#12665f;letter-spacing:.04em}header span{background:#fae8d4;border-radius:6px;color:#914314;padding:4px 10px;font-size:13px}
+section{border:1px solid #d6ddda;border-radius:15px;margin-top:18px;background:white;padding:20px}
+select,button{font:inherit;color:inherit;cursor:pointer;border:1px solid #b8c8c4;border-radius:7px;background:white;padding:7px}
+select{color:#172d38;font-weight:600;max-width:100%}
+.flex{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:6px}
+#cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:18px 0 8px}
+b{display:block;font-size:clamp(21px,3vw,28px);line-height:1.3}canvas{width:100%;height:206px;display:block;touch-action:pan-y}
+#grid{display:grid;grid-template-columns:3em repeat(12,1fr);gap:4px;align-items:center;text-align:center;margin:12px 1px;font-size:12px}
+#grid button{padding:7px 0;border:0;font-weight:600;min-width:0}
+#grid button[aria-pressed=true]{outline:2px solid #193447;outline-offset:1px}
+#grid button:hover{box-shadow:inset 0 0 0 2px #476272}
+#detail{border-top:1px solid #d6ddda;padding-top:14px;margin-top:12px}
+.table{overflow:auto}
+table{border-collapse:collapse;white-space:nowrap;text-align:right;width:100%;font-size:14px}td,th{border-bottom:1px solid #e1e8e7;padding:8px}th{font-weight:500;color:#53666a}td:first-child,th:first-child{text-align:left;padding-left:0}
+.up{color:#006859}.down{color:#a34722}
+@media(max-width:690px){body{padding:18px 12px}section{padding:13px}#cards{grid-template-columns:1fr 1fr}#grid{font-size:11px;gap:3px;grid-template-columns:2.6em repeat(12,1fr)}#grid button{font-size:0;height:29px;border-radius:4px}header{font-size:12px}header span{font-size:11px}canvas{height:177px}}
+</style>
+<header>L-207　/　历史模拟<span>未达观察门槛</span></header>
+<h1>新转债的月末五天</h1>
+<p>每月倒数第五个交易日开盘，买入截至前一日已上市的当月合格新券，次月首个交易日开盘卖出。初始资金 100 万元，每只预留 10 万元，闲钱零息。</p>
+<section>
+<div class="flex"><h2>账户净值 · 万元</h2><label>模拟条件　<select id="mode">
+<option value="15">单边成本 0.15%</option><option value="30">单边成本 0.30%</option><option value="50">单边成本 0.50%</option><option value="100">单边成本 1.00%</option><option value="late">晚一天 · 单边 0.15%</option></select></label></div>
+<div id="cards"></div><canvas id="chart" role="img" aria-label="每日收盘净值，灰色虚线为初始资金"></canvas>
+<div class="hint" id="cursor"></div><div class="hint" id="risk"></div>
+</section>
+<section>
+<h2>哪个月贡献最大？</h2>
+<p id="concentration"></p>
+<div class="hint">按原定卖出月归类，选择月份查逐笔盈亏。<span class="up">绿为盈利</span>，<span class="down">橙为亏损</span>，灰为未成交。颜色越深，金额越大。单位为万元。</div>
+<div id="grid"></div>
+<div id="detail"></div>
+<div class="table"><table><thead><tr><th>转债</th><th>买入</th><th>卖出</th><th>张数</th><th>净损益 / 元</th><th>清单最早可见</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="hint">清单仅作事后核对。在前一交易日、月初首日 D、D 后第 1 天、第 5 天和月底抽查。按交易日计。允许现金替代，不能推断实际买入时间。</p>
+</section>
+<p class="hint">2020-04-01 至 2026-11-27。每档独立重放，费用和可用现金会改变后续交易。收盘回撤不含日内波动，日线开盘价不能保证成交。基准下 72 个有机会的月份，五日净均 1.96%，相对匹配老券的 t 值 2.87，预设要求 3。历史数据已反复使用。</p>
+<script>
+const [signals,data]=/*PAYLOAD*/null;
+const el=id=>document.getElementById(id),pct=x=>(x*100).toFixed(2)+'%',money=x=>(x/10000).toFixed(2),months=Object.keys(signals);
+let book,selected="2024-10",totals;
+function chart(i){
+ const canvas=el('chart'),ctx=canvas.getContext('2d'),w=canvas.clientWidth,h=canvas.clientHeight,dpr=window.devicePixelRatio||1;
+ canvas.width=w*dpr;canvas.height=h*dpr;ctx.scale(dpr,dpr);
+ const a=book.nav,lo=Math.floor(Math.min(...a.map(v=>v[1]))/10)*10,hi=Math.ceil(Math.max(...a.map(v=>v[1]))/10)*10;
+ const X=j=>34+(w-43)*j/(a.length-1),Y=v=>10+(h-33)*(hi-v)/(hi-lo);
+ ctx.font='11px system-ui';ctx.fillStyle='#51686d';
+ for(let v=lo;v<=hi;v+=10){
+ ctx.fillText(v,3,Y(v)+4);ctx.beginPath();ctx.moveTo(34,Y(v));ctx.lineTo(w-9,Y(v));ctx.setLineDash(v===100?[4,3]:[]);ctx.strokeStyle=v===100?'#829390':'#e1e8e7';ctx.stroke()}
+ ctx.setLineDash([]);ctx.beginPath();ctx.strokeStyle='#00756a';ctx.lineWidth=2;
+ a.forEach(([d,v],j)=>{ctx.lineTo(X(j),Y(v));if(j===0||d.slice(0,4)!==a[j-1][0].slice(0,4))ctx.fillText(d.slice(0,4),X(j)-12,h-4)});ctx.stroke();
+ i=i??a.length-1;ctx.fillStyle='#112e41';ctx.beginPath();ctx.arc(X(i),Y(a[i][1]),4,0,Math.PI*2);ctx.fill();
+ el('cursor').textContent=a[i][0]+'　收盘 '+a[i][1].toFixed(2)+' 万元　·　滑动查净值';
+}
+function show(m){
+ selected=m;
+ document.querySelectorAll('#grid button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.month===m));
+ const s=signals[m],n=s.filter(r=>book.orders[r[0]]).length;
+ el('detail').innerHTML='<strong>'+m+'　'+money(totals[m])+' 万元</strong><p class="hint">'+s.length+' 只符合条件，账户成交 '+n+' 只。'+(s.length?'宽表可横向滚动。':'本月无候选券。')+'</p>';
+ el('rows').innerHTML=s.map(([code,listed,first])=>{
+ const r=book.orders[code],tag={D:'首日',D1:'D + 1',D5:'D + 5',last:'月底',none:'未见',prev:'前一日'}[first];
+ return '<tr><td title="上市 '+listed+'">'+code+'</td>'+(r?'<td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td class="'+(r[3]>=0?'up':'down')+'">'+r[3].toFixed(2)+'</td>':'<td colspan="4">'+(book.skipped.includes(code)?'资金不足':'未买入')+'</td>')+'<td>'+tag+'</td></tr>'}).join('');
+}
+function render(){
+ book=data[el('mode').value];const s=book.summary;
+ el('cards').innerHTML=[['累计利润 · 万元',money(s.profit)],['年化收益',pct(s.annual)],['最大收盘回撤',pct(s.drawdown)],['成交笔数',s.n]].map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('');
+ el('risk').textContent='平均仓位 '+pct(s.weight)+'，因资金跳过 '+s.skipped+' 只，委托未成交 '+s.unfilled+' 只。';
+ chart();totals=Object.fromEntries(months.map(m=>[m,signals[m].reduce((a,r)=>a+(book.orders[r[0]]?.[3]||0),0)]));
+ const best=months.slice().sort((a,b)=>totals[b]-totals[a]),left=s.profit-best.slice(0,5).reduce((a,m)=>a+totals[m],0);
+ el('concentration').textContent=best[0]+' 贡献 '+money(totals[best[0]])+' 万元。去掉盈利最高的五个月，原交易合计净损益为 '+money(left)+' 万元。';
+ const g=el('grid');g.innerHTML='<span></span>'+Array.from({length:12},(_,i)=>'<span>'+(i+1)+'</span>').join('');
+ for(let y=2020;y<=2026;y++){g.insertAdjacentHTML('beforeend','<span>'+y+'</span>');for(let i=1;i<=12;i++){
+ const m=y+'-'+String(i).padStart(2,'0'),v=totals[m];
+ if(v===undefined){g.append(document.createElement('span'));continue}
+ const b=document.createElement('button');b.dataset.month=m;b.title=m+'　'+money(v)+' 万元';b.setAttribute('aria-label',b.title);
+ b.textContent=v?(v/10000).toFixed(1):'–';const t=Math.min(.92,.12+Math.abs(v)/120000);
+ b.style.background=v?'rgba('+(v>0?'0,111,95':'191,81,32')+','+t+')':'#edf0ef';if(t>.61)b.style.color='white';b.onclick=()=>show(m);g.append(b)
+ }}show(selected);
+}
+el('mode').onchange=render;window.onresize=()=>chart();
+el('chart').onpointermove=e=>chart(Math.round((book.nav.length-1)*Math.max(0,Math.min(1,(e.offsetX-34)/(e.target.clientWidth-43)))));
+render();
+</script></html>
