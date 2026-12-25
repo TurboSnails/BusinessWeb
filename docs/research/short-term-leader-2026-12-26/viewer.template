@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>龙头异动后的同行表现 · L-219</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f2;color:#182f40;font:16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:890px;margin:auto;padding:36px 22px}small,footer,p{color:#45596a}h1{font-size:clamp(23px,4vw,35px);margin:6px 0}h2{font-size:18px;margin:22px 0 8px}label{display:grid;gap:3px;font-size:13px}select{border:1px solid #a4afb6;border-radius:4px;background:white;color:inherit;padding:7px;font:inherit}nav{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}b{color:#794020}summary{cursor:pointer}table{width:100%;border-collapse:collapse;background:white;font-size:14px}td,th{padding:8px;text-align:right;border-bottom:1px solid #e6ebed}th{background:#e6ebed}td:first-child,th:first-child{text-align:left}.bar{display:block;position:relative;height:12px;background:linear-gradient(to right,#edf0f3 49.6%,#77818d 49.6% 50.4%,#edf0f3 50.4%)}i{position:absolute;top:1px;bottom:1px}.pos{color:#046b68}.neg{color:#9b4225}footer{font-size:13px;margin:18px 0}#desc{font-size:14px}#graph td:last-child{width:25%}@media(max-width:550px){main{padding:16px 10px}nav{gap:7px}td,th{padding:6px 3px;font-size:12px}#graph td:last-child,#graph th:last-child{display:none}body{font-size:14px}select{padding:6px 3px}}
+</style>
+<main>
+<small>短线研究　/　L-219　 ·　A 股 2010–2023</small>
+<h1>龙头异动后，同行何时跟随？</h1>
+<p>比较同日同一行业的两只股票。用过去 60 天的涨跌估计它们落后龙头一天的相关性，各选最高和最低一只。两者都扣除同期市场涨跌后计算相关性。</p>
+<nav>
+<label>龙头走势<select id="side"><option value="up">放量急涨</option><option value="down">放量急跌</option></select></label>
+<label>同行当日涨幅<select id="group"><option value="F">高于市场</option><option value="L">不超过市场</option></select></label>
+<label>信号日<select id="period"><option value="all">全部年份</option><option value="early">2010–2016</option><option value="late">2017–2023</option></select></label>
+</nav>
+<section aria-live="polite">
+<h2>平均收益与差距</h2>
+<table id="graph"><thead><tr><th>窗口</th><th>高相关 %</th><th>低相关 %</th><th>差值 pp</th><th>低占优　｜　高占优</th></tr></thead><tbody></tbody></table>
+<p id="desc"></p>
+<h2>逐年差值 · 高减低，单位为百分点</h2>
+<table id="annual"><thead><tr><th>年份</th><th>完整对数</th><th>跳空</th><th>日内</th><th>收至收</th><th>五日净</th></tr></thead><tbody></tbody></table>
+</section>
+<footer>跳空从信号日收盘至次日开盘，日内从次日开盘至收盘，收至收包含这两段。前三项按完整配对计算毛收益，跳空发生在买入前。五日净收益按次日开盘买、第六日开盘卖的模型逐笔扣费，买不到计零。日内差值不能当作可兑现利润。各窗口各自按日内等权、再跨日等权，2023 年信号截至 8 月 15 日。旧史探索，无独立验证。</footer>
+</main>
+<script>
+const data=DATA_HERE;
+const el=id=>document.getElementById(id);
+const names=['跳空','日内','收至收','五日净'];
+const keys=['gap','intraday','nextday','net'];
+const format=x=>(x>0?'+':'')+(x*100).toFixed(3);
+const cell=x=>x===undefined?'<td>—</td>':'<td class="'+(x>0?'pos':'neg')+'">'+format(x)+'</td>';
+function draw(){
+ const rows=data[el('side').value+el('group').value],period=el('period').value;
+ const [a,b]=rows[period],g={...a,...b};
+ const scale=Math.max(...keys.map(k=>Math.abs(g[k]?.[2]||0)));
+ el('graph').tBodies[0].innerHTML=keys.map((k,i)=>{
+ const v=g[k];if(!v)return '';
+ const diff=v[2],w=50*Math.abs(diff)/scale;
+ const mark='<span class="bar"><i style="width:'+w+'%;left:'+(diff<0?50-w:50)+'%;background:'+(diff<0?'#b45330':'#087d79')+'"></i></span>';
+ return '<tr><td>'+names[i]+'</td>'+v.map(cell).join('')+'<td>'+mark+'</td></tr>'
+ }).join('');
+ el('desc').textContent='次日行情完整 '+a.count+' 对，覆盖 '+a.days+' 天。'+(b?'五日模拟 '+b.count+' 对，覆盖 '+b.days+' 天。':'下跌事件只看价格反应，未模拟交易。')+' pp 表示百分点。';
+ el('annual').tBodies[0].innerHTML=Object.keys(rows).filter(y=>/^20\d\d$/.test(y)&&(period==='all'||(period==='early'?+y<2017:+y>=2017))).sort().map(y=>{
+ const [r,s]=rows[y],line={...r,...s};
+ return '<tr><td>'+y+'</td><td>'+r.count+'</td>'+keys.map(k=>cell(line[k]?.[2])).join('')+'</tr>'}).join('');
+}
+document.querySelectorAll('select').forEach(x=>x.onchange=draw);draw();
+</script>
+</html>
