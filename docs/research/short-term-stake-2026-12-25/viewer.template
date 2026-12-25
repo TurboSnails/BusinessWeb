@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>股东增持与量价信号</title><style>
+*{box-sizing:border-box}body{max-width:1140px;margin:auto;padding:4vw;background:#f6f5ee;color:#172e38;font:15px/1.65 system-ui;font-variant-numeric:tabular-nums}header,a{color:#0a6960}h1{font-size:clamp(24px,4vw,36px);line-height:1.3;margin:.4em 0}p{max-width:54em}label{display:inline-grid;font-size:13px;margin:0 10px 10px 0}select,input{font:inherit;color:inherit;padding:8px;background:white;font-size:15px;border:1px solid #a2b9b4;border-radius:5px;max-width:92vw}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(136px,1fr));gap:2px;margin:12px 0}article{padding:12px 14px;background:white}strong{display:block;font-size:21px}small{color:#526574}.grid{overflow:auto;max-height:57vh;margin-top:12px}table{background:white;white-space:nowrap;border-collapse:collapse;font-size:14px;width:100%}th,td{border-bottom:1px solid #e6eded;padding:9px 11px;text-align:right}th{position:sticky;top:0;background:#183742;color:white}td:first-child{text-align:left}tr:hover{background:#edf7f5}.loss{color:#b3451d}.gain{color:#0b705f}button{background:none;cursor:pointer;border:none;color:inherit;text-decoration:underline;font-size:14px}footer{margin:15px 0}</style>
+<header>L-215　/　沪深股东增持　·　2015 至 2023 年</header><h1>公告后跟进，十天能赚多少？</h1>
+<p>选“量价配合”查看十天内反复阴线缩量、阳线放量的 60 笔。点击股票代码可打开原公告。切换剔除最佳入场日，检查均值对少数大涨的依赖。</p>
+<label>公告组<select id="rule"><option value="V">量价配合</option><option value="A">全部</option><option value="C">标题明示控股或实控</option><option value="N">其他标题</option><option value="R">180 天内重复披露</option><option value="D">此前二十日跌至少 10%</option></select></label>
+<label>量价组原文归因<select id="method"><option value="">全部方式</option><option>集中交易</option><option>涉及大宗</option><option>其他</option></select></label><label>剔除最佳入场日<select id="cut"><option value="0">不剔除</option><option value="1">一个</option><option value="3">三个</option><option value="5">五个</option></select></label>
+<label>股票代码或标题<input id="search" type="search" placeholder="例如 300569"></label>
+<section id="cards"></section>
+<small>先按同日等权，再按入场日等权。收益从公告标注日后的首个交易日开盘算起。三项差值为扣费后收益减同日对照毛收益，单位为百分点。筛选只作归因，不代表可事前挑选最佳日期。</small>
+<div class="grid"><table><thead><tr><th>股票 ↗</th><th>计划入场</th><th><button id="sort">十日净收益 ↕</button></th><th>量价组原文核对</th><th>风格差</th><th>行业差</th><th>量价差</th><th>成交假设</th><th>公告标题</th></tr></thead><tbody id="rows"></tbody></table></div>
+<footer><small>滞留表示到计划卖出后二十个交易日仍不能卖出，以最近收盘价估值。量价组以外未逐份核对成交方式。公告链接需要联网。</small></footer>
+<script>
+const data=DATASET, el=id=>document.getElementById(id), avg=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:null, fmt=v=>v===null?'—':(v>0?'+':'')+(100*v).toFixed(3);
+let direction=1;
+function draw(){
+let k=el('rule').value;el('method').disabled=k!=='V';let mode=k==='V'?el('method').value:'',q=el('search').value.trim(),src=data.filter(r=>(k==='A'||r[k])&&(!mode||r.kind===mode)&&(r.code+r.title).includes(q)),groups=Object.values(Object.groupBy(src,r=>r.buy)).sort((a,b)=>avg(b.map(r=>r.net))-avg(a.map(r=>r.net))).slice(+el('cut').value);
+let rows=groups.flat().sort((a,b)=>direction*(b.net-a.net)),metric=f=>fmt(avg(groups.map(g=>avg(g.map(r=>r[f])))));
+el('cards').innerHTML=[['机会 / 入场日',rows.length+' / '+groups.length],['十日净均',groups.length?metric('net')+'%':'—'],['相对风格',metric('style')],['相对行业',metric('industry')],['相对量价',metric('tape')]].map(([a,b])=>'<article>'+a+'<strong>'+b+'</strong></article>').join('');
+el('rows').replaceChildren();
+for(let r of rows){let tr=document.createElement('tr'),a=document.createElement('a');a.target='_blank';a.rel='noopener';a.href='https://static.cninfo.com.cn/'+r.path;a.textContent=r.code;tr.insertCell().append(a);[r.buy,fmt(r.net)+'%',r.method||'—',fmt(r.style),fmt(r.industry),fmt(r.tape),['按期或顺延','未买入','滞留估值'][r.status],r.title].forEach((v,i)=>{let c=tr.insertCell();c.textContent=v;if(i===1)c.className=r.net<0?'loss':'gain'});el('rows').append(tr)}
+}
+for(let k of ['rule','method','cut','search'])el(k).oninput=draw;el('sort').onclick=()=>{direction*=-1;draw()};draw();
+</script></html>
