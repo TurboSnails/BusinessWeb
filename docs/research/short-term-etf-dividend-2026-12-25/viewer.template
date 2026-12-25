@@ -1,0 +1,31 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ETF 分红交易复盘</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:4vw;max-width:1200px;background:#f6f5f0;color:#172d35;font:15px/1.6 system-ui}header{color:#14665f;font-size:13px;letter-spacing:.13em}h1{font-size:clamp(24px,4vw,40px);line-height:1.2;margin:.5em 0}p{max-width:56em}label{display:inline-grid;margin:4px 12px 6px 0;font-size:13px}select,input{max-width:100%;font:inherit;font-size:16px;color:inherit;background:white;border:1px solid #a3b2ab;border-radius:4px;padding:7px}section{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:#e5e8e4}article{background:white;padding:14px}strong{display:block;font-size:22px}small{font-size:13px;color:#47616a}.grid{overflow:auto;max-height:60vh;background:white}table{font-size:14px;border-collapse:collapse;white-space:nowrap;width:100%;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:9px;border-bottom:1px solid #e5e8e4}th{position:sticky;top:0;background:#193943;color:white}td:first-child{text-align:left}tr:hover{background:#ecf4ef}a{color:#05665f}svg{width:100%;display:block;height:115px}#legend{display:flex;justify-content:space-between}button{background:none;border:0;color:inherit;cursor:pointer;font:inherit;text-decoration:underline}.loss{color:#a4392a}.gain{color:#006c62}
+</style><header>L-213　 /　 境内股票 ETF　 ·　 2013–2026</header>
+<h1>分红现金能抵过除息跌幅吗？</h1>
+<p>四个收盘窗口扣费后均亏损。切换开盘价，查看跨息交易的改善集中在哪些年份。该结果对成交价敏感，仅用于研究。</p>
+<label>交易窗口<select id="rule"><option value="cross">跨息 · 登记日至除息日</option><option value="pre">抢权 · 登记日前一天至登记日</option><option value="post">填息 · 除息日至其后三日</option><option value="pay">派现 · 发放日前一天至后一天</option></select></label>
+<label>成交假设<select id="mode"><option value="0">收盘 · 每侧 8 基点</option><option value="1">开盘 · 每侧 8 基点</option><option value="2">收盘 · 另各让一厘</option><option value="3">收盘 · 每侧 16 基点</option></select></label>
+<label>买入年份<select id="year"><option value="">全部年份</option></select></label>
+<label>基金<input type=search placeholder="代码或名称" id="query"></label>
+<section id="cards"></section>
+<p id="legend"><small>各年入场日平均净收益　·　上正下负</small><small id="scale"></small></p>
+<svg id="chart" role="img" aria-label="各年平均净收益"></svg>
+<p><small>先按同日机会等权，再按入场日等权。未成交记零。毛收益为价格与现金之和。对照差仅计算有同指数产品的日期，扣费后减对照毛收益。事件可重叠，与独立账户收益有别。</small></p>
+<div class="grid"><table><thead><tr><th>基金及公告 ↗</th><th>买入</th><th>除息</th><th>发放</th><th>卖出</th><th>价格</th><th>现金</th><th><button id="sort">净收益 ↕</button></th><th>对照代码</th><th>净减对照毛</th></tr></thead><tbody id="body"></tbody></table></div>
+<script>
+const data=__DATA__,el=id=>document.getElementById(id),avg=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:null,pct=x=>x==null?'—':(x*100).toFixed(3)+'%',color=x=>x<0?'#a4392a':'#006c62',group=(a,i)=>Object.groupBy(a,x=>x[0].slice(0,i)),mean=(a,k)=>avg(Object.values(group(a.filter(x=>x[k]!=null),10)).map(g=>avg(g.map(x=>x[k]))));let order=0;
+for(let i=2026;i>=2013;i--)el('year').add(new Option(i,i));
+function draw(){
+let m=+el('mode').value,rows=data[el('rule').value].filter(x=>x[0].startsWith(el('year').value)&&(x[1]+x[2]).includes(el('query').value.trim())).map(x=>{let [end,q,raw,cash,net]=x[6][m],peer=x[m===1?9:8];return [x[0],raw,cash,net,peer==null?null:net-peer,end,x]});
+el('cards').innerHTML=[['机会 / 入场日',rows.length+' / '+Object.keys(group(rows,10)).length],['价格变化',pct(mean(rows,1))],['分红贡献',pct(mean(rows,2))],['净收益',pct(mean(rows,3))],['净减对照毛',pct(mean(rows,4))]].map(([a,b])=>'<article>'+a+'<strong>'+b+'</strong></article>').join('');
+let a=Object.entries(group(rows,4)).map(([y,v])=>[y,mean(v,3)]),max=Math.max(.0001,...a.map(x=>Math.abs(x[1]))),w=el('chart').clientWidth/Math.max(a.length,1);
+el('scale').textContent=a.length?'±'+pct(max):'无匹配记录';
+el('chart').innerHTML='<path d="M0 45H1200" stroke="#acbdb5"/>'+a.map(([y,v],i)=>{let h=42*v/max,x=(i+.5)*w;return '<rect x="'+(x-w*.32)+'" y="'+(45-Math.max(h,0))+'" width="'+w*.64+'" height="'+Math.abs(h)+'" fill="'+color(v)+'"><title>'+y+'　'+pct(v)+'</title></rect><text x="'+x+'" y="108" font-size="11" text-anchor="middle">'+(w<35?y.slice(-2):y)+'</text>'}).join('');
+if(order)rows.sort((a,b)=>order*(b[3]-a[3]));
+el('body').innerHTML=rows.map(([d,r,c,n,b,end,x])=>'<tr><td><a target="_blank" rel="noopener" href="https://pdf.dfcfw.com/pdf/H2_'+x[5]+'_1.pdf">'+x[1]+' '+x[2]+'</a></td>'+[d,x[3],x[4],end||'未成交',pct(r),pct(c),pct(n),x[7]||'—',pct(b)].map((v,i)=>'<td class="'+(i===6?(n<0?'loss':'gain'):'')+'">'+v+'</td>').join('')+'</tr>').join('')
+}
+for(let k of ['rule','mode','year','query'])el(k).oninput=draw;
+el('sort').onclick=()=>{order=order===1?-1:1;draw()};window.onresize=draw;draw()
+</script></html>
