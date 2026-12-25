@@ -101,7 +101,7 @@
   .inv-rail { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .inv-rail a { padding-inline: 0; font-size: 11.5px; }
 }
-@media (max-width: 520px) { .hh-today { min-block-size: 206px; } }
+@media (max-width: 520px) { .hh-today { min-block-size: 235px; } }
 @media (max-width: 640px) {
   .inv-search { flex: 1 1 100%; max-width: none; }
   .inv-rail { padding: 10px; }

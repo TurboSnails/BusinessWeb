@@ -125,8 +125,6 @@
   .rules-plan-mobile { display:block; }
   .rules-plan-mobile details { border-bottom:1px solid var(--mr-line); }
   .rules-plan-mobile summary { display:flex; gap:8px; align-items:center; min-height:44px; cursor:pointer; }
-  .rules-plan-mobile summary::before { content:'▸'; color:var(--text-secondary); }
-  .rules-plan-mobile details[open] summary::before { content:'▾'; }
   .rules-plan-mobile summary b { margin-left:auto; }
   .rules-plan-mobile details p { margin:4px 0 8px; text-wrap:pretty; }
 }

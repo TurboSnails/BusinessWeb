@@ -258,7 +258,7 @@ export function useRuleReadings(fetcher?: typeof fetch) {
   const missing = ready?.failedSources?.join('、')
   const signals: Signal[] = []
   const postureWarning = [outlook?.status === 'change' && (outlook.direction === 'down' ? '月底可能降档' : '月底可能升档'), confidenceText].filter(Boolean).join(' · ') || undefined
-  const postureNote = [monthEnd, missing && missing + '缺失', POSTURE_SCOPE].filter(Boolean).join(' · ')
+  const postureNote = [monthEnd, missing && missing + '缺失', monthEnd?.includes('那 40%') ? '不管个股' : POSTURE_SCOPE].filter(Boolean).join(' · ')
   if (official) signals.push(withQuality({
     ...RULES.posture, date:official.month + ' 月底定档', value:official.percent + '%', label:'按月调整的钱里，股票占',
     state:official.label, tone:official.id === 'defense' ? 'risk' :
