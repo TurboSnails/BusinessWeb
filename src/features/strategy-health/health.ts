@@ -125,7 +125,7 @@ export function assess(record:MonitorRecord, loaded:Inputs, now:Date) {
   const results=!isV3 && !issue && (!paired.has(key) || metrics) ? findings(key,raw,paired.has(key)?last??today:today) : []
   const failed=results.some(r=>r.failed)
   const settled=paired.has(key) && results.some(r=>r.failed || r.label==='前推确认')
-  const reviews=settled ? [] : record.reviews.filter(r=>!r.label.startsWith('已解封'))
+  const reviews=settled ? [] : record.reviews.filter(r=>!r.done)
   const due=reviews.find(r=>endOf(r.date)<=today && !results.some(s=>s.date>=endOf(r.date)))
   const next=reviews.find(r=>endOf(r.date)>today)
   const under=metrics ? behind(metrics) : null

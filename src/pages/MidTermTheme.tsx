@@ -7,7 +7,7 @@ import PlainCard from '../components/PlainCard'
 import PlainFold from '../components/PlainFold'
 import { midTermTheme, type MidTermTheme as Theme, type ThemeCompany, type ThemeLink } from '../data/midTermThemes'
 import { RATING_GROUP_ORDER, type RatingGroup } from '../features/research/rating'
-import { briefs, companyAnchor, eventDay, matchesCompany } from '../features/mid-term/briefs'
+import { briefs, companyAnchor, eventDay, eventWindow, matchesCompany, plainWhen } from '../features/mid-term/briefs'
 import { OUTCOME_DAY, outcomeOf, settled } from '../features/mid-term/outcomes'
 import { localDay } from '../utils/date'
 import { newerReview, reachedNow, REVIEW_DAY, review, reviewLabel, type Review } from '../features/mid-term/review'
@@ -177,12 +177,12 @@ export function MidTermThemeView({ theme }: { theme: Theme }): JSX.Element {
   // 有结果的放最前，其次是后来补充的，其余按原顺序
   const rank = (i: number) => outcomeOf(theme.id, theme.catalysts[i].what) ? 0 : theme.catalysts[i].added ? 1 : 2
   const order = theme.catalysts.map((_, i) => i).sort((a, b) => rank(a) - rank(b) || a - b)
-  // 日期定了、还没出结果的里面最近的一件
+  // 还没过完、也没出结果的里面最早的一件；只知道「下旬」的也算，照原话写时间
   const next = theme.catalysts
-    .map(c => ({ c, day: eventDay(c.when, theme.asOf) }))
-    .filter((e): e is typeof e & { day: string } => !!e.day && e.day >= today && !settled(theme.id, e.c.what))
-    .sort((a, b) => a.day.localeCompare(b.day))[0]
-  const nextText = next ? `${Number(next.day.slice(5, 7))} 月 ${Number(next.day.slice(8))} 日，${bare(next.c.what)}`
+    .map(c => ({ c, span: eventWindow(c.when, theme.asOf) }))
+    .filter((e): e is typeof e & { span: NonNullable<typeof e.span> } => !!e.span && e.span.to >= today && !settled(theme.id, e.c.what))
+    .sort((a, b) => a.span.from.localeCompare(b.span.from))[0]
+  const nextText = next ? `${plainWhen(next.c.when, theme.asOf)}，${bare(next.c.what)}`
     .replace(/，特朗普决定签不签(.+?)（[^）]+）的期限$/, '是美国总统决定签不签$1的期限') : ''
   const priceDay = monitor.data?.day ?? REVIEW_DAY
   const overdue = theme.catalysts.filter(c => outcomeOf(theme.id, c.what)?.waiting).length

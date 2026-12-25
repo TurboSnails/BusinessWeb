@@ -473,6 +473,9 @@ export const holdingAnchor = (key: string): string => `${reviewed.find(s => s.ke
 
 export const hasHoldingReview = (c: Company): boolean => c.researchReport === holdingAnchor(`${c.market}:${c.code}`)
 
+/** 第一次建档的公司：没有上一轮的结论和情景，不写存档行 */
+const FIRST_TIME: ReadonlySet<string> = new Set(['adr:CBRS', 'adr:SNOW', 'adr:MDB', 'adr:ANT'])
+
 /** 旧研究用的最新一季期末：存档行名里写明，避免把旧数当成本季数 */
 const OLD_PERIOD: Record<string, string> = {
   'us:MSFT': '截至 2026-06-30',
@@ -612,6 +615,16 @@ const OLD_PERIOD: Record<string, string> = {
   'us:DG': '截至 2026-07-31',
   'us:CL': '截至 2026-06-30',
   'us:LMT': '截至 2026-06-28',
+  'adr:ARM': '截至 2026-06-30',
+  'us:KLAC': '截至 2026-06-30',
+  'us:CDNS': '截至 2026-06-30',
+  'us:SNPS': '截至 2026-07-31',
+  'us:ANET': '截至 2026-06-30',
+  'us:DDOG': '截至 2026-06-30',
+  'ndx:CRWV': '截至 2026-06-30',
+  'ndx:NBIS': '截至 2026-06-30',
+  'us:PANW': '截至 2026-07-31',
+  'us:CRWD': '截至 2026-07-31',
   'us:UNP': '截至 2026-06-30',
   'us:LULU': '截至 2026-08-02',
   'us:NKE': '截至 2026-08-31',
@@ -1063,7 +1076,7 @@ export function applyHoldingReview(company: Company): Company {
     ?? company.scenarios?.map(s => [
       `${s.name}${/\d/.test(s.prob ?? '') ? `（概率 ${s.prob}）` : ''}：${s.assumption}`, s.multiple && `倍数 ${s.multiple}`, scenarioPriceText(s.price), s.trigger && `触发：${s.trigger}`,
     ].filter(Boolean).join('；')).join(' / ')
-  const first = key === 'adr:CBRS'
+  const first = FIRST_TIME.has(key)
   // 旧评级有一部分每晚随股价重算（港股、外国公司的旧覆盖层），存档要留复核那天的，以「与原研究的差异」里写的为准。
   const was = /评级(?:由|仍是)「([^」（]+)/.exec(study.change)?.[1]
   const oldRating = was && !company.rating.includes(was) ? was : company.rating

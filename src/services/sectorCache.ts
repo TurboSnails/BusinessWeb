@@ -16,8 +16,9 @@ export interface SectorView {
   topN: number
   sortBy: 'change' | 'rank'
 }
-const VIEW_KEY = 'sector-rotation:view:v1'
-const RAW_KEY = 'sector-rotation:raw:v1'
+// v2：改用只含涨停股的数据（up_limit=1），旧键里的涨停只数偏大，不能再读
+const VIEW_KEY = 'sector-rotation:view:v2'
+const RAW_KEY = 'sector-rotation:raw:v2'
 const fallback = new Map<string, unknown>()
 const pending = new Map<string, Promise<ClsPlatePayload>>()
 const object = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v)
@@ -65,7 +66,7 @@ export async function loadSectorPayload(date: string, refresh = false, signal?: 
     signal?.addEventListener('abort', abort, { once: true })
     const timer = setTimeout(abort, 15_000)
     try {
-      const response = await fetch(clsProxy(`https://x-quote.cls.cn/v2/quote/a/plate/up_down_analysis?up_limit=0&date=${date.replace(/-/g, '')}`), { signal: controller.signal, headers: { Accept: 'application/json' } })
+      const response = await fetch(clsProxy(`https://x-quote.cls.cn/v2/quote/a/plate/up_down_analysis?up_limit=1&date=${date.replace(/-/g, '')}`), { signal: controller.signal, headers: { Accept: 'application/json' } })
       if (!response.ok) throw new Error(`板块请求失败（HTTP ${response.status}）`)
       const body: unknown = await response.json()
       if (!validRaw(body, date)) throw new Error('板块数据无效或日期不匹配')

@@ -1,5 +1,5 @@
 import type { MidTermTheme, ThemeCompany } from '../../data/midTermThemes'
-import { COMPANIES } from '../ai-token-economics/investView'
+import { ARCHIVED_COMPANIES } from '../ai-token-economics/investArchive'
 import { ratingGroup } from '../research/rating'
 import { findReviewed, type ReviewedGate } from '../research/reviewedGates'
 import quotes from './quotes-2026-12-18.json'
@@ -15,7 +15,7 @@ const cn = (a: number,b: number,c: number): Scenario => ['CNY',a,b,c]
 // 按六份题材底稿的“Bear / Base / Bull”列转录。多地上市只用模型所对应的交易单位。
 // TSLA、GOOGL 等在不同题材的估值范围不同，不跨题材借用母公司估值。
 const inputs: Record<Id, Inputs> = {
-  ai: Object.fromEntries(COMPANIES.filter(c => c.bear && c.base).map(c => [c.code, ['USD', c.bear!, c.base!] as Scenario])),
+  ai: Object.fromEntries(ARCHIVED_COMPANIES.filter(c => c.bear && c.base).map(c => [c.code, ['USD', c.bear!, c.base!] as Scenario])),
   oncology: {
     NTRA: us(115,211,331), TEM: us(27,57,103), GH: us(46,94,187), CAI: us(12,23.9,36.3),
     BLLN: us(59,111,172), VCYT: us(18.7,30.4,41.6), ADPT: us(10.8,23.3,38.6), IOVA: us(2.7,6.7,11.7),
@@ -179,7 +179,7 @@ export function review(id: Id, c: ThemeCompany) {
   const [rating, reason, source] = decisions[id][code] ?? ['等待证据', '合并记录须逐家公司拆分，不能用一个价格或评级代表整组。']
   const group = rating === '等待证据' ? 'unrated' : ratingGroup(rating)
   const fragile = !!model && model.downside >= -0.05
-  const anchor = id === 'ai' ? COMPANIES.find(x => x.code === code)?.valuation : undefined
+  const anchor = id === 'ai' ? ARCHIVED_COMPANIES.find(x => x.code === code)?.valuation : undefined
   return { rating, reason, source, primary, others, model, group, fragile, anchor,
     changed: group !== ratingGroup(c.rating), reached: !fragile && !!model && model.ratio !== null && model.ratio >= 2 }
 }

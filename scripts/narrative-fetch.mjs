@@ -20,6 +20,9 @@ const THS_HEADERS = { referer: 'http://q.10jqka.com.cn/' }
 // 周线接口：如实报自动化客户端（浏览器 UA 在高频后被限流）；串行、每秒一次
 const KLINE_HEADERS = { 'user-agent': 'data-fetch/1.0' }
 
+/** 连着这么多个概念被 403 拒绝，就当来源不让取了 */
+const BLOCKED_AFTER = 6
+
 const readJson = (file, fallback) => (existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : fallback)
 const writeJson = (file, data) => { mkdirSync(DIR, { recursive: true }); writeFileSync(file, `${JSON.stringify(data)}\n`) }
 
@@ -78,20 +81,24 @@ async function fetchWeekly(concepts) {
   mkdirSync(cacheDir, { recursive: true })
   const day = new Date(Date.now() + 8 * 3600_000).toISOString().slice(0, 10)
   // 同花顺连续请求一百来次后开始回 502：串行、每次间隔 1 秒，5xx 重试两次，连续失败 3 个概念就歇 20 秒
-  let streak = 0, done = 0
+  let streak = 0, done = 0, refused = 0
   const fetchOne = async (c) => {
     const cf = `${cacheDir}/${c.code}.json`
     const cached = readJson(cf, null)
     if (cached?.day === day) return cached.data
+    // 对方明确拒绝（403）：连着 BLOCKED_AFTER 个就不再请求，免得三百多个挨个等到任务超时
+    if (refused >= BLOCKED_AFTER) throw new Error('来源拒绝访问，不再请求')
     try {
       const text = await fetchText(`https://d.10jqka.com.cn/v4/line/bk_${c.code}/11/all.js`, { headers: KLINE_HEADERS, timeoutMs: 20_000, retries: 2, retryDelayMs: 3000, retryOn: ({ status, kind }) => kind !== 'http' || status >= 500 })
       const data = parseThsWeekly(text)
       writeFileSync(cf, JSON.stringify({ day, data }))
-      streak = 0
+      streak = 0; refused = 0
       if (++done % 20 === 0) console.log(`  weekly fetched ${done}`)
       return data
     } catch (e) {
       console.warn(`  ${c.code} ${c.name}: ${e?.message ?? e}`)
+      refused = e?.status === 403 ? refused + 1 : 0
+      if (refused >= BLOCKED_AFTER) { console.warn(`  连续 ${refused} 个被拒绝（HTTP 403），停止请求`); throw e }
       if (++streak >= 3) { await sleep(20_000); streak = 0 }
       throw e
     } finally { await sleep(1000) }
@@ -99,7 +106,7 @@ async function fetchWeekly(concepts) {
   const raw = await pool(concepts, 1, fetchOne)
   // 第二轮：歇 30 秒后把失败的再试一次（同花顺 502 多半是瞬时限流）
   const retryIdx = raw.map((r, k) => (!r || r.error ? k : -1)).filter(k => k >= 0)
-  if (retryIdx.length) {
+  if (retryIdx.length && refused < BLOCKED_AFTER) {
     console.log(`  retry ${retryIdx.length} after 30s`)
     await sleep(30_000)
     const again = await pool(retryIdx.map(k => concepts[k]), 1, fetchOne)
@@ -122,7 +129,7 @@ async function fetchWeekly(concepts) {
     })
   })
   console.log(`weekly: ${concepts.length - failed.length}/${concepts.length} ok${failed.length ? `, failed ${failed.join(',')}` : ''}`)
-  if (failed.length > concepts.length * 0.5) throw new Error(`周线失败过多：${failed.length}（已成功的缓存在 .cache/narrative，稍后重跑可续传）`)
+  if (failed.length > concepts.length * 0.5) throw new Error(refused >= BLOCKED_AFTER ? '同花顺拒绝访问周线接口（HTTP 403），这次没有新数据，页面继续显示上次的并写明日期' : `周线失败过多：${failed.length}（已成功的缓存在 .cache/narrative，稍后重跑可续传）`)
   let wrote = 0
   for (const [y, part] of [...years].sort((a, b) => a[0] - b[0])) {
     const file = `${DIR}/weekly-${y}.json`

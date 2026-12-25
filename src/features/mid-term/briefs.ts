@@ -27,9 +27,4 @@ export function matchesCompany(company: ThemeCompany, query: string) {
 
 export const companyAnchor = (code: string) => 'mt-company-' + code.replace(/[^a-zA-Z0-9\u4e00-\u9fff]+/g, '-')
 
-// 仅对精确到日的计划比较日期。月份、估计日期与待公告项均按研究原文展示。
-export function eventDay(when: string, asOf: string) {
-  if (/^\d{4}-\d{2}-\d{2}$/.test(when)) return when
-  if (/^\d{2}-\d{2}$/.test(when)) return asOf.slice(0, 4) + '-' + when
-  return null
-}
+export { eventDay, eventWindow, plainWhen } from './when'

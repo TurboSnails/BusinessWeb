@@ -10,6 +10,20 @@ export interface SiteUpdate {
 // 使用中文描述结果和使用方式，不从 Git 提交、构建或日常数据刷新自动生成。
 export const SITE_UPDATES: readonly SiteUpdate[] = [
   {
+    id: 'ai-chain-2026-12-26',
+    date: '2026-12-26',
+    title: 'AI 公司重看了一遍：没有一家够便宜，最近的英伟达也要再跌约 14%',
+    description: '「AI Token 与产业链」的投资建议重写了：先说要不要动，再看九个环节哪个好哪个差、37 家公司一家一句话。看好的是设计芯片和台积电，不看好的是借钱出租算力的 CoreWeave、Nebius，还有做大模型的公司。十三家按最新财报重算：新思要再跌约 21%，铿腾约 23%，其余都要三成以上。Snowflake、MongoDB、Anthropic 第一次有了公司页。写这份研究的 Claude 就是 Anthropic 做的，看那一家时请多留个心眼。',
+    href: '/invest/ai-token-economics?tab=invest',
+  },
+  {
+    id: 'market-pages-2026-12-26',
+    date: '2026-12-26',
+    title: '几处行情页数错了，改对了：板块涨停只数以前多算',
+    description: '板块轮动里每个板块的涨停只数，以前把没涨停的也算进去了，机器人概念 12 月 24 日写 56 只，其实是 33 只。「市场叙事引擎」写过的「命中率 88%」是拿没走完的一周提前算的，已经去掉；它的数据来源 12 月 24 日起不让读了，页面会写明只算到哪天。可转债页的「下一只新债」改成从今天往后找。板块排名、资金流向这两页，最上面也先写结论：不用跟着买。',
+    href: '/sector-rotation',
+  },
+  {
     id: 'after-buy-2026-12-26',
     date: '2026-12-26',
     title: '买了以后也有人提醒：哪天该卖、最高多少钱买、钱少买不起哪几样',

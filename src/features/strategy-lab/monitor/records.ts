@@ -42,7 +42,8 @@ export type Loaded = { data?: unknown; text?: string; error?: string }
 export type LoadedMap = Partial<Record<SourceKey, Loaded>>
 
 export type Quote = { text: string; source: string }
-export type Review = { date: string; label: string }
+/** done：判定已经做完，只留作记录，不再当成「下一个要看的日子」 */
+export type Review = { date: string; label: string; done?: true }
 export type Gauge = { label: string; value: string; target: string; distance: string; progress?: number }
 export type { Check }
 
@@ -699,7 +700,7 @@ const factorCn: MonitorRecord = {
   cadence: '每月补行情后手动运行前推记账；已写月份冻结',
   sources: [],
   reviews: [
-    { date: '2026-12', label: '已解封锁箱并确认：三个方向一致、证据不足，一个不通过（2026-12-24）' },
+    { date: '2026-12', label: '已解封锁箱并确认：三个方向一致、证据不足，一个不通过（2026-12-24）', done: true },
     { date: '2027-12', label: '「方向一致、证据不足」的三个候选用锁箱 + 前推合计 48 期重新判定一次' },
   ],
   rules: [
@@ -724,7 +725,7 @@ const factorHk: MonitorRecord = {
   cadence: '每月全量补行情后手动运行前推记账；已写月份冻结',
   sources: [],
   reviews: [
-    { date: '2026-12', label: '已解封锁箱并确认：通过（2026-12-06）' },
+    { date: '2026-12', label: '已解封锁箱并确认：通过（2026-12-06）', done: true },
     { date: '2027-12', label: '「方向一致、证据不足」时用锁箱加前推合计 48 期重判一次' },
   ],
   rules: [
@@ -1026,14 +1027,14 @@ const lvTiming: MonitorRecord = {
     const nextF2 = obj(next?.LVF2)
     const execution = obj(obj(d?.execution)?.summary)
     const corrected = num(obj(obj(execution?.strategies)?.LVF2)?.total)
-    const comparison = corrected == null ? '' : `。L-154 次日成交模拟累计 ${signedPct(corrected, 2)}`
+    const comparison = corrected == null ? '' : `。改成第二天成交来算，累计 ${signedPct(corrected, 2)}`
     const stateText = state
       ? `影子${num(state.shadow) ? '持有沪深 300' : '空仓'}，息差 z ${num(state.z)?.toFixed(2) ?? '—'}，C1 下一交易日红利低波 ${pct(num(nextF2?.lv))}、沪深 300 ${pct(num(nextF2?.hs))}（不含当天可能的死叉）`
       : ''
     return combine(checks, {
       accumulated: days.length ? `${days.length} 个交易日记账${missing.length ? `，漏记 ${missing.length} 天` : ''}` : '尚无记录',
       latest: summary
-        ? `${str(summary.from)} 至 ${str(summary.through)}（冻结 L-110）：C1 ${signedPct(num(s1?.total), 2)}、C2 ${signedPct(num(s2?.total), 2)}、沪深 300 ${signedPct(num(h?.total), 2)}；回撤 ${pct(num(s1?.maxDrawdown), 1)} / ${pct(num(s2?.maxDrawdown), 1)} / ${pct(num(h?.maxDrawdown), 1)}。${stateText}${comparison}`
+        ? `${str(summary.from)} 至 ${str(summary.through)}（按原来定死的算法）：C1 ${signedPct(num(s1?.total), 2)}、C2 ${signedPct(num(s2?.total), 2)}、沪深 300 ${signedPct(num(h?.total), 2)}；回撤 ${pct(num(s1?.maxDrawdown), 1)} / ${pct(num(s2?.maxDrawdown), 1)} / ${pct(num(h?.maxDrawdown), 1)}。${stateText}${comparison}`
         : `尚无记录（${LV_START} 起每个交易日一行）${stateText ? `；建仓：${stateText}` : ''}`,
       gauges: [
         {
@@ -1310,5 +1311,5 @@ export const MONITOR_RECORDS: MonitorRecord[] = [
 export function nextReview(reviews: Review[], now: Date): Review | null {
   const today = todayOf(now)
   const key = (d: string): string => (d.length === 7 ? monthEnd(d) : d)
-  return [...reviews].sort((a, b) => key(a.date).localeCompare(key(b.date))).find(r => key(r.date) >= today) ?? null
+  return [...reviews].sort((a, b) => key(a.date).localeCompare(key(b.date))).find(r => !r.done && key(r.date) >= today) ?? null
 }

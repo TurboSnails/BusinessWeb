@@ -2,7 +2,7 @@ import React from 'react'
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import MarketMood, { asMarginHistory } from './MarketMood'
+import MarketMood, { asMarginHistory, hsTurnover } from './MarketMood'
 import { moodFixture } from '../features/market-mood/fixtures'
 import { asMarketMood, forecastSeries, previousDay } from '../features/market-mood/model'
 
@@ -210,5 +210,20 @@ describe('开盘啦页的大白话结论', () => {
     renderPage('/?view=today')
     await screen.findByTestId('kpl-plain')
     expect(document.querySelector<HTMLDetailsElement>('#mm-volume > details')!.open).toBe(true)
+  })
+})
+
+describe('沪深成交额和前一天比', () => {
+  const parse = (amountHistory: unknown) => asMarketMood({ ...(moodFixture() as object), amountHistory })!
+  it('两天都取指数成交额历史，不拿本页采集的今天减历史的昨天', () => {
+    const base = parse([])
+    const date = base.latest.date
+    const m = parse([{ date: '2000-01-01', total: 100 }, { date, total: 382 }])
+    expect(hsTurnover(m)).toEqual({ hs: 382, hsPrev: 100 })
+  })
+  it('历史里还没有今天时，两天都用本页每日采集', () => {
+    const m = parse([{ date: '2000-01-01', total: 100 }])
+    const prev = previousDay(m)!.amount!
+    expect(hsTurnover(m)).toEqual({ hs: m.latest.amount.total - m.latest.amount.bj, hsPrev: prev.total - prev.bj })
   })
 })

@@ -9,7 +9,7 @@ import { downloadJson } from '../data/futureTrendsPool'
 import { RESEARCH_ASOF, RESEARCH_BY_KEY, RESEARCH_INDEX } from '../data/futureTrendsResearch'
 import { byPriority, presentation, SELECTION } from '../data/futureTrendsPresentation'
 import { NewerReview } from '../features/research/ReviewNotes'
-import { findReviewed, supersededBy, useReviewedGates } from '../features/research/reviewedGates'
+import { findReviewed, notCheap, supersededBy, useReviewedGateState, type ReviewedGate } from '../features/research/reviewedGates'
 import '../styles/future-trends.css'
 
 const rows = CORE.map(x => x.research).sort(byPriority)
@@ -20,8 +20,22 @@ export function CoreIntro(): JSX.Element {
   return <p className="ftx-lead">{rows.length ? <>这份名单用来跟踪公司。先看 <span className="nowrap-unit">{first.length} 家</span>，另有 <span className="nowrap-unit">{second.length} 家</span>备选。今天不用买。</> : '核心名单还没有数据。'}</p>
 }
 
+/** 页顶结论：只有每一家都有「还不便宜」的新结论时，才说现在都不急着买。list：undefined 在读，null 没读到 */
+export function coreVerdict(codes: string[], list: ReviewedGate[] | null | undefined): string {
+  const total = codes.length
+  if (list === undefined) return `${total} 家公司，正在读最新结论。`
+  if (list === null) return `${total} 家公司的最新结论这次没读到。`
+  const newer = codes.map(code => findReviewed(list, code)).filter((r): r is ReviewedGate => !!r && r.date > RESEARCH_ASOF)
+  if (!newer.length) return `${total} 家公司都还没按最新财报重看过。`
+  const held = newer.filter(notCheap).length
+  if (held === total) return `${total} 家现在都不急着买。`
+  const arrived = newer.length - held, missing = total - newer.length
+  return `${total} 家里 ${held} 家现在不急着买${arrived ? `，${arrived} 家到了便宜价` : ''}${missing ? `，${missing} 家还没重看` : ''}。`
+}
+
 export default function FutureTrendsCore(): JSX.Element {
-  const reviewed = useReviewedGates()
+  const state = useReviewedGateState()
+  const reviewed = state ?? null
   // 旧研究之后又按最新财报重看过的：在公司名下面写新结论，旧盈亏比不再算数
   const newer = rows.filter(r => (findReviewed(reviewed, r.code)?.date ?? '') > RESEARCH_ASOF)
   const twice = rows.filter(r => r.ratio != null && r.ratio >= 2 && !supersededBy(reviewed, r.code, RESEARCH_ASOF)).length
@@ -35,7 +49,7 @@ export default function FutureTrendsCore(): JSX.Element {
   const checked = latestQuoteCheck?.slice(0, 10) ?? '待核实'
   return <div className="ft">
     <PlainCard testId="ft-core-plain"
-      title="这些公司的价格核对到哪天？"
+      title={rows.length ? coreVerdict(rows.map(r => r.code), state) : '核心名单还没有数据。'}
       action="想了解哪家，就点开看理由。"
       rows={rows.length ? [
         { id: 'asof', label: '估价是哪天做的', word: `${RESEARCH_ASOF}${newer.length ? '' : '，没按最新财报重算'}`, tone: 'mid' },

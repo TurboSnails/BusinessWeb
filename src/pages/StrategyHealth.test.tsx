@@ -56,8 +56,11 @@ it('没有提醒时说明全清单里多少个有成绩可比', async () => {
   const filters = await show()
   const total = within(filters).getByRole('button', { name: /全部/ }).querySelector('b')!.textContent
   const summary = screen.getByRole('region', { name: '总的情况' })
-  expect(summary.textContent).toContain(`${total} 个策略中，目前只有 1 个有成绩可比较`)
-  expect(summary.textContent).toContain('这 1 个暂时都没触发复查提醒。')
+  expect(summary.textContent).toContain(`${total} 个策略中，1 个有正式成绩`)
+  expect(summary.textContent).toContain('有正式成绩的 1 个，暂时都没触发复查提醒。')
+  // 三个数加起来等于总数，读者不用猜剩下的去哪了
+  const parts = [...summary.querySelector('strong')!.textContent!.matchAll(/(\d+) 个/g)].map(m => Number(m[1]))
+  expect(parts.slice(1).reduce((a, b) => a + b, 0)).toBe(parts[0])
 })
 
 it('同一策略同时触发两个条件，表现预警计一次，预警解除后可查复盘',async()=>{

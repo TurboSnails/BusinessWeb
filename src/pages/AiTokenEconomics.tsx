@@ -114,14 +114,14 @@ export default function AiTokenEconomics(): JSX.Element {
 
       <GroupedPageTabs label="分析维度" value={tab} onChange={t => navigate(t)} items={TAB_ITEMS} />
 
-      <div className="ate-intro">
-        {/* 手机上维度导航先于长说明；总览先出大白话卡片，离开总览后摘要折叠 */}
-        {tab === 'overview'
-          ? <PlainOverview snapshot={snapshot} history={history} />
-          : <details className="ate-intro__more"><summary>总览摘要</summary><p className="ate-lead">{LEAD}</p></details>}
-        <p className="ate-note" role="note">公司数字附出处，未上市公司多为媒体援引；Ramp 是美国企业样本，花费按标价估算。研究参考，不构成买卖建议；口径与来源见页底「数据与方法」。</p>
-        <RelatedLinks links={HEADER_LINKS} />
-      </div>
+      {/* 总览先出大白话卡片；投资建议页签自己有结论卡；其余页签把摘要折叠 */}
+      {tab !== 'invest' && (
+        <div className="ate-intro">
+          {tab === 'overview'
+            ? <PlainOverview snapshot={snapshot} history={history} />
+            : <details className="ate-intro__more"><summary>总览摘要</summary><p className="ate-lead">{LEAD}</p></details>}
+        </div>
+      )}
 
       <AteNavProvider value={navigate}>
         <div ref={panelRef} className="ate-tabpanel" role="tabpanel" id="ate-tabpanel" aria-label={TAB_ITEMS.find(t => t.id === tab)?.label}>
@@ -136,6 +136,10 @@ export default function AiTokenEconomics(): JSX.Element {
           {tab === 'memory' && <MemoryTab />}
           {tab === 'labs' && <LabsTab history={history} />}
           {tab === 'invest' && <InvestTab snapshot={snapshot} />}
+        </div>
+        <div className="ate-intro">
+          <p className="ate-note" role="note">公司的数字都写了出处，没上市的公司多半是媒体报道的。企业花钱的数据只来自美国一批公司。这里只供研究，不是买卖建议。</p>
+          <RelatedLinks links={HEADER_LINKS} />
         </div>
         <MethodNotes snapshot={snapshot} />
       </AteNavProvider>

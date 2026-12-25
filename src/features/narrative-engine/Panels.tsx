@@ -3,6 +3,8 @@ import React, { useMemo, useState } from 'react'
 import PlainCard from '../../components/PlainCard'
 import PlainFold from '../../components/PlainFold'
 import { Segmented, TableWrap, type TabItem } from '../../components/ui'
+import { latestReadySession, tradingDaysBetween } from '../../../scripts/lib/trading-calendar.mjs'
+import { monthDay } from '../../utils/monthDay'
 import { EquityChart, IntensityLine, ScoreBar, Sparkline } from './Charts'
 import {
   HORIZON_TERM, SCORE_LABEL, SCORE_MAX, STATE_LABEL, STATE_ORDER, WORRY_TREND, kindLabel, oosHit, outcomeText, pct, prob, tone,
@@ -36,23 +38,31 @@ function ThemeCard({ t, nameOf }: { t: Theme; nameOf: Map<string, string> }): JS
 
 // ------------------------------------------------------------------ 市场总览
 
+/** 数据日之后已经过了几个交易日；只差一天算正常（当晚才更新） */
+export const missedSessions = (week: string, now = new Date()): number => {
+  const n = tradingDaysBetween('cn', week, latestReadySession('cn', now))
+  return n > 1 ? n : 0
+}
 const leadersOf = (data: NarrativeData): Theme[] => data.themes.filter(t => t.state === 'expanding' || t.state === 'overheated').slice(0, 6)
 const namesOf = (list: { name: string }[]): string => list.slice(0, 3).map(t => t.name).join('、')
 
 /** 总览最上面的大白话卡片：只换说法，数字全部来自数据文件 */
-export function OverviewCard({ data }: { data: NarrativeData }): JSX.Element {
+export function OverviewCard({ data, now = new Date() }: { data: NarrativeData; now?: Date }): JSX.Element {
   const count = (s: ThemeState): number => data.overview.stateCounts[s] ?? 0
   const worry = [...data.worries].sort((a, b) => (b.intensity ?? 0) - (a.intensity ?? 0))[0]
   const week = data.benchWeek
+  const late = missedSessions(data.week, now)
+  const partial = data.weekComplete ? '' : late ? `（只算到 ${monthDay(data.week)}）` : '（这周还没走完）'
   return (
-    <PlainCard testId="ne-card" title={`现在 ${count('expanding') + count('overheated')} 个题材在涨势里，过热的 ${count('overheated')} 个`}
+    <PlainCard testId="ne-card" title={`${late ? `${monthDay(data.week)}时` : '现在'} ${count('expanding') + count('overheated')} 个题材在涨势里，过热的 ${count('overheated')} 个`}
       action="这里看哪些话题正在升温。也看市场在担心什么。今天不用据此买卖。"
       rows={[
         { id: 'top', label: '排在前面的', word: namesOf(leadersOf(data)) || '暂时没有', tone: 'mid' },
         { id: 'worry', label: '市场最担心的', word: worry?.intensity != null ? `${worry.label.replace('与全球流动性', '和全球资金是否紧张')}。本站给这项担忧打了 ${worry.intensity} 分，满分 ${SCORE_MAX}。分数越高，表示担忧越强。` : '数据不足', tone: 'mid' },
-        { id: 'week', label: '这周大盘', word: Number.isFinite(week) ? `${week >= 0 ? '涨' : '跌'} ${Math.abs(week * 100).toFixed(1)}%${data.weekComplete ? '' : '（这周还没走完）'}` : '数据不足', tone: 'mid' },
+        { id: 'week', label: late ? `${monthDay(data.week)}那周大盘` : '这周大盘', word: Number.isFinite(week) ? `${week >= 0 ? '涨' : '跌'} ${Math.abs(week * 100).toFixed(1)}%${partial}` : '数据不足', tone: 'mid' },
         { id: 'lead', label: '能不能提早发现新题材', word: data.backtest.lead.lift < 1.1 ? '不能，和瞎猜差不多' : `是瞎猜的 ${data.backtest.lead.lift} 倍`, tone: 'mid' },
-      ]} />
+      ]}
+      note={late ? `数据停在 ${monthDay(data.week)}，之后 ${late} 个交易日没拿到新的。下面说的都是那天的情况，不是今天的。` : undefined} />
   )
 }
 

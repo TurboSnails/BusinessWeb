@@ -180,20 +180,11 @@ function SectorRotationView({ tabs }: { tabs: React.ReactNode }): JSX.Element {
     }
   })
 
-  // 获取板块热门股票（直接使用财联社返回的stock_list）
-  const fetchHotStocks = useCallback(async (sectorCode: string, sectorName: string): Promise<HotStock[]> => {
-
-    // 从已保存的财联社原始数据中查找对应的板块
-    // 遍历所有日期的原始数据，查找匹配的板块
-    for (const date in plateRawDataByDate) {
-      const rawData = plateRawDataByDate[date]
-      if (!rawData || !Array.isArray(rawData)) continue
-
-      // 查找匹配的板块（通过代码或名称），直接使用财联社返回的 stock_list
-      const matchedPlate = findPlate(rawData, sectorCode, sectorName)
-      const stocks = matchedPlate && toHotStocks(matchedPlate)
-      if (stocks) return stocks
-    }
+  // 点开那一天这个板块的涨停股（财联社返回的 stock_list）
+  const fetchHotStocks = useCallback(async (sectorCode: string, sectorName: string, date: string): Promise<HotStock[]> => {
+    const matchedPlate = findPlate(plateRawDataByDate[date] || [], sectorCode, sectorName)
+    const stocks = matchedPlate && toHotStocks(matchedPlate)
+    if (stocks) return stocks
 
     console.warn(`⚠️ 未在财联社数据中找到板块: ${sectorName} (代码: ${sectorCode})`)
     return []
@@ -227,7 +218,7 @@ function SectorRotationView({ tabs }: { tabs: React.ReactNode }): JSX.Element {
       setLoadingHotStocks(true)
       setHotStocks([]) // 先清空，避免显示旧数据
       try {
-        const stocks = await fetchHotStocks(sector.code, sector.name)
+        const stocks = await fetchHotStocks(sector.code, sector.name, sector.date)
         setHotStocks(stocks)
       } catch (err) {
         console.error('❌ 获取热门股票失败:', err)
@@ -322,60 +313,6 @@ function SectorRotationView({ tabs }: { tabs: React.ReactNode }): JSX.Element {
     } else {
       console.warn(`⚠️ 无法生成股票K线图URL: ${stock.name} (${stock.code})`)
     }
-  }
-
-  // 计算板块在已有数据中涨幅超过1%的次数（从右往左，最多统计7个有数据的日期）
-  const getOver1PercentCount = useCallback((sectorName: string, sectorCode: string): number => {
-    let count = 0
-    let foundCount = 0 // 已找到的有数据的日期数量（最多7个）
-
-    // 获取所有有数据的日期，按日期从新到旧排序
-    const allDates = Object.keys(plateRawDataByDate)
-      .filter(date => plateRawDataByDate[date] && plateRawDataByDate[date].length > 0)
-      .sort((a, b) => b.localeCompare(a)) // 从新到旧排序（从右往左）
-
-    // 从右往左遍历，找到该板块出现且涨幅超过1%的日期
-    for (const date of allDates) {
-      if (foundCount >= 7) break // 最多统计7个有数据的日期
-
-      // 先从筛选后的数据中查找（前N名）
-      const sectors = sectorDataByDate[date] || []
-      let sector = sectors.find(s => s.name === sectorName && s.code === sectorCode)
-
-      // 如果在前N名中没找到，从原始数据中查找
-      if (!sector) {
-        const rawData = plateRawDataByDate[date] || []
-        const matchedPlate = findPlate(rawData, sectorCode, sectorName)
-
-        if (matchedPlate) {
-          sector = {
-            name: sectorName,
-            code: sectorCode,
-            changePercent: plateChangePercent(matchedPlate),
-            rank: 0,
-            date: date
-          }
-        }
-      }
-
-      if (sector) {
-        foundCount++ // 找到了该板块的数据
-        if (sector.changePercent > 1) {
-          count++ // 涨幅超过1%，计数+1
-        }
-      }
-    }
-
-    return count
-  }, [sectorDataByDate, plateRawDataByDate])
-
-  // 获取涨幅超过1%次数的颜色（次数越多颜色越深）
-  const getCountColor = (count: number): string => {
-    if (count === 0) return 'var(--text-tertiary)' // 灰色
-    if (count === 1) return '#ffffff' // 白色
-    if (count <= 4) return 'var(--warm-ink)' // 深橙色，白字看得清
-    if (count <= 6) return 'var(--up)' // 红色
-    return 'var(--up-ink)' // 最深红色
   }
 
   // 获取最近7天的日期列表（用于显示涨停板数量）
@@ -650,17 +587,11 @@ function SectorRotationView({ tabs }: { tabs: React.ReactNode }): JSX.Element {
                             {validDates.map(date => {
                               const sector = (sectorDataByDate[date] || [])[rank - 1]
                               if (!sector) return <td key={date} className="sector-cell sector-empty">-</td>
-                              const count = getOver1PercentCount(sector.name, sector.code)
                               return (
                                 <td key={date} className="sector-cell">
                                   <button type="button" onClick={() => handleSectorClick(sector)} aria-pressed={isSelected(sector.name, date)}
                                     className={isSelected(sector.name, date) ? 'sector-pick is-selected' : 'sector-pick'}>
-                                    <span className="sector-pick__name">
-                                      {sector.name}
-                                      {count > 0 && (
-                                        <span className={count === 1 ? 'sector-count is-one' : 'sector-count'} style={{ background: getCountColor(count) }} title={`近期 ${count} 次涨幅超过 1%`}>{count}</span>
-                                      )}
-                                    </span>
+                                    <span className="sector-pick__name">{sector.name}</span>
                                     <span className={sector.changePercent >= 0 ? 'sector-pick__pct' : 'sector-pick__pct is-down'}>{formatPercent(sector.changePercent)}</span>
                                   </button>
                                   {/* 以该日为中心的 7 天涨停家数 */}
@@ -721,12 +652,12 @@ function SectorRotationView({ tabs }: { tabs: React.ReactNode }): JSX.Element {
                   })()}
                 </section>
 
-                <section aria-label="热门股票">
-                  <h3 className="sector-subhead"><Flame size={18} aria-hidden="true" /> 热门股票</h3>
+                <section aria-label="当天涨停的股票">
+                  <h3 className="sector-subhead"><Flame size={18} aria-hidden="true" /> 当天涨停的股票</h3>
                   {loadingHotStocks ? (
                     <EmptyState title="加载中…" />
                   ) : hotStocks.length > 0 ? (
-                    <TableWrap label="热门股票" stickyFirst>
+                    <TableWrap label="当天涨停的股票" stickyFirst>
                       <table className="ui-table">
                         <thead>
                           <tr>
@@ -758,7 +689,7 @@ function SectorRotationView({ tabs }: { tabs: React.ReactNode }): JSX.Element {
                       </table>
                     </TableWrap>
                   ) : (
-                    <EmptyState title="暂无热门股票数据" />
+                    <EmptyState title="没有取到涨停股票" />
                   )}
                 </section>
               </div>
@@ -772,7 +703,7 @@ function SectorRotationView({ tabs }: { tabs: React.ReactNode }): JSX.Element {
         <div className="sector-source__title">数据来源：财联社</div>
         <div className="sector-source__line"><BarChart2 size={14} aria-hidden="true" /> 板块数据（排名、涨跌幅、历史数据）：财联社</div>
         <div className="sector-source__line"><Tag size={14} aria-hidden="true" /> 板块分类（行业/概念区分）：{classifiedBy === 'api' ? '财联社接口' : '关键词匹配'}</div>
-        <div className="sector-source__line"><Flame size={14} aria-hidden="true" /> 热门股票：财联社</div>
+        <div className="sector-source__line"><Flame size={14} aria-hidden="true" /> 涨停股票：财联社</div>
         <div className="sector-source__time">数据更新时间：{updatedAt ? new Date(updatedAt).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' }) : '—'}（北京时间）；当前页面每 30 秒更新最近有效交易日</div>
       </div>
     </Page>

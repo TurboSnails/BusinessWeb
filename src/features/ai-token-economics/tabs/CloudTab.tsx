@@ -137,7 +137,7 @@ export default function CloudTab(): JSX.Element {
         <p>大云的资本开支，最终会变成台积电的订单。12 月 4 日台积电在亚利桑那动土第五座晶圆厂，魏哲家当着客户的面说：<b>「我已经没有更多晶圆可以分给你们了。」</b>他说缺的不是客户，是机器：ASML、应用材料、泛林的设备交得不够快，想多要产能，先去找他们。</p>
         <ul>
           <li><b>需求比产能大</b>：AMD 苏姿丰当场追着要晶圆，苹果说这里今年给它产了 1 亿颗以上芯片。和下面大云管理层说的「需求超过供给、产能不够」是同一件事的上游一环。</li>
-          <li><b>瓶颈往设备商移</b>：谁掌握光刻、刻蚀设备的交期，谁就更有议价力，这对<TabLink tab="invest" section="ate-inv-fab">代工与设备这一层</TabLink>偏多。</li>
+          <li><b>瓶颈往设备商移</b>：谁掌握光刻、刻蚀设备的交期，谁就更有议价力，这对<TabLink tab="invest" section="ate-lay-fab">造芯片和造机器这一层</TabLink>是好事。</li>
           <li><b>数字别看花眼</b>：现场说再投 1000 亿美元，美国总投资约 2650 亿；特朗普喊出更大的数，台积电事后澄清总额不变。</li>
         </ul>
         <details className="ate-sources"><summary>原话与出处</summary>

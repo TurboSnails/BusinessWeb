@@ -73,7 +73,7 @@ export default function DangerCheck({ snapshot }: { snapshot: Snapshot }): JSX.E
           ))}</tbody>
         </table>
       </TableWrap>
-      <p>{hit === 3 ? '三个条件都已出现。' : `目前 ${hit} 条已出现、${part} 条部分出现。`}第一条只能用 OpenAI 一家的年化收入做代理，Anthropic、三大云、Snowflake、Databricks、Fireworks 的收入仍在高速增长，所以还不能说整条产业链已经脱节。接下来要看：Oracle 12 月中旬的季报（RPO 与 OCI 增速）、Ramp 下一期是否继续用量减速、OpenAI 12 月的年化收入、微软与 Google 2027 年 1 月底的季报，以及 Anthropic 上市后的首份季报。实验室的承诺与利润见 <TabLink tab="labs" section="ate-labs-growth">前沿实验室</TabLink>。</p>
+      <p>{hit === 3 ? '三个条件都已出现。' : `目前 ${hit} 条已出现、${part} 条部分出现。`}第一条只能用 OpenAI 一家的年化收入做代理，Anthropic、三大云、Snowflake、Databricks、Fireworks 的收入仍在高速增长，所以还不能说整条产业链已经脱节。甲骨文 12 月 14 日的季报已经出了：手里的订单从 6,640 亿美元降到 6,380 亿，云机房收入仍多 146%。接下来要看：下一期企业用 AI 的花费、OpenAI 12 月的年化收入、微软与谷歌 2027 年 1 月底的季报，以及 Anthropic 上市后的首份季报。实验室的承诺与利润见 <TabLink tab="labs" section="ate-labs-growth">前沿实验室</TabLink>。</p>
     </PlainFold>
   )
 }

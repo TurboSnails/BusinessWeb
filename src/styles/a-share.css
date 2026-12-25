@@ -258,23 +258,6 @@
   font-weight: 500;
 }
 
-.sector-count {
-  position: absolute;
-  top: -8px;
-  right: -14px;
-  min-width: 18px;
-  padding: 1px 5px;
-  border-radius: 10px;
-  color: #fff;
-  font-size: 0.75rem;
-  font-weight: 700;
-  line-height: 1.3;
-}
-
-.sector-count.is-one {
-  color: var(--text-secondary);
-}
-
 .sector-pick__pct,
 .sector-up {
   color: var(--up-ink);

@@ -1,4 +1,4 @@
-{"source":"https://www.sec.gov/files/company_tickers_exchange.json","fetchedAt":"2026-12-25T18:11:16.017Z","note":"SEC EDGAR 官方代码表（cik、EDGAR 登记名、上市交易所），只收证券主数据里的美股；missing 为 SEC 表里没有的代码（多为已退市、被并购或改名）。","count":594,"missing":["AES","BK","KVUE","QRVO","TECH","WBD"],"tickers":{
+{"source":"https://www.sec.gov/files/company_tickers_exchange.json","fetchedAt":"2026-12-25T21:14:41.405Z","note":"SEC EDGAR 官方代码表（cik、EDGAR 登记名、上市交易所），只收证券主数据里的美股；missing 为 SEC 表里没有的代码（多为已退市、被并购或改名）。","count":596,"missing":["AES","BK","KVUE","QRVO","TECH","WBD"],"tickers":{
 "A":{"cik":1090872,"name":"AGILENT TECHNOLOGIES, INC.","exchange":"NYSE"},
 "AAPL":{"cik":320193,"name":"Apple Inc.","exchange":"Nasdaq"},
 "ABBV":{"cik":1551152,"name":"AbbVie Inc.","exchange":"NYSE"},
@@ -340,6 +340,7 @@
 "MCHP":{"cik":827054,"name":"MICROCHIP TECHNOLOGY INC","exchange":"Nasdaq"},
 "MCK":{"cik":927653,"name":"MCKESSON CORP","exchange":"NYSE"},
 "MCO":{"cik":1059556,"name":"MOODYS CORP /DE/","exchange":"NYSE"},
+"MDB":{"cik":1441816,"name":"MongoDB, Inc.","exchange":"Nasdaq"},
 "MDLN":{"cik":2046386,"name":"Medline Inc.","exchange":"Nasdaq"},
 "MDLZ":{"cik":1103982,"name":"Mondelez International, Inc.","exchange":"Nasdaq"},
 "MDT":{"cik":1613103,"name":"Medtronic plc","exchange":"NYSE"},
@@ -478,6 +479,7 @@
 "SN":{"cik":1957132,"name":"SharkNinja, Inc.","exchange":"NYSE"},
 "SNA":{"cik":91440,"name":"Snap-on Inc","exchange":"NYSE"},
 "SNDK":{"cik":2023554,"name":"Sandisk Corp","exchange":"Nasdaq"},
+"SNOW":{"cik":1640147,"name":"Snowflake Inc.","exchange":"NYSE"},
 "SNPS":{"cik":883241,"name":"SYNOPSYS INC","exchange":"Nasdaq"},
 "SNY":{"cik":1121404,"name":"Sanofi","exchange":"Nasdaq"},
 "SO":{"cik":92122,"name":"SOUTHERN CO","exchange":"NYSE"},

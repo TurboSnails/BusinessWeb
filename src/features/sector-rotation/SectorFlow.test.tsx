@@ -27,6 +27,20 @@ describe('板块轮动 · 资金流向', () => {
     expect(screen.getAllByRole('region', { name: '板块资金排名趋势' }).length).toBeGreaterThan(0)
   })
 
+  it('最上面是结论和「不用跟着买」，算法说明收在折叠里', async () => {
+    stub(flowFixture())
+    render(<SectorFlow />)
+    const card = await screen.findByTestId('sector-flow-plain')
+    expect(card.textContent).toContain('钱进得最多的行业是软件。')
+    expect(card.textContent).toContain('第 1 名 软件多进了 20.00 亿')
+    expect(card.textContent).not.toContain('银行')
+    expect(card.textContent).toContain('不用跟着买。')
+    expect(card.textContent).toContain('没有检验过能赚钱')
+    expect(screen.getByText(/净流入 = 流入资金/).closest('details')!.open).toBe(false)
+    fireEvent.click(within(screen.getByRole('group', { name: '板块分类' })).getByText('概念'))
+    expect(card.textContent).toContain('钱进得最多的行业是软件。')
+  })
+
   it('切换到 5 日区间与概念分类', async () => {
     stub(flowFixture())
     render(<SectorFlow />)

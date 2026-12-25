@@ -515,5 +515,18 @@
   "us:DG": {"price": 139.51, "date": "2026-12-24"},
   "us:CL": {"price": 96.31, "date": "2026-12-24"},
   "us:LMT": {"price": 624.79, "date": "2026-12-24"},
-  "us:UNP": {"price": 290.1, "date": "2026-12-24"}
+  "us:UNP": {"price": 290.1, "date": "2026-12-24"},
+  "adr:ARM": {"price": 184.79, "date": "2026-12-24"},
+  "us:KLAC": {"price": 138.6, "date": "2026-12-24"},
+  "us:CDNS": {"price": 279.62, "date": "2026-12-24"},
+  "us:SNPS": {"price": 425.73, "date": "2026-12-24"},
+  "us:ANET": {"price": 234.54, "date": "2026-12-24"},
+  "us:DDOG": {"price": 196.83, "date": "2026-12-24"},
+  "ndx:CRWV": {"price": 57.05, "date": "2026-12-24"},
+  "ndx:NBIS": {"price": 95.17, "date": "2026-12-24"},
+  "us:PANW": {"price": 500.95, "date": "2026-12-24"},
+  "us:CRWD": {"price": 259.64, "date": "2026-12-24"},
+  "adr:SNOW": {"price": 298.45, "date": "2026-12-24"},
+  "adr:MDB": {"price": 282.11, "date": "2026-12-24"},
+  "adr:ANT": {"price": 157.05, "date": "2026-12-24"}
 }

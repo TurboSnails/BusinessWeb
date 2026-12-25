@@ -9,6 +9,7 @@ const NAMES: Record<string, string> = {
   'us:GDDY': 'GoDaddy（网址和建网站）', 'us:GEN': 'Gen Digital（杀毒软件）', 'us:META': 'Meta（脸书）', 'us:PLTR': 'Palantir（数据软件）', 'us:RDDT': 'Reddit（网上论坛）',
   'us:OKTA': 'Okta（登录安全）', 'us:TWLO': 'Twilio（短信通信软件）', 'us:TTWO': 'Take-Two（电子游戏）', 'us:FDS': 'FactSet（金融数据）', 'adr:SAP': 'SAP（企业软件）', 'adr:SHOP': 'Shopify（开网店软件）',
   'adr:SPOT': 'Spotify（听歌软件）', 'hk:00100': 'MiniMax（AI 大模型）', 'ndx:MSTR': 'Strategy（买比特币的公司）',
+  'adr:SNOW': 'Snowflake（企业数据软件）', 'adr:MDB': 'MongoDB（数据库软件）', 'adr:ANT': 'Anthropic（AI 大模型）',
   // 硬件、芯片、AI 机房
   'us:ANET': 'Arista（网络设备）', 'us:CDW': 'CDW（卖电脑设备）', 'us:COHR': 'Coherent（光器件）', 'us:LITE': 'Lumentum（光器件）', 'us:P': 'Everpure（数据存储，原 Pure Storage）',
   'us:Q': 'Qnity（芯片材料）', 'us:VRT': 'Vertiv（机房供电和散热）', 'adr:CBRS': 'Cerebras（AI 芯片）', 'ndx:ALAB': 'Astera Labs（芯片）', 'ndx:CRWV': 'CoreWeave（出租 AI 机房）',

@@ -1,4 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react'
+import PlainCard from '../../components/PlainCard'
+import PlainFold from '../../components/PlainFold'
 import { Callout, Card, EmptyState, TableWrap } from '../../components/ui'
 import { isClosedDate, latestOpenDate, loadLimitUp } from '../../services/limitUp'
 import { getLimitUpCache, saveLimitUpCache } from '../../services/limitUpCache'
@@ -21,6 +23,19 @@ function recentTradingDates(): string[] {
 }
 
 const pctText = (v: number) => `${v > 0 ? '+' : ''}${v.toFixed(2)}%`
+
+/** 页顶结论：最新一天哪几个板块涨停股最多 */
+function Verdict({ date, plates }: { date: string; plates: Map<string, PlateDay> }): JSX.Element | null {
+  const top = [...plates].filter(([, p]) => p.count > 0).sort((a, b) => b[1].count - a[1].count || b[1].change - a[1].change).slice(0, 3)
+  if (!top.length) return null
+  return (
+    <PlainCard testId="plate-rank-plain" date={date}
+      title={`涨停股最多的板块是${top[0][0]}（${top[0][1].count} 只）。`}
+      action="不用跟着买。哪个板块涨停多，没有检验过能赚钱。"
+      rows={top.map(([name, p], i) => ({ id: `top${i}`, label: `第 ${i + 1} 名 ${name}`, word: `${p.count} 只涨停`, tone: 'mid' as const }))}
+      note="一只股票可能同时算在几个板块里。" />
+  )
+}
 
 function Cell({ cell }: { cell: PlateCell | null }): JSX.Element {
   if (!cell) return <td className="plate-rank-cell is-empty">--</td>
@@ -72,12 +87,17 @@ export default function PlateRanking(): JSX.Element {
   const ranking = useMemo(() => buildPlateRanking(byDate, DAYS), [byDate])
   const loading = progress.done < progress.total
   const visible = ranking.rows.slice(0, shown)
+  // 最新一天先到就先出结论；它取不到时，等全部加载完用手上最新的一天
+  const newest = byDate[latestOpenDate()] ? latestOpenDate() : loading ? undefined : ranking.dates[0]
 
   return (
     <>
-      <Callout tone="muted" className="sector-gap">
-        近 {DAYS} 个交易日出现涨停的概念板块，日期从新到旧。排序从最近一天起：当天涨幅超过 {HOT_THRESHOLD_PCT}% 的板块在前，再看更早一天。「涨停板」是该板块当天涨停股数，「连板率」是前一交易日涨停的股票今天继续涨停的比例。只列有涨停股的板块，没有出现的日期显示 --；已排除 ST 与「其他」。不构成投资建议。
-      </Callout>
+      {newest && <Verdict date={newest} plates={byDate[newest]} />}
+      <PlainFold id="plate-ranking-how" title="这张表怎么读" plain="涨停股数和涨跌幅，按天排开。">
+        <p className="limitup-note">
+          近 {DAYS} 个交易日出现涨停的概念板块，日期从新到旧。排序从最近一天起：当天涨幅超过 {HOT_THRESHOLD_PCT}% 的板块在前，再看更早一天。「涨停板」是该板块当天涨停股数，「连板率」是前一交易日涨停的股票今天继续涨停的比例。只列有涨停股的板块，没有出现的日期显示 --；已排除 ST 与「其他」。不构成投资建议。
+        </p>
+      </PlainFold>
       {loading && <p className="limitup-note" role="status">正在加载 {progress.done}/{progress.total} 个交易日…</p>}
       {failed > 0 && <Callout tone="warn" className="sector-gap">有 {failed} 个日期请求失败，已用可用日期计算；请求失败不代表休市。</Callout>}
       {!ranking.rows.length ? (

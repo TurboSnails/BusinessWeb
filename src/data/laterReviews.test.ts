@@ -19,6 +19,8 @@ import { MID_REPORT, MID_REVIEW_DATE } from './coverage202612/priorityMid'
 import { midRows } from './coverage202612/priorityMidRows'
 import { LATE_REPORT, LATE_REVIEW_DATE } from './coverage202612/priorityLate'
 import { lateRows } from './coverage202612/priorityLateRows'
+import { AI_REPORT, AI_REVIEW_DATE } from './coverage202612/priorityAi'
+import { aiFirstRows, aiRows } from './coverage202612/priorityAiRows'
 import type { HoldingStudy } from './coverage202612/holdings'
 import { studyValuation } from './coverage202612/valuation'
 import { researchDateOf } from '../features/signals/reportFreshness'
@@ -34,6 +36,8 @@ interface Batch {
   peakYear?: Record<string, number>
   /** 旧研究没有给过情景价的 */
   noOld?: string[]
+  /** 第一次建档：没有上一轮可以存档 */
+  first?: boolean
   /** 复核时已经到便宜价的 */
   cheap?: string[]
 }
@@ -138,6 +142,22 @@ const BATCHES: Batch[] = [
     noOld: ['cn:600406'],
     cheap: [],
   },
+  {
+    name: 'AI 产业链里以前看过的十家', rows: aiRows, report: AI_REPORT, date: AI_REVIEW_DATE,
+    // 每股盈利都扣员工股票费用；Datadog、CrowdStrike 用市值 ÷ 收入；CoreWeave、Nebius 上市短，只有一两个年底
+    yearEnd: {
+      'adr:ARM': [127, 286, 113], 'us:KLAC': [18.5, 23.9, 28.1, 38.5], 'us:CDNS': [46.5, 65.5, 62.9, 54.4], 'us:SNPS': [49.2, 65.7, 50.4, 56.0],
+      'us:ANET': [35.3, 42.6, 57.2, 52.0], 'us:DDOG': [16.6, 21.2, 20.1, 15.3], 'ndx:CRWV': [8.3], 'ndx:NBIS': [72, 63],
+      'us:PANW': [433, 118, 107, 93], 'us:CRWD': [12.1, 21.5, 22.5, 25.9],
+    },
+    cheap: [],
+  },
+  {
+    name: 'AI 产业链里第一次建档的三家', rows: aiFirstRows, report: AI_REPORT, date: AI_REVIEW_DATE, first: true,
+    // Anthropic 2026 年 11 月才上市，没有年底可比
+    yearEnd: { 'adr:SNOW': [24.8, 25.0, 14.9, 17.1], 'adr:MDB': [11.5, 18.6, 9.1, 14.7], 'adr:ANT': [] },
+    cheap: [],
+  },
 ]
 
 const pages = new Map<string, Company>()
@@ -156,7 +176,7 @@ it('每一批都在测试里', () => {
   expect(new Set(laterRows.map(s => s.key)).size).toBe(laterRows.length)
 })
 
-describe.each(BATCHES)('$name', ({ rows, report: path, date, yearEnd, peakYear = {}, noOld = [], cheap = [] }) => {
+describe.each(BATCHES)('$name', ({ rows, report: path, date, yearEnd, peakYear = {}, noOld = [], first = false, cheap = [] }) => {
   const report = readFileSync('public/' + path, 'utf8')
 
   it('公司页换成新结论、新情景和新报告，旧结论留档；到没到便宜价和写的一致', () => {
@@ -169,12 +189,18 @@ describe.each(BATCHES)('$name', ({ rows, report: path, date, yearEnd, peakYear =
       expect(c.researchReport, study.key).toBe(`${path}#${study.key.replace(':', '-')}`)
       expect(researchDateOf(c.marketRefresh?.originalAsOf ?? c.asOf), study.key).toEqual({ date, basis: 'research' })
       expect(applyHoldingReview(c), study.key).toBe(c)
-      const was = /评级(?:由|仍是)「([^」]+)」/.exec(study.change!)?.[1]
-      expect(was, study.key).toBeTruthy()
-      expect(metric(c, '上轮评级存档'), study.key).toContain(was)
+      if (first) {
+        expect(study.change, study.key).toMatch(/^首次建档/)
+        expect(c.metrics.some(([k]) => k.startsWith('上轮')), study.key).toBe(false)
+      } else {
+        const was = /评级(?:由|仍是)「([^」]+)」/.exec(study.change!)?.[1]
+        expect(was, study.key).toBeTruthy()
+        expect(metric(c, '上轮评级存档'), study.key).toContain(was)
+      }
       const { price, priceDate } = c.marketRefresh!
       if (priceDate === '2026-12-24') expect(price <= gateOf(study), study.key).toBe(cheap.includes(study.key))
       expect(studyValuation({ ...c, marketRefresh: { ...c.marketRefresh!, priceDate: '2026-12-23' } }, study, '2026-12-25')!.value, study.key).toMatchObject({ low, base, high })
+      if (first) continue
       if (noOld.includes(study.key)) { expect(study.change, study.key).toMatch(/^原来没有给情景价/); continue }
       const old = /^原情景 ([\d.,]+) \/ ([\d.,]+) \/ ([\d.,]+)/.exec(study.change!)!.slice(1).map(n => Number(n.replace(/,/g, '')))
       for (const n of old) expect(metric(c, '上轮情景假设存档').replace(/,/g, ''), `${study.key} ${n}`).toContain(String(n))
@@ -197,6 +223,7 @@ describe.each(BATCHES)('$name', ({ rows, report: path, date, yearEnd, peakYear =
   it('不靠市场重新喜欢它：基准倍数不高于过去几年年底的中间，悲观倍数低于每一年年底', () => {
     for (const study of rows) {
       const past = [...yearEnd[study.key]].sort((a, b) => a - b)
+      if (!past.length) { expect(study.key).toBe('adr:ANT'); continue }
       const mid = (past[Math.floor((past.length - 1) / 2)] + past[Math.ceil((past.length - 1) / 2)]) / 2
       const [bear, base] = study.model.cases.map(c => c.multiple)
       expect(base, study.key).toBeLessThanOrEqual(mid)

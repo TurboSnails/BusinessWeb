@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from 'vitest'
 import FutureTrends from './FutureTrends'
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom'
 import FutureTrendsPool from './FutureTrendsPool'
+import { coreVerdict } from './FutureTrendsCore'
 import { POOL } from '../data/futureTrendsPool'
 import { CORE } from '../data/futureTrendsCore'
 import { RESEARCH_BY_KEY } from '../data/futureTrendsResearch'
@@ -276,12 +277,29 @@ describe('主题研究：先说结论，其余收起', () => {
     const r = CORE.map(x => x.research).find(x => (x.ratio ?? 0) >= 2 && gates.refKeysOf(x.code).length)
     if (!r) return // 当天的旧估价里没有一家到 2 倍，就没有要改口的
     const [market, code] = gates.refKeysOf(r.code)[0].split(':')
-    const spy = vi.spyOn(gates, 'useReviewedGates').mockReturnValue([{ key: `${market}:${code}`, market, code, name: r.name, rating: '条件关注', date: '2026-12-24', gate: 90, price: 100, priceDate: '2026-12-23', currency: 'CNY', gap: 0.1 }])
+    const spy = vi.spyOn(gates, 'useReviewedGateState').mockReturnValue([{ key: `${market}:${code}`, market, code, name: r.name, rating: '条件关注', date: '2026-12-24', gate: 90, price: 100, priceDate: '2026-12-23', currency: 'CNY', gap: 0.1 }])
     open('/future-trends')
     expect(parseInt(twice()) || 0).toBe(before - 1)
     expect(screen.getByTestId('ft-core-plain').textContent).toContain('后来按最新财报重看过的1 家，以新结论为准')
     expect(screen.getByRole('link', { name: '12 月 24 日新结论' }).closest('small')!.textContent).toContain('先不买')
+    // 同一行不再摆旧的比值和旧条件价
+    const row = screen.getByRole('link', { name: '12 月 24 日新结论' }).closest('tr')!
+    expect(row.textContent).not.toContain('2:1 条件价')
+    expect(row.textContent).not.toContain(`${r.ratio!.toFixed(2)} : 1`)
+    expect(row.textContent).toContain('旧的算法不算数了')
+    expect(screen.getByTestId('ft-core-plain').querySelector('h3')!.textContent!.replace(/\s/g, '')).toBe(`${CORE.length}家里1家现在不急着买，${CORE.length - 1}家还没重看。`)
     spy.mockRestore()
+  })
+
+  it('核心页大标题按新结论算：每一家都还不便宜，才说都不急着买', () => {
+    const codes = ['600519', '000858']
+    const review = (code: string, gap: number, date = '2026-12-24'): gates.ReviewedGate => ({ key: `cn:${code}`, market: 'cn', code, name: code, rating: '观察', date, gate: 1, gap })
+    expect(coreVerdict(codes, codes.map(c => review(c, 0.2)))).toBe('2 家现在都不急着买。')
+    expect(coreVerdict(codes, [review(codes[0], 0.2), review(codes[1], 0)])).toBe('2 家里 1 家现在不急着买，1 家到了便宜价。')
+    expect(coreVerdict(codes, [review(codes[0], 0.2), review(codes[1], 0.2, '2026-01-01')])).toBe('2 家里 1 家现在不急着买，1 家还没重看。')
+    expect(coreVerdict(codes, [])).toBe('2 家公司都还没按最新财报重看过。')
+    expect(coreVerdict(codes, null)).toContain('没读到')
+    expect(coreVerdict(codes, undefined)).toContain('正在读')
   })
 
   it('赛道页签：结论写环节和公司数，每个环节收着且原锚点还在', () => {

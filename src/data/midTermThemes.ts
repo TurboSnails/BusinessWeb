@@ -1,12 +1,13 @@
 /**
  * 中线题材：持有窗口约 6–15 个月、未来几个季度有可验证催化剂的主题。投资首页「中线题材」分组的两张卡各对应一页。
  * 每页是跟踪清单和入口，完整资料在别的页面：
- * - AI 主题：分层观点、公司评级、事件日历直接读 AI Token 页的投资建议数据（investView），不另写一份；
+ * - AI 主题：分层看法、事件日历直接读 AI Token 页的投资建议数据（investView），不另写一份；公司是 12-05 那次研究的八家，原样留档在 investArchive；
  * - 定制抗癌：数字取自精准肿瘤研究笔记（docs/research/precision-oncology-2026-12-05.md），改数字先改笔记再同步这里。
  * - 智能驾驶、智能机器人、中国半导体突破、创新药出海：数字取自 docs/research/ 下 2026-12-06 的四份研究笔记，
  *   并按各自的 .verify.md 复核处理：复核「无法核实」的数字要么不用，要么在页面上标「未核实」。改数字先改笔记再同步这里。
  */
-import { CALENDAR, COMPANIES, INVEST_AS_OF, LAYERS, detailHref } from '../features/ai-token-economics/investView'
+import { CALENDAR, INVEST_AS_OF, LAYERS, detailHref } from '../features/ai-token-economics/investView'
+import { ARCHIVED_COMPANIES } from '../features/ai-token-economics/investArchive'
 
 /** 产业格局某个页签的某一章（章名是 JSON 顶层节点标题的第一行） */
 export const landscapeChapter = (tab: string, chapter: string): string =>
@@ -60,9 +61,6 @@ export interface MidTermTheme {
 }
 
 const AI_PAGE = '/invest/ai-token-economics'
-const names = (rating: string): string[] => COMPANIES.filter((c) => c.rating === rating).map((c) => c.name)
-const recheck = COMPANIES.filter((c) => c.note === '优先重估').map((c) => c.name)
-
 // 期限：12-21 送交总统，10 天不算星期日，截止 2027-01-01。条文见 mid-term/outcomes.ts 的出处
 const CHIP_BILL = { when: '2027-01-01', what: '特朗普决定签不签芯片出口管制法案（S.6088）的期限', added: '2026-12-24' }
 
@@ -74,9 +72,9 @@ const aiTheme: MidTermTheme = {
   window: '6–15 个月',
   asOf: `${INVEST_AS_OF.date}（价格 ${INVEST_AS_OF.priceDate}，Ramp ${INVEST_AS_OF.rampWeek} 当周）`,
   thesis:
-    'AI 资本开支仍在加速：四大云三季度资本开支 2087 亿美元、同比 +84%，2026 年指引合计约 7300 亿，2027 年都说继续增加。钱先流到芯片、代工与设备（偏多）；模型公司在降价与算力成本下偏空，新兴算力云的回收依赖融资与少数亏损客户（偏空）；大型云、数据中间层、AI 应用中性。',
+    '四大云公司还在猛花钱：第三季度花了 2,087 亿美元，比去年同季多 84%，都说 2027 年继续加。钱先到设计芯片、造芯片和造机器的公司手里，这两层看好。做大模型的公司一边降价、一边背着巨额算力账单，借钱出租算力的新公司靠融资撑着，这两层不看好。其余五层一般。生意看好不等于现在能买：这些公司的股价都还没便宜。',
   directions: [
-    { label: '分层观点与公司评级', to: `${AI_PAGE}?tab=invest`, desc: '9 层产业链的偏多 / 中性 / 偏空，36 家公司的评级、赔率、什么情况算看错（三方研究、Claude 裁决）' },
+    { label: '九层怎么看，每家公司怎么看', to: `${AI_PAGE}?tab=invest`, desc: '九个环节哪个好哪个差、为什么；每家公司离便宜价还差多少、什么情况算看错。12 月 26 日按最新财报重看过' },
     { label: 'Token 用量与价格', to: `${AI_PAGE}?tab=price`, desc: 'Ramp 企业 Token 花费、同口径单价、GPU 租价' },
     { label: '大型云与资本开支', to: `${AI_PAGE}?tab=cloud`, desc: 'AWS、Azure、Google Cloud 增速、利润率与积压订单' },
     { label: '模型公司', to: `${AI_PAGE}?tab=labs`, desc: 'OpenAI、Anthropic 收入、利润与算力成本' },
@@ -89,26 +87,27 @@ const aiTheme: MidTermTheme = {
   ],
   layers: LAYERS.map((l) => ({ name: l.name, stance: l.stance, reason: l.reasons[0]?.text ?? '', flip: l.flip })),
   catalysts: [
-    ...CALENDAR.map((c) => ({ when: c.when, what: c.what, watch: c.changes })),
+    ...CALENDAR.filter((c) => !c.added).map((c) => ({ when: c.when, what: c.what, watch: c.changes })),
     { ...CHIP_BILL, watch: '一旦生效，最强的 AI 芯片不能卖给中国，其他受管的要先拿许可；到期不签也会自动生效；否决了，要看国会来不来得及在 1 月 3 日换届前推翻' },
+    ...CALENDAR.filter((c) => c.added).map((c) => ({ when: c.when, what: c.what, watch: c.changes, added: c.added })),
   ],
   indicators: [
     '四大云资本开支指引（2026 年合计约 7300 亿美元），2027 年措辞是否仍是「继续增加」',
     'H100 新兴云租价（2026-10 约 2.88 美元 / 小时），回到 2.00 美元以下说明算力不再稀缺',
-    'Ramp 企业 Token 花费与用量（最新一期花费 −10.6%）：花费恢复正增长是模型与应用层上修的前提',
-    'OpenAI 年化收入（约 500 亿美元，两个月持平）与 Anthropic 上市后首份季报的环比增速和利润率',
-    'Azure 增速是否守住 40%、各家 RPO 是否环比下降',
+    '企业用 AI 的用量和花费（12 月 18 日那周：四周里用量多 10.4%，花的钱只多 0.6%）：用得多、花得没多，说明还在降价',
+    'OpenAI 一年收入（约 500 亿美元，两个月没涨）；Anthropic 上市后第一份季报里，收入比上季多不多三成、利润率回没回升',
+    '微软云的增速守不守得住 40%；大云公司手里的订单会不会变少（甲骨文最近一季少了 260 亿美元，剩 6,380 亿）',
   ],
-  companies: COMPANIES.filter((c) => c.rating === '持有' || c.rating === '回避' || c.note === '优先重估').map((c) => ({
+  companies: ARCHIVED_COMPANIES.map((c) => ({
     name: c.name,
     code: c.code,
     rating: c.note ? `${c.rating}（${c.note}）` : c.rating,
     note: c.reason,
     to: detailHref(c),
   })),
-  valuation: `${COMPANIES.length} 家公司里没有「买入」；评「持有」的是 ${names('持有').join('、')}。${recheck.join('、')} 赔率看起来超过 2:1，但来自未认证初稿或周期高位盈利，列为优先重估；${names('回避').join('、')} 回避。每家的最新价赔率在 AI Token 页「投资建议」页签按每日报价实时计算。`,
+  valuation: '下面八家的评级和旧情景价是 12 月 5 日那次研究的留档，旧估价已经不算数。现在每家公司都按最新财报重算过，没有一家便宜到值得冒险买。现价和便宜价差多少，看 AI Token 页的「投资建议」。',
   invalidation: LAYERS.filter((l) => ['chip', 'cloud', 'app'].includes(l.id)).map((l) => `${l.name}：${l.flip}`),
-  source: 'AI Token 页「投资建议」页签（2026-12-05，Codex、Kimi、Cursor 三方独立研究，Claude 裁决）',
+  source: 'AI Token 页「投资建议」页签（2026-12-05 第一次写，2026-12-26 按最新财报和新闻重看）',
 }
 
 const oncologyTheme: MidTermTheme = {
@@ -123,7 +122,7 @@ const oncologyTheme: MidTermTheme = {
   directions: [
     { label: 'MRD 复发监测', to: oncologyChapter('MRD 复发监测'), desc: '术后查血看有没有残留，单次约 $1,000–1,300；Natera Q3 肿瘤检测量 +60.9%，雅培、Tempus、Guardant、BillionToOne 相继进场' },
     { label: '肿瘤数据与 AI', to: oncologyChapter('数据与 AI'), desc: '临床—基因组数据授权给药企，Tempus 数据业务 +33%、毛利率约 72%；新抗原预测是个体化疫苗的核心算法' },
-    { label: '个体化疗法', to: oncologyChapter('个体化疗法'), desc: 'intismeran III 期顶线达标、上市申请预计 2026 年底；BioNTech 结直肠癌二期终止；TIL、CAR-T' },
+    { label: '个体化疗法', to: oncologyChapter('个体化疗法'), desc: 'intismeran 三期试验成功，美国药监局 12-22 已受理上市申请，2027-06-28 前给结果；BioNTech 结直肠癌二期终止；TIL、CAR-T' },
     { label: '早筛', to: oncologyChapter('早筛'), desc: 'Shield、Cologuard 结直肠癌早筛；GRAIL 多癌早筛等 FDA 结论' },
     { label: '中国市场', to: oncologyChapter('中国市场'), desc: '上市状态一览；国内尚无获批 MRD 与多癌早筛产品；CAR-T 首次进入基本医保' },
   ],
@@ -140,12 +139,13 @@ const oncologyTheme: MidTermTheme = {
     { when: '待公告', what: 'GRAIL Galleri PMA 结论', watch: '多癌早筛能否进入医保路径（二元事件）' },
     { when: '2027-02 下旬', what: 'Natera / Tempus / Guardant / Caris Q4 财报与 2027 指引', watch: 'Signatera 量与 ASP；Tempus 数据授权回款与首次含 Personalis 的指引；Caris 经营现金流是否回正' },
     { when: '待公告', what: 'Ninth Circuit 对 Guardant v. Natera 的判决', watch: '$2.925 亿赔偿与禁令范围' },
+    { when: '2027-06-28', what: '美国药监局决定批不批定制抗癌疫苗（莫德纳和默沙东，代号 intismeran）', added: '2026-12-26', watch: '批了，每个用药的人都要先测基因，之后还要抽血跟踪，检测公司会多一点生意；不批或者推迟，莫德纳的股价会受大影响，因为现在的价格押的就是它' },
   ],
   indicators: [
     'Signatera 检测量增速（Q3 +60.9%），跌破 25% 是警戒线；实收 ASP（约 $1,290）是否开始下降',
     'Medicare（MolDX）新增覆盖的癌种与场景',
     'Tempus 数据及应用收入增速（Q3 +33%）与已签订单的回款',
-    'intismeran 上市申请与 FDA 时间表',
+    'intismeran 能不能上市（美国药监局 2027-06-28 前决定）',
     '有没有竞争者主动降价 20% 以上换量',
   ],
   companies: [

@@ -78,10 +78,11 @@ describe('纳指100：单独分类', () => {
       const price = num((c.metrics.find(([k]) => k === '价格锚点')?.[1] ?? '').match(/US\$([0-9.]+)/)?.[1] ?? '')
       const [bear, base] = (c.scenarios || []).map(s => num(scenarioPriceText(s.price).replace('US$', '')))
       const pStar = (base + 2 * bear) / 3
-      const stated = num((c.ratioNote ?? '').match(/约 US\$([0-9.]+)/)?.[1] ?? '')
+      // 现价已经高过基准价的，盈亏比说明里不写门槛，写在「多便宜才考虑」里
+      const stated = num((c.ratioNote ?? '').match(/约 US\$([0-9.]+)/)?.[1] ?? (c.discipline?.zone ?? '').match(/^约 ([0-9.]+) 美元/)?.[1] ?? '')
       expect(Math.abs(stated - pStar), c.code).toBeLessThan(0.1)
       // 现价未达到 2:1 门槛的评级不得是优先关注/买入
-      if (price > pStar) expect(c.rating).toMatch(/^(观察|回避)/)
+      if (price > pStar) expect(c.rating).toMatch(/^(观察|回避|等待证据)/)
     }
   })
 
@@ -91,7 +92,7 @@ describe('纳指100：单独分类', () => {
     expect(new Set(NDX_CODES.map(code => code === 'GOOG' ? 'GOOGL' : code)).size).toBe(100)
     const [us, adr] = await Promise.all([loadCompanies('us'), loadCompanies('adr')])
     const known = new Set([...us, ...adr, ...ndxCompanies].map(c => c.code))
-    expect(NDX_CODES.filter(c => !known.has(c))).toEqual(['ANT', 'MDLN'])
+    expect(NDX_CODES.filter(c => !known.has(c))).toEqual(['MDLN'])
     expect(NDX_CODES).not.toContain('ALNY')
     expect(NDX_CODES).toContain('GM')
   })
@@ -102,7 +103,7 @@ describe('纳指100：单独分类', () => {
     expect(screen.getByRole('button', { name: '纳指100' })).toBeTruthy()
     expect(screen.getAllByText('纳指新增').length).toBe(7)
     expect(screen.getAllByText('同属标普500').length).toBeGreaterThan(40)
-    expect(screen.getAllByRole('button', { name: /^全部 99$/ }).length).toBeGreaterThan(0)
+    expect(screen.getAllByRole('button', { name: /^全部 100$/ }).length).toBeGreaterThan(0)
     cleanup()
     // HONA 2026-06-29 已进标普500：手工研究页归 us 分组（不再另存 ndx:HONA，security-master 里只有一条 US.HONA），纳指页签按代码引用
     const us = await loadCompanies('us')

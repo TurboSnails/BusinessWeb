@@ -147,7 +147,7 @@ export default function IndustryEtf(): JSX.Element {
         { id: 'etf-method', label: '指标依据' },
       ]} />
       <div id="etf-filter" ref={listRef} className="etf-list-anchor">
-        <p className="etf-other-note">{filters.q !== '' || filters.section !== 'all' ? '清单包含场外债基。当前数量只算符合搜索和分类的基金。' : '以下筛选统计整个清单，包含场外债基。'}</p>
+        <p className="etf-other-note">{filters.q !== '' || filters.section !== 'all' ? '清单包含场外债基。当前数量只算符合搜索和分类的基金。' : `下面的数比上面多，是因为把场外债基也算进来了（${BOND_FUNDS.length} 只）。场外债基不在股市里交易，要在基金平台买。`}</p>
         <EtfListToolbar
           filters={filters}
           onChange={setFilters}
@@ -201,7 +201,7 @@ export default function IndustryEtf(): JSX.Element {
             <span className="industry-group-mix">「往上」「往下」是怎么算出来的，数字从哪来</span>
           </summary>
           <ul>
-            <li><strong>走势标签</strong>：周线均线多头且日线不是空头为「上升趋势」；周线均线空头且日线不是多头为「下降趋势」；其余为「震荡」。日线与周线方向不一致时，另标「短期转强 / 转弱 / 回调 / 反弹」。货币 ETF 不判断。</li>
+            <li><strong>走势标签</strong>：周线均线多头且日线不是空头为「往上」；周线均线空头且日线不是多头为「往下」；其余为「没方向」。日线与周线方向不一致时，另标「短期转强 / 转弱 / 回调 / 反弹」。货币 ETF 不判断。</li>
             <li><strong>均线</strong>：收盘价 &gt; MA5 &gt; MA10 &gt; MA20 为多头，反之为空头，其余为震荡；K 线不足 20 根不判断。</li>
             <li><strong>MACD</strong>：DIF = EMA12 − EMA26，DEA = EMA9(DIF)，柱 = 2 × (DIF − DEA)；DIF 在 DEA 之上为偏多，之下为偏空。</li>
             <li><strong>RSI</strong>：Wilder 14 周期；≥70 超买，≤30 超卖。债基净值走势平滑，RSI 常年偏高，参考价值有限。</li>

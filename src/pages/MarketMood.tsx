@@ -49,8 +49,16 @@ const HEAT: Record<string, string> = { 偏热: '偏热', 偏冷: '偏冷', 中�
 const heatOf = (l: MoodLatest): string | null => (l.composite === null ? null : HEAT[l.zone] ?? l.zone)
 
 /* ---------- 顶部总览 ---------- */
-function TopPanel({ l, hsPrev }: { l: MoodLatest; hsPrev: number | null }): JSX.Element {
-  const hs = l.amount.total - l.amount.bj
+/** 沪深两市今天和上一交易日的成交额。两天取同一个来源：优先指数成交额历史（同花顺、复盘页用的口径），没有今天时两天都用本页每日采集 */
+export function hsTurnover(m: MarketMood): { hs: number; hsPrev: number | null } {
+  const { date, amount } = m.latest
+  const today = m.amountHistory.find(d => d.date === date)
+  if (today) return { hs: today.total, hsPrev: [...m.amountHistory].reverse().find(d => d.date < date)?.total ?? null }
+  const prev = previousDay(m)?.amount
+  return { hs: amount.total - amount.bj, hsPrev: prev ? prev.total - prev.bj : null }
+}
+
+function TopPanel({ l, hs, hsPrev }: { l: MoodLatest; hs: number; hsPrev: number | null }): JSX.Element {
   const change = amountChange(hsPrev === null ? null : hs, hsPrev)
   return (
     <PlainFold id="mm-overview" title="成交额比昨天多还是少" plain={glueNumbers(change ? `沪深两市${change}。` : '缺少上一交易日的成交额。')}>
@@ -426,17 +434,17 @@ export default function MarketMood(): JSX.Element {
 function MoodBody({ m }: { m: MarketMood }): JSX.Element {
   const l = m.latest
   const prev = previousDay(m)
-  const hsPrev = [...m.amountHistory].reverse().find(d => d.date < l.date)?.total ?? null
+  const { hs, hsPrev } = hsTurnover(m)
   const hasSeeded = m.history.some(d => d.seeded)
   const heat = heatOf(l)
   return (
     <>
       <PageDataFreshness checkedAt={m.generatedAt} dataDates={[l.date]} note="收盘后更新" />
       <PlainCard testId="kpl-plain" title={heat ? `短线情绪${heat}` : '短线情绪这次算不出来'} action={SHORT_TERM_ACTION}
-        rows={moodRows({ up: l.up, down: l.down, zt: l.zt, dt: l.dt, amount: l.amount.total, scope: '沪深京股票', change: amountChange(l.amount.total - l.amount.bj, hsPrev) })}
+        rows={moodRows({ up: l.up, down: l.down, zt: l.zt, dt: l.dt, amount: l.amount.total, scope: '沪深京股票', change: amountChange(hs, hsPrev) })}
         note={`${l.date} 收盘后的数字。${heat ? `热度分 ${num(l.composite)}，满分 100，越高越热。` : ''}`} />
       <div className="mm-folds">
-      <TopPanel l={l} hsPrev={hsPrev} />
+      <TopPanel l={l} hs={hs} hsPrev={hsPrev} />
       <Composite l={l} />
       <Breadth l={l} />
       <LimitUpPerf l={l} />

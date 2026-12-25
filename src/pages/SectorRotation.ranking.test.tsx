@@ -74,3 +74,24 @@ describe('板块轮动结论卡', () => {
     vi.restoreAllMocks()
   })
 })
+
+describe('板块页的结论和原因', () => {
+  it('板块排行最上面写最新一天涨停股最多的板块，说明收在折叠里', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] }); vi.setSystemTime(new Date('2026-09-29T08:00:00Z'))
+    stubPayload()
+    window.location.hash = '#plate-ranking'
+    await act(async () => { render(<SectorRotation />) })
+    const card = await screen.findByTestId('plate-rank-plain')
+    expect(card.textContent).toContain('涨停股最多的板块是机器人（2 只）。')
+    expect(card.textContent).toContain('不用跟着买。哪个板块涨停多，没有检验过能赚钱。')
+    expect(screen.getByText(/近 20 个交易日出现涨停的概念板块/).closest('details')!.open).toBe(false)
+  })
+  it('轮动表写原因，板块名旁不再有看不懂的红圆点数字', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] }); vi.setSystemTime(new Date('2026-09-30T08:00:00Z'))
+    stubPayload()
+    await act(async () => { render(<SectorRotation />) })
+    expect((await screen.findByTestId('sector-plain')).textContent).toContain('没有检验过能赚钱')
+    expect(document.querySelector('.sector-count')).toBeNull()
+    expect(document.querySelector('.sector-pick__name')!.textContent).toBe('机器人')
+  })
+})

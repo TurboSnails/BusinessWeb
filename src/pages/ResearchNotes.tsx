@@ -935,7 +935,7 @@ export default function ResearchNotes(): JSX.Element {
               <div>
                 {view === 'list' && renderProgress()}
                 {view === 'lynch' && renderLynch()}
-                {view === 'combined' && <CompanyCombined badgeOf={staleBadge} key={catMarket} companies={progList} lynch={lynch} ratingOf={ratingOf} loading={combinedLoading || lynchPending} isCandidate={isCand} onToggleCandidate={toggleCand} />}
+                {view === 'combined' && <CompanyCombined badgeOf={staleBadge} listUrl={listUrl} onLeave={rememberScroll} key={catMarket} companies={progList} lynch={lynch} ratingOf={ratingOf} loading={combinedLoading || lynchPending} isCandidate={isCand} onToggleCandidate={toggleCand} />}
                 {view === 'overview' && (<div>
                 <p className="rn-eyebrow">标普500 · 历史研究分组</p>
                 <div className="ui-card rn-card">
@@ -988,7 +988,7 @@ export default function ResearchNotes(): JSX.Element {
               <div>
                 {view === 'list' && (combinedLoading && !progList.length ? emptyHint(0) : renderProgress())}
                 {view === 'lynch' && renderLynch()}
-                {view === 'combined' && <CompanyCombined badgeOf={staleBadge} key={catMarket} companies={progList} lynch={lynch} ratingOf={ratingOf} loading={combinedLoading || lynchPending} isCandidate={isCand} onToggleCandidate={toggleCand} />}
+                {view === 'combined' && <CompanyCombined badgeOf={staleBadge} listUrl={listUrl} onLeave={rememberScroll} key={catMarket} companies={progList} lynch={lynch} ratingOf={ratingOf} loading={combinedLoading || lynchPending} isCandidate={isCand} onToggleCandidate={toggleCand} />}
                 {view === 'overview' && (<div>
                 <p className="rn-eyebrow">沪深产业链</p>
                 {cnChains.map(chain => (
@@ -1045,7 +1045,7 @@ export default function ResearchNotes(): JSX.Element {
               <div>
                 {view === 'list' && renderProgress()}
                 {view === 'lynch' && renderLynch()}
-                {view === 'combined' && <CompanyCombined badgeOf={staleBadge} key={catMarket} companies={progList} lynch={lynch} ratingOf={ratingOf} loading={combinedLoading || lynchPending} isCandidate={isCand} onToggleCandidate={toggleCand} />}
+                {view === 'combined' && <CompanyCombined badgeOf={staleBadge} listUrl={listUrl} onLeave={rememberScroll} key={catMarket} companies={progList} lynch={lynch} ratingOf={ratingOf} loading={combinedLoading || lynchPending} isCandidate={isCand} onToggleCandidate={toggleCand} />}
                 {view === 'overview' && (
                   <div className="ui-card rn-card">
                     <h3 className="rn-card-title">港股覆盖说明</h3>
@@ -1058,7 +1058,7 @@ export default function ResearchNotes(): JSX.Element {
               <div>
                 {view === 'list' && renderProgress()}
                 {view === 'lynch' && renderLynch()}
-                {view === 'combined' && <CompanyCombined badgeOf={staleBadge} key={catMarket} companies={progList} lynch={lynch} ratingOf={ratingOf} loading={combinedLoading || lynchPending} isCandidate={isCand} onToggleCandidate={toggleCand} />}
+                {view === 'combined' && <CompanyCombined badgeOf={staleBadge} listUrl={listUrl} onLeave={rememberScroll} key={catMarket} companies={progList} lynch={lynch} ratingOf={ratingOf} loading={combinedLoading || lynchPending} isCandidate={isCand} onToggleCandidate={toggleCand} />}
                 {view === 'overview' && (
                   <div className="ui-card rn-card">
                     <h3 className="rn-card-title">美股非标普 · 覆盖说明</h3>
@@ -1072,7 +1072,7 @@ export default function ResearchNotes(): JSX.Element {
               <div>
                 {view === 'list' && renderProgress()}
                 {view === 'lynch' && renderLynch()}
-                {view === 'combined' && <CompanyCombined badgeOf={staleBadge} key={catMarket} companies={progList} lynch={lynch} ratingOf={ratingOf} loading={combinedLoading || lynchPending} isCandidate={isCand} onToggleCandidate={toggleCand} />}
+                {view === 'combined' && <CompanyCombined badgeOf={staleBadge} listUrl={listUrl} onLeave={rememberScroll} key={catMarket} companies={progList} lynch={lynch} ratingOf={ratingOf} loading={combinedLoading || lynchPending} isCandidate={isCand} onToggleCandidate={toggleCand} />}
                 {view === 'overview' && (
                   <div className="ui-card rn-card">
                     <h3 className="rn-card-title">纳指100 · 覆盖说明</h3>

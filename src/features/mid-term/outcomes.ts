@@ -68,6 +68,18 @@ const outcomes: Record<MidTermTheme['id'], Record<string, Outcome>> = {
     },
   },
   oncology: {
+    'intismeran 上市申请是否提交；RESULTS Act 能否通过': {
+      day: '2026-12-22',
+      text: '两件都有结果。第一件：定制抗癌疫苗的上市申请，美国药监局 12-22 公布已受理，还给了加快审批，2027-06-28 前决定批不批。试验有 1,137 个做完手术的皮肤癌（黑色素瘤）病人。加了这个疫苗的，两年没复发的占 82.2%，没加的占 70.0%。能不能让人活得更久，还看不出来。第二件：原来盯的那个法案（RESULTS Act）没单独通过，但国会 12-20 通过了另一个医疗法案，把检验费降价推迟到 2028 年，12-22 已送交总统，还没查到签字。就算不签，也要到 2027-04-01 才开始降。',
+      so: '两件都是好消息。原来担心 2027 年 1 月 1 日就降检验费，这一关先过了。疫苗就算批了，检测公司也只多一点收入，利润表最先受益的是莫德纳和默沙东。评级不变，不因为这条新闻去买。',
+      sources: [
+        { label: 'OncLive 12-22', href: 'https://www.onclive.com/view/fda-grants-priority-review-to-intismeran-pembrolizumab-in-melanoma' },
+        { label: '审批日期', href: 'https://www.pharmaceutical-technology.com/news/priority-review-countdown-begins-for-moderna-and-msds-personalised-cancer-vaccine/' },
+        { label: '医疗法案内容', href: 'https://hooperlundy.com/congress-passes-bipartisan-health-care-package-addressing-medicare-payments-medicaid-medicare-advantage-and-health-care-transparency/' },
+        { label: '检验费推迟到哪天', href: 'https://synergiehealthcare.com/blog/medicare-lab-cuts-delayed-what-labs-should-budget-2027/' },
+        { label: '送交总统', href: 'https://watch.vote/congress/119/bills/119-hr-2290' },
+      ],
+    },
     'BillionToOne Northstar Clear MRD 上市': {
       day: '2026-12-15',
       text: '12-15 按时上市，只要抽一管血。公司自己的肠癌对照研究里，和需要肿瘤组织的方法 96% 一致。刚上市时还没有美国医保付费，公司预计 2027 年只带来少量收入。',

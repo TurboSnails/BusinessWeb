@@ -178,7 +178,7 @@ export function buildRows(): EtfRow[] {
 export type TrendStatus = 'up' | 'sideways' | 'down' | 'na'
 export type Trend = { status: TrendStatus; label: string; hint: string | null; reason: string }
 
-export const TREND_LABEL: Record<TrendStatus, string> = { up: '上升趋势', sideways: '震荡', down: '下降趋势', na: '暂不判断' }
+export const TREND_LABEL: Record<TrendStatus, string> = { up: '往上', sideways: '没方向', down: '往下', na: '暂不判断' }
 
 const MA_PLAIN: Record<'多头' | '空头' | '震荡', string> = {
   多头: '均线向上排开（价格在 5、10、20 根均线之上，短的在长的上面）',
@@ -193,7 +193,7 @@ function periodText(label: string, p: TechPeriod): string {
 
 /**
  * 一只 ETF 一个走势标签：周线定中期方向，日线做确认。
- * 周线向上排开且日线没转成向下 → 上升趋势；周线向下排开且日线没转成向上 → 下降趋势；其余为震荡。
+ * 周线向上排开且日线没转成向下 → 往上；周线向下排开且日线没转成向上 → 往下；其余为没方向。
  * 只描述价格走势，不是买卖建议。
  */
 export function trendOf(rec: EtfTechRecord | undefined): Trend {

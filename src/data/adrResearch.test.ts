@@ -12,8 +12,8 @@ beforeAll(async () => {
   companies = await loadCompanies('adr')
 })
 const find = (code: string) => companies.find(c => c.code === code)!
-// SOFI（2026-10-07）、CBRS（2026-12-22）为单独补录，不在批量复核（66家）内
-const generated = () => companies.filter(c => c.code !== 'SOFI' && c.code !== 'CBRS')
+// SOFI（2026-10-07）、CBRS（2026-12-22）、SNOW / MDB / ANT（2026-12-26）为单独补录，不在批量复核（66家）内
+const generated = () => companies.filter(c => !['SOFI', 'CBRS', 'SNOW', 'MDB', 'ANT'].includes(c.code))
 const metric = (code: string, key: string) => find(code).metrics.find(([k]) => k === key)?.[1] ?? ''
 
 const REVIEWED: Record<string, string> = {
@@ -29,14 +29,15 @@ const REVIEWED: Record<string, string> = {
   HSBC: 'research/blue-refresh-2026-12-25/index.html#adr-HSBC',
   FUTU: 'research/next-refresh-2026-12-25/index.html#adr-FUTU',
   YUMC: 'research/mid-refresh-2026-12-26/index.html#adr-YUMC',
+  ARM: 'research/ai-chain-refresh-2026-12-26/index.html#adr-ARM',
   ...Object.fromEntries(['VALE', 'VIPS', 'MNSO', 'EDU', 'SE', 'PAGS', 'STNE'].map(code => [code, `research/lead-refresh-2026-12-25/index.html#adr-${code}`])),
 }
 
 describe('非标普全部分类的原件复核与运行时覆盖', () => {
   it('66家/4分类全部可打开本轮报告，旧detail层不覆盖', () => {
     const audit = read('audit.json')
-    expect(companies).toHaveLength(68)
-    expect(new Set(companies.map(c => c.code)).size).toBe(68)
+    expect(companies).toHaveLength(71)
+    expect(new Set(companies.map(c => c.code)).size).toBe(71)
     expect(audit.categories).toEqual({ 海外龙头: 30, 中概: 21, 新兴市场平台: 13, '新上市/热门': 2 })
     for (const row of audit.companies) {
       const company = find(row.code)

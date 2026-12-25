@@ -48,7 +48,7 @@
     }
   ],
   "asOf": "2026-12-24",
-  "generatedAt": "2026-12-25T03:17:38.831Z",
+  "generatedAt": "2026-12-25T21:15:44.608Z",
   "frequency": "daily",
   "expectedLagDays": 3,
   "calendar": "us",
@@ -542,150 +542,145 @@
       "market": "ndx",
       "code": "CRWV",
       "name": "CoreWeave（出租 AI 机房）",
-      "sector": "信息技术",
-      "currency": "USD",
       "asOf": "2026-12-24",
+      "currency": "USD",
+      "status": "conditional",
       "price": {
         "value": 57.05,
-        "date": "2026-12-24",
         "currency": "USD",
-        "source": "yahoo-batch"
+        "date": "2026-12-24",
+        "source": "quote"
       },
       "priceRef": {
         "key": "ndx:CRWV",
         "closeDate": "2026-12-24"
       },
-      "status": "insufficient",
-      "value": null,
-      "comparison": null,
+      "value": {
+        "low": 4.05,
+        "base": 31.72,
+        "high": 86.31,
+        "kind": "future",
+        "date": "2027-12-31",
+        "primaryMethod": "PS"
+      },
       "methods": [
+        {
+          "name": "PS",
+          "applicable": true,
+          "reason": "公司一直亏钱，不能用市盈率。它 2025 年才上市，只有一个年底可比：当时市值是一年收入的 8.3 倍，连欠款一起算是 11.1 倍；现在连欠款算是 7.5 倍。历史太短，三档整家公司分别按收入 2.6、3.2、4.2 倍算。欠款、股数和 3.2 倍都照基准，现价要求一年收入约 323 亿美元（推算）。",
+          "formula": "每股收入 × PS × 汇率。报表和报价均用 USD。",
+          "inputs": {
+            "fiscalYear": "FY2027",
+            "currency": "USD",
+            "fx": 1,
+            "perShare": [
+              27,
+              36.05,
+              42.1
+            ],
+            "multiples": [
+              0.15,
+              0.88,
+              2.05
+            ]
+          },
+          "sourceIds": [
+            "filing-1",
+            "filing-2",
+            "filing-3",
+            "filing-4",
+            "filing-5"
+          ],
+          "values": [
+            4.05,
+            31.72,
+            86.31
+          ]
+        },
         {
           "name": "PE",
           "applicable": false,
-          "reason": "TTM EPS 或前瞻 EPS 不为正（供应商口径），PE 不适用；不以前瞻 EPS 替代正常化盈利",
-          "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
-          "inputs": {
-            "quoteSymbol": "CRWV",
-            "rawEpsForward": -1.62328,
-            "epsTrailingTwelveMonths": -4.74,
-            "epsForward": -1.62328,
-            "researchMultiples": {
-              "low": null,
-              "base": null,
-              "high": null
-            },
-            "researchScenarioEPS": {
-              "low": null,
-              "base": null,
-              "high": null
-            },
-            "forwardYearBound": false,
-            "researchScenarioCount": 3,
-            "yahooTrailingPE": null,
-            "yahooForwardPE": -35.14489,
-            "priceUsed": 57.05,
-            "dcfPrefillAnnualEPS": -2.68,
-            "dcfPrefillFY": "2025-12-31"
-          },
+          "reason": "尚无稳定的正常化盈利，市盈率不能说明经营价值。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "yahoo-batch",
-            "research-ndx"
-          ]
+          "sourceIds": []
         },
         {
           "name": "PEG",
           "applicable": false,
-          "reason": "TTM EPS 为负，PEG 无意义",
-          "formula": "PE ÷ 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": null,
-            "yahooForwardPE": -35.14489,
-            "currentForwardPEComputed": null
-          },
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
+          "inputs": {},
           "values": null,
           "sourceIds": []
         },
         {
           "name": "PB",
           "applicable": false,
-          "reason": "轻资产，无形资产与商誉占比高，账面值对价值约束弱；不以PB定价",
-          "formula": "普通股 BVPS × 合理 PB（需 ROE/股权成本依据）",
-          "inputs": {
-            "bookValuePerShare": 7.265,
-            "yahooPriceToBook": null,
-            "currency": "USD"
-          },
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "DCF",
-          "applicable": true,
-          "reason": "有预取历史财报（FY 2025-12-31，3 年）、股数与资产负债项，可作输入；缺显式预测期、再投资率与终值假设，本批次不计值",
-          "formula": "FCFF 显式期现值 + 终值；股权价 = (EV − 债务 + 现金 − 少数权益) ÷ 摊薄股数",
-          "inputs": {
-            "fy": "2025-12-31",
-            "cash": 4122000000,
-            "debt": 24859000000,
-            "minorityInterest": null,
-            "shares": 436000000,
-            "beta": 1.945
-          },
-          "values": null,
-          "sourceIds": [
-            "dcf-prefill"
-          ]
+          "sourceIds": []
         }
       ],
-      "quality": "原研究口径（未重核）：低：订单可见度高，但盈利被利息吞噬，需外部融资持续到位；积压订单大：US$1,042 亿（同比 +246%），且 Q3 初新增超过 US$250 亿；规模与合同：多年期合同与已交付容量提供收入可见度",
-      "pricing": "现价 57.05（2026-12-24）；PE 不计数值：TTM EPS 或前瞻 EPS 不为正（供应商口径），PE 不适用；不以前瞻 EPS 替代正常化盈利；PEG：TTM EPS 为负，PEG 无意义；PB：轻资产，无形资产与商誉占比高，账面值对价值约束弱；不以PB定价",
-      "expectations": "前瞻 EPS 一致预期 -1.62（供应商口径）；验证节点：2026Q3 财报：待公告（按往年节奏约 11 月中旬）；验证利息覆盖、2026 指引、新增融资；持续期：积压订单兑现可见度到 2027–2028 年，但利润取决于融资成本与客户履约",
-      "risk": "调整后营业利润与净利息支出之比（验证：2026Q3 财报，约 11 月中旬，待公告）；新增债务融资成本与规模（验证：公司融资公告与 10-Q）；利息吞噬利润：Q2 净利息支出 US$6.4 亿，对比调整后营业利润 US$1.28 亿，GAAP 净利率 −24%",
+      "quality": "便宜价约 13.3 美元，现价高很多，先不碰。",
+      "pricing": "基准假设 2027 年收入 265 亿美元，分给 7.35 亿股，每股 36.05 美元。整家公司按收入 3.2 倍值约 848 亿美元。扣掉约 615 亿欠款，股东剩约 233 亿。233 亿除以 265 亿约是 0.88 倍。2027 年底的欠款和股数是我们的假设。",
+      "expectations": "若期末股价与报价相同，按基准 0.88 倍 PS 反推，每股收入需达到 64.830 USD。基准假设为 36.05，均非市场一致预期。",
+      "risk": "到期的借款还不上，或只能用更高利息借新钱。 大客户推迟、缩减或付不起合同。 再发很多新股，老股东手里的份额变小。 机房晚交付，收入来得晚，利息照付。",
       "assumptions": [
-        "价格 57.05（2026-12-24，供应商最后报价）",
-        "原研究资料日期：2026-10-06（原文：价格锚定 2026-10-06 收盘。名单采用2026-10-09 Invesco官方QQQ持仓代理，2026-10-1）"
+        "2027 年每股收入（美元）；倍数指扣掉欠款后股东那一份是收入的几倍",
+        "报表和报价均用 USD。",
+        "收入 200 亿美元，7.4 亿股；扣掉约 490 亿欠款后股东只剩约 30 亿。",
+        "收入 265 亿美元，7.35 亿股，欠款约 615 亿美元。",
+        "收入 295 亿美元，7 亿股，欠款约 635 亿美元，整家公司约 1,239 亿。"
       ],
       "missing": [
-        "DCF 缺显式预测期、再投资与终值假设，未计值",
-        "PE 敏感性未计值：TTM EPS 或前瞻 EPS 不为正（供应商口径），PE 不适用；不以前瞻 EPS 替代正常化盈利",
-        "一手财报与公司公告未在本批次逐家重读（仅供应商 TTM/前瞻 EPS 与原研究）",
-        "DCF、FCF 与资本开支未纳入本批次自动计值"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（EPS、BVPS、前瞻 EPS 一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
+          "id": "filing-1",
+          "title": "2026 年第三季业绩公告",
+          "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000461/coreweave3q26earningspress.htm",
+          "asOf": "2026-11-10"
+        },
+        {
+          "id": "filing-2",
+          "title": "2026 年第三季季报",
+          "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
+          "asOf": "2026-11-12"
+        },
+        {
+          "id": "filing-3",
+          "title": "12 月股权融资定价公告",
+          "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000490/exhibit991-pricingpressrel.htm",
+          "asOf": "2026-12-09"
+        },
+        {
+          "id": "filing-4",
+          "title": "12 月新贷款公告",
+          "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000496/crwv-20261211.htm",
+          "asOf": "2026-12-11"
+        },
+        {
+          "id": "filing-5",
+          "title": "雅虎财经每日股价",
+          "url": "https://query1.finance.yahoo.com/v8/finance/chart/CRWV?period1=1640304000&period2=1798243200&interval=1d",
           "asOf": "2026-12-24"
         },
         {
-          "id": "research-ndx",
-          "title": "原研究公司导出（情景倍数与评级，未重估；ndx 口径）",
-          "url": "research/comprehensive-valuation-2026-10-22/universe-ndx.json",
-          "asOf": "2026-10-06"
-        },
-        {
-          "id": "dcf-prefill",
-          "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
-          "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-25"
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "asOf": "2026-12-24"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/build-company-valuations-us.py（Orca 批量脚本）",
-        "note": "程序化条件初稿：研究倍数未重估，财务分母取供应商口径；未逐家重读财报，不得标已复核"
-      },
-      "legacy": {
-        "rating": "回避",
-        "headline": "AI 算力云（GPU 租赁）龙头，Q2 营收 +112%、积压订单 US$1,042 亿，但 Q2 净利息支出 US$6.4 亿远超调整后营业利润 US$1.28 亿、债务 US$350 亿、2026 资本开支 US$350–390 亿；按 2026-10-06 收盘 US$91.72 算，基准情景只高 5%，悲观 −79%，盈亏比 0.07:1，回避。",
-        "discipline": "合理买入区 US$43–47（由 (Base−P)/(P−Bear)=2 反推约 US$45.13；条件化研究区间，非交易指令）；当前价高于区间约 2 倍",
-        "dcfAuto": null,
-        "dcfAutoNote": "旧 DCF 自动值原始数组，字段口径未核，不计入本轮估值",
-        "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-26 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {
@@ -1005,150 +1000,145 @@
       "market": "ndx",
       "code": "NBIS",
       "name": "Nebius（出租 AI 机房）",
-      "sector": "信息技术",
-      "currency": "USD",
       "asOf": "2026-12-24",
+      "currency": "USD",
+      "status": "conditional",
       "price": {
         "value": 95.17,
-        "date": "2026-12-24",
         "currency": "USD",
-        "source": "yahoo-batch"
+        "date": "2026-12-24",
+        "source": "quote"
       },
       "priceRef": {
         "key": "ndx:NBIS",
         "closeDate": "2026-12-24"
       },
-      "status": "insufficient",
-      "value": null,
-      "comparison": null,
+      "value": {
+        "low": 5.76,
+        "base": 66.1,
+        "high": 166.35,
+        "kind": "future",
+        "date": "2027-12-31",
+        "primaryMethod": "PS"
+      },
       "methods": [
+        {
+          "name": "PS",
+          "applicable": true,
+          "reason": "公司还没靠主业赚钱，不能用市盈率。2024、2025 年底市值是一年收入的 72、63 倍，那时收入很小，没有参考意义。三档整家公司分别按收入 3、4.5、6.6 倍算。基准比 CoreWeave 高一些，因为明年花的钱多数要到后年才变成收入。欠款、股数和 4.5 倍都照基准，现价要求一年收入约 144 亿美元（推算）。",
+          "formula": "每股收入 × PS × 汇率。报表和报价均用 USD。",
+          "inputs": {
+            "fiscalYear": "FY2027",
+            "currency": "USD",
+            "fx": 1,
+            "perShare": [
+              22.5,
+              32.4,
+              36.4
+            ],
+            "multiples": [
+              0.256,
+              2.04,
+              4.57
+            ]
+          },
+          "sourceIds": [
+            "filing-1",
+            "filing-2",
+            "filing-3",
+            "filing-4",
+            "filing-5"
+          ],
+          "values": [
+            5.76,
+            66.1,
+            166.35
+          ]
+        },
         {
           "name": "PE",
           "applicable": false,
-          "reason": "TTM EPS 或前瞻 EPS 不为正（供应商口径），PE 不适用；不以前瞻 EPS 替代正常化盈利",
-          "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
-          "inputs": {
-            "quoteSymbol": "NBIS",
-            "rawEpsForward": -2.91815,
-            "epsTrailingTwelveMonths": -0.27,
-            "epsForward": -2.91815,
-            "researchMultiples": {
-              "low": null,
-              "base": null,
-              "high": null
-            },
-            "researchScenarioEPS": {
-              "low": null,
-              "base": null,
-              "high": null
-            },
-            "forwardYearBound": false,
-            "researchScenarioCount": 3,
-            "yahooTrailingPE": null,
-            "yahooForwardPE": -32.61313,
-            "priceUsed": 95.17,
-            "dcfPrefillAnnualEPS": 0.98,
-            "dcfPrefillFY": "2023-12-31"
-          },
+          "reason": "尚无稳定的正常化盈利，市盈率不能说明经营价值。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "yahoo-batch",
-            "research-ndx"
-          ]
+          "sourceIds": []
         },
         {
           "name": "PEG",
           "applicable": false,
-          "reason": "TTM EPS 为负，PEG 无意义",
-          "formula": "PE ÷ 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": null,
-            "yahooForwardPE": -32.61313,
-            "currentForwardPEComputed": null
-          },
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
+          "inputs": {},
           "values": null,
           "sourceIds": []
         },
         {
           "name": "PB",
           "applicable": false,
-          "reason": "轻资产，无形资产与商誉占比高，账面值对价值约束弱；不以PB定价",
-          "formula": "普通股 BVPS × 合理 PB（需 ROE/股权成本依据）",
-          "inputs": {
-            "bookValuePerShare": 41.987,
-            "yahooPriceToBook": null,
-            "currency": "USD"
-          },
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "DCF",
-          "applicable": true,
-          "reason": "有预取历史财报（FY 2023-12-31，5 年）、股数与资产负债项，可作输入；缺显式预测期、再投资率与终值假设，本批次不计值",
-          "formula": "FCFF 显式期现值 + 终值；股权价 = (EV − 债务 + 现金 − 少数权益) ÷ 摊薄股数",
-          "inputs": {
-            "fy": "2023-12-31",
-            "cash": null,
-            "debt": null,
-            "minorityInterest": null,
-            "shares": 247679946,
-            "beta": 2.308
-          },
-          "values": null,
-          "sourceIds": [
-            "dcf-prefill"
-          ]
+          "sourceIds": []
         }
       ],
-      "quality": "原研究口径（未重核）：低：增长与合同已有，但融资规模与兑现节奏仍在假设中；增长快：营收 Q2 +454%，ARR US$30 亿，年底目标 US$70–90 亿，Q2 签约 4 笔平均超 US$10 亿的大单；电力与先发：已获得的电力容量与站点需要数年建设，短期难复制",
-      "pricing": "现价 95.17（2026-12-24）；PE 不计数值：TTM EPS 或前瞻 EPS 不为正（供应商口径），PE 不适用；不以前瞻 EPS 替代正常化盈利；PEG：TTM EPS 为负，PEG 无意义；PB：轻资产，无形资产与商誉占比高，账面值对价值约束弱；不以PB定价",
-      "expectations": "前瞻 EPS 一致预期 -2.92（供应商口径）；验证节点：2026Q3 财报：待公告（按往年节奏约 11 月中旬）；验证 ARR、预付款与资本开支进度；持续期：2026 年底 ARR 目标可见；2027 年需要新增合同与预付款继续到位",
-      "risk": "2026 年底 ARR 低于 US$70 亿（验证：2026Q4 财报，约 2027-02，待公告）；客户预付款占资本开支比例低于 40%（验证：2026Q3 财报，约 11 月中旬）；资本开支巨大：2026 年 US$200–250 亿，对比 TTM 营收 US$13.6 亿，兑现完全依赖交付与融资",
+      "quality": "便宜价约 25.87 美元，现在证据不够，先不买。",
+      "pricing": "基准假设 2027 年收入 120 亿美元，分给 3.7 亿股，每股 32.4 美元。整家公司按收入 4.5 倍值 540 亿美元。扣掉约 320 亿欠款，加 ClickHouse 股份约 25 亿，股东剩约 245 亿。245 亿除以 120 亿约是 2.04 倍。欠款和股数是我们的假设。",
+      "expectations": "若期末股价与报价相同，按基准 2.04 倍 PS 反推，每股收入需达到 46.652 USD。基准假设为 32.4，均非市场一致预期。",
+      "risk": "机房再延期，收入晚到，钱照花。 借钱或发新股不顺利，建设被迫停下。 几个大客户中有一个缩减合同。 大量发新股或可转债换股，老股东份额变小。",
       "assumptions": [
-        "价格 95.17（2026-12-24，供应商最后报价）",
-        "原研究资料日期：2026-10-06（原文：价格锚定 2026-10-06 收盘。名单采用2026-10-09 Invesco官方QQQ持仓代理，2026-10-1）"
+        "2027 年每股收入（美元）；倍数指扣掉欠款、加上持股后股东那一份是收入的几倍",
+        "报表和报价均用 USD。",
+        "收入 90 亿美元，4 亿股；欠款约 262 亿，持股算 15 亿。",
+        "收入 120 亿美元，3.7 亿股；欠款约 320 亿，持股约 25 亿。",
+        "收入 133 亿美元，3.65 亿股；欠款约 320 亿，持股约 50 亿。"
       ],
       "missing": [
-        "DCF 缺显式预测期、再投资与终值假设，未计值",
-        "PE 敏感性未计值：TTM EPS 或前瞻 EPS 不为正（供应商口径），PE 不适用；不以前瞻 EPS 替代正常化盈利",
-        "一手财报与公司公告未在本批次逐家重读（仅供应商 TTM/前瞻 EPS 与原研究）",
-        "DCF、FCF 与资本开支未纳入本批次自动计值"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（EPS、BVPS、前瞻 EPS 一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
+          "id": "filing-1",
+          "title": "2026 年第三季业绩公告",
+          "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-1.htm",
+          "asOf": "2026-11-12"
+        },
+        {
+          "id": "filing-2",
+          "title": "第三季股东信",
+          "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-2.htm",
+          "asOf": "2026-11-12"
+        },
+        {
+          "id": "filing-3",
+          "title": "第三季中期报表附注",
+          "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126238/nbis-ex99d2.htm",
+          "asOf": "2026-12-26"
+        },
+        {
+          "id": "filing-4",
+          "title": "ClickHouse 融资公告",
+          "url": "https://clickhouse.com/blog/clickhouse-raises-500-million-series-e",
+          "asOf": "2026-12-14"
+        },
+        {
+          "id": "filing-5",
+          "title": "雅虎财经每日股价",
+          "url": "https://query1.finance.yahoo.com/v8/finance/chart/NBIS?period1=1640304000&period2=1798243200&interval=1d",
           "asOf": "2026-12-24"
         },
         {
-          "id": "research-ndx",
-          "title": "原研究公司导出（情景倍数与评级，未重估；ndx 口径）",
-          "url": "research/comprehensive-valuation-2026-10-22/universe-ndx.json",
-          "asOf": "2026-10-06"
-        },
-        {
-          "id": "dcf-prefill",
-          "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
-          "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-25"
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "asOf": "2026-12-24"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/build-company-valuations-us.py（Orca 批量脚本）",
-        "note": "程序化条件初稿：研究倍数未重估，财务分母取供应商口径；未逐家重读财报，不得标已复核"
-      },
-      "legacy": {
-        "rating": "观察",
-        "headline": "AI 算力云新秀（Nebius，原 Yandex 海外资产），Q2 营收 US$5.82 亿（+454%）、ARR US$30 亿、年底 ARR 目标 US$70–90 亿，但 2026 资本开支 US$200–250 亿；市值约 US$740 亿对应 2026 年底 ARR 中值约 9×，基准 2027E 情景价低于现价 21%、悲观 −85%，上行不足，观察。",
-        "discipline": "合理买入区 US$86–95（由 P*=(Base+2×Bear)/3 约 US$90.17 取 ±5%；因价格高于基准，(Base−P)/(P−Bear) 为负，条件化研究区间，非交易指令）；当前价高于区间约 2.7 倍",
-        "dcfAuto": null,
-        "dcfAutoNote": "旧 DCF 自动值原始数组，字段口径未核，不计入本轮估值",
-        "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-26 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {

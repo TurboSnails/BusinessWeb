@@ -3,6 +3,8 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import NarrativeEngine from './NarrativeEngine'
+import { OverviewCard } from '../features/narrative-engine/Panels'
+import { parseNarrative } from '../features/narrative-engine/model'
 import { resetDataJsonCache } from '../utils/dataJson'
 
 const scores = { potential: 70, heat: 60, support: 72, worry: 20, risk: 30, pricing: 40, gap: 32 }
@@ -73,12 +75,24 @@ describe('NarrativeEngine', () => {
     expect(screen.getAllByText(/算力租赁/).length).toBeGreaterThan(0)
     expect(screen.getAllByText(/恐慌与波动/).length).toBeGreaterThan(0)
     const card = screen.getByTestId('ne-card')
-    expect(card.textContent).toContain('现在 1 个题材在涨势里，过热的 0 个')
+    expect(card.textContent).toMatch(/(现在|12 月 11 日时) 1 个题材在涨势里，过热的 0 个/)
     expect(card.textContent).toContain('不能，和瞎猜差不多')
     expect(card.textContent).toContain('今天不用据此买卖。')
     expect(card.textContent).toContain('恐慌与波动。本站给这项担忧打了 82 分，满分 100。分数越高，表示担忧越强。')
     expect(document.querySelector('#ne-core details')).toHaveProperty('open', false)
     expect(screen.getAllByText('固态电池').length).toBeGreaterThan(0)
+  })
+
+  it('抓取停了好几天：写明数据停在哪天，不说「这周还没走完」', () => {
+    const data = parseNarrative({ ...fixture, week: '2026-12-23', weekComplete: false, benchWeek: -0.018 })
+    const at = (iso: string) => { const { container, unmount } = render(<OverviewCard data={data} now={new Date(iso)} />); const text = container.textContent!; unmount(); return text }
+    // 12-24 白天：昨晚的数据是最新的
+    expect(at('2026-12-24T04:00:00Z')).toContain('这周大盘跌 1.8%（这周还没走完）')
+    const late = at('2026-12-26T04:00:00Z')
+    expect(late).toContain('12 月 23 日时 1 个题材在涨势里')
+    expect(late).toContain('12 月 23 日那周大盘跌 1.8%（只算到 12 月 23 日）')
+    expect(late).toContain('数据停在 12 月 23 日，之后 2 个交易日没拿到新的。')
+    expect(late).not.toContain('还没走完')
   })
 
   it('数据没到、读取失败时不出结论', async () => {

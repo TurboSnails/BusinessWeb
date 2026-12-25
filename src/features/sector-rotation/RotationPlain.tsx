@@ -15,7 +15,7 @@ export default function RotationPlain({ date, filterType, sectors, changes }: { 
       title={top.length
         ? `在有股票涨停的${category}板块里，${top[0].name}涨幅第一。`
         : `有股票涨停的${category}板块都没有上涨。`}
-      action="今天只回看行情，不用追买。"
+      action="今天只回看行情，不用追买。哪个板块涨得多，没有检验过能赚钱。"
       rows={[
         ...top.map((s, i) => ({ id: `top${i}`, label: `第 ${i + 1} 名 ${s.name}`, word: formatPercent(s.changePercent), tone: 'mid' as const })),
         ...(changes.length ? [{ id: 'breadth', label: `有涨停股的 ${changes.length} 个板块`, word: `${up} 个涨，${down} 个跌`, tone: 'mid' as const }] : []),

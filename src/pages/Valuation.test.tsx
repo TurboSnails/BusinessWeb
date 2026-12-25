@@ -13,7 +13,7 @@ it("explains how to start the local service when disconnected", async () => {
     expect(screen.getByText(/npm run valuation:server/)).toBeTruthy(),
   );
   expect(screen.getByRole("heading", { name: "公司估值工作台" })).toBeTruthy();
-  expect(screen.getByText("这页要在自己电脑上装一个服务才能用，一般不用管")).toBeTruthy();
+  expect(screen.getByText("输入公司名，就能粗算值多少钱")).toBeTruthy();
   const form = screen.getByLabelText("公司名称或代码").closest("details") as HTMLDetailsElement;
   expect(form.open).toBe(false);
   vi.unstubAllGlobals();

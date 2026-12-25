@@ -160,3 +160,16 @@ describe('涨停页的大白话结论', () => {
     expect(screen.queryByTestId('limitup-plain')).toBeNull()
   })
 })
+
+it('含 ST 股时写明几只，没有就不写；并说明为什么不用跟', async () => {
+  const base = valid.data.plate_stock[0]
+  const st = { ...base.stock_list[0], secu_code: 'sz000001', secu_name: '*ST样本' }
+  await show('2026-09-30', { code: 200, data: { plate_stock: [{ ...base, plate_stock_up_num: 2, stock_list: [...base.stock_list, st] }] } })
+  const card = screen.getByTestId('limitup-plain').textContent
+  expect(card).toContain('2 只股票涨到当天上限')
+  expect(card).toContain('含 1 只 ST（风险警示）股票')
+  expect(card).toContain('没有检验过能赚钱')
+  cleanup(); sessionStorage.clear()
+  await show('2026-09-30', valid)
+  expect(screen.getByTestId('limitup-plain').textContent).not.toContain('风险警示')
+})
