@@ -1,0 +1,29 @@
+{
+  "year": 2022,
+  "prefix": "600",
+  "sessions": 242,
+  "hold_sessions": 5,
+  "basis": "all pool signals before A/B/C, no-fill = 0, decimal returns",
+  "P0": {
+    "signals": 12174,
+    "sha256": "5fdc4af3e0accb5c1f136f5d8c5e064bfbe9fae3fef75324ead7c013e628617e",
+    "filled": 12148,
+    "no_fill": 26,
+    "sold_on_plan": 12130,
+    "sold_later": 18,
+    "stuck": 0,
+    "gross_mean": -0.0018210125144768477,
+    "net_mean": -0.007372268645041448
+  },
+  "P2": {
+    "signals": 12155,
+    "sha256": "042727987087d1be3cb5526997159eebb380020b963dbf7912a61d5653069d56",
+    "filled": 12110,
+    "no_fill": 45,
+    "sold_on_plan": 12087,
+    "sold_later": 23,
+    "stuck": 0,
+    "gross_mean": -0.004018860684236578,
+    "net_mean": -0.00959303433517889
+  }
+}

@@ -1,0 +1,595 @@
+{
+  "plan": "9e8fed47a",
+  "period": [
+    "2010-01-04",
+    "2023-08-15"
+  ],
+  "source_rows": {
+    "sse": {
+      "in_period": 43667,
+      "other_reason": 15073,
+      "other_share_type": 415,
+      "duplicate": 66,
+      "other_role": 1327,
+      "kept": 26786
+    },
+    "szse": {
+      "in_period": 99968,
+      "not_self_or_unknown": 22396,
+      "other_role": 1470,
+      "other_reason": 14923,
+      "duplicate": 7,
+      "other_share_type": 131,
+      "identity_uncertain": 6,
+      "kept": 61035
+    }
+  },
+  "zero_net_days": 131,
+  "nonzero_days": 67000,
+  "net_buy_days": 19110,
+  "stocks": 3464,
+  "P0": {
+    "overall": {
+      "net_buy": 18900,
+      "net_sell": 47673,
+      "buy_hits": 1286,
+      "sell_hits": 5302,
+      "hit_given_buy": 0.06804232804232804,
+      "hit_given_sell": 0.11121599228074591,
+      "buy_given_hit": 0.19520340012143292,
+      "base_buy": 0.2838988779234825
+    },
+    "paired": {
+      "companies": 1790,
+      "buy_rate": 0.0693183467719078,
+      "sell_rate": 0.10506926491884237,
+      "difference": -0.035750918146934575,
+      "ci95": [
+        -0.045990267261154245,
+        -0.025511569032714905
+      ],
+      "t": -6.847891365500695,
+      "p_two_sided": 1.0268040764093617e-11
+    },
+    "by_year": {
+      "2010": {
+        "net_buy": 269,
+        "net_sell": 1753,
+        "buy_hits": 17,
+        "sell_hits": 192,
+        "hit_given_buy": 0.06319702602230483,
+        "hit_given_sell": 0.10952652595550486,
+        "buy_given_hit": 0.08133971291866028,
+        "base_buy": 0.13303659742828883
+      },
+      "2011": {
+        "net_buy": 370,
+        "net_sell": 1673,
+        "buy_hits": 18,
+        "sell_hits": 197,
+        "hit_given_buy": 0.04864864864864865,
+        "hit_given_sell": 0.1177525403466826,
+        "buy_given_hit": 0.08372093023255814,
+        "base_buy": 0.1811062163485071
+      },
+      "2012": {
+        "net_buy": 788,
+        "net_sell": 1572,
+        "buy_hits": 64,
+        "sell_hits": 166,
+        "hit_given_buy": 0.08121827411167512,
+        "hit_given_sell": 0.10559796437659033,
+        "buy_given_hit": 0.2782608695652174,
+        "base_buy": 0.3338983050847458
+      },
+      "2013": {
+        "net_buy": 636,
+        "net_sell": 2874,
+        "buy_hits": 42,
+        "sell_hits": 288,
+        "hit_given_buy": 0.0660377358490566,
+        "hit_given_sell": 0.10020876826722339,
+        "buy_given_hit": 0.12727272727272726,
+        "base_buy": 0.1811965811965812
+      },
+      "2014": {
+        "net_buy": 588,
+        "net_sell": 3111,
+        "buy_hits": 33,
+        "sell_hits": 330,
+        "hit_given_buy": 0.05612244897959184,
+        "hit_given_sell": 0.10607521697203472,
+        "buy_given_hit": 0.09090909090909091,
+        "base_buy": 0.15896188158961883
+      },
+      "2015": {
+        "net_buy": 3175,
+        "net_sell": 2543,
+        "buy_hits": 185,
+        "sell_hits": 219,
+        "hit_given_buy": 0.05826771653543307,
+        "hit_given_sell": 0.08611875737318128,
+        "buy_given_hit": 0.45792079207920794,
+        "base_buy": 0.5552640783490731
+      },
+      "2016": {
+        "net_buy": 1240,
+        "net_sell": 2030,
+        "buy_hits": 118,
+        "sell_hits": 231,
+        "hit_given_buy": 0.09516129032258064,
+        "hit_given_sell": 0.11379310344827587,
+        "buy_given_hit": 0.33810888252148996,
+        "base_buy": 0.37920489296636084
+      },
+      "2017": {
+        "net_buy": 1764,
+        "net_sell": 1831,
+        "buy_hits": 139,
+        "sell_hits": 176,
+        "hit_given_buy": 0.07879818594104308,
+        "hit_given_sell": 0.0961223375204806,
+        "buy_given_hit": 0.44126984126984126,
+        "base_buy": 0.4906815020862309
+      },
+      "2018": {
+        "net_buy": 3482,
+        "net_sell": 2749,
+        "buy_hits": 220,
+        "sell_hits": 329,
+        "hit_given_buy": 0.06318207926479034,
+        "hit_given_sell": 0.1196798835940342,
+        "buy_given_hit": 0.4007285974499089,
+        "base_buy": 0.5588188091799069
+      },
+      "2019": {
+        "net_buy": 1272,
+        "net_sell": 6071,
+        "buy_hits": 100,
+        "sell_hits": 607,
+        "hit_given_buy": 0.07861635220125786,
+        "hit_given_sell": 0.09998352824905288,
+        "buy_given_hit": 0.14144271570014144,
+        "base_buy": 0.17322620182486723
+      },
+      "2020": {
+        "net_buy": 1119,
+        "net_sell": 7198,
+        "buy_hits": 63,
+        "sell_hits": 845,
+        "hit_given_buy": 0.05630026809651475,
+        "hit_given_sell": 0.11739372047791054,
+        "buy_given_hit": 0.06938325991189427,
+        "base_buy": 0.13454370566309967
+      },
+      "2021": {
+        "net_buy": 1634,
+        "net_sell": 5977,
+        "buy_hits": 105,
+        "sell_hits": 706,
+        "hit_given_buy": 0.06425948592411261,
+        "hit_given_sell": 0.11811945792203446,
+        "buy_given_hit": 0.12946979038224415,
+        "base_buy": 0.21468926553672316
+      },
+      "2022": {
+        "net_buy": 1775,
+        "net_sell": 4955,
+        "buy_hits": 123,
+        "sell_hits": 599,
+        "hit_given_buy": 0.06929577464788732,
+        "hit_given_sell": 0.12088799192734612,
+        "buy_given_hit": 0.1703601108033241,
+        "base_buy": 0.2637444279346211
+      },
+      "2023": {
+        "net_buy": 788,
+        "net_sell": 3336,
+        "buy_hits": 59,
+        "sell_hits": 417,
+        "hit_given_buy": 0.07487309644670051,
+        "hit_given_sell": 0.125,
+        "buy_given_hit": 0.12394957983193278,
+        "base_buy": 0.19107662463627545
+      }
+    },
+    "by_exchange": {
+      "sse": {
+        "net_buy": 7015,
+        "net_sell": 11966,
+        "buy_hits": 419,
+        "sell_hits": 1343,
+        "hit_given_buy": 0.059729151817533854,
+        "hit_given_sell": 0.11223466488383754,
+        "buy_given_hit": 0.23779795686719638,
+        "base_buy": 0.3695801064222117
+      },
+      "szse": {
+        "net_buy": 11885,
+        "net_sell": 35707,
+        "buy_hits": 867,
+        "sell_hits": 3959,
+        "hit_given_buy": 0.07294909549852756,
+        "hit_given_sell": 0.11087461842215812,
+        "buy_given_hit": 0.17965188561956072,
+        "base_buy": 0.24972684484787358
+      }
+    }
+  },
+  "P2": {
+    "overall": {
+      "net_buy": 17895,
+      "net_sell": 46656,
+      "buy_hits": 1364,
+      "sell_hits": 5561,
+      "hit_given_buy": 0.07622240849399274,
+      "hit_given_sell": 0.11919152949245541,
+      "buy_given_hit": 0.19696750902527077,
+      "base_buy": 0.2772226611516475
+    },
+    "paired": {
+      "companies": 1733,
+      "buy_rate": 0.07605073067926006,
+      "sell_rate": 0.11738449583988583,
+      "difference": -0.04133376516062579,
+      "ci95": [
+        -0.05339850723546859,
+        -0.029269023085782997
+      ],
+      "t": -6.719525635347935,
+      "p_two_sided": 2.465948517874463e-11
+    },
+    "by_year": {
+      "2010": {
+        "net_buy": 228,
+        "net_sell": 1555,
+        "buy_hits": 12,
+        "sell_hits": 225,
+        "hit_given_buy": 0.05263157894736842,
+        "hit_given_sell": 0.14469453376205788,
+        "buy_given_hit": 0.05063291139240506,
+        "base_buy": 0.12787436904094224
+      },
+      "2011": {
+        "net_buy": 324,
+        "net_sell": 1473,
+        "buy_hits": 29,
+        "sell_hits": 194,
+        "hit_given_buy": 0.08950617283950617,
+        "hit_given_sell": 0.131704005431093,
+        "buy_given_hit": 0.13004484304932734,
+        "base_buy": 0.18030050083472454
+      },
+      "2012": {
+        "net_buy": 717,
+        "net_sell": 1466,
+        "buy_hits": 75,
+        "sell_hits": 233,
+        "hit_given_buy": 0.10460251046025104,
+        "hit_given_sell": 0.15893587994542974,
+        "buy_given_hit": 0.2435064935064935,
+        "base_buy": 0.32844709115895554
+      },
+      "2013": {
+        "net_buy": 621,
+        "net_sell": 2829,
+        "buy_hits": 59,
+        "sell_hits": 356,
+        "hit_given_buy": 0.09500805152979067,
+        "hit_given_sell": 0.12583951926475787,
+        "buy_given_hit": 0.14216867469879518,
+        "base_buy": 0.18
+      },
+      "2014": {
+        "net_buy": 555,
+        "net_sell": 3000,
+        "buy_hits": 48,
+        "sell_hits": 356,
+        "hit_given_buy": 0.08648648648648649,
+        "hit_given_sell": 0.11866666666666667,
+        "buy_given_hit": 0.1188118811881188,
+        "base_buy": 0.15611814345991562
+      },
+      "2015": {
+        "net_buy": 2677,
+        "net_sell": 2407,
+        "buy_hits": 143,
+        "sell_hits": 242,
+        "hit_given_buy": 0.05341800522973478,
+        "hit_given_sell": 0.10054009140008309,
+        "buy_given_hit": 0.37142857142857144,
+        "base_buy": 0.5265538945712038
+      },
+      "2016": {
+        "net_buy": 1171,
+        "net_sell": 1957,
+        "buy_hits": 114,
+        "sell_hits": 254,
+        "hit_given_buy": 0.09735269000853972,
+        "hit_given_sell": 0.12979049565661727,
+        "buy_given_hit": 0.30978260869565216,
+        "base_buy": 0.3743606138107417
+      },
+      "2017": {
+        "net_buy": 1665,
+        "net_sell": 1804,
+        "buy_hits": 125,
+        "sell_hits": 155,
+        "hit_given_buy": 0.07507507507507508,
+        "hit_given_sell": 0.08592017738359202,
+        "buy_given_hit": 0.44642857142857145,
+        "base_buy": 0.4799654078985298
+      },
+      "2018": {
+        "net_buy": 3418,
+        "net_sell": 2720,
+        "buy_hits": 235,
+        "sell_hits": 347,
+        "hit_given_buy": 0.06875365710942072,
+        "hit_given_sell": 0.1275735294117647,
+        "buy_given_hit": 0.40378006872852235,
+        "base_buy": 0.5568589116976214
+      },
+      "2019": {
+        "net_buy": 1265,
+        "net_sell": 6061,
+        "buy_hits": 101,
+        "sell_hits": 687,
+        "hit_given_buy": 0.07984189723320158,
+        "hit_given_sell": 0.11334763240389374,
+        "buy_given_hit": 0.1281725888324873,
+        "base_buy": 0.17267267267267267
+      },
+      "2020": {
+        "net_buy": 1103,
+        "net_sell": 7169,
+        "buy_hits": 88,
+        "sell_hits": 797,
+        "hit_given_buy": 0.07978241160471441,
+        "hit_given_sell": 0.1111731064304645,
+        "buy_given_hit": 0.09943502824858758,
+        "base_buy": 0.1333413926499033
+      },
+      "2021": {
+        "net_buy": 1618,
+        "net_sell": 5943,
+        "buy_hits": 130,
+        "sell_hits": 692,
+        "hit_given_buy": 0.08034610630407911,
+        "hit_given_sell": 0.11643950866565708,
+        "buy_given_hit": 0.15815085158150852,
+        "base_buy": 0.21399285808755455
+      },
+      "2022": {
+        "net_buy": 1760,
+        "net_sell": 4947,
+        "buy_hits": 136,
+        "sell_hits": 550,
+        "hit_given_buy": 0.07727272727272727,
+        "hit_given_sell": 0.11117849201536284,
+        "buy_given_hit": 0.19825072886297376,
+        "base_buy": 0.2624124049500522
+      },
+      "2023": {
+        "net_buy": 773,
+        "net_sell": 3325,
+        "buy_hits": 69,
+        "sell_hits": 473,
+        "hit_given_buy": 0.08926261319534282,
+        "hit_given_sell": 0.14225563909774436,
+        "buy_given_hit": 0.12730627306273062,
+        "base_buy": 0.18862859931673986
+      }
+    },
+    "by_exchange": {
+      "sse": {
+        "net_buy": 6720,
+        "net_sell": 11793,
+        "buy_hits": 510,
+        "sell_hits": 1354,
+        "hit_given_buy": 0.07589285714285714,
+        "hit_given_sell": 0.11481387263630967,
+        "buy_given_hit": 0.27360515021459225,
+        "base_buy": 0.3629881704748015
+      },
+      "szse": {
+        "net_buy": 11175,
+        "net_sell": 34863,
+        "buy_hits": 854,
+        "sell_hits": 4207,
+        "hit_given_buy": 0.07642058165548099,
+        "hit_given_sell": 0.12067234604021455,
+        "buy_given_hit": 0.16874135546334718,
+        "base_buy": 0.24273426300013032
+      }
+    }
+  },
+  "P2_min3_each": {
+    "overall": {
+      "net_buy": 15369,
+      "net_sell": 40074,
+      "buy_hits": 1364,
+      "sell_hits": 5561,
+      "hit_given_buy": 0.08875008133255254,
+      "hit_given_sell": 0.1387682786844338,
+      "buy_given_hit": 0.19696750902527077,
+      "base_buy": 0.27720361452302367
+    },
+    "paired": {
+      "companies": 1600,
+      "buy_rate": 0.08688229968367628,
+      "sell_rate": 0.13674898030807636,
+      "difference": -0.0498666806244001,
+      "ci95": [
+        -0.06342641265592384,
+        -0.036306948592876344
+      ],
+      "t": -7.213338357355268,
+      "p_two_sided": 8.394572400548976e-13
+    },
+    "by_year": {
+      "2010": {
+        "net_buy": 203,
+        "net_sell": 1323,
+        "buy_hits": 12,
+        "sell_hits": 225,
+        "hit_given_buy": 0.059113300492610835,
+        "hit_given_sell": 0.17006802721088435,
+        "buy_given_hit": 0.05063291139240506,
+        "base_buy": 0.13302752293577982
+      },
+      "2011": {
+        "net_buy": 288,
+        "net_sell": 1250,
+        "buy_hits": 29,
+        "sell_hits": 194,
+        "hit_given_buy": 0.10069444444444445,
+        "hit_given_sell": 0.1552,
+        "buy_given_hit": 0.13004484304932734,
+        "base_buy": 0.18725617685305593
+      },
+      "2012": {
+        "net_buy": 624,
+        "net_sell": 1223,
+        "buy_hits": 75,
+        "sell_hits": 233,
+        "hit_given_buy": 0.1201923076923077,
+        "hit_given_sell": 0.19051512673753065,
+        "buy_given_hit": 0.2435064935064935,
+        "base_buy": 0.3378451543042772
+      },
+      "2013": {
+        "net_buy": 530,
+        "net_sell": 2319,
+        "buy_hits": 59,
+        "sell_hits": 356,
+        "hit_given_buy": 0.11132075471698114,
+        "hit_given_sell": 0.15351444588184562,
+        "buy_given_hit": 0.14216867469879518,
+        "base_buy": 0.18603018603018603
+      },
+      "2014": {
+        "net_buy": 481,
+        "net_sell": 2477,
+        "buy_hits": 48,
+        "sell_hits": 356,
+        "hit_given_buy": 0.0997920997920998,
+        "hit_given_sell": 0.14372224465078726,
+        "buy_given_hit": 0.1188118811881188,
+        "base_buy": 0.16260987153482082
+      },
+      "2015": {
+        "net_buy": 2226,
+        "net_sell": 1917,
+        "buy_hits": 143,
+        "sell_hits": 242,
+        "hit_given_buy": 0.06424079065588499,
+        "hit_given_sell": 0.12623891497130935,
+        "buy_given_hit": 0.37142857142857144,
+        "base_buy": 0.5372918175235337
+      },
+      "2016": {
+        "net_buy": 1104,
+        "net_sell": 1690,
+        "buy_hits": 114,
+        "sell_hits": 254,
+        "hit_given_buy": 0.10326086956521739,
+        "hit_given_sell": 0.1502958579881657,
+        "buy_given_hit": 0.30978260869565216,
+        "base_buy": 0.39513242662848963
+      },
+      "2017": {
+        "net_buy": 1452,
+        "net_sell": 1577,
+        "buy_hits": 125,
+        "sell_hits": 155,
+        "hit_given_buy": 0.08608815426997245,
+        "hit_given_sell": 0.09828788839568801,
+        "buy_given_hit": 0.44642857142857145,
+        "base_buy": 0.47936612743479695
+      },
+      "2018": {
+        "net_buy": 2931,
+        "net_sell": 2424,
+        "buy_hits": 235,
+        "sell_hits": 347,
+        "hit_given_buy": 0.08017741385192767,
+        "hit_given_sell": 0.14315181518151815,
+        "buy_given_hit": 0.40378006872852235,
+        "base_buy": 0.5473389355742297
+      },
+      "2019": {
+        "net_buy": 1117,
+        "net_sell": 5230,
+        "buy_hits": 101,
+        "sell_hits": 687,
+        "hit_given_buy": 0.09042076991942703,
+        "hit_given_sell": 0.13135755258126194,
+        "buy_given_hit": 0.1281725888324873,
+        "base_buy": 0.17598865605798014
+      },
+      "2020": {
+        "net_buy": 899,
+        "net_sell": 6121,
+        "buy_hits": 88,
+        "sell_hits": 797,
+        "hit_given_buy": 0.09788654060066741,
+        "hit_given_sell": 0.1302074824375102,
+        "buy_given_hit": 0.09943502824858758,
+        "base_buy": 0.12806267806267807
+      },
+      "2021": {
+        "net_buy": 1381,
+        "net_sell": 5231,
+        "buy_hits": 130,
+        "sell_hits": 692,
+        "hit_given_buy": 0.0941346850108617,
+        "hit_given_sell": 0.13228828139935003,
+        "buy_given_hit": 0.15815085158150852,
+        "base_buy": 0.2088626739261948
+      },
+      "2022": {
+        "net_buy": 1465,
+        "net_sell": 4364,
+        "buy_hits": 136,
+        "sell_hits": 550,
+        "hit_given_buy": 0.09283276450511946,
+        "hit_given_sell": 0.12603116406966086,
+        "buy_given_hit": 0.19825072886297376,
+        "base_buy": 0.2513295591010465
+      },
+      "2023": {
+        "net_buy": 668,
+        "net_sell": 2928,
+        "buy_hits": 69,
+        "sell_hits": 473,
+        "hit_given_buy": 0.10329341317365269,
+        "hit_given_sell": 0.16154371584699453,
+        "buy_given_hit": 0.12730627306273062,
+        "base_buy": 0.185761957730812
+      }
+    },
+    "by_exchange": {
+      "sse": {
+        "net_buy": 5711,
+        "net_sell": 10161,
+        "buy_hits": 510,
+        "sell_hits": 1354,
+        "hit_given_buy": 0.08930134827525828,
+        "hit_given_sell": 0.1332546009251058,
+        "buy_given_hit": 0.27360515021459225,
+        "base_buy": 0.35981602822580644
+      },
+      "szse": {
+        "net_buy": 9658,
+        "net_sell": 29913,
+        "buy_hits": 854,
+        "sell_hits": 4207,
+        "hit_given_buy": 0.08842410436943467,
+        "hit_given_sell": 0.1406411927924314,
+        "buy_given_hit": 0.16874135546334718,
+        "base_buy": 0.24406762528114023
+      }
+    }
+  }
+}
