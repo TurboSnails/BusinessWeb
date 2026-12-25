@@ -1,0 +1,58 @@
+{
+  "HQ": {
+    "orders": 4492,
+    "closed": 4393,
+    "open": 0,
+    "missed": {
+      "held_or_unavailable": 22,
+      "over_limit": 4,
+      "no_lot": 73
+    },
+    "nav": 533457.0104302878,
+    "cagr": -0.044734176247138935,
+    "maxdd": -0.46991124010365326,
+    "exposure": 0.1832198018779279
+  },
+  "HN": {
+    "orders": 10554,
+    "closed": 9806,
+    "open": 0,
+    "missed": {
+      "held_or_unavailable": 116,
+      "no_lot": 607,
+      "over_limit": 25
+    },
+    "nav": 108818.11769044804,
+    "cagr": -0.14917253850042278,
+    "maxdd": -0.8923223533302765,
+    "exposure": 0.3902767119585695
+  },
+  "RQ": {
+    "orders": 2632,
+    "closed": 2564,
+    "open": 0,
+    "missed": {
+      "held_or_unavailable": 15,
+      "over_limit": 9,
+      "no_lot": 44
+    },
+    "nav": 599670.3921451333,
+    "cagr": -0.03655918484204357,
+    "maxdd": -0.4008769997953029,
+    "exposure": 0.10715555253023276
+  },
+  "RN": {
+    "orders": 7734,
+    "closed": 7255,
+    "open": 0,
+    "missed": {
+      "held_or_unavailable": 120,
+      "over_limit": 36,
+      "no_lot": 323
+    },
+    "nav": 144510.46328556526,
+    "cagr": -0.1314112485702741,
+    "maxdd": -0.8601164534000686,
+    "exposure": 0.2949582877079195
+  }
+}
