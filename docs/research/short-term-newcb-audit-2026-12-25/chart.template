@@ -1,0 +1,74 @@
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>新券十日 · 交易成本与盈利集中度</title>
+<style>
+*{box-sizing:border-box}body{background:#f2f5f5;color:#162f42;margin:0;font:15px/1.55 system-ui,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1040px;margin:auto;padding:30px 24px}h1{font-size:clamp(24px,4.4vw,36px);line-height:1.25;margin:10px 0}p{margin:6px 0;color:#456073}small{font-weight:650;color:#08756b;letter-spacing:.08em}
+.controls,.stats{display:flex;gap:10px 24px;align-items:center;flex-wrap:wrap;margin:17px 0}
+label{font-weight:600}select{margin:0 4px;font:inherit;border:1px solid #abc0c7;background:white;border-radius:6px;padding:6px;color:inherit}
+article{background:#fff;padding:16px 23px;border:1px solid #dbe4e7;border-radius:12px;margin:14px 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:0 0 15px;gap:8px}.stats div{color:#496275;font-size:14px}
+b{font-size:clamp(20px,3vw,27px);color:#142e42;display:block;line-height:1.4}
+h2{margin:0 0 5px;font-size:20px}canvas{display:block;width:100%;height:245px;touch-action:pan-y}
+#point{font-size:14px;font-weight:600;color:#126e64;min-height:24px}
+.row{display:grid;grid-template-columns:50px 1fr minmax(82px,115px);gap:8px;align-items:center;margin:10px 0}
+.row strong{text-align:right}.bar{height:19px;position:relative;background:#f2f6f7}.bar i,.bar span{position:absolute;height:100%}.bar i{background:#869ba9;width:1px}
+input{width:min(47vw,320px);accent-color:#00776d;vertical-align:middle;margin:10px}
+footer{font-size:13px;color:#567;text-align:left}
+@media(max-width:600px){main{padding:18px 12px}article{padding:15px 12px}.stats{grid-template-columns:1fr 1fr}select{font-size:14px}.row{grid-template-columns:40px 1fr 87px}canvas{height:190px}h2{font-size:18px}p{font-size:14px}}
+</style>
+<main>
+<small>可转债 · 历史模拟　/　L-196</small>
+<h1>新券持有十日，费用与大赢家有多重要？</h1>
+<p>初始 100 万元，每单预留 10 万元。上市第二日收盘确认，第三日开盘限价买入，十个交易日后开盘尝试卖出。</p>
+<div class="controls"><label>样本<select id="period"><option value="all">全程连续账户</option><option value="first">首段单独起算</option><option value="later">后段单独起算</option></select></label>
+<label>单边总成本<select id="fee"><option value="15">0.15%</option><option value="30">0.30%</option><option value="50">0.50%</option><option value="100">1.00%</option></select></label></div>
+<article><div class="stats" aria-live="polite"></div>
+<canvas role="img" aria-label="逐日收盘资产，单位万元，虚线为初始本金" tabindex="0"></canvas>
+<div id="point"></div><p id="status"></p></article>
+<article><h2>各自去掉最大盈利的几笔后，还赚多少？</h2>
+<label>剔除<input type="range" id="drop" min="0" max="20" step="1" value="5"><output id="count"></output></label>
+<div id="bars" aria-live="polite"></div>
+<p>在同一账户的全部、沪市、深市成交中分别剔除，保留其余交易。三个数字不能相加。此处不重排订单，不改变上方净值。</p></article>
+<footer>原始策略未达预设门槛。样本重复使用，日线不能核实竞价可成交量。年化按各段账户的自然日跨度计算，回撤按收盘估值。首段与后段的估值日期有交叠，全程仅使用一份本金。</footer></main>
+<script>
+const archive=/*ARCHIVE*/;
+const $=s=>document.querySelector(s), canvas=$('canvas'), ctx=canvas.getContext('2d');
+const pct=v=>(100*v).toFixed(2)+'%', wan=v=>(v/10000).toFixed(2)+' 万';
+let data,dates,at,draw;
+function chart(){
+ const w=canvas.clientWidth,h=canvas.clientHeight,k=devicePixelRatio||1;
+ canvas.width=w*k;canvas.height=h*k;ctx.scale(k,k);ctx.font='12px system-ui';
+ const a=data.nav,n=a.length,lo=Math.floor(Math.min(...a)/100000)*10,hi=Math.ceil(Math.max(...a)/100000)*10;
+ const x=i=>36+(w-46)*i/(n-1), y=v=>12+(h-40)*(hi-v/10000)/(hi-lo);
+ const line=(u,v,t,l,c)=>{ctx.beginPath();ctx.moveTo(u,v);ctx.lineTo(t,l);ctx.strokeStyle=c;ctx.stroke()};
+ draw=i=>{
+  at=Math.max(0,Math.min(n-1,i));ctx.clearRect(0,0,w,h);ctx.textAlign='right';ctx.lineWidth=1;
+  for(let j=lo;j<=hi;j+=hi-lo>65?20:10){let r=y(j*10000);line(36,r,w-10,r,'#e4ecee');ctx.fillStyle='#526975';ctx.fillText(j,30,r+4)}
+  ctx.setLineDash([4,4]);line(36,y(1e6),w-10,y(1e6),'#78909c');ctx.setLineDash([]);
+  ctx.strokeStyle='#027669';ctx.lineWidth=1.8;ctx.beginPath();a.forEach((v,j)=>ctx.lineTo(x(j),y(v)));ctx.stroke();
+  const ticks=w<520?2:5;
+  for(let j=0;j<=ticks;j++){const m=Math.round((n-1)*j/ticks);ctx.textAlign=j===0?'left':j===ticks?'right':'center';ctx.fillText(dates[m].slice(0,7),x(m),h-4)}
+  ctx.lineWidth=1;line(x(at),10,x(at),h-26,'#86afa8');ctx.beginPath();ctx.arc(x(at),y(a[at]),4,0,Math.PI*2);ctx.fillStyle='#027669';ctx.fill();
+  $('#point').textContent=dates[at]+'　收盘资产 '+wan(a[at])+'元';
+ };
+ canvas.onpointermove=e=>draw(Math.round((e.clientX-canvas.getBoundingClientRect().left-36)*(n-1)/(w-46)));
+ canvas.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();draw(at+(e.key==='ArrowLeft'?-1:1))}};
+ draw(n-1);
+}
+function profit(){
+ const drop=Number($('#drop').value);$('#count').textContent=drop+' 笔';
+ const rows=[['全部',''],['沪市','11'],['深市','12']].map(([s,v])=>{
+  const ps=data.positions.filter(o=>!v||v===o[0]).map(o=>o[1]).sort((a,b)=>b-a);
+  return [s,ps.slice(Math.min(drop,ps.filter(p=>p>0).length)).reduce((a,b)=>a+b,0)]
+ });
+ const low=Math.min(0,...rows.map(r=>r[1])),high=Math.max(0,...rows.map(r=>r[1])),den=high-low||1;
+ $('#bars').innerHTML=rows.map(([s,v])=>'<div class="row">'+s+'<div class="bar"><span style="left:'+100*(Math.min(0,v)-low)/den+'%;width:'+100*Math.abs(v)/den+'%;background:'+(v>=0?'#0b8175':'#bb4a2e')+'"></span><i style="left:'+(-100*low/den)+'%"></i></div><strong>'+wan(v)+'</strong></div>').join('');
+}
+function show(){
+ const src=archive[$('#period').value];dates=src.dates;data=src[$('#fee').value];const s=data.stats;
+ $('.stats').innerHTML=[['累计损益',wan(s.profit)],['账户年化',pct(s.cagr)],['最大回撤',pct(s.drawdown)],['平均仓位',pct(s.mean_weight)]].map(([k,v])=>'<div>'+k+'<b>'+v+'</b></div>').join('');
+ $('#status').textContent=dates[0]+' 至 '+dates.at(-1)+'，共 '+s.trades+' 笔。最大回撤从 '+s.peak+' 至 '+s.trough+'。';
+ chart();profit();
+}
+$('#period').onchange=$('#fee').onchange=show;$('#drop').oninput=profit;window.onresize=chart;show();
+</script></html>
