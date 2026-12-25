@@ -56,3 +56,36 @@ def test_entry_no_fill_delay_and_stuck():
     np.testing.assert_array_equal(status, [1, 0, 2])
     np.testing.assert_allclose(g, [0., .1, -.1])
     assert n[0] == 0 and n[1] == pytest.approx(1.1*.997/1.003-1) and s[1] < n[1]
+
+
+def test_fee_and_lot_constraints():
+    from account import fee, lots
+    assert fee(10000, .00026) == pytest.approx(5.10)
+    assert fee(30000, .00126) == pytest.approx(37.8)
+    assert lots(10000, 85, "688001") == 0
+    assert lots(10000, 85, "600001") == 100
+    assert lots(10000, 40, "688001") == 200
+
+
+def test_frozen_results_and_diagnostics():
+    from register import entries
+    out = list(entries())
+    assert len(out) == len({k for k, *_ in out}) == 18
+    for _, mode, r, _ in out:
+        if mode == "screen":
+            assert r["signals"] >= r["n"] >= r["days"] > 0
+            assert r["holm"] >= max(r[p]["p_boot"] for p in ("size", "sector"))
+            assert not r["candidate"]
+            assert r["gross"] >= r["net"]
+        elif "counts" in r:
+            assert r["end_positions"] == 0
+            assert np.prod([1+x for x in r["by_year"].values()]) == pytest.approx(r["nav"]/1e6)
+
+
+def test_conflicting_public_reports_are_not_cherry_picked():
+    from check_source import compare
+    r = pd.DataFrame(dict(SECURITY_CODE=["a","a","b"], PARENT_NETPROFIT=[1.,2.,3.],
+                          NOTICE_DATE=["2023-01-01"]*3, UPDATE_DATE=["2023-01-02"]*3))
+    f = pd.DataFrame(dict(code=["a","b"],value=[1.,3.],announce_date=pd.to_datetime(["2023-01-01"]*2)))
+    stats = compare(r,f)
+    assert stats["conflicts"] == 1 and stats["matched"] == stats["both"] == 1
