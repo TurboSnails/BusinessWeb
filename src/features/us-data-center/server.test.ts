@@ -136,3 +136,22 @@ describe('接口参数', () => {
     vi.unstubAllGlobals()
   })
 })
+
+it('元旦周末仍能取到计算上一完整年度涨跌所需的基准收盘', async () => {
+  vi.useFakeTimers({ toFake: ['Date'] })
+  try {
+    vi.setSystemTime(new Date('2027-01-02T12:00:00+08:00'))
+    vi.stubGlobal('fetch', async (url: string) => {
+      const cutoff = new Date()
+      cutoff.setUTCFullYear(cutoff.getUTCFullYear() - Number.parseInt(new URL(url).searchParams.get('range')!, 10))
+      const bars = [['2025-12-31', 100], ['2026-12-31', 120]] as const
+      const available = bars.filter(([day]) => new Date(day + 'T21:00Z') >= cutoff)
+      return Response.json({ chart: { result: [{
+        timestamp: available.map(([day]) => Date.parse(day + 'T21:00Z') / 1000),
+        indicators: { quote: [{ close: available.map(([, value]) => value) }] },
+      }] } })
+    })
+    const { body } = await handleUsDataCenter('usdc-sectors', {})
+    expect(body.rows[0]).toMatchObject({ date: '2026-12-31', returns: { ytd: 20 } })
+  } finally { vi.unstubAllGlobals(); vi.useRealTimers() }
+})

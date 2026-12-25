@@ -219,6 +219,16 @@ export async function collectCore(asOf, fetcher, {
     const dividend = lastShillerDividendMonth(csv)
     onSnapshot(`${SNAPSHOT_DISCLOSURE}快照价格到 ${lastCsv}${filled}；股息到 ${dividend}，之后沿用该值（最多 ${DIVIDEND_CARRY_MONTHS} 个月）。`)
   }
+  // 月表返回成功也可能晚一期。只有上月每个交易日的收盘都已到齐，才按现有日均价口径补这一个月。
+  const lastPriceMonth = out.price.at(-1)?.[0].slice(0, 7)
+  if (lastPriceMonth === monthEnd(completeThrough, -1).slice(0, 7)) {
+    const closes = [...readDailyRows(dailyDirectory), ...(out.SP500 ?? []), ...extraCloses]
+    const [average] = monthlyAveragesFromDaily(closes, lastPriceMonth, completeThrough, 0)
+    if (average) {
+      out.price.push([average[0] + '-01', average[1]])
+      warn(`标普月表尚未更新，${average[0]} 月均价按全月日收盘计算。`)
+    }
+  }
   const corrected = applyPriceCorrections(out.price, out.yield)
   return { ...out, price: corrected.price, yield: corrected.yield }
 }
@@ -359,7 +369,7 @@ export async function refreshMacroPostureWithStats({
   const incompleteLine = vintages ? incompleteVintagesDisclosure(incomplete) : null
   if (incompleteLine) backtest.disclosures.push(incompleteLine)
   if (snapshotNote) backtest.disclosures.push(snapshotNote)
-  for (const [id, name] of Object.entries(OPTIONAL_FRED)) if (!raw[id].length) failedSources.push(name)
+  for (const [id, name] of Object.entries(OPTIONAL_FRED)) if (!observations[id].length) failedSources.push(name)
   // 月末正式定档只在实时版本与宏观序列都完整时冻结进前推记录；否则留到下次运行。
   const tierInputsComplete = vintages && !incomplete.length &&
     !failedSources.includes(VINTAGE_SOURCE) && !failedSources.includes(OPTIONAL_FRED.SP500)

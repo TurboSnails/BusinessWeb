@@ -114,3 +114,10 @@ test('LPR 条目附人民银行没有议息日的说明，其他数据不附', (
   assert.equal(lpr.note, LPR_NOTE)
   assert.equal(parseEntry(row()).note, undefined)
 })
+
+test('元旦后整窗返回空列表时保留原日历', async () => {
+  await assert.rejects(collect({
+    now: new Date('2027-01-02T04:00:00Z'), previous: { items: [{ day: '2027-01-05' }] },
+    request: async () => ({ code: 20000, data: { items: [] } }),
+  }), /保留上次日程/)
+})

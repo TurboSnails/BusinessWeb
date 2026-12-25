@@ -80,7 +80,10 @@ export function loadMasterInputs(root, { ledgerKeys } = {}) {
   const text = (rel, fallback = '') => (existsSync(join(root, rel)) ? readFileSync(join(root, rel), 'utf8') : fallback)
   const refresh = latestRefreshDir(root)
   const lists = Object.fromEntries(['cn', 'hk', 'us', 'adr'].map(m => [m, listItems(read(`public/data/${m}.json`, []))]))
-  const historicalKeys = () => Object.values(read('public/data/signal-ledger-2026.json', { snapshots: {} }).snapshots ?? {}).flatMap(s => Object.keys(s))
+  const dataFiles = readdirSync(join(root, 'public/data'))
+  const ledgerFiles = dataFiles.filter(name => /^signal-ledger-\d{4}\.json$/.test(name)).sort()
+  const historicalKeys = () => ledgerFiles.flatMap(name =>
+    Object.values(read('public/data/' + name).snapshots ?? {}).flatMap(snapshot => Object.keys(snapshot)))
   return {
     companyIndex: read('public/data/company-index.json', { items: [] }).items ?? [],
     lists,
@@ -100,7 +103,7 @@ export function loadMasterInputs(root, { ledgerKeys } = {}) {
     refreshDir: refresh ? refresh.slice(root.length + 1) : null,
     indexHistory: read('public/data/index-history.json', { indexes: {} }).indexes ?? {},
     jixingRows: read('public/data/jixing-table.json', { rows: [] }).rows ?? [],
-    jixingHistCodes: readdirSync(join(root, 'public/data')).map(f => /^jixing-table-hist-([0-9A-Z]+)\.json$/.exec(f)?.[1]).filter(Boolean).sort(),
+    jixingHistCodes: dataFiles.map(f => /^jixing-table-hist-([0-9A-Z]+)\.json$/.exec(f)?.[1]).filter(Boolean).sort(),
     etfCatalog: read('public/data/index-etf-catalog.json', { relations: [] }).relations ?? [],
     prefillItems: (read('public/data/dcf-prefill.json', { items: [] }).items ?? []).map(r => ({ m: r.m, c: r.c, n: r.n })),
     ledgerKeys: ledgerKeys ?? [...new Set(historicalKeys())].sort(),
@@ -327,7 +330,7 @@ export function buildSecurityMaster(input) {
       `${input.refreshDir ?? 'public/research/data-refresh-*'}/tencent-quotes.json、yahoo-quote-batch.json（行情名与英文简称别名）`,
       'public/data/index-history.json、jixing-table*.json、index-etf-catalog.json（指数）',
       'public/data/dcf-prefill.json（DCF 预填库跟踪的指数成分）',
-      'public/data/signal-ledger-2026.json（历史代码）',
+      'public/data/signal-ledger-YYYY.json（各年历史代码）',
     ],
     counts: {
       total: list.length,

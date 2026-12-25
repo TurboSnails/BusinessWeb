@@ -5,7 +5,8 @@ import type { MacroSnapshot } from '../macro/indicators'
 import { readEquityCap } from '../macro-posture/composite/useEquityCapInput'
 import { useCombinedStrategy } from '../combined-strategy/load'
 import { formatPct1, formatSharePct, resolveExecutable } from '../combined-strategy/labels'
-import { beijingToday, monthText, officialFreshness } from '../combined-strategy/freshness'
+import { nyClock } from '../combined-strategy/qqqRisk'
+import { beijingToday, confirmedOfficialMonth, monthText, officialFreshness } from '../combined-strategy/freshness'
 import { localToday } from '../invest-start/checks'
 import { usePlan } from '../investment-plan/usePlan'
 import type { PlanRepository } from '../investment-plan/repository'
@@ -262,11 +263,11 @@ export default function RiskBudgetBlock({ macro, now, fetcher, planRepo }: {
       instruction: cur.instruction,
       macroTier: cur.macroTier,
       equityShare: cur.equityShare,
-      official: cur.official,
+      official: confirmedOfficialMonth(cur.official, nyClock(today).date) ? cur.official : null,
       cap,
     })
     loss = lossReading(cap, pos.holdShare, pos.holdShareLabel)
-    const officialMonth = cur.official?.month ?? null
+    const officialMonth = cur.official?.tier ? cur.official.month : null
     const fresh = officialFreshness(officialMonth, beijingToday(today))
     lossMeta = {
       date: beijingToday(new Date(strategy.data.generatedAt)),

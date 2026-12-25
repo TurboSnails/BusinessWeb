@@ -2,7 +2,7 @@ import { useIdleAfter } from '../../hooks/useIdleAfter'
 import { useMinuteClock } from '../../utils/useMinuteClock'
 // 每日决策页与投资首页深色块共用的数据：同一来源、同一参数，再交给 dailyHero 取舍，两页说法才会一致。
 import { useEffect, useMemo, useState } from 'react'
-import { awaitingOfficial, beijingToday } from '../combined-strategy/freshness'
+import { awaitingOfficial } from '../combined-strategy/freshness'
 import { loadCombinedStrategyDataset } from '../combined-strategy/load'
 import { evaluateQqqRisk, nyClock, QQQ_PRICES_FILE, type QqqRiskState } from '../combined-strategy/qqqRisk'
 import { prices } from '../invest-desk/structure'
@@ -47,7 +47,7 @@ function useRules(day: string, attempt: number) {
   const file = composite.status === 'ready' ? composite.data : null
   const monthEnd = useMemo(() => loading || composite.status === 'loading' ? null
     : monthEndOutlook(file, plan ? officialTier(strategy) : null), [loading, composite.status, file, strategy, plan])
-  const awaiting = strategy ? awaitingOfficial(strategy.data.current.official, marketDay, beijingToday()) : null
+  const awaiting = strategy ? awaitingOfficial(strategy.data.current.official) : null
   const spDrop = !!data && !data.summary.stale && !data.summary.partial &&
     monthDrop(data.file.rows, marketDay)
   return { loading, cap, plan, monthEnd, awaiting, spDrop }

@@ -395,3 +395,18 @@ describe('今日待办：研究锚点可靠性', () => {
     expect(mock.mock.calls.some(call => String(call[0]).includes('company-refs.json'))).toBe(false)
   })
 })
+
+it('跨年后日期栏显示周六，往年文章和研究带年份', () => {
+  vi.useFakeTimers({ toFake: ['Date'] })
+  try {
+    vi.setSystemTime(new Date(2027, 0, 2, 12))
+    stubFetch(() => new Promise(() => {}))
+    const { container } = render(<MemoryRouter><Home /></MemoryRouter>)
+    expect(screen.getByText(/1 月 2 日 · 星期六/)).toBeTruthy()
+    for (const section of ['.home-studies', '.ss-post']) {
+      const dates = container.querySelectorAll(section + ' time[datetime^="2026-"]')
+      expect(dates.length).toBeGreaterThan(0)
+      for (const date of dates) expect(date.textContent).toContain('2026 年')
+    }
+  } finally { vi.useRealTimers() }
+})

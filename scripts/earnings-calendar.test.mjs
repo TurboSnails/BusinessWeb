@@ -306,3 +306,21 @@ test('--refresh-disclosed only touches the disclosed section', async () => {
     for (const k of ['generatedAt', 'today', 'window', 'sources', 'items', 'cnNotices']) assert.deepEqual(after[k], before[k], k)
   } finally { rmSync(dir, { recursive: true, force: true }) }
 })
+
+test('元旦整窗零行时标记雅虎失败，保留上次的公司、财报日和抓取日', async t => {
+  const timer = globalThis.setTimeout
+  t.mock.method(globalThis, 'setTimeout', (fn, ms, ...args) => timer(fn, ms === 200 ? 0 : ms, ...args))
+  t.mock.method(globalThis, 'fetch', async () => new Response('', { status: 404 }))
+  const dir = mkdtempSync(join(tmpdir(), 'year-end-earnings-'))
+  try {
+    const out = join(dir, 'earnings-calendar.json'), yf = join(dir, 'yf.json')
+    const asOf = '2026-12-31'
+    writeFileSync(out, JSON.stringify({ sources: { yahoo: { fetchedAt: asOf + 'T21:00:00Z' } },
+      items: [{ market: 'us', code: 'AAPL', name: 'Apple', date: '2027-01-28', dateSource: 'yahoo', asOf }] }))
+    writeFileSync(yf, JSON.stringify({ calendar: { ok: true, rows: [], scanned: 0 }, tickers: {} }))
+    const result = await main(['--today', '2027-01-02', '--yf-json', yf, '--out', out])
+    assert.equal(result.sources.yahoo.ok, false)
+    assert.equal(result.sources.yahoo.fetchedAt, asOf + 'T21:00:00Z')
+    assert.ok(result.items.some(i => i.code === 'AAPL' && i.date === '2027-01-28' && i.asOf === asOf))
+  } finally { rmSync(dir, { recursive: true, force: true }) }
+})

@@ -12,7 +12,7 @@ import PlainFold from '../../../components/PlainFold'
 import { isCalendarDate } from '../../../utils/datasetEnvelope'
 import { tierDef, useCompositePosture, invalidateCompositeCache } from '../../macro-posture/composite/load'
 import { loadCombinedStrategyDataset } from '../../combined-strategy/load'
-import { awaitingOfficial, beijingToday, monthText } from '../../combined-strategy/freshness'
+import { awaitingOfficial, monthText } from '../../combined-strategy/freshness'
 import { nyClock } from '../../combined-strategy/qqqRisk'
 import type { CompositeFile } from '../../macro-posture/composite/types'
 import { addDays, isTradingDay } from '../../../../scripts/lib/trading-calendar.mjs'
@@ -248,7 +248,7 @@ export function useRuleReadings(fetcher?: typeof fetch) {
   const monthEnd = outlook?.status === 'change' ? monthEndHeadline(outlook) : ''
   const official = officialPosture(strategy, ready)
   const suggested = official?.percent ?? null
-  const awaiting = strategy && !official ? awaitingOfficial(strategy.data.current.official, nyClock(new Date()).date, beijingToday()) : null
+  const awaiting = strategy && !official ? awaitingOfficial(strategy.data.current.official) : null
   const premium = market?.latest
   const refill = lastReading(record)
   const broad = broadReading(file)

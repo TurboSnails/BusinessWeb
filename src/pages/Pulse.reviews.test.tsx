@@ -55,3 +55,22 @@ describe('经济脉搏：每日复盘本地增删与云同步入口', () => {
     expect(localStorage.getItem('pulse_sync_config')).toBeNull()
   })
 })
+
+it('元旦北京时间凌晨录入和导出都用新年日期', () => {
+  vi.useFakeTimers({ toFake: ['Date'] })
+  try {
+    vi.setSystemTime(new Date('2027-01-01T00:01:00+08:00'))
+    render(<Pulse view="analysis" />)
+    vi.stubGlobal('URL', class extends URL {
+      static createObjectURL() { return 'blob:fixture' }
+      static revokeObjectURL() {}
+    })
+    vi.spyOn(window, 'alert').mockImplementation(() => {})
+    let filename = ''
+    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (this: HTMLAnchorElement) { filename = this.download })
+    fireEvent.click(screen.getByRole('button', { name: /导出/ }))
+    expect(filename).toBe('pulse-backup-2027-01-01.json')
+    fireEvent.click(screen.getByRole('button', { name: '录入今日' }))
+    expect((document.querySelector('input[type=date]') as HTMLInputElement).value).toBe('2027-01-01')
+  } finally { vi.useRealTimers() }
+})

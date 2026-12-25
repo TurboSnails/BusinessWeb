@@ -11,7 +11,7 @@
 // 最后一次（GitHub 排程常迟到到次日凌晨，迟到不影响判定）要求当天数据。
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { addDays, isTradingDay, latestReadySession, tradingDaysBetween } from './trading-calendar.mjs'
+import { addDays, isTradingDay, latestReadySession, marketDate, tradingDaysBetween } from './trading-calendar.mjs'
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/
 const asOf = j => j?.asOf
@@ -129,14 +129,21 @@ export function expectedFor(entry, spec, now) {
   return day
 }
 
+export function earlyCloseDateError(observed, expected, today, market) {
+  if (observed > today) return `观测日 ${observed} 晚于市场当地今天 ${today}`
+  if (observed > expected && !isTradingDay(market, observed)) return `观测日 ${observed} 是休市日`
+  return null
+}
+
 /** 判一个产物文件（已解析的 JSON 或读取错误） */
-export function judgeOutput(entry, { json, error, expected, market }) {
+export function judgeOutput(entry, { json, error, expected, market, today = expected }) {
   const base = { file: entry.file, label: entry.label ?? entry.file.replace(/^public\/data\//, ''), script: entry.script, expected, allowed: entry.lag ?? 0 }
   if (error) return { ...base, status: 'error', detail: `读取失败：${error.message ?? error}` }
   if (json?.status === 'partial') return { ...base, observed: entry.date(json) ?? null, status: 'partial', detail: '文件标记 status: partial' }
   const observed = entry.date(json)
   if (typeof observed !== 'string' || !ISO_DATE.test(observed)) return { ...base, observed: observed ?? null, status: 'error', detail: '缺少有效观测日期' }
-  if (observed > addDays(expected, 3)) return { ...base, observed, status: 'error', detail: `观测日 ${observed} 晚于应到交易日 ${expected}，日期疑似错误` }
+  const detail = earlyCloseDateError(observed, expected, today, market)
+  if (detail) return { ...base, observed, status: 'error', detail }
   const lag = tradingDaysBetween(market, observed, expected)
   if (lag > base.allowed) return { ...base, observed, lag, status: 'stale', detail: `落后 ${lag} 个交易日（允许 ${base.allowed}）` }
   const degraded = entry.degraded?.(json)
@@ -158,7 +165,8 @@ export function checkWorkflowOutputs(name, { root, now = new Date(), failedScrip
     if (!cache.has(entry.file)) {
       try { cache.set(entry.file, { json: load(entry.file) }) } catch (error) { cache.set(entry.file, { error }) }
     }
-    const judged = judgeOutput(entry, { ...cache.get(entry.file), expected: expectedFor(entry, spec, now), market: entry.market ?? spec.market })
+    const market = entry.market ?? spec.market
+    const judged = judgeOutput(entry, { ...cache.get(entry.file), expected: expectedFor(entry, spec, now), market, today: marketDate(market, now) })
     const code = entry.script && failedScripts.get(entry.script)
     if (code === undefined || code === '') return judged
     const note = `${entry.script} 本次运行失败（退出码 ${code}）`

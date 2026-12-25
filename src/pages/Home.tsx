@@ -74,7 +74,7 @@ function MonthRules(): JSX.Element {
   )
 }
 
-function RecentStudies(): JSX.Element {
+function RecentStudies({ year }: { year: number }): JSX.Element {
   return (
     <section className="home-studies" aria-labelledby="home-study-title">
       <SectionHead
@@ -86,7 +86,7 @@ function RecentStudies(): JSX.Element {
         {RECENT_STUDIES.map(s => (
           <li key={s.id}>
             <Link to={recentStudyHref(s)} className="home-study">
-              <time dateTime={s.date}>{mmdd(s.date)}</time>
+              <time dateTime={s.date}>{Number(s.date.slice(0, 4)) !== year && s.date.slice(0, 4) + ' 年 '}{mmdd(s.date)}</time>
               <Seal tone={s.status}>{SEAL_TEXT[s.status]}</Seal>
               <span>{s.title}</span>
               <ChevronRight size={17} aria-hidden="true" />
@@ -126,7 +126,7 @@ function HomeTools(): JSX.Element {
 }
 
 /** 构建时打包的文章（在线文章要登录后在博客页读取，首页不等它） */
-function RecentPosts(): JSX.Element | null {
+function RecentPosts({ year }: { year: number }): JSX.Element | null {
   const posts = publishedPosts().slice(0, 3)
   if (posts.length === 0) return null
   return (
@@ -141,7 +141,7 @@ function RecentPosts(): JSX.Element | null {
           <Link key={p.slug} to={`/blog/${p.slug}`} className={`ss-post${i === 0 ? ' ss-post--lead' : ''}`}>
             <time className="ss-day" dateTime={p.publishedAt.slice(0, 10)}>
               <b>{String(Number(p.publishedAt.slice(8, 10))).padStart(2, '0')}</b>
-              {cnMonth(p.publishedAt)}
+              {Number(p.publishedAt.slice(0, 4)) !== year && p.publishedAt.slice(0, 4) + ' 年 '}{cnMonth(p.publishedAt)}
             </time>
             <span>
               <h3>{p.title}</h3>
@@ -239,12 +239,12 @@ export default function Home(): JSX.Element {
       <MonthRules />
 
       <div className="ss-section home-workbench">
-        <RecentStudies />
+        <RecentStudies year={now.getFullYear()} />
         <HomeTools />
       </div>
 
       {/* 写在路上 */}
-      <RecentPosts />
+      <RecentPosts year={now.getFullYear()} />
 
       {/* 最近访问、我的记录 */}
       {recent.length > 0 && (

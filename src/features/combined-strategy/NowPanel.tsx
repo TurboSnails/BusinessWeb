@@ -1,4 +1,5 @@
-import { monthText, tierReadyText } from './freshness'
+import { lastUsSession } from '../../../scripts/lib/macro-posture/calendar.mjs'
+import { awaitingOfficial, monthText, tierReadyText } from './freshness'
 import InputDates from './InputDates'
 import React from 'react'
 import { CalendarDays, ClipboardList, Info, Layers3, TriangleAlert } from 'lucide-react'
@@ -47,6 +48,7 @@ export default function NowPanel({
   owner?: OwnerRescore
 }): JSX.Element {
   const { current } = data
+  const review = pendingMonth ? lastUsSession(pendingMonth) : current.nextReview
   const tier = current.macroTier
   const share = formatSharePct(current.equityShare)
   const official = current.official?.tier ? officialText(current.official.month) : null
@@ -94,8 +96,8 @@ export default function NowPanel({
           {action && !pendingMonth && <p className="cs-guidance">{visibleText(action)}</p>}
           <div className="cs-review-day">
             <CalendarDays size={16} aria-hidden="true"/>
-            {outdated ? '原定复核' : '下次定档'} <b>{current.nextReview || '待确认'}</b>
-            {!outdated && current.nextReview && <span>（{tierReadyText(current.nextReview.slice(0, 7))}能看到结果）</span>}
+            {pendingMonth ? '待确认的月底' : outdated ? '原定复核' : '下次定档'} <b>{review || '待确认'}</b>
+            {!outdated && review && (!pendingMonth || awaitingOfficial(current.official)) && <span>（预计{tierReadyText(review.slice(0, 7))}能看到结果）</span>}
             <a href="#cs-triggers">什么情况会变 ↓</a>
           </div>
           {waiting && <p role="status">{waiting}，再核对月底档位。</p>}

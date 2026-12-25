@@ -1,7 +1,8 @@
 // 获取周几
 export const getWeekday = (dateStr: string): string => {
   const days = ['周日', '周一', '周二', '周三', '周四', '周五', '周六']
-  return days[new Date(dateStr).getDay()]
+  const date = new Date(dateStr)
+  return days[/^\d{4}-\d{2}-\d{2}$/.test(dateStr) ? date.getUTCDay() : date.getDay()]
 }
 
 // 获取今天的日期字符串 YYYY-MM-DD

@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, CircleCheck, CircleHelp, Crosshair, Info, OctagonAlert, TriangleAlert } from 'lucide-react'
 import { loadCombinedStrategyDataset } from '../combined-strategy/load'
-import { awaitingOfficial, beijingToday, tierReadyText } from '../combined-strategy/freshness'
+import { awaitingOfficial, tierReadyText } from '../combined-strategy/freshness'
 import { nyClock } from '../combined-strategy/qqqRisk'
 import { SCOPE_NOTE } from '../combined-strategy/labels'
 import { readEquityCap } from '../macro-posture/composite/useEquityCapInput'
@@ -38,7 +38,7 @@ function UsPlan({ posture, refresh }: { posture?: PostureSnapshot | null; refres
   const plan = strategy && strategy.freshness?.stale === false && !strategy.freshness.partial && posture
     ? officialPlan(strategy.data, posture, nyClock(new Date()).date, cap) : null
   if (strategy === undefined || posture === undefined) return <p className="hold-height" style={hold(222, 200)}>正在核对美股正式档位…</p>
-  const awaiting = !plan && strategy ? awaitingOfficial(strategy.data.current.official, nyClock(new Date()).date, beijingToday()) : null
+  const awaiting = !plan && strategy ? awaitingOfficial(strategy.data.current.official) : null
   if (awaiting) return <div className="idk-focus" data-tone="neutral">
     <Signal tone="neutral">{Number(awaiting.month.slice(5))} 月底的结果还没出来</Signal>
     <p>股票比例先不变，不用操作。{awaiting.ready}再来看。</p>

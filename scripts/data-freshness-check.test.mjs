@@ -36,6 +36,7 @@ const quote = date => ({ priceDate: date, checkedAt: `${date}T22:00:00Z`, source
 function healthyFiles(day = '2026-11-13') {
   const cnDays = recentTradingDays('cn', day, 12)
   return {
+    'public/data/combined-strategy.json': { current: { inputsAsOf: { date: day }, official: { month: day.slice(0, 7), tier: 'neutral' } } },
     'public/data/us.json': [{ code: 'AAA', metrics: anchor(day), marketRefresh: quote(day) }, { code: 'BBB', metrics: anchor(day), marketRefresh: quote(day) }],
     'public/data/cn.json': [{ code: '000001', metrics: anchor(day), marketRefresh: quote(day) }],
     'public/data/hk.json': [{ code: '00001', metrics: anchor(day), marketRefresh: quote(day) }],
@@ -1074,4 +1075,25 @@ test('长假首日提前收到的美股收盘有效，未来日期按纽约当�
   const judge = (observed, now) => judgeDate({ observed, market: 'us', unit: 'trading', max: 0, now: new Date(now) })
   assert.equal(judge('2027-01-04', '2027-01-04T21:30Z').status, 'ok')
   assert.equal(judge('2027-01-05', '2027-01-05T01:00Z').status, 'error')
+})
+
+test('往年台账停止计龄；元旦三天容许等待，北京四日起必须有上月底正式比例', async () => {
+  const meta = { schemaVersion: 1, generatedAt: '2027-01-01T01:00:00Z', asOf: '2026-12-31',
+    frequency: 'weekly', expectedLagDays: 10, calendar: 'days', status: 'complete', currency: null,
+    source: [{ id: 'fixture', url: null, fetchedAt: null }], units: {} }
+  await withRepo({
+    'public/data/signal-ledger-2026.json': { ...meta, snapshots: {} },
+    'public/data/combined-strategy.json': { ...meta, current: { official: { month: '2026-12', tier: null } } },
+  }, root => {
+    for (const day of ['01', '02', '03', '04', '05', '12']) {
+      const items = checkEnvelopes(root, new Date('2027-01-' + day + 'T00:01:00+08:00'))
+      assert.equal(items.find(i => i.id === 'envelope.signal-ledger-2026').status, 'ok')
+      assert.equal(items.find(i => i.id === 'envelope.combined-strategy').status, day < '04' ? 'ok' : 'stale')
+    }
+  })
+  await withRepo({ 'public/data/ths-mood.json': { asOf: '2027-01-01' } }, root => {
+    assert.equal(checkTabOutputs(root, new Date('2027-01-02T04:00Z')).find(i => i.id === 'tabs.ths-mood.ths-mood').status, 'error')
+    assert.equal(checkEnvelopes(root, new Date('2027-01-02T04:00Z')).find(i => i.id === 'envelope.combined-strategy').status, 'error')
+  })
+  assert.deepEqual(holidayCoverageGaps(new Date('2028-01-03T12:00:00Z')).map(g => g.need), [2028, 2028, 2028])
 })

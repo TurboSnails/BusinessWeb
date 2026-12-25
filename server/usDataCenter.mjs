@@ -317,7 +317,7 @@ export function calculatePeriodReturns(points) {
 
 async function handleSectors() {
   const rows = await mapPool(ETF_UNIVERSE, 5, async definition => {
-    const query = new URLSearchParams({ range: '1y', interval: '1d', events: 'split' })
+    const query = new URLSearchParams({ range: '2y', interval: '1d', events: 'split' })
     const payload = await upstreamJson(`https://query1.finance.yahoo.com/v8/finance/chart/${definition.symbol}?${query}`, { headers: YAHOO_HEADERS })
     const history = parseYahooDailyHistory(payload)
     if (!history.points.length) throw new Error(`${definition.symbol}: no history`)

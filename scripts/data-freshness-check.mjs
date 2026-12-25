@@ -17,7 +17,8 @@ import { datasetPayload, isDatasetEnvelope, metaProblems, pickMeta } from './lib
 import { beijingDay } from './lib/finance-news/wscn.mjs'
 import { specFor } from './lib/dataset-specs.mjs'
 import { checkDue as erpMonthDue } from './erp-forward-record.mjs'
-import { WORKFLOW_OUTPUTS, expectedFor } from './lib/workflow-outputs.mjs'
+import { beijingToday, checkPublishedTier } from './lib/combined-strategy/tier-freshness.mjs'
+import { WORKFLOW_OUTPUTS, earlyCloseDateError, expectedFor } from './lib/workflow-outputs.mjs'
 import { DEFINITIONS, staleLimitOf } from './lib/market-radar/indicators.mjs'
 
 const REPO_ROOT = fileURLToPath(new URL('..', import.meta.url))
@@ -107,12 +108,15 @@ const calendarOf = market => (market === 'adr' || market === 'ndx' ? 'us' : mark
 // ---------------------------------------------------------------- judging
 
 /** 计算单个观测日期的滞后与状态 */
-export function judgeDate({ observed, market = 'cn', unit, max, now, expected }) {
+export function judgeDate({ observed, market = 'cn', unit, max, now, expected, closeDate = false }) {
   const today = now.toISOString().slice(0, 10)
   if (!observed || !/^\d{4}-\d{2}-\d{2}$/.test(observed)) return { observed: observed ?? null, status: 'error', detail: '缺少有效观测日期' }
   if (unit === 'trading') {
     const exp = expected ?? latestReadySession(calendarOf(market), now)
-    if (observed > marketDate(calendarOf(market), now)) return { observed, expected: exp, status: 'error', detail: `观测日 ${observed} 晚于市场当地今天，日期疑似错误` }
+    const localDay = marketDate(calendarOf(market), now)
+    const problem = closeDate ? earlyCloseDateError(observed, exp, localDay, calendarOf(market))
+      : observed > localDay ? `观测日 ${observed} 晚于市场当地今天，日期疑似错误` : null
+    if (problem) return { observed, expected: exp, status: 'error', detail: problem }
     const lag = tradingDaysBetween(calendarOf(market), observed, exp)
     return { observed, expected: exp, lag, unit, max, status: lag > max ? 'stale' : 'ok' }
   }
@@ -802,7 +806,18 @@ export function checkEnvelopes(root, now, gh = defaultGh) {
       continue
     }
     const unit = meta.calendar === 'days' ? 'days' : 'trading'
-    const judged = judgeDate({ observed: meta.asOf, market: unit === 'trading' ? meta.calendar : 'cn', unit, max: meta.expectedLagDays, now })
+    // 往年的周台账只需更新到当年年底，最新一期仍由 review.signalLedger 跨文件检查。
+    const ledgerYear = /^signal-ledger-(\d{4})\.json$/.exec(rel)?.[1]
+    const expected = ledgerYear && ledgerYear < String(now.getUTCFullYear()) ? ledgerYear + '-12-31' : undefined
+    const judged = judgeDate({ expected, observed: meta.asOf, market: unit === 'trading' ? meta.calendar : 'cn', unit, max: meta.expectedLagDays, now })
+    if (rel === 'combined-strategy.json') {
+      const tier = checkPublishedTier(body.current?.official, beijingToday(now))
+      if (tier.stale && judged.status !== 'error') {
+        out.push({ ...base, observed: body.current?.official?.tier ? body.current.official.month : null,
+          expected: tier.expected, status: 'stale', detail: `${tier.expected} 月底的正式档位还没出来` })
+        continue
+      }
+    }
     const partial = meta.status === 'partial'
     const policy = DECISION_PARTIAL[rel]
     const streak = partial && policy ? partialStreak(root, file, policy, now, gh) : null
@@ -812,7 +827,7 @@ export function checkEnvelopes(root, now, gh = defaultGh) {
       { detail: [meta.frequency, partial && 'status=partial', streak?.detail, ...(partial && policy ? partialReasons(body, rel) : [])].filter(Boolean).join('；') }))
   }
   const enveloped = out.length
-  for (const rel of Object.keys(DECISION_PARTIAL)) {
+  for (const rel of [...Object.keys(DECISION_PARTIAL), 'combined-strategy.json']) {
     const file = 'public/data/' + rel
     if (!files.includes(file)) out.push({ id: 'envelope.' + rel.slice(0, -5), group: '统一外壳', label: rel, file, status: 'error', detail: '缺少决策文件' })
   }
@@ -841,7 +856,7 @@ export function checkTabOutputs(root, now) {
       out.push(...guarded(id, entry.file, () => {
         const json = readJson(root, entry.file)
         const base = { id, group: `页签产物 · ${spec.label}`, label: `${entry.label ?? stem} 观测日`, file: entry.file, market }
-        const judged = judgeDate({ observed: entry.date(json) ?? null, market, unit: THRESHOLDS.cnTabs.unit, max: THRESHOLDS.cnTabs.max + (entry.lag ?? 0), now, expected })
+        const judged = judgeDate({ observed: entry.date(json) ?? null, market, unit: THRESHOLDS.cnTabs.unit, max: THRESHOLDS.cnTabs.max + (entry.lag ?? 0), now, expected, closeDate: true })
         if (json?.status === 'partial') return [item(base, { ...judged, status: 'stale' }, { detail: '文件标记 status: partial' })]
         const degraded = judged.status === 'ok' ? entry.degraded?.(json) : null
         return [item(base, degraded ? { ...judged, status: 'warn' } : judged, { detail: degraded || undefined })]
@@ -901,7 +916,7 @@ export function checkHolidayCoverage(now = new Date(), gaps = holidayCoverageGap
     return {
       id: `calendar.coverage.${market}`, group: '交易日历', label: `${market} 假期覆盖至 ${through ?? '无'}`,
       status: 'warn',
-      detail: `本地 ${gap.localDate} 已进入 ${gap.need - 1} 年 12 月，假期表未含 ${gap.need} 年；跨年后公休会被当成交易日，请补休市日`,
+      detail: `截至 ${gap.localDate}，假期表未含 ${gap.need} 年。请补休市日，否则工作日假期会被当成交易日`,
     }
   })
 }
@@ -1133,7 +1148,7 @@ function workflowDates(root, file, now) {
   const tab = WORKFLOW_OUTPUTS[name]
   if (tab) {
     return tab.files.map(entry => guarded('workflow', entry.file, () => {
-      const judged = judgeDate({ observed: entry.date(readJson(root, entry.file)), expected: expectedFor(entry, tab, now), market: entry.market ?? tab.market, unit: 'trading', max: entry.lag ?? 0, now })
+      const judged = judgeDate({ observed: entry.date(readJson(root, entry.file)), expected: expectedFor(entry, tab, now), market: entry.market ?? tab.market, unit: 'trading', max: entry.lag ?? 0, now, closeDate: true })
       return [{ ...judged, file: entry.file, label: entry.label, id: `envelope.${entry.file.slice('public/data/'.length, -5)}` }]
     })[0])
   }

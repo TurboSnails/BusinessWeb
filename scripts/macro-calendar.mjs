@@ -216,6 +216,9 @@ export async function collect({ now = new Date(), request = createWscnClient(), 
     }
   }
   if (errors.length && !byId.size) throw new Error(`财经日历全部请求失败：${errors.join('；')}`)
+  if (!byId.size && previous?.items?.some(item => !item.manual && item.day >= window.from && item.day <= window.to)) {
+    throw new Error('日历源没有返回条目，保留上次日程')
+  }
   for (const item of manualItems([...byId.values()], window)) byId.set(item.id, item)
   return {
     fetchedAt: now.toISOString(),

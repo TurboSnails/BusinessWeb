@@ -156,3 +156,10 @@ test('命令行：参数解析、退出码与 Job summary', () => {
     assert.equal(spawnSync(process.execPath, [SCRIPT, 'nope'], { encoding: 'utf8' }).status, 2)
   } finally { rmSync(root, { recursive: true, force: true }) }
 })
+
+test('元旦不接受未来或休市日冒充收盘，首个交易日提前到货仍可用', () => {
+  for (const [clock, observed, status] of [
+    ['2027-01-01T12:00', '2026-12-31', 'ok'], ['2027-01-01T12:00', '2027-01-01', 'error'],
+    ['2026-12-31T17:00', '2027-01-01', 'error'], ['2027-01-04T16:10', '2027-01-04', 'ok'],
+  ]) assert.equal(run('ths-mood', bj(clock), freshFor('ths-mood', observed)).items[0].status, status)
+})

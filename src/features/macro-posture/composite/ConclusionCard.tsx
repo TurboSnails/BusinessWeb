@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useCombinedStrategy } from '../../combined-strategy/load'
-import { awaitingOfficial, beijingToday, officialFreshness } from '../../combined-strategy/freshness'
+import { awaitingOfficial, confirmedOfficialMonth } from '../../combined-strategy/freshness'
 import { resolveExecutable, tierLabel as officialLabel } from '../../combined-strategy/labels'
 import {
   CONFIDENCE_LABEL,
@@ -33,7 +33,7 @@ function tierLabel(tiers: CompositeFile['tiers'], id: TierId | null | undefined)
 function activeOfficial(strategy: ReturnType<typeof useCombinedStrategy>) {
   if (strategy.status !== 'ready' || strategy.freshness?.stale || strategy.freshness?.partial) return null
   const { official } = strategy.data.current
-  if (!official?.tier || !official.month || officialFreshness(official.month, beijingToday()).stale) return null
+  if (!official?.tier || !confirmedOfficialMonth(official, nyClock(new Date()).date)) return null
   return official
 }
 
@@ -270,7 +270,7 @@ export default function ConclusionCard({ data }: { data: CompositeFile }): JSX.E
   const holdShare = executable && executable.kind !== 'fallback' ? executable.holdShare : null
   const plain = plainPosture(holdShare == null ? null : Math.round(capInput.cap * holdShare), executable?.kind === 'adjust',
     official ? monthEndOutlook(data, official.tier) : null, capInput.cap,
-    strategy.status === 'ready' ? awaitingOfficial(strategy.data.current.official, nyClock(new Date()).date, beijingToday())?.ready : null)
+    strategy.status === 'ready' ? awaitingOfficial(strategy.data.current.official)?.ready : null)
   const implied = current.final.equityShare == null || !share ? null : Math.round(capInput.cap * current.final.equityShare)
 
   return (

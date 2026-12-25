@@ -9,12 +9,12 @@ it('月底结果哪天能看到：1 日是工作日看 2 日，周六看当天�
 
 it('只在月底收盘日到该出来那天之间算「在等」，过了日子还没有就不算', () => {
   const nov = { month: '2026-11', tier: 'lean-offense' }
-  const at = (today: string, beijing: string, official: Parameters<typeof awaitingOfficial>[0] = nov) => awaitingOfficial(official, today, beijing)
-  expect(at('2026-12-30', '2026-12-31')).toBeNull()
-  expect(at('2026-12-31', '2027-01-01')).toEqual({ month: '2026-12', ready: '1 月 2 日中午' })
-  expect(at('2027-01-01', '2027-01-02')).toEqual({ month: '2026-12', ready: '1 月 2 日中午' })
-  expect(at('2027-01-02', '2027-01-03')).toBeNull()
-  expect(at('2027-01-01', '2027-01-01', { month: '2026-12', tier: null })?.month).toBe('2026-12')
-  expect(at('2027-01-01', '2027-01-02', { month: '2026-12', tier: 'neutral' })).toBeNull()
-  expect(at('2026-12-31', '2027-01-01', { month: '2026-12', tier: 'neutral' })).toBeNull()
+  const at = (iso: string, official: Parameters<typeof awaitingOfficial>[0] = nov) => awaitingOfficial(official, new Date(iso))
+  expect(at('2026-12-31T15:59:00-05:00')).toBeNull()
+  const pending = { month: '2026-12', ready: '1 月 2 日中午' }
+  expect(at('2026-12-31T16:00:00-05:00')).toEqual(pending)
+  expect(at('2027-01-02T12:00:00+08:00')).toEqual(pending)
+  expect(at('2027-01-03T00:00:00+08:00')).toBeNull()
+  expect(at('2027-01-01T12:00:00-05:00', { month: '2026-12', tier: null })).toEqual(pending)
+  expect(at('2026-12-31T23:45:00-05:00', { month: '2026-12', tier: 'neutral' })).toBeNull()
 })
