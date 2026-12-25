@@ -19,6 +19,9 @@ describe('博主观点整理', () => {
   it('列表页列出每位博主并链接到各自的详情页，带「不是本站方法」的说明', () => {
     render(<MemoryRouter><BloggerViews /></MemoryRouter>)
     expect(screen.getByRole('note').textContent).toContain('不是本站的方法')
+    expect(screen.getByText(/本站没有核实他们的身份和成绩/)).toBeTruthy()
+    expect(screen.getByText(/《操盘手》系列。它讲怎么看股价和成交量/)).toBeTruthy()
+    expect(screen.queryByText(/持牌投顾账号|现在每天一条/)).toBeNull()
     for (const view of BLOGGER_VIEWS) {
       expect(screen.getByRole('link', { name: new RegExp(view.name.replace(/[()（）]/g, '.')) }).getAttribute('href')).toBe(`/invest/blogger-views/${view.slug}`)
     }

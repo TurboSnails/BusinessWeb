@@ -105,7 +105,6 @@ describe('操作指南', () => {
     expect(screen.getByText(/双低不是买入时机，是挑选标准/)).toBeTruthy()
     expect(screen.getByText('2018–2026 逐年回测：明显领先 6 年、落后 2 年、接近 1 年')).toBeTruthy()
     expect(screen.getByText(/的名单里，.+收盘 .+ ≈ /)).toBeTruthy()
-    // 月中有转债发公告时，「不用换仓」后面要补一句先看提醒
     expect(screen.getByRole('link', { name: '看公告提醒' }).getAttribute('href')).toBe('#cg-urgent')
   })
 
@@ -181,6 +180,38 @@ describe('操作指南', () => {
     expect(await screen.findByText(/这个月不用换仓/)).toBeTruthy()
     expect(screen.queryByText('小资金照着做，能拿到多少')).toBeNull()
     expect(screen.getByText('这套方法靠谱吗')).toBeTruthy()
+  })
+
+  it.each([
+    ['2026-12-23T06:59:00Z', '最后卖出日是 12 月 23 日。', '请向券商核对能否转股。'],
+    ['2026-12-23T07:00:00Z', '卖出期限已过。', '请向券商核对能否转股。'],
+    ['2026-12-28T07:00:00Z', '卖出和转股期限都已过。', '请向券商核对后续安排。'],
+  ])('按北京时间先提醒持有人（%s）', async (at, deadline, next) => {
+    vi.setSystemTime(new Date(at))
+    mockData()
+    open()
+    const card = await screen.findByTestId('cg-plain')
+    await waitFor(() => expect(card.querySelector('h3')?.textContent).toBe('若你持有广核转债，' + deadline))
+    expect(card.textContent).toContain('最后转股日是 12 月 28 日。' + next)
+    expect(card.textContent!.indexOf(next)).toBeLessThan(card.textContent!.indexOf('这个月不用换仓'))
+  })
+
+  it('没有公告时先给月度安排', async () => {
+    const clear = { ...ALERTS, bonds: Object.fromEntries(Object.entries(ALERTS.bonds).map(([code, bond]) => [code, { ...bond, status: 'clear' as const }])) }
+    mockData({ alerts: () => JSON_RESPONSE(alertsEnvelope(clear)) })
+    open()
+    const card = await screen.findByTestId('cg-plain')
+    expect(within(card).getByRole('heading', { name: '现在不用换仓' })).toBeTruthy()
+    expect(card.textContent).toContain('这个月不用换仓')
+    expect(within(card).queryByRole('link', { name: '看公告提醒' })).toBeNull()
+  })
+
+  it('过了指南期限，仍分开列出同一期两种方案的截止日', async () => {
+    vi.setSystemTime(new Date('2027-01-05T02:00:00Z'))
+    mockData()
+    open()
+    await screen.findByTestId('cg-plain')
+    expect(screen.getByText(/本页指南的换仓期限是/).textContent).toBe('对照 12 月 31 日的名单。本页指南的换仓期限是 1 月 4 日 15:00。境内方案可以分几天换。最晚到 1 月 6 日收盘。')
   })
 
   it('广核红条列出确切日期、最后转股日期、原公告与赎回价；长海到期兑付排在后面、不告急', async () => {
@@ -281,7 +312,7 @@ describe('操作指南', () => {
     mockData()
     open()
     const card = await screen.findByTestId('cg-plain')
-    expect(within(card).getByRole('heading', { name: '不用换仓，但有公告要看' })).toBeTruthy()
+    expect(within(card).getByRole('heading', { name: '若你持有广核转债，最后卖出日是 12 月 23 日。' })).toBeTruthy()
     await waitFor(() => expect(card.textContent).toContain('公告提醒2 只发了公告'))
     await waitFor(() => expect(card.textContent).toContain('转债贵不贵很贵'))
     const folds = [...document.querySelectorAll<HTMLDetailsElement>('details.pf-fold')]

@@ -2,6 +2,7 @@ import React from 'react'
 import { PageTitle } from '../components/ui/PageTabs'
 import { Link } from 'react-router-dom'
 import { ArrowRight, Download, FileText } from 'lucide-react'
+import { READING_PATHS } from './bookReadingPaths'
 import { Page } from '../components/ui'
 
 // PDF 与书稿同源：book-慢即是快/正念投资.pdf（build_pdf.py 生成），发布时复制到 public/first-book/。
@@ -16,7 +17,7 @@ const BOOKS = [
   {
     id: 'slow-is-fast',
     title: '正念投资：普通人用规则代替盯盘的投资方法',
-    description: '从家庭资金安排到公司研究，学会配置、估值与复盘。在价格起伏中保留判断，让钱服务生活。',
+    description: `这本书先教你安排家里的钱。第一次读，进去选「${READING_PATHS[0].title}」。今天不用买卖。`,
     path: '/first-book/slow-is-fast',
     pdf: BOOK_PDF,
   },
@@ -36,7 +37,7 @@ export default function MyBooks({ showPdf = PDF_ENTRY_ENABLED }: { showPdf?: boo
               <h2 className="book-card__title">{book.title}</h2>
               <p className="book-card__desc">{book.description}</p>
               <span className="book-card__cta">
-                查看本书 <ArrowRight size={16} />
+                选一条阅读路线 <ArrowRight size={16} />
               </span>
             </Link>
 

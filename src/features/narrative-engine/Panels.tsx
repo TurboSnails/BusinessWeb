@@ -5,7 +5,7 @@ import PlainFold from '../../components/PlainFold'
 import { Segmented, TableWrap, type TabItem } from '../../components/ui'
 import { EquityChart, IntensityLine, ScoreBar, Sparkline } from './Charts'
 import {
-  HORIZON_TERM, SCORE_LABEL, STATE_LABEL, STATE_ORDER, WORRY_TREND, kindLabel, oosHit, outcomeText, pct, prob, tone,
+  HORIZON_TERM, SCORE_LABEL, SCORE_MAX, STATE_LABEL, STATE_ORDER, WORRY_TREND, kindLabel, oosHit, outcomeText, pct, prob, tone,
   type Forecast, type GapKind, type NarrativeData, type StatRow, type Theme, type ThemeState,
 } from './model'
 
@@ -46,10 +46,10 @@ export function OverviewCard({ data }: { data: NarrativeData }): JSX.Element {
   const week = data.benchWeek
   return (
     <PlainCard testId="ne-card" title={`现在 ${count('expanding') + count('overheated')} 个题材在涨势里，过热的 ${count('overheated')} 个`}
-      action="不用做任何事。这只是研究线索，不是买卖信号。"
+      action="这里看哪些话题正在升温。也看市场在担心什么。今天不用据此买卖。"
       rows={[
         { id: 'top', label: '排在前面的', word: namesOf(leadersOf(data)) || '暂时没有', tone: 'mid' },
-        { id: 'worry', label: '市场最担心的', word: worry?.intensity != null ? `${worry.label}（${worry.intensity} 分，满分 100）` : '数据不足', tone: 'mid' },
+        { id: 'worry', label: '市场最担心的', word: worry?.intensity != null ? `${worry.label.replace('与全球流动性', '和全球资金是否紧张')}。本站给这项担忧打了 ${worry.intensity} 分，满分 ${SCORE_MAX}。分数越高，表示担忧越强。` : '数据不足', tone: 'mid' },
         { id: 'week', label: '这周大盘', word: Number.isFinite(week) ? `${week >= 0 ? '涨' : '跌'} ${Math.abs(week * 100).toFixed(1)}%${data.weekComplete ? '' : '（这周还没走完）'}` : '数据不足', tone: 'mid' },
         { id: 'lead', label: '能不能提早发现新题材', word: data.backtest.lead.lift < 1.1 ? '不能，和瞎猜差不多' : `是瞎猜的 ${data.backtest.lead.lift} 倍`, tone: 'mid' },
       ]} />

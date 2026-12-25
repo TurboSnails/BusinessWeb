@@ -1,4 +1,5 @@
 // 市场叙事引擎（/invest/narrative）的数据形状与文案。数据：public/data/narrative-engine.json（scripts/narrative-engine.mjs）
+export const SCORE_MAX = 100
 export type ThemeState = 'emerging' | 'validating' | 'expanding' | 'overheated' | 'declining' | 'ended' | 'dormant'
 export type GapKind = 'underGrowth' | 'overRisk' | 'overGrowth' | 'underRisk'
 export type WorryStatus = 'rising' | 'easing' | 'realized' | 'falsified' | 'steady'

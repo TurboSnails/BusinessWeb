@@ -551,7 +551,7 @@ function SectorRotationView({ tabs }: { tabs: React.ReactNode }): JSX.Element {
         const latest = Object.keys(sectorDataByDate).filter(d => sectorDataByDate[d]?.length > 0).sort().at(-1)
         if (!latest) return null
         const all = (plateRawDataByDate[latest] ?? []).filter(p => !NOT_A_THEME.test(String(p.secu_name || p.name || ''))).map(plateChangePercent)
-        return <RotationPlain date={latest} today={shanghaiDate()} sectors={sectorDataByDate[latest]} changes={all} />
+        return <RotationPlain date={latest} filterType={filterType} sectors={sectorDataByDate[latest]} changes={all} />
       })()}
       <details className="sector-note sector-gap">
         <summary>为什么别追、这张表怎么读</summary>

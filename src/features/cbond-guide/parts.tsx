@@ -2,8 +2,9 @@ import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import PlainFold from '../../components/PlainFold'
 import { TableWrap } from '../../components/ui'
+import { monthDay } from '../../utils/monthDay'
 import { FEES } from './allocation'
-import { beijingDate, beijingTime, covered, urgentName, type guideState } from './model'
+import { beijingDate, beijingTime, covered, GUIDE_CLOSE, urgentName, type guideState } from './model'
 import type { Backtest, Bond, BondAlert, Forward } from './types'
 
 const weekdays = '日一二三四五六'
@@ -16,10 +17,25 @@ export function timeLabel(instant: Date) {
   return `${dateLabel(beijingDate(instant))} ${beijing.slice(11, 16)}`
 }
 
-export function TodayAction({ state, hasNotice = false }: { state: ReturnType<typeof guideState>; hasNotice?: boolean }) {
+export function noticeSummary(alert: BondAlert, now: Date) {
+  const { lastTradeDate: trade, lastConvertDate: convert } = alert
+  const holder = `若你持有${alert.name}，`
+  if (alert.dateSource === 'rule' || !trade || !covered(trade)) {
+    return { title: holder + '先核对公告。', detail: '请向券商核对办理期限。' }
+  }
+  const tradePassed = now.getTime() >= beijingTime(trade, GUIDE_CLOSE)
+  const title = holder + (tradePassed ? '卖出期限已过。' : `最后卖出日是 ${monthDay(trade)}。`)
+  if (!convert || !covered(convert)) return { title, detail: '请向券商核对后续安排。' }
+  const convertPassed = now.getTime() >= beijingTime(convert, GUIDE_CLOSE)
+  return {
+    title: tradePassed && convertPassed ? holder + '卖出和转股期限都已过。' : title,
+    detail: <>最后转股日是 <span className="nowrap-unit">{monthDay(convert)}</span>。{convertPassed ? '请向券商核对后续安排。' : '请向券商核对能否转股。'}</>,
+  }
+}
+
+export function TodayAction({ state }: { state: ReturnType<typeof guideState> }) {
   const { key, schedule } = state
-  const notice = hasNotice && <> 有转债发了公告，先<a href="#cg-urgent">看公告提醒</a>。</>
-  if (!schedule) return <span>交易日历待确认。先保留现有仓位，等交易日确认后再核对下期安排。{notice}</span>
+  if (!schedule) return <span>交易日历待确认。先保留现有仓位，等交易日确认后再核对下期安排。</span>
   const r = dateLabel(schedule.rankDate)
   const e = dateLabel(schedule.execDate)
   const messages = {
@@ -33,7 +49,7 @@ export function TodayAction({ state, hasNotice = false }: { state: ReturnType<ty
     'holding': `这个月不用换仓。下次 ${r} 收盘后出名单，${e} 15:00 前换仓。`,
     'unconfirmed': '交易日历待确认。',
   }
-  return <span data-state={key}>{messages[key]}{notice}</span>
+  return <span data-state={key}>{messages[key]}</span>
 }
 
 export function RiskAlert({ code, alert, now }: { code: string; alert: BondAlert; now: Date }) {

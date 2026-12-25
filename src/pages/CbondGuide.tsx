@@ -1,10 +1,11 @@
+import { monthDay } from '../utils/monthDay'
 import PlainCard from '../components/PlainCard'
 import PlainFold from '../components/PlainFold'
 import { Page } from '../components/ui'
 import { calendarEvents, downloadCalendar } from '../features/cbond-guide/ics'
-import { alertCoverage, beijingDate, bondWindowText, guideState, modelHoldings, rankingBonds, urgentAlerts } from '../features/cbond-guide/model'
+import { alertCoverage, beijingDate, nextDomesticWindow, GUIDE_CLOSE, guideState, modelHoldings, rankingBonds, urgentAlerts } from '../features/cbond-guide/model'
 import { Closing, Faq, Intro, MonthProgress, Principle, Rules, YearlyChart } from '../features/cbond-guide/explain'
-import { BeginnerNotes, dateLabel, ResearchNotes, RiskAlert, timeLabel, TodayAction } from '../features/cbond-guide/parts'
+import { BeginnerNotes, dateLabel, noticeSummary, ResearchNotes, RiskAlert, timeLabel, TodayAction } from '../features/cbond-guide/parts'
 import { MarketPosition, valuation } from '../features/cbond-guide/market'
 import { PositionPlanner, usePlannerSettings } from '../features/cbond-guide/planner'
 import { resultText, useGuideData } from '../features/cbond-guide/useGuideData'
@@ -34,6 +35,8 @@ export default function CbondGuide(): JSX.Element {
   const relevant = [...holdings.bonds, ...pending]
   const coverage = alertCoverage(risks, relevant, now)
   const urgent = urgentAlerts(risks, relevant)
+  const notice = urgent.length ? noticeSummary(urgent[0][1], now) : null
+  const domestic = nextDomesticWindow(now)
   const calendar = calendarEvents(now)
   const inWindow = state.key === 'list-ready' || state.key === 'rebalance-today'
   const latestRankDate = data?.rankings.reduce((latest, ranking) => ranking.rankDate > latest ? ranking.rankDate : latest, '')
@@ -58,18 +61,18 @@ export default function CbondGuide(): JSX.Element {
           <button type="button" onClick={refresh}>刷新</button>
         </div>
         <div aria-live="polite" className={loading ? 'hold-screen' : undefined}>
-          {forward.kind === 'ready' ? <PlainCard testId="cg-plain"
-            title={!state.schedule ? STATE_TITLE.unconfirmed
-              : state.key === 'holding' && urgent.length > 0 ? '不用换仓，但有公告要看' : STATE_TITLE[state.key]}
+          {forward.kind === 'ready' && alerts.kind === 'loading' ? <p className="cg-decision">正在核对公告。</p>
+            : forward.kind === 'ready' ? <PlainCard testId="cg-plain"
+            title={notice?.title ?? STATE_TITLE[state.key]}
             tone={inWindow ? 'bad' : state.key === 'holding' && urgent.length === 0 ? 'good' : 'mid'}
-            action={<TodayAction state={state} hasNotice={urgent.length > 0} />}
+            action={<>{notice && <>{notice.detail}<a href="#cg-urgent">看公告提醒</a>。 </>}<TodayAction state={state} /></>}
             rows={[
               { id: 'exec', label: '换仓日', word: execDate ? `${Number(execDate.slice(5, 7))}月${Number(execDate.slice(8, 10))}日` : '待确认', tone: 'mid' },
               { id: 'alert', label: '公告提醒', word: alertWord, tone: urgent.length > 0 ? 'bad' : 'mid' },
               { id: 'market', label: '转债贵不贵', word: marketWord, tone: 'mid' },
             ]} />
             : <p className="cg-decision">名单{resultText(forward)}，先别操作，等名单核实后再看。</p>}
-          <p>{bondWindowText(now)}</p>
+          <p>{domestic ? <>对照 <span className="nowrap-unit">{monthDay(domestic.rankDate)}</span>的名单。本页指南的换仓期限是 <span className="nowrap-unit">{monthDay(domestic.start)} {GUIDE_CLOSE}</span>。境内方案可以分几天换。最晚到 <span className="nowrap-unit">{monthDay(domestic.end)}</span>收盘。</> : '换仓日期待确认。'}</p>
           <MonthProgress state={state} ready={forward.kind === 'ready'} today={beijingDate(now)} />
           <p className="cg-meta">
             北京时间。上次检查 {timeLabel(checked)}。

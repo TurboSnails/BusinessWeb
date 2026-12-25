@@ -130,7 +130,7 @@ export default function TradingPhilosophy(): JSX.Element {
     { id: 'risk', title: '五、风险控制', icon: <Shield size={18} /> },
     { id: 'path', title: '六、复盘与迭代', icon: <BarChart2 size={18} /> },
     { id: 'understanding', title: '七、我的深度理解', icon: <Lightbulb size={18} /> },
-    { id: 'action', title: '八、立即行动清单', icon: <CheckCircle2 size={18} /> }
+    { id: 'action', title: '当年的练习清单（已停用）', icon: <CheckCircle2 size={18} /> }
   ]
 
   return (
@@ -198,7 +198,7 @@ export default function TradingPhilosophy(): JSX.Element {
       </PlainFold>
 
       {/* 八、立即行动清单 */}
-      <PlainFold id="tp-action" title='八、立即行动清单' plain="当时列的任务，现在都不用做">
+      <PlainFold id="tp-action" title='当年的练习清单（已停用）' plain="当时列的任务，现在都不用做">
         <ChapterAction checkedItems={checkedItems} setCheckedItems={setCheckedItems} />
       </PlainFold>
 

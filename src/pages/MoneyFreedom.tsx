@@ -5,6 +5,7 @@ import { PageTitle } from '../components/ui/PageTabs'
 import { calcFreedom, calcProgress, fourPercentRule, TEMPLATES, wan, type FreedomInput } from '../features/money-freedom/model'
 import { buildRisk } from '../features/invest-desk/riskModel'
 import { localDay } from '../utils/date'
+import '../styles/plain-card.css'
 import '../styles/money-freedom.css'
 
 type Raw = Record<'monthly' | 'years' | 'childCost' | 'children' | 'health' | 'major' | 'age' | 'savings' | 'income' | 'rate', string>
@@ -36,15 +37,26 @@ export default function MoneyFreedom(): JSX.Element {
   }
   const result = useMemo(() => calcFreedom(input), [raw.monthly, raw.years, raw.childCost, raw.children, raw.health, raw.major]) // eslint-disable-line react-hooks/exhaustive-deps
   const rule = fourPercentRule(input.monthly)
-  const hasProgress = raw.age.trim() !== '' && raw.income.trim() !== ''
   const progress = useMemo(
     () => calcProgress(result.total, input.monthly, { age: num(raw.age), savings: num(raw.savings), income: num(raw.income), rate: num(raw.rate) }),
     [result.total, raw.monthly, raw.age, raw.savings, raw.income, raw.rate], // eslint-disable-line react-hooks/exhaustive-deps
   )
 
+  const filled = (key: keyof Raw) => raw[key] !== '' && Number(raw[key]) >= 0
+  const hasMonthlyBudget = filled('monthly') && filled('income')
+  const hasProgress = hasMonthlyBudget && filled('age') && filled('savings')
+  const dailyEntered = filled('monthly') && filled('years')
+  const childrenEntered = filled('children') && (input.children === 0 || filled('childCost'))
+  const parts = [
+    { name: '日常生活', value: result.daily, entered: dailyEntered },
+    { name: '养孩子', value: result.children, entered: childrenEntered },
+    { name: '健康', value: result.health, entered: filled('health') },
+    { name: '重大投入', value: result.major, entered: filled('major') },
+  ]
+  const hasTarget = parts.some(part => part.entered)
   const summary = () => {
     const lines = [`我的自由数字：约 ${wan(result.total)}元`,
-      `日常生活 ${wan(result.daily)} · 养孩子 ${wan(result.children)} · 健康 ${wan(result.health)} · 重大投入 ${wan(result.major)}`]
+      parts.map(p => `${p.name} ${p.entered ? wan(p.value) : '待填写'}`).join(' · ')]
     if (hasProgress && progress.freedomAge !== null) lines.push(`按当前储蓄节奏，约 ${progress.freedomAge.toFixed(1)} 岁自由`)
     return lines.join('\n')
   }
@@ -66,17 +78,15 @@ export default function MoneyFreedom(): JSX.Element {
   const dailyFormula = `${months.toLocaleString('zh-CN')} 个月`
   const ruleDiff = rule - result.daily
 
-  const parts: Array<[string, number]> = [['日常生活', result.daily], ['养孩子', result.children], ['健康', result.health], ['重大投入', result.major]]
-
   return <Page className="mf-page">
     <PageTitle>财富自由计算器</PageTitle>
     <div className="page-toolbar">
-      <span className="page-toolbar__note">多少钱可以财富自由？把这辈子还要花的钱加起来：每月开销 × 还要花钱的月数，再加养孩子、健康和重大投入。只在你的设备上算，不会上传。</span>
+      <span className="page-toolbar__note">先填家庭开销，估算未来要准备多少钱。今天只做预算。只在你的设备上算。</span>
     </div>
 
     <section className="mf-card">
       <div className="mf-heading"><div className="mf-badge"><Calculator size={18} /></div>
-        <div><h2>你的自由数字</h2><p>选一个模板起步，再按自己的情况改。注意每月开销填「元」，其他几项填「万元」。模板只是粗略示例，不是城市平均值。</p></div></div>
+        <div><h2>你的自由数字</h2><p>可以先选示例，再按自家情况改。月开销填元。养育、健康和重大支出填万元。年数和孩子人数直接填数字。示例并非城市平均值。</p></div></div>
       <div className="mf-templates" role="group" aria-label="模板">
         {TEMPLATES.map(t => <button key={t.id} type="button" className="tool-btn" onClick={() => { setRaw(cur => ({ ...cur, ...fromTemplate(t.value) })); setNotice('') }}>{t.label}</button>)}
       </div>
@@ -87,13 +97,14 @@ export default function MoneyFreedom(): JSX.Element {
       </div>
       <div className="mf-total" aria-live="polite">
         <small>这辈子大约要准备（日常生活按 {dailyFormula}算）</small>
-        <strong>{result.total > 0 ? `${wan(result.total)}元` : '—'}</strong>
-        <ul>{parts.map(([name, v]) => <li key={name}><span>{name}</span><b>{wan(v)}</b></li>)}</ul>
+        {hasTarget ? <strong><span className="nowrap-unit">{wan(result.total)}元</span></strong>
+          : <p>先填每月开销，或选一个示例开始估算。</p>}
+        <ul>{parts.map(({ name, value, entered }) => <li key={name}><span>{name}</span><b className="nowrap-unit">{entered ? wan(value) : '待填写'}</b></li>)}</ul>
       </div>
     </section>
 
     <section className="mf-card">
-      <div className="mf-heading"><div><h2>离自由还有多远</h2><p>每月能存下 = 月收入 − 月开销；收益率按复利逐月计算，不含通胀。</p></div></div>
+      <div className="mf-heading"><div><h2>离自由还有多远</h2><p>用月收入减去你填的日常开销。存款和投资赚的钱，下个月也算进本金。这里没算物价上涨。</p></div></div>
       <div className="mf-form">
         <label>当前年龄（岁）<input type="number" min="0" value={raw.age} onChange={e => set('age', e.target.value)} placeholder="—" /></label>
         <label>现有储蓄与投资（万元）<input type="number" min="0" value={raw.savings} onChange={e => set('savings', e.target.value)} placeholder="—" />
@@ -102,22 +113,23 @@ export default function MoneyFreedom(): JSX.Element {
         <label>预期年化收益（%）<input type="number" min="0" step="0.5" value={raw.rate} onChange={e => set('rate', e.target.value)} />
           <small>存款类 1–2%，保守投资约 3%，0 表示只存不投</small></label>
       </div>
-      <div className="mf-progress">
+      {result.total > 0 && filled('savings') && <div className="mf-progress">
         <progress max={1} value={progress.ratio} aria-label="目标完成度" />
         <span>已有 {(progress.ratio * 100).toFixed(1)}%</span>
-      </div>
+      </div>}
       <div className="mf-result">
-        <div><small>每月能存下</small><strong className={progress.monthlySaving >= 0 ? 'mf-pos' : 'mf-neg'}>{hasProgress ? `¥${progress.monthlySaving.toLocaleString('zh-CN')}` : '—'}</strong></div>
+        <div><small>扣除所填日常开销后剩余</small><strong className={progress.monthlySaving >= 0 ? 'mf-pos' : 'mf-neg'}>{hasMonthlyBudget ? `¥${progress.monthlySaving.toLocaleString('zh-CN')}` : '—'}</strong></div>
         <div><small>还需要</small><strong>{hasProgress && progress.yearsNeeded !== null ? `${progress.yearsNeeded.toFixed(1)} 年` : '—'}</strong></div>
         <div><small>大约几岁自由</small><strong>{hasProgress && progress.freedomAge !== null && result.total > 0 ? `${progress.freedomAge.toFixed(1)} 岁` : '—'}</strong></div>
       </div>
+      <p className="mf-note">这里还没扣每月房租或房贷。有这笔支出，估出的年数可能偏短。</p>
       {hasProgress && result.total > 0 && progress.yearsNeeded === null && <p className="mf-warn" role="alert">按当前收入与开销存不下钱（或收益不足以覆盖差额），无法达成目标。</p>}
     </section>
 
     <section className="mf-card">
       <h2>另一种算法：4% 法则</h2>
       <p className="mf-note">年开销 × 25，也就是 300 个月的开销。假设每年取出本金的 4% 可以永续，前提是投资长期跑赢 4% 加通胀。它只管日常开销，所以下面只和上面的「日常生活」一项（{dailyFormula}）比。</p>
-      <p className="mf-rule">按你的月开销：<strong>{input.monthly > 0 ? `${wan(rule)}元` : '—'}</strong>{input.monthly > 0 && result.daily > 0 && (Math.abs(ruleDiff) < 0.05 ? `（和上面按 ${dailyFormula}算的一样）` : `（比上面按 ${dailyFormula}算的${ruleDiff > 0 ? '多' : '少'} ${wan(Math.abs(ruleDiff))}）`)}</p>
+      <p className="mf-rule">按你的月开销：<strong className="nowrap-unit">{filled('monthly') ? `${wan(rule)}元` : '—'}</strong>{input.monthly > 0 && result.daily > 0 && (Math.abs(ruleDiff) < 0.05 ? `（和上面按 ${dailyFormula}算的一样）` : `（比上面按 ${dailyFormula}算的${ruleDiff > 0 ? '多' : '少'} ${wan(Math.abs(ruleDiff))}）`)}</p>
     </section>
 
     <div className="mf-actions">

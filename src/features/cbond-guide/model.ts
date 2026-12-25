@@ -3,6 +3,7 @@ import { monthDay } from '../../utils/monthDay'
 import { addDays, holidayCoverageThrough, isTradingDay, latestReadySession, tradingDaysBetween } from '../../../scripts/lib/trading-calendar.mjs'
 import type { Alerts, Bond, BondAlert, Forward, Ranking } from './types'
 
+export const GUIDE_CLOSE = '15:00'
 const FIRST_RANK = '2026-11-30'
 
 export function beijingDate(now: Date): string {
@@ -56,7 +57,7 @@ export function guideState(data: Forward | null, now: Date): GuideState {
     const { rankDate, execDate } = active
     const pending = timelyRanking(data, rankDate, execDate, now)
     const missed = data?.missedRankings.includes(rankDate)
-    const past = now.getTime() >= beijingTime(execDate, '15:00')
+    const past = now.getTime() >= beijingTime(execDate, GUIDE_CLOSE)
     let key: State | null = null
     if (missed) key = 'missed'
     else if (now.getTime() < beijingTime(rankDate, '15:00')) key = 'before-close'
@@ -140,7 +141,7 @@ function domesticWindow(month: string) {
   return covered(end) ? { start, end, rankDate: schedule.rankDate } : null
 }
 
-function nextDomesticWindow(now: Date) {
+export function nextDomesticWindow(now: Date) {
   const today = beijingDate(now)
   const prior = domesticWindow(addDays(today.slice(0, 7) + '-01', -1).slice(0, 7))
   const window = prior && now.getTime() < beijingTime(prior.end, '15:00') ? prior : domesticWindow(today.slice(0, 7))

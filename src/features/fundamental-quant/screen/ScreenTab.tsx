@@ -436,7 +436,8 @@ export function ScreenTab({ data }: { data: ScreenFile }): JSX.Element {
             />
           </span>
         </label>
-        <p role="status">共 {filtered.length} 只{filters.list === 'top20' ? '（前 20%）' : ''}，先列 {Math.min(limit, filtered.length)} 只</p>
+        <p role="status">共 <span className="nowrap-unit">{filtered.length} 只</span>{filters.list === 'top20' ? '（前 20%）' : ''}，先列 <span className="nowrap-unit">{Math.min(limit, filtered.length)} 只</span></p>
+        <p className="fq-note">按所选规则，分数越高，排名越靠前。满分也不保证赚钱。名单只用来挑公司做研究。</p>
       </div>
 
       {filtered.length === 0 ? (
@@ -451,7 +452,7 @@ export function ScreenTab({ data }: { data: ScreenFile }): JSX.Element {
                     <SortTh label="名称" sortKey="name" filters={filters} onSort={onSort} />
                     <SortTh label="行业" sortKey="industry" filters={filters} onSort={onSort} />
                     <SortTh label="总市值（亿）" sortKey="mcap" filters={filters} onSort={onSort} />
-                    <SortTh label="预设分" sortKey="score" filters={filters} onSort={onSort} />
+                    <SortTh label="排名分" sortKey="score" filters={filters} onSort={onSort} />
                     {factorMeta.map(col => (
                       <SortTh key={col.key} label={col.meta?.short ?? col.fallbackShort} sortKey={col.sort} filters={filters} onSort={onSort} />
                     ))}

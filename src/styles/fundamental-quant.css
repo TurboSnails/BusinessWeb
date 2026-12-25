@@ -193,6 +193,7 @@
 .fq-screen-foot li { padding: 4px 0; }
 
 @media (max-width: 640px) {
+  .fq-score small { display: block; margin-left: 0; }
   .fq-page h2 { font-size: 1.25rem; }
   .fq-methods, .fq-lynch, .fq-exposure__grid { grid-template-columns: 1fr; }
   .fq-book > summary, .fq-strategy > summary { padding: 16px; }

@@ -8,6 +8,7 @@ import { usePageSeo } from '../components/RouteSeo'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, Circle, Headphones, PenLine, Search, X, Minus, Plus } from 'lucide-react'
 import { Page, PageTitle } from '../components/ui'
+import { READING_PATHS } from './bookReadingPaths'
 import '../styles/book.css'
 
 /** 章节清单：与 public/first-book/ 下的 md 文件一一对应 */
@@ -399,24 +400,6 @@ function readPreference(key: string): string | null {
 function savePreference(key: string, value: string): void {
   try { window.localStorage.setItem(key, value) } catch { /* 阅读不依赖存储可用 */ }
 }
-
-const READING_PATHS = [
-  {
-    id: 'simple', title: '省心起步', description: '先安排家庭的钱，再选择配置与产品。主动投资额度可以为零。',
-    outcome: '留下资金表、产品核查和初步投资规则。',
-    files: ['导读-把注意力还给生活.md', '第7章-配置优先.md', '专题-家庭财务底座.md', '专题-资产基础.md', '第18章-我的投资选择.md', '第8章-动态平衡.md', '第9章-参考方案.md', '第10章-标普500与纳指100落地.md', '专题-正念决策.md', '第37章-犯错与复盘.md'],
-  },
-  {
-    id: 'research', title: '研究一家公司', description: '已有资金与风险边界后，把生意、财报、价格和决策连起来。',
-    outcome: '完成一份可核查、可证伪的研究记录。结论可以是不买。',
-    files: ['第19章-总纲.md', '第23章-能力圈与护城河.md', '第26章-公司.md', '第27章-财报.md', '第28章-估值.md', '专题-一家公司从研究到决定.md', '第36章-仓位与纪律.md', '第37章-犯错与复盘.md'],
-  },
-  {
-    id: 'life', title: '遇到波动时', description: '已经开始投资，却在追涨、亏损或家庭用款面前难以决定。',
-    outcome: '辨认感受与事实，重新检查风险和生活需要。',
-    files: ['专题-正念决策.md', '第34章-怎么拿住.md', '第35章-什么时候卖.md', '附录H-家庭投资全过程.md', '专题-提款与生活.md', '第39章-给投资设边界.md', '第40章-回到生活.md'],
-  },
-]
 
 function BookReviews(): JSX.Element {
   const location = useLocation()

@@ -60,6 +60,8 @@ describe('TradingPhilosophy 章节目录', () => {
     expect(card.textContent).toContain('这套方法已舍弃，别照着做')
     expect(card.textContent).toContain('要天天盯盘')
     const folds = document.querySelectorAll<HTMLDetailsElement>('details.pf-fold')
+    expect(screen.getByRole('button', { name: /当年的练习清单（已停用）/ })).toBeTruthy()
+    expect(document.querySelector('#tp-action summary')?.textContent).toContain('当年的练习清单（已停用）')
     expect(folds).toHaveLength(10)
     for (const fold of folds) expect(fold.open).toBe(false)
     const nav = screen.getByRole('navigation', { name: '章节' })

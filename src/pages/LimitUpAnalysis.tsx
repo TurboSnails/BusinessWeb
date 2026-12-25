@@ -128,7 +128,7 @@ export default function LimitUpAnalysis(): JSX.Element {
         </button>
       </div>
 
-      {tiers.length > 0 && <PlainCard testId="limitup-plain" {...limitUpPlain(tiers, filteredConcepts, result?.dataDate ?? null)} action="不用跟着买卖。这是短线情绪，只当参考。" />}
+      {tiers.length > 0 && <PlainCard testId="limitup-plain" {...limitUpPlain(tiers, filteredConcepts, result?.dataDate ?? null)} action="这里只回看当天行情。今天不用跟着买。" />}
 
       <div role="status" className="ui-callout ui-callout--muted limitup-status">
         <div className="ui-callout__body">

@@ -28,9 +28,14 @@ export function topPlain(masters: readonly TopMaster[], takes: MasterTake[]): { 
   const bias = judged.map(masterLeanBias)
   const caution = bias.filter(b => b === 'caution').length
   const support = bias.filter(b => b === 'support').length
-  const title = bias.every(b => b === 'unknown') ? '大师们看的数据今天缺着，先不下结论'
-    : !caution && !support ? `${judged.length} 位能对数据的大师，没有一位明显偏向哪边`
-      : `${judged.length} 位能对数据的大师：${caution} 位偏小心，${support} 位偏放心`
+  const neutral = bias.filter(b => b === 'mixed').length
+  const missing = bias.filter(b => b === 'unknown').length
+  const title = [
+    `${bias.length - missing} 套方法可以对照。`,
+    bias.length > missing ? `${caution} 套提醒小心，${support} 套偏乐观。` : '',
+    bias.length > missing ? `${neutral} 套没有明显倾向。` : '',
+    missing ? `${missing} 套缺数据。` : '',
+  ].join('')
   return {
     title,
     tone: caution > support ? 'bad' : support > caution ? 'good' : 'mid',

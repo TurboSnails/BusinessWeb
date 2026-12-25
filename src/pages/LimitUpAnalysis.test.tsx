@@ -137,11 +137,19 @@ describe('涨停页的大白话结论', () => {
   it('有数据：先说几只涨停、最多几天，梯队按层收起', async () => {
     await show('2026-09-30', valid)
     const card = screen.getByTestId('limitup-plain')
-    expect(card.textContent).toContain('1 只股票涨停，最多连着涨停 2 天')
-    expect(card.textContent).toContain('不用跟着买卖。这是短线情绪，只当参考。')
+    expect(card.textContent).toContain('9 月 30 日1 只股票涨到当天上限。')
+    expect(card.textContent).toContain('这里只回看当天行情。今天不用跟着买。')
     expect(card.textContent).toContain('医药（1 只）')
     expect(screen.getByText('连着涨停 2 天：贝瑞基因。')).toBeTruthy()
     expect(document.querySelectorAll('details.pf-fold[open]')).toHaveLength(0)
+  })
+
+  it('休市时卡片用数据日期，其他只报数量', async () => {
+    await show('2026-10-02', { ...valid, data: { plate_stock: [{ ...valid.data.plate_stock[0], secu_name: '其他' }] } })
+    const card = screen.getByTestId('limitup-plain')
+    expect(card.querySelector('time')?.dateTime).toBe('2026-09-30')
+    expect(card.textContent).toContain('未单列题材的股票1 只')
+    expect(card.textContent).not.toContain('涨停最多的板块')
   })
 
   it('空列表和接口失败都不出结论', async () => {

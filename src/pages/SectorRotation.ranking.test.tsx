@@ -57,9 +57,10 @@ describe('板块轮动结论卡', () => {
     stubPayload()
     await act(async () => { render(<SectorRotation />) })
     const card = await screen.findByTestId('sector-plain')
-    expect(card.textContent).toContain('今天涨得最多的是机器人；上榜板块涨的多')
+    expect(card.querySelector('time')?.textContent).toBe('9 月 30 日')
+    expect(card.textContent).toContain('在有股票涨停的概念板块里，机器人涨幅第一。')
     expect(card.textContent).toContain('1 个涨，0 个跌')
-    expect(card.textContent).toContain('别追')
+    expect(card.textContent).toContain('今天只回看行情，不用追买。')
     const note = screen.getByText('为什么别追、这张表怎么读').closest('details')!
     expect(note.open).toBe(false)
     expect(note.textContent).toContain('仓位只放主动额度（第9章）')

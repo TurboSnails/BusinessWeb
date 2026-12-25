@@ -75,6 +75,8 @@ describe('NarrativeEngine', () => {
     const card = screen.getByTestId('ne-card')
     expect(card.textContent).toContain('现在 1 个题材在涨势里，过热的 0 个')
     expect(card.textContent).toContain('不能，和瞎猜差不多')
+    expect(card.textContent).toContain('今天不用据此买卖。')
+    expect(card.textContent).toContain('恐慌与波动。本站给这项担忧打了 82 分，满分 100。分数越高，表示担忧越强。')
     expect(document.querySelector('#ne-core details')).toHaveProperty('open', false)
     expect(screen.getAllByText('固态电池').length).toBeGreaterThan(0)
   })
