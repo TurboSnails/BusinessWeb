@@ -1,10 +1,11 @@
 """Use the same issuer-date index archive wherever available. Never fetch quotes here."""
 
 import csv
+import gzip
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 
-from calendar192 import GAP, HERE, SECOND, gzip, json, pd, write
+from calendar192 import GAP, HERE, SECOND, json, pd, write
 
 # isort: split
 from match183 import match

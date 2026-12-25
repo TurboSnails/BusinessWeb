@@ -9,7 +9,7 @@ import pandas as pd
 HERE = Path(__file__).resolve().parent
 GAP = HERE.parent / "short-term-gap-audit-2026-12-25"
 SECOND = HERE.parent / "short-term-gap-components-2026-12-25"
-sys.path.insert(0, str(GAP))
+sys.path[:0] = [str(GAP), str(HERE.parent / "short-term-events-2026-12-25")]
 from scan import CUT, Market, store
 
 
