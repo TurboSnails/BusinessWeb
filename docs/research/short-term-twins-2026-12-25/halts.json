@@ -1,0 +1,143 @@
+{
+  "AN202503281648658839": {
+    "day": "2025-03-28",
+    "code": "159612",
+    "tag": "to_close",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202503281648658839",
+    "sha256": "4bf27f7220bf59b50a8cbd0e47514ec8e5b89cb223e9e00c3b75ce7705513ed5"
+  },
+  "AN202503251647269869": {
+    "day": "2025-03-25",
+    "code": "159612",
+    "tag": "to_close",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202503251647269869",
+    "sha256": "a00ad7afb2125ead81a5b35719522d7e01b2a6d4fde12b5770738f7bbdc56b63"
+  },
+  "AN202503211645453543": {
+    "day": "2025-03-21",
+    "code": "159612",
+    "tag": "to_close",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202503211645453543",
+    "sha256": "6a52ee24430f655fc60ac8e26b8ea7afa1e72df4e4ff9a9dfc31d3c8a929e784"
+  },
+  "AN202503141644363770": {
+    "day": "2025-03-14",
+    "code": "159612",
+    "tag": "to_close",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202503141644363770",
+    "sha256": "1fb604c08dfbf043bf017aa1dece5bd805b49cc27d1431aa13e0e407565bba36"
+  },
+  "AN202501231642488172": {
+    "day": "2025-01-24",
+    "code": "159612",
+    "tag": "to_close",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202501231642488172",
+    "sha256": "9972ca5273b341a5c4113ff359f8ef57a3266e45f04b0af1260925a80044deb2"
+  },
+  "AN202501091641871918": {
+    "day": "2025-01-10",
+    "code": "159612",
+    "tag": "until_notice",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202501091641871918",
+    "sha256": "9e89e0bbef1605a284b32db82774d500ebfaa863fac14280876560dc5358d014"
+  },
+  "AN202501231642463962": {
+    "day": "2025-01-23",
+    "code": "513000",
+    "tag": "morning",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202501231642463962",
+    "sha256": "7a3ce27c7e3d4209f55c6a97af17a95da336d0235fff5c05bb361d99d132f50e"
+  },
+  "AN202610081830202756": {
+    "day": "2026-10-08",
+    "code": "513520",
+    "tag": "to_close",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202610081830202756",
+    "sha256": "26211915fdbca4bad0f9f900f7989692fe1ea09e236d9d953137a1fe72a21050"
+  },
+  "AN202610081830202559": {
+    "day": "2026-10-08",
+    "code": "513520",
+    "tag": "to_close",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202610081830202559",
+    "sha256": "ac4af723389254fbce67c9a70d73d9e51472af6b33efd2cfb2d8c99124d746dc"
+  },
+  "AN202606261824788604": {
+    "day": "2026-06-27",
+    "code": "513520",
+    "tag": "morning",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202606261824788604",
+    "sha256": "745032bdbce16583cbaf39724bfcbd651cef9a4f5d1ff7967f63d5456842ec09"
+  },
+  "AN202402281623986448": {
+    "day": "2024-02-29",
+    "code": "513520",
+    "tag": "morning",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202402281623986448",
+    "sha256": "1afdc612b2faf90cd1b33641e40c18318b9c868c0f56da503a011c84fde5f95b",
+    "pdf": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2024-02-29/513520_20240229_P60I.pdf"
+  },
+  "AN202402261623589998": {
+    "day": "2024-02-27",
+    "code": "513520",
+    "tag": "morning",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202402261623589998",
+    "sha256": "b788ee5316c330f09b2ae3e32f6b6f39178493a2f8b31036067ac181788509fb"
+  },
+  "AN202401311619769857": {
+    "day": "2024-01-31",
+    "code": "513520",
+    "tag": "morning",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202401311619769857",
+    "sha256": "0b524813380414c00feeae06b90664078e231ca92906b2e73af6fcb5a7217cb8"
+  },
+  "AN202401251618073362": {
+    "day": "2024-01-25",
+    "code": "513520",
+    "tag": "morning",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202401251618073362",
+    "sha256": "d694978eb8aab7c51dc26dbb760f225c86512bf5fc018ecb623bbfb35ea21f57"
+  },
+  "AN202401241617984821": {
+    "day": "2024-01-24",
+    "code": "513520",
+    "tag": "morning",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202401241617984821",
+    "sha256": "e29b7646a0591dee88c704ae627ff31b50a0eda40df3b9c703960c33003db748"
+  },
+  "AN202401231617944441": {
+    "day": "2024-01-23",
+    "code": "513520",
+    "tag": "morning",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202401231617944441",
+    "sha256": "fa2f3b8b9b12eb6da76b32103dd3480d81f8a60a3f5bd5ffd5d3e01d6b638b81"
+  },
+  "AN202401221617890808": {
+    "day": "2024-01-22",
+    "code": "513520",
+    "tag": "morning",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202401221617890808",
+    "sha256": "de845778ec314d8cf8e9728dc8e9b7b5404477dac045564fd004757caf3537cb"
+  },
+  "AN202401191617708736": {
+    "day": "2024-01-19",
+    "code": "513520",
+    "tag": "morning",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202401191617708736",
+    "sha256": "cbc31b4c6754b3890d2cee6d83b6dca673f6d237bebbd9f175b0656ef213893d"
+  },
+  "AN202401181617669441": {
+    "day": "2024-01-18",
+    "code": "513520",
+    "tag": "morning",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202401181617669441",
+    "sha256": "a1d2dfb1571e50a78be008ecb74c1f2c004543205828184dc97f4ad475af61b1"
+  },
+  "AN202401171617575516": {
+    "day": "2024-01-17",
+    "code": "513520",
+    "tag": "morning",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202401171617575516",
+    "sha256": "e4b0cb9cb83a2c846c0b3a285b985f45b4bd80159422ed992879d3a7948b8793"
+  }
+}
