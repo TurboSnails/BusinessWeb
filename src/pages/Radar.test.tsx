@@ -55,7 +55,7 @@ describe('机会雷达页', () => {
     expect(screen.queryByRole('link', { name: '稳价' })).toBeNull()
   })
 
-  it('手机宽度（≤640px）每家公司一张卡片：列出合理价、买入参考价与距买入参考价，候选按钮与主线切换照常可用', async () => {
+  it('手机宽度（≤640px）每家公司一张卡片：列出粗算的合理价、买入参考与距买入参考，候选按钮与主线切换照常可用', async () => {
     vi.stubGlobal('matchMedia', (q: string) => ({ matches: q.includes('max-width: 640px'), media: q, addEventListener: () => {}, removeEventListener: () => {} }))
     render(<MemoryRouter><Radar /></MemoryRouter>)
     const list = await screen.findByRole('list', { name: '价值回归公司列表' })
@@ -63,7 +63,7 @@ describe('机会雷达页', () => {
     const card = within(list).getAllByRole('listitem')[0]
     expect(within(card).getByRole('heading', { level: 4 }).textContent).toContain('稳价')
     const terms = within(card).getAllByRole('term').map(t => t.textContent)
-    expect(terms).toEqual(expect.arrayContaining(['现价', '合理价', '买入参考价', '距买入参考价']))
+    expect(terms).toEqual(expect.arrayContaining(['现价', '粗算合理价', '粗算参考价', '距参考价']))
     expect(card.textContent).toContain('稳健型 · 价值回归')
     const add = within(card).getByRole('button', { name: /加入候选/ })
     fireEvent.click(add)
@@ -141,6 +141,24 @@ describe('机会雷达页：最上面的结论与手机先露几家', () => {
     render(<MemoryRouter><Radar /></MemoryRouter>)
     expect((await screen.findByRole('link', { name: '12 月 25 日新结论' })).closest('small')!.textContent).toContain('先不买，约 18 元才算便宜')
     expect(screen.getByTestId('radar-plain').textContent).toContain('其中按最新财报仔细看过、还不够便宜的1 家')
+  })
+
+  it('名单里每一家都看过、都还不便宜：标题直接说结论，列出最近的和先不碰的；换市场时家数跟着变', async () => {
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+      const q = { price: 30, priceDate: '2026-12-23', currency: 'CNY' }
+      const refs = { items: { 'cn:000001': { n: '稳价', r: '观察', w: { d: '2026-12-25', g: 24 }, q }, 'cn:000002': { n: '快增', r: '回避', w: { d: '2026-12-25', g: 10 }, q } } }
+      const body = url.includes('dcf-prefill') ? lib : url.includes('lynch.json') ? lynch : url.includes('company-refs') ? refs : null
+      return new Response(body ? JSON.stringify(body) : '', { status: body ? 200 : 404 })
+    }))
+    render(<MemoryRouter><Radar /></MemoryRouter>)
+    const card = await screen.findByTestId('radar-plain')
+    await vi.waitFor(() => expect(card.textContent).toContain('电脑挑出 2 家，按最新财报看完，没有一家够便宜'))
+    expect(card.textContent).toContain('先都不买')
+    expect(card.textContent).toContain('稳价再跌 20% 才便宜（24 元）')
+    expect(card.textContent).toContain('先不碰快增')
+    expect(document.querySelector('.radar-table .radar-mos')).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: /港股/ }))
+    expect(screen.getByTestId('radar-plain').textContent).toContain('港股里现在没有公司过检查')
   })
 
   it('读取中与读取失败时不给结论', async () => {

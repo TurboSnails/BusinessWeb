@@ -58,7 +58,7 @@
     }
   ],
   "asOf": "2026-12-24",
-  "generatedAt": "2026-12-25T00:40:25.057Z",
+  "generatedAt": "2026-12-25T01:48:01.398Z",
   "frequency": "daily",
   "expectedLagDays": 3,
   "calendar": "us",
@@ -5832,183 +5832,136 @@
       "market": "adr",
       "code": "TME",
       "name": "腾讯音乐",
-      "sector": "通信服务",
-      "currency": "USD",
       "asOf": "2026-12-24",
+      "currency": "USD",
+      "status": "conditional",
       "price": {
         "value": 10.6,
-        "date": "2026-12-24",
         "currency": "USD",
-        "source": "snap-quote"
+        "date": "2026-12-24",
+        "source": "quote"
       },
       "priceRef": {
         "key": "adr:TME",
         "closeDate": "2026-12-24"
       },
-      "status": "conditional",
       "value": {
-        "low": 8.97,
-        "base": 12.96,
-        "high": 16.95,
-        "kind": "undated",
-        "date": null,
+        "low": 6.93,
+        "base": 12.65,
+        "high": 17.12,
+        "kind": "future",
+        "date": "2027-12-31",
         "primaryMethod": "PE"
-      },
-      "comparison": {
-        "label": "相对现价差额（估值 / 现价 − 1）",
-        "priceValue": 10.6,
-        "priceDate": "2026-12-24",
-        "low": -0.15,
-        "base": 0.22,
-        "high": 0.6
       },
       "methods": [
         {
           "name": "PE",
           "applicable": true,
-          "reason": "盈利为正（TTM 0.83 USD，前瞻 0.99714476 USD），PE 适用；直接按披露前瞻 EPS × 研究情景倍数 (9×/13×/17×) 重算，无隐藏系数",
-          "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
+          "reason": "用市盈率。2022–2025 年底是 19.5、16.3、16.8、19.9 倍，那时利润一年多两三成。基准 13.6 倍，其中约 2 倍是手里现金（打七折算的）；悲观 10.5 倍，接近 2022 年 10 月最低时的 10.2 倍；乐观 16 倍。手里的环球音乐等股票没有算；算上一半，便宜价约 38 港元，还是低于现在。",
+          "formula": "每股盈利 × PE × 汇率。报表和报价均用 USD。",
           "inputs": {
-            "quoteSymbol": "TME",
-            "rawEpsForward": 0.99714476,
-            "epsTrailingTwelveMonths": 0.83,
-            "epsForward": 0.99714476,
-            "quoteCurrency": "USD",
-            "financialCurrency": "CNY",
-            "priceUsed": 10.6,
-            "multiples": [
-              9,
-              13,
-              17
+            "fiscalYear": "FY2027",
+            "currency": "USD",
+            "fx": 1,
+            "perShare": [
+              0.66,
+              0.93,
+              1.07
             ],
-            "researchBase": "TTM EPS US$0.82/ADS（供应商）；前瞻盈利较 TTM +23%（基准 = 供应商共识 epsForward，悲观 −30 个百分点、乐观 +20 个百分点，研究假设非公司指引）→ EPS US$1.01",
-            "researchMultiple": "13× PE（中概互联网类假设，单一倍数方法，未校准历史分位）",
-            "quoteAsOf": "2026-12-24",
-            "forecastPeriod": null,
-            "targetDate": null
+            "multiples": [
+              10.5,
+              13.6,
+              16
+            ]
           },
-          "values": [
-            8.97,
-            12.96,
-            16.95
-          ],
           "sourceIds": [
-            "yahoo-batch",
-            "universe-adr"
+            "filing-1",
+            "filing-2",
+            "filing-3",
+            "filing-4",
+            "filing-5"
+          ],
+          "values": [
+            6.93,
+            12.65,
+            17.12
           ]
         },
         {
           "name": "PEG",
           "applicable": false,
-          "reason": "增速为零或负，PEG 不适用",
-          "formula": "PE ÷ 增长率百分数；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": -17,
-            "yahooForwardPE": 10.630353
-          },
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
+          "sourceIds": []
         },
         {
           "name": "PB",
           "applicable": false,
-          "reason": "内容与平台网络主导，无形资产与商誉占比高，账面值约束弱；不以PB定价",
-          "formula": "普通股 BVPS × 合理 PB（银行/资产型需 ROE/股权成本/减值依据）",
-          "inputs": {
-            "bookValuePerShare": 7.4183187,
-            "yahooPriceToBook": null,
-            "currency": "USD"
-          },
-          "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "Dividend",
-          "applicable": false,
-          "reason": "非金融高股息标的，不以股息率法为主锚",
-          "formula": "每股股息（DPS）÷ 目标股息率（悲观/基准/乐观）",
-          "inputs": {
-            "quoteSymbol": "TME",
-            "dividendRate": 0.24,
-            "dividendYield": 2.32,
-            "currency": "USD"
-          },
-          "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "DCF",
-          "applicable": true,
-          "reason": "非金融企业可用现金流法；本批次未闭合显式期、再投资、终值与股权桥接，不计数值",
-          "formula": "未来现金流折现并统一债务、现金、少数权益与摊薄股数",
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
           "inputs": {},
           "values": null,
           "sourceIds": []
         }
       ],
-      "quality": "原研究质量证据：经营事实可追溯；2027盈利持续性与价格确定性尚待证据；订阅人数、ARPPU和版权变现推动现金；本期经营事实有原件可追溯，见财务核读；竞争优势观察点：订阅人数、ARPPU和版权变现推动现金",
-      "pricing": "2026-12-24 快照的前瞻每股收益为 0.99714476 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 8.97 / 12.96 / 16.95 USD，不计算年化回报。",
-      "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 市场共识 0.99714476 USD；前瞻每股股息 0.24 USD；验证节点：后续两次业绩披露：付费用户、ARPPU、在线音乐/社交收入、SBC和FCF；确切日期待公司公告；研究期限：跟踪至2027年底；订阅人数、ARPPU和版权变现推动现金，后续两次财报先验证，不能保证持续增长",
-      "risk": "竞争、版权成本、收购整合及社交业务变化；连续两次已披露业绩若同口径经常性营业利润/税前利润同比均≤0，且量价/信用质量未改善，撤回盈利加速论点；若关键口径无法桥接，维持等待证据。此为研究证伪阈值，非管理层指引；竞争、版权成本、收购整合及社交业务变化；压力测试：悲观情景价 8.97 相对现价 -15.4%，为倍数/盈利压力假设而非安全下限，需独立检验再融资与信用风险",
+      "quality": "价钱不贵了，再便宜近两成才有余地。约 8.8 美元以下值得认真算。",
+      "pricing": "最近十二个月 3.15 元人民币。基准按收入约 355 亿元、利润和现在一样，算 3.1 元。",
+      "expectations": "若期末股价与报价相同，按基准 13.6 倍 PE 反推，每股盈利需达到 0.779 USD。基准假设为 0.93，均非市场一致预期。",
+      "risk": "最大反证：付费的人开始变少，被迫打折。 喜马拉雅买贵了。 版权费涨。",
       "assumptions": [
-        "主锚采用 PE 方法，三档数值 [8.97, 12.96, 16.95] USD",
-        "因前瞻财务预测与情景倍数兑现时点未做独立现金流期限认证，标记为 undated 条件敏感性，不贴今日内在价值或低估标签",
-        "价格基准：10.6 USD（2026-12-24，snap-quote，非交易所认证收盘）",
-        "财务分母：来自 Yahoo 批量报价原始字段（TTM EPS=0.83，Forward EPS=0.99714476，BVPS=7.4183187），按供应商报价证券字段用于 USD 敏感性，非价格÷PE倒推；本轮未逐项独立核实财报币种与ADR/ADS换算，不能仅凭quote.currency认定转换已核实"
+        "2027 年每股盈利，去掉一次性的（约 31.4 亿股）；手里的现金已经算在倍数里，按 1 份 ADS = 2 股、1 美元 = 6.70 元人民币折成美元",
+        "报表和报价均用 USD。",
+        "付费的人变少，只好打折，直播接着缩。",
+        "会员收入小涨，补上直播的减少。",
+        "会员愿意多付钱，喜马拉雅开始赚钱，接着回购。"
       ],
       "missing": [
-        "核对同一证券的预测期、每股盈利口径及倍数适用日。",
-        "一手财报原件与交易所公告未在本批次逐家重读（使用冻结行情与原研究底稿）",
-        "DCF 股权自由现金流模型参数与资本开支预测未纳入本批次自动计值",
-        "报价币种USD/财报币种CNY与ADR/ADS每股字段的独立转换桥接待核；供应商比率内部一致不等于一手验证"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "snap-quote",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
-          "url": "src/data/companyMarketSnapshot.json",
+          "id": "filing-1",
+          "title": "腾讯音乐 2026 年第三季度业绩",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1117/2026111700643_c.pdf",
+          "asOf": "2026-11-17"
+        },
+        {
+          "id": "filing-2",
+          "title": "腾讯音乐 2026 年第二季度业绩",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0811/2026081100678_c.pdf",
+          "asOf": "2026-08-11"
+        },
+        {
+          "id": "filing-3",
+          "title": "腾讯音乐 2025 年全年业绩",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0317/2026031700837_c.pdf",
+          "asOf": "2026-03-17"
+        },
+        {
+          "id": "filing-4",
+          "title": "汽水音乐抢用户的报道（媒体）",
+          "url": "https://www.huxiu.com/article/4913188.html",
+          "asOf": "2026-12-14"
+        },
+        {
+          "id": "filing-5",
+          "title": "StockAnalysis 市场预测",
+          "url": "https://stockanalysis.com/quote/hkg/1698/forecast/",
+          "asOf": "2026-12-25"
+        },
+        {
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
           "asOf": "2026-12-24"
-        },
-        {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
-        },
-        {
-          "id": "universe-adr",
-          "title": "历史导出，仅供对照。本次取值见方法输入与当期研究情景",
-          "url": "public/research/comprehensive-valuation-2026-10-22/universe-adr.json",
-          "asOf": "2026-10-22"
-        },
-        {
-          "id": "adr-val",
-          "title": "ADR 估值底稿与类别模型（2026-10-20 版本）",
-          "url": "public/research/adr-valuation-2026-10-20/valuation.json",
-          "asOf": "2026-10-20"
-        },
-        {
-          "id": "lynch",
-          "title": "Lynch 增速与分类（原研究，2026-10-20 核验）",
-          "url": "public/data/lynch.json",
-          "asOf": "2026-10-20"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/build-company-valuations-international.py（Orca 国际市场批量脚本）",
-        "note": "已按快照分母和原研究倍数或股息率复算三档。未核定兑现日，未重新认证财务预测。"
-      },
-      "legacy": {
-        "rating": "观察",
-        "headline": "观察（估值初稿，未认证）：新音乐相关服务定义包含线下演出等，不直接拼旧订阅增长；non-IFRS不是GAAP盈利；估值：中概互联网类PE 法，基准 US$13.11（+24%）；赔率 0.67:1。仅为研究假设，不构成买卖建议。",
-        "note": "旧研究评级与旧价格判断，未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-25 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {

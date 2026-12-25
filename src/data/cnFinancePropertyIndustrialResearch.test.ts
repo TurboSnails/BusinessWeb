@@ -3,6 +3,7 @@ import { resolve } from 'node:path'
 import { beforeAll, describe, expect, it, vi } from 'vitest'
 import { loadCompanies, type Company } from './companies'
 import { finRows } from './coverage202612/priorityFin'
+import { radarRows } from './coverage202612/priorityRadarRows'
 import { cnFinancePropertyIndustrialResearch } from './details/cnFinancePropertyIndustrialResearch'
 import { scenarioPriceText } from './scenarioPrice'
 
@@ -37,8 +38,8 @@ describe('金融、房地产、工业复核的证据边界', () => {
         expect(company.previousReport).toBe('research/cn-valuation-2026-12-17/index.html#cn-601128')
         continue
       }
-      // 2026-12-25 按三季报复核的（三家基建；德业、海博思创；十四家大银行、保险、券商）：10-07 的结论移进存档行，报告换成新的
-      const refreshed = ['601186', '601390', '601800'].includes(row.code) ? 'hk-cheap' : ['605117', '688411'].includes(row.code) ? 'pool' : finRows.some(s => s.key === `cn:${row.code}`) ? 'fin' : ''
+      // 2026-12-25 按三季报复核的（三家基建；德业、海博思创；十四家大银行、保险、券商；机会雷达里的京沪高铁、中车、大族两家等）：10-07 的结论移进存档行，报告换成新的
+      const refreshed = ['601186', '601390', '601800'].includes(row.code) ? 'hk-cheap' : ['605117', '688411'].includes(row.code) ? 'pool' : finRows.some(s => s.key === `cn:${row.code}`) ? 'fin' : radarRows.some(s => s.key === `cn:${row.code}`) ? 'radar' : ''
       if (refreshed) {
         expect(company.metrics.find(([k]) => k === '上轮结论存档')?.[1]).toContain(cnFinancePropertyIndustrialResearch[row.code].headline)
         expect(company.researchReport).toBe(`research/${refreshed}-refresh-2026-12-25/index.html#cn-${row.code}`)

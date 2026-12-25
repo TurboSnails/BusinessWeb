@@ -1,4 +1,4 @@
-// 由复核数据生成公开报告（美国九家、港股十一家、A 股九家与美股外国公司四家、A 股龙头十三家、大公司十三家与四家港股、港股第二批十六家、主题研究筛出十二家、美国软件支付九家、大银行保险券商十四家、跌了很多的美国大公司九家、评级还是「条件关注」的港股和外国公司十一家、按旧估价写着「可以留意」「先查清楚」的美股和外国公司十八家、市值最大的美国公司十八家、旧估价写着「可以留意」「先查清楚」的 A 股和港股二十六家、还写着「条件关注」的美国公司十九家各一份）。用法：node docs/research/priority-refresh-2026-12-24/build-report.mjs
+// 由复核数据生成公开报告（美国九家、港股十一家、A 股九家与美股外国公司四家、A 股龙头十三家、大公司十三家与四家港股、港股第二批十六家、主题研究筛出十二家、美国软件支付九家、大银行保险券商十四家、跌了很多的美国大公司九家、评级还是「条件关注」的港股和外国公司十一家、按旧估价写着「可以留意」「先查清楚」的美股和外国公司十八家、市值最大的美国公司十八家、旧估价写着「可以留意」「先查清楚」的 A 股和港股二十六家、还写着「条件关注」的美国公司十九家、机会雷达里的三十三家各一份）。用法：node docs/research/priority-refresh-2026-12-24/build-report.mjs
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { priceStudy } from '../../../src/data/coverage202612/model.ts'
@@ -20,8 +20,11 @@ import { PLAIN_REPORT } from '../../../src/data/coverage202612/priorityPlain.ts'
 import { plainRows } from '../../../src/data/coverage202612/priorityPlain2.ts'
 import { UCOND_REPORT } from '../../../src/data/coverage202612/priorityUcond.ts'
 import { ucondRows } from '../../../src/data/coverage202612/priorityUcond2.ts'
+import { RADAR_REPORT } from '../../../src/data/coverage202612/priorityRadar.ts'
+import { radarRows } from '../../../src/data/coverage202612/priorityRadarRows.ts'
 
 const nameOf = {
+  'cn:002463': '沪电股份（002463）', 'cn:002916': '深南电路（002916）', 'cn:600183': '生益科技（600183）', 'cn:002384': '东山精密（002384）', 'cn:603296': '华勤技术（603296）', 'cn:000977': '浪潮信息（000977）', 'cn:300857': '协创数据（300857）', 'cn:601816': '京沪高铁（601816）', 'cn:601766': '中国中车（601766）', 'cn:002008': '大族激光（002008）', 'cn:301200': '大族数控（301200）', 'cn:688111': '金山办公（688111）', 'cn:300033': '同花顺（300033）', 'cn:002709': '天赐材料（002709）', 'hk:00669': '创科实业（00669）', 'hk:00300': '美的集团港股（00300）', 'hk:06181': '老铺黄金（06181）', 'hk:09992': '泡泡玛特（09992）', 'hk:01698': '腾讯音乐港股（01698）', 'hk:00241': '阿里健康（00241）', 'hk:01810': '小米集团（01810）', 'adr:TME': '腾讯音乐美股（TME）', 'us:JKHY': '杰克亨利（JKHY）', 'us:FDS': 'FactSet（FDS）', 'us:PAYX': '沛齐（PAYX）', 'us:TMUS': 'T-Mobile（TMUS）', 'us:CPAY': 'Corpay（CPAY）', 'us:HSY': '好时（HSY）', 'us:FICO': '费埃哲（FICO）', 'us:DELL': '戴尔（DELL）', 'us:TPR': 'Tapestry（TPR）', 'us:APP': 'AppLovin（APP）', 'us:RL': '拉夫劳伦（RL）', 'us:APH': '安费诺（APH）',
   'us:SYF': 'Synchrony（SYF）', 'us:CF': 'CF 工业（CF）', 'us:APA': 'APA（APA）', 'us:HIG': '哈特福德保险（HIG）', 'us:EIX': '爱迪生国际（EIX）', 'us:PCG': 'PG&E（PCG）', 'us:UAL': '美联航（UAL）', 'us:DAL': '达美航空（DAL）', 'us:T': 'AT&T（T）', 'us:CMCSA': '康卡斯特（CMCSA）', 'us:LDOS': 'Leidos（LDOS）', 'us:TXT': '德事隆（TXT）', 'us:IT': '加特纳（IT）', 'us:CTSH': '高知特（CTSH）', 'us:GDDY': 'GoDaddy（GDDY）', 'us:CAI': 'Caris（CAI）', 'us:COO': '库博医疗（COO）', 'us:KR': '克罗格（KR）', 'us:GEHC': 'GE 医疗（GEHC）',
   'cn:000426': '兴业银锡（000426）', 'cn:002155': '湖南黄金（002155）', 'cn:002532': '天山铝业（002532）', 'cn:600595': '中孚实业（600595）', 'cn:600711': '盛屯矿业（600711）', 'cn:600295': '鄂尔多斯（600295）', 'hk:01898': '中煤能源港股（01898）', 'cn:301358': '湖南裕能（301358）', 'cn:300373': '扬杰科技（300373）', 'cn:688213': '思特威（688213）', 'cn:002841': '视源股份（002841）', 'cn:002236': '大华股份（002236）', 'cn:603379': '三美股份（603379）', 'cn:000997': '新大陆（000997）', 'cn:000623': '吉林敖东（000623）', 'cn:002432': '九安医疗（002432）', 'cn:600062': '华润双鹤（600062）', 'cn:688331': '荣昌生物（688331）', 'cn:688336': '三生国健（688336）', 'cn:601128': '常熟银行（601128）', 'cn:000729': '燕京啤酒（000729）', 'cn:002558': '巨人网络（002558）', 'cn:600363': 'ST联光（600363）', 'hk:06098': '碧桂园服务（06098）', 'hk:03896': '金山云（03896）', 'hk:09678': '云知声（09678）',
   'us:AAPL': '苹果（AAPL）', 'us:AMZN': '亚马逊（AMZN）', 'us:META': 'Meta（META）', 'us:TSLA': '特斯拉（TSLA）', 'us:BRK.B': '伯克希尔（BRK.B）', 'us:WMT': '沃尔玛（WMT）', 'us:LLY': '礼来（LLY）', 'us:JPM': '摩根大通（JPM）', 'us:V': '维萨（V）', 'us:MA': '万事达（MA）', 'us:JNJ': '强生（JNJ）', 'us:XOM': '埃克森美孚（XOM）', 'us:COST': '开市客（COST）', 'us:MU': '美光（MU）', 'us:ABBV': '艾伯维（ABBV）', 'us:AMD': 'AMD（AMD）', 'us:NFLX': '奈飞（NFLX）', 'us:CSCO': '思科（CSCO）',
@@ -48,7 +51,7 @@ const unit = s => (s.key.startsWith('hk:') ? '港元' : s.key.startsWith('cn:') 
 const row = s => {
   const price = snapshot[s.key].price, [a, b, c] = priceStudy(s).values
   const room = price > a && price < b ? `往上 ${((b / price - 1) * 100).toFixed(1)}%，往下 ${((1 - a / price) * 100).toFixed(1)}%，${((b - price) / (price - a)).toFixed(2)}:1` : '现价已经高于基准价'
-  return `<tr><td><a href="#${id(s.key)}">${nameOf[s.key]}</a></td><td>${price}${s.key.startsWith('adr:') || [BIG_REPORT, EVENT_REPORT, HK2_REPORT, POOL_REPORT, FIN_REPORT, COND_REPORT, LEAD_REPORT, PLAIN_REPORT].includes(s.report) ? ` ${unit(s)}` : ''}</td><td>${a}</td><td>${b}</td><td>${c}</td><td>${room}</td><td>${((b + 2 * a) / 3).toFixed(2)}</td></tr>`
+  return `<tr><td><a href="#${id(s.key)}">${nameOf[s.key]}</a></td><td>${price}${s.key.startsWith('adr:') || [BIG_REPORT, EVENT_REPORT, HK2_REPORT, POOL_REPORT, FIN_REPORT, COND_REPORT, LEAD_REPORT, PLAIN_REPORT, RADAR_REPORT].includes(s.report) ? ` ${unit(s)}` : ''}</td><td>${a}</td><td>${b}</td><td>${c}</td><td>${room}</td><td>${((b + 2 * a) / 3).toFixed(2)}</td></tr>`
 }
 const article = s => {
   const v = priceStudy(s).values
@@ -168,5 +171,10 @@ write({
   out: UCOND_REPORT, rows: ucondRows, title: '还写着「条件关注」的美国公司十九家最新财报复核', h1: '公司库里还写着「条件关注」的美国公司十九家，最新财报复核', unitName: '美元', day: '2026 年 12 月 25 日',
   lead: '这十九家的旧结论还停在「条件关注」，多数是 9 月底程序自动算的，没算进第三季度财报。重看以后没有一家够便宜，都先不买。看着便宜，多半有原因：信用卡、化肥、石油三家正赚着好年景的钱；加特纳、高知特、GoDaddy 怕被 AI 抢生意；两家加州电力公司怕山火赔偿；两家航空公司要等油价回落；Caris 去掉补记的旧收入就不赚钱。离得最近的是高知特（约 48 美元，现在 60.64）、GoDaddy（约 83 美元，现在 105.16）和库博医疗（约 46 美元，现在 59.07），都还要再跌两成多。',
   basis: '财务数字来自各公司交给美国证监会的公告原件，少数标明是媒体转述或推算。三档由两边独立各算一遍。股价倍数用年底收盘价除以当年主业每股盈利推算；GoDaddy 没有公布主业每股，用账面数去掉一次性的税。季报都没有审计。',
+})
+write({
+  out: RADAR_REPORT, rows: radarRows, title: '机会雷达里的三十三家最新财报复核', h1: '机会雷达里还没重看过的三十三家，最新财报复核', unitName: 'A 股为元，港股为港元，美股为美元', day: '2026 年 12 月 25 日',
+  lead: '机会雷达里还有三十三家没用最新财报看过，这次全部看完，没有一家够便宜，都先不买。离得最近的是 T-Mobile，要跌到约 143.5 美元（现在 172.89）；腾讯音乐约 34.5 港元（现在 41.90）；杰克亨利约 129 美元（现在 158.80），都还要再跌一成七到一成九。七家做电路板和服务器的，今年靠 AI 的单子利润猛涨，价钱也涨到了头，要跌三成到六成才够便宜。泡泡玛特、老铺黄金跌得多，市盈率只有 12 倍和 5 倍多，是假便宜：用的是最红时候的利润。两家不要碰：协创数据借了近 285 亿元买服务器出租，客户一停付钱就危险；费埃哲的信用分，被便宜九成的对手抢房贷生意。',
+  basis: '财务数字来自巨潮资讯、港交所和美国证监会的公告原件，少数标明是媒体转述或推算。三档由两边独立各算一遍。股价倍数用年底收盘价除以当年每股盈利推算；A 股多数去掉一次性的收益，美股多数用公司自己算的主业每股。换算按 1 美元 = 7.84 港元，1 元 = 1.17 港元。季报都没有审计。',
 })
 console.log('ok')

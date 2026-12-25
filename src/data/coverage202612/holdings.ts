@@ -20,6 +20,7 @@ import { leadRows } from './priorityLead.ts'
 import { topRows } from './priorityTop.ts'
 import { plainRows } from './priorityPlain2.ts'
 import { ucondRows } from './priorityUcond2.ts'
+import { radarRows } from './priorityRadarRows.ts'
 
 export const HOLDING_REVIEW_DATE = '2026-12-22'
 export const HOLDING_REPORT = 'research/holdings-refresh-2026-12-22/index.html'
@@ -461,8 +462,8 @@ const checkedOnly: Record<string, NonNullable<Company['evidenceReview']>> = {
 }
 
 export const holdingStudies = (market: Market): HoldingStudy[] => all.filter(s => s.key.startsWith(`${market}:`))
-/** 持仓公司，加上公司库里另外复核的美国九家（priority.ts）、港股十一家（priorityHk.ts）、A 股九家与美股外国公司四家（priorityCnAdr.ts）、A 股龙头十三家（priorityCnBig.ts）、大公司十三家与四家 A 股龙头的港股（priorityBig.ts）、事情变了单独重算的（priorityEvent.ts）、港股第二批十六家连同 A 股和美股（priorityHk2.ts）、主题研究筛出剩下的十一家（priorityPool.ts）、美国软件支付九家（prioritySoftware.ts）、港股大银行保险券商十四家连同 A 股（priorityFin.ts）、跌了很多的美国大公司九家（priorityFallen.ts）、评级还是「条件关注」的港股和外国公司十一家（priorityCond.ts）、公司库里按旧估价写着「可以留意」「先查清楚」的美股和外国公司十八家（priorityLead.ts）、市值最大的美国公司十八家（priorityTop.ts）、旧估价写着「可以留意」「先查清楚」的 A 股和港股二十六家（priorityPlain.ts、priorityPlain2.ts）、还写着「条件关注」的美国公司十九家（priorityUcond.ts、priorityUcond2.ts）：套用方式相同 */
-const reviewed: HoldingStudy[] = [...all, ...priorityRows, ...hkRows, ...cnAdrRows, ...cnBigRows, ...bigRows, ...eventRows, ...hk2Rows, ...poolRows, ...softwareRows, ...finRows, ...fallenRows, ...condRows, ...leadRows, ...topRows, ...plainRows, ...ucondRows]
+/** 持仓公司，加上公司库里另外复核的美国九家（priority.ts）、港股十一家（priorityHk.ts）、A 股九家与美股外国公司四家（priorityCnAdr.ts）、A 股龙头十三家（priorityCnBig.ts）、大公司十三家与四家 A 股龙头的港股（priorityBig.ts）、事情变了单独重算的（priorityEvent.ts）、港股第二批十六家连同 A 股和美股（priorityHk2.ts）、主题研究筛出剩下的十一家（priorityPool.ts）、美国软件支付九家（prioritySoftware.ts）、港股大银行保险券商十四家连同 A 股（priorityFin.ts）、跌了很多的美国大公司九家（priorityFallen.ts）、评级还是「条件关注」的港股和外国公司十一家（priorityCond.ts）、公司库里按旧估价写着「可以留意」「先查清楚」的美股和外国公司十八家（priorityLead.ts）、市值最大的美国公司十八家（priorityTop.ts）、旧估价写着「可以留意」「先查清楚」的 A 股和港股二十六家（priorityPlain.ts、priorityPlain2.ts）、还写着「条件关注」的美国公司十九家（priorityUcond.ts、priorityUcond2.ts）、机会雷达里的三十三家（priorityRadar.ts 到 priorityRadar5.ts，合在 priorityRadarRows.ts）：套用方式相同 */
+const reviewed: HoldingStudy[] = [...all, ...priorityRows, ...hkRows, ...cnAdrRows, ...cnBigRows, ...bigRows, ...eventRows, ...hk2Rows, ...poolRows, ...softwareRows, ...finRows, ...fallenRows, ...condRows, ...leadRows, ...topRows, ...plainRows, ...ucondRows, ...radarRows]
 export const reviewedStudies = (market: Market): HoldingStudy[] => reviewed.filter(s => s.key.startsWith(`${market}:`))
 export const holdingAnchor = (key: string): string => `${reviewed.find(s => s.key === key)?.report ?? HOLDING_REPORT}#${key.replace(':', '-')}`
 
@@ -471,6 +472,40 @@ export const hasHoldingReview = (c: Company): boolean => c.researchReport === ho
 /** 旧研究用的最新一季期末：存档行名里写明，避免把旧数当成本季数 */
 const OLD_PERIOD: Record<string, string> = {
   'us:MSFT': '截至 2026-06-30',
+  'cn:002463': '截至 2026-06-30',
+  'cn:002916': '截至 2026-06-30',
+  'cn:600183': '截至 2026-06-30',
+  'cn:002384': '截至 2026-06-30',
+  'cn:603296': '截至 2026-06-30',
+  'cn:000977': '截至 2026-06-30',
+  'cn:300857': '截至 2026-06-30',
+  'cn:601816': '截至 2026-06-30',
+  'cn:601766': '截至 2026-06-30',
+  'cn:002008': '截至 2026-06-30',
+  'cn:301200': '截至 2026-06-30',
+  'cn:688111': '截至 2026-06-30',
+  'cn:300033': '截至 2026-06-30',
+  'cn:002709': '截至 2026-06-30',
+  'hk:00669': '截至 2026-06-30',
+  'hk:00300': '截至 2026-06-30',
+  'hk:06181': '截至 2026-06-30',
+  'hk:09992': '截至 2026-06-30',
+  'hk:01698': '截至 2026-09-30',
+  'hk:00241': '截至 2026-03-31',
+  'hk:01810': '截至 2026-06-30',
+  'adr:TME': '截至 2026-06-30',
+  'us:JKHY': '截至 2026-06-30',
+  'us:FDS': '截至 2026-08-31',
+  'us:PAYX': '截至 2026-08-31',
+  'us:TMUS': '截至 2026-06-30',
+  'us:CPAY': '截至 2026-06-30',
+  'us:HSY': '截至 2026-06-30',
+  'us:FICO': '截至 2026-06-30',
+  'us:DELL': '截至 2026-07-31',
+  'us:TPR': '截至 2026-06-30',
+  'us:APP': '截至 2026-06-30',
+  'us:RL': '截至 2026-06-30',
+  'us:APH': '截至 2026-06-30',
   'us:SYF': '截至 2026-06-30',
   'us:CF': '截至 2026-06-30',
   'us:APA': '截至 2026-06-30',

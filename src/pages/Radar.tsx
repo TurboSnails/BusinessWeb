@@ -7,8 +7,8 @@ import { PageTitle } from '../components/ui/PageTabs'
 import CandidateButton from '../components/CandidateButton'
 import PlainCard, { type PlainRow } from '../components/PlainCard'
 import SignalReview from '../components/SignalReview'
-import { NewerReview } from '../features/research/ReviewNotes'
-import { notCheap, useReviewedGates, type ReviewedGate } from '../features/research/reviewedGates'
+import { NewerReview, ReviewLink } from '../features/research/ReviewNotes'
+import { gapText, gateText, notCheap, useReviewedGates, type ReviewedGate } from '../features/research/reviewedGates'
 import { buildAutoDcf } from '../features/dcf/autoDcf'
 import type { PrefillItem, PrefillLibrary } from '../features/dcf/autofill'
 import { buildRadar, dcfHeldOut, RADAR_BOOK, RADAR_RULES, RADAR_VERSION, type Check, type Exclusion, type Lane, type RadarLynch, type RadarResult, type RadarRow, type SideGroup } from '../features/dcf/radar'
@@ -94,6 +94,8 @@ function ExcludedList({ list }: { list: Exclusion[] }): JSX.Element {
 }
 
 type ReviewOf = (r: RadarRow) => ReviewedGate | undefined
+/** 按最新财报看过、还不便宜的：电脑粗算出来的「空间」不再用醒目颜色 */
+const isPricey = (g: ReviewedGate | undefined): boolean => !!g && notCheap(g)
 
 function LaneTable({ lane, rows, inPool, toggle, reviewOf }: { lane: Lane; rows: RadarRow[]; inPool: (r: RadarRow) => boolean; toggle: (r: RadarRow) => void; reviewOf: ReviewOf }): JSX.Element {
   return (
@@ -106,7 +108,7 @@ function LaneTable({ lane, rows, inPool, toggle, reviewOf }: { lane: Lane; rows:
         </colgroup>
         <thead>
           {lane === 'value' ? (
-            <tr><th scope="col">#</th><th scope="col" className="radar-company">公司</th><th scope="col">现价</th><th scope="col">合理价</th><th scope="col">买入参考</th><th scope="col">距合理价</th><th scope="col">可信度</th><th scope="col">检查（悬停看依据）</th><th scope="col">得分</th><th scope="col">候选</th></tr>
+            <tr><th scope="col">#</th><th scope="col" className="radar-company">公司</th><th scope="col">现价</th><th scope="col">粗算合理价</th><th scope="col">粗算参考价</th><th scope="col">距合理价</th><th scope="col">可信度</th><th scope="col">检查（悬停看依据）</th><th scope="col">得分</th><th scope="col">候选</th></tr>
           ) : (
             <tr><th scope="col">#</th><th scope="col" className="radar-company">公司</th><th scope="col">PE</th><th scope="col">有效增速</th><th scope="col">营收增速</th><th scope="col">PE 上限</th><th scope="col">余量</th><th scope="col">检查（悬停看依据）</th><th scope="col">得分</th><th scope="col">候选</th></tr>
           )}
@@ -126,11 +128,11 @@ function LaneTable({ lane, rows, inPool, toggle, reviewOf }: { lane: Lane; rows:
                   <td>{money(r.dcf.current, r.dcf.currency)}</td>
                   <td><Link to={`/dcf?${new URLSearchParams({ code: r.item.c, market: r.item.m, currency: r.item.ccy })}`}>{money(r.dcf.fair!, r.dcf.currency)}</Link></td>
                   <td>{money(r.dcf.buyBelow!, r.dcf.currency)}</td>
-                  <td className="radar-mos">{pct(r.headroom)}</td>
+                  <td className={isPricey(reviewOf(r)) ? undefined : 'radar-mos'}>{pct(r.headroom)}</td>
                   <td><span className={`radar-cred is-${r.dcf.credibility}`}>{r.dcf.credibility === 'high' ? '高' : '中'}</span></td>
                 </>
               ) : (
-                <GrowthCells r={r} />
+                <GrowthCells r={r} muted={isPricey(reviewOf(r))} />
               )}
               <td><Checks r={r} /></td>
               <td className="radar-score">{r.score}</td>
@@ -163,15 +165,15 @@ function Metric({ k, title, children }: { k: string; title?: string; children: R
   return <div className="radar-card__metric" title={title}><dt>{k}</dt><dd>{children}</dd></div>
 }
 
-function CardMetrics({ r }: { r: RadarRow }): JSX.Element {
+function CardMetrics({ r, muted }: { r: RadarRow; muted: boolean }): JSX.Element {
   if (r.lane === 'value' && r.dcf && r.dcf.fair != null && r.dcf.buyBelow != null) {
     const d = r.dcf
     return (
       <dl className="radar-card__metrics">
         <Metric k="现价">{money(d.current, d.currency)}</Metric>
-        <Metric k="合理价"><Link to={`/dcf?${new URLSearchParams({ code: r.item.c, market: r.item.m, currency: r.item.ccy })}`}>{money(d.fair!, d.currency)}</Link></Metric>
-        <Metric k="买入参考价">{money(d.buyBelow!, d.currency)}</Metric>
-        <Metric k="距买入参考价" title="买入参考价 ÷ 现价 − 1；正数表示现价已低于买入参考价"><span className="radar-mos">{pct(d.buyBelow! / d.current - 1)}</span></Metric>
+        <Metric k="粗算合理价"><Link to={`/dcf?${new URLSearchParams({ code: r.item.c, market: r.item.m, currency: r.item.ccy })}`}>{money(d.fair!, d.currency)}</Link></Metric>
+        <Metric k="粗算参考价">{money(d.buyBelow!, d.currency)}</Metric>
+        <Metric k="距参考价" title="买入参考价 ÷ 现价 − 1；正数表示现价已低于买入参考价"><span className={muted ? undefined : 'radar-mos'}>{pct(d.buyBelow! / d.current - 1)}</span></Metric>
         <Metric k="距合理价" title="合理价 ÷ 现价 − 1">{pct(r.headroom)}</Metric>
         <Metric k="可信度"><span className={`radar-cred is-${d.credibility}`}>{d.credibility === 'high' ? '高' : '中'}</span></Metric>
       </dl>
@@ -187,7 +189,7 @@ function CardMetrics({ r }: { r: RadarRow }): JSX.Element {
       <Metric k="PE 上限">{fmtMultiple(ceiling)}</Metric>
       <Metric k="有效增速" title={`近一年 ${l.g}%，两年年化 ${l.c}%`}>{eg}%</Metric>
       <Metric k="营收增速">{l.rg}%</Metric>
-      <Metric k="余量" title="PE 上限 ÷ 现价 PE − 1"><span className="radar-mos">{pct(r.headroom)}</span></Metric>
+      <Metric k="余量" title="PE 上限 ÷ 现价 PE − 1"><span className={muted ? undefined : 'radar-mos'}>{pct(r.headroom)}</span></Metric>
     </dl>
   )
 }
@@ -224,7 +226,7 @@ function LaneCards({ lane, rows, inPool, toggle, reviewOf, first }: { lane: Lane
               <span className="radar-card__score">得分 <b>{r.score}</b></span>
             </p>
             <NewerReview review={reviewOf(r)} after="" />
-            <CardMetrics r={r} />
+            <CardMetrics r={r} muted={isPricey(reviewOf(r))} />
             {flags.length > 0 && <div className="radar-signals radar-card__flags">{flags.map(c => <CheckChip key={c.id} c={c} />)}</div>}
             <details className="radar-card__checks">
               <summary>全部检查与依据（{all.length} 项）</summary>
@@ -240,7 +242,7 @@ function LaneCards({ lane, rows, inPool, toggle, reviewOf, first }: { lane: Lane
   )
 }
 
-function GrowthCells({ r }: { r: RadarRow }): JSX.Element {
+function GrowthCells({ r, muted }: { r: RadarRow; muted: boolean }): JSX.Element {
   const l: RadarLynch = r.lynch
   const eg = Math.min(l.g ?? 0, l.c ?? 0)
   const ceiling = l.pe ? l.pe * (1 + r.headroom) : null
@@ -250,7 +252,7 @@ function GrowthCells({ r }: { r: RadarRow }): JSX.Element {
       <td title={`近一年 ${l.g}%，两年年化 ${l.c}%`}>{eg}%</td>
       <td>{l.rg}%</td>
       <td>{fmtMultiple(ceiling)}</td>
-      <td className="radar-mos">{pct(r.headroom)}</td>
+      <td className={muted ? undefined : 'radar-mos'}>{pct(r.headroom)}</td>
     </>
   )
 }
@@ -341,19 +343,27 @@ export default function Radar(): JSX.Element {
       ]} /></div>
       {result && (() => {
         const value = shortlist(result.value).length, growth = shortlist(result.growth).length
-        const pricey = [...shortlist(result.value), ...shortlist(result.growth)].filter(r => { const g = reviewOf(r); return !!g && notCheap(g) }).length
-        const all = total('all')
+        const all = value + growth
+        const seen = [...shortlist(result.value), ...shortlist(result.growth)].map(reviewOf).filter((g): g is ReviewedGate => !!g && notCheap(g))
+        const pricey = seen.length
+        // 每一家都按最新财报看过、都还不便宜：直接说结论，列出离便宜价最近的三家和不要碰的
+        const settled = all > 0 && pricey === all
+        const avoid = seen.filter(g => /^(回避|等待证据)/.test(g.rating))
+        const near = settled ? seen.filter(g => !avoid.includes(g) && g.gap !== undefined).sort((a, b) => a.gap! - b.gap!).slice(0, 3) : []
+        const where = market === 'all' ? '' : `${MARKET_NAME[market]}里`
         // 大盘这一行只照抄周报里的状态
         const weak = latest ? ([['A股', 'csi300'], ['恒指', 'hsi'], ['恒生科技', 'hstech']] as const).filter(([, k]) => latest.markets[k]?.legacyState === '趋势防守').map(([n]) => n) : []
         const rows: PlainRow[] = [
-          { id: 'value', label: '好公司跌便宜了（价值回归）', word: `${value} 家`, tone: 'mid' },
-          { id: 'growth', label: '长得快、价不贵（快速增长）', word: `${growth} 家`, tone: 'mid' },
-          ...(pricey ? [{ id: 'pricey', label: '其中按最新财报仔细看过、还不够便宜的', word: `${pricey} 家`, tone: 'bad' as const }] : []),
+          ...near.map((g): PlainRow => ({ id: g.key, label: <ReviewLink review={g}>{g.name}</ReviewLink>, word: `${gapText(g)}（${gateText(g)}）`, tone: 'mid' })),
+          ...(settled && avoid.length ? [{ id: 'avoid', label: '先不碰', word: avoid.map(g => g.name).join('、'), tone: 'bad' as const }] : []),
+          { id: 'value', label: settled ? '电脑按「跌便宜了」挑的' : '好公司跌便宜了（价值回归）', word: `${value} 家`, tone: 'mid' },
+          { id: 'growth', label: settled ? '电脑按「长得快」挑的' : '长得快、价不贵（快速增长）', word: `${growth} 家`, tone: 'mid' },
+          ...(pricey && !settled ? [{ id: 'pricey', label: '其中按最新财报仔细看过、还不够便宜的', word: `${pricey} 家`, tone: 'bad' as const }] : []),
           ...(latest ? [{ id: 'cycle', label: `大盘（${latest.weekEnding} 周报）`, word: weak.length ? `${weak.join('、')}偏弱` : '没有提示偏弱', tone: weak.length ? 'bad' as const : 'mid' as const }] : []),
         ]
         return (
-          <PlainCard testId="radar-plain" title={all ? `${market === 'all' ? '' : `${MARKET_NAME[market]}里`}现在有 ${all} 家公司过了检查` : '现在没有公司过检查'}
-            action={`这是研究线索，不是买入建议。点公司名看依据，再自己决定。${weak.length ? '偏弱的市场，便宜也要分批买、留足现金。' : ''}`} rows={rows} />
+          <PlainCard testId="radar-plain" title={settled ? `${where}电脑挑出 ${all} 家，按最新财报看完，没有一家够便宜` : all ? `${where}现在有 ${all} 家公司过了检查` : `${where}现在没有公司过检查`}
+            action={settled ? '先都不买，等便宜价；最接近的几家写在下面。名单里的「粗算合理价」是电脑算的，只用来挑名单；买不买，看公司名下面的新结论。' : `这是研究线索，不是买入建议。点公司名看依据，再自己决定。${weak.length ? '偏弱的市场，便宜也要分批买、留足现金。' : ''}`} rows={rows} />
         )
       })()}
 
