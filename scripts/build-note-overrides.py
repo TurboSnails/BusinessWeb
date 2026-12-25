@@ -32,6 +32,8 @@ ADR_SCRIPT = 'scripts/review-adr-valuation-2026-10-20.py'
 NOTES_MODULE = 'scripts/future-trends-picks/notes.py'
 CURRENCY = {'cn': 'CNY', 'hk': 'HKD', 'us': 'USD', 'adr': 'USD', 'ndx': 'USD'}
 SYM = {'CNY': '', 'HKD': 'HK$', 'USD': 'US$'}
+# 笔记之后又按最新财报逐家重算过的：公司页、公司库只认新结论，笔记留档不再套用（键 → 新结论日期）
+SUPERSEDED = {'cn:603596': '2026-12-25', 'cn:688981': '2026-12-25', 'hk:00981': '2026-12-25'}
 
 
 def literal(path, name):
@@ -210,6 +212,8 @@ def build():
     ordered = {k: {f: items[k][f] for f in (
         'market', 'code', 'rating', 'scenarios', 'currency', 'bar', 'barValue', 'barText', 'scope',
         'method', 'reason', 'note', 'noteTitle', 'noteDate', 'sources')} for k in sorted(items)}
+    for key, day in SUPERSEDED.items():
+        ordered[key]['superseded'] = day
     return {
         'schemaVersion': 1,
         'noteDate': hk_date,

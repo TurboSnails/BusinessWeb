@@ -24,6 +24,8 @@ export interface NoteOverride {
   noteTitle: string | null
   noteDate: string
   sources: string[]
+  /** 笔记之后又按最新财报逐家重算过：公司页、公司库只认新结论，这条只留档（脚本里的 SUPERSEDED） */
+  superseded?: string
 }
 
 interface NoteOverrideDoc {
@@ -36,9 +38,13 @@ const doc = raw as unknown as NoteOverrideDoc
 
 export const NOTE_OVERRIDE_DATE = doc.noteDate
 
-/** 该公司页的专题笔记覆盖；没有覆盖返回 undefined */
+/** 笔记原文，不管有没有被新结论代替；只用于留档和测试 */
+export const noteRecord = (market: string, code: string): NoteOverride | undefined => doc.items[`${market}:${code}`]
+
+/** 该公司页的专题笔记覆盖；没有覆盖、或笔记之后已经按最新财报重算过的，返回 undefined */
 export function noteOverrideFor(market: string, code: string): NoteOverride | undefined {
-  return doc.items[`${market}:${code}`]
+  const o = noteRecord(market, code)
+  return o?.superseded ? undefined : o
 }
 
 /**
@@ -53,7 +59,7 @@ export function applyNoteRating<T extends { market: string; code: string; rating
 }
 
 export function noteOverrideKeys(): string[] {
-  return Object.keys(doc.items)
+  return Object.keys(doc.items).filter(key => !doc.items[key].superseded)
 }
 
 /** 卡片上的方法标签：「专题笔记 2026-12-06」 */

@@ -394,7 +394,8 @@
    "noteDate": "2026-12-06",
    "sources": [
     "scripts/future-trends-picks/notes.py NOTE_OVERRIDES['603596']"
-   ]
+   ],
+   "superseded": "2026-12-25"
   },
   "cn:603667": {
    "market": "cn",
@@ -738,7 +739,8 @@
    "noteDate": "2026-12-06",
    "sources": [
     "scripts/future-trends-picks/notes.py NOTE_OVERRIDES['688981 / 0981.HK']"
-   ]
+   ],
+   "superseded": "2026-12-25"
   },
   "hk:00013": {
    "market": "hk",
@@ -781,7 +783,8 @@
    "sources": [
     "scripts/future-trends-picks/notes.py NOTE_OVERRIDES['688981 / 0981.HK']",
     "scripts/review-hk-valuation-2026-10-20.py NOTE_OVERRIDES['00981']"
-   ]
+   ],
+   "superseded": "2026-12-25"
   },
   "hk:01093": {
    "market": "hk",

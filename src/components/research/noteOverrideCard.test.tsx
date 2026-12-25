@@ -4,7 +4,7 @@ import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import CompanyDetailHeaderOnly, { CompanyValuationBasis, type CompanyDetailHeaderProps } from './CompanyDetailHeader'
 import { resolveHeaderScenarioBundle } from './scenarioPrices'
-import { noteOverrideFor, noteOverrideKeys } from '../../data/noteOverrides'
+import { noteOverrideFor, noteOverrideKeys, noteRecord } from '../../data/noteOverrides'
 import { companySignals } from '../../features/signals/companySignals'
 import type { CompanyValuation } from '../../features/company-valuation/model'
 
@@ -30,7 +30,7 @@ const smicComposite = (): CompanyValuation => ({
 
 describe('专题笔记覆盖查找表', () => {
   it('三个来源的覆盖都进了同一份表：港股、ADR、A 股', () => {
-    const smic = noteOverrideFor('hk', '00981')!
+    const smic = noteRecord('hk', '00981')!
     expect(smic).toMatchObject({ rating: '条件关注', scenarios: [30.3, 63.2, 101.1], bar: '≤HK$41.3', currency: 'HKD', noteDate: '2026-12-06' })
     expect(noteOverrideFor('adr', 'ONC')).toMatchObject({ rating: '高质量不追价', scenarios: [209, 384, 570], bar: '≤US$267' })
     expect(noteOverrideFor('cn', '002920')).toMatchObject({ rating: '观察', scenarios: [54.6, 89.8, 141], bar: '≤66 元' })
@@ -39,8 +39,16 @@ describe('专题笔记覆盖查找表', () => {
     expect(noteOverrideKeys().length).toBeGreaterThan(30)
   })
 
+  it('笔记之后又按最新财报重算过的公司不再套笔记，只留档', () => {
+    for (const [m, c] of [['hk', '00981'], ['cn', '688981'], ['cn', '603596']]) {
+      expect(noteRecord(m, c)?.superseded, c).toBe('2026-12-25')
+      expect(noteOverrideFor(m, c), c).toBeUndefined()
+      expect(noteOverrideKeys()).not.toContain(`${m}:${c}`)
+    }
+  })
+
   it('A 股只给 H 股 / ADS 门槛的公司：本页不套笔记评级与情景', () => {
-    const a = noteOverrideFor('cn', '688981')!
+    const a = noteRecord('cn', '688981')!
     expect(a.rating).toBeNull()
     expect(a.scenarios).toBeNull()
     expect(a.scope).toContain('H 股 0981.HK')
@@ -61,7 +69,7 @@ describe('专题笔记覆盖查找表', () => {
 describe('情景价位卡按专题笔记', () => {
   it('中芯 H：综合估值 22.77 / 30.37 / 37.96 被笔记 30.3 / 63.2 / 101.1 覆盖，原结果小字披露', () => {
     const bundle = resolveHeaderScenarioBundle({
-      valuation: smicComposite(), price: 50.85, currency: 'HKD', note: noteOverrideFor('hk', '00981'), companyRating: '条件关注',
+      valuation: smicComposite(), price: 50.85, currency: 'HKD', note: noteRecord('hk', '00981'), companyRating: '条件关注',
     })
     expect(bundle.source).toBe('note')
     expect(bundle.title).toBe('情景价位 · 专题笔记 2026-12-06（评级 条件关注，2:1 研究门槛 ≤HK$41.3）')
@@ -85,7 +93,7 @@ describe('情景价位卡按专题笔记', () => {
   })
 
   it('笔记评级只指 H 股的 A 股：原卡不变，加一行笔记口径', () => {
-    const bundle = resolveHeaderScenarioBundle({ valuation: { ...smicComposite(), key: 'cn:688981', market: 'cn', code: '688981', currency: 'CNY', price: { value: 50.85, date: '2026-12-04', currency: 'CNY', source: 'snap-quote' } }, price: 50.85, currency: 'CNY', note: noteOverrideFor('cn', '688981') })
+    const bundle = resolveHeaderScenarioBundle({ valuation: { ...smicComposite(), key: 'cn:688981', market: 'cn', code: '688981', currency: 'CNY', price: { value: 50.85, date: '2026-12-04', currency: 'CNY', source: 'snap-quote' } }, price: 50.85, currency: 'CNY', note: noteRecord('cn', '688981') })
     expect(bundle.source).toBe('valuation')
     expect(bundle.noteLines).toEqual(['专题笔记 2026-12-06：专题笔记评级「条件关注」与情景价只指 H 股 0981.HK，本页 A 股不套用'])
   })
@@ -95,7 +103,7 @@ describe('情景价位卡按专题笔记', () => {
       <MemoryRouter>
         <CompanyDetailHeader
           market="hk" name="中芯国际" code="00981" sector="半导体" rating="条件关注" price={50.85} currency="HKD"
-          valuation={smicComposite()} note={noteOverrideFor('hk', '00981')} companyRating="条件关注"
+          valuation={smicComposite()} note={noteRecord('hk', '00981')} companyRating="条件关注"
           isCandidate={false} onToggleCandidate={vi.fn()} valuationHref="/v" dcfHref="/d" notesHref="/n" back={<span />}
         />
       </MemoryRouter>,

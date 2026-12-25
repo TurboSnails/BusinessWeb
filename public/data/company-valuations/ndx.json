@@ -48,7 +48,7 @@
     }
   ],
   "asOf": "2026-12-24",
-  "generatedAt": "2026-12-24T23:14:07.525Z",
+  "generatedAt": "2026-12-25T03:17:38.831Z",
   "frequency": "daily",
   "expectedLagDays": 3,
   "calendar": "us",
@@ -360,7 +360,7 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -671,7 +671,7 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -983,7 +983,7 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -1047,7 +1047,7 @@
             "yahooTrailingPE": null,
             "yahooForwardPE": -32.61313,
             "priceUsed": 95.17,
-            "dcfPrefillAnnualEPS": 0.97,
+            "dcfPrefillAnnualEPS": 0.98,
             "dcfPrefillFY": "2023-12-31"
           },
           "values": null,
@@ -1134,7 +1134,7 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {

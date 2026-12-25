@@ -73,7 +73,8 @@ describe('补全公司：研究笔记列表与详情', () => {
   }, 20_000)
 
   it('圆桌复核同时覆盖手工与异步补全，撤回未验证的达标标签', async () => {
-    expect(findCompany('us', 'PEP')?.headline).toContain('2026Q3 已披露')
+    // 百事 12-25 按最新财报重看过：旧的「唯一达标」撤回，旧评级留在存档里
+    expect(findCompany('us', 'PEP')?.headline).toContain('「唯一达标」不算数')
     const list = await loadCompanies('us')
     // AES 2026-12 私有化退市、已移出研究池（圆桌条目只作存档），不再在列表里
     expect(list.find(c => c.code === 'AES')).toBeUndefined()
@@ -85,7 +86,7 @@ describe('补全公司：研究笔记列表与详情', () => {
     }
     // ZTS、CVS 12-25 按最新财报重看过：撤回的那版留在存档里
     for (const code of ['ZTS', 'CVS']) expect(list.find(c => c.code === code)?.metrics.find(([key]) => key === '上轮评级存档')?.[1], code).toBe('观察（待重建）')
-    expect(list.find(c => c.code === 'PEP')?.ratioNote).toContain('已撤回')
+    expect(list.find(c => c.code === 'PEP')?.metrics.some(([key]) => key === '上轮评级存档')).toBe(true)
     // ORCL、MSFT、NVDA 已被新财报研究接管：同一份证据转为存档，写明期别，数字不丢
     expect(list.find(c => c.code === 'ORCL')?.metrics.some(([key]) => key === '上轮存档·一手现金流证据（截至 2026-08-31）')).toBe(true)
     expect(list.find(c => c.code === 'NVDA')?.metrics.some(([key]) => key === '上轮存档·一手现金流证据（截至 2026-07-26）')).toBe(true)
@@ -258,15 +259,15 @@ describe('林奇分组、港股、导出', () => {
   })
 })
 
-it('沪深复核保留未重建公司；伯特利使用最新未认证研究初稿', async () => {
+it('沪深复核保留未重建公司；安克创新使用最新未认证研究初稿', async () => {
   const manual = findCompany('cn', '603596')!
   expect(manual.scenarios).toHaveLength(3)
   expect(manual.ratioNote).toContain('不认证')
   expect(manual.metrics.some(([k]) => k === '研究复核')).toBe(true)
   expect(manual.discipline?.position).toContain('不提供个人仓位指令')
   const rows = await loadCompanies('cn')
-  const dp = rows.find(c => c.code === '605499')!
-  // 东鹏饮料已由 2026-10-07 逐家复核页取代 09-30 圆桌结论：有三情景，且标注为未认证
+  const dp = rows.find(c => c.code === '300866')!
+  // 安克创新已由 2026-10-07 逐家复核页取代 09-30 圆桌结论：有三情景，且标注为未认证
   expect(dp.scenarios).toHaveLength(3)
   expect(dp.auto).toBe(false)
   expect(dp.researchReport).toContain('cn-itucd-2026-10-07')
@@ -283,11 +284,12 @@ it('两分类40家公司在初始与异步数据都显示原件复核，亏损�
   expect(rows.find(c => c.code === '688772')?.sector).toBe('工业') // 珠海冠宇：中证 工业-电池
   for (const company of rows) {
     expect(company.auto).toBe(false)
-    // 华阳 2026-12-25 按三季报复核：10-07 的结论移进存档行
-    expect(company.code === '002906' ? company.metrics.find(([key]) => key === '上轮研究期别')?.[1] : company.asOf).toContain('2026-10-07')
-    expect(company.metrics.some(([key]) => key === (company.code === '002906' ? '上轮结论存档' : '估值认证'))).toBe(true)
+    // 华阳、伯特利 2026-12-25 按三季报复核：10-07 的结论移进存档行
+    const reviewed = ['002906', '603596'].includes(company.code)
+    expect(reviewed ? company.metrics.find(([key]) => key === '上轮研究期别')?.[1] : company.asOf).toContain('2026-10-07')
+    expect(company.metrics.some(([key]) => key === (reviewed ? '上轮结论存档' : '估值认证'))).toBe(true)
     expect(company.scenarios).toHaveLength(3)
-    expect(findCompany('cn', company.code)?.headline).toBe(company.code === '002906' ? company.metrics.find(([key]) => key === '上轮结论存档')?.[1] : company.headline)
+    expect(findCompany('cn', company.code)?.headline).toBe(reviewed ? company.metrics.find(([key]) => key === '上轮结论存档')?.[1] : company.headline)
   }
   for (const code of ['688326', '002036', '688048', '688052', '688126']) {
     expect(rows.find(c => c.code === code)?.scenarios?.every(s => scenarioPriceText(s.price).includes('[MISSING]'))).toBe(true)
@@ -306,8 +308,8 @@ it('沪深研究池提供覆盖范围并保留公司页入口', async () => {
 })
 
 it('沪深复核详情不会从历史指标重建被撤回的三情景', async () => {
-  renderAt('/research-notes/cn/605499')
-  await waitFor(() => expect(screen.getAllByText(/饮料类假设/).length).toBeGreaterThan(0))
+  renderAt('/research-notes/cn/300866')
+  await waitFor(() => expect(screen.getAllByText(/智能硬件类假设/).length).toBeGreaterThan(0))
   expect(screen.getByRole('link', { name: '查看本轮完整报告与一手来源' }).getAttribute('href')).toContain('cn-itucd-2026-10-07')
 })
 

@@ -1,5 +1,5 @@
 // 2026-12-24 第四批：按 10 月旧估价仍显得便宜的 A 股九家、美股外国公司四家，按最新财报复核。
-// 伯特利（603596）不在这里：12 月 6 日的智能驾驶笔记已按转增后股数重估，公司页直接用那一套。
+// 伯特利（603596）不在这里：当时公司页沿用 12 月 6 日的智能驾驶笔记，12 月 25 日才逐家重算（priorityLastB2.ts）。
 // 套用方式同 priority.ts；报告单独一份：public/research/cn-adr-refresh-2026-12-24/，由同一个 build-report.mjs 生成。
 import type { HoldingStudy } from './holdings'
 

@@ -38,9 +38,9 @@ describe('公司库真实数据', () => {
     expect(c.scenarios!.map(s => s.price.value)).toEqual([26.55, 60.68, 127.44])
   })
 
-  it('名单和公司页用同一套笔记情景：伯特利不再被旧情景误列成便宜', () => {
+  it('名单和公司页用同一套情景：伯特利不再被送股前的旧情景误列成便宜', () => {
     const c = list.find(x => x.code === '603596')!
-    expect(c.scenarios!.map(s => s.price.value)).toEqual([13.2, 23.9, 35.2])
+    expect(c.scenarios!.map(s => s.price.value)).toEqual([12.48, 24.15, 35])
     expect(isCheap(c)).toBe(false)
   })
 })

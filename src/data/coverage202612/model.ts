@@ -38,7 +38,7 @@ export function priceStudy({ key, model }: Study) {
   if (!fx) throw new Error(`缺少汇率假设 ${key} ${model.currency}/${currency}`)
   const unit = model.method === 'PE' ? '每股盈利' : '每股收入'
   const fxNote = fx === 1 ? `报表和报价均用 ${currency}。`
-    : model.fx ? `按 2026-12-24 的汇率，1 ${model.currency === 'USD' ? '美元' : '元人民币'}约合 ${fx.toFixed(2)} 港元。汇率变动 5%，其余条件不变时情景价同比例变动。`
+    : model.fx ? `按 2026-12-24 的汇率，1 ${model.currency === 'USD' ? '美元' : '元人民币'}约合 ${fx.toFixed(2)} ${MONEY_UNIT[currency]}。汇率变动 5%，其余条件不变时情景价同比例变动。`
       : '按研究假设 1 元人民币折合 1.10 港元。汇率变动 5%，其余条件不变时情景价同比例变动。'
   const values = model.cases.map(c => Math.round(c.driver * c.multiple * fx * 100) / 100)
   if (values.length !== 3 || values.some((v, i) => !Number.isFinite(v) || v <= 0 || (i > 0 && v <= values[i - 1]))) {

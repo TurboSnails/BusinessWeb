@@ -68,7 +68,7 @@
     }
   ],
   "asOf": "2026-12-24",
-  "generatedAt": "2026-12-25T03:06:17.077Z",
+  "generatedAt": "2026-12-25T03:22:52.602Z",
   "frequency": "daily",
   "expectedLagDays": 3,
   "calendar": "us",
@@ -901,13 +901,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -1109,13 +1109,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -1317,13 +1317,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -1525,13 +1525,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -1733,13 +1733,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -2310,13 +2310,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -2786,13 +2786,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -2994,13 +2994,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -3339,13 +3339,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -3547,13 +3547,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -3755,13 +3755,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -3963,13 +3963,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -4171,13 +4171,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -4481,13 +4481,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -4921,13 +4921,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -5129,13 +5129,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -5309,13 +5309,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -5879,13 +5879,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -6347,13 +6347,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -6527,13 +6527,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -6707,13 +6707,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -7017,13 +7017,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -7226,13 +7226,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -7434,13 +7434,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -7614,13 +7614,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -7822,13 +7822,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -8132,13 +8132,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -8312,13 +8312,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -8789,13 +8789,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -9126,13 +9126,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -9333,13 +9333,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -9540,13 +9540,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -9577,179 +9577,129 @@
       "market": "us",
       "code": "GILD",
       "name": "吉利德科学",
-      "sector": "医疗保健",
-      "currency": "USD",
       "asOf": "2026-12-24",
+      "currency": "USD",
+      "status": "conditional",
       "price": {
         "value": 163.33,
-        "date": "2026-12-24",
         "currency": "USD",
-        "source": "snap-us"
+        "date": "2026-12-24",
+        "source": "quote"
       },
       "priceRef": {
         "key": "us:GILD",
         "closeDate": "2026-12-24"
       },
-      "status": "insufficient",
-      "value": null,
-      "comparison": null,
+      "value": {
+        "low": 82.5,
+        "base": 124.2,
+        "high": 173.25,
+        "kind": "future",
+        "date": "2027-12-31",
+        "primaryMethod": "PE"
+      },
       "methods": [
         {
           "name": "PE",
-          "applicable": false,
-          "reason": "TTM EPS 或前瞻 EPS 不为正（供应商口径），PE 不适用；不以前瞻 EPS 替代正常化盈利",
-          "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
+          "applicable": true,
+          "reason": "用市盈率。2022–2025 年底是 11.8、12.1、20.0、15.1 倍，中间 13.6。基准取 13.5 倍；悲观 11 倍，低于这四年的低点；乐观 16.5 倍。",
+          "formula": "每股盈利 × PE × 汇率。报表和报价均用 USD。",
           "inputs": {
-            "quoteSymbol": "GILD",
-            "rawEpsForward": 10.12688,
-            "epsTrailingTwelveMonths": -3.17,
-            "epsForward": 10.12688,
-            "researchMultiples": {
-              "low": 18,
-              "base": 19,
-              "high": 20
-            },
-            "researchScenarioEPS": {
-              "low": 7.7,
-              "base": 8.7,
-              "high": 9.7
-            },
-            "forwardYearBound": false,
-            "researchScenarioCount": 3,
-            "yahooTrailingPE": null,
-            "yahooForwardPE": 16.128365,
-            "priceUsed": 163.33,
-            "dcfPrefillAnnualEPS": 6.86,
-            "dcfPrefillFY": "2025-12-31"
+            "fiscalYear": "FY2027",
+            "currency": "USD",
+            "fx": 1,
+            "perShare": [
+              7.5,
+              9.2,
+              10.5
+            ],
+            "multiples": [
+              11,
+              13.5,
+              16.5
+            ]
           },
-          "values": null,
           "sourceIds": [
-            "yahoo-batch",
-            "research-us"
+            "filing-1",
+            "filing-2",
+            "filing-3",
+            "filing-4"
+          ],
+          "values": [
+            82.5,
+            124.2,
+            173.25
           ]
         },
         {
           "name": "PEG",
           "applicable": false,
-          "reason": "TTM EPS 为负，PEG 无意义",
-          "formula": "PE ÷ 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": null,
-            "yahooForwardPE": 16.128365,
-            "currentForwardPEComputed": null
-          },
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
+          "sourceIds": []
         },
         {
           "name": "PB",
           "applicable": false,
-          "reason": "研发与管线价值主导，账面值对价值约束弱；不以PB定价",
-          "formula": "普通股 BVPS × 合理 PB（需 ROE/股权成本依据）",
-          "inputs": {
-            "bookValuePerShare": 10.508,
-            "yahooPriceToBook": null,
-            "currency": "USD"
-          },
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "DCF",
-          "applicable": true,
-          "reason": "有预取历史财报（FY 2025-12-31，5 年）、股数与资产负债项，可作输入；缺显式预测期、再投资率与终值假设，本批次不计值",
-          "formula": "FCFF 显式期现值 + 终值；股权价 = (EV − 债务 + 现金 − 少数权益) ÷ 摊薄股数",
-          "inputs": {
-            "fy": "2025-12-31",
-            "cash": 6437000000,
-            "debt": 26231000000,
-            "minorityInterest": -84000000,
-            "shares": 1240338614,
-            "beta": 0.484
-          },
-          "values": null,
-          "sourceIds": [
-            "dcf-prefill"
-          ]
+          "sourceIds": []
         }
       ],
-      "quality": "原研究口径（未重核）：中；HIV/PrEP 现金流质量高，Q2 经营现金流约 $36 亿；HIV 治疗需要长期把病毒压住，换药方案要担心耐药和每日依从性，专科医生往往倾向沿用熟悉的吉利德组合，而不是频繁试验新方案。",
-      "pricing": "现价 163.33（2026-12-24）；PE 不计数值：TTM EPS 或前瞻 EPS 不为正（供应商口径），PE 不适用；不以前瞻 EPS 替代正常化盈利；PEG：TTM EPS 为负，PEG 无意义；PB：研发与管线价值主导，账面值对价值约束弱；不以PB定价",
-      "expectations": "前瞻 EPS 一致预期 10.13（供应商口径）；验证节点：下季度：HIV/PrEP 与 Trodelvy 增长、收购资产节点、FCF 与净债务；持续期：FY2026 illustrative Non-GAAP EPS $8.50–8.85；Base 假设 $8.70，并对收购融资、现金消耗与整合执行折价",
-      "risk": "收购 IPR&D 未转化为收入与利润；HIV 集中度在竞争或支付压力下成为估值约束；债务与现金消耗扩大资本配置折价；收购 IPR&D 约 $111.83 亿扭曲 GAAP；HIV 集中度高",
+      "quality": "好生意，价钱偏高。约 96 美元以下才值得重新算。",
+      "pricing": "最近一年只加回二季度大收购是 8.77 美元。基准 9.2 美元，已留出约 0.7 美元买新药。",
+      "expectations": "若期末股价与报价相同，按基准 13.5 倍 PE 反推，每股盈利需达到 12.099 USD。基准假设为 9.2，均非市场一致预期。",
+      "risk": "最大反证：艾滋病药增长停下来。 接着花大钱买药，买来的研发失败。 美国压药价。",
       "assumptions": [
-        "价格 163.33（2026-12-24，供应商最后报价）",
-        "原研究资料日期：2026-09-21（原文：价格锚定 2026-09-21/22 美股收盘）"
+        "公司调整后每股盈利（约 12.51 亿股）",
+        "报表和报价均用 USD。",
+        "艾滋病药增长停下，买药又花钱。",
+        "艾滋病药稳步增长，每年照常买一些新药。",
+        "预防针放量，没有大笔收购。"
       ],
       "missing": [
-        "DCF 缺显式预测期、再投资与终值假设，未计值",
-        "PE 敏感性未计值：TTM EPS 或前瞻 EPS 不为正（供应商口径），PE 不适用；不以前瞻 EPS 替代正常化盈利",
-        "一手财报与公司公告未在本批次逐家重读（仅供应商 TTM/前瞻 EPS 与原研究）",
-        "DCF、FCF 与资本开支未纳入本批次自动计值"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "snap-us",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情，供应商最后报价）",
-          "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "id": "filing-1",
+          "title": "吉利德 2026 年第三季度业绩公告",
+          "url": "https://www.sec.gov/Archives/edgar/data/882095/000088209526000037/exhibit991earningspressrel.htm",
+          "asOf": "2026-10-29"
         },
         {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（EPS、BVPS、前瞻 EPS 一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "id": "filing-2",
+          "title": "吉利德 2026 年第二季度业绩公告",
+          "url": "https://www.sec.gov/Archives/edgar/data/882095/000088209526000028/exhibit991earningspressrel.htm",
+          "asOf": "2026-08-04"
         },
         {
-          "id": "research-us",
-          "title": "原研究公司导出（情景倍数与评级，未重估；us 口径）",
-          "url": "research/comprehensive-valuation-2026-10-22/universe-us.json",
-          "asOf": "2026-09-21"
+          "id": "filing-3",
+          "title": "吉利德 2025 年第四季度业绩公告",
+          "url": "https://www.sec.gov/Archives/edgar/data/882095/000088209526000003/exhibit991earningspressrel.htm",
+          "asOf": "2026-02-10"
         },
         {
-          "id": "lynch",
-          "title": "Lynch 增速与分类（原研究，PE 行情字段 2026-10-20 核验）",
-          "url": "data/lynch.json",
-          "asOf": "2026-10-20"
+          "id": "filing-4",
+          "title": "吉利德 2025 年第三季度业绩公告",
+          "url": "https://www.sec.gov/Archives/edgar/data/882095/000088209525000044/exhibit991earningspressrel.htm",
+          "asOf": "2025-10-30"
         },
         {
-          "id": "dcf-prefill",
-          "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
-          "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
-        },
-        {
-          "id": "dcf-auto",
-          "title": "DCF 旧自动值（字段口径未核，仅存档）",
-          "url": "data/dcf-auto.json",
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/build-company-valuations-us.py（Orca 批量脚本）",
-        "note": "程序化条件初稿：研究倍数未重估，财务分母取供应商口径；未逐家重读财报，不得标已复核"
-      },
-      "legacy": {
-        "rating": "条件关注",
-        "headline": "条件关注：买的是 HIV/PrEP 的高质量现金流，能否在收购与管线兑现后形成肿瘤和长效 HIV 的第二增长曲线",
-        "discipline": "等待价格给出更高安全边际，或连续季度验证经营与去杠杆",
-        "dcfAuto": [
-          0,
-          171.103,
-          136.883,
-          "h",
-          163.33,
-          "USD",
-          "2026-12-24",
-          0
-        ],
-        "dcfAutoNote": "旧 DCF 自动值原始数组，字段口径未核，不计入本轮估值",
-        "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-25 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {
@@ -9927,13 +9877,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -10374,13 +10324,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -10581,13 +10531,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -10618,206 +10568,129 @@
       "market": "us",
       "code": "REGN",
       "name": "再生元",
-      "sector": "医疗保健",
-      "currency": "USD",
       "asOf": "2026-12-24",
+      "currency": "USD",
+      "status": "conditional",
       "price": {
         "value": 1049.51,
-        "date": "2026-12-24",
         "currency": "USD",
-        "source": "snap-us"
+        "date": "2026-12-24",
+        "source": "quote"
       },
       "priceRef": {
         "key": "us:REGN",
         "closeDate": "2026-12-24"
       },
-      "status": "conditional",
       "value": {
-        "low": 908.62,
-        "base": 1163.04,
-        "high": 1308.42,
-        "kind": "undated",
-        "date": null,
+        "low": 675,
+        "base": 1122,
+        "high": 1482,
+        "kind": "future",
+        "date": "2027-12-31",
         "primaryMethod": "PE"
-      },
-      "comparison": {
-        "label": "敏感性价相对现价差额（估值 / 现价 − 1，未定期限）",
-        "priceValue": 1049.51,
-        "priceDate": "2026-12-24",
-        "low": -0.13,
-        "base": 0.11,
-        "high": 0.25
       },
       "methods": [
         {
           "name": "PE",
           "applicable": true,
-          "reason": "盈利为正（TTM 45.24、前瞻 72.69），可用 PE；倍数沿用原研究情景（悲观/基准/乐观 12.5×/16×/18×，未重估）；部分倍数单位省略，按假设文本的 EPS 口径视为 PE",
-          "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
+          "reason": "用市盈率。2022–2025 年底是 16.0、20.1、15.6、17.4 倍，中间 16.7。基准取 16.5 倍；悲观 13.5 倍；乐观 19 倍。第四季度的 10 亿美元不算进去。",
+          "formula": "每股盈利 × PE × 汇率。报表和报价均用 USD。",
           "inputs": {
-            "quoteSymbol": "REGN",
-            "rawEpsForward": 72.68985,
-            "epsTrailingTwelveMonths": 45.24,
-            "epsForward": 72.68985,
-            "researchMultiples": {
-              "low": 12.5,
-              "base": 16,
-              "high": 18
-            },
-            "researchScenarioEPS": {
-              "low": 56,
-              "base": 60,
-              "high": 72
-            },
-            "forwardYearBound": false,
-            "researchScenarioCount": 3,
-            "yahooTrailingPE": 23.198717,
-            "yahooForwardPE": 14.438192,
-            "priceUsed": 1049.51,
-            "dcfPrefillAnnualEPS": 47.95,
-            "dcfPrefillFY": "2025-12-31",
-            "researchBase": "原研究假设（未重估）：正常化 EPS $60.0：Dupixent 延续高增长，EYLEA HD 部分对冲传统 EYLEA 下滑，协同收入恢复完整确认",
-            "researchMultiple": "16.0×",
-            "quoteAsOf": "2026-12-24",
-            "forecastPeriod": null,
-            "targetDate": null
+            "fiscalYear": "FY2027",
+            "currency": "USD",
+            "fx": 1,
+            "perShare": [
+              50,
+              68,
+              78
+            ],
+            "multiples": [
+              13.5,
+              16.5,
+              19
+            ]
           },
-          "values": [
-            908.62,
-            1163.04,
-            1308.42
-          ],
           "sourceIds": [
-            "yahoo-batch",
-            "research-us"
+            "filing-1",
+            "filing-2",
+            "filing-3",
+            "filing-4"
+          ],
+          "values": [
+            675,
+            1122,
+            1482
           ]
         },
         {
           "name": "PEG",
-          "applicable": true,
-          "reason": "利润增速 8%（Lynch 研究口径，非独立一致预期）；PEG 与 PE 共享增长假设，不作为独立证据；目标 PEG 无同口径依据，未计值",
-          "formula": "PE ÷ 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": 8,
-            "yahooForwardPE": 14.438192,
-            "currentForwardPEComputed": 14.44
-          },
+          "applicable": false,
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
+          "sourceIds": []
         },
         {
           "name": "PB",
           "applicable": false,
-          "reason": "研发与管线价值主导，账面值对价值约束弱；不以PB定价",
-          "formula": "普通股 BVPS × 合理 PB（需 ROE/股权成本依据）",
-          "inputs": {
-            "bookValuePerShare": 333.926,
-            "yahooPriceToBook": null,
-            "currency": "USD"
-          },
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "DCF",
-          "applicable": true,
-          "reason": "有预取历史财报（FY 2025-12-31，5 年）、股数与资产负债项，可作输入；缺显式预测期、再投资率与终值假设，本批次不计值",
-          "formula": "FCFF 显式期现值 + 终值；股权价 = (EV − 债务 + 现金 − 少数权益) ÷ 摊薄股数",
-          "inputs": {
-            "fy": "2025-12-31",
-            "cash": 3659100000,
-            "debt": 1987000000,
-            "minorityInterest": null,
-            "shares": 93955110,
-            "beta": 0.656
-          },
-          "values": null,
-          "sourceIds": [
-            "dcf-prefill"
-          ]
+          "sourceIds": []
         }
       ],
-      "quality": "原研究口径（未重核）：中；Dupixent 是高质量核心增长引擎，Sanofi Development Balance 已在 Q2 全额偿还；特应性皮炎、哮喘等患者一旦用 Dupixent 控制住症状，医生通常不愿为了换药再冒复发和重新审批的风险，续方可能因此较稳。",
-      "pricing": "2026-12-24 快照的前瞻每股收益为 72.68985 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 908.62 / 1163.04 / 1308.42 USD，不计算年化回报。",
-      "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 一致预期 72.69（供应商口径）；验证节点：Dupixent 全球销售、EYLEA 2mg→HD 转化和净价、生物类似药侵蚀、自由现金流；持续期：取决于 Dupixent 延续高增长与眼科底部（EYLEA 系列合计）是否出现",
-      "risk": "EYLEA HD 增长须与传统 EYLEA 下滑、系列合计销售和净价一起看；Base/Bear 未达 2:1；EYLEA 系列合计下滑，必须看净价与患者转换；压力：悲观价 908.62 相对现价 -13.4%，倍数压缩情景而非下限，另需检融资与股权稀释",
+      "quality": "生意在变好，价钱没给余地。约 824 美元以下才值得重新算。",
+      "pricing": "最近一年 55.14 美元。基准 68 美元是开发费还清以后的常年假设。",
+      "expectations": "若期末股价与报价相同，按基准 16.5 倍 PE 反推，每股盈利需达到 63.607 USD。基准假设为 68，均非市场一致预期。",
+      "risk": "最大反证：Dupixent 增长变慢。 EYLEA 掉得更快。 在研的药失败。",
       "assumptions": [
-        "PE 倍数取原研究情景（12.5×/16×/18×，未重估，研究假设）",
-        "分母为 Yahoo 前瞻 EPS（72.69，一致预期口径，待与公司披露核对），非价格÷PE 倒推",
-        "悲观/乐观仅改变倍数，EPS 不变（不等于原研究的 EPS 与倍数同时下修/上修情景）",
-        "方法分歧：原研究基准 EPS 假设 60（未重估）与前瞻一致预期 72.69 相差 +21.1%；本批次采用一致预期口径，原研究 EPS 口径未采用",
-        "价格 1049.51（2026-12-24，供应商最后报价）",
-        "原研究资料日期：2026-09-21（原文：价格锚定 2026-09-21/22 美股收盘）"
+        "公司调整后每股盈利（约 1.056 亿股）",
+        "报表和报价均用 USD。",
+        "眼药掉得更快，Dupixent 变慢。",
+        "分成收入保持高位，眼药大致稳住。",
+        "Dupixent 接着快涨，眼药回升。"
       ],
       "missing": [
-        "核对同一证券的预测期、每股盈利口径及倍数适用日。",
-        "DCF 缺显式预测期、再投资与终值假设，未计值",
-        "一手财报与公司公告未在本批次逐家重读（仅供应商 TTM/前瞻 EPS 与原研究）",
-        "DCF、FCF 与资本开支未纳入本批次自动计值"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "snap-us",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情，供应商最后报价）",
-          "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "id": "filing-1",
+          "title": "再生元 2026 年第三季度业绩公告",
+          "url": "https://www.sec.gov/Archives/edgar/data/872589/000087258926000032/exhibit991q32026.htm",
+          "asOf": "2026-10-30"
         },
         {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（EPS、BVPS、前瞻 EPS 一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "id": "filing-2",
+          "title": "再生元 2025 年第四季度业绩公告",
+          "url": "https://www.sec.gov/Archives/edgar/data/872589/000087258926000004/exhibit991q42025.htm",
+          "asOf": "2026-02-10"
         },
         {
-          "id": "research-us",
-          "title": "历史导出，仅供对照。本次取值见方法输入与当期研究情景",
-          "url": "research/comprehensive-valuation-2026-10-22/universe-us.json",
-          "asOf": "2026-10-22"
+          "id": "filing-3",
+          "title": "和赛诺菲协议修订公告",
+          "url": "https://www.sec.gov/Archives/edgar/data/872589/000110465926113895/tm2627077d1_8k.htm",
+          "asOf": "2026-10-06"
         },
         {
-          "id": "lynch",
-          "title": "Lynch 增速与分类（原研究，PE 行情字段 2026-10-20 核验）",
-          "url": "data/lynch.json",
-          "asOf": "2026-10-20"
+          "id": "filing-4",
+          "title": "再生元 2026 年第二季度业绩公告",
+          "url": "https://www.sec.gov/Archives/edgar/data/872589/000087258926000023/exhibit991q22026.htm",
+          "asOf": "2026-07-30"
         },
         {
-          "id": "dcf-prefill",
-          "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
-          "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
-        },
-        {
-          "id": "dcf-auto",
-          "title": "DCF 旧自动值（字段口径未核，仅存档）",
-          "url": "data/dcf-auto.json",
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/build-company-valuations-us.py（Orca 批量脚本）",
-        "note": "已按快照分母和原研究倍数或股息率复算三档。未核定兑现日，未重新认证财务预测。"
-      },
-      "legacy": {
-        "rating": "条件关注",
-        "headline": "条件关注：买的是 Dupixent 持续放量 + 平台研发能力，能否在 EYLEA 系列承压时仍维持高质量、低杠杆的复利；Base/Bear 1.65:1 未达 2:1",
-        "discipline": "约 $760 以下，或眼科合计降幅收窄、Dupixent 延续高增，使 Base/Bear 升至约 2:1",
-        "dcfAuto": [
-          0,
-          681.639,
-          545.311,
-          "h",
-          1049.51,
-          "USD",
-          "2026-12-24",
-          0
-        ],
-        "dcfAutoNote": "旧 DCF 自动值原始数组，字段口径未核，不计入本轮估值",
-        "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-25 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {
@@ -10995,13 +10868,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -11173,13 +11046,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -11510,13 +11383,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -11854,13 +11727,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -12061,13 +11934,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -12235,206 +12108,122 @@
       "market": "us",
       "code": "IDXX",
       "name": "爱德士",
-      "sector": "医疗保健",
-      "currency": "USD",
       "asOf": "2026-12-24",
+      "currency": "USD",
+      "status": "conditional",
       "price": {
         "value": 732.14,
-        "date": "2026-12-24",
         "currency": "USD",
-        "source": "snap-us"
+        "date": "2026-12-24",
+        "source": "quote"
       },
       "priceRef": {
         "key": "us:IDXX",
         "closeDate": "2026-12-24"
       },
-      "status": "conditional",
       "value": {
-        "low": 473,
-        "base": 591.25,
-        "high": 675.72,
-        "kind": "undated",
-        "date": null,
+        "low": 510,
+        "base": 748,
+        "high": 925,
+        "kind": "future",
+        "date": "2027-12-31",
         "primaryMethod": "PE"
-      },
-      "comparison": {
-        "label": "敏感性价相对现价差额（估值 / 现价 − 1，未定期限）",
-        "priceValue": 732.14,
-        "priceDate": "2026-12-24",
-        "low": -0.35,
-        "base": -0.19,
-        "high": -0.08
       },
       "methods": [
         {
           "name": "PE",
           "applicable": true,
-          "reason": "盈利为正（TTM 14.84、前瞻 16.89），可用 PE；倍数沿用原研究情景（悲观/基准/乐观 28×/35×/40×，未重估）；部分倍数单位省略，按假设文本的 EPS 口径视为 PE",
-          "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
+          "reason": "用市盈率。2022–2025 年底是 50.8、55.2、38.7、51.7 倍，中间 51.25。看病次数在少，基准取 44 倍；悲观 34 倍，接近今年低点的约 35.5 倍；乐观 50 倍。",
+          "formula": "每股盈利 × PE × 汇率。报表和报价均用 USD。",
           "inputs": {
-            "quoteSymbol": "IDXX",
-            "rawEpsForward": 16.8929,
-            "epsTrailingTwelveMonths": 14.84,
-            "epsForward": 16.8929,
-            "researchMultiples": {
-              "low": 28,
-              "base": 35,
-              "high": 40
-            },
-            "researchScenarioEPS": {
-              "low": 13.5,
-              "base": 15,
-              "high": 16
-            },
-            "forwardYearBound": false,
-            "researchScenarioCount": 3,
-            "yahooTrailingPE": 49.33558,
-            "yahooForwardPE": 43.3401,
-            "priceUsed": 732.14,
-            "dcfPrefillAnnualEPS": 13.45,
-            "dcfPrefillFY": "2025-12-31",
-            "researchBase": "原研究假设（未重估）：EPS $15.0：约 10% 有机增长与利润扩张延续",
-            "researchMultiple": "35×",
-            "quoteAsOf": "2026-12-24",
-            "forecastPeriod": null,
-            "targetDate": null
+            "fiscalYear": "FY2027",
+            "currency": "USD",
+            "fx": 1,
+            "perShare": [
+              15,
+              17,
+              18.5
+            ],
+            "multiples": [
+              34,
+              44,
+              50
+            ]
           },
-          "values": [
-            473,
-            591.25,
-            675.72
-          ],
           "sourceIds": [
-            "yahoo-batch",
-            "research-us"
+            "filing-1",
+            "filing-2",
+            "filing-3"
+          ],
+          "values": [
+            510,
+            748,
+            925
           ]
         },
         {
           "name": "PEG",
-          "applicable": true,
-          "reason": "利润增速 18%（Lynch 研究口径，非独立一致预期）；PEG 与 PE 共享增长假设，不作为独立证据；目标 PEG 无同口径依据，未计值",
-          "formula": "PE ÷ 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": 18,
-            "yahooForwardPE": 43.3401,
-            "currentForwardPEComputed": 43.34
-          },
+          "applicable": false,
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
+          "sourceIds": []
         },
         {
           "name": "PB",
           "applicable": false,
-          "reason": "研发与管线价值主导，账面值对价值约束弱；不以PB定价",
-          "formula": "普通股 BVPS × 合理 PB（需 ROE/股权成本依据）",
-          "inputs": {
-            "bookValuePerShare": 23.724,
-            "yahooPriceToBook": null,
-            "currency": "USD"
-          },
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "DCF",
-          "applicable": true,
-          "reason": "有预取历史财报（FY 2025-12-31，5 年）、股数与资产负债项，可作输入；缺显式预测期、再投资率与终值假设，本批次不计值",
-          "formula": "FCFF 显式期现值 + 终值；股权价 = (EV − 债务 + 现金 − 少数权益) ÷ 摊薄股数",
-          "inputs": {
-            "fy": "2025-12-31",
-            "cash": 197536000,
-            "debt": 450000000,
-            "minorityInterest": null,
-            "shares": 78786265,
-            "beta": 0.728
-          },
-          "values": null,
-          "sourceIds": [
-            "dcf-prefill"
-          ]
+          "sourceIds": []
         }
       ],
-      "quality": "原研究口径（未重核）：中；高复购、高切换成本；毛利率 64.1%、营业利润率 35.0%；上半年 FCF 5.57 亿；假设：VetLab 装机—试剂耗材复购与参考实验室切换成本支撑渗透率溢价；证伪：美国同店就诊量持续下滑且检测量/净价无法对冲",
-      "pricing": "2026-12-24 快照的前瞻每股收益为 16.8929 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 473 / 591.25 / 675.72 USD，不计算年化回报。",
-      "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 一致预期 16.89（供应商口径）；验证节点：下一季度：美国同店就诊量、CAG 诊断经常性收入、净价 vs 检测量；持续期：约 10% 有机增长与利润扩张延续为 Base 假设",
-      "risk": "就诊量下行扩大时，渗透率和净价难以对冲；美国同店临床就诊量约 −1.3%，增长靠渗透率与约 4% 净价覆盖；压力：悲观价 473.0 相对现价 -35.4%，倍数压缩情景而非下限，另需检融资与股权稀释",
+      "quality": "好公司，价钱偏高。约 589 美元以下才值得重新算。",
+      "pricing": "最近一年每股 14.84 美元。基准 17 美元是往后约两年的假设，多约一成五。",
+      "expectations": "若期末股价与报价相同，按基准 44 倍 PE 反推，每股盈利需达到 16.640 USD。基准假设为 17，均非市场一致预期。",
+      "risk": "最大反证：看病次数接着少，提价也提不动。 市场不愿再给 49 倍。 利润增长变慢。",
       "assumptions": [
-        "PE 倍数取原研究情景（28×/35×/40×，未重估，研究假设）",
-        "分母为 Yahoo 前瞻 EPS（16.89，一致预期口径，待与公司披露核对），非价格÷PE 倒推",
-        "悲观/乐观仅改变倍数，EPS 不变（不等于原研究的 EPS 与倍数同时下修/上修情景）",
-        "方法分歧：原研究基准 EPS 假设 15（未重估）与前瞻一致预期 16.89 相差 +12.6%；本批次采用一致预期口径，原研究 EPS 口径未采用",
-        "价格 732.14（2026-12-24，供应商最后报价）",
-        "原研究资料日期：2026-09-21（原文：价格锚定 2026-09-21/22 美股收盘）"
+        "账面每股盈利（约 7,905 万股）",
+        "报表和报价均用 USD。",
+        "看病接着少，利润几乎不长。",
+        "靠多做检查和涨价，利润稳步增加。",
+        "看病次数回升，机器带来更多用品销售。"
       ],
       "missing": [
-        "核对同一证券的预测期、每股盈利口径及倍数适用日。",
-        "DCF 缺显式预测期、再投资与终值假设，未计值",
-        "一手财报与公司公告未在本批次逐家重读（仅供应商 TTM/前瞻 EPS 与原研究）",
-        "DCF、FCF 与资本开支未纳入本批次自动计值"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "snap-us",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情，供应商最后报价）",
-          "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "id": "filing-1",
+          "title": "爱德士 2026 年第三季度业绩公告",
+          "url": "https://www.sec.gov/Archives/edgar/data/874716/000110465926120892/tm2628647d1_ex99-1.htm",
+          "asOf": "2026-11-02"
         },
         {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（EPS、BVPS、前瞻 EPS 一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "id": "filing-2",
+          "title": "爱德士第三季度电话会书面发言",
+          "url": "https://d1io3yog0oux5.cloudfront.net/_197cd0e08cb780d9e0b6b1ff4774eb03/idexx/db/3734/35335/prepared_remarks/Q3%2726_Earnings_Call_Prepared_Remarks.pdf",
+          "asOf": "2026-11-02"
         },
         {
-          "id": "research-us",
-          "title": "历史导出，仅供对照。本次取值见方法输入与当期研究情景",
-          "url": "research/comprehensive-valuation-2026-10-22/universe-us.json",
-          "asOf": "2026-10-22"
+          "id": "filing-3",
+          "title": "爱德士 2025 年第四季度业绩公告",
+          "url": "https://www.sec.gov/Archives/edgar/data/874716/000110465926008904/tm264623d1_ex99-1.htm",
+          "asOf": "2026-02-02"
         },
         {
-          "id": "lynch",
-          "title": "Lynch 增速与分类（原研究，PE 行情字段 2026-10-20 核验）",
-          "url": "data/lynch.json",
-          "asOf": "2026-10-20"
-        },
-        {
-          "id": "dcf-prefill",
-          "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
-          "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
-        },
-        {
-          "id": "dcf-auto",
-          "title": "DCF 旧自动值（字段口径未核，仅存档）",
-          "url": "data/dcf-auto.json",
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/build-company-valuations-us.py（Orca 批量脚本）",
-        "note": "已按快照分母和原研究倍数或股息率复算三档。未核定兑现日，未重新认证财务预测。"
-      },
-      "legacy": {
-        "rating": "条件关注",
-        "headline": "条件关注，不宜因“好公司”直接追买：约 10% 收入增长主要依赖诊断渗透率和净价覆盖美国就诊量走弱，约 36× TTM PE 容错有限",
-        "discipline": "需等待估值回落、美国就诊量企稳，或产品利用率继续加速且足以覆盖估值风险",
-        "dcfAuto": [
-          0,
-          273.701,
-          218.96,
-          "h",
-          732.14,
-          "USD",
-          "2026-12-24",
-          0
-        ],
-        "dcfAutoNote": "旧 DCF 自动值原始数组，字段口径未核，不计入本轮估值",
-        "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-25 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {
@@ -12742,13 +12531,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -13079,13 +12868,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -13116,206 +12905,129 @@
       "market": "us",
       "code": "STE",
       "name": "史帝瑞",
-      "sector": "医疗保健",
-      "currency": "USD",
       "asOf": "2026-12-24",
+      "currency": "USD",
+      "status": "conditional",
       "price": {
         "value": 252.4,
-        "date": "2026-12-24",
         "currency": "USD",
-        "source": "snap-us"
+        "date": "2026-12-24",
+        "source": "quote"
       },
       "priceRef": {
         "key": "us:STE",
         "closeDate": "2026-12-24"
       },
-      "status": "conditional",
       "value": {
-        "low": 211.95,
-        "base": 261.82,
-        "high": 299.22,
-        "kind": "undated",
-        "date": null,
+        "low": 209,
+        "base": 282.9,
+        "high": 325,
+        "kind": "future",
+        "date": "2027-12-31",
         "primaryMethod": "PE"
-      },
-      "comparison": {
-        "label": "敏感性价相对现价差额（估值 / 现价 − 1，未定期限）",
-        "priceValue": 252.4,
-        "priceDate": "2026-12-24",
-        "low": -0.16,
-        "base": 0.04,
-        "high": 0.19
       },
       "methods": [
         {
           "name": "PE",
           "applicable": true,
-          "reason": "盈利为正（TTM 8.43、前瞻 12.47），可用 PE；倍数沿用原研究情景（悲观/基准/乐观 17×/21×/24×，未重估）；部分倍数单位省略，按假设文本的 EPS 口径视为 PE",
-          "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
+          "reason": "用市盈率。2022–2025 年底是 22.5、24.9、22.3、24.9 倍，中间 23.7。基准取 23 倍；悲观 19 倍，接近今年低点的约 19.1 倍；乐观 25 倍。",
+          "formula": "每股盈利 × PE × 汇率。报表和报价均用 USD。",
           "inputs": {
-            "quoteSymbol": "STE",
-            "rawEpsForward": 12.46752,
-            "epsTrailingTwelveMonths": 8.43,
-            "epsForward": 12.46752,
-            "researchMultiples": {
-              "low": 17,
-              "base": 21,
-              "high": 24
-            },
-            "researchScenarioEPS": {
-              "low": 10.7,
-              "base": 11.7,
-              "high": 12.5
-            },
-            "forwardYearBound": false,
-            "researchScenarioCount": 3,
-            "yahooTrailingPE": 29.940685,
-            "yahooForwardPE": 20.244604,
-            "priceUsed": 252.4,
-            "dcfPrefillAnnualEPS": 8.06,
-            "dcfPrefillFY": "2026-03-31",
-            "researchBase": "原研究假设（未重估）：EPS $11.70",
-            "researchMultiple": "21×",
-            "quoteAsOf": "2026-12-24",
-            "forecastPeriod": null,
-            "targetDate": null
+            "fiscalYear": "FY2027",
+            "currency": "USD",
+            "fx": 1,
+            "perShare": [
+              11,
+              12.3,
+              13
+            ],
+            "multiples": [
+              19,
+              23,
+              25
+            ]
           },
-          "values": [
-            211.95,
-            261.82,
-            299.22
-          ],
           "sourceIds": [
-            "yahoo-batch",
-            "research-us"
+            "filing-1",
+            "filing-2",
+            "filing-3",
+            "filing-4"
+          ],
+          "values": [
+            209,
+            282.9,
+            325
           ]
         },
         {
           "name": "PEG",
-          "applicable": true,
-          "reason": "利润增速 21%（Lynch 研究口径，非独立一致预期）；PEG 与 PE 共享增长假设，不作为独立证据；目标 PEG 无同口径依据，未计值",
-          "formula": "PE ÷ 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": 21,
-            "yahooForwardPE": 20.244604,
-            "currentForwardPEComputed": 20.24
-          },
+          "applicable": false,
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
+          "sourceIds": []
         },
         {
           "name": "PB",
           "applicable": false,
-          "reason": "研发与管线价值主导，账面值对价值约束弱；不以PB定价",
-          "formula": "普通股 BVPS × 合理 PB（需 ROE/股权成本依据）",
-          "inputs": {
-            "bookValuePerShare": 74.74,
-            "yahooPriceToBook": null,
-            "currency": "USD"
-          },
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "DCF",
-          "applicable": true,
-          "reason": "有预取历史财报（FY 2026-03-31，5 年）、股数与资产负债项，可作输入；缺显式预测期、再投资率与终值假设，本批次不计值",
-          "formula": "FCFF 显式期现值 + 终值；股权价 = (EV − 债务 + 现金 − 少数权益) ÷ 摊薄股数",
-          "inputs": {
-            "fy": "2026-03-31",
-            "cash": 531100000,
-            "debt": 1893400000,
-            "minorityInterest": 14400000,
-            "shares": 97107020,
-            "beta": 0.578
-          },
-          "values": null,
-          "sourceIds": [
-            "dcf-prefill"
-          ]
+          "sourceIds": []
         }
       ],
-      "quality": "原研究口径（未重核）：中；经常性收入占比高（服务 + 耗材约 79%）；调整后 EPS +11%，毛利率约 46.0%、EBIT 利润率 23.8%；假设：医院灭菌/感染防控的服务+耗材经常性收入与合规壁垒支撑利润韧性；证伪：资本设备订单持续不转收入、AST 去库存延长且高 Capex 下 FCF 失守",
-      "pricing": "2026-12-24 快照的前瞻每股收益为 12.46752 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 211.95 / 261.82 / 299.22 USD，不计算年化回报。",
-      "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 一致预期 12.47（供应商口径）；验证节点：下一季度：backlog 与设备订单、AST 去库存、FCF/Capex、毛利率、重组成本；持续期：FY2027 指引收入 +7%–8%，调整后 EPS $11.10–11.30",
-      "risk": "设备节奏风险；北卡配方化学品中心投资使 Capex 和重组现金支出提高；关税、通胀、EO 监管；资本设备订单与 AST 去库存待验证；FY2027 资本开支由约 3.75 亿升至约 4.50 亿，FCF 指引降至约 8.0 亿；压力：悲观价 211.95 相对现价 -16.0%，倍数压缩情景而非下限，另需检融资与股权稀释",
+      "quality": "好生意，价钱略高于便宜价。约 234 美元以下才值得重新算。",
+      "pricing": "最近一年 10.89 美元。基准 12.3 美元看到 2028 年 3 月的财年。",
+      "expectations": "若期末股价与报价相同，按基准 23 倍 PE 反推，每股盈利需达到 10.974 USD。基准假设为 12.3，均非市场一致预期。",
+      "risk": "最大反证：灭菌服务接着变慢。 收购后利息变多。 使用灭菌气体的诉讼再出现。",
       "assumptions": [
-        "PE 倍数取原研究情景（17×/21×/24×，未重估，研究假设）",
-        "分母为 Yahoo 前瞻 EPS（12.47，一致预期口径，待与公司披露核对），非价格÷PE 倒推",
-        "悲观/乐观仅改变倍数，EPS 不变（不等于原研究的 EPS 与倍数同时下修/上修情景）",
-        "方法分歧：原研究基准 EPS 假设 11.7（未重估）与前瞻一致预期 12.47 相差 +6.6%；本批次采用一致预期口径，原研究 EPS 口径未采用",
-        "价格 252.4（2026-12-24，供应商最后报价）",
-        "原研究资料日期：2026-09-21（原文：价格锚定 2026-09-21/22 美股收盘）"
+        "公司调整后每股盈利（约 9,760 万股）",
+        "报表和报价均用 USD。",
+        "灭菌服务变慢，利息变多，利润几乎不长。",
+        "收入照常增长，利润稳步增加。",
+        "药厂业务保持快，收购见效。"
       ],
       "missing": [
-        "核对同一证券的预测期、每股盈利口径及倍数适用日。",
-        "DCF 缺显式预测期、再投资与终值假设，未计值",
-        "一手财报与公司公告未在本批次逐家重读（仅供应商 TTM/前瞻 EPS 与原研究）",
-        "DCF、FCF 与资本开支未纳入本批次自动计值"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "snap-us",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情，供应商最后报价）",
-          "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "id": "filing-1",
+          "title": "史帝瑞 2027 财年第二季业绩公告",
+          "url": "https://www.sec.gov/Archives/edgar/data/1757898/000162828026070220/ste9302026ex991.htm",
+          "asOf": "2026-11-04"
         },
         {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（EPS、BVPS、前瞻 EPS 一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "id": "filing-2",
+          "title": "史帝瑞 2026 财年业绩公告",
+          "url": "https://www.sec.gov/Archives/edgar/data/1757898/000162828026033580/ste03312026ex991.htm",
+          "asOf": "2026-05-11"
         },
         {
-          "id": "research-us",
-          "title": "历史导出，仅供对照。本次取值见方法输入与当期研究情景",
-          "url": "research/comprehensive-valuation-2026-10-22/universe-us.json",
-          "asOf": "2026-10-22"
+          "id": "filing-3",
+          "title": "收购 Xodus 完成公告",
+          "url": "https://www.sec.gov/Archives/edgar/data/1757898/000119312526492126/d155495d8k.htm",
+          "asOf": "2026-12-09"
         },
         {
-          "id": "lynch",
-          "title": "Lynch 增速与分类（原研究，PE 行情字段 2026-10-20 核验）",
-          "url": "data/lynch.json",
-          "asOf": "2026-10-20"
+          "id": "filing-4",
+          "title": "发行票据公告",
+          "url": "https://www.sec.gov/Archives/edgar/data/1757898/000119312526475644/d192297d8k.htm",
+          "asOf": "2026-11-24"
         },
         {
-          "id": "dcf-prefill",
-          "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
-          "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
-        },
-        {
-          "id": "dcf-auto",
-          "title": "DCF 旧自动值（字段口径未核，仅存档）",
-          "url": "data/dcf-auto.json",
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/build-company-valuations-us.py（Orca 批量脚本）",
-        "note": "已按快照分母和原研究倍数或股息率复算三档。未核定兑现日，未重新认证财务预测。"
-      },
-      "legacy": {
-        "rating": "条件关注",
-        "headline": "条件关注：服务和耗材型业务支撑盈利韧性、估值已回落，但资本设备、AST 需求和高资本开支后的 FCF 仍需验证；Base/Bear 约 1.56:1",
-        "discipline": "价格回落，或 FY2027 业绩与 FCF 在高 Capex 阶段仍持续兑现",
-        "dcfAuto": [
-          0,
-          246.119,
-          196.895,
-          "h",
-          252.4,
-          "USD",
-          "2026-12-24",
-          0
-        ],
-        "dcfAutoNote": "旧 DCF 自动值原始数组，字段口径未核，不计入本轮估值",
-        "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-25 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {
@@ -13493,13 +13205,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -13700,13 +13412,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -13907,13 +13619,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -14251,13 +13963,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -14458,13 +14170,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -14638,13 +14350,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -14845,13 +14557,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -15052,13 +14764,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -15089,206 +14801,122 @@
       "market": "us",
       "code": "A",
       "name": "安捷伦",
-      "sector": "医疗保健",
-      "currency": "USD",
       "asOf": "2026-12-24",
+      "currency": "USD",
+      "status": "conditional",
       "price": {
         "value": 185.35,
-        "date": "2026-12-24",
         "currency": "USD",
-        "source": "snap-us"
+        "date": "2026-12-24",
+        "source": "quote"
       },
       "priceRef": {
         "key": "us:A",
         "closeDate": "2026-12-24"
       },
-      "status": "conditional",
       "value": {
-        "low": 135.74,
-        "base": 180.98,
-        "high": 211.14,
-        "kind": "undated",
-        "date": null,
+        "low": 120.95,
+        "base": 172.5,
+        "high": 207.2,
+        "kind": "future",
+        "date": "2027-12-31",
         "primaryMethod": "PE"
-      },
-      "comparison": {
-        "label": "敏感性价相对现价差额（估值 / 现价 − 1，未定期限）",
-        "priceValue": 185.35,
-        "priceDate": "2026-12-24",
-        "low": -0.27,
-        "base": -0.02,
-        "high": 0.14
       },
       "methods": [
         {
           "name": "PE",
           "applicable": true,
-          "reason": "盈利为正（TTM 5.15、前瞻 7.54），可用 PE；倍数沿用原研究情景（悲观/基准/乐观 18×/24×/28×，未重估）；部分倍数单位省略，按假设文本的 EPS 口径视为 PE",
-          "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
+          "reason": "用市盈率。2022–2025 年底是 28.7、25.6、25.4、24.3 倍，中间 25.5。基准取 25 倍；悲观 20.5 倍，高于今年低点的约 19.5 倍；乐观 28 倍。",
+          "formula": "每股盈利 × PE × 汇率。报表和报价均用 USD。",
           "inputs": {
-            "quoteSymbol": "A",
-            "rawEpsForward": 7.54084,
-            "epsTrailingTwelveMonths": 5.15,
-            "epsForward": 7.54084,
-            "researchMultiples": {
-              "low": 18,
-              "base": 24,
-              "high": 28
-            },
-            "researchScenarioEPS": {
-              "low": 5.6,
-              "base": 6.4,
-              "high": 7.1
-            },
-            "forwardYearBound": false,
-            "researchScenarioCount": 3,
-            "yahooTrailingPE": 35.99029,
-            "yahooForwardPE": 24.57949,
-            "priceUsed": 185.35,
-            "dcfPrefillAnnualEPS": 5.18,
-            "dcfPrefillFY": "2026-10-31",
-            "researchBase": "原研究假设（未重估）：EPS $6.40：核心增长 5.8%–6.0%、利润率扩张 >100bp",
-            "researchMultiple": "24×",
-            "quoteAsOf": "2026-12-24",
-            "forecastPeriod": null,
-            "targetDate": null
+            "fiscalYear": "FY2027",
+            "currency": "USD",
+            "fx": 1,
+            "perShare": [
+              5.9,
+              6.9,
+              7.4
+            ],
+            "multiples": [
+              20.5,
+              25,
+              28
+            ]
           },
-          "values": [
-            135.74,
-            180.98,
-            211.14
-          ],
           "sourceIds": [
-            "yahoo-batch",
-            "research-us"
+            "filing-1",
+            "filing-2",
+            "filing-3"
+          ],
+          "values": [
+            120.95,
+            172.5,
+            207.2
           ]
         },
         {
           "name": "PEG",
-          "applicable": true,
-          "reason": "利润增速 12%（Lynch 研究口径，非独立一致预期）；PEG 与 PE 共享增长假设，不作为独立证据；目标 PEG 无同口径依据，未计值",
-          "formula": "PE ÷ 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": 12,
-            "yahooForwardPE": 24.57949,
-            "currentForwardPEComputed": 24.58
-          },
+          "applicable": false,
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
+          "sourceIds": []
         },
         {
           "name": "PB",
           "applicable": false,
-          "reason": "研发与管线价值主导，账面值对价值约束弱；不以PB定价",
-          "formula": "普通股 BVPS × 合理 PB（需 ROE/股权成本依据）",
-          "inputs": {
-            "bookValuePerShare": 27.696,
-            "yahooPriceToBook": null,
-            "currency": "USD"
-          },
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "DCF",
-          "applicable": true,
-          "reason": "有预取历史财报（FY 2026-10-31，5 年）、股数与资产负债项，可作输入；缺显式预测期、再投资率与终值假设，本批次不计值",
-          "formula": "FCFF 显式期现值 + 终值；股权价 = (EV − 债务 + 现金 − 少数权益) ÷ 摊薄股数",
-          "inputs": {
-            "fy": "2026-10-31",
-            "cash": 1847000000,
-            "debt": 3650000000,
-            "minorityInterest": null,
-            "shares": 281521821,
-            "beta": 0.894
-          },
-          "values": null,
-          "sourceIds": [
-            "dcf-prefill"
-          ]
+          "sourceIds": []
         }
       ],
-      "quality": "原研究口径（未重核）：中；FCF 转化率 96%、净杠杆约 1.0×；book-to-bill 连续 10 个季度 ≥1.0；实验室买下一台色谱或质谱后，方法开发、耗材型号和工程师服务都会围着这台机器转，再换品牌等于重做一部分标准方法，安捷伦可能因此锁定后续耗材与服务。",
-      "pricing": "2026-12-24 快照的前瞻每股收益为 7.54084 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 135.74 / 180.98 / 211.14 USD，不计算年化回报。",
-      "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 一致预期 7.54（供应商口径）；验证节点：约 11 月底 FY2026 Q4：核心增长指引、Advanced Therapeutics、Biocare 并表；持续期：FY2026 核心增长 5.8%–6.0%；指引 EPS $6.18–6.21（剔除退款 $6.12–6.15）",
-      "risk": "关税退款被误读为可持续利润率；学术/政府与欧洲持续疲弱；Biocare 整合不及预期；Q3 非 GAAP EPS $1.62 含 $0.06 关税退款；Base 价值 $153.60 低于现价 5.1%；压力：悲观价 135.74 相对现价 -26.8%，倍数压缩情景而非下限，另需检融资与股权稀释",
+      "quality": "生意好转，价钱已经先走了。约 138 美元以下才值得重新算。",
+      "pricing": "2026 财年 6.34 美元，下财年目标 6.73 到 6.86。基准取 6.9 美元。",
+      "expectations": "若期末股价与报价相同，按基准 25 倍 PE 反推，每股盈利需达到 7.414 USD。基准假设为 6.9，均非市场一致预期。",
+      "risk": "最大反证：增速又慢下来，倍数跌回常见水平。 中国需求变弱。 药厂和实验室少花钱。",
       "assumptions": [
-        "PE 倍数取原研究情景（18×/24×/28×，未重估，研究假设）",
-        "分母为 Yahoo 前瞻 EPS（7.54，一致预期口径，待与公司披露核对），非价格÷PE 倒推",
-        "悲观/乐观仅改变倍数，EPS 不变（不等于原研究的 EPS 与倍数同时下修/上修情景）",
-        "方法分歧：原研究基准 EPS 假设 6.4（未重估）与前瞻一致预期 7.54 相差 +17.8%；本批次采用一致预期口径，原研究 EPS 口径未采用",
-        "价格 185.35（2026-12-24，供应商最后报价）",
-        "原研究资料日期：2026-09-21（原文：价格锚定 2026-09-21/22 美股收盘）"
+        "公司调整后每股盈利（约 2.83 亿股）",
+        "报表和报价均用 USD。",
+        "实验室少花钱，利润退回去一些。",
+        "略好于公司目标。",
+        "需求继续回暖，收入增速保持高位。"
       ],
       "missing": [
-        "核对同一证券的预测期、每股盈利口径及倍数适用日。",
-        "DCF 缺显式预测期、再投资与终值假设，未计值",
-        "一手财报与公司公告未在本批次逐家重读（仅供应商 TTM/前瞻 EPS 与原研究）",
-        "DCF、FCF 与资本开支未纳入本批次自动计值"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "snap-us",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情，供应商最后报价）",
-          "url": "src/data/companyMarketSnapshot.json",
+          "id": "filing-1",
+          "title": "安捷伦 2026 财年第四季业绩公告",
+          "url": "https://www.sec.gov/Archives/edgar/data/1090872/000109087226000082/exhibit991-q426pressrelease.htm",
+          "asOf": "2026-11-23"
+        },
+        {
+          "id": "filing-2",
+          "title": "安捷伦 2026 财年年报",
+          "url": "https://www.sec.gov/Archives/edgar/data/1090872/000109087226000108/a-20261031.htm",
+          "asOf": "2026-12-21"
+        },
+        {
+          "id": "filing-3",
+          "title": "腾讯日线股价",
+          "url": "https://web.ifzq.gtimg.cn/appstock/app/kline/kline?param=usA.N,day,,,320",
           "asOf": "2026-12-24"
         },
         {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（EPS、BVPS、前瞻 EPS 一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
-        },
-        {
-          "id": "research-us",
-          "title": "历史导出，仅供对照。本次取值见方法输入与当期研究情景",
-          "url": "research/comprehensive-valuation-2026-10-22/universe-us.json",
-          "asOf": "2026-10-22"
-        },
-        {
-          "id": "lynch",
-          "title": "Lynch 增速与分类（原研究，PE 行情字段 2026-10-20 核验）",
-          "url": "data/lynch.json",
-          "asOf": "2026-10-20"
-        },
-        {
-          "id": "dcf-prefill",
-          "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
-          "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
-        },
-        {
-          "id": "dcf-auto",
-          "title": "DCF 旧自动值（字段口径未核，仅存档）",
-          "url": "data/dcf-auto.json",
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/build-company-valuations-us.py（Orca 批量脚本）",
-        "note": "已按快照分母和原研究倍数或股息率复算三档。未核定兑现日，未重新认证财务预测。"
-      },
-      "legacy": {
-        "rating": "条件关注",
-        "headline": "条件关注：盈利质量高、指引上调，但 Q3 EPS 含关税退款，且 Base 价值已低于现价，不满足首次介入赔率",
-        "discipline": "剔除关税退款后核心利润率扩张获 Q4 验证，且价格回落至可提供约 2:1 赔率的水平（当前不满足）",
-        "dcfAuto": [
-          0,
-          66.3014,
-          53.0411,
-          "h",
-          185.35,
-          "USD",
-          "2026-12-24",
-          0
-        ],
-        "dcfAutoNote": "旧 DCF 自动值原始数组，字段口径未核，不计入本轮估值",
-        "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-25 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {
@@ -15466,13 +15094,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -15677,13 +15305,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -15884,13 +15512,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -16092,13 +15720,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -16300,13 +15928,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -16508,13 +16136,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -16716,13 +16344,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -16923,13 +16551,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -17130,13 +16758,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -17310,13 +16938,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -17518,13 +17146,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -17725,13 +17353,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -17897,13 +17525,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -18069,13 +17697,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -18241,13 +17869,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -18552,13 +18180,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -18724,13 +18352,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -18896,13 +18524,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -19068,13 +18696,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -19240,13 +18868,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -20233,7 +19861,7 @@
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -20581,7 +20209,7 @@
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -21667,7 +21295,7 @@
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -21980,7 +21608,7 @@
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -22163,7 +21791,7 @@
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -22346,7 +21974,7 @@
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -22666,7 +22294,7 @@
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -22849,7 +22477,7 @@
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -23032,7 +22660,7 @@
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -23345,7 +22973,7 @@
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -23528,7 +23156,7 @@
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -23711,7 +23339,7 @@
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -24024,7 +23652,7 @@
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -24207,7 +23835,7 @@
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -24390,7 +24018,7 @@
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -24573,7 +24201,7 @@
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -24756,7 +24384,7 @@
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -24935,7 +24563,7 @@
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -25114,7 +24742,7 @@
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -26084,7 +25712,7 @@
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -26291,7 +25919,7 @@
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -26628,7 +26256,7 @@
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -26837,7 +26465,7 @@
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -27146,7 +26774,7 @@
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -27618,13 +27246,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -27955,13 +27583,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -28162,13 +27790,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -28369,13 +27997,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -28576,13 +28204,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -28783,13 +28411,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -28963,13 +28591,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -29143,13 +28771,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -29323,13 +28951,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -29763,13 +29391,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -29943,13 +29571,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -30123,13 +29751,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -30460,13 +30088,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -30640,13 +30268,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -30847,13 +30475,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -31054,13 +30682,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -31261,13 +30889,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -31576,13 +31204,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -32043,13 +31671,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -32250,13 +31878,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -32457,13 +32085,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -32664,13 +32292,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -32871,13 +32499,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -33038,179 +32666,136 @@
       "market": "us",
       "code": "EXPE",
       "name": "Expedia（订酒店机票）",
-      "sector": "可选消费",
-      "currency": "USD",
       "asOf": "2026-12-24",
+      "currency": "USD",
+      "status": "conditional",
       "price": {
         "value": 235.88,
-        "date": "2026-12-24",
         "currency": "USD",
-        "source": "snap-us"
+        "date": "2026-12-24",
+        "source": "quote"
       },
       "priceRef": {
         "key": "us:EXPE",
         "closeDate": "2026-12-24"
       },
-      "status": "insufficient",
-      "value": null,
-      "comparison": null,
+      "value": {
+        "low": 160,
+        "base": 292.5,
+        "high": 416,
+        "kind": "future",
+        "date": "2027-12-31",
+        "primaryMethod": "PE"
+      },
       "methods": [
         {
           "name": "PE",
           "applicable": true,
-          "reason": "研究情景倍数不是 PE 口径或缺失：缺悲观/基准/乐观中至少一项",
-          "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
+          "reason": "用市盈率。2022–2025 年底是 12.9、15.7、15.4、17.9 倍，中间 15.55。调整后利润没扣员工股票，AI 影响又看不清，所以基准取 13 倍；悲观 10 倍，低于这四年的低点；乐观 16 倍。",
+          "formula": "每股盈利 × PE × 汇率。报表和报价均用 USD。",
           "inputs": {
-            "quoteSymbol": "EXPE",
-            "rawEpsForward": 24.89088,
-            "epsTrailingTwelveMonths": 17.06,
-            "epsForward": 24.89088,
-            "researchMultiples": {
-              "low": null,
-              "base": null,
-              "high": null
-            },
-            "researchScenarioEPS": {
-              "low": null,
-              "base": null,
-              "high": null
-            },
-            "forwardYearBound": false,
-            "researchScenarioCount": 0,
-            "yahooTrailingPE": 13.826495,
-            "yahooForwardPE": 9.476563,
-            "priceUsed": 235.88,
-            "dcfPrefillAnnualEPS": 9.81,
-            "dcfPrefillFY": "2025-12-31"
+            "fiscalYear": "FY2027",
+            "currency": "USD",
+            "fx": 1,
+            "perShare": [
+              16,
+              22.5,
+              26
+            ],
+            "multiples": [
+              10,
+              13,
+              16
+            ]
           },
-          "values": null,
           "sourceIds": [
-            "yahoo-batch",
-            "research-us"
+            "filing-1",
+            "filing-2",
+            "filing-3",
+            "filing-4",
+            "filing-5"
+          ],
+          "values": [
+            160,
+            292.5,
+            416
           ]
         },
         {
           "name": "PEG",
           "applicable": false,
-          "reason": "增速 64% 过高且可能来自低基数或一次性项目，不机械应用 PEG",
-          "formula": "PE ÷ 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": 64,
-            "yahooForwardPE": 9.476563,
-            "currentForwardPEComputed": 9.48
-          },
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
+          "sourceIds": []
         },
         {
           "name": "PB",
           "applicable": false,
-          "reason": "品牌与渠道价值主导，账面值约束弱；不以PB定价",
-          "formula": "普通股 BVPS × 合理 PB（需 ROE/股权成本依据）",
-          "inputs": {
-            "bookValuePerShare": 13.924,
-            "yahooPriceToBook": null,
-            "currency": "USD"
-          },
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "DCF",
-          "applicable": true,
-          "reason": "有预取历史财报（FY 2025-12-31，5 年）、股数与资产负债项，可作输入；缺显式预测期、再投资率与终值假设，本批次不计值",
-          "formula": "FCFF 显式期现值 + 终值；股权价 = (EV − 债务 + 现金 − 少数权益) ÷ 摊薄股数",
-          "inputs": {
-            "fy": "2025-12-31",
-            "cash": 5040000000,
-            "debt": 5460000000,
-            "minorityInterest": null,
-            "shares": 131943000,
-            "beta": 1.04
-          },
-          "values": null,
-          "sourceIds": [
-            "dcf-prefill"
-          ]
+          "sourceIds": []
         }
       ],
-      "quality": "原研究口径（未重核）：中；B2B 客户关系与住宿供给优势；公司上调 FY2026 预订额至 $129.5–130.8bn、营收 $16.05–16.22bn；Expedia、Hotels.com、Vrbo 把消费者流量和 B2B 分销叠在同一套预订能力上，酒店与航司可能为覆盖多入口而继续挂靠。但这更像多品牌分流，未必形成比同行更深的锁定。",
-      "pricing": "现价 235.88（2026-12-24）；PE 不计数值：研究情景倍数不是 PE 口径或缺失：缺悲观/基准/乐观中至少一项；PEG：增速 64% 过高且可能来自低基数或一次性项目，不机械应用 PEG；PB：品牌与渠道价值主导，账面值约束弱；不以PB定价",
-      "expectations": "前瞻 EPS 一致预期 24.89（供应商口径）；验证节点：B2B 预订、B2C 营销费率、FCF；持续期：后续 2–4 季验证",
-      "risk": "B2B 增速掉队；营销成本上行；与 BKNG 竞争；GAAP 净利含少数股权投资收益等非经营项，GAAP 与调整后 EPS 不能混作盈利增速",
+      "quality": "价钱不贵，但留的余地不够。约 204 美元以下才值得重新算。",
+      "pricing": "最近一年调整后每股 20.81 美元。基准 22.5 美元是往后一年的假设。",
+      "expectations": "若期末股价与报价相同，按基准 13 倍 PE 反推，每股盈利需达到 18.145 USD。基准假设为 22.5，均非市场一致预期。",
+      "risk": "最大反证：AI 工具抢走找酒店的人。 要花更多广告费才能拉到客人。 美国选举和地区冲突影响出行（媒体转述公司财务主管）。",
       "assumptions": [
-        "价格 235.88（2026-12-24，供应商最后报价）",
-        "原研究资料日期：2026-09-23（原文：价格锚定 2026-09-23/24/28 收盘或盘中（各批不同，见指标））"
+        "公司调整后每股盈利（约 1.22 亿股）",
+        "报表和报价均用 USD。",
+        "AI 工具抢走找酒店的人，广告费变贵，利润退两成多。",
+        "订单慢一些但还在涨，回购让每股多一点。",
+        "订单增速回升，AI 没有抢走客人。"
       ],
       "missing": [
-        "DCF 缺显式预测期、再投资与终值假设，未计值",
-        "PE 敏感性未计值：研究情景倍数不是 PE 口径或缺失：缺悲观/基准/乐观中至少一项",
-        "一手财报与公司公告未在本批次逐家重读（仅供应商 TTM/前瞻 EPS 与原研究）",
-        "DCF、FCF 与资本开支未纳入本批次自动计值"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "snap-us",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情，供应商最后报价）",
-          "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "id": "filing-1",
+          "title": "Expedia 2026 年第三季度业绩公告",
+          "url": "https://www.sec.gov/Archives/edgar/data/1324424/000132442426000059/earningsrelease-q32026.htm",
+          "asOf": "2026-11-04"
         },
         {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（EPS、BVPS、前瞻 EPS 一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "id": "filing-2",
+          "title": "Expedia 2026 年第三季度季报",
+          "url": "https://www.sec.gov/Archives/edgar/data/1324424/000132442426000062/expe-20260930.htm",
+          "asOf": "2026-11-05"
         },
         {
-          "id": "research-us",
-          "title": "原研究公司导出（情景倍数与评级，未重估；us 口径）",
-          "url": "research/comprehensive-valuation-2026-10-22/universe-us.json",
-          "asOf": "2026-09-23"
+          "id": "filing-3",
+          "title": "Expedia 2025 年年报",
+          "url": "https://www.sec.gov/Archives/edgar/data/1324424/000132442426000008/expe-20251231.htm",
+          "asOf": "2026-02-13"
         },
         {
-          "id": "lynch",
-          "title": "Lynch 增速与分类（原研究，PE 行情字段 2026-10-20 核验）",
-          "url": "data/lynch.json",
-          "asOf": "2026-10-20"
+          "id": "filing-4",
+          "title": "Expedia 2025 年第四季度业绩公告",
+          "url": "https://www.sec.gov/Archives/edgar/data/1324424/000132442426000005/earningsrelease-q42025.htm",
+          "asOf": "2026-02-12"
         },
         {
-          "id": "dcf-prefill",
-          "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
-          "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "id": "filing-5",
+          "title": "AI 代理与订房习惯（媒体）",
+          "url": "https://www.cnbc.com/2026/11/05/expedia-ai-agents-booking-habits.html",
+          "asOf": "2026-11-05"
         },
         {
-          "id": "dcf-auto",
-          "title": "DCF 旧自动值（字段口径未核，仅存档）",
-          "url": "data/dcf-auto.json",
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/build-company-valuations-us.py（Orca 批量脚本）",
-        "note": "程序化条件初稿：研究倍数未重估，财务分母取供应商口径；未逐家重读财报，不得标已复核"
-      },
-      "legacy": {
-        "rating": "观察优先",
-        "headline": "观察（优先级高）：B2B 分销扩张能否持续转化为盈利与现金",
-        "discipline": "三情景价格、盈亏比、胜率均 [MISSING]；赔率达约 2:1 之前仅观察",
-        "dcfAuto": [
-          0,
-          566.339,
-          453.071,
-          "h",
-          235.88,
-          "USD",
-          "2026-12-24",
-          0
-        ],
-        "dcfAutoNote": "旧 DCF 自动值原始数组，字段口径未核，不计入本轮估值",
-        "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-25 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {
@@ -33361,13 +32946,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -33541,13 +33126,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -33721,13 +33306,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -33758,179 +33343,129 @@
       "market": "us",
       "code": "RCL",
       "name": "皇家加勒比",
-      "sector": "可选消费",
-      "currency": "USD",
       "asOf": "2026-12-24",
+      "currency": "USD",
+      "status": "conditional",
       "price": {
         "value": 309.44,
-        "date": "2026-12-24",
         "currency": "USD",
-        "source": "snap-us"
+        "date": "2026-12-24",
+        "source": "quote"
       },
       "priceRef": {
         "key": "us:RCL",
         "closeDate": "2026-12-24"
       },
-      "status": "insufficient",
-      "value": null,
-      "comparison": null,
+      "value": {
+        "low": 132,
+        "base": 272,
+        "high": 369,
+        "kind": "future",
+        "date": "2027-12-31",
+        "primaryMethod": "PE"
+      },
       "methods": [
         {
           "name": "PE",
           "applicable": true,
-          "reason": "研究情景倍数不是 PE 口径或缺失：缺悲观/基准/乐观中至少一项",
-          "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
+          "reason": "用市盈率。2022 年亏损不能用；2023–2025 年底是 19.1、19.5、17.8 倍，中间 19.1。邮轮看天吃饭，欠款又多，基准取 16 倍；悲观 12 倍；乐观 18 倍。2020 到 2022 年的亏损没有拿来当悲观。",
+          "formula": "每股盈利 × PE × 汇率。报表和报价均用 USD。",
           "inputs": {
-            "quoteSymbol": "RCL",
-            "rawEpsForward": 20.53492,
-            "epsTrailingTwelveMonths": 16.86,
-            "epsForward": 20.53492,
-            "researchMultiples": {
-              "low": null,
-              "base": null,
-              "high": null
-            },
-            "researchScenarioEPS": {
-              "low": null,
-              "base": null,
-              "high": null
-            },
-            "forwardYearBound": false,
-            "researchScenarioCount": 0,
-            "yahooTrailingPE": 18.353498,
-            "yahooForwardPE": 15.068966,
-            "priceUsed": 309.44,
-            "dcfPrefillAnnualEPS": 15.96,
-            "dcfPrefillFY": "2025-12-31"
+            "fiscalYear": "FY2027",
+            "currency": "USD",
+            "fx": 1,
+            "perShare": [
+              11,
+              17,
+              20.5
+            ],
+            "multiples": [
+              12,
+              16,
+              18
+            ]
           },
-          "values": null,
           "sourceIds": [
-            "yahoo-batch",
-            "research-us"
+            "filing-1",
+            "filing-2",
+            "filing-3",
+            "filing-4"
+          ],
+          "values": [
+            132,
+            272,
+            369
           ]
         },
         {
           "name": "PEG",
-          "applicable": true,
-          "reason": "利润增速 14%（Lynch 研究口径，非独立一致预期）；PEG 与 PE 共享增长假设，不作为独立证据；目标 PEG 无同口径依据，未计值",
-          "formula": "PE ÷ 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": 14,
-            "yahooForwardPE": 15.068966,
-            "currentForwardPEComputed": 15.07
-          },
+          "applicable": false,
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
+          "sourceIds": []
         },
         {
           "name": "PB",
           "applicable": false,
-          "reason": "品牌与渠道价值主导，账面值约束弱；不以PB定价",
-          "formula": "普通股 BVPS × 合理 PB（需 ROE/股权成本依据）",
-          "inputs": {
-            "bookValuePerShare": 43.792,
-            "yahooPriceToBook": null,
-            "currency": "USD"
-          },
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "DCF",
-          "applicable": true,
-          "reason": "有预取历史财报（FY 2025-12-31，5 年）、股数与资产负债项，可作输入；缺显式预测期、再投资率与终值假设，本批次不计值",
-          "formula": "FCFF 显式期现值 + 终值；股权价 = (EV − 债务 + 现金 − 少数权益) ÷ 摊薄股数",
-          "inputs": {
-            "fy": "2025-12-31",
-            "cash": 851000000,
-            "debt": 22355000000,
-            "minorityInterest": 200000000,
-            "shares": 267470925,
-            "beta": 1.119
-          },
-          "values": null,
-          "sourceIds": [
-            "dcf-prefill"
-          ]
+          "sourceIds": []
         }
       ],
-      "quality": "原研究口径（未重核）：中；兑现较 NCLH 稳，指引上调；示意动态 PE 约 13.6×；部分旅客为私属目的地和船上体验愿意多付钱，高端船队与专属岸上资源能把行程做成较难复制的打包产品。重复游客若认准这一套，换船东要重新比较航线体验。",
-      "pricing": "现价 309.44（2026-12-24）；PE 不计数值：研究情景倍数不是 PE 口径或缺失：缺悲观/基准/乐观中至少一项；PEG：利润增速 14%（Lynch 研究口径，非独立一致预期）；PEG 与 PE 共享增长假设，不作为独立证据；目标 PEG 无同口径依据，未计值；PB：品牌与渠道价值主导，账面值约束弱；不以PB定价",
-      "expectations": "前瞻 EPS 一致预期 20.53（供应商口径）；验证节点：net yield、资本开支、净债务；持续期：后续 2–4 季的单客收入与燃油成本验证",
-      "risk": "运力增长压制单位净收益；燃油与资本开支上行；船舶折旧与高额资本开支；FY2026 预测燃油消耗仅约 58% 通过掉期对冲，仍有未对冲部分",
+      "quality": "生意正热，价钱太高。约 179 美元以下才值得重新算。",
+      "pricing": "最近一年调整后每股 17.17 美元。基准 17 美元是考虑周期后的假设，没有照抄公司 2027 年的目标。",
+      "expectations": "若期末股价与报价相同，按基准 16 倍 PE 反推，每股盈利需达到 19.340 USD。基准假设为 17，均非市场一致预期。",
+      "risk": "最大反证：经济变差，船票降价，欠款又重。 油价上涨。2027 年要用的油，只有 53% 提前锁了价。 要花约 30 亿美元买度假村公司一半股份，预计 2027 年初完成。",
       "assumptions": [
-        "价格 309.44（2026-12-24，供应商最后报价）",
-        "原研究资料日期：2026-09-23（原文：价格锚定 2026-09-23/24/28 收盘或盘中（各批不同，见指标））"
+        "公司调整后每股盈利（约 2.68 亿股）",
+        "报表和报价均用 USD。",
+        "船票降价、油变贵，利润退三成多。",
+        "船票涨不动，利润和最近一年差不多。",
+        "做到公司 2027 年的目标。"
       ],
       "missing": [
-        "DCF 缺显式预测期、再投资与终值假设，未计值",
-        "PE 敏感性未计值：研究情景倍数不是 PE 口径或缺失：缺悲观/基准/乐观中至少一项",
-        "一手财报与公司公告未在本批次逐家重读（仅供应商 TTM/前瞻 EPS 与原研究）",
-        "DCF、FCF 与资本开支未纳入本批次自动计值"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "snap-us",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情，供应商最后报价）",
-          "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "id": "filing-1",
+          "title": "皇家加勒比 2026 年第三季度业绩公告",
+          "url": "https://www.sec.gov/Archives/edgar/data/884887/000088488726000042/a2026q3earningsrelease.htm",
+          "asOf": "2026-10-27"
         },
         {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（EPS、BVPS、前瞻 EPS 一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "id": "filing-2",
+          "title": "皇家加勒比 2026 年第三季度季报",
+          "url": "https://www.sec.gov/Archives/edgar/data/884887/000088488726000044/rcl-20260930.htm",
+          "asOf": "2026-10-27"
         },
         {
-          "id": "research-us",
-          "title": "原研究公司导出（情景倍数与评级，未重估；us 口径）",
-          "url": "research/comprehensive-valuation-2026-10-22/universe-us.json",
-          "asOf": "2026-09-23"
+          "id": "filing-3",
+          "title": "皇家加勒比 2025 年第四季度业绩公告",
+          "url": "https://www.sec.gov/Archives/edgar/data/884887/000088488726000003/a10k2025earningsrelease8-k.htm",
+          "asOf": "2026-01-29"
         },
         {
-          "id": "lynch",
-          "title": "Lynch 增速与分类（原研究，PE 行情字段 2026-10-20 核验）",
-          "url": "data/lynch.json",
-          "asOf": "2026-10-20"
+          "id": "filing-4",
+          "title": "皇家加勒比 2025 年年报",
+          "url": "https://www.sec.gov/Archives/edgar/data/884887/000088488726000007/rcl-20251231.htm",
+          "asOf": "2026-02-11"
         },
         {
-          "id": "dcf-prefill",
-          "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
-          "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
-        },
-        {
-          "id": "dcf-auto",
-          "title": "DCF 旧自动值（字段口径未核，仅存档）",
-          "url": "data/dcf-auto.json",
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/build-company-valuations-us.py（Orca 批量脚本）",
-        "note": "程序化条件初稿：研究倍数未重估，财务分母取供应商口径；未逐家重读财报，不得标已复核"
-      },
-      "legacy": {
-        "rating": "邮轮组优先",
-        "headline": "邮轮组经营质量优先观察：高端船队、私属目的地和单位收益/运力扩张组合，需计入折旧与资本开支",
-        "discipline": "隐含价格、赔率、胜率 [MISSING]；本页不给虚构交易点",
-        "dcfAuto": [
-          0,
-          206.494,
-          123.897,
-          "l",
-          309.44,
-          "USD",
-          "2026-12-24",
-          0
-        ],
-        "dcfAutoNote": "旧 DCF 自动值原始数组，字段口径未核，不计入本轮估值",
-        "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-25 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {
@@ -34081,13 +33616,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -34118,207 +33653,136 @@
       "market": "us",
       "code": "LVS",
       "name": "金沙集团",
-      "sector": "可选消费",
-      "currency": "USD",
       "asOf": "2026-12-24",
+      "currency": "USD",
+      "status": "conditional",
       "price": {
         "value": 36.61,
-        "date": "2026-12-24",
         "currency": "USD",
-        "source": "snap-us"
+        "date": "2026-12-24",
+        "source": "quote"
       },
       "priceRef": {
         "key": "us:LVS",
         "closeDate": "2026-12-24"
       },
-      "status": "conditional",
       "value": {
-        "low": 34.98,
-        "base": 43.73,
-        "high": 49.56,
-        "kind": "undated",
-        "date": null,
+        "low": 22,
+        "base": 40.6,
+        "high": 59.5,
+        "kind": "future",
+        "date": "2027-12-31",
         "primaryMethod": "PE"
-      },
-      "comparison": {
-        "label": "敏感性价相对现价差额（估值 / 现价 − 1，未定期限）",
-        "priceValue": 36.61,
-        "priceDate": "2026-12-24",
-        "low": -0.04,
-        "base": 0.19,
-        "high": 0.35
       },
       "methods": [
         {
           "name": "PE",
           "applicable": true,
-          "reason": "盈利为正（TTM 2.40、前瞻 2.92），可用 PE；倍数沿用原研究情景（悲观/基准/乐观 12×/15×/17×，未重估）",
-          "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
+          "reason": "用市盈率。2022 年主业亏损不能用；2023–2025 年底是 26.5、22.6、21.6 倍，中间 22.6。现在利润在掉，所以基准只取 14.5 倍；悲观 11 倍；乐观 17.5 倍。",
+          "formula": "每股盈利 × PE × 汇率。报表和报价均用 USD。",
           "inputs": {
-            "quoteSymbol": "LVS",
-            "rawEpsForward": 2.91511,
-            "epsTrailingTwelveMonths": 2.4,
-            "epsForward": 2.91511,
-            "researchMultiples": {
-              "low": 12,
-              "base": 15,
-              "high": 17
-            },
-            "researchScenarioEPS": {
-              "low": 2,
-              "base": 2.7,
-              "high": 3.2
-            },
-            "forwardYearBound": false,
-            "researchScenarioCount": 3,
-            "yahooTrailingPE": 15.254167,
-            "yahooForwardPE": 12.558702,
-            "priceUsed": 36.61,
-            "dcfPrefillAnnualEPS": 2.59,
-            "dcfPrefillFY": "2025-12-31",
-            "researchBase": "原研究假设（未重估）：2027E EPS 2.7（研究假设，略高于 TTM）× 15×",
-            "researchMultiple": "15× PE",
-            "quoteAsOf": "2026-12-24",
-            "forecastPeriod": null,
-            "targetDate": null,
-            "researchPeriodLabel": "2027E EPS"
+            "fiscalYear": "FY2027",
+            "currency": "USD",
+            "fx": 1,
+            "perShare": [
+              2,
+              2.8,
+              3.4
+            ],
+            "multiples": [
+              11,
+              14.5,
+              17.5
+            ]
           },
-          "values": [
-            34.98,
-            43.73,
-            49.56
-          ],
           "sourceIds": [
-            "yahoo-batch",
-            "research-us"
+            "filing-1",
+            "filing-2",
+            "filing-3",
+            "filing-4",
+            "filing-5"
+          ],
+          "values": [
+            22,
+            40.6,
+            59.5
           ]
         },
         {
           "name": "PEG",
-          "applicable": true,
-          "reason": "利润增速 10%（Lynch 研究口径，非独立一致预期）；PEG 与 PE 共享增长假设，不作为独立证据；目标 PEG 无同口径依据，未计值",
-          "formula": "PE ÷ 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": 10,
-            "yahooForwardPE": 12.558702,
-            "currentForwardPEComputed": 12.56
-          },
+          "applicable": false,
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
+          "sourceIds": []
         },
         {
           "name": "PB",
           "applicable": false,
-          "reason": "品牌与渠道价值主导，账面值约束弱；不以PB定价",
-          "formula": "普通股 BVPS × 合理 PB（需 ROE/股权成本依据）",
-          "inputs": {
-            "bookValuePerShare": -0.549,
-            "yahooPriceToBook": null,
-            "currency": "USD"
-          },
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "DCF",
-          "applicable": true,
-          "reason": "有预取历史财报（FY 2025-12-31，5 年）、股数与资产负债项，可作输入；缺显式预测期、再投资率与终值假设，本批次不计值",
-          "formula": "FCFF 显式期现值 + 终值；股权价 = (EV − 债务 + 现金 − 少数权益) ÷ 摊薄股数",
-          "inputs": {
-            "fy": "2025-12-31",
-            "cash": 2858000000,
-            "debt": 15444000000,
-            "minorityInterest": 229000000,
-            "shares": 626990133,
-            "beta": 0.723
-          },
-          "values": null,
-          "sourceIds": [
-            "dcf-prefill"
-          ]
+          "sourceIds": []
         }
       ],
-      "quality": "原研究口径（未重核）：中—低（澳门赢率波动；现金流与债务见 Notion 汇总页）；新加坡物业盈利贡献高于澳门，业务分散在两个市场；澳门与新加坡综合度假村依赖稀缺牌照和口岸位置，赌客与会展客流往往就近选择既有物业。物业一旦建成并形成消费习惯，新进入者很难在同一口岸快速复制同等容量。",
-      "pricing": "2026-12-24 快照的前瞻每股收益为 2.91511 USD，未标明预测财年与财季范围。原稿写有 2027E EPS，只说明盈利期间。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 34.98 / 43.73 / 49.56 USD，不计算年化回报。",
-      "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 一致预期 2.92（供应商口径）；验证节点：2026Q3 财报（通常 10 月下旬–11 月初，具体日期待公告）：核对单季营收、调整后 EBITDA、现金与债务；持续期：澳门复苏与新加坡扩建的回报能否到 2027 年底 [MISSING]",
-      "risk": "Q3 净利继续同比下降（2026 Q3 财报，<−30%）；债务/现金变化（Notion 汇总页：债务 $151.1 亿 vs 现金 $33.8 亿）；2026Q2 净利 −24.9%、营收 −0.7%；Notion 汇总页指澳门低赢率拖累；压力：悲观价 34.98 相对现价 -4.5%，倍数压缩情景而非下限，另需检融资与股权稀释",
+      "quality": "比以前便宜，还差一点。约 28.2 美元以下才值得重新算。",
+      "pricing": "最近一年调整后每股 2.90 美元。基准 2.8 美元是往后一年的假设。",
+      "expectations": "若期末股价与报价相同，按基准 14.5 倍 PE 反推，每股盈利需达到 2.525 USD。基准假设为 2.8，均非市场一致预期。",
+      "risk": "最大反证：澳门继续下滑，新加坡利润率也回落。 内地新规可能波及澳门客源（媒体转述律师看法）。 扩建、回购同时花钱，欠款不轻。",
       "assumptions": [
-        "PE 倍数取原研究情景（12×/15×/17×，未重估，研究假设）",
-        "分母为 Yahoo 前瞻 EPS（2.92，一致预期口径，待与公司披露核对），非价格÷PE 倒推",
-        "悲观/乐观仅改变倍数，EPS 不变（不等于原研究的 EPS 与倍数同时下修/上修情景）",
-        "方法分歧：原研究基准 EPS 假设 2.7（未重估）与前瞻一致预期 2.92 相差 +8.0%；本批次采用一致预期口径，原研究 EPS 口径未采用",
-        "价格 36.61（2026-12-24，供应商最后报价）",
-        "原研究资料日期：2026-09-23（原文：价格锚定 2026-09-23/24/28 收盘或盘中（各批不同，见指标））"
+        "公司调整后每股盈利（约 6.40 亿股）",
+        "报表和报价均用 USD。",
+        "澳门再掉，新加坡利润率回落，利润退约三成。",
+        "利润大致稳住，略低于最近一年。",
+        "两地客人回来，回购让每股更多。"
       ],
       "missing": [
-        "核对同一证券的预测期、每股盈利口径及倍数适用日。",
-        "DCF 缺显式预测期、再投资与终值假设，未计值",
-        "一手财报与公司公告未在本批次逐家重读（仅供应商 TTM/前瞻 EPS 与原研究）",
-        "DCF、FCF 与资本开支未纳入本批次自动计值"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "snap-us",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情，供应商最后报价）",
-          "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "id": "filing-1",
+          "title": "金沙 2026 年第三季度业绩公告",
+          "url": "https://www.sec.gov/Archives/edgar/data/1300514/000130051426000099/lvs_ex991x09302026.htm",
+          "asOf": "2026-10-21"
         },
         {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（EPS、BVPS、前瞻 EPS 一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "id": "filing-2",
+          "title": "金沙 2026 年第三季度季报",
+          "url": "https://www.sec.gov/Archives/edgar/data/1300514/000130051426000103/lvs-20260930.htm",
+          "asOf": "2026-10-23"
         },
         {
-          "id": "research-us",
-          "title": "历史导出，仅供对照。本次取值见方法输入与当期研究情景",
-          "url": "research/comprehensive-valuation-2026-10-22/universe-us.json",
-          "asOf": "2026-10-22"
+          "id": "filing-3",
+          "title": "金沙 2025 年第四季度业绩公告",
+          "url": "https://www.sec.gov/Archives/edgar/data/1300514/000130051426000004/lvs_ex991x12312025.htm",
+          "asOf": "2026-01-28"
         },
         {
-          "id": "lynch",
-          "title": "Lynch 增速与分类（原研究，PE 行情字段 2026-10-20 核验）",
-          "url": "data/lynch.json",
-          "asOf": "2026-10-20"
+          "id": "filing-4",
+          "title": "澳门 11 月赌场收入（媒体）",
+          "url": "https://www.casino.org/news/macau-losing-streak-hits-six-months-november-revenue-drops-11/",
+          "asOf": "2026-12-25"
         },
         {
-          "id": "dcf-prefill",
-          "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
-          "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "id": "filing-5",
+          "title": "新规和股价下跌（媒体）",
+          "url": "https://247wallst.com/investing/2026/12/17/las-vegas-sands-stock-sinks-to-its-lowest-since-april-2025-after-a-citi-cut/",
+          "asOf": "2026-12-17"
         },
         {
-          "id": "dcf-auto",
-          "title": "DCF 旧自动值（字段口径未核，仅存档）",
-          "url": "data/dcf-auto.json",
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/build-company-valuations-us.py（Orca 批量脚本）",
-        "note": "已按快照分母和原研究倍数或股息率复算三档。未核定兑现日，未重新认证财务预测。"
-      },
-      "legacy": {
-        "rating": "观察（本组优先，但赔率未达标）",
-        "headline": "15× TTM PE 在三家里最低，但 2026Q2 净利同比 −24.9%（营收 −0.7%），净资产极薄（负债/资产 95.5%），基准上行仅 +6%，赔率不够",
-        "discipline": "合理买入区 $30–32（约基准 EPS 11–12×）；当前不在区间",
-        "dcfAuto": [
-          4,
-          null,
-          null,
-          "l",
-          36.61,
-          "USD",
-          "2026-12-24",
-          0
-        ],
-        "dcfAutoNote": "旧 DCF 自动值原始数组，字段口径未核，不计入本轮估值",
-        "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-25 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {
@@ -34496,13 +33960,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -34704,13 +34168,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -34911,13 +34375,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -35078,207 +34542,129 @@
       "market": "us",
       "code": "PHM",
       "name": "普尔特房屋",
-      "sector": "可选消费",
-      "currency": "USD",
       "asOf": "2026-12-24",
+      "currency": "USD",
+      "status": "conditional",
       "price": {
         "value": 113.93,
-        "date": "2026-12-24",
         "currency": "USD",
-        "source": "snap-us"
+        "date": "2026-12-24",
+        "source": "quote"
       },
       "priceRef": {
         "key": "us:PHM",
         "closeDate": "2026-12-24"
       },
-      "status": "conditional",
       "value": {
-        "low": 98.8,
-        "base": 112.91,
-        "high": 127.02,
-        "kind": "undated",
-        "date": null,
+        "low": 56,
+        "base": 77.4,
+        "high": 115,
+        "kind": "future",
+        "date": "2027-12-31",
         "primaryMethod": "PE"
-      },
-      "comparison": {
-        "label": "敏感性价相对现价差额（估值 / 现价 − 1，未定期限）",
-        "priceValue": 113.93,
-        "priceDate": "2026-12-24",
-        "low": -0.13,
-        "base": -0.01,
-        "high": 0.11
       },
       "methods": [
         {
           "name": "PE",
           "applicable": true,
-          "reason": "盈利为正（TTM 8.99、前瞻 9.41），可用 PE；倍数沿用原研究情景（悲观/基准/乐观 10.5×/12×/13.5×，未重估）；部分倍数单位省略，按假设文本的 EPS 口径视为 PE；注意：基准倍数与现价前瞻 PE 几乎相同，结论等同现价，不构成独立估值",
-          "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
+          "reason": "用市盈率。2022–2025 年底是 4.3、9.2、8.1、10.4 倍，中间 8.65。基准取 8.6 倍；悲观 8 倍；乐观 10 倍。2022 年的 4.3 倍是利润高点时的，不拿来配坏年份。",
+          "formula": "每股盈利 × PE × 汇率。报表和报价均用 USD。",
           "inputs": {
-            "quoteSymbol": "PHM",
-            "rawEpsForward": 9.40916,
-            "epsTrailingTwelveMonths": 8.99,
-            "epsForward": 9.40916,
-            "researchMultiples": {
-              "low": 10.5,
-              "base": 12,
-              "high": 13.5
-            },
-            "researchScenarioEPS": {
-              "low": 8.6,
-              "base": 11.03,
-              "high": 12.6
-            },
-            "forwardYearBound": false,
-            "researchScenarioCount": 3,
-            "yahooTrailingPE": 12.672971,
-            "yahooForwardPE": 12.108414,
-            "priceUsed": 113.93,
-            "dcfPrefillAnnualEPS": 12.05,
-            "dcfPrefillFY": "2025-12-31",
-            "researchBase": "原研究假设（未重估）：FY27E EPS 11.03（共识）",
-            "researchMultiple": "12×",
-            "quoteAsOf": "2026-12-24",
-            "forecastPeriod": null,
-            "targetDate": null,
-            "researchPeriodLabel": "FY27E EPS"
+            "fiscalYear": "FY2027",
+            "currency": "USD",
+            "fx": 1,
+            "perShare": [
+              7,
+              9,
+              11.5
+            ],
+            "multiples": [
+              8,
+              8.6,
+              10
+            ]
           },
-          "values": [
-            98.8,
-            112.91,
-            127.02
-          ],
           "sourceIds": [
-            "yahoo-batch",
-            "research-us"
+            "filing-1",
+            "filing-2",
+            "filing-3",
+            "filing-4"
+          ],
+          "values": [
+            56,
+            77.4,
+            115
           ]
         },
         {
           "name": "PEG",
           "applicable": false,
-          "reason": "增速为零或负，PEG 不适用",
-          "formula": "PE ÷ 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": -28,
-            "yahooForwardPE": 12.108414,
-            "currentForwardPEComputed": 12.11
-          },
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
+          "sourceIds": []
         },
         {
           "name": "PB",
           "applicable": false,
-          "reason": "品牌与渠道价值主导，账面值约束弱；不以PB定价",
-          "formula": "普通股 BVPS × 合理 PB（需 ROE/股权成本依据）",
-          "inputs": {
-            "bookValuePerShare": 70.835,
-            "yahooPriceToBook": null,
-            "currency": "USD"
-          },
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "DCF",
-          "applicable": true,
-          "reason": "有预取历史财报（FY 2025-12-31，5 年）、股数与资产负债项，可作输入；缺显式预测期、再投资率与终值假设，本批次不计值",
-          "formula": "FCFF 显式期现值 + 终值；股权价 = (EV − 债务 + 现金 − 少数权益) ÷ 摊薄股数",
-          "inputs": {
-            "fy": "2025-12-31",
-            "cash": 1369902000,
-            "debt": 43900000,
-            "minorityInterest": null,
-            "shares": 184086754,
-            "beta": 0.609
-          },
-          "values": null,
-          "sourceIds": [
-            "dcf-prefill"
-          ]
+          "sourceIds": []
         }
       ],
-      "quality": "原研究口径（未重核）：中高（订单与毛利率先行改善，资产负债表最稳健；仍受利率周期压制）；债务/总资本仅 12.3%（四家最低），现金 14 亿美元，回购纪律；多元化买家结构（首次置业 39%、改善型 36%、活跃成人 25%）；Del Webb 活跃成人品牌",
-      "pricing": "2026-12-24 快照的前瞻每股收益为 9.40916 USD，未标明预测财年与财季范围。原稿写有 FY27E EPS，只说明盈利期间。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 98.8 / 112.91 / 127.02 USD，不计算年化回报。",
-      "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 一致预期 9.41（供应商口径）；验证节点：Q3 财报约 2026-10-22：净新订单、毛利率、BTO 占比、社区数、激励率；持续期：当前增速为负（TTM EPS −26.8%，FY26E −11.5%）；FY2027E EPS 11.03（+9.0%），BTO 转型若兑现可延续到 2027 年后",
-      "risk": "TTM 收入 −7.3%/EPS −26.8%，FY2026E 增速 −11.5%，不符合“盈利趋势向上”前置条件；基准0.61:1未达标，原1.91为乐观口径；当前盈利仍下行（TTM EPS −26.8%，FY26E −11.5%）；压力：悲观价 98.8 相对现价 -13.3%，倍数压缩情景而非下限，另需检融资与股权稀释",
+      "quality": "公司不错，价钱不够低。约 63 美元以下才值得重新算。",
+      "pricing": "最近一年约 9.45 美元。基准 9 美元是往后一年的假设。",
+      "expectations": "若期末股价与报价相同，按基准 8.6 倍 PE 反推，每股盈利需达到 13.248 USD。基准假设为 9，均非市场一致预期。",
+      "risk": "最大反证：利率一直高，补贴越给越多，毛利率继续掉。 土地买贵了，要调低账面价值，记成亏损。 2019 年毛利率只有 23.1%，还有往下掉的余地。",
       "assumptions": [
-        "PE 倍数取原研究情景（10.5×/12×/13.5×，未重估，研究假设）",
-        "分母为 Yahoo 前瞻 EPS（9.41，一致预期口径，待与公司披露核对），非价格÷PE 倒推",
-        "悲观/乐观仅改变倍数，EPS 不变（不等于原研究的 EPS 与倍数同时下修/上修情景）",
-        "方法分歧：原研究基准 EPS 假设 11.03（未重估）与前瞻一致预期 9.41 相差 -14.7%；本批次采用一致预期口径，原研究 EPS 口径未采用",
-        "价格 113.93（2026-12-24，供应商最后报价）",
-        "原研究资料日期：2026-09-23（原文：价格锚定 2026-09-23/24/28 收盘或盘中（各批不同，见指标））"
+        "去掉一次性项目的每股盈利（自己推算，约 1.88 亿股）",
+        "报表和报价均用 USD。",
+        "补贴更多，毛利率从约 25% 掉到约 21%。",
+        "卖房不热不冷，利润略低于最近一年。",
+        "房贷利率回落，订单和毛利率回升。"
       ],
       "missing": [
-        "核对同一证券的预测期、每股盈利口径及倍数适用日。",
-        "DCF 缺显式预测期、再投资与终值假设，未计值",
-        "一手财报与公司公告未在本批次逐家重读（仅供应商 TTM/前瞻 EPS 与原研究）",
-        "DCF、FCF 与资本开支未纳入本批次自动计值"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "snap-us",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情，供应商最后报价）",
-          "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
-        },
-        {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（EPS、BVPS、前瞻 EPS 一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
-        },
-        {
-          "id": "research-us",
-          "title": "历史导出，仅供对照。本次取值见方法输入与当期研究情景",
-          "url": "research/comprehensive-valuation-2026-10-22/universe-us.json",
+          "id": "filing-1",
+          "title": "普尔特 2026 年第三季度业绩公告",
+          "url": "https://www.sec.gov/Archives/edgar/data/822416/000082241626000041/ex991earningspr9302026.htm",
           "asOf": "2026-10-22"
         },
         {
-          "id": "lynch",
-          "title": "Lynch 增速与分类（原研究，PE 行情字段 2026-10-20 核验）",
-          "url": "data/lynch.json",
-          "asOf": "2026-10-20"
+          "id": "filing-2",
+          "title": "普尔特 2026 年第三季度季报",
+          "url": "https://www.sec.gov/Archives/edgar/data/822416/000082241626000043/phm-20260930.htm",
+          "asOf": "2026-10-22"
         },
         {
-          "id": "dcf-prefill",
-          "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
-          "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "id": "filing-3",
+          "title": "普尔特 2025 年年报",
+          "url": "https://www.sec.gov/Archives/edgar/data/822416/000082241626000007/phm-20251231.htm",
+          "asOf": "2026-02-04"
         },
         {
-          "id": "dcf-auto",
-          "title": "DCF 旧自动值（字段口径未核，仅存档）",
-          "url": "data/dcf-auto.json",
+          "id": "filing-4",
+          "title": "Q3 电话会（媒体整理）",
+          "url": "https://www.theglobeandmail.com/investing/markets/stocks/PHM-N/pressreleases/8393668/pultegroup-earnings-call-balances-strength-with-caution/",
+          "asOf": "2026-10-22"
+        },
+        {
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/build-company-valuations-us.py（Orca 批量脚本）",
-        "note": "已按快照分母和原研究倍数或股息率复算三档。未核定兑现日，未重新认证财务预测。"
-      },
-      "legacy": {
-        "rating": "观察优先（经营质量）；基准赔率未达标",
-        "headline": "观察优先：房屋建造四家中经营质量与估值最优、最接近介入条件，但盈利趋势尚未转为上行，乐观/悲观约1.91:1，基准/悲观约0.61:1；基准未达2:1",
-        "discipline": "$104–112（FY27E EPS 11.03 的 9.4–10.2×）；现价 118.07 略高于区间上沿",
-        "dcfAuto": [
-          0,
-          237.614,
-          190.091,
-          "h",
-          113.93,
-          "USD",
-          "2026-12-24",
-          0
-        ],
-        "dcfAutoNote": "旧 DCF 自动值原始数组，字段口径未核，不计入本轮估值",
-        "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-25 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {
@@ -35587,13 +34973,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -35747,189 +35133,129 @@
       "market": "us",
       "code": "PEP",
       "name": "百事可乐",
-      "sector": "日常消费",
-      "currency": "USD",
       "asOf": "2026-12-24",
+      "currency": "USD",
+      "status": "conditional",
       "price": {
         "value": 141.93,
-        "date": "2026-12-24",
         "currency": "USD",
-        "source": "snap-us"
+        "date": "2026-12-24",
+        "source": "quote"
       },
       "priceRef": {
         "key": "us:PEP",
         "closeDate": "2026-12-24"
       },
-      "status": "insufficient",
-      "value": null,
-      "comparison": null,
+      "value": {
+        "low": 118.5,
+        "base": 154.8,
+        "high": 186.55,
+        "kind": "future",
+        "date": "2027-12-31",
+        "primaryMethod": "PE"
+      },
       "methods": [
         {
           "name": "PE",
-          "applicable": false,
-          "reason": "原模型已暂停，更新供应商盈利不能重新启用原研究倍数。旧参数仅供追溯，需重新核定盈利口径、倍数依据和兑现日。",
-          "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
+          "applicable": true,
+          "reason": "用市盈率。2022–2025 年底是 26.6、22.3、18.6、17.6 倍，中间 20.45。基准取 18 倍，因为北美还没好、目标刚下调；悲观 15 倍，接近 10 月低点时的约 14.8 倍；乐观 20.5 倍。",
+          "formula": "每股盈利 × PE × 汇率。报表和报价均用 USD。",
           "inputs": {
-            "quoteSymbol": "PEP",
-            "rawEpsForward": 8.55469,
-            "epsTrailingTwelveMonths": 7.95,
-            "epsForward": 8.55469,
-            "researchMultiples": {
-              "low": 13.3,
-              "base": 15.5,
-              "high": 17
-            },
-            "researchScenarioEPS": {
-              "low": 8.65,
-              "base": 8.96,
-              "high": 9.3
-            },
-            "forwardYearBound": false,
-            "researchScenarioCount": 3,
-            "yahooTrailingPE": 17.852829,
-            "yahooForwardPE": 16.590899,
-            "priceUsed": 141.93,
-            "dcfPrefillAnnualEPS": 6.05,
-            "dcfPrefillFY": "2025-12-27",
-            "researchBase": "原研究假设（未重估）：FY27E EPS 8.96（共识）",
-            "researchMultiple": "15.5×",
-            "quoteAsOf": "2026-12-24",
-            "forecastPeriod": null,
-            "targetDate": null,
-            "archivedValues": [
-              113.78,
-              132.6,
-              145.43
+            "fiscalYear": "FY2027",
+            "currency": "USD",
+            "fx": 1,
+            "perShare": [
+              7.9,
+              8.6,
+              9.1
             ],
-            "retiredResearchAnchor": true
+            "multiples": [
+              15,
+              18,
+              20.5
+            ]
           },
-          "values": null,
           "sourceIds": [
-            "yahoo-batch",
-            "research-us"
+            "filing-1",
+            "filing-2",
+            "filing-3",
+            "filing-4"
+          ],
+          "values": [
+            118.5,
+            154.8,
+            186.55
           ]
         },
         {
           "name": "PEG",
-          "applicable": true,
-          "reason": "利润增速 39%（Lynch 研究口径，非独立一致预期）；PEG 与 PE 共享增长假设，不作为独立证据；目标 PEG 无同口径依据，未计值",
-          "formula": "PE ÷ 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": 39,
-            "yahooForwardPE": 16.590899,
-            "currentForwardPEComputed": 16.59
-          },
+          "applicable": false,
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
+          "sourceIds": []
         },
         {
           "name": "PB",
           "applicable": false,
-          "reason": "品牌与渠道价值主导，账面值约束弱；不以PB定价",
-          "formula": "普通股 BVPS × 合理 PB（需 ROE/股权成本依据）",
-          "inputs": {
-            "bookValuePerShare": 16.343,
-            "yahooPriceToBook": null,
-            "currency": "USD"
-          },
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "DCF",
-          "applicable": true,
-          "reason": "有预取历史财报（FY 2025-12-27，5 年）、股数与资产负债项，可作输入；缺显式预测期、再投资率与终值假设，本批次不计值",
-          "formula": "FCFF 显式期现值 + 终值；股权价 = (EV − 债务 + 现金 − 少数权益) ÷ 摊薄股数",
-          "inputs": {
-            "fy": "2025-12-27",
-            "cash": 10675000000,
-            "debt": 60374000000,
-            "minorityInterest": 195000000,
-            "shares": 1362741092,
-            "beta": 0.442
-          },
-          "values": null,
-          "sourceIds": [
-            "dcf-prefill"
-          ]
+          "sourceIds": []
         }
       ],
-      "quality": "原研究口径（未重核）：中低（Q3 北美饮料销量降幅收窄，但核心利润率仍下滑、全年盈利指引下调；旧价格与情景未重新认证）；饮料 + 零食双主业的罕见组合，品牌矩阵和分销密度难以复制；饮料 + 零食双主业的罕见组合，Frito-Lay 在北美咸味零食约 60% 份额",
-      "pricing": "原模型已暂停，更新供应商盈利不能重新启用原研究倍数。旧参数仅供追溯，需重新核定盈利口径、倍数依据和兑现日。",
-      "expectations": "旧研究的假设与验证节点只供回看。更新模型后再比较报价。",
-      "risk": "负债/资产 80.1%、债务约 532 亿美元（三家最重）；北美饮料销量 −4%、零食持平；负债/资产 80.1%，债务约 532 亿美元，是同批最重",
+      "quality": "价钱低了一些，还差约 8%。约 130 美元以下才值得重新算。",
+      "pricing": "最近一年主业每股 8.41 美元。基准 8.6 美元，只比它多一点。",
+      "expectations": "若期末股价与报价相同，按基准 18 倍 PE 反推，每股盈利需达到 7.885 USD。基准假设为 8.6，均非市场一致预期。",
+      "risk": "最大反证：北美零食一直要降价，利润接着掉。 原料和能源涨价。 欠款多，利息负担重。",
       "assumptions": [
-        "原模型留档，旧三档与价差均不再参与定价。"
+        "公司主业每股盈利（约 13.67 亿股）",
+        "报表和报价均用 USD。",
+        "北美零食继续靠降价卖，利润再退一些。",
+        "国际业务撑着，北美慢慢稳住。",
+        "北美利润回升，降成本见效。"
       ],
       "missing": [
-        "原模型已暂停，更新供应商盈利不能重新启用原研究倍数",
-        "DCF 缺显式预测期、再投资与终值假设，未计值",
-        "一手财报与公司公告未在本批次逐家重读（仅供应商 TTM/前瞻 EPS 与原研究）",
-        "DCF、FCF 与资本开支未纳入本批次自动计值"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "snap-us",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情，供应商最后报价）",
-          "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-24"
+          "id": "filing-1",
+          "title": "百事 2026 年第三季度业绩公告",
+          "url": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000050/q320268-kxexhibit991.htm",
+          "asOf": "2026-10-08"
         },
         {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（EPS、BVPS、前瞻 EPS 一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
+          "id": "filing-2",
+          "title": "百事 2026 年第三季度季报",
+          "url": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000048/pep-20260905.htm",
+          "asOf": "2026-10-08"
         },
         {
-          "id": "research-us",
-          "title": "历史导出，仅供对照。本次取值见方法输入与当期研究情景",
-          "url": "research/comprehensive-valuation-2026-10-22/universe-us.json",
-          "asOf": "2026-10-22"
+          "id": "filing-3",
+          "title": "百事第三季度管理层书面发言",
+          "url": "https://www.pepsico.com/docs/pepsico-5v9wci20/media/Files/investors/q3-2026-prepared-management-remarks.pdf",
+          "asOf": "2026-10-08"
         },
         {
-          "id": "lynch",
-          "title": "Lynch 增速与分类（原研究，PE 行情字段 2026-10-20 核验）",
-          "url": "data/lynch.json",
-          "asOf": "2026-10-20"
+          "id": "filing-4",
+          "title": "百事 2025 年第四季度业绩公告",
+          "url": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000009/q420258-kxexhibit991.htm",
+          "asOf": "2026-02-03"
         },
         {
-          "id": "dcf-prefill",
-          "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
-          "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
-        },
-        {
-          "id": "dcf-auto",
-          "title": "DCF 旧自动值（字段口径未核，仅存档）",
-          "url": "data/dcf-auto.json",
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
           "asOf": "2026-12-24"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/build-company-valuations-us.py（Orca 批量脚本）",
-        "note": "原模型已暂停，更新供应商盈利不能重新启用原研究倍数。旧参数仅供追溯，需重新核定盈利口径、倍数依据和兑现日。"
-      },
-      "legacy": {
-        "rating": "观察优先，唯一达标（约 2:1）",
-        "headline": "观察：2026Q3 已披露，全年核心 EPS 指引下调；旧估值与加仓条件须重估",
-        "discipline": "旧研究区间 $116–124 基于 FY27E EPS 8.96；Q3 指引下调后暂停沿用，待依据新报价和盈利假设重新认证",
-        "dcfAuto": [
-          0,
-          141.643,
-          113.315,
-          "h",
-          141.93,
-          "USD",
-          "2026-12-24",
-          0
-        ],
-        "dcfAutoNote": "旧 DCF 自动值原始数组，字段口径未核，不计入本轮估值",
-        "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-25 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {
@@ -36105,13 +35431,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -36312,13 +35638,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -36519,13 +35845,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -36699,13 +36025,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -37036,13 +36362,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -37216,13 +36542,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -37423,13 +36749,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -37630,13 +36956,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -37837,13 +37163,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -38315,13 +37641,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -38662,13 +37988,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -41643,13 +40969,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -42611,13 +41937,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -44556,13 +43882,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -47148,13 +46474,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -47821,13 +47147,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -48012,13 +47338,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -54188,13 +53514,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -54846,13 +54172,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -55037,13 +54363,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -59155,13 +58481,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -63876,13 +63202,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -64056,13 +63382,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -68548,13 +67874,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -69625,13 +68951,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -73521,13 +72847,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -77842,13 +77168,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {
@@ -82686,13 +82012,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         }
       ],
       "review": {

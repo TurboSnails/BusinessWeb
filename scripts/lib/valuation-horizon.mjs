@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { isPausedScenarioChange } from '../../src/data/scenarioPrice.ts'
 import { restoreCnHorizon } from './valuation-cn-horizon.mjs'
 
-const notes = JSON.parse(readFileSync(new URL('../../src/data/noteOverrides.json', import.meta.url), 'utf8')).items
+const notes = Object.fromEntries(Object.entries(JSON.parse(readFileSync(new URL('../../src/data/noteOverrides.json', import.meta.url), 'utf8')).items).filter(([, n]) => !n.superseded))
 const order = ['low', 'base', 'high']
 function checkSensitivity(r, method) {
   const i = method.inputs
