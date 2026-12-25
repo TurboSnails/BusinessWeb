@@ -1,0 +1,48 @@
+{
+  "510300": {
+    "first": "2015-05-04",
+    "days": 2749,
+    "bars": 662509,
+    "empty": [],
+    "outside": [],
+    "opening": [],
+    "invalid_positive": 601,
+    "eligible": 2713
+  },
+  "510500": {
+    "first": "2015-05-04",
+    "days": 2749,
+    "bars": 662509,
+    "empty": [],
+    "outside": [],
+    "opening": [],
+    "invalid_positive": 4025,
+    "eligible": 2599
+  },
+  "159915": {
+    "first": "2015-05-04",
+    "days": 2749,
+    "bars": 662509,
+    "empty": [
+      "2021-02-08"
+    ],
+    "outside": [],
+    "opening": [
+      "2016-01-25",
+      "2020-07-27",
+      "2021-02-09"
+    ],
+    "invalid_positive": 288,
+    "eligible": 2713
+  },
+  "588000": {
+    "first": "2020-11-16",
+    "days": 1399,
+    "bars": 337159,
+    "empty": [],
+    "outside": [],
+    "opening": [],
+    "invalid_positive": 6,
+    "eligible": 1374
+  }
+}
