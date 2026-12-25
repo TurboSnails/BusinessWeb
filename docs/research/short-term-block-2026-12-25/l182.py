@@ -1,5 +1,6 @@
 """L-182. A-share block trades. Read only pre-embargo prices. Offline by default."""
 import sys
+import datetime as dt
 import hashlib
 import json
 import gzip
@@ -21,14 +22,14 @@ RULES=['B'+str(i) for i in range(10)]
 def source():
     doc=json.load(gzip.open(FILE))
     rows=[]
-    start=pd.Timestamp(START)
+    start=START
     for g in doc['blocks']:
-        assert pd.Timestamp(g['start'])==start
+        assert dt.date.fromisoformat(g['start'])==start
         assert all(g['start']<=x[0]<=g['end'] for x in g['rows'])
         rows.extend(g['rows'])
-        start=pd.Timestamp(g['end'])+pd.Timedelta(days=1)
-    assert start==pd.Timestamp(END)+pd.Timedelta(days=1) and len(rows)==doc['total']
-    assert start<CUT<=pd.Timestamp('2023-11-01') and H==10
+        start=dt.date.fromisoformat(g['end'])+dt.timedelta(days=1)
+    assert start==END+dt.timedelta(days=1) and len(rows)==doc['total']
+    assert pd.Timestamp(start)<CUT<=pd.Timestamp('2023-11-01') and H==10
     return pd.DataFrame(rows,columns='day code price close premium buyer seller volume amount'.split())
 
 def combine(raw):
