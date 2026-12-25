@@ -5,14 +5,16 @@ import { priceStudy } from '../../../src/data/coverage202612/model.ts'
 import { checks, nameOf, ntra, order } from './evidence.mjs'
 
 const studies = new Map(['us', 'ndx', 'adr'].flatMap(m => holdingStudies(m)).map(s => [s.key, s]))
-const snapshot = JSON.parse(readFileSync('src/data/companyMarketSnapshot.json', 'utf8'))
+// 重建历史报告时沿用原报价。
+const { quotes } = JSON.parse(readFileSync('public/research/data-refresh-2026-12-23/tencent-quotes.json', 'utf8'))
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const id = key => key.replace(':', '-')
 const code = key => key.split(':')[1]
+const quoteOf = key => quotes['us' + code(key)]
 const link = s => `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a>`
 const list = items => `<ul>${items.map(i => `<li>${i}</li>`).join('')}</ul>`
-// 报价日期跟着行情快照走；9 家不是同一天就停下，免得日期和数字对不上
-const priceDates = [...new Set([...order, 'us:GOOGL'].map(key => snapshot[key].date))]
+// 核对每只股票的实际报价日期。
+const priceDates = [...new Set([...order, 'us:GOOGL'].map(key => quoteOf(key).marketTime.slice(0, 10)))]
 if (priceDates.length !== 1) throw new Error(`行情快照日期不一致：${priceDates.join('、')}`)
 const at = priceDates[0]
 const cn = day => `${Number(day.slice(5, 7))} 月 ${Number(day.slice(8, 10))} 日`
@@ -22,7 +24,7 @@ const summary = order.map(key => {
   return s ? { key, period: s.period, figures: s.check.finding, source: s.sources[0], change: s.change } : { key, ...ntra }
 })
 const scenarioRow = key => {
-  const s = studies.get(key), price = snapshot[key].price
+  const s = studies.get(key), price = quoteOf(key).price
   if (!s) return `<tr><td>${nameOf[key]}</td><td>${price}</td><td>115</td><td>211</td><td>331</td><td>沿用 12 月初情景，对应 2028 年收入</td></tr>`
   const [a, b, c] = priceStudy(s).values
   const note = price > a && price < b ? `上行 ${((b / price - 1) * 100).toFixed(1)}%，下行 ${((1 - a / price) * 100).toFixed(1)}%，${((b - price) / (price - a)).toFixed(2)}:1` : '报价高于基准价，没有正向价差'
