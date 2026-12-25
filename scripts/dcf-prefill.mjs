@@ -729,7 +729,7 @@ export async function run({ fetchImpl = fetch, now = new Date(), timeLimitMs = N
       const gap = c?.years && stmtCcy && stmtCcy !== quoteCcy[u.market] && !conv ? `${stmtCcy}/${quoteCcy[u.market]}` : null
       if (gap) fxGaps.set(gap, [...(fxGaps.get(gap) ?? []), u.code])
       if (old) {
-        const base = gap ? carryWithFxGap(old, gap) : old
+        const base = { ...(gap ? carryWithFxGap(old, gap) : old), g: u.groups }
         items.push(q ? { ...base, px: q.price, pxDate: q.date, pxLive: undefined, pxTime: undefined, pxSrc: undefined, ...liveFields(q), ...(sharesOf(u, q, null) ? { shares: sharesOf(u, q, null) } : {}) } : base); carried++
       }
       continue

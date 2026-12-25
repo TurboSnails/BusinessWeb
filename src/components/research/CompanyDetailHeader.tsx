@@ -1,5 +1,7 @@
 import React, { useLayoutEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
+import { NDX_CODES } from '../../data/ndx100'
+import { SPX_MEMBERS } from '../../../server/sp500Members.mjs'
 import type { Company, Market } from '../../data/companies'
 import type { ScenarioPrice } from '../../data/scenarioPrice'
 import type { CompanyValuation } from '../../features/company-valuation/model'
@@ -284,7 +286,14 @@ function MetaLine({ meta }: { meta?: CompanyDetailMetaDates }): JSX.Element | nu
   )
 }
 
-const MARKET_LABEL: Record<Market, string> = { us: '标普500', hk: '港股', adr: '美股非标普', ndx: '纳指100', cn: '沪深' }
+function marketOfCompany(market: Market, code: string): string {
+  if (market === 'cn') return '沪深'
+  if (market === 'hk') return '港股'
+  const groups = []
+  if (SPX_MEMBERS.includes(code.replace('-', '.'))) groups.push('标普 500')
+  if (NDX_CODES.includes(code)) groups.push('纳指 100')
+  return groups.join(' · ') || '美股非标普'
+}
 
 function headerModel(props: CompanyDetailHeaderProps) {
   const { price, currency, scenarios, scenRows, valuation, marketRefresh, note, companyRating, metaDates } = props
@@ -393,7 +402,7 @@ export default function CompanyDetailHeader(props: CompanyDetailHeaderProps): JS
               <CompanyIcon market={market} code={code} name={name} large />
               <div>
                 <h1 className="rf-title">{name}</h1>
-                <p className="rf-sub">{[code, MARKET_LABEL[market], sector, region, theme].filter(Boolean).join(' · ')}</p>
+                <p className="rf-sub">{[code, marketOfCompany(market, code), sector, region, theme].filter(Boolean).join(' · ')}</p>
               </div>
             </div>
             <p className="cd-hero__price">

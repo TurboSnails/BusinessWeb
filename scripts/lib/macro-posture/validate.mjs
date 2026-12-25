@@ -50,7 +50,7 @@ const actions = (value, path) => texts(value, path) && value.length >= 2 && valu
 const tierDef = shape({ id: tier, label: nonempty, equityShare: ratio, range: nonempty, meaning: nonempty, actions: optional(actions) })
 const componentState = shape({
   id: component, pillar, label: nonempty, masters: texts, value: nullableNumber, unit: nonempty,
-  display: nonempty, observedOn: nullable(isoDate), availableOn: nullable(isoDate), stale: boolean,
+  display: nonempty, observedOn: nullable(isoDate), availableOn: nullable(isoDate), releasedOn: optional(isoDate), stale: boolean,
   score: nullable(score), rule: nonempty, worse: optional(threshold), better: optional(threshold),
   source: nonempty, history: list(pair(isoDate, number)), nearThreshold: optional(boolean),
 })

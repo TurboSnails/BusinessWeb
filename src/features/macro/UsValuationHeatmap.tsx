@@ -57,19 +57,19 @@ export function mapViews(data: Pick<IndexSnapshot, 'indexes' | 'maps'>): MapView
       if (!ix?.members?.length) continue
       views.push({ ...m, members: ix.members, field: 'fwd', peName: 'Forward PE', groupWord: '行业', sizeWord: '市值', scopeWord: '指数', currency: 'USD', byName: false,
         pe: ix.agg?.fwd ?? weightedFwd(ix.members), median: ix.agg?.medianFwd ?? medianPe(ix.members), date: ix.agg?.date ?? '',
-        note: `每个方块是一只成分股，按 GICS 一级行业分块。${m.key === 'spx' ? '标普 500 名单取自公开维护的成分表，不是标普官方权重。' : '纳指 100 名单取自 QQQ 持仓。'}` })
+        note: `每个方块是一只成分股，按行业分组。${m.key === 'spx' ? '标普 500 的名单按标普公告核对。' : '纳指 100 的名单取自纳斯达克。'}${ix.agg?.quoteNote ?? ''}` })
     } else if (m.key === 'csi300') {
       const ix = data.indexes.csi300
       if (!ix?.members?.some(x => x.sector)) continue
       views.push({ ...m, members: ix.members, field: 'fwd', peName: 'Forward PE', groupWord: '行业', sizeWord: '市值', scopeWord: '指数', currency: 'CNY', byName: true,
         pe: ix.agg?.fwd ?? weightedFwd(ix.members), median: ix.agg?.medianFwd ?? medianPe(ix.members), date: ix.agg?.date ?? '',
-        note: '每个方块是一只沪深 300 成分股，按东方财富 F10 行业分块（与申万行业接近，不是中证官方行业）。A 股 Forward PE 来自雅虎财经的分析师一致预期，覆盖比美股薄，小市值公司可能偏差较大。' })
+        note: '名单取自中证指数公司，按行业分组。' + (ix.agg?.quoteNote ?? '') })
     } else if (m.key === 'hsi') {
       const mp = data.maps?.hsi
       if (!mp?.members?.length) continue
       views.push({ ...m, members: mp.members, field: 'fwd', peName: 'Forward PE', groupWord: '行业', sizeWord: '市值', scopeWord: '整体', currency: 'HKD', byName: true,
         pe: weightedFwd(mp.members), median: medianPe(mp.members), date: mp.date,
-        note: `每个方块是一只恒生指数成分股（本站名单 ${mp.total} 只），按行业组归并成的大类分块；市值为雅虎财经口径，A+H 两地上市的公司按全公司市值计。` })
+        note: `恒生指数共 ${mp.total} 只成分股，按行业分组。A 股和港股两地上市的公司按全公司市值计算。` })
     } else {
       const mp = data.maps?.[m.key]
       if (!mp?.members?.length) continue
@@ -243,7 +243,7 @@ export default function UsValuationHeatmap({ data }: { data: Pick<IndexSnapshot,
         {PE_STEPS.map(s => <li key={s.id}><i className={`uvh__sw uvh--${s.id}`} aria-hidden="true" />{s.id === 'na' ? none : s.label}</li>)}
       </ul>
       <p className="macro-muted">
-        {v.note}数据为本页估值快照（雅虎财经，{v.date || '—'}），点上方「刷新最新数据」会一起更新。
+        {v.note}报价截至 {v.date || '—'}。
         颜色按固定档位、全部图通用（这里绿 = 便宜、红 = 贵，与 A 股行情的红涨绿跌无关），不随分组调整——银行、能源天然 PE 低，软件、半导体天然 PE 高，跨组比较请看按钮上的分组 PE（市值加权调和平均）。
       </p>
       <h4 className="uvh__links-title">Finviz 原图（外部网站，新窗口打开）</h4>

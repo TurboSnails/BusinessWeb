@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useId, useRef, useState } from 'react'
-import { CSI500_CONSTITUENTS } from '../../data/csi500'
+import { CSI500_ASOF, CSI500_CONSTITUENTS } from '../../data/csi500'
 import { HK_INDEX_NAMES } from '../../data/hsi'
 import { fetchHeatmapQuotes } from '../../services/heatmapQuotes'
 import { errorText } from '../../utils/errorText'
@@ -176,7 +176,7 @@ interface IndexConfig {
 export const INDEX_CONFIG: Record<IndexMarket, IndexConfig> = {
   spx: { label: '标普500', scanner: 'america', symbolset: 'SYML:SP;SPX', names: [], currency: '$', padCode: 0, source: '成分股为 TradingView 实时指数成分', greenUp: true, timeZone: 'America/New_York', timeLabel: '美东时间' },
   ndx: { label: '纳斯达克100', scanner: 'america', symbolset: 'SYML:NASDAQ;NDX', names: [], currency: '$', padCode: 0, source: '成分股为 TradingView 实时指数成分', greenUp: true, timeZone: 'America/New_York', timeLabel: '美东时间' },
-  csi500: { label: '中证500', scanner: 'china', list: CSI500_CONSTITUENTS, names: CSI500_CONSTITUENTS, currency: '¥', padCode: 6, source: '成分股快照 2026-09-30（中证指数公司，每半年调样）' },
+  csi500: { label: '中证500', scanner: 'china', list: CSI500_CONSTITUENTS, names: CSI500_CONSTITUENTS, currency: '¥', padCode: 6, source: `中证指数公司名单，截至 ${CSI500_ASOF}` },
   hsi: { label: '恒生指数', scanner: 'hongkong', symbolset: 'SYML:HSI;HSI', names: HK_INDEX_NAMES, currency: 'HK$', padCode: 5, source: '成分股为 TradingView 实时指数成分' },
   hstech: { label: '恒生科技指数', scanner: 'hongkong', symbolset: 'SYML:HSI;HSTECH', names: HK_INDEX_NAMES, currency: 'HK$', padCode: 5, source: '成分股为 TradingView 实时指数成分' },
 }

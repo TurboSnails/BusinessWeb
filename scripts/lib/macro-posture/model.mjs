@@ -419,6 +419,7 @@ export function buildCurrent(asOf, frame, historical, outer) {
           id: def.id, pillar: id, label: def.label, masters: def.masters ?? masters, value, unit: def.unit,
           display: value == null ? '暂无足够读数' : `${def.name} ${def.id === 'hours' && value > 0 ? '+' : ''}${format(value, def.unit, valuePrecision)}（${[formatDate(reading.observedOn,
             ['IC4WSA', 'NFCICREDIT', 'NFCI'].includes(def.fred) ? 'weekly' : 'monthly'), ...context].join('，')}）`,
+          ...(reading?.releasedOn && { releasedOn: reading.releasedOn }),
           observedOn: reading?.observedOn ?? null, availableOn: reading?.availableOn ?? null,
           stale: reading?.stale ?? false, score, rule: ruleText(def),
           ...(nearThreshold ? { nearThreshold } : {}),

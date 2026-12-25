@@ -19,7 +19,7 @@ const emptyInput = () => ({
   tencentQuotes: {}, yahooQuotes: {}, refreshDir: null, indexHistory: {}, jixingRows: [], jixingHistCodes: [], etfCatalog: [], prefillItems: [], ledgerKeys: [],
 })
 
-test('构建：us 与 ndx 同一代码只有一条记录，ndx 记为纳指成分', () => {
+test('构建：us 与 ndx 同一代码只有一条记录，调出后保留研究页，归属随正式名单更新', () => {
   const doc = buildSecurityMaster({
     ...emptyInput(),
     companyIndex: [{ m: 'us', c: 'HONA', n: '霍尼韦尔航空航天' }, { m: 'ndx', c: 'HONA', n: '霍尼韦尔航空航天' }, { m: 'adr', c: 'TSM', n: '台积电' }],
@@ -29,7 +29,7 @@ test('构建：us 与 ndx 同一代码只有一条记录，ndx 记为纳指成�
   const hona = doc.records.filter(r => r.code === 'HONA')
   assert.equal(hona.length, 1)
   assert.deepEqual(hona[0].legacyKeys, ['ndx:HONA', 'us:HONA'])
-  assert.deepEqual(hona[0].indexMemberships, ['US.IDX.NDX', 'US.IDX.SPX'])
+  assert.deepEqual(hona[0].indexMemberships, ['US.IDX.SPX'])
   assert.equal(hona[0].vendorIds.em, '105.HONA')
   const idx = createMasterIndex(doc)
   assert.equal(idx.resolveKey('us:TSM').id, 'US.TSM', '交易地口径 us: 关联到 adr: 那条')

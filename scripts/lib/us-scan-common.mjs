@@ -1,3 +1,4 @@
+import { NDX_SNAPSHOT } from '../../server/ndxMembers.mjs'
 // 美股收盘后扫描（成交量激增 / 期权成交异常）共用的取数工具：Yahoo 请求与 crumb、纽约日期、并发池、
 // 站内公司库索引、指数成分名单（Nasdaq-100 现取，失败退回快照；标普 100 用快照）。
 import { readFile } from 'node:fs/promises'
@@ -90,11 +91,7 @@ export async function ndxSymbols(date) {
   }
 }
 
-/** Nasdaq-100 快照：2026-11-27 收盘成分（纳斯达克官网 WeightingData），只在现取失败时使用 */
-export const NDX_SNAPSHOT = {
-  asOf: '2026-11-27', source: NDX_SOURCE,
-  symbols: ['AAPL', 'ABNB', 'ADBE', 'ADI', 'ADP', 'ADSK', 'AEP', 'ALAB', 'ALNY', 'AMAT', 'AMD', 'AMGN', 'AMZN', 'APP', 'ARM', 'ASML', 'AVGO', 'AXON', 'BKNG', 'BKR', 'CCEP', 'CDNS', 'CEG', 'CMCSA', 'COST', 'CPRT', 'CRWD', 'CRWV', 'CSCO', 'CSX', 'CTAS', 'DASH', 'DDOG', 'DXCM', 'EXC', 'FANG', 'FAST', 'FER', 'FTNT', 'GEHC', 'GILD', 'GOOG', 'GOOGL', 'HON', 'HONA', 'IDXX', 'INTC', 'INTU', 'ISRG', 'KDP', 'KLAC', 'LIN', 'LITE', 'LRCX', 'MAR', 'MCHP', 'MDLZ', 'MELI', 'META', 'MNST', 'MPWR', 'MRNA', 'MRVL', 'MSFT', 'MSTR', 'MU', 'NBIS', 'NFLX', 'NVDA', 'NXPI', 'ODFL', 'ORLY', 'PANW', 'PAYX', 'PCAR', 'PDD', 'PEP', 'PLTR', 'PYPL', 'QCOM', 'REGN', 'RKLB', 'ROP', 'ROST', 'SBUX', 'SHOP', 'SNDK', 'SNPS', 'SPCX', 'STX', 'TER', 'TMUS', 'TRI', 'TSLA', 'TTWO', 'TXN', 'VRTX', 'WDAY', 'WDC', 'WMT', 'XEL'],
-}
+export { NDX_SNAPSHOT }
 
 /**
  * 标普 100 快照：维基百科 S&P 100 成分表（标注 as of 2026-09-21，引 iShares OEF 持仓）。

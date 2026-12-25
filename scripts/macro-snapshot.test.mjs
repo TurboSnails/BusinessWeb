@@ -150,3 +150,11 @@ test('行情刷新重建美国保证金序列时保留 FINRA 之前的 Z.1 代�
   assert.deepEqual(keepEarlierLong(finra, undefined), finra)
   assert.deepEqual(keepEarlierLong([], prev), [])
 })
+
+test('月图包含财政部补上的收盘，FRED 同日到达后覆盖', async () => {
+  const latest = { date: '2026-12-24', value: 5.04 }
+  const input = { series: { tenYear: { latest } } }
+  const run = rows => refreshUsLong(input, input, { fetchRows: async () => rows })
+  assert.deepEqual((await run([['2026-12-22', 5.02]])).us.series.tenYear.long, [['2026-12-24', 5.04]])
+  assert.deepEqual((await run([['2026-12-24', 5.05]])).us.series.tenYear.long, [['2026-12-24', 5.05]])
+})

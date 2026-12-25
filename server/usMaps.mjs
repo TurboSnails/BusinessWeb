@@ -51,7 +51,7 @@ import { HSI_INFO } from './heatmapCnHk.mjs'
 export const hkYahoo = code => `${String(Number(code)).padStart(4, '0')}.HK`
 
 export const MAPS_SOURCE = {
-  hsi: '恒生指数成分（本站 DCF 预填名单，东方财富 F10 行业组归并成大类），市值与 Forward PE 取自雅虎财经，单位港元',
+  hsi: '名单取自恒生指数公司，按行业分组。市值按港元计算。市值与预期市盈率取自雅虎财经。',
   adr: '在美上市的大型外国公司精选名单（本站手工整理，按公司所在国家 / 地区分组），市值与 Forward PE 取自雅虎财经',
   etf: '常见 ETF 精选名单（本站手工整理，按资产类别分组），规模（基金净资产）与持仓滚动 PE 取自雅虎财经；Yahoo 不提供 ETF 的 Forward PE',
 }

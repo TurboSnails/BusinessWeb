@@ -1,6 +1,7 @@
 import React from 'react'
 import { cleanup, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
+import PillarsSection from './PillarsSection'
 import MethodNotes from './MethodNotes'
 import OuterRing from './OuterRing'
 import { compositeFixture } from './fixture'
@@ -27,4 +28,14 @@ describe('外圈：样本积累中与取数失败分开说', () => {
     expect(screen.getByTestId('mp-failed-sources').textContent).toContain('股债利差')
     expect(screen.queryByTestId('mp-accumulating')).toBeNull()
   })
+})
+
+it('核心消费通胀分别显示所属月和公布日', () => {
+  const pillars = compositeFixture().current.pillars
+  const pce = pillars[0].components[0]
+  pce.id = 'corePce'
+  pce.display = '2026 年 11 月，同比 3.4%'
+  pce.releasedOn = '2026-12-23'
+  render(<PillarsSection pillars={pillars} />)
+  expect(screen.getByText(/2026 年 11 月，同比 3.4%，首次公布于 2026-12-23/)).toBeTruthy()
 })

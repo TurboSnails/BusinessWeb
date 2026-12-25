@@ -94,12 +94,26 @@ test('production Cboe collector excludes the date in New York even after UTC adv
       if (url.endsWith('market_history_2026.csv')) return [header, ...rows].join('\n')
       if (url.endsWith('market_history_2025.csv')) return header
       if (url.endsWith('/DGS10')) return '2026-11-18,5.07'
+      if (url.includes('daily_treasury_yield_curve')) return '<entry><d:NEW_DATE>2026-11-19</d:NEW_DATE><d:BC_10YEAR>5.04</d:BC_10YEAR></entry>'
       throw new Error('unavailable')
     },
     readBinary: async () => { throw new Error('unavailable') },
   })
   assert.deepEqual(result.snapshot.series.volume.history, [['2026-11-18', .007]])
-  assert.deepEqual(result.snapshot.series.tenYearDaily.history, [['2026-11-18', 5.07]])
+  assert.deepEqual(result.snapshot.series.tenYearDaily.history, [['2026-11-18', 5.07], ['2026-11-19', 5.04]])
+})
+
+test('FRED 先补回一天时，覆盖该天并保留财政部更晚的收盘', async () => {
+  const previous = { series: { tenYearDaily: { history: [['2026-12-23', 5.03], ['2026-12-24', 5.04]] } } }
+  const result = await collectUsMarketData(previous, {
+    now: new Date('2026-12-26T04:00:00Z'),
+    read: async url => {
+      if (url.endsWith('/DGS10')) return '2026-12-23,5.02'
+      throw new Error('unavailable')
+    },
+    readBinary: async () => { throw new Error('unavailable') },
+  })
+  assert.deepEqual(result.snapshot.series.tenYearDaily.history, [['2026-12-23', 5.02], ['2026-12-24', 5.04]])
 })
 
 test('uses only exact CFTC consolidated contracts and divides by open interest', () => {

@@ -143,7 +143,9 @@ function ComponentRow({ item }: { item: ComponentState }): JSX.Element {
     <li className="mp-component">
       <div className="mp-component__main">
         <span className="mp-component__name">{item.label}</span>
-        <span className="mp-component__display">{item.display}</span>
+        <span className="mp-component__display">{item.display}{item.id === 'corePce' && (item.releasedOn
+          ? `，首次公布于 ${item.releasedOn}`
+          : item.availableOn && item.observedOn && item.availableOn > item.observedOn && `，本站首次见于 ${item.availableOn}`)}</span>
         <Badge tone={item.score == null ? 'muted' : item.score > 0 ? 'down' : item.score < 0 ? 'warm' : 'neutral'}>
           {scoreBadge(item.score)}
         </Badge>

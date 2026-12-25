@@ -30,13 +30,24 @@ function availableOn(id, day, mode) {
   return Object.hasOwn(RELEASE_MONTHS, id) ? monthEnd(day, RELEASE_MONTHS[id]) : day
 }
 
-export function makeSeries(id, rows, { mode = 'historical' } = {}) {
-  return [...new Map(rows.filter(([, value]) => Number.isFinite(value))
+export function makeSeries(id, rows, { mode = 'historical', collectedOn, pceVintages = {}, priorPce } = {}) {
+  const points = [...new Map(rows.filter(([, value]) => Number.isFinite(value))
     .map(([day, value]) => [day, {
       observedOn: day,
       availableOn: availableOn(id, day, mode),
       value,
     }])).values()].sort((a, b) => a.observedOn.localeCompare(b.observedOn))
+  const last = points.at(-1)
+  if (id === 'PCEPILFE' && mode === 'current' && last && collectedOn) {
+    const release = Object.keys(pceVintages).sort().find(date => date <= collectedOn &&
+      pceVintages[date].at(-1)?.[0] === last.observedOn) ??
+      (priorPce?.observedOn === last.observedOn ? priorPce.releasedOn : undefined)
+    const priorDay = priorPce?.observedOn === last.observedOn && priorPce.availableOn > last.observedOn
+      ? priorPce.availableOn : collectedOn
+    last.availableOn = release ?? priorDay
+    if (release) last.releasedOn = release
+  }
+  return points
 }
 
 function upperBound(series, date, key) {
@@ -188,7 +199,7 @@ export function panelAt(panel, date, estimateDate = date, spxSource = FRED_SPX) 
       curve: simple('curve', curve, curve?.value, { inverted12: inverted(12), inverted24: inverted(24) }),
       nfci: weekly('NFCI'),
       realRate: simple('FEDFUNDS', funds, funds && yoy != null ? funds.value - yoy : null, {}, pce ? [pce] : []),
-      corePce: simple('PCEPILFE', pce, pceSix ? percentChange(pce.value, pceSix.value, 2) : null, { yoy }),
+      corePce: simple('PCEPILFE', pce, pceSix ? percentChange(pce.value, pceSix.value, 2) : null, { yoy, ...(pce?.releasedOn && { releasedOn: pce.releasedOn }) }),
     },
     tactical: {
       price: price?.value ?? null,

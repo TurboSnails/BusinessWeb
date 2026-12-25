@@ -1,0 +1,5 @@
+// 12 月 21 日调整公告：https://www.nasdaq.com/press-release/nasdaq-announces-annual-reconstitution-nasdaq-100-indexr-2026-12-12
+export const NDX_SNAPSHOT = {
+  asOf: '2026-12-24', source: 'https://indexes.nasdaqomx.com/index/weighting/ndx',
+  symbols: ["AAPL", "ABNB", "ADBE", "ADI", "ADP", "ADSK", "AEP", "ALAB", "AMAT", "AMD", "AMGN", "AMZN", "ANT", "APP", "ARM", "ASML", "AVGO", "AXON", "BKNG", "BKR", "CCEP", "CDNS", "CEG", "CMCSA", "COST", "CPRT", "CRWD", "CSCO", "CSX", "CTAS", "DASH", "DDOG", "EXC", "FANG", "FAST", "FER", "FTNT", "GEHC", "GILD", "GM", "GOOG", "GOOGL", "HLT", "HON", "HONA", "IDXX", "INTC", "INTU", "ISRG", "KDP", "KLAC", "KMB", "LIN", "LITE", "LRCX", "MAR", "MDLN", "MDLZ", "MELI", "META", "MNST", "MPWR", "MRNA", "MRVL", "MSFT", "MSTR", "MU", "NBIS", "NFLX", "NVDA", "NXPI", "ORLY", "PANW", "PAYX", "PCAR", "PDD", "PEP", "PLTR", "PYPL", "QCOM", "REGN", "RKLB", "ROP", "ROST", "SBUX", "SHOP", "SNDK", "SNPS", "SPCX", "STX", "TER", "TMUS", "TRI", "TSLA", "TTWO", "TXN", "VRTX", "WDAY", "WDC", "WMT", "XEL"],
+}

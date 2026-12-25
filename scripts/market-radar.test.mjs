@@ -16,7 +16,7 @@ import {
 } from './lib/market-radar/sources.mjs'
 import { REVISION_A1 } from './lib/market-radar/indicators.mjs'
 import { marketSeries } from './lib/macro-posture-market/data.mjs'
-import { makePanel } from './lib/macro-posture/panel.mjs'
+import { addDays, makePanel } from './lib/macro-posture/panel.mjs'
 import { tierEquity } from './lib/macro-posture-market/backtest.mjs'
 
 test('雷达计分阈值含边界，保留中间区间的零分', () => {
@@ -107,7 +107,7 @@ test('当前 PE 使用已发布读数，历史 PE 按季末阶梯折算，家庭
   const fetched = {
     CDCABSHNO: cashRows, TSDABSHNO: cashRows, MMFSABSHNO: cashRows, TFAABSHNO: [
       ['2026-01-01', 100], ['2026-04-01', 100], ['2026-07-01', 100],
-    ], vix: [], vix3m: [],
+    ], vix: [['2026-11-23', 14.82]], vix3m: [['2026-11-23', 18.71]],
   }
   const core = {
     GS10: [['2026-10-01', 4]],
@@ -118,7 +118,7 @@ test('当前 PE 使用已发布读数，历史 PE 按季末阶梯折算，家庭
       spxPe: { history: [['2026-06-01', 10], ['2026-07-01', 15], ['2026-09-01', 18], ['2026-10-01', 20], ['2026-11-20', 25]] },
       tenYearDaily: { history: [['2026-11-20', 4.1]] },
     },
-    macroUs: { equityShare: { long: cashRows } }, marketCache: { breadth: [], volume: [] }, fetched, shillerEps,
+    macroUs: { equityShare: { long: cashRows }, buffett: { long: cashRows } }, marketCache: { breadth: [], volume: [] }, fetched, shillerEps,
     panel: makePanel(core), currentPanel: makePanel(core, { mode: 'current' }), today: '2026-11-23', lastComplete: '2026-10-31',
   })
   assert.equal(rankAt(current.pe, '2026-11-23').point.value, 25)
@@ -126,6 +126,10 @@ test('当前 PE 使用已发布读数，历史 PE 按季末阶梯折算，家庭
   // 6 月（季末）市盈率 10 在 9 月末可得；9 月：10 × P(9)/P(6) = 10 × 110/100 = 11
   assert.equal(rankAt(historical.pe, '2026-09-30').point.value, 11)
   assert.equal(rankAt(historical.pe, '2026-09-30').point.earningsOn, '2026-06-30')
+  for (const id of ['equityShare', 'cashShare', 'buffett']) {
+    assert.equal(rankAt(current[id], '2026-11-23').point.observedOn, '2026-09-30')
+  }
+  assert.equal(current.vix.at(-1)?.value, current.vixTerm.at(-1)?.vix)
   assert.equal(rankAt(historical.cashShare, '2026-11-23').point.value, 27)
   assert.equal(rankAt(historical.cashShare, '2026-12-31').point.value, 30)
   assert.equal(rankAt(historical.equityShare, '2026-11-23').point.observedOn, '2026-06-30')
@@ -1010,4 +1014,21 @@ test('Ken French 行业市值占比：公司数 × 平均规模，第 t 行记�
   const [[date, ...shares]] = parseFrenchShares(csv)
   assert.equal(date, '2026-08-31')
   shares.forEach((v, i) => assert.ok(Math.abs(v - pct([30, 10, 10, 10][i])) < 1e-3, `第 ${i} 列 ${v}`))
+})
+
+test('VIX 水平、趋势和两种期限用同一收盘，FRED 修订优先', () => {
+  const days = Array.from({ length: 150 }, (_, i) => [addDays('2026-01-01', i), 20])
+  const common = days.at(-2)[0], future = days.at(-1)[0]
+  const pane = makePanel({ GS10: [], price: [] })
+  const { current, sources } = buildRadarSeries({
+    local: { vixDaily: { history: days.slice(0, -2) } },
+    macroUs: { vix: { recentCloses: [[common, 15]], latest: { date: future, value: 19 } } },
+    fetched: { vix: [...days.slice(0, -2), [common, 14.82]], vix3m: [[common, 18.71]] },
+    panel: pane, currentPanel: pane, marketCache: {}, shillerEps: [], today: future, lastComplete: '2026-04-30',
+  })
+  assert.deepEqual(['vix', 'vixTrend', 'vixTerm'].map(id => current[id].at(-1).observedOn), [common, common, common])
+  assert.equal(sources.vix, 'https://fred.stlouisfed.org/series/VIXCLS')
+  assert.equal(current.vix.at(-1).value, 15)
+  assert.equal(current.vixTerm.at(-1).vix, 15)
+  assert.equal(current.vixTrend.at(-1).recent, Math.round((20 * 20 + 15) / 21 * 1e10) / 1e10)
 })

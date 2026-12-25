@@ -92,6 +92,10 @@ function Row({ id, ix, open, onToggle, official, showAgg = true }: { id: string;
             {ix.agg && ix.members && (
               <>
                 <h4>成分股 PE</h4>
+                {ix.agg.membership && <p className="macro-muted">
+                  按最近一年盈利计算为 {pe(ix.agg.ttm)}。名单截至 {ix.agg.membership.asOf}，共 {ix.agg.total} 只，有报价的 {ix.agg.quoted} 只。
+                  {ix.agg.quoteNote} <a href={ix.agg.membership.source}>查看名单来源</a>
+                </p>}
                 <p className="macro-muted">
                   指数 Forward PE {ix.agg.fwd.toFixed(1)}x 是 {ix.agg.fwdCount} 只成分股按市值加权的调和平均（相当于总市值 ÷ 总预期盈利，覆盖市值 {(ix.agg.fwdCovered * 100).toFixed(0)}%）；
                   {ix.agg.fwdLosers != null && <>预期亏损的 {ix.agg.fwdLosers} 只按负盈利计入、同一公司的多类股只计一次；</>}

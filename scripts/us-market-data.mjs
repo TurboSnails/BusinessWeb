@@ -1,3 +1,4 @@
+import { mergeClosingTail, supplementCloses } from '../server/officialCloses.mjs'
 import './lib/fred-user-agent.mjs'
 import { execFile } from 'node:child_process'
 import { readFile } from 'node:fs/promises'
@@ -696,7 +697,22 @@ export async function collectUsMarketData(previous, { read = fetchText, readBina
       return { baaAaa: corporateSpread(parseFred(baa, 1), parseFred(aaa, 1)) }
     }],
     'NAAIM 敞口': [['naaim'], async () => ({ naaim: parseNaaim(await read(NAAIM)) })],
-    'FRED 10 年期美债': [['tenYearDaily'], async () => ({ tenYearDaily: parseFred(await read(FRED + 'DGS10'), 1) })],
+    'FRED 10 年期美债': [['tenYearDaily'], async () => {
+      const previousHistory = previous?.series?.tenYearDaily?.history ?? []
+      let primary, fredError
+      try { primary = parseFred(await read(FRED + 'DGS10'), 1).history }
+      catch (error) {
+        fredError = error
+        primary = previousHistory
+      }
+      primary = sorted([...new Map(primary)])
+      const lastSession = latestReadySession('us', now)
+      const updated = await supplementCloses(primary, 'DGS10', lastSession, { read })
+      if (fredError && primary.length === updated.length) throw fredError
+      const history = mergeClosingTail(primary, [...previousHistory, ...updated.slice(primary.length)], lastSession)
+      return { tenYearDaily: { history: requireReadings(history, '10 年期美债'),
+        ...(history.length > primary.length && { scope: 'FRED 日线，最近收盘由美国财政部补齐' }) } }
+    }],
     'Yahoo COMEX 铜': [['copperDaily'], async () => ({
       copperDaily: parseYahooFuturesClose(JSON.parse(await read(yahooChartUrl('HG=F'))), 'HG=F', now, 4),
     })],

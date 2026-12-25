@@ -319,14 +319,21 @@ function runPython(python, script, input) {
 }
 
 /** Download + parse the official CSI300 list (counts as one request). */
-export async function fetchCsi300Universe({ fetchImpl = fetch, parseXls, python = process.env.MARKET_CYCLE_PYTHON || 'python3', today }) {
-  const res = await fetchImpl(CSI300_XLS, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) })
+export async function fetchCsi300Universe(options) {
+  return fetchCsiUniverse('000300', options)
+}
+
+export async function fetchCsiUniverse(indexCode, { fetchImpl = fetch, parseXls, python = process.env.MARKET_CYCLE_PYTHON || 'python3', today }) {
+  const count = { '000300': 300, '000905': 500 }[indexCode]
+  if (!count) throw new Error('未知指数')
+  const source = CSI300_XLS.replace('000300cons.xls', indexCode + 'cons.xls')
+  const res = await fetchImpl(source, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) })
   if (!res.ok) throw new Error(`HTTP ${res.status}`)
   const buf = Buffer.from(await res.arrayBuffer())
   if (buf.length < 1000 || buf.readUInt32BE(0) !== 0xd0cf11e0) throw new Error('不是xls文件')
   const parsed = JSON.parse(await (parseXls ? parseXls(buf) : runPython(python, XLS_PY, buf)))
-  if (parsed.indexCode !== '000300') throw new Error(`指数代码不符 ${parsed.indexCode}`)
-  return validateUniverse({ date: parsed.date, source: CSI300_XLS, codes: parsed.rows.map(r => r.code) }, today)
+  if (parsed.indexCode !== indexCode) throw new Error(`指数代码不符 ${parsed.indexCode}`)
+  return validateUniverse({ date: parsed.date, source, codes: parsed.rows.map(r => r.code) }, today, { min: count, max: count })
 }
 
 /** CSI300：腾讯前复权优先，失败再试东财 fqt=1（同为前复权；腾讯 WAF 时避免整批熔断）。 */

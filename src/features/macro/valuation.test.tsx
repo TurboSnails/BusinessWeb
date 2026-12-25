@@ -81,10 +81,12 @@ describe('A 股行业指数的市盈率', () => {
 
 describe('成分股', () => {
   it('展开后显示成分股 PE 和相对指数的高低', () => {
-    const d: IndexSnapshot = { generatedAt: 'x', sourceNote: 'y', indexes: { sox: ix({ name: '费城半导体', agg: { date: '2026-10-08', fwd: 16.5, fwdCovered: 1, fwdCount: 2, ttm: 34, medianFwd: 27, total: 2, got: 2 }, fpe: [['2026-10-01', 16.5]],
+    const d: IndexSnapshot = { generatedAt: 'x', sourceNote: 'y', indexes: { sox: ix({ name: '费城半导体', agg: { date: '2026-10-08', membership: { asOf: '2026-10-07', source: 'https://indexes.nasdaq.com/' }, quoted: 2, fwd: 16.5, fwdCovered: 1, fwdCount: 2, ttm: 34, medianFwd: 27, total: 2, got: 2 }, fpe: [['2026-10-01', 16.5]],
       members: [{ code: 'NVDA', name: 'NVIDIA', mcap: 5700, fwd: 14.9, ttm: 29.9 }, { code: 'INTC', name: 'Intel', mcap: 580, fwd: 52.9, ttm: null }] }) } }
     render(<ValuationView data={d} />)
     fireEvent.click(screen.getByRole('button', { name: /费城半导体/, expanded: false }))
+    expect(screen.getByText(/名单截至 2026-10-07，共 2 只，有报价的 2 只/)).toBeTruthy()
+    expect(statsOf({ ...d.indexes.sox, fpe: [['2026-10-01', 20]] }).fpe?.value).toBe(16.5)
     expect(screen.getByText('NVDA')).toBeTruthy()
     expect(screen.getByText('+221%')).toBeTruthy()
     expect(screen.getByText('亏损')).toBeTruthy()

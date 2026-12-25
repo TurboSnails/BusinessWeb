@@ -1,3 +1,4 @@
+import { mergeClosingTail, supplementCloses, TREASURY, VIX_CSV } from './officialCloses.mjs'
 // 宏观快照：拉取并整理中美宏观指标。月度脚本、Vercel 函数和本地开发服务共用这一份逻辑。
 // 美国：FRED 公开 CSV；KRE 对标普：雅虎财经周线；中国：国家统计局 / 人民银行数据（经东方财富数据中心）。
 const FRED = id => `https://fred.stlouisfed.org/graph/fredgraph.csv?id=${id}`
@@ -371,6 +372,25 @@ export async function buildSnapshots(previous = null) {
   const warnings = []
   const fred = {}
   const series = id => (fred[id] ??= fetchSeries(id))
+  const currentClose = async (id, unit, alternate) => {
+    const today = new Date().toISOString().slice(0, 10)
+    const previousSeries = previous?.us?.series?.[id === 'VIXCLS' ? 'vix' : 'tenYear']
+    const last = previousSeries?.latest
+    const retained = previousSeries?.recentCloses ?? (last ? [[last.date, last.value]] : [])
+    let rows
+    try { rows = await series(id) }
+    catch (error) {
+      warnings.push(error.message)
+      rows = [...new Map([...(previousSeries?.history ?? []), ...retained])].sort(([a], [b]) => a.localeCompare(b))
+    }
+    const updated = await supplementCloses(rows, id, today, { warn: msg => warnings.push(msg) })
+    const merged = mergeClosingTail(rows, [...retained, ...updated.slice(rows.length)], today)
+    if (!merged.length) throw new Error(id + ' 缺少收盘数据')
+    return pack(merged, { fred: id, unit,
+      ...(id === 'VIXCLS' && { recentCloses: merged.slice(-147) }),
+      ...(merged.length > rows.length && { source: alternate }),
+    })
+  }
   let finraData
   const finra = () => (finraData ??= (async () => {
     const res = await get(FINRA_MARGIN, { headers: { 'User-Agent': 'Mozilla/5.0' } })
@@ -392,7 +412,7 @@ export async function buildSnapshots(previous = null) {
     curve: async () => pack(await series('T10Y2Y'), { fred: 'T10Y2Y', unit: 'pp' }),
     hy: async () => pack(scale(await series('BAMLH0A0HYM2'), 100, 0), { fred: 'BAMLH0A0HYM2', unit: 'bp' }),
     nfci: async () => pack(await series('NFCI'), { fred: 'NFCI', unit: '' }),
-    vix: async () => pack(await series('VIXCLS'), { fred: 'VIXCLS', unit: '' }),
+    vix: async () => currentClose('VIXCLS', '', VIX_CSV),
     dd: async () => pack(drawdown(await series('SP500')), { fred: 'SP500', unit: '%', note: '距 FRED 可得窗口（约十年）内最高收盘的回撤' }),
     marginGdp: async () => {
       const [debit, gdp] = await Promise.all([finra(), series('GDP')])
@@ -413,7 +433,7 @@ export async function buildSnapshots(previous = null) {
     },
     debtService: async () => packLong(await series('TDSP'), { fred: 'TDSP', unit: '%', note: '家庭债务偿付额占可支配收入比例' }),
     ccDelinq: async () => pack(await series('DRCCLACBS'), { fred: 'DRCCLACBS', unit: '%', note: '商业银行信用卡贷款逾期率（季调）' }),
-    tenYear: async () => pack(await series('DGS10'), { fred: 'DGS10', unit: '%' }),
+    tenYear: async () => currentClose('DGS10', '%', TREASURY + '?data=daily_treasury_yield_curve'),
     saving: async () => pack(await series('PSAVERT'), { fred: 'PSAVERT', unit: '%' }),
     dxy: async () => packDaily(await yahooDaily('DX-Y.NYB'), { source: '雅虎财经 DX-Y.NYB', unit: '', note: 'ICE 美元指数（对一篮子主要货币）' }),
     gold: async () => packLong(await yahooDaily('GC%3DF'), { source: '雅虎财经 GC=F', unit: '美元', note: 'COMEX 黄金期货主力合约，美元/盎司' }),

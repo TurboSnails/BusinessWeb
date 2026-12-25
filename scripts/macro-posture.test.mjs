@@ -946,7 +946,7 @@ test('refresh uses published observations now and preserves historical and live 
     for (const id of ['sahm', 'payrolls', 'indpro', 'hours', 'corePce', 'nfci']) {
       const day = id === 'corePce' ? '2026-09-01' : id === 'nfci' ? '2026-11-21' : '2026-10-01'
       assert.equal(current[id].observedOn, day, id)
-      assert.equal(current[id].availableOn, day, id)
+      assert.equal(current[id].availableOn, id === 'corePce' ? '2026-11-23' : day, id)
       assert.equal(current[id].stale, false, id)
     }
     assert.match(current.payrolls.display, /2026 年 10 月/)
@@ -1567,4 +1567,15 @@ test('缓存补回跨年迟到的收盘，保留已存在的所有行情', () =>
   const rows = [['2026-12-30', 100], ['2027-01-04', 105]]
   assert.deepEqual(extendDailyCache(rows, [['2026-12-30', 99], ['2026-12-31', 101]]),
     { rows: [rows[0], ['2026-12-31', 101], rows[1]], added: 1 })
+})
+
+test('核心 PCE 当前用首次发布该月的版本日，历史仍按原滞后', () => {
+  const rows = [['2026-11-01', 131.71]]
+  const releases = { '2026-12-23': rows, '2027-01-28': [['2026-11-01', 131.8]] }
+  const live = makePanel({ PCEPILFE: rows }, { mode: 'current', pceVintages: releases, collectedOn: '2026-12-25' })
+  assert.equal(live.PCEPILFE[0].observedOn, '2026-11-01')
+  assert.equal(live.PCEPILFE[0].availableOn, '2026-12-23')
+  const next = makePanel({ PCEPILFE: rows }, { mode: 'current', priorPce: live.PCEPILFE[0], collectedOn: '2026-12-26' })
+  assert.equal(next.PCEPILFE[0].releasedOn, '2026-12-23')
+  assert.equal(makePanel({ PCEPILFE: rows }).PCEPILFE[0].availableOn, '2027-01-31')
 })

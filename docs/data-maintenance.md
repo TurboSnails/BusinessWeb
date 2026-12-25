@@ -25,6 +25,14 @@
 
 现有量化规则：公司价格超过 **7 个自然日**才触发提示，见 [priceAnchor.ts](../src/features/dcf/priceAnchor.ts)；宏观使用 [quality.ts](../src/features/macro/quality.ts) 的逐指标阈值。提示未超期也不等于价格实时可用。月度指标日期通常代表统计月份，季度指标代表报告期间；阈值越界只表示需要查新，不证明源已经发布下一期。交易日判断以市场日历和接口实际行情日期为准，不按自然日机械补档。
 
+## 2026-12-26 指数成分与宏观公布日
+
+收盘任务运行 `node scripts/check-index-members.mjs`。它逐只核对纳指、中证和恒生的官方名单，也检查研究页、筛选器、宽度和热力图的副本。标普整表用公开 CSV 交叉核对，每季另查标普公告，在 `scripts/refresh-sp500-membership.mjs` 更新人工核对日。官方文件暂时取不到，而且名单已过本季调整日时，任务报错。[纳指名单](https://indexes.nasdaqomx.com/index/weighting/ndx) · [标普调整公告](https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20261204-1485929/1485929_shuffle546-december2026.pdf) · [沪深 300](https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/000300cons.xls) · [中证 500](https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/000905cons.xls) · [恒生季度检讨](https://www.hsi.com.hk/content/dam/wpb/hsil/en_hk/press_releases/content/20261120T174500.pdf)
+
+只订正当前市盈率时，按代码准备同一天的市值、预期与滚动市盈率，调用 `server/indexes.mjs` 的 `aggregateMembers(key, quotes, date)`。核对返回的证券数、有报价数和有盈利预测的公司数，仅替换对应指数的 `agg` 和 `members`，在 `agg.quoteNote` 标明报价来源。这次美股取 12 月 24 日收盘，使用雅虎快照和 TradingView 市值，缺少的盈利预测取自雅虎公开页或 Finviz。A 股取 12 月 25 日 TradingView 收盘和东方财富 2027 年每股盈利预测。缺预测的公司仍显示在名单里。
+
+只订正宏观读数时，用 `buildRadarSeries` 的 `current` 和 `buildIndicators` 重算受影响的指标，核对收盘日。季度数据用美联储已公布的资产负债表和同期 GDP，历史回放沿用原来的季末滞后。VIX 和国债优先取 FRED，末尾的交易日用 Cboe 和财政部补齐。核心 PCE 的所属月写在 `observedOn`，用首次出现该月的 ALFRED 版本核对 `releasedOn`。暂缺版本时只记已看到该值的日期。[美联储季度表](https://www.federalreserve.gov/releases/z1/) · [美国国债曲线](https://home.treasury.gov/resource-center/data-chart-center/interest-rates) · [Cboe 日线](https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv) · [核心 PCE 发布版本](https://alfred.stlouisfed.org/series?seid=PCEPILFE)
+
 ## 2026-12-21 FRED 拦截默认 UA，宏观攻守快照停在 12-17
 
 - **现象**：`macro-snapshot.yml` 自 2026-12-18 22:45 UTC 起每次都「成功」，但日志里 FRED 全部 `HTTP 403`，`macro-posture.mjs` 只打 warning、不写文件，`macro-posture.json` 停在 asOf 12-17。页面上表现为宏观攻守的宽度（45.2%，12-16 读数）和标普收盘（12-17）都比仪表盘、市场快览晚一天，同一指标两种结论。
