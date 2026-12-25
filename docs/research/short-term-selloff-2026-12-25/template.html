@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>早盘急跌后的 402 次选择</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f5f5;color:#163446;font:15px/1.55 system-ui,sans-serif;margin:0 auto;padding:24px 16px 44px;max-width:1050px;font-variant-numeric:tabular-nums}h1{font-size:clamp(23px,4vw,34px);margin:5px 0}h2{font-size:18px;margin:0 0 8px}p{margin:6px 0 15px;color:#48606c}small{color:#536876}section{background:white;border:1px solid #d5dfe4;border-radius:12px;padding:18px;margin:16px 0}header{font-weight:700;color:#12605b;letter-spacing:.12em}#filters,.numbers{display:flex;gap:12px;flex-wrap:wrap}label,.numbers div{flex:1;min-width:128px}select,button{color:inherit;background:white;border:1px solid #9eafb8;border-radius:6px;padding:9px;font:inherit;cursor:pointer}select{width:100%;display:block;margin-top:5px}strong{display:block;font-size:22px;white-space:nowrap}table{border-collapse:collapse;text-align:right;width:100%;white-space:nowrap}th,td{padding:9px 11px;border-bottom:1px solid #d8e1e4}th{font-weight:500;background:#e9efef;position:sticky;top:0}details{margin:12px 0}summary{cursor:pointer}#list{overflow:auto;max-height:380px}#list button{padding:0;border:0;background:none;text-decoration:underline;text-underline-offset:3px}tr:hover,tr[aria-selected=true]{background:#edf7f5}.step{display:grid;grid-template-columns:minmax(104px,1fr) 3fr 65px;align-items:center;gap:7px;margin-top:12px}.step i{height:18px;display:block;position:relative;background:linear-gradient(90deg,#f5f6f6 49.7%,#82939f 49.7% 50.3%,#f5f6f6 50.3%)}.step b{position:absolute;top:2px;bottom:2px}.step span{text-align:right}.neg{color:#a53d17}.pos{color:#066b65}#hint{margin-top:8px}@media(max-width:560px){body{padding:15px 10px}section{padding:12px}.step{font-size:13px}strong{font-size:19px}td,th{padding:7px}}
+</style>
+<header>L-205 · 宽基 ETF 分钟回测</header>
+<h1>早盘急跌后的 402 次选择</h1>
+<p>早盘最弱基金跌幅至少 1%，落后其余基金至少 0.5 个百分点。比较 13:06 直接买与 14:36 等待后买，次日 14:16 起卖。每笔预算 10 万元，1 基点相当于 10 元。</p>
+<div id="filters">
+<label>规则<select id="rule"><option value="RF">两项都确认</option><option value="E">午后直接买</option><option value="W">等到尾盘买</option><option value="R">价格回升</option><option value="F">下跌成交占比下降</option><option value="N">两项均未确认</option></select></label>
+<label>基金<select id="code"><option value="">全部基金</option><option value="510300">沪深 300</option><option value="510500">中证 500</option><option value="159915">创业板</option><option value="588000">科创 50</option></select></label>
+<label>年份<select id="year"><option value="">全部年份</option></select></label>
+<label>排序<select id="sort"><option value="date">日期从近到远</option><option value="worst">亏损最大在前</option><option value="best">盈利最大在前</option></select></label>
+</div>
+<section aria-live="polite"><div class="numbers" id="summary"></div><p id="hint"></p><div id="steps"></div></section>
+<section><h2>查看单次信号 · 点日期切换</h2><p id="detail"></p><div id="list" tabindex="0" aria-label="信号明细"></div></section>
+<small>同费差为相对同日其他合格基金等权的净收益差。事件包含未成交和账户跳过的机会。日期筛选不会重新下单，连续账户按全期记录。分组可重叠，筛选仅供事后核查。2016 年 1 月 4 日按熔断保守截断。分钟模拟不能保证成交，未作独立样本外验证。</small>
+<script>
+const rows=/*DATA*/[];
+const $=id=>document.getElementById(id), fmt=(v,s=1e4)=>v==null?'—':(v>0?'+':'')+(v*s).toFixed(2), color=v=>v<0?'neg':'pos', avg=(a,f)=>a.reduce((acc,x)=>acc+f(x),0)/a.length;
+for(const y of new Set(rows.map(x=>x.date.slice(0,4)).reverse())) $('year').add(new Option(y,y))
+function render(){
+ const f=$('rule').value, k=f==='E'?'E':'W', mode=$('sort').value;
+ const t=rows.filter(x=>x.flags.includes(f)&&x.date.startsWith($('year').value)&&(!$('code').value||x.asset===$('code').value)).sort((x,y)=>mode==='date'?y.date.localeCompare(x.date):(mode==='worst'?1:-1)*(x[k].net-y[k].net));
+ for(const id of ['summary','steps','detail','list','hint']) $(id).replaceChildren()
+ if(!t.length){$('summary').textContent='此范围没有信号。';return}
+ const a=avg(t,x=>x[k].net),b=avg(t,x=>x[k].same);
+ $('summary').innerHTML=[['信号次数',t.length],['事件净均 · 基点',fmt(a)],['同费差 · 基点',fmt(b)],['连续账户买入',t.filter(x=>x.used.includes(f)).length]].map(([l,v])=>'<div><small>'+l+'</small><strong>'+v+'</strong></div>').join('');
+ $('hint').textContent='每次信号的平均净收益来自以下四项，单位为基点。左侧亏损，右侧盈利。';
+ const v=[0,1,2,3].map(i=>avg(t,x=>x[k].parts[i])), m=Math.max(1e-9,...v.map(Math.abs));
+ $('steps').innerHTML=v.map((x,i)=>{const w=50*Math.abs(x)/m;return '<div class="step">'+['买入至收盘','隔夜含息','次日开盘至卖出','模拟佣金'][i]+'<i><b style="left:'+(x<0?50-w:50)+'%;width:'+w+'%;background:'+(x<0?'#cb602a':'#078479')+'"></b></i><span class="'+color(x)+'">'+fmt(x)+'</span></div>'}).join('')
+ $('list').innerHTML='<table><thead><tr>'+['选择日期','基金','早盘 %','午后 %','早买净基点','晚买净基点','本组同费差基点','账户状态'].map(l=>'<th>'+l+'</th>').join('')+'</tr></thead><tbody>'+t.map((x,i)=>'<tr><td><button data-i="'+i+'">'+x.date+'</button></td><td>'+x.asset+'</td><td>'+fmt(x.move,100)+'</td><td>'+fmt(x.bounce,100)+'</td><td>'+fmt(x.E.net)+'</td><td>'+fmt(x.W?.net)+'</td><td>'+fmt(x[k].same)+'</td><td>'+(x.used.includes(f)?'买入':x[k].lots?'跳过':'未成交')+'</td></tr>').join('')+'</tbody></table>'
+ function show(i){
+ const x=t[i],u=x[k],p=z=>z==null?'缺失':(z*100).toFixed(1)+'%';
+ $('detail').textContent=x.date+' · '+x.asset+'　下跌成交占比从 '+p(x.am_pressure)+' 到 '+p(x.pm_pressure)+'。按本组独立事件模拟买入 '+u.lots+' 手，'+(u.exit?'卖清日 '+u.exit:'无持仓')+'，净损益 '+fmt(u.net,1e5)+' 元。';
+ for(const el of $('list').querySelectorAll('tbody tr')) el.setAttribute('aria-selected',String(el.sectionRowIndex===i))
+ }
+ $('list').onclick=e=>{if(e.target.matches('button')) show(Number(e.target.dataset.i))}
+ $('list').scrollTop=0;show(0)
+}
+$('filters').onchange=render;render()
+</script></html>
