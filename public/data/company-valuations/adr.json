@@ -55,10 +55,15 @@
       "id": "filing-5",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0221/2024022100137.pdf",
       "fetchedAt": null
+    },
+    {
+      "id": "filing-6",
+      "url": "https://web.ifzq.gtimg.cn/appstock/app/kline/kline?param=usYUMC.N,day,2021-12-24,2026-12-24,1800",
+      "fetchedAt": null
     }
   ],
   "asOf": "2026-12-24",
-  "generatedAt": "2026-12-25T06:19:02.102Z",
+  "generatedAt": "2026-12-25T17:38:50.583Z",
   "frequency": "daily",
   "expectedLagDays": 3,
   "calendar": "us",
@@ -4906,182 +4911,143 @@
       "market": "adr",
       "code": "YUMC",
       "name": "百胜中国",
-      "sector": "可选消费",
-      "currency": "USD",
       "asOf": "2026-12-24",
+      "currency": "USD",
+      "status": "conditional",
       "price": {
         "value": 52.87,
-        "date": "2026-12-24",
         "currency": "USD",
-        "source": "snap-quote"
+        "date": "2026-12-24",
+        "source": "quote"
       },
       "priceRef": {
         "key": "adr:YUMC",
         "closeDate": "2026-12-24"
       },
-      "status": "conditional",
       "value": {
-        "low": 37.23,
-        "base": 50.77,
-        "high": 64.31,
-        "kind": "undated",
-        "date": null,
+        "low": 27.72,
+        "base": 57.95,
+        "high": 78.44,
+        "kind": "future",
+        "date": "2027-12-31",
         "primaryMethod": "PE"
-      },
-      "comparison": {
-        "label": "相对现价差额（估值 / 现价 − 1）",
-        "priceValue": 52.87,
-        "priceDate": "2026-12-24",
-        "low": -0.3,
-        "base": -0.04,
-        "high": 0.22
       },
       "methods": [
         {
           "name": "PE",
           "applicable": true,
-          "reason": "盈利为正（TTM 2.88 USD，前瞻 3.38479 USD），PE 适用；直接按披露前瞻 EPS × 研究情景倍数 (11×/15×/19×) 重算，无隐藏系数",
-          "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
+          "reason": "2022 年盈利偏低，略去当年底的倍数。其后三年为 21.2、20.7、19.0 倍。中间约 20.7 倍。基准取 19 倍，悲观取 16.5 倍。基准取 2025 年底附近，悲观低于三个年底。悲观仍高于美股近期低点的 14.6 倍。乐观参考 2023 年底。",
+          "formula": "每股盈利 × PE × 汇率。报表和报价均用 USD。",
           "inputs": {
-            "quoteSymbol": "YUMC",
-            "rawEpsForward": 3.38479,
-            "epsTrailingTwelveMonths": 2.88,
-            "epsForward": 3.38479,
-            "quoteCurrency": "USD",
-            "financialCurrency": "USD",
-            "priceUsed": 52.87,
-            "multiples": [
-              11,
-              15,
-              19
+            "fiscalYear": "FY2027",
+            "currency": "USD",
+            "fx": 1,
+            "perShare": [
+              1.68,
+              3.05,
+              3.7
             ],
-            "researchBase": "TTM EPS US$2.72/ADS（供应商）；前瞻盈利较 TTM +24%（基准 = 供应商共识 epsForward，悲观 −25 个百分点、乐观 +20 个百分点，研究假设非公司指引）→ EPS US$3.38",
-            "researchMultiple": "15× PE（中概消费 / 服务类假设，单一倍数方法，未校准历史分位）",
-            "quoteAsOf": "2026-12-24",
-            "forecastPeriod": null,
-            "targetDate": null
+            "multiples": [
+              16.5,
+              19,
+              21.2
+            ]
           },
-          "values": [
-            37.23,
-            50.77,
-            64.31
-          ],
           "sourceIds": [
-            "yahoo-batch",
-            "universe-adr"
+            "filing-1",
+            "filing-2",
+            "filing-3",
+            "filing-4",
+            "filing-5",
+            "filing-6"
+          ],
+          "values": [
+            27.72,
+            57.95,
+            78.44
           ]
         },
         {
           "name": "PEG",
-          "applicable": true,
-          "reason": "利润增速 11%（Lynch 研究口径）；PEG 与 PE 共享增长假设，不作为独立证据；目标 PEG 缺独立依据，未计值",
-          "formula": "PE ÷ 增长率百分数；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": 11,
-            "yahooForwardPE": 15.619876
-          },
+          "applicable": false,
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
+          "sourceIds": []
         },
         {
           "name": "PB",
           "applicable": false,
-          "reason": "品牌、平台网络与渠道价值主导，账面值约束弱；不以PB定价",
-          "formula": "普通股 BVPS × 合理 PB（银行/资产型需 ROE/股权成本/减值依据）",
-          "inputs": {
-            "bookValuePerShare": 15.814,
-            "yahooPriceToBook": null,
-            "currency": "USD"
-          },
-          "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "Dividend",
-          "applicable": false,
-          "reason": "非金融高股息标的，不以股息率法为主锚",
-          "formula": "每股股息（DPS）÷ 目标股息率（悲观/基准/乐观）",
-          "inputs": {
-            "quoteSymbol": "YUMC",
-            "dividendRate": 1.16,
-            "dividendYield": 2.25,
-            "currency": "USD"
-          },
-          "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "DCF",
-          "applicable": true,
-          "reason": "非金融企业可用现金流法；本批次未闭合显式期、再投资、终值与股权桥接，不计数值",
-          "formula": "未来现金流折现并统一债务、现金、少数权益与摊薄股数",
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
           "inputs": {},
           "values": null,
           "sourceIds": []
         }
       ],
-      "quality": "原研究质量证据：经营事实可追溯；2027盈利持续性与价格确定性尚待证据；同店销量、门店扩张、加盟和效率提高；本期经营事实有原件可追溯，见财务核读；竞争优势观察点：同店销量、门店扩张、加盟和效率提高",
-      "pricing": "2026-12-24 快照的前瞻每股收益为 3.38479 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 37.23 / 50.77 / 64.31 USD，不计算年化回报。",
-      "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 市场共识 3.38479 USD；前瞻每股股息 1.16 USD；验证节点：后续两次业绩披露：KFC/Pizza Hut同店、净开店、餐厅利润率、现金回报；确切日期待公司公告；研究期限：跟踪至2027年底；同店销量、门店扩张、加盟和效率提高，后续两次财报先验证，不能保证持续增长",
-      "risk": "价格促销、消费者需求、租赁与食品安全；连续两次已披露业绩若同口径经常性营业利润/税前利润同比均≤0，且量价/信用质量未改善，撤回盈利加速论点；若关键口径无法桥接，维持等待证据。此为研究证伪阈值，非管理层指引；价格促销、消费者需求、租赁与食品安全；压力测试：悲观情景价 37.23 相对现价 -29.6%，为倍数/盈利压力假设而非安全下限，需独立检验再融资与信用风险",
+      "quality": "便宜价约 37.8 美元，先不买。",
+      "pricing": "最近一年调整后每股赚 2.88 美元。基准推算为 3.05 美元。假设新店增加的销售能补上老店的损失。按 12 月约 3.33 亿股推算。基准需要调整后利润约 10.2 亿美元。",
+      "expectations": "若期末股价与报价相同，按基准 19 倍 PE 反推，每股盈利需达到 2.783 USD。基准假设为 3.05，均非市场一致预期。",
+      "risk": "平台补贴减少，顾客可能点更便宜的餐。 外卖占比提高，骑手费会吃掉部分利润。 若老店收入下降，店租还要照付。 回购和分红取决于实际剩下的钱。",
       "assumptions": [
-        "主锚采用 PE 方法，三档数值 [37.23, 50.77, 64.31] USD",
-        "因前瞻财务预测与情景倍数兑现时点未做独立现金流期限认证，标记为 undated 条件敏感性，不贴今日内在价值或低估标签",
-        "价格基准：52.87 USD（2026-12-24，snap-quote，非交易所认证收盘）",
-        "财务分母：来自 Yahoo 批量报价原始字段（TTM EPS=2.88，Forward EPS=3.38479，BVPS=15.814），按供应商报价证券字段用于 USD 敏感性，非价格÷PE倒推；本轮未逐项独立核实财报币种与ADR/ADS换算，不能仅凭quote.currency认定转换已核实"
+        "2027 年全年调整后每股盈利（美元，推算）",
+        "报表和报价均用 USD。",
+        "老店每单收入继续降，店租和骑手费难省。",
+        "新店增加收入，省下的许可费抵掉部分骑手费。",
+        "老店多卖餐，加盟店扩张，必胜客也多赚钱。"
       ],
       "missing": [
-        "核对同一证券的预测期、每股盈利口径及倍数适用日。",
-        "一手财报原件与交易所公告未在本批次逐家重读（使用冻结行情与原研究底稿）",
-        "DCF 股权自由现金流模型参数与资本开支预测未纳入本批次自动计值"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "snap-quote",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
-          "url": "src/data/companyMarketSnapshot.json",
+          "id": "filing-1",
+          "title": "第三季业绩",
+          "url": "https://www.sec.gov/Archives/edgar/data/0001673358/000119312526444429/yumc-ex99_1.htm",
+          "asOf": "2026-11-03"
+        },
+        {
+          "id": "filing-2",
+          "title": "第三季报告",
+          "url": "https://www.sec.gov/Archives/edgar/data/0001673358/000119312526448295/yumc-20260930.htm",
+          "asOf": "2026-11-05"
+        },
+        {
+          "id": "filing-3",
+          "title": "香港披露的第三季业绩",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1103/2026110302189.pdf",
+          "asOf": "2026-11-03"
+        },
+        {
+          "id": "filing-4",
+          "title": "12 月股份变动披露",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1224/2026122401041.pdf",
           "asOf": "2026-12-24"
         },
         {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
+          "id": "filing-5",
+          "title": "2025 年投资者日资料",
+          "url": "https://www.sec.gov/Archives/edgar/data/0001673358/000119312525283928/d723391dex991.htm",
+          "asOf": "2025-11-17"
+        },
+        {
+          "id": "filing-6",
+          "title": "腾讯历史日线",
+          "url": "https://web.ifzq.gtimg.cn/appstock/app/kline/kline?param=usYUMC.N,day,2021-12-24,2026-12-24,1800",
           "asOf": "2026-12-24"
         },
         {
-          "id": "universe-adr",
-          "title": "历史导出，仅供对照。本次取值见方法输入与当期研究情景",
-          "url": "public/research/comprehensive-valuation-2026-10-22/universe-adr.json",
-          "asOf": "2026-10-22"
-        },
-        {
-          "id": "adr-val",
-          "title": "ADR 估值底稿与类别模型（2026-10-20 版本）",
-          "url": "public/research/adr-valuation-2026-10-20/valuation.json",
-          "asOf": "2026-10-20"
-        },
-        {
-          "id": "lynch",
-          "title": "Lynch 增速与分类（原研究，2026-10-20 核验）",
-          "url": "public/data/lynch.json",
-          "asOf": "2026-10-20"
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "asOf": "2026-12-24"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/build-company-valuations-international.py（Orca 国际市场批量脚本）",
-        "note": "已按快照分母和原研究倍数或股息率复算三档。未核定兑现日，未重新认证财务预测。"
-      },
-      "legacy": {
-        "rating": "观察",
-        "headline": "观察（估值初稿，未认证）：每股增长含回购及投资收益，核心经营增速与美元EPS不可等同；估值：中概消费 / 服务类PE 法，基准 US$50.65（-4%）；不成立：现价 US$52.87 ≥ 基准价 US$50.65。仅为研究假设，不构成买卖建议。",
-        "note": "旧研究评级与旧价格判断，未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-26 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {

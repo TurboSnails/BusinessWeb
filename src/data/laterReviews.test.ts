@@ -15,6 +15,8 @@ import { NEXT_REPORT, NEXT_REVIEW_DATE } from './coverage202612/priorityNext'
 import { nextRows } from './coverage202612/priorityNextRows'
 import { NEAR_REPORT, NEAR_REVIEW_DATE } from './coverage202612/priorityNear'
 import { nearRows } from './coverage202612/priorityNearRows'
+import { MID_REPORT, MID_REVIEW_DATE } from './coverage202612/priorityMid'
+import { midRows } from './coverage202612/priorityMidRows'
 import type { HoldingStudy } from './coverage202612/holdings'
 import { studyValuation } from './coverage202612/valuation'
 import { researchDateOf } from '../features/signals/reportFreshness'
@@ -99,6 +101,20 @@ const BATCHES: Batch[] = [
       'cn:000538': [32.6, 23.7, 24.1, 23.2], 'cn:601607': [15.3, 17.2, 19.2, 22.2], 'cn:000786': [16.5, 11.3, 14.4, 15.3], 'cn:000425': [14.1, 14.4, 16.3, 20.8],
     },
     noOld: ['cn:601688', 'cn:002736', 'cn:002673', 'cn:601990', 'cn:000786'],
+    cheap: [],
+  },
+  {
+    name: '看着只差两成左右的二十家', rows: midRows, report: MID_REPORT, date: MID_REVIEW_DATE,
+    // 百胜中国 2022 年利润太少，那年倍数不列
+    yearEnd: {
+      'us:ELV': [18.0, 14.2, 11.2, 11.6], 'us:HRL': [25.0, 19.9, 19.9, 17.3], 'hk:00003': [26.0, 18.9, 19.5, 21.8], 'adr:YUMC': [21.2, 20.7, 19.0],
+      'hk:09987': [21.3, 20.7, 18.9], 'cn:600517': [25.58, 20.39, 20.38, 13.82], 'cn:000088': [26.39, 37.3, 21.69, 16.1], 'cn:600820': [6.74, 6.68, 8.67, 10.17],
+      'cn:601808': [35.08, 24.07, 22.54, 17.24], 'cn:002568': [80.65, 33.17, 43.71, 37.85], 'cn:603345': [47.55, 22.47, 17.58, 21.24], 'cn:300957': [66.28, 46.72, 75.26, 47.11],
+      'cn:600233': [18.29, 11.74, 12.72, 13.32], 'cn:603786': [61.49, 49.34, 33.98, 39.27], 'cn:600563': [36.9, 20.86, 26.13, 20.93], 'cn:688301': [64.4, 56.07, 31.18, 34.56],
+      'cn:600875': [27.49, 17.7, 25.01, 26.31], 'cn:600535': [21.87, 21.61, 20.86, 28.45], 'cn:600998': [14.09, 13.98, 14.23, 14.77], 'cn:600511': [11.02, 10.32, 12.93, 11.01],
+      'cn:000513': [16.16, 17.19, 17.5, 15.23],
+    },
+    noOld: ['cn:600517', 'cn:000088', 'cn:600820', 'cn:600233', 'cn:600875'],
     cheap: [],
   },
 ]

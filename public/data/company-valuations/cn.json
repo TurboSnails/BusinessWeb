@@ -163,7 +163,7 @@
     }
   ],
   "asOf": "2026-12-24",
-  "generatedAt": "2026-12-25T16:56:06.138Z",
+  "generatedAt": "2026-12-25T17:38:50.533Z",
   "frequency": "daily",
   "expectedLagDays": 3,
   "calendar": "us",
@@ -25683,165 +25683,136 @@
       "market": "cn",
       "code": "000088",
       "name": "盐田港",
-      "sector": "工业",
-      "currency": "CNY",
       "asOf": "2026-12-24",
+      "currency": "CNY",
+      "status": "conditional",
       "price": {
         "value": 4.98,
-        "date": "2026-12-24",
         "currency": "CNY",
-        "source": "snap-cn"
+        "date": "2026-12-24",
+        "source": "quote"
       },
       "priceRef": {
         "key": "cn:000088",
         "closeDate": "2026-12-24"
       },
-      "status": "insufficient",
-      "value": null,
-      "comparison": null,
+      "value": {
+        "low": 3.02,
+        "base": 4.86,
+        "high": 6.6,
+        "kind": "future",
+        "date": "2027-12-31",
+        "primaryMethod": "PE"
+      },
       "methods": [
         {
           "name": "PE",
           "applicable": true,
-          "reason": "研究情景倍数缺失或非单调（正常化利润/现金或NAV/EV桥接未闭合，旧盈利模型已撤回），PE 主锚未计值",
-          "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
+          "reason": "2022 至 2025 年底分别为 26.39、37.30、21.69、16.10 倍。中间约 24.0 倍。2023 年底的报表已计入收购码头所发的新股。这批新股在 2024 年 1 月上市。37.3 倍用了增加后的股数。利润却剔除了新收购公司在合并前赚的钱。判断：基准取 18 倍，参考收购后的两年。悲观取 15.9 倍，接近 2025 年底。",
+          "formula": "每股盈利 × PE × 汇率。报表和报价均用 CNY。",
           "inputs": {
-            "quoteSymbol": "000088.SZ",
-            "rawEpsForward": 0.27,
-            "quotedShares": 5199483346,
-            "epsTrailingTwelveMonths": 0.29,
-            "epsForward": 0.27,
-            "researchMultiples": null,
-            "researchScenarioEPS": {
-              "low": null,
-              "base": null,
-              "high": null
-            },
-            "yahooTrailingPE": 17.172415,
-            "yahooForwardPE": 18.444445,
-            "priceUsed": 4.98
+            "fiscalYear": "FY2027",
+            "currency": "CNY",
+            "fx": 1,
+            "perShare": [
+              0.19,
+              0.27,
+              0.33
+            ],
+            "multiples": [
+              15.9,
+              18,
+              20
+            ]
           },
-          "values": null,
           "sourceIds": [
-            "yahoo-batch",
-            "research-cn"
+            "filing-1",
+            "filing-2",
+            "filing-3",
+            "filing-4",
+            "filing-5"
+          ],
+          "values": [
+            3.02,
+            4.86,
+            6.6
           ]
         },
         {
           "name": "PEG",
-          "applicable": true,
-          "reason": "利润增速 8%（Lynch 研究口径，非独立一致预期）；PEG 与 PE 共享增长假设，不算两份独立证据；目标 PEG 无同口径依据，未计值",
-          "formula": "PE ÷ EPS 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": 8,
-            "yahooForwardPE": 18.444445,
-            "currentForwardPEComputed": 18.44
-          },
-          "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
-        },
-        {
-          "name": "PB",
-          "applicable": true,
-          "reason": "资产与产能型（机械/电池与电力设备/建筑等制造与工程）；目标PB缺可持续ROE依据，未计值",
-          "formula": "普通股 BVPS × 合理 PB（银行/保险用稳态PB=(ROE−g)/(CoE−g)，须有同口径依据）",
-          "inputs": {
-            "bookValuePerShare": 3.569,
-            "yahooPriceToBook": null,
-            "researchMultiples": null,
-            "researchBvpSubstitute": null,
-            "currency": "CNY"
-          },
-          "values": null,
-          "sourceIds": [
-            "yahoo-batch",
-            "research-cn"
-          ]
-        },
-        {
-          "name": "DCF",
           "applicable": false,
-          "reason": "dcf-prefill 未覆盖（cn 832 家中仅 300 家），缺多年收入/经营现金流/资本开支原值，无法构建可复算 DCF",
-          "formula": "FCFF/WACC 或 FCFE/股权成本：显式期增长+利润率+再投资+税+终值（终值增长配再投资）+净债务/少数权益桥",
-          "inputs": {
-            "covered": false,
-            "ocfCapexYears": 0,
-            "simpleFcfPositiveYears": 0,
-            "beta": null,
-            "fcfYieldMedianPct": null
-          },
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
+          "inputs": {},
           "values": null,
           "sourceIds": []
         },
         {
-          "name": "SOTP",
-          "applicable": true,
-          "reason": "存在控股层/多元业务/资产重估情形，SOTP/NAV 行业锚原则上适用；但分部价值、少数股东权益、母公司现金与控股折价桥接未闭合（原研究注明），无依据不计值",
-          "formula": "各分部适用价值（PE/PB/NAV/中周期）→ 一次股权桥：扣总部成本与亏损业务投入，不重复扣债/加现金",
-          "inputs": {
-            "segmentsFromResearch": [
-              "港口公路（研究分组，非会计分部）"
-            ],
-            "bridgeClosed": false
-          },
+          "name": "PB",
+          "applicable": false,
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "research-cn"
-          ]
+          "sourceIds": []
         }
       ],
-      "quality": "原研究口径（未重核）：中（经营事实）；估值确定性低，未认证；潜在优势（判断，待经营数据验证）：港口投资与公路收费；潜在优势（判断，待经营数据验证）：港口投资与公路收费",
-      "pricing": "现价 4.98（2026-12-24）；PE 不作数值锚：研究情景倍数缺失或非单调（正常化利润/现金或NAV/EV桥接未闭合，旧盈利模型已撤回），PE 主锚未计值；PEG：利润增速 8%（Lynch 研究口径，非独立一致预期）；PEG 与 PE 共享增长假设，不算两份独立证据；目标 PEG 无同口径依据，未计值；PB：资产与产能型（机械/电池与电力设备/建筑等制造与工程）；目标PB缺可持续ROE依据，未计值",
-      "expectations": "前瞻 EPS 一致预期 0.27 元（供应商口径）；验证节点：下一份季度/中期/年度报告（确切日期待公告）：港口投资分红、收费期限与扩建支出。；持续期：研究期限至2027-12-31；验证后续持续性，不将本期同比线性外推。",
-      "risk": "权益法投资利润未必当期收到现金；未来两份季度财报：若扣非同比转负/亏损扩大且回款未改善，撤回盈利改善论点；重点验证港口投资分红、收费期限与扩建支出，不以单季OCF波动直接判业务失效。；权益法投资利润未必当期收到现金",
+      "quality": "现价已经高过基准价。基准低约 2%，往下约 39%。便宜价约 3.63 元。",
+      "pricing": "判断：基准看参股码头能否继续贡献利润。按约 52 亿股推算，每股 0.27 元需赚约 14 亿元。介于 2024 和 2025 年全年之间。",
+      "expectations": "若期末股价与报价相同，按基准 18 倍 PE 反推，每股盈利需达到 0.277 CNY。基准假设为 0.27，均非市场一致预期。",
+      "risk": "最大风险是主航线缩班，靠港的箱子减少。 箱子在港里少放几天，堆存费就会减少。 码头即使盈利，也可能少分现金。 东港区将来可能要公司出资。",
       "assumptions": [
-        "原研究三情景为经营情景（倍数[MISSING]或PE不适用），旧盈利模型已撤回／暂停，未认证为数值估值",
-        "价格 4.98 元（2026-12-24，腾讯延迟行情供应商最后报价，非交易所认证收盘）"
+        "2027 年普通股每股主业利润（元，推算）",
+        "报表和报价均用 CNY。",
+        "判断：航线缩班，装卸和堆存收入都减少。利润比收购后的 2024 年还低。",
+        "判断：主航线照常开，码头利润维持近两年水平。",
+        "判断：更多货箱运到三期码头。只算已持有的码头。"
       ],
       "missing": [
-        "PE 主锚未计值：研究倍数缺失/非单调（正常化利润、现金或NAV/EV桥接未闭合，旧模型已撤回）",
-        "一手财报与公司公告未在本批次逐家重读（仅供应商 TTM/前瞻 EPS、BVPS 与原研究导出）",
-        "DCF 辅锚不适用或未覆盖：dcf-prefill 未覆盖（cn 832 家中仅 300 家），缺多年收入/经营现金流/资本开支原值，无法构建可复算",
-        "SOTP/NAV 行业锚未计值：分部价值、少数股东、母公司现金与控股折价桥接未闭合，输入待核"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "snap-cn",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情，供应商最后报价，非交易所认证收盘）",
-          "url": "src/data/companyMarketSnapshot.json",
+          "id": "filing-1",
+          "title": "盐田港 2026年第三季度报告",
+          "url": "https://pdf.dfcfw.com/pdf/H2_AN202610261830939594_1.pdf",
+          "asOf": "2026-10-27"
+        },
+        {
+          "id": "filing-2",
+          "title": "盐田港 2026年半年度报告",
+          "url": "https://pdf.dfcfw.com/pdf/H2_AN202608241828371267_1.pdf",
+          "asOf": "2026-08-25"
+        },
+        {
+          "id": "filing-3",
+          "title": "盐田港 2025年年度报告",
+          "url": "https://pdf.dfcfw.com/pdf/H2_AN202604221821461321_1.pdf",
+          "asOf": "2026-04-23"
+        },
+        {
+          "id": "filing-4",
+          "title": "盐田港中期分红预案",
+          "url": "https://pdf.dfcfw.com/pdf/H2_AN202612111832628135_1.pdf",
+          "asOf": "2026-12-12"
+        },
+        {
+          "id": "filing-5",
+          "title": "盐田港投资者交流记录",
+          "url": "https://pdf.dfcfw.com/pdf/H2_AN202612231833048433_1.pdf",
           "asOf": "2026-12-24"
         },
         {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（原始 trailingEps/forwardEps/bookValue、前瞻一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
           "asOf": "2026-12-24"
-        },
-        {
-          "id": "research-cn",
-          "title": "原研究公司导出（情景倍数、评级与四维证据，未重估；cn 口径；公开归档底稿）",
-          "url": "research/comprehensive-valuation-2026-10-22/universe-cn.json",
-          "asOf": "2026-10-07"
-        },
-        {
-          "id": "lynch",
-          "title": "Lynch 分类与增速（原研究；PE 行情字段 2026-10-20 核验，分类未按新报表重认证）",
-          "url": "public/data/lynch.json",
-          "asOf": "2026-10-20"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/build-company-valuations-cn.py（Orca 批量脚本）",
-        "note": "程序化条件初稿：研究倍数未重估，财务分母取供应商原始 EPS/BVPS；未逐家重读财报，不得标已复核；"
-      },
-      "legacy": {
-        "rating": "观察",
-        "headline": "观察：港口投资与公路收费；权益法投资利润未必当期收到现金。关键估值输入未闭合，旧价格区间已撤回。",
-        "discipline": "[MISSING]：双方法、信用/现金及股本未闭合，不保留旧机械买入区。",
-        "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-26 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {
@@ -27667,246 +27638,136 @@
       "market": "cn",
       "code": "000513",
       "name": "丽珠集团",
-      "sector": "医药卫生",
-      "currency": "CNY",
       "asOf": "2026-12-24",
+      "currency": "CNY",
+      "status": "conditional",
       "price": {
         "value": 29.67,
-        "date": "2026-12-24",
         "currency": "CNY",
-        "source": "snap-cn"
+        "date": "2026-12-24",
+        "source": "quote"
       },
       "priceRef": {
         "key": "cn:000513",
         "closeDate": "2026-12-24"
       },
-      "status": "conditional",
       "value": {
-        "low": 18.11,
-        "base": 35.11,
-        "high": 59.51,
+        "low": 19.27,
+        "base": 27.36,
+        "high": 37.32,
         "kind": "future",
         "date": "2027-12-31",
         "primaryMethod": "PE"
-      },
-      "comparison": {
-        "label": "2027-12-31 未折现情景相对报价的差额比例",
-        "priceValue": 29.67,
-        "priceDate": "2026-12-24",
-        "low": -0.3896,
-        "base": 0.1834,
-        "high": 1.0057
       },
       "methods": [
         {
           "name": "PE",
           "applicable": true,
-          "reason": "按原研究的盈利和市盈率逐档复算，目标日为 2027-12-31，未折现。",
-          "formula": "扣非滚动每股收益 × max(0.15, 1 + 2027 年增长假设) × 市盈率",
+          "reason": "2022 至 2025 年底依次为 16.16、17.19、17.50、15.23 倍。中间值约 16.7 倍。传统药收入下降，基准只取 16 倍。若销量补不回降价，悲观取 14.6 倍。",
+          "formula": "每股盈利 × PE × 汇率。报表和报价均用 CNY。",
           "inputs": {
-            "coreTTM": 1640909821.6100001,
-            "capYi": 292.12,
-            "auditPrice": 32.9,
-            "koufeiEps0": 1.8480738440014035,
-            "growthPercent": {
-              "low": -30,
-              "base": -5,
-              "high": 15
-            },
-            "approxSharesYi": 8.879027355623101,
-            "researchHorizon": "2027-12-31",
-            "eps2027": [
-              1.2936516908009823,
-              1.7556701518013333,
-              2.125284920601614
+            "fiscalYear": "FY2027",
+            "currency": "CNY",
+            "fx": 1,
+            "perShare": [
+              1.32,
+              1.71,
+              2.17
             ],
-            "researchMultiples": {
-              "low": 14,
-              "base": 20,
-              "high": 28
-            },
-            "researchPricesUnrounded": {
-              "low": 18.111123671213754,
-              "base": 35.11340303602667,
-              "high": 59.50797777684519
-            },
-            "vendorSensitivity": {
-              "quoteSymbol": "000513.SZ",
-              "rawEpsForward": 2.51,
-              "quotedShares": 588100054,
-              "epsTrailingTwelveMonths": 1.76,
-              "epsForward": 2.51,
-              "researchMultiples": {
-                "low": 14,
-                "base": 20,
-                "high": 28
-              },
-              "researchScenarioEPS": {
-                "low": null,
-                "base": null,
-                "high": null
-              },
-              "yahooTrailingPE": 16.857954,
-              "yahooForwardPE": 11.820717,
-              "priceUsed": 29.67,
-              "researchBase": "扣非 TTM 每股 1.848 元（16.41 亿元 ÷ 8.88 亿股），2027E 盈利假设 -5%（研究假设，非公司指引）→ EPS 1.756 元",
-              "researchMultiple": "20× PE（化药 / 制药类假设，未校准历史分位）",
-              "quoteAsOf": "2026-12-24",
-              "forecastPeriod": null,
-              "targetDate": null,
-              "kind": "undated",
-              "values": [
-                35.14,
-                50.2,
-                70.28
-              ],
-              "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）"
-            },
-            "retiredResearchAnchor": true,
-            "horizonChecks": []
+            "multiples": [
+              14.6,
+              16,
+              17.2
+            ]
           },
-          "values": [
-            18.11,
-            35.11,
-            59.51
-          ],
           "sourceIds": [
-            "research-report",
-            "research-audit",
-            "yahoo-batch"
+            "filing-1",
+            "filing-2",
+            "filing-3",
+            "filing-4",
+            "filing-5"
+          ],
+          "values": [
+            19.27,
+            27.36,
+            37.32
           ]
         },
         {
           "name": "PEG",
           "applicable": false,
-          "reason": "利润增速 -27%（Lynch 研究口径）为零或负，PEG 不适用",
-          "formula": "PE ÷ EPS 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": -27,
-            "yahooForwardPE": 11.820717,
-            "currentForwardPEComputed": 11.82
-          },
-          "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
-        },
-        {
-          "name": "PB",
-          "applicable": false,
-          "reason": "研发管线与品牌主导，账面值约束弱；不以PB定价",
-          "formula": "普通股 BVPS × 合理 PB（银行/保险用稳态PB=(ROE−g)/(CoE−g)，须有同口径依据）",
-          "inputs": {
-            "bookValuePerShare": 14.663,
-            "yahooPriceToBook": null,
-            "researchMultiples": null,
-            "researchBvpSubstitute": null,
-            "currency": "CNY"
-          },
-          "values": null,
-          "sourceIds": [
-            "yahoo-batch",
-            "research-cn"
-          ]
-        },
-        {
-          "name": "DCF",
-          "applicable": false,
-          "reason": "dcf-prefill 未覆盖（cn 832 家中仅 300 家），缺多年收入/经营现金流/资本开支原值，无法构建可复算 DCF",
-          "formula": "FCFF/WACC 或 FCFE/股权成本：显式期增长+利润率+再投资+税+终值（终值增长配再投资）+净债务/少数权益桥",
-          "inputs": {
-            "covered": false,
-            "ocfCapexYears": 0,
-            "simpleFcfPositiveYears": 0,
-            "beta": null,
-            "fcfYieldMedianPct": null
-          },
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
+          "inputs": {},
           "values": null,
           "sourceIds": []
         },
         {
-          "name": "SOTP",
+          "name": "PB",
           "applicable": false,
-          "reason": "未见需分部加总的控股折价/多元资产证据；SOTP 无额外依据，不硬凑 NAV",
-          "formula": "各分部适用价值（PE/PB/NAV/中周期）→ 一次股权桥：扣总部成本与亏损业务投入，不重复扣债/加现金",
-          "inputs": {
-            "segmentsFromResearch": [
-              "化学制剂",
-              "原料药和中间体",
-              "中药制剂",
-              "诊断试剂及设备",
-              "生物制品"
-            ],
-            "bridgeClosed": false
-          },
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "research-cn"
-          ]
+          "sourceIds": []
         }
       ],
-      "quality": "原研究口径（未重核）：中：当期盈利与现金有披露支持，持续性与估值容错待核；化学制剂48.8%、原料药32.2%，毛利61%；待验证的护城河：化学制剂48.8%、原料药32.2%，毛利61%；需份额、客户认证、成本或定价权证据，行业地位标签本身不构成证明。ROIC 6.0% 可作旁证。",
-      "pricing": "按原研究的盈利和市盈率逐档复算，目标日为 2027-12-31，未折现。三档分别为 18.11 / 35.11 / 59.51 元。原稿写于 2026-10-07，仅作条件情景参考。",
-      "expectations": "原稿按市值和当时股价估算股本，扣非滚动每股收益为 1.848 元，三档增长假设为 -30% / -5% / 15%。参考股本为 8.8790 亿股，基准每股收益约 1.756 元。",
-      "risk": "下一份财报验证：制剂收入与毛利、扣非；若扣非同比转负或亏损扩大，下修盈利假设。现金验证：若累计经营现金净额低于归母或转负，撤回高现金转化假设；经营现金不等于自由现金流。营收-20%、扣非-29%：集采与产品结构调整",
+      "quality": "现价已经高过基准价。到 22 元左右才够便宜。",
+      "pricing": "推算：全年收入取 100 亿元。每卖 100 元，扣掉生产成本剩 60 元。再扣费用和税，股东约得 15.2 亿元。按现有股数平分，每股约 1.71 元。",
+      "expectations": "若期末股价与报价相同，按基准 16 倍 PE 反推，每股盈利需达到 1.854 CNY。基准假设为 1.71，均非市场一致预期。",
+      "risk": "新药能卖多少，能否补回老药降价？ 流感病例少会影响呼吸道产品销售。 收购越南药企时，买价比所购净资产的价值高约 9.7 亿元。这笔差额叫商誉。若药企业绩不及预期，丽珠可能要把部分商誉记作损失。 新药获批后也可能卖得慢。",
       "assumptions": [
-        "三档市盈率为 14 / 20 / 28 倍，沿用研究假设。",
-        "供应商前瞻 EPS 为 2.51 元，约为原稿基准的 1.43 倍。预测财年未明确，旧测算仅留作对照。"
+        "2027 年每股主业利润（推算）。去掉一次性项目，按约 8.8791 亿股平分。",
+        "报表和报价均用 CNY。",
+        "医保降价，增加的销量仍然不够。利润接近 2019 年的 11.9 亿元。",
+        "传统药销售仍弱，利润接近最近一年。",
+        "银屑病新药卖开，传统药销量不再下降。利润仍低于 2025 年的 20.1 亿元。"
       ],
       "missing": [
-        "快照股数 5.8810 亿股，原稿参考股本 8.8790 亿股，需核对转增、增发及跨市场总股本",
-        "一手财报与公司公告未在本批次逐家重读（仅供应商 TTM/前瞻 EPS、BVPS 与原研究导出）",
-        "DCF 辅锚不适用或未覆盖：dcf-prefill 未覆盖（cn 832 家中仅 300 家），缺多年收入/经营现金流/资本开支原值，无法构建可复算",
-        "需用最新财报及摊薄股本复核原稿的盈利和倍数。"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "snap-cn",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情，供应商最后报价，非交易所认证收盘）",
-          "url": "src/data/companyMarketSnapshot.json",
+          "id": "filing-1",
+          "title": "丽珠集团 2026 年第三季度报告",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-10-24/1225618202.PDF",
+          "asOf": "2026-10-24"
+        },
+        {
+          "id": "filing-2",
+          "title": "丽珠集团 2026 年半年度报告",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-08-22/1225490312.PDF",
+          "asOf": "2026-08-22"
+        },
+        {
+          "id": "filing-3",
+          "title": "丽珠集团 2025 年年度报告",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-25/1225029104.pdf",
+          "asOf": "2026-03-25"
+        },
+        {
+          "id": "filing-4",
+          "title": "东方财富历年股价和股数",
+          "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_VALUEANALYSIS_DET&columns=TRADE_DATE%2CCLOSE_PRICE%2CTOTAL_SHARES%2CTOTAL_MARKET_CAP&filter=%28SECURITY_CODE%3D%22000513%22%29%28TRADE_DATE+in+%28%272022-12-30%27%2C%272023-12-29%27%2C%272024-12-31%27%2C%272025-12-31%27%2C%272026-12-24%27%29%29&pageSize=5",
           "asOf": "2026-12-24"
         },
         {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（原始 trailingEps/forwardEps/bookValue、前瞻一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
+          "id": "filing-5",
+          "title": "未来三年（2026-2028年）股东回报规划",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-10-24/1225618206.PDF",
+          "asOf": "2026-10-24"
+        },
+        {
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
           "asOf": "2026-12-24"
-        },
-        {
-          "id": "research-cn",
-          "title": "历史导出，仅供对照。本次取值见方法输入与当期研究情景",
-          "url": "research/comprehensive-valuation-2026-10-22/universe-cn.json",
-          "asOf": "2026-10-22"
-        },
-        {
-          "id": "lynch",
-          "title": "Lynch 分类与增速（原研究；PE 行情字段 2026-10-20 核验，分类未按新报表重认证）",
-          "url": "public/data/lynch.json",
-          "asOf": "2026-10-20"
-        },
-        {
-          "id": "research-report",
-          "title": "原研究及三档假设",
-          "url": "research/cn-itucd-2026-10-07/000513.md",
-          "asOf": "2026-10-07"
-        },
-        {
-          "id": "research-audit",
-          "title": "原始计算底稿（按代码查找）",
-          "url": "research/cn-itucd-2026-10-07/audit.json",
-          "asOf": "2026-10-07"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/lib/valuation-cn-horizon.mjs",
-        "note": "已核原稿期限和三档算术，未重新认证盈利预测及当前价值。"
-      },
-      "legacy": {
-        "rating": "观察",
-        "headline": "观察：化学制剂48.8%、原料药32.2%，毛利61%；营收-20%、扣非-29%：集采与产品结构调整。扣非 TTM PE 17.8×，赔率 0.15:1。",
-        "discipline": "条件研究门槛 P ≤ 23.78 元，按 (Base+2×Bear)/3 反推；是研究假设，不是已认证买入区，悲观价不保证最大损失。",
-        "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-26 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {
@@ -55146,242 +55007,143 @@
       "market": "cn",
       "code": "002568",
       "name": "百润股份",
-      "sector": "主要消费",
-      "currency": "CNY",
       "asOf": "2026-12-24",
+      "currency": "CNY",
+      "status": "conditional",
       "price": {
         "value": 20.01,
-        "date": "2026-12-24",
         "currency": "CNY",
-        "source": "snap-cn"
+        "date": "2026-12-24",
+        "source": "quote"
       },
       "priceRef": {
         "key": "cn:002568",
         "closeDate": "2026-12-24"
       },
-      "status": "conditional",
       "value": {
-        "low": 8.48,
-        "base": 15.49,
-        "high": 23.63,
+        "low": 10.11,
+        "base": 19.95,
+        "high": 27.47,
         "kind": "future",
         "date": "2027-12-31",
         "primaryMethod": "PE"
-      },
-      "comparison": {
-        "label": "2027-12-31 未折现情景相对报价的差额比例",
-        "priceValue": 20.01,
-        "priceDate": "2026-12-24",
-        "low": -0.5762,
-        "base": -0.2259,
-        "high": 0.1809
       },
       "methods": [
         {
           "name": "PE",
           "applicable": true,
-          "reason": "按原研究的盈利和市盈率逐档复算，目标日为 2027-12-31，未折现。",
-          "formula": "扣非滚动每股收益 × max(0.15, 1 + 2027 年增长假设) × 市盈率",
+          "reason": "按每股主业利润算市盈率。2022 至 2025 年底依次为 80.65、33.17、43.71、37.85 倍。中间约 40.8 倍。基准取 30 倍，酒要卖出才能收钱。悲观取 23.5 倍，假设店里又开始少进货。2022 年利润少，也抬高了当年的倍数。",
+          "formula": "每股盈利 × PE × 汇率。报表和报价均用 CNY。",
           "inputs": {
-            "coreTTM": 701322614.15,
-            "capYi": 203.01,
-            "auditPrice": 19.49,
-            "koufeiEps0": 0.6733056376426529,
-            "growthPercent": {
-              "low": -10,
-              "base": 15,
-              "high": 35
-            },
-            "approxSharesYi": 10.41611082606465,
-            "researchHorizon": "2027-12-31",
-            "eps2027": [
-              0.6059750738783877,
-              0.7743014832890508,
-              0.9089626108175816
+            "fiscalYear": "FY2027",
+            "currency": "CNY",
+            "fx": 1,
+            "perShare": [
+              0.43,
+              0.665,
+              0.82
             ],
-            "researchMultiples": {
-              "low": 14,
-              "base": 20,
-              "high": 26
-            },
-            "researchPricesUnrounded": {
-              "low": 8.483651034297427,
-              "base": 15.486029665781016,
-              "high": 23.63302788125712
-            },
-            "vendorSensitivity": {
-              "quoteSymbol": "002568.SZ",
-              "rawEpsForward": 0.84,
-              "quotedShares": 1040797701,
-              "epsTrailingTwelveMonths": 0.73,
-              "epsForward": 0.84,
-              "researchMultiples": {
-                "low": 14,
-                "base": 20,
-                "high": 26
-              },
-              "researchScenarioEPS": {
-                "low": null,
-                "base": null,
-                "high": null
-              },
-              "yahooTrailingPE": 27.41096,
-              "yahooForwardPE": 23.82143,
-              "priceUsed": 20.01,
-              "researchBase": "扣非 TTM 每股 0.673 元（7.01 亿元 ÷ 10.42 亿股），2027E 盈利假设 +15%（研究假设，非公司指引）→ EPS 0.774 元",
-              "researchMultiple": "20× PE（白酒类假设，未校准历史分位）",
-              "quoteAsOf": "2026-12-24",
-              "forecastPeriod": null,
-              "targetDate": null,
-              "kind": "undated",
-              "values": [
-                11.76,
-                16.8,
-                21.84
-              ],
-              "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）"
-            },
-            "retiredResearchAnchor": true,
-            "horizonChecks": []
+            "multiples": [
+              23.5,
+              30,
+              33.5
+            ]
           },
-          "values": [
-            8.48,
-            15.49,
-            23.63
-          ],
           "sourceIds": [
-            "research-report",
-            "research-audit",
-            "yahoo-batch"
+            "filing-1",
+            "filing-2",
+            "filing-3",
+            "filing-4",
+            "filing-5",
+            "filing-6"
+          ],
+          "values": [
+            10.11,
+            19.95,
+            27.47
           ]
         },
         {
           "name": "PEG",
-          "applicable": true,
-          "reason": "利润增速 8%（Lynch 研究口径，非独立一致预期）；PEG 与 PE 共享增长假设，不算两份独立证据；目标 PEG 无同口径依据，未计值",
-          "formula": "PE ÷ EPS 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": 8,
-            "yahooForwardPE": 23.82143,
-            "currentForwardPEComputed": 23.82
-          },
-          "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
-        },
-        {
-          "name": "PB",
           "applicable": false,
-          "reason": "品牌与定价权主导，账面值约束弱；不以PB定价",
-          "formula": "普通股 BVPS × 合理 PB（银行/保险用稳态PB=(ROE−g)/(CoE−g)，须有同口径依据）",
-          "inputs": {
-            "bookValuePerShare": 5.212,
-            "yahooPriceToBook": null,
-            "researchMultiples": null,
-            "researchBvpSubstitute": null,
-            "currency": "CNY"
-          },
-          "values": null,
-          "sourceIds": [
-            "yahoo-batch",
-            "research-cn"
-          ]
-        },
-        {
-          "name": "DCF",
-          "applicable": false,
-          "reason": "dcf-prefill 未覆盖（cn 832 家中仅 300 家），缺多年收入/经营现金流/资本开支原值，无法构建可复算 DCF",
-          "formula": "FCFF/WACC 或 FCFE/股权成本：显式期增长+利润率+再投资+税+终值（终值增长配再投资）+净债务/少数权益桥",
-          "inputs": {
-            "covered": false,
-            "ocfCapexYears": 0,
-            "simpleFcfPositiveYears": 0,
-            "beta": null,
-            "fcfYieldMedianPct": null
-          },
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
+          "inputs": {},
           "values": null,
           "sourceIds": []
         },
         {
-          "name": "SOTP",
+          "name": "PB",
           "applicable": false,
-          "reason": "未见需分部加总的控股折价/多元资产证据；SOTP 无额外依据，不硬凑 NAV",
-          "formula": "各分部适用价值（PE/PB/NAV/中周期）→ 一次股权桥：扣总部成本与亏损业务投入，不重复扣债/加现金",
-          "inputs": {
-            "segmentsFromResearch": [
-              "酒类产品",
-              "食用香精"
-            ],
-            "bridgeClosed": false
-          },
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "research-cn"
-          ]
+          "sourceIds": []
         }
       ],
-      "quality": "原研究口径（未重核）：高：扣非为正、经营现金覆盖归母，且口径无翻转；估值输入仍为研究假设；酒类产品86.3%（预调鸡尾酒），毛利71%，扣非+27%；待验证的护城河：酒类产品86.3%（预调鸡尾酒），毛利71%，扣非+27%；需份额、客户认证、成本或定价权证据，行业地位标签本身不构成证明。ROIC 6.5% 可作旁证。",
-      "pricing": "按原研究的盈利和市盈率逐档复算，目标日为 2027-12-31，未折现。三档分别为 8.48 / 15.49 / 23.63 元。原稿写于 2026-10-07，仅作条件情景参考。",
-      "expectations": "原稿按市值和当时股价估算股本，扣非滚动每股收益为 0.673 元，三档增长假设为 -10% / 15% / 35%。参考股本为 10.4161 亿股，基准每股收益约 0.774 元。",
-      "risk": "下一份财报验证：预调酒收入、毛利、扣非；若扣非同比转负或亏损扩大，下修盈利假设。现金验证：若累计经营现金净额低于归母或转负，撤回高现金转化假设；经营现金不等于自由现金流。品类单一；消费需求与营销投入",
+      "quality": "基准价 19.95 元也低于现价。等到约 13.4 元再算。",
+      "pricing": "推算：基准先按全年卖约 32 亿元算。每 100 元收入约留 21 元主业利润。这样每股约赚 0.65 元。按酒的销量和售价另算，每股约赚 0.68 元。基准取中间的 0.665 元。",
+      "expectations": "若期末股价与报价相同，按基准 30 倍 PE 反推，每股盈利需达到 0.667 CNY。基准假设为 0.665，均非市场一致预期。",
+      "risk": "威士忌在桶里要放很久，占着现金。 判断：如果再次促销，每箱酒可能赚得更少。 部分债券可以换股票，每股分到的利润可能变少。 9 月末有约 16.3 亿元短期借款。另有约 11.1 亿元长期债务要在一年内还。",
       "assumptions": [
-        "三档市盈率为 14 / 20 / 26 倍，沿用研究假设。",
-        "供应商前瞻 EPS 为 0.84 元，约为原稿基准的 1.08 倍。预测财年未明确，旧测算仅留作对照。"
+        "2027 年每股主业利润（元，推算）。去掉一次性收支后，按现有 10.408 亿股分摊。",
+        "报表和报价均用 CNY。",
+        "门店少进货，酿酒的钱回得更慢。",
+        "鸡尾酒温和增长，只计已售威士忌的利润。",
+        "卖出的烈酒增多，足够支付新增推广费。"
       ],
       "missing": [
-        "一手财报与公司公告未在本批次逐家重读（仅供应商 TTM/前瞻 EPS、BVPS 与原研究导出）",
-        "DCF 辅锚不适用或未覆盖：dcf-prefill 未覆盖（cn 832 家中仅 300 家），缺多年收入/经营现金流/资本开支原值，无法构建可复算",
-        "需用最新财报及摊薄股本复核原稿的盈利和倍数。"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "snap-cn",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情，供应商最后报价，非交易所认证收盘）",
-          "url": "src/data/companyMarketSnapshot.json",
+          "id": "filing-1",
+          "title": "百润股份 2025年年度报告",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225244103.PDF",
+          "asOf": "2026-04-29"
+        },
+        {
+          "id": "filing-2",
+          "title": "百润股份 2026年一季度报告",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225244112.PDF",
+          "asOf": "2026-04-29"
+        },
+        {
+          "id": "filing-3",
+          "title": "百润股份 2026年半年度报告",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-08-05/1225458161.PDF",
+          "asOf": "2026-08-05"
+        },
+        {
+          "id": "filing-4",
+          "title": "百润股份 2026年三季度报告",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-10-27/1225623660.PDF",
+          "asOf": "2026-10-27"
+        },
+        {
+          "id": "filing-5",
+          "title": "百润关于威士忌业务的问询回复",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-10-16/1225606549.PDF",
+          "asOf": "2026-10-16"
+        },
+        {
+          "id": "filing-6",
+          "title": "百润股份机构研报",
+          "url": "https://data.eastmoney.com/report/002568.html",
           "asOf": "2026-12-24"
         },
         {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（原始 trailingEps/forwardEps/bookValue、前瞻一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
           "asOf": "2026-12-24"
-        },
-        {
-          "id": "research-cn",
-          "title": "历史导出，仅供对照。本次取值见方法输入与当期研究情景",
-          "url": "research/comprehensive-valuation-2026-10-22/universe-cn.json",
-          "asOf": "2026-10-22"
-        },
-        {
-          "id": "lynch",
-          "title": "Lynch 分类与增速（原研究；PE 行情字段 2026-10-20 核验，分类未按新报表重认证）",
-          "url": "public/data/lynch.json",
-          "asOf": "2026-10-20"
-        },
-        {
-          "id": "research-report",
-          "title": "原研究及三档假设",
-          "url": "research/cn-itucd-2026-10-07/002568.md",
-          "asOf": "2026-10-07"
-        },
-        {
-          "id": "research-audit",
-          "title": "原始计算底稿（按代码查找）",
-          "url": "research/cn-itucd-2026-10-07/audit.json",
-          "asOf": "2026-10-07"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/lib/valuation-cn-horizon.mjs",
-        "note": "已核原稿期限和三档算术，未重新认证盈利预测及当前价值。"
-      },
-      "legacy": {
-        "rating": "观察",
-        "headline": "观察：酒类产品86.3%（预调鸡尾酒），毛利71%，扣非+27%；品类单一；消费需求与营销投入。扣非 TTM PE 28.9×，赔率 不成立：现价 ≥ 基准价。",
-        "discipline": "条件研究门槛 P ≤ 10.82 元，按 (Base+2×Bear)/3 反推；是研究假设，不是已认证买入区，悲观价不保证最大损失。",
-        "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-26 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {
@@ -75768,244 +75530,143 @@
       "market": "cn",
       "code": "300957",
       "name": "贝泰妮",
-      "sector": "主要消费",
-      "currency": "CNY",
       "asOf": "2026-12-24",
+      "currency": "CNY",
+      "status": "conditional",
       "price": {
         "value": 26.04,
-        "date": "2026-12-24",
         "currency": "CNY",
-        "source": "snap-cn"
+        "date": "2026-12-24",
+        "source": "quote"
       },
       "priceRef": {
         "key": "cn:300957",
         "closeDate": "2026-12-24"
       },
-      "status": "conditional",
       "value": {
-        "low": 14.63,
-        "base": 28.86,
-        "high": 45.78,
+        "low": 9,
+        "base": 21.68,
+        "high": 43.84,
         "kind": "future",
         "date": "2027-12-31",
         "primaryMethod": "PE"
-      },
-      "comparison": {
-        "label": "2027-12-31 未折现情景相对报价的差额比例",
-        "priceValue": 26.04,
-        "priceDate": "2026-12-24",
-        "low": -0.4382,
-        "base": 0.1083,
-        "high": 0.7581
       },
       "methods": [
         {
           "name": "PE",
           "applicable": true,
-          "reason": "按原研究的盈利和市盈率逐档复算，目标日为 2027-12-31，未折现。",
-          "formula": "扣非滚动每股收益 × max(0.15, 1 + 2027 年增长假设) × 市盈率",
+          "reason": "按每股主业利润算市盈率。2022 至 2025 年底依次为 66.28、46.72、75.26、47.11 倍。中间约 56.7 倍。基准取 25.5 倍，网上卖货仍需花钱推广。悲观只取 20 倍。利润已低于快增长的年份，历史倍数难照搬。",
+          "formula": "每股盈利 × PE × 汇率。报表和报价均用 CNY。",
           "inputs": {
-            "coreTTM": 419782109.47,
-            "capYi": 138.52,
-            "auditPrice": 32.7,
-            "koufeiEps0": 0.9909670069065117,
-            "growthPercent": {
-              "low": -18,
-              "base": 12,
-              "high": 32
-            },
-            "approxSharesYi": 4.236085626911315,
-            "researchHorizon": "2027-12-31",
-            "eps2027": [
-              0.8125929456633397,
-              1.1098830477352932,
-              1.3080764491165955
+            "fiscalYear": "FY2027",
+            "currency": "CNY",
+            "fx": 1,
+            "perShare": [
+              0.45,
+              0.85,
+              1.37
             ],
-            "researchMultiples": {
-              "low": 18,
-              "base": 26,
-              "high": 35
-            },
-            "researchPricesUnrounded": {
-              "low": 14.626673021940116,
-              "base": 28.856959241117625,
-              "high": 45.78267571908084
-            },
-            "vendorSensitivity": {
-              "quoteSymbol": "300957.SZ",
-              "rawEpsForward": 1.50648,
-              "quotedShares": 423600000,
-              "epsTrailingTwelveMonths": 1.27,
-              "epsForward": 1.50648,
-              "researchMultiples": {
-                "low": 18,
-                "base": 26,
-                "high": 35
-              },
-              "researchScenarioEPS": {
-                "low": null,
-                "base": null,
-                "high": null
-              },
-              "yahooTrailingPE": 20.503939,
-              "yahooForwardPE": 17.285328,
-              "priceUsed": 26.04,
-              "researchBase": "扣非 TTM 每股 0.991 元（4.20 亿元 ÷ 4.24 亿股），2027E 盈利假设 +12%（研究假设，非公司指引）→ EPS 1.110 元",
-              "researchMultiple": "26× PE（化妆品类假设，未校准历史分位）",
-              "quoteAsOf": "2026-12-24",
-              "forecastPeriod": null,
-              "targetDate": null,
-              "kind": "undated",
-              "values": [
-                27.12,
-                39.17,
-                52.73
-              ],
-              "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）"
-            },
-            "retiredResearchAnchor": true,
-            "horizonChecks": []
+            "multiples": [
+              20,
+              25.5,
+              32
+            ]
           },
-          "values": [
-            14.63,
-            28.86,
-            45.78
-          ],
           "sourceIds": [
-            "research-report",
-            "research-audit",
-            "yahoo-batch"
+            "filing-1",
+            "filing-2",
+            "filing-3",
+            "filing-4",
+            "filing-5",
+            "filing-6"
+          ],
+          "values": [
+            9,
+            21.68,
+            43.84
           ]
         },
         {
           "name": "PEG",
           "applicable": false,
-          "reason": "增速 51% 过高，可能来自低基数/一次性/周期顶部，不机械应用 PEG",
-          "formula": "PE ÷ EPS 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": 51,
-            "yahooForwardPE": 17.285328,
-            "currentForwardPEComputed": 17.29
-          },
-          "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
-        },
-        {
-          "name": "PB",
-          "applicable": false,
-          "reason": "品牌与定价权主导，账面值约束弱；不以PB定价",
-          "formula": "普通股 BVPS × 合理 PB（银行/保险用稳态PB=(ROE−g)/(CoE−g)，须有同口径依据）",
-          "inputs": {
-            "bookValuePerShare": 14.493,
-            "yahooPriceToBook": null,
-            "researchMultiples": null,
-            "researchBvpSubstitute": null,
-            "currency": "CNY"
-          },
-          "values": null,
-          "sourceIds": [
-            "yahoo-batch",
-            "research-cn"
-          ]
-        },
-        {
-          "name": "DCF",
-          "applicable": false,
-          "reason": "dcf-prefill 未覆盖（cn 832 家中仅 300 家），缺多年收入/经营现金流/资本开支原值，无法构建可复算 DCF",
-          "formula": "FCFF/WACC 或 FCFE/股权成本：显式期增长+利润率+再投资+税+终值（终值增长配再投资）+净债务/少数权益桥",
-          "inputs": {
-            "covered": false,
-            "ocfCapexYears": 0,
-            "simpleFcfPositiveYears": 0,
-            "beta": null,
-            "fcfYieldMedianPct": null
-          },
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
+          "inputs": {},
           "values": null,
           "sourceIds": []
         },
         {
-          "name": "SOTP",
+          "name": "PB",
           "applicable": false,
-          "reason": "未见需分部加总的控股折价/多元资产证据；SOTP 无额外依据，不硬凑 NAV",
-          "formula": "各分部适用价值（PE/PB/NAV/中周期）→ 一次股权桥：扣总部成本与亏损业务投入，不重复扣债/加现金",
-          "inputs": {
-            "segmentsFromResearch": [
-              "护肤品",
-              "彩妆",
-              "医疗器械",
-              "服务及其他"
-            ],
-            "bridgeClosed": false
-          },
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "research-cn"
-          ]
+          "sourceIds": []
         }
       ],
-      "quality": "原研究口径（未重核）：高：扣非为正、经营现金覆盖归母，且口径无翻转；估值输入仍为研究假设；护肤品87.9%，毛利75%，扣非+35%；待验证的护城河：护肤品87.9%，毛利75%，扣非+35%；需份额、客户认证、成本或定价权证据，行业地位标签本身不构成证明。ROIC 4.1% 可作旁证。",
-      "pricing": "按原研究的盈利和市盈率逐档复算，目标日为 2027-12-31，未折现。三档分别为 14.63 / 28.86 / 45.78 元。原稿写于 2026-10-07，仅作条件情景参考。",
-      "expectations": "原稿按市值和当时股价估算股本，扣非滚动每股收益为 0.991 元，三档增长假设为 -18% / 12% / 32%。参考股本为 4.2361 亿股，基准每股收益约 1.110 元。",
-      "risk": "下一份财报验证：主品牌收入、费用率、扣非；若扣非同比转负或亏损扩大，下修盈利假设。现金验证：若累计经营现金净额低于归母或转负，撤回高现金转化假设；经营现金不等于自由现金流。营收+9%；营销费用与品牌依赖",
+      "quality": "基准价 21.68 元也低于现价。等到约 13.2 元再算。",
+      "pricing": "推算：基准按全年收入约 54 亿元。每 100 元约留 6.6 元主业利润。分到每股取 0.85 元。",
+      "expectations": "若期末股价与报价相同，按基准 25.5 倍 PE 反推，每股盈利需达到 1.021 CNY。基准假设为 0.85，均非市场一致预期。",
+      "risk": "顾客退货后，原先记下的收入要扣回。 公司称以前有些销售费用记晚了。 大促备货多，卖不完可能还得降价。 线下经销收入已经在减少。",
       "assumptions": [
-        "三档市盈率为 18 / 26 / 35 倍，沿用研究假设。",
-        "供应商前瞻 EPS 为 1.50648 元，约为原稿基准的 1.36 倍。预测财年未明确，旧测算仅留作对照。"
+        "2027 年每股主业利润（元，推算）。去掉一次性收支后，按现有 4.236 亿股分摊。",
+        "报表和报价均用 CNY。",
+        "线下销量又少，网上退货多，广告费难省。",
+        "网上继续卖货，销售费仍占收入很大一块。",
+        "老客回来买得多，少花广告钱，线下也止跌。"
       ],
       "missing": [
-        "一手财报与公司公告未在本批次逐家重读（仅供应商 TTM/前瞻 EPS、BVPS 与原研究导出）",
-        "DCF 辅锚不适用或未覆盖：dcf-prefill 未覆盖（cn 832 家中仅 300 家），缺多年收入/经营现金流/资本开支原值，无法构建可复算",
-        "需用最新财报及摊薄股本复核原稿的盈利和倍数。"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "snap-cn",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情，供应商最后报价，非交易所认证收盘）",
-          "url": "src/data/companyMarketSnapshot.json",
+          "id": "filing-1",
+          "title": "贝泰妮 2025年年度报告",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-04-27/1225192408.PDF",
+          "asOf": "2026-04-27"
+        },
+        {
+          "id": "filing-2",
+          "title": "贝泰妮 2026年一季度报告",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-04-27/1225192416.PDF",
+          "asOf": "2026-04-27"
+        },
+        {
+          "id": "filing-3",
+          "title": "贝泰妮 2026年半年度报告",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225498131.PDF",
+          "asOf": "2026-08-25"
+        },
+        {
+          "id": "filing-4",
+          "title": "贝泰妮 2026年三季度报告",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-10-27/1225624886.PDF",
+          "asOf": "2026-10-27"
+        },
+        {
+          "id": "filing-5",
+          "title": "贝泰妮双十一战报",
+          "url": "https://www.botanee.com.cn/news/375",
+          "asOf": "2026-11-17"
+        },
+        {
+          "id": "filing-6",
+          "title": "贝泰妮机构研报",
+          "url": "https://data.eastmoney.com/report/300957.html",
           "asOf": "2026-12-24"
         },
         {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（原始 trailingEps/forwardEps/bookValue、前瞻一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
           "asOf": "2026-12-24"
-        },
-        {
-          "id": "research-cn",
-          "title": "历史导出，仅供对照。本次取值见方法输入与当期研究情景",
-          "url": "research/comprehensive-valuation-2026-10-22/universe-cn.json",
-          "asOf": "2026-10-22"
-        },
-        {
-          "id": "lynch",
-          "title": "Lynch 分类与增速（原研究；PE 行情字段 2026-10-20 核验，分类未按新报表重认证）",
-          "url": "public/data/lynch.json",
-          "asOf": "2026-10-20"
-        },
-        {
-          "id": "research-report",
-          "title": "原研究及三档假设",
-          "url": "research/cn-itucd-2026-10-07/300957.md",
-          "asOf": "2026-10-07"
-        },
-        {
-          "id": "research-audit",
-          "title": "原始计算底稿（按代码查找）",
-          "url": "research/cn-itucd-2026-10-07/audit.json",
-          "asOf": "2026-10-07"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/lib/valuation-cn-horizon.mjs",
-        "note": "已核原稿期限和三档算术，未重新认证盈利预测及当前价值。"
-      },
-      "legacy": {
-        "rating": "观察",
-        "headline": "观察：护肤品87.9%，毛利75%，扣非+35%；营收+9%；营销费用与品牌依赖。扣非 TTM PE 33.0×，赔率 不成立：现价 ≥ 基准价。",
-        "discipline": "条件研究门槛 P ≤ 19.37 元，按 (Base+2×Bear)/3 反推；是研究假设，不是已认证买入区，悲观价不保证最大损失。",
-        "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-26 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {
@@ -90809,176 +90470,150 @@
       "market": "cn",
       "code": "600233",
       "name": "圆通速递",
-      "sector": "工业",
-      "currency": "CNY",
       "asOf": "2026-12-24",
+      "currency": "CNY",
+      "status": "conditional",
       "price": {
         "value": 18.9,
-        "date": "2026-12-24",
         "currency": "CNY",
-        "source": "snap-cn"
+        "date": "2026-12-24",
+        "source": "quote"
       },
       "priceRef": {
         "key": "cn:600233",
         "closeDate": "2026-12-24"
       },
-      "status": "insufficient",
-      "value": null,
-      "comparison": null,
+      "value": {
+        "low": 9.63,
+        "base": 18.27,
+        "high": 27.72,
+        "kind": "future",
+        "date": "2027-12-31",
+        "primaryMethod": "PE"
+      },
       "methods": [
         {
           "name": "PE",
           "applicable": true,
-          "reason": "研究情景倍数缺失或非单调（正常化利润/现金或NAV/EV桥接未闭合，旧盈利模型已撤回），PE 主锚未计值",
-          "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
+          "reason": "按每股主业利润算市盈率。2022 至 2025 年底依次为 18.29、11.74、12.72、13.32 倍。中间约 13 倍。基准取 12.6 倍，只保留部分省下的成本。悲观取 11.2 倍，假设同行再降价。两档都没把第二季的高利润算作常态。",
+          "formula": "每股盈利 × PE × 汇率。报表和报价均用 CNY。",
           "inputs": {
-            "quoteSymbol": "600233.SS",
-            "rawEpsForward": 2.10691,
-            "quotedShares": 3425212338,
-            "epsTrailingTwelveMonths": 1.78,
-            "epsForward": 2.10691,
-            "researchMultiples": null,
-            "researchScenarioEPS": {
-              "low": null,
-              "base": null,
-              "high": null
-            },
-            "yahooTrailingPE": 10.617977,
-            "yahooForwardPE": 8.970483,
-            "priceUsed": 18.9,
-            "dcfPrefillAnnualEPS": 1.26,
-            "dcfPrefillFY": "2025-12-31",
-            "dcfPrefillFcfYieldMedianPct": -1.18
+            "fiscalYear": "FY2027",
+            "currency": "CNY",
+            "fx": 1,
+            "perShare": [
+              0.86,
+              1.45,
+              1.98
+            ],
+            "multiples": [
+              11.2,
+              12.6,
+              14
+            ]
           },
-          "values": null,
           "sourceIds": [
-            "yahoo-batch",
-            "research-cn"
+            "filing-1",
+            "filing-2",
+            "filing-3",
+            "filing-4",
+            "filing-5",
+            "filing-6",
+            "filing-7"
+          ],
+          "values": [
+            9.63,
+            18.27,
+            27.72
           ]
         },
         {
           "name": "PEG",
           "applicable": false,
-          "reason": "增速 53% 过高，可能来自低基数/一次性/周期顶部，不机械应用 PEG",
-          "formula": "PE ÷ EPS 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": 53,
-            "yahooForwardPE": 8.970483,
-            "currentForwardPEComputed": 8.97
-          },
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
+          "sourceIds": []
         },
         {
           "name": "PB",
-          "applicable": true,
-          "reason": "资产与产能型（机械/电池与电力设备/建筑等制造与工程）；目标PB缺可持续ROE依据，未计值",
-          "formula": "普通股 BVPS × 合理 PB（银行/保险用稳态PB=(ROE−g)/(CoE−g)，须有同口径依据）",
-          "inputs": {
-            "bookValuePerShare": 11.15,
-            "yahooPriceToBook": null,
-            "researchMultiples": null,
-            "researchBvpSubstitute": null,
-            "currency": "CNY"
-          },
+          "applicable": false,
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "yahoo-batch",
-            "research-cn"
-          ]
-        },
-        {
-          "name": "DCF",
-          "applicable": true,
-          "reason": "dcf-prefill 有 5 年 OCF/资本开支原值，β 0.422（其中 2 年简式FCF为正），数据可支撑 FCFF/FCFE 构建；但本轮无逐家依据的显性期增长、再投资率、利润率路径与 WACC/Ke 假设（不硬设统一折现率与永续增长），故只评估适用性、不计值",
-          "formula": "FCFF/WACC 或 FCFE/股权成本：显式期增长+利润率+再投资+税+终值（终值增长配再投资）+净债务/少数权益桥",
-          "inputs": {
-            "covered": true,
-            "ocfCapexYears": 5,
-            "simpleFcfPositiveYears": 2,
-            "beta": 0.422,
-            "fcfYieldMedianPct": -1.18
-          },
-          "values": null,
-          "sourceIds": [
-            "dcf-prefill"
-          ]
-        },
-        {
-          "name": "SOTP",
-          "applicable": true,
-          "reason": "存在控股层/多元业务/资产重估情形，SOTP/NAV 行业锚原则上适用；但分部价值、少数股东权益、母公司现金与控股折价桥接未闭合（原研究注明），无依据不计值",
-          "formula": "各分部适用价值（PE/PB/NAV/中周期）→ 一次股权桥：扣总部成本与亏损业务投入，不重复扣债/加现金",
-          "inputs": {
-            "segmentsFromResearch": [
-              "快递（研究分组，非会计分部）"
-            ],
-            "bridgeClosed": false
-          },
-          "values": null,
-          "sourceIds": [
-            "research-cn"
-          ]
+          "sourceIds": []
         }
       ],
-      "quality": "原研究口径（未重核）：中（经营事实）；估值确定性低，未认证；潜在优势（判断，待经营数据验证）：加盟快递网络与航空货运；潜在优势（判断，待经营数据验证）：加盟快递网络与航空货运",
-      "pricing": "现价 18.9（2026-12-24）；PE 不作数值锚：研究情景倍数缺失或非单调（正常化利润/现金或NAV/EV桥接未闭合，旧盈利模型已撤回），PE 主锚未计值；PEG：增速 53% 过高，可能来自低基数/一次性/周期顶部，不机械应用 PEG；PB：资产与产能型（机械/电池与电力设备/建筑等制造与工程）；目标PB缺可持续ROE依据，未计值",
-      "expectations": "前瞻 EPS 一致预期 2.11 元（供应商口径）；验证节点：下一份季度/中期/年度报告（确切日期待公告）：单票利润、运价、网络利用率及资本开支。；持续期：研究期限至2027-12-31；验证后续持续性，不将本期同比线性外推。",
-      "risk": "价格竞争和枢纽投资；未来两份季度财报：若扣非同比转负/亏损扩大且回款未改善，撤回盈利改善论点；重点验证单票利润、运价、网络利用率及资本开支，不以单季OCF波动直接判业务失效。；价格竞争和枢纽投资",
+      "quality": "基准价 18.27 元也低于现价。等到约 12.5 元再算。",
+      "pricing": "推算：基准按全年送 355 亿票算。集团主业利润摊到每票取 0.14 元。合计约 49.7 亿元，每股约 1.45 元。",
+      "expectations": "若期末股价与报价相同，按基准 12.6 倍 PE 反推，每股盈利需达到 1.500 CNY。基准假设为 1.45，均非市场一致预期。",
+      "risk": "快递公司再打价格战，每票赚头就会变薄。 航空业务亏损可能拖累集团。 分拣设备和车辆需要持续花钱。 判断：淡季包裹少，车和飞机可能装不满。",
       "assumptions": [
-        "原研究三情景为经营情景（倍数[MISSING]或PE不适用），旧盈利模型已撤回／暂停，未认证为数值估值",
-        "价格 18.9 元（2026-12-24，腾讯延迟行情供应商最后报价，非交易所认证收盘）"
+        "2027 年每股主业利润（元，推算）。去掉一次性收支后，按现有 34.25212 亿股分摊。",
+        "报表和报价均用 CNY。",
+        "同行降价，省下的运输费大多让给寄件人。",
+        "件量增加，每票还能留下一部分省下的成本。",
+        "淡季运费也稳得住，车装得更满，航空少亏。"
       ],
       "missing": [
-        "PE 主锚未计值：研究倍数缺失/非单调（正常化利润、现金或NAV/EV桥接未闭合，旧模型已撤回）",
-        "一手财报与公司公告未在本批次逐家重读（仅供应商 TTM/前瞻 EPS、BVPS 与原研究导出）",
-        "DCF 辅锚未计值：缺逐家依据的显性期增长/再投资率/WACC-Ke 假设（不硬设统一折现率与永续增长）",
-        "SOTP/NAV 行业锚未计值：分部价值、少数股东、母公司现金与控股折价桥接未闭合，输入待核"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "snap-cn",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情，供应商最后报价，非交易所认证收盘）",
-          "url": "src/data/companyMarketSnapshot.json",
+          "id": "filing-1",
+          "title": "圆通速递 2025年年度报告",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-04-23/1225153858.PDF",
+          "asOf": "2026-04-23"
+        },
+        {
+          "id": "filing-2",
+          "title": "圆通速递 2026年第一季度报告",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-04-23/1225154096.PDF",
+          "asOf": "2026-04-23"
+        },
+        {
+          "id": "filing-3",
+          "title": "圆通速递 2026年半年度报告",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-08-20/1225483041.PDF",
+          "asOf": "2026-08-20"
+        },
+        {
+          "id": "filing-4",
+          "title": "圆通速递 2026年第三季度报告",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-10-21/1225612725.PDF",
+          "asOf": "2026-10-21"
+        },
+        {
+          "id": "filing-5",
+          "title": "圆通 11 月快递经营数据",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-12-19/1225734266.PDF",
+          "asOf": "2026-12-19"
+        },
+        {
+          "id": "filing-6",
+          "title": "圆通速递机构研报",
+          "url": "https://data.eastmoney.com/report/600233.html",
           "asOf": "2026-12-24"
         },
         {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（原始 trailingEps/forwardEps/bookValue、前瞻一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
+          "id": "filing-7",
+          "title": "东财预约表",
+          "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_PUBLIC_BS_APPOIN&columns=ALL&filter=%28SECURITY_CODE%3D%22600233%22%29%28REPORT_DATE%3D%272026-12-31%27%29&pageSize=1",
           "asOf": "2026-12-24"
         },
         {
-          "id": "research-cn",
-          "title": "原研究公司导出（情景倍数、评级与四维证据，未重估；cn 口径；公开归档底稿）",
-          "url": "research/comprehensive-valuation-2026-10-22/universe-cn.json",
-          "asOf": "2026-10-07"
-        },
-        {
-          "id": "lynch",
-          "title": "Lynch 分类与增速（原研究；PE 行情字段 2026-10-20 核验，分类未按新报表重认证）",
-          "url": "public/data/lynch.json",
-          "asOf": "2026-10-20"
-        },
-        {
-          "id": "dcf-prefill",
-          "title": "DCF 预填库（东财多年财报原值：收入/经营现金流/资本开支，交叉核对口径）",
-          "url": "public/data/dcf-prefill.json",
-          "asOf": "2026-12-25"
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "asOf": "2026-12-24"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/build-company-valuations-cn.py（Orca 批量脚本）",
-        "note": "程序化条件初稿：研究倍数未重估，财务分母取供应商原始 EPS/BVPS；未逐家重读财报，不得标已复核；"
-      },
-      "legacy": {
-        "rating": "观察",
-        "headline": "观察：加盟快递网络与航空货运；价格竞争和枢纽投资。关键估值输入未闭合，旧价格区间已撤回。",
-        "discipline": "[MISSING]：双方法、信用/现金及股本未闭合，不保留旧机械买入区。",
-        "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-26 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {
@@ -97729,242 +97364,136 @@
       "market": "cn",
       "code": "600511",
       "name": "国药股份",
-      "sector": "医药卫生",
-      "currency": "CNY",
       "asOf": "2026-12-24",
+      "currency": "CNY",
+      "status": "conditional",
       "price": {
         "value": 29.29,
-        "date": "2026-12-24",
         "currency": "CNY",
-        "source": "snap-cn"
+        "date": "2026-12-24",
+        "source": "quote"
       },
       "priceRef": {
         "key": "cn:600511",
         "closeDate": "2026-12-24"
       },
-      "status": "conditional",
       "value": {
-        "low": 16.89,
-        "base": 28.81,
-        "high": 43.79,
+        "low": 17.52,
+        "base": 28.05,
+        "high": 35.4,
         "kind": "future",
         "date": "2027-12-31",
         "primaryMethod": "PE"
-      },
-      "comparison": {
-        "label": "2027-12-31 未折现情景相对报价的差额比例",
-        "priceValue": 29.29,
-        "priceDate": "2026-12-24",
-        "low": -0.4234,
-        "base": -0.0164,
-        "high": 0.495
       },
       "methods": [
         {
           "name": "PE",
           "applicable": true,
-          "reason": "按原研究的盈利和市盈率逐档复算，目标日为 2027-12-31，未折现。",
-          "formula": "扣非滚动每股收益 × max(0.15, 1 + 2027 年增长假设) × 市盈率",
+          "reason": "2022 至 2025 年底依次为 11.02、10.32、12.93、11.01 倍。中间值约 11.0 倍。基准取 11 倍，接近 2025 年底。若配送和参股收益都降，悲观取 9.9 倍。",
+          "formula": "每股盈利 × PE × 汇率。报表和报价均用 CNY。",
           "inputs": {
-            "coreTTM": 1918803145.6999998,
-            "capYi": 196.93,
-            "auditPrice": 26.1,
-            "koufeiEps0": 2.5430742955755847,
-            "growthPercent": {
-              "low": -17,
-              "base": 3,
-              "high": 23
-            },
-            "approxSharesYi": 7.545210727969349,
-            "researchHorizon": "2027-12-31",
-            "eps2027": [
-              2.110751665327735,
-              2.6193665244428526,
-              3.127981383557969
+            "fiscalYear": "FY2027",
+            "currency": "CNY",
+            "fx": 1,
+            "perShare": [
+              1.77,
+              2.55,
+              2.95
             ],
-            "researchMultiples": {
-              "low": 8,
-              "base": 11,
-              "high": 14
-            },
-            "researchPricesUnrounded": {
-              "low": 16.88601332262188,
-              "base": 28.81303176887138,
-              "high": 43.791739369811566
-            },
-            "vendorSensitivity": {
-              "quoteSymbol": "600511.SS",
-              "rawEpsForward": 2.82,
-              "quotedShares": 754502998,
-              "epsTrailingTwelveMonths": 2.62,
-              "epsForward": 2.82,
-              "researchMultiples": {
-                "low": 8,
-                "base": 11,
-                "high": 14
-              },
-              "researchScenarioEPS": {
-                "low": null,
-                "base": null,
-                "high": null
-              },
-              "yahooTrailingPE": 11.17939,
-              "yahooForwardPE": 10.386525,
-              "priceUsed": 29.29,
-              "researchBase": "扣非 TTM 每股 2.543 元（19.19 亿元 ÷ 7.55 亿股），2027E 盈利假设 +3%（研究假设，非公司指引）→ EPS 2.619 元",
-              "researchMultiple": "11× PE（医药流通类假设，未校准历史分位）",
-              "quoteAsOf": "2026-12-24",
-              "forecastPeriod": null,
-              "targetDate": null,
-              "kind": "undated",
-              "values": [
-                22.56,
-                31.02,
-                39.48
-              ],
-              "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）"
-            },
-            "retiredResearchAnchor": true,
-            "horizonChecks": []
+            "multiples": [
+              9.9,
+              11,
+              12
+            ]
           },
-          "values": [
-            16.89,
-            28.81,
-            43.79
-          ],
           "sourceIds": [
-            "research-report",
-            "research-audit",
-            "yahoo-batch"
+            "filing-1",
+            "filing-2",
+            "filing-3",
+            "filing-4",
+            "filing-5"
+          ],
+          "values": [
+            17.52,
+            28.05,
+            35.4
           ]
         },
         {
           "name": "PEG",
           "applicable": false,
-          "reason": "利润增速 -2%（Lynch 研究口径）为零或负，PEG 不适用",
-          "formula": "PE ÷ EPS 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": -2,
-            "yahooForwardPE": 10.386525,
-            "currentForwardPEComputed": 10.39
-          },
-          "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
-        },
-        {
-          "name": "PB",
-          "applicable": false,
-          "reason": "研发管线与品牌主导，账面值约束弱；不以PB定价",
-          "formula": "普通股 BVPS × 合理 PB（银行/保险用稳态PB=(ROE−g)/(CoE−g)，须有同口径依据）",
-          "inputs": {
-            "bookValuePerShare": 25.723,
-            "yahooPriceToBook": null,
-            "researchMultiples": null,
-            "researchBvpSubstitute": null,
-            "currency": "CNY"
-          },
-          "values": null,
-          "sourceIds": [
-            "yahoo-batch",
-            "research-cn"
-          ]
-        },
-        {
-          "name": "DCF",
-          "applicable": false,
-          "reason": "dcf-prefill 未覆盖（cn 832 家中仅 300 家），缺多年收入/经营现金流/资本开支原值，无法构建可复算 DCF",
-          "formula": "FCFF/WACC 或 FCFE/股权成本：显式期增长+利润率+再投资+税+终值（终值增长配再投资）+净债务/少数权益桥",
-          "inputs": {
-            "covered": false,
-            "ocfCapexYears": 0,
-            "simpleFcfPositiveYears": 0,
-            "beta": null,
-            "fcfYieldMedianPct": null
-          },
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
+          "inputs": {},
           "values": null,
           "sourceIds": []
         },
         {
-          "name": "SOTP",
+          "name": "PB",
           "applicable": false,
-          "reason": "未见需分部加总的控股折价/多元资产证据；SOTP 无额外依据，不硬凑 NAV",
-          "formula": "各分部适用价值（PE/PB/NAV/中周期）→ 一次股权桥：扣总部成本与亏损业务投入，不重复扣债/加现金",
-          "inputs": {
-            "segmentsFromResearch": [
-              "商业分部",
-              "其他分部"
-            ],
-            "bridgeClosed": false
-          },
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "research-cn"
-          ]
+          "sourceIds": []
         }
       ],
-      "quality": "原研究口径（未重核）：低：扣非亏损、现金为负或口径波动大，盈利可见度未闭合；商业分部98.5%（国药），毛利仅6%；待验证的护城河：商业分部98.5%（国药），毛利仅6%；需份额、客户认证、成本或定价权证据，行业地位标签本身不构成证明。ROIC 4.1% 可作旁证。",
-      "pricing": "按原研究的盈利和市盈率逐档复算，目标日为 2027-12-31，未折现。三档分别为 16.89 / 28.81 / 43.79 元。原稿写于 2026-10-07，仅作条件情景参考。",
-      "expectations": "原稿按市值和当时股价估算股本，扣非滚动每股收益为 2.543 元，三档增长假设为 -17% / 3% / 23%。参考股本为 7.5452 亿股，基准每股收益约 2.619 元。",
-      "risk": "下一份财报验证：回款与毛利、扣非；若扣非同比转负或亏损扩大，下修盈利假设。现金验证：若累计经营现金净额低于归母或转负，撤回高现金转化假设；经营现金不等于自由现金流。扣非-6%；规模大、利润薄",
+      "quality": "现价已经高过基准价。到 21 元左右才够便宜。",
+      "pricing": "推算：全年收入取 540 亿元。扣掉货品成本剩约 34 亿元。还要扣费用和税，再加上参股公司的利润。归股东的主业利润约 19.2 亿元。按现有股数平分，每股约 2.55 元。",
+      "expectations": "若期末股价与报价相同，按基准 11 倍 PE 反推，每股盈利需达到 2.663 CNY。基准假设为 2.55，均非市场一致预期。",
+      "risk": "宜昌人福赚的钱，够不够补回配送差价的损失？ 医院可能减少采购。 客户晚付款，送药要先垫钱。 麻醉和精神类药品受专门监管。",
       "assumptions": [
-        "三档市盈率为 8 / 11 / 14 倍，沿用研究假设。",
-        "供应商前瞻 EPS 为 2.82 元，约为原稿基准的 1.08 倍。预测财年未明确，旧测算仅留作对照。"
+        "2027 年每股主业利润（推算）。去掉一次性项目，按约 7.545 亿股平分。",
+        "报表和报价均用 CNY。",
+        "医院少买药，配送差价和参股利润一起降。利润接近 2020 年的 13.1 亿元。",
+        "配送差价仍薄，参股公司继续赚钱。",
+        "受监管药品多卖，参股药厂保持盈利。利润要超过 2023 年的 20.9 亿元。"
       ],
       "missing": [
-        "一手财报与公司公告未在本批次逐家重读（仅供应商 TTM/前瞻 EPS、BVPS 与原研究导出）",
-        "DCF 辅锚不适用或未覆盖：dcf-prefill 未覆盖（cn 832 家中仅 300 家），缺多年收入/经营现金流/资本开支原值，无法构建可复算",
-        "需用最新财报及摊薄股本复核原稿的盈利和倍数。"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "snap-cn",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情，供应商最后报价，非交易所认证收盘）",
-          "url": "src/data/companyMarketSnapshot.json",
+          "id": "filing-1",
+          "title": "国药股份 2026 年第三季度报告",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-10-21/1225611966.PDF",
+          "asOf": "2026-10-21"
+        },
+        {
+          "id": "filing-2",
+          "title": "国药股份 2026 年半年度报告",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-08-20/1225481668.PDF",
+          "asOf": "2026-08-20"
+        },
+        {
+          "id": "filing-3",
+          "title": "国药股份 2025 年年度报告",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-20/1225018998.PDF",
+          "asOf": "2026-03-20"
+        },
+        {
+          "id": "filing-4",
+          "title": "东方财富历年股价和股数",
+          "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_VALUEANALYSIS_DET&columns=TRADE_DATE%2CCLOSE_PRICE%2CTOTAL_SHARES%2CTOTAL_MARKET_CAP&filter=%28SECURITY_CODE%3D%22600511%22%29%28TRADE_DATE+in+%28%272022-12-30%27%2C%272023-12-29%27%2C%272024-12-31%27%2C%272025-12-31%27%2C%272026-12-24%27%29%29&pageSize=5",
           "asOf": "2026-12-24"
         },
         {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（原始 trailingEps/forwardEps/bookValue、前瞻一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
+          "id": "filing-5",
+          "title": "2019年报“主要业务”",
+          "url": "https://static.cninfo.com.cn/finalpage/2020-03-28/1207419112.PDF",
+          "asOf": "2020-03-28"
+        },
+        {
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
           "asOf": "2026-12-24"
-        },
-        {
-          "id": "research-cn",
-          "title": "历史导出，仅供对照。本次取值见方法输入与当期研究情景",
-          "url": "research/comprehensive-valuation-2026-10-22/universe-cn.json",
-          "asOf": "2026-10-22"
-        },
-        {
-          "id": "lynch",
-          "title": "Lynch 分类与增速（原研究；PE 行情字段 2026-10-20 核验，分类未按新报表重认证）",
-          "url": "public/data/lynch.json",
-          "asOf": "2026-10-20"
-        },
-        {
-          "id": "research-report",
-          "title": "原研究及三档假设",
-          "url": "research/cn-itucd-2026-10-07/600511.md",
-          "asOf": "2026-10-07"
-        },
-        {
-          "id": "research-audit",
-          "title": "原始计算底稿（按代码查找）",
-          "url": "research/cn-itucd-2026-10-07/audit.json",
-          "asOf": "2026-10-07"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/lib/valuation-cn-horizon.mjs",
-        "note": "已核原稿期限和三档算术，未重新认证盈利预测及当前价值。"
-      },
-      "legacy": {
-        "rating": "观察",
-        "headline": "观察：商业分部98.5%（国药），毛利仅6%；扣非-6%；规模大、利润薄。扣非 TTM PE 10.3×，赔率 0.29:1。",
-        "discipline": "条件研究门槛 P ≤ 20.86 元，按 (Base+2×Bear)/3 反推；是研究假设，不是已认证买入区，悲观价不保证最大损失。",
-        "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-26 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {
@@ -98124,165 +97653,122 @@
       "market": "cn",
       "code": "600517",
       "name": "国网英大",
-      "sector": "工业",
-      "currency": "CNY",
       "asOf": "2026-12-24",
+      "currency": "CNY",
+      "status": "conditional",
       "price": {
         "value": 4.34,
-        "date": "2026-12-24",
         "currency": "CNY",
-        "source": "snap-cn"
+        "date": "2026-12-24",
+        "source": "quote"
       },
       "priceRef": {
         "key": "cn:600517",
         "closeDate": "2026-12-24"
       },
-      "status": "insufficient",
-      "value": null,
-      "comparison": null,
+      "value": {
+        "low": 2.31,
+        "base": 4.68,
+        "high": 7.61,
+        "kind": "future",
+        "date": "2027-12-31",
+        "primaryMethod": "PE"
+      },
       "methods": [
         {
           "name": "PE",
           "applicable": true,
-          "reason": "研究情景倍数缺失或非单调（正常化利润/现金或NAV/EV桥接未闭合，旧盈利模型已撤回），PE 主锚未计值",
-          "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
+          "reason": "2022 至 2025 年底分别为 25.58、20.39、20.38、13.82 倍。中间约 20.4 倍。判断：投资会有亏年，基准留到 18 倍。悲观用 13.6 倍，贴近四年最低。",
+          "formula": "每股盈利 × PE × 汇率。报表和报价均用 CNY。",
           "inputs": {
-            "quoteSymbol": "600517.SS",
-            "rawEpsForward": 0.31,
-            "quotedShares": 5718435744,
-            "epsTrailingTwelveMonths": 0.28,
-            "epsForward": 0.31,
-            "researchMultiples": null,
-            "researchScenarioEPS": {
-              "low": null,
-              "base": null,
-              "high": null
-            },
-            "yahooTrailingPE": 15.500001,
-            "yahooForwardPE": 14,
-            "priceUsed": 4.34
+            "fiscalYear": "FY2027",
+            "currency": "CNY",
+            "fx": 1,
+            "perShare": [
+              0.17,
+              0.26,
+              0.39
+            ],
+            "multiples": [
+              13.6,
+              18,
+              19.5
+            ]
           },
-          "values": null,
           "sourceIds": [
-            "yahoo-batch",
-            "research-cn"
+            "filing-1",
+            "filing-2",
+            "filing-3"
+          ],
+          "values": [
+            2.31,
+            4.68,
+            7.61
           ]
         },
         {
           "name": "PEG",
           "applicable": false,
-          "reason": "利润增速 -33%（Lynch 研究口径）为零或负，PEG 不适用",
-          "formula": "PE ÷ EPS 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": -33,
-            "yahooForwardPE": 14,
-            "currentForwardPEComputed": 14
-          },
-          "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
-        },
-        {
-          "name": "PB",
-          "applicable": true,
-          "reason": "资产与产能型（机械/电池与电力设备/建筑等制造与工程）；目标PB缺可持续ROE依据，未计值",
-          "formula": "普通股 BVPS × 合理 PB（银行/保险用稳态PB=(ROE−g)/(CoE−g)，须有同口径依据）",
-          "inputs": {
-            "bookValuePerShare": 4.173,
-            "yahooPriceToBook": null,
-            "researchMultiples": null,
-            "researchBvpSubstitute": null,
-            "currency": "CNY"
-          },
-          "values": null,
-          "sourceIds": [
-            "yahoo-batch",
-            "research-cn"
-          ]
-        },
-        {
-          "name": "DCF",
-          "applicable": false,
-          "reason": "dcf-prefill 未覆盖（cn 832 家中仅 300 家），缺多年收入/经营现金流/资本开支原值，无法构建可复算 DCF",
-          "formula": "FCFF/WACC 或 FCFE/股权成本：显式期增长+利润率+再投资+税+终值（终值增长配再投资）+净债务/少数权益桥",
-          "inputs": {
-            "covered": false,
-            "ocfCapexYears": 0,
-            "simpleFcfPositiveYears": 0,
-            "beta": null,
-            "fcfYieldMedianPct": null
-          },
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
+          "inputs": {},
           "values": null,
           "sourceIds": []
         },
         {
-          "name": "SOTP",
-          "applicable": true,
-          "reason": "存在控股层/多元业务/资产重估情形，SOTP/NAV 行业锚原则上适用；但分部价值、少数股东权益、母公司现金与控股折价桥接未闭合（原研究注明），无依据不计值",
-          "formula": "各分部适用价值（PE/PB/NAV/中周期）→ 一次股权桥：扣总部成本与亏损业务投入，不重复扣债/加现金",
-          "inputs": {
-            "segmentsFromResearch": [
-              "电力金融（研究分组，非会计分部）"
-            ],
-            "bridgeClosed": false
-          },
+          "name": "PB",
+          "applicable": false,
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "research-cn"
-          ]
+          "sourceIds": []
         }
       ],
-      "quality": "原研究口径（未重核）：中（经营事实）；估值确定性低，未认证；潜在优势（判断，待经营数据验证）：电力设备与信托证券资产；潜在优势（判断，待经营数据验证）：电力设备与信托证券资产",
-      "pricing": "现价 4.34（2026-12-24）；PE 不作数值锚：研究情景倍数缺失或非单调（正常化利润/现金或NAV/EV桥接未闭合，旧盈利模型已撤回），PE 主锚未计值；PEG：利润增速 -33%（Lynch 研究口径）为零或负，PEG 不适用；PB：资产与产能型（机械/电池与电力设备/建筑等制造与工程）；目标PB缺可持续ROE依据，未计值",
-      "expectations": "前瞻 EPS 一致预期 0.31 元（供应商口径）；验证节点：下一份季度/中期/年度报告（确切日期待公告）：金融分部风险、设备毛利及现金上划。；持续期：研究期限至2027-12-31；验证后续持续性，不将本期同比线性外推。",
-      "risk": "金融投资和设备利润不宜统一PE；未来两份季度财报：若扣非同比转负/亏损扩大且回款未改善，撤回盈利改善论点；重点验证金融分部风险、设备毛利及现金上划，不以单季OCF波动直接判业务失效。；金融投资和设备利润不宜统一PE",
+      "quality": "从 4.34 元到基准往上约 8%。到悲观价往下约 47%。便宜价约 3.10 元。",
+      "pricing": "判断：基准收入取约 119 亿元。2023、2024 年主业利润约 13.4、15.5 亿元。取约 15 亿元除以 57.18 亿股，每股约 0.26 元。",
+      "expectations": "若期末股价与报价相同，按基准 18 倍 PE 反推，每股盈利需达到 0.241 CNY。基准假设为 0.26，均非市场一致预期。",
+      "risk": "最大风险是持有的股票和债券继续跌。 国网内部少委托一笔钱，收费也可能减少。 信托贷款收不回来，投资也会受损。 设备销售增加，利润仍可能减少。",
       "assumptions": [
-        "原研究三情景为经营情景（倍数[MISSING]或PE不适用），旧盈利模型已撤回／暂停，未认证为数值估值",
-        "价格 4.34 元（2026-12-24，腾讯延迟行情供应商最后报价，非交易所认证收盘）"
+        "2027 年普通股每股主业利润（元，推算）",
+        "报表和报价均用 CNY。",
+        "判断：投资亏损，设备也少赚钱。利润略低于重组后较差的 2022 年。",
+        "判断：管钱的收费支撑利润。自己的投资不再像 2025 年那样大涨。",
+        "判断：信托收费增加。证券客户买卖更多，自己的投资也回暖。"
       ],
       "missing": [
-        "PE 主锚未计值：研究倍数缺失/非单调（正常化利润、现金或NAV/EV桥接未闭合，旧模型已撤回）",
-        "一手财报与公司公告未在本批次逐家重读（仅供应商 TTM/前瞻 EPS、BVPS 与原研究导出）",
-        "DCF 辅锚不适用或未覆盖：dcf-prefill 未覆盖（cn 832 家中仅 300 家），缺多年收入/经营现金流/资本开支原值，无法构建可复算",
-        "SOTP/NAV 行业锚未计值：分部价值、少数股东、母公司现金与控股折价桥接未闭合，输入待核"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "snap-cn",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情，供应商最后报价，非交易所认证收盘）",
-          "url": "src/data/companyMarketSnapshot.json",
+          "id": "filing-1",
+          "title": "国网英大 2026年第三季度报告",
+          "url": "https://pdf.dfcfw.com/pdf/H2_AN202610291831172913_1.pdf",
+          "asOf": "2026-10-30"
+        },
+        {
+          "id": "filing-2",
+          "title": "国网英大 2026年半年度报告",
+          "url": "https://pdf.dfcfw.com/pdf/H2_AN202608261828489816_1.pdf",
+          "asOf": "2026-08-27"
+        },
+        {
+          "id": "filing-3",
+          "title": "国网英大 2025年年度报告",
+          "url": "https://pdf.dfcfw.com/pdf/H2_AN202604291821754677_1.pdf",
+          "asOf": "2026-04-30"
+        },
+        {
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
           "asOf": "2026-12-24"
-        },
-        {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（原始 trailingEps/forwardEps/bookValue、前瞻一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
-        },
-        {
-          "id": "research-cn",
-          "title": "原研究公司导出（情景倍数、评级与四维证据，未重估；cn 口径；公开归档底稿）",
-          "url": "research/comprehensive-valuation-2026-10-22/universe-cn.json",
-          "asOf": "2026-10-07"
-        },
-        {
-          "id": "lynch",
-          "title": "Lynch 分类与增速（原研究；PE 行情字段 2026-10-20 核验，分类未按新报表重认证）",
-          "url": "public/data/lynch.json",
-          "asOf": "2026-10-20"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/build-company-valuations-cn.py（Orca 批量脚本）",
-        "note": "程序化条件初稿：研究倍数未重估，财务分母取供应商原始 EPS/BVPS；未逐家重读财报，不得标已复核；"
-      },
-      "legacy": {
-        "rating": "观察",
-        "headline": "观察：电力设备与信托证券资产；金融投资和设备利润不宜统一PE。关键估值输入未闭合，旧价格区间已撤回。",
-        "discipline": "[MISSING]：双方法、信用/现金及股本未闭合，不保留旧机械买入区。",
-        "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-26 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {
@@ -98815,242 +98301,136 @@
       "market": "cn",
       "code": "600535",
       "name": "天士力",
-      "sector": "医药卫生",
-      "currency": "CNY",
       "asOf": "2026-12-24",
+      "currency": "CNY",
+      "status": "conditional",
       "price": {
         "value": 14.84,
-        "date": "2026-12-24",
         "currency": "CNY",
-        "source": "snap-cn"
+        "date": "2026-12-24",
+        "source": "quote"
       },
       "priceRef": {
         "key": "cn:600535",
         "closeDate": "2026-12-24"
       },
-      "status": "conditional",
       "value": {
-        "low": 7.95,
-        "base": 14.77,
-        "high": 22.76,
+        "low": 7.38,
+        "base": 13.02,
+        "high": 18.04,
         "kind": "future",
         "date": "2027-12-31",
         "primaryMethod": "PE"
-      },
-      "comparison": {
-        "label": "2027-12-31 未折现情景相对报价的差额比例",
-        "priceValue": 14.84,
-        "priceDate": "2026-12-24",
-        "low": -0.4643,
-        "base": -0.0047,
-        "high": 0.5337
       },
       "methods": [
         {
           "name": "PE",
           "applicable": true,
-          "reason": "按原研究的盈利和市盈率逐档复算，目标日为 2027-12-31，未折现。",
-          "formula": "扣非滚动每股收益 × max(0.15, 1 + 2027 年增长假设) × 市盈率",
+          "reason": "2022 至 2025 年底依次为 21.87、21.61、20.86、28.45 倍。中间值约 21.7 倍。基准取 21 倍，接近 2024 年底。若降价继续吃掉利润，悲观只给 18 倍。",
+          "formula": "每股盈利 × PE × 汇率。报表和报价均用 CNY。",
           "inputs": {
-            "coreTTM": 1021747894.7599999,
-            "capYi": 209.15,
-            "auditPrice": 14,
-            "koufeiEps0": 0.6839335657011713,
-            "growthPercent": {
-              "low": -17,
-              "base": 8,
-              "high": 28
-            },
-            "approxSharesYi": 14.939285714285715,
-            "researchHorizon": "2027-12-31",
-            "eps2027": [
-              0.5676648595319721,
-              0.738648250957265,
-              0.8754349640974992
+            "fiscalYear": "FY2027",
+            "currency": "CNY",
+            "fx": 1,
+            "perShare": [
+              0.41,
+              0.62,
+              0.82
             ],
-            "researchMultiples": {
-              "low": 14,
-              "base": 20,
-              "high": 26
-            },
-            "researchPricesUnrounded": {
-              "low": 7.94730803344761,
-              "base": 14.772965019145301,
-              "high": 22.76130906653498
-            },
-            "vendorSensitivity": {
-              "quoteSymbol": "600535.SS",
-              "rawEpsForward": 0.95,
-              "quotedShares": 1493950005,
-              "epsTrailingTwelveMonths": 0.82,
-              "epsForward": 0.95,
-              "researchMultiples": {
-                "low": 14,
-                "base": 20,
-                "high": 26
-              },
-              "researchScenarioEPS": {
-                "low": null,
-                "base": null,
-                "high": null
-              },
-              "yahooTrailingPE": 18.09756,
-              "yahooForwardPE": 15.621053,
-              "priceUsed": 14.84,
-              "researchBase": "扣非 TTM 每股 0.684 元（10.22 亿元 ÷ 14.94 亿股），2027E 盈利假设 +8%（研究假设，非公司指引）→ EPS 0.739 元",
-              "researchMultiple": "20× PE（中药 / 品牌药类假设，未校准历史分位）",
-              "quoteAsOf": "2026-12-24",
-              "forecastPeriod": null,
-              "targetDate": null,
-              "kind": "undated",
-              "values": [
-                13.3,
-                19,
-                24.7
-              ],
-              "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）"
-            },
-            "retiredResearchAnchor": true,
-            "horizonChecks": []
+            "multiples": [
+              18,
+              21,
+              22
+            ]
           },
-          "values": [
-            7.95,
-            14.77,
-            22.76
-          ],
           "sourceIds": [
-            "research-report",
-            "research-audit",
-            "yahoo-batch"
+            "filing-1",
+            "filing-2",
+            "filing-3",
+            "filing-4",
+            "filing-5"
+          ],
+          "values": [
+            7.38,
+            13.02,
+            18.04
           ]
         },
         {
           "name": "PEG",
-          "applicable": true,
-          "reason": "利润增速 11%（Lynch 研究口径，非独立一致预期）；PEG 与 PE 共享增长假设，不算两份独立证据；目标 PEG 无同口径依据，未计值",
-          "formula": "PE ÷ EPS 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": 11,
-            "yahooForwardPE": 15.621053,
-            "currentForwardPEComputed": 15.62
-          },
-          "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
-        },
-        {
-          "name": "PB",
           "applicable": false,
-          "reason": "研发管线与品牌主导，账面值约束弱；不以PB定价",
-          "formula": "普通股 BVPS × 合理 PB（银行/保险用稳态PB=(ROE−g)/(CoE−g)，须有同口径依据）",
-          "inputs": {
-            "bookValuePerShare": 8.647,
-            "yahooPriceToBook": null,
-            "researchMultiples": null,
-            "researchBvpSubstitute": null,
-            "currency": "CNY"
-          },
-          "values": null,
-          "sourceIds": [
-            "yahoo-batch",
-            "research-cn"
-          ]
-        },
-        {
-          "name": "DCF",
-          "applicable": false,
-          "reason": "dcf-prefill 未覆盖（cn 832 家中仅 300 家），缺多年收入/经营现金流/资本开支原值，无法构建可复算 DCF",
-          "formula": "FCFF/WACC 或 FCFE/股权成本：显式期增长+利润率+再投资+税+终值（终值增长配再投资）+净债务/少数权益桥",
-          "inputs": {
-            "covered": false,
-            "ocfCapexYears": 0,
-            "simpleFcfPositiveYears": 0,
-            "beta": null,
-            "fcfYieldMedianPct": null
-          },
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
+          "inputs": {},
           "values": null,
           "sourceIds": []
         },
         {
-          "name": "SOTP",
+          "name": "PB",
           "applicable": false,
-          "reason": "未见需分部加总的控股折价/多元资产证据；SOTP 无额外依据，不硬凑 NAV",
-          "formula": "各分部适用价值（PE/PB/NAV/中周期）→ 一次股权桥：扣总部成本与亏损业务投入，不重复扣债/加现金",
-          "inputs": {
-            "segmentsFromResearch": [
-              "医药工业",
-              "医药商业"
-            ],
-            "bridgeClosed": false
-          },
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "research-cn"
-          ]
+          "sourceIds": []
         }
       ],
-      "quality": "原研究口径（未重核）：高：扣非为正、经营现金覆盖归母，且口径无翻转；估值输入仍为研究假设；医药工业91%，毛利70%，扣非+36%；待验证的护城河：医药工业91%，毛利70%，扣非+36%；需份额、客户认证、成本或定价权证据，行业地位标签本身不构成证明。ROIC 6.2% 可作旁证。",
-      "pricing": "按原研究的盈利和市盈率逐档复算，目标日为 2027-12-31，未折现。三档分别为 7.95 / 14.77 / 22.76 元。原稿写于 2026-10-07，仅作条件情景参考。",
-      "expectations": "原稿按市值和当时股价估算股本，扣非滚动每股收益为 0.684 元，三档增长假设为 -17% / 8% / 28%。参考股本为 14.9393 亿股，基准每股收益约 0.739 元。",
-      "risk": "下一份财报验证：中药与生物药收入、扣非；若扣非同比转负或亏损扩大，下修盈利假设。现金验证：若累计经营现金净额低于归母或转负，撤回高现金转化假设；经营现金不等于自由现金流。营收-2%；集采与渠道",
+      "quality": "现价已经高过基准价。到 9.26 元左右才够便宜。",
+      "pricing": "推算：全年收入取 80 亿元。每卖 100 元，扣掉生产成本剩 68 元。再扣费用和税，股东约得 9.2 亿元。按现有股数平分，每股约 0.62 元。",
+      "expectations": "若期末股价与报价相同，按基准 21 倍 PE 反推，每股盈利需达到 0.707 CNY。基准假设为 0.62，均非市场一致预期。",
+      "risk": "降价后要多卖多少盒，才能赚回原来的钱？ 针剂收入可能继续下降。 推销药品仍要花钱。 新药停做，已经花掉的研发费可能收不回来。",
       "assumptions": [
-        "三档市盈率为 14 / 20 / 26 倍，沿用研究假设。",
-        "供应商前瞻 EPS 为 0.95 元，约为原稿基准的 1.29 倍。预测财年未明确，旧测算仅留作对照。"
+        "2027 年每股主业利润（推算）。去掉一次性项目，按约 14.9395 亿股平分。",
+        "报表和报价均用 CNY。",
+        "滴丸多卖仍补不回降价，针剂销量也降。大致回到 2021 年主业赚 6.12 亿元的水平。",
+        "收入仍低于 2025 年，省下部分费用。",
+        "三九帮忙多卖药，针剂收入也止跌。接近 2023 年主业赚 11.81 亿元的好年份。"
       ],
       "missing": [
-        "一手财报与公司公告未在本批次逐家重读（仅供应商 TTM/前瞻 EPS、BVPS 与原研究导出）",
-        "DCF 辅锚不适用或未覆盖：dcf-prefill 未覆盖（cn 832 家中仅 300 家），缺多年收入/经营现金流/资本开支原值，无法构建可复算",
-        "需用最新财报及摊薄股本复核原稿的盈利和倍数。"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "snap-cn",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情，供应商最后报价，非交易所认证收盘）",
-          "url": "src/data/companyMarketSnapshot.json",
+          "id": "filing-1",
+          "title": "天士力 2026 年第三季度报告",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-10-24/1225618771.PDF",
+          "asOf": "2026-10-24"
+        },
+        {
+          "id": "filing-2",
+          "title": "天士力 2026 年半年度报告",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-08-22/1225493679.PDF",
+          "asOf": "2026-08-22"
+        },
+        {
+          "id": "filing-3",
+          "title": "天士力 2025 年年度报告",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-20/1225018338.PDF",
+          "asOf": "2026-03-20"
+        },
+        {
+          "id": "filing-4",
+          "title": "东方财富历年股价和股数",
+          "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_VALUEANALYSIS_DET&columns=TRADE_DATE%2CCLOSE_PRICE%2CTOTAL_SHARES%2CTOTAL_MARKET_CAP&filter=%28SECURITY_CODE%3D%22600535%22%29%28TRADE_DATE+in+%28%272022-12-30%27%2C%272023-12-29%27%2C%272024-12-31%27%2C%272025-12-31%27%2C%272026-12-24%27%29%29&pageSize=5",
           "asOf": "2026-12-24"
         },
         {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（原始 trailingEps/forwardEps/bookValue、前瞻一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
+          "id": "filing-5",
+          "title": "关于2027年度“提质增效重回报”2.0行动方案的公告",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-12-22/1225736318.PDF",
+          "asOf": "2026-12-22"
+        },
+        {
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
           "asOf": "2026-12-24"
-        },
-        {
-          "id": "research-cn",
-          "title": "历史导出，仅供对照。本次取值见方法输入与当期研究情景",
-          "url": "research/comprehensive-valuation-2026-10-22/universe-cn.json",
-          "asOf": "2026-10-22"
-        },
-        {
-          "id": "lynch",
-          "title": "Lynch 分类与增速（原研究；PE 行情字段 2026-10-20 核验，分类未按新报表重认证）",
-          "url": "public/data/lynch.json",
-          "asOf": "2026-10-20"
-        },
-        {
-          "id": "research-report",
-          "title": "原研究及三档假设",
-          "url": "research/cn-itucd-2026-10-07/600535.md",
-          "asOf": "2026-10-07"
-        },
-        {
-          "id": "research-audit",
-          "title": "原始计算底稿（按代码查找）",
-          "url": "research/cn-itucd-2026-10-07/audit.json",
-          "asOf": "2026-10-07"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/lib/valuation-cn-horizon.mjs",
-        "note": "已核原稿期限和三档算术，未重新认证盈利预测及当前价值。"
-      },
-      "legacy": {
-        "rating": "观察",
-        "headline": "观察：医药工业91%，毛利70%，扣非+36%；营收-2%；集采与渠道。扣非 TTM PE 20.5×，赔率 0.13:1。",
-        "discipline": "条件研究门槛 P ≤ 10.22 元，按 (Base+2×Bear)/3 反推；是研究假设，不是已认证买入区，悲观价不保证最大损失。",
-        "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-26 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {
@@ -100077,241 +99457,143 @@
       "market": "cn",
       "code": "600563",
       "name": "法拉电子",
-      "sector": "信息技术",
-      "currency": "CNY",
       "asOf": "2026-12-24",
+      "currency": "CNY",
+      "status": "conditional",
       "price": {
         "value": 112.47,
-        "date": "2026-12-24",
         "currency": "CNY",
-        "source": "snap-cn"
+        "date": "2026-12-24",
+        "source": "quote"
       },
       "priceRef": {
         "key": "cn:600563",
         "closeDate": "2026-12-24"
       },
-      "status": "conditional",
       "value": {
-        "low": 71.47,
-        "base": 142.94,
-        "high": 221.53,
+        "low": 71.41,
+        "base": 116.6,
+        "high": 167.5,
         "kind": "future",
         "date": "2027-12-31",
         "primaryMethod": "PE"
-      },
-      "comparison": {
-        "label": "2027-12-31 未折现情景相对报价的差额比例",
-        "priceValue": 112.47,
-        "priceDate": "2026-12-24",
-        "low": -0.3645,
-        "base": 0.2709,
-        "high": 0.9697
       },
       "methods": [
         {
           "name": "PE",
           "applicable": true,
-          "reason": "按原研究的盈利和市盈率逐档复算，目标日为 2027-12-31，未折现。",
-          "formula": "扣非滚动每股收益 × max(0.15, 1 + 2027 年增长假设) × 市盈率",
+          "reason": "按主业利润算，2022 至 2025 年底依次如下。36.90、20.86、26.13、20.93 倍。中间值约 23.5 倍。判断：基准取 22 倍，接近现在的 21.5 倍。悲观取 19.3 倍，考虑原料涨价和新厂开不满。",
+          "formula": "每股盈利 × PE × 汇率。报表和报价均用 CNY。",
           "inputs": {
-            "coreTTM": 1145320252.19,
-            "capYi": 259.33,
-            "auditPrice": 115.26,
-            "koufeiEps0": 5.0904103754837235,
-            "growthPercent": {
-              "low": -22,
-              "base": 8,
-              "high": 28
-            },
-            "approxSharesYi": 2.249956619816068,
-            "researchHorizon": "2027-12-31",
-            "eps2027": [
-              3.9705200928773046,
-              5.497643205522421,
-              6.515725280619166
+            "fiscalYear": "FY2027",
+            "currency": "CNY",
+            "fx": 1,
+            "perShare": [
+              3.7,
+              5.3,
+              6.7
             ],
-            "researchMultiples": {
-              "low": 18,
-              "base": 26,
-              "high": 34
-            },
-            "researchPricesUnrounded": {
-              "low": 71.46936167179149,
-              "base": 142.93872334358295,
-              "high": 221.53465954105164
-            },
-            "vendorSensitivity": {
-              "quoteSymbol": "600563.SS",
-              "rawEpsForward": 7.36656,
-              "quotedShares": 225000000,
-              "epsTrailingTwelveMonths": 5.74,
-              "epsForward": 7.36656,
-              "researchMultiples": {
-                "low": 18,
-                "base": 26,
-                "high": 34
-              },
-              "researchScenarioEPS": {
-                "low": null,
-                "base": null,
-                "high": null
-              },
-              "yahooTrailingPE": 19.594078,
-              "yahooForwardPE": 15.267642,
-              "priceUsed": 112.47,
-              "researchBase": "扣非 TTM 每股 5.090 元（11.45 亿元 ÷ 2.25 亿股），2027E 盈利假设 +8%（研究假设，非公司指引）→ EPS 5.498 元",
-              "researchMultiple": "26× PE（电子元件 / 材料类假设，未校准历史分位）",
-              "quoteAsOf": "2026-12-24",
-              "forecastPeriod": null,
-              "targetDate": null,
-              "kind": "undated",
-              "values": [
-                132.6,
-                191.53,
-                250.46
-              ],
-              "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）"
-            },
-            "retiredResearchAnchor": true,
-            "horizonChecks": []
+            "multiples": [
+              19.3,
+              22,
+              25
+            ]
           },
-          "values": [
-            71.47,
-            142.94,
-            221.53
-          ],
           "sourceIds": [
-            "research-report",
-            "research-audit",
-            "yahoo-batch"
+            "filing-1",
+            "filing-2",
+            "filing-3",
+            "filing-4",
+            "filing-5",
+            "filing-6"
+          ],
+          "values": [
+            71.41,
+            116.6,
+            167.5
           ]
         },
         {
           "name": "PEG",
-          "applicable": true,
-          "reason": "利润增速 7%（Lynch 研究口径，非独立一致预期）；PEG 与 PE 共享增长假设，不算两份独立证据；目标 PEG 无同口径依据，未计值",
-          "formula": "PE ÷ EPS 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": 7,
-            "yahooForwardPE": 15.267642,
-            "currentForwardPEComputed": 15.27
-          },
-          "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
-        },
-        {
-          "name": "PB",
           "applicable": false,
-          "reason": "研发与人力资本主导（软件/芯片设计；硬件与晶圆制造的技术迭代快），账面值约束弱；不以PB定价",
-          "formula": "普通股 BVPS × 合理 PB（银行/保险用稳态PB=(ROE−g)/(CoE−g)，须有同口径依据）",
-          "inputs": {
-            "bookValuePerShare": 28.627,
-            "yahooPriceToBook": null,
-            "researchMultiples": null,
-            "researchBvpSubstitute": null,
-            "currency": "CNY"
-          },
-          "values": null,
-          "sourceIds": [
-            "yahoo-batch",
-            "research-cn"
-          ]
-        },
-        {
-          "name": "DCF",
-          "applicable": false,
-          "reason": "dcf-prefill 未覆盖（cn 832 家中仅 300 家），缺多年收入/经营现金流/资本开支原值，无法构建可复算 DCF",
-          "formula": "FCFF/WACC 或 FCFE/股权成本：显式期增长+利润率+再投资+税+终值（终值增长配再投资）+净债务/少数权益桥",
-          "inputs": {
-            "covered": false,
-            "ocfCapexYears": 0,
-            "simpleFcfPositiveYears": 0,
-            "beta": null,
-            "fcfYieldMedianPct": null
-          },
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
+          "inputs": {},
           "values": null,
           "sourceIds": []
         },
         {
-          "name": "SOTP",
+          "name": "PB",
           "applicable": false,
-          "reason": "未见需分部加总的控股折价/多元资产证据；SOTP 无额外依据，不硬凑 NAV",
-          "formula": "各分部适用价值（PE/PB/NAV/中周期）→ 一次股权桥：扣总部成本与亏损业务投入，不重复扣债/加现金",
-          "inputs": {
-            "segmentsFromResearch": [
-              "电容器"
-            ],
-            "bridgeClosed": false
-          },
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "research-cn"
-          ]
+          "sourceIds": []
         }
       ],
-      "quality": "原研究口径（未重核）：高：扣非为正、经营现金覆盖归母，且口径无翻转；估值输入仍为研究假设；电容器96.4%（薄膜电容），新能源与光伏需求；待验证的护城河：电容器96.4%（薄膜电容），新能源与光伏需求；需份额、客户认证、成本或定价权证据，行业地位标签本身不构成证明。ROIC 9.5% 可作旁证。",
-      "pricing": "按原研究的盈利和市盈率逐档复算，目标日为 2027-12-31，未折现。三档分别为 71.47 / 142.94 / 221.53 元。原稿写于 2026-10-07，仅作条件情景参考。",
-      "expectations": "原稿按市值和当时股价估算股本，扣非滚动每股收益为 5.090 元，三档增长假设为 -22% / 8% / 28%。参考股本为 2.2500 亿股，基准每股收益约 5.498 元。",
-      "risk": "下一份财报验证：电容器毛利、扣非；若扣非同比转负或亏损扩大，下修盈利假设。现金验证：若累计经营现金净额低于归母或转负，撤回高现金转化假设；经营现金不等于自由现金流。营收+11%、扣非+3%：增速放缓",
+      "quality": "从现价往上到基准价约有 4%。跌到 86.5 元左右再看。",
+      "pricing": "推算：假设全年收入约 60 亿元。每百元收入留下约 20 元主业利润。约赚 12 亿元，每股约 5.3 元。",
+      "expectations": "若期末股价与报价相同，按基准 22 倍 PE 反推，每股盈利需达到 5.112 CNY。基准假设为 5.3，均非市场一致预期。",
+      "risk": "薄膜或金属涨价会抬高生产成本。 判断：车厂压价可能让零件厂少赚。 新厂若开不满，每只电容分摊的开支会更多。 第三季报没有给出全年利润预测。",
       "assumptions": [
-        "三档市盈率为 18 / 26 / 34 倍，沿用研究假设。",
-        "供应商前瞻 EPS 为 7.36656 元，约为原稿基准的 1.34 倍。预测财年未明确，旧测算仅留作对照。"
+        "2027 年每股主业利润（推算）。去掉一次性收支，按现在的 2.25 亿股算。",
+        "报表和报价均用 CNY。",
+        "客户压价，新厂又开不满。主业利润介于 2021 和 2022 年之间。",
+        "电容继续多卖，原料涨价抵消一部分好处。",
+        "工厂开得更满，客户也肯分担材料涨价。"
       ],
       "missing": [
-        "一手财报与公司公告未在本批次逐家重读（仅供应商 TTM/前瞻 EPS、BVPS 与原研究导出）",
-        "DCF 辅锚不适用或未覆盖：dcf-prefill 未覆盖（cn 832 家中仅 300 家），缺多年收入/经营现金流/资本开支原值，无法构建可复算",
-        "需用最新财报及摊薄股本复核原稿的盈利和倍数。"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "snap-cn",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情，供应商最后报价，非交易所认证收盘）",
-          "url": "src/data/companyMarketSnapshot.json",
+          "id": "filing-1",
+          "title": "法拉电子 2026-10-31 三季报",
+          "url": "https://pdf.dfcfw.com/pdf/H2_AN202610301831232272_1.pdf",
+          "asOf": "2026-10-31"
+        },
+        {
+          "id": "filing-2",
+          "title": "法拉电子 2026-08-22 半年报",
+          "url": "https://pdf.dfcfw.com/pdf/H2_AN202608211828261886_1.pdf",
+          "asOf": "2026-08-22"
+        },
+        {
+          "id": "filing-3",
+          "title": "法拉电子 2026-03-28 披露的 2025 年年报",
+          "url": "https://pdf.dfcfw.com/pdf/H2_AN202603271820800700_1.pdf",
+          "asOf": "2026-03-28"
+        },
+        {
+          "id": "filing-4",
+          "title": "法拉电子 2026-08-24开源证券16.52亿",
+          "url": "https://pdf.dfcfw.com/pdf/H3_AP202608241828362631_1.pdf",
+          "asOf": "2026-08-24"
+        },
+        {
+          "id": "filing-5",
+          "title": "法拉电子 2026-04-10中邮证券15.70亿",
+          "url": "https://pdf.dfcfw.com/pdf/H3_AP202604101821121090_1.pdf",
+          "asOf": "2026-04-10"
+        },
+        {
+          "id": "filing-6",
+          "title": "法拉电子 年报预约披露记录",
+          "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_PUBLIC_BS_APPOIN&columns=ALL&filter=(SECURITY_CODE=%22600563%22)&sortColumns=REPORT_DATE&sortTypes=-1&pageSize=1",
           "asOf": "2026-12-24"
         },
         {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（原始 trailingEps/forwardEps/bookValue、前瞻一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
           "asOf": "2026-12-24"
-        },
-        {
-          "id": "research-cn",
-          "title": "历史导出，仅供对照。本次取值见方法输入与当期研究情景",
-          "url": "research/comprehensive-valuation-2026-10-22/universe-cn.json",
-          "asOf": "2026-10-22"
-        },
-        {
-          "id": "lynch",
-          "title": "Lynch 分类与增速（原研究；PE 行情字段 2026-10-20 核验，分类未按新报表重认证）",
-          "url": "public/data/lynch.json",
-          "asOf": "2026-10-20"
-        },
-        {
-          "id": "research-report",
-          "title": "原研究及三档假设",
-          "url": "research/cn-itucd-2026-10-07/600563.md",
-          "asOf": "2026-10-07"
-        },
-        {
-          "id": "research-audit",
-          "title": "原始计算底稿（按代码查找）",
-          "url": "research/cn-itucd-2026-10-07/audit.json",
-          "asOf": "2026-10-07"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/lib/valuation-cn-horizon.mjs",
-        "note": "已核原稿期限和三档算术，未重新认证盈利预测及当前价值。"
-      },
-      "legacy": {
-        "rating": "观察",
-        "headline": "观察：电容器96.4%（薄膜电容），新能源与光伏需求；营收+11%、扣非+3%：增速放缓。扣非 TTM PE 22.6×，赔率 0.63:1。",
-        "discipline": "条件研究门槛 P ≤ 95.29 元，按 (Base+2×Bear)/3 反推；是研究假设，不是已认证买入区，悲观价不保证最大损失。",
-        "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-26 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {
@@ -107627,165 +106909,136 @@
       "market": "cn",
       "code": "600820",
       "name": "隧道股份",
-      "sector": "工业",
-      "currency": "CNY",
       "asOf": "2026-12-24",
+      "currency": "CNY",
+      "status": "conditional",
       "price": {
         "value": 5.26,
-        "date": "2026-12-24",
         "currency": "CNY",
-        "source": "snap-cn"
+        "date": "2026-12-24",
+        "source": "quote"
       },
       "priceRef": {
         "key": "cn:600820",
         "closeDate": "2026-12-24"
       },
-      "status": "insufficient",
-      "value": null,
-      "comparison": null,
+      "value": {
+        "low": 2.77,
+        "base": 4.2,
+        "high": 6.53,
+        "kind": "future",
+        "date": "2027-12-31",
+        "primaryMethod": "PE"
+      },
       "methods": [
         {
           "name": "PE",
           "applicable": true,
-          "reason": "研究情景倍数缺失或非单调（正常化利润/现金或NAV/EV桥接未闭合，旧盈利模型已撤回），PE 主锚未计值",
-          "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
+          "reason": "2022 至 2025 年底分别为 6.74、6.68、8.67、10.17 倍。中间约 7.7 倍，没扣永续债分利。判断：回款难，基准用稍低的 7.5 倍。悲观取 6.6 倍，接近 2023 年底。",
+          "formula": "每股盈利 × PE × 汇率。报表和报价均用 CNY。",
           "inputs": {
-            "quoteSymbol": "600820.SS",
-            "rawEpsForward": 1.06,
-            "quotedShares": 3144096094,
-            "epsTrailingTwelveMonths": 0.61,
-            "epsForward": 1.06,
-            "researchMultiples": null,
-            "researchScenarioEPS": {
-              "low": null,
-              "base": null,
-              "high": null
-            },
-            "yahooTrailingPE": 8.622951,
-            "yahooForwardPE": 4.9622645,
-            "priceUsed": 5.26
+            "fiscalYear": "FY2027",
+            "currency": "CNY",
+            "fx": 1,
+            "perShare": [
+              0.42,
+              0.56,
+              0.75
+            ],
+            "multiples": [
+              6.6,
+              7.5,
+              8.7
+            ]
           },
-          "values": null,
           "sourceIds": [
-            "yahoo-batch",
-            "research-cn"
+            "filing-1",
+            "filing-2",
+            "filing-3",
+            "filing-4",
+            "filing-5"
+          ],
+          "values": [
+            2.77,
+            4.2,
+            6.53
           ]
         },
         {
           "name": "PEG",
           "applicable": false,
-          "reason": "利润增速 -16%（Lynch 研究口径）为零或负，PEG 不适用",
-          "formula": "PE ÷ EPS 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": -16,
-            "yahooForwardPE": 4.9622645,
-            "currentForwardPEComputed": 4.96
-          },
-          "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
-        },
-        {
-          "name": "PB",
-          "applicable": true,
-          "reason": "资产与产能型（机械/电池与电力设备/建筑等制造与工程）；目标PB缺可持续ROE依据，未计值",
-          "formula": "普通股 BVPS × 合理 PB（银行/保险用稳态PB=(ROE−g)/(CoE−g)，须有同口径依据）",
-          "inputs": {
-            "bookValuePerShare": 10.026,
-            "yahooPriceToBook": null,
-            "researchMultiples": null,
-            "researchBvpSubstitute": null,
-            "currency": "CNY"
-          },
-          "values": null,
-          "sourceIds": [
-            "yahoo-batch",
-            "research-cn"
-          ]
-        },
-        {
-          "name": "DCF",
-          "applicable": false,
-          "reason": "dcf-prefill 未覆盖（cn 832 家中仅 300 家），缺多年收入/经营现金流/资本开支原值，无法构建可复算 DCF",
-          "formula": "FCFF/WACC 或 FCFE/股权成本：显式期增长+利润率+再投资+税+终值（终值增长配再投资）+净债务/少数权益桥",
-          "inputs": {
-            "covered": false,
-            "ocfCapexYears": 0,
-            "simpleFcfPositiveYears": 0,
-            "beta": null,
-            "fcfYieldMedianPct": null
-          },
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
+          "inputs": {},
           "values": null,
           "sourceIds": []
         },
         {
-          "name": "SOTP",
-          "applicable": true,
-          "reason": "存在控股层/多元业务/资产重估情形，SOTP/NAV 行业锚原则上适用；但分部价值、少数股东权益、母公司现金与控股折价桥接未闭合（原研究注明），无依据不计值",
-          "formula": "各分部适用价值（PE/PB/NAV/中周期）→ 一次股权桥：扣总部成本与亏损业务投入，不重复扣债/加现金",
-          "inputs": {
-            "segmentsFromResearch": [
-              "工程建设（研究分组，非会计分部）"
-            ],
-            "bridgeClosed": false
-          },
+          "name": "PB",
+          "applicable": false,
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "research-cn"
-          ]
+          "sourceIds": []
         }
       ],
-      "quality": "原研究口径（未重核）：中（经营事实）；估值确定性低，未认证；潜在优势（判断，待经营数据验证）：隧道及城市基础设施建设；潜在优势（判断，待经营数据验证）：隧道及城市基础设施建设",
-      "pricing": "现价 5.26（2026-12-24）；PE 不作数值锚：研究情景倍数缺失或非单调（正常化利润/现金或NAV/EV桥接未闭合，旧盈利模型已撤回），PE 主锚未计值；PEG：利润增速 -16%（Lynch 研究口径）为零或负，PEG 不适用；PB：资产与产能型（机械/电池与电力设备/建筑等制造与工程）；目标PB缺可持续ROE依据，未计值",
-      "expectations": "前瞻 EPS 一致预期 1.06 元（供应商口径）；验证节点：下一份季度/中期/年度报告（确切日期待公告）：合同资产、工程回款、特许经营投资。；持续期：研究期限至2027-12-31；验证后续持续性，不将本期同比线性外推。",
-      "risk": "工程垫资和项目回款风险；未来两份季度财报：若扣非同比转负/亏损扩大且回款未改善，撤回盈利改善论点；重点验证合同资产、工程回款、特许经营投资，不以单季OCF波动直接判业务失效。；工程垫资和项目回款风险",
+      "quality": "现价已经高过基准价。基准低约 20%，往下约 47%。便宜价约 3.25 元。",
+      "pricing": "判断：基准收入约 535 亿元，低于去年全年。施工每做 100 元，扣直接成本约剩 7.2 元。按约 31.44 亿股推算，普通股约赚 17.6 亿元。",
+      "expectations": "若期末股价与报价相同，按基准 7.5 倍 PE 反推，每股盈利需达到 0.701 CNY。基准假设为 0.56，均非市场一致预期。",
+      "risk": "最大风险是工程款拖欠，公司还得继续付利息。 新中标的金额减少，往后可做的工程也可能减少。 永续债从上年底的 90 亿元增至 9 月底的 135 亿元。 前三季经营收到的净现金只有 1.29 亿元。",
       "assumptions": [
-        "原研究三情景为经营情景（倍数[MISSING]或PE不适用），旧盈利模型已撤回／暂停，未认证为数值估值",
-        "价格 5.26 元（2026-12-24，腾讯延迟行情供应商最后报价，非交易所认证收盘）"
+        "2027 年每股主业利润，先扣永续债分利（元，推算）",
+        "报表和报价均用 CNY。",
+        "判断：新单少，施工又要垫钱。收不回来的工程款吃掉利润。",
+        "判断：施工赚得比前些年薄。先扣永续债分利，每股还能赚 0.56 元。",
+        "判断：市外工程开工并顺利收款。施工每做 100 元，扣直接成本约剩 9 元。"
       ],
       "missing": [
-        "PE 主锚未计值：研究倍数缺失/非单调（正常化利润、现金或NAV/EV桥接未闭合，旧模型已撤回）",
-        "一手财报与公司公告未在本批次逐家重读（仅供应商 TTM/前瞻 EPS、BVPS 与原研究导出）",
-        "DCF 辅锚不适用或未覆盖：dcf-prefill 未覆盖（cn 832 家中仅 300 家），缺多年收入/经营现金流/资本开支原值，无法构建可复算",
-        "SOTP/NAV 行业锚未计值：分部价值、少数股东、母公司现金与控股折价桥接未闭合，输入待核"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "snap-cn",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情，供应商最后报价，非交易所认证收盘）",
-          "url": "src/data/companyMarketSnapshot.json",
+          "id": "filing-1",
+          "title": "隧道股份 2026年第三季度报告",
+          "url": "https://pdf.dfcfw.com/pdf/H2_AN202610301831248514_1.pdf",
+          "asOf": "2026-10-31"
+        },
+        {
+          "id": "filing-2",
+          "title": "隧道股份 2026年半年度报告",
+          "url": "https://pdf.dfcfw.com/pdf/H2_AN202608271828542655_1.pdf",
+          "asOf": "2026-08-28"
+        },
+        {
+          "id": "filing-3",
+          "title": "隧道股份 2025年年度报告",
+          "url": "https://pdf.dfcfw.com/pdf/H2_AN202604221821444114_1.pdf",
+          "asOf": "2026-04-23"
+        },
+        {
+          "id": "filing-4",
+          "title": "隧道股份新增借款公告",
+          "url": "https://pdf.dfcfw.com/pdf/H2_AN202611131831690860_1.pdf",
+          "asOf": "2026-11-14"
+        },
+        {
+          "id": "filing-5",
+          "title": "隧道股份前三季经营情况",
+          "url": "https://pdf.dfcfw.com/pdf/H2_AN202610231830845013_1.pdf",
+          "asOf": "2026-10-24"
+        },
+        {
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
           "asOf": "2026-12-24"
-        },
-        {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（原始 trailingEps/forwardEps/bookValue、前瞻一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
-        },
-        {
-          "id": "research-cn",
-          "title": "原研究公司导出（情景倍数、评级与四维证据，未重估；cn 口径；公开归档底稿）",
-          "url": "research/comprehensive-valuation-2026-10-22/universe-cn.json",
-          "asOf": "2026-10-07"
-        },
-        {
-          "id": "lynch",
-          "title": "Lynch 分类与增速（原研究；PE 行情字段 2026-10-20 核验，分类未按新报表重认证）",
-          "url": "public/data/lynch.json",
-          "asOf": "2026-10-20"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/build-company-valuations-cn.py（Orca 批量脚本）",
-        "note": "程序化条件初稿：研究倍数未重估，财务分母取供应商原始 EPS/BVPS；未逐家重读财报，不得标已复核；"
-      },
-      "legacy": {
-        "rating": "观察",
-        "headline": "观察：隧道及城市基础设施建设；工程垫资和项目回款风险。关键估值输入未闭合，旧价格区间已撤回。",
-        "discipline": "[MISSING]：双方法、信用/现金及股本未闭合，不保留旧机械买入区。",
-        "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-26 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {
@@ -109099,176 +108352,157 @@
       "market": "cn",
       "code": "600875",
       "name": "东方电气",
-      "sector": "工业",
-      "currency": "CNY",
       "asOf": "2026-12-24",
+      "currency": "CNY",
+      "status": "conditional",
       "price": {
         "value": 20.08,
-        "date": "2026-12-24",
         "currency": "CNY",
-        "source": "snap-cn"
+        "date": "2026-12-24",
+        "source": "quote"
       },
       "priceRef": {
         "key": "cn:600875",
         "closeDate": "2026-12-24"
       },
-      "status": "insufficient",
-      "value": null,
-      "comparison": null,
+      "value": {
+        "low": 9.57,
+        "base": 19.11,
+        "high": 33.35,
+        "kind": "future",
+        "date": "2027-12-31",
+        "primaryMethod": "PE"
+      },
       "methods": [
         {
           "name": "PE",
           "applicable": true,
-          "reason": "研究情景倍数缺失或非单调（正常化利润/现金或NAV/EV桥接未闭合，旧盈利模型已撤回），PE 主锚未计值",
-          "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
+          "reason": "按主业利润算，2022 至 2025 年底依次如下。27.49、17.70、25.01、26.31 倍。中间值约 25.7 倍。判断：订单多，基准取 19.5 倍。若煤电晚交货，悲观只取 16.5 倍。",
+          "formula": "每股盈利 × PE × 汇率。报表和报价均用 CNY。",
           "inputs": {
-            "quoteSymbol": "600875.SS",
-            "rawEpsForward": 1.57667,
-            "quotedShares": 3050360326,
-            "epsTrailingTwelveMonths": 1.35,
-            "epsForward": 1.57667,
-            "researchMultiples": null,
-            "researchScenarioEPS": {
-              "low": null,
-              "base": null,
-              "high": null
-            },
-            "yahooTrailingPE": 14.874074,
-            "yahooForwardPE": 12.735702,
-            "priceUsed": 20.08,
-            "dcfPrefillAnnualEPS": 1.11,
-            "dcfPrefillFY": "2025-12-31",
-            "dcfPrefillFcfYieldMedianPct": 1.12
+            "fiscalYear": "FY2027",
+            "currency": "CNY",
+            "fx": 1,
+            "perShare": [
+              0.58,
+              0.98,
+              1.45
+            ],
+            "multiples": [
+              16.5,
+              19.5,
+              23
+            ]
           },
-          "values": null,
           "sourceIds": [
-            "yahoo-batch",
-            "research-cn"
+            "filing-1",
+            "filing-2",
+            "filing-3",
+            "filing-4",
+            "filing-5",
+            "filing-6",
+            "filing-7",
+            "filing-8"
+          ],
+          "values": [
+            9.57,
+            19.11,
+            33.35
           ]
         },
         {
           "name": "PEG",
           "applicable": false,
-          "reason": "增速 44% 过高，可能来自低基数/一次性/周期顶部，不机械应用 PEG",
-          "formula": "PE ÷ EPS 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": 44,
-            "yahooForwardPE": 12.735702,
-            "currentForwardPEComputed": 12.74
-          },
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
+          "sourceIds": []
         },
         {
           "name": "PB",
-          "applicable": true,
-          "reason": "资产与产能型（机械/电池与电力设备/建筑等制造与工程）；目标PB缺可持续ROE依据，未计值",
-          "formula": "普通股 BVPS × 合理 PB（银行/保险用稳态PB=(ROE−g)/(CoE−g)，须有同口径依据）",
-          "inputs": {
-            "bookValuePerShare": 13.606,
-            "yahooPriceToBook": null,
-            "researchMultiples": null,
-            "researchBvpSubstitute": null,
-            "currency": "CNY"
-          },
+          "applicable": false,
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "yahoo-batch",
-            "research-cn"
-          ]
-        },
-        {
-          "name": "DCF",
-          "applicable": true,
-          "reason": "dcf-prefill 有 5 年 OCF/资本开支原值，β 1.413（其中 3 年简式FCF为正），数据可支撑 FCFF/FCFE 构建；但本轮无逐家依据的显性期增长、再投资率、利润率路径与 WACC/Ke 假设（不硬设统一折现率与永续增长），故只评估适用性、不计值",
-          "formula": "FCFF/WACC 或 FCFE/股权成本：显式期增长+利润率+再投资+税+终值（终值增长配再投资）+净债务/少数权益桥",
-          "inputs": {
-            "covered": true,
-            "ocfCapexYears": 5,
-            "simpleFcfPositiveYears": 3,
-            "beta": 1.413,
-            "fcfYieldMedianPct": 1.12
-          },
-          "values": null,
-          "sourceIds": [
-            "dcf-prefill"
-          ]
-        },
-        {
-          "name": "SOTP",
-          "applicable": true,
-          "reason": "存在控股层/多元业务/资产重估情形，SOTP/NAV 行业锚原则上适用；但分部价值、少数股东权益、母公司现金与控股折价桥接未闭合（原研究注明），无依据不计值",
-          "formula": "各分部适用价值（PE/PB/NAV/中周期）→ 一次股权桥：扣总部成本与亏损业务投入，不重复扣债/加现金",
-          "inputs": {
-            "segmentsFromResearch": [
-              "发电装备（研究分组，非会计分部）"
-            ],
-            "bridgeClosed": false
-          },
-          "values": null,
-          "sourceIds": [
-            "research-cn"
-          ]
+          "sourceIds": []
         }
       ],
-      "quality": "原研究口径（未重核）：中（经营事实）；估值确定性低，未认证；潜在优势（判断，待经营数据验证）：发电设备与能源工程服务；潜在优势（判断，待经营数据验证）：发电设备与能源工程服务",
-      "pricing": "现价 20.08（2026-12-24）；PE 不作数值锚：研究情景倍数缺失或非单调（正常化利润/现金或NAV/EV桥接未闭合，旧盈利模型已撤回），PE 主锚未计值；PEG：增速 44% 过高，可能来自低基数/一次性/周期顶部，不机械应用 PEG；PB：资产与产能型（机械/电池与电力设备/建筑等制造与工程）；目标PB缺可持续ROE依据，未计值",
-      "expectations": "前瞻 EPS 一致预期 1.58 元（供应商口径）；验证节点：下一份季度/中期/年度报告（确切日期待公告）：设备订单、产品毛利、预收和现金。；持续期：研究期限至2027-12-31；验证后续持续性，不将本期同比线性外推。",
-      "risk": "长周期项目价及工程回款；未来两份季度财报：若扣非同比转负/亏损扩大且回款未改善，撤回盈利改善论点；重点验证设备订单、产品毛利、预收和现金，不以单季OCF波动直接判业务失效。；长周期项目价及工程回款",
+      "quality": "现价已经高过基准价，基准低约 5%。跌到 12.8 元左右再看。",
+      "pricing": "推算：假设全年收入约 800 亿元。每百元留下约 4.2 元主业利润。约赚 33.9 亿元，每股约 0.98 元。",
+      "expectations": "若期末股价与报价相同，按基准 19.5 倍 PE 反推，每股盈利需达到 1.030 CNY。基准假设为 0.98，均非市场一致预期。",
+      "risk": "9 月末已收款待交货的金额约 467 亿元。 煤电设备若晚交货，利润也会晚些入账。 判断：如果风电设备每卖 100 元，扣掉生产成本仍只剩几元，全公司也会少赚。 公司参股了雅下的技术中心。公开资料里还没有找到这项工程的设备订单金额。",
       "assumptions": [
-        "原研究三情景为经营情景（倍数[MISSING]或PE不适用），旧盈利模型已撤回／暂停，未认证为数值估值",
-        "价格 20.08 元（2026-12-24，腾讯延迟行情供应商最后报价，非交易所认证收盘）"
+        "2027 年每股主业利润（推算）。去掉一次性收支，按现在的 34.58360 亿股算。",
+        "报表和报价均用 CNY。",
+        "煤电晚交货，风电赚得少的订单多。利润接近 2024 年的 19.8 亿元。",
+        "煤电按期交货，风电每百元收入留下的钱仍少。",
+        "高价煤电订单交货，水电交货也加快。风电每百元收入留下的钱止跌。"
       ],
       "missing": [
-        "PE 主锚未计值：研究倍数缺失/非单调（正常化利润、现金或NAV/EV桥接未闭合，旧模型已撤回）",
-        "一手财报与公司公告未在本批次逐家重读（仅供应商 TTM/前瞻 EPS、BVPS 与原研究导出）",
-        "DCF 辅锚未计值：缺逐家依据的显性期增长/再投资率/WACC-Ke 假设（不硬设统一折现率与永续增长）",
-        "SOTP/NAV 行业锚未计值：分部价值、少数股东、母公司现金与控股折价桥接未闭合，输入待核"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "snap-cn",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情，供应商最后报价，非交易所认证收盘）",
-          "url": "src/data/companyMarketSnapshot.json",
+          "id": "filing-1",
+          "title": "东方电气 2026-10-30 三季报",
+          "url": "https://pdf.dfcfw.com/pdf/H2_AN202610291831167539_1.pdf",
+          "asOf": "2026-10-30"
+        },
+        {
+          "id": "filing-2",
+          "title": "东方电气 2026-08-26 半年报",
+          "url": "https://pdf.dfcfw.com/pdf/H2_AN202608251828422131_1.pdf",
+          "asOf": "2026-08-26"
+        },
+        {
+          "id": "filing-3",
+          "title": "东方电气 2026-04-01 披露的 2025 年年报",
+          "url": "https://pdf.dfcfw.com/pdf/H2_AN202603311820923172_1.pdf",
+          "asOf": "2026-04-01"
+        },
+        {
+          "id": "filing-4",
+          "title": "东方电气 2026-11-19国信证券53.69亿",
+          "url": "https://pdf.dfcfw.com/pdf/H3_AP202611191831845912_1.pdf",
+          "asOf": "2026-11-19"
+        },
+        {
+          "id": "filing-5",
+          "title": "东方电气 2026-11-11华鑫证券61.61亿",
+          "url": "https://pdf.dfcfw.com/pdf/H3_AP202611111831607234_1.pdf",
+          "asOf": "2026-11-11"
+        },
+        {
+          "id": "filing-6",
+          "title": "东方电气 2026-11-03东吴证券56.02亿",
+          "url": "https://pdf.dfcfw.com/pdf/H3_AP202611031831361990_1.pdf",
+          "asOf": "2026-11-03"
+        },
+        {
+          "id": "filing-7",
+          "title": "腾讯01072未复权日线，12月24日收盘栏",
+          "url": "https://web.ifzq.gtimg.cn/appstock/app/kline/kline?param=hk01072,day,2026-12-23,2026-12-24,5",
           "asOf": "2026-12-24"
         },
         {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（原始 trailingEps/forwardEps/bookValue、前瞻一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
+          "id": "filing-8",
+          "title": "东方电气 年报预约披露记录",
+          "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_PUBLIC_BS_APPOIN&columns=ALL&filter=(SECURITY_CODE=%22600875%22)&sortColumns=REPORT_DATE&sortTypes=-1&pageSize=1",
           "asOf": "2026-12-24"
         },
         {
-          "id": "research-cn",
-          "title": "原研究公司导出（情景倍数、评级与四维证据，未重估；cn 口径；公开归档底稿）",
-          "url": "research/comprehensive-valuation-2026-10-22/universe-cn.json",
-          "asOf": "2026-10-07"
-        },
-        {
-          "id": "lynch",
-          "title": "Lynch 分类与增速（原研究；PE 行情字段 2026-10-20 核验，分类未按新报表重认证）",
-          "url": "public/data/lynch.json",
-          "asOf": "2026-10-20"
-        },
-        {
-          "id": "dcf-prefill",
-          "title": "DCF 预填库（东财多年财报原值：收入/经营现金流/资本开支，交叉核对口径）",
-          "url": "public/data/dcf-prefill.json",
-          "asOf": "2026-12-25"
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "asOf": "2026-12-24"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/build-company-valuations-cn.py（Orca 批量脚本）",
-        "note": "程序化条件初稿：研究倍数未重估，财务分母取供应商原始 EPS/BVPS；未逐家重读财报，不得标已复核；"
-      },
-      "legacy": {
-        "rating": "观察",
-        "headline": "观察：发电设备与能源工程服务；长周期项目价及工程回款。关键估值输入未闭合，旧价格区间已撤回。",
-        "discipline": "[MISSING]：双方法、信用/现金及股本未闭合，不保留旧机械买入区。",
-        "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-26 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {
@@ -113687,244 +112921,136 @@
       "market": "cn",
       "code": "600998",
       "name": "九州通",
-      "sector": "医药卫生",
-      "currency": "CNY",
       "asOf": "2026-12-24",
+      "currency": "CNY",
+      "status": "conditional",
       "price": {
         "value": 5.07,
-        "date": "2026-12-24",
         "currency": "CNY",
-        "source": "snap-cn"
+        "date": "2026-12-24",
+        "source": "quote"
       },
       "priceRef": {
         "key": "cn:600998",
         "closeDate": "2026-12-24"
       },
-      "status": "conditional",
       "value": {
-        "low": 2.37,
-        "base": 4.03,
-        "high": 6.12,
+        "low": 3.25,
+        "base": 4.83,
+        "high": 6.07,
         "kind": "future",
         "date": "2027-12-31",
         "primaryMethod": "PE"
-      },
-      "comparison": {
-        "label": "2027-12-31 未折现情景相对报价的差额比例",
-        "priceValue": 5.07,
-        "priceDate": "2026-12-24",
-        "low": -0.5325,
-        "base": -0.2051,
-        "high": 0.2071
       },
       "methods": [
         {
           "name": "PE",
           "applicable": true,
-          "reason": "按原研究的盈利和市盈率逐档复算，目标日为 2027-12-31，未折现。",
-          "formula": "扣非滚动每股收益 × max(0.15, 1 + 2027 年增长假设) × 市盈率",
+          "reason": "2022 至 2025 年底依次为 14.09、13.98、14.23、14.77 倍。中间值约 14.2 倍。医院回款慢，基准取稍低的 13.8 倍。若坏账增加，悲观取 12.5 倍。",
+          "formula": "每股盈利 × PE × 汇率。报表和报价均用 CNY。",
           "inputs": {
-            "coreTTM": 1778460237.3200002,
-            "capYi": 254.64,
-            "auditPrice": 5.05,
-            "koufeiEps0": 0.3527028038982878,
-            "growthPercent": {
-              "low": -16,
-              "base": 4,
-              "high": 24
-            },
-            "approxSharesYi": 50.423762376237626,
-            "researchHorizon": "2027-12-31",
-            "eps2027": [
-              0.29627035527456175,
-              0.36681091605421934,
-              0.4373514768338769
+            "fiscalYear": "FY2027",
+            "currency": "CNY",
+            "fx": 1,
+            "perShare": [
+              0.26,
+              0.35,
+              0.41
             ],
-            "researchMultiples": {
-              "low": 8,
-              "base": 11,
-              "high": 14
-            },
-            "researchPricesUnrounded": {
-              "low": 2.370162842196494,
-              "base": 4.034920076596412,
-              "high": 6.122920675674276
-            },
-            "vendorSensitivity": {
-              "quoteSymbol": "600998.SS",
-              "rawEpsForward": 0.43448,
-              "quotedShares": 5042470234,
-              "epsTrailingTwelveMonths": 0.38,
-              "epsForward": 0.43448,
-              "researchMultiples": {
-                "low": 8,
-                "base": 11,
-                "high": 14
-              },
-              "researchScenarioEPS": {
-                "low": null,
-                "base": null,
-                "high": null
-              },
-              "yahooTrailingPE": 13.342106,
-              "yahooForwardPE": 11.669122,
-              "priceUsed": 5.07,
-              "researchBase": "扣非 TTM 每股 0.353 元（17.78 亿元 ÷ 50.42 亿股），2027E 盈利假设 +4%（研究假设，非公司指引）→ EPS 0.367 元",
-              "researchMultiple": "11× PE（医药流通类假设，未校准历史分位）",
-              "quoteAsOf": "2026-12-24",
-              "forecastPeriod": null,
-              "targetDate": null,
-              "kind": "undated",
-              "values": [
-                3.48,
-                4.78,
-                6.08
-              ],
-              "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）"
-            },
-            "retiredResearchAnchor": true,
-            "horizonChecks": []
+            "multiples": [
+              12.5,
+              13.8,
+              14.8
+            ]
           },
-          "values": [
-            2.37,
-            4.03,
-            6.12
-          ],
           "sourceIds": [
-            "research-report",
-            "research-audit",
-            "yahoo-batch"
+            "filing-1",
+            "filing-2",
+            "filing-3",
+            "filing-4",
+            "filing-5"
+          ],
+          "values": [
+            3.25,
+            4.83,
+            6.07
           ]
         },
         {
           "name": "PEG",
           "applicable": false,
-          "reason": "利润增速 -30%（Lynch 研究口径）为零或负，PEG 不适用",
-          "formula": "PE ÷ EPS 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": -30,
-            "yahooForwardPE": 11.669122,
-            "currentForwardPEComputed": 11.67
-          },
-          "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
-        },
-        {
-          "name": "PB",
-          "applicable": false,
-          "reason": "研发管线与品牌主导，账面值约束弱；不以PB定价",
-          "formula": "普通股 BVPS × 合理 PB（银行/保险用稳态PB=(ROE−g)/(CoE−g)，须有同口径依据）",
-          "inputs": {
-            "bookValuePerShare": 5.665,
-            "yahooPriceToBook": null,
-            "researchMultiples": null,
-            "researchBvpSubstitute": null,
-            "currency": "CNY"
-          },
-          "values": null,
-          "sourceIds": [
-            "yahoo-batch",
-            "research-cn"
-          ]
-        },
-        {
-          "name": "DCF",
-          "applicable": false,
-          "reason": "dcf-prefill 未覆盖（cn 832 家中仅 300 家），缺多年收入/经营现金流/资本开支原值，无法构建可复算 DCF",
-          "formula": "FCFF/WACC 或 FCFE/股权成本：显式期增长+利润率+再投资+税+终值（终值增长配再投资）+净债务/少数权益桥",
-          "inputs": {
-            "covered": false,
-            "ocfCapexYears": 0,
-            "simpleFcfPositiveYears": 0,
-            "beta": null,
-            "fcfYieldMedianPct": null
-          },
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
+          "inputs": {},
           "values": null,
           "sourceIds": []
         },
         {
-          "name": "SOTP",
+          "name": "PB",
           "applicable": false,
-          "reason": "未见需分部加总的控股折价/多元资产证据；SOTP 无额外依据，不硬凑 NAV",
-          "formula": "各分部适用价值（PE/PB/NAV/中周期）→ 一次股权桥：扣总部成本与亏损业务投入，不重复扣债/加现金",
-          "inputs": {
-            "segmentsFromResearch": [
-              "分销分部",
-              "工业分部",
-              "零售分部",
-              "医疗健康分部"
-            ],
-            "bridgeClosed": false
-          },
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "research-cn"
-          ]
+          "sourceIds": []
         }
       ],
-      "quality": "原研究口径（未重核）：低：扣非亏损、现金为负或口径波动大，盈利可见度未闭合；分销分部95.3%，营收873亿元，毛利8%；待验证的护城河：分销分部95.3%，营收873亿元，毛利8%；需份额、客户认证、成本或定价权证据，行业地位标签本身不构成证明。ROIC 3.1% 可作旁证。",
-      "pricing": "按原研究的盈利和市盈率逐档复算，目标日为 2027-12-31，未折现。三档分别为 2.37 / 4.03 / 6.12 元。原稿写于 2026-10-07，仅作条件情景参考。",
-      "expectations": "原稿按市值和当时股价估算股本，扣非滚动每股收益为 0.353 元，三档增长假设为 -16% / 4% / 24%。参考股本为 50.4238 亿股，基准每股收益约 0.367 元。",
-      "risk": "下一份财报验证：分销毛利、应收账款、扣非；若扣非同比转负或亏损扩大，下修盈利假设。现金验证：若累计经营现金净额低于归母或转负，撤回高现金转化假设；经营现金不等于自由现金流。扣非+3%；规模大、回款与有息负债",
+      "quality": "现价已经高过基准价。到 3.78 元左右才够便宜。",
+      "pricing": "推算：基准情景假设 2027 年普通股每股赚 0.35 元。这个数已扣掉优先股分红。乘以约 50.42 亿股，普通股股东合计约得 17.6 亿元。",
+      "expectations": "若期末股价与报价相同，按基准 13.8 倍 PE 反推，每股盈利需达到 0.367 CNY。基准假设为 0.35，均非市场一致预期。",
+      "risk": "医院迟付的货款，最后有多少收不回？ 等货款期间还要付借款利息。 9 月底另有约 337 亿元票据，到期也要付钱。 医疗健康业务仍可能亏钱。",
       "assumptions": [
-        "三档市盈率为 8 / 11 / 14 倍，沿用研究假设。",
-        "供应商前瞻 EPS 为 0.43448 元，约为原稿基准的 1.18 倍。预测财年未明确，旧测算仅留作对照。"
+        "2027 年每股主业利润（推算）。去掉一次性项目，按约 50.4247 亿股平分。先扣每年约 0.895 亿元优先股息。",
+        "报表和报价均用 CNY。",
+        "医院更晚付钱，坏账和利息都增加。优先股分红前，利润接近 2021 年的 14 亿元。",
+        "批发量增加，货款仍要等。",
+        "代理和自产药多卖，坏账减少。优先股分红前，利润要超过 2023 年的 19.6 亿元。"
       ],
       "missing": [
-        "一手财报与公司公告未在本批次逐家重读（仅供应商 TTM/前瞻 EPS、BVPS 与原研究导出）",
-        "DCF 辅锚不适用或未覆盖：dcf-prefill 未覆盖（cn 832 家中仅 300 家），缺多年收入/经营现金流/资本开支原值，无法构建可复算",
-        "需用最新财报及摊薄股本复核原稿的盈利和倍数。"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "snap-cn",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情，供应商最后报价，非交易所认证收盘）",
-          "url": "src/data/companyMarketSnapshot.json",
+          "id": "filing-1",
+          "title": "九州通 2026 年第三季度报告",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-10-24/1225620295.PDF",
+          "asOf": "2026-10-24"
+        },
+        {
+          "id": "filing-2",
+          "title": "九州通 2026 年半年度报告",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225496528.PDF",
+          "asOf": "2026-08-25"
+        },
+        {
+          "id": "filing-3",
+          "title": "九州通 2025 年年度报告",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-04-28/1225212712.PDF",
+          "asOf": "2026-04-28"
+        },
+        {
+          "id": "filing-4",
+          "title": "东方财富历年股价和股数",
+          "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_VALUEANALYSIS_DET&columns=TRADE_DATE%2CCLOSE_PRICE%2CTOTAL_SHARES%2CTOTAL_MARKET_CAP&filter=%28SECURITY_CODE%3D%22600998%22%29%28TRADE_DATE+in+%28%272022-12-30%27%2C%272023-12-29%27%2C%272024-12-31%27%2C%272025-12-31%27%2C%272026-12-24%27%29%29&pageSize=5",
           "asOf": "2026-12-24"
         },
         {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（原始 trailingEps/forwardEps/bookValue、前瞻一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
+          "id": "filing-5",
+          "title": "2026年中期权益分派实施公告",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-11-21/1225681492.PDF",
+          "asOf": "2026-11-21"
+        },
+        {
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
           "asOf": "2026-12-24"
-        },
-        {
-          "id": "research-cn",
-          "title": "历史导出，仅供对照。本次取值见方法输入与当期研究情景",
-          "url": "research/comprehensive-valuation-2026-10-22/universe-cn.json",
-          "asOf": "2026-10-22"
-        },
-        {
-          "id": "lynch",
-          "title": "Lynch 分类与增速（原研究；PE 行情字段 2026-10-20 核验，分类未按新报表重认证）",
-          "url": "public/data/lynch.json",
-          "asOf": "2026-10-20"
-        },
-        {
-          "id": "research-report",
-          "title": "原研究及三档假设",
-          "url": "research/cn-itucd-2026-10-07/600998.md",
-          "asOf": "2026-10-07"
-        },
-        {
-          "id": "research-audit",
-          "title": "原始计算底稿（按代码查找）",
-          "url": "research/cn-itucd-2026-10-07/audit.json",
-          "asOf": "2026-10-07"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/lib/valuation-cn-horizon.mjs",
-        "note": "已核原稿期限和三档算术，未重新认证盈利预测及当前价值。"
-      },
-      "legacy": {
-        "rating": "观察",
-        "headline": "观察：分销分部95.3%，营收873亿元，毛利8%；扣非+3%；规模大、回款与有息负债。扣非 TTM PE 14.3×，赔率 不成立：现价 ≥ 基准价。",
-        "discipline": "条件研究门槛 P ≤ 2.93 元，按 (Base+2×Bear)/3 反推；是研究假设，不是已认证买入区，悲观价不保证最大损失。",
-        "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-26 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {
@@ -127781,246 +126907,136 @@
       "market": "cn",
       "code": "601808",
       "name": "中海油服",
-      "sector": "能源",
-      "currency": "CNY",
       "asOf": "2026-12-24",
+      "currency": "CNY",
+      "status": "conditional",
       "price": {
         "value": 12.75,
-        "date": "2026-12-24",
         "currency": "CNY",
-        "source": "snap-cn"
+        "date": "2026-12-24",
+        "source": "quote"
       },
       "priceRef": {
         "key": "cn:601808",
         "closeDate": "2026-12-24"
       },
-      "status": "conditional",
       "value": {
-        "low": 7.6,
-        "base": 14.14,
-        "high": 21.78,
+        "low": 5.95,
+        "base": 12.68,
+        "high": 18.9,
         "kind": "future",
         "date": "2027-12-31",
         "primaryMethod": "PE"
-      },
-      "comparison": {
-        "label": "2027-12-31 未折现情景相对报价的差额比例",
-        "priceValue": 12.75,
-        "priceDate": "2026-12-24",
-        "low": -0.4039,
-        "base": 0.109,
-        "high": 0.7082
       },
       "methods": [
         {
           "name": "PE",
           "applicable": true,
-          "reason": "按原研究的盈利和市盈率逐档复算，目标日为 2027-12-31，未折现。",
-          "formula": "扣非滚动每股收益 × max(0.15, 1 + 2027 年增长假设) × 市盈率",
+          "reason": "2022 至 2025 年底分别为 35.08、24.07、22.54、17.24 倍。中间约 23.3 倍。判断：日收费已较高，基准只取 19.5 倍。悲观取 17 倍，接近四年最低。",
+          "formula": "每股盈利 × PE × 汇率。报表和报价均用 CNY。",
           "inputs": {
-            "coreTTM": 3779500000,
-            "capYi": 583.09,
-            "auditPrice": 12.22,
-            "koufeiEps0": 0.7920816683530845,
-            "growthPercent": {
-              "low": -20,
-              "base": 5,
-              "high": 25
-            },
-            "approxSharesYi": 47.716039279869065,
-            "researchHorizon": "2027-12-31",
-            "eps2027": [
-              0.6336653346824677,
-              0.8316857517707388,
-              0.9901020854413556
+            "fiscalYear": "FY2027",
+            "currency": "CNY",
+            "fx": 1,
+            "perShare": [
+              0.35,
+              0.65,
+              0.9
             ],
-            "researchMultiples": {
-              "low": 12,
-              "base": 17,
-              "high": 22
-            },
-            "researchPricesUnrounded": {
-              "low": 7.603984016189612,
-              "base": 14.138657780102559,
-              "high": 21.782245879709823
-            },
-            "vendorSensitivity": {
-              "quoteSymbol": "601808.SS",
-              "rawEpsForward": 1.01877,
-              "quotedShares": 2960468000,
-              "epsTrailingTwelveMonths": 0.81,
-              "epsForward": 1.01877,
-              "researchMultiples": {
-                "low": 12,
-                "base": 17,
-                "high": 22
-              },
-              "researchScenarioEPS": {
-                "low": null,
-                "base": null,
-                "high": null
-              },
-              "yahooTrailingPE": 15.740741,
-              "yahooForwardPE": 12.515092,
-              "priceUsed": 12.75,
-              "researchBase": "扣非 TTM 每股 0.792 元（37.80 亿元 ÷ 47.72 亿股），2027E 盈利假设 +5%（研究假设，非公司指引）→ EPS 0.832 元",
-              "researchMultiple": "17× PE（油服 / 工程类假设，未校准历史分位）",
-              "quoteAsOf": "2026-12-24",
-              "forecastPeriod": null,
-              "targetDate": null,
-              "kind": "undated",
-              "values": [
-                12.23,
-                17.32,
-                22.41
-              ],
-              "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）"
-            },
-            "retiredResearchAnchor": true,
-            "horizonChecks": []
+            "multiples": [
+              17,
+              19.5,
+              21
+            ]
           },
-          "values": [
-            7.6,
-            14.14,
-            21.78
-          ],
           "sourceIds": [
-            "research-report",
-            "research-audit",
-            "yahoo-batch"
+            "filing-1",
+            "filing-2",
+            "filing-3",
+            "filing-4",
+            "filing-5"
+          ],
+          "values": [
+            5.95,
+            12.68,
+            18.9
           ]
         },
         {
           "name": "PEG",
           "applicable": false,
-          "reason": "利润增速 -1%（Lynch 研究口径）为零或负，PEG 不适用",
-          "formula": "PE ÷ EPS 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": -1,
-            "yahooForwardPE": 12.515092,
-            "currentForwardPEComputed": 12.52
-          },
-          "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
-        },
-        {
-          "name": "PB",
-          "applicable": true,
-          "reason": "资源与资产型，账面值受油价/煤价/周期影响大；目标PB缺中周期ROE依据，未计值",
-          "formula": "普通股 BVPS × 合理 PB（银行/保险用稳态PB=(ROE−g)/(CoE−g)，须有同口径依据）",
-          "inputs": {
-            "bookValuePerShare": 10.179,
-            "yahooPriceToBook": null,
-            "researchMultiples": null,
-            "researchBvpSubstitute": null,
-            "currency": "CNY"
-          },
-          "values": null,
-          "sourceIds": [
-            "yahoo-batch",
-            "research-cn"
-          ]
-        },
-        {
-          "name": "DCF",
-          "applicable": false,
-          "reason": "dcf-prefill 未覆盖（cn 832 家中仅 300 家），缺多年收入/经营现金流/资本开支原值，无法构建可复算 DCF",
-          "formula": "FCFF/WACC 或 FCFE/股权成本：显式期增长+利润率+再投资+税+终值（终值增长配再投资）+净债务/少数权益桥",
-          "inputs": {
-            "covered": false,
-            "ocfCapexYears": 0,
-            "simpleFcfPositiveYears": 0,
-            "beta": null,
-            "fcfYieldMedianPct": null
-          },
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
+          "inputs": {},
           "values": null,
           "sourceIds": []
         },
         {
-          "name": "SOTP",
+          "name": "PB",
           "applicable": false,
-          "reason": "未见需分部加总的控股折价/多元资产证据；SOTP 无额外依据，不硬凑 NAV",
-          "formula": "各分部适用价值（PE/PB/NAV/中周期）→ 一次股权桥：扣总部成本与亏损业务投入，不重复扣债/加现金",
-          "inputs": {
-            "segmentsFromResearch": [
-              "油田技术服务",
-              "钻井服务",
-              "船舶服务",
-              "物探采集和工程勘察服务"
-            ],
-            "bridgeClosed": false
-          },
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "research-cn"
-          ]
+          "sourceIds": []
         }
       ],
-      "quality": "原研究口径（未重核）：低：扣非亏损、现金为负或口径波动大，盈利可见度未闭合；油田技术服务52.8%与钻井服务31.4%；待验证的护城河：油田技术服务52.8%与钻井服务31.4%；需份额、客户认证、成本或定价权证据，行业地位标签本身不构成证明。ROIC 3.7% 可作旁证。",
-      "pricing": "按原研究的盈利和市盈率逐档复算，目标日为 2027-12-31，未折现。三档分别为 7.6 / 14.14 / 21.78 元。原稿写于 2026-10-07，仅作条件情景参考。",
-      "expectations": "原稿按市值和当时股价估算股本，扣非滚动每股收益为 0.792 元，三档增长假设为 -20% / 5% / 25%。参考股本为 47.7160 亿股，基准每股收益约 0.832 元。",
-      "risk": "下一份财报验证：作业量与日费率、扣非；若扣非同比转负或亏损扩大，下修盈利假设。现金验证：若累计经营现金净额低于归母或转负，撤回高现金转化假设；经营现金不等于自由现金流。扣非-5%；海上资本开支",
+      "quality": "现价已经高过基准价。基准低约 1%，往下约 53%。便宜价约 8.19 元。",
+      "pricing": "判断：基准收入约 500 亿元。平台每开工一天，平均收入取约 9.3 万美元。推算按约 47.72 亿股。每股赚 0.65 元，全年就要赚约 31 亿元。接近 2023 和 2024 年的主业利润。",
+      "expectations": "若期末股价与报价相同，按基准 19.5 倍 PE 反推，每股盈利需达到 0.654 CNY。基准假设为 0.65，均非市场一致预期。",
+      "risk": "最大风险是中国海油缩减预算或推迟作业。 修理占去的天数多了，能收费的天数就少。 平台停租后，再找到工作需要时间。 新船陆续付款，会占用现金。",
       "assumptions": [
-        "三档市盈率为 12 / 17 / 22 倍，沿用研究假设。",
-        "供应商前瞻 EPS 为 1.01877 元，约为原稿基准的 1.22 倍。预测财年未明确，旧测算仅留作对照。"
+        "2027 年普通股每股主业利润（元，推算）",
+        "报表和报价均用 CNY。",
+        "判断：客户少开井，日均收入降到约 8 万美元。每股赚 0.35 元，比 2022 年少约 26%。",
+        "判断：检修影响开工，油田技术仍能赚钱。",
+        "判断：客户增加预算，平台日均收入约 10 万美元。深水平台接到更多工作。"
       ],
       "missing": [
-        "快照股数 29.6047 亿股，原稿参考股本 47.7160 亿股，需核对转增、增发及跨市场总股本",
-        "一手财报与公司公告未在本批次逐家重读（仅供应商 TTM/前瞻 EPS、BVPS 与原研究导出）",
-        "DCF 辅锚不适用或未覆盖：dcf-prefill 未覆盖（cn 832 家中仅 300 家），缺多年收入/经营现金流/资本开支原值，无法构建可复算",
-        "PB 目标倍数缺同口径 ROE/股权成本依据（辅锚未计值）",
-        "需用最新财报及摊薄股本复核原稿的盈利和倍数。"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "snap-cn",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情，供应商最后报价，非交易所认证收盘）",
-          "url": "src/data/companyMarketSnapshot.json",
+          "id": "filing-1",
+          "title": "中海油服 2026年第三季度报告",
+          "url": "https://pdf.dfcfw.com/pdf/H2_AN202610231830843801_1.pdf",
+          "asOf": "2026-10-24"
+        },
+        {
+          "id": "filing-2",
+          "title": "中海油服 2026年半年度报告",
+          "url": "https://pdf.dfcfw.com/pdf/H2_AN202608251828420720_1.pdf",
+          "asOf": "2026-08-26"
+        },
+        {
+          "id": "filing-3",
+          "title": "中海油服 2025年年度报告",
+          "url": "https://pdf.dfcfw.com/pdf/H2_AN202603241820725484_1.pdf",
+          "asOf": "2026-03-25"
+        },
+        {
+          "id": "filing-4",
+          "title": "中海油服投资建造工作船公告",
+          "url": "https://pdf.dfcfw.com/pdf/H2_AN202611161831754715_1.pdf",
+          "asOf": "2026-11-17"
+        },
+        {
+          "id": "filing-5",
+          "title": "腾讯港股 02883 日线",
+          "url": "https://web.ifzq.gtimg.cn/appstock/app/kline/kline?param=hk02883,day,2026-12-20,2026-12-24,5",
           "asOf": "2026-12-24"
         },
         {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（原始 trailingEps/forwardEps/bookValue、前瞻一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
           "asOf": "2026-12-24"
-        },
-        {
-          "id": "research-cn",
-          "title": "历史导出，仅供对照。本次取值见方法输入与当期研究情景",
-          "url": "research/comprehensive-valuation-2026-10-22/universe-cn.json",
-          "asOf": "2026-10-22"
-        },
-        {
-          "id": "lynch",
-          "title": "Lynch 分类与增速（原研究；PE 行情字段 2026-10-20 核验，分类未按新报表重认证）",
-          "url": "public/data/lynch.json",
-          "asOf": "2026-10-20"
-        },
-        {
-          "id": "research-report",
-          "title": "原研究及三档假设",
-          "url": "research/cn-itucd-2026-10-07/601808.md",
-          "asOf": "2026-10-07"
-        },
-        {
-          "id": "research-audit",
-          "title": "原始计算底稿（按代码查找）",
-          "url": "research/cn-itucd-2026-10-07/audit.json",
-          "asOf": "2026-10-07"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/lib/valuation-cn-horizon.mjs",
-        "note": "已核原稿期限和三档算术，未重新认证盈利预测及当前价值。"
-      },
-      "legacy": {
-        "rating": "观察",
-        "headline": "观察：油田技术服务52.8%与钻井服务31.4%；扣非-5%；海上资本开支。扣非 TTM PE 15.4×，赔率 0.42:1。",
-        "discipline": "条件研究门槛 P ≤ 9.78 元，按 (Base+2×Bear)/3 反推；是研究假设，不是已认证买入区，悲观价不保证最大损失。",
-        "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-26 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {
@@ -138029,246 +137045,157 @@
       "market": "cn",
       "code": "603345",
       "name": "安井食品",
-      "sector": "主要消费",
-      "currency": "CNY",
       "asOf": "2026-12-24",
+      "currency": "CNY",
+      "status": "conditional",
       "price": {
         "value": 90.1,
-        "date": "2026-12-24",
         "currency": "CNY",
-        "source": "snap-cn"
+        "date": "2026-12-24",
+        "source": "quote"
       },
       "priceRef": {
         "key": "cn:603345",
         "closeDate": "2026-12-24"
       },
-      "status": "conditional",
       "value": {
-        "low": 53.32,
-        "base": 96.61,
-        "high": 152.23,
+        "low": 43.42,
+        "base": 81.18,
+        "high": 118.8,
         "kind": "future",
         "date": "2027-12-31",
         "primaryMethod": "PE"
-      },
-      "comparison": {
-        "label": "2027-12-31 未折现情景相对报价的差额比例",
-        "priceValue": 90.1,
-        "priceDate": "2026-12-24",
-        "low": -0.4082,
-        "base": 0.0723,
-        "high": 0.6896
       },
       "methods": [
         {
           "name": "PE",
           "applicable": true,
-          "reason": "按原研究的盈利和市盈率逐档复算，目标日为 2027-12-31，未折现。",
-          "formula": "扣非滚动每股收益 × max(0.15, 1 + 2027 年增长假设) × 市盈率",
+          "reason": "用 A 股股价除以每股主业利润。2022 至 2025 年底依次为 47.55、22.47、17.58、21.24 倍。中间约 21.9 倍。基准取 19.8 倍，淡季菜肴赚得薄。悲观取 16.7 倍，低于四个年底的最低值。假设做丸子的鱼肉原料涨价，还得继续打折。",
+          "formula": "每股盈利 × PE × 汇率。报表和报价均用 CNY。",
           "inputs": {
-            "coreTTM": 1393830050.1599998,
-            "capYi": 264.63,
-            "auditPrice": 79.4,
-            "koufeiEps0": 4.182069530389752,
-            "growthPercent": {
-              "low": -15,
-              "base": 10,
-              "high": 30
-            },
-            "approxSharesYi": 3.332871536523929,
-            "researchHorizon": "2027-12-31",
-            "eps2027": [
-              3.554759100831289,
-              4.600276483428727,
-              5.436690389506678
+            "fiscalYear": "FY2027",
+            "currency": "CNY",
+            "fx": 1,
+            "perShare": [
+              2.6,
+              4.1,
+              5.4
             ],
-            "researchMultiples": {
-              "low": 15,
-              "base": 21,
-              "high": 28
-            },
-            "researchPricesUnrounded": {
-              "low": 53.32138651246933,
-              "base": 96.60580615200327,
-              "high": 152.22733090618698
-            },
-            "vendorSensitivity": {
-              "quoteSymbol": "603345.SS",
-              "rawEpsForward": 5.90011,
-              "quotedShares": 293294232,
-              "epsTrailingTwelveMonths": 4.69,
-              "epsForward": 5.90011,
-              "researchMultiples": {
-                "low": 15,
-                "base": 21,
-                "high": 28
-              },
-              "researchScenarioEPS": {
-                "low": null,
-                "base": null,
-                "high": null
-              },
-              "yahooTrailingPE": 19.211086,
-              "yahooForwardPE": 15.270902,
-              "priceUsed": 90.1,
-              "researchBase": "扣非 TTM 每股 4.182 元（13.94 亿元 ÷ 3.33 亿股），2027E 盈利假设 +10%（研究假设，非公司指引）→ EPS 4.600 元",
-              "researchMultiple": "21× PE（食品 / 调味品类假设，未校准历史分位）",
-              "quoteAsOf": "2026-12-24",
-              "forecastPeriod": null,
-              "targetDate": null,
-              "kind": "undated",
-              "values": [
-                88.5,
-                123.9,
-                165.2
-              ],
-              "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）"
-            },
-            "retiredResearchAnchor": true,
-            "horizonChecks": []
+            "multiples": [
+              16.7,
+              19.8,
+              22
+            ]
           },
-          "values": [
-            53.32,
-            96.61,
-            152.23
-          ],
           "sourceIds": [
-            "research-report",
-            "research-audit",
-            "yahoo-batch"
+            "filing-1",
+            "filing-2",
+            "filing-3",
+            "filing-4",
+            "filing-5",
+            "filing-6",
+            "filing-7",
+            "filing-8"
+          ],
+          "values": [
+            43.42,
+            81.18,
+            118.8
           ]
         },
         {
           "name": "PEG",
-          "applicable": true,
-          "reason": "利润增速 12%（Lynch 研究口径，非独立一致预期）；PEG 与 PE 共享增长假设，不算两份独立证据；目标 PEG 无同口径依据，未计值",
-          "formula": "PE ÷ EPS 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": 12,
-            "yahooForwardPE": 15.270902,
-            "currentForwardPEComputed": 15.27
-          },
-          "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
-        },
-        {
-          "name": "PB",
           "applicable": false,
-          "reason": "品牌与定价权主导，账面值约束弱；不以PB定价",
-          "formula": "普通股 BVPS × 合理 PB（银行/保险用稳态PB=(ROE−g)/(CoE−g)，须有同口径依据）",
-          "inputs": {
-            "bookValuePerShare": 46.905,
-            "yahooPriceToBook": null,
-            "researchMultiples": null,
-            "researchBvpSubstitute": null,
-            "currency": "CNY"
-          },
-          "values": null,
-          "sourceIds": [
-            "yahoo-batch",
-            "research-cn"
-          ]
-        },
-        {
-          "name": "DCF",
-          "applicable": false,
-          "reason": "dcf-prefill 未覆盖（cn 832 家中仅 300 家），缺多年收入/经营现金流/资本开支原值，无法构建可复算 DCF",
-          "formula": "FCFF/WACC 或 FCFE/股权成本：显式期增长+利润率+再投资+税+终值（终值增长配再投资）+净债务/少数权益桥",
-          "inputs": {
-            "covered": false,
-            "ocfCapexYears": 0,
-            "simpleFcfPositiveYears": 0,
-            "beta": null,
-            "fcfYieldMedianPct": null
-          },
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
+          "inputs": {},
           "values": null,
           "sourceIds": []
         },
         {
-          "name": "SOTP",
+          "name": "PB",
           "applicable": false,
-          "reason": "未见需分部加总的控股折价/多元资产证据；SOTP 无额外依据，不硬凑 NAV",
-          "formula": "各分部适用价值（PE/PB/NAV/中周期）→ 一次股权桥：扣总部成本与亏损业务投入，不重复扣债/加现金",
-          "inputs": {
-            "segmentsFromResearch": [
-              "速冻调制食品",
-              "速冻菜肴制品",
-              "速冻面米制品",
-              "其他产品",
-              "烘焙食品"
-            ],
-            "bridgeClosed": false
-          },
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "research-cn"
-          ]
+          "sourceIds": []
         }
       ],
-      "quality": "原研究口径（未重核）：中：当期盈利与现金有披露支持，持续性与估值容错待核；速冻调制食品51.3%与速冻菜肴32.3%，营收+22%、扣非+25%；待验证的护城河：速冻调制食品51.3%与速冻菜肴32.3%，营收+22%、扣非+25%；需份额、客户认证、成本或定价权证据，行业地位标签本身不构成证明。ROIC 4.6% 可作旁证。",
-      "pricing": "按原研究的盈利和市盈率逐档复算，目标日为 2027-12-31，未折现。三档分别为 53.32 / 96.61 / 152.23 元。原稿写于 2026-10-07，仅作条件情景参考。",
-      "expectations": "原稿按市值和当时股价估算股本，扣非滚动每股收益为 4.182 元，三档增长假设为 -15% / 10% / 30%。参考股本为 3.3329 亿股，基准每股收益约 4.600 元。",
-      "risk": "下一份财报验证：主要品类增速、毛利、扣非；若扣非同比转负或亏损扩大，下修盈利假设。现金验证：若累计经营现金净额低于归母或转负，撤回高现金转化假设；经营现金不等于自由现金流。毛利21%；原料价格与渠道",
+      "quality": "基准价 81.18 元也低于现价。等到约 56 元再算。",
+      "pricing": "推算：基准取全年收入约 188 亿元。每 100 元约留 7.3 元主业利润。分到每股取 4.1 元。",
+      "expectations": "若期末股价与报价相同，按基准 19.8 倍 PE 反推，每股盈利需达到 4.551 CNY。基准假设为 4.1，均非市场一致预期。",
+      "risk": "鱼肉涨价，做丸子的成本就会上升。 打折促销可能要延续到旺季。 面点销量若跟不上，产线就用不满。 以前买下的业务可能还要在账上记损失。",
       "assumptions": [
-        "三档市盈率为 15 / 21 / 28 倍，沿用研究假设。",
-        "供应商前瞻 EPS 为 5.90011 元，约为原稿基准的 1.28 倍。预测财年未明确，旧测算仅留作对照。"
+        "2027 年每股主业利润（元，推算）。去掉一次性收支后，按现有 3.33289 亿股分摊。",
+        "报表和报价均用 CNY。",
+        "做丸子的鱼肉原料更贵，促销和收购损失一起挤掉利润。",
+        "调制食品多卖，补上面米食品少卖的部分。",
+        "丸子销量增长，做丸子的鱼肉原料变便宜，打折也少了。"
       ],
       "missing": [
-        "快照股数 2.9329 亿股，原稿参考股本 3.3329 亿股，需核对转增、增发及跨市场总股本",
-        "一手财报与公司公告未在本批次逐家重读（仅供应商 TTM/前瞻 EPS、BVPS 与原研究导出）",
-        "DCF 辅锚不适用或未覆盖：dcf-prefill 未覆盖（cn 832 家中仅 300 家），缺多年收入/经营现金流/资本开支原值，无法构建可复算",
-        "需用最新财报及摊薄股本复核原稿的盈利和倍数。"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "snap-cn",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情，供应商最后报价，非交易所认证收盘）",
-          "url": "src/data/companyMarketSnapshot.json",
+          "id": "filing-1",
+          "title": "安井食品 2025年年度报告",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225063456.PDF",
+          "asOf": "2026-03-31"
+        },
+        {
+          "id": "filing-2",
+          "title": "安井食品 2026年第一季度报告",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225224571.PDF",
+          "asOf": "2026-04-29"
+        },
+        {
+          "id": "filing-3",
+          "title": "安井食品 2026年半年度报告",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225500191.PDF",
+          "asOf": "2026-08-25"
+        },
+        {
+          "id": "filing-4",
+          "title": "安井食品 2026年第三季度报告",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-10-29/1225634869.PDF",
+          "asOf": "2026-10-29"
+        },
+        {
+          "id": "filing-5",
+          "title": "安井前三季产品经营数据",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-10-29/1225634825.PDF",
+          "asOf": "2026-10-29"
+        },
+        {
+          "id": "filing-6",
+          "title": "安井食品机构研报",
+          "url": "https://data.eastmoney.com/report/603345.html",
           "asOf": "2026-12-24"
         },
         {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（原始 trailingEps/forwardEps/bookValue、前瞻一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
+          "id": "filing-7",
+          "title": "腾讯02648日线·当日收盘",
+          "url": "https://web.ifzq.gtimg.cn/appstock/app/kline/kline?param=hk02648,day,2026-12-20,2026-12-24,10",
           "asOf": "2026-12-24"
         },
         {
-          "id": "research-cn",
-          "title": "历史导出，仅供对照。本次取值见方法输入与当期研究情景",
-          "url": "research/comprehensive-valuation-2026-10-22/universe-cn.json",
-          "asOf": "2026-10-22"
+          "id": "filing-8",
+          "title": "东财预约表",
+          "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_PUBLIC_BS_APPOIN&columns=ALL&filter=%28SECURITY_CODE%3D%22603345%22%29%28REPORT_DATE%3D%272026-12-31%27%29&pageSize=1",
+          "asOf": "2026-12-24"
         },
         {
-          "id": "lynch",
-          "title": "Lynch 分类与增速（原研究；PE 行情字段 2026-10-20 核验，分类未按新报表重认证）",
-          "url": "public/data/lynch.json",
-          "asOf": "2026-10-20"
-        },
-        {
-          "id": "research-report",
-          "title": "原研究及三档假设",
-          "url": "research/cn-itucd-2026-10-07/603345.md",
-          "asOf": "2026-10-07"
-        },
-        {
-          "id": "research-audit",
-          "title": "原始计算底稿（按代码查找）",
-          "url": "research/cn-itucd-2026-10-07/audit.json",
-          "asOf": "2026-10-07"
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
+          "asOf": "2026-12-24"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/lib/valuation-cn-horizon.mjs",
-        "note": "已核原稿期限和三档算术，未重新认证盈利预测及当前价值。"
-      },
-      "legacy": {
-        "rating": "观察",
-        "headline": "观察：速冻调制食品51.3%与速冻菜肴32.3%，营收+22%、扣非+25%；毛利21%；原料价格与渠道。扣非 TTM PE 19.0×，赔率 0.66:1。",
-        "discipline": "条件研究门槛 P ≤ 67.75 元，按 (Base+2×Bear)/3 反推；是研究假设，不是已认证买入区，悲观价不保证最大损失。",
-        "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-26 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {
@@ -141605,241 +140532,157 @@
       "market": "cn",
       "code": "603786",
       "name": "科博达",
-      "sector": "可选消费",
-      "currency": "CNY",
       "asOf": "2026-12-24",
+      "currency": "CNY",
+      "status": "conditional",
       "price": {
         "value": 39.62,
-        "date": "2026-12-24",
         "currency": "CNY",
-        "source": "snap-cn"
+        "date": "2026-12-24",
+        "source": "quote"
       },
       "priceRef": {
         "key": "cn:603786",
         "closeDate": "2026-12-24"
       },
-      "status": "conditional",
       "value": {
-        "low": 13.71,
-        "base": 24.68,
-        "high": 39.3,
+        "low": 22.41,
+        "base": 39.6,
+        "high": 62.48,
         "kind": "future",
         "date": "2027-12-31",
         "primaryMethod": "PE"
-      },
-      "comparison": {
-        "label": "2027-12-31 未折现情景相对报价的差额比例",
-        "priceValue": 39.62,
-        "priceDate": "2026-12-24",
-        "low": -0.654,
-        "base": -0.3771,
-        "high": -0.0081
       },
       "methods": [
         {
           "name": "PE",
           "applicable": true,
-          "reason": "按原研究的盈利和市盈率逐档复算，目标日为 2027-12-31，未折现。",
-          "formula": "扣非滚动每股收益 × max(0.15, 1 + 2027 年增长假设) × 市盈率",
+          "reason": "按主业利润算，2022 至 2025 年底依次如下。61.49、49.34、33.98、39.27 倍。中间值约 44.3 倍。判断：基准取 30 倍，接近现在的 29.6 倍。悲观取 27 倍，考虑车灯降价和新业务亏损。",
+          "formula": "每股盈利 × PE × 汇率。报表和报价均用 CNY。",
           "inputs": {
-            "coreTTM": 645263973.55,
-            "capYi": 148.42,
-            "auditPrice": 36.75,
-            "koufeiEps0": 1.597726116962842,
-            "growthPercent": {
-              "low": -22,
-              "base": 3,
-              "high": 23
-            },
-            "approxSharesYi": 4.038639455782312,
-            "researchHorizon": "2027-12-31",
-            "eps2027": [
-              1.2462263712310169,
-              1.6456579004717273,
-              1.9652031238642957
+            "fiscalYear": "FY2027",
+            "currency": "CNY",
+            "fx": 1,
+            "perShare": [
+              0.83,
+              1.32,
+              1.76
             ],
-            "researchMultiples": {
-              "low": 11,
-              "base": 15,
-              "high": 20
-            },
-            "researchPricesUnrounded": {
-              "low": 13.708490083541186,
-              "base": 24.68486850707591,
-              "high": 39.30406247728592
-            },
-            "vendorSensitivity": {
-              "quoteSymbol": "603786.SS",
-              "rawEpsForward": 1.72703,
-              "quotedShares": 403856700,
-              "epsTrailingTwelveMonths": 1.5,
-              "epsForward": 1.72703,
-              "researchMultiples": {
-                "low": 11,
-                "base": 15,
-                "high": 20
-              },
-              "researchScenarioEPS": {
-                "low": null,
-                "base": null,
-                "high": null
-              },
-              "yahooTrailingPE": 26.413332,
-              "yahooForwardPE": 22.941118,
-              "priceUsed": 39.62,
-              "researchBase": "扣非 TTM 每股 1.598 元（6.45 亿元 ÷ 4.04 亿股），2027E 盈利假设 +3%（研究假设，非公司指引）→ EPS 1.646 元",
-              "researchMultiple": "15× PE（汽车零部件类假设，未校准历史分位）",
-              "quoteAsOf": "2026-12-24",
-              "forecastPeriod": null,
-              "targetDate": null,
-              "kind": "undated",
-              "values": [
-                19,
-                25.91,
-                34.54
-              ],
-              "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）"
-            },
-            "retiredResearchAnchor": true,
-            "horizonChecks": []
+            "multiples": [
+              27,
+              30,
+              35.5
+            ]
           },
-          "values": [
-            13.71,
-            24.68,
-            39.3
-          ],
           "sourceIds": [
-            "research-report",
-            "research-audit",
-            "yahoo-batch"
+            "filing-1",
+            "filing-2",
+            "filing-3",
+            "filing-4",
+            "filing-5",
+            "filing-6",
+            "filing-7",
+            "filing-8"
+          ],
+          "values": [
+            22.41,
+            39.6,
+            62.48
           ]
         },
         {
           "name": "PEG",
           "applicable": false,
-          "reason": "利润增速 -26%（Lynch 研究口径）为零或负，PEG 不适用",
-          "formula": "PE ÷ EPS 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": -26,
-            "yahooForwardPE": 22.941118,
-            "currentForwardPEComputed": 22.94
-          },
-          "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
-        },
-        {
-          "name": "PB",
-          "applicable": false,
-          "reason": "品牌/渠道/并购商誉主导，账面值约束弱；不以PB定价",
-          "formula": "普通股 BVPS × 合理 PB（银行/保险用稳态PB=(ROE−g)/(CoE−g)，须有同口径依据）",
-          "inputs": {
-            "bookValuePerShare": 14.602,
-            "yahooPriceToBook": null,
-            "researchMultiples": null,
-            "researchBvpSubstitute": null,
-            "currency": "CNY"
-          },
-          "values": null,
-          "sourceIds": [
-            "yahoo-batch",
-            "research-cn"
-          ]
-        },
-        {
-          "name": "DCF",
-          "applicable": false,
-          "reason": "dcf-prefill 未覆盖（cn 832 家中仅 300 家），缺多年收入/经营现金流/资本开支原值，无法构建可复算 DCF",
-          "formula": "FCFF/WACC 或 FCFE/股权成本：显式期增长+利润率+再投资+税+终值（终值增长配再投资）+净债务/少数权益桥",
-          "inputs": {
-            "covered": false,
-            "ocfCapexYears": 0,
-            "simpleFcfPositiveYears": 0,
-            "beta": null,
-            "fcfYieldMedianPct": null
-          },
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
+          "inputs": {},
           "values": null,
           "sourceIds": []
         },
         {
-          "name": "SOTP",
+          "name": "PB",
           "applicable": false,
-          "reason": "未见需分部加总的控股折价/多元资产证据；SOTP 无额外依据，不硬凑 NAV",
-          "formula": "各分部适用价值（PE/PB/NAV/中周期）→ 一次股权桥：扣总部成本与亏损业务投入，不重复扣债/加现金",
-          "inputs": {
-            "segmentsFromResearch": [
-              "汽车零部件"
-            ],
-            "bridgeClosed": false
-          },
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "research-cn"
-          ]
+          "sourceIds": []
         }
       ],
-      "quality": "原研究口径（未重核）：中：当期盈利与现金有披露支持，持续性与估值容错待核；汽车电子零部件95.5%，大灯控制与照明控制器；待验证的护城河：汽车电子零部件95.5%，大灯控制与照明控制器；需份额、客户认证、成本或定价权证据，行业地位标签本身不构成证明。ROIC 5.0% 可作旁证。",
-      "pricing": "按原研究的盈利和市盈率逐档复算，目标日为 2027-12-31，未折现。三档分别为 13.71 / 24.68 / 39.3 元。原稿写于 2026-10-07，仅作条件情景参考。",
-      "expectations": "原稿按市值和当时股价估算股本，扣非滚动每股收益为 1.598 元，三档增长假设为 -22% / 3% / 23%。参考股本为 4.0386 亿股，基准每股收益约 1.646 元。",
-      "risk": "下一份财报验证：客户订单、毛利率、扣非；若扣非同比转负或亏损扩大，下修盈利假设。现金验证：若累计经营现金净额低于归母或转负，撤回高现金转化假设；经营现金不等于自由现金流。营收-6%、扣非-36%：新业务投入",
+      "quality": "现价已经高过基准价，两者只差 0.02 元。跌到 28.1 元左右再看。",
+      "pricing": "推算：假设车载电脑补上车灯少收的钱。全年收入约 65 亿元，每百元留下约 8.2 元。主业约赚 5.33 亿元，每股约 1.32 元。",
+      "expectations": "若期末股价与报价相同，按基准 30 倍 PE 反推，每股盈利需达到 1.321 CNY。基准假设为 1.32，均非市场一致预期。",
+      "risk": "子公司上半年仍亏约 3644 万元。 公司说汇率变化也拉低了第三季利润。 最近四季做生意净流出约 0.12 亿元。 债券以后可以换股。换股后每股分到的利润会变少。",
       "assumptions": [
-        "三档市盈率为 11 / 15 / 20 倍，沿用研究假设。",
-        "供应商前瞻 EPS 为 1.72703 元，约为原稿基准的 1.05 倍。预测财年未明确，旧测算仅留作对照。"
+        "2027 年每股主业利润（推算）。去掉一次性收支，按现在的 4.03857 亿股算。",
+        "报表和报价均用 CNY。",
+        "车灯继续降价，新电脑仍亏钱。主业利润接近 2021 年的 3.39 亿元。",
+        "新电脑多赚的钱刚好补上车灯的缺口。",
+        "车灯止跌。新电脑卖得多，每台分摊的开支变少。"
       ],
       "missing": [
-        "一手财报与公司公告未在本批次逐家重读（仅供应商 TTM/前瞻 EPS、BVPS 与原研究导出）",
-        "DCF 辅锚不适用或未覆盖：dcf-prefill 未覆盖（cn 832 家中仅 300 家），缺多年收入/经营现金流/资本开支原值，无法构建可复算",
-        "需用最新财报及摊薄股本复核原稿的盈利和倍数。"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "snap-cn",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情，供应商最后报价，非交易所认证收盘）",
-          "url": "src/data/companyMarketSnapshot.json",
+          "id": "filing-1",
+          "title": "科博达 2026-10-28 三季报",
+          "url": "https://pdf.dfcfw.com/pdf/H2_AN202610271831033610_1.pdf",
+          "asOf": "2026-10-28"
+        },
+        {
+          "id": "filing-2",
+          "title": "科博达 2026-08-28 半年报",
+          "url": "https://pdf.dfcfw.com/pdf/H2_AN202608271828546228_1.pdf",
+          "asOf": "2026-08-28"
+        },
+        {
+          "id": "filing-3",
+          "title": "科博达 2026-04-23 披露的 2025 年年报",
+          "url": "https://pdf.dfcfw.com/pdf/H2_AN202604221821465331_1.pdf",
+          "asOf": "2026-04-23"
+        },
+        {
+          "id": "filing-4",
+          "title": "科博达 11月24日增资公告，交易概况",
+          "url": "https://pdf.dfcfw.com/pdf/H2_AN202611231831960853_1.pdf",
+          "asOf": "2026-11-24"
+        },
+        {
+          "id": "filing-5",
+          "title": "科博达 12月3日调研记录，问题1–3",
+          "url": "https://pdf.dfcfw.com/pdf/H2_AN202612031832341476_1.pdf",
+          "asOf": "2026-12-03"
+        },
+        {
+          "id": "filing-6",
+          "title": "科博达 2026-11-04国信证券7.79亿",
+          "url": "https://pdf.dfcfw.com/pdf/H3_AP202611041831413742_1.pdf",
+          "asOf": "2026-11-04"
+        },
+        {
+          "id": "filing-7",
+          "title": "科博达 2026-08-26国金证券12.01亿",
+          "url": "https://pdf.dfcfw.com/pdf/H3_AP202608261828447494_1.pdf",
+          "asOf": "2026-08-26"
+        },
+        {
+          "id": "filing-8",
+          "title": "科博达 年报预约披露记录",
+          "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_PUBLIC_BS_APPOIN&columns=ALL&filter=(SECURITY_CODE=%22603786%22)&sortColumns=REPORT_DATE&sortTypes=-1&pageSize=1",
           "asOf": "2026-12-24"
         },
         {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（原始 trailingEps/forwardEps/bookValue、前瞻一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
           "asOf": "2026-12-24"
-        },
-        {
-          "id": "research-cn",
-          "title": "历史导出，仅供对照。本次取值见方法输入与当期研究情景",
-          "url": "research/comprehensive-valuation-2026-10-22/universe-cn.json",
-          "asOf": "2026-10-22"
-        },
-        {
-          "id": "lynch",
-          "title": "Lynch 分类与增速（原研究；PE 行情字段 2026-10-20 核验，分类未按新报表重认证）",
-          "url": "public/data/lynch.json",
-          "asOf": "2026-10-20"
-        },
-        {
-          "id": "research-report",
-          "title": "原研究及三档假设",
-          "url": "research/cn-itucd-2026-10-07/603786.md",
-          "asOf": "2026-10-07"
-        },
-        {
-          "id": "research-audit",
-          "title": "原始计算底稿（按代码查找）",
-          "url": "research/cn-itucd-2026-10-07/audit.json",
-          "asOf": "2026-10-07"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/lib/valuation-cn-horizon.mjs",
-        "note": "已核原稿期限和三档算术，未重新认证盈利预测及当前价值。"
-      },
-      "legacy": {
-        "rating": "观察",
-        "headline": "观察：汽车电子零部件95.5%，大灯控制与照明控制器；营收-6%、扣非-36%：新业务投入。扣非 TTM PE 23.0×，赔率 不成立：现价 ≥ 基准价。",
-        "discipline": "条件研究门槛 P ≤ 17.37 元，按 (Base+2×Bear)/3 反推；是研究假设，不是已认证买入区，悲观价不保证最大损失。",
-        "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-26 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {
@@ -151434,246 +150277,178 @@
       "market": "cn",
       "code": "688301",
       "name": "奕瑞科技",
-      "sector": "医药卫生",
-      "currency": "CNY",
       "asOf": "2026-12-24",
+      "currency": "CNY",
+      "status": "conditional",
       "price": {
         "value": 63.48,
-        "date": "2026-12-24",
         "currency": "CNY",
-        "source": "snap-cn"
+        "date": "2026-12-24",
+        "source": "quote"
       },
       "priceRef": {
         "key": "cn:688301",
         "closeDate": "2026-12-24"
       },
-      "status": "conditional",
       "value": {
-        "low": 32.57,
-        "base": 63.64,
-        "high": 100.57,
+        "low": 31.96,
+        "base": 62.72,
+        "high": 104.72,
         "kind": "future",
         "date": "2027-12-31",
         "primaryMethod": "PE"
-      },
-      "comparison": {
-        "label": "2027-12-31 未折现情景相对报价的差额比例",
-        "priceValue": 63.48,
-        "priceDate": "2026-12-24",
-        "low": -0.4869,
-        "base": 0.0025,
-        "high": 0.5843
       },
       "methods": [
         {
           "name": "PE",
           "applicable": true,
-          "reason": "按原研究的盈利和市盈率逐档复算，目标日为 2027-12-31，未折现。",
-          "formula": "扣非滚动每股收益 × max(0.15, 1 + 2027 年增长假设) × 市盈率",
+          "reason": "按主业利润算，2022 至 2025 年底依次如下。64.40、56.07、31.18、34.56 倍。中间值约 45.3 倍。判断：基准取 28 倍，接近现在的 27.6 倍。悲观取 23.5 倍，考虑买家减单后设备闲置。",
+          "formula": "每股盈利 × PE × 汇率。报表和报价均用 CNY。",
           "inputs": {
-            "coreTTM": 667113138.68,
-            "capYi": 260.76,
-            "auditPrice": 83.2,
-            "koufeiEps0": 2.128540157162755,
-            "growthPercent": {
-              "low": -15,
-              "base": 15,
-              "high": 35
-            },
-            "approxSharesYi": 3.1341346153846152,
-            "researchHorizon": "2027-12-31",
-            "eps2027": [
-              1.8092591335883417,
-              2.447821180737168,
-              2.873529212169719
+            "fiscalYear": "FY2027",
+            "currency": "CNY",
+            "fx": 1,
+            "perShare": [
+              1.36,
+              2.24,
+              3.08
             ],
-            "researchMultiples": {
-              "low": 18,
-              "base": 26,
-              "high": 35
-            },
-            "researchPricesUnrounded": {
-              "low": 32.56666440459015,
-              "base": 63.64335069916637,
-              "high": 100.57352242594017
-            },
-            "vendorSensitivity": {
-              "quoteSymbol": "688301.SS",
-              "rawEpsForward": 3.40952,
-              "quotedShares": 313409395,
-              "epsTrailingTwelveMonths": 2.5,
-              "epsForward": 3.40952,
-              "researchMultiples": {
-                "low": 18,
-                "base": 26,
-                "high": 35
-              },
-              "researchScenarioEPS": {
-                "low": null,
-                "base": null,
-                "high": null
-              },
-              "yahooTrailingPE": 25.392,
-              "yahooForwardPE": 18.618458,
-              "priceUsed": 63.48,
-              "researchBase": "扣非 TTM 每股 2.129 元（6.67 亿元 ÷ 3.13 亿股），2027E 盈利假设 +15%（研究假设，非公司指引）→ EPS 2.448 元",
-              "researchMultiple": "26× PE（医疗器械类假设，未校准历史分位）",
-              "quoteAsOf": "2026-12-24",
-              "forecastPeriod": null,
-              "targetDate": null,
-              "kind": "undated",
-              "values": [
-                61.37,
-                88.65,
-                119.33
-              ],
-              "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）"
-            },
-            "retiredResearchAnchor": true,
-            "horizonChecks": []
+            "multiples": [
+              23.5,
+              28,
+              34
+            ]
           },
-          "values": [
-            32.57,
-            63.64,
-            100.57
-          ],
           "sourceIds": [
-            "research-report",
-            "research-audit",
-            "yahoo-batch"
+            "filing-1",
+            "filing-2",
+            "filing-3",
+            "filing-4",
+            "filing-5",
+            "filing-6",
+            "filing-7",
+            "filing-8",
+            "filing-9",
+            "filing-10",
+            "filing-11"
+          ],
+          "values": [
+            31.96,
+            62.72,
+            104.72
           ]
         },
         {
           "name": "PEG",
-          "applicable": true,
-          "reason": "利润增速 38%（Lynch 研究口径，非独立一致预期）；PEG 与 PE 共享增长假设，不算两份独立证据；目标 PEG 无同口径依据，未计值",
-          "formula": "PE ÷ EPS 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": 38,
-            "yahooForwardPE": 18.618458,
-            "currentForwardPEComputed": 18.62
-          },
-          "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
-        },
-        {
-          "name": "PB",
           "applicable": false,
-          "reason": "研发管线与品牌主导，账面值约束弱；不以PB定价",
-          "formula": "普通股 BVPS × 合理 PB（银行/保险用稳态PB=(ROE−g)/(CoE−g)，须有同口径依据）",
-          "inputs": {
-            "bookValuePerShare": 27.372,
-            "yahooPriceToBook": null,
-            "researchMultiples": null,
-            "researchBvpSubstitute": null,
-            "currency": "CNY"
-          },
-          "values": null,
-          "sourceIds": [
-            "yahoo-batch",
-            "research-cn"
-          ]
-        },
-        {
-          "name": "DCF",
-          "applicable": false,
-          "reason": "dcf-prefill 未覆盖（cn 832 家中仅 300 家），缺多年收入/经营现金流/资本开支原值，无法构建可复算 DCF",
-          "formula": "FCFF/WACC 或 FCFE/股权成本：显式期增长+利润率+再投资+税+终值（终值增长配再投资）+净债务/少数权益桥",
-          "inputs": {
-            "covered": false,
-            "ocfCapexYears": 0,
-            "simpleFcfPositiveYears": 0,
-            "beta": null,
-            "fcfYieldMedianPct": null
-          },
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
+          "inputs": {},
           "values": null,
           "sourceIds": []
         },
         {
-          "name": "SOTP",
+          "name": "PB",
           "applicable": false,
-          "reason": "未见需分部加总的控股折价/多元资产证据；SOTP 无额外依据，不硬凑 NAV",
-          "formula": "各分部适用价值（PE/PB/NAV/中周期）→ 一次股权桥：扣总部成本与亏损业务投入，不重复扣债/加现金",
-          "inputs": {
-            "segmentsFromResearch": [
-              "探测器",
-              "硅基微显示背板",
-              "核心部件",
-              "综合解决方案/技术服务",
-              "配件"
-            ],
-            "bridgeClosed": false
-          },
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "research-cn"
-          ]
+          "sourceIds": []
         }
       ],
-      "quality": "原研究口径（未重核）：低：扣非亏损、现金为负或口径波动大，盈利可见度未闭合；探测器57.1%，营收+57%但扣非+15%；待验证的护城河：探测器57.1%，营收+57%但扣非+15%；需份额、客户认证、成本或定价权证据，行业地位标签本身不构成证明。ROIC 4.1% 可作旁证。",
-      "pricing": "按原研究的盈利和市盈率逐档复算，目标日为 2027-12-31，未折现。三档分别为 32.57 / 63.64 / 100.57 元。原稿写于 2026-10-07，仅作条件情景参考。",
-      "expectations": "原稿按市值和当时股价估算股本，扣非滚动每股收益为 2.129 元，三档增长假设为 -15% / 15% / 35%。参考股本为 3.1341 亿股，基准每股收益约 2.448 元。",
-      "risk": "下一份财报验证：探测器毛利、扣非；若扣非同比转负或亏损扩大，下修盈利假设。现金验证：若累计经营现金净额低于归母或转负，撤回高现金转化假设；经营现金不等于自由现金流。扩产摊销；硅基微显示背板新业务",
+      "quality": "现价已经高过基准价，基准低约 1%。跌到 42.2 元左右再看。",
+      "pricing": "推算：假设全年收入约 35 亿元。每百元留下约 20 元主业利润。约赚 7.02 亿元，每股约 2.24 元。",
+      "expectations": "若期末股价与报价相同，按基准 28 倍 PE 反推，每股盈利需达到 2.267 CNY。基准假设为 2.24，均非市场一致预期。",
+      "risk": "背板买家少提货，新厂就可能开不满。 6 月末背板项目还有约 15.3 亿元列作在建工程。 设备开始使用后，每年都要从收入里扣一部分设备成本。 前三季做生意收到的净现金比一年前少约 33%。",
       "assumptions": [
-        "三档市盈率为 18 / 26 / 35 倍，沿用研究假设。",
-        "供应商前瞻 EPS 为 3.40952 元，约为原稿基准的 1.39 倍。预测财年未明确，旧测算仅留作对照。"
+        "2027 年每股主业利润（推算）。去掉一次性收支，按现在的 3.13409 亿股算。",
+        "报表和报价均用 CNY。",
+        "背板客户减单，探测器也降价。利润接近 2024 年的 4.39 亿元。",
+        "背板温和增长，新设备的成本开始分年扣。",
+        "探测器多卖，背板合格品更多，工厂也开得更满。"
       ],
       "missing": [
-        "原稿提示营收同比波动 >40–50%",
-        "一手财报与公司公告未在本批次逐家重读（仅供应商 TTM/前瞻 EPS、BVPS 与原研究导出）",
-        "DCF 辅锚不适用或未覆盖：dcf-prefill 未覆盖（cn 832 家中仅 300 家），缺多年收入/经营现金流/资本开支原值，无法构建可复算",
-        "需用最新财报及摊薄股本复核原稿的盈利和倍数。"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "snap-cn",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情，供应商最后报价，非交易所认证收盘）",
-          "url": "src/data/companyMarketSnapshot.json",
+          "id": "filing-1",
+          "title": "奕瑞科技 2026-10-30 三季报",
+          "url": "https://pdf.dfcfw.com/pdf/H2_AN202610291831177594_1.pdf",
+          "asOf": "2026-10-30"
+        },
+        {
+          "id": "filing-2",
+          "title": "奕瑞科技 2026-08-14 半年报",
+          "url": "https://pdf.dfcfw.com/pdf/H2_AN202608131827948358_1.pdf",
+          "asOf": "2026-08-14"
+        },
+        {
+          "id": "filing-3",
+          "title": "奕瑞科技 2026-03-31 披露的 2025 年年报",
+          "url": "https://pdf.dfcfw.com/pdf/H2_AN202603301820878716_1.pdf",
+          "asOf": "2026-03-31"
+        },
+        {
+          "id": "filing-4",
+          "title": "奕瑞科技 7月7日赎回结果，第3页",
+          "url": "https://pdf.dfcfw.com/pdf/H2_AN202607061826750205_1.pdf",
+          "asOf": "2026-07-07"
+        },
+        {
+          "id": "filing-5",
+          "title": "奕瑞科技 2026-11-17太平洋11.03亿",
+          "url": "https://pdf.dfcfw.com/pdf/H3_AP202611171831772354_1.pdf",
+          "asOf": "2026-11-17"
+        },
+        {
+          "id": "filing-6",
+          "title": "奕瑞科技 2026-11-05国信证券10.11亿",
+          "url": "https://pdf.dfcfw.com/pdf/H3_AP202611051831442733_1.pdf",
+          "asOf": "2026-11-05"
+        },
+        {
+          "id": "filing-7",
+          "title": "奕瑞科技 2026-11-03华安证券10.89亿",
+          "url": "https://pdf.dfcfw.com/pdf/H3_AP202611031831361992_1.pdf",
+          "asOf": "2026-11-03"
+        },
+        {
+          "id": "filing-8",
+          "title": "奕瑞科技 2026-09-03国盛证券10.80亿",
+          "url": "https://pdf.dfcfw.com/pdf/H3_AP202609031828958236_1.pdf",
+          "asOf": "2026-09-03"
+        },
+        {
+          "id": "filing-9",
+          "title": "奕瑞科技 2026-08-19中邮证券10.53亿",
+          "url": "https://pdf.dfcfw.com/pdf/H3_AP202608191828143108_1.pdf",
+          "asOf": "2026-08-19"
+        },
+        {
+          "id": "filing-10",
+          "title": "奕瑞科技 2026-04-20中银证券10.28亿",
+          "url": "https://pdf.dfcfw.com/pdf/H3_AP202604201821341113_1.pdf",
+          "asOf": "2026-04-20"
+        },
+        {
+          "id": "filing-11",
+          "title": "奕瑞科技 年报预约披露记录",
+          "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_PUBLIC_BS_APPOIN&columns=ALL&filter=(SECURITY_CODE=%22688301%22)&sortColumns=REPORT_DATE&sortTypes=-1&pageSize=1",
           "asOf": "2026-12-24"
         },
         {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（原始 trailingEps/forwardEps/bookValue、前瞻一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
           "asOf": "2026-12-24"
-        },
-        {
-          "id": "research-cn",
-          "title": "历史导出，仅供对照。本次取值见方法输入与当期研究情景",
-          "url": "research/comprehensive-valuation-2026-10-22/universe-cn.json",
-          "asOf": "2026-10-22"
-        },
-        {
-          "id": "lynch",
-          "title": "Lynch 分类与增速（原研究；PE 行情字段 2026-10-20 核验，分类未按新报表重认证）",
-          "url": "public/data/lynch.json",
-          "asOf": "2026-10-20"
-        },
-        {
-          "id": "research-report",
-          "title": "原研究及三档假设",
-          "url": "research/cn-itucd-2026-10-07/688301.md",
-          "asOf": "2026-10-07"
-        },
-        {
-          "id": "research-audit",
-          "title": "原始计算底稿（按代码查找）",
-          "url": "research/cn-itucd-2026-10-07/audit.json",
-          "asOf": "2026-10-07"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/lib/valuation-cn-horizon.mjs",
-        "note": "已核原稿期限和三档算术，未重新认证盈利预测及当前价值。"
-      },
-      "legacy": {
-        "rating": "观察",
-        "headline": "观察：探测器57.1%，营收+57%但扣非+15%；扩产摊销；硅基微显示背板新业务。扣非 TTM PE 39.1×，赔率 不成立：现价 ≥ 基准价。",
-        "discipline": "条件研究门槛 P ≤ 42.93 元，按 (Base+2×Bear)/3 反推；是研究假设，不是已认证买入区，悲观价不保证最大损失。",
-        "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-26 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {
