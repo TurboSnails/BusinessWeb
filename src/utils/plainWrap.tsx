@@ -1,9 +1,9 @@
 import React from 'react'
 import '../styles/plain-card.css'
 
-const NUMBER_UNIT = /(\d{4}-\d{2}-\d{2}|\d{1,2} 月 \d{1,2} 日|A 股|\d[\d.,]*%? (?:万亿美元|亿美元|万美元|万亿元|亿港元|万港元|亿元|万元|美元|分钟|个百分点|[\u4e00-\u9fff]))/
+const NUMBER_UNIT = /(\d{4}-\d{2}-\d{2}|\d{1,2} 月 \d{1,2} 日|A 股|货币基金|红利低波|\d[\d.,]*%? (?:万亿美元|亿美元|万美元|万亿元|亿港元|万港元|亿元|万元|美元|分钟|个百分点|[\u4e00-\u9fff]))/
 
-/** 数字和后面的量词连在一起，不拆到两行：「8 条」「62 家」；日期也不拆：「12 月 25 日」，还有「A 股」。只加样式，文字不变 */
+/** 数字和后面的量词连在一起，不拆到两行：「8 条」「62 家」；日期也不拆：「12 月 25 日」，还有「A 股」「货币基金」。只加样式，文字不变 */
 export const glueNumbers = (text: string): React.ReactNode => {
   const parts = text.split(NUMBER_UNIT)
   return parts.length === 1 ? text : parts.map((part, i) => i % 2 ? <span key={i} className="nowrap-unit">{part}</span> : part)

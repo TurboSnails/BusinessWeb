@@ -18,6 +18,7 @@ import { useReviewedGates } from '../research/reviewedGates'
 import { cheapTask } from './cheapTask'
 import { DailyBoard } from './DailyBoard'
 import { dailyVerdict, type DailyRules, type Task } from './dailyHero'
+import type { NextDate } from './dateList'
 import './daily.css'
 
 export { dailyVerdict, type Task }
@@ -113,9 +114,9 @@ export function useDailyTasks(compact:boolean,owner?:OwnerSummary) {
   return {tasks,checking,nextReview,local,primary,result,retry} as const
 }
 
-export function DailyTasks({owner,children}:{owner?:OwnerSummary;children?:ReactNode}) {
+export function DailyTasks({owner,dates,children}:{owner?:OwnerSummary;dates?:NextDate[]|null;children?:ReactNode}) {
   const {tasks,checking,nextReview,local,primary,result,retry}=useDailyTasks(false,owner)
-  return <DailyBoard tasks={tasks} checking={checking} nextReview={nextReview} rules={owner?.rules} candidates={local.items}
+  return <DailyBoard tasks={tasks} checking={checking} nextReview={nextReview} rules={owner?.rules} dates={dates} candidates={local.items}
     onRetry={result?.problem?retry:undefined} links={{check:riskUrl(primary,'check'),simulate:riskUrl(primary,'simulate'),plan:planLink,ledger:local.noLedger}}>
     {children}</DailyBoard>
 }

@@ -31,6 +31,7 @@ import { loadDataJson } from '../../utils/dataJson'
 import type { OwnerSummary } from './DailyTasks'
 import type { Task } from './dailyHero'
 import { BIG_DROP_TASK, broadTasks, cbondTasks, holdOffTask, ownerBook, ownerCalendar, ownerTasks, premiumTask, recentReports, startTask, swingExitTasks, yearlyTask } from './ownerModel'
+import { nextDates } from './dateList'
 
 const SHORT = { us: 'SPY ', qqq: 'QQQ ', cn: 'A 股', hk: '港股' }
 
@@ -157,7 +158,7 @@ function useDomesticTasks(attempt: number, enabled: boolean, monthEnd: MonthEnd 
     ...cbondTasks({ bought, started, capital, now, forward: forwardSchema.safeParse(forward).data, alerts: alertsSchema.safeParse(alerts).data }),
     startTask(bought, now),
   ].filter(task => task !== null), [started, now, broadFile, held, capital, bought, forward, alerts])
-  return { bought, held, capital, shares, premium, domestic, monthlyBought, loading: enabled && !bothBought && !premiums || (started && broadFile === undefined) }
+  return { now, bought, held, capital, shares, premium, domestic, monthlyBought, loading: enabled && !bothBought && !premiums || (started && broadFile === undefined) }
 }
 
 /** 市场快览首屏的个股预警也列进每日决策，两页说法才对得上 */
@@ -179,7 +180,7 @@ export function useDailyOwner(day: string, { attempt = 0, lazyMarkets = false, n
   const marks = useOwnerMarks(rulesReady)
   const valuation = useOwnerValuation(rulesReady)
   const track = useEarningsTrack(rulesReady)
-  const { bought, held, capital, shares, premium, domestic, monthlyBought, loading: domesticLoading } = useDomesticTasks(attempt, rulesReady, monthEnd, plan)
+  const { now, bought, held, capital, shares, premium, domestic, monthlyBought, loading: domesticLoading } = useDomesticTasks(attempt, rulesReady, monthEnd, plan)
   const book = useMemo(() => ownerBook(marks), [marks])
   const value = useMemo(() => ownerValue(marks), [marks])
   const calendar = useMemo(() => ownerCalendar(valuation.status === 'done' ? valuation.file : valuation.status === 'loading' ? undefined : null, day), [valuation, day])
@@ -199,5 +200,9 @@ export function useDailyOwner(day: string, { attempt = 0, lazyMarkets = false, n
     tasks: [...tasks, ...(stock ? [stock] : []), ...(bigDrop ? [BIG_DROP_TASK] : [])], checking, nextReview: plan?.review ?? null,
     rules: { loading, monthlyBought, plan, monthEnd, cap, signals, awaiting: ready ? { month: awaitMonth, ready } : null },
   }), [tasks, stock, bigDrop, checking, loading, plan, monthEnd, cap, signals, awaitMonth, ready, monthlyBought])
-  return { owner, rulesReady, book, value, calendar, reports, plan, loading, markets, boughtCount: bought.length, heldCount: held.length }
+  const dates = useMemo(() => checking ? null : nextDates({
+    now, officialMonth: awaitMonth || (plan?.review?.slice(0, 7) ?? null), monthEnd, bought, capital, premiumReady: premium?.tone === 'watch',
+    report: calendar.status === 'ready' ? calendar.next : null,
+  }), [checking, now, awaitMonth, plan, monthEnd, bought, capital, premium, calendar])
+  return { owner, dates, rulesReady, book, value, calendar, reports, plan, loading, markets, boughtCount: bought.length, heldCount: held.length }
 }

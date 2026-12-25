@@ -7,7 +7,10 @@ import { tierReadyText } from '../combined-strategy/freshness'
 import { ALERT_LABEL } from '../candidates/alerts'
 import type { CandidateItem } from '../candidates/validation'
 import type { TriggerLine } from '../invest-desk/decisionMonthEnd'
+import { glueNumbers } from '../../utils/plainWrap'
 import { dailyHero, TASK_LABEL, triggerPosition, type DailyHero, type DailyRules, type Task } from './dailyHero'
+import type { NextDate } from './dateList'
+import { NextDates } from './NextDates'
 import { useCandidateCounts } from './useCandidateCounts'
 
 const DOT: Record<Task['tone'], string> = {
@@ -59,7 +62,7 @@ function Hero({ hero, rules }: { hero: DailyHero; rules?: DailyRules }) {
       <div className={line ? 'rf-hero__body dr-focus--chart' : 'rf-hero__body'}>
         <div>
           <div role="status" className="dr-focus__head">
-            <h2 className="rf-hero__title">{title}</h2>
+            <h2 className="rf-hero__title">{glueNumbers(title)}</h2>
             {lead && <p className={state === 'gap' ? 'rf-sub' : 'rf-tag'}>{lead}</p>}
           </div>
           {body.map(text => <p className="rf-hero__text" key={text}>{text}</p>)}
@@ -97,7 +100,9 @@ function CandidateRow({ items }: { items: CandidateItem[] }) {
     title={alerts.map(k => ALERT_LABEL[k] + ' ' + counts[k]).join(' · ') || '暂未发现其他触发项'} note={coverageGap || '按本机估值和条件价核对'}/>
 }
 
-export function DailyBoard({ tasks, checking, nextReview, rules, candidates, onRetry, links, children }: {
+export function DailyBoard({ tasks, checking, nextReview, rules, dates, candidates, onRetry, links, children }: {
+  /** 接下来几件事；null 表示还在核对，不传就不显示 */
+  dates?: NextDate[] | null
   tasks: Task[]; checking: boolean; nextReview: string | null; rules?: DailyRules; candidates: CandidateItem[]
   /** 穿透数据读取有问题时提供 */
   onRetry?: () => void
@@ -110,6 +115,7 @@ export function DailyBoard({ tasks, checking, nextReview, rules, candidates, onR
   const count = rows - hero.rest.filter(optional).length
   return <>
     <Hero hero={hero} rules={rules}/>
+    {dates !== undefined && <NextDates dates={dates} starting={hero.starting}/>}
     <section className="rf-section rf-panel" aria-label="今日投资事项">
       <div className="rf-panel__bar"><h2>另外留意</h2><p className="rf-sub">{count > 0 && `${count} 件 · `}模拟组合与本机记录 · 本机金额不显示</p></div>
       {rows ? <ul>

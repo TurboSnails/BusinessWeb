@@ -10,7 +10,7 @@ export type Task = {
   title: string; note: string; to: string; tone: keyof typeof TASK_LABEL
   details?: string[]
   /** 单独展示或优先处理的事项 */
-  kind?: 'reduce' | 'tier-change' | 'month-end' | 'offset' | 'no-plan' | 'month-gap' | 'calendar' | 'cheap' | 'start'
+  kind?: 'reduce' | 'tier-change' | 'month-end' | 'offset' | 'no-plan' | 'month-gap' | 'calendar' | 'cheap' | 'start' | 'start-now'
 }
 
 export type DailyRules = {
@@ -57,11 +57,14 @@ export type DailyHero = {
   /** 正式档位一行；没有规则数据的场合为 null */
   official: string | null
   notes: string[]
+  /** 正在说今天先买什么，「接下来几件事」不用再说 */
+  starting: boolean
   rest: Task[]
 }
 
 const NO_PLAN = '股票比例的最新结果还没拿到。拿到以前先不变，不用操作。'
 const STRATEGY = '/invest/strategy'
+export const NOT_STARTED = '按方案买还没开始。'
 /** 换档只影响按月调整的那部分标普（规则③）；还没买入时连这部分也不用动 */
 export const TIER_SCOPE = '方案里每月调一次的那份标普，你还没买，没有东西要卖。'
 
@@ -100,11 +103,13 @@ export function dailyHero({ tasks, checking, nextReview, rules }: {
   const waiting = !!rules && (rules.loading || !rules.monthEnd) && !urgent
 
   const capNote = plan && rules!.cap !== 100 ? capText(rules!.cap, plan.share) + '。' : null
-  const build = (hero: Omit<DailyHero, 'official' | 'notes' | 'rest' | 'why'> & { why?: string[] }, shown: Task | null, notes: (string | null)[] = []): DailyHero => ({
+  const build = (hero: Omit<DailyHero, 'official' | 'notes' | 'starting' | 'rest' | 'why'> & { why?: string[] }, shown: Task | null, notes: (string | null)[] = []): DailyHero => ({
     why: [], ...hero,
     official: !rules ? null : shown?.kind === 'no-plan' && !rules.awaiting ? '正式档位：待核对。' : officialText(rules),
     notes: [...notes, capNote].filter((n): n is string => !!n),
-    rest: tasks.filter(t => t !== shown && t.kind !== 'calendar' && !(t.kind === 'no-plan' && rules))
+    starting: shown?.kind === 'start-now',
+    // 哪天能开始买，「接下来几件事」里有
+    rest: tasks.filter(t => t !== shown && t.kind !== 'calendar' && t.kind !== 'start' && t.kind !== 'start-now' && !(t.kind === 'no-plan' && rules))
       .map(t => t.kind === 'month-end' ? { ...t, note: t.note + scope } : t),
   })
 
@@ -137,6 +142,14 @@ export function dailyHero({ tasks, checking, nextReview, rules }: {
     state: 'wait', lead: '月底已正式定档', title: confirmed.title, body: [confirmed.note], line: null,
     link: { to: confirmed.to, label: '查看本月配置' },
   }, confirmed, [month])
+
+  // 今天就能买的那两样还没买：先说这件，不然大标题写「不用操作」、下面又说「今天可以先买」
+  const start = tasks.find(t => t.kind === 'start-now')
+  if (start) return build({
+    state: 'wait', lead: start.title.startsWith(NOT_STARTED) ? '按方案买还没开始' : '还差这一样没买', title: start.title.replace(NOT_STARTED, ''),
+    body: [start.note + '其余几样在等什么，表里也写了。', '买完在表里勾上「买好了」，这里就不再提。不想买就不用管。'],
+    line: null, link: { to: start.to, label: '看买多少' },
+  }, start, [month])
 
   // 月底可能换档：月中什么都不用做，先说这句，再说哪天看、会怎样
   const change = tasks.find(t => t.kind === 'month-end')

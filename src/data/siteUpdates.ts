@@ -10,6 +10,13 @@ export interface SiteUpdate {
 // 使用中文描述结果和使用方式，不从 Git 提交、构建或日常数据刷新自动生成。
 export const SITE_UPDATES: readonly SiteUpdate[] = [
   {
+    id: 'next-dates-2026-12-26',
+    date: '2026-12-26',
+    title: '首页多了一张「接下来几件事」：哪天买什么、哪天看结果，一眼看完',
+    description: '首页、投资页和每日决策都有这张表，按日子排好，点一下就到要看的地方。能动手的日子，最上面直接写今天可以先买什么；买好了在金额表里勾一下，就不再提。',
+    href: '/',
+  },
+  {
     id: 'close-review-2026-12-26',
     date: '2026-12-26',
     title: '又看完 52 家公司的最新财报：还是没有一家够便宜',

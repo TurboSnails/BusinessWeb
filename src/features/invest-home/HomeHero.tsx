@@ -9,8 +9,10 @@ import { riskUrl } from '../portfolio-risk/healthModel'
 import { useDailyTasks } from './DailyTasks'
 import { dailyHero, TASK_LABEL, type DailyHero, type Task } from './dailyHero'
 import type { OwnerBook } from './ownerModel'
+import { NextDates } from './NextDates'
 import { useDailyOwner } from './useDailyOwner'
 import { hold } from '../../utils/hold'
+import { glueNumbers } from '../../utils/plainWrap'
 import { useLocalDay } from './useLocalDay'
 
 const DOT: Record<Task['tone'], string> = {
@@ -55,7 +57,7 @@ export function TodayFocus({ hero }: { hero: DailyHero }) {
   return <section className="hh-today" data-state={hero.state} aria-label="今天最重要的事">
     <div role="status">
       {hero.lead && <p className="rf-tag">{hero.lead}</p>}
-      <h2 className="rf-hero__title">{hero.title}</h2>
+      <h2 className="rf-hero__title">{glueNumbers(hero.title)}</h2>
     </div>
     {hero.body.map(text => <p key={text} className="rf-hero__text">{here(text)}</p>)}
     {quiet && hero.official ? <details className="rf-why"><summary>为什么这么说</summary>{basis}</details> : basis}
@@ -67,7 +69,7 @@ export function TodayFocus({ hero }: { hero: DailyHero }) {
 }
 
 function Today({ day, onDecisionReady }: { day: string; onDecisionReady?: () => void }) {
-  const { owner, book, value, rulesReady } = useDailyOwner(day, { lazyMarkets: true })
+  const { owner, dates, book, value, rulesReady } = useDailyOwner(day, { lazyMarkets: true })
   const { tasks, checking, nextReview, primary, result, retry } = useDailyTasks(true, owner)
   useEffect(() => {
     if (rulesReady && !checking) onDecisionReady?.()
@@ -79,6 +81,7 @@ function Today({ day, onDecisionReady }: { day: string; onDecisionReady?: () => 
       <TodayFocus hero={hero}/>
       <HoldingsSummary book={book} value={value}/>
     </div></div>
+    <NextDates dates={dates} starting={hero.starting}/>
     <details className="rf-panel rf-fold hh-rest">
       <summary>
         <span className="rf-mono"><ClipboardCheck className="rf-icon" aria-hidden="true"/></span>

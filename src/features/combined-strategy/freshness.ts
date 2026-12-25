@@ -24,7 +24,7 @@ export function confirmedOfficialMonth(official: Official, today: string): strin
 }
 
 /** 某月底定档最晚哪天能在页面上看到（北京时间）：见 GRACE_DAYS 的说明。任务早上 7 点前后跑完，上线再留几小时 */
-function tierReadyDay(month: string): { iso: string; text: string } {
+export function tierReadyDay(month: string): { iso: string; text: string } {
   const [y, m] = month.split('-').map(Number)
   const weekday = new Date(Date.UTC(y, m, 1)).getUTCDay()
   const day = weekday === 6 ? 1 : weekday === 0 ? 3 : 2

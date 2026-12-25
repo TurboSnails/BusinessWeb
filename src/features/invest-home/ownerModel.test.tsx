@@ -121,8 +121,10 @@ describe('作者模拟组合', () => {
 
   it('还没买的人知道哪天能先买什么；两样都买了就不再提', () => {
     const sat = new Date('2026-12-26T09:00:00+08:00')
-    expect(startTask([], sat)).toMatchObject({ title: '按方案买还没开始。12 月 28 日可以先买货币基金和红利低波', tone: 'info' })
-    expect(startTask(['cash'], new Date('2026-12-28T10:00:00+08:00'))!.title).toBe('今天可以先买红利低波')
+    expect(startTask([], sat)).toMatchObject({ title: '按方案买还没开始。12 月 28 日可以先买货币基金和红利低波', tone: 'info', kind: 'start' })
+    expect(startTask(['cash'], new Date('2026-12-28T10:00:00+08:00'))).toMatchObject({ title: '今天可以先买红利低波', kind: 'start-now' })
+    // 收盘后今天买不了，说下一个能买的日子
+    expect(startTask(['cash'], new Date('2026-12-28T15:30:00+08:00'))).toMatchObject({ title: '12 月 29 日可以先买红利低波', kind: 'start' })
     expect(startTask(['cash', 'lowvol'], sat)).toBeNull()
   })
 

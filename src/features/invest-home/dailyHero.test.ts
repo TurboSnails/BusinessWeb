@@ -23,6 +23,17 @@ describe('深色块放哪件事', () => {
     expect(hero.rest.map(t => t.title)).toEqual(['添加关注公司'])
   })
 
+  it('今天就能先买的那两样没买：大标题先说这件，不再写「今天不用操作」；月底换档留在另外留意', () => {
+    const start: Task = { title: '按方案买还没开始。今天可以先买货币基金和红利低波', note: '不用等信号。', to: '/table', tone: 'info', kind: 'start-now' }
+    const hero = run([monthTask, start], rules({ monthEnd: change }))
+    expect(hero).toMatchObject({ state: 'wait', starting: true, lead: '按方案买还没开始', title: '今天可以先买货币基金和红利低波', link: { to: '/table', label: '看买多少' } })
+    expect(text(hero)).not.toContain('今天不用操作')
+    expect(hero.rest.map(t => t.title)).toEqual([monthTask.title])
+    // 休市或收盘后只说哪天能买，今天仍然不用动；有事要先处理时排在后面
+    expect(run([monthTask, { ...start, kind: 'start' }], rules({ monthEnd: change })).title).toBe('今天不用操作')
+    expect(run([task('watch', '财报后核对'), start]).title).toBe('财报后核对')
+  })
+
   it('已触发的减仓在等行情时也显示，只有依据放进折叠区', () => {
     const reduce: Task = { ...task('watch', '甲公司先减一半', 'reduce'), note: '甲公司已触发减仓，先减一半。', details: ['财报已达到减仓条件。'] }
     const hero = run([reduce], rules({ loading: true, monthEnd: null }), true)

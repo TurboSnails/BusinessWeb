@@ -1,0 +1,15 @@
+/* 接下来几件事：左边哪天，右边做什么 */
+.nd { margin: 14px 0; padding: 14px 18px 8px; border: 1px solid var(--border-subtle); border-radius: 14px; background: var(--bg-card); line-height: 1.6; }
+.nd__title { display: flex; align-items: center; gap: 7px; margin: 0 0 4px; font: 650 16px/1.5 var(--font-sans); color: var(--text-primary); }
+.nd__title svg { color: var(--accent-ink); }
+.nd__list { margin: 0; padding: 0; list-style: none; }
+.nd__list li + li { border-top: 1px solid var(--border-subtle); }
+.nd__list a { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 12px; padding: 10px 0; color: var(--text-primary); text-decoration: none; font-size: 15px; }
+.nd__list b { font-weight: 650; color: var(--accent-ink); }
+.nd__list a:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.nd__list a:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; border-radius: 6px; }
+/* 首页卡片里已经有边框，不再套一层 */
+.dc-local .nd { margin: 0 0 12px; padding: 4px 0 0; border: 0; background: none; }
+@media (max-width: 480px) {
+  .nd__list a { grid-template-columns: 1fr; gap: 1px; padding: 9px 0; }
+}

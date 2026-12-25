@@ -20,7 +20,7 @@ import type { MonthlyShares } from '../investment-plan/components/refillReading'
 import { DOMESTIC_TABLE, PURCHASES, type Purchase } from '../investment-plan/domesticProgress'
 import { ASSET_CAP_PCT } from '../plan/decisionLines'
 import { CBOND_COUNT, CBOND_LOT, PREMIUM_LINE, cautiousShare, domesticAmounts, limitText, premiumDate, premiumState, sharesReadyDay, wan, type PremiumReading } from '../investment-plan/ownerPlanDomestic'
-import type { DailyRules, Task } from './dailyHero'
+import { NOT_STARTED, type DailyRules, type Task } from './dailyHero'
 
 /** 偏离目标多少个百分点算要复核，与持仓表的提示线一致 */
 const DRIFT_ALERT = 1.5
@@ -193,14 +193,20 @@ export function tierAction(bought: readonly Purchase[], capital: number | null, 
   return `按月那份标普从 ${wan(from)}调到 ${wan(to)}：${move(`约 ${wan(Math.abs(to - from))}`)}`
 }
 
-/** 货币基金和红利低波不用等信号：没买就说哪天能买 */
-export function startTask(bought: readonly Purchase[], now: Date): Task | null {
+/** 货币基金和红利低波不用等信号：还差哪样、最近哪天能买 */
+export function startDay(bought: readonly Purchase[], now: Date) {
   const left = (['cash', 'lowvol'] as const).filter(id => !bought.includes(id))
-  const buyDay = nextBuyDay(now)
-  if (!left.length || !buyDay) return null
+  const day = nextBuyDay(now)
+  return left.length && day ? { left, day } : null
+}
+export function startTask(bought: readonly Purchase[], now: Date): Task | null {
+  const start = startDay(bought, now)
+  if (!start) return null
+  const { left, day } = start
+  const today = day === beijingDate(now)
   return {
-    title: `${bought.length ? '' : '按方案买还没开始。'}${buyDay === beijingDate(now) ? '今天' : monthDay(buyDay)}可以先买${left.map(id => PURCHASES[id]).join('和')}`,
-    note: '不用等信号，也不用等月底结果。买多少看金额表。', to: DOMESTIC_TABLE, tone: 'info', kind: 'start',
+    title: `${bought.length ? '' : NOT_STARTED}${today ? '今天' : monthDay(day)}可以先买${left.map(id => PURCHASES[id]).join('和')}`,
+    note: '不用等信号，也不用等月底结果。买多少看金额表。', to: DOMESTIC_TABLE, tone: 'info', kind: today ? 'start-now' : 'start',
   }
 }
 
