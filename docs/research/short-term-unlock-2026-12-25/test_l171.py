@@ -24,3 +24,25 @@ def test_signal_boundaries():
 def test_source_window():
     x=lift_data()
     assert x.free_date.max()<=END<CUT and len(x)>10000
+
+
+def test_closest_excludes_same_day_unlock_and_other_board():
+    from audit171 import neighbors
+    age=np.array([900,902,915,901,905,908,906,901,1300])
+    board=np.array([1,2,1,1,1,1,1,1,1])
+    other=np.array([0,1,1,1,1,1,1,0,1],bool)
+    ids=neighbors(age,np.ones(9),np.zeros(9),board,other,0)
+    assert set(ids)=={2,3,4,5,6}
+    other[2]=False
+    assert not len(neighbors(age,np.ones(9),np.zeros(9),board,other,0))
+
+
+def test_accounts_and_filters():
+    from l171 import HERE,RULES,json
+    main=json.loads((HERE/'results.json').read_text())['results']
+    assert list(main)==RULES
+    for row in main.values():
+        assert row['signals']>=row['n']>=row['days']
+        assert row['account']['end_positions']==0
+        assert row['account']['mean_exposure']<=row['account']['peak_exposure']<=1
+        assert row['candidate']==(row['screen'] and row['holm']<=.05)
