@@ -71,3 +71,26 @@ def test_replay():
             assert np.average(use[key],weights=w)==pytest.approx(a[key]['mean'])
         assert a['account']['nav']-1e6==pytest.approx(a['account']['net_profit'])
         assert a['holm']>=a['p']
+
+def test_cash_accounts_and_intervals():
+    main=json.loads((HERE/'results.json').read_text())
+    cash=json.loads((HERE/'account.json').read_text())
+    for k,a in cash['accounts'].items():
+        prior=main['results'][k]['account']
+        assert a['filled']==prior['counts']['buys']
+        assert a['ranked']==sum(a['missed'].values())+a['filled']
+        assert a['gross']-a['slip']-a['tax']==pytest.approx(a['pnl'],abs=.01)
+        assert a['paid']*a['weighted']==pytest.approx(prior['net_profit'],abs=.01)
+    for k,v in cash['directions'].items():
+        assert v['diff']==pytest.approx(main['directions'][k]['difference'])
+        assert v['low']<v['diff']<v['high']
+
+def test_report_inputs():
+    from tables182 import render
+    assert (HERE/'TABLES.md').read_text()==render()
+    ev=pd.read_csv(HERE/'events.csv.gz',dtype={'code':str})
+    x=ev[ev.day.str.startswith('2022-')]
+    a=json.loads((HERE/'replay.json').read_text())
+    assert a['stock_days']==len(x)
+    assert a['P0']==x.P0.sum() and a['P2']==x.P2.sum()
+    assert a['net_buy']==x.B3.sum() and a['net_sell']==x.B4.sum()
