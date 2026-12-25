@@ -14,6 +14,8 @@ description: 写 BusinessWeb 博客的「每周行情讲解」：并行深挖站
 - slug：`weekly-market-review-YYYY-MM-DD`（用该周周五日期）。若同周已发过，改为修订（更新 `updatedAt`），不要重复发。
 - **标题必须写清年份、周区间与本周主题**（格式见 article-template.md）。
 - **AI 题材是固定专题**，篇幅约占三分之一，额外派两个子代理：站内 AI 产业链数据（ai-data.md）与 AI 新闻核实（ai-news.md），任务模板见 agent-briefs.md。
+- **读者是外行**：全文用大白话、1,500–2,200 字（用户 2026-12 起要求）。收集资料可以很专业，成稿不行。
+- **Codex 额度宽裕时整条交给它**（2026-12-26 实测顺）：三路 `codex exec` 只读收集（美股+跨资产+规则、A 股+港股+新闻、AI）→ 一路写稿 → 另一路逐句核对；主会话只做交叉核对、改稿和发布。
 - 用户已授权：写完、Codex 审查改完后**直接发布**，不用再等确认。
 
 ## 流程
@@ -28,7 +30,7 @@ description: 写 BusinessWeb 博客的「每周行情讲解」：并行深挖站
    - `ai-data.md` 站内 AI 产业链数据（Token、算力与存储价格、AI 个股与板块、站内 AI 评级、模拟组合 AI 席位）
    - `ai-news.md` 本周 AI 新闻与核实、叙事归纳、AI 日程
 3. **交叉核对**（自己做，不派）：同一数字在两份报告里不一致时回到数据文件核对；`status=partial` 或缺数据的读数必须在正文标注；网上说法与站内数据冲突的列入「不确定」。拿不准的结论去找 Codex 讨论（Orca worker，只读）。
-4. **写稿**：按 [references/article-template.md](references/article-template.md) 的结构写，文件 `src/content/blog/posts/<slug>.md`，并在 `src/content/blog/manifest.json` 加条目（`category: "投资"`，`tags` 含 `周报`；`status: "published"`；`publishedAt` 为实际发布日）。字数 2500–4500。
+4. **写稿**：按 [references/article-template.md](references/article-template.md) 的结构写，文件 `src/content/blog/posts/<slug>.md`，并在 `src/content/blog/manifest.json` 加条目（`category: "投资"`，`tags` 含 `周报`；`status: "published"`；`publishedAt` 为实际发布日）。正文 1,500–2,200 字。
 5. **Codex 审查**：用 Orca 起 Codex worker（只读），按 [references/review-checklist.md](references/review-checklist.md) 逐条核对数字与数据文件、口径、措辞合规，报告写到 `/tmp/weekly/review.md`。逐条处理：改正、或在回复里说明不改的理由。数字类问题一律回到数据文件核对后再改。
 6. **发布**：`node scripts/generate-blog-catalog.mjs`（或 `npm run build` 自动生成），跑 `npx vitest run src/features/blog src/pages/Blog` 与 `npm run typecheck`；提交只含文章与 manifest（生成文件若被跟踪也一起），推 `main`，按 AGENTS.md 核对 `git ls-remote origin main deploy` 与线上 `/blog/<slug>` 实际打开。
 7. **收尾**：把这次发现的数据缺口或口径问题记到回复里；若数据地图有变（文件改名、新数据集），更新 `references/data-map.md`。
@@ -41,4 +43,4 @@ description: 写 BusinessWeb 博客的「每周行情讲解」：并行深挖站
 - 区分**回测**与**前推**：前推只有几天/几期的，不下结论。
 - 不出现个人金额、本机账本或计划内容（站点公开）；作者模拟组合可以写比例。
 - 不确定的写进「不确定与数据缺口」，不硬下结论。
-- 语言：中文，短句，先结论后依据；术语第一次出现时用一句白话解释。
+- 语言：中文，大白话短句，先说结论；不用英文缩写、规则编号和行话，非用不可时当场解释。写法清单见 article-template.md。
