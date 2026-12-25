@@ -1,0 +1,222 @@
+[
+  {
+    "url": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2004/ofg110304.pdf",
+    "sha256": "4040533ea70ec9bb6922d5823dd03ec085049968f2ac8b65d8bdbe3c6c45060d",
+    "day": "2004-11-08",
+    "term": "3-Year",
+    "original": "5-Year",
+    "cusip": "912828AN0",
+    "announced": "912828AN0",
+    "term_found": true,
+    "date_found": true
+  },
+  {
+    "url": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2013/A_20130822_4.pdf",
+    "sha256": "9cbd787ff9adc76783564feaa3550ac63abdf9c4ff3db2dc60d63eef01cf1491",
+    "day": "2013-08-28",
+    "term": "5-Year",
+    "original": "7-Year",
+    "cusip": "912828RE2",
+    "announced": "912828VT4",
+    "term_found": true,
+    "date_found": true
+  },
+  {
+    "url": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2013/A_20130919_2.pdf",
+    "sha256": "2b7fa3f21bee26df04302e61abb1c287825f82df63b670e3d9dcf7c9ea442986",
+    "day": "2013-09-25",
+    "term": "5-Year",
+    "original": "7-Year",
+    "cusip": "912828RH5",
+    "announced": "912828VX5",
+    "term_found": true,
+    "date_found": true
+  },
+  {
+    "url": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2015/A_20150521_4.pdf",
+    "sha256": "b2b2ff022bd0318879a20a1af98c02583945dd07929ba90ed2571671988efe20",
+    "day": "2015-05-26",
+    "term": "2-Year",
+    "original": "5-Year",
+    "cusip": "912828SY7",
+    "announced": "912828XC9",
+    "term_found": true,
+    "date_found": true
+  },
+  {
+    "url": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2015/A_20150820_4.pdf",
+    "sha256": "bdf7dde0e6f3c357d29271e2db892d18a95fbb5d38c5ec138ebd670d49653aa9",
+    "day": "2015-08-25",
+    "term": "2-Year",
+    "original": "5-Year",
+    "cusip": "912828TM2",
+    "announced": "912828K90",
+    "term_found": true,
+    "date_found": true
+  },
+  {
+    "url": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2015/A_20150917_2.pdf",
+    "sha256": "383357097d76b73ef7669bfc30034d2b2e1eafa32ad613ebf240a0d911d12d12",
+    "day": "2015-09-22",
+    "term": "2-Year",
+    "original": "5-Year",
+    "cusip": "912828TS9",
+    "announced": "912828L73",
+    "term_found": true,
+    "date_found": true
+  },
+  {
+    "url": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2015/A_20151030_2.pdf",
+    "sha256": "3b8e9d8585ad6247f3f8b21e1f96ec69d3b061c1fd8e4474fa8f740811ad3e83",
+    "day": "2015-11-04",
+    "term": "2-Year",
+    "original": "5-Year",
+    "cusip": "912828TW0",
+    "announced": "912828M31",
+    "term_found": true,
+    "date_found": true
+  },
+  {
+    "url": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2016/A_20160218_1.pdf",
+    "sha256": "87f8b41965f64d4a4bc3f0f7f23f1edfc6c8f243cb9caaf808f20be7e4f80229",
+    "day": "2016-02-23",
+    "term": "2-Year",
+    "original": "5-Year",
+    "cusip": "912828UR9",
+    "announced": "912828P61",
+    "term_found": true,
+    "date_found": true
+  },
+  {
+    "url": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2017/A_20170420_5.pdf",
+    "sha256": "f9ca5bc4174ba4a5c2c05b9815d51f6eab26861a5706bf234916a2a50f8b38a8",
+    "day": "2017-04-25",
+    "term": "2-Year",
+    "original": "7-Year",
+    "cusip": "912828ST8",
+    "announced": "912828X62",
+    "term_found": true,
+    "date_found": true
+  },
+  {
+    "url": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2017/A_20171019_2.pdf",
+    "sha256": "c8de91d31a7b445fc920dc685ed178ddcd3ffdf179daca458a90b2411d829665",
+    "day": "2017-10-24",
+    "term": "2-Year",
+    "original": "5-Year",
+    "cusip": "912828F62",
+    "announced": "9128283A6",
+    "term_found": true,
+    "date_found": true
+  },
+  {
+    "url": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2017/A_20171122_2.pdf",
+    "sha256": "9a71122af99821a043d65e3df8f686e50b17ad8043d7be67837049fa5b1968bc",
+    "day": "2017-11-27",
+    "term": "5-Year",
+    "original": "7-Year",
+    "cusip": "912828M80",
+    "announced": "9128283K4",
+    "term_found": true,
+    "date_found": true
+  },
+  {
+    "url": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2017/A_20171221_7.pdf",
+    "sha256": "df77c24ed34599c02bf806f0f5148f834eaea184b8691c9aa4c01b870278e4d3",
+    "day": "2017-12-27",
+    "term": "5-Year",
+    "original": "7-Year",
+    "cusip": "912828N30",
+    "announced": "9128283M0",
+    "term_found": true,
+    "date_found": true
+  },
+  {
+    "url": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2019/A_20190321_6.pdf",
+    "sha256": "b135ac8be9e3d6dd5e4cc605407efbf3ec36e305fad76b5f2c7ade2f07595da6",
+    "day": "2019-03-26",
+    "term": "2-Year",
+    "original": "7-Year",
+    "cusip": "912828C57",
+    "announced": "9128286K1",
+    "term_found": true,
+    "date_found": true
+  },
+  {
+    "url": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2019/A_20190321_2.pdf",
+    "sha256": "b9d5567585b82e085c26864295db339fca2fbe7e0ec237f0951900eccd23eafc",
+    "day": "2019-03-27",
+    "term": "5-Year",
+    "original": "7-Year",
+    "cusip": "912828W71",
+    "announced": "9128286J4",
+    "term_found": true,
+    "date_found": true
+  },
+  {
+    "url": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2019/A_20190418_4.pdf",
+    "sha256": "6de62280cfbe933cd86cd8380118924fefc955fbe488a85894a7e3c3c1676ce4",
+    "day": "2019-04-23",
+    "term": "2-Year",
+    "original": "7-Year",
+    "cusip": "912828WG1",
+    "announced": "9128286P0",
+    "term_found": true,
+    "date_found": true
+  },
+  {
+    "url": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2019/A_20190523_3.pdf",
+    "sha256": "f44622482faf7de9f9366846d9cf4c240451b0a568425e9341d96957b1938b68",
+    "day": "2019-05-28",
+    "term": "5-Year",
+    "original": "7-Year",
+    "cusip": "912828XT2",
+    "announced": "9128286W5",
+    "term_found": true,
+    "date_found": true
+  },
+  {
+    "url": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2019/A_20191030_1.pdf",
+    "sha256": "2d7f0a04c0280bdb870cbb8d24f243f870fabe6963576b6087d4631effcbb93a",
+    "day": "2019-11-05",
+    "term": "3-Year",
+    "original": "10-Year",
+    "cusip": "912828TY6",
+    "announced": "912828YR5",
+    "term_found": true,
+    "date_found": true
+  },
+  {
+    "url": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2022/A_20220120_5.pdf",
+    "sha256": "09bc1724a587cdc9e8a963eb390eb933c2002ec7444f7ef07af7ada38d252353",
+    "day": "2022-01-25",
+    "term": "5-Year",
+    "original": "7-Year",
+    "cusip": "912828Z78",
+    "announced": "91282CDT5",
+    "term_found": true,
+    "date_found": true
+  },
+  {
+    "url": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2025/A_20250220_2.pdf",
+    "sha256": "5254930fe52e3f5fb1a91ac8bddf3c60c2e0a42555c27117459a10e0d419b82e",
+    "day": "2025-02-25",
+    "term": "5-Year",
+    "original": "7-Year",
+    "cusip": "91282CGQ8",
+    "announced": "91282CMQ1",
+    "term_found": true,
+    "date_found": true
+  },
+  {
+    "url": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/A_20260122_2.pdf",
+    "sha256": "42db323627681e16e94fe22c5846ae79ffada4bc825b0ebec76970a5a748feed",
+    "day": "2026-01-26",
+    "term": "2-Year",
+    "original": "5-Year",
+    "cusip": "91282CGH8",
+    "announced": "91282CPV7",
+    "term_found": true,
+    "date_found": true
+  }
+]
