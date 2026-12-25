@@ -1,0 +1,58 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>春节六日 · 换个日期还有优势吗？</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f2;color:#102d35;font:15px/1.6 system-ui,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}main{max-width:960px;margin:22px auto;padding:20px 26px}header{font:600 13px/1.5 system-ui;color:#176955;letter-spacing:1px}h1{font-size:clamp(23px,4.5vw,35px);margin:8px 0}p{margin:6px 0 14px}section{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}section div{background:white;border:1px solid #d6e1df;border-radius:12px;padding:13px 18px}strong{display:block;font-size:clamp(20px,4vw,32px);line-height:1.3;color:#007466}section div:last-child{background:#133541;color:white}section div:last-child strong{color:#b9efe7}article{background:#fff;padding:18px;border-radius:14px;border:1px solid #d6e1df}.bar{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}button{cursor:pointer;font:inherit;border:0;border-radius:7px;padding:7px 13px;background:#e4efeb;color:#18363c}button:focus-visible{outline:3px solid #bd7020}#shuffle{background:#155862;color:white;margin-right:6px}.matrix{display:grid;grid-template-columns:44px repeat(13,minmax(0,1fr));gap:4px;margin:13px 0 9px;text-align:center;align-items:center}.matrix b{font-size:13px;font-weight:500;color:#38525a}.matrix button{font-size:13px;position:relative;border-radius:4px;font-weight:550;line-height:1;height:29px;padding:0}.matrix button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #131f26;outline:1px solid white;outline-offset:-3px}.matrix button:hover{outline:2px solid #c28b11}.matrix .real:after{content:"";position:absolute;right:3px;bottom:3px;border-radius:50%;height:5px;width:5px;background:#ffd54b;box-shadow:0 0 0 1px #85660d}.legend,footer{color:#415964;font-size:13px}footer{margin:15px 5px}.key{display:inline-block;background:linear-gradient(90deg,#b44927,#f7f6f1,#007465);height:10px;width:88px;margin:0 6px;border-radius:4px}output{display:block;background:#f3f6f5;padding:8px 12px;border-radius:7px;margin:12px 0 0;font-size:14px;min-height:38px}em{display:none;font-style:normal}
+@media(max-width:700px){main{padding:8px;margin:10px auto}article{padding:10px 7px}section{gap:5px;margin:12px 0}section div{padding:10px 6px;font-size:12px}strong{font-size:clamp(16px,5vw,25px)}body{font-size:14px}.matrix{grid-template-columns:32px repeat(13,minmax(0,1fr));gap:2px}.matrix b{font-size:11px;line-height:1.1}.matrix button{height:27px}.matrix span{display:none}.matrix em{display:block}output{min-height:58px}.matrix .real:after{right:50%;bottom:50%;transform:translate(50%,50%)}.legend{font-size:12px}}
+</style>
+<main><header>短线研究　/　L-202　·　2014–2026</header>
+<h1>换个日期，中盘股还会领先吗？</h1>
+<p>每年买入中证 500 ETF，比较同一六日窗口持有沪深 300 ETF 的表现。数值为毛收益差，单位是百分点，未扣交易费用。</p>
+<section><div>真实春节均差<strong id="actual"></strong></div><div>所有排列均差<strong id="typical"></strong></div><div aria-live="polite">当前选择均差<strong id="chosen"></strong></div></section>
+<article><div class="bar"><b id="title">每年选一个月日</b><div><button id="shuffle">随机重排</button><button id="reset">恢复春节</button></div></div>
+<p class="legend">列为正月初一的公历月日。点一个格子，系统会与使用该日期的年份交换。每个日期只用一次。</p>
+<div class="matrix" id="grid"></div>
+<div class="bar legend"><div>中盘落后<i class="key"></i>中盘领先</div><div>黄点为真实春节　黑框为当前选择</div></div>
+<output id="detail" aria-live="polite"></output></article>
+<footer>每个日期以当天或随后第一个交易日为基点，取前第四个交易日收盘至后第二个交易日收盘。不同日期可能因休市对应同一个窗口。全部 <b id="total"></b> 种分配中，<b id="tail"></b> 达到或超过真实均差。这个历史排名不能预测未来收益。</footer>
+</main>
+<script>
+const data=DATA_202;
+const el=id=>document.getElementById(id), n=data.rows.length;
+const fmt=x=>(x>0?'+':'')+(100*x).toFixed(2).replace('-','−');
+const order=data.anchors.map((d,i)=>i).sort((i,j)=>data.anchors[i].slice(5).localeCompare(data.anchors[j].slice(5)));
+const md=i=>data.anchors[i].slice(5).replace('-','/');
+const identity=()=>data.anchors.map((_,i)=>i);
+let selected=identity();
+const grid=el('grid'),cells=[];
+function label(txt){const b=document.createElement('b');b.innerHTML=txt;grid.append(b)}
+label('年份');
+order.forEach(i=>label('<span>'+md(i)+'</span><em>'+md(i).replace('/','<br>')+'</em>'));
+function info(i,j){
+ const r=data.rows[i];
+ el('detail').textContent=r.year+' 年 · '+md(j)+'　'+r.starts[j].slice(5)+' 至 '+r.ends[j].slice(5)+'　毛差 '+fmt(data.grid[i][j])+' 个百分点'+(r.starts[j]===r.start?'　与真实窗口相同':'');
+}
+function draw(){
+ let wins=0,sum=0;
+ cells.forEach(({i,j,b})=>b.setAttribute('aria-pressed',String(selected[i]===j)));
+ selected.forEach((j,i)=>{let x=data.grid[i][j];sum+=x;wins+=x>0?1:0});
+ el('chosen').textContent=fmt(sum/n);
+ el('title').textContent='中盘领先 '+wins+' / '+n+' 年';
+}
+data.rows.forEach((r,i)=>{
+ label(r.year);order.forEach(j=>{
+  let b=document.createElement('button'),x=data.grid[i][j],power=Math.min(Math.abs(x)/.05,1);
+  b.innerHTML='<span>'+fmt(x)+'</span>';b.setAttribute('aria-label',r.year+'年 '+md(j)+' 毛差 '+fmt(x)+' 个百分点');
+  b.style.background='color-mix(in srgb, '+(x>0?'#007465':'#b44927')+' '+(power*100)+'%,#f7f6f1)';
+  b.style.color=power>.62?'white':'#0e282e';
+  b.dataset.row=i;b.dataset.col=j;if(i===j)b.className='real';
+  b.onclick=()=>{let old=selected.indexOf(j);[selected[old],selected[i]]=[selected[i],j];draw();info(i,j)};
+  b.onmouseenter=b.onfocus=()=>info(i,j);
+  grid.append(b);cells.push({i,j,b});
+ });
+});
+el('shuffle').onclick=()=>{for(let i=n-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[selected[i],selected[j]]=[selected[j],selected[i]]}draw();info(0,selected[0])};
+el('reset').onclick=()=>{selected=identity();draw();info(0,0)};
+el('actual').textContent=fmt(data.means.cn.mean);el('typical').textContent=fmt(data.ordinary);
+el('total').textContent=data.exact.total.toLocaleString('en-US');el('tail').textContent=(data.exact.share*100).toFixed(3)+'%';
+draw();info(0,0);
+</script></html>
