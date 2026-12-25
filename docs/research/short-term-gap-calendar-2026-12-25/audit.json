@@ -1,0 +1,14 @@
+{
+  "reports": 2624,
+  "reused": 2265,
+  "times": {
+    "early": 2410,
+    "late": 190,
+    "absent": 14,
+    "ambiguous": 6,
+    "between": 4
+  },
+  "unique": 2309,
+  "eligible": 2116,
+  "days": 526
+}
