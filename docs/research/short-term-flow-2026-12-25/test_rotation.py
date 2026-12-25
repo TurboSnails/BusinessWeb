@@ -43,3 +43,11 @@ def test_two_session_delay_and_terminal_fees():
     assert frame.iloc[1,0] == 1
     assert frame.iloc[-1,0] == pytest.approx((1.5*.999/1.001 + .999/1.001 + 3)/5)
     assert holm(dict(a=.03,b=.01,c=.99)) == pytest.approx(dict(a=.06,b=.03,c=.99))
+
+
+def test_tied_combined_scores_resolve_in_code_order():
+    p = load()
+    t = p['open'].index.get_loc('2020-01-02')
+    w = target_weights(p)[t,KEYS.index('strong_out')]
+    assert w[p['open'].columns.get_loc('159928')] == .25
+    assert w[p['open'].columns.get_loc('515880')] == 0

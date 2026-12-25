@@ -26,9 +26,15 @@ def scores(flow, mom, vol, streak):
         if good.sum() >= 3:
             x = np.stack([np.ones(good.sum()),b[good],c[good]],axis=1)
             z.iloc[i, np.flatnonzero(good)] = a[good] - x @ np.linalg.lstsq(x,a[good],rcond=None)[0]
+    # Same eligible count for all ranks on a date. Average ranks are exact half-integers.
+    # Divide only after addition/subtraction so mathematical ties stay exact.
+    fr,rr,sr=(x.rank(axis=1) for x in (flow,mom,streak))
+    count=flow.count(axis=1).replace(0,np.nan)
+    def pct(x):
+        return x.div(count,axis=0)
     return dict(momentum=r,reversal=-r,lowvol=-v,create=f,redeem=-f,
-                net_create=z,net_redeem=-z,persistent=-rank(streak)-f,stable=-rank(flow.abs()),
-                strong_out=r-f,strong_in=r+f,weak_out=-r-f,weak_in=f-r)
+                net_create=z,net_redeem=-z,persistent=pct(-sr-fr),stable=-rank(flow.abs()),
+                strong_out=pct(rr-fr),strong_in=pct(rr+fr),weak_out=pct(-rr-fr),weak_in=pct(fr-rr))
 
 
 def target_weights(p, top=4, allowed=None):
@@ -80,14 +86,17 @@ def simulate(p, targets, delay=2, fee=.001):
             leg = (signal-start)%5
             w = targets[signal]
             assert np.allclose(w.sum(axis=1),1.)
+            amounts = hold.sum(axis=2)+cash
+            share = amounts[leg]/amounts.sum(axis=0)
             hold[leg],cash[leg],u,b = rebalance(hold[leg],cash[leg],w,gap[t],fee)
-            turns.append(u/5)
+            turns.append(u*share)
             blocks.append(b)
         if t == stop:
+            amounts = hold.sum(axis=2)+cash
             h,c,u,b = rebalance(hold.reshape(-1,n),cash.ravel(),np.zeros((5*k,n)),gap[t],fee)
             hold,cash = h.reshape(5,k,n),c.reshape(5,k)
             assert np.max(hold) < 1e-9, "end not tradable"
-            turns.append(u.reshape(5,k).mean(axis=0))
+            turns.append((u.reshape(5,k)*amounts).sum(axis=0)/amounts.sum(axis=0))
             blocks.append(b.reshape(5,k).sum(axis=0))
         phases.append(cash + hold.sum(axis=2))
         nav.append(phases[-1].mean(axis=0))
