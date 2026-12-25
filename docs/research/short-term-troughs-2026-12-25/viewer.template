@@ -1,0 +1,48 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>探底缩量回测</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f4ee;color:#193339;font:15px/1.65 system-ui;margin:0 auto;padding:3vw;max-width:1000px;font-variant-numeric:tabular-nums}
+h1{font-size:clamp(23px,4vw,36px);margin:.3em 0}h2{font-size:20px}header,b{color:#086661}small{color:#536469}section{background:white;padding:clamp(12px,2vw,26px);margin:14px 0}
+label{display:inline-block;margin:0 14px 8px 0}select{font:inherit;padding:6px;color:inherit;background:white;border:1px solid #859c99;border-radius:4px}
+#summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:6px}article{background:#e8f3ef;padding:10px}strong{display:block;font-size:20px}
+svg{width:100%;display:block;min-width:510px}div.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap}td,th{text-align:right;padding:8px;border-bottom:1px solid #d6dfde}td:first-child,th:first-child{text-align:left}.diff{color:#92401d}p{max-width:54em}caption{text-align:left;font-weight:bold}
+</style>
+<header>L-217　/　A 股　·　2010 年至 2023 年 8 月</header><h1>反复探底时缩量，支撑就更稳吗？</h1>
+<section><label>选择组别 <select id="rule"><option value="2Q">二探 · 缩量</option><option value="2N">二探 · 其余</option><option value="3Q">三探 · 逐次缩量</option><option value="3N">三探 · 其余</option></select></label>
+<div id="summary"></div><p id="note"></p><small>净均收益和破位率按信号日等权。破位指未来五日任一收盘跌破本组低点，五日行情不完整的样本只从破位统计剔除。账户单笔最多投入 3%，闲钱无息。</small>
+<h2>看一个实际的信号</h2><label>示例年份 <select id="year"></select></label><span id="event"></span>
+<div class="scroll"><svg viewBox="0 0 740 294" role="img" aria-label="归一化收盘价和成交量走势，红点表示各次低点" id="chart"></svg></div>
+<p id="result"></p><small>示例按每年最早信号、同日代码最小选取。收盘以支撑为 100，红点标出低点，阴影为信号后的五天。纵线为信号日。模拟收益从次日开盘到计划第六日开盘，图中只画收盘。小屏可横滑。</small></section>
+<section><h2>为什么换对照后，破位率差会反向？</h2>
+<label>补充条件 <select id="flag"><option value="P2">十日阴缩阳放</option><option value="up">当日放量阳线</option></select></label>
+<p>下表合并四组。每个信号只与同日同一探底组中不符合补充条件的股票比较。先缩小日期范围，再收窄股票样本，最后把对照换成距离前低、单日涨幅、波动率和市值相近的股票。</p>
+<div class="scroll"><table><thead><tr><th>比较范围</th><th>信号数</th><th>天数</th><th>信号破位</th><th>对照破位</th><th>差值（百分点）</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p id="conclusion"></p><small>这是看过收益后的解释性核查。不能把能否找到对照当作事前买卖条件。原四组均未达到观察门槛。</small></section>
+<script>
+const data=DATASET,el=k=>document.getElementById(k),n=x=>x.toLocaleString('en-US'),pct=(x,d=2)=>(x*100).toFixed(d)+'%';
+function show(){
+ const k=el('rule').value,r=data.results[k],a=data.accounts[k],s=data.audit[k],e=data.examples[k][el('year').value];
+ el('summary').innerHTML=[['信号次数',n(r.n)],['五日净均',pct(r.net,3)],['五日破位率',pct(s.all.risk)],['账户年化',pct(a.cagr)],['账户最大回撤',pct(a.maxdd)]].map(([x,y])=>'<article>'+x+'<strong>'+y+'</strong></article>').join('');
+ el('note').textContent='与同日走势相近、探底次数相同但缩量分类相反的股票相比，双方扣费后的五日净差为 '+(100*r.tests.C_net.mean).toFixed(3)+' 个百分点，覆盖 '+pct(r.tests.C.coverage,1)+' 的信号。';
+ el('event').textContent=e.day+'　'+e.code;
+ let lo=Math.min(99,...e.close.filter(x=>x!==null)),hi=Math.max(...e.close),max=Math.max(...e.vol);
+ const X=i=>54+i*16.5,Y=v=>173-137*(v-lo)/(hi-lo),H=v=>61*v/max;
+ let svg='<rect x="'+X(35)+'" y="18" width="95" height="248" fill="#f9efdf"/>';
+ for(let p of [hi,100,...(Y(lo)-Y(100)>15?[lo]:[])])svg+='<path d="M45 '+Y(p)+' H725" stroke="'+(p===100?'#ad5c30':'#e3e8e5')+'" stroke-dasharray="4 3"/><text x="3" y="'+(Y(p)+4)+'" font-size="13">'+p.toFixed(1)+'</text>';
+ svg+='<path d="M'+X(35)+' 20 V265" stroke="#334a51"/><text x="8" y="17">相对收盘</text><text x="8" y="202">成交量（万股）</text><text x="628" y="16">信号日</text>';
+ for(let i=0;i<41;i++){
+ let v=e.close[i],u=e.vol[i];if(v===null)continue;
+ if(i&&e.close[i-1]!==null)svg+='<path d="M'+X(i-1)+' '+Y(e.close[i-1])+' L'+X(i)+' '+Y(v)+'" stroke="#0b766d" stroke-width="2.5"/>';
+ let mark=e.lows.includes(i);svg+='<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="'+(mark?5:2.3)+'" fill="'+(mark?'#c04b22':'#0b766d')+'"><title>T'+(i-35)+' · '+v+'</title></circle><rect x="'+(X(i)-5)+'" y="'+(265-H(u))+'" width="10" height="'+H(u)+'" fill="'+(mark?'#c04b22':'#7aada9')+'"><title>'+u+' 万股</title></rect>';
+ }
+ for(const i of [0,10,20,30,35,40])svg+='<text x="'+X(i)+'" y="286" text-anchor="middle" font-size="13">'+(i===35?'T':i===40?'T+5':'T'+(i-35))+'</text>';
+ el('chart').innerHTML=svg;
+ el('result').textContent='每次探底两日合计成交 '+e.qty.map(x=>(x/10000).toFixed(1)).join(' → ')+' 万股。'+(e.breach<0?'行情不完整。':e.breach?'第 '+e.breach+' 天收盘跌破前低。':'五日收盘均未跌破前低。')+['模拟净收益 ','未能买入，记 ','滞留估值净收益 '][e.status]+pct(e.net)+'。';
+}
+function compare(){
+ const s=data.selection[el('flag').value];
+ el('rows').innerHTML=Object.keys(s).map((k,i)=>{const r=s[k];return '<tr><td>'+['全部可比日','仅保留有匹配的日期','仅保留能匹配的信号','对照也限相似股票'][i]+'</td><td>'+n(r.n)+'</td><td>'+r.days+'</td><td>'+pct(r.own)+'</td><td>'+pct(r.other)+'</td><td class="diff">'+(100*r.diff).toFixed(2)+'</td></tr>'}).join('');
+ el('conclusion').textContent='最终保留 '+pct(s.matched.n/s.common.n,1)+' 的原可比信号。前两次缩小范围已经明显改变了观察结果。';
+}
+el('year').innerHTML=Object.keys(data.examples['2Q']).map(y=>'<option>'+y+'</option>').join('');el('year').value='2022';
+el('rule').onchange=el('year').onchange=show;el('flag').onchange=compare;show();compare()
+</script></html>
