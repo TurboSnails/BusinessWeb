@@ -35,7 +35,7 @@ export type { GroupFilter }
 
 export const METHOD = {
   lines: '低估线 / 高估线 = 近 10 年窗口内判定指标（PE 或行业 PB）样本的 30% / 70% 分位对应值，与估值表参考线同源。样本数 < 250 或不满 1 年时线和距线留空，页面标「样本不足」。分位线随历史滚动每天重算，不是固定常数。',
-  dist: '距低估线 % = 低估线 / 当前 − 1；当前已 ≤ 低估线则显示「已低估」。距高估线 % = 高估线 / 当前 − 1；当前已 ≥ 高估线则显示「已高估」。低估线与高估线相等时不判两侧「已」。',
+  dist: '距低估线 % = 低估线 / 当前 − 1；当前已 ≤ 低估线则显示「已经便宜」。距高估线 % = 高估线 / 当前 − 1；当前已 ≥ 高估线则显示「已经贵了」。低估线与高估线相等时两侧都不判。',
   status: '估值状态与估值表一致：百分位 < 30% 低估，> 70% 高估，其余正常；样本不足时状态为空。本站自定，与官方无关。',
 }
 
@@ -74,6 +74,6 @@ export function asJixingThreshold(v: unknown): JixingThresholdData | null {
 export const fmtPct = (v: number | null): string => v === null ? '—' : `${(v * 100).toFixed(1)}%`
 export const fmtNum = (v: number | null): string => v === null ? '—' : v.toFixed(2)
 export const fmtDist = (pct: number | null, already: boolean, alreadyLabel: string): string =>
-  already ? alreadyLabel : (pct === null ? '—' : `${(pct * 100).toFixed(1)}%`)
+  already ? alreadyLabel : (pct === null ? '—' : `${Math.abs(pct * 100).toFixed(1)}%`)
 export const fmtLine = (v: number | null, insufficient: boolean): string =>
   insufficient ? '样本不足' : fmtNum(v)

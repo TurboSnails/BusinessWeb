@@ -41,11 +41,15 @@ export function parseReviewedGates(body: unknown): ReviewedGate[] {
   })
 }
 
+const MAX_AGE_DAYS = 100
+/** 结论太旧（超过一百天，多半又出过财报）就不再拿便宜价说话 */
+const isFresh = (r: ReviewedGate, maxAgeDays = MAX_AGE_DAYS): boolean => !r.priceDate || (Date.parse(r.priceDate) - Date.parse(r.date)) / 86400e3 <= maxAgeDays
+
 /** 值得等的好公司：同一家公司的两种股票只留差得少的那个；结论超过 maxAgeDays 天就不列 */
-export function nearCheap(list: ReviewedGate[], { within = 0.1, limit = 6, maxAgeDays = 100 } = {}): ReviewedGate[] {
+export function nearCheap(list: ReviewedGate[], { within = 0.1, limit = 6, maxAgeDays = MAX_AGE_DAYS } = {}): ReviewedGate[] {
   const good = list
     .filter(r => r.gap !== undefined && r.gap <= within && /^(优先关注|条件关注|高质量观察)/.test(r.rating))
-    .filter(r => !r.priceDate || (Date.parse(r.priceDate) - Date.parse(r.date)) / 86400e3 <= maxAgeDays)
+    .filter(r => isFresh(r, maxAgeDays))
     .sort((a, b) => a.gap! - b.gap!)
   const base = (name: string) => name.replace(/[-－].*$/, '')
   return good.filter((r, i) => good.findIndex(x => base(x.name) === base(r.name)) === i).slice(0, limit)
@@ -72,17 +76,37 @@ export function findReviewed(list: readonly ReviewedGate[] | null, code: string)
 }
 
 /** 公司库的新结论，加上不在公司库里的几家。会话内共享缓存；读不到时是 null，页面其余部分照常 */
-export function useReviewedGates(): ReviewedGate[] | null {
+export function useReviewedGates(enabled = true): ReviewedGate[] | null {
   const [list, setList] = useState<ReviewedGate[] | null>(null)
   useEffect(() => {
+    if (!enabled) return
     let alive = true
     loadDataJson('company-refs.json').then(
       body => { if (alive) setList([...parseReviewedGates(body), ...OUTSIDE_REVIEWS]) },
       () => { /* 读不到就不提示 */ },
     )
     return () => { alive = false }
-  }, [])
+  }, [enabled])
   return list
+}
+
+/** 「再跌 7% 才便宜」；已经到了写「到便宜价了」。没有报价时没有这句 */
+export const gapText = (r: ReviewedGate): string | undefined =>
+  r.gap === undefined ? undefined : r.gap <= 0 ? '到便宜价了' : `再跌 ${Math.max(1, Math.round(r.gap * 100))}% 才便宜`
+
+/** 搜索结果里公司名下面那句：「再跌 7% 才便宜（60.11 美元）」；没重看过、结论太旧、没有报价的不写 */
+export function searchLine(list: readonly ReviewedGate[] | null, key: string | undefined): string | undefined {
+  const r = key ? list?.find(x => x.key === key) : undefined
+  if (!r || !isFresh(r)) return undefined
+  if (/^(回避|等待证据)/.test(r.rating)) return '先不碰'
+  const gap = gapText(r)
+  return gap && `${gap}（${gateText(r)}）`
+}
+
+/** 离便宜价近的排前面；没有便宜价的跟在后面，保持原来的先后 */
+export function byGap<T>(items: readonly T[], gateOf: (item: T) => ReviewedGate | undefined): T[] {
+  const gap = (item: T): number => gateOf(item)?.gap ?? Infinity
+  return items.map((item, i) => ({ item, i, g: gap(item) })).sort((a, b) => (a.g === b.g ? a.i - b.i : a.g - b.g)).map(x => x.item)
 }
 
 /** 新结论还没说「便宜」：没到便宜价，或者先不碰 */

@@ -31,8 +31,9 @@ const nameOf = {
   'cn:002415': '海康威视（002415）', 'cn:002130': '沃尔核材（002130）', 'cn:002602': '世纪华通（002602）', 'cn:603444': '吉比特（603444）', 'cn:600132': '重庆啤酒（600132）', 'cn:603605': '珀莱雅（603605）', 'cn:688278': '特宝生物（688278）', 'cn:688578': '艾力斯（688578）', 'cn:600299': '安迪苏（600299）', 'adr:GSK': '葛兰素史克（GSK）', 'adr:INFY': '印孚瑟斯（INFY）', 'adr:TAL': '好未来（TAL）', 'adr:GRAB': 'Grab（GRAB）',
   'cn:300750': '宁德时代（300750）', 'cn:601899': '紫金矿业（601899）', 'cn:300308': '中际旭创（300308）', 'cn:603993': '洛阳钼业（603993）', 'cn:300502': '新易盛（300502）', 'cn:601600': '中国铝业（601600）', 'cn:600362': '江西铜业（600362）', 'cn:600489': '中金黄金（600489）', 'cn:002648': '卫星化学（002648）', 'cn:002001': '新和成（002001）', 'cn:600522': '中天科技（600522）', 'cn:000807': '云铝股份（000807）', 'cn:600741': '华域汽车（600741）',
   'hk:00700': '腾讯控股（00700）', 'adr:PDD': '拼多多（PDD）', 'us:UBER': '优步（UBER）', 'hk:00883': '中国海洋石油（00883）', 'adr:PBR': '巴西石油（PBR）', 'us:NEM': '纽蒙特（NEM）', 'adr:SKHY': 'SK 海力士（SKHY）', 'us:SNDK': '闪迪（SNDK）', 'us:AMAT': '应用材料（AMAT）', 'us:LRCX': '泛林（LRCX）', 'us:BAC': '美国银行（BAC）', 'us:COF': '第一资本（COF）', 'adr:SNY': '赛诺菲（SNY）', 'hk:02899': '紫金矿业港股（02899）', 'hk:03750': '宁德时代港股（03750）', 'hk:03993': '洛阳钼业港股（03993）', 'hk:02600': '中国铝业港股（02600）' }
-// 传奇生物、奥来德不在公司库，行情快照里没有：报价单独写在这里（Yahoo、腾讯日线收盘）
-const snapshot = { 'adr:LEGN': { price: 16.9, date: '2026-12-23' }, 'cn:688378': { price: 34.13, date: '2026-12-23' }, ...JSON.parse(readFileSync('src/data/companyMarketSnapshot.json', 'utf8')) }
+// 报告里的报价定格在写报告那天，重新生成时不跟着每天的行情变（正文写的「现在 X 元」也是那天的价）；
+// 新一批公司先把当天收盘价加进 prices.json。传奇生物、奥来德不在公司库，报价来自 Yahoo、腾讯日线。
+const snapshot = JSON.parse(readFileSync(new URL('prices.json', import.meta.url), 'utf8'))
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const id = key => key.replace(':', '-')
 const link = s => `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a>`

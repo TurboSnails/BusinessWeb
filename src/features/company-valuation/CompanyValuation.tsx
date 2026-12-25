@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { researchHref } from '../research/archive.ts'
+import { gapText, gateText, type ReviewedGate } from '../research/reviewedGates'
 import type { Company } from '../../data/companies'
 import type { NoteOverride } from '../../data/noteOverrides'
 import { Card, TableWrap } from '../../components/ui'
@@ -9,10 +10,20 @@ import { getValuationPresentation } from './presentation'
 import './company-valuation.css'
 const fmt = (v: number) => v.toLocaleString('zh-CN', { maximumFractionDigits: 2 })
 const pct = (v: number | null) => v === null ? '—' : `${v >= 0 ? '+' : ''}${(v * 100).toFixed(1)}%`
-/** 列表格子：只读估值核心字段与行情锚点，公司库精简载荷与完整 Company 都可传入 */
-export function CompanyValuationCell({ company }: { company: Pick<Company, 'market' | 'code'> & { valuation?: ValuationCore; marketRefresh?: ValuationQuote } }) {
+/** 列表格子：只读估值核心字段与行情锚点，公司库精简载荷与完整 Company 都可传入。
+ * 按最新财报重看过的公司给了便宜价（cheap），就直接说还要再跌多少；其余照旧 */
+export function CompanyValuationCell({ company, cheap }: { cheap?: ReviewedGate; company: Pick<Company, 'market' | 'code'> & { valuation?: ValuationCore; marketRefresh?: ValuationQuote } }) {
   const r = company.valuation
   const to = `/research-notes/${company.market}/${encodeURIComponent(company.code)}#company-valuation`
+  const cheapWord = cheap && gapText(cheap)
+  if (cheap && cheapWord) return (
+    <Link to={to} className={`rn-valuation ${cheap.gap! <= 0 ? 'is-under is-strong' : cheap.gap! <= 0.1 ? 'is-fair is-near' : 'is-fair is-muted'}`} aria-label={`估值 ${company.code} ${cheapWord}`}
+      title="便宜价：到了这个价，往上涨的空间是往下跌的两倍。点开看怎么算的">
+      <span className="rn-valuation__headline"><strong className="rn-valuation__judgment">{cheapWord}</strong></span>
+      <small>便宜价 {gateText(cheap)} · 现价 {fmt(cheap.price!)}</small>
+      <small>股价截至 {cheap.priceDate || '日期待核'}</small>
+    </Link>
+  )
   if (!r) return <Link to={to} className="rn-valuation" aria-label={`估值 ${company.code} 等待数据`}>等待估值数据</Link>
   const quote = company.marketRefresh?.tradability === 'unverified' ? undefined : company.marketRefresh
   const p = getValuationPresentation(r, company.marketRefresh)

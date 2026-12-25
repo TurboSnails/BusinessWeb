@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { OUTSIDE_REVIEWS } from './outsideReviews'
-import { findReviewed, nearCheap, parseReviewedGates, refKeysOf } from './reviewedGates'
+import { byGap, findReviewed, gapText, nearCheap, parseReviewedGates, refKeysOf } from './reviewedGates'
 import { NearCheapCard, NewerReview } from './ReviewNotes'
 
 const q = (price: number, currency = 'CNY', extra = {}) => ({ price, priceDate: '2026-12-23', currency, ...extra })
@@ -27,6 +27,14 @@ describe('重看过的公司离便宜价还有多远', () => {
     expect(nearCheap(list).map(r => r.key)).toEqual(['adr:NTES', 'cn:601899', 'cn:300308'])
     expect(nearCheap(list, { limit: 1 })).toHaveLength(1)
     expect(parseReviewedGates({ items: [] })).toEqual([])
+  })
+
+  it('公司库列表：离便宜近的在前，没有便宜价或没有报价的跟在后面、保持原来先后', () => {
+    const rows = ['us:NOPE', 'us:FAR', 'us:HALT', 'cn:601899', 'adr:NTES']
+    expect(byGap(rows, key => list.find(r => r.key === key))).toEqual(['adr:NTES', 'cn:601899', 'us:FAR', 'us:NOPE', 'us:HALT'])
+    expect(rows[0]).toBe('us:NOPE')
+    const zijin = findReviewed(list, '601899')!
+    expect([gapText(zijin), gapText({ ...zijin, gap: 0 }), gapText({ ...zijin, gap: undefined })]).toEqual(['再跌 5% 才便宜', '到便宜价了', undefined])
   })
 
   it('主题研究的代码能对上公司库', () => {

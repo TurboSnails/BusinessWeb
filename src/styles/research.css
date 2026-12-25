@@ -1649,8 +1649,6 @@ details[open] > summary .rn-chev {
   .rn-company-rows tbody tr:last-child { border-bottom: 0; }
   .rn-company-rows .ui-table td,
   .rn-company-rows .rn-table td { min-width: 0; padding: 0; border: 0; }
-  .rn-company-rows tbody td:nth-child(1),
-  .rn-company-rows tbody td:nth-child(2),
   .rn-company-rows tbody td:nth-child(3) { grid-column: 1 / -1; }
   .rn-company-rows tbody td:nth-child(3) { color: var(--text-primary); }
   .rn-company-rows tbody td:nth-child(5) { align-self: center; }
@@ -1676,3 +1674,7 @@ details[open] > summary .rn-chev {
 
 /* 大白话结论点开后，下面跟着原来的研究写法 */
 .rn-headline__orig { margin: 6px 0 0; color: var(--text-secondary); font-size: 13px; }
+
+/* 公司库排序说明：一句话加一个切换 */
+.rn-order { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; margin: 0 0 8px; color: var(--text-secondary); font-size: .85rem; }
+.rn-order__btn { min-height: var(--tap, 40px); padding: 0; border: 0; background: none; color: var(--accent-ink); font: inherit; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }

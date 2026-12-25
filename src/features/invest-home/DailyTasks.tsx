@@ -14,6 +14,8 @@ import { assess, readLimits, riskUrl } from '../portfolio-risk/healthModel'
 import { pct, summarizeRisk } from '../portfolio-risk/summary'
 import type { Catalog } from '../portfolio-risk/types'
 import { useUpcoming } from './useUpcoming'
+import { useReviewedGates } from '../research/reviewedGates'
+import { cheapTask } from './cheapTask'
 import { DailyBoard } from './DailyBoard'
 import { dailyVerdict, type DailyRules, type Task } from './dailyHero'
 import './daily.css'
@@ -80,6 +82,7 @@ export function useDailyTasks(compact:boolean,owner?:OwnerSummary) {
   },[today,snapshot,tick])
   const {result,refresh:retry}=useCatalog(local.enabled)
   const upcoming=useUpcoming(local.items)
+  const gates=useReviewedGates()
   const tasks=useMemo(()=>{
     const rows=[...owner?.tasks??[]]
     // 收益账本是可选的：没建就不算待办，也不算资料不全
@@ -96,11 +99,13 @@ export function useDailyTasks(compact:boolean,owner?:OwnerSummary) {
       const companies=new Set(due.map(row=>row.subject.market+':'+row.subject.code)).size
       rows.push({title:'投资逻辑复查 · '+due.length+' 条判断',note:companies+' 家公司到期或逾期；评估或延期后不再提醒。',to:'/invest/decision-quality?filter=due',tone:'watch'})
     }
+    const cheap=cheapTask(gates)
+    if (cheap) rows.push(cheap)
     if (items.length) rows.push({title:'未来 7 天财报',note:upcoming.loading?'正在核对…':upcoming.count===null?'财报日期待核对。':upcoming.count+' 家候选公司预计披露',to:'/candidates?earnings=7',tone:upcoming.count===null?'unknown':'info'})
     if (!items.length && candidates.status!=='unreadable' && !compact) rows.push({title:'添加关注公司',note:'加入候选池后显示复查日和近期财报。',to:'/candidates',tone:'info'})
     const order={risk:0,watch:1,unknown:2,info:3,ok:4}
     return rows.sort((a,b)=>order[a.tone]-order[b.tone])
-  },[today,local,snapshot,result,upcoming.count,upcoming.loading,compact,owner])
+  },[today,local,snapshot,result,upcoming.count,upcoming.loading,compact,owner,gates])
   const primary=local.hasResearch && !local.ledger?'plan':'ledger'
   const checking=(local.enabled && !result) || upcoming.loading || !!owner?.checking
   const nextReview=local.status?.review.next??owner?.nextReview??null

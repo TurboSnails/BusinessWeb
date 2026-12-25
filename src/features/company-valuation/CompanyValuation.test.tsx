@@ -23,6 +23,16 @@ it('未取得估值时显示等待数据，不回退到旧DCF冒充综合估值'
   expect(screen.queryByText(/DCF/)).toBeNull()
 })
 
+it('重看过的公司直接写还要再跌多少才便宜，不再写估到哪年比现价高多少', () => {
+  const gate = { key: 'us:TEST', market: 'us', code: 'TEST', name: '测试公司', rating: '条件关注', date: '2026-12-25', gate: 60.11, price: 64.75, priceDate: '2026-12-23', currency: 'USD', gap: 1 - 60.11 / 64.75 }
+  const { rerender } = render(<MemoryRouter><CompanyValuationCell company={{ ...company, valuation: exampleValuation() }} cheap={gate} /></MemoryRouter>)
+  const link = screen.getByRole('link', { name: '估值 TEST 再跌 7% 才便宜' })
+  expect(link.textContent).toContain('便宜价 60.11 美元 · 现价 64.75')
+  expect(link.textContent).toContain('股价截至 2026-12-23')
+  rerender(<MemoryRouter><CompanyValuationCell company={company} cheap={{ ...gate, price: 60, gap: 1 - 60.11 / 60 }} /></MemoryRouter>)
+  expect(screen.getByRole('link', { name: '估值 TEST 到便宜价了' }).classList.contains('is-under')).toBe(true)
+})
+
 it.each([
   [80, '低估 20.0%', 'is-under'],
   [120, '高估 20.0%', 'is-over'],

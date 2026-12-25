@@ -15,6 +15,8 @@ export interface HeroOdds {
   ratio: number | null
   /** （基准 + 2 × 悲观）÷ 3 */
   threshold: number
+  /** 还要跌多少才到便宜价；已经到了就是 0 或负数 */
+  drop: number
   /** 没有盈亏比时的原因 */
   note?: string
 }
@@ -101,6 +103,7 @@ export function heroScenario(input: HeroScenarioInput): HeroScenario {
       toBear: bearPoint / price - 1,
       ratio: between ? (basePoint - price) / (price - bearPoint) : null,
       threshold: (basePoint + 2 * bearPoint) / 3,
+      drop: 1 - (basePoint + 2 * bearPoint) / 3 / price,
       ...(between ? {} : { note: price >= basePoint ? '现价已到或高于基准，没有盈亏比' : '现价已到或低于悲观，情景待重估' }),
     },
   }

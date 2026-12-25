@@ -10,7 +10,7 @@ export const TASK_LABEL = { risk: '超限', watch: '待复核', info: '关注', 
 export type Task = {
   title: string; note: string; to: string; tone: keyof typeof TASK_LABEL
   /** 页面别处另有固定位置的事项，用来避免同一信息出现两次 */
-  kind?: 'tier-change' | 'month-end' | 'offset' | 'no-plan' | 'month-gap' | 'calendar'
+  kind?: 'tier-change' | 'month-end' | 'offset' | 'no-plan' | 'month-gap' | 'calendar' | 'cheap'
 }
 
 export type DailyRules = {

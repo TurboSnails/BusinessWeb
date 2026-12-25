@@ -18,16 +18,29 @@ describe('阀值表', () => {
     renderPage()
     const table = await screen.findByRole('table')
     expect(within(table).getByText('沪深300')).toBeTruthy()
-    expect(within(table).getByText('已低估')).toBeTruthy()
+    expect(within(table).getByText('已经便宜')).toBeTruthy()
     expect(within(table).getByRole('link', { name: '沪深300' }).getAttribute('href')).toBe('/jixing/table?code=000300')
+  })
+
+  it('先给结论：几个便宜、几个贵；离便宜近的排在前面，点一下反过来', async () => {
+    renderPage()
+    const table = await screen.findByRole('table')
+    expect(screen.getByRole('heading', { name: '3 个指数里，1 个便宜，1 个贵' })).toBeTruthy()
+    expect(screen.getByTestId('jx-plain').textContent).toContain('沪深300（再跌 15%）')
+    const order = () => within(table).getAllByRole('rowheader').map(h => h.querySelector('a')!.textContent)
+    expect(order()).toEqual(['中证银行', '沪深300', '养老产业'])
+    expect(within(table).queryByText(/-15/)).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: /离便宜近的在前/ }))
+    expect(order()).toEqual(['养老产业', '沪深300', '中证银行'])
   })
 
   it('分组筛选', async () => {
     renderPage()
     await screen.findByRole('table')
     fireEvent.click(within(screen.getByRole('group', { name: '指数分组' })).getByRole('button', { name: '专题·养老' }))
-    expect(screen.getByText('养老产业')).toBeTruthy()
-    expect(screen.queryByText('沪深300')).toBeNull()
+    const table = screen.getByRole('table')
+    expect(within(table).getByText('养老产业')).toBeTruthy()
+    expect(within(table).queryByText('沪深300')).toBeNull()
   })
 
   it('空态显示 LoadError 与重试', async () => {

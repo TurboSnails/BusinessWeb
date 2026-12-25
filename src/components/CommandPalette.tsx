@@ -11,6 +11,7 @@ import {
   type SearchablePage,
 } from '../data/siteMap'
 import { readRecent } from '../features/recent-pages/store'
+import { searchLine, useReviewedGates } from '../features/research/reviewedGates'
 import { loadDataJson } from '../utils/dataJson'
 import { loadSiteIndex, loadSiteTextChunks } from '../features/site-search/load'
 import { openSitePath } from '../features/site-search/navigate'
@@ -36,6 +37,8 @@ const isTypingTarget = (el: EventTarget | null): boolean =>
 
 interface PaletteItem extends SearchablePage {
   code?: string // 公司代码，单独显示成标签
+  /** 公司：market:code，用来查离便宜价还有多远 */
+  gateKey?: string
   /** 需整页跳转 */
   full?: boolean
   /** 正文命中片段 */
@@ -72,6 +75,7 @@ const companyItem = (e: CompanyIndexEntry): PaletteItem => ({
   path: companyPath(e),
   label: e.n,
   code: e.c,
+  gateKey: `${e.m}:${e.c}`,
   // 市场写进可读文本，读屏能听到
   group: [COMPANY_MARKET_LABEL[e.m] ?? e.m.toUpperCase(), e.s].filter(Boolean).join(' · '),
 })
@@ -228,6 +232,7 @@ function Palette({ onClose, companyIndex, siteIndex }: { onClose: () => void; co
   const site = siteIndex.status === 'ready' ? siteIndex.index : null
   const baseSections = useMemo(() => buildSections(query, companies, site), [query, companies, site])
   const hasQuery = query.trim() !== ''
+  const gates = useReviewedGates(hasQuery)
   const textHits = useTextHits(query, site, baseSections)
   const sections = useMemo(() => {
     if (!hasQuery || !site) return baseSections
@@ -372,6 +377,7 @@ function Palette({ onClose, companyIndex, siteIndex }: { onClose: () => void; co
                   index += 1
                   const i = index
                   const selected = i === active
+                  const gap = searchLine(gates, page.gateKey)
                   return (
                     <div
                       key={`${section.title}-${page.path}`}
@@ -389,6 +395,7 @@ function Palette({ onClose, companyIndex, siteIndex }: { onClose: () => void; co
                         {page.archived && <span className="cmdk__tag">已舍弃</span>}
                       </span>
                       <span className="cmdk__item-group">{page.group}</span>
+                      {gap && <span className="cmdk__snippet">{gap}</span>}
                       {page.snippet && (
                         <span className="cmdk__snippet">
                           {page.snippet.map((part, k) => (part.hit ? <mark key={k}>{part.text}</mark> : <React.Fragment key={k}>{part.text}</React.Fragment>))}

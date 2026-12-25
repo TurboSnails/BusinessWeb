@@ -95,6 +95,18 @@ describe('CommandPalette', () => {
     expect(dialog()).toBeTruthy()
   })
 
+  it('搜到重看过的公司：名字下面直接写还要再跌多少才便宜；没重看过的不写', async () => {
+    const refs = { version: 1, items: { 'us:MSFT': { n: '微软', r: '条件关注', w: { d: '2026-12-22', g: 424 }, q: { price: 460.21, priceDate: '2026-12-23', currency: 'USD' } } } }
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => String(url).endsWith('company-refs.json') ? json(refs) : (fetchMock as unknown as (u: string) => Promise<Response>)(url)))
+    setup()
+    fireEvent.keyDown(document.body, { key: '/' })
+    fireEvent.change(screen.getByRole('combobox'), { target: { value: 'MSFT' } })
+    expect((await screen.findByText('再跌 8% 才便宜（424 美元）')).closest('[role=option]')!.textContent).toContain('微软')
+    fireEvent.change(screen.getByRole('combobox'), { target: { value: 'AAPL' } })
+    await screen.findByText('苹果')
+    expect(screen.queryByText(/才便宜/)).toBeNull()
+  })
+
   it('不在输入框时按 / 打开', () => {
     setup()
     fireEvent.keyDown(document.body, { key: '/' })

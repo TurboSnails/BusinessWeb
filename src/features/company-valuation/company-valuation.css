@@ -37,3 +37,5 @@
 .company-valuation-detail li { line-height: 1.85; overflow-wrap: anywhere; }
 .company-valuation-detail details summary { cursor: pointer; min-height: var(--tap); align-content: center; }
 @media (max-width: 640px) { .company-valuation-summary { grid-template-columns: 1fr; gap: 0; } .company-valuation-evidence { grid-template-columns: 1fr; gap: 6px; } }
+/* 离便宜价不到一成：用暖色提一下，仍然不是买入信号 */
+.rn-valuation.is-near .rn-valuation__judgment { color: color-mix(in srgb, var(--system-orange) 55%, var(--text-primary)); background: color-mix(in srgb, var(--system-orange) 12%, transparent); }

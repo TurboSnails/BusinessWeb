@@ -3,6 +3,7 @@ import type { PlainRow, PlainTone } from '../../components/PlainCard'
 import type { ValRow, Gold, ValState } from '../jixing-global/model'
 import type { Indicator, Signal } from '../jixing-signals/model'
 import type { JixingStarData } from '../jixing-star/model'
+import type { ThresholdRow } from '../jixing-threshold/model'
 
 export type Plain = { title: string; rows: PlainRow[]; tone: PlainTone }
 
@@ -73,4 +74,24 @@ export function globalPlain(rows: ValRow[], gold: Gold | null): Plain {
   const title = !dear.length && !cheap.length ? (of('mid').length ? `${of('mid').join('、')}：现在不算贵，也不算便宜` : '暂时说不清贵不贵')
     : [cheap.length ? `现在便宜的：${cheap.join('、')}` : '', dear.length ? `现在贵的：${dear.join('、')}` : ''].filter(Boolean).join('；')
   return { title, rows: list.map(({ short: _short, ...r }) => r), tone: 'mid' }
+}
+
+const pctText = (v: number): string => `${Math.max(1, Math.round(Math.abs(v) * 100))}%`
+
+/** 阀值表：几个便宜、几个贵；最便宜的、快到便宜线的、最贵的各列几个名字 */
+export function thresholdPlain(rows: ThresholdRow[]): Plain {
+  const known = rows.filter(r => r.status !== null)
+  const low = known.filter(r => r.status === 'low').sort((a, b) => (a.pct ?? 1) - (b.pct ?? 1))
+  const high = known.filter(r => r.status === 'high').sort((a, b) => (b.pct ?? 0) - (a.pct ?? 0))
+  const near = known.filter(r => r.status !== 'low' && r.distLowPct !== null && r.distLowPct < 0).sort((a, b) => b.distLowPct! - a.distLowPct!).slice(0, 3)
+  const title = !known.length ? '样本不够，暂时说不清贵不贵' : `${known.length} 个指数里，${low.length} 个便宜，${high.length} 个贵`
+  return {
+    title,
+    tone: 'mid',
+    rows: [
+      { id: 'low', label: '最便宜的几个', word: names(low.slice(0, 5).map(r => r.name)), tone: low.length ? 'good' : 'mid' },
+      { id: 'near', label: '快到便宜的', word: names(near.map(r => `${r.name}（再跌 ${pctText(r.distLowPct!)}）`)), tone: 'mid' },
+      { id: 'high', label: '最贵的几个', word: names(high.slice(0, 5).map(r => r.name)), tone: high.length ? 'bad' : 'mid' },
+    ],
+  }
 }

@@ -42,6 +42,7 @@ import { researchDateText, STALE_LABEL } from '../features/signals/reportFreshne
 import { useReportDates } from '../features/signals/useReportDates'
 import { cheapOnes, isCheap, libraryPlain } from '../features/signals/libraryPlain'
 import { NearCheapCard } from '../features/research/ReviewNotes'
+import { byGap, useReviewedGates, type ReviewedGate } from '../features/research/reviewedGates'
 import PlainCard from '../components/PlainCard'
 import { hold } from '../utils/hold'
 import { localDay } from '../components/DecisionDialog'
@@ -102,7 +103,13 @@ const LYNCH_MOATS = ['全部', '宽', '窄'] as const
 const STAGE_FILTERS = ['全部', 'verified', 'draft', 'screen'] as const
 const REPORT_FILTERS = ['all', 'stale', 'unknown'] as const
 const REPORT_FILTER_LABEL: Record<typeof REPORT_FILTERS[number], string> = { all: '全部', stale: STALE_LABEL, unknown: '日期未知' }
-const FILTER_KEYS = ['q', 'rating', 'stage', 'er', 'lt', 'lm', 'ly', 'vf', 'dcf', 'sec', 'grp'] as const
+const FILTER_KEYS = ['so', 'q', 'rating', 'stage', 'er', 'lt', 'lm', 'ly', 'vf', 'dcf', 'sec', 'grp'] as const
+
+/** 列表里只写评级本身，括号里的说明放到悬停提示 */
+const shortRating = (rating: string): string => {
+  const base = rating.split(/[（(]/)[0].trim() || rating
+  return base.length > 12 ? `${base.slice(0, 12)}…` : base
+}
 
 const pickOne = <T extends string>(raw: string | null, allowed: readonly T[], fallback: T): T =>
   (allowed as readonly string[]).includes(raw ?? '') ? (raw as T) : fallback
@@ -157,6 +164,15 @@ export default function ResearchNotes(): JSX.Element {
     const kind = reportDates.of(c).kind
     return kind === 'stale' || kind === 'unknown' ? kind : 'ok'
   }
+  // 重看过的公司的便宜价：列表直接写还要再跌多少，并按远近排
+  const gates = useReviewedGates(inCategory && view === 'list')
+  const gateByKey = new Map((gates ?? []).map(g => [g.key, g]))
+  /** 研究早于最近财报的、结论是先不碰的，不给便宜价 */
+  const gateOf = (c: ListCompany): ReviewedGate | undefined => {
+    const g = gateByKey.get(`${c.market}:${c.code}`)
+    return g && !/^(回避|等待证据)/.test(c.rating) && reportKindOf(c) !== 'stale' ? g : undefined
+  }
+  const oldOrder = params.get('so') === 'old'
   const tools = useToolSources()
   const dcfOk = (c: ListCompany): boolean => dcfF === 'all' || matchDcfFilter(dcfF, dcfOf(c.market, c.code, tools))
   const isCand = (c: ListCompany): boolean => hasCandidate(cand.items, c.market, c.code)
@@ -298,7 +314,8 @@ export default function ResearchNotes(): JSX.Element {
     const alsoSp = ndxList.filter(c => c.market === 'ndx' && usList.some(u => u.code === c.code)).map(c => c.code)
     return `纳指100 页签列出 ${ndxList.length} 只权益证券（GOOGL 与 GOOG 为同一公司两类股）：其中 ${sp} 只与标普500 重合、${ad} 只属于「美股非标普」，直接引用已有研究页；另有 ${nw} 家手工研究，市场标记为 ndx${alsoSp.length ? `（其中 ${alsoSp.join('、')} 已进标普500，标普500 页签另列程序化初筛条目，这里引用手工研究页）` : '，不计入标普500'}。${NDX_ASOF} 当前价格与采集时间逐家公司单列；原财务与模型不是本轮重新认证，估值仍为研究假设，不构成投资建议。`
   }
-  const shownCompanies = secList.filter(c => matchValuationFilter(valuationF, c.valuation, c.marketRefresh) && (ratingF === '全部' || ratingOf(c) === ratingF) && (stageF === '全部' || researchStage(c) === stageF) && (reportF === 'all' || reportDates.status === 'loading' || reportKindOf(c) === reportF) && (!q.trim() || (c.name + c.code).toLowerCase().includes(q.trim().toLowerCase())))
+  const matched = secList.filter(c => matchValuationFilter(valuationF, c.valuation, c.marketRefresh) && (ratingF === '全部' || ratingOf(c) === ratingF) && (stageF === '全部' || researchStage(c) === stageF) && (reportF === 'all' || reportDates.status === 'loading' || reportKindOf(c) === reportF) && (!q.trim() || (c.name + c.code).toLowerCase().includes(q.trim().toLowerCase())))
+  const shownCompanies = oldOrder ? matched : byGap(matched, gateOf)
 
   // 导出：公司、代码、评级、结论（当前筛选 / 全部）
   // 列表只带估值核心字段；导出的「综合估值」要完整记录（方法、来源、推导），点击时按市场加载完整估值表（已缓存则不再请求）
@@ -444,13 +461,13 @@ export default function ResearchNotes(): JSX.Element {
   const renderProgress = (): JSX.Element => (
     <>
       <div className="ui-cluster rn-filters--primary" role="group" aria-label="搜索与评级">
+        <input value={q} onChange={e => setQ(e.target.value)} placeholder="搜索公司名称或代码" aria-label="搜索公司名称或代码" className="rn-search" />
         <span className="rn-axis">研究评级</span>
         {['全部', '优先关注', '条件关注', '观察', '回避', ...(catMarket === 'adr' || catMarket === 'hk' ? ['未估值'] : [])].map(r => (
           <button type="button" key={r} onClick={() => setRatingF(r)} className={chip(ratingF === r)} aria-pressed={ratingF === r}>
             {r} <span className="ui-chip__count">{r === '全部' ? secList.length : secList.filter(c => ratingOf(c) === r).length}</span>
           </button>
         ))}
-        <input value={q} onChange={e => setQ(e.target.value)} placeholder="搜索公司名称或代码" aria-label="搜索公司名称或代码" className="rn-search" />
       </div>
       {reportDates.status === 'failed' && <p className="rn-small" role="status">财报日期没有读全，未知可能偏多。</p>}
 
@@ -583,6 +600,12 @@ export default function ResearchNotes(): JSX.Element {
         </div>
       </div>
 
+      {matched.some(c => gateOf(c)) && (
+        <p className="rn-order">
+          {oldOrder ? '按原来的顺序排。' : '离便宜价近的排在前面，没重看过的在后面。'}
+          <button type="button" className="rn-order__btn" onClick={() => setFilter({ so: oldOrder ? null : 'old' })}>{oldOrder ? '改成离便宜近的在前' : '换回原来的顺序'}</button>
+        </p>
+      )}
       <div className="ui-card rn-card">
         <Table
           className="rn-company-rows"
@@ -602,9 +625,9 @@ export default function ResearchNotes(): JSX.Element {
                 </span>
               )}
             </span>,
-            <span className={badge(toneOf(c.rating))}>{c.rating.length > 12 ? c.rating.slice(0, 12) + '…' : c.rating}</span>,
+            <span className={badge(toneOf(c.rating))} title={c.rating}>{shortRating(c.rating)}</span>,
             <details className="rn-cell-wide rn-headline"><summary className="summary-plain">{c.plainLead ?? c.headline}</summary>{c.plainLead && <p className="rn-headline__orig">原来的写法：{c.headline}</p>}</details>,
-            <CompanyValuationCell company={c} />,
+            <CompanyValuationCell company={c} cheap={gateOf(c)} />,
             <CandidateButton on={isCand(c)} onClick={() => toggleCand(c)} />,
           ])}
         />

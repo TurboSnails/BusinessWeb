@@ -318,7 +318,7 @@ function Odds({ view, note, currency, bearLabel }: { bearLabel: string; view: He
         <div className="rf-metric rf-metric--lg"><dt className="rf-sub">盈亏比</dt><dd><b>{o.ratio === null ? '—' : `${o.ratio.toFixed(2)} : 1`}</b></dd></div>
       </dl>
       <p className="rf-sub">
-        {o.note && `${o.note}。`}便宜价{note?.rating && note.bar ? ` ${note.bar}` : `约 ${formatMoneyAmount(Number(o.threshold.toFixed(2)), currency)}`}：到了这里，往上的空间才有往下的两倍。不等于可以买
+        {o.note && `${o.note}。`}便宜价{note?.rating && note.bar ? ` ${note.bar}` : `约 ${formatMoneyAmount(Number(o.threshold.toFixed(2)), currency)}`}{o.drop > 0 ? `，还要再跌 ${Math.max(1, Math.round(o.drop * 100))}%：到了那里，往上的空间才有往下的两倍。` : '，现在已经到了：往上的空间有往下的两倍。先看最新消息和财报，'}不等于可以买
       </p>
     </>
   )
