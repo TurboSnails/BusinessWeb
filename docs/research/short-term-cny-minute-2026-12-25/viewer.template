@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>春节换仓成交复盘 · L-203</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff3f6;color:#172e40;font:15px/1.55 system-ui,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:940px;margin:20px auto;padding:20px}header{letter-spacing:1px;color:#176457;font-weight:bold;font-size:13px}h1{font-size:clamp(21px,4vw,32px);margin:6px 0}p{margin:6px 0 14px}
+.head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}select{font:inherit;border:1px solid #a3b7c4;padding:7px;color:#17384e;border-radius:8px;background:white}
+aside{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}aside div,article{border-radius:12px;background:white;border:1px solid #d5e2e8;padding:14px 18px}aside div:first-child{background:#133849;color:white}aside strong{display:block;font-size:clamp(19px,4vw,28px);line-height:1.25}
+.row{align-items:center;display:grid;gap:10px;grid-template-columns:48px minmax(70px,1fr) 65px 90px 78px 60px;text-align:right}
+.row>:first-child{text-align:left}button{font:inherit;border:none;cursor:pointer;width:100%;padding:5px 6px;background:transparent;color:inherit;border-radius:5px}button:hover{background:#eff4f7}button[aria-pressed=true]{background:#dbeaf0;font-weight:650}.labels{font-size:13px;color:#41576b;padding:6px}.track{display:flex;height:14px;overflow:hidden;border-radius:3px}.track i{display:block}
+.pos{color:#007260}.neg{color:#b2442c}small,.legend,footer{font-size:13px;color:#506672}.legend{margin:4px 0 7px}u{display:inline-block;width:11px;height:11px;margin:0 5px 0 7px;border-radius:2px}article+article{margin-top:12px}
+table{border-collapse:collapse;font-size:14px;width:100%;text-align:right}td,th{padding:5px 2px;border-bottom:1px solid #e1e9ec;white-space:nowrap}td:first-child,th:first-child{text-align:left}h2{font-size:18px;margin:1px 0 5px}footer{padding:14px 2px}.detail{color:#344b60;font-size:14px}.key{padding-top:9px}
+@media(max-width:640px){body{font-size:14px}main{margin:6px auto;padding:9px}aside{gap:4px}aside div{font-size:12px;padding:9px 6px}article{padding:9px 6px}.row{grid-template-columns:34px minmax(42px,1fr) 47px 48px 51px 37px;gap:3px;font-size:12px}.labels{font-size:12px}button{padding:7px 4px}small,.legend{font-size:12px}table{font-size:11px}th,td{white-space:normal;padding:5px 1px}.detail{font-size:13px}.row .track{height:12px}select{max-width:100%}.time{display:none}}
+</style>
+<main><header>短线研究　/　L-203　·　2015–2026</header>
+<div class="head"><h1>春节换仓，实际能买进多少？</h1><select id="scenario" aria-label="执行假设"><option value="main">百万元 · 参与率 5%</option><option value="thin">参与率降至 1%</option><option value="double">单边费用翻倍</option><option value="large">本金增至千万元</option><option value="delay">买入延至次日上午</option><option value="vwap">按分钟成交均价估算</option></select></div>
+<p>节前卖出 510300 买入 510500，复市第三日换回。按分钟量限制每次成交，逐年重新给定本金。点击年份查看每一轮的手数和资金。</p>
+<aside aria-live="polite"><div>平均净差 · 百分点<strong id="avg"></strong></div><div>领先年份<strong id="wins"></strong></div><div>剔除最佳两年<strong id="trim"></strong></div></aside>
+<article><div class="legend">买入日收盘持仓占比<u style="background:#08796c"></u>中证 500<u style="background:#809baa"></u>沪深 300<u style="background:#e7c285"></u>现金及应收</div>
+<div class="row labels"><span>年份</span><span>资金分布</span><span>中盘</span><span>同步差</span><span>净差</span><span>延卖</span></div>
+<div id="rows"></div>
+<div class="key"><small>同步差沿用同日收盘、单边 10 基点的基准假设。净差按当前情景与持有底仓比较。两者单位均为百分点。延卖指原定退出日仍有中盘持仓。</small></div></article>
+<article><h2 id="period"></h2><p id="parts" class="detail"></p>
+<table><thead><tr><th>月日<span class="time"> · 参考时间</span></th><th>方向</th><th>成交 / 计划手数</th><th>费用（元）</th><th>余款（万元）</th></tr></thead><tbody id="orders"></tbody></table>
+<small>1 手为 100 份。每行合计十分钟的委托，参考价无效时整段跳过。余款为当时可用现金，不含未到账分红。</small></article>
+<footer>数据来自历史分钟与日线。每分钟最多按选定成交量比例模拟，默认买最高、卖最低，单边 10 基点且每笔至少 5 元。未重建买卖盘或排队，成交量不代表自己能实际成交的数量。各项仅用于执行核查。</footer></main>
+<script>
+const d=RUNS203,el=id=>document.getElementById(id),fmt=v=>(v>0?'+':'')+(100*v).toFixed(2).replace('-','−');
+let chosen=0;
+function pick(i){
+ chosen=i;const r=d.rows[el('scenario').value][i];
+ Array.from(el('rows').children).forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ el('period').textContent=r.start+' 至 '+r.finish;
+ el('parts').textContent='净差分解（百分点）　'+['中盘相对表现','现金影响','成交时点','费用','后续处理'].map((t,j)=>t+' '+fmt(Object.values(r.parts)[j])).join('　');
+ el('orders').innerHTML=r.orders.map(o=>'<tr><td>'+o.day.slice(5)+'<span class="time"> · '+o.reference+'</span></td><td>'+(o.buy?'买 ':'卖 ')+o.code+'</td><td>'+(o.ref_issue?'参考价无效':o.filled+' / '+o.planned)+'</td><td>'+(o.fee/100).toFixed(2)+'</td><td>'+(o.cash_out/1e6).toFixed(2)+'</td></tr>').join('');
+}
+function render(){
+ const key=el('scenario').value,s=d.stats[key];
+ el('avg').textContent=fmt(s.mean);el('wins').textContent=s.wins+' / 12';el('trim').textContent=fmt(s.trim);
+ el('rows').replaceChildren();
+ d.rows[key].forEach((r,i)=>{
+  const b=document.createElement('button');b.className='row';
+  const exposure=r.exposure;
+  const track=exposure.map((v,j)=>'<i style="width:'+(100*v)+'%;background:'+['#08796c','#809baa','#e7c285'][j]+'"></i>').join('');
+  b.innerHTML='<span>'+r.start.slice(0,4)+'</span><span class="track">'+track+'</span><span>'+(100*exposure[0]).toFixed(1)+'%</span><span>'+fmt(d.ideal[i])+'</span><span class="'+(r.net>0?'pos':'neg')+'">'+fmt(r.net)+'</span><span>'+(r.residual?'是':'—')+'</span>';
+  b.onclick=()=>pick(i);el('rows').appendChild(b);
+ });pick(chosen);
+}
+el('scenario').onchange=render;render();
+</script></html>
