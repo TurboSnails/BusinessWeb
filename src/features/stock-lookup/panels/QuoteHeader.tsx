@@ -13,6 +13,7 @@ import {
   sourceDelayNote,
 } from './format'
 import { findResearchPath } from './symbolParse'
+import { roughLine, searchLine, useReviewedGates, useRoughGates } from '../../research/reviewedGates'
 
 const POLL_MS = 30_000
 
@@ -32,6 +33,10 @@ export function QuoteHeader({
   const [researchHref, setResearchHref] = useState<string | null>(null)
   const [retry, setRetry] = useState(0)
   const onQuoteRef = useRef(onQuote)
+  // 公司页地址 /research-notes/us/DECK 对应结论表里的 us:DECK
+  const researchKey = researchHref?.split('/').slice(-2).map(decodeURIComponent).join(':')
+  const reviewed = useReviewedGates(!!researchHref), rough = useRoughGates(!!researchHref)
+  const verdict = searchLine(reviewed, researchKey) ?? roughLine(rough, researchKey)
   onQuoteRef.current = onQuote
 
   useEffect(() => {
@@ -106,6 +111,7 @@ export function QuoteHeader({
             <Link className="sl-quote__research" to={researchHref}>查看本站研究</Link>
           )}
         </div>
+        {verdict && <p className="sl-quote__verdict">本站看法：{verdict}</p>}
         <div className="sl-quote__price-row">
           <span className="sl-quote__price">{fmtPrice(quote.price, quote.currency)}</span>
           <span className={`sl-chg sl-chg--${tone}`}>

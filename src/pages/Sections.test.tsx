@@ -201,7 +201,7 @@ describe('十个工作区', () => {
     const { container } = open('/invest?section=library')
     const archived = container.querySelector('#invest-archived details') as HTMLDetailsElement
     expect(archived.open).toBe(false)
-    expect(archived.querySelectorAll('em')).toHaveLength(4)
+    expect(archived.querySelectorAll('em')).toHaveLength(3)
     expect(screen.getByRole('link', { name: '入门自测' }).getAttribute('href')).toBe('/invest/start')
   })
 })

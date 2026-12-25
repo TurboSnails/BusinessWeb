@@ -123,7 +123,7 @@ describe('纳指100：单独分类', () => {
       expect(event.textContent).toContain('预估')
       expect(event.closest('div')!.textContent).toMatch(/下次财报.*沿用 2026-11-14/)
       expect(event.getAttribute('href')).toBe('/earnings')
-      const top = screen.getByRole('link', { name: /进入 DCF 估值/ }).getAttribute('href')!
+      const top = screen.getByRole('link', { name: 'DCF 估值' }).getAttribute('href')!
       const quick = screen.getByRole('link', { name: /去完整 DCF/, hidden: true }).getAttribute('href')
       expect(quick).toBe(top)
       expect(new URL(top, 'https://example.org').searchParams.get('priceDate')).toMatch(/^\d{4}-\d{2}-\d{2}$/)

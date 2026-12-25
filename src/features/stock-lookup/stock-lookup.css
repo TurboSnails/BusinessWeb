@@ -162,6 +162,12 @@
   font-size: 0.9rem;
 }
 
+.sl-quote__verdict {
+  margin: 0.25rem 0 0.5rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
 .sl-quote__price-row {
   display: flex;
   flex-wrap: wrap;

@@ -220,12 +220,13 @@ interface Props {
   market: IndexMarket
   tick: number // 每次 +1 触发重新拉取数据
   active: boolean
+  onStocks?: (market: IndexMarket, stocks: HeatmapStock[]) => void // 取到新行情后告诉外面，页面最上面的一句话用
 }
 
 // 图例：-5% … 0 … +5%
 const LEGEND = [-COLOR_CAP, -COLOR_CAP / 2, 0, COLOR_CAP / 2, COLOR_CAP]
 
-export default function IndexHeatmap({ market, tick, active }: Props): JSX.Element {
+export default function IndexHeatmap({ market, tick, active, onStocks }: Props): JSX.Element {
   const cfg = INDEX_CONFIG[market]
   const [stocks, setStocks] = useState<HeatmapStock[]>([])
   const [loading, setLoading] = useState(true)
@@ -234,6 +235,8 @@ export default function IndexHeatmap({ market, tick, active }: Props): JSX.Eleme
   const [hover, setHover] = useState<{ stock: HeatmapStock; px: number; py: number } | null>(null)
   const containerRef = useRef<HTMLDivElement>(null)
   const requestRef = useRef(0)
+  const onStocksRef = useRef(onStocks)
+  useEffect(() => { onStocksRef.current = onStocks }, [onStocks])
   const [size, setSize] = useState({ w: 800, h: 460 })
 
   const load = useCallback(async () => {
@@ -242,6 +245,7 @@ export default function IndexHeatmap({ market, tick, active }: Props): JSX.Eleme
       const data = await fetchHeatmapQuotes(await fetchIndexQuotes(market))
       if (request !== requestRef.current) return
       setStocks(data)
+      onStocksRef.current?.(market, data)
       setError('')
       setUpdatedAt(new Date().toLocaleTimeString('zh-CN', { timeZone: 'Asia/Shanghai' }))
     } catch (e) {

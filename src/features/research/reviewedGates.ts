@@ -23,14 +23,18 @@ export interface ReviewedGate {
   report?: string
 }
 
-type RefItem = { n?: unknown; r?: unknown; w?: { d?: unknown; g?: unknown }; q?: { price?: unknown; priceDate?: unknown; currency?: unknown; tradability?: unknown } }
+type RefItem = { n?: unknown; r?: unknown; w?: { d?: unknown; g?: unknown }; x?: { d?: unknown; g?: unknown }; q?: { price?: unknown; priceDate?: unknown; currency?: unknown; tradability?: unknown } }
 
-export function parseReviewedGates(body: unknown): ReviewedGate[] {
+/** 还没细看过的公司：电脑粗算的便宜价（字段 x，date 是用到的财报期）。只用来挑下一批先看谁，不能当买点 */
+export const parseRoughGates = (body: unknown): ReviewedGate[] => parseGates(body, 'x')
+export const parseReviewedGates = (body: unknown): ReviewedGate[] => parseGates(body, 'w')
+
+function parseGates(body: unknown, field: 'w' | 'x'): ReviewedGate[] {
   const items = (body as { items?: unknown } | null)?.items
   if (!items || typeof items !== 'object' || Array.isArray(items)) return []
   return Object.entries(items as Record<string, RefItem>).flatMap(([key, v]) => {
     const [market, code] = key.split(':')
-    const { d, g } = v?.w ?? {}
+    const { d, g } = v?.[field] ?? {}
     if (typeof d !== 'string' || typeof g !== 'number' || !(g > 0) || !code) return []
     const q = v.q
     const price = typeof q?.price === 'number' && q.price > 0 && q.tradability !== 'unverified' ? q.price : undefined
@@ -90,6 +94,23 @@ export function useReviewedGates(enabled = true): ReviewedGate[] | null {
   return list
 }
 
+/** 粗算离便宜价最近的几家，最多还差 within；market 是 us 时含纳指和外国公司 */
+export function nearRough(list: ReviewedGate[], { market = 'all', within = 0.2, limit = 8 }: { market?: 'all' | 'cn' | 'hk' | 'us'; within?: number; limit?: number } = {}): ReviewedGate[] {
+  const venue = (r: ReviewedGate) => (r.market === 'cn' || r.market === 'hk' ? r.market : 'us')
+  return list.filter(r => r.gap !== undefined && r.gap <= within && (market === 'all' || venue(r) === market)).sort((a, b) => a.gap! - b.gap!).slice(0, limit)
+}
+
+export function useRoughGates(enabled = true): ReviewedGate[] | null {
+  const [list, setList] = useState<ReviewedGate[] | null>(null)
+  useEffect(() => {
+    if (!enabled) return
+    let alive = true
+    loadDataJson('company-refs.json').then(body => { if (alive) setList(parseRoughGates(body)) }, () => { /* 读不到就不列 */ })
+    return () => { alive = false }
+  }, [enabled])
+  return list
+}
+
 /** 「再跌 7% 才便宜」；已经到了写「到便宜价了」。没有报价时没有这句 */
 export const gapText = (r: ReviewedGate): string | undefined =>
   r.gap === undefined ? undefined : r.gap <= 0 ? '到便宜价了' : `再跌 ${Math.max(1, Math.round(r.gap * 100))}% 才便宜`
@@ -101,6 +122,13 @@ export function searchLine(list: readonly ReviewedGate[] | null, key: string | u
   if (/^(回避|等待证据)/.test(r.rating)) return '先不碰'
   const gap = gapText(r)
   return gap && `${gap}（${gateText(r)}）`
+}
+
+/** 没仔细看过的公司，搜索结果里写电脑粗算的：「没细看过，粗算再跌约 11% 才便宜」 */
+export function roughLine(list: readonly ReviewedGate[] | null, key: string | undefined): string | undefined {
+  const r = key ? list?.find(x => x.key === key) : undefined
+  if (r?.gap === undefined) return undefined
+  return r.gap <= 0 ? '没细看过，粗算看着便宜，要先查原因' : `没细看过，粗算再跌约 ${Math.max(1, Math.round(r.gap * 100))}% 才便宜`
 }
 
 /** 离便宜价近的排前面；没有便宜价的跟在后面，保持原来的先后 */

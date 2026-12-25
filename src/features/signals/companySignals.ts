@@ -91,7 +91,7 @@ function dcfSignal(dcf: DcfSummary | undefined): Signal {
   if (!dcf || dcf.price == null || dcf.mos == null || !Number.isFinite(dcf.mos)) {
     const why = dcf?.status === 'financial' ? '银行保险不这么算' : dcf?.status === 'negativeFcf' ? '还在往外花钱，算不了' : dcf?.status === 'outlier' ? '算出来离谱，不用' : '没有数'
     const model = dcf?.status === 'financial' && dcf.model ? `改用 PB-ROE：合理价 ${dcf.currency ?? ''} ${dcf.model.fair.toFixed(2)}（不计入 DCF 判断）`.replace(/\s+/g, ' ') : null
-    return { id: 'dcf', label: SIGNAL_NAMES.dcf, verdict: why, detail: model ?? '想自己算，点页首「进入 DCF 估值」', direction: null }
+    return { id: 'dcf', label: SIGNAL_NAMES.dcf, verdict: why, detail: model ?? '想自己算，点页首「DCF 估值」', direction: null }
   }
   const excluded = autoDcfExclusion(dcf)
   if (excluded) return {

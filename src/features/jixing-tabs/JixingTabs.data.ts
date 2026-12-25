@@ -2,7 +2,7 @@
 export const JIXING_TABS = [
   { id: '/jixing', label: '今日星级' },
   { id: '/jixing/table', label: '估值表' },
-  { id: '/jixing/threshold', label: '阀值表' },
+  { id: '/jixing/threshold', label: '便宜线' },
   { id: '/jixing/map', label: '指数地图' },
   { id: '/jixing/daily', label: '指数日报' },
   { id: '/jixing/global', label: '港股全球' },

@@ -52,6 +52,14 @@ test('toRefs 写出复核日期和便宜价；情景不全就不写', () => {
   assert.equal('w' in refs['us:B'], false)
 })
 
+test('没复核过的写电脑粗算的便宜价；复核过的只写复核结果', () => {
+  const x = { period: '2026-09-30', gate: 11.4 }
+  const refs = toRefs([{ c: 'A', n: '没看过', m: 'cn', x }, { c: 'B', n: '看过', m: 'cn', x, w: { d: '2026-12-24', g: 9 } }, { c: 'C', n: '算不准', m: 'cn', x: { period: '2026-09-30', why: 'loss' } }])
+  assert.deepEqual(refs['cn:A'].x, { d: '2026-09-30', g: 11.4 })
+  assert.equal('x' in refs['cn:B'], false)
+  assert.equal('x' in refs['cn:C'], false)
+})
+
 test('没有逐家复核、但专题笔记给过便宜价的公司，用笔记的日期和便宜价', () => {
   const read = path => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8')).items
   const [notes, refs] = [read('../src/data/noteOverrides.json'), read('../public/data/company-refs.json')]

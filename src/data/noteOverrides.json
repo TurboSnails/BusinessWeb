@@ -1082,7 +1082,8 @@
    "noteDate": "2026-12-06",
    "sources": [
     "scripts/future-trends-picks/notes.py NOTE_OVERRIDES['9880.HK']"
-   ]
+   ],
+   "superseded": "2026-12-17"
   },
   "hk:09888": {
    "market": "hk",

@@ -11,7 +11,7 @@ import {
   type SearchablePage,
 } from '../data/siteMap'
 import { readRecent } from '../features/recent-pages/store'
-import { searchLine, useReviewedGates } from '../features/research/reviewedGates'
+import { roughLine, searchLine, useReviewedGates, useRoughGates } from '../features/research/reviewedGates'
 import { loadDataJson } from '../utils/dataJson'
 import { loadSiteIndex, loadSiteTextChunks } from '../features/site-search/load'
 import { openSitePath } from '../features/site-search/navigate'
@@ -233,6 +233,7 @@ function Palette({ onClose, companyIndex, siteIndex }: { onClose: () => void; co
   const baseSections = useMemo(() => buildSections(query, companies, site), [query, companies, site])
   const hasQuery = query.trim() !== ''
   const gates = useReviewedGates(hasQuery)
+  const rough = useRoughGates(hasQuery)
   const textHits = useTextHits(query, site, baseSections)
   const sections = useMemo(() => {
     if (!hasQuery || !site) return baseSections
@@ -377,7 +378,7 @@ function Palette({ onClose, companyIndex, siteIndex }: { onClose: () => void; co
                   index += 1
                   const i = index
                   const selected = i === active
-                  const gap = searchLine(gates, page.gateKey)
+                  const gap = searchLine(gates, page.gateKey) ?? roughLine(rough, page.gateKey)
                   return (
                     <div
                       key={`${section.title}-${page.path}`}

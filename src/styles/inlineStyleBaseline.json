@@ -7,10 +7,6 @@
     "inline": 0,
     "color": 8
   },
-  "components/home/InvestmentTargets.tsx": {
-    "inline": 2,
-    "color": 0
-  },
   "components/pulse/HeatmapSection.tsx": {
     "inline": 1,
     "color": 0

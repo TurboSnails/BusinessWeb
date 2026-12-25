@@ -78,7 +78,7 @@ export function globalPlain(rows: ValRow[], gold: Gold | null): Plain {
 
 const pctText = (v: number): string => `${Math.max(1, Math.round(Math.abs(v) * 100))}%`
 
-/** 阀值表：几个便宜、几个贵；最便宜的、快到便宜线的、最贵的各列几个名字 */
+/** 便宜线：几个便宜、几个贵；最便宜的、快到便宜线的、最贵的各列几个名字 */
 export function thresholdPlain(rows: ThresholdRow[]): Plain {
   const known = rows.filter(r => r.status !== null)
   const low = known.filter(r => r.status === 'low').sort((a, b) => (a.pct ?? 1) - (b.pct ?? 1))

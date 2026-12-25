@@ -1,4 +1,4 @@
-// 今天几星 · 阀值表（/jixing/threshold）
+// 今天几星 · 便宜线（/jixing/threshold）
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Card, EmptyState, LoadError, Page, Segmented, TableWrap } from '../../components/ui'
@@ -53,13 +53,13 @@ export default function JixingThreshold(): JSX.Element {
 
   return (
     <Page className="mm-page jt-page jth-page">
-      <PageTitle>今天几星 · 阀值表</PageTitle>
+      <PageTitle>今天几星 · 便宜线</PageTitle>
       <JixingTabs />
       <p className="mm-disclaimer">{JIXING_DISCLAIMER}</p>
-      {loading ? <p role="status">正在读取阀值表…</p> : error ? (
-        <LoadError reason="阀值表这份读数现在拿不到。" detail={error} onRetry={retry} />
+      {loading ? <p role="status">正在读取便宜线…</p> : error ? (
+        <LoadError reason="便宜线这份读数现在拿不到。" detail={error} onRetry={retry} />
       ) : !data ? (
-        <EmptyState title="暂无阀值数据">完整估值发布后才会生成阀值表。</EmptyState>
+        <EmptyState title="暂无便宜线数据">完整估值发布后才会生成便宜线。</EmptyState>
       ) : (
         <>
         <JixingPlain plain={thresholdPlain(data.rows)} note={`每个指数和自己过去 10 年比：比七成时候都便宜，才算便宜。数据到 ${monthDay(data.asOf)}，每天收盘后更新一次。`} />
@@ -76,7 +76,7 @@ export default function JixingThreshold(): JSX.Element {
           </div>
           {rows.length ? (
             <MoreRows total={rows.length} unit="个指数">
-            <TableWrap label="指数阀值，可横向滚动" stickyFirst>
+            <TableWrap label="指数便宜线，可横向滚动" stickyFirst>
               <table className="ui-table jt-table">
                 <thead>
                   <tr>

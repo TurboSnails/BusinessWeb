@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
 import type { Company } from './companies'
-import { plainLeadOf } from './plainLead'
+import { plainLeadOf, shortVerdictOf } from './plainLead'
+import { roughPriceOf } from './roughPrice'
 import { PAUSED_SCENARIO_CHANGE, type ScenarioCurrency } from './scenarioPrice'
 import { buildResolvedCompanies } from './companyShardBuild'
 import { toListCompany } from './companyList'
@@ -44,16 +45,46 @@ describe('没重看过的公司配一句大白话', () => {
     expect(plainLeadOf(make({ price: 60, mr: { trailingPE: 180, high52: 61 } }))).toContain('股价超过过去一年利润的 100 倍，很贵，接近一年里最高的价。')
   })
 
+  it('有电脑粗算的，用粗算的便宜价说话，写清是粗算、用到哪期财报', () => {
+    const avy = (price: number, over: Partial<Company> = {}) => plainLeadOf(make({ code: 'AVY', price, mr: { trailingPE: null, high52: null }, ...over }))
+    const gate = roughPriceOf(make({ code: 'AVY' }))!.gate!
+    expect(avy(gate * 1.25)).toMatch(/^先不买。和它自己过去四年比，约 \d+ 美元以下才算便宜，还要再跌约 20%。这是电脑用到 2026 年 \d+ 月的财报粗算的，误差常有两成。$/)
+    expect(avy(gate * 0.9)).toMatch(/^看着便宜，先别急着买。.*现在已经到了；便宜往往有原因，要先看最新财报。/)
+    expect(avy(gate * 0.9, { rating: '回避' })).toBe('先别碰。上次看完的结论是避开。')
+    expect(avy(gate * 0.9, { name: '*ST测试' })).toMatch(/^先别碰。这只股票挂着 ST/)
+  })
+
   it('公司库：没重看过的都有，重看过的不加，列表也带着', async () => {
     const read = async (p: string): Promise<unknown> => { try { return JSON.parse(readFileSync(`public/data/${p}`, 'utf8')) } catch { return null } }
-    const us = await buildResolvedCompanies('us', read, ['MSFT', 'ECL', 'TSCO'])
+    const us = await buildResolvedCompanies('us', read, ['MSFT', 'ECL', 'AVY'])
     expect(us.get('MSFT')?.plainLead).toBeUndefined()
-    for (const code of ['ECL', 'TSCO']) {
+    for (const code of ['ECL', 'AVY']) {
       const c = us.get(code)!
-      expect(c.plainLead).toMatch(/^(先|可以留意)/)
+      expect(c.plainLead).toMatch(/^(先|可以留意|看着便宜，先别急着买)/)
       expect(c.plainLead).not.toMatch(/TTM|PE|基准|悲观|赔率|MISSING/)
       expect(toListCompany(c).plainLead).toBe(c.plainLead)
       expect(c.headline).not.toBe(c.plainLead)
     }
   }, 60000)
+})
+
+describe('公司页股价下面那一行', () => {
+  const reviewed = (over: Parameters<typeof make>[0] = {}) => shortVerdictOf(make({ triple: [40, 70, 90], ...over }))
+  it('重看过的：先不买、再跌多少；到价了、要避开的另说', () => {
+    expect(reviewed({ price: 100 })).toBe('先不买 · 再跌 50% 才便宜（50 美元）')
+    expect(reviewed({ price: 49 })).toBe('到便宜价了，先看最新消息（50 美元）')
+    expect(reviewed({ rating: '回避' })).toBe('先不碰')
+    expect(reviewed({ rating: '等待证据' })).toBe('先不碰')
+    expect(reviewed({ name: 'ST测试' })).toBe('先不碰')
+    expect(reviewed({ triple: null })).toBeUndefined()
+    expect(reviewed({ mr: { tradability: 'unverified' } })).toBeUndefined()
+  })
+
+  it('没细看过的：写明是粗算；算不出来的只给前半句', () => {
+    const c = (code: string, price: number) => { const x = make({ code, price }); return shortVerdictOf({ ...x, plainLead: plainLeadOf(x) }) }
+    const gate = roughPriceOf(make({ code: 'AVY' }))!.gate!
+    expect(c('AVY', gate * 1.25)).toMatch(/^先不买 · 粗算再跌约 20% 才便宜（\d+ 美元）$/)
+    expect(c('AVY', gate * 0.9)).toMatch(/^看着便宜，先查原因（\d+ 美元）$/)
+    expect(c('ZZZT', 60)).toBe('先不买')
+  })
 })

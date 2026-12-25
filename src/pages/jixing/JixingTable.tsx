@@ -191,7 +191,7 @@ function ValuationTable({ data }: { data: JixingTableData }): JSX.Element {
       <ul className="jx-links">
         <li><Link to="/jixing">今日星级（中证全指 / 沪深市场 PB）</Link></li>
         <li><Link to="/jixing/signals">牛熊信号板</Link></li>
-        <li><Link to="/jixing/threshold">阀值表</Link></li>
+        <li><Link to="/jixing/threshold">便宜线</Link></li>
       </ul>
       <form className="jt-search" role="search" onSubmit={e => { e.preventDefault(); runSearch() }}>
         <label>

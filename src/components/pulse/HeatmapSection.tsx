@@ -1,7 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { Maximize2, Minimize2, RefreshCw } from 'lucide-react'
 import IndexHeatmap from './IndexHeatmap'
-import type { IndexMarket } from './IndexHeatmap'
+import type { HeatmapStock, IndexMarket } from './IndexHeatmap'
+import { heatmapLead } from './heatmapLead'
+import PlainCard from '../PlainCard'
 import ChinaMarketCharts from './ChinaMarketCharts'
 import UsMarketCharts from './UsMarketCharts'
 import '../../styles/pulse.css'
@@ -50,6 +52,7 @@ export default function HeatmapSection(): JSX.Element {
   const [tick, setTick] = useState(0)
   const [countdown, setCountdown] = useState(REFRESH_INTERVAL / 1000)
   const [fullscreenKey, setFullscreenKey] = useState<string | null>(null)
+  const [latest, setLatest] = useState<{ market: IndexMarket; stocks: HeatmapStock[] } | null>(null)
   const cardRefs = useRef<Record<string, HTMLDivElement | null>>({})
   const refreshQuotes = () => {
     setTick(t => t + 1)
@@ -102,6 +105,8 @@ export default function HeatmapSection(): JSX.Element {
 
   const current = REGIONS.find(r => r.key === region) ?? REGIONS[0]
   const single = current.indexes.length === 1
+  const main = current.indexes[0]
+  const lead = latest?.market === main.index ? heatmapLead(current.label, main.label, latest.stocks) : null
 
   return (
     <section className="heatmap-section">
@@ -115,6 +120,7 @@ export default function HeatmapSection(): JSX.Element {
         </div>
         <button type="button" onClick={refreshQuotes} className="tool-btn"><RefreshCw size={14} aria-hidden="true" /> 刷新行情</button>
       </div>
+      {lead && <PlainCard testId="heatmap-lead" title={lead.title} action="看看就行。一天的涨跌，不说明该买还是该卖。" rows={lead.rows} />}
       <p className="heatmap-desc">
         方块大小按市值，颜色按当日涨跌（{current.note}），按行业分块；悬停看个股。报价取自腾讯行情，各图标注行情时间，休市时显示最后交易日。
         每 {REFRESH_INTERVAL / 1000} 秒更新，<span className="heatmap-countdown">{countdown}s</span> 后刷新。
@@ -137,7 +143,7 @@ export default function HeatmapSection(): JSX.Element {
                 </button>
               </div>
               <div className="heatmap-card__body">
-                <IndexHeatmap market={index} tick={tick} active />
+                <IndexHeatmap market={index} tick={tick} active onStocks={index === main.index ? (market, stocks) => setLatest({ market, stocks }) : undefined} />
               </div>
             </div>
           )

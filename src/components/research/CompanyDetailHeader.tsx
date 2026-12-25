@@ -75,6 +75,8 @@ export type CompanyDetailHeaderProps = {
   freshnessStatus?: 'loading' | 'ready' | 'failed'
   /** 行情交易状态待核：不用旧报价 */
   unverified?: boolean
+  /** 股价下面那一行：先不买 · 再跌 46% 才便宜（51.1 元） */
+  verdict?: string
   /** 研究方式提示，如「程序化初筛」 */
   researchTag?: string
   /** 页面上几套估值各自的角色 */
@@ -188,7 +190,9 @@ function ScenarioBar({
     set('--price-in', priceLeft === undefined ? undefined : `${Math.min(100, Math.max(0, pctOf(price ?? 0)))}%`)
     const base = drawable.find(m => m.key === 'base')
     // 基准标签跟着刻度走，靠边时留出两侧标签的位置
-    set('--base-label', base && `${Math.min(70, Math.max(30, pctOf((base.low + base.high) / 2)))}%`)
+    // 数字越长留得越宽（按手机上最窄的卡片 318 像素、每个字符约 8.5 像素算）
+    const room = (side: string): number => Math.min(45, Math.max(30, ((side.length + (base?.display.length ?? 0) / 2) * 8.5 + 10) / 3.18))
+    set('--base-label', base && `${Math.min(100 - room(marks[2]?.display ?? ''), Math.max(room(marks[0]?.display ?? ''), pctOf((base.low + base.high) / 2)))}%`)
   })
 
   const positionText = priceNote
@@ -347,7 +351,7 @@ export default function CompanyDetailHeader(props: CompanyDetailHeaderProps): JS
   const {
     market, name, code, sector, region, theme, rating, price, currency, note, scenarios,
     isCandidate, onToggleCandidate, candidateLink, valuationHref, dcfHref, notesHref, nextReport, ratingTone,
-    back, metaDates, freshnessNotice, freshness, freshnessStatus, unverified, researchTag,
+    back, metaDates, freshnessNotice, freshness, freshnessStatus, unverified, researchTag, verdict,
   } = props
   const model = headerModel(props)
   const { researchLabel, researchTriple, twoSets, noteEmpty } = model
@@ -378,8 +382,8 @@ export default function CompanyDetailHeader(props: CompanyDetailHeaderProps): JS
               <CandidateButton on={isCandidate} onClick={onToggleCandidate} />
             </span>
           )}
-          <Link to={valuationHref} className="rf-btn">建立估值模型</Link>
-          <Link to={dcfHref} className="rf-btn">进入 DCF 估值</Link>
+          <Link to={valuationHref} className="rf-btn">估值模型</Link>
+          <Link to={dcfHref} className="rf-btn">DCF 估值</Link>
           <Link to={notesHref} className="rf-btn">研究笔记</Link>
         </div>
       </div>
@@ -399,6 +403,7 @@ export default function CompanyDetailHeader(props: CompanyDetailHeaderProps): JS
               {big ? <strong className="rf-hero__big">{big.prefix}{big.whole}{big.fraction && <small>{big.fraction}</small>}{big.suffix && <small className="cd-hero__unit"> {big.suffix}</small>}</strong>
                 : <strong className="rf-hero__big rf-hero__big--mid">现价未取得</strong>}
             </p>
+            {verdict && <p className="cd-hero__verdict">{verdict}</p>}
             <p className={metaDates?.priceAgeStale ? 'rf-sub cd-hero__warn' : 'rf-sub'}>
               {unverified ? '交易状态待核，不用旧报价 · ' : ''}行情日 {priceDate ?? '待核'}{metaDates?.priceAgeStale ? ` · 已过 ${metaDates.priceAgeDays} 天，价格过期` : ''}
             </p>
@@ -407,7 +412,8 @@ export default function CompanyDetailHeader(props: CompanyDetailHeaderProps): JS
               {freshness?.kind === 'stale' && <span className="rf-tag">财报前的评级</span>}
               {researchTag && <span className="rf-tag">{researchTag}</span>}
             </p>
-            {ratingText && <p className="rf-hero__text">{ratingText}</p>}
+            {/* 财报前的旧评语不放在新结论旁边，下面「原来的研究写法」里还有 */}
+            {ratingText && !(verdict && freshness?.kind === 'stale') && <p className="rf-hero__text">{ratingText}</p>}
             <p className="rf-sub cd-rating-src">评级依据：{note?.rating ? noteSourceLabel(note) : researchLabel}</p>
           </div>
 

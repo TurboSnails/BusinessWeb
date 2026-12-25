@@ -2,8 +2,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { OUTSIDE_REVIEWS } from './outsideReviews'
-import { byGap, findReviewed, gapText, nearCheap, parseReviewedGates, refKeysOf } from './reviewedGates'
-import { NearCheapCard, NewerReview } from './ReviewNotes'
+import { byGap, findReviewed, gapText, nearCheap, nearRough, parseReviewedGates, parseRoughGates, refKeysOf, roughLine } from './reviewedGates'
+import { NearCheapCard, NewerReview, RoughNearCard } from './ReviewNotes'
 
 const q = (price: number, currency = 'CNY', extra = {}) => ({ price, priceDate: '2026-12-23', currency, ...extra })
 const items = {
@@ -20,6 +20,38 @@ const items = {
 const list = parseReviewedGates({ items })
 
 afterEach(() => vi.unstubAllGlobals())
+
+describe('还没细看过的公司，电脑粗算的便宜价', () => {
+  const x = (g: number) => ({ d: '2026-09-30', g })
+  const body = { items: {
+    'cn:000027': { n: '深圳能源', r: '观察', x: x(5.447), q: q(6.13) }, 'us:AVY': { n: '艾利丹尼森', r: '观察', x: x(142.4), q: q(176.04, 'USD') },
+    'cn:000728': { n: '国元证券', r: '观察', x: x(7.306), q: q(6.55) }, 'cn:600519': { n: '细看过的', r: '观察', w: { d: '2026-12-24', g: 9 }, q: q(10) }, 'cn:1': { n: '还差很多', r: '观察', x: x(5), q: q(10) },
+  } }
+  const rough = parseRoughGates(body)
+
+  it('只取没细看过的，按差多少从近到远，差两成以上的不列，可按市场分', () => {
+    expect(nearRough(rough).map(r => r.key)).toEqual(['cn:000728', 'cn:000027', 'us:AVY'])
+    expect(nearRough(rough, { market: 'us' }).map(r => r.key)).toEqual(['us:AVY'])
+    expect(nearRough(rough, { limit: 1 })).toHaveLength(1)
+  })
+
+  it('搜索结果写明没细看过、是粗算', () => {
+    expect(roughLine(rough, 'cn:000027')).toBe('没细看过，粗算再跌约 11% 才便宜')
+    expect(roughLine(rough, 'cn:000728')).toBe('没细看过，粗算看着便宜，要先查原因')
+    expect(roughLine(rough, 'cn:600519')).toBeUndefined()
+    expect(roughLine(null, 'cn:000027')).toBeUndefined()
+  })
+
+  it('机会雷达的名单：先说别买、写清误差', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify(body))))
+    render(<MemoryRouter><RoughNearCard /></MemoryRouter>)
+    const card = await screen.findByTestId('rough-near')
+    expect(card.textContent).toMatch(/先别买。.*误差常有两成/)
+    expect(card.textContent).toContain('深圳能源再跌约 11%（约 5.45 元）')
+    expect(card.textContent).toContain('国元证券看着已经到了（约 7.31 元）')
+    expect(screen.getByRole('link', { name: '深圳能源' }).getAttribute('href')).toBe('/research-notes/cn/000027')
+  })
+})
 
 describe('重看过的公司离便宜价还有多远', () => {
   it('只列好公司、结论还新、差 10% 以内的；同一家公司的两种股票只列差得少的', () => {

@@ -28,6 +28,8 @@ async function collectCompanies() {
     import { parseValuationDocument, researchAlertReliable } from '../features/company-valuation/model'
     import { hasHoldingReview, reviewedStudies } from './coverage202612/holdings'
     import { noteOverrideFor } from './noteOverrides'
+    import { recentReviewOf } from './recentReview'
+    import { roughPriceOf } from './roughPrice'
     export async function collect(markets, readJson) {
       const out = []
       for (const m of markets) {
@@ -40,9 +42,14 @@ async function collectCompanies() {
           const v = valuation ? researchAlertReliable(valuation, refreshed) : undefined
           // 没有逐家复核、但专题笔记给过便宜价的，用笔记的
           const note = noteOverrideFor(m, c.code)
+          // 12 月看过、只有三档价的（首次深度研究、A 股估值复核）
+          const recent = recentReviewOf(c)
           out.push({ c: c.code, n: c.name, m: c.market, s: c.sector || '', r: c.rating || '', q: c.marketRefresh, v,
             w: hasHoldingReview(c) ? { d: reviewedAt.get(m + ':' + c.code), low: c.scenarios?.[0]?.price.value, base: c.scenarios?.[1]?.price.value }
-              : note?.rating && note.barValue && note.currency === (c.marketRefresh?.currency ?? note.currency) ? { d: note.noteDate, g: note.barValue } : undefined })
+              : recent ? { d: recent.date, low: recent.low, base: recent.base }
+              : note?.rating && note.barValue && note.currency === (c.marketRefresh?.currency ?? note.currency) ? { d: note.noteDate, g: note.barValue } : undefined,
+            // 还没细看过的，用电脑粗算的（评级是回避、挂 ST 的不列）
+            x: c.plainLead && !c.plainLead.startsWith('先别碰') ? roughPriceOf(c) : undefined })
         }
       }
       return out
@@ -112,7 +119,7 @@ export function toIndex(rows) {
   return items
 }
 
-/** 提醒邮件用的参考数据：键 market:code；q 为价位判断所需行情，v 为已知的估值可靠性；w 为最近一次复核（逐家复核优先，其次专题笔记）：日期 d 与「往上是往下两倍」的价 g */
+/** 提醒邮件用的参考数据：键 market:code；q 为价位判断所需行情，v 为已知的估值可靠性；w 为最近一次复核（逐家复核优先，其次专题笔记）：日期 d 与「往上是往下两倍」的价 g；没有复核过的，x 为电脑粗算的便宜价 g 和用到的财报期 d */
 export function toRefs(rows) {
   const items = {}
   for (const r of rows) {
@@ -126,7 +133,7 @@ export function toRefs(rows) {
     const w = r.w && /^\d{4}-\d{2}-\d{2}$/.test(r.w.d ?? '') && (r.w.g > 0 || (r.w.low > 0 && r.w.base > r.w.low))
       ? { d: r.w.d, g: r.w.g ?? Math.round((r.w.base + 2 * r.w.low) / 3 * 100) / 100 }
       : undefined
-    items[key] = { n: String(r.n || '').trim(), ...(r.r ? { r: String(r.r) } : {}), ...(q ? { q } : {}), ...(typeof r.v === 'boolean' ? { v: r.v } : {}), ...(w ? { w } : {}) }
+    items[key] = { n: String(r.n || '').trim(), ...(r.r ? { r: String(r.r) } : {}), ...(q ? { q } : {}), ...(typeof r.v === 'boolean' ? { v: r.v } : {}), ...(w ? { w } : r.x?.gate > 0 ? { x: { d: r.x.period, g: r.x.gate } } : {}) }
   }
   return items
 }

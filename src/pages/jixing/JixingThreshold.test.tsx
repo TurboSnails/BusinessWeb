@@ -13,7 +13,7 @@ function renderPage(body: unknown = thresholdFixture, ok = true) {
 
 afterEach(() => { cleanup(); vi.unstubAllGlobals() })
 
-describe('阀值表', () => {
+describe('便宜线', () => {
   it('渲染行、已低估与跳转', async () => {
     renderPage()
     const table = await screen.findByRole('table')

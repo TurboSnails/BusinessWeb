@@ -5,6 +5,7 @@ import {
   ClipboardCheck, ExternalLink, FileSearch, Gauge, History, Info, Landmark, Layers, LineChart, ListChecks, MessagesSquare, Scale, ShieldAlert, ShieldCheck, Sprout, Table2, Target, TrendingUp, Users,
 } from 'lucide-react'
 import { loadCompanyListResult, useCompanyDetailCompanies, useCompanyDetailLynch, lynchFor, Market } from '../data/companies'
+import { shortVerdictOf } from '../data/plainLead'
 import { usePageSeo } from '../components/RouteSeo'
 import { ratingConflict } from '../features/research/rating'
 import { useThemeResearchRating } from '../features/research/companyRatings'
@@ -411,6 +412,8 @@ export default function CompanyDetail(): JSX.Element {
     companyRating: company.libraryRating ?? company.rating,
     ratingTone: tone,
     price,
+    // 研究早于最近财报的，三档价也旧了，不拿来下结论（粗算和 12 月看过的除外）
+    verdict: company.plainLead || !researchOutdated ? shortVerdictOf(company) : undefined,
     unverified: company.marketRefresh?.tradability === 'unverified',
     currency: quoteCurrency || company.marketRefresh?.currency,
     scenarios: company.scenarios,
@@ -458,7 +461,8 @@ export default function CompanyDetail(): JSX.Element {
   const heading = figuresHeading(figures)
   const oldTag = researchOutdated && researchDate ? `财报前的研究 · ${researchDate.date}` : undefined
   // 旧情景已停用时，结论里的赔率与价位也是旧的，要当面写明
-  const headlineTag = oldTag ?? (paused ? `旧情景已停用，文中赔率与价位待重估${researchDate ? ` · ${researchDate.date}` : ''}` : undefined)
+  // 大白话结论用的是电脑按最新财报粗算的价，不是财报前的旧研究
+  const headlineTag = company.plainLeadAt ? `电脑粗算，还没仔细看过 · 用到 ${company.plainLeadAt} 的财报` : oldTag ?? (paused ? `旧情景已停用，文中赔率与价位待重估${researchDate ? ` · ${researchDate.date}` : ''}` : undefined)
   const bulls = [company.bullBear?.bull, ...(company.pros ?? [])].filter((t, i, all): t is string => !!brief(t) && all.indexOf(t) === i).slice(0, 3)
   // 「推翻条件」是假设，不加前缀会被读成已经发生
   const wrongIf = brief(discipline[3][1]) && `要是出现这个，就说明看错了：${discipline[3][1]}`
@@ -526,6 +530,7 @@ export default function CompanyDetail(): JSX.Element {
           <details className="cd-more">
             <summary className="summary-plain">原来的研究写法<ChevronRight className="rf-chevron" size={14} aria-hidden="true" /></summary>
             <p className="rf-sub">{displayMissing(company.headline)}</p>
+            {rating.includes('（') && <p className="rf-sub">原来的评级：{displayMissing(rating)}</p>}
             {outlook}
           </details>
         )}

@@ -9,10 +9,10 @@ afterEach(() => cleanup())
 describe('JixingTabs', () => {
   it('含 7 个页签且估值表已改名', () => {
     expect(JIXING_TABS.map(t => t.label)).toEqual([
-      '今日星级', '估值表', '阀值表', '指数地图', '指数日报', '港股全球', '牛熊信号板',
+      '今日星级', '估值表', '便宜线', '指数地图', '指数日报', '港股全球', '牛熊信号板',
     ])
     render(<MemoryRouter initialEntries={['/jixing/threshold']}><JixingTabs /></MemoryRouter>)
-    expect(screen.getByRole('tab', { name: '阀值表' }).getAttribute('aria-selected')).toBe('true')
+    expect(screen.getByRole('tab', { name: '便宜线' }).getAttribute('aria-selected')).toBe('true')
     expect(screen.queryByRole('tab', { name: 'A股估值表' })).toBeNull()
   })
 })

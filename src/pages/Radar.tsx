@@ -7,7 +7,7 @@ import { PageTitle } from '../components/ui/PageTabs'
 import CandidateButton from '../components/CandidateButton'
 import PlainCard, { type PlainRow } from '../components/PlainCard'
 import SignalReview from '../components/SignalReview'
-import { NewerReview, ReviewLink } from '../features/research/ReviewNotes'
+import { NewerReview, ReviewLink, RoughNearCard } from '../features/research/ReviewNotes'
 import { gapText, gateText, notCheap, useReviewedGates, type ReviewedGate } from '../features/research/reviewedGates'
 import { buildAutoDcf } from '../features/dcf/autoDcf'
 import type { PrefillItem, PrefillLibrary } from '../features/dcf/autofill'
@@ -346,8 +346,9 @@ export default function Radar(): JSX.Element {
         const all = value + growth
         const seen = [...shortlist(result.value), ...shortlist(result.growth)].map(reviewOf).filter((g): g is ReviewedGate => !!g && notCheap(g))
         const pricey = seen.length
-        // 每一家都按最新财报看过、都还不便宜：直接说结论，列出离便宜价最近的三家和不要碰的
-        const settled = all > 0 && pricey === all
+        // 每一家（最多漏三家新进名单的）都按最新财报看过、都还不便宜：直接说结论，列出离便宜价最近的三家和不要碰的
+        const unseen = [...shortlist(result.value), ...shortlist(result.growth)].filter(r => !reviewOf(r)).map(r => r.item.n)
+        const settled = pricey > 0 && pricey + unseen.length === all && unseen.length <= Math.min(3, all / 4)
         const avoid = seen.filter(g => /^(回避|等待证据)/.test(g.rating))
         const near = settled ? seen.filter(g => !avoid.includes(g) && g.gap !== undefined).sort((a, b) => a.gap! - b.gap!).slice(0, 3) : []
         const where = market === 'all' ? '' : `${MARKET_NAME[market]}里`
@@ -356,13 +357,14 @@ export default function Radar(): JSX.Element {
         const rows: PlainRow[] = [
           ...near.map((g): PlainRow => ({ id: g.key, label: <ReviewLink review={g}>{g.name}</ReviewLink>, word: `${gapText(g)}（${gateText(g)}）`, tone: 'mid' })),
           ...(settled && avoid.length ? [{ id: 'avoid', label: '先不碰', word: avoid.map(g => g.name).join('、'), tone: 'bad' as const }] : []),
+          ...(settled && unseen.length ? [{ id: 'unseen', label: '刚进名单、还没仔细看过', word: unseen.join('、'), tone: 'mid' as const }] : []),
           { id: 'value', label: settled ? '电脑按「跌便宜了」挑的' : '好公司跌便宜了（价值回归）', word: `${value} 家`, tone: 'mid' },
           { id: 'growth', label: settled ? '电脑按「长得快」挑的' : '长得快、价不贵（快速增长）', word: `${growth} 家`, tone: 'mid' },
           ...(pricey && !settled ? [{ id: 'pricey', label: '其中按最新财报仔细看过、还不够便宜的', word: `${pricey} 家`, tone: 'bad' as const }] : []),
           ...(latest ? [{ id: 'cycle', label: `大盘（${latest.weekEnding} 周报）`, word: weak.length ? `${weak.join('、')}偏弱` : '没有提示偏弱', tone: weak.length ? 'bad' as const : 'mid' as const }] : []),
         ]
         return (
-          <PlainCard testId="radar-plain" title={settled ? `${where}电脑挑出 ${all} 家，按最新财报看完，没有一家够便宜` : all ? `${where}现在有 ${all} 家公司过了检查` : `${where}现在没有公司过检查`}
+          <PlainCard testId="radar-plain" title={settled ? `${where}电脑挑出 ${all} 家，按最新财报看${unseen.length ? `过 ${pricey} 家` : '完'}，没有一家够便宜` : all ? `${where}现在有 ${all} 家公司过了检查` : `${where}现在没有公司过检查`}
             action={settled ? '先都不买，等便宜价；最接近的几家写在下面。名单里的「粗算合理价」是电脑算的，只用来挑名单；买不买，看公司名下面的新结论。' : `这是研究线索，不是买入建议。点公司名看依据，再自己决定。${weak.length ? '偏弱的市场，便宜也要分批买、留足现金。' : ''}`} rows={rows} />
         )
       })()}
@@ -436,6 +438,7 @@ export default function Radar(): JSX.Element {
           </section>
 
           <SideNote side={byMarket(result.side)} watch={byMarket(result.cyclicalWatch)} />
+          <RoughNearCard market={market} />
         </>
       )}
 

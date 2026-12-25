@@ -78,14 +78,14 @@ describe('补全公司：研究笔记列表与详情', () => {
     const list = await loadCompanies('us')
     // AES 2026-12 私有化退市、已移出研究池（圆桌条目只作存档），不再在列表里
     expect(list.find(c => c.code === 'AES')).toBeUndefined()
-    for (const code of ['SPGI', 'CINF', 'OMC', 'UHS']) {
+    for (const code of ['CINF', 'OMC']) {
       const company = list.find(c => c.code === code)
       expect(company?.rating).toBe('观察（待重建）')
       expect(company?.scenarios || []).toHaveLength(0)
       expect(company?.metrics.some(([key]) => key === '上轮结论（存档）')).toBe(true)
     }
-    // ZTS、CVS 12-25 按最新财报重看过：撤回的那版留在存档里
-    for (const code of ['ZTS', 'CVS']) expect(list.find(c => c.code === code)?.metrics.find(([key]) => key === '上轮评级存档')?.[1], code).toBe('观察（待重建）')
+    // ZTS、CVS、SPGI、UHS 12-25 按最新财报重看过：撤回的那版留在存档里
+    for (const code of ['ZTS', 'CVS', 'SPGI', 'UHS']) expect(list.find(c => c.code === code)?.metrics.find(([key]) => key === '上轮评级存档')?.[1], code).toBe('观察（待重建）')
     expect(list.find(c => c.code === 'PEP')?.metrics.some(([key]) => key === '上轮评级存档')).toBe(true)
     // ORCL、MSFT、NVDA 已被新财报研究接管：同一份证据转为存档，写明期别，数字不丢
     expect(list.find(c => c.code === 'ORCL')?.metrics.some(([key]) => key === '上轮存档·一手现金流证据（截至 2026-08-31）')).toBe(true)

@@ -18,6 +18,8 @@ import { applyCoverage, loadCoverage } from './coverage202612/model'
 import { applyHoldingReview, hasHoldingReview } from './coverage202612/holdings'
 import { withReadableName } from './readableNames'
 import { plainLeadOf } from './plainLead'
+import { recentReviewOf } from './recentReview'
+import { roughPriceOf } from './roughPrice'
 
 const split = (s: string): string[] => (s ? s.split('；').map(x => x.trim()).filter(Boolean) : [])
 
@@ -574,9 +576,10 @@ const refreshMarket: Apply = c => {
 // 最后一步：没按最新财报重看过的公司配一句大白话（重看过的自己就写得明白）
 const withPlainLead: Apply = c => {
   const plainLead = hasHoldingReview(c) ? undefined : plainLeadOf(c)
-  if (c.plainLead === plainLead) return c
-  const { plainLead: _old, ...rest } = c
-  return plainLead ? { ...rest, plainLead } : rest
+  const plainLeadAt = plainLead && !recentReviewOf(c) ? roughPriceOf(c)?.period : undefined
+  if (c.plainLead === plainLead && c.plainLeadAt === plainLeadAt) return c
+  const { plainLead: _old, plainLeadAt: _at, ...rest } = c
+  return plainLead ? { ...rest, plainLead, ...(plainLeadAt ? { plainLeadAt } : {}) } : rest
 }
 
 export interface ResolvedMarket {

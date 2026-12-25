@@ -28,6 +28,7 @@ import { BLUE_REPORT, BLUE_REVIEW_DATE } from './coverage202612/priorityBlue'
 import { blueRows } from './coverage202612/priorityBlueRows'
 import { LAST_REPORT, LAST_REVIEW_DATE } from './coverage202612/priorityLast'
 import { lastRows } from './coverage202612/priorityLastRows'
+import { laterRows } from './coverage202612/laterBatches'
 import { studyValuation } from './coverage202612/valuation'
 import { OUTSIDE_REVIEWS } from '../features/research/outsideReviews'
 import { researchDateOf } from '../features/signals/reportFreshness'
@@ -68,7 +69,7 @@ describe('公司库九家按最新财报复核（「优先关注」五家、跌�
       expect(applyHoldingReview(c), study.key).toBe(c)
     }
     expect(holdingStudies('us').some(s => s.reviewedAt === PRIORITY_REVIEW_DATE)).toBe(false)
-    expect(reviewedStudies('us').length).toBe(holdingStudies('us').length + priorityRows.length + [...bigRows, ...poolRows, ...softwareRows, ...fallenRows, ...leadRows, ...topRows, ...ucondRows, ...radarRows, ...blueRows, ...lastRows].filter(s => s.key.startsWith('us:')).length)
+    expect(reviewedStudies('us').length).toBe(holdingStudies('us').length + priorityRows.length + [...bigRows, ...poolRows, ...softwareRows, ...fallenRows, ...leadRows, ...topRows, ...ucondRows, ...radarRows, ...blueRows, ...lastRows, ...laterRows].filter(s => s.key.startsWith('us:')).length)
   })
 
   it('涨跌空间之比都没到 2:1 的研究门槛，所以没有一家放进「优先关注」', () => {
@@ -173,8 +174,8 @@ describe('A 股九家、美股外国公司四家按最新财报复核', () => {
       expect(report).toContain(study.headline)
     }
     const { items } = JSON.parse(readFileSync('src/data/noteOverrides.json', 'utf8')) as { items: Record<string, { superseded?: string } | undefined> }
-    expect(Object.keys(items).filter(key => items[key]?.superseded).sort()).toEqual(['cn:603596', 'cn:688981', 'hk:00981'])
-    for (const study of [...priorityRows, ...hkRows, ...cnAdrRows, ...cnBigRows, ...bigRows, ...eventRows, ...hk2Rows, ...poolRows, ...softwareRows, ...finRows, ...fallenRows, ...condRows, ...leadRows, ...topRows, ...plainRows, ...ucondRows, ...radarRows, ...blueRows, ...lastRows]) expect(!items[study.key] || items[study.key]!.superseded === study.reviewedAt, study.key).toBe(true)
+    expect(Object.keys(items).filter(key => items[key]?.superseded).sort()).toEqual(['cn:603596', 'cn:688981', 'hk:00981', 'hk:09880'])
+    for (const study of [...priorityRows, ...hkRows, ...cnAdrRows, ...cnBigRows, ...bigRows, ...eventRows, ...hk2Rows, ...poolRows, ...softwareRows, ...finRows, ...fallenRows, ...condRows, ...leadRows, ...topRows, ...plainRows, ...ucondRows, ...radarRows, ...blueRows, ...lastRows, ...laterRows]) expect(!items[study.key] || items[study.key]!.superseded === study.reviewedAt, study.key).toBe(true)
   })
 })
 
@@ -220,9 +221,9 @@ describe('A 股龙头十三家按最新财报复核', () => {
   })
 })
 
-describe('十三家大公司、四家 A 股龙头的港股按最新财报复核', () => {
+describe('十三家大公司、五家 A 股龙头的港股按最新财报复核', () => {
   const KEYS = ['hk:00700', 'adr:PDD', 'us:UBER', 'hk:00883', 'adr:PBR', 'us:NEM', 'adr:SKHY', 'us:SNDK', 'us:AMAT', 'us:LRCX', 'us:BAC', 'us:COF', 'adr:SNY']
-  const TWINS = { 'hk:02899': 'cn:601899', 'hk:03750': 'cn:300750', 'hk:03993': 'cn:603993', 'hk:02600': 'cn:601600' }
+  const TWINS = { 'hk:02899': 'cn:601899', 'hk:03750': 'cn:300750', 'hk:03308': 'cn:300308', 'hk:03993': 'cn:603993', 'hk:02600': 'cn:601600' }
   const gate = (study: (typeof bigRows)[number]) => { const [low, base] = priceStudy(study).values; return (base + 2 * low) / 3 }
 
   it('公司页换成新结论、新情景和新报告；旧评级留档并写明变化', () => {
@@ -264,7 +265,7 @@ describe('十三家大公司、四家 A 股龙头的港股按最新财报复核'
     }
   })
 
-  it('四家港股与 A 股同一套盈利假设，只换倍数和币种', () => {
+  it('五家港股与 A 股同一套盈利假设，只换倍数和币种', () => {
     for (const [hk, cn] of Object.entries(TWINS)) {
       const h = bigRows.find(s => s.key === hk)!, a = cnBigRows.find(s => s.key === cn)!
       expect(h.model.cases.map(c => c.driver), hk).toEqual(a.model.cases.map(c => c.driver))
@@ -470,7 +471,7 @@ describe('各批复核的关键数字', () => {
   })
 
   it('每一行都能在公司页看到：名字里带「现价」「市值」会被当成过期数字收起来', () => {
-    for (const study of [...priorityRows, ...hkRows, ...cnAdrRows, ...cnBigRows, ...bigRows, ...eventRows, ...hk2Rows, ...poolRows, ...softwareRows, ...finRows, ...fallenRows, ...condRows, ...leadRows, ...topRows, ...plainRows, ...ucondRows, ...radarRows, ...blueRows, ...lastRows]) {
+    for (const study of [...priorityRows, ...hkRows, ...cnAdrRows, ...cnBigRows, ...bigRows, ...eventRows, ...hk2Rows, ...poolRows, ...softwareRows, ...finRows, ...fallenRows, ...condRows, ...leadRows, ...topRows, ...plainRows, ...ucondRows, ...radarRows, ...blueRows, ...lastRows, ...laterRows]) {
       const labels = new Set(pages.get(study.key)!.metrics.map(([k]) => k))
       expect(study.metrics.map(([k]) => k).filter(k => !labels.has(k)), study.key).toEqual([])
     }

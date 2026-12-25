@@ -14,6 +14,7 @@ import { plainRows } from '../../data/coverage202612/priorityPlain2'
 import { radarRows } from '../../data/coverage202612/priorityRadarRows'
 import { blueRows } from '../../data/coverage202612/priorityBlueRows'
 import { lastRows } from '../../data/coverage202612/priorityLastRows'
+import { laterRows } from '../../data/coverage202612/laterBatches'
 import { hkRows } from '../../data/coverage202612/priorityHk'
 
 describe('全公司估值交付数据', () => {
@@ -67,7 +68,7 @@ describe('全公司估值交付数据', () => {
             const fiscalYears: Record<string, string> = { 'us:OKTA': 'FY2028', 'us:MRVL': 'FY2028', 'us:NVDA': 'FY2028', 'us:MDT': 'FY2028', 'us:CRM': 'FY2028', 'us:ADSK': 'FY2028', 'us:WDAY': 'FY2028', 'us:ORCL': 'FY2028', 'us:WMT': 'FY2028', 'adr:INFY': 'FY2028', 'adr:TAL': 'FY2028' }
             expect(inputs.fiscalYear).toBe(fiscalYears[r.key] ?? 'FY2027')
             // 2026-12-24 起复核的港股用当天汇率（人民币 1.17、美元 7.84）；更早的研究沿用 1.10 假设
-            const hkReviewed = [...hkRows, ...bigRows, ...eventRows, ...hk2Rows, ...poolRows, ...finRows, ...condRows, ...leadRows, ...plainRows, ...radarRows, ...blueRows, ...lastRows].some(s => s.key === r.key)
+            const hkReviewed = [...hkRows, ...bigRows, ...eventRows, ...hk2Rows, ...poolRows, ...finRows, ...condRows, ...leadRows, ...plainRows, ...radarRows, ...blueRows, ...lastRows, ...laterRows].some(s => s.key === r.key)
             // 中芯国际 A 股：账本是美元，价钱是人民币，用当天汇率 6.70
             const usdCny = inputs.currency === 'USD' && r.currency === 'CNY'
             const fx = inputs.currency === r.currency ? 1 : usdCny ? 6.7 : !hkReviewed ? 1.1 : inputs.currency === 'USD' ? 7.84 : 1.17

@@ -1,0 +1,8 @@
+// 第二十一批起的复核都加在这里：holdings.ts、报告脚本（build-report.mjs）和测试（laterReviews.test.ts）从这一处取，不用每批改好几个文件。
+import { cheapUsRows } from './priorityCheapUsRows.ts'
+import { cheapCnRows } from './priorityCheapCnRows.ts'
+import { leftUsRows } from './priorityLeftUsRows.ts'
+import type { HoldingStudy } from './holdings'
+
+/** 电脑粗算看着离便宜价 10% 以内的美国公司三十六家（priorityCheapUsA.ts 到 priorityCheapUsF.ts），A 股公司二十七家（priorityCheapCnG.ts 起）；还写着「条件关注」的最后十家美国公司（priorityLeftUsK.ts、priorityLeftUsL.ts） */
+export const laterRows: readonly HoldingStudy[] = [...cheapUsRows, ...cheapCnRows, ...leftUsRows]

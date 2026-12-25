@@ -3,13 +3,15 @@ import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import PlainCard from '../../components/PlainCard'
 import { researchHref } from './archive'
-import { gateText, nearCheap, type ReviewedGate, useReviewedGates } from './reviewedGates'
+import { gateText, nearCheap, nearRough, type ReviewedGate, useReviewedGates, useRoughGates } from './reviewedGates'
 
 export const reviewPath = (r: ReviewedGate): string => `/research-notes/${r.market}/${encodeURIComponent(r.code)}`
 /** 去看新结论：有公司页的进公司页，没有的打开研究报告 */
 export function ReviewLink({ review: r, children }: { review: ReviewedGate; children: ReactNode }): JSX.Element {
   return r.report ? <a href={researchHref(r.report, import.meta.env.BASE_URL)} target="_blank" rel="noreferrer">{children}</a> : <Link to={reviewPath(r)}>{children}</Link>
 }
+/** 粗算挑出来的公司，逐家细看后的结果（2026-12-25 第二十一、二十二批） */
+const ROUGH_TRACK = '前两批看着便宜的六十三家（美国 36 家、A 股 27 家），逐家细看以后没有一家够便宜。所以这里只说明下一批先看谁。'
 const percent = (gap: number): string => `${Math.max(1, Math.round(gap * 100))}%`
 
 /** 离便宜价最近的几家好公司；每天跟着报价自动变。只用已有的估价，不改评级 */
@@ -31,6 +33,24 @@ export function NearCheapCard(): JSX.Element | null {
         tone: r.gap! <= 0 ? 'good' : 'mid',
       }))}
       note={`便宜价的意思：到了这个价，往上涨的空间是往下跌的两倍。股价截至 ${dates.length ? monthDay(dates[0]) : '最近一天'}，每天更新。`} />
+  )
+}
+
+/** 还没细看过的公司里，电脑粗算离便宜价最近的几家：下一批先看谁 */
+export function RoughNearCard({ market = 'all' }: { market?: 'all' | 'cn' | 'hk' | 'us' }): JSX.Element | null {
+  const list = useRoughGates()
+  const near = list ? nearRough(list, { market }) : []
+  if (!near.length) return null
+  return (
+    <PlainCard testId="rough-near" title="还没仔细看过的公司里，看着离便宜最近的"
+      action="先别买。这是电脑拿每家公司和它自己过去四年比，粗算出来的，误差常有两成。"
+      rows={near.map(r => ({
+        id: r.key,
+        label: <Link className="rn-link" to={reviewPath(r)}>{r.name}</Link>,
+        word: r.gap! <= 0 ? `看着已经到了（约 ${gateText({ ...r, gate: Number(r.gate.toPrecision(3)) })}）` : `再跌约 ${percent(r.gap!)}（约 ${gateText({ ...r, gate: Number(r.gate.toPrecision(3)) })}）`,
+        tone: 'mid' as const,
+      }))}
+      note={ROUGH_TRACK} />
   )
 }
 

@@ -6,6 +6,8 @@ import { EMPTY_BUDGET, loadState, macroSchema, parseBackup, persistState, snapsh
 import { automaticRows, factLabel, factUsable, humanizeDetail, shadowState, type AutomaticSnapshot, type BreadthSnapshot } from './automation'
 import CycleBacktest, { validBacktest, type BacktestData } from './CycleBacktest'
 import HistorySpark from './HistorySpark'
+import PlainCard from '../../components/PlainCard'
+import { cycleLead } from './plainLead'
 import ReportTimeline from './ReportTimeline'
 import { dimensionProvenance, SOURCE_STATUS_LABEL, type BreadthHistory, type CnMarketData, type ExtraData, type HkPeHistory, type Provenance } from './provenance'
 import { loadDataJson } from '../../utils/dataJson'
@@ -303,6 +305,7 @@ export default function MarketCycleView(): JSX.Element {
   const provenanceOf = (row: Evidence): Provenance | null => openCards[row.id] ? dimensionProvenance({ market, row, asOf, automatic, breadth, snapshot, cn, us, extra }) : null
   const marketLogs = local.logs.filter(log => log.market === market)
   const missingCells = (row: Evidence) => row.available ? OVERVIEW_LABEL[signalOf(row)] : row.pendingReason ?? SIGNAL_LABEL.missing
+  const lead = cycleLead(MARKETS.map(m => ({ id: m.id, name: m.label.split(' · ')[1], state: all[m.id].result.summary.state })))
   const inDefense = result.summary.state === '趋势防守'
   const gateWeek = result.weekly.at(-1)
   // 周报按新到旧排列：从最新一期往回数，连续几期该指数记录为趋势防守
@@ -316,6 +319,9 @@ export default function MarketCycleView(): JSX.Element {
     {loading && <p role="status" className="cycle-notice">{initialLoad ? '正在读取五个指数的周期数据…' : '正在重新读取周期数据，完成后更新读数。'}</p>}
     {!loading && errors.length > 0 && <p role="alert" className="cycle-notice">{errors.length === SOURCE_FILES.length ? '全部' : '部分'}数据读取失败，{errors.length}个数据文件未能加载：{errors.join('、')}。{retained.length > 0 && `沿用上次读取的数据及日期：${retained.join('、')}。`}{errors.length < SOURCE_FILES.length && '本次成功读取的数据仍可查看。'}</p>}
     {!initialLoad && <>
+    {lead && <PlainCard testId="cycle-lead" tone={lead.tone} title={lead.title} rows={lead.rows}
+      action={<>不用动。照这个买卖能不能多赚，还没有检验过；股票放多少，只看<Link to="/invest/strategy">综合策略</Link>。</>}
+      note="偏弱的意思：连续两周的收盘，都低于最近 20 周的平均价。" />}
     {snapshot?.warnings.map(w => <p key={w} className="cycle-notice">{w}</p>)}
 
     <section className="cycle-overview-wrap" aria-labelledby="cycle-overview-title">
