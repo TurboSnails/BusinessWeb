@@ -35,7 +35,6 @@
 .pm-q__body { display: flex; flex-direction: column; gap: 0.6rem; padding-bottom: 0.9rem; }
 .pm-q__source { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }
 .pm-q__source .pm-q__link { margin-left: auto; }
-.pm-q__en { margin: 0; font-size: 0.78rem; color: var(--text-tertiary); }
 .pm-q__link {
   display: inline-flex;
   flex: none;

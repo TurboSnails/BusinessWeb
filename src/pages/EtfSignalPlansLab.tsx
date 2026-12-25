@@ -12,6 +12,8 @@ import {
 import { errorText } from '../utils/errorText'
 import '../features/etf-flow/etf-flow.css'
 
+/** 页面默认打开的那只，网址里不带名字 */
+const KNOWN_NAMES: Record<string, string> = { '512480': '半导体ETF国联安' }
 const pct = (v?: number, signed = false) => {
   if (v == null || !Number.isFinite(v)) return '—'
   const body = `${(v * 100).toFixed(1)}%`
@@ -41,7 +43,7 @@ export default function EtfSignalPlansLab(): JSX.Element {
   const [params, setParams] = useSearchParams()
   const initialCode = params.get('code') ?? '512480'
   const [code, setCode] = useState(initialCode)
-  const [name, setName] = useState(params.get('name') ?? '')
+  const [name, setName] = useState(params.get('name') ?? KNOWN_NAMES[initialCode] ?? '')
   const [input, setInput] = useState(initialCode)
   const [load, setLoad] = useState<'idle' | 'loading' | 'ok' | 'error'>('idle')
   const [error, setError] = useState('')
@@ -113,7 +115,7 @@ export default function EtfSignalPlansLab(): JSX.Element {
     if (!/^\d{6}$/.test(next)) { setError('请输入六位 ETF 代码'); return }
     const same = next === code
     setCode(next)
-    setName('') // 手输代码时清掉旧名称，避免串名
+    setName(KNOWN_NAMES[next] ?? '') // 手输代码时清掉旧名称，避免串名
     setParams({ code: next }, { replace: true })
     if (same) {
       // 同代码强制重拉：靠改 load 不够，这里直接触发依赖不变时的提示
@@ -129,7 +131,7 @@ export default function EtfSignalPlansLab(): JSX.Element {
         <button type="submit" className="btn-ghost">回测</button>
         {name ? <span>{name}（{code}）</span> : <span className="etf-flow__note">{code}</span>}
       </form>
-      {bundle && load === 'ok' && <PlainCard testId="etf-plans-card" title={`这里比较基金 ${code} 的 ${bundle.plans.length} 种买卖规则。`}
+      {bundle && load === 'ok' && <PlainCard testId="etf-plans-card" title={`这里比较${name ? `${name}（${code}）` : `基金 ${code} `}的 ${bundle.plans.length} 种买卖规则。`}
         action={<>{period && <>测试从 <span className="nowrap-unit">{period.first}</span> 到 <span className="nowrap-unit">{period.last}</span>。</>}你现在不用操作。</>}
         rows={bundle.plans.map(p => ({ id: p.key, label: p.name, word: `${versus(bundle.full[p.key])}。规则最后一天${p.holding ? '持有这只基金' : '没有持有'}。`, tone: 'mid' as const }))}
         note="结果已扣掉买卖成本。" />}

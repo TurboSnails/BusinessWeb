@@ -95,7 +95,7 @@ describe('择时实验页', () => {
     okFetch()
     renderPage()
     await screen.findByRole('heading', { name: '这页记录规则怎样模拟买卖。' })
-    for (const label of ['当前名单', '并行观察 Y1', '长历史检验', '样本外检验', '相关']) {
+    for (const label of ['当前名单', '朋友的规则', '长历史检验', '样本外检验', '相关']) {
       const link = within(screen.getByRole('navigation', { name: '本页目录' })).getByRole('link', { name: label })
       fireEvent.click(link)
       expect(document.querySelector<HTMLDetailsElement>(`${link.getAttribute('href')} > details`)!.open).toBe(true)
@@ -128,7 +128,7 @@ describe('并行观察：朋友规则 Y1', () => {
   it('没有 y1Parallel 时只显示说明与回测摘要，不报错', async () => {
     okFetch()
     renderPage()
-    const sec = await screen.findByRole('region', { name: '并行观察：朋友的创业板择时规则（Y1）' })
+    const sec = await screen.findByRole('region', { name: '并行观察：朋友的创业板择时规则' })
     expect(sec.textContent).toContain('第一份数据会在下一次影子运行后出现')
     expect(sec.textContent).toContain('只记录、不作买卖依据')
     expect(sec.textContent).toContain('7.6%、最大回撤 −11.5%')
@@ -138,16 +138,16 @@ describe('并行观察：朋友规则 Y1', () => {
   it('有记录时显示 Y1 择时、持有只数对比与和本站不同的新信号', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, json: async () => ({ ...fixture(), y1Parallel: y1Fixture() }) })))
     renderPage()
-    const sec = await screen.findByRole('region', { name: '并行观察：朋友的创业板择时规则（Y1）' })
+    const sec = await screen.findByRole('region', { name: '并行观察：朋友的创业板择时规则' })
     expect(within(sec).getByText('偏进攻')).toBeTruthy()
     expect(within(sec).getByText('13 / 76 只')).toBeTruthy()
     expect(sec.textContent).toContain('本站规则 17 只，两边都持有 9 只')
-    const differ = within(sec).getByRole('region', { name: 'Y1 与本站不同的新信号' })
+    const differ = within(sec).getByRole('region', { name: '朋友规则与本站不同的新信号' })
     expect(within(differ).getByText('创业板ETF')).toBeTruthy()
     expect(within(differ).getByText(/站上10日线 · 买入，下一交易日开盘/)).toBeTruthy()
     expect(within(differ).getByText(/熊市破10日线 · 卖出，当日收盘/)).toBeTruthy()
     expect(differ.textContent).toContain('另有 1 只两边同日同向：芯片ETF')
-    const lOnly = within(sec).getByRole('region', { name: '本站有、Y1 没有的新信号' })
+    const lOnly = within(sec).getByRole('region', { name: '本站有、朋友规则没有的新信号' })
     expect(within(lOnly).getByText('芯片ETF华夏')).toBeTruthy()
     expect(document.body.textContent).not.toMatch(/建议买入|建议卖出|立即买|立即卖/)
   })

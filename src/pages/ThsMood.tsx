@@ -61,7 +61,7 @@ function Emotion({ m }: { m: ThsMoodData }): JSX.Element {
   const v = e.value ?? 0
   const t = zoneTone(e.zone)
   const plain = e.value === null ? '情绪分当天算不出来。'
-    : `情绪分 ${num(e.value)}（满分 100），${HEAT[t]}${e.state ? `，${STATE_WORD[e.state]}` : ''}。`
+    : `情绪分 ${num(e.value)}（满分 100），${HEAT[t]}${e.state ? `，${STATE_WORD[e.state]}` : ''}。这是本页自己的算法，和市场情绪页不是一个分。`
   return (
     <MoodFold id="ths-emotion" title="投资者情绪" plain={plain} actions={<RangeSwitch value={range} onChange={setRange} label="情绪指数时间范围" />}>
       <div className="ths-emo">
@@ -367,7 +367,7 @@ function Body({ m }: { m: ThsMoodData }): JSX.Element {
       <PageDataFreshness checkedAt={m.generatedAt} dataDates={[l.date]} note="收盘后更新" />
       <PlainCard testId="ths-plain" title={heat ? `短线情绪${heat}` : '短线情绪这次算不出来'} action={SHORT_TERM_ACTION}
         rows={moodRows({ up: l.up, down: l.down, zt: l.zt, dt: l.dt, amount: l.amount, scope: '沪深两市', change: amountChange(l.amount, l.amountPrev) })}
-        note={`${l.date} 收盘后的数字。${l.emotionInfo.value === null ? '' : `情绪分 ${num(l.emotionInfo.value)}，满分 100，越高越热。`}`} />
+        note={`${l.date} 收盘后的数字。${l.emotionInfo.value === null ? '' : `情绪分 ${num(l.emotionInfo.value)}，满分 100，越高越热。这是本页自己的算法，和市场情绪页不是一个分。`}`} />
       <div className="mm-folds">
       <Overview l={l} prev={prev} />
       <Emotion m={m} />

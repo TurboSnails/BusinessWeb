@@ -103,7 +103,7 @@ describe('作者模拟组合', () => {
     expect(task.note).toContain('比净值贵 2.9%')
     expect(premiumTask(fund(0.031), new Date(at(2) + 'T20:00:00+08:00'))).toBeNull()
     expect(premiumTask([], new Date(at(2)))).toBeNull()
-    expect(premiumTask(fund(0.01), new Date(at(9)))).toMatchObject({ title: '这个价旧了，等更新。' })
+    expect(premiumTask(fund(0.01), new Date(at(9)))).toMatchObject({ title: '标普基金的价格旧了，等更新' })
     expect(ownerTasks({ book: ownerBook(marks, now), calendar: none, reports: [], monthEnd: null, premium: task })[0]).toBe(task)
   })
 
@@ -178,7 +178,7 @@ describe('作者模拟组合', () => {
     for (const book of [ownerBook(missing, now), old]) {
       const tasks = ownerTasks({ book, calendar: none, reports: [], monthEnd: null })
       expect(tasks.map(t => t.tone)).toEqual(['unknown'])
-      expect(dailyVerdict(tasks, { checking: false, nextReview: null }).text).toContain('1 项资料不全')
+      expect(dailyVerdict(tasks, { checking: false, nextReview: null }).text).toContain('1 项数据还没更新')
     }
     render(<MemoryRouter><OwnerDaily book={ownerBook(missing, now)} calendar={{ status: 'missing' }} reports={[]} plan={null} /></MemoryRouter>)
     expect(screen.getAllByText('行情暂缺，暂不判断。')).toHaveLength(2)
@@ -187,11 +187,11 @@ describe('作者模拟组合', () => {
 
   it('月底读数缺失列为待补充并写原因；正式档位缺失时不重复；月初不提示；待办写明截至日期', () => {
     const base = { book: { ...ownerBook(marks, now), seats: [], over: [] }, calendar: none, reports: [] }
-    const unknown = { status: 'unknown' as const, reason: '本月均线读数停在 2026-12-21' }
+    const unknown = { status: 'unknown' as const, reason: '标普的收盘价停在 2026-12-21' }
     const tasks = ownerTasks({ ...base, monthEnd: unknown })
-    expect(tasks).toMatchObject([{ tone: 'unknown', note: '本月均线读数停在 2026-12-21，暂不判断月底是否换档。' }])
+    expect(tasks).toMatchObject([{ tone: 'unknown', note: '标普的收盘价停在 2026-12-21。等数据到了再看。' }])
     expect(dailyVerdict(tasks, { checking: false, nextReview: null }).text).not.toContain('今天没有需要处理的事')
-    expect(ownerTasks({ ...base, monthEnd: unknown, noPlan: true }).map(t => t.title)).toEqual(['美股正式档位待核对'])
+    expect(ownerTasks({ ...base, monthEnd: unknown, noPlan: true }).map(t => t.title)).toEqual(['股票比例先不变，等结果'])
     expect(ownerTasks({ ...base, monthEnd: { status: 'pending' } })).toEqual([])
     const change = { status: 'change' as const, direction: 'down' as const, from: 'lean-offense' as const, to: 'neutral' as const, asOf: '2026-12-21', remaining: 7, condition: '条件。' }
     expect(ownerTasks({ ...base, monthEnd: change })[0].note).toMatch(/^截至 2026-12-21 收盘：条件。/)
@@ -203,7 +203,7 @@ describe('作者模拟组合', () => {
     const plan = { guidance: null, tier: '中性' as const, share: 70, target: 70, previous: 85, date: '2026-12-31', unchanged: false, review: '2027-01-29' }
     const [task] = ownerTasks({ ...base, plan, day: '2027-01-04' })
     expect(task).toMatchObject({ title: '计划里的股票比例已从 85% 改为 70%', tone: 'info' })
-    expect(task.note).toContain('按月那份标普还没买，没有东西要卖')
+    expect(task.note).toContain('每月调一次的那份标普还没买，没有东西要卖')
     const input = { ...base, plan, day: '2027-01-04', capital: 1_000_000, shares: { previous: 0.85, current: 0.7, refill: false, refillBefore: false } }
     expect(ownerTasks({ ...input, bought: ['cash', 'hold'] })[0].note).toContain('没有东西要卖')
     expect(ownerTasks({ ...input, bought: ['refill'] })[0].note).toContain('从 34 万调到 28 万')

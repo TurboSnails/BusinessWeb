@@ -17,7 +17,7 @@ const sample: FactorLabData = {
   guard: { budget: 24, exploreFrac: 0.7, embargoMonths: 1, markets: { cn: { start: '2023-11-01', end: '2026-11-30', used: 0, batches: 0 }, hk: { start: '2023-11-01', end: '2026-11-30', used: 0, batches: 0 } } },
   rounds: [
     { id: 'R1', file: 'x', status: '已完成', title: '教科书里的因子', plain: '一个都没过第一关。', summary: '研究口径原文 RankIC t 1.2', candidates: { cn: [], us: [] } },
-    { id: 'R5', file: 'y', status: '已完成', title: '业绩超预期', plain: '两个进入候选。', summary: '原文', candidates: { cn: ['cn_sue', 'cn_sur'] } },
+    { id: 'R5', file: 'y', status: '已完成', title: '业绩超预期', plain: '两个进入候选。', summary: '原文，写 L-042 预注册后锁箱确认', candidates: { cn: ['cn_sue', 'cn_sur'] } },
     { id: 'R9', file: 'z', status: '已完成', title: '美国经典因子', summary: '原文', candidates: { us_kf: ['净回购'] } },
     { id: 'R16', file: 'w', status: '进行中' },
   ],
@@ -65,6 +65,7 @@ describe('因子实验室', () => {
     expect(rounds.textContent).toContain('候选 2 个')
     expect(rounds.textContent).toContain('研究口径原文')
     expect(rounds.textContent).toContain('进行中')
+    expect(rounds.textContent).toContain('原文，当时的计划：写 L-042 预注册后锁箱确认')
     const bottom = screen.getByTestId('fl-bottom-line')
     expect(bottom.textContent).toContain('现在一条都不用')
     expect(bottom.textContent).toContain('4轮找规则')

@@ -77,13 +77,13 @@
       "fetchedAt": null
     },
     {
-      "id": "note-override",
-      "url": "docs/research/china-biotech-global-2026-12-06.md",
+      "id": "filing-10",
+      "url": "https://www.chinamoney.com.cn/chinese/bkccpr/",
       "fetchedAt": null
     },
     {
-      "id": "filing-10",
-      "url": "https://finance.eastmoney.com/a/202611303942623379.html",
+      "id": "note-override",
+      "url": "docs/research/china-biotech-global-2026-12-06.md",
       "fetchedAt": null
     },
     {
@@ -98,7 +98,7 @@
     }
   ],
   "asOf": "2026-12-25",
-  "generatedAt": "2026-12-25T22:30:19.090Z",
+  "generatedAt": "2026-12-25T22:36:35.204Z",
   "frequency": "daily",
   "expectedLagDays": 3,
   "calendar": "us",
@@ -7674,184 +7674,171 @@
       "market": "hk",
       "code": "01171",
       "name": "兖矿能源",
-      "sector": "煤炭",
-      "currency": "HKD",
       "asOf": "2026-12-25",
+      "currency": "HKD",
+      "status": "conditional",
       "price": {
         "value": 11.91,
-        "date": "2026-12-24",
         "currency": "HKD",
-        "source": "snap-quote"
+        "date": "2026-12-24",
+        "source": "quote"
       },
       "priceRef": {
         "key": "hk:01171",
         "closeDate": "2026-12-24"
       },
-      "status": "conditional",
       "value": {
-        "low": 14.68,
-        "base": 20.19,
-        "high": 25.69,
-        "kind": "undated",
-        "date": null,
+        "low": 5.17,
+        "base": 10.02,
+        "high": 15.48,
+        "kind": "future",
+        "date": "2027-12-31",
         "primaryMethod": "PE"
-      },
-      "comparison": {
-        "label": "相对现价差额（估值 / 现价 − 1）",
-        "priceValue": 11.91,
-        "priceDate": "2026-12-24",
-        "low": 0.23,
-        "base": 0.7,
-        "high": 1.16
       },
       "methods": [
         {
           "name": "PE",
           "applicable": true,
-          "reason": "盈利为正（TTM 1.4 HKD，前瞻 1.8353233 HKD），PE 适用；直接按披露前瞻 EPS × 研究情景倍数 (8×/11×/14×) 重算，无隐藏系数",
-          "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
+          "reason": "市盈率就是股价是一年每股利润的几倍。往年高煤价时利润特别高，直接除会失真。改用年底按港股价算的总值，除以约 105 亿元普通煤价利润（推算）。2022–2025 年底是 10.0、9.5、7.9、8.3 倍，中间约 8.9 倍。基准取 8 倍，现金紧、分红下调。悲观取 6.8 倍，比每个年底都低。乐观取 9 倍。",
+          "formula": "每股盈利 × PE × 汇率。按 2026-12-24 的汇率，1 元人民币约合 1.17 港元。汇率变动 5%，其余条件不变时情景价同比例变动。",
           "inputs": {
-            "quoteSymbol": "1171.HK",
-            "rawEpsForward": 1.8353233,
-            "epsTrailingTwelveMonths": 1.4,
-            "epsForward": 1.8353233,
-            "quoteCurrency": "HKD",
-            "financialCurrency": "CNY",
-            "priceUsed": 11.91,
-            "multiples": [
-              8,
-              11,
-              14
+            "fiscalYear": "FY2027",
+            "currency": "CNY",
+            "fx": 1.17,
+            "perShare": [
+              0.65,
+              1.07,
+              1.47
             ],
-            "researchBase": "input.json quotes.forwardEps=1.42361 HKD（2026-10-07 Yahoo 供应商共识，非公司指引；按同一港元报价核对，未另乘财报汇率）×情景系数 1",
-            "researchMultiple": "11× PE；煤炭行业假设，单一倍数方法",
-            "quoteAsOf": "2026-12-25",
-            "forecastPeriod": null,
-            "targetDate": null
+            "multiples": [
+              6.8,
+              8,
+              9
+            ]
           },
-          "values": [
-            14.68,
-            20.19,
-            25.69
-          ],
           "sourceIds": [
-            "yahoo-batch",
-            "universe-hk"
+            "filing-1",
+            "filing-2",
+            "filing-3",
+            "filing-4",
+            "filing-5",
+            "filing-6",
+            "filing-7",
+            "filing-8",
+            "filing-9",
+            "filing-10"
+          ],
+          "values": [
+            5.17,
+            10.02,
+            15.48
           ]
         },
         {
           "name": "PEG",
           "applicable": false,
-          "reason": "增速为零或负，PEG 不适用",
-          "formula": "PE ÷ 增长率百分数；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": -42,
-            "yahooForwardPE": 6.48932
-          },
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
+          "sourceIds": []
         },
         {
           "name": "PB",
-          "applicable": true,
-          "reason": "煤炭资源资产型，账面值随煤价波动；目标PB缺中周期ROE依据，未计值",
-          "formula": "普通股 BVPS × 合理 PB（银行/资产型需 ROE/股权成本/减值依据）",
-          "inputs": {
-            "bookValuePerShare": 9.25769,
-            "yahooPriceToBook": null,
-            "currency": "HKD"
-          },
-          "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "Dividend",
           "applicable": false,
-          "reason": "非金融高股息标的，不以股息率法为主锚",
-          "formula": "每股股息（DPS）÷ 目标股息率（悲观/基准/乐观）",
-          "inputs": {
-            "quoteSymbol": "1171.HK",
-            "dividendRate": 0.6,
-            "dividendYield": 5.04,
-            "currency": "HKD"
-          },
-          "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "DCF",
-          "applicable": true,
-          "reason": "非金融企业可用现金流法；本批次未闭合显式期、再投资、终值与股权桥接，不计数值",
-          "formula": "未来现金流折现并统一债务、现金、少数权益与摊薄股数",
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
           "inputs": {},
           "values": null,
           "sourceIds": []
         }
       ],
-      "quality": "原研究质量证据：中（已核读经营事实）；估值确定性低，未认证；证据可追溯：H1归属78.74971亿人民币，同比57.20%；经营现金121.19389亿，同比下降4.11%；注销限制股628524股。；研究优势候选：产量增长和海外矿成本；商业优势仍须对应持续利润。；待验证护城河：产量增长和海外矿成本对应的客户、品牌、渠道或成本优势须用煤价、销量、单位成本和净负债核验；缺市占与回报序列，不认证强护城河。",
-      "pricing": "2026-12-25 快照的前瞻每股收益为 1.8353233 HKD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 14.68 / 20.19 / 25.69 HKD，不计算年化回报。",
-      "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 市场共识 1.8353233 HKD；前瞻每股股息 0.6 HKD；验证节点：下一财报/董事会日期：待公司公告；下一份经营更新核对煤价、销量、单位成本和净负债。；研究期限：研究至2027年底；产量增长和海外矿成本持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "risk": "经营证伪（研究假设）：下一份可比报告中，煤价、销量、单位成本和净负债所涉及的主营利润同比≤0或相关毛利率同比下滑≥2个百分点时，撤回盈利上行假设；一次性项目先桥接。；现金证伪（研究假设）：未来两份报告中，持续经营现金不足覆盖维持性投入、债务利息和已承诺分派，需下修估值；银行保险券商改核资本充足/偿付能力及可汇回资金。；利润与现金方向相反须解释营运资金；已读限制股注销不等于全部股份变动闭合。；压力测试：悲观情景价 14.68 相对现价 +23.3%，为倍数/盈利压力假设而非安全下限，需独立检验再融资与信用风险",
+      "quality": "基准价 10.02 港元低于现价。约 6.79 港元才重新算。",
+      "pricing": "推算：基准按自产煤每吨约 560 元，含新买的电力资产。主业利润约 107 亿元，每股 1.07 元。",
+      "expectations": "若期末股价与报价相同，按基准 8 倍 PE 反推，每股盈利需达到 1.272 CNY。基准假设为 1.07，均非市场一致预期。",
+      "risk": "煤价回落，利润会掉很快。2025 年主业利润比上一年少 47%。 红隼和电力资产还要付大笔钱。 内蒙古矿区产量受安全监管影响在降。 分红没有保底，利润少时分得更少。",
       "assumptions": [
-        "主锚采用 PE 方法，三档数值 [14.68, 20.19, 25.69] HKD",
-        "因前瞻财务预测与情景倍数兑现时点未做独立现金流期限认证，标记为 undated 条件敏感性，不贴今日内在价值或低估标签",
-        "价格基准：11.91 HKD（2026-12-24，snap-quote，非交易所认证收盘）",
-        "财务分母：来自 Yahoo 批量报价原始字段（TTM EPS=1.4，Forward EPS=1.8353233，BVPS=9.25769），按供应商报价证券字段用于 HKD 敏感性，非价格÷PE倒推；本轮未逐项独立核实财报币种与ADR/ADS换算，不能仅凭quote.currency认定转换已核实"
+        "2027 年每股主业利润（人民币，推算），按 100.37 亿股分摊。每元人民币换 1.17 港元。",
+        "按 2026-12-24 的汇率，1 元人民币约合 1.17 港元。汇率变动 5%，其余条件不变时情景价同比例变动。",
+        "煤价跌回 2025 年以下，收购款的利息还要付。",
+        "煤价回到普通水平，电力资产并进来，化工少赚一些。",
+        "煤价和化工价保持在第三季高位附近。"
       ],
       "missing": [
-        "核对同一证券的预测期、每股盈利口径及倍数适用日。",
-        "一手财报原件与交易所公告未在本批次逐家重读（使用冻结行情与原研究底稿）",
-        "DCF 股权自由现金流模型参数与资本开支预测未纳入本批次自动计值",
-        "报价币种HKD/财报币种CNY与ADR/ADS每股字段的独立转换桥接待核；供应商比率内部一致不等于一手验证",
-        "PB 目标倍数缺同口径 ROE / 股权成本 / 资产减值依据"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "snap-quote",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
-          "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-25"
+          "id": "filing-1",
+          "title": "兖矿能源 2026 年第三季度报告",
+          "url": "https://pdf.dfcfw.com/pdf/H2_AN202610301831232254_1.pdf",
+          "asOf": "2026-10-31"
         },
         {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
-          "asOf": "2026-12-25"
+          "id": "filing-2",
+          "title": "兖矿能源第三季度运营数据",
+          "url": "https://pdf.dfcfw.com/pdf/H2_AN202610201830719930_1.pdf",
+          "asOf": "2026-10-21"
         },
         {
-          "id": "universe-hk",
-          "title": "历史导出，仅供对照。本次取值见方法输入与当期研究情景",
-          "url": "public/research/comprehensive-valuation-2026-10-22/universe-hk.json",
-          "asOf": "2026-10-22"
+          "id": "filing-3",
+          "title": "兖矿能源第三季度业绩会纪要",
+          "url": "https://pdf.dfcfw.com/pdf/H2_AN202611041831403147_1.pdf",
+          "asOf": "2026-11-04"
         },
         {
-          "id": "hk-audit",
-          "title": "港股估值底稿与行业模型（2026-10-20 审计版本）",
-          "url": "public/research/hk-valuation-2026-10-20/audit.json",
+          "id": "filing-4",
+          "title": "兖矿能源 2025 年年度报告",
+          "url": "https://pdf.dfcfw.com/pdf/H2_AN202603271820816506_1.pdf",
+          "asOf": "2026-03-28"
+        },
+        {
+          "id": "filing-5",
+          "title": "兖矿能源 2026 年半年度报告",
+          "url": "https://pdf.dfcfw.com/pdf/H2_AN202608281828646110_1.pdf",
+          "asOf": "2026-08-29"
+        },
+        {
+          "id": "filing-6",
+          "title": "兖矿能源 2026–2028 年分红规划",
+          "url": "https://pdf.dfcfw.com/pdf/H2_AN202603271820816495_1.pdf",
+          "asOf": "2026-03-28"
+        },
+        {
+          "id": "filing-7",
+          "title": "兖矿能源收购电力新能源资产公告",
+          "url": "https://pdf.dfcfw.com/pdf/H2_AN202606031823205929_1.pdf",
+          "asOf": "2026-06-04"
+        },
+        {
+          "id": "filing-8",
+          "title": "秦皇岛港煤价报道（媒体）",
+          "url": "https://www.cnfin.com/dz-lb/detail/20261223/4512680_1.html",
+          "asOf": "2026-12-23"
+        },
+        {
+          "id": "filing-9",
+          "title": "兖煤澳洲第三季度活动报告",
+          "url": "https://announcements.asx.com.au/asxpdf/20261020/pdf/075kd5n69wgnl8.pdf",
           "asOf": "2026-10-20"
         },
         {
-          "id": "lynch",
-          "title": "Lynch 增速与分类（原研究，2026-10-20 核验）",
-          "url": "public/data/lynch.json",
-          "asOf": "2026-10-20"
+          "id": "filing-10",
+          "title": "人民币汇率中间价（中国货币网）",
+          "url": "https://www.chinamoney.com.cn/chinese/bkccpr/",
+          "asOf": "2026-12-24"
+        },
+        {
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
+          "asOf": "2026-12-24"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/build-company-valuations-international.py（Orca 国际市场批量脚本）",
-        "note": "已按快照分母和原研究倍数或股息率复算三档。未核定兑现日，未重新认证财务预测。"
-      },
-      "legacy": {
-        "rating": "观察",
-        "headline": "观察（估值初稿（未认证））：利润与现金方向相反须解释营运资金；已读限制股注销不等于全部股份变动闭合。；估值：基准 +31%，ratio 1.34。仅为研究假设，不构成买卖建议。",
-        "note": "旧研究评级与旧价格判断，未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-26 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {

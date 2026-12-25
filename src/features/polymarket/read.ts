@@ -105,9 +105,11 @@ export function shortAnswer(ev: PolyEvent): string {
   if (!market) return '暂时没有报价'
   if (ev.shape === 'binary') return `会发生的概率 ${prob(market.price)}`
   if ((ev.shape === 'ladder' || ev.shape === 'deadline') && ev.markets.every(m => m.price == null || m.price < LOW_PROBABILITY)) {
-    const scope = ev.markets.some(m => m.price == null) ? '有报价的' : '所列'
-    const levels = ev.shape === 'deadline' ? '各个日期' : '各个门槛'
-    return `市场给${scope}${levels}的概率都低于 ${lowPercent}。`
+    // 点名是哪一档：只写「都低于 5%」容易读成「通胀低于 5%」。
+    // 「高于 X」这类台阶点最容易到的第一档，别的点概率最高的那一档
+    const quoted = ev.markets.filter(m => m.price != null)
+    const rising = ev.shape === 'ladder' && quoted.every(m => /^(Above\s|[\d.]+%$)/.test(m.label ?? ''))
+    return `${rising ? outcomeName(quoted[0], ev) : name}：几乎没人押（不到 ${lowPercent}）`
   }
   return `${name} ${prob(market.price)}`
 }

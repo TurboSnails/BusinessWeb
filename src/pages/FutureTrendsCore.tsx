@@ -17,7 +17,7 @@ const first = rows.filter(x => presentation(x).priority === 1)
 const second = rows.filter(x => presentation(x).priority === 2)
 
 export function CoreIntro(): JSX.Element {
-  return <p className="ftx-lead">{rows.length ? <>这份名单用来跟踪公司。先看 <span className="nowrap-unit">{first.length} 家</span>，另有 <span className="nowrap-unit">{second.length} 家</span>备选。今天不用买。</> : '核心名单还没有数据。'}</p>
+  return <p className="ftx-lead">{rows.length ? <>这份名单用来跟踪公司。先看 <span className="nowrap-unit">{first.length} 家</span>，另有 <span className="nowrap-unit">{second.length} 家</span>备选。上了名单不等于可以买，看下面这句。</> : '核心名单还没有数据。'}</p>
 }
 
 /** 页顶结论：只有每一家都有「还不便宜」的新结论时，才说现在都不急着买。list：undefined 在读，null 没读到 */

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 import {
-  buildIndex, changePct, codesByStatus, delta, diffDaily, enterExit, resolveStar, snapshotRows,
+  buildIndex, changePct, codesByStatus, delta, diffDaily, enterExit, fillCloses, mergeCloses, missingCloses, resolveStar, snapshotRows,
 } from './jixing-daily-lib.mjs'
 
 describe('resolveStar', () => {
@@ -99,5 +99,22 @@ describe('snapshotRows / buildIndex', () => {
     assert.equal(rows[0].close, 4000)
     const idx = buildIndex([{ date: '2026-11-17' }, { date: '2026-11-14' }, { date: '2026-11-13' }], { asOf: '2026-11-17' }, 2)
     assert.deepEqual(idx.dates, ['2026-11-17', '2026-11-14'])
+  })
+})
+
+describe('收盘价补取', () => {
+  it('缺当天或前一天的才换来源，已有值不被覆盖', () => {
+    const got = { A: { d1: 1, d2: 2 }, B: { d1: 3 } }
+    assert.deepEqual(missingCloses(['A', 'B', 'C'], got, ['d1', 'd2']), ['B', 'C'])
+    assert.deepEqual(mergeCloses(got.B, { d1: 9, d2: 4 }), { d1: 3, d2: 4 })
+    assert.deepEqual(mergeCloses(undefined, { d2: 4 }), { d2: 4 })
+  })
+  it('前一天快照缺收盘时补上后能算涨跌幅；取不到仍是 null', () => {
+    const prev = { asOf: '2026-12-24', rows: [{ code: 'A', close: null }, { code: 'B', close: null }] }
+    const today = { asOf: '2026-12-25', rows: [{ code: 'A', close: 110 }, { code: 'B', close: 50 }] }
+    const diff = diffDaily(today, fillCloses(prev, { A: 100, B: null }))
+    assert.ok(Math.abs(diff.rows[0].changePct - 10) < 1e-9)
+    assert.equal(diff.rows[1].changePct, null)
+    assert.equal(fillCloses(null, {}), null)
   })
 })

@@ -147,7 +147,7 @@ export default function IndustryEtf(): JSX.Element {
         { id: 'etf-method', label: '指标依据' },
       ]} />
       <div id="etf-filter" ref={listRef} className="etf-list-anchor">
-        <p className="etf-other-note">{filters.q !== '' || filters.section !== 'all' ? '清单包含场外债基。当前数量只算符合搜索和分类的基金。' : `下面的数比上面多，是因为把场外债基也算进来了（${BOND_FUNDS.length} 只）。场外债基不在股市里交易，要在基金平台买。`}</p>
+        <p className="etf-other-note">{filters.q !== '' || filters.section !== 'all' ? '清单包含场外债基。当前数量只算符合搜索和分类的基金。' : `下面的数比上面多，是因为把场外债基也算进来了（${BOND_FUNDS.length} 只）。场外债基不在股市里交易，要在基金平台买。${trendCounts.na ? `另有 ${trendCounts.na} 只看不出走势，只算在「全部」里。` : ''}`}</p>
         <EtfListToolbar
           filters={filters}
           onChange={setFilters}

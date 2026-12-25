@@ -63,7 +63,7 @@ describe('板块轮动结论卡', () => {
     expect(card.textContent).toContain('今天只回看行情，不用追买。')
     const note = screen.getByText('为什么别追、这张表怎么读').closest('details')!
     expect(note.open).toBe(false)
-    expect(note.textContent).toContain('仓位只放主动额度（第9章）')
+    expect(note.textContent).toContain('只用亏掉也不影响生活的一小部分钱')
   })
   it('没数据或请求失败：不出结论卡', async () => {
     vi.spyOn(console, 'warn').mockImplementation(() => {})

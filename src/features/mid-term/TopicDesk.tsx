@@ -3,8 +3,10 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { CompanyIcon, iconLabel } from '../../components/CompanyIcon'
 import { MID_TERM_THEMES as themes } from '../../data/midTermThemes'
 import { localDay } from '../../utils/date'
-import { newerReview, reachedNow, REVIEW_DAY, review, reviewLabel } from './review'
-import { gateText, useReviewedGates } from '../research/reviewedGates'
+import { atLatest, newerReview, priceText, reachedNow, REVIEW_DAY, review, reviewLabel, shownRating } from './review'
+import { useReviewedGates } from '../research/reviewedGates'
+import { reviewVerdict } from '../research/ReviewNotes'
+import { monthDay } from '../../utils/monthDay'
 import { briefs, companyAnchor, eventDay, matchesCompany } from './briefs'
 import { outcomeOf } from './outcomes'
 import { useMonitor } from './useMonitor'
@@ -34,7 +36,7 @@ export default function TopicDesk() {
   const gates = useReviewedGates()
   const companies = allCompanies.map(r => {
     const newer = newerReview(gates, r.company, monitor.data?.quotes)
-    return { ...r, newer, reached: reachedNow(r.item, newer, monitor.data?.quotes) }
+    return { ...r, newer, shown: shownRating(r.item, r.company, newer), reached: reachedNow(r.item, newer, monitor.data?.quotes) }
   })
   const [params, setParams] = useSearchParams()
   const view = views.find(v => v.id === params.get('view')) ?? views[0]
@@ -53,7 +55,7 @@ export default function TopicDesk() {
   const selected = themes.filter(t => !sector || briefs[t.id].sector === sector)
   const scope = params.get('rating') ?? ''
   const candidates = companies.filter(({ theme, company }) => (!topic || theme === topic) && matchesCompany(company, term))
-  const matches = candidates.filter(({ item, reached }) => scope === 'changed' ? item.changed : scope === 'met' ? reached : true)
+  const matches = candidates.filter(({ shown, reached }) => scope === 'changed' ? shown.changed : scope === 'met' ? reached : true)
   const today = localDay()
   const hits = events.filter(({ theme, event, day }) => (!topic || theme === topic) &&
     [event.what, event.watch, day ?? event.when].some(v => v.toLowerCase().includes(term.trim().toLowerCase())))
@@ -88,7 +90,7 @@ export default function TopicDesk() {
         <button className="queue-jump" type="button" onClick={() => change({ view: 'review', topic: '', find: '' })}>
           <Bell size={15} aria-hidden="true" />{monitor.data ? '待复核 ' + monitor.pending.length + ' 条' : '自动复核'} {monitor.status} →
         </button>
-        <button type="button" onClick={() => change({ view: 'companies', rating: 'changed', topic: '', find: '' })}>评级调整 {companies.filter(r => r.item.changed).length} 条 →</button>
+        <button type="button" onClick={() => change({ view: 'companies', rating: 'changed', topic: '', find: '' })}>评级调整 {companies.filter(r => r.shown.changed).length} 条 →</button>
         <button type="button" onClick={() => change({ view: 'companies', rating: 'met', topic: '', find: '' })}>价格达线 {companies.filter(r => r.reached).length} 条 →</button>
       </div>
       <div className="rf-panel topic-ledger">
@@ -125,7 +127,7 @@ export default function TopicDesk() {
       {!calendar && <div className="rf-seg topic-sectors" role="group" aria-label="按复核结果筛选">
         {[
           ['', '全部', candidates.length],
-          ['changed', '评级调整', candidates.filter(r => r.item.changed).length],
+          ['changed', '评级调整', candidates.filter(r => r.shown.changed).length],
           ['met', '价格达线', candidates.filter(r => r.reached).length],
         ].map(([id, title, n]) => <button key={id} type="button" aria-pressed={scope === id} onClick={() => change({ rating: String(id) })}>{title} {n}</button>)}
       </div>}
@@ -137,12 +139,12 @@ export default function TopicDesk() {
           <span><strong>{day ?? event.when}</strong><small>{theme.title}</small></span>
           <span>{event.what}<small>{outcomeOf(theme.id, event.what)?.so ?? event.watch}</small></span><ChevronRight size={16} aria-hidden="true" />
         </Link>)}</div>
-      </section>) : <div className="rf-panel topic-list">{matches.map(({ theme, company: c, item, newer }) => <Link className="topic-result topic-result--company" key={theme.id + c.code} to={theme.path + '#' + companyAnchor(c.code)}>
+      </section>) : <div className="rf-panel topic-list">{matches.map(({ theme, company: c, item, newer, shown }) => <Link className="topic-result topic-result--company" key={theme.id + c.code} to={theme.path + '#' + companyAnchor(c.code)}>
         <CompanyIcon market={marketOf(c)} code={c.code.split(' / ')[0]} label={iconLabel(c.name) ?? c.code.split(' / ')[0].replace('.HK', '')} />
         <span><strong>{c.name}</strong><small>{c.code}</small></span>
-        <span data-rating={item.group}>{item.changed && c.rating + ' → '}{item.rating}
-          <small>{theme.title} · {item.primary && item.primary.currency + ' ' + item.primary.value + ' · ' + item.primary.date}</small>
-          <small>{newer ? `${newer.date.slice(5)} 新结论：约 ${gateText(newer)}才算便宜` : reviewLabel(item)}</small>
+        <span data-rating={shown.group}>{!newer && shown.changed && c.rating + ' → '}{shown.rating}
+          <small>{theme.title}{newer?.price !== undefined ? ` · 现价 ${priceText(newer.price, newer.currency ?? '')}` : item.primary && ` · ${priceText(item.primary.value, item.primary.currency)} · ${item.primary.date}`}</small>
+          <small>{newer ? `${monthDay(newer.date)}新结论：${reviewVerdict(newer)}` : reviewLabel(atLatest(item, monitor.data?.quotes))}</small>
           {monitor.pending.some(a => a.topic === theme.id && a.code === c.code) && <small className="queue-flag">待复核</small>}
         </span>
         <ChevronRight size={16} aria-hidden="true" />

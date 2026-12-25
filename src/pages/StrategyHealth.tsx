@@ -102,7 +102,7 @@ function Board({rows}:{rows:Health[]}) {
     {matches.length ? <>
       {shown.map(card)}
       {quiet.length>0 && <details key={'quiet'+quiet.some(r=>r.record.id===active)} className="sh-quiet" open={!shown.length || quiet.some(r=>r.record.id===active)}>
-        <summary>还没有成绩的 {quiet.length} 个</summary>
+        <summary>还没有成绩的 {quiet.length} 个{quiet.some(r=>r.path?.mode==='restricted') ? '（含先不公布的）' : ''}</summary>
         <div>{quiet.map(card)}</div>
       </details>}
     </> :

@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom'
 import { MID_TERM_THEMES as themes } from '../../data/midTermThemes'
 import { dataJsonUrl } from '../../utils/dataJson'
 import { companyAnchor } from './briefs'
-import { review } from './review'
+import { newerReview, review, shownRating } from './review'
+import { useReviewedGates } from '../research/reviewedGates'
 import { kinds, type useMonitor } from './useMonitor'
 
 type Props = { monitor: ReturnType<typeof useMonitor>; topic?: string; term: string; clear: () => void }
@@ -12,6 +13,7 @@ export function ReviewQueue({ monitor, topic, term, clear }: Props) {
   const { data, status, marks, toggle, unsaved, refresh } = monitor
   const [done, setDone] = useState(false)
   const [kind, setKind] = useState('')
+  const gates = useReviewedGates()
   if (!data) return <div className="topic-empty" role="status">复核清单{status} {status === '更新失败' && <button onClick={refresh}>重试</button>}</div>
   const rows = data.alerts.map(alert => {
     const theme = themes.find(t => t.id === alert.topic)!
@@ -48,7 +50,7 @@ export function ReviewQueue({ monitor, topic, term, clear }: Props) {
       return <article className="queue-row" key={a.id} data-kind={a.kind}>
         <div><b>{kinds[a.kind]}</b><small>{a.day}</small></div>
         <div>
-          <small>{theme.title}{company && ' · ' + company.code + ' · 评级 ' + review(theme.id, company).rating}</small>
+          <small>{theme.title}{company && ' · ' + company.code + ' · 评级 ' + shownRating(review(theme.id, company), company, newerReview(gates, company, data.quotes)).rating}</small>
           <strong>{company && company.name + ' · '}{a.title}</strong>
           <p>{a.detail}</p>
           <Link to={theme.path + '#' + (company ? companyAnchor(company.code) : 'mt-event-' + a.index)}>{company ? '查看评级依据' : '查看事件计划'} →</Link>

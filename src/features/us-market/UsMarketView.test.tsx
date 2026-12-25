@@ -112,7 +112,7 @@ it('压力信号直达不依赖其余美股数据，单源失败也可返回仪�
   vi.stubGlobal('fetch', fetcher)
   render(<MemoryRouter initialEntries={['/monitor?tab=us-market&view=stress']}><UsMarketView /></MemoryRouter>)
   await screen.findByText(/压力信号读数暂时拿不到/)
-  expect(screen.getByRole('region',{name:'美银临界压力信号（复刻）'})).toBeTruthy()
+  expect(screen.getByRole('region',{name:'全球市场有没有突然一起变差'})).toBeTruthy()
   expect(screen.getByRole('link',{name:'返回投资决策仪表盘'}).getAttribute('href')).toBe('/invest/dashboard')
   // 503 会自动再试一次，所以只看请求了哪些文件
   expect([...new Set(fetcher.mock.calls.map(([url])=>url))]).toEqual([expect.stringContaining('stress-signal.json')])

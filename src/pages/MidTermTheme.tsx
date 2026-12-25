@@ -10,7 +10,7 @@ import { RATING_GROUP_ORDER, type RatingGroup } from '../features/research/ratin
 import { briefs, companyAnchor, eventDay, eventWindow, matchesCompany, plainWhen } from '../features/mid-term/briefs'
 import { OUTCOME_DAY, outcomeOf, settled } from '../features/mid-term/outcomes'
 import { localDay } from '../utils/date'
-import { newerReview, reachedNow, REVIEW_DAY, review, reviewLabel, type Review } from '../features/mid-term/review'
+import { atLatest, newerReview, priceText, reachedNow, REVIEW_DAY, review, reviewLabel, shownRating, type Review } from '../features/mid-term/review'
 import { NewerReview } from '../features/research/ReviewNotes'
 import { useReviewedGates, type ReviewedGate } from '../features/research/reviewedGates'
 import { useMonitor } from '../features/mid-term/useMonitor'
@@ -74,27 +74,54 @@ const GROUP_INFO: Record<RatingGroup, { name: string; mark: string; hint: string
   unrated: { name: '等待证据', mark: '—', hint: '需补充独立报价或事件证据。' },
 }
 
-function ReviewCard({ item, original, asOf, newer }: { item: Review; original: ThemeCompany; asOf: string; newer?: ReviewedGate }) {
+type Quotes = NonNullable<ReturnType<typeof useMonitor>['data']>['quotes']
+
+/** 卡上显示的现价：新结论自带的、每天跟踪的、复核时的，取日期最新的 */
+function currentPrice({ primary }: Review, newer?: ReviewedGate, quotes?: Quotes) {
+  const own = newer?.price !== undefined ? { value: newer.price, day: newer.priceDate ?? '', currency: newer.currency ?? '' } : undefined
+  const tracked = primary && quotes?.[primary.code]
+  const daily = primary && tracked && tracked.day > primary.date ? { value: tracked.value, day: tracked.day, currency: primary.currency } : undefined
+  return [own, daily].filter(p => !!p).sort((a, b) => b.day.localeCompare(a.day))[0]
+    ?? (primary && { value: primary.value, day: primary.date, currency: primary.currency })
+}
+
+function ReviewCard({ item, original, asOf, newer, quotes, reminder }: { item: Review; original: ThemeCompany; asOf: string; newer?: ReviewedGate; quotes?: Quotes; reminder: ReactNode }) {
   const { primary, others, reason, source, model, anchor } = item
   const pct = (v: number) => (v * 100).toFixed(1) + '%'
+  const shown = atLatest(item, quotes)
+  const price = currentPrice(item, newer, quotes)
+  const priceLine = price && <p className="mt-price">现价 <b>{priceText(price.value, price.currency)}</b> · {price.day}{others.length > 0 && primary && ' · ' + (price.day === newer?.priceDate ? newer.code : primary.code)}</p>
+  const old = <>
+    {primary && [primary, ...others].map(q => <p key={q.code}>
+      <a href={q.url} target="_blank" rel="noreferrer">{q.source} · {q.code} ↗</a> {q.currency} {q.value}<br/>{q.time.replace('T', ' ')}
+    </p>)}
+    {model && primary && <>
+      <p>{anchor || '原情景 ' + asOf} · {primary.currency}<br/>
+        悲观 {model.bear} / 基准 {model.base}{model.bull !== undefined && ' / 乐观 ' + model.bull}</p>
+      <p>相对报价，悲观 {pct(model.downside)}，基准 {pct(model.upside)}。2∶1 价格线 {model.threshold.toFixed(2)}。</p>
+    </>}
+    {source && <a href={source} target="_blank" rel="noreferrer">查阅公司披露 ↗</a>}
+    <p>原评级 · {asOf} · {original.rating}</p><p>{original.note}</p>
+  </>
+  if (newer) return <>
+    <p className="mt-line"><NewerReview review={newer} after={REVIEW_DAY} /></p>
+    {priceLine}
+    <details className="mt-basis">
+      <summary>以前的算法（不算数了）</summary>
+      {reminder}
+      {model?.ratio != null && <p>当时算的涨跌比 {model.ratio.toFixed(2)}∶1。</p>}
+      <p>{reason}</p>
+      {old}
+    </details>
+  </>
   return <>
-    {primary && <p className="mt-price">复核时 <b>{primary.currency} {primary.value}</b> · {primary.date}{others.length > 0 && ' · ' + primary.code}</p>}
-    {newer ? <p className="mt-line"><NewerReview review={newer} after={REVIEW_DAY} /></p>
-      : <strong className="mt-line" data-met={item.reached}>{reviewLabel(item)}</strong>}
+    {reminder}
+    {priceLine}
+    <strong className="mt-line" data-met={reachedNow(item, undefined, quotes)}>{reviewLabel(shown)}</strong>
     <p className="mt-co__note">{reason}</p>
     <details className="mt-basis">
       <summary>报价、模型与原评级</summary>
-      {primary && [primary, ...others].map(q => <p key={q.code}>
-        <a href={q.url} target="_blank" rel="noreferrer">{q.source} · {q.code} ↗</a> {q.currency} {q.value}<br/>{q.time.replace('T', ' ')}
-      </p>)}
-      {newer && <p>本题材旧算法：{reviewLabel(item)}</p>}
-      {model && primary && <>
-        <p>{anchor || '原情景 ' + asOf} · {primary.currency}<br/>
-          悲观 {model.bear} / 基准 {model.base}{model.bull !== undefined && ' / 乐观 ' + model.bull}</p>
-        <p>相对报价，悲观 {pct(model.downside)}，基准 {pct(model.upside)}。2∶1 价格线 {model.threshold.toFixed(2)}。</p>
-      </>}
-      {source && <a href={source} target="_blank" rel="noreferrer">查阅公司披露 ↗</a>}
-      <p>原评级 · {asOf} · {original.rating}</p><p>{original.note}</p>
+      {old}
     </details>
   </>
 }
@@ -103,15 +130,17 @@ function CompanyBoard({ theme, gates, monitor: { pending, data } }: { theme: The
   const { hash } = useLocation()
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState<RatingGroup | ''>('')
-  const records = theme.companies.map(c => ({ c, item: review(theme.id, c) }))
-  const groups = RATING_GROUP_ORDER.map((g) => ({ g, items: records.filter(({ item }) => item.group === g) })).filter((x) => x.items.length > 0)
+  const records = theme.companies.map(c => {
+    const item = review(theme.id, c), newer = newerReview(gates, c, data?.quotes)
+    return { c, item, newer, shown: shownRating(item, c, newer) }
+  })
+  const groups = RATING_GROUP_ORDER.map((g) => ({ g, items: records.filter(({ shown }) => shown.group === g) })).filter((x) => x.items.length > 0)
   const visible = groups.filter(({ g }) => !filter || filter === g)
     .map(({ g, items }) => ({ g, items: items.filter(({ c }) => matchesCompany(c, query)) }))
     .filter(({ items }) => items.length)
   const count = visible.reduce((total, { items }) => total + items.length, 0)
-  const card = ({ c, item }: typeof records[number], g: RatingGroup) => {
+  const card = ({ c, item, newer, shown }: typeof records[number], g: RatingGroup) => {
     const reminder = pending.find(a => a.topic === theme.id && a.code === c.code)
-    const quote = item.primary && data?.quotes[item.primary.code]
     return (
     <li key={`${c.name}-${c.code}`} id={companyAnchor(c.code)} data-target={hash === '#' + companyAnchor(c.code) || undefined} className="mt-co" data-group={g}>
       <div className="mt-co__head">
@@ -119,13 +148,12 @@ function CompanyBoard({ theme, gates, monitor: { pending, data } }: { theme: The
         <span className="mt-code">{c.code}</span>
       </div>
       <span className="mt-co__rating" data-group={g}>
-        <span aria-hidden="true">{GROUP_INFO[g].mark}</span> {item.changed && c.rating + ' → '}{item.rating}
+        <span aria-hidden="true">{GROUP_INFO[g].mark}</span> {!newer && shown.changed && c.rating + ' → '}{shown.rating}
       </span>
-      {reminder && <Link className="mt-reminder" to={'/invest?section=midterm&view=review&topic=' + theme.id + '&find=' + encodeURIComponent(c.code)}>
-        待复核 · {reminder.title} →
-      </Link>}
-      {quote && item.primary && quote.day > item.primary.date && <p className="mt-price">跟踪报价 {item.primary.currency} {quote.value} · {quote.day}</p>}
-      <ReviewCard item={item} original={c} asOf={theme.asOf.slice(0,10)} newer={newerReview(gates, c, data?.quotes)}/>
+      <ReviewCard item={item} original={c} asOf={theme.asOf.slice(0,10)} newer={newer} quotes={data?.quotes}
+        reminder={reminder && <Link className="mt-reminder" to={'/invest?section=midterm&view=review&topic=' + theme.id + '&find=' + encodeURIComponent(c.code)}>
+          待复核 · {reminder.title.replace(/.*(2∶1|基准价).*/, '价格变了').replace('悲观价', '最差情况的价')} →
+        </Link>} />
       {c.to && (
         <Link to={c.to} className="mt-co__link" aria-label={`${c.name}的公司分析`}>
           公司分析 →
@@ -221,13 +249,13 @@ export function MidTermThemeView({ theme }: { theme: Theme }): JSX.Element {
       ]} />
 
       <PlainFold id="mt-companies" title="相关公司" plain={gates && !cheap.length ? '展开看每一项还要等什么。' : `${theme.companies.length} 个，${gates ? `只有 ${cheap.length} 个到过便宜价。` : ''}按「该等什么」分好组了。`}>
-        <p className="mt-meta">复核 {REVIEW_DAY} · 供应商最后报价见各条记录。标了「新结论」的，以最新重算的为准；其余沿用原题材模型，按交易币种复算。仅供研究参考，不构成个人投资建议。</p>
-        <details className="mt-rules"><summary>评级与 2∶1 价格线怎么算？</summary>
-          <p>基准上涨空间 ÷ 悲观下跌空间。价格线为（基准价 + 2 × 悲观价）÷ 3。股价超出两者之间的区间时不报比例。距悲观价的下行不足或等于 5% 时，分母过小，单列待复核。</p>
-          <p>达线仅供筛查，经营、财报和政策条件仍须验证。调整按评级分组变化统计。标有公司披露的记录已补充经营依据，其余沿用原研究假设。情景价为敏感性测算，悲观价不代表保底。</p>
+        <p className="mt-meta">标了「新结论」的，看新结论。其余是 {REVIEW_DAY} 看的。仅供研究参考，不构成个人投资建议。</p>
+        <details className="mt-rules"><summary>便宜价是怎么算的？</summary>
+          <p>先估一个最差价和一个合理价。往上能赚的，要有往下会亏的两倍，才算便宜。</p>
+          <p>到了便宜价，也要再查经营和政策。最差价不是保底价，会算错。</p>
         </details>
         <CompanyBoard key={theme.id} theme={theme} gates={gates} monitor={monitor} />
-        <details className="mt-valuation"><summary>历史估值说明 · {theme.asOf.slice(0,10)}</summary>{theme.valuation}</details>
+        <details className="mt-valuation"><summary>以前的估价说明 · {theme.asOf.slice(0,10)}</summary>{theme.valuation}</details>
       </PlainFold>
 
       <PlainFold id="mt-calendar" title="接下来的大事" plain={[nextText, done && `${done} 件已经有结果`, overdue && `${overdue} 件过期了还没公布`].filter(Boolean).join('；') + '。'}>

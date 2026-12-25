@@ -37,7 +37,7 @@ const VALUE_WORD: Partial<Record<Signal, { word: string; tone: PlainTone }>> = {
 }
 /** [行名, 偏牛怎么说, 偏熊怎么说]；没列到的指标照原名显示「热 / 冷」 */
 const SIGNAL_TEXT: Record<string, [string, string?, string?]> = {
-  buffett: ['股市总价，和全国一年产出比'], erp: ['买股票，和买国债比'], pb: ['股价，和公司家底比'], trM2: ['股市，和市面上的钱比'],
+  buffett: ['股市总价，和全国一年产出比'], erp: ['看全部 A 股：买股票，和买国债比'], pb: ['股价，和公司家底比'], trM2: ['股市，和市面上的钱比'],
   margin: ['借钱炒股的人', '多', '少'], amount: ['每天买卖的钱', '多', '少'], ipoCount: ['新上市的公司', '多', '少'],
   ipoBroken: ['新股一上市就亏的', '少', '多'], funds: ['新发的股票基金', '多', '少'], accounts: ['新开户的人', '多', '少'],
 }

@@ -112,9 +112,9 @@ it('全球压力只展示一份，专题可直达，旧复盘不借用实时压�
     lastTrigger:{date:'2025-04-21'},recent:[[date,0.1429]]}
   load.mockImplementation(async name=>name==='stress-signal.json'?stress:source(name))
   const first=show()
-  const card=await screen.findByRole('region',{name:'美银临界压力信号（复刻）'})
+  const card=await screen.findByRole('region',{name:'全球市场有没有突然一起变差'})
   expect(card.textContent).toContain('再有 6 项')
-  expect(within(card).getByRole('link',{name:/美银临界压力信号/}).getAttribute('href')).toBe('/monitor?tab=us-market&view=stress')
+  expect(within(card).getByRole('link',{name:/全球市场有没有突然一起变差/}).getAttribute('href')).toBe('/monitor?tab=us-market&view=stress')
   fireEvent.click(within(card).getByText('主要压力来源与判断依据'))
   expect(card.textContent).toContain('甲、乙')
   click('保存本次复盘');click('确认保存')

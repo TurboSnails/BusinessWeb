@@ -26,7 +26,7 @@ export default function StrategySpec(): JSX.Element {
       <PlainCard
         testId="spec-plain"
         title="少赚一点，换少跌很多"
-        action={<>每月头三天看一次<Link to="/invest/strategy">综合策略</Link>，把股票调到页面写的比例。平时不动。</>}
+        action={<>每月头三天看一次<Link to="/invest/strategy">综合策略</Link>，只把「按月调整」那份钱调到页面写的比例。个股和一直拿着的标普不动。</>}
         rows={SPEC_PLAIN_ROWS}
         note="这是 1973 年以来按规矩倒着算的，以后不保证一样。下面是完整规矩，查细节时再看。"
       />

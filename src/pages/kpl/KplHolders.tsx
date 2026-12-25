@@ -254,7 +254,7 @@ function Verdict({ d }: { d: Data }): JSX.Element {
   const net = m.totals.net
   const top = m.industries.inflow[0], bottom = m.industries.outflow[0]
   const rows: PlainRow[] = [
-    { id: 'balance', label: '投资者借来买股票、还没还的钱', word: m.totals.balance === null ? '没取到' : yuan(m.totals.balance), tone: m.totals.balance === null ? 'missing' : 'mid' },
+    { id: 'balance', label: '只算个股（不含基金），借钱买股还没还的', word: m.totals.balance === null ? '没取到' : yuan(m.totals.balance), tone: m.totals.balance === null ? 'missing' : 'mid' },
     { id: 'count', label: '当天投资者借还情况', word: `${m.totals.up} 只股票的投资者借得比还得多。${m.totals.down} 只还得比借得多。`, tone: 'mid' },
     { id: 'in', label: '借钱买得最多的行业', word: top ? top.name : '没有', tone: 'mid' },
     { id: 'out', label: '还钱最多的行业', word: bottom ? bottom.name : '没有', tone: 'mid' },
@@ -263,7 +263,7 @@ function Verdict({ d }: { d: Data }): JSX.Element {
   return (
     <PlainCard testId="hd-verdict" rows={rows} action={action}
       title={net === null ? `${cnDay(m.date)}：借钱买股的总数没取到` : `${cnDay(m.date)}：融资（借钱买股票）整体在${net < 0 ? '还钱，净还' : '加钱，净借'} ${yuan(net)}`}
-      note={f && f.prevFull !== null && f.full !== f.prevFull ? '基金这两期公布的范围不一样，增减不能直接比。' : undefined} />
+      note={<>全市场的数在<Link to="/market-mood">市场情绪页</Link>。{f && f.prevFull !== null && f.full !== f.prevFull ? '基金这两期公布的范围不一样，增减不能直接比。' : ''}</>} />
   )
 }
 

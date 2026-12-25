@@ -8,7 +8,7 @@ import ThreeMarketVotesSection from '../features/macro-posture/ThreeMarketVotesC
 import UsCompositeView from '../features/macro-posture/composite/UsCompositeView'
 import { invalidateCompositeCache, useCompositePosture } from '../features/macro-posture/composite/load'
 import { useMacroPostureData } from '../features/macro-posture/data'
-import { buildMacroView, POSTURE_RULE_VERSION } from '../features/macro-posture/model'
+import { buildMacroView } from '../features/macro-posture/model'
 import type { Market } from '../features/macro-posture/types'
 import '../styles/macro-posture.css'
 
@@ -106,10 +106,6 @@ export default function MacroPosture(): JSX.Element {
 
       <TrioNav />
       <footer className="mp-footer" role="note">
-        <p>{market === 'us' && composite.status === 'ready'
-          ? `规则版本 ${composite.data.ruleVersion}`
-          : POSTURE_RULE_VERSION}
-        </p>
         <p>{MACRO_POSTURE_FOOTER}</p>
       </footer>
     </Page>

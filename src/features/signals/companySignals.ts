@@ -89,7 +89,7 @@ function scenarioSignal(input: SignalInput): Signal {
 function dcfSignal(dcf: DcfSummary | undefined): Signal {
   const source = dcf?.source === 'mine' ? '本人 DCF' : '自动 DCF'
   if (!dcf || dcf.price == null || dcf.mos == null || !Number.isFinite(dcf.mos)) {
-    const why = dcf?.status === 'financial' ? '银行保险不这么算' : dcf?.status === 'negativeFcf' ? '还在往外花钱，算不了' : dcf?.status === 'outlier' ? '算出来离谱，不用' : '没有数'
+    const why = dcf?.status === 'financial' ? '这种算法不适合它' : dcf?.status === 'negativeFcf' ? '还在往外花钱，算不了' : dcf?.status === 'outlier' ? '算出来离谱，不用' : '没有数'
     const model = dcf?.status === 'financial' && dcf.model ? `改用 PB-ROE：合理价 ${dcf.currency ?? ''} ${dcf.model.fair.toFixed(2)}（不计入 DCF 判断）`.replace(/\s+/g, ' ') : null
     return { id: 'dcf', label: SIGNAL_NAMES.dcf, verdict: why, detail: model ?? '想自己算，点页首「DCF 估值」', direction: null }
   }

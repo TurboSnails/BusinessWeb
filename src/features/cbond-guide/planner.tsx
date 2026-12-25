@@ -1,4 +1,4 @@
-import { bondRisk } from './model'
+import { beijingTime, bondRisk } from './model'
 import { useEffect, useState } from 'react'
 import { readCapital } from '../investment-plan/domesticProgress'
 import { domesticAmounts, parseCapital } from '../investment-plan/ownerPlanDomestic'
@@ -59,6 +59,7 @@ type Props = {
   globallyBlocked: boolean
   unknown: Set<string>
   close: string
+  now: Date
 }
 
 function allocationWarning(result: ReturnType<typeof allocate>, count: number) {
@@ -73,7 +74,7 @@ function allocationWarning(result: ReturnType<typeof allocate>, count: number) {
 }
 
 export function PositionPlanner(props: Props) {
-  const { settings, onSettings, holdings, pending, holdingRank, inWindow, holding, mayJoin, nextExecution, alerts, globallyBlocked, unknown, close } = props
+  const { settings, onSettings, holdings, pending, holdingRank, inWindow, holding, mayJoin, nextExecution, alerts, globallyBlocked, unknown, close, now } = props
   const [fallback] = useState(defaultCapital)
   const [capital, setCapital] = useState(String(settings.capital ?? fallback.capital))
   const fromPlan = settings.capital === undefined && fallback.total !== null && capital === String(fallback.capital)
@@ -106,7 +107,12 @@ export function PositionPlanner(props: Props) {
   const targets = new Map(result?.targets.map(row => [row.code, row]))
   const changes = memberChanges(holdings.map(b => b.code), pending.map(b => b.code))
   const budget = planned ? toCents(capitalValue) : 0
-  function rowOf(bond: Bond, label: string): ChecklistRow {
+  function withStop<T extends Bond>(bond: T): T & { stoppedOn?: string } {
+    const last = alerts?.bonds[bond.code]?.lastTradeDate
+    return last && now.getTime() >= beijingTime(last, '15:00') ? { ...bond, stoppedOn: last } : bond
+  }
+  function rowOf(source: Bond, label: string): ChecklistRow {
+    const bond = withStop(source)
     const risk = riskOf(bond)
     const order = orders.get(bond.code)
     const desired = targets.get(bond.code)
@@ -184,7 +190,7 @@ export function PositionPlanner(props: Props) {
         <h2 id="cg-checklist">清单</h2>
         {pending.length > 0 && holdings.length > 0 && <details className="cg-details">
           <summary>上期模型持仓{holdingRank && `（${dateLabel(holdingRank)} 排序）`}</summary>
-          <Checklist title="上期模型持仓" rows={holdings.map(b => ({ ...b, ...(riskOf(b) ?? { label: '模型持仓' }) }))} />
+          <Checklist title="上期模型持仓" rows={holdings.map(b => ({ ...withStop(b), ...(riskOf(b) ?? { label: '模型持仓' }) }))} />
         </details>}
         {pending.length === 0 && holdingRank && <p>上期模型持仓来自 {dateLabel(holdingRank)} 的名单。</p>}
         {pending.length > 0 && <p>待执行名单来自 {dateLabel(pending[0].priceDate!)} 的排序。</p>}

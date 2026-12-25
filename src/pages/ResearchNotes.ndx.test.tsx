@@ -50,7 +50,8 @@ describe('纳指100：单独分类', () => {
       expect(c.scenarios?.map(s => s.name)).toEqual(['悲观', '基准', '乐观'])
       expect(c.discipline?.zone && c.discipline.invalid).toBeTruthy()
       expect(c.bullBear?.verdict).toBeTruthy()
-      expect((c.segments || []).length).toBeGreaterThanOrEqual(3)
+      // Astera 只公布一块业务的收入，Strategy 只有比特币和软件两块
+      expect((c.segments || []).length, c.code).toBeGreaterThanOrEqual(({ ALAB: 1, MSTR: 2 } as Record<string, number>)[c.code] ?? 3)
       expect((c.risk || []).length).toBeGreaterThanOrEqual(3)
       // ALNY 12-25 按第三季度重看过，缺的数写在关键数字「没有查到」一行
       expect(c.pitfalls?.some(x => x.includes('[MISSING]')) || c.metrics.some(([k]) => k === '没有查到'), c.code).toBe(true)

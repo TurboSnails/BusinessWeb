@@ -142,7 +142,7 @@ for (const target of [70, 85]) {
     }
     if (pending || stage.now.includes('T20:00')) for (const el of [home, daily]) {
       expect(el.textContent).toContain('12 月底的结果还没出来')
-      expect(el.textContent).toContain('下次看：1 月 2 日中午')
+      expect(el.textContent).toContain('股票比例 1 月 2 日中午再看')
     }
     if (stage.now.includes('T20:00')) {
       for (const el of [home, daily, rules]) expect(el.textContent).toContain('等待 2026-12-31 收盘数据')

@@ -92,7 +92,7 @@ describe('主题研究（原未来趋势）', () => {
     expect(screen.queryByTestId('ft-plain')).toBeNull()
     view.unmount()
     render(<MemoryRouter initialEntries={['/candidates?tab=research&view=4']}><FutureTrendsPool /></MemoryRouter>)
-    expect(screen.getByTestId('ft-plain').textContent).toMatch(/现在有 \d+ 家公司过了价格测算这一关/)
+    expect(screen.getByTestId('ft-plain').textContent).toMatch(/没有一家够便宜|有 \d+ 家公司，涨的够跌的 2 倍/)
     const unfold = screen.getAllByRole('button', { name: /^看理由和隐忧/ })[0]
     fireEvent.click(unfold)
     expect(unfold.getAttribute('aria-expanded')).toBe('true')
@@ -103,7 +103,7 @@ describe('主题研究（原未来趋势）', () => {
 
   it('研究筛出：旧研究过关、后来按新财报重看还不够便宜的，不算过关，并写出新结论', () => {
     const page = () => render(<MemoryRouter initialEntries={['/candidates?tab=research']}><FutureTrendsPool /></MemoryRouter>)
-    const passed = () => Number(/现在有 (\d+) 家/.exec(screen.getByTestId('ft-plain').textContent!)![1])
+    const passed = () => Number(/入围池满足情景门槛 (\d+) 家/.exec(document.body.textContent!)![1])
     const view = page()
     const before = passed()
     view.unmount()
@@ -253,7 +253,7 @@ describe('主题研究：先说结论，其余收起', () => {
     const card = screen.getByTestId('ft-core-plain').textContent
     const lead = screen.getByText(/这份名单用来跟踪公司/)
     const count = (priority: number) => CORE.filter(x => presentation(x.research).priority === priority).length
-    expect(lead.textContent).toBe(`这份名单用来跟踪公司。先看 ${count(1)} 家，另有 ${count(2)} 家备选。今天不用买。`)
+    expect(lead.textContent).toBe(`这份名单用来跟踪公司。先看 ${count(1)} 家，另有 ${count(2)} 家备选。上了名单不等于可以买，看下面这句。`)
     expect(card).toContain('最近一次核对报价')
     for (const { research: r } of CORE.filter(x => x.research.price !== null)) {
       const row = screen.getByRole('button', { name: '看理由和隐忧 ' + r.name }).closest('tr')!

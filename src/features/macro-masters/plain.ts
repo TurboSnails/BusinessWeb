@@ -6,10 +6,10 @@ import type { CrossAssetView, RecessionView, RegimeId, RegimeView, ScenarioView 
 import type { CycleView, MasterTake, PhaseId, Posture } from './types'
 
 const PHASE: Record<PhaseId, [string, PlainTone]> = {
-  expansion: ['公司赚钱还行，股价也在往上', 'good'],
-  correction: ['公司赚钱还行，股价偏弱', 'mid'],
-  bear: ['公司赚钱变差，股价也弱', 'bad'],
-  repair: ['股价在恢复，公司赚钱还没好', 'mid'],
+  expansion: ['公司赚钱还行，股价不低于近 200 日均价', 'good'],
+  correction: ['公司赚钱还行，股价低于近 200 日均价', 'mid'],
+  bear: ['公司赚钱变差，股价低于近 200 日均价', 'bad'],
+  repair: ['股价不低于近 200 日均价，公司赚钱还没好', 'mid'],
   unknown: ['数据不够，先不下结论', 'missing'],
 }
 
@@ -33,8 +33,10 @@ function masterRow(take: MasterTake): PlainRow {
 /** 只放能对照数据的几位；只作方法参考的（索罗斯等）不进卡片 */
 export function mastersPlain(view: CycleView): { title: string; tone: PlainTone; rows: PlainRow[] } {
   const takes = view.masters.filter(t => t.mode !== 'reference')
-  const caution = takes.reduce((n, t) => n + count(t, 'caution'), 0)
-  const support = takes.reduce((n, t) => n + count(t, 'support'), 0)
+  // 标题里的总数只数下面行里写得出条数的几位；按固定规则的那位只写拿不拿，不计入
+  const counted = takes.filter(t => t.mode !== 'rule')
+  const caution = counted.reduce((n, t) => n + count(t, 'caution'), 0)
+  const support = counted.reduce((n, t) => n + count(t, 'support'), 0)
   const [word, tone] = PHASE[view.phase.id]
   return {
     title: !caution && !support ? '大师们看的数据，现在没有明显的好坏'

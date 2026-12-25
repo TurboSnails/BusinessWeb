@@ -76,7 +76,7 @@ it('美股区分成交异动与关注度，每组最多 5 行，标全市场路�
   expect(titles(us)).toEqual(['成交量异动', '关注度'])
   expect(us).toEqual(qqq)
   expect(us[0].rows).toHaveLength(5)
-  expect(us[0].rows.map(r => r.name)).toEqual(['AAA', 'BBB', 'CCC', 'DDD', 'EEE'])
+  expect(us[0].rows.map(r => r.name)).toEqual(['Alpha（AAA）', 'Beta（BBB）', 'Gamma（CCC）', 'Delta（DDD）', 'Echo（EEE）'])
   expect(us[0].rows[0].value).toMatch(/^成交是平时的 [\d.]+ 倍$/)
   expect(us[0].note).toMatch(/美股样本/)
   expect(us[0].to).toBe('/invest/us-data?tab=volume-surge')

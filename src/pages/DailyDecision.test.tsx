@@ -40,7 +40,7 @@ it('市场与正式档位不可用时保留本机事项，刷新后重新读取'
   render(<MemoryRouter><DailyDecision/></MemoryRouter>)
   expect(screen.getByText('还没开始买。').querySelector('a')?.getAttribute('href')).toBe('/invest/my-rules#ip-owner-plan-domestic-title')
   expect(await screen.findByText(/行情暂不可用/)).toBeTruthy()
-  expect(screen.getByText(/暂不显示目标比例/)).toBeTruthy()
+  expect(screen.getByText(/最新结果还没拿到/)).toBeTruthy()
   expect(screen.getByText('模拟调仓').closest('a')?.getAttribute('href')).toBe('/invest/portfolio-risk?view=simulate')
   fireEvent.click(screen.getByText('刷新数据'))
   expect(await screen.findByText(/行情暂不可用/)).toBeTruthy()
@@ -52,7 +52,7 @@ it('模拟组合的事项排在本机入口之前，没有本机账本也不列�
   const owner=await screen.findByRole('region',{name:'作者模拟组合'})
   // 版面改为先列事项再列组合：模拟组合的事项仍排在本机事项前面
   const local=await screen.findByText('添加关注公司')
-  const first=await screen.findByText('模拟组合行情缺失')
+  const first=await screen.findByText('模拟组合的价格还没拿到')
   expect(first.compareDocumentPosition(local) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   expect(owner.textContent).toContain('模拟持仓，非实盘')
   expect(document.body.textContent).not.toContain('还没有收益账本')
@@ -98,7 +98,7 @@ it('每日结论：有事报件数，资料不全不说无事，真没事才说�
   const t=(tone:'risk'|'watch'|'unknown'|'info'|'ok')=>({title:tone,note:'',to:'/',tone})
   expect(dailyVerdict([t('risk'),t('watch'),t('info')],{checking:false,nextReview:null})).toMatchObject({tone:'risk',text:expect.stringContaining('2 件事')})
   expect(dailyVerdict([t('unknown')],{checking:true,nextReview:null}).text).toContain('正在核对')
-  expect(dailyVerdict([t('unknown'),t('info')],{checking:false,nextReview:null}).text).toContain('还不能断定今天无事')
+  expect(dailyVerdict([t('unknown'),t('info')],{checking:false,nextReview:null}).text).toContain('先不按它们买卖')
   expect(dailyVerdict([t('info'),t('ok')],{checking:false,nextReview:'2027-01-05'})).toEqual({tone:'ok',text:'今天没有需要处理的事，不用盯盘。下次计划检查日 2027-01-05。'})
 })
 

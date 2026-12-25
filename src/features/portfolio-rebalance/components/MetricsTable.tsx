@@ -13,8 +13,8 @@ export function MetricsTable({ comparison }: { comparison: CompareSet }): JSX.El
     { key: 'QQQE', label: 'QQQE（纳指 100 等权） · 不动', result: comparison.benchmarks.QQQE },
   ]
   return (
-    <section className="pr-section" aria-labelledby="pr-metrics-title">
-      <div className="pr-section__head"><h2 id="pr-metrics-title">核心指标</h2><p>CER 为风险调整收益，风险厌恶系数取 3。</p></div>
+    <section className="pr-section" aria-labelledby="pr-metrics-table-title">
+      <div className="pr-section__head"><h2 id="pr-metrics-table-title">核心指标</h2><p>CER 为风险调整收益，风险厌恶系数取 3。</p></div>
       <p className="pr-table-hint">左右滑动查看更多列</p>
       <TableWrap label="核心指标" stickyFirst>
         <table className="ui-table pr-table">

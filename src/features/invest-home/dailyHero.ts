@@ -39,7 +39,7 @@ export function dailyVerdict(tasks: Task[], { checking, nextReview, signals = []
   const next = nextReview ? '下次计划检查日 ' + nextReview + '。' : ''
   if (act) return { tone: tasks.some(t => t.tone === 'risk') ? 'risk' : 'watch', text: '今天有 ' + act + ' 件事要先处理，按下面顺序逐项核对。' }
   if (checking) return { tone: 'unknown', text: '正在核对本机记录与持仓资料…' }
-  if (unknown) return { tone: 'unknown', text: '暂无到期事项，但有 ' + unknown + ' 项资料不全，还不能断定今天无事。' }
+  if (unknown) return { tone: 'unknown', text: `有 ${unknown} 项数据还没更新。更新以前，先不按它们买卖。` }
   return { tone: 'ok', text: '今天没有需要处理的事' + (signals && !signals.length ? '，不用盯盘。' : '。') + next }
 }
 
@@ -60,10 +60,10 @@ export type DailyHero = {
   rest: Task[]
 }
 
-const NO_PLAN = '正式档位缺失、过期或与日线不一致，暂不显示目标比例。请核对综合策略。'
+const NO_PLAN = '股票比例的最新结果还没拿到。拿到以前先不变，不用操作。'
 const STRATEGY = '/invest/strategy'
 /** 换档只影响按月调整的那部分标普（规则③）；还没买入时连这部分也不用动 */
-export const TIER_SCOPE = '按月那份标普还没买，没有东西要卖。'
+export const TIER_SCOPE = '方案里每月调一次的那份标普，你还没买，没有东西要卖。'
 
 /** 自己设过上限才说怎么乘；没设就是档位本身的比例 */
 const capText = (cap: number, share: number) => `你设的美股上限 ${cap}% × 档位 ${share}%`
@@ -123,7 +123,7 @@ export function dailyHero({ tasks, checking, nextReview, rules }: {
   // 月底收盘到结果上线之间：缺的只是还没算出来，不是出了问题
   const gap = tasks.find(t => t.kind === 'no-plan' || t.kind === 'month-gap')
   if (gap && rules?.awaiting) return build({
-    state: 'wait', lead: `下次看：${rules.awaiting.ready}`, title: `${Number(rules.awaiting.month.slice(5))} 月底的结果还没出来`,
+    state: 'wait', lead: `股票比例 ${rules.awaiting.ready}再看`, title: `${Number(rules.awaiting.month.slice(5))} 月底的结果还没出来`,
     body: ['出来之前股票比例先不变，不用操作。'], why: gap.kind === 'month-gap' ? [gap.note] : [], line: null, link: null,
   }, gap)
 
@@ -141,7 +141,7 @@ export function dailyHero({ tasks, checking, nextReview, rules }: {
   // 月底可能换档：月中什么都不用做，先说这句，再说哪天看、会怎样
   const change = tasks.find(t => t.kind === 'month-end')
   if (change && monthEnd?.status === 'change') return build({
-    state: 'wait', lead: plan?.review ? `下次看：${tierReadyText(plan.review.slice(0, 7))}` : '下次看：月底美股收盘后', title: '今天不用操作',
+    state: 'wait', lead: plan?.review ? `股票比例 ${tierReadyText(plan.review.slice(0, 7))}再看` : '股票比例等月底美股收盘后再看', title: '今天不用操作',
     body: [change.title + '。', scope], why: [monthEnd.condition], line: monthEnd.line ?? null, link: null,
   }, change, [`截至 ${monthEnd.asOf} 收盘。${MID_MONTH_NOTE}`])
 

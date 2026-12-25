@@ -129,6 +129,10 @@ export function layoutBySector(stocks: HeatmapStock[], w: number, h: number): Se
   })
 }
 
+/** 行业标题栏放不下涨跌幅时整个不写，免得数字被切掉一半（12px 粗体：汉字 12px、数字约 7.6px，左右留白 8px、间隔 6px） */
+export const headerFitsPct = ({ name, change, rect }: Pick<SectorBlock, 'name' | 'change' | 'rect'>): boolean =>
+  rect.w >= name.length * 12 + 6 + ((change > 0 ? 1 : 0) + change.toFixed(2).length + 1) * 7.6 + 8
+
 // ============ 颜色：A股/港股红涨绿跌、美股绿涨红跌，0% 为中性灰，±5% 饱和 ============
 const COLOR_CAP = 5
 function mix(a: [number, number, number], b: [number, number, number], t: number): string {
@@ -142,8 +146,13 @@ function blockColor(change: number | null, greenUp = false): string {
   const neutral: [number, number, number] = [226, 232, 240]
   return change >= 0 ? mix(neutral, greenUp ? GREEN : RED, t) : mix(neutral, greenUp ? RED : GREEN, t)
 }
-// 背景够深时用白字，否则用深色字
-const labelColor = (change: number | null): string => (Math.abs(change || 0) >= COLOR_CAP * 0.45 ? '#ffffff' : '#1f2937')
+// 白字、深色字哪个和底色反差大就用哪个：绿底一直用深色字，红底够深才换白字
+export function labelColor(background: string): string {
+  const [r, g, b] = (background.match(/\d+/g) ?? []).map(v => { const c = Number(v) / 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4 })
+  const light = background.startsWith('rgb') ? 0.2126 * r + 0.7152 * g + 0.0722 * b : 1
+  // 深色字的亮度约 0.022
+  return 1.05 / (light + 0.05) > (light + 0.05) / 0.072 ? '#ffffff' : '#1f2937'
+}
 
 export function heatmapTextLayout(name: string, pctText: string, rect: Pick<Rect, 'w' | 'h'>): { fontSize: number; showLabel: boolean; showPct: boolean } {
   // 汉字占一个字宽，字母约 0.68 个，涨跌幅里的数字和符号约 0.65 个；放不下时先缩小到 12px，再放不下才隐藏
@@ -341,14 +350,15 @@ export default function IndexHeatmap({ market, tick, active, onStocks }: Props):
                 fontSize: '12px', fontWeight: 700, color: '#f9fafb', pointerEvents: 'none',
               }}>
                 <span>{block.name}</span>
-                <span style={{ fontWeight: 500, color: block.change > 0 ? upLight : block.change < 0 ? downLight : '#d1d5db' }}>
+                {headerFitsPct(block) && <span style={{ fontWeight: 500, color: block.change > 0 ? upLight : block.change < 0 ? downLight : '#d1d5db' }}>
                   {block.change > 0 ? '+' : ''}{block.change.toFixed(2)}%
-                </span>
+                </span>}
               </div>
             )}
             {block.stocks.map(({ stock, rect }) => {
               const pct = stock.change
-              const textColor = labelColor(pct)
+              const background = blockColor(pct, greenUp)
+              const textColor = labelColor(background)
               const pctText = pct !== null ? `${pct > 0 ? '+' : ''}${pct.toFixed(2)}%` : '--'
               const { fontSize, showLabel, showPct } = heatmapTextLayout(stock.name, pctText, rect)
               return (
@@ -370,7 +380,7 @@ export default function IndexHeatmap({ market, tick, active, onStocks }: Props):
                   onPointerLeave={e => { if (e.pointerType === 'mouse') setHover(null) }}
                   style={{
                     position: 'absolute', left: rect.x + 0.5, top: rect.y + 0.5, width: Math.max(0, rect.w - 1), height: Math.max(0, rect.h - 1), boxShadow: 'inset 0 0 0 0.5px rgba(255,255,255,0.55)',
-                    background: blockColor(pct, greenUp), overflow: 'hidden',
+                    background, overflow: 'hidden',
                     display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
                     transition: active ? 'background 0.6s' : undefined,
                   }}

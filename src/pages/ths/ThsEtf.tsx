@@ -121,7 +121,7 @@ export default function ThsEtf(): JSX.Element {
   const partial = szseMissing ? data?.broad.partial : undefined
   const top = <T extends { flow1: number | null }>(xs: T[]): T | undefined => xs.filter(x => x.flow1 !== null).sort((a, b) => (b.flow1 as number) - (a.flow1 as number))[0]
   const topIndex = data ? top(data.broad.byIndex) : undefined
-  const indexPlain = topIndex ? `当天${topIndex.index}这一组进钱最多（${yi(topIndex.flow1)}元）。` : '当天各指数的数还算不出来。'
+  const indexPlain = data?.broad.byIndex.some(x => x.flow1 === null) && topIndex ? '有几组没数，排不出哪组最多。' : topIndex ? `当天${topIndex.index}这一组进钱最多（${yi(topIndex.flow1)}元）。` : '当天各指数的数还算不出来。'
   const broadFlow = data?.broad.total.flow20
   const broadPlain = broadFlow == null ? '现有数据不全。近 20 个交易日合计流入还是流出，还算不出。'
     : `近 20 个交易日合计${flowWord(broadFlow)}。`

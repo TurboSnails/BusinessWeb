@@ -60,7 +60,7 @@ export default function NarrativeEnginePage(): JSX.Element {
             + '再把「市场定价」和「趋势证据」对照出预期差。每条预测都写明依据、置信度、验证时间和失效条件，'
             + '按周冻结、到期结算；同一套规则在过去十年逐周回放，只用当时已公开的数据。'}
         </p>
-        <p className="ne-how">这是研究线索，不是买卖信号：概念指数不能直接买，生命周期是价格与成交量推断出来的，基本面支持度在 v1 还是代理指标。</p>
+        <p className="ne-how">这是研究线索，不是买卖信号：概念指数不能直接买，生命周期是价格与成交量推断出来的，「基本面」现在只是看涨得稳不稳来猜的。</p>
       </PlainFold>
       <PageTabs label="叙事引擎栏目" items={TABS} value={tab} onChange={go} />
       {load.state === 'loading' && <p className="ne-empty" role="status">正在读取叙事引擎数据…</p>}
@@ -69,7 +69,7 @@ export default function NarrativeEnginePage(): JSX.Element {
         <>
           <PageDataFreshness
             datasets={[{ label: '周线', freshness: load.freshness }]}
-            note={`${load.data.week} 周${load.data.weekComplete ? '' : '（未收完）'} · 规则 ${load.data.engine}`}
+            note={`${load.data.week} 周${load.data.weekComplete ? '' : '（未收完）'}`}
           />
           {tab === 'overview' && <OverviewPanel data={load.data} nameOf={nameOf} goTab={go} />}
           {tab === 'themes' && <ThemesPanel data={load.data} nameOf={nameOf} />}

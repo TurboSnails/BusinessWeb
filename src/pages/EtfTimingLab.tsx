@@ -296,7 +296,7 @@ export default function EtfTimingLab({ now }: { now?: Date } = {}): JSX.Element 
       }}>
         <span className="et-toc__group" role="group" aria-label="当前观察">
           <span className="et-toc__label" aria-hidden="true">当前观察</span>
-          <a href="#et-shadow">当前名单</a><a href="#et-y1">并行观察 Y1</a>
+          <a href="#et-shadow">当前名单</a><a href="#et-y1">朋友的规则</a>
         </span>
         <span className="et-toc__group" role="group" aria-label="历史验证">
           <span className="et-toc__label" aria-hidden="true">历史验证</span>

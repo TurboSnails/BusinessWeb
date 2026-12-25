@@ -16,7 +16,7 @@ describe('涨停日期和加载状态', () => {
     const r = await loadLimitUp('2026-10-02', true, undefined, fetcher)
     expect(r.status).toBe('closed'); expect(r.dataDate).toBe('2026-09-30')
     expect(fetcher.mock.calls[0][0]).toContain('date=20260930&up_limit=1')
-    expect(r.concepts[0].stocks[0].consecutiveDays).toBe(2)
+    expect(r.concepts[0].stocks[0]).toMatchObject({ boards: 2, spanDays: 4 })
   })
   it('休市最近交易日无数据时继续找最近有效日', async () => {
     const fetcher = vi.fn().mockResolvedValueOnce(response({ code: 200, data: { plate_stock: [] } })).mockResolvedValueOnce(response(payload('2026-09-29')))
@@ -61,4 +61,13 @@ it('当天 9:30 前先取上一交易日，开盘后取当天；查历史日期�
   expect(await loadLimitUp('2026-12-24', true, undefined, fetcher, open)).toMatchObject({ status: 'ready', dataDate: '2026-12-24' })
   expect(await loadLimitUp('2026-12-22', true, undefined, fetcher, early)).toMatchObject({ status: 'ready', dataDate: '2026-12-22' })
   expect(urls.map(u => new URL(u, 'https://x').searchParams.get('date'))).toEqual(['20261223', '20261224', '20261222'])
+})
+
+it('天数和次数分开读：「2板」没给天数为 null，留空（首次涨停）记 0', async () => {
+  for (const [upNum, boards, spanDays] of [['8天4板', 4, 8], ['2板', 2, null], ['', 0, null]] as const) {
+    const body = payload('2026-09-30')
+    body.data.plate_stock[0].stock_list[0].up_num = upNum
+    const r = await loadLimitUp('2026-09-30', true, undefined, async () => new Response(JSON.stringify(body)))
+    expect(r.concepts[0].stocks[0]).toMatchObject({ boards, spanDays })
+  }
 })

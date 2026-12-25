@@ -3,7 +3,6 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { LeadText, Page, Segmented } from '../components/ui'
 import TrioNav from '../features/combined-strategy/TrioNav'
 import VerdictBar from '../features/combined-strategy/VerdictBar'
-import { RULE_VERSION as CYCLE_RULE_VERSION } from '../features/market-cycle/engine'
 import AhRadarView from '../features/market-radar/ah/AhRadarView'
 import { useMarketRadar } from '../features/market-radar/load'
 import RadarView from '../features/market-radar/RadarView'
@@ -66,11 +65,6 @@ export default function MarketRadar(): JSX.Element {
       {market === 'us' && <VerdictBar />}
       <TrioNav />
       <footer className="mr-footer" role="note">
-        <p>
-          {market !== 'us'
-            ? `六维规则 ${CYCLE_RULE_VERSION}`
-            : radar.status === 'ready' ? `规则版本 ${radar.data.ruleVersion}` : '规则版本 radar-v1'}
-        </p>
         <p>{MARKET_RADAR_FOOTER}</p>
       </footer>
     </Page>

@@ -423,7 +423,7 @@
 /* 涨停梯队图 */
 .limitup-ladder__head .tool-btn { flex-shrink: 0; white-space: nowrap; }
 .limitup-ladder__head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
-.limitup-ladder__head small { font-weight: 400; font-size: .8rem; color: var(--text-secondary); margin-left: 6px; }
+.limitup-ladder__head small { display: inline-block; font-weight: 400; font-size: .8rem; color: var(--text-secondary); margin-left: 6px; }
 .limitup-ladder__tiers { display: flex; flex-direction: column; gap: 6px; }
 .limitup-tier__stocks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px; }
 .limitup-tier__stock { display: flex; flex-direction: column; gap: 2px; padding: 6px 10px; border: 1px solid var(--border-subtle); border-radius: 10px; min-width: 0; }

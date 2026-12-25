@@ -47,9 +47,10 @@ describe('answerOf', () => {
     expect(answerOf(ladder).text).toBe('最接近五五开的一档：高于 4%，概率 45%。')
     const low = ev('ladder', [m('Above 6%', 0.01), m('Above 8%', 0.004)])
     expect(answerOf(low).text).toBe('这里问的是能否达到所列水平。每个水平的市场估计概率都低于 5%。')
-    expect(shortAnswer(low)).toBe('市场给所列各个门槛的概率都低于 5%。')
-    expect(shortAnswer(ev('ladder', [m('Above 6%', 0.99), m('Above 8%', 0.04)]))).not.toContain('都低于')
-    expect(shortAnswer(ev('ladder', [m('Above 6%', 0.05)]))).not.toContain('都低于')
+    expect(shortAnswer(low)).toBe('高于 6%：几乎没人押（不到 5%）')
+    expect(shortAnswer(ev('ladder', [m('Above 4.5%', 0.007), m('Above 10%', 0.012)]))).toBe('高于 4.5%：几乎没人押（不到 5%）')
+    expect(shortAnswer(ev('ladder', [m('Above 6%', 0.99), m('Above 8%', 0.04)]))).not.toContain('几乎没人押')
+    expect(shortAnswer(ev('ladder', [m('Above 6%', 0.05)]))).not.toContain('几乎没人押')
   })
 })
 

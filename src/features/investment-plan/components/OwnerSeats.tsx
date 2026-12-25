@@ -442,7 +442,7 @@ export function OwnerSeats({ linkFor, marks, holdings, tools }: { linkFor: Looku
       <details className="ip-note">
         <summary>仓位目标与计算口径</summary>
         <p>每仓目标 · {tiers.map(({ tier: t }) => OWNER_TIER_LABEL[t] + ' ' + TIER_TARGET_PCT[t] + '%').join('　')}</p>
-        <p>同档每仓预算相同，代码旁的比例为组内分配。实际占比按各仓当前市值除以组合总市值计算，组合总市值含全部现金。目标偏差为实际占比减去目标占比，单位为百分点。各项占比独立四舍五入，合计可能略有出入。模拟持仓成本 <b>{money(OWNER_CAPITAL_USD - cash)}</b>，现金 <b>{money(cash)}</b>。扣除中概股预留后，可用现金 <b>{money(freeCash)}</b>，占本金 {(freeCash / OWNER_CAPITAL_USD * 100).toFixed(2)}%。</p>
+        <p>同档每仓预算相同，代码旁的比例为组内分配。实际占比按各仓当前市值除以组合总市值计算，组合总市值含全部现金。目标偏差为实际占比减去目标占比，单位为百分点。各项占比独立四舍五入，合计可能略有出入。模拟持仓成本 <b>{money(OWNER_CAPITAL_USD - cash)}</b>，现金 <b>{money(cash)}</b>。扣除中概股预留后，可用现金 <b>{money(freeCash)}</b>，占建仓时本金的 {(freeCash / OWNER_CAPITAL_USD * 100).toFixed(2)}%（页头那个比例是按现在的总钱数算的）。</p>
       </details>
     </section>
   )

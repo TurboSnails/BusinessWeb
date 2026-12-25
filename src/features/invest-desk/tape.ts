@@ -88,9 +88,9 @@ function volumeSurgeTape(raw: unknown, day: string): Tape | null {
     const change1d = finite(item.change1d)
     const volume = finite(item.volume)
     rows.push({
-      name: symbol,
-      value: '成交是平时的 ' + compact(ratio) + ' 倍',
-      detail: name + ' · 日涨跌 ' + signedPct(change1d) + (volume === null ? '' : ' · 成交 ' + compact(volume, 0) + ' 股'),
+      name: name === symbol ? symbol : name + '（' + symbol + '）',
+      value: '成交是平时的 ' + (ratio >= 10 ? String(Math.round(ratio)) : compact(ratio)) + ' 倍',
+      detail: '只是看看，不用跟着买 · 日涨跌 ' + signedPct(change1d) + (volume === null ? '' : ' · 成交 ' + compact(volume, 0) + ' 股'),
     })
   }
   if (!rows.length) return null

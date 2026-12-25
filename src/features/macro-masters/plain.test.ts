@@ -15,8 +15,8 @@ it('只数条目：几条要小心、几条是好消息，只作方法参考的�
     take('grantham', ['unknown']),
     take('soros', ['caution'], { mode: 'reference' }),
   ]))
-  expect(plain.title).toBe('大师们看的数据，2 条要小心，2 条是好消息')
-  expect(plain.rows.map(r => r.word)).toEqual(['公司赚钱还行，股价偏弱', '照他的规则，先不拿股票', '1 条要小心，2 条好消息', '都很一般', '暂时没有数据'])
+  expect(plain.title).toBe('大师们看的数据，1 条要小心，2 条是好消息')
+  expect(plain.rows.map(r => r.word)).toEqual(['公司赚钱还行，股价低于近 200 日均价', '照他的规则，先不拿股票', '1 条要小心，2 条好消息', '都很一般', '暂时没有数据'])
   expect(plain.rows.some(r => r.id === 'soros')).toBe(false)
 })
 
@@ -34,7 +34,7 @@ it('标普跌破 200 日均线时，琼斯那条说先不拿股票', () => {
 it('各块的一句话只复述已经算好的结果；没有数据时明说', () => {
   const empty = buildCycleView({})
   expect(nowPlain(empty)).toBe('数据不够，先不下结论。')
-  expect(nowPlain({ ...empty, posture: { ...empty.posture, value: 'defense' }, phase: { ...empty.phase, id: 'correction' } })).toBe('公司赚钱还行，股价偏弱。照他们的方法，短时间里要小心一点。')
+  expect(nowPlain({ ...empty, posture: { ...empty.posture, value: 'defense' }, phase: { ...empty.phase, id: 'correction' } })).toBe('公司赚钱还行，股价低于近 200 日均价。照他们的方法，短时间里要小心一点。')
   expect(dimensionsPlain(empty.dimensions)).toBe(`${empty.dimensions.length} 个方面里，${empty.dimensions.length} 个没有数据。`)
   type Cross = Parameters<typeof crossPlain>[0]
   expect(crossPlain({ riskOn: 3, riskOff: 2, flat: 1 } as Cross)).toBe('看了 6 样东西：3 样说明大家敢冒险，2 样说明大家在躲，1 样没动静。')

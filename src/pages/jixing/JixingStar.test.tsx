@@ -39,7 +39,7 @@ describe('今天几星 · 今日星级', () => {
     expect(screen.getByRole('img', { name: '中证全指口径历史星级（全部）' })).toBeTruthy()
     fireEvent.click(within(screen.getByRole('group', { name: '输入历史曲线' })).getByText('股债性价比'))
     expect(screen.getByRole('img', { name: '股债性价比 周线' })).toBeTruthy()
-    expect(screen.getByText('≈5.9（极低）')).toBeTruthy()
+    expect(screen.getByText('约 5.9 星')).toBeTruthy()
     expect(screen.getByText('样本不足')).toBeTruthy()
     expect(screen.getByText('2014-01-03 起（76 周）')).toBeTruthy()
     expect(screen.getByText(/2021-12-10 中证行业分类修订/)).toBeTruthy()

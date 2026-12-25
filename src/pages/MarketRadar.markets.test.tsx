@@ -143,7 +143,6 @@ describe('市场雷达 · 市场切换', () => {
     expect(screen.getByTestId('mr-ah-gap-sseGap').textContent).toContain('−6.78%')
     expect(screen.getByTestId('mr-ah-gap-sseGap').textContent).toContain('没有预测力')
     expect(screen.queryByTestId('mr-ah-gap-hsiGap')).toBeNull()
-    expect(document.body.textContent).toContain('六维规则 cycle-observation')
   })
 
   it('?market=hk：恒生指数为默认，可切到恒生科技（网址 index=hstech），有恒指 200 日线行', () => {

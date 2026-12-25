@@ -215,7 +215,7 @@ export function OverviewView({ snap, cn, hk = null, onRefresh }: { snap: MacroSn
         )}
       </details>
       <CycleSummary cn={cn} />
-      <PlainFold id="macro-usage" title="这页怎么用" plain="它只管风险放多少，不告诉你哪天买卖。每月看一次就够。">
+      <PlainFold id="macro-usage" title="这页怎么用" plain="它只管要不要新买个股，不告诉你哪天买卖。每月看一次就够。">
         <ul>
           <li>宏观温度决定<b>风险预算</b>（能承受多大回撤、主动额度用不用），不决定买卖时点。</li>
           <li>阶段只看美国的六项信号：美国衰退与信用事件对全球资产的冲击最大；中国读数用来理解 A 股的基本面背景；港股只给恒指位置、港元汇率和南向资金这几项能自动拉到的读数，不含香港自己的 GDP 和通胀。</li>

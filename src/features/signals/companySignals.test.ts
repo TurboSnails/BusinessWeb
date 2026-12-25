@@ -56,7 +56,7 @@ describe('companySignals', () => {
     expect(dcf(-0.05).direction).toBe(0)
     expect(dcf(0.25, { credibility: 'low' }).direction).toBeNull()
     expect(dcf(0.25, { credibility: 'low' }).detail).toContain('模型可信度低')
-    expect(byId(companySignals({ rating: '观察', dcf: { price: null, mos: null, status: 'financial' }, today: '2026-10-20' }), 'dcf').verdict).toBe('银行保险不这么算')
+    expect(byId(companySignals({ rating: '观察', dcf: { price: null, mos: null, status: 'financial' }, today: '2026-10-20' }), 'dcf').verdict).toBe('这种算法不适合它')
     expect(byId(companySignals({ rating: '观察', dcf: { price: null, mos: null, status: 'outlier' }, today: '2026-10-20' }), 'dcf')).toMatchObject({ verdict: '算出来离谱，不用', direction: null })
   })
 

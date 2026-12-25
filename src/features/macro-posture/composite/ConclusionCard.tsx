@@ -300,6 +300,7 @@ export default function ConclusionCard({ data }: { data: CompositeFile }): JSX.E
           <p data-testid="mp-estimate-note">
             {share && <span data-testid="mp-share">上限的 {share} · </span>}正式定档在月末
           </p>
+          <p data-testid="mp-estimate-trend-note">这个数没算月底均线那一条。</p>
           {tierMeta?.actions?.length ? (
             <details className="mp-expand" data-testid="mp-tier-actions">
               <summary>这一档怎么配</summary>

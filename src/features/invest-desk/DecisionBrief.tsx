@@ -45,7 +45,7 @@ function UsPlan({ posture, refresh }: { posture?: PostureSnapshot | null; refres
   </div>
   if (!plan) return <div className="idk-focus" data-tone="unknown">
     <Signal tone="unknown">暂不提供仓位比例</Signal>
-    <p>正式档位缺失、过期或与日线不一致。请刷新并核对综合策略，暂不据此调仓。</p>
+    <p>最新结果还没拿到。拿到以前先不变，不用操作。</p>
   </div>
   const heat = plan.guidance?.label === '偏热' ? 'watch' : 'neutral'
   return <>

@@ -168,6 +168,12 @@ function HistoryCard({ data }: { data: JixingStarData }): JSX.Element {
   </PlainFold>
 }
 
+/** 数据里的参考值带记录备注和约等号（「≈5.0（在小程序看到）」），页面只说大白话：约 5.0 星 */
+function refText(ref: string): string {
+  const text = ref.replace(/（[^）]*）/g, '').replace(/^≈/, '约 ')
+  return text.includes('星') ? text : text.replace(/(\d(?:\.\d)?)(?!.*\d)/, '$1 星')
+}
+
 function checkValue(star: number | null, ref: StarCheck): string {
   if (star === null) return '—'
   if (ref.refMax === undefined) return `${star.toFixed(1)} 星`
@@ -187,9 +193,9 @@ function ChecksCard({ data }: { data: JixingStarData }): JSX.Element {
   const neutral = new Map(data.neutral?.checks.map(row => [row.date, row]))
   const last = data.checks.at(-1)
   const own = last ? neutral.get(last.date)?.star ?? last.star : null
-  const plain = last && own !== null ? `最近一次对照（${last.date}）：别人给 ${last.ref}，本站算 ${own.toFixed(1)} 星。` : '和别人公开的星级对一对。'
+  const plain = last && own !== null ? `最近一次对照（${last.date}）：银行螺丝钉给${refText(last.ref)}。本站算 ${own.toFixed(1)} 星。` : '和别人公开的星级对一对。'
   return <PlainFold id="js-checks" title="与螺丝钉星级对照" plain={plain}>
-    <p className="mm-method">参考值来自公开文章及用户的小程序观察。偏差为本站星级减去参考星级，单位为星。</p>
+    <p className="mm-method">参考值来自公开文章和小程序里看到的数。偏差为本站星级减去参考星级，单位为星。</p>
     <TableWrap label="星级对照" stickyFirst>
       <table className="mm-table js-table">
         <thead><tr>{['日期', '螺丝钉参考星级', '行业中性星级', '行业中性样本窗口', '中证全指口径星级'].map(h => <th key={h} scope="col">{h}</th>)}</tr></thead>
@@ -199,7 +205,7 @@ function ChecksCard({ data }: { data: JixingStarData }): JSX.Element {
           const missingLabel = check?.window && check.window.min < (data.neutral?.minWeeks ?? 156) ? '样本不足' : '估值数据缺失'
           return <tr key={c.date}>
             <th scope="row">{c.date}</th>
-            <td>{c.ref}</td>
+            <td>{refText(c.ref)}</td>
             <td className="num">{insufficient ? missingLabel : checkValue(check?.star ?? null, c)}</td>
             <td>{checkWindow(check?.window ?? null)}</td>
             <td className="num">{checkValue(c.star, c)}</td>

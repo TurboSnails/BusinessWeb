@@ -94,10 +94,10 @@ export default function CloudTab(): JSX.Element {
       </section>
 
       <section className="ate-section" aria-labelledby="ate-backlog">
-        <h2 id="ate-backlog">积压订单：已签未确认的合同还在增加</h2>
+        <h2 id="ate-backlog">积压订单：多数还在增加，甲骨文变少了</h2>
         <p>增速能否持续，要看已签未确认的合同（RPO / 积压订单）。各家最新一季：微软商业 RPO {yi(backlogNow.ms.value)}、Oracle RPO {yi(backlogNow.orcl.value)}、AWS 积压 {yi(backlogNow.aws.value)}、Google Cloud 积压 {yi(backlogNow.gcp.value)}、CoreWeave 积压 {yi(backlogNow.cw.value)}美元。各家定义、期限和覆盖范围不同（微软商业 RPO 含非云产品，Google 的积压首次纳入 TPU 硬件），这里不相加。</p>
         <TimeSeriesChart title="积压订单与剩余履约义务" unit="美元，各家最新口径" series={backlog} format={bn} log>
-          <p>Oracle 的 RPO 在 2025 年 8 月一个季度从 1,380 亿跳到 4,550 亿美元，微软在 2025 年底从 3,920 亿跳到 6,250 亿（含 OpenAI 新增约 2,500 亿美元的 Azure 承诺），Google Cloud 从 2025 年中的 1,060 亿涨到 {yi(backlogNow.gcp.value)}，AWS 2026 年三个季度翻了一倍多。微软与 Oracle 最近两三个季度基本走平，AWS、Google 仍在快速上升。</p>
+          <p>Oracle 的 RPO 在 2025 年 8 月一个季度从 1,380 亿跳到 4,550 亿美元，微软在 2025 年底从 3,920 亿跳到 6,250 亿（含 OpenAI 新增约 2,500 亿美元的 Azure 承诺），Google Cloud 从 2025 年中的 1,060 亿涨到 {yi(backlogNow.gcp.value)}，AWS 2026 年三个季度翻了一倍多。微软最近两三个季度基本走平，AWS、Google 仍在快速上升。Oracle 最新一季（到 2026 年 11 月）少了 260 亿美元。</p>
           <p className="ate-note">口径不同，不宜直接相加比较：RPO 含尚未开始履约的长期合同（微软加权平均期限约 2.3 年、约 30% 在 12 个月内确认），积压订单的定义各家略有差异。合同高度集中在少数 AI 实验室：微软 2025 年底的 RPO 中约 45% 来自 OpenAI（之后未再披露占比），AWS 2026 年一季度另签 Anthropic 逾 1,000 亿美元的新协议；若这些客户融资或收入不及预期，积压订单会打折。</p>
         </TimeSeriesChart>
       </section>

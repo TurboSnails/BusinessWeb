@@ -167,7 +167,7 @@ const OUTSIDE: CompanyView[] = [
   {
     code: 'OpenAI', name: 'OpenAI（没上市）', layer: 'model',
     lead: '做 ChatGPT 的公司，没上市，买不到它的股票。一年收入约 500 亿美元，两个月没涨；第三季度还亏约 135 亿。它能不能付得起账单，会影响微软、甲骨文和 CoreWeave。',
-    down: '收入重新涨起来，而且亏损变少。',
+    down: '收入继续不涨，亏损还在变大。',
   },
 ]
 
@@ -191,8 +191,6 @@ export const ownerTarget = (code: string): number | undefined => ownerLine(code)
 
 /** added：不在 12-05 那次的清单里，后来补上的日期。只能加在末尾，前面的序号被题材页的链接引用 */
 export interface CalendarItem { when: string; what: string; changes: string; added?: string }
-/** 这一条在 AI 主题题材页时间表里的序号（#mt-event-N）：那边在旧清单后面多插了一条芯片法案 */
-export const themeEventIndex = (i: number): number => i + (CALENDAR[i].added ? 1 : 0)
 export const CALENDAR: CalendarItem[] = [
   { when: '约 12-09', what: '英伟达 10-Q 延展期截止（12b-25 规则：原截止日后 5 个日历日）', changes: '按期补交且无重述：英伟达重估、可转观察；逾期或重述：转回避' },
   { when: '12-10', what: '黄仁勋出席众议院情报委员会闭门听证', changes: '闭门，公开信息可能有限；只有带来可核实的新财务事实才改评级' },

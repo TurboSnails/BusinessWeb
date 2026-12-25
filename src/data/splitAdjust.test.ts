@@ -33,9 +33,11 @@ describe('公司库真实数据', () => {
   let list: Awaited<ReturnType<typeof buildCompanyListPayload>>['companies']
   beforeAll(async () => { list = (await buildCompanyListPayload('cn', read)).companies }, 60_000)
 
-  it('东芯股份 10 转 4.9：情景价除以 1.49，和除权后的股价可以直接比', async () => {
-    const c = (await buildResolvedCompanies('cn', read, ['688110'])).get('688110')!
-    expect(c.scenarios!.map(s => s.price.value)).toEqual([26.55, 60.68, 127.44])
+  it('东芯股份 12-26 已按转增后的股数重估：不再重复除以 1.49；公司页的伯特利仍按送股折算', async () => {
+    const pages = await buildResolvedCompanies('cn', read, ['688110', '603596'])
+    expect(pages.get('688110')!.scenarios!.map(s => s.price.value)).toEqual([11.55, 26.28, 72])
+    expect(pages.get('688110')!.metrics.some(([k]) => k === '拆股折算')).toBe(false)
+    expect(pages.get('603596')!.scenarios!.map(s => s.price.value)).toEqual([12.48, 24.15, 35])
   })
 
   it('名单和公司页用同一套情景：伯特利不再被送股前的旧情景误列成便宜', () => {

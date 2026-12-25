@@ -82,6 +82,7 @@ export function OwnerPlanDomestic({ readings, fetcher }: { readings: Pick<Return
         {list.excluded.map(text => <p key={text}>{text}</p>)}
         <Link to="/invest/cbond-double-low-guide">{list.count === null ? '先去可转债页看名单' : '去可转债页核对名单和张数'}</Link>。
         <p>{list.preview && '等月底出新名单再买。'}不能买的那份留在货币基金。</p>
+        <p>上面写「现在偏贵」，规则也照样买，所以只用一成钱。怕贵就先放货币基金，不算违规。</p>
         <p>先开券商权限。一般要有 10 万元、做股票满 2 年。</p>
         <p>没有权限，这笔钱留在货币基金。</p>
         {bondsShort && <p>每只不够买 1 手。总共约 {wan(CBOND_LOT * CBOND_COUNT * 10)}以上才凑得齐 {CBOND_COUNT} 只。</p>}

@@ -36,7 +36,7 @@ describe('三方案回测', () => {
     show()
     const card = await screen.findByTestId('etf-plans-card')
     expect(screen.getByRole('textbox', { name: '代码' }).compareDocumentPosition(card) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
-    expect(card.textContent).toContain('基金 512480 的 3 种买卖规则')
+    expect(card.textContent).toContain('半导体ETF国联安（512480）的 3 种买卖规则')
     expect(card.textContent).toContain(`测试从 ${bars[120].date} 到 ${bars.at(-1)!.date}`)
     expect(card.textContent).toMatch(/按规则累计[赚亏] [\d.]+%。一直拿着累计赚 [\d.]+%/)
     expect(card.textContent).toContain('规则最后一天没有持有')

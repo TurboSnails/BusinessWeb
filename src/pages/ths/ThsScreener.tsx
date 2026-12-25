@@ -123,7 +123,7 @@ function PresetDetail({ p, data }: { p: Preset; data: ThsScreenerData }): JSX.El
 
 function Summary({ data }: { data: ThsScreenerData }): JSX.Element {
   const last = data.breadth.at(-1)
-  const up = last?.up ?? null, down = last?.down ?? null
+  const up = last?.up ?? null, down = last?.down ?? null, flat = last?.flat ?? null
   const count = (id: string): number | null => data.presets.find(p => p.id === id)?.count ?? null
   const share = (v: number | null | undefined): string => (v == null ? '—' : `${num(v, 1)}%`)
   const hi = count('high20'), lo = count('low20'), streak = count('streak'), bull = count('bull')
@@ -139,7 +139,7 @@ function Summary({ data }: { data: ThsScreenerData }): JSX.Element {
     title="这页看当天上涨和下跌的股票各有多少。"
     action="你不用按名单买卖。"
     rows={rows}
-    note="均价是这段时间每天收盘价的平均数。" />
+    note={`${up === null || down === null || flat === null ? '' : `涨跌只数沪深京今天和前一天都有价格的 ${up + down + flat} 只。`}均价是这段时间每天收盘价的平均数。`} />
 }
 
 export default function ThsScreener(): JSX.Element {
@@ -215,7 +215,7 @@ export default function ThsScreener(): JSX.Element {
             <p>{METHOD.skipped}</p>
             <p>相关页面：涨停、炸板、百日新高等短线统计看开盘啦 <Link to="/market-mood/review">复盘</Link>（同一份快照仓）。</p>
           </div>
-          <p className="mm-method">公开来源：{data.sources.map(s => <React.Fragment key={s.url}><a href={s.url} target="_blank" rel="noreferrer">{s.label}</a>{' '}</React.Fragment>)}</p>
+          <p className="mm-method">公开来源：{data.sources.map(s => <React.Fragment key={s.label}><a href={s.url} target="_blank" rel="noreferrer">{s.label}</a>{' '}</React.Fragment>)}</p>
         </PlainFold>
       </>}
     </Page>

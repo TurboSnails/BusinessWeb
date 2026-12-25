@@ -189,6 +189,11 @@ describe('AI 降价与利润页', () => {
     expect(names().sort()).toEqual(['Cerebras', 'Marvell', '博通', '台积电', '微软', '谷歌母公司'].sort())
     fireEvent.click(screen.getByRole('button', { name: '内存' }))
     expect(names()).toEqual(['美光'])
+    expect(document.getElementById('ate-inv-owner')!.textContent).toContain('作者的模拟组合是按更早的看法配的，别照着买。')
+    // 日期表和 AI 主题题材页同一张：1 月 1 日的芯片法案排在 1 月 5 日前面，不写法案编号
+    const cal = document.getElementById('ate-inv-cal')!.textContent!
+    expect(cal).toContain('美国总统决定签不签芯片出口管制法案的期限')
+    expect(cal).not.toContain('S.6088的期限')
     expect(document.getElementById('ate-inv-owner')!.textContent).toContain('加起来 35%')
     for (const id of ['ate-lay-fab', 'ate-lay-memory']) expect(document.getElementById(id)).toBeTruthy()
   })

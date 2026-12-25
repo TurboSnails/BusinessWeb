@@ -26,7 +26,7 @@ describe('同花顺 · 数据中心页', () => {
   it('顶部卡片由数据得出；缺金额不当 0；加载失败时不出结论', async () => {
     stub(datacenterFixture()); renderPage()
     const card = await screen.findByTestId('ths-datacenter-summary')
-    expect(card.textContent).toContain('未来 30 天，部分限售股票将可以出售。按 11 月 17 日收盘价估算。能估价的批次合计约 1.00 亿元。')
+    expect(card.textContent).toContain('未来 30 天，部分限售股票将可以出售。按 11 月 17 日收盘价估算。能估价的批次合计约 1 亿元。')
     expect(card.textContent).toContain('不是买入信号')
     expect(card.textContent).toContain('卖的比买的多 1600 万元')
     expect(card.textContent).toContain('另有 2 批缺少股价')

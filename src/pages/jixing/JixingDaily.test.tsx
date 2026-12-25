@@ -50,6 +50,16 @@ describe('指数日报', () => {
     expect(screen.getByRole('link', { name: '指数9' })).toBeTruthy()
   })
 
+  it('缺涨跌幅时写明哪一天没取到价格，涨跌最多只比有数的', async () => {
+    const [a, b] = dailyReportFixture.rows
+    const rows = [a, { ...b, changePct: null }, { ...b, code: 'x', name: '缺当天', close: null, changePct: null }]
+    renderPage({ ...dailyIndexFixture, latest: { ...dailyReportFixture, rows } })
+    expect((await screen.findByTestId('jx-plain')).textContent).toContain('当天涨最多（只比有数的 1 个）')
+    const table = screen.getByRole('table').textContent
+    expect(table).toContain('前一天没取到价格')
+    expect(table).toContain('当天没取到价格')
+  })
+
   it('历史日报加载期间隐藏旧内容，返回最新日后直接显示摘要', async () => {
     renderPage()
     await screen.findByText(/摘要 · 2026-11-17/)

@@ -67,20 +67,21 @@ function Meta({ date, f, prefix = '数据' }: { date: string | null; f: Freshnes
 function LossCard({ loss, meta }: { loss: LossReading | null; meta: LossMeta | null }): JSX.Element {
   return (
     <div className="rb-card" data-testid="rb-loss">
-      <h3>当前仓位下，标普再跌 30%</h3>
+      <h3>标普再跌 30%，按月调整那份会亏多少</h3>
       {loss == null ? (
         <p className="rb-muted" role="status">正在读取当前档位…</p>
       ) : loss.kind === 'na' ? (
         <p className="rb-muted">{loss.reason}<Link to="/invest/strategy">去综合策略看</Link></p>
       ) : (
         <>
-          <p className="rb-big"><span>美股资金约亏</span><strong>{pct(loss.loss)}</strong></p>
+          <p className="rb-big"><span>这一份约亏</span><strong>{pct(loss.loss)}</strong></p>
           <p className="rb-formula" data-testid="rb-loss-formula">
             上限 {loss.cap}% × {loss.shareLabel} {formatSharePct(loss.share)} = 股票约占 {pct(loss.exposure)}；
             {pct(loss.exposure)} × {pct(DROP)} ≈ {pct(loss.loss)}
           </p>
           <p className="rb-note">
-            假设所持美股跟标普同涨同跌，现金部分不计亏损；按现在的仓位静态算，下跌途中月底换档不计入。上限在
+            只算按月调整的那一份。一直拿着的那份标普是放满的，会亏满 30%。
+            这里假设买的股票和标普一样跌，现金不亏，跌的路上也没有减仓。上限在
             <Link to="/invest/strategy">综合策略</Link>改。
           </p>
         </>
@@ -133,7 +134,7 @@ function EquityShareCard({ view }: { view: EquityShareView | null }): JSX.Elemen
           <p className="rb-formula">{equityShareLine(view)}</p>
         </>
       )}
-      <p className="rb-note">只报告，不设红线。综合策略只管美股那部分钱；A 股、港股没有仓位规则，整体回撤看这里。回撤按 L-113（2005 年以来，含 2008，股票按美股 43 / A 股 36 / 港股 21，其余放国债）每 5% 一档插值估算，历史只有一次这样的事件，不是保证。</p>
+      <p className="rb-note">只报告，不设红线。综合策略只管按月调整的那份美股；A 股、港股没有仓位规则，合起来会跌多少看这里。跌幅按 2005 年以来的历史估算（股票按美股 43 / A 股 36 / 港股 21，其余放国债）。2008 年那样的事只有一次，不是保证。</p>
     </div>
   )
 }

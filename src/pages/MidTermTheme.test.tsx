@@ -62,7 +62,13 @@ describe('中线题材', () => {
       expect(await within(card).findByRole('heading', { name: `这次跟踪了 ${midTermTheme('ai').companies.length} 项。还没法确认哪一项够便宜。` })).toBeTruthy()
       expect(screen.getByText('展开看每一项还要等什么。')).toBeTruthy()
       expect(screen.getAllByText(/约 424 美元才算便宜/)).toHaveLength(1)
-      expect(screen.getAllByText(/本题材旧算法/)).toHaveLength(3)
+      expect(screen.getAllByText('以前的算法（不算数了）')).toHaveLength(3)
+      const msft = within(screen.getByRole('region', { name: 'AI 主题相关公司' })).getByText('微软').closest('li')!
+      expect(msft.getAttribute('data-group')).toBe('conditional')
+      const outside = msft.cloneNode(true) as HTMLElement
+      outside.querySelector('details')!.remove()
+      expect(outside.textContent).toContain('现价 460.21 美元')
+      expect(outside.textContent).not.toMatch(/价格线|∶1|旧模型|→ 持有/)
     } finally {
       vi.unstubAllGlobals()
     }

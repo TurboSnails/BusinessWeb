@@ -238,14 +238,14 @@ export default function GridCalculator(): JSX.Element {
 
   return <Page className="grid-page">
     <PageTitle>网格交易</PageTitle>
-    <LeadText data-testid="grid-plain">这里只用过去的价格试算买卖。想试算，先填 <span className="nowrap-unit">{codeLength} 位</span>证券代码。平时不用操作。</LeadText>
+    <LeadText data-testid="grid-plain">网格就是跌一格买一点，涨一格卖一点。这里只用过去的价格试算。想试算，先填 <span className="nowrap-unit">{codeLength} 位</span>证券代码。平时不用操作。</LeadText>
     <details className="grid-fee">
       <summary>试算时扣了哪些手续费和税</summary>
       <FeeNote code={form.code} />
     </details>
     <div className="page-toolbar">
       <span className="page-toolbar__note">用前复权日线推演网格策略，回测记录默认保存在当前浏览器，不会自动上传。</span>
-      <SmartLink className="tool-btn" to={TRAIN_REVIEW_PATH}>Train 策略</SmartLink>
+      <SmartLink className="tool-btn" to={TRAIN_REVIEW_PATH}>Train 策略：回测好的名单</SmartLink>
       <Link className="tool-btn" to="/grid-trading/records">查看已保存记录 <ArrowRight size={15} /></Link>
     </div>
 

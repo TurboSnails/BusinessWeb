@@ -140,7 +140,7 @@ describe('涨停页的大白话结论', () => {
     expect(card.textContent).toContain('9 月 30 日1 只股票涨到当天上限。')
     expect(card.textContent).toContain('这里只回看当天行情。今天不用跟着买。')
     expect(card.textContent).toContain('医药（1 只）')
-    expect(screen.getByText('连着涨停 2 天：贝瑞基因。')).toBeTruthy()
+    expect(screen.getByText('4 天里涨停 2 次：贝瑞基因。')).toBeTruthy()
     expect(document.querySelectorAll('details.pf-fold[open]')).toHaveLength(0)
   })
 

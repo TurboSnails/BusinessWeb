@@ -43,6 +43,22 @@ export function changePct(close, prevClose) {
   return (close / prevClose - 1) * 100
 }
 
+/** 主来源缺了 dates 里任何一天收盘的指数代码：这些要换日 K 来源再取一次。 */
+export function missingCloses(codes, closesByCode, dates) {
+  return codes.filter(c => dates.some(d => !(closesByCode?.[c]?.[d] > 0)))
+}
+
+/** 只补主来源没有的日期，主来源已有的值不改。 */
+export function mergeCloses(primary, extra) {
+  return { ...extra, ...primary }
+}
+
+/** 前一天的快照当时没取到收盘（官网晚更新）时，用本次取到的前一天收盘补上；仍取不到就保持 null。 */
+export function fillCloses(snap, closes) {
+  if (!snap) return snap
+  return { ...snap, rows: (snap.rows ?? []).map(r => (r.close > 0 ? r : { ...r, close: closes?.[r.code] ?? null })) }
+}
+
 /**
  * 对比今日与前一交易日快照。
  * prev === null → 所有变化列为 null，并设 missingPrev=true。

@@ -8,11 +8,8 @@ const change: MonthEnd = { status: 'change', direction: 'down', from: 'lean-offe
 describe('plainPosture', () => {
   it('说清现在放多少、月底会不会变；没有正式档位时不给比例', () => {
     const withLine = { ...change, line: { close: 7500, threshold: 8000, remaining: 5 } }
-    expect(plainPosture(60, false, withLine, 70)).toEqual({
-      title: '按月调整的那份钱，目前股票目标仍是 60%',
-      action: '如果月底标普均价低于门槛，目标可能降到 49%。等月底确认后再动。',
-    })
-    expect(plainPosture(85, false, change, 100)).toEqual({ title: '股票放 85%，现在不用动', action: '按月调整的那 40%，股票月底很可能从 85% 降到 70%，等月底定了再调，不用提前动。' })
+    expect(plainPosture(85, false, withLine, 100)).toEqual({ title: '股票放 85%，现在不用动', action: '按月调整的那 40%，股票月底很可能从 85% 降到 70%。等月底定了再调，不用提前动。' })
+    expect(plainPosture(85, false, change, 100)).toEqual({ title: '股票放 85%，现在不用动', action: '按月调整的那 40%，股票月底很可能从 85% 降到 70%。等月底定了再调，不用提前动。' })
     expect(plainPosture(85, false, { status: 'steady', asOf: '2026-12-10', remaining: 9, offset: null }, 100).action).toBe('照现在看，月底不用变。')
     expect(plainPosture(85, false, { status: 'unknown', reason: '宏观读数已过期' }, 100).action).toBe('月底再看一次。')
     expect(plainPosture(70, true, null, 100)).toEqual({ title: '股票调到 70%', action: '这个月里调好。月底再看一次。' })
@@ -30,7 +27,7 @@ describe('plainRows', () => {
     file.current.tactical.mtd = undefined
     file.current.tactical.below = true
     expect(plainRows(file).map(r => [r.label, r.word, r.tone])).toEqual([
-      ['经济和就业', '还不错', 'good'], ['公司借钱', '一般', 'mid'], ['市场上的钱', '偏紧', 'bad'], ['物价', '暂时没有数据', 'missing'], ['标普走势', '偏弱', 'bad'],
+      ['经济和就业', '还不错', 'good'], ['公司借钱', '一般', 'mid'], ['市场上的钱', '偏紧', 'bad'], ['物价', '暂时没有数据', 'missing'], ['标普走势', '偏弱：低于近 10 个月均价', 'bad'],
     ])
     file.current.tactical.below = null
     expect(plainRows(file).at(-1)?.word).toBe('暂时没有数据')

@@ -87,7 +87,7 @@ function TopPanel({ l, hs, hsPrev }: { l: MoodLatest; hs: number; hsPrev: number
 function Composite({ l }: { l: MoodLatest }): JSX.Element {
   const v = l.composite ?? 0
   return (
-    <MoodFold id="mm-composite" title="综合强度" plain={heatOf(l) ? `热度分 ${num(l.composite)}（满分 100），${heatOf(l)}。` : '热度分当天算不出来。'}>
+    <MoodFold id="mm-composite" title="综合强度" plain={heatOf(l) ? `热度分 ${num(l.composite)}（满分 100），${heatOf(l)}。这是本页自己的算法，和同花顺情绪页不是一个分。` : '热度分当天算不出来。'}>
       <div className="mm-thermo">
         <svg className="mm-thermo__bar" viewBox="0 0 100 8" preserveAspectRatio="none" role="img" aria-label={`综合强度 ${num(l.composite)}，${l.zone}`}>
           <rect className="mm-thermo__track" x="0" y="0" width="100" height="8" rx="4" />
@@ -442,7 +442,7 @@ function MoodBody({ m }: { m: MarketMood }): JSX.Element {
       <PageDataFreshness checkedAt={m.generatedAt} dataDates={[l.date]} note="收盘后更新" />
       <PlainCard testId="kpl-plain" title={heat ? `短线情绪${heat}` : '短线情绪这次算不出来'} action={SHORT_TERM_ACTION}
         rows={moodRows({ up: l.up, down: l.down, zt: l.zt, dt: l.dt, amount: l.amount.total, scope: '沪深京股票', change: amountChange(hs, hsPrev) })}
-        note={`${l.date} 收盘后的数字。${heat ? `热度分 ${num(l.composite)}，满分 100，越高越热。` : ''}`} />
+        note={`${l.date} 收盘后的数字。${heat ? `热度分 ${num(l.composite)}，满分 100，越高越热。这是本页自己的算法，和同花顺情绪页不是一个分。` : ''}`} />
       <div className="mm-folds">
       <TopPanel l={l} hs={hs} hsPrev={hsPrev} />
       <Composite l={l} />

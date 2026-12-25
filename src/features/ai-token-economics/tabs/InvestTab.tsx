@@ -4,11 +4,12 @@ import { impliedPriceChange, type Snapshot } from '../data'
 import { TabLink } from '../nav'
 import { pctSigned } from '../parts'
 import {
-  CALENDAR, COMPANIES, INVEST_AS_OF, LAYERS, OWNER_CODES, detailHref, ownerTarget, themeEventIndex,
+  COMPANIES, INVEST_AS_OF, LAYERS, OWNER_CODES, detailHref, ownerTarget,
   type CompanyView, type LayerId, type LayerView, type Stance,
 } from '../investView'
 import { OWNER_LINES } from '../../investment-plan/ownerPortfolio'
 import { outcomeOf } from '../../mid-term/outcomes'
+import { midTermTheme } from '../../../data/midTermThemes'
 import { eventWindow, plainWhen } from '../../mid-term/when'
 import { useReviewedGates, type ReviewedGate } from '../../research/reviewedGates'
 import PlainCard, { type PlainRow } from '../../../components/PlainCard'
@@ -53,7 +54,7 @@ function CompanyRow({ row }: { row: Row }): JSX.Element {
       )}
       <p className="ate-co__lead">{withoutPrice(c.lead)}</p>
       <p className="ate-co__down"><b>要盯的坏消息：</b>{c.down}</p>
-      {target !== undefined && <small className="ate-co__held">模拟组合里有，目标 {target}%</small>}
+      {target !== undefined && <small className="ate-co__held">模拟组合里有，目标 {target}%。作者的模拟组合是按更早的看法配的，别照着买。</small>}
     </li>
   )
 }
@@ -105,11 +106,16 @@ export default function InvestTab({ snapshot }: { snapshot: Snapshot }): JSX.Ele
   const cheap = priced.filter(r => r.state === 'cheap')
   const nearest = priced.find(r => r.state !== 'cheap' && r.state !== 'avoid')
   const today = localDay()
-  const events = CALENDAR.map((c, i) => ({ c, i, span: eventWindow(c.when, INVEST_AS_OF.date), result: outcomeOf('ai', c.what) }))
-  const next = events.filter(e => e.span && e.span.to >= today && !e.result).sort((a, b) => a.span!.from.localeCompare(b.span!.from))
-  const doneCount = events.filter(e => e.result).length
+  // 和 AI 主题题材页同一张时间表，序号也一致
+  const events = midTermTheme('ai').catalysts.map((c, i) => {
+    const result = outcomeOf('ai', c.what)
+    const what = c.what.replace(/^特朗普决定签不签(.+?)（[^）]+）的期限$/, '美国总统决定签不签$1的期限')
+    return { c: { ...c, what }, i, span: eventWindow(c.when, INVEST_AS_OF.date), result, done: !!result && !result.early }
+  })
+  const next = events.filter(e => e.span && e.span.to >= today && !e.done).sort((a, b) => a.span!.from.localeCompare(b.span!.from))
+  const doneCount = events.filter(e => e.done).length
   // 有结果的放后面；没结果的按日期从近到远，日子没定的排在它们后面
-  const ordered = [...next, ...events.filter(e => !e.result && !next.includes(e)), ...events.filter(e => e.result)]
+  const ordered = [...next, ...events.filter(e => !e.done && !next.includes(e)), ...events.filter(e => e.done)]
   const stale = snapshot.weekEnding > INVEST_AS_OF.rampWeek
   const implied = impliedPriceChange(snapshot.tokenSpend, snapshot.tokenUsage)
   const held = COMPANIES.filter(c => OWNER_CODES.has(c.code))
@@ -153,9 +159,9 @@ export default function InvestTab({ snapshot }: { snapshot: Snapshot }): JSX.Ele
       <PlainFold id="ate-inv-cal" title="接下来看哪几天" plain={`${next[0] ? `最近一件：${plainWhen(next[0].c.when, INVEST_AS_OF.date)}。` : ''}${doneCount} 件已经有结果。`}>
         <ul className="ate-cal">{ordered.map(({ c, i, result }) => (
           <li key={c.what}>
-            <strong>{plainWhen(c.when, INVEST_AS_OF.date)}{result && <span className="ate-tag">有结果了</span>}</strong>
+            <strong>{plainWhen(c.when, INVEST_AS_OF.date)}{result && <span className="ate-tag">{result.early ? '有新进展' : '有结果了'}</span>}</strong>
             <p>{c.what}</p>
-            <p className="ate-cal__so">{result ? <>{result.so} <Link to={`/invest/mid-term/ai#mt-event-${themeEventIndex(i)}`}>看详情</Link></> : c.changes}</p>
+            <p className="ate-cal__so">{result ? <>{result.so} <Link to={`/invest/mid-term/ai#mt-event-${i}`}>看详情</Link></> : c.watch}</p>
           </li>
         ))}</ul>
       </PlainFold>
@@ -166,6 +172,7 @@ export default function InvestTab({ snapshot }: { snapshot: Snapshot }): JSX.Ele
             <tbody>{held.map(c => <tr key={c.code}><th scope="row">{detailHref(c) ? <Link to={detailHref(c)!}>{c.name}</Link> : c.name}</th><td>{LAYERS.find(l => l.id === c.layer)!.name}</td><td className="num">{ownerTarget(c.code)}%</td></tr>)}</tbody>
           </table>
         </TableWrap>
+        <p>作者的模拟组合是按更早的看法配的，别照着买。</p>
         <p>其中 {chipLines.map(l => l.name).join('、')} 都是做芯片的，加起来 {Number(chipSum.toFixed(2))}%，常常一起跌。要是一起跌 40%，整个组合会少约 {(chipSum * 0.4).toFixed(1)}%。所以先不再加，也不用因此卖。<Link to="/invest/my-plan">看模拟组合</Link></p>
       </PlainFold>
 

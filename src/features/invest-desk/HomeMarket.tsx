@@ -137,7 +137,7 @@ export function HomeMarket({ children, enabled = true }: { children?: ReactNode;
             <Link to="/invest/macro-posture?market=us">宏观攻守 · 美国</Link>
             {summary && <time className="rf-sub">{summary.date}</time>}</div>
           {summary ? <p><Dot tone={tierTone} /><strong>{tierLabel(summary.final)}</strong>
-            <span className="rf-sub">{summary.official ? '月末正式' : '月中预估'}
+            <span className="rf-sub">{summary.official ? '月末正式' : '月中预估，月底可能变'}
               {summary.stale && ' · 待更新'}{summary.partial && ' · 部分缺失'}</span></p>
           : posture.data === null ? <p role="status"><span className="rf-sub">日线暂不可用。</span>
               <button type="button" aria-label="重试宏观攻守" onClick={posture.retry}>重试</button></p>

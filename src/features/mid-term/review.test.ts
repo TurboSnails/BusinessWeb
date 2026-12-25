@@ -24,7 +24,7 @@ it('交易币种、盈亏比区间和分母边界', () => {
   for(const price of [9,10,40,42]) expect(reprice(price,'USD',['USD',10,40])?.ratio).toBeNull()
   const ai = midTermTheme('ai')
   const intel = review(ai.id,ai.companies.find(c=>c.code==='INTC')!)
-  expect(reviewLabel(intel)).toContain('比例失真')
+  expect(reviewLabel(intel)).toContain('便宜价算不准')
   expect(intel.reached).toBe(false)
   expect(intel.rating).toBe('回避')
 })

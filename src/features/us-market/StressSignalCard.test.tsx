@@ -55,7 +55,7 @@ describe('stressPhase', () => {
 describe('StressSignalCard', () => {
   it('显示占比、项数、状态、上升分项、上次触线、OFR 独立观测日与研究结论', () => {
     view({ data: sample() })
-    const region = screen.getByRole('region', { name: '美银临界压力信号（复刻）' })
+    const region = screen.getByRole('region', { name: '全球市场有没有突然一起变差' })
     expect(within(region).getByText(/21 项里 8 项在上升/)).toBeTruthy()
     expect(within(region).getByText(/复刻观测日/)).toBeTruthy()
     expect(within(region).getAllByText('40% 算触线', { exact: false }).length).toBeGreaterThan(0)
@@ -108,7 +108,7 @@ describe('StressSignalCard', () => {
 
   it('主读数空缺或有效分项少于8：不显示0%、不标未触发', () => {
     view({ data: sample({ share: null, hits: 0, n: 5, triggered: false, on: false, hitNames: [] }) })
-    const region = screen.getByRole('region', { name: '美银临界压力信号（复刻）' })
+    const region = screen.getByRole('region', { name: '全球市场有没有突然一起变差' })
     expect(within(region).getByText(STRESS_PHASE_LABEL.insufficient)).toBeTruthy()
     expect(within(region).getAllByText(new RegExp(`不足 ${STRESS_MIN_COMPONENTS}`)).length).toBeGreaterThan(0)
     expect(within(region).getAllByText(/不能按 0% 或未触发解读/).length).toBeGreaterThan(0)
@@ -165,7 +165,7 @@ describe('StressSignalCard', () => {
       episodes: [['2025-04-04', '2025-04-30']],
     }
     view({ data })
-    const region = screen.getByRole('region', { name: '美银临界压力信号（复刻）' })
+    const region = screen.getByRole('region', { name: '全球市场有没有突然一起变差' })
     const line = region.querySelector('.us-stress__v2')!
     expect(line.textContent).toMatch(/扩充版（28 项）33\.3%· 未触发/)
     expect(line.textContent).toMatch(/延续期/)
@@ -212,7 +212,7 @@ describe('StressSignalCard', () => {
       { id: 'F1', name: 'TED 利差', status: 'missing', hit: false, lastObs: '2022-01-21', v: null, v10: null, z: null, dz: null },
     ]
     view({ data })
-    const region = screen.getByRole('region', { name: '美银临界压力信号（复刻）' })
+    const region = screen.getByRole('region', { name: '全球市场有没有突然一起变差' })
     const details = within(region).getByText(/4 个分项怎么变：1 项明显上升 · 2 项没到门槛 · 1 项暂缺/).closest('details')!
     expect(details.open).toBe(false)
     expect(details.textContent).toContain('观测日是 8 ÷ 21 = 38.1%')

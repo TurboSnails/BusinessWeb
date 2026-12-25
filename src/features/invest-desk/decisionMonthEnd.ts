@@ -61,7 +61,7 @@ export function monthEndOutlook(file: CompositeFile | null | undefined, official
   if (!hasFirstClose && latestReadySession('us', now).slice(0, 7) < month) return { status: 'pending' }
   if (!mtd || tactical.below === null) return { status: 'unknown', reason: '本月均线读数缺失' }
   const age = dayDiff(mtd.lastClose.date, today)
-  if (mtd.month !== today.slice(0, 7) || !(age >= 0 && age <= MAX_CLOSE_AGE)) return { status: 'unknown', reason: `本月均线读数停在 ${mtd.lastClose.date}` }
+  if (mtd.month !== today.slice(0, 7) || !(age >= 0 && age <= MAX_CLOSE_AGE)) return { status: 'unknown', reason: `标普的收盘价停在 ${mtd.lastClose.date}` }
   const asOf = mtd.lastClose.date
   const { remaining } = mtd
   if (!(remaining > 0)) return { status: 'closed', asOf }

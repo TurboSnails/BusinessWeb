@@ -29,7 +29,7 @@ export const CHECKS = [
   { date: '2026-03-06', ref: '≈3.8–3.9', refMin: 3.8, refMax: 3.9 },
   { date: '2026-04-15', ref: '≈3.8–3.9', refMin: 3.8, refMax: 3.9 },
   { date: '2026-05-07', ref: '≈3.6', refMin: 3.6, refMax: 3.6 },
-  { date: '2026-11-18', ref: '≈5.0（用户在小程序看到）', refMin: 5, refMax: 5 },
+  { date: '2026-11-18', ref: '≈5.0', refMin: 5, refMax: 5 },
 ]
 
 const round = (x, d = 2) => (x === null || !Number.isFinite(x) ? null : Math.round(x * 10 ** d) / 10 ** d)

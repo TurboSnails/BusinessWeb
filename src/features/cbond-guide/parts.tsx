@@ -17,7 +17,27 @@ export function timeLabel(instant: Date) {
   return `${dateLabel(beijingDate(instant))} ${beijing.slice(11, 16)}`
 }
 
-export function noticeSummary(alert: BondAlert, now: Date) {
+const weekStart = (date: string) => {
+  const day = new Date(`${date}T00:00:00Z`)
+  return day.getTime() - ((day.getUTCDay() + 6) % 7) * 86_400_000
+}
+function dayLabel(date: string, today: string) {
+  if (date === today) return `今天（${monthDay(date)}）`
+  const next = weekStart(date) - weekStart(today) === 7 * 86_400_000
+  return `${monthDay(date)}（${next ? '下' : ''}周${weekdays[new Date(`${date}T00:00:00Z`).getUTCDay()]}）`
+}
+
+/** 强赎的券还来得及转股时，说清不转会怎样；过了最后转股日不再出现 */
+function redeemWarning({ kind, lastTradeDate: trade, lastConvertDate: convert, redeemPrice }: BondAlert, now: Date, last?: { price: number | null; priceDate: string | null }) {
+  if (kind !== 'redeem' || !convert || beijingDate(now) > convert || now.getTime() >= beijingTime(convert, GUIDE_CLOSE)) return null
+  const stopped = trade && now.getTime() >= beijingTime(trade, GUIDE_CLOSE)
+  const loss = redeemPrice == null ? '不转会亏钱，先问券商。' : <>不转只能拿回每张 {number.format(redeemPrice)} 元。
+    {stopped && last?.price && last.priceDate && last.priceDate >= trade && `停止交易前是每张 ${last.price} 元（${monthDay(trade)}）。`}
+    怎么转股，问券商。没买过就不用管。</>
+  return <>{dayLabel(convert, beijingDate(now))}收盘前要转成股票。{loss}</>
+}
+
+export function noticeSummary(alert: BondAlert, now: Date, last?: { price: number | null; priceDate: string | null }) {
   const { lastTradeDate: trade, lastConvertDate: convert } = alert
   const holder = `若你持有${alert.name}，`
   if (alert.dateSource === 'rule' || !trade || !covered(trade)) {
@@ -27,9 +47,10 @@ export function noticeSummary(alert: BondAlert, now: Date) {
   const title = holder + (tradePassed ? '卖出期限已过。' : `最后卖出日是 ${monthDay(trade)}。`)
   if (!convert || !covered(convert)) return { title, detail: '请向券商核对后续安排。' }
   const convertPassed = now.getTime() >= beijingTime(convert, GUIDE_CLOSE)
+  const warning = redeemWarning(alert, now, last)
   return {
     title: tradePassed && convertPassed ? holder + '卖出和转股期限都已过。' : title,
-    detail: <>最后转股日是 <span className="nowrap-unit">{monthDay(convert)}</span>。{convertPassed ? '请向券商核对后续安排。' : '请向券商核对能否转股。'}</>,
+    detail: warning ?? <>最后转股日是 <span className="nowrap-unit">{monthDay(convert)}</span>。{convertPassed ? '请向券商核对后续安排。' : '请向券商核对能否转股。'}</>,
   }
 }
 
@@ -89,6 +110,8 @@ export function RiskAlert({ code, alert, now }: { code: string; alert: BondAlert
 }
 
 export type ChecklistRow = Bond & {
+  /** 已停止交易的券：最后交易日 */
+  stoppedOn?: string
   label: string
   tone?: 'danger' | 'warning' | 'action'
   shares?: number
@@ -138,8 +161,8 @@ function ChecklistItems({ rows }: { rows: ChecklistRow[] }) {
           <li key={row.code}>
             <div className="cg-identity"><strong>{row.name}</strong><CopyCode code={row.code} /></div>
             <dl className="cg-quote">
-              <dt>{row.priceDate && row.price ? `${dateLabel(row.priceDate)}收盘参考` : '收盘参考'}</dt>
-              <dd>{row.price && row.priceDate ? `${row.price.toFixed(3)} 元/张` : '待确认'}</dd>
+              <dt>{row.stoppedOn ? `${monthDay(row.stoppedOn)}停止交易` : row.priceDate && row.price ? `${dateLabel(row.priceDate)}收盘参考` : '收盘参考'}</dt>
+              <dd>{row.price && row.priceDate && (!row.stoppedOn || row.priceDate >= row.stoppedOn) ? `${row.stoppedOn ? '最后价格 ' : ''}${row.price.toFixed(3)} 元/张` : '待确认'}</dd>
             </dl>
             <div className="cg-order">
               <span className="cg-tag" data-tone={row.tone}>{row.label}</span>

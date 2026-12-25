@@ -243,7 +243,7 @@ export function useRuleReadings(fetcher?: typeof fetch) {
     signals.push(withQuality({
       ...RULES.cbond, date:premium.date, value:fmt1(premium.medPremium) + '%', label:'比换成的股票贵',
       state:high ? '现在偏贵' : '价格还行', tone:high ? 'watch' : 'info',
-      note:'比 2018 年以来 ' + fmt1(premium.pctPremium) + '% 的日子都贵 · 每月看一次名单',
+      note:'比 2018 年以来 ' + fmt1(premium.pctPremium) + '% 的日子都贵。' + (high ? '贵不影响规则：每月照名单买，只用一成钱' : '每月看一次名单'),
     }, quality(market)))
   } else signals.push(unavailable(RULES.cbond, market === undefined))
   const gap = refill ? refillGap(refill) : null
@@ -387,7 +387,7 @@ export function RuleDetails({ title, readings }: { title: string; readings: Read
         <div className="rules-conditions">{conditions?.map(([label, met]) =>
           <span key={label} data-met={met === 1}>{label} <b>{met ? '满足' : '未满足'}</b></span>)}</div>
       </>}
-      <p>模拟组合没买管理期货，中概股预留 {CHINA_RESERVE.target}%，可用现金占本金 {freePct.toFixed(2)}%。</p>
+      <p>模拟组合没买管理期货，中概股预留 {CHINA_RESERVE.target}%，可用现金占建仓时本金的 {freePct.toFixed(2)}%。</p>
       <p>这条规则<Link to="/invest/strategy-lab?tab=forward">还在验证</Link>。补仓信号出现后管六个月，中间哪个月底价格又跌回十个月平均价以下，下个月就不补。计划里它只管一半美股，另一半一直拿着标普。</p>
       <details><summary>回测与局限</summary><p>1987 年以来按日净值，组合年化 12.3%、最大回撤 −32.8%（2020 年），持有标普 11.4%、−55.3%，单用规则①年化 10.2%。以前写的 −20.6% 只看月末，写浅了。2010 年以后每年比持有标普少约 2.2 个百分点。均线续持条件在看到 2002 年假底后补入，去掉后年化 11.7%，只比标普多 0.3。管理期货部分计划 2029 年 11 月评估，谷底回补要等三次大跌。</p></details>
     </>,

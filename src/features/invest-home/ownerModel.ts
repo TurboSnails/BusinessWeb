@@ -19,7 +19,7 @@ import { broadAction, broadExecution, broadWhen, type BroadFile, type BroadItem 
 import type { MonthlyShares } from '../investment-plan/components/refillReading'
 import { DOMESTIC_TABLE, PURCHASES, type Purchase } from '../investment-plan/domesticProgress'
 import { ASSET_CAP_PCT } from '../plan/decisionLines'
-import { CBOND_COUNT, CBOND_LOT, PREMIUM_LINE, OLD_PREMIUM, cautiousShare, domesticAmounts, limitText, premiumDate, premiumState, sharesReadyDay, wan, type PremiumReading } from '../investment-plan/ownerPlanDomestic'
+import { CBOND_COUNT, CBOND_LOT, PREMIUM_LINE, cautiousShare, domesticAmounts, limitText, premiumDate, premiumState, sharesReadyDay, wan, type PremiumReading } from '../investment-plan/ownerPlanDomestic'
 import type { DailyRules, Task } from './dailyHero'
 
 /** 偏离目标多少个百分点算要复核，与持仓表的提示线一致 */
@@ -171,7 +171,7 @@ export function premiumTask(list: readonly PremiumReading[], now: Date, { carefu
   careful?: ReturnType<typeof cautiousShare>; capital?: number | null
 } = {}): Task | null {
   const { pick, old, reference } = premiumState(list, now)
-  if (old && reference) return { title: OLD_PREMIUM, note: '标普基金。' + premiumDate(reference), to: DOMESTIC_TABLE, tone: 'unknown' }
+  if (old && reference) return { title: '标普基金的价格旧了，等更新', note: '先别照旧价买。' + premiumDate(reference), to: DOMESTIC_TABLE, tone: 'unknown' }
   if (!pick || pick.premium > PREMIUM_LINE) return null
   const less = careful && `按月那份先按较低的 ${Math.round(careful.share * 100)}% 买${capital ? `，约 ${wan(domesticAmounts(careful.share, capital).refillStock)}` : ''}：月底可能降，${careful.ready}看结果再补。`
   return {
@@ -181,7 +181,7 @@ export function premiumTask(list: readonly PremiumReading[], now: Date, { carefu
 }
 
 export function tierAction(bought: readonly Purchase[], capital: number | null, shares: MonthlyShares | null, officialDay: string) {
-  if (!bought.includes('refill')) return '按月那份标普还没买，没有东西要卖。'
+  if (!bought.includes('refill')) return '每月调一次的那份标普还没买，没有东西要卖。'
   if (!shares) return `先别动，要调多少 ${monthDay(sharesReadyDay(officialDay))}前后出来。`
   if (shares.previous === shares.current) return '按月那份标普不用调。'
   const down = shares.current < shares.previous
@@ -297,11 +297,11 @@ export function ownerTasks({ book, calendar, reports, monthEnd, cap = 100, track
   }
   // 正式档位本身缺失时只列下面那一条
   if (monthEnd?.status === 'unknown' && !noPlan) tasks.push({
-    title: '月底换档读数待补充', note: `${monthEnd.reason}，暂不判断月底是否换档。`, to: '/invest/strategy', tone: 'unknown', kind: 'month-gap',
+    title: '月底股票要不要少放，数据还没到', note: `${monthEnd.reason}。等数据到了再看。`, to: '/invest/strategy', tone: 'unknown', kind: 'month-gap',
   })
-  if (noPlan) tasks.push({ title: '美股正式档位待核对', note: '档位缺失或过期，暂不给目标比例。', to: '/invest/strategy', tone: 'unknown', kind: 'no-plan' })
-  if (book.status === 'missing') tasks.push({ title: '模拟组合行情缺失', note: '暂不判断盈亏和仓位偏离。', to: seats, tone: 'unknown' })
-  if (book.status === 'stale') tasks.push({ title: '模拟组合行情已过期', note: book.label + '，仅供回看。', to: seats, tone: 'unknown' })
+  if (noPlan) tasks.push({ title: '股票比例先不变，等结果', note: '拿到最新结果以前，不用操作。', to: '/invest/strategy', tone: 'unknown', kind: 'no-plan' })
+  if (book.status === 'missing') tasks.push({ title: '模拟组合的价格还没拿到', note: '先不算赚亏。', to: seats, tone: 'unknown' })
+  if (book.status === 'stale') tasks.push({ title: '模拟组合的价格旧了，等更新', note: book.label + '。', to: seats, tone: 'unknown' })
   if (book.status === 'ready') {
     // 第一档目标就是上限，价格稍涨便会超过：偏离没到提示线的只作关注，不算待复核
     const list = (rows: Seat[]) => rows.map(s => `${s.label} ${s.actual.toFixed(2)}%（${s.codes.join('、')}）`).join('、')
@@ -328,8 +328,8 @@ export function ownerTasks({ book, calendar, reports, monthEnd, cap = 100, track
   if (reports.length) tasks.push({
     title: `财报后核对 · ${reports.length} 家`, note: `${reports.map(r => `${r.name} ${r.date}`).join('、')} 已披露，对照「什么情况说明我错了」。`, to: basis, tone: due.length ? 'watch' : 'info',
   })
-  if (trackFailed) tasks.push({ title: '已披露财报读取失败', note: '暂时无法列出要核对的持仓财报。', to: basis, tone: 'unknown' })
-  if (calendar.status === 'missing') tasks.push({ title: '持仓财报日历缺失', note: '暂时无法列出未来 14 天财报。', to: basis, tone: 'unknown' })
+  if (trackFailed) tasks.push({ title: '已出的财报没读到', note: '过一会儿再刷新看看。', to: basis, tone: 'unknown' })
+  if (calendar.status === 'missing') tasks.push({ title: '接下来哪天出财报，还没读到', note: '过一会儿再刷新看看。', to: basis, tone: 'unknown' })
   if (calendar.status === 'ready' && calendar.soon.length) tasks.push({
     title: `未来 14 天财报 · ${calendar.soon.length} 只持仓`, note: calendar.soon.map(r => `${r.name} ${r.date}`).join('、'), to: basis, tone: 'info', kind: 'calendar',
   })

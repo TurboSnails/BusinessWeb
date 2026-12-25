@@ -40,14 +40,16 @@ function dailyPlain(report: JixingDailyReport): Plain {
   }).join('、')
   const priced = report.rows.filter(r => r.changePct !== null).sort((a, b) => b.changePct! - a.changePct!)
   const top = priced[0], bottom = priced[priced.length - 1]
+  // 有指数没取到价格时，涨跌最多只在有数的里面比，要说出来
+  const among = priced.length < report.rows.length ? `（只比有数的 ${priced.length} 个）` : ''
   const move = (r: typeof top): string => `${r.name} ${signed(r.changePct, 2)}%`
   const rows: PlainRow[] = []
   if (cheaper.length) rows.push({ id: 'cheaper', label: '变便宜的', word: withStatus(cheaper), tone: 'good' })
   if (dearer.length) rows.push({ id: 'dearer', label: '变贵的', word: withStatus(dearer), tone: 'bad' })
   // 涨跌按 A 股习惯：红涨绿跌（卡片里 bad 是红、good 是绿）
   rows.push(
-    { id: 'up', label: '当天涨最多', word: !top ? '没有数据' : top.changePct! > 0 ? move(top) : '没有上涨的', tone: top && top.changePct! > 0 ? 'bad' : 'mid' },
-    { id: 'down', label: '当天跌最多', word: !bottom ? '没有数据' : bottom.changePct! < 0 ? move(bottom) : '没有下跌的', tone: bottom && bottom.changePct! < 0 ? 'good' : 'mid' },
+    { id: 'up', label: `当天涨最多${among}`, word: !top ? '没有数据' : top.changePct! > 0 ? move(top) : '没有上涨的', tone: top && top.changePct! > 0 ? 'bad' : 'mid' },
+    { id: 'down', label: `当天跌最多${among}`, word: !bottom ? '没有数据' : bottom.changePct! < 0 ? move(bottom) : '没有下跌的', tone: bottom && bottom.changePct! < 0 ? 'good' : 'mid' },
     { id: 'counts', label: '便宜 / 一般 / 贵', word: `${report.counts.low} / ${report.counts.normal} / ${report.counts.high} 个`, tone: 'mid' },
   )
   return { title, rows, tone: cheaper.length && !dearer.length ? 'good' : dearer.length && !cheaper.length ? 'bad' : 'mid' }
@@ -183,7 +185,7 @@ export default function JixingDaily(): JSX.Element {
                         {(allRows ? report.rows : report.rows.slice(0, PREVIEW)).map(r => (
                           <tr key={r.code}>
                             <th scope="row"><Link to={`/jixing/table?code=${r.code}`}>{r.name}</Link></th>
-                            <td className="num">{signed(r.changePct, 2)}</td>
+                            <td className="num">{r.changePct !== null ? signed(r.changePct, 2) : r.close === null ? '当天没取到价格' : '前一天没取到价格'}</td>
                             <td className="num">{fmt(r.pe)}</td>
                             <td className="num">{signed(r.peDelta)}</td>
                             <td className="num">{r.pePct === null ? '—' : `${(r.pePct * 100).toFixed(1)}%`}</td>

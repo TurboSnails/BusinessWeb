@@ -72,7 +72,7 @@ function TopPanel({ d }: { d: Data }): JSX.Element {
         <span className="lhb-top__sub">涉及 {l.inst.stocks} 只 · 买 {money(l.inst.buy)} / 卖 {money(l.inst.sell)}</span>
       </div>
       <div className="lhb-top__cell">
-        <span className="lhb-top__label">北向（沪深股通专用）净买</span>
+        <span className="lhb-top__label">上榜股里北向专用席位净买</span>
         <strong className={`lhb-top__value ${tone(l.hk.net)}`}>{money(l.hk.net, true)}</strong>
         <span className="lhb-top__sub">涉及 {l.hk.stocks} 只</span>
       </div>
@@ -377,7 +377,7 @@ function Verdict({ d }: { d: Data }): JSX.Element {
     { id: 'updown', label: '上榜的股票', word: `涨 ${l.up} 只、跌 ${l.down} 只`, tone: 'mid' },
     { id: 'net', label: '榜上买卖合起来', word: flow(l.totals.net), tone: 'mid' },
     { id: 'inst', label: '机构（专业投资单位）', word: flow(l.inst.net), tone: 'mid' },
-    { id: 'hk', label: '北向（境外来的钱）', word: flow(l.hk.net), tone: 'mid' },
+    { id: 'hk', label: '上榜股票里北向专用席位', word: flow(l.hk.net), tone: 'mid' },
     ...(top ? [{ id: 'top', label: '最近老上榜', word: `${top.name} ${top.count} 次`, tone: 'mid' } as PlainRow] : []),
   ]
   return <PlainCard testId="lhb-verdict" title={`${cnDay(l.date)}：${l.stockCount} 只股票进了大额买卖公开名单（龙虎榜）`} action={action} rows={rows} />

@@ -36,7 +36,7 @@ export default function CbondGuide(): JSX.Element {
   const relevant = [...holdings.bonds, ...pending]
   const coverage = alertCoverage(risks, relevant, now)
   const urgent = urgentAlerts(risks, relevant)
-  const notice = urgent.length ? noticeSummary(urgent[0][1], now) : null
+  const notice = urgent.length ? noticeSummary(urgent[0][1], now, relevant.find(b => b.code === urgent[0][0])) : null
   const calendar = calendarEvents(now)
   const startingSwitch = state.key === 'list-ready' || state.key === 'rebalance-today'
   const inWindow = startingSwitch || switching
@@ -93,7 +93,7 @@ export default function CbondGuide(): JSX.Element {
       </p>}
       <PositionPlanner settings={settings} onSettings={setSettings} holdings={holdings.bonds} pending={pending}
         holdingRank={holdings.rankDate} inWindow={inWindow} holding={state.key === 'holding'} mayJoin={mayJoin}
-        nextExecution={state.schedule?.execDate ?? null} alerts={risks} {...coverage} />
+        nextExecution={state.schedule?.execDate ?? null} alerts={risks} now={now} {...coverage} />
       <MarketPosition market={marketData} loading={market.kind === 'loading'} />
       <PlainFold id="cg-calendar" title="加到日历" plain={calendar.length ? `可以把 ${calendar.length} 期换仓提醒存进手机日历。` : '接下来的换仓日期还没确认。'}>
         <div className="cg-stack">

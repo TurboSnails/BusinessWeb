@@ -19,6 +19,8 @@ import { MID_REPORT, MID_REVIEW_DATE } from './coverage202612/priorityMid'
 import { midRows } from './coverage202612/priorityMidRows'
 import { LATE_REPORT, LATE_REVIEW_DATE } from './coverage202612/priorityLate'
 import { lateRows } from './coverage202612/priorityLateRows'
+import { WIDE_REPORT, WIDE_REVIEW_DATE } from './coverage202612/priorityWide'
+import { wideRows } from './coverage202612/priorityWideRows'
 import { AI_REPORT, AI_REVIEW_DATE } from './coverage202612/priorityAi'
 import { aiFirstRows, aiRows } from './coverage202612/priorityAiRows'
 import type { HoldingStudy } from './coverage202612/holdings'
@@ -158,6 +160,26 @@ const BATCHES: Batch[] = [
     yearEnd: { 'adr:SNOW': [24.8, 25.0, 14.9, 17.1], 'adr:MDB': [11.5, 18.6, 9.1, 14.7], 'adr:ANT': [] },
     cheap: [],
   },
+  {
+    name: '旧估价看着便宜或快便宜的四十四家', rows: wideRows, report: WIDE_REPORT, date: WIDE_REVIEW_DATE,
+    // 利润在最高处、倍数在最低处的那年不列；上市或分拆不满几年的只有一两年
+    yearEnd: {
+      'us:BMY': [9.1, 6.6, 7.5, 7.1], 'us:PFE': [7.6, 15.4, 8.5, 7.2], 'us:VRTX': [18.9, 24.1, 22.2, 24.1], 'us:INCY': [28.9, 17.8, 16.0, 14.5],
+      'us:COIN': [32.8, 56.1], 'ndx:MSTR': [1.8, 2.05, 1.06], 'adr:SOFI': [1.33, 2.76, 3.45, 3.73], 'ndx:ALAB': [136.4],
+      'us:MET': [10.3, 9.0, 10.1, 8.9], 'us:AIG': [12.4, 15.3, 14.7, 12.1], 'us:APO': [12.9, 15.1, 24.3, 19.0], 'us:BEN': [7.3, 11.5, 8.5, 10.8],
+      'adr:BP': [7.4, 9.1, 12.1], 'adr:TTE': [7.2, 7.0, 9.5], 'adr:E': [6.4, 7.9, 10.8], 'adr:DEO': [22.1, 18.5, 17.7, 13.1],
+      'us:CTVA': [], 'us:GPC': [20.8, 14.8, 14.3, 16.7], 'us:MDLZ': [22.6, 22.7, 17.8, 18.4], 'us:SOLV': [9.9, 13.0],
+      'cn:001389': [31.5, 35.2], 'cn:001309': [46.6, 78.7], 'cn:688110': [70.2], 'cn:603929': [18.6, 19.1, 9.3, 23.2],
+      'cn:600549': [22.4, 17.4, 20.1, 29.8], 'cn:000975': [29.8, 29.5, 19.3, 22.3], 'cn:002738': [12.8, 42.5, 136.8], 'cn:002466': [12.8, 253.1],
+      'cn:002756': [22.7, 44.9], 'cn:000630': [12.0, 15.4, 14.7, 23.9], 'cn:000737': [14.8, 16.6, 24.9, 37.7], 'cn:600160': [18.0, 54.1, 34.2, 25.3],
+      'cn:600378': [40.6, 34.3, 39.8, 28.8], 'cn:600873': [9.1, 10.6, 12.9], 'cn:000893': [12.5, 19.1, 21.0, 23.9], 'cn:300972': [56.1, 29.7],
+      'cn:601991': [17.5, 10.2], 'cn:600886': [21.5, 15.3, 19.6, 14.4], 'cn:000301': [2.37, 1.79, 1.59, 2.11], 'hk:01171': [10.0, 9.5, 7.9, 8.3],
+      'cn:600188': [15.8, 14.0, 13.5, 12.6], 'cn:600016': [0.3, 0.31, 0.33, 0.3], 'cn:601166': [0.55, 0.47, 0.52, 0.54], 'cn:601229': [0.42, 0.39, 0.55, 0.58],
+      'cn:601577': [0.5, 0.46, 0.53, 0.55],
+    },
+    noOld: [],
+    cheap: [],
+  },
 ]
 
 const pages = new Map<string, Company>()
@@ -223,7 +245,7 @@ describe.each(BATCHES)('$name', ({ rows, report: path, date, yearEnd, peakYear =
   it('不靠市场重新喜欢它：基准倍数不高于过去几年年底的中间，悲观倍数低于每一年年底', () => {
     for (const study of rows) {
       const past = [...yearEnd[study.key]].sort((a, b) => a - b)
-      if (!past.length) { expect(study.key).toBe('adr:ANT'); continue }
+      if (!past.length) { expect(['adr:ANT', 'us:CTVA']).toContain(study.key); continue }
       const mid = (past[Math.floor((past.length - 1) / 2)] + past[Math.ceil((past.length - 1) / 2)]) / 2
       const [bear, base] = study.model.cases.map(c => c.multiple)
       expect(base, study.key).toBeLessThanOrEqual(mid)

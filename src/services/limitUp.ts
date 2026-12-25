@@ -42,9 +42,10 @@ function parsePayload(payload: unknown, date: string): LimitUpConcept[] {
       if (!s?.secu_code || !s?.secu_name) throw new Error('数据源股票格式异常')
       const time = String(s.time || '')
       if (/^\d{4}-\d{2}-\d{2}/.test(time)) dates.add(time.slice(0, 10))
-      const boards = String(s.up_num || '').match(/(?:\d+天)?(\d+)板/)
+      // 「8天4板」是 8 天里涨停 4 次，不是连着 4 天，两个数都要留下
+      const upNum = String(s.up_num || '').match(/(?:(\d+)天)?(\d+)板/)
       // 代码与名称保持数据源原值
-      return { code: s.secu_code as string, name: s.secu_name as string, currentPrice: Number(s.last_px ?? s.price ?? 0), changePercent: Number(s.change ?? 0) * 100, limitUpTime: time, marketCap: Number(s.cmc ?? 0) / 100000000, consecutiveDays: boards ? Number(boards[1]) : 0, description: (s.up_reason || '') as string }
+      return { code: s.secu_code as string, name: s.secu_name as string, currentPrice: Number(s.last_px ?? s.price ?? 0), changePercent: Number(s.change ?? 0) * 100, limitUpTime: time, marketCap: Number(s.cmc ?? 0) / 100000000, boards: upNum ? Number(upNum[2]) : 0, spanDays: upNum?.[1] ? Number(upNum[1]) : null, description: (s.up_reason || '') as string }
     })
     return { name: p.secu_name, stockCount: Number(p.plate_stock_up_num ?? stocks.length), changePercent: Number(p.change ?? 0) * 100, drivingFactor: (p.up_reason || '') as string, stocks }
   })

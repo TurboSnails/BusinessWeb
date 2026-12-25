@@ -140,7 +140,7 @@ export default function TradingPhilosophy(): JSX.Element {
         testId="trading-archived-card"
         tone="bad"
         title="这套方法已舍弃，别照着做"
-        action={<>只当存档看。现在的做法看<Link to="/first-book">《正念投资》</Link>和<Link to="/investment-plan-2026">投资计划</Link>。</>}
+        action={<>只当存档看。现在的做法看<Link to="/first-book">《正念投资》</Link>和<Link to="/invest/my-rules">我的策略</Link>。</>}
         rows={[
           { id: 'why', label: '为什么舍弃', word: '要天天盯盘', tone: 'bad' },
           { id: 'book', label: '书里的方法', word: '不盯盘、不预测', tone: 'mid' },

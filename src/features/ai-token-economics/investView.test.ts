@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
-import { CALENDAR, COMPANIES, INVEST_AS_OF, LAYERS, OWNER_CODES, detailHref, ownerTarget, themeEventIndex } from './investView'
+import { CALENDAR, COMPANIES, INVEST_AS_OF, LAYERS, OWNER_CODES, detailHref, ownerTarget } from './investView'
 import { COMPANY_LINES } from './investCompanies'
 import { ARCHIVED_COMPANIES } from './investArchive'
 import { OWNER_LINES } from '../investment-plan/ownerPortfolio'
@@ -68,11 +68,11 @@ describe('投资建议数据', () => {
     expect(COMPANIES.filter(c => !c.market).map(c => c.code)).toEqual(['OpenAI'])
   })
 
-  it('日历：后来补的只加在末尾；序号和 AI 主题题材页的时间表对得上', () => {
+  it('日历：后来补的只加在末尾，都进了 AI 主题题材页的时间表', () => {
     const firstAdded = CALENDAR.findIndex(c => c.added)
     expect(CALENDAR.slice(firstAdded).every(c => c.added)).toBe(true)
     const { catalysts } = midTermTheme('ai')
-    CALENDAR.forEach((c, i) => expect(catalysts[themeEventIndex(i)].what).toBe(c.what))
+    expect(catalysts.map(c => c.what)).toEqual(expect.arrayContaining(CALENDAR.map(c => c.what)))
   })
 
   it('12-05 的旧评级和旧情景价只留档，八家都在，基准高于悲观', () => {

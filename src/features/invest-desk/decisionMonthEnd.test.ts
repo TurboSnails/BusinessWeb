@@ -74,7 +74,7 @@ describe('月底换档提示', () => {
 
   it.each(['27', '28', '29'])('数据停在 12-21、今天 12-%s：不判断，写明停在哪天，不影响正式档位', d => {
     const now = new Date(`2026-12-${d}T15:00:00Z`)
-    expect(monthEndOutlook(file(), 'lean-offense', now)).toEqual({ status: 'unknown', reason: '本月均线读数停在 2026-12-21' })
+    expect(monthEndOutlook(file(), 'lean-offense', now)).toEqual({ status: 'unknown', reason: '标普的收盘价停在 2026-12-21' })
   })
 
   it('宏观预估已降到中性、均线又触发：两档分别写明来源，守住均线也按宏观降一档', () => {

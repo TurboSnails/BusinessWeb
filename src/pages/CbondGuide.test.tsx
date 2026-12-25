@@ -173,17 +173,30 @@ describe('操作指南', () => {
   })
 
   it.each([
-    ['2026-12-23T06:59:00Z', '最后卖出日是 12 月 23 日。', '请向券商核对能否转股。'],
-    ['2026-12-23T07:00:00Z', '卖出期限已过。', '请向券商核对能否转股。'],
-    ['2026-12-28T07:00:00Z', '卖出和转股期限都已过。', '请向券商核对后续安排。'],
+    ['2026-12-23T06:59:00Z', '最后卖出日是 12 月 23 日。', '12 月 28 日（下周一）收盘前要转成股票。不转只能拿回每张 100.19 元。怎么转股，问券商。没买过就不用管。'],
+    ['2026-12-26T04:00:00Z', '卖出期限已过。', '12 月 28 日（下周一）收盘前要转成股票。不转只能拿回每张 100.19 元。'],
+    ['2026-12-28T01:00:00Z', '卖出期限已过。', '今天（12 月 28 日）收盘前要转成股票。'],
+    ['2026-12-28T07:00:00Z', '卖出和转股期限都已过。', '最后转股日是 12 月 28 日。请向券商核对后续安排。'],
+    ['2026-12-29T02:00:00Z', '卖出和转股期限都已过。', '最后转股日是 12 月 28 日。请向券商核对后续安排。'],
   ])('按北京时间先提醒持有人（%s）', async (at, deadline, next) => {
     vi.setSystemTime(new Date(at))
     mockData()
     open()
     const card = await screen.findByTestId('cg-plain')
     await waitFor(() => expect(card.querySelector('h3')?.textContent).toBe('若你持有广核转债，' + deadline))
-    expect(card.textContent).toContain('最后转股日是 12 月 28 日。' + next)
-    expect(card.textContent!.indexOf(next)).toBeLessThan(card.textContent!.indexOf('这个月不用换仓'))
+    expect(card.textContent).toContain(next)
+    if (at >= '2026-12-28T07') expect(card.textContent).not.toContain('要转成股票')
+  })
+
+  it('停止交易的券写停牌前最后价格，不写成当天收盘价', async () => {
+    vi.setSystemTime(new Date('2026-12-26T04:00:00Z'))
+    const prices = [...FORWARD.prices!, ['2026-12-23', { '127110': 130 }], ['2026-12-25', { '127110': 130 }]]
+    mockData({ forward: () => JSON_RESPONSE({ ...FORWARD, prices }) })
+    open()
+    const row = (await screen.findByText('广核转债')).closest('li')!
+    await waitFor(() => expect(row.textContent).toContain('12 月 23 日停止交易最后价格 130.000 元/张'))
+    expect(row.textContent).not.toContain('收盘参考')
+    expect(screen.getByTestId('cg-plain').textContent).toContain('停止交易前是每张 130 元（12 月 23 日）。')
   })
 
   it('没有公告时先给月度安排', async () => {

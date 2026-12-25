@@ -133,7 +133,7 @@ function SpreadPanel({ data, name, label, note }: { data: SpreadSnapshot; name: 
   return (
     <div className="macro-stack">
       <PlainCard testId="spread-plain"
-        title={`${label}：${PLAIN_ZONE[zone]}`}
+        title={`只看${label === `${name}（市值加权）` ? name : label}：${PLAIN_ZONE[zone]}`}
         action={zone === 'upper' || zone === 'lower' ? '不用因此买卖。这里只说贵不贵，不说接下来涨还是跌。' : '不用动。'}
         rows={[
           { id: 'now', label: '买股票比买国债，每年多拿', word: `约 ${now[1].toFixed(1)} 个百分点`, tone: zone === 'upper' ? 'good' : zone === 'lower' ? 'bad' : 'mid' },

@@ -4,7 +4,7 @@ import { useUrlTab } from '../hooks/useUrlTab'
 import PlainCard from '../components/PlainCard'
 import LimitUpLadder from '../features/limit-up/LimitUpLadder'
 import { limitUpPlain } from '../features/limit-up/plain'
-import { buildLadder } from '../features/limit-up/ladder'
+import { buildLadder, streakLabel } from '../features/limit-up/ladder'
 import {
   
   Calendar,
@@ -203,7 +203,7 @@ export default function LimitUpAnalysis(): JSX.Element {
                         </button>
                       </th>
                     ))}
-                    <th scope="col" className="limitup-center">连板</th>
+                    <th scope="col" className="limitup-center">涨停次数</th>
                     <th scope="col" className="limitup-center">详情</th>
                   </tr>
                 </thead>
@@ -222,7 +222,7 @@ export default function LimitUpAnalysis(): JSX.Element {
                           <td className="limitup-center limitup-muted limitup-nowrap">{stock.limitUpTime}</td>
                           <td className="num limitup-muted">{stock.marketCap.toFixed(2)}亿</td>
                           <td className="limitup-center">
-                            {stock.consecutiveDays > 0 && <span className="ui-badge ui-badge--up">{stock.consecutiveDays}天{stock.consecutiveDays}板</span>}
+                            {stock.boards > 0 && <span className="ui-badge ui-badge--up">{streakLabel(stock)}</span>}
                           </td>
                           <td className="limitup-center">
                             {stock.description && (

@@ -283,7 +283,7 @@ describe('grid trading calculator entry', () => {
 describe('网格交易开头一句', () => {
   it('说明这页干什么、不能照着买；费用假设默认收起', () => {
     render(<MemoryRouter><GridCalculator /></MemoryRouter>)
-    expect(screen.getByTestId('grid-plain').textContent).toContain('这里只用过去的价格试算买卖。想试算，先填 6 位证券代码。平时不用操作。')
+    expect(screen.getByTestId('grid-plain').textContent).toContain('网格就是跌一格买一点，涨一格卖一点。这里只用过去的价格试算。想试算，先填 6 位证券代码。平时不用操作。')
     expect(screen.getByLabelText('买价比这一格高多少元')).toBeTruthy()
     expect(screen.getByLabelText('卖价比这一格低多少元')).toBeTruthy()
     const fee = screen.getByText('试算时扣了哪些手续费和税').closest('details')!

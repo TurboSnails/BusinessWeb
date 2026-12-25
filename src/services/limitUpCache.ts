@@ -11,7 +11,7 @@ export function getLimitUpCache(date: string, only: boolean): { result: LimitUpR
   const data = read()[keyOf(date, only)]
   if (!data || !['ready', 'closed', 'empty'].includes(data.status) || !Array.isArray(data.concepts) || !Number.isFinite(Date.parse(data.fetchedAt))) return null
   if (data.dataDate !== null && (typeof data.dataDate !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(data.dataDate))) return null
-  if (!data.concepts.every(c => c && typeof c.name === 'string' && Number.isFinite(c.changePercent) && Number.isFinite(c.stockCount) && Array.isArray(c.stocks) && c.stocks.every(s => s && typeof s.code === 'string' && typeof s.name === 'string' && typeof s.changePercent === 'number' && typeof s.currentPrice === 'number' && Number.isFinite(s.marketCap) && Number.isFinite(s.consecutiveDays)))) return null
+  if (!data.concepts.every(c => c && typeof c.name === 'string' && Number.isFinite(c.changePercent) && Number.isFinite(c.stockCount) && Array.isArray(c.stocks) && c.stocks.every(s => s && typeof s.code === 'string' && typeof s.name === 'string' && typeof s.changePercent === 'number' && typeof s.currentPrice === 'number' && Number.isFinite(s.marketCap) && Number.isFinite(s.boards) && (s.spanDays === null || Number.isFinite(s.spanDays))))) return null
   const age = Date.now() - Date.parse(data.fetchedAt)
   return { result: data, fresh: age >= 0 && age < TTL }
 }
