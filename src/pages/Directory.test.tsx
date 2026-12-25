@@ -15,6 +15,9 @@ describe('全站目录', () => {
   it('每个登记入口只列一次，保留独立工具和查询串，标出访问条件', () => {
     const list = openDirectory()
     const paths = list.getAllByRole('link').map(a => a.getAttribute('href'))
+    const first = within(list.getByRole('region', { name: '持仓与风控' })).getAllByRole('link')[0]
+    expect(first.textContent).toBe('第一次来？先用 5 分钟看看自己适合哪条投资路线')
+    expect(first.getAttribute('href')).toBe('/invest/start')
     expect(paths.sort()).toEqual(SEARCHABLE_PAGES.map(p => p.path).filter(p => p !== '/directory').sort())
     expect(list.getByRole('link', { name: /知识图谱.*访问码/ })).toBeTruthy()
     expect(list.getByRole('link', { name: /全站蒲公英.*地图/ })).toBeTruthy()

@@ -439,16 +439,16 @@ function Verdict({ d }: { d: Data }): JSX.Element {
   const reg = d.regulatory?.counts?.d5.companies
   const link = (id: string, text: string): React.ReactNode => <Link to={{ hash: `#${id}` }}>{text}</Link>
   const rows: PlainRow[] = [
-    { id: 'severe', label: link('ab-avoid', '已经严重异动'), word: `${severe} 只`, tone: severe ? 'bad' : 'mid' },
-    { id: 'watch', label: link('ab-avoid', '再走一步就严重'), word: `${watch} 只`, tone: watch ? 'bad' : 'mid' },
+    { id: 'severe', label: link('ab-avoid', '测算已达到条件'), word: `${severe} 只`, tone: severe ? 'bad' : 'mid' },
+    { id: 'watch', label: link('ab-avoid', '下个交易日可能达到'), word: `${watch} 只`, tone: watch ? 'bad' : 'mid' },
     { id: 'trig', label: link('ab-triggered', '三天涨跌超线'), word: `涨 ${s.d3up} 只、跌 ${s.d3down} 只`, tone: 'mid' },
     { id: 'reg', label: link('ab-reg', '近 5 天被发函或处罚'), word: reg === undefined ? '没取到' : `${reg} 家`, tone: reg === undefined ? 'missing' : 'mid' },
     { id: 'suspend', label: link('ab-suspend', '全天停牌'), word: s.suspended === null ? '没取到' : `${s.suspended} 只`, tone: s.suspended === null ? 'missing' : 'mid' },
   ]
   return (
     <PlainCard testId="ab-verdict" tone={severe || watch ? 'bad' : 'mid'} rows={rows}
-      title={severe ? `${cnDay(d.date)}：${severe} 只股票已经严重异动，先别碰` : `${cnDay(d.date)}：没有股票严重异动，三天涨跌超线的 ${s.d3up + s.d3down} 只`}
-      action="严重异动的和快要严重的两类先别碰，这种股票之后通常要停牌核查或发公告。点带下划线的字看名单。这些只用来避坑，不是买入信号。"
+      title={severe || watch ? `${severe} 只股票涨跌太离谱，还有 ${watch} 只快到线` : '今天没有涨跌太离谱的股票'}
+      action={`${severe || watch ? '先避开名单里的股票。' : ''}这是本站按规则算的，会不会停牌看公司公告。`}
       note="严重异动：短时间里涨得或跌得太离谱，按交易所规则算出来的。" />
   )
 }
@@ -464,10 +464,10 @@ function Avoid({ d }: { d: Data }): JSX.Element {
   const severe = severeRows(d)
   return (
     <MoodFold id="ab-avoid" title="先别碰的股票名单" defaultOpen
-      plain={severe.length || d.severeWatch.length ? `已经严重异动 ${severe.length} 只，再走一步就严重的 ${d.severeWatch.length} 只。` : '这两类今天都没有。'}>
-      <h3 className="kep-sub">已经严重异动（{severe.length}）</h3>
+      plain={severe.length || d.severeWatch.length ? `按本站测算，已有 ${severe.length} 只达到条件。另有 ${d.severeWatch.length} 只下个交易日可能达到。` : '这两类今天都没有。'}>
+      <h3 className="kep-sub">测算已达到条件（{severe.length}）</h3>
       <Names rows={severe} />
-      <h3 className="kep-sub">再走一步就严重（{d.severeWatch.length}）</h3>
+      <h3 className="kep-sub">下个交易日可能达到（{d.severeWatch.length}）</h3>
       <Names rows={d.severeWatch} />
     </MoodFold>
   )

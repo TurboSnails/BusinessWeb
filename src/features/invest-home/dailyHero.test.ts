@@ -16,6 +16,7 @@ describe('深色块放哪件事', () => {
   it('月底可能换档：先说今天不用操作和哪天再看，条件、位置图、正式档位和截至日期都在，另外留意不再重复', () => {
     const hero = run([monthTask, task('info', '添加关注公司')], rules({ monthEnd: change }))
     expect(hero).toMatchObject({ state: 'wait', title: '今天不用操作', lead: '下次看：1 月 2 日中午', body: [`${monthTask.title}。${TIER_SCOPE}`], why: ['条件。'], line })
+    expect(hero.body.join('')).toContain('这些比例只说按月调整的那份钱里，股票占多少。那份钱还没买，没有东西要卖。已经持有的个股今天也不用动。')
     expect(text(hero)).not.toContain('要先处理')
     expect(hero.official).toBe('正式档位：偏进攻，目标 85%（美股上限 100% × 档位比例 85%）· 2026-11-30 正式定档 · 下次看 1 月 2 日中午')
     expect(hero.notes.join('')).toBe(`截至 2026-12-21 收盘。${MID_MONTH_NOTE}未设置上限时按 100% 计算。`)

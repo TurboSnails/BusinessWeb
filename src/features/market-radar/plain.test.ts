@@ -19,7 +19,7 @@ describe('市场雷达大白话卡片', () => {
     const dims = base.current.dimensions.map(d => ({ ...d, score: { valuation: -0.5, crowding: -2 / 3, earnings: 1, trading: 0.2, liquidity: null }[d.id] ?? null }))
     const plain = plainRadar(radarFixture({ current: { ...base.current, heat: 'hot', dimensions: dims } }))
     expect(plain.title).toBe('美股现在偏热')
-    expect(plain.rows.map(r => r.label + r.word)).toEqual(['价格偏贵', '买的人已经很多', '公司赚钱在变多', '走势一般', '市场上的钱暂时没有数据'])
+    expect(plain.rows.map(r => r.label + r.word)).toEqual(['价格偏贵', '大家手里的股票已经很多', '公司赚钱在变多', '走势一般', '市场上的钱暂时没有数据'])
     expect(plainRadar(radarFixture({ current: { ...base.current, heat: null } })).title).toBe('数据没到齐，先不下结论')
   })
 

@@ -95,6 +95,7 @@ export default function ComprehensiveValuation(): JSX.Element {
   const [params] = useSearchParams()
   const prefill = useMemo(() => parseCompanyPrefill(params.get('market'), params.get('code')), [params])
   const [draft, setDraft] = useState(loadDraft)
+  const [confirmNew, setConfirmNew] = useState(false)
   const appliedPrefill = useRef(false)
   useEffect(() => {
     if (appliedPrefill.current || !prefill?.ok) return
@@ -153,7 +154,15 @@ export default function ComprehensiveValuation(): JSX.Element {
         {prefill && !prefill.ok && <p role="status" className="cv-error">{prefill.notice}</p>}
         {prefill?.ok && <p role="status" className="cv-note">已按链接预填 {prefill.company}（币种 {prefill.currency}）；下方假设仍是示例，请按该公司核实后改。</p>}
         <p className={saved ? 'cv-note' : 'cv-error'} role="status">{saved ? '研究草稿自动保存在当前浏览器，可离开页面后继续；导出可另存一份。' : '浏览器存储不可用，草稿未能自动保存；离开前请下载研究卡。'}</p>
-        <button type="button" className="cv-button" onClick={() => setDraft(emptyDraft())}>新建研究（清空本页草稿）</button>
+        {confirmNew ? <div role="group" aria-labelledby="cv-new-prompt">
+          <p id="cv-new-prompt" className="cv-note">新建会清空当前草稿。要保留这份研究，请先下载研究卡。</p>
+          <div className="cv-links">
+            <button type="button" className="cv-button" onClick={() => setConfirmNew(false)}>保留草稿</button>
+            <button type="button" className="cv-button" onClick={() => { setDraft(emptyDraft()); setConfirmNew(false) }}>清空并新建</button>
+          </div>
+        </div> : <button type="button" className="cv-button" onClick={() => {
+          if (JSON.stringify(draft) !== JSON.stringify(emptyDraft())) setConfirmNew(true)
+        }}>新建研究（清空本页草稿）</button>}
       </header>
       <nav className="cv-overview" aria-label="综合估值四维导航">{QUESTIONS.map((q, i) => <a key={q.id} href={`#${q.id}`}><span>{i + 1}</span><strong>{q.name}</strong><small>{q.plain}</small></a>)}</nav>
       <PlainFold id="quality" className="cv-section" title="买什么" plain="先弄清这家公司靠什么赚钱，能不能一直赚。">

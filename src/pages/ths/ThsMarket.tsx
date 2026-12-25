@@ -1,7 +1,9 @@
 // 同花顺 · 市场（/ths-mood/market）：对照同花顺「市场」分析页的估值、资金供需、利率与风格模块，公开数据盘后更新。
+import { daysBetween } from '../../../scripts/lib/trading-calendar.mjs'
 import React, { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import PlainCard, { type PlainRow } from '../../components/PlainCard'
+import { glueNumbers } from '../../utils/plainWrap'
 import PlainFold from '../../components/PlainFold'
 import { EmptyState, LoadError, Page, Segmented, TableWrap } from '../../components/ui'
 import { PageTitle } from '../../components/ui/PageTabs'
@@ -94,7 +96,7 @@ function SupplyCard({ data }: { data: ThsMarketData }): JSX.Element {
   const h = holder[holder.length - 1], f = financing[financing.length - 1], n = funds[funds.length - 1]
   const raised = [f.ipo, f.seo, f.cb].every(v => v === null) ? null : (f.ipo ?? 0) + (f.seo ?? 0) + (f.cb ?? 0)
   return <>
-    <PlainFold id="ths-market-lift" title="限售解禁" plain={lift.total === null ? '解禁是以前不能卖的股票可以卖了。金额暂时算不出来。' : `未来 30 天有 ${yi(lift.total)}元的股票解禁（以前不能卖的可以卖了）。`}>
+    <PlainFold id="ths-market-lift" title="限售解禁" plain={glueNumbers(`未来 ${daysBetween(data.asOf, lift.to)} 天，原本限售的股票将陆续可以出售。${lift.total === null ? '金额暂时算不出来。' : `按最新收盘价估算，价值约 ${yi(lift.total)}元。`}`)}>
     <h3 className="tm-sub">未来 30 日限售解禁（{lift.from} 至 {lift.to}）合计 {yi(lift.total)}</h3>
     {lift.weeks.length ? <TableWrap label="限售解禁按周汇总">
       <table className="mm-table">

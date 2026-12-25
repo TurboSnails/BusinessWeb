@@ -85,7 +85,6 @@ export default function NowPanel({
       </div>
       {outdated && <p className="cs-outdated" role="status">正式档位或策略数据待更新。以下仅回看上次读数，暂不据此调整仓位。</p>}
       <div className="cs-execution">
-        <CapCalculator position={position} capInput={capInput} outdated={outdated} />
         <div className="cs-actions">
           <div className="cs-actions__title">
             <h3>{outdated ? '上次执行记录' : title}</h3>
@@ -110,6 +109,7 @@ export default function NowPanel({
             </div>
           )}
         </div>
+        <CapCalculator position={position} capInput={capInput} outdated={outdated} />
       </div>
 
       <div className="cs-now__folds">

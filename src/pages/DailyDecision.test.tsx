@@ -11,6 +11,7 @@ import { HomeToday } from '../features/invest-home/HomeToday'
 import { CANDIDATES_KEY } from '../features/candidates/store'
 import { example } from '../features/decision-quality/example'
 import { saveBook } from '../features/decision-quality/storage'
+import { DailyBoard } from '../features/invest-home/DailyBoard'
 import DailyDecision from './DailyDecision'
 
 vi.mock('../features/invest-desk/model',async original=>({
@@ -19,6 +20,20 @@ vi.mock('../features/invest-desk/model',async original=>({
 vi.mock('../features/invest-desk/posture',()=>({useDeskPosture:()=>({data:null})}))
 vi.mock('../features/combined-strategy/load',()=>({loadCombinedStrategyDataset:async()=>null}))
 afterEach(()=>{cleanup();localStorage.clear()})
+
+it('图上说清收盘只是一天，月底条件看剩余几天的平均', () => {
+  const line = { close: 7349.2, threshold: 7767.5, remaining: 7 }
+  render(<MemoryRouter><DailyBoard checking={false} nextReview={null} candidates={[]}
+    links={{ check: '/', simulate: '/', plan: '/', ledger: false }}
+    tasks={[{ tone: 'info', kind: 'month-end', title: '月底可能换档', note: '', to: '/' }]}
+    rules={{ loading: false, signals: [], cap: 100,
+      plan: { tier: '偏进攻', share: 85, target: 85, date: '2026-11-30', unchanged: true, previous: 85, guidance: null, review: null },
+      monthEnd: { status: 'change', from: 'lean-offense', to: 'neutral', direction: 'down', asOf: '2026-12-21', condition: '', remaining: line.remaining, line },
+    }}/></MemoryRouter>)
+  const chart = screen.getByRole('figure')
+  expect(chart.querySelector('figcaption')?.textContent).toBe('看标普 500 剩余 7 个交易日的平均点数。低于 7,768 点，月底才会触发这条规则。')
+  expect(within(chart).getByText('最近一天收盘 7,349 点')).toBeTruthy()
+})
 
 it('市场与正式档位不可用时保留本机事项，刷新后重新读取',async()=>{
   render(<MemoryRouter><DailyDecision/></MemoryRouter>)

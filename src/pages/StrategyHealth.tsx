@@ -56,6 +56,7 @@ function Board({rows}:{rows:Health[]}) {
   const failures=rows.filter(r=>r.failed)
   const invalid=rows.filter(r=>r.problem)
   const review=rows.filter(r=>r.review)
+  const noAlerts=fresh.length > 0 && !failures.length && !review.length && !alerts.length
   // 「全部」里还没成绩、也没出问题的另收一栏，不和有成绩的混在一起
   const quiet=group[0]==='all' && !search ? matches.filter(r=>!r.metrics && !r.problem && !r.review) : []
   // 出了问题的排最前，其次是自己方案里在用的，其余保持原来的顺序
@@ -76,8 +77,8 @@ function Board({rows}:{rows:Health[]}) {
   return <>
     <section className="sh-overview" aria-label="总的情况">
       <strong>{failures.length ? failures.map(r=>plainOf(r.record).title).join('、')+'：已判定没用' :
-        review.length ? '有策略到了该复查的日子' : alerts.length ? alerts.length+' 个策略表现变差，要复查' : fresh.length ? '没有策略被判定失效' : '暂时没有成绩可比'}</strong>
-      <p>{fresh.length ? `${fresh.length} 个策略有成绩可比，${recovering.length ? `其中 ${recovering.length} 个还没涨回之前的高点` : '都在各自的高点'}。记录还短，短期落后不算失效。` : '现在看不出哪个落后。短期落后不算失效。'}{invalid.length ? invalid.length+' 个数据没对上。' : ''}</p>
+        review.length ? '有策略到了该复查的日子' : alerts.length ? alerts.length+' 个策略表现变差，要复查' : fresh.length ? <><span className="nowrap-unit">{rows.length} 个</span>策略中，目前{fresh.length < rows.length ? '只有' : '有'} <span className="nowrap-unit">{fresh.length} 个</span>有成绩可比较</> : '暂时没有成绩可比'}</strong>
+      <p>{noAlerts ? <>这 <span className="nowrap-unit">{fresh.length} 个</span>暂时都没触发复查提醒。</> : fresh.length ? `${fresh.length} 个策略有成绩可比，${recovering.length ? `其中 ${recovering.length} 个还没涨回之前的高点` : '都在各自的高点'}。记录还短，短期落后不算失效。` : '现在看不出哪个落后。短期落后不算失效。'}{invalid.length ? <><span className="nowrap-unit">{invalid.length} 个</span>数据没对上。</> : ''}</p>
       <nav aria-label="监测筛选">{main.map(tab)}
         <details key={group[0]} open={!MAIN.has(group[0])}><summary>更多筛选</summary><div>{more.map(tab)}</div></details>
       </nav>

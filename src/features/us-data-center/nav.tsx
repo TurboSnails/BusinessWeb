@@ -134,7 +134,7 @@ export const USDC_DEFAULT = 'movers'
 
 /** 页头「新手先看」：三个最直接的入口，按读者想做的事描述 */
 export const USDC_STARTERS: { id: string; question: string }[] = [
-  { id: 'movers', question: '今天谁涨得最多、跌得最多？' },
+  { id: 'movers', question: '看今日涨跌榜' },
   { id: 'sectors', question: '最近哪个行业更强？' },
   { id: 'stock', question: '想查一只股票' },
 ]

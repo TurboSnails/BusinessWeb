@@ -1,3 +1,4 @@
+import { glueNumbers } from '../utils/plainWrap'
 import InvestmentOutline from '../components/InvestmentOutline'
 import React, { useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -64,8 +65,8 @@ function TodayCard({ summary, status, premium }: { summary: EtfSummary; status: 
     { id: 'strong', label: '近 20 日最强', word: groups[0].name, tone: 'mid' },
     { id: 'weak', label: '近 20 日最弱', word: groups[groups.length - 1].name, tone: 'mid' },
   ] : []
-  return <PlainCard testId="etf-plain" title={`${counted} 只场内基金：${up} 只往上，${sideways} 只没方向，${down} 只往下`}
-    action="这页只看走势，不用照着买卖。要买海外基金，先看有没有加价。" rows={[...rows, premium]}
+  return <PlainCard testId="etf-plain" title={`清单共 ${ROWS.length} 只，其中 ${counted} 只纳入下方走势统计`}
+    action={<>{glueNumbers(`${up} 只往上，${sideways} 只没方向，${down} 只往下。`)}这页只看走势，不用照着买卖。要买海外基金，先看有没有加价。</>} rows={[...rows, premium]}
     note={`数据到 ${summary.asOf}。走势不代表贵不贵。`} />
 }
 
@@ -146,6 +147,7 @@ export default function IndustryEtf(): JSX.Element {
         { id: 'etf-method', label: '指标依据' },
       ]} />
       <div id="etf-filter" ref={listRef} className="etf-list-anchor">
+        <p className="etf-other-note">{filters.q !== '' || filters.section !== 'all' ? '清单包含场外债基。当前数量只算符合搜索和分类的基金。' : '以下筛选统计整个清单，包含场外债基。'}</p>
         <EtfListToolbar
           filters={filters}
           onChange={setFilters}

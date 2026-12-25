@@ -26,7 +26,8 @@ it("服务没开时，给出带着同一家公司的 DCF 计算器入口", async
       <Valuation />
     </MemoryRouter>,
   );
-  const link = await screen.findByRole("link", { name: /去一键估算/ });
+  const link = await screen.findByRole("link", { name: /查公司并估算/ });
+  expect(screen.getByTestId("valuation-summary").textContent).toContain("查得到财报时，可以估一个参考价。查不到，可以自己填数。");
   const url = new URL(`http://x${link.getAttribute("href")}`);
   expect(url.pathname).toBe("/dcf");
   expect(url.searchParams.get("code")).toBe("00700");
@@ -174,7 +175,7 @@ it("公司链接按市场和代码恢复报告，离线 DCF 沿用目标证券",
     await screen.findByText("无法连接本地估值服务");
     expect(screen.queryByText(/已选择 AAPL/)).toBeNull();
     expect(screen.queryByRole("heading", { name: "模型结果对比" })).toBeNull();
-    expect(screen.getByRole("link", { name: /去一键估算/ }).getAttribute("href")).toContain("market=hk");
+    expect(screen.getByRole("link", { name: /查公司并估算/ }).getAttribute("href")).toContain("market=hk");
     expect(sessionStorage.getItem("valuation-last")).toBe(JSON.stringify(fixture));
   } finally {
     sessionStorage.clear();

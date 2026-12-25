@@ -11,6 +11,7 @@ import { PageTitle } from '../components/ui/PageTabs'
 import MoodChart, { type Point } from '../features/market-mood/MoodChart'
 import KplTabs, { KPL_DISCLAIMER } from '../features/market-mood/KplTabs'
 import MoodFold from '../features/market-mood/MoodFold'
+import { glueNumbers } from '../utils/plainWrap'
 import { amountChange, money, moodRows, riseFall, SHORT_TERM_ACTION } from '../features/market-mood/plain'
 import { asMarketMood, forecastSeries, lastDays, MARKETS, METHOD, previousDay, type Amount, type MarketMood, type MoodDay, type MoodLatest } from '../features/market-mood/model'
 import { loadDataJson } from '../utils/dataJson'
@@ -52,7 +53,7 @@ function TopPanel({ l, hsPrev }: { l: MoodLatest; hsPrev: number | null }): JSX.
   const hs = l.amount.total - l.amount.bj
   const change = amountChange(hsPrev === null ? null : hs, hsPrev)
   return (
-    <PlainFold id="mm-overview" title="成交额和热度" plain={`成交 ${money(l.amount.total)}${change && `，沪深两市${change}`}。`}>
+    <PlainFold id="mm-overview" title="成交额和热度" plain={glueNumbers(`沪深京股票共成交 ${money(l.amount.total)}。${change && `只看沪深两市，${change}。`}`)}>
     <section className="mm-top" aria-label="今日总览">
       <div className="mm-top__cell">
         <span className="mm-top__label">沪深京全A · 实际量能</span>
@@ -432,7 +433,7 @@ function MoodBody({ m }: { m: MarketMood }): JSX.Element {
     <>
       <PageDataFreshness checkedAt={m.generatedAt} dataDates={[l.date]} note="收盘后更新" />
       <PlainCard testId="kpl-plain" title={heat ? `短线情绪${heat}` : '短线情绪这次算不出来'} action={SHORT_TERM_ACTION}
-        rows={moodRows({ up: l.up, down: l.down, zt: l.zt, dt: l.dt, amount: l.amount.total, change: hsPrev === null ? '' : `沪深两市${amountChange(l.amount.total - l.amount.bj, hsPrev)}` })}
+        rows={moodRows({ up: l.up, down: l.down, zt: l.zt, dt: l.dt, amount: l.amount.total, scope: '沪深京股票', change: amountChange(l.amount.total - l.amount.bj, hsPrev) })}
         note={`${l.date} 收盘后的数字。${heat ? `热度分 ${num(l.composite)}，满分 100，越高越热。` : ''}`} />
       <div className="mm-folds">
       <TopPanel l={l} hsPrev={hsPrev} />

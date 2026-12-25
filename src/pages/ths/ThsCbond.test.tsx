@@ -29,8 +29,14 @@ describe('同花顺 · 可转债页', () => {
 
   it('顶部卡片：涨跌只数由数据算；没数据写还没有；格式不对不出结论', async () => {
     const f = cbondFixture()
+    f.call[0].status = 'announced'
+    f.issues[1].applyDate = f.asOf
     stub(f); renderPage()
-    expect((await screen.findByTestId('ths-cbond-summary')).textContent).toContain(`${f.summary.up} 只涨，${f.summary.down} 只跌`)
+    const card = await screen.findByTestId('ths-cbond-summary')
+    expect(card.textContent).toContain('以下转债已公告提前收回：强赎丁。')
+    expect(card.textContent).toContain('分别确认最后卖出日和最后转股日')
+    expect(card.textContent).toContain('新债申购日期上市癸：11 月 17 日；新债壬：11 月 19 日')
+    expect(card.textContent).toContain(`${f.summary.up} 只涨，${f.summary.down} 只跌`)
     cleanup()
     stub(null, 404); renderPage()
     expect((await screen.findByTestId('ths-cbond-summary')).textContent).toContain('还没有今天的数据')

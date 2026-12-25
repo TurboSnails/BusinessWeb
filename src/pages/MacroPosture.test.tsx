@@ -553,6 +553,7 @@ describe('MacroPosture 综合指标视图', () => {
       '综合分 = 各支柱贡献之和：+0.15 + 0.03 + 0.10 + 0.04 = +0.32',
     )
     expect(screen.getAllByTestId('mp-pillar-contribution')[0].textContent).toContain('对综合分贡献 +0.15')
+    expect(screen.getByText('按今天已有数据算')).toBeTruthy()
     expect(screen.getByTestId('mp-data-dates').textContent).toContain('宏观月度')
     expect(screen.getByTestId('mp-data-dates').textContent).toContain('标普收盘')
     expect(screen.getByTestId('mp-near-threshold').textContent).toBe('临界')

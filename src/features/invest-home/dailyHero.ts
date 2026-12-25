@@ -64,7 +64,7 @@ const STRATEGY = '/invest/strategy'
 /** 换档只影响按月调整的那部分标普（规则③）；还没买入时连这部分也不用动 */
 export const TIER_SCOPE = OWNER_PLAN_STARTED
   ? '只调按月调整的那部分标普，个股和一直持有的标普不动。'
-  : '这是计划里的股票比例，这笔钱还没开始买，所以没有东西要卖，个股也不动。'
+  : '这些比例只说按月调整的那份钱里，股票占多少。那份钱还没买，没有东西要卖。已经持有的个股今天也不用动。'
 
 function officialText({ loading, plan, cap, awaiting }: DailyRules): string {
   if (loading) return '核对正式档位中…'

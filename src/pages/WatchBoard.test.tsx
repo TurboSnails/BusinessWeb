@@ -240,6 +240,21 @@ describe('观察盘：风险信号与期权情绪', () => {
     expect(screen.getByText('正常')).toBeTruthy()
   })
 
+  it.each([0, 5])('小银行股连续 %i 周落后时，按有效预警排列风险卡和指数', async kre => {
+    const today = new Date().toISOString().slice(0, 10)
+    const readings = { sahm: 0, claims: 18, vix: 15, hy: 300, dd: 3, kre }
+    const data = Object.fromEntries(Object.entries(readings).map(([k, v]) => [k, series(v, today)]))
+    vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, json: async () => ({ ...macro, series: data }) })))
+    render(<MemoryRouter><WatchBoard /></MemoryRouter>)
+    const risk = await screen.findByRole('heading', { name: kre ? '美国市场出现预警，先暂停新买个股' : '没有出事的苗头' })
+    const indices = screen.getByRole('heading', { name: '三地指数' })
+    expect(Boolean(risk.compareDocumentPosition(indices) & Node.DOCUMENT_POSITION_FOLLOWING)).toBe(Boolean(kre))
+    if (kre) {
+      expect(screen.getByRole('region', { name: '风险预算阶段' }).textContent).toContain(`小银行股已连续 ${kre} 周跑输大盘。`)
+      expect(screen.getByText('已经拿着的不用因此卖。', { exact: false })).toBeTruthy()
+    }
+  })
+
   it('风险阶段独立于涨跌配色，触发因素与实际读数一致', () => {
     const today = new Date().toISOString().slice(0, 10)
     const readings = { sahm: 0, claims: 18, vix: 24, hy: 412, dd: 3, kre: 0 }
@@ -250,7 +265,7 @@ describe('观察盘：风险信号与期权情绪', () => {
     expect(block.textContent).toContain('市场恐慌程度（VIX）')
     expect(block.textContent).toContain('差公司借钱多付的利息')
     expect(block.className).not.toMatch(/is-green|is-red/)
-    expect(block.textContent).toContain('先别新买个股')
+    expect(block.textContent).toContain('美国市场出现预警，先暂停新买个股')
   })
 
   it('风险预算读数块在观察盘上，标明只是描述；综合策略取不到时不编仓位', async () => {

@@ -85,3 +85,5 @@
 .shr-watch { display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 12px; padding-top:10px; border-top:1px solid var(--border-subtle); }
 .shr-watch a { margin-right:auto; }
 .shr-report,.sh-record h2 { scroll-margin-top: calc(var(--header-offset, 64px) + 12px); }
+
+.sh-overview .nowrap-unit { white-space: nowrap; }

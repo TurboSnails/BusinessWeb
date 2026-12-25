@@ -1,6 +1,7 @@
 import React from 'react'
+import '../styles/plain-card.css'
 
-const NUMBER_UNIT = /(\d[\d.,]*%? [\u4e00-\u9fff])/
+const NUMBER_UNIT = /(\d[\d.,]*%? (?:万亿元|亿元|万元|美元|分钟|个百分点|[\u4e00-\u9fff]))/
 
 /** 数字和后面的量词连在一起，不拆到两行：「8 条」「62 家」。只加样式，文字不变 */
 export const glueNumbers = (text: string): React.ReactNode => {

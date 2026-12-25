@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { CSI500_CONSTITUENTS } from '../../data/csi500'
 import { HK_INDEX_NAMES } from '../../data/hsi'
 import { fetchHeatmapQuotes } from '../../services/heatmapQuotes'
@@ -227,12 +227,13 @@ interface Props {
 const LEGEND = [-COLOR_CAP, -COLOR_CAP / 2, 0, COLOR_CAP / 2, COLOR_CAP]
 
 export default function IndexHeatmap({ market, tick, active, onStocks }: Props): JSX.Element {
+  const tooltipId = useId()
   const cfg = INDEX_CONFIG[market]
   const [stocks, setStocks] = useState<HeatmapStock[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [updatedAt, setUpdatedAt] = useState('')
-  const [hover, setHover] = useState<{ stock: HeatmapStock; px: number; py: number } | null>(null)
+  const [hover, setHover] = useState<{ ticker: string; px: number; py: number; selected: boolean } | null>(null)
   const containerRef = useRef<HTMLDivElement>(null)
   const requestRef = useRef(0)
   const onStocksRef = useRef(onStocks)
@@ -275,6 +276,7 @@ export default function IndexHeatmap({ market, tick, active, onStocks }: Props):
   }, [])
 
   const valid = stocks.filter(s => s.marketCap)
+  const detail = hover && valid.find(s => s.ticker === hover.ticker)
   const blocks = layoutBySector(valid, size.w, size.h)
   const ups = valid.filter(s => (s.change || 0) > 0).length
   const downs = valid.filter(s => (s.change || 0) < 0).length
@@ -347,17 +349,25 @@ export default function IndexHeatmap({ market, tick, active, onStocks }: Props):
               const pctText = pct !== null ? `${pct > 0 ? '+' : ''}${pct.toFixed(2)}%` : '--'
               const { fontSize, showLabel, showPct } = heatmapTextLayout(stock.name, pctText, rect)
               return (
-                <div
+                <button type="button" className="ihm__tile"
                   key={stock.ticker}
+                  aria-label={`${stock.name}（${stock.code}）`}
+                  aria-expanded={detail?.ticker === stock.ticker}
+                  aria-describedby={detail?.ticker === stock.ticker ? tooltipId : undefined}
                   title={`${stock.name}（${stock.code}）`}
-                  onMouseMove={(e) => {
+                  onClick={() => setHover(prev => prev?.selected && prev.ticker === stock.ticker ? null : {
+                    ticker: stock.ticker, px: rect.x + rect.w / 2, py: rect.y + rect.h / 2, selected: true,
+                  })}
+                  onBlur={() => setHover(null)}
+                  onPointerMove={(e) => {
+                    if (e.pointerType !== 'mouse') return
                     const box = containerRef.current?.getBoundingClientRect()
-                    if (box) setHover({ stock, px: e.clientX - box.left, py: e.clientY - box.top })
+                    if (box) setHover({ ticker: stock.ticker, selected: false, px: e.clientX - box.left, py: e.clientY - box.top })
                   }}
-                  onMouseLeave={() => setHover(null)}
+                  onPointerLeave={e => { if (e.pointerType === 'mouse') setHover(null) }}
                   style={{
                     position: 'absolute', left: rect.x + 0.5, top: rect.y + 0.5, width: Math.max(0, rect.w - 1), height: Math.max(0, rect.h - 1), boxShadow: 'inset 0 0 0 0.5px rgba(255,255,255,0.55)',
-                    background: blockColor(pct, greenUp), overflow: 'hidden', cursor: 'default',
+                    background: blockColor(pct, greenUp), overflow: 'hidden',
                     display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
                     transition: active ? 'background 0.6s' : undefined,
                   }}
@@ -372,26 +382,26 @@ export default function IndexHeatmap({ market, tick, active, onStocks }: Props):
                       {pctText}
                     </span>
                   )}
-                </div>
+                </button>
               )
             })}
           </React.Fragment>
         ))}
 
         {/* 悬浮提示 */}
-        {hover && (
-          <div style={{
+        {hover && detail && (
+          <div role="tooltip" id={tooltipId} style={{
             position: 'absolute',
             left: Math.max(4, Math.min(hover.px + 12, size.w - 190)),
             top: Math.max(Math.min(hover.py - 10, size.h - 110), 8),
             background: 'rgba(17,24,39,0.92)', color: 'white', padding: '8px 10px', borderRadius: '6px', fontSize: '0.75rem',
             pointerEvents: 'none', zIndex: 10, lineHeight: 1.7, whiteSpace: 'nowrap',
           }}>
-            <div style={{ fontWeight: 700 }}>{hover.stock.name} <span style={{ opacity: 0.7 }}>{hover.stock.code}</span></div>
-            <div style={{ opacity: 0.8 }}>{SECTOR_CN[hover.stock.sector] || hover.stock.sector || '—'}</div>
-            <div>价格：{hover.stock.close !== null ? `${cfg.currency}${hover.stock.close.toFixed(2)}` : '--'}</div>
-            <div>涨跌：<span style={{ color: (hover.stock.change || 0) >= 0 ? upLight : downLight }}>{hover.stock.change !== null ? `${hover.stock.change > 0 ? '+' : ''}${hover.stock.change.toFixed(2)}%` : '--'}</span></div>
-            <div>市值：{hover.stock.marketCap ? `${cfg.currency}${(hover.stock.marketCap / 1e8).toFixed(0)}亿` : '--'}</div>
+            <div style={{ fontWeight: 700 }}>{detail.name} <span style={{ opacity: 0.7 }}>{detail.code}</span></div>
+            <div style={{ opacity: 0.8 }}>{SECTOR_CN[detail.sector] || detail.sector || '—'}</div>
+            <div>价格：{detail.close !== null ? `${cfg.currency}${detail.close.toFixed(2)}` : '--'}</div>
+            <div>涨跌：<span style={{ color: (detail.change || 0) >= 0 ? upLight : downLight }}>{detail.change !== null ? `${detail.change > 0 ? '+' : ''}${detail.change.toFixed(2)}%` : '--'}</span></div>
+            <div>市值：{detail.marketCap ? `${cfg.currency}${(detail.marketCap / 1e8).toFixed(0)}亿` : '--'}</div>
           </div>
         )}
       </div>

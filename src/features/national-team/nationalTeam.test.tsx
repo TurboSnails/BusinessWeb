@@ -164,11 +164,12 @@ describe('国家队结论卡', () => {
     renderAt()
     const card = await screen.findByTestId('nt-plain')
     const top = [...meta.groups].sort((a, b) => b.mv - a.mv)[0]
-    expect(card.textContent).toContain(`国家队持股市值 ${formatYuan(meta.totalMv)}`)
-    expect(card.textContent).toContain(meta.totalMv > meta.totalMvPrev! ? '比上一期多了' : '比上一期少了')
+    expect(card.textContent).toContain(`国家队手里的股票值 ${formatYuan(meta.totalMv)}元`)
+    expect(card.textContent).toContain(meta.totalMv > meta.totalMvPrev! ? '比上期多' : '比上期少')
     expect(card.textContent).toContain(`${top.id}，${formatYuan(top.mv)}`)
     expect(card.textContent).toContain('别照着买')
-    expect(card.textContent).toContain('市值变多不等于买入')
+    expect(card.textContent).toContain('股价涨了总值也会变多，光看这个数看不出买了多少。')
+    expect([...card.querySelectorAll('dt')].map(el => el.textContent)).toEqual(['持有最多的'])
   })
   it('读取失败：只给失败提示，不出结论卡', async () => {
     vi.resetModules()

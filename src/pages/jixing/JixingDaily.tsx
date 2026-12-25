@@ -13,6 +13,7 @@ import PlainFold from '../../components/PlainFold'
 import type { PlainRow } from '../../components/PlainCard'
 import { HowTo, JixingPlain } from '../../features/jixing-plain/JixingPlain'
 import type { Plain } from '../../features/jixing-plain/plain'
+import { glueNumbers } from '../../utils/plainWrap'
 import { monthDay } from '../../utils/monthDay'
 import { loadDataJson } from '../../utils/dataJson'
 import '../../styles/market-mood.css'
@@ -32,7 +33,7 @@ function dailyPlain(report: JixingDailyReport): Plain {
   const moved = [cheaper.length ? `${cheaper.length} 个指数变便宜` : '', dearer.length ? `${dearer.length} 个指数变贵` : ''].filter(Boolean)
   const title = report.missingPrev ? `${day}缺前一天的数据，看不出有没有变`
     : moved.length ? `${day}和前一天比，${moved.join('，')}`
-      : `${day}和前一天比，没有变化：没有指数变便宜或变贵`
+      : `${day}：各指数贵不贵，和前一天一样`
   const withStatus = (codes: string[]): string => codes.map(code => {
     const row = report.rows.find(r => r.code === code)
     return row?.status ? `${row.name}（现在${STATUS_WORD[row.status]}）` : row?.name ?? code
@@ -151,11 +152,11 @@ export default function JixingDaily(): JSX.Element {
             <>
               <JixingPlain plain={dailyPlain(report)} note="变便宜、变贵指的是在「便宜、一般、贵」三档之间换了档。每个指数和它自己过去比，每个交易日收盘后生成。" />
               <PlainFold id="jx-daily-digest" title={`摘要 · ${report.asOf}`}
-                plain={`便宜 ${report.counts.low} 个、一般 ${report.counts.normal} 个、贵 ${report.counts.high} 个；整个市场 ${fmt(report.star, 1)} 星（星越多越便宜）。`}>
+                plain={glueNumbers(`便宜 ${report.counts.low} 个、一般 ${report.counts.normal} 个、贵 ${report.counts.high} 个。${report.star === null ? '这份日报没有当日星级。' : `整个市场 ${fmt(report.star, 1)} 星。星越多越便宜。`}`)}>
                 <p className="mm-method">{report.missingPrev ? (report.note ?? '缺前一交易日快照') : `较 ${report.prevDate}`}</p>
                 <ul className="jx-daily-summary">
-                  <li>{report.starBasis === 'neutral' ? '行业中性星级' : '中证全指口径星级'} <b>{fmt(report.star, 1)}</b>
-                    {report.starChange === null ? '' : `（较上一天 ${signed(report.starChange, 1)}）`}
+                  <li>{report.star === null ? '这份日报没有当日星级' : <>{report.starBasis === 'neutral' ? '行业中性星级' : '中证全指口径星级'} <b>{fmt(report.star, 1)}</b></>}
+                    {report.star === null || report.starChange === null ? '' : `（较上一天 ${signed(report.starChange, 1)}）`}
                     {report.star === null && report.starAsOf && report.starAsOf !== report.asOf && `，星级数据日 ${report.starAsOf}`}</li>
                   <li>低估 {report.counts.low} / 正常 {report.counts.normal} / 高估 {report.counts.high}
                     {report.countsDelta ? `（较上一天 ${signed(report.countsDelta.low, 0)} / ${signed(report.countsDelta.normal, 0)} / ${signed(report.countsDelta.high, 0)}）` : ''}</li>

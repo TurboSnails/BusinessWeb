@@ -51,6 +51,15 @@ function fixture(nav:number[]) {
   }}:{error:'断网'})
 }
 
+it('没有提醒时说明全清单里多少个有成绩可比', async () => {
+  fixture([1,1,1,1,1])
+  const filters = await show()
+  const total = within(filters).getByRole('button', { name: /全部/ }).querySelector('b')!.textContent
+  const summary = screen.getByRole('region', { name: '总的情况' })
+  expect(summary.textContent).toContain(`${total} 个策略中，目前只有 1 个有成绩可比较`)
+  expect(summary.textContent).toContain('这 1 个暂时都没触发复查提醒。')
+})
+
 it('同一策略同时触发两个条件，表现预警计一次，预警解除后可查复盘',async()=>{
   fixture([1,1,0.94,0.95,0.99])
   await show('?view=alerts')

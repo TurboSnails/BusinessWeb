@@ -1,9 +1,11 @@
 // 同花顺 · 数据中心（/ths-mood/datacenter）：功能对照同花顺 App 宫格「特色数据」里的列表类入口——打新日历与次新股、限售解禁、
 // 重要股东增减持、股权质押与商誉、股票回购、研报评级（东方财富研报中心公开列表）。数据：public/data/ths-tab-datacenter.json（scripts/ths-datacenter.mjs 盘后生成，
 // 来源东方财富数据中心公开报表与日 K）。只列客观数值与阈值说明，不做评级，不是买卖建议。
+import { daysBetween } from '../../../scripts/lib/trading-calendar.mjs'
 import React, { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import PlainCard, { type PlainRow } from '../../components/PlainCard'
+import { monthDay } from '../../utils/monthDay'
 import PlainFold from '../../components/PlainFold'
 import { Callout, EmptyState, LoadError, Page, PageDataFreshness, Segmented, TableWrap } from '../../components/ui'
 import { PageTitle } from '../../components/ui/PageTabs'
@@ -133,11 +135,16 @@ function Summary({ d }: { d: Data }): JSX.Element {
     { id: 'ipo', label: '等着申购的新股', word: `${waiting} 只`, tone: 'mid' },
     { id: 'pledge', label: '股份押出去超一半的', word: pledged === undefined ? '—' : `${pledged} 只`, tone: 'mid' },
   ]
+  const days = daysBetween(d.asOf, up.to)
+  const period = Number.isFinite(days) ? `未来 ${days} 天，` : ''
+  const estimate = up.cap === null ? '解禁金额暂时算不出来。'
+    : `按 ${monthDay(d.asOf)}收盘价估算。能估价的批次合计约 ${money(up.cap)}元。`
+  const missing = up.capMissing ? `${up.cap === null ? '有' : '另有'} ${up.capMissing} 批缺少股价。` : ''
   return <PlainCard testId="ths-datacenter-summary"
-    title={up.cap === null ? '未来 30 天的解禁金额暂时算不出来' : `未来 30 天有 ${money(up.cap)}元股票解禁（可以开始卖了）`}
+    title={`${period}部分限售股票将可以出售。${estimate}${missing}`}
     action="手里有股票的，先点开「限售解禁」看它在不在名单里，再看质押和商誉。这些都不是买入信号。"
     rows={rows}
-    note={`解禁：以前不能卖的股票可以卖了。质押：股东把股票押出去借钱。大股东没公布成交价的，按收盘价估算。${up.capMissing ? `解禁里有 ${up.capMissing} 批没有股价，没算进去。` : ''}`} />
+    note="质押：股东把股票押出去借钱。大股东没公布成交价的，按收盘价估算。" />
 }
 
 /* ---------- 新股与次新 ---------- */

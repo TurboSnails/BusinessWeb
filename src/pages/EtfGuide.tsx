@@ -47,6 +47,8 @@ const PLAIN_ROWS: PlainRow[] = [
   { id: 'leverage', label: '别碰', word: '加倍涨跌的、反着买的', tone: 'bad' },
 ]
 
+const broadExamples = ETF_SCHOOLS.find(s => s.id === 'broad')!.etfs.slice(0, 2).map(e => e.ticker).join(' 和 ')
+
 const shortTitle = (s: EtfSchool): string => s.title.replace(/^[^、]+、/, '').split('：')[0]
 
 function isSafeExternalUrl(url: string): boolean {
@@ -131,8 +133,8 @@ export default function EtfGuide(): JSX.Element {
         <h1 className="visually-hidden">ETF 类型与风险</h1>
         <PlainCard
           testId="etf-guide-plain"
-          title="不会挑，就买整个大盘"
-          action={<>在 <a href="#broad" onClick={() => openFold('broad')}>VOO、VTI</a> 里选一只，长期拿着。看不懂的不买。</>}
+          title="想长期投资，又不想挑个股？"
+          action={<>先做<Link to="/invest/start#start-assessment">入门自测</Link>，看看这笔钱多久会用到。适合长期投股票，再比较美国大盘基金 <a href="#broad" onClick={() => openFold('broad')}>{broadExamples}</a>。</>}
           rows={PLAIN_ROWS}
           note="大盘也会跌，历史上跌掉过一半。急着用的钱别放进来。"
         />

@@ -1,4 +1,5 @@
 import React from 'react'
+import userEvent from '@testing-library/user-event'
 import { cleanup, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import IndexHeatmap, { fetchIndexQuotes, heatmapTextLayout, INDEX_CONFIG } from './IndexHeatmap'
@@ -95,6 +96,30 @@ describe('指数热力图数据', () => {
     await waitFor(() => expect(screen.getByTitle('汇丰控股（00005）')).toBeTruthy())
     expect(screen.queryByText('汇丰控股')).toBeNull()
     expect(screen.getByText('腾讯控股')).toBeTruthy()
+  })
+
+  it('小格可以轻点或按回车查看报价，再点一次关闭，鼠标移开也能收起', async () => {
+    vi.stubGlobal('fetch', scanner([row('HKEX:5', '5', 149.5, 3.38, 1e11, 'Finance')]))
+    const user = userEvent.setup()
+    render(<IndexHeatmap market="hsi" tick={0} active />)
+    const tile = await screen.findByRole('button', { name: '汇丰控股（00005）' })
+    const tap = () => user.pointer([{ keys: '[TouchA]', target: tile }])
+    await tap()
+    const tip = screen.getByRole('tooltip')
+    expect(tip.textContent).toContain('汇丰控股')
+    expect(tip.textContent).toContain('430.00')
+    expect(tip.textContent).toContain('+2.09%')
+    await tap()
+    expect(screen.queryByRole('tooltip')).toBeNull()
+    tile.focus()
+    await user.keyboard('{Enter}')
+    expect(screen.getByRole('tooltip').textContent).toContain('汇丰控股')
+    await user.keyboard('{Enter}')
+    expect(screen.queryByRole('tooltip')).toBeNull()
+    await user.hover(tile)
+    expect(screen.getByRole('tooltip').textContent).toContain('汇丰控股')
+    await user.unhover(tile)
+    expect(screen.queryByRole('tooltip')).toBeNull()
   })
 
   it('接口失败时显示错误和重试按钮', async () => {

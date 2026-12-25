@@ -122,7 +122,7 @@ export default function HeatmapSection(): JSX.Element {
       </div>
       {lead && <PlainCard testId="heatmap-lead" title={lead.title} action="看看就行。一天的涨跌，不说明该买还是该卖。" rows={lead.rows} />}
       <p className="heatmap-desc">
-        方块大小按市值，颜色按当日涨跌（{current.note}），按行业分块；悬停看个股。报价取自腾讯行情，各图标注行情时间，休市时显示最后交易日。
+        点一个方块，看股票名称、价格和当天涨跌。再点一次关闭。方块按行业分组，越大表示公司市值越高。颜色表示当天涨跌（{current.note}）。报价来自腾讯行情。休市时显示最后交易日的行情。
         每 {REFRESH_INTERVAL / 1000} 秒更新，<span className="heatmap-countdown">{countdown}s</span> 后刷新。
       </p>
 

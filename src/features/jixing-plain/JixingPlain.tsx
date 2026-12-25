@@ -5,8 +5,8 @@ import type { Plain } from './plain'
 import './jixing-plain.css'
 
 /** 三页共用：结论卡片 + 固定的一句「不用动」。便宜和贵都不是买卖信号，买卖只看「我的策略」 */
-export function JixingPlain({ plain, note }: { plain: Plain; note?: string }): JSX.Element {
-  return <PlainCard testId="jx-plain" title={plain.title} tone={plain.tone} rows={plain.rows}
+export function JixingPlain({ plain, note, rowsSummary }: { plain: Plain; note?: string; rowsSummary?: string }): JSX.Element {
+  return <PlainCard testId="jx-plain" title={plain.title} tone={plain.tone} rows={plain.rows} rowsSummary={rowsSummary}
     action={<>不用动。便宜不等于马上会涨，贵也不等于马上会跌。什么时候买卖，只看<Link to="/invest/my-rules">「我的策略」</Link>。</>}
     note={note} />
 }

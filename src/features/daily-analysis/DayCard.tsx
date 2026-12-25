@@ -16,7 +16,7 @@ export function DayCard({ data, previous, history, stale }: { data: DailySnapsho
   const volume = volumeOf(data)
   const before = previous && previous.session !== 'intraday' && tradingDaysBetween('cn', previous.dataDate, data.dataDate) === 1 ? volumeOf(previous) : null
   const diff = intraday || volume === null || before === null ? null : Math.round(volume - before)
-  const trend = diff === null || diff === 0 ? '' : `，成交比前一天${diff > 0 ? '多' : '少'}`
+  const trend = diff === null || diff === 0 ? '' : `。沪深成交比前一交易日${diff > 0 ? '多' : '少'}`
   const head = up !== null && down !== null ? `${up > down ? '上涨的股票比下跌的多' : up < down ? '下跌的股票比上涨的多' : '涨跌的股票一样多'}${trend}`
     : m.ztCount !== null ? `涨停 ${m.ztCount} 只${m.dtCount === null ? '' : `，跌停 ${m.dtCount} 只`}${trend}`
       : '涨跌家数没拿到'
@@ -28,9 +28,9 @@ export function DayCard({ data, previous, history, stale }: { data: DailySnapsho
     rows={[
       row('breadth', '上涨 / 下跌', up === null || down === null ? null : `${up} 家 / ${down} 家${quick ? '（不含北交所）' : ''}`),
       row('limit', '涨停 / 跌停', m.ztCount === null && m.dtCount === null ? null : `${m.ztCount === null ? '没拿到' : `${m.ztCount} 只`} / ${m.dtCount === null ? '没拿到' : `${m.dtCount} 只`}`),
-      row('volume', '两市成交额', volume === null ? null : `${valueText(volume)} 亿元`),
-      intraday ? { id: 'diff', label: '比前一交易日', word: '还没收盘，不比', tone: 'mid' }
-        : row('diff', '比前一交易日', diff === null ? null : diff === 0 ? '差不多' : `${diff > 0 ? '多' : '少'} ${valueText(Math.abs(diff))} 亿元`),
+      row('volume', '沪深两市共成交', volume === null ? null : `${valueText(volume)} 亿元`),
+      intraday ? { id: 'diff', label: '沪深两市比前一交易日', word: '还没收盘，不比', tone: 'mid' }
+        : row('diff', '沪深两市比前一交易日', diff === null ? null : diff === 0 ? '差不多' : `${diff > 0 ? '多' : '少'} ${valueText(Math.abs(diff))} 亿元`),
     ]}
     note={note} />
 }

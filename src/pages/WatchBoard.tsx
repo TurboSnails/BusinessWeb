@@ -4,7 +4,7 @@ import { ArrowRight, RefreshCw } from 'lucide-react'
 import { LoadError, Page } from '../components/ui'
 import { PageTitle } from '../components/ui/PageTabs'
 import { fetchIndexQuotes } from '../services/indexQuotes'
-import { RiskSummary } from '../features/macro/RiskSummary'
+import { riskAssessment, RiskSummary } from '../features/macro/RiskSummary'
 import { useMacroSnapshot } from '../features/macro/useMacroSnapshot'
 import { loadDailyAnalysis, loadDailySnapshots } from '../features/daily-analysis/data'
 import type { DailySnapshot } from '../features/daily-analysis/types'
@@ -251,6 +251,9 @@ export default function WatchBoard(): JSX.Element {
     else if (g.id === 'cn' && daily[0]?.indices.length) groups[g.id] = { rows: daily[0].indices.map(i => ({ symbol: i.code, name: i.name, price: i.price, changePercent: i.change })), source: 'daily', at: daily[0].dataDate.slice(5) }
     else if (cache[g.id]?.rows.length) groups[g.id] = { rows: cache[g.id].rows, source: 'cache', at: cache[g.id].at }
   }
+  const assessment = macro ? riskAssessment(macro) : undefined
+  const riskFirst = assessment?.valid && assessment.stage && assessment.stage.level > 0
+  const markets = <MarketsBlock key="markets" groups={groups} loading={quotesLoading} data={daily[0]} />
   const busy = quotesLoading || dailyLoading
   return (
     <Page className="watch-page">
@@ -269,14 +272,15 @@ export default function WatchBoard(): JSX.Element {
       </div>
       <div className="watch-grid">
         <div className="watch-column">
-          <MarketsBlock groups={groups} loading={quotesLoading} data={daily[0]} />
+          {!riskFirst && markets}
           {macro ? <div>
-            <RiskSummary snap={macro} compact />
+            <RiskSummary snap={macro} assessment={assessment} compact />
             {macroLive === 'fallback' && <p className="watch-muted">宏观核验失败，沿用上次可用数据。</p>}
             {macroLive === 'loading' && <p className="watch-muted" role="status">正在核验宏观读数…</p>}
           </div> : macroError
             ? <LoadError reason="宏观数据这份读数现在拿不到。" onRetry={retryMacro} />
             : <p className="watch-muted" role="status">正在加载宏观数据…</p>}
+          {riskFirst && markets}
         </div>
         <div className="watch-column">
           <AShareBlock data={daily[0]} loading={dailyLoading} error={dailyError} onRetry={() => setTick(n => n + 1)} />

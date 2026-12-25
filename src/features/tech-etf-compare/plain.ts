@@ -1,5 +1,5 @@
 import type { PlainRow } from '../../components/PlainCard'
-import { summarize, type TechEtfData } from './data'
+import { RANGES, summarize, type TechEtfData } from './data'
 
 // 科技基金对比页的大白话：只把算好的数字换个说法，不另外算收益。
 
@@ -8,28 +8,24 @@ const NAMES: Record<string, string> = {
 }
 const whole = (x: number): string => Math.abs(x * 100).toFixed(0)
 
-function counts(data: TechEtfData): { beat: number; total: number } {
-  const s = summarize(data)
-  return { beat: s.beat5.length, total: s.beat5.length + s.lag5.length }
-}
+const comparisonWindow = '5y'
+const period = RANGES.find(r => r.id === comparisonWindow)!.label
 
 export function plainTitle(data: TechEtfData): string {
-  const { beat, total } = counts(data)
-  const share = total ? beat / total : 0.5
-  if (share > 0.6) return '近 5 年，多数基金比 QQQ 赚得多'
-  if (share < 0.4) return '近 5 年，多数基金没有 QQQ 赚得多'
-  return '和 QQQ 比，差不多一半赢、一半输'
+  const { beat5, lag5 } = summarize(data)
+  const beat = beat5.length
+  const total = beat + lag5.length
+  if (!total) return `过去 ${period}，还没有可比较的基金成绩。`
+  return `过去 ${period}，${total} 只基金里有 ${beat} 只比 ${data.benchmark} 赚得多`
 }
 
 export function plainRows(data: TechEtfData): PlainRow[] {
   const s = summarize(data)
-  const { beat, total } = counts(data)
   const best = s.beat5[0]
   const d = s.bench.drawdown
   const years = d?.recovered ? Math.round(d.underwaterDays / 365.25) : null
   return [
-    { id: 'beat', label: '近 5 年比 QQQ 赚得多的', word: `${total} 只里有 ${beat} 只`, tone: 'mid' },
-    ...(best ? [{ id: 'best', label: '其中赚得最多的', word: `${best.symbol}，每年多赚约 ${whole(best.windows['5y']!.excess!)} 个点`, tone: 'mid' as const }] : []),
+    ...(best ? [{ id: 'best', label: `这 ${period}里赚得最多的`, word: `${best.symbol}，平均每年比 ${data.benchmark} 多约 ${whole(best.windows[comparisonWindow]!.excess!)} 个百分点`, tone: 'mid' as const }] : []),
     ...(d ? [{ id: 'worst', label: 'QQQ 最惨的一次', word: `跌掉 ${whole(d.dd)}%，${years === null ? '还没回本' : `约 ${years} 年才回本`}`, tone: 'bad' as const }] : []),
   ]
 }

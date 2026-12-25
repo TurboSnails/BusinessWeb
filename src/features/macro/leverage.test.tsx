@@ -179,6 +179,9 @@ describe('顶部参照价格', () => {
   it('总览最上方有美元、黄金、白银、原油，点开弹框，且不计入阶段打分', async () => {
     renderAt('/monitor')
     for (const name of ['美元指数', '黄金', '白银', 'WTI 原油']) expect(await screen.findByRole('button', { name: new RegExp(`^${name}，点击查看历史曲线`) })).toBeTruthy()
+    const summary = screen.getByRole('region', { name: '参照价格' }).querySelector('summary')!
+    expect(summary.textContent).toContain(`美元指数 ${us.series.dxy.latest.value.toFixed(1)} 点。黄金每盎司 ${us.series.gold.latest.value.toFixed(0)} 美元。`)
+    expect(summary.textContent).toContain(`白银每盎司 ${us.series.silver.latest.value.toFixed(1)} 美元。美国 WTI 原油每桶 ${us.series.wti.latest.value.toFixed(1)} 美元。`)
     fireEvent.click(screen.getByRole('button', { name: /^黄金，点击查看/ }))
     const dialog = screen.getByRole('dialog')
     expect(dialog.textContent).toMatch(/处于历史 \d+% 分位/)

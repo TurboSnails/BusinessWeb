@@ -65,3 +65,5 @@
   .dr-market > .rf-chevron { grid-area: 1 / 3; }
   .dr-retry { margin-inline: 16px; }
 }
+
+.dr-trigger .nowrap-unit { white-space: nowrap; }

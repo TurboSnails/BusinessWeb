@@ -462,6 +462,8 @@
   min-height: 0;
 }
 
+.ihm__tile { padding: 0; border: 0; border-radius: 0; cursor: pointer; }
+
 .ihm__stats {
   display: flex;
   flex-wrap: wrap;

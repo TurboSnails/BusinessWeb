@@ -346,7 +346,7 @@ function ValuationWorkspace({ market, code }: { market: string; code: string }) 
         {probed && !connected && (
           <PlainCard testId="valuation-summary" rows={[]}
             title="这页要在自己电脑上装一个服务才能用，一般不用管"
-            action={<>想估一家公司，用一键估算：输入名字，直接出合理价。<Link className="valuation-quick__go" to={dcfLinkFromValuationQuery(query, security)}>去一键估算 →</Link></>} />
+            action={<>输入公司名或代码。查得到财报时，可以估一个参考价。查不到，可以自己填数。<Link className="valuation-quick__go" to={dcfLinkFromValuationQuery(query, security)}>查公司并估算</Link></>} />
         )}
         <PlainFold id="valuation-start" title="开始一次估值" defaultOpen={connected || (!!bridge && bridge.kind !== "idle")}
           plain={connected ? "本地服务开着，在这里选公司。" : probed ? "装了本地服务的人，点开用。" : "正在看本地服务开没开。"}>

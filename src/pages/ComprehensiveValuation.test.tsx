@@ -32,6 +32,25 @@ it('可手填乘数假设、选择主锚，离开回来仍保留证据和研究�
   expect((screen.getByLabelText('基准未来每股价格') as HTMLInputElement).value).toBe('40')
 })
 
+it('新建前可保留草稿，确认清空后重新打开仍是空稿', () => {
+  const view = open()
+  const start = () => fireEvent.click(screen.getByRole('button', { name: /新建研究/ }))
+  const field = () => screen.getByLabelText('PE 倍数依据') as HTMLTextAreaElement
+  start()
+  expect(screen.queryByRole('button', { name: '清空并新建' })).toBeNull()
+  fireEvent.change(field(), { target: { value: '这一份研究' } })
+  start()
+  expect(screen.getByText('新建会清空当前草稿。要保留这份研究，请先下载研究卡。')).toBeTruthy()
+  fireEvent.click(screen.getByRole('button', { name: '保留草稿' }))
+  expect(field().value).toBe('这一份研究')
+  start()
+  fireEvent.click(screen.getByRole('button', { name: '清空并新建' }))
+  expect(field().value).toBe('')
+  view.unmount()
+  open()
+  expect(field().value).toBe('')
+})
+
 it('?market=&code= 有效时预填公司与币种', async () => {
   open('/invest/comprehensive-valuation?market=hk&code=700')
   await waitFor(() => expect((screen.getByLabelText('公司名称 / 代码') as HTMLInputElement).value).toBe('港股 00700'))

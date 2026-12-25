@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { CheckCircle2, AlertTriangle, OctagonAlert, Minus, ChevronRight, X } from 'lucide-react'
 import { SIGNALS, STAGES, signalTone, type Tone } from './stages'
+import { glueNumbers } from '../../utils/plainWrap'
 import { ASSET_INDICATORS, INDICATORS, MODULES, ageInDays, percentileOf, stageFromSnapshot, thresholdText, toneOf, type Indicator, type MacroSnapshot, type ModuleId, type SeriesData } from './indicators'
 import { CN_INDICATORS, CN_MODULES, type CnKey } from './china'
 import { HK_INDICATORS, HK_MODULES, type HkKey } from './hk'
@@ -128,9 +129,15 @@ function AssetStrip({ snap }: { snap: MacroSnapshot }): JSX.Element | null {
     const base = d.history.length > 12 ? d.history[d.history.length - 13][1] : undefined
     return base ? (d.latest.value / base - 1) * 100 : undefined
   }
+  const prices = items.map(i => {
+    const value = fmt(snap.series[i.key].latest.value, i.digits)
+    if (i.key === 'dxy') return `${i.name} ${value} 点。`
+    const label = i.key === 'wti' ? `美国 ${i.name}每桶` : `${i.name}每盎司`
+    return `${label} ${value} 美元。`
+  }).join('')
   const gs = snap.series.gold && snap.series.silver ? snap.series.gold.latest.value / snap.series.silver.latest.value : undefined
   return (
-    <PlainFold id="macro-assets" title="参照价格" plain={`${items.map(i => `${i.name} ${fmt(snap.series[i.key].latest.value, i.digits)}`).join('，')}。只作参考。`}>
+    <PlainFold id="macro-assets" title="参照价格" plain={glueNumbers(prices + '只作参考。')}>
       <div className="macro-assets">
         {items.map(i => {
           const d = snap.series[i.key], c = change(d), p = percentileOf(d.long, d.latest.value)

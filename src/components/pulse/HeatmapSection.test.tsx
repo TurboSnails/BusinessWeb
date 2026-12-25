@@ -21,6 +21,7 @@ describe('股市热力图按地区分页签', () => {
     expect(screen.getByTestId('us-kline')).toBeTruthy()
     expect(screen.queryByTestId('index-hsi')).toBeNull() // 其他地区不挂载、不发请求
     expect(screen.queryByTestId('cn-kline')).toBeNull()
+    expect(screen.getByText(/点一个方块，看股票名称、价格和当天涨跌。再点一次关闭。/)).toBeTruthy()
     expect(screen.getByText(/绿涨红跌/)).toBeTruthy()
     expect(screen.getByRole('button', { name: '全屏查看 标普500' })).toBeTruthy()
   })

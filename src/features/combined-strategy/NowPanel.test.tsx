@@ -17,6 +17,9 @@ describe('NowPanel', () => {
   it('指令最醒目，三件事与上限输入', () => {
     localStorage.removeItem('mp-equity-cap')
     wrap(<NowPanel data={combinedStrategyFixture()} />)
+    const calculator = screen.getByRole('heading', { name: '换算股票比例' })
+    for (const before of [screen.getByRole('heading', { name: '不用动，照原来的拿着' }), screen.getByText(/能看到结果/)])
+      expect(before.compareDocumentPosition(calculator) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     const title = screen.getByTestId('cs-instruction').textContent ?? ''
     expect(title).toContain('股票放约 85%')
     expect(title).toContain('你的上限 100%')

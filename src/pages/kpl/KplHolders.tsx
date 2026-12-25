@@ -254,8 +254,8 @@ function Verdict({ d }: { d: Data }): JSX.Element {
   const net = m.totals.net
   const top = m.industries.inflow[0], bottom = m.industries.outflow[0]
   const rows: PlainRow[] = [
-    { id: 'balance', label: '借来买股的钱还剩', word: m.totals.balance === null ? '没取到' : yuan(m.totals.balance), tone: m.totals.balance === null ? 'missing' : 'mid' },
-    { id: 'count', label: '股票家数', word: `${m.totals.up} 只加钱、${m.totals.down} 只还钱`, tone: 'mid' },
+    { id: 'balance', label: '投资者借来买股票、还没还的钱', word: m.totals.balance === null ? '没取到' : yuan(m.totals.balance), tone: m.totals.balance === null ? 'missing' : 'mid' },
+    { id: 'count', label: '当天投资者借还情况', word: `${m.totals.up} 只股票的投资者借得比还得多。${m.totals.down} 只还得比借得多。`, tone: 'mid' },
     { id: 'in', label: '借钱买得最多的行业', word: top ? top.name : '没有', tone: 'mid' },
     { id: 'out', label: '还钱最多的行业', word: bottom ? bottom.name : '没有', tone: 'mid' },
     { id: 'funds', label: '基金持股', word: f ? `${f.label}的旧数` : '没取到', tone: f ? 'mid' : 'missing' },

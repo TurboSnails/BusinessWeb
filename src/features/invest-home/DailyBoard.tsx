@@ -1,4 +1,5 @@
 // 每日决策页的版面：深色块一件事、另外留意、中间内容（组合与市场）、底部入口。取舍在 dailyHero。
+import { indices } from '../invest-desk/structure'
 import { hold } from '../../utils/hold'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
@@ -20,18 +21,19 @@ function TriggerChart({ line }: { line: TriggerLine }) {
   const at = triggerPosition(line)
   const x = (value: number) => (4 + value * 0.92).toFixed(1) + '%'
   const close = x(at.close), threshold = x(at.threshold)
-  // 圆点靠边时文字仍留在图内
-  const label = Math.min(82, Math.max(18, 4 + at.close * 0.92)) + '%'
+  const closeLabel = `最近一天收盘 ${points(line.close)} 点`
+  const thresholdLabel = `${points(line.threshold)} 点`
+  const period = `${line.remaining} 个交易日`
   return <figure className="dr-trigger">
-    <figcaption className="rf-sub">标普 500 · 看剩余 {line.remaining} 个交易日的均价，不是单日收盘</figcaption>
+    <figcaption className="rf-sub">看{indices.us} 剩余 <span className="nowrap-unit">{period}</span>的平均点数。低于 <span className="nowrap-unit">{thresholdLabel}</span>，月底才会触发这条规则。</figcaption>
     <svg width="100%" height="86" role="img"
-      aria-label={`最新收盘 ${points(line.close)} 点，触发线 ${points(line.threshold)} 点。触发看剩余 ${line.remaining} 个交易日的均价，不是单日收盘。`}>
+      aria-label={`${closeLabel}。剩余 ${period}的平均点数低于 ${thresholdLabel}，月底才会触发。`}>
       <rect className="dr-trigger__track" x="4%" y="40" width="92%" height="6" rx="3"/>
       <rect className="dr-trigger__zone" x="4%" y="40" width={(at.threshold * 0.92).toFixed(1) + '%'} height="6" rx="3"/>
       <circle className="dr-trigger__close" cx={close} cy="43" r="6" strokeWidth="2"/>
       <rect className="dr-trigger__mark" x={threshold} y="28" width="2" height="30"/>
-      <text className="dr-trigger__label" x={label} y="22" textAnchor="middle">最新收盘 {points(line.close)}</text>
-      <text className="dr-trigger__mark" x={threshold} y="78" textAnchor="middle">均价触发线 {points(line.threshold)}</text>
+      <text className="dr-trigger__label" x={close} y="22" textAnchor={at.close < 50 ? 'start' : 'end'}>{closeLabel}</text>
+      <text className="dr-trigger__mark" x={threshold} y="78" textAnchor="middle">均价触发线 {thresholdLabel}</text>
     </svg>
   </figure>
 }

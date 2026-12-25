@@ -72,3 +72,5 @@
 @media (max-width: 720px) {
   .mr-row__details > summary { flex-direction: column; }
 }
+
+.rr-page .nowrap-unit { white-space: nowrap; }

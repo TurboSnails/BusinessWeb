@@ -54,6 +54,20 @@ describe('美股数据中心', () => {
     await waitFor(() => expect(vi.mocked(fetch).mock.calls.at(-1)?.[0]).toContain('list=surge'))
   })
 
+  it.each(['/invest/us-data', '/invest/us-data?tab=sectors'])('快捷入口会滚到异动榜：%s', async entry => {
+    const original = Element.prototype.scrollIntoView
+    const scroll = vi.fn()
+    Element.prototype.scrollIntoView = scroll
+    try {
+      renderPage(entry)
+      fireEvent.click(screen.getByRole('button', { name: /看今日涨跌榜/ }))
+      const results = await screen.findByRole('region', { name: '异动榜结果' })
+      expect(document.activeElement).toBe(results)
+      expect(scroll.mock.contexts).toContain(results)
+      expect(await within(results).findByRole('link', { name: 'AAPL' })).toBeTruthy()
+    } finally { Element.prototype.scrollIntoView = original }
+  })
+
   it('左侧功能写入地址，新股与板块使用固定样本渲染', async () => {
     renderPage()
     await screen.findByRole('link', { name: 'AAPL' })

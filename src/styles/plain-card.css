@@ -6,7 +6,7 @@
 /* 换行只在标点和空格处，不把一个词拆到两行；一段太长放不下时改回普通换行（data-long） */
 .plain-card > h3, .plain-card dd { word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }
 .plain-card > h3[data-long], .plain-card dd[data-long] { word-break: normal; overflow-wrap: break-word; }
-.plain-card .nowrap-unit { white-space: nowrap; }
+.nowrap-unit { white-space: nowrap; }
 .plain-card__do { margin: 6px 0 12px; }
 .plain-card dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 0; }
 /* 六行时排成三列两行，免得最后一个单独掉下来 */

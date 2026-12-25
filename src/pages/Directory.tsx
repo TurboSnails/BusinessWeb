@@ -2,6 +2,7 @@ import React from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { ArrowUpRight, BookOpen, Bot, BriefcaseBusiness, Building2, ChartLine, Layers, Compass, Flame, FlaskConical, History, Network, Newspaper, Search, X, Zap } from 'lucide-react'
 import { Page } from '../components/ui'
+import { glueNumbers } from '../utils/plainWrap'
 import SmartLink from '../components/SmartLink'
 import { INVEST_DESKS, SEARCHABLE_PAGES, investSearchExtras, searchPages, type SearchablePage } from '../data/siteMap'
 import '../styles/directory.css'
@@ -26,6 +27,11 @@ const hints: Record<string, string> = {
   '/explore': '互动地图', '/knowledge': '云端需访问码', '/valuation': '需本机服务',
   '/invest/my-rules': '作者规则', '/invest/my-plan': '作者持仓', '/life/ai-video-studio': '蓝图', '/life/ai-short-drama': '策划',
   '/first-book': '正念投资', '/invest/verified': '未纳入策略',
+}
+
+function firstVisitLabel(page: SearchablePage): React.ReactNode {
+  const duration = page.desc?.match(/\d+ 分钟/)?.[0]
+  return glueNumbers(`第一次来？先${duration ? `用 ${duration}` : ''}看看自己适合哪条投资路线`)
 }
 
 function categoryOf(page: SearchablePage): string {
@@ -77,13 +83,15 @@ export default function Directory(): JSX.Element {
         {categories.map(({ id, title, icon: Icon }) => {
           const group = matches.filter(p => categoryOf(p) === id)
           if (!group.length) return null
+          const firstVisit = !query.trim() && id === 'plan'
+          if (firstVisit) group.sort((a, b) => Number(b.path === '/invest/start') - Number(a.path === '/invest/start'))
           return (
             <section key={id} aria-labelledby={'dir-' + id}>
               <h2 id={'dir-' + id}><Icon size={20} aria-hidden="true" />{title}</h2>
               <ul>{group.map(page => (
                 <li key={page.path}>
                   <SmartLink to={page.path}>
-                    <span>{page.label}</span>
+                    <span>{firstVisit && page.path === '/invest/start' ? firstVisitLabel(page) : page.label}</span>
                     {hints[page.path] && <small>{hints[page.path]}</small>}
                     <ArrowUpRight size={15} aria-hidden="true" />
                   </SmartLink>

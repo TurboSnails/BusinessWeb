@@ -80,7 +80,7 @@ export default function JixingThreshold(): JSX.Element {
               <table className="ui-table jt-table">
                 <thead>
                   <tr>
-                    {['指数', '贵不贵', '再跌多少才便宜', '现在几倍', '便宜线', '贵的线', '再涨多少才算贵', '百分位', '按什么算', '样本'].map(h => (
+                    {['指数', '贵不贵', '估值还要降多少', '现在几倍', '便宜线', '贵的线', '再涨多少才算贵', '百分位', '按什么算', '样本'].map(h => (
                       <th key={h} scope="col">{h}</th>
                     ))}
                   </tr>

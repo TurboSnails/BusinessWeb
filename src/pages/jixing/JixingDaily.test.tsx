@@ -23,6 +23,7 @@ describe('指数日报', () => {
   it('渲染摘要与变化表', async () => {
     renderPage()
     expect(await screen.findByText(/摘要 · 2026-11-17/)).toBeTruthy()
+    expect(document.querySelector('#jx-daily-digest summary')?.textContent).toContain('整个市场 4.0 星。')
     expect(screen.getByText(/行业中性星级/)).toBeTruthy()
     expect(screen.getByText(/进入低估/)).toBeTruthy()
     expect(screen.getByRole('link', { name: '沪深300' }).getAttribute('href')).toBe('/jixing/table?code=000300')
@@ -43,7 +44,7 @@ describe('指数日报', () => {
   it('结论卡：没有换档直说没有变化；变化表先露 8 行', async () => {
     const rows = Array.from({ length: 10 }, (_, i) => ({ ...dailyReportFixture.rows[0], code: `00000${i}`, name: `指数${i}` }))
     renderPage({ ...dailyIndexFixture, latest: { ...dailyReportFixture, rows, transitions: { enterLow: [], exitLow: [], enterHigh: [], exitHigh: [] } } })
-    expect(await screen.findByRole('heading', { name: '11 月 17 日和前一天比，没有变化：没有指数变便宜或变贵' })).toBeTruthy()
+    expect(await screen.findByRole('heading', { name: '11 月 17 日：各指数贵不贵，和前一天一样' })).toBeTruthy()
     expect(screen.queryByRole('link', { name: '指数9' })).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: '再看 2 个' }))
     expect(screen.getByRole('link', { name: '指数9' })).toBeTruthy()
@@ -71,8 +72,8 @@ describe('指数日报', () => {
     renderPage({ ...dailyIndexFixture, latest: {
       ...dailyReportFixture, star: null, starChange: null, starAsOf: '2026-11-18',
     } })
-    const summary = await screen.findByText(/行业中性星级/)
-    expect(summary.textContent).toContain('星级 —')
+    const summary = await screen.findByText(/这份日报没有当日星级/, { selector: 'li' })
+    expect(document.querySelector('#jx-daily-digest summary')?.textContent).toContain('这份日报没有当日星级。')
     expect(summary.textContent).toContain('星级数据日 2026-11-18')
   })
 

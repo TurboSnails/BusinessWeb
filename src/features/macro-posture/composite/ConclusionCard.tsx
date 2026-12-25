@@ -283,7 +283,7 @@ export default function ConclusionCard({ data }: { data: CompositeFile }): JSX.E
         <OfficialPosition official={official} strategy={strategy} cap={capInput.cap} />
         <article className="mp-position mp-position--estimate" data-tier={tier ?? 'none'}>
           <div className="mp-position__head">
-            <strong>月中预估</strong>
+            <strong>按今天已有数据算</strong>
             <span>仅供观察</span>
           </div>
           <div className="mp-position__value" aria-live="polite">

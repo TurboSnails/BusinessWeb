@@ -58,6 +58,9 @@ export function outcomeName(m: PolyMarket, ev: Pick<PolyEvent, 'shape' | 'title'
   return raw
 }
 
+const LOW_PROBABILITY = 0.05
+const lowPercent = `${LOW_PROBABILITY * 100}%`
+
 export type Answer = {
   /** 一句话：市场现在押的是什么 */
   text: string
@@ -85,9 +88,11 @@ export function answerOf(ev: PolyEvent): Answer {
     return { text: `最可能的结果：${outcomeName(a, ev)}（${prob(a.price)}）${second}。`, market: a, name: outcomeName(a, ev) }
   }
   const top = Math.max(...ms.map(m => m.price ?? 0))
-  if (top < 0.05) {
+  if (top < LOW_PROBABILITY) {
     const most = ms.reduce((x, y) => ((y.price ?? 0) > (x.price ?? 0) ? y : x))
-    return { text: `每一档的概率都不到 5%，市场认为这些情形基本不会发生。`, market: most, name: outcomeName(most, ev) }
+    const question = ev.shape === 'deadline' ? '这里问的是能否赶在各个日期前发生。' : '这里问的是能否达到所列水平。'
+    const scope = ms.length < ev.markets.length ? '有报价的各项' : ev.shape === 'deadline' ? '每个日期' : '每个水平'
+    return { text: `${question}${scope}的市场估计概率都低于 ${lowPercent}。`, market: most, name: outcomeName(most, ev) }
   }
   const pivot = ms.reduce((x, y) => (Math.abs((y.price ?? 0) - 0.5) < Math.abs((x.price ?? 0) - 0.5) ? y : x))
   const lead = ev.shape === 'deadline' ? '最接近五五开的时间点' : '最接近五五开的一档'
@@ -99,7 +104,11 @@ export function shortAnswer(ev: PolyEvent): string {
   const { market, name } = answerOf(ev)
   if (!market) return '暂时没有报价'
   if (ev.shape === 'binary') return `会发生的概率 ${prob(market.price)}`
-  if ((ev.shape === 'ladder' || ev.shape === 'deadline') && (market.price ?? 0) < 0.05) return '基本不会发生'
+  if ((ev.shape === 'ladder' || ev.shape === 'deadline') && ev.markets.every(m => m.price == null || m.price < LOW_PROBABILITY)) {
+    const scope = ev.markets.some(m => m.price == null) ? '有报价的' : '所列'
+    const levels = ev.shape === 'deadline' ? '各个日期' : '各个门槛'
+    return `市场给${scope}${levels}的概率都低于 ${lowPercent}。`
+  }
   return `${name} ${prob(market.price)}`
 }
 

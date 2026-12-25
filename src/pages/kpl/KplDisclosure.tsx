@@ -46,6 +46,7 @@ function useData(): Load & { retry: () => void } {
 // 格式：真正的负号；缺失显示「—」；红涨绿跌
 const fin = (x: number | null | undefined): x is number => x != null && Number.isFinite(x)
 const fix = (x: number, d: number): string => x.toFixed(d).replace('-', '−')
+const facePriceLabel = '收盘价低于 1 元'
 const money = (x: number | null | undefined): string => (!fin(x) ? '—' : Math.abs(x) >= 1e8 ? `${fix(x / 1e8, 2)} 亿` : `${fix(x / 1e4, 0)} 万`)
 const pct = (x: number | null | undefined, d = 2): string => (fin(x) ? `${x > 0 ? '+' : ''}${fix(x, d)}%` : '—')
 const tone = (x: number | null | undefined): string => (!fin(x) || x === 0 ? '' : x > 0 ? 'mm-up' : 'mm-down')
@@ -87,7 +88,7 @@ function TopPanel({ d }: { d: Data }): JSX.Element {
         <span className="dc-top__sub">{r ? `其中 *ST ${r.st.star}${r.st.added ? ` · 新增 ${r.st.added.length} / 移除 ${r.st.removed?.length ?? 0}` : ''}` : '暂缺'}</span>
       </div>
       <div className="dc-top__cell">
-        <span className="dc-top__label">收盘价低于 1 元</span>
+        <span className="dc-top__label">{facePriceLabel}</span>
         <strong className="dc-top__value">{r ? r.face.length : '—'}</strong>
         <span className="dc-top__sub">{r ? `连续 ≥ 20 日 ${r.face.filter(x => x.days >= 20).length} 只` : '暂缺'}</span>
       </div>
@@ -373,12 +374,12 @@ function Verdict({ d }: { d: Data }): JSX.Element {
       action="下面几类先别碰。买股票前点带下划线的字，对一下名单里有没有它。这些只用来避坑，不是买入信号。"
       rows={[
         row('st', 'st', 'ST 股', r.st.count, `${r.st.count} 只（${r.st.star} 只有退市风险）`),
-        row('face', 'face', '股价不到 1 元', r.face.length),
-        row('cap', 'cap', '市值低于退市线', r.cap.length),
+        row('face', 'face', '看股价名单', r.face.length, `${r.face.length} 只股票当天${facePriceLabel}`),
+        row('cap', 'cap', '看市值名单', r.cap.length, `${r.cap.length} 只股票当天收盘市值低于各自门槛`),
         row('loss', 'annual', '年报亏损且收入太少', r.annual.lossLowRev.length),
         row('neg', 'annual', '年报欠的比家当多', r.annual.negEquity.length),
       ]}
-      note="股价连续 20 个交易日不到 1 元，或市值连续 20 个交易日低于退市线，就会退市。" />
+      note="点名单看每只股票已持续多少个交易日。退市结果以交易所公告为准。" />
   )
 }
 

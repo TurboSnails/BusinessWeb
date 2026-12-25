@@ -13,22 +13,24 @@ function articleFor(ticker: string): HTMLElement {
 }
 
 describe('EtfGuide', () => {
-  it('最上面先给大白话结论：不会挑就买大盘，加倍和反向的别碰', () => {
+  it('最上面先给大白话结论：先自测再比较大盘基金，加倍和反向的别碰', () => {
     render(<MemoryRouter><EtfGuide /></MemoryRouter>)
     const card = screen.getByTestId('etf-guide-plain')
-    expect(card.textContent).toContain('不会挑，就买整个大盘')
+    expect(card.textContent).toContain('想长期投资，又不想挑个股？')
+    expect(within(card).getByRole('link', { name: '入门自测' }).getAttribute('href')).toBe('/invest/start#start-assessment')
+    expect(card.textContent).toContain('适合长期投股票，再比较美国大盘基金')
     expect(card.textContent).toContain('别碰')
-    expect(within(card).getByRole('link', { name: 'VOO、VTI' }).getAttribute('href')).toBe('#broad')
+    expect(within(card).getByRole('link', { name: 'VOO 和 VTI' }).getAttribute('href')).toBe('#broad')
     for (const t of ['VOO', 'SPMO', 'MAGS', 'SOXX', 'SMH', 'DRAM']) {
       expect(screen.getByRole('heading', { name: t })).toBeTruthy()
     }
   })
 
-  it('每一类默认收起；点目录或顶部的 VOO、VTI 会打开对应的一类', () => {
+  it('每一类默认收起；点目录或顶部的 VOO 和 VTI 会打开对应的一类', () => {
     render(<MemoryRouter><EtfGuide /></MemoryRouter>)
     const open = () => [...document.querySelectorAll<HTMLDetailsElement>('.etf-school > details')].filter(d => d.open).map(d => d.parentElement!.id)
     expect(open()).toEqual([])
-    fireEvent.click(screen.getByRole('link', { name: 'VOO、VTI' }))
+    fireEvent.click(screen.getByRole('link', { name: 'VOO 和 VTI' }))
     expect(open()).toEqual(['broad'])
     fireEvent.click(document.querySelector('.etf-guide__nav a[href="#leverage"]')!)
     expect(open()).toEqual(['broad', 'leverage'])
