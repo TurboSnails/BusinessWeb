@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>新券在月末更强吗？ · L-208</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:930px;padding:28px 4% 48px;background:#f5f6f3;color:#1b343b;font:15px/1.65 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,p{margin:.5em 0}h1{font-size:clamp(25px,4vw,34px);line-height:1.25}h2{font-size:18px}
+small,label{font-size:13px;color:#4e6468}header{display:flex;justify-content:space-between;color:#176a62;font-weight:600;font-size:13px}
+section{margin:18px 0;padding:19px;background:white;border:1px solid #d4ded7;border-radius:14px}
+select{padding:9px 7px;border:1px solid #adbfbe;font:inherit;color:#1d3e45;border-radius:6px;background:white}
+.flex{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+#metrics{display:grid;gap:10px;grid-template-columns:repeat(4,1fr);margin:18px 0}
+b{display:block;font-size:23px}.pos{color:#086559}.neg{color:#a84323}
+#track{display:grid;grid-template-columns:5em 1fr 4em;align-items:center;gap:4px;font-size:13px}
+.bar{background:linear-gradient(to right,#f3f5f3 49.8%,#8da2a8 49.8% 50.2%,#f3f5f3 50.2%);height:18px}
+.bar div{height:100%;background:#198376}.bar .below{background:#c4633a}
+#plot{display:flex;height:218px;align-items:stretch;position:relative;background:linear-gradient(to bottom,white 49.7%,#a3b4b7 49.7% 50.3%,white 50.3%)}
+button{border:0;padding:0;background:transparent;cursor:pointer;position:relative;flex:1;min-width:0}
+button:hover,button:focus-visible,button[aria-pressed=true]{background:#dae6e688}
+button i{position:absolute;left:6%;width:88%;min-height:1px}
+#selection{padding:10px;background:#eef3f1;min-height:66px;border-radius:6px;margin-top:10px}
+#months{width:100%;margin-top:12px}strong{color:#1d5650}a{color:#176a62}
+@media(max-width:590px){#metrics{grid-template-columns:1fr 1fr}section{padding:13px}body{padding:17px 12px}#plot{height:184px}}
+</style>
+<header>L-208　/　新转债<span>事后归因 · 不作交易信号</span></header>
+<h1>同样是新券，月末更强吗？</h1>
+<p>每只月末新券配三只上市天数相同、持有期不跨月的券。用同期老券估计转股价值变化对应的涨跌，再比较两组实际涨幅超过估计的部分。</p>
+<section>
+<div class="flex"><label>样本范围　<select id="subset"><option value="all">全部完整配对</option><option value="trim">去原对照最佳五个月</option><option value="inside">限制在老券涨跌范围内</option><option value="early">2024 年前</option><option value="later">2024 年起</option></select></label>
+<label>权重　<select id="weight"><option value="monthly">每月等权</option><option value="pooled">每只券等权</option></select></label></div>
+<div id="metrics"></div>
+<h2>按年看两组差距</h2>
+<div id="track"></div>
+<p><small>单位为百分点。绿色表示月末组较强，橙色表示同龄组较强。年份按原定卖出月归类。每月等权时，新券稀少的月份和发行密集的月份同样重要。</small></p>
+</section>
+<section>
+<h2>逐月核对</h2>
+<small>每根柱代表一个可比较月份，柱高按同一尺度显示。切换权重只影响汇总。点击柱子或用下拉框查看明细。</small>
+<div id="plot"></div><div class="flex" id="range"></div>
+<select id="months" aria-label="选择月份"></select><div id="selection" aria-live="polite"></div>
+</section>
+<p><strong>注意口径</strong>　这里只比较买入日收盘至卖出前一日收盘，按各自开盘本金折算。没有计入首日、最后隔夜和交易费用。配对可用到未来上市的券。全样本月等权差的 95% 描述区间为 −0.15 至 +1.27 个百分点，包含零。</p>
+<p><a href="../short-term-cb-index-2026-12-25/viewer.html">查看原五日账户模拟</a></p>
+<script>
+const data=/*DATA*/null;
+const $=id=>document.getElementById(id),fmt=x=>(x>=0?'+':'−')+Math.abs(x).toFixed(2),diff=r=>r[2]-r[3],sign=x=>x>=0?'pos':'neg';
+function stats(arr){
+ let a=0,b=0,n=0,sum=0;for(const [,count,x,y] of arr){const w=$('weight').value==='monthly'?1:count;n+=count;a+=w*x;b+=w*y;sum+=w}
+ return [a/sum,b/sum,(a-b)/sum,n]
+}
+function pick(i){
+ const r=data[$('subset').value][i];$('months').value=i;
+ document.querySelectorAll('#plot button').forEach((b,j)=>b.setAttribute('aria-pressed',j===Number(i)));
+ $('selection').innerHTML=r[0]+'　'+r[1]+' 组配对　<strong class="'+sign(diff(r))+'">差 '+fmt(diff(r))+' 个百分点</strong><br>月末组 '+fmt(r[2])+'%　同龄组 '+fmt(r[3])+'%';
+}
+function render(){
+ const a=data[$('subset').value], [x,y,d,n]=stats(a),prev=$('months').selectedOptions[0]?.textContent;
+ $('metrics').innerHTML=[['月末组',fmt(x)+'%'],['同龄组',fmt(y)+'%'],['差值 · 百分点',fmt(d)],['月份 / 配对数',a.length+' / '+n]].map(([name,value])=>'<div><small>'+name+'</small><b>'+value+'</b></div>').join('');
+ const years=[...new Set(a.map(r=>r[0].slice(0,4)))].map(k=>[k,stats(a.filter(r=>r[0].startsWith(k)))[2]]);
+ const max=Math.max(...years.map(r=>Math.abs(r[1])));
+ $('track').innerHTML=years.map(([k,t])=>'<span>'+k+'</span><div class="bar"><div class="'+(t<0?'below':'')+'" style="margin-left:'+(50+Math.min(0,t/max*49))+'%;width:'+Math.abs(t/max*49)+'%"></div></div><span class="'+sign(t)+'" style="text-align:right">'+fmt(t)+'</span>').join('');
+ const peak=Math.max(...a.map(r=>Math.abs(diff(r))));
+ $('plot').replaceChildren();$('months').replaceChildren();
+ a.forEach((r,i)=>{const t=diff(r),b=document.createElement('button');b.title=r[0]+'　'+fmt(t)+' 个百分点';b.setAttribute('aria-label',b.title);b.onclick=()=>pick(i);
+ b.innerHTML='<i style="background:'+(t<0?'#c4633a':'#198376')+';'+(t<0?'top':'bottom')+':50%;height:'+Math.abs(t/peak*47)+'%"></i>';$('plot').append(b);
+ $('months').add(new Option(r[0]+'　'+r[1]+' 组',i))});
+ $('range').innerHTML='<small>'+a[0][0]+'</small><small>上下限 ±'+peak.toFixed(2)+' 个百分点</small><small>'+a.at(-1)[0]+'</small>';
+ const j=a.findIndex(r=>prev?.startsWith(r[0]));pick(j<0?a.length-1:j);
+}
+$('months').onchange=e=>pick(e.target.value);$('subset').onchange=render;$('weight').onchange=render;render();
+</script></html>
