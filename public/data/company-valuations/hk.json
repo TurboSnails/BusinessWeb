@@ -57,28 +57,28 @@
       "fetchedAt": null
     },
     {
+      "id": "filing-6",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1112/2026111201076_c.pdf",
+      "fetchedAt": null
+    },
+    {
+      "id": "filing-7",
+      "url": "https://finance.eastmoney.com/a/202612223961228191.html",
+      "fetchedAt": null
+    },
+    {
       "id": "note-override",
       "url": "docs/research/china-biotech-global-2026-12-06.md",
       "fetchedAt": null
     },
     {
-      "id": "filing-6",
-      "url": "https://stockanalysis.com/quote/hkg/1810/forecast/",
-      "fetchedAt": null
-    },
-    {
-      "id": "filing-7",
-      "url": "https://pdf.dfcfw.com/pdf/H2_AN202607091826851107_1.pdf",
-      "fetchedAt": null
-    },
-    {
       "id": "filing-8",
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1008/2026100800059.pdf",
+      "url": "https://finance.eastmoney.com/a/202612243963440168.html",
       "fetchedAt": null
     }
   ],
   "asOf": "2026-12-24",
-  "generatedAt": "2026-12-25T04:58:22.564Z",
+  "generatedAt": "2026-12-25T06:19:02.097Z",
   "frequency": "daily",
   "expectedLagDays": 3,
   "calendar": "us",
@@ -9001,136 +9001,150 @@
       "market": "hk",
       "code": "01347",
       "name": "华虹宏力",
-      "sector": "半导体",
-      "currency": "HKD",
       "asOf": "2026-12-24",
+      "currency": "HKD",
+      "status": "conditional",
       "price": {
         "value": 67.75,
-        "date": "2026-12-24",
         "currency": "HKD",
-        "source": "snap-quote"
+        "date": "2026-12-24",
+        "source": "quote"
       },
       "priceRef": {
         "key": "hk:01347",
         "closeDate": "2026-12-24"
       },
-      "status": "insufficient",
-      "value": null,
-      "comparison": null,
+      "value": {
+        "low": 19.84,
+        "base": 37.52,
+        "high": 77,
+        "kind": "future",
+        "date": "2027-12-31",
+        "primaryMethod": "PB"
+      },
       "methods": [
+        {
+          "name": "PB",
+          "applicable": true,
+          "reason": "市净率就是股价是每股净资产（公司家底）的几倍。不用市盈率，因为利润忽高忽低：2024、2025 年底市盈率是 82 倍和 298 倍，没法比。2022–2025 年底市净率是 1.51、0.66、0.77、2.50 倍，中间 1.14。基准取 1.12 倍；悲观取 0.62 倍，比每个年底都低；乐观取 2.2 倍，比 2025 年底低一点。",
+          "formula": "每股净资产 × PB × 汇率。报表和报价均用 HKD。",
+          "inputs": {
+            "fiscalYear": "FY2027",
+            "currency": "HKD",
+            "fx": 1,
+            "perShare": [
+              32,
+              33.5,
+              35
+            ],
+            "multiples": [
+              0.62,
+              1.12,
+              2.2
+            ]
+          },
+          "sourceIds": [
+            "filing-1",
+            "filing-2",
+            "filing-3",
+            "filing-4",
+            "filing-5",
+            "filing-6",
+            "filing-7"
+          ],
+          "values": [
+            19.84,
+            37.52,
+            77
+          ]
+        },
         {
           "name": "PE",
           "applicable": false,
-          "reason": "研究情景倍数非 PE 口径或倍数不完整，PE 不作数值主锚",
-          "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
-          "inputs": {
-            "quoteSymbol": "1347.HK",
-            "rawEpsForward": 2.5488658,
-            "epsTrailingTwelveMonths": 0.46,
-            "epsForward": 2.5488658,
-            "quoteCurrency": "HKD",
-            "financialCurrency": "USD",
-            "priceUsed": 67.75
-          },
+          "reason": "尚无稳定的正常化盈利，市盈率不能说明经营价值。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
+          "sourceIds": []
         },
         {
           "name": "PEG",
           "applicable": false,
-          "reason": "增速为零或负，PEG 不适用",
-          "formula": "PE ÷ 增长率百分数；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": -8,
-            "yahooForwardPE": 26.58045
-          },
-          "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
-        },
-        {
-          "name": "PB",
-          "applicable": false,
-          "reason": "重资产但技术垄断与先进制程溢价主导，账面值无法反映真实壁垒；不以PB定价",
-          "formula": "普通股 BVPS × 合理 PB（银行/资产型需 ROE/股权成本/减值依据）",
-          "inputs": {
-            "bookValuePerShare": 29.166437,
-            "yahooPriceToBook": null,
-            "currency": "HKD"
-          },
-          "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "DCF",
-          "applicable": true,
-          "reason": "非金融企业可用现金流法；本批次未闭合显式期、再投资、终值与股权桥接，不计数值",
-          "formula": "未来现金流折现并统一债务、现金、少数权益与摊薄股数",
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
           "inputs": {},
           "values": null,
           "sourceIds": []
         }
       ],
-      "quality": "原研究质量证据：中（已核读经营事实）；估值确定性低，未认证；证据可追溯：2026前三季度（中国会计准则、人民币，未经审计，含Q3完成同一控制下合并的华力微并追溯调整上年同期）收入186.11亿元，同比+14.1%；归母净利16.03亿元，同比+138.2%，扣非9.32亿元（非经常损益6.72亿元，主要是华力微合并日前损益）；经营现金73.77亿元，购建长期资产付现129.96亿元。Q3单季（境外会计准则）收入9.871亿美元，毛利率24.6%，母公司拥有人应占利润1.234亿美元；Q4指引收入10.8亿至10.9亿美元、毛利率25%至26%。；研究优势候选：特色工艺利用率与新厂爬坡；商业优势仍须对应持续利润。；待验证护城河：特色工艺利用率与新厂爬坡对应的客户、品牌、渠道或成本优势须用利用率、ASP、折旧和经营现金核验；缺市占与回报序列，不认证强护城河。",
-      "pricing": "现价 67.75 HKD（2026-12-24）；主锚未计值（insufficient）：PE：研究情景倍数非 PE 口径或倍数不完整，PE 不作数值主锚；PEG：增速为零或负，PEG 不适用；PB：重资产但技术垄断与先进制程溢价主导，账面值无法反映真实壁垒；不以PB定价",
-      "expectations": "前瞻 EPS 市场共识 2.5488658 HKD；验证节点：下一财报/董事会日期：待公司公告；下一份经营更新核对利用率、ASP、折旧和经营现金。；研究期限：研究至2027年底；特色工艺利用率与新厂爬坡持续性待下一报告验证，不将前三季度/Q3增速当2027指引。",
-      "risk": "经营证伪（研究假设）：下一份可比报告中，利用率、ASP、折旧和经营现金所涉及的主营利润同比≤0或相关毛利率同比下滑≥2个百分点时，撤回盈利上行假设；一次性项目先桥接。；现金证伪（研究假设）：未来两份报告中，持续经营现金不足覆盖维持性投入、债务利息和已承诺分派，需下修估值；银行保险券商改核资本充足/偿付能力及可汇回资金。；新厂爬坡提升毛利但折旧和资本投入仍关键，不能只看收入高增长。",
+      "quality": "生意变好，价钱没变便宜。约 25.7 港元以下才值得重新算。",
+      "pricing": "9 月底家底 69.63 亿美元，加 12 月募到的 74.96 亿元人民币，约 80.8 亿美元。除以 19.875 亿股是 4.07 美元，折 31.86 港元（推算，港股准则）。基准 33.5 港元，是再加上往后五个季度的利润。",
+      "expectations": "若期末股价与报价相同，按基准 1.12 倍 PB 反推，每股净资产需达到 60.491 HKD。基准假设为 33.5，均非市场一致预期。",
+      "risk": "最大反证：涨价再走两年，利润翻倍，净资产跟着变多。 成熟芯片又过剩，价格往下掉。 新厂折旧接着变多。 美国收紧芯片出口管制（12 月有议案，媒体报道）。 再发新股，每股利润被摊薄。",
       "assumptions": [
-        "价格基准：67.75 HKD（2026-12-24，snap-quote，非交易所认证收盘）",
-        "财务分母：来自 Yahoo 批量报价原始字段（TTM EPS=0.46，Forward EPS=2.5488658，BVPS=29.166437），按供应商报价证券字段用于 HKD 敏感性，非价格÷PE倒推；本轮未逐项独立核实财报币种与ADR/ADS换算，不能仅凭quote.currency认定转换已核实"
+        "2027 年底每股净资产（推算）",
+        "报表和报价均用 HKD。",
+        "成熟芯片又过剩，利润接近零，家底不再变多。",
+        "往后每季平均赚约 0.8 亿美元，比第三季少（推算）。",
+        "涨价站得住，往后每季平均赚约 1.6 亿美元（推算）。"
       ],
       "missing": [
-        "缺少满足数据契约的主锚数值与可复算三情景输入",
-        "一手财报原件与交易所公告未在本批次逐家重读（使用冻结行情与原研究底稿）",
-        "DCF 股权自由现金流模型参数与资本开支预测未纳入本批次自动计值",
-        "报价币种HKD/财报币种USD与ADR/ADS每股字段的独立转换桥接待核；供应商比率内部一致不等于一手验证"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "snap-quote",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
-          "url": "src/data/companyMarketSnapshot.json",
+          "id": "filing-1",
+          "title": "华虹宏力 2026 年第三季度报告（港股版，美元）",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1105/2026110500668.pdf",
+          "asOf": "2026-11-05"
+        },
+        {
+          "id": "filing-2",
+          "title": "华虹宏力 2026 年第三季度报告（A 股版，人民币）",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1105/2026110501410_c.pdf",
+          "asOf": "2026-11-05"
+        },
+        {
+          "id": "filing-3",
+          "title": "华虹宏力配套募资发行完成公告",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1204/2026120402421_c.pdf",
+          "asOf": "2026-12-04"
+        },
+        {
+          "id": "filing-4",
+          "title": "华虹宏力买华力微的股份发行公告",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0911/2026091100437_c.pdf",
+          "asOf": "2026-09-11"
+        },
+        {
+          "id": "filing-5",
+          "title": "华虹宏力 2025 年年报（港股）",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0409/2026040901617.pdf",
+          "asOf": "2026-04-09"
+        },
+        {
+          "id": "filing-6",
+          "title": "华虹宏力回购 A 股方案",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1112/2026111201076_c.pdf",
+          "asOf": "2026-11-12"
+        },
+        {
+          "id": "filing-7",
+          "title": "芯片股下跌和美国出口管制议案的报道（媒体）",
+          "url": "https://finance.eastmoney.com/a/202612223961228191.html",
+          "asOf": "2026-12-22"
+        },
+        {
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
           "asOf": "2026-12-24"
-        },
-        {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
-        },
-        {
-          "id": "universe-hk",
-          "title": "原研究公司导出（情景倍数、业务画像与评级；hk 口径）",
-          "url": "public/research/comprehensive-valuation-2026-10-22/universe-hk.json",
-          "asOf": "2026-10-07"
-        },
-        {
-          "id": "hk-audit",
-          "title": "港股估值底稿与行业模型（2026-10-20 审计版本）",
-          "url": "public/research/hk-valuation-2026-10-20/audit.json",
-          "asOf": "2026-10-20"
-        },
-        {
-          "id": "lynch",
-          "title": "Lynch 增速与分类（原研究，2026-10-20 核验）",
-          "url": "public/data/lynch.json",
-          "asOf": "2026-10-20"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/build-company-valuations-international.py（Orca 国际市场批量脚本）",
-        "note": "程序化条件初稿：研究倍数未重估，财务分母取供应商原始字段并严格按披露输入重算；未逐家重读财报，不得标已复核"
-      },
-      "legacy": {
-        "rating": "观察",
-        "headline": "观察（估值初稿（未认证））：新厂爬坡提升毛利但折旧和资本投入仍关键，不能只看收入高增长。；估值：基准 -11%，ratio -0.21。仅为研究假设，不构成买卖建议。",
-        "note": "旧研究评级与旧价格判断，未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-25 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {
@@ -20806,45 +20820,57 @@
         "closeDate": "2026-12-24"
       },
       "value": {
-        "low": 24.06,
-        "base": 49.92,
-        "high": 84.7,
+        "low": 21.08,
+        "base": 30,
+        "high": 40,
         "kind": "future",
         "date": "2027-12-31",
-        "primaryMethod": "PE"
+        "primaryMethod": "PB"
       },
       "methods": [
         {
-          "name": "PE",
+          "name": "PB",
           "applicable": true,
-          "reason": "基准按 8 倍正常化盈利估值，保留控股结构和材料周期折价。集团已合并建滔积层板，不能再加一次所持股票市值。若原料短缺缓解，价差收窄会与投资亏损叠加。",
-          "formula": "每股盈利 × PE × 汇率。报表和报价均用 HKD。",
+          "reason": "市净率就是股价是每股净资产（公司家底）的几倍。不用市盈率，因为换一年利润就差一倍：每股 2.23、4.13、4.56 港元都说得通。2022–2025 年底市净率是 0.46、0.35、0.35、0.50 倍，中间约 0.41。基准取 0.4 倍；悲观取 0.31 倍，比每个年底都低；乐观取 0.5 倍，等于 2025 年底。换办法核对（推算）：拆开算便宜价约 22 港元，按市盈率约 17 到 21 港元，都更低。",
+          "formula": "每股净资产 × PB × 汇率。报表和报价均用 HKD。",
           "inputs": {
             "fiscalYear": "FY2027",
             "currency": "HKD",
             "fx": 1,
             "perShare": [
-              4.01,
-              6.24,
-              8.47
+              68,
+              75,
+              80
             ],
             "multiples": [
-              6,
-              8,
-              10
+              0.31,
+              0.4,
+              0.5
             ]
           },
           "sourceIds": [
             "filing-1",
             "filing-2",
             "filing-3",
-            "filing-4"
+            "filing-4",
+            "filing-5",
+            "filing-6",
+            "filing-7"
           ],
           "values": [
-            24.06,
-            49.92,
-            84.7
+            21.08,
+            30,
+            40
           ]
+        },
+        {
+          "name": "PE",
+          "applicable": false,
+          "reason": "尚无稳定的正常化盈利，市盈率不能说明经营价值。",
+          "formula": "",
+          "inputs": {},
+          "values": null,
+          "sourceIds": []
         },
         {
           "name": "PEG",
@@ -20854,27 +20880,18 @@
           "inputs": {},
           "values": null,
           "sourceIds": []
-        },
-        {
-          "name": "PB",
-          "applicable": false,
-          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
-          "formula": "",
-          "inputs": {},
-          "values": null,
-          "sourceIds": []
         }
       ],
-      "quality": "制造业质量偏多，但必须用正常化分部利润估值。现价叙事若隐含永久短缺则过满",
-      "pricing": "上半年归母利润 27.1 亿港元，投资公允价值损失约 12 亿港元。简单加回约为 39.1 亿港元，税项和少数股东分摊尚未调整。假设下半年正常化归母约 40 至 50 亿港元，全年约 80 至 90 亿港元。2027 年按价差收窄、温和回落、延续紧缺三种情况，分别假设归母 45、70、95 亿港元。",
-      "expectations": "若期末股价与报价相同，按基准 8 倍 PE 反推，每股盈利需达到 4.325 HKD。基准假设为 6.24，均非市场一致预期。",
-      "risk": "最大反证：玻纤布供需快速平衡，覆铜板分部月利润自高位回落超50%。阈值：连续两月覆铜板分部利润<5亿或H2分部业绩同比转负 公允价值：股权工具再度大幅亏损吞掉制造业利润。阈值：单期公允价值损益绝对值>当期归母的40% 重复计算/少数股东：把01888全额利润当作00148归母。上半年末集团持股 61.69%，其余 38.31% 由少数股东持有。若积层板全年归母 55 亿港元，按期末持股比例估算集团对应约 33.9 亿港元，实际还需考虑期内持股变化和合并抵销",
+      "quality": "打折是常年的事，不算捡漏。约 24 港元以下才值得重新算。",
+      "pricing": "6 月底 71.3 港元：归公司股东的家底 799.62 亿港元，除以 11.218 亿股。基准 75 港元，是再加上一年半里赚到、没分掉的利润。",
+      "expectations": "若期末股价与报价相同，按基准 0.4 倍 PB 反推，每股净资产需达到 86.500 HKD。基准假设为 75，均非市场一致预期。",
+      "risk": "最大反证：玻纤布一直缺，覆铜板高利润多留两年。 覆铜板涨价停下来，利润往下掉。 两百多亿港元股票债券跌价，家底跟着变小。 房子和商铺再减值。",
       "assumptions": [
-        "按2027财年归母净利润（研究主情景用剔除大额股权工具公允价值后的正常化口径）/已发行普通股1,121,781,736股（2026-11-30月报，无库存股）。期权约1.6%潜在稀释未计入分母",
+        "2027 年底每股净资产（推算）",
         "报表和报价均用 HKD。",
-        "2027正常化归母45亿/1,121,781,736≈4.01港元。玻纤布供给修复、ASP回落，制造业利润回到略高于FY2025剔除投资收益后的水平",
-        "2027正常化归母70亿/1,121,781,736≈6.24港元。AI需求仍在但价差自2026峰值温和回落，公允价值接近中性",
-        "2027正常化归母95亿/1,121,781,736≈8.47港元。短缺贯穿2027、特种玻纤布窑炉贡献增量，按上半年末 61.69% 的持股比例估算集团应占份额"
+        "股票债券跌约三成，每股少约 6 港元；留下的利润只补回一部分。",
+        "每年都赚钱、照常分红，股票不大赚也不大亏。",
+        "覆铜板的高利润多留一年，股票也没有亏。"
       ],
       "missing": [
         "未做独立现金流折现，缺少可比的多年一致盈利预测。"
@@ -20882,27 +20899,45 @@
       "sources": [
         {
           "id": "filing-1",
-          "title": "建滔集团有限公司2026年中期业绩公告",
+          "title": "建滔集团 2026 年中期业绩",
           "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0824/2026082400355.pdf",
           "asOf": "2026-08-24"
         },
         {
           "id": "filing-2",
-          "title": "建滔集团有限公司截至2025年12月31日止年度业绩公告",
-          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0316/2026031600344_c.pdf",
-          "asOf": "2026-03-16"
-        },
-        {
-          "id": "filing-3",
-          "title": "股份发行人的证券变动月报表（截至2026年11月30日）",
-          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1202/2026120201536.pdf",
-          "asOf": "2026-12-02"
-        },
-        {
-          "id": "filing-4",
           "title": "建滔集团 2026 年中期报告",
           "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0917/2026091701063.pdf",
           "asOf": "2026-09-17"
+        },
+        {
+          "id": "filing-3",
+          "title": "建滔集团 2025 年全年业绩",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0316/2026031600343.pdf",
+          "asOf": "2026-03-16"
+        },
+        {
+          "id": "filing-4",
+          "title": "建滔集团 2025 年年报",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0422/2026042201135.pdf",
+          "asOf": "2026-04-22"
+        },
+        {
+          "id": "filing-5",
+          "title": "建滔积层板 2026 年中期报告",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0917/2026091701077.pdf",
+          "asOf": "2026-09-17"
+        },
+        {
+          "id": "filing-6",
+          "title": "建滔集团收购观塘物业公告",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1113/2026111300951.pdf",
+          "asOf": "2026-11-13"
+        },
+        {
+          "id": "filing-7",
+          "title": "厚布涨价放慢的报道（媒体转述花旗）",
+          "url": "https://finance.eastmoney.com/a/202612093951075346.html",
+          "asOf": "2026-12-09"
         },
         {
           "id": "quote",
@@ -20914,7 +20949,7 @@
       "review": {
         "mode": "company",
         "by": "公司研究",
-        "note": "2026-12-17 按公司披露逐家建模，材料截至 12 月 16 日。后续报价刷新仅重算价差，不重新核准模型。"
+        "note": "2026-12-25 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {
@@ -21059,9 +21094,9 @@
         "closeDate": "2026-12-24"
       },
       "value": {
-        "low": 7.77,
-        "base": 15.75,
-        "high": 26.18,
+        "low": 6.5,
+        "base": 15.52,
+        "high": 28.35,
         "kind": "future",
         "date": "2027-12-31",
         "primaryMethod": "PE"
@@ -21070,33 +21105,37 @@
         {
           "name": "PE",
           "applicable": true,
-          "reason": "基准按 9 倍周期调整后盈利估值，已假设材料价差回落。若把单月利润直接乘十二，会同时高估销量和售价的持续性。新增供给快于需求时需下调盈利和倍数。",
+          "reason": "用市盈率。2022–2025 年底是 13.4、21.1、16.8、16.5 倍，中间 16.65。这些倍数没有去掉股票涨跌。倍数最高的 2023 年，利润正在最低处。现在利润在高处，基准只取 13.5 倍；悲观取 13 倍，比每个年底都低。换净资产核对，便宜价约 9.2 港元（推算），差不多。",
           "formula": "每股盈利 × PE × 汇率。报表和报价均用 HKD。",
           "inputs": {
             "fiscalYear": "FY2027",
             "currency": "HKD",
             "fx": 1,
             "perShare": [
-              1.11,
-              1.75,
-              2.38
+              0.5,
+              1.15,
+              2.1
             ],
             "multiples": [
-              7,
-              9,
-              11
+              13,
+              13.5,
+              13.5
             ]
           },
           "sourceIds": [
             "filing-1",
             "filing-2",
             "filing-3",
-            "filing-4"
+            "filing-4",
+            "filing-5",
+            "filing-6",
+            "filing-7",
+            "filing-8"
           ],
           "values": [
-            7.77,
-            15.75,
-            26.18
+            6.5,
+            15.52,
+            28.35
           ]
         },
         {
@@ -21118,16 +21157,16 @@
           "sourceIds": []
         }
       ],
-      "quality": "经营证据强，但必须按周期股峰值盈利折价。分歧点在短缺能持续几个季度",
-      "pricing": "上半年归母约 28.9 亿港元，含公允价值损失约 2.69 亿港元。七月利润约 11 亿港元，不按单月直线外推。假设下半年月均归母为 7 至 9 亿港元，全年约 71 至 83 亿港元。2027 年若材料价差大幅收窄、温和回落或高位延续，分别假设归母 35、55、75 亿港元。",
-      "expectations": "若期末股价与报价相同，按基准 9 倍 PE 反推，每股盈利需达到 2.329 HKD。基准假设为 1.75，均非市场一致预期。",
-      "risk": "最大反证：短缺结束，月利润从约11亿台阶回落。阈值：单月利润连续两月低于4亿，或H2毛利率较H1回落>8个百分点 关联方：集团PCB去库存导致内部订单骤降。阈值：对建滔集团附属公司销售同比<-20% 扩产与负债：资本开支抬升折旧与利息，高景气结束时利润率双杀",
+      "quality": "跌了八成，还是没到便宜。约 9.5 港元以下才值得重新算。",
+      "pricing": "最近十二个月约 1.36 港元（推算），在高处。2017–2025 年平均约 0.91 港元；现在产量多了两成多，基准取 1.15 港元（推算）。",
+      "expectations": "若期末股价与报价相同，按基准 13.5 倍 PE 反推，每股盈利需达到 1.553 HKD。基准假设为 1.15，均非市场一致预期。",
+      "risk": "最大反证：玻纤布缺到 2028 年，高利润留得更久。 同行新厂 2027 年下半年起集中投产，供货变多（媒体转述分析师）。 铜价和布价跌，手里的存货跟着贬值（判断）。 母公司再卖股份。",
       "assumptions": [
-        "按2027财年归母净利润（主情景剔除大额FVTPL后的经营正常化口径）/已发行普通股3,151,450,000股（2026-11-30月报）。期权约1.3%潜在稀释未计入分母",
+        "2027 年每股基本利润，去掉股票涨跌（约 31.51 亿股）",
         "报表和报价均用 HKD。",
-        "2027正常化归母35亿/3,151,450,000≈1.11港元。供给修复、ASP回落，盈利靠近略高于FY2025的水平",
-        "2027正常化归母55亿/3,151,450,000≈1.75港元。AI需求仍在、价差自峰值温和回落，特种料占比提升部分对冲",
-        "2027正常化归母75亿/3,151,450,000≈2.38港元。短缺延续、窑炉/铜箔项目贡献结构溢价"
+        "涨价停了，同行新产能出来，利润比最近一年少六成多。",
+        "价格慢慢回落，靠产量多，利润比最近一年少约一成半。",
+        "玻纤布一直缺，利润接近 2021 年最高的每股 2.17 港元。"
       ],
       "missing": [
         "未做独立现金流折现，缺少可比的多年一致盈利预测。"
@@ -21135,27 +21174,51 @@
       "sources": [
         {
           "id": "filing-1",
-          "title": "建滔积层板控股有限公司2026年中期业绩公告",
+          "title": "建滔积层板 2026 年中期业绩",
           "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0824/2026082400351.pdf",
           "asOf": "2026-08-24"
         },
         {
           "id": "filing-2",
-          "title": "建滔积层板控股有限公司截至2025年12月31日止年度业绩公告",
-          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0316/2026031600350_c.pdf",
-          "asOf": "2026-03-16"
+          "title": "建滔积层板 2026 年中期报告",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0917/2026091701077.pdf",
+          "asOf": "2026-09-17"
         },
         {
           "id": "filing-3",
-          "title": "股份发行人的证券变动月报表（截至2026年11月30日）",
-          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1202/2026120201609.pdf",
-          "asOf": "2026-12-02"
+          "title": "建滔积层板 2025 年全年业绩",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0316/2026031600349.pdf",
+          "asOf": "2026-03-16"
         },
         {
           "id": "filing-4",
+          "title": "建滔积层板 2022 年全年业绩",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0327/2023032700224.pdf",
+          "asOf": "2023-03-27"
+        },
+        {
+          "id": "filing-5",
           "title": "建滔集团 2026 年中期报告",
           "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0917/2026091701063.pdf",
           "asOf": "2026-09-17"
+        },
+        {
+          "id": "filing-6",
+          "title": "厚布涨价放慢的报道（媒体转述花旗）",
+          "url": "https://finance.eastmoney.com/a/202612093951075346.html",
+          "asOf": "2026-12-09"
+        },
+        {
+          "id": "filing-7",
+          "title": "覆铜板供需和扩产的报道（证券时报）",
+          "url": "https://finance.eastmoney.com/a/202612233961624063.html",
+          "asOf": "2026-12-23"
+        },
+        {
+          "id": "filing-8",
+          "title": "玻纤布价格和扩产的报道（红星资本局）",
+          "url": "https://finance.eastmoney.com/a/202612243963440168.html",
+          "asOf": "2026-12-24"
         },
         {
           "id": "quote",
@@ -21167,7 +21230,7 @@
       "review": {
         "mode": "company",
         "by": "公司研究",
-        "note": "2026-12-17 按公司披露逐家建模，材料截至 12 月 16 日。后续报价刷新仅重算价差，不重新核准模型。"
+        "note": "2026-12-25 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {

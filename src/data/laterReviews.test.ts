@@ -11,6 +11,8 @@ import { CHEAP_CN_REPORT, CHEAP_CN_REVIEW_DATE } from './coverage202612/priority
 import { cheapCnRows } from './coverage202612/priorityCheapCnRows'
 import { LEFT_US_REPORT, LEFT_US_REVIEW_DATE } from './coverage202612/priorityLeftUs'
 import { leftUsRows } from './coverage202612/priorityLeftUsRows'
+import { NEXT_REPORT, NEXT_REVIEW_DATE } from './coverage202612/priorityNext'
+import { nextRows } from './coverage202612/priorityNextRows'
 import type { HoldingStudy } from './coverage202612/holdings'
 import { studyValuation } from './coverage202612/valuation'
 import { researchDateOf } from '../features/signals/reportFreshness'
@@ -69,6 +71,19 @@ const BATCHES: Batch[] = [
       'us:NOC': [21.4, 20.1, 18.0, 21.6], 'us:STZ': [21.8, 20.0, 16.0, 11.7],
     },
     noOld: [],
+    cheap: [],
+  },
+  {
+    name: '看着离便宜不远的十四家，加上建滔和华虹', rows: nextRows, report: NEXT_REPORT, date: NEXT_REVIEW_DATE,
+    // 建滔集团、华虹是市净率；华虹 A 股 2023 年才上市
+    yearEnd: {
+      'us:LOW': [14.4, 17.0, 20.6, 19.6], 'us:AZO': [21.0, 19.5, 21.4, 23.4], 'us:AVY': [19.8, 25.6, 19.8, 19.1], 'us:PNR': [12.2, 19.4, 23.2, 21.2],
+      'us:GL': [12.1, 11.5, 9.3, 10.6], 'adr:FUTU': [15.6, 14.0, 16.0, 15.9], 'cn:603799': [22.4, 18.2, 13.1, 22.4], 'cn:000708': [14.3, 13.5, 11.6, 14.1],
+      'cn:002444': [15.7, 16.0, 16.8, 17.5], 'cn:002430': [34.4, 25.6, 24.9, 32.1], 'cn:600763': [93.4, 51.0, 40.0, 36.3], 'cn:002461': [33.3, 31.4, 28.7, 24.7],
+      'cn:603899': [44.1, 24.9, 22.7, 22.2], 'cn:002262': [28.4, 27.0, 21.6, 23.2], 'hk:00148': [0.46, 0.35, 0.35, 0.5], 'hk:01888': [13.4, 21.1, 16.8, 16.5],
+      'hk:01347': [1.51, 0.66, 0.77, 2.5], 'cn:688347': [1.69, 1.83, 4.15],
+    },
+    noOld: ['adr:FUTU', 'cn:002444', 'cn:603899'],
     cheap: [],
   },
 ]

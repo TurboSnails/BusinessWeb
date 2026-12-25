@@ -63,7 +63,7 @@ describe('全公司估值交付数据', () => {
           }
           // 逐家建模的每股数值仍用报表币，独立核对预测财年、报价换算和三档价。
           if (Array.isArray(inputs.perShare)) {
-            expect(['PE', 'PS']).toContain(method.name)
+            expect(['PE', 'PS', 'PB']).toContain(method.name)
             // 取最接近 2027 年底的财年。OKTA、MRVL、NVDA 的 2028 财年都在 2028 年 1 月底结束（MRVL 为 2027-02 至 2028-01），赛富时、欧特克、Workday、沃尔玛也在 1 月底，美敦力在 4 月底，甲骨文在 5 月底，好未来在 2 月底、印孚瑟斯在 3 月底
             const fiscalYears: Record<string, string> = { 'us:OKTA': 'FY2028', 'us:MRVL': 'FY2028', 'us:NVDA': 'FY2028', 'us:MDT': 'FY2028', 'us:CRM': 'FY2028', 'us:ADSK': 'FY2028', 'us:WDAY': 'FY2028', 'us:ORCL': 'FY2028', 'us:WMT': 'FY2028', 'adr:INFY': 'FY2028', 'adr:TAL': 'FY2028' }
             expect(inputs.fiscalYear).toBe(fiscalYears[r.key] ?? 'FY2027')

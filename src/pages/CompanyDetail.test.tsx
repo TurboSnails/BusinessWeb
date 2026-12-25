@@ -273,14 +273,13 @@ describe('深色块不把失效的数当结论', () => {
     expect(document.querySelector('[data-signal=scenario]')!.textContent).toContain('财报日期没读到')
     expect(document.getElementById('cd-valuation-roles')!.closest('details')!.querySelector('summary')!.textContent).toMatch(/财报日期没读到，只作参考/)
   }, 20_000)
-  it('综合估值没有兑现日：重点块改放研究三档，和一句话结论同一套；综合估值只留一句', async () => {
+  it('综合估值没有兑现日：重点块改放研究三档，和一句话结论同一套；没采用的那套只在估值标签', async () => {
     await renderAt('/research-notes/us/GRMN')
     await h1('佳明')
     await waitFor(() => expect(hero().querySelector('.cd-scenarios')?.getAttribute('data-source')).toBe('research'))
     expect(hero().querySelectorAll('.cd-scenarios__cell')).toHaveLength(3)
-    const other = hero().querySelector('.cd-hero__other')!
-    expect(other.textContent).toMatch(/程序另算了一套：低 .+ \/ 基准 .+ \/ 高 .+没写哪年能到这个价，没有采用/)
-    expect(other.querySelector('a')!.getAttribute('href')).toBe('#company-valuation')
+    expect(hero().textContent).not.toContain('程序另算')
+    expect(document.getElementById('cd-valuation-roles')!.querySelectorAll('li').length).toBeGreaterThan(1)
     const line = document.getElementById('cd-valuation-roles')!.closest('details')!.querySelector('summary')!.textContent!
     expect(line).toMatch(/原研究情景|研究情景/)
   }, 20_000)

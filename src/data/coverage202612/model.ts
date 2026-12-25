@@ -16,7 +16,7 @@ export interface Study extends Narrative {
   discipline: Required<Omit<NonNullable<Company['discipline']>, 'zone'>>
   sources: { title: string; url: `https://${string}`; asOf: string; locator: string }[]
   model: {
-    method: 'PE' | 'PS'
+    method: 'PE' | 'PS' | 'PB'
     currency: ScenarioCurrency
     /** 报表币换交易币的汇率。只有新一批港股复核会写；不写时人民币换港元沿用旧研究的 1.10 */
     fx?: number
@@ -36,7 +36,7 @@ export function priceStudy({ key, model }: Study) {
   const currency = key.startsWith('hk:') ? 'HKD' : key.startsWith('cn:') ? 'CNY' : 'USD'
   const fx = currency === model.currency ? 1 : model.fx ?? (currency === 'HKD' && model.currency === 'CNY' ? 1.10 : null)
   if (!fx) throw new Error(`缺少汇率假设 ${key} ${model.currency}/${currency}`)
-  const unit = model.method === 'PE' ? '每股盈利' : '每股收入'
+  const unit = MODEL_WORDS[model.method].unit
   const fxNote = fx === 1 ? `报表和报价均用 ${currency}。`
     : model.fx ? `按 2026-12-24 的汇率，1 ${model.currency === 'USD' ? '美元' : '元人民币'}约合 ${fx.toFixed(2)} ${MONEY_UNIT[currency]}。汇率变动 5%，其余条件不变时情景价同比例变动。`
       : '按研究假设 1 元人民币折合 1.10 港元。汇率变动 5%，其余条件不变时情景价同比例变动。'
@@ -47,11 +47,16 @@ export function priceStudy({ key, model }: Study) {
   return { currency, values, fx, fxNote, unit } as const
 }
 
+/** 三种算法各乘什么；PB 用在盈利忽高忽低、只能看家底的公司 */
+const MODEL_WORDS: Record<Study['model']['method'], { unit: string; multiple: string }> = {
+  PE: { unit: '每股盈利', multiple: '市盈率' }, PS: { unit: '每股收入', multiple: '市销率' }, PB: { unit: '每股净资产', multiple: '市净率' },
+}
+
 /** 币种的中文单位；页面上不写 CNY、USD */
 export const MONEY_UNIT: Record<string, string> = { CNY: '元', USD: '美元', HKD: '港元' }
 /** 「每股盈利 0.78 元 × 17.5 倍市盈率」 */
-export const caseText = (unit: string, c: { driver: number; multiple: number }, model: { currency: string; method: string }): string =>
-  `${unit} ${c.driver} ${MONEY_UNIT[model.currency] ?? model.currency} × ${c.multiple} 倍${model.method === 'PS' ? '市销率' : '市盈率'}`
+export const caseText = (unit: string, c: { driver: number; multiple: number }, model: { currency: string; method: Study['model']['method'] }): string =>
+  `${unit} ${c.driver} ${MONEY_UNIT[model.currency] ?? model.currency} × ${c.multiple} 倍${MODEL_WORDS[model.method].multiple}`
 
 export function applyCoverage(company: Company, study?: Study): Company {
   // 只接管该证券的名单占位行。后续写入的实质研究优先，不覆盖别的市场或人工模型。

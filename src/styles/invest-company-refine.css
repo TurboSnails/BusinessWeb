@@ -29,7 +29,6 @@
 .cd-page .cd-hero .cd-rating-src { margin-top: 4px; }
 .cd-page .cd-hero .cd-rating[data-tone] { color: var(--rf-hero-accent); }
 .cd-page .cd-hero__why { margin-top: 6px; color: var(--rf-hero-text); }
-.cd-page .cd-hero__other { margin-top: 10px; }
 .cd-odds { display: flex; flex-wrap: wrap; gap: 6px 30px; margin: 12px 0 4px; }
 .cd-hero dd .rf-sub { display: block; }
 .cd-odds dd, .cd-hero dl dd { margin: 0; }

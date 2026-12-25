@@ -63,8 +63,9 @@ test('没复核过的写电脑粗算的便宜价；复核过的只写复核结�
 test('没有逐家复核、但专题笔记给过便宜价的公司，用笔记的日期和便宜价', () => {
   const read = path => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8')).items
   const [notes, refs] = [read('../src/data/noteOverrides.json'), read('../public/data/company-refs.json')]
-  assert.deepEqual(refs['hk:01347'].w, { d: '2026-12-06', g: 40 }) // 华虹半导体港股
-  assert.deepEqual(refs['hk:00981'].w, { d: '2026-12-25', g: 29.41 }) // 中芯国际港股：笔记之后又重算过，用新的
+  assert.deepEqual(refs['hk:01801'].w, { d: '2026-12-06', g: 66.7 }) // 信达生物
+  assert.deepEqual(refs['hk:00981'].w, { d: '2026-12-25', g: 29.41 }) // 中芯国际、华虹港股：笔记之后又重算过，用新的
+  assert.deepEqual(refs['hk:01347'].w, { d: '2026-12-25', g: 25.73 })
   for (const [key, note] of Object.entries(notes)) {
     if (!refs[key] || !note.rating || note.superseded) continue
     assert.deepEqual(refs[key].w, note.barValue ? { d: note.noteDate, g: note.barValue } : undefined, key)

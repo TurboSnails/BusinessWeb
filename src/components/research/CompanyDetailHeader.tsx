@@ -8,7 +8,7 @@ import type { ReportFreshness } from '../../features/signals/reportFreshness'
 import { ChevronRight } from 'lucide-react'
 import CandidateButton from '../CandidateButton'
 import { CompanyIcon } from '../CompanyIcon'
-import { heroOutdated, heroScenario, heroStatus, signedPct, splitPrice, splitRating, type HeroScenario } from './companyHero'
+import { heroScenario, heroStatus, signedPct, splitPrice, splitRating, type HeroScenario } from './companyHero'
 import { ValuationRolesPanel } from './HeaderStatus'
 import type { ValuationRole } from './valuationRoles'
 import {
@@ -279,7 +279,7 @@ function MetaLine({ meta }: { meta?: CompanyDetailMetaDates }): JSX.Element | nu
   return (
     <p className={meta.priceAgeStale ? 'cd-meta-line is-stale' : 'cd-meta-line'} role="status">
       {parts.join(' · ')}
-      {meta.priceAgeStale ? ' · 盈亏比与买入价按这个价格算，重新取价后再用' : ''}
+      {meta.priceAgeStale ? ' · 便宜价和离现价多远都按这个价格算，重新取价后再用' : ''}
     </p>
   )
 }
@@ -310,16 +310,16 @@ function headerModel(props: CompanyDetailHeaderProps) {
 
 const sourceName = (bundle: HeaderScenarioBundle): string => bundle.sourceLabel.split(' · ')[0]
 
-function Odds({ view, note, currency, bearLabel }: { bearLabel: string; view: HeroScenario; note?: NoteOverride; currency?: string }): JSX.Element | null {
+function Odds({ view, note, currency }: { view: HeroScenario; note?: NoteOverride; currency?: string }): JSX.Element | null {
   const o = view.odds
   if (!o) return null
   const tone = (v: number): string | undefined => (Math.abs(v) < 0.0005 ? undefined : v > 0 ? 'rf-up' : 'rf-down')
   return (
     <>
       <dl className="cd-odds">
-        <div className="rf-metric rf-metric--lg"><dt className="rf-sub">到基准</dt><dd><b className={tone(o.toBase)}>{signedPct(o.toBase)}</b></dd></div>
-        <div className="rf-metric rf-metric--lg"><dt className="rf-sub">到{bearLabel === '低' ? '低档' : bearLabel}</dt><dd><b className={tone(o.toBear)}>{signedPct(o.toBear)}</b></dd></div>
-        <div className="rf-metric rf-metric--lg"><dt className="rf-sub">盈亏比</dt><dd><b>{o.ratio === null ? '—' : `${o.ratio.toFixed(2)} : 1`}</b></dd></div>
+        <div className="rf-metric rf-metric--lg"><dt className="rf-sub">离正常价</dt><dd><b className={tone(o.toBase)}>{signedPct(o.toBase)}</b></dd></div>
+        <div className="rf-metric rf-metric--lg"><dt className="rf-sub">离最坏价</dt><dd><b className={tone(o.toBear)}>{signedPct(o.toBear)}</b></dd></div>
+        <div className="rf-metric rf-metric--lg"><dt className="rf-sub">往上是往下的</dt><dd><b>{o.ratio === null ? '—' : `${o.ratio.toFixed(o.ratio < 0.1 ? 2 : 1)} 倍`}</b></dd></div>
       </dl>
       <p className="rf-sub">
         {o.note && `${o.note}。`}便宜价{note?.rating && note.bar ? ` ${note.bar}` : `约 ${formatMoneyAmount(Number(o.threshold.toFixed(2)), currency)}`}{o.drop > 0 ? `，还要再跌 ${Math.max(1, Math.round(o.drop * 100))}%：到了那里，往上的空间才有往下的两倍。` : '，现在已经到了：往上的空间有往下的两倍。先看最新消息和财报，'}不等于可以买
@@ -330,7 +330,7 @@ function Odds({ view, note, currency, bearLabel }: { bearLabel: string; view: He
 
 /**
  * 重点块放哪套估价：程序另算的综合估值没有兑现日、或待核没采用时，改放研究里的三档，
- * 和下面「一句话结论」用同一套数；综合估值只留一句，推导仍在估值标签。
+ * 和下面「一句话结论」用同一套数；没采用的那套不在首屏列数，去估值标签看（几套估值怎么看）。
  */
 function heroBundleOf(props: CompanyDetailHeaderProps, model: ReturnType<typeof headerModel>): { bundle: HeaderScenarioBundle; swapped: boolean } {
   const { bundle, twoSets, timing, researchTriple, researchLabel } = model
@@ -354,15 +354,13 @@ export default function CompanyDetailHeader(props: CompanyDetailHeaderProps): JS
     back, metaDates, freshnessNotice, freshness, freshnessStatus, unverified, researchTag, verdict,
   } = props
   const model = headerModel(props)
-  const { researchLabel, researchTriple, twoSets, noteEmpty } = model
+  const { researchLabel, noteEmpty } = model
   const { bundle, swapped } = heroBundleOf(props, model)
   const timing = swapped ? undefined : model.timing
-  const spare = swapped ? model.bundle : null
   // 只有一套情景时统一叫「悲观 / 基准 / 乐观」，与三情景表同名
   const { bear, bull } = bundle.triple
   const shown = bundle.oneSet ? { ...bundle.triple, bear: bear && { ...bear, label: '悲观' }, bull: bull && { ...bull, label: '乐观' } } : bundle.triple
   const view = heroScenario({ bundle, price, priceStale: metaDates?.priceAgeStale, quoteCurrency: currency, scenarios, freshness, freshnessStatus, noteDate: note?.noteDate, timing: timing?.kind })
-  const outdated = !!heroOutdated(bundle.source, freshness, note?.noteDate)
   const status = heroStatus(freshness, freshness ? freshnessStatus : 'ready')
   const alert = freshness?.kind === 'stale' || freshness?.kind === 'note'
   const { label: ratingLabel, note: ratingText } = splitRating(rating)
@@ -449,18 +447,7 @@ export default function CompanyDetailHeader(props: CompanyDetailHeaderProps): JS
               />
             )}
             {view.reason && bundle.source !== 'valuation-unreliable' && <p className="rf-sub cd-hero__why">{view.reason}。</p>}
-            <Odds view={view} note={note} currency={bundle.currency} bearLabel={shown.bear?.label ?? '悲观'} />
-            {spare && (
-              <p className="rf-sub cd-hero__other">
-                程序另算了一套：低 {displayOf(spare.triple.bear?.parsed)} / 基准 {displayOf(spare.triple.base?.parsed)} / 高 {displayOf(spare.triple.bull?.parsed)}。
-                {(spare.unreliableReasons ?? []).map(r => r.short).join('；') || '没写哪年能到这个价'}，没有采用。<a className="rn-link" href="#company-valuation">怎么算的</a>
-              </p>
-            )}
-            {!swapped && twoSets && researchTriple.base && (
-              <p className="rf-sub cd-hero__other">
-                页面另有{researchLabel}，基准 {researchTriple.base.display}{outdated ? '，同样早于最近财报' : ''}；两套不合并。<a className="rn-link" href="#cd-valuation-roles">怎么看</a>
-              </p>
-            )}
+            <Odds view={view} note={note} currency={bundle.currency} />
           </div>
         </div>
         <dl className="rf-hero__cells">

@@ -284,8 +284,8 @@ it('两分类40家公司在初始与异步数据都显示原件复核，亏损�
   expect(rows.find(c => c.code === '688772')?.sector).toBe('工业') // 珠海冠宇：中证 工业-电池
   for (const company of rows) {
     expect(company.auto).toBe(false)
-    // 华阳、伯特利 2026-12-25 按三季报复核：10-07 的结论移进存档行
-    const reviewed = ['002906', '603596'].includes(company.code)
+    // 华阳、伯特利、华友 2026-12-25 按三季报复核：10-07 的结论移进存档行
+    const reviewed = ['002906', '603596', '603799'].includes(company.code)
     expect(reviewed ? company.metrics.find(([key]) => key === '上轮研究期别')?.[1] : company.asOf).toContain('2026-10-07')
     expect(company.metrics.some(([key]) => key === (reviewed ? '上轮结论存档' : '估值认证'))).toBe(true)
     expect(company.scenarios).toHaveLength(3)

@@ -50,16 +50,16 @@ describe('heroScenario：哪些数可以当结论突出', () => {
     const hkd = [{ price: { status: 'ok', value: 550, currency: 'HKD' } as ScenarioPrice }]
     expect(run({ bundle: bundle({ source: 'research' }), scenarios: hkd }).mode).toBe('text')
   })
-  it('没有情景价：none；情景是区间：画条但不算盈亏比', () => {
+  it('没有情景价：none；情景是区间：画条但不算倍数', () => {
     expect(run({ bundle: bundle({ source: 'none', triple: {} }) }).mode).toBe('none')
     const range: ScenarioEntry = { label: '基准', display: '$500–600', parsed: { kind: 'range', low: 500, high: 600, display: '$500–600' } }
     const v = run({ bundle: bundle({ triple: { ...bundle().triple, base: range } }) })
     expect([v.mode, v.odds]).toEqual(['full', undefined])
   })
-  it('现价在区间外：没有盈亏比，写明原因', () => {
+  it('现价在区间外：不算倍数，写明原因', () => {
     const at = (price: number) => run({ price, bundle: bundle({ price }) }).odds!
-    expect(at(600)).toMatchObject({ ratio: null, note: '现价已到或高于基准，没有盈亏比' })
-    expect(at(300)).toMatchObject({ ratio: null, note: '现价已到或低于悲观，情景待重估' })
+    expect(at(600)).toMatchObject({ ratio: null, note: '现价已经到了正常价，往上没有空间' })
+    expect(at(300)).toMatchObject({ ratio: null, note: '现价已经低于最坏价，要重新估' })
   })
   it('估值记录的价格与页首现价不同：不给赔率', () => {
     expect(run({ price: 500 })).toMatchObject({ mode: 'muted' })
@@ -89,7 +89,7 @@ describe('赔率只在研究有效、现价有效、币种单位一致时出现'
     stale: { freshness: stale, freshnessStatus: 'ready' as const },
     current: { freshness: current, freshnessStatus: 'ready' as const },
   }
-  const why = { loading: '正在核对', failed: '财报日期没读到，无法确认研究是否过期，情景只作参考', stale: '财报前' }
+  const why = { loading: '正在核对', failed: '财报日期没读到，无法确认研究是否过期，情景只作参考', stale: '财报以前' }
   const rows = (Object.keys(reports) as (keyof typeof reports)[]).flatMap(report =>
     (['undated', 'future', 'present'] as const).flatMap(timing => [false, true].map(priceStale => ({ report, timing, priceStale }))))
 
@@ -97,7 +97,7 @@ describe('赔率只在研究有效、现价有效、币种单位一致时出现'
     const v = run({ ...reports[report], timing, priceStale })
     if (timing === 'undated') {
       expect(v.mode).toBe('text')
-      expect(v.reason).toContain('没有兑现日')
+      expect(v.reason).toContain('没写哪年能到这个价')
       expect(v.odds).toBeUndefined()
     } else if (report === 'current' && !priceStale) {
       expect(v.mode).toBe('full')
@@ -113,7 +113,7 @@ describe('赔率只在研究有效、现价有效、币种单位一致时出现'
   })
   it('财报数据只读到一份，但这家公司已能判断新旧：照判断结果来', () => {
     expect(run({ freshnessStatus: 'failed' }).mode).toBe('full')
-    expect(run({ freshness: stale, freshnessStatus: 'failed' }).reason).toContain('财报前')
+    expect(run({ freshness: stale, freshnessStatus: 'failed' }).reason).toContain('财报以前')
   })
   it('笔记情景不受综合估值的时点影响', () => {
     expect(run({ bundle: bundle({ source: 'note' }), timing: 'undated' }).mode).toBe('full')

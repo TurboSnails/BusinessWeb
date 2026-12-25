@@ -72,29 +72,29 @@ export function heroScenario(input: HeroScenarioInput): HeroScenario {
     ? scenarios?.find(s => s.price.status === 'ok' && s.price.currency)?.price.currency ?? undefined
     : bundle.currency
   if (quoteCurrency && scenarioCurrency && scenarioCurrency !== quoteCurrency) {
-    return { mode: 'text', reason: `情景价按${currencyName(scenarioCurrency)}计，现价按${currencyName(quoteCurrency)}计，没有换算，不算赔率` }
+    return { mode: 'text', reason: `情景价按${currencyName(scenarioCurrency)}计，现价按${currencyName(quoteCurrency)}计，没有换算，没法比` }
   }
-  if (!drawable.every(Boolean)) return { mode: 'text', reason: '三档情景不全，不画区间，不算赔率' }
-  if (!price) return { mode: 'text', reason: '没有可用的现价，不算赔率' }
+  if (!drawable.every(Boolean)) return { mode: 'text', reason: '三个价不全，没法比' }
+  if (!price) return { mode: 'text', reason: '没有可用的现价，没法比' }
   const basePoint = pointOf(base)
   const bearPoint = pointOf(bear)
   // 与决策信号同一条口径检查：差 10 倍以上多半是单位不同
   if (basePoint !== undefined && (basePoint < price * 0.1 || basePoint > price * 10)) {
-    return { mode: 'text', reason: '情景价与现价相差 10 倍以上，单位可能不同，不算赔率' }
+    return { mode: 'text', reason: '情景价与现价相差 10 倍以上，单位可能不同，没法比' }
   }
   const outdated = !!heroOutdated(bundle.source, freshness, noteDate)
   // 没有兑现日就不能和今天的价格比：只列三个价，不画现价位置
   if (timing === 'undated' && bundle.source === 'valuation') {
-    return { mode: 'text', reason: `没有兑现日，不和现价比较，不算涨跌幅与盈亏比${outdated ? '；情景也早于最近财报，只作参考' : ''}` }
+    return { mode: 'text', reason: `没写哪年能到这个价，不和现价比${outdated ? '；情景也早于最近财报，只作参考' : ''}` }
   }
-  if (outdated) return { mode: 'muted', reason: '财报前的情景，只作参考，不算赔率' }
-  if (freshnessStatus === 'loading') return { mode: 'muted', reason: '正在核对最近财报日，核对后再显示赔率' }
+  if (outdated) return { mode: 'muted', reason: '这几个价是财报以前估的，只作参考' }
+  if (freshnessStatus === 'loading') return { mode: 'muted', reason: '正在核对最近财报日，核对完再比' }
   if (reportUnread(freshness, freshnessStatus)) return { mode: 'muted', reason: '财报日期没读到，无法确认研究是否过期，情景只作参考' }
-  if (priceStale) return { mode: 'muted', reason: '现价已过期，重新取价后再看赔率' }
+  if (priceStale) return { mode: 'muted', reason: '现价已过期，重新取价后再比' }
   if (bundle.price !== undefined && Math.abs(bundle.price / price - 1) > 0.005) {
-    return { mode: 'muted', reason: `估值记录用的价格是 ${formatMoneyAmount(bundle.price, bundle.currency)}，与页首现价不同，先核对再看赔率` }
+    return { mode: 'muted', reason: `估值记录用的价格是 ${formatMoneyAmount(bundle.price, bundle.currency)}，与页首现价不同，先核对再比` }
   }
-  if (basePoint === undefined || bearPoint === undefined || basePoint <= bearPoint) return { mode: 'full', reason: '情景价是区间，不算盈亏比' }
+  if (basePoint === undefined || bearPoint === undefined || basePoint <= bearPoint) return { mode: 'full', reason: '估的是一个范围，不算倍数' }
   const between = price > bearPoint && price < basePoint
   return {
     mode: 'full',
@@ -104,7 +104,7 @@ export function heroScenario(input: HeroScenarioInput): HeroScenario {
       ratio: between ? (basePoint - price) / (price - bearPoint) : null,
       threshold: (basePoint + 2 * bearPoint) / 3,
       drop: 1 - (basePoint + 2 * bearPoint) / 3 / price,
-      ...(between ? {} : { note: price >= basePoint ? '现价已到或高于基准，没有盈亏比' : '现价已到或低于悲观，情景待重估' }),
+      ...(between ? {} : { note: price >= basePoint ? '现价已经到了正常价，往上没有空间' : '现价已经低于最坏价，要重新估' }),
     },
   }
 }

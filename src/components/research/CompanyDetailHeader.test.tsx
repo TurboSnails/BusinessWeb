@@ -86,7 +86,7 @@ describe('CompanyDetailHeader', () => {
     expect(bar.querySelectorAll('.cd-scenarios__amt').length).toBe(3)
   })
 
-  it('综合估值没写哪年兑现：重点块放研究三档，综合估值只留一句', () => {
+  it('综合估值没写哪年兑现：重点块只放研究三档，没采用的那套不在首屏列数', () => {
     render(
       <MemoryRouter>
         <CompanyDetailHeader {...base} price={260} currency="USD" valuation={valuation}
@@ -96,7 +96,7 @@ describe('CompanyDetailHeader', () => {
     const bar = screen.getByRole('img', { name: /现价/ })
     expect(bar.getAttribute('data-source')).toBe('research')
     expect(bar.textContent).toContain('$317')
-    expect(document.querySelector('.cd-hero__other')!.textContent).toBe('程序另算了一套：低 $280 / 基准 $348.9 / 高 $420。没写哪年能到这个价，没有采用。怎么算的')
+    expect(document.querySelector('.cd-hero')!.textContent).not.toMatch(/348\.9|程序另算/)
   })
 
   it('综合估值写了兑现日：折溢价与刻度都用估值基准，不混用研究情景', () => {
@@ -274,8 +274,6 @@ describe('CompanyDetailHeader', () => {
     expect(screen.queryByText(/现价高于基准情景价|现价低于基准情景价|现价接近基准情景价/)).toBeNull()
     expect(screen.getByRole('img').getAttribute('data-source')).toBe('research')
     expect(screen.getByText('$80')).toBeTruthy()
-    const other = document.querySelector('.cd-hero__other')!
-    expect(other.textContent).toMatch(/基准 \$464\.95 .*现价与基准相差过大.*没有采用/)
-    expect(screen.getByRole('link', { name: '怎么算的' }).getAttribute('href')).toBe('#company-valuation')
+    expect(document.querySelector('.cd-hero')!.textContent).not.toMatch(/464\.95|程序另算/)
   })
 })

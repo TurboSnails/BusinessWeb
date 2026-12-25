@@ -36,7 +36,7 @@ describe('12 月按最新财报看过、只有三档价的公司', () => {
   })
 
   it('真实数据：不再写「没仔细看过」「电脑粗算」，提醒和搜索用的也是看过的价', async () => {
-    for (const [market, codes] of [['cn', ['000333', '600985', '000831']], ['hk', ['00148', '06869']], ['us', ['OKTA', 'TWLO']]] as const) {
+    for (const [market, codes] of [['cn', ['000333', '600985', '000831']], ['hk', ['02018', '06869']], ['us', ['OKTA', 'TWLO']]] as const) {
       const list = await buildResolvedCompanies(market, read, [...codes])
       for (const code of codes) {
         const c = list.get(code)!, r = recentReviewOf(c)!, ref = refs[`${market}:${code}`]

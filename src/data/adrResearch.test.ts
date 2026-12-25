@@ -27,6 +27,7 @@ const REVIEWED: Record<string, string> = {
   ...Object.fromEntries(['TCOM', 'ZTO', 'BILI', 'ASML', 'SAP'].map(code => [code, `research/cond-refresh-2026-12-25/index.html#adr-${code}`])),
   TME: 'research/radar-refresh-2026-12-25/index.html#adr-TME',
   HSBC: 'research/blue-refresh-2026-12-25/index.html#adr-HSBC',
+  FUTU: 'research/next-refresh-2026-12-25/index.html#adr-FUTU',
   ...Object.fromEntries(['VALE', 'VIPS', 'MNSO', 'EDU', 'SE', 'PAGS', 'STNE'].map(code => [code, `research/lead-refresh-2026-12-25/index.html#adr-${code}`])),
 }
 

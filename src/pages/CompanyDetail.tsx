@@ -778,7 +778,7 @@ export default function CompanyDetail(): JSX.Element {
               ? '按 2027 年底的盈利、普通股权益或收入假设除以估值股本，再乘对应倍数。情景价未折现，不含股息和交易成本。'
               : firstCoverage
               ? '情景价对应 2027 年底，按每股盈利乘市盈率或每股收入乘市销率估算，并按股价币种列示。未计股息和交易费用，未折现至今日。'
-              : '算法：每股能赚多少 × 给多少倍。每股盈利和倍数都是研究假设，价格是估算的初稿，不是目标价，也不保证能到。'}</p>
+              : `算法：${/净资产/.test(company.scenarios?.[0]?.multiple ?? '') ? '每股净资产' : /收入/.test(company.scenarios?.[0]?.multiple ?? '') ? '每股收入' : '每股能赚多少'} × 给多少倍。这两个数都是研究假设，价格是估算的初稿，不是目标价，也不保证能到。`}</p>
           </Card>
           </CompanyFold>
           {valuationReconcile.sources.length > 0 && (

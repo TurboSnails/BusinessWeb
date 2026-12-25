@@ -65,7 +65,7 @@ type Case = {
 }
 
 const CASES: Case[] = [
-  { market: 'hk', code: '01347', bar: '≤HK$40', header: ['HK$30', 'HK$60', 'HK$105'], nums: ['30', '60', '105'], ccy: 'HKD' },
+  { market: 'hk', code: '01801', bar: '≤HK$66.7', header: ['HK$54', 'HK$92', 'HK$139'], nums: ['54', '92', '139'], ccy: 'HKD', original: { line: '原研究情景 2026-10-07：悲观 / 基准 / 乐观 HK$24.25 / HK$40.42 / HK$58.1，已由专题笔记覆盖，本页不再使用', nums: ['24.25', '40.42', '58.1'] } },
   { market: 'adr', code: 'ONC', bar: '≤US$267', header: ['$209', '$384', '$570'], nums: ['209', '384', '570'], ccy: 'USD' },
   {
     market: 'cn', code: '002920', bar: '≤66 元', header: ['54.6 元', '89.8 元', '141 元'], nums: ['54.6', '89.8', '141'], ccy: 'CNY',
@@ -138,8 +138,8 @@ describe('没有笔记情景的公司：保持原研究情景', () => {
     expect(text('.cd-scenarios, .sig-table, .cc-levels, #cd-reconcile, #company-scenarios')).not.toContain('专题笔记')
   }, 30_000)
 
-  it('cn:688347（笔记只指 H 股）：本页 A 股不套笔记情景', async () => {
-    await ready('/research-notes/cn/688347')
+  it('cn:600276（笔记只指 H 股）：本页 A 股不套笔记情景', async () => {
+    await ready('/research-notes/cn/600276')
     expect(text('.sig-source')).not.toContain('专题笔记')
     expect(text('.cc-levels__caption')).not.toContain('专题笔记')
     expect(text('#cd-reconcile')).not.toContain('专题笔记三情景')
@@ -155,7 +155,7 @@ describe('resolvePageScenarios', () => {
   ]
 
   it('无笔记 / 笔记只指另一地上市 / 笔记不估值：原研究情景原样', () => {
-    for (const note of [undefined, noteOverrideFor('cn', '688347'), noteOverrideFor('cn', '603728')]) {
+    for (const note of [undefined, noteOverrideFor('cn', '688235'), noteOverrideFor('cn', '603728')]) {
       const s = resolvePageScenarios({ note, research, researchAsOf: '2026-10-07', currency: 'CNY' })
       expect(s.source).toBe('research')
       expect(s.scenarios).toBe(research)
