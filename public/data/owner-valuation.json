@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-25T17:16:49.337Z",
+ "generatedAt": "2026-12-25T23:49:45.187Z",
  "asOf": "2026-12-25",
  "sources": {
   "prices": "组合行情已确认的拆股调整后收盘价，交易日见每只股票的 priceAsOf",
