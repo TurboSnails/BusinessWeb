@@ -377,6 +377,15 @@ const EXACT = {
   'kpl-stock.json': kplStockIndexSpec,
   'company-index.json': companyIndexSpec,
   'daily-analysis.json': dailyAnalysisSpec,
+  'reach-odds.json': {
+    shape: 'inline', schemaVersion: 1, frequency: 'annual', calendar: 'days', expectedLagDays: 380, currency: null,
+    units: { drops: '%', monthly: 'ratio', pooled: 'ratio', years: 'ratio' },
+    derive: body => ({
+      asOf: maxIsoDate(Object.values(body.markets).map(m => m.lastClose)),
+      source: [{ id: 'yahoo-chart-close', url: 'https://query1.finance.yahoo.com/v8/finance/chart/', fetchedAt: null }],
+      status: 'complete',
+    }),
+  },
   'daily-analysis-latest.json': dailyAnalysisSpec,
   'us-market-data.json': usMarketDataSpec,
   'dcf-prefill.json': dcfPrefillSpec,

@@ -8,6 +8,7 @@ import type { CompanyValuation } from '../../features/company-valuation/model'
 import type { NoteOverride } from '../../data/noteOverrides'
 import type { ReportFreshness } from '../../features/signals/reportFreshness'
 import { ChevronRight } from 'lucide-react'
+import { ReachOddsNote } from '../../features/research/ReachOddsNote'
 import CandidateButton from '../CandidateButton'
 import { CompanyIcon } from '../CompanyIcon'
 import { heroScenario, heroStatus, signedPct, splitPrice, splitRating, type HeroScenario } from './companyHero'
@@ -78,6 +79,7 @@ export type CompanyDetailHeaderProps = {
   /** 行情交易状态待核：不用旧报价 */
   unverified?: boolean
   /** 股价下面那一行：先不买 · 再跌 46% 才便宜（51.1 元） */
+  verdictDrop?: number
   verdict?: string
   /** 研究方式提示，如「程序化初筛」 */
   researchTag?: string
@@ -411,6 +413,7 @@ export default function CompanyDetailHeader(props: CompanyDetailHeaderProps): JS
                 : <strong className="rf-hero__big rf-hero__big--mid">现价未取得</strong>}
             </p>
             {verdict && <p className="cd-hero__verdict">{verdict}</p>}
+            {verdict && props.verdictDrop !== undefined && <ReachOddsNote market={market} gap={props.verdictDrop} />}
             <p className={metaDates?.priceAgeStale ? 'rf-sub cd-hero__warn' : 'rf-sub'}>
               {unverified ? '交易状态待核，不用旧报价 · ' : ''}行情日 {priceDate ?? '待核'}{metaDates?.priceAgeStale ? ` · 已过 ${metaDates.priceAgeDays} 天，价格过期` : ''}
             </p>

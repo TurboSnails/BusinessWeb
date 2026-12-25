@@ -3,6 +3,7 @@ import { monthDay } from '../../utils/monthDay'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import PlainCard from '../../components/PlainCard'
+import { ReachOddsNote } from './ReachOddsNote'
 import { researchHref } from './archive'
 import { gateText, nearCheap, nearRough, type ReviewedGate, useReviewedGates, useRoughGates } from './reviewedGates'
 
@@ -33,7 +34,7 @@ export function NearCheapCard(): JSX.Element | null {
         word: r.gap! <= 0 ? `到价了：现在不到 ${gateText(r)}` : `${gateText(r)}，再跌 ${percent(r.gap!)}`,
         tone: r.gap! <= 0 ? 'good' : 'mid',
       }))}
-      note={`便宜价的意思：到了这个价，往上涨的空间是往下跌的两倍。股价截至 ${dates.length ? monthDay(dates[0]) : '最近一天'}，每天更新。`} />
+      note={<>{`便宜价的意思：到了这个价，往上涨的空间是往下跌的两倍。股价截至 ${dates.length ? monthDay(dates[0]) : '最近一天'}，每天更新。`}{!arrived.length && <ReachOddsNote market={near[0].market} />}</>} />
   )
 }
 

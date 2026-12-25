@@ -9,7 +9,7 @@ import { dirname } from 'node:path'
 
 export const ENVELOPE_MARKER_KEYS = ['source', 'generatedAt', 'frequency', 'expectedLagDays', 'status']
 export const META_KEYS = ['schemaVersion', 'source', 'asOf', 'asOfByMarket', 'generatedAt', 'frequency', 'expectedLagDays', 'calendar', 'units', 'currency', 'status']
-export const FREQUENCIES = ['intraday', 'daily', 'weekly', 'monthly', 'quarterly', 'irregular', 'static']
+export const FREQUENCIES = ['intraday', 'daily', 'weekly', 'monthly', 'quarterly', 'annual', 'irregular', 'static']
 export const CALENDARS = ['cn', 'hk', 'us', 'days']
 export const MARKETS = ['cn', 'hk', 'us']
 export const STATUSES = ['complete', 'partial']

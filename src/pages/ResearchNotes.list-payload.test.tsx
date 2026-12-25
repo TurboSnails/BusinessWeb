@@ -72,6 +72,8 @@ async function pageText(path: string, which: 'slim' | 'full', ready: RegExp = /^
   await waitFor(() => {
     expect(document.querySelector('.rn-list-skel')).toBeNull()
     expect(screen.getAllByText(ready).length).toBeGreaterThan(0)
+    // 便宜价卡片单独取数，最后一句要等小表到了才出；等齐再比，否则比的是快慢
+    if (document.querySelector('[data-testid="near-cheap"]')) expect(document.querySelector('[data-testid="near-cheap"]')!.textContent).toMatch(/等得到吗|到价了/)
   }, { timeout: 15_000 })
   const text = document.querySelector('.rn-page')?.textContent ?? ''
   cleanup()
