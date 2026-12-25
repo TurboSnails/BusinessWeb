@@ -61,6 +61,6 @@
 }
 
 .etf-lab-swipe { display: none; }
-@media (max-width: 600px) {
+@media (max-width: 640px) {
   .etf-lab-swipe { display: block; margin-bottom: 6px; color: var(--text-primary); }
 }

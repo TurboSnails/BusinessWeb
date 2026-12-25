@@ -49,7 +49,11 @@ export function OwnerPlanDomestic({ readings, fetcher }: { readings: Pick<Return
   const { pick, old, reference } = premiumState(premiums ?? [], now)
   const nextPurchase = (Object.keys(PURCHASES) as Purchase[]).find(id => !bought.includes(id))
   const rows: { id: Purchase; when: string; what: string; amount: string; note: React.ReactNode }[] = [
-    { id: 'cash', when: '开始那天', what: '货币基金（如 511880、511990）', amount: yuan(a.parked), note: `等着买标普的 ${wan(a.parked - a.broad)}，加规则④的 ${wan(a.broad)}。` },
+    { id: 'cash', when: '开始那天', what: '货币基金（如 511880、511990）', amount: yuan(a.parked), note: <>
+      等着买标普的 {wan(a.parked - a.broad)}，加规则④的 {wan(a.broad)}。
+      {/* 银华基金 2026-12-24 分红公告：每 10 份派 10.562 元，12-29 除息，场内 01-04 到账；基金合同规定每年分红一次 */}
+      <p>{beijingDate(now) <= '2027-01-04' ? '511880 在 12 月 29 日分红。那天价格会少约 1 元，这笔钱 1 月 4 日到你的账户，不是亏钱。' : '511880 每年年底分红一次。那天价格会少一截，钱会到你的账户，不是亏钱。'}</p>
+    </> },
     { id: 'lowvol', when: '开始那天', what: '红利低波 ETF（512890）', amount: yuan(a.lowvol), note: '一次买完，一直持有。' },
     { id: 'cbond', when: bondWindowText(now), what: '便宜的可转债',
       amount: bondsShort ? `先不买，${yuan(a.cbond)}放货币基金` : `每只约 ${yuan(a.cbondEach)}，预算 ${yuan(a.cbond)}`,

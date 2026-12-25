@@ -17,12 +17,12 @@ it('recomputes legacy KPIs and leaves missing observations visible when switchin
     updated: '2026-11-18T02:00:00.000Z',
   })
   const { container } = render(<MemoryRouter><EtfFlowView data={data} /></MemoryRouter>)
-  expect(screen.getByTestId('etf-flow-plain').textContent).toContain('最近一天（2026-11-17）流进 2.00 亿元')
+  expect(screen.getByTestId('etf-flow-plain').textContent).toContain('最近一天（2026-11-17）净流入 2.00 亿元')
   expect(screen.getByRole('link', { name: '同花顺 · ETF资金' }).getAttribute('href')).toBe('/ths-mood/etf')
   expect(screen.getByText(/数据截至 2026-11-17/)).toBeTruthy()
   fireEvent.click(screen.getByRole('tab', { name: '宽基' }))
   expect(screen.getByTestId('etf-flow-plain').textContent).toContain('有数据的天数2/60 日')
-  expect(screen.getAllByText('暂无数据')).toHaveLength(2) // 结论卡的最近一天 + 近 60 日合计；缺数不当 0
+  expect(screen.getAllByText('数据不全')).toHaveLength(2) // 结论卡的最近一天 + 近 60 日合计；缺数不当 0
   expect(screen.getByTestId('etf-flow-window-sum').textContent).toMatch(/所选区间累计 暂无数据/)
   const chart = screen.getByRole('img', { name: '宽基 ETF 净流入与上证指数' })
   expect(chart.querySelectorAll('.etf-flow__bar')).toHaveLength(1)
