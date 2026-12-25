@@ -1,6 +1,5 @@
 // 每日决策页的版面：深色块一件事、另外留意、中间内容（组合与市场）、底部入口。取舍在 dailyHero。
 import { indices } from '../invest-desk/structure'
-import { hold } from '../../utils/hold'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { ChevronRight } from 'lucide-react'
@@ -58,7 +57,7 @@ function Hero({ hero, rules }: { hero: DailyHero; rules?: DailyRules }) {
   // 「待核对」四格里已经写了，这里只补完整的原因
   else if (basis && !basis.startsWith('正式档位：')) notes.unshift(basis)
   return <>
-    <section className={state === 'checking' ? 'rf-hero hold-height' : 'rf-hero'} style={hold(515, 300)} data-state={state} aria-label="今天最重要的事">
+    <section className="rf-hero" data-state={state} aria-label="今天最重要的事">
       <div className={line ? 'rf-hero__body dr-focus--chart' : 'rf-hero__body'}>
         <div>
           <div role="status" className="dr-focus__head">
@@ -73,7 +72,7 @@ function Hero({ hero, rules }: { hero: DailyHero; rules?: DailyRules }) {
         {line && <TriggerChart line={line}/>}
       </div>
       {rules && <dl className="rf-hero__cells">{cells(rules).map(([label, value]) =>
-        <div className="rf-metric" key={label}><dt className="rf-sub">{label}</dt><dd><b>{value}</b></dd></div>)}</dl>}
+        <div className="rf-metric" key={label}><dt className="rf-sub">{label}</dt><dd><b>{state === 'checking' ? '核对中…' : value}</b></dd></div>)}</dl>}
     </section>
     {official && <p className="rf-sub dr-basis">{notes.join('')} <Link className="rf-link" to="/invest/strategy">综合策略<ChevronRight size={15} aria-hidden="true"/></Link></p>}
   </>

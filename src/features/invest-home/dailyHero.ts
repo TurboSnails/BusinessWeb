@@ -91,8 +91,8 @@ export function dailyHero({ tasks, checking, nextReview, rules }: {
   const verdict = dailyVerdict(tasks, { checking, nextReview: nextReview === plan?.review ? null : nextReview, signals: rules?.signals })
   const top = tasks[0]
   const acting = top?.tone === 'risk' || top?.tone === 'watch'
-  // 规则读数没到齐前，除超限外不先占深色块，免得标题跳动
-  const waiting = !!rules && (rules.loading || !rules.monthEnd) && top?.tone !== 'risk'
+  // 核对期间，已经发现的超限留在事项列表，件数齐了再给首屏结论。
+  const waiting = !!rules && (rules.loading || !rules.monthEnd)
 
   const capNote = '未设置上限时按 100% 计算。'
   const build = (hero: Omit<DailyHero, 'official' | 'notes' | 'rest' | 'why'> & { why?: string[] }, shown: Task | null, notes: (string | null)[] = []): DailyHero => ({
@@ -103,7 +103,7 @@ export function dailyHero({ tasks, checking, nextReview, rules }: {
       .map(t => t.kind === 'month-end' ? { ...t, note: t.note + scope } : t),
   })
 
-  if (waiting || (checking && top?.tone !== 'risk')) return build({
+  if (waiting || checking) return build({
     state: 'checking', lead: '先核对，再下结论', title: '正在核对今天的事项…', body: ['正在核对本机记录与持仓资料…'], line: null, link: null,
   }, null, [month])
 

@@ -11,7 +11,13 @@
 .dr-dot--ring { background: none; border: 2px solid var(--rf-gold); }
 .dr-dot--open { background: none; border: 1.5px solid var(--rf-text-small); }
 
-/* 重点块 */
+/* 预留在四格上方。390px 时标题一行、正文和图注各两行，另有 86px 的图。 */
+.dr-page .rf-hero__body { min-block-size: 192px; }
+@media (min-width: 641px) and (max-width: 900px) {
+  .dr-page .rf-hero__body { min-block-size: 214px; }
+}
+@media (max-width: 640px) { .dr-page .rf-hero__body { min-block-size: 316px; } }
+@media (max-width: 520px) { .dr-page .rf-hero__body { min-block-size: 356px; } }
 .dr-focus__head { display: flex; flex-direction: column-reverse; align-items: flex-start; }
 .dr-page .rf-hero__title { margin: 6px 0 8px; color: inherit; }
 .rf-hero__text + .rf-hero__text { margin-top: 8px; }

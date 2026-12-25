@@ -96,13 +96,14 @@ describe('深色块放哪件事', () => {
     expect(text(hero).match(/1 月 2 日中午/g)).toHaveLength(1)
   })
 
-  it('读数没到齐：不先下结论，也不让次要事项占住深色块；超限除外', () => {
+  it('读数没到齐：不先下结论，也不让次要事项占住深色块，已发现的超限留在事项列表', () => {
     const loading = rules({ loading: true, plan: null, monthEnd: null })
     const hero = run([task('watch', '财报后核对')], loading, true)
     expect(hero.state).toBe('checking')
     expect(hero.rest).toHaveLength(1)
     expect(hero.official).toBe('核对正式档位中…')
-    expect(run([task('risk', '持仓超限')], loading, true).title).toBe('持仓超限')
+    const risk = task('risk', '持仓超限')
+    expect(run([risk], loading, true)).toMatchObject({ state: 'checking', rest: [risk] })
     expect(run([], rules(), true).state).toBe('checking')
   })
 

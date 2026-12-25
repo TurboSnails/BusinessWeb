@@ -11,6 +11,7 @@
 .hf em { font-style: normal; }
 
 /* 重点块：左上数字、右上读数（兼图例），走势横向铺满，底部四格 */
+.hf-verdict-pending { visibility: hidden; }
 .hf-hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
 .hf-hero > * { grid-column: 1 / -1; min-width: 0; }
 .hf-hero__top { grid-area: 1 / 1 !important; padding: 28px 0 0 30px; }

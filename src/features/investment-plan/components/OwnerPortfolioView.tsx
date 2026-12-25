@@ -4,7 +4,6 @@
 // 对所有访客一样显示，不读本机计划；风险标签里点主题，会切回持仓标签只看这个主题。
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate, useNavigationType } from 'react-router-dom'
-import { hold } from '../../../utils/hold'
 import { savedScroll } from '../../../components/ScrollManager'
 import { holdingLink, useCompanyRefIndex } from '../../master-holdings/links'
 import { CHINA_RESERVE, OWNER_LINES, ownerPlanDocument, ownerTiers } from '../ownerPortfolio'
@@ -159,14 +158,16 @@ export function OwnerPortfolioView(): JSX.Element {
       <ModelTrackingView marks={marks} doc={doc} themeFilter={theme} onThemeFilter={setTheme} tiers={tiers} pendingSlot={CHINA_RESERVE} linkFor={linkFor}
         aboveHero={(summary, rows) => {
           const total = sumProfit(rows, 'cumulative')
-          if (marks?.label.startsWith('正在读取')) {
-            return <div aria-hidden="true" className="hold-height" style={hold(140, 100)} />
-          }
-          if (!marks?.hasMark || !summary || total?.rate == null) return null
-          const gap = (summary.portfolio.totalReturn - summary.bench.QQQ.totalReturn) * 100
-          return <PlainCard testId="mp-plain" tone="mid" rows={[]}
-            title={`模拟组合到现在${total.amount < 0 ? '亏了' : '赚了'} ${Math.abs(total.rate * 100).toFixed(2)}%，比只买纳指基金（QQQ）${gap < 0 ? '少' : '多'} ${Math.abs(gap).toFixed(2)} 个百分点`}
-            action="不用做任何事。这是作者的模拟记录，不是叫你照着买。" />
+          const loading = marks?.historyPending || marks?.label.startsWith('正在读取')
+          if (!loading && (!marks?.hasMark || !summary || total?.rate == null)) return null
+          // 核对中沿用同款卡片的断行、内外边距。数字只用于不可见的排版。
+          const gap = summary ? (summary.portfolio.totalReturn - summary.bench.QQQ.totalReturn) * 100 : 0
+          const rate = total?.rate ?? 0
+          return <div className={loading ? 'hf-verdict-pending' : undefined} aria-hidden={loading || undefined}>
+            <PlainCard testId={loading ? undefined : 'mp-plain'} tone="mid" rows={[]}
+              title={`模拟组合到现在${(total?.amount ?? 0) < 0 ? '亏了' : '赚了'} ${Math.abs(rate * 100).toFixed(2)}%，比只买纳指基金（QQQ）${gap < 0 ? '少' : '多'} ${Math.abs(gap).toFixed(2)} 个百分点`}
+              action="不用做任何事。这是作者的模拟记录，不是叫你照着买。" />
+          </div>
         }}
         belowHero={rows => <div><PlainFold id="ip-holdings-summary" title="钱分在哪、今天谁在拉动" plain={driversPlain(rows)}>
           <div className="rf-grid2 hf-summary"><FundAllocation holdings={rows} /><DailyDrivers holdings={rows} marks={marks} /></div>

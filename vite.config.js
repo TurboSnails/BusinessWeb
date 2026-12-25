@@ -21,7 +21,7 @@ import { returnBenchmarksPlugin } from './vite-plugins/returnBenchmarks.mjs'
 import { indexPanoramaDirPlugin } from './vite-plugins/indexPanoramaDir.mjs'
 import { slimJsonPlugin } from './vite-plugins/slimJson.mjs'
 
-export default defineConfig({
+export default defineConfig(({ command }) => ({
   plugins: [react(), slimJsonPlugin(), companyShardsPlugin(), companyListPlugin(), publicSlicesPlugin(), returnBenchmarksPlugin(), cnDeskPlugin(), forwardEtfsPlugin(), strategyHealthPlugin(), portfolioReplayPlugin(), indexPanoramaDirPlugin(), { name: 'businessweb-market-api', configureServer(server) { server.middlewares.use(marketMiddleware) } },
     { name: 'businessweb-macro-api', configureServer(server) { server.middlewares.use(macroMiddleware) } },
     { name: 'businessweb-ai-token-api', configureServer(server) { server.middlewares.use(rampMiddleware) } },
@@ -30,8 +30,26 @@ export default defineConfig({
     { name: 'businessweb-daily-analysis-api', configureServer(server) { server.middlewares.use(dailyAnalysisMiddleware) } },
     { name: 'private-knowledge-api', configureServer(server) { server.middlewares.use((req, res, next) => knowledgeProxyGuard(req, res, next, process.env.KNOWLEDGE_TOKEN)) } }],
   base: process.env.VITE_BASE_PATH || '/',
-  // 字体子集不内联成 base64：内联会把 100KB 级的字体塞进首屏 CSS；其余资源沿用默认阈值
-  build: { assetsInlineLimit: file => (/\.(woff2?|ttf|otf)$/.test(file) ? false : undefined) },
+  // 研究页按默认导出读取 JSON，保留对象字面量，让压缩器处理未用字段。
+  json: command === 'build' ? { namedExports: false, stringify: false } : undefined,
+  build: {
+    rolldownOptions: {
+      preserveEntrySignatures: false,
+      output: {
+        codeSplitting: {
+          // 按压缩前模块大小合并小共享块；首包仍单独打包。
+          inlineChunks: { maxSize: 8 * 1024 },
+          groups: [
+            { name: 'initial', tags: ['$initial'], priority: 10 },
+            // 同一组页面才合并研究数据，概览和按需展开的详情各取所需。
+            { name: 'study-data', test: /(?:\/features\/strategy-lab\/data\/|\/docs\/research\/).*\.json$/, entriesAware: true },
+          ],
+        },
+      },
+    },
+    // 字体子集不内联成 base64，避免首屏 CSS 塞入 100KB 级的字体。
+    assetsInlineLimit: file => (/\.(woff2?|ttf|otf)$/.test(file) ? false : undefined),
+  },
   define: {
     __RESEARCH_QUOTE_FILES__: JSON.stringify(globSync(
       'research/data-refresh-*/{tencent-quotes,yahoo-quote-batch}.json',
@@ -95,4 +113,4 @@ export default defineConfig({
     restoreMocks: true,
     clearMocks: true
   }
-})
+}))
