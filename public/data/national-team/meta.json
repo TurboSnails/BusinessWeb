@@ -5,10 +5,20 @@
       "id": "eastmoney-datacenter",
       "url": "https://datacenter.eastmoney.com/securities/api/data/get",
       "fetchedAt": null
+    },
+    {
+      "id": "issuer-reports",
+      "url": "https://www.cninfo.com.cn/",
+      "fetchedAt": null
+    },
+    {
+      "id": "yahoo-chart",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/",
+      "fetchedAt": null
     }
   ],
   "asOf": "2026-09-30",
-  "generatedAt": "2026-12-21T17:22:03.552+08:00",
+  "generatedAt": "2026-12-26T01:55:55.978+08:00",
   "frequency": "quarterly",
   "expectedLagDays": 230,
   "calendar": "days",
@@ -69,22 +79,22 @@
   ],
   "numStocks": 768,
   "numIndustries": 33,
-  "totalMv": 6239616506958,
-  "totalMvPrev": 5619002994975,
+  "totalMv": 5853651320809,
+  "totalMvPrev": 5237955488189,
   "coverage": 5650,
   "groups": [
     {
       "id": "中央汇金",
       "core": true,
-      "mv": 5047872702407,
-      "mvPrev": 4404855903528,
+      "mv": 4667035914975,
+      "mvPrev": 4028782917655,
       "n": 8
     },
     {
       "id": "社保基金",
       "core": true,
-      "mv": 623747698444,
-      "mvPrev": 591122606895,
+      "mv": 618619299726,
+      "mvPrev": 586148085982,
       "n": 614
     },
     {

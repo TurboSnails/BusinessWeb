@@ -169,7 +169,7 @@ export default function JixingSignals(): JSX.Element {
       {loading ? <p role="status">正在读取信号板数据…</p> : error ? (
         <LoadError reason="信号板这份读数现在拿不到。" detail={error} onRetry={retry} />
       ) : !data ? <EmptyState title="暂无信号板数据">收盘后采集成功才更新；数据文件缺失或格式异常时不展示。</EmptyState> : <>
-        <JixingPlain plain={signalsPlain(data.indicators)} note={`数据到 ${monthDay(data.asOf)}，每天收盘后更新一次；按月公布的用最近一个月。`} />
+        <JixingPlain closeDate={data.asOf} plain={signalsPlain(data.indicators)} note={`按月公布的用最近一个月。`} />
         <div className="jsg-folds">
           <Group id="jsg-valuation" title="定量：估值" description="越便宜越接近熊市底部特征；信号为低估 / 正常 / 高估。" words={PRICE_WORDS} items={data.indicators.filter(i => i.group === 'valuation')} />
           <Group id="jsg-mood" title="情绪：资金与参与度" description="越热越接近牛市特征；信号为偏牛 / 中性 / 偏熊。" words={MOOD_WORDS} items={data.indicators.filter(i => i.group === 'mood')} />

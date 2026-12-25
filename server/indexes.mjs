@@ -16,12 +16,47 @@ const UA = { 'User-Agent': 'Mozilla/5.0' }
 export const NDX_MEMBERS = ["AAPL", "ABNB", "ADBE", "ADI", "ADP", "ADSK", "AEP", "ALAB", "ALNY", "AMAT", "AMD", "AMGN", "AMZN", "APP", "ARM", "ASML", "AVGO", "AXON", "BKNG", "BKR", "CCEP", "CDNS", "CEG", "CMCSA", "COST", "CPRT", "CRWD", "CRWV", "CSCO", "CSX", "CTAS", "DASH", "DDOG", "DXCM", "EXC", "FANG", "FAST", "FER", "FTNT", "GEHC", "GILD", "GOOGL", "HON", "HONA", "IDXX", "INTC", "INTU", "ISRG", "KDP", "KLAC", "LIN", "LITE", "LRCX", "MAR", "MCHP", "MDLZ", "MELI", "META", "MNST", "MPWR", "MRNA", "MRVL", "MSFT", "MSTR", "MU", "NBIS", "NFLX", "NVDA", "NXPI", "ODFL", "ORLY", "PANW", "PAYX", "PCAR", "PDD", "PEP", "PLTR", "PYPL", "QCOM", "REGN", "RKLB", "ROP", "ROST", "SBUX", "SHOP", "SNDK", "SNPS", "SPCX", "STX", "TER", "TMUS", "TRI", "TSLA", "TTWO", "TXN", "VRTX", "WDAY", "WDC", "WMT", "XEL"]
 export const SOX_MEMBERS = ['NVDA', 'AVGO', 'AMD', 'TSM', 'ASML', 'QCOM', 'TXN', 'INTC', 'MU', 'AMAT', 'LRCX', 'KLAC', 'ADI', 'MRVL', 'NXPI', 'MCHP', 'ON', 'TER', 'MPWR', 'ARM', 'SWKS', 'QRVO', 'ENTG']
 export { SPX_MEMBERS, SPX_ASOF, SPX_SOURCE }
-// 外部参考序列：Siblis Research 免费 API，只有月末/季末快照（不到 10 个点）；口径与本站成分股汇总不同，图上单独标注
-// 没有长历史的指数：Siblis Research 免费 API，只有半年一个点（8 个月末/季末快照）。
-// 指数一致的（恒生、上证）再用每日价格估算成逐日序列
-const SIBLIS = {
-  hsi: { ticker: 'HSI', source: 'Siblis Research（免费版：8 个月末/季末快照）', estimate: true },
-  sse: { ticker: 'SSE', source: 'Siblis Research（免费版：8 个月末/季末快照）', estimate: true },
+const SIBLIS = { hsi: 'HSI', sse: 'SSE' }
+const SIBLIS_TABLE = 'https://siblisresearch.com/data/pe-ratios-by-country/'
+
+export function siblisMonthEnd(html) {
+  const date = html.match(/"temporalCoverage"\s*:\s*"[^"]+\/(\d{4}-\d{2}-\d{2})"/)?.[1]
+  const table = [...html.matchAll(/<table\b[^>]*>([\s\S]*?)<\/table>/gi)].map(m => m[1])
+    .find(t => t.includes('Trailing P/E') && t.includes('Forward P/E'))
+  if (!date || !table) throw new Error('Siblis 月表缺日期或表头')
+  const month = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(date))
+  const header = table.match(/<thead>([\s\S]*?)<\/thead>/i)?.[1] ?? ''
+  const forwardMonth = header.match(/<th[^>]*class="n sep"[^>]*>([^<]*)<\/th>/)?.[1].trim()
+  if (forwardMonth !== month) throw new Error('Siblis 月表日期与预测列不符')
+  const rows = [...table.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)].map(m => m[1])
+  const result = {}
+  for (const [key, index] of [['hsi', 'Hang Seng Index'], ['sse', 'SSE Composite Index']]) {
+    const row = rows.find(r => r.includes(`<em>${index}</em>`))
+    const value = Number(row?.match(/<td class="n now sep">\s*<span[^>]*>([\d.]+)<\/span>/)?.[1])
+    if (!(value > 0)) throw new Error(`Siblis 月表缺 ${index} 预测值`)
+    result[key] = [date, value]
+  }
+  return result
+}
+
+export async function refreshSiblisRefs(out, previous, warnings) {
+  const keys = Object.keys(SIBLIS).filter(key => out[key] && !previous?.indexes?.[key]?.ref?.manual)
+  if (!keys.length) return
+  let monthly
+  try {
+    const res = await fetch(SIBLIS_TABLE, { signal: AbortSignal.timeout(TIMEOUT_MS) })
+    if (!res.ok) throw new Error(`HTTP ${res.status}`)
+    monthly = siblisMonthEnd(await res.text())
+  } catch (e) { warnings.push(`Siblis 月表：${e.message}`) }
+  for (const key of keys) {
+    const points = new Map(previous?.indexes?.[key]?.ref?.points)
+    try {
+      const history = await fetchSiblis(SIBLIS[key])
+      for (const [day, value] of history) points.set(day, value)
+    } catch (e) { warnings.push(e.message) }
+    if (monthly) points.set(...monthly[key])
+    if (points.size) out[key].ref = { source: 'Siblis Research', points: [...points].sort(([a], [b]) => a.localeCompare(b)) }
+  }
 }
 async function fetchSiblis(ticker) {
   const res = await fetch(`https://siblisresearch.supabase.co/functions/v1/free-data-api/v1/${ticker}/pe-forward`, { signal: AbortSignal.timeout(TIMEOUT_MS) })
@@ -484,19 +519,16 @@ export async function buildIndexSnapshot(previous = null, now = new Date()) {
     try { out[key].ref = { source: CSINDEX_SOURCE, points: await fetchCsindexPe(code), kind: 'trailing' } }
     catch (e) { warnings.push(`${out[key].name} 参考序列：${e instanceof Error ? e.message : '拉取失败'}${previous?.indexes?.[key]?.ref ? '，沿用旧数据' : ''}`); out[key].ref = previous?.indexes?.[key]?.ref }
   }
-  for (const [key, cfg] of Object.entries(SIBLIS)) {
+  await refreshSiblisRefs(out, previous, warnings)
+  for (const key of Object.keys(SIBLIS)) {
     if (!out[key]) continue
-    // 手动导入的长历史（npm run index:ref-import）优先，不被免费 8 点快照覆盖
     if (previous?.indexes?.[key]?.ref?.manual) { out[key].ref = previous.indexes[key].ref; continue }
     try {
-      out[key].ref = { source: cfg.source, points: await fetchSiblis(cfg.ticker), ...(cfg.estimate ? {} : { proxy: true }) }
-      if (cfg.estimate) {
-        const closed = indexClosedDay(out[key].symbol, now)
-        out[key].daily = (await fetchDaily(out[key].symbol)).filter(r => r[0] <= closed)
-      }
+      const closed = indexClosedDay(out[key].symbol, now)
+      out[key].daily = (await fetchDaily(out[key].symbol)).filter(r => r[0] <= closed)
     } catch (e) {
-      warnings.push(`${out[key].name} 参考序列：${e instanceof Error ? e.message : '拉取失败'}${previous?.indexes?.[key]?.ref ? '，沿用旧数据' : ''}`)
-      out[key].ref = previous?.indexes?.[key]?.ref; out[key].daily = previous?.indexes?.[key]?.daily
+      warnings.push(`${out[key].name} 日收盘价：${e.message}`)
+      out[key].daily = previous?.indexes?.[key]?.daily
     }
   }
   // 保持 INDEXES 的顺序

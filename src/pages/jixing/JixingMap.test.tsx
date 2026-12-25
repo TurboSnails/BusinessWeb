@@ -34,7 +34,7 @@ describe('指数地图', () => {
   it('结论卡和估值表同一句，只数 A 股；长说明收进折叠', async () => {
     renderPage()
     const card = await screen.findByTestId('jx-plain')
-    expect(card.querySelector('h3')!.textContent).toBe(valuationPlain(tableFixture.rows).title)
+    expect(card.querySelector('h3')!.textContent).toBe(`${valuationPlain(tableFixture.rows).title}（按 11 月 17 日收盘算）`)
     expect(card.textContent).toContain('只数 A 股指数')
     const toggle = within(card).getByText('查看便宜和贵的指数排名')
     const fold = toggle.closest('details')!

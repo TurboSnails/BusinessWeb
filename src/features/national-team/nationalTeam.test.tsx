@@ -99,6 +99,7 @@ describe('国家队持仓页面', () => {
   it('个股页：搜索、按机构筛选、展开详情看到完整十大流通股东', async () => {
     const target = stocks[0]
     renderAt('/invest/national-team?tab=stocks')
+    expect(await screen.findByRole('button', { name: /占总股本/ })).toBeTruthy()
     const search = await screen.findByPlaceholderText('代码或名称')
     fireEvent.change(search, { target: { value: target.c } })
     // 精确输入代码时自动展开详情（从总览榜单跳过来就是这样）
@@ -110,6 +111,14 @@ describe('国家队持仓页面', () => {
     // 筛选一个不存在的行业时给出空状态
     fireEvent.change(search, { target: { value: '不存在的公司名' } })
     expect(await screen.findByText('没有符合条件的个股。')).toBeTruthy()
+  })
+
+  it('双股类持有人能核对两地收盘与折算汇率', async () => {
+    const stock = stocks.find(s => s.holders.some(h => h.pricing))!
+    const p = stock.holders.find(h => h.pricing)!.pricing!
+    renderAt('/invest/national-team?tab=stocks')
+    fireEvent.change(await screen.findByPlaceholderText('代码或名称'), { target: { value: stock.c } })
+    expect((await screen.findByRole('link', { name: '查看报告' })).parentElement?.textContent).toContain(`每港元折 ${p.hkdCny} 元人民币`)
   })
 
   it('并列名次的十大流通股东也能展开且条目数完整', async () => {

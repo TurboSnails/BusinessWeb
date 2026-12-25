@@ -289,6 +289,8 @@ test('collectCnMarketData 全来源走通：序列齐全、数值与派生序列
   for (const key of KEYS) assert.ok(series[key], key + ' 缺失')
   assert.deepEqual(series.cnAmount.history.at(-1), [LAST, 16000])
   assert.equal(series.cnVolumeRatio.history.at(-1)[1], 1)
+  assert.match(series.cnMarginBalance.scope, /沪深北/)
+  assert.match(series.cnTurnover.scope, /沪深.*成交额.*沪深北.*流通市值/)
   assert.deepEqual(series.cnMarginBalance.history.at(-1), ['2026-11-18', 22378.3])
   assert.deepEqual(series.cnMarginRatio.history.at(-1), ['2026-11-18', 2.52])
   assert.deepEqual(series.cnTurnover.history.at(-1), ['2026-11-18', 1.83])
@@ -339,6 +341,7 @@ test('collectCnMarketData 失败保留旧序列并写 refreshError，成功来�
   assert.equal(series.cnAmount.refreshError, undefined) // 成功来源清除旧错误
   assert.deepEqual(series.cnAmount.history.at(-1), [LAST, 16000])
   assert.equal(series.cnMarginBalance.refreshError, '来源连接失败')
+  assert.match(series.cnMarginBalance.scope, /沪深北/)
   assert.deepEqual(series.cnMarginBalance.history, [['2026-11-17', 22000]])
   assert.equal(series.cnMarginRatio, undefined) // 无旧值且无新值 → 跳过
   assert.equal(series.cnLimitUp.refreshError, '来源连接失败')

@@ -1,4 +1,5 @@
 // 中国市场（A 股）补充数据：两市成交额/量比、两融、利率、宏观月频、涨跌停池、中金所基差与期权 PCR、北向成交额。
+// node scripts/cn-market-data.mjs --margin-labels  离线更新两融表的名称和范围，保留每期观测值。
 // 结构对齐 scripts/us-market-data.mjs：读取已有 JSON 作为 previous；每个来源一个 job（Promise.allSettled）；
 // 失败保留旧序列并写 refreshError，成功合并历史；经统一外壳原子落盘（内容没变不写）。纯解析函数全部导出供单元测试。
 import { readFile } from 'node:fs/promises'
@@ -38,11 +39,11 @@ const meta = (name, unit, source, scope, frequency) => ({ name, unit, source, sc
 const specs = {
   cnAmount: meta('两市成交额', '亿元', 'https://quote.eastmoney.com/zs000001.html', '上证综指（000001）+ 深证综指（399106，全样本而非仅 500 只成分的深证成指）当日成交额之和；东财日 K 接口', '日频'),
   cnVolumeRatio: meta('两市成交额 20 日量比', '倍', 'https://quote.eastmoney.com/zs000001.html', '当日两市成交额 ÷ 此前 20 个交易日平均成交额；与美股 volumeRatio 同口径', '日频'),
-  cnTurnover: meta('两市换手率（成交额 ÷ 流通市值）', '%', 'https://data.eastmoney.com/rzrq/total.html', '两市成交额 ÷ 沪深两市流通市值（RPTA_RZRQ_LSHJ 的 LTSZ）；流通市值 2010 年起可得', '日频'),
-  cnMarginBalance: meta('两融余额（融资 + 融券）', '亿元', 'https://data.eastmoney.com/rzrq/total.html', '融资余额（RZYE）+ 融券余额（RQYE），沪深两市，2010-03-31 两融试点起', '日频'),
-  cnMarginRatio: meta('融资余额 ÷ 两市流通市值', '%', 'https://data.eastmoney.com/rzrq/total.html', '融资余额（RZYE）÷ 沪深两市流通市值（LTSZ）× 100', '日频'),
-  cnMarginYoy: meta('融资余额同比（月末）', '%', 'https://data.eastmoney.com/rzrq/total.html', '各月最后一个交易日的融资余额相对去年同月的增长率（同比，不用环比，避免春节季节性）', '月频'),
-  cnMarginBuyShare: meta('融资买入额 ÷ 两市成交额', '%', 'https://data.eastmoney.com/rzrq/total.html', '当日融资买入额（RZMRE）÷ 当日两市成交额 × 100；常态约 6–12%', '日频'),
+  cnTurnover: meta('成交额占流通市值的比例', '%', 'https://data.eastmoney.com/rzrq/total.html', '沪深成交额 ÷ 沪深北流通市值', '日频'),
+  cnMarginBalance: meta('两融余额（融资 + 融券）', '亿元', 'https://data.eastmoney.com/rzrq/total.html', '沪深北融资和融券余额合计，始于 2010 年 3 月 31 日', '日频'),
+  cnMarginRatio: meta('融资余额 ÷ 流通市值', '%', 'https://data.eastmoney.com/rzrq/total.html', '沪深北融资余额 ÷ 沪深北流通市值 × 100', '日频'),
+  cnMarginYoy: meta('融资余额同比（月末）', '%', 'https://data.eastmoney.com/rzrq/total.html', '沪深北各月最后一个交易日的融资余额相对去年同月的增长率（同比，不用环比，避免春节季节性）', '月频'),
+  cnMarginBuyShare: meta('融资买入额 ÷ 两市成交额', '%', 'https://data.eastmoney.com/rzrq/total.html', '沪深北融资买入额 ÷ 沪深成交额 × 100', '日频'),
   cnTenYear: meta('中国 10 年期国债收益率', '%', 'https://yield.chinabond.com.cn/', '中债国债收益率曲线 10 年点，中债官网 historyQuery 为主、东财 RPTA_WEB_TREASURYYIELD 补缺', '日频'),
   cnShibor3m: meta('Shibor 3 个月', '%', 'https://www.chinamoney.com.cn/chinese/bkshibor/', '上海银行间同业拆放利率 3M，中国货币网官方历史', '日频'),
   cnLpr1y: meta('1 年期 LPR', '%', 'https://www.chinamoney.com.cn/chinese/bklpr/', '贷款市场报价利率 1 年期；中国货币网最近一年 + 东财 RPTA_WEB_RATE 全历史（2019-08 改革起）', '月频'),
@@ -760,13 +761,21 @@ function missingDays(previous, history, backfill, keys) {
     (!earliest || day >= earliest) && !have.every((set) => set.has(day)))
 }
 
+function withMarginLabels(previous) {
+  const series = { ...previous?.series }
+  for (const key of ['cnTurnover', 'cnMarginBalance', 'cnMarginRatio', 'cnMarginYoy', 'cnMarginBuyShare']) {
+    if (series[key]) series[key] = { ...series[key], name: specs[key].name, scope: specs[key].scope }
+  }
+  return series
+}
+
 /**
  * 汇总：先取两市成交额（逐日来源的交易日列表来自它），再并行其余来源；失败保留旧序列并写 refreshError。
  * 测试注入 read（url → text）；backfill 为每次运行回补的交易日数（默认 15）。
  */
 export async function collectCnMarketData(previous, { read = fetchText, now = new Date(), backfill = 15, poolRoot = null, legu = fetchLeguValuation, capacity = readCapacity } = {}) {
   const before = bjDate(now)
-  const series = { ...previous?.series }
+  const series = withMarginLabels(previous)
   const warnings = []
   let sourcesUpdated = 0
   const today = before
@@ -851,6 +860,11 @@ async function main() {
     if (error.code === 'ENOENT') return { series: {} }
     throw error
   })
+  if (process.argv.includes('--margin-labels')) {
+    if (!previous.series.cnMarginBalance) throw new Error('缺少两融余额快照')
+    writeDatasetFile(OUTPUT, { ...previous, series: withMarginLabels(previous) })
+    return
+  }
   const { snapshot, warnings, sourcesUpdated } = await collectCnMarketData(previous, { backfill, poolRoot: fileURLToPath(new URL('..', import.meta.url)) })
   for (const warning of warnings) console.warn(warning)
   // 统一外壳（scripts/lib/dataset-specs-cn-tabs.mjs）；内容没变就不动文件

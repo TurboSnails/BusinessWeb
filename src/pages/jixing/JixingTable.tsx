@@ -13,7 +13,6 @@ import { filterByQuery } from '../../features/jixing-tabs/search'
 import MoodChart from '../../features/market-mood/MoodChart'
 import { HowTo, JixingPlain } from '../../features/jixing-plain/JixingPlain'
 import { valuationPlain } from '../../features/jixing-plain/valuationPlain'
-import { monthDay } from '../../utils/monthDay'
 import { loadDataJson } from '../../utils/dataJson'
 import '../../styles/market-mood.css'
 import '../../styles/jixing-table.css'
@@ -297,7 +296,7 @@ export default function JixingTable(): JSX.Element {
       {loading ? <p role="status">正在读取指数估值…</p> : pageError ? (
         <LoadError reason="估值表这份读数现在拿不到。" detail={pageError} onRetry={retry} />
       ) : data ? <>
-        <JixingPlain plain={valuationPlain(data.rows)} note={`这是每个指数和它自己过去（最多 10 年）比，不是指数之间比。表里的 PE 是股价比一年利润的倍数，PB 是股价比公司家底的倍数，百分位是比过去多少时候贵。数据到 ${monthDay(data.asOf)}，每天收盘后更新一次。`} />
+        <JixingPlain closeDate={data.asOf} plain={valuationPlain(data.rows)} note={`这是每个指数和它自己过去（最多 10 年）比，不是指数之间比。表里的 PE 是股价比一年利润的倍数，PB 是股价比公司家底的倍数，百分位是比过去多少时候贵。`} />
         <ValuationTable data={data} />
       </> : (
         <EmptyState title="暂无估值数据">完整估值数据将在交易日盘后更新。</EmptyState>

@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 // 生成 public/data/index-history.json（取数逻辑见 server/indexes.mjs）。
 //   npm run index:update                        更新全部指数价格，保留已录入的 Forward PE
+//   node scripts/index-snapshot.mjs siblis          只更新恒指和上证的外部预测市盈率
 //   npm run index:ref-import -- hsi 文件.csv "来源说明" [trailing]   导入长历史 PE（表头 date,value）
 //   npm run index:fpe-import -- 文件.csv        批量补录（表头 month,<指数>…；有成分股名单的 ndx/sox/spx/A 股宽基由成分股自动汇总，不接受手动值）
 //   npm run index:fpe -- ndx 27.1 [2026-09]     录入某月 Forward PE（日期缺省为当月）
 import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
-import { buildIndexSnapshot, setFpe, setRef } from '../server/indexes.mjs'
+import { buildIndexSnapshot, refreshSiblisRefs, setFpe, setRef } from '../server/indexes.mjs'
 import { writeDatasetFile } from './lib/dataset-specs.mjs'
 import { assertIndexSnapshot, keepRegressedMonthly, keepRewrittenRefOwn } from './lib/index-snapshot-validation.mjs'
 import { relabelShiftedMonthly } from './fix-index-monthly-labels.mjs'
@@ -28,6 +29,15 @@ const save = async (s, previous = null, manual = false, warnings = []) => {
 async function main() {
   const [cmd, key, value, date] = process.argv.slice(2)
   const previous = await read()
+  if (cmd === 'siblis') {
+    if (!previous) throw new Error('缺少指数快照')
+    const snapshot = structuredClone(previous)
+    const warnings = []
+    await refreshSiblisRefs(snapshot.indexes, previous, warnings)
+    if (warnings.length) throw new Error(warnings.join('；'))
+    await save(snapshot, previous, false, previous.warnings)
+    return
+  }
   if (cmd === 'ref-import') {
     if (!previous) throw new Error('还没有 index-history.json，请先运行 npm run index:update')
     if (!value) throw new Error('用法：npm run index:ref-import -- <指数代号> <文件.csv> "<来源说明>" [trailing]')

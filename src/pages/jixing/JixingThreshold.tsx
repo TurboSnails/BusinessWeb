@@ -8,7 +8,6 @@ import { SampleFootnote, StatusBadge, StatusLegend } from '../../features/jixing
 import { HowTo, JixingPlain } from '../../features/jixing-plain/JixingPlain'
 import { thresholdPlain } from '../../features/jixing-plain/plain'
 import MoreRows from '../../features/ths-plain/MoreRows'
-import { monthDay } from '../../utils/monthDay'
 import {
   GROUPS, METHOD, asJixingThreshold, fmtDist, fmtLine, fmtNum, fmtPct,
   type GroupFilter, type JixingThresholdData, type ThresholdRow,
@@ -62,7 +61,7 @@ export default function JixingThreshold(): JSX.Element {
         <EmptyState title="暂无便宜线数据">完整估值发布后才会生成便宜线。</EmptyState>
       ) : (
         <>
-        <JixingPlain plain={thresholdPlain(data.rows)} note={`每个指数和自己过去 10 年比：比七成时候都便宜，才算便宜。数据到 ${monthDay(data.asOf)}，每天收盘后更新一次。`} />
+        <JixingPlain closeDate={data.asOf} plain={thresholdPlain(data.rows)} note={`每个指数和自己过去 10 年比：比七成时候都便宜，才算便宜。`} />
         <Card title="离便宜还有多远" as="section" className="mm-card jt-card">
           <ul className="jx-links">
             <li><Link to="/jixing/table">估值表</Link></li>

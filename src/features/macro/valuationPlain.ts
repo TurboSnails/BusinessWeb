@@ -1,4 +1,5 @@
 // 指数估值最上面那张大白话卡片：只把已有的估值位置换成「便宜 / 一般 / 偏贵」，不参与计算，不给买卖建议。
+import { monthDay } from '../../utils/monthDay'
 import type { PlainRow, PlainTone } from '../../components/PlainCard'
 
 /** 比过去七成的时候都贵算偏贵，比七成的时候都便宜算便宜；和估值表的 30% / 70% 两条线一致 */
@@ -20,34 +21,46 @@ type Row = Record<string, unknown>
 const rowsOf = (v: unknown): Row[] => (Array.isArray(v) ? v.filter((r): r is Row => !!r && typeof r === 'object') : [])
 const inRange = (n: unknown): n is number => typeof n === 'number' && Number.isFinite(n) && n >= 0 && n <= 100
 
-/** 估值表的分位是 0–1，港股全球的是 0–100；缺数据返回 null，不当成 0 */
-function percentOf(pick: Pick, table: unknown, global: unknown): number | null {
-  if (pick.file === 'table') {
-    const p = rowsOf((table as Row | null)?.rows).find(r => r.code === pick.key)?.pePct
-    return typeof p === 'number' && inRange(p * 100) ? p * 100 : null
-  }
+const dateOf = (row: Row | undefined): string | null => (typeof row?.date === 'string' ? row.date : null)
+
+function reading(pick: Pick, table: unknown, global: unknown) {
   const g = global as { hk?: Row; global?: Row } | null
-  const row = [...rowsOf(g?.hk?.rows), ...rowsOf(g?.global?.rows)].find(r => r.key === pick.key)
-  return inRange(row?.valPct) ? row.valPct : null
+  const row = pick.file === 'table'
+    ? rowsOf((table as Row | null)?.rows).find(r => r.code === pick.key)
+    : rowsOf((pick.id === 'hsi' ? g?.hk : g?.global)?.rows).find(r => r.key === pick.key)
+  const raw = pick.file === 'table' ? row?.pePct : row?.valPct
+  const pct = typeof raw === 'number' && pick.file === 'table' ? raw * 100 : raw
+  const start = pick.file === 'table' ? (row?.peHistory as Row)?.since : (row?.window as Row)?.start
+  return { pick, row, start, pct: inRange(pct) ? pct : null }
 }
 
-export function valuationPlain(table: unknown, global: unknown): { title: string; rows: PlainRow[]; asOf: string | null } {
-  const list = PICKS.map(pick => ({ pick, pct: percentOf(pick, table, global) }))
+export function valuationPlain(table: unknown, global: unknown) {
+  const list = PICKS.map(pick => reading(pick, table, global))
   const names = (test: (n: number) => boolean) => list.filter(x => x.pct !== null && test(x.pct)).map(x => x.pick.label)
   const cheap = names(n => n <= LOW)
   const pricey = names(n => n >= HIGH)
   const known = list.some(x => x.pct !== null)
-  // 两份数据里较旧的一天，免得把旧数据说成新的
-  const asOf = [table, global].map(d => (d as Row | null)?.asOf).filter((d): d is string => typeof d === 'string').sort()[0] ?? null
+  const cape = list.find(x => x.pick.id === 'spx')?.row
+  // 同一天的并成一组：A 股几个指数通常是同一天
+  const days = new Map<string, string[]>()
+  for (const { pick, row, pct } of list) {
+    const date = pct === null ? null : dateOf(row)
+    if (date) days.set(date + (row?.estimated ? '估算' : ''), [...(days.get(date + (row?.estimated ? '估算' : '')) ?? []), pick.label])
+  }
+  const dayText = [...days].map(([day, labels]) => `${labels.join('、').replace(/\d$/, '$& ')}按 ${monthDay(day.slice(0, 10))}${day.endsWith('估算') ? '的估算值' : '收盘'}`).join('，')
+  const note = `${dayText ? `${dayText}。` : ''}A 股用近 12 个月利润，恒指按最近公布的全年利润算，标普用 10 年平均利润${cape?.continued ? '（近期是推算的）' : ''}。`
   return {
-    asOf,
+    note,
     title: !known ? '估值数据没到齐，先不下结论'
-      : [cheap.length ? `现在便宜的：${cheap.join('、')}` : '现在没有明显便宜的', pricey.length ? `偏贵的：${pricey.join('、')}` : ''].filter(Boolean).join('；'),
-    rows: list.map(({ pick, pct }): PlainRow => {
+      : [cheap.length ? `便宜的：${cheap.join('、')}` : '没有明显便宜的', pricey.length ? `偏贵的：${pricey.join('、')}` : ''].filter(Boolean).join('；'),
+    rows: list.map(({ pick, row, start, pct }): PlainRow => {
       if (pct === null) return { id: pick.id, label: pick.label, word: '暂时没有数据', tone: 'missing' }
       const tone: PlainTone = pct >= HIGH ? 'bad' : pct <= LOW ? 'good' : 'mid'
       const level = { bad: '偏贵', good: '便宜', mid: '一般', missing: '' }[tone]
-      return { id: pick.id, label: pick.label, word: `${level}，比 ${pick.years} 年里 ${Math.round(pct)}% 的时候贵`, tone }
+      // 期间写成「近几年」；每行的数据日统一放到卡片最下面一句
+      const from = typeof start === 'string' ? Date.parse(start) : NaN, to = dateOf(row) ? Date.parse(dateOf(row)!) : NaN
+      const years = to > from ? Math.max(1, Math.round((to - from) / 31_557_600_000)) : pick.years
+      return { id: pick.id, label: pick.label, word: `${level}，比近 ${years} 年 ${Math.round(pct)}% 的时候贵`, tone }
     }),
   }
 }

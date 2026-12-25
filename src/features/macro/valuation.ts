@@ -133,10 +133,18 @@ export function mergeLive(old: IndexSnapshot, fresh: IndexSnapshot): IndexSnapsh
     const month = new Set(f.fpe.map(p => p[0].slice(0, 7)))
     const licensedHomRef = (s?: string) => !!s && s.includes('History of Market') && s.includes('12 个月一致预期 Forward PE')
     const keepOldRef = o?.ref && !licensedHomRef(o.ref.source) ? o.ref : undefined
+    let ref = f.ref ?? keepOldRef
+    if (['hsi', 'sse'].includes(k) && f.ref?.source.startsWith('Siblis')) {
+      if (keepOldRef?.manual) ref = keepOldRef
+      else if (keepOldRef?.source.startsWith('Siblis')) {
+        const points = new Map([...keepOldRef.points, ...f.ref.points])
+        ref = { ...f.ref, points: [...points].sort(([a], [b]) => a.localeCompare(b)) }
+      }
+    }
     indexes[k] = {
       ...f,
       fpe: [...(o?.fpe ?? []).filter(p => !month.has(p[0].slice(0, 7))), ...f.fpe].sort((a, b) => a[0].localeCompare(b[0])),
-      ref: f.ref ?? keepOldRef,
+      ref,
       refOwn: f.refOwn ?? o?.refOwn,
       members: f.members ?? o?.members,
       daily: f.daily ?? o?.daily,

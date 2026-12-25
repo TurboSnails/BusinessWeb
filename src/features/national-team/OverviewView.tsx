@@ -21,10 +21,10 @@ export default function OverviewView({ meta, industries, changes, onStock, onInd
 
   const rows: { c: string; n: string; ind: string; a: string; b: React.ReactNode }[] = !changes ? [] : (
     kind === 'new' ? changes.newEntries.slice().sort((x, y) => (y.mv ?? 0) - (x.mv ?? 0)).slice(0, 12).map(s => ({
-      c: s.c, n: s.n, ind: s.ind, a: formatYuan(s.mv), b: `占流通 ${formatPct(s.ratio)}`,
+      c: s.c, n: s.n, ind: s.ind, a: formatYuan(s.mv), b: `占总股本 ${formatPct(s.ratio)}`,
     }))
     : kind === 'out' ? changes.exited.slice(0, 12).map(s => ({
-      c: s.c, n: s.n, ind: s.ind, a: `上期 ${formatYuan(s.mvPrev)}`, b: `占流通 ${formatPct(s.ratioPrev)}`,
+      c: s.c, n: s.n, ind: s.ind, a: `上期 ${formatYuan(s.mvPrev)}`, b: `占总股本 ${formatPct(s.ratioPrev)}`,
     }))
     : (kind === 'up' ? changes.increased : changes.decreased).slice(0, 12).map((s: BriefStock) => ({
       c: s.c, n: s.n, ind: s.ind,

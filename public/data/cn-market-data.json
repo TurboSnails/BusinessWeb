@@ -10742,7 +10742,7 @@
       "name": "两融余额（融资 + 融券）",
       "unit": "亿元",
       "source": "https://data.eastmoney.com/rzrq/total.html",
-      "scope": "融资余额（RZYE）+ 融券余额（RQYE），沪深两市，2010-03-31 两融试点起",
+      "scope": "沪深北融资和融券余额合计，始于 2010 年 3 月 31 日",
       "frequency": "日频",
       "history": [
         [
@@ -15028,10 +15028,10 @@
       ]
     },
     "cnMarginRatio": {
-      "name": "融资余额 ÷ 两市流通市值",
+      "name": "融资余额 ÷ 流通市值",
       "unit": "%",
       "source": "https://data.eastmoney.com/rzrq/total.html",
-      "scope": "融资余额（RZYE）÷ 沪深两市流通市值（LTSZ）× 100",
+      "scope": "沪深北融资余额 ÷ 沪深北流通市值 × 100",
       "frequency": "日频",
       "history": [
         [
@@ -19320,7 +19320,7 @@
       "name": "融资余额同比（月末）",
       "unit": "%",
       "source": "https://data.eastmoney.com/rzrq/total.html",
-      "scope": "各月最后一个交易日的融资余额相对去年同月的增长率（同比，不用环比，避免春节季节性）",
+      "scope": "沪深北各月最后一个交易日的融资余额相对去年同月的增长率（同比，不用环比，避免春节季节性）",
       "frequency": "月频",
       "history": [
         [
@@ -20085,7 +20085,7 @@
       "name": "融资买入额 ÷ 两市成交额",
       "unit": "%",
       "source": "https://data.eastmoney.com/rzrq/total.html",
-      "scope": "当日融资买入额（RZMRE）÷ 当日两市成交额 × 100；常态约 6–12%",
+      "scope": "沪深北融资买入额 ÷ 沪深成交额 × 100",
       "frequency": "日频",
       "history": [
         [
@@ -24371,10 +24371,10 @@
       ]
     },
     "cnTurnover": {
-      "name": "两市换手率（成交额 ÷ 流通市值）",
+      "name": "成交额占流通市值的比例",
       "unit": "%",
       "source": "https://data.eastmoney.com/rzrq/total.html",
-      "scope": "两市成交额 ÷ 沪深两市流通市值（RPTA_RZRQ_LSHJ 的 LTSZ）；流通市值 2010 年起可得",
+      "scope": "沪深成交额 ÷ 沪深北流通市值",
       "frequency": "日频",
       "history": [
         [

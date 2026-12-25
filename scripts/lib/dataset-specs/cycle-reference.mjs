@@ -182,8 +182,12 @@ const ratingReviewSpec = {
 
 // ---------------------------------------------------------------- 国家队
 
-const NT_STOCK_SOURCE = [src('eastmoney-datacenter', 'https://datacenter.eastmoney.com/securities/api/data/get', null)]
-const NT_UNITS = { mv: 'CNY（报告期末持股市值）', ratio: '%（占流通股本）', num: '股' }
+const NT_STOCK_SOURCE = [
+  src('eastmoney-datacenter', 'https://datacenter.eastmoney.com/securities/api/data/get', null),
+  src('issuer-reports', 'https://www.cninfo.com.cn/', null),
+  src('yahoo-chart', 'https://query1.finance.yahoo.com/v8/finance/chart/', null),
+]
+const NT_UNITS = { mv: 'CNY（报告期末持股市值）', ratio: '%（占总股本）', num: '股' }
 
 /** 已提交的 national-team/meta.json 报告期：载荷里没有日期的几份在一次性迁移时用（生产脚本会直接传入 asOf） */
 function committedReportDate() {
@@ -213,9 +217,9 @@ const ntStocksSpec = ntSpec({
   shape: 'wrapped',
   units: { 'data[].mv': NT_UNITS.mv, 'data[].mvPrev': NT_UNITS.mv, 'data[].ratio': NT_UNITS.ratio, 'data[].ratioPrev': NT_UNITS.ratio, 'data[].num': NT_UNITS.num, 'data[].numPrev': NT_UNITS.num },
 })
-const ntIndustriesSpec = ntSpec({ shape: 'wrapped', units: { 'data[].mv': 'CNY', 'data[].mvPrev': 'CNY', 'data[].ratio': '%（占国家队持仓市值）' } })
-const ntTop10Spec = ntSpec({ shape: 'wrapped', units: { 'data.*[].num': '股', 'data.*[].ratio': '%（占流通股本）', 'data.*[].mv': 'CNY' } })
-const ntHistorySpec = ntSpec({ shape: 'wrapped', units: { 'data.*.mv[]': 'CNY（按 meta.periods 顺序）', 'data.*.r[]': '%（占流通股本，按 meta.periods 顺序）' } })
+const ntIndustriesSpec = ntSpec({ shape: 'wrapped', units: { 'data[].mv': 'CNY', 'data[].mvPrev': 'CNY', 'data[].ratio': '%（个股占总股本比例，按持仓市值加权）' } })
+const ntTop10Spec = ntSpec({ shape: 'wrapped', units: { 'data.*[].num': '股', 'data.*[].ratio': '%（占总股本）', 'data.*[].mv': 'CNY' } })
+const ntHistorySpec = ntSpec({ shape: 'wrapped', units: { 'data.*.mv[]': 'CNY（按 meta.periods 顺序）', 'data.*.r[]': '%（占总股本，按 meta.periods 顺序）' } })
 
 /**
  * national-team/etf.json：ETF 十大持有人里的国家队（基金半年报 / 年报披露），数据日 = 最新实名持有人报告期 meta.latestDate。

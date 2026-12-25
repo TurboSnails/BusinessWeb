@@ -47,7 +47,7 @@ export const CN_GUIDES: Record<string, Guide> = {
     highText: '避险需求强，大家在买保险；逆向看，过度悲观时常接近短期底部。', lowText: '很少人买保险，情绪偏乐观，需要防范回调。',
   },
   cnTurnover: {
-    what: '两市换手率：当天成交额 ÷ 两市流通市值，比成交额更能跨年份比较交易热度。', high: 'defense', contrarian: true,
+    what: '沪深成交额除以沪深北流通市值，比成交额更能跨年份比较交易热度。', high: 'defense', contrarian: true,
     highText: '交易非常活跃，资金在频繁进出，情绪偏热。', lowText: '交易清淡，市场被冷落，逆向看常是底部区域。',
   },
   cnAmount: nominal('沪深两市当天的总成交金额。'),
@@ -82,7 +82,7 @@ export const CN_GUIDES: Record<string, Guide> = {
     highText: '新开户多，散户在入场；开户数暴增时往往情绪已经很热。', lowText: '新开户少，散户热情低，常见于市场冷清期。',
   },
   cnMarginRatio: {
-    what: '融资余额 ÷ 两市流通市值，衡量借钱炒股的杠杆水平。2015 年牛市顶部约 4.5%。', high: 'defense', bands: [1.6, 1.9, 2.4, 2.8], preferBands: true,
+    what: '沪深北融资余额除以三地流通市值，衡量借钱炒股的杠杆水平。2015 年牛市顶部约 4.5%。', high: 'defense', bands: [1.6, 1.9, 2.4, 2.8], preferBands: true,
     highText: '杠杆资金占比偏高，下跌时容易出现强制平仓的连锁反应。', lowText: '杠杆水平低，市场泡沫较少。',
   },
   cnMarginYoy: {
@@ -90,10 +90,10 @@ export const CN_GUIDES: Record<string, Guide> = {
     highText: '杠杆增长很快，市场偏热。', lowText: '杠杆在下降，市场情绪偏冷、泡沫较少。',
   },
   cnMarginBuyShare: {
-    what: '当天融资买入额占两市成交额的比例，反映借钱买股的活跃程度。常态约 6%–12%。', high: 'defense', bands: [6, 7.5, 10.5, 12.5], preferBands: true,
+    what: '沪深北融资买入额占沪深成交额的比例，反映借钱买股的活跃程度。常态约 6%–12%。', high: 'defense', bands: [6, 7.5, 10.5, 12.5], preferBands: true,
     highText: '融资买入很活跃，杠杆资金在追涨。', lowText: '融资买入冷清，杠杆资金很谨慎。',
   },
-  cnMarginBalance: nominal('沪深两市融资融券余额。'),
+  cnMarginBalance: nominal('沪深北三地的融资融券余额合计。'),
   cnIfBasis: {
     what: '沪深300 股指期货主力合约比现货指数高或低多少（年化）。负数叫“贴水”，说明机构在用期货对冲下跌风险。', high: 'defense', contrarian: true,
     bands: [-6, -3, 0, 2],
@@ -147,7 +147,7 @@ export const CN_GUIDES: Record<string, Guide> = {
     highText: '开工饱满，供给偏紧，利润率通常较好。', lowText: '产能过剩，价格和利润率承压。',
   },
   cnNorthTurnover: nominal('北向资金（通过沪深股通买卖 A 股的境外资金）当天的成交额。2024 年 8 月起官方不再每日公布净买入，只能看成交活跃度。'),
-  cnNationalTeam: nominal('中央汇金、证金公司等“国家队”持有 A 股的市值（季度，来自上市公司前十大股东披露）。'),
+  cnNationalTeam: nominal('中央汇金、证金公司等在 A 股上市公司的持股市值，按季披露。'),
 }
 
 /** Readings from the same source or the same underlying series: one vote per question. */

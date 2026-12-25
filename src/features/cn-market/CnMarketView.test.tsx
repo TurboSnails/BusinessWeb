@@ -2,6 +2,7 @@ import React from 'react'
 import { render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, expect, it, vi } from 'vitest'
+import { CN_GUIDES } from './explain'
 import CnMarketView from './CnMarketView'
 
 afterEach(() => vi.unstubAllGlobals())
@@ -49,4 +50,9 @@ it('宽基视图显示「盈利周期」卡片与读数：PPI 回升、盈利还
   expect(note.textContent).toContain('2026-11')
   expect(screen.getByTestId('cn-profit-verdict').textContent).toContain('不通过')
   expect(screen.getByRole('region', { name: '盈利周期' })).toBeTruthy()
+})
+
+it('杠杆读数标出沪深北，成交额的分母仍是沪深', () => {
+  expect(CN_GUIDES.cnMarginBalance.what).toContain('沪深北三地')
+  expect(CN_GUIDES.cnMarginBuyShare.what).toContain('沪深北融资买入额占沪深成交额')
 })

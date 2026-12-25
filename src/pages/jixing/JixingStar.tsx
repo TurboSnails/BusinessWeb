@@ -244,7 +244,7 @@ export default function JixingStar(): JSX.Element {
       {loading ? <p role="status">正在读取星级数据…</p> : error ? (
         <LoadError reason="星级数据这份读数现在拿不到。" detail={error} onRetry={retry} />
       ) : !data ? <EmptyState title="暂无星级数据">收盘后更新，待公开数据发布。</EmptyState> : <>
-        <JixingPlain plain={starPlain(data)} note={`星星越多越便宜，最多 5.9 颗。${data.neutral ? '每个行业先单独算，再取平均。' : ''}数据到 ${(data.neutral ?? data).asOf}，每天收盘后更新一次。`} />
+        <JixingPlain closeDate={(data.neutral ?? data).asOf} plain={starPlain(data)} note={`星星越多越便宜，最多 5.9 颗。${data.neutral ? '每个行业先单独算，再取平均。' : ''}`} />
         <Hero data={data} />
         {data.neutral && <IndustriesCard data={data.neutral} />}
         <InputsCard data={data} />

@@ -60,7 +60,7 @@ test('quarterEnds 与 disclosureOpen', () => {
 
 const row = (code, name, holder, rank, num, ratio, mv, type = '其他') => ({
   SECURITY_CODE: code, SECURITY_NAME_ABBR: name, HOLDER_NAME: holder, HOLDER_RANK: rank,
-  HOLD_NUM: num, HOLD_RATIO: ratio, HOLDER_MARKET_CAP: mv, HOLDER_NEWTYPE: type,
+  HOLD_NUM: num, HOLD_RATIO: ratio, HOLDER_MARKET_CAP: mv, HOLDER_NEWTYPE: type, SHARES_TYPE: 'A股',
 })
 
 test('summarizePeriod 汇总国家队行并保留命中股的完整十大', () => {
@@ -180,5 +180,132 @@ test('已发布数据不含误伤持有人且口径自洽', async () => {
   assert.ok(stocks.length > 300, '个股数量异常偏少')
   for (const s of stocks) {
     for (const h of s.holders) assert.notEqual(classifyHolder(h.h), '', `${s.c} ${h.h} 不应被认作国家队`)
+  }
+})
+
+test('按本期各股类收盘价折算，机构、个股、十大及上期比较共用同一笔市值', () => {
+  const holder = '中央汇金投资有限责任公司'
+  const period = (end, price) => summarizePeriod(end, [
+    { ...row('601939', '建行', holder, 1, 100, 2, 100 * price), SHARES_TYPE: 'A股,H股' },
+  ])
+  const periods = [period('2026-06-30', 10), period('2026-09-30', 12)]
+  const pricing = Object.fromEntries(periods.map((p, i) => [p.end, {
+    hkdCny: 0.8, holdings: [{ code: '601939', holder, aShares: 10, hShares: 90, aClose: 10 + 2 * i, hClose: 5 + i }],
+  }]))
+  const d = buildDataset(periods, {}, { pricing })
+  assert.deepEqual(d.series.total.mv, [460, 552])
+  assert.deepEqual(d.history['601939'].mv, [460, 552])
+  for (const r of [d.stocks[0], d.meta.groups[0], d.industries[0]]) assert.deepEqual([r.mvPrev, r.mv], [460, 552])
+  assert.equal(d.top10['601939'][0].mv, 552)
+  assert.equal(d.stocks[0].holders[0].ratio, 2)
+  assert.throws(() => buildDataset(periods, {}, { pricing: {} }), /股类/)
+  pricing['2026-06-30'].holdings[0].hShares--
+  assert.throws(() => buildDataset(periods, {}, { pricing }), /股数/)
+})
+
+test('行业的上期比较也计入本期已退出的公司', () => {
+  const held = code => ({ code, name: code, holder: '汇金', group: '中央汇金', num: 10, ratio: 1, mv: 100 })
+  const periods = [
+    { end: '2026-03-31', coverage: 4000, top10: {}, nt: [held('A'), held('B')] },
+    { end: '2026-06-30', coverage: 4000, top10: {}, nt: [held('A')] },
+  ]
+  const { industries, series } = buildDataset(periods, {})
+  assert.equal(industries[0].mvPrev, 200)
+  assert.equal(industries[0].mvPrev, series.industries['未分类'].mv[0])
+})
+
+test('新一期沿用股数，按最后交易日补行情，缺价或股数变了就停', async () => {
+  const { preparePricing } = await import('./lib/national-team-prices.mjs')
+  const holder = '中央汇金投资有限责任公司'
+  const period = (end, num) => summarizePeriod(end, [
+    { ...row('601939', '建行', holder, 1, num, 2, num * 12), SHARES_TYPE: 'A股,H股' },
+  ])
+  const periods = [period('2026-12-31', 100), period('2027-03-31', 100)]
+  const cache = { '2026-12-31': { quoteDate: '2026-12-31', hkdCny: 0.9, holdings: [{
+    code: '601939', holder, aShares: 10, hShares: 90, aClose: 10, hClose: 5, report: 'report',
+    hQuote: 'https://query1.finance.yahoo.com/v8/finance/chart/0939.HK',
+  }] } }
+  const calls = []
+  const prices = await preparePricing(periods, cache, (symbol, day) => {
+    calls.push([symbol, day])
+    return symbol === '0939.HK' ? 6 : 0.8
+  })
+  const split = prices['2027-03-31'].holdings[0]
+  assert.deepEqual([split.aShares, split.hShares, split.aClose, split.hClose], [10, 90, 12, 6])
+  assert.deepEqual(calls, [['0939.HK', '2027-03-31'], ['HKDCNY=X', '2027-03-31']])
+  assert.match(split.basis, /推定/)
+  const manualQuotes = { ...cache, '2027-03-31': { quoteDate: '2027-03-31', hkdCny: 0.8,
+    holdings: [{ code: '601939', holder, hClose: 6 }] } }
+  assert.deepEqual((await preparePricing(periods, manualQuotes))['2027-03-31'].holdings[0], split)
+  const verified = { ...manualQuotes, '2027-03-31': { ...manualQuotes['2027-03-31'],
+    holdings: [{ code: '601939', holder, hClose: 6, aShares: 9, hShares: 90, report: 'new report' }] } }
+  const changed = [periods[0], period('2027-03-31', 99)]
+  assert.equal((await preparePricing(changed, verified))['2027-03-31'].holdings[0].aShares, 9)
+  assert.equal(cache['2027-03-31'], undefined)
+  await assert.rejects(preparePricing(periods, cache), /03-31 的 H 股/)
+  await assert.rejects(preparePricing(periods, cache, s => s === '0939.HK' ? 6 : null), /03-31 的 港元兑人民币汇率/)
+  await assert.rejects(preparePricing([periods[0], period('2027-03-31', 99)], cache), /补本期报告/)
+  await assert.rejects(preparePricing([periods[0], { ...periods[1], nt: [] }], cache), /缺上期股东/)
+})
+
+test('逐季核对历史总额、机构、行业和个股；股数没变的相邻季只赚亏两地价差', async () => {
+  const { readFileSync } = await import('node:fs')
+  const read = path => JSON.parse(readFileSync(new URL('../' + path, import.meta.url)))
+  const pricing = read('data-raw/national-team/share-class-prices.json')
+  const series = read('public/data/national-team/series.json')
+  const history = read('public/data/national-team/history.json').data
+  const close = (actual, expected, tolerance, message) =>
+    assert.ok(Math.abs(actual - expected) <= tolerance, `${message}：${actual} / ${expected}`)
+  let prior = new Map()
+  for (const [i, end] of series.periods.entries()) {
+    const groups = Object.values(series.groups)
+    const industries = Object.values(series.industries)
+    const stocks = Object.values(history)
+    for (const items of [groups, industries, stocks]) {
+      close(items.reduce((sum, x) => sum + x.mv[i], 0), series.total.mv[i], items.length / 2 + 1, end)
+    }
+    const raw = read(`data-raw/national-team/periods/${end}.json`).nt
+    const prices = pricing[end]
+    if (end <= '2026-09-30') {
+      assert.ok(prices.holdings.some(h => h.code === '601939' && h.hShares === 142590494651))
+      const bocom = prices.holdings.find(h => h.code === '601328')
+      assert.equal(bocom.hShares, 8433333332, end)
+      assert.equal(bocom.aShares, end < '2019-06-30' ? 1877513451 : end < '2019-12-31' ? 1134886185 : 3105155568, end)
+    }
+    const current = new Map()
+    const byCode = new Map()
+    const byGroup = new Map()
+    const byIndustry = new Map()
+    const add = (map, key, value) => map.set(key, (map.get(key) ?? 0) + value)
+    for (const r of raw) {
+      let mv = r.mv
+      if (r.shareType?.includes('H股')) {
+        const holder = ['社保基金理事会', '社会保障基金理事会', '全国社会保障基金理事会(社保基金会)'].includes(r.holder)
+          ? '全国社会保障基金理事会' : r.holder
+        const h = prices.holdings.find(x => x.holder === holder && x.code === r.code)
+        assert.ok(h, `${end} ${r.code} ${holder}`)
+        const hCny = h.hClose * prices.hkdCny
+        mv = h.aShares * h.aClose + h.hShares * hCny
+        current.set(r.code + holder, { h, hCny, mv })
+      }
+      add(byCode, r.code, mv)
+      add(byGroup, r.group, mv)
+      add(byIndustry, history[r.code].ind, mv)
+    }
+    const expected = [...byCode.values()].reduce((sum, mv) => sum + mv, 0)
+    close(series.total.mv[i], expected, 1, end)
+    for (const [code, mv] of byCode) close(history[code].mv[i], mv, 1, end + code)
+    for (const [group, mv] of byGroup) close(series.groups[group].mv[i], mv, 1, end + group)
+    for (const [ind, mv] of byIndustry) close(series.industries[ind].mv[i], mv, 1, end + ind)
+    for (const [key, cell] of current) {
+      const { h, hCny } = cell
+      // 从页面的个股曲线扣掉同股其他账户，得到这一笔实际发布的持仓市值。
+      cell.value = history[h.code].mv[i] - (byCode.get(h.code) - cell.mv)
+      const prev = prior.get(key)
+      if (prev && prev.h.aShares === h.aShares && prev.h.hShares === h.hShares) {
+        close(cell.value - prev.value, h.aShares * (h.aClose - prev.h.aClose) + h.hShares * (hCny - prev.hCny), 1.01, end + key)
+      }
+    }
+    prior = current
   }
 })

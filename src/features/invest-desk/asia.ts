@@ -348,7 +348,7 @@ function cnLiquidity(data: Datasets): Reading {
     source: '东方财富',
     url: 'https://data.eastmoney.com/rzrq/total.html',
     frequency: '日',
-    note: '融资余额占两市流通市值的比重。展示最近至多120点，分位按全样本。',
+    note: '沪深北融资余额占三地流通市值的比例。最多展示最近 120 个读数，分位按全样本。',
   })
   if (ratioM) metrics.push(ratioM)
 

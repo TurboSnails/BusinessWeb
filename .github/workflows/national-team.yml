@@ -38,9 +38,11 @@ jobs:
           else
             node scripts/national-team-snapshot.mjs || status=1
           fi
+          echo "stock_status=$status" >> "$GITHUB_OUTPUT"
           node scripts/national-team-etf-snapshot.mjs || status=1
           echo "status=$status" >> "$GITHUB_OUTPUT"
       - name: Commit if changed
+        if: steps.fetch.outputs.stock_status == '0'
         id: commit
         shell: bash
         run: |

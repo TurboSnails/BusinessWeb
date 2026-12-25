@@ -23,6 +23,7 @@ export interface NtMeta {
 }
 
 export interface Holder {
+  pricing?: { aShares: number; hShares: number; aClose: number; hClose: number; hkdCny: number; report: string }
   g: string
   h: string
   num: number

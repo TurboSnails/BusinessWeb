@@ -26,7 +26,7 @@ function StockDetail({ stock, meta }: { stock: StockRow; meta: NtMeta }): JSX.El
       <div>
         <h4>国家队持有人 · {meta.reportDate}</h4>
         <table className="nt-table nt-table--tight">
-          <thead><tr><th scope="col">机构</th><th scope="col">持有人</th><th scope="col">持股</th><th scope="col">占流通</th><th scope="col">市值</th></tr></thead>
+          <thead><tr><th scope="col">机构</th><th scope="col">持有人</th><th scope="col">持股</th><th scope="col">占总股本</th><th scope="col">市值</th></tr></thead>
           <tbody>
             {stock.holders.map(x => (
               <tr key={x.h}>
@@ -36,6 +36,10 @@ function StockDetail({ stock, meta }: { stock: StockRow; meta: NtMeta }): JSX.El
             ))}
           </tbody>
         </table>
+        {stock.holders.map(({ h, g, pricing: p }) => p && (
+          <p key={h} className="nt-note">{g}持有 A 股 {p.aShares.toLocaleString('zh-CN')} 股，每股 {p.aClose} 元。
+            H 股 {p.hShares.toLocaleString('zh-CN')} 股，每股 {p.hClose} 港元。每港元折 {p.hkdCny} 元人民币。 <a href={p.report}>查看报告</a></p>
+        ))}
       </div>
       <div>
         <h4>完整十大流通股东</h4>
@@ -123,7 +127,7 @@ export default function StocksView({ stocks, meta, filters, onFilters }: {
               <th scope="col">行业</th>
               <th scope="col">机构</th>
               {th('mv', '持仓市值')}
-              {th('ratio', '占流通')}
+              {th('ratio', '占总股本')}
               {th('chg', '持股较上期')}
             </tr>
           </thead>

@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { indexClosedDay, settleMonthly, weightedPe, medianOf, parseMonthly, parseHomTrailingBody, parseHomYearEndBody } from './indexes.mjs'
+import { siblisMonthEnd, indexClosedDay, settleMonthly, weightedPe, medianOf, parseMonthly, parseHomTrailingBody, parseHomYearEndBody } from './indexes.mjs'
 import { yahooBarDate } from '../scripts/lib/yahoo-bar-date.mjs'
 
 test('加权 PE 是调和平均：总市值 ÷ 总盈利', () => {
@@ -166,4 +166,12 @@ test('月线末行是盘中价时换成最近收盘；已收盘的原样保留',
   assert.equal(settleMonthly(rows, null, '2026-12-22', daily.slice(0, 1), { date: '2026-12-22', value: 3956.55 }).latest.value, 3956.55)
   assert.equal(settleMonthly(rows, null, '2026-12-22', daily.slice(0, 1), { date: '2026-12-23', value: 3964.47 }).latest.value, 3990)
   assert.throws(() => settleMonthly(rows, null, '2026-12-22', []), /找不到最近一个收盘价/)
+})
+
+test('Siblis 取同月预测列，拒绝日期不符或列缺失', () => {
+  const row = (name, fwd) => `<tr><th><em>${name}</em></th><td class="n now"><span>99</span></td><td class="n now sep"><span>${fwd}</span></td></tr>`
+  const html = `"temporalCoverage":"1980-01-31/2026-11-30"<table><thead>Trailing P/E Forward P/E<th class="n sep">Nov 2026</th></thead>${row('Hang Seng Index', 9.55)}${row('SSE Composite Index', 12.46)}</table>`
+  assert.deepEqual(siblisMonthEnd(html), { hsi: ['2026-11-30', 9.55], sse: ['2026-11-30', 12.46] })
+  assert.throws(() => siblisMonthEnd(html.replace('Nov 2026', 'Nov 2025')))
+  assert.throws(() => siblisMonthEnd(html.replace('9.55', '—')))
 })

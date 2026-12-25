@@ -70,7 +70,7 @@ export const WORKFLOW_OUTPUTS = {
     ],
   },
   'jixing-tabs': {
-    label: '今天几星页签', market: 'cn', readyAfter: '23:30',
+    label: '今天几星页签', market: 'cn', readyAfter: '23:55',
     files: [
       // 国证估值（cnindex）当日数据次日凌晨后才发布（2026-11-30 北京次日 02:24 仍未出），估值表与阀值表按 T+1 允许
       { file: 'public/data/jixing-table.json', script: 'scripts/jixing-table.mjs', date: asOf, lag: 1 },

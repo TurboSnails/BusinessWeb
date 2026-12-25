@@ -4,7 +4,7 @@ name: Update Jixing tabs
 # 产出 public/data/jixing-<页签>.json 与 data-raw/jixing-<页签>/。单个脚本失败不影响其他页签：已跑完的照常提交，
 # 最后一步按产物观测日期判断（scripts/check-workflow-outputs.mjs，规则在 scripts/lib/workflow-outputs.mjs），有产物没更新到应到交易日就让任务失败。
 # 顺序：table → threshold（读 table）→ global → signals → star → daily（读 table/star/global）。
-# 主触发接在「Update daily analysis」之后；中证估值等晚间才发布，兜底北京 18:30、23:30（脚本幂等，日期未变不写）。
+# 主触发接在「Update daily analysis」之后；中证估值等晚间才发布，兜底北京 18:30、23:55。12 月 25 日蛋卷在 23:32 发布估值，晚于原兜底。
 # 部署预算（2026-12-01）：原有 20:30、22:30 两次兜底已删——GitHub 排程实际迟到 10–13 小时，四次兜底都挤到次日上午各提交一次，
 # 每次占一个 Vercel 部署额度；保留的 18:30 实际多在次日早上跑，正好接国证凌晨后才发布的估值。见 docs/data-maintenance.md「部署预算」。
 on:
@@ -13,7 +13,7 @@ on:
     types: [completed]
   schedule:
     - cron: '30 10 * * 1-5'
-    - cron: '30 15 * * 1-5'
+    - cron: '55 15 * * 1-5'
   push:
     branches: [main]
     paths:

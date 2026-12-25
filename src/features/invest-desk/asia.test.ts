@@ -116,6 +116,7 @@ describe('asiaReadings with real public/data', () => {
 
     expect(liquidity.state).toMatch(/杠杆|样本不足/)
     expect(liquidity.metrics[0]?.label).toContain('融资')
+    expect(liquidity.metrics[0]?.note).toContain('沪深北融资余额占三地流通市值')
     expect(liquidity.metrics[0]?.points.length).toBe(120)
     expect(liquidity.observation).toMatch(/自 \d{4}-\d{2}-\d{2} 起共 \d+ 点分位/)
 
