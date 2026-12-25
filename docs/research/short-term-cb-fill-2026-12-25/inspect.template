@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>新券买卖时点核对</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4ef;color:#16323e;font:16px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:845px;margin:auto;padding:32px 20px}header{color:#156457;letter-spacing:.1em;font-size:14px;font-weight:600}h1{font-size:clamp(23px,4vw,32px);margin:4px 0}
+p,footer{font-size:14px;color:#455c66;margin:8px 0 16px}select,button{background:white;padding:9px;font-size:15px;border:1px solid #acbeba;color:#183b44;border-radius:7px}
+button{cursor:pointer}button:hover{background:#e6f4f3}button:disabled{opacity:.5}select{min-width:0;flex:1}section{display:flex;gap:8px}
+article{padding:20px;background:#fff;border:1px solid #d9dfdc;margin:15px 0;border-radius:9px}
+#label{font-size:17px;font-weight:650}svg{display:block;width:100%;margin:8px 0}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:14px}td,th{padding:8px 3px;border-top:1px solid #e2e5e3}td:first-child,th:first-child{text-align:left}
+.bad{color:#ad4420;font-weight:600}#filters{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:15px}#filters button{font-size:13px;padding:6px 9px}#filters .on{background:#155c57;color:white;border-color:#155c57}
+@media(max-width:520px){main{padding:16px 9px}article{padding:12px 7px}td,th{font-size:12px;padding:8px 1px}#label{font-size:15px}button{font-size:14px;padding:5px}select{font-size:14px}}
+</style>
+<main>
+<header>沪深可转债　/　成交核查　/　L-199</header>
+<h1>晚买几分钟，还能按限价买到吗？</h1>
+<p>逐笔查看买入和卖出同时推迟后的模拟盈亏。浅灰虚线是买入上限，橙色点表示买价超过上限。</p>
+<div id="filters"></div>
+<section><button id="prev">上一只</button><select id="bond" aria-label="转债代码与买入日"></select><button id="next">下一只</button></section>
+<article aria-live="polite">
+<div id="label"></div>
+<svg id="plot" role="img" aria-label="不同时间买价和上限的距离"></svg>
+<table><thead><tr><th>延后</th><th>买价</th><th>卖价</th><th>模拟</th><th>盈亏（元）</th></tr></thead><tbody id="rows"></tbody></table>
+</article>
+<footer>分时价格为该时段第一笔的记录，时间按开盘后经过的分钟数标记。表中仅显示有数据的档位。凡未买入，卖价只供比较，盈亏计零。单边费用 0.15%，固定原手数。图中各列等距以便查看，不代表等长时间。所有记录均属历史模拟，无法据此确认委托能否足额成交。</footer>
+</main>
+<script>
+const data=/*DATA*/;
+const $=id=>document.getElementById(id),sel=$('bond');
+const codes=Object.keys(data).sort((a,b)=>data[a].entry.localeCompare(data[b].entry)||a.localeCompare(b));
+const missed=k=>data[k].prices[60][0]>data[k].cap;
+const presets=[['超限未买',missed],['全部',()=>true],['沪市',k=>k.startsWith('11')],['深市',k=>k.startsWith('12')]];
+function update(){
+ const code=sel.value,t=data[code],entries=Object.entries(t.prices);
+ $('prev').disabled=sel.selectedIndex===0;$('next').disabled=sel.selectedIndex===sel.options.length-1;
+ $('label').textContent=code+'　买入上限 '+t.cap.toFixed(3)+' 元';
+ const width=Math.max(300,$('plot').clientWidth),height=220;
+ const vals=[t.cap,...entries.map(([k,v])=>v[0])],max=Math.max(...vals),min=Math.min(...vals);
+ const y=p=>44+126*(max-p)/(max-min||1);
+ const svg=$('plot');svg.setAttribute('viewBox','0 0 '+width+' '+height);
+ let mark='<text x="0" y="15" font-size="13" fill="#455c66">买 '+t.entry+'　卖 '+t.end+'</text>';
+ mark+='<path d="M0 '+y(t.cap)+'H'+width+'" stroke="#97a7ac" stroke-width="1.5" stroke-dasharray="5 4"/>';
+ let rows='';
+ entries.forEach(([k,[b,s,p]],i)=>{
+  const x=(i+.5)*width/entries.length,ok=b<=t.cap,color=ok?'#107063':'#ad4420',name=k==='0'?'开盘':k+' 分';
+  mark+='<path d="M'+x+' '+y(t.cap)+'V'+y(b)+'" stroke="'+color+'" stroke-width="3"/><circle cx="'+x+'" cy="'+y(b)+'" r="4" fill="'+color+'"/>';
+  mark+='<text x="'+x+'" y="'+(y(b)+(ok?17:-10))+'" text-anchor="middle" fill="'+color+'" font-size="12">'+b.toFixed(3)+'</text><text x="'+x+'" y="211" text-anchor="middle" fill="#455c66" font-size="12">'+name+'</text>';
+  rows+='<tr><td>'+name+'</td><td>'+b.toFixed(3)+'</td><td>'+s.toFixed(3)+'</td><td class="'+(ok?'':'bad')+'">'+(ok?'买入':'超限')+'</td><td>'+Math.round(p).toLocaleString('zh-CN')+'</td></tr>';
+ });
+ $('rows').innerHTML=rows;svg.innerHTML=mark;
+}
+presets.forEach(([name,keep])=>{
+ const list=codes.filter(keep),b=document.createElement('button');
+ b.textContent=name+' · '+list.length;
+ b.onclick=()=>{document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('on',x===b));sel.replaceChildren(...list.map(k=>new Option(k+' · '+data[k].entry,k)));if(keep('113697'))sel.value='113697';update()};
+ $('filters').append(b);
+});
+$('prev').onclick=()=>{sel.selectedIndex--;update()};
+$('next').onclick=()=>{sel.selectedIndex++;update()};
+sel.onchange=update;window.onresize=update;$('filters').firstChild.click();
+</script></html>
