@@ -1,5 +1,6 @@
+import { monthDay } from '../../utils/monthDay'
 import { addDays, holidayCoverageThrough, isTradingDay, latestReadySession, tradingDaysBetween } from '../../../scripts/lib/trading-calendar.mjs'
-import type { Alerts, Bond, Forward, Ranking } from './types'
+import type { Alerts, Bond, BondAlert, Forward, Ranking } from './types'
 
 const FIRST_RANK = '2026-11-30'
 
@@ -118,4 +119,67 @@ export function urgentAlerts(alerts: Alerts | null, bonds: Bond[]) {
     // 到期兑付（价格接近兑付价）排在强赎、信用、退市之后；同类按最后交易日
     .sort(([, a], [, b]) => Number(a.kind === 'maturity') - Number(b.kind === 'maturity')
       || (a.lastTradeDate ?? '9999').localeCompare(b.lastTradeDate ?? '9999'))
+}
+
+export function nextBuyDay(now: Date) {
+  let day = beijingDate(now)
+  if (now.getTime() >= beijingTime(day, '15:00')) day = addDays(day, 1)
+  while (covered(day) && !isTradingDay('cn', day)) day = addDays(day, 1)
+  return covered(day) ? day : null
+}
+
+function domesticWindow(month: string) {
+  const schedule = monthSchedule(month)
+  if (!schedule) return null
+  const start = schedule.execDate
+  let end = start
+  for (let i = 0; i < 2; i++) {
+    do { end = addDays(end, 1) } while (!isTradingDay('cn', end))
+  }
+  return covered(end) ? { start, end, rankDate: schedule.rankDate } : null
+}
+
+function nextDomesticWindow(now: Date) {
+  const today = beijingDate(now)
+  const prior = domesticWindow(addDays(today.slice(0, 7) + '-01', -1).slice(0, 7))
+  const window = prior && now.getTime() < beijingTime(prior.end, '15:00') ? prior : domesticWindow(today.slice(0, 7))
+  return covered(today) ? window : null
+}
+
+export function bondWindowText(now: Date) {
+  const window = nextDomesticWindow(now)
+  if (!window) return '换仓日期待确认。'
+  return `境内方案 ${monthDay(window.start)}开始，最晚 ${monthDay(window.end)}收盘换完。指南按 ${monthDay(window.start)} 15:00 记成交。`
+}
+
+const alertNames = { redeem: '已公告强赎', maturity: '到期赎回', credit: '信用风险', delist: '退市风险' }
+export function urgentName(alert: BondAlert) {
+  return alert.kind ? alertNames[alert.kind] : '已公告风险'
+}
+
+export function bondRisk(bond: Bond, alerts: Alerts | null, blocked: boolean, unknown: Set<string>) {
+  const risk = alerts?.bonds[bond.code]
+  if (risk?.status === 'alert') return { label: `不要买：${urgentName(risk)}`, tone: 'danger' as const }
+  if (bond.ended) return { label: '已停止交易', tone: 'danger' as const }
+  if (blocked || unknown.has(bond.code)) return { label: '待核实', tone: 'warning' as const }
+  return null
+}
+
+export function domesticBondList(data: Forward | null, alerts: Alerts | null, now: Date) {
+  const window = nextDomesticWindow(now)
+  const holding = modelHoldings(data)
+  const preview = !!window && now.getTime() < beijingTime(window.rankDate, '15:00')
+  const pending = window && !preview && !data?.missedRankings.includes(window.rankDate)
+    ? timelyRanking(data, window.rankDate, window.start, now) : null
+  const bonds = preview ? holding.bonds : rankingBonds(pending)
+  const rank = preview ? holding.rankDate : pending?.rankDate
+  const coverage = alertCoverage(alerts, bonds, now)
+  const excluded = urgentAlerts(alerts, [...holding.bonds, ...bonds]).map(([code, alert]) =>
+    `${alert.name}（${code}）${alert.kind === 'redeem' ? '已公告提前收回' : urgentName(alert)}，不要买。`)
+  for (const bond of holding.bonds) {
+    if (bond.ended && alerts?.bonds[bond.code]?.status !== 'alert') excluded.push(`${bond.name}（${bond.code}）已停止交易。`)
+  }
+  const count = !rank || !bonds.length || coverage.globallyBlocked ? null
+    : bonds.filter(bond => !bondRisk(bond, alerts, false, coverage.unknown)).length
+  return { rank, count, excluded, preview }
 }

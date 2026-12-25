@@ -3,7 +3,8 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it } from 'vitest'
 import { ownerMarks } from '../investment-plan/ownerMarks'
-import { OWNER_PLAN_STARTED } from '../investment-plan/ownerPlan'
+import { THESIS_CHECKS_AS_OF } from '../investment-plan/thesisChecks'
+import { monthDay } from '../../utils/monthDay'
 import { OWNER_ENTRY, OWNER_LINES, ownerPlanDocument } from '../investment-plan/ownerPortfolio'
 import { ModelTrackingView } from '../investment-plan/components/ModelTrackingView'
 import { OwnerSeats } from '../investment-plan/components/OwnerSeats'
@@ -65,8 +66,10 @@ describe('作者模拟组合', () => {
     const task = holdOffTask()!
     expect(task).toMatchObject({ title: '先不加仓 · 6 只持仓', tone: 'info' })
     expect(task.note).toMatch(/^谷歌[^。]*：花完投资后剩下的现金连续两个季度是负数。2 月 3 日的财报还是这样，就先减一半。/)
-    expect(task.note).toMatch(/。其余 5 只都没碰到认错条件，等下次财报对过再加，最早台积电 1 月 14 日。现在都不用卖。$/)
-    expect(task.note.length).toBeLessThan(110)
+    expect(task.note).toMatch(/。其余 5 只都没碰到认错条件，等下次财报对过再加，最早台积电 1 月 14 日。/)
+    expect(task.note).toContain(monthDay(THESIS_CHECKS_AS_OF) + '核对财报时，都不用卖。')
+    expect(task.note).toContain('公司突然出大事，先别加仓，看公告再说。')
+    expect(task.note).toContain('最多占全部资产的 5%')
     expect(task.note).not.toContain('白银')
     const book = ownerBook(marks, now)
     const titles = ownerTasks({ book, calendar: none, reports: [], monthEnd: null, holdOff: task })
@@ -91,12 +94,12 @@ describe('作者模拟组合', () => {
 
   it('标普基金溢价降到 3% 以内才提醒买；还贵、读不到或读数太旧都不提醒', () => {
     const fund = (premium: number) => [{ code: '161125', name: '易方达标普 500 LOF', kind: 'lof' as const, date: at(1), premium }]
-    const task = premiumTask(fund(0.029), at(2))!
+    const task = premiumTask(fund(0.029), new Date(at(2) + 'T20:00:00+08:00'))!
     expect(task).toMatchObject({ title: '标普 500 基金不贵了，可以按方案买', tone: 'watch' })
-    expect(task.note).toContain('降到 2.9%，在 3% 以内')
-    expect(premiumTask(fund(0.031), at(2))).toBeNull()
-    expect(premiumTask([], at(2))).toBeNull()
-    expect(premiumTask(fund(0.01), at(9))).toBeNull()
+    expect(task.note).toContain('比净值贵 2.9%')
+    expect(premiumTask(fund(0.031), new Date(at(2) + 'T20:00:00+08:00'))).toBeNull()
+    expect(premiumTask([], new Date(at(2)))).toBeNull()
+    expect(premiumTask(fund(0.01), new Date(at(9)))).toMatchObject({ title: '这个价旧了，等更新。' })
     expect(ownerTasks({ book: ownerBook(marks, now), calendar: none, reports: [], monthEnd: null, premium: task })[0]).toBe(task)
   })
 
@@ -131,8 +134,14 @@ describe('作者模拟组合', () => {
     const base = { book: { ...ownerBook(marks, now), seats: [], over: [] }, calendar: none, reports: [], monthEnd: null }
     const plan = { guidance: null, tier: '中性' as const, share: 70, target: 70, previous: 85, date: '2026-12-31', unchanged: false, review: '2027-01-29' }
     const [task] = ownerTasks({ ...base, plan, day: '2027-01-04' })
-    expect(task).toMatchObject({ title: '计划里的股票比例已从 85% 改为 70%', tone: OWNER_PLAN_STARTED ? 'watch' : 'info' })
-    if (!OWNER_PLAN_STARTED) expect(task.note).toContain('还没开始买，不用操作')
+    expect(task).toMatchObject({ title: '计划里的股票比例已从 85% 改为 70%', tone: 'info' })
+    expect(task.note).toContain('按月那份标普还没买，没有东西要卖')
+    const input = { ...base, plan, day: '2027-01-04', capital: 1_000_000, shares: { previous: 0.85, current: 0.7 } }
+    expect(ownerTasks({ ...input, bought: ['cash', 'hold'] })[0].note).toContain('没有东西要卖')
+    expect(ownerTasks({ ...input, bought: ['refill'] })[0].note).toContain('从 34 万调到 28 万')
+    expect(ownerTasks({ ...input, bought: ['cash', 'hold', 'refill', 'broad', 'cbond', 'lowvol'] })[0].note).toContain('从 34 万调到 28 万')
+    expect(ownerTasks({ ...input, bought: ['refill'], shares: { previous: 0.85, current: 1 } })[0].note).toContain('从 34 万调到 40 万')
+    expect(ownerTasks({ ...input, bought: ['refill'], shares: null })[0].note).toContain('按新比例调。')
     expect(ownerTasks({ ...base, plan, day: '2027-01-15' })).toEqual([])
     expect(ownerTasks({ ...base, plan: { ...plan, unchanged: true }, day: '2027-01-04' })).toEqual([])
   })

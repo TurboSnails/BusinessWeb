@@ -1,7 +1,7 @@
 // 同一组到达时间与档位走五个实际界面。只替换 HTTP 响应，组件仍走正常的加载与校验路径。
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { cleanup, render, waitFor } from '@testing-library/react'
+import { cleanup, fireEvent, render, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, expect, it, vi } from 'vitest'
 import DailyDecision from '../../pages/DailyDecision'
@@ -150,4 +150,23 @@ it('一月仍只收到十二月的策略文件，宽限期内也不显示本月�
   const { findByTestId } = render(<MemoryRouter><CombinedStrategy /></MemoryRouter>)
   expect((await findByTestId('cs-instruction')).textContent).toContain('等待')
   expect((await findByTestId('mp-equity-cap-implied')).textContent).toBe('暂不换算')
+})
+
+it('在金额表勾好按月份额，重开每日页就按当期记录给出换档金额', async () => {
+  const stage = stages.at(-1)!
+  vi.useFakeTimers({ toFake: ['Date'] })
+  vi.setSystemTime(new Date(stage.now))
+  vi.stubGlobal('fetch', responses(stage, 70))
+  const rules = render(<MemoryRouter><MyRules /></MemoryRouter>)
+  try {
+    fireEvent.change(rules.getByLabelText('一共打算投'), { target: { value: '50' } })
+    fireEvent.click(rules.getByLabelText('按月那份标普买好了'))
+    rules.unmount()
+    const daily = render(<MemoryRouter><DailyDecision /></MemoryRouter>)
+    await waitFor(() => expect(daily.container.textContent).toContain('按月那份标普从 17 万调到 14 万。'))
+    expect(daily.container.textContent).toContain('6 笔买好了 1 笔。')
+    expect(daily.container.textContent).not.toContain('还没开始买。')
+  } finally {
+    localStorage.clear()
+  }
 })

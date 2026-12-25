@@ -2,7 +2,7 @@ import PlainCard from '../components/PlainCard'
 import PlainFold from '../components/PlainFold'
 import { Page } from '../components/ui'
 import { calendarEvents, downloadCalendar } from '../features/cbond-guide/ics'
-import { alertCoverage, beijingDate, guideState, modelHoldings, rankingBonds, urgentAlerts } from '../features/cbond-guide/model'
+import { alertCoverage, beijingDate, bondWindowText, guideState, modelHoldings, rankingBonds, urgentAlerts } from '../features/cbond-guide/model'
 import { Closing, Faq, Intro, MonthProgress, Principle, Rules, YearlyChart } from '../features/cbond-guide/explain'
 import { BeginnerNotes, dateLabel, ResearchNotes, RiskAlert, timeLabel, TodayAction } from '../features/cbond-guide/parts'
 import { MarketPosition, valuation } from '../features/cbond-guide/market'
@@ -69,6 +69,7 @@ export default function CbondGuide(): JSX.Element {
               { id: 'market', label: '转债贵不贵', word: marketWord, tone: 'mid' },
             ]} />
             : <p className="cg-decision">名单{resultText(forward)}，先别操作，等名单核实后再看。</p>}
+          <p>{bondWindowText(now)}</p>
           <MonthProgress state={state} ready={forward.kind === 'ready'} today={beijingDate(now)} />
           <p className="cg-meta">
             北京时间。上次检查 {timeLabel(checked)}。

@@ -1,3 +1,4 @@
+import { useMinuteClock } from '../../utils/useMinuteClock'
 // 每日决策页与投资首页深色块共用的数据：同一来源、同一参数，再交给 dailyHero 取舍，两页说法才会一致。
 import { useEffect, useMemo, useState } from 'react'
 import { awaitingOfficial, beijingToday } from '../combined-strategy/freshness'
@@ -11,7 +12,9 @@ import { useEarningsTrack } from '../investment-plan/components/OwnerBooksSectio
 import { useOwnerMarks } from '../investment-plan/components/useOwnerMarks'
 import { useOwnerValuation } from '../investment-plan/components/useOwnerValuation'
 import type { OwnerMarks } from '../investment-plan/ownerMarks'
-import { OWNER_PLAN_STARTED } from '../investment-plan/ownerPlan'
+import { useDomesticProgress } from '../investment-plan/domesticProgress'
+import { useTierShares } from '../investment-plan/components/OwnerRulesCard'
+import { previousTradingDay, latestReadySession } from '../../../scripts/lib/trading-calendar.mjs'
 import { spPremiums, type PremiumReading } from '../investment-plan/ownerPlanDomestic'
 import { ownerPlanDocument } from '../investment-plan/ownerPortfolio'
 import { computeTracking, trackInputs } from '../investment-plan/tracking'
@@ -19,7 +22,7 @@ import { useCompositePosture } from '../macro-posture/composite/load'
 import { readEquityCap } from '../macro-posture/composite/useEquityCapInput'
 import { loadDataJson } from '../../utils/dataJson'
 import type { OwnerSummary } from './DailyTasks'
-import { holdOffTask, ownerBook, ownerCalendar, ownerTasks, premiumTask, recentReports, swingExitTasks } from './ownerModel'
+import { BIG_DROP_TASK, holdOffTask, ownerBook, ownerCalendar, ownerTasks, premiumTask, recentReports, swingExitTasks } from './ownerModel'
 
 const SHORT = { us: 'SPY ', qqq: 'QQQ ', cn: 'A 股', hk: '港股' }
 
@@ -42,8 +45,21 @@ function useRules(day: string, attempt: number) {
   const monthEnd = useMemo(() => loading || composite.status === 'loading' ? null
     : monthEndOutlook(file, plan ? officialTier(strategy) : null), [loading, composite.status, file, strategy, plan])
   const awaiting = strategy ? awaitingOfficial(strategy.data.current.official, marketDay, beijingToday()) : null
-  return { loading, cap, plan, monthEnd, awaiting }
+  const spDrop = !!data && !data.summary.stale && !data.summary.partial &&
+    monthDrop(data.file.rows, marketDay)
+  return { loading, cap, plan, monthEnd, awaiting, spDrop }
 }
+
+/** 没有高点读数时，用当月收盘与上月最后一个收盘比。 */
+export function monthDrop(rows: readonly (readonly [string, number, ...unknown[]])[], day: string) {
+  const latest = rows.at(-1)
+  if (!latest || latest[0].slice(0, 7) !== day.slice(0, 7) || latest[0] > day) return false
+  const priorDay = previousTradingDay('us', day.slice(0, 7) + '-01')
+  const prior = rows.find(r => r[0] === priorDay)
+  return !!prior && latest[1] < prior[1] * 0.9
+}
+
+export const belowDropLine = (change: number) => change < -0.1 - Number.EPSILON
 
 type Row = { board: Board; focus: ReturnType<typeof dailyFocus> }
 /** 市场红色提醒的名称：已看到的照说；有来源没读到时为 null，不能当成没有 */
@@ -69,7 +85,11 @@ function useMarkets(day: string, attempt: number, enabled: boolean) {
   }, [day, attempt, enabled])
   return useMemo(() => {
     const rows = boards?.map(board => ({ board, focus: dailyFocus(board, qqq) }))
-    return { loading: boards === undefined, rows, signals: marketSignals(rows, qqq) }
+    const today = nyClock(new Date()).date
+    const qqqBoard = boards?.find(b => b.market === 'qqq')
+    const qqqDrop = qqq.status === 'ready' ? belowDropLine(qqq.reading.drawdown)
+      : !!qqqBoard?.daily?.length && qqqBoard.daily.at(-1)![0] >= latestReadySession('us') && monthDrop(qqqBoard.daily, today)
+    return { loading: boards === undefined, rows, qqqDrop, signals: marketSignals(rows, qqq) }
   }, [boards, qqq])
 }
 export type DailyMarkets = ReturnType<typeof useMarkets>
@@ -86,7 +106,6 @@ export function ownerValue(marks: OwnerMarks | undefined): number | null {
 function useSpPremium(attempt: number) {
   const [list, setList] = useState<PremiumReading[]>([])
   useEffect(() => {
-    if (OWNER_PLAN_STARTED) return
     let alive = true
     loadDataJson<unknown>('qdii-funds.json', { fresh: attempt > 0, timeoutMs: 15_000 })
       .then(body => { if (alive) setList(spPremiums(body)) }).catch(() => {})
@@ -100,24 +119,31 @@ function useSpPremium(attempt: number) {
  * lazyMarkets：首页只在没有要处理的事时才需要市场提醒，到那时再读四个市场的数据。
  */
 export function useDailyOwner(day: string, { attempt = 0, lazyMarkets = false }: { attempt?: number; lazyMarkets?: boolean } = {}) {
-  const { loading, cap, plan, monthEnd, awaiting } = useRules(day, attempt)
+  const { loading, cap, plan, monthEnd, awaiting, spDrop } = useRules(day, attempt)
   const marks = useOwnerMarks()
   const valuation = useOwnerValuation()
   const track = useEarningsTrack()
+  const { bought, capital } = useDomesticProgress()
+  const monthlyBought = bought.includes('refill')
+  const shares = useTierShares(monthlyBought && plan && !plan.unchanged ? plan.date : null, attempt)
   const premiums = useSpPremium(attempt)
+  const bothBought = monthlyBought && bought.includes('hold')
+  const now = useMinuteClock()
+  const premium = useMemo(() => bothBought ? null : premiumTask(premiums, now), [bothBought, premiums, now])
   const book = useMemo(() => ownerBook(marks), [marks])
   const value = useMemo(() => ownerValue(marks), [marks])
   const calendar = useMemo(() => ownerCalendar(valuation.status === 'done' ? valuation.file : valuation.status === 'loading' ? undefined : null, day), [valuation, day])
   const reports = useMemo(() => recentReports(track.status === 'done' ? track.file : null, day), [track, day])
-  const tasks = useMemo(() => ownerTasks({ book, calendar, reports, monthEnd, cap, trackFailed: track.status === 'error', noPlan: !loading && !plan, plan, day, holdOff: holdOffTask(), exits: swingExitTasks(marks, day), premium: premiumTask(premiums, day) }),
-    [premiums, day, marks, book, calendar, reports, monthEnd, cap, loading, track.status, plan])
+  const tasks = useMemo(() => ownerTasks({ book, calendar, reports, monthEnd, cap, trackFailed: track.status === 'error', noPlan: !loading && !plan, plan, day, holdOff: holdOffTask(), exits: swingExitTasks(marks, day), premium, bought, capital, shares }),
+    [premium, bought, capital, shares, day, marks, book, calendar, reports, monthEnd, cap, loading, track.status, plan])
   const checking = loading || !monthEnd || book.status === 'loading' || calendar.status === 'loading' || track.status === 'loading'
   const markets = useMarkets(day, attempt, !lazyMarkets || (!checking && !tasks.some(t => t.tone === 'risk' || t.tone === 'watch' || t.kind === 'month-end')))
   const { signals } = markets
   const { month: awaitMonth = '', ready = '' } = awaiting ?? {}
+  const bigDrop = spDrop || markets.qqqDrop
   const owner = useMemo((): OwnerSummary => ({
-    tasks, checking, nextReview: plan?.review ?? null,
-    rules: { loading, plan, monthEnd, cap, signals, awaiting: ready ? { month: awaitMonth, ready } : null },
-  }), [tasks, checking, loading, plan, monthEnd, cap, signals, awaitMonth, ready])
-  return { owner, book, value, calendar, reports, plan, loading, markets }
+    tasks: bigDrop ? [...tasks, BIG_DROP_TASK] : tasks, checking, nextReview: plan?.review ?? null,
+    rules: { loading, monthlyBought, plan, monthEnd, cap, signals, awaiting: ready ? { month: awaitMonth, ready } : null },
+  }), [tasks, bigDrop, checking, loading, plan, monthEnd, cap, signals, awaitMonth, ready, monthlyBought])
+  return { owner, book, value, calendar, reports, plan, loading, markets, boughtCount: bought.length }
 }

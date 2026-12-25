@@ -929,3 +929,15 @@
 .investment-plan .ip-objective-crises { min-width: 32em; }
 .investment-plan .ip-objective-wide td:nth-child(n+3),
 .investment-plan .ip-objective-crises td:nth-child(n+3) { white-space: nowrap; }
+
+.investment-plan .ip-bought {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  min-width: 44px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.investment-plan .ip-stack-table td > p { margin: 0 0 4px; line-height: 1.6; }

@@ -1,3 +1,4 @@
+import { monthDay } from '../../utils/monthDay'
 // 每日页的作者模拟组合：持仓、盈亏与占比沿用「我的持仓」的计算，这里只按仓位汇总并整理成待核对事项。
 import { dayDiff, nyClock } from '../combined-strategy/qqqRisk'
 import { MID_MONTH_NOTE, monthEndHeadline, OFFSET_TITLE, type MonthEnd } from '../invest-desk/decisionMonthEnd'
@@ -9,11 +10,12 @@ import { OWNER_LINES, OWNER_SLOTS, ownerPlanDocument } from '../investment-plan/
 import { sumProfit, withProfit, type ProfitRow } from '../investment-plan/ownerProfit'
 import { exitMissing, OWNER_THESES } from '../investment-plan/ownerTheses'
 import { daysUntil, type OwnerValuationFile } from '../investment-plan/ownerValuation'
-import { thesisConcerns } from '../investment-plan/thesisChecks'
+import { THESIS_CHECKS_AS_OF, thesisConcerns } from '../investment-plan/thesisChecks'
 import { buildHoldingRows, computeTracking, trackInputs } from '../investment-plan/tracking'
 import type { EarningsTrackFile } from '../research-hub/earningsTrack'
-import { OWNER_PLAN_STARTED } from '../investment-plan/ownerPlan'
-import { PREMIUM_LINE, spPick, type PremiumReading } from '../investment-plan/ownerPlanDomestic'
+import { DOMESTIC_TABLE, type Purchase } from '../investment-plan/domesticProgress'
+import { ASSET_CAP_PCT } from '../plan/decisionLines'
+import { PREMIUM_LINE, OLD_PREMIUM, premiumState, premiumDate, domesticAmounts, wan, type PremiumReading } from '../investment-plan/ownerPlanDomestic'
 import type { DailyRules, Task } from './dailyHero'
 
 /** 单个仓位上限（%）：与加仓前检查清单同一条，即第一档目标 */
@@ -105,7 +107,6 @@ export function recentReports(file: EarningsTrackFile | null | undefined, today:
 export const signed = (n: number) => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n).toFixed(2)
 export const driftText = (seat: Seat) => `${seat.actual.toFixed(2)}% / 目标 ${seat.target}%，偏离 ${signed(seat.drift)} 个百分点`
 
-const monthDay = (iso: string) => `${Number(iso.slice(5, 7))} 月 ${Number(iso.slice(8, 10))} 日`
 const BOOKS = '/invest/my-plan#ip-owner-books-title'
 
 /** 先不加仓的持仓合成一条：认错条件碰到、说不清或刚写成数字还没对过的，加上没写退出办法的波段；说法相同的并在一起 */
@@ -130,7 +131,7 @@ export function holdOffTask(): Task | null {
     ...(noExit.length ? [`${names(noExit)}：还没写退出价和到期日`] : []),
   ]
   return {
-    title: `先不加仓 · ${count} 只持仓`, note: `${lines.join('。')}。${hit.length ? '其他的不用卖。' : '现在都不用卖。'}`,
+    title: `先不加仓 · ${count} 只持仓`, note: `${lines.join('。')}。${monthDay(THESIS_CHECKS_AS_OF)}核对财报时，${hit.length ? '其他的不用卖。' : '都不用卖。'}公司突然出大事，先别加仓，看公告再说。每只个股最多占全部资产的 ${ASSET_CAP_PCT}%。`,
     to: BOOKS, tone: hit.length ? 'watch' : 'info',
   }
 }
@@ -154,17 +155,32 @@ export function swingExitTasks(marks: OwnerMarks | undefined, day: string): Task
   })
 }
 
-/** 方案里八成的钱在等标普基金变便宜：降到溢价线以内就提醒，读数太旧不提醒 */
-export function premiumTask(list: readonly PremiumReading[], day: string): Task | null {
-  const pick = spPick(list)
-  if (!pick || pick.premium > PREMIUM_LINE || Math.abs(daysUntil(pick.date, day)) > STALE_DAYS) return null
+/** 方案里八成的钱在等标普基金变便宜：降到溢价线以内就提醒，旧价提示等更新 */
+export function premiumTask(list: readonly PremiumReading[], now: Date): Task | null {
+  const { pick, old, reference } = premiumState(list, now)
+  if (old && reference) return { title: OLD_PREMIUM, note: '标普基金。' + premiumDate(reference), to: DOMESTIC_TABLE, tone: 'unknown' }
+  if (!pick || pick.premium > PREMIUM_LINE) return null
   return {
-    title: '标普 500 基金不贵了，可以按方案买', to: '/invest/my-rules#ip-owner-plan-domestic-title', tone: 'watch',
-    note: `${pick.name}（${pick.code}）${monthDay(pick.date)}收盘的溢价降到 ${(pick.premium * 100).toFixed(1).replace('-', '−')}%，在 ${PREMIUM_LINE * 100}% 以内。每一笔买多少，点进去看。`,
+    title: '标普 500 基金不贵了，可以按方案买', to: DOMESTIC_TABLE, tone: 'watch',
+    note: `${premiumDate(pick)}${pick.name}（${pick.code}）比净值贵 ${(pick.premium * 100).toFixed(1)}%。`,
   }
 }
 
-export function ownerTasks({ book, calendar, reports, monthEnd, cap = 100, trackFailed = false, noPlan = false, plan = null, day, holdOff = null, exits = [], premium = null }: {
+export type MonthlyShares = { previous: number; current: number }
+export function tierAction(bought: readonly Purchase[], capital: number | null, shares: MonthlyShares | null) {
+  if (!bought.includes('refill')) return '按月那份标普还没买，没有东西要卖。'
+  if (!capital || !shares) return '按新比例调。'
+  const from = domesticAmounts(shares.previous, capital).refillStock
+  const to = domesticAmounts(shares.current, capital).refillStock
+  if (from === to) return `按月那份标普仍是 ${wan(to)}。`
+  return `按月那份标普从 ${wan(from)}调到 ${wan(to)}。`
+}
+
+/** 标普或纳指跌超过 10% 时加在最后一条 */
+export const BIG_DROP_TASK: Task = { title: '跌得多，也照规则来', note: '不借钱、不提前补，等每月定档。', to: '/invest/strategy', tone: 'info' }
+
+export function ownerTasks({ book, calendar, reports, monthEnd, cap = 100, trackFailed = false, noPlan = false, plan = null, day, holdOff = null, exits = [], premium = null, bought = [], capital = null, shares = null }: {
+  bought?: readonly Purchase[]; capital?: number | null; shares?: MonthlyShares | null
   book: OwnerBook; calendar: Calendar; reports: Report[]; monthEnd: MonthEnd | null; cap?: number
   /** 已披露财报读取失败 */
   trackFailed?: boolean
@@ -190,8 +206,8 @@ export function ownerTasks({ book, calendar, reports, monthEnd, cap = 100, track
   })
   // 真正要动手的是定档以后：换过档就提示几天，否则月底一过这件事就从页面上消失了
   if (plan && day && !plan.unchanged && plan.previous !== null && daysUntil(day, plan.date) <= TIER_NOTICE_DAYS) tasks.push({
-    title: `计划里的股票比例已从 ${plan.previous}% 改为 ${plan.target}%`, note: `${plan.date} 正式定档。${OWNER_PLAN_STARTED ? '只调按月调整的那部分标普，个股和一直持有的标普不动。' : '这部分还没开始买，不用操作，以后买的时候按新比例。'}`,
-    to: '/invest/my-rules', tone: OWNER_PLAN_STARTED ? 'watch' : 'info', kind: 'tier-change',
+    title: `计划里的股票比例已从 ${plan.previous}% 改为 ${plan.target}%`, note: `${plan.date} 正式定档。${tierAction(bought, capital, shares)}`,
+    to: DOMESTIC_TABLE, tone: bought.includes('refill') ? 'watch' : 'info', kind: 'tier-change',
   })
   // 正式档位本身缺失时只列下面那一条
   if (monthEnd?.status === 'unknown' && !noPlan) tasks.push({

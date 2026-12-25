@@ -1,6 +1,7 @@
+import { bondRisk } from './model'
 import { useEffect, useState } from 'react'
 import { allocate, FEES, MAX_FUNDS, memberChanges, rebalance, toCents, type Fee } from './allocation'
-import { Checklist, dateLabel, money, pct, SMALL_BUDGET_NOTE, urgentName, type ChecklistRow } from './parts'
+import { Checklist, dateLabel, money, pct, SMALL_BUDGET_NOTE, type ChecklistRow } from './parts'
 import type { Alerts, Bond } from './types'
 
 type Mode = 'first' | 'existing'
@@ -79,13 +80,7 @@ export function PositionPlanner(props: Props) {
   const positionsReady = cash.trim() !== '' && Number.isFinite(cashValue) && cashValue >= 0 && cashValue <= MAX_FUNDS
     && allBonds.length > 0 && allBonds.every(({ code }) => positions[code]?.trim() && /^\d+$/.test(positions[code]) && Number(positions[code]) <= MAX_FUNDS)
   const available = first ? validFunds(capitalValue) : positionsReady
-  const riskOf = (bond: Bond): Pick<ChecklistRow, 'label' | 'tone'> | null => {
-    const risk = alerts?.bonds[bond.code]
-    if (risk?.status === 'alert') return { label: `不要买：${urgentName(risk)}`, tone: 'danger' }
-    if (bond.ended) return { label: '已停止交易', tone: 'danger' }
-    if (globallyBlocked || unknown.has(bond.code)) return { label: '待核实', tone: 'warning' }
-    return null
-  }
+  const riskOf = (bond: Bond) => bondRisk(bond, alerts, globallyBlocked, unknown)
   const candidates = target.map(bond => ({ ...bond, blocked: Boolean(riskOf(bond)) }))
   const planned = first && hasTarget && available && !globallyBlocked ? allocate(candidates, toCents(capitalValue), settings.fee) : null
   const actual = !first && inWindow && positionsReady && !globallyBlocked

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import PlainFold from '../../components/PlainFold'
 import { TableWrap } from '../../components/ui'
 import { FEES } from './allocation'
-import { beijingDate, beijingTime, covered, type guideState } from './model'
+import { beijingDate, beijingTime, covered, urgentName, type guideState } from './model'
 import type { Backtest, Bond, BondAlert, Forward } from './types'
 
 const weekdays = '日一二三四五六'
@@ -34,12 +34,6 @@ export function TodayAction({ state, hasNotice = false }: { state: ReturnType<ty
     'unconfirmed': '交易日历待确认。',
   }
   return <span data-state={key}>{messages[key]}{notice}</span>
-}
-
-const alertNames = { redeem: '已公告强赎', maturity: '到期赎回', credit: '信用风险', delist: '退市风险' }
-
-export function urgentName(alert: BondAlert) {
-  return alert.kind ? alertNames[alert.kind] : '已公告风险'
 }
 
 export function RiskAlert({ code, alert, now }: { code: string; alert: BondAlert; now: Date }) {

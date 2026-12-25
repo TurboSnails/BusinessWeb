@@ -96,6 +96,8 @@ describe('重看过的公司离便宜价还有多远', () => {
     vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ version: 1, items }))))
     render(<MemoryRouter><NearCheapCard /></MemoryRouter>)
     expect(await screen.findByText('还没有好公司跌到便宜价，最近的是网易')).toBeTruthy()
+    expect(screen.getByRole('link', { name: '看逐笔金额表' }).getAttribute('href')).toBe('/invest/my-rules#ip-owner-plan-domestic-title')
+    expect(screen.getByTestId('near-cheap').textContent).toContain('等的只是个股')
     expect(screen.getByTestId('near-cheap').textContent).toContain('23.67 元，再跌 5%')
     expect(screen.getByRole('link', { name: '中际旭创' }).getAttribute('href')).toBe('/research-notes/cn/300308')
     expect(screen.getByTestId('near-cheap').textContent).toContain('股价截至 12 月 23 日')

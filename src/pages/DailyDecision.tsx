@@ -31,9 +31,9 @@ function Markets({loading,rows,signals}:DailyMarkets) {
 }
 
 function Today({day,attempt}:{day:string;attempt:number}) {
-  const {owner,book,calendar,reports,plan,loading,markets}=useDailyOwner(day,{attempt})
+  const {owner,book,calendar,reports,plan,loading,markets,boughtCount}=useDailyOwner(day,{attempt})
   return <DailyTasks owner={owner}>
-    <OwnerDaily book={book} calendar={calendar} reports={reports} plan={plan} loading={loading} ready={owner.rules?.awaiting?.ready}/>
+    <OwnerDaily boughtCount={boughtCount} book={book} calendar={calendar} reports={reports} plan={plan} loading={loading} ready={owner.rules?.awaiting?.ready}/>
     <Markets {...markets}/>
   </DailyTasks>
 }

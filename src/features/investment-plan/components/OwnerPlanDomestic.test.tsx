@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import React from 'react'
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { DOMESTIC_CAPITAL, DOMESTIC_TIERS, SP500_FUNDS, domesticAmounts, parseCapital, spPick, spPremiums } from '../ownerPlanDomestic'
+import { DOMESTIC_CAPITAL, DOMESTIC_TIERS, SP500_FUNDS, domesticAmounts, parseCapital, premiumState, spPick, spPremiums } from '../ownerPlanDomestic'
 import { OwnerPlanDomestic, domesticPlain } from './OwnerPlanDomestic'
 import { OwnerPlanCard } from './OwnerPlanCard'
 import { MemoryRouter } from 'react-router-dom'
@@ -33,7 +33,7 @@ describe('100 万、只在境内买', () => {
     // LOF 没有参考净值，用收盘前最新一份净值；净值太旧或整只过期就不算
     const lof = (navDate: string, extra = {}) => ({ code: '161125', name: 'LOF', kind: 'lof', tracks: '标普 500', latest: { date: '2026-12-23', close: 3.128, iopv: null, nav: 2.9828, navDate }, ...extra })
     expect(spPremiums({ funds: [lof('2026-12-22')] })[0].premium).toBeCloseTo(0.0487, 4)
-    expect(spPremiums({ funds: [lof('2026-12-10'), lof('2026-12-22', { stale: true }), lof('2026-12-24')] })).toEqual([])
+    expect(spPremiums({ funds: [lof('2026-12-10'), lof('2026-12-24')] })).toEqual([])
     expect(spPremiums(null)).toEqual([])
     expect(spPremiums({ funds: 'x' })).toEqual([])
   })
@@ -41,7 +41,7 @@ describe('100 万、只在境内买', () => {
   it('收起时的一句话：贵就写先不买，降到线内写可以买，没数据写没读到', () => {
     const at = (premium: number) => [{ code: '161125', name: '易方达标普 500 LOF', kind: 'lof' as const, date: '2026-12-23', premium }]
     expect(domesticPlain(at(0.049))).toBe('先不买标普 500 基金：最便宜的也贵了 4.9%，等降到 3% 以内。')
-    expect(domesticPlain(at(0.02))).toBe('可以买标普 500 基金了，易方达标普 500 LOF只贵 2.0%。')
+    expect(domesticPlain(at(0.02))).toBe('可以买标普 500 基金了，易方达标普 500 LOF 只贵 2.0%。')
     expect(domesticPlain([])).toContain('没读到')
   })
 
@@ -60,45 +60,55 @@ describe('100 万、只在境内买', () => {
   })
 
   it('列出每一笔金额；溢价高于 3% 写先不买', async () => {
-    render(<OwnerPlanDomestic readings={readings(0.85)} fetcher={fetcher(file(1.94))} />)
+    render(<MemoryRouter><OwnerPlanDomestic readings={readings(0.85)} fetcher={fetcher(file(1.94))} /></MemoryRouter>)
     const table = within(screen.getByTestId('ip-owner-plan-domestic-table'))
     expect(table.getAllByRole('row')).toHaveLength(7)
-    for (const text of ['850,000 元', '50,000 元', '400,000 元', '340,000 元', '每只约 5,000 元，共 100,000 元']) expect(table.getByText(text)).toBeTruthy()
+    for (const text of ['850,000 元', '50,000 元', '400,000 元', '340,000 元', '每只约 5,000 元，预算 100,000 元']) expect(table.getByText(text)).toBeTruthy()
     expect(table.getByText('每只 12,500 元，共 50,000 元')).toBeTruthy()
     for (const code of ['510300', '510500', '512100', '159915']) expect(table.getByText(new RegExp(code))).toBeTruthy()
-    expect(await screen.findByText(/先不买，继续等。2026-12-21 收盘，最便宜的是华夏标普 500 ETF（159655），溢价 8\.8%/)).toBeTruthy()
+    expect(await screen.findByText(/先不买，继续等。按 12 月 21 日收盘价算/)).toBeTruthy()
+    expect(screen.getByTestId('ip-domestic-premium').textContent).toContain('比净值贵 8.8%')
+    expect(screen.getByText(/只填好几年都用不到的钱/).querySelector('a')?.getAttribute('href')).toBe('/invest/start#start-emergency-title')
+    expect(table.getByText(/买足 74 万标普约少 7.4 万/)).toBeTruthy()
+    expect(screen.getByText(/3% 只是避免多付钱的线/)).toBeTruthy()
+    expect(screen.getByTestId('ip-domestic-tax').querySelectorAll('li')).toHaveLength(3)
+    expect(table.getByText('先去可转债页看名单')).toBeTruthy()
   })
 
-  it('自己填金额：每一笔跟着变并记住；钱不够凑齐转债时说清楚；填错按 100 万算', () => {
-    const { unmount } = render(<OwnerPlanDomestic readings={readings(0.85)} fetcher={fetcher(file(1.8))} />)
+  it('自己填金额：每一笔跟着变并记住；钱不够凑齐转债时说清楚；清空和填错都不列单', () => {
+    const { unmount } = render(<MemoryRouter><OwnerPlanDomestic readings={readings(0.85)} fetcher={fetcher(file(1.8))} /></MemoryRouter>)
     const input = screen.getByLabelText('一共打算投') as HTMLInputElement
     expect(input.value).toBe('100')
+    expect(screen.getByText(/下面是按 100 万元举的例子/)).toBeTruthy()
     fireEvent.change(input, { target: { value: '30' } })
     const table = within(screen.getByTestId('ip-owner-plan-domestic-table'))
-    expect(table.getByText('每只约 1,500 元，共 30,000 元')).toBeTruthy()
+    expect(table.getByText('每只约 1,500 元，预算 30,000 元')).toBeTruthy()
     expect(table.getByText('120,000 元')).toBeTruthy()
     fireEvent.change(input, { target: { value: '20' } })
     expect(table.getByText('先不买，20,000 元放货币基金')).toBeTruthy()
     expect(table.getByText(/不够买 1 手.*总共约 26 万以上才凑得齐 20 只/)).toBeTruthy()
     unmount()
-    render(<OwnerPlanDomestic readings={readings(0.85)} fetcher={fetcher(file(1.8))} />)
+    render(<MemoryRouter><OwnerPlanDomestic readings={readings(0.85)} fetcher={fetcher(file(1.8))} /></MemoryRouter>)
     expect((screen.getByLabelText('一共打算投') as HTMLInputElement).value).toBe('20')
-    fireEvent.change(screen.getByLabelText('一共打算投'), { target: { value: 'abc' } })
-    expect(screen.getByRole('status').textContent).toContain('先按 100 万算')
-    expect(screen.getByText('340,000 元')).toBeTruthy()
+    for (const value of ['', 'abc']) {
+      fireEvent.change(screen.getByLabelText('一共打算投'), { target: { value } })
+      expect(screen.getByRole('status').textContent).toContain('先填本金')
+      expect(screen.queryByTestId('ip-owner-plan-domestic-table')).toBeNull()
+      expect(screen.getByText('先填本金，再看每笔金额。')).toBeTruthy()
+    }
     expect([parseCapital('0'), parseCapital(''), parseCapital('1e9'), parseCapital(' 12.5 ')]).toEqual([null, null, null, 125_000])
   })
 
   it('溢价在 3% 以内写可以买；本月读数过期时不给规则③金额', async () => {
-    render(<OwnerPlanDomestic readings={readings(0.85, 'muted')} fetcher={fetcher(file(1.8))} />)
-    expect(await screen.findByText(/^可以买了：华夏标普 500 ETF（159655）/)).toBeTruthy()
+    render(<MemoryRouter><OwnerPlanDomestic readings={readings(0.85, 'muted')} fetcher={fetcher(file(1.8))} /></MemoryRouter>)
+    expect(await screen.findByText(/可以买了。按 12 月 21 日收盘价算/)).toBeTruthy()
     expect(screen.getByText('等本月读数')).toBeTruthy()
     expect(screen.queryByText('340,000 元')).toBeNull()
   })
 
   it('跨年过月：纽约 01-04 09:30 还是 12 月配置时，不算金额、写清是上次的', () => {
     vi.setSystemTime(new Date('2027-01-04T09:30:00-05:00'))
-    render(<OwnerPlanDomestic readings={readings(0.85)} fetcher={fetcher(file(1.8))} />)
+    render(<MemoryRouter><OwnerPlanDomestic readings={readings(0.85)} fetcher={fetcher(file(1.8))} /></MemoryRouter>)
     expect(screen.getByText('等新配置')).toBeTruthy()
     expect(screen.getByText(/2027 年 1 月配置还没公布，上次是 2026 年 12 月的：股票 85%/)).toBeTruthy()
     expect(screen.queryByText('340,000 元')).toBeNull()
@@ -106,4 +116,53 @@ describe('100 万、只在境内买', () => {
     render(<MemoryRouter><OwnerPlanCard readings={{ ...readings(0.85), broad: null }} /></MemoryRouter>)
     expect(screen.getByText('2027 年 1 月配置还没公布，上次是 2026 年 12 月的：标普 500 34%、DBMF、KMLM 各 3%')).toBeTruthy()
   })
+})
+
+it('假期不算落后，第三个应更新的交易日收起买入提示', () => {
+  const [p] = spPremiums(file(1.8))
+  const quote = [{ ...p, date: '2026-09-30' }]
+  expect(premiumState(quote, new Date('2026-10-08T10:00:00+08:00')).pick).toBeTruthy()
+  const lof = { ...fund('161125', 1.02, 0, '标普 500', 'lof'), latest: {
+    date: '2026-10-08', navDate: '2026-09-30', nav: 1, close: 1.02,
+  } }
+  expect(premiumState(spPremiums({ funds: [lof] }), new Date('2026-10-08T19:00:00+08:00')).pick?.code).toBe('161125')
+  expect(premiumState([{ ...p, stale: true }], new Date('2026-12-23')).old).toBe(true)
+  expect(domesticPlain([p], new Date('2026-12-24T20:00:00+08:00'))).toBe('这个价旧了，等更新。')
+})
+
+it('周六打开显示周一，勾选、重开和取消都会更新进度', () => {
+  vi.setSystemTime(new Date('2026-12-26T09:00:00+08:00'))
+  const view = <MemoryRouter><OwnerPlanDomestic readings={readings(0.85)} fetcher={fetcher(file(1.8))} /></MemoryRouter>
+  render(view)
+  expect(screen.getByText(/下一个能买的日子：12 月 28 日（周一）/)).toBeTruthy()
+  const box = () => screen.getByLabelText('货币基金买好了') as HTMLInputElement
+  fireEvent.click(box())
+  expect(screen.getByText(/6 笔买好了 1 笔。下一笔：红利低波/)).toBeTruthy()
+  cleanup()
+  render(view)
+  expect(box().checked).toBe(true)
+  fireEvent.click(box())
+  expect(box().checked).toBe(false)
+})
+
+it('价格过期时，金额页写收盘日期，不显示买入提示', async () => {
+  vi.setSystemTime(new Date('2026-12-26T09:00:00+08:00'))
+  render(<MemoryRouter><OwnerPlanDomestic readings={readings(0.85)} fetcher={fetcher(file(1.8))} /></MemoryRouter>)
+  expect(await screen.findByText('这个价旧了，等更新。按 12 月 21 日收盘价算。')).toBeTruthy()
+  expect(screen.queryByText(/可以买了/)).toBeNull()
+})
+
+it('本机不能存取时仍可输入本金并勾选', () => {
+  const read = vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => { throw Error() })
+  const write = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw Error() })
+  try {
+    render(<MemoryRouter><OwnerPlanDomestic readings={readings(0.85)} fetcher={fetcher(file(1.8))} /></MemoryRouter>)
+    fireEvent.change(screen.getByLabelText('一共打算投'), { target: { value: '30' } })
+    fireEvent.click(screen.getByLabelText('按月那份标普买好了'))
+    expect(screen.getByText(/6 笔买好了 1 笔/)).toBeTruthy()
+    expect(screen.getByText('102,000 元')).toBeTruthy()
+  } finally {
+    read.mockRestore()
+    write.mockRestore()
+  }
 })

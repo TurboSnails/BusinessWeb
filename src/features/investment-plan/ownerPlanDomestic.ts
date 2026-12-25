@@ -1,5 +1,8 @@
 // 「只在境内买」的逐笔清单（金额可以自己填，默认 100 万）：按 ownerPlan.ts 的比例换算成金额，只是示例，不改方案比例、信号和历史数字。
 // 境内买不到 DBMF、KMLM，那部分放货币基金；标普溢价线用 L-112 事先写定的 3%（docs/research/qdii-premium-2026-11-30/RESULTS.md）。
+import { daysBetween, latestReadySession, tradingDaysBetween } from '../../../scripts/lib/trading-calendar.mjs'
+import { isCalendarDate } from '../../utils/datasetEnvelope'
+import { monthDay } from '../../utils/monthDay'
 import { PREMIUM_LINE_PCT } from '../plan/decisionLines'
 import { OWNER_PLAN } from './ownerPlan'
 
@@ -44,8 +47,9 @@ export function domesticAmounts(eq: number, capital = DOMESTIC_CAPITAL) {
 
 /** 输入框里的「多少万」；填得不对返回 null */
 export function parseCapital(text: string): number | null {
+  if (!/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(text.trim())) return null
   const n = Number(text.trim())
-  return text.trim() && Number.isFinite(n) && n >= CAPITAL_WAN.min && n <= CAPITAL_WAN.max ? Math.round(n * 10_000) : null
+  return Number.isFinite(n) && n >= CAPITAL_WAN.min && n <= CAPITAL_WAN.max ? Math.round(n * 10_000) : null
 }
 
 /**
@@ -60,14 +64,10 @@ export const SP500_FUNDS: Readonly<Record<string, { name: string; fee: number }>
   161125: { name: '易方达标普 500 LOF', fee: 1 },
 }
 
-export interface PremiumReading { code: string; name: string; kind: 'etf' | 'lof'; date: string; premium: number }
-
-/** 净值日比收盘日早这么多个自然日以上就不拿来算溢价（正常差 1 天，周末 3 天，长假更久） */
-const NAV_LAG_DAYS = 6
-const lagDays = (from: string, to: string): number => (Date.parse(to) - Date.parse(from)) / 86_400_000
+export interface PremiumReading { code: string; name: string; kind: 'etf' | 'lof'; date: string; premium: number; stale?: boolean; navDate?: string }
 
 /**
- * 从 qdii-funds.json 取标普 500 场内基金的溢价，低的在前；数据缺失、过期或格式不对的跳过。
+ * 从 qdii-funds.json 取标普 500 场内基金的溢价，低的在前；缺数据或格式不对的跳过，旧价交给两页共用的检查。
  * ETF 用收盘时的参考净值；LOF 没有参考净值，用收盘前最新一份净值，两种算法收盘时几乎一样。
  */
 export function spPremiums(file: unknown): PremiumReading[] {
@@ -75,11 +75,13 @@ export function spPremiums(file: unknown): PremiumReading[] {
   if (!Array.isArray(funds)) return []
   return funds.flatMap((f): PremiumReading[] => {
     const l = f?.latest
-    if ((f?.kind !== 'etf' && f?.kind !== 'lof') || f.tracks !== '标普 500' || f.stale || !(l?.close > 0) || typeof l.date !== 'string') return []
-    const lag = typeof l.navDate === 'string' ? lagDays(l.navDate, l.date) : NaN
-    const base = l.iopv > 0 ? l.iopv : l.nav > 0 && lag >= 0 && lag <= NAV_LAG_DAYS ? l.nav : null
+    if ((f?.kind !== 'etf' && f?.kind !== 'lof') || f.tracks !== '标普 500' || !(l?.close > 0) || !isCalendarDate(l.date)) return []
+    const lag = isCalendarDate(l.navDate) && l.navDate <= l.date ? daysBetween(l.navDate, l.date) : NaN
+    // 沿用净值与收盘最多相差六天的检查。长假后首日仍可用上个交易日净值。
+    const navUsable = lag >= 0 && (lag <= 6 || tradingDaysBetween('cn', l.navDate, l.date) <= 1)
+    const base = l.iopv > 0 ? l.iopv : l.nav > 0 && navUsable ? l.nav : null
     if (!base) return []
-    return [{ code: f.code, name: SP500_FUNDS[f.code]?.name ?? f.name, kind: f.kind, date: l.date, premium: l.close / base - 1 }]
+    return [{ code: f.code, name: SP500_FUNDS[f.code]?.name ?? f.name, kind: f.kind, date: l.date, stale: !!f.stale, navDate: l.iopv > 0 ? undefined : l.navDate, premium: l.close / base - 1 }]
   }).sort((a, b) => a.premium - b.premium)
 }
 
@@ -88,3 +90,18 @@ export const spPick = (list: readonly PremiumReading[]): PremiumReading | undefi
   list.find(p => p.kind === 'etf' && p.premium <= PREMIUM_LINE) ?? list[0]
 
 export const wan = (n: number): string => `${Number((n / 10_000).toFixed(2))} 万`
+
+export const OLD_PREMIUM = '这个价旧了，等更新。'
+
+export function premiumState(list: readonly PremiumReading[], now: Date) {
+  const expected = latestReadySession('cn', now)
+  const close = latestReadySession('cn', now, '15:00')
+  const fresh = list.filter(p => !p.stale && isCalendarDate(p.date) && p.date <= close
+    && tradingDaysBetween('cn', p.date, expected) < 3)
+  const pick = spPick(fresh)
+  return { pick, old: !pick && list.length > 0, reference: pick ?? list[0] }
+}
+
+export function premiumDate(p: PremiumReading) {
+  return `按 ${monthDay(p.date)}收盘价算。` + (p.navDate ? `基金净值用 ${monthDay(p.navDate)}的数。` : '')
+}

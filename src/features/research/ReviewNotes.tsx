@@ -1,3 +1,4 @@
+import { DOMESTIC_TABLE } from '../investment-plan/domesticProgress'
 import { monthDay } from '../../utils/monthDay'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
@@ -25,7 +26,7 @@ export function NearCheapCard(): JSX.Element | null {
   return (
     <PlainCard testId="near-cheap" tone={arrived.length ? 'good' : 'mid'}
       title={arrived.length ? `${arrived.map(r => r.name).join('、')}跌到便宜价了` : `还没有好公司跌到便宜价，最近的是${near[0].name}`}
-      action={arrived.length ? '先点进去看最新消息和财报，没有变坏再考虑。' : '等。下面是最值得等的几家。'}
+      action={arrived.length ? '先点进去看最新消息和财报，没有变坏再考虑。' : <>等的只是个股。方案里的钱按各自的条件走，不用一起等。<Link to={DOMESTIC_TABLE}>看逐笔金额表</Link></>}
       rows={near.map(r => ({
         id: r.key,
         label: <Link className="rn-link" to={reviewPath(r)}>{r.name}</Link>,

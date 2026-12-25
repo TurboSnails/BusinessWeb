@@ -37,6 +37,7 @@ it('图上说清收盘只是一天，月底条件看剩余几天的平均', () =
 
 it('市场与正式档位不可用时保留本机事项，刷新后重新读取',async()=>{
   render(<MemoryRouter><DailyDecision/></MemoryRouter>)
+  expect(screen.getByText('还没开始买。').querySelector('a')?.getAttribute('href')).toBe('/invest/my-rules#ip-owner-plan-domestic-title')
   expect(await screen.findByText(/行情暂不可用/)).toBeTruthy()
   expect(screen.getByText(/暂不显示目标比例/)).toBeTruthy()
   expect(screen.getByText('模拟调仓').closest('a')?.getAttribute('href')).toBe('/invest/portfolio-risk?view=simulate')
