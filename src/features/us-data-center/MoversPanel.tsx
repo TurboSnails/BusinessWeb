@@ -5,7 +5,7 @@ import { parseMovers, usdcUrl, useUsdcQuery } from './api'
 import { Loading, MarketTime, RefreshButton } from './DataChrome'
 import { DataTable, matchSymbol, type Col } from './DataTable'
 import { formatChange, formatMarketCap, formatPrice, formatVolume, stockPath } from './format'
-import { MIN_MARKET_CAP, MIN_PRICE, MIN_SURGE_RATIO } from './moverLimits.mjs'
+import { MIN_MARKET_CAP, MIN_PRICE, MIN_SURGE_RATIO } from '../../../scripts/lib/mover-limits.mjs'
 import { PanelGuide } from './PanelGuide'
 import type { MoverMode, MoverRow } from './types'
 

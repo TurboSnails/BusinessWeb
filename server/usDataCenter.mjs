@@ -1,4 +1,4 @@
-import { MIN_MARKET_CAP, MIN_PRICE, MIN_SURGE_RATIO } from '../src/features/us-data-center/moverLimits.mjs'
+import { MIN_MARKET_CAP, MIN_PRICE, MIN_SURGE_RATIO } from '../scripts/lib/mover-limits.mjs'
 
 const YAHOO_HEADERS = {
   'User-Agent': 'Mozilla/5.0',
