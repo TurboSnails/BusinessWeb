@@ -15,8 +15,8 @@ afterEach(() => { cleanup(); vi.unstubAllGlobals() })
 describe('今天几星 · 今日星级', () => {
   it('星级、区间、较前一日变化、三项输入、历史与对照', async () => {
     stub(starFixture()); renderPage()
-    expect(await screen.findByText('4.6')).toBeTruthy()
-    expect(screen.getByText(/中证全指口径星级 4.2 星/)).toBeTruthy()
+    expect(await screen.findByText('各行业分别计算后取平均，今天 4.6 星')).toBeTruthy()
+    expect(screen.getByText(/把整个市场合在一起算，今天 4.2 星/)).toBeTruthy()
     expect(screen.getAllByText('部分低估')[0].className).toContain('ui-badge--down')
     expect(screen.getByText('+0.1 星').className).toContain('mm-down')
     expect(screen.getByText(/2026-11-17，4.5 星/)).toBeTruthy()
@@ -53,9 +53,9 @@ describe('今天几星 · 今日星级', () => {
 
   it('星级和结论一直露着，下面的长内容收起并各说一句', async () => {
     stub(starFixture()); const { container } = renderPage()
-    await screen.findByText('4.6')
+    await screen.findByText('各行业分别计算后取平均，今天 4.6 星')
     expect(screen.getByTestId('jx-plain').textContent).toContain('A 股现在 4.6 星')
-    expect(screen.getByText('4.6').closest('details')).toBeNull()
+    expect(screen.getByText('各行业分别计算后取平均，今天 4.6 星').closest('details')).toBeNull()
     const folds = [...container.querySelectorAll<HTMLDetailsElement>('details.pf-fold')]
     expect(folds).toHaveLength(5)
     expect(folds.some(f => f.open)).toBe(false)
@@ -68,7 +68,7 @@ describe('今天几星 · 今日星级', () => {
     const { neutral, ...legacy } = starFixture()
     expect(neutral).toBeDefined()
     stub(legacy); renderPage()
-    expect(await screen.findByText('4.2')).toBeTruthy()
+    expect(await screen.findByText('把整个市场合在一起算，今天 4.2 星')).toBeTruthy()
     expect(screen.getByText('暂无行业中性数据。')).toBeTruthy()
   })
 
@@ -76,7 +76,7 @@ describe('今天几星 · 今日星级', () => {
     const fixture = starFixture()
     stub({ ...fixture, neutral: { ...fixture.neutral, count: 0 } })
     renderPage()
-    expect(await screen.findByText('4.2')).toBeTruthy()
+    expect(await screen.findByText('把整个市场合在一起算，今天 4.2 星')).toBeTruthy()
     expect(screen.getByText('暂无行业中性数据。')).toBeTruthy()
     expect(screen.getByRole('img', { name: '中证全指口径历史星级（近 3 年）' })).toBeTruthy()
   })

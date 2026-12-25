@@ -48,21 +48,20 @@ function Ruler({ data }: { data: Pick<JixingStarData, 'bands' | 'star' | 'band'>
 function Hero({ data }: { data: JixingStarData }): JSX.Element {
   const main = data.neutral ?? data
   const tone = starTone(main.star)
-  return <Card as="section" className="mm-card js-hero" title={data.neutral ? '行业中性星级' : '中证全指口径星级'} description={`数据日 ${main.asOf}（收盘后计算，不做盘中更新）`}>
+  return <Card as="section" className="mm-card js-hero" title={`${data.neutral ? '各行业分别计算后取平均' : '把整个市场合在一起算'}，今天 ${main.star.toFixed(1)} 星`} description={`数据日 ${main.asOf}（收盘后计算，不做盘中更新）`}>
     <div className="js-hero__main">
-      <p className="js-hero__star"><strong>{main.star.toFixed(1)}</strong><span>星</span></p>
       <div className="js-hero__meta">
         <Badge tone={tone}>{main.band}</Badge>
         <p className="js-hero__change">
           较上一交易日{main.prevDate && main.prevStar !== null ? `（${main.prevDate}，${fix(main.prevStar, 1)} 星）` : ''}：
           <b className={main.change === null || main.change === 0 ? '' : main.change > 0 ? 'mm-down' : 'mm-up'}>{main.change === null ? '—' : `${signed(main.change)} 星`}</b>
         </p>
-        <p className="mm-method">星级越高越便宜；变化为正（绿）表示估值较前一日更低。未截断的原始值 {fix(main.raw, 4)}。</p>
+        <p className="mm-method">星级越高，说明越便宜。</p>
       </div>
     </div>
     <Ruler data={{ bands: data.bands, star: main.star, band: main.band }} />
     {data.neutral ? <div className="js-hero__comparison">
-      <p><strong>中证全指口径星级 {data.star.toFixed(1)} 星</strong> · {data.asOf}</p>
+      <p><strong>把整个市场合在一起算，今天 {data.star.toFixed(1)} 星</strong> · {data.asOf}</p>
       <p>股债性价比 {data.inputs.erp.value === null ? '—' : `${fix(data.inputs.erp.value)} 个百分点`} · {data.asOf}</p>
       <SampleFootnote>{METHOD.neutralErp}</SampleFootnote>
     </div> : <SampleFootnote>暂无行业中性数据。</SampleFootnote>}
@@ -251,6 +250,7 @@ export default function JixingStar(): JSX.Element {
         <HistoryCard data={data} />
         <ChecksCard data={data} />
         <PlainFold id="js-method" title="计算方法" plain="两种算法：一种不让银行地产拉偏，一种看整个市场。每天收盘后算一次。">
+          <p>按范围和小数位调整前，星级是 {fix((data.neutral ?? data).raw, 4)}。</p>
           <HowTo title="点开看两种算法和数据来源">
           <h3 className="js-sub">行业中性口径</h3>
           <ul className="js-list">

@@ -1,3 +1,4 @@
+import { monthDay } from '../../utils/monthDay'
 import React, { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { CSI500_ASOF, CSI500_CONSTITUENTS } from '../../data/csi500'
 import { HK_INDEX_NAMES } from '../../data/hsi'
@@ -289,6 +290,9 @@ export default function IndexHeatmap({ market, tick, active, onStocks }: Props):
   const downLight = greenUp ? '#fca5a5' : '#86efac'
   const today = new Intl.DateTimeFormat('en-CA', { timeZone: cfg.timeZone ?? 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date())
   const previousSession = times.some(time => time.slice(0, 10) < today)
+  const first = times[0]?.slice(0, 16)
+  const last = times.at(-1)?.slice(0, 16)
+  const dayTime = (t: string) => `${t.slice(0, 4)} 年 ${monthDay(t)} ${t.slice(11)}`
   const missing = valid.filter(s => !s.quoteTime).length
 
   return (
@@ -306,12 +310,11 @@ export default function IndexHeatmap({ market, tick, active, onStocks }: Props):
               <span className="ihm__legend-label">{v > 0 ? `+${v}` : v}%</span>
             </span>
           ))}
-          {updatedAt && <span className="ihm__fetched">获取于 {updatedAt}</span>}
         </span>
       </div>
 
-      {times.length > 0 && <div className={previousSession ? 'ihm__time is-stale' : 'ihm__time'}>
-        行情时间（{cfg.timeLabel ?? '北京时间'}）：{times[0]}{times[0] !== times[times.length - 1] ? ` ～ ${times[times.length - 1]}` : ''}
+      {first && last && <div className={previousSession ? 'ihm__time is-stale' : 'ihm__time'}>
+        图中行情：{cfg.timeLabel ?? '北京时间'} {dayTime(first)}{first !== last && `–${first.slice(0, 10) === last.slice(0, 10) ? last.slice(11) : dayTime(last)}`}
         {previousSession && ' · 含历史交易日行情，休市或尚未更新'}
         {missing > 0 && ` · ${missing} 只暂无报价`}
       </div>}
@@ -407,6 +410,7 @@ export default function IndexHeatmap({ market, tick, active, onStocks }: Props):
       </div>
       <div className="ihm__foot">
         报价 腾讯行情（以行情时间为准） · 行业/市值 TradingView · {cfg.source} · {greenUp ? '绿涨红跌' : '红涨绿跌'} · 方块面积 = 市值
+        {first && updatedAt && ` · 网页取数时间（北京）${updatedAt}`}
       </div>
     </div>
   )

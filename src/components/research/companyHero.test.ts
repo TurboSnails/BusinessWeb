@@ -59,7 +59,7 @@ describe('heroScenario：哪些数可以当结论突出', () => {
   it('现价在区间外：不算倍数，写明原因', () => {
     const at = (price: number) => run({ price, bundle: bundle({ price }) }).odds!
     expect(at(600)).toMatchObject({ ratio: null, note: '现价已经到了正常价，往上没有空间' })
-    expect(at(300)).toMatchObject({ ratio: null, note: '现价已经低于最坏价，要重新估' })
+    expect(at(300)).toMatchObject({ ratio: null, note: '现价已到或低于悲观价，要重新估' })
   })
   it('估值记录的价格与页首现价不同：不给赔率', () => {
     expect(run({ price: 500 })).toMatchObject({ mode: 'muted' })

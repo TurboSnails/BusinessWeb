@@ -65,7 +65,7 @@ async function mount(path: string) {
 }
 
 /** 加载完成后整页文字（含收起的「更多筛选」芯片计数与覆盖说明） */
-async function pageText(path: string, which: 'slim' | 'full', ready: RegExp = /^(共|已加载) [1-9]\d* 家/): Promise<string> {
+async function pageText(path: string, which: 'slim' | 'full', ready: RegExp = /^显示(?:全部 [1-9]\d* 家| \d+ 家，(?:共|已加载) [1-9]\d* 家)/): Promise<string> {
   mode = which
   vi.resetModules()
   await mount(path)
@@ -115,12 +115,13 @@ describe('公司库列表：精简载荷与全量回退渲染一致', () => {
   it('导出 JSON 的「综合估值」仍是完整记录：点击时才按市场加载完整估值表', async () => {
     mode = 'slim'
     await mount('/research-notes?tab=companies&m=hk')
-    await waitFor(() => expect(screen.getAllByText(/^(共|已加载) [1-9]\d* 家/).length).toBeGreaterThan(0), { timeout: 15_000 })
+    await waitFor(() => expect(screen.getAllByText(/^显示(?:全部 [1-9]\d* 家| \d+ 家，(?:共|已加载) [1-9]\d* 家)/).length).toBeGreaterThan(0), { timeout: 15_000 })
     expect(requested.some(u => u.includes('company-valuations/'))).toBe(false)
     const blobs: Blob[] = []
     vi.stubGlobal('URL', Object.assign(Object.create(URL), { createObjectURL: (b: Blob) => { blobs.push(b); return 'blob:x' }, revokeObjectURL: () => {} }))
     vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {})
-    screen.getAllByRole('button', { name: /导出该市场全部/ })[0].click()
+    screen.getByText('导出名单').click()
+    screen.getByRole('button', { name: /导出该市场全部/ }).click()
     await waitFor(() => expect(blobs).toHaveLength(1))
     expect(requested.filter(u => u.includes('company-valuations/'))).toEqual(['/data/company-valuations/hk.json'])
     const rows = JSON.parse(await blobs[0].text()) as { 代码: string; 综合估值: Record<string, unknown> | null }[]

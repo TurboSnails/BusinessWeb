@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { OUTSIDE_REVIEWS } from './outsideReviews'
 import { byGap, findReviewed, gapText, nearCheap, nearRough, parseReviewedGates, parseRoughGates, refKeysOf, roughLine } from './reviewedGates'
-import { NearCheapCard, NewerReview, RoughNearCard } from './ReviewNotes'
+import { listedName, NearCheapCard, NewerReview, RoughNearCard } from './ReviewNotes'
 
 const q = (price: number, currency = 'CNY', extra = {}) => ({ price, priceDate: '2026-12-23', currency, ...extra })
 const items = {
@@ -69,6 +69,12 @@ describe('重看过的公司离便宜价还有多远', () => {
     expect([gapText(zijin), gapText({ ...zijin, gap: 0 }), gapText({ ...zijin, gap: undefined })]).toEqual(['再跌 5% 才便宜', '到便宜价了', undefined])
   })
 
+  it('按两地上市的股票代码标市场，同名的不同公司不加', () => {
+    const company = list[0]
+    expect(listedName({ ...company, market: 'hk', code: '09901', name: '新东方' })).toBe('新东方（港股）')
+    expect(listedName({ ...company, market: 'cn', code: '600050', name: '中国联通' })).toBe('中国联通')
+  })
+
   it('主题研究的代码能对上公司库', () => {
     expect(refKeysOf('300750 / 3750.HK')).toEqual(['cn:300750', 'hk:03750'])
     expect(refKeysOf('0700.HK')).toEqual(['hk:00700'])
@@ -95,11 +101,11 @@ describe('重看过的公司离便宜价还有多远', () => {
   it('卡片：没有到价时说最近的是谁，点名字进公司页', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ version: 1, items }))))
     render(<MemoryRouter><NearCheapCard /></MemoryRouter>)
-    expect(await screen.findByText('还没有好公司跌到便宜价，最近的是网易')).toBeTruthy()
+    expect(await screen.findByText('各市场已复核的公司中，网易（美股）最接近便宜价')).toBeTruthy()
     expect(screen.getByRole('link', { name: '看逐笔金额表' }).getAttribute('href')).toBe('/invest/my-rules#ip-owner-plan-domestic-title')
     expect(screen.getByTestId('near-cheap').textContent).toContain('等的只是个股')
-    expect(screen.getByTestId('near-cheap').textContent).toContain('23.67 元，再跌 5%')
-    expect(screen.getByRole('link', { name: '中际旭创' }).getAttribute('href')).toBe('/research-notes/cn/300308')
+    expect(screen.getByTestId('near-cheap').textContent).toContain('再跌 5%（到 23.67 元）')
+    expect(screen.getByRole('link', { name: '中际旭创（A 股）' }).getAttribute('href')).toBe('/research-notes/cn/300308')
     expect(screen.getByTestId('near-cheap').textContent).toContain('股价截至 12 月 23 日')
   })
 })

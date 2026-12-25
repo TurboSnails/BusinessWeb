@@ -7,8 +7,8 @@ import { PageTitle } from '../components/ui/PageTabs'
 import CandidateButton from '../components/CandidateButton'
 import PlainCard, { type PlainRow } from '../components/PlainCard'
 import SignalReview from '../components/SignalReview'
-import { NewerReview, ReviewLink, RoughNearCard } from '../features/research/ReviewNotes'
-import { gapText, gateText, notCheap, useReviewedGateState, type ReviewedGate } from '../features/research/reviewedGates'
+import { listedName, NewerReview, ReviewLink, reviewVerdict, RoughNearCard } from '../features/research/ReviewNotes'
+import { distanceToGate, notCheap, useReviewedGateState, type ReviewedGate } from '../features/research/reviewedGates'
 import { buildAutoDcf } from '../features/dcf/autoDcf'
 import type { PrefillItem, PrefillLibrary } from '../features/dcf/autofill'
 import { buildRadar, dcfHeldOut, RADAR_BOOK, RADAR_RULES, RADAR_VERSION, type Check, type Exclusion, type Lane, type RadarLynch, type RadarResult, type RadarRow, type SideGroup } from '../features/dcf/radar'
@@ -103,42 +103,36 @@ function LaneTable({ lane, rows, inPool, toggle, reviewOf }: { lane: Lane; rows:
       <table className={`radar-table radar-table--${lane}`}>
         <colgroup>
           <col className="radar-col-index" /><col className="radar-col-company" />
-          <col className="radar-col-metric" /><col className="radar-col-metric" /><col className="radar-col-metric-wide" /><col className="radar-col-metric" /><col className="radar-col-metric-small" />
+          <col className="radar-col-metric" /><col className="radar-col-verdict" />
           <col /><col className="radar-col-score" /><col className="radar-col-action" />
         </colgroup>
         <thead>
-          {lane === 'value' ? (
-            <tr><th scope="col">#</th><th scope="col" className="radar-company">公司</th><th scope="col">现价</th><th scope="col">粗算合理价</th><th scope="col">粗算参考价</th><th scope="col">距合理价</th><th scope="col">可信度</th><th scope="col">检查（悬停看依据）</th><th scope="col">得分</th><th scope="col">候选</th></tr>
-          ) : (
-            <tr><th scope="col">#</th><th scope="col" className="radar-company">公司</th><th scope="col">PE</th><th scope="col">有效增速</th><th scope="col">营收增速</th><th scope="col">PE 上限</th><th scope="col">余量</th><th scope="col">检查（悬停看依据）</th><th scope="col">得分</th><th scope="col">候选</th></tr>
-          )}
+          <tr>
+            <th scope="col">#</th><th scope="col" className="radar-company">公司</th><th scope="col">现价</th>
+            <th scope="col">看过财报后的结论</th>
+            <th scope="col">电脑初筛依据</th><th scope="col">得分</th><th scope="col">候选</th>
+          </tr>
         </thead>
         <tbody>
-          {rows.map((r, i) => (
-            <tr key={r.key}>
+          {rows.map((r, i) => {
+            const review = reviewOf(r)
+            const price = review?.price ?? r.item.px
+            const currency = review?.currency || r.item.ccy
+            const checks = <><CardMetrics r={r} muted={!!review} /><Checks r={r} /></>
+            return <tr key={r.key}>
               <td>{i + 1}</td>
               <td className="radar-company">
                 <Link className="radar-company-name" to={companyHref(r.venue, r.item.c)}>{r.item.n}</Link>
                 <small className="radar-company-code">{r.item.c} · {MARKET_NAME[r.item.m]}</small>
                 <small className="radar-company-meta">{r.lynch.t}{r.item.ind ? ` · ${r.item.ind}` : ''} · <Dates r={r} /></small>
-                <NewerReview review={reviewOf(r)} after="" />
               </td>
-              {lane === 'value' && r.dcf ? (
-                <>
-                  <td>{money(r.dcf.current, r.dcf.currency)}</td>
-                  <td><Link to={`/dcf?${new URLSearchParams({ code: r.item.c, market: r.item.m, currency: r.item.ccy })}`}>{money(r.dcf.fair!, r.dcf.currency)}</Link></td>
-                  <td>{money(r.dcf.buyBelow!, r.dcf.currency)}</td>
-                  <td className={isPricey(reviewOf(r)) ? undefined : 'radar-mos'}>{pct(r.headroom)}</td>
-                  <td><span className={`radar-cred is-${r.dcf.credibility}`}>{r.dcf.credibility === 'high' ? '高' : '中'}</span></td>
-                </>
-              ) : (
-                <GrowthCells r={r} muted={isPricey(reviewOf(r))} />
-              )}
-              <td><Checks r={r} /></td>
+              <td>{price.toFixed(2)} {{ CNY: '元', HKD: '港元', USD: '美元' }[currency] ?? currency}</td>
+              <td>{review ? <><ReviewLink review={review}>{reviewVerdict(review, 2)}</ReviewLink><small>复核于 {review.date}</small></> : '还没复核'}</td>
+              <td>{review ? <details><summary>看电脑初筛依据</summary>{checks}</details> : checks}</td>
               <td className="radar-score">{r.score}</td>
               <td className="radar-action"><CandidateButton on={inPool(r)} onClick={() => toggle(r)} /></td>
             </tr>
-          ))}
+          })}
         </tbody>
       </table>
     </TableWrap>
@@ -239,7 +233,7 @@ function LaneCards({ lane, rows, inPool, toggle, reviewOf, first }: { lane: Lane
             </div>
             <p className="radar-card__meta">
               {r.item.c} · {MARKET_NAME[r.item.m]} · {r.lynch.t} · {LANE[lane].title}{r.item.ind ? ` · ${r.item.ind}` : ''}
-              <span className="radar-card__score">得分 <b>{r.score}</b></span>
+              <span className="radar-card__score">筛选得分 <b>{r.score}</b></span>
             </p>
             <NewerReview review={g} after="" />
             {pricey ? <ReviewedMetrics g={g!} /> : <><CardMetrics r={r} muted={false} />{chips}</>}
@@ -254,21 +248,6 @@ function LaneCards({ lane, rows, inPool, toggle, reviewOf, first }: { lane: Lane
       })}
     </ol>
     {shown.length < rows.length && <button type="button" className="tool-btn radar-more" onClick={() => setAll(true)}>再看 {rows.length - shown.length} 家</button>}
-    </>
-  )
-}
-
-function GrowthCells({ r, muted }: { r: RadarRow; muted: boolean }): JSX.Element {
-  const l: RadarLynch = r.lynch
-  const eg = Math.min(l.g ?? 0, l.c ?? 0)
-  const ceiling = l.pe ? l.pe * (1 + r.headroom) : null
-  return (
-    <>
-      <td>{fmtMultiple(l.pe)}</td>
-      <td title={`近一年 ${l.g}%，两年年化 ${l.c}%`}>{eg}%</td>
-      <td>{l.rg}%</td>
-      <td>{fmtMultiple(ceiling)}</td>
-      <td className={muted ? undefined : 'radar-mos'}>{pct(r.headroom)}</td>
     </>
   )
 }
@@ -374,7 +353,7 @@ export default function Radar(): JSX.Element {
         // 大盘这一行只照抄周报里的状态
         const weak = latest ? ([['A股', 'csi300'], ['恒指', 'hsi'], ['恒生科技', 'hstech']] as const).filter(([, k]) => latest.markets[k]?.legacyState === '趋势防守').map(([n]) => n) : []
         const rows: PlainRow[] = [
-          ...near.map((g): PlainRow => ({ id: g.key, label: <ReviewLink review={g}>{g.name}</ReviewLink>, word: `${gapText(g)}（${gateText(g)}）`, tone: 'mid' })),
+          ...near.map((g): PlainRow => ({ id: g.key, label: <ReviewLink review={g}>{listedName(g)}</ReviewLink>, word: distanceToGate(g), tone: 'mid' })),
           ...(settled && avoid.length ? [{ id: 'avoid', label: '先不碰', word: avoid.map(g => g.name).join('、'), tone: 'bad' as const }] : []),
           ...(settled && unseen.length ? [{ id: 'unseen', label: '刚进名单、还没仔细看过', word: unseen.join('、'), tone: 'mid' as const }] : []),
           { id: 'value', label: settled ? '电脑按「跌便宜了」挑的' : '好公司跌便宜了（价值回归）', word: `${value} 家`, tone: 'mid' },
@@ -384,7 +363,7 @@ export default function Radar(): JSX.Element {
         ]
         return (
           <PlainCard testId="radar-plain" title={settled ? `${where}电脑挑出 ${all} 家，按最新财报看${unseen.length ? `过 ${pricey} 家` : '完'}，没有一家够便宜` : all ? `${where}现在有 ${all} 家公司过了检查` : `${where}现在没有公司过检查`}
-            action={settled ? '先都不买，等便宜价；最接近的几家写在下面。名单里的「粗算合理价」是电脑算的，只用来挑名单；买不买，看公司名下面的新结论。' : `这是研究线索，不是买入建议。点公司名看依据，再自己决定。${weak.length ? '偏弱的市场，便宜也要分批买、留足现金。' : ''}`} rows={rows} />
+            action={settled ? '先都不买，等便宜价。买不买，看财报复核后的结论。' : `这是研究线索，不是买入建议。点公司名看依据，再自己决定。${weak.length ? '偏弱的市场，便宜也要分批买、留足现金。' : ''}`} rows={rows} />
         )
       })()}
 
@@ -432,7 +411,7 @@ export default function Radar(): JSX.Element {
           </div>
 
           <section className="radar-tier" aria-labelledby="radar-lane-title">
-            <h3 id="radar-lane-title">{LANE[lane].title} <span className="radar-count">{rows.length} 家</span></h3>
+            <h3 id="radar-lane-title">按电脑筛选得分排列的 <span className="nowrap-unit">{rows.length} 家</span></h3>
             {narrow ? (
               <details className="radar-lane-rules">
                 <summary>这条主线怎么筛、怎么计分</summary>

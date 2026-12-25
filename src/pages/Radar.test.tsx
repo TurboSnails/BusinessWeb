@@ -139,7 +139,13 @@ describe('机会雷达页：最上面的结论与手机先露几家', () => {
       return new Response(body ? JSON.stringify(body) : '', { status: body ? 200 : 404 })
     }))
     render(<MemoryRouter><Radar /></MemoryRouter>)
-    expect((await screen.findByRole('link', { name: '12 月 25 日新结论' })).closest('small')!.textContent).toContain('先不买，约 18 元才算便宜')
+    expect((await screen.findByRole('link', { name: '先不买，约 18.00 元才算便宜' })).getAttribute('href')).toBe('/research-notes/cn/000001')
+    const row = screen.getByText('看电脑初筛依据').closest('tr')!
+    expect(row.cells[2].textContent).toBe('30.00 元')
+    expect(row.cells[3].textContent).toContain('先不买，约 18.00 元才算便宜复核于 2026-12-25')
+    const details = row.querySelector('details')!
+    expect(details.open).toBe(false)
+    expect(details.textContent).toContain('可信度')
     expect(screen.getByTestId('radar-plain').textContent).toContain('其中按最新财报仔细看过、还不够便宜的1 家')
   })
 
@@ -176,7 +182,7 @@ describe('机会雷达页：最上面的结论与手机先露几家', () => {
     const card = await screen.findByTestId('radar-plain')
     await vi.waitFor(() => expect(card.textContent).toContain('电脑挑出 2 家，按最新财报看完，没有一家够便宜'))
     expect(card.textContent).toContain('先都不买')
-    expect(card.textContent).toContain('稳价再跌 20% 才便宜（24 元）')
+    expect(card.textContent).toContain('稳价再跌 20%（到 24 元）')
     expect(card.textContent).toContain('先不碰快增')
     expect(document.querySelector('.radar-table .radar-mos')).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: /港股/ }))

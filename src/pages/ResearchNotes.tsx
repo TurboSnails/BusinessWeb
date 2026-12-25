@@ -570,20 +570,13 @@ export default function ResearchNotes(): JSX.Element {
           </div>
         </details>
         <div className="rn-result-bar">
-          <p className="rn-result-bar__count" aria-label={`${progPartial ? '已加载' : '共'} ${progList.length} 家${progPartial ? '（部分数据暂不可用）' : ''}，当前 ${shownCompanies.length} 家`}>
-            <span className="rn-result-bar__count-full">{progPartial ? '已加载' : '共'} {progList.length} 家{progPartial ? '（部分数据暂不可用）' : ''}，当前 {shownCompanies.length} 家</span>
-            <span className="rn-result-bar__count-short" aria-hidden="true">{shownCompanies.length} / {progList.length} 家</span>
+          <p className="rn-result-bar__count">
+            {progPartial ? `显示 ${shownCompanies.length} 家，已加载 ${progList.length} 家（部分数据暂不可用）`
+              : shownCompanies.length === progList.length ? `显示全部 ${progList.length} 家` : `显示 ${shownCompanies.length} 家，共 ${progList.length} 家`}
           </p>
-          <div className="rn-result-bar__actions rn-export-desktop">
-            {[[`导出当前筛选（${shownCompanies.length}）`, shownCompanies, `${catMarket}-${progSector}-${ratingF}`], [`导出该市场全部（${progList.length}）`, progList, `${catMarket}-全部`]].map(([label, list, name]) => (
-              <button type="button" key={label as string} onClick={() => { void exportJson(list as typeof progList, name as string) }} className="tool-btn rn-export-btn">
-                ⬇ {label as string} JSON
-              </button>
-            ))}
-          </div>
           <details className="rn-export-fold">
             <summary className="tool-btn rn-export-fold__sum summary-plain">
-              导出
+              导出名单
               <ChevronDown size={16} className="rn-chev" aria-hidden="true" />
             </summary>
             <div className="rn-export-fold__menu" role="group" aria-label="导出选项">
@@ -707,7 +700,7 @@ export default function ResearchNotes(): JSX.Element {
       {activeTab === 'companies' && view === 'list' && (
         combinedLoading || reportDates.status === 'loading'
           ? <div className="plain-card hold-height" style={hold(351, 244)} role="status">正在数哪些公司的结论还新…</div>
-          : !progPartial && <PlainCard testId="rn-plain" {...libraryPlain(plainItems)}
+          : !progPartial && <PlainCard testId="rn-plain" {...libraryPlain(plainItems, marketLabel(catMarket).replace(/(\D)(\d)/, '$1 $2'))}
               note={<>
                 {cheapNow.length > 0 && <span className="rn-plain-cheap">按现有估价算便宜的：{cheapNow.map(({ c }) => <Link key={c.market + c.code} className="rn-link" to={`/research-notes/${c.market}/${encodeURIComponent(c.code)}`}>{c.name}</Link>)}</span>}
                 股价每天会更新，评级不会跟着变。点公司名字，能看到结论是哪天写的。

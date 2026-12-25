@@ -12,7 +12,7 @@ import MoodChart, { type Point } from '../features/market-mood/MoodChart'
 import KplTabs, { KPL_DISCLAIMER } from '../features/market-mood/KplTabs'
 import MoodFold from '../features/market-mood/MoodFold'
 import { glueNumbers } from '../utils/plainWrap'
-import { amountChange, money, moodRows, riseFall, SHORT_TERM_ACTION } from '../features/market-mood/plain'
+import { amountChange, moodRows, riseFall, SHORT_TERM_ACTION } from '../features/market-mood/plain'
 import { asMarketMood, forecastSeries, lastDays, MARKETS, METHOD, previousDay, type Amount, type MarketMood, type MoodDay, type MoodLatest } from '../features/market-mood/model'
 import { loadDataJson } from '../utils/dataJson'
 import '../styles/market-mood.css'
@@ -53,7 +53,7 @@ function TopPanel({ l, hsPrev }: { l: MoodLatest; hsPrev: number | null }): JSX.
   const hs = l.amount.total - l.amount.bj
   const change = amountChange(hsPrev === null ? null : hs, hsPrev)
   return (
-    <PlainFold id="mm-overview" title="成交额和热度" plain={glueNumbers(`沪深京股票共成交 ${money(l.amount.total)}。${change && `只看沪深两市，${change}。`}`)}>
+    <PlainFold id="mm-overview" title="成交额比昨天多还是少" plain={glueNumbers(change ? `沪深两市${change}。` : '缺少上一交易日的成交额。')}>
     <section className="mm-top" aria-label="今日总览">
       <div className="mm-top__cell">
         <span className="mm-top__label">沪深京全A · 实际量能</span>
@@ -227,7 +227,7 @@ function Volume({ m }: { m: MarketMood }): JSX.Element {
   }, [m, market])
   const label = MARKETS.find(x => x.key === market)!.label
   return (
-    <MoodFold id="mm-volume" title="市场量能" defaultOpen={view === 'today'} plain={`当天一共成交 ${money(m.latest.amount.total)}。`} actions={<Segmented items={[{ id: 'history', label: '历史量能' }, { id: 'today', label: '当日' }]} value={view} onChange={setView} label="量能视图" />}>
+    <MoodFold id="mm-volume" title="最近每天成交了多少钱" defaultOpen={view === 'today'} plain="展开看每日成交额，也可以切换到当天走势。" actions={<Segmented items={[{ id: 'history', label: '历史量能' }, { id: 'today', label: '当日' }]} value={view} onChange={setView} label="量能视图" />}>
       {view === 'today' ? <IntradayView l={m.latest} /> : (
         <>
           <div className="mm-volume__controls">

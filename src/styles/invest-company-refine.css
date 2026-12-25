@@ -171,7 +171,7 @@
 }
 @media (max-width: 720px) {
   .cd-hero__body { grid-template-columns: minmax(0, 1fr); }
-  .cd-odds { gap: 6px 24px; }
+  .cd-odds { display: grid; grid-template-columns: auto auto auto; gap: 6px; }
 }
 @media (max-width: 640px) {
   .cd-headline .rf-panel__head { flex-wrap: wrap; }

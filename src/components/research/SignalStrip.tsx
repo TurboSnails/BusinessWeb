@@ -23,8 +23,9 @@ function plainVerdict(s: Signal, dcf: DcfSummary | undefined): string {
   return s.verdict
 }
 
-export default function SignalStrip({ signals, dcf, outdated, caution, conflicts }: {
+export default function SignalStrip({ signals, dcf, outdated, caution, conflicts, reviewedWait }: {
   signals: readonly Signal[]
+  reviewedWait?: boolean
   dcf?: DcfSummary
   outdated: { rating?: string; scenario?: string }
   /** 这格数字的使用限制（没有兑现日、财报日期没读到）；只作说明，不改方向 */
@@ -40,12 +41,13 @@ export default function SignalStrip({ signals, dcf, outdated, caution, conflicts
       <h2 id="cd-strip-title" className="cd-sr-only">几种算法怎么看</h2>
       <dl className="cd-strip__grid">
         {signals.map(s => {
-          const d = dirOf(s.direction)
+          const roughOnly = reviewedWait && s.id === 'dcf' && dcf?.source === 'auto' && dcf.price != null
+          const d = roughOnly ? { text: '电脑粗算，只作参考', dot: 'rf-dot' } : dirOf(s.direction)
           return (
             <div key={s.id} data-signal={s.id}>
               <dt className="rf-sub">{label(s)}</dt>
               <dd>
-                <b>{plainVerdict(s, dcf)}</b>
+                {!roughOnly && <b>{plainVerdict(s, dcf)}</b>}
                 <span className="cd-strip__dir">{d.dot && <span className={limit(s) ? 'rf-dot' : d.dot} aria-hidden="true" />}{d.text}{old(s) && ' · 财报前'}</span>
                 {limit(s) && <span className="rf-sub">{limit(s)}</span>}
               </dd>

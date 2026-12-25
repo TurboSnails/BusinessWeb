@@ -28,7 +28,7 @@ describe('SignalReview', () => {
     respond({ [String(y - 1)]: { schemaVersion: 1, snapshots: { [`${y - 1}-11-01`]: rows(100) } }, [String(y)]: { schemaVersion: 1, snapshots: { [`${y}-01-10`]: rows(110) } } })
     render(<SignalReview />)
     expect(await screen.findByText('评级：优先关注')).toBeTruthy()
-    expect(screen.getByText(/A股 · 6 只/)).toBeTruthy()
+    expect(screen.getByText(/A 股 · 6 只/)).toBeTruthy()
   })
 
   it('不请求台账起始年之前的年份', async () => {
@@ -49,7 +49,7 @@ describe('SignalReview', () => {
     respond({ [String(y)]: { schemaVersion: 1, snapshots: { [`${y}-01-10`]: rows(100), [`${y}-02-20`]: rows(110) } } })
     render(<SignalReview />)
     await screen.findByRole('heading', { name: '信号复盘：这些信号事后有没有用' })
-    expect(document.querySelector('.pf-plain')?.textContent).toBe('暂时看着有点用。只记了 41 天：雷达挑中的公司比同市场平均，A股好 5.0%。')
+    expect(document.querySelector('.pf-plain')?.textContent).toBe('这 41 天，雷达挑的公司和同市场平均比：A 股多赚 5.0 个百分点。时间还短，看不出好坏。')
     expect(document.querySelector('details')?.open).toBe(false)
   })
 

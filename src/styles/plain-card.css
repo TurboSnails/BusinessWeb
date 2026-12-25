@@ -13,6 +13,7 @@
 .plain-card dl:has(> :nth-child(6)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .plain-card dl > div { padding: 8px 12px; border-radius: 10px; background: var(--bg-secondary); }
 .plain-card dt { color: var(--text-secondary); font-size: .85rem; }
+.iv-plain dd { white-space: pre-line; }
 .plain-card dd { margin: 0; color: var(--text-primary); font-weight: 600; }
 .plain-card [data-tone='bad'] dd { color: var(--tone-bad); }
 .plain-card [data-tone='good'] dd { color: var(--tone-good); }
@@ -24,4 +25,9 @@
   .plain-card dl > div + div { border-top: 1px solid var(--border-subtle); }
   .plain-card dt { min-width: 7em; font-size: .95rem; }
   .plain-card dd { text-align: right; }
+  /* 名称和档位共用首行，下一行的历史比较可用整行宽度。 */
+  .iv-plain dl > div { display: grid; grid-template-columns: 1fr; }
+  .iv-plain :is(dt, dd) { grid-area: 1 / 1; }
+  .iv-plain dt { min-width: 0; justify-self: start; }
+  .iv-plain dd { font-size: .9rem; }
 }

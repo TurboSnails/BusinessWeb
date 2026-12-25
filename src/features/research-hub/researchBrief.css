@@ -18,5 +18,6 @@
 .cd-brief__private p { white-space: pre-wrap; margin: 4px 0; }
 @media (max-width: 740px) {
   .cd-brief dl { grid-template-columns: 1fr 1.4fr; }
+  .cd-brief__future { grid-column: 1 / -1; }
   .cd-brief nav button { min-height: 40px; }
 }

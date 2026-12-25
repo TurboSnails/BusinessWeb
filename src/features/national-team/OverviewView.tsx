@@ -7,6 +7,13 @@ import type { BriefStock, IndustryRow, NtChanges, NtMeta } from './types'
 
 type ChangeKind = 'new' | 'up' | 'down' | 'out'
 
+function HoldingsBars({ label, children }: { label: string; children: React.ReactNode }) {
+  return <table className="nt-bars" aria-label={`按${label}看持仓`}>
+    <thead><tr><th scope="col">{label}</th><th scope="col">持仓市值</th><th scope="col">市值比上期</th><th scope="col">持股数</th><th scope="col" aria-label="持仓市值对比" /></tr></thead>
+    <tbody>{children}</tbody>
+  </table>
+}
+
 export default function OverviewView({ meta, industries, changes, onStock, onIndustry }: {
   meta: NtMeta
   industries: IndustryRow[]
@@ -47,32 +54,32 @@ export default function OverviewView({ meta, industries, changes, onStock, onInd
 
       <section aria-labelledby="nt-groups">
         <h2 id="nt-groups" className="nt-h2">按机构 <span className="nt-muted">每家只计自己的持仓，合计约等于总市值</span></h2>
-        <ul className="nt-bars">
+        <HoldingsBars label="机构">
           {meta.groups.map(g => (
-            <li key={g.id}>
-              <span className="nt-bars__name"><GroupTag id={g.id} core={g.core} /></span>
-              <span className="nt-bars__track"><i style={{ width: `${(g.mv / maxGroup) * 100}%` }} /></span>
-              <span className="nt-bars__val">{formatYuan(g.mv)}</span>
-              <span className="nt-bars__aux"><Delta cur={g.mv} prev={g.mvPrev} /></span>
-              <span className="nt-bars__aux nt-muted">{g.n} 只</span>
-            </li>
+            <tr key={g.id}>
+              <th scope="row" className="nt-bars__name"><GroupTag id={g.id} core={g.core} /></th>
+              <td className="nt-bars__val">{formatYuan(g.mv)}元</td>
+              <td className="nt-bars__aux"><Delta cur={g.mv} prev={g.mvPrev} /></td>
+              <td className="nt-bars__aux nt-muted">{g.n} 只</td>
+              <td><span className="nt-bars__track"><i style={{ width: `${(g.mv / maxGroup) * 100}%` }} /></span></td>
+            </tr>
           ))}
-        </ul>
+        </HoldingsBars>
       </section>
 
       <section aria-labelledby="nt-ind">
         <h2 id="nt-ind" className="nt-h2">按行业 · 前十 <span className="nt-muted">点行业看该行业的个股</span></h2>
-        <ul className="nt-bars">
+        <HoldingsBars label="行业">
           {topInd.map(i => (
-            <li key={i.name}>
-              <button type="button" className="nt-bars__name nt-linkish" onClick={() => onIndustry(i.name)}>{i.name}</button>
-              <span className="nt-bars__track"><i style={{ width: `${(i.mv / maxInd) * 100}%` }} /></span>
-              <span className="nt-bars__val">{formatYuan(i.mv)}</span>
-              <span className="nt-bars__aux"><Delta cur={i.mv} prev={i.mvPrev} /></span>
-              <span className="nt-bars__aux nt-muted">{i.n} 只</span>
-            </li>
+            <tr key={i.name}>
+              <th scope="row"><button type="button" className="nt-bars__name nt-linkish" onClick={() => onIndustry(i.name)}>{i.name}</button></th>
+              <td className="nt-bars__val">{formatYuan(i.mv)}元</td>
+              <td className="nt-bars__aux"><Delta cur={i.mv} prev={i.mvPrev} /></td>
+              <td className="nt-bars__aux nt-muted">{i.n} 只</td>
+              <td><span className="nt-bars__track"><i style={{ width: `${(i.mv / maxInd) * 100}%` }} /></span></td>
+            </tr>
           ))}
-        </ul>
+        </HoldingsBars>
       </section>
 
       <section aria-labelledby="nt-changes">

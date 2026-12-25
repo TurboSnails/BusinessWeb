@@ -11,11 +11,11 @@ import { ChevronRight } from 'lucide-react'
 import { ReachOddsNote } from '../../features/research/ReachOddsNote'
 import CandidateButton from '../CandidateButton'
 import { CompanyIcon } from '../CompanyIcon'
-import { heroScenario, heroStatus, signedPct, splitPrice, splitRating, type HeroScenario } from './companyHero'
+import { glueNumbers } from '../../utils/plainWrap'
+import { currencyName, heroScenario, heroStatus, signedPct, splitPrice, splitRating, type HeroScenario } from './companyHero'
 import { ValuationRolesPanel } from './HeaderStatus'
 import type { ValuationRole } from './valuationRoles'
 import {
-  formatMoneyAmount,
   noteSourceLabel,
   oneSetLabel,
   pickScenarioTriple,
@@ -321,19 +321,23 @@ function headerModel(props: CompanyDetailHeaderProps) {
 
 const sourceName = (bundle: HeaderScenarioBundle): string => bundle.sourceLabel.split(' · ')[0]
 
-function Odds({ view, note, currency }: { view: HeroScenario; note?: NoteOverride; currency?: string }): JSX.Element | null {
+function Odds({ view, price, threshold, currency }: { view: HeroScenario; price?: number; threshold?: number | null; currency?: string }): JSX.Element | null {
   const o = view.odds
-  if (!o) return null
+  if (!o || price === undefined) return null
+  const money = (v: number) => `${fmtNum(v)} ${currency === 'CNY' ? '元' : currencyName(currency ?? '')}`.trim()
+  const gate = money(threshold ?? o.threshold)
   const tone = (v: number): string | undefined => (Math.abs(v) < 0.0005 ? undefined : v > 0 ? 'rf-up' : 'rf-down')
   return (
     <>
       <dl className="cd-odds">
-        <div className="rf-metric rf-metric--lg"><dt className="rf-sub">离正常价</dt><dd><b className={tone(o.toBase)}>{signedPct(o.toBase)}</b></dd></div>
-        <div className="rf-metric rf-metric--lg"><dt className="rf-sub">离最坏价</dt><dd><b className={tone(o.toBear)}>{signedPct(o.toBear)}</b></dd></div>
-        <div className="rf-metric rf-metric--lg"><dt className="rf-sub">往上是往下的</dt><dd><b>{o.ratio === null ? '—' : `${o.ratio.toFixed(o.ratio < 0.1 ? 2 : 1)} 倍`}</b></dd></div>
+        <div className="rf-metric rf-metric--lg"><dt className="rf-sub">{o.toBase >= 0 ? '涨到正常价' : '跌到正常价'}</dt><dd><b className={tone(o.toBase)}>{signedPct(o.toBase)}</b></dd></div>
+        <div className="rf-metric rf-metric--lg"><dt className="rf-sub">{o.toBear <= 0 ? '跌到悲观价' : '涨到悲观价'}</dt><dd><b className={tone(o.toBear)}>{signedPct(o.toBear)}</b></dd></div>
+        <div className="rf-metric rf-metric--lg"><dt className="rf-sub">涨的空间是跌的</dt><dd><b>{o.ratio === null ? '—' : `${o.ratio.toFixed(o.ratio < 0.1 ? 2 : 1)} 倍`}</b></dd></div>
       </dl>
       <p className="rf-sub">
-        {o.note && `${o.note}。`}便宜价{note?.rating && note.bar ? ` ${note.bar}` : `约 ${formatMoneyAmount(Number(o.threshold.toFixed(2)), currency)}`}{o.drop > 0 ? `，还要再跌 ${Math.max(1, Math.round(o.drop * 100))}%：到了那里，往上的空间才有往下的两倍。` : '，现在已经到了：往上的空间有往下的两倍。先看最新消息和财报，'}不等于可以买
+        {o.note && `${o.note}。`}{glueNumbers(o.drop > 0
+          ? `按这组估价，股价从 ${money(price)} 跌到约 ${gate} 时，上涨空间才约为下跌空间的两倍。到价后再核对财报。`
+          : `现价已到便宜价（约 ${gate}）。先核对财报。`)}
       </p>
     </>
   )
@@ -459,7 +463,7 @@ export default function CompanyDetailHeader(props: CompanyDetailHeaderProps): JS
               />
             )}
             {view.reason && bundle.source !== 'valuation-unreliable' && <p className="rf-sub cd-hero__why">{view.reason}。</p>}
-            <Odds view={view} note={note} currency={bundle.currency} />
+            <Odds view={view} price={price} threshold={note?.rating ? note.barValue : undefined} currency={bundle.currency ?? currency} />
           </div>
         </div>
         <dl className="rf-hero__cells">

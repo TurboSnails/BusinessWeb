@@ -60,7 +60,7 @@ export function valuationPlain(table: unknown, global: unknown) {
       // 期间写成「近几年」；每行的数据日统一放到卡片最下面一句
       const from = typeof start === 'string' ? Date.parse(start) : NaN, to = dateOf(row) ? Date.parse(dateOf(row)!) : NaN
       const years = to > from ? Math.max(1, Math.round((to - from) / 31_557_600_000)) : pick.years
-      return { id: pick.id, label: pick.label, word: `${level}，比近 ${years} 年 ${Math.round(pct)}% 的时候贵`, tone }
+      return { id: pick.id, label: pick.label, word: `${level}\n近 ${years} 年里，${Math.round(pct)}% 的日子比现在便宜`, tone }
     }),
   }
 }

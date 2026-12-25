@@ -1,3 +1,4 @@
+import { monthDay } from '../../utils/monthDay'
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { ChevronRight, RefreshCw } from 'lucide-react'
 import { Link } from 'react-router-dom'
@@ -154,7 +155,7 @@ export function ValuationView({ data: initial, onData, initialIndex }: { initial
   return (
     <div className="macro-stack">
       <div className="page-toolbar">
-        <span className="page-toolbar__note" role="status">{notice || `快照更新于 ${data.generatedAt.slice(0, 10)}，可刷新获取实时价格与成分股 PE`}</span>
+        <span className="page-toolbar__note" role="status">{notice || `这份汇总生成于 ${monthDay(data.generatedAt)}。可刷新价格和各家公司股价相当于每股利润的倍数。`}</span>
         <button type="button" className="tool-btn tool-btn--primary" onClick={() => void refresh()} disabled={busy}>
           <RefreshCw size={15} className={busy ? 'animate-spin' : ''} aria-hidden="true" />{busy ? '正在拉取…' : '刷新最新数据'}
         </button>

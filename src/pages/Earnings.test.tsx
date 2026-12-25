@@ -202,7 +202,7 @@ describe('财报日历结论卡', () => {
   it('这周有要发的：家数和最早一家；不受下面筛选影响', async () => {
     vi.stubGlobal('fetch', okFetch(calendar()))
     renderPage()
-    expect((await card()).textContent).toMatch(/这周有 \d+ 家要发财报，最早是 11 月 \d+ 日的/)
+    expect((await card()).textContent).toMatch(/本周有 \d+ 家要发财报，最早是 11 月 \d+ 日的/)
     const before = (await card()).textContent
     fireEvent.change(screen.getByRole('searchbox', { name: '搜索公司名称或代码' }), { target: { value: 'zzz' } })
     expect((await card()).textContent).toBe(before)
@@ -213,7 +213,7 @@ describe('财报日历结论卡', () => {
   it('这周没有：写最近一批在哪天', async () => {
     vi.stubGlobal('fetch', okFetch(calendar({ items: [item({ code: 'AAA', name: '甲公司', date: '2026-12-08' })] })))
     renderPage()
-    expect((await card()).textContent).toContain('这周没有公司发财报，最近一批在 12 月 8 日')
+    expect((await card()).textContent).toContain('本站收录的公司中，本周已没有待公布的财报。下一批在 12 月 8 日')
   })
 
   it('没有任何日程：不编日期；读不到便宜价时不显示那一行', async () => {

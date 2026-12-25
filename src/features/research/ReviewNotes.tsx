@@ -4,8 +4,20 @@ import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import PlainCard from '../../components/PlainCard'
 import { ReachOddsNote } from './ReachOddsNote'
+import { issuerGroups } from '../portfolio-risk/issuers'
+import { issuerKey } from '../investment-plan/diversification'
 import { researchHref } from './archive'
-import { gateText, nearCheap, nearRough, type ReviewedGate, useReviewedGates, useRoughGates } from './reviewedGates'
+import { distanceToGate, gateText, nearCheap, nearRough, type ReviewedGate, useReviewedGates, useRoughGates } from './reviewedGates'
+
+const crossListed = new Set(issuerGroups.flatMap(group => group.keys))
+
+export function listedName(r: ReviewedGate): string {
+  const venue = r.market === 'hk' || r.market === 'cn' ? r.market : 'us'
+  const key = `${venue}:${venue === 'us' ? issuerKey(r.code) : r.code}`
+  if (!crossListed.has(key)) return r.name
+  const market = { cn: 'A 股', hk: '港股', us: '美股' }[venue]
+  return `${r.name}（${market}）`
+}
 
 export const reviewPath = (r: ReviewedGate): string => `/research-notes/${r.market}/${encodeURIComponent(r.code)}`
 /** 去看新结论：有公司页的进公司页，没有的打开研究报告 */
@@ -26,12 +38,12 @@ export function NearCheapCard(): JSX.Element | null {
   const dates = near.map(r => r.priceDate).filter((d): d is string => !!d).sort()
   return (
     <PlainCard testId="near-cheap" tone={arrived.length ? 'good' : 'mid'}
-      title={arrived.length ? `${arrived.map(r => r.name).join('、')}跌到便宜价了` : `还没有好公司跌到便宜价，最近的是${near[0].name}`}
+      title={arrived.length ? `${arrived.map(listedName).join('、')}跌到便宜价了` : `各市场已复核的公司中，${listedName(near[0])}最接近便宜价`}
       action={arrived.length ? '先点进去看最新消息和财报，没有变坏再考虑。' : <>等的只是个股。方案里的钱按各自的条件走，不用一起等。<Link to={DOMESTIC_TABLE}>看逐笔金额表</Link></>}
       rows={near.map(r => ({
         id: r.key,
-        label: <Link className="rn-link" to={reviewPath(r)}>{r.name}</Link>,
-        word: r.gap! <= 0 ? `到价了：现在不到 ${gateText(r)}` : `${gateText(r)}，再跌 ${percent(r.gap!)}`,
+        label: <Link className="rn-link" to={reviewPath(r)}>{listedName(r)}</Link>,
+        word: distanceToGate(r),
         tone: r.gap! <= 0 ? 'good' : 'mid',
       }))}
       note={<>{`便宜价的意思：到了这个价，往上涨的空间是往下跌的两倍。股价截至 ${dates.length ? monthDay(dates[0]) : '最近一天'}，每天更新。`}{!arrived.length && <ReachOddsNote market={near[0].market} />}</>} />
@@ -48,7 +60,7 @@ export function RoughNearCard({ market = 'all' }: { market?: 'all' | 'cn' | 'hk'
       action="先别买。这是电脑拿每家公司和它自己过去四年比，粗算出来的，误差常有两成。"
       rows={near.map(r => ({
         id: r.key,
-        label: <Link className="rn-link" to={reviewPath(r)}>{r.name}</Link>,
+        label: <Link className="rn-link" to={reviewPath(r)}>{listedName(r)}</Link>,
         word: r.gap! <= 0 ? `看着已经到了（约 ${gateText({ ...r, gate: Number(r.gate.toPrecision(3)) })}）` : `再跌约 ${percent(r.gap!)}（约 ${gateText({ ...r, gate: Number(r.gate.toPrecision(3)) })}）`,
         tone: 'mid' as const,
       }))}
@@ -56,10 +68,14 @@ export function RoughNearCard({ market = 'all' }: { market?: 'all' | 'cn' | 'hk'
   )
 }
 
+export function reviewVerdict(r: ReviewedGate, digits?: number): string {
+  if (/^(回避|等待证据)/.test(r.rating)) return '先不碰'
+  const price = gateText(r, digits)
+  return r.gap !== undefined && r.gap <= 0 ? `已经到便宜价（${price}）` : `先不买，约 ${price}才算便宜`
+}
+
 /** 旧名单里的提醒：这家公司后来按最新财报重看过，以新结论为准 */
 export function NewerReview({ review: r, after }: { review: ReviewedGate | undefined; after: string }): JSX.Element | null {
   if (!r || r.date <= after) return null
-  const avoid = /^(回避|等待证据)/.test(r.rating)
-  const text = avoid ? '先不碰' : r.gap !== undefined && r.gap <= 0 ? `已经到便宜价（${gateText(r)}）` : `先不买，约 ${gateText(r)}才算便宜`
-  return <small className="ftx-block"><ReviewLink review={r}>{monthDay(r.date)}新结论</ReviewLink>：{text}</small>
+  return <small className="ftx-block"><ReviewLink review={r}>{monthDay(r.date)}新结论</ReviewLink>：{reviewVerdict(r)}</small>
 }

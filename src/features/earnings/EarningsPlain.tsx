@@ -25,13 +25,13 @@ function headline(data: EarningsCalendar, now: Date): string {
   const today = exchangeDay('us', now)
   const local = exchangeDays(now)
   const days = weekDays(today, 0)
-  const week = [0, 6].includes(new Date(`${today}T00:00:00Z`).getUTCDay()) ? '下周' : '这周'
+  const week = [0, 6].includes(new Date(`${today}T00:00:00Z`).getUTCDay()) ? '下周' : '本周'
   const ahead = data.items.filter(i => !hasReported(i) && i.date >= local[venueOf(i.market)])
   const inWeek = ahead.filter(i => days.includes(i.date)).sort(byDate)
   if (inWeek.length) return `${week}有 ${inWeek.length} 家要发财报，最早是 ${dayCn(inWeek[0].date)}的${inWeek[0].name}`
-  const none = data.items.some(i => days.includes(i.date)) ? `${week}剩下几天没有公司要发财报` : `${week}没有公司发财报`
+  const none = `本站收录的公司中，${week}已没有待公布的财报。`
   const later = ahead.filter(i => i.date > days[4]).sort(byDate)[0]
-  return later ? `${none}，最近一批在 ${dayCn(later.date)}` : `${none}，后面的日期还没排出来`
+  return later ? `${none}下一批在 ${dayCn(later.date)}${later.confirmed ? '' : '（日期待确认）'}。` : `${none}后面的日期还没排出来。`
 }
 
 export default function EarningsPlain({ data, now, reportedCount }: { data: EarningsCalendar; now: Date; reportedCount: number }): JSX.Element {

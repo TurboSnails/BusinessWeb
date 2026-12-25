@@ -6,7 +6,7 @@ import { GROUP_LABEL, REVIEW_RULES, reviewLedger, validLedger, type Ledger, type
 import { ledgerYearsAvailable } from '../features/signals/ledgerStart'
 import { loadDataJson } from '../utils/dataJson'
 
-const VENUE: Record<string, string> = { cn: 'A股', hk: '港股', us: '美股' }
+const VENUE: Record<string, string> = { cn: 'A 股', hk: '港股', us: '美股' }
 const pct = (v: number | null): string => (v == null ? '—' : `${v >= 0 ? '+' : ''}${(v * 100).toFixed(1)}%`)
 const addDays = (date: string, n: number): string => { const d = new Date(`${date}T00:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10) }
 
@@ -37,7 +37,7 @@ function ReviewTable({ review }: { review: Review }): JSX.Element {
                   <td>{GROUP_LABEL(g.id)}</td>
                   <td>{g.n}</td>
                   <td>{g.mean == null ? `样本少于 ${REVIEW_RULES.minSample}` : pct(g.mean)}</td>
-                  <td className={g.excess == null ? undefined : g.excess >= 0 ? 'radar-mos' : 'radar-neg'}>{pct(g.excess)}</td>
+                  <td className={g.excess == null ? undefined : g.excess >= 0 ? 'radar-mos' : 'radar-neg'}>{g.excess === null ? '—' : `${g.excess >= 0 ? '+' : ''}${(g.excess * 100).toFixed(1)} 个百分点`}</td>
                   <td>{g.beatRate == null ? '—' : `${(g.beatRate * 100).toFixed(0)}%`}</td>
                 </tr>
               ))}
@@ -59,9 +59,15 @@ function verdict(first: string | null, reviews: Review[]): string {
     return excess == null ? [] : [{ name: VENUE[v.venue], excess }]
   })
   if (!picked.length) return '选中的公司太少，还看不出有没有用。'
-  const word = picked.every(p => p.excess > 0) ? '暂时看着有点用' : picked.every(p => p.excess < 0) ? '暂时没看出用处' : '有好有差，还看不出有没有用'
-  const detail = picked.map(p => `${p.name}${p.excess >= 0 ? '好' : '差'} ${Math.abs(p.excess * 100).toFixed(1)}%`).join('、')
-  return `${word}。只记了 ${longest.days} 天：雷达挑中的公司比同市场平均，${detail}。`
+  let unitShown = false
+  const detail = picked.map(({ name, excess }) => {
+    const points = Math.abs(excess * 100).toFixed(1)
+    if (Number(points) === 0) return `${name}差不多`
+    const unit = unitShown ? '' : ' 个百分点'
+    unitShown = true
+    return `${name}${excess > 0 ? '多赚' : '少赚'} ${points}${unit}`
+  }).join('，')
+  return `这 ${longest.days} 天，雷达挑的公司和同市场平均比：${detail}。时间还短，看不出好坏。`
 }
 
 /** 机会雷达页底部：信号台账的事后复盘。样本期不足时只说明进度，不给结论 */

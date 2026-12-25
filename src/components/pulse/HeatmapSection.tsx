@@ -50,13 +50,11 @@ function readSaved(): string | null {
 export default function HeatmapSection(): JSX.Element {
   const [region, setRegion] = useState<Region>(() => initialRegion(window.location.search, readSaved()))
   const [tick, setTick] = useState(0)
-  const [countdown, setCountdown] = useState(REFRESH_INTERVAL / 1000)
   const [fullscreenKey, setFullscreenKey] = useState<string | null>(null)
   const [latest, setLatest] = useState<{ market: IndexMarket; stocks: HeatmapStock[] } | null>(null)
   const cardRefs = useRef<Record<string, HTMLDivElement | null>>({})
   const refreshQuotes = () => {
     setTick(t => t + 1)
-    setCountdown(REFRESH_INTERVAL / 1000)
   }
 
   const choose = (next: Region) => {
@@ -74,15 +72,11 @@ export default function HeatmapSection(): JSX.Element {
       if (document.visibilityState !== 'visible') return
       refreshQuotes()
     }, REFRESH_INTERVAL)
-    const cd = setInterval(() => {
-      if (document.visibilityState !== 'visible') return
-      setCountdown(c => (c > 1 ? c - 1 : REFRESH_INTERVAL / 1000))
-    }, 1000)
     const onVisible = () => {
       if (document.visibilityState === 'visible') refreshQuotes()
     }
     document.addEventListener('visibilitychange', onVisible)
-    return () => { clearInterval(refresh); clearInterval(cd); document.removeEventListener('visibilitychange', onVisible) }
+    return () => { clearInterval(refresh); document.removeEventListener('visibilitychange', onVisible) }
   }, [])
 
   // 跟踪浏览器全屏状态（用户按 Esc 退出时同步）
@@ -123,7 +117,7 @@ export default function HeatmapSection(): JSX.Element {
       {lead && <PlainCard testId="heatmap-lead" title={lead.title} action="看看就行。一天的涨跌，不说明该买还是该卖。" rows={lead.rows} />}
       <p className="heatmap-desc">
         点一个方块，看股票名称、价格和当天涨跌。再点一次关闭。方块按行业分组，越大表示公司市值越高。颜色表示当天涨跌（{current.note}）。报价来自腾讯行情。休市时显示最后交易日的行情。
-        每 {REFRESH_INTERVAL / 1000} 秒更新，<span className="heatmap-countdown">{countdown}s</span> 后刷新。
+        每 {REFRESH_INTERVAL / 1000} 秒查一次。
       </p>
 
       <div role="region" aria-label={`${current.label}热力图`} className={single ? 'heatmap-grid is-single' : 'heatmap-grid'}>

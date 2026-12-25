@@ -1247,24 +1247,12 @@ details[open] > summary .rn-chev {
   white-space: nowrap;
 }
 
-.rn-result-bar__count-short {
-  display: none;
-}
-
-.rn-result-bar__actions,
-.rn-export-desktop {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 6px 8px;
-}
-
 .rn-export-btn {
   font-size: 0.78rem;
   opacity: 0.85;
 }
 
 .rn-export-fold {
-  display: none;
   position: relative;
 }
 
@@ -1324,14 +1312,6 @@ details[open] > summary .rn-chev {
 }
 
 @media (max-width: 639px) {
-  .rn-export-desktop {
-    display: none;
-  }
-
-  .rn-export-fold {
-    display: block;
-  }
-
   .rn-info-bar {
     padding: 4px 8px;
     gap: 2px 8px;
@@ -1378,14 +1358,6 @@ details[open] > summary .rn-chev {
     flex: 0 1 auto;
     min-width: 0;
     font-size: 0.78rem;
-  }
-
-  .rn-result-bar__count-full {
-    display: none;
-  }
-
-  .rn-result-bar__count-short {
-    display: inline;
   }
 
   .rn-export-fold {

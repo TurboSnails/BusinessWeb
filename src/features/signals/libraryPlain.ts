@@ -37,13 +37,13 @@ function word(items: LibraryItem[]): string {
   return `${items.length} 家${parts.length ? `，${parts.join('、')}` : '，结论都算进了最新财报'}`
 }
 
-export function libraryPlain(items: LibraryItem[]): { title: string; action: string; rows: PlainRow[]; tone: 'mid' | 'bad' } {
+export function libraryPlain(items: LibraryItem[], market: string): { title: string; action: string; rows: PlainRow[]; tone: 'mid' | 'bad' } {
   const top = items.filter(i => i.rating === GROUPS[0].id)
   const stale = top.filter(i => i.kind === 'stale').length
-  const title = !top.length ? '现在没有一家值得优先看'
+  const title = !top.length ? '目前没有优先关注的公司'
     : `值得先看的有 ${top.length} 家${stale === top.length ? '，但结论都是出新财报以前写的' : stale ? `，其中 ${stale} 家的结论是出新财报以前写的` : ''}`
   return {
-    title,
+    title: `${market}${/\d$/.test(market) ? ' ' : ''}公司库里，${title}`,
     action: '只当名单看，不要照着买。想买哪家，先点进去看最新财报。',
     rows: [...GROUPS.map(g => ({ ...g, list: items.filter(i => i.rating === g.id) })), { id: 'cheap', label: '其中股价跌到便宜价的', list: cheapOnes(items) }]
       .map(({ id, label, list }) => ({ id, label, word: word(list), tone: list.some(i => i.kind === 'stale') ? 'bad' : list.length ? 'mid' : 'missing' })),

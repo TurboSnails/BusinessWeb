@@ -99,7 +99,7 @@ describe('公司库 URL 筛选与返回（H1 / L8 / M2 / L6）', () => {
     try {
       const status = screen.getByRole('status', { name: '正在加载沪深公司' })
       expect(status.querySelectorAll('.skeleton-line').length).toBeGreaterThan(1)
-      expect(screen.queryByText(/共 0 家/)).toBeNull()
+      expect(screen.queryByText(/显示全部 0 家|显示 0 家/)).toBeNull()
       expect(screen.queryByRole('button', { name: '清除筛选' })).toBeNull()
       expect(document.querySelector('.rn-info-bar__links [aria-live="polite"]')).toBeTruthy()
     } finally {

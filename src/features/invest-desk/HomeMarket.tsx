@@ -4,7 +4,6 @@ import { useNearViewport } from '../../hooks/useNearViewport'
 import { hold } from '../../utils/hold'
 import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import { localToday } from '../invest-start/checks'
-import { STRESS_SIGNAL } from '../macro/indicatorRegistry'
 import { tierLabel } from '../macro-posture/composite/timeline/dailyMath'
 import { change, deltaText, headings, number, regions } from './marketMetrics'
 import type { Board } from './model'
@@ -144,12 +143,12 @@ export function HomeMarket({ children, enabled = true }: { children?: ReactNode;
               <button type="button" aria-label="重试宏观攻守" onClick={posture.retry}>重试</button></p>
           : <p role="status"><span className="rf-sub">正在读取…</span></p>}
         </div>
-        <div className="rf-panel rf-panel--pad hm-card" role="group" aria-label={STRESS_SIGNAL.name}>
+        <div className="rf-panel rf-panel--pad hm-card" role="group" aria-label="美国市场有没有出现压力警报">
           <div className="rf-panel__head"><ChartLine className="rf-icon" aria-hidden="true" />
-            <Link to="/monitor?tab=us-market&view=stress">{STRESS_SIGNAL.name}</Link>
+            <Link to="/monitor?tab=us-market&view=stress">美国市场有没有出现压力警报</Link>
             {snap && desc && <time className="rf-sub">{snap.latest.date}</time>}</div>
           {snap && desc ? <p><Dot tone={stressTone} /><strong>{desc.status}</strong>
-            <span className="rf-sub">{desc.pct !== null && '分项触线占比 ' + desc.pct.toFixed(0) + '%'}{snap.stale && ' · 待更新'}{snap.partial && ' · 部分缺失'}</span></p>
+            <span className="rf-sub">{desc.pct !== null && `监测项目中，${desc.pct.toFixed(0)}% 达到了各自的警戒线。`}这个提醒不改变本月股票比例。{snap.stale && ' · 待更新'}{snap.partial && ' · 部分缺失'}</span></p>
           : stressDone ? <p role="status"><span className="rf-sub">压力数据暂不可用，无法判断是否触发。</span>
               <button type="button" aria-label="重试压力信号" onClick={() => setAttempt(n => n + 1)}>重试</button></p>
           : <p role="status"><span className="rf-sub">正在读取…</span></p>}

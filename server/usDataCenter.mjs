@@ -1,3 +1,5 @@
+import { MIN_MARKET_CAP, MIN_PRICE, MIN_SURGE_RATIO } from '../src/features/us-data-center/moverLimits.mjs'
+
 const YAHOO_HEADERS = {
   'User-Agent': 'Mozilla/5.0',
   Accept: 'application/json, text/plain, */*',
@@ -13,8 +15,6 @@ const CBOE_DAILY = 'https://www.cboe.com/markets/us/options/market-statistics/da
 const CBOE_DAYS = 20
 const CBOE_CONCURRENCY = 5
 const NASDAQ_IPO = 'https://api.nasdaq.com/api/ipo/calendar'
-const MIN_MARKET_CAP = 300_000_000
-const MIN_PRICE = 2
 const responseCache = new Map()
 let yahooAuth = null
 
@@ -104,7 +104,7 @@ export function parseYahooMovers(payload, mode = 'gainers') {
     if (!/^[A-Z][A-Z0-9.-]{0,9}$/.test(symbol) || price === null || marketCap === null || changePct === null || volume === null) continue
     if (marketCap < MIN_MARKET_CAP || price < MIN_PRICE) continue
     const volumeRatio = averageVolume && averageVolume > 0 ? volume / averageVolume : null
-    if (mode === 'surge' && (volumeRatio === null || volumeRatio < 3)) continue
+    if (mode === 'surge' && (volumeRatio === null || volumeRatio < MIN_SURGE_RATIO)) continue
     const time = finite(quote?.regularMarketTime)
     if (time) latest = Math.max(latest, time)
     delayedBy = Math.max(delayedBy, finite(quote?.exchangeDataDelayedBy) ?? 0)

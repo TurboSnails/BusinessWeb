@@ -5,6 +5,7 @@ import { parseMovers, usdcUrl, useUsdcQuery } from './api'
 import { Loading, MarketTime, RefreshButton } from './DataChrome'
 import { DataTable, matchSymbol, type Col } from './DataTable'
 import { formatChange, formatMarketCap, formatPrice, formatVolume, stockPath } from './format'
+import { MIN_MARKET_CAP, MIN_PRICE, MIN_SURGE_RATIO } from './moverLimits.mjs'
 import { PanelGuide } from './PanelGuide'
 import type { MoverMode, MoverRow } from './types'
 
@@ -51,14 +52,15 @@ export default function MoversPanel(): JSX.Element {
     />
     <Segmented label="异动榜类型" items={MODES} value={mode} onChange={setMode} />
     <Callout tone="muted" className="usdc-filter">
-      默认只列市值至少 3 亿美元、股价至少 2 美元、在交易所上市的股票（不含场外交易），减少超低价小市值股票带来的噪音。成交量激增指当日成交量达到近 3 个月日均的 3 倍；量比不足 3 倍不会入榜。
+      只看在交易所上市、股价至少 {MIN_PRICE} 美元、市值至少 {MIN_MARKET_CAP / 1e8} 亿美元的股票。
+      {mode === 'surge' && `当天成交量至少达到过去三个月日均成交量的 ${MIN_SURGE_RATIO} 倍，才进入这张榜。`}
     </Callout>
     <section id="usdc-movers-results" aria-label="异动榜结果" tabIndex={-1}>
       {state.status === 'loading' && <Loading label={`正在读取「${current.label}」榜单…`} />}
       {state.status === 'error' && <LoadError detail={state.error} onRetry={retry} />}
       {state.status === 'ready' && <>
         <MarketTime asOf={state.data.asOf} delayedBy={state.data.delayedBy} fetchedAt={state.data.fetchedAt} />
-        <p className="usdc-source">来源：Yahoo Finance 公开筛选器。{mode === 'surge' ? '成交量激增从当日成交量前 250 名和涨幅榜、跌幅榜中挑出量比达到 3 倍的股票，成交量更小的个股可能不在其中。' : '每榜最多列 50 只。'}</p>
+        <p className="usdc-source">来源：Yahoo Finance 公开筛选器。{mode === 'surge' ? '成交量激增从当日成交量前 250 名和涨幅榜、跌幅榜中筛选，成交量更小的个股可能不在其中。' : '每榜最多列 50 只。'}</p>
         {state.data.partial && <Callout tone="warn" className="usdc-filter">部分筛选来源这次没有取到，本榜可能不完整，可稍后刷新。</Callout>}
         {state.data.rows.length === 0
           ? <EmptyState title="这一榜暂时没有符合过滤条件的股票"><p>可以稍后刷新，或切换其他榜单。</p></EmptyState>

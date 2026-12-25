@@ -47,10 +47,12 @@ describe('美股数据中心', () => {
     expect(screen.getByTestId('usdc-nav-movers').getAttribute('aria-current')).toBe('page')
     expect(screen.getByRole('navigation', { name: '美股数据中心功能' }).textContent).toContain('个股分析')
     expect(await screen.findByRole('link', { name: 'AAPL' })).toHaveProperty('href', 'http://localhost/research-notes?tab=lookup&s=AAPL')
-    expect(screen.getByText(/市值至少 3 亿美元、股价至少 2 美元/)).toBeTruthy()
+    expect(screen.getByText(/股价至少 2 美元、市值至少 3 亿美元/)).toBeTruthy()
     expect(screen.getByText(/延迟约 15 分钟/)).toBeTruthy()
     expect(screen.getByText('数据仅供参考，不构成买卖建议。')).toBeTruthy()
+    expect(screen.queryByText(/才进入这张榜/)).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: '成交量激增' }))
+    expect(screen.getByText(/过去三个月日均成交量的 3 倍，才进入这张榜/)).toBeTruthy()
     await waitFor(() => expect(vi.mocked(fetch).mock.calls.at(-1)?.[0]).toContain('list=surge'))
   })
 

@@ -42,7 +42,7 @@ describe('HomeMarket', () => {
     expect(screen.getByRole('link', { name: /综合策略/ }).getAttribute('href')).toBe('/invest/strategy')
     expect(screen.getByRole('link', { name: /策略失效监测/ }).getAttribute('href')).toBe('/invest/strategy-health')
     expect(screen.getByRole('link', { name: /宏观攻守 · 美国/ }).getAttribute('href')).toBe('/invest/macro-posture?market=us')
-    expect(screen.getByRole('link', { name: /美银临界压力信号（复刻）/ }).getAttribute('href')).toContain('view=stress')
+    expect(screen.getByRole('link', { name: /美国市场有没有出现压力警报/ }).getAttribute('href')).toContain('view=stress')
     await expand()
     expect(screen.getAllByRole('listitem')).toHaveLength(6)
   })
@@ -125,7 +125,7 @@ describe('HomeMarket', () => {
     expect(retry).toHaveBeenCalled()
   })
 
-  it('压力信号缺失给重试并重新请求；有数据时显示复刻名与日期', async () => {
+  it('压力信号缺失给重试并重新请求；有数据时显示警报名称、比例与日期', async () => {
     mount()
     const retry = await screen.findByRole('button', { name: '重试压力信号' })
     const calls = load.mock.calls.length
@@ -137,7 +137,8 @@ describe('HomeMarket', () => {
     load.mockImplementation(async (m: Board['market']) => [board(m, 'x', '2026-12-17', { stress: { latest, lastHit: null, stale: false, partial: false, recent: [] } })])
     mount()
     await waitFor(() => expect(screen.getByText('2026-12-16')).toBeTruthy())
-    expect(screen.getByRole('link', { name: /美银临界压力信号（复刻）/ })).toBeTruthy()
+    expect(screen.getByRole('link', { name: /美国市场有没有出现压力警报/ })).toBeTruthy()
+    expect(screen.getByText(/监测项目中，20% 达到了各自的警戒线。这个提醒不改变本月股票比例。/)).toBeTruthy()
   })
 
   it('六张卡片原地打开，关闭后可以继续选其他维度',async()=>{
