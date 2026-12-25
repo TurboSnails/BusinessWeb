@@ -8,19 +8,25 @@ const line = { close: 7349.2, threshold: 7767.5, remaining: 7 }
 const change: MonthEnd = { status: 'change', direction: 'down', from: 'lean-offense', to: 'neutral', asOf: '2026-12-21', remaining: 7, condition: '条件。', line }
 const rules = (over: Partial<DailyRules> = {}): DailyRules => ({ loading: false, plan, monthEnd: steady, cap: 100, signals: [], ...over })
 const task = (tone: Task['tone'], title: string, kind?: Task['kind']): Task => ({ title, note: title + '说明。', to: '/x', tone, kind })
-const monthTask = task('info', '月底可能从 85% 调到 70%', 'month-end')
+const monthTask = task('info', '按月调整的那 40%，股票月底可能从 85% 降到 70%', 'month-end')
 const run = (tasks: Task[], r = rules(), checking = false) => dailyHero({ tasks, checking, nextReview: '2026-12-31', rules: r })
 const text = (h: ReturnType<typeof run>) => [h.lead, h.title, ...h.body, h.official, ...h.notes].join('|')
 
 describe('深色块放哪件事', () => {
   it('月底可能换档：先说今天不用操作和哪天再看，条件、位置图、正式档位和截至日期都在，另外留意不再重复', () => {
     const hero = run([monthTask, task('info', '添加关注公司')], rules({ monthEnd: change }))
-    expect(hero).toMatchObject({ state: 'wait', title: '今天不用操作', lead: '下次看：1 月 2 日中午', body: [`${monthTask.title}。${TIER_SCOPE}`], why: ['条件。'], line })
+    expect(hero).toMatchObject({ state: 'wait', title: '今天不用操作', lead: '下次看：1 月 2 日中午', body: [`${monthTask.title}。`, TIER_SCOPE], why: ['条件。'], line })
     expect(hero.body.join('')).toContain('按月那份标普还没买，没有东西要卖。')
     expect(text(hero)).not.toContain('要先处理')
     expect(hero.official).toBe('正式档位：偏进攻，目标 85%（美股上限 100% × 档位比例 85%）· 2026-11-30 正式定档 · 下次看 1 月 2 日中午')
     expect(hero.notes.join('')).toBe(`截至 2026-12-21 收盘。${MID_MONTH_NOTE}未设置上限时按 100% 计算。`)
     expect(hero.rest.map(t => t.title)).toEqual(['添加关注公司'])
+  })
+
+  it('已触发的减仓在等行情时也显示，只有依据放进折叠区', () => {
+    const reduce: Task = { ...task('watch', '甲公司先减一半', 'reduce'), note: '甲公司已触发减仓，先减一半。', details: ['财报已达到减仓条件。'] }
+    const hero = run([reduce], rules({ loading: true, monthEnd: null }), true)
+    expect(hero).toMatchObject({ state: 'task', title: reduce.title, body: [reduce.note], why: reduce.details, rest: [] })
   })
 
   it('资料不全时不说「今天不用操作」，月底换档留在另外留意', () => {
@@ -96,14 +102,13 @@ describe('深色块放哪件事', () => {
     expect(text(hero).match(/1 月 2 日中午/g)).toHaveLength(1)
   })
 
-  it('读数没到齐：不先下结论，也不让次要事项占住深色块，已发现的超限留在事项列表', () => {
+  it('读数没到齐：不先下结论，也不让次要事项占住深色块；超限除外', () => {
     const loading = rules({ loading: true, plan: null, monthEnd: null })
     const hero = run([task('watch', '财报后核对')], loading, true)
     expect(hero.state).toBe('checking')
     expect(hero.rest).toHaveLength(1)
     expect(hero.official).toBe('核对正式档位中…')
-    const risk = task('risk', '持仓超限')
-    expect(run([risk], loading, true)).toMatchObject({ state: 'checking', rest: [risk] })
+    expect(run([task('risk', '持仓超限')], loading, true).title).toBe('持仓超限')
     expect(run([], rules(), true).state).toBe('checking')
   })
 

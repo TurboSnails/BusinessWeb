@@ -24,8 +24,8 @@ describe('TriggersPanel', () => {
   it('升降档、均线、最近指标与固定说明', () => {
     mocked.mockReturnValue({ status: 'ready', data: compositeFixture() })
     render(<TriggersPanel />)
-    expect(screen.getByTestId('cs-triggers-down').textContent).toContain('会降一档')
-    expect(screen.getByTestId('cs-triggers-up').textContent).toContain('会升一档')
+    expect(screen.getByTestId('cs-triggers-down').textContent).toContain('月底满足什么条件，股票比例才会降到 70%？')
+    expect(screen.getByTestId('cs-triggers-up').textContent).toContain('月底满足什么条件，股票比例才会升到 100%？')
     expect(screen.getByTestId('cs-triggers-tactical').textContent).toContain('本月均线')
     expect(screen.getByTestId('cs-triggers-nearest').textContent).toContain('萨姆规则')
     expect(screen.getByTestId('cs-triggers-note').textContent).toContain('雷达的冷热变化不触发调仓')

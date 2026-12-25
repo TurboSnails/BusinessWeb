@@ -4,7 +4,6 @@ import { LeadText, Page } from '../components/ui'
 import { PageTabs } from '../components/ui/PageTabs'
 import PlainCard from '../components/PlainCard'
 import { IN_PLAN } from '../features/strategy-lab/data/plan-use'
-import { overviewCopy } from '../features/strategy-lab/data/overview-copy'
 import EffectiveStrategies from '../features/strategy-lab/EffectiveStrategies'
 import ResearchMap from '../features/strategy-lab/ResearchMap'
 import StrategySummary from '../features/strategy-lab/StrategySummary'
@@ -307,9 +306,8 @@ export default function StrategyLab(): JSX.Element {
       </header>
 
       <PlainCard testId="lab-summary-card" rows={[]}
-        title={`你的方案里只用了 ${IN_PLAN.length} 条，其余都不用管`}
-        action={<>不用动，按<Link to="/invest/my-rules">「我的策略」页</Link>做。</>}
-        note={`用着的是：${IN_PLAN.map(id => overviewCopy[id]?.[0]).join('；')}。`} />
+        title={`作者的模拟方案采用了这 ${IN_PLAN.length} 项研究`}
+        action={<>今天不用根据这张研究表操作。想看作者本月怎么安排，打开<Link to="/invest/my-rules">「我的策略」</Link>。</>} />
 
       <PageTabs<LabTab>
         label="研究库"

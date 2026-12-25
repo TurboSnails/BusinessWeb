@@ -96,7 +96,8 @@ export type ExecutablePosition = {
   pendingImplied: number | null
 }
 
-export const SINGLE_RULE_NOTE = '这是只用这一条规则的历史；现在的资金分法遇到 2008 约跌 37%–40%。'
+export const PLAN_CRASH_2008 = { low: 37, high: 40 } as const
+export const SINGLE_RULE_NOTE = `这是只用这一条规则的历史；现在的资金分法遇到 2008 约跌 ${PLAN_CRASH_2008.low}%–${PLAN_CRASH_2008.high}%。`
 
 /** 全站同一口径：这个比例只用在按月调整的那部分钱上 */
 export const SCOPE_NOTE = '个股和一直持有的标普都不动。'

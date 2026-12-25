@@ -58,7 +58,7 @@ const EXACT: Record<string, RouteSeo> = {
   '/ai/ai-skills': { title: 'AI Skills 工具库｜AI实验室', description: '可下载的 AI Skills：Orca 开发团队、投资分析、视频创作与小说写作，含安装方法和提示词示例。' },
   '/industry-etf': { title: 'ETF 与债券基金清单', description: '宽基、策略、商品、货币 ETF、场外债基与 7 个行业组 59 只行业 ETF，附日周月均线、MACD、RSI 技术面与研究备注。' },
   '/invest/start': { title: '从这里开始｜普通人投资入门自测', description: '5 分钟自测：先确认该不该投，再看适合先打底、省心、结合还是研究路线；定下检查日。答案只存在你的浏览器，不构成投资建议、不承诺收益。' },
-  '/invest/my-plan': { title: '我的持仓｜今日盈亏、累计盈亏与组合风险', description: '查看作者模拟组合的持仓明细、各仓盈亏、收益对比与风险分布。', noindex: true },
+  '/invest/my-plan': { title: '作者的模拟持仓｜今日盈亏、累计盈亏与组合风险', description: '查看作者模拟组合的持仓明细、各仓盈亏、收益对比与风险分布。', noindex: true },
   '/invest/returns': { title: '收益归因｜个人投资流水与盈亏分解', description: '按本机流水核对本金、证券价差、分红、汇兑损益和交易税费。', noindex: true },
   '/invest/daily': { title: '每日决策中心｜个人组合与市场信号', description: '核对本机组合上限、计划与候选事项，查看最新策略档位和市场读数。', noindex: true },
   '/invest/portfolio-risk': { title: '组合底层风险｜持仓穿透与行业集中度', description: '查看个股和基金背后的跨市场公司敞口、行业分布与共同持仓，进行静态压力测试和历史压力回放。', noindex: true },

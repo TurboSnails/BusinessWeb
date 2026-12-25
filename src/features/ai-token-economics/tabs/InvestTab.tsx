@@ -237,7 +237,7 @@ export default function InvestTab({ snapshot }: { snapshot: Snapshot }): JSX.Ele
 
       <section className="ate-section" aria-labelledby="ate-inv-owner">
         <h2 id="ate-inv-owner">对照作者持仓</h2>
-        <p>作者模拟组合中有 {held.length} 只与本页相关，目标合计 {Number(heldSum.toFixed(2))}%。其中{chipTheme.map(l => l.name).join('、')}同属半导体，目标合计 {Number(chipSum.toFixed(2))}%。如果这三个仓位同时下跌 40%，按目标比例估算，组合将损失约 {(chipSum * 0.4).toFixed(1)} 个百分点。详见<Link to="/invest/my-plan">我的计划与持仓</Link>。</p>
+        <p>作者模拟组合中有 {held.length} 只与本页相关，目标合计 {Number(heldSum.toFixed(2))}%。其中{chipTheme.map(l => l.name).join('、')}同属半导体，目标合计 {Number(chipSum.toFixed(2))}%。如果这三个仓位同时下跌 40%，按目标比例估算，组合将损失约 {(chipSum * 0.4).toFixed(1)} 个百分点。详见<Link to="/invest/my-plan">作者的模拟持仓</Link>。</p>
       </section>
 
       <section className="ate-section" aria-labelledby="ate-inv-method">

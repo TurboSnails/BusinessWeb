@@ -63,7 +63,6 @@ const entryIcons: Record<string, LucideIcon> = {
 interface HubItem extends SearchablePage { short?: string }
 
 const entryTitle = (link: HubLink) => {
-  if (link.path === '/invest/my-plan') return '作者模拟持仓'
   if (link.path === '/invest/my-rules') return '作者的策略'
   if (link.path === '/research-notes') return '公司库与个股查询'
   return link.label

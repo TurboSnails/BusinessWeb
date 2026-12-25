@@ -8,8 +8,9 @@ import { MID_MONTH_NOTE, OFFSET_TITLE, PENDING_TEXT, type MonthEnd, type Trigger
 export const TASK_LABEL = { risk: '超限', watch: '待复核', info: '关注', ok: '已核对', unknown: '待补充' }
 export type Task = {
   title: string; note: string; to: string; tone: keyof typeof TASK_LABEL
-  /** 页面别处另有固定位置的事项，用来避免同一信息出现两次 */
-  kind?: 'tier-change' | 'month-end' | 'offset' | 'no-plan' | 'month-gap' | 'calendar' | 'cheap'
+  details?: string[]
+  /** 单独展示或优先处理的事项 */
+  kind?: 'reduce' | 'tier-change' | 'month-end' | 'offset' | 'no-plan' | 'month-gap' | 'calendar' | 'cheap'
 }
 
 export type DailyRules = {
@@ -91,8 +92,9 @@ export function dailyHero({ tasks, checking, nextReview, rules }: {
   const verdict = dailyVerdict(tasks, { checking, nextReview: nextReview === plan?.review ? null : nextReview, signals: rules?.signals })
   const top = tasks[0]
   const acting = top?.tone === 'risk' || top?.tone === 'watch'
-  // 核对期间，已经发现的超限留在事项列表，件数齐了再给首屏结论。
-  const waiting = !!rules && (rules.loading || !rules.monthEnd)
+  // 规则读数没到齐前，除超限外不先占深色块，免得标题跳动
+  const urgent = top?.tone === 'risk' || top?.kind === 'reduce'
+  const waiting = !!rules && (rules.loading || !rules.monthEnd) && !urgent
 
   const capNote = '未设置上限时按 100% 计算。'
   const build = (hero: Omit<DailyHero, 'official' | 'notes' | 'rest' | 'why'> & { why?: string[] }, shown: Task | null, notes: (string | null)[] = []): DailyHero => ({
@@ -103,7 +105,7 @@ export function dailyHero({ tasks, checking, nextReview, rules }: {
       .map(t => t.kind === 'month-end' ? { ...t, note: t.note + scope } : t),
   })
 
-  if (waiting || checking) return build({
+  if (waiting || (checking && !urgent)) return build({
     state: 'checking', lead: '先核对，再下结论', title: '正在核对今天的事项…', body: ['正在核对本机记录与持仓资料…'], line: null, link: null,
   }, null, [month])
 
@@ -111,7 +113,7 @@ export function dailyHero({ tasks, checking, nextReview, rules }: {
     const count = tasks.filter(t => t.tone === 'risk' || t.tone === 'watch').length
     const lead = `今天有 ${count} 件事要先处理${count > 1 ? '，先看这一件，其余见下方' : ''}`
     return build({
-      state: 'task', lead, title: top.title, body: [top.note], line: null, link: { to: top.to, label: '去核对' },
+      state: 'task', lead, title: top.title, body: top.note.split('\n'), why: top.details ?? [], line: null, link: { to: top.to, label: '去核对' },
     }, top, [month])
   }
 
@@ -137,7 +139,7 @@ export function dailyHero({ tasks, checking, nextReview, rules }: {
   const change = tasks.find(t => t.kind === 'month-end')
   if (change && monthEnd?.status === 'change') return build({
     state: 'wait', lead: plan?.review ? `下次看：${tierReadyText(plan.review.slice(0, 7))}` : '下次看：月底美股收盘后', title: '今天不用操作',
-    body: [`${change.title}。${scope}`], why: [monthEnd.condition], line: monthEnd.line ?? null, link: null,
+    body: [change.title + '。', scope], why: [monthEnd.condition], line: monthEnd.line ?? null, link: null,
   }, change, [`截至 ${monthEnd.asOf} 收盘。${MID_MONTH_NOTE}`])
 
   const cut = verdict.text.indexOf('。') + 1

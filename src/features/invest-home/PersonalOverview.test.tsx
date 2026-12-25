@@ -93,7 +93,7 @@ it('持仓占总资产，期末与基准同窗，不泄露金额，过期提示�
   expect(container.textContent).toMatch(/前三大占比 80.0%.*现金 20.0%/)
   expect(container.textContent).toMatch(/TWR \+11.11%.*XIRR \+11.11%/)
   expect(container.textContent).not.toMatch(/PRIVATE|8000|9000|10,000/)
-  expect(link('我的持仓')).toBe('/invest/returns#positions')
+  expect(link('我的持仓账本')).toBe('/invest/returns#positions')
   expect(link('收益归因')).toBe('/invest/returns#performance')
   expect(link('更新估值')).toBe('/invest/returns')
 })

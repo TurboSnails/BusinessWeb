@@ -39,6 +39,10 @@ export function weeklyStats(first: Series, cutoff: string, second?: { series: Se
 
 export type OwnerTier = 1 | 2 | 3 | 4 | 5
 export const TIER_TARGET_PCT: Readonly<Record<OwnerTier, number>> = { 1: 15, 2: 10, 3: 7, 4: 4, 5: 3 }
+export const SEAT_CAP_PCT = TIER_TARGET_PCT[1]
+const CAP_TOLERANCE = 0.05
+export const exceedsSeatCap = (actual: number) => actual > SEAT_CAP_PCT + CAP_TOLERANCE
+export const SEAT_CAP_NOTE = `目标上限是 ${SEAT_CAP_PCT}%，高出的部分超过 ${CAP_TOLERANCE} 个百分点才提醒。`
 type Input = WeeklySample & { manualTier?: number }
 
 // 保留原有分档区间。半凯利只决定档位，预算由整仓的档位统一确定。

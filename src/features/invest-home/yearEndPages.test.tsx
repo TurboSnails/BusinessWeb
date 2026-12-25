@@ -114,9 +114,10 @@ for (const target of [70, 85]) {
     const rule = rules.querySelector('.rules-list li:first-child')!.textContent!
     expect(rule).toContain(pending ? '等结果' : official + '%')
     const allocation = rules.querySelector('[data-testid="ip-owner-plan-table"] tr:nth-child(2) td:last-child')!.textContent!
-    if (close.startsWith('2027-01')) expect(allocation).toContain('2027 年 1 月：标普 500 ' + (target === 70 ? 28 : 34) + '%')
+    expect(rules.querySelector('.rules-plan-mobile details:nth-child(2)')?.textContent).toContain(allocation)
+    if (close.startsWith('2027-01')) expect(allocation).toMatch(new RegExp('这 40% 现在：' + (target === 70 ? 28 : 34) + '% 买标普 500.*2027 年 1 月配置'))
     else if (stage.now.startsWith('2027')) expect(allocation).toContain('2027 年 1 月配置还没公布')
-    else expect(allocation).toContain('2026 年 12 月：标普 500 34%')
+    else expect(allocation).toMatch(/这 40% 现在：34% 买标普 500.*2026 年 12 月配置/)
     if (frozen && target === 70) {
       expect(home.querySelector('h2')?.textContent).toContain('已从 85% 改为 70%')
       expect(daily.textContent).toContain('已从 85% 改为 70%')

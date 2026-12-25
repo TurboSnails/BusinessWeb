@@ -31,8 +31,9 @@ it('图上说清收盘只是一天，月底条件看剩余几天的平均', () =
       monthEnd: { status: 'change', from: 'lean-offense', to: 'neutral', direction: 'down', asOf: '2026-12-21', condition: '', remaining: line.remaining, line },
     }}/></MemoryRouter>)
   const chart = screen.getByRole('figure')
-  expect(chart.querySelector('figcaption')?.textContent).toBe('看标普 500 剩余 7 个交易日的平均点数。低于 7,768 点，月底才会触发这条规则。')
-  expect(within(chart).getByText('最近一天收盘 7,349 点')).toBeTruthy()
+  expect(chart.querySelector('figcaption')?.textContent).toBe('月底再判断。接下来 7 个交易日，标普 500 的平均收盘点数低于 7,768 点，才满足这项条件。')
+  expect(within(chart).getByText('7 日平均值的门槛 7,768 点')).toBeTruthy()
+  expect(within(chart).getByText('上次收盘 7,349 点，仅供对照')).toBeTruthy()
 })
 
 it('市场与正式档位不可用时保留本机事项，刷新后重新读取',async()=>{

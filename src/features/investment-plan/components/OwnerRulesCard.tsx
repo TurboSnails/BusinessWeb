@@ -1,3 +1,4 @@
+import { CBOND_COUNT, CBOND_SCHEDULE, OWNER_PLAN } from '../ownerPlan'
 import { useRuleFile, quality, type RefillReading, type RefillFile, lastReading } from './refillReading'
 export { refillShares, useTierShares } from './refillReading'
 // 作者「我的策略」（2026-12-07 作者改定）：宏观攻守 v2.2 定美股股票比例、可转债双低放卫星、谷底回补 + 管理期货补位（L-078 R2）、
@@ -135,7 +136,7 @@ export function monthTodo(input: {
       ...RULES.posture, reading: `${tierLabel ?? ''}：股票 ${suggested}%`, mine: POSTURE_SCOPE,
       todo: `按月调整的那 40% 里，股票放 ${suggested}%，个股不跟着动`,
     })
-  rows.push({ ...RULES.cbond, reading: '每月最便宜的 20 只', mine: '还没买', todo: '想开始就占策略资金的 10%；月末次日开始换仓，最多 3 天换完' })
+  rows.push({ ...RULES.cbond, reading: `每月最便宜的 ${CBOND_COUNT} 只`, mine: '还没买', todo: `打算开始时，用策略资金的 ${OWNER_PLAN.find(p => p.id === 'cbond')!.pct}%。${CBOND_SCHEDULE}` })
   const mf = refill?.next?.R2.mf ?? null
   rows.push(mf === null
     ? { ...RULES.refill, reading: '读取中', mine: '管理期货 0%', todo: '等本月配置读出来再看' }
@@ -278,7 +279,7 @@ export function useRuleReadings(fetcher?: typeof fetch) {
   } else signals.push(unavailable(RULES.cbond, market === undefined))
   const gap = refill ? refillGap(refill) : null
   signals.push(refill?.next ? withQuality({
-    ...RULES.refill, date:refill.next.t + ' 配置', value:(refill.P + refill.D + refill.F + refill.T) + ' / 4', label:'补仓条件满足几个',
+    ...RULES.refill, date:refill.next.t + ' 配置', value:`已满足 ${refillConditions(refill).filter(([, met]) => met).length} 项条件`, label:`（共 ${refillConditions(refill).length} 项）`,
     state:gap ? '等新配置' : refill.next.refill ? '补仓生效' : '不用补仓', tone:gap ? 'muted' : refill.next.refill ? 'support' : 'info',
     note:gap ? gap + '：管理期货 ' + pct0(refill.next.R2.mf) : '规则这个月放管理期货 ' + pct0(refill.next.R2.mf) + ' · 模拟组合没买，留着现金',
   }, quality(record)) : unavailable(RULES.refill, record === undefined))
@@ -292,7 +293,7 @@ export function useRuleReadings(fetcher?: typeof fetch) {
     const missed = sameDay.filter(i => !pending.includes(i) && !nothingToSell(i, built)).length
     const selling = pending.some(i => i.pending === 'sell')
     signals.push(withQuality({
-      ...RULES.broad, date:broad.asOf, value:count + ' / ' + broad.items.length, label:'按规则该拿着几只',
+      ...RULES.broad, date:broad.asOf, value:`应持有 ${count} 只基金`, label:`（共 ${broad.items.length} 只）`,
       state:!known || mixedDates ? '状态待核实' : selling ? (built ? '有卖出信号' : '有信号转弱') : pending.length ? (broad.hs300Bull ? '有买入信号' : '先不买新的') : missed ? '等新记录' : !broad.hs300Bull ? '先不买新的' : '等待信号',
       tone:!known || mixedDates ? 'muted' : selling && built ? 'risk' : !broad.hs300Bull ? 'risk' : pending.length ? 'support' : 'info',
       note:mixedDates ? 'ETF 快照日期不一致，核对各项日期后再判断' : !known ? '牛熊状态缺失，等待更新' : (broad.hs300Bull ? '现在算牛市' : '现在算熊市') +
@@ -328,7 +329,7 @@ export function OwnerRulesTodo({ readings }: { readings: Readings }) {
         return <li key={s.id} data-signal={s.tone}>
           <Link to={'#' + s.id} className="rules-line">
             <span className="rules-name"><strong>{s.rule}</strong><small>{s.date || '数据日期待确认'}</small></span>
-            <span className="rules-number"><b>{s.value}</b><small>{s.label}</small></span>
+            <span className="rules-number" data-count={s.id === 'rule-refill' || s.id === 'rule-broad' || undefined}><b>{s.value}</b><small>{s.label}</small></span>
             <span className="rules-action">
               <span className="rules-tags"><b className="rules-tag">{s.state}</b>
                 {s.observing && <b className="rules-tag" data-signal="muted">{OBSERVING}</b>}
@@ -376,12 +377,14 @@ export function OwnerRulesCard({ fetcher, title = '我的策略' }: { fetcher?: 
   return <RuleDetails title={title} readings={readings} />
 }
 
+const refillConditions = (refill: RefillReading) => [
+    ['近半年有过恐慌', refill.P], ['近半年跌过 15% 以上', refill.D], ['每天的涨跌比最猛时小了四成', refill.F], ['回到十个月平均价以上', refill.T],
+] as const
+
 export function RuleDetails({ title, readings }: { title: string; readings: Readings }) {
   const { hash } = useLocation()
   const { signals, ready, official, suggested, crypto, premium, refill, broad, outlook } = readings
-  const conditions = refill && [
-    ['近半年有过恐慌', refill.P], ['近半年跌过 15% 以上', refill.D], ['每天的涨跌比最猛时小了四成', refill.F], ['回到十个月平均价以上', refill.T],
-  ] as const
+  const conditions = refill && refillConditions(refill)
   const freePct = (Number(OWNER_CASH_USD) - CHINA_RESERVE.budgetUsd) / OWNER_CAPITAL_USD * 100
   const body = {
     'rule-posture': <>
@@ -401,7 +404,7 @@ export function RuleDetails({ title, readings }: { title: string; readings: Read
       {premium?.medPremium != null && premium.pctPremium != null && Number.isFinite(premium.medPremium) && Number.isFinite(premium.pctPremium) &&
         <p data-testid="ip-rule-cbond">{premium.date} 收盘，可转债一般比它能换成的股票贵 <strong>{fmt1(premium.medPremium)}%</strong>，比 2018 年以来 {fmt1(premium.pctPremium)}% 的日子都贵。</p>}
       <p>还没买。计划里它占 10%，用人民币闲钱。</p>
-      <p>每月看<Link to="/invest/cbond-double-low-guide">最便宜的 20 只名单</Link>，月底第二天开始换，最多 3 天换完，拖久了会明显少赚。看到「强制赎回」公告要马上卖掉或换成股票，拖过期限会亏很多。</p>
+      <p>{CBOND_SCHEDULE}<Link to="/invest/cbond-double-low-guide">看名单</Link>。看到「强制赎回」公告要马上卖掉或换成股票，拖过期限会亏很多。</p>
       <details><summary>回测与局限</summary><p>2018 年以来年化 12.2%、最大回撤 −22.6%，中证转债 4.8%、−21.9%。分几天成交后，实际预期约 10.8%–11.2%。2022 年以来每年只有约 3%，前推 2029 年 12 月第一次判。</p></details>
     </>,
     'rule-refill': <>

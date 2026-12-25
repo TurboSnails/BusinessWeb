@@ -88,7 +88,7 @@ describe('MyPlan', () => {
     expect((document.querySelector('details.ip-tools') as HTMLDetailsElement).open).toBe(true)
     expect(screen.queryByRole('heading', { name: '我的持仓与收益' })).toBeNull()
     expect(screen.getByRole('button', { name: '新建我的计划' })).toBeTruthy()
-    await user.click(screen.getByRole('link', { name: '返回我的持仓' }))
+    await user.click(screen.getByRole('link', { name: '作者的模拟持仓' }))
     expect(screen.getByRole('heading', { name: '我的持仓与收益' })).toBeTruthy()
     expect(screen.getByRole('link', { name: '本机计划' }).getAttribute('href')).toBe('/invest/my-plan?view=local')
   })
@@ -99,7 +99,7 @@ describe('MyPlan', () => {
     const tools = document.querySelector('details.ip-tools') as HTMLDetailsElement
     expect(tools.open).toBe(false)
     expect(within(tools).getByRole('button', { name: '新建我的计划' })).toBeTruthy()
-    expect(screen.getByRole('heading', { level: 1, name: '我的持仓' })).toBeTruthy()
+    expect(screen.getByRole('heading', { level: 1, name: '作者的模拟持仓' })).toBeTruthy()
     expect(screen.getByTestId('ip-disclaimer').textContent).toContain('不构成投资建议，不承诺收益')
     expect(document.body.textContent?.match(/不构成投资建议/g)).toHaveLength(1)
     const primary = screen.getByRole('button', { name: '新建我的计划' })
@@ -115,17 +115,17 @@ describe('MyPlan', () => {
     renderWithChrome()
     const crumbs = screen.getAllByRole('navigation', { name: '面包屑' })
     expect(crumbs).toHaveLength(1)
-    expect(crumbs[0].textContent).toContain('我的持仓')
+    expect(crumbs[0].textContent).toContain('作者的模拟持仓')
     expect(screen.getAllByRole('main')).toHaveLength(1)
-    expect(screen.getAllByRole('heading', { level: 1, name: '我的持仓' })).toHaveLength(1)
+    expect(screen.getAllByRole('heading', { level: 1, name: '作者的模拟持仓' })).toHaveLength(1)
     const tabs = screen.getByRole('navigation', { name: '同组页面' })
     expect(within(tabs).getAllByRole('link').map(a => [a.getAttribute('href'), a.textContent])).toEqual([
-      ['/invest/my-plan', '我的持仓'],
+      ['/invest/my-plan', '作者的模拟持仓'],
       ['/invest/my-rules', '我的策略'],
       ['/invest/playbook', '投资分析流程'],
       ['/investment-plan-2026', '2026 投资计划（作者示例）'],
     ])
-    expect(within(tabs).getByRole('link', { name: '我的持仓' }).getAttribute('aria-current')).toBe('page')
+    expect(within(tabs).getByRole('link', { name: '作者的模拟持仓' }).getAttribute('aria-current')).toBe('page')
   })
 
   it('R-4: 用户保存用编辑所见 revision；过期则冲突不覆盖', async () => {

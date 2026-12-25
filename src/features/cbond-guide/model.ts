@@ -1,3 +1,4 @@
+import { CBOND_SWITCH_DAYS } from '../investment-plan/ownerPlan'
 import { monthDay } from '../../utils/monthDay'
 import { addDays, holidayCoverageThrough, isTradingDay, latestReadySession, tradingDaysBetween } from '../../../scripts/lib/trading-calendar.mjs'
 import type { Alerts, Bond, BondAlert, Forward, Ranking } from './types'
@@ -133,7 +134,7 @@ function domesticWindow(month: string) {
   if (!schedule) return null
   const start = schedule.execDate
   let end = start
-  for (let i = 0; i < 2; i++) {
+  for (let i = 1; i < CBOND_SWITCH_DAYS; i++) {
     do { end = addDays(end, 1) } while (!isTradingDay('cn', end))
   }
   return covered(end) ? { start, end, rankDate: schedule.rankDate } : null

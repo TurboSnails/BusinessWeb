@@ -83,6 +83,8 @@ it('按实际持有股数合并两只股票的盈亏和分母，待选仓不产�
   expect(list.querySelector('details[open] summary strong')?.textContent).toBe('AI 云')
   fireEvent.click(screen.getByRole('button', { name: '按当日贡献' }))
   const seats = ['定制芯片', '加速芯片', '半导体制造', 'AI 医疗应用', '金融', 'AI 云', '航天', '白银', '中概股'].map(seatOf)
+  expect(seats[0].querySelector('summary')?.textContent).toContain('今天亏了 13.00 美元累计赚了 13.00 美元（0.08%）')
+  expect(seats[5].querySelector('summary')?.textContent).toContain('今天赚了 57.00 美元累计亏了 12.00 美元（0.11%）')
   expect(seats[0].textContent).toMatch(/当日盈亏−\$13.00.*−0.08%.*累计盈亏\+\$13.00.*\+0.08%/)
   expect(seats[5].textContent).toMatch(/当日盈亏\+\$57.00.*\+0.54%.*累计盈亏−\$12.00.*−0.11%/)
   expect(seats[1].textContent).toMatch(/当日盈亏\$0.00.*累计盈亏\$0.00/)

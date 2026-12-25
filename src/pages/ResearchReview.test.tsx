@@ -42,7 +42,7 @@ describe('复盘页', () => {
     expect(PROGRESS).toHaveLength(ROADMAP.length)
     expect([...rows].map(r => r.textContent).join()).toMatch(/做完了.*做了一半.*还没做/)
     expect(document.querySelector('details.rr-old')!.hasAttribute('open')).toBe(false)
-    expect(screen.getByRole('link', { name: '我的持仓' }).getAttribute('href')).toBe('/invest/my-plan')
+    expect(screen.getByRole('link', { name: '作者的模拟持仓' }).getAttribute('href')).toBe('/invest/my-plan')
     expect(screen.getByRole('link', { name: '我的策略' }).getAttribute('href')).toBe('/invest/my-rules')
   })
 })

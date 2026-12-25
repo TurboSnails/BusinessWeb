@@ -48,7 +48,7 @@ describe('作者模拟组合', () => {
   })
 
   it.each([
-    [15.04, 0, undefined], [15.06, 1, 'info'], [16.49, 1, 'info'], [16.5, 1, 'watch'],
+    [15.04, 0, undefined], [15.05, 0, undefined], [15.06, 1, 'info'], [16.49, 1, 'info'], [16.5, 1, 'watch'],
   ] as const)('第一档仓位 %s%%：列出 %s 个超上限，提示级别 %s', (actual, listed, tone) => {
     const seats = [{ label: '甲', codes: ['AAA'], target: 15, actual, drift: Number((actual - 15).toFixed(2)) }]
     const over = overCap(seats)
@@ -65,11 +65,13 @@ describe('作者模拟组合', () => {
   it('先不加仓的持仓合成一条，说法相同的并在一起；芯片和云合计超线另列，都不算今天要处理', () => {
     const task = holdOffTask()!
     expect(task).toMatchObject({ title: '先不加仓 · 6 只持仓', tone: 'info' })
-    expect(task.note).toMatch(/^谷歌[^。]*：花完投资后剩下的现金连续两个季度是负数。2 月 3 日的财报还是这样，就先减一半。/)
-    expect(task.note).toMatch(/。其余 5 只都没碰到认错条件，等下次财报对过再加，最早台积电 1 月 14 日。/)
-    expect(task.note).toContain(monthDay(THESIS_CHECKS_AS_OF) + '核对财报时，都不用卖。')
-    expect(task.note).toContain('公司突然出大事，先别加仓，看公告再说。')
-    expect(task.note).toContain('最多占全部资产的 5%')
+    expect(task.note).toBe('谷歌：2 月 3 日看财报。\n其余 5 只等各自下次财报，今天不用卖。')
+    const basis = task.details!.join('')
+    expect(basis).toMatch(/^谷歌[^。]*：花完投资后剩下的现金连续两个季度是负数。2 月 3 日的财报还是这样，就先减一半。/)
+    expect(basis).toMatch(/。其余 5 只都没碰到认错条件，等下次财报对过再加，最早台积电 1 月 14 日。/)
+    expect(basis).toContain(monthDay(THESIS_CHECKS_AS_OF) + '核对财报时，都不用卖。')
+    expect(basis).toContain('公司突然出大事，先别加仓，看公告再说。')
+    expect(basis).toContain('最多占全部资产的 5%')
     expect(task.note).not.toContain('白银')
     const book = ownerBook(marks, now)
     const titles = ownerTasks({ book, calendar: none, reports: [], monthEnd: null, holdOff: task })

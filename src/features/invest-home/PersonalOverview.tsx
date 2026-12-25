@@ -51,7 +51,7 @@ function Portfolio({risk, enabled}:{enabled:boolean; risk:RiskView}) {
   const ok = risk.status==='ok'
   return <>
     <article className="rf-panel" data-kind="holdings">
-      <Heading icon={Wallet} to={ok?returns+'#positions':returns}>我的持仓</Heading>
+      <Heading icon={Wallet} to={ok?returns+'#positions':returns}>我的持仓账本</Heading>
       {ok ? <>
         <p>前三大占比 <b>{share(risk.topShare)}</b>　现金 <b>{share(risk.cashShare)}</b></p>
         <small className="rf-sub">估值日 {risk.asOf}{risk.stale && ' · 待更新'}</small>

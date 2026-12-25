@@ -132,10 +132,13 @@ describe('ModelTrackingView', () => {
     fireEvent.click(within(filter).getByRole('button', { name: /^全部/ }))
     expect(bodyRows().length).toBeGreaterThan(1)
 
+    expect(screen.getByText('起点都当作 100')).toBeTruthy()
     const svg = screen.getByRole('img', { name: /组合与 QQQ、SPY/ })
     fireEvent.keyDown(svg, { key: 'Home' })
     expect(screen.getByTestId('ip-track-tip').textContent).toContain(DAY0)
     fireEvent.click(screen.getByRole('button', { name: '美元市值' }))
+    expect(screen.queryByText('起点都当作 100')).toBeNull()
+    expect(screen.getByText('市值（美元）')).toBeTruthy()
     expect(screen.getByRole('img', { name: /美元市值走势/ })).toBeTruthy()
     expect(screen.getByText(/截至 2026-11-27/)).toBeTruthy()
   })

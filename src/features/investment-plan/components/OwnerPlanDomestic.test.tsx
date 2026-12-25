@@ -114,7 +114,7 @@ describe('100 万、只在境内买', () => {
     expect(screen.queryByText('340,000 元')).toBeNull()
     cleanup()
     render(<MemoryRouter><OwnerPlanCard readings={{ ...readings(0.85), broad: null }} /></MemoryRouter>)
-    expect(screen.getByText('2027 年 1 月配置还没公布，上次是 2026 年 12 月的：标普 500 34%、DBMF、KMLM 各 3%')).toBeTruthy()
+    expect(within(screen.getByTestId('ip-owner-plan-table')).getByText('2027 年 1 月配置还没公布，上次是 2026 年 12 月的：34% 买标普 500，3% 买 DBMF，3% 买 KMLM（后两个是管理期货基金）')).toBeTruthy()
   })
 })
 

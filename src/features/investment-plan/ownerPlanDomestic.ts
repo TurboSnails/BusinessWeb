@@ -4,11 +4,11 @@ import { daysBetween, latestReadySession, tradingDaysBetween } from '../../../sc
 import { isCalendarDate } from '../../utils/datasetEnvelope'
 import { monthDay } from '../../utils/monthDay'
 import { PREMIUM_LINE_PCT } from '../plan/decisionLines'
-import { OWNER_PLAN } from './ownerPlan'
+import { CBOND_COUNT, OWNER_PLAN } from './ownerPlan'
 
 export const DOMESTIC_CAPITAL = 1_000_000
 export const PREMIUM_LINE = PREMIUM_LINE_PCT / 100
-export const CBOND_COUNT = 20
+export { CBOND_COUNT } from './ownerPlan'
 /** 1 手 10 张转债大约要多少钱：双低名单里的转债价格多在 80–135 元 */
 export const CBOND_LOT = 1_300
 /** 自己填的本金范围（万元） */

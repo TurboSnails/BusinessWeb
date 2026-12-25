@@ -193,7 +193,7 @@ export const ROADMAP: RoadmapItem[] = [
 export const PROGRESS_AS_OF = '2026-12-24'
 export type Progress = { what: string; state: 'done' | 'part' | 'todo'; now: string; to?: string; link?: string }
 export const PROGRESS: readonly Progress[] = [
-  { what: '每只持仓写清为什么买、什么时候卖', state: 'done', now: '10 只都写了，什么情况算看错也写成了数字。', to: '/invest/my-plan#ip-owner-books-title', link: '我的持仓' },
+  { what: '每只持仓写清为什么买、什么时候卖', state: 'done', now: '10 只都写了，什么情况算看错也写成了数字。', to: '/invest/my-plan#ip-owner-books-title', link: '作者的模拟持仓' },
   { what: '一笔钱怎么分、每一笔买多少', state: 'done', now: '分法 12-22 定好了，填上金额就能算出每一笔。还没开始买。', to: '/invest/my-rules', link: '我的策略' },
   { what: '每个策略什么时候算不灵了', state: 'done', now: '23 个策略都在盯，变差会提醒。', to: '/invest/strategy-health', link: '策略失效监测' },
   { what: '拿真实走势检查现有持仓', state: 'done', now: '12-22 查过：成绩好看，但主要靠股票挑得准，不能当成稳赢。', to: '/invest/strategy', link: '综合策略' },

@@ -88,7 +88,7 @@ export const INVEST_DESKS: InvestDesk[] = [
       {
         id: 'portfolio', title: '作者模拟组合与示例',
         links: [
-          { path: '/invest/my-plan', label: '我的持仓', short: '今日盈亏、累计盈亏与仓位分布', desc: '查看作者公开模拟组合的持仓明细、各仓盈亏、收益对比和风险集中度。' },
+          { path: '/invest/my-plan', label: '作者的模拟持仓', short: '今日盈亏、累计盈亏与仓位分布', desc: '查看作者公开模拟组合的持仓明细、各仓盈亏、收益对比和风险集中度。' },
           { path: '/invest/my-rules', label: '我的策略', short: '作者每月检查的四条规则', desc: '作者选用的四条规则：宏观攻守 v2.2 定美股股票比例、可转债双低放卫星、谷底回补 + 管理期货补位、A 股宽基 ETF「择时 + 只认金叉」；先给这个月要做什么，再是每条的读数、做法和代价；不构成投资建议' },
           { path: '/invest/playbook', label: '投资分析流程', short: '九步，每步判断什么', desc: '从定规则到复盘共九步，每一步写明判断什么、看什么、怎么定、什么时候停；附个股买入前 13 道门槛、把研究过的策略按作用分类、什么行情靠谁、十条建议与论文依据；判断线标明来自论文、本站回测还是经验值；不构成投资建议' },
           { path: '/investment-plan-2026', label: '2026 投资计划（作者示例）', short: '作者示例配置与红线', desc: '作者示例：三笔钱、再平衡、红线与回撤补仓，以及 AI 算力链等产业趋势判断；只读示例，不保存填写，自己的记录用「本机计划」' },
@@ -372,6 +372,7 @@ const LEGACY_DESK_TITLE: Record<string, string> = {
 
 /** 并入别页、改过名或常被换个说法找的页面：旧页名与用途词 */
 const PAGE_ALIASES: Record<string, string[]> = {
+  '/invest/my-plan': ['我的持仓', '作者模拟持仓', 'wdcc'],
   '/invest/macro-masters': ['顶级投资人', '六位精简版', '大师持仓', '宏观框架'],
   '/candidates': ['观察池', '自选'],
   '/invest/news': ['热点', '新闻', '头条', '快讯', '华尔街见闻', '要闻'],
@@ -480,7 +481,7 @@ export interface WorkbenchTool {
 // 页面名拼音首字母（与 ⌘K 公司索引同口径；手写维护，覆盖中文标签）
 const PAGE_PINYIN: Record<string, string> = {
   首页: 'sy', 全站目录: 'qzml', 全站蒲公英: 'qzpgy', 投资: 'tz', AI实验室: 'aisys', 博客: 'bk', 知识图谱: 'zstp', 自由之路: 'zyzl', 关于: 'gy',
-  本机计划: 'bjjh', 我的书: 'wds', 我的持仓: 'wdcc', '2026 投资计划（作者示例）': '2026tzjhzzsl',
+  本机计划: 'bjjh', 我的书: 'wds', 作者的模拟持仓: 'zzdmncc', '2026 投资计划（作者示例）': '2026tzjhzzsl',
   市场快览: 'sckl gcp', 综合策略: 'zhcl', 宏观攻守: 'hggs', 市场雷达: 'scld', 宏观温度: 'hgwd', 预测市场: 'ycsc', 股市热力图: 'gsrlt qqhq',
   'A股每日复盘': 'agmrfp', 'A 股板块轮动': 'agbkld', 涨停板块: 'ztbk', 产业格局: 'cygj', 主题研究: 'ztyj',
   公司研究: 'gsyj', 财报日历: 'cbrl cbqz', 宏观数据日历: 'hgsjrl jjrl', 财经热点: 'cjrd', 国家队持仓: 'gjdcc', 候选池: 'hxc', 机会雷达: 'jhld',

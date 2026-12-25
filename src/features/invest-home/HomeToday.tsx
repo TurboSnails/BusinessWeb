@@ -32,7 +32,7 @@ function Card({ day }: { day: string }) {
     <div className="dc-shortcuts">
       <Link to={riskUrl(primary, 'check')}>组合智能体检</Link>
       <Link to={riskUrl(primary, 'simulate')}>模拟调仓</Link>
-      <Link to="/invest/my-plan">查看持仓 →</Link>
+      <Link to="/invest/my-plan">作者的模拟持仓</Link>
     </div>
   </section>
 }

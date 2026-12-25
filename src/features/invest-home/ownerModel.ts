@@ -4,7 +4,7 @@ import { dayDiff, nyClock } from '../combined-strategy/qqqRisk'
 import { MID_MONTH_NOTE, monthEndHeadline, OFFSET_TITLE, type MonthEnd } from '../invest-desk/decisionMonthEnd'
 import { comoveOver } from '../investment-plan/comove'
 import { latestReport } from '../investment-plan/components/OwnerBooksSectionReport'
-import { TIER_TARGET_PCT } from '../investment-plan/ownerKelly'
+import { SEAT_CAP_PCT, exceedsSeatCap } from '../investment-plan/ownerKelly'
 import type { OwnerMarks } from '../investment-plan/ownerMarks'
 import { OWNER_LINES, OWNER_SLOTS, ownerPlanDocument } from '../investment-plan/ownerPortfolio'
 import { sumProfit, withProfit, type ProfitRow } from '../investment-plan/ownerProfit'
@@ -18,10 +18,6 @@ import { ASSET_CAP_PCT } from '../plan/decisionLines'
 import { PREMIUM_LINE, OLD_PREMIUM, premiumState, premiumDate, domesticAmounts, wan, type PremiumReading } from '../investment-plan/ownerPlanDomestic'
 import type { DailyRules, Task } from './dailyHero'
 
-/** 单个仓位上限（%）：与加仓前检查清单同一条，即第一档目标 */
-export const SEAT_CAP_PCT = TIER_TARGET_PCT[1]
-/** 超上限的容差（百分点），与仓位控制一致 */
-const CAP_TOLERANCE = 0.05
 /** 偏离目标多少个百分点算要复核，与持仓表的提示线一致 */
 const DRIFT_ALERT = 1.5
 /** 报价或财报日历距今超过这么多自然日就不下结论 */
@@ -56,7 +52,7 @@ function seatsOf(holdings: ProfitRow[]): Seat[] {
 }
 
 /** 超过单仓上限的仓位，顶部卡片如实列出 */
-export const overCap = (seats: Seat[]) => seats.filter(seat => seat.actual > SEAT_CAP_PCT + CAP_TOLERANCE)
+export const overCap = (seats: Seat[]) => seats.filter(seat => exceedsSeatCap(seat.actual))
 
 export function ownerBook(marks: OwnerMarks | undefined, now = new Date()): OwnerBook {
   const none = { daily: null, cumulative: null, seats: [], over: [] }
@@ -130,8 +126,18 @@ export function holdOffTask(): Task | null {
     ...(pending.length ? [`${count > pending.length ? '其余 ' : ''}${pending.length} 只都没碰到认错条件，等下次财报对过再加${soonest?.due ? `，最早${soonest.name} ${monthDay(soonest.due)}` : ''}`] : []),
     ...(noExit.length ? [`${names(noExit)}：还没写退出价和到期日`] : []),
   ]
+  const scheduled = of('hit-new')
+  const summary = [
+    ...hit.map(c => `${c.name}已触发减仓，先减一半。`),
+    ...scheduled.map(c => `${c.name}：${c.due ? monthDay(c.due) + '看财报' : '等下次财报'}。`),
+    ...(pending.length + unclear.length ? [`${hit.length || scheduled.length ? '其余 ' : ''}${pending.length + unclear.length} 只等各自下次财报，今天不用卖。`] : []),
+    ...(noExit.length ? [`${names(noExit)}：先定好什么时候卖。`] : []),
+  ]
   return {
-    title: `先不加仓 · ${count} 只持仓`, note: `${lines.join('。')}。${monthDay(THESIS_CHECKS_AS_OF)}核对财报时，${hit.length ? '其他的不用卖。' : '都不用卖。'}公司突然出大事，先别加仓，看公告再说。每只个股最多占全部资产的 ${ASSET_CAP_PCT}%。`,
+    title: hit.length ? `${names(hit)}先减一半` : `先不加仓 · ${count} 只持仓`,
+    note: summary.join('\n'),
+    details: [...lines.map(line => line + '。'), `${monthDay(THESIS_CHECKS_AS_OF)}核对财报时，${hit.length ? '其他的不用卖。' : '都不用卖。'}公司突然出大事，先别加仓，看公告再说。每只个股最多占全部资产的 ${ASSET_CAP_PCT}%。`],
+    kind: hit.length ? 'reduce' : undefined,
     to: BOOKS, tone: hit.length ? 'watch' : 'info',
   }
 }

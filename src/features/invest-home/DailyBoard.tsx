@@ -20,19 +20,19 @@ function TriggerChart({ line }: { line: TriggerLine }) {
   const at = triggerPosition(line)
   const x = (value: number) => (4 + value * 0.92).toFixed(1) + '%'
   const close = x(at.close), threshold = x(at.threshold)
-  const closeLabel = `最近一天收盘 ${points(line.close)} 点`
+  const closeLabel = `上次收盘 ${points(line.close)} 点，仅供对照`
   const thresholdLabel = `${points(line.threshold)} 点`
   const period = `${line.remaining} 个交易日`
   return <figure className="dr-trigger">
-    <figcaption className="rf-sub">看{indices.us} 剩余 <span className="nowrap-unit">{period}</span>的平均点数。低于 <span className="nowrap-unit">{thresholdLabel}</span>，月底才会触发这条规则。</figcaption>
+    <figcaption className="rf-sub">月底再判断。接下来 <span className="nowrap-unit">{period}</span>，{indices.us} 的平均收盘点数低于 <span className="nowrap-unit">{thresholdLabel}</span>，才满足这项条件。</figcaption>
     <svg width="100%" height="86" role="img"
-      aria-label={`${closeLabel}。剩余 ${period}的平均点数低于 ${thresholdLabel}，月底才会触发。`}>
+      aria-label={`${closeLabel}。${period}平均值的门槛是 ${thresholdLabel}。`}>
       <rect className="dr-trigger__track" x="4%" y="40" width="92%" height="6" rx="3"/>
       <rect className="dr-trigger__zone" x="4%" y="40" width={(at.threshold * 0.92).toFixed(1) + '%'} height="6" rx="3"/>
       <circle className="dr-trigger__close" cx={close} cy="43" r="6" strokeWidth="2"/>
       <rect className="dr-trigger__mark" x={threshold} y="28" width="2" height="30"/>
       <text className="dr-trigger__label" x={close} y="22" textAnchor={at.close < 50 ? 'start' : 'end'}>{closeLabel}</text>
-      <text className="dr-trigger__mark" x={threshold} y="78" textAnchor="middle">均价触发线 {thresholdLabel}</text>
+      <text className="dr-trigger__mark" x={threshold} y="78" textAnchor={at.threshold > 50 ? 'end' : 'start'}>{line.remaining} 日平均值的门槛 {thresholdLabel}</text>
     </svg>
   </figure>
 }
@@ -78,12 +78,13 @@ function Hero({ hero, rules }: { hero: DailyHero; rules?: DailyRules }) {
   </>
 }
 
-function Row({ to, title, note, dot, label }: { to: string; title: string; note: string; dot: string; label: string }) {
+function Row({ to, title, note, details, dot, label }: { to: string; title: string; note: string; details?: string[]; dot: string; label: string }) {
   return <li><Link className="rf-row dr-item" to={to}>
     <span className="dr-state"><i className={dot} aria-hidden="true"/>{label}</span>
-    <span><b>{title}</b><small className="rf-sub">{note}</small></span>
+    <span><b>{title}</b><small className="rf-sub dr-task-note">{note}</small></span>
     <ChevronRight className="rf-chevron" size={16} aria-hidden="true"/>
-  </Link></li>
+  </Link>{details && <details className="dr-task-details"><summary>看持仓依据和上限</summary>
+    {details.map(line => <p key={line}>{line}</p>)}</details>}</li>
 }
 
 /** 「添加关注公司」只是可选入口，不与要关注的事混在一起，也不算进件数 */
@@ -114,7 +115,7 @@ export function DailyBoard({ tasks, checking, nextReview, rules, candidates, onR
     <section className="rf-section rf-panel" aria-label="今日投资事项">
       <div className="rf-panel__bar"><h2>另外留意</h2><p className="rf-sub">{count > 0 && `${count} 件 · `}模拟组合与本机记录 · 本机金额不显示</p></div>
       {rows ? <ul>
-        {hero.rest.map(task => <Row key={task.title} to={task.to} title={task.title} note={task.note} {...badge(task)}/>)}
+        {hero.rest.map(task => <Row key={task.title} to={task.to} title={task.title} note={task.note} details={task.details} {...badge(task)}/>)}
         {candidates.length > 0 && (!rules || (!rules.loading && rules.monthEnd)) && <CandidateRow items={candidates}/>}
       </ul> : <p className="rf-row">{checking ? '正在核对今天的事项…' : '没有其他事项。'}</p>}
       {onRetry && <button type="button" className="rf-btn dr-retry" onClick={onRetry}>重试穿透数据</button>}

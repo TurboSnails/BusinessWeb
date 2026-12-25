@@ -73,3 +73,8 @@
 }
 
 .dr-trigger .nowrap-unit { white-space: nowrap; }
+
+.dr-task-note { white-space:pre-line; }
+.dr-task-details { margin:0 16px 12px; font-size:.86rem; }
+.dr-task-details summary { cursor:pointer; color:var(--accent-ink); }
+.dr-task-details p { margin:4px 0; }

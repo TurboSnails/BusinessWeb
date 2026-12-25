@@ -308,6 +308,9 @@ describe('searchPages', () => {
     expect(searchPages('不存在的词', pages)).toEqual([])
   })
   it('页面名支持拼音首字母（如 zhcl → 综合策略）', () => {
+    for (const query of ['作者的模拟持仓', '模拟持仓', 'wdcc', 'zzdmncc']) {
+      expect(searchPages(query)).toContainEqual(expect.objectContaining({ path: '/invest/my-plan', label: '作者的模拟持仓' }))
+    }
     const hit = searchPages('zhcl')
     expect(hit.some(p => p.path === '/invest/strategy' && p.p === 'zhcl')).toBe(true)
     expect(searchPages('gsyj').some(p => p.path === '/research-notes')).toBe(true)
