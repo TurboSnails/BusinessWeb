@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>转债双策略 · 共用资金复盘</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f1;color:#172e35;font:15px/1.65 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{margin:32px auto;max-width:1030px;padding:0 20px}header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+h1,h2,p{margin:4px 0}h1{font-size:clamp(23px,4vw,34px);letter-spacing:-.03em}h2{font-size:18px}small,footer,.hint{color:#53666a;font-size:13px}
+select,button{padding:9px 12px;font:inherit;color:inherit;background:white;border:1px solid #b7cbc5;border-radius:8px;cursor:pointer}
+section,.stats{background:white;border:1px solid #dce3dd;border-radius:15px;margin:16px 0;padding:20px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;background:#12383a;color:#e6f5f2}
+.stats b{display:block;font-size:clamp(21px,3vw,30px);line-height:1.35}.stats span{font-size:13px;color:#bad6d0}
+canvas{width:100%;height:265px;display:block;cursor:crosshair;touch-action:pan-y}
+#bars{height:165px}output{display:block;min-height:28px;background:#f1f6f4;border-radius:5px;padding:6px 10px;font-size:14px}
+input{width:100%;accent-color:#067a70}.legend{display:flex;gap:14px;flex-wrap:wrap;font-weight:600;font-size:14px}
+button{font-size:13px;padding:4px 9px}strong{color:#8a4135}.scroll{max-height:246px;overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:left}th,td{padding:6px 2px;border-bottom:1px solid #e7edeb}th{position:sticky;top:0;background:white}td:last-child,th:last-child{text-align:right}
+@media(max-width:620px){main{padding:0 12px;margin:16px auto}.stats{grid-template-columns:repeat(2,1fr)}section,.stats{padding:13px}table{font-size:12px}canvas{height:210px}.legend{gap:9px}select{width:100%}}
+</style><main>
+<header><div><small>转债研究　/　L-210　·　历史模拟</small><h1>两条规则，共用 100 万元</h1></div>
+<select id="case" aria-label="压力情景"><option value="base">基准 · 单边 0.15%</option><option value="double">费用翻倍 · 单边 0.30%</option><option value="strict">不赎回跳过公告标称日</option><option value="late">两组买卖均晚一天</option><option value="both">晚一天且费用翻倍</option></select></header>
+<p class="hint">2020 年 4 月 7 日至 2026 年 11 月 27 日　·　每单预留 10 万元，卖款次日可用</p>
+<div class="stats" id="stats"></div>
+<section><header><h2>每日收盘权益 · 万元</h2><button id="trough">查看最大回撤谷底</button></header>
+<div id="legend" class="legend"></div><canvas id="lines" aria-label="三本账户每日收盘权益"></canvas>
+<output id="read"></output><input id="day" type="range" aria-label="选择交易日" min="0">
+<p class="hint" id="risk"></p></section>
+<section><header><h2>从不同月份重新投入 100 万元</h2><button id="worst">查看最差两年</button></header>
+<p class="hint">每一柱表示从该月空仓开始的 24 个月累计收益。57 个窗口相互重叠，首尾月可能不完整。</p>
+<canvas id="bars" aria-label="逐月重启的两年收益"></canvas><output id="window"></output>
+<input id="month" aria-label="选择启动月份" type="range" min="0" max="56"></section>
+<section><h2>现金限额改变了哪些成交</h2><p id="change"></p><p class="hint">按影响绝对值从大到小排列。错过一笔亏损会形成正差额。两本独立账合计本金 200 万元，此表只核对成交差额。</p>
+<div class="scroll"><table><thead><tr><th>入场日</th><th>规则</th><th>代码</th><th>变化</th><th>影响（元）</th></tr></thead><tbody id="list"></tbody></table></div></section>
+<footer>两组信号均未通过原检验。已用历史无法独立验证，开盘成交与公告可见时点仍有不确定性。剔除盈利最高的入场日只做损益归因。</footer>
+</main><script>
+const data=__DATA__, $=id=>document.getElementById(id), names=['合账','月末新券','不赎回'],colors=['#006e65','#b95b17','#5566a6'],pct=x=>(x*100).toFixed(2)+'%',money=x=>(x/10000).toFixed(2)+' 万',dates=data.dates;
+let z;
+function draw(bar){
+ const c=$(bar?'bars':'lines'),w=c.clientWidth,h=c.clientHeight,ratio=devicePixelRatio||1;
+ c.width=w*ratio;c.height=h*ratio;
+ const ctx=c.getContext('2d');ctx.scale(ratio,ratio);
+ const rows=bar?z.windows:z.path,N=rows.length,i=+$(bar?'month':'day').value,lo=bar?-20:75,hi=bar?100:300;
+ const X=j=>40+(w-60)*(j+(bar ? 0.5 : 0))/(N-(bar?0:1)),Y=v=>10+(h-37)*(hi-v)/(hi-lo);
+ ctx.font='11px system-ui';ctx.textAlign='right';ctx.fillStyle='#53666a';
+ for(let v=bar?-20:100;v<=hi;v+=bar?20:50){ctx.fillText(v+(bar?'%':''),34,Y(v)+4);ctx.fillRect(40,Y(v),w-60,0.25)}
+ ctx.textAlign='center';let last=-80;
+ rows.forEach((r,j)=>{let d=bar?r[0]:dates[j];if((!j||d.slice(0,4)!==(bar?rows[j-1][0]:dates[j-1]).slice(0,4))&&X(j)>last+44){ctx.fillStyle='#53666a';ctx.fillText(d.slice(0,4),X(j),h-6);last=X(j)}});
+ if(bar){const width=(w-60)/N;rows.forEach((r,j)=>{ctx.fillStyle=j===i?'#14273d':r[2]<0?'#b5472f':'#5ca79b';ctx.fillRect(X(j)-width*.41,Y(0),width*.82,Y(100*r[2])-Y(0))});
+ const r=rows[i];$('window').textContent=r[0]+' 至 '+r[1]+'　累计 '+pct(r[2])+'　最大回撤 '+pct(r[3]);}
+ else{ctx.fillStyle='#cbd7d5';ctx.fillRect(X(i),10,1,h-37);[2,1,0].forEach(k=>{ctx.strokeStyle=colors[k];ctx.lineWidth=k?1.5:2.5;ctx.beginPath();rows.forEach((r,j)=>ctx.lineTo(X(j),Y(r[k])));ctx.stroke();ctx.beginPath();ctx.arc(X(i),Y(rows[i][k]),4,0,Math.PI*2);ctx.fillStyle=colors[k];ctx.fill()});
+ $('read').textContent=dates[i]+'　'+names.map((s,k)=>s+' '+rows[i][k].toFixed(2)).join('　')}
+ c.onpointerdown=e=>{const v=(e.clientX-c.getBoundingClientRect().left-40)/(w-60);$(bar?'month':'day').value=bar?Math.floor(v*N):Math.round(v*(N-1));draw(bar)}
+}
+function worst(){$('month').value=z.windows.map(r=>r[2]).indexOf(Math.min(...z.windows.map(r=>r[2])));draw(true)}
+function show(){
+ z=data[$('case').value];const a=z.MR,r=a.risk,s=z.changes;
+ $('stats').innerHTML=[['合账年化',pct(a.annual)],['最大收盘回撤',pct(r.dd)],['累计净利',money(a.profit)],['去最佳 20 日后',money(a.remove20)]].map(([n,v])=>'<div><span>'+n+'</span><b>'+v+'</b></div>').join('');
+ $('legend').innerHTML=names.map((s,k)=>'<span style="color:'+colors[k]+'">━ '+s+' '+pct(z[['MR','M','R'][k]].annual)+'</span>').join('');
+ $('risk').textContent='合账从 '+r.peak+' 到 '+r.trough+' 回撤 '+money(-r.loss)+' 元，'+r.recovery+' 收复前高。图例为各自年化。';
+ $('change').textContent='合账错过 '+s.lost.n+' 笔，新增 '+s.added.n+' 笔，与两独立账累计利润之和相差 '+money(s.change)+' 元。';
+ $('list').innerHTML=z.items.map(([d,l,k,t,v])=>'<tr><td>'+d+'</td><td>'+(l==='M'?'新券':'不赎回')+'</td><td>'+k+'</td><td>'+t+'</td><td>'+(v>0?'+':'')+v.toFixed(0)+'</td></tr>').join('');
+ document.querySelector('.scroll').scrollTop=0;
+ $('day').max=dates.length-1;$('day').value=dates.length-1;draw(false);worst()
+}
+$('case').onchange=show;$('worst').onclick=worst;$('trough').onclick=()=>{$('day').value=dates.indexOf(z.MR.risk.trough);draw(false)};
+$('day').oninput=()=>draw(false);$('month').oninput=()=>draw(true);window.onresize=()=>{draw(false);draw(true)};show()
+</script></html>
