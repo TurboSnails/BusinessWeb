@@ -103,8 +103,8 @@ export function dailyHero({ tasks, checking, nextReview, rules }: {
       .map(t => t.kind === 'month-end' ? { ...t, note: t.note + scope } : t),
   })
 
-  if (waiting || (checking && !acting)) return build({
-    state: 'checking', lead: '先核对，再下结论', title: '正在核对今天的事项…', body: [verdict.text], line: null, link: null,
+  if (waiting || (checking && top?.tone !== 'risk')) return build({
+    state: 'checking', lead: '先核对，再下结论', title: '正在核对今天的事项…', body: ['正在核对本机记录与持仓资料…'], line: null, link: null,
   }, null, [month])
 
   if (acting) {

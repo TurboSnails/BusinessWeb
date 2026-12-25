@@ -1,7 +1,7 @@
 import { isCalendarDate } from '../../utils/datasetEnvelope'
 import React, { useMemo, useState } from 'react'
 import type { Metric, Point } from './types'
-import { age, stale, staleAfter } from './model'
+import { age, stale, staleAfter } from './marketMetrics'
 import './metricHistory.css'
 
 type Range = 20 | 60 | 'all'

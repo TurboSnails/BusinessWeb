@@ -4,6 +4,7 @@
 // 对所有访客一样显示，不读本机计划；风险标签里点主题，会切回持仓标签只看这个主题。
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate, useNavigationType } from 'react-router-dom'
+import { hold } from '../../../utils/hold'
 import { savedScroll } from '../../../components/ScrollManager'
 import { holdingLink, useCompanyRefIndex } from '../../master-holdings/links'
 import { CHINA_RESERVE, OWNER_LINES, ownerPlanDocument, ownerTiers } from '../ownerPortfolio'
@@ -158,6 +159,9 @@ export function OwnerPortfolioView(): JSX.Element {
       <ModelTrackingView marks={marks} doc={doc} themeFilter={theme} onThemeFilter={setTheme} tiers={tiers} pendingSlot={CHINA_RESERVE} linkFor={linkFor}
         aboveHero={(summary, rows) => {
           const total = sumProfit(rows, 'cumulative')
+          if (marks?.label.startsWith('正在读取')) {
+            return <div aria-hidden="true" className="hold-height" style={hold(140, 100)} />
+          }
           if (!marks?.hasMark || !summary || total?.rate == null) return null
           const gap = (summary.portfolio.totalReturn - summary.bench.QQQ.totalReturn) * 100
           return <PlainCard testId="mp-plain" tone="mid" rows={[]}

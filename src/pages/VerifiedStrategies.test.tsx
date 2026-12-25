@@ -207,11 +207,11 @@ describe('通过检验页', () => {
     expect(screen.getByTestId('lab-defensive-tilt')).toBeTruthy()
   })
 
-  it('旧的 ?tab=sector 链接跳到研究中 · 轮动的板块动量', () => {
+  it('旧的 ?tab=sector 链接跳到研究中 · 轮动的板块动量', async () => {
     vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new Error('offline'))))
     renderAt('/invest/strategy-lab?tab=sector')
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('研究中')
-    expect(screen.getByTestId('lab-sector-rotation')).toBeTruthy()
+    expect(await screen.findByTestId('lab-sector-rotation', {}, { timeout: 10000 })).toBeTruthy()
   })
 
   it('风格轮动页签：两个候选都通过，但写明一直持有正向腿几乎一样好；没有按日复核', () => {

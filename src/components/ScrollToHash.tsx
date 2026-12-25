@@ -63,18 +63,18 @@ export default function ScrollToHash(): null {
       : null
     mo?.observe(document.body, { childList: true, subtree: true })
     const raf = requestAnimationFrame(() => {
-      if (!done) scroll()
+      if (!done && scroll()) mo?.disconnect()
     })
-    const timer = window.setTimeout(() => {
-      mo?.disconnect()
-      if (!done) scroll()
-    }, 3000)
-
+    // 慢网下目标可能随分包或数据稍后出现；用户已主动滚动时不再抢位置。
+    const stop = () => { done = true; mo?.disconnect() }
+    window.addEventListener('wheel', stop, { passive: true, once: true })
+    window.addEventListener('touchmove', stop, { passive: true, once: true })
     return () => {
       done = true
       mo?.disconnect()
       cancelAnimationFrame(raf)
-      window.clearTimeout(timer)
+      window.removeEventListener('wheel', stop)
+      window.removeEventListener('touchmove', stop)
     }
   // 只在路径或锚点变化时重跑；key / navType / search 随同一次导航一起变化
   // eslint-disable-next-line react-hooks/exhaustive-deps

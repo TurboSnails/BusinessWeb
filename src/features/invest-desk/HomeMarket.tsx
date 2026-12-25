@@ -1,10 +1,14 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { ArrowUpRight, ChartLine, ChevronRight, ShieldCheck } from 'lucide-react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { useNearViewport } from '../../hooks/useNearViewport'
+import { hold } from '../../utils/hold'
+import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import { localToday } from '../invest-start/checks'
 import { STRESS_SIGNAL } from '../macro/indicatorRegistry'
 import { tierLabel } from '../macro-posture/composite/timeline/dailyMath'
-import { change, deltaText, headings, loadBoards, number, regions, type Board } from './model'
+import { change, deltaText, headings, number, regions } from './marketMetrics'
+import type { Board } from './model'
+import { loadMarketBoards } from './loadMarketBoards'
 import { useDeskPosture } from './posture'
 import { marketFocus, signalOf, toneNames, type Tone } from './decision'
 import { stressPhase } from '../us-market/stressPhase'
@@ -26,13 +30,18 @@ const SHOWN = 2
 type Slot = { boards?: Board[]; failed?: boolean }
 
 /** children 放在仪表盘与仓位规则之间 */
-export function HomeMarket({ children }: { children?: ReactNode }) {
+export function HomeMarket({ children, enabled = true }: { children?: ReactNode; enabled?: boolean }) {
   const [params,setParams] = useSearchParams()
+  const panel = useRef<HTMLElement>(null)
+  const near = useNearViewport(panel)
+  const { hash } = useLocation()
+  const marketAnchor = hash.startsWith('#hm-') || hash === '#invest-mandate' || hash === '#invest-position-rules'
+  const active = enabled && (near || marketAnchor || params.has('market'))
   const market = regions.find(m=>m===params.get('market')) ?? 'us'
   const [day, setDay] = useState(() => localToday())
   const [attempt, setAttempt] = useState(0)
   const [slots, setSlots] = useState<Record<string, Slot>>({})
-  const posture = useDeskPosture(true, day, 0)
+  const posture = useDeskPosture(active, day, 0)
   const key = market + '|' + day
   // 换市场或换日后，之前打开的详情不再适用
   const [opened, setOpened] = useState<{ key: string; detail: DetailKey }>()
@@ -50,13 +59,13 @@ export function HomeMarket({ children }: { children?: ReactNode }) {
   // 只在没有缓存（或重试）时请求。切换市场会中止上一次请求，旧结果不会覆盖当前。
   const have = !!slots[key]?.boards && attempt === 0
   useEffect(() => {
-    if (have) return
+    if (!active || have) return
     const c = new AbortController()
-    loadBoards(market, day, c.signal, attempt > 0).then(boards => {
+    loadMarketBoards(market, day, c.signal, attempt > 0).then(boards => {
       if (!c.signal.aborted) setSlots(s => ({ ...s, [key]: { boards } }))
     }).catch(() => { if (!c.signal.aborted) setSlots(s => ({ ...s, [key]: { failed: true } })) })
     return () => c.abort()
-  }, [market, day, attempt, key, have])
+  }, [market, day, attempt, key, have, active])
 
   const slot = slots[key]
   const board = slot?.boards?.[0]
@@ -93,7 +102,7 @@ export function HomeMarket({ children }: { children?: ReactNode }) {
     ? tierTones[summary.final] : 'unknown'
 
   return <>
-    <section className="hm" aria-labelledby="hm-title">
+    <section ref={panel} className="hm" aria-labelledby="hm-title">
       <div className="rf-panel hm-panel">
         <header className="rf-panel__bar hm-head">
           <h2 id="hm-title"><Link to={'/invest/dashboard' + (market === 'us' ? '' : deskUrl(market))}>投资决策仪表盘<ChevronRight size={16} aria-hidden="true" /></Link></h2>
@@ -105,7 +114,7 @@ export function HomeMarket({ children }: { children?: ReactNode }) {
             </div>
           </div>
         </header>
-        <div className="hm-dims" id="hm-readings" role="tabpanel" aria-labelledby={'hm-tab-' + market} aria-busy={!slot}>
+        <div className="hm-dims hold-height" style={hold(300, 230)} id="hm-readings" role="tabpanel" aria-labelledby={'hm-tab-' + market} aria-busy={!slot}>
           {!slot && <p role="status" className="hm-note">正在读取{tabName[market]}六维读数…</p>}
           {(slot?.failed || empty) && <p role="alert" className="hm-note">暂时无法读取{tabName[market]}市场数据。
             <button type="button" aria-label="重试六维读数" onClick={() => setAttempt(n => n + 1)}>重试</button></p>}

@@ -72,7 +72,7 @@ function Hero({ hero, rules }: { hero: DailyHero; rules?: DailyRules }) {
         </div>
         {line && <TriggerChart line={line}/>}
       </div>
-      {rules && state !== 'checking' && <dl className="rf-hero__cells">{cells(rules).map(([label, value]) =>
+      {rules && <dl className="rf-hero__cells">{cells(rules).map(([label, value]) =>
         <div className="rf-metric" key={label}><dt className="rf-sub">{label}</dt><dd><b>{value}</b></dd></div>)}</dl>}
     </section>
     {official && <p className="rf-sub dr-basis">{notes.join('')} <Link className="rf-link" to="/invest/strategy">综合策略<ChevronRight size={15} aria-hidden="true"/></Link></p>}
@@ -116,8 +116,8 @@ export function DailyBoard({ tasks, checking, nextReview, rules, candidates, onR
       <div className="rf-panel__bar"><h2>另外留意</h2><p className="rf-sub">{count > 0 && `${count} 件 · `}模拟组合与本机记录 · 本机金额不显示</p></div>
       {rows ? <ul>
         {hero.rest.map(task => <Row key={task.title} to={task.to} title={task.title} note={task.note} {...badge(task)}/>)}
-        {candidates.length > 0 && <CandidateRow items={candidates}/>}
-      </ul> : <p className="rf-row">没有其他事项。</p>}
+        {candidates.length > 0 && (!rules || (!rules.loading && rules.monthEnd)) && <CandidateRow items={candidates}/>}
+      </ul> : <p className="rf-row">{checking ? '正在核对今天的事项…' : '没有其他事项。'}</p>}
       {onRetry && <button type="button" className="rf-btn dr-retry" onClick={onRetry}>重试穿透数据</button>}
     </section>
     {children}

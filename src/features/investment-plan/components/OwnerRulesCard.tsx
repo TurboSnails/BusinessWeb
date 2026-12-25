@@ -1,3 +1,5 @@
+import { useRuleFile, quality, type RefillReading, type RefillFile, lastReading } from './refillReading'
+export { refillShares, useTierShares } from './refillReading'
 // 作者「我的策略」（2026-12-07 作者改定）：宏观攻守 v2.2 定美股股票比例、可转债双低放卫星、谷底回补 + 管理期货补位（L-078 R2）、
 // A 股宽基 ETF「择时 + 只认金叉」（L-003 / L-004 / L-056，信号读 etf-timing-broad.json）。
 // 底部加仓只用③里不借钱的谷底回补（补满到 100%）；借钱加到 1.3 倍的三次检验（L-049 K2、L-060 C1、L-074）都没通过。
@@ -6,9 +8,8 @@ import React, { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { ArrowUp, ChevronRight, RefreshCw } from 'lucide-react'
 import PlainFold from '../../../components/PlainFold'
-import { datasetFreshness, isCalendarDate, parseDatasetMeta } from '../../../utils/datasetEnvelope'
+import { isCalendarDate } from '../../../utils/datasetEnvelope'
 import { tierDef, useCompositePosture, invalidateCompositeCache } from '../../macro-posture/composite/load'
-import { loadDataJson } from '../../../utils/dataJson'
 import { loadCombinedStrategyDataset } from '../../combined-strategy/load'
 import { awaitingOfficial, beijingToday, monthText } from '../../combined-strategy/freshness'
 import { nyClock } from '../../combined-strategy/qqqRisk'
@@ -30,60 +31,6 @@ export function ownerTargetShares(lines = OWNER_LINES): { stocks: number; crypto
 }
 
 type CbondMarket = { latest?: { date?: string; medPremium?: number; pctPremium?: number } }
-
-// undefined 表示请求仍在进行，null 表示读取失败或关键字段不完整。
-function useRuleFile<T>(path: string | null, fetcher?: typeof fetch, attempt = 0) {
-  const [file, setFile] = useState<T | null>()
-  useEffect(() => {
-    let alive = true
-    setFile(undefined)
-    if (!path) return
-    loadDataJson<T>(path, { fetcher, fresh: attempt > 0, timeoutMs: 15_000 })
-      .then(body => { if (alive) setFile(body ?? null) })
-      .catch(() => { if (alive) setFile(null) })
-    return () => { alive = false }
-  }, [path, fetcher, attempt])
-  return file
-}
-
-function quality(file: unknown) {
-  const result = parseDatasetMeta(file)
-  if (!result.success) return ''
-  const freshness = datasetFreshness(result.data)
-  return freshness.stale ? '待更新' : freshness.partial ? '部分缺失' : ''
-}
-
-type RefillWeights = { eq: number; mf: number; cash: number }
-type RefillReading = { m: string; P: 0 | 1; D: 0 | 1; F: 0 | 1; T: 0 | 1; S: 0 | 1; next?: { t: string; refill: 0 | 1; windowOpen?: 0 | 1; R2: RefillWeights } }
-type RefillFile = { readings?: RefillReading[] }
-
-function lastReading(file?: RefillFile | null) {
-  const r = Array.isArray(file?.readings) ? file.readings.at(-1) : undefined
-  const w = r?.next?.R2
-  if (!r || !w || !r.next || !/^\d{4}-(0[1-9]|1[0-2])$/.test(r.next.t) ||
-    ![r.P,r.D,r.F,r.T,r.next.refill].every(flag => flag === 0 || flag === 1) ||
-    ![w.eq, w.mf, w.cash].every(n => Number.isFinite(n) && n >= 0 && n <= 1) ||
-    Math.abs(w.eq + w.mf + w.cash - 1) > 1e-6) return null
-  return r
-}
-
-/** 正式换档的前后两个月，均以规则③实际给出的股票比例为准。 */
-export function refillShares(file: RefillFile | null | undefined, officialDay: string) {
-  if (!file || quality(file) || !Array.isArray(file.readings)) return null
-  const current = lastReading(file)
-  const month = officialDay.slice(0, 7)
-  const nextMonth = new Date(officialDay + 'T00:00:00Z')
-  nextMonth.setUTCDate(1)
-  nextMonth.setUTCMonth(nextMonth.getUTCMonth() + 1)
-  const prior = lastReading({ readings: file.readings.filter(r => r?.next?.t === month) })
-  if (!prior?.next || current?.m !== month || current.next?.t !== nextMonth.toISOString().slice(0, 7)) return null
-  return { previous: prior.next.R2.eq, current: current.next.R2.eq }
-}
-
-export function useTierShares(officialDay: string | null, attempt: number) {
-  const file = useRuleFile<RefillFile>(officialDay ? 'refill-shadow/l086.json' : null, undefined, attempt)
-  return officialDay ? refillShares(file, officialDay) : null
-}
 
 const pct0 = (n: number) => `${Math.round(n * 100)}%`
 

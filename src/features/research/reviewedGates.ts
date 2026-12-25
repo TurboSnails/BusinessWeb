@@ -80,18 +80,22 @@ export function findReviewed(list: readonly ReviewedGate[] | null, code: string)
 }
 
 /** 公司库的新结论，加上不在公司库里的几家。会话内共享缓存；读不到时是 null，页面其余部分照常 */
-export function useReviewedGates(enabled = true): ReviewedGate[] | null {
-  const [list, setList] = useState<ReviewedGate[] | null>(null)
+export function useReviewedGateState(enabled = true) {
+  const [list, setList] = useState<ReviewedGate[] | null>()
   useEffect(() => {
     if (!enabled) return
     let alive = true
     loadDataJson('company-refs.json').then(
       body => { if (alive) setList([...parseReviewedGates(body), ...OUTSIDE_REVIEWS]) },
-      () => { /* 读不到就不提示 */ },
+      () => { if (alive) setList(null) },
     )
     return () => { alive = false }
   }, [enabled])
   return list
+}
+
+export function useReviewedGates(enabled = true): ReviewedGate[] | null {
+  return useReviewedGateState(enabled) ?? null
 }
 
 /** 粗算离便宜价最近的几家，最多还差 within；market 是 us 时含纳指和外国公司 */

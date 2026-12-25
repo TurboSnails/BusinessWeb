@@ -52,6 +52,14 @@ describe('Home', () => {
       vi.setSystemTime(new Date(2026, 11, 8, hour))
       stubFetch(() => new Promise(() => {}))
       const { container } = render(<MemoryRouter><Home /></MemoryRouter>)
+      const hero = container.querySelector('picture.ss-hero__art')!
+      expect(hero.querySelector('source')?.getAttribute('srcset')).toContain(`window-${art}-mobile.webp`)
+      expect(hero.querySelector('img')?.getAttribute('fetchpriority')).toBe('high')
+      for (const image of container.querySelectorAll('.ss-door img, .ss-book__cover img')) {
+        expect(image.getAttribute('loading')).toBe('lazy')
+        expect(Number(image.getAttribute('width'))).toBeGreaterThan(0)
+        expect(Number(image.getAttribute('height'))).toBeGreaterThan(0)
+      }
       expect(container.querySelector('.ss-hero__art')?.classList.contains(`ss-hero__art--${art}`)).toBe(true)
     } finally {
       vi.useRealTimers()
@@ -188,11 +196,11 @@ describe('Home', () => {
     expect(screen.queryByRole('link', { name: /投资入门/ })).toBeNull()
   })
 
-  it('「这个月，规则这样说」列四条规则，链接到我的策略页', () => {
+  it('「这个月，规则这样说」列四条规则，链接到我的策略页', async () => {
     stubFetch(() => new Promise(() => {}))
     render(<MemoryRouter><Home /></MemoryRouter>)
     const box = screen.getByRole('region', { name: '这个月，规则这样说' })
-    const rules = within(box).getAllByRole('listitem')
+    const rules = await within(box).findAllByRole('listitem')
     expect(rules.map(item => within(item).getByRole('link').getAttribute('href'))).toEqual([
       '/invest/my-rules#rule-posture', '/invest/my-rules#rule-cbond',
       '/invest/my-rules#rule-refill', '/invest/my-rules#rule-broad',

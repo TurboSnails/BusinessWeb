@@ -30,6 +30,7 @@ export function useEarningsCalendar(enabled = true): EarningsCalendarState {
   useEffect(() => {
     if (!enabled) return
     if (loaded) { setState({ cal: loaded, loading: false }); return }
+    setState({ cal: null, loading: true })
     const controller = new AbortController()
     void loadEarningsCalendar(controller.signal).then(cal => { if (!controller.signal.aborted) setState({ cal, loading: false }) })
     return () => controller.abort()

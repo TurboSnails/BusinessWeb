@@ -1,14 +1,14 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { datasetErrorText, loadDataJson, loadDataset } from '../utils/dataJson'
 import type { DatasetFreshness } from '../utils/datasetEnvelope'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { Page, PageDataFreshness, TableWrap } from '../components/ui'
 import { PageTitle } from '../components/ui/PageTabs'
 import CandidateButton from '../components/CandidateButton'
 import PlainCard, { type PlainRow } from '../components/PlainCard'
 import SignalReview from '../components/SignalReview'
 import { NewerReview, ReviewLink, RoughNearCard } from '../features/research/ReviewNotes'
-import { gapText, gateText, notCheap, useReviewedGates, type ReviewedGate } from '../features/research/reviewedGates'
+import { gapText, gateText, notCheap, useReviewedGateState, type ReviewedGate } from '../features/research/reviewedGates'
 import { buildAutoDcf } from '../features/dcf/autoDcf'
 import type { PrefillItem, PrefillLibrary } from '../features/dcf/autofill'
 import { buildRadar, dcfHeldOut, RADAR_BOOK, RADAR_RULES, RADAR_VERSION, type Check, type Exclusion, type Lane, type RadarLynch, type RadarResult, type RadarRow, type SideGroup } from '../features/dcf/radar'
@@ -310,6 +310,7 @@ export default function Radar(): JSX.Element {
   const [cycle, setCycle] = useState<CycleReport | null | undefined>(undefined)
   const [market, setMarket] = useUrlTab<MarketFilter>('market', MARKET_FILTERS, 'all')
   const [lane, setLane] = useUrlTab<Lane>('lane', LANES, 'value')
+  const { hash } = useLocation()
   const cand = useCandidates(true)
   const narrow = useNarrow()
 
@@ -346,10 +347,11 @@ export default function Radar(): JSX.Element {
   const inPool = (r: RadarRow) => hasCandidate(cand.items, candMarket(r), r.item.c)
   const total = (m: MarketFilter) => (result ? [...result.value, ...result.growth].filter(r => !dcfHeldOut(r) && (m === 'all' || r.item.m === m)).length : 0)
   // 名单是电脑按规则筛的；其中有些公司已经按最新财报仔细看过，结论写在公司名下面
-  const reviewed = useReviewedGates()
+  const reviewed = useReviewedGateState()
   const reviewOf: ReviewOf = r => reviewed?.find(g => g.code === r.item.c && (['us', 'ndx', 'adr'].includes(g.market) ? 'us' : g.market) === r.item.m)
   const failed = lib === 'error' || lynch === 'error'
 
+  const pending = !failed && (!result || reviewed === undefined || cycle === undefined)
   return (
     <Page className="radar-page">
       <PageTitle>机会雷达</PageTitle>
@@ -357,7 +359,8 @@ export default function Radar(): JSX.Element {
         { label: 'DCF 预填库价格', freshness: fresh.lib.freshness, error: fresh.lib.error },
         { label: '林奇分类 PE', freshness: fresh.lynch.freshness, error: fresh.lynch.error },
       ]} /></div>
-      {result && (() => {
+      {pending && <p role="status" className="hold-height" style={hold(395, 285)}>正在加载预填库与分类数据…</p>}
+      {!pending && result && (() => {
         const value = shortlist(result.value).length, growth = shortlist(result.growth).length
         const all = value + growth
         const seen = [...shortlist(result.value), ...shortlist(result.growth)].map(reviewOf).filter((g): g is ReviewedGate => !!g && notCheap(g))
@@ -416,7 +419,6 @@ export default function Radar(): JSX.Element {
         ))}
       </div>
 
-      {(lib === null || lynch === null) && !failed && <p role="status" className="hold-screen">正在加载预填库与分类数据…</p>}
       {failed && <p role="alert">预填库或分类数据暂时无法加载，请稍后再试。</p>}
 
       {result && (
@@ -478,7 +480,7 @@ export default function Radar(): JSX.Element {
         </p>
       </details>
 
-      <SignalReview />
+      <SignalReview enabled={!pending} targeted={hash.startsWith('#radar-review')} />
     </Page>
   )
 }

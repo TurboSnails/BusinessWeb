@@ -7,7 +7,7 @@ import type { Board } from './model'
 
 const load = vi.hoisted(() => vi.fn())
 const posture = vi.hoisted(() => vi.fn())
-vi.mock('./model', async orig => ({ ...(await orig<typeof import('./model')>()), loadBoards: load }))
+vi.mock('./model', () => ({ loadBoards: load }))
 vi.mock('./posture', () => ({ useDeskPosture: posture }))
 import { HomeMarket } from './HomeMarket'
 
@@ -107,6 +107,7 @@ describe('HomeMarket', () => {
     let slow!: (b: Board[]) => void
     load.mockImplementationOnce(() => new Promise(r => { slow = r }))
     mount()
+    await waitFor(() => expect(load).toHaveBeenCalled())
     fireEvent.click(screen.getByRole('tab', { name: 'QQQ' }))
     await waitFor(() => expect(screen.getByRole('list').getAttribute('aria-label')).toContain('QQQ'))
     slow([board('us', '旧SPY估值')])

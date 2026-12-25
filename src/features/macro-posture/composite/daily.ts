@@ -2,6 +2,7 @@
 // 时间线进入视口（或所在的折叠区展开、变得可见）时才请求；同一次页面会话只请求一次，失败后允许重试。
 import { useEffect, useState, type RefObject } from 'react'
 import { loadDataJson } from '../../../utils/dataJson'
+import { useNearViewport } from '../../../hooks/useNearViewport'
 import type { DailyFile } from './types'
 
 export type DailyState =
@@ -32,32 +33,6 @@ export async function loadDaily(fetcher?: typeof fetch): Promise<DailyFile> {
 }
 
 let cache: Promise<DailyFile> | null = null
-
-/**
- * 元素第一次接近视口时返回 true（之后保持 true）。
- * 收起的折叠区内容没有布局盒，观察器不会报告相交，因此展开前不会触发。
- * 环境不支持 IntersectionObserver 时直接视为可见。
- */
-export function useNearViewport(ref: RefObject<Element | null>, rootMargin = '600px 0px'): boolean {
-  const [near, setNear] = useState(() => typeof IntersectionObserver === 'undefined')
-  useEffect(() => {
-    if (near) return
-    const element = ref.current
-    if (!element || typeof IntersectionObserver === 'undefined') {
-      setNear(true)
-      return
-    }
-    const observer = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) {
-        setNear(true)
-        observer.disconnect()
-      }
-    }, { rootMargin })
-    observer.observe(element)
-    return () => observer.disconnect()
-  }, [near, ref, rootMargin])
-  return near
-}
 
 /** 目标元素接近视口时才请求每日数据。 */
 export function useDaily(ref: RefObject<Element | null>, options: { fetcher?: typeof fetch; rootMargin?: string } = {}): DailyState {

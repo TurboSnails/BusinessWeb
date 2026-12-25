@@ -1,7 +1,7 @@
 import React from 'react'
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter, useLocation, useNavigate, type NavigateFunction } from 'react-router-dom'
-import { describe, expect, it, vi } from 'vitest'
+import { beforeAll, describe, expect, it, vi } from 'vitest'
 import data from '../features/strategy-lab/data/late-cycle.json'
 import daily from '../features/strategy-lab/data/daily-execution.json'
 import vt from '../features/strategy-lab/data/vol-target.json'
@@ -44,6 +44,13 @@ function renderPage(path = '/invest/strategy-lab'): void {
 const at = (tab: string): string => `/invest/strategy-lab?tab=${tab}`
 /** 「按主题」里的二级切换按钮 */
 const topic = (name: RegExp): HTMLElement => within(screen.getByRole('navigation', { name: '主题' })).getByRole('button', { name })
+
+// 以下用例同步核对各主题的大量研究表格，先走一次真实的专题加载。
+beforeAll(async () => {
+  renderPage(at('trend'))
+  await screen.findByTestId('lab-events', {}, { timeout: 10000 })
+  cleanup()
+})
 
 describe('研究中页签', () => {
   it('页头说明不影响仓位，导航里「研究中」为当前页', () => {

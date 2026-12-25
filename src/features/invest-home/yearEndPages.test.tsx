@@ -99,6 +99,9 @@ for (const target of [70, 85]) {
     const pending = close === '2026-12-31' && !frozen
     const official = frozen ? target : 85
     await waitFor(() => {
+      // 档位可以先于持仓显示，后面的断言核对完整的今日事项。
+      expect(home.querySelector('.hh-today')?.getAttribute('data-state')).not.toBe('checking')
+      expect(daily.querySelector('.rf-hero')?.getAttribute('data-state')).not.toBe('checking')
       expect(localPlan.textContent).toContain('建立你的投资计划')
       expect(rules.querySelector('.rules-list')?.getAttribute('aria-busy')).toBe('false')
       expect(home.querySelector('.hh-official')?.textContent).toMatch(pending ? /12 月底的还没出来/ : new RegExp('目标 ' + official + '%'))

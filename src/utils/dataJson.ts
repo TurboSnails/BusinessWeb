@@ -24,6 +24,7 @@ type Fetcher = typeof fetch
 export type LoadDataJsonOptions = {
   /** 调用方自己的中止信号（卸载、页面级超时）；只影响本调用方。 */
   signal?: AbortSignal
+  priority?: RequestPriority
   /** 跳过会话缓存重新请求（仍走 HTTP 的 ETag 确认）；用于“刷新”按钮。进行中的请求仍会复用。 */
   fresh?: boolean
   /** 注入的 fetch（测试用）；每个 fetch 函数有各自独立的缓存。默认用调用时的全局 fetch。 */
@@ -117,8 +118,8 @@ export const RETRY_DELAY_MS = 400
  * 网络抖一下（连接断开，浏览器报 TypeError）或网关临时出错（502 / 503 / 504）时，自动再请求一次。
  * 不重试的话，页面会把一次断线说成「档位缺失」，直到用户手动刷新。超时、404 和内容损坏不重试。
  */
-async function fetchOnceMore(fetcher: Fetcher, url: string, signal: AbortSignal): Promise<Response> {
-  const once = () => fetcher(url, { cache: 'no-cache', signal })
+async function fetchOnceMore(fetcher: Fetcher, url: string, signal: AbortSignal, priority?: RequestPriority): Promise<Response> {
+  const once = () => fetcher(url, { cache: 'no-cache', signal, priority })
   try {
     const response = await once()
     if (![502, 503, 504].includes(response.status)) return response
@@ -135,11 +136,11 @@ async function fetchOnceMore(fetcher: Fetcher, url: string, signal: AbortSignal)
   }
 }
 
-async function request(url: string, kind: Kind, fetcher: Fetcher, timeoutMs: number): Promise<unknown> {
+async function request(url: string, kind: Kind, fetcher: Fetcher, timeoutMs: number, priority?: RequestPriority): Promise<unknown> {
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(new DOMException('请求超时', 'TimeoutError')), timeoutMs)
   try {
-    const response = await fetchOnceMore(fetcher, url, controller.signal)
+    const response = await fetchOnceMore(fetcher, url, controller.signal, priority)
     if (!response.ok) throw new DataJsonError(`HTTP ${response.status}`, response.status)
     if (kind === 'text') return await response.text()
     // 只有 json() 的响应（部分测试替身、旧适配层）照旧直接解析
@@ -200,7 +201,7 @@ function load<T>(kind: Kind, href: string, options: LoadDataJsonOptions): Promis
 
   let pending = store.inflight.get(url)
   if (!pending) {
-    const created = request(href, kind, fetcher, timeoutMs)
+    const created = request(href, kind, fetcher, timeoutMs, options.priority)
     pending = created
     store.inflight.set(url, created)
     created.then(

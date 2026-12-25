@@ -1,4 +1,5 @@
 // 投资首页首屏：左边今天最重要的一件事，右边作者模拟持仓；其余事项折叠在下面一行。取舍全部来自 dailyHero。
+import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { ChevronRight, ClipboardCheck } from 'lucide-react'
 import { OWNER_LINES } from '../investment-plan/ownerPortfolio'
@@ -65,9 +66,12 @@ export function TodayFocus({ hero }: { hero: DailyHero }) {
   </section>
 }
 
-function Today({ day }: { day: string }) {
-  const { owner, book, value } = useDailyOwner(day, { lazyMarkets: true })
+function Today({ day, onDecisionReady }: { day: string; onDecisionReady?: () => void }) {
+  const { owner, book, value, rulesReady } = useDailyOwner(day, { lazyMarkets: true })
   const { tasks, checking, nextReview, primary, result, retry } = useDailyTasks(true, owner)
+  useEffect(() => {
+    if (rulesReady && !checking) onDecisionReady?.()
+  }, [rulesReady, checking, onDecisionReady])
   const hero = dailyHero({ tasks, checking, nextReview, rules: owner.rules })
   const { rest } = hero
   return <>
@@ -79,7 +83,7 @@ function Today({ day }: { day: string }) {
       <summary>
         <span className="rf-mono"><ClipboardCheck className="rf-icon" aria-hidden="true"/></span>
         <span><strong>另外留意{rest.length ? ` ${rest.length} 项` : ''}</strong>
-          <small className="rf-sub">{rest.length ? rest.map(t => t.title).join('；') : '没有其他事项'}</small></span>
+          <small className="rf-sub">{rest.length ? rest.map(t => t.title).join('；') : checking ? '正在核对今天的事项…' : '没有其他事项'}</small></span>
         <ChevronRight className="rf-chevron" size={16} aria-hidden="true"/>
       </summary>
       {rest.length > 0 && <ul>{rest.map(task => <li key={task.title}><Link className="rf-row hh-item" to={task.to}>
@@ -97,7 +101,7 @@ function Today({ day }: { day: string }) {
   </>
 }
 
-export function HomeHero() {
+export function HomeHero({ onDecisionReady }: { onDecisionReady?: () => void }) {
   const day = useLocalDay()
-  return <Today key={day} day={day}/>
+  return <Today key={day} day={day} onDecisionReady={onDecisionReady}/>
 }
