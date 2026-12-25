@@ -1,7 +1,7 @@
 // 同花顺 · ETF资金（/ths-mood/etf）：交易所每日 ETF 份额推算的申购净流入、全市场 ETF 资金排行、中证指数定期调整名单。
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import PlainCard, { type PlainRow } from '../../components/PlainCard'
+import PlainCard from '../../components/PlainCard'
 import PlainFold from '../../components/PlainFold'
 import { EmptyState, LoadError, Page, Segmented, TableWrap } from '../../components/ui'
 import { PageTitle } from '../../components/ui/PageTabs'
@@ -10,6 +10,7 @@ import MoodChart from '../../features/market-mood/MoodChart'
 import MoreRows from '../../features/ths-plain/MoreRows'
 import { CATEGORIES, METHOD, SZSE_FALLBACK, WINDOWS, asThsEtf, splitText, tone, yi, yiShares, type EtfRow, type Rebalance, type ThsEtfData, type Window } from '../../features/ths-etf/model'
 import { loadDataJson } from '../../utils/dataJson'
+import { glueNumbers } from '../../utils/plainWrap'
 import { monthDay } from '../../utils/monthDay'
 import '../../styles/market-mood.css'
 import '../../styles/ths-etf.css'
@@ -17,26 +18,33 @@ import '../../styles/ths-etf.css'
 const RANGES = [{ id: '20', label: '20 日' }, { id: '60', label: '60 日' }]
 const streakText = (x: number | null): string => x === null ? '—' : `${x} 天`
 
-/** 净流入换成「买进 / 卖出」的说法 */
-const flowWord = (x: number | null): string => x === null ? '算不出来' : x === 0 ? '进出相抵' : `${x > 0 ? '进来' : '出去'} ${yi(Math.abs(x), false)}元`
+const flowWord = (x: number | null): string => x === null ? '还算不出' : x === 0 ? '进出相抵' : `净流${x > 0 ? '入' : '出'} ${yi(Math.abs(x), false)}元`
+
+function categorySummary(categories: ThsEtfData['market']['categories']): string {
+  const ranked = categories.flatMap(c => c.flow1 === null ? [] : [{ cat: c.cat, flow1: c.flow1 }]).sort((a, b) => b.flow1 - a.flow1)
+  if (!ranked.length) return '当天各类别还没有数据。'
+  const most = ranked[0], least = ranked[ranked.length - 1]
+  const lines = []
+  if (most.flow1 > 0) lines.push(`${most.cat}类${flowWord(most.flow1)}。`)
+  if (least.flow1 < 0) lines.push(`${least.cat}类${flowWord(least.flow1)}。`)
+  return `这里只算有数据的基金。${lines.join('') || '各类进出相抵。'}`
+}
 
 function Summary({ data }: { data: ThsEtfData }): JSX.Element {
   const partial = data.exchanges?.szse.status === 'unavailable' ? data.broad.partial : undefined
   const total = partial ?? data.broad.total
-  const where = partial ? '上海的' : ''
-  const ranked = data.market.categories.filter(c => c.flow1 !== null).sort((a, b) => (b.flow1 as number) - (a.flow1 as number))
-  const most = ranked[0], least = ranked[ranked.length - 1]
-  const rows: PlainRow[] = [
-    { id: 'd5', label: '近 5 天', word: flowWord(total.flow5), tone: 'mid' },
-    { id: 'd20', label: '近 20 天', word: flowWord(total.flow20), tone: 'mid' },
-    ...(most && (most.flow1 as number) > 0 ? [{ id: 'in', label: '当天进钱最多', word: `${most.cat}类 ${yi(most.flow1, false)}元`, tone: 'mid' as const }] : []),
-    ...(least && (least.flow1 as number) < 0 ? [{ id: 'out', label: '当天出钱最多', word: `${least.cat}类 ${yi(Math.abs(least.flow1 as number), false)}元`, tone: 'mid' as const }] : []),
-  ]
+  const date = monthDay(data.asOf)
+  const daily = data.broad.total.flow1 === null ? `${date}，名单里的大盘指数基金合计还算不出。`
+    : `${date}的大盘指数基金名单。合计${flowWord(data.broad.total.flow1)}。`
+  const shanghai = partial?.flow1 != null ? `上海的基金合计${flowWord(partial.flow1)}。` : ''
   return <PlainCard testId="ths-etf-summary"
-    title={total.flow1 === null ? `${monthDay(data.asOf)}的资金数还算不出来` : `${monthDay(data.asOf)}${where}大盘指数基金，钱净${flowWord(total.flow1)}`}
-    action="只用来看钱往哪儿走，不是买入信号，别跟着追。"
-    rows={rows}
-    note={`这里的基金是能像股票一样买卖的 ETF；大盘指数基金指跟着沪深300 这类大指数的 33 只。钱的进出按基金份额增减推算。${partial ? `深圳的数据还没到，上面三个大盘数只算上海的 ${partial.n} 只。` : ''}`} />
+    title="这页看基金的钱往哪儿走。"
+    action={glueNumbers(`${daily}${shanghai}不用据此买卖。`)}
+    rows={[
+      { id: 'd5', label: '近 5 个交易日', word: flowWord(total.flow5), tone: 'mid' },
+      { id: 'd20', label: '近 20 个交易日', word: flowWord(total.flow20), tone: 'mid' },
+    ]}
+    note={glueNumbers(`钱的进出按基金份额变化估算。看不出是谁买的。${partial ? `深圳数据不全。现有金额只算上海的 ${partial.n} 只。` : ''}`)} />
 }
 
 function RankTable({ title, rows, win }: { title: string; rows: EtfRow[]; win: Window }): JSX.Element {
@@ -114,8 +122,9 @@ export default function ThsEtf(): JSX.Element {
   const top = <T extends { flow1: number | null }>(xs: T[]): T | undefined => xs.filter(x => x.flow1 !== null).sort((a, b) => (b.flow1 as number) - (a.flow1 as number))[0]
   const topIndex = data ? top(data.broad.byIndex) : undefined
   const indexPlain = topIndex ? `当天${topIndex.index}这一组进钱最多（${yi(topIndex.flow1)}元）。` : '当天各指数的数还算不出来。'
-  const topCat = data ? top(data.market.categories) : undefined
-  const categoryPlain = topCat ? `当天${topCat.cat}类进钱最多（${yi(topCat.flow1)}元）。` : '当天各类别的数还算不出来。'
+  const broadFlow = data?.broad.total.flow20
+  const broadPlain = broadFlow == null ? '现有数据不全。近 20 个交易日合计流入还是流出，还算不出。'
+    : `近 20 个交易日合计${flowWord(broadFlow)}。`
   const topFund = data ? category?.rank.d1.inflow[0] : undefined
   const rankPlain = topFund ? `当天${cat}类里，${topFund.name}进钱最多。` : '按类别看哪些基金进钱多、出钱多。'
   return (
@@ -129,13 +138,13 @@ export default function ThsEtf(): JSX.Element {
         <p className="mm-method">数据日期：{data.asOf}。{szseMissing ? '深圳那边的数据还没拿到，下面先只算上海的；拿到后会自动补上。' : ''}</p>
         <Summary data={data} />
 
-        <PlainFold id="ths-etf-broad" title="宽基 ETF 申购净流入（国家队 ETF 口径）" plain={`大盘指数基金近 20 天${partial ? '（只算上海的）' : ''}，钱净${flowWord((partial ?? data.broad.total).flow20)}。`}>
-          <p className="mm-method">33 只主流宽基 ETF 合计；按份额变化推算，不代表一定是国家队资金。金额单位：亿元。</p>
+        <PlainFold id="ths-etf-broad" title={<>名单里的 <span className="nowrap-unit">{data.broad.list.length} 只</span>大盘指数基金</>} plain={glueNumbers(broadPlain)}>
+          <p className="mm-method">按份额变化估算，看不出买家是谁。金额单位是亿元。</p>
           {!partial && <dl className="te-summary">{([['当日', data.broad.total.flow1], ['近 5 日', data.broad.total.flow5], ['近 20 日', data.broad.total.flow20]] as const).map(([label, v]) => <div key={label}><dt>{label}</dt><dd className={tone(v)}>{yi(v)}</dd></div>)}
             <div><dt>名单合计规模</dt><dd>{yi(data.broad.total.scale, false)}</dd></div></dl>}
           {partial && <dl className="te-summary" aria-label={`仅沪市 ${partial.n} 只合计`}>{([['当日（仅沪市）', partial.flow1], ['近 5 日（仅沪市）', partial.flow5], ['近 20 日（仅沪市）', partial.flow20]] as const).map(([label, v]) => <div key={label}><dt>{label}</dt><dd className={tone(v)}>{yi(v)}</dd></div>)}
             <div><dt>沪市 {partial.n} 只规模</dt><dd>{yi(partial.scale, false)}</dd></div></dl>}
-          {partial && <p className="mm-method">上面只加总名单里上海的 {partial.n} 只，不是全部 33 只。</p>}
+          {partial && <p className="mm-method">这里只算上海的 <span className="nowrap-unit">{partial.n} 只</span>基金。</p>}
           <Segmented items={RANGES} value={range} onChange={setRange} label="历史范围" />
           <MoodChart label="宽基 ETF 每日申购净流入" kind="bar" colorBy="sign" points={history.map(h => ({ date: h.date, value: h.flow === null ? null : h.flow / 1e8 }))} format={v => `${v.toFixed(1)} 亿`} refs={[{ value: 0, label: '零' }]} />
           <p className="mm-method">每天的净额，不是累计值；红柱为净申购、绿柱为净赎回；缺失日期不补零。{METHOD.broad}</p>
@@ -170,7 +179,7 @@ export default function ThsEtf(): JSX.Element {
           <p className="mm-method">{METHOD.window}</p>
         </PlainFold>
 
-        <PlainFold id="ths-etf-category" title="按类别汇总" plain={categoryPlain}>
+        <PlainFold id="ths-etf-category" title="按类别汇总" plain={glueNumbers(categorySummary(data.market.categories))}>
           <p className="mm-method">{szseMissing ? '仅沪市（深交所份额暂缺）' : '沪深两市'} {data.market.n} 只非货币 ETF；类别合计只加总有数据的产品，「有数据」列给出覆盖只数。</p>
           <TableWrap label="ETF 按类别汇总" stickyFirst>
             <table className="mm-table te-table">

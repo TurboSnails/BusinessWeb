@@ -7,7 +7,7 @@ describe('大白话卡片怎么换行', () => {
     const html = (text: string): string => renderToStaticMarkup(<>{glueNumbers(text)}</>)
     expect(html('大师们看的数据，8 条要小心')).toBe('大师们看的数据，<span class="nowrap-unit">8 条</span>要小心')
     expect(html('赚 2.50% 左右')).toBe('赚 <span class="nowrap-unit">2.50% 左</span>右')
-    for (const unit of ['万亿元', '亿元', '万元', '美元', '分钟', '个百分点']) {
+    for (const unit of ['万亿元', '亿港元', '亿元', '万元', '美元', '分钟', '个百分点']) {
       expect(html(`约 2.50 ${unit}`)).toBe(`约 <span class="nowrap-unit">2.50 ${unit}</span>`)
     }
     expect(html('SMH 每年多赚')).toBe('SMH 每年多赚')

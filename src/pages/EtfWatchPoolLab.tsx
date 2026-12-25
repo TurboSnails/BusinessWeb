@@ -4,6 +4,7 @@ import PlainCard from '../components/PlainCard'
 import { Card, EmptyState, Page, TableWrap } from '../components/ui'
 import { asWatchPool, fmtPct, PLAN_LABEL, type WatchPool } from '../features/etf-watch-pool/model'
 import '../features/etf-flow/etf-flow.css'
+import { monthDay } from '../utils/monthDay'
 import { loadDataJson } from '../utils/dataJson'
 
 
@@ -31,8 +32,8 @@ export default function EtfWatchPoolLab(): JSX.Element {
     <Page title="行业观察池（实验）">
       <PlainCard
         testId="watch-pool-plain"
-        title="这页只是试验，不用管"
-        action="不要照着买。"
+        title={data?.asOf ? `${monthDay(data.asOf)}留下了 ${data.items.length} 只行业基金的研究记录。` : '行业基金研究记录'}
+        action="现在不用操作。"
         rows={[
           { id: 'proof', label: '照着买能多赚吗', word: '没有证据', tone: 'bad' },
           { id: 'fresh', label: '数字停在', word: data?.asOf ?? '……', tone: 'mid' },
@@ -43,6 +44,7 @@ export default function EtfWatchPoolLab(): JSX.Element {
       {error && <EmptyState title="无法加载">{error}</EmptyState>}
       {data && (
         <Card title={`${data.items.length} 只`} as="section" description="按过去的数据算：一年大约涨多少，中途最多跌多少。灰字的上市不满三年，不能当真。">
+          <p className="etf-flow__note etf-lab-swipe">向左滑动表格，看上市年数和详情。</p>
           <TableWrap label="行业观察池" stickyFirst>
             <table className="ui-table etf-lab-table">
               <thead>

@@ -23,8 +23,8 @@ const tone = (v?: number) => (v == null || !Number.isFinite(v) || v === 0 ? unde
 /** 和一直拿着比：只换说法，数字来自回测结果 */
 function versus(full?: PlanBacktest): string {
   if (!full || full.hold == null || !Number.isFinite(full.total) || !Number.isFinite(full.hold)) return '行情太短，算不出来'
-  const more = full.total > full.hold ? '比一直拿着赚得多' : full.total < full.hold ? '没有一直拿着赚得多' : '和一直拿着一样'
-  return `${more}（${pct(full.total, true)} 对 ${pct(full.hold, true)}），最多跌过 ${pct(Math.abs(full.mdd))}`
+  const earned = (v: number) => v === 0 ? '不赚不亏' : `累计${v > 0 ? '赚' : '亏'} ${pct(Math.abs(v))}`
+  return `按规则${earned(full.total)}。一直拿着${earned(full.hold)}。按规则最多跌过 ${pct(Math.abs(full.mdd))}`
 }
 
 type Bundle = {
@@ -105,6 +105,9 @@ export default function EtfSignalPlansLab(): JSX.Element {
     }))
   }, [bundle])
 
+  // 三种规则共用同一段行情与预热期。
+  const period = bundle?.full.cyb
+
   function run() {
     const next = input.trim()
     if (!/^\d{6}$/.test(next)) { setError('请输入六位 ETF 代码'); return }
@@ -120,22 +123,22 @@ export default function EtfSignalPlansLab(): JSX.Element {
 
   return (
     <Page title="三方案回测（实验）">
-      <PageToolbar note="输入一只 ETF 的代码，看三种买卖规则在它身上过去表现怎样。不发提醒。" />
-      {bundle && load === 'ok' && <PlainCard testId="etf-plans-card" title="这是历史测试，照着做不保证赚钱"
-        action="不用照着买卖。想换一只基金，在下面输代码再点「回测」。"
-        rows={bundle.plans.map(p => ({ id: p.key, label: p.name, word: `${versus(bundle.full[p.key])}。现在${p.holding ? '持有' : '空仓'}`, tone: 'mid' as const }))}
-        note={`${name || code} 的全部历史，已扣买卖成本。`} />}
+      <PageToolbar note="输入基金代码，就能比较过去不同买卖规则的结果。" />
+      <form className="lab-hub-links lab-hub-links--center etf-lab-form" onSubmit={e => { e.preventDefault(); run() }}>
+        <label>代码 <input value={input} onChange={e => setInput(e.target.value)} maxLength={6} inputMode="numeric" /></label>
+        <button type="submit" className="btn-ghost">回测</button>
+        {name ? <span>{name}（{code}）</span> : <span className="etf-flow__note">{code}</span>}
+      </form>
+      {bundle && load === 'ok' && <PlainCard testId="etf-plans-card" title={`这里比较基金 ${code} 的 ${bundle.plans.length} 种买卖规则。`}
+        action={<>{period && <>测试从 <span className="nowrap-unit">{period.first}</span> 到 <span className="nowrap-unit">{period.last}</span>。</>}你现在不用操作。</>}
+        rows={bundle.plans.map(p => ({ id: p.key, label: p.name, word: `${versus(bundle.full[p.key])}。规则最后一天${p.holding ? '持有这只基金' : '没有持有'}。`, tone: 'mid' as const }))}
+        note="结果已扣掉买卖成本。" />}
       <Callout tone="warn" title="观察中 · 不是买卖指令">
         过去表现好不代表以后也好。
       </Callout>
       <details className="etf-lab-rule"><summary>怎么算的</summary>
         <p>每次全部买入或全部卖出，买卖各扣 0.1% 成本，上市后前 120 个交易日只用来算指标。日线用腾讯行情按分红比例复权（2026-11-30 起；此前为后复权，即加法复权，2026 年有 6 / 8 天择时读数与比例复权相反，见 L-095）。逐年 = 每个自然年单独回测（不足 120 个交易日不计）；年化要满一年才算。</p>
       </details>
-      <form className="lab-hub-links lab-hub-links--center etf-lab-form" onSubmit={e => { e.preventDefault(); run() }}>
-        <label>代码 <input value={input} onChange={e => setInput(e.target.value)} maxLength={6} inputMode="numeric" /></label>
-        <button type="submit" className="btn-ghost">回测</button>
-        {name ? <span>{name}（{code}）</span> : <span className="etf-flow__note">{code}</span>}
-      </form>
       {load === 'loading' && <p role="status">拉取日线并回测中…</p>}
       {load === 'error' && <EmptyState title="这次没算出来">{error}</EmptyState>}
       {bundle && (

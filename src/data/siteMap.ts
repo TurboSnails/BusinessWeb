@@ -281,12 +281,10 @@ export const INVEST_DESKS: InvestDesk[] = [
       },
       {
         id: 'lab-observe', title: 'ETF 择时实验',
-        hint: '先看对照方案，再看各指数的历史样本。',
+        hint: '看规则怎样模拟买卖，再比较过去的结果。',
         links: [
           { path: '/lab/etf-timing', label: '择时实验', short: '跟踪金叉规则的模拟表现', desc: '一条 ETF 择时规则的样本外与影子运行观察；未验证，不是买卖指令' },
           { path: '/lab/etf-signal-plans', label: '三方案回测', short: '比较三种信号的逐年表现', desc: '对单只 ETF 跑三套研究口径波段方案的全历史与逐年回测；不并入网格主流程', minor: true },
-          { path: '/lab/etf-macd-good', label: '创业板择时名单', short: '回看创业板 ETF 择时表现', desc: '朋友研究按历史表现筛出的创业板择时 ETF 名单（历史回看）；本站检验 L-003 显示按 MACD 挑的名单本身没有预测力，只作观察；独立入口，不默认写入复盘', minor: true },
-          { path: '/lab/etf-hs300-timing', label: '沪深300择时名单', short: '回看沪深300 ETF 样本', desc: '朋友研究按历史表现筛出的沪深300择时 ETF 名单（历史回看）；本站检验 L-003 显示按 MACD 挑的名单本身没有预测力，只作观察；独立入口，不默认写入复盘', minor: true },
         ],
       },
       {
@@ -295,7 +293,6 @@ export const INVEST_DESKS: InvestDesk[] = [
         links: [
           { path: '/lab/etf-flow', label: 'ETF 资金流', short: '对比全市场与宽基申购净流入', desc: '同花顺原口径全市场与宽基 ETF 日度申购净流入，叠加上证指数；实验观察，不是买卖指令' },
           { path: '/lab/etf-uptrend', label: 'ETF 主升浪', short: '看新入池标的与历史涨幅', desc: '同花顺主升浪每日快照：趋势回踩、新入池、分类筛选、历史上涨区间与 AI 原因、倒推历史；来源非自有模型，观察中' },
-          { path: '/lab/etf-watch-pool', label: '行业观察池', short: '跟踪高波动行业 ETF 信号', desc: '研究导出的行业观察池：只显示历史对照与方案标签，不并入复盘、不发提醒', minor: true },
         ],
       },
     ],
@@ -333,6 +330,9 @@ export const INVEST_DESKS: InvestDesk[] = [
           { path: '/trading-philosophy', label: '道与术（短线策略）', short: '早期短线方法', desc: '早期短线交易体系', archived: '已舍弃：早期的短线买卖办法，要天天盯盘。现在不用了，只留着存档。' },
           { path: '/investment-strategy', label: '综合投资策略框架', short: '旧版资产配置框架', desc: '巴菲特 · 邓普顿 · 双阶段轮动', archived: '已舍弃：旧办法，现在不用了，只留着存档。现在照「我的策略」做。' },
           { path: '/mainland-investment-targets', label: 'A 股观察池（AI 扩散）', short: '历史 A 股主题名单', desc: '2026 年 1 月的 AI 主题标的清单', archived: '已舍弃：旧名单，已经过期，里面的买卖说法和预测数字都不要照着做，只留着存档。' },
+          { path: '/lab/etf-macd-good', label: '创业板择时名单', short: '回看创业板 ETF 择时表现', desc: '朋友研究按历史表现筛出的创业板择时 ETF 名单（历史回看）；本站检验 L-003 显示按 MACD 挑的名单本身没有预测力，只作观察；独立入口，不默认写入复盘', archived: '这份研究名单已停止更新。只留着存档。' },
+          { path: '/lab/etf-hs300-timing', label: '沪深 300 择时名单', short: '回看沪深 300 历史名单', desc: '朋友研究按历史表现筛出的沪深300择时 ETF 名单（历史回看）；本站检验 L-003 显示按 MACD 挑的名单本身没有预测力，只作观察；独立入口，不默认写入复盘', archived: '这份研究名单已停止更新。只留着存档。' },
+          { path: '/lab/etf-watch-pool', label: '行业观察池', short: '回看行业基金旧名单', desc: '研究导出的行业观察池：只显示历史对照与方案标签，不并入复盘、不发提醒', archived: '这份研究名单已停止更新。只留着存档。' },
         ],
       },
     ],
@@ -372,6 +372,8 @@ const LEGACY_DESK_TITLE: Record<string, string> = {
 
 /** 并入别页、改过名或常被换个说法找的页面：旧页名与用途词 */
 const PAGE_ALIASES: Record<string, string[]> = {
+  '/lab/etf-macd-good': ['创业板择时优选'],
+  '/lab/etf-hs300-timing': ['沪深300择时名单', '沪深300择时优选'],
   '/invest/my-plan': ['我的持仓', '作者模拟持仓', 'wdcc'],
   '/invest/macro-masters': ['顶级投资人', '六位精简版', '大师持仓', '宏观框架'],
   '/candidates': ['观察池', '自选'],

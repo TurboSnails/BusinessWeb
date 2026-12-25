@@ -11,6 +11,7 @@ import StockTable, { type Col } from '../../features/kpl-daban/StockTable'
 import MoreRows from '../../features/ths-plain/MoreRows'
 import { METHOD, SKIPPED, ahFxLine, asThsHk, hkd, hkdYi, signed, sumLast, tone, type AhRow, type HoldRow, type ShortRow, type ThsHkData, type TopTrade } from '../../features/ths-hk/model'
 import { loadDataJson } from '../../utils/dataJson'
+import { glueNumbers } from '../../utils/plainWrap'
 import { monthDay } from '../../utils/monthDay'
 import '../../styles/market-mood.css'
 import '../../styles/kpl-daban.css'
@@ -63,17 +64,18 @@ function Summary({ data }: { data: ThsHkData }): JSX.Element {
   const { south, ah, holdings, short } = data
   const net = south ? south.history[south.history.length - 1].net : null
   const rows: PlainRow[] = [
+    { id: 'south', label: south ? glueNumbers(`${monthDay(south.asOf)}内地买卖`) : '内地买卖', word: southWord(net), tone: 'mid' },
     { id: 'south20', label: '内地钱近 20 天', word: south ? southWord(sumLast(south.history, 20)) : '这次没拿到', tone: 'mid' },
     { id: 'ah', label: '同一公司两地比价', word: ah ? ahWord(ah.index.stats.close) : '这次没拿到', tone: 'mid' },
-    { id: 'short', label: '成交里赌跌的占', word: short ? `${short.market.ratio.toFixed(2)}%` : '这次没拿到', tone: 'mid' },
-    { id: 'hold', label: '内地持股加得最多', word: holdings?.ratioUp[0]?.name ?? '—', tone: 'mid' },
+    { id: 'short', label: '卖空占港股成交额', word: short ? `${short.market.ratio.toFixed(2)}%` : '这次没拿到', tone: 'mid' },
+    { id: 'hold', label: holdings?.ratioUp[0] ? '持股比例增加最多' : '内地持股', word: holdings?.ratioUp[0]?.name ?? (holdings ? '当天没有股票的持股比例上升' : '当天持股数据还没拿到'), tone: 'mid' },
   ]
-  const dates = [['内地买卖', south?.asOf], ['两地比价', ah?.asOf], ['持股', holdings?.asOf], ['赌跌', short?.asOf]].filter(x => x[1]).map(([k, v]) => `${k} ${v}`).join('，')
+  const dates = [['内地买卖', south?.asOf], ['两地比价', ah?.asOf], ['持股', holdings?.asOf], ['卖空', short?.asOf]].filter(x => x[1]).map(([k, v]) => `${k} ${v}`).join('。')
   return <PlainCard testId="ths-hk-summary"
-    title={!south && !ah && !holdings && !short ? '还没有今天的数据' : net === null || !south ? '内地的钱买卖港股多少，还没有数' : `${monthDay(south.asOf)}，内地的钱${net < 0 ? '净卖出' : '净买入'}港股 ${hkdYi(Math.abs(net), false)}港元`}
-    action="只用来看钱往哪儿走，不是买入信号。卖空比例高说明很多人赌它跌，先弄清原因。"
+    title="这页看内地资金怎样买卖港股。"
+    action="你不用跟着买卖。"
     rows={rows}
-    note={dates ? `各项日期不一定相同：${dates}。赌跌指卖空（借股票来卖，跌了才赚）。` : undefined} />
+    note={dates ? `各项日期可能不同。${dates}。卖空是先借股票卖出，再买回来还。` : '当天的数据还没拿到。'} />
 }
 
 function SouthSection({ data }: { data: NonNullable<ThsHkData['south']> }): JSX.Element {

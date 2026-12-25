@@ -19,7 +19,7 @@ export function openAround(el: Element | null | undefined): void {
  */
 export default function PlainFold({ id, title, plain, className, defaultOpen = false, testId, children }: {
   id: string
-  title: string
+  title: React.ReactNode
   plain: React.ReactNode
   className?: string
   defaultOpen?: boolean

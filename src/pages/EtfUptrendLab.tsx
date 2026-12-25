@@ -4,13 +4,14 @@ import { Link } from 'react-router-dom'
 import { ChevronDown } from 'lucide-react'
 import PlainCard from '../components/PlainCard'
 import PlainFold from '../components/PlainFold'
-import { Callout, TableWrap, LoadError, Page, PageToolbar } from '../components/ui'
+import { TableWrap, LoadError, Page } from '../components/ui'
 import {
   asDay, asDetailMap, asIndex, asReconstructed, bit, filterRows, latestPeriod, loadFilters, loadSort, loadWatch,
   missingCats, nextSort, reconDays, reconMembers, saveFilters, saveSort, saveWatch, securityCode, sortRows, tabCount, TABS,
   type Day, type Detail, type Filters, type Reconstructed, type SortKey, type SortState, type UptrendIndex,
 } from '../features/etf-uptrend/model'
 import { DataJsonError, loadDataJson } from '../utils/dataJson'
+import { monthDay } from '../utils/monthDay'
 import '../features/etf-uptrend/etf-uptrend.css'
 
 const DIR = 'etf-uptrend/'
@@ -177,8 +178,8 @@ export default function EtfUptrendLab(): JSX.Element {
       {!waiting && index && meta && (
         <div className="up-summary" aria-live="polite">
           <PlainCard testId="up-plain"
-            title={meta.n.all == null ? '这天名单有多少只还不清楚' : `同花顺认为有 ${meta.n.all} 只 ETF 正在大涨阶段`}
-            action="你不用做任何事。这是别人家的名单，不是买卖指令。"
+            title={`同花顺 ${monthDay(meta.asof ?? meta.d)}的名单${meta.n.all == null ? '还不知道有多少只基金' : `收录了 ${meta.n.all} 只基金`}。`}
+            action="名单留着以后对照。你不用跟着买。"
             rows={[
               { id: 'retr', label: '涨途中回落（趋势回踩）', word: `${meta.n.trend_retracement ?? '—'} 只`, tone: 'mid' },
               { id: 'new', label: '刚收进名单（新入池）', word: `${meta.n.new_pool ?? '—'} 只`, tone: 'mid' },
@@ -188,9 +189,6 @@ export default function EtfUptrendLab(): JSX.Element {
             note={`采集时间 ${fmtT(meta.at)}。`} />
         </div>
       )}
-
-      <PageToolbar note="同花顺「主升浪」完整存档：名单、历史上涨区间、AI 上涨原因、倒推历史。来源非自有模型；名单会事后改写。" />
-      <Callout tone="warn" title="外部名单 · 观察中">不是自有信号、不是买卖指令。本站未接实时补拉接口，以定时采集存档为准。</Callout>
 
       <div className="up-banners">
         {lr?.status === 'failed' && (
@@ -455,8 +453,9 @@ export default function EtfUptrendLab(): JSX.Element {
         </details>
       </section>
 
-      <PlainFold id="up-limit" title="口径与限制" plain="名单是别人家的，可能事后改，本站没有独立核实。" className="up-notes">
+      <PlainFold id="up-limit" title="口径与限制" plain="名单由同花顺选出，事后可能会改。" className="up-notes">
         <ul>
+          <li>本站定时保存名单。刷新页面也不会实时补取。</li>
           <li>「来源截止日」取在池 ETF 当前上涨区间截止日的最大值；快照按它命名（行情日）。周末再采只覆盖同一行情日。</li>
           <li>今日涨幅、盘中累计涨幅等需登录指标，这里不采集也不冒充。</li>
           <li>区间与 AI 上涨原因来自同花顺公开接口，数值为来源原值，未独立核实；「区间涨幅」是从区间起始日前一交易日收盘到区间止日收盘的涨幅，不等于 App 里的盘中累计涨幅。</li>

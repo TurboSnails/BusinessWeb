@@ -7,22 +7,24 @@ import PlainFold from '../components/PlainFold'
 import { PageTabs } from '../components/ui/PageTabs'
 import { EtfFlowChart } from '../features/etf-flow/EtfFlowChart'
 import { asEtfFlow, type EtfFlowData } from '../features/etf-flow/model'
+import { monthDay } from '../utils/monthDay'
+import { glueNumbers } from '../utils/plainWrap'
 import { useUrlTab } from '../hooks/useUrlTab'
 import '../features/etf-flow/etf-flow.css'
 
 type Scope = 'all' | 'broad'
 const SCOPES = ['all', 'broad'] as const
 
-/** 「流进 12.30 亿元」；正负号换成说法，不只靠颜色 */
-const moved = (v: number | null): string => (v == null ? '暂无数据' : v === 0 ? '没进没出' : `${v > 0 ? '流进' : '流出'} ${Math.abs(v).toFixed(2)} 亿元`)
-/** 标题用的约数：「流进约 159 亿元」「流进约 1.01 万亿元」 */
-const movedAbout = (v: number): string => {
+const moved = (v: number | null): string => v === null ? '数据不全' : v === 0 ? '申购和赎回一样多' : `${v > 0 ? '净流入' : '净流出'} ${Math.abs(v).toFixed(2)} 亿元`
+
+function dailyFlow(v: number | null): string {
+  if (v === null) return '还没有数据'
+  if (v === 0) return '申购和赎回一样多'
   const n = Math.abs(v)
-  if (n < 0.5) return '几乎没进没出'
-  return `${v > 0 ? '流进' : '流出'}约 ${n >= 10000 ? `${(n / 10000).toFixed(2)} 万` : `${Math.round(n)} `}亿元`
+  const amount = n < 0.5 ? '不到半亿元' : n >= 10000 ? `约 ${(n / 10000).toFixed(2)} 万亿元` : `约 ${Math.round(n)} 亿元`
+  return `${v > 0 ? '申购比赎回' : '赎回比申购'}多${amount}`
 }
-const dayCn = (d: string): string => `${Number(d.slice(5, 7))} 月 ${Number(d.slice(8, 10))} 日`
-const SCOPE_NAME: Record<Scope, string> = { all: '全部 A 股基金', broad: '大盘指数基金（宽基）' }
+const SCOPE_NAME: Record<Scope, string> = { all: 'A 股 ETF', broad: '大盘指数 ETF' }
 
 export function EtfFlowView({ data, failed = false }: { data: EtfFlowData | null; failed?: boolean }): JSX.Element {
   const [scope, setScope] = useUrlTab<Scope>('tab', SCOPES, 'all')
@@ -50,12 +52,12 @@ export function EtfFlowView({ data, failed = false }: { data: EtfFlowData | null
           {data.sample && <Callout tone="warn" title="示例数据">本页展示样本快照。</Callout>}
           <PlainCard
             testId="etf-flow-plain"
-            title={`${SCOPE_NAME[scope]}：${k.yesterday == null ? `${dayCn(lastDate)}没有数据` : `${dayCn(lastDate)}${movedAbout(k.yesterday)}`}，${k.cum60 == null ? '近 60 个记录日数据不全' : `近 60 个记录日合计${movedAbout(k.cum60)}`}`}
-            action="不用做什么。这不是买卖信号，只当背景看。"
+            title={`这页看 ${SCOPE_NAME[scope]} 的申购和赎回。`}
+            action={glueNumbers(`${monthDay(lastDate)}，${dailyFlow(k.yesterday)}。你不用跟着买卖。`)}
             rows={[
               { id: 'last', label: `最近一天（${lastDate}）`, word: moved(k.yesterday), tone: 'mid' },
               { id: 'cum', label: '近 60 个记录日合计', word: moved(k.cum60), tone: 'mid' },
-              { id: 'span', label: '从哪天到哪天', word: `${dayCn(startDate!)}至 ${dayCn(lastDate)}`, tone: 'mid' },
+              { id: 'span', label: '从哪天到哪天', word: `${monthDay(startDate!)}至 ${monthDay(lastDate)}`, tone: 'mid' },
               { id: 'covered', label: '有数据的天数', word: `${k.covered}/60 日`, tone: 'mid' },
             ]}
           />

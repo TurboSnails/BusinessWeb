@@ -46,12 +46,25 @@ describe('港股通与AH 页', () => {
   })
   it('顶部卡片：内地钱买卖港股由数据算出', async () => {
     stub(hkFixture()); renderPage()
-    expect((await screen.findByTestId('ths-hk-summary')).textContent).toContain('11 月 17 日，内地的钱净买入港股 22.04 亿港元')
+    const card = await screen.findByTestId('ths-hk-summary')
+    expect(card.textContent).toContain('11 月 17 日内地买卖净买入 22.04 亿港元')
+    expect(card.textContent).toContain('卖空占港股成交额20.06%')
+    expect(card.textContent).toContain('持股比例增加最多港股1')
+  })
+  it('区分持股没有增加和没有拿到数据', async () => {
+    const x = hkFixture()
+    x.holdings!.ratioUp = []
+    stub(x); renderPage()
+    expect((await screen.findByTestId('ths-hk-summary')).textContent).toContain('当天没有股票的持股比例上升')
+    cleanup()
+    x.holdings = null
+    stub(x); renderPage()
+    expect((await screen.findByTestId('ths-hk-summary')).textContent).toContain('当天持股数据还没拿到')
   })
   it('四块都没有时卡片写还没有数据；加载失败时不出结论', async () => {
     const x = hkFixture(); x.south = null; x.short = null; x.ah = null
     stub(x); renderPage()
-    expect((await screen.findByTestId('ths-hk-summary')).textContent).toContain('内地的钱买卖港股多少，还没有数')
+    expect((await screen.findByTestId('ths-hk-summary')).textContent).toContain('内地买卖算不出来')
     cleanup()
     stub(null); renderPage()
     await screen.findByRole('alert')

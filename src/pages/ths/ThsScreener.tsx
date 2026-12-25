@@ -13,6 +13,7 @@ import StockTable, { num, pct, tone, type Col } from '../../features/kpl-daban/S
 import MoreRows from '../../features/ths-plain/MoreRows'
 import { METHOD, asThsScreener, byIndustry, rowsOf, snapRowsOf, type BreadthDay, type Preset, type Row, type Snapshot, type SnapRow, type ThsScreenerData } from '../../features/ths-screener/model'
 import { loadDataJson } from '../../utils/dataJson'
+import { glueNumbers } from '../../utils/plainWrap'
 import { monthDay } from '../../utils/monthDay'
 import '../../styles/market-mood.css'
 import '../../styles/kpl-daban.css'
@@ -101,11 +102,13 @@ function PresetDetail({ p, data }: { p: Preset; data: ThsScreenerData }): JSX.El
     { key: 'dev20', label: '较 MA20', num: true, render: r => pct(r.dev20), sort: r => r.dev20, cls: r => tone(r.dev20) },
     { key: 'rsi', label: 'RSI(14)', num: true, render: r => num(r.rsi, 1), sort: r => r.rsi },
   ]
+  const averages = p.id === 'bull' ? p.formula.split('，')[0].match(/MA(\d+)/g)?.map(ma => ma.slice(2)) : undefined
   const hist = p.history.map(h => h.count)
   return <>
     <h3 className="ts-h3">{p.label}：{p.count} 家</h3>
     <p className="mm-method">参与判定 {p.eligible} 只 · 近 {p.history.length} 个交易日平均 {num(avg(hist), 0)} 家</p>
     <p className="ts-formula"><strong>公式</strong>{p.formula}</p>
+    {!!averages?.length && <p className="mm-method">{glueNumbers(`当天收盘价高于 ${averages[0]} 天均价。依次看 ${averages.map(n => n + ' 天').join('、')}的均价。前一个都比后一个高。`)}</p>}
     <MoodChart label={`${p.label} 近 ${p.history.length} 日命中家数`} kind="bar" points={p.history.map(h => ({ date: h.date, value: h.count }))} format={v => `${Math.round(v)} 家`} />
     <p className="mm-method">每天按同一公式对当天收盘数据重算的命中家数，柱色按较前一日增减（红增绿减），不代表涨跌方向。</p>
     <h3 className="ts-h3">命中个股（点表头排序）</h3>
@@ -125,17 +128,18 @@ function Summary({ data }: { data: ThsScreenerData }): JSX.Element {
   const share = (v: number | null | undefined): string => (v == null ? '—' : `${num(v, 1)}%`)
   const hi = count('high20'), lo = count('low20'), streak = count('streak'), bull = count('bull')
   const rows: PlainRow[] = [
+    { id: 'breadth', label: glueNumbers(`${monthDay(data.asOf)} 涨跌家数`), word: up === null || down === null ? '涨跌家数还没有算出来' : `${up} 只涨，${down} 只跌。${up === down ? '涨跌一样多' : up > down ? '涨的多' : '跌的多'}。`, tone: 'mid' },
     { id: 'above20', label: '比近 20 天均价高的', word: share(last?.above20), tone: 'mid' },
     { id: 'above60', label: '比近 60 天均价高的', word: share(last?.above60), tone: 'mid' },
     { id: 'newhl', label: '20 天新高 / 新低', word: `${num(hi)} 只 / ${num(lo)} 只`, tone: 'mid' },
-    { id: 'bull', label: '均线一路向上的', word: `${num(bull)} 只`, tone: 'mid' },
+    { id: 'bull', label: '近期均价高于长期均价', word: `${num(bull)} 只`, tone: 'mid' },
     { id: 'streak', label: '连涨 5 天以上的', word: `${num(streak)} 只`, tone: 'mid' },
   ]
   return <PlainCard testId="ths-screener-summary"
-    title={up === null || down === null ? '涨跌家数还没有算出来' : `${monthDay(data.asOf)}${up > down ? '涨的多' : up < down ? '跌的多' : '涨跌一样多'}：${up} 只涨，${down} 只跌`}
-    action={<><strong>历史统计，不是买卖信号</strong>。下面的名单只是按公式筛出来的，别照着它买。</>}
+    title="这页看当天上涨和下跌的股票各有多少。"
+    action="你不用按名单买卖。"
     rows={rows}
-    note="均价就是最近几天收盘价的平均，画成线叫均线。" />
+    note="均价是这段时间每天收盘价的平均数。" />
 }
 
 export default function ThsScreener(): JSX.Element {

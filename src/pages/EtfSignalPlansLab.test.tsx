@@ -26,7 +26,7 @@ describe('三方案回测', () => {
     expect(screen.queryByTestId('etf-plans-card')).toBeNull()
   })
 
-  it('有数据时先说这是历史测试，三种规则收起', async () => {
+  it('基金代码与测试日期排在结果之前，区分累计收益和最后一天的持有状态', async () => {
     const bars = Array.from({ length: 300 }, (_, i) => {
       const close = 1 + Math.sin(i / 9) * 0.1 + i * 0.001
       return { date: new Date(Date.UTC(2024, 0, 1 + i)).toISOString().slice(0, 10), open: close, high: close * 1.01, low: close * 0.99, close }
@@ -35,7 +35,11 @@ describe('三方案回测', () => {
     load.mockResolvedValue({ source: '测试', bars, plans, bullR2: () => true, bullH1: () => true } as unknown as Awaited<ReturnType<typeof loadPlanBundle>>)
     show()
     const card = await screen.findByTestId('etf-plans-card')
-    expect(card.textContent).toContain('这是历史测试，照着做不保证赚钱')
+    expect(screen.getByRole('textbox', { name: '代码' }).compareDocumentPosition(card) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(card.textContent).toContain('基金 512480 的 3 种买卖规则')
+    expect(card.textContent).toContain(`测试从 ${bars[120].date} 到 ${bars.at(-1)!.date}`)
+    expect(card.textContent).toMatch(/按规则累计[赚亏] [\d.]+%。一直拿着累计赚 [\d.]+%/)
+    expect(card.textContent).toContain('规则最后一天没有持有')
     expect(card.textContent).toContain('最多跌过')
     for (const id of ['etf-plan-cyb', 'etf-plan-hs', 'etf-plan-macd', 'etf-plans-chart']) expect(document.querySelector(`#${id} > details`)).toHaveProperty('open', false)
   })
