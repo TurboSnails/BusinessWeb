@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { Fragment, useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { ShieldCheck, SlidersHorizontal, ArrowUpRight, ChartNoAxesColumn, Grid3x3, History, Layers, LockKeyhole, PieChart, Wallet } from 'lucide-react'
 import { Page } from '../components/ui'
@@ -64,6 +64,7 @@ function Results({portfolio,mode,current,open,simulated}:{portfolio:Portfolio;mo
   const shown = !merge && paired.length && active ? summarizeRisk(portfolio,active,false) : data
   if (!result) return <p role="status" className="pr-box">正在读取基金成分与行业资料…</p>
   return <>
+    {data && <p>每项持仓占多少，都按包括现金在内的总资产算。</p>}
     {['check','simulate'].includes(current) && detailed && <small>每日决策中心采用最新摘要，结果可能与全持仓不同。</small>}
     {baseline && baseline.coverage.some(c=>c.asOf || c.kind==='unknown' || c.kind==='rejected') && <section className="pr-basis">
       <div className="pr-meta">
@@ -162,7 +163,7 @@ function Start({mode,reason,example}:{mode:'plan'|'ledger';reason?:string;exampl
   return <section className="pr-box pr-start">
     <div className="pr-setup">
       <h2>{view==='simulate'?'模拟调仓 · 先选择一组持仓':view==='check'?'组合体检 · 先选择一组持仓':'哪些持仓投向了同一家公司？'}</h2>
-      <p>{reason}</p>
+      {reason && <p>{reason}</p>}
       <div className="pr-actions">
         <Link className="pr-primary" to={edit[mode]}><Wallet size={16} aria-hidden="true"/>打开{modes[mode]} <ArrowUpRight size={15} aria-hidden="true"/></Link>
         {view==='simulate' && mode==='ledger' && !getPlanRepository().getSnapshot().document && <Link to={edit.plan}>建立本机计划</Link>}
@@ -183,7 +184,7 @@ function Start({mode,reason,example}:{mode:'plan'|'ledger';reason?:string;exampl
   </section>
 }
 
-function SourceView({mode,example}:{mode:Mode;example:()=>void}) {
+function usePortfolio(mode: Mode) {
   const [,refresh] = useState(0)
   useEffect(()=>{
     const update = ()=>refresh(n=>n+1)
@@ -197,23 +198,15 @@ function SourceView({mode,example}:{mode:Mode;example:()=>void}) {
     }
   },[mode])
   const today = localDay()
-  const demo = mode==='example' || mode==='cross'
-  const {portfolio,reason} = readPortfolio(mode,today)
-  if (!portfolio) return demo ? <p role="alert">示例暂不可用。</p> : <Start mode={mode} reason={reason} example={example}/>
-  return <>
-    <div className="pr-meta pr-context" data-demo={demo}>
-      <span>{demo?'示例组合 · 虚拟权重，不保存':mode==='plan'?'研究持仓 · 不叠加预算配置':'账本持仓与现金'}　估值日 {portfolio.asOf}</span>
-      {!demo && <Link to={edit[mode]}>更新{modes[mode]} ↗</Link>}
-      {ageOf(portfolio.asOf,today)>STALE_DAYS && <strong>距估值日已超过 {STALE_DAYS} 天，仅供回看</strong>}
-    </div>
-    <Analysis key={(portfolio.planRef?.id ?? '')+':'+(portfolio.planRef?.revision ?? '')+':'+portfolio.asOf+':'+portfolio.cash+':'+portfolio.holdings.map(h=>h.currency+h.symbol+':'+h.value).join(',')} portfolio={portfolio} mode={mode}/>
-  </>
+  return { today, ...readPortfolio(mode, today) }
 }
 
 export default function PortfolioRisk() {
   const [params,setParams] = useSearchParams()
   const source = params.get('source')
   const mode = source==='plan'||source==='example'||source==='cross'?source:'ledger'
+  const { today, portfolio, reason, emptyLedger } = usePortfolio(mode)
+  const demo = mode === 'example' || mode === 'cross'
   const select = (value:Mode)=>{
     const next=new URLSearchParams(params)
     if (value==='ledger') next.delete('source')
@@ -223,7 +216,8 @@ export default function PortfolioRisk() {
   return <Page className="pr-page">
     <header>
       <div className="pr-meta"><h1><PieChart size={22} aria-hidden="true"/>组合底层风险</h1><Link to="/invest/daily">每日决策中心 ↗</Link></div>
-      <p>合并个股与 ETF 中的同一家公司。所有持仓占比均以含现金的总资产为分母。</p>
+      <p>这里帮你查股票和基金有没有重复买到同一家公司。</p>
+      {emptyLedger && <p>想查自己的持仓，先去收益账本记下已有的股票和基金。还没买过，可以先看示例。</p>}
     </header>
     <div className="pr-sources">
       <div className="pr-switch" role="group" aria-label="组合来源">
@@ -231,6 +225,13 @@ export default function PortfolioRisk() {
       </div>
       <small><LockKeyhole size={14} aria-hidden="true"/>只读本机持仓 · 隐藏金额 · 各来源分开计算</small>
     </div>
-    <SourceView key={mode} mode={mode} example={()=>select('example')}/>
+    {portfolio ? <Fragment key={mode}>
+      <div className="pr-meta pr-context" data-demo={demo}>
+        <span>{demo?'示例组合 · 虚拟权重，不保存':mode==='plan'?'研究持仓 · 不叠加预算配置':'账本持仓与现金'}　估值日 {portfolio.asOf}</span>
+        {!demo && <Link to={edit[mode]}>更新{modes[mode]} ↗</Link>}
+        {ageOf(portfolio.asOf,today)>STALE_DAYS && <strong>距估值日已超过 {STALE_DAYS} 天，仅供回看</strong>}
+      </div>
+      <Analysis key={(portfolio.planRef?.id ?? '')+':'+(portfolio.planRef?.revision ?? '')+':'+portfolio.asOf+':'+portfolio.cash+':'+portfolio.holdings.map(h=>h.currency+h.symbol+':'+h.value).join(',')} portfolio={portfolio} mode={mode}/>
+    </Fragment> : demo ? <p role="alert">示例暂不可用。</p> : <Start mode={mode} reason={emptyLedger ? undefined : reason} example={()=>select('example')}/>}
   </Page>
 }

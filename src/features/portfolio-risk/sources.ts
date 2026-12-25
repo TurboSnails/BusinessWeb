@@ -5,7 +5,7 @@ import { planSource } from './plan'
 import type { Portfolio } from './types'
 
 export type Mode = 'ledger' | 'plan' | 'example' | 'cross'
-export type Input = { portfolio?: Portfolio; reason?: string }
+export type Input = { portfolio?: Portfolio; reason?: string; emptyLedger?: boolean }
 
 export function readPortfolio(mode: Mode, today: string): Input {
   if (mode === 'cross') {
@@ -37,7 +37,7 @@ export function readPortfolio(mode: Mode, today: string): Input {
   }
   const book = readBook(today)
   if (book.error) return { reason: '本机账本无法读取或校验未通过，请先检查账本。' }
-  if (!book.ledger.entries.length) return { reason: '还没有收益账本。录入期初持仓和期末估值后，即可查看自己的组合。' }
+  if (!book.ledger.entries.length) return { emptyLedger: true, reason: '还没有收益账本。录入期初持仓和期末估值后，即可查看自己的组合。' }
   const { positions, totals, errors, missing, cash } = calculate(book.ledger)
   if (!totals || missing.length || errors.length || totals.residual !== 0n)
     return { reason: '账本还缺少期末估值、汇率或有效流水。补齐后再分析，避免低估风险。' }

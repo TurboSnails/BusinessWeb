@@ -2,7 +2,6 @@ import React, { lazy, Suspense, useCallback, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { ListChecks, Microscope } from 'lucide-react'
 import CandidatePool from '../components/CandidatePool'
-import PlainCard from '../components/PlainCard'
 import { PageTabs, PageTitle } from '../components/ui/PageTabs'
 import { DcfCell, DcfFilterChips } from '../components/DcfCell'
 import { DCF_FILTERS, matchDcfFilter, type DcfFilterId } from '../features/dcf/filter'
@@ -114,6 +113,8 @@ export default function Candidates(): JSX.Element {
     failedLibraries.length && `${failedLibraries.join('、')}公司资料未能读取。`,
     !tools.auto ? '正在读取电脑估价。' : !tools.auto.size && '暂时没有电脑估价数据。',
   ].filter(Boolean).join('')
+  const emptyMine = tab === 'mine' && !cand.items.length && !cand.corrupt && !cand.localError
+    && (cand.state === 'no-token' || cand.state === 'synced')
   // 数据日期与是否过期：公司库行情（cn.json 等的统一外壳）与自动 DCF 摘要（dcf-auto.json）
   const freshnessItems = useMemo<DatasetFreshnessItem[]>(() => {
     const out: DatasetFreshnessItem[] = []
@@ -164,9 +165,11 @@ export default function Candidates(): JSX.Element {
         <MarketCompaniesLoader key={m} market={m} onUpdate={onMarketUpdate} />
       ))}
       <PageTitle>候选池</PageTitle>
-      <PageDataFreshness datasets={freshnessItems} />
+      {!emptyMine && <PageDataFreshness datasets={freshnessItems} />}
       {tab !== 'mine' ? (
         <p className="cand-lead">筛选结果只提供研究线索，加入后才会出现在你的候选池。查看<Link to="/investment-plan-2026?tab=screening">作者示例 · 选股流程</Link>。</p>
+      ) : emptyMine ? (
+        <p className="cand-lead" data-testid="cand-summary">这里放你想跟踪的公司。现在名单是空的，不用操作。想到哪家，再去「公司研究」添加。</p>
       ) : cand.items.length > 0 && (
         <p className="cand-lead">这里是你自己挑出来、想盯着的公司。股价或财报有变化时，先看当初的理由还成不成立，再对照<Link to="/invest/my-plan?view=local">我的计划</Link>。<Link to="/invest/decision-quality">回头看判断对不对</Link></p>
       )}
@@ -194,9 +197,7 @@ export default function Candidates(): JSX.Element {
             <p className="cand-buyable" role="status">正在同步候选…</p>
           ) : (
             <section className="cand-empty" aria-label="空候选池">
-              <PlainCard testId="cand-summary" title="现在是空的，不用管也行" rows={[]}
-                action="这里是你自己挑出来、想盯着的公司。想盯哪家，再加进来。"
-                note={<><Link to="/invest/my-plan?view=local">我的计划</Link> · <Link to="/invest/decision-quality">回头看判断对不对</Link></>} />
+              <p className="cand-lead"><Link to="/invest/my-plan?view=local">我的计划</Link> · <Link to="/invest/decision-quality">回头看判断对不对</Link></p>
               <div className="cand-empty__actions">
                 <Link to="/research-notes" className="tool-btn tool-btn--primary">去公司研究挑公司</Link>
                 <button type="button" className="tool-btn" onClick={() => setTab('research')}>看研究筛出的公司</button>

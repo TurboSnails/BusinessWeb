@@ -12,6 +12,7 @@ import { saveRecord } from '../features/grid-trading/repository'
 import { isEtf, symbolOf } from '../features/grid-trading/types'
 import type { Candle, GridParams, GridResult, SavedRecord } from '../features/grid-trading/types'
 import '../features/grid-trading/gridTrading.css'
+import '../styles/plain-card.css'
 import { Page, PageDataFreshness, LeadText } from '../components/ui'
 import { datasetFreshness } from '../utils/datasetEnvelope'
 import SmartLink from '../components/SmartLink'
@@ -34,6 +35,7 @@ type FormState = {
 
 type Calculated = { form: FormState; row: GridParams; result: GridResult; candles: Candle[]; source: string; fetchedAt: string }
 
+const codeLength = 6
 const blankForm: FormState = { code: '', name: '', date: '', endDate: '', initialPrice: '', initialAmount: '', gridAmount: '', step: '', rebound: '0', pullback: '0', floorPrice: '', budget: '' }
 /** 从候选池等页面带过来的 ?code=&name=，只接受 6 位代码 */
 function formFromParams(params: URLSearchParams): FormState {
@@ -236,7 +238,7 @@ export default function GridCalculator(): JSX.Element {
 
   return <Page className="grid-page">
     <PageTitle>网格交易</PageTitle>
-    <LeadText data-testid="grid-plain">这一页用过去的价格试算「跌一点买一点、涨一点卖一点」能做成什么样。回测只是用过去的价格推演，不能照着买。</LeadText>
+    <LeadText data-testid="grid-plain">这里只用过去的价格试算买卖。想试算，先填 <span className="nowrap-unit">{codeLength} 位</span>证券代码。平时不用操作。</LeadText>
     <details className="grid-fee">
       <summary>试算时扣了哪些手续费和税</summary>
       <FeeNote code={form.code} />
@@ -254,8 +256,8 @@ export default function GridCalculator(): JSX.Element {
       </div>
       <form className="grid-form" onSubmit={event => void run(event)} noValidate>
         <label>证券代码
-          <input aria-label="证券代码" value={form.code} onChange={event => update('code', event.target.value)} inputMode="numeric" maxLength={6} placeholder="如 510300" />
-          {form.code.length === 6 && <small>{isEtf(form.code) ? 'ETF' : 'A 股'} · {marketPrefix} 交易所</small>}
+          <input aria-label="证券代码" value={form.code} onChange={event => update('code', event.target.value)} inputMode="numeric" maxLength={codeLength} placeholder="如 510300" />
+          {form.code.length === codeLength && <small>{isEtf(form.code) ? 'ETF' : 'A 股'} · {marketPrefix} 交易所</small>}
         </label>
         <label>标的名称<input value={form.name} onChange={event => update('name', event.target.value)} placeholder="可选" /></label>
         <label>建仓日期<input type="date" value={form.date} onChange={event => update('date', event.target.value)} /></label>
@@ -263,9 +265,9 @@ export default function GridCalculator(): JSX.Element {
         <label>建仓价格<input type="number" min="0" step="0.001" value={form.initialPrice} onChange={event => update('initialPrice', event.target.value)} placeholder="0.000" /></label>
         <label>建仓金额<input type="number" min="0" step="100" value={form.initialAmount} onChange={event => update('initialAmount', event.target.value)} placeholder="¥" /></label>
         <label>每格金额<input type="number" min="0" step="100" value={form.gridAmount} onChange={event => update('gridAmount', event.target.value)} placeholder="¥" /></label>
-        <label>网格步长<input type="number" min="0" step="0.001" value={form.step} onChange={event => update('step', event.target.value)} placeholder="价格差" /></label>
-        <label>买入反弹<input type="number" min="0" step="0.001" value={form.rebound} onChange={event => update('rebound', event.target.value)} /></label>
-        <label>卖出回落<input type="number" min="0" step="0.001" value={form.pullback} onChange={event => update('pullback', event.target.value)} /></label>
+        <label>每格相差多少元<input type="number" min="0" step="0.001" value={form.step} onChange={event => update('step', event.target.value)} placeholder="价格差" /></label>
+        <label>买价比这一格高多少元<input type="number" min="0" step="0.001" value={form.rebound} onChange={event => update('rebound', event.target.value)} /></label>
+        <label>卖价比这一格低多少元<input type="number" min="0" step="0.001" value={form.pullback} onChange={event => update('pullback', event.target.value)} /></label>
         <label>价格下沿<input type="number" min="0" step="0.001" value={form.floorPrice} onChange={event => update('floorPrice', event.target.value)} placeholder="可选" /><small>可选：网格买入价低于此价时永久停止买入，卖出不受影响</small></label>
         <label>资金预算<input type="number" min="0" step="100" value={form.budget} onChange={event => update('budget', event.target.value)} placeholder="可选 ¥" /><small>可选：最大资金占用超过预算时给出告警，不改变回测结果</small></label>
         <div className="grid-submit-row">

@@ -111,9 +111,9 @@ export default function InvestmentReturns() {
   return <Page className="ra-page">
     <div ref={start} tabIndex={-1} className="ra-line ra-head">
       <div>
-        <h1>{demo ? '收益归因演示' : '收益归因'}</h1>
+        <h1>{demo ? '收益归因演示' : !hasRows && !book.error ? '收益账本' : '收益归因'}</h1>
         <span className="ra-book-label" data-sample={demo}>{demo ? '只读示例' : '本机账本'}</span>
-        <p>{hasRows ? ledger.entries[0].date + ' 至 ' + ledger.asOf + ' · 人民币元' : '持仓、现金与交易流水 · 人民币计价'}</p>
+        <p>{hasRows ? ledger.entries[0].date + ' 至 ' + ledger.asOf + ' · 人民币元' : '从开始记账那天起，算算你赚了或亏了多少钱。'}</p>
       </div>
       {demo ? <button className="ra-btn" onClick={cancel}>返回我的账本</button> : home && <div className="ra-actions">
         <Link className="ra-text" to="/invest/portfolio-risk">组合底层风险 <ArrowUpRight size={15} /></Link>
@@ -136,13 +136,13 @@ export default function InvestmentReturns() {
     {home && !book.error && !hasRows && <section className="ra-box ra-welcome">
       <div>
         <h2>从哪一笔开始记账？</h2>
-        <p>先确定记录起点，再按日期补齐交易和期末估值。收益从第一笔记录开始计算。</p>
+        <p>新账户先记第一笔转入的钱。已有股票或基金，先记它们当天值多少钱。</p>
         <div className="ra-start">
-          <button type="button" onClick={() => open('entry')} aria-label="记一笔">
-            <Plus size={20} /><span><b>记一笔</b><small>新账户先记入金，再记买卖、分红和税费</small></span><ArrowRight size={17} />
+          <button type="button" onClick={() => open('entry')}>
+            <Plus size={20} /><span><b>记第一笔转入的钱</b></span><ArrowRight size={17} />
           </button>
-          <button type="button" onClick={() => open('opening')} aria-label="录入期初持仓">
-            <Landmark size={19} /><span><b>录入期初持仓</b><small>已有证券，按开始记录当天的市值入账</small></span><ArrowRight size={17} />
+          <button type="button" onClick={() => open('opening')}>
+            <Landmark size={19} /><span><b>记下我已有的股票或基金</b></span><ArrowRight size={17} />
           </button>
         </div>
         <div className="ra-actions">{plan}{csv}</div>

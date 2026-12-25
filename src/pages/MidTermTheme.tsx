@@ -182,7 +182,8 @@ export function MidTermThemeView({ theme }: { theme: Theme }): JSX.Element {
     .map(c => ({ c, day: eventDay(c.when, theme.asOf) }))
     .filter((e): e is typeof e & { day: string } => !!e.day && e.day >= today && !settled(theme.id, e.c.what))
     .sort((a, b) => a.day.localeCompare(b.day))[0]
-  const nextText = next ? `${Number(next.day.slice(5, 7))} 月 ${Number(next.day.slice(8))} 日，${bare(next.c.what)}` : ''
+  const nextText = next ? `${Number(next.day.slice(5, 7))} 月 ${Number(next.day.slice(8))} 日，${bare(next.c.what)}`
+    .replace(/，特朗普决定签不签(.+?)（[^）]+）的期限$/, '是美国总统决定签不签$1的期限') : ''
   const priceDay = monitor.data?.day ?? REVIEW_DAY
   const overdue = theme.catalysts.filter(c => outcomeOf(theme.id, c.what)?.waiting).length
   const stance = (s: string) => theme.layers?.filter(l => l.stance === s).map(l => l.name).join('、')
@@ -195,8 +196,8 @@ export function MidTermThemeView({ theme }: { theme: Theme }): JSX.Element {
       <section id="mt-thesis" className="mt-brief" aria-label="核心逻辑">
         <PlainCard
           testId="mt-plain"
-          title={!gates ? `${theme.companies.length} 个公司和基金，先看清楚再动` : cheap.length ? `${cheap.map(c => c.name).join('、')}到过便宜价，还要再查` : `${theme.companies.length} 个里，没有一个到便宜价`}
-          action={gates && cheap.length ? '先不急着买。价格是按旧财报算的，点开看还缺什么证据。' : '先不买。等价格跌下来，或者下面的事有了好结果，再看。'}
+          title={!gates ? `${theme.companies.length} 个公司和基金，先看清楚再动` : cheap.length ? `${cheap.map(c => c.name).join('、')}到过便宜价，还要再查` : `这次跟踪了 ${theme.companies.length} 项。还没法确认哪一项够便宜。`}
+          action={!gates ? '先不买。等价格跌下来，或者下面的事有了好结果，再看。' : cheap.length ? '先不急着买。价格是按旧财报算的，点开看还缺什么证据。' : '先不买。'}
           tone={gates && !cheap.length ? 'bad' : 'mid'}
           rows={[
             { id: 'focus', label: '最该弄清楚', word: brief.focus, tone: 'mid' },
@@ -219,7 +220,7 @@ export function MidTermThemeView({ theme }: { theme: Theme }): JSX.Element {
         { id: 'mt-more', label: '资料' },
       ]} />
 
-      <PlainFold id="mt-companies" title="相关公司" plain={`${theme.companies.length} 个，${!gates ? '' : cheap.length ? `只有 ${cheap.length} 个到过便宜价。` : '都还不够便宜。'}按「该等什么」分好组了。`}>
+      <PlainFold id="mt-companies" title="相关公司" plain={gates && !cheap.length ? '展开看每一项还要等什么。' : `${theme.companies.length} 个，${gates ? `只有 ${cheap.length} 个到过便宜价。` : ''}按「该等什么」分好组了。`}>
         <p className="mt-meta">复核 {REVIEW_DAY} · 供应商最后报价见各条记录。标了「新结论」的，以最新重算的为准；其余沿用原题材模型，按交易币种复算。仅供研究参考，不构成个人投资建议。</p>
         <details className="mt-rules"><summary>评级与 2∶1 价格线怎么算？</summary>
           <p>基准上涨空间 ÷ 悲观下跌空间。价格线为（基准价 + 2 × 悲观价）÷ 3。股价超出两者之间的区间时不报比例。距悲观价的下行不足或等于 5% 时，分母过小，单列待复核。</p>
@@ -229,7 +230,7 @@ export function MidTermThemeView({ theme }: { theme: Theme }): JSX.Element {
         <details className="mt-valuation"><summary>历史估值说明 · {theme.asOf.slice(0,10)}</summary>{theme.valuation}</details>
       </PlainFold>
 
-      <PlainFold id="mt-calendar" title="接下来的大事" plain={[nextText && `最近的是 ${nextText}`, done && `${done} 件已经有结果`, overdue && `${overdue} 件过期了还没公布`].filter(Boolean).join('；') + '。'}>
+      <PlainFold id="mt-calendar" title="接下来的大事" plain={[nextText, done && `${done} 件已经有结果`, overdue && `${overdue} 件过期了还没公布`].filter(Boolean).join('；') + '。'}>
         <p className="mt-meta">
           原研究列出 {theme.catalysts.filter(c => !c.added).length} 项计划，时间与结果以正式公告为准。
           {done > 0 && <span>已有结果 {done} 项，核对到 {OUTCOME_DAY}。结果只作记录，不改评级。</span>}

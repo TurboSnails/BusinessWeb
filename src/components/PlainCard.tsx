@@ -15,7 +15,7 @@ export default function PlainCard({ title, action, rows, rowsSummary, note, tone
   className?: string
   testId?: string
 }): JSX.Element {
-  const list = <dl>{rows.map(r => <div key={r.id} data-tone={r.tone}><dt>{r.label}</dt><dd data-long={hasLongRun(r.word, 11) || undefined}>{glueNumbers(r.word)}</dd></div>)}</dl>
+  const list = <dl>{rows.map(r => <div key={r.id} data-row={r.id} data-tone={r.tone}><dt>{r.label}</dt><dd data-long={hasLongRun(r.word, 11) || undefined}>{glueNumbers(r.word)}</dd></div>)}</dl>
   return (
     <div className={className ? `plain-card ${className}` : 'plain-card'} data-tone={tone} data-testid={testId}>
       <h3 data-long={hasLongRun(title, 14) || undefined}>{glueNumbers(title)}</h3>

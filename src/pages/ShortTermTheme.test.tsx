@@ -89,16 +89,19 @@ describe('短线题材页：收起后的结论', () => {
   it('卡片结论跟着检验结果走，没通过时写明只看不买', () => {
     expect(plainConclusion(null, null)).toMatchObject({ title: '这些短线做法还没有完整结果', tone: 'missing' })
     const data = asUiData(ui)!
-    expect(plainConclusion(data, data)).toMatchObject({ title: '这些短线做法，过去都不比随便买强', action: '只看不买，不用做短线。' })
+    expect(plainConclusion(data, data)).toMatchObject({ title: `共测了 ${data.strategies.length * 2} 种短线做法，0 种通过。`, action: '今天不用按这些做法买卖。' })
     const one = { ...data, strategies: data.strategies.map((s, i) => i ? s : { ...s, verdict: '通过' }) }
-    expect(plainConclusion(one, data).title).toBe('有 1 种短线做法通过了检验')
-    expect(plainConclusion(one, data).action).toContain('只看不买')
+    expect(plainConclusion(one, data).title).toContain('1 种通过')
+    expect(plainConclusion(one, data).action).toContain('通过检验也可能亏钱')
   })
 
   it('有数据：五块都收着，每块一句写出结果', async () => {
     resetDataJsonCache()
     vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify(reading), { status: 200 })))
     page()
+    expect(screen.getByTestId('st-plain').textContent).toContain(`共测了 ${STRATEGIES.length + SCANS.length} 种短线做法，0 种通过。`)
+    expect(screen.getByTestId('st-plain').textContent).not.toContain('第二天开盘')
+    expect(document.querySelector('#st-scan .pf-body')?.textContent).toContain('成交额大的股票当天收跌 1% 以上、没跌停。')
     expect(plain('st-mood')).toBe('读取中…')
     await waitFor(() => expect(plain('st-today')).toContain(`涨停 ${reading.mood.limitUp} 只、跌停 ${reading.mood.limitDown} 只。只看不买。`))
     for (const id of ['st-mood', 'st-results', 'st-scan', 'st-today', 'st-method']) expect(document.querySelector<HTMLDetailsElement>(`#${id} > details`)!.open).toBe(false)

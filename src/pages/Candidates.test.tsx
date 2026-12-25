@@ -3,6 +3,7 @@ import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-li
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import Candidates from './Candidates'
+import { resetAutoDcf } from '../features/dcf/autoDcf'
 import CompanyDetail from './CompanyDetail'
 import { loadBaseCompanies } from '../data/companies'
 
@@ -46,7 +47,7 @@ describe('候选池页', () => {
     vi.stubGlobal('fetch', fetch)
     renderAt()
 
-    expect(screen.getByText('现在是空的，不用管也行')).toBeTruthy()
+    expect(screen.getByText(/这里放你想跟踪的公司。/)).toBeTruthy()
     expect(marketRequests(fetch.mock.calls.map(([url]) => String(url)))).toEqual([])
   })
 
@@ -57,7 +58,7 @@ describe('候选池页', () => {
     renderAt()
 
     expect(screen.getAllByRole('status').some(status => status.textContent === '正在加载公司资料…')).toBe(true)
-    expect(screen.queryByText('现在是空的，不用管也行')).toBeNull()
+    expect(screen.queryByText(/这里放你想跟踪的公司。/)).toBeNull()
     await waitFor(() => expect(marketRequests(fetch.mock.calls.map(([url]) => String(url))))
       .toEqual(['/data/us.json', '/data/company-valuations/us.json', '/data/company-valuations/ndx.json', '/data/adr.json', '/data/company-valuations/adr.json']))
     await waitFor(() => expect(screen.queryByText('正在加载公司资料…')).toBeNull())
@@ -68,8 +69,8 @@ describe('候选池页', () => {
     expect(screen.getByRole('heading', { level: 1, name: '候选池' })).toBeTruthy()
     expect(screen.getByRole('tab', { name: /我的候选 · 0/ }).getAttribute('aria-selected')).toBe('true')
     expect(screen.getByRole('list', { name: '使用流程' }).closest('details')?.open).toBe(false)
-    expect(screen.getByText(/你自己挑出来、想盯着的公司/)).toBeTruthy()
-    expect(screen.getByText('现在是空的，不用管也行')).toBeTruthy()
+    expect(screen.getByText(/现在名单是空的，不用操作。想到哪家，再去「公司研究」添加。/)).toBeTruthy()
+    expect(screen.getByText(/这里放你想跟踪的公司。/)).toBeTruthy()
     expect(screen.getByRole('link', { name: '去公司研究挑公司' }).getAttribute('href')).toBe('/research-notes')
     expect(screen.getByRole('button', { name: '看研究筛出的公司' })).toBeTruthy()
     expect(screen.queryByText('已做估值')).toBeNull()
@@ -113,7 +114,34 @@ describe('候选池页', () => {
     expect(screen.getAllByRole('row')).toHaveLength(2)
     fireEvent.click(screen.getByRole('button', { name: '清空' }))
     fireEvent.click(screen.getByRole('button', { name: '确认清空' }))
-    expect(screen.getByText('现在是空的，不用管也行')).toBeTruthy()
+    expect(screen.getByText(/这里放你想跟踪的公司。/)).toBeTruthy()
+  })
+
+  it('已有报价日期时，只有正常载入的空名单收起日期', async () => {
+    const asOf = '2026-12-23'
+    const summary = { schemaVersion: 1, generatedAt: asOf + 'T12:00:00Z', asOf,
+      source: [{ id: 'test', url: null, fetchedAt: null }], frequency: 'daily', expectedLagDays: 1, calendar: 'us', status: 'complete',
+      units: {}, currency: null, items: {} }
+    resetAutoDcf()
+    vi.stubGlobal('fetch', async (url: string) => new Response(JSON.stringify(
+      String(url).endsWith('/dcf-auto.json') ? summary : [],
+    )))
+    try {
+      renderAt('/candidates?tab=research')
+      await researchHeading()
+      const label = '电脑估价用的股价'
+      expect((await screen.findByText(label)).parentElement?.textContent).toContain(asOf)
+      fireEvent.click(screen.getByRole('tab', { name: /我的候选/ }))
+      expect(screen.getByText(/这里放你想跟踪的公司。/)).toBeTruthy()
+      expect(screen.queryByText(label)).toBeNull()
+      fireEvent.click(screen.getByRole('button', { name: '看研究筛出的公司' }))
+      await researchHeading()
+      fireEvent.click(screen.getAllByRole('button', { name: /^加入我的池/ })[0])
+      fireEvent.click(screen.getByRole('tab', { name: /我的候选/ }))
+      expect((await screen.findByText(label)).parentElement?.textContent).toContain(asOf)
+    } finally {
+      resetAutoDcf()
+    }
   })
 
   it('研究筛出：一键加入我的池，再点一次移出', async () => {

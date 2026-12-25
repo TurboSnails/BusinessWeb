@@ -28,6 +28,8 @@ describe('中线题材', () => {
     const plain = within(screen.getByTestId('mt-plain'))
     for (const text of [briefs.ai.focus, briefs.ai.watch, briefs.ai.risk]) expect(plain.getByText((_, el) => el?.tagName === 'DD' && el.textContent === text)).toBeTruthy()
     expect(screen.getByText('看好：芯片设计 / IP、代工 / 设备 / EDA。不看好：新兴算力云、模型公司。')).toBeTruthy()
+    expect(screen.getByTestId('mt-plain').textContent).toContain('看微软和谷歌母公司 2027 年的计划。')
+    expect(screen.getByTestId('mt-plain').textContent).toContain('看英伟达 H100 芯片的每小时租价。低于 2 美元')
     const layers = screen.getByRole('region', { name: 'AI 主题分层观点' })
     expect(within(layers).getAllByRole('row')).toHaveLength(LAYERS.length + 1)
     const calendar = screen.getByRole('region', { name: 'AI 主题催化剂时间表' })
@@ -36,6 +38,11 @@ describe('中线题材', () => {
       expect(within(screen.getByRole('region', { name: 'AI 主题相关公司' })).getByText(c.name)).toBeTruthy()
     }
     expect(screen.getByRole('link', { name: /分层观点与公司评级/ }).getAttribute('href')).toBe('/invest/ai-token-economics?tab=invest')
+  })
+
+  it('机器人页说明要等谁交货，以及何时需要重新判断', () => {
+    renderTheme('robotics')
+    expect(screen.getByTestId('mt-plain').textContent).toContain('看特斯拉何时把人形机器人交给外部客户。若推迟到 2028 年以后，就要再看有多少客户会买。')
   })
 
   it('便宜不便宜以公司库的新结论为准；没读到新结论之前不下判断', async () => {
@@ -50,7 +57,8 @@ describe('中线题材', () => {
       renderTheme('ai')
       const card = screen.getByTestId('mt-plain')
       expect(card.textContent).toContain('先看清楚再动')
-      expect(await within(card).findByRole('heading', { name: '8 个里，没有一个到便宜价' })).toBeTruthy()
+      expect(await within(card).findByRole('heading', { name: `这次跟踪了 ${midTermTheme('ai').companies.length} 项。还没法确认哪一项够便宜。` })).toBeTruthy()
+      expect(screen.getByText('展开看每一项还要等什么。')).toBeTruthy()
       expect(screen.getAllByText(/约 424 美元才算便宜/)).toHaveLength(1)
       expect(screen.getAllByText(/本题材旧算法/)).toHaveLength(3)
     } finally {
@@ -211,6 +219,11 @@ describe('中线题材', () => {
     vi.useFakeTimers({ now: new Date('2026-12-28T04:00:00Z'), toFake: ['Date'] })
     try {
       renderTheme('cn-semis')
+      const card = screen.getByTestId('mt-plain')
+      expect(card.textContent).toContain('1 月 1 日是美国总统决定签不签芯片出口管制法案的期限')
+      expect(card.textContent).not.toContain('S.6088')
+      expect(card.textContent).toContain('内存芯片的大宗订单价涨了吗？芯片工厂开得满吗？')
+      expect(row().textContent).toContain('S.6088')
       expect(row().textContent).toContain('有新进展')
       cleanup()
       vi.setSystemTime(new Date('2027-01-03T04:00:00Z'))

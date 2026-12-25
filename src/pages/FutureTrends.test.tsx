@@ -6,7 +6,7 @@ import FutureTrendsPool from './FutureTrendsPool'
 import { POOL } from '../data/futureTrendsPool'
 import { CORE } from '../data/futureTrendsCore'
 import { RESEARCH_BY_KEY } from '../data/futureTrendsResearch'
-import { poolBucket } from '../data/futureTrendsPresentation'
+import { dateLabel, poolBucket, presentation, priceLabel } from '../data/futureTrendsPresentation'
 import { TRENDS } from '../data/futureTrends'
 import * as gates from '../features/research/reviewedGates'
 
@@ -144,7 +144,7 @@ describe('主题研究（原未来趋势）', () => {
     const tabs = screen.getAllByRole('tab')
     expect(tabs[0].textContent).toBe('核心')
     fireEvent.click(screen.getByRole('tab', { name: '核心' }))
-    expect(screen.getByRole('heading', { name: /^核心：先看这 6 家/ })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: '优先跟踪' })).toBeTruthy()
     expect(screen.getAllByRole('table').reduce((n,t) => n+t.querySelectorAll('tbody tr').length,0)).toBe(8)
     expect(screen.getByText(/当前情景估值均为待复核草稿/)).toBeTruthy()
     expect(screen.getByText(/最近核验行情的日期为/)).toBeTruthy()
@@ -250,8 +250,19 @@ describe('主题研究：先说结论，其余收起', () => {
   it('核心页签写明不是买入信号，名单来历默认收着', () => {
     open('/future-trends')
     const card = screen.getByTestId('ft-core-plain').textContent
-    expect(card).toContain('先跟踪 6 家，备选 2 家')
-    expect(card).toContain('不是买入信号')
+    const lead = screen.getByText(/这份名单用来跟踪公司/)
+    const count = (priority: number) => CORE.filter(x => presentation(x.research).priority === priority).length
+    expect(lead.textContent).toBe(`这份名单用来跟踪公司。先看 ${count(1)} 家，另有 ${count(2)} 家备选。今天不用买。`)
+    expect(card).toContain('最近一次核对报价')
+    for (const { research: r } of CORE.filter(x => x.research.price !== null)) {
+      const row = screen.getByRole('button', { name: '看理由和隐忧 ' + r.name }).closest('tr')!
+      expect(row.querySelector('.ft-brief')?.textContent).toContain(`${dateLabel(r.priceDate.slice(0, 10))} 报价：${priceLabel(r.price, r.currency)}`)
+    }
+    const dates = screen.getByText('名单和报价是哪天的')
+    expect(dates.closest('details')?.open).toBe(false)
+    fireEvent.click(dates)
+    expect(dates.closest('details')?.open).toBe(true)
+    expect(within(dates.parentElement!).getByRole('note').textContent).toMatch(/核验日期.*行情日期.*原研究日期/)
     expect(folds().map(d => d.open)).toEqual([false])
     fireEvent.click(folds()[0].querySelector('summary')!)
     expect(folds()[0].open).toBe(true)

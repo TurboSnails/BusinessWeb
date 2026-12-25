@@ -40,10 +40,13 @@ afterEach(()=>{cleanup();localStorage.clear();load.mockReset();resetPlanReposito
 
 it('无账本时不请求，不混入示例或研究持仓，体验后不写入',async()=>{
   mount()
-  expect(screen.getByText(/还没有收益账本/)).toBeTruthy()
+  expect(screen.getByText('这里帮你查股票和基金有没有重复买到同一家公司。')).toBeTruthy()
+  expect(screen.getByText(/先去收益账本记下已有的股票和基金/)).toBeTruthy()
+  expect(screen.queryByText(/包括现金在内的总资产/)).toBeNull()
   expect(load).not.toHaveBeenCalled()
   button('查看示例')
   expect(await screen.findByText('合并后的集中度')).toBeTruthy()
+  expect(screen.getByText(/包括现金在内的总资产/)).toBeTruthy()
   expect(screen.getByText(/虚拟权重/)).toBeTruthy()
   button('本机计划')
   expect(screen.getByText('本机还没有投资计划。')).toBeTruthy()

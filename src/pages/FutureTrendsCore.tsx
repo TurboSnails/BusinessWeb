@@ -11,15 +11,21 @@ import { byPriority, presentation, SELECTION } from '../data/futureTrendsPresent
 import { NewerReview } from '../features/research/ReviewNotes'
 import { findReviewed, supersededBy, useReviewedGates } from '../features/research/reviewedGates'
 import '../styles/future-trends.css'
+
+const rows = CORE.map(x => x.research).sort(byPriority)
+const first = rows.filter(x => presentation(x).priority === 1)
+const second = rows.filter(x => presentation(x).priority === 2)
+
+export function CoreIntro(): JSX.Element {
+  return <p className="ftx-lead">{rows.length ? <>这份名单用来跟踪公司。先看 <span className="nowrap-unit">{first.length} 家</span>，另有 <span className="nowrap-unit">{second.length} 家</span>备选。今天不用买。</> : '核心名单还没有数据。'}</p>
+}
+
 export default function FutureTrendsCore(): JSX.Element {
-  const rows = CORE.map(x => x.research).sort(byPriority)
   const reviewed = useReviewedGates()
   // 旧研究之后又按最新财报重看过的：在公司名下面写新结论，旧盈亏比不再算数
   const newer = rows.filter(r => (findReviewed(reviewed, r.code)?.date ?? '') > RESEARCH_ASOF)
   const twice = rows.filter(r => r.ratio != null && r.ratio >= 2 && !supersededBy(reviewed, r.code, RESEARCH_ASOF)).length
   const note = (r: (typeof rows)[number]) => (newer.includes(r) ? <NewerReview review={findReviewed(reviewed, r.code)} after={RESEARCH_ASOF} /> : null)
-  const first = rows.filter(x => presentation(x).priority === 1)
-  const second = rows.filter(x => presentation(x).priority === 2)
   const groups = Object.entries(rows.reduce<Record<string,number>>((m,r) => { const sector=presentation(r).sector; m[sector]=(m[sector] ?? 0)+1; return m },{}))
   const max = Math.max(...groups.map(([,n]) => n))
   const waiting = SELECTION.filter(x => x.priority === 3).map(x => ({ x, r: RESEARCH_BY_KEY.get(x.key)! }))
@@ -29,15 +35,15 @@ export default function FutureTrendsCore(): JSX.Element {
   const checked = latestQuoteCheck?.slice(0, 10) ?? '待核实'
   return <div className="ft">
     <PlainCard testId="ft-core-plain"
-      title={rows.length ? `先跟踪 ${first.length} 家，备选 ${second.length} 家` : '核心名单还没有数据'}
-      action="只是跟踪名单，不是买入信号。不用马上做什么，想了解哪家就点开看理由。"
+      title="这些公司的价格核对到哪天？"
+      action="想了解哪家，就点开看理由。"
       rows={rows.length ? [
         { id: 'asof', label: '估价是哪天做的', word: `${RESEARCH_ASOF}${newer.length ? '' : '，没按最新财报重算'}`, tone: 'mid' },
         ...(newer.length ? [{ id: 'newer', label: '后来按最新财报重看过的', word: `${newer.length} 家，以新结论为准`, tone: 'mid' as const }] : []),
         { id: 'twice', label: '按旧估价，能涨的够能跌的 2 倍', word: twice ? `${twice} 家` : '没有', tone: 'mid' },
-        { id: 'price', label: '股价是哪天的', word: checked, tone: 'mid' },
+        { id: 'price', label: '最近一次核对报价', word: checked, tone: 'mid' },
       ] : []} />
-    <header className="ft-heading"><div><div className="ft-eyebrow">精选 {rows.length} 家 · 覆盖 {groups.length} 个赛道 · 单一赛道最多 {max} 家</div><h2>核心：先看这 {first.length} 家</h2></div><button className="ft-export" type="button" onClick={() => downloadJson(exportName,rows)}>导出核心 JSON</button></header>
+    <header className="ft-heading"><div><div className="ft-eyebrow">精选 {rows.length} 家 · 覆盖 {groups.length} 个赛道 · 单一赛道最多 {max} 家</div><h2>优先跟踪</h2></div><button className="ft-export" type="button" onClick={() => downloadJson(exportName,rows)}>导出核心 JSON</button></header>
     <div className="ft-section-head"><h3>优先候选</h3><p>业务质量优先，价格条件逐家比较</p></div><CompanyComparison rows={first} note={note} fold />
     <div className="ft-section-head"><h3>备选</h3><p>保留跟踪，等待更好的价格或经营证据</p></div><CompanyComparison rows={second} note={note} fold />
     <PlainFold id="ft-core-why" title="名单怎么来的，数字怎么算的" plain={`按旧研究挑了 ${rows.length} 家；另有 ${waiting.length} 家没进名单。`}>
