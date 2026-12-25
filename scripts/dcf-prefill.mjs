@@ -28,8 +28,11 @@ export const FUNDAMENTAL_TTL_DAYS = 7
  * 4：缺失负债不再填 0；逐年归母净利润、普通股权益、经营活动已付利息；最新一期报表（TTM 与最新资产负债表）；
  *    港股原报告币种、美股 SIC；金融企业每股股息（4.3～4.6，2026-12-01）
  * 5：美股股数漏单位时按净利润 ÷ 每股收益还原（Tempus AI，2026-12-23）
+ * 6：A 股一般企业的经营现金去掉集团财务公司的存贷款往来，相应的存量放进投资与有息负债（贵州茅台，2026-12-25）
  */
-const CACHE_SCHEMA = 5
+const CACHE_SCHEMA = 6
+/** 第 6 版只改了 A 股（集团财务公司的存贷款不算经营现金）；港股、美股第 5 版缓存照用，不必整库重取 */
+const FRESH_SCHEMA = { cn: 6, hk: 5, us: 5 }
 const YEARS = 5
 const EM_BASE = 'https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/'
 const HK_API = 'https://datacenter.eastmoney.com/securities/api/data/v1/get'
@@ -190,12 +193,32 @@ const CN_BORROWINGS = ['SHORT_LOAN', 'LONG_LOAN', 'BOND_PAYABLE', 'NONCURRENT_LI
 /** 普通股权益 = 归母权益 − 其他权益工具（优先股、永续债属于其他资金提供者；银行、券商常见） */
 export const cnCommonEquity = z => { const eq = num(z?.TOTAL_PARENT_EQUITY); return eq == null ? null : eq - (num(z?.OTHER_EQUITY_TOOL) ?? 0) }
 /**
+ * 集团财务公司的往来：吸收成员单位存款、对外放贷、存放央行和同业。会计准则把这些进出记在经营现金流里，但不是卖货挣的钱。
+ * 2026-12-25 实测贵州茅台：存放同业到期让近一年经营现金多出约 275 亿元（1,074 亿 → 798 亿，净利润 822 亿）。
+ * 流量从经营现金里减掉；存量放进投资和有息负债，两边口径一致。
+ */
+const CN_FINANCE_IN = ['DEPOSIT_INTERBANK_ADD', 'LOAN_PBC_ADD', 'OFI_BF_ADD', 'BORROW_FUND_ADD', 'REPO_BUSINESS_ADD', 'LOAN_ADVANCE_REDUCE']
+const CN_FINANCE_OUT = ['LOAN_ADVANCE_ADD', 'PBC_INTERBANK_ADD']
+const CN_FINANCE_ASSETS = ['LEND_FUND', 'BUY_RESALE_FINASSET', 'LOAN_ADVANCE']
+const CN_FINANCE_DEBT = ['ACCEPT_DEPOSIT_INTERBANK', 'LOAN_PBC', 'BORROW_FUND', 'SELL_REPO_FINASSET']
+/** 现金流量表里财务公司业务的净流入（元）；一项都没单列时为 0 */
+export const cnFinanceFlow = x => CN_FINANCE_IN.reduce((t, k) => t + (num(x?.[k]) ?? 0), 0) - CN_FINANCE_OUT.reduce((t, k) => t + (num(x?.[k]) ?? 0), 0)
+/** 影响超过经营现金的 3% 时给页面一句说明 */
+export function cnFinanceNote(net, ocf) {
+  if (!net || (ocf && Math.abs(net) < Math.abs(ocf) * 0.03)) return null
+  return `经营现金已去掉集团财务公司的存款、贷款和同业往来（净${net > 0 ? '流入' : '流出'} ${Math.abs(net / 1e8).toFixed(1)} 亿元），这些不是做生意挣的钱`
+}
+/**
  * A 股资产负债表 → 估值用的存量项目。有息负债：借款、债券、一年内到期、租赁都未列示时为 null，
  * 不按 0 计（东财对零值不返回字段，无法区分零与缺失；自动估值标数据不全）。
  */
 export function cnBalance(z, general, e = cnEntries({}, z ?? {}, {}, general)) {
-  const debt = num(e.debt) ?? (general ? sumOrNull(CN_BORROWINGS.map(k => num(z?.[k]))) : null)
-  return { cash: num(e.cash), investments: num(e.nonOperating), debt, minority: num(e.minority), equity: cnCommonEquity(z), shares: num(e.shares), partialDebt: general && num(e.debt) == null && debt != null }
+  const borrowed = num(e.debt) ?? (general ? sumOrNull(CN_BORROWINGS.map(k => num(z?.[k]))) : null)
+  const finance = keys => general ? sumOrNull(keys.map(k => num(z?.[k]))) : null
+  const lent = finance(CN_FINANCE_ASSETS), deposits = finance(CN_FINANCE_DEBT)
+  // 普通借款缺失时仍是缺失，不能只拿财务公司的存款充数
+  const debt = borrowed == null ? null : borrowed + (deposits ?? 0)
+  return { cash: num(e.cash), investments: lent == null ? num(e.nonOperating) : (num(e.nonOperating) ?? 0) + lent, debt, minority: num(e.minority), equity: cnCommonEquity(z), shares: num(e.shares), partialDebt: general && num(e.debt) == null && debt != null }
 }
 /** 东财分红明细（每 10 股派现，元）→ 最近一个已有年报分配的财年合计每股股息；只在金融企业的股息模型里用 */
 export function cnDividendPerShare(rows) {
@@ -205,6 +228,8 @@ export function cnDividendPerShare(rows) {
   const total = list.filter(r => day(r.REPORT_DATE).startsWith(fy.slice(0, 4))).reduce((s, r) => s + Number(r.PRETAX_BONUS_RMB), 0) / 10
   return total > 0 ? { value: Number(total.toFixed(4)), currency: 'CNY', fy } : null
 }
+/** 报表按一般企业格式披露、但利润主要来自金融业务的公司：现金流里是客户的钱，按金融企业估值（东方财富 300059：证券经纪与两融；中油资本 000617：银行、信托、租赁） */
+export const cnFinancial = (code, industry) => industry === '金融' || code === '300059'
 export async function collectCn(code, http) {
   // 东财 F10 代码：SH600519 / SZ000001 / BJ920001（交易所规则见 scripts/lib/security-id.mjs）
   const secu = toTencentSymbol({ market: 'cn', code }).toUpperCase()
@@ -219,17 +244,20 @@ export async function collectCn(code, http) {
   if (!dates.length) throw new Error('未取得年报日期')
   const [lrb, zcfzb, xjllb] = await Promise.all(['lrb', 'zcfzb', 'xjllb'].map(p => http.json(url(`${p}AjaxNew`, { dates: dates.join(','), reportType: '1' }))))
   const pick = (res, d) => (res.data ?? []).find(x => day(x.REPORT_DATE) === d) ?? {}
-  const orgType = pick(zcfzb, dates[0]).ORG_TYPE || pick(lrb, dates[0]).ORG_TYPE || ''
-  const general = !orgType || orgType === '通用'
+  const form = pick(zcfzb, dates[0]).ORG_TYPE || pick(lrb, dates[0]).ORG_TYPE || ''
+  const general = (!form || form === '通用') && !cnFinancial(code, industry)
+  const orgType = general || form !== '通用' ? form : '金融'
   const flows = (l, z, x) => {
     const e = cnEntries(l, z, x, general)
     // 中国会计准则把已付利息列在筹资活动，经营现金流本来就是付息前口径（FCFF），经营活动已付利息记 0
-    return { revenue: num(e.revenue), ocf: num(e.operatingCashflow), capex: num(e.capex), da: num(e.da), sbc: null, interestInOcf: general ? 0 : null, ni: num(e.netIncome) }
+    const ocf = num(e.operatingCashflow)
+    return { revenue: num(e.revenue), ocf: general && ocf != null ? ocf - cnFinanceFlow(x) : ocf, capex: num(e.capex), da: num(e.da), sbc: null, interestInOcf: general ? 0 : null, ni: num(e.netIncome) }
   }
   const years = dates.map(d => ({ fy: d, ...flows(pick(lrb, d), pick(zcfzb, d), pick(xjllb, d)), equity: cnCommonEquity(pick(zcfzb, d)) }))
   const e = cnEntries(pick(lrb, dates[0]), pick(zcfzb, dates[0]), pick(xjllb, dates[0]), general)
   const notes = []
   let balance = cnBalance(pick(zcfzb, dates[0]), general, e), bsDate = dates[0], ttm = null
+  let financeNet = general ? cnFinanceFlow(pick(xjllb, dates[0])) : 0, financeOcf = num(e.operatingCashflow)
   try {
     const q = ((await http.json(url('lrbDateAjaxNew', {}, '0'))).data ?? []).map(d => day(d.REPORT_DATE)).find(d => d > dates[0] && !d.endsWith('12-31'))
     if (q) {
@@ -238,8 +266,11 @@ export async function collectCn(code, http) {
       const cur = pick(qz, q)
       if (Object.keys(cur).length) { balance = cnBalance(cur, general); bsDate = q }
       ttm = buildTtm(q, years[0], flows(pick(ql, q), cur, pick(qx, q)), flows(pick(ql, qp), pick(qz, qp), pick(qx, qp)))
+      if (ttm && general) { financeNet += cnFinanceFlow(pick(qx, q)) - cnFinanceFlow(pick(qx, qp)); financeOcf = ttm.ocf + financeNet }
     }
   } catch (err) { notes.push(`最近一期季报未取到（${err.message}），沿用年报`) }
+  const financeNote = cnFinanceNote(financeNet, financeOcf)
+  if (financeNote) notes.push(financeNote)
   if (balance.partialDebt) notes.push('未见借款/债券科目，有息负债仅含租赁与一年内到期负债')
   if (general && balance.debt == null) notes.push('报表未列示借款、债券、租赁科目：有息负债记为缺失（不按 0 计），自动估值标数据不全')
   let dps = null
@@ -645,7 +676,7 @@ export async function run({ fetchImpl = fetch, now = new Date(), timeLimitMs = N
   // 3) fundamentals, stale-first, bounded by time and budget
   const cachePath = u => join(CACHE, `${u.market}-${u.code}.json`)
   const cached = new Map(await Promise.all(universe.map(async u => [`${u.market}:${u.code}`, await readJson(cachePath(u), null)])))
-  const age = u => { const c = cached.get(`${u.market}:${u.code}`); return c?.fetchedAt && c.schema === CACHE_SCHEMA ? (now - Date.parse(c.fetchedAt)) / 864e5 : Infinity }
+  const age = u => { const c = cached.get(`${u.market}:${u.code}`); return c?.fetchedAt && c.schema >= (FRESH_SCHEMA[u.market] ?? CACHE_SCHEMA) ? (now - Date.parse(c.fetchedAt)) / 864e5 : Infinity }
   const due = universe.filter(u => age(u) >= FUNDAMENTAL_TTL_DAYS).sort((a, b) => age(b) - age(a)).slice(0, budget)
   let next = 0, refreshed = 0, failed = 0
   await Promise.all(Array.from({ length: 3 }, async () => {

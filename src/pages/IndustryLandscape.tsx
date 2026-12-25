@@ -36,7 +36,7 @@ import { relatedForIndustry } from '../features/invest-depth/relations'
 import { companyNameOf, useCompanyLinks } from '../data/industryCompanyLinks'
 import ThemeCards from './ThemeCards'
 import '../styles/industry-landscape.css'
-import { Page } from '../components/ui'
+import { Page, LeadText } from '../components/ui'
 
 interface TreeNode {
   t: string
@@ -395,7 +395,8 @@ export default function IndustryLandscape(): JSX.Element {
       switchingTab.current = tab !== id && id !== 'cards'
       navigate(id, remembered.current[id])
     }}/>
-  if (tab === 'cards') return <Page className="industry-page"><PageTitle>产业格局</PageTitle>{tabs}<ThemeCards /></Page>
+  const lead = <LeadText data-testid="industry-plain">这一页帮你看懂一个行业是怎么回事、有哪些公司参与。别照着买：产业增长不等于公司盈利或股价回报。</LeadText>
+  if (tab === 'cards') return <Page className="industry-page"><PageTitle>产业格局</PageTitle>{lead}{tabs}<ThemeCards /></Page>
 
   const source = SOURCES[tab]
   const Icon = sourceIcons[tab]
@@ -418,6 +419,7 @@ export default function IndustryLandscape(): JSX.Element {
   return <CompanyLink.Provider value={linkOf}>
     <Page className="industry-page">
       <PageTitle>产业格局</PageTitle>
+      {lead}
       <div id="industry-top">{tabs}</div>
       <div className={`industry-workspace industry-workspace--${tab}`}>
         <header className="industry-intro">

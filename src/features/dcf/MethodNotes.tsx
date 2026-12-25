@@ -7,13 +7,14 @@ export function MethodNotes({ riskFree }: { riskFree: PrefillLibrary["riskFree"]
   const cn = riskFree?.cn.value, us = riskFree?.us.value;
   return (
     <details className="dcf-card dcf-methods">
-      <summary><strong>估值口径</strong><span className="dcf-muted"> · 一键估算与列表里的自动 DCF 用同一套规则</span></summary>
+      <summary><strong>估值口径</strong><span className="dcf-muted"> · 合理价按什么规则算的（一键估算与列表里的自动 DCF 用同一套规则）</span></summary>
       <ol className="dcf-notes">
         <li><strong>自由现金流（三处统一）</strong>：FCFF = {FCF_FORMULA}。DCF 预填、估值工作台派生指标、列表摘要都用这一个定义。
           <ul>
             <li>{INTEREST_CLASSIFICATION.cn}</li>
             <li>{INTEREST_CLASSIFICATION.hk}</li>
             <li>{INTEREST_CLASSIFICATION.us}</li>
+            <li>集团财务公司（A 股，如贵州茅台）：替集团收存款、放贷款的进出会记在经营现金流里，不是做生意挣的钱，已减掉；对应的存款算负债，放出去的钱算投资。</li>
             <li>股权激励：美股按 SEC 披露扣除；A 股、港股标准化报表不单列，未扣（页面会提示，科技公司偏高）。</li>
           </ul>
         </li>

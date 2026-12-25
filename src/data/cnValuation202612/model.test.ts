@@ -16,8 +16,8 @@ describe('三季报估值与供应商分母复核', () => {
     for (const r of reviews) {
       const html = readFileSync('public/' + reportPath(r).split('#')[0], 'utf8')
       const c = all.get(r.code)!
-      // 常熟银行 12-25 又按「债券会变成股票」重算过，页面换成新的，这一份留作存档
-      if (r.code === '601128') { expect(c.previousReport).toBe(reportPath(r)); continue }
+      // 常熟银行、东方财富 12-25 又重算过，页面换成新的，这一份留作存档
+      if (r.code === '601128' || r.code === '300059') { expect(c.previousReport).toBe(reportPath(r)); continue }
       expect(applyReview(c)).toBe(c)
       expect(applyReview({ ...c, market: 'hk' }).scenarios).toBe(c.scenarios)
       expect(c.researchReport).toBe(reportPath(r))

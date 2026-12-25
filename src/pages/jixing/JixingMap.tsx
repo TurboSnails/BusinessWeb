@@ -6,7 +6,10 @@ import { PageTitle } from '../../components/ui/PageTabs'
 import { useUrlTab } from '../../hooks/useUrlTab'
 import JixingTabs, { JIXING_DISCLAIMER } from '../../features/jixing-tabs/JixingTabs'
 import { SampleFootnote, StatusBadge, StatusLegend, VALUATION_STATUS } from '../../features/jixing-tabs/StatusBadge'
-import { asJixingTable } from '../../features/jixing-table/model'
+import { asJixingTable, type ValuationRow } from '../../features/jixing-table/model'
+import { HowTo, JixingPlain } from '../../features/jixing-plain/JixingPlain'
+import { valuationPlain } from '../../features/jixing-plain/valuationPlain'
+import { monthDay } from '../../utils/monthDay'
 import { asJixingGlobal } from '../../features/jixing-global/model'
 import {
   MAP_GROUPS, METHOD, fmtPct, fromGlobalRow, fromTableRow, statusClass,
@@ -60,6 +63,7 @@ function BroadQuadrant({ cells }: { cells: MapCell[] }): JSX.Element {
 
 export default function JixingMap(): JSX.Element {
   const [cells, setCells] = useState<MapCell[] | null>(null)
+  const [aShare, setAShare] = useState<{ rows: ValuationRow[]; asOf: string } | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [attempt, setAttempt] = useState(0)
@@ -90,6 +94,7 @@ export default function JixingMap(): JSX.Element {
         }
       }
       setCells(list)
+      setAShare({ rows: table.rows, asOf: table.asOf })
       setError(null)
     }).catch((e: unknown) => {
       if (!c.signal.aborted) {
@@ -115,6 +120,8 @@ export default function JixingMap(): JSX.Element {
       ) : !cells ? (
         <EmptyState title="暂无地图数据">估值表发布后可查看指数地图。</EmptyState>
       ) : (
+        <>
+        {aShare && <JixingPlain plain={valuationPlain(aShare.rows)} note={`这是每个指数和它自己过去（最多 10 年）比。上面只数 A 股指数，港股、海外另算，看下面的地图。格子里的 PE 是股价比一年利润的倍数，PB 是股价比公司家底的倍数，百分数是比过去多少时候贵。数据到 ${monthDay(aShare.asOf)}，每天收盘后更新一次。`} />}
         <Card title="指数地图" as="section" className="mm-card" description="点击格子跳到估值表或港股全球。">
           <Segmented label="分组" items={[...MAP_GROUPS]} value={group} onChange={setGroup} />
           <Segmented label="视图" items={[{ id: 'map', label: '地图' }, { id: 'table', label: '表格' }]} value={view} onChange={setView} />
@@ -124,8 +131,6 @@ export default function JixingMap(): JSX.Element {
             ))}
             <li><span className="jx-map-swatch jx-map-swatch--empty" aria-hidden />无分位</li>
           </ul>
-          <StatusLegend>{METHOD.status}</StatusLegend>
-
           {view === 'table' ? (
             <TableWrap label="指数地图表格视图" stickyFirst>
               <table className="ui-table">
@@ -169,8 +174,12 @@ export default function JixingMap(): JSX.Element {
               })}
             </>
           )}
-          <SampleFootnote>{METHOD.layout}</SampleFootnote>
+          <HowTo>
+            <StatusLegend>{METHOD.status}</StatusLegend>
+            <SampleFootnote>{METHOD.layout}</SampleFootnote>
+          </HowTo>
         </Card>
+        </>
       )}
     </Page>
   )

@@ -2,6 +2,7 @@ import React, { lazy, Suspense, useCallback, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { ListChecks, Microscope } from 'lucide-react'
 import CandidatePool from '../components/CandidatePool'
+import PlainCard from '../components/PlainCard'
 import { PageTabs, PageTitle } from '../components/ui/PageTabs'
 import { DcfCell, DcfFilterChips } from '../components/DcfCell'
 import { DCF_FILTERS, matchDcfFilter, type DcfFilterId } from '../features/dcf/filter'
@@ -111,7 +112,7 @@ export default function Candidates(): JSX.Element {
   const alertCoverage = [
     pendingLibraries.length && `正在读取${pendingLibraries.join('、')}公司资料。`,
     failedLibraries.length && `${failedLibraries.join('、')}公司资料未能读取。`,
-    !tools.auto ? '正在读取自动 DCF。' : !tools.auto.size && '暂无可用的自动 DCF 数据。',
+    !tools.auto ? '正在读取电脑估价。' : !tools.auto.size && '暂时没有电脑估价数据。',
   ].filter(Boolean).join('')
   // 数据日期与是否过期：公司库行情（cn.json 等的统一外壳）与自动 DCF 摘要（dcf-auto.json）
   const freshnessItems = useMemo<DatasetFreshnessItem[]>(() => {
@@ -124,7 +125,7 @@ export default function Candidates(): JSX.Element {
       if (meta) out.push({ label: `${MARKET_LABEL[m]}行情`, freshness: datasetFreshness(meta) })
     }
     const auto = tools.auto ? autoDcfDatasetMeta() : null
-    if (auto) out.push({ label: '自动 DCF 价格', freshness: datasetFreshness(auto) })
+    if (auto) out.push({ label: '电脑估价用的股价', freshness: datasetFreshness(auto) })
     return out
   }, [neededMarkets, slices, tools.auto])
   // 财报临近：与「本周变化」的下周财报共用一次 earnings-calendar.json 请求（模块级缓存）
@@ -164,9 +165,11 @@ export default function Candidates(): JSX.Element {
       ))}
       <PageTitle>候选池</PageTitle>
       <PageDataFreshness datasets={freshnessItems} />
-      <p className="cand-lead">{tab === 'mine'
-        ? <>把研究判断写成可以复查的条件。价格或财报有变化时，先核实假设，再对照<Link to="/invest/my-plan?view=local">我的计划</Link>。<Link to="/invest/decision-quality">评估决策质量</Link></>
-        : <>筛选结果只提供研究线索，加入后才会出现在你的候选池。查看<Link to="/investment-plan-2026?tab=screening">作者示例 · 选股流程</Link>。</>}</p>
+      {tab !== 'mine' ? (
+        <p className="cand-lead">筛选结果只提供研究线索，加入后才会出现在你的候选池。查看<Link to="/investment-plan-2026?tab=screening">作者示例 · 选股流程</Link>。</p>
+      ) : cand.items.length > 0 && (
+        <p className="cand-lead">这里是你自己挑出来、想盯着的公司。股价或财报有变化时，先看当初的理由还成不成立，再对照<Link to="/invest/my-plan?view=local">我的计划</Link>。<Link to="/invest/decision-quality">回头看判断对不对</Link></p>
+      )}
 
       <PageTabs label="候选池视图" value={tab} onChange={setTab} items={[
         { id: 'mine', label: `我的候选 · ${activeItems.length}`, icon: <ListChecks size={14} /> },
@@ -191,20 +194,22 @@ export default function Candidates(): JSX.Element {
             <p className="cand-buyable" role="status">正在同步候选…</p>
           ) : (
             <section className="cand-empty" aria-label="空候选池">
-              <p>候选池还是空的。</p>
+              <PlainCard testId="cand-summary" title="现在是空的，不用管也行" rows={[]}
+                action="这里是你自己挑出来、想盯着的公司。想盯哪家，再加进来。"
+                note={<><Link to="/invest/my-plan?view=local">我的计划</Link> · <Link to="/invest/decision-quality">回头看判断对不对</Link></>} />
               <div className="cand-empty__actions">
                 <Link to="/research-notes" className="tool-btn tool-btn--primary">去公司研究挑公司</Link>
                 <button type="button" className="tool-btn" onClick={() => setTab('research')}>看研究筛出的公司</button>
               </div>
             </section>
           ))}
-          <details open={cand.items.length === 0} className="cand-guide">
-            <summary>从研究到复查</summary>
+          <details className="cand-guide">
+            <summary>加进来以后怎么用（四步）</summary>
             <ol className="cand-flow ui-tones" aria-label="使用流程">
-              <li><strong>查证据</strong>从<Link to="/research-notes">公司研究</Link>或「研究筛出」加入候选，核对财报和业务变化。</li>
-              <li><strong>估价值</strong>打开「估值」或「DCF」比较情景，代码和市场会自动带入。</li>
-              <li><strong>写判断</strong>在决策记录里写下理由、失效条件和下次检查日。</li>
-              <li><strong>做复查</strong>结合<Link to="/earnings">财报日历</Link>核对到期记录，说明判断为何保留或改变。</li>
+              <li><strong>查资料</strong>从<Link to="/research-notes">公司研究</Link>或「研究筛出」把公司加进来，看看生意和财报有没有变。</li>
+              <li><strong>估价钱</strong>点公司旁的「估值」或「DCF」，让电脑算算值多少钱，公司会自动填好。</li>
+              <li><strong>写理由</strong>写下为什么看好、什么情况说明你错了、哪天再看一次。</li>
+              <li><strong>回头看</strong>到日子了对照<Link to="/earnings">财报日历</Link>，写下看法变没变、为什么。</li>
             </ol>
           </details>
           {cand.items.length > 0 && pendingLibraries.length > 0 && (

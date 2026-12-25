@@ -279,3 +279,13 @@ describe('grid trading calculator entry', () => {
     expect(oneYearBefore('2028-02-29')).toBe('2027-03-01')
   })
 })
+
+describe('网格交易开头一句', () => {
+  it('说明这页干什么、不能照着买；费用假设默认收起', () => {
+    render(<MemoryRouter><GridCalculator /></MemoryRouter>)
+    expect(screen.getByTestId('grid-plain').textContent).toContain('不能照着买')
+    const fee = screen.getByText('试算时扣了哪些手续费和税').closest('details')!
+    expect(fee.open).toBe(false)
+    expect(fee.textContent).toContain('回测费用假设')
+  })
+})

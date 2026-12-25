@@ -191,3 +191,16 @@ it('重新读取同等条数的不同本机记录时废弃旧导入预览',async
   expect(screen.queryByText('确认追加 1 次评估')).toBeNull()
   expect(loadBook().book.reviews).toEqual([base[2]])
 })
+
+it('第一屏说清这页干什么；没记录时不用做事，记录读坏时不冒出这句',()=>{
+  localStorage.clear()
+  page()
+  expect(screen.getByText(/回头看当初买卖的理由对不对/)).toBeTruthy()
+  expect(screen.getByText('还没有记录，不用做事')).toBeTruthy()
+  expect((screen.getByText('怎么开始（三步）').closest('details') as HTMLDetailsElement).open).toBe(false)
+  cleanup()
+  localStorage.setItem(KEY,'{坏掉')
+  page()
+  expect(screen.getByRole('alert')).toBeTruthy()
+  expect(screen.queryByText('还没有记录，不用做事')).toBeNull()
+})

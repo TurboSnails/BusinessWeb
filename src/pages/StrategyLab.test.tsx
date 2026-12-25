@@ -790,3 +790,13 @@ describe('研究中页签', () => {
     expect(jump.querySelectorAll('.lab-obj')).toHaveLength(withObj.length)
   })
 })
+
+describe('研究中 · 最上面的结论卡', () => {
+  it('说清方案里用了几条、要做什么', () => {
+    renderPage()
+    const card = screen.getByTestId('lab-summary-card')
+    expect(card.textContent).toContain('你的方案里只用了 5 条，其余都不用管')
+    expect(card.textContent).toContain('大跌后把股票补满')
+    expect(within(card).getByRole('link', { name: '「我的策略」页' }).getAttribute('href')).toBe('/invest/my-rules')
+  })
+})

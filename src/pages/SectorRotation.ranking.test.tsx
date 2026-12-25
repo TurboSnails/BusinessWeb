@@ -50,3 +50,26 @@ describe('板块排行标签', () => {
     expect(row.textContent).toMatch(/连板率\s*50\.0%/)
   })
 })
+
+describe('板块轮动结论卡', () => {
+  it('有数据：写最近一天涨得最多的板块和上榜板块涨跌，长说明收在折叠里', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] }); vi.setSystemTime(new Date('2026-09-30T08:00:00Z'))
+    stubPayload()
+    await act(async () => { render(<SectorRotation />) })
+    const card = await screen.findByTestId('sector-plain')
+    expect(card.textContent).toContain('今天涨得最多的是机器人；上榜板块涨的多')
+    expect(card.textContent).toContain('1 个涨，0 个跌')
+    expect(card.textContent).toContain('别追')
+    const note = screen.getByText('为什么别追、这张表怎么读').closest('details')!
+    expect(note.open).toBe(false)
+    expect(note.textContent).toContain('仓位只放主动额度（第9章）')
+  })
+  it('没数据或请求失败：不出结论卡', async () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {})
+    vi.stubGlobal('fetch', vi.fn(async () => { throw new Error('offline') }))
+    await act(async () => { render(<SectorRotation />) })
+    await waitFor(() => expect(screen.getByText('暂无数据')).toBeTruthy(), { timeout: 4000 })
+    expect(screen.queryByTestId('sector-plain')).toBeNull()
+    vi.restoreAllMocks()
+  })
+})

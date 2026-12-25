@@ -4,6 +4,8 @@ import { bridgeOutdated } from "../services/localBridge";
 import { backendLabel, loginHintForError } from "../components/valuation/backends";
 import type { BridgeState } from "../services/localBridge";
 import { Page } from '../components/ui'
+import PlainCard from '../components/PlainCard'
+import PlainFold from '../components/PlainFold'
 import { useCallback, useEffect, useRef, useState } from "react";
 import { PageTitle } from "../components/ui/PageTabs";
 import { Link, useSearchParams } from "react-router-dom";
@@ -98,6 +100,8 @@ function ValuationWorkspace({ market, code }: { market: string; code: string }) 
         : restored.running?.security?.code || restored.last?.snapshot.security.code || "",
     ),
     [connected, setConnected] = useState(false),
+    // 第一次探测本地服务有没有结果；没出结果前不下「没装」的结论
+    [probed, setProbed] = useState(false),
     [bridge, setBridge] = useState<BridgeState | null>(null),
     [backends, setBackends] = useState<BackendInfo[]>([]),
     [backend, setBackend] = useState<Backend>("codex"),
@@ -176,6 +180,8 @@ function ValuationWorkspace({ market, code }: { market: string; code: string }) 
         setBusy(false);
         setStatus("本地估值服务未连接，连接后会接着显示之前的任务进度");
       }
+    } finally {
+      setProbed(true);
     }
   }, [restored.running]);
   useEffect(() => {
@@ -337,22 +343,18 @@ function ValuationWorkspace({ market, code }: { market: string; code: string }) 
     <Page className="valuation-page">
       <div className="valuation-shell">
         <PageTitle>公司估值工作台</PageTitle>
-        <section className="valuation-card">
-          <div className="valuation-section-head">
-            <h2>开始一次估值</h2>
-            <span
-              className={connected ? "valuation-connected" : "valuation-muted"}
-            >
-              <Server size={14} />{" "}
-              {connected ? "本地服务已连接" : "本地服务未连接"}
-            </span>
-          </div>
-          {!connected && (
-            <div className="valuation-quick">
-              <p>想知道一家公司贵不贵，用「一键估算」就行：输入名字，直接出合理价。</p>
-              <Link className="valuation-quick__go" to={dcfLinkFromValuationQuery(query, security)}>去一键估算 →</Link>
-            </div>
-          )}
+        {probed && !connected && (
+          <PlainCard testId="valuation-summary" rows={[]}
+            title="这页要在自己电脑上装一个服务才能用，一般不用管"
+            action={<>想估一家公司，用一键估算：输入名字，直接出合理价。<Link className="valuation-quick__go" to={dcfLinkFromValuationQuery(query, security)}>去一键估算 →</Link></>} />
+        )}
+        <PlainFold id="valuation-start" title="开始一次估值" defaultOpen={connected || (!!bridge && bridge.kind !== "idle")}
+          plain={connected ? "本地服务开着，在这里选公司。" : probed ? "装了本地服务的人，点开用。" : "正在看本地服务开没开。"}>
+        <div className="valuation-card">
+          <p className={connected ? "valuation-connected" : "valuation-muted"}>
+            <Server size={14} />{" "}
+            {connected ? "本地服务已连接" : "本地服务未连接"}
+          </p>
           {!connected && (
             <details className="valuation-warning" open={!!bridge && bridge.kind !== "idle"}>
               <summary>这个工作台要先在自己电脑上装好估值服务才能用</summary>
@@ -589,7 +591,8 @@ function ValuationWorkspace({ market, code }: { market: string; code: string }) 
                 `（${backendLabel(startedBackend)} 可能未登录：${loginHintForError(startedBackend, error)}）`}
             </p>
           )}
-        </section>
+        </div>
+        </PlainFold>
         {snapshot && !report && (
           <section className="valuation-card">
             <h2>已取得的财务资料</h2>

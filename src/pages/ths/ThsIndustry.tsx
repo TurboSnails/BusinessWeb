@@ -68,7 +68,7 @@ function IndustryCard({ data }: { data: ThsIndustryData }): JSX.Element {
     <p className="mm-method">中证行业二级 {ind.rows.length} 个行业 · 财务 {ind.periodLabel} · 点表头排序。同比是跟去年同期比，ROE 是股东的钱一年赚了百分之几，PE / PB 是股价相当于利润 / 家底的几倍。</p>
     <Segmented items={[{ id: 'all', label: '全部' }, ...groups.map(([id, label]) => ({ id, label }))]} value={l1} onChange={setL1} label="一级行业筛选" />
     <MoreRows total={rows.length} unit="个行业"><StockTable label="行业景气表" rows={rows} cols={IND_COLS} initial={{ key: 'score', dir: 'desc' }} /></MoreRows>
-    <p className="mm-method">{METHOD.returns} 行业强弱曲线与轮动阶段见 <Link to="/sector-rotation">板块轮动</Link>，产业链与龙头见 <Link to="/industry-landscape">产业格局</Link>，宽基指数 PE 分位见 <Link to="/ths-mood/market">市场</Link> 页签。</p>
+    <p className="mm-method">想看哪个行业这几天涨得多，去 <Link to="/sector-rotation">板块轮动</Link>；想看行业里有哪些公司，去 <Link to="/industry-landscape">产业格局</Link>。</p>
   </PlainFold>
 }
 
@@ -146,6 +146,7 @@ export default function ThsIndustry(): JSX.Element {
         <PlainFold id="ths-industry-notes" title="口径与未纳入项" plain={`分数怎么打的；另有 ${METHOD.skipped.length} 项数据没做。`}>
           <p className="mm-method">采集时间：{new Date(data.generatedAt).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false })}（北京）。得分、分位与贡献均为历史统计描述，不构成投资建议。</p>
           <p className="mm-method ti-formula">{METHOD.score(data.method)}</p>
+          <p className="mm-method">{METHOD.returns}</p>
           <p className="mm-method">{METHOD.valuation}</p>
           <p className="mm-method">{METHOD.percentile(data.industry.historyFrom, data.industry.historySamples)}</p>
           <p className="mm-method">{METHOD.finance(data.industry.periodLabel, data.industry.priorPeriod, data.method.roeMinAbs, data.method.coverage)}</p>

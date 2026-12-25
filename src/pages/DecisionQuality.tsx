@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ClipboardCheck, History, ListChecks } from 'lucide-react'
 import { Dialog, Page } from '../components/ui'
+import PlainCard from '../components/PlainCard'
 import { localDay } from '../utils/date'
 import { CANDIDATES_KEY } from '../features/candidates/store'
 import { DECISION_ACTIONS } from '../features/candidates/validation'
@@ -100,7 +101,7 @@ export default function DecisionQuality() {
   return <Page className="dq-page">
     <header className="dq-line">
       <div><h1 ref={start} tabIndex={-1}>个人决策质量</h1>
-        <p>对照当初的证伪条件，分别记录判断和执行。盈亏可在<Link to="/invest/returns">收益归因</Link>查看。</p></div>
+        <p>这页帮你回头看当初买卖的理由对不对。理由对不对、有没有照做，分开记。赚了亏了去<Link to="/invest/returns">收益归因</Link>看。</p></div>
       <div className="dq-actions">
         <button className="tool-btn" onClick={()=>{refresh();if (!demo) setDemo(example())}}>{demo?'退出示例':'查看示例'}</button>
         <Link className="tool-btn tool-btn--primary" to="/candidates">去候选池写决策</Link>
@@ -116,15 +117,16 @@ export default function DecisionQuality() {
     {error && !panel && <p role="alert">{error}</p>}
     {source && (rows.length ? <Records key={demo?'demo':'local'} rows={rows} today={today} ledgerEpoch={ledgerEpoch}
       demo={!!demo} onGoal={(row,t)=>open(row,t?'drop':'target',undefined,t)} onEdit={(row,text)=>open(row,'edit',text)} onRemove={row=>open(row,'remove')}/> :
-      !local?.unreadable && <section className="dq-box dq-empty">
-        <h2>从一条能验证的判断开始</h2>
-        <p>还没有决策记录。可以先看示例，或在候选池选择一家公司写下第一条判断。</p>
+      !local?.unreadable && <><PlainCard testId="dq-summary" title="还没有记录，不用做事" rows={[]}
+        action="以后买卖时写下理由，再回这里对答案。想先看看长什么样，点「查看示例」。" />
+      <details className="dq-box dq-empty">
+        <summary>怎么开始（三步）</summary>
         <div className="dq-steps">
-          <div><ListChecks aria-hidden/><h3>写下原判断</h3><p>在候选池的证伪条件中单独写一行，例如「2027年报营收同比低于10%」。</p></div>
+          <div><ListChecks aria-hidden/><h3>写下原判断</h3><p>在候选池的「什么情况说明我错了」里单独写一行，例如「2027年报营收同比低于10%」。</p></div>
           <div><ClipboardCheck aria-hidden/><h3>对照证据</h3><p>回到这里自动核对年报。已有决策也可另设财报目标，缺少证据就约定再查。</p></div>
           <div><History aria-hidden/><h3>回看重复错误</h3><p>标记忽略的反面证据，写下下次要先查的指标。</p></div>
         </div>
-      </section>)}
+      </details></>)}
     {!demo && local && <Backup key={local.book.reviews.length} book={local.book} today={today} onImport={b=>commit(b,'评估备份已合并。')}/>}
     {panel && source && <Dialog open onClose={close} fallbackFocusRef={start} size="lg"
       title={(demo?'示例 · ':'')+panel.row.subject.code+' · '+DECISION_ACTIONS[panel.row.subject.decision.action]+(panel.mode==='edit'?'评估':panel.mode==='target'?' · 设定财报目标':'记录')}>

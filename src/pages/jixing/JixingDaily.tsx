@@ -9,10 +9,48 @@ import {
   METHOD, asJixingDailyIndex, asJixingDailyReport, fmt, signed,
   type JixingDailyIndex, type JixingDailyReport,
 } from '../../features/jixing-daily/model'
+import PlainFold from '../../components/PlainFold'
+import type { PlainRow } from '../../components/PlainCard'
+import { HowTo, JixingPlain } from '../../features/jixing-plain/JixingPlain'
+import type { Plain } from '../../features/jixing-plain/plain'
+import { monthDay } from '../../utils/monthDay'
 import { loadDataJson } from '../../utils/dataJson'
 import '../../styles/market-mood.css'
 import '../../styles/jixing-daily.css'
 
+
+/** 变化表默认先露几行 */
+const PREVIEW = 8
+
+const STATUS_WORD = { low: '便宜', normal: '一般', high: '贵' } as const
+
+/** 日报最上面的结论：和前一天比，有没有指数在「便宜 / 一般 / 贵」之间换档；涨跌最多各一个 */
+function dailyPlain(report: JixingDailyReport): Plain {
+  const day = monthDay(report.asOf)
+  const { enterLow, exitLow, enterHigh, exitHigh } = report.transitions
+  const cheaper = [...new Set([...enterLow, ...exitHigh])], dearer = [...new Set([...enterHigh, ...exitLow])]
+  const moved = [cheaper.length ? `${cheaper.length} 个指数变便宜` : '', dearer.length ? `${dearer.length} 个指数变贵` : ''].filter(Boolean)
+  const title = report.missingPrev ? `${day}缺前一天的数据，看不出有没有变`
+    : moved.length ? `${day}和前一天比，${moved.join('，')}`
+      : `${day}和前一天比，没有变化：没有指数变便宜或变贵`
+  const withStatus = (codes: string[]): string => codes.map(code => {
+    const row = report.rows.find(r => r.code === code)
+    return row?.status ? `${row.name}（现在${STATUS_WORD[row.status]}）` : row?.name ?? code
+  }).join('、')
+  const priced = report.rows.filter(r => r.changePct !== null).sort((a, b) => b.changePct! - a.changePct!)
+  const top = priced[0], bottom = priced[priced.length - 1]
+  const move = (r: typeof top): string => `${r.name} ${signed(r.changePct, 2)}%`
+  const rows: PlainRow[] = []
+  if (cheaper.length) rows.push({ id: 'cheaper', label: '变便宜的', word: withStatus(cheaper), tone: 'good' })
+  if (dearer.length) rows.push({ id: 'dearer', label: '变贵的', word: withStatus(dearer), tone: 'bad' })
+  // 涨跌按 A 股习惯：红涨绿跌（卡片里 bad 是红、good 是绿）
+  rows.push(
+    { id: 'up', label: '当天涨最多', word: !top ? '没有数据' : top.changePct! > 0 ? move(top) : '没有上涨的', tone: top && top.changePct! > 0 ? 'bad' : 'mid' },
+    { id: 'down', label: '当天跌最多', word: !bottom ? '没有数据' : bottom.changePct! < 0 ? move(bottom) : '没有下跌的', tone: bottom && bottom.changePct! < 0 ? 'good' : 'mid' },
+    { id: 'counts', label: '便宜 / 一般 / 贵', word: `${report.counts.low} / ${report.counts.normal} / ${report.counts.high} 个`, tone: 'mid' },
+  )
+  return { title, rows, tone: cheaper.length && !dearer.length ? 'good' : dearer.length && !cheaper.length ? 'bad' : 'mid' }
+}
 
 export default function JixingDaily(): JSX.Element {
   const [index, setIndex] = useState<JixingDailyIndex | null>(null)
@@ -23,6 +61,7 @@ export default function JixingDaily(): JSX.Element {
   const [error, setError] = useState<string | null>(null)
   const [attempt, setAttempt] = useState(0)
   const [reportAttempt, setReportAttempt] = useState(0)
+  const [allRows, setAllRows] = useState(false)
   const retry = () => { setLoading(true); setError(null); setIndex(null); setAttempt(n => n + 1) }
 
   useEffect(() => {
@@ -52,6 +91,7 @@ export default function JixingDaily(): JSX.Element {
   function selectDate(next: string) {
     if (date === next) return
     setSelectedDate(next)
+    setAllRows(false)
     setFetchedReport(undefined)
     setReportError(null)
   }
@@ -109,8 +149,10 @@ export default function JixingDaily(): JSX.Element {
             <LoadError reason={`${date} 日报这份读数现在拿不到。`} detail={reportError} onRetry={() => { setFetchedReport(undefined); setReportError(null); setReportAttempt(n => n + 1) }} />
           ) : !report ? <EmptyState title="该日日报加载失败">可换一天再试。</EmptyState> : (
             <>
-              <Card title={`摘要 · ${report.asOf}`} as="section" className="mm-card"
-                description={report.missingPrev ? (report.note ?? '缺前一交易日快照') : `较 ${report.prevDate}`}>
+              <JixingPlain plain={dailyPlain(report)} note="变便宜、变贵指的是在「便宜、一般、贵」三档之间换了档。每个指数和它自己过去比，每个交易日收盘后生成。" />
+              <PlainFold id="jx-daily-digest" title={`摘要 · ${report.asOf}`}
+                plain={`便宜 ${report.counts.low} 个、一般 ${report.counts.normal} 个、贵 ${report.counts.high} 个；整个市场 ${fmt(report.star, 1)} 星（星越多越便宜）。`}>
+                <p className="mm-method">{report.missingPrev ? (report.note ?? '缺前一交易日快照') : `较 ${report.prevDate}`}</p>
                 <ul className="jx-daily-summary">
                   <li>{report.starBasis === 'neutral' ? '行业中性星级' : '中证全指口径星级'} <b>{fmt(report.star, 1)}</b>
                     {report.starChange === null ? '' : `（较上一天 ${signed(report.starChange, 1)}）`}
@@ -122,10 +164,12 @@ export default function JixingDaily(): JSX.Element {
                   <li>进入高估：{names(report, report.transitions.enterHigh) || '无'}</li>
                   <li>退出高估：{names(report, report.transitions.exitHigh) || '无'}</li>
                 </ul>
-                <SampleFootnote>{METHOD.change}</SampleFootnote>
-                <SampleFootnote>{METHOD.status}</SampleFootnote>
-              </Card>
-              <Card title="变化表" as="section" className="mm-card">
+                <HowTo>
+                  <SampleFootnote>{METHOD.change}</SampleFootnote>
+                  <SampleFootnote>{METHOD.status}</SampleFootnote>
+                </HowTo>
+              </PlainFold>
+              <Card title="变化表" as="section" className="mm-card" description="PE 是股价比一年利润的倍数，PE分位是比过去多少时候贵。">
                 {report.rows.length ? (
                   <TableWrap label="指数日报变化表" stickyFirst>
                     <table className="ui-table">
@@ -135,7 +179,7 @@ export default function JixingDaily(): JSX.Element {
                         </tr>
                       </thead>
                       <tbody>
-                        {report.rows.map(r => (
+                        {(allRows ? report.rows : report.rows.slice(0, PREVIEW)).map(r => (
                           <tr key={r.code}>
                             <th scope="row"><Link to={`/jixing/table?code=${r.code}`}>{r.name}</Link></th>
                             <td className="num">{signed(r.changePct, 2)}</td>
@@ -150,6 +194,11 @@ export default function JixingDaily(): JSX.Element {
                     </table>
                   </TableWrap>
                 ) : <p className="mm-empty">该日无指数行（索引摘要可能已截断，请打开按日文件）。</p>}
+                {report.rows.length > PREVIEW && (
+                  <button type="button" className="btn-ghost jx-daily-more" aria-expanded={allRows} onClick={() => setAllRows(v => !v)}>
+                    {allRows ? '收起' : `再看 ${report.rows.length - PREVIEW} 个`}
+                  </button>
+                )}
               </Card>
             </>
           )}

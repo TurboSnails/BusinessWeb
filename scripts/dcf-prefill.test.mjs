@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { shareUnitFactor } from './lib/sec-facts.mjs'
 import { FX_MAX_LAG_SESSIONS, carryWithFxGap, fxFromTable, loadFx } from './dcf-prefill.mjs'
-import { cleanName, collectHk, dualListedShares, statementCurrency, listingKey, publishNotes, collectUsFacts, yahooSymbol, parseYahooWeekly, parseYahooMonthly, fcfYieldHistory, sicIndustry, parseCompanyLines, parseNdxCodes, parseQuotes, parseWeekly, secShares, tencentSymbol, weeklyBeta, securityMasterMaps, unifyAPlusH, publishItem, cachedDebt, buildTtm, sicFinancialKind } from './dcf-prefill.mjs'
+import { cleanName, collectHk, dualListedShares, statementCurrency, listingKey, publishNotes, collectUsFacts, yahooSymbol, parseYahooWeekly, parseYahooMonthly, fcfYieldHistory, sicIndustry, parseCompanyLines, parseNdxCodes, parseQuotes, parseWeekly, secShares, tencentSymbol, weeklyBeta, securityMasterMaps, unifyAPlusH, publishItem, cachedDebt, buildTtm, sicFinancialKind, cnFinanceFlow, cnFinanceNote, cnBalance, cnFinancial } from './dcf-prefill.mjs'
 
 test('universe parsers read NDX array and research company lines', () => {
   assert.deepEqual(parseNdxCodes("export const NDX_CODES: string[] = [\n  'ADBE', 'GOOGL',\n  'BRK.B',\n]\nconst X = ['ZZZ']"), ['ADBE', 'GOOGL', 'BRK.B'])
@@ -221,6 +221,25 @@ test('TTM requires both cumulative periods and preserves mandatory SBC or intere
   assert.equal(sicFinancialKind(6211), '证券')
   assert.equal(sicFinancialKind(6311), '保险')
   assert.equal(sicFinancialKind(6712), null)
+})
+
+test('集团财务公司的存贷款不算经营现金，存量进投资与有息负债；普通借款缺失时仍是缺失', () => {
+  // 贵州茅台 2026 年前三季：存放央行和同业到期 227.2 亿、放贷收回 11.8 亿、客户存款减少 7.7 亿
+  const q3 = { NETCASH_OPERATE: 840.6e8, DEPOSIT_INTERBANK_ADD: -7.7e8, LOAN_ADVANCE_ADD: -11.8e8, PBC_INTERBANK_ADD: -227.2e8 }
+  assert.ok(Math.abs(cnFinanceFlow(q3) - 231.3e8) < 1e3)
+  assert.equal(cnFinanceFlow({ NETCASH_OPERATE: 1e8 }), 0)
+  assert.equal(cnFinanceFlow(undefined), 0)
+  assert.match(cnFinanceNote(275.5e8, 1073.8e8), /净流入 275\.5 亿元/)
+  assert.match(cnFinanceNote(-24.4e8, 364.7e8), /净流出 24\.4 亿元/)
+  assert.equal(cnFinanceNote(1e8, 100e8), null)
+  assert.equal(cnFinanceNote(0, 100e8), null)
+  const z = { MONETARYFUNDS: 100, LONG_LOAN: 20, LONG_EQUITY_INVEST: 5, LEND_FUND: 60, LOAN_ADVANCE: 4, ACCEPT_DEPOSIT_INTERBANK: 30 }
+  assert.deepEqual([cnBalance(z, true).investments, cnBalance(z, true).debt], [69, 50])
+  assert.deepEqual([cnBalance({ MONETARYFUNDS: 100, LONG_LOAN: 20 }, true).investments, cnBalance({ MONETARYFUNDS: 100, LONG_LOAN: 20 }, true).debt], [null, 20])
+  assert.equal(cnBalance({ MONETARYFUNDS: 100, ACCEPT_DEPOSIT_INTERBANK: 30 }, true).debt, null)
+  assert.equal(cnFinancial('000617', '金融'), true)
+  assert.equal(cnFinancial('300059', '互联网'), true)
+  assert.equal(cnFinancial('600519', '食品饮料'), false)
 })
 
 test('names: full-width to half-width, CJK spaces removed, English spaces kept', () => {

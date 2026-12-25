@@ -46,7 +46,7 @@ export function Original({subject}: {subject: Subject}) {
   ].filter(([,v]) => v)
   return <div className="dq-original">
     <p><b>当初判断</b>{d.why}</p>
-    <p><b>证伪条件</b>{d.wrong}</p>
+    <p><b>什么情况说明我错了</b>{d.wrong}</p>
     {fields.length > 0 && <details><summary>查看当时的依据与计划</summary>
       {fields.map(([k,v]) => <p key={String(k)}><b>{k}</b>{v}</p>)}
     </details>}
@@ -218,13 +218,13 @@ export function Records({rows,today,onEdit,onRemove,demo,onGoal,ledgerEpoch=0}:{
       <div className="dq-line"><h2>财报验证 · {checks.length} 项目标</h2>
         {!demo && <button className="tool-btn" disabled={loading} onClick={retry}>{loading?'正在核对…':'刷新财报'}</button>}</div>
       {problem && <p className="dq-due">{problem}加载失败。可用数据仍可查看，请稍后刷新。</p>}
-      <p className="dq-note">按证券、财期和单位匹配实际值。目标达成与否单独统计，判断和执行由你评估。</p>
+      <p className="dq-note">按证券、财期和单位匹配实际值。目标达成与否单独统计，想得对不对、有没有照做，由你自己打分。</p>
       {!loading && checks.length>0 && <div className="dq-tags">
         {(Object.keys(CHECK_LABEL) as Check['state'][]).map(k=><button key={k} className="tool-btn" aria-pressed={check===k}
           onClick={()=>selectCheck(k)}>{CHECK_LABEL[k]} {checks.filter(c=>c.check.state===k).length}</button>)}
       </div>}
       <details><summary>如何自动核对原判断？</summary>
-        <p>在候选池理由中单独写一行「2027年报营收同比≥10%」，或在证伪条件中写「2027年报营收同比低于10%」。两种写法对应同一目标。也支持净利润同比和净利率。其他表述可在下方手动设定目标。</p>
+        <p>在候选池理由中单独写一行「2027年报营收同比≥10%」，或在「什么情况说明我错了」里写「2027年报营收同比低于10%」。两种写法对应同一目标。也支持净利润同比和净利率。其他表述可在下方手动设定目标。</p>
         <p>仅比较设定日之后披露的数据。没有披露日时，要求目标早于期末。按交易地日期判断，事后目标仅供回看。每个目标单独核对。财务历史仅提供最近完整财年和可用的最新滚动期，数据更新后可能不再保留旧期。可将本次读数带入评估，确认保存后留档。</p>
       </details>
     </section>

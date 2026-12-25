@@ -2,6 +2,9 @@ import React, { useEffect, useRef } from 'react'
 import { Link, Navigate, useLocation, useNavigate, useNavigationType, useSearchParams } from 'react-router-dom'
 import { LeadText, Page } from '../components/ui'
 import { PageTabs } from '../components/ui/PageTabs'
+import PlainCard from '../components/PlainCard'
+import { IN_PLAN } from '../features/strategy-lab/data/plan-use'
+import { overviewCopy } from '../features/strategy-lab/data/overview-copy'
 import CryptoL039Study from '../features/strategy-lab/CryptoL039Study'
 import DailyExecutionStudy from '../features/strategy-lab/DailyExecutionStudy'
 import DefensiveTrendStudy from '../features/strategy-lab/DefensiveTrendStudy'
@@ -484,6 +487,11 @@ export default function StrategyLab(): JSX.Element {
         <LeadText className="cs-head__lead" data-testid="lab-lead">{STRATEGY_LAB_LEAD}</LeadText>
         <TrioNav />
       </header>
+
+      <PlainCard testId="lab-summary-card" rows={[]}
+        title={`你的方案里只用了 ${IN_PLAN.length} 条，其余都不用管`}
+        action={<>不用动，按<Link to="/invest/my-rules">「我的策略」页</Link>做。</>}
+        note={`用着的是：${IN_PLAN.map(id => overviewCopy[id]?.[0]).join('；')}。`} />
 
       <PageTabs<LabTab>
         label="研究库"

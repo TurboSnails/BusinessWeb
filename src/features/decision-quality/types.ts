@@ -1,7 +1,7 @@
 import { candidateIdentity } from '../candidates/identity'
 import type { CandidateMarket, DecisionRecord } from '../candidates/validation'
 
-export const VERDICTS = { supported: '得到支持', refuted: '已证伪', pending: '证据不足' } as const
+export const VERDICTS = { supported: '得到支持', refuted: '看错了', pending: '证据不足' } as const
 export const EXECUTION = { followed: '按计划执行', deviated: '偏离计划', none: '暂无可核对的执行' } as const
 export const MISTAKES = {
   thesis: '看错经营趋势', valuation: '估值假设失准', evidence: '忽略反面证据',

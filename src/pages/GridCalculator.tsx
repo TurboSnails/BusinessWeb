@@ -12,7 +12,7 @@ import { saveRecord } from '../features/grid-trading/repository'
 import { isEtf, symbolOf } from '../features/grid-trading/types'
 import type { Candle, GridParams, GridResult, SavedRecord } from '../features/grid-trading/types'
 import '../features/grid-trading/gridTrading.css'
-import { Page, PageDataFreshness } from '../components/ui'
+import { Page, PageDataFreshness, LeadText } from '../components/ui'
 import { datasetFreshness } from '../utils/datasetEnvelope'
 import SmartLink from '../components/SmartLink'
 import { TRAIN_REVIEW_PATH } from '../data/notesLinks'
@@ -236,7 +236,11 @@ export default function GridCalculator(): JSX.Element {
 
   return <Page className="grid-page">
     <PageTitle>网格交易</PageTitle>
-    <FeeNote code={form.code} />
+    <LeadText data-testid="grid-plain">这一页用过去的价格试算「跌一点买一点、涨一点卖一点」能做成什么样。回测只是用过去的价格推演，不能照着买。</LeadText>
+    <details className="grid-fee">
+      <summary>试算时扣了哪些手续费和税</summary>
+      <FeeNote code={form.code} />
+    </details>
     <div className="page-toolbar">
       <span className="page-toolbar__note">用前复权日线推演网格策略，回测记录默认保存在当前浏览器，不会自动上传。</span>
       <SmartLink className="tool-btn" to={TRAIN_REVIEW_PATH}>Train 策略</SmartLink>

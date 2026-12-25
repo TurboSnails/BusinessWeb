@@ -1,20 +1,28 @@
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { loadDataJson } from '../utils/dataJson'
-import { Callout, EmptyState, Page, PageToolbar, Stat, StatGrid } from '../components/ui'
+import { Callout, EmptyState, Page, PageToolbar } from '../components/ui'
+import PlainCard from '../components/PlainCard'
+import PlainFold from '../components/PlainFold'
 import { PageTabs } from '../components/ui/PageTabs'
 import { EtfFlowChart } from '../features/etf-flow/EtfFlowChart'
-import { asEtfFlow, fmtYi, type EtfFlowData } from '../features/etf-flow/model'
+import { asEtfFlow, type EtfFlowData } from '../features/etf-flow/model'
 import { useUrlTab } from '../hooks/useUrlTab'
 import '../features/etf-flow/etf-flow.css'
 
 type Scope = 'all' | 'broad'
 const SCOPES = ['all', 'broad'] as const
 
-function tone(value: number | null) {
-  if (value == null || value === 0) return 'etf-kpi'
-  return value > 0 ? 'etf-kpi etf-kpi--up' : 'etf-kpi etf-kpi--down'
+/** 「流进 12.30 亿元」；正负号换成说法，不只靠颜色 */
+const moved = (v: number | null): string => (v == null ? '暂无数据' : v === 0 ? '没进没出' : `${v > 0 ? '流进' : '流出'} ${Math.abs(v).toFixed(2)} 亿元`)
+/** 标题用的约数：「流进约 159 亿元」「流进约 1.01 万亿元」 */
+const movedAbout = (v: number): string => {
+  const n = Math.abs(v)
+  if (n < 0.5) return '几乎没进没出'
+  return `${v > 0 ? '流进' : '流出'}约 ${n >= 10000 ? `${(n / 10000).toFixed(2)} 万` : `${Math.round(n)} `}亿元`
 }
+const dayCn = (d: string): string => `${Number(d.slice(5, 7))} 月 ${Number(d.slice(8, 10))} 日`
+const SCOPE_NAME: Record<Scope, string> = { all: '全部 A 股基金', broad: '大盘指数基金（宽基）' }
 
 export function EtfFlowView({ data, failed = false }: { data: EtfFlowData | null; failed?: boolean }): JSX.Element {
   const [scope, setScope] = useUrlTab<Scope>('tab', SCOPES, 'all')
@@ -25,8 +33,6 @@ export function EtfFlowView({ data, failed = false }: { data: EtfFlowData | null
 
   return (
     <Page title="ETF 资金净流入（实验）">
-      <PageToolbar note={<>这里展示同花顺提供的全 A 和宽基 ETF 申购净流入金额。按份额变化推算的资金流见 <Link to="/ths-mood/etf">同花顺 · ETF资金</Link>。顶部固定统计近 60 个记录日，图内累计随所选区间变化。</>} />
-      <Callout tone="warn" title="观察中，不是买卖指令">实验页；历史统计与展示口径仍可能调整。不构成投资建议。</Callout>
       <PageTabs<Scope>
         label="口径"
         items={[{ id: 'all', label: '全A' }, { id: 'broad', label: '宽基' }]}
@@ -42,11 +48,17 @@ export function EtfFlowView({ data, failed = false }: { data: EtfFlowData | null
       ) : (
         <>
           {data.sample && <Callout tone="warn" title="示例数据">本页展示样本快照。</Callout>}
-          <StatGrid>
-            <Stat className={tone(k.yesterday)} label="最新记录日净流入（亿元）" value={fmtYi(k.yesterday)} sub={lastDate} />
-            <Stat className={tone(k.cum60)} label="近 60 个记录日累计（亿元）" value={fmtYi(k.cum60)}
-              sub={`${startDate} 至 ${lastDate} · 有效 ${k.covered}/60 日`} />
-          </StatGrid>
+          <PlainCard
+            testId="etf-flow-plain"
+            title={`${SCOPE_NAME[scope]}：${k.yesterday == null ? `${dayCn(lastDate)}没有数据` : `${dayCn(lastDate)}${movedAbout(k.yesterday)}`}，${k.cum60 == null ? '近 60 个记录日数据不全' : `近 60 个记录日合计${movedAbout(k.cum60)}`}`}
+            action="不用做什么。这不是买卖信号，只当背景看。"
+            rows={[
+              { id: 'last', label: `最近一天（${lastDate}）`, word: moved(k.yesterday), tone: 'mid' },
+              { id: 'cum', label: '近 60 个记录日合计', word: moved(k.cum60), tone: 'mid' },
+              { id: 'span', label: '从哪天到哪天', word: `${dayCn(startDate!)}至 ${dayCn(lastDate)}`, tone: 'mid' },
+              { id: 'covered', label: '有数据的天数', word: `${k.covered}/60 日`, tone: 'mid' },
+            ]}
+          />
           <EtfFlowChart series={data.series} scope={scope} />
           {data.note && <p className="etf-flow__note">{data.note}</p>}
           <p className="etf-flow__foot">
@@ -57,6 +69,10 @@ export function EtfFlowView({ data, failed = false }: { data: EtfFlowData | null
           </p>
         </>
       )}
+      <PlainFold id="etf-flow-about" title="数据怎么来的" plain="来自同花顺，算的是新买进基金的钱减去赎回的钱；这一页还在实验。">
+        <PageToolbar note={<>这里展示同花顺提供的全 A 和宽基 ETF 申购净流入金额。按份额变化推算的资金流见 <Link to="/ths-mood/etf">同花顺 · ETF资金</Link>。顶部固定统计近 60 个记录日，图内累计随所选区间变化。</>} />
+        <Callout tone="warn" title="观察中，不是买卖指令">实验页；历史统计与展示口径仍可能调整。不构成投资建议。</Callout>
+      </PlainFold>
     </Page>
   )
 }

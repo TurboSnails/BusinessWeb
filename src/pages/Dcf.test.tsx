@@ -34,6 +34,13 @@ describe("现金流折现估值页", () => {
     expect(screen.queryByText(/^(BUY|SELL)$/)).toBeNull();
   });
 
+  it('标题下面用大白话说这页做什么、数能不能信；口径原文收起不删', () => {
+    render(<Dcf />);
+    expect(screen.getByText(/估一个合理价。算出来的数是粗算，只当参考/)).toBeTruthy();
+    const raw = screen.getByText(/五年现金流折现 \+ 终值 \+ 股权桥接/);
+    expect((raw.closest("details") as HTMLDetailsElement).open).toBe(false);
+  });
+
   it.each([
     [0.1, "现价低于模型合理价"],
     [-0.1, "现价高于模型合理价"],
@@ -233,5 +240,14 @@ describe("现金流折现估值页", () => {
     expect(screen.getByText("股息贴现（对照）", { selector: "small" })).toBeTruthy();
     expect(screen.getByText("估值口径", { selector: "strong" })).toBeTruthy();
     expect(screen.queryByRole("heading", { name: "估值结论 · 平安银行" })).toBeNull();
+  });
+
+  it("最上面的结论卡：没选公司时没有；填好后先说粗算值和现价；读库失败不冒出结论", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => { throw new Error("离线"); }));
+    render(<Dcf />);
+    await screen.findByPlaceholderText(/预填库暂不可用/);
+    expect(screen.queryByTestId("dcf-summary")).toBeNull();
+    fillRequired();
+    expect(screen.getByTestId("dcf-summary").textContent).toContain("电脑粗算每股值 ¥144.62，现在 ¥100.00，便宜 31%");
   });
 });

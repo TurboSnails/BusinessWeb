@@ -21,6 +21,7 @@ import { topRows } from './priorityTop.ts'
 import { plainRows } from './priorityPlain2.ts'
 import { ucondRows } from './priorityUcond2.ts'
 import { radarRows } from './priorityRadarRows.ts'
+import { blueRows } from './priorityBlueRows.ts'
 
 export const HOLDING_REVIEW_DATE = '2026-12-22'
 export const HOLDING_REPORT = 'research/holdings-refresh-2026-12-22/index.html'
@@ -462,8 +463,8 @@ const checkedOnly: Record<string, NonNullable<Company['evidenceReview']>> = {
 }
 
 export const holdingStudies = (market: Market): HoldingStudy[] => all.filter(s => s.key.startsWith(`${market}:`))
-/** 持仓公司，加上公司库里另外复核的美国九家（priority.ts）、港股十一家（priorityHk.ts）、A 股九家与美股外国公司四家（priorityCnAdr.ts）、A 股龙头十三家（priorityCnBig.ts）、大公司十三家与四家 A 股龙头的港股（priorityBig.ts）、事情变了单独重算的（priorityEvent.ts）、港股第二批十六家连同 A 股和美股（priorityHk2.ts）、主题研究筛出剩下的十一家（priorityPool.ts）、美国软件支付九家（prioritySoftware.ts）、港股大银行保险券商十四家连同 A 股（priorityFin.ts）、跌了很多的美国大公司九家（priorityFallen.ts）、评级还是「条件关注」的港股和外国公司十一家（priorityCond.ts）、公司库里按旧估价写着「可以留意」「先查清楚」的美股和外国公司十八家（priorityLead.ts）、市值最大的美国公司十八家（priorityTop.ts）、旧估价写着「可以留意」「先查清楚」的 A 股和港股二十六家（priorityPlain.ts、priorityPlain2.ts）、还写着「条件关注」的美国公司十九家（priorityUcond.ts、priorityUcond2.ts）、机会雷达里的三十三家（priorityRadar.ts 到 priorityRadar5.ts，合在 priorityRadarRows.ts）：套用方式相同 */
-const reviewed: HoldingStudy[] = [...all, ...priorityRows, ...hkRows, ...cnAdrRows, ...cnBigRows, ...bigRows, ...eventRows, ...hk2Rows, ...poolRows, ...softwareRows, ...finRows, ...fallenRows, ...condRows, ...leadRows, ...topRows, ...plainRows, ...ucondRows, ...radarRows]
+/** 持仓公司，加上公司库里另外复核的美国九家（priority.ts）、港股十一家（priorityHk.ts）、A 股九家与美股外国公司四家（priorityCnAdr.ts）、A 股龙头十三家（priorityCnBig.ts）、大公司十三家与四家 A 股龙头的港股（priorityBig.ts）、事情变了单独重算的（priorityEvent.ts）、港股第二批十六家连同 A 股和美股（priorityHk2.ts）、主题研究筛出剩下的十一家（priorityPool.ts）、美国软件支付九家（prioritySoftware.ts）、港股大银行保险券商十四家连同 A 股（priorityFin.ts）、跌了很多的美国大公司九家（priorityFallen.ts）、评级还是「条件关注」的港股和外国公司十一家（priorityCond.ts）、公司库里按旧估价写着「可以留意」「先查清楚」的美股和外国公司十八家（priorityLead.ts）、市值最大的美国公司十八家（priorityTop.ts）、旧估价写着「可以留意」「先查清楚」的 A 股和港股二十六家（priorityPlain.ts、priorityPlain2.ts）、还写着「条件关注」的美国公司十九家（priorityUcond.ts、priorityUcond2.ts）、机会雷达里的三十三家（priorityRadar.ts 到 priorityRadar5.ts，合在 priorityRadarRows.ts）、大家最常听说的大公司三十五家（priorityBlueA.ts 到 priorityBlueE2.ts，合在 priorityBlueRows.ts）：套用方式相同 */
+const reviewed: HoldingStudy[] = [...all, ...priorityRows, ...hkRows, ...cnAdrRows, ...cnBigRows, ...bigRows, ...eventRows, ...hk2Rows, ...poolRows, ...softwareRows, ...finRows, ...fallenRows, ...condRows, ...leadRows, ...topRows, ...plainRows, ...ucondRows, ...radarRows, ...blueRows]
 export const reviewedStudies = (market: Market): HoldingStudy[] => reviewed.filter(s => s.key.startsWith(`${market}:`))
 export const holdingAnchor = (key: string): string => `${reviewed.find(s => s.key === key)?.report ?? HOLDING_REPORT}#${key.replace(':', '-')}`
 
@@ -472,6 +473,46 @@ export const hasHoldingReview = (c: Company): boolean => c.researchReport === ho
 /** 旧研究用的最新一季期末：存档行名里写明，避免把旧数当成本季数 */
 const OLD_PERIOD: Record<string, string> = {
   'us:MSFT': '截至 2026-06-30',
+  'cn:600519': '截至 2026-06-30',
+  'cn:000858': '截至 2026-06-30',
+  'cn:000568': '截至 2026-06-30',
+  'cn:600809': '截至 2026-06-30',
+  'cn:600887': '截至 2026-06-30',
+  'cn:000651': '截至 2026-06-30',
+  'cn:603288': '截至 2026-06-30',
+  'cn:002594': '截至 2026-06-30',
+  'hk:01211': '截至 2026-06-30',
+  'cn:002475': '截至 2026-06-30',
+  'hk:02475': '截至 2026-09-30',
+  'cn:300760': '截至 2026-06-30',
+  'cn:300059': '截至 2026-09-30',
+  'cn:600900': '截至 2026-06-30',
+  'cn:601088': '截至 2026-06-30',
+  'hk:01088': '截至 2026-06-30',
+  'cn:002352': '截至 2026-06-30',
+  'hk:03690': '截至 2026-06-30',
+  'hk:00005': '截至 2026-06-30',
+  'adr:HSBC': '截至 2026-06-30',
+  'hk:00941': '截至 2026-06-30',
+  'cn:600941': '截至 2026-06-30',
+  'hk:01299': '截至 2026-06-30',
+  'hk:00388': '截至 2026-06-30',
+  'hk:02020': '截至 2026-06-30',
+  'hk:09633': '截至 2026-06-30',
+  'us:KO': '截至 2026-06-30',
+  'us:MCD': '截至 2026-06-30',
+  'us:PG': '截至 2026-06-30',
+  'us:HD': '截至 2026-08-02',
+  'us:DIS': '截至 2026-06-27',
+  'us:UNH': '截至 2026-06-30',
+  'us:MRK': '截至 2026-06-30',
+  'us:INTC': '截至 2026-06-27',
+  'us:IBM': '截至 2026-06-30',
+  'us:CAT': '截至 2026-06-30',
+  'us:PLTR': '截至 2026-06-30',
+  'us:PM': '截至 2026-06-30',
+  'us:WFC': '截至 2026-06-30',
+  'us:CVX': '截至 2026-06-30',
   'cn:002463': '截至 2026-06-30',
   'cn:002916': '截至 2026-06-30',
   'cn:600183': '截至 2026-06-30',

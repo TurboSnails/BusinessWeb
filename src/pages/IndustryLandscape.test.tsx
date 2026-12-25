@@ -293,3 +293,10 @@ describe('产业格局', () => {
     expect(requests()).toHaveLength(18)
   })
 })
+
+describe('产业格局开头一句', () => {
+  it('说明这页干什么、别照着买', () => {
+    renderPage()
+    expect(screen.getByTestId('industry-plain').textContent).toContain('别照着买：产业增长不等于公司盈利或股价回报')
+  })
+})

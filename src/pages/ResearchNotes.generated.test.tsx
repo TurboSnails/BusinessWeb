@@ -141,7 +141,7 @@ describe('补全公司：研究笔记列表与详情', () => {
 
   it('比亚迪详情页显示本轮复核并替换程序化结论', async () => {
     renderAt('/research-notes/cn/002594')
-    await waitFor(() => expect(screen.getByRole('link', { name: '查看本轮完整报告与一手来源' }).getAttribute('href')).toContain('cn-four-sectors-2026-10-07'), { timeout: 8000 })
+    await waitFor(() => expect(screen.getByRole('link', { name: '查看本轮完整报告与一手来源' }).getAttribute('href')).toContain('blue-refresh-2026-12-25'), { timeout: 4000 })
     expect(screen.queryByText('程序化研究页')).toBeNull()
     expect(screen.getAllByText(/比亚迪/).length).toBeGreaterThan(0)
   })
@@ -414,7 +414,7 @@ describe('研究页不构成买卖建议（与书的立场一致）', () => {
     expect(screen.getAllByRole('note').some(n => /^已舍弃/.test(n.textContent ?? ''))).toBe(true)
     cleanup()
     renderAt('/research-notes?tab=notes&n=v6')
-    expect(screen.getAllByRole('note').some(n => /^已舍弃.*9\.10/.test(n.textContent ?? ''))).toBe(true)
+    expect(screen.getAllByRole('note').some(n => /^已舍弃.*配置笔记/.test(n.textContent ?? ''))).toBe(true)
   })
 })
 

@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from 'react'
 import { loadDataJson } from '../utils/dataJson'
 import { Link } from 'react-router-dom'
-import { Callout, Card, EmptyState, Page, PageToolbar, TableWrap } from '../components/ui'
+import PlainCard from '../components/PlainCard'
+import MoreRows from '../features/ths-plain/MoreRows'
+import { Card, EmptyState, Page, PageToolbar, TableWrap } from '../components/ui'
 import { fmtPct } from '../features/etf-watch-pool/model'
 import '../features/etf-flow/etf-flow.css'
 
@@ -56,19 +58,31 @@ export default function EtfResearchListLab({ kind }: { kind: Kind }): JSX.Elemen
 
   return (
     <Page title={meta.title}>
+      <PlainCard
+        testId="etf-list-plain"
+        tone="bad"
+        title="这张名单只是研究，别照着买"
+        action={<>别照着这张名单下单。什么时候买卖，只看<Link to="/invest/my-rules">「我的策略」</Link>。</>}
+        rows={data ? [
+          { id: 'why', label: '怎么挑的', word: '用同一段历史挑的，看着会比实际好', tone: 'bad' },
+          { id: 'stop', label: '更新', word: `停在 ${data.asOf}，不再更新`, tone: 'mid' },
+          { id: 'count', label: '名单里有', word: `${data.items.length} 只基金`, tone: 'mid' },
+        ] : []}
+        note="研究名单 · 不是投资建议。「年化」是按过去算平均每年赚多少，「最大回撤」是过去最深跌过多少，只供对照，以后不一定一样。"
+      />
       <PageToolbar note={meta.note} />
-      <Callout tone="warn" title="研究名单 · 不是投资建议">名单是用同一段历史挑出来的，看着会比实际好。历史年化和回撤只供对照。</Callout>
       {error && <EmptyState title="无法加载">{error}</EmptyState>}
       {data && (
         <Card title={`${data.items.length} 只`} as="section" description={`${data.asOf} 挑出来的名单，之后不自动更新，表里的数字也停在那天。`}>
+          <MoreRows total={data.items.length} unit="只">
           <TableWrap label={meta.title} stickyFirst>
             <table className="ui-table etf-lab-table">
               <thead>
                 <tr>
                   <th scope="col">名称</th>
-                  <th scope="col">年化</th>
-                  <th scope="col">最大回撤</th>
-                  <th scope="col">年化÷回撤</th>
+                  <th scope="col">每年赚<br />（年化）</th>
+                  <th scope="col">最深跌过<br />（最大回撤）</th>
+                  <th scope="col">赚跌比<br />（年化÷回撤）</th>
                   <th scope="col">操作</th>
                 </tr>
               </thead>
@@ -89,6 +103,7 @@ export default function EtfResearchListLab({ kind }: { kind: Kind }): JSX.Elemen
               </tbody>
             </table>
           </TableWrap>
+          </MoreRows>
           <details className="etf-lab-rule"><summary>名单怎么挑出来的</summary><p>{data.rule}</p></details>
         </Card>
       )}

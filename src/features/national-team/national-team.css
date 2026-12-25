@@ -144,3 +144,4 @@ button.nt-bars__name { min-height: 32px; }
 
 .ivs .nt-page > h1 { box-sizing: border-box; max-width: var(--page-max); margin-inline: auto; padding: 16px 16px 0; }
 @media (min-width: 768px) { .ivs .nt-page > h1 { padding-inline: 24px; } }
+.nt-stamp-fold summary { padding: 12px 0; cursor: pointer; font-size: 0.875rem; color: var(--text-secondary); }

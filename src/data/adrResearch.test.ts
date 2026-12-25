@@ -26,6 +26,7 @@ const REVIEWED: Record<string, string> = {
   ...Object.fromEntries(['NVO', 'NU'].map(code => [code, `research/fallen-refresh-2026-12-25/index.html#adr-${code}`])),
   ...Object.fromEntries(['TCOM', 'ZTO', 'BILI', 'ASML', 'SAP'].map(code => [code, `research/cond-refresh-2026-12-25/index.html#adr-${code}`])),
   TME: 'research/radar-refresh-2026-12-25/index.html#adr-TME',
+  HSBC: 'research/blue-refresh-2026-12-25/index.html#adr-HSBC',
   ...Object.fromEntries(['VALE', 'VIPS', 'MNSO', 'EDU', 'SE', 'PAGS', 'STNE'].map(code => [code, `research/lead-refresh-2026-12-25/index.html#adr-${code}`])),
 }
 
@@ -115,7 +116,8 @@ describe('非标普全部分类的原件复核与运行时覆盖', () => {
       if (model.numericDraft) {
         expect(model.bear).toBeLessThan(model.base)
         expect(model.base).toBeLessThan(model.bull)
-        expect(company.scenarios?.every(s => s.assumption.includes('未预测2027BV'))).toBe(true)
+        // 汇丰 12-25 按三季报重算过，页面换成新情景，旧的静态敏感性只留在存档里
+        if (!REVIEWED[company.code]) expect(company.scenarios?.every(s => s.assumption.includes('未预测2027BV'))).toBe(true)
       }
     }
   })

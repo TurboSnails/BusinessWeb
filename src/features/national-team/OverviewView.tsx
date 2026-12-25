@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { Segmented } from '../../components/ui/PageTabs'
+import PlainFold from '../../components/PlainFold'
 import { Delta, GroupTag, Stat } from './parts'
 import { formatPct, formatShares, formatYuan } from './format'
 import type { BriefStock, IndustryRow, NtChanges, NtMeta } from './types'
@@ -34,13 +35,15 @@ export default function OverviewView({ meta, industries, changes, onStock, onInd
 
   return (
     <div className="nt-stack">
-      <section aria-label="关键数字" className="nt-stats">
+      <PlainFold id="nt-numbers" title="关键数字" plain={`一共拿着 ${meta.numStocks} 只股票${changes ? `；这一期新进前十大股东 ${changes.newEntries.length} 只，退出 ${changes.exited.length} 只` : ''}。`}>
+      <div aria-label="关键数字" role="group" className="nt-stats">
         <Stat label="持仓总市值" value={formatYuan(meta.totalMv)}
           sub={meta.totalMvPrev != null ? <>较上期 <Delta cur={meta.totalMv} prev={meta.totalMvPrev} /></> : undefined} />
         <Stat label="持仓个股" value={`${meta.numStocks} 只`} sub={`本期扫描十大流通股东 ${meta.coverage} 只`} />
         <Stat label="本期新进" value={changes ? `${changes.newEntries.length} 只` : '—'} sub="上期十大流通股东里没有" />
         <Stat label="本期退出" value={changes ? `${changes.exited.length} 只` : '—'} sub="本期不在十大流通股东里" />
-      </section>
+      </div>
+      </PlainFold>
 
       <section aria-labelledby="nt-groups">
         <h2 id="nt-groups" className="nt-h2">按机构 <span className="nt-muted">每家只计自己的持仓，合计约等于总市值</span></h2>

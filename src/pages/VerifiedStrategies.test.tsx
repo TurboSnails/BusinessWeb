@@ -328,3 +328,20 @@ describe('通过检验页', () => {
     expect(screen.getByTestId('verified-objcard-nums').textContent).toContain('没法按新目标打分')
   })
 })
+
+describe('通过检验结论卡', () => {
+  it('第一屏写几项还值得看、真正用上哪一项；检验标准收起但打得开', () => {
+    vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new Error('offline'))))
+    renderAt('/invest/verified')
+    const card = screen.getByTestId('verified-summary')
+    expect(card.textContent).toContain('9 项通过了当初的检验，按现在的标准 1 项还值得看、4 项证据不够、4 项不建议照做')
+    expect(card.textContent).toContain('真正用上的只有「谷底回补 + 管理期货」')
+    // 正在用的那条同时排在「证据不够」里，要说清楚，不能让人以为自相矛盾
+    expect(card.textContent).toContain('「谷底回补 + 管理期货」证据也还不够，但已经在你的方案里用着')
+    const fold = document.querySelector<HTMLDetailsElement>('#verified-standard > details')!
+    expect(fold.open).toBe(false)
+    expect(within(fold).getByTestId('verified-objective')).toBeTruthy()
+    fireEvent.click(fold.querySelector('summary')!)
+    expect(fold.open).toBe(true)
+  })
+})

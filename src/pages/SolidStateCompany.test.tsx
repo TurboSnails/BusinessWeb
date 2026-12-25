@@ -21,6 +21,14 @@ describe('固态电池公司二级研究页', () => {
     fireEvent.click(screen.getByRole('link', { name: '← 返回固态电池专题' }))
     expect(screen.getByRole('tab', { name: '固态电池' }).getAttribute('aria-selected')).toBe('true')
   })
+  it('财务表在财务那一节，估价草稿在定价那一节；最上面先说买不买', () => {
+    open('300750-sz')
+    expect(within(screen.getByTestId('solid-company-plain')).getByRole('heading', { name: '宁德时代：先不买，只是看看' })).toBeTruthy()
+    const finance = screen.getByRole('region', { name: '财务质量与资本约束' })
+    expect(within(finance).getByText('半年经营与现金流')).toBeTruthy()
+    expect(within(screen.getByRole('region', { name: '盈利驱动与持续性' })).queryByText('半年经营与现金流')).toBeNull()
+    expect(within(screen.getByRole('region', { name: '定价方法与三情景' })).getByText(/EPS×PE 假设草稿|没有已验证的价格模型/)).toBeTruthy()
+  })
   it('北交所空数据保留缺项，不把未复核旧价当新行情', () => {
     open('920185-bj')
     expect(screen.getByRole('heading', { level: 1, name: '贝特瑞' })).toBeTruthy()

@@ -4,6 +4,7 @@ import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { tableFixture } from '../../features/jixing-table/fixtures'
 import { globalFixture } from '../../features/jixing-global/fixtures'
+import { valuationPlain } from '../../features/jixing-plain/valuationPlain'
 import JixingMap from './JixingMap'
 
 function renderPage(table: unknown = tableFixture, global: unknown = globalFixture(), ok = true, path = '/jixing/map') {
@@ -30,6 +31,14 @@ describe('指数地图', () => {
     expect(link.getAttribute('href')).toBe('/jixing/table?code=000300')
   })
 
+  it('结论卡和估值表同一句，只数 A 股；长说明收进折叠', async () => {
+    renderPage()
+    const card = await screen.findByTestId('jx-plain')
+    expect(card.querySelector('h3')!.textContent).toBe(valuationPlain(tableFixture.rows).title)
+    expect(card.textContent).toContain('只数 A 股指数')
+    expect(screen.getByText(/^宽基按/).closest('details')!.open).toBe(false)
+  })
+
   it('分组筛选', async () => {
     renderPage()
     await screen.findByText('沪深300', { selector: 'strong' })
@@ -42,6 +51,7 @@ describe('指数地图', () => {
     renderPage(null, null, false)
     expect((await screen.findByRole('alert')).textContent).toContain('数据暂时取不到')
     expect(screen.getByRole('button', { name: '重试' })).toBeTruthy()
+    expect(screen.queryByTestId('jx-plain')).toBeNull()
   })
 
   it('视图写入 URL：?view=table 刷新后仍是表格', async () => {

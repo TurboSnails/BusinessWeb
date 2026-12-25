@@ -3,6 +3,8 @@ import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-do
 import { LeadText, Page, TableWrap } from '../components/ui'
 import GroupedPageTabs from '../components/invest-trail/GroupedPageTabs'
 import { useStickyTabOffset } from '../components/invest-trail/useStickyTabOffset'
+import PlainCard from '../components/PlainCard'
+import PlainFold from '../components/PlainFold'
 import TrioNav from '../features/combined-strategy/TrioNav'
 import DailyRecheck from '../features/strategy-lab/DailyRecheck'
 import DefensiveTiltStudy from '../features/strategy-lab/DefensiveTiltStudy'
@@ -53,6 +55,26 @@ export const VERIFIED_LEAD =
 
 /** 这一项在分钱方案里的位置，从方案读，不另写 */
 const inPlan = (item: VerifiedItem): boolean => planUse(item.rank).inPlan
+
+/** 页面最上面的大白话结论：数字和名称都按页面数据数出来 */
+function VerifiedPlainCard(): JSX.Element {
+  const names = (g: VfGroup): string => VERIFIED.filter(x => x.obj.group === g).map(x => x.label).join('、') || '没有'
+  const used = VERIFIED.filter(inPlan).map(x => `「${x.label}」`).join('、')
+  const usedUnproven = VERIFIED.filter(x => inPlan(x) && x.obj.group === 'watch').map(x => `「${x.label}」`).join('、')
+  return (
+    <PlainCard
+      testId="verified-summary"
+      title={`${VERIFIED.length} 项通过了当初的检验，按现在的标准 ${groupCount('keep')} 项还值得看、${groupCount('watch')} 项证据不够、${groupCount('skip')} 项不建议照做`}
+      action={used ? `真正用上的只有${used}；其他的不用照着做。` : '一项都没用上，不用照着做。'}
+      rows={[
+        { id: 'keep', label: '还值得看', word: names('keep'), tone: 'good' },
+        { id: 'watch', label: '证据不够，再等等', word: names('watch'), tone: 'mid' },
+        { id: 'skip', label: '不建议照做', word: names('skip'), tone: 'bad' },
+      ]}
+      note={`${usedUnproven ? `${usedUnproven}证据也还不够，但已经在你的方案里用着：一边用，一边记账，不用另外做什么。` : ''}历史成绩不代表以后，不构成买卖建议。`}
+    />
+  )
+}
 
 const isTab = (v: string | null): v is VerifiedTab => VERIFIED.some(x => x.id === v)
 
@@ -137,14 +159,18 @@ export default function VerifiedStrategies(): JSX.Element {
     <Page className="cs-page ss-page lab-page vf-page">
       <header className="page-head cs-head">
         <h1 className="visually-hidden">通过检验</h1>
+        <TrioNav />
+      </header>
+
+      <VerifiedPlainCard />
+
+      <PlainFold id="verified-standard" title="检验标准和怎么分的组" plain={`${VERIFIED.length} 项都过了当初定的门槛；过了门槛不等于放进分钱方案。`}>
         <LeadText className="cs-head__lead" data-testid="verified-lead">
           {VERIFIED_LEAD}{' '}
           <Link to="/invest/strategy-lab" data-testid="verified-lead-library">查看研究库总览</Link>
         </LeadText>
-        <TrioNav />
-      </header>
-
-      <VerifiedRules items={VERIFIED} />
+        <VerifiedRules items={VERIFIED} />
+      </PlainFold>
 
       <GroupedPageTabs<VerifiedTab>
         label="通过检验的策略"

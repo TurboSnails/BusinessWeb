@@ -43,7 +43,7 @@ export function AssessmentForm({ today, onSave, onCancel, initialEvidence = '' }
     if (!ev) next.evidence = '请写下依据'
     else if (ev.length > EVIDENCE_MAX) next.evidence = `依据最多 ${EVIDENCE_MAX} 字，现在 ${ev.length} 字`
     if (le.length > LESSON_MAX) next.lesson = `经验最多 ${LESSON_MAX} 字，现在 ${le.length} 字`
-    else if (lessonRequired && !le) next.lesson = '偏离计划、选了错误标签或结论已证伪时，需要写下经验'
+    else if (lessonRequired && !le) next.lesson = '偏离计划、选了错误标签或结论是看错了时，需要写下经验'
     if (verdict === 'pending') {
       if (!fu) next.followUp = '请填写复查日期'
       else if (!validDay(fu)) next.followUp = '复查日期格式应为 YYYY-MM-DD，且需是真实日期'

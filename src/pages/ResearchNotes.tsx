@@ -667,7 +667,7 @@ export default function ResearchNotes(): JSX.Element {
 
   const watchView = (
     <div>
-      <p role="note" className="section-archived">已舍弃：这一页是早期笔记里的具体买卖价位、催化剂与“潜力标的”，和书里“不荐股、不预测”的方法相悖，不再更新，仅留存档，不构成投资建议。研究对象请放进候选池，按书第37章37.4写决策记录。</p>
+      <p role="note" className="section-archived">已舍弃：早期笔记里的买卖价位，已经过期，不要照着做，只留着存档。想看一家公司现在值不值得买，去公司库搜它的名字。</p>
       <p className="rn-eyebrow">交易观察清单（存档）</p>
       {([['美股', '美股（含美股上市的 ADR）'], ['港股', '港股'], ['A股', 'A 股'], ['商品', '商品']] as [string, string][]).map(([m, title]) => (
         <div key={m} className="ui-card rn-card">
@@ -761,7 +761,7 @@ export default function ResearchNotes(): JSX.Element {
         )}
 
         {activeTab === 'notes' && notesView === 'v6' && (
-          <p role="note" className="section-archived">已舍弃：家庭组合 v6 是早期的配置笔记（含机会加仓扳机等规则），和书现行方案不一致，不再更新。配置以书第9章9.10「先用宽基搭底仓：三档模板」和投资计划为准，仅留存档。</p>
+          <p role="note" className="section-archived">已舍弃：早期的配置笔记，现在不用了，只留着存档。现在照「我的策略」做。</p>
         )}
 
         {activeTab === 'notes' && notesView === 'framework' && (

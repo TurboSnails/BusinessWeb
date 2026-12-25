@@ -158,3 +158,26 @@ describe('国家队持仓页面', () => {
     expect(screen.getByText(/超过 1%/)).toBeTruthy()
   })
 })
+
+describe('国家队结论卡', () => {
+  it('写截至日期、总市值、和上期比、谁最多，并提醒市值变多不等于买入', async () => {
+    renderAt()
+    const card = await screen.findByTestId('nt-plain')
+    const top = [...meta.groups].sort((a, b) => b.mv - a.mv)[0]
+    expect(card.textContent).toContain(`国家队持股市值 ${formatYuan(meta.totalMv)}`)
+    expect(card.textContent).toContain(meta.totalMv > meta.totalMvPrev! ? '比上一期多了' : '比上一期少了')
+    expect(card.textContent).toContain(`${top.id}，${formatYuan(top.mv)}`)
+    expect(card.textContent).toContain('别照着买')
+    expect(card.textContent).toContain('市值变多不等于买入')
+  })
+  it('读取失败：只给失败提示，不出结论卡', async () => {
+    vi.resetModules()
+    const good = globalThis.fetch
+    vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false, json: async () => ({}) }) as Response))
+    const { default: Fresh } = await import('../../pages/NationalTeam')
+    render(<MemoryRouter><Fresh /></MemoryRouter>)
+    expect((await screen.findByRole('alert')).textContent).toContain('数据加载失败')
+    expect(screen.queryByTestId('nt-plain')).toBeNull()
+    vi.stubGlobal('fetch', good)
+  })
+})

@@ -96,7 +96,7 @@ function parseReview(raw: unknown, index: number): Review {
   }
   if (typeof raw.lesson !== 'string' || raw.lesson.length > MAX_LESSON) fail(`${label}教训长度须为 0–${MAX_LESSON}`)
   const lessonRequired = raw.verdict === 'refuted' || raw.execution === 'deviated' || mistakes.length > 0
-  if (lessonRequired && raw.lesson.trim().length < 1) fail(`${label}偏离、有错误或证伪时教训必填`)
+  if (lessonRequired && raw.lesson.trim().length < 1) fail(`${label}偏离、有错误或看错时教训必填`)
   if (raw.verdict === 'pending') {
     if (typeof raw.followUp !== 'string' || !validDay(raw.followUp)) fail(`${label}证据不足时须有合法跟进日`)
   } else if (raw.followUp !== undefined) {

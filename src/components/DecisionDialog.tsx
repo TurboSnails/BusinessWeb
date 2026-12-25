@@ -33,7 +33,7 @@ const OPTIONAL_FIELDS = [
   ['evidence', '经营依据', '三条证据、原始来源、公开日期；新事实支持还是否定原假设'],
   ['valuation', '估值', '静态或 TTM 口径、情景与区间；哪项假设改变、是否重估'],
   ['position', '仓位', '单股、行业和共同风险上限；实际敞口与超限处理'],
-  ['exit', '退出', '证伪条件、估值条件、重新评估时点；是否触发、采取了什么行动'],
+  ['exit', '退出', '怎样算看错了、什么价钱卖、哪天再看；有没有发生、做了什么'],
   ['result', '结果', '比较基准、预计成本；实际成本、收益、回撤与耗时'],
 ] as const
 type OptionalKey = typeof OPTIONAL_FIELDS[number][0]
@@ -93,7 +93,7 @@ function History({ records }: { records: DecisionRecord[] }): JSX.Element {
               </summary>
               <dl>
                 <dt>为什么</dt><dd>{r.why}</dd>
-                <dt>证伪条件</dt><dd>{r.wrong}</dd>
+                <dt>什么情况说明我错了</dt><dd>{r.wrong}</dd>
                 {r.type && <><dt>分类</dt><dd>{DECISION_TYPES[r.type]}{r.cyclical ? '（周期）' : ''}</dd></>}
                 {OPTIONAL_FIELDS.map(([key, label]) => r[key] ? <React.Fragment key={key}><dt>{label}</dt><dd>{r[key]}</dd></React.Fragment> : null)}
                 {r.snapshot && <><dt>当时依据</dt><dd>{snapshotText(r.snapshot)}</dd></>}
@@ -175,7 +175,7 @@ export default function DecisionDialog({ open, onClose, name, records, snapshot,
         <Field label="① 我为什么买（经营上的理由，不能是「在涨」）" wide>
           <textarea rows={2} maxLength={MAX_DECISION_TEXT} value={draft.why} onChange={e => set('why', e.target.value)} required />
         </Field>
-        <Field label="② 什么情况说明我错了（一个可核查的条件）" wide hint="可单独写一行「2027年报营收同比低于10%」。个人决策质量页会按这条证伪条件核对年报，也支持净利润同比、净利率。">
+        <Field label="② 什么情况说明我错了（一个可核查的条件）" wide hint="可单独写一行「2027年报营收同比低于10%」。个人决策质量页会按这一条核对年报，也支持净利润同比、净利率。">
           <textarea rows={2} maxLength={MAX_DECISION_TEXT} value={draft.wrong} onChange={e => set('wrong', e.target.value)} required />
         </Field>
         <Field label="这次的决定">

@@ -10,13 +10,11 @@ import { additionalBacktest } from './data/overview-backtests'
 import { evaluation } from './data/evaluation'
 import { gapText, gradeLabel } from './data/grade'
 import { overviewCopy } from './data/overview-copy'
-import { planUse, planUseText } from './data/plan-use'
+import { IN_PLAN, planUse, planUseText } from './data/plan-use'
 import LowvolBroadCard from './LowvolBroadCard'
 
 const labels = { use: '成绩最好', weak: '成绩好，还没证实', drop: '靠不住，不要用', verify: '还在看' }
 const groups: Basket[] = ['use', 'weak', 'drop', 'verify']
-/** 默认先看自己方案里在用的，按占比从大到小 */
-const IN_PLAN = ['l078', 'v22', 'l093', 'l152', 'l004']
 const pct = (v: number): string => v.toFixed(2).replace('-', '−') + '%'
 
 // 按原研究的基准名称缩写，保留全收益、ETF 和组合等口径差异。

@@ -315,6 +315,8 @@
 }
 
 .sector-howto { margin: 0 0 var(--space-3); color: var(--text-secondary); font-size: 0.875rem; line-height: 1.7; }
+.sector-note { color: var(--text-secondary); font-size: 0.875rem; line-height: 1.7; }
+.sector-note summary { padding: 12px 0; cursor: pointer; }
 
 .sector-meta {
   margin: 0;

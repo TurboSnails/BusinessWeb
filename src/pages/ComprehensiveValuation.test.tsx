@@ -63,3 +63,12 @@ it('显式导入最近工作台报告，展示来源、假设及三种方法，�
   click.mockRestore()
   vi.unstubAllGlobals()
 })
+
+it('第一屏说清这页是练习表，给出不用自己算的两个去处；来源说明默认收起', () => {
+  open()
+  const card = within(screen.getByTestId('cv-summary'))
+  expect(card.getByText('这是一张自己给公司估价的练习表')).toBeTruthy()
+  expect(card.getByRole('link', { name: '去一键估算' }).getAttribute('href')).toBe('/dcf')
+  expect(card.getByRole('link', { name: '看公司库' }).getAttribute('href')).toBe('/research-notes')
+  expect((screen.getByRole('heading', { name: '方法来源与适用边界' }).closest('details') as HTMLDetailsElement).open).toBe(false)
+})

@@ -4,6 +4,7 @@ import { beforeAll, describe, expect, it, vi } from 'vitest'
 import { loadCompanies, type Company } from './companies'
 import { finRows } from './coverage202612/priorityFin'
 import { radarRows } from './coverage202612/priorityRadarRows'
+import { blueRows } from './coverage202612/priorityBlueRows'
 import { cnFinancePropertyIndustrialResearch } from './details/cnFinancePropertyIndustrialResearch'
 import { scenarioPriceText } from './scenarioPrice'
 
@@ -25,21 +26,21 @@ describe('金融、房地产、工业复核的证据边界', () => {
     for (const row of audit.companies) {
       const company = list.find(c => c.code === row.code)!
       expect(company.sector).toBe(row.sector)
-      if (['300059', '600515'].includes(row.code)) {
+      if (row.code === '600515') {
         expect(company.researchReport).toBe(`research/cn-valuation-2026-12-17/index.html#cn-${row.code}`)
         expect(company.rating).toBe(cnFinancePropertyIndustrialResearch[row.code].rating)
         expect(company.scenarios?.map(s => s.price.status)).toEqual(['ok', 'ok', 'ok'])
         expect(company.discipline?.zone).toContain('2027 年底')
         continue
       }
-      // 常熟银行 12-17 换过一次、12-25 又换一次：现在看到的是最后一次
-      if (row.code === '601128') {
-        expect(company.researchReport).toBe('research/plain-refresh-2026-12-25/index.html#cn-601128')
-        expect(company.previousReport).toBe('research/cn-valuation-2026-12-17/index.html#cn-601128')
+      // 常熟银行、东方财富 12-17 换过一次、12-25 又换一次：现在看到的是最后一次
+      if (row.code === '601128' || row.code === '300059') {
+        expect(company.researchReport).toBe(`research/${row.code === '601128' ? 'plain' : 'blue'}-refresh-2026-12-25/index.html#cn-${row.code}`)
+        expect(company.previousReport).toBe(`research/cn-valuation-2026-12-17/index.html#cn-${row.code}`)
         continue
       }
-      // 2026-12-25 按三季报复核的（三家基建；德业、海博思创；十四家大银行、保险、券商；机会雷达里的京沪高铁、中车、大族两家等）：10-07 的结论移进存档行，报告换成新的
-      const refreshed = ['601186', '601390', '601800'].includes(row.code) ? 'hk-cheap' : ['605117', '688411'].includes(row.code) ? 'pool' : finRows.some(s => s.key === `cn:${row.code}`) ? 'fin' : radarRows.some(s => s.key === `cn:${row.code}`) ? 'radar' : ''
+      // 2026-12-25 按三季报复核的（三家基建；德业、海博思创；十四家大银行、保险、券商；机会雷达里的京沪高铁、中车、大族两家等；大家最常听说的大公司）：10-07 的结论移进存档行，报告换成新的
+      const refreshed = ['601186', '601390', '601800'].includes(row.code) ? 'hk-cheap' : ['605117', '688411'].includes(row.code) ? 'pool' : finRows.some(s => s.key === `cn:${row.code}`) ? 'fin' : radarRows.some(s => s.key === `cn:${row.code}`) ? 'radar' : blueRows.some(s => s.key === `cn:${row.code}`) ? 'blue' : ''
       if (refreshed) {
         expect(company.metrics.find(([k]) => k === '上轮结论存档')?.[1]).toContain(cnFinancePropertyIndustrialResearch[row.code].headline)
         expect(company.researchReport).toBe(`research/${refreshed}-refresh-2026-12-25/index.html#cn-${row.code}`)

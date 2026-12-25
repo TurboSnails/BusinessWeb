@@ -46,7 +46,7 @@ describe('候选池页', () => {
     vi.stubGlobal('fetch', fetch)
     renderAt()
 
-    expect(screen.getByText('候选池还是空的。')).toBeTruthy()
+    expect(screen.getByText('现在是空的，不用管也行')).toBeTruthy()
     expect(marketRequests(fetch.mock.calls.map(([url]) => String(url)))).toEqual([])
   })
 
@@ -57,7 +57,7 @@ describe('候选池页', () => {
     renderAt()
 
     expect(screen.getAllByRole('status').some(status => status.textContent === '正在加载公司资料…')).toBe(true)
-    expect(screen.queryByText('候选池还是空的。')).toBeNull()
+    expect(screen.queryByText('现在是空的，不用管也行')).toBeNull()
     await waitFor(() => expect(marketRequests(fetch.mock.calls.map(([url]) => String(url))))
       .toEqual(['/data/us.json', '/data/company-valuations/us.json', '/data/company-valuations/ndx.json', '/data/adr.json', '/data/company-valuations/adr.json']))
     await waitFor(() => expect(screen.queryByText('正在加载公司资料…')).toBeNull())
@@ -67,8 +67,9 @@ describe('候选池页', () => {
     renderAt()
     expect(screen.getByRole('heading', { level: 1, name: '候选池' })).toBeTruthy()
     expect(screen.getByRole('tab', { name: /我的候选 · 0/ }).getAttribute('aria-selected')).toBe('true')
-    expect(screen.getByRole('list', { name: '使用流程' })).toBeTruthy()
-    expect(screen.getByText('候选池还是空的。')).toBeTruthy()
+    expect(screen.getByRole('list', { name: '使用流程' }).closest('details')?.open).toBe(false)
+    expect(screen.getByText(/你自己挑出来、想盯着的公司/)).toBeTruthy()
+    expect(screen.getByText('现在是空的，不用管也行')).toBeTruthy()
     expect(screen.getByRole('link', { name: '去公司研究挑公司' }).getAttribute('href')).toBe('/research-notes')
     expect(screen.getByRole('button', { name: '看研究筛出的公司' })).toBeTruthy()
     expect(screen.queryByText('已做估值')).toBeNull()
@@ -112,7 +113,7 @@ describe('候选池页', () => {
     expect(screen.getAllByRole('row')).toHaveLength(2)
     fireEvent.click(screen.getByRole('button', { name: '清空' }))
     fireEvent.click(screen.getByRole('button', { name: '确认清空' }))
-    expect(screen.getByText('候选池还是空的。')).toBeTruthy()
+    expect(screen.getByText('现在是空的，不用管也行')).toBeTruthy()
   })
 
   it('研究筛出：一键加入我的池，再点一次移出', async () => {

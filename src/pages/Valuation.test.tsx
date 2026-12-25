@@ -13,6 +13,9 @@ it("explains how to start the local service when disconnected", async () => {
     expect(screen.getByText(/npm run valuation:server/)).toBeTruthy(),
   );
   expect(screen.getByRole("heading", { name: "公司估值工作台" })).toBeTruthy();
+  expect(screen.getByText("这页要在自己电脑上装一个服务才能用，一般不用管")).toBeTruthy();
+  const form = screen.getByLabelText("公司名称或代码").closest("details") as HTMLDetailsElement;
+  expect(form.open).toBe(false);
   vi.unstubAllGlobals();
 });
 it("服务没开时，给出带着同一家公司的 DCF 计算器入口", async () => {
@@ -79,6 +82,9 @@ it("selects a specific backend model and confirms a company identity", async () 
   await waitFor(() =>
     expect(screen.getByRole("option", { name: /GPT Specific/ })).toBeTruthy(),
   );
+  // 连上服务：表单直接展开，不出「要装服务」那张卡
+  expect((screen.getByLabelText("公司名称或代码").closest("details") as HTMLDetailsElement).open).toBe(true);
+  expect(screen.queryByTestId("valuation-summary")).toBeNull();
   fireEvent.change(screen.getByLabelText("公司名称或代码"), {
     target: { value: "Apple" },
   });

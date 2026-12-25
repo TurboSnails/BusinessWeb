@@ -20,6 +20,9 @@ const USE: Record<string, PlanUse> = {
   sellmay: { inPlan: false, text: '2020 年起比一直持有少赚，好处主要来自两次大跌。' },
 }
 
+/** 进了方案的几条，按占比从大到小（就是上表的书写顺序） */
+export const IN_PLAN: string[] = Object.keys(USE).filter(id => USE[id].inPlan)
+
 export const planUse = (rankId: string): PlanUse => USE[rankId] ?? { inPlan: false, text: '' }
 
 /** 「在最终方案里：…」或「不在最终方案里。…」 */

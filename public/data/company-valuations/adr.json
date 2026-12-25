@@ -53,12 +53,12 @@
     },
     {
       "id": "filing-5",
-      "url": "https://www.investing.com/news/transcripts/earnings-call-transcript-tripcom-beats-q3-2026-estimates-shares-slip-after-hours-93CH-5060126",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0221/2024022100137.pdf",
       "fetchedAt": null
     }
   ],
   "asOf": "2026-12-24",
-  "generatedAt": "2026-12-25T01:48:01.398Z",
+  "generatedAt": "2026-12-25T03:06:17.163Z",
   "frequency": "daily",
   "expectedLagDays": 3,
   "calendar": "us",
@@ -2136,151 +2136,136 @@
       "market": "adr",
       "code": "HSBC",
       "name": "汇丰控股",
-      "sector": "金融",
-      "currency": "USD",
       "asOf": "2026-12-24",
+      "currency": "USD",
+      "status": "conditional",
       "price": {
         "value": 78.41,
-        "date": "2026-12-24",
         "currency": "USD",
-        "source": "snap-quote"
+        "date": "2026-12-24",
+        "source": "quote"
       },
       "priceRef": {
         "key": "adr:HSBC",
         "closeDate": "2026-12-24"
       },
-      "status": "insufficient",
-      "value": null,
-      "comparison": null,
+      "value": {
+        "low": 42.25,
+        "base": 66,
+        "high": 95.28,
+        "kind": "future",
+        "date": "2027-12-31",
+        "primaryMethod": "PE"
+      },
       "methods": [
         {
           "name": "PE",
-          "applicable": false,
-          "reason": "银行/金融类优先采用股息率法或普通股 PB-ROE，单一 PE 无法反映资产质量与资本约束",
-          "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
+          "applicable": true,
+          "reason": "用市盈率。2022–2025 年底是 8.6（那年只有账面数）、6.6、7.4、10.3 倍，中间约 8.0 倍。基准取 8 倍；悲观 6.5 倍，接近 2023 年的低处；乐观 10.3 倍，等于 2025 年底。",
+          "formula": "每股盈利 × PE × 汇率。报表和报价均用 USD。",
           "inputs": {
-            "quoteSymbol": "HSBC",
-            "rawEpsForward": 9.35906,
-            "epsTrailingTwelveMonths": 7.65,
-            "epsForward": 9.35906,
-            "quoteCurrency": "USD",
-            "financialCurrency": "USD",
-            "priceUsed": 78.41
+            "fiscalYear": "FY2027",
+            "currency": "USD",
+            "fx": 1,
+            "perShare": [
+              6.5,
+              8.25,
+              9.25
+            ],
+            "multiples": [
+              6.5,
+              8,
+              10.3
+            ]
           },
-          "values": null,
           "sourceIds": [
-            "yahoo-batch"
+            "filing-1",
+            "filing-2",
+            "filing-3",
+            "filing-4",
+            "filing-5"
+          ],
+          "values": [
+            42.25,
+            66,
+            95.28
           ]
         },
         {
           "name": "PEG",
           "applicable": false,
-          "reason": "金融企业盈利受息差与信贷周期驱动，不机械适用 PEG",
-          "formula": "PE ÷ 增长率百分数；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": 35,
-            "yahooForwardPE": 8.377978
-          },
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
+          "inputs": {},
           "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
+          "sourceIds": []
         },
         {
           "name": "PB",
           "applicable": false,
-          "reason": "旧 numericDraft 缺乏同口径已核实的 BVPS、可持续 ROE、CoE 及 ADR 汇率/换股比例桥接，且供应商 BVPS 存在 ADR 折算歧义，不能直接作为可复算模型，估值置空并解释",
-          "formula": "普通股 BVPS × 合理 PB（银行/资产型需 ROE/股权成本/减值依据）",
-          "inputs": {
-            "bookValuePerShare": 12.6725,
-            "yahooPriceToBook": null,
-            "currency": "USD"
-          },
-          "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "Dividend",
-          "applicable": false,
-          "reason": "原研究底稿缺少可提取的三档目标股息率情景参数，股息率法无法作为可复算主锚计值",
-          "formula": "每股股息（DPS）÷ 目标股息率（悲观/基准/乐观）",
-          "inputs": {
-            "quoteSymbol": "HSBC",
-            "dividendRate": 2,
-            "dividendYield": 2.64,
-            "currency": "USD"
-          },
-          "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "DCF",
-          "applicable": false,
-          "reason": "金融企业不机械使用FCFF，应核监管资本并选择股权现金流/剩余收益方法",
-          "formula": "未来现金流折现并统一债务、现金、少数权益与摊薄股数",
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
           "inputs": {},
           "values": null,
           "sourceIds": []
         }
       ],
-      "quality": "原研究质量证据：经营事实可追溯；2027盈利持续性与价格确定性尚待证据；亚洲财富费用与存贷业务收入支撑资本回报；本期经营事实有原件可追溯，见财务核读；竞争优势观察点：亚洲财富费用与存贷业务收入支撑资本回报",
-      "pricing": "现价 78.41 USD（2026-12-24）；主锚未计值（insufficient）：PE：银行/金融类优先采用股息率法或普通股 PB-ROE，单一 PE 无法反映资产质量与资本约束；PEG：金融企业盈利受息差与信贷周期驱动，不机械适用 PEG；PB：旧 numericDraft 缺乏同口径已核实的 BVPS、可持续 ROE、CoE 及 ADR 汇率/换股比例桥接，且供应商 BVPS 存在 ADR 折算歧义，不能直接作为可复算模型，估值置空并解释",
-      "expectations": "前瞻 EPS 市场共识 9.35906 USD；前瞻每股股息 2 USD；验证节点：后续两次业绩披露：普通股RoTE、NIM、预期信用损失、CET1、普通股BVPS；确切日期待公司公告；研究期限：跟踪至2027年底；亚洲财富费用与存贷业务收入支撑资本回报，后续两次财报先验证，不能保证持续增长",
-      "risk": "利差下行、商业地产拨备与业务处置影响；连续两次已披露业绩若同口径经常性营业利润/税前利润同比均≤0，且量价/信用质量未改善，撤回盈利加速论点；若关键口径无法桥接，维持等待证据。此为研究证伪阈值，非管理层指引；利差下行、商业地产拨备与业务处置影响",
+      "quality": "好生意，价钱偏高。约 50.2 美元以下才值得重新算。",
+      "pricing": "最近一年每份约 8.35 美元。基准按 8.25 美元，差不多是现在的水平。",
+      "expectations": "若期末股价与报价相同，按基准 8 倍 PE 反推，每股盈利需达到 9.801 USD。基准假设为 8.25，均非市场一致预期。",
+      "risk": "最大反证：降息加上香港商业地产坏账，一起压低利润。 英国加税。 股价从高处回落：港股比 8 月高点低 27%。",
       "assumptions": [
-        "价格基准：78.41 USD（2026-12-24，snap-quote，非交易所认证收盘）",
-        "财务分母：来自 Yahoo 批量报价原始字段（TTM EPS=7.65，Forward EPS=9.35906，BVPS=12.6725），按供应商报价证券字段用于 USD 敏感性，非价格÷PE倒推；本轮未逐项独立核实财报币种与ADR/ADS换算，不能仅凭quote.currency认定转换已核实"
+        "一年每份美股（= 5 股）利润，去掉重大一次性项目，美元",
+        "报表和报价均用 USD。",
+        "降息，再加香港商业地产坏账。",
+        "利润守在现在的水平。",
+        "利润再涨一成多，回购继续。"
       ],
       "missing": [
-        "金融/银行股息率 < 3.0% 或缺少可提取目标股息率，且普通股 PB-ROE 缺乏同口径已核实的 BVPS、可持续 ROE、CoE 及折算桥接",
-        "一手财报原件与交易所公告未在本批次逐家重读（使用冻结行情与原研究底稿）",
-        "DCF 股权自由现金流模型参数与资本开支预测未纳入本批次自动计值"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "snap-quote",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情）",
-          "url": "src/data/companyMarketSnapshot.json",
+          "id": "filing-1",
+          "title": "汇丰 2026 年第三季度业绩",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1027/2026102700174.pdf",
+          "asOf": "2026-10-27"
+        },
+        {
+          "id": "filing-2",
+          "title": "汇丰 2025 年全年业绩",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0225/2026022500111.pdf",
+          "asOf": "2026-02-25"
+        },
+        {
+          "id": "filing-3",
+          "title": "交通银行投资记账办法改动公告",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1216/2026121600163.pdf",
+          "asOf": "2026-12-16"
+        },
+        {
+          "id": "filing-4",
+          "title": "第三次股息港元金额公告",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1207/2026120701753.pdf",
+          "asOf": "2026-12-07"
+        },
+        {
+          "id": "filing-5",
+          "title": "汇丰 2023 年业绩摘要",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0221/2024022100137.pdf",
+          "asOf": "2024-02-21"
+        },
+        {
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-24/tencent-quotes.json",
           "asOf": "2026-12-24"
-        },
-        {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（EPS、BVPS、股息率、一致预期与财务字段）",
-          "url": "public/research/data-refresh-2026-12-24/yahoo-quote-batch.json",
-          "asOf": "2026-12-24"
-        },
-        {
-          "id": "universe-adr",
-          "title": "原研究公司导出（情景倍数、业务画像与评级；adr 口径）",
-          "url": "public/research/comprehensive-valuation-2026-10-22/universe-adr.json",
-          "asOf": "2026-10-07"
-        },
-        {
-          "id": "adr-val",
-          "title": "ADR 估值底稿与类别模型（2026-10-20 版本）",
-          "url": "public/research/adr-valuation-2026-10-20/valuation.json",
-          "asOf": "2026-10-20"
-        },
-        {
-          "id": "lynch",
-          "title": "Lynch 增速与分类（原研究，2026-10-20 核验）",
-          "url": "public/data/lynch.json",
-          "asOf": "2026-10-20"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/build-company-valuations-international.py（Orca 国际市场批量脚本）",
-        "note": "程序化条件初稿：研究倍数未重估，财务分母取供应商原始字段并严格按披露输入重算；未逐家重读财报，不得标已复核"
-      },
-      "legacy": {
-        "rating": "观察",
-        "headline": "观察（估值初稿，未认证）：普通股NAV须扣优先股及资本工具；资本比例下降不能被高ROTE掩盖；DDM资本约束待补；估值：银行 / 券商类普通股 ROE-PB 法，基准 US$56.00（-29%）；不成立：现价 US$78.41 ≥ 基准价 US$56.00。仅为研究假设，不构成买卖建议。",
-        "note": "旧研究评级与旧价格判断，未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-25 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {

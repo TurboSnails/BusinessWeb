@@ -1,9 +1,8 @@
 .cv-page { padding-bottom: var(--space-8); }
-.cv-header { padding: var(--space-6) 0 var(--space-7); max-width: 76ch; }
+.cv-header { padding: var(--space-6) 0 var(--space-7); }
 .cv-header h1 { margin: 0 0 var(--space-4); font: 600 2.15rem/1.3 var(--font-serif); }
 .cv-page p { line-height: 1.85; }
-.cv-lead { font-size: 1.25rem; color: var(--text-primary); }
-.cv-header > p:not(.cv-lead), .cv-section .pf-body > p { color: var(--text-secondary); }
+.cv-header > p, .cv-section .pf-body > p { color: var(--text-secondary); }
 .cv-links { display: flex; flex-wrap: wrap; gap: 12px 26px; margin-top: var(--space-5); }
 .cv-page a { color: var(--accent-ink); text-underline-offset: 4px; }
 .cv-links a { display: inline-flex; align-items: center; gap: 4px; min-height: var(--tap); }
@@ -73,7 +72,7 @@
   margin: 3px 0 0;
   accent-color: var(--accent-ink);
 }
-.cv-sources { max-width: 76ch; margin-top: 52px; padding-top: var(--space-6); border-top: 1px solid var(--border-subtle); color: var(--text-secondary); font-size: .88rem; }
+.cv-sources { margin-top: 52px; padding-top: var(--space-6); border-top: 1px solid var(--border-subtle); color: var(--text-secondary); font-size: .88rem; }
 .cv-sources h2 { font-size: 1.1rem; color: var(--text-primary); }
 .cv-import { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin-block: 20px; }
 .cv-import > label { display: flex; flex-direction: column; gap: 8px; max-width: 100%; }

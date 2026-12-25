@@ -4,6 +4,7 @@ import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { tableFileFixture, tableFixture, tableHistBankFixture, tableHistFixture } from '../../features/jixing-table/fixtures'
 import { asJixingTable } from '../../features/jixing-table/model'
+import { valuationPlain } from '../../features/jixing-plain/valuationPlain'
 import JixingTable from './JixingTable'
 
 function renderPage(body: unknown = tableFileFixture, ok = true, entry = '/jixing/table', histOk = true) {
@@ -46,6 +47,19 @@ describe('估值表', () => {
     expect(await within(dialog).findByRole('img', { name: '中证银行 市盈率 历史走势' })).toBeTruthy()
   })
 
+  it('结论卡：有数据先说几个便宜几个贵，长说明收进折叠', async () => {
+    renderPage()
+    const card = await screen.findByTestId('jx-plain')
+    expect(card.querySelector('h3')!.textContent).toBe('A 股 4 个指数里，2 个便宜，1 个一般，1 个贵')
+    expect(within(card).getByText('比过去 80% 的时候便宜')).toBeTruthy()
+    expect(within(card).getByText('比过去 75% 的时候贵')).toBeTruthy()
+    expect(screen.getByText(/^估值状态（本站自定）/).closest('details')!.open).toBe(false)
+  })
+
+  it('结论卡：没有能判的指数时直说说不清', () => {
+    expect(valuationPlain(tableFixture.rows.map(r => ({ ...r, status: null })))).toMatchObject({ title: '样本不够，暂时说不清贵不贵', rows: [] })
+  })
+
   it('hist 懒加载失败时显示空曲线提示', async () => {
     renderPage(tableFileFixture, true, '/jixing/table', false)
     const table = await screen.findByRole('table')
@@ -83,6 +97,7 @@ describe('估值表', () => {
     expect((await screen.findByRole('alert')).textContent).toContain('数据暂时取不到')
     expect(screen.getByRole('button', { name: '重试' })).toBeTruthy()
     expect(screen.queryByRole('table')).toBeNull()
+    expect(screen.queryByTestId('jx-plain')).toBeNull()
   })
 
   it('互链到今日星级与牛熊信号板', async () => {

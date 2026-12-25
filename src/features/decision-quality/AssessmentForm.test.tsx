@@ -51,7 +51,7 @@ describe('AssessmentForm', () => {
 
   it('证伪时经验必填；错误标签单独勾选也要求经验', async () => {
     const { onSave, user } = setup()
-    await user.click(screen.getByLabelText('已证伪'))
+    await user.click(screen.getByLabelText('看错了'))
     await user.click(screen.getByLabelText('暂无可核对的执行'))
     await pasteText(user, /依据/, '依据')
     await save(user)

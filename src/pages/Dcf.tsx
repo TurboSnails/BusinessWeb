@@ -3,6 +3,10 @@ import { useEffect, useState } from "react";
 import { datasetErrorText, loadDataJson, loadDataset } from "../utils/dataJson";
 import type { DatasetFreshness } from "../utils/datasetEnvelope";
 import { PageTitle } from "../components/ui/PageTabs";
+import PlainCard from "../components/PlainCard";
+import PlainFold, { openFold } from "../components/PlainFold";
+import { NewerReview } from "../features/research/ReviewNotes";
+import { useReviewedGates, type ReviewedGate } from "../features/research/reviewedGates";
 import {
   Building2,
   Calculator,
@@ -315,6 +319,11 @@ export default function Dcf(): JSX.Element {
     setError("");
     setNotice("");
   }
+  /** 用户自己点选的：回到最上面的结论卡 */
+  function pick(item: PrefillItem, lib: PrefillLibrary) {
+    applyItem(item, lib);
+    requestAnimationFrame(() => document.getElementById("dcf-summary")?.scrollIntoView?.({ block: "start" }));
+  }
   const autoHint = (field: NumericField): AutoHint | undefined => {
     const autoValue = auto?.values[field as AutoField];
     if (autoValue == null) return undefined;
@@ -353,6 +362,16 @@ export default function Dcf(): JSX.Element {
   const key = makeDcfKey(input);
   const existing = records.find((r) => r.key === key) ?? null;
 
+  // 公司库按最新财报重看过的，新结论放在电脑粗算前面（和机会雷达同一套取法）
+  const reviewed = useReviewedGates();
+  const review = current && current.m === input.market
+    ? reviewed?.find((g) => g.code === current.c && (["us", "ndx", "adr"].includes(g.market) ? "us" : g.market) === current.m)
+    : undefined;
+  const roughFair = current?.fin ? finValuation?.fair ?? null : result.status === "calculated" ? result.price : null;
+  const summary = current || result.status === "calculated" || assessment?.outlier
+    ? roughSummary({ fair: roughFair, price: input.currentPrice, currency: input.currency, excluded, outlier: !!assessment?.outlier, review })
+    : null;
+
   function setNumber(field: NumericField, value: string) {
     setForm((f) => ({ ...f, values: { ...f.values, [field]: value } }));
   }
@@ -387,6 +406,7 @@ export default function Dcf(): JSX.Element {
     setForm(fromInput(record.input));
     setError("");
     setNotice(`已载入 ${record.company} 的分析记录，可修改后重新保存`);
+    openFold("dcf-result");
   }
 
   function remove(record: DcfRecord) {
@@ -411,7 +431,7 @@ export default function Dcf(): JSX.Element {
       <PageDataFreshness datasets={[{ label: "预填库价格", freshness: libraryState.freshness, error: libraryState.error }]} />
       <div className="page-toolbar">
         <span className="page-toolbar__note">
-          五年现金流折现 + 终值 + 股权桥接，口径与原表一致；记录只存在当前浏览器。
+          输入公司名，按它以后能赚到的现金估一个合理价。算出来的数是粗算，只当参考；公司页上如果有「新结论」，以新结论为准。
         </span>
         <a
           className="dcf-button dcf-button--ghost"
@@ -422,11 +442,18 @@ export default function Dcf(): JSX.Element {
         </a>
       </div>
 
+      <details className="dcf-how">
+        <summary>用的是什么算法、记录存在哪</summary>
+        <p>五年现金流折现 + 终值 + 股权桥接，口径与原表一致；记录只存在当前浏览器。</p>
+      </details>
+
       {initial.fromResearch && !auto && form.code === initial.form.code && form.company === initial.form.company && form.market === initial.form.market && form.currency === initial.form.currency && (
         <p className="dcf-banner" role="status">
           已从公司研究页带入 {initial.fromResearch}。{initial.form.values.currentPrice && form.values.currentPrice === initial.form.values.currentPrice && <>研究价格 {form.values.currentPrice} {form.currency}（{initial.priceDate ?? '日期待核'}）。</>}请按最新财报核对自由现金流、股本、现金和负债。
         </p>
       )}
+
+      {summary && <div id="dcf-summary"><PlainCard testId="dcf-summary" {...summary} /></div>}
 
       <section className="dcf-card dcf-quick">
         <div className="dcf-head">
@@ -436,7 +463,7 @@ export default function Dcf(): JSX.Element {
           <div>
             <h2>一键估算</h2>
             <p>
-              输入股票名称或代码，按公开财报自动填好全部假设并算出合理价；下面每一项都可以改，结果随时重算。
+              输入公司名或股票代码，会按公开财报自动填好数字，算出一个合理价。觉得哪个数不对可以改，结果马上重算。
               {library && library !== "error" && ` 当前覆盖沪深300、恒指、恒生科技、纳指100及研究公司共 ${library.items.length} 家。`}
             </p>
           </div>
@@ -450,7 +477,7 @@ export default function Dcf(): JSX.Element {
             disabled={library === "error"}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={(e) => {
-              if (e.key === "Enter" && matches[0] && library && library !== "error") applyItem(matches[0], library);
+              if (e.key === "Enter" && matches[0] && library && library !== "error") pick(matches[0], library);
             }}
           />
           {query.trim() && library && library !== "error" && (
@@ -458,7 +485,7 @@ export default function Dcf(): JSX.Element {
               {matches.length === 0 && <li className="dcf-muted">库里没有这家公司。<button type="button" className="dcf-manual" onClick={() => { setAdvanced(true); setQuery(""); }}>自己填数估算</button></li>}
               {matches.map((item) => (
                 <li key={`${item.m}:${item.c}`}>
-                  <button type="button" onClick={() => applyItem(item, library)}>
+                  <button type="button" onClick={() => pick(item, library)}>
                     <strong>{item.n}</strong>
                     <span>{item.c} · {MARKET_LABELS[item.m]} · {item.g.join("、")}</span>
                   </button>
@@ -475,6 +502,7 @@ export default function Dcf(): JSX.Element {
             {current && current.m === input.market && current.ccy === input.currency && form.values.currentPrice === auto.values.currentPrice && input.currentPrice != null && (
               <p>本次估算采用预填库{current.pxLive ? '盘中价' : '收盘价'} {formatPrice(input.currentPrice, input.currency)}（{current.pxDate ?? '日期待核'}）。</p>
             )}
+            <PlainFold id="dcf-fill" title="这次是怎么自动填的" plain={auto.alternatives.length ? `用公开财报自动填的，有 ${auto.alternatives.length} 处可以换个算法。` : "用公开财报自动填的，不改也能看结果。"}>
             {auto.alternatives.map((alt) => (
               <p key={alt.field + alt.value} className="dcf-auto-alt">
                 {alt.reason}
@@ -505,38 +533,27 @@ export default function Dcf(): JSX.Element {
             <p className="dcf-muted">
               这是按统一规则得到的起点，不是目标价：成长率与折现率对结果影响最大，可以在下方“关键假设”里拖动调整。
             </p>
+            </PlainFold>
           </div>
         )}
       </section>
 
       {finValuation && current && (
-        <section className="dcf-card" aria-labelledby="dcf-fin-title">
-          <div className="dcf-head">
-            <span className="dcf-badge">
-              <Building2 size={18} />
-            </span>
-            <div>
-              <h2 id="dcf-fin-title">金融企业估值（PB-ROE）· {current.n}</h2>
-              <p>银行、保险、券商的现金流含存贷款与保费等业务资金，不适用 DCF；按净资产回报率与股权成本定价，股息贴现作对照。仅为研究参考，不是买卖指令。</p>
-            </div>
+        <PlainFold id="dcf-fin" title={`金融企业估值（PB-ROE）· ${current.n}`} plain="银行、保险、券商换一种算法：看它用自己的钱赚得多不多。">
+          <div className="dcf-card">
+            <p className="dcf-muted">银行、保险、券商的现金流含存贷款与保费等业务资金，不适用 DCF；按净资产回报率与股权成本定价，股息贴现作对照。仅为研究参考，不是买卖指令。</p>
+            <FinancialCard v={finValuation} currency={current.ccy} price={current.px} />
           </div>
-          <FinancialCard v={finValuation} currency={current.ccy} price={current.px} />
-        </section>
+        </PlainFold>
       )}
 
       <MethodNotes riskFree={library && library !== "error" ? library.riskFree : null} />
 
       {assessment && (
-        <section className="dcf-card" aria-labelledby="dcf-verdict-title">
-          <div className="dcf-head">
-            <span className="dcf-badge">
-              <TrendingUp size={18} />
-            </span>
-            <div>
-              <h2 id="dcf-verdict-title">估值结论{input.company ? ` · ${input.company}` : ""}</h2>
-              <p>三种情景给出价格区间；买入参考价已按可信度留出安全边际。仅为研究参考，不是买卖指令。</p>
-            </div>
-          </div>
+        <PlainFold id="dcf-verdict" title={`估值结论${input.company ? ` · ${input.company}` : ""}`}
+          plain={assessment.outlier ? "电脑算得太离谱，需要人工核对。" : `往坏里算每股 ${formatPrice(assessment.scenarios[0].price, input.currency)}，往好里算 ${formatPrice(assessment.scenarios[2].price, input.currency)}。`}>
+        <div className="dcf-card">
+          <p className="dcf-muted">三种情景给出价格区间；买入参考价已按可信度留出安全边际。仅为研究参考，不是买卖指令。</p>
           <VerdictCard
             a={assessment}
             excluded={excluded}
@@ -576,30 +593,25 @@ export default function Dcf(): JSX.Element {
           {cand.localError && <p className="dcf-error dcf-gap-sm" role="alert">{cand.localError} <button type="button" className="dcf-button dcf-button--ghost" onClick={() => { if (cand.retryLocal()) setCandNotice("候选修改已保存到本机，可在“候选池”页查看"); }}>重试本机保存</button></p>}
           {cand.message && <p className="dcf-error dcf-gap-sm" role="alert">{cand.message}</p>}
           {candNotice && <p className="dcf-muted dcf-gap-sm" role="status">{candNotice}</p>}
-        </section>
+        </div>
+        </PlainFold>
       )}
 
       {result.status === "calculated" && (
-        <section className="dcf-card" aria-labelledby="dcf-keys-title">
-          <div className="dcf-head">
-            <span className="dcf-badge">
-              <Percent size={18} />
-            </span>
-            <div>
-              <h2 id="dcf-keys-title">关键假设</h2>
-              <p>这几项对结果影响最大。拖动看看合理价怎么变：假设差一点，结果可能差很多。</p>
-            </div>
-          </div>
+        <PlainFold id="dcf-keys" title="关键假设" plain={`现在按每年多赚 ${input.growth ?? 0}%、要求每年回报 ${input.discountRate ?? 0}% 算的。`}>
+        <div className="dcf-card">
+          <p className="dcf-muted">这几项对结果影响最大。拖动看看合理价怎么变：假设差一点，结果可能差很多。</p>
           <div className="dcf-sliders">
             {KEY_SLIDERS.map((k) => (
               <KeySlider key={k.field} spec={k} value={form.values[k.field]} autoValue={auto?.values[k.field as AutoField]} onChange={(v) => setNumber(k.field, v)} />
             ))}
           </div>
-        </section>
+        </div>
+        </PlainFold>
       )}
 
       <details className="dcf-advanced" open={advanced} onToggle={(e) => setAdvanced((e.target as HTMLDetailsElement).open)}>
-        <summary>完整参数（进阶）：财报数据、WACC、EBITDA 倍数{auto ? " · 已自动填好，可逐项核对修改" : ""}</summary>
+        <summary>想自己改数字，再点开 · 完整参数（进阶）：财报数据、WACC（公司用钱的平均成本）、EBITDA 倍数（另一种对照算法）{auto ? " · 已自动填好，不改也能看结果" : ""}</summary>
 
       <section className="dcf-card">
         <div className="dcf-head">
@@ -863,16 +875,10 @@ export default function Dcf(): JSX.Element {
       </details>
 
       {/* 还没选公司、也没展开参数时，结果全是空格，先不显示 */}
-      <section className="dcf-card" hidden={!advanced && !form.company.trim() && !form.code.trim() && result.status !== "calculated"}>
-        <div className="dcf-head">
-          <span className="dcf-badge">
-            <Calculator size={18} />
-          </span>
-          <div>
-            <h2>估值结果（明细）</h2>
-            <p>{result.reason}</p>
-          </div>
-        </div>
+      <div hidden={!advanced && !form.company.trim() && !form.code.trim() && result.status !== "calculated"}>
+      <PlainFold id="dcf-result" title="估值结果（明细）" plain={result.status === "calculated" ? `每股值 ${formatPrice(result.price, input.currency)}。点开看分年的钱，也能保存。` : "现在还算不出来，点开看缺什么。"}>
+      <div className="dcf-card">
+        <p className="dcf-muted">{result.reason}</p>
         <div className="dcf-metrics">
           <div className="dcf-metric">
             <small>企业价值 EV</small>
@@ -969,21 +975,14 @@ export default function Dcf(): JSX.Element {
             {error}
           </p>
         )}
-      </section>
+      </div>
+      </PlainFold>
+      </div>
 
       {sensitivity && (
-        <section className="dcf-card">
-          <div className="dcf-head">
-            <span className="dcf-badge">
-              <Percent size={18} />
-            </span>
-            <div>
-              <h2>敏感性矩阵：折现率 × 永续增长率</h2>
-              <p>
-                估值是一个区间，不是一个点。其余假设不变，只看这两项变动时的合理价；带框为当前假设。
-              </p>
-            </div>
-          </div>
+        <PlainFold id="dcf-sens" title="敏感性矩阵：折现率 × 永续增长率" plain={`假设改一改，每股值在 ${formatPrice(sensitivity.minPrice, input.currency)} 到 ${formatPrice(sensitivity.maxPrice, input.currency)} 之间。`}>
+        <div className="dcf-card">
+          <p className="dcf-muted">估值是一个区间，不是一个点。其余假设不变，只看这两项变动时的合理价；带框为当前假设。</p>
           <div className="dcf-sens">
             <table className="dcf-table" aria-label="DCF 敏感性矩阵">
               <thead>
@@ -1028,19 +1027,13 @@ export default function Dcf(): JSX.Element {
               `；25 种组合中 ${Math.round(sensitivity.positiveShare * 25)} 种高于现价`}
             。"—"表示折现率不高于永续增长率，终值无意义。
           </p>
-        </section>
+        </div>
+        </PlainFold>
       )}
 
-      <section className="dcf-card">
-        <div className="dcf-head">
-          <span className="dcf-badge">
-            <Save size={18} />
-          </span>
-          <div>
-            <h2>已保存的公司</h2>
-            <p>最多保留 20 条；同一家公司再次保存会覆盖上一次的记录。</p>
-          </div>
-        </div>
+      <PlainFold id="dcf-saved" title="已保存的公司" plain={records.length ? `存了 ${records.length} 条，点开可以载入或删除。` : "还没有存过，不用管。"}>
+      <div className="dcf-card">
+        <p className="dcf-muted">最多保留 20 条；同一家公司再次保存会覆盖上一次的记录。</p>
         {records.length === 0 ? (
           <p className="dcf-empty">还没有保存过估值记录。</p>
         ) : (
@@ -1078,9 +1071,38 @@ export default function Dcf(): JSX.Element {
             </div>
           ))
         )}
-      </section>
+      </div>
+      </PlainFold>
     </Page>
   );
+}
+
+/** 最上面那张卡：只换说法。有公司库的新结论时放在电脑粗算前面 */
+function roughSummary({ fair, price, currency, excluded, outlier, review }: {
+  fair: number | null; price: number | null; currency: Currency; excluded: boolean; outlier: boolean; review?: ReviewedGate;
+}): Omit<Parameters<typeof PlainCard>[0], "testId"> {
+  const ok = !outlier && fair != null && fair > 0 && price != null && price > 0;
+  const cheap = ok && price < fair;
+  const percent = ok ? Math.round(Math.abs(cheap ? 1 - price / fair : price / fair - 1) * 100) : 0;
+  const versus = !ok ? "" : price === fair ? "和粗算差不多" : `${cheap ? "便宜" : "贵"} ${percent}%`;
+  const rough = outlier ? "这家公司电脑算不准，需要人工核对"
+    : ok ? `电脑粗算每股值 ${formatPrice(fair, currency)}，现在 ${formatPrice(price, currency)}，${versus}`
+      : "电脑还算不出这家公司值多少钱";
+  const rows = [
+    { id: "fair", label: "电脑粗算每股值", word: ok ? formatPrice(fair, currency) : "算不出", tone: "missing" as const },
+    { id: "price", label: "现在每股", word: price != null && price > 0 ? formatPrice(price, currency) : "没有", tone: "missing" as const },
+    ...(ok ? [{ id: "versus", label: "现价比粗算值", word: versus, tone: "mid" as const }] : []),
+  ];
+  if (review) return {
+    title: "这家公司有新结论，先看新结论",
+    action: <><NewerReview review={review} after="" />。以这条为准，电脑粗算只当参考。</>,
+    rows,
+  };
+  return {
+    title: rough,
+    action: excluded ? "不用做事。这个估值多半算偏了，别当买点。" : ok ? "不用做事。这只是粗算，别只凭它买卖。" : "不用做事。缺的数字可以在下面自己填。",
+    rows,
+  };
 }
 
 /** 安全边际越高越红、越低越绿（红涨绿跌），深浅随幅度，50% 封顶 */

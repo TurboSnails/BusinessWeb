@@ -9,8 +9,8 @@ import {
   MEGA_CAP, shortDay, SLOT_LABEL, staleDays, venueKey, VENUE_NAME, weekDays, weekdayLabel,
   type CnNotice, type EarningsCalendar, type EarningsItem, type Filters, type Slot, type VenueFilter,
 } from '../features/earnings/model'
-import { exchangeDay, exchangeDays, hasReported, nextCompanyEvent } from '../features/earnings/nextCompanyEvent'
-import { OWNER_LINES } from '../features/investment-plan/ownerPortfolio'
+import EarningsPlain from '../features/earnings/EarningsPlain'
+import { exchangeDay, exchangeDays, hasReported } from '../features/earnings/nextCompanyEvent'
 import { venueOf } from '../features/candidates/markets'
 import { useUrlTab } from '../hooks/useUrlTab'
 import { loadDataJson } from '../utils/dataJson'
@@ -73,15 +73,6 @@ function NextBatch({ data, after, filters, pool }: { data: EarningsCalendar; aft
   const names = later.filter(i => i.date === day)
   const shown = names.slice(0, 5)
   return <p>最近的一批是 <strong>{shortDay(day)}（{weekdayLabel(day)}）</strong>：{shown.map(i => i.name).join('、')}{names.length > shown.length && ` 等 ${names.length} 家`}。</p>
-}
-
-/** 作者模拟持仓里，接下来最先发财报的是谁 */
-function HoldingNext({ data, now }: { data: EarningsCalendar; now: Date }): JSX.Element | null {
-  const events = OWNER_LINES.flatMap(l => nextCompanyEvent(data, 'us', l.code, now) ?? []).sort((a, b) => a.date.localeCompare(b.date))
-  const first = events[0]
-  if (!first) return null
-  const same = events.filter(e => e.date === first.date)
-  return <p className="ec-holding">作者模拟持仓里最早的是 <strong>{same.map(e => e.name).join('、')}，{shortDay(first.date)}（{weekdayLabel(first.date)}）{first.confirmed ? '' : '，日期还没确认'}</strong>。<Link to="/invest/daily">看每日决策</Link></p>
 }
 
 function OffSeason({ data, venue, next: nextBatch }: { data: EarningsCalendar; venue: VenueFilter; next: React.ReactNode }): JSX.Element {
@@ -321,11 +312,13 @@ export default function Earnings({ now }: { now?: Date } = {}): JSX.Element {
   return (
     <Page className="earnings-page">
       <PageTitle>财报日历</PageTitle>
+      {data && <EarningsPlain data={data} now={clock} reportedCount={reported.length} />}
       <section className="ec-intro">
-        <p>未来六周谁要发财报、市场预计多少、这次该盯什么。不预测结果，也不是买卖建议。</p>
         <details className="ec-fold">
-          <summary>收录了哪些公司</summary>
+          <summary>收录了哪些公司、数据哪天查的</summary>
+          <p>未来六周谁要发财报、市场预计多少、这次该盯什么。不预测结果，也不是买卖建议。</p>
           <p>公司库里的公司，加上公司库外市值 ≥ 500 亿美元的美股（标「库外」，只有日期、一致预期与实际结果，没有站内研究）。每家列出盘前 / 盘后、日期是否已确认、一致预期、近四季超预期幅度，以及站内评级、林奇分类、三情景位置和「这次要验证什么」。</p>
+          {data && <PageDataFreshness checkedAt={data.generatedAt} dataLabel="各来源最近成功" dataDates={Object.values(data.sources).map(s => s.fetchedAt)} note={`窗口 ${data.window.start} 至 ${data.window.end}`} />}
         </details>
       </section>
 
@@ -340,7 +333,6 @@ export default function Earnings({ now }: { now?: Date } = {}): JSX.Element {
 
       {data && (
         <>
-          <PageDataFreshness checkedAt={data.generatedAt} dataLabel="各来源最近成功" dataDates={Object.values(data.sources).map(s => s.fetchedAt)} note={`窗口 ${data.window.start} 至 ${data.window.end}`} />
           {stale !== null && <Callout tone="warn" title={`数据已 ${stale} 天未更新`}>生成于 {data.generatedAt.slice(0, 10)}；日期可能已变更，以公司公告为准。</Callout>}
           {failed.length > 0 && (
             <Callout tone="warn" title="部分来源本次没有取到">
@@ -350,7 +342,6 @@ export default function Earnings({ now }: { now?: Date } = {}): JSX.Element {
             </Callout>
           )}
 
-          <HoldingNext data={data} now={clock} />
           <Segmented<View>
             label="视图"
             value={view}

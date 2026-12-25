@@ -6,6 +6,7 @@ import { researchForCompany, researchPath } from '../data/futureTrendsResearch'
 import { MCP, GROUP_QUESTIONS, PRIMARY_CHECKS, amount, cashAssessment, mcpCompany, rawUrl, type McpCompany } from '../data/solidState/mcpResearch'
 import { solidCompanyPath } from '../data/solidState/companyResearch'
 import coreReview from '../data/solidState/coreReview.json'
+import { decisionPlain } from '../data/solidState/decisionPlain'
 import SolidStateReview from '../components/future-trends/SolidStateReview'
 import '../styles/solid-state.css'
 import PlainCard from '../components/PlainCard'
@@ -54,22 +55,22 @@ export default function FutureTrendsSolidState(): JSX.Element {
     </PlainFold>
     <nav className="solid-nav" aria-label="固态电池专题索引">
       <a href="#solid-review">候选与核心分层</a>
-      <a href="#solid-core-review">核心候选池竞选</a>
+      <a href="#solid-core-review">哪几家值得接着看</a>
       <a href="#solid-mcp">本轮 MCP 更新</a>
       {['研究主线', '技术路线', '价值链', '公司研究池', '重点公司', '三情景与赔率', '多空复核', '验证日历', '来源与口径'].map((t, i) => <a key={t} href={`#solid-${i}`}>{t}</a>)}
     </nav>
-    {/* 2026-10-10 MCP 复核：最新的候选与核心分层，放在 10-09 竞选复核之前 */}
+    {/* 2026-10-10 MCP 复核：最新的候选与核心分层，放在 10-09 那次比较之前 */}
     <SolidStateReview />
-    <Section id="solid-core-review" plain={`${coreReview.outcomes.length} 家比下来，没有新增可以现价买的公司。`} title="核心候选池竞选复核">
-      <p><strong>宁德时代保留现有核心研究资格；先导智能、新宙邦、赢合科技优先竞选，当升科技列为备选。</strong>综合评级均为观察；新增竞选者仍需补齐固态业务兑现证据与公司级双方法估值，本轮没有新增已认证的现价买入标的。</p>
+    <Section id="solid-core-review" plain={`${coreReview.outcomes.length} 家比下来，没有新增可以现价买的公司。`} title="哪几家值得接着看">
+      <p><strong>宁德时代继续跟踪；先导智能、新宙邦、赢合科技排在后面接着看，当升科技备选。</strong>都还没有拿出固态电池真能赚钱的证据，也没有算清值多少钱，所以没有一家现在可以买。</p>
       <p className="solid-meta">{coreReview.asOf} 重新查询 Yahoo Finance 与 AKShare MCP：原分类 {coreReview.originalCompanies} 家及补充 {coreReview.supplementalCompanies} 家，{coreReview.companiesWithQuotes} 家取得 {coreReview.validListings} 个有效证券报价，共 {coreReview.requests} 项独立请求。5 家 A 股日线价格交叉核对一致，另取得 4 家港股财务指标；2 家港股历史行情及 2 家北交所资料接口失败，缺失不填零。延伸对照沿用之前的快照，逐证券日期见公司页。</p>
-      <div className="solid-table"><table><thead><tr>{['公司', '竞选结论', '证据与晋级障碍'].map(t => <th key={t} scope="col">{t}</th>)}</tr></thead><tbody>{['宁德时代', '先导智能', '新宙邦', '赢合科技', '当升科技'].map(name => {
+      <div className="solid-table"><table><thead><tr>{['公司', '结论', '为什么'].map(t => <th key={t} scope="col">{t}</th>)}</tr></thead><tbody>{['宁德时代', '先导智能', '新宙邦', '赢合科技', '当升科技'].map(name => {
         const r = coreReview.outcomes.find(r => r.name === name)!
-        return <tr key={r.id}><td><Link to={`/future-trends/solid-state/${r.id}`}>{r.name}</Link></td><td>{r.decision}</td><td>{r.reason}</td></tr>
+        return <tr key={r.id}><td><Link to={`/future-trends/solid-state/${r.id}`}>{r.name}</Link></td><td>{decisionPlain(r.decision)}</td><td>{r.reason}</td></tr>
       })}</tbody></table></div>
       <p>价格分开评估：先导 A 股 36.73 元，H 股 27.48 港元，按本轮汇率约合 23.46 元人民币；相对折价不能证明绝对低估。宁德 A 股旧估值草稿按本轮价格的盈亏比约 0.83∶1，仍缺第二独立估值。先导、赢合、新宙邦 H1 毛利率均同比下降，现金改善需与单位盈利共同验证。</p>
-      <details><summary>查看全部 {coreReview.outcomes.length} 家公司的竞选去向</summary><ul>{coreReview.outcomes.map(r => <li key={r.id}><strong><Link to={`/future-trends/solid-state/${r.id}`}>{r.name}</Link> · {r.decision}</strong><p>{r.reason}</p></li>)}</ul></details>
-      <p><a href={rawUrl(coreReview.report)} target="_blank" rel="noreferrer">完整竞选报告、估值审查与验证条件 →</a> · <a href={rawUrl(coreReview.manifest)} target="_blank" rel="noreferrer">本次重新查询的 MCP 调用记录 →</a></p>
+      <details><summary>查看全部 {coreReview.outcomes.length} 家公司的结论</summary><ul>{coreReview.outcomes.map(r => <li key={r.id}><strong><Link to={`/future-trends/solid-state/${r.id}`}>{r.name}</Link> · {decisionPlain(r.decision)}</strong><p>{r.reason}</p></li>)}</ul></details>
+      <p><a href={rawUrl(coreReview.report)} target="_blank" rel="noreferrer">完整报告 →</a> · <a href={rawUrl(coreReview.manifest)} target="_blank" rel="noreferrer">本次重新查询的 MCP 调用记录 →</a></p>
     </Section>
     <Section id="solid-mcp" plain={`查到 ${MCP.stats.validListings} 个股票报价；没查到的不当成零。`} title="本轮 MCP 更新：覆盖范围与研究调整">
       <p>{MCP.stats.validListings} 个有效证券记录，覆盖 A 股、美股、港股并保留原树的日、德、澳上市对照；同一发行人的多个上市地不重复计作公司。北交所旧代码 {MCP.stats.failedListings} 个记录未采纳占位报价；贝特瑞、纳科诺尔已按 920 新代码取得公开行情。研究日期保留 {MCP.asOf}，本轮行情核验于 2026-10-13，市场时间与抓取时间见逐证券来源。</p>

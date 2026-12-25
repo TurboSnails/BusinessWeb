@@ -2,13 +2,14 @@ import React, { useState, useEffect, useCallback, useRef } from 'react'
 import { PageTabs, PageTitle } from '../components/ui/PageTabs'
 import PlateRanking from '../features/sector-rotation/PlateRanking'
 import SectorFlow from '../features/sector-rotation/SectorFlow'
+import RotationPlain from '../features/sector-rotation/RotationPlain'
 import { loadSectorPayload, readSectorView, saveSectorView, sectorStorageStatus, sectorUpdatedAt } from '../services/sectorCache'
 import { useSectorRefresh } from '../services/useSectorRefresh'
 import { shanghaiDate, isClosedDate, latestOpenDate } from '../services/limitUp'
-import { Callout, Card, Dialog, EmptyState, Page, TableWrap } from '../components/ui'
+import { Card, Dialog, EmptyState, Page, TableWrap } from '../components/ui'
 import '../styles/a-share.css'
 import { formatPercent } from '../utils/format'
-import { findPlate, parseSectorPayload, plateChangePercent, toHotStocks, type HotStock, type ParsedSectors, type RawPlate, type SectorData } from '../features/sector-rotation/classify'
+import { findPlate, NOT_A_THEME, parseSectorPayload, plateChangePercent, toHotStocks, type HotStock, type ParsedSectors, type RawPlate, type SectorData } from '../features/sector-rotation/classify'
 import {
   AlertTriangle,
   BarChart2,
@@ -550,9 +551,17 @@ function SectorRotationView({ tabs }: { tabs: React.ReactNode }): JSX.Element {
     <Page className="sector-page">
       <PageTitle>板块轮动</PageTitle>
       {tabs}
-      <Callout tone="muted" className="sector-gap">
-        只看最近谁涨得多，不说明值不值得买；涨得快的往往已经贵了，追进去容易买在高位。要研究一个主题，先看书第31章的三个问题，仓位只放主动额度（第9章）。不构成投资建议。
-      </Callout>
+      {!loading && (() => {
+        const latest = Object.keys(sectorDataByDate).filter(d => sectorDataByDate[d]?.length > 0).sort().at(-1)
+        if (!latest) return null
+        const all = (plateRawDataByDate[latest] ?? []).filter(p => !NOT_A_THEME.test(String(p.secu_name || p.name || ''))).map(plateChangePercent)
+        return <RotationPlain date={latest} today={shanghaiDate()} sectors={sectorDataByDate[latest]} changes={all} />
+      })()}
+      <details className="sector-note sector-gap">
+        <summary>为什么别追、这张表怎么读</summary>
+        <p>只看最近谁涨得多，不说明值不值得买；涨得快的往往已经贵了，追进去容易买在高位。要研究一个主题，先看书第31章的三个问题，仓位只放主动额度（第9章）。不构成投资建议。</p>
+        <p>只列当天有涨停股的板块，按板块涨跌幅排；大盘大跌那天，这里也可能全是跌的。下面一排小方块是前后 7 个交易日每天的涨停只数，从新到旧，框起来的是这一天。</p>
+      </details>
 
       {/* 筛选栏 */}
       <div className="ui-cluster sector-filters">
@@ -624,7 +633,7 @@ function SectorRotationView({ tabs }: { tabs: React.ReactNode }): JSX.Element {
 
             return (
               <>
-              <p className="sector-howto">只列当天有涨停股的板块，按板块涨跌幅排；大盘大跌那天，这里也可能全是跌的。下面一排小方块是前后 7 个交易日每天的涨停只数，从新到旧，框起来的是这一天。</p>
+              <p className="sector-howto">小方块是这个板块每天涨停几只股票，框起来的是那一天。</p>
               <Card flush className="sector-gap">
                 <TableWrap label="板块轮动排名" stickyFirst>
                   <table className="ui-table sector-table">

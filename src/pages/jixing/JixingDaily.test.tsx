@@ -28,6 +28,27 @@ describe('指数日报', () => {
     expect(screen.getByRole('link', { name: '沪深300' }).getAttribute('href')).toBe('/jixing/table?code=000300')
   })
 
+  it('结论卡：有换档就说几个变便宜变贵，切换日期后跟着变', async () => {
+    renderPage({ ...dailyIndexFixture, latest: dailyReportFixture })
+    const card = () => screen.getByTestId('jx-plain')
+    await screen.findByTestId('jx-plain')
+    expect(card().querySelector('h3')!.textContent).toBe('11 月 17 日和前一天比，2 个指数变便宜')
+    expect(card().textContent).toContain('沪深300（现在便宜）、养老产业（现在一般）')
+    expect(card().textContent).toContain('沪深300 +1.20%')
+    expect(card().textContent).toContain('养老产业 -0.50%')
+    fireEvent.click(screen.getByRole('button', { name: '上一天' }))
+    expect(await screen.findByText('11 月 14 日缺前一天的数据，看不出有没有变')).toBeTruthy()
+  })
+
+  it('结论卡：没有换档直说没有变化；变化表先露 8 行', async () => {
+    const rows = Array.from({ length: 10 }, (_, i) => ({ ...dailyReportFixture.rows[0], code: `00000${i}`, name: `指数${i}` }))
+    renderPage({ ...dailyIndexFixture, latest: { ...dailyReportFixture, rows, transitions: { enterLow: [], exitLow: [], enterHigh: [], exitHigh: [] } } })
+    expect(await screen.findByText('11 月 17 日和前一天比，没有变化：没有指数变便宜或变贵')).toBeTruthy()
+    expect(screen.queryByRole('link', { name: '指数9' })).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: '再看 2 个' }))
+    expect(screen.getByRole('link', { name: '指数9' })).toBeTruthy()
+  })
+
   it('历史日报加载期间隐藏旧内容，返回最新日后直接显示摘要', async () => {
     renderPage()
     await screen.findByText(/摘要 · 2026-11-17/)
@@ -59,6 +80,7 @@ describe('指数日报', () => {
     renderPage(null, false)
     expect((await screen.findByRole('alert')).textContent).toContain('数据暂时取不到')
     expect(screen.getByRole('button', { name: '重试' })).toBeTruthy()
+    expect(screen.queryByTestId('jx-plain')).toBeNull()
   })
 
   it('缺前日校验', () => {
