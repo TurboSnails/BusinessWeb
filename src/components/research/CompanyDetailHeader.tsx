@@ -336,7 +336,7 @@ function Odds({ view, price, threshold, currency }: { view: HeroScenario; price?
       </dl>
       <p className="rf-sub">
         {o.note && `${o.note}。`}{glueNumbers(o.drop > 0
-          ? `按这组估价，股价从 ${money(price)} 跌到约 ${gate} 时，上涨空间才约为下跌空间的两倍。到价后再核对财报。`
+          ? `按这组估价，股价从 ${money(price)}跌到约 ${gate}时，上涨空间才约为下跌空间的两倍。到价后再核对财报。`
           : `现价已到便宜价（约 ${gate}）。先核对财报。`)}
       </p>
     </>

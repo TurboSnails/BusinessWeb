@@ -86,9 +86,9 @@ describe('机会雷达页', () => {
     }))
     render(<MemoryRouter><Radar /></MemoryRouter>)
     const note = await screen.findByRole('note', { name: '数据更新时间' })
-    await vi.waitFor(() => expect(note.textContent).toContain('林奇分类 PE 2026-10-01'))
+    await vi.waitFor(() => expect(note.textContent).toContain('市盈率 2026-10-01'))
     expect(within(note).getByText('已过期')).toBeTruthy()
-    await vi.waitFor(() => expect(note.textContent).toContain('DCF 预填库价格 数据文件缺失'))
+    await vi.waitFor(() => expect(note.textContent).toContain('股价 数据文件缺失'))
   })
 
   it('市场与主线写进网址：从 ?market=&lane= 恢复，回到默认时删掉参数', async () => {

@@ -98,7 +98,7 @@
     }
   ],
   "asOf": "2026-12-24",
-  "generatedAt": "2026-12-25T18:27:35.516Z",
+  "generatedAt": "2026-12-25T18:54:35.500Z",
   "frequency": "daily",
   "expectedLagDays": 3,
   "calendar": "us",
@@ -21905,7 +21905,8 @@
             "filing-3",
             "filing-4",
             "filing-5",
-            "filing-6"
+            "filing-6",
+            "filing-7"
           ],
           "values": [
             250.85,
@@ -21967,18 +21968,24 @@
         },
         {
           "id": "filing-4",
+          "title": "中际旭创港股配发结果公告",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0729/2026072901629.pdf",
+          "asOf": "2026-07-29"
+        },
+        {
+          "id": "filing-5",
           "title": "中际旭创 2026 年半年度报告",
           "url": "https://static.cninfo.com.cn/finalpage/2026-08-22/1225491753.PDF",
           "asOf": "2026-08-22"
         },
         {
-          "id": "filing-5",
+          "id": "filing-6",
           "title": "中际旭创 2025 年年度报告",
           "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225056459.PDF",
           "asOf": "2026-03-31"
         },
         {
-          "id": "filing-6",
+          "id": "filing-7",
           "title": "Alphabet 2026 年第三季度电话会文字稿",
           "url": "https://s206.q4cdn.com/479360582/files/doc_events/2026/Oct/28/2026_Q3_Earnings_Transcript.pdf",
           "asOf": "2026-10-28"

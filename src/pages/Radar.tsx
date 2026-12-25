@@ -37,11 +37,11 @@ const getJson = <T,>(name: string): Promise<T> => loadDataJson<T>(name)
 const LANE: Record<Lane, { title: string; chapter: string; chapterLabel: string; intro: string }> = {
   value: {
     title: '价值回归', chapter: RADAR_BOOK.value, chapterLabel: '第20章',
-    intro: '稳健型与缓慢增长型。先证明正常盈利还在（不是周期顶点、近三年利润没有萎缩或大幅回撤），再要求现价低于自动 DCF 的买入参考价；比自身近 5 年便宜作为历史估值带的证据加分。',
+    intro: '这些公司长得稳，或长得慢。电脑先看赚钱能力有没有变差（近三年利润没缩水、没大跌，也不是正赶上好年景），再挑股价低于粗算参考价的。比自己过去 5 年便宜的，加分。',
   },
   growth: {
     title: '快速增长', chapter: RADAR_BOOK.growth, chapterLabel: '第21章',
-    intro: '快速增长型。近一年与两年年化利润增速都要达到快速增长门槛、近一年没有明显放缓；价格条件按书中压力算式设定：增速维持 3 年、PE 回到 15 倍时，年化仍有 10%。这是条件，不是买入按钮。',
+    intro: '这些公司利润长得快。电脑要求近一年、近两年都长得够快，最近也没明显慢下来。价格上往坏处算：再快 3 年，之后市盈率回到 15 倍，平均每年还能有 10%。过了这关也不等于能买。',
   },
 }
 
@@ -67,8 +67,8 @@ function Checks({ r }: { r: RadarRow }): JSX.Element {
 function Dates({ r }: { r: RadarRow }): JSX.Element {
   return (
     <span className="radar-dates">
-      价格 {r.dates.price ?? '—'}
-      {r.lane === 'growth' ? ` · PE ${r.dates.pe ?? '—'} · 增速：${r.dates.growth}` : ` · 财年 ${r.dates.fy}`}
+      <span className="nowrap-unit">价格 {r.dates.price ?? '—'}</span>
+      {r.lane === 'growth' ? <> · <span className="nowrap-unit">PE {r.dates.pe ?? '—'}</span> · 增速：{r.dates.growth}</> : <> · <span className="nowrap-unit">财年 {r.dates.fy}</span></>}
     </span>
   )
 }
@@ -126,7 +126,7 @@ function LaneTable({ lane, rows, inPool, toggle, reviewOf }: { lane: Lane; rows:
                 <small className="radar-company-code">{r.item.c} · {MARKET_NAME[r.item.m]}</small>
                 <small className="radar-company-meta">{r.lynch.t}{r.item.ind ? ` · ${r.item.ind}` : ''} · <Dates r={r} /></small>
               </td>
-              <td>{price.toFixed(2)} {{ CNY: '元', HKD: '港元', USD: '美元' }[currency] ?? currency}</td>
+              <td className="radar-lane-price">{price.toFixed(2)} {{ CNY: '元', HKD: '港元', USD: '美元' }[currency] ?? currency}</td>
               <td>{review ? <><ReviewLink review={review}>{reviewVerdict(review, 2)}</ReviewLink><small>复核于 {review.date}</small></> : '还没复核'}</td>
               <td>{review ? <details><summary>看电脑初筛依据</summary>{checks}</details> : checks}</td>
               <td className="radar-score">{r.score}</td>
@@ -256,7 +256,7 @@ function LaneIntro({ lane }: { lane: Lane }): JSX.Element {
   return (
     <p className="radar-muted">
       {LANE[lane].intro} 依据见<Link to={book(LANE[lane].chapter)}>{LANE[lane].chapterLabel}</Link>。
-      得分 = 计分项 + 护城河迹象（宽 +{RADAR_RULES.moatBonus.wide} / 窄 +{RADAR_RULES.moatBonus.narrow}）+ 财务稳健（通过 +{RADAR_RULES.healthBonus} / 未通过 {RADAR_RULES.healthPenalty}）；同分先看数据可信度，再看价格余量。
+      得分越高，符合的条件越多：别人难抢生意的加 {RADAR_RULES.moatBonus.wide} 分，稍弱的加 {RADAR_RULES.moatBonus.narrow} 分；家底稳的加 {RADAR_RULES.healthBonus} 分，不稳的减 {Math.abs(RADAR_RULES.healthPenalty)} 分。同分时，数据更可靠、价格更低的排前面。
     </p>
   )
 }
@@ -334,9 +334,9 @@ export default function Radar(): JSX.Element {
   return (
     <Page className="radar-page">
       <PageTitle>机会雷达</PageTitle>
-      <div className="hold-height" style={hold(63, 40)}><PageDataFreshness datasets={[
-        { label: 'DCF 预填库价格', freshness: fresh.lib.freshness, error: fresh.lib.error },
-        { label: '林奇分类 PE', freshness: fresh.lynch.freshness, error: fresh.lynch.error },
+      <div className="hold-height radar-fresh" style={hold(63, 40)}><PageDataFreshness datasets={[
+        { label: '股价', freshness: fresh.lib.freshness, error: fresh.lib.error },
+        { label: '市盈率', freshness: fresh.lynch.freshness, error: fresh.lynch.error },
       ]} /></div>
       {pending && <p role="status" className="hold-height" style={hold(395, 285)}>正在加载预填库与分类数据…</p>}
       {!pending && result && (() => {
